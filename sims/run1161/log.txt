@@ -1,0 +1,10 @@
+matter that marks the ticks that were there: budget unlike by at most 1.8e-14; h_x off 1 by at most 2.6e-13 outside the matter cell
+   step   1: h_x - 1 at 2.5 to 5 cells +3.331e-14, at 9 to 12 cells +2.442e-14, at the matter cell +3.131e-14
+   step 100: h_x - 1 at 2.5 to 5 cells +5.107e-15, at 9 to 12 cells +4.441e-15, at the matter cell -4.696e-14
+   step 200: h_x - 1 at 2.5 to 5 cells +4.441e-16, at 9 to 12 cells +7.994e-15, at the matter cell +2.442e-15
+   step 400: h_x - 1 at 2.5 to 5 cells +4.219e-15, at 9 to 12 cells +1.332e-15, at the matter cell -6.328e-15
+matter that marks every tick that arrives: budget unlike by at most 1.9e-14; h_x off 1 by at most 2.6e-01 outside the matter cell
+   step   1: h_x - 1 at 2.5 to 5 cells +3.331e-14, at 9 to 12 cells +2.442e-14, at the matter cell -7.327e-14
+   step 100: h_x - 1 at 2.5 to 5 cells +4.730e-02, at 9 to 12 cells +2.580e-03, at the matter cell +2.320e+00
+   step 200: h_x - 1 at 2.5 to 5 cells +2.637e-02, at 9 to 12 cells +9.390e-04, at the matter cell +1.962e+00
+   step 400: h_x - 1 at 2.5 to 5 cells +3.481e-03, at 9 to 12 cells +3.799e-05, at the matter cell +8.834e-01

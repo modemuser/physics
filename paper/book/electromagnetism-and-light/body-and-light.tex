@@ -1,0 +1,79 @@
+\section{A free body gives off no light, and Compton's relation is exact on the four links}\label{body-and-light}
+
+The frames of the section on the frames of a root are vectors in a space of signature $(3, 1)$, time-like for a body and null for one day on one link. Two textbook statements about a body and light are then statements about such vectors, and this section shows them. A free body gives off no light, and light scattered by a body obeys Compton's relation, as in any Minkowski space. A body with one day sum too large on one link can shed the excess as a lone frame, with the recoil of a body at rest that gives off light; that is a theorem, and the census of such sheddings is in Lean. The structure then stops: the photon has no place yet as a counted thing, and the field is given, not counted.
+
+With $v$ the time-like frame of a body, $k$ a null vector of the four links, $m^2 = -\langle v, v\rangle$ and $\omega = -\langle v, k\rangle/m$ (here $\omega$ is the frequency of the light, not a share),
+
+\[\langle v - k,\ v - k\rangle = \langle v, v\rangle \ \Longrightarrow\ \langle v, k\rangle = 0 ,\]
+
+which has no solution: a free body gives off no light. And
+
+\[v + k = v' + k' \ \Longrightarrow\ \frac{1}{\omega'} - \frac{1}{\omega} = \frac{1 - \cos\theta}{m} ,\]
+
+the relation of Compton (with the same mass before and after). Both are computed exactly on the frames of all roots \mk{CRY-1631}. A body can give off light, and that is a theorem: a body with one day sum too large on one link sheds the excess as a lone frame on that link,
+
+\[v = v' + c\,n_j, \qquad m^2 - m'^2 = 2m\omega ,\]
+
+the relation for a body at rest that gives off light and recoils \mk{CRY-1705}. Among the frames of the 240 roots there are 144 such sheddings between time-like frames, all with $c = 4$, 36 on each link, counted in Lean \mk{CRY-1838}. The $m$ of the relation is not yet one mass: it differs between the left- and the right-handed electron. No neutral root is null on the links, so the photon has no place yet as a counted thing; in what follows the field is given, not counted \mk{CRY-1631, CRY-1697}.
+
+\paragraph{A free body gives off no light}
+Let a body with frame $v$ give off $k$ and keep its squared length. Then $\langle v - k, v - k\rangle = \langle v, v\rangle - 2\langle v, k\rangle + \langle k, k\rangle$, and with $k$ null the condition is $\langle v, k\rangle = 0$. A time-like vector is perpendicular to no null vector other than zero, so there is no such $k$. On the lattice this was checked over all pairs of roots with time-like frames of equal squared length and for the electron's frames against 512 null vectors: no case. For space-like frames it does occur, on 128 pairs of roots of squared length 2 (computed exactly) \mk{CRY-1631}.
+
+A difference of two roots' frames can be null: 1216 ordered pairs of roots have one, always $k = \pm4\,n_i$ or $\pm(2, 2, 2, -2)$ on the links. In each the root moves one generation, and in the older labels its kind changes and the charge carried off is $\pm1$ or $\pm\tfrac13$, never zero. Keeping all eight labels forces $k = 0$ \mk{CRY-1631}.
+
+\paragraph{Compton's relation}
+For a frame on a ladder the section 'One frame light, four a body' gave $\langle v, v\rangle = -\tfrac34 T^2 + 5$, so
+
+\[m^2 = -\langle v, v\rangle = \tfrac34\,T^2 - 5 .\]
+
+Write $\omega = -\langle v, k\rangle/m$ and $\omega' = -\langle v, k'\rangle/m$ for the light before and after, and define the angle between them by $\langle k, k'\rangle = -\omega\,\omega'\,(1 - \cos\theta)$. From $v' = v + k - k'$ and $\langle v', v'\rangle = \langle v, v\rangle$,
+
+\[\langle v, k\rangle - \langle v, k'\rangle - \langle k, k'\rangle = 0, \qquad\text{that is}\qquad \frac{1}{\omega'} - \frac{1}{\omega} = \frac{1 - \cos\theta}{m} .\]
+
+It is an identity of the form, and it held without exception on every scattering found on the lattice. What the lattice adds is which angles occur: 18 values for light on one link and the left-handed electron of the older labels (computed exactly) \mk{CRY-1631}.
+
+The $m$ here is a property of the frame. For the left- and the right-handed electron, in the older labels, $m^2$ is 238 and 142, so it is not the measured mass, which is one for both \mk{CRY-1631}.
+
+\paragraph{The photon has no place yet}
+Light as one day's sum on one link, $f\,n_i$, is null for the 212 roots with a non-zero day sum (28 have a zero one), and no root's frame of four lies on a single link (in Lean) \mk{CRY-1613}; we read this lone frame as light. It is null but not neutral. In the tick's own labels every such vector carries hypercharge, $Y = -f/6$, and the 20 roots that are neutral in every charge have $f = 0$. In the older labels the frames of the neutral roots have squared lengths $12$, $16$ and $-70$ and are never null. The direction of electric charge has squared length $\tfrac43$ in both labellings and is not a root. So no neutral root is null on the links, and the two labellings disagree on whether a neutral root is light on one link (computed exactly) \mk{CRY-1631}.
+
+Beyond single roots, the lattice of E12 is E8 together with the lattice of the links, and sums of a few roots placed on unit links were searched over a stated finite list \mk{CRY-1697}:
+
+\begin{itemize}
+\item on two different links nothing is null: $n_a \pm n_b$ has squared length $\mp2$, whatever the roots;
+\item a $\chi$ and its opposite on one link add to $2\,n_i$, which is null and carries no label at all;
+\item the twenty differences $\chi_j - \chi_k$ of the five have $T_3 = Y = 0$ in the tick's own labels, and in the older labels only two of them have charge zero.
+\end{itemize}
+The vector $2\,n_i$ is neutral in every labelling and null. It has no part in E8, no helicity here, and nothing joins it to a charge. Its two members, $\alpha + a\,n_i$ and $-\alpha + b\,n_i$, are real roots of E12 for every whole $a$, $b$, with product $-2$: they never meet, the sum has no part across the link, and with the members' own day sums as $a$ and $b$ it vanishes, since $f(\alpha) + f(-\alpha) = 0$; nothing in the machine supplies a non-zero sum. Light carried from one link to another changes two of a body's four day sums by whole numbers, at fixed angles, $1 - \cos\theta = m^2/(p_ip_j)$ (computed exactly) \mk{CRY-1703}.
+
+\paragraph{The reading}
+'Light', 'body' and 'mass' are our names for a null vector on a link, a time-like frame and $\sqrt{-\langle v, v\rangle}$. With them the two displays say what the textbooks say of a free electron and of Compton scattering. They are kinematics: the form of E12's four links and nothing else. No rule is given by which a root gives anything off.
+
+\paragraph{What is open}
+The photon as a counted thing: a neutral null object, a rule by which a root gives it off, and the field as counts. A place for its label is given further down, where a charged root meets its opposite across levels (a reading) \mk{CRY-1932, CRY-1958}; a rule and a rate are not. With the field given there is no quantum of light, no giving off without a driving field and no line width. Whether the label-free null vector $2\,n_i$, a $\chi$ and its opposite on one link, is light is not decided. A mass that is one for the left- and the right-handed electron. General triples and fours of roots were not searched. None of this is in Lean \mk{CRY-1631, CRY-1697}; the shedding below is.
+
+\paragraph{A body gives off a frame}
+What it means for a body to give off light can be said on the links, and it is a theorem. A body is four days on four links, $v = \sum_i f_i n_i$; light is one day on one link, $c\,n_j$. A body with one day sum too large on one link sheds the excess as a lone $\chi$ on that link and is the lighter body that is left:
+
+\[v = v' + c\,n_j \ \Longrightarrow\ m^2 - m'^2 = 2c\,p_j = 2m\omega, \qquad p_j = T - f_j, \quad \omega = -\frac{\langle v, c\,n_j\rangle}{m} .\]
+
+Here $p_j$ is the sum of the other three day sums and $\omega$ the light's frequency as the body sees it. This is the relation for a body at rest that gives off light and recoils. The body left is lighter exactly when $c\,p_j > 0$, and the mass is unchanged exactly when $c = 0$ or $p_j = 0$: the free body of the paragraph above. A ladder of day sums $F, F+1, F+2, F+3$ has $4m^2 = 3T^2 - 20$ with $T = 4F + 6$, and raising its first day sum by 4 gives the ladder of $F + 1$ turned, so shedding 4 lowers $T$ by 4. All of this is proved in Lean for whole day sums, with no hypothesis \mk{CRY-1705}.
+
+On the frames of the 240 roots (the turn of four in the standard order) the census is also in Lean: exactly 608 ordered pairs of frames differ on exactly one link, always by $c = \pm 4$, with $m^2(a) - m^2(b) = 2c\,(T(a) - f_j(a))$; 144 of them are sheddings between two time-like frames with the body after lighter, 36 on each link, down the levels $|T| = 18, 14, 10, 6$ with $m^2 = 238, 142, 70, 22$; and 64 more go from $|T| = 6$ down to a fifth step, $|T| = 2$, where $m^2 = -2$ and the frame is space-like, 16 on each link \mk{CRY-1838, CRY-1721}. Computed, not in Lean: in 52 of the 144 the body keeps its kind, charge and colour, in 92 its charge or kind changes; 96 further pairs go from $T = 4$ to $T = 0$; 94 time-like frames can shed nothing, and the longest chain has three steps \mk{CRY-1705}. A body can thus shed into a space-like frame; what a space-like frame is, is open. The census is of frames, not a rule: why a body sheds a link is open (blank 74) \mk{CRY-1838}.
+
+The reading: light is a lone chronon $\chi$, one frame, from where a body sheds it until it meets another. What is open is which sheddings are light as it is seen (the 52 that keep the charge are the candidates), bodies of more than one root, and a rate.
+
+\paragraph{A place for the photon's label}
+The photon is not among the 240 roots, and the stack of frames gives its label a place. With E8's bracket on the levels of the stack (the standard affine one, with central term $K$; not derived from the tick), for all 240 roots, on the seven pairs of levels checked,
+
+\[\big[e_{a + m\delta},\ e_{-a + m'\delta}\big] = -\big(h_a\,t^{\,m + m'} + m\,\delta_{m+m',0}\,K\big) :\]
+
+a root that meets its opposite on another level leaves its own Cartan direction $h_a$ on the level $m + m'$. With $Q_{\rm dir}$ the direction of electric charge, of squared length $\tfrac43$,
+
+\[h_a = \tfrac34\,Q(a)\,Q_{\rm dir} + (\text{a part at right angles}), \qquad \text{share along the charge} = \frac{3\,Q(a)^2}{8} :\]
+
+$\tfrac38$ for a right-handed electron's root, a charged lepton-doublet root and the W's root, $\tfrac16$ and $\tfrac1{24}$ for up and down quarks, $0$ for the twenty movers, the neutral doublet roots and the gluons; 194 roots are charged, 46 are not. The $\tfrac38$ is the textbook normalisation of $SU(5)$, that of $\sin^2\theta_W = \tfrac38$, not ours. The level's vector $\delta$ is null and at right angles to E8, and $m\delta = -m\,n_1$: one null link of E12, where a day on one link was read as light (computed exactly) \mk{CRY-1932}. What a root sheds when it only changes level is $k\delta$ itself, which every tick fixes: no bits and no charge \mk{CRY-1930}.
+
+That the photon is made where a charged root meets its opposite is a reading, and the share $\tfrac{3Q^2}{8}$ is not something we add \mk{CRY-1958}. The limit is that all eight Cartan directions sit on the same null link, so E12 does not single out the charge among them. Which level a body sheds, and whether it is the 4 of the sheddings above, is not computed. That a meeting is the bracket is a reading, and whether the lone $\chi$ on one link and the shed $k\delta$ are one light the structure does not decide.
+
+The movers have neutral directions of their own. With $P_k = h_k - \tfrac15\sum_j h_j$ for the five places $h_k$, a mover $h_i - h_j$ meeting its opposite leaves $P_i - P_j$: no part along the charge, and on the twenty doublet roots read as nucleons in the section on the nucleus it reads the pair of places, $+1$, $-1$ or $0$ on 6, 6 and 8 of them \mk{CRY-1933}. Whether these four directions are a particle, for which nothing observed stands, or what an observer reads as position, is an open question. On a cluster of nucleon roots the charge direction only counts the charge, and it is a scalar of every $so(3)$ of the places: inside E8 it is no operator of spin one, and that no single photon passes between two states of spin 0 is not obtained there \mk{CRY-1951}.

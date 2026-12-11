@@ -1,0 +1,5 @@
+'Physics.Attach.Batch26.ComplementOfE8.changeUA_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.ComplementOfE8.complement_U_plus_A_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.ComplementOfE8.e12_complement_join' depends on axioms: [propext, Classical.choice, Quot.sound]

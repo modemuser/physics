@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tower, E0 to E10</title>
+<style>
+:root{
+  --bg:#f6f5f0; --panel:#ffffff; --ink:#1d1d1b; --soft:#5f5f59; --line:#d9d7cf;
+  --dot:#a9a8a0; --six:#b77900; --pick:#c8324a; --lit:#1f6f5c; --litbg:#e3f1ec; --tag:#7a5a00; --tagbg:#f6ecd0;
+  --bar:#3b6ea5; --barneg:#b0562f;
+  --m2:#0b5d4b; --m1:#5aa892; --m0:#a9a8a0; --n1:#e0a272; --n2:#9c3f12;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141513; --panel:#1d1f1c; --ink:#e9e7df; --soft:#a3a299; --line:#34362f;
+    --dot:#5b5d56; --six:#e3ae3f; --pick:#ff6b81; --lit:#7fd1b9; --litbg:#1c2f2a; --tag:#e9c96a; --tagbg:#33290f;
+    --bar:#7fb0e6; --barneg:#e69a72;
+    --m2:#5fd3b3; --m1:#2d8a72; --m0:#5b5d56; --n1:#b8693c; --n2:#ffa56a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141513; --panel:#1d1f1c; --ink:#e9e7df; --soft:#a3a299; --line:#34362f;
+  --dot:#5b5d56; --six:#e3ae3f; --pick:#ff6b81; --lit:#7fd1b9; --litbg:#1c2f2a; --tag:#e9c96a; --tagbg:#33290f;
+  --bar:#7fb0e6; --barneg:#e69a72;
+  --m2:#5fd3b3; --m1:#2d8a72; --m0:#5b5d56; --n1:#b8693c; --n2:#ffa56a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;padding:16px}
+main{max-width:1080px;margin:0 auto}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-0.01em}
+h2{font-size:16px;margin:0 0 10px}
+p{margin:0 0 10px}
+.soft{color:var(--soft)}
+.small{font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;font-size:11px;line-height:1.5;padding:0 6px;border-radius:9px;background:var(--tagbg);color:var(--tag);vertical-align:1px}
+.tag.ok{background:var(--litbg);color:var(--lit)}
+button,select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 9px}
+button{cursor:pointer}
+select{max-width:100%}
+button:hover{border-color:var(--soft)}
+button.on{border-color:var(--pick);box-shadow:inset 0 0 0 1px var(--pick)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+/* tower */
+.storey{display:grid;grid-template-columns:36px 84px minmax(0,1fr) 34px;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:7px;margin-bottom:4px}
+.storey.lit{background:var(--litbg);border-color:var(--lit)}
+.storey .e{font-weight:600}
+.storey .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.storey .c{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.storey .r{font-size:12.5px;color:var(--soft);min-width:0}
+/* roof */
+svg{display:block;width:100%;height:auto}
+.ring{fill:none;stroke:var(--line);stroke-width:0.004}
+.d{fill:var(--dot);cursor:pointer}
+.d.up{fill:var(--six)}
+.d.down{fill:none;stroke:var(--six);stroke-width:0.008}
+.trail{fill:none;stroke:var(--pick);stroke-width:0.006;opacity:.45}
+.pick{fill:var(--pick)}
+.halo{fill:none;stroke:var(--pick);stroke-width:0.01}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--soft);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+/* info */
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+td{padding:3px 6px 3px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+td:first-child{color:var(--soft);white-space:nowrap;width:1%}
+.num{font-variant-numeric:tabular-nums}
+.bars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:6px 0 2px}
+.barbox{position:relative;height:64px;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.barbox .mid{position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--line)}
+.barbox .fill{position:absolute;left:18%;right:18%;background:var(--bar)}
+.barbox .fill.neg{background:var(--barneg)}
+.barlab{font-size:11.5px;text-align:center;font-variant-numeric:tabular-nums}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:11.5px;color:var(--soft);text-align:center}
+.four span{border-top:2px solid var(--line);padding-top:2px}
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+@media (max-width:600px){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.frame{border:1px solid var(--line);border-radius:7px;padding:4px;min-width:0}
+.frame.now{border-color:var(--pick)}
+.frame .cap{font-size:11px;line-height:1.3;color:var(--soft);text-align:center;overflow-wrap:anywhere}
+.frame .cap b{color:var(--ink);font-weight:600}
+.six{display:flex;flex-wrap:wrap;gap:5px}
+.six button{font-size:12.5px;padding:3px 7px}
+.signs{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--soft)}
+
+/* stack and web */
+.q{border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:0 0 10px;color:var(--soft);font-style:italic}
+.dm2{fill:var(--m2)} .dm1{fill:var(--m1)} .dm0{fill:var(--m0)} .dn1{fill:var(--n1)} .dn2{fill:var(--n2)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.mini7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mini{border:1px solid var(--line);border-radius:6px;padding:2px;min-width:0}
+.mini.now{border-color:var(--pick);box-shadow:inset 0 0 0 1px var(--pick)}
+.mini .cap{font-size:11px;text-align:center;color:var(--soft)}
+.runstrip{display:grid;gap:3px;margin:6px 0}
+.tk{border:1px solid var(--line);border-radius:5px;text-align:center;font-size:12px;padding:3px 0;font-variant-numeric:tabular-nums}
+.tk.r{background:var(--litbg);border-color:var(--lit);color:var(--lit)}
+.tk.m{background:var(--tagbg);border-color:var(--six);color:var(--tag)}
+input[type=range]{width:100%;max-width:340px;padding:0}
+.tablewrap{overflow-x:auto}
+table.cnt td,table.cnt th{padding:4px 8px;border:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.cnt th{color:var(--soft);font-weight:500;background:transparent}
+table.cnt td.z{color:var(--soft)}
+table.cnt td.e8{background:var(--litbg)}
+.curves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:600px){.curves{grid-template-columns:minmax(0,1fr)}}
+.curve{border:1px solid var(--line);border-radius:8px;padding:6px;min-width:0}
+.curve svg{width:100%;height:auto}
+.axis{stroke:var(--line);stroke-width:1;fill:none}
+.cl{fill:none;stroke-width:2}
+.big{font-size:20px;font-weight:600}
+.pairs{font-variant-numeric:tabular-nums}
+
+/* the standard model panels */
+.smwrap{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;align-items:start}
+.smside{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}
+@media (max-width:940px){.smwrap{grid-template-columns:minmax(0,1fr)}.smside{position:static;max-height:none;order:-1}}
+h3{font-size:14px;margin:14px 0 6px}
+.putin{border-left:3px solid var(--six);padding:2px 0 2px 10px;margin:0 0 10px;background:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.chip{font-size:12.5px;padding:3px 8px;text-align:left;line-height:1.35}
+.chip.on,button.cellb.on{border-color:var(--pick);box-shadow:inset 0 0 0 1px var(--pick)}
+.detail{margin:8px 0 0}
+table.lst{font-size:12.5px;min-width:560px}
+table.lst td,table.lst th{padding:3px 8px 3px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+table.lst th{color:var(--soft);font-weight:500;white-space:nowrap}
+table.lst td:first-child{width:auto;color:inherit}
+table.lst tr[data-root]{cursor:pointer}
+table.lst tr.sel td{background:var(--litbg)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.nw{white-space:nowrap}
+table.mt{font-size:13px;min-width:520px}
+table.mt th,table.mt td{border:1px solid var(--line);padding:4px 6px;text-align:center;vertical-align:middle}
+table.mt th{font-weight:500;color:var(--soft)}
+table.mt th.rl,table.mt td.rl{text-align:left;color:inherit;white-space:normal;width:auto}
+table.mt td:first-child{width:auto;white-space:normal}
+button.cellb{min-width:34px;padding:2px 6px;font-variant-numeric:tabular-nums}
+.sub{display:block;font-size:11px;color:var(--soft);font-weight:400;line-height:1.3}
+table.g5{border-collapse:separate;border-spacing:0;font-size:12px;width:auto}
+table.g5 th,table.g5 td{border:1px solid var(--line);padding:0;text-align:center;font-weight:500;min-width:30px;width:auto;white-space:nowrap}
+table.g5 th{background:transparent;color:var(--soft);padding:2px 4px;font-size:11px}
+table.g5 td:first-child{color:inherit;width:auto}
+table.g5 td.gc{cursor:pointer;height:26px;font-variant-numeric:tabular-nums}
+table.g5 td.gc.m{background:var(--litbg);color:var(--lit)}
+table.g5 td.gc.x{background:var(--tagbg);color:var(--tag)}
+table.g5 td.gc.sel{outline:2px solid var(--pick);outline-offset:-2px}
+table.g5 td.gd{color:var(--dot);background:transparent}
+table.g5 .sl{border-left:3px solid var(--ink)}
+table.g5 .st{border-top:3px solid var(--ink)}
+.fa{color:var(--bar)} .fb{color:var(--barneg)} .ra{color:var(--lit)} .rb{color:var(--pick)}
+.slots span{margin:0 1px}
+.g5box{margin:0 0 14px}
+.otab{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}
+.otab td{overflow-wrap:anywhere;white-space:normal!important}
+.otab td:first-child{width:52%}
+.otab td{padding:4px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.otab td:last-child{font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.g5cap{font-size:12.5px;margin:2px 0 4px}
+.card .nm{font-weight:600;margin:0 0 6px}
+.card table td:first-child{width:auto;white-space:normal;padding-right:8px}
+.swm{display:inline-block;width:12px;height:12px;border:1px solid var(--line);vertical-align:-2px;margin-right:4px}
+a{color:inherit}
+nav.jump a{color:var(--soft);margin-right:12px;font-size:13px}
+ul{margin:0 0 6px 18px;padding:0}
+li{margin:0 0 4px}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <div>
+    <h1>The tower, E0 to E10</h1>
+    <p class="soft">the framework is E0, the χ is E1, the ρ (the holon) is E8. Put something in and look at it on the roof; then stack the frames (E9) and look at the web (E10).</p>
+    <nav class="jump"><a href="#e01">E0 and E1</a><a href="#roofpanel">the roof</a><a href="#sm">the standard model</a><a href="#bystorey">storey by storey</a><a href="#fives">the two fives</a><a href="#dayorder">the order of the mirrors</a><a href="#day">a day</a><a href="#stack">E9, the stack</a><a href="#web">E10, the web</a></nav>
+  </div>
+  <button id="theme" class="small" type="button">light / dark</button>
+</div>
+
+<div class="panel small">
+  <b>How to read this page.</b> The counts, the storeys, the wires and the mirrors are E8's own and are checked against the Lean files
+  (<span id="nass"></span> asserts in <code>tower/checks.py</code>; <span id="nass2"></span> more for E0, E9 and E10 in <code>tower/checks_stack.py</code>, against <code>Zero</code>, <code>Nine</code>, <code>Ten</code>, <code>SpaceTwo</code>, <code>Time</code> and run 1346). Everything marked <span class="tag">put in</span> is a reading: which nodes are colour or weak,
+  which combination is the electric charge, the names, the choice of frame. E8 itself and the order of its nodes are put in too.
+  <b>The machine's step is not known.</b> The days below are candidates to look at: a guide, not a result. Nothing here comes from bits and ticks. Our picture of the whole, in his words: <i>"E8 is just a machine which ticks. And every day it projects a new frame into the roof."</i>
+</div>
+
+
+<div class="panel" id="e01">
+  <h2>E0 and E1: the One, and the χ</h2>
+  <div class="grid">
+    <div>
+      <p><b>E0</b> is the storey with no node: it holds no root, nothing is told apart. It is the One. <span class="tag">put in: a name</span></p>
+      <p><b>E1</b> adds one node and with it exactly one root and its opposite: the χ and its opposite. <span class="tag ok">Zero, Chi</span> The first ceiling (the coefficient on node 1) is +1 on the χ and −1 on its opposite.</p>
+      <p class="small soft">Below, a run of ticks, each showing the χ or its opposite. That a tick shows a root of E1 at all, and which of the two is the bit and which the tick, are <span class="tag">put in</span>. ω is the share of ticks showing the χ, α the share showing its opposite (a naming).</p>
+      <div class="row">
+        <label class="small" for="runn">ticks in the run</label>
+        <select id="runn"><option value="3">3</option><option value="6">6</option><option value="12" selected>12</option></select>
+        <label class="small" for="runk">ticks showing the χ: <b id="runkv" class="num"></b></label>
+      </div>
+      <input id="runk" type="range" min="0" max="12" value="8" aria-label="how many of the ticks show the χ">
+    </div>
+    <div>
+      <div class="runstrip" id="runstrip"></div>
+      <table id="e01t"></table>
+    </div>
+  </div>
+  <p class="small soft" style="margin-top:8px">Shown in Lean for every run: α + ω = 1, the mean of the first ceiling is ω − α, and 4αω = 1 − mean². At a third and two thirds the product αω is 2/9; at all χ or all opposite it is nothing and the mean is +1 or −1.</p>
+</div>
+
+<div class="grid" id="roofpanel">
+  <div>
+    <div class="panel">
+      <h2>The tower: E0 to E10</h2>
+      <div id="tower"></div>
+      <p class="small soft" style="margin-top:8px">A storey is lit when the dot is made of its nodes only. The number at the right is the dot's ceiling for the step into that storey (its coefficient on the new node). The names of the floors are ours. E9 and E10 are below on this page.</p>
+    </div>
+    <div class="panel">
+      <h2>Put in</h2>
+      <p class="small soft">(a) One χ in at E1, read as E1's own root.</p>
+      <div class="row" id="pa"></div>
+      <p class="small soft">(b) One χ in at E1, read as something smaller than a root. <span class="tag">a reading</span></p>
+      <div class="row" id="pb"></div>
+      <p class="small soft">(c) Five in: the five wires of storey 5, their even choices of sign: the sixteen. Names <span class="tag">put in</span></p>
+      <div class="six" id="pc"></div>
+      <p class="small soft" style="margin-top:10px">Or any one of the 240: click a dot on the roof, or give its number.</p>
+      <div class="row"><input id="num" type="number" min="0" max="239" value="0" style="width:84px" aria-label="number of the root, 0 to 239"><button id="go" type="button">show</button></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel">
+      <h2>The roof: the 240 as dots</h2>
+      <svg id="roof" viewBox="-1.12 -1.12 2.24 2.24" role="img" aria-label="The 240 roots of E8 in the flat picture: eight rings of thirty"></svg>
+      <div class="legend">
+        <span><i style="background:var(--pick)"></i>the dot</span>
+        <span><i style="background:var(--six)"></i>the sixteen</span>
+        <span><i style="border:2px solid var(--six)"></i>its mirror sixteen</span>
+        <span><i style="background:var(--dot)"></i>other roots</span>
+      </div>
+      <p class="small soft" style="margin-top:6px">The flat picture is the plane in which E8's own turn is a rotation by a thirtieth: eight rings of 30. The plane was found numerically from the turn's matrix and is used for drawing only.</p>
+    </div>
+    <div class="panel">
+      <h2 id="what">The dot</h2>
+      <table id="info"></table>
+      <div class="small soft" style="margin-top:10px">Its eight wire values on the roof (frame <span class="tag">put in</span>)</div>
+      <div class="bars" id="bars"></div>
+      <div class="bars" id="barlabs" style="margin-top:0"></div>
+      <div class="four"><span>first four of wires</span><span>second four of wires</span></div>
+    </div>
+    <div class="panel card" id="cardroofbox">
+      <h2>As the standard model sees it</h2>
+      <div id="cardroof"></div>
+    </div>
+  </div>
+</div>
+
+
+<div class="smwrap" id="smwrap">
+<div>
+
+<div class="panel" id="sm">
+  <h2>All of E8 as the standard model sees it</h2>
+  <p>The 248 states of E8 are the 240 roots and 8 wires. Sorted by colour, weak and hypercharge they fall into <b>99 multiplets</b>, and each root lies in exactly one. Click a count to list its roots (coefficients on the eight nodes, the name, charge, storey, slab, block and the root's place on the two fives); click a root in a list, in a table or on the roof to open its card on the right. This is structure only: what is there, where it sits in the tower, what it is called, what is left over.</p>
+  <div class="putin small"><b>What is put in.</b> E8 and the order of its nodes; that nodes 1 and 3 are colour and node 2 weak; the first reading of hypercharge (reading A) and the charge as weak plus hypercharge; which four copies are called matter and which their mirrors; the names of the sixteen's members; the numbering and sign of the room's five places; for the day, that a day is thirty turns of the nine mirrors and the order those mirrors are taken in. Everything else on these panels is counted from E8. <span class="tag">read hostile on 28 Nov (the second read of the atlas day)</span></div>
+  <div class="putin small" id="standing"><b>What the read found about standing.</b> Nearly all of the tables on these panels are the known breaking-up of E8 (into SU(5) by SU(5), into SO(10) by SU(4), and the chain of storeys of the grand-unified books), made exact on the tower's node order. The part that is the tower's own is the day: what it reads on the two fives, and how it depends on the order of the mirrors (panel "The day, and the order of the mirrors").</div>
+
+  <h3>The carriers: three multiplets</h3>
+  <div class="tablewrap"><table class="mt" id="smcar"></table></div>
+  <div class="detail" id="smcard1"></div>
+
+  <h3>Matter: four copies of the sixteen</h3>
+  <p class="small">Each copy is 16 roots with 16 named members. The tower reads three of the four copies as generations; status there: our reading. The other four copies are these with every root turned over (the negatives). On the map a χ is a root with its opposite, so a copy and its mirror are 16 χ.</p>
+  <div class="row small"><span>show:</span><button type="button" id="mtA" class="on">the four copies</button><button type="button" id="mtB">their mirrors, every root turned over</button></div>
+  <div class="tablewrap"><table class="mt" id="smmat"></table></div>
+  <p class="small soft" id="smmatnote"></p>
+  <div class="detail" id="smcard2"></div>
+  <p class="small soft" style="margin-top:8px"><b>The census by nodes 6, 7 and 8.</b> The 240 fall into exactly 27 sets by their coefficients on those three nodes: 40 with all three nought (storey 5), the eight copies of 16, six tens, and twelve single roots: 40 + 128 + 60 + 12. Each ten is the sum of one pair of the four copies; each single root carries one copy onto another, one root for each ordered pair (proven in Lean, Physics/Particles/Census, Physics/Particles/ThreeAndTheFourth). Inside a copy the 16 roots are weak (a half or nought) × half block × a four: 2 × 2 × 4, and each of the four boxes holds exactly 4. The hub puts three copies at levels 0 to 3 and the fourth at minus 6 to minus 3 (the mirrors the opposite).</p>
+  <div class="small">The twelve that carry one copy onto another (row copy onto column copy; click a number):</div>
+  <div class="tablewrap"><table class="mt" id="smcarry" style="min-width:0"></table></div>
+
+  <h3>Everything else: 48 multiplets, 104 roots and 4 wires</h3>
+  <p class="small soft">Grouped as run 1369 groups them. None of it lies in a copy.</p>
+  <div id="smoth"></div>
+  <div class="detail" id="smcard3"></div>
+</div>
+
+<div class="panel" id="bystorey">
+  <h2>Storey by storey</h2>
+  <p class="small soft">What each storey of the tower brings, in these terms. A multiplet is complete at the storey where its last root arrives, and first appears where its first root arrives. The 8 wires are there from the start. Click a chip to list its roots.</p>
+  <div id="smstor"></div>
+  <div class="detail" id="smcard4"></div>
+</div>
+
+<div class="panel" id="fives">
+  <h2>The two fives</h2>
+  <p class="small">The forces' storey (storey 4) has five slots: colour takes slots 0, 1, 2 and weak slots 3, 4. The room, the 20 roots that colour, weak and hypercharge leave alone, has five places of its own. The 248 is then one table: the forces' own 20 roots and 4 wires, the room's own 20 roots and 4 wires, and four sets of 50 roots, and every pair (a slot or slots on the forces' side, a place or places on the room's side) holds exactly one root. The grids show the root's storey; click a square for its root and its name. <span class="tag">numbering of the room's places by arrival, the room's sign and the slots' order are a naming, put in</span></p>
+  <p class="small"><b>The hub's cut.</b> The hub splits the forces' five as 3 + 2 (<span class="fa">colour</span>, <span class="fb">weak</span>) and the room's five as 4 + 1 (<span class="ra">places 0 to 3</span>, <span class="rb">place 4</span>), exactly, on all 240 roots. A thick line in a grid separates the groups of the cut; the slot numbers carry its colours. Grid colours: <span class="swm" style="background:var(--litbg)"></span>a copy of the sixteen <span class="swm" style="background:var(--tagbg)"></span>a mirror copy, no colour: everything else.</p>
+  <div id="smg5"></div>
+  <p class="small soft">The four sets of 50 are 10 by 5 or 5 by 10 grids (a pair or a triple of slots on the forces' side, a place or a pair, triple or four of places on the room's side), not 5 by 5; the two sets of 20 are 5 by 5 with the diagonal empty, the 4 wires standing for it. The four copies of the sixteen are the room's places 1 to 4 (arriving at slabs 6, 7, 8, 8); place 0 is the ten of slab 5 that belongs to no copy.</p>
+</div>
+
+<div class="panel" id="dayorder">
+  <h2>The day, and the order of the mirrors <span class="tag">the day is put in; the readings are computed here</span></h2>
+  <p class="small">A day is thirty turns of all nine mirrors: the eight nodes' and the closing node's <span class="tag">put in</span>. It moves every root by a whole number of frames, its pairing with one vector β, the <b>day's vector</b> (not a root, square 30). The order the nine mirrors are taken in changes the day. It depends only on which way each of the diagram's eight joins is taken (which node of the join comes first), so there are <b>256 different days</b>, one for each way of orienting the joins, all of square 30 (run 1387). Until 28 Nov this page used one of them, the two classes (the hub's first), without saying so, while the Lean file Turn and the runs use the tower's numbering. Pick one of four named orders below; the rest of the page does not change, except that a root's card shows the frames the picked day moves it. Sign: a root moves by +⟨α, β⟩ frames, and the points move by minus β (run 1387 lists the points' displacement, the negative of β).</p>
+  <div class="row small" id="orderpick"></div>
+  <p class="small soft" id="ordertext"></p>
+  <div class="tablewrap"><table class="otab" id="ordertab"></table></div>
+  <p class="small soft">What every one of the 256 days shares (run 1387, computed): on the forces' five the weak pair reads nought and plus or minus 3 and the colours an even ladder of step 2; on the room's five the readings are the ladder −2 to 2 with place 0 at an end; the four copies' mean frames are −3/2, −1/2, 1/2, 3/2 in some order. What varies is one yes or no for each join; the joins to nodes 2 and 5 together decide which weak slot reads nought. The put-in charge reads −1, −1, −1, 3, 0 on the slots, so it is blind to slot 4.</p>
+</div>
+
+</div>
+<div class="smside">
+  <div class="panel card" id="cardbox">
+    <h2>A root: name and address</h2>
+    <div id="cardsm"></div>
+    <div class="row small" style="margin-top:8px"><label for="cnum">root number</label><input id="cnum" type="number" min="0" max="239" value="0" style="width:84px"><button id="cgo" type="button">show</button></div>
+  </div>
+</div>
+</div>
+
+<div class="panel" id="day">
+  <h2>A day <span class="tag">candidates: a guide, not a result</span></h2>
+  <div class="row">
+    <select id="step" aria-label="candidate step"></select>
+    <button id="play" type="button">play</button>
+    <button id="one" type="button">one day</button>
+    <button id="reset" type="button">back to day 0</button>
+  </div>
+  <p id="count" class="num"></p>
+  <p id="stepnote" class="small soft"></p>
+  <div class="strip" id="strip"></div>
+  <p class="small soft" style="margin-top:8px">The strip keeps the last eight frames side by side: the stack of frames is the straight, the turn within a frame is the coil.</p>
+</div>
+
+<div class="panel" id="stack">
+  <h2>E9: the stack of frames</h2>
+  <p class="q">"The stack of E8 frames is the straight line, and the coils around it are the days ticking in the tower." (28 Nov)</p>
+  <p>E9 is E8 with one more node, the closing node. <span class="tag ok">Nine</span> Its form is never negative and is nought along exactly one direction, the straight: the marks of the top root (2, 3, 4, 6, 5, 4, 3, 2) with 1 on the closing node, adding to 30. Every root of E9 is <b>(α, n)</b>: one of E8's 240 roots α and a whole number n, the frame number. So there is exactly one E8 of 240 roots for each whole number. Reading the frame number as "the day's frame" is our picture <span class="tag">put in</span>.</p>
+  <p><b>A shift here</b> is by one chosen root r <span class="tag">put in: which root, and that a shift is a day</span>. It sends (α, n) to (α, n + ⟨α, r⟩), where ⟨α, r⟩ is the pairing of the two roots. Colour of each dot below: where the shift sends it. The day's vector β (panel "The day, and the order of the mirrors") is not a root, so this panel cannot shift by it yet; in this panel r is a root and β is never used.</p>
+
+  <div class="grid">
+    <div>
+      <div class="row small">
+        <span>The day's shift:</span>
+        <button id="shTop" type="button">the top root</button>
+        <button id="shDot" type="button">the followed dot's own root</button>
+      </div>
+      <div class="row small">
+        <label for="shNum">or root number</label>
+        <input id="shNum" type="number" min="0" max="239" value="239" style="width:84px">
+        <button id="shGo" type="button">use</button>
+      </div>
+      <div class="row small">
+        <label for="shMode">each day:</label>
+        <select id="shMode"><option value="same">the same shift</option><option value="seq">a different root each day (fixed seed, put in)</option></select>
+      </div>
+      <div class="row small">
+        <span>A click on a dot sets:</span>
+        <button id="clkDot" type="button" class="on">the dot followed</button>
+        <button id="clkSh" type="button">the day's shift</button>
+      </div>
+      <svg id="sroof" viewBox="-1.12 -1.12 2.24 2.24" role="img" aria-label="The 240 roots of one frame, coloured by how many frames the day's shift moves each"></svg>
+      <div class="legend" id="slegend"></div>
+    </div>
+    <div>
+      <table id="sinfo"></table>
+      <div class="small soft" style="margin:10px 0 4px">Where the straight and the coil meet: a machine tick is a day and a tick within it (put in: the day length d)</div>
+      <div class="row small">
+        <label for="dlen">day length d</label>
+        <select id="dlen"><option value="6">6 (the ring of three)</option><option value="24" selected>24 (the tower's day)</option><option value="30">30 (E8's own turn)</option></select>
+      </div>
+      <div class="row">
+        <button id="sTick" type="button">one tick</button>
+        <button id="sDay" type="button">one day</button>
+        <button id="sPlay" type="button">play</button>
+        <button id="sReset" type="button">back to start</button>
+      </div>
+      <svg id="coil" viewBox="0 0 340 120" role="img" aria-label="Ring of the ticks within a day, and the frame number against the day"></svg>
+      <p class="small soft">Left: the tick within the day (the coil, it comes back every day). Right: the frame number against the day (the straight).</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:12px">The frames, side by side</h2>
+  <p class="small soft">Seven frames around the dot's current one. Each frame holds all 240 roots; the dot followed lives in exactly one of them.</p>
+  <div class="mini7" id="mini7"></div>
+  <h2 style="margin-top:12px">The slideshow so far</h2>
+  <div class="strip" id="sstrip"></div>
+  <p class="small soft" style="margin-top:8px">One picture a day: the frame the dot is in that day. Under a shift by a root the dot keeps its place in the flat picture and only its frame number changes: it climbs, stays or falls by a constant step a day when the same shift is used.</p>
+</div>
+
+<div class="panel" id="web">
+  <h2>E10: the web</h2>
+  <p class="q">"Oh, E9 is not a branching structure. Causal graph. What is E10 then?" (28 Nov)</p>
+  <p>E10 is E9 with a tenth node hanging on the closing node. <span class="tag ok">Ten</span> The ten-node form has determinant −1 and is E8 together with one plane of the shape 2ab. Of a vector, call the tenth node's coefficient its <b>level</b> and the closing coefficient less the level its <b>frame</b>. Then
+  <b>length = (E8's length of its E8 part) − 2 × level × frame</b>. At level 0 the second term is nothing: that is E9, a line of identical frames. At level 1 and above each step of the frame takes 2 × level away from the length, so lengths of nought and below nought appear. This is the first storey at which the diagram's form is not positive, in exactly one direction.</p>
+  <p class="small soft">The roots at level l and frame a are the E8 vectors of length 2(1 + l·a); there are 240·σ₃(1 + l·a) of them (σ₃: the sum of the cubes of the divisors; 1 where 1 + l·a is nought; none below). Counted by run 1346 in this window and checked here against the formula; <b>not</b> proved in Lean. The formula is the count of E8's vectors of each length, 240σ₃(m), checked to length 14.</p>
+  <div class="tablewrap"><table class="cnt" id="webt"></table></div>
+
+  <h2 style="margin-top:14px">How many roots can be reached</h2>
+  <p class="small soft">Starting from the 240 roots of one frame, the roots reachable in k mirror steps (E8 with 8 mirrors, E9 with 9, E10 with 10). Run 1346, computed; the first steps are recomputed exactly here.</p>
+  <div class="curves" id="curves"></div>
+  <p class="big" style="margin:8px 0 2px">E8 stops, E9 adds, E10 multiplies.</p>
+  <p class="small soft" id="growthnote"></p>
+  <p class="small soft">No claim is made here about what the negative direction is. Our rule stands: it is not called time, and the three kinds of vector (positive, nought, negative length) are not called a cone.</p>
+</div>
+
+<div class="panel small">
+  <h2>What this cannot do yet</h2>
+  <ul>
+    <li>It has no rule for a day. Each candidate is a piece of E8 that the Lean files already hold; none is derived. In the stack a day is a shift by a root: that a day is such a shift, and which root, is put in; the Lean file says only that the next frame can differ from the last by one of 240 shifts.</li>
+    <li>The stack and the web are counts of the diagram's roots. That the frames are the machine's days, and what a frame holds, are our picture and not shown.</li>
+    <li>It has no space and no time of its own. The eight wires are a frame at the roof; that a frame is a place is the map's reading.</li>
+    <li>The names (electron, neutrino, quarks) are a table put in on the sixteen. They carry structure only: which of five signs are plus.</li>
+    <li>The standard-model panels are labels laid on E8 and counted from it. Which node is colour or weak, the charge, which four copies are matter, the names of the sixteen's members, and the numbering of the room's places are put in; that three of the four copies are generations is the tower's reading. No masses, no Higgs story, no comparison with measurements.</li>
+    <li>The day is thirty turns of the nine mirrors, put in; which order the mirrors are taken in is put in too (256 days, one for each orientation of the diagram's joins). Nothing here says which order, if any, the machine uses; "out from the hub" is the one the diagram itself names.</li>
+    <li>Where a day moves the dot off the 240, the dot is still a point of the lattice the roots span, but no longer a root.</li>
+  </ul>
+  <p class="soft">Runs 1345 and 1349. Package <code>tower/</code> (<code>stack.py</code> is new), page built by <code>sims/run1349/run.py</code>. Local page: nothing is loaded from anywhere.</p>
+</div>
+</main>
+
+<script id="data" type="application/json">/*DATA*/null</script>
+<script>
+(function(){
+"use strict";
+var D = JSON.parse(document.getElementById("data").textContent);
+var NS = "http://www.w3.org/2000/svg";
+function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; }
+function sv(tag, attrs){ var e = document.createElementNS(NS, tag); for(var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+//PURE-BEGIN
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a||1; }
+function frac(n,d){ if(n===0) return "0"; var g=gcd(n,d); n/=g; d/=g; if(d<0){n=-n;d=-d;} return d===1 ? String(n) : n+"/"+d; }
+function pairR(D,a,b){ var s=0; for(var i=0;i<8;i++) for(var j=0;j<8;j++) s += a[i]*D.cartan[i][j]*b[j]; return s; }
+function moveCounts(D,bi){ var c={"-2":0,"-1":0,"0":0,"1":0,"2":0}; for(var i=0;i<D.roots.length;i++) c[String(pairR(D,D.roots[i],D.roots[bi]))]++; return c; }
+function sigma3(m){ var s=0; for(var d=1; d<=m; d++) if(m%d===0) s += d*d*d; return s; }
+function rootsAt(l,a){ var m=1+l*a; if(m<0) return 0; if(m===0) return 1; return 240*sigma3(m); }
+function runOf(k,n){ var r=[]; for(var i=0;i<n;i++) r.push(Math.floor((i+1)*k/n) > Math.floor(i*k/n)); return r; }
+function shares(k,n){ return {alpha:frac(n-k,n), omega:frac(k,n), sum:frac(n,n), mean:frac(2*k-n,n), four:frac(4*k*(n-k),n*n), onemean:frac(n*n-(2*k-n)*(2*k-n),n*n), product:frac(k*(n-k),n*n)}; }
+function dayTick(d,t){ return [Math.floor(t/d), t%d]; }
+function seqRoots(count){ var x=1349, o=[]; for(var i=0;i<count;i++){ x = (Math.imul(x,1103515245)+12345) & 0x7fffffff; o.push((x>>>8)%240); } return o; }
+//PURE-END
+
+// state: doubled node coordinates (whole numbers), so that halves can be put in
+var idx = {};
+D.roots.forEach(function(r,i){ idx[r.map(function(x){return 2*x;}).join(",")] = i; });
+function dbl(r){ return r.map(function(x){return 2*x;}); }
+function rootIndex(v){ var i = idx[v.join(",")]; return i === undefined ? -1 : i; }
+function proj(v){ var x=0,y=0; for(var i=0;i<8;i++){ x += v[i]/2*D.g[i][0]; y += v[i]/2*D.g[i][1]; } return [x,-y]; }
+function wires4(v){ var w=[]; for(var k=0;k<8;k++){ var s=0; for(var i=0;i<8;i++) s += v[i]*D.B[i][k]; w.push(s); } return w; } // four times the wire value
+function square4(v){ var s=0; for(var i=0;i<8;i++) for(var j=0;j<8;j++) s += v[i]*D.cartan[i][j]*v[j]; return s; } // four times the square
+function top(v){ var t=0; for(var j=0;j<8;j++) if(v[j]!==0) t=j+1; return t; }
+function applyStep(S, v){ var o=[]; for(var i=0;i<8;i++){ var s=2*S.t[i]; for(var k=0;k<8;k++) s += S.M[i][k]*v[k]; o.push(s);} return o; }
+function same(a,b){ for(var i=0;i<8;i++) if(a[i]!==b[i]) return false; return true; }
+function shortLabel(v){
+  var i = rootIndex(v);
+  if(i < 0) return "off the 240";
+  if(D.up[i]) return D.up[i].name;
+  if(D.down[i]) return "minus " + D.down[i];
+  return "slab " + top(v);
+}
+function longLabel(v){
+  var i = rootIndex(v);
+  if(i < 0){
+    var whole = v.every(function(x){return x%2===0;});
+    return "Not one of the 240 (square " + frac(square4(v),4) + "); " + (whole ? "a point of the lattice the roots span" : "not in the lattice the roots span; twice it is");
+  }
+  if(D.up[i]) return "Root " + i + ": one of the sixteen, " + D.long[D.up[i].name] + " (" + D.up[i].name + ")";
+  if(D.down[i]) return "Root " + i + ": the mirror sixteen, minus the " + D.long[D.down[i]];
+  return "Root " + i + ": a root of slab " + top(v);
+}
+
+var READ = [
+ null,
+ ["E1", "the χ: node 1, two roots (the χ and its opposite).", "colour's first node"],
+ ["E2", "the latch: node 2 stands apart from node 1.", "weak"],
+ ["E3", "the triangle: node 3 joins node 1, six roots.", "colour"],
+ ["E4", "the hub: node 4, the only node with three neighbours; five slots.", "hypercharge is the hub's ceiling"],
+ ["E5", "the four: a frame of five wires fits, signed pairs of five.", "three wires colour, two weak"],
+ ["E6", "the sixteen: slab 6 is the sixteen and its mirror.", "one generation, names"],
+ ["E7", "the families: six roots of the second four appear.", null],
+ ["E8", "ρ, the holon, the roof: a frame of eight wires fits; the closing node hangs here.", "the frame is a place"]
+];
+
+var start = dbl(D.roots[D.electron]), cur = start.slice(), day = 0, hist = [], timer = null, stepId = 0, period = null;
+
+// ---- tower
+var towerBox = document.getElementById("tower"), rows = [];
+function extraRow(e, count, text, tagText, href){
+  var r = el("div","storey");
+  r.appendChild(el("div","e",e)); r.appendChild(el("div","n num",count));
+  var rd = el("div","r"); var a = el("a","",text); if(href) a.setAttribute("href",href); rd.appendChild(a); rd.appendChild(document.createTextNode(" "));
+  if(tagText) rd.appendChild(el("span","tag",tagText));
+  r.appendChild(rd); r.appendChild(el("div","c","")); towerBox.appendChild(r); return r;
+}
+extraRow("E10","the web","the tenth node, on the closing node: one direction of negative length","","#web");
+extraRow("E9","240 a frame","the closing node: one E8 for every whole number, along one direction of length nought","","#stack");
+for(var n=8;n>=1;n--){
+  var r = el("div","storey");
+  r.appendChild(el("div","e",READ[n][0]));
+  r.appendChild(el("div","n num",D.storeys[n] + " (+" + D.slabs[n] + ")"));
+  var rd = el("div","r"); rd.appendChild(document.createTextNode(READ[n][1] + " "));
+  if(READ[n][2]){ rd.appendChild(el("span","tag","put in: " + READ[n][2])); }
+  r.appendChild(rd);
+  r.appendChild(el("div","c",""));
+  towerBox.appendChild(r); rows[n] = r;
+}
+extraRow("E0","0","the One: no node, nothing told apart","put in: a name","#e01");
+
+// ---- roof
+var roof = document.getElementById("roof");
+var world = sv("g",{}); roof.appendChild(world);
+var radii = {};
+D.roots.forEach(function(r,i){ var p = proj(dbl(r)); radii[D.ring[i]] = Math.hypot(p[0],p[1]); });
+Object.keys(radii).forEach(function(k){ world.appendChild(sv("circle",{cx:0,cy:0,r:radii[k],"class":"ring"})); });
+var trail = sv("polyline",{"class":"trail",points:""}); world.appendChild(trail);
+D.roots.forEach(function(r,i){
+  var p = proj(dbl(r));
+  var c = sv("circle",{cx:p[0].toFixed(5),cy:p[1].toFixed(5),r:(D.up[i]||D.down[i])?0.024:0.014,"class":"d"+(D.up[i]?" up":"")+(D.down[i]?" down":"")});
+  var t = sv("title",{}); t.textContent = "root " + i + ": " + shortLabel(dbl(r)); c.appendChild(t);
+  c.addEventListener("click", function(){ pick(dbl(r)); });
+  world.appendChild(c);
+});
+var halo = sv("circle",{r:0.052,"class":"halo"}), dot = sv("circle",{r:0.03,"class":"pick"});
+world.appendChild(halo); world.appendChild(dot);
+
+// ---- pickers
+function addBtn(box, label, v, sub){
+  var b = el("button", "", label); b.type = "button";
+  if(sub){ b.appendChild(document.createTextNode(" ")); b.appendChild(el("span","signs",sub)); }
+  b.addEventListener("click", function(){ pick(v); });
+  box.appendChild(b); return b;
+}
+addBtn(document.getElementById("pa"), "the root of node 1", dbl(D.roots[D.e1]));
+addBtn(document.getElementById("pa"), "its negative", dbl(D.roots[D.e1neg]));
+addBtn(document.getElementById("pb"), "half the root of node 1", [1,0,0,0,0,0,0,0]);
+addBtn(document.getElementById("pb"), "one wire of storey 2's own frame", [1,1,0,0,0,0,0,0]);
+addBtn(document.getElementById("pb"), "one wire of the roof's frame (wire 1)", D.uP[0]);
+addBtn(document.getElementById("pb"), "the roof's last wire (wire 8)", D.uP[7]);
+Object.keys(D.up).map(Number).sort(function(a,b){ return D.up[a].plus.length - D.up[b].plus.length || a-b; }).forEach(function(i){
+  var s = ""; for(var k=0;k<5;k++) s += (D.up[i].plus.indexOf(k)>=0 ? "+" : "−");
+  addBtn(document.getElementById("pc"), D.up[i].name, dbl(D.roots[i]), s);
+});
+document.getElementById("go").addEventListener("click", function(){
+  var i = Math.max(0, Math.min(239, parseInt(document.getElementById("num").value,10) || 0)); pick(dbl(D.roots[i]));
+});
+
+// ---- day
+var sel = document.getElementById("step");
+D.steps.forEach(function(S,i){ var o = el("option","",S.label); o.value = i; sel.appendChild(o); });
+var NOTE = {
+ turn:"Proven of it: its 15th power is minus the identity (Roof file). Every root comes back after 30 days. Its mirrors are taken in the two-class order (the hub's class first), the order of tower/days.py; the panel \"The day, and the order of the mirrors\" lists other orders.",
+ place:"Proven of it: it is the map's place rule on the eight wires (the bridge file). Two days bring any dot back.",
+ shift:"Adds the top root each day. The dot leaves the 240 and does not come back: the straight line with no coil.",
+ nine:"The eight mirrors, then the closing node's mirror placed one step out. An addition of this run. The dot drifts: a turn and a shift together. The eight are taken in the two-class order (the hub's class first), one of 256 possible days; see the panel on the order of the mirrors.",
+ triangle:"The mirrors of nodes 3 and 1. Three days bring any dot back; a dot blind to colour does not move.",
+ ring_tick:"Proven of it: on colour's six roots it is one tick of the ring of three (Triangle file). Six days.",
+ mass:"Proven of it: it pairs the sixteen with charge nought (Sixteen file). Two days."
+};
+function findPeriod(){
+  var S = D.steps[stepId], v = start.slice();
+  for(var n=1;n<=120;n++){ v = applyStep(S, v); if(same(v,start)) return n; }
+  return null;
+}
+function resetDay(){ stop(); cur = start.slice(); day = 0; hist = [{v:cur.slice(), day:0}]; period = findPeriod(); render(); }
+function pick(v){ start = v.slice(); resetDay(); var ri = rootIndex(v); if(ri >= 0) showCard(ri); }
+function advance(){ cur = applyStep(D.steps[stepId], cur); day++; hist.push({v:cur.slice(), day:day}); if(hist.length > 40) hist.shift(); render(); }
+function stop(){ if(timer){ clearInterval(timer); timer = null; } document.getElementById("play").textContent = "play"; }
+document.getElementById("play").addEventListener("click", function(){
+  if(timer){ stop(); return; }
+  timer = setInterval(advance, 650); this.textContent = "pause";
+});
+document.getElementById("one").addEventListener("click", function(){ stop(); advance(); });
+document.getElementById("reset").addEventListener("click", resetDay);
+sel.addEventListener("change", function(){ stepId = +sel.value; resetDay(); });
+document.getElementById("theme").addEventListener("click", function(){
+  var r = document.documentElement, darkNow = r.getAttribute("data-theme") ? r.getAttribute("data-theme")==="dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  r.setAttribute("data-theme", darkNow ? "light" : "dark");
+});
+
+function rowTd(table, a, b, tag){
+  var tr = el("tr"); tr.appendChild(el("td","",a)); var td = el("td","num",b);
+  if(tag){ td.appendChild(document.createTextNode(" ")); td.appendChild(el("span","tag",tag)); }
+  tr.appendChild(td); table.appendChild(tr);
+}
+function render(){
+  var v = cur, i = rootIndex(v), t = top(v);
+  // tower
+  for(var n=1;n<=8;n++){
+    rows[n].className = "storey" + (t <= n ? " lit" : "");
+    rows[n].lastChild.textContent = frac(v[n-1],2);
+  }
+  // roof
+  var p = proj(v), rad = Math.hypot(p[0],p[1]), far = rad;
+  hist.forEach(function(h){ var q = proj(h.v); far = Math.max(far, Math.hypot(q[0],q[1])); });
+  var sc = far > 1.02 ? 1.02/far : 1;
+  world.setAttribute("transform","scale(" + sc.toFixed(5) + ")");
+  dot.setAttribute("cx",p[0]); dot.setAttribute("cy",p[1]); halo.setAttribute("cx",p[0]); halo.setAttribute("cy",p[1]);
+  trail.setAttribute("points", hist.map(function(h){ var q = proj(h.v); return q[0].toFixed(5)+","+q[1].toFixed(5); }).join(" "));
+  // info
+  document.getElementById("what").textContent = longLabel(v);
+  var T = document.getElementById("info"); T.textContent = "";
+  rowTd(T, "on the eight nodes", "(" + v.map(function(x){return frac(x,2);}).join(", ") + ")");
+  rowTd(T, "first storey that holds it", t ? "E" + t + (i>=0 ? " (slab " + t + ")" : "") : "none");
+  var w = wires4(v), touched = w.filter(function(x){return x!==0;}).length;
+  var f1 = w.slice(0,4).some(function(x){return x!==0;}), f2 = w.slice(4).some(function(x){return x!==0;});
+  rowTd(T, "wires touched", touched + " of 8" + (f1&&f2 ? ": both fours" : f1 ? ": the first four only" : f2 ? ": the second four only" : ""));
+  if(i>=0 && D.up[i]){ var s=""; for(var k=0;k<5;k++) s += (D.up[i].plus.indexOf(k)>=0?"+":"−") + " "; rowTd(T, "five signs (slots 0 to 4)", s.trim()); }
+  rowTd(T, "electric charge", frac(3*v[1]-4*v[3]+3*v[4],6), "put in");
+  rowTd(T, "weak (T3)", frac(2*v[1]-v[3],4), "put in");
+  rowTd(T, "hypercharge, reading A", frac(6*v[4]-5*v[3],12), "put in");
+  rowTd(T, "hypercharge, reading B", frac(-5*v[3],12), "put in");
+  rowTd(T, "colour (pairings with nodes 1, 3)", frac(2*v[0]-v[2],2) + ", " + frac(2*v[2]-v[0]-v[3],2), "put in");
+  // bars
+  var B = document.getElementById("bars"), L = document.getElementById("barlabs"); B.textContent = ""; L.textContent = "";
+  w.forEach(function(x){
+    var box = el("div","barbox"); box.appendChild(el("div","mid"));
+    var val = Math.max(-1, Math.min(1, x/4)), f = el("div","fill" + (val<0?" neg":""));
+    if(val >= 0){ f.style.bottom = "50%"; f.style.height = (val*46) + "%"; } else { f.style.top = "50%"; f.style.height = (-val*46) + "%"; }
+    box.appendChild(f); B.appendChild(box); L.appendChild(el("div","barlab",frac(x,4)));
+  });
+  // day
+  var S = D.steps[stepId];
+  var c = "Day " + day + ". ";
+  if(period) c += "This dot comes back after " + period + (period===1 ? " day (it does not move)." : " days: place " + (day % period) + " of " + period + " in the turn.");
+  else c += "This dot does not come back (looked 120 days ahead).";
+  document.getElementById("count").textContent = c;
+  document.getElementById("stepnote").textContent = NOTE[S.id] || "";
+  var strip = document.getElementById("strip"); strip.textContent = "";
+  hist.slice(-8).forEach(function(h, k, arr){
+    var fr = el("div","frame" + (k===arr.length-1 ? " now" : ""));
+    var q = proj(h.v), r = Math.hypot(q[0],q[1]), s = r > 1.02 ? 1.02/r : 1;
+    var m = sv("svg",{viewBox:"-1.12 -1.12 2.24 2.24"}), g = sv("g",{transform:"scale(" + s.toFixed(5) + ")"});
+    Object.keys(radii).forEach(function(key){ g.appendChild(sv("circle",{cx:0,cy:0,r:radii[key],"class":"ring","style":"stroke-width:0.012"})); });
+    g.appendChild(sv("circle",{cx:q[0],cy:q[1],r:0.085/s,"class":"pick"}));
+    m.appendChild(g); fr.appendChild(m);
+    var cap = el("div","cap"); cap.appendChild(el("b","","day " + h.day)); cap.appendChild(el("br")); cap.appendChild(document.createTextNode(shortLabel(h.v)));
+    fr.appendChild(cap); strip.appendChild(fr);
+  });
+  if(i>=0) document.getElementById("num").value = i;
+}
+// ================= E0 and E1: a run of ticks
+var runk = document.getElementById("runk"), runn = document.getElementById("runn");
+function drawRun(){
+  var n = +runn.value; runk.max = n; if(+runk.value > n) runk.value = n;
+  var k = +runk.value;
+  document.getElementById("runkv").textContent = k + " of " + n;
+  var run = runOf(k,n), box = document.getElementById("runstrip"); box.textContent = "";
+  box.style.gridTemplateColumns = "repeat(" + (n === 12 ? 6 : n) + ",minmax(0,1fr))";
+  run.forEach(function(b){ box.appendChild(el("div","tk " + (b ? "r" : "m"), b ? "+χ" : "−χ")); });
+  var sh = shares(k,n), T = document.getElementById("e01t"); T.textContent = "";
+  rowTd(T, "α: share showing the opposite", sh.alpha);
+  rowTd(T, "ω: share showing the χ", sh.omega);
+  rowTd(T, "α + ω", sh.sum, "proven for every run");
+  rowTd(T, "mean of the first ceiling", sh.mean, "= ω − α, proven");
+  rowTd(T, "4 α ω", sh.four);
+  rowTd(T, "1 − mean²", sh.onemean, "equal, proven");
+  rowTd(T, "α ω", sh.product);
+}
+runk.addEventListener("input", drawRun);
+runn.addEventListener("change", function(){ var n = +runn.value; runk.value = Math.round(2*n/3); drawRun(); });
+
+// ================= E9: the stack
+var TOPI = rootIndex(dbl(D.theta)), SEQ = seqRoots(400);
+var S = {tr: D.electron, sh: TOPI, mode: "same", clk: "dot", t: 0, d: 24, fr: [0], timer: null};
+var COLS = {"2":"dm2","1":"dm1","0":"dm0","-1":"dn1","-2":"dn2"};
+function shiftIdx(day){ return S.mode === "seq" ? SEQ[day % SEQ.length] : S.sh; }
+function gOf(day){ return pairR(D, D.roots[S.tr], D.roots[shiftIdx(day)]); }
+function frameAt(day){ while(S.fr.length <= day) S.fr.push(S.fr[S.fr.length-1] + gOf(S.fr.length-1)); return S.fr[day]; }
+function resetStack(){ sStop(); S.t = 0; S.fr = [0]; renderStack(); }
+var sroof = document.getElementById("sroof"), sworld = sv("g",{}); sroof.appendChild(sworld);
+Object.keys(radii).forEach(function(k){ sworld.appendChild(sv("circle",{cx:0,cy:0,r:radii[k],"class":"ring"})); });
+var sdots = D.roots.map(function(r,i){
+  var p = proj(dbl(r)), c = sv("circle",{cx:p[0].toFixed(5),cy:p[1].toFixed(5),r:0.016,"class":"dm0",style:"cursor:pointer"});
+  c.addEventListener("click", function(){
+    showCard(i);
+    if(S.clk === "dot"){ S.tr = i; } else { S.sh = i; S.mode = "same"; document.getElementById("shMode").value = "same"; document.getElementById("shNum").value = i; }
+    resetStack();
+  });
+  sworld.appendChild(c); return c;
+});
+var shHalo = sv("circle",{r:0.05,fill:"none","stroke-width":0.012,"stroke-dasharray":"0.03 0.02",style:"stroke:var(--ink)"});
+var trHalo = sv("circle",{r:0.055,"class":"halo"}), trDot = sv("circle",{r:0.03,"class":"pick"});
+sworld.appendChild(shHalo); sworld.appendChild(trHalo); sworld.appendChild(trDot);
+function sStop(){ if(S.timer){ clearInterval(S.timer); S.timer = null; } document.getElementById("sPlay").textContent = "play"; }
+function sAdv(k){ S.t += k; renderStack(); }
+document.getElementById("sTick").addEventListener("click", function(){ sStop(); sAdv(1); });
+document.getElementById("sDay").addEventListener("click", function(){ sStop(); sAdv(S.d); });
+document.getElementById("sPlay").addEventListener("click", function(){
+  if(S.timer){ sStop(); return; }
+  S.timer = setInterval(function(){ sAdv(S.d); }, 650); this.textContent = "pause";
+});
+document.getElementById("sReset").addEventListener("click", resetStack);
+document.getElementById("dlen").addEventListener("change", function(){ S.d = +this.value; resetStack(); });
+document.getElementById("shTop").addEventListener("click", function(){ S.sh = TOPI; S.mode = "same"; document.getElementById("shMode").value = "same"; document.getElementById("shNum").value = TOPI; resetStack(); });
+document.getElementById("shDot").addEventListener("click", function(){ S.sh = S.tr; S.mode = "same"; document.getElementById("shMode").value = "same"; document.getElementById("shNum").value = S.tr; resetStack(); });
+document.getElementById("shGo").addEventListener("click", function(){ var i = Math.max(0, Math.min(239, parseInt(document.getElementById("shNum").value,10) || 0)); S.sh = i; S.mode = "same"; document.getElementById("shMode").value = "same"; resetStack(); });
+document.getElementById("shMode").addEventListener("change", function(){ S.mode = this.value; resetStack(); });
+function setClk(w){ S.clk = w; document.getElementById("clkDot").className = w === "dot" ? "on" : ""; document.getElementById("clkSh").className = w === "sh" ? "on" : ""; }
+document.getElementById("clkDot").addEventListener("click", function(){ setClk("dot"); });
+document.getElementById("clkSh").addEventListener("click", function(){ setClk("sh"); });
+
+function miniSvg(dotsToo){
+  var m = sv("svg",{viewBox:"-1.12 -1.12 2.24 2.24"});
+  if(dotsToo) D.roots.forEach(function(r){ var p = proj(dbl(r)); m.appendChild(sv("circle",{cx:p[0].toFixed(4),cy:p[1].toFixed(4),r:0.03,"class":"dm0"})); });
+  else Object.keys(radii).forEach(function(k){ m.appendChild(sv("circle",{cx:0,cy:0,r:radii[k],"class":"ring","style":"stroke-width:0.012"})); });
+  return m;
+}
+function sgn(g){ return g > 0 ? "up " + g : g < 0 ? "down " + (-g) : "stays"; }
+function renderStack(){
+  var day = Math.floor(S.t / S.d), tick = S.t % S.d, n = frameAt(day), si = shiftIdx(day), g = gOf(day);
+  var mc = moveCounts(D, si);
+  // big picture
+  D.roots.forEach(function(r,i){ var m = pairR(D, D.roots[i], D.roots[si]); sdots[i].setAttribute("class", COLS[String(m)]); sdots[i].setAttribute("r", Math.abs(m) === 2 ? 0.03 : 0.017); });
+  var p = proj(dbl(D.roots[S.tr])), q = proj(dbl(D.roots[si]));
+  trDot.setAttribute("cx",p[0]); trDot.setAttribute("cy",p[1]); trHalo.setAttribute("cx",p[0]); trHalo.setAttribute("cy",p[1]);
+  shHalo.setAttribute("cx",q[0]); shHalo.setAttribute("cy",q[1]);
+  var lg = document.getElementById("slegend"); lg.textContent = "";
+  [["2","up two frames"],["1","up one"],["0","stay"],["-1","down one"],["-2","down two"]].forEach(function(x){
+    var sp = el("span"); var sw = sv("svg",{viewBox:"0 0 10 10",width:11,height:11,style:"display:inline-block;width:11px;height:11px;vertical-align:-1px;margin-right:5px"}); sw.appendChild(sv("circle",{cx:5,cy:5,r:5,"class":COLS[x[0]]}));
+    sp.appendChild(sw); sp.appendChild(document.createTextNode(x[1] + " (" + mc[x[0]] + ")")); lg.appendChild(sp);
+  });
+  var sp2 = el("span"); sp2.textContent = "ringed dashed: the day's shift root; red: the dot followed"; lg.appendChild(sp2);
+  // info
+  var T = document.getElementById("sinfo"); T.textContent = "";
+  rowTd(T, "the dot followed", "root " + S.tr + ": " + shortLabel(dbl(D.roots[S.tr])));
+  rowTd(T, "the day's shift root", "root " + si + ": " + shortLabel(dbl(D.roots[si])) + (si === TOPI ? " (the top root)" : ""), "put in");
+  rowTd(T, "it moves this dot", sgn(g) + (Math.abs(g) === 1 ? " frame" : g === 0 ? "" : " frames") + " a day", "pairing " + g);
+  rowTd(T, "all 240 under this shift", mc["2"] + " up two, " + mc["1"] + " up one, " + mc["0"] + " stay, " + mc["-1"] + " down one, " + mc["-2"] + " down two");
+  rowTd(T, "machine tick t", S.t + " = day " + day + ", tick " + tick + " of " + S.d);
+  rowTd(T, "the dot is now (α, n)", "n = " + n + " (the frame number)");
+  // coil and straight
+  var cs = document.getElementById("coil"); cs.textContent = "";
+  var d = S.d;
+  for(var i = 0; i < d; i++){
+    var a = 2*Math.PI*i/d - Math.PI/2;
+    cs.appendChild(sv("circle",{cx:(60 + 44*Math.cos(a)).toFixed(2),cy:(60 + 44*Math.sin(a)).toFixed(2),r:i === tick ? 5 : 2.6,"class":i === tick ? "pick" : "d"}));
+  }
+  var tx = sv("text",{x:60,y:64,"text-anchor":"middle","font-size":13,fill:"currentColor"}); tx.textContent = tick; cs.appendChild(tx);
+  var X0 = 135, X1 = 330, Y0 = 108, Y1 = 12, days = Math.max(day, 6), lo = 0, hi = 0, k;
+  for(k = 0; k <= day; k++){ lo = Math.min(lo, frameAt(k)); hi = Math.max(hi, frameAt(k)); }
+  if(hi - lo < 4){ hi = lo + 4; }
+  function X(dd){ return X0 + (X1 - X0) * dd / days; }
+  function Y(v){ return Y0 + (Y1 - Y0) * (v - lo) / (hi - lo); }
+  cs.appendChild(sv("line",{x1:X0,y1:Y(0),x2:X1,y2:Y(0),"class":"axis"}));
+  cs.appendChild(sv("line",{x1:X0,y1:Y0,x2:X0,y2:Y1,"class":"axis"}));
+  var pts = []; for(k = 0; k <= day; k++) pts.push(X(k).toFixed(1) + "," + Y(frameAt(k)).toFixed(1));
+  cs.appendChild(sv("polyline",{points:pts.join(" "),"class":"cl",style:"stroke:var(--pick)"}));
+  cs.appendChild(sv("circle",{cx:X(day),cy:Y(n),r:3.5,"class":"pick"}));
+  var lb = sv("text",{x:X1,y:Y1 - 1,"text-anchor":"end","font-size":10,fill:"currentColor"}); lb.textContent = "frame " + n + " on day " + day; cs.appendChild(lb);
+  // seven frames
+  var m7 = document.getElementById("mini7"); m7.textContent = "";
+  for(var f = n - 3; f <= n + 3; f++){
+    var box = el("div","mini" + (f === n ? " now" : "")), ms = miniSvg(true);
+    ms.appendChild(sv("circle",{cx:p[0],cy:p[1],r:f === n ? 0.085 : 0.075,"class":f === n ? "pick" : "","fill":f === n ? "" : "none","stroke":"var(--pick)","stroke-width":0.02,opacity:f === n ? 1 : 0.5}));
+    box.appendChild(ms); box.appendChild(el("div","cap",(f === n ? "now " : "") + "frame " + f)); m7.appendChild(box);
+  }
+  // slideshow
+  var st = document.getElementById("sstrip"); st.textContent = "";
+  for(var dd = Math.max(0, day - 7); dd <= day; dd++){
+    var fr = el("div","frame" + (dd === day ? " now" : "")), ss = miniSvg(false);
+    ss.appendChild(sv("circle",{cx:p[0],cy:p[1],r:0.09,"class":"pick"}));
+    fr.appendChild(ss); var cap = el("div","cap"); cap.appendChild(el("b","","day " + dd)); cap.appendChild(el("br")); cap.appendChild(document.createTextNode("frame " + frameAt(dd))); fr.appendChild(cap); st.appendChild(fr);
+  }
+}
+
+// ================= E10: the web
+function fmt(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+(function(){
+  var T = document.getElementById("webt"), hr = el("tr"), a, l;
+  hr.appendChild(el("th","","level ↓  frame →"));
+  for(a = -2; a <= 2; a++) hr.appendChild(el("th","",String(a)));
+  T.appendChild(hr);
+  for(l = 0; l <= 3; l++){
+    var tr = el("tr"); tr.appendChild(el("th","","level " + l + (l === 0 ? " (E9)" : "")));
+    for(a = -2; a <= 2; a++){ var v = D.web.table[l][a + 2]; tr.appendChild(el("td", (l === 0 ? "e8 " : "") + (v === 0 ? "z" : ""), fmt(v))); }
+    T.appendChild(tr);
+  }
+  var cv = document.getElementById("curves");
+  function curve(title, data, kind, color, note){
+    var box = el("div","curve"); box.appendChild(el("div","small",title));
+    var W = 200, H = 110, x0 = 30, x1 = 190, y0 = 96, y1 = 10, s = sv("svg",{viewBox:"0 0 " + W + " " + H,role:"img","aria-label":title});
+    s.appendChild(sv("line",{x1:x0,y1:y0,x2:x1,y2:y0,"class":"axis"})); s.appendChild(sv("line",{x1:x0,y1:y0,x2:x0,y2:y1,"class":"axis"}));
+    var K = data.length - 1, lo, hi, ty;
+    if(kind === "flat"){ lo = 0; hi = 300; ty = function(v){ return v; }; }
+    else if(kind === "lin"){ lo = 0; hi = 2400; ty = function(v){ return v; }; }
+    else { lo = Math.log10(100); hi = Math.log10(1e7); ty = function(v){ return Math.log10(v); }; }
+    var pts = data.map(function(v,k){ return (x0 + (x1 - x0) * k / K).toFixed(1) + "," + (y0 + (y1 - y0) * (ty(v) - lo) / (hi - lo)).toFixed(1); });
+    s.appendChild(sv("polyline",{points:pts.join(" "),"class":"cl",style:"stroke:" + color}));
+    var t1 = sv("text",{x:x1,y:106,"text-anchor":"end","font-size":9,fill:"currentColor"}); t1.textContent = "k = " + K; s.appendChild(t1);
+    var t2 = sv("text",{x:x0 + 3,y:y1 + 4,"font-size":9,fill:"currentColor"}); t2.textContent = kind === "flat" ? "240" : kind === "lin" ? "2,400 (axis)" : "10 million (log axis)"; s.appendChild(t2);
+    var t3 = sv("text",{x:x1,y:y0 - 4 - (y0 - y1) * (ty(data[K]) - lo) / (hi - lo),"text-anchor":"end","font-size":9,fill:"currentColor"}); t3.textContent = fmt(data[K]); s.appendChild(t3);
+    box.appendChild(s); box.appendChild(el("div","small soft",note)); cv.appendChild(box);
+  }
+  curve("E8: stops", D.web.balls.E8, "flat", "var(--bar)", "240 at every number of steps k.");
+  curve("E9: adds", D.web.balls.E9, "lin", "var(--six)", "A line: about 16 more roots a step.");
+  curve("E10: multiplies", D.web.balls.E10, "log", "var(--pick)", "A straight rise on a log axis: each step multiplies.");
+  document.getElementById("growthnote").textContent = D.web.growth_note;
+})();
+
+
+// ================= All of E8 as the standard model sees it
+var SM = D.sm, ROWS = SM.rows;
+function coefs(i){ return "(" + D.roots[i].join(", ") + ")"; }
+function placeTxt(kind, lab, who){
+  if(kind === "set") return who + " " + lab;
+  if(kind === "pair") return who + " pair " + lab.replace("-", " minus ");
+  return who + ": nothing";
+}
+function cellTxt(c){ return c === "(24,1)" ? "(24,1), the forces' own 20 roots" : c === "(1,24)" ? "(1,24), the room's own 20 roots" : c + ", one of the four sets of 50"; }
+function markSel(i){
+  var all = document.querySelectorAll("[data-root]");
+  for(var k = 0; k < all.length; k++){
+    var e = all[k], on = (+e.getAttribute("data-root") === i);
+    if(e.tagName === "TR") e.classList.toggle("sel", on);
+    else if(e.classList.contains("gc")) e.classList.toggle("sel", on);
+  }
+}
+function fillCard(box, i){
+  var r = ROWS[i]; box.textContent = "";
+  box.appendChild(el("div","nm","Root " + i + ": " + r.name));
+  var T = el("table");
+  rowTd(T, "on the eight nodes", coefs(i));
+  rowTd(T, "storey (slab)", "E" + r.st + ", " + E_NAMES[r.st] + " (slab " + r.st + ")");
+  rowTd(T, "hub level (node 4)", String(r.hub));
+  rowTd(T, "block", r.blk);
+  rowTd(T, "multiplet", r.mult, r.mp);
+  rowTd(T, "colour (pairings with nodes 1, 3)", "(" + r.c[0] + ", " + r.c[1] + ")" + (r.col ? ", " + r.col : ""), "put in");
+  rowTd(T, "weak: 2 T3 and T3", r.w2 + " and " + r.T3, "put in");
+  rowTd(T, "hypercharge Y", r.Y, "put in");
+  rowTd(T, "electric charge Q", r.Q, "put in");
+  if(r.cp){
+    var sl = 0; ROWS.forEach(function(q){ if(q.cp && q.cp.join() === r.cp.join() && q.st > sl) sl = q.st; });
+    rowTd(T, "copy of the sixteen", "(" + r.cp.join(", ") + ") " + (r.ck === "sixteen" ? "matter" : "mirror") + ", arriving at slab " + sl);
+    if(r.mem) rowTd(T, r.ck === "sixteen" ? "member" : "member turned over", r.mem + ": " + SM.long[r.mem], "put in: names");
+  } else rowTd(T, "copy of the sixteen", "none");
+  rowTd(T, "census by nodes 6, 7, 8", r.cen);
+  var cf = D.roots[i], n6 = cf[5], p6 = cf[6], q6 = cf[7];
+  rowTd(T, "count on node 6", "(" + n6 + ", " + p6 + ", " + q6 + "): " + (n6 - p6) + ", " + (p6 - q6) + ", " + q6 + " copies of the three", "arithmetic of labels: the three copies' labels (1,0,0), (1,1,0), (1,1,1) are a basis; it does not read as made of copies for differences or for (2,1,1)");
+  var DO = D.days.orders[dayPick];
+  rowTd(T, "frames the picked day moves it", String(pairR(D, cf, DO.beta)), DO.name);
+  rowTd(T, "cell of the two fives", cellTxt(r.cell));
+  rowTd(T, "on the forces' five", placeTxt(r.fk, r.fl, "forces'"));
+  rowTd(T, "on the room's five", placeTxt(r.rk, r.rl, "room's"));
+  box.appendChild(T);
+}
+function showCard(i){
+  fillCard(document.getElementById("cardsm"), i);
+  fillCard(document.getElementById("cardroof"), i);
+  document.getElementById("cnum").value = i;
+  markSel(i);
+}
+function chooseRoot(i){ pick(dbl(D.roots[i])); }
+document.getElementById("cgo").addEventListener("click", function(){ var i = Math.max(0, Math.min(239, parseInt(document.getElementById("cnum").value,10) || 0)); chooseRoot(i); });
+
+function showList(box, title, idxs, note){
+  box.textContent = "";
+  var h = el("div","small"); h.appendChild(el("b","",title));
+  h.appendChild(document.createTextNode(" " + idxs.length + (idxs.length === 1 ? " root" : " roots") + (note ? " (" + note + ")" : "")));
+  box.appendChild(h);
+  if(!idxs.length) return;
+  var wrap = el("div","tablewrap"), t = el("table","lst"), hr = el("tr");
+  ["root","on the eight nodes","name","Q","storey (slab)","block","forces' slots","room's places"].forEach(function(x){ hr.appendChild(el("th","",x)); });
+  t.appendChild(hr);
+  idxs.slice().sort(function(a,b){ return a-b; }).forEach(function(i){
+    var r = ROWS[i], tr = el("tr");
+    tr.setAttribute("data-root", i);
+    tr.appendChild(el("td","num nw",String(i)));
+    tr.appendChild(el("td","mono nw",coefs(i)));
+    tr.appendChild(el("td","",r.name));
+    tr.appendChild(el("td","num nw",r.Q));
+    tr.appendChild(el("td","nw",r.st + " (slab " + r.st + ")"));
+    tr.appendChild(el("td","nw",r.blk));
+    tr.appendChild(el("td","mono nw",r.fk === "pair" ? r.fl.replace("-"," − ") : r.fl));
+    tr.appendChild(el("td","mono nw",r.rk === "pair" ? r.rl.replace("-"," − ") : r.rl));
+    tr.addEventListener("click", function(){ chooseRoot(i); });
+    t.appendChild(tr);
+  });
+  wrap.appendChild(t); box.appendChild(wrap);
+}
+var lastOn = {};
+function listBtn(b, boxId, title, idxs, note){
+  b.type = "button";
+  b.addEventListener("click", function(){
+    if(lastOn[boxId]) lastOn[boxId].classList.remove("on");
+    b.classList.add("on"); lastOn[boxId] = b;
+    showList(document.getElementById(boxId), title, idxs, note);
+    markSel(+document.getElementById("cnum").value);
+  });
+  return b;
+}
+var E_NAMES = ["", "the χ", "the latch", "the triangle", "the hub", "the four", "the sixteen", "the families", "the ρ"];
+
+// ---- carriers
+(function(){
+  var T = document.getElementById("smcar"), hr = el("tr");
+  ["multiplet","roots","wires","what"].forEach(function(x){ hr.appendChild(el("th","",x)); });
+  T.appendChild(hr);
+  SM.carriers.forEach(function(c){
+    var tr = el("tr"), a = el("td","rl"); a.appendChild(document.createTextNode(c.label)); a.appendChild(el("span","sub",c.rep)); tr.appendChild(a);
+    var b = el("td"); if(c.roots.length) b.appendChild(listBtn(el("button","cellb",String(c.roots.length)), "smcard1", c.label, c.roots)); else b.appendChild(document.createTextNode("0")); tr.appendChild(b);
+    tr.appendChild(el("td","num",String(c.wires)));
+    tr.appendChild(el("td","rl small",c.txt));
+    T.appendChild(tr);
+  });
+})();
+
+// ---- matter
+var matView = "A";
+function drawMat(){
+  var T = document.getElementById("smmat"); T.textContent = "";
+  var mir = matView === "B", hr = el("tr");
+  hr.appendChild(el("th","rl",mir ? "member, turned over" : "member"));
+  SM.copies.forEach(function(c){
+    var th = el("th"); var b = listBtn(el("button","cellb",(mir ? "mirror of " : "copy ") + "(" + (mir ? c.t.map(function(x){return -x;}) : c.t).join(", ") + ")"), "smcard2", (mir ? "mirror of the copy " : "the copy ") + "(" + c.t.join(", ") + ")", mir ? c.mirror_all : c.all, "16 members");
+    th.appendChild(b);
+    th.appendChild(el("span","sub","arrives at slab " + c.slab + "; room place " + c.place));
+    th.appendChild(el("span","sub","hub levels " + (mir ? (-c.hub[1]) + " to " + (-c.hub[0]) : c.hub[0] + " to " + c.hub[1])));
+    hr.appendChild(th);
+  });
+  T.appendChild(hr);
+  SM.members.forEach(function(m){
+    var tr = el("tr"), a = el("td","rl"); a.appendChild(document.createTextNode(SM.long[m] + (mir ? ", turned over" : ""))); a.appendChild(el("span","sub",m + (SM.copies[0].members[m].length === 3 ? ": three colours, alike" : ": one way")));
+    tr.appendChild(a);
+    SM.copies.forEach(function(c){
+      var ids = mir ? c.mirror_members[m] : c.members[m], td = el("td");
+      td.appendChild(listBtn(el("button","cellb",String(ids.length)), "smcard2", SM.long[m] + (mir ? ", turned over" : "") + " in " + (mir ? "the mirror of " : "") + "the copy (" + c.t.join(", ") + ")", ids));
+      tr.appendChild(td);
+    });
+    T.appendChild(tr);
+  });
+  var tr = el("tr"); tr.appendChild(el("td","rl small","all 16 (a generation's worth, one χ each)"));
+  SM.copies.forEach(function(c){ var td = el("td"); td.appendChild(el("span","num","16")); tr.appendChild(td); });
+  T.appendChild(tr);
+  document.getElementById("smmatnote").textContent = mir
+    ? "Every root of a copy turned over: its negative. A turned-over root takes the opposite colour label (a quark's colour becomes an anticolour), and its charges change sign."
+    : "Up and down are the two weak states of the doublet; the three colours of a quark are alike, which is why a quark has three roots and a lepton has one.";
+  lastOn.smcard2 = null; document.getElementById("smcard2").textContent = "";
+}
+document.getElementById("mtA").addEventListener("click", function(){ matView = "A"; this.className = "on"; document.getElementById("mtB").className = ""; drawMat(); });
+document.getElementById("mtB").addEventListener("click", function(){ matView = "B"; this.className = "on"; document.getElementById("mtA").className = ""; drawMat(); });
+drawMat();
+(function(){
+  var T = document.getElementById("smcarry"), hr = el("tr");
+  hr.appendChild(el("th","rl","copy"));
+  SM.copies.forEach(function(c){ hr.appendChild(el("th","","onto (" + c.t.join(",") + ")")); });
+  T.appendChild(hr);
+  SM.copies.forEach(function(a){
+    var tr = el("tr"); tr.appendChild(el("td","rl small","(" + a.t.join(", ") + ")"));
+    SM.copies.forEach(function(b){
+      var td = el("td");
+      if(a === b) td.appendChild(document.createTextNode("·"));
+      else {
+        var hit = SM.carry.filter(function(x){ return x.a.join() === a.t.join() && x.b.join() === b.t.join(); })[0];
+        var btn = el("button","cellb",String(hit.root)); btn.type = "button"; btn.setAttribute("data-root", hit.root); btn.addEventListener("click", function(){ chooseRoot(hit.root); }); td.appendChild(btn);
+      }
+      tr.appendChild(td);
+    });
+    T.appendChild(tr);
+  });
+})();
+
+// ---- everything else
+(function(){
+  var box = document.getElementById("smoth");
+  SM.others.forEach(function(o){
+    var d = el("div"); d.style.margin = "0 0 8px";
+    d.appendChild(el("div","","")); d.firstChild.appendChild(el("b","",o.title)); d.firstChild.appendChild(document.createTextNode(". " + o.txt));
+    d.firstChild.className = "small";
+    var chips = el("div","chips");
+    o.chips.forEach(function(c){
+      var nroots = c.roots.length, lab = c.rep + (c.n > 1 ? " × " + c.n : "") + ", " + (nroots ? nroots + (nroots === 1 ? " root" : " roots") : c.wires + " wires");
+      var b = el("button","chip",lab); b.title = c.plain;
+      if(nroots) listBtn(b, "smcard3", o.title + ": " + c.rep + (c.n > 1 ? " × " + c.n : ""), c.roots, c.plain);
+      else { b.type = "button"; b.addEventListener("click", function(){ if(lastOn.smcard3) lastOn.smcard3.classList.remove("on"); b.classList.add("on"); lastOn.smcard3 = b; var t = document.getElementById("smcard3"); t.textContent = ""; t.appendChild(el("div","small",c.plain + ": wires are the Cartan part of E8, not roots, so there is no root to list.")); }); }
+      chips.appendChild(b);
+    });
+    d.appendChild(chips); box.appendChild(d);
+  });
+})();
+
+// ---- storey by storey
+(function(){
+  var box = document.getElementById("smstor");
+  SM.by_storey.forEach(function(b){
+    var d = el("div","storey"); d.style.gridTemplateColumns = "minmax(0,1fr)"; d.style.gap = "2px"; d.style.alignItems = "start";
+    var h = el("div",""); h.appendChild(el("b","","E" + b.n + ", " + b.e)); h.appendChild(document.createTextNode(": " + b.slab + " new roots; " + b.complete_total + " of the 94 multiplets with roots are complete by now"));
+    d.appendChild(h);
+    function line(label, arr){
+      var l = el("div","small soft",label); d.appendChild(l);
+      var chips = el("div","chips");
+      if(!arr.length) chips.appendChild(el("span","small","none"));
+      arr.forEach(function(c){
+        var bt = el("button","chip",c.rep + (c.n > 1 ? " × " + c.n : "")); bt.title = c.plain;
+        listBtn(bt, "smcard4", "E" + b.n + ": " + c.rep + (c.n > 1 ? " × " + c.n : ""), c.roots, c.plain);
+        chips.appendChild(bt);
+      });
+      d.appendChild(chips);
+    }
+    line("first appear here", b.first);
+    line("become complete here", b.complete_now);
+    if(b.copies_complete.length) d.appendChild(el("div","small","copies of the sixteen complete by now: " + b.copies_complete.map(function(t){ return "(" + t.join(", ") + ")"; }).join(", ")));
+    box.appendChild(d);
+  });
+})();
+
+// ---- the day and the order of the mirrors
+function drawOrder(){
+  var O = D.days.orders[dayPick];
+  var tx = document.getElementById("ordertext"); tx.textContent = "";
+  tx.appendChild(el("b","",O.name)); tx.appendChild(document.createTextNode(": " + O.text));
+  var T = document.getElementById("ordertab"); T.textContent = "";
+  function row(a, b){ var tr = el("tr"); tr.appendChild(el("td","",a)); tr.appendChild(el("td","mono",b)); T.appendChild(tr); }
+  row("one order of the nine mirrors with this orientation (node numbers, 0 is the closing node)", O.order.join(", "));
+  row("the day's vector β on the eight nodes", "(" + O.beta.join(", ") + ")");
+  row("its square", String(O.sq));
+  row("its readings on the forces' five (slots 0 to 4; 0, 1, 2 colour, 3, 4 weak)", O.forces.join(", "));
+  row("its readings on the room's five (places 0 to 4)", O.room.join(", "));
+  row("the weak slot it reads as nought", "slot " + O.nought_slot + (O.put_in_charge_blind ? ": the slot the put-in charge is blind to" : ": not the slot the put-in charge is blind to (that is slot 4)"));
+  O.copies.forEach(function(c, k){ row("frames it moves the copy " + c.label + " at place " + c.place + " (mean over its 16 roots)", O.means[k]); });
+}
+var dayPick = 0;
+(function(){
+  var box = document.getElementById("orderpick");
+  D.days.orders.forEach(function(O, k){
+    var b = el("button", k === 0 ? "on" : "", O.name); b.type = "button"; b.setAttribute("data-order", O.key);
+    b.addEventListener("click", function(){
+      dayPick = k;
+      var all = box.querySelectorAll("button"); for(var j = 0; j < all.length; j++) all[j].className = j === k ? "on" : "";
+      drawOrder(); showCard(+document.getElementById("cnum").value || 0);
+    });
+    box.appendChild(b);
+  });
+  if(D.days.orders[0].key !== D.days.default) throw new Error("default order is not first");
+  drawOrder();
+})();
+
+// ---- the two fives
+(function(){
+  var box = document.getElementById("smg5");
+  function slotsSpan(l, cls){ var sp = el("span","slots"); l.forEach(function(x){ sp.appendChild(el("span", cls(x), String(x))); }); return sp; }
+  SM.grids.forEach(function(g){
+    var wrap = el("div","g5box"), cap = el("div","g5cap"), info = el("div","small soft","click a square");
+    cap.appendChild(el("b","",g.name)); cap.appendChild(document.createTextNode(": " + g.title));
+    wrap.appendChild(cap);
+    var fside = g.pairs ? g.side === "f" : true, rside = g.pairs ? g.side === "r" : true;
+    var colCls = g.pairs ? (g.side === "f" ? function(x){ return x < 3 ? "fa" : "fb"; } : function(x){ return x < 4 ? "ra" : "rb"; }) : function(x){ return x < 3 ? "fa" : "fb"; };
+    var rowCls = g.pairs ? colCls : function(x){ return x < 4 ? "ra" : "rb"; };
+    var tw = el("div","tablewrap"), t = el("table","g5"), hr = el("tr");
+    hr.appendChild(el("th","", g.pairs ? "i ↓  j →" : "room ↓  forces →"));
+    g.cols.forEach(function(c, k){ var th = el("th", k > 0 && g.cols[k-1].g !== c.g ? "sl" : ""); th.appendChild(slotsSpan(c.l, colCls)); hr.appendChild(th); });
+    t.appendChild(hr);
+    g.rows.forEach(function(r, ri){
+      var tr = el("tr"), th = el("th", ri > 0 && g.rows[ri-1].g !== r.g ? "st" : ""); th.appendChild(slotsSpan(r.l, rowCls)); tr.appendChild(th);
+      g.cells[ri].forEach(function(idx, ci){
+        var cls = (ri > 0 && g.rows[ri-1].g !== r.g ? "st " : "") + (ci > 0 && g.cols[ci-1].g !== g.cols[ci].g ? "sl " : "");
+        var td;
+        if(idx === null){ td = el("td", cls + "gd", "·"); }
+        else {
+          var q = ROWS[idx];
+          td = el("td", cls + "gc " + (q.ck === "sixteen" ? "m" : q.ck === "mirror" ? "x" : ""), String(q.st));
+          td.setAttribute("data-root", idx); td.title = "root " + idx + ": " + q.name;
+          td.addEventListener("click", function(){
+            info.textContent = ""; info.appendChild(el("b","","Root " + idx + " ")); info.appendChild(document.createTextNode(coefs(idx) + ": " + q.name + ". Storey " + q.st + ", hub level " + q.hub + "."));
+            chooseRoot(idx);
+          });
+        }
+        tr.appendChild(td);
+      });
+      t.appendChild(tr);
+    });
+    tw.appendChild(t); wrap.appendChild(tw); wrap.appendChild(info); box.appendChild(wrap);
+  });
+})();
+showCard(D.electron);
+
+drawRun();
+shHalo.setAttribute("r", 0.05);
+renderStack();
+window.STACK = {D:D, S:S, renderStack:renderStack, drawRun:drawRun, resetStack:resetStack};
+
+document.getElementById("nass").textContent = D.asserts;
+document.getElementById("nass2").textContent = D.asserts2;
+window.TOWER = {D:D, applyStep:applyStep, shortLabel:shortLabel, rootIndex:rootIndex, dbl:dbl, wires4:wires4, proj:proj};
+resetDay();
+})();
+</script>
+</body>
+</html>

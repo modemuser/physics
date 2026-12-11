@@ -1,0 +1,74 @@
+[
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2164
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "open_class": "lead",
+  "see": [
+   "CRY-1872",
+   "CRY-1873",
+   "CRY-1886",
+   "CRY-1890"
+  ],
+  "title": "Under E8's bracket a deuteron of nucleon roots is A2, a triton A3, and a closed four only four commuting A1: its D4 (16 closed threes) needs the place as half sum; no integer of these systems and no quadratic quantity gives the measured 1 : 3.81 : 12.72 (10,325 combinations tried, a guide)",
+  "statement": "Computed, exact (run 2164; tick's-frame labels; standard order; Frenkel and Kac's signs; 26 assertions). STRUCTURE. Products among the 20 nucleon roots of the five places: same kind +1 when the slots share a place, 0 when disjoint; p with n +1 in one slot (p - n = c), 0 with one shared place, -1 with disjoint slots (p + n = the fifth place). Systems generated under addition: d is A2 in 40 of 100 choices (30 by p + n = h, 10 by p - n = c), A1 + A1 in 60; t is A3 in 240 of 450 (4 closed threes), A2 + A1 in 150, 3 A1 in 60; of the 2025 fours 480 are D4 (24 roots, 16 closed threes; none of them closed), 960 A4 (10 threes), and the 30 closed fours generate 4 A1: 8 roots, no closed three, no bracket and no exchange pair among the members, the place not in the system. All roots in a closed four's span are D4, with the place h as half sum and 8 nucleon roots: the four and their mass partners h - a, the complementary closed four. Quadratic quantities: the two-body Casimir on a product state is sum_(i<j) <a_i,a_j> = (|sum a|^2 - 2k)/2, with exchange term +1 on every pair of product +1; its least value is -1 for d, t and He-4 alike and 0 on a closed four; K([v,v~],[v,v~]) = 2, 6, 8. GUIDE (measured values from registry/data/iaea_ground_states.csv, nothing fitted): against t/d = 3.813, He-4/d = 12.720, closed threes give 1 : 4 : 16 with the place (+4.9, +25.8 per cent) and 1 : 4 : 0 without, roots 1 : 2 : 4, Weyl orders 1 : 4 : 32; 28 quantities x 3 x 7 x 25 classes: none within 10 per cent on both ratios. NOT shown: a worth of the closed four; a four-body invariant and the Casimir's spectrum on four adjoints were not computed.",
+  "open": "The closed four's worth is not a count of roots, threes or pairs in the system it spans. Next: the two-body Casimir on the weight space 2h of four adjoints of the D4."
+ },
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2164
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "open_class": "lead",
+  "see": [
+   "CRY-1873",
+   "CRY-1884",
+   "CRY-1888",
+   "CRY-1874"
+  ],
+  "title": "Saturation in the bracket: three mutually linked roots are closed and admit no fourth; without exchange pairs a root has at most four links, and four are a closed four about its opposite; the largest sets of nucleon roots with no exchange pair are four, two of a kind: every fifth exchanges",
+  "statement": "Computed, exact (run 2164), with short arguments by hand. STRUCTURE, all of E8: three roots with product -1 two by two sum to zero (13,440 ordered triples) and no fourth root has product -1 with all three; the largest set of roots with all products in {-1, 0} has 12 members (branch and bound, complete): four orthogonal closed threes, each root linked to two; inside such a set a root's linked neighbours are mutually orthogonal and at most four, and four always sum to -2a (630 fours a root: a closed four about the opposite root, the affine D4), or exactly two when two of them are linked. Beside a closed four p + p' + n + n' = 2h a further root r has products x_i with sum x_i = 2<r,h> and sum x_i^2 <= 4: only h has +1 with all four, only -h has -1, and the roots linked to all four are the 16 half sums. Nucleon roots of the five places: each has 3 links (p + n = a place), 7 exchange partners (difference a mover or the changer), 9 orthogonal; sets with no exchange pair have at most FOUR members, two of each kind (30 closed fours with no link and 120 with one link), because two of a kind avoid exchange only on disjoint slots and five places hold two disjoint slots. Of the 16 fifth nucleon roots beside a closed four, 4 are the mass partners (products 1,1,1,-1; with the four they generate the D4), 4 have (1,1,0,0), 8 have (1,0,0,-1): each has an exchange pair with a member, and the signed pair sum rises by 2<r,h> = 0 or 2. The generated system has no such stop: five roots reach D4 or A3 + 2A1, six D5, seven E6. READING, not shown: that an exchange pair costs (its two-body Casimir is +2 or 0), which would make five nucleons not hold for the reason four fill a shell. Five places only; on eight places not computed.",
+  "open": "Whether an exchange pair costs is not shown. The same count on eight places (kinds as grades, CRY-1884) is not done."
+ },
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2164
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "open_class": "lead",
+  "see": [
+   "CRY-1894",
+   "CRY-1892",
+   "CRY-1884",
+   "CRY-1890"
+  ],
+  "title": "Between closed fours every count is pairwise: two fours at two places have 3 or 4 links and 7 or 8 exchange pairs (difference 4 = <2h, 2h'>); in the doubled raster one edge has no bracket and a triangle one; measured B - u B(He-4) follows links that lie in a triangle, not triangles (a guide)",
+  "statement": "Computed, exact (run 2164), the test proposed in run 2163. STRUCTURE. No three nucleon roots sum to zero (day sums -3), so a closed three between closed fours is a pair of members with a place, a mover or the changer. Of the 435 pairs of the 30 closed fours, 225 have no common root: at one place 15 complementary pairs (4 links, 12 exchange pairs) and 30 (2, 10); at two places 60 (4 links, 8 exchange, one further closed four in the union) and 120 (3, 7, none); always exchange minus links = <2h, 2h'> = 8 or 4. Three disjoint fours: 6 to 12 links (10 or 12 on three places), 2 or 3 further closed fours; four: 18 or 20 links, 6 further (ten closed fours on 16 roots); five disjoint do not exist (CRY-1884). So three fours carry nothing their pairs do not, and a pair is not empty. In the doubled raster (fours as pixels of 2 E8, CRY-1894) nine coarse pixels 0, 2h_1..2h_8 are mutually adjacent and u of them carry C(u,2) edges and C(u,3) closed threes: one edge has no bracket, a triangle exactly one; round a coarse triangle 0, 2h_1, 2h_2 there are 542 fine closed threes with one root on each edge (56 roots an edge). GUIDE (measured, nothing fitted): B - u B(He-4) for u = 2..10 is -0.09, 7.27, 14.44, 19.17, 28.48, 38.47, 45.41, 52.06, 59.10 MeV, ratios to carbon-12 of 1.98, 2.64, 3.92, 5.29, 6.24, 7.16, 8.12; triangles give 4 at oxygen-16 (a factor 2 over); the links of the densest cluster on the net of twelve counted only from three pixels up (0, 3, 6, 8, 12, 15, 18, 21, 25) fit within 5.5 per cent, 0.8 at oxygen. That is CRY-1892's flat link with beryllium-8 set to zero by a rule of counting that is put in; the bracket's own count (triangles) misses. NOT shown: why a lone coarse edge should carry nothing while each edge of a triangle carries one unit.",
+  "open": "The rule 'a link counts when a third pixel closes it' fits the guide and is not derived; the bracket's own count misses oxygen-16 by a factor 2."
+ }
+]

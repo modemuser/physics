@@ -1,0 +1,3 @@
+equal sharing, general 64x64 Y' (with swap): dim (1, array([-0.     ,  0.2442 ,  0.2442 ,  0.27994])) 54.63247323036194
+equal sharing, no swap: dim (1, array([-0.     ,  0.2442 ,  0.2442 ,  0.27994])) 108.91344904899597
+LxR class, equal sharing, with swap: dim (1, array([-0.     ,  0.2442 ,  0.2442 ,  0.27994])) 163.2192840576172

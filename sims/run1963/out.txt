@@ -1,0 +1,466 @@
+=== 0. The sectors ===
+  lepton (charge +1): 15 states: {'Lbar': 10, 'e^c': 5}
+  down (charge -1/3, one colour): 15 states: {'Q': 5, 'dbar': 10}
+  up (charge +2/3, one colour): 10 states: {'Q': 5, 'ubar(u)': 5}
+  neutral: 40 states: {'L': 10, 'Lbar': 10, 'nu^c/singlet': 20}
+  five chi and the ten: <neutral L on {i,j}, chi_k> = 0 for k on the pair, -1 for the three others: True
+  the 40 neutral colourless roots (ten, their opposites, 20 movers): rank of their span 5 ; closed under sums that are roots: True ; each has product -1 with [12] others: the roots of a D5 (so(10)) on the five places; the movers are its A4, the ten are its antisymmetric pairs
+
+=== 1. The complete tree-level tables: a symbol on each of the ten, on each opposite, on each of the 20 movers ===
+  lepton (charge +1): 15 x 15; nonzero 140 by amount {'mover': 80, 'k (opposite)': 30, 'h (ten)': 30}; times each amount enters {4: 20, 3: 20}; rank at generic amounts 15
+      rows Lbar x columns L: 60 entries, amounts on ['m']
+      rows Lbar x columns ebar: 30 entries, amounts on ['k']
+      rows e^c x columns L: 30 entries, amounts on ['h']
+      rows e^c x columns ebar: 20 entries, amounts on ['m']
+  down (charge -1/3, one colour): 15 x 15; nonzero 140 by amount {'mover': 80, 'h (ten)': 30, 'k (opposite)': 30}; times each amount enters {4: 20, 3: 20}; rank at generic amounts 15
+      rows Q x columns Qbar: 20 entries, amounts on ['m']
+      rows Q x columns d^c: 30 entries, amounts on ['h']
+      rows dbar x columns Qbar: 30 entries, amounts on ['k']
+      rows dbar x columns d^c: 60 entries, amounts on ['m']
+  up (charge +2/3, one colour): 10 x 10; nonzero 80 by amount {'mover': 40, 'k (opposite)': 20, 'h (ten)': 20}; times each amount enters {2: 40}; rank at generic amounts 10
+      rows Q x columns Qbar: 20 entries, amounts on ['m']
+      rows Q x columns u^c: 20 entries, amounts on ['k']
+      rows ubar(u) x columns Qbar: 20 entries, amounts on ['h']
+      rows ubar(u) x columns u^c: 20 entries, amounts on ['m']
+  neutral: 40 x 40; nonzero 480 by amount {'mover': 240, 'k (opposite)': 120, 'h (ten)': 120}; times each amount enters {12: 40}; rank at generic amounts 38; antisymmetric as a table over pairs of states: True
+      rows L x columns Lbar: 60 entries, amounts on ['m']
+      rows L x columns nu^c/singlet: 60 entries, amounts on ['k']
+      rows Lbar x columns L: 60 entries, amounts on ['m']
+      rows Lbar x columns nu^c/singlet: 60 entries, amounts on ['h']
+      rows nu^c/singlet x columns L: 60 entries, amounts on ['k']
+      rows nu^c/singlet x columns Lbar: 60 entries, amounts on ['h']
+      rows nu^c/singlet x columns nu^c/singlet: 120 entries, amounts on ['m']
+  (h: one of the ten; k: its opposite; m: a mover; each entry is +- one amount; the same amount in several entries is forced equal up to that sign)
+  the 5 x 10 lepton table E (rows e^c at 1..X; columns the charged doublet member on the ten pairs ['12', '13', '14', '1X', '23', '24', '2X', '34', '3X', '4X'] ):
+      ['0', '0', '0', '0', 'h4X', '-h3X', '-h34', 'h2X', 'h24', '-h23']
+      ['0', '-h4X', '-h3X', 'h34', '0', '0', '0', '-h1X', 'h14', 'h13']
+      ['h4X', '0', 'h2X', 'h24', '0', 'h1X', 'h14', '0', '0', 'h12']
+      ['-h3X', 'h2X', '0', '-h23', '-h1X', '0', 'h13', '0', '-h12', '0']
+      ['-h34', '-h24', '-h23', '0', '-h14', '-h13', '0', '-h12', '0', '0']
+  the 5 x 5 up-type table U (rows Q at 1..X, columns u^c at 1..X; amounts k on the opposites):
+      ['0', '-k12', 'k13', 'k14', 'k1X']
+      ['k12', '0', 'k23', '-k24', 'k2X']
+      ['-k13', '-k23', '0', 'k34', 'k3X']
+      ['-k14', 'k24', '-k34', '0', '-k4X']
+      ['k1X', 'k2X', 'k3X', '-k4X', '0']
+  STRUCTURE: with S = sum of the ten squared amounts and A = U with every opposite carrying its root's amount (k_P = h_P):
+     E E^T = S - A A^T up to signs of the rows:  lepton True  down True ;  A is antisymmetric up to signs of rows and columns: True
+     mass^2 of the up type: x (x^2 - S x + P)^2 = 0: True ;  of the lepton and down type: (x - S)(x^2 - S x + P)^2 = 0: True
+     P = h12**2*h34**2 + h12**2*h3X**2 + h12**2*h4X**2 - 2*h12*h13*h24*h34 + 2*h12*h13*h2X*h3X - 2*h12*h14*h23*h34 - 2*h12*h14*h2X*h4X - 2*h12*h1X*h23*h3X - 2*h12*h1X*h24*h4X + h13**2*h24**2 + h13**2*h2X**2 + h13**2*h4X**2 + 2*h13*h14*h23*h24 + 2*h13*h14*h3X*h4X - 2*h13*h1X*h23*h2X - 2*h13*h1X*h34*h4X + h14**2*h23**2 + h14**2*h2X**2 + h14**2*h3X**2 + 2*h14*h1X*h24*h2X - 2*h14*h1X*h34*h3X + h1X**2*h23**2 + h1X**2*h24**2 + h1X**2*h34**2 + h23**2*h4X**2 - 2*h23*h24*h3X*h4X - 2*h23*h2X*h34*h4X + h24**2*h3X**2 + 2*h24*h2X*h34*h3X + h2X**2*h34**2
+     P = sum over the five places k of Pf_k^2, Pf_k the Pfaffian (h_ij h_lm - h_il h_jm + h_im h_jl) of the four other places, after the signs {'12': 1, '13': 1, '14': 1, '1X': 1, '23': 1, '24': -1, '2X': 1, '34': -1, '3X': -1, '4X': 1} on the amounts: True
+     so with s1 >= s2 >= 0, s1^2 + s2^2 = S, s1 s2 = sqrt(P):   up type: s1, s1, s2, s2, 0;   lepton and down type: sqrt(s1^2 + s2^2), s1, s1, s2, s2;
+     on the same five tens, ten by ten:  (up)^2 + (down or lepton)^2 = S
+
+=== 2. P1: an amount v on {4,X} only ===
+  lepton (charge +1): 15 x 15, nonzero entries 3, rank 3
+     rows ['e1'] x columns ['L-23']: mass^2 = x: -v**2 + x = 0
+     rows ['e2'] x columns ['L-13']: mass^2 = x: -v**2 + x = 0
+     rows ['e3'] x columns ['L-12']: mass^2 = x: -v**2 + x = 0
+     with no entry at all: rows ['Lb+12', 'Lb+13', 'Lb+14', 'Lb+1X', 'Lb+23', 'Lb+24', 'Lb+2X', 'Lb+34', 'Lb+3X', 'Lb+4X', 'e4', 'eX']; columns ['L-14', 'L-1X', 'L-24', 'L-2X', 'L-34', 'L-3X', 'L-4X', 'eb1', 'eb2', 'eb3', 'eb4', 'ebX']
+  down (charge -1/3, one colour): 15 x 15, nonzero entries 3, rank 3
+     rows ['Q1'] x columns ['dc23']: mass^2 = x: -v**2 + x = 0
+     rows ['Q2'] x columns ['dc13']: mass^2 = x: -v**2 + x = 0
+     rows ['Q3'] x columns ['dc12']: mass^2 = x: -v**2 + x = 0
+     with no entry at all: rows ['Q4', 'QX', 'db12', 'db13', 'db14', 'db1X', 'db23', 'db24', 'db2X', 'db34', 'db3X', 'db4X']; columns ['Qb1', 'Qb2', 'Qb3', 'Qb4', 'QbX', 'dc14', 'dc1X', 'dc24', 'dc2X', 'dc34', 'dc3X', 'dc4X']
+  up (charge +2/3, one colour): 10 x 10, nonzero entries 2, rank 2
+     rows ['ub4'] x columns ['QbX']: mass^2 = x: -v**2 + x = 0
+     rows ['ubX'] x columns ['Qb4']: mass^2 = x: -v**2 + x = 0
+     with no entry at all: rows ['Q1', 'Q2', 'Q3', 'Q4', 'QX', 'ub1', 'ub2', 'ub3']; columns ['Qb1', 'Qb2', 'Qb3', 'uc1', 'uc2', 'uc3', 'uc4', 'ucX']
+  neutral: 40 x 40, nonzero entries 12, rank 12
+     rows ['Lb014'] x columns ['NX>1']: mass^2 = x: -v**2 + x = 0
+     rows ['Lb01X'] x columns ['N4>1']: mass^2 = x: -v**2 + x = 0
+     rows ['Lb024'] x columns ['NX>2']: mass^2 = x: -v**2 + x = 0
+     rows ['Lb02X'] x columns ['N4>2']: mass^2 = x: -v**2 + x = 0
+     rows ['Lb034'] x columns ['NX>3']: mass^2 = x: -v**2 + x = 0
+     rows ['Lb03X'] x columns ['N4>3']: mass^2 = x: -v**2 + x = 0
+     rows ['N4>1'] x columns ['Lb01X']: mass^2 = x: -v**2 + x = 0
+     rows ['N4>2'] x columns ['Lb02X']: mass^2 = x: -v**2 + x = 0
+     rows ['N4>3'] x columns ['Lb03X']: mass^2 = x: -v**2 + x = 0
+     rows ['NX>1'] x columns ['Lb014']: mass^2 = x: -v**2 + x = 0
+     rows ['NX>2'] x columns ['Lb024']: mass^2 = x: -v**2 + x = 0
+     rows ['NX>3'] x columns ['Lb034']: mass^2 = x: -v**2 + x = 0
+     with no entry at all: rows ['L012', 'L013', 'L014', 'L01X', 'L023', 'L024', 'L02X', 'L034', 'L03X', 'L04X', 'Lb012', 'Lb013', 'Lb023', 'Lb04X', 'N1>2', 'N1>3', 'N1>4', 'N1>X', 'N2>1', 'N2>3', 'N2>4', 'N2>X', 'N3>1', 'N3>2', 'N3>4', 'N3>X', 'N4>X', 'NX>4']; columns ['Lb012', 'Lb013', 'Lb023', 'Lb04X', 'L012', 'L013', 'L014', 'L01X', 'L023', 'L024', 'L02X', 'L034', 'L03X', 'L04X', 'N2>1', 'N3>1', 'N1>2', 'N3>2', 'N1>3', 'N2>3', 'N1>4', 'N2>4', 'N3>4', 'NX>4', 'N1>X', 'N2>X', 'N3>X', 'N4>X']
+  with the opposite carrying an amount too (vbar):
+  lepton (charge +1): 15 x 15, nonzero entries 6, rank 6
+     rows ['Lb+12'] x columns ['eb3']: mass^2 = x: -vbar**2 + x = 0
+     rows ['Lb+13'] x columns ['eb2']: mass^2 = x: -vbar**2 + x = 0
+     rows ['Lb+23'] x columns ['eb1']: mass^2 = x: -vbar**2 + x = 0
+     rows ['e1'] x columns ['L-23']: mass^2 = x: -v**2 + x = 0
+     rows ['e2'] x columns ['L-13']: mass^2 = x: -v**2 + x = 0
+     rows ['e3'] x columns ['L-12']: mass^2 = x: -v**2 + x = 0
+     with no entry at all: rows ['Lb+14', 'Lb+1X', 'Lb+24', 'Lb+2X', 'Lb+34', 'Lb+3X', 'Lb+4X', 'e4', 'eX']; columns ['L-14', 'L-1X', 'L-24', 'L-2X', 'L-34', 'L-3X', 'L-4X', 'eb4', 'ebX']
+  down (charge -1/3, one colour): 15 x 15, nonzero entries 6, rank 6
+     rows ['Q1'] x columns ['dc23']: mass^2 = x: -v**2 + x = 0
+     rows ['Q2'] x columns ['dc13']: mass^2 = x: -v**2 + x = 0
+     rows ['Q3'] x columns ['dc12']: mass^2 = x: -v**2 + x = 0
+     rows ['db12'] x columns ['Qb3']: mass^2 = x: -vbar**2 + x = 0
+     rows ['db13'] x columns ['Qb2']: mass^2 = x: -vbar**2 + x = 0
+     rows ['db23'] x columns ['Qb1']: mass^2 = x: -vbar**2 + x = 0
+     with no entry at all: rows ['Q4', 'QX', 'db14', 'db1X', 'db24', 'db2X', 'db34', 'db3X', 'db4X']; columns ['Qb4', 'QbX', 'dc14', 'dc1X', 'dc24', 'dc2X', 'dc34', 'dc3X', 'dc4X']
+  up (charge +2/3, one colour): 10 x 10, nonzero entries 4, rank 4
+     rows ['Q4'] x columns ['ucX']: mass^2 = x: -vbar**2 + x = 0
+     rows ['QX'] x columns ['uc4']: mass^2 = x: -vbar**2 + x = 0
+     rows ['ub4'] x columns ['QbX']: mass^2 = x: -v**2 + x = 0
+     rows ['ubX'] x columns ['Qb4']: mass^2 = x: -v**2 + x = 0
+     with no entry at all: rows ['Q1', 'Q2', 'Q3', 'ub1', 'ub2', 'ub3']; columns ['Qb1', 'Qb2', 'Qb3', 'uc1', 'uc2', 'uc3']
+  neutral: 40 x 40, nonzero entries 24, rank 24
+     rows ['L014'] x columns ['N1>X']: mass^2 = x: -vbar**2 + x = 0
+     rows ['L01X'] x columns ['N1>4']: mass^2 = x: -vbar**2 + x = 0
+     rows ['L024'] x columns ['N2>X']: mass^2 = x: -vbar**2 + x = 0
+     rows ['L02X'] x columns ['N2>4']: mass^2 = x: -vbar**2 + x = 0
+     rows ['L034'] x columns ['N3>X']: mass^2 = x: -vbar**2 + x = 0
+     rows ['L03X'] x columns ['N3>4']: mass^2 = x: -vbar**2 + x = 0
+     rows ['Lb014'] x columns ['NX>1']: mass^2 = x: -v**2 + x = 0
+     rows ['Lb01X'] x columns ['N4>1']: mass^2 = x: -v**2 + x = 0
+     rows ['Lb024'] x columns ['NX>2']: mass^2 = x: -v**2 + x = 0
+     rows ['Lb02X'] x columns ['N4>2']: mass^2 = x: -v**2 + x = 0
+     rows ['Lb034'] x columns ['NX>3']: mass^2 = x: -v**2 + x = 0
+     rows ['Lb03X'] x columns ['N4>3']: mass^2 = x: -v**2 + x = 0
+     rows ['N1>4'] x columns ['L01X']: mass^2 = x: -vbar**2 + x = 0
+     rows ['N1>X'] x columns ['L014']: mass^2 = x: -vbar**2 + x = 0
+     rows ['N2>4'] x columns ['L02X']: mass^2 = x: -vbar**2 + x = 0
+     rows ['N2>X'] x columns ['L024']: mass^2 = x: -vbar**2 + x = 0
+     rows ['N3>4'] x columns ['L03X']: mass^2 = x: -vbar**2 + x = 0
+     rows ['N3>X'] x columns ['L034']: mass^2 = x: -vbar**2 + x = 0
+     rows ['N4>1'] x columns ['Lb01X']: mass^2 = x: -v**2 + x = 0
+     rows ['N4>2'] x columns ['Lb02X']: mass^2 = x: -v**2 + x = 0
+     rows ['N4>3'] x columns ['Lb03X']: mass^2 = x: -v**2 + x = 0
+     rows ['NX>1'] x columns ['Lb014']: mass^2 = x: -v**2 + x = 0
+     rows ['NX>2'] x columns ['Lb024']: mass^2 = x: -v**2 + x = 0
+     rows ['NX>3'] x columns ['Lb034']: mass^2 = x: -v**2 + x = 0
+     with no entry at all: rows ['L012', 'L013', 'L023', 'L04X', 'Lb012', 'Lb013', 'Lb023', 'Lb04X', 'N1>2', 'N1>3', 'N2>1', 'N2>3', 'N3>1', 'N3>2', 'N4>X', 'NX>4']; columns ['Lb012', 'Lb013', 'Lb023', 'Lb04X', 'L012', 'L013', 'L023', 'L04X', 'N2>1', 'N3>1', 'N1>2', 'N3>2', 'N1>3', 'N2>3', 'NX>4', 'N4>X']
+
+=== 3. P2: v on {4,X}; a, b, c on {2,3}, {1,3}, {1,2}; the mover 4>X (M) and its opposite X>4 (Mbar) ===
+  what the mover 4>X pairs (rows x columns):
+      [('Lb+14', 'L-1X', 'Mbar'), ('Lb+1X', 'L-14', '-M'), ('Lb+24', 'L-2X', '-Mbar'), ('Lb+2X', 'L-24', 'M'), ('Lb+34', 'L-3X', 'Mbar'), ('Lb+3X', 'L-34', '-M'), ('e4', 'ebX', '-M'), ('eX', 'eb4', 'Mbar')]
+  <mover 4>X, neutral L on {4,X}> = 0 : the five-bar on {4,X} is not paired by it
+  lepton (charge +1): 15 x 15, nonzero entries 20, rank 11
+     rows ['Lb+14', 'Lb+24', 'Lb+34', 'e4'] x columns ['L-1X', 'L-2X', 'L-3X', 'ebX']: mass^2 = x: M**2*Mbar**6 - 3*M**2*Mbar**4*x + 3*M**2*Mbar**2*x**2 - M**2*x**3 - Mbar**6*x - Mbar**4*a**2*x - Mbar**4*b**2*x - Mbar**4*c**2*x + 3*Mbar**4*x**2 + 2*Mbar**2*a**2*x**2 + 2*Mbar**2*b**2*x**2 + 2*Mbar**2*c**2*x**2 - 3*Mbar**2*x**3 - a**2*x**3 - b**2*x**3 - c**2*x**3 + x**4 = 0
+     rows ['Lb+1X', 'Lb+2X', 'Lb+3X', 'eX'] x columns ['L-14', 'L-24', 'L-34', 'eb4']: mass^2 = x: M**6*Mbar**2 - M**6*x - 3*M**4*Mbar**2*x - M**4*a**2*x - M**4*b**2*x - M**4*c**2*x + 3*M**4*x**2 + 3*M**2*Mbar**2*x**2 + 2*M**2*a**2*x**2 + 2*M**2*b**2*x**2 + 2*M**2*c**2*x**2 - 3*M**2*x**3 - Mbar**2*x**3 - a**2*x**3 - b**2*x**3 - c**2*x**3 + x**4 = 0
+     rows ['e1', 'e2', 'e3'] x columns ['L-12', 'L-13', 'L-23', 'L-4X']: mass^2 = x: (-v**2 + x)**2*(-a**2 - b**2 - c**2 - v**2 + x) = 0  (+ 1 without a partner)
+     with no entry at all: rows ['Lb+12', 'Lb+13', 'Lb+23', 'Lb+4X']; columns ['eb1', 'eb2', 'eb3']
+  down (charge -1/3, one colour): 15 x 15, nonzero entries 20, rank 11
+     rows ['Q4', 'db14', 'db24', 'db34'] x columns ['QbX', 'dc1X', 'dc2X', 'dc3X']: mass^2 = x: M**2*Mbar**6 - 3*M**2*Mbar**4*x + 3*M**2*Mbar**2*x**2 - M**2*x**3 - Mbar**6*x - Mbar**4*a**2*x - Mbar**4*b**2*x - Mbar**4*c**2*x + 3*Mbar**4*x**2 + 2*Mbar**2*a**2*x**2 + 2*Mbar**2*b**2*x**2 + 2*Mbar**2*c**2*x**2 - 3*Mbar**2*x**3 - a**2*x**3 - b**2*x**3 - c**2*x**3 + x**4 = 0
+     rows ['QX', 'db1X', 'db2X', 'db3X'] x columns ['Qb4', 'dc14', 'dc24', 'dc34']: mass^2 = x: M**6*Mbar**2 - M**6*x - 3*M**4*Mbar**2*x - M**4*a**2*x - M**4*b**2*x - M**4*c**2*x + 3*M**4*x**2 + 3*M**2*Mbar**2*x**2 + 2*M**2*a**2*x**2 + 2*M**2*b**2*x**2 + 2*M**2*c**2*x**2 - 3*M**2*x**3 - Mbar**2*x**3 - a**2*x**3 - b**2*x**3 - c**2*x**3 + x**4 = 0
+     rows ['Q1', 'Q2', 'Q3'] x columns ['dc12', 'dc13', 'dc23', 'dc4X']: mass^2 = x: (-v**2 + x)**2*(-a**2 - b**2 - c**2 - v**2 + x) = 0  (+ 1 without a partner)
+     with no entry at all: rows ['db12', 'db13', 'db23', 'db4X']; columns ['Qb1', 'Qb2', 'Qb3']
+  up (charge +2/3, one colour): 10 x 10, nonzero entries 12, rank 6
+     rows ['ub1', 'ub2', 'ub3'] x columns ['Qb1', 'Qb2', 'Qb3']: mass^2 = x: x*(-a**2 - b**2 - c**2 + x)**2 = 0
+     rows ['Q4', 'ub4'] x columns ['QbX', 'ucX']: mass^2 = x: M**2*Mbar**2 - M**2*x - Mbar**2*x - v**2*x + x**2 = 0
+     rows ['QX', 'ubX'] x columns ['Qb4', 'uc4']: mass^2 = x: M**2*Mbar**2 - M**2*x - Mbar**2*x - v**2*x + x**2 = 0
+     with no entry at all: rows ['Q1', 'Q2', 'Q3']; columns ['uc1', 'uc2', 'uc3']
+  neutral: 40 x 40, nonzero entries 72, rank 30
+     rows ['L014', 'L024', 'L034', 'Lb01X', 'Lb02X', 'Lb03X', 'N1>X', 'N2>X', 'N3>X', 'N4>1', 'N4>2', 'N4>3'] x columns ['Lb01X', 'Lb02X', 'Lb03X', 'L014', 'L024', 'L034', 'N4>1', 'N4>2', 'N4>3', 'N1>X', 'N2>X', 'N3>X']: block (12, 12), rank 12
+     rows ['L01X', 'L02X', 'L03X', 'Lb014', 'Lb024', 'Lb034', 'N1>4', 'N2>4', 'N3>4', 'NX>1', 'NX>2', 'NX>3'] x columns ['Lb014', 'Lb024', 'Lb034', 'L01X', 'L02X', 'L03X', 'NX>1', 'NX>2', 'NX>3', 'N1>4', 'N2>4', 'N3>4']: block (12, 12), rank 12
+     rows ['Lb012'] x columns ['N3>1', 'N3>2']: mass^2 = x: -a**2 - b**2 + x = 0  (+ 1 without a partner)
+     rows ['Lb013'] x columns ['N2>1', 'N2>3']: mass^2 = x: -a**2 - c**2 + x = 0  (+ 1 without a partner)
+     rows ['Lb023'] x columns ['N1>2', 'N1>3']: mass^2 = x: -b**2 - c**2 + x = 0  (+ 1 without a partner)
+     rows ['N1>2', 'N1>3'] x columns ['Lb023']: mass^2 = x: -b**2 - c**2 + x = 0  (+ 1 without a partner)
+     rows ['N2>1', 'N2>3'] x columns ['Lb013']: mass^2 = x: -a**2 - c**2 + x = 0  (+ 1 without a partner)
+     rows ['N3>1', 'N3>2'] x columns ['Lb012']: mass^2 = x: -a**2 - b**2 + x = 0  (+ 1 without a partner)
+     with no entry at all: rows ['L012', 'L013', 'L023', 'L04X', 'Lb04X', 'N4>X', 'NX>4']; columns ['Lb04X', 'L012', 'L013', 'L023', 'L04X', 'NX>4', 'N4>X']
+  -> lepton and down: the three generations' tens with the five-bars on {2,3}, {1,3}, {1,2} AND {4,X}: a 3 x 4 table [v 1 | (a, b, c)]: masses v, v, sqrt(v^2 + a^2 + b^2 + c^2); M does not enter: the correction through the left-overs is exactly nought
+  lepton (charge +1): heavy rows ['Lb+14', 'Lb+1X', 'Lb+24', 'Lb+2X', 'Lb+34', 'Lb+3X', 'e4', 'eX'], heavy columns ['L-14', 'L-1X', 'L-24', 'L-2X', 'L-34', 'L-3X', 'eb4', 'ebX']; det of the heavy block M**4*Mbar**4
+     Schur complement equals the direct light block (no correction at any order): True; light-heavy entries: 0
+     light table, rows ['e1', 'e2', 'e3'] x columns ['L-12', 'L-13', 'L-23', 'L-4X']: [[0, 0, v, -a], [0, -v, 0, b], [v, 0, 0, c]]
+  down (charge -1/3, one colour): heavy rows ['Q4', 'QX', 'db14', 'db1X', 'db24', 'db2X', 'db34', 'db3X'], heavy columns ['Qb4', 'QbX', 'dc14', 'dc1X', 'dc24', 'dc2X', 'dc34', 'dc3X']; det of the heavy block M**4*Mbar**4
+     Schur complement equals the direct light block (no correction at any order): True; light-heavy entries: 0
+     light table, rows ['Q1', 'Q2', 'Q3'] x columns ['dc12', 'dc13', 'dc23', 'dc4X']: [[0, 0, -v, -a], [0, v, 0, b], [-v, 0, 0, -c]]
+  --- extension: the twelve movers between 1, 2, 3 and 4, X as well (symbols mpq for p>q) ---
+  lepton (charge +1): these movers enter the light block directly: 0, the heavy block: 0; so the correction is exactly of second order in them
+     effective table, rows ['e1', 'e2', 'e3'] x columns ['L-23', 'L-13', 'L-12', 'L-4X']:
+         ['(M*Mbar*v + b*m14*m3X - b*m1X*m34 - c*m14*m2X - c*m1X*m24)/(M*Mbar)', '-a*(m14*m3X - m1X*m34)/(M*Mbar)', '-a*(m14*m2X + m1X*m24)/(M*Mbar)', '-(M*Mbar*a + a*m14*m41 + a*m1X*mX1 + b*m14*m42 - b*m1X*mX2 - c*m14*m43 - c*m1X*mX3)/(M*Mbar)']
+         ['-b*(m24*m3X + m2X*m34)/(M*Mbar)', '-(M*Mbar*v - a*m24*m3X - a*m2X*m34 - c*m14*m2X - c*m1X*m24)/(M*Mbar)', 'b*(m14*m2X + m1X*m24)/(M*Mbar)', '(M*Mbar*b + a*m24*m41 - a*m2X*mX1 + b*m24*m42 + b*m2X*mX2 - c*m24*m43 + c*m2X*mX3)/(M*Mbar)']
+         ['-c*(m24*m3X + m2X*m34)/(M*Mbar)', 'c*(m14*m3X - m1X*m34)/(M*Mbar)', '(M*Mbar*v - a*m24*m3X - a*m2X*m34 + b*m14*m3X - b*m1X*m34)/(M*Mbar)', '-(-M*Mbar*c + a*m34*m41 + a*m3X*mX1 + b*m34*m42 - b*m3X*mX2 - c*m34*m43 - c*m3X*mX3)/(M*Mbar)']
+     the same rows x the opposites' columns ['eb1', 'eb2', 'eb3'] (no entry before the movers):
+         ['(M*m14*mX1 - Mbar*m1X*m41)/(M*Mbar)', '(M*m14*mX2 + Mbar*m1X*m42)/(M*Mbar)', '(M*m14*mX3 - Mbar*m1X*m43)/(M*Mbar)']
+         ['-(M*m24*mX1 + Mbar*m2X*m41)/(M*Mbar)', '-(M*m24*mX2 - Mbar*m2X*m42)/(M*Mbar)', '-(M*m24*mX3 + Mbar*m2X*m43)/(M*Mbar)']
+         ['(M*m34*mX1 - Mbar*m3X*m41)/(M*Mbar)', '(M*m34*mX2 + Mbar*m3X*m42)/(M*Mbar)', '(M*m34*mX3 - Mbar*m3X*m43)/(M*Mbar)']
+  down (charge -1/3, one colour): these movers enter the light block directly: 0, the heavy block: 0; so the correction is exactly of second order in them
+     effective table, rows ['Q1', 'Q2', 'Q3'] x columns ['dc23', 'dc13', 'dc12', 'dc4X']:
+         ['-(M*Mbar*v + b*m14*m3X - b*m1X*m34 - c*m14*m2X - c*m1X*m24)/(M*Mbar)', 'a*(m14*m3X - m1X*m34)/(M*Mbar)', '-a*(m14*m2X + m1X*m24)/(M*Mbar)', '-(M*Mbar*a + a*m14*m41 + a*m1X*mX1 + b*m14*m42 - b*m1X*mX2 - c*m14*m43 - c*m1X*mX3)/(M*Mbar)']
+         ['b*(m24*m3X + m2X*m34)/(M*Mbar)', '(M*Mbar*v - a*m24*m3X - a*m2X*m34 - c*m14*m2X - c*m1X*m24)/(M*Mbar)', 'b*(m14*m2X + m1X*m24)/(M*Mbar)', '(M*Mbar*b + a*m24*m41 - a*m2X*mX1 + b*m24*m42 + b*m2X*mX2 - c*m24*m43 + c*m2X*mX3)/(M*Mbar)']
+         ['-c*(m24*m3X + m2X*m34)/(M*Mbar)', 'c*(m14*m3X - m1X*m34)/(M*Mbar)', '-(M*Mbar*v - a*m24*m3X - a*m2X*m34 + b*m14*m3X - b*m1X*m34)/(M*Mbar)', '(-M*Mbar*c + a*m34*m41 + a*m3X*mX1 + b*m34*m42 - b*m3X*mX2 - c*m34*m43 - c*m3X*mX3)/(M*Mbar)']
+     the same rows x the opposites' columns ['Qb1', 'Qb2', 'Qb3'] (no entry before the movers):
+         ['(M*m14*mX1 - Mbar*m1X*m41)/(M*Mbar)', '(M*m14*mX2 + Mbar*m1X*m42)/(M*Mbar)', '-(M*m14*mX3 - Mbar*m1X*m43)/(M*Mbar)']
+         ['-(M*m24*mX1 + Mbar*m2X*m41)/(M*Mbar)', '-(M*m24*mX2 - Mbar*m2X*m42)/(M*Mbar)', '(M*m24*mX3 + Mbar*m2X*m43)/(M*Mbar)']
+         ['-(M*m34*mX1 - Mbar*m3X*m41)/(M*Mbar)', '-(M*m34*mX2 + Mbar*m3X*m42)/(M*Mbar)', '(M*m34*mX3 - Mbar*m3X*m43)/(M*Mbar)']
+     guide (sizes only): {v: 1, a: 0, b: 0, c: 0, M: 100, Mbar: 100}, the twelve movers 1: singular values of the 7 x 7 light lepton table: [1.000799, 1.000799, 1.0, 0.000799, 0.000799, 0.0, 0.0]
+     guide (sizes only): {v: 1, a: Fraction(1, 2), b: Fraction(1, 3), c: Fraction(1, 5), M: 100, Mbar: 100}, the twelve movers 1: singular values of the 7 x 7 light lepton table: [1.183945, 1.000659, 1.000348, 0.009467, 0.000799, 0.0, 0.0]
+
+=== 4. P3: equal sizes on all ten ===
+  S = 10 always; P over the 1024 patterns of signs of the ten amounts: {5: 384, 21: 640}
+     P = 5 (384 patterns): s1^2, s2^2 = 2*sqrt(5) + 5, 5 - 2*sqrt(5); up type (s1, s1, s2, s2, 0), lepton and down (sqrt10, s1, s1, s2, s2); s1/s2 = 2 + sqrt(5) = 4.236068
+     P = 21 (640 patterns): s1^2, s2^2 = 7, 3; up type (s1, s1, s2, s2, 0), lepton and down (sqrt10, s1, s1, s2, s2); s1/s2 = sqrt(21)/3 = 1.527525
+  the bracket's own all-plus pattern under the 16 choices of sign: P = [5, 5, 21, 21, 5, 21, 5, 5, 21, 5, 21, 5, 5, 21, 21, 5]
+  patterns with the five places alike (the five |Pf_k| equal): P = 5 only (|Pf_k| = 1 each; |Pf_k| = 3 for all five would give P = 45 > S^2/4): then s1/s2 = 2 + sqrt5 = golden ratio cubed: True
+  the full sectors at one such pattern cannot be told from the count alone; equal sizes do not fix the spectrum: the signs (phases) of the amounts do
+
+=== 5. P4: v on {4,X} and w on {1,2} ===
+  lepton (charge +1): 15 x 15, nonzero entries 6, rank 5
+     rows ['e3'] x columns ['L-12', 'L-4X']: mass^2 = x: -v**2 - w**2 + x = 0  (+ 1 without a partner)
+     rows ['e1'] x columns ['L-23']: mass^2 = x: -v**2 + x = 0
+     rows ['e2'] x columns ['L-13']: mass^2 = x: -v**2 + x = 0
+     rows ['e4'] x columns ['L-3X']: mass^2 = x: -w**2 + x = 0
+     rows ['eX'] x columns ['L-34']: mass^2 = x: -w**2 + x = 0
+     with no entry at all: rows ['Lb+12', 'Lb+13', 'Lb+14', 'Lb+1X', 'Lb+23', 'Lb+24', 'Lb+2X', 'Lb+34', 'Lb+3X', 'Lb+4X']; columns ['L-14', 'L-1X', 'L-24', 'L-2X', 'eb1', 'eb2', 'eb3', 'eb4', 'ebX']
+  down (charge -1/3, one colour): 15 x 15, nonzero entries 6, rank 5
+     rows ['Q3'] x columns ['dc12', 'dc4X']: mass^2 = x: -v**2 - w**2 + x = 0  (+ 1 without a partner)
+     rows ['Q1'] x columns ['dc23']: mass^2 = x: -v**2 + x = 0
+     rows ['Q2'] x columns ['dc13']: mass^2 = x: -v**2 + x = 0
+     rows ['Q4'] x columns ['dc3X']: mass^2 = x: -w**2 + x = 0
+     rows ['QX'] x columns ['dc34']: mass^2 = x: -w**2 + x = 0
+     with no entry at all: rows ['db12', 'db13', 'db14', 'db1X', 'db23', 'db24', 'db2X', 'db34', 'db3X', 'db4X']; columns ['Qb1', 'Qb2', 'Qb3', 'Qb4', 'QbX', 'dc14', 'dc1X', 'dc24', 'dc2X']
+  up (charge +2/3, one colour): 10 x 10, nonzero entries 4, rank 4
+     rows ['ub1'] x columns ['Qb2']: mass^2 = x: -w**2 + x = 0
+     rows ['ub2'] x columns ['Qb1']: mass^2 = x: -w**2 + x = 0
+     rows ['ub4'] x columns ['QbX']: mass^2 = x: -v**2 + x = 0
+     rows ['ubX'] x columns ['Qb4']: mass^2 = x: -v**2 + x = 0
+     with no entry at all: rows ['Q1', 'Q2', 'Q3', 'Q4', 'QX', 'ub3']; columns ['Qb3', 'uc1', 'uc2', 'uc3', 'uc4', 'ucX']
+  neutral: 40 x 40, nonzero entries 24, rank 16
+     rows ['Lb014'] x columns ['NX>1', 'N2>4']: mass^2 = x: -v**2 - w**2 + x = 0  (+ 1 without a partner)
+     rows ['Lb01X'] x columns ['N4>1', 'N2>X']: mass^2 = x: -v**2 - w**2 + x = 0  (+ 1 without a partner)
+     rows ['Lb024'] x columns ['NX>2', 'N1>4']: mass^2 = x: -v**2 - w**2 + x = 0  (+ 1 without a partner)
+     rows ['Lb02X'] x columns ['N4>2', 'N1>X']: mass^2 = x: -v**2 - w**2 + x = 0  (+ 1 without a partner)
+     rows ['N1>4', 'NX>2'] x columns ['Lb024']: mass^2 = x: -v**2 - w**2 + x = 0  (+ 1 without a partner)
+     rows ['N1>X', 'N4>2'] x columns ['Lb02X']: mass^2 = x: -v**2 - w**2 + x = 0  (+ 1 without a partner)
+     rows ['N2>4', 'NX>1'] x columns ['Lb014']: mass^2 = x: -v**2 - w**2 + x = 0  (+ 1 without a partner)
+     rows ['N2>X', 'N4>1'] x columns ['Lb01X']: mass^2 = x: -v**2 - w**2 + x = 0  (+ 1 without a partner)
+     rows ['Lb013'] x columns ['N2>3']: mass^2 = x: -w**2 + x = 0
+     rows ['Lb023'] x columns ['N1>3']: mass^2 = x: -w**2 + x = 0
+     rows ['Lb034'] x columns ['NX>3']: mass^2 = x: -v**2 + x = 0
+     rows ['Lb03X'] x columns ['N4>3']: mass^2 = x: -v**2 + x = 0
+     rows ['N1>3'] x columns ['Lb023']: mass^2 = x: -w**2 + x = 0
+     rows ['N2>3'] x columns ['Lb013']: mass^2 = x: -w**2 + x = 0
+     rows ['N4>3'] x columns ['Lb03X']: mass^2 = x: -v**2 + x = 0
+     rows ['NX>3'] x columns ['Lb034']: mass^2 = x: -v**2 + x = 0
+     with no entry at all: rows ['L012', 'L013', 'L014', 'L01X', 'L023', 'L024', 'L02X', 'L034', 'L03X', 'L04X', 'Lb012', 'Lb04X', 'N1>2', 'N2>1', 'N3>1', 'N3>2', 'N3>4', 'N3>X', 'N4>X', 'NX>4']; columns ['Lb012', 'Lb04X', 'L012', 'L013', 'L014', 'L01X', 'L023', 'L024', 'L02X', 'L034', 'L03X', 'L04X', 'N2>1', 'N3>1', 'N1>2', 'N3>2', 'N3>4', 'NX>4', 'N3>X', 'N4>X']
+  with the opposites as well (vbar, wbar) and the mover 4>X, X>4 (M, Mbar):
+  lepton (charge +1): 15 x 15, nonzero entries 20, rank 14
+     rows ['Lb+34', 'e4'] x columns ['L-3X', 'ebX']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*w*wbar - Mbar**2*x + w**2*wbar**2 - w**2*x - wbar**2*x + x**2 = 0
+     rows ['Lb+3X', 'eX'] x columns ['L-34', 'eb4']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*w*wbar - Mbar**2*x + w**2*wbar**2 - w**2*x - wbar**2*x + x**2 = 0
+     rows ['Lb+12', 'Lb+4X'] x columns ['eb3']: mass^2 = x: -vbar**2 - wbar**2 + x = 0  (+ 1 without a partner)
+     rows ['e3'] x columns ['L-12', 'L-4X']: mass^2 = x: -v**2 - w**2 + x = 0  (+ 1 without a partner)
+     rows ['Lb+13'] x columns ['eb2']: mass^2 = x: -vbar**2 + x = 0
+     rows ['Lb+14'] x columns ['L-1X']: mass^2 = x: -Mbar**2 + x = 0
+     rows ['Lb+1X'] x columns ['L-14']: mass^2 = x: -M**2 + x = 0
+     rows ['Lb+23'] x columns ['eb1']: mass^2 = x: -vbar**2 + x = 0
+     rows ['Lb+24'] x columns ['L-2X']: mass^2 = x: -Mbar**2 + x = 0
+     rows ['Lb+2X'] x columns ['L-24']: mass^2 = x: -M**2 + x = 0
+     rows ['e1'] x columns ['L-23']: mass^2 = x: -v**2 + x = 0
+     rows ['e2'] x columns ['L-13']: mass^2 = x: -v**2 + x = 0
+     with no entry at all: rows []; columns []
+  down (charge -1/3, one colour): 15 x 15, nonzero entries 20, rank 14
+     rows ['Q4', 'db34'] x columns ['QbX', 'dc3X']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*w*wbar - Mbar**2*x + w**2*wbar**2 - w**2*x - wbar**2*x + x**2 = 0
+     rows ['QX', 'db3X'] x columns ['Qb4', 'dc34']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*w*wbar - Mbar**2*x + w**2*wbar**2 - w**2*x - wbar**2*x + x**2 = 0
+     rows ['Q3'] x columns ['dc12', 'dc4X']: mass^2 = x: -v**2 - w**2 + x = 0  (+ 1 without a partner)
+     rows ['db12', 'db4X'] x columns ['Qb3']: mass^2 = x: -vbar**2 - wbar**2 + x = 0  (+ 1 without a partner)
+     rows ['Q1'] x columns ['dc23']: mass^2 = x: -v**2 + x = 0
+     rows ['Q2'] x columns ['dc13']: mass^2 = x: -v**2 + x = 0
+     rows ['db13'] x columns ['Qb2']: mass^2 = x: -vbar**2 + x = 0
+     rows ['db14'] x columns ['dc1X']: mass^2 = x: -Mbar**2 + x = 0
+     rows ['db1X'] x columns ['dc14']: mass^2 = x: -M**2 + x = 0
+     rows ['db23'] x columns ['Qb1']: mass^2 = x: -vbar**2 + x = 0
+     rows ['db24'] x columns ['dc2X']: mass^2 = x: -Mbar**2 + x = 0
+     rows ['db2X'] x columns ['dc24']: mass^2 = x: -M**2 + x = 0
+     with no entry at all: rows []; columns []
+  up (charge +2/3, one colour): 10 x 10, nonzero entries 12, rank 8
+     rows ['Q4', 'ub4'] x columns ['QbX', 'ucX']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['QX', 'ubX'] x columns ['Qb4', 'uc4']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['Q1'] x columns ['uc2']: mass^2 = x: -wbar**2 + x = 0
+     rows ['Q2'] x columns ['uc1']: mass^2 = x: -wbar**2 + x = 0
+     rows ['ub1'] x columns ['Qb2']: mass^2 = x: -w**2 + x = 0
+     rows ['ub2'] x columns ['Qb1']: mass^2 = x: -w**2 + x = 0
+     with no entry at all: rows ['Q3', 'ub3']; columns ['Qb3', 'uc3']
+  neutral: 40 x 40, nonzero entries 72, rank 32
+     rows ['L014', 'Lb02X', 'N2>X', 'N4>1'] x columns ['Lb01X', 'L024', 'N4>2', 'N1>X']: mass^2 = x: (a polynomial of degree 4 in x, 1906 characters; constant term (M**2*Mbar**2 - 2*M*Mbar*v*vbar - 2*M*Mbar*w*wbar + v**2*vbar**2 - 2*v*vbar*w*wbar + w**2*wbar**2)**2) = 0
+     rows ['L01X', 'Lb024', 'N2>4', 'NX>1'] x columns ['Lb014', 'L02X', 'NX>2', 'N1>4']: mass^2 = x: (a polynomial of degree 4 in x, 1906 characters; constant term (M**2*Mbar**2 - 2*M*Mbar*v*vbar - 2*M*Mbar*w*wbar + v**2*vbar**2 - 2*v*vbar*w*wbar + w**2*wbar**2)**2) = 0
+     rows ['L024', 'Lb01X', 'N1>X', 'N4>2'] x columns ['Lb02X', 'L014', 'N4>1', 'N2>X']: mass^2 = x: (a polynomial of degree 4 in x, 1906 characters; constant term (M**2*Mbar**2 - 2*M*Mbar*v*vbar - 2*M*Mbar*w*wbar + v**2*vbar**2 - 2*v*vbar*w*wbar + w**2*wbar**2)**2) = 0
+     rows ['L02X', 'Lb014', 'N1>4', 'NX>2'] x columns ['Lb024', 'L01X', 'NX>1', 'N2>4']: mass^2 = x: (a polynomial of degree 4 in x, 1906 characters; constant term (M**2*Mbar**2 - 2*M*Mbar*v*vbar - 2*M*Mbar*w*wbar + v**2*vbar**2 - 2*v*vbar*w*wbar + w**2*wbar**2)**2) = 0
+     rows ['L034', 'N4>3'] x columns ['Lb03X', 'N3>X']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['L03X', 'NX>3'] x columns ['Lb034', 'N3>4']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['Lb034', 'N3>4'] x columns ['L03X', 'NX>3']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['Lb03X', 'N3>X'] x columns ['L034', 'N4>3']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['L013'] x columns ['N3>2']: mass^2 = x: -wbar**2 + x = 0
+     rows ['L023'] x columns ['N3>1']: mass^2 = x: -wbar**2 + x = 0
+     rows ['Lb013'] x columns ['N2>3']: mass^2 = x: -w**2 + x = 0
+     rows ['Lb023'] x columns ['N1>3']: mass^2 = x: -w**2 + x = 0
+     rows ['N1>3'] x columns ['Lb023']: mass^2 = x: -w**2 + x = 0
+     rows ['N2>3'] x columns ['Lb013']: mass^2 = x: -w**2 + x = 0
+     rows ['N3>1'] x columns ['L023']: mass^2 = x: -wbar**2 + x = 0
+     rows ['N3>2'] x columns ['L013']: mass^2 = x: -wbar**2 + x = 0
+     with no entry at all: rows ['L012', 'L04X', 'Lb012', 'Lb04X', 'N1>2', 'N2>1', 'N4>X', 'NX>4']; columns ['Lb012', 'Lb04X', 'L012', 'L04X', 'N2>1', 'N1>2', 'NX>4', 'N4>X']
+  two amounts on pairs that SHARE a place: v on {4,X} and u on {1,4} (they differ by the mover 1<->X):
+  lepton (charge +1): 15 x 15, nonzero entries 6, rank 3
+     rows ['e1', 'eX'] x columns ['L-23']: mass^2 = x: -u**2 - v**2 + x = 0  (+ 1 without a partner)
+     rows ['e2'] x columns ['L-13', 'L-3X']: mass^2 = x: -u**2 - v**2 + x = 0  (+ 1 without a partner)
+     rows ['e3'] x columns ['L-12', 'L-2X']: mass^2 = x: -u**2 - v**2 + x = 0  (+ 1 without a partner)
+     with no entry at all: rows ['Lb+12', 'Lb+13', 'Lb+14', 'Lb+1X', 'Lb+23', 'Lb+24', 'Lb+2X', 'Lb+34', 'Lb+3X', 'Lb+4X', 'e4']; columns ['L-14', 'L-1X', 'L-24', 'L-34', 'L-4X', 'eb1', 'eb2', 'eb3', 'eb4', 'ebX']
+  -> sharing a place: one root's amount turned by a mover: three tens at sqrt(v^2 + u^2), nothing else; disjoint pairs: two separate amounts, s1 and s2
+
+=== 6. The neutral table (40 x 40, antisymmetric): what is light ===
+  v: rank 12, without mass 28: of which doublet members L0: 10, opposites Lb0: 4, movers: 14
+      states that are wholly without mass: ['Lb012', 'Lb013', 'Lb023', 'Lb04X', 'L012', 'L013', 'L014', 'L01X', 'L023', 'L024', 'L02X', 'L034', 'L03X', 'L04X', 'N2>1', 'N3>1', 'N1>2', 'N3>2', 'N1>3', 'N2>3', 'N1>4', 'N2>4', 'N3>4', 'NX>4', 'N1>X', 'N2>X', 'N3>X', 'N4>X']
+  v, vbar: rank 24, without mass 16: of which doublet members L0: 4, opposites Lb0: 4, movers: 8
+      states that are wholly without mass: ['Lb012', 'Lb013', 'Lb023', 'Lb04X', 'L012', 'L013', 'L023', 'L04X', 'N2>1', 'N3>1', 'N1>2', 'N3>2', 'N1>3', 'N2>3', 'NX>4', 'N4>X']
+  M, Mbar: rank 24, without mass 16: of which doublet members L0: 4, opposites Lb0: 4, movers: 8
+      states that are wholly without mass: ['Lb012', 'Lb013', 'Lb023', 'Lb04X', 'L012', 'L013', 'L023', 'L04X', 'N2>1', 'N3>1', 'N1>2', 'N3>2', 'N1>3', 'N2>3', 'NX>4', 'N4>X']
+  v, M, Mbar: rank 24, without mass 16: of which doublet members L0: 4, opposites Lb0: 4, movers: 8
+      states that are wholly without mass: ['Lb012', 'Lb013', 'Lb023', 'Lb04X', 'L012', 'L013', 'L023', 'L04X', 'N2>1', 'N3>1', 'N1>2', 'N3>2', 'N1>3', 'N2>3', 'NX>4', 'N4>X']
+  v, vbar, M, Mbar: rank 24, without mass 16: of which doublet members L0: 4, opposites Lb0: 4, movers: 8
+      states that are wholly without mass: ['Lb012', 'Lb013', 'Lb023', 'Lb04X', 'L012', 'L013', 'L023', 'L04X', 'N2>1', 'N3>1', 'N1>2', 'N3>2', 'N1>3', 'N2>3', 'NX>4', 'N4>X']
+  v, vbar, M, Mbar, a, b, c: rank 30, without mass 10: of which doublet members L0: 4, opposites Lb0: 1, movers: 5
+      states that are wholly without mass: ['Lb04X', 'L012', 'L013', 'L023', 'L04X', 'NX>4', 'N4>X']
+  v, vbar, M, Mbar, a, b, c and abar, bbar, cbar: rank 34, without mass 6: of which doublet members L0: 2, opposites Lb0: 2, movers: 3
+      states that are wholly without mass: ['Lb04X', 'L04X', 'NX>4', 'N4>X']
+  P4: v, w: rank 16, without mass 24: of which doublet members L0: 10, opposites Lb0: 2, movers: 12
+      states that are wholly without mass: ['Lb012', 'Lb04X', 'L012', 'L013', 'L014', 'L01X', 'L023', 'L024', 'L02X', 'L034', 'L03X', 'L04X', 'N2>1', 'N3>1', 'N1>2', 'N3>2', 'N3>4', 'NX>4', 'N3>X', 'N4>X']
+  P4: v, w, vbar, wbar: rank 32, without mass 8: of which doublet members L0: 2, opposites Lb0: 2, movers: 4
+      states that are wholly without mass: ['Lb012', 'Lb04X', 'L012', 'L04X', 'N2>1', 'N1>2', 'NX>4', 'N4>X']
+  P4: v, w, vbar, wbar, M, Mbar: rank 32, without mass 8: of which doublet members L0: 2, opposites Lb0: 2, movers: 4
+      states that are wholly without mass: ['Lb012', 'Lb04X', 'L012', 'L04X', 'N2>1', 'N1>2', 'NX>4', 'N4>X']
+  sharing a place: v on {4,X}, u on {1,4}, and their opposites: rank 24, without mass 16: of which doublet members L0: 5, opposites Lb0: 5, movers: 8
+      states that are wholly without mass: ['Lb023', 'L023', 'N3>2', 'N2>3']
+  the same with ubar/vbar = u/v (the opposite turned alike): rank 24, without mass 16: of which doublet members L0: 5, opposites Lb0: 5, movers: 8
+      states that are wholly without mass: ['Lb023', 'L023', 'N3>2', 'N2>3']
+  all ten, all opposites (generic), no mover: rank 36, without mass 4: of which doublet members L0: 2, opposites Lb0: 2, movers: 2
+      states that are wholly without mass: []
+  all ten, all opposites, all movers (generic): rank 38, without mass 2: of which doublet members L0: 2, opposites Lb0: 2, movers: 2
+      states that are wholly without mass: []
+  blocks for v, vbar, M, Mbar:
+  neutral: 40 x 40, nonzero entries 48, rank 24
+     rows ['L014', 'N4>1'] x columns ['Lb01X', 'N1>X']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['L01X', 'NX>1'] x columns ['Lb014', 'N1>4']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['L024', 'N4>2'] x columns ['Lb02X', 'N2>X']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['L02X', 'NX>2'] x columns ['Lb024', 'N2>4']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['L034', 'N4>3'] x columns ['Lb03X', 'N3>X']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['L03X', 'NX>3'] x columns ['Lb034', 'N3>4']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['Lb014', 'N1>4'] x columns ['L01X', 'NX>1']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['Lb01X', 'N1>X'] x columns ['L014', 'N4>1']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['Lb024', 'N2>4'] x columns ['L02X', 'NX>2']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['Lb02X', 'N2>X'] x columns ['L024', 'N4>2']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['Lb034', 'N3>4'] x columns ['L03X', 'NX>3']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['Lb03X', 'N3>X'] x columns ['L034', 'N4>3']: mass^2 = x: M**2*Mbar**2 - M**2*x - 2*M*Mbar*v*vbar - Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     with no entry at all: rows ['L012', 'L013', 'L023', 'L04X', 'Lb012', 'Lb013', 'Lb023', 'Lb04X', 'N1>2', 'N1>3', 'N2>1', 'N2>3', 'N3>1', 'N3>2', 'N4>X', 'NX>4']; columns ['Lb012', 'Lb013', 'Lb023', 'Lb04X', 'L012', 'L013', 'L023', 'L04X', 'N2>1', 'N3>1', 'N1>2', 'N3>2', 'N1>3', 'N2>3', 'NX>4', 'N4>X']
+  blocks for v, vbar, M, Mbar and abar, bbar, cbar (the opposites on the triangle; these reach the three neutrinos):
+  neutral: 40 x 40, nonzero entries 84, rank 30
+     rows ['L014', 'L024', 'L034', 'Lb01X', 'Lb02X', 'Lb03X', 'N1>X', 'N2>X', 'N3>X', 'N4>1', 'N4>2', 'N4>3'] x columns ['Lb01X', 'Lb02X', 'Lb03X', 'L014', 'L024', 'L034', 'N4>1', 'N4>2', 'N4>3', 'N1>X', 'N2>X', 'N3>X']: block (12, 12), rank 12
+     rows ['L01X', 'L02X', 'L03X', 'Lb014', 'Lb024', 'Lb034', 'N1>4', 'N2>4', 'N3>4', 'NX>1', 'NX>2', 'NX>3'] x columns ['Lb014', 'Lb024', 'Lb034', 'L01X', 'L02X', 'L03X', 'NX>1', 'NX>2', 'NX>3', 'N1>4', 'N2>4', 'N3>4']: block (12, 12), rank 12
+     rows ['L012'] x columns ['N1>3', 'N2>3']: mass^2 = x: -abar**2 - bbar**2 + x = 0  (+ 1 without a partner)
+     rows ['L013'] x columns ['N1>2', 'N3>2']: mass^2 = x: -abar**2 - cbar**2 + x = 0  (+ 1 without a partner)
+     rows ['L023'] x columns ['N2>1', 'N3>1']: mass^2 = x: -bbar**2 - cbar**2 + x = 0  (+ 1 without a partner)
+     rows ['N1>2', 'N3>2'] x columns ['L013']: mass^2 = x: -abar**2 - cbar**2 + x = 0  (+ 1 without a partner)
+     rows ['N1>3', 'N2>3'] x columns ['L012']: mass^2 = x: -abar**2 - bbar**2 + x = 0  (+ 1 without a partner)
+     rows ['N2>1', 'N3>1'] x columns ['L023']: mass^2 = x: -bbar**2 - cbar**2 + x = 0  (+ 1 without a partner)
+     with no entry at all: rows ['L04X', 'Lb012', 'Lb013', 'Lb023', 'Lb04X', 'N4>X', 'NX>4']; columns ['Lb012', 'Lb013', 'Lb023', 'Lb04X', 'L04X', 'NX>4', 'N4>X']
+  see-saw form: v, vbar and ONLY the opposite mover X>4 (Mbar), not 4>X:
+  neutral: 40 x 40, nonzero entries 36, rank 24
+     rows ['L014', 'N4>1'] x columns ['Lb01X', 'N1>X']: mass^2 = x: -Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['L01X', 'NX>1'] x columns ['Lb014', 'N1>4']: mass^2 = x: -Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['L024', 'N4>2'] x columns ['Lb02X', 'N2>X']: mass^2 = x: -Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['L02X', 'NX>2'] x columns ['Lb024', 'N2>4']: mass^2 = x: -Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['L034', 'N4>3'] x columns ['Lb03X', 'N3>X']: mass^2 = x: -Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['L03X', 'NX>3'] x columns ['Lb034', 'N3>4']: mass^2 = x: -Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['Lb014', 'N1>4'] x columns ['L01X', 'NX>1']: mass^2 = x: -Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['Lb01X', 'N1>X'] x columns ['L014', 'N4>1']: mass^2 = x: -Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['Lb024', 'N2>4'] x columns ['L02X', 'NX>2']: mass^2 = x: -Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['Lb02X', 'N2>X'] x columns ['L024', 'N4>2']: mass^2 = x: -Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['Lb034', 'N3>4'] x columns ['L03X', 'NX>3']: mass^2 = x: -Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     rows ['Lb03X', 'N3>X'] x columns ['L034', 'N4>3']: mass^2 = x: -Mbar**2*x + v**2*vbar**2 - v**2*x - vbar**2*x + x**2 = 0
+     with no entry at all: rows ['L012', 'L013', 'L023', 'L04X', 'Lb012', 'Lb013', 'Lb023', 'Lb04X', 'N1>2', 'N1>3', 'N2>1', 'N2>3', 'N3>1', 'N3>2', 'N4>X', 'NX>4']; columns ['Lb012', 'Lb013', 'Lb023', 'Lb04X', 'L012', 'L013', 'L023', 'L04X', 'N2>1', 'N3>1', 'N1>2', 'N3>2', 'N1>3', 'N2>3', 'NX>4', 'N4>X']
+  the three neutrinos with abar, bbar, cbar and the six movers inside 1, 2, 3 (one amount mu on each):
+  neutral: 40 x 40, nonzero entries 108, rank 26
+     rows ['L012', 'L013', 'L023', 'Lb012', 'Lb013', 'Lb023', 'N1>2', 'N1>3', 'N2>1', 'N2>3', 'N3>1', 'N3>2'] x columns ['Lb012', 'Lb013', 'Lb023', 'L012', 'L013', 'L023', 'N2>1', 'N3>1', 'N1>2', 'N3>2', 'N1>3', 'N2>3']: block (12, 12), rank 10
+     rows ['L014', 'L024', 'L034', 'N1>4', 'N2>4', 'N3>4'] x columns ['Lb014', 'Lb024', 'Lb034', 'N4>1', 'N4>2', 'N4>3']: block (6, 6), rank 4
+     rows ['L01X', 'L02X', 'L03X', 'N1>X', 'N2>X', 'N3>X'] x columns ['Lb01X', 'Lb02X', 'Lb03X', 'NX>1', 'NX>2', 'NX>3']: block (6, 6), rank 4
+     rows ['Lb014', 'Lb024', 'Lb034', 'N4>1', 'N4>2', 'N4>3'] x columns ['L014', 'L024', 'L034', 'N1>4', 'N2>4', 'N3>4']: block (6, 6), rank 4
+     rows ['Lb01X', 'Lb02X', 'Lb03X', 'NX>1', 'NX>2', 'NX>3'] x columns ['L01X', 'L02X', 'L03X', 'N1>X', 'N2>X', 'N3>X']: block (6, 6), rank 4
+     with no entry at all: rows ['L04X', 'Lb04X', 'N4>X', 'NX>4']; columns ['Lb04X', 'L04X', 'NX>4', 'N4>X']
+     guide (sizes only) {abar: 1, bbar: 1, cbar: 1, mu: 100}: nonzero singular values: [174.20652, 174.20652, 174.07327, 174.07327, 174.07327, 174.07327, 174.07327, 174.07327, 174.07327, 174.07327, 173.20797, 173.20797, 173.20508, 173.20508, 172.34122, 172.34122, 172.34122, 172.34122, 172.34122, 172.34122, 172.34122, 172.34122, 172.20653, 172.20653, 1.41421, 1.41421, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  rank 26
+     guide (sizes only) {abar: 1, bbar: 2, cbar: 3, mu: 100}: nonzero singular values: [175.23527, 175.23527, 174.94868, 174.94868, 174.94868, 174.94868, 174.94868, 174.94868, 174.94868, 174.94868, 173.70787, 173.70787, 172.71873, 172.71873, 171.48457, 171.48457, 171.48457, 171.48457, 171.48457, 171.48457, 171.48457, 171.48457, 171.19117, 171.19117, 2.82835, 2.82835, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  rank 26
+     guide (sizes only) {abar: 1, bbar: 1, cbar: 1, mu: 0}: nonzero singular values: [1.73205, 1.73205, 1.73205, 1.73205, 1.73205, 1.73205, 1.73205, 1.73205, 1.41421, 1.41421, 1.41421, 1.41421, 1.41421, 1.41421, 0.0, 0.0, 0.0, 0.0]  rank 14
+  joins of the three neutrinos (L0 on {2,3},{1,3},{1,2}) with a mover through an amount on an opposite:
+     L023: (mover, pair of the opposite carrying the amount): [('N3>4', '24'), ('N3>X', '2X'), ('N2>4', '34'), ('N3>1', '12'), ('N2>X', '3X'), ('N2>1', '13')]
+     L013: (mover, pair of the opposite carrying the amount): [('N3>4', '14'), ('N3>X', '1X'), ('N1>4', '34'), ('N3>2', '12'), ('N1>X', '3X'), ('N1>2', '23')]
+     L012: (mover, pair of the opposite carrying the amount): [('N2>4', '14'), ('N2>X', '1X'), ('N1>4', '24'), ('N1>X', '2X'), ('N2>3', '13'), ('N1>3', '23')]
+  joins of two movers through a third (a Majorana-type entry mover x mover needs an amount on a mover): 120 ordered pairs; through the mover 4>X or X>4: [('N3>4', 'NX>3'), ('N3>X', 'N4>3'), ('N2>4', 'NX>2'), ('N2>X', 'N4>2'), ('N1>4', 'NX>1'), ('N1>X', 'N4>1'), ('NX>1', 'N1>4'), ('N4>1', 'N1>X'), ('NX>2', 'N2>4'), ('N4>2', 'N2>X'), ('NX>3', 'N3>4'), ('N4>3', 'N3>X')]
+  entries L0 x L0 and Lb0 x Lb0 in the complete table: none: True
+  roles: for an amount on one root the charged-lepton partners (rows e^c x columns L-) are:
+     v on {4,X}: [('e1', 'L-23', 'v'), ('e2', 'L-13', '-v'), ('e3', 'L-12', 'v')]
+     w on {1,2}: [('e3', 'L-4X', 'w'), ('e4', 'L-3X', '-w'), ('eX', 'L-34', '-w')]
+     both: [('e1', 'L-23', 'v'), ('e2', 'L-13', '-v'), ('e3', 'L-12', 'v'), ('e3', 'L-4X', 'w'), ('e4', 'L-3X', '-w'), ('eX', 'L-34', '-w')]
+
+=== 7. In terms of the five chi; an amount y on b = -(chi_1 + ... + chi_X) ===
+  diagonal of E E^T: (E E^T)_kk = sum of h_P^2 over the roots P that meet chi_k: True
+  off the diagonal: (E E^T)_kl = +- sum over m of h_km h_lm: products of amounts on two roots that share a place (they differ by the mover k<->l): True
+  a ten at k and a five-bar on {i,j} are joined by the root on {l,m} iff chi_k is the one chi that both the five-bar and that root meet (k is on neither pair)
+  y alone: every root is tied to its own opposite with |<root, b>| y = (number of the five it meets, the chi themselves 6) y:
+     lepton (charge +1): {('Lbar', '3'): 10, ('e^c', '6'): 5}  off the diagonal: 0
+     down (charge -1/3, one colour): {('Q', '1'): 5, ('dbar', '2'): 10}  off the diagonal: 0
+     up (charge +2/3, one colour): {('Q', '1'): 5, ('ubar(u)', '4'): 5}  off the diagonal: 0
+     neutral: {('L', '3'): 10, ('Lbar', '3'): 10, ('nu^c/singlet', '0'): 20}  off the diagonal: 0
+  y with v (v on {4,X}; vbar on the opposite for the up type): the generation k block (rows: ten, opposite five-bar; columns: opposite ten, five-bar):
+     lepton (charge +1): rows ['Lb+23', 'e1'], columns ['L-23', 'eb1']: [[3*y, 0], [v, 6*y]]; mass^2: -v**2*x + x**2 - 45*x*y**2 + 324*y**4 = 0; product of the two masses = 18*y**2 (the two meeting numbers times y^2); for y << v the light one is (product)/v
+     down (charge -1/3, one colour): rows ['Q1', 'db23'], columns ['Qb1', 'dc23']: [[y, -v], [0, -2*y]]; mass^2: -v**2*x + x**2 - 5*x*y**2 + 4*y**4 = 0; product of the two masses = -2*y**2 (the two meeting numbers times y^2); for y << v the light one is (product)/v
+     Q_1 with u^c_1: at y = 0: 0;  coefficient of y at first order: 5*vbar*(M*m14**2 + Mbar*m1X**2)/(-M*Mbar + v*vbar)**2
+     Q_1 with d^c on {2,3}: at y = 0: -v;  coefficient of y at first order: 0
+     e^c_1 with L on {2,3}: at y = 0: v;  coefficient of y at first order: 0
+  products with (chi_1, .., chi_X): Q_1 [1, 0, 0, 0, 0]  u^c_1 [0, -1, -1, -1, -1] : between them they meet each of the five once; 5 = 1 + 4
+  <b, .> on the kinds: Q [-1]  u^c [4]  d^c [-2]  L [3]  e^c [-6]
+
+=== 8. GUIDE only (not a result, nothing fitted): natural choices and Koide's form ===
+  measured (guide, from memory): e, mu, tau: Q = 2/3 to 1e-5, amplitude sqrt2, delta = 0.2222 = 2/9
+  (a) the three generations (v, v, sqrt(v^2 + r^2)), r^2 = a^2 + b^2 + c^2: two equal masses; in Koide's form two equal means delta = 0 (or pi/3), never 2/9:
+      r/v = 0: Q = 0.33333, amplitude 0.0000, delta = 0.0000
+      r/v = 1: Q = 0.33568, amplitude 0.1187, delta = 0.0000
+      r/v = 3: Q = 0.36162, amplitude 0.4120, delta = 0.0000
+      r/v = 10: Q = 0.45079, amplitude 0.8395, delta = 0.0000
+      r/v = 30: Q = 0.57242, amplitude 1.1977, delta = 0.0000
+      r/v = 67.94: Q = 0.66668, amplitude 1.4142, delta = 0.0000
+      r/v = 100: Q = 0.70834, amplitude 1.5000, delta = 0.0000
+      Q = 2/3 exactly at sqrt(1 + r^2/v^2) = 2 (3 + 2 sqrt2)^2 = 34 + 24 sqrt2 = 67.94; equal a = b = c (the turn of three's set) is a circulant with a real entry: the same two-equal shape
+  (b) one mass of each size from the five tens, (s2, s1, sqrt(s1^2 + s2^2)):
+      s2/s1 = 0.001: Q = 0.48480, amplitude 0.9533, delta = 1.0472
+      s2/s1 = 0.01: Q = 0.45578, amplitude 0.8571, delta = 1.0472
+      s2/s1 = 0.1: Q = 0.39152, amplitude 0.5909, delta = 1.0440
+      s2/s1 = 0.236068: Q = 0.36231, amplitude 0.4170, delta = 1.0245
+      s2/s1 = 0.5: Q = 0.34257, amplitude 0.2354, delta = 0.8939
+      s2/s1 = 1: Q = 0.33568, amplitude 0.1187, delta = 0.0000
+      Q stays below 1/2: never 2/3
+  (c) the tick's 5 + 5: p on the five neighbour pairs, q on the five others, with signs: (S, P) classes:
+      P = 5*p**4 + 2*p**3*q + 3*p**2*q**2 + 6*p*q**3 + 5*q**4  (160 patterns); S = 5 p^2 + 5 q^2
+      P = 5*p**4 - 6*p**3*q + 3*p**2*q**2 - 2*p*q**3 + 5*q**4  (160 patterns); S = 5 p^2 + 5 q^2
+      P = 5*p**4 + 6*p**3*q + 3*p**2*q**2 + 2*p*q**3 + 5*q**4  (160 patterns); S = 5 p^2 + 5 q^2
+      P = 5*p**4 - 2*p**3*q + 11*p**2*q**2 + 2*p*q**3 + 5*q**4  (160 patterns); S = 5 p^2 + 5 q^2
+      P = 5*p**4 - 2*p**3*q + 3*p**2*q**2 - 6*p*q**3 + 5*q**4  (160 patterns); S = 5 p^2 + 5 q^2
+      P = 5*p**4 + 2*p**3*q + 11*p**2*q**2 - 2*p*q**3 + 5*q**4  (160 patterns); S = 5 p^2 + 5 q^2
+      P = 5*(p**2 - p*q - q**2)**2  (32 patterns); S = 5 p^2 + 5 q^2
+      P = 5*(p**2 + p*q - q**2)**2  (32 patterns); S = 5 p^2 + 5 q^2
+  (d) amounts in proportion to the signed day counts of CRY-1622 (7) (e: -3, -3, +3; d: 5, -1, -1) on the triangle: sizes equal for e (as (a) with r^2 = 3 a^2), 5:1:1 for d (r^2 = 27): still two equal
+  (e) the second-order terms through the twelve movers (section 3) are not circulant for general movers; for the twelve equal see the numbers in section 3
+
+=== 9. Hostile check ===
+  16 choices of the bracket's sign (8 orders of the simple roots; 4 with rephasings even under a -> -a; 4 with any rephasing):
+     E E^T = S - A A^T (lepton, down): True ; A antisymmetric up to signs: True ; the two factorisations: True
+     P2's blocks (mass^2 polynomials) identical: True ; neutral rank (v, vbar, M, Mbar): [24] ; generic neutral rank: [38]
+     classes of P at equal sizes identical where recomputed: True Counter({21: 640, 5: 384})
+  the old dictionary (through run 1937's element): kinds root by root (tick's frame, old): 30 pairs for 14 kinds; {'Lbar~-e': 4, 'Lbar~-nu': 4, 'Lbar~Higgs_10_6': 12, 'L~Higgs_10_6': 12, 'L~e': 4, 'L~nu': 4, 'Qbar~-d': 12, 'Qbar~-u': 12, 'Qbar~other_triplet_or_10_6': 6, 'Q~d': 12, 'Q~other_triplet_or_10_6': 6, 'Q~u': 12, 'W~W_boson': 2, 'X~leptoquark_3_2': 12, 'd^c~d^c': 12, 'd^c~other_triplet_or_10_6': 18, 'dbar~-d^c': 12, 'dbar~other_triplet_or_10_6': 18, 'e^c~e^c': 4, 'e^c~other_triplet_or_10_6': 1, 'ebar~-e^c': 4, 'ebar~other_triplet_or_10_6': 1, 'gluon~gluon': 6, 'nu^c/singlet~-nu^c': 4, 'nu^c/singlet~nu^c': 4, 'nu^c/singlet~room_carrier': 12, 'u^c~other_triplet_or_10_6': 3, 'u^c~u^c': 12, 'ubar(u)~-u^c': 12, 'ubar(u)~other_triplet_or_10_6': 3}
+  the ten in the old dictionary's names (pair: kind, copy): {'12': 'Higgs_10_6 None', '13': 'Higgs_10_6 None', '14': 'Higgs_10_6 None', '1X': 'nu 1', '23': 'Higgs_10_6 None', '24': 'Higgs_10_6 None', '2X': 'nu 2', '34': 'Higgs_10_6 None', '3X': 'nu 3', '4X': 'nu 4'}
+  the tables are statements about roots and the bracket; the old dictionary only renames the states (four of the ten are its neutrinos, six its Higgs-type roots), so nothing in 1 to 7 changes with it
+  if the gauge roots are counted as states in the same tables (the W root in the lepton table, the X roots in the down table):
+     lepton (charge +1): 16 states, added ['W']
+  lepton (charge +1) with gauge roots, P2 amounts and vbar: 16 x 16, nonzero entries 28, rank 16
+     rows ['Lb+12', 'Lb+13', 'Lb+23', 'Lb+4X'] x columns ['W', 'eb1', 'eb2', 'eb3']: mass^2 = x: -a**2*vbar**4*x + 2*a**2*vbar**2*x**2 - a**2*x**3 - b**2*vbar**4*x + 2*b**2*vbar**2*x**2 - b**2*x**3 - c**2*vbar**4*x + 2*c**2*vbar**2*x**2 - c**2*x**3 + v**2*vbar**6 - 3*v**2*vbar**4*x + 3*v**2*vbar**2*x**2 - v**2*x**3 - vbar**6*x + 3*vbar**4*x**2 - 3*vbar**2*x**3 + x**4 = 0
+     rows ['Lb+14', 'Lb+24', 'Lb+34', 'e4'] x columns ['L-1X', 'L-2X', 'L-3X', 'ebX']: mass^2 = x: M**2*Mbar**6 - 3*M**2*Mbar**4*x + 3*M**2*Mbar**2*x**2 - M**2*x**3 - Mbar**6*x - Mbar**4*a**2*x - Mbar**4*b**2*x - Mbar**4*c**2*x + 3*Mbar**4*x**2 + 2*Mbar**2*a**2*x**2 + 2*Mbar**2*b**2*x**2 + 2*Mbar**2*c**2*x**2 - 3*Mbar**2*x**3 - a**2*x**3 - b**2*x**3 - c**2*x**3 + x**4 = 0
+     rows ['Lb+1X', 'Lb+2X', 'Lb+3X', 'eX'] x columns ['L-14', 'L-24', 'L-34', 'eb4']: mass^2 = x: M**6*Mbar**2 - M**6*x - 3*M**4*Mbar**2*x - M**4*a**2*x - M**4*b**2*x - M**4*c**2*x + 3*M**4*x**2 + 3*M**2*Mbar**2*x**2 + 2*M**2*a**2*x**2 + 2*M**2*b**2*x**2 + 2*M**2*c**2*x**2 - 3*M**2*x**3 - Mbar**2*x**3 - a**2*x**3 - b**2*x**3 - c**2*x**3 + x**4 = 0
+     rows ['W', 'e1', 'e2', 'e3'] x columns ['L-12', 'L-13', 'L-23', 'L-4X']: mass^2 = x: -a**2*v**4*x + 2*a**2*v**2*x**2 - a**2*x**3 - b**2*v**4*x + 2*b**2*v**2*x**2 - b**2*x**3 - c**2*v**4*x + 2*c**2*v**2*x**2 - c**2*x**3 + v**6*vbar**2 - v**6*x - 3*v**4*vbar**2*x + 3*v**4*x**2 + 3*v**2*vbar**2*x**2 - 3*v**2*x**3 - vbar**2*x**3 + x**4 = 0
+     with no entry at all: rows []; columns []
+     down (charge -1/3, one colour): 16 states, added ['X']
+  down (charge -1/3, one colour) with gauge roots, P2 amounts and vbar: 16 x 16, nonzero entries 28, rank 16
+     rows ['Q1', 'Q2', 'Q3', 'X'] x columns ['dc12', 'dc13', 'dc23', 'dc4X']: mass^2 = x: -a**2*v**4*x + 2*a**2*v**2*x**2 - a**2*x**3 - b**2*v**4*x + 2*b**2*v**2*x**2 - b**2*x**3 - c**2*v**4*x + 2*c**2*v**2*x**2 - c**2*x**3 + v**6*vbar**2 - v**6*x - 3*v**4*vbar**2*x + 3*v**4*x**2 + 3*v**2*vbar**2*x**2 - 3*v**2*x**3 - vbar**2*x**3 + x**4 = 0
+     rows ['Q4', 'db14', 'db24', 'db34'] x columns ['QbX', 'dc1X', 'dc2X', 'dc3X']: mass^2 = x: M**2*Mbar**6 - 3*M**2*Mbar**4*x + 3*M**2*Mbar**2*x**2 - M**2*x**3 - Mbar**6*x - Mbar**4*a**2*x - Mbar**4*b**2*x - Mbar**4*c**2*x + 3*Mbar**4*x**2 + 2*Mbar**2*a**2*x**2 + 2*Mbar**2*b**2*x**2 + 2*Mbar**2*c**2*x**2 - 3*Mbar**2*x**3 - a**2*x**3 - b**2*x**3 - c**2*x**3 + x**4 = 0
+     rows ['QX', 'db1X', 'db2X', 'db3X'] x columns ['Qb4', 'dc14', 'dc24', 'dc34']: mass^2 = x: M**6*Mbar**2 - M**6*x - 3*M**4*Mbar**2*x - M**4*a**2*x - M**4*b**2*x - M**4*c**2*x + 3*M**4*x**2 + 3*M**2*Mbar**2*x**2 + 2*M**2*a**2*x**2 + 2*M**2*b**2*x**2 + 2*M**2*c**2*x**2 - 3*M**2*x**3 - Mbar**2*x**3 - a**2*x**3 - b**2*x**3 - c**2*x**3 + x**4 = 0
+     rows ['db12', 'db13', 'db23', 'db4X'] x columns ['Qb1', 'Qb2', 'Qb3', 'X']: mass^2 = x: -a**2*vbar**4*x + 2*a**2*vbar**2*x**2 - a**2*x**3 - b**2*vbar**4*x + 2*b**2*vbar**2*x**2 - b**2*x**3 - c**2*vbar**4*x + 2*c**2*vbar**2*x**2 - c**2*x**3 + v**2*vbar**6 - 3*v**2*vbar**4*x + 3*v**2*vbar**2*x**2 - v**2*x**3 - vbar**6*x + 3*vbar**4*x**2 - 3*vbar**2*x**3 + x**4 = 0
+     with no entry at all: rows []; columns []
+  the tick: the tables use the bracket and the labels only; no tick enters, so no order of the tick enters, except through the tick's-frame labels themselves and in 8 (c)
+  hands: every table here is between two hands (rows one, columns the other); for one left-handed multiplet every entry cancels against its transpose (CRY-1186); the neutral table is antisymmetric, so there it is plain: x^T T x = 0

@@ -1,0 +1,1 @@
+'Physics.Attach.Batch27.ColourIsThePileOfThree.colour_is_the_pile_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]

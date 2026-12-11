@@ -1,0 +1,5 @@
+[   0.0s] part e8
+[  10.1s] E8 shift net (240 roots) ball done: exponent 7.836337653807144 B[-1] 973410120001
+[ 220.2s] E8 shift net (240 roots) potential done: orbits 23508 {'loglog_slope': -6.047269380934088, 'p_with_wall': 6.000000000000001, 'A': 0.04082592723831477, 'wall_c': 1.239098173305989e-10, 'rel_rms': 0.0007043123217453259, 'n_orbits_used': 1602, 'range': [3.0, 15.6]}
+[ 220.2s] brute [1, 241, 9361, 131041] [1, 241, 9361, 131041]
+[ 220.2s] done

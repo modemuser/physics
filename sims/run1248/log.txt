@@ -1,0 +1,37 @@
+== A: the turned walk, cos m = 1/N
+N=1 m=0.00deg vmax law 1.0000 measured 1.0000 | speeds k=.3 1.0000/1.0000 k=.8 1.0000/1.0000 k=2.2 1.0000/1.0000 | 1/E''(0) 0.0004999999999999999 tan m 0.0000 | rest phase -0.0000 | front 200/200 | widths [np.float64(10.0), np.float64(10.0), np.float64(10.0), np.float64(10.0)]
+N=2 m=60.00deg vmax law 0.5000 measured 0.5000 | speeds k=.3 0.1682/0.1682 k=.8 0.3826/0.3826 k=2.2 0.4229/0.4230 | 1/E''(0) 1.7320510954617374 tan m 1.7321 | rest phase 1.0472 | front 200/200 | widths [np.float64(10.0), np.float64(10.42), np.float64(11.49), np.float64(15.03)]
+N=3 m=70.53deg vmax law 0.3333 measured 0.3333 | speeds k=.3 0.1039/0.1039 k=.8 0.2458/0.2458 k=2.2 0.2748/0.2748 | 1/E''(0) 2.8284274482766616 tan m 2.8284 | rest phase 1.2310 | front 200/200 | widths [np.float64(10.0), np.float64(10.18), np.float64(10.61), np.float64(12.22)]
+N=5 m=78.46deg vmax law 0.2000 measured 0.2000 | speeds k=.3 0.0602/0.0602 k=.8 0.1449/0.1449 k=2.2 0.1628/0.1628 | 1/E''(0) 4.898979940689526 tan m 4.8990 | rest phase 1.3694 | front 200/200 | widths [np.float64(10.0), np.float64(10.07), np.float64(10.23), np.float64(10.81)]
+N=10 m=84.26deg vmax law 0.1000 measured 0.1000 | speeds k=.3 0.0297/0.0297 k=.8 0.0719/0.0719 k=2.2 0.0810/0.0810 | 1/E''(0) 9.949875207045775 tan m 9.9499 | rest phase 1.4706 | front 170/200 | widths [np.float64(10.0), np.float64(10.02), np.float64(10.06), np.float64(10.23)]
+== B1: N things, one hops a tick, in turn
+N=1 speed 1.0000 (1/N 1.0000) one extra hop moves centre 1.0000: inertia 1.000, A's tan m 0.000
+N=2 speed 0.5000 (1/N 0.5000) one extra hop moves centre 0.5000: inertia 2.000, A's tan m 1.732
+N=3 speed 0.3333 (1/N 0.3333) one extra hop moves centre 0.3333: inertia 3.000, A's tan m 2.828
+N=5 speed 0.2000 (1/N 0.2000) one extra hop moves centre 0.2000: inertia 5.000, A's tan m 4.899
+N=10 speed 0.1000 (1/N 0.1000) one extra hop moves centre 0.1000: inertia 10.000, A's tan m 9.950
+== B2: one of N chosen by chance hops, forward with chance p
+p=1.0 N=1 drift 1.0000 (pred 1.0000) centre sd 0.000 (pred 0.000) things about centre rms 0.000 (pred 0.000)
+p=1.0 N=2 drift 0.5000 (pred 0.5000) centre sd 0.000 (pred 0.000) things about centre rms 9.906 (pred 10.000)
+p=1.0 N=3 drift 0.3333 (pred 0.3333) centre sd 0.000 (pred 0.000) things about centre rms 9.348 (pred 9.428)
+p=1.0 N=5 drift 0.2000 (pred 0.2000) centre sd 0.000 (pred 0.000) things about centre rms 8.080 (pred 8.000)
+p=1.0 N=10 drift 0.1000 (pred 0.1000) centre sd 0.000 (pred 0.000) things about centre rms 6.008 (pred 6.000)
+p=0.5 N=1 drift -0.0004 (pred 0.0000) centre sd 19.958 (pred 20.000) things about centre rms 0.000 (pred 0.000)
+p=0.5 N=2 drift -0.0004 (pred 0.0000) centre sd 10.018 (pred 10.000) things about centre rms 10.045 (pred 10.000)
+p=0.5 N=3 drift 0.0001 (pred 0.0000) centre sd 6.615 (pred 6.667) things about centre rms 9.391 (pred 9.428)
+p=0.5 N=5 drift -0.0001 (pred 0.0000) centre sd 4.004 (pred 4.000) things about centre rms 8.012 (pred 8.000)
+p=0.5 N=10 drift 0.0000 (pred 0.0000) centre sd 1.957 (pred 2.000) things about centre rms 5.971 (pred 6.000)
+== B3: carry rule on 1/N against B1's whole cells; A's centre at k=pi/2 against t/N
+N=1 carry stream = B1 whole cells at every tick: True; t/N - ones max 0.0000; A centre - t/N max 0.0000
+N=2 carry stream = B1 whole cells at every tick: True; t/N - ones max 0.5000; A centre - t/N max 0.0105
+N=3 carry stream = B1 whole cells at every tick: True; t/N - ones max 0.6667; A centre - t/N max 0.0089
+N=5 carry stream = B1 whole cells at every tick: True; t/N - ones max 0.8000; A centre - t/N max 0.0075
+N=10 carry stream = B1 whole cells at every tick: True; t/N - ones max 0.9000; A centre - t/N max 0.0050
+== bounce reading m = pi/(2n) against cos m = 1/N
+n=1 m=90.00deg vmax cos m 0.0000  ->  N=1/cos m = inf
+n=2 m=45.00deg vmax cos m 0.7071  ->  N=1/cos m = 1.4142
+n=3 m=30.00deg vmax cos m 0.8660  ->  N=1/cos m = 1.1547
+n=4 m=22.50deg vmax cos m 0.9239  ->  N=1/cos m = 1.0824
+n=6 m=15.00deg vmax cos m 0.9659  ->  N=1/cos m = 1.0353
+n=10 m=9.00deg vmax cos m 0.9877  ->  N=1/cos m = 1.0125
+n=100 m=0.90deg vmax cos m 0.9999  ->  N=1/cos m = 1.0001

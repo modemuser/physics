@@ -1,0 +1,1077 @@
+================ STEP 1: the storey at which each root first appears ================
+slabs (roots new at E1..E8): [2, 2, 4, 12, 20, 32, 54, 114]  sum 240
+
+-- older labels: storey by kind and copy (number of roots) --
+   Higgs_10_6             copy - : storeys {7: 8, 8: 16}
+   W_boson                copy - : storeys {2: 2}
+   d                      copy 1 : storeys {6: 6}
+   d                      copy 2 : storeys {7: 6}
+   d                      copy 3 : storeys {8: 6}
+   d                      copy 4 : storeys {8: 6}
+   d^c                    copy 1 : storeys {6: 6}
+   d^c                    copy 2 : storeys {7: 6}
+   d^c                    copy 3 : storeys {8: 6}
+   d^c                    copy 4 : storeys {8: 6}
+   e                      copy 1 : storeys {6: 2}
+   e                      copy 2 : storeys {7: 2}
+   e                      copy 3 : storeys {8: 2}
+   e                      copy 4 : storeys {8: 2}
+   e^c                    copy 1 : storeys {6: 2}
+   e^c                    copy 2 : storeys {7: 2}
+   e^c                    copy 3 : storeys {8: 2}
+   e^c                    copy 4 : storeys {8: 2}
+   gluon                  copy - : storeys {1: 2, 3: 4}
+   leptoquark_3_2         copy - : storeys {4: 12}
+   nu                     copy 1 : storeys {6: 2}
+   nu                     copy 2 : storeys {7: 2}
+   nu                     copy 3 : storeys {8: 2}
+   nu                     copy 4 : storeys {8: 2}
+   nu^c                   copy 1 : storeys {6: 2}
+   nu^c                   copy 2 : storeys {7: 2}
+   nu^c                   copy 3 : storeys {8: 2}
+   nu^c                   copy 4 : storeys {8: 2}
+   other_triplet_or_10_6  copy - : storeys {5: 20, 7: 12, 8: 24}
+   room_carrier           copy - : storeys {7: 2, 8: 10}
+   u                      copy 1 : storeys {6: 6}
+   u                      copy 2 : storeys {7: 6}
+   u                      copy 3 : storeys {8: 6}
+   u                      copy 4 : storeys {8: 6}
+   u^c                    copy 1 : storeys {6: 6}
+   u^c                    copy 2 : storeys {7: 6}
+   u^c                    copy 3 : storeys {8: 6}
+   u^c                    copy 4 : storeys {8: 6}
+   by copy alone: {1: {6: 32}, 2: {7: 32}, 3: {8: 32}, 4: {8: 32}}
+   storey is a function of the copy on the 128 matter roots: True ; storey separates kinds inside a copy: False
+   moved by C4 = s_theta s_8 s_7: copy -> (copy, storey) of the image: {1: {(4, 8): 16}, 2: {(1, 6): 16}, 3: {(2, 7): 16}, 4: {(3, 8): 16}}
+   moved by the turn of three s_7 s_8: copy -> (copy, storey) of the image: {1: {(2, 7): 16}, 2: {(3, 8): 16}, 3: {(1, 6): 16}, 4: {(4, 8): 16}}
+
+-- the tick's labels: storey by kind, by place type, by count class (E, Q) --
+   kind L             : storeys {2: 1, 4: 1, 5: 1, 6: 3, 7: 4, 8: 10}
+   kind Lbar          : storeys {2: 1, 4: 1, 5: 1, 6: 3, 7: 4, 8: 10}
+   kind Q             : storeys {4: 2, 5: 2, 6: 4, 7: 6, 8: 16}
+   kind Qbar          : storeys {4: 2, 5: 2, 6: 4, 7: 6, 8: 16}
+   kind W             : storeys {8: 2}
+   kind X             : storeys {5: 2, 6: 2, 7: 2, 8: 6}
+   kind d^c           : storeys {1: 1, 3: 1, 4: 1, 5: 3, 6: 3, 7: 7, 8: 14}
+   kind dbar          : storeys {1: 1, 3: 1, 4: 1, 5: 3, 6: 3, 7: 7, 8: 14}
+   kind e^c           : storeys {4: 1, 5: 1, 6: 1, 7: 1, 8: 1}
+   kind ebar          : storeys {4: 1, 5: 1, 6: 1, 7: 1, 8: 1}
+   kind gluon         : storeys {7: 2, 8: 4}
+   kind nu^c/singlet  : storeys {5: 2, 6: 4, 7: 6, 8: 8}
+   kind u^c           : storeys {3: 1, 4: 1, 5: 1, 6: 2, 7: 4, 8: 6}
+   kind ubar(u)       : storeys {3: 1, 4: 1, 5: 1, 6: 2, 7: 4, 8: 6}
+   none        : storeys {5: 2, 6: 2, 7: 4, 8: 12}
+   one place   : storeys {3: 2, 4: 8, 5: 8, 6: 14, 7: 22, 8: 46}
+   ring root   : storeys {5: 2, 6: 4, 7: 6, 8: 8}
+   two places  : storeys {1: 2, 2: 2, 3: 2, 4: 4, 5: 8, 6: 12, 7: 22, 8: 48}
+   counts (E, Q) = (0, 30): storeys {8: 2}
+   counts (E, Q) = (10, 20): storeys {7: 2, 8: 4}
+   counts (E, Q) = (14, 16): storeys {4: 4, 5: 4, 6: 8, 7: 12, 8: 32}
+   counts (E, Q) = (15, 15): storeys {2: 2, 4: 2, 5: 4, 6: 8, 7: 10, 8: 26}
+   counts (E, Q) = (16, 14): storeys {1: 2, 3: 2, 4: 2, 5: 6, 6: 6, 7: 14, 8: 28}
+   counts (E, Q) = (18, 12): storeys {3: 2, 4: 2, 5: 4, 6: 8, 7: 14, 8: 20}
+   counts (E, Q) = (24, 6): storeys {4: 2, 5: 2, 6: 2, 7: 2, 8: 2}
+   kind x place (single places and pairs), storeys:
+      L             two places 01 (-1)     {7: 1, 8: 1}
+      L             two places 02 (-1)     {7: 1, 8: 1}
+      L             two places 03 (-1)     {4: 1, 8: 1}
+      L             two places 04 (-1)     {6: 1, 8: 1}
+      L             two places 12 (-1)     {7: 1, 8: 1}
+      L             two places 13 (-1)     {6: 1, 8: 1}
+      L             two places 14 (-1)     {2: 1, 8: 1}
+      L             two places 23 (-1)     {6: 1, 8: 1}
+      L             two places 24 (-1)     {5: 1, 8: 1}
+      L             two places 34 (-1)     {7: 1, 8: 1}
+      Q             one place 0 (-1)       {5: 1, 6: 1, 7: 1, 8: 3}
+      Q             one place 1 (-1)       {4: 1, 6: 1, 7: 1, 8: 3}
+      Q             one place 2 (-1)       {5: 1, 6: 1, 7: 1, 8: 3}
+      Q             one place 3 (-1)       {4: 1, 7: 1, 8: 4}
+      Q             one place 4 (-1)       {6: 1, 7: 2, 8: 3}
+      d^c           two places 01 (-1)     {5: 1, 7: 1, 8: 1}
+      d^c           two places 02 (-1)     {4: 1, 7: 1, 8: 1}
+      d^c           two places 03 (-1)     {6: 1, 8: 2}
+      d^c           two places 04 (-1)     {6: 1, 7: 1, 8: 1}
+      d^c           two places 12 (-1)     {6: 1, 7: 1, 8: 1}
+      d^c           two places 13 (-1)     {1: 1, 8: 2}
+      d^c           two places 14 (-1)     {5: 1, 7: 1, 8: 1}
+      d^c           two places 23 (-1)     {5: 1, 8: 2}
+      d^c           two places 24 (-1)     {3: 1, 7: 1, 8: 1}
+      d^c           two places 34 (-1)     {7: 1, 8: 2}
+      e^c           one place 0 (-1)       {6: 1}
+      e^c           one place 1 (-1)       {5: 1}
+      e^c           one place 2 (-1)       {4: 1}
+      e^c           one place 3 (-1)       {8: 1}
+      e^c           one place 4 (-1)       {7: 1}
+      nu^c/singlet  ring root 0>1          {6: 1}
+      nu^c/singlet  ring root 0>2          {6: 1}
+      nu^c/singlet  ring root 0>3          {8: 1}
+      nu^c/singlet  ring root 0>4          {7: 1}
+      nu^c/singlet  ring root 1>0          {6: 1}
+      nu^c/singlet  ring root 1>2          {5: 1}
+      nu^c/singlet  ring root 1>3          {8: 1}
+      nu^c/singlet  ring root 1>4          {7: 1}
+      nu^c/singlet  ring root 2>0          {6: 1}
+      nu^c/singlet  ring root 2>1          {5: 1}
+      nu^c/singlet  ring root 2>3          {8: 1}
+      nu^c/singlet  ring root 2>4          {7: 1}
+      nu^c/singlet  ring root 3>0          {8: 1}
+      nu^c/singlet  ring root 3>1          {8: 1}
+      nu^c/singlet  ring root 3>2          {8: 1}
+      nu^c/singlet  ring root 3>4          {8: 1}
+      nu^c/singlet  ring root 4>0          {7: 1}
+      nu^c/singlet  ring root 4>1          {7: 1}
+      nu^c/singlet  ring root 4>2          {7: 1}
+      nu^c/singlet  ring root 4>3          {8: 1}
+      u^c           one place 0 (-1)       {3: 1, 7: 1, 8: 1}
+      u^c           one place 1 (-1)       {6: 1, 7: 1, 8: 1}
+      u^c           one place 2 (-1)       {6: 1, 7: 1, 8: 1}
+      u^c           one place 3 (-1)       {5: 1, 8: 2}
+      u^c           one place 4 (-1)       {4: 1, 7: 1, 8: 1}
+   storey a function of (kind, place) in the tick's labels: False ; number of (kind, place) classes with more than one storey: 62 of 93
+
+E12, standard order: the Phi_3 plane has dimension 2 , Gram [[8, -4], [-4, 8]] , zero nodes [2, 4, 7, 10]
+
+================ STEP 2 and 3 ================
+char. polynomial of E3 (nodes 1, 2, 3: A2 x A1), standard order: (x + 1)*(x**2 + x + 1) ; of E9: (x - 1)**2*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)
+
+================ MIRROR: E9, Phi_2 Phi_3 part, storey E3, standard order ================
+  dimension 3 (degree of the factor 3); zero nodes [4] ; positive definite: True ; det of the Gram of this basis 216
+  restriction to the first 3 nodes: rank 3 ; lies in ker of the same factor of c_3: True ; char. polynomial of c_3: (x + 1)*(x**2 + x + 1)
+  restriction intertwines c_9 with c_3: same turn True, reversed turn False
+  restriction to the chain A_5 (nodes 5..9): rank 3 ; same turn True ; reversed False ; Coxeter number of the chain 6
+  form on the pocket = form of E_3 on the restriction + form of the chain: True
+  factor kappa = |p|^2_N / |p restricted|^2_k: char. polynomial of Gk^-1 G: (x - 4)*(x - 3)**2
+     kappa values: ['3.0000000000', '3.0000000000', '4.0000000000'] ; one factor for the whole pocket: False
+     by hand, 1 + h u_end(m)^2 / (2 sin^2(pi m/h)): ['3.0000000000', '3.0000000000', '4.0000000000']
+  squared projection of the 240 roots on the pocket, by storey of the root (value: number of roots):
+     storey 1 (  2 roots): mean 2/3 = 0.6667; zero 0; values {2/3: 2}
+     storey 2 (  2 roots): mean 1/2 = 0.5000; zero 0; values {1/2: 2}
+     storey 3 (  4 roots) <- own: mean 2/3 = 0.6667; zero 0; values {2/3: 4}
+     storey 4 ( 12 roots): mean 25/36 = 0.6944; zero 2; values {0: 2, 1/2: 2, 2/3: 4, 7/6: 4}
+     storey 5 ( 20 roots): mean 2/3 = 0.6667; zero 4; values {0: 4, 1/2: 2, 2/3: 8, 7/6: 6}
+     storey 6 ( 32 roots): mean 2/3 = 0.6667; zero 6; values {0: 6, 1/2: 6, 2/3: 10, 7/6: 10}
+     storey 7 ( 54 roots): mean 13/18 = 0.7222; zero 8; values {0: 8, 1/2: 8, 2/3: 22, 7/6: 14, 2: 2}
+     storey 8 (114 roots): mean 31/38 = 0.8158; zero 10; values {0: 10, 1/2: 20, 2/3: 40, 7/6: 38, 2: 6}
+     zeros among the 240: 30 ; sum over the 240 roots: 180 (= 60 x dimension seen through E8: rank of Q 3)
+     means: own storey 2/3 ; lower storeys 7/12 ; higher storeys 175/232
+  older labels, squared projection by kind over copies 1..4 (particles; a kind with colour: the multiset over colours):
+     nu    1/2 | 2/3 | 7/6 | 0
+     e     0 | 7/6 | 2/3 | 1/2
+     u     1/2,7/6,7/6 | 0,2/3,2/3 | 1/2,7/6,7/6 | 0,2/3,2/3
+     d     0,2/3,2/3 | 1/2,7/6,7/6 | 0,2/3,2/3 | 1/2,7/6,7/6
+     nu^c  7/6 | 2/3 | 1/2 | 2/3
+     e^c   2/3 | 1/2 | 2/3 | 7/6
+     u^c   1/2,7/6,7/6 | 2/3,2/3,2 | 1/2,7/6,7/6 | 0,2/3,2/3
+     d^c   0,2/3,2/3 | 1/2,7/6,7/6 | 2/3,2/3,2 | 1/2,7/6,7/6
+     by copy (64 particles): mean ['2/3', '5/6', '5/6', '2/3'] ; the multiset of a copy equals copy 1's: [True, False, False, True]
+     Higgs_10_6             {0: 2, 1/2: 4, 2/3: 8, 7/6: 8, 2: 2}
+     W_boson                {1/2: 2}
+     gluon                  {2/3: 6}
+     leptoquark_3_2         {0: 2, 1/2: 2, 2/3: 4, 7/6: 4}
+     other_triplet_or_10_6  {0: 10, 1/2: 6, 2/3: 24, 7/6: 14, 2: 2}
+     room_carrier           {1/2: 2, 2/3: 4, 7/6: 6}
+  the tick's labels, squared projection by kind and place type:
+     L              two places {1/2: 20}
+     Lbar           two places {1/2: 20}
+     Q              one place  {7/6: 30}
+     Qbar           one place  {7/6: 30}
+     W              none       {2: 2}
+     X              none       {7/6: 12}
+     d^c            two places {2/3: 30}
+     dbar           two places {2/3: 30}
+     e^c            one place  {0: 5}
+     ebar           one place  {0: 5}
+     gluon          none       {2: 6}
+     nu^c/singlet   ring root  {0: 20}
+     u^c            one place  {2/3: 15}
+     ubar(u)        one place  {2/3: 15}
+  BACK INTO E12 (orthogonal projection of the mirror part on E12; f_i = its coefficients on the four links):
+     rank of the four link forms 1 ; rank together with the body's own four day forms <r, C4^-i b> (rank 4): 5
+     f_1 = (-1/4) Y + (1/4) T3 + (2/9) p1 + (1/9) p3 + (-1/24) (B-L) + (-1/24) c6 + (1/12) c7 + (1/4) c8
+     f_2 = 0
+     f_3 = 0
+     f_4 = 0
+     own time T = sum f_i = (-1/4) Y + (1/4) T3 + (2/9) p1 + (1/9) p3 + (-1/24) (B-L) + (-1/24) c6 + (1/12) c7 + (1/4) c8
+     of 240 roots: nothing on the links 60; null (m^2 = 0, not zero) 180; time-like 0; space-like 0
+     storey 1: T in [-1/3, 1/3]; m^2 in [0, 0] (1 values); |E8 part|^2 in [2/3, 2/3]; |Phi_3-plane part|^2 in [1/2, 1/2]
+     storey 2: T in [-1/4, 1/4]; m^2 in [0, 0] (1 values); |E8 part|^2 in [1/2, 1/2]; |Phi_3-plane part|^2 in [0, 0]
+     storey 3 <- own: T in [-1/3, 1/3]; m^2 in [0, 0] (1 values); |E8 part|^2 in [2/3, 2/3]; |Phi_3-plane part|^2 in [1/2, 1/2]
+     storey 4: T in [-7/12, 7/12]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 7/6]; |Phi_3-plane part|^2 in [0, 1/2]
+     storey 5: T in [-1/3, 1/3]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 7/6]; |Phi_3-plane part|^2 in [0, 1/2]
+     storey 6: T in [-1/3, 1/3]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 7/6]; |Phi_3-plane part|^2 in [0, 1/2]
+     storey 7: T in [-1/3, 1/3]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 2]; |Phi_3-plane part|^2 in [0, 3/2]
+     storey 8: T in [-2/3, 2/3]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 2]; |Phi_3-plane part|^2 in [0, 3/2]
+     older labels: (T, m^2) by kind over copies 1..4 (first colour state listed by sorted T):
+        nu    (1/4, 0) | (1/3, 0) | (7/12, 0) | (0, 0)
+        e     (0, 0) | (1/12, 0) | (1/3, 0) | (-1/4, 0)
+        u     (-1/12, 0) (-1/12, 0) (1/4, 0) | (0, 0) (0, 0) (1/3, 0) | (1/4, 0) (1/4, 0) (7/12, 0) | (-1/3, 0) (-1/3, 0) (0, 0)
+        d     (-1/3, 0) (-1/3, 0) (0, 0) | (-1/4, 0) (-1/4, 0) (1/12, 0) | (0, 0) (0, 0) (1/3, 0) | (-7/12, 0) (-7/12, 0) (-1/4, 0)
+        nu^c  (-1/12, 0) | (0, 0) | (1/4, 0) | (-1/3, 0)
+        e^c   (-1/3, 0) | (-1/4, 0) | (0, 0) | (-7/12, 0)
+        u^c   (-1/12, 0) (1/4, 0) (1/4, 0) | (0, 0) (1/3, 0) (1/3, 0) | (1/4, 0) (7/12, 0) (7/12, 0) | (-1/3, 0) (0, 0) (0, 0)
+        d^c   (-1/3, 0) (0, 0) (0, 0) | (-1/4, 0) (1/12, 0) (1/12, 0) | (0, 0) (1/3, 0) (1/3, 0) | (-7/12, 0) (-1/4, 0) (-1/4, 0)
+     |m^2| on the own storey: min -, max -, ratio -
+     |m^2| on the 128 matter roots: min - = 0.00000, max - = 0.00000, ratio -
+
+================ MIRROR: E9, Phi_5 part, storey E4, standard order ================
+  dimension 4 (degree of the factor 4); zero nodes [5] ; positive definite: True ; det of the Gram of this basis 125
+  restriction to the first 4 nodes: rank 4 ; lies in ker of the same factor of c_4: True ; char. polynomial of c_4: x**4 + x**3 + x**2 + x + 1
+  restriction intertwines c_9 with c_4: same turn True, reversed turn False
+  restriction to the chain A_4 (nodes 6..9): rank 4 ; same turn True ; reversed False ; Coxeter number of the chain 5
+  form on the pocket = form of E_4 on the restriction + form of the chain: True
+  factor kappa = |p|^2_N / |p restricted|^2_k: char. polynomial of Gk^-1 G: (x**2 - 5*x + 5)**2
+     kappa values: ['1.3819660113', '1.3819660113', '3.6180339887', '3.6180339887'] ; one factor for the whole pocket: False
+     by hand, 1 + h u_end(m)^2 / (2 sin^2(pi m/h)): ['1.3819660113', '1.3819660113', '3.6180339887', '3.6180339887']
+  squared projection of the 240 roots on the pocket, by storey of the root (value: number of roots):
+     storey 1 (  2 roots): mean 6/5 = 1.2000; zero 0; values {6/5: 2}
+     storey 2 (  2 roots): mean 6/5 = 1.2000; zero 0; values {6/5: 2}
+     storey 3 (  4 roots): mean 1 = 1.0000; zero 0; values {4/5: 2, 6/5: 2}
+     storey 4 ( 12 roots) <- own: mean 14/15 = 0.9333; zero 0; values {4/5: 8, 6/5: 4}
+     storey 5 ( 20 roots): mean 1 = 1.0000; zero 2; values {0: 2, 4/5: 8, 6/5: 8, 2: 2}
+     storey 6 ( 32 roots): mean 21/20 = 1.0500; zero 2; values {0: 2, 4/5: 14, 6/5: 12, 2: 4}
+     storey 7 ( 54 roots): mean 28/27 = 1.0370; zero 4; values {0: 4, 4/5: 22, 6/5: 22, 2: 6}
+     storey 8 (114 roots): mean 92/95 = 0.9684; zero 12; values {0: 12, 4/5: 46, 6/5: 48, 2: 8}
+     zeros among the 240: 20 ; sum over the 240 roots: 240 (= 60 x dimension seen through E8: rank of Q 4)
+     means: own storey 14/15 ; lower storeys 11/10 ; higher storeys 1
+  older labels, squared projection by kind over copies 1..4 (particles; a kind with colour: the multiset over colours):
+     nu    6/5 | 6/5 | 4/5 | 2
+     e     4/5 | 0 | 4/5 | 6/5
+     u     4/5,4/5,6/5 | 4/5,6/5,2 | 0,4/5,6/5 | 4/5,4/5,6/5
+     d     4/5,6/5,2 | 4/5,4/5,6/5 | 6/5,6/5,2 | 4/5,4/5,6/5
+     nu^c  4/5 | 6/5 | 6/5 | 4/5
+     e^c   6/5 | 6/5 | 4/5 | 0
+     u^c   0,4/5,6/5 | 0,4/5,6/5 | 4/5,4/5,6/5 | 6/5,6/5,2
+     d^c   4/5,6/5,2 | 4/5,4/5,6/5 | 0,6/5,6/5 | 4/5,4/5,6/5
+     by copy (64 particles): mean ['21/20', '19/20', '19/20', '21/20'] ; the multiset of a copy equals copy 1's: [True, False, False, True]
+     Higgs_10_6             {0: 2, 4/5: 10, 6/5: 10, 2: 2}
+     W_boson                {6/5: 2}
+     gluon                  {4/5: 2, 6/5: 4}
+     leptoquark_3_2         {4/5: 8, 6/5: 4}
+     other_triplet_or_10_6  {0: 6, 4/5: 22, 6/5: 22, 2: 6}
+     room_carrier           {4/5: 6, 6/5: 6}
+  the tick's labels, squared projection by kind and place type:
+     L              two places {6/5: 20}
+     Lbar           two places {6/5: 20}
+     Q              one place  {4/5: 30}
+     Qbar           one place  {4/5: 30}
+     W              none       {0: 2}
+     X              none       {0: 12}
+     d^c            two places {6/5: 30}
+     dbar           two places {6/5: 30}
+     e^c            one place  {4/5: 5}
+     ebar           one place  {4/5: 5}
+     gluon          none       {0: 6}
+     nu^c/singlet   ring root  {2: 20}
+     u^c            one place  {4/5: 15}
+     ubar(u)        one place  {4/5: 15}
+  BACK INTO E12 (orthogonal projection of the mirror part on E12; f_i = its coefficients on the four links):
+     rank of the four link forms 1 ; rank together with the body's own four day forms <r, C4^-i b> (rank 4): 5
+     f_1 = (2/5) Y + (-1/15) p1 + (1/15) p3 + (1/5) c6 + (-1/5) c8
+     f_2 = 0
+     f_3 = 0
+     f_4 = 0
+     own time T = sum f_i = (2/5) Y + (-1/15) p1 + (1/15) p3 + (1/5) c6 + (-1/5) c8
+     of 240 roots: nothing on the links 60; null (m^2 = 0, not zero) 180; time-like 0; space-like 0
+     storey 1: T in [-1/5, 1/5]; m^2 in [0, 0] (1 values); |E8 part|^2 in [6/5, 6/5]; |Phi_3-plane part|^2 in [0, 0]
+     storey 2: T in [0, 0]; m^2 in [0, 0] (1 values); |E8 part|^2 in [6/5, 6/5]; |Phi_3-plane part|^2 in [0, 0]
+     storey 3: T in [-1/5, 1/5]; m^2 in [0, 0] (1 values); |E8 part|^2 in [4/5, 6/5]; |Phi_3-plane part|^2 in [0, 0]
+     storey 4 <- own: T in [-2/5, 2/5]; m^2 in [0, 0] (1 values); |E8 part|^2 in [4/5, 6/5]; |Phi_3-plane part|^2 in [0, 0]
+     storey 5: T in [-2/5, 2/5]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 2]; |Phi_3-plane part|^2 in [0, 0]
+     storey 6: T in [-3/5, 3/5]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 2]; |Phi_3-plane part|^2 in [0, 0]
+     storey 7: T in [-3/5, 3/5]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 2]; |Phi_3-plane part|^2 in [0, 0]
+     storey 8: T in [-4/5, 4/5]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 2]; |Phi_3-plane part|^2 in [0, 0]
+     older labels: (T, m^2) by kind over copies 1..4 (first colour state listed by sorted T):
+        nu    (0, 0) | (0, 0) | (-1/5, 0) | (-3/5, 0)
+        e     (0, 0) | (0, 0) | (-1/5, 0) | (-3/5, 0)
+        u     (1/5, 0) (1/5, 0) (2/5, 0) | (1/5, 0) (1/5, 0) (2/5, 0) | (0, 0) (0, 0) (1/5, 0) | (-2/5, 0) (-2/5, 0) (-1/5, 0)
+        d     (1/5, 0) (1/5, 0) (2/5, 0) | (1/5, 0) (1/5, 0) (2/5, 0) | (0, 0) (0, 0) (1/5, 0) | (-2/5, 0) (-2/5, 0) (-1/5, 0)
+        nu^c  (1/5, 0) | (1/5, 0) | (0, 0) | (-2/5, 0)
+        e^c   (3/5, 0) | (3/5, 0) | (2/5, 0) | (0, 0)
+        u^c   (-1/5, 0) (0, 0) (0, 0) | (-1/5, 0) (0, 0) (0, 0) | (-2/5, 0) (-1/5, 0) (-1/5, 0) | (-4/5, 0) (-3/5, 0) (-3/5, 0)
+        d^c   (1/5, 0) (2/5, 0) (2/5, 0) | (1/5, 0) (2/5, 0) (2/5, 0) | (0, 0) (1/5, 0) (1/5, 0) | (-2/5, 0) (-1/5, 0) (-1/5, 0)
+     |m^2| on the own storey: min -, max -, ratio -
+     |m^2| on the 128 matter roots: min - = 0.00000, max - = 0.00000, ratio -
+
+================ MIRROR: E13, Phi_8 part, storey E5, standard order ================
+  dimension 4 (degree of the factor 4); zero nodes [6] ; positive definite: True ; det of the Gram of this basis 196
+  restriction to the first 5 nodes: rank 4 ; lies in ker of the same factor of c_5: True ; char. polynomial of c_5: (x + 1)*(x**4 + 1)
+  restriction intertwines c_13 with c_5: same turn True, reversed turn False
+  restriction to the chain A_7 (nodes 7..13): rank 4 ; same turn True ; reversed False ; Coxeter number of the chain 8
+  form on the pocket = form of E_5 on the restriction + form of the chain: True
+  factor kappa = |p|^2_N / |p restricted|^2_k: char. polynomial of Gk^-1 G: (x**2 - 6*x + 7)**2
+     kappa values: ['1.5857864376', '1.5857864376', '4.4142135624', '4.4142135624'] ; one factor for the whole pocket: False
+     by hand, 1 + h u_end(m)^2 / (2 sin^2(pi m/h)): ['1.5857864376', '1.5857864376', '4.4142135624', '4.4142135624']
+  squared projection of the 240 roots on the pocket, by storey of the root (value: number of roots):
+     storey 1 (  2 roots): mean 8/7 = 1.1429; zero 0; values {8/7: 2}
+     storey 2 (  2 roots): mean 3/7 = 0.4286; zero 0; values {3/7: 2}
+     storey 3 (  4 roots): mean 1 = 1.0000; zero 0; values {6/7: 2, 8/7: 2}
+     storey 4 ( 12 roots): mean 9/14 = 0.6429; zero 0; values {3/7: 6, 4/7: 2, 6/7: 2, 8/7: 2}
+     storey 5 ( 20 roots) <- own: mean 22/35 = 0.6286; zero 0; values {3/7: 8, 4/7: 6, 6/7: 4, 8/7: 2}
+     storey 6 ( 32 roots): mean 5/7 = 0.7143; zero 2; values {0: 2, 3/7: 8, 4/7: 6, 5/7: 4, 6/7: 4, 8/7: 4, 9/7: 4}
+     storey 7 ( 54 roots): mean 157/189 = 0.8307; zero 2; values {0: 2, 3/7: 10, 4/7: 10, 5/7: 8, 6/7: 6, 8/7: 8, 9/7: 4, 10/7: 2, 12/7: 4}
+     storey 8 (114 roots): mean 149/133 = 1.1203; zero 2; values {0: 2, 3/7: 14, 4/7: 18, 5/7: 16, 6/7: 6, 8/7: 10, 9/7: 8, 10/7: 6, 11/7: 8, 12/7: 8, 13/7: 4, 15/7: 8, 16/7: 6}
+     zeros among the 240: 6 ; sum over the 240 roots: 1560/7 (= 60 x dimension seen through E8: rank of Q 4)
+     means: own storey 22/35 ; lower storeys 26/35 ; higher storeys 171/175
+  older labels, squared projection by kind over copies 1..4 (particles; a kind with colour: the multiset over colours):
+     nu    5/7 | 4/7 | 3/7 | 10/7
+     e     4/7 | 3/7 | 0 | 15/7
+     u     3/7,5/7,9/7 | 4/7,6/7,8/7 | 5/7,9/7,9/7 | 4/7,8/7,12/7
+     d     0,6/7,8/7 | 3/7,3/7,9/7 | 4/7,4/7,6/7 | 11/7,13/7,15/7
+     nu^c  3/7 | 4/7 | 5/7 | 10/7
+     e^c   4/7 | 5/7 | 8/7 | 5/7
+     u^c   3/7,3/7,9/7 | 0,6/7,8/7 | 3/7,3/7,3/7 | 12/7,16/7,16/7
+     d^c   4/7,6/7,8/7 | 3/7,5/7,9/7 | 4/7,6/7,8/7 | 5/7,11/7,13/7
+     by copy (64 particles): mean ['5/7', '5/7', '5/7', '11/7'] ; the multiset of a copy equals copy 1's: [True, True, True, False]
+     Higgs_10_6             {3/7: 2, 4/7: 6, 5/7: 8, 6/7: 2, 10/7: 2, 11/7: 2, 12/7: 2}
+     W_boson                {3/7: 2}
+     gluon                  {6/7: 2, 8/7: 4}
+     leptoquark_3_2         {3/7: 6, 4/7: 2, 6/7: 2, 8/7: 2}
+     other_triplet_or_10_6  {3/7: 10, 4/7: 12, 5/7: 4, 6/7: 6, 8/7: 10, 9/7: 4, 10/7: 2, 11/7: 2, 12/7: 6}
+     room_carrier           {3/7: 4, 4/7: 2, 15/7: 4, 16/7: 2}
+  the tick's labels, squared projection by kind and place type:
+     L              two places {3/7: 8, 5/7: 6, 9/7: 2, 11/7: 2, 15/7: 2}
+     Lbar           two places {3/7: 8, 5/7: 6, 9/7: 2, 11/7: 2, 15/7: 2}
+     Q              one place  {3/7: 12, 5/7: 6, 9/7: 6, 11/7: 2, 13/7: 2, 15/7: 2}
+     Qbar           one place  {3/7: 12, 5/7: 6, 9/7: 6, 11/7: 2, 13/7: 2, 15/7: 2}
+     W              none       {4/7: 2}
+     X              none       {3/7: 8, 5/7: 4}
+     d^c            two places {4/7: 15, 8/7: 7, 12/7: 6, 16/7: 2}
+     dbar           two places {4/7: 15, 8/7: 7, 12/7: 6, 16/7: 2}
+     e^c            one place  {4/7: 5}
+     ebar           one place  {4/7: 5}
+     gluon          none       {6/7: 4, 8/7: 2}
+     nu^c/singlet   ring root  {6/7: 8, 8/7: 6, 10/7: 4, 16/7: 2}
+     u^c            one place  {0: 3, 6/7: 6, 8/7: 4, 10/7: 2}
+     ubar(u)        one place  {0: 3, 6/7: 6, 8/7: 4, 10/7: 2}
+  BACK INTO E12 (orthogonal projection of the mirror part on E12; f_i = its coefficients on the four links):
+     rank of the four link forms 4 ; rank together with the body's own four day forms <r, C4^-i b> (rank 4): 8
+     f_1 = (1/7) Y + (1/7) T3 + (-2/63) p1 + (-4/63) p3 + (-4/21) (B-L) + (1/21) c6 + (-1/21) c7 + (-1/21) c8
+     f_2 = (4/63) p1 + (17/63) p3 + (1/42) (B-L) + (11/42) c6 + (-4/21) c7 + (-1/21) c8
+     f_3 = (16/63) p1 + (5/63) p3 + (2/21) (B-L) + (1/21) c6 + (5/21) c7 + (-4/21) c8
+     f_4 = (1/7) Y + (1/7) T3 + (-5/63) p1 + (-1/63) p3 + (1/6) (B-L) + (-1/42) c6 + (2/21) c7 + (5/21) c8
+     own time T = sum f_i = (2/7) Y + (2/7) T3 + (13/63) p1 + (17/63) p3 + (2/21) (B-L) + (1/3) c6 + (2/21) c7 + (-1/21) c8
+     of 240 roots: nothing on the links 6; null (m^2 = 0, not zero) 0; time-like 152; space-like 82
+     storey 1: T in [-1/7, 1/7]; m^2 in [-10/49, -10/49] (1 values); |E8 part|^2 in [46/49, 46/49]; |Phi_3-plane part|^2 in [8/49, 8/49]
+     storey 2: T in [-2/7, 2/7]; m^2 in [2/49, 2/49] (1 values); |E8 part|^2 in [20/49, 20/49]; |Phi_3-plane part|^2 in [1/14, 1/14]
+     storey 3: T in [-10/21, 10/21]; m^2 in [-20/147, -2/147] (2 values); |E8 part|^2 in [40/49, 48/49]; |Phi_3-plane part|^2 in [1/6, 61/294]
+     storey 4: T in [-5/7, 5/7]; m^2 in [-20/147, 16/49] (5 values); |E8 part|^2 in [16/49, 48/49]; |Phi_3-plane part|^2 in [1/98, 61/294]
+     storey 5 <- own: T in [-11/21, 11/21]; m^2 in [-26/147, 2/49] (5 values); |E8 part|^2 in [16/49, 36/49]; |Phi_3-plane part|^2 in [13/294, 27/98]
+     storey 6: T in [-16/21, 16/21]; m^2 in [-26/147, 52/147] (11 values); |E8 part|^2 in [0, 68/49]; |Phi_3-plane part|^2 in [0, 73/294]
+     storey 7: T in [-25/21, 25/21]; m^2 in [-10/49, 118/147] (14 values); |E8 part|^2 in [0, 120/49]; |Phi_3-plane part|^2 in [0, 19/98]
+     storey 8: T in [-11/7, 11/7]; m^2 in [-26/147, 78/49] (20 values); |E8 part|^2 in [0, 190/49]; |Phi_3-plane part|^2 in [0, 73/294]
+     older labels: (T, m^2) by kind over copies 1..4 (first colour state listed by sorted T):
+        nu    (5/21, -2/21) | (1/3, 4/147) | (2/7, 2/49) | (-26/21, 118/147)
+        e     (-1/21, -26/147) | (1/21, -2/21) | (0, 0) | (-32/21, 214/147)
+        u     (2/7, 2/49) (13/21, 16/147) (16/21, 52/147) | (8/21, -2/147) (5/7, 16/49) (6/7, 18/49) | (1/3, -26/147) (2/3, 16/147) (17/21, 52/147) | (-25/21, 16/21) (-6/7, 18/49) (-5/7, 16/49)
+        d     (0, 0) (1/3, -20/147) (10/21, -2/147) | (2/21, -2/21) (3/7, 2/49) (4/7, -2/49) | (1/21, -26/147) (8/21, -2/21) (11/21, 4/147) | (-31/21, 214/147) (-8/7, 6/7) (-1, 34/49)
+        nu^c  (3/7, 2/49) | (11/21, 4/147) | (10/21, -2/21) | (-22/21, 118/147)
+        e^c   (5/7, 16/49) | (17/21, 52/147) | (16/21, 22/147) | (-16/21, 52/147)
+        u^c   (-2/21, -2/21) (1/21, -2/21) (8/21, -26/147) | (0, 0) (1/7, -10/49) (10/21, -2/147) | (-1/21, -2/21) (2/21, -2/21) (3/7, 2/49) | (-11/7, 78/49) (-10/7, 64/49) (-23/21, 16/21)
+        d^c   (4/21, -2/21) (1/3, 4/147) (2/3, 22/147) | (2/7, 2/49) (3/7, -2/49) (16/21, 52/147) | (5/21, -20/147) (8/21, -2/147) (5/7, 16/49) | (-9/7, 6/7) (-8/7, 34/49) (-17/21, 52/147)
+     |m^2| on the own storey: min 4/147, max 26/147, ratio 6.500
+     |m^2| on the 128 matter roots: min 2/147 = 0.01361, max 78/49 = 1.59184, ratio 117.000
+
+================ MIRROR: E18, Phi_12 part, storey E6, standard order ================
+  dimension 4 (degree of the factor 4); zero nodes [7] ; positive definite: True ; det of the Gram of this basis 676
+  restriction to the first 6 nodes: rank 4 ; lies in ker of the same factor of c_6: True ; char. polynomial of c_6: (x**2 + x + 1)*(x**4 - x**2 + 1)
+  restriction intertwines c_18 with c_6: same turn True, reversed turn False
+  restriction to the chain A_11 (nodes 8..18): rank 4 ; same turn True ; reversed False ; Coxeter number of the chain 12
+  form on the pocket = form of E_6 on the restriction + form of the chain: True
+  factor kappa = |p|^2_N / |p restricted|^2_k: char. polynomial of Gk^-1 G: (x**2 - 8*x + 13)**2
+     kappa values: ['2.2679491924', '2.2679491924', '5.7320508076', '5.7320508076'] ; one factor for the whole pocket: False
+     by hand, 1 + h u_end(m)^2 / (2 sin^2(pi m/h)): ['2.2679491924', '2.2679491924', '5.7320508076', '5.7320508076']
+  squared projection of the 240 roots on the pocket, by storey of the root (value: number of roots):
+     storey 1 (  2 roots): mean 5/13 = 0.3846; zero 0; values {5/13: 2}
+     storey 2 (  2 roots): mean 10/13 = 0.7692; zero 0; values {10/13: 2}
+     storey 3 (  4 roots): mean 4/13 = 0.3077; zero 0; values {3/13: 2, 5/13: 2}
+     storey 4 ( 12 roots): mean 17/39 = 0.4359; zero 0; values {3/13: 2, 5/13: 6, 6/13: 2, 10/13: 2}
+     storey 5 ( 20 roots): mean 53/130 = 0.4077; zero 0; values {3/13: 8, 5/13: 6, 6/13: 2, 10/13: 4}
+     storey 6 ( 32 roots) <- own: mean 41/104 = 0.3942; zero 0; values {3/13: 12, 5/13: 8, 6/13: 8, 10/13: 4}
+     storey 7 ( 54 roots): mean 59/117 = 0.5043; zero 2; values {0: 2, 3/13: 14, 5/13: 8, 6/13: 8, 7/13: 4, 9/13: 4, 10/13: 4, 11/13: 4, 12/13: 2, 1: 4}
+     storey 8 (114 roots): mean 167/247 = 0.6761; zero 2; values {0: 2, 3/13: 18, 5/13: 10, 6/13: 14, 7/13: 14, 9/13: 8, 10/13: 4, 11/13: 8, 12/13: 6, 1: 12, 14/13: 4, 15/13: 4, 17/13: 8, 18/13: 2}
+     zeros among the 240: 4 ; sum over the 240 roots: 1740/13 (= 60 x dimension seen through E8: rank of Q 4)
+     means: own storey 41/104 ; lower storeys 11/26 ; higher storeys 113/182
+  older labels, squared projection by kind over copies 1..4 (particles; a kind with colour: the multiset over colours):
+     nu    6/13 | 1 | 3/13 | 12/13
+     e     6/13 | 3/13 | 5/13 | 14/13
+     u     3/13,5/13,6/13 | 9/13,10/13,1 | 3/13,6/13,7/13 | 6/13,9/13,15/13
+     d     5/13,5/13,10/13 | 0,3/13,5/13 | 5/13,10/13,1 | 12/13,1,17/13
+     nu^c  5/13 | 3/13 | 6/13 | 1
+     e^c   3/13 | 6/13 | 9/13 | 7/13
+     u^c   3/13,3/13,10/13 | 3/13,5/13,5/13 | 0,3/13,5/13 | 7/13,17/13,18/13
+     d^c   3/13,3/13,6/13 | 3/13,10/13,11/13 | 3/13,5/13,11/13 | 6/13,7/13,1
+     by copy (64 particles): mean ['41/104', '51/104', '47/104', '93/104'] ; the multiset of a copy equals copy 1's: [True, False, False, False]
+     Higgs_10_6             {3/13: 4, 6/13: 4, 7/13: 2, 9/13: 2, 10/13: 2, 11/13: 4, 12/13: 2, 1: 2, 15/13: 2}
+     W_boson                {10/13: 2}
+     gluon                  {3/13: 2, 5/13: 4}
+     leptoquark_3_2         {3/13: 2, 5/13: 6, 6/13: 2, 10/13: 2}
+     other_triplet_or_10_6  {3/13: 16, 5/13: 6, 6/13: 10, 7/13: 8, 9/13: 4, 10/13: 4, 11/13: 4, 12/13: 2, 1: 2}
+     room_carrier           {3/13: 2, 5/13: 4, 14/13: 2, 17/13: 4}
+  the tick's labels, squared projection by kind and place type:
+     L              two places {0: 2, 6/13: 8, 10/13: 6, 12/13: 2, 14/13: 2}
+     Lbar           two places {0: 2, 6/13: 8, 10/13: 6, 12/13: 2, 14/13: 2}
+     Q              one place  {3/13: 8, 5/13: 10, 7/13: 2, 9/13: 2, 11/13: 4, 1: 2, 17/13: 2}
+     Qbar           one place  {3/13: 8, 5/13: 10, 7/13: 2, 9/13: 2, 11/13: 4, 1: 2, 17/13: 2}
+     W              none       {6/13: 2}
+     X              none       {3/13: 8, 7/13: 4}
+     d^c            two places {3/13: 8, 5/13: 8, 7/13: 4, 11/13: 2, 1: 4, 15/13: 2, 17/13: 2}
+     dbar           two places {3/13: 8, 5/13: 8, 7/13: 4, 11/13: 2, 1: 4, 15/13: 2, 17/13: 2}
+     e^c            one place  {6/13: 5}
+     ebar           one place  {6/13: 5}
+     gluon          none       {3/13: 4, 7/13: 2}
+     nu^c/singlet   ring root  {6/13: 6, 10/13: 8, 12/13: 4, 18/13: 2}
+     u^c            one place  {3/13: 6, 5/13: 3, 9/13: 4, 1: 2}
+     ubar(u)        one place  {3/13: 6, 5/13: 3, 9/13: 4, 1: 2}
+  BACK INTO E12 (orthogonal projection of the mirror part on E12; f_i = its coefficients on the four links):
+     rank of the four link forms 4 ; rank together with the body's own four day forms <r, C4^-i b> (rank 4): 8
+     f_1 = (2/13) Y + (-2/13) T3 + (-1/117) p1 + (17/234) p3 + (-5/156) (B-L) + (-3/52) c6 + (1/26) c7 + (4/39) c8
+     f_2 = (-3/26) Y + (3/13) T3 + (7/234) p1 + (-5/117) p3 + (23/312) (B-L) + (3/104) c6 + (1/26) c7 + (-7/78) c8
+     f_3 = (7/26) Y + (2/13) T3 + (-5/234) p1 + (29/234) p3 + (-43/312) (B-L) + (-3/104) c6 + (3/13) c7 + (-7/78) c8
+     f_4 = (1/13) T3 + (17/117) p1 + (17/234) p3 + (4/39) (B-L) + (3/26) c6 + (-1/26) c7 + (4/39) c8
+     own time T = sum f_i = (4/13) Y + (4/13) T3 + (17/117) p1 + (53/234) p3 + (1/156) (B-L) + (3/52) c6 + (7/26) c7 + (1/39) c8
+     of 240 roots: nothing on the links 4; null (m^2 = 0, not zero) 0; time-like 156; space-like 80
+     storey 1: T in [-5/78, 5/78]; m^2 in [-7/78, -7/78] (1 values); |E8 part|^2 in [61/338, 61/338]; |Phi_3-plane part|^2 in [31/1014, 31/1014]
+     storey 2: T in [-4/13, 4/13]; m^2 in [-2/169, -2/169] (1 values); |E8 part|^2 in [6/13, 6/13]; |Phi_3-plane part|^2 in [1/26, 1/26]
+     storey 3: T in [-29/78, 29/78]; m^2 in [-5/338, 77/1014] (2 values); |E8 part|^2 in [5/26, 81/338]; |Phi_3-plane part|^2 in [1/78, 7/338]
+     storey 4: T in [-25/39, 25/39]; m^2 in [-31/338, 10/39] (6 values); |E8 part|^2 in [35/338, 80/169]; |Phi_3-plane part|^2 in [1/1014, 6/169]
+     storey 5: T in [-14/39, 14/39]; m^2 in [-92/507, 21/338] (10 values); |E8 part|^2 in [31/338, 80/169]; |Phi_3-plane part|^2 in [1/1014, 79/1014]
+     storey 6 <- own: T in [-16/39, 16/39]; m^2 in [-24/169, 77/1014] (15 values); |E8 part|^2 in [31/338, 6/13]; |Phi_3-plane part|^2 in [1/1014, 79/1014]
+     storey 7: T in [-28/39, 28/39]; m^2 in [-31/338, 317/1014] (24 values); |E8 part|^2 in [0, 10/13]; |Phi_3-plane part|^2 in [0, 14/169]
+     storey 8: T in [-85/78, 85/78]; m^2 in [-7/78, 725/1014] (38 values); |E8 part|^2 in [0, 216/169]; |Phi_3-plane part|^2 in [0, 79/1014]
+     older labels: (T, m^2) by kind over copies 1..4 (first colour state listed by sorted T):
+        nu    (2/39, -2/39) | (25/78, -25/1014) | (9/26, 21/338) | (-29/39, 154/507)
+        e     (-10/39, 22/507) | (1/78, -25/1014) | (1/26, -1/26) | (-41/39, 340/507)
+        u     (1/26, -31/338) (9/26, 21/338) (16/39, 4/507) | (4/13, -2/169) (8/13, 61/338) (53/78, 257/1014) | (1/3, 53/1014) (25/39, 10/39) (55/78, 23/78) | (-59/78, 23/78) (-35/78, 59/1014) (-5/13, 10/169)
+        d     (-7/26, 5/338) (1/26, -1/26) (4/39, -38/507) | (0, 0) (4/13, -5/338) (29/78, 77/1014) | (1/39, -37/1014) (1/3, -20/507) (31/78, 17/1014) | (-83/78, 683/1014) (-59/78, 233/1014) (-9/13, 42/169)
+        nu^c  (5/78, -7/78) | (1/3, 53/1014) | (14/39, 22/507) | (-19/26, 95/338)
+        e^c   (29/78, 77/1014) | (25/39, 10/39) | (2/3, 263/1014) | (-11/26, 19/338)
+        u^c   (-23/78, 41/1014) (-3/13, -24/169) (1/13, -9/338) | (-1/39, -37/1014) (1/26, -31/338) (9/26, 21/338) | (0, 0) (5/78, -7/78) (29/78, 77/1014) | (-85/78, 725/1014) (-40/39, 298/507) (-28/39, 317/1014)
+        d^c   (1/78, -25/1014) (1/13, -9/338) (5/13, 10/169) | (11/39, -32/507) (9/26, 21/338) (17/26, 63/338) | (4/13, -5/338) (29/78, 77/1014) (53/78, 215/1014) | (-61/78, 263/1014) (-28/39, 317/1014) (-16/39, 4/507)
+     |m^2| on the own storey: min 4/507, max 24/169, ratio 18.000
+     |m^2| on the 128 matter roots: min 4/507 = 0.00789, max 725/1014 = 0.71499, ratio 90.625
+
+================ MIRROR: E25, Phi_18 part, storey E7, standard order ================
+  dimension 6 (degree of the factor 6); zero nodes [8] ; positive definite: True ; det of the Gram of this basis 15987
+  restriction to the first 7 nodes: rank 6 ; lies in ker of the same factor of c_7: True ; char. polynomial of c_7: (x + 1)*(x**6 - x**3 + 1)
+  restriction intertwines c_25 with c_7: same turn True, reversed turn False
+  restriction to the chain A_17 (nodes 9..25): rank 6 ; same turn True ; reversed False ; Coxeter number of the chain 18
+  form on the pocket = form of E_7 on the restriction + form of the chain: True
+  factor kappa = |p|^2_N / |p restricted|^2_k: char. polynomial of Gk^-1 G: (x**3 - 15*x**2 + 63*x - 73)**2
+     kappa values: ['1.9358222275', '1.9358222275', '4.3054072893', '4.3054072893', '8.7587704831', '8.7587704831'] ; one factor for the whole pocket: False
+     by hand, 1 + h u_end(m)^2 / (2 sin^2(pi m/h)): ['1.9358222275', '1.9358222275', '4.3054072893', '4.3054072893', '8.7587704831', '8.7587704831']
+  squared projection of the 240 roots on the pocket, by storey of the root (value: number of roots):
+     storey 1 (  2 roots): mean 62/73 = 0.8493; zero 0; values {62/73: 2}
+     storey 2 (  2 roots): mean 112/219 = 0.5114; zero 0; values {112/219: 2}
+     storey 3 (  4 roots): mean 52/73 = 0.7123; zero 0; values {42/73: 2, 62/73: 2}
+     storey 4 ( 12 roots): mean 115/219 = 0.5251; zero 0; values {88/219: 4, 30/73: 2, 112/219: 2, 42/73: 2, 62/73: 2}
+     storey 5 ( 20 roots): mean 566/1095 = 0.5169; zero 0; values {52/219: 2, 88/219: 4, 30/73: 2, 34/73: 4, 112/219: 2, 42/73: 2, 62/73: 4}
+     storey 6 ( 32 roots): mean 211/438 = 0.4817; zero 0; values {52/219: 6, 88/219: 4, 30/73: 2, 34/73: 6, 112/219: 6, 42/73: 4, 62/73: 4}
+     storey 7 ( 54 roots) <- own: mean 2684/5913 = 0.4539; zero 0; values {52/219: 10, 88/219: 6, 30/73: 12, 34/73: 8, 112/219: 6, 42/73: 8, 62/73: 4}
+     storey 8 (114 roots): mean 2552/4161 = 0.6133; zero 2; values {0: 2, 52/219: 12, 88/219: 6, 30/73: 12, 34/73: 8, 106/219: 4, 112/219: 6, 118/219: 4, 40/73: 4, 42/73: 8, 142/219: 4, 154/219: 4, 52/73: 4, 56/73: 2, 178/219: 4, 62/73: 4, 190/219: 4, 202/219: 4, 208/219: 4, 72/73: 4, 76/73: 4, 238/219: 4, 80/73: 2}
+     zeros among the 240: 2 ; sum over the 240 roots: 9640/73 (= 60 x dimension seen through E8: rank of Q 6)
+     means: own storey 2684/5913 ; lower storeys 1030/1971 ; higher storeys 2552/4161
+  older labels, squared projection by kind over copies 1..4 (particles; a kind with colour: the multiset over colours):
+     nu    52/219 | 42/73 | 190/219 | 30/73
+     e     30/73 | 52/219 | 34/73 | 106/219
+     u     52/219,88/219,112/219 | 30/73,42/73,62/73 | 112/219,118/219,238/219 | 30/73,30/73,72/73
+     d     34/73,62/73,62/73 | 88/219,88/219,112/219 | 0,42/73,62/73 | 142/219,202/219,208/219
+     nu^c  88/219 | 34/73 | 52/219 | 52/73
+     e^c   34/73 | 52/219 | 30/73 | 118/219
+     u^c   52/219,112/219,112/219 | 34/73,34/73,62/73 | 88/219,88/219,190/219 | 30/73,40/73,80/73
+     d^c   34/73,42/73,42/73 | 52/219,112/219,112/219 | 34/73,62/73,76/73 | 52/219,142/219,178/219
+     by copy (64 particles): mean ['211/438', '211/438', '131/219', '140/219'] ; the multiset of a copy equals copy 1's: [True, True, False, False]
+     Higgs_10_6             {52/219: 8, 30/73: 2, 34/73: 2, 112/219: 2, 42/73: 4, 154/219: 2, 178/219: 2, 72/73: 2}
+     W_boson                {112/219: 2}
+     gluon                  {42/73: 2, 62/73: 4}
+     leptoquark_3_2         {88/219: 4, 30/73: 2, 112/219: 2, 42/73: 2, 62/73: 2}
+     other_triplet_or_10_6  {52/219: 6, 88/219: 4, 30/73: 12, 34/73: 6, 112/219: 4, 42/73: 8, 154/219: 2, 52/73: 2, 56/73: 2, 62/73: 4, 202/219: 2, 76/73: 2, 238/219: 2}
+     room_carrier           {88/219: 4, 34/73: 2, 106/219: 2, 40/73: 2, 208/219: 2}
+  the tick's labels, squared projection by kind and place type:
+     L              two places {52/219: 6, 88/219: 2, 106/219: 2, 112/219: 6, 202/219: 2, 238/219: 2}
+     Lbar           two places {52/219: 6, 88/219: 2, 106/219: 2, 112/219: 6, 202/219: 2, 238/219: 2}
+     Q              one place  {52/219: 4, 88/219: 10, 112/219: 6, 142/219: 2, 154/219: 2, 178/219: 2, 190/219: 2, 208/219: 2}
+     Qbar           one place  {52/219: 4, 88/219: 10, 112/219: 6, 142/219: 2, 154/219: 2, 178/219: 2, 190/219: 2, 208/219: 2}
+     W              none       {52/219: 2}
+     X              none       {52/219: 8, 118/219: 4}
+     d^c            two places {0: 1, 30/73: 4, 34/73: 8, 40/73: 2, 42/73: 4, 62/73: 7, 72/73: 2, 76/73: 2}
+     dbar           two places {0: 1, 30/73: 4, 34/73: 8, 40/73: 2, 42/73: 4, 62/73: 7, 72/73: 2, 76/73: 2}
+     e^c            one place  {30/73: 5}
+     ebar           one place  {30/73: 5}
+     gluon          none       {34/73: 4, 56/73: 2}
+     nu^c/singlet   ring root  {30/73: 4, 42/73: 6, 62/73: 8, 80/73: 2}
+     u^c            one place  {30/73: 4, 34/73: 3, 42/73: 6, 52/73: 2}
+     ubar(u)        one place  {30/73: 4, 34/73: 3, 42/73: 6, 52/73: 2}
+  BACK INTO E12 (orthogonal projection of the mirror part on E12; f_i = its coefficients on the four links):
+     rank of the four link forms 4 ; rank together with the body's own four day forms <r, C4^-i b> (rank 4): 8
+     f_1 = (-8/657) Y + (101/657) T3 + (-16/219) p1 + (11/219) p3 + (43/2628) (B-L) + (-263/2628) c6 + (109/657) c7 + (38/657) c8
+     f_2 = (-23/657) Y + (-46/657) T3 + (38/219) p1 + (38/219) p3 + (-143/2628) (B-L) + (-17/2628) c6 + (-23/657) c7 + (134/657) c8
+     f_3 = (109/657) Y + (101/657) T3 + (11/219) p1 + (-16/219) p3 + (-68/657) (B-L) + (13/657) c6 + (-8/657) c7 + (2/657) c8
+     f_4 = (13/657) Y + (-10/657) T3 + (-4/73) p1 + (19/219) p3 + (127/2628) (B-L) + (181/2628) c6 + (-23/657) c7 + (17/657) c8
+     own time T = sum f_i = (91/657) Y + (2/9) T3 + (7/73) p1 + (52/219) p3 + (-245/2628) (B-L) + (-47/2628) c6 + (55/657) c7 + (191/657) c8
+     of 240 roots: nothing on the links 2; null (m^2 = 0, not zero) 0; time-like 98; space-like 140
+     storey 1: T in [-10/219, 10/219]; m^2 in [-2162/15987, -2162/15987] (1 values); |E8 part|^2 in [2354/5329, 2354/5329]; |Phi_3-plane part|^2 in [169/31974, 169/31974]
+     storey 2: T in [-2/9, 2/9]; m^2 in [-434/143883, -434/143883] (1 values); |E8 part|^2 in [12884/47961, 12884/47961]; |Phi_3-plane part|^2 in [968/143883, 968/143883]
+     storey 3: T in [-83/219, 83/219]; m^2 in [-182/15987, -116/15987] (2 values); |E8 part|^2 in [1428/5329, 3036/5329]; |Phi_3-plane part|^2 in [169/31974, 169/31974]
+     storey 4: T in [-88/219, 88/219]; m^2 in [-594/5329, 1888/15987] (6 values); |E8 part|^2 in [7388/47961, 2186/5329]; |Phi_3-plane part|^2 in [79/10658, 103/3942]
+     storey 5: T in [-74/219, 74/219]; m^2 in [-566/5329, 1048/15987] (10 values); |E8 part|^2 in [4172/47961, 3036/5329]; |Phi_3-plane part|^2 in [499/287766, 4616/143883]
+     storey 6: T in [-82/219, 82/219]; m^2 in [-578/5329, 982/15987] (16 values); |E8 part|^2 in [2918/47961, 2226/5329]; |Phi_3-plane part|^2 in [26/15987, 216/5329]
+     storey 7 <- own: T in [-250/657, 250/657]; m^2 in [-1766/15987, 14578/143883] (27 values); |E8 part|^2 in [2822/47961, 2354/5329]; |Phi_3-plane part|^2 in [26/15987, 1699/31974]
+     storey 8: T in [-500/657, 500/657]; m^2 in [-7676/143883, 58312/143883] (54 values); |E8 part|^2 in [0, 38048/47961]; |Phi_3-plane part|^2 in [0, 18943/287766]
+     older labels: (T, m^2) by kind over copies 1..4 (first colour state listed by sorted T):
+        nu    (77/657, -296/143883) | (44/219, 172/15987) | (323/657, 22162/143883) | (-59/219, 166/15987)
+        e     (-23/219, -572/15987) | (-14/657, -998/143883) | (59/219, -56/15987) | (-323/657, 22468/143883)
+        u     (-100/657, -9410/143883) (119/657, -1118/143883) (149/657, -2024/143883) | (-5/73, -554/5329) (58/219, 688/15987) (68/219, -374/15987) | (2/9, -434/143883) (5/9, 28396/143883) (395/657, 28264/143883) | (-118/219, 1582/15987) (-15/73, -72/5329) (-35/219, -416/15987)
+        d     (-82/219, 982/15987) (-3/73, -494/5329) (1/219, -1502/15987) | (-191/657, 5596/143883) (28/657, -3722/143883) (58/657, -12554/143883) | (0, 0) (1/3, -182/15987) (83/219, -116/15987) | (-500/657, 58312/143883) (-281/657, 11662/143883) (-251/657, 10588/143883)
+        nu^c  (-1/9, -2750/143883) | (-2/73, -166/5329) | (173/657, 2554/143883) | (-109/219, 2890/15987)
+        e^c   (2/73, -230/5329) | (1/9, -3596/143883) | (88/219, 1888/15987) | (-236/657, 10168/143883)
+        u^c   (-145/657, -2318/143883) (-115/657, -1352/143883) (104/657, -7676/143883) | (-10/73, -32/5329) (-20/219, -950/15987) (53/219, -224/15987) | (101/657, -4844/143883) (131/657, -3104/143883) (350/657, 11110/143883) | (-133/219, 3328/15987) (-41/73, 1112/5329) (-50/219, -86/15987)
+        d^c   (-6/73, -578/5329) (-8/219, -746/15987) (65/219, 508/15987) | (1/657, -9806/143883) (31/657, -9566/143883) (250/657, 14578/143883) | (64/219, -26/15987) (74/219, 1048/15987) (49/73, 1528/5329) | (-308/657, 4282/143883) (-278/657, 12280/143883) (-59/657, -908/143883)
+     |m^2| on the own storey: min 86/15987, max 1766/15987, ratio 20.535
+     |m^2| on the 128 matter roots: min 26/15987 = 0.00163, max 58312/143883 = 0.40527, ratio 249.197
+
+================ MIRROR: E38, Phi_30 part, storey E8, standard order ================
+  dimension 8 (degree of the factor 8); zero nodes [9] ; positive definite: True ; det of the Gram of this basis 2927521
+  restriction to the first 8 nodes: rank 8 ; lies in ker of the same factor of c_8: True ; char. polynomial of c_8: x**8 + x**7 - x**5 - x**4 - x**3 + x + 1
+  restriction intertwines c_38 with c_8: same turn True, reversed turn False
+  restriction to the chain A_29 (nodes 10..38): rank 8 ; same turn True ; reversed False ; Coxeter number of the chain 30
+  form on the pocket = form of E_8 on the restriction + form of the chain: True
+  factor kappa = |p|^2_N / |p restricted|^2_k: char. polynomial of Gk^-1 G: (x**4 - 34*x**3 + 336*x**2 - 1294*x + 1711)**2
+     kappa values: ['3.2288412961', '3.2288412961', '4.3681587643', '4.3681587643', '5.9236373032', '5.9236373032', '20.4793626364', '20.4793626364'] ; one factor for the whole pocket: False
+     by hand, 1 + h u_end(m)^2 / (2 sin^2(pi m/h)): ['3.2288412961', '3.2288412961', '4.3681587643', '4.3681587643', '5.9236373032', '5.9236373032', '20.4793626364', '20.4793626364']
+  squared projection of the 240 roots on the pocket, by storey of the root (value: number of roots):
+     storey 1 (  2 roots): mean 894/1711 = 0.5225; zero 0; values {894/1711: 2}
+     storey 2 (  2 roots): mean 698/1711 = 0.4079; zero 0; values {698/1711: 2}
+     storey 3 (  4 roots): mean 782/1711 = 0.4570; zero 0; values {670/1711: 2, 894/1711: 2}
+     storey 4 ( 12 roots): mean 2090/5133 = 0.4072; zero 0; values {370/1711: 2, 670/1711: 2, 698/1711: 2, 774/1711: 4, 894/1711: 2}
+     storey 5 ( 20 roots): mean 680/1711 = 0.3974; zero 0; values {370/1711: 2, 594/1711: 2, 626/1711: 4, 670/1711: 2, 698/1711: 2, 774/1711: 6, 894/1711: 2}
+     storey 6 ( 32 roots): mean 679/1711 = 0.3968; zero 0; values {370/1711: 2, 550/1711: 6, 594/1711: 2, 626/1711: 6, 670/1711: 2, 698/1711: 2, 774/1711: 6, 894/1711: 6}
+     storey 7 ( 54 roots): mean 18254/46197 = 0.3951; zero 0; values {370/1711: 2, 550/1711: 8, 594/1711: 6, 626/1711: 8, 670/1711: 6, 698/1711: 10, 774/1711: 6, 894/1711: 8}
+     storey 8 (114 roots) <- own: mean 11462/32509 = 0.3526; zero 0; values {370/1711: 22, 550/1711: 16, 594/1711: 20, 626/1711: 12, 670/1711: 16, 698/1711: 12, 774/1711: 8, 894/1711: 8}
+     zeros among the 240: 0 ; sum over the 240 roots: 155280/1711 (= 60 x dimension seen through E8: rank of Q 8)
+     means: own storey 11462/32509 ; lower storeys 4806/11977 ; higher storeys None
+  older labels, squared projection by kind over copies 1..4 (particles; a kind with colour: the multiset over colours):
+     nu    550/1711 | 698/1711 | 626/1711 | 550/1711
+     e     370/1711 | 594/1711 | 550/1711 | 370/1711
+     u     550/1711,774/1711,894/1711 | 594/1711,698/1711,774/1711 | 370/1711,670/1711,894/1711 | 370/1711,594/1711,594/1711
+     d     550/1711,774/1711,894/1711 | 626/1711,774/1711,894/1711 | 698/1711,774/1711,774/1711 | 370/1711,594/1711,594/1711
+     nu^c  774/1711 | 626/1711 | 550/1711 | 370/1711
+     e^c   626/1711 | 550/1711 | 594/1711 | 370/1711
+     u^c   594/1711,698/1711,894/1711 | 550/1711,894/1711,894/1711 | 626/1711,626/1711,774/1711 | 370/1711,594/1711,670/1711
+     d^c   626/1711,626/1711,670/1711 | 698/1711,698/1711,894/1711 | 550/1711,894/1711,894/1711 | 550/1711,594/1711,670/1711
+     by copy (64 particles): mean ['679/1711', '716/1711', '679/1711', '514/1711'] ; the multiset of a copy equals copy 1's: [True, False, True, False]
+     Higgs_10_6             {550/1711: 6, 594/1711: 2, 626/1711: 2, 670/1711: 4, 698/1711: 10}
+     W_boson                {698/1711: 2}
+     gluon                  {670/1711: 2, 894/1711: 4}
+     leptoquark_3_2         {370/1711: 2, 670/1711: 2, 698/1711: 2, 774/1711: 4, 894/1711: 2}
+     other_triplet_or_10_6  {370/1711: 6, 550/1711: 4, 594/1711: 8, 626/1711: 10, 670/1711: 14, 698/1711: 4, 774/1711: 6, 894/1711: 4}
+     room_carrier           {370/1711: 6, 626/1711: 2, 774/1711: 4}
+  the tick's labels, squared projection by kind and place type:
+     L              two places {370/1711: 2, 550/1711: 6, 594/1711: 2, 626/1711: 2, 670/1711: 2, 698/1711: 6}
+     Lbar           two places {370/1711: 2, 550/1711: 6, 594/1711: 2, 626/1711: 2, 670/1711: 2, 698/1711: 6}
+     Q              one place  {370/1711: 2, 550/1711: 2, 594/1711: 2, 626/1711: 2, 670/1711: 2, 698/1711: 4, 774/1711: 10, 894/1711: 6}
+     Qbar           one place  {370/1711: 2, 550/1711: 2, 594/1711: 2, 626/1711: 2, 670/1711: 2, 698/1711: 4, 774/1711: 10, 894/1711: 6}
+     W              none       {698/1711: 2}
+     X              none       {370/1711: 4, 594/1711: 8}
+     d^c            two places {370/1711: 2, 550/1711: 2, 594/1711: 2, 626/1711: 8, 670/1711: 4, 698/1711: 4, 774/1711: 1, 894/1711: 7}
+     dbar           two places {370/1711: 2, 550/1711: 2, 594/1711: 2, 626/1711: 8, 670/1711: 4, 698/1711: 4, 774/1711: 1, 894/1711: 7}
+     e^c            one place  {370/1711: 5}
+     ebar           one place  {370/1711: 5}
+     gluon          none       {670/1711: 2, 894/1711: 4}
+     nu^c/singlet   ring root  {550/1711: 4, 594/1711: 2, 626/1711: 6, 774/1711: 8}
+     u^c            one place  {370/1711: 2, 550/1711: 3, 594/1711: 4, 670/1711: 6}
+     ubar(u)        one place  {370/1711: 2, 550/1711: 3, 594/1711: 4, 670/1711: 6}
+  BACK INTO E12 (orthogonal projection of the mirror part on E12; f_i = its coefficients on the four links):
+     rank of the four link forms 4 ; rank together with the body's own four day forms <r, C4^-i b> (rank 4): 8
+     f_1 = (371/5133) Y + (-581/5133) T3 + (25/15399) p1 + (-907/15399) p3 + (208/5133) (B-L) + (-47/1711) c6 + (3/59) c7 + (20/5133) c8
+     f_2 = (-790/5133) Y + (622/5133) T3 + (-1202/15399) p1 + (662/15399) p3 + (953/10266) (B-L) + (-5/3422) c6 + (27/1711) c7 + (-88/5133) c8
+     f_3 = (191/5133) Y + (-647/5133) T3 + (1528/15399) p1 + (1757/15399) p3 + (-889/10266) (B-L) + (-165/3422) c6 + (161/1711) c7 + (-268/5133) c8
+     f_4 = (263/5133) Y + (736/5133) T3 + (7/15399) p1 + (-745/15399) p3 + (-599/20532) (B-L) + (585/6844) c6 + (-226/1711) c7 + (134/5133) c8
+     own time T = sum f_i = (35/5133) Y + (130/5133) T3 + (358/15399) p1 + (13/261) p3 + (361/20532) (B-L) + (57/6844) c6 + (49/1711) c7 + (-202/5133) c8
+     of 240 roots: nothing on the links 0; null (m^2 = 0, not zero) 0; time-like 16; space-like 224
+     storey 1: T in [-17/5133, 17/5133]; m^2 in [-465818/8782563, -465818/8782563] (1 values); |E8 part|^2 in [434794/2927521, 434794/2927521]; |Phi_3-plane part|^2 in [560114/8782563, 560114/8782563]
+     storey 2: T in [-130/5133, 130/5133]; m^2 in [-555950/8782563, -555950/8782563] (1 values); |E8 part|^2 in [276986/2927521, 276986/2927521]; |Phi_3-plane part|^2 in [216967/17565126, 216967/17565126]
+     storey 3: T in [-392/5133, 392/5133]; m^2 in [-539438/8782563, -137528/2927521] (2 values); |E8 part|^2 in [295506/2927521, 434794/2927521]; |Phi_3-plane part|^2 in [305379/5855042, 1779127/17565126]
+     storey 4: T in [-410/5133, 410/5133]; m^2 in [-530/5133, 12616/8782563] (6 values); |E8 part|^2 in [112626/2927521, 434794/2927521]; |Phi_3-plane part|^2 in [148717/17565126, 179286/2927521]
+     storey 5: T in [-125/1711, 125/1711]; m^2 in [-310490/2927521, -100868/8782563] (10 values); |E8 part|^2 in [112626/2927521, 434794/2927521]; |Phi_3-plane part|^2 in [28862/8782563, 618536/8782563]
+     storey 6: T in [-280/5133, 280/5133]; m^2 in [-530/5133, -8/1711] (15 values); |E8 part|^2 in [112626/2927521, 434794/2927521]; |Phi_3-plane part|^2 in [3662/8782563, 618536/8782563]
+     storey 7: T in [-560/5133, 560/5133]; m^2 in [-625682/8782563, 24532/8782563] (25 values); |E8 part|^2 in [112626/2927521, 434794/2927521]; |Phi_3-plane part|^2 in [1862/2927521, 1779127/17565126]
+     storey 8 <- own: T in [-505/5133, 505/5133]; m^2 in [-555950/8782563, 19456/8782563] (44 values); |E8 part|^2 in [112626/2927521, 434794/2927521]; |Phi_3-plane part|^2 in [600/2927521, 1812667/17565126]
+     older labels: (T, m^2) by kind over copies 1..4 (first colour state listed by sorted T):
+        nu    (0, -162202/2927521) | (49/1711, -53114/2927521) | (-55/5133, -139382/8782563) | (-263/5133, -232496/8782563)
+        e     (-130/5133, -130394/8782563) | (17/5133, -424382/8782563) | (-185/5133, -146/5133) | (-131/1711, -89244/2927521)
+        u     (-112/5133, -530/5133) (263/5133, -232496/8782563) (280/5133, -625682/8782563) | (35/5133, -288722/8782563) (410/5133, 19456/8782563) (427/5133, -346676/8782563) | (-167/5133, -479066/8782563) (208/5133, -10412/8782563) (75/1711, -123128/2927521) | (-125/1711, -121436/2927521) (0, -19088/2927521) (17/5133, -424382/8782563)
+        d     (-242/5133, -344438/8782563) (133/5133, -256382/8782563) (50/1711, -8/1711) | (-95/5133, -347582/8782563) (280/5133, -625682/8782563) (99/1711, -127770/2927521) | (-99/1711, -127770/2927521) (26/1711, -166978/2927521) (95/5133, -251402/8782563) | (-505/5133, -193364/8782563) (-130/5133, -472598/8782563) (-113/5133, -231212/8782563)
+        nu^c  (133/5133, -256382/8782563) | (280/5133, -175562/8782563) | (26/1711, -69002/2927521) | (-130/5133, -130394/8782563)
+        e^c   (56/1711, -91374/2927521) | (105/1711, -51464/2927521) | (113/5133, -231212/8782563) | (-95/5133, -74/5133)
+        u^c   (-49/1711, -53114/2927521) (-130/5133, -472598/8782563) (245/5133, -329414/8782563) | (0, -10088/2927521) (17/5133, -316466/8782563) (392/5133, -539438/8782563) | (-202/5133, -19040/8782563) (-185/5133, -298082/8782563) (190/5133, -360578/8782563) | (-410/5133, 19456/8782563) (-131/1711, -89244/2927521) (-6/1711, -163946/2927521)
+        d^c   (-112/5133, -612902/8782563) (-95/5133, -209114/8782563) (280/5133, -175562/8782563) | (35/5133, -444914/8782563) (52/5133, -14072/8782563) (427/5133, -346676/8782563) | (-167/5133, -479066/8782563) (-50/1711, -8/1711) (75/1711, -71064/2927521) | (-125/1711, -137528/2927521) (-358/5133, 17272/8782563) (17/5133, -316466/8782563)
+     |m^2| on the own storey: min 6100/8782563, max 555950/8782563, ratio 91.139
+     |m^2| on the 128 matter roots: min 10412/8782563 = 0.00119, max 530/5133 = 0.10325, ratio 87.095
+
+######## the whole of E_k's polynomial come back (Phi_h with the other factors) ########
+
+================ MIRROR: E13, Phi_2 Phi_8 part, storey E5, standard order ================
+  dimension 5 (degree of the factor 5); zero nodes [6] ; positive definite: True ; det of the Gram of this basis 588
+  restriction to the first 5 nodes: rank 5 ; lies in ker of the same factor of c_5: True ; char. polynomial of c_5: (x + 1)*(x**4 + 1)
+  restriction intertwines c_13 with c_5: same turn True, reversed turn False
+  restriction to the chain A_7 (nodes 7..13): rank 5 ; same turn True ; reversed False ; Coxeter number of the chain 8
+  form on the pocket = form of E_5 on the restriction + form of the chain: True
+  factor kappa = |p|^2_N / |p restricted|^2_k: char. polynomial of Gk^-1 G: (x - 3)*(x**2 - 6*x + 7)**2
+     kappa values: ['1.5857864376', '1.5857864376', '3.0000000000', '4.4142135624', '4.4142135624'] ; one factor for the whole pocket: False
+     by hand, 1 + h u_end(m)^2 / (2 sin^2(pi m/h)): ['1.5857864376', '1.5857864376', '3.0000000000', '4.4142135624', '4.4142135624']
+  squared projection of the 240 roots on the pocket, by storey of the root (value: number of roots):
+     storey 1 (  2 roots): mean 8/7 = 1.1429; zero 0; values {8/7: 2}
+     storey 2 (  2 roots): mean 16/21 = 0.7619; zero 0; values {16/21: 2}
+     storey 3 (  4 roots): mean 1 = 1.0000; zero 0; values {6/7: 2, 8/7: 2}
+     storey 4 ( 12 roots): mean 17/21 = 0.8095; zero 0; values {4/7: 2, 16/21: 6, 6/7: 2, 8/7: 2}
+     storey 5 ( 20 roots) <- own: mean 16/21 = 0.7619; zero 0; values {4/7: 6, 16/21: 8, 6/7: 4, 8/7: 2}
+     storey 6 ( 32 roots): mean 37/42 = 0.8810; zero 2; values {0: 2, 4/7: 6, 16/21: 8, 6/7: 4, 22/21: 4, 8/7: 4, 34/21: 4}
+     storey 7 ( 54 roots): mean 548/567 = 0.9665; zero 2; values {0: 2, 4/7: 10, 16/21: 10, 6/7: 6, 22/21: 8, 8/7: 8, 10/7: 2, 34/21: 4, 12/7: 4}
+     storey 8 (114 roots): mean 524/399 = 1.3133; zero 2; values {0: 2, 4/7: 16, 16/21: 14, 6/7: 6, 22/21: 16, 8/7: 10, 10/7: 6, 34/21: 8, 12/7: 8, 40/21: 10, 46/21: 4, 16/7: 6, 52/21: 8}
+     zeros among the 240: 6 ; sum over the 240 roots: 1840/7 (= 60 x dimension seen through E8: rank of Q 5)
+     means: own storey 16/21 ; lower storeys 92/105 ; higher storeys 604/525
+  BACK INTO E12 (orthogonal projection of the mirror part on E12; f_i = its coefficients on the four links):
+     rank of the four link forms 4 ; rank together with the body's own four day forms <r, C4^-i b> (rank 4): 8
+     f_1 = (-5/63) Y + (23/63) T3 + (-2/63) p1 + (-4/63) p3 + (-5/63) (B-L) + (10/63) c6 + (-17/63) c7 + (11/63) c8
+     f_2 = (1/9) Y + (-1/9) T3 + (4/63) p1 + (17/63) p3 + (-2/63) (B-L) + (13/63) c6 + (-5/63) c7 + (-10/63) c8
+     f_3 = (-2/9) Y + (2/9) T3 + (16/63) p1 + (5/63) p3 + (13/63) (B-L) + (10/63) c6 + (1/63) c7 + (2/63) c8
+     f_4 = (16/63) Y + (2/63) T3 + (-5/63) p1 + (-1/63) p3 + (1/9) (B-L) + (-5/63) c6 + (13/63) c7 + (8/63) c8
+     own time T = sum f_i = (4/63) Y + (32/63) T3 + (13/63) p1 + (17/63) p3 + (13/63) (B-L) + (4/9) c6 + (-8/63) c7 + (11/63) c8
+     of 240 roots: nothing on the links 6; null (m^2 = 0, not zero) 0; time-like 142; space-like 92
+     storey 1: T in [-1/7, 1/7]; m^2 in [-10/49, -10/49] (1 values); |E8 part|^2 in [46/49, 46/49]; |Phi_3-plane part|^2 in [8/49, 8/49]
+     storey 2: T in [-32/63, 32/63]; m^2 in [82/1323, 82/1323] (1 values); |E8 part|^2 in [362/441, 362/441]; |Phi_3-plane part|^2 in [1/54, 1/54]
+     storey 3: T in [-10/21, 10/21]; m^2 in [-20/147, -2/147] (2 values); |E8 part|^2 in [40/49, 48/49]; |Phi_3-plane part|^2 in [1/6, 61/294]
+     storey 4: T in [-5/7, 5/7]; m^2 in [-422/1323, 16/49] (6 values); |E8 part|^2 in [194/441, 48/49]; |Phi_3-plane part|^2 in [1/98, 61/294]
+     storey 5 <- own: T in [-41/63, 41/63]; m^2 in [-44/189, 334/1323] (8 values); |E8 part|^2 in [18/49, 362/441]; |Phi_3-plane part|^2 in [109/2646, 27/98]
+     storey 6: T in [-62/63, 62/63]; m^2 in [-8/27, 706/1323] (16 values); |E8 part|^2 in [0, 920/441]; |Phi_3-plane part|^2 in [0, 1063/2646]
+     storey 7: T in [-25/21, 25/21]; m^2 in [-422/1323, 118/147] (19 values); |E8 part|^2 in [0, 120/49]; |Phi_3-plane part|^2 in [0, 751/2646]
+     storey 8: T in [-110/63, 110/63]; m^2 in [-44/189, 2752/1323] (32 values); |E8 part|^2 in [0, 1976/441]; |Phi_3-plane part|^2 in [0, 589/2646]
+
+================ MIRROR: E18, Phi_3 Phi_12 part, storey E6, standard order ================
+  dimension 6 (degree of the factor 6); zero nodes [7] ; positive definite: True ; det of the Gram of this basis 4563
+  restriction to the first 6 nodes: rank 6 ; lies in ker of the same factor of c_6: True ; char. polynomial of c_6: (x**2 + x + 1)*(x**4 - x**2 + 1)
+  restriction intertwines c_18 with c_6: same turn True, reversed turn False
+  restriction to the chain A_11 (nodes 8..18): rank 6 ; same turn True ; reversed False ; Coxeter number of the chain 12
+  form on the pocket = form of E_6 on the restriction + form of the chain: True
+  factor kappa = |p|^2_N / |p restricted|^2_k: char. polynomial of Gk^-1 G: (x - 3)**2*(x**2 - 8*x + 13)**2
+     kappa values: ['2.2679491924', '2.2679491924', '3.0000000000', '3.0000000000', '5.7320508076', '5.7320508076'] ; one factor for the whole pocket: False
+     by hand, 1 + h u_end(m)^2 / (2 sin^2(pi m/h)): ['2.2679491924', '2.2679491924', '3.0000000000', '3.0000000000', '5.7320508076', '5.7320508076']
+  squared projection of the 240 roots on the pocket, by storey of the root (value: number of roots):
+     storey 1 (  2 roots): mean 28/39 = 0.7179; zero 0; values {28/39: 2}
+     storey 2 (  2 roots): mean 10/13 = 0.7692; zero 0; values {10/13: 2}
+     storey 3 (  4 roots): mean 25/39 = 0.6410; zero 0; values {22/39: 2, 28/39: 2}
+     storey 4 ( 12 roots): mean 77/117 = 0.6581; zero 0; values {6/13: 2, 22/39: 2, 28/39: 6, 10/13: 2}
+     storey 5 ( 20 roots): mean 25/39 = 0.6410; zero 0; values {6/13: 2, 22/39: 8, 28/39: 6, 10/13: 4}
+     storey 6 ( 32 roots) <- own: mean 47/78 = 0.6026; zero 0; values {6/13: 8, 22/39: 12, 28/39: 8, 10/13: 4}
+     storey 7 ( 54 roots): mean 268/351 = 0.7635; zero 2; values {0: 2, 6/13: 8, 22/39: 12, 28/39: 8, 10/13: 4, 34/39: 4, 12/13: 2, 40/39: 4, 46/39: 4, 16/13: 2, 4/3: 4}
+     storey 8 (114 roots): mean 232/247 = 0.9393; zero 2; values {0: 2, 6/13: 14, 22/39: 16, 28/39: 10, 10/13: 4, 34/39: 12, 12/13: 6, 40/39: 8, 14/13: 4, 46/39: 8, 16/13: 2, 4/3: 12, 18/13: 2, 58/39: 4, 20/13: 2, 64/39: 8}
+     zeros among the 240: 4 ; sum over the 240 roots: 2520/13 (= 60 x dimension seen through E8: rank of Q 6)
+     means: own storey 47/78 ; lower storeys 128/195 ; higher storeys 241/273
+  BACK INTO E12 (orthogonal projection of the mirror part on E12; f_i = its coefficients on the four links):
+     rank of the four link forms 4 ; rank together with the body's own four day forms <r, C4^-i b> (rank 4): 8
+     f_1 = (2/13) Y + (-2/13) T3 + (4/39) p1 + (5/39) p3 + (-3/26) (B-L) + (-11/78) c6 + (8/39) c7 + (4/39) c8
+     f_2 = (2/39) Y + (3/13) T3 + (-1/39) p1 + (-2/13) p3 + (5/156) (B-L) + (11/156) c6 + (-5/39) c7 + (1/13) c8
+     f_3 = (4/39) Y + (2/13) T3 + (-1/13) p1 + (7/39) p3 + (-1/78) (B-L) + (1/78) c6 + (3/13) c7 + (-10/39) c8
+     f_4 = (1/13) T3 + (10/39) p1 + (5/39) p3 + (1/52) (B-L) + (5/156) c6 + (5/39) c7 + (4/39) c8
+     own time T = sum f_i = (4/13) Y + (4/13) T3 + (10/39) p1 + (11/39) p3 + (-1/13) (B-L) + (-1/39) c6 + (17/39) c7 + (1/39) c8
+     of 240 roots: nothing on the links 4; null (m^2 = 0, not zero) 0; time-like 140; space-like 96
+     storey 1: T in [-3/13, 3/13]; m^2 in [-2/9, -2/9] (1 values); |E8 part|^2 in [202/507, 202/507]; |Phi_3-plane part|^2 in [1159/3042, 1159/3042]
+     storey 2: T in [-4/13, 4/13]; m^2 in [-2/169, -2/169] (1 values); |E8 part|^2 in [6/13, 6/13]; |Phi_3-plane part|^2 in [1/26, 1/26]
+     storey 3: T in [-7/13, 7/13]; m^2 in [-302/1521, 70/1521] (2 values); |E8 part|^2 in [206/507, 6/13]; |Phi_3-plane part|^2 in [73/234, 1129/3042]
+     storey 4: T in [-25/39, 25/39]; m^2 in [-218/1521, 10/39] (6 values); |E8 part|^2 in [124/507, 268/507]; |Phi_3-plane part|^2 in [19/1014, 1159/3042]
+     storey 5: T in [-20/39, 20/39]; m^2 in [-92/507, 244/1521] (9 values); |E8 part|^2 in [92/507, 82/169]; |Phi_3-plane part|^2 in [25/1014, 1129/3042]
+     storey 6 <- own: T in [-6/13, 6/13]; m^2 in [-380/1521, 94/1521] (14 values); |E8 part|^2 in [24/169, 82/169]; |Phi_3-plane part|^2 in [7/1014, 434/1521]
+     storey 7: T in [-11/13, 11/13]; m^2 in [-302/1521, 652/1521] (26 values); |E8 part|^2 in [0, 574/507]; |Phi_3-plane part|^2 in [0, 422/507]
+     storey 8: T in [-49/39, 49/39]; m^2 in [-2/9, 1432/1521] (43 values); |E8 part|^2 in [0, 946/507]; |Phi_3-plane part|^2 in [0, 877/1014]
+
+================ MIRROR: E25, Phi_2 Phi_18 part, storey E7, standard order ================
+  dimension 7 (degree of the factor 7); zero nodes [8] ; positive definite: True ; det of the Gram of this basis 42632
+  restriction to the first 7 nodes: rank 7 ; lies in ker of the same factor of c_7: True ; char. polynomial of c_7: (x + 1)*(x**6 - x**3 + 1)
+  restriction intertwines c_25 with c_7: same turn True, reversed turn False
+  restriction to the chain A_17 (nodes 9..25): rank 7 ; same turn True ; reversed False ; Coxeter number of the chain 18
+  form on the pocket = form of E_7 on the restriction + form of the chain: True
+  factor kappa = |p|^2_N / |p restricted|^2_k: char. polynomial of Gk^-1 G: (x - 4)*(x**3 - 15*x**2 + 63*x - 73)**2
+     kappa values: ['1.9358222275', '1.9358222275', '4.0000000000', '4.3054072893', '4.3054072893', '8.7587704831', '8.7587704831'] ; one factor for the whole pocket: False
+     by hand, 1 + h u_end(m)^2 / (2 sin^2(pi m/h)): ['1.9358222275', '1.9358222275', '4.0000000000', '4.3054072893', '4.3054072893', '8.7587704831', '8.7587704831']
+  squared projection of the 240 roots on the pocket, by storey of the root (value: number of roots):
+     storey 1 (  2 roots): mean 62/73 = 0.8493; zero 0; values {62/73: 2}
+     storey 2 (  2 roots): mean 99/146 = 0.6781; zero 0; values {99/146: 2}
+     storey 3 (  4 roots): mean 52/73 = 0.7123; zero 0; values {42/73: 2, 62/73: 2}
+     storey 4 ( 12 roots): mean 533/876 = 0.6084; zero 0; values {30/73: 2, 83/146: 4, 42/73: 2, 99/146: 2, 62/73: 2}
+     storey 5 ( 20 roots): mean 213/365 = 0.5836; zero 0; values {59/146: 2, 30/73: 2, 34/73: 4, 83/146: 4, 42/73: 2, 99/146: 2, 62/73: 4}
+     storey 6 ( 32 roots): mean 165/292 = 0.5651; zero 0; values {59/146: 6, 30/73: 2, 34/73: 6, 83/146: 4, 42/73: 4, 99/146: 6, 62/73: 4}
+     storey 7 ( 54 roots) <- own: mean 2057/3942 = 0.5218; zero 0; values {59/146: 10, 30/73: 12, 34/73: 8, 83/146: 6, 42/73: 8, 99/146: 6, 62/73: 4}
+     storey 8 (114 roots): mean 1969/2774 = 0.7098; zero 2; values {0: 2, 59/146: 10, 30/73: 12, 34/73: 8, 40/73: 4, 83/146: 6, 42/73: 8, 95/146: 4, 99/146: 6, 103/146: 4, 52/73: 4, 56/73: 2, 119/146: 4, 62/73: 4, 127/146: 4, 66/73: 2, 143/146: 4, 72/73: 4, 151/146: 4, 76/73: 4, 159/146: 4, 80/73: 2, 163/146: 4, 183/146: 4}
+     zeros among the 240: 2 ; sum over the 240 roots: 11100/73 (= 60 x dimension seen through E8: rank of Q 7)
+     means: own storey 2057/3942 ; lower storeys 392/657 ; higher storeys 1969/2774
+  BACK INTO E12 (orthogonal projection of the mirror part on E12; f_i = its coefficients on the four links):
+     rank of the four link forms 4 ; rank together with the body's own four day forms <r, C4^-i b> (rank 4): 8
+     f_1 = (-9/73) Y + (58/219) T3 + (-16/219) p1 + (11/219) p3 + (21/292) (B-L) + (-13/292) c6 + (4/73) c7 + (37/219) c8
+     f_2 = (3/146) Y + (-55/438) T3 + (38/219) p1 + (38/219) p3 + (-6/73) (B-L) + (-5/146) c6 + (3/146) c7 + (65/438) c8
+     f_3 = (4/73) Y + (58/219) T3 + (11/219) p1 + (-16/219) p3 + (-7/146) (B-L) + (11/146) c6 + (-9/73) c7 + (25/219) c8
+     f_4 = (11/146) Y + (-31/438) T3 + (-4/73) p1 + (19/219) p3 + (3/146) (B-L) + (3/73) c6 + (3/146) c7 + (-13/438) c8
+     own time T = sum f_i = (2/73) Y + (1/3) T3 + (7/73) p1 + (52/219) p3 + (-11/292) (B-L) + (11/292) c6 + (-2/73) c7 + (88/219) c8
+     of 240 roots: nothing on the links 2; null (m^2 = 0, not zero) 0; time-like 106; space-like 132
+     storey 1: T in [-10/219, 10/219]; m^2 in [-2162/15987, -2162/15987] (1 values); |E8 part|^2 in [2354/5329, 2354/5329]; |Phi_3-plane part|^2 in [169/31974, 169/31974]
+     storey 2: T in [-1/3, 1/3]; m^2 in [-1597/31974, -1597/31974] (1 values); |E8 part|^2 in [3877/10658, 3877/10658]; |Phi_3-plane part|^2 in [25/127896, 25/127896]
+     storey 3: T in [-83/219, 83/219]; m^2 in [-182/15987, -116/15987] (2 values); |E8 part|^2 in [1428/5329, 3036/5329]; |Phi_3-plane part|^2 in [169/31974, 169/31974]
+     storey 4: T in [-88/219, 88/219]; m^2 in [-1383/10658, 1888/15987] (6 values); |E8 part|^2 in [1172/5329, 2186/5329]; |Phi_3-plane part|^2 in [79/10658, 679/31974]
+     storey 5: T in [-82/219, 82/219]; m^2 in [-1729/10658, 2279/31974] (10 values); |E8 part|^2 in [794/5329, 3036/5329]; |Phi_3-plane part|^2 in [223/31974, 1803/42632]
+     storey 6: T in [-82/219, 82/219]; m^2 in [-1765/10658, 982/15987] (16 values); |E8 part|^2 in [1127/10658, 2226/5329]; |Phi_3-plane part|^2 in [193/127896, 1875/42632]
+     storey 7 <- own: T in [-88/219, 88/219]; m^2 in [-5215/31974, 3101/31974] (27 values); |E8 part|^2 in [1127/10658, 2354/5329]; |Phi_3-plane part|^2 in [3/42632, 1699/31974]
+     storey 8: T in [-191/219, 191/219]; m^2 in [-1597/31974, 17687/31974] (56 values); |E8 part|^2 in [0, 10491/10658]; |Phi_3-plane part|^2 in [0, 1963/31974]
+
+######## the same in the bipartite order (does the answer depend on the order of the reflections) ########
+
+================ MIRROR: E9, Phi_2 Phi_3 part, storey E3, bipartite order ================
+  dimension 3 (degree of the factor 3); zero nodes [4] ; positive definite: True ; det of the Gram of this basis 216
+  restriction to the first 3 nodes: rank 3 ; lies in ker of the same factor of c_3: True ; char. polynomial of c_3: (x + 1)*(x**2 + x + 1)
+  restriction intertwines c_9 with c_3: same turn True, reversed turn False
+  restriction to the chain A_5 (nodes 5..9): rank 3 ; same turn True ; reversed False ; Coxeter number of the chain 6
+  form on the pocket = form of E_3 on the restriction + form of the chain: True
+  factor kappa = |p|^2_N / |p restricted|^2_k: char. polynomial of Gk^-1 G: (x - 4)*(x - 3)**2
+     kappa values: ['3.0000000000', '3.0000000000', '4.0000000000'] ; one factor for the whole pocket: False
+     by hand, 1 + h u_end(m)^2 / (2 sin^2(pi m/h)): ['3.0000000000', '3.0000000000', '4.0000000000']
+  squared projection of the 240 roots on the pocket, by storey of the root (value: number of roots):
+     storey 1 (  2 roots): mean 2/3 = 0.6667; zero 0; values {2/3: 2}
+     storey 2 (  2 roots): mean 1/2 = 0.5000; zero 0; values {1/2: 2}
+     storey 3 (  4 roots) <- own: mean 2/3 = 0.6667; zero 0; values {2/3: 4}
+     storey 4 ( 12 roots): mean 25/36 = 0.6944; zero 2; values {0: 2, 1/2: 2, 2/3: 4, 7/6: 4}
+     storey 5 ( 20 roots): mean 2/3 = 0.6667; zero 4; values {0: 4, 1/2: 2, 2/3: 8, 7/6: 6}
+     storey 6 ( 32 roots): mean 2/3 = 0.6667; zero 6; values {0: 6, 1/2: 6, 2/3: 10, 7/6: 10}
+     storey 7 ( 54 roots): mean 13/18 = 0.7222; zero 8; values {0: 8, 1/2: 8, 2/3: 22, 7/6: 14, 2: 2}
+     storey 8 (114 roots): mean 31/38 = 0.8158; zero 10; values {0: 10, 1/2: 20, 2/3: 40, 7/6: 38, 2: 6}
+     zeros among the 240: 30 ; sum over the 240 roots: 180 (= 60 x dimension seen through E8: rank of Q 3)
+     means: own storey 2/3 ; lower storeys 7/12 ; higher storeys 175/232
+  BACK INTO E12 (orthogonal projection of the mirror part on E12; f_i = its coefficients on the four links):
+     rank of the four link forms 1 ; rank together with the body's own four day forms <r, C4^-i b> (rank 4): 5
+     f_1 = (1/12) Y + (1/4) T3 + (-1/9) p1 + (-2/9) p3 + (1/24) (B-L) + (-1/24) c6 + (1/4) c7
+     f_2 = 0
+     f_3 = 0
+     f_4 = 0
+     own time T = sum f_i = (1/12) Y + (1/4) T3 + (-1/9) p1 + (-2/9) p3 + (1/24) (B-L) + (-1/24) c6 + (1/4) c7
+     of 240 roots: nothing on the links 60; null (m^2 = 0, not zero) 180; time-like 0; space-like 0
+     storey 1: T in [0, 0]; m^2 in [0, 0] (1 values); |E8 part|^2 in [2/3, 2/3]; |Phi_3-plane part|^2 in [7/18, 7/18]
+     storey 2: T in [-1/4, 1/4]; m^2 in [0, 0] (1 values); |E8 part|^2 in [1/2, 1/2]; |Phi_3-plane part|^2 in [1/8, 1/8]
+     storey 3 <- own: T in [-1/3, 1/3]; m^2 in [0, 0] (1 values); |E8 part|^2 in [2/3, 2/3]; |Phi_3-plane part|^2 in [1/18, 7/18]
+     storey 4: T in [-1/3, 1/3]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 7/6]; |Phi_3-plane part|^2 in [0, 43/72]
+     storey 5: T in [-1/3, 1/3]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 7/6]; |Phi_3-plane part|^2 in [0, 43/72]
+     storey 6: T in [-1/3, 1/3]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 7/6]; |Phi_3-plane part|^2 in [0, 43/72]
+     storey 7: T in [-7/12, 7/12]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 2]; |Phi_3-plane part|^2 in [0, 43/72]
+     storey 8: T in [-2/3, 2/3]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 2]; |Phi_3-plane part|^2 in [0, 3/2]
+
+================ MIRROR: E9, Phi_5 part, storey E4, bipartite order ================
+  dimension 4 (degree of the factor 4); zero nodes [5] ; positive definite: True ; det of the Gram of this basis 125
+  restriction to the first 4 nodes: rank 4 ; lies in ker of the same factor of c_4: True ; char. polynomial of c_4: x**4 + x**3 + x**2 + x + 1
+  restriction intertwines c_9 with c_4: same turn True, reversed turn False
+  restriction to the chain A_4 (nodes 6..9): rank 4 ; same turn True ; reversed False ; Coxeter number of the chain 5
+  form on the pocket = form of E_4 on the restriction + form of the chain: True
+  factor kappa = |p|^2_N / |p restricted|^2_k: char. polynomial of Gk^-1 G: (x**2 - 5*x + 5)**2
+     kappa values: ['1.3819660113', '1.3819660113', '3.6180339887', '3.6180339887'] ; one factor for the whole pocket: False
+     by hand, 1 + h u_end(m)^2 / (2 sin^2(pi m/h)): ['1.3819660113', '1.3819660113', '3.6180339887', '3.6180339887']
+  squared projection of the 240 roots on the pocket, by storey of the root (value: number of roots):
+     storey 1 (  2 roots): mean 6/5 = 1.2000; zero 0; values {6/5: 2}
+     storey 2 (  2 roots): mean 6/5 = 1.2000; zero 0; values {6/5: 2}
+     storey 3 (  4 roots): mean 1 = 1.0000; zero 0; values {4/5: 2, 6/5: 2}
+     storey 4 ( 12 roots) <- own: mean 14/15 = 0.9333; zero 0; values {4/5: 8, 6/5: 4}
+     storey 5 ( 20 roots): mean 1 = 1.0000; zero 2; values {0: 2, 4/5: 8, 6/5: 8, 2: 2}
+     storey 6 ( 32 roots): mean 21/20 = 1.0500; zero 2; values {0: 2, 4/5: 14, 6/5: 12, 2: 4}
+     storey 7 ( 54 roots): mean 28/27 = 1.0370; zero 4; values {0: 4, 4/5: 22, 6/5: 22, 2: 6}
+     storey 8 (114 roots): mean 92/95 = 0.9684; zero 12; values {0: 12, 4/5: 46, 6/5: 48, 2: 8}
+     zeros among the 240: 20 ; sum over the 240 roots: 240 (= 60 x dimension seen through E8: rank of Q 4)
+     means: own storey 14/15 ; lower storeys 11/10 ; higher storeys 1
+  BACK INTO E12 (orthogonal projection of the mirror part on E12; f_i = its coefficients on the four links):
+     rank of the four link forms 1 ; rank together with the body's own four day forms <r, C4^-i b> (rank 4): 5
+     f_1 = (-1/5) T3 + (2/15) p1 + (4/15) p3 + (-1/4) (B-L) + (1/4) c6 + (-1/5) c7
+     f_2 = 0
+     f_3 = 0
+     f_4 = 0
+     own time T = sum f_i = (-1/5) T3 + (2/15) p1 + (4/15) p3 + (-1/4) (B-L) + (1/4) c6 + (-1/5) c7
+     of 240 roots: nothing on the links 60; null (m^2 = 0, not zero) 180; time-like 0; space-like 0
+     storey 1: T in [0, 0]; m^2 in [0, 0] (1 values); |E8 part|^2 in [6/5, 6/5]; |Phi_3-plane part|^2 in [2/25, 2/25]
+     storey 2: T in [-1/5, 1/5]; m^2 in [0, 0] (1 values); |E8 part|^2 in [6/5, 6/5]; |Phi_3-plane part|^2 in [9/50, 9/50]
+     storey 3: T in [-2/5, 2/5]; m^2 in [0, 0] (1 values); |E8 part|^2 in [4/5, 6/5]; |Phi_3-plane part|^2 in [1/50, 9/50]
+     storey 4 <- own: T in [-2/5, 2/5]; m^2 in [0, 0] (1 values); |E8 part|^2 in [4/5, 6/5]; |Phi_3-plane part|^2 in [1/50, 8/25]
+     storey 5: T in [-3/5, 3/5]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 2]; |Phi_3-plane part|^2 in [0, 8/25]
+     storey 6: T in [-3/5, 3/5]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 2]; |Phi_3-plane part|^2 in [0, 9/50]
+     storey 7: T in [-3/5, 3/5]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 2]; |Phi_3-plane part|^2 in [0, 1/2]
+     storey 8: T in [-4/5, 4/5]; m^2 in [0, 0] (1 values); |E8 part|^2 in [0, 2]; |Phi_3-plane part|^2 in [0, 1/2]
+
+================ MIRROR: E13, Phi_8 part, storey E5, bipartite order ================
+  dimension 4 (degree of the factor 4); zero nodes [6] ; positive definite: True ; det of the Gram of this basis 196
+  restriction to the first 5 nodes: rank 4 ; lies in ker of the same factor of c_5: True ; char. polynomial of c_5: (x + 1)*(x**4 + 1)
+  restriction intertwines c_13 with c_5: same turn True, reversed turn False
+  restriction to the chain A_7 (nodes 7..13): rank 4 ; same turn True ; reversed False ; Coxeter number of the chain 8
+  form on the pocket = form of E_5 on the restriction + form of the chain: True
+  factor kappa = |p|^2_N / |p restricted|^2_k: char. polynomial of Gk^-1 G: (x**2 - 6*x + 7)**2
+     kappa values: ['1.5857864376', '1.5857864376', '4.4142135624', '4.4142135624'] ; one factor for the whole pocket: False
+     by hand, 1 + h u_end(m)^2 / (2 sin^2(pi m/h)): ['1.5857864376', '1.5857864376', '4.4142135624', '4.4142135624']
+  squared projection of the 240 roots on the pocket, by storey of the root (value: number of roots):
+     storey 1 (  2 roots): mean 8/7 = 1.1429; zero 0; values {8/7: 2}
+     storey 2 (  2 roots): mean 3/7 = 0.4286; zero 0; values {3/7: 2}
+     storey 3 (  4 roots): mean 1 = 1.0000; zero 0; values {6/7: 2, 8/7: 2}
+     storey 4 ( 12 roots): mean 9/14 = 0.6429; zero 0; values {3/7: 6, 4/7: 2, 6/7: 2, 8/7: 2}
+     storey 5 ( 20 roots) <- own: mean 22/35 = 0.6286; zero 0; values {3/7: 8, 4/7: 6, 6/7: 4, 8/7: 2}
+     storey 6 ( 32 roots): mean 5/7 = 0.7143; zero 2; values {0: 2, 3/7: 8, 4/7: 6, 5/7: 4, 6/7: 4, 8/7: 4, 9/7: 4}
+     storey 7 ( 54 roots): mean 157/189 = 0.8307; zero 2; values {0: 2, 3/7: 10, 4/7: 10, 5/7: 8, 6/7: 6, 8/7: 8, 9/7: 4, 10/7: 2, 12/7: 4}
+     storey 8 (114 roots): mean 149/133 = 1.1203; zero 2; values {0: 2, 3/7: 14, 4/7: 18, 5/7: 16, 6/7: 6, 8/7: 10, 9/7: 8, 10/7: 6, 11/7: 8, 12/7: 8, 13/7: 4, 15/7: 8, 16/7: 6}
+     zeros among the 240: 6 ; sum over the 240 roots: 1560/7 (= 60 x dimension seen through E8: rank of Q 4)
+     means: own storey 22/35 ; lower storeys 26/35 ; higher storeys 171/175
+  BACK INTO E12 (orthogonal projection of the mirror part on E12; f_i = its coefficients on the four links):
+     rank of the four link forms 4 ; rank together with the body's own four day forms <r, C4^-i b> (rank 4): 8
+     f_1 = (1/7) Y + (1/7) T3 + (-13/63) p1 + (1/63) p3 + (-2/21) (B-L) + (2/21) c6 + (-1/7) c7 + (1/7) c8
+     f_2 = (11/63) p1 + (-5/63) p3 + (-2/21) (B-L) + (2/21) c6 + (-1/7) c8
+     f_3 = (1/7) Y + (1/7) T3 + (11/63) p1 + (13/63) p3 + (-1/6) (B-L) + (1/6) c6 + (-1/7) c7 + (2/7) c8
+     f_4 = (-1/7) Y + (-1/7) T3 + (-4/63) p1 + (1/63) p3 + (-1/6) (B-L) + (1/6) c6 + (1/7) c7 + (-2/7) c8
+     own time T = sum f_i = (1/7) Y + (1/7) T3 + (5/63) p1 + (10/63) p3 + (-11/21) (B-L) + (11/21) c6 + (-1/7) c7
+     of 240 roots: nothing on the links 6; null (m^2 = 0, not zero) 0; time-like 152; space-like 82
+     storey 1: T in [0, 0]; m^2 in [-20/49, -20/49] (1 values); |E8 part|^2 in [36/49, 36/49]; |Phi_3-plane part|^2 in [8/49, 8/49]
+     storey 2: T in [-1/7, 1/7]; m^2 in [-2/49, -2/49] (1 values); |E8 part|^2 in [16/49, 16/49]; |Phi_3-plane part|^2 in [6/49, 6/49]
+     storey 3: T in [-5/21, 5/21]; m^2 in [-26/147, -20/147] (2 values); |E8 part|^2 in [32/49, 48/49]; |Phi_3-plane part|^2 in [37/294, 121/294]
+     storey 4: T in [-8/21, 8/21]; m^2 in [-10/49, -2/147] (5 values); |E8 part|^2 in [16/49, 48/49]; |Phi_3-plane part|^2 in [1/98, 157/294]
+     storey 5 <- own: T in [-16/21, 16/21]; m^2 in [-2/49, 52/147] (6 values); |E8 part|^2 in [16/49, 46/49]; |Phi_3-plane part|^2 in [1/294, 37/98]
+     storey 6: T in [-22/21, 22/21]; m^2 in [-2/49, 118/147] (10 values); |E8 part|^2 in [0, 74/49]; |Phi_3-plane part|^2 in [0, 37/98]
+     storey 7: T in [-9/7, 9/7]; m^2 in [-38/147, 48/49] (17 values); |E8 part|^2 in [0, 120/49]; |Phi_3-plane part|^2 in [0, 86/147]
+     storey 8: T in [-38/21, 38/21]; m^2 in [-38/147, 334/147] (22 values); |E8 part|^2 in [0, 190/49]; |Phi_3-plane part|^2 in [0, 104/147]
+
+================ MIRROR: E18, Phi_12 part, storey E6, bipartite order ================
+  dimension 4 (degree of the factor 4); zero nodes [7] ; positive definite: True ; det of the Gram of this basis 676
+  restriction to the first 6 nodes: rank 4 ; lies in ker of the same factor of c_6: True ; char. polynomial of c_6: (x**2 + x + 1)*(x**4 - x**2 + 1)
+  restriction intertwines c_18 with c_6: same turn True, reversed turn False
+  restriction to the chain A_11 (nodes 8..18): rank 4 ; same turn True ; reversed False ; Coxeter number of the chain 12
+  form on the pocket = form of E_6 on the restriction + form of the chain: True
+  factor kappa = |p|^2_N / |p restricted|^2_k: char. polynomial of Gk^-1 G: (x**2 - 8*x + 13)**2
+     kappa values: ['2.2679491924', '2.2679491924', '5.7320508076', '5.7320508076'] ; one factor for the whole pocket: False
+     by hand, 1 + h u_end(m)^2 / (2 sin^2(pi m/h)): ['2.2679491924', '2.2679491924', '5.7320508076', '5.7320508076']
+  squared projection of the 240 roots on the pocket, by storey of the root (value: number of roots):
+     storey 1 (  2 roots): mean 5/13 = 0.3846; zero 0; values {5/13: 2}
+     storey 2 (  2 roots): mean 10/13 = 0.7692; zero 0; values {10/13: 2}
+     storey 3 (  4 roots): mean 4/13 = 0.3077; zero 0; values {3/13: 2, 5/13: 2}
+     storey 4 ( 12 roots): mean 17/39 = 0.4359; zero 0; values {3/13: 2, 5/13: 6, 6/13: 2, 10/13: 2}
+     storey 5 ( 20 roots): mean 53/130 = 0.4077; zero 0; values {3/13: 8, 5/13: 6, 6/13: 2, 10/13: 4}
+     storey 6 ( 32 roots) <- own: mean 41/104 = 0.3942; zero 0; values {3/13: 12, 5/13: 8, 6/13: 8, 10/13: 4}
+     storey 7 ( 54 roots): mean 59/117 = 0.5043; zero 2; values {0: 2, 3/13: 14, 5/13: 8, 6/13: 8, 7/13: 4, 9/13: 4, 10/13: 4, 11/13: 4, 12/13: 2, 1: 4}
+     storey 8 (114 roots): mean 167/247 = 0.6761; zero 2; values {0: 2, 3/13: 18, 5/13: 10, 6/13: 14, 7/13: 14, 9/13: 8, 10/13: 4, 11/13: 8, 12/13: 6, 1: 12, 14/13: 4, 15/13: 4, 17/13: 8, 18/13: 2}
+     zeros among the 240: 4 ; sum over the 240 roots: 1740/13 (= 60 x dimension seen through E8: rank of Q 4)
+     means: own storey 41/104 ; lower storeys 11/26 ; higher storeys 113/182
+  BACK INTO E12 (orthogonal projection of the mirror part on E12; f_i = its coefficients on the four links):
+     rank of the four link forms 4 ; rank together with the body's own four day forms <r, C4^-i b> (rank 4): 8
+     f_1 = (5/26) Y + (-5/39) T3 + (3/26) p1 + (2/13) p3 + (-3/104) (B-L) + (11/104) c6 + (-1/13) c8
+     f_2 = (1/26) Y + (-14/39) T3 + (-1/26) p1 + (-1/8) (B-L) + (5/104) c6 + (1/13) c8
+     f_3 = (3/26) Y + (10/39) T3 + (-1/26) p1 + (1/26) p3 + (-17/104) (B-L) + (5/104) c6 + (3/26) c8
+     f_4 = (-2/13) Y + (4/39) T3 + (1/39) p1 + (-5/78) p3 + (-1/52) (B-L) + (7/52) c6 + (-3/26) c8
+     own time T = sum f_i = (5/26) Y + (-5/39) T3 + (5/78) p1 + (5/39) p3 + (-35/104) (B-L) + (35/104) c6
+     of 240 roots: nothing on the links 4; null (m^2 = 0, not zero) 8; time-like 144; space-like 84
+     storey 1: T in [0, 0]; m^2 in [-1/26, -1/26] (1 values); |E8 part|^2 in [79/338, 79/338]; |Phi_3-plane part|^2 in [3/104, 3/104]
+     storey 2: T in [-5/39, 5/39]; m^2 in [-8/39, -8/39] (1 values); |E8 part|^2 in [56/169, 56/169]; |Phi_3-plane part|^2 in [61/1014, 61/1014]
+     storey 3: T in [-5/26, 5/26]; m^2 in [-1/26, -1/26] (1 values); |E8 part|^2 in [31/338, 73/338]; |Phi_3-plane part|^2 in [1/1352, 7/338]
+     storey 4: T in [-5/26, 5/26]; m^2 in [-8/39, -1/26] (4 values); |E8 part|^2 in [31/338, 56/169]; |Phi_3-plane part|^2 in [2/507, 63/1352]
+     storey 5: T in [-35/78, 35/78]; m^2 in [-7/78, 11/78] (7 values); |E8 part|^2 in [31/338, 80/169]; |Phi_3-plane part|^2 in [1/1352, 19/338]
+     storey 6 <- own: T in [-25/39, 25/39]; m^2 in [-7/78, 10/39] (9 values); |E8 part|^2 in [31/338, 80/169]; |Phi_3-plane part|^2 in [7/4056, 50/507]
+     storey 7: T in [-35/39, 35/39]; m^2 in [-7/78, 47/78] (15 values); |E8 part|^2 in [0, 10/13]; |Phi_3-plane part|^2 in [0, 50/507]
+     storey 8: T in [-35/26, 35/26]; m^2 in [-7/78, 35/26] (20 values); |E8 part|^2 in [0, 216/169]; |Phi_3-plane part|^2 in [0, 313/4056]
+
+================ MIRROR: E25, Phi_18 part, storey E7, bipartite order ================
+  dimension 6 (degree of the factor 6); zero nodes [8] ; positive definite: True ; det of the Gram of this basis 15987
+  restriction to the first 7 nodes: rank 6 ; lies in ker of the same factor of c_7: True ; char. polynomial of c_7: (x + 1)*(x**6 - x**3 + 1)
+  restriction intertwines c_25 with c_7: same turn True, reversed turn False
+  restriction to the chain A_17 (nodes 9..25): rank 6 ; same turn True ; reversed False ; Coxeter number of the chain 18
+  form on the pocket = form of E_7 on the restriction + form of the chain: True
+  factor kappa = |p|^2_N / |p restricted|^2_k: char. polynomial of Gk^-1 G: (x**3 - 15*x**2 + 63*x - 73)**2
+     kappa values: ['1.9358222275', '1.9358222275', '4.3054072893', '4.3054072893', '8.7587704831', '8.7587704831'] ; one factor for the whole pocket: False
+     by hand, 1 + h u_end(m)^2 / (2 sin^2(pi m/h)): ['1.9358222275', '1.9358222275', '4.3054072893', '4.3054072893', '8.7587704831', '8.7587704831']
+  squared projection of the 240 roots on the pocket, by storey of the root (value: number of roots):
+     storey 1 (  2 roots): mean 62/73 = 0.8493; zero 0; values {62/73: 2}
+     storey 2 (  2 roots): mean 112/219 = 0.5114; zero 0; values {112/219: 2}
+     storey 3 (  4 roots): mean 52/73 = 0.7123; zero 0; values {42/73: 2, 62/73: 2}
+     storey 4 ( 12 roots): mean 115/219 = 0.5251; zero 0; values {88/219: 4, 30/73: 2, 112/219: 2, 42/73: 2, 62/73: 2}
+     storey 5 ( 20 roots): mean 566/1095 = 0.5169; zero 0; values {52/219: 2, 88/219: 4, 30/73: 2, 34/73: 4, 112/219: 2, 42/73: 2, 62/73: 4}
+     storey 6 ( 32 roots): mean 211/438 = 0.4817; zero 0; values {52/219: 6, 88/219: 4, 30/73: 2, 34/73: 6, 112/219: 6, 42/73: 4, 62/73: 4}
+     storey 7 ( 54 roots) <- own: mean 2684/5913 = 0.4539; zero 0; values {52/219: 10, 88/219: 6, 30/73: 12, 34/73: 8, 112/219: 6, 42/73: 8, 62/73: 4}
+     storey 8 (114 roots): mean 2552/4161 = 0.6133; zero 2; values {0: 2, 52/219: 12, 88/219: 6, 30/73: 12, 34/73: 8, 106/219: 4, 112/219: 6, 118/219: 4, 40/73: 4, 42/73: 8, 142/219: 4, 154/219: 4, 52/73: 4, 56/73: 2, 178/219: 4, 62/73: 4, 190/219: 4, 202/219: 4, 208/219: 4, 72/73: 4, 76/73: 4, 238/219: 4, 80/73: 2}
+     zeros among the 240: 2 ; sum over the 240 roots: 9640/73 (= 60 x dimension seen through E8: rank of Q 6)
+     means: own storey 2684/5913 ; lower storeys 1030/1971 ; higher storeys 2552/4161
+  BACK INTO E12 (orthogonal projection of the mirror part on E12; f_i = its coefficients on the four links):
+     rank of the four link forms 4 ; rank together with the body's own four day forms <r, C4^-i b> (rank 4): 8
+     f_1 = (22/657) Y + (-85/657) T3 + (-1/657) p1 + (34/657) p3 + (-383/2628) (B-L) + (-229/2628) c6 + (107/657) c7
+     f_2 = (-77/657) Y + (-31/657) T3 + (53/657) p1 + (70/657) p3 + (191/1314) (B-L) + (115/1314) c6 + (-46/657) c7
+     f_3 = (79/657) Y + (83/657) T3 + (53/657) p1 + (16/657) p3 + (35/1314) (B-L) + (1/18) c6 + (-4/657) c7
+     f_4 = (-2/657) Y + (-52/657) T3 + (-82/657) p1 + (-74/657) p3 + (-50/657) (B-L) + (-4/657) c6 + (50/657) c7
+     own time T = sum f_i = (22/657) Y + (-85/657) T3 + (23/657) p1 + (46/657) p3 + (-131/2628) (B-L) + (131/2628) c6 + (107/657) c7
+     of 240 roots: nothing on the links 2; null (m^2 = 0, not zero) 0; time-like 102; space-like 136
+     storey 1: T in [0, 0]; m^2 in [-232/5329, -232/5329] (1 values); |E8 part|^2 in [2154/5329, 2154/5329]; |Phi_3-plane part|^2 in [237/10658, 237/10658]
+     storey 2: T in [-85/657, 85/657]; m^2 in [-3518/143883, -3518/143883] (1 values); |E8 part|^2 in [14270/47961, 14270/47961]; |Phi_3-plane part|^2 in [21469/287766, 21469/287766]
+     storey 3: T in [-23/219, 23/219]; m^2 in [-1502/15987, -458/15987] (2 values); |E8 part|^2 in [1218/5329, 2186/5329]; |Phi_3-plane part|^2 in [751/31974, 662/15987]
+     storey 4: T in [-85/657, 85/657]; m^2 in [-522/5329, -2270/143883] (5 values); |E8 part|^2 in [722/5329, 2186/5329]; |Phi_3-plane part|^2 in [109/287766, 1154/15987]
+     storey 5: T in [-91/657, 91/657]; m^2 in [-2546/15987, -1454/143883] (10 values); |E8 part|^2 in [2918/47961, 2354/5329]; |Phi_3-plane part|^2 in [686/143883, 12536/143883]
+     storey 6: T in [-97/657, 97/657]; m^2 in [-2546/15987, -44/15987] (14 values); |E8 part|^2 in [2822/47961, 2354/5329]; |Phi_3-plane part|^2 in [259/287766, 25/146]
+     storey 7 <- own: T in [-226/657, 226/657]; m^2 in [-252/5329, 12622/143883] (15 values); |E8 part|^2 in [2948/47961, 3036/5329]; |Phi_3-plane part|^2 in [14/15987, 4243/31974]
+     storey 8: T in [-452/657, 452/657]; m^2 in [-252/5329, 50488/143883] (31 values); |E8 part|^2 in [0, 38048/47961]; |Phi_3-plane part|^2 in [0, 1623/10658]
+
+================ MIRROR: E38, Phi_30 part, storey E8, bipartite order ================
+  dimension 8 (degree of the factor 8); zero nodes [9] ; positive definite: True ; det of the Gram of this basis 2927521
+  restriction to the first 8 nodes: rank 8 ; lies in ker of the same factor of c_8: True ; char. polynomial of c_8: x**8 + x**7 - x**5 - x**4 - x**3 + x + 1
+  restriction intertwines c_38 with c_8: same turn True, reversed turn False
+  restriction to the chain A_29 (nodes 10..38): rank 8 ; same turn True ; reversed False ; Coxeter number of the chain 30
+  form on the pocket = form of E_8 on the restriction + form of the chain: True
+  factor kappa = |p|^2_N / |p restricted|^2_k: char. polynomial of Gk^-1 G: (x**4 - 34*x**3 + 336*x**2 - 1294*x + 1711)**2
+     kappa values: ['3.2288412961', '3.2288412961', '4.3681587643', '4.3681587643', '5.9236373032', '5.9236373032', '20.4793626364', '20.4793626364'] ; one factor for the whole pocket: False
+     by hand, 1 + h u_end(m)^2 / (2 sin^2(pi m/h)): ['3.2288412961', '3.2288412961', '4.3681587643', '4.3681587643', '5.9236373032', '5.9236373032', '20.4793626364', '20.4793626364']
+  squared projection of the 240 roots on the pocket, by storey of the root (value: number of roots):
+     storey 1 (  2 roots): mean 894/1711 = 0.5225; zero 0; values {894/1711: 2}
+     storey 2 (  2 roots): mean 698/1711 = 0.4079; zero 0; values {698/1711: 2}
+     storey 3 (  4 roots): mean 782/1711 = 0.4570; zero 0; values {670/1711: 2, 894/1711: 2}
+     storey 4 ( 12 roots): mean 2090/5133 = 0.4072; zero 0; values {370/1711: 2, 670/1711: 2, 698/1711: 2, 774/1711: 4, 894/1711: 2}
+     storey 5 ( 20 roots): mean 680/1711 = 0.3974; zero 0; values {370/1711: 2, 594/1711: 2, 626/1711: 4, 670/1711: 2, 698/1711: 2, 774/1711: 6, 894/1711: 2}
+     storey 6 ( 32 roots): mean 679/1711 = 0.3968; zero 0; values {370/1711: 2, 550/1711: 6, 594/1711: 2, 626/1711: 6, 670/1711: 2, 698/1711: 2, 774/1711: 6, 894/1711: 6}
+     storey 7 ( 54 roots): mean 18254/46197 = 0.3951; zero 0; values {370/1711: 2, 550/1711: 8, 594/1711: 6, 626/1711: 8, 670/1711: 6, 698/1711: 10, 774/1711: 6, 894/1711: 8}
+     storey 8 (114 roots) <- own: mean 11462/32509 = 0.3526; zero 0; values {370/1711: 22, 550/1711: 16, 594/1711: 20, 626/1711: 12, 670/1711: 16, 698/1711: 12, 774/1711: 8, 894/1711: 8}
+     zeros among the 240: 0 ; sum over the 240 roots: 155280/1711 (= 60 x dimension seen through E8: rank of Q 8)
+     means: own storey 11462/32509 ; lower storeys 4806/11977 ; higher storeys None
+  BACK INTO E12 (orthogonal projection of the mirror part on E12; f_i = its coefficients on the four links):
+     rank of the four link forms 4 ; rank together with the body's own four day forms <r, C4^-i b> (rank 4): 8
+     f_1 = (99/1711) Y + (-52/5133) T3 + (-170/5133) p1 + (-160/5133) p3 + (-351/6844) (B-L) + (647/6844) c6 + (-112/5133) c7 + (-387/1711) c8
+     f_2 = (211/1711) Y + (62/5133) T3 + (16/1711) p1 + (-28/1711) p3 + (-721/6844) (B-L) + (425/6844) c6 + (-1051/5133) c7 + (387/1711) c8
+     f_3 = (-13/1711) Y + (-166/5133) T3 + (16/1711) p1 + (-6/1711) p3 + (-273/6844) (B-L) + (-827/6844) c6 + (827/5133) c7 + (74/1711) c8
+     f_4 = (-198/1711) Y + (104/5133) T3 + (8/1711) p1 + (54/1711) p3 + (19/118) (B-L) + (-1/3422) c6 + (224/5133) c7 + (-74/1711) c8
+     own time T = sum f_i = (99/1711) Y + (-52/5133) T3 + (-50/5133) p1 + (-100/5133) p3 + (-243/6844) (B-L) + (243/6844) c6 + (-112/5133) c7
+     of 240 roots: nothing on the links 0; null (m^2 = 0, not zero) 0; time-like 16; space-like 224
+     storey 1: T in [0, 0]; m^2 in [-10088/2927521, -10088/2927521] (1 values); |E8 part|^2 in [434794/2927521, 434794/2927521]; |Phi_3-plane part|^2 in [210609/5855042, 210609/5855042]
+     storey 2: T in [-52/5133, 52/5133]; m^2 in [-14072/8782563, -14072/8782563] (1 values); |E8 part|^2 in [276986/2927521, 276986/2927521]; |Phi_3-plane part|^2 in [20546/8782563, 20546/8782563]
+     storey 3: T in [-50/1711, 50/1711]; m^2 in [-15968/2927521, -8/1711] (2 values); |E8 part|^2 in [295506/2927521, 434794/2927521]; |Phi_3-plane part|^2 in [236131/5855042, 279487/5855042]
+     storey 4: T in [-202/5133, 202/5133]; m^2 in [-19088/2927521, -14072/8782563] (5 values); |E8 part|^2 in [112626/2927521, 434794/2927521]; |Phi_3-plane part|^2 in [6752/8782563, 399889/5855042]
+     storey 5: T in [-99/1711, 99/1711]; m^2 in [-127770/2927521, -74/5133] (10 values); |E8 part|^2 in [112626/2927521, 434794/2927521]; |Phi_3-plane part|^2 in [51739/5855042, 743522/8782563]
+     storey 6: T in [-392/5133, 392/5133]; m^2 in [-539438/8782563, -74/5133] (14 values); |E8 part|^2 in [112626/2927521, 434794/2927521]; |Phi_3-plane part|^2 in [8936/2927521, 1971007/17565126]
+     storey 7: T in [-427/5133, 427/5133]; m^2 in [-530/5133, -130394/8782563] (27 values); |E8 part|^2 in [112626/2927521, 434794/2927521]; |Phi_3-plane part|^2 in [6758/8782563, 1749800/8782563]
+     storey 8 <- own: T in [-560/5133, 560/5133]; m^2 in [-310490/2927521, 24532/8782563] (44 values); |E8 part|^2 in [112626/2927521, 434794/2927521]; |Phi_3-plane part|^2 in [2366/8782563, 701479/5855042]
+
+standard against bipartite order, per mirror: squared projections equal root by root / as a multiset; (T, m^2) on the links equal root by root / as a multiset:
+   E9/3  False True False True
+   E9/4  False True False True
+   E13   False True False False
+   E18   False True False False
+   E25   False True False False
+   E38   False True False True
+
+================ each root read through the mirror of its own storey (standard order) ================
+  storey 3 through E9/3: squared projection {2/3: 4}; T values [-1/3, 0, 1/3]; m^2 values [0]
+  storey 4 through E9/4: squared projection {4/5: 8, 6/5: 4}; T values [-2/5, -1/5, 1/5, 2/5]; m^2 values [0]
+  storey 5 through E13: squared projection {3/7: 8, 4/7: 6, 6/7: 4, 8/7: 2}; T values [-11/21, -3/7, -8/21, -1/3, -2/7, -4/21, -1/7, -2/21, -1/21, 1/21, 2/21, 1/7, 4/21, 2/7, 1/3, 8/21, 3/7, 11/21]; m^2 values [-26/147, -8/49, -2/21, 4/147, 2/49]
+  storey 6 through E18: squared projection {3/13: 12, 5/13: 8, 6/13: 8, 10/13: 4}; T values [-16/39, -5/13, -29/78, -9/26, -23/78, -7/26, -10/39, -3/13, -4/39, -1/13, -5/78, -2/39, -1/26, -1/78, 1/78, 1/26, 2/39, 5/78, 1/13, 4/39, 3/13, 10/39, 7/26, 23/78, 9/26, 29/78, 5/13, 16/39]; m^2 values [-24/169, -31/338, -7/78, -38/507, -2/39, -1/26, -9/338, -25/1014, 4/507, 5/338, 41/1014, 22/507, 10/169, 21/338, 77/1014]
+  storey 7 through E25: squared projection {52/219: 10, 88/219: 6, 30/73: 12, 34/73: 8, 112/219: 6, 42/73: 8, 62/73: 4}; T values [-250/657, -68/219, -191/657, -59/219, -58/219, -53/219, -50/219, -15/73, -44/219, -38/219, -35/219, -10/73, -29/219, -1/9, -8/73, -20/219, -59/657, -58/657, -55/657, -5/73, -14/219, -31/657, -28/657, -2/73, -14/657, -4/657, -1/657, 1/657, 4/657, 14/657, 2/73, 28/657, 31/657, 14/219, 5/73, 55/657, 58/657, 59/657, 20/219, 8/73, 1/9, 29/219, 10/73, 35/219, 38/219, 44/219, 15/73, 50/219, 53/219, 58/219, 59/219, 191/657, 68/219, 250/657]; m^2 values [-1766/15987, -554/5329, -12554/143883, -9806/143883, -9566/143883, -950/15987, -206/5329, -166/5329, -4346/143883, -416/15987, -3722/143883, -3596/143883, -374/15987, -3326/143883, -350/15987, -338/15987, -224/15987, -72/5329, -998/143883, -908/143883, -32/5329, -86/15987, 166/15987, 172/15987, 5596/143883, 688/15987, 14578/143883]
+  storey 8 through E38: squared projection {370/1711: 22, 550/1711: 16, 594/1711: 20, 626/1711: 12, 670/1711: 16, 698/1711: 12, 774/1711: 8, 894/1711: 8}; T values [-505/5133, -410/5133, -131/1711, -125/1711, -358/5133, -99/1711, -263/5133, -260/5133, -242/5133, -75/1711, -208/5133, -202/5133, -190/5133, -185/5133, -167/5133, -50/1711, -130/5133, -113/5133, -95/5133, -26/1711, -55/5133, -52/5133, -34/5133, -6/1711, -17/5133, 0, 17/5133, 6/1711, 34/5133, 52/5133, 55/5133, 26/1711, 95/5133, 113/5133, 130/5133, 50/1711, 167/5133, 185/5133, 190/5133, 202/5133, 208/5133, 75/1711, 242/5133, 260/5133, 263/5133, 99/1711, 358/5133, 125/1711, 131/1711, 410/5133, 505/5133]; m^2 values [-555950/8782563, -166978/2927521, -163946/2927521, -479066/8782563, -472598/8782563, -465818/8782563, -449018/8782563, -424382/8782563, -137528/2927521, -127770/2927521, -123128/2927521, -121436/2927521, -360578/8782563, -347582/8782563, -344438/8782563, -320552/8782563, -316466/8782563, -310298/8782563, -298082/8782563, -89244/2927521, -261350/8782563, -83894/2927521, -251402/8782563, -146/5133, -232496/8782563, -231212/8782563, -71064/2927521, -209114/8782563, -69002/2927521, -193364/8782563, -139382/8782563, -130394/8782563, -74/5133, -100868/8782563, -19088/2927521, -15968/2927521, -8/1711, -19040/8782563, -14072/8782563, -10412/8782563, 6100/8782563, 12616/8782563, 17272/8782563, 19456/8782563]
+  older labels, copy -> own mirror: copy 1 E18, copy 2 E25, copies 3 and 4 E38; (T, m^2) of e, nu, d(colours), u(colours) through the own mirror:
+     copy 1 nu    via E18: n = ['6/13'] ; (T, m^2) = ['(2/39, -2/39) ~ (0.0513, -0.0513)']
+     copy 1 e     via E18: n = ['6/13'] ; (T, m^2) = ['(-10/39, 22/507) ~ (-0.2564, 0.0434)']
+     copy 1 d     via E18: n = ['5/13', '5/13', '10/13'] ; (T, m^2) = ['(-7/26, 5/338) ~ (-0.2692, 0.0148)', '(1/26, -1/26) ~ (0.0385, -0.0385)', '(4/39, -38/507) ~ (0.1026, -0.0750)']
+     copy 1 u     via E18: n = ['5/13', '3/13', '6/13'] ; (T, m^2) = ['(1/26, -31/338) ~ (0.0385, -0.0917)', '(9/26, 21/338) ~ (0.3462, 0.0621)', '(16/39, 4/507) ~ (0.4103, 0.0079)']
+     copy 1 e^c   via E18: n = ['3/13'] ; (T, m^2) = ['(29/78, 77/1014) ~ (0.3718, 0.0759)']
+     copy 1 d^c   via E18: n = ['3/13', '3/13', '6/13'] ; (T, m^2) = ['(1/78, -25/1014) ~ (0.0128, -0.0247)', '(1/13, -9/338) ~ (0.0769, -0.0266)', '(5/13, 10/169) ~ (0.3846, 0.0592)']
+     copy 1 u^c   via E18: n = ['3/13', '10/13', '3/13'] ; (T, m^2) = ['(-23/78, 41/1014) ~ (-0.2949, 0.0404)', '(-3/13, -24/169) ~ (-0.2308, -0.1420)', '(1/13, -9/338) ~ (0.0769, -0.0266)']
+     copy 1 nu^c  via E18: n = ['5/13'] ; (T, m^2) = ['(5/78, -7/78) ~ (0.0641, -0.0897)']
+     copy 2 nu    via E25: n = ['42/73'] ; (T, m^2) = ['(44/219, 172/15987) ~ (0.2009, 0.0108)']
+     copy 2 e     via E25: n = ['52/219'] ; (T, m^2) = ['(-14/657, -998/143883) ~ (-0.0213, -0.0069)']
+     copy 2 d     via E25: n = ['88/219', '88/219', '112/219'] ; (T, m^2) = ['(-191/657, 5596/143883) ~ (-0.2907, 0.0389)', '(58/657, -12554/143883) ~ (0.0883, -0.0873)', '(28/657, -3722/143883) ~ (0.0426, -0.0259)']
+     copy 2 u     via E25: n = ['62/73', '42/73', '30/73'] ; (T, m^2) = ['(-5/73, -554/5329) ~ (-0.0685, -0.1040)', '(68/219, -374/15987) ~ (0.3105, -0.0234)', '(58/219, 688/15987) ~ (0.2648, 0.0430)']
+     copy 2 e^c   via E25: n = ['52/219'] ; (T, m^2) = ['(1/9, -3596/143883) ~ (0.1111, -0.0250)']
+     copy 2 d^c   via E25: n = ['112/219', '112/219', '52/219'] ; (T, m^2) = ['(31/657, -9566/143883) ~ (0.0472, -0.0665)', '(1/657, -9806/143883) ~ (0.0015, -0.0682)', '(250/657, 14578/143883) ~ (0.3805, 0.1013)']
+     copy 2 u^c   via E25: n = ['34/73', '62/73', '34/73'] ; (T, m^2) = ['(-20/219, -950/15987) ~ (-0.0913, -0.0594)', '(-10/73, -32/5329) ~ (-0.1370, -0.0060)', '(53/219, -224/15987) ~ (0.2420, -0.0140)']
+     copy 2 nu^c  via E25: n = ['34/73'] ; (T, m^2) = ['(-2/73, -166/5329) ~ (-0.0274, -0.0312)']
+     copy 3 nu    via E38: n = ['626/1711'] ; (T, m^2) = ['(-55/5133, -139382/8782563) ~ (-0.0107, -0.0159)']
+     copy 3 e     via E38: n = ['550/1711'] ; (T, m^2) = ['(-185/5133, -146/5133) ~ (-0.0360, -0.0284)']
+     copy 3 d     via E38: n = ['774/1711', '774/1711', '698/1711'] ; (T, m^2) = ['(-99/1711, -127770/2927521) ~ (-0.0579, -0.0436)', '(95/5133, -251402/8782563) ~ (0.0185, -0.0286)', '(26/1711, -166978/2927521) ~ (0.0152, -0.0570)']
+     copy 3 u     via E38: n = ['894/1711', '670/1711', '370/1711'] ; (T, m^2) = ['(-167/5133, -479066/8782563) ~ (-0.0325, -0.0545)', '(75/1711, -123128/2927521) ~ (0.0438, -0.0421)', '(208/5133, -10412/8782563) ~ (0.0405, -0.0012)']
+     copy 3 e^c   via E38: n = ['594/1711'] ; (T, m^2) = ['(113/5133, -231212/8782563) ~ (0.0220, -0.0263)']
+     copy 3 d^c   via E38: n = ['894/1711', '894/1711', '550/1711'] ; (T, m^2) = ['(-50/1711, -8/1711) ~ (-0.0292, -0.0047)', '(-167/5133, -479066/8782563) ~ (-0.0325, -0.0545)', '(75/1711, -71064/2927521) ~ (0.0438, -0.0243)']
+     copy 3 u^c   via E38: n = ['626/1711', '774/1711', '626/1711'] ; (T, m^2) = ['(-185/5133, -298082/8782563) ~ (-0.0360, -0.0339)', '(-202/5133, -19040/8782563) ~ (-0.0394, -0.0022)', '(190/5133, -360578/8782563) ~ (0.0370, -0.0411)']
+     copy 3 nu^c  via E38: n = ['550/1711'] ; (T, m^2) = ['(26/1711, -69002/2927521) ~ (0.0152, -0.0236)']
+     copy 4 nu    via E38: n = ['550/1711'] ; (T, m^2) = ['(-263/5133, -232496/8782563) ~ (-0.0512, -0.0265)']
+     copy 4 e     via E38: n = ['370/1711'] ; (T, m^2) = ['(-131/1711, -89244/2927521) ~ (-0.0766, -0.0305)']
+     copy 4 d     via E38: n = ['370/1711', '594/1711', '594/1711'] ; (T, m^2) = ['(-505/5133, -193364/8782563) ~ (-0.0984, -0.0220)', '(-113/5133, -231212/8782563) ~ (-0.0220, -0.0263)', '(-130/5133, -472598/8782563) ~ (-0.0253, -0.0538)']
+     copy 4 u     via E38: n = ['594/1711', '594/1711', '370/1711'] ; (T, m^2) = ['(-125/1711, -121436/2927521) ~ (-0.0731, -0.0415)', '(17/5133, -424382/8782563) ~ (0.0033, -0.0483)', '(0, -19088/2927521) ~ (0.0000, -0.0065)']
+     copy 4 e^c   via E38: n = ['370/1711'] ; (T, m^2) = ['(-95/5133, -74/5133) ~ (-0.0185, -0.0144)']
+     copy 4 d^c   via E38: n = ['594/1711', '670/1711', '550/1711'] ; (T, m^2) = ['(-358/5133, 17272/8782563) ~ (-0.0697, 0.0020)', '(-125/1711, -137528/2927521) ~ (-0.0731, -0.0470)', '(17/5133, -316466/8782563) ~ (0.0033, -0.0360)']
+     copy 4 u^c   via E38: n = ['370/1711', '594/1711', '670/1711'] ; (T, m^2) = ['(-131/1711, -89244/2927521) ~ (-0.0766, -0.0305)', '(-410/5133, 19456/8782563) ~ (-0.0799, 0.0022)', '(-6/1711, -163946/2927521) ~ (-0.0035, -0.0560)']
+     copy 4 nu^c  via E38: n = ['370/1711'] ; (T, m^2) = ['(-130/5133, -130394/8782563) ~ (-0.0253, -0.0148)']
+
+================ STEP 4 (GUIDE ONLY, nothing chosen by it) ================
+spectral radius of the turn of E_n (CRY-330, CRY-552): E10 1.176281, E12 1.261231, E13 1.280638, E18 1.315914, E25 1.323576, E38 1.324689; plastic number 1.324718
+   mirror E13,  1 storeys above E12: product of the radii of E13..E13 = 1.281; there and back (squared) = 1.64; lambda_N^d = 1.281
+   mirror E18,  6 storeys above E12: product of the radii of E13..E18 = 4.876; there and back (squared) = 23.77; lambda_N^d = 5.192
+   mirror E25, 13 storeys above E12: product of the radii of E13..E25 = 34.32; there and back (squared) = 1178; lambda_N^d = 38.26
+   mirror E38, 26 storeys above E12: product of the radii of E13..E38 = 1325; there and back (squared) = 1.754e+06; lambda_N^d = 1496
+   ratios between mirrors, one way: E25/E18 7.039, E38/E25 38.59, E38/E18 271.6; there and back: 49.55, 1489, 7.379e+04
+measured masses in MeV (sims/run1926/pdg/*.json, value and error as in the files; quark masses in the files' own schemes): {'u': ('2.16', '0.07'), 'c': ('1272.9', '4.5'), 't': ('172604', '2.7e+02'), 'd': ('4.7', '0.07'), 's': ('92.9', '0.7'), 'b': ('4186', '6'), 'e': ('0.510999', '1.6e-10'), 'mu': ('105.658', '2.3e-06'), 'tau': ('1776.93', '0.085')}
+   m_mu / m_e = 206.77 +- 4.5e-06 ; ln = 5.332 ; squared 4.275e+04
+   m_tau / m_mu = 16.818 +- 0.0008 ; ln = 2.822 ; squared 282.8
+   m_tau / m_e = 3477.4 +- 0.17 ; ln = 8.154 ; squared 1.209e+07
+   m_c / m_u = 589.31 +- 19 ; ln = 6.379 ; squared 3.473e+05
+   m_t / m_c = 135.6 +- 0.52 ; ln = 4.910 ; squared 1.839e+04
+   m_t / m_u = 79909 +- 2.6e+03 ; ln = 11.289 ; squared 6.385e+09
+   m_s / m_d = 19.766 +- 0.33 ; ln = 2.984 ; squared 390.7
+   m_b / m_s = 45.059 +- 0.35 ; ln = 3.808 ; squared 2030
+   m_b / m_d = 890.64 +- 13 ; ln = 6.792 ; squared 7.932e+05
+   ln of the mirror ratios one way: E25/E18 1.951, E38/E25 3.653, E38/E18 5.605 (twice that there and back)
+
+================ ADDENDUM ================
+   E9/3  standard : roots the mirror does not see (zero projection) by storey: {4: 2, 5: 4, 6: 6, 7: 8, 8: 10} ; any at or below the own storey 3: False
+   E9/3  bipartite: roots the mirror does not see (zero projection) by storey: {4: 2, 5: 4, 6: 6, 7: 8, 8: 10} ; any at or below the own storey 3: False
+   E9/4  standard : roots the mirror does not see (zero projection) by storey: {5: 2, 6: 2, 7: 4, 8: 12} ; any at or below the own storey 4: False
+   E9/4  bipartite: roots the mirror does not see (zero projection) by storey: {5: 2, 6: 2, 7: 4, 8: 12} ; any at or below the own storey 4: False
+   E13   standard : roots the mirror does not see (zero projection) by storey: {6: 2, 7: 2, 8: 2} ; any at or below the own storey 5: False
+   E13   bipartite: roots the mirror does not see (zero projection) by storey: {6: 2, 7: 2, 8: 2} ; any at or below the own storey 5: False
+   E18   standard : roots the mirror does not see (zero projection) by storey: {7: 2, 8: 2} ; any at or below the own storey 6: False
+   E18   bipartite: roots the mirror does not see (zero projection) by storey: {7: 2, 8: 2} ; any at or below the own storey 6: False
+   E25   standard : roots the mirror does not see (zero projection) by storey: {8: 2} ; any at or below the own storey 7: False
+   E25   bipartite: roots the mirror does not see (zero projection) by storey: {8: 2} ; any at or below the own storey 7: False
+   E38   standard : roots the mirror does not see (zero projection) by storey: {} ; any at or below the own storey 8: False
+   E38   bipartite: roots the mirror does not see (zero projection) by storey: {} ; any at or below the own storey 8: False
+the five e^c of the tick's labels (count class (24, 6)), by storey:
+   storey 4, one place 2 (-1): root (0, 0, 0, -1, 0, 0, 0, 0) ; older label leptoquark_3_2 copy None
+   storey 5, one place 1 (-1): root (0, -1, -1, -2, -1, 0, 0, 0) ; older label other_triplet_or_10_6 copy None
+   storey 6, one place 0 (-1): root (-1, -1, -2, -3, -2, -1, 0, 0) ; older label -e copy -1
+   storey 7, one place 4 (-1): root (-1, -2, -2, -4, -3, -2, -1, 0) ; older label other_triplet_or_10_6 copy None
+   storey 8, one place 3 (-1): root (-1, -2, -3, -5, -4, -3, -2, -1) ; older label u copy 4
+   successive differences are simple roots: [(0, -1, -1, -1, -1, 0, 0, 0), (-1, 0, -1, -1, -1, -1, 0, 0), (0, -1, 0, -1, -1, -1, -1, 0), (0, 0, -1, -1, -1, -1, -1, -1)]
+   squared projection of each (rows: storey 4..8) on each mirror (columns E9/3, E9/4, E13, E18, E25, E38), standard order:
+      ['0', '4/5', '4/7', '6/13', '30/73', '370/1711']
+      ['0', '4/5', '4/7', '6/13', '30/73', '370/1711']
+      ['0', '4/5', '4/7', '6/13', '30/73', '370/1711']
+      ['0', '4/5', '4/7', '6/13', '30/73', '370/1711']
+      ['0', '4/5', '4/7', '6/13', '30/73', '370/1711']
+   (T, m^2) returned on the links, same layout:
+      ['(0, 0)', '(2/5, 0)', '(5/7, 16/49)', '(25/39, 10/39)', '(88/219, 1888/15987)', '(410/5133, 12616/8782563)']
+      ['(0, 0)', '(1/5, 0)', '(11/21, 4/147)', '(14/39, 22/507)', '(14/219, -104/15987)', '(263/5133, -100868/8782563)']
+      ['(0, 0)', '(0, 0)', '(1/21, -26/147)', '(10/39, 22/507)', '(23/219, -572/15987)', '(130/5133, -130394/8782563)']
+      ['(0, 0)', '(-1/5, 0)', '(-1/3, 4/147)', '(-2/39, -2/39)', '(38/219, -350/15987)', '(95/5133, -74/5133)']
+      ['(0, 0)', '(-2/5, 0)', '(-5/7, 16/49)', '(-5/13, 10/169)', '(-15/73, -72/5329)', '(0, -19088/2927521)']
+   bipartite order, squared projection:
+      ['0', '4/5', '4/7', '6/13', '30/73', '370/1711']
+      ['0', '2', '6/7', '10/13', '62/73', '774/1711']
+      ['1/2', '6/5', '5/7', '6/13', '52/219', '550/1711']
+      ['2/3', '6/5', '12/7', '7/13', '30/73', '670/1711']
+      ['2/3', '6/5', '12/7', '15/13', '72/73', '594/1711']
+   bipartite order, (T, m^2):
+      ['(0, 0)', '(0, 0)', '(0, -10/49)', '(0, -2/13)', '(0, -522/5329)', '(0, -19088/2927521)']
+      ['(0, 0)', '(-1/5, 0)', '(-11/21, 10/147)', '(-10/39, -2/39)', '(-2/219, -2546/15987)', '(-95/5133, -251402/8782563)']
+      ['(1/4, 0)', '(-3/5, 0)', '(-19/21, 76/147)', '(-25/39, 10/39)', '(-97/657, -1640/143883)', '(-242/5133, -344438/8782563)']
+      ['(-1/3, 0)', '(-1/5, 0)', '(-22/21, 88/147)', '(-55/78, 23/78)', '(-47/219, -170/15987)', '(-125/1711, -137528/2927521)']
+      ['(-1/3, 0)', '(-2/5, 0)', '(-9/7, 48/49)', '(-85/78, 5/6)', '(-113/219, 2068/15987)', '(-410/5133, 19456/8782563)']
+   tick's labels, kind L            : storeys of the roots at each place set: {2: 1, 4: 1, 5: 1, 6: 3, 7: 4, 8: 10}
+   tick's labels, kind Q            : storeys of the roots at each place set: {4: 2, 5: 2, 6: 4, 7: 6, 8: 16}
+   tick's labels, kind u^c          : storeys of the roots at each place set: {'one place 0 (-1)': [3, 7, 8], 'one place 1 (-1)': [6, 7, 8], 'one place 2 (-1)': [6, 7, 8], 'one place 3 (-1)': [5, 8, 8], 'one place 4 (-1)': [4, 7, 8]}
+   tick's labels, kind d^c          : storeys of the roots at each place set: {1: 1, 3: 1, 4: 1, 5: 3, 6: 3, 7: 7, 8: 14}
+   tick's labels, kind nu^c/singlet : storeys of the roots at each place set: {5: 2, 6: 4, 7: 6, 8: 8}
+the tick W (standard order) has 23 rings of roots, lengths {2: 1, 3: 2, 5: 6, 6: 2, 10: 4, 15: 6, 30: 2}
+   E9/3  squared projection constant on each ring of the tick: standard order True, bipartite order False ; (T, m^2) constant on each ring: standard False ; m^2 alone: True
+   E9/4  squared projection constant on each ring of the tick: standard order True, bipartite order False ; (T, m^2) constant on each ring: standard False ; m^2 alone: True
+   E13   squared projection constant on each ring of the tick: standard order False, bipartite order False ; (T, m^2) constant on each ring: standard False ; m^2 alone: False
+   E18   squared projection constant on each ring of the tick: standard order False, bipartite order False ; (T, m^2) constant on each ring: standard False ; m^2 alone: False
+   E25   squared projection constant on each ring of the tick: standard order False, bipartite order False ; (T, m^2) constant on each ring: standard False ; m^2 alone: False
+   E38   squared projection constant on each ring of the tick: standard order False, bipartite order False ; (T, m^2) constant on each ring: standard False ; m^2 alone: False
+   E9/3  squared projection a function of the tick's kind alone: True ; values per kind: {'L': ['1/2'], 'Q': ['7/6'], 'd^c': ['2/3'], 'e^c': ['0'], 'u^c': ['2/3']}
+   E9/4  squared projection a function of the tick's kind alone: True ; values per kind: {'L': ['6/5'], 'Q': ['4/5'], 'd^c': ['6/5'], 'e^c': ['4/5'], 'u^c': ['4/5']}
+   E13   squared projection a function of the tick's kind alone: False ; values per kind: {'L': ['11/7', '15/7', '3/7', '5/7', '9/7'], 'Q': ['11/7', '13/7', '15/7', '3/7', '5/7', '9/7'], 'd^c': ['12/7', '16/7', '4/7', '8/7'], 'e^c': ['4/7'], 'u^c': ['0', '10/7', '6/7', '8/7']}
+   E18   squared projection a function of the tick's kind alone: False ; values per kind: {'L': ['0', '10/13', '12/13', '14/13', '6/13'], 'Q': ['1', '11/13', '17/13', '3/13', '5/13', '7/13', '9/13'], 'd^c': ['1', '11/13', '15/13', '17/13', '3/13', '5/13', '7/13'], 'e^c': ['6/13'], 'u^c': ['1', '3/13', '5/13', '9/13']}
+   E25   squared projection a function of the tick's kind alone: False ; values per kind: {'L': ['106/219', '112/219', '202/219', '238/219', '52/219', '88/219'], 'Q': ['112/219', '142/219', '154/219', '178/219', '190/219', '208/219', '52/219', '88/219'], 'd^c': ['0', '30/73', '34/73', '40/73', '42/73', '62/73', '72/73', '76/73'], 'e^c': ['30/73'], 'u^c': ['30/73', '34/73', '42/73', '52/73']}
+   E38   squared projection a function of the tick's kind alone: False ; values per kind: {'L': ['370/1711', '550/1711', '594/1711', '626/1711', '670/1711', '698/1711'], 'Q': ['370/1711', '550/1711', '594/1711', '626/1711', '670/1711', '698/1711', '774/1711', '894/1711'], 'd^c': ['370/1711', '550/1711', '594/1711', '626/1711', '670/1711', '698/1711', '774/1711', '894/1711'], 'e^c': ['370/1711'], 'u^c': ['370/1711', '550/1711', '594/1711', '670/1711']}

@@ -1,0 +1,100 @@
+b = (np.int64(3), np.int64(6), np.int64(8), np.int64(15), np.int64(10), np.int64(6), np.int64(3), np.int64(1)) <b,b> = 30
+agreement Y,T3: old(gN r)~tick(r): 240  old(gN^-1 r): 72
+gN maps roots to roots: True
+linear on all 240 roots (older Y, T3, p1, p3): [True, True, True, True]
+B-L known on 128 of 128 matter roots
+matter fit matrix rank 8 of 8 columns (Y, T3, p1, p3, B-L, c6, c7, c8)
+f on 128 matter roots = a Y + b T3 + c1 p1 + c3 p3 + d (B-L) + g6 c6 + g7 c7 + g8 c8 : {(-1, -3, -2, -2, -5/2, 3/2, -1, -1)}
+B-L on matter is linear in the root coefficients: {(0, 0, 0, -2/3, 0, 1, 0, 0)}
+<b,b> = 30
+Gram of directions Y, alpha2, alpha1, alpha3, B-L:
+   Y [5/6, 0, 0, 0, 2/3]
+   a2 [0, 2, 0, 0, 0]
+   a1 [0, 0, 2, -1, 0]
+   a3 [0, 0, -1, 2, 0]
+   BL [2/3, 0, 0, 0, 4/3]
+  part of b along hypercharge Y : squared length 15/2  fraction of 30: 1/4
+  part of b along weak alpha2 : squared length 9/2  fraction of 30: 3/20
+  part of b along colour plane : squared length 8  fraction of 30: 4/15
+  part of b along B-L (after the above) : squared length 5  fraction of 30: 1/6
+  rest: 5 fraction 1/6
+cos^2(b, older hypercharge) = 1/4  <b,u_Y>= -5/2  <u_Y,u_Y>= 5/6
+tick Y vector = -b/6; <.,.> = 5/6
+gN b = (np.int64(2), np.int64(3), np.int64(4), np.int64(6), np.int64(0), np.int64(0), np.int64(0), np.int64(0))  <gN b, gN b> = 30  (gN preserves the form)
+G^-1 u_Y vs -b/6 (float): [-0.49999999999999967, -0.9999999999999994, -1.3333333333333328, -2.499999999999999, -1.6666666666666659, -0.9999999999999994, -0.49999999999999967, -0.16666666666666663] [-0.5, -1.0, -1.3333333333333333, -2.5, -1.6666666666666667, -1.0, -0.5, -0.16666666666666666]
+tick labels: (colour class, T3, Y) -> own times on matter, number of distinct T per (class,T3,Y):
+    ('1', Fraction(-1, 2), Fraction(-1, 2)) [10, 18]
+    ('1', Fraction(-1, 2), Fraction(1, 2)) [-14, -6]
+    ('1', Fraction(0, 1), Fraction(-1, 1)) [18]
+    ('1', Fraction(0, 1), Fraction(0, 1)) [-6, -2, 2, 6]
+    ('1', Fraction(0, 1), Fraction(1, 1)) [-18]
+    ('1', Fraction(1, 2), Fraction(-1, 2)) [6, 14]
+    ('1', Fraction(1, 2), Fraction(1, 2)) [-18, -10]
+    ('3', Fraction(-1, 2), Fraction(-5, 6)) [18]
+    ('3', Fraction(-1, 2), Fraction(1, 6)) [-6, 2]
+    ('3', Fraction(0, 1), Fraction(-1, 3)) [2, 6, 10, 14]
+    ('3', Fraction(0, 1), Fraction(2, 3)) [-18, -14, -10]
+    ('3', Fraction(1, 2), Fraction(-5, 6)) [14]
+    ('3', Fraction(1, 2), Fraction(1, 6)) [-10, -2]
+    ('3b', Fraction(-1, 2), Fraction(-1, 6)) [2, 10]
+    ('3b', Fraction(-1, 2), Fraction(5, 6)) [-14]
+    ('3b', Fraction(0, 1), Fraction(-2, 3)) [10, 14, 18]
+    ('3b', Fraction(0, 1), Fraction(1, 3)) [-14, -10, -6, -2]
+    ('3b', Fraction(1, 2), Fraction(-1, 6)) [-2, 6]
+    ('3b', Fraction(1, 2), Fraction(5, 6)) [-18]
+    ('8', Fraction(0, 1), Fraction(0, 1)) [-2, 2]
+(y_0..y_4, y'_0..y'_4) rank on 240 roots: 8 (ten forms in an 8-dim space: relations)
+tick charge forms (Y, T3, w0, w1, y'_0..y'_4) rank on 240 roots: 8
+T on 128 matter = linear in (Y,T3,w0,w1,y'_0..4)? : {(-20, -4, -2, 0, t8 + 2, t8 + 8, t8 + 8, t8 + 2, t8)}
+f = -6 Y on all 240: True
+4m = sum C4^-i b = (np.int64(0), np.int64(6), np.int64(8), np.int64(24), np.int64(10), np.int64(0), np.int64(0), np.int64(0))  <4m,4m> = 400  (T = <a, 4m> on every root)
+T = <a,4m> on 240 roots: True
+<4m, b> = 100  cos^2(4m, b) = 5/6
+T on all 240 in (Y,T3,w0,w1,y'_a): {(-20, -4, -2, 0, s8 + 2, s8 + 8, s8 + 8, s8 + 2, s8)}
+--- C4' = gN^-1 C4 gN
+  order 4  fixes b: True  permutes five chi: (True, [0, 1, 2, 3, 4])  C4p b = (np.int64(3), np.int64(6), np.int64(8), np.int64(15), np.int64(10), np.int64(6), np.int64(3), np.int64(1))
+  frames of the form (f,f,f,f): all 240 of 240; matter 128 of 128
+  not of that form: 0 roots; tick kinds []  old kinds []
+  m^2 = T^2 - sum f^2 on the constant ones (12 f^2 expected for T=4f): [((12, 1), 16), ((12, -1), 16), ((0, 0), 16), ((48, -2), 14), ((48, 2), 14), ((108, -3), 12)]
+  W^10 against frames under C4 : changes (f2-f1) distinct: 13  of which pure time (all four equal): 72 of 240; zero: 72
+  W^10 against frames under C4' = gN^-1 C4 gN : changes (f2-f1) distinct: 1  of which pure time (all four equal): 240 of 240; zero: 240
+--- C4'' = gN C4 gN^-1
+  order 4  fixes b: False  permutes five chi: (False, [None, None, None, None, None])  C4p b = (np.int64(5), np.int64(9), np.int64(12), np.int64(20), np.int64(14), np.int64(9), np.int64(5), np.int64(2))
+  frames of the form (f,f,f,f): all 40 of 240; matter 24 of 128
+  not of that form: 200 roots; tick kinds [('L', 19), ('Lbar', 19), ('Q', 24), ('Qbar', 24), ('W', 2), ('X', 6), ('d^c', 28), ('dbar', 28), ('e^c', 3), ('ebar', 3), ('gluon', 4), ('nu^c/singlet', 18), ('u^c', 11), ('ubar(u)', 11)]  old kinds [('-d', 10), ('-d^c', 10), ('-e', 2), ('-e^c', 2), ('-nu', 4), ('-nu^c', 4), ('-u', 10), ('-u^c', 10), ('Higgs_10_6', 22), ('W_boson', 2), ('d', 10), ('d^c', 10), ('e', 2), ('e^c', 2), ('gluon', 6), ('leptoquark_3_2', 10), ('nu', 4), ('nu^c', 4), ('other_triplet_or_10_6', 46), ('room_carrier', 10), ('u', 10), ('u^c', 10)]
+  m^2 = T^2 - sum f^2 on the constant ones (12 f^2 expected for T=4f): [((0, 0), 4), ((12, -1), 3), ((12, 1), 3), ((192, -4), 2), ((300, -5), 2), ((192, 4), 2)]
+  W^10 against frames under C4 : changes (f2-f1) distinct: 13  of which pure time (all four equal): 72 of 240; zero: 72
+  W^10 against frames under C4'' = gN C4 gN^-1 : changes (f2-f1) distinct: 5  of which pure time (all four equal): 126 of 240; zero: 126
+W^10 order: 3  fixes five chi: (True, [1, 2, 0, 3, 4])
+--- 4: W^10 against C4, matter roots: change of frame (time part dT, spatial part d(f_i - T/4))
+   (dT, spatial part changes?) counts: [((-4, True), 1), ((-2, True), 28), ((0, False), 40), ((0, True), 30), ((2, True), 28), ((4, True), 1)]
+   own times of the three roots of a W^10 orbit (matter): [((-20, -18, -18), 2), ((-18, -18, -18), 4), ((-18, -18, -16), 2), ((-16, -16, -14), 2), ((-16, -14, -14), 4), ((-14, -14, -14), 2), ((-10, -10, -10), 4), ((-10, -10, -8), 8), ((-10, -8, -8), 4), ((-8, -6, -6), 4), ((-6, -6, -6), 8), ((-6, -6, -4), 4)] ... 35 distinct
+   spatial part equal across the W^10 orbit: 40 of 128
+   W^10 keeps matter set: False
+   (T(Wr)-T(r), T(W^2 r)-T(r)) mod 24 over matter: [((0, 0), 40), ((0, 2), 15), ((0, 22), 15), ((2, 0), 15), ((2, 2), 12), ((2, 4), 1), ((4, 2), 1), ((20, 22), 1), ((22, 0), 15), ((22, 20), 1), ((22, 22), 12)]
+--- 5: spatial vectors
+  generation -1 spatial parts (n1..n4) {(Fraction(-3, 2), Fraction(3, 2), Fraction(1, 2), Fraction(-1, 2))}
+  generation -2 spatial parts (n1..n4) {(Fraction(-1, 2), Fraction(-3, 2), Fraction(3, 2), Fraction(1, 2))}
+  generation -3 spatial parts (n1..n4) {(Fraction(1, 2), Fraction(-1, 2), Fraction(-3, 2), Fraction(3, 2))}
+  generation -4 spatial parts (n1..n4) {(Fraction(3, 2), Fraction(1, 2), Fraction(-1, 2), Fraction(-3, 2))}
+  generation 1 spatial parts (n1..n4) {(Fraction(3, 2), Fraction(-3, 2), Fraction(-1, 2), Fraction(1, 2))}
+  generation 2 spatial parts (n1..n4) {(Fraction(1, 2), Fraction(3, 2), Fraction(-3, 2), Fraction(-1, 2))}
+  generation 3 spatial parts (n1..n4) {(Fraction(-1, 2), Fraction(1, 2), Fraction(3, 2), Fraction(-3, 2))}
+  generation 4 spatial parts (n1..n4) {(Fraction(-3, 2), Fraction(-1, 2), Fraction(1, 2), Fraction(3, 2))}
+  (x,y,z) per generation (x=n1+n2-n3-n4 ...): {'4': (Fraction(-4, 1), Fraction(-2, 1), Fraction(0, 1)), '-3': (Fraction(0, 1), Fraction(-2, 1), Fraction(4, 1)), '-2': (Fraction(-4, 1), Fraction(2, 1), Fraction(0, 1)), '-1': (Fraction(0, 1), Fraction(-2, 1), Fraction(-4, 1)), '1': (Fraction(0, 1), Fraction(2, 1), Fraction(4, 1)), '2': (Fraction(4, 1), Fraction(-2, 1), Fraction(0, 1)), '3': (Fraction(0, 1), Fraction(2, 1), Fraction(-4, 1)), '-4': (Fraction(4, 1), Fraction(2, 1), Fraction(0, 1))}
+  Gram (products) of the four: [[Fraction(20, 1), Fraction(-4, 1), Fraction(-12, 1), Fraction(-4, 1)], [Fraction(-4, 1), Fraction(20, 1), Fraction(-4, 1), Fraction(-12, 1)], [Fraction(-12, 1), Fraction(-4, 1), Fraction(20, 1), Fraction(-4, 1)], [Fraction(-4, 1), Fraction(-12, 1), Fraction(-4, 1), Fraction(20, 1)]]  squared lengths [Fraction(20, 1), Fraction(20, 1), Fraction(20, 1), Fraction(20, 1)]
+  C4 on generations (copy -> copy): [('-1', '-4'), ('-2', '-1'), ('-3', '-2'), ('-4', '-3'), ('1', '4'), ('2', '1'), ('3', '2'), ('4', '3')]
+  tick place -> older copy (gN_place_to_copy): {'0': '1', '1': '2', '2': '3', '3': '4', '4': 'X'}
+  so places 1,2,3,4 sit on vertices {'0': (Fraction(0, 1), Fraction(2, 1), Fraction(4, 1)), '1': (Fraction(4, 1), Fraction(-2, 1), Fraction(0, 1)), '2': (Fraction(0, 1), Fraction(2, 1), Fraction(-4, 1)), '3': (Fraction(-4, 1), Fraction(-2, 1), Fraction(0, 1))}  X -> X (no vertex: copy X is not a generation)
+  sum of the four vectors: (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+  C4 as a map on (x,y,z) taking vertex k to vertex k+1 (with 4->-1?): Matrix([[0, 0, 1], [0, -1, 0], [-1, 0, 0]])
+  distinct (x,y,z) of all 8 spatial parts: [(Fraction(-4, 1), Fraction(-2, 1), Fraction(0, 1)), (Fraction(-4, 1), Fraction(2, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(-2, 1), Fraction(-4, 1)), (Fraction(0, 1), Fraction(-2, 1), Fraction(4, 1)), (Fraction(0, 1), Fraction(2, 1), Fraction(-4, 1)), (Fraction(0, 1), Fraction(2, 1), Fraction(4, 1)), (Fraction(4, 1), Fraction(-2, 1), Fraction(0, 1)), (Fraction(4, 1), Fraction(2, 1), Fraction(0, 1))]
+--- supplement
+colour class of the tick label -> older colour weight (p1,p3) at gN r: {'3': {('nonzero', None): 81}, '3b': {('nonzero', None): 81}, '1': {('trivial', (0, 0)): 72}, '8': {('nonzero', (-1, -1)): 1, ('nonzero', (-2, 1)): 1, ('nonzero', (1, -2)): 1, ('nonzero', (-1, 2)): 1, ('nonzero', (2, -1)): 1, ('nonzero', (1, 1)): 1}}
+colour-singlet <-> older colour weight (0,0) on all 240: True
+b = m + y: |m|^2 = 25  |y|^2 = 5  (m the part of b fixed by C4, y in the A3 of the carriers)
+under C4': T = 4 f = -24 Y on all 240: True ; exp(2 pi i T/24) = exp(-2 pi i Y)
+C4' fixes each of the five chi: True
+gN b in simple-root coordinates (2, 3, 4, 6, 0, 0, 0, 0) ; <b, gN b> = 15  cos^2 = 1/4
+frames under C4' by f (matter, count per f): [(-6, 2), (-5, 4), (-4, 8), (-3, 12), (-2, 14), (-1, 16), (0, 16), (1, 16), (2, 14), (3, 12), (4, 8), (5, 4), (6, 2)]
+not-matter roots with f != 0 : 100  f values on the 112: [(-6, 3), (-5, 2), (-4, 7), (-3, 8), (-2, 16), (-1, 14), (0, 12), (1, 14), (2, 16), (3, 8), (4, 7), (5, 2), (6, 3)]

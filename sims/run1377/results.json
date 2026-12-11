@@ -1,0 +1,4249 @@
+{
+ "A1": {
+  "(1, 0, 0)": {
+   "copy": "(1, 0, 0)",
+   "room_place_of_copy": 1,
+   "nu": {
+    "index": 71,
+    "root": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     1,
+     0,
+     0
+    ],
+    "forces_address": "{0,1,2,3}",
+    "room_address": "{0,1}",
+    "lines": {
+     "Higgs-shaped(+,Q=0) + nu^c[c2]": 1,
+     "Higgs-shaped(+,Q=0) + nu^c[c3]": 1,
+     "Higgs-shaped(+,Q=0) + nu^c[c4]": 1,
+     "Higgs-shaped(-,Q=-1) + e^c[c2]": 1,
+     "Higgs-shaped(-,Q=-1) + e^c[c3]": 1,
+     "Higgs-shaped(-,Q=-1) + e^c[c4]": 1,
+     "coltrip + d(first)[c2]": 1,
+     "coltrip + d(first)[c3]": 1,
+     "coltrip + d(first)[c4]": 1,
+     "coltrip + d(second)[c2]": 1,
+     "coltrip + d(second)[c3]": 1,
+     "coltrip + d(second)[c4]": 1,
+     "coltrip + d(third)[c2]": 1,
+     "coltrip + d(third)[c3]": 1,
+     "coltrip + d(third)[c4]": 1,
+     "copy-carrier[c1->c2] + ~nu[c2]": 1,
+     "copy-carrier[c1->c3] + ~nu[c3]": 1,
+     "copy-carrier[c1->c4] + ~nu[c4]": 1,
+     "leptoquark + ~d^c(first)[c1]": 1,
+     "leptoquark + ~d^c(second)[c1]": 1,
+     "leptoquark + ~d^c(third)[c1]": 1,
+     "slab5 + ~u(first)[c1]": 1,
+     "slab5 + ~u(second)[c1]": 1,
+     "slab5 + ~u(third)[c1]": 1,
+     "slab5 + ~u^c(first)[c1]": 1,
+     "slab5 + ~u^c(second)[c1]": 1,
+     "slab5 + ~u^c(third)[c1]": 1,
+     "weak-carrier(-) + ~e[c1]": 1
+    }
+   },
+   "nu_c": {
+    "index": 56,
+    "root": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "forces_address": "0",
+    "room_address": "1-0",
+    "lines": {
+     "Higgs-shaped(+,Q=0) + nu[c2]": 1,
+     "Higgs-shaped(+,Q=0) + nu[c3]": 1,
+     "Higgs-shaped(+,Q=0) + nu[c4]": 1,
+     "Higgs-shaped(+,Q=1) + e[c2]": 1,
+     "Higgs-shaped(+,Q=1) + e[c3]": 1,
+     "Higgs-shaped(+,Q=1) + e[c4]": 1,
+     "coltrip + d^c(first)[c2]": 1,
+     "coltrip + d^c(first)[c3]": 1,
+     "coltrip + d^c(first)[c4]": 1,
+     "coltrip + d^c(second)[c2]": 1,
+     "coltrip + d^c(second)[c3]": 1,
+     "coltrip + d^c(second)[c4]": 1,
+     "coltrip + d^c(third)[c2]": 1,
+     "coltrip + d^c(third)[c3]": 1,
+     "coltrip + d^c(third)[c4]": 1,
+     "copy-carrier[c1->c2] + ~nu^c[c2]": 1,
+     "copy-carrier[c1->c3] + ~nu^c[c3]": 1,
+     "copy-carrier[c1->c4] + ~nu^c[c4]": 1,
+     "slab5 + ~d(first)[c1]": 1,
+     "slab5 + ~d(second)[c1]": 1,
+     "slab5 + ~d(third)[c1]": 1,
+     "slab5 + ~e^c[c1]": 1,
+     "slab5 + ~u(first)[c1]": 1,
+     "slab5 + ~u(second)[c1]": 1,
+     "slab5 + ~u(third)[c1]": 1,
+     "slab5 + ~u^c(first)[c1]": 1,
+     "slab5 + ~u^c(second)[c1]": 1,
+     "slab5 + ~u^c(third)[c1]": 1
+    }
+   },
+   "nu_c_with_members": [
+    {
+     "member": "nu^c[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "e^c[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d(third)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d(second)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u(third)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u(second)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u^c(first)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(first)[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "d(first)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u(first)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u^c(second)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(second)[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "u^c(third)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(third)[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "e[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "nu[c1]",
+     "minus": null,
+     "plus": null
+    }
+   ],
+   "members_minus_nuc_root": 10,
+   "members_plus_nuc_root": 0,
+   "nu_with_members": [
+    {
+     "member": "nu^c[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "e^c[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "d(third)[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "d(second)[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "u(third)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u(second)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u^c(first)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(first)[c1]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "d(first)[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "u(first)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u^c(second)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(second)[c1]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "u^c(third)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(third)[c1]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "e[c1]",
+     "minus": "weak-carrier(-)",
+     "plus": null
+    },
+    {
+     "member": "nu[c1]",
+     "minus": null,
+     "plus": null
+    }
+   ]
+  },
+  "(1, 1, 0)": {
+   "copy": "(1, 1, 0)",
+   "room_place_of_copy": 2,
+   "nu": {
+    "index": 120,
+    "root": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0
+    ],
+    "forces_address": "{0,1,2,3}",
+    "room_address": "{0,2}",
+    "lines": {
+     "Higgs-shaped(+,Q=0) + nu^c[c1]": 1,
+     "Higgs-shaped(+,Q=0) + nu^c[c3]": 1,
+     "Higgs-shaped(+,Q=0) + nu^c[c4]": 1,
+     "Higgs-shaped(-,Q=-1) + e^c[c1]": 1,
+     "Higgs-shaped(-,Q=-1) + e^c[c3]": 1,
+     "Higgs-shaped(-,Q=-1) + e^c[c4]": 1,
+     "coltrip + d(first)[c1]": 1,
+     "coltrip + d(first)[c3]": 1,
+     "coltrip + d(first)[c4]": 1,
+     "coltrip + d(second)[c1]": 1,
+     "coltrip + d(second)[c3]": 1,
+     "coltrip + d(second)[c4]": 1,
+     "coltrip + d(third)[c1]": 1,
+     "coltrip + d(third)[c3]": 1,
+     "coltrip + d(third)[c4]": 1,
+     "copy-carrier[c2->c1] + ~nu[c1]": 1,
+     "copy-carrier[c2->c3] + ~nu[c3]": 1,
+     "copy-carrier[c2->c4] + ~nu[c4]": 1,
+     "leptoquark + ~d^c(first)[c2]": 1,
+     "leptoquark + ~d^c(second)[c2]": 1,
+     "leptoquark + ~d^c(third)[c2]": 1,
+     "slab5 + ~u(first)[c2]": 1,
+     "slab5 + ~u(second)[c2]": 1,
+     "slab5 + ~u(third)[c2]": 1,
+     "slab5 + ~u^c(first)[c2]": 1,
+     "slab5 + ~u^c(second)[c2]": 1,
+     "slab5 + ~u^c(third)[c2]": 1,
+     "weak-carrier(-) + ~e[c2]": 1
+    }
+   },
+   "nu_c": {
+    "index": 100,
+    "root": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    "forces_address": "0",
+    "room_address": "2-0",
+    "lines": {
+     "Higgs-shaped(+,Q=0) + nu[c1]": 1,
+     "Higgs-shaped(+,Q=0) + nu[c3]": 1,
+     "Higgs-shaped(+,Q=0) + nu[c4]": 1,
+     "Higgs-shaped(+,Q=1) + e[c1]": 1,
+     "Higgs-shaped(+,Q=1) + e[c3]": 1,
+     "Higgs-shaped(+,Q=1) + e[c4]": 1,
+     "coltrip + d^c(first)[c1]": 1,
+     "coltrip + d^c(first)[c3]": 1,
+     "coltrip + d^c(first)[c4]": 1,
+     "coltrip + d^c(second)[c1]": 1,
+     "coltrip + d^c(second)[c3]": 1,
+     "coltrip + d^c(second)[c4]": 1,
+     "coltrip + d^c(third)[c1]": 1,
+     "coltrip + d^c(third)[c3]": 1,
+     "coltrip + d^c(third)[c4]": 1,
+     "copy-carrier[c2->c1] + ~nu^c[c1]": 1,
+     "copy-carrier[c2->c3] + ~nu^c[c3]": 1,
+     "copy-carrier[c2->c4] + ~nu^c[c4]": 1,
+     "slab5 + ~d(first)[c2]": 1,
+     "slab5 + ~d(second)[c2]": 1,
+     "slab5 + ~d(third)[c2]": 1,
+     "slab5 + ~e^c[c2]": 1,
+     "slab5 + ~u(first)[c2]": 1,
+     "slab5 + ~u(second)[c2]": 1,
+     "slab5 + ~u(third)[c2]": 1,
+     "slab5 + ~u^c(first)[c2]": 1,
+     "slab5 + ~u^c(second)[c2]": 1,
+     "slab5 + ~u^c(third)[c2]": 1
+    }
+   },
+   "nu_c_with_members": [
+    {
+     "member": "nu^c[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "e^c[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d(third)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d(second)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u(third)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u(second)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u^c(first)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(first)[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "d(first)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u(first)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u^c(second)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(second)[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "u^c(third)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(third)[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "e[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "nu[c2]",
+     "minus": null,
+     "plus": null
+    }
+   ],
+   "members_minus_nuc_root": 10,
+   "members_plus_nuc_root": 0,
+   "nu_with_members": [
+    {
+     "member": "nu^c[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "e^c[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "d(third)[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "d(second)[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "u(third)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u(second)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u^c(first)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(first)[c2]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "d(first)[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "u(first)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u^c(second)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(second)[c2]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "u^c(third)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(third)[c2]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "e[c2]",
+     "minus": "weak-carrier(-)",
+     "plus": null
+    },
+    {
+     "member": "nu[c2]",
+     "minus": null,
+     "plus": null
+    }
+   ]
+  },
+  "(1, 1, 1)": {
+   "copy": "(1, 1, 1)",
+   "room_place_of_copy": 3,
+   "nu": {
+    "index": 211,
+    "root": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     1,
+     1,
+     1
+    ],
+    "forces_address": "{0,1,2,3}",
+    "room_address": "{0,3}",
+    "lines": {
+     "Higgs-shaped(+,Q=0) + nu^c[c1]": 1,
+     "Higgs-shaped(+,Q=0) + nu^c[c2]": 1,
+     "Higgs-shaped(+,Q=0) + nu^c[c4]": 1,
+     "Higgs-shaped(-,Q=-1) + e^c[c1]": 1,
+     "Higgs-shaped(-,Q=-1) + e^c[c2]": 1,
+     "Higgs-shaped(-,Q=-1) + e^c[c4]": 1,
+     "coltrip + d(first)[c1]": 1,
+     "coltrip + d(first)[c2]": 1,
+     "coltrip + d(first)[c4]": 1,
+     "coltrip + d(second)[c1]": 1,
+     "coltrip + d(second)[c2]": 1,
+     "coltrip + d(second)[c4]": 1,
+     "coltrip + d(third)[c1]": 1,
+     "coltrip + d(third)[c2]": 1,
+     "coltrip + d(third)[c4]": 1,
+     "copy-carrier[c3->c1] + ~nu[c1]": 1,
+     "copy-carrier[c3->c2] + ~nu[c2]": 1,
+     "copy-carrier[c3->c4] + ~nu[c4]": 1,
+     "leptoquark + ~d^c(first)[c3]": 1,
+     "leptoquark + ~d^c(second)[c3]": 1,
+     "leptoquark + ~d^c(third)[c3]": 1,
+     "slab5 + ~u(first)[c3]": 1,
+     "slab5 + ~u(second)[c3]": 1,
+     "slab5 + ~u(third)[c3]": 1,
+     "slab5 + ~u^c(first)[c3]": 1,
+     "slab5 + ~u^c(second)[c3]": 1,
+     "slab5 + ~u^c(third)[c3]": 1,
+     "weak-carrier(-) + ~e[c3]": 1
+    }
+   },
+   "nu_c": {
+    "index": 185,
+    "root": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "forces_address": "0",
+    "room_address": "3-0",
+    "lines": {
+     "Higgs-shaped(+,Q=0) + nu[c1]": 1,
+     "Higgs-shaped(+,Q=0) + nu[c2]": 1,
+     "Higgs-shaped(+,Q=0) + nu[c4]": 1,
+     "Higgs-shaped(+,Q=1) + e[c1]": 1,
+     "Higgs-shaped(+,Q=1) + e[c2]": 1,
+     "Higgs-shaped(+,Q=1) + e[c4]": 1,
+     "coltrip + d^c(first)[c1]": 1,
+     "coltrip + d^c(first)[c2]": 1,
+     "coltrip + d^c(first)[c4]": 1,
+     "coltrip + d^c(second)[c1]": 1,
+     "coltrip + d^c(second)[c2]": 1,
+     "coltrip + d^c(second)[c4]": 1,
+     "coltrip + d^c(third)[c1]": 1,
+     "coltrip + d^c(third)[c2]": 1,
+     "coltrip + d^c(third)[c4]": 1,
+     "copy-carrier[c3->c1] + ~nu^c[c1]": 1,
+     "copy-carrier[c3->c2] + ~nu^c[c2]": 1,
+     "copy-carrier[c3->c4] + ~nu^c[c4]": 1,
+     "slab5 + ~d(first)[c3]": 1,
+     "slab5 + ~d(second)[c3]": 1,
+     "slab5 + ~d(third)[c3]": 1,
+     "slab5 + ~e^c[c3]": 1,
+     "slab5 + ~u(first)[c3]": 1,
+     "slab5 + ~u(second)[c3]": 1,
+     "slab5 + ~u(third)[c3]": 1,
+     "slab5 + ~u^c(first)[c3]": 1,
+     "slab5 + ~u^c(second)[c3]": 1,
+     "slab5 + ~u^c(third)[c3]": 1
+    }
+   },
+   "nu_c_with_members": [
+    {
+     "member": "nu^c[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "e^c[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d(third)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d(second)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u(third)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u(second)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u^c(first)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(first)[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "d(first)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u(first)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u^c(second)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(second)[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "u^c(third)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(third)[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "e[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "nu[c3]",
+     "minus": null,
+     "plus": null
+    }
+   ],
+   "members_minus_nuc_root": 10,
+   "members_plus_nuc_root": 0,
+   "nu_with_members": [
+    {
+     "member": "nu^c[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "e^c[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "d(third)[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "d(second)[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "u(third)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u(second)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u^c(first)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(first)[c3]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "d(first)[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "u(first)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u^c(second)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(second)[c3]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "u^c(third)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(third)[c3]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "e[c3]",
+     "minus": "weak-carrier(-)",
+     "plus": null
+    },
+    {
+     "member": "nu[c3]",
+     "minus": null,
+     "plus": null
+    }
+   ]
+  },
+  "(-3, -2, -1)": {
+   "copy": "(-3, -2, -1)",
+   "room_place_of_copy": 4,
+   "nu": {
+    "index": 155,
+    "root": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -3,
+     -3,
+     -2,
+     -1
+    ],
+    "forces_address": "{0,1,2,3}",
+    "room_address": "{0,4}",
+    "lines": {
+     "Higgs-shaped(+,Q=0) + nu^c[c1]": 1,
+     "Higgs-shaped(+,Q=0) + nu^c[c2]": 1,
+     "Higgs-shaped(+,Q=0) + nu^c[c3]": 1,
+     "Higgs-shaped(-,Q=-1) + e^c[c1]": 1,
+     "Higgs-shaped(-,Q=-1) + e^c[c2]": 1,
+     "Higgs-shaped(-,Q=-1) + e^c[c3]": 1,
+     "coltrip + d(first)[c1]": 1,
+     "coltrip + d(first)[c2]": 1,
+     "coltrip + d(first)[c3]": 1,
+     "coltrip + d(second)[c1]": 1,
+     "coltrip + d(second)[c2]": 1,
+     "coltrip + d(second)[c3]": 1,
+     "coltrip + d(third)[c1]": 1,
+     "coltrip + d(third)[c2]": 1,
+     "coltrip + d(third)[c3]": 1,
+     "copy-carrier[c4->c1] + ~nu[c1]": 1,
+     "copy-carrier[c4->c2] + ~nu[c2]": 1,
+     "copy-carrier[c4->c3] + ~nu[c3]": 1,
+     "leptoquark + ~d^c(first)[c4]": 1,
+     "leptoquark + ~d^c(second)[c4]": 1,
+     "leptoquark + ~d^c(third)[c4]": 1,
+     "slab5 + ~u(first)[c4]": 1,
+     "slab5 + ~u(second)[c4]": 1,
+     "slab5 + ~u(third)[c4]": 1,
+     "slab5 + ~u^c(first)[c4]": 1,
+     "slab5 + ~u^c(second)[c4]": 1,
+     "slab5 + ~u^c(third)[c4]": 1,
+     "weak-carrier(-) + ~e[c4]": 1
+    }
+   },
+   "nu_c": {
+    "index": 129,
+    "root": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -3,
+     -2,
+     -1
+    ],
+    "forces_address": "0",
+    "room_address": "4-0",
+    "lines": {
+     "Higgs-shaped(+,Q=0) + nu[c1]": 1,
+     "Higgs-shaped(+,Q=0) + nu[c2]": 1,
+     "Higgs-shaped(+,Q=0) + nu[c3]": 1,
+     "Higgs-shaped(+,Q=1) + e[c1]": 1,
+     "Higgs-shaped(+,Q=1) + e[c2]": 1,
+     "Higgs-shaped(+,Q=1) + e[c3]": 1,
+     "coltrip + d^c(first)[c1]": 1,
+     "coltrip + d^c(first)[c2]": 1,
+     "coltrip + d^c(first)[c3]": 1,
+     "coltrip + d^c(second)[c1]": 1,
+     "coltrip + d^c(second)[c2]": 1,
+     "coltrip + d^c(second)[c3]": 1,
+     "coltrip + d^c(third)[c1]": 1,
+     "coltrip + d^c(third)[c2]": 1,
+     "coltrip + d^c(third)[c3]": 1,
+     "copy-carrier[c4->c1] + ~nu^c[c1]": 1,
+     "copy-carrier[c4->c2] + ~nu^c[c2]": 1,
+     "copy-carrier[c4->c3] + ~nu^c[c3]": 1,
+     "slab5 + ~d(first)[c4]": 1,
+     "slab5 + ~d(second)[c4]": 1,
+     "slab5 + ~d(third)[c4]": 1,
+     "slab5 + ~e^c[c4]": 1,
+     "slab5 + ~u(first)[c4]": 1,
+     "slab5 + ~u(second)[c4]": 1,
+     "slab5 + ~u(third)[c4]": 1,
+     "slab5 + ~u^c(first)[c4]": 1,
+     "slab5 + ~u^c(second)[c4]": 1,
+     "slab5 + ~u^c(third)[c4]": 1
+    }
+   },
+   "nu_c_with_members": [
+    {
+     "member": "nu^c[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "e^c[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d(third)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d(second)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u(third)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u(second)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u^c(first)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(first)[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "d(first)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u(first)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u^c(second)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(second)[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "u^c(third)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(third)[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "e[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "nu[c4]",
+     "minus": null,
+     "plus": null
+    }
+   ],
+   "members_minus_nuc_root": 10,
+   "members_plus_nuc_root": 0,
+   "nu_with_members": [
+    {
+     "member": "nu^c[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "e^c[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "d(third)[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "d(second)[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "u(third)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u(second)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u^c(first)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(first)[c4]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "d(first)[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "u(first)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "u^c(second)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(second)[c4]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "u^c(third)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "d^c(third)[c4]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "e[c4]",
+     "minus": "weak-carrier(-)",
+     "plus": null
+    },
+    {
+     "member": "nu[c4]",
+     "minus": null,
+     "plus": null
+    }
+   ]
+  },
+  "(-1, 0, 0)": {
+   "copy": "(-1, 0, 0)",
+   "room_place_of_copy": "mirror of place 1",
+   "nu": {
+    "index": 40,
+    "root": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -1,
+     0,
+     0
+    ],
+    "forces_address": "{4}",
+    "room_address": "{2,3,4}",
+    "lines": {
+     "Higgs-shaped(+,Q=1) + ~e^c[c2]": 1,
+     "Higgs-shaped(+,Q=1) + ~e^c[c3]": 1,
+     "Higgs-shaped(+,Q=1) + ~e^c[c4]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu^c[c2]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu^c[c3]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu^c[c4]": 1,
+     "coltrip + ~d(first)[c2]": 1,
+     "coltrip + ~d(first)[c3]": 1,
+     "coltrip + ~d(first)[c4]": 1,
+     "coltrip + ~d(second)[c2]": 1,
+     "coltrip + ~d(second)[c3]": 1,
+     "coltrip + ~d(second)[c4]": 1,
+     "coltrip + ~d(third)[c2]": 1,
+     "coltrip + ~d(third)[c3]": 1,
+     "coltrip + ~d(third)[c4]": 1,
+     "copy-carrier[c2->c1] + nu[c2]": 1,
+     "copy-carrier[c3->c1] + nu[c3]": 1,
+     "copy-carrier[c4->c1] + nu[c4]": 1,
+     "d^c(first)[c1] + leptoquark": 1,
+     "d^c(second)[c1] + leptoquark": 1,
+     "d^c(third)[c1] + leptoquark": 1,
+     "e[c1] + weak-carrier(+)": 1,
+     "slab5 + u(first)[c1]": 1,
+     "slab5 + u(second)[c1]": 1,
+     "slab5 + u(third)[c1]": 1,
+     "slab5 + u^c(first)[c1]": 1,
+     "slab5 + u^c(second)[c1]": 1,
+     "slab5 + u^c(third)[c1]": 1
+    }
+   },
+   "nu_c": {
+    "index": 55,
+    "root": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     0,
+     0
+    ],
+    "forces_address": "0",
+    "room_address": "0-1",
+    "lines": {
+     "Higgs-shaped(-,Q=-1) + ~e[c2]": 1,
+     "Higgs-shaped(-,Q=-1) + ~e[c3]": 1,
+     "Higgs-shaped(-,Q=-1) + ~e[c4]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu[c2]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu[c3]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu[c4]": 1,
+     "coltrip + ~d^c(first)[c2]": 1,
+     "coltrip + ~d^c(first)[c3]": 1,
+     "coltrip + ~d^c(first)[c4]": 1,
+     "coltrip + ~d^c(second)[c2]": 1,
+     "coltrip + ~d^c(second)[c3]": 1,
+     "coltrip + ~d^c(second)[c4]": 1,
+     "coltrip + ~d^c(third)[c2]": 1,
+     "coltrip + ~d^c(third)[c3]": 1,
+     "coltrip + ~d^c(third)[c4]": 1,
+     "copy-carrier[c2->c1] + nu^c[c2]": 1,
+     "copy-carrier[c3->c1] + nu^c[c3]": 1,
+     "copy-carrier[c4->c1] + nu^c[c4]": 1,
+     "d(first)[c1] + slab5": 1,
+     "d(second)[c1] + slab5": 1,
+     "d(third)[c1] + slab5": 1,
+     "e^c[c1] + slab5": 1,
+     "slab5 + u(first)[c1]": 1,
+     "slab5 + u(second)[c1]": 1,
+     "slab5 + u(third)[c1]": 1,
+     "slab5 + u^c(first)[c1]": 1,
+     "slab5 + u^c(second)[c1]": 1,
+     "slab5 + u^c(third)[c1]": 1
+    }
+   },
+   "nu_c_with_members": [
+    {
+     "member": "~nu[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~e[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~d^c(third)[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~u^c(third)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d^c(second)[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~u^c(second)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(first)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(first)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d^c(first)[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~u^c(first)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(second)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(third)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(second)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(third)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~e^c[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~nu^c[c1]",
+     "minus": null,
+     "plus": null
+    }
+   ],
+   "members_minus_nuc_root": 10,
+   "members_plus_nuc_root": 0,
+   "nu_with_members": [
+    {
+     "member": "~nu[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~e[c1]",
+     "minus": "weak-carrier(+)",
+     "plus": null
+    },
+    {
+     "member": "~d^c(third)[c1]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "~u^c(third)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d^c(second)[c1]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "~u^c(second)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(first)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(first)[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~d^c(first)[c1]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "~u^c(first)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(second)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(third)[c1]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(second)[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~d(third)[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~e^c[c1]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~nu^c[c1]",
+     "minus": null,
+     "plus": null
+    }
+   ]
+  },
+  "(-1, -1, 0)": {
+   "copy": "(-1, -1, 0)",
+   "room_place_of_copy": "mirror of place 2",
+   "nu": {
+    "index": 77,
+    "root": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "forces_address": "{4}",
+    "room_address": "{1,3,4}",
+    "lines": {
+     "Higgs-shaped(+,Q=1) + ~e^c[c1]": 1,
+     "Higgs-shaped(+,Q=1) + ~e^c[c3]": 1,
+     "Higgs-shaped(+,Q=1) + ~e^c[c4]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu^c[c1]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu^c[c3]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu^c[c4]": 1,
+     "coltrip + ~d(first)[c1]": 1,
+     "coltrip + ~d(first)[c3]": 1,
+     "coltrip + ~d(first)[c4]": 1,
+     "coltrip + ~d(second)[c1]": 1,
+     "coltrip + ~d(second)[c3]": 1,
+     "coltrip + ~d(second)[c4]": 1,
+     "coltrip + ~d(third)[c1]": 1,
+     "coltrip + ~d(third)[c3]": 1,
+     "coltrip + ~d(third)[c4]": 1,
+     "copy-carrier[c1->c2] + nu[c1]": 1,
+     "copy-carrier[c3->c2] + nu[c3]": 1,
+     "copy-carrier[c4->c2] + nu[c4]": 1,
+     "d^c(first)[c2] + leptoquark": 1,
+     "d^c(second)[c2] + leptoquark": 1,
+     "d^c(third)[c2] + leptoquark": 1,
+     "e[c2] + weak-carrier(+)": 1,
+     "slab5 + u(first)[c2]": 1,
+     "slab5 + u(second)[c2]": 1,
+     "slab5 + u(third)[c2]": 1,
+     "slab5 + u^c(first)[c2]": 1,
+     "slab5 + u^c(second)[c2]": 1,
+     "slab5 + u^c(third)[c2]": 1
+    }
+   },
+   "nu_c": {
+    "index": 97,
+    "root": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     0
+    ],
+    "forces_address": "0",
+    "room_address": "0-2",
+    "lines": {
+     "Higgs-shaped(-,Q=-1) + ~e[c1]": 1,
+     "Higgs-shaped(-,Q=-1) + ~e[c3]": 1,
+     "Higgs-shaped(-,Q=-1) + ~e[c4]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu[c1]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu[c3]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu[c4]": 1,
+     "coltrip + ~d^c(first)[c1]": 1,
+     "coltrip + ~d^c(first)[c3]": 1,
+     "coltrip + ~d^c(first)[c4]": 1,
+     "coltrip + ~d^c(second)[c1]": 1,
+     "coltrip + ~d^c(second)[c3]": 1,
+     "coltrip + ~d^c(second)[c4]": 1,
+     "coltrip + ~d^c(third)[c1]": 1,
+     "coltrip + ~d^c(third)[c3]": 1,
+     "coltrip + ~d^c(third)[c4]": 1,
+     "copy-carrier[c1->c2] + nu^c[c1]": 1,
+     "copy-carrier[c3->c2] + nu^c[c3]": 1,
+     "copy-carrier[c4->c2] + nu^c[c4]": 1,
+     "d(first)[c2] + slab5": 1,
+     "d(second)[c2] + slab5": 1,
+     "d(third)[c2] + slab5": 1,
+     "e^c[c2] + slab5": 1,
+     "slab5 + u(first)[c2]": 1,
+     "slab5 + u(second)[c2]": 1,
+     "slab5 + u(third)[c2]": 1,
+     "slab5 + u^c(first)[c2]": 1,
+     "slab5 + u^c(second)[c2]": 1,
+     "slab5 + u^c(third)[c2]": 1
+    }
+   },
+   "nu_c_with_members": [
+    {
+     "member": "~nu[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~e[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~d^c(third)[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~u^c(third)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d^c(second)[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~u^c(second)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(first)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(first)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d^c(first)[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~u^c(first)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(second)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(third)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(second)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(third)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~e^c[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~nu^c[c2]",
+     "minus": null,
+     "plus": null
+    }
+   ],
+   "members_minus_nuc_root": 10,
+   "members_plus_nuc_root": 0,
+   "nu_with_members": [
+    {
+     "member": "~nu[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~e[c2]",
+     "minus": "weak-carrier(+)",
+     "plus": null
+    },
+    {
+     "member": "~d^c(third)[c2]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "~u^c(third)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d^c(second)[c2]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "~u^c(second)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(first)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(first)[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~d^c(first)[c2]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "~u^c(first)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(second)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(third)[c2]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(second)[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~d(third)[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~e^c[c2]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~nu^c[c2]",
+     "minus": null,
+     "plus": null
+    }
+   ]
+  },
+  "(-1, -1, -1)": {
+   "copy": "(-1, -1, -1)",
+   "room_place_of_copy": "mirror of place 3",
+   "nu": {
+    "index": 154,
+    "root": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     -1
+    ],
+    "forces_address": "{4}",
+    "room_address": "{1,2,4}",
+    "lines": {
+     "Higgs-shaped(+,Q=1) + ~e^c[c1]": 1,
+     "Higgs-shaped(+,Q=1) + ~e^c[c2]": 1,
+     "Higgs-shaped(+,Q=1) + ~e^c[c4]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu^c[c1]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu^c[c2]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu^c[c4]": 1,
+     "coltrip + ~d(first)[c1]": 1,
+     "coltrip + ~d(first)[c2]": 1,
+     "coltrip + ~d(first)[c4]": 1,
+     "coltrip + ~d(second)[c1]": 1,
+     "coltrip + ~d(second)[c2]": 1,
+     "coltrip + ~d(second)[c4]": 1,
+     "coltrip + ~d(third)[c1]": 1,
+     "coltrip + ~d(third)[c2]": 1,
+     "coltrip + ~d(third)[c4]": 1,
+     "copy-carrier[c1->c3] + nu[c1]": 1,
+     "copy-carrier[c2->c3] + nu[c2]": 1,
+     "copy-carrier[c4->c3] + nu[c4]": 1,
+     "d^c(first)[c3] + leptoquark": 1,
+     "d^c(second)[c3] + leptoquark": 1,
+     "d^c(third)[c3] + leptoquark": 1,
+     "e[c3] + weak-carrier(+)": 1,
+     "slab5 + u(first)[c3]": 1,
+     "slab5 + u(second)[c3]": 1,
+     "slab5 + u(third)[c3]": 1,
+     "slab5 + u^c(first)[c3]": 1,
+     "slab5 + u^c(second)[c3]": 1,
+     "slab5 + u^c(third)[c3]": 1
+    }
+   },
+   "nu_c": {
+    "index": 180,
+    "root": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     -1
+    ],
+    "forces_address": "0",
+    "room_address": "0-3",
+    "lines": {
+     "Higgs-shaped(-,Q=-1) + ~e[c1]": 1,
+     "Higgs-shaped(-,Q=-1) + ~e[c2]": 1,
+     "Higgs-shaped(-,Q=-1) + ~e[c4]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu[c1]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu[c2]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu[c4]": 1,
+     "coltrip + ~d^c(first)[c1]": 1,
+     "coltrip + ~d^c(first)[c2]": 1,
+     "coltrip + ~d^c(first)[c4]": 1,
+     "coltrip + ~d^c(second)[c1]": 1,
+     "coltrip + ~d^c(second)[c2]": 1,
+     "coltrip + ~d^c(second)[c4]": 1,
+     "coltrip + ~d^c(third)[c1]": 1,
+     "coltrip + ~d^c(third)[c2]": 1,
+     "coltrip + ~d^c(third)[c4]": 1,
+     "copy-carrier[c1->c3] + nu^c[c1]": 1,
+     "copy-carrier[c2->c3] + nu^c[c2]": 1,
+     "copy-carrier[c4->c3] + nu^c[c4]": 1,
+     "d(first)[c3] + slab5": 1,
+     "d(second)[c3] + slab5": 1,
+     "d(third)[c3] + slab5": 1,
+     "e^c[c3] + slab5": 1,
+     "slab5 + u(first)[c3]": 1,
+     "slab5 + u(second)[c3]": 1,
+     "slab5 + u(third)[c3]": 1,
+     "slab5 + u^c(first)[c3]": 1,
+     "slab5 + u^c(second)[c3]": 1,
+     "slab5 + u^c(third)[c3]": 1
+    }
+   },
+   "nu_c_with_members": [
+    {
+     "member": "~nu[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~e[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~d^c(third)[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~u^c(third)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d^c(second)[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~u^c(second)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(first)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(first)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d^c(first)[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~u^c(first)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(second)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(third)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(second)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(third)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~e^c[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~nu^c[c3]",
+     "minus": null,
+     "plus": null
+    }
+   ],
+   "members_minus_nuc_root": 10,
+   "members_plus_nuc_root": 0,
+   "nu_with_members": [
+    {
+     "member": "~nu[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~e[c3]",
+     "minus": "weak-carrier(+)",
+     "plus": null
+    },
+    {
+     "member": "~d^c(third)[c3]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "~u^c(third)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d^c(second)[c3]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "~u^c(second)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(first)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(first)[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~d^c(first)[c3]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "~u^c(first)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(second)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(third)[c3]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(second)[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~d(third)[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~e^c[c3]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~nu^c[c3]",
+     "minus": null,
+     "plus": null
+    }
+   ]
+  },
+  "(3, 2, 1)": {
+   "copy": "(3, 2, 1)",
+   "room_place_of_copy": "mirror of place 4",
+   "nu": {
+    "index": 210,
+    "root": [
+     1,
+     1,
+     2,
+     3,
+     3,
+     3,
+     2,
+     1
+    ],
+    "forces_address": "{4}",
+    "room_address": "{1,2,3}",
+    "lines": {
+     "Higgs-shaped(+,Q=1) + ~e^c[c1]": 1,
+     "Higgs-shaped(+,Q=1) + ~e^c[c2]": 1,
+     "Higgs-shaped(+,Q=1) + ~e^c[c3]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu^c[c1]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu^c[c2]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu^c[c3]": 1,
+     "coltrip + ~d(first)[c1]": 1,
+     "coltrip + ~d(first)[c2]": 1,
+     "coltrip + ~d(first)[c3]": 1,
+     "coltrip + ~d(second)[c1]": 1,
+     "coltrip + ~d(second)[c2]": 1,
+     "coltrip + ~d(second)[c3]": 1,
+     "coltrip + ~d(third)[c1]": 1,
+     "coltrip + ~d(third)[c2]": 1,
+     "coltrip + ~d(third)[c3]": 1,
+     "copy-carrier[c1->c4] + nu[c1]": 1,
+     "copy-carrier[c2->c4] + nu[c2]": 1,
+     "copy-carrier[c3->c4] + nu[c3]": 1,
+     "d^c(first)[c4] + leptoquark": 1,
+     "d^c(second)[c4] + leptoquark": 1,
+     "d^c(third)[c4] + leptoquark": 1,
+     "e[c4] + weak-carrier(+)": 1,
+     "slab5 + u(first)[c4]": 1,
+     "slab5 + u(second)[c4]": 1,
+     "slab5 + u(third)[c4]": 1,
+     "slab5 + u^c(first)[c4]": 1,
+     "slab5 + u^c(second)[c4]": 1,
+     "slab5 + u^c(third)[c4]": 1
+    }
+   },
+   "nu_c": {
+    "index": 236,
+    "root": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     3,
+     2,
+     1
+    ],
+    "forces_address": "0",
+    "room_address": "0-4",
+    "lines": {
+     "Higgs-shaped(-,Q=-1) + ~e[c1]": 1,
+     "Higgs-shaped(-,Q=-1) + ~e[c2]": 1,
+     "Higgs-shaped(-,Q=-1) + ~e[c3]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu[c1]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu[c2]": 1,
+     "Higgs-shaped(-,Q=0) + ~nu[c3]": 1,
+     "coltrip + ~d^c(first)[c1]": 1,
+     "coltrip + ~d^c(first)[c2]": 1,
+     "coltrip + ~d^c(first)[c3]": 1,
+     "coltrip + ~d^c(second)[c1]": 1,
+     "coltrip + ~d^c(second)[c2]": 1,
+     "coltrip + ~d^c(second)[c3]": 1,
+     "coltrip + ~d^c(third)[c1]": 1,
+     "coltrip + ~d^c(third)[c2]": 1,
+     "coltrip + ~d^c(third)[c3]": 1,
+     "copy-carrier[c1->c4] + nu^c[c1]": 1,
+     "copy-carrier[c2->c4] + nu^c[c2]": 1,
+     "copy-carrier[c3->c4] + nu^c[c3]": 1,
+     "d(first)[c4] + slab5": 1,
+     "d(second)[c4] + slab5": 1,
+     "d(third)[c4] + slab5": 1,
+     "e^c[c4] + slab5": 1,
+     "slab5 + u(first)[c4]": 1,
+     "slab5 + u(second)[c4]": 1,
+     "slab5 + u(third)[c4]": 1,
+     "slab5 + u^c(first)[c4]": 1,
+     "slab5 + u^c(second)[c4]": 1,
+     "slab5 + u^c(third)[c4]": 1
+    }
+   },
+   "nu_c_with_members": [
+    {
+     "member": "~nu[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~e[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~d^c(third)[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~u^c(third)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d^c(second)[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~u^c(second)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(first)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(first)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d^c(first)[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~u^c(first)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(second)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(third)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(second)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(third)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~e^c[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~nu^c[c4]",
+     "minus": null,
+     "plus": null
+    }
+   ],
+   "members_minus_nuc_root": 10,
+   "members_plus_nuc_root": 0,
+   "nu_with_members": [
+    {
+     "member": "~nu[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~e[c4]",
+     "minus": "weak-carrier(+)",
+     "plus": null
+    },
+    {
+     "member": "~d^c(third)[c4]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "~u^c(third)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d^c(second)[c4]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "~u^c(second)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(first)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(first)[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~d^c(first)[c4]",
+     "minus": "leptoquark",
+     "plus": null
+    },
+    {
+     "member": "~u^c(first)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(second)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~u(third)[c4]",
+     "minus": "slab5",
+     "plus": null
+    },
+    {
+     "member": "~d(second)[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~d(third)[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~e^c[c4]",
+     "minus": null,
+     "plus": null
+    },
+    {
+     "member": "~nu^c[c4]",
+     "minus": null,
+     "plus": null
+    }
+   ]
+  }
+ },
+ "A1_slab5_count": 20,
+ "A1_slab5_leftover": {
+  "(1, 0, 0)": {
+   "slab5_plus_nuc_in_copy": 10,
+   "slab5_minus_nuc_in_copy": 0,
+   "copy_members_reached_by_plus_from_slab5": 10,
+   "copy_members_reached_by_minus_from_slab5": 0,
+   "copy_members_reached_by_plus_from_anything": 10,
+   "copy_members_reached_by_minus_from_anything": 0,
+   "copy_member_images_by_plus_from_outside_copy_kinds": {
+    "slab5": 10
+   },
+   "copy_member_images_by_minus_from_outside_copy_kinds": {}
+  },
+  "(1, 1, 0)": {
+   "slab5_plus_nuc_in_copy": 10,
+   "slab5_minus_nuc_in_copy": 0,
+   "copy_members_reached_by_plus_from_slab5": 10,
+   "copy_members_reached_by_minus_from_slab5": 0,
+   "copy_members_reached_by_plus_from_anything": 10,
+   "copy_members_reached_by_minus_from_anything": 0,
+   "copy_member_images_by_plus_from_outside_copy_kinds": {
+    "slab5": 10
+   },
+   "copy_member_images_by_minus_from_outside_copy_kinds": {}
+  },
+  "(1, 1, 1)": {
+   "slab5_plus_nuc_in_copy": 10,
+   "slab5_minus_nuc_in_copy": 0,
+   "copy_members_reached_by_plus_from_slab5": 10,
+   "copy_members_reached_by_minus_from_slab5": 0,
+   "copy_members_reached_by_plus_from_anything": 10,
+   "copy_members_reached_by_minus_from_anything": 0,
+   "copy_member_images_by_plus_from_outside_copy_kinds": {
+    "slab5": 10
+   },
+   "copy_member_images_by_minus_from_outside_copy_kinds": {}
+  },
+  "(-3, -2, -1)": {
+   "slab5_plus_nuc_in_copy": 10,
+   "slab5_minus_nuc_in_copy": 0,
+   "copy_members_reached_by_plus_from_slab5": 10,
+   "copy_members_reached_by_minus_from_slab5": 0,
+   "copy_members_reached_by_plus_from_anything": 10,
+   "copy_members_reached_by_minus_from_anything": 0,
+   "copy_member_images_by_plus_from_outside_copy_kinds": {
+    "slab5": 10
+   },
+   "copy_member_images_by_minus_from_outside_copy_kinds": {}
+  }
+ },
+ "A2": {
+  "room20": {
+   "connector_roots": 20,
+   "graph_on_240": {
+    "pieces": 51,
+    "sizes": {
+     "20": 1,
+     "10": 10,
+     "5": 20,
+     "1": 20
+    },
+    "detail_first_6": [
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "nocharge": 12
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "weakpair": 6
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "weakpair": 6
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "coltrip": 6
+      }
+     }
+    ]
+   },
+   "graph_on_120_chi": {
+    "pieces": 26,
+    "sizes": {
+     "20": 6,
+     "10": 10,
+     "2": 10
+    },
+    "detail_first_6": [
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "weakpair": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "weakpair": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "nocharge": 12
+      }
+     }
+    ]
+   },
+   "singletons_by_kind": {
+    "carriers": 8,
+    "leptoquark": 12
+   },
+   "reach_by_kind": {
+    "carriers": {
+     "roots": 8,
+     "in_pieces_bigger_than_1": 0
+    },
+    "coltrip": {
+     "roots": 36,
+     "in_pieces_bigger_than_1": 36
+    },
+    "leptoquark": {
+     "roots": 12,
+     "in_pieces_bigger_than_1": 0
+    },
+    "matter": {
+     "roots": 128,
+     "in_pieces_bigger_than_1": 128
+    },
+    "nocharge": {
+     "roots": 12,
+     "in_pieces_bigger_than_1": 12
+    },
+    "slab5": {
+     "roots": 20,
+     "in_pieces_bigger_than_1": 20
+    },
+    "weakpair": {
+     "roots": 24,
+     "in_pieces_bigger_than_1": 24
+    }
+   },
+   "lattice": {
+    "rank": 4
+   },
+   "fibres_of_projection_off_the_span": {
+    "rank_of_span": 4,
+    "roots_in_the_span": 20,
+    "fibre_sizes": {
+     "20": 1,
+     "10": 10,
+     "5": 20,
+     "1": 20
+    },
+    "pieces_equal_fibres": true
+   }
+  },
+  "nu_conjugates8": {
+   "connector_roots": 8,
+   "graph_on_240": {
+    "pieces": 51,
+    "sizes": {
+     "20": 1,
+     "10": 10,
+     "5": 20,
+     "1": 20
+    },
+    "detail_first_6": [
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "nocharge": 12
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "weakpair": 6
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "weakpair": 6
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "coltrip": 6
+      }
+     }
+    ]
+   },
+   "graph_on_120_chi": {
+    "pieces": 26,
+    "sizes": {
+     "20": 6,
+     "10": 10,
+     "2": 10
+    },
+    "detail_first_6": [
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "weakpair": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "weakpair": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "nocharge": 12
+      }
+     }
+    ]
+   },
+   "singletons_by_kind": {
+    "carriers": 8,
+    "leptoquark": 12
+   },
+   "reach_by_kind": {
+    "carriers": {
+     "roots": 8,
+     "in_pieces_bigger_than_1": 0
+    },
+    "coltrip": {
+     "roots": 36,
+     "in_pieces_bigger_than_1": 36
+    },
+    "leptoquark": {
+     "roots": 12,
+     "in_pieces_bigger_than_1": 0
+    },
+    "matter": {
+     "roots": 128,
+     "in_pieces_bigger_than_1": 128
+    },
+    "nocharge": {
+     "roots": 12,
+     "in_pieces_bigger_than_1": 12
+    },
+    "slab5": {
+     "roots": 20,
+     "in_pieces_bigger_than_1": 20
+    },
+    "weakpair": {
+     "roots": 24,
+     "in_pieces_bigger_than_1": 24
+    }
+   }
+  },
+  "nu_conjugates_4_of_the_four_copies_only(+neg)": {
+   "connector_roots": 8,
+   "graph_on_240": {
+    "pieces": 51,
+    "sizes": {
+     "20": 1,
+     "10": 10,
+     "5": 20,
+     "1": 20
+    },
+    "detail_first_6": [
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "nocharge": 12
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "weakpair": 6
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "weakpair": 6
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "coltrip": 6
+      }
+     }
+    ]
+   },
+   "graph_on_120_chi": {
+    "pieces": 26,
+    "sizes": {
+     "20": 6,
+     "10": 10,
+     "2": 10
+    },
+    "detail_first_6": [
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "weakpair": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "weakpair": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "nocharge": 12
+      }
+     }
+    ]
+   }
+  },
+  "copy_carriers12": {
+   "connector_roots": 12,
+   "graph_on_240": {
+    "pieces": 83,
+    "sizes": {
+     "12": 1,
+     "6": 10,
+     "4": 32,
+     "1": 40
+    },
+    "detail_first_6": [
+     {
+      "size": 12,
+      "kinds": {
+       "nocharge": 12
+      }
+     },
+     {
+      "size": 6,
+      "kinds": {
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 6,
+      "kinds": {
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 6,
+      "kinds": {
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 6,
+      "kinds": {
+       "weakpair": 6
+      }
+     },
+     {
+      "size": 6,
+      "kinds": {
+       "weakpair": 6
+      }
+     }
+    ]
+   },
+   "graph_on_120_chi": {
+    "pieces": 42,
+    "sizes": {
+     "12": 6,
+     "8": 16,
+     "2": 20
+    },
+    "detail_first_6": [
+     {
+      "size": 12,
+      "kinds": {
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 12,
+      "kinds": {
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 12,
+      "kinds": {
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 12,
+      "kinds": {
+       "weakpair": 12
+      }
+     },
+     {
+      "size": 12,
+      "kinds": {
+       "weakpair": 12
+      }
+     },
+     {
+      "size": 12,
+      "kinds": {
+       "nocharge": 12
+      }
+     }
+    ]
+   },
+   "lattice": {
+    "rank": 3
+   },
+   "fibres_of_projection_off_the_span": {
+    "rank_of_span": 3,
+    "roots_in_the_span": 12,
+    "fibre_sizes": {
+     "12": 1,
+     "6": 10,
+     "4": 32,
+     "1": 40
+    },
+    "pieces_equal_fibres": true
+   }
+  },
+  "twenty_chargeless_colourless_weak_half": {
+   "connector_roots": 20,
+   "graph_on_240": {
+    "pieces": 27,
+    "sizes": {
+     "40": 1,
+     "16": 8,
+     "10": 6,
+     "1": 12
+    },
+    "detail_first_6": [
+     {
+      "size": 40,
+      "kinds": {
+       "matter/in-copy": 16,
+       "weakpair": 12,
+       "nocharge": 12
+      }
+     },
+     {
+      "size": 16,
+      "kinds": {
+       "carriers": 1,
+       "slab5": 1,
+       "matter/in-copy": 8,
+       "weakpair": 6
+      }
+     },
+     {
+      "size": 16,
+      "kinds": {
+       "carriers": 1,
+       "slab5": 1,
+       "matter/in-copy": 8,
+       "weakpair": 6
+      }
+     },
+     {
+      "size": 16,
+      "kinds": {
+       "leptoquark": 1,
+       "slab5": 1,
+       "matter/in-copy": 8,
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 16,
+      "kinds": {
+       "leptoquark": 1,
+       "slab5": 1,
+       "matter/in-copy": 8,
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 16,
+      "kinds": {
+       "leptoquark": 1,
+       "slab5": 1,
+       "matter/in-copy": 8,
+       "coltrip": 6
+      }
+     }
+    ]
+   },
+   "graph_on_120_chi": {
+    "pieces": 14,
+    "sizes": {
+     "40": 1,
+     "32": 4,
+     "20": 3,
+     "2": 6
+    },
+    "detail_first_6": [
+     {
+      "size": 40,
+      "kinds": {
+       "matter/in-copy": 16,
+       "weakpair": 12,
+       "nocharge": 12
+      }
+     },
+     {
+      "size": 32,
+      "kinds": {
+       "carriers": 2,
+       "slab5": 2,
+       "matter/in-copy": 16,
+       "weakpair": 12
+      }
+     },
+     {
+      "size": 32,
+      "kinds": {
+       "leptoquark": 2,
+       "slab5": 2,
+       "matter/in-copy": 16,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 32,
+      "kinds": {
+       "leptoquark": 2,
+       "slab5": 2,
+       "matter/in-copy": 16,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 32,
+      "kinds": {
+       "leptoquark": 2,
+       "slab5": 2,
+       "matter/in-copy": 16,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "slab5": 4,
+       "matter/in-copy": 16
+      }
+     }
+    ]
+   },
+   "singletons_by_kind": {
+    "carriers": 6,
+    "leptoquark": 6
+   },
+   "reach_by_kind": {
+    "carriers": {
+     "roots": 8,
+     "in_pieces_bigger_than_1": 2
+    },
+    "coltrip": {
+     "roots": 36,
+     "in_pieces_bigger_than_1": 36
+    },
+    "leptoquark": {
+     "roots": 12,
+     "in_pieces_bigger_than_1": 6
+    },
+    "matter": {
+     "roots": 128,
+     "in_pieces_bigger_than_1": 128
+    },
+    "nocharge": {
+     "roots": 12,
+     "in_pieces_bigger_than_1": 12
+    },
+    "slab5": {
+     "roots": 20,
+     "in_pieces_bigger_than_1": 20
+    },
+    "weakpair": {
+     "roots": 24,
+     "in_pieces_bigger_than_1": 24
+    }
+   },
+   "lattice": {
+    "rank": 5
+   },
+   "fibres_of_projection_off_the_span": {
+    "rank_of_span": 5,
+    "roots_in_the_span": 40,
+    "fibre_sizes": {
+     "40": 1,
+     "16": 8,
+     "10": 6,
+     "1": 12
+    },
+    "pieces_equal_fibres": true
+   }
+  },
+  "neutrinos8": {
+   "connector_roots": 8,
+   "graph_on_240": {
+    "pieces": 51,
+    "sizes": {
+     "20": 1,
+     "10": 10,
+     "5": 20,
+     "1": 20
+    },
+    "detail_first_6": [
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "nocharge": 12
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "weakpair": 6
+      }
+     },
+     {
+      "size": 10,
+      "kinds": {
+       "matter/in-copy": 4,
+       "weakpair": 6
+      }
+     }
+    ]
+   },
+   "graph_on_120_chi": {
+    "pieces": 26,
+    "sizes": {
+     "20": 6,
+     "10": 10,
+     "2": 10
+    },
+    "detail_first_6": [
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "nocharge": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "weakpair": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "matter/in-copy": 8,
+       "weakpair": 12
+      }
+     }
+    ]
+   },
+   "lattice": {
+    "rank": 4
+   },
+   "fibres_of_projection_off_the_span": {
+    "rank_of_span": 4,
+    "roots_in_the_span": 20,
+    "fibre_sizes": {
+     "20": 1,
+     "10": 10,
+     "5": 20,
+     "1": 20
+    },
+    "pieces_equal_fibres": true
+   }
+  },
+  "neutrinos8_and_conjugates8": {
+   "connector_roots": 16,
+   "graph_on_240": {
+    "pieces": 27,
+    "sizes": {
+     "40": 1,
+     "16": 8,
+     "10": 6,
+     "1": 12
+    },
+    "detail_first_6": [
+     {
+      "size": 40,
+      "kinds": {
+       "matter/in-copy": 16,
+       "weakpair": 12,
+       "nocharge": 12
+      }
+     },
+     {
+      "size": 16,
+      "kinds": {
+       "carriers": 1,
+       "slab5": 1,
+       "matter/in-copy": 8,
+       "weakpair": 6
+      }
+     },
+     {
+      "size": 16,
+      "kinds": {
+       "carriers": 1,
+       "slab5": 1,
+       "matter/in-copy": 8,
+       "weakpair": 6
+      }
+     },
+     {
+      "size": 16,
+      "kinds": {
+       "leptoquark": 1,
+       "slab5": 1,
+       "matter/in-copy": 8,
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 16,
+      "kinds": {
+       "leptoquark": 1,
+       "slab5": 1,
+       "matter/in-copy": 8,
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 16,
+      "kinds": {
+       "leptoquark": 1,
+       "slab5": 1,
+       "matter/in-copy": 8,
+       "coltrip": 6
+      }
+     }
+    ]
+   },
+   "graph_on_120_chi": {
+    "pieces": 14,
+    "sizes": {
+     "40": 1,
+     "32": 4,
+     "20": 3,
+     "2": 6
+    },
+    "detail_first_6": [
+     {
+      "size": 40,
+      "kinds": {
+       "matter/in-copy": 16,
+       "weakpair": 12,
+       "nocharge": 12
+      }
+     },
+     {
+      "size": 32,
+      "kinds": {
+       "carriers": 2,
+       "slab5": 2,
+       "matter/in-copy": 16,
+       "weakpair": 12
+      }
+     },
+     {
+      "size": 32,
+      "kinds": {
+       "leptoquark": 2,
+       "slab5": 2,
+       "matter/in-copy": 16,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 32,
+      "kinds": {
+       "leptoquark": 2,
+       "slab5": 2,
+       "matter/in-copy": 16,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 32,
+      "kinds": {
+       "leptoquark": 2,
+       "slab5": 2,
+       "matter/in-copy": 16,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "slab5": 4,
+       "matter/in-copy": 16
+      }
+     }
+    ]
+   },
+   "lattice": {
+    "rank": 5
+   },
+   "fibres_of_projection_off_the_span": {
+    "rank_of_span": 5,
+    "roots_in_the_span": 40,
+    "fibre_sizes": {
+     "40": 1,
+     "16": 8,
+     "10": 6,
+     "1": 12
+    },
+    "pieces_equal_fibres": true
+   }
+  },
+  "chargeless46": {
+   "connector_roots": 46,
+   "graph_on_240": {
+    "pieces": 10,
+    "sizes": {
+     "48": 2,
+     "40": 1,
+     "30": 2,
+     "16": 2,
+     "6": 1,
+     "3": 2
+    },
+    "detail_first_6": [
+     {
+      "size": 48,
+      "kinds": {
+       "leptoquark": 3,
+       "slab5": 3,
+       "matter/in-copy": 24,
+       "coltrip": 18
+      }
+     },
+     {
+      "size": 48,
+      "kinds": {
+       "leptoquark": 3,
+       "slab5": 3,
+       "matter/in-copy": 24,
+       "coltrip": 18
+      }
+     },
+     {
+      "size": 40,
+      "kinds": {
+       "matter/in-copy": 16,
+       "weakpair": 12,
+       "nocharge": 12
+      }
+     },
+     {
+      "size": 30,
+      "kinds": {
+       "slab5": 6,
+       "matter/in-copy": 24
+      }
+     },
+     {
+      "size": 30,
+      "kinds": {
+       "slab5": 6,
+       "matter/in-copy": 24
+      }
+     },
+     {
+      "size": 16,
+      "kinds": {
+       "carriers": 1,
+       "slab5": 1,
+       "matter/in-copy": 8,
+       "weakpair": 6
+      }
+     }
+    ]
+   },
+   "graph_on_120_chi": {
+    "pieces": 6,
+    "sizes": {
+     "96": 1,
+     "60": 1,
+     "40": 1,
+     "32": 1,
+     "6": 2
+    },
+    "detail_first_6": [
+     {
+      "size": 96,
+      "kinds": {
+       "leptoquark": 6,
+       "slab5": 6,
+       "matter/in-copy": 48,
+       "coltrip": 36
+      }
+     },
+     {
+      "size": 60,
+      "kinds": {
+       "slab5": 12,
+       "matter/in-copy": 48
+      }
+     },
+     {
+      "size": 40,
+      "kinds": {
+       "matter/in-copy": 16,
+       "weakpair": 12,
+       "nocharge": 12
+      }
+     },
+     {
+      "size": 32,
+      "kinds": {
+       "carriers": 2,
+       "slab5": 2,
+       "matter/in-copy": 16,
+       "weakpair": 12
+      }
+     },
+     {
+      "size": 6,
+      "kinds": {
+       "carriers": 6
+      }
+     },
+     {
+      "size": 6,
+      "kinds": {
+       "leptoquark": 6
+      }
+     }
+    ]
+   },
+   "singletons_by_kind": {},
+   "reach_by_kind": {
+    "carriers": {
+     "roots": 8,
+     "in_pieces_bigger_than_1": 8
+    },
+    "coltrip": {
+     "roots": 36,
+     "in_pieces_bigger_than_1": 36
+    },
+    "leptoquark": {
+     "roots": 12,
+     "in_pieces_bigger_than_1": 12
+    },
+    "matter": {
+     "roots": 128,
+     "in_pieces_bigger_than_1": 128
+    },
+    "nocharge": {
+     "roots": 12,
+     "in_pieces_bigger_than_1": 12
+    },
+    "slab5": {
+     "roots": 20,
+     "in_pieces_bigger_than_1": 20
+    },
+    "weakpair": {
+     "roots": 24,
+     "in_pieces_bigger_than_1": 24
+    }
+   },
+   "lattice": {
+    "rank": 7
+   },
+   "fibres_of_projection_off_the_span": {
+    "rank_of_span": 7,
+    "roots_in_the_span": 46,
+    "fibre_sizes": {
+     "48": 2,
+     "46": 1,
+     "30": 2,
+     "16": 2,
+     "3": 2
+    },
+    "pieces_equal_fibres": false
+   }
+  },
+  "room20_plus_twenty": {
+   "connector_roots": 40,
+   "graph_on_240": {
+    "pieces": 27,
+    "sizes": {
+     "40": 1,
+     "16": 8,
+     "10": 6,
+     "1": 12
+    },
+    "detail_first_6": [
+     {
+      "size": 40,
+      "kinds": {
+       "matter/in-copy": 16,
+       "weakpair": 12,
+       "nocharge": 12
+      }
+     },
+     {
+      "size": 16,
+      "kinds": {
+       "carriers": 1,
+       "slab5": 1,
+       "matter/in-copy": 8,
+       "weakpair": 6
+      }
+     },
+     {
+      "size": 16,
+      "kinds": {
+       "carriers": 1,
+       "slab5": 1,
+       "matter/in-copy": 8,
+       "weakpair": 6
+      }
+     },
+     {
+      "size": 16,
+      "kinds": {
+       "leptoquark": 1,
+       "slab5": 1,
+       "matter/in-copy": 8,
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 16,
+      "kinds": {
+       "leptoquark": 1,
+       "slab5": 1,
+       "matter/in-copy": 8,
+       "coltrip": 6
+      }
+     },
+     {
+      "size": 16,
+      "kinds": {
+       "leptoquark": 1,
+       "slab5": 1,
+       "matter/in-copy": 8,
+       "coltrip": 6
+      }
+     }
+    ]
+   },
+   "graph_on_120_chi": {
+    "pieces": 14,
+    "sizes": {
+     "40": 1,
+     "32": 4,
+     "20": 3,
+     "2": 6
+    },
+    "detail_first_6": [
+     {
+      "size": 40,
+      "kinds": {
+       "matter/in-copy": 16,
+       "weakpair": 12,
+       "nocharge": 12
+      }
+     },
+     {
+      "size": 32,
+      "kinds": {
+       "carriers": 2,
+       "slab5": 2,
+       "matter/in-copy": 16,
+       "weakpair": 12
+      }
+     },
+     {
+      "size": 32,
+      "kinds": {
+       "leptoquark": 2,
+       "slab5": 2,
+       "matter/in-copy": 16,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 32,
+      "kinds": {
+       "leptoquark": 2,
+       "slab5": 2,
+       "matter/in-copy": 16,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 32,
+      "kinds": {
+       "leptoquark": 2,
+       "slab5": 2,
+       "matter/in-copy": 16,
+       "coltrip": 12
+      }
+     },
+     {
+      "size": 20,
+      "kinds": {
+       "slab5": 4,
+       "matter/in-copy": 16
+      }
+     }
+    ]
+   }
+  },
+  "all_240": {
+   "connector_roots": 240,
+   "graph_on_240": {
+    "pieces": 1,
+    "sizes": {
+     "240": 1
+    },
+    "detail_first_6": [
+     {
+      "size": 240,
+      "kinds": {
+       "carriers": 8,
+       "leptoquark": 12,
+       "slab5": 20,
+       "matter/in-copy": 128,
+       "coltrip": 36,
+       "weakpair": 24,
+       "nocharge": 12
+      }
+     }
+    ]
+   },
+   "graph_on_120_chi": {
+    "pieces": 1,
+    "sizes": {
+     "240": 1
+    },
+    "detail_first_6": [
+     {
+      "size": 240,
+      "kinds": {
+       "carriers": 8,
+       "leptoquark": 12,
+       "slab5": 20,
+       "matter/in-copy": 128,
+       "coltrip": 36,
+       "weakpair": 24,
+       "nocharge": 12
+      }
+     }
+    ]
+   }
+  },
+  "greedy_from_room20": {
+   "pairs_chosen": 4,
+   "pieces_after_each": [
+    [
+     0,
+     240
+    ],
+    [
+     1,
+     184
+    ],
+    [
+     2,
+     128
+    ],
+    [
+     3,
+     83
+    ],
+    [
+     4,
+     51
+    ]
+   ],
+   "chosen_labels": [
+    "~nu^c[c1]",
+    "~nu^c[c2]",
+    "nu^c[c4]",
+    "copy-carrier[c3->c4]"
+   ]
+  },
+  "greedy_from_conjugates8": {
+   "pairs_chosen": 4,
+   "pieces_after_each": [
+    [
+     0,
+     240
+    ],
+    [
+     1,
+     184
+    ],
+    [
+     2,
+     128
+    ],
+    [
+     3,
+     83
+    ],
+    [
+     4,
+     51
+    ]
+   ],
+   "chosen_labels": [
+    "nu^c[c4]",
+    "~nu^c[c1]",
+    "~nu^c[c2]",
+    "~nu^c[c3]"
+   ]
+  },
+  "greedy_from_chargeless46": {
+   "pairs_chosen": 8,
+   "pieces_after_each": [
+    [
+     0,
+     240
+    ],
+    [
+     1,
+     184
+    ],
+    [
+     2,
+     128
+    ],
+    [
+     3,
+     83
+    ],
+    [
+     4,
+     49
+    ],
+    [
+     5,
+     27
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     11
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "chosen_labels": [
+    "copy-carrier[c1->c4]",
+    "nu^c[c4]",
+    "copy-carrier[c3->c4]",
+    "Higgs-shaped(+,Q=0)",
+    "~nu^c[c2]",
+    "colour-carrier",
+    "colour-carrier",
+    "colour-carrier"
+   ]
+  }
+ },
+ "A3": {
+  "count": 46,
+  "by_kind": {
+   "carriers": 6,
+   "matter": 16,
+   "weakpair": 12,
+   "nocharge": 12
+  },
+  "by_label": {
+   "Higgs-shaped(+,Q=0)": 6,
+   "Higgs-shaped(-,Q=0)": 6,
+   "colour-carrier": 6,
+   "copy-carrier": 12,
+   "nu": 4,
+   "nu^c": 4,
+   "~nu": 4,
+   "~nu^c": 4
+  },
+  "room_20": 20,
+  "no_charge_of_any_of_the_three_forces(room)": 20,
+  "charge_zero_but_some_other_charge": {
+   "colour": 6,
+   "weakhyper": 20,
+   "": 20
+  },
+  "neutrino_roots_8_are_the_only_matter_with_charge_zero_and_colour_zero_and_weak_half": [
+   "nu"
+  ],
+  "twenty_by_kind": {
+   "weakpair": 12,
+   "matter": 8
+  },
+  "mirror_keeps_every_charge_check": null,
+  "roots_whose_mirror_keeps_each_charge": {
+   "q3": 46,
+   "weak": 126,
+   "hyper_A": 28,
+   "c1": 126,
+   "c3": 126
+  },
+  "roots_whose_mirror_keeps_all_five": 20,
+  "roots_whose_mirror_keeps_q3_equals_chargeless": true,
+  "neutrino_unique_property_search": {
+   "roots_with_Q0_weak_half_colour0": 20,
+   "of_which_in_a_copy": 8,
+   "of_which_Higgs_shaped": 12
+  },
+  "neutral_weakpair_member_pairs": "each Higgs-shaped weak pair has one Q=0 and one Q=+-1 member: {'-1': 6, '0': 12, '1': 6}"
+ },
+ "B": {
+  "directions": {
+   "q3 (three times the charge)": {
+    "node_coordinates": [
+     "-1",
+     "0",
+     "-2",
+     "-3",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "in_lattice": true,
+    "length_squared": "12",
+    "is_a_root": false,
+    "wire_values": [
+     "3/2",
+     "3/2",
+     "-5/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "-1/2"
+    ]
+   },
+   "6 x hypercharge A": {
+    "node_coordinates": [
+     "-2",
+     "-3",
+     "-4",
+     "-6",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "in_lattice": true,
+    "length_squared": "30",
+    "is_a_root": false,
+    "wire_values": [
+     "0",
+     "0",
+     "-5",
+     "1",
+     "1",
+     "1",
+     "1",
+     "-1"
+    ]
+   },
+   "2 x T3 (weak)": {
+    "node_coordinates": [
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "in_lattice": true,
+    "length_squared": "2",
+    "is_a_root": true,
+    "wire_values": [
+     "1",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   "colour1 (node 1 pairing)": {
+    "node_coordinates": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "in_lattice": true,
+    "length_squared": "2",
+    "is_a_root": true,
+    "wire_values": [
+     "1/2",
+     "-1/2",
+     "-1/2",
+     "-1/2",
+     "-1/2",
+     "-1/2",
+     "-1/2",
+     "1/2"
+    ]
+   },
+   "colour3 (node 3 pairing)": {
+    "node_coordinates": [
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "in_lattice": true,
+    "length_squared": "2",
+    "is_a_root": true,
+    "wire_values": [
+     "-1",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   }
+  },
+  "charge_itself_direction(q3/3)": {
+   "node_coordinates": [
+    "-1/3",
+    "0",
+    "-2/3",
+    "-1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "in_lattice": false,
+   "length_squared": "4/3"
+  },
+  "q3_content_gcd": 1,
+  "q3_primitive_multiple": "q3 = 1 x a primitive vector of length^2 12",
+  "gram_T3_Y_Q": {
+   "<T3,T3>": "1/2",
+   "<Y,Y>": "5/6",
+   "<T3,Y>": "0",
+   "<Q,Q>": "4/3",
+   "<Q,T3>": "1/2",
+   "<Q,Y>": "5/6"
+  },
+  "Z_like_direction_in_plane(T3,Y)_perp_to_Q": {
+   "primitive_lattice_vector": [
+    1,
+    4,
+    2,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "length_squared": "20",
+   "is_a_root": false,
+   "pairing_with_Q_dir": "0",
+   "proportional_to": "Z ~ <Q,Q>T3 - <Q,T3>Q; equivalently the ratio: T3 - (Q-dir coefficient) Q"
+  },
+  "T3_fraction_along_Q": "3/8",
+  "Q_perp_T3_value": "sin^2-like ratio <Q,Y>/<Q,Q> = 5/8",
+  "pairings_between_directions": {
+   "T3,Y": "0",
+   "T3,colour1": "0",
+   "T3,colour3": "0",
+   "Y,colour1": "0",
+   "Y,colour3": "0",
+   "Q,T3": "1/2",
+   "Q,Y": "5/6",
+   "Q,colour1": "0",
+   "Q,colour3": "0",
+   "colour1,colour3": "-1"
+  },
+  "roots_at_right_angles_to_q": 46,
+  "those_equal_chargeless46": true,
+  "rank_of_span_of_those": 7,
+  "roof_wires_pairing_with_q3": [
+   "3/2",
+   "3/2",
+   "-5/2",
+   "1/2",
+   "1/2",
+   "1/2",
+   "1/2",
+   "-1/2"
+  ],
+  "roof_wires_pairing_with_Q": [
+   "1/2",
+   "1/2",
+   "-5/6",
+   "1/6",
+   "1/6",
+   "1/6",
+   "1/6",
+   "-1/6"
+  ],
+  "roof_wires_pairing_with_T3": [
+   "1/2",
+   "1/2",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "roof_wires_pairing_with_Y": [
+   "0",
+   "0",
+   "-5/6",
+   "1/6",
+   "1/6",
+   "1/6",
+   "1/6",
+   "-1/6"
+  ],
+  "wires_at_right_angles_to_Q": [],
+  "q3_is_a_difference_of_two_roots(a_line)": false,
+  "q3_is_a_sum_of_two_roots": false,
+  "q3_minimal_number_of_roots_adding_to_it(<=4)": 3,
+  "q3_frame_moves_count": {
+   "-4": 3,
+   "-3": 16,
+   "-2": 30,
+   "-1": 48,
+   "0": 46,
+   "1": 48,
+   "2": 30,
+   "3": 16,
+   "4": 3
+  },
+  "q3_frame_move_by_name": {
+   "Higgs-shaped": {
+    "-3": 6,
+    "0": 12,
+    "3": 6
+   },
+   "colour-carrier": {
+    "0": 6
+   },
+   "coltrip": {
+    "-1": 18,
+    "1": 18
+   },
+   "copy-carrier": {
+    "0": 12
+   },
+   "d": {
+    "-1": 12
+   },
+   "d^c": {
+    "1": 12
+   },
+   "e": {
+    "-3": 4
+   },
+   "e^c": {
+    "3": 4
+   },
+   "leptoquark": {
+    "-4": 3,
+    "-1": 3,
+    "1": 3,
+    "4": 3
+   },
+   "nu": {
+    "0": 4
+   },
+   "nu^c": {
+    "0": 4
+   },
+   "slab5": {
+    "-3": 1,
+    "-2": 6,
+    "-1": 3,
+    "1": 3,
+    "2": 6,
+    "3": 1
+   },
+   "u": {
+    "2": 12
+   },
+   "u^c": {
+    "-2": 12
+   },
+   "weak-carrier": {
+    "-3": 1,
+    "3": 1
+   },
+   "~d": {
+    "1": 12
+   },
+   "~d^c": {
+    "-1": 12
+   },
+   "~e": {
+    "3": 4
+   },
+   "~e^c": {
+    "-3": 4
+   },
+   "~nu": {
+    "0": 4
+   },
+   "~nu^c": {
+    "0": 4
+   },
+   "~u": {
+    "-2": 12
+   },
+   "~u^c": {
+    "2": 12
+   }
+  },
+  "stack_shift_check_q3_moves_each_root_by_three_times_its_charge_and_keeps_root": true,
+  "shift_by_6 x hypercharge A": {
+   "frame_moves_count": {
+    "-6": 5,
+    "-5": 6,
+    "-4": 15,
+    "-3": 20,
+    "-2": 30,
+    "-1": 30,
+    "0": 28,
+    "1": 30,
+    "2": 30,
+    "3": 20,
+    "4": 15,
+    "5": 6,
+    "6": 5
+   },
+   "stay": 28
+  },
+  "shift_by_2 x T3 (weak)": {
+   "frame_moves_count": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   },
+   "stay": 126
+  },
+  "shift_by_colour1 (node 1 pairing)": {
+   "frame_moves_count": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   },
+   "stay": 126
+  },
+  "shift_by_colour3 (node 3 pairing)": {
+   "frame_moves_count": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   },
+   "stay": 126
+  },
+  "shift_by_a_conjugate_neutrino(copy 1)_frame_moves_count": {
+   "-2": 1,
+   "-1": 56,
+   "0": 126,
+   "1": 56,
+   "2": 1
+  },
+  "shift_by_each_conjugate_nu_roots_staying": {
+   "(1, 0, 0)": 126,
+   "(1, 1, 0)": 126,
+   "(1, 1, 1)": 126,
+   "(-3, -2, -1)": 126
+  },
+  "shift_by_room_root_stay_counts": {
+   "126": 20
+  },
+  "pairing_of_room_roots_with_q3_all_zero": true,
+  "pairing_of_neutrinos_with_q3_all_zero": true,
+  "shift_by_q3_moves_which_of_the_connectors": {
+   "room20": 0,
+   "twenty_chargeless": 0
+  },
+  "beta_length_squared": 30,
+  "beta_pairing_with_q3": "3",
+  "beta_pairing_with_Q": "1",
+  "beta_pairing_with_T3": "-3/2",
+  "beta_pairing_with_Y": "5/2",
+  "beta_part_along_q3_coefficient": "1/4",
+  "beta_perp_to_q3_length_squared": "117/4",
+  "beta_along_q3_length_squared": "3/4",
+  "day_move_by_charge_class": {
+   "-4": {
+    "-3": 1,
+    "-1": 1,
+    "1": 1
+   },
+   "-3": {
+    "-5": 1,
+    "-4": 1,
+    "-3": 2,
+    "-2": 2,
+    "-1": 3,
+    "0": 2,
+    "1": 2,
+    "2": 1,
+    "3": 2
+   },
+   "-2": {
+    "-6": 1,
+    "-5": 1,
+    "-4": 2,
+    "-3": 3,
+    "-2": 4,
+    "-1": 4,
+    "0": 4,
+    "1": 4,
+    "2": 3,
+    "3": 2,
+    "4": 1,
+    "5": 1
+   },
+   "-1": {
+    "-6": 2,
+    "-5": 1,
+    "-4": 4,
+    "-3": 3,
+    "-2": 7,
+    "-1": 5,
+    "0": 7,
+    "1": 5,
+    "2": 6,
+    "3": 3,
+    "4": 3,
+    "5": 1,
+    "6": 1
+   },
+   "0": {
+    "-6": 1,
+    "-5": 1,
+    "-4": 4,
+    "-3": 4,
+    "-2": 7,
+    "-1": 5,
+    "0": 2,
+    "1": 5,
+    "2": 7,
+    "3": 4,
+    "4": 4,
+    "5": 1,
+    "6": 1
+   },
+   "1": {
+    "-6": 1,
+    "-5": 1,
+    "-4": 3,
+    "-3": 3,
+    "-2": 6,
+    "-1": 5,
+    "0": 7,
+    "1": 5,
+    "2": 7,
+    "3": 3,
+    "4": 4,
+    "5": 1,
+    "6": 2
+   },
+   "2": {
+    "-5": 1,
+    "-4": 1,
+    "-3": 2,
+    "-2": 3,
+    "-1": 4,
+    "0": 4,
+    "1": 4,
+    "2": 4,
+    "3": 3,
+    "4": 2,
+    "5": 1,
+    "6": 1
+   },
+   "3": {
+    "-3": 2,
+    "-2": 1,
+    "-1": 2,
+    "0": 2,
+    "1": 3,
+    "2": 2,
+    "3": 2,
+    "4": 1,
+    "5": 1
+   },
+   "4": {
+    "-1": 1,
+    "1": 1,
+    "3": 1
+   }
+  },
+  "day_move_of_the_chargeless_46": {
+   "-6": 1,
+   "-5": 1,
+   "-4": 4,
+   "-3": 4,
+   "-2": 7,
+   "-1": 5,
+   "0": 2,
+   "1": 5,
+   "2": 7,
+   "3": 4,
+   "4": 4,
+   "5": 1,
+   "6": 1
+  },
+  "day_move_of_neutrinos_8_and_conjugates_8": {
+   "nu": [
+    -6,
+    -5,
+    -4,
+    -3,
+    3,
+    4,
+    5,
+    6
+   ],
+   "nu_c": [
+    -4,
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "roots_returned_to_frame0_by_n_days_plus_m_q_shifts(n,m)_top10_by_count": {
+   "(0, -6)": 46,
+   "(0, -5)": 46,
+   "(0, -4)": 46,
+   "(0, -3)": 46,
+   "(0, -2)": 46,
+   "(0, -1)": 46,
+   "(0, 1)": 46,
+   "(0, 2)": 46,
+   "(0, 3)": 46,
+   "(0, 4)": 46,
+   "(0, 5)": 46,
+   "(0, 6)": 46
+  },
+  "roots_returned_by_m_q_shifts_alone(n=0)": {
+   "1": 46,
+   "2": 46,
+   "-1": 46
+  },
+  "roots_returned_by_one_day_alone": 28,
+  "roots_returned_by_one_day_plus_m_q": {
+   "-6": 6,
+   "-5": 4,
+   "-4": 10,
+   "-3": 10,
+   "-2": 20,
+   "-1": 24,
+   "0": 28,
+   "1": 22,
+   "2": 16,
+   "3": 8,
+   "4": 8,
+   "5": 4,
+   "6": 4
+  },
+  "a_root_and_its_negative_move_opposite_ways_under_q3": true,
+  "shift_composition_is_addition_check": true,
+  "beta_parallel_to_q3": false,
+  "n_days_plus_m_q_best_with_n_ge_1": {
+   "(1, 0)": 28,
+   "(2, 0)": 28,
+   "(3, 0)": 28,
+   "(4, 0)": 28,
+   "(5, 0)": 28,
+   "(6, 0)": 28,
+   "(1, -1)": 24,
+   "(2, -2)": 24
+  },
+  "q_part_of_the_day_move_is_q3/4_frames_per_root; examples": {
+   "e": "-3/4",
+   "u(first)": "1/2",
+   "d": "-1/4",
+   "nu": "0"
+  },
+  "day_moves_of_those": {
+   "e": -3,
+   "u(first)": -4,
+   "d": -1,
+   "nu": -6
+  },
+  "pieces_of_the_46_by_charge_level_(3 x charge)": {
+   "-4": [
+    3
+   ],
+   "-3": [
+    16
+   ],
+   "-2": [
+    30
+   ],
+   "-1": [
+    48
+   ],
+   "0": [
+    40,
+    6
+   ],
+   "1": [
+    48
+   ],
+   "2": [
+    30
+   ],
+   "3": [
+    16
+   ],
+   "4": [
+    3
+   ]
+  },
+  "level_sizes_of_the_240_by_q3": {
+   "-4": 3,
+   "-3": 16,
+   "-2": 30,
+   "-1": 48,
+   "0": 46,
+   "1": 48,
+   "2": 30,
+   "3": 16,
+   "4": 3
+  }
+ },
+ "summary_counts": {
+  "twenty_chargeless_colourless_weak_half": 20,
+  "chargeless": 46
+ }
+}

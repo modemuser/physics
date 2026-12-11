@@ -1,0 +1,9 @@
+# Run 2072 — `Q13` Colour-Invariance, `E18 Z10` `s_dc`, & Why `(1,2)` Carries `c25`
+- **Part 1 (Colour-invariance)**: `Q13` `[2,3,1]*(4/21)` holds ONLY on `c=0` (`signed [-2,-3,+1]*(4/21)`); `c=1` is `[-2,0,-5]*(4/21)` (`[2,0,5]`) and `c=2` is `[+4,+3,+4]*(4/21)` (`[4,3,4]`). `Q25, Q38` also break colour symmetry (`c=0,1,2` distinct).
+- **SU(3)_c mean survives**: `Q13.brk_mean = (8/63)*[4,3,5]` is an exact arithmetic progression (centered `[0,-1,+1]`), whereas `brk_rms = (4/21)*[sqrt(8),sqrt(6),sqrt(14)]`, `prod = (4/21)^3*[16,0,20]`, and `3x3` `eigs(dM_col)`/`eigs(M_col)` are non-arithmetic.
+- **Part 2 (`E18 Z10` ladder `M1=M2^(1+lam18)`)**: With `Delta=Q13.brk_c0`, `step=4/21`, `c_d=ln(lam38^6/c25)/step=12.1363`, `s_dc=(c25,1,1)*exp(-c_d*(Delta-Delta_12))` equals `(c25,1/B,B)` to `1.19e-13`: `5p` `chi2=3.739` (`max17=1.0140`); `2p(5phi^3,14,15/28)` `chi2=12.046` (`1.0124`); `2p(5phi^3,14,sqrt3/2phi)` `chi2=12.922` (`1.0128`); `2p(lam18^(100/9),14,15/28)` `chi2=27.555` (`1.0259`); `2p(exp(59/8*lnphi*dL),14,15/28)` `chi2=4.078` (`1.0141`).
+- **Same exact fit on `Q13.brk_mean`**: `step=D12-D23=-8/63`, `c_d=-18.198`, `5p` `chi2=3.739` (`1.0141`).
+- **FAILED prediction**: `Q13.brk_rms` fails (`chi2=27199.7, max17=1.9195`, `sdc=[0.5295,0.3814,10.205]`).
+- **Part 3 (`('1','2')` separation & `c25`)**: `Q25.DC2 = [30,72,40]/73` has EXACT `v12/mean(v13,v23) = 30/56 = 15/28 = 0.535714` (`+0.045%` of `c25=0.535474`), and `E12_kp.DC0 v12/mn13_23 = 0.537432` (`+0.366%`), `Q18.DC0 v23/v13 = 7/13 = 0.538462` (`+0.558%`).
+- `('1','2')` is isolated in `Q18.LM = [0, 10/13, 6/13]`, suppressed in `E18_kp.L0 = [0.0253, 1.1065, 1.9665]` and `E18_km.DC0 = [0.00148, 0.02789, 0.06653]`.
+- **Next**: Test why `Q25.DC2` gives exact `15/28` while `Q25.DC_mn` gives `7/10`, and derive `(c25,1,1)` from `Q25`/`E18` coupling to `('1','2')`.

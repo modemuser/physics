@@ -1,0 +1,93 @@
+== T0. The 59,461 single-system states of runs 2212/2216: B trivial, group by the projector ==
+  N = 2 lines, depth 12: 2344 states (norm 1 fails on 0); projector groups 410, sizes {1: 64, 2: 40, 3: 24, 4: 16, 5: 16, 6: 1, 7: 14, 8: 235}; groups NOT one orbit of the scalars zeta8^j: 0
+  N = 3 lines, depth 7: 57117 states (norm 1 fails on 0); projector groups 27379, sizes {1: 16454, 2: 3436, 3: 3141, 4: 1244, 5: 1114, 6: 721, 7: 656, 8: 613}; groups NOT one orbit of the scalars zeta8^j: 0
+  total states 59461 (runs 2212/2216 counted 2,344 + 57,117 = 59,461)
+  BY HAND: if psi and c psi are unit vectors over R = Z[zeta8,1/2], c = <psi, c psi> is in R and |c| = 1, so c is a unit
+  of R of modulus 1; units of R are zeta^j (1+sqrt2)^m sqrt2^n and modulus 1 forces m = n = 0: c = zeta^j.
+
+-- T0'. The 120 icosian turns of |0> (CRY-2027), B trivial, Q(sqrt5, i) --
+  120 icosians, 120 states, 30 projector groups, sizes {4: 30}; not one orbit of {+-1}: 30; not one orbit of {+-1, +-i}: 0
+  (+-1 are icosians; the scalar i is the right action of the icosian i on |0>: q i |0> = i q|0>, both reached)
+  T0 time 3.5 s, peak memory 103 MB
+
+== T1. A = chronon, B = chronon: 4 joint lines (a, b) = 2a + b; far turns 1 x V, V in <H, X, S, T, scalars> ==
+  table of gate words <H, T, zeta> with sde(|u00|^2) <= 4: 3712 unitaries (S = T^2, X = H S^2 H, m = X Z inside)
+
+-- T1a (Clifford gates: H, swaps, phase i): 4 joint lines, eighth turns False: 120001 states (BFS to depth 7, cap 120000); peak memory 146 MB
+  rho_A groups: 25655; with >= 2 members: 17393; largest 652
+  pairs checked 106605; {'rank2 groups': 17342, 'rank2 split': 1776, 'rank1 V found': 881, 'rank1 groups': 51}
+  odd primes in the denominators of the transition V for pairs in different orbits: {3: 7233, 5: 2500, 11: 15, 13: 97, 17: 4487, 19: 250, 41: 557, 43: 29, 67: 6, 73: 68, 83: 37, 89: 5, 97: 191, 113: 26, 137: 9, 193: 1, 257: 2, 281: 4, 521: 40, 593: 25, 2777: 5, 5233: 4, 11657: 10}
+  T1 grouping time 4.2 s, peak memory 160 MB
+  -- splits in T1a: 1776 groups split; orbit counts {2: 1600, 4: 103, 3: 73}
+     group (rho_A key exponent 3): 2 orbits, sizes [44, 51], odd denominators of V between orbit 1 and the others: [3]
+        rep 1 (coefficients on 1, z, z^2, z^3 of psi_00, psi_01, psi_10, psi_11): [(Fraction(0, 1), Fraction(1, 2), Fraction(0, 1), Fraction(0, 1)), (Fraction(-1, 4), Fraction(0, 1), Fraction(-1, 4), Fraction(0, 1)), (Fraction(1, 4), Fraction(0, 1), Fraction(1, 4), Fraction(0, 1)), (Fraction(1, 2), Fraction(0, 1), Fraction(-1, 2), Fraction(0, 1))]
+        rep 2: [(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(-1, 4), Fraction(1, 2), Fraction(1, 4), Fraction(0, 1)), (Fraction(-1, 4), Fraction(0, 1), Fraction(-1, 4), Fraction(-1, 2)), (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 2))]
+     group (rho_A key exponent 4): 2 orbits, sizes [18, 17], odd denominators of V between orbit 1 and the others: [17]
+        rep 1 (coefficients on 1, z, z^2, z^3 of psi_00, psi_01, psi_10, psi_11): [(Fraction(1, 4), Fraction(0, 1), Fraction(0, 1), Fraction(1, 2)), (Fraction(0, 1), Fraction(-1, 4), Fraction(1, 2), Fraction(1, 4)), (Fraction(0, 1), Fraction(0, 1), Fraction(1, 4), Fraction(1, 2)), (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))]
+        rep 2: [(Fraction(0, 1), Fraction(1, 2), Fraction(0, 1), Fraction(-1, 2)), (Fraction(1, 4), Fraction(-1, 4), Fraction(1, 4), Fraction(0, 1)), (Fraction(0, 1), Fraction(1, 4), Fraction(0, 1), Fraction(-1, 4)), (Fraction(-1, 4), Fraction(0, 1), Fraction(1, 4), Fraction(1, 4))]
+     group (rho_A key exponent 4): 2 orbits, sizes [15, 15], odd denominators of V between orbit 1 and the others: [27]
+        rep 1 (coefficients on 1, z, z^2, z^3 of psi_00, psi_01, psi_10, psi_11): [(Fraction(0, 1), Fraction(1, 2), Fraction(-1, 4), Fraction(-1, 2)), (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1), Fraction(-1, 4), Fraction(0, 1)), (Fraction(1, 2), Fraction(1, 4), Fraction(0, 1), Fraction(1, 4))]
+        rep 2: [(Fraction(0, 1), Fraction(-1, 4), Fraction(1, 2), Fraction(1, 4)), (Fraction(-1, 4), Fraction(-1, 4), Fraction(0, 1), Fraction(-1, 4)), (Fraction(0, 1), Fraction(0, 1), Fraction(1, 2), Fraction(0, 1)), (Fraction(1, 4), Fraction(1, 4), Fraction(0, 1), Fraction(1, 4))]
+     group (rho_A key exponent 3): 2 orbits, sizes [16, 9], odd denominators of V between orbit 1 and the others: [3]
+        rep 1 (coefficients on 1, z, z^2, z^3 of psi_00, psi_01, psi_10, psi_11): [(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 2)), (Fraction(1, 4), Fraction(1, 4), Fraction(1, 4), Fraction(1, 4)), (Fraction(1, 4), Fraction(-1, 4), Fraction(1, 4), Fraction(-1, 4)), (Fraction(1, 2), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))]
+        rep 2: [(Fraction(0, 1), Fraction(1, 2), Fraction(0, 1), Fraction(0, 1)), (Fraction(-1, 4), Fraction(1, 4), Fraction(1, 4), Fraction(1, 4)), (Fraction(1, 4), Fraction(1, 4), Fraction(-1, 4), Fraction(1, 4)), (Fraction(1, 2), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))]
+     group (rho_A key exponent 3): 2 orbits, sizes [48, 40], odd denominators of V between orbit 1 and the others: [3]
+        rep 1 (coefficients on 1, z, z^2, z^3 of psi_00, psi_01, psi_10, psi_11): [(Fraction(-1, 4), Fraction(0, 1), Fraction(-1, 4), Fraction(1, 2)), (Fraction(0, 1), Fraction(-1, 2), Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 4), Fraction(1, 2), Fraction(-1, 4), Fraction(0, 1))]
+        rep 2: [(Fraction(1, 4), Fraction(0, 1), Fraction(1, 4), Fraction(0, 1)), (Fraction(1, 2), Fraction(0, 1), Fraction(-1, 2), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 2)), (Fraction(-1, 4), Fraction(0, 1), Fraction(1, 4), Fraction(0, 1))]
+     group (rho_A key exponent 3): 2 orbits, sizes [12, 11], odd denominators of V between orbit 1 and the others: [5]
+        rep 1 (coefficients on 1, z, z^2, z^3 of psi_00, psi_01, psi_10, psi_11): [(Fraction(-1, 2), Fraction(1, 4), Fraction(0, 1), Fraction(1, 4)), (Fraction(0, 1), Fraction(1, 4), Fraction(0, 1), Fraction(-1, 4)), (Fraction(0, 1), Fraction(1, 4), Fraction(0, 1), Fraction(-1, 4)), (Fraction(0, 1), Fraction(-1, 4), Fraction(1, 2), Fraction(1, 4))]
+        rep 2: [(Fraction(0, 1), Fraction(1, 4), Fraction(0, 1), Fraction(-1, 4)), (Fraction(1, 2), Fraction(-1, 4), Fraction(0, 1), Fraction(-1, 4)), (Fraction(-1, 2), Fraction(-1, 4), Fraction(0, 1), Fraction(-1, 4)), (Fraction(0, 1), Fraction(1, 4), Fraction(0, 1), Fraction(1, 4))]
+     Galois check over split groups: {'tau3: twisted rho_A identical across orbits': 1776, 'tau5: twisted rho_A identical across orbits': 1776, 'tau7: twisted rho_A identical across orbits': 1776, 'tau3 fixes rho_A': 162, 'tau5 fixes rho_A': 35, 'tau7 fixes rho_A': 88}; {'tau3 moves orbits': 19, 'tau5 moves orbits': 18, 'tau7 moves orbits': 88}
+     split groups made one class by far turns together with the global Galois maps that fix rho_A: 121 of 1776
+  T1a with its own far group (1 x Clifford, generated by H and S on B, finite): of the first 3000 groups with >= 2 members, 781 split; Clifford orbit sizes met {48: 17, 96: 13, 192: 4110}
+
+-- T1b (with the eighth turn zeta8): 4 joint lines, eighth turns True: 250006 states (BFS to depth 7, cap 250000); peak memory 204 MB
+  rho_A groups: 54483; with >= 2 members: 29382; largest 730
+  pairs checked 223239; {'rank2 groups': 29330, 'rank2 split': 4329, 'rank1 V found': 1606, 'rank1 groups': 52}
+  odd primes in the denominators of the transition V for pairs in different orbits: {3: 10206, 5: 9843, 11: 99, 13: 1934, 17: 6771, 19: 230, 29: 635, 37: 171, 41: 1398, 43: 23, 53: 184, 59: 4, 61: 57, 67: 4, 73: 118, 83: 36, 89: 14, 97: 946, 101: 53, 109: 2, 113: 106, 137: 20, 149: 3, 173: 2, 193: 7, 197: 1, 233: 1, 257: 8, 281: 22, 313: 5, 353: 18, 433: 85, 457: 51, 521: 282, 569: 5, 593: 19, 809: 7, 881: 1, 929: 7, 953: 2, 1193: 1, 1201: 1, 1289: 1, 1321: 4, 2657: 36, 2777: 2, 3001: 1, 4817: 11, 11161: 2, 11657: 4, 13681: 1, 105913: 4}
+  T1 grouping time 8.2 s, peak memory 231 MB
+  -- splits in T1b: 4329 groups split; orbit counts {2: 4094, 4: 71, 3: 164}
+     group (rho_A key exponent 3): 2 orbits, sizes [56, 75], odd denominators of V between orbit 1 and the others: [3]
+        rep 1 (coefficients on 1, z, z^2, z^3 of psi_00, psi_01, psi_10, psi_11): [(Fraction(0, 1), Fraction(1, 2), Fraction(0, 1), Fraction(0, 1)), (Fraction(-1, 4), Fraction(0, 1), Fraction(-1, 4), Fraction(0, 1)), (Fraction(1, 4), Fraction(0, 1), Fraction(1, 4), Fraction(0, 1)), (Fraction(1, 2), Fraction(0, 1), Fraction(-1, 2), Fraction(0, 1))]
+        rep 2: [(Fraction(0, 1), Fraction(-1, 4), Fraction(1, 2), Fraction(1, 4)), (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(-1, 2), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 2), Fraction(-1, 4), Fraction(0, 1), Fraction(-1, 4))]
+     group (rho_A key exponent 3): 2 orbits, sizes [121, 7], odd denominators of V between orbit 1 and the others: [3]
+        rep 1 (coefficients on 1, z, z^2, z^3 of psi_00, psi_01, psi_10, psi_11): [(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 2)), (Fraction(0, 1), Fraction(1, 2), Fraction(0, 1), Fraction(-1, 2)), (Fraction(0, 1), Fraction(1, 4), Fraction(0, 1), Fraction(1, 4)), (Fraction(-1, 4), Fraction(0, 1), Fraction(-1, 4), Fraction(0, 1))]
+        rep 2: [(Fraction(0, 1), Fraction(1, 4), Fraction(1, 2), Fraction(-1, 4)), (Fraction(1, 2), Fraction(-1, 4), Fraction(0, 1), Fraction(-1, 4)), (Fraction(0, 1), Fraction(-1, 4), Fraction(0, 1), Fraction(-1, 4)), (Fraction(0, 1), Fraction(-1, 4), Fraction(0, 1), Fraction(-1, 4))]
+     group (rho_A key exponent 4): 2 orbits, sizes [8, 13], odd denominators of V between orbit 1 and the others: [13]
+        rep 1 (coefficients on 1, z, z^2, z^3 of psi_00, psi_01, psi_10, psi_11): [(Fraction(1, 2), Fraction(0, 1), Fraction(1, 4), Fraction(0, 1)), (Fraction(-1, 4), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(-1, 4), Fraction(0, 1), Fraction(1, 4)), (Fraction(0, 1), Fraction(1, 2), Fraction(0, 1), Fraction(-1, 2))]
+        rep 2: [(Fraction(0, 1), Fraction(-1, 4), Fraction(0, 1), Fraction(1, 4)), (Fraction(0, 1), Fraction(1, 2), Fraction(0, 1), Fraction(0, 1)), (Fraction(3, 4), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(-1, 4), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))]
+     group (rho_A key exponent 4): 2 orbits, sizes [5, 5], odd denominators of V between orbit 1 and the others: [521]
+        rep 1 (coefficients on 1, z, z^2, z^3 of psi_00, psi_01, psi_10, psi_11): [(Fraction(0, 1), Fraction(-1, 4), Fraction(1, 4), Fraction(1, 4)), (Fraction(0, 1), Fraction(1, 2), Fraction(0, 1), Fraction(-1, 2)), (Fraction(-1, 4), Fraction(-1, 4), Fraction(1, 4), Fraction(0, 1)), (Fraction(0, 1), Fraction(-1, 4), Fraction(0, 1), Fraction(1, 4))]
+        rep 2: [(Fraction(1, 4), Fraction(0, 1), Fraction(1, 4), Fraction(1, 4)), (Fraction(0, 1), Fraction(1, 2), Fraction(0, 1), Fraction(1, 2)), (Fraction(0, 1), Fraction(1, 4), Fraction(-1, 4), Fraction(-1, 4)), (Fraction(0, 1), Fraction(-1, 4), Fraction(0, 1), Fraction(1, 4))]
+     group (rho_A key exponent 4): 2 orbits, sizes [5, 8], odd denominators of V between orbit 1 and the others: [3]
+        rep 1 (coefficients on 1, z, z^2, z^3 of psi_00, psi_01, psi_10, psi_11): [(Fraction(0, 1), Fraction(1, 4), Fraction(0, 1), Fraction(-1, 4)), (Fraction(0, 1), Fraction(1, 2), Fraction(0, 1), Fraction(1, 2)), (Fraction(1, 4), Fraction(0, 1), Fraction(1, 2), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(-1, 4))]
+        rep 2: [(Fraction(1, 4), Fraction(1, 4), Fraction(1, 4), Fraction(-1, 2)), (Fraction(1, 4), Fraction(-1, 4), Fraction(1, 4), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(-1, 4), Fraction(0, 1), Fraction(-1, 4), Fraction(1, 2))]
+     group (rho_A key exponent 4): 2 orbits, sizes [3, 2], odd denominators of V between orbit 1 and the others: [113]
+        rep 1 (coefficients on 1, z, z^2, z^3 of psi_00, psi_01, psi_10, psi_11): [(Fraction(1, 4), Fraction(0, 1), Fraction(0, 1), Fraction(-1, 4)), (Fraction(1, 4), Fraction(1, 4), Fraction(1, 4), Fraction(-1, 4)), (Fraction(1, 2), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(1, 4), Fraction(-1, 4), Fraction(1, 2))]
+        rep 2: [(Fraction(0, 1), Fraction(0, 1), Fraction(1, 4), Fraction(1, 4)), (Fraction(1, 4), Fraction(1, 4), Fraction(1, 4), Fraction(-1, 4)), (Fraction(-1, 2), Fraction(1, 2), Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1), Fraction(1, 4), Fraction(1, 4))]
+     Galois check over split groups: {'tau3: twisted rho_A identical across orbits': 4329, 'tau5: twisted rho_A identical across orbits': 4329, 'tau7: twisted rho_A identical across orbits': 4329, 'tau5 fixes rho_A': 558, 'tau3 fixes rho_A': 241, 'tau7 fixes rho_A': 245}; {'tau5 moves orbits': 26, 'tau7 moves orbits': 245, 'tau3 moves orbits': 116}
+     split groups made one class by far turns together with the global Galois maps that fix rho_A: 353 of 4329
+
+-- T1v. Every far V that joined two states in T1b: reduced to gate words <H, T, zeta> --
+  distinct V (rank 2, joined, first 4000): 2545; unitary 2545; entries in R 2545; reduced to a gate word: 2545, failed 0; reduction steps {0: 2136, 1: 287, 2: 62, 3: 26, 4: 29, 5: 3, 6: 2}
+  example split transition V (orbit 1 -> orbit 2 of the first split group): unitary True, entries [[(Fraction(-1, 3), Fraction(2, 3), Fraction(1, 3), Fraction(0, 1)), (Fraction(-1, 3), Fraction(0, 1), Fraction(-1, 3), Fraction(-1, 3))], [(Fraction(1, 3), Fraction(1, 3), Fraction(-1, 3), Fraction(0, 1)), (Fraction(1, 3), Fraction(0, 1), Fraction(1, 3), Fraction(-2, 3))]]
+  T1v time 52.6 s
+  T1c pair in the T1b reach: psi False, its conjugate False; size of their rho_A group 77
+
+-- T1c. The predicted pair: psi = ((1 - i sqrt2)/2)|00> + (1/2)|11> and its complex conjugate --
+  norm 1: True, True; same rho_A: True; joined by U2(R): (False, 3)
+  the unique far V: diag entries (Fraction(-1, 3), Fraction(2, 3), Fraction(0, 1), Fraction(2, 3)), (Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) (= (-1 + 2 i sqrt2)/3 and 1): unitary True
+  (whether this pair is reached: see the line 'T1c pair in the T1b reach' above)
+
+== T2. A = chronon, B = an E8 register: psi = (|0>|r> + |1>|s>)/2, r, s roots; rho_A = [[1/2, <r,s>/4], [., 1/2]] ==
+  |<W>| = 30, |C(W)| = 60, |N(<W>)| = 480 (CRY-2031: 60, 480)
+  N(<W>) generated by 4 of its elements (closure 480)
+  far group <W> (30): by <r,s>: (ordered pairs, orbits) = {-2: (240, 23), -1: (13440, 712), 0: (30240, 1444), 1: (13440, 712), 2: (240, 23)}
+  far group C(W) (60): by <r,s>: (ordered pairs, orbits) = {-2: (240, 12), -1: (13440, 356), 0: (30240, 722), 1: (13440, 356), 2: (240, 12)}
+  far group N(<W>) (480): by <r,s>: (ordered pairs, orbits) = {-2: (240, 9), -1: (13440, 109), 0: (30240, 198), 1: (13440, 109), 2: (240, 9)}
+  far group W(E8): by <r,s>: (ordered pairs, orbits) = {-2: (240, 1), -1: (13440, 1), 0: (30240, 1), 1: (13440, 1), 2: (240, 1)}
+  sigma (sqrt2 -> -sqrt2, sqrt5 -> -sqrt5) fixes these states up to sign: their amplitudes are rational in an
+  orthonormal frame of E8 (entries in (1/2)Z, times 1/2), so no split here is a Galois matter.
+  T2 time 1.8 s, peak memory 237 MB
+
+Total time 82.3 s, peak memory 237 MB

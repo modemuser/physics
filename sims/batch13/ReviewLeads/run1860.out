@@ -1,0 +1,57 @@
+== 0. setup: W, H order 30, H = g W g^-1: True
+
+== 1. braid relation and group identification
+k=15 (p=2): {"p": 2, "ord_a": 2, "ord_b": 2, "aba=bab": true, "a b^-1": true, "a^-1 b": true, "a^-1 b^-1": true, "order": 6, "centre_order": 1, "centre_cyclic": true, "derived_order": 3, "derived2_order": 1, "derived_element_orders": {"1": 1, "3": 2}, "element_orders": {"1": 1, "2": 3, "3": 2}, "class_a_size": 3, "braiding_pairs_in_class_a": 6, "braiding_pairs_generating_G": 6, "B3/a^p order (coset enumeration)": 6}
+k=10 (p=3): {"p": 3, "ord_a": 3, "ord_b": 3, "aba=bab": true, "a b^-1": false, "a^-1 b": false, "a^-1 b^-1": true, "order": 24, "centre_order": 2, "centre_cyclic": true, "derived_order": 8, "derived2_order": 2, "derived_element_orders": {"1": 1, "2": 1, "4": 6}, "element_orders": {"1": 1, "2": 1, "3": 8, "4": 6, "6": 8}, "class_a_size": 4, "braiding_pairs_in_class_a": 12, "braiding_pairs_generating_G": 12, "B3/a^p order (coset enumeration)": 24}
+k=6 (p=5): {"p": 5, "ord_a": 5, "ord_b": 5, "aba=bab": true, "a b^-1": false, "a^-1 b": false, "a^-1 b^-1": true, "order": 600, "centre_order": 10, "centre_cyclic": true, "derived_order": 120, "derived2_order": 120, "derived_element_orders": {"1": 1, "2": 1, "3": 20, "4": 30, "5": 24, "6": 20, "10": 24}, "element_orders": {"1": 1, "2": 1, "3": 20, "4": 30, "5": 124, "6": 20, "10": 124, "15": 80, "20": 120, "30": 80}, "class_a_size": 12, "braiding_pairs_in_class_a": 60, "braiding_pairs_generating_G": 60, "B3/a^p order (coset enumeration)": 600}
+  presentation <a,b|a^2,b^2,aba=bab> has order 6
+  presentation <a,b|a^3,b^3,aba=bab> has order 24
+  presentation <a,b|a^4,b^4,aba=bab> has order 96
+  presentation <a,b|a^5,b^5,aba=bab> has order 600
+
+== 2. the subspace, commutant, quaternion / icosian structure (matrices exact over Q; SO(4) split in digits)
+k=15: {"dim_nontrivial_subspace": 2, "dim_joint_fixed": 6, "rank_a_minus_1": 1, "commutant_dim_over_Q_on_U": 1, "commutant_dim_over_Q_on_R8": 37, "charpoly_a_on_U": "(x - 1)*(x + 1)", "charpoly_b_on_U": "(x - 1)*(x + 1)"}
+k=10: {"dim_nontrivial_subspace": 4, "dim_joint_fixed": 4, "rank_a_minus_1": 2, "commutant_dim_over_Q_on_U": 2, "commutant_dim_over_Q_on_R8": 18, "charpoly_a_on_U": "(x - 1)**2*(x**2 + x + 1)", "charpoly_b_on_U": "(x - 1)**2*(x**2 + x + 1)"}
+k=6: {"dim_nontrivial_subspace": 8, "dim_joint_fixed": 0, "rank_a_minus_1": 4, "commutant_dim_over_Q_on_U": 4, "commutant_dim_over_Q_on_R8": 4, "charpoly_a_on_U": "(x - 1)**4*(x**4 + x**3 + x**2 + x + 1)", "charpoly_b_on_U": "(x - 1)**4*(x**4 + x**3 + x**2 + x + 1)"}
+k=10: commutant of <a,b> on U (dim 2) contains omega with omega^2+omega+1=0 over Q: True (solutions: 4 )
+   omega commutes with a, b: True True ; Q-rank(a-1) on U = 2 => complex rank 1
+k=10: group on U has 24 elements (=24 expected)
+k=10: x -> p x r reproduces all 24 elements: True; distinct +-p: 3, distinct +-r: 12
+   a: left angle 120.0000 deg, right angle 120.0000 deg
+   b: left angle 120.0000 deg, right angle 120.0000 deg
+k=6: orbits of the derived subgroup D (order 120 ) on the 240 roots: [120, 120]
+k=6: orbits of G on the roots: [120, 120]
+k=6: stabiliser of root 0 in G has order 5 ; elements orders [(1, 1), (5, 4)]
+k=6: rank over Q of the span of D's 120 matrices in M_8: 8 (icosian ring has Z-rank 8)
+k=6: commutant dim over Q of D (random 6 elements as generators; check against full below): 8
+k=6: centre order 10 ; order-5 central elements: 4
+   char poly of a central element of order 5 on R^8: (x**4 + x**3 + x**2 + x + 1)**2
+   rank_Q(a-1) = 4 (= 4 * complex rank over Q(zeta_5) with z as zeta)  char poly of a: (x - 1)**4*(x**4 + x**3 + x**2 + x + 1)
+   a = d z with d in D, z in centre: [(10, 10), (5, 5)]
+k=6: commutant of G=<a,b> in M_8(Q) has dim 4
+
+== 3. k=5 and the nine subgroups <W^i, H^j>
+<W^15,H^15>: order 6 (Schreier-Sims, exact, no BFS cap needed) comm order 3 braid(a,b)=True braid(a,b^-1)=True
+<W^15,H^10>: order 6 (Schreier-Sims, exact, no BFS cap needed) comm order 1 braid(a,b)=False braid(a,b^-1)=False
+<W^15,H^6>: order 1920 (Schreier-Sims, exact, no BFS cap needed) comm order 2 braid(a,b)=False braid(a,b^-1)=False
+<W^10,H^15>: order 6 (Schreier-Sims, exact, no BFS cap needed) comm order 1 braid(a,b)=False braid(a,b^-1)=False
+<W^10,H^10>: order 24 (Schreier-Sims, exact, no BFS cap needed) comm order 4 braid(a,b)=True braid(a,b^-1)=False
+<W^10,H^6>: order 25920 (Schreier-Sims, exact, no BFS cap needed) comm order 5 braid(a,b)=False braid(a,b^-1)=False
+<W^6,H^15>: order 1920 (Schreier-Sims, exact, no BFS cap needed) comm order 2 braid(a,b)=False braid(a,b^-1)=False
+<W^6,H^10>: order 25920 (Schreier-Sims, exact, no BFS cap needed) comm order 5 braid(a,b)=False braid(a,b^-1)=False
+<W^6,H^6>: order 600 (Schreier-Sims, exact, no BFS cap needed) comm order 10 braid(a,b)=True braid(a,b^-1)=False
+k=5: order 144 (exact) ; <W^15,H^15,W^10,H^10> order 144 ; [W^15,H^10] = True ; [H^15,W^10] = True ; W^5 = W^15 W^-10 so <W^5,H^5> contains and is contained in the four-generator group
+k=5 group: {"order": 144, "centre": 2, "derived": 24, "derived2": 2, "A_inter_B": 1, "element_orders": {"1": 1, "2": 7, "3": 26, "4": 24, "6": 74, "12": 12}, "A_normal_in_G": true, "B_normal_in_G": true, "normal_closure_of_A_order": 6, "normal_closure_of_B_order": 24, "abelianisation_order": 6}
+
+== 5. conjugates X of W: do the clocks of W and X braid?
+|W(E8)| (Schreier-Sims) = 696729600 (0.1s)
+60 elements g*c with c in <W> x <-1>: all conjugate W to H: True ; distinct: 60
+|C_{W(E8)}(W)| (sympy centraliser) = 60 (0.9s)
+<gamma, alpha_2> = 1
+2500 random conjugates: {"k15_braid_ab": 1192, "k15_braid_ab^-1": 1192, "k15_braid_a^-1b": 1192, "k15_commute": 1342, "k15_braid_any": 1158, "k10_braid_ab": 381, "k10_braid_ab^-1": 372, "k10_braid_a^-1b": 372, "k10_commute": 280, "k10_braid_any": 749, "k6_braid_ab": 6, "k6_braid_ab^-1": 3, "k6_braid_a^-1b": 3, "k6_commute": 0, "k6_braid_any": 9, "pair_hist": {"-1": 276, "0": 1308, "1": 882, "2": 34}, "all3_braid_any": 2, "n": 2500}
+pairing <gamma,gamma_X> vs braiding flags (k=15,10,6): {(0, (False, True, False)): 378, (0, (False, False, False)): 927, (-1, (True, False, False)): 195, (-1, (True, True, False)): 79, (1, (True, True, False)): 272, (1, (True, False, False)): 606, (2, (False, True, False)): 18, (2, (False, False, False)): 16, (0, (False, False, True)): 3, (1, (True, False, True)): 3, (1, (True, True, True)): 1, (-1, (True, True, True)): 1, (-1, (True, False, True)): 1}
+120 reflection conjugates X = sWs^-1: {"k15_braid_ab": 120, "k15_braid_ab^-1": 120, "k15_braid_a^-1b": 120, "k15_commute": 64, "k15_braid_any": 56, "k10_braid_ab": 36, "k10_braid_ab^-1": 84, "k10_braid_a^-1b": 84, "k10_commute": 39, "k10_braid_any": 81, "k6_braid_ab": 10, "k6_braid_ab^-1": 0, "k6_braid_a^-1b": 0, "k6_commute": 10, "k6_braid_any": 0, "pair_hist": {"-2": 1, "1": 56, "2": 63}, "all3_braid_any": 0, "n": 120}
+H = gWg^-1: {15: (True, True, True, False), 10: (True, False, False, False), 6: (True, False, False, False), 'pair': 1}
+dim fixed space of W^6 on R^8: 4
+60000 random conjugates, simultaneous braid flags (k=15,10,6) with (a,b)=(W^k,X^k): {(False, False, False): 28159, (True, False, False): 22642, (True, True, False): 4261, (False, True, False): 4869, (True, False, True): 30, (False, True, True): 6, (False, False, True): 26, (True, True, True): 7}
+triple-braiding X: (orders of <W^k,X^k> for k=15,10,6; pairing <gamma,gamma_X>): {((6, 24, 600), 1): 5, ((6, 12, 60), 1): 2}

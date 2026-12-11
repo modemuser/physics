@@ -1,0 +1,169 @@
+== 1. masses (MeV) from the PDG service (plain GET, cached in pdg/), GUIDE
+  e         0.5109989507 +- 1.6e-10   [pole]
+  mu        105.6583755 +- 2.3e-06   [pole]
+  tau       1776.932465 +- 0.0862   [pole]
+  u         2.16 +- 0.07   [MS-bar 2 GeV]
+  d         4.7 +- 0.07   [MS-bar 2 GeV]
+  s         92.9 +- 0.7   [MS-bar 2 GeV]
+  c         1272.9 +- 4.5   [MS-bar m_c(m_c)]
+  b         4186 +- 6   [MS-bar m_b(m_b)]
+  t_direct  172603.5596 +- 272   [direct measurements (pole-like), PDG Q007TP]
+  t_xsec    162500.2847 +- 1.83e+03   [from cross-section (PDG Q007TP2; read as MS-bar-like m_t(m_t), asymmetric error symmetrised)]
+
+== 2. running (QCD only; stated above): sanity factors m(M_Z)/m(mu0)
+  1-loop, alpha_s(MZ)=0.118: m_b(m_b)->MZ 0.7365, m_c(m_c)->MZ 0.6055, m(2GeV)->MZ 0.6586, m_t(162.5)->MZ 1.0426
+  2-loop, alpha_s(MZ)=0.118: m_b(m_b)->MZ 0.6906, m_c(m_c)->MZ 0.5171, m(2GeV)->MZ 0.5904, m_t(162.5)->MZ 1.0480
+
+== 3. exact inversion: (r^2, delta, Q) for each kind, with Monte Carlo errors over the quoted masses (100000 draws; all-positive square roots)
+
+ -- variant A_asquoted_pole_top: as quoted (mixed scales), top direct/pole
+    lepton masses (MeV) [5.11000000e-01 1.05658380e+02 1.77693247e+03]  Q = 0.666665 +- 4.9e-06;  r^2 = 1.99999 +- 2.9e-05;  delta = 0.222225 +- 6e-06
+    down   masses (MeV) [   4.7   92.9 4186. ]  Q = 0.731848 +- 0.00066;  r^2 = 2.39109 +- 0.004;  delta = 0.109595 +- 0.00061
+    up     masses (MeV) [2.1600000e+00 1.2729000e+03 1.7260356e+05]  Q = 0.848811 +- 0.00025;  r^2 = 3.09286 +- 0.0015;  delta = 0.074506 +- 0.00016
+
+ -- variant A2_asquoted_msbar_top: as quoted, top 162.5 (PDG cross-section value)
+    lepton masses (MeV) [5.11000000e-01 1.05658380e+02 1.77693247e+03]  Q = 0.666665 +- 4.9e-06;  r^2 = 1.99999 +- 2.9e-05;  delta = 0.222225 +- 6e-06
+    down   masses (MeV) [   4.7   92.9 4186. ]  Q = 0.731848 +- 0.00066;  r^2 = 2.39109 +- 0.004;  delta = 0.109595 +- 0.00061
+    up     masses (MeV) [2.16000000e+00 1.27290000e+03 1.62500285e+05]  Q = 0.844946 +- 0.00077;  r^2 = 3.06967 +- 0.0046;  delta = 0.076888 +- 0.00048
+
+ -- variant MZ1_pole_top: all run to M_Z, 1-loop, top 172.6 left as is
+    running factors m(MZ)/m(mu0): down-type (d,s,b) [0.6586 0.6586 0.7365], up-type (u,c,t) [0.6586 0.6055 1.    ]
+    lepton masses (MeV) [5.11000000e-01 1.05658380e+02 1.77693247e+03]  Q = 0.666665 +- 4.9e-06;  r^2 = 1.99999 +- 2.9e-05;  delta = 0.222225 +- 6e-06
+    down   masses (MeV) [   3.09524   61.18043 3082.78946]  Q = 0.742490 +- 0.00065;  r^2 = 2.45494 +- 0.0039;  delta = 0.103122 +- 0.00057
+    up     masses (MeV) [1.4224900e+00 7.7079482e+02 1.7260356e+05]  Q = 0.877844 +- 0.00021;  r^2 = 3.26706 +- 0.0013;  delta = 0.057324 +- 0.00013
+
+ -- variant MZ1_msbar_top: all run to M_Z, 1-loop, top 162.5 run from m_t
+    running factors m(MZ)/m(mu0): down-type (d,s,b) [0.6586 0.6586 0.7365], up-type (u,c,t) [0.6586 0.6055 1.0426]
+    lepton masses (MeV) [5.11000000e-01 1.05658380e+02 1.77693247e+03]  Q = 0.666665 +- 4.9e-06;  r^2 = 1.99999 +- 2.9e-05;  delta = 0.222225 +- 6e-06
+    down   masses (MeV) [   3.09524   61.18043 3082.78946]  Q = 0.742490 +- 0.00065;  r^2 = 2.45494 +- 0.0039;  delta = 0.103122 +- 0.00057
+    up     masses (MeV) [1.42249000e+00 7.70794820e+02 1.69418281e+05]  Q = 0.876848 +- 0.00064;  r^2 = 3.26109 +- 0.0038;  delta = 0.057878 +- 0.00036
+
+ -- variant MZ2_pole_top: all run to M_Z, 2-loop, top 172.6 left as is
+    running factors m(MZ)/m(mu0): down-type (d,s,b) [0.5904 0.5904 0.6906], up-type (u,c,t) [0.5904 0.5171 1.    ]
+    lepton masses (MeV) [5.11000000e-01 1.05658380e+02 1.77693247e+03]  Q = 0.666665 +- 4.9e-06;  r^2 = 1.99999 +- 2.9e-05;  delta = 0.222225 +- 6e-06
+    down   masses (MeV) [2.77505000e+00 5.48515800e+01 2.89094945e+03]  Q = 0.746699 +- 0.00064;  r^2 = 2.48020 +- 0.0039;  delta = 0.100636 +- 0.00056
+    up     masses (MeV) [1.2753400e+00 6.5827954e+02 1.7260356e+05]  Q = 0.885902 +- 0.0002;  r^2 = 3.31541 +- 0.0012;  delta = 0.052782 +- 0.00012
+
+ -- variant MZ2_msbar_top: all run to M_Z, 2-loop, top 162.5 run from m_t
+    running factors m(MZ)/m(mu0): down-type (d,s,b) [0.5904 0.5904 0.6906], up-type (u,c,t) [0.5904 0.5171 1.048 ]
+    lepton masses (MeV) [5.11000000e-01 1.05658380e+02 1.77693247e+03]  Q = 0.666665 +- 4.9e-06;  r^2 = 1.99999 +- 2.9e-05;  delta = 0.222225 +- 6e-06
+    down   masses (MeV) [2.77505000e+00 5.48515800e+01 2.89094945e+03]  Q = 0.746699 +- 0.00064;  r^2 = 2.48020 +- 0.0038;  delta = 0.100636 +- 0.00056
+    up     masses (MeV) [1.27534000e+00 6.58279540e+02 1.70300738e+05]  Q = 0.885225 +- 0.0006;  r^2 = 3.31135 +- 0.0036;  delta = 0.053149 +- 0.00033
+
+ -- alpha_s(MZ) sensitivity of the M_Z variants (2-loop, top run): r^2 and delta of down and up at alpha_s = 0.1171, 0.1180, 0.1189
+    alpha_s = 0.1171: down r^2 = 2.4783 delta = 0.1008 ; up r^2 = 3.3077 delta = 0.0535
+    alpha_s = 0.118: down r^2 = 2.4802 delta = 0.1006 ; up r^2 = 3.3114 delta = 0.0531
+    alpha_s = 0.1189: down r^2 = 2.4821 delta = 0.1004 ; up r^2 = 3.3151 delta = 0.0528
+
+== 4. other sign patterns of the square roots (central values; a sqrt(m) may be negative in the form): r^2, delta
+  A_asquoted_pole_top    lepton (1, 1, 1): r2=2.000, d=0.2222 | (-1, 1, 1): r2=9.637, d=-0.1721 | (1, -1, 1): r2=2.224, d=0.2495 | (1, 1, -1): r2=8.638, d=-0.2001
+  A_asquoted_pole_top    down   (1, 1, 1): r2=2.391, d=0.1096 | (-1, 1, 1): r2=7.187, d=-0.0914 | (1, -1, 1): r2=2.935, d=0.1662 | (1, 1, -1): r2=5.847, d=-0.1483
+  A_asquoted_pole_top    up     (1, 1, 1): r2=3.093, d=0.0745 | (-1, 1, 1): r2=5.290, d=-0.0682 | (1, -1, 1): r2=3.160, d=0.0806 | (1, 1, -1): r2=5.178, d=-0.0742
+  MZ2_msbar_top          lepton (1, 1, 1): r2=2.000, d=0.2222 | (-1, 1, 1): r2=9.637, d=-0.1721 | (1, -1, 1): r2=2.224, d=0.2495 | (1, 1, -1): r2=8.638, d=-0.2001
+  MZ2_msbar_top          down   (1, 1, 1): r2=2.480, d=0.1006 | (-1, 1, 1): r2=6.856, d=-0.0851 | (1, -1, 1): r2=2.996, d=0.1532 | (1, 1, -1): r2=5.670, d=-0.1378
+  MZ2_msbar_top          up     (1, 1, 1): r2=3.311, d=0.0531 | (-1, 1, 1): r2=4.888, d=-0.0498 | (1, -1, 1): r2=3.366, d=0.0579 | (1, 1, -1): r2=4.809, d=-0.0545
+
+== 5. pre-named candidates (r^2, delta): predicted ln(m2/m1), ln(m3/m2) against data; chi = sqrt(sum over the two ratios of ((pred-data)/sigma)^2) with sigma from the MC covariance of the log ratios.
+   (54 pairs per kind: expect a 2-sigma chi (2 dof: chi < 2.45 = 95%) in about 3 of them by chance only if the data are generic; the log ratios differ by 10 in size so chance hits are rare for hierarchical data.)
+  A_asquoted_pole_top    lepton best 5 of 54 pairs (chi in sigma, r^2, delta): 453 (2, 2/9); 5.94e+07 (2, 6/25); 8.24e+07 (6, 2/27); 9.45e+07 (6, 4/27); 1.04e+08 (2, 4/25)
+       r^2=2, delta=2/9: chi = 453 sigma
+       r^2=2, delta=2/27: chi = 1.87e+08 sigma
+       r^2=2, delta=4/27: chi = 1.17e+08 sigma
+       r^2=2, delta=2/81: chi = 2.26e+08 sigma
+       r^2=2, delta=8/81: chi = 1.66e+08 sigma
+  A_asquoted_pole_top    down   best 5 of 54 pairs (chi in sigma, r^2, delta): 17.6 (6, 4/27); 24.1 (6, 4/25); 93.2 (2, 4/27); 93.5 (2, 4/25); 110 (6, 2/27)
+       r^2=2, delta=2/9: chi = 159 sigma
+       r^2=2, delta=2/27: chi = 125 sigma
+       r^2=2, delta=4/27: chi = 93.2 sigma
+       r^2=2, delta=2/81: chi = 160 sigma
+       r^2=2, delta=8/81: chi = 110 sigma
+  A_asquoted_pole_top    up     best 5 of 54 pairs (chi in sigma, r^2, delta): 162 (6, 2/27); 167 (6, 2/81); 193 (6, 8/81); 309 (2, 2/81); 324 (6, 4/27)
+       r^2=2, delta=2/9: chi = 547 sigma
+       r^2=2, delta=2/27: chi = 373 sigma
+       r^2=2, delta=4/27: chi = 465 sigma
+       r^2=2, delta=2/81: chi = 309 sigma
+       r^2=2, delta=8/81: chi = 405 sigma
+  MZ2_msbar_top          lepton best 5 of 54 pairs (chi in sigma, r^2, delta): 452 (2, 2/9); 5.93e+07 (2, 6/25); 8.22e+07 (6, 2/27); 9.43e+07 (6, 4/27); 1.04e+08 (2, 4/25)
+       r^2=2, delta=2/9: chi = 452 sigma
+       r^2=2, delta=2/27: chi = 1.87e+08 sigma
+       r^2=2, delta=4/27: chi = 1.17e+08 sigma
+       r^2=2, delta=2/81: chi = 2.26e+08 sigma
+       r^2=2, delta=8/81: chi = 1.65e+08 sigma
+  MZ2_msbar_top          down   best 5 of 54 pairs (chi in sigma, r^2, delta): 28.3 (6, 4/27); 46.6 (6, 4/25); 88.6 (6, 2/27); 116 (2, 4/27); 116 (2, 4/25)
+       r^2=2, delta=2/9: chi = 170 sigma
+       r^2=2, delta=2/27: chi = 139 sigma
+       r^2=2, delta=4/27: chi = 116 sigma
+       r^2=2, delta=2/81: chi = 168 sigma
+       r^2=2, delta=8/81: chi = 128 sigma
+  MZ2_msbar_top          up     best 5 of 54 pairs (chi in sigma, r^2, delta): 123 (6, 8/81); 129 (6, 2/27); 169 (6, 2/81); 180 (6, 4/27); 193 (6, 4/25)
+       r^2=2, delta=2/9: chi = 234 sigma
+       r^2=2, delta=2/27: chi = 224 sigma
+       r^2=2, delta=4/27: chi = 228 sigma
+       r^2=2, delta=2/81: chi = 224 sigma
+       r^2=2, delta=8/81: chi = 225 sigma
+
+== 6. r = sqrt2 forced for every kind (after the fact): scan delta over [0, 2 pi); best delta and the miss of the two ratios (sigma). Local minima list.
+  A_asquoted_pole_top    lepton best local minima (delta, chi in sigma): (1.87217, 23.8); (4.41101, 23.8); (0.31196, 8.49e+03)  (delta mod 2pi/3 = 1.87217)
+  A_asquoted_pole_top    down   best local minima (delta, chi in sigma): (6.13026, 93.2); (0.15292, 93.2); (1.94147, 93.2)  (delta mod 2pi/3 = 1.94147)
+  A_asquoted_pole_top    up     best local minima (delta, chi in sigma): (2.09440, 278); (4.18879, 278); (0.26629, 595)  (delta mod 2pi/3 = 2.09440)
+  MZ2_msbar_top          lepton best local minima (delta, chi in sigma): (1.87217, 23.9); (4.41101, 23.9); (0.31196, 8.51e+03)  (delta mod 2pi/3 = 1.87217)
+  MZ2_msbar_top          down   best local minima (delta, chi in sigma): (1.94291, 116); (0.15149, 116); (6.13170, 116)  (delta mod 2pi/3 = 1.94291)
+  MZ2_msbar_top          up     best local minima (delta, chi in sigma): (0.04622, 223); (6.23697, 223); (2.04818, 223)  (delta mod 2pi/3 = 0.04622)
+
+== 7. neutrinos: normal ordering; r = sqrt2; m_k = A^2 s_k^2; the ratio R = dm21^2/dm32^2 is the one prediction; A^2 from dm32^2 (guide)
+  PDG (S067, NuFIT-like average, normal-ordering dm32^2 entry): dm21^2 = 7.5964e-05 +- 1.69e-06 eV^2; dm32^2 = 2.44480e-03 +- 2.33e-05 eV^2; R = 0.03107 +- 0.00075
+  delta = 2/9    : R_pred = 0.00355 (measured 0.03107; -36.5 sigma); masses (eV) 1.424e-05, 0.002945, 0.04953; sum = 0.05249 eV
+  delta = 2/27   : R_pred = 0.00060 (measured 0.03107; -40.4 sigma); masses (eV) 0.000355, 0.001265, 0.04946; sum = 0.05108 eV
+  delta = 4/27   : R_pred = 0.00162 (measured 0.03107; -39.1 sigma); masses (eV) 0.0001236, 0.001993, 0.04949; sum = 0.0516 eV
+  delta = 2/81   : R_pred = 0.00018 (measured 0.03107; -41 sigma); masses (eV) 0.0005865, 0.0008874, 0.04945; sum = 0.05093 eV
+  delta = 8/81   : R_pred = 0.00087 (measured 0.03107; -40.1 sigma); masses (eV) 0.0002631, 0.001485, 0.04947; sum = 0.05122 eV
+  delta = 56/225 : R_pred = 0.00459 (measured 0.03107; -35.1 sigma); masses (eV) 1.489e-06, 0.00335, 0.04956; sum = 0.05291 eV
+  delta = 6/25   : R_pred = 0.00422 (measured 0.03107; -35.6 sigma); masses (eV) 4.27e-06, 0.003211, 0.04955; sum = 0.05276 eV
+  delta = 1/4    : R_pred = 0.00464 (measured 0.03107; -35.1 sigma); masses (eV) 1.243e-06, 0.003368, 0.04956; sum = 0.05293 eV
+  delta = 4/25   : R_pred = 0.00185 (measured 0.03107; -38.8 sigma); masses (eV) 9.832e-05, 0.00213, 0.04949; sum = 0.05172 eV
+  after the fact: delta (r = sqrt2) giving R = measured: 0.48079, 1.61358, 2.57516, 3.70799, 4.66957, 5.80236  (6 crossings over [0, 2pi))
+     delta = 0.48079: masses (eV) 0.0003695, 0.008723, 0.05021; sum = 0.0593 eV
+     delta = 1.61358: masses (eV) 0.0003696, 0.008724, 0.05021; sum = 0.0593 eV
+     delta = 2.57516: masses (eV) 0.0003695, 0.008723, 0.05021; sum = 0.0593 eV
+     delta = 3.70799: masses (eV) 0.0003696, 0.008724, 0.05021; sum = 0.0593 eV
+     delta = 4.66957: masses (eV) 0.0003695, 0.008723, 0.05021; sum = 0.0593 eV
+     delta = 5.80236: masses (eV) 0.0003696, 0.008724, 0.05021; sum = 0.0593 eV
+  guide: normal ordering needs sum >= 0.0587 eV (from the measured dm^2 alone); cosmological bound ~0.12 eV (Planck+BAO, from memory), tighter (~0.07) in some recent analyses (from memory).
+  free lightest mass m1: for each m1 the three masses are fixed; (r^2, delta) from exact inversion (a line in the plane); where r^2 = 2:
+     m1 = 0 eV: masses [0.      0.00872 0.05021], Q = 0.5848, r^2 = 1.509, delta = 0.4276
+     m1 = 0.001 eV: masses [0.001   0.00877 0.05022], Q = 0.4915, r^2 = 0.949, delta = 0.3213
+     m1 = 0.01 eV: masses [0.01    0.01327 0.05119], Q = 0.3821, r^2 = 0.293, delta = 0.1103
+     m1 = 0.03 eV: masses [0.03    0.03124 0.05849], Q = 0.3419, r^2 = 0.051, delta = 0.0459
+
+== 5b. exact-inversion values against the pre-named values (r^2 list, delta list): sigma from the MC errors alone; and the SPREAD over the six variants (the scheme/running systematic, which is far larger)
+  down: r^2 over variants 2.391 .. 2.480; delta 0.1006 .. 0.1096; Q 0.7318 .. 0.7467 (MC errors are 1e-4 to 1e-3)
+     A_asquoted_pole_top    r^2 = 2.3911+-0.0040; nearest named r^2 = 2 (+99 sigma, +20 per cent); delta = 0.10959+-0.00061; nearest named delta = 8/81 = 0.09877 (+17.8 sigma)
+     MZ2_msbar_top          r^2 = 2.4802+-0.0038; nearest named r^2 = 2 (+125 sigma, +24 per cent); delta = 0.10064+-0.00056; nearest named delta = 8/81 = 0.09877 (+3.4 sigma)
+  up: r^2 over variants 3.070 .. 3.315; delta 0.0528 .. 0.0769; Q 0.8449 .. 0.8859 (MC errors are 1e-4 to 1e-3)
+     A_asquoted_pole_top    r^2 = 3.0929+-0.0015; nearest named r^2 = 2 (+722 sigma, +55 per cent); delta = 0.07451+-0.00016; nearest named delta = 2/27 = 0.07407 (+2.7 sigma)
+     MZ2_msbar_top          r^2 = 3.3114+-0.0036; nearest named r^2 = 2 (+364 sigma, +66 per cent); delta = 0.05315+-0.00033; nearest named delta = 2/27 = 0.07407 (-63.9 sigma)
+  distance of the fitted (r^2, delta) to the nearest of the 54 named pairs, in per cent of the fitted values (r^2 and delta each):
+     down A_asquoted_pole_top   : nearest pair (r^2 = 2, delta = 8/81), 19 per cent away in the combined relative distance
+     down MZ2_msbar_top         : nearest pair (r^2 = 2, delta = 8/81), 19 per cent away in the combined relative distance
+     up A_asquoted_pole_top   : nearest pair (r^2 = 2, delta = 2/27), 35 per cent away in the combined relative distance
+     up MZ2_msbar_top         : nearest pair (r^2 = 2, delta = 2/27), 56 per cent away in the combined relative distance
+
+== 7b. neutrinos, r = sqrt2 with the lightest square root negative (the form allows a negative sqrt(m): Koide's Q = 2/3 holds for the SIGNED roots only)
+  fitted delta_nu = 0.48079 (+- 0.00329 from R's error), i.e. 2.164 x 2/9; nearest named delta: 
+  sign (+,-,+) (k=1 lightest negative), r^2 = 2 at m1 = 0.0003691 eV: delta = 0.4808; masses 0.0003691, 0.008724, 0.05021 eV; sum = 0.0593 eV
+  all-positive roots: r^2 <= 1.51 for every m1 (Koide Q <= 0.585) so r = sqrt2 needs the negative root.
+
+== 5c. the best named pair per kind in plain per cent: predicted against measured mass ratios (m2/m1, m3/m2)
+  A_asquoted_pole_top    down  best named pair by log miss: r^2 = 6, delta = 4/25: ratios predicted 18.02, 39.04; measured 19.77, 45.06
+  A_asquoted_pole_top    up    best named pair by log miss: r^2 = 6, delta = 8/81: ratios predicted 1986, 64.52; measured 589.3, 135.6
+  MZ2_msbar_top          down  best named pair by log miss: r^2 = 6, delta = 4/27: ratios predicted 26.54, 42.59; measured 19.77, 52.7
+  MZ2_msbar_top          up    best named pair by log miss: r^2 = 6, delta = 8/81: ratios predicted 1986, 64.52; measured 516.2, 258.7
+
+== 8. a fourth copy at the centre (cos term absent): sqrt(m_4) = A, m_4 = A^2 = (sum sqrt m / 3)^2
+  as quoted            lepton m_4 = A^2 = 313.85 +- 0.012 MeV
+  as quoted            down   m_4 = A^2 = 650.35 +- 1 MeV
+  as quoted            up     m_4 = A^2 = 22761 +- 33 MeV
+  M_Z 2-loop, top run  lepton m_4 = A^2 = 313.85 +- 0.012 MeV
+  M_Z 2-loop, top run  down   m_4 = A^2 = 438.76 +- 0.69 MeV
+  M_Z 2-loop, top run  up     m_4 = A^2 = 21458 +- 2.3e+02 MeV
+  ratio A^2 (down)/A^2 (lepton), A^2 (up)/A^2 (down) as quoted: 2.072, 34.998

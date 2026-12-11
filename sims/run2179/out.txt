@@ -1,0 +1,274 @@
+== 0. the 20 nucleon roots in the four blocks (Y, T3, the places' four, colour)
+OK   0 Y and T3 of the nucleon roots: <a, s5> = 3 for all 20, <a, c> = +1 (proton roots), -1 (neutron roots); |s5|^2 = 30, |c|^2 = 2, <s5, c> = 0; no colour part (product 0 with the six gluons)
+OK   0 the places' block: <w_S, w_T> = 6/5 (same slot), 1/5 (one place shared), -4/5 (disjoint), the same for both kinds: P_S = y + t + w_S, N_S = y - t + w_S | {(2, 12): 40, (1, 2): 240, (0, -8): 120}
+OK   0 RANKS: all 20 nucleon roots span 6 dimensions; one kind alone 5; the places' block 4; nucleon roots with the five places still 6 | (6, 5, 4, 6)
+OK   0 the tick's overlap of days B(a,b) = sum_t g_t(a) g_t(b) = G_Y + 15 G_T3 + 6 G_places on nucleon roots (CRY-1910): 6<a,b> + 3 like kinds, 6<a,b> - 6 unlike
+
+== 1. V(C) = det[<a_i,a_j>] for every orbit of sets, A <= 8 (S_5; S_5 x Z_2 at N = Z)
+OK   1 V > 0 iff rank = A; V <= 2^A with equality iff all products are 0 (Hadamard), on every orbit
+OK   1 P1: EVERY set of 7 or 8 nucleon roots has V = 0 (rank <= 6): all orbits of A = 7, 8 | {(0, 7): 4, (1, 6): 28, (2, 5): 120, (3, 4): 251, (0, 8): 2, (1, 7): 18, (2, 6): 102, (3, 5): 296, (4, 4): 236}
+   (Z,N): orbits | sets with V = 0 / all sets | max V (orbits: size,|S|^2,links,exch) | max V / 2^A | min V > 0 (orbits) | values of V {V: sets}
+   (0,1):    1 |      0 /     10 |   2 [(10, 2, 0, 0)] | 1 | 2 [(10, 2, 0, 0)] | {2: 10}
+   (0,2):    2 |      0 /     45 |   4 [(15, 4, 0, 0)] | 1 | 3 [(30, 6, 0, 1)] | {3: 30, 4: 15}
+   (1,1):    3 |      0 /    100 |   4 [(60, 4, 0, 0)] | 1 | 3 [(30, 2, 1, 0), (10, 6, 0, 1)] | {3: 40, 4: 60}
+   (0,3):    4 |      0 /    120 |   6 [(30, 8, 0, 1)] | 3/4 | 4 [(60, 10, 0, 2), (10, 12, 0, 3), (20, 12, 0, 3)] | {4: 90, 6: 30}
+   (1,2):    8 |      0 /    450 |   8 [(60, 6, 0, 0)] | 1 | 4 [(30, 4, 2, 1), (30, 6, 1, 1), (120, 6, 1, 1), (60, 10, 0, 2)] | {4: 240, 6: 150, 8: 60}
+   (0,4):    6 |     15 /    210 |   8 [(10, 14, 0, 3)] | 1/2 | 4 [(60, 18, 0, 5)] | {0: 15, 4: 60, 5: 125, 8: 10}
+   (1,3):   18 |      0 /   1200 |  12 [(60, 10, 0, 1)] | 3/4 | 4 [(60, 10, 1, 2), (60, 10, 2, 3), (120, 12, 1, 3), (60, 14, 0, 3)] | {4: 300, 5: 550, 8: 260, 9: 30, 12: 60}
+   (2,2):   19 |    105 /   2025 |  16 [(30, 8, 0, 0)] | 1 | 4 [(120, 6, 3, 2), (240, 10, 1, 2), (120, 12, 1, 3)] | {0: 105, 4: 480, 5: 840, 8: 300, 9: 30, 12: 240, 16: 30}
+   (0,5):    6 |     90 /    252 |   4 [(12, 20, 0, 5), (60, 22, 0, 6), (60, 24, 0, 7), (30, 26, 0, 8)] | 1/8 | 4 [(12, 20, 0, 5), (60, 22, 0, 6), (60, 24, 0, 7), (30, 26, 0, 8)] | {0: 90, 4: 162}
+   (1,4):   28 |    150 /   2100 |  10 [(60, 14, 1, 3), (60, 16, 0, 3), (60, 18, 0, 4)] | 5/16 | 4 [(120, 14, 1, 3), (120, 14, 2, 4), (120, 14, 2, 4), (60, 14, 3, 5)] | {0: 150, 4: 1350, 6: 420, 10: 180}
+   (2,3):   62 |    900 /   5400 |  18 [(60, 10, 1, 1), (30, 14, 0, 2)] | 9/16 | 4 [(60, 8, 4, 3), (120, 10, 2, 2), (120, 10, 2, 2), (60, 10, 3, 3)] | {0: 900, 4: 3060, 6: 630, 10: 540, 16: 180, 18: 90}
+   (0,6):    6 |    210 /    210 |   0 [] | 0 | None [] | {0: 210}
+   (1,5):   32 |    900 /   2520 |   3 [(60, 20, 1, 5), (60, 20, 2, 6), (120, 20, 2, 6), (60, 20, 3, 7)] | 3/64 | 3 [(60, 20, 1, 5), (60, 20, 2, 6), (120, 20, 2, 6), (60, 20, 3, 7)] | {0: 900, 3: 1620}
+   (2,4):  102 |   4320 /   9450 |  12 [(60, 14, 2, 3), (60, 14, 2, 3), (120, 16, 1, 3), (30, 16, 2, 4)] | 3/16 | 3 [(120, 14, 2, 3), (120, 14, 3, 4), (120, 14, 3, 4), (120, 14, 3, 4)] | {0: 4320, 3: 4680, 12: 450}
+   (3,3):   90 |   7080 /  14400 |  27 [(30, 14, 1, 2)] | 27/64 | 3 [(120, 12, 3, 3), (120, 12, 3, 3), (120, 12, 3, 3), (120, 12, 4, 4)] | {0: 7080, 3: 6570, 12: 720, 27: 30}
+   (0,7):    4 |    120 /    120 |   0 [] | 0 | None [] | {0: 120}
+   (1,6):   28 |   2100 /   2100 |   0 [] | 0 | None [] | {0: 2100}
+   (2,5):  120 |  11340 /  11340 |   0 [] | 0 | None [] | {0: 11340}
+   (3,4):  251 |  25200 /  25200 |   0 [] | 0 | None [] | {0: 25200}
+   (0,8):    2 |     45 /     45 |   0 [] | 0 | None [] | {0: 45}
+   (1,7):   18 |   1200 /   1200 |   0 [] | 0 | None [] | {0: 1200}
+   (2,6):  102 |   9450 /   9450 |   0 [] | 0 | None [] | {0: 9450}
+   (3,5):  296 |  30240 /  30240 |   0 [] | 0 | None [] | {0: 30240}
+   (4,4):  236 |  44100 /  44100 |   0 [] | 0 | None [] | {0: 44100}
+OK   1 P2 deuteron: orthogonal pair V = 4 (60 sets), linked p + n = h V = 3 (30), one slot V = 3 (10) | {'(1, 0)': (30, 3), '(0, 0)': (60, 4), '(0, 1)': (10, 3)}
+OK   1 P2 closed four: V = 16 = 2^4, and it is the ONLY orbit of (2,2) with V = 16 (30 sets)
+   tritons (size, |S|^2, links, exch, V, rank): [(60, 4, 1, 0, 6, 3), (30, 4, 2, 1, 4, 3), (60, 6, 0, 0, 8, 3), (30, 6, 1, 1, 4, 3), (120, 6, 1, 1, 4, 3), (30, 8, 0, 1, 6, 3), (60, 8, 0, 1, 6, 3), (60, 10, 0, 2, 4, 3)]
+   fours (2,2) (size, |S|^2, links, exch, V, rank): [(120, 6, 1, 0, 12, 4), (60, 6, 2, 1, 8, 4), (60, 6, 2, 1, 5, 4), (120, 6, 2, 1, 5, 4), (120, 6, 3, 2, 4, 4), (30, 8, 0, 0, 16, 4), (240, 8, 1, 1, 8, 4), (15, 8, 2, 2, 0, 3), (60, 8, 2, 2, 0, 3), (120, 8, 2, 2, 5, 4), (120, 8, 2, 2, 5, 4), (120, 10, 0, 1, 12, 4), (240, 10, 1, 2, 4, 4), (240, 10, 1, 2, 5, 4), (30, 12, 0, 2, 9, 4), (120, 12, 1, 3, 4, 4), (60, 14, 0, 3, 5, 4), (120, 14, 0, 3, 5, 4), (30, 16, 0, 4, 0, 3)]
+   five (2,3) orbits by V {V: orbits}: {0: 13, 4: 30, 6: 9, 10: 6, 16: 2, 18: 2} | six (3,3): {0: 49, 3: 37, 12: 3, 27: 1} | (2,4): {0: 51, 3: 45, 12: 6}
+   max V(5) orbits (2,3): [(60, 10, 1, 1), (30, 14, 0, 2)] | max V(6) orbits (3,3): [(30, 14, 1, 2)] (2,4): [(60, 14, 2, 3), (60, 14, 2, 3), (120, 16, 1, 3), (30, 16, 2, 4), (60, 16, 2, 4), (120, 18, 1, 4)]
+OK   1b every independent six has V = 3 k^2, k = 1, 2, 3 (a sublattice of index k in E6's root lattice, determinant 3): V = 3 means the six are a BASIS of the colourless lattice | {3: 102, 12: 9, 27: 1}
+   the best six (Li-6, V = 27, one orbit of 30): {P45 P35} V=3 products [1] x {P12 N34} V=3 products [-1] x {N25 N15} V=3 products [1]
+OK   1b the best six is three pairs at right angles to one another, each pair with product +-1 (V = 3 each: an A2): 27 = 3^3, three A2 in E6 (index 3); it holds NO closed four
+   a best five (He-5, V = 18, orbit of 60): {P45} V=2 products [] x {P23 N14} V=3 products [-1] x {N35 N25} V=3 products [1]
+   a best five (He-5, V = 18, orbit of 30): {P45 P35} V=3 products [1] x {N25 N15} V=3 products [1] x {N34} V=2 products []
+   a best six (He-6, V = 12, orbit of 60): {P45} V=2 products [] x {P23 N35 N15 N24 N14} V=6 products [0, -1, 0, -1, 1, 0, 0, 0, 1, 1]
+   a best six (He-6, V = 12, orbit of 60): {P45 P23 N35 N15 N13} V=6 products [0, 0, 0, -1, 0, -1, 0, 1, 1, 1] x {N24} V=2 products []
+   a best six (He-6, V = 12, orbit of 120): {P45} V=2 products [] x {P23 N35 N25 N34 N14} V=6 products [0, 0, 0, -1, 1, 1, 0, 0, 0, 1]
+   the closed four: {P45} V=2 products [] x {P23} V=2 products [] x {N35} V=2 products [] x {N24} V=2 products []
+   (2,3): orbits holding a closed four: 3, their V: {0: 1, 16: 2} | max V over all orbits 18
+   (2,4): orbits holding a closed four: 10, their V: {0: 6, 12: 4} | max V over all orbits 12
+   (3,3): orbits holding a closed four: 11, their V: {0: 8, 12: 3} | max V over all orbits 27
+
+   with ONE place adjoined as a member: V(C + h_k), k = 0..4, for the units
+     linked d      V =  3 | with a place: [0, 4, 4, 4, 4] (2 x V = 6 would be a place at right angles)
+     orthogonal d  V =  4 | with a place: [4, 4, 6, 6, 8] (2 x V = 8 would be a place at right angles)
+     one-slot d    V =  3 | with a place: [4, 4, 4, 6, 6] (2 x V = 6 would be a place at right angles)
+     t two links   V =  4 | with a place: [0, 0, 4, 4, 5] (2 x V = 8 would be a place at right angles)
+     t orthogonal  V =  8 | with a place: [4, 8, 8, 12, 12] (2 x V = 16 would be a place at right angles)
+     closed four   V = 16 | with a place: [0, 16, 16, 16, 16] (2 x V = 32 would be a place at right angles)
+OK   1 P2 a linked pair with its place, a closed four with its place: V = 0 (p + n = h; the four sums to 2h); no place is at right angles to a closed four | ([0, 4, 4, 4, 4], [0, 16, 16, 16, 16])
+   max over orbits and places of V(C + h)/2^(A+1): {(0, 1): '1', (0, 2): '3/4', (1, 1): '1', (0, 3): '9/16', (1, 2): '3/4', (0, 4): '5/16', (1, 3): '9/16', (2, 2): '9/16', (0, 5): '3/64', (1, 4): '3/16', (2, 3): '27/64', (0, 6): '0', (1, 5): '0', (2, 4): '0', (3, 3): '0'}
+
+== 2. R(C) = V(C) / best product over a partition into units (alpha, d, t, He-3, n, p); Fischer: R <= 1
+   nuclide: max V | best product of max V(units) [partition] | R_max | min V>0 | least product of min V>0 (units) [partition] | R_min | measured bound levels
+   H-2   :   4 |   4 [n+p] | 1      |    3 |   4 [n+p] | 3/4    | 1
+   H-3   :   8 |   8 [n+d] | 1      |    4 |   6 [n+d] | 2/3    | 1
+   He-3  :   8 |   8 [p+d] | 1      |    4 |   6 [p+d] | 2/3    | 1
+   n-4   :   8 |  16 [n+n+n+n] | 1/2    |    4 |  16 [n+n+n+n] | 1/4    | 0
+   H-4   :  12 |  16 [n+n+d] | 3/4    |    4 |   8 [n+t] | 1/2    | 0
+   He-4  :  16 |  16 [d+d] | 1      |    4 |   8 [p+t] | 1/2    | 1
+   Li-4  :  12 |  16 [p+p+d] | 3/4    |    4 |   8 [p+h] | 1/2    | 0
+   H-5   :  10 |  32 [n+n+n+d] | 5/16   |    4 |  16 [n+n+t] | 1/4    | 0
+   He-5  :  18 |  32 [n+a] | 9/16   |    4 |   8 [n+a] | 1/2    | 0
+   Li-5  :  18 |  32 [p+a] | 9/16   |    4 |   8 [p+a] | 1/2    | 0
+   n-6   :   0 |  64 [n+n+n+n+n+n] | 0      | None |  64 [n+n+n+n+n+n] | none (all V = 0) | 0
+   H-6   :   3 |  64 [n+n+n+n+d] | 3/64   |    3 |  32 [n+n+n+t] | 3/32   | 0
+   He-6  :  12 |  64 [n+n+a] | 3/16   |    3 |  16 [n+n+a] | 3/16   | 1
+   Li-6  :  27 |  64 [d+a] | 27/64  |    3 |  12 [d+a] | 1/4    | 1
+   Be-6  :  12 |  64 [p+p+a] | 3/16   |    3 |  16 [p+p+a] | 3/16   | 0
+   H-7   :   0 | 128 [n+n+n+n+n+d] | 0      | None |  64 [n+n+n+n+t] | none (all V = 0) | 0
+   He-7  :   0 | 128 [n+n+n+a] | 0      | None |  32 [n+n+n+a] | none (all V = 0) | 0
+   Li-7  :   0 | 128 [n+d+a] | 0      | None |  16 [t+a] | none (all V = 0) | 2
+   Be-7  :   0 | 128 [p+d+a] | 0      | None |  16 [h+a] | none (all V = 0) | 2
+   B-7   :   0 | 128 [p+p+p+a] | 0      | None |  32 [p+p+p+a] | none (all V = 0) | 0
+   He-8  :   0 | 256 [n+n+n+n+a] | 0      | None |  64 [n+n+n+n+a] | none (all V = 0) | 1
+   Li-8  :   0 | 256 [n+n+d+a] | 0      | None |  32 [n+t+a] | none (all V = 0) | 2
+   Be-8  :   0 | 256 [a+a] | 0      | None |  16 [a+a] | none (all V = 0) | 0
+   B-8   :   0 | 256 [p+p+d+a] | 0      | None |  32 [p+h+a] | none (all V = 0) | 1
+   C-8   :   0 | 256 [p+p+p+p+a] | 0      | None |  64 [p+p+p+p+a] | none (all V = 0) | 0
+OK   2 P4 (Fischer): R_max <= 1 for every nuclide, = 1 exactly for d, t, He-3, He-4 (and the pairs nn, pp), < 1 from A = 5 on | {'H-2': '1', 'H-3': '1', 'He-3': '1', 'He-4': '1'}
+OK   2 Fischer on every orbit with A <= 6 and every split in two: V(C1 u C2) <= V(C1) V(C2); equality iff every product between the parts is 0 (or a part is dependent) | 11346 splits
+
+== 3. other products
+   (a) permanent of the Gram (the symmetric product) and determinant, permanent of the tick's overlap B
+   nuclide: max per | best product of max per(units) | ratio | max det B | best product of max det B(units) | ratio | min det B > 0 | least product | ratio
+   H-2   :      5 |      4 [n+p] | 5/4      |       225 |       225 | 1          | 81 | 225 | 9/25
+   H-3   :     16 |     10 [n+d] | 8/5      |      2376 |      3375 | 88/125     | 432 | 1215 | 16/45
+   He-3  :     16 |     10 [p+d] | 8/5      |      2376 |      3375 | 88/125     | 432 | 1215 | 16/45
+   n-4   :     65 |     16 [n+n+n+n] | 65/16    |     16848 |     50625 | 208/625    | 7776 | 50625 | 96/625
+   H-4   :     65 |     32 [n+t] | 65/32    |     21708 |     50625 | 268/625    | 2268 | 6480 | 7/20
+   He-4  :     48 |     32 [p+t] | 3/2      |     25920 |     50625 | 64/125     | 2268 | 6480 | 7/20
+   Li-4  :     65 |     32 [p+h] | 65/32    |     21708 |     50625 | 268/625    | 2268 | 6480 | 7/20
+   H-5   :    184 |     64 [n+n+t] | 23/8     |    108864 |    759375 | 448/3125   | 11664 | 97200 | 3/25
+   He-5  :    184 |     96 [n+a] | 23/12    |    186624 |    759375 | 768/3125   | 11664 | 34020 | 12/35
+   Li-5  :    184 |     96 [p+a] | 23/12    |    186624 |    759375 | 768/3125   | 11664 | 34020 | 12/35
+   n-6   :    896 |     64 [n+n+n+n+n+n] | 14       |         0 |  11390625 | 0          | None | 11390625 | None
+   H-6   :    672 |    128 [n+n+n+t] | 21/4     |     58320 |  11390625 | 16/3125    | 58320 | 1458000 | 1/25
+   He-6  :    672 |    256 [t+t] | 21/8     |    233280 |  11390625 | 64/3125    | 58320 | 186624 | 5/16
+   Li-6  :    896 |    256 [t+h] | 7/2      |    524880 |  11390625 | 144/3125   | 58320 | 183708 | 20/63
+   Be-6  :    672 |    256 [h+h] | 21/8     |    233280 |  11390625 | 64/3125    | 58320 | 186624 | 5/16
+   H-7   :   3136 |    256 [n+n+n+n+t] | 49/4     |         0 | 170859375 | 0          | None | 21870000 | None
+   He-7  :   3112 |    512 [n+t+t] | 389/64   |         0 | 170859375 | 0          | None | 2799360 | None
+   Li-7  :   3136 |    768 [t+a] | 49/12    |         0 | 170859375 | 0          | None | 979776 | None
+   Be-7  :   3136 |    768 [h+a] | 49/12    |         0 | 170859375 | 0          | None | 979776 | None
+   B-7   :   3112 |    512 [p+h+h] | 389/64   |         0 | 170859375 | 0          | None | 2799360 | None
+   He-8  :  14064 |   1024 [n+n+t+t] | 879/64   |         0 | 2562890625 | 0          | None | 41990400 | None
+   Li-8  :  14064 |   1536 [n+t+a] | 293/32   |         0 | 2562890625 | 0          | None | 14696640 | None
+   Be-8  :  14064 |   2304 [a+a] | 293/48   |         0 | 2562890625 | 0          | None | 5143824 | None
+   B-8   :  14064 |   1536 [p+h+a] | 293/32   |         0 | 2562890625 | 0          | None | 14696640 | None
+   C-8   :  14064 |   1024 [p+p+h+h] | 879/64   |         0 | 2562890625 | 0          | None | 41990400 | None
+OK   3a P5 (Lieb): the best permanent is at least the best product over units for every nuclide, strictly larger for all with A >= 2 | {}
+OK   3a P6: det B never exceeds the product over units (Fischer again) | {'H-2': '1'}
+
+   (b) V by blocks: det(x G_Y + z G_T3 + u G_places) = sum V_abc x^a z^b u^c (a, b <= 1, c <= 4); V = value at (1,1,1), det B at (1,15,6)
+     linked d       (size  30, links 1, exch 0): 4*u**2/5 + 6*u*x/5 + 2*u*z/5 + 3*x*z/5   -> V = 3, det B = 81
+     orthogonal d   (size  60, links 0, exch 0): 7*u**2/5 + 3*u*x/5 + 7*u*z/5 + 3*x*z/5   -> V = 4, det B = 189
+     one-slot d     (size  10, links 0, exch 1): 12*u*z/5 + 3*x*z/5   -> V = 3, det B = 225
+     t two links    (size  30, links 2, exch 1): 2*u**3/5 + 21*u**2*x/10 + 3*u**2*z/10 + 6*u*x*z/5   -> V = 4, det B = 432
+     t orthogonal   (size  60, links 0, exch 0): 4*u**3/5 + 6*u**2*x/5 + 18*u**2*z/5 + 12*u*x*z/5   -> V = 8, det B = 2376
+     closed four    (size  30, links 0, exch 0): 32*u**3*z/5 + 48*u**2*x*z/5   -> V = 16, det B = 25920
+     best five      (size  60, links 1, exch 1): 3*u**4*x/2 + 9*u**4*z/10 + 78*u**3*x*z/5   -> V = 18, det B = 69984
+     best five      (size  30, links 0, exch 2): 3*u**4*x/2 + 81*u**4*z/10 + 42*u**3*x*z/5   -> V = 18, det B = 186624
+     best six (3,3) (size  30, links 1, exch 2): 27*u**4*x*z   -> V = 27, det B = 524880
+     best six (2,4) (size  60, links 2, exch 3): 12*u**4*x*z   -> V = 12, det B = 233280
+     best six (2,4) (size  60, links 2, exch 3): 12*u**4*x*z   -> V = 12, det B = 233280
+OK   3b the block polynomial gives V at (1,1,1) and det B at (1,15,6) on the sets shown
+OK   3b P6: for every independent six, det B = 15 x 6^4 x V (all three blocks full: 1 + 1 + 4) | 112
+
+   the places' block alone: determinants of G_places on sets of four (as 10^4 x det, and det)
+     four slots as edges on the five places, degrees (2, 2, 2, 1, 1): {det: how many} {'0': 10, '1/5': 60}
+     four slots as edges on the five places, degrees (2, 2, 2, 2): {det: how many} {'0': 15}
+     four slots as edges on the five places, degrees (3, 2, 1, 1, 1): {det: how many} {'1/5': 60}
+     four slots as edges on the five places, degrees (3, 2, 2, 1): {det: how many} {'4/5': 60}
+     four slots as edges on the five places, degrees (4, 1, 1, 1, 1): {det: how many} {'9/5': 5}
+     the closed four [0, 7, 11, 15]: slots [(3, 4), (1, 2), (2, 4), (1, 3)] (a ring of four on four places), det in the places' block = 0, rank there = 3
+OK   3b P7: every 5 x 5 determinant in the places' block is 0 (rank 4), AND the closed four's own 4 x 4 determinant there is 0 (rank 3: w12 + w34 = w13 + w24): the four is NOT a basis of the places' block
+     the 19 orbits of fours (2,2): {(V, det in the places' block): orbits} {(12, '1/5'): 1, (8, '0'): 1, (5, '0'): 4, (5, '1/5'): 2, (4, '1/5'): 1, (16, '0'): 1, (8, '1/5'): 1, (0, '0'): 3, (12, '4/5'): 1, (4, '0'): 2, (5, '4/5'): 1, (9, '9/5'): 1}
+
+   (d) two units in ONE E8: ratio V(C1 u C2) / (V(C1) V(C2)) = prod sin^2(principal angles between the spans); 1 = independent of each other, 0 = collapsed
+     closed four + n   : {ratio: placements} {'0': 2, '1/2': 6}
+     closed four + p   : {ratio: placements} {'0': 2, '1/2': 6}
+     closed four + nn  : {ratio: placements} {'0': 16, '1/4': 8, '3/16': 4}
+     closed four + d   : {ratio: placements} {'0': 40, '1/4': 8, '3/16': 16}
+          by the deuteron's own kind (links, exch):  {"('0', (0, 0))": 24, "('0', (0, 1))": 6, "('0', (1, 0))": 10, "('1/4', (1, 0))": 8, "('3/16', (0, 0))": 16}
+     closed four + t   : {ratio: placements} {'0': 224}
+     closed four + He-3: {ratio: placements} {'0': 224}
+     closed four + four: {ratio: placements} {'0': 749, 'X dependent': 35}
+OK   3d P8: a closed four with a triton, He-3 or a second four in one E8 is ALWAYS collapsed (ratio 0: seven or eight in six dimensions); with a deuteron the ratio is never 1 (no deuteron at right angles to a four) | {'0': 40, '3/16': 16, '1/4': 8}
+     d + d (ordered placements, both independent): {ratio: placements} {'0': 420, '1/4': 240, '5/16': 1080, '1/3': 1200, '5/12': 1680, '4/9': 480, '1/2': 480, '5/9': 600, '9/16': 120, '2/3': 720, '3/4': 720, '1': 360}
+     d + t (ordered placements, both independent): {ratio: placements} {'0': 5400, '1/8': 960, '1/6': 3540, '3/16': 240, '2/9': 2760, '1/4': 8220, '5/16': 480, '1/3': 5100, '3/8': 900, '5/12': 1500, '1/2': 780, '5/9': 420, '9/16': 240, '5/8': 840, '2/3': 600, '3/4': 240, '1': 180}
+     t + t (ordered placements, both independent): {ratio: placements} {'0': 51840, '3/64': 960, '1/16': 4800, '1/12': 6360, '3/32': 8160, '1/8': 22680, '3/16': 13440, '1/4': 1560, '1/3': 1440, '3/8': 1080, '1/2': 1080}
+     t + He-3 (ordered placements, both independent): {ratio: placements} {'0': 63720, '3/64': 840, '1/16': 4800, '1/12': 8400, '3/32': 8160, '1/8': 23700, '3/16': 13710, '1/4': 2640, '1/3': 1200, '3/8': 1200, '27/64': 120, '1/2': 960, '3/4': 150}
+
+== 4. counts: sets, orbits, independent sets; their logs against the fitted formula's kind bits and the measured separation energies (a GUIDE)
+   (Z,N): sets = C(10,Z) C(10,N) | log2 | orbits | independent sets (V > 0) | sets at max V | kind bits log2 C(A,A/2) - log2 C(A,Z) | the same on sets: max over isobars of log2 sets - log2 sets
+   (0,1):     10 |  3.32 |    1 |     10 |    10 | 0.349 | 0.000
+   (0,2):     45 |  5.49 |    2 |     45 |    15 | 1.000 | 1.152
+   (1,1):    100 |  6.64 |    3 |    100 |    60 | 0.000 | 0.000
+   (0,3):    120 |  6.91 |    4 |    120 |    30 | 1.764 | 1.907
+   (1,2):    450 |  8.81 |    8 |    450 |    60 | 0.179 | 0.000
+   (0,4):    210 |  7.71 |    6 |    195 |    10 | 2.585 | 3.269
+   (1,3):   1200 | 10.23 |   18 |   1200 |    60 | 0.585 | 0.755
+   (2,2):   2025 | 10.98 |   19 |   1920 |    30 | 0.000 | 0.000
+   (0,5):    252 |  7.98 |    6 |    162 |   162 | 3.442 | 4.421
+   (1,4):   2100 | 11.04 |   28 |   1950 |   180 | 1.120 | 1.363
+   (2,3):   5400 | 12.40 |   62 |   4500 |    90 | 0.120 | 0.000
+   (0,6):    210 |  7.71 |    6 |      0 |     0 | 4.322 | 6.100
+   (1,5):   2520 | 11.30 |   32 |   1620 |  1620 | 1.737 | 2.515
+   (2,4):   9450 | 13.21 |  102 |   5130 |   450 | 0.415 | 0.608
+   (3,3):  14400 | 13.81 |   90 |   7320 |    30 | 0.000 | 0.000
+   (0,7):    120 |  6.91 |    4 |      0 |     0 | 5.219 | 7.714
+   (1,6):   2100 | 11.04 |   28 |      0 |     0 | 2.412 | 3.585
+   (2,5):  11340 | 13.47 |  120 |      0 |     0 | 0.827 | 1.152
+   (3,4):  25200 | 14.62 |  251 |      0 |     0 | 0.090 | 0.000
+   (0,8):     45 |  5.49 |    2 |      0 |     0 | 6.129 | 9.937
+   (1,7):   1200 | 10.23 |   18 |      0 |     0 | 3.129 | 5.200
+   (2,6):   9450 | 13.21 |  102 |      0 |     0 | 1.322 | 2.222
+   (3,5):  30240 | 14.88 |  296 |      0 |     0 | 0.322 | 0.544
+   (4,4):  44100 | 15.43 |  236 |      0 |     0 | 0.000 | 0.000
+   kind bits against the same shortfall counted on sets of roots, 71 nuclides A <= 16: rank correlation 0.942; ratio (sets / formula) min 0.00 max 4.78 over those with N != Z
+   measured neutron separation energy against the step of log2(sets) = log2((11 - N)/N): 63 nuclides, rank correlation 0.35; proton: 61, 0.48
+   along each element, neighbouring isotopes: the log count's step always falls with N; the measured separation energy falls in 26 of 53 steps (the rest are the odd-even rises)
+
+== 5. the criteria (fixed in predictions.md), bound / unbound, against the measured table (run 2174's loader); A = 1 bound by all
+   nuclide   K1   K2   K3   K4   K5   K6   K7  R12 none   measured bound levels
+   n-1        b    b    b    b    b    b    b    b    b      1
+   H-1        b    b    b    b    b    b    b    b    b      1
+   H-2        b    b    .    b    b    b    b    b    .      1
+   H-3        b    b    .    b    b    b    b    b    .      1
+   He-3       b    b    .    b    b    b    b    b    .      1
+   n-4        .    b    .    b    b    .    b    .    .      0
+   H-4        .    b    .    b    b    .    b    .    .      0
+   He-4       b    b    .    b    b    b    b    b    .      1
+   Li-4       .    b    .    b    b    .    b    .    .      0
+   H-5        .    b    .    b    b    .    b    .    .      0
+   He-5       .    b    .    b    b    b    b    .    .      0
+   Li-5       .    b    .    b    b    b    b    .    .      0
+   n-6        .    .    .    .    b    .    .    .    .      0
+   H-6        .    b    .    b    b    .    b    .    .      0
+   He-6       .    b    .    b    b    b    b    .    .      1
+   Li-6       .    b    .    b    b    b    b    .    .      1
+   Be-6       .    b    .    b    b    b    b    .    .      0
+   H-7        .    .    .    .    b    .    .    .    .      0
+   He-7       .    .    .    .    b    .    .    .    .      0
+   Li-7       .    .    .    .    b    .    .    .    .      2
+   Be-7       .    .    .    .    b    .    .    .    .      2
+   B-7        .    .    .    .    b    .    .    .    .      0
+   He-8       .    .    .    .    b    .    .    .    .      1
+   Li-8       .    .    .    .    b    .    .    .    .      2
+   Be-8       .    .    .    .    b    .    .    .    .      0
+   B-8        .    .    .    .    b    .    .    .    .      1
+   C-8        .    .    .    .    b    .    .    .    .      0
+
+   SCORE over A<=8 (27 nuclides): hits (bound/unbound) | of the 13 bound ones | misses (b = called bound, measured unbound; u = called unbound, measured bound)
+   K1   Hadamard: some set with V = 2^A                           : 20/27 |  6 | He-6 u; Li-6 u; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u
+   K2   fits: some set with V > 0                                 : 14/27 |  8 | n-4 b; H-4 b; Li-4 b; H-5 b; He-5 b; Li-5 b; H-6 b; Be-6 b; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u
+   K3   max V beats every product of units, strictly              : 16/27 |  2 | H-2 u; H-3 u; He-3 u; He-4 u; He-6 u; Li-6 u; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u
+   K4   most linked: min V>0 below every product of units' min V>0: 14/27 |  8 | n-4 b; H-4 b; Li-4 b; H-5 b; He-5 b; Li-5 b; H-6 b; Be-6 b; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u
+   K5   permanent beats every product of units                    : 13/27 | 13 | n-4 b; H-4 b; Li-4 b; H-5 b; He-5 b; Li-5 b; n-6 b; H-6 b; Be-6 b; H-7 b; He-7 b; B-7 b; Be-8 b; C-8 b
+   K6   beside a closed four, independent (A >= 5); K1 below      : 19/27 |  8 | He-5 b; Li-5 b; Be-6 b; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u
+   K7   K4 with the tick's overlap B                              : 14/27 |  8 | n-4 b; H-4 b; Li-4 b; H-5 b; He-5 b; Li-5 b; H-6 b; Be-6 b; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u
+   R12  run 2174: one orthogonal block                            : 20/27 |  6 | He-6 u; Li-6 u; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u
+   none baseline: nothing bound                                   : 16/27 |  2 | H-2 u; H-3 u; He-3 u; He-4 u; He-6 u; Li-6 u; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u
+
+   SCORE over A<=16 (73 nuclides): hits (bound/unbound) | of the 43 bound ones | misses (b = called bound, measured unbound; u = called unbound, measured bound)
+   K1   Hadamard: some set with V = 2^A                           : 36/73 |  6 | 37 misses: He-6 u; Li-6 u; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u; Li-9 u; Be-9 u; C-9 u; Be-10 u; B-10 u ...
+   K2   fits: some set with V > 0                                 : 30/73 |  8 | 43 misses: n-4 b; H-4 b; Li-4 b; H-5 b; He-5 b; Li-5 b; H-6 b; Be-6 b; Li-7 u; Be-7 u; He-8 u; Li-8 u ...
+   K3   max V beats every product of units, strictly              : 32/73 |  2 | 41 misses: H-2 u; H-3 u; He-3 u; He-4 u; He-6 u; Li-6 u; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u; Li-9 u ...
+   K4   most linked: min V>0 below every product of units' min V>0: 30/73 |  8 | 43 misses: n-4 b; H-4 b; Li-4 b; H-5 b; He-5 b; Li-5 b; H-6 b; Be-6 b; Li-7 u; Be-7 u; He-8 u; Li-8 u ...
+   K6   beside a closed four, independent (A >= 5); K1 below      : 35/73 |  8 | 38 misses: He-5 b; Li-5 b; Be-6 b; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u; Li-9 u; Be-9 u; C-9 u; Be-10 u ...
+   K7   K4 with the tick's overlap B                              : 30/73 |  8 | 43 misses: n-4 b; H-4 b; Li-4 b; H-5 b; He-5 b; Li-5 b; H-6 b; Be-6 b; Li-7 u; Be-7 u; He-8 u; Li-8 u ...
+   none baseline: nothing bound                                   : 32/73 |  2 | 41 misses: H-2 u; H-3 u; He-3 u; He-4 u; He-6 u; Li-6 u; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u; Li-9 u ...
+   (K5, the permanent, is not carried above A = 8: by Lieb's inequality it calls every nuclide bound; R12 above A = 8 calls nothing bound, as K1.)
+
+   THE ONE QUESTION: lithium (Li-6, Li-7) bound with A = 5 (He-5, Li-5) and Be-8 unbound?
+     K1   Li-6 unbound, Li-7 unbound | He-5 unbound, Li-5 unbound | Be-8 unbound  ->  no
+     K2   Li-6 bound, Li-7 unbound | He-5 bound, Li-5 bound | Be-8 unbound  ->  no
+     K3   Li-6 unbound, Li-7 unbound | He-5 unbound, Li-5 unbound | Be-8 unbound  ->  no
+     K4   Li-6 bound, Li-7 unbound | He-5 bound, Li-5 bound | Be-8 unbound  ->  no
+     K5   Li-6 bound, Li-7 bound | He-5 bound, Li-5 bound | Be-8 bound  ->  no
+     K6   Li-6 bound, Li-7 unbound | He-5 bound, Li-5 bound | Be-8 unbound  ->  no
+     K7   Li-6 bound, Li-7 unbound | He-5 bound, Li-5 bound | Be-8 unbound  ->  no
+     R12  Li-6 unbound, Li-7 unbound | He-5 unbound, Li-5 unbound | Be-8 unbound  ->  no
+     none Li-6 unbound, Li-7 unbound | He-5 unbound, Li-5 unbound | Be-8 unbound  ->  no
+
+== 6. ranks: where the four and the six come from
+OK   6 the 72 colourless roots (E6: rank 6) = 30 + 2 + 40: the 20 movers with the +-5 places are a closed, connected system of 30 roots of rank 5 (an A5), at right angles to the changer (A1); the rest are the 20 nucleon and 20 lepton roots
+OK   6 P10: the 20 colourless roots with T3 = +1/2 (10 proton roots and the 10 opposites of neutron roots) are the 20 weights of Lambda^3(6), six = the origin and the five places (h_k = e_k - e_0): a proton root is a triple of places, minus a neutron root a pair of places with the origin; so nucleon and lepton roots are (20, 2) of A5 x A1
+OK   6 the largest set of mutually orthogonal roots: among the 20 nucleon roots 4 (the closed four); among nucleon roots and places 4; in the A5 of movers and places 3; in ALL 72 colourless roots (E6) 4; in E8 8. So V = 2^A stops at A = 4 because E6 holds no five roots at right angles | (4, 4, 3, 4, 8)
+   ranks: one slot (p and n) 2 | one kind 5 | all nucleon roots 6 | with places and movers 6 | with the changer 6 | all colourless 6 | with colour 8
+   blocks: Y 1 + T3 1 + places 4 + colour 2 = 8;  A1 (changer) 1 + A5 (Y and the places) 5 + A2 (colour) 2 = 8;  nucleon roots use 1 + 1 + 4 = 6, one kind 5 (Y + T3 enter only together)
+   dimensions of the exterior powers of the six: 1, 6, 15, 20, 15, 6, 1: twenty is Lambda^3(6), a COUNT of weights; no rank here is 20
+   independent sixes (V > 0) / all sets, by (Z,N): {(0, 6): (0, 210), (1, 5): (1620, 2520), (2, 4): (5130, 9450), (3, 3): (7320, 14400)} | independent fives: {(0, 5): (162, 252), (1, 4): (1950, 2100), (2, 3): (4500, 5400)}
+
+   eight places (five and the added three; the two eights of CRY-1867)
+     eight 0: roots with three products 1 and five 0: 56 {'Q': 15, 'd^c': 30, 'W': 1, 'p': 10} | rank 8 | rank at right angles to the sum of the eight: 7 | largest orthogonal set: 7, as triples of places [(0, 5, 6), (1, 4, 6), (3, 6, 7), (1, 5, 7), (0, 4, 7), (0, 1, 3), (3, 4, 5)]
+              grade <a, s8>/3 of the 20 nucleon roots: {'1': 10, '2': 10} | all roots of grade 1: 56, largest orthogonal set among them: 7
+OK   6 P10 eight places: 56 roots are triples of the eight (Lambda^3), rank 8 (7 at right angles to the sum); the largest orthogonal set is 7 = 2^7: seven triples on seven places, two sharing exactly one: a Fano plane | (56, 8, 7)
+     eight 1: roots with three products 1 and five 0: 56 {'d^c': 30, 'n': 10, 'Q': 15, 'W': 1} | rank 8 | rank at right angles to the sum of the eight: 7 | largest orthogonal set: 7, as triples of places [(2, 3, 4), (0, 1, 2), (2, 5, 6), (1, 3, 6), (0, 4, 6), (0, 3, 5), (1, 4, 5)]
+              grade <a, s8>/3 of the 20 nucleon roots: {'2': 10, '1': 10} | all roots of grade 1: 56, largest orthogonal set among them: 7
+   the chain of largest orthogonal sets (largest A with V = 2^A): nucleon roots at five places 4 (in E6: 4) -> triples of eight places 7 -> E8 8;  of ranks: 2 (one slot), 5 (one kind), 6 (nucleon roots; E6), 8 (E8)
+
+checks: 23, failing: 0 []   (12 s)

@@ -1,0 +1,11 @@
+<local-path>:76: RuntimeWarning: invalid value encountered in divide
+  sin = rc / r
+labels: 119s  M=12.3562 J=20.3259 J/M fit 1.64499 source 1.64524 exponent -2.9934 (raw -3.124)
+gamma {'gamma': 0.001, 'ell_fit': 10.643547274016003, 'ell_continuum': 12.909944487358056, 'ell_lattice_1d': 12.906715628958061, 'Wphi_r10': 0.08426118278076153, 'seconds': 122.26548379193991}
+gamma {'gamma': 0.003, 'ell_fit': 7.106061415174085, 'ell_continuum': 7.453559924999299, 'ell_lattice_1d': 7.447962618270112, 'Wphi_r10': 0.06553411086010816, 'seconds': 109.30699891690165}
+gamma {'gamma': 0.01, 'ell_fit': 4.052376825753258, 'ell_continuum': 4.08248290463863, 'ell_lattice_1d': 4.072233131003329, 'Wphi_r10': 0.036158835202325074, 'seconds': 146.44602062553167}
+gamma {'gamma': 0.03, 'ell_fit': 2.336712960068962, 'ell_continuum': 2.3570226039551585, 'ell_lattice_1d': 2.3391165391321804, 'Wphi_r10': 0.012768602452423733, 'seconds': 220.13602450024337}
+gamma {'gamma': 0.1, 'ell_fit': 1.2509154695455151, 'ell_continuum': 1.2909944487358056, 'ell_lattice_1d': 1.257283662357181, 'Wphi_r10': 0.0016957575902335953, 'seconds': 209.15531833283603}
+drift {'seconds': 151.611148416996, 'max_plaq_curl_tot': 0.0, 'max_plaq_curl_tick': 0.0, 'chiral_tau_max': 0.001420946671274903, 'M': 12.356282575015632} circ s<=a: [[2, np.float64(7.679999999516234), np.float64(0.004635898045619387)], [3, np.float64(17.27999999892119), np.float64(0.04125554208480457)], [4, np.float64(22.079999998631717), np.float64(0.16382057398686772)], [5, np.float64(6.719999999586041), np.float64(0.13697545529457916)], [6, np.float64(0.0), np.float64(0.0)], [7, np.float64(0.0), np.float64(0.0)]]
+sink {'seconds': 146.43586624972522, 'max_plaq_curl_tot': 0.0, 'max_plaq_curl_tick': 0.0, 'chiral_tau_max': 0.001501348817806003, 'M': 12.356138155472793} circ s<=a: [[2, np.float64(0.0), np.float64(0.0)], [3, np.float64(0.0), np.float64(0.0)], [4, np.float64(0.0), np.float64(0.0)], [5, np.float64(0.0), np.float64(6.938893903907228e-18)], [6, np.float64(0.0), np.float64(0.0)], [7, np.float64(0.0), np.float64(0.0)]]
+done in 20.4 min

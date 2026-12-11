@@ -1,0 +1,28 @@
+
+six links (plain cubic): 175616 places, 6 links a place, box 56, wave speed from the links 0.5774
+   wave after 29 ticks: roundness 0.5962  (a round shell: 0.6000);  mean distance over ticks 0.625
+   push, 100 ticks in four stretches: speed as a share of the first: 1.000  1.002  1.001  0.998;  first speed over c^2 k cot m: 0.965
+   fall, 103 ticks in six stretches: speed over law: 0.742  0.896  1.011  0.935  0.876  0.817;  off the line 0.0000
+   the heavy body's field at distance 12: spread over slope 0.31
+   lone body with its own field, 103 ticks: moved 0.00002
+
+eight links (body-centred): 43904 places, 8 links a place, box 56, wave speed from the links 1.0000
+   wave after 16 ticks: roundness 0.6074  (a round shell: 0.6000);  mean distance over ticks 1.103
+   push, 97 ticks in four stretches: speed as a share of the first: 1.000  1.020  0.937  0.556;  first speed over c^2 k cot m: 0.903
+   fall, 60 ticks in six stretches: speed over law: 0.848  0.962  0.970  0.953  0.945  0.920;  off the line 0.0004
+   the heavy body's field at distance 12: spread over slope 0.30
+   lone body with its own field, 60 ticks: moved 0.00042
+
+twelve links (face-centred): 87808 places, 12 links a place, box 56, wave speed from the links 0.8165
+   wave after 20 ticks: roundness 0.6019  (a round shell: 0.6000);  mean distance over ticks 0.893
+   push, 100 ticks in four stretches: speed as a share of the first: 1.000  0.993  0.971  0.924;  first speed over c^2 k cot m: 0.950
+   fall, 73 ticks in six stretches: speed over law: 0.616  1.121  1.029  0.972  0.949  0.824;  off the line 0.0001
+   the heavy body's field at distance 12: spread over slope 0.29
+   lone body with its own field, 73 ticks: moved 0.00012
+
+four links (diamond): 21952 places, 4 links a place, box 56, wave speed from the links 1.0000
+   wave after 16 ticks: roundness 0.6081  (a round shell: 0.6000);  mean distance over ticks 1.101
+   push, 97 ticks in four stretches: speed as a share of the first: 1.000  1.020  0.937  0.557;  first speed over c^2 k cot m: 0.903
+   fall, 60 ticks in six stretches: speed over law: 0.821  0.933  0.955  0.945  0.946  0.928;  off the line 0.0004
+   the heavy body's field at distance 12: spread over slope 0.33
+   lone body with its own field, 60 ticks: moved 0.00042

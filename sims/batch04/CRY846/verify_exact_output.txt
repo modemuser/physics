@@ -1,0 +1,13 @@
+1. Diagonal of M_hop: [1, 1, 1]
+   Characteristic polynomial diff: 0
+   tr(M) = 3, tr(M^2) - (3 + 2S) = 0, det(M) - (1 - S + 2R) = 0
+   Circulant char poly diff: 0
+2. Pure phase h = exp(i kappa F): rephasing p=(kappa,0,kappa) gives p_b - p_{b+1} = [kappa, -kappa, 0] == kappa * Fu_edges
+   Verified: both M_u and M_d become circulants under the SAME rephasing D = diag(e^{i kappa}, 1, e^{i kappa}) with delta_d -> delta_d - 2 kappa.
+3. Real shared amounts on (sqrt(2), 2/9): S_e = h0**2/2 + h1**2/2 + h2**2/2, R_e = sqrt(2)*h0*h1*h2*cos(2/3)/4
+   Lagrange critical points with nonzero product: [([-1, -1, -1], 1), ([-1, -1, 1], 1), ([-1, 1, -1], 1), ([-1, 1, 1], 1), ([1, -1, -1], 1), ([1, -1, 1], 1), ([1, 1, -1], 1), ([1, 1, 1], 1)]
+   Small deviation exact identity: (sum h^2 - 3) - 2(prod h - 1) - (2/3) sum_{b<c}(eta_b - eta_c)^2 = -eta0**2/3 - 2*eta0*eta1*eta2 - 2*eta0*eta1/3 - 2*eta0*eta2/3 - eta1**2/3 - 2*eta1*eta2/3 - eta2**2/3
+4. Edge case: if delta_e were free, real h requires only g_h >= cos(2/3) = 0.785887260776948
+5. Sign pattern h_d = (-1, -1, 1): Dd * M(1,1,1) * Dd = M(-1,-1,1) verified.
+6. Whole weighting diagonal: [c*w0 - c*w2 + w1, -c*w0 + c*w1 + w2, -c*w1 + c*w2 + w0]
+7. |1 + c F|^2 = F**2*ci**2 + F**2*cr**2 + 2*F*cr + 1 (NOT even unless Re(c) = cr = 0)

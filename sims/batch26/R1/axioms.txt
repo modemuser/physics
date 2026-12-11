@@ -1,0 +1,12 @@
+'Physics.Attach.Batch26.OneTableTwoDictionaries.weyl_conjugation_W_to_H' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.OneTableTwoDictionaries.C4_conjugated_props' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.OneTableTwoDictionaries.ring_of_five_in_old_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.OneTableTwoDictionaries.two_dictionaries_overlap_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

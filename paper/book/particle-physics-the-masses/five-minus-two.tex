@@ -1,0 +1,59 @@
+\section{Three generations as five places less the two of the joining root}\label{five-minus-two}
+
+Why three generations? Here we show how the form of a mass term gives the number three. We work in the tick's own labels. The tick carries five objects round a ring, which we call the five places $1, 2, 3, 4, X$; each is one of five roots $\chi_1, \dots, \chi_X$ whose sum is the day vector. A quark doublet, a right-handed up quark and a right-handed electron, the roots of kinds $Q$, $u^c$ and $e^c$ (a ten), each sit on one place; a right-handed down quark and a lepton doublet, the kinds $d^c$ and $L$ (a five-bar), each sit on a pair of places; and twenty roots, the movers $\chi_i - \chi_j$, carry one place to another.
+
+A mass term of the down type or of the charged leptons adds a ten $a$ at $\{k\}$, a five-bar $b$ on $\{i, j\}$ and a neutral joining root $h$ on $\{s, t\}$ to zero, and whenever it does, the five places appear once each:
+
+\[a + b + h = 0 \ \Longrightarrow\ \{k\}\cup\{i, j\}\cup\{s, t\} = \{1, 2, 3, 4, X\}.\]
+
+So one joining root on two places joins exactly the three other places: $5 - 2 = 3$. This is a theorem in Lean. The reading is that these three places are the three generations: the generations are the places not taken by the one joining root that carries an amount. The turn of three fixes exactly one pair of places, $\{4, X\}$, and with the joining root there the generations are the places 1, 2, 3 (computed exactly). Which root carries an amount is not derived, and neither is the amount.
+
+\paragraph{Where each kind sits}
+Of the 240 roots, 100 are of the ten's kinds ($Q$, $u^c$, $e^c$ and their opposites), each on one place; 100 are of the five-bar's kinds ($d^c$, $L$ and their opposites), each on a pair; 20 are movers between places, the roots of an $A_4$ on the five places; 20 are gauge roots (computed exactly) \mk{CRY-1622}. On each place there are six $Q$, three $u^c$ and one $e^c$, ten roots; on each of the ten pairs three $d^c$ and two $L$, five roots; and the tick carries place $m$ to place $m + 1$. For the kinds named, these are theorems in Lean \mk{CRY-1142, CRY-1693}. The grouping is the ten and the five-bar of $SU(5)$, here on the weights of the second $SU(5)$ inside E8.
+
+\paragraph{The rule: all five places once}
+For every ten $a$ of kind $Q$, $u^c$ or $e^c$, every five-bar $b$ of kind $d^c$ or $L$ and every neutral lepton-doublet root $h$,
+
+\[a + b + h = 0 \ \Longrightarrow\ \text{the places of } a, b, h \text{ are disjoint and together all five.}\]
+
+For a right-handed electron and a charged lepton-doublet root the converse holds root by root. For quarks it holds for multiplets and not root by root: of the 540 triples ($Q$, $d^c$, neutral root) on five different places 90 add to zero, since colour and isospin must fit as well. And for every neutral lepton-doublet root $h$ the set of places $k$ at which some ten joins through $h$ is the complement of $h$'s pair, three places. All of this is Lean \mk{CRY-1693}. A joining root makes three charged-lepton joins and nine down-type joins; a ten at $k$ never joins a five-bar that holds $k$ (computed exactly) \mk{CRY-1622}.
+
+In terms of the five $\chi$ the same count reads: the neutral lepton-doublet root on $\{i, j\}$ has product $0$ with $\chi_i$ and $\chi_j$ and $-1$ with the other three; it meets the three $\chi$ not on its pair (Lean) \mk{CRY-1681}.
+
+\paragraph{The pair that the turn of three fixes}
+The turn of three fixes exactly one pair of places, $\{4, X\}$; the turn of four fixes none; the tick carries that pair round five neighbouring pairs. With the joining root on $\{4, X\}$ the three generations are the tens at places 1, 2, 3 with the five-bars on $\{2, 3\}$, $\{1, 3\}$, $\{1, 2\}$ \mk{CRY-1622}.
+
+What is left over are the six five-bars on $\{k, 4\}$ and $\{k, X\}$ and the tens at 4 and at $X$. One single mover, $4 \to X$, pairs all of them: the five-bar on $\{k, 4\}$ with the opposite of that on $\{k, X\}$ for $k = 1, 2, 3$, and the ten at 4 with the opposite of the ten at $X$; and it has product $0$ with all 90 roots of the three generations. This is computed exactly, not Lean: a port of this step failed and was removed \mk{CRY-1622, CRY-1693}. Under this assignment the W's channels are the $3 + 9$ on places 1, 2, 3 of the section on the W \mk{CRY-1622, CRY-1573}.
+
+A second count gives the same three. The matter roots whose places lie inside a set of $k$ places number $10k + 5k(k-1)/2$, and their six anomaly sums vanish exactly for $k = 3$, for every one of the ten triples (Lean) \mk{CRY-1143, CRY-1109}. This says that three places balance; it does not say why matter should be confined to three, and the 55 roots that meet the other two places carry the whole anomaly of the five \mk{CRY-1109}.
+
+The turn of three in these labels is the product of the mirrors of the movers 1–2 and 2–3; it equals the fourth power of the turn of the families of 'Generations on a ring'. There is one such turn for each of the ten pairs and each direction, twenty in all, and nothing computed prefers a pair (computed \mk{CRY-1733}). The mover of a pair meets exactly 100 matter roots and is perpendicular to the 90 of the three and to the ten of the five-bar on the pair, for all ten pairs (computed \mk{CRY-1725}; for $\{4, X\}$ in Lean \mk{CRY-1710}). The older labels count the same three for the tens; their five-bars are on the pairs $\{1, X\}$, $\{2, X\}$, $\{3, X\}$ (computed \mk{CRY-1726}).
+
+The movers permute the five. In Lean: the reflections in the ten differences of the five $\chi$ generate exactly 120 matrices, one for each permutation of the five; each fixes every gluon and $W$ root and the day vector and keeps the form; the sixth power of the tick is the five-cycle $k \to k+1$ among them. The ten differences and their opposites are the twenty movers, roots perpendicular to every gluon and $W$ root \mk{CRY-1851}. Not in Lean: that these 120 are all the elements of the Weyl group that fix the gluon and $W$ roots and keep the five, nor the lift to root vectors \mk{CRY-1851}.
+
+The turn of three lifted to the root vectors, as the product of two lifted mover mirrors, has order 3 on all 248 (computed exactly; one sign convention of the bracket). Each ten splits as $1 + \omega + \omega^2$ on the three places, and with equal amounts on the three neutral roots of the triangle the up type is $(0, \sqrt3\,a, \sqrt3\,a)$: no circulant with a diagonal, no Koide triangle. With the amount on $\{4, X\}$ alone the down type and the leptons are $(v, v, v, 0, 0)$ on places 1, 2, 3, as before \mk{CRY-1860, CRY-1622, CRY-1704}. This is one point of the amounts and one lift; it is a lead with a first negative, and does not close the turn of three as a source of three masses \mk{CRY-1860}.
+
+\paragraph{The structure and the reading}
+Structure: the places of each kind; the rule 'all five once'; three places off the joining root's pair; the fixed pair $\{4, X\}$; the mover $4 \to X$ and what it pairs.
+
+Reading: three generations are the three places not taken by the joining root that carries an amount, and everything else pairs off through one mover and is heavy with it. Neither amount is derived, nor that the mover's is large \mk{CRY-1622}.
+
+\paragraph{What is in print}
+The five places are the five weights $t_1, \dots, t_5$ of the second $SU(5)$ in $E_8 \supset SU(5)\times SU(5)$, used in F-theory model building at a point of E8 by Heckman, Tavanfar and Vafa, by Dudas and Palti, and by Baume, Palti and Schwieger: matter of the ten at $t_i$, of the five-bar at $t_i + t_j$, singlets at $t_i - t_j$, and a term allowed when its weights add to zero. That is our one place, pair of places, movers, and the rule above \mk{CRY-1628}. The count $5 - 2 = 3$ as the number of generations we did not find in those three papers, and their usage differs: there three is set by flux, with all three generations on one curve, or by a choice of three curves; and where two weights are identified to give the top quark its term, the heavy generation sits on the identified pair, the very two the Higgs uses, not among the three left over.
+
+\paragraph{What is open}
+\begin{itemize}
+\item The amounts on the joining root and on the mover $4 \to X$.
+\item Nothing singles out one of the ten neutral lepton-doublet roots beyond the turn of three, and the turn of three does not commute with the tick \mk{CRY-1622, CRY-1693}.
+\item With the joining root on $\{4, X\}$ the up-type quarks of the three generations get no join from it; that is the section on the up type \mk{CRY-1622}.
+\item The colour triplets on $\{4, X\}$ would couple quarks to leptons \mk{CRY-1622}.
+\item Charges and day counts alone never give three: they offer 4, 6, 10, $5 + 5$ and $3 + 3 + 3 + 1$ \mk{CRY-1622}.
+\item This naming renames every five-bar against the older labels; in the older naming the same joins cross generations \mk{CRY-1665}.
+\item The tick's own labels and the standard order only.
+\item What singles out the pair: there is one turn of three for each of the ten pairs and each direction, and nothing computed prefers one \mk{CRY-1733}.
+\end{itemize}
+
+\paragraph{What is shown, and what is not}
+Proved in Lean: in the tick's own labels the roots of kinds $Q$, $u^c$ and $e^c$ sit on one of the five places and those of $d^c$ and $L$ on two; if a ten, a five-bar and a neutral lepton-doublet root add to zero their places are the five, each once, so one joining root joins the three places off its pair \mk{L CRY-1693, CRY-1142}. Computed exactly: the turn of three fixes one pair of places, $\{4, X\}$, and one single mover, from $4$ to $X$, pairs every left-over state with a partner and meets none of the 90 roots of the three generations \mk{C CRY-1622}. A reading: that three generations are the three places not taken by the joining root that carries an amount \mk{R CRY-1622}.
+
+What stays open is listed above, and the first item there is the amounts on the joining root and on the mover from $4$ to $X$ (blank 71); in the published models the number three is set by flux or by a choice of curves.

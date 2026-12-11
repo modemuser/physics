@@ -1,0 +1,31 @@
+[  3.02s] (1) 23 rings verified identically in Frame A (W) & Frame B (H0): 8 moving A=B!=0, 9 A!=B, 6 standing A=B=0; 15 unique (A,B,f) triples.
+[  3.02s] 
+(2) Scanning chi across all 9 distinct (A!=B) and A=B rings at |q| = 0.01 (directions x, xy, xyz):
+[  3.02s]   [A=B  (  1,  1) f=  2] Dirac shell check (M/2=0.30): err+=2.32e-06, err-=2.32e-06
+[  3.02s]   [A=B  ( -1, -1) f= -2] Dirac shell check (M/2=0.30): err+=2.32e-06, err-=2.32e-06
+[  3.13s]   [A!=B ( -6,  9) f=  3] min_iso_dev=7.5000e-02 (chi=1.2566), unit_err=7.4e-15; ph(pi-0.02, qx=0.01)=[-0.60037, -0.075, -0.075, -0.075, 0.00037, 0.075, 0.075, 0.075]
+[  3.23s]   [A!=B (  6, -9) f= -3] min_iso_dev=7.5000e-02 (chi=5.3407), unit_err=8.3e-15; ph(pi-0.02, qx=0.01)=[-0.60037, -0.075, -0.075, -0.075, 0.00037, 0.075, 0.075, 0.075]
+[  3.23s]   [A=B  (  2,  2) f=  4] Dirac shell check (M/2=0.30): err+=2.33e-06, err-=2.33e-06
+[  3.23s]   [A=B  ( -2, -2) f= -4] Dirac shell check (M/2=0.30): err+=2.33e-06, err-=2.33e-06
+[  3.34s]   [A!=B ( -7,  8) f=  1] min_iso_dev=7.5000e-02 (chi=3.8921), unit_err=7.7e-15; ph(pi-0.02, qx=0.01)=[-0.60004, -0.075, -0.075, -0.075, 4e-05, 0.075, 0.075, 0.075]
+[  3.46s]   [A!=B ( -8,  7) f= -1] min_iso_dev=7.5000e-02 (chi=1.0472), unit_err=7.3e-15; ph(pi-0.02, qx=0.01)=[-0.60004, -0.075, -0.075, -0.075, 4e-05, 0.075, 0.075, 0.075]
+[  3.46s]   [A=B  ( -3, -3) f= -6] Dirac shell check (M/2=0.30): err+=1.24e-06, err-=1.24e-06
+[  3.46s]   [A=B  (  3,  3) f=  6] Dirac shell check (M/2=0.30): err+=1.24e-06, err-=1.24e-06
+[  3.57s]   [A!=B (  5,-10) f= -5] min_iso_dev=7.5000e-02 (chi=3.5605), unit_err=7.7e-15; ph(pi-0.02, qx=0.01)=[-0.60104, -0.075, -0.075, -0.075, 0.00104, 0.075, 0.075, 0.075]
+[  3.67s]   [A!=B ( -5, 10) f=  5] min_iso_dev=7.5000e-02 (chi=4.1364), unit_err=7.7e-15; ph(pi-0.02, qx=0.01)=[-0.60104, -0.075, -0.075, -0.075, 0.00104, 0.075, 0.075, 0.075]
+[  3.78s]   [A!=B ( -9,  6) f= -3] min_iso_dev=7.5000e-02 (chi=1.6755), unit_err=8.5e-15; ph(pi-0.02, qx=0.01)=[-0.60037, -0.075, -0.075, -0.075, 0.00037, 0.075, 0.075, 0.075]
+[  3.88s]   [A!=B (-15, 15) f=  0] min_iso_dev=1.5000e-01 (chi=4.5379), unit_err=9.4e-15; ph(pi-0.02, qx=0.01)=[-0.6, -0.15, -0.15, -0.15, -0.0, 0.15, 0.15, 0.15]
+[  3.88s] 
+(3) Comparing M(chi) (coin angle on 8 links) vs M(m) (16-wire L/R mass swap):
+[  3.88s]   [A=B (1,1)       ] chi=pi-0.02 (m=0): gapped_at_rest=2/16; m=0.01 (chi=pi): gapped_at_rest=16/16, min|ph(q=0)|=0.3000, max_diff=0.3000
+[  3.88s]   [A!=B (-6,9)     ] chi=pi-0.02 (m=0): gapped_at_rest=2/16; m=0.01 (chi=pi): gapped_at_rest=16/16, min|ph(q=0)|=0.3000, max_diff=0.3000
+[  3.88s]   [A=-B (-15,15)   ] chi=pi-0.02 (m=0): gapped_at_rest=2/16; m=0.01 (chi=pi): gapped_at_rest=16/16, min|ph(q=0)|=0.3000, max_diff=0.3000
+[  3.88s] 
+(4) Stroboscopic day at chi = pi +- 2*pi/30 and pi +- 2*pi/60:
+[  3.88s]   [pi        ] ||D(0)-I||=4.59e-16, rest_phases=[-0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0], top2_ratio(0.01/0.005)=[2.0, 2.0]
+[  3.88s]   [pi+2pi/30 ] ||D(0)-I||=1.47e-15, rest_phases=[-0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0], top2_ratio(0.01/0.005)=[4.0, 4.0]
+[  3.88s]   [pi-2pi/30 ] ||D(0)-I||=8.89e-16, rest_phases=[-0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0], top2_ratio(0.01/0.005)=[4.0, 4.0]
+[  3.88s]   [pi+2pi/60 ] ||D(0)-I||=2.50e-01, rest_phases=[-3.1416, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0], top2_ratio(0.01/0.005)=[4.0, 1.0]
+[  3.88s]   [pi-2pi/60 ] ||D(0)-I||=2.50e-01, rest_phases=[-0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 3.1416], top2_ratio(0.01/0.005)=[4.0, 1.0]
+[  3.89s] 
+(5) Max spectral difference Frame A (W) vs g8-conjugated Frame B (H0) across ALL 23 rings (including cyclic start shift): 1.11e-15

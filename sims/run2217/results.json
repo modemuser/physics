@@ -1,0 +1,1786 @@
+{
+ "chart": {
+  "regions": {
+   "all": [
+    2540,
+    1.6874183001333452,
+    2.213374504946191,
+    0.058952199974929384
+   ],
+   "N or Z = 50": [
+    55,
+    2.6956790924306273,
+    3.2689089651855694,
+    2.6956790924306273
+   ],
+   "N or Z = 82": [
+    62,
+    2.351623386022949,
+    2.916739185976775,
+    1.919208663381904
+   ],
+   "N = 126": [
+    14,
+    1.127047252977572,
+    1.247886610778701,
+    -1.0744902697685867
+   ],
+   "A > 208": [
+    376,
+    2.2325280251990587,
+    2.645405408954078,
+    -1.9026143618652798
+   ],
+   "rare earths 150-190": [
+    512,
+    1.1099833549102676,
+    1.4295095544329526,
+    0.848030946701178
+   ],
+   "light 16-60": [
+    371,
+    2.103432906568411,
+    2.733277610522183,
+    0.08522075340747473
+   ],
+   "A < 16": [
+    56,
+    1.636096719556488,
+    1.9782489333371716,
+    -0.5506664455906828
+   ],
+   "even-even": [
+    663,
+    1.7614019364655857,
+    2.3189011556313672,
+    0.09035171053398068
+   ],
+   "odd A": [
+    1271,
+    1.6627120418323498,
+    2.1919925176156667,
+    -0.03880355834371086
+   ],
+   "odd-odd": [
+    606,
+    1.6582937183054398,
+    2.1385336886217745,
+    0.22962826156295038
+   ]
+  },
+  "half_lives": "half-lives, BEFORE: the chart, src/python/physics/nucleus.py:\n   clock: a = 5.41 on 1784 beta decays, b = 0.96, c = -31.4 on 352 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.830 on 1861 (0.805 on the 1743 given a finite time and held; mean miss there 1.34 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.859 on 2282 (0.829 on the 2055 given a finite time and held; mean miss there 1.58 powers of ten)\n   direction of beta decay right: 1838 of 1863\n   measured stable called stable: 158 of 241;  unstable called stable: 49 of 2299;  measured nuclei called not held: 170\n"
+ },
+ "T: textbook five (control)": {
+  "regions": {
+   "all": [
+    2540,
+    2.506207758700763,
+    3.5369831163388388,
+    -0.02872294385195925
+   ],
+   "N or Z = 50": [
+    55,
+    4.050685521658224,
+    5.613613634564368,
+    4.01089232698297
+   ],
+   "N or Z = 82": [
+    62,
+    4.429495513060965,
+    5.494397535042088,
+    4.429495513060965
+   ],
+   "N = 126": [
+    14,
+    5.325498954086681,
+    6.132359376936709,
+    5.325498954086681
+   ],
+   "A > 208": [
+    376,
+    3.508660698894846,
+    3.9888088897772027,
+    -1.9371087522040016
+   ],
+   "rare earths 150-190": [
+    512,
+    0.8050099598229892,
+    1.2189109672201368,
+    0.21927628708605873
+   ],
+   "light 16-60": [
+    371,
+    3.3367333314092513,
+    4.374784326491623,
+    -1.286087756372992
+   ],
+   "A < 16": [
+    56,
+    5.407027572582324,
+    8.62927127228854,
+    4.547766870790481
+   ],
+   "even-even": [
+    663,
+    2.6453188225068938,
+    3.7604519115381345,
+    0.06021126269652599
+   ],
+   "odd A": [
+    1271,
+    2.5007376503696856,
+    3.48318885052559,
+    -0.13379420198175257
+   ],
+   "odd-odd": [
+    606,
+    2.3654847758382793,
+    3.393843054552845,
+    0.09434997717332406
+   ]
+  },
+  "coef": {
+   "a_v": 15.289888340415214,
+   "a_s": 16.469649239557857,
+   "a_c": 0.6870387974442419,
+   "a_a": 22.19643432690929,
+   "a_p": 12.589597924187661
+  },
+  "nfit": 5,
+  "half_lives": "half-lives, T: textbook five (control):\n   clock: a = 5.34 on 1785 beta decays, b = 0.53, c = -17.6 on 348 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.797 on 1861 (0.769 on the 1758 given a finite time and held; mean miss there 1.43 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.778 on 2282 (0.737 on the 2090 given a finite time and held; mean miss there 1.86 powers of ten)\n   direction of beta decay right: 1831 of 1863\n   measured stable called stable: 148 of 241;  unstable called stable: 48 of 2299;  measured nuclei called not held: 150\n"
+ },
+ "a: five + s E_micro (BCS const G)": {
+  "regions": {
+   "all": [
+    2540,
+    1.9235365745858435,
+    2.74277604039827,
+    0.051650847544001934
+   ],
+   "N or Z = 50": [
+    55,
+    1.7379317842237263,
+    2.3557346380497974,
+    1.5688789191165555
+   ],
+   "N or Z = 82": [
+    62,
+    3.28056853950817,
+    3.814076764240554,
+    1.860573749259321
+   ],
+   "N = 126": [
+    14,
+    3.8055609496782057,
+    4.340287077439339,
+    3.6077162778953737
+   ],
+   "A > 208": [
+    376,
+    2.72519101269449,
+    3.7393955970499313,
+    -1.3329221657158634
+   ],
+   "rare earths 150-190": [
+    512,
+    1.3369168737485184,
+    1.6773747222698288,
+    0.325550410057339
+   ],
+   "light 16-60": [
+    371,
+    2.197569422778076,
+    3.080511967131541,
+    -0.4016937964822604
+   ],
+   "A < 16": [
+    56,
+    5.804667380783333,
+    7.706588149112328,
+    5.804667380783333
+   ],
+   "even-even": [
+    663,
+    1.9795727824388838,
+    2.908274830859927,
+    0.07418172030303367
+   ],
+   "odd A": [
+    1271,
+    1.9113698858183379,
+    2.6870073096447906,
+    -0.030996191520338088
+   ],
+   "odd-odd": [
+    606,
+    1.8877475574520708,
+    2.6710889107107376,
+    0.2003413063089163
+   ]
+  },
+  "coef": {
+   "a_v": 15.602621666017905,
+   "a_s": 17.453575240988357,
+   "a_c": 0.7099058210812924,
+   "a_a": 22.937636488715903,
+   "a_p": 4.62777543248634,
+   "s": 0.5819529419988665
+  },
+  "nfit": 6,
+  "half_lives": "half-lives, a: five + s E_micro (BCS const G):\n   clock: a = 5.21 on 1778 beta decays, b = 0.83, c = -28.0 on 351 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.784 on 1861 (0.765 on the 1793 given a finite time and held; mean miss there 1.42 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.791 on 2282 (0.766 on the 2168 given a finite time and held; mean miss there 1.82 powers of ten)\n   direction of beta decay right: 1808 of 1863\n   measured stable called stable: 152 of 241;  unstable called stable: 37 of 2299;  measured nuclei called not held: 67\n"
+ },
+ "a-Gb: five + s E_micro (const G, bound)": {
+  "regions": {
+   "all": [
+    2540,
+    1.7086216457633017,
+    2.4375131831811268,
+    0.013891545940174298
+   ],
+   "N or Z = 50": [
+    55,
+    1.3528187258812356,
+    1.5558148672558574,
+    -0.3145190265219588
+   ],
+   "N or Z = 82": [
+    62,
+    1.0648163201419316,
+    1.3522628224910251,
+    0.7170373871345367
+   ],
+   "N = 126": [
+    14,
+    0.9707437404983921,
+    1.182794958293366,
+    -0.32514020242274455
+   ],
+   "A > 208": [
+    376,
+    1.9305794601499797,
+    2.5313207061396255,
+    -1.635871231063512
+   ],
+   "rare earths 150-190": [
+    512,
+    1.4130857475688536,
+    1.5382737783682257,
+    1.396422245024973
+   ],
+   "light 16-60": [
+    371,
+    2.9025235447896467,
+    3.8189898642937727,
+    -1.0981845019910101
+   ],
+   "A < 16": [
+    56,
+    5.898796163510112,
+    7.680383336751711,
+    5.830618912959212
+   ],
+   "even-even": [
+    663,
+    1.8234303265769534,
+    2.7810147978798248,
+    0.0068482156478138975
+   ],
+   "odd A": [
+    1271,
+    1.6900763293169907,
+    2.3814988968822206,
+    -0.07186542825207741
+   ],
+   "odd-odd": [
+    606,
+    1.6219103286408751,
+    2.1322375805553886,
+    0.20146059244543332
+   ]
+  },
+  "coef": {
+   "a_v": 15.256767114223429,
+   "a_s": 16.23486270458898,
+   "a_c": 0.6894408043624007,
+   "a_a": 21.890957192872744,
+   "a_p": 5.189022128299121,
+   "s": 0.9224266701097681
+  },
+  "nfit": 6,
+  "half_lives": "half-lives, a-Gb: five + s E_micro (const G, bound):\n   clock: a = 5.33 on 1788 beta decays, b = 1.19, c = -38.9 on 351 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.798 on 1861 (0.779 on the 1788 given a finite time and held; mean miss there 1.48 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.825 on 2282 (0.805 on the 2156 given a finite time and held; mean miss there 1.69 powers of ten)\n   direction of beta decay right: 1833 of 1863\n   measured stable called stable: 169 of 241;  unstable called stable: 41 of 2299;  measured nuclei called not held: 76\n"
+ },
+ "a'-Gb: four (no delta) + s E_micro (const G, bound)": {
+  "regions": {
+   "all": [
+    2540,
+    1.728822801386294,
+    2.470956381136176,
+    0.01585691197423013
+   ],
+   "N or Z = 50": [
+    55,
+    1.2884341369884065,
+    1.486662437573494,
+    -0.22535544386064224
+   ],
+   "N or Z = 82": [
+    62,
+    1.1063346633936304,
+    1.382904558478326,
+    0.7645132117498897
+   ],
+   "N = 126": [
+    14,
+    0.9430989558732757,
+    1.1791659507551997,
+    -0.37336830607793153
+   ],
+   "A > 208": [
+    376,
+    1.9466887888911715,
+    2.538498095174181,
+    -1.6343749641427876
+   ],
+   "rare earths 150-190": [
+    512,
+    1.4710321008785034,
+    1.608230325564944,
+    1.4466959253411695
+   ],
+   "light 16-60": [
+    371,
+    2.9158862599857933,
+    3.8370974409190697,
+    -1.1036505691834322
+   ],
+   "A < 16": [
+    56,
+    6.016434643897502,
+    7.938080302171332,
+    5.946198724744127
+   ],
+   "even-even": [
+    663,
+    1.9064652313336978,
+    2.893685519678973,
+    0.4980196952951677
+   ],
+   "odd A": [
+    1271,
+    1.7001248395832558,
+    2.3844082246071756,
+    -0.08071021796396677
+   ],
+   "odd-odd": [
+    606,
+    1.5946613795983942,
+    2.1227073429471406,
+    -0.3091218061616336
+   ]
+  },
+  "coef": {
+   "a_v": 15.249724255339158,
+   "a_s": 16.20824411209151,
+   "a_c": 0.6891089623220615,
+   "a_a": 21.86750224945849,
+   "s": 0.9553028302767639
+  },
+  "nfit": 5,
+  "half_lives": "half-lives, a'-Gb: four (no delta) + s E_micro (const G, bound):\n   clock: a = 5.34 on 1811 beta decays, b = 1.16, c = -37.8 on 351 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.829 on 1861 (0.818 on the 1814 given a finite time and held; mean miss there 1.37 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.843 on 2282 (0.831 on the 2184 given a finite time and held; mean miss there 1.68 powers of ten)\n   direction of beta decay right: 1834 of 1863\n   measured stable called stable: 159 of 241;  unstable called stable: 23 of 2299;  measured nuclei called not held: 69\n"
+ },
+ "a-D: five + s E_micro (const gap)": {
+  "regions": {
+   "all": [
+    2540,
+    1.8161114317903075,
+    2.599370728181374,
+    0.02234111933302835
+   ],
+   "N or Z = 50": [
+    55,
+    1.3307774128035135,
+    1.799006707913916,
+    0.8517211577460516
+   ],
+   "N or Z = 82": [
+    62,
+    2.263630661605534,
+    2.58867260774714,
+    1.2966453972699055
+   ],
+   "N = 126": [
+    14,
+    1.394460767800524,
+    1.6647486937064142,
+    0.8858931868675199
+   ],
+   "A > 208": [
+    376,
+    2.3153920378553043,
+    3.079094186203598,
+    -1.7468478842343942
+   ],
+   "rare earths 150-190": [
+    512,
+    1.2289775950341912,
+    1.378398278250051,
+    1.0514385961426669
+   ],
+   "light 16-60": [
+    371,
+    2.966089168285282,
+    3.8423779923760946,
+    -1.0276385969507573
+   ],
+   "A < 16": [
+    56,
+    6.124249973345111,
+    7.958882412379193,
+    6.077013641934706
+   ],
+   "even-even": [
+    663,
+    1.9026735756064317,
+    2.7486514322261493,
+    0.08916498044475218
+   ],
+   "odd A": [
+    1271,
+    1.8016306054935687,
+    2.549887872660998,
+    -0.0593670128982287
+   ],
+   "odd-odd": [
+    606,
+    1.7517788061683024,
+    2.533315225386872,
+    0.12060319218592422
+   ]
+  },
+  "coef": {
+   "a_v": 15.400969072662582,
+   "a_s": 16.733852461432132,
+   "a_c": 0.6985518834993482,
+   "a_a": 22.235382446075402,
+   "a_p": 5.823393818365462,
+   "s": 0.8193565541464167
+  },
+  "nfit": 6,
+  "half_lives": "half-lives, a-D: five + s E_micro (const gap):\n   clock: a = 5.32 on 1790 beta decays, b = 0.90, c = -29.7 on 351 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.806 on 1861 (0.789 on the 1796 given a finite time and held; mean miss there 1.33 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.815 on 2282 (0.795 on the 2175 given a finite time and held; mean miss there 1.70 powers of ten)\n   direction of beta decay right: 1826 of 1863\n   measured stable called stable: 158 of 241;  unstable called stable: 33 of 2299;  measured nuclei called not held: 70\n"
+ },
+ "a-Db: five + s E_micro (const gap, bound)": {
+  "regions": {
+   "all": [
+    2540,
+    1.8412336129182814,
+    2.6573585854734927,
+    0.007211261245828852
+   ],
+   "N or Z = 50": [
+    55,
+    1.1707037515033933,
+    1.4820142933539258,
+    0.35359350282371493
+   ],
+   "N or Z = 82": [
+    62,
+    1.7891181651750758,
+    1.9830043242580964,
+    1.47494770594269
+   ],
+   "N = 126": [
+    14,
+    1.049913968596554,
+    1.2312656686981442,
+    -0.10136238662533158
+   ],
+   "A > 208": [
+    376,
+    2.151644349525573,
+    2.7333256410780153,
+    -1.8713332123091289
+   ],
+   "rare earths 150-190": [
+    512,
+    1.3349640059956847,
+    1.4639939899905965,
+    1.3289622762999298
+   ],
+   "light 16-60": [
+    371,
+    3.3401402409517456,
+    4.254445950442747,
+    -1.3420208023237115
+   ],
+   "A < 16": [
+    56,
+    6.470820966881896,
+    8.570187309446345,
+    6.324703231601457
+   ],
+   "even-even": [
+    663,
+    1.9453663305460727,
+    2.881122261629864,
+    0.07180754402137465
+   ],
+   "odd A": [
+    1271,
+    1.829639118768461,
+    2.6143677528340676,
+    -0.08218551442208713
+   ],
+   "odd-odd": [
+    606,
+    1.7516240589202539,
+    2.4861641131558945,
+    0.12403628829819581
+   ]
+  },
+  "coef": {
+   "a_v": 15.246991336504953,
+   "a_s": 16.222467359053816,
+   "a_c": 0.6885434428793976,
+   "a_a": 21.846230165758026,
+   "a_p": 6.720395754957687,
+   "s": 0.8646328632776341
+  },
+  "nfit": 6,
+  "half_lives": "half-lives, a-Db: five + s E_micro (const gap, bound):\n   clock: a = 5.36 on 1791 beta decays, b = 1.12, c = -36.8 on 351 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.817 on 1861 (0.797 on the 1781 given a finite time and held; mean miss there 1.39 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.839 on 2282 (0.819 on the 2151 given a finite time and held; mean miss there 1.66 powers of ten)\n   direction of beta decay right: 1831 of 1863\n   measured stable called stable: 163 of 241;  unstable called stable: 36 of 2299;  measured nuclei called not held: 87\n"
+ },
+ "a'-Db: four (no delta) + s E_micro (const gap, bound)": {
+  "regions": {
+   "all": [
+    2540,
+    1.8856596715164333,
+    2.7093028899447966,
+    0.009402401646431937
+   ],
+   "N or Z = 50": [
+    55,
+    1.1725010479021627,
+    1.495346467679876,
+    0.5092331107755481
+   ],
+   "N or Z = 82": [
+    62,
+    1.90424902676532,
+    2.1130415860591087,
+    1.5786800441712527
+   ],
+   "N = 126": [
+    14,
+    1.0188548764553584,
+    1.2122846513297363,
+    -0.14301020439115422
+   ],
+   "A > 208": [
+    376,
+    2.1887483960887453,
+    2.75960762825172,
+    -1.880510149291399
+   ],
+   "rare earths 150-190": [
+    512,
+    1.4036006819950844,
+    1.5753362418648689,
+    1.3894536423548756
+   ],
+   "light 16-60": [
+    371,
+    3.3698181437405585,
+    4.284898326841473,
+    -1.3604686551993186
+   ],
+   "A < 16": [
+    56,
+    6.627833694975623,
+    8.82198422561891,
+    6.495700116941035
+   ],
+   "even-even": [
+    663,
+    2.0891679854165717,
+    3.04133734823543,
+    0.7188583577894117
+   ],
+   "odd A": [
+    1271,
+    1.8429070989538454,
+    2.6184006166025138,
+    -0.09437123006334068
+   ],
+   "odd-odd": [
+    606,
+    1.752677010808938,
+    2.5034107676496054,
+    -0.5491339234685425
+   ]
+  },
+  "coef": {
+   "a_v": 15.237387668724214,
+   "a_s": 16.18749203901916,
+   "a_c": 0.6880632982235395,
+   "a_a": 21.8141034805697,
+   "s": 0.9032665011139691
+  },
+  "nfit": 5,
+  "half_lives": "half-lives, a'-Db: four (no delta) + s E_micro (const gap, bound):\n   clock: a = 5.32 on 1812 beta decays, b = 1.09, c = -35.7 on 351 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.843 on 1861 (0.834 on the 1818 given a finite time and held; mean miss there 1.31 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.854 on 2282 (0.842 on the 2186 given a finite time and held; mean miss there 1.66 powers of ten)\n   direction of beta decay right: 1831 of 1863\n   measured stable called stable: 142 of 241;  unstable called stable: 22 of 2299;  measured nuclei called not held: 74\n"
+ },
+ "a-none: five + s E_micro (no pairing)": {
+  "regions": {
+   "all": [
+    2540,
+    1.9096987856773926,
+    2.7396150703225146,
+    -0.00698722492951147
+   ],
+   "N or Z = 50": [
+    55,
+    1.3794149250437013,
+    1.6485698417021593,
+    0.42994290775848804
+   ],
+   "N or Z = 82": [
+    62,
+    1.832914695140696,
+    2.0059940132609406,
+    1.4365304099762963
+   ],
+   "N = 126": [
+    14,
+    1.1185063354619322,
+    1.3408768130486715,
+    -0.288192224422882
+   ],
+   "A > 208": [
+    376,
+    2.2171265104038547,
+    2.789941627601414,
+    -1.9380211283716757
+   ],
+   "rare earths 150-190": [
+    512,
+    1.2560276113802211,
+    1.4178768653800133,
+    1.2456978307854576
+   ],
+   "light 16-60": [
+    371,
+    3.6133842473852176,
+    4.4716110100939614,
+    -1.441634565495182
+   ],
+   "A < 16": [
+    56,
+    6.1591049004724265,
+    8.565452926267943,
+    5.765741699185405
+   ],
+   "even-even": [
+    663,
+    1.9949586495218832,
+    2.8793670795897968,
+    0.09234902439577407
+   ],
+   "odd A": [
+    1271,
+    1.9027989874409539,
+    2.7005823996765956,
+    -0.09880193236279282
+   ],
+   "odd-odd": [
+    606,
+    1.8308907886965615,
+    2.6630302263042123,
+    0.07690148768605996
+   ]
+  },
+  "coef": {
+   "a_v": 15.279654946326252,
+   "a_s": 16.356459358904136,
+   "a_c": 0.6902456662249352,
+   "a_a": 21.888057760288213,
+   "a_p": 9.576862138048478,
+   "s": 0.8183997500574928
+  },
+  "nfit": 6,
+  "half_lives": "half-lives, a-none: five + s E_micro (no pairing):\n   clock: a = 5.40 on 1796 beta decays, b = 0.95, c = -31.1 on 352 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.821 on 1861 (0.800 on the 1771 given a finite time and held; mean miss there 1.38 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.838 on 2282 (0.812 on the 2113 given a finite time and held; mean miss there 1.67 powers of ten)\n   direction of beta decay right: 1833 of 1863\n   measured stable called stable: 161 of 241;  unstable called stable: 34 of 2299;  measured nuclei called not held: 132\n"
+ },
+ "chart (refit check)": {
+  "regions": {
+   "all": [
+    2540,
+    1.685960008193135,
+    2.213601543175983,
+    0.04715622995057611
+   ],
+   "N or Z = 50": [
+    55,
+    2.688799800810747,
+    3.262800851852442,
+    2.688799800810747
+   ],
+   "N or Z = 82": [
+    62,
+    2.3391860099734494,
+    2.9078715324744744,
+    1.9017965967277448
+   ],
+   "N = 126": [
+    14,
+    1.1472021128400425,
+    1.268748199120151,
+    -1.0973531627582491
+   ],
+   "A > 208": [
+    376,
+    2.249018414638228,
+    2.6618356950680435,
+    -1.9280412310743407
+   ],
+   "rare earths 150-190": [
+    512,
+    1.1007607447046057,
+    1.4191705118177056,
+    0.8314601143368332
+   ],
+   "light 16-60": [
+    371,
+    2.103634491602791,
+    2.7334413216221467,
+    0.08406815319029784
+   ],
+   "A < 16": [
+    56,
+    1.6361968783763838,
+    1.9783514521599312,
+    -0.5508409165199627
+   ],
+   "even-even": [
+    663,
+    1.759830914358692,
+    2.3190562698343227,
+    0.07832492204463344
+   ],
+   "odd A": [
+    1271,
+    1.6617107021610473,
+    2.1926275471943324,
+    -0.05060293076453529
+   ],
+   "odd-odd": [
+    606,
+    1.6560003665743546,
+    2.1379691789651893,
+    0.21809195670065296
+   ]
+  },
+  "coef": {
+   "PAIR": 5.279949999843254,
+   "UNIT": 1.0308566799665309
+  },
+  "nfit": 2
+ },
+ "A0: chart without hand shells": {
+  "regions": {
+   "all": [
+    2540,
+    2.4250632155858627,
+    3.197804800288729,
+    -0.5125306984587494
+   ],
+   "N or Z = 50": [
+    55,
+    3.6522789603174033,
+    5.448504953200891,
+    3.3507685857852616
+   ],
+   "N or Z = 82": [
+    62,
+    4.320512913221133,
+    5.616426668996946,
+    3.8379451840866214
+   ],
+   "N = 126": [
+    14,
+    5.325454435663476,
+    6.378381924098674,
+    5.325454435663476
+   ],
+   "A > 208": [
+    376,
+    2.3985134552959706,
+    2.9118383631116718,
+    -0.5904199580314747
+   ],
+   "rare earths 150-190": [
+    512,
+    1.015669158837937,
+    1.252850676862502,
+    -0.4160575914798632
+   ],
+   "light 16-60": [
+    371,
+    3.061567366591076,
+    3.58368095067794,
+    -2.05263137887576
+   ],
+   "A < 16": [
+    56,
+    1.9168567668470036,
+    2.2833572124876333,
+    -1.2739072475864313
+   ],
+   "even-even": [
+    663,
+    2.451501442331674,
+    3.220138094254138,
+    -0.4335636908853436
+   ],
+   "odd A": [
+    1271,
+    2.4492392184317477,
+    3.21807498019767,
+    -0.6077142865096862
+   ],
+   "odd-odd": [
+    606,
+    2.3454324499924755,
+    3.129916298135997,
+    -0.3992910707498839
+   ]
+  },
+  "coef": {
+   "PAIR": 5.191613585189199,
+   "UNIT": 1.02051265819842
+  },
+  "nfit": 2,
+  "half_lives": "half-lives, A0: chart without hand shells:\n   clock: a = 5.39 on 1777 beta decays, b = 0.51, c = -17.1 on 349 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.791 on 1861 (0.761 on the 1760 given a finite time and held; mean miss there 1.42 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.764 on 2282 (0.721 on the 2090 given a finite time and held; mean miss there 1.88 powers of ten)\n   direction of beta decay right: 1836 of 1863\n   measured stable called stable: 150 of 241;  unstable called stable: 49 of 2299;  measured nuclei called not held: 148\n"
+ },
+ "b: A0 + s E_micro (BCS const G)": {
+  "regions": {
+   "all": [
+    2540,
+    2.132877628583633,
+    2.7806082697673746,
+    -0.5813230295213321
+   ],
+   "N or Z = 50": [
+    55,
+    1.927509164010923,
+    3.003920695492617,
+    1.4078942006320982
+   ],
+   "N or Z = 82": [
+    62,
+    3.589356557828076,
+    4.3461919807097695,
+    2.0347503009466057
+   ],
+   "N = 126": [
+    14,
+    4.287251211167846,
+    5.0400121810785885,
+    3.9494996781219407
+   ],
+   "A > 208": [
+    376,
+    2.219490053953678,
+    2.8883196347681865,
+    -0.5157248577134745
+   ],
+   "rare earths 150-190": [
+    512,
+    1.1842806013424454,
+    1.5695185567830672,
+    0.012537649985160826
+   ],
+   "light 16-60": [
+    371,
+    2.9234289884773097,
+    3.516045198984301,
+    -2.4986516954097215
+   ],
+   "A < 16": [
+    56,
+    2.0010827186776123,
+    2.382473911433868,
+    -1.316173011654359
+   ],
+   "even-even": [
+    663,
+    2.2430554645484158,
+    2.9136014817860376,
+    -1.1010307558876986
+   ],
+   "odd A": [
+    1271,
+    2.134448424388219,
+    2.772182008656074,
+    -0.6506336031627186
+   ],
+   "odd-odd": [
+    606,
+    2.0090420069462063,
+    2.6460148624234066,
+    0.13263730328246867
+   ]
+  },
+  "coef": {
+   "PAIR": 5.19297531906591,
+   "UNIT": 1.0231574751192762,
+   "s": 0.4051122747185576
+  },
+  "nfit": 3,
+  "half_lives": "half-lives, b: A0 + s E_micro (BCS const G):\n   clock: a = 5.25 on 1728 beta decays, b = 0.94, c = -32.3 on 351 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.725 on 1861 (0.681 on the 1728 given a finite time and held; mean miss there 1.57 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.738 on 2282 (0.687 on the 2078 given a finite time and held; mean miss there 1.94 powers of ten)\n   direction of beta decay right: 1826 of 1863\n   measured stable called stable: 162 of 241;  unstable called stable: 74 of 2299;  measured nuclei called not held: 119\n"
+ },
+ "b-Gb: A0 + s E_micro": {
+  "regions": {
+   "all": [
+    2540,
+    1.6596319949694927,
+    2.1862605208721386,
+    -0.3093252251034652
+   ],
+   "N or Z = 50": [
+    55,
+    2.223817400396656,
+    2.482792740383487,
+    -0.9982842709750643
+   ],
+   "N or Z = 82": [
+    62,
+    1.2993560761616914,
+    1.6581976620366823,
+    0.09632404136039352
+   ],
+   "N = 126": [
+    14,
+    1.3861059060038932,
+    1.6385642654538715,
+    -0.19894751816652192
+   ],
+   "A > 208": [
+    376,
+    1.193588015513548,
+    1.4628654645700379,
+    -0.1694323620614127
+   ],
+   "rare earths 150-190": [
+    512,
+    1.032236830080941,
+    1.3024176217167105,
+    0.5733750973259468
+   ],
+   "light 16-60": [
+    371,
+    2.7316295638073376,
+    3.353318675922203,
+    -1.0281756258902803
+   ],
+   "A < 16": [
+    56,
+    2.379913297376284,
+    2.8915818656526837,
+    1.557807727034134
+   ],
+   "even-even": [
+    663,
+    1.7897488518259723,
+    2.4090590831664596,
+    -1.0312197871383153
+   ],
+   "odd A": [
+    1271,
+    1.6024272292786421,
+    2.114296276175349,
+    -0.3763515718507727
+   ],
+   "odd-odd": [
+    606,
+    1.6372553961200287,
+    2.075742690185301,
+    0.6210486715053357
+   ]
+  },
+  "coef": {
+   "PAIR": 5.251857508431439,
+   "UNIT": 1.0362401851325516,
+   "s": 0.8579808520201821
+  },
+  "nfit": 3,
+  "half_lives": "half-lives, b-Gb: A0 + s E_micro:\n   clock: a = 5.45 on 1723 beta decays, b = 1.02, c = -33.1 on 352 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.726 on 1861 (0.683 on the 1693 given a finite time and held; mean miss there 1.67 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.776 on 2282 (0.732 on the 2021 given a finite time and held; mean miss there 1.84 powers of ten)\n   direction of beta decay right: 1842 of 1863\n   measured stable called stable: 169 of 241;  unstable called stable: 85 of 2299;  measured nuclei called not held: 168\n"
+ },
+ "b-D: A0 + s E_micro": {
+  "regions": {
+   "all": [
+    2540,
+    1.8446418985123374,
+    2.3991825000637563,
+    -0.4741882096744353
+   ],
+   "N or Z = 50": [
+    55,
+    1.8592560142841814,
+    2.3165857696957755,
+    0.12341575255034265
+   ],
+   "N or Z = 82": [
+    62,
+    2.1130637623579767,
+    2.5853292732107707,
+    0.8331338331428315
+   ],
+   "N = 126": [
+    14,
+    1.9380588971767696,
+    2.3588894997796452,
+    1.1564570279660171
+   ],
+   "A > 208": [
+    376,
+    1.7061626329032127,
+    2.1056812115109285,
+    -0.3498889766527165
+   ],
+   "rare earths 150-190": [
+    512,
+    1.0466638382875653,
+    1.3257499545552123,
+    0.38611826268961913
+   ],
+   "light 16-60": [
+    371,
+    3.027435921728595,
+    3.5954709810526144,
+    -1.9148472339829654
+   ],
+   "A < 16": [
+    56,
+    2.0320163603058155,
+    2.4104001180069687,
+    0.4166724201363153
+   ],
+   "even-even": [
+    663,
+    1.941467249302652,
+    2.5711474648466868,
+    -1.0152896777208458
+   ],
+   "odd A": [
+    1271,
+    1.8325464392263622,
+    2.3753685482399294,
+    -0.5383032174655974
+   ],
+   "odd-odd": [
+    606,
+    1.764077742041209,
+    2.2493179186777277,
+    0.25228117682282114
+   ]
+  },
+  "coef": {
+   "PAIR": 5.237218999435791,
+   "UNIT": 1.0335179020184109,
+   "s": 0.7401207787595254
+  },
+  "nfit": 3,
+  "half_lives": "half-lives, b-D: A0 + s E_micro:\n   clock: a = 5.37 on 1736 beta decays, b = 0.97, c = -32.5 on 352 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.749 on 1861 (0.712 on the 1729 given a finite time and held; mean miss there 1.49 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.779 on 2282 (0.736 on the 2070 given a finite time and held; mean miss there 1.76 powers of ten)\n   direction of beta decay right: 1835 of 1863\n   measured stable called stable: 163 of 241;  unstable called stable: 72 of 2299;  measured nuclei called not held: 130\n"
+ },
+ "b-Db: A0 + s E_micro": {
+  "regions": {
+   "all": [
+    2540,
+    1.713847628074686,
+    2.280772335253265,
+    -0.36575396538773813
+   ],
+   "N or Z = 50": [
+    55,
+    1.998664312384705,
+    2.270925405218419,
+    -0.5782147988933357
+   ],
+   "N or Z = 82": [
+    62,
+    1.128133316058684,
+    1.5641823349944495,
+    0.6845874962780089
+   ],
+   "N = 126": [
+    14,
+    1.4115699342167676,
+    1.6627532147305049,
+    -0.16227708495929555
+   ],
+   "A > 208": [
+    376,
+    1.276056543671598,
+    1.5357466635954773,
+    -0.2473869717769526
+   ],
+   "rare earths 150-190": [
+    512,
+    0.8888053767928841,
+    1.1451364767328194,
+    0.5106330048559582
+   ],
+   "light 16-60": [
+    371,
+    3.063272258445083,
+    3.663797710118233,
+    -1.3607030791383736
+   ],
+   "A < 16": [
+    56,
+    2.44706295238766,
+    2.9429040860492033,
+    1.4336201256378562
+   ],
+   "even-even": [
+    663,
+    1.8006713619750956,
+    2.4467979526129024,
+    -0.8808181475022534
+   ],
+   "odd A": [
+    1271,
+    1.6975362345605474,
+    2.2532130335540486,
+    -0.43842809032255614
+   ],
+   "odd-odd": [
+    606,
+    1.6530681653362358,
+    2.14598928920261,
+    0.3501806312031487
+   ]
+  },
+  "coef": {
+   "PAIR": 5.250877002896594,
+   "UNIT": 1.0362316580511763,
+   "s": 0.8465752863895343
+  },
+  "nfit": 3,
+  "half_lives": "half-lives, b-Db: A0 + s E_micro:\n   clock: a = 5.42 on 1745 beta decays, b = 0.93, c = -30.2 on 352 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.766 on 1861 (0.725 on the 1715 given a finite time and held; mean miss there 1.55 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.804 on 2282 (0.759 on the 2034 given a finite time and held; mean miss there 1.76 powers of ten)\n   direction of beta decay right: 1843 of 1863\n   measured stable called stable: 162 of 241;  unstable called stable: 71 of 2299;  measured nuclei called not held: 173\n"
+ },
+ "b-None: A0 + s E_micro": {
+  "regions": {
+   "all": [
+    2540,
+    1.823473406940818,
+    2.4069847230154164,
+    -0.4796852844717082
+   ],
+   "N or Z = 50": [
+    55,
+    2.116449626146083,
+    2.430013644908589,
+    -0.45578473493290156
+   ],
+   "N or Z = 82": [
+    62,
+    1.2283849198122314,
+    1.6584600234727587,
+    0.7619879274228285
+   ],
+   "N = 126": [
+    14,
+    1.607799703995251,
+    1.8502833631533004,
+    -0.1418846057546586
+   ],
+   "A > 208": [
+    376,
+    1.233974132248345,
+    1.4791132525762263,
+    -0.1766752468702216
+   ],
+   "rare earths 150-190": [
+    512,
+    0.8812883958996096,
+    1.11901018644896,
+    0.3806996473826434
+   ],
+   "light 16-60": [
+    371,
+    3.432021241021354,
+    3.928613557108604,
+    -1.7896519121510845
+   ],
+   "A < 16": [
+    56,
+    2.312657005782193,
+    2.8847730158955254,
+    0.30447617899423574
+   ],
+   "even-even": [
+    663,
+    1.837937591975353,
+    2.4658653338028436,
+    -0.6703329185585927
+   ],
+   "odd A": [
+    1271,
+    1.8417909286401086,
+    2.4266333552877897,
+    -0.5600194199157982
+   ],
+   "odd-odd": [
+    606,
+    1.7692302967796065,
+    2.2979289096663242,
+    -0.10261586607394822
+   ]
+  },
+  "coef": {
+   "PAIR": 5.243802725335725,
+   "UNIT": 1.0347176716610254,
+   "s": 0.7937171191900124
+  },
+  "nfit": 3,
+  "half_lives": "half-lives, b-None: A0 + s E_micro:\n   clock: a = 5.43 on 1774 beta decays, b = 0.97, c = -31.7 on 351 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.805 on 1861 (0.776 on the 1738 given a finite time and held; mean miss there 1.45 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.825 on 2282 (0.790 on the 2064 given a finite time and held; mean miss there 1.72 powers of ten)\n   direction of beta decay right: 1838 of 1863\n   measured stable called stable: 165 of 241;  unstable called stable: 45 of 2299;  measured nuclei called not held: 173\n"
+ },
+ "b'-Gb: A0 without odd() + s E_micro": {
+  "regions": {
+   "all": [
+    2540,
+    1.880606250184663,
+    2.4364651440257528,
+    -0.5880006010449168
+   ],
+   "N or Z = 50": [
+    55,
+    2.3017012996206216,
+    2.5839118975932167,
+    -1.1765611348767504
+   ],
+   "N or Z = 82": [
+    62,
+    1.3107671145332804,
+    1.653268599147274,
+    0.14366724095228003
+   ],
+   "N = 126": [
+    14,
+    1.5110374969117564,
+    1.7364941711680495,
+    -0.21586270795502774
+   ],
+   "A > 208": [
+    376,
+    1.1495021497691669,
+    1.4390228336787427,
+    0.24122689939380484
+   ],
+   "rare earths 150-190": [
+    512,
+    1.26438388111408,
+    1.5351709742370656,
+    0.6909434524129852
+   ],
+   "light 16-60": [
+    371,
+    3.300164830554255,
+    3.8482628495760407,
+    -2.241111871985462
+   ],
+   "A < 16": [
+    56,
+    1.7930903685310184,
+    2.2168502221341195,
+    0.14730387382267626
+   ],
+   "even-even": [
+    663,
+    1.8247767221531788,
+    2.358776893861084,
+    -0.16815584230917516
+   ],
+   "odd A": [
+    1271,
+    1.884493965789346,
+    2.449202820486966,
+    -0.6712003528988597
+   ],
+   "odd-odd": [
+    606,
+    1.9335331322825544,
+    2.492671994461173,
+    -0.8728358987931605
+   ]
+  },
+  "coef": {
+   "PAIR": 5.229015948810719,
+   "UNIT": 1.0314443652430465,
+   "s": 0.9681987083181357
+  },
+  "nfit": 3,
+  "half_lives": "half-lives, b'-Gb: A0 without odd() + s E_micro:\n   clock: a = 5.39 on 1813 beta decays, b = 0.99, c = -32.2 on 352 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.838 on 1861 (0.825 on the 1807 given a finite time and held; mean miss there 1.32 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.847 on 2282 (0.831 on the 2175 given a finite time and held; mean miss there 1.66 powers of ten)\n   direction of beta decay right: 1844 of 1863\n   measured stable called stable: 151 of 241;  unstable called stable: 22 of 2299;  measured nuclei called not held: 76\n"
+ },
+ "b'-Db: A0 without odd() + s E_micro": {
+  "regions": {
+   "all": [
+    2540,
+    2.0169303640108818,
+    2.6393660508493184,
+    -0.6412529947619108
+   ],
+   "N or Z = 50": [
+    55,
+    2.116716412952021,
+    2.428181815034933,
+    -0.5719883471720695
+   ],
+   "N or Z = 82": [
+    62,
+    1.2877665501506388,
+    1.7208255771415575,
+    0.8907547552999462
+   ],
+   "N = 126": [
+    14,
+    1.610252078907365,
+    1.8344150185153754,
+    -0.011447336796517707
+   ],
+   "A > 208": [
+    376,
+    1.2679898568149395,
+    1.5688712861693672,
+    0.13989107891667116
+   ],
+   "rare earths 150-190": [
+    512,
+    1.1483765609228773,
+    1.4220738904741996,
+    0.586599789451062
+   ],
+   "light 16-60": [
+    371,
+    3.8185837705249317,
+    4.366592517154593,
+    -2.5488641717289813
+   ],
+   "A < 16": [
+    56,
+    2.0706300099120165,
+    2.561684977012277,
+    0.03993709659487367
+   ],
+   "even-even": [
+    663,
+    1.9210190923548185,
+    2.4880164899013772,
+    0.023258404301674585
+   ],
+   "odd A": [
+    1271,
+    2.007003916562811,
+    2.641305375407882,
+    -0.73007447555009
+   ],
+   "odd-odd": [
+    606,
+    2.1426823241007638,
+    2.79173672971475,
+    -1.181977343767491
+   ]
+  },
+  "coef": {
+   "PAIR": 5.225798896668351,
+   "UNIT": 1.030869458954251,
+   "s": 0.9279039317364454
+  },
+  "nfit": 3,
+  "half_lives": "half-lives, b'-Db: A0 without odd() + s E_micro:\n   clock: a = 5.37 on 1817 beta decays, b = 0.89, c = -29.1 on 352 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.857 on 1861 (0.846 on the 1810 given a finite time and held; mean miss there 1.23 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.862 on 2282 (0.847 on the 2172 given a finite time and held; mean miss there 1.60 powers of ten)\n   direction of beta decay right: 1843 of 1863\n   measured stable called stable: 130 of 241;  unstable called stable: 21 of 2299;  measured nuclei called not held: 86\n"
+ },
+ "c: chart + s E_micro (BCS const G)": {
+  "regions": {
+   "all": [
+    2540,
+    1.562813292136598,
+    1.9980115056972423,
+    0.012486177797732452
+   ],
+   "N or Z = 50": [
+    55,
+    1.4458189214840849,
+    1.70253137491638,
+    1.4442729026982906
+   ],
+   "N or Z = 82": [
+    62,
+    1.8299015097818079,
+    2.2945654788293695,
+    0.7728078327186084
+   ],
+   "N = 126": [
+    14,
+    1.984936090985619,
+    2.011918779498204,
+    -1.984936090985619
+   ],
+   "A > 208": [
+    376,
+    2.532896218559839,
+    3.042806335394454,
+    -1.8861788859149582
+   ],
+   "rare earths 150-190": [
+    512,
+    1.2163072422492789,
+    1.4255895073413536,
+    1.1184214738674338
+   ],
+   "light 16-60": [
+    371,
+    1.9233778010847908,
+    2.4203971665449706,
+    -0.1828543369259346
+   ],
+   "A < 16": [
+    56,
+    1.5756935852446905,
+    1.8908201393771613,
+    -0.5581897106993218
+   ],
+   "even-even": [
+    663,
+    1.5466195174755715,
+    2.0419130784245936,
+    -0.3347501264381553
+   ],
+   "odd A": [
+    1271,
+    1.5292157933127488,
+    1.9617109105307058,
+    -0.06984134438392207
+   ],
+   "odd-odd": [
+    606,
+    1.6509962848847375,
+    2.0247181839193984,
+    0.5650537527173306
+   ]
+  },
+  "coef": {
+   "PAIR": 5.280466878345093,
+   "UNIT": 1.0324337840531357,
+   "s": 0.261016032247094
+  },
+  "nfit": 3,
+  "half_lives": "half-lives, c: chart + s E_micro (BCS const G):\n   clock: a = 5.30 on 1760 beta decays, b = 1.03, c = -33.8 on 352 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.772 on 1861 (0.740 on the 1731 given a finite time and held; mean miss there 1.46 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.819 on 2282 (0.782 on the 2055 given a finite time and held; mean miss there 1.63 powers of ten)\n   direction of beta decay right: 1835 of 1863\n   measured stable called stable: 169 of 241;  unstable called stable: 67 of 2299;  measured nuclei called not held: 152\n"
+ },
+ "c-Gb: chart + s E_micro": {
+  "regions": {
+   "all": [
+    2540,
+    1.5845119310980307,
+    2.0440863102785256,
+    0.1350486898584702
+   ],
+   "N or Z = 50": [
+    55,
+    1.1330774522561362,
+    1.4057367694665213,
+    1.0200698010696794
+   ],
+   "N or Z = 82": [
+    62,
+    2.0381281317805446,
+    2.443283482003466,
+    0.45557135594143466
+   ],
+   "N = 126": [
+    14,
+    3.2912399904102068,
+    3.3149109771864427,
+    -3.2912399904102068
+   ],
+   "A > 208": [
+    376,
+    2.2954582331284055,
+    2.648641801698419,
+    -1.787148715157237
+   ],
+   "rare earths 150-190": [
+    512,
+    1.3180838411085567,
+    1.5807058601579793,
+    1.2264565373918561
+   ],
+   "light 16-60": [
+    371,
+    2.1483889264896465,
+    2.8510192481575007,
+    0.494366191803057
+   ],
+   "A < 16": [
+    56,
+    1.6461932792169964,
+    2.0620729928133636,
+    0.5435536915278298
+   ],
+   "even-even": [
+    663,
+    1.62184490859825,
+    2.124770424844013,
+    -0.14486413821746177
+   ],
+   "odd A": [
+    1271,
+    1.5410007158266512,
+    2.000526960398887,
+    0.048817029699295446
+   ],
+   "odd-odd": [
+    606,
+    1.6349261068856176,
+    2.044457095973297,
+    0.6221487642423877
+   ]
+  },
+  "coef": {
+   "PAIR": 5.302686844073074,
+   "UNIT": 1.0366913837478624,
+   "s": 0.33201890116693134
+  },
+  "nfit": 3,
+  "half_lives": "half-lives, c-Gb: chart + s E_micro:\n   clock: a = 5.42 on 1769 beta decays, b = 0.84, c = -26.9 on 352 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.799 on 1861 (0.769 on the 1727 given a finite time and held; mean miss there 1.41 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.840 on 2282 (0.805 on the 2031 given a finite time and held; mean miss there 1.59 powers of ten)\n   direction of beta decay right: 1844 of 1863\n   measured stable called stable: 175 of 241;  unstable called stable: 61 of 2299;  measured nuclei called not held: 188\n"
+ },
+ "c-D: chart + s E_micro": {
+  "regions": {
+   "all": [
+    2540,
+    1.585562229749183,
+    2.053023780447742,
+    0.07499616278783923
+   ],
+   "N or Z = 50": [
+    55,
+    1.3742381994977781,
+    1.634995013258597,
+    1.324513501850633
+   ],
+   "N or Z = 82": [
+    62,
+    2.1306583837713298,
+    2.5744499351478747,
+    0.6508865435462102
+   ],
+   "N = 126": [
+    14,
+    2.925668852919947,
+    2.9462490114548143,
+    -2.925668852919947
+   ],
+   "A > 208": [
+    376,
+    2.4822899840977524,
+    2.9209495106540815,
+    -1.844648642056886
+   ],
+   "rare earths 150-190": [
+    512,
+    1.2479845968554018,
+    1.4685009357419614,
+    1.192099422935955
+   ],
+   "light 16-60": [
+    371,
+    2.1477422660216994,
+    2.778865504771932,
+    0.16455590185187388
+   ],
+   "A < 16": [
+    56,
+    1.6150871571056606,
+    1.9994851759096977,
+    0.16320716660862752
+   ],
+   "even-even": [
+    663,
+    1.5939328593851234,
+    2.1168497725908986,
+    -0.15269825944558515
+   ],
+   "odd A": [
+    1271,
+    1.5559968072516677,
+    2.024427304407095,
+    -0.010406364026919966
+   ],
+   "odd-odd": [
+    606,
+    1.6384135903856738,
+    2.0416367069168895,
+    0.5032272082042076
+   ]
+  },
+  "coef": {
+   "PAIR": 5.298942784303068,
+   "UNIT": 1.0361933089647375,
+   "s": 0.3155720332183687
+  },
+  "nfit": 3,
+  "half_lives": "half-lives, c-D: chart + s E_micro:\n   clock: a = 5.38 on 1771 beta decays, b = 0.87, c = -27.9 on 352 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.801 on 1861 (0.771 on the 1740 given a finite time and held; mean miss there 1.39 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.837 on 2282 (0.801 on the 2057 given a finite time and held; mean miss there 1.59 powers of ten)\n   direction of beta decay right: 1842 of 1863\n   measured stable called stable: 171 of 241;  unstable called stable: 59 of 2299;  measured nuclei called not held: 162\n"
+ },
+ "c-Db: chart + s E_micro": {
+  "regions": {
+   "all": [
+    2540,
+    1.6079394680994135,
+    2.0763786749773825,
+    0.10802126188076878
+   ],
+   "N or Z = 50": [
+    55,
+    1.3447598196119233,
+    1.6256118255344367,
+    1.2778869835205218
+   ],
+   "N or Z = 82": [
+    62,
+    2.171605195204,
+    2.552275927856852,
+    0.7554230697964224
+   ],
+   "N = 126": [
+    14,
+    3.1378827074972997,
+    3.1619724715480872,
+    -3.1378827074972997
+   ],
+   "A > 208": [
+    376,
+    2.3237366194424522,
+    2.680416227371161,
+    -1.824705350976867
+   ],
+   "rare earths 150-190": [
+    512,
+    1.2773060863711976,
+    1.552151675739498,
+    1.1768323919841093
+   ],
+   "light 16-60": [
+    371,
+    2.195260442593098,
+    2.8977303427697483,
+    0.34713013773669993
+   ],
+   "A < 16": [
+    56,
+    1.6597458269026242,
+    2.0809213565852187,
+    0.42540023347168965
+   ],
+   "even-even": [
+    663,
+    1.6529811161156007,
+    2.1665102890022765,
+    -0.07661882172574007
+   ],
+   "odd A": [
+    1271,
+    1.5751256082966807,
+    2.0433285958409755,
+    0.018946332905776988
+   ],
+   "odd-odd": [
+    606,
+    1.6274836977603733,
+    2.0441451512361235,
+    0.4968506515809833
+   ]
+  },
+  "coef": {
+   "PAIR": 5.300923132249089,
+   "UNIT": 1.0363279835451575,
+   "s": 0.30674327476003155
+  },
+  "nfit": 3,
+  "half_lives": "half-lives, c-Db: chart + s E_micro:\n   clock: a = 5.40 on 1777 beta decays, b = 0.83, c = -26.6 on 352 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.811 on 1861 (0.782 on the 1734 given a finite time and held; mean miss there 1.36 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.847 on 2282 (0.812 on the 2038 given a finite time and held; mean miss there 1.56 powers of ten)\n   direction of beta decay right: 1841 of 1863\n   measured stable called stable: 172 of 241;  unstable called stable: 58 of 2299;  measured nuclei called not held: 184\n"
+ },
+ "c-None: chart + s E_micro": {
+  "regions": {
+   "all": [
+    2540,
+    1.6119174526988964,
+    2.0864188087343667,
+    0.06565015032811106
+   ],
+   "N or Z = 50": [
+    55,
+    1.3993469959398184,
+    1.6782577720239116,
+    1.2860071441926515
+   ],
+   "N or Z = 82": [
+    62,
+    2.1323609299188027,
+    2.5287916477083607,
+    0.7590544277786868
+   ],
+   "N = 126": [
+    14,
+    3.177259494886422,
+    3.1892265227287675,
+    -3.177259494886422
+   ],
+   "A > 208": [
+    376,
+    2.2966161234158493,
+    2.646521188903619,
+    -1.7930652526331263
+   ],
+   "rare earths 150-190": [
+    512,
+    1.2338508867872804,
+    1.5209808687499993,
+    1.1367934617113615
+   ],
+   "light 16-60": [
+    371,
+    2.244757670108214,
+    2.9406804268146884,
+    0.18796173329146884
+   ],
+   "A < 16": [
+    56,
+    1.7156212420568882,
+    2.1680702511236767,
+    0.050187303340769596
+   ],
+   "even-even": [
+    663,
+    1.6691716767610068,
+    2.1827161045312686,
+    -0.0005531942244595678
+   ],
+   "odd A": [
+    1271,
+    1.5876292923901507,
+    2.064137154452842,
+    -0.02642049190268591
+   ],
+   "odd-odd": [
+    606,
+    1.60021893982635,
+    2.0241875788473185,
+    0.3311858000206809
+   ]
+  },
+  "coef": {
+   "PAIR": 5.298901368949086,
+   "UNIT": 1.035933587610402,
+   "s": 0.294861204684647
+  },
+  "nfit": 3,
+  "half_lives": "half-lives, c-None: chart + s E_micro:\n   clock: a = 5.42 on 1784 beta decays, b = 0.90, c = -28.8 on 352 alpha decays\n   rank correlation of calculated with measured log half-life, beta decayers: 0.825 on 1861 (0.799 on the 1737 given a finite time and held; mean miss there 1.34 powers of ten)\n   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.857 on 2282 (0.826 on the 2046 given a finite time and held; mean miss there 1.55 powers of ten)\n   direction of beta decay right: 1842 of 1863\n   measured stable called stable: 169 of 241;  unstable called stable: 50 of 2299;  measured nuclei called not held: 184\n"
+ },
+ "candidate": "b-Gb: A0 + s E_micro"
+}

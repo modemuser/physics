@@ -1,0 +1,25 @@
+=== Q1: WhatTheQueueIs ===
+
+--- Light (m = 0, x0 = 60, M = 20, S = 8, scale = 4) ---
+1a_ruler_only_coin_all     | u_err=0.0e+00 | c_x/(N/psi2)=1.19701 | c_x/(1/psi2)=1.00046 | c_x/N=1.00856
+1b_ruler_only_coin_joins   | u_err=0.0e+00 | c_x/(N/psi2)=1.19701 | c_x/(1/psi2)=1.00046 | c_x/N=1.00856
+2_wait_only                | u_err=4.4e-16 | c_x/(N/psi2)=1.18870 | c_x/(1/psi2)=0.99177 | c_x/N=0.99992
+3a_decomposed_ruler_wait   | u_err=1.1e-16 | c_x/(N/psi2)=1.00195 | c_x/(1/psi2)=0.82035 | c_x/N=0.82833
+3b_lumped_queue            | u_err=1.1e-16 | c_x/(N/psi2)=1.00205 | c_x/(1/psi2)=0.81988 | c_x/N=0.82789
+
+--- Massive fall (m = 0.05, x0 = 120, M = 40, S = 8, scale = 4) ---
+1a_ruler_only_coin_all     | dx= +0.484 | v2_loc=0.000000 | v2_CRY1205=0.011425 | rel_err=1.000e+00 | v2_over_c2=0.000032
+1b_ruler_only_coin_joins   | dx= -7.360 | v2_loc=0.003082 | v2_CRY1205=0.193822 | rel_err=9.841e-01 | v2_over_c2=0.481424
+2_wait_only                | dx=-51.394 | v2_loc=0.172776 | v2_CRY1205=0.426333 | rel_err=5.947e-01 | v2_over_c2=0.511224
+3a_decomposed_ruler_wait   | dx=-31.667 | v2_loc=0.171015 | v2_CRY1205=0.189803 | rel_err=9.899e-02 | v2_over_c2=0.168822
+3b_lumped_queue            | dx=-49.828 | v2_loc=0.478022 | v2_CRY1205=0.340334 | rel_err=4.046e-01 | v2_over_c2=0.478022
+
+--- Scale table for 3a_decomposed_ruler_wait (W1-B1): scale = 4, 8, 16, 32 ---
+scale= 4 (S=8) | dx=-31.6674 | v2_walk=0.171015 | v2_CRY1205=0.189803 | v2_Ein=0.189962 | rel_err=0.0990 (9.90%)
+scale= 8 (S=8) | dx=-31.6800 | v2_walk=0.171846 | v2_CRY1205=0.189531 | v2_Ein=0.189689 | rel_err=0.0933 (9.33%)
+scale=16 (S=8) | dx=-31.6932 | v2_walk=0.172153 | v2_CRY1205=0.189536 | v2_Ein=0.189694 | rel_err=0.0917 (9.17%)
+scale=32 (S=8) | dx=-31.6923 | v2_walk=0.172131 | v2_CRY1205=0.189503 | v2_Ein=0.189661 | rel_err=0.0917 (9.17%)
+
+--- Wait-only (S=8 uniform) scale check: scale = 4, 16 ---
+wait_only scale= 4 | dx=-51.3942 | v2_walk=0.172776 | v2_CRY1205=0.426333 | rel_err=0.5947 (59.47%)
+wait_only scale=16 | dx=-51.5511 | v2_walk=0.175265 | v2_CRY1205=0.426754 | rel_err=0.5893 (58.93%)

@@ -1,0 +1,3 @@
+'Physics.Attach.Batch27.ATowerAtEveryPixel.a_tower_at_every_pixel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,39 @@
+KindsOfPureNumbers (Batch 3, Item B5): Strict Within-Kind Comparison
+========================================================================================
+[1] KIND: ratio of eigenvalues (A2: Zamolodchikov Z_1..Z_8 vs A1: 16 mass ratios)
+    Pairs compared: k = 128 (112 excluding Z_1=1)
+    Best nontrivial (as-written): Z_2=1.618034 vs m_H/m_Z=1.373600 -> rel_err=17.7951% (p_chance=69.1%)
+    Best nontrivial (oriented >=1): Z_6=3.218340 vs 1/(m_c/m_b)=3.289474 -> rel_err=2.1625% (in-range pairs=42, p_chance=54.9%)
+    Top 5 oriented nontrivial:
+      Z_6 (3.218340) vs 1/(m_c/m_b) (3.289474): 2.1625%
+      Z_3 (1.989044) vs 1/(m_u/m_d) (2.173913): 8.5040%
+      Z_5 (2.956295) vs 1/(m_c/m_b) (3.289474): 10.1286%
+      Z_4 (2.404867) vs 1/(m_u/m_d) (2.173913): 10.6239%
+      Z_2 (1.618034) vs 1/(m_t/v_EW) (1.426534): 13.4242%
+    Verdict: no candidate
+
+[2] KIND: count & ratio of basis counts (Gram det) vs A1: N_gen = 3
+    Pairs compared: k = 62 (58 distinct integer counts + 4 basis-count ratios vs N_gen=3)
+    Exact hits to 3: trivial small integers (det C(E6)=3, A2 arm=3, 3 gauge mults, ring len=3; p_chance=66.7%); N_gen=3 already tracked via 3+1 split.
+    Best basis-count ratio vs N_gen=3: mean|f| (9/4)=2.2500 -> rel_err=25.0%
+    CRITICAL KIND NOTE: 17388/5 (3477.6), 3325/16 (207.8125), 39744/2375 (16.7343) are Gram basis-count ratios, NOT mass/eigenvalue ratios.
+    Verdict: no candidate
+
+[3] KIND: dimensionless coupling (6/(3G0-1) vs 6 A1 couplings) & coupling ratio (23/134 vs sin^2 theta_W + couplings)
+    Coupling pairs compared: k = 6; Best: 6/(3*G0-1) [maximal_body_alphaG]=1.887023 vs y_t=0.992000 -> rel_err=90.22%
+    Coupling-ratio pairs compared: k = 7; Best: 23/134 [sin2_thetaW_QCD_pole]=0.171642 vs sin^2(theta_W)=0.231220 -> rel_err=25.77%
+    Verdict: no candidate
+
+[4] KINDs with ZERO overlap between unattached A2 and A1:
+    - growth rate per step: 7 A2 entries vs 0 (n_s is a power-law spectral tilt, not a per-step growth rate) -> k = 0 pairs | Verdict: no candidate
+    - velocity tilt (|s|/t): 6 A2 entries vs 0 (no dimensionless velocity v/c in A1; mixing angles are not tilts) -> k = 0 pairs | Verdict: no candidate
+    - lattice speed: 1 A2 entries vs 0 (in physical units c=1 by convention) -> k = 0 pairs | Verdict: no candidate
+    - dispersion coefficient: 3 A2 entries vs 0 (no measured nonzero LV dispersion coeff in A1) -> k = 0 pairs | Verdict: no candidate
+    - inertia / acceleration ratio: 1 A2 entries vs 0 -> k = 0 pairs | Verdict: no candidate
+    - Green-function / lattice constant: 3 A2 entries vs 0 -> k = 0 pairs | Verdict: no candidate
+    - anisotropy coefficient: 1 A2 entries vs 0 -> k = 0 pairs | Verdict: no candidate
+    - squared length / share / ratio of lengths: 5 A2 entries vs 0 (2/9 and 1/2 already parked as Koide readings; Lambda l_Pl^2 is curvature-area) -> k = 0 pairs | Verdict: no candidate
+    - angle (unattached): 0 A2 entries vs 9 (CKM/PMNS/theta_QCD; 3/8,5/8 are coupling ratios; 2/9 is share product; 4,6*pi attached to GR) -> k = 0 pairs | Verdict: no candidate
+    - correlation bound / uncertainty product: 2 A2 entries vs 0 (standard QM bounds, no A1 constant) -> k = 0 pairs | Verdict: no candidate
+
+TOTAL PAIRS COMPARED (strict within-kind): k = 203 (as-written) + 128 (oriented mass ratios) = 331

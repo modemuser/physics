@@ -1,0 +1,19 @@
+K2 ThePitchOfTheCoil (Coil pitch dphi/dbeta & total turns to pole: light ray vs free fall)
+============================================================================================
+Start: u_0 = 0.2, rho_0 = 2.50 M, R_0 = 3.6000 M, phi_0 = 0.20273
+
+1) Ingoing radial light ray (phase beta_t = E_inf * t): pitch dphi/dbeta_t = (1 - e^{-4phi})^2 / (8 M E_inf)
+   At phi -> +inf: dphi/dbeta_t -> 1 / (8 M E_inf) = const (logarithmic spiral in H5 z_lam = tan(lam) e^{i beta})
+   B=30         (phi1= 1.684, R1-2M=2.381e-03M): dt= 14.62M | at Em=0.1: turns= 0.233, pitch(phi0->phi1)=0.386->1.247 (asymp 1.250)
+   B=100        (phi1= 2.298, R1-2M=2.041e-04M): dt= 19.53M | at Em=0.1: turns= 0.311, pitch(phi0->phi1)=0.386->1.250 (asymp 1.250)
+   B=10000      (phi1= 4.605, R1-2M=2.000e-08M): dt= 37.99M | at Em=0.1: turns= 0.605, pitch(phi0->phi1)=0.386->1.250 (asymp 1.250)
+   B=10000000000 (phi1=11.513, R1-2M=2.000e-20M): dt= 93.26M | at Em=0.1: turns= 1.484, pitch(phi0->phi1)=0.386->1.250 (asymp 1.250)
+
+2) Freely falling body from rest at infinity (E_inf = m_0, M*m_0 = 0.10): proper phase beta_tau = m_0 * tau vs far beta_t
+   Exact proper pitch: dphi / d(m_0 tau) = (1 / (8 M m_0)) (2M/R)^{5/2} / (1 - 2M/R) ~ (1 / (8 M m_0)) e^{+4 phi}
+   Exact far pitch:    dphi / d(m_0 t)   = (1 / (8 M m_0)) (2M/R)^{5/2}             -> 1 / (8 M m_0)
+   B=30         (phi1= 1.684): tau=1.8842M (turns_prop=0.0300) | t_ff= 15.64M (turns_far=0.249) | pitch_prop=1.048e+03, pitch_far=1.246
+   B=100        (phi1= 2.298): tau=1.8864M (turns_prop=0.0300) | t_ff= 20.56M (turns_far=0.327) | pitch_prop=1.225e+04, pitch_far=1.250
+   B=10000      (phi1= 4.605): tau=1.8866M (turns_prop=0.0300) | t_ff= 39.02M (turns_far=0.621) | pitch_prop=1.250e+08, pitch_far=1.250
+   B=10000000000 (phi1=11.513): tau=1.8866M (turns_prop=0.0300) | t_ff= 94.28M (turns_far=1.501) | pitch_prop=1.250e+20, pitch_far=1.250
+   Free-fall proper limit at pole (B -> inf): tau_pole = 1.8866 M, total proper coil turns = 0.0300 (FINITE!).

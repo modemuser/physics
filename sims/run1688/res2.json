@@ -1,0 +1,11 @@
+{
+ "palindrome B(k/2)A(k/2) phases = +-oms(k) (2 each)": 4.965068306494546e-16,
+ "palindrome B(k)A(k) phases = +-oms(2k)=+-2theta(k)": 5.551115123125783e-16,
+ "V*^2 phases = 0,0,+-2w,+-2th,+-2(pi-th)": 1.1102230246251565e-15,
+ "V* labelled spectrum": 9.42055475210265e-16,
+ "2(pi-th)+2th mod 2pi": 0.0,
+ "w(k) vs 2th(k/2)... & sample": [
+  0.30699355291872077,
+  0.30699355291872077
+ ]
+}

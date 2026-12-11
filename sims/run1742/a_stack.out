@@ -1,0 +1,54 @@
+== A0 check: sv(K(kappa=-nu)) vs lambda_j^2 (triangle):  [0.001628 0.336646 5.661726] [0.001628 0.336646 5.661726] maxdiff 8.9e-16
+   sv(K(-q nu)) vs sigma(q delta): maxdiff 4.0e-16  q=0.8000
+   sv(K(-q nu)) vs sigma(q delta): maxdiff 1.8e-15  q=0.5000
+   sv(K(-q nu)) vs sigma(q delta): maxdiff 5.6e-16  q=0.2222
+
+== A1 pure mass meeting (shift trivial, k=0): 6x6 hands(L,R) x families coin exp(-i m G(K)), G=[[0,K],[K^+,0]]; word product over one period r; phases/ (r m) = effective sigma
+ q      case                      eff sigma (e,mu,tau)                    ratios mu/e, tau/mu      delta_eff        Q       vs q*sigma(1)
+ 1      all                        [0.001628 0.336646 5.661726]  206.7703 16.8180  0.22222222  0.666667
+ 8/9    (i,ii,iii-a) mass dealt, flux fixed  [0.001447 0.299241 5.032645]  206.7703 16.8180  0.22222222  0.666667  max|eff/(q s)-1|=4.6e-12
+ 8/9    (iii-b) flux dealt, mass every tick  [0.018756 0.319404 5.66184 ]  17.0296 17.7263  0.15323803  0.631839  [vs sv(qK+(1-q)K0) maxrel 1.4e-04; vs q s+(1-q)s0 maxrel 7.1e-01; fit resid 1.0e-01]
+ 8/9    (iii-c) flux per background tick     [0.004394 0.299207 5.696399]  68.0913 19.0383  0.19753086  0.666667  (delta_eff/delta = 0.888889)
+ 3/4    (i,ii,iii-a) mass dealt, flux fixed  [0.001221 0.252484 4.246295]  206.7703 16.8180  0.22222222  0.666667  max|eff/(q s)-1|=4.1e-12
+ 3/4    (iii-b) flux dealt, mass every tick  [0.036806 0.294594 5.6686  ]  8.0040 19.2421  0.12194738  0.618154  [vs sv(qK+(1-q)K0) maxrel 4.5e-05; vs q s+(1-q)s0 maxrel 6.2e-01; fit resid 1.8e-01]
+ 3/4    (iii-c) flux per background tick     [0.009902 0.255906 5.734191]  25.8428 22.4074  0.16666667  0.666667  (delta_eff/delta = 0.750000)
+ 2/3    (i,ii,iii-a) mass dealt, flux fixed  [0.001085 0.224431 3.774484]  206.7703 16.8180  0.22222222  0.666667  max|eff/(q s)-1|=1.0e-11
+ 2/3    (iii-b) flux dealt, mass every tick  [0.046    0.277827 5.676172]  6.0397 20.4306  0.10892425  0.614777  [vs sv(qK+(1-q)K0) maxrel 2.7e-05; vs q s+(1-q)s0 maxrel 5.5e-01; fit resid 2.0e-01]
+ 2/3    (iii-c) flux per background tick     [0.014366 0.231765 5.753869]  16.1329 24.8263  0.14814815  0.666667  (delta_eff/delta = 0.666667)
+ 1/2    (i,ii,iii-a) mass dealt, flux fixed  [0.000814 0.168323 2.830863]  206.7703 16.8180  0.22222222  0.666667  max|eff/(q s)-1|=1.6e-11
+ 1/2    (iii-b) flux dealt, mass every tick  [0.06111  0.239735 5.699155]  3.9230 23.7727  0.08711768  0.614746  [vs sv(qK+(1-q)K0) maxrel 1.0e-05; vs q s+(1-q)s0 maxrel 4.0e-01; fit resid 1.9e-01]
+ 1/2    (iii-c) flux per background tick     [0.026066 0.187538 5.786396]  7.1946 30.8545  0.11111111  0.666667  (delta_eff/delta = 0.500000)
+ 1/3    (i,ii,iii-a) mass dealt, flux fixed  [0.000543 0.112215 1.887242]  206.7703 16.8180  0.22222222  0.666667  max|eff/(q s)-1|=1.6e-11
+ 1/3    (iii-b) flux dealt, mass every tick  [0.07239  0.195203 5.732407]  2.6966 29.3664  0.06585836  0.622294  [vs sv(qK+(1-q)K0) maxrel 1.4e-05; vs q s+(1-q)s0 maxrel 2.5e-01; fit resid 1.3e-01]
+ 1/3    (iii-c) flux per background tick     [0.041695 0.148588 5.809717]  3.5637 39.0995  0.07407407  0.666667  (delta_eff/delta = 0.333333)
+ 2/9    (i,ii,iii-a) mass dealt, flux fixed  [0.000362 0.07481  1.258161]  206.7703 16.8180  0.22222222  0.666667  max|eff/(q s)-1|=1.0e-11
+ 2/9    (iii-b) flux dealt, mass every tick  [0.078081 0.161784 5.760135]  2.0720 35.6039  0.05000000  0.631794  [vs sv(qK+(1-q)K0) maxrel 2.1e-05; vs q s+(1-q)s0 maxrel 1.6e-01; fit resid 8.1e-02]
+ 2/9    (iii-c) flux per background tick     [0.054428 0.125466 5.820106]  2.3052 46.3879  0.05000000  0.666667  (delta_eff/delta = 0.225000)
+ 1/5    (i,ii,iii-a) mass dealt, flux fixed  [0.000326 0.067329 1.132345]  206.7703 16.8180  0.22222222  0.666667  max|eff/(q s)-1|=1.6e-11
+ 1/5    (iii-b) flux dealt, mass every tick  [0.079062 0.154735 5.766203]  1.9571 37.2649  0.05000000  0.634198  [vs sv(qK+(1-q)K0) maxrel 2.2e-05; vs q s+(1-q)s0 maxrel 1.5e-01; fit resid 7.6e-02]
+ 1/5    (iii-c) flux per background tick     [0.057205 0.121109 5.821686]  2.1171 48.0699  0.05000000  0.666667  (delta_eff/delta = 0.225000)
+ 1/9    (i,ii,iii-a) mass dealt, flux fixed  [0.000181 0.037405 0.629081]  206.7703 16.8180  0.22222222  0.666667  max|eff/(q s)-1|=1.6e-11
+ 1/9    (iii-b) flux dealt, mass every tick  [0.082499 0.125319 5.792182]  1.5190 46.2194  0.05000000  0.645866  [vs sv(qK+(1-q)K0) maxrel 3.4e-05; vs q s+(1-q)s0 maxrel 1.0e-01; fit resid 1.8e-01]
+ 1/9    (iii-c) flux per background tick     [0.069101 0.104553 5.826346]  1.5130 55.7263  0.05000000  0.666667  (delta_eff/delta = 0.225000)
+
+ check that A1 is first order in m only: (iii-b) q=1/2 effective sigma for m = 0.004, 0.0005:
+  m=0.004 [0.06111  0.239735 5.699155]
+  m=0.0005 [0.061109 0.239734 5.699157]
+
+== A2 full per-tick rest phase with the family phase nu as an every-tick or per-event shift: branch j is a 2x2: S(nu)=diag(e^{-i nu},e^{i nu}), coin e^{-i mu_j sx}, mu_j = m0 sigma_j, m0=0.07
+ q=1: omega_j = [0.666667 0.667019 0.759804]  omega_j-nu = [0.       0.000353 0.093137]
+ q      case   omega_j(q)-nu (per tick)                     ratio to q=1 value (q^2 scaling would give q^2=%s)   mu_eff/(q mu) from cos w = cos mu_eff cos nu
+ 8/9    (ii)  [ 0.        0.000168 -0.025007]  [ 0.477348  0.475285 -0.268493]  q^2=0.7901  [0.777267 0.775531 0.      ]
+ 8/9    (i)   omega_j(q)/(q omega_j(1)) = [1. 1. 1.]
+ 3/4    (ii)  [0.       0.000041 0.006136]  [0.117427 0.117264 0.065881]  q^2=0.5625  [0.456902 0.45653  0.33137 ]
+ 3/4    (i)   omega_j(q)/(q omega_j(1)) = [1. 1. 1.]
+ 2/3    (ii)  [0.       0.000075 0.020499]  [0.213298 0.213328 0.220096]  q^2=0.4444  [0.692764 0.692737 0.685109]
+ 2/3    (i)   omega_j(q)/(q omega_j(1)) = [1. 1. 1.]
+ 1/2    (ii)  [0.       0.000034 0.009359]  [0.09522  0.09524  0.100492]  q^2=0.2500  [0.617153 0.617145 0.614641]
+ 1/2    (i)   omega_j(q)/(q omega_j(1)) = [1. 1. 1.]
+ 1/3    (ii)  [-0.       -0.000042 -0.011733]  [-0.120035 -0.120058 -0.125972]  q^2=0.1111  [0. 0. 0.]
+ 1/3    (i)   omega_j(q)/(q omega_j(1)) = [1. 1. 1.]
+ 2/9    (ii)  [-0.       -0.000383 -0.056916]  [-1.092656 -1.086314 -0.611099]  q^2=0.0494  [0. 0. 0.]
+ 2/9    (i)   omega_j(q)/(q omega_j(1)) = [1. 1. 1.]
+ 1/5    (ii)  [0.       0.000285 0.049261]  [0.810654 0.807871 0.52891 ]  q^2=0.0400  [4.501815 4.493964 3.578475]
+ 1/5    (i)   omega_j(q)/(q omega_j(1)) = [1. 1. 1.]

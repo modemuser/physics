@@ -1,0 +1,13 @@
+diagonal s=+1 w=+1 k=+1 B=0.30403727 drift 3.15e-02 v_u 0.8942
+diagonal s=+1 w=+1 k=-1 B=0.23467515 drift 1.61e-02 v_u -1.2568
+diagonal s=+1 w=-1 k=+1 B=0.31108013 drift 3.02e-02 v_u -0.8948
+diagonal s=+1 w=-1 k=-1 B=0.23168611 drift 1.69e-02 v_u 1.2554
+diagonal s=-1 w=+1 k=+1 B=0.23168611 drift 1.69e-02 v_u 1.2554
+diagonal s=-1 w=+1 k=-1 B=0.31108013 drift 3.02e-02 v_u -0.8948
+diagonal s=-1 w=-1 k=+1 B=0.23467515 drift 1.61e-02 v_u -1.2568
+diagonal s=-1 w=-1 k=-1 B=0.30403727 drift 3.15e-02 v_u 0.8942
+axis s=+1 w=+1 k=+1 B=0.25781604 drift 5.45e-03 v_u 0.6388
+axis s=+1 w=+1 k=-1 B=0.26056927 drift 6.24e-03 v_u -0.6388
+axis s=+1 w=-1 k=+1 B=0.26056927 drift 6.24e-03 v_u -0.6388
+axis s=-1 w=+1 k=+1 B=0.25781604 drift 5.45e-03 v_u 0.6388
+axis s=-1 w=+1 k=-1 B=0.26056927 drift 6.24e-03 v_u -0.6388

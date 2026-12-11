@@ -1,0 +1,26 @@
+{
+ "ring dihedral 16": {
+  "forms": 32,
+  "ones120": 8,
+  "ones120_zeroK": 0,
+  "detail": {}
+ },
+ "ring fixing latch 2": {
+  "forms": 2097152,
+  "ones120": 229376,
+  "ones120_zeroK": 0,
+  "detail": {}
+ },
+ "all slot perms preserving 16 renders (384)": {
+  "forms": 8,
+  "ones120": 4,
+  "ones120_zeroK": 0,
+  "detail": {}
+ },
+ "all slot perms preserving 32 states (96)": {
+  "forms": 64,
+  "ones120": 8,
+  "ones120_zeroK": 0,
+  "detail": {}
+ }
+}

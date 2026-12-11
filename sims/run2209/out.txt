@@ -1,0 +1,240 @@
+== spherical limit against run 2206 (Pb-208, Sm-154)
+   Z=82 N=126 n: basis 961; max |level diff| 4.44e-16; dE ours -0.009829 run2206 -0.009829
+   Z=82 N=126 p: basis 934; max |level diff| 5.00e-16; dE ours -0.010224 run2206 -0.010224
+   Z=62 N=92 n: basis 961; max |level diff| 4.44e-16; dE ours +0.013596 run2206 +0.013596
+   Z=62 N=92 p: basis 946; max |level diff| 6.11e-16; dE ours +0.009886 run2206 +0.009886
+   run 2206 shells.npz: Pb-208 dE_n -0.009829 dE_p -0.010224; Sm-154 +0.013596 +0.009886
+
+== symmetry limits at b2 = 0.3, b4 = 0.05, Sm-154 neutrons: all levels below +0.06 (bound and discretised continuum)
+   Delta = 0 (spin symmetry): 6836 levels; with a partner at another Omega (same parity) within 1e-9: 6586; within 1e-6: 6653; median partner gap 1.04e-17
+   Sigma = 0 (pseudospin symmetry): 6611 levels; with a partner at another Omega (same parity) within 1e-9: 5702; within 1e-6: 6485; median partner gap 4.58e-17
+   Sigma = 0, the sign S_kappa S_kappa' removed (control: should break): 6611 levels; with a partner at another Omega (same parity) within 1e-9: 5702; within 1e-6: 6485; median partner gap 4.58e-17
+
+== convergence at b2 = 0.4, b4 = 0.08: dE (walk units) of U-238 by cut and lambda_max
+   cut 0.06, lambda_max 16: dE = +0.008666   (0.7s, basis n 795)
+   cut 0.10, lambda_max 12: dE = +0.009027   (0.8s, basis n 932)
+   cut 0.10, lambda_max 16: dE = +0.009032   (0.9s, basis n 932)
+   cut 0.16, lambda_max 16: dE = +0.009226   (1.2s, basis n 1123)
+   cut 0.10, lambda_max 20: dE = +0.009032   (0.9s, basis n 932)
+
+== liquid drop factors: second order would give Bs = 1 + (2/5) a^2, Bc = 1 - (1/5) a^2, a^2 = 5 b2^2/(4 pi)
+   b2 +0.00 b4 +0.00: Bs 1.000000 (2nd order 1.000000), Bc 1.000000 (2nd order 1.000000)
+   b2 +0.05 b4 +0.00: Bs 1.000396 (2nd order 1.000398), Bc 0.999800 (2nd order 0.999801)
+   b2 +0.10 b4 +0.00: Bs 1.001576 (2nd order 1.001592), Bc 0.999198 (2nd order 0.999204)
+   b2 +0.30 b4 +0.00: Bs 1.013619 (2nd order 1.014324), Bc 0.992849 (2nd order 0.992838)
+   b2 +0.30 b4 +0.10: Bs 1.019687 (2nd order 1.014324), Bc 0.990987 (2nd order 0.992838)
+   b2 -0.30 b4 +0.00: Bs 1.014089 (2nd order 1.014324), Bc 0.993344 (2nd order 0.992838)
+   b2 +0.50 b4 +0.00: Bs 1.035415 (2nd order 1.039789), Bc 0.980936 (2nd order 0.980106)
+   Bc convergence at b2 0.5: L<=20 0.9809332, L<=40 0.9809361, L<=60 0.9809365
+
+(17s)
+Z=92 N=146 b2=0.3 b4=0.04 S sign kept   : dE +0.004314; neutron levels near the Fermi level -0.00276 -0.00273 -0.00272 -0.00254 -0.00099 -0.00020
+Z=92 N=146 b2=0.3 b4=0.04 S sign removed: dE +0.003470; neutron levels near the Fermi level -0.00313 -0.00302 -0.00256 -0.00223 -0.00093 -0.00035
+Z=68 N=98 b2=0.3 b4=0.04 S sign kept   : dE -0.000857; neutron levels near the Fermi level -0.00724 -0.00571 -0.00554 -0.00366 -0.00307 -0.00245
+Z=68 N=98 b2=0.3 b4=0.04 S sign removed: dE +0.000067; neutron levels near the Fermi level -0.00756 -0.00556 -0.00554 -0.00388 -0.00282 -0.00280
+   A166 n (Er-166): 13s
+   A252 n (Fm-252): 14s
+   A252 p (Fm-252): 12s
+   A166 p (Er-166): 13s
+
+== deformed gaps (walk units; x C_HW MeV in brackets), the three largest in each window, beta4 = 0
+   A166 n (Er-166)    b2 -0.20: 86: 0.0014 (0.67), 106: 0.0012 (0.61), 104: 0.0010 (0.47), 84: 0.0007 (0.34)
+   A166 n (Er-166)    b2 +0.00: 100: 0.0027 (1.31), 92: 0.0022 (1.09), 118: 0.0007 (0.32), 114: 0.0003 (0.14)
+   A166 n (Er-166)    b2 +0.10: 94: 0.0013 (0.62), 88: 0.0011 (0.53), 86: 0.0010 (0.51), 110: 0.0008 (0.41)
+   A166 n (Er-166)    b2 +0.20: 86: 0.0019 (0.94), 90: 0.0018 (0.89), 106: 0.0018 (0.87), 102: 0.0006 (0.29)
+   A166 n (Er-166)    b2 +0.25: 106: 0.0018 (0.87), 96: 0.0011 (0.54), 90: 0.0011 (0.54), 88: 0.0010 (0.50)
+   A166 n (Er-166)    b2 +0.30: 106: 0.0014 (0.70), 98: 0.0014 (0.68), 104: 0.0011 (0.54), 94: 0.0009 (0.46)
+   A166 n (Er-166)    b2 +0.35: 98: 0.0016 (0.79), 92: 0.0012 (0.60), 102: 0.0012 (0.57), 104: 0.0010 (0.47)
+   A252 n (Fm-252)    b2 -0.20: 156: 0.0009 (0.42), 134: 0.0007 (0.35), 138: 0.0007 (0.32), 132: 0.0006 (0.28)
+   A252 n (Fm-252)    b2 +0.00: 138: 0.0032 (1.56), 164: 0.0024 (1.18), 148: 0.0009 (0.42), 166: 0.0000 (0.00)
+   A252 n (Fm-252)    b2 +0.10: 134: 0.0014 (0.67), 132: 0.0011 (0.52), 130: 0.0007 (0.36), 156: 0.0007 (0.34)
+   A252 n (Fm-252)    b2 +0.20: 154: 0.0015 (0.75), 144: 0.0011 (0.53), 162: 0.0008 (0.40), 132: 0.0007 (0.37)
+   A252 n (Fm-252)    b2 +0.25: 154: 0.0017 (0.84), 142: 0.0009 (0.45), 162: 0.0008 (0.40), 150: 0.0007 (0.35)
+   A252 n (Fm-252)    b2 +0.30: 152: 0.0013 (0.65), 130: 0.0011 (0.56), 146: 0.0009 (0.45), 154: 0.0009 (0.44)
+   A252 n (Fm-252)    b2 +0.35: 154: 0.0013 (0.66), 134: 0.0013 (0.62), 140: 0.0011 (0.54), 142: 0.0007 (0.34)
+   A252 p (Fm-252)    b2 -0.20: 84: 0.0017 (0.85), 88: 0.0015 (0.72), 114: 0.0014 (0.67), 96: 0.0013 (0.65)
+   A252 p (Fm-252)    b2 +0.00: 92: 0.0055 (2.72), 114: 0.0035 (1.73), 106: 0.0010 (0.48), 84: 0.0000 (0.00)
+   A252 p (Fm-252)    b2 +0.10: 90: 0.0022 (1.08), 88: 0.0017 (0.84), 86: 0.0012 (0.59), 110: 0.0011 (0.53)
+   A252 p (Fm-252)    b2 +0.20: 102: 0.0021 (1.01), 98: 0.0016 (0.81), 86: 0.0016 (0.77), 110: 0.0011 (0.55)
+   A252 p (Fm-252)    b2 +0.25: 102: 0.0022 (1.07), 106: 0.0021 (1.02), 96: 0.0010 (0.50), 92: 0.0010 (0.48)
+   A252 p (Fm-252)    b2 +0.30: 108: 0.0020 (0.97), 102: 0.0017 (0.84), 88: 0.0016 (0.80), 112: 0.0012 (0.58)
+   A252 p (Fm-252)    b2 +0.35: 110: 0.0020 (0.99), 90: 0.0017 (0.82), 88: 0.0016 (0.78), 106: 0.0014 (0.68)
+   A166 p (Er-166)    b2 -0.20: 52: 0.0022 (1.06), 54: 0.0021 (1.01), 60: 0.0016 (0.80), 70: 0.0015 (0.76)
+   A166 p (Er-166)    b2 +0.00: 58: 0.0056 (2.75), 76: 0.0021 (1.01), 64: 0.0016 (0.78), 80: 0.0015 (0.75)
+   A166 p (Er-166)    b2 +0.10: 56: 0.0024 (1.19), 54: 0.0018 (0.86), 76: 0.0017 (0.84), 60: 0.0016 (0.77)
+   A166 p (Er-166)    b2 +0.20: 54: 0.0037 (1.82), 72: 0.0020 (0.98), 76: 0.0018 (0.90), 62: 0.0014 (0.71)
+   A166 p (Er-166)    b2 +0.25: 72: 0.0024 (1.20), 80: 0.0022 (1.06), 52: 0.0021 (1.03), 62: 0.0018 (0.90)
+   A166 p (Er-166)    b2 +0.30: 52: 0.0035 (1.71), 64: 0.0026 (1.30), 62: 0.0016 (0.81), 78: 0.0016 (0.79)
+   A166 p (Er-166)    b2 +0.35: 64: 0.0036 (1.79), 72: 0.0023 (1.14), 58: 0.0016 (0.79), 78: 0.0015 (0.72)
+wrote sims/run2209/nilsson.svg
+A252 n (Fm-252) 140 160 b2 0.2 gap at 152 0.33 MeV rank 3 of 11 ; top3 [154, 144, 152]
+A252 n (Fm-252) 140 160 b2 0.25 gap at 152 0.16 MeV rank 6 of 11 ; top3 [154, 142, 150]
+A252 n (Fm-252) 140 160 b2 0.3 gap at 152 0.65 MeV rank 1 of 11 ; top3 [152, 146, 154]
+A252 n (Fm-252) 156 170 b2 0.2 gap at 162 0.40 MeV rank 1 of 8 ; top3 [162, 156, 164]
+A252 n (Fm-252) 156 170 b2 0.25 gap at 162 0.40 MeV rank 1 of 8 ; top3 [162, 158, 160]
+A252 n (Fm-252) 156 170 b2 0.3 gap at 162 0.20 MeV rank 1 of 8 ; top3 [162, 160, 164]
+A252 p (Fm-252) 90 110 b2 0.2 gap at 100 0.07 MeV rank 9 of 11 ; top3 [102, 98, 110]
+A252 p (Fm-252) 90 110 b2 0.25 gap at 100 0.08 MeV rank 10 of 11 ; top3 [102, 106, 96]
+A252 p (Fm-252) 90 110 b2 0.3 gap at 100 0.09 MeV rank 11 of 11 ; top3 [108, 102, 94]
+A252 p (Fm-252) 100 112 b2 0.2 gap at 108 0.44 MeV rank 4 of 7 ; top3 [102, 110, 112]
+A252 p (Fm-252) 100 112 b2 0.25 gap at 108 0.03 MeV rank 7 of 7 ; top3 [102, 106, 112]
+A252 p (Fm-252) 100 112 b2 0.3 gap at 108 0.97 MeV rank 1 of 7 ; top3 [108, 102, 112]
+A166 n (Er-166) 90 110 b2 0.2 gap at 98 0.18 MeV rank 7 of 11 ; top3 [90, 106, 102]
+A166 n (Er-166) 90 110 b2 0.25 gap at 98 0.42 MeV rank 4 of 11 ; top3 [106, 96, 90]
+A166 n (Er-166) 90 110 b2 0.3 gap at 98 0.68 MeV rank 2 of 11 ; top3 [106, 98, 104]
+A166 n (Er-166) 90 110 b2 0.2 gap at 104 0.16 MeV rank 8 of 11 ; top3 [90, 106, 102]
+A166 n (Er-166) 90 110 b2 0.25 gap at 104 0.23 MeV rank 7 of 11 ; top3 [106, 96, 90]
+A166 n (Er-166) 90 110 b2 0.3 gap at 104 0.54 MeV rank 3 of 11 ; top3 [106, 98, 104]
+  Ca-40 done (89s; total 89s)
+  O-16 done (89s; total 89s)
+  Pb-208 done (83s; total 172s)
+  Sn-132 done (83s; total 172s)
+  Gd-158 done (87s; total 259s)
+  Gd-156 done (87s; total 259s)
+  Dy-162 done (84s; total 343s)
+  Dy-164 done (84s; total 343s)
+  Er-166 done (84s; total 427s)
+  Er-168 done (85s; total 428s)
+  Yb-172 done (86s; total 513s)
+  Yb-174 done (86s; total 513s)
+  Yb-176 done (82s; total 595s)
+  Th-232 done (83s; total 596s)
+  U-234 done (83s; total 678s)
+  U-236 done (83s; total 679s)
+  U-238 done (80s; total 759s)
+  Pu-240 done (81s; total 760s)
+  Pu-242 done (85s; total 843s)
+  Pu-244 done (85s; total 845s)
+  Cm-244 done (82s; total 926s)
+  Cm-246 done (82s; total 927s)
+  Cm-248 done (81s; total 1006s)
+  Sm-154 done (84s; total 1011s)
+  Fm-254 done (82s; total 1089s)
+
+== ground states: E(b2, b4) = c dE_shell + E_LD,def; grid b2 -0.3..0.5 step 0.05 (parabolic refinement), b4 [np.float64(-0.08), np.float64(-0.04), np.float64(0.0), np.float64(0.04), np.float64(0.08), np.float64(0.12)]
+   units: c_hw = 490.7 MeV per walk unit (hw matched to 41 A^-1/3; put in), tie = 938.92
+   textbook beta2 from memory (B(E2)-derived; FRDM-like), NOT checked against a source
+   nucleus    dE_sph |  c_hw: b2     b4   gain dE_sh(min)MeV |  tie: b2     b4   gain | text b2
+   O-16     -0.0121 |    -0.000  +0.00   0.00         -5.94 |   -0.000  +0.00   0.00 | 0.0; 0.0
+   Ca-40    -0.0120 |    -0.000  +0.00   0.00         -5.87 |   -0.000  +0.00   0.00 | 0.0; 0.0
+   Sn-132   -0.0195 |    -0.001  +0.00   0.00         -9.57 |   -0.001  +0.00   0.00 | 0.0; 0.0
+   Pb-208   -0.0201 |    -0.000  +0.00   0.00         -9.84 |   -0.000  +0.00   0.00 | 0.0; 0.0
+   Gd-156   +0.0236 |    +0.269  +0.08   9.81         -1.58 |   +0.276  +0.08  21.91 | 0.34; 0.27
+   Gd-158   +0.0270 |    +0.278  +0.04  11.27         -1.11 |   +0.279  +0.08  24.76 | 0.35; 0.28
+   Dy-162   +0.0312 |    +0.271  +0.04  12.63         +0.41 |   +0.326  +0.08  27.82 | 0.34; 0.28
+   Dy-164   +0.0322 |    +0.299  +0.04  13.59         -0.82 |   +0.327  +0.08  29.25 | 0.35; 0.29
+   Er-166   +0.0325 |    +0.295  +0.00  13.80         -0.58 |   +0.303  +0.00  28.88 | 0.34; 0.28
+   Er-168   +0.0325 |    +0.299  +0.00  13.63         -0.43 |   +0.307  +0.00  28.58 | 0.34; 0.28
+   Yb-172   +0.0348 |    +0.292  -0.04  15.00         -1.19 |   +0.303  -0.04  31.66 | 0.33; 0.28
+   Yb-174   +0.0374 |    +0.295  -0.04  17.09         -2.02 |   +0.304  -0.04  35.68 | 0.33; 0.28
+   Yb-176   +0.0387 |    +0.286  -0.04  17.95         -2.27 |   +0.305  -0.08  37.97 | 0.31; 0.27
+   Th-232   +0.0162 |    +0.219  +0.08   4.40         +1.10 |   +0.219  +0.12  12.27 | 0.26; 0.21
+   U-234    +0.0135 |    +0.210  +0.12   4.34         -2.24 |   +0.211  +0.12  12.43 | 0.27; 0.22
+   U-236    +0.0151 |    +0.220  +0.08   4.67         +0.36 |   +0.215  +0.12  12.45 | 0.28; 0.22
+   U-238    +0.0158 |    +0.231  +0.08   4.96         +0.20 |   +0.221  +0.12  12.00 | 0.29; 0.23
+   Pu-240   +0.0224 |    +0.219  +0.08   9.63         -0.94 |   +0.220  +0.08  20.55 | 0.29; 0.23
+   Pu-242   +0.0225 |    +0.230  +0.08   9.83         -1.28 |   +0.232  +0.08  21.09 | 0.29; 0.24
+   Pu-244   +0.0239 |    +0.243  +0.04  10.61         -0.23 |   +0.232  +0.08  21.68 | 0.29; 0.24
+   Cm-244   +0.0275 |    +0.238  +0.08  13.87         -2.76 |   +0.239  +0.08  28.69 | 0.3; 0.23
+   Cm-246   +0.0289 |    +0.242  +0.04  14.40         -1.44 |   +0.241  +0.08  29.09 | 0.3; 0.24
+   Cm-248   +0.0294 |    +0.239  +0.04  14.30         -1.10 |   +0.241  +0.04  28.50 | 0.3; 0.24
+   Sm-154   +0.0235 |    +0.262  +0.08   9.10         -1.00 |   +0.282  +0.12  21.40 | 0.34; 0.27
+   Fm-254   +0.0337 |    +0.235  +0.00  16.84         -1.07 |   +0.236  +0.00  32.93 | 0.0; 0.25
+   rare earths Gd-Yb  c_hw: beta2 mean 0.287 (range 0.269 to 0.299); gain mean 13.86 MeV (range 9.81 to 17.95)
+   rare earths Gd-Yb  tie : beta2 mean 0.303 (range 0.276 to 0.327); gain mean 29.61 MeV (range 21.91 to 37.97)
+   actinides Th-Cm    c_hw: beta2 mean 0.229 (range 0.210 to 0.243); gain mean 9.10 MeV (range 4.34 to 14.40)
+   actinides Th-Cm    tie : beta2 mean 0.227 (range 0.211 to 0.241); gain mean 19.87 MeV (range 12.00 to 29.09)
+
+   E(b2) at b4 = 0 and at the best b4, c_hw (MeV, relative to the sphere), for a few:
+   Pb-208  b4=0:    +12.6  +12.7   +9.5   +6.4   +5.2   +1.5   +0.0   +1.5   +6.2  +12.5  +16.2  +18.5  +19.0  +18.6  +18.0  +15.9  +15.7
+           b4=+0.00: +12.6  +12.7   +9.5   +6.4   +5.2   +1.5   +0.0   +1.5   +6.2  +12.5  +16.2  +18.5  +19.0  +18.6  +18.0  +15.9  +15.7
+           shell part c_hw dE at b4=0:   +9.8  +10.7   +8.2   +5.7   +4.9   +1.4   +0.0   +1.5   +5.9  +11.9  +15.1  +17.0  +16.9  +15.7  +14.4  +11.5  +10.4
+   Sn-132  b4=0:    +13.6  +12.1  +10.9   +6.3   +2.9   +0.7   +0.0   +0.8   +3.2   +7.4  +11.7  +13.9  +17.6  +19.9  +22.2  +23.9  +23.2
+           b4=+0.00: +13.6  +12.1  +10.9   +6.3   +2.9   +0.7   +0.0   +0.8   +3.2   +7.4  +11.7  +13.9  +17.6  +19.9  +22.2  +23.9  +23.2
+           shell part c_hw dE at b4=0:  +10.0   +9.6   +9.3   +5.4   +2.5   +0.6   +0.0   +0.7   +2.8   +6.5  +10.3  +11.6  +14.4  +15.6  +16.7  +17.1  +15.1
+   Er-166  b4=0:     -8.5   -8.0   -7.8   -6.5   -4.1   -2.2   +0.0   -2.1   -4.7   -8.2  -10.8  -12.9  -13.8  -12.4   -9.7   -6.9   -4.1
+           b4=+0.00:  -8.5   -8.0   -7.8   -6.5   -4.1   -2.2   +0.0   -2.1   -4.7   -8.2  -10.8  -12.9  -13.8  -12.4   -9.7   -6.9   -4.1
+           shell part c_hw dE at b4=0:  -11.7  -10.3   -9.2   -7.3   -4.5   -2.3   +0.0   -2.2   -5.0   -9.0  -12.0  -14.8  -16.5  -16.0  -14.2  -12.6  -10.8
+   U-238   b4=0:     +0.2   +0.1   +1.7   +1.4   +0.6   +0.0   +0.0   +0.2   +0.6   -0.9   -1.9   -2.5   -2.6   -1.6   -0.6   -1.7   -1.3
+           b4=+0.08:  +2.1   +1.9   +2.1   +1.4   +2.0   +1.6   +1.8   +1.9   +1.3   -2.5   -4.8   -5.0   -3.6   -1.0   -0.0   +0.4   +0.2
+           shell part c_hw dE at b4=0:   -2.2   -1.6   +0.7   +0.9   +0.3   -0.0   +0.0   +0.1   +0.4   -1.3   -2.7   -3.6   -4.2   -3.7   -3.2   -4.9   -5.1
+   Pu-240  b4=0:     -3.1   -3.2   -1.4   -1.9   -2.7   -1.6   +0.0   -0.9   -1.4   -4.0   -6.1   -6.4   -6.2   -4.2   -3.6   -5.0   -4.8
+           b4=+0.08:  -1.9   -1.9   -1.2   -2.5   -2.2   -1.5   +0.3   -0.4   -1.9   -6.4   -9.6   -9.2   -7.7   -4.1   -2.6   -2.2   -3.3
+           shell part c_hw dE at b4=0:   -5.3   -4.8   -2.4   -2.4   -2.9   -1.7   +0.0   -1.0   -1.6   -4.4   -6.8   -7.5   -7.7   -6.1   -5.9   -7.8   -8.2
+   Gd-158  b4=0:     -4.6   -4.5   -4.4   -3.1   -2.1   -0.7   +0.0   -0.5   -3.3   -5.1   -7.7   -9.5   -9.7   -8.3   -6.3   -3.3   -2.1
+           b4=+0.04:  -5.0   -5.6   -5.3   -3.7   -2.1   -0.9   -0.0   -0.8   -3.5   -6.3   -8.7  -11.1  -11.3   -9.1   -6.7   -3.6   -2.7
+           shell part c_hw dE at b4=0:   -7.9   -6.8   -5.9   -3.9   -2.5   -0.8   +0.0   -0.6   -3.6   -5.8   -9.0  -11.5  -12.6  -12.1  -11.1   -9.3   -9.3
+   b2 grid:  -0.30  -0.25  -0.20  -0.15  -0.10  -0.05  -0.00  +0.05  +0.10  +0.15  +0.20  +0.25  +0.30  +0.35  +0.40  +0.45  +0.50
+measured even-even nuclei with Z, N >= 8: 642
+  0/642 (14s)
+  25/642 (102s)
+  50/642 (212s)
+  75/642 (307s)
+  100/642 (416s)
+  125/642 (504s)
+  150/642 (593s)
+  175/642 (679s)
+  200/642 (779s)
+  225/642 (865s)
+  250/642 (955s)
+  275/642 (1040s)
+  300/642 (1138s)
+  325/642 (1224s)
+  350/642 (1311s)
+  375/642 (1397s)
+  400/642 (1497s)
+  425/642 (1583s)
+  450/642 (1669s)
+  475/642 (1755s)
+  500/642 (1850s)
+  525/642 (1933s)
+  550/642 (2016s)
+  575/642 (2099s)
+  600/642 (2193s)
+  625/642 (2273s)
+
+== chart (even-even measured, Z, N >= 8): 642 nuclei; b2 grid [np.float64(-0.2), np.float64(-0.1), np.float64(0.0), np.float64(0.1), np.float64(0.2), np.float64(0.25), np.float64(0.3), np.float64(0.35), np.float64(0.4)], b4 = 0
+
+   unit c_hw: deformed (|b2| >= 0.1) 90%; gain mean 4.17, max 18.33 MeV
+      all              n= 642: formula residual mean +0.06; corr(gain, residual) -0.02; corr(-E_micro(min), residual) +0.40; mean b2_min +0.109; mean gain 4.17
+      A < 100          n= 191: formula residual mean -0.61; corr(gain, residual) -0.02; corr(-E_micro(min), residual) +0.14; mean b2_min +0.073; mean gain 2.35
+      100 <= A < 150   n= 161: formula residual mean +1.39; corr(gain, residual) -0.61; corr(-E_micro(min), residual) +0.84; mean b2_min +0.069; mean gain 3.18
+      150 <= A <= 190  n= 139: formula residual mean +0.87; corr(gain, residual) -0.50; corr(-E_micro(min), residual) +0.70; mean b2_min +0.196; mean gain 7.60
+      190 < A <= 208   n=  49: formula residual mean +0.21; corr(gain, residual) -0.18; corr(-E_micro(min), residual) -0.03; mean b2_min -0.006; mean gain 1.67
+      A > 208          n= 102: formula residual mean -1.93; corr(gain, residual) +0.61; corr(-E_micro(min), residual) +0.36; mean b2_min +0.176; mean gain 5.66
+      textbook five: 2.265; + s x E_micro at the deformed minimum: 1.511 (s = 0.811);  formula: 1.746 -> + s x it: 1.647 (s = 0.290)
+      textbook five: 2.265; + s x E_micro spherical (run 2206's kind): 1.811 (s = 0.347);  formula: 1.746 -> + s x it: 1.763 (s = 0.049)
+      N or Z = 50  n= 28: residual mean +2.72; gain mean 0.37; b2_min mean -0.000
+      N or Z = 82  n= 31: residual mean +1.96; gain mean 0.50; b2_min mean -0.018
+      A > 208      n=102: residual mean -1.93; gain mean 5.66; b2_min mean +0.176
+
+   unit tie: deformed (|b2| >= 0.1) 91%; gain mean 9.07, max 35.67 MeV
+      all              n= 642: formula residual mean +0.06; corr(gain, residual) -0.05; corr(-E_micro(min), residual) +0.40; mean b2_min +0.138; mean gain 9.07
+      A < 100          n= 191: formula residual mean -0.61; corr(gain, residual) -0.07; corr(-E_micro(min), residual) +0.11; mean b2_min +0.104; mean gain 5.56
+      100 <= A < 150   n= 161: formula residual mean +1.39; corr(gain, residual) -0.66; corr(-E_micro(min), residual) +0.81; mean b2_min +0.105; mean gain 7.19
+      150 <= A <= 190  n= 139: formula residual mean +0.87; corr(gain, residual) -0.51; corr(-E_micro(min), residual) +0.70; mean b2_min +0.222; mean gain 16.09
+      190 < A <= 208   n=  49: formula residual mean +0.21; corr(gain, residual) -0.16; corr(-E_micro(min), residual) -0.03; mean b2_min -0.006; mean gain 3.55
+      A > 208          n= 102: formula residual mean -1.93; corr(gain, residual) +0.58; corr(-E_micro(min), residual) +0.35; mean b2_min +0.205; mean gain 11.67
+      textbook five: 2.265; + s x E_micro at the deformed minimum: 1.543 (s = 0.460);  formula: 1.746 -> + s x it: 1.617 (s = 0.172)
+      textbook five: 2.265; + s x E_micro spherical (run 2206's kind): 1.811 (s = 0.182);  formula: 1.746 -> + s x it: 1.763 (s = 0.025)
+      N or Z = 50  n= 28: residual mean +2.72; gain mean 0.92; b2_min mean +0.004
+      N or Z = 82  n= 31: residual mean +1.96; gain mean 1.29; b2_min mean -0.006
+      A > 208      n=102: residual mean -1.93; gain mean 11.67; b2_min mean +0.205
+c_hw unit; formula + s(-E_micro), s = 0.290; even-even, Z, N >= 8; mean |miss| (mean signed), measured less calculated
+region          n |        formula    + s E_micro |           five five + E_micro | deformed share
+all           642 |   1.75 (+0.06)   1.65 (+0.21) |   2.27 (-0.02)   1.51 (-0.02) |   90%
+A < 100       191 |   2.04 (-0.61)   1.95 (-0.42) |   2.44 (-0.73)   2.29 (-0.61) |   91%
+100-149       161 |   1.95 (+1.39)   1.62 (+1.46) |   2.48 (+0.72)   0.91 (+0.29) |   87%
+150-190       139 |   1.19 (+0.87)   1.28 (+1.22) |   0.80 (-0.04)   0.89 (+0.83) |   99%
+191-208        49 |   0.41 (+0.21)   0.72 (-0.44) |   3.53 (+3.50)   1.57 (+1.51) |   78%
+A > 208       102 |   2.27 (-1.93)   2.07 (-1.66) |   2.99 (-1.51)   1.83 (-1.28) |   83%
+N or Z = 50    28 |   2.72 (+2.72)   1.70 (+1.68) |   3.66 (+3.49)   1.37 (+0.11) |   64%
+N or Z = 82    31 |   2.40 (+1.96)   2.15 (+0.94) |   4.23 (+4.23)   1.55 (+1.20) |   39%
+N = 126         7 |   1.08 (-1.08)   3.04 (-3.04) |   5.94 (+5.94)   1.09 (+0.08) |    0%
+   Sn-100: b2_min +0.00, E_micro -13.26 MeV, formula residual +6.78
+   Sn-132: b2_min +0.00, E_micro -9.57 MeV, formula residual +6.38
+   Pb-208: b2_min +0.00, E_micro -9.84 MeV, formula residual -0.25
+   Er-166: b2_min +0.30, E_micro +2.13 MeV, formula residual +0.72
+   U-238: b2_min +0.30, E_micro +5.19 MeV, formula residual -2.50
+   Ca-40: b2_min +0.00, E_micro -5.87 MeV, formula residual +1.14
+   O-16: b2_min +0.00, E_micro -5.94 MeV, formula residual -1.63

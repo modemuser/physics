@@ -1,0 +1,4 @@
+exact, no repair: root(-det) g^11 = -e**2*u*v + 1  ; -root(-det) g^00 times that = (e*u + 1)**4*(e*v + 1)**4
+space part minus (delta - 4 e^2 Psi): Matrix([[0, 0, 0], [0, 0, 0], [0, 0, 0]])
+time part: -6*e**2*u**2 - 16*e**2*u*v - 6*e**2*v**2 - 4*e*u - 4*e*v - 1  ; for no charge (u = v = W/2): -7*W**2*e**2 - 4*W*e - 1
+time-space part: [0, 0, 0]

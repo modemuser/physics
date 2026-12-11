@@ -1,0 +1,29 @@
+=== TreeLevelBosonRatios (B4) Summary ===
+E8 doublet census: 40 = 24 weakpair (8 Slab7 + 16 Slab8) + 16 leptons
+higgs24Pos6 count: 6; CRY-827 join charges (T3,Y,Q): [('-1/2', '1/2', '0'), ('1/2', '-1/2', '0')]
+Custodial rho (doublet VEV): 1 identically; contrast complex triplet Y=1: rho = 1/2
+Cartan norms: ['1/2', '5/6', '5/4', '12', '2', '6', '1/2', '6']; 36 two-Higgs pairs c_1plane counts: {-2: 6, -1: 24, 0: 6}
+Top (sin^2=3/8): mW/mZ = 0.790569415042 (-10.31%)
+Top (YM lam=g2^2/2): mH/mW = 2 (28.345%), mH/mZ = 1.581138830084 (15.109%)
+Top (4/5 lam=g2^2/5): mH/mW = 1.264911064067 (-18.828%), mH/mZ = 1 (-27.199%)
+
+--- At M_Z (B1 benchmarks) ---
+C01_SM: sin2(1L)=0.207559459971, mW/mZ(1L)=0.890191294065 (0.99169%, 67.241sig) | mW/mZ(2L)=0.888466866909 (0.79606%, 53.976sig)
+   RG lam(1L): yt=0 YM -> mH/mW=1.454459464, mH/mZ=1.294747153 | yt=0 4/5 -> mH/mW=0.8859457302, mH/mZ=0.788661176
+   RG lam(1L): yt=phys YM -> mH/mW=1.924400544, mH/mZ=1.713084611 | yt=phys 4/5 -> mH/mW=1.821923677, mH/mZ=1.621860596
+C03_SM_48_nat: sin2(1L)=0.203463055322, mW/mZ(1L)=0.892489184628 (1.2524%, 84.917sig) | mW/mZ(2L)=0.891591989349 (1.1506%, 78.015sig)
+   RG lam(1L): yt=0 YM -> mH/mW=1.671921062, mH/mZ=1.492171466 | yt=0 4/5 -> mH/mW=1.099897159, mH/mZ=0.9816463182
+   RG lam(1L): yt=phys YM -> mH/mW=1.923045594, mH/mZ=1.716297394 | yt=phys 4/5 -> mH/mW=1.735910859, mH/mZ=1.549281667
+C10_allE8_nat: sin2(1L)=0.203463055322, mW/mZ(1L)=0.892489184628 (1.2524%, 84.917sig)
+C15_SM_nH6: sin2(1L)=0.226334647946, mW/mZ(1L)=0.879582487351 (-0.21187%, -14.365sig) | mW/mZ(2L)=0.877717091976 (-0.4235%, -28.715sig)
+   RG lam(1L): yt=0 YM -> mH/mW=1.559868986, mH/mZ=1.372033442 | yt=0 4/5 -> mH/mW=0.9805102178, mH/mZ=0.8624396162
+   RG lam(1L): yt=phys YM -> mH/mW=2.022390053, mH/mZ=1.778858873 | yt=phys 4/5 -> mH/mW=1.909262818, mH/mZ=1.679354138
+C16_SM_kL1: sin2(1L)=0.222791161765, mW/mZ(1L)=0.881594486278 (0.016392%, 1.1114sig) | mW/mZ(2L)=0.879749739124 (-0.19289%, -13.079sig)
+   RG lam(1L): yt=0 YM -> mH/mW=1.539769749, mH/mZ=1.357452521 | yt=0 4/5 -> mH/mW=0.9627975826, mH/mZ=0.8487970402
+   RG lam(1L): yt=phys YM -> mH/mW=2.004045667, mH/mZ=1.766755611 | yt=phys 4/5 -> mH/mW=1.893107631, mH/mZ=1.668953249
+C17_SM_kL2: sin2(1L)=0.2363981487, mW/mZ(1L)=0.873843150285 (-0.86299%, -58.514sig) | mW/mZ(2L)=0.871900795128 (-1.0834%, -73.455sig)
+   RG lam(1L): yt=0 YM -> mH/mW=1.617626821, mH/mZ=1.413552117 | yt=0 4/5 -> mH/mW=1.030679417, mH/mZ=0.9006521487
+   RG lam(1L): yt=phys YM -> mH/mW=2.074230806, mH/mZ=1.812552382 | yt=phys 4/5 -> mH/mW=1.954386536, mH/mZ=1.707827287
+
+T28 (sin2=0.23122 MSbar): cos(theta_W) = 0.876801003649 (-0.52743% vs on-shell mW/mZ)
+C01 required lam(MU)/gU^2 for PDG mH/mW=1.5583: yt=0 -> 0.613815614; yt=phys -> -0.1547444592 (at lam(MU)=0, yt=phys: mH/mW=1.705916462, mH/mZ=1.518591983)

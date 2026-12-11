@@ -1,0 +1,48 @@
+[    0.0s] W order confirmed by exact permutation-group count: 696729600
+[    0.1s] orbit under W: g 240 (0s)
+[    0.1s] orbit under W: g_line 120 (0s)
+[    0.1s] orbit under W: f 240 (0s)
+[    0.1s] orbit under W: c 135 (0s)
+[    0.6s] orbit under W: a 40320 (0s)
+[    1.2s] orbit under W: d 60480 (1s)
+[    1.3s] orbit under W: b_D5 7560 (0s)
+[    9.2s] orbit under W: eB 483840 (8s)
+[   16.9s] orbit under W: eA 483840 (8s)
+[   27.1s] orbit under W: b 151200 (10s)
+[   27.1s] chain: S7 has 120 images under the group kept so far; stabiliser order now 5806080
+[   27.1s] chain: S6 has 28 images under the group kept so far; stabiliser order now 207360
+[   27.2s] chain: S5 has 27 images under the group kept so far; stabiliser order now 7680
+[   27.2s] chain: S4 has 16 images under the group kept so far; stabiliser order now 480
+[   27.2s] chain: S3 has 10 images under the group kept so far; stabiliser order now 48
+[   27.2s] chain: S2 has 3 images under the group kept so far; stabiliser order now 16
+[   27.2s] chain: S1 has 1 images under the group kept so far; stabiliser order now 16
+[   27.2s] chain stabiliser order 16 orbit of the chain 43545600 (0s)
+[   28.4s] node orders with the tower's sequence of component sizes: 304 of 40320
+[   28.5s] after the chain: a alike choices left: 1
+[   28.5s] after the chain: b_D5 alike choices left: 1
+[   28.5s] after the chain: b alike choices left: 2
+[   28.5s] after the chain: c alike choices left: 2
+[   28.5s] after the chain: d alike choices left: 2
+[   28.5s] after the chain: eA alike choices left: 2
+[   28.5s] after the chain: eB alike choices left: 4
+[   28.5s] after the chain: f alike choices left: 2
+[   28.5s] after the chain: g alike choices left: 2
+[   28.5s] after the chain: g_line alike choices left: 1
+[   32.9s] classes after the chain: {"c: the 135 frames, orbit sizes under the chain's stabiliser": [8, 8, 8, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "c: the 3 aligned frames, orbit of the tower's under the chain's stabiliser": {"orbit_size": 2, "equals_the_aligned_three": false}, "f/g: the 240 roots, orbit sizes under the chain's stabiliser": [16, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "d: the sixtee
+[   32.9s] pair chain+a stabiliser 16 {'b': 2, 'c': 2, 'd': 2, 'eA': 2, 'eB': 4, 'f': 2, 'g': 2} (0s)
+[   32.9s] pair chain+b stabiliser 8 {'a': 1, 'c': 2, 'd': 2, 'eA': 2, 'eB': 4, 'f': 2, 'g': 2} (0s)
+[   32.9s] pair chain+c stabiliser 8 {'a': 1, 'b': 2, 'd': 2, 'eA': 2, 'eB': 4, 'f': 2, 'g': 2} (0s)
+[   32.9s] pair chain+d stabiliser 8 {'a': 1, 'b': 2, 'c': 2, 'eA': 1, 'eB': 2, 'f': 2, 'g': 2} (0s)
+[   32.9s] pair chain+eA stabiliser 8 {'a': 1, 'b': 2, 'c': 2, 'd': 1, 'eB': 2, 'f': 2, 'g': 2} (0s)
+[   32.9s] pair chain+eB stabiliser 4 {'a': 1, 'b': 2, 'c': 2, 'd': 1, 'eA': 1, 'f': 1, 'g': 2} (0s)
+[   32.9s] pair chain+f stabiliser 8 {'a': 1, 'b': 2, 'c': 2, 'd': 2, 'eA': 2, 'eB': 2, 'g': 2} (0s)
+[   32.9s] pair chain+g stabiliser 8 {'a': 1, 'b': 2, 'c': 2, 'd': 2, 'eA': 2, 'eB': 4, 'f': 2} (0s)
+[   33.7s] pair c stabiliser 5160960 {'d': 4480, 'g': 128, 'f': 112, 'a': 896, 'eA': 10752, 'eB': 10752, 'b': 6720} (1s)
+[   35.2s] pair d stabiliser 11520 {'c': 10, 'g': 40, 'f': 6, 'a': 80, 'eA': 160, 'eB': 240, 'b': 20} (2s)
+[   36.0s] pair g stabiliser 2903040 {'c': 72, 'd': 10080, 'f': 126, 'a': 1008, 'eA': 12096, 'eB': 12096, 'b': 7560} (1s)
+[   37.2s] pair f stabiliser 2903040 {'c': 63, 'd': 1512, 'g': 126, 'a': 5040, 'eA': 40320, 'eB': 10080, 'b': 7560} (1s)
+[   38.3s] pair a stabiliser 17280 {'c': 3, 'd': 120, 'g': 6, 'f': 30, 'eA': 12, 'eB': 12, 'b': 30} (1s)
+[   49.5s] pair eA stabiliser 1440 {'c': 3, 'd': 20, 'g': 6, 'f': 20, 'a': 1, 'eB': 5, 'b': 10} (11s)
+[   61.0s] pair eB stabiliser 1440 {'c': 3, 'd': 30, 'g': 6, 'f': 5, 'a': 1, 'eA': 5, 'b': 20} (12s)
+[   75.7s] pair b stabiliser 4608 {'c': 6, 'd': 8, 'g': 12, 'f': 12, 'a': 8, 'eA': 32, 'eB': 64} (15s)
+[   75.7s] done

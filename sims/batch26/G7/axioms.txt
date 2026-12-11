@@ -1,0 +1,6 @@
+'Physics.Attach.Batch26.ClassicalTestsCorollaries.light_speed_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.ClassicalTestsCorollaries.classical_tests_collected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,1 @@
+.venv/bin/python sims/run2196/run.py > sims/run2196/out.txt 2>&1  4.16s user 0.10s system 95% cpu 4.448 total

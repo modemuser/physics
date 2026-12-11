@@ -1,0 +1,10 @@
+   field at distance 4: u = 0.2035, clock = 0.6629
+   field at distance 8: u = 0.0852, clock = 0.8431
+   field at distance 16.0: u = 0.0294, clock = 0.9428
+liquid, wider: 216000 places; source 1.5; packet 6.0 wide starts 16.0 away; m = 1.0
+   tick   distance   speed inward   law's speed   speed/law   off the line   clock over the packet
+     20    15.064      0.01133       0.04318      0.262       0.0708        0.93477    | clock at the middle 0.93699: law 0.01654, speed/law 0.685
+     40    14.501      0.02816       0.07455      0.378       0.0530        0.92386    | clock at the middle 0.93409: law 0.03546, speed/law 0.794
+     60    13.694      0.04034       0.10010      0.403       0.0427        0.91078    | clock at the middle 0.92892: law 0.05487, speed/law 0.735
+     80    12.770      0.04621       0.11561      0.400       0.0686        0.90102    | clock at the middle 0.92142: law 0.07461, speed/law 0.619
+    100    11.797      0.04866       0.12813      0.380       0.0916        0.89216    | clock at the middle 0.91167: law 0.09437, speed/law 0.516

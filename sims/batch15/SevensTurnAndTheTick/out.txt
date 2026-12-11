@@ -1,0 +1,149 @@
+W order: 30 W7 order: 12 H order: 30 g8 W7 g8^-1 order: 12
+
+=== (a) <W, W_7>, products, commutator, and 3x3 clock table ===
+  |<W, W_7>| = 696729600 (cap 5,000,000; note |W(E8)| = 696,729,600, index = 1)
+  order(W W_7) = 12, order(W_7 W) = 12, order([W, W_7]) = 5
+  W^15(2) x W7^6(2): commute=True , |G|=      4, ord(ab)=2   , aba=bab:False, ab^-1a=b^-1ab^-1:False
+  W^15(2) x W7^4(3): commute=True , |G|=      6, ord(ab)=6   , aba=bab:False, ab^-1a=b^-1ab^-1:False
+  W^15(2) x W7^3(4): commute=False, |G|=     24, ord(ab)=12  , aba=bab:False, ab^-1a=b^-1ab^-1:False
+  W^10(3) x W7^6(2): commute=False, |G|=     12, ord(ab)=3   , aba=bab:False, ab^-1a=b^-1ab^-1:False
+  W^10(3) x W7^4(3): commute=True , |G|=      9, ord(ab)=3   , aba=bab:False, ab^-1a=b^-1ab^-1:False
+  W^10(3) x W7^3(4): commute=False, |G|=    192, ord(ab)=6   , aba=bab:False, ab^-1a=b^-1ab^-1:False
+  W^6(5)  x W7^6(2): commute=False, |G|=   1920, ord(ab)=8   , aba=bab:False, ab^-1a=b^-1ab^-1:False
+  W^6(5)  x W7^4(3): commute=False, |G|=     60, ord(ab)=5   , aba=bab:False, ab^-1a=b^-1ab^-1:False
+  W^6(5)  x W7^3(4): commute=False, |G|=348364800, ord(ab)=24  , aba=bab:False, ab^-1a=b^-1ab^-1:False
+
+=== (b) Order-60 elements in <W, W_7> vs lifted tick's Weyl image ===
+  Lifted tick C8o in E12: 12x12 order=30, top-8x8 == W? False, top-8x8 order=30
+  Found 0 pairs (i, j) with ord(W^i W_7^j) = 60. Sample 6:
+  Distinct cycle types of order-60 W^i W7^j: 0
+  W cycle type on 240: {2: 1, 3: 2, 5: 6, 6: 2, 10: 4, 15: 6, 30: 2}
+
+=== (c) & (d) The 81 roots under W_7 and W ===
+  W7 closing root th7=[2, 2, 3, 4, 3, 2, 1, 0], v7=W7^-1 th7=[-1, -2, -2, -3, -3, -2, -1, 0], in R? True
+  W7 splits the 81 roots into 9 rings: sizes={3: 1, 6: 3, 12: 5}
+    ring  0: L=12 share=5/12  kinds={'Lbar': 3, 'd^c': 6, 'Q': 3} bits_th7=[-1, 1, 0, -1, 0, 1, -1, 0, 0, 0, 0, 0]
+    ring  1: L=12 share=5/12  kinds={'Q': 9, 'Lbar': 3} bits_th7=[0, 0, 0, 0, 0, -1, 1, 0, -1, 0, 1, -1]
+    ring  2: L=12 share=5/12  kinds={'d^c': 3, 'Q': 6, 'nu^c/singlet': 3} bits_th7=[-1, 1, 0, -1, 0, 1, -1, 0, 0, 0, 0, 0]
+    ring  3: L=12 share=8/12  kinds={'d^c': 9, 'nu^c/singlet': 3} bits_th7=[1, 0, 0, -1, 1, -1, 1, -1, 0, 0, 1, -2]
+    ring  4: L=12 share=6/12  kinds={'u^c': 6, 'dbar': 6} bits_th7=[-1, 0, 1, 0, 0, 0, 0, 1, 0, -1, 1, 1]
+    ring  5: L= 6 share=3/6   kinds={'L': 3, 'u^c': 3} bits_th7=[-1, 1, 0, 0, 0, 1]
+    ring  6: L= 6 share=3/6   kinds={'L': 6} bits_th7=[0, 1, -1, 1, 0, 0]
+    ring  7: L= 6 share=3/6   kinds={'dbar': 3, 'L': 3} bits_th7=[-1, 1, 0, 0, 0, 1]
+    ring  8: L= 3 share=1/3   kinds={'e^c': 3} bits_th7=[0, -1, 0]
+  W^k(set81) overlap with set81 (k=1..10): [(1, 42), (2, 30), (3, 30), (4, 42), (5, 81), (6, 42), (7, 30), (8, 30), (9, 42), (10, 81)] ... full return period under W = 5
+
+  Anatomy of 12-rings in set81 (step t -> W_7(t), W_7^4 = +4 mod 12, W_7^3 = +3 mod 12):
+    12-ring 0:
+      t= 0: kind=Lbar         T3=-1/2  col=1   Q=0     bit=-1
+      t= 1: kind=d^c          T3=0     col=3b  Q=1/3   bit=+1
+      t= 2: kind=Q            T3=-1/2  col=3   Q=-1/3  bit=+0
+      t= 3: kind=d^c          T3=0     col=3b  Q=1/3   bit=-1
+      t= 4: kind=Lbar         T3=-1/2  col=1   Q=0     bit=+0
+      t= 5: kind=d^c          T3=0     col=3b  Q=1/3   bit=+1
+      t= 6: kind=Q            T3=-1/2  col=3   Q=-1/3  bit=-1
+      t= 7: kind=d^c          T3=0     col=3b  Q=1/3   bit=+0
+      t= 8: kind=Lbar         T3=-1/2  col=1   Q=0     bit=+0
+      t= 9: kind=d^c          T3=0     col=3b  Q=1/3   bit=+0
+      t=10: kind=Q            T3=-1/2  col=3   Q=-1/3  bit=+0
+      t=11: kind=d^c          T3=0     col=3b  Q=1/3   bit=+0
+      W7^4 coset 0 (gen index?): [('Lbar', '-1/2', '1', '0'), ('Lbar', '-1/2', '1', '0'), ('Lbar', '-1/2', '1', '0')]
+      W7^3 coset 0 (4-clock)   : [('Lbar', '-1/2', '1', '0'), ('d^c', '0', '3b', '1/3'), ('Q', '-1/2', '3', '-1/3'), ('d^c', '0', '3b', '1/3')]
+    12-ring 1:
+      t= 0: kind=Q            T3=-1/2  col=3   Q=-1/3  bit=+0
+      t= 1: kind=Lbar         T3=1/2   col=1   Q=1     bit=+0
+      t= 2: kind=Q            T3=-1/2  col=3   Q=-1/3  bit=+0
+      t= 3: kind=Q            T3=1/2   col=3   Q=2/3   bit=+0
+      t= 4: kind=Q            T3=-1/2  col=3   Q=-1/3  bit=+0
+      t= 5: kind=Lbar         T3=1/2   col=1   Q=1     bit=-1
+      t= 6: kind=Q            T3=-1/2  col=3   Q=-1/3  bit=+1
+      t= 7: kind=Q            T3=1/2   col=3   Q=2/3   bit=+0
+      t= 8: kind=Q            T3=-1/2  col=3   Q=-1/3  bit=-1
+      t= 9: kind=Lbar         T3=1/2   col=1   Q=1     bit=+0
+      t=10: kind=Q            T3=-1/2  col=3   Q=-1/3  bit=+1
+      t=11: kind=Q            T3=1/2   col=3   Q=2/3   bit=-1
+      W7^4 coset 0 (gen index?): [('Q', '-1/2', '3', '-1/3'), ('Q', '-1/2', '3', '-1/3'), ('Q', '-1/2', '3', '-1/3')]
+      W7^3 coset 0 (4-clock)   : [('Q', '-1/2', '3', '-1/3'), ('Q', '1/2', '3', '2/3'), ('Q', '-1/2', '3', '-1/3'), ('Lbar', '1/2', '1', '1')]
+    12-ring 2:
+      t= 0: kind=d^c          T3=0     col=3b  Q=1/3   bit=-1
+      t= 1: kind=Q            T3=1/2   col=3   Q=2/3   bit=+1
+      t= 2: kind=nu^c/singlet T3=0     col=1   Q=0     bit=+0
+      t= 3: kind=Q            T3=1/2   col=3   Q=2/3   bit=-1
+      t= 4: kind=d^c          T3=0     col=3b  Q=1/3   bit=+0
+      t= 5: kind=Q            T3=1/2   col=3   Q=2/3   bit=+1
+      t= 6: kind=nu^c/singlet T3=0     col=1   Q=0     bit=-1
+      t= 7: kind=Q            T3=1/2   col=3   Q=2/3   bit=+0
+      t= 8: kind=d^c          T3=0     col=3b  Q=1/3   bit=+0
+      t= 9: kind=Q            T3=1/2   col=3   Q=2/3   bit=+0
+      t=10: kind=nu^c/singlet T3=0     col=1   Q=0     bit=+0
+      t=11: kind=Q            T3=1/2   col=3   Q=2/3   bit=+0
+      W7^4 coset 0 (gen index?): [('d^c', '0', '3b', '1/3'), ('d^c', '0', '3b', '1/3'), ('d^c', '0', '3b', '1/3')]
+      W7^3 coset 0 (4-clock)   : [('d^c', '0', '3b', '1/3'), ('Q', '1/2', '3', '2/3'), ('nu^c/singlet', '0', '1', '0'), ('Q', '1/2', '3', '2/3')]
+    12-ring 3:
+      t= 0: kind=d^c          T3=0     col=3b  Q=1/3   bit=+1
+      t= 1: kind=d^c          T3=0     col=3b  Q=1/3   bit=+0
+      t= 2: kind=nu^c/singlet T3=0     col=1   Q=0     bit=+0
+      t= 3: kind=d^c          T3=0     col=3b  Q=1/3   bit=-1
+      t= 4: kind=d^c          T3=0     col=3b  Q=1/3   bit=+1
+      t= 5: kind=d^c          T3=0     col=3b  Q=1/3   bit=-1
+      t= 6: kind=nu^c/singlet T3=0     col=1   Q=0     bit=+1
+      t= 7: kind=d^c          T3=0     col=3b  Q=1/3   bit=-1
+      t= 8: kind=d^c          T3=0     col=3b  Q=1/3   bit=+0
+      t= 9: kind=d^c          T3=0     col=3b  Q=1/3   bit=+0
+      t=10: kind=nu^c/singlet T3=0     col=1   Q=0     bit=+1
+      t=11: kind=d^c          T3=0     col=3b  Q=1/3   bit=-2
+      W7^4 coset 0 (gen index?): [('d^c', '0', '3b', '1/3'), ('d^c', '0', '3b', '1/3'), ('d^c', '0', '3b', '1/3')]
+      W7^3 coset 0 (4-clock)   : [('d^c', '0', '3b', '1/3'), ('d^c', '0', '3b', '1/3'), ('nu^c/singlet', '0', '1', '0'), ('d^c', '0', '3b', '1/3')]
+    12-ring 4:
+      t= 0: kind=u^c          T3=0     col=3b  Q=-2/3  bit=-1
+      t= 1: kind=dbar         T3=0     col=3   Q=-1/3  bit=+0
+      t= 2: kind=dbar         T3=0     col=3   Q=-1/3  bit=+1
+      t= 3: kind=u^c          T3=0     col=3b  Q=-2/3  bit=+0
+      t= 4: kind=u^c          T3=0     col=3b  Q=-2/3  bit=+0
+      t= 5: kind=dbar         T3=0     col=3   Q=-1/3  bit=+0
+      t= 6: kind=dbar         T3=0     col=3   Q=-1/3  bit=+0
+      t= 7: kind=u^c          T3=0     col=3b  Q=-2/3  bit=+1
+      t= 8: kind=u^c          T3=0     col=3b  Q=-2/3  bit=+0
+      t= 9: kind=dbar         T3=0     col=3   Q=-1/3  bit=-1
+      t=10: kind=dbar         T3=0     col=3   Q=-1/3  bit=+1
+      t=11: kind=u^c          T3=0     col=3b  Q=-2/3  bit=+1
+      W7^4 coset 0 (gen index?): [('u^c', '0', '3b', '-2/3'), ('u^c', '0', '3b', '-2/3'), ('u^c', '0', '3b', '-2/3')]
+      W7^3 coset 0 (4-clock)   : [('u^c', '0', '3b', '-2/3'), ('u^c', '0', '3b', '-2/3'), ('dbar', '0', '3', '-1/3'), ('dbar', '0', '3', '-1/3')]
+
+=== (e) H_7 (= g8 W_7 g8^-1) and Reading B ===
+  Reading B labels on g8(set81): {'matter(-d^c[-3])(-3)': 3, 'matter(-u^c[-2])(-2)': 3, 'other_triplet_or_10_6(None)': 18, 'matter(-d[-1])(-1)': 3, 'matter(-d^c[-2])(-2)': 3, 'leptoquark_3_2(None)': 6, 'matter(-u^c[-3])(-3)': 3, 'matter(-u[-1])(-1)': 3, 'matter(nu[4])(4)': 1, 'Higgs_10_6(None)': 12, 'room_carrier(None)': 3, 'matter(nu^c[2])(2)': 1, 'matter(e^c[2])(2)': 1, 'matter(e[4])(4)': 1, 'matter(nu^c[3])(3)': 1, 'matter(e^c[3])(3)': 1, 'matter(nu[2])(2)': 1, 'matter(u^c[1])(1)': 3, 'matter(d^c[1])(1)': 3, 'matter(e[3])(3)': 1, 'matter(-d^c[-4])(-4)': 3, 'matter(-u^c[-4])(-4)': 3, 'matter(e[2])(2)': 1, 'matter(nu[3])(3)': 1, 'matter(e^c[4])(4)': 1, 'matter(nu^c[4])(4)': 1}
+    H7 12-ring 0 (Reading B):
+      t= 0: cls=matter(e[4]) copy=4    T3=-1/2  col_w=(0, 0)   Q=-1   
+      t= 1: cls=matter(-d^c[-3]) copy=-3   T3=0     col_w=(-1, 1)  Q=-1/3 
+      t= 2: cls=leptoquark_3_2 copy=None T3=-1/2  col_w=(-1, 0)  Q=1/3  
+      t= 3: cls=other_triplet_or_10_6 copy=None T3=0     col_w=(0, -1)  Q=-1/3 
+      t= 4: cls=Higgs_10_6 copy=None T3=-1/2  col_w=(0, 0)   Q=-1   
+      t= 5: cls=matter(-u^c[-3]) copy=-3   T3=0     col_w=(-1, 1)  Q=2/3  
+    H7 12-ring 1 (Reading B):
+      t= 0: cls=other_triplet_or_10_6 copy=None T3=-1/2  col_w=(1, -1)  Q=-2/3 
+      t= 1: cls=Higgs_10_6 copy=None T3=1/2   col_w=(0, 0)   Q=1    
+      t= 2: cls=matter(-u[-1]) copy=-1   T3=-1/2  col_w=(0, 1)   Q=-2/3 
+      t= 3: cls=other_triplet_or_10_6 copy=None T3=1/2   col_w=(-1, 0)  Q=1/3  
+      t= 4: cls=leptoquark_3_2 copy=None T3=-1/2  col_w=(1, -1)  Q=1/3  
+      t= 5: cls=matter(nu[4]) copy=4    T3=1/2   col_w=(0, 0)   Q=0    
+    H7 12-ring 2 (Reading B):
+      t= 0: cls=other_triplet_or_10_6 copy=None T3=0     col_w=(1, 0)   Q=-1/3 
+      t= 1: cls=other_triplet_or_10_6 copy=None T3=1/2   col_w=(0, 1)   Q=1/3  
+      t= 2: cls=matter(e^c[3]) copy=3    T3=0     col_w=(0, 0)   Q=1    
+      t= 3: cls=matter(-d[-1]) copy=-1   T3=1/2   col_w=(1, -1)  Q=1/3  
+      t= 4: cls=matter(-d^c[-2]) copy=-2   T3=0     col_w=(1, 0)   Q=-1/3 
+      t= 5: cls=leptoquark_3_2 copy=None T3=1/2   col_w=(0, 1)   Q=4/3  
+    H7 12-ring 3 (Reading B):
+      t= 0: cls=matter(-d^c[-3]) copy=-3   T3=0     col_w=(1, 0)   Q=-1/3 
+      t= 1: cls=matter(-u^c[-2]) copy=-2   T3=0     col_w=(-1, 1)  Q=2/3  
+      t= 2: cls=room_carrier copy=None T3=0     col_w=(0, 0)   Q=0    
+      t= 3: cls=matter(-d^c[-2]) copy=-2   T3=0     col_w=(0, -1)  Q=-1/3 
+      t= 4: cls=matter(-u^c[-3]) copy=-3   T3=0     col_w=(1, 0)   Q=2/3  
+      t= 5: cls=other_triplet_or_10_6 copy=None T3=0     col_w=(-1, 1)  Q=-1/3 
+    H7 12-ring 4 (Reading B):
+      t= 0: cls=other_triplet_or_10_6 copy=None T3=0     col_w=(0, -1)  Q=-1/3 
+      t= 1: cls=matter(u^c[1]) copy=1    T3=0     col_w=(1, -1)  Q=-2/3 
+      t= 2: cls=matter(d^c[1]) copy=1    T3=0     col_w=(0, 1)   Q=1/3  
+      t= 3: cls=other_triplet_or_10_6 copy=None T3=0     col_w=(-1, 1)  Q=-1/3 
+      t= 4: cls=matter(-d^c[-4]) copy=-4   T3=0     col_w=(0, -1)  Q=-1/3 
+      t= 5: cls=matter(d^c[1]) copy=1    T3=0     col_w=(1, -1)  Q=1/3  

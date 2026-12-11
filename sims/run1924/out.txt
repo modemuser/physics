@@ -1,0 +1,203 @@
+run 1924. b = [3, 6, 8, 15, 10, 6, 3, 1] <b,b> = 30
+convention: <n_i,n_j> = -1 (i!=j), <n_i,n_i> = 0; <v,v> = -2 e2 for v = sum f_i n_i; time-like <=> <v,v> < 0 <=> e2 > 0; space-like <=> e2 < 0
+ladder roots: 128 ; equal to the matter set (old labels): True
+reading A: f = <alpha,b> (mine) vs RA f: equal on 28 of 240; Y = f/6 on 240 of 240
+
+== 1. the 32 space-like roots
+space-like roots (e2<0), all 240: 56 ; of them ladder: 32 ; null (e2=0 with f != 0): 0
+  ladder space-like: F values {-1: 16, -2: 16} (T,e2) = {(2, -1): 16, (-2, -1): 16}
+  space-like ladder roots closed under negation: True
+  by old-label kind name (copy):  {'-d[-1]': 1, '-d[-2]': 1, '-d[-3]': 1, '-d[-4]': 1, '-d^c[-1]': 1, '-d^c[-2]': 1, '-d^c[-3]': 1, '-d^c[-4]': 1, '-u[-1]': 1, '-u[-2]': 1, '-u[-3]': 1, '-u[-4]': 1, '-u^c[-1]': 1, '-u^c[-2]': 1, '-u^c[-3]': 1, '-u^c[-4]': 1, 'd[1]': 1, 'd[2]': 1, 'd[3]': 1, 'd[4]': 1, 'd^c[1]': 1, 'd^c[2]': 1, 'd^c[3]': 1, 'd^c[4]': 1, 'u[1]': 1, 'u[2]': 1, 'u[3]': 1, 'u[4]': 1, 'u^c[1]': 1, 'u^c[2]': 1, 'u^c[3]': 1, 'u^c[4]': 1}
+  by old-label kind, copy dropped: {'-d': 4, '-d^c': 4, '-u': 4, '-u^c': 4, 'd': 4, 'd^c': 4, 'u': 4, 'u^c': 4}
+  by old-label copy: {-4: 4, -3: 4, -2: 4, -1: 4, 1: 4, 2: 4, 3: 4, 4: 4}
+  by reading A kind: {'Q': 8, 'Qbar': 8, 'd^c': 4, 'dbar': 4, 'gluon': 4, 'nu^c/singlet': 4}
+  by reading A (kind, Y): {('Q', '1/6'): 8, ('Qbar', '-1/6'): 8, ('d^c', '1/3'): 4, ('dbar', '-1/3'): 4, ('gluon', '0'): 4, ('nu^c/singlet', '0'): 4}
+  by reading A (kind, Q): {('Q', '-1/3'): 4, ('Q', '2/3'): 4, ('Qbar', '-2/3'): 4, ('Qbar', '1/3'): 4, ('d^c', '1/3'): 4, ('dbar', '-1/3'): 4, ('gluon', '0'): 4, ('nu^c/singlet', '0'): 4}
+  reading A: kinds of ALL 240 and how many space-like in each: {'L': (20, 0), 'Lbar': (20, 0), 'Q': (30, 8), 'Qbar': (30, 8), 'W': (2, 0), 'X': (12, 0), 'd^c': (30, 4), 'dbar': (30, 4), 'e^c': (5, 0), 'ebar': (5, 0), 'gluon': (6, 4), 'nu^c/singlet': (20, 4), 'u^c': (15, 0), 'ubar(u)': (15, 0)}
+  reading A on the matter(old labels) set: kinds {'L': 12, 'Lbar': 12, 'Q': 16, 'Qbar': 16, 'X': 8, 'd^c': 14, 'dbar': 14, 'e^c': 2, 'ebar': 2, 'gluon': 4, 'nu^c/singlet': 12, 'u^c': 8, 'ubar(u)': 8}  ; is the matter set of the old labels = a set of reading A kinds?  ['L', 'Lbar', 'Q', 'Qbar', 'X', 'd^c', 'dbar', 'e^c', 'ebar', 'gluon', 'nu^c/singlet', 'u^c', 'ubar(u)']
+  old-label kinds: per kind name (matter incl anti) number of roots / space-like: {'-d': (12, 4), '-d^c': (12, 4), '-e': (4, 0), '-e^c': (4, 0), '-nu': (4, 0), '-nu^c': (4, 0), '-u': (12, 4), '-u^c': (12, 4), 'd': (12, 4), 'd^c': (12, 4), 'e': (4, 0), 'e^c': (4, 0), 'nu': (4, 0), 'nu^c': (4, 0), 'u': (12, 4), 'u^c': (12, 4)}
+  particle vs antiparticle (old labels, name starts with '-'): Counter({False: 16, True: 16}) ; all matter: Counter({False: 64, True: 64})
+  F = min f vs sign of <alpha,b> =  F0 of the root: Counter({(-1, -1): 4, (-2, -2): 4, (-1, 1): 4, (-1, 0): 4, (-2, 0): 4, (-2, -1): 4, (-1, 2): 4, (-2, 1): 4})
+  the 32 (old kind[copy] | reading A kind | f1..f4 | T | e2):
+    -d[-4] | Qbar | [1, 0, -1, -2] -2 -1
+    -d[-3] | nu^c/singlet | [0, -1, -2, 1] -2 -1
+    -d[-2] | Q | [-1, -2, 1, 0] -2 -1
+    -d[-1] | d^c | [-2, 1, 0, -1] -2 -1
+    -d^c[-4] | Qbar | [1, 0, -1, -2] -2 -1
+    -d^c[-3] | gluon | [0, -1, -2, 1] -2 -1
+    -d^c[-2] | Q | [-1, -2, 1, 0] -2 -1
+    -d^c[-1] | d^c | [-2, 1, 0, -1] -2 -1
+    u[1] | Qbar | [1, -2, -1, 0] -2 -1
+    u[2] | nu^c/singlet | [0, 1, -2, -1] -2 -1
+    u[3] | Q | [-1, 0, 1, -2] -2 -1
+    u[4] | d^c | [-2, -1, 0, 1] -2 -1
+    u^c[1] | Qbar | [1, -2, -1, 0] -2 -1
+    u^c[2] | gluon | [0, 1, -2, -1] -2 -1
+    u^c[3] | Q | [-1, 0, 1, -2] -2 -1
+    u^c[4] | d^c | [-2, -1, 0, 1] -2 -1
+    -u[-4] | dbar | [2, 1, 0, -1] 2 -1
+    -u[-3] | Qbar | [1, 0, -1, 2] 2 -1
+    -u[-2] | nu^c/singlet | [0, -1, 2, 1] 2 -1
+    -u[-1] | Q | [-1, 2, 1, 0] 2 -1
+    -u^c[-4] | dbar | [2, 1, 0, -1] 2 -1
+    -u^c[-3] | Qbar | [1, 0, -1, 2] 2 -1
+    -u^c[-2] | gluon | [0, -1, 2, 1] 2 -1
+    -u^c[-1] | Q | [-1, 2, 1, 0] 2 -1
+    d[1] | dbar | [2, -1, 0, 1] 2 -1
+    d[2] | Qbar | [1, 2, -1, 0] 2 -1
+    d[3] | nu^c/singlet | [0, 1, 2, -1] 2 -1
+    d[4] | Q | [-1, 0, 1, 2] 2 -1
+    d^c[1] | dbar | [2, -1, 0, 1] 2 -1
+    d^c[2] | Qbar | [1, 2, -1, 0] 2 -1
+    d^c[3] | gluon | [0, 1, 2, -1] 2 -1
+    d^c[4] | Q | [-1, 0, 1, 2] 2 -1
+  per old-label kind (name, copy): F = min f of the ladder (shows which sit at -2,-1):
+    -d [(-4, -4), (-4, -2), (-4, 0), (-3, -4), (-3, -2), (-3, 0), (-2, -4), (-2, -2), (-2, 0), (-1, -4), (-1, -2), (-1, 0)]
+    -d^c [(-4, -4), (-4, -2), (-4, 0), (-3, -4), (-3, -2), (-3, 0), (-2, -4), (-2, -2), (-2, 0), (-1, -4), (-1, -2), (-1, 0)]
+    -e [(-4, -6), (-3, -6), (-2, -6), (-1, -6)]
+    -e^c [(-4, 2), (-3, 2), (-2, 2), (-1, 2)]
+    -nu [(-4, -3), (-3, -3), (-2, -3), (-1, -3)]
+    -nu^c [(-4, 1), (-3, 1), (-2, 1), (-1, 1)]
+    -u [(-4, -1), (-4, 1), (-4, 3), (-3, -1), (-3, 1), (-3, 3), (-2, -1), (-2, 1), (-2, 3), (-1, -1), (-1, 1), (-1, 3)]
+    -u^c [(-4, -5), (-4, -3), (-4, -1), (-3, -5), (-3, -3), (-3, -1), (-2, -5), (-2, -3), (-2, -1), (-1, -5), (-1, -3), (-1, -1)]
+    d [(1, -3), (1, -1), (1, 1), (2, -3), (2, -1), (2, 1), (3, -3), (3, -1), (3, 1), (4, -3), (4, -1), (4, 1)]
+    d^c [(1, -3), (1, -1), (1, 1), (2, -3), (2, -1), (2, 1), (3, -3), (3, -1), (3, 1), (4, -3), (4, -1), (4, 1)]
+    e [(1, 3), (2, 3), (3, 3), (4, 3)]
+    e^c [(1, -5), (2, -5), (3, -5), (4, -5)]
+    nu [(1, 0), (2, 0), (3, 0), (4, 0)]
+    nu^c [(1, -4), (2, -4), (3, -4), (4, -4)]
+    u [(1, -6), (1, -4), (1, -2), (2, -6), (2, -4), (2, -2), (3, -6), (3, -4), (3, -2), (4, -6), (4, -4), (4, -2)]
+    u^c [(1, -2), (1, 0), (1, 2), (2, -2), (2, 0), (2, 2), (3, -2), (3, 0), (3, 2), (4, -2), (4, 0), (4, 2)]
+
+  T against reading A's Y (Y = f/6, f=<alpha,b>=f_1):  T - 24 Y over matter: {Fraction(-26, 1): 6, Fraction(-34, 1): 4, Fraction(14, 1): 8, Fraction(-2, 1): 8, Fraction(-10, 1): 8, Fraction(22, 1): 6, Fraction(-18, 1): 8, Fraction(-42, 1): 2, Fraction(6, 1): 8, Fraction(30, 1): 4, Fraction(-14, 1): 8, Fraction(-38, 1): 2, Fraction(10, 1): 8, Fraction(2, 1): 8, Fraction(-6, 1): 8, Fraction(38, 1): 2, Fraction(34, 1): 4, Fraction(-22, 1): 6, Fraction(-30, 1): 4, Fraction(18, 1): 8, Fraction(26, 1): 6, Fraction(42, 1): 2}
+  T - 4 f_1 (sum of shifts) by copy of the start (old label copy): {(-4, -6): 16, (-3, -2): 16, (-2, 2): 16, (-1, 6): 16, (1, -6): 16, (2, -2): 16, (3, 2): 16, (4, 6): 16}
+  T - 24Y by (reading-A Y) ... all 240 roots with ladder? count of distinct T - 24Y over matter: [Fraction(-42, 1), Fraction(-38, 1), Fraction(-34, 1), Fraction(-30, 1), Fraction(-26, 1), Fraction(-22, 1), Fraction(-18, 1), Fraction(-14, 1), Fraction(-10, 1), Fraction(-6, 1), Fraction(-2, 1), Fraction(2, 1), Fraction(6, 1), Fraction(10, 1), Fraction(14, 1), Fraction(18, 1), Fraction(22, 1), Fraction(26, 1), Fraction(30, 1), Fraction(34, 1), Fraction(38, 1), Fraction(42, 1)]
+
+== 2. the order of the renderings
+  group of nodes 7, 8, theta: size 24 ; element orders {1: 1, 2: 9, 3: 8, 4: 6}
+  elements of order 4: 6 ; C4 among them: True ; C4^-1 among them: True
+   g0 (C4): roots whose multiset {f_i} equals C4's: 240/240; (T,e2) equal: 240/240; matter that stay a ladder: 128/128; matter space-like: 32; Gram row of its four vectors (g^-k b . b, k=1,2,3): (24, 22, 24)
+   g1 (other): roots whose multiset {f_i} equals C4's: 168/240; (T,e2) equal: 168/240; matter that stay a ladder: 128/128; matter space-like: 32; Gram row of its four vectors (g^-k b . b, k=1,2,3): (25, 20, 25)
+   g2 (other): roots whose multiset {f_i} equals C4's: 168/240; (T,e2) equal: 168/240; matter that stay a ladder: 128/128; matter space-like: 32; Gram row of its four vectors (g^-k b . b, k=1,2,3): (25, 20, 25)
+   g3 (C4^-1): roots whose multiset {f_i} equals C4's: 240/240; (T,e2) equal: 240/240; matter that stay a ladder: 128/128; matter space-like: 32; Gram row of its four vectors (g^-k b . b, k=1,2,3): (24, 22, 24)
+   g4 (other): roots whose multiset {f_i} equals C4's: 168/240; (T,e2) equal: 168/240; matter that stay a ladder: 128/128; matter space-like: 32; Gram row of its four vectors (g^-k b . b, k=1,2,3): (21, 28, 21)
+   g5 (other): roots whose multiset {f_i} equals C4's: 168/240; (T,e2) equal: 168/240; matter that stay a ladder: 128/128; matter space-like: 32; Gram row of its four vectors (g^-k b . b, k=1,2,3): (21, 28, 21)
+  256 orders (topological orders of the affine diagram, run 1903/1912): distinct b_o: 256 ; b_o = standard: 1
+  all 128 matter roots keep a ladder in: 256 of 256 orders; (T,e2) of every matter root equal to the standard order's in: 8 of 256
+  number of matter roots space-like per order: {32: 256} ; null roots (all 240) per order: {0: 256} ; matter roots with T = 0 per order: {0: 256}
+  ladder roots among all 240 per order: {128: 256}
+  distinct tables of T over the matter, over the 256: 1
+    x 256 : ((-18, 8), (-14, 8), (-10, 16), (-6, 16), (-2, 16), (2, 16), (6, 16), (10, 16), (14, 8), (18, 8))
+  matter roots whose T takes more than one value over the 256 orders: 128 of 128; distribution of number of distinct T: {2: 8, 4: 24, 10: 64, 8: 24, 6: 8}
+
+== 3. averaging over the 24 assignments of the four numbers to the four links
+  <w,w> = -12
+  v_avg = (T/4) w for all 240 roots: True ; <v_avg,v_avg> = -3 T^2/4 for all 240 (asserted); the norm of v is the same for all 24 assignments: True
+  ladder roots: <spread,spread> = {Fraction(5, 1): 128} ; variance of the four numbers: {Fraction(5, 4): 128} ; total <v,v> = -3T^2/4 + 5 (checked as -2 e2 below)
+  <v,v> = -3T^2/4 + <s,s> for all 240: True
+  time-like at rest after averaging (T != 0): {(False, 'T = 0'): 26, (True, 'time-like at rest'): 128, (False, 'time-like at rest'): 86}
+  T = 0 roots (all 240): 26 ; by old kind: {'room_carrier': 12, 'other_triplet_or_10_6': 14} ; by reading A kind: {'Q': 5, 'd^c': 4, 'Lbar': 1, 'gluon': 2, 'nu^c/singlet': 4, 'dbar': 4, 'Qbar': 5, 'L': 1}
+  space-like before averaging <=> 3T^2/4 < 5 for ladder: T^2 < 20/3: T = +-2 only (T = 4F+6)
+  T by old kind (matter; per copy the values; own time per rendering T/4 = F+3/2):
+    -d [-10, -2, 6]
+    -d^c [-10, -2, 6]
+    -e [-18]
+    -e^c [14]
+    -nu [-6]
+    -nu^c [10]
+    -u [2, 10, 18]
+    -u^c [-14, -6, 2]
+    d [-6, 2, 10]
+    d^c [-6, 2, 10]
+    e [18]
+    e^c [-14]
+    nu [6]
+    nu^c [-10]
+    u [-18, -10, -2]
+    u^c [-2, 6, 14]
+  T by reading A kind (all 240):  {'L': [0, 4, 6, 8, 10, 12, 14, 16, 18], 'Lbar': [-18, -16, -14, -12, -10, -8, -6, -4, 0], 'Q': [-10, -8, -6, -4, -2, 0, 2, 4], 'Qbar': [-4, -2, 0, 2, 4, 6, 8, 10], 'W': [-4, 4], 'X': [-20, -18, -16, -14, 14, 16, 18, 20], 'd^c': [-16, -14, -10, -8, -6, -4, -2, 0], 'dbar': [0, 2, 4, 6, 8, 10, 14, 16], 'e^c': [-24, -18, -16], 'ebar': [16, 18, 24], 'gluon': [-2, 0, 2], 'nu^c/singlet': [-8, -6, -2, 0, 2, 6, 8], 'u^c': [8, 10, 14, 16, 18], 'ubar(u)': [-18, -16, -14, -10, -8]}
+  ladder: T values {-18: 8, -14: 8, -10: 16, -6: 16, -2: 16, 2: 16, 6: 16, 10: 16, 14: 8, 18: 8} ; e2 = 6F^2+18F+11; T^2 = 16F^2+48F+36 => e2 = (3T^2 - 20)/8 ... check: True
+  T against Y of reading A, per reading-A kind: (T, Y) counts for the 128 ladder roots: {(-18, '1', 'e^c'): 2, (-18, '1/2', 'Lbar'): 2, (-18, '2/3', 'ubar(u)'): 2, (-18, '5/6', 'X'): 2, (-14, '1/2', 'Lbar'): 2, (-14, '1/3', 'd^c'): 2, (-14, '2/3', 'ubar(u)'): 2, (-14, '5/6', 'X'): 2, (-10, '1/2', 'Lbar'): 4, (-10, '1/3', 'd^c'): 4, (-10, '1/6', 'Q'): 4, (-10, '2/3', 'ubar(u)'): 4, (-6, '0', 'nu^c/singlet'): 4, (-6, '1/2', 'Lbar'): 4, (-6, '1/3', 'd^c'): 4, (-6, '1/6', 'Q'): 4, (-2, '-1/6', 'Qbar'): 4, (-2, '0', 'gluon'): 2, (-2, '0', 'nu^c/singlet'): 2, (-2, '1/3', 'd^c'): 4, (-2, '1/6', 'Q'): 4, (2, '-1/3', 'dbar'): 4, (2, '-1/6', 'Qbar'): 4, (2, '0', 'gluon'): 2, (2, '0', 'nu^c/singlet'): 2, (2, '1/6', 'Q'): 4, (6, '-1/2', 'L'): 4, (6, '-1/3', 'dbar'): 4, (6, '-1/6', 'Qbar'): 4, (6, '0', 'nu^c/singlet'): 4, (10, '-1/2', 'L'): 4, (10, '-1/3', 'dbar'): 4, (10, '-1/6', 'Qbar'): 4, (10, '-2/3', 'u^c'): 4, (14, '-1/2', 'L'): 2, (14, '-1/3', 'dbar'): 2, (14, '-2/3', 'u^c'): 2, (14, '-5/6', 'X'): 2, (18, '-1', 'ebar'): 2, (18, '-1/2', 'L'): 2, (18, '-2/3', 'u^c'): 2, (18, '-5/6', 'X'): 2}
+  is T a function of Y_A alone on the ladder roots? False ; of Q_A? False ; of (old kind)? False
+  |T| over ladder: {2: 32, 6: 32, 10: 32, 14: 16, 18: 16}
+
+== 4. the gauge roots and the others
+  roots with (a,a,a,a): 40 ; a values: {-6: 2, -5: 1, -4: 3, -3: 3, -2: 6, -1: 4, 0: 2, 1: 4, 2: 6, 3: 3, 4: 3, 5: 1, 6: 2}
+   by old-label class (cls/name): {('W_boson', -3): 1, ('W_boson', 3): 1, ('gluon', -4): 1, ('gluon', -2): 2, ('gluon', 2): 2, ('gluon', 4): 1, ('leptoquark_3_2', -6): 1, ('leptoquark_3_2', -4): 1, ('leptoquark_3_2', -3): 1, ('leptoquark_3_2', -2): 1, ('leptoquark_3_2', -1): 2, ('leptoquark_3_2', 1): 2, ('leptoquark_3_2', 2): 1, ('leptoquark_3_2', 3): 1, ('leptoquark_3_2', 4): 1, ('leptoquark_3_2', 6): 1, ('other_triplet_or_10_6', -6): 1, ('other_triplet_or_10_6', -5): 1, ('other_triplet_or_10_6', -4): 1, ('other_triplet_or_10_6', -3): 1, ('other_triplet_or_10_6', -2): 3, ('other_triplet_or_10_6', -1): 2, ('other_triplet_or_10_6', 0): 2, ('other_triplet_or_10_6', 1): 2, ('other_triplet_or_10_6', 2): 3, ('other_triplet_or_10_6', 3): 1, ('other_triplet_or_10_6', 4): 1, ('other_triplet_or_10_6', 5): 1, ('other_triplet_or_10_6', 6): 1}
+   by reading A kind: {('L', 3): 3, ('Lbar', -3): 3, ('Q', -1): 4, ('Qbar', 1): 4, ('X', -5): 1, ('X', 5): 1, ('d^c', -2): 6, ('dbar', 2): 6, ('e^c', -6): 2, ('ebar', 6): 2, ('nu^c/singlet', 0): 2, ('u^c', 4): 3, ('ubar(u)', -4): 3}
+   a = 0 (zero vector): [('other_triplet_or_10_6', 'nu^c/singlet', (np.int64(0), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0))), ('other_triplet_or_10_6', 'nu^c/singlet', (np.int64(0), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(0), np.int64(0), np.int64(0)))]
+   time-like fixed: 38 ; their T = 4a, e2 = 6a^2
+   the six gluons / two W of reading A: kinds -> (a): [('gluon', [0, -2, 0, 2]), ('W', [0, 2, 0, 2]), ('gluon', [0, -1, 2, 1]), ('gluon', [0, -1, -2, 1]), ('gluon', [0, 1, 2, -1]), ('gluon', [0, 1, -2, -1]), ('W', [0, -2, 0, -2]), ('gluon', [0, 2, 0, -2])]
+   the old-label gluons and W_boson:  [('gluon', [4, 4, 4, 4]), ('gluon', [2, 2, 2, 2]), ('W_boson', [3, 3, 3, 3]), ('gluon', [2, 2, 2, 2]), ('gluon', [-2, -2, -2, -2]), ('W_boson', [-3, -3, -3, -3]), ('gluon', [-2, -2, -2, -2]), ('gluon', [-4, -4, -4, -4])]
+  others (not ladder, not fixed): 72 ; orbit sizes {4: 52, 2: 20} ; orbit sizes of ladder {4: 128} ; of fixed {1: 40}
+  others by (orbit size, sorted multiset, class): count
+     (2, (-5, -5, -3, -3), 'time-like') T = -16 e2 = 94 : 2
+     (2, (-3, -3, -1, -1), 'time-like') T = -8 e2 = 22 : 4
+     (2, (-2, -2, 0, 0), 'time-like') T = -4 e2 = 4 : 2
+     (2, (-1, -1, 1, 1), 'space-like') T = 0 e2 = -2 : 4
+     (2, (0, 0, 2, 2), 'time-like') T = 4 e2 = 4 : 2
+     (2, (1, 1, 3, 3), 'time-like') T = 8 e2 = 22 : 4
+     (2, (3, 3, 5, 5), 'time-like') T = 16 e2 = 94 : 2
+     (4, (-6, -4, -4, -2), 'time-like') T = -16 e2 = 92 : 4
+     (4, (-4, -2, -2, 0), 'time-like') T = -8 e2 = 20 : 8
+     (4, (-3, -1, -1, 1), 'time-like') T = -4 e2 = 2 : 4
+     (4, (-3, 1, 1, 1), 'space-like') T = 0 e2 = -6 : 4
+     (4, (-2, -2, 2, 2), 'space-like') T = 0 e2 = -8 : 4
+     (4, (-2, 0, 0, 2), 'space-like') T = 0 e2 = -4 : 8
+     (4, (-1, -1, -1, 3), 'space-like') T = 0 e2 = -6 : 4
+     (4, (-1, 1, 1, 3), 'time-like') T = 4 e2 = 2 : 4
+     (4, (0, 2, 2, 4), 'time-like') T = 8 e2 = 20 : 8
+     (4, (2, 4, 4, 6), 'time-like') T = 16 e2 = 92 : 4
+   others by old-label class and orbit size: {('Higgs_10_6', 2): 8, ('Higgs_10_6', 4): 16, ('other_triplet_or_10_6', 2): 12, ('other_triplet_or_10_6', 4): 24, ('room_carrier', 4): 12}
+   others by reading A kind and orbit size: {('L', 2): 3, ('L', 4): 2, ('Lbar', 2): 3, ('Lbar', 4): 2, ('Q', 2): 4, ('Q', 4): 6, ('Qbar', 2): 4, ('Qbar', 4): 6, ('W', 2): 2, ('X', 2): 2, ('d^c', 2): 1, ('d^c', 4): 9, ('dbar', 2): 1, ('dbar', 4): 9, ('e^c', 4): 1, ('ebar', 4): 1, ('gluon', 4): 2, ('nu^c/singlet', 4): 6, ('u^c', 4): 4, ('ubar(u)', 4): 4}
+  null frames under C4 (e2 = 0, v != 0), all 240: 0
+  latch alone (b_l = <l alpha, b>, l in 1,s1,s1s2,s2): null: 0 ; classes: {'time-like': 188, 'space-like': 48, 'zero': 4} ; (a,a,a,-a)-like patterns: 0
+  both squares, 16 numbers laid on the four links by summing the latch's four per copy: classes {'space-like': 44, 'time-like': 192, 'zero': 4} ; null: 0
+  both squares, other layout (sum the four copies per latch element): {'zero': 12, 'time-like': 192, 'space-like': 36} ; null: 0
+  both squares, lay1 for the matter: classes {'time-like': 120, 'space-like': 8} ; T = 4*(sum over 16)/4:  sums equal the 16-sum: True
+  lay1 for the 128 matter: T values {-56: 4, -48: 8, -40: 12, -32: 16, -24: 12, -16: 8, -8: 4, 8: 4, 16: 8, 24: 12, 32: 16, 40: 12, 48: 8, 56: 4} ; multisets are ladders? 0
+  lay1 patterns (sorted multiset) of the null-or-zero roots: [('zero', [0, 0, 0, 0]), ('zero', [0, 0, 0, 0]), ('zero', [0, 0, 0, 0]), ('zero', [0, 0, 0, 0])]
+  lay1 classes of the 40 C4-fixed roots / others: {'time-like': 36, 'zero': 4} {'space-like': 36, 'time-like': 36}
+
+== 5. light: pairs of roots, frames added copy by copy (f(alpha)_i + f(beta)_i)
+  pairs {alpha,beta}, beta != -alpha: 28560 ; null summed frames (e2 = 0, f != 0): 608
+  relation (beta vs C4^k alpha): {'other': 608}
+  inner product <alpha,beta>: {0: 448, 1: 160}
+  multiset pattern of the null sums: {(0, 0, 0, 4): 152, (-2, -2, -2, 2): 152, (-2, 2, 2, 2): 152, (-4, 0, 0, 0): 152}
+  class of the pair by (matter?, matter?): {(False, False): 192, (True, True): 416}
+  both matter (old labels): particle with antiparticle of the same kind (name = -name): Counter({False: 416})
+  both matter: same copy index?  Counter({False: 416})
+  both matter: pairs by (kind_i, kind_j) names (top): {('d', 'u^c', (False, True)): 20, ('u^c', 'd^c', (False, True)): 20, ('u^c', 'd', (False, True)): 20, ('d^c', 'u^c', (False, True)): 20, ('d^c', 'u^c', (True, False)): 20, ('u^c', 'd', (True, False)): 20, ('u^c', 'd^c', (True, False)): 20, ('d', 'u^c', (True, False)): 20, ('d', 'u', (False, True)): 12, ('u', 'd^c', (False, True)): 12, ('u', 'd', (False, True)): 12, ('d^c', 'u', (False, True)): 12}
+  differ by a carrier (beta - alpha or beta + alpha among the 12 carriers c_ij, i.e. a root with zero p_1..p_3?) : beta - alpha is a root: 160  beta + alpha is a root: 0
+  carriers found as differences of copies of one kind: 12
+  null pairs whose difference beta - alpha is a carrier: 0 ; whose sum is a carrier: 0
+  reading A (kind_i, kind_j) for null pairs (top 15): {('Q', 'Qbar'): 92, ('d^c', 'dbar'): 52, ('Lbar', 'Qbar'): 40, ('L', 'Q'): 40, ('Q', 'Q'): 36, ('Qbar', 'Qbar'): 36, ('L', 'Lbar'): 32, ('d^c', 'nu^c/singlet'): 28, ('dbar', 'nu^c/singlet'): 28, ('dbar', 'ubar(u)'): 20, ('d^c', 'u^c'): 20, ('Lbar', 'Q'): 16, ('L', 'Qbar'): 16, ('u^c', 'ubar(u)'): 12, ('gluon', 'nu^c/singlet'): 12}
+  does a null pair contain a C4-fixed root / a gauge-kind root: Counter({(False, False): 544, (False, True): 32, (True, False): 32})
+  number of roots in some null pair: 192 ; distribution of null partners per root: {2: 32, 4: 16, 6: 48, 8: 92, 16: 4}
+  alpha plus the opposite of its copy +1: null for 0 of 240 roots
+  alpha plus the opposite of its copy +2: null for 0 of 240 roots
+  alpha plus the opposite of its copy +3: null for 0 of 240 roots
+
+== 6. extra checks added after the first output
+  reading A's f = minus my <alpha,b> on the nonzero: True ; so Y_A = -<alpha,b>/6 = -f_1/6
+  T + 24 Y_A = 6 - 4p (p = position of f_1 in the ladder 0..3), on the 128 matter: [((Fraction(6, 1), 6), 32), ((Fraction(-2, 1), -2), 32), ((Fraction(2, 1), 2), 32), ((Fraction(-6, 1), -6), 32)]
+  T + 24 Y_A = 6 - 4p holds for all 128: True
+   g0: multiset equal to C4's on matter 128/128, fixed 40/40, others 72/72
+   g1: multiset equal to C4's on matter 128/128, fixed 40/40, others 0/72
+   g2: multiset equal to C4's on matter 128/128, fixed 40/40, others 0/72
+   g3: multiset equal to C4's on matter 128/128, fixed 40/40, others 72/72
+   g4: multiset equal to C4's on matter 128/128, fixed 40/40, others 0/72
+   g5: multiset equal to C4's on matter 128/128, fixed 40/40, others 0/72
+   g0: classes of the 72 others: {'space-like': 24, 'time-like': 48} ; null over all 240: 0
+   g1: classes of the 72 others: {'space-like': 20, 'zero': 4, 'time-like': 48} ; null over all 240: 0
+   g2: classes of the 72 others: {'space-like': 20, 'zero': 4, 'time-like': 48} ; null over all 240: 0
+   g3: classes of the 72 others: {'space-like': 24, 'time-like': 48} ; null over all 240: 0
+   g4: classes of the 72 others: {'space-like': 28, 'time-like': 44} ; null over all 240: 0
+   g5: classes of the 72 others: {'space-like': 28, 'time-like': 44} ; null over all 240: 0
+  orders giving the same (T,e2) on every matter root as the standard: [24, 56, 88, 120, 152, 184, 216, 248]
+  kinds (sign dropped) that have a space-like root, per order: [(['d', 'd^c', 'u', 'u^c'], 256)]
+  quark kind T triples all contain exactly one of +-2: True ; lepton kinds' single T: {'nu^c': [-10], 'e^c': [-14], 'e': [18], '-nu': [-6], 'nu': [6], '-e': [-18], '-e^c': [14], '-nu^c': [10]}
+  null pairs with both in reading-A kind and its anti-kind (Q/Qbar, L/Lbar, d^c/dbar, u^c/ubar, e^c/ebar, X/X):  188
+  null pairs: beta = -alpha' with alpha' of the same old kind (any copy, any colour):  0
+  null pairs: number with inner product 0 / +1 by pattern: {(0, (0, 0, 0, 4)): 112, (0, (-2, -2, -2, 2)): 112, (0, (-2, 2, 2, 2)): 112, (0, (-4, 0, 0, 0)): 112, (1, (-2, -2, -2, 2)): 40, (1, (-4, 0, 0, 0)): 40, (1, (0, 0, 0, 4)): 40, (1, (-2, 2, 2, 2)): 40}
+  null pairs with alpha+beta... pair sum equal to the frame of a root?  0 ; beta-alpha root (ip=+1): frame of the pair = 2 f(alpha) - f(beta-alpha)...

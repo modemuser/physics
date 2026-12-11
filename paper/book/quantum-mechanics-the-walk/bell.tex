@@ -1,0 +1,141 @@
+\section{CHSH at Tsirelson's bound on the eight links, and the chain from the event of two through the modem to E12's directions}\label{bell}
+
+Bell's inequality \cite{bell1964} needs two observers, a shared state and settings that can be rotated. This section builds all three twice, and asks that the violation survive what lies beneath the reading. The first construction uses the eight links at a vertex, where the algebra that does the work is small enough to state whole.
+
+
+
+The second starts from the event of two: its difference channel is the singlet, and read through the modem's Hopf square along $E_{12}$'s directions it gives
+
+\[P(x, y \mid a, b) = \tfrac14\big(1 - xy\,a\cdot b\big), \qquad E(a, b) = -\,a\cdot b ,\]
+
+with CHSH $= 2\sqrt2$ exactly on E12's axes and $A_3$ roots and at most 2 on the axes alone (computed exactly \mk{CRY-2037, CRY-2038}; the bound in Lean \mk{CRY-097}).
+
+
+
+Under the reading lie the machine's hidden ripples. A rule that lets them mark the outcome is excluded \mk{CRY-2059}; with the modem marking both outcomes at the detector's meeting, the tick, the day and the ripples decide only whether a reading happens, and that cancels exactly in $E$, the marginals and $S$ \mk{CRY-2058}. This shows that the machine cannot spoil the singlet's law; the law itself is put in at the meeting.
+
+\paragraph{The algebra}
+Take a real space with a rotation generator and a reflection that reverses it:
+
+\[J^{\mathsf T} = -J, \quad J^2 = -1, \quad Z^{\mathsf T} = Z, \quad Z^2 = 1, \quad ZJ = -JZ, \quad Ze_0 = e_0, \quad e_1 = Je_0 .\]
+
+The analyser at angle $a$ is $A(a) = \cos 2a\,Z + \sin 2a\,JZ = R(a)\,Z\,R(-a)$, with $R(a) = \cos a + \sin a\,J$; it squares to one. For two copies and the state
+
+\[\psi = \tfrac{1}{\sqrt2}\,\big(e_0 \otimes f_0 + e_1 \otimes f_1\big)\]
+
+the correlation is $E(a, b) = \langle\psi, (A(a) \otimes A'(b))\,\psi\rangle = \cos 2(a - b)$ for all $a, b$, and at $a = 0$, $a' = \pi/4$, $b = \pi/8$, $b' = -\pi/8$
+
+\[S = E(a, b) + E(a, b') + E(a', b) - E(a', b') = 2\sqrt2 .\]
+
+The state is unchanged by the total rotation, $(J \otimes 1 + 1 \otimes J')\,\psi = 0$, and in the plane of $e_0 \otimes f_0$ and $e_1 \otimes f_1$ that and symmetry under exchange fix it \mk{CRY-735, CRY-100}. For every set of real $\pm1$-valued symmetric observables on this state,
+
+\[|S| \le 2\sqrt2 ,\]
+
+Tsirelson's bound \cite{tsirelson1980}, reached at the angles above \mk{CRY-097}. All of this is a theorem.
+
+\paragraph{On the walk}
+The walk supplies the instance. On the eight links take the helicity generators of the two hands, $J_L$ built from the left multiplication $L_x$ of the walk and $J_R$ from the right multiplication $R_x$ of its mirror, each with the exchange of forward and backward links; take $Z = +1$ on forward links and $-1$ on backward ones, and $e_0$ the first forward link. Then $J^2 = -1$ and $ZJ = -JZ$ hold for these matrices, and everything above applies \mk{CRY-735}.
+
+What is assumed is the state. That a pair of walkers is sent out in $\psi$ is assumed \mk{CRY-778}. A computation narrows it: for two pairs of walkers of the kind the chapter on matter reads as light, sent back to back along a cube axis with momentum shared equally within each pair and their other labels alike, a source with total $J_z = 0$ and definite parity leaves a two-dimensional space whose parity eigenstates are exactly $(|{-}{-}\rangle \pm |{+}{+}\rangle)/\sqrt2$, and $S = 2\sqrt2$ to $10^{-15}$ (computed in digits on 256 dimensions, not in Lean; only with equal sharing of momentum, a common flavour and the sector read as light, a left walker with the antiparticle of a right one) \mk{CRY-650}. No singlet is typed in. The light pair as first built is a different state: a product state, with CHSH at most 2 \mk{CRY-622, CRY-642, H-011}; that concerns that pair, not this one. Born's rule, which makes $E$ a frequency of outcomes, is derived from the event of two in the section on the quantum equations, with the put-ins listed there.
+
+The algebra holds for any system that supplies such a triple $J$, $Z$, $e_0$; the violation does not depend on where the triple comes from \mk{CRY-547}. What belongs to the walk is that its links supply it, and that the state is selected, numerically, by $J_z = 0$ and parity.
+
+\paragraph{What locality allows}
+On the other side stands the local bound. The theorem of Clauser, Horne, Shimony and Holt for finite hidden-variable models gives $|S| \le 2$ \mk{CRY-100} \cite{clauser1969}. On an earlier layer of the work it is restated on a net: with steps that act locally, each setting entering only at its own place and a shared past drawn with weights independent of the settings, readouts at two places neither of which is within $t$ links of the other give
+
+\[|S| \le 2 \quad \text{after } t \text{ steps},\]
+
+so a value above 2 needs one place within the other's reach \mk{QUA-122}. Local steps, settings entering at their own place, and the independence of the past are put in.
+
+\paragraph{No signalling, no cloning}
+Nothing done to one half of a pair changes what is read at the other: for every real state on two copies of the links, every $A$ and every orthogonal $U$ on one copy, the step included,
+
+\[\langle (1 \otimes U)\psi,\ (A \otimes 1)(1 \otimes U)\psi\rangle = \langle \psi, (A \otimes 1)\psi\rangle\]
+
+\mk{CRY-098}. And no orthogonal map on two copies of the links and a spare register copies every state: two unit vectors at inner product $1/2$ would need spare states of overlap $2$ \mk{CRY-102}. Both are theorems.
+
+The instance uses real amplitudes and two settings in one plane, and that is not enough to tell this construction from quantum theory over the real numbers. A published test does tell them apart \cite{renou2021}: with two independent sources and a joint measurement in the middle, real quantum theory stays below a bound that complex quantum theory and experiment exceed. The instance defines one pair and does not say how two sources combine. Combined over the real numbers, the functional of that test reaches $4 + 2\sqrt2$, below the complex $6\sqrt2$, which is the maximum for every quantum state \mk{CRY-854} \mk{CRY-866}.
+
+We take the step to be one step for everything, with one time; this is assumed and counted once \mk{CRY-857}. Then there is one imaginary unit for all walkers, and it is a definite operator, the quarter turn of time: for a real orthogonal step $V$,
+
+\[J = \frac{2}{\pi}\sum_{n\ \mathrm{odd}} \frac{V^n - V^{-n}}{n}, \qquad J^2 = -1, \qquad V = \cos\Theta + J\sin\Theta ,\]
+
+which carries every mode a quarter of its own period ahead, commutes with the step and with everything that commutes with it, and is the $i$ of translations as well. In the closed form $J = A(-A^2)^{-1/2}$ with $A = (V - V^{\mathsf T})/2$ these properties, and that $J$ is the only such operator, are a theorem for any orthogonal step; $J$ is absent only where $V = \pm 1$ \mk{CRY-874} \mk{CRY-860}. Two walkers on one step share it; each with a time of its own would have two, which is real quantum theory. Under this $J$ the instance above is not yet a test of complex quantum theory: its two settings are not $J$-linear, and the turning part of its pair is a product state. The light band on a cube axis does carry a qubit for $J$: it is the image of $(1 - \mathrm{Rev})/2$, and $\sigma_a = -J\,D_2(R_a, R_a)$ obey the Pauli algebra there. Rebuilt on that band, with both walkers in the same sense of time and the pair state assumed anew, the instance gives $E(a,b) = \cos 2(a-b)$ and $2\sqrt2$ (a theorem) \mk{CRY-875}, and the three-party test gives the complex value $6\sqrt2$ on each cube axis (computed) \mk{CRY-866}. So the construction is complex quantum theory given the one step; that the step is one for all walkers is the assumption, not a result.
+
+The unit can be traced to the tick. At rest the step of the walk whose hops are the tick's gains is $W\otimes C$, the tick on the labels with the coin on the links, and its unit is $J_W\otimes C$ with $J_W = i\,\mathrm{sign}(\sin 2\pi m/L)$ on a ring of $L$ labels: the tick's own unit on the time direction and minus it on the three of space ($1.4\times10^{-15}$ on all 23 rings); the walk alone has no unit at rest, its step there being an involution. The four turns of the four links have units that agree at rest and part as the momentum grows, so above $E_8$ a single unit exists only for the one combined step. For two walkers that do not couple, the unit of the total step $V\otimes V$ equals $J\otimes 1 = 1\otimes J$ where both frequencies have one sign and the total phase $\theta_1+\theta_2$ is below a half turn (above it the total unit is minus $J_1$); on that sector the test of real against complex quantum theory gives $6\sqrt2 = 8.485281$, against $3\sqrt2$ to $4\sqrt3$ with a unit for each walker and $4+2\sqrt2$ in the real search. The negative-frequency bands of a label are the positive-frequency bands of its opposite. So one unit for all walkers follows from one step for all, given frequencies of one sign, a total phase below a half turn and no coupling between the walkers; those conditions are what is assumed \mk{CRY-1056}. The one-sign sector is preserved exactly at zero contact but not once walkers meet: under every local meeting rule tried, weight leaks out of it; at contact $g_c \ge 0.05$ on rings of 8, 10 and 12 places, one per cent of the weight enters mixed-sign sectors within $1$ to $33$ ticks for two walkers and $1$ to $10$ for three, even at mass nought, and the three-party value falls below $4\sqrt3$, partly through momentum diffusion out of the fixed readout (computed). Keeping the sector under meetings is open \mk{CRY-1095}.
+
+\paragraph{From the event of two to $-\,a\cdot b$}
+The event of two on two chronons puts $\det[\chi_1\ \chi_2]\,S$ in its difference channel, $S$ the singlet \mk{CRY-2037}. Read a chronon through the modem's Hopf square $h$, whose third component is $h_3 = \omega - \alpha = \sin\theta$. Then
+
+\[|\langle\chi_A, \chi\rangle|^2 = \tfrac12\big(|\chi_A|^2|\chi|^2 + h(\chi_A)\cdot h(\chi)\big), \qquad \chi\chi^\dagger = \tfrac12\big(|\chi|^2 + h\cdot\sigma\big) ,\]
+
+the Bloch table: the half angle between two chronons is the Hopf square's, and a turn of the sphere by $g$ is a turn of the chronon by $g/2$, two to one. On the pair, identically,
+
+\[|\langle\chi_A \otimes \chi_B, S\rangle|^2 = \tfrac14\big(|\chi_A|^2|\chi_B|^2 - h(\chi_A)\cdot h(\chi_B)\big) ,\]
+
+so a reading along $a$, by the chronon whose Hopf image is $a$, gives $P(x, y \mid a, b) = \tfrac14(1 - xy\,a\cdot b)$ and $E(a, b) = -a\cdot b = -\cos\Theta_{ab}$, with marginals $\tfrac12$ for every far turn (computed exactly as polynomial identities \mk{CRY-2037}). In the modem's terms: after A's mark the partner's shares along $b$ are $\omega = (1 - a\cdot b)/2$, so $E$ is the partner's $u = \sin\theta = \tanh\varphi$ and $\cos^2\theta = 4\alpha\omega = 1 - (a\cdot b)^2$; at the CHSH point $\theta = \pi/4$, $\varphi = \ln(1 + \sqrt2)$ and $N = 3 - 2\sqrt2$ \mk{CRY-2037}. Read on a chronon, $(\alpha, \omega)$ are its shares along the reading axis and change with the setting; at a place they are the place's clock (the section "The map at the modem").
+
+The construction of the first subsection is this chain on one great circle. Its $\cos 2(a - b)$ is the $x$-$z$ circle with $J$ the chronon's half turn: $a$ is the chronon's angle and $2a$ the sphere's. For a turn of $E_{12}$ by $g$ about the beam, helicity $h$ turns the sphere by $2hg$, so spin one half gives $-\cos(g_a - g_b)$ and light $\cos 2(g_a - g_b)$ \mk{CRY-2037}. The state $\Phi^+$ of that construction is not invariant under turns; only the singlet gives $-a\cdot b$ on all directions. The one i is what does it: two chronons as quaternions over the reals give $E = -a_1b_1 - a_3b_3$, the $y$ direction dead, and with the one i \mk{CRY-857} $E = -a\cdot b$ exactly \mk{CRY-2037}. Each chronon met by a detector chronon and the far detector unread, the near one's reduced state is $\tfrac12$ for all 64 rational pairs of settings: no signalling (256 exact checks \mk{CRY-2037}). Tsirelson's bound holds on this chain as it stands, by the Lean lemma of the first subsection \mk{CRY-097, CRY-740}.
+
+At E12's own directions: the six axes, the twelve $A_3$ roots $n_i - n_j$ (face diagonals) and the eight null directions $\pm n_i$ (body diagonals). The largest $|\mathrm{CHSH}|$ (computed exactly \mk{CRY-2038}):
+
+\begin{center}\begin{tabular}{lp{0.5\linewidth}l}\hline
+settings & largest $\lvert\mathrm{CHSH}\rvert$ & quadruples \\ \hline
+the axes & 2 & 168 \\
+the $A_3$ roots & 5/2 & 192 \\
+the null directions & 2 & 512 \\
+axes and $A_3$ roots & $2\sqrt2$ & 48 \\
+all 26 & $2\sqrt2$ & 48, none with a null direction \\
+\hline\end{tabular}\end{center}
+
+For example $a = n_1 - n_2$, $a' = n_3 - n_4$, $b = -y$, $b' = -z$. Among axes and $A_3$ roots every correlation lies in $\mathbb{Z}[\sqrt2, \tfrac12]$, every reading chronon is a word in the event, the quarter turn and the eighth turn, and the joint laws are $(2 \mp \sqrt2)/8$; the optimum of the first subsection is the eighth turn up to a phase no reading sees. Two different null directions have $E = \tfrac13$, the tetrahedral angle, and no turn over $\mathbb{Q}(\zeta_8)$ reaches them: light's own directions alone give no violation \mk{CRY-2038}. Put in on the way: that an $E_{12}$ direction is the Hopf image of the reading chronon, through the same isometry at both ends (a mirror at one end gives $-a_1b_1 + a_2b_2 - a_3b_3$); the one i; the detector's meeting as a controlled flip \mk{CRY-2037}. The weights $(2 \pm \sqrt2)/8$ are irrational, so Born's continuum is used even at the machine's settings \mk{CRY-2037}.
+
+\paragraph{The hidden ripples under the reading}
+A root's bits are $g_t = f/30 + (\sigma/2)(-1)^t + p_3 + p_5$; a coarse observer loses exactly the period-3 and period-5 ripples, and they decide whether a meeting fires \mk{CRY-1829}. If they marked the outcome, a chance would be a function of the state exactly when their weights are equal.
+
+\begin{itemize}
+\item Equal weight is the machine's invariant measure: a firing undone by firing again, so the step is one to one, and given any snapshot the hidden roots are uniform on their fibres, with $P(\text{fire} \mid X, Y) = (\omega_X\omega_Y - m_Xm_Y)/2$ exactly. But the step does not relax to it: on the hop plate a start with every chronon at phase nought stays at $-58$ to $-63$ per cent through 3,000 ticks \mk{CRY-2045}.
+\item One start of all 240 roots, one of each, supplies it at the start, up to the exclusion factor $n/(n - 1)$, and for each chronon alone at every tick; not for the meetings after the start, which are selected by the pair's own bits \mk{CRY-2049}.
+\item Firings in a disordered crowd of holons on the four-link machine bring readings pooled over meetings back to it: 8.4 million readings at $+0.08$ per cent, the hidden law at $\chi^2$ per degree of freedom $1.06$. Without firings the crowd stays at $-56$ to $-61$ per cent, and a regular raster is one holon seen many times and does not mix \mk{CRY-2054}. The speed follows the density of pixels, not their number \mk{CRY-2056}. Observed over 3,000 to 12,000 ticks with random sites, not proven; that the stream forgets in the mean stays assumed by name \mk{BOT-146}.
+\end{itemize}
+But the ripples do not mark the outcome. Any local rule on them stays at 2, and the singlet's largest local visibility on axes and $A_3$ roots is $1/\sqrt2$ \mk{CRY-2046}. A joint rule at the meeting that marks by where the root sits among the roots that can fire, $n_{++} = n_{--} = \mathrm{round}\big(N(1 - a\cdot b)/4\big)$ and $x = +$ when the index is below $N/2$, writes the quantum correlation into the counts; it is constructed, not derived, and reaches $2\sqrt2$ only for large hidden sets, $2.828425$ at $N = 810{,}000$ \mk{CRY-2046}. On the fibres the machine can read, 1 to 14 roots, it gives
+
+\[S = 2.86990 ,\]
+
+$0.042$ above Tsirelson's bound at equal weight, and the day law moves it by $+615/47096 = +0.0131$ in the roots' natural order: it is excluded \mk{CRY-2059}. What survives is the modem marking both outcomes at the detector's meeting, by the singlet's law. Then the machine under the reading decides only whether a reading happens, a chance is a function of the state whatever the ripples' weights, and equal weight is a statement about the rate of readings \mk{CRY-2058}.
+
+\paragraph{The day's departure, and why Bell's $S$ does not see it}
+After a firing, a chronon that meets nobody keeps the day law. Read $\ell$ ticks later with a fresh partner, it departs from equal weight by an exact function of $\gcd(\ell, 30)$, that is of which of the day's carriers 2, 3 and 5 are in phase (exact \mk{CRY-2056}):
+
+\begin{center}\begin{tabular}{llllllp{0.5\linewidth}}\hline
+$\gcd(\ell, 30)$ & 1 or 15 & 2 & 3 or 5 & 6 or 10 & 30 & over a day \\ \hline
+departure & $+86/1279$ & $-29/224$ & $-109/1279$ & $+1/64$ & $+33/32$ & $+16/2623 \approx +0.61$ per cent \\
+\hline\end{tabular}\end{center}
+
+It has period thirty and never decays; it is $-16/20777$ when the source did not fire and nought with no condition on the source; it does not scale with the crowd's size or density, a detector's size or a counting window. A pair's own re-meeting in free flight departs by $-30$ to $-36$ per cent at lags 1 to 5 \mk{CRY-2056}. Nothing the framework prescribes removes it: read over the four links of a frame it is diluted three to five times and stays ($16/10267$ in the product model); carried round a frame of 120 by the turn of four it is $+0.82$ per cent in one order; a partner with its own firing enlarges it to $+1.22$ per cent; another firing link, the source's phase and a source partner fired earlier leave $16/2623$ exactly (exact \mk{CRY-2060}). Weighting both outcomes of the source's event removes it exactly, at every flight time and for coincidences too, and with it the pair's correlation: with no condition the two wings leave independent and uniform, so the correlation and the departure come in together with the firing \mk{CRY-2061}.
+
+In Bell's test it cannot show. With the modem's marks a factor $C_\ell(a, b) \ge 0$ on whether a reading happens, which never sees the outcome, cancels in every normalised correlator,
+
+\[E = \frac{\sum_\ell C_\ell \sum_{xy} xy\,(1 - xy\,a\cdot b)/4}{\sum_\ell C_\ell \sum_{xy} (1 - xy\,a\cdot b)/4} = -\,a\cdot b ,\]
+
+an identity, so for every flight $E = -a\cdot b$, the marginals are $\tfrac12$ and $S = 2\sqrt2$ exactly, with no signalling, both for a setting that turns only the amplitude and for one that permutes the roots by any element of $W(E_8)$ (exact on all $240 \times 240$ root pairs \mk{CRY-2058}). The raw rate of readings takes three values, $15/14$, $45/49$ and $15/7$ at $\gcd(\ell, 30)$ in $\{1, 6, 10, 15\}$, $\{2, 3, 5\}$ and $\{30\}$, with $29/28$ over a day, and coincidences rise by $(29/28)^2 = 841/784$ \mk{CRY-2058}. Sorkin's third-order term vanishes for such a factor at the detector or on each path's amplitude at every flight; in a reading as a mixture it vanishes for counts pooled over a day and reaches $0.18$ at a fixed flight \mk{CRY-2058}. The worst case of the bound derived earlier, a shift of $S$ by up to $7.1\times10^{-3}$ \mk{CRY-2057}, is not reached \mk{CRY-2058}.
+
+Two conditional statements stand beside this. A timed source would see the rate of readings modulated with the flight time at the day's period; a tick's size in seconds is not on file, so this has no scale \mk{CRY-2057, CRY-2058}. And if a setting permuted the roots by a general element of $W(E_8)$, a wing's singles would depend on its own setting, from $0.949$ to $1.071$ (for the turn of four $0.9949$ against $1.0357$), never on the far one; for the tick's centraliser and the normaliser's elements that fix $\theta$ they do not. Which element a setting is, if any, is not derived \mk{CRY-2058, CRY-2051}, and whether present tests exclude the general case was not checked. If a wing's two outcomes were read at two meetings whose roots differ, the factor would see the outcome and $S$ could move; that is not modelled \mk{CRY-2058}.
+
+\paragraph{The settings and the one start}
+Every two chronons last shared a place at the one start. Of 28,680 pairs, 123 co-moving pairs meet every day, and the other 28,557 last meet by tick 62, 22,864 of them only at the start (exact for all time \mk{CRY-2047}). That is the window the cosmic Bell tests leave open; correlation can be set there, signalling cannot \mk{CRY-2047, CRY-2048}. At the start a setting chronon and the pair are independent across fibres and share $\log_2\big(n/(n - 1)\big)$ bits inside one fibre, $0.049$ at $n = 30$ \mk{CRY-2049}. On exact ensembles the settings are free of the pair's hidden ripples exactly until their meeting histories touch: before the first contact $I = 0$ and the best local CHSH is 2. After contact a small closed plate correlates them far beyond what a local model needs, 5.4 to 14.6 bits at tick 1,200 against the $0.0465$ bits that reach $2\sqrt2$; with six other chronons the excess washes out within about 270 ticks to a finite-size floor, seen in one world only \mk{CRY-2050}. Whether a laboratory's settings lie outside the pair's meeting history, or the world is large enough to wash the contact out, is open \mk{CRY-2051}. With the modem's marks the ripples do not reach $S$ \mk{CRY-2058}, so this bears on the test only if the hidden part is read as Bell's hidden variable.
+
+\paragraph{What is put in for Bell}
+Counted once in our ledger, beside the put-ins of Born's rule (the section on the quantum equations):
+
+\begin{itemize}
+\item the singlet's joint law at the detector's meeting, the join of the event's singlet to the roots made by hand, and a wing's two outcomes read at one meeting \mk{CRY-2058};
+\item an $E_{12}$ direction as the Hopf image of the reading chronon, the same at both ends \mk{CRY-2037, CRY-2038};
+\item the one i \mk{CRY-857};
+\item the detector's meeting as a controlled flip \mk{CRY-2037};
+\item for the day's departure, the model of the laboratory: a source is a meeting that fires, flights meet nobody, a reading is the first meeting that fires, flights uniform over the day \mk{CRY-2056, CRY-2058};
+\item for equal weight in a crowd, the firing rule and the dictionary that reads frames as places, with the sites disordered \mk{CRY-2054, CRY-2047}.
+\end{itemize}
+The source state of a light pair is assumed \mk{CRY-778}, Born's rule at a reading is assumed \mk{CRY-777}, and we read $\nu$ as the mass, the tick count as the observer's time and the lattice's own time as proper time \mk{CRY-780}. That the walkers are light is a reading (the section on light).
+
+Not shown, and open: that the source state is forced in general, beyond equal sharing of momentum along an axis; what fixes the state at the coupling from pair to pair; a correlation produced by the machine's own dynamics rather than the singlet's law put in at the meeting; which element of E8's Weyl group a setting is; whether real settings lie outside the pair's meeting history \mk{CRY-2051}; any of the chain from the event of two in Lean.

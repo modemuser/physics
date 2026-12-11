@@ -1,0 +1,20 @@
+[
+ {
+  "name": "Ground-state spins and parities of light nuclei",
+  "statement": "The measured J-parity of the ground states of n, p, d, t, He-3, He-4, Li-6, Li-7, Be-9, B-10, C-12, N-14, O-16, O-17 (IAEA, registry/data/iaea_ground_states.csv, column jp).",
+  "state": "part",
+  "note": "Run 2183. Inside E8 (any sl(2) commuting with the standard model): not reached, the measured J is the only J for 0 of 14 and whole / half-whole is wrong somewhere in every class. With two put-ins (spin 1/2 per nucleon root across the modem; the pairing rule): whole / half-whole 14 of 14, J and parity 10 of 14; missing Li-7, Be-9 (3/2-), B-10 (3+), O-17 (5/2+). If two put-ins are too many for \"part\", the state is hollow."
+ },
+ {
+  "name": "No single photon between two 0+ states",
+  "statement": "A transition between two J = 0 states does not go by one photon (E0 only: 357 rows of the IAEA gamma file with no E1, M1 or E2 label, run 2181).",
+  "state": "hollow",
+  "note": "Run 2183. Inside E8 the photon direction Qdir is a scalar of every so(3) in the commutant and diagonal on a cluster: no J = 1 operator, the rule is not obtained. With spin put in at E12 it is the transversality of spin one (CRY-602, Lean) with the triangle rule: carried from the textbook, not derived on clusters. Hollow until a photon operator on a cluster exists."
+ },
+ {
+  "name": "The 56 of the quark model",
+  "statement": "The lightest baryons are an octet of spin 1/2 and a decuplet of spin 3/2: 8 x 2 + 10 x 4 = 56 states, the symmetric three-quark states of three flavours and two spin states with colour antisymmetric (textbook, from memory).",
+  "state": "part",
+  "note": "Run 2183. As a count: three quark roots of three colours from six (three flavours by C1 x two hands) are 56 multisets, and with the hand read as helicity the ten contents give ten J = 3/2 and eight J = 1/2, for all 60 conventions. Not reached: the su(2) that turns one hand into the other is not in E8 (the hand is a grade mod 5); the sums take 50 values and do not tell the proton from the Delta+ at helicity 1/2. Mesons likewise: 36 = 9 x (0 + 1)."
+ }
+]

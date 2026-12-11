@@ -1,0 +1,34 @@
+[   0.0s] lonely: periods {30: 240}, sigma kept by 0 roots, counts by 0
+[   8.0s] D e=+1,plus1=one,link=cycle,phase=0: -1: meetings {600: 13440} parted {0: 13440} ret {60: 13440} T600 {-600: 13440} | +1: meetings {1: 13440} parted {1: 13440} T600 {-1: 13440} | 0: {0: 30240}
+[  16.6s] D e=+1,plus1=one,link=cycle,phase=1: -1: meetings {600: 13440} parted {0: 13440} ret {60: 13440} T600 {-600: 13440} | +1: meetings {1: 13440} parted {1: 13440} T600 {-1: 13440} | 0: {0: 30240}
+[  24.3s] D e=+1,plus1=one,link=cycle,phase=2: -1: meetings {600: 13440} parted {0: 13440} ret {60: 13440} T600 {-600: 13440} | +1: meetings {1: 13440} parted {1: 13440} T600 {-1: 13440} | 0: {0: 30240}
+[  31.9s] D e=+1,plus1=one,link=cycle,phase=3: -1: meetings {600: 13440} parted {0: 13440} ret {60: 13440} T600 {-600: 13440} | +1: meetings {1: 13440} parted {1: 13440} T600 {-1: 13440} | 0: {0: 30240}
+[  39.9s] D e=+1,plus1=one,link=fixed,phase=0: -1: meetings {600: 13440} parted {0: 13440} ret {30: 13440} T600 {-600: 13440} | +1: meetings {1: 13440} parted {1: 13440} T600 {-1: 13440} | 0: {0: 30240}
+[  48.5s] D e=+1,plus1=own,link=cycle,phase=0: -1: meetings {600: 13440} parted {0: 13440} ret {60: 13440} T600 {-600: 13440} | +1: meetings {600: 13440} parted {0: 13440} T600 {-600: 13440} | 0: {0: 30240}
+[  56.4s] D e=+1,plus1=own,link=cycle,phase=1: -1: meetings {600: 13440} parted {0: 13440} ret {60: 13440} T600 {-600: 13440} | +1: meetings {600: 13440} parted {0: 13440} T600 {-600: 13440} | 0: {0: 30240}
+[  64.6s] D e=+1,plus1=own,link=cycle,phase=2: -1: meetings {600: 13440} parted {0: 13440} ret {60: 13440} T600 {-600: 13440} | +1: meetings {600: 13440} parted {0: 13440} T600 {-600: 13440} | 0: {0: 30240}
+[  73.2s] D e=+1,plus1=own,link=cycle,phase=3: -1: meetings {600: 13440} parted {0: 13440} ret {60: 13440} T600 {-600: 13440} | +1: meetings {600: 13440} parted {0: 13440} T600 {-600: 13440} | 0: {0: 30240}
+[  82.1s] D e=-1,plus1=one,link=cycle,phase=0: -1: meetings {600: 13440} parted {0: 13440} ret {60: 13440} T600 {600: 13440} | +1: meetings {1: 13440} parted {1: 13440} T600 {1: 13440} | 0: {0: 30240}
+[  90.5s] D e=-1,plus1=one,link=cycle,phase=1: -1: meetings {600: 13440} parted {0: 13440} ret {60: 13440} T600 {600: 13440} | +1: meetings {1: 13440} parted {1: 13440} T600 {1: 13440} | 0: {0: 30240}
+[  98.9s] D e=-1,plus1=one,link=cycle,phase=2: -1: meetings {600: 13440} parted {0: 13440} ret {60: 13440} T600 {600: 13440} | +1: meetings {1: 13440} parted {1: 13440} T600 {1: 13440} | 0: {0: 30240}
+[ 107.6s] D e=-1,plus1=one,link=cycle,phase=3: -1: meetings {600: 13440} parted {0: 13440} ret {60: 13440} T600 {600: 13440} | +1: meetings {1: 13440} parted {1: 13440} T600 {1: 13440} | 0: {0: 30240}
+[ 115.9s] D e=-1,plus1=own,link=cycle,phase=0: -1: meetings {600: 13440} parted {0: 13440} ret {60: 13440} T600 {600: 13440} | +1: meetings {600: 13440} parted {0: 13440} T600 {600: 13440} | 0: {0: 30240}
+[ 124.0s] D e=-1,plus1=own,link=cycle,phase=1: -1: meetings {600: 13440} parted {0: 13440} ret {60: 13440} T600 {600: 13440} | +1: meetings {600: 13440} parted {0: 13440} T600 {600: 13440} | 0: {0: 30240}
+[ 132.6s] D e=-1,plus1=own,link=cycle,phase=2: -1: meetings {600: 13440} parted {0: 13440} ret {60: 13440} T600 {600: 13440} | +1: meetings {600: 13440} parted {0: 13440} T600 {600: 13440} | 0: {0: 30240}
+[ 141.3s] D e=-1,plus1=own,link=cycle,phase=3: -1: meetings {600: 13440} parted {0: 13440} ret {60: 13440} T600 {600: 13440} | +1: meetings {600: 13440} parted {0: 13440} T600 {600: 13440} | 0: {0: 30240}
+[ 141.3s] kept: {'pairs': 13440, 'E_sum_kept_all_30_ticks': 0, 'sigma_sum_kept': 0, 'day_sum_kept': 0, 'counts_of_the_sum_root_kept': 0, 'note': 'a - b -> c(a - b), a + b -> -c(a + b) checked every tick in run_D (fails listed there); E12 norm of each = 2 + q(x), q of the common pixel'}
+[ 141.3s] pure tones: {'p3': {'pairs_product_minus1': 12, 'stay_in_the_set_30_ticks': 0, 'first_tick_outside': {1: 12}}, 'p5': {'pairs_product_minus1': 120, 'stay_in_the_set_30_ticks': 0, 'first_tick_outside': {1: 72, 2: 36, 3: 12}}, 'u2': {'pairs_product_minus1': 0, 'stay_in_the_set_30_ticks': 0, 'first_tick_outside': {}}}
+[ 141.6s] F x0=0 e=+1 ph=0: strict=loose True; -1: meetings {2: 13440} final x {'(-1, -2, 0, 0)': 13440} norms {'(6, 6, 3)': 13440} | +1: {1: 13440} x_a {'(-1, 0, 0, 0)': 13440} norms {'(2, 2, 1)': 13440}
+[ 141.8s] F x0=0 e=+1 ph=1: strict=loose True; -1: meetings {2: 13440} final x {'(0, -1, -2, 0)': 13440} norms {'(6, 6, 3)': 13440} | +1: {1: 13440} x_a {'(0, -1, 0, 0)': 13440} norms {'(2, 2, 1)': 13440}
+[ 142.0s] F x0=0 e=+1 ph=2: strict=loose True; -1: meetings {2: 13440} final x {'(0, 0, -1, -2)': 13440} norms {'(6, 6, 3)': 13440} | +1: {1: 13440} x_a {'(0, 0, -1, 0)': 13440} norms {'(2, 2, 1)': 13440}
+[ 142.2s] F x0=0 e=+1 ph=3: strict=loose True; -1: meetings {2: 13440} final x {'(-2, 0, 0, -1)': 13440} norms {'(6, 6, 3)': 13440} | +1: {1: 13440} x_a {'(0, 0, 0, -1)': 13440} norms {'(2, 2, 1)': 13440}
+[ 142.4s] F x0=0 e=-1 ph=0: strict=loose True; -1: meetings {2: 13440} final x {'(1, 2, 0, 0)': 13440} norms {'(6, 6, 3)': 13440} | +1: {1: 13440} x_a {'(1, 0, 0, 0)': 13440} norms {'(2, 2, 1)': 13440}
+[ 142.6s] F x0=0 e=-1 ph=1: strict=loose True; -1: meetings {2: 13440} final x {'(0, 1, 2, 0)': 13440} norms {'(6, 6, 3)': 13440} | +1: {1: 13440} x_a {'(0, 1, 0, 0)': 13440} norms {'(2, 2, 1)': 13440}
+[ 142.9s] F x0=0 e=-1 ph=2: strict=loose True; -1: meetings {2: 13440} final x {'(0, 0, 1, 2)': 13440} norms {'(6, 6, 3)': 13440} | +1: {1: 13440} x_a {'(0, 0, 1, 0)': 13440} norms {'(2, 2, 1)': 13440}
+[ 143.1s] F x0=0 e=-1 ph=3: strict=loose True; -1: meetings {2: 13440} final x {'(2, 0, 0, 1)': 13440} norms {'(6, 6, 3)': 13440} | +1: {1: 13440} x_a {'(0, 0, 0, 1)': 13440} norms {'(2, 2, 1)': 13440}
+[ 145.3s] lemma on sample: True
+[ 145.8s] F box prod=-1 e=+1: universal True; meetings {1: 7560, 2: 1524, 3: 408, 4: 88, 5: 16, 6: 4, 7: 4}; alive at 600: 0; disp []
+[ 146.3s] F box prod=-1 e=-1: universal True; meetings {1: 7560, 2: 1524, 3: 408, 4: 88, 5: 16, 6: 4, 7: 4}; alive at 600: 0; disp []
+[ 146.8s] F box prod=1 e=+1: universal True; meetings {1: 9604}; alive at 600: 0; disp []
+[ 147.2s] F box prod=1 e=-1: universal True; meetings {1: 9604}; alive at 600: 0; disp []
+[ 147.2s] pairs done

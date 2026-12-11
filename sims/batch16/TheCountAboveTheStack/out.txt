@@ -1,0 +1,151 @@
+=== B4: TheCountAboveTheStack ===
+
+Cached PDG ratios: m_mu/m_e = 206.768283, m_tau/m_mu = 16.817715
+
+--- E_ 9 (det C_n = +0, order H_n = 6, order C_n = None) ---
+  Return times to E8 span in <=40 steps:
+    theta under H_n: [6, 12, 18, 24, 30, 36] (first = 6)
+    theta under C_n: [6, 10, 12, 15, 16, 18]
+    (n-3)*eps_5 under H_n: []
+    n_1 under H_n:   []
+  V_k^(span) for H_9(theta) at k = 1, 8, 9, 10, 11, 20, 28, 30:
+    k= 1: E_9(rk= 1) V_span=             2 full_det=             0 | E8(rk=1) V_span=           2
+    k= 8: E_9(rk= 5) V_span=           120 full_det=             0 | E8(rk=5) V_span=         120
+    k= 9: E_9(rk= 5) V_span=           216 full_det=             0 | E8(rk=5) V_span=         216
+    k=10: E_9(rk= 5) V_span=           384 full_det=             0 | E8(rk=5) V_span=         384
+    k=11: E_9(rk= 5) V_span=           672 full_det=             0 | E8(rk=5) V_span=         672
+    k=20: E_9(rk= 5) V_span=         14256 full_det=             0 | E8(rk=5) V_span=       14256
+    k=28: E_9(rk= 5) V_span=         78000 full_det=             0 | E8(rk=5) V_span=       78000
+    k=30: E_9(rk= 5) V_span=        112500 full_det=             0 | E8(rk=5) V_span=      112500
+  V_k^(span) for C_9(theta) at k = 1, 8, 9, 10, 11, 20, 28, 30:
+    k= 1: E_9(rk= 1) V_span=                 2 | E8(rk=1) V_span=               2
+    k= 8: E_9(rk= 8) V_span=                 1 | E8(rk=8) V_span=               1
+    k= 9: E_9(rk= 8) V_span=                20 | E8(rk=8) V_span=              20
+    k=10: E_9(rk= 8) V_span=               144 | E8(rk=8) V_span=             144
+    k=11: E_9(rk= 8) V_span=               364 | E8(rk=8) V_span=             364
+    k=20: E_9(rk= 8) V_span=             65536 | E8(rk=8) V_span=           65536
+    k=28: E_9(rk= 8) V_span=           1036800 | E8(rk=8) V_span=         1036800
+    k=30: E_9(rk= 8) V_span=           1944000 | E8(rk=8) V_span=         1944000
+--- E_10 (det C_n = -1, order H_n = 42, order C_n = None) ---
+  Return times to E8 span in <=40 steps:
+    theta under H_n: [7, 14, 21, 28, 35] (first = 7)
+    theta under C_n: []
+    (n-3)*eps_5 under H_n: []
+    n_1 under H_n:   []
+  V_k^(span) for H_10(theta) at k = 1, 8, 9, 10, 11, 20, 28, 30:
+    k= 1: E_10(rk= 1) V_span=             2 full_det=             0 | E8(rk=1) V_span=           2
+    k= 8: E_10(rk= 7) V_span=        -10092 full_det=             0 | E8(rk=5) V_span=        1392
+    k= 9: E_10(rk= 7) V_span=        -20184 full_det=             0 | E8(rk=5) V_span=        2298
+    k=10: E_10(rk= 7) V_span=        -40368 full_det=             0 | E8(rk=5) V_span=        4212
+    k=11: E_10(rk= 7) V_span=        -80736 full_det=             0 | E8(rk=5) V_span=        7992
+    k=20: E_10(rk= 7) V_span=      -7357068 full_det=             0 | E8(rk=5) V_span=      213840
+    k=28: E_10(rk= 7) V_span=     -82673664 full_det=             0 | E8(rk=5) V_span=     1032192
+    k=30: E_10(rk= 7) V_span=    -129177600 full_det=             0 | E8(rk=5) V_span=     1334784
+  V_k^(span) for C_10(theta) at k = 1, 8, 9, 10, 11, 20, 28, 30:
+    k= 1: E_10(rk= 1) V_span=                 2 | E8(rk=1) V_span=               2
+    k= 8: E_10(rk= 8) V_span=             -6496 | E8(rk=8) V_span=               1
+    k= 9: E_10(rk= 9) V_span=             -9230 | E8(rk=8) V_span=            2123
+    k=10: E_10(rk=10) V_span=             -5041 | E8(rk=8) V_span=            8588
+    k=11: E_10(rk=10) V_span=            -45369 | E8(rk=8) V_span=           24108
+    k=20: E_10(rk=10) V_span=        -400562901 | E8(rk=8) V_span=        45034331
+    k=28: E_10(rk=10) V_span=      -98600246060 | E8(rk=8) V_span=      7631129237
+    k=30: E_10(rk=10) V_span=     -336113136285 | E8(rk=8) V_span=     23510932332
+--- E_11 (det C_n = -2, order H_n = 24, order C_n = None) ---
+  Return times to E8 span in <=40 steps:
+    theta under H_n: [8, 16, 24, 32, 40] (first = 8)
+    theta under C_n: []
+    (n-3)*eps_5 under H_n: []
+    n_1 under H_n:   []
+  V_k^(span) for H_11(theta) at k = 1, 8, 9, 10, 11, 20, 28, 30:
+    k= 1: E_11(rk= 1) V_span=             2 full_det=             0 | E8(rk=1) V_span=           2
+    k= 8: E_11(rk= 8) V_span=        -49152 full_det=             0 | E8(rk=5) V_span=        4032
+    k= 9: E_11(rk= 8) V_span=        -98304 full_det=             0 | E8(rk=5) V_span=        5208
+    k=10: E_11(rk= 8) V_span=       -196608 full_det=             0 | E8(rk=5) V_span=        8640
+    k=11: E_11(rk= 8) V_span=       -393216 full_det=             0 | E8(rk=5) V_span=       15690
+    k=20: E_11(rk= 8) V_span=     -63700992 full_det=             0 | E8(rk=5) V_span=      411984
+    k=28: E_11(rk= 8) V_span=   -1019215872 full_det=             0 | E8(rk=5) V_span=     2227680
+    k=30: E_11(rk= 8) V_span=   -1811939328 full_det=             0 | E8(rk=5) V_span=     3400704
+  V_k^(span) for C_11(theta) at k = 1, 8, 9, 10, 11, 20, 28, 30:
+    k= 1: E_11(rk= 1) V_span=                 2 | E8(rk=1) V_span=               2
+    k= 8: E_11(rk= 8) V_span=            -49387 | E8(rk=8) V_span=               1
+    k= 9: E_11(rk= 9) V_span=           -170352 | E8(rk=8) V_span=           13435
+    k=10: E_11(rk=10) V_span=           -142805 | E8(rk=8) V_span=           39971
+    k=11: E_11(rk=11) V_span=            -57122 | E8(rk=8) V_span=          102347
+    k=20: E_11(rk=11) V_span=       -6178315520 | E8(rk=8) V_span=       288665509
+    k=28: E_11(rk=11) V_span=    -3768543979200 | E8(rk=8) V_span=     94312227725
+    k=30: E_11(rk=11) V_span=   -16396103065784 | E8(rk=8) V_span=    358143289955
+--- E_12 (det C_n = -3, order H_n = 18, order C_n = None) ---
+  Return times to E8 span in <=40 steps:
+    theta under H_n: [9, 18, 27, 36] (first = 9)
+    theta under C_n: []
+    (n-3)*eps_5 under H_n: []
+    n_1 under H_n:   []
+  V_k^(span) for H_12(theta) at k = 1, 8, 9, 10, 11, 20, 28, 30:
+    k= 1: E_12(rk= 1) V_span=             2 full_det=             0 | E8(rk=1) V_span=           2
+    k= 8: E_12(rk= 8) V_span=       -146547 full_det=             0 | E8(rk=5) V_span=        6456
+    k= 9: E_12(rk= 9) V_span=       -526338 full_det=             0 | E8(rk=5) V_span=        8640
+    k=10: E_12(rk= 9) V_span=      -1052676 full_det=             0 | E8(rk=5) V_span=       10824
+    k=11: E_12(rk= 9) V_span=      -2105352 full_det=             0 | E8(rk=5) V_span=       17496
+    k=20: E_12(rk= 9) V_span=    -606341376 full_det=             0 | E8(rk=5) V_span=      413952
+    k=28: E_12(rk= 9) V_span=  -13813214472 full_det=             0 | E8(rk=5) V_span=     2276424
+    k=30: E_12(rk= 9) V_span=  -24556825728 full_det=             0 | E8(rk=5) V_span=     3560598
+  V_k^(span) for C_12(theta) at k = 1, 8, 9, 10, 11, 20, 28, 30:
+    k= 1: E_12(rk= 1) V_span=                 2 | E8(rk=1) V_span=               2
+    k= 8: E_12(rk= 8) V_span=           -100464 | E8(rk=8) V_span=               1
+    k= 9: E_12(rk= 9) V_span=           -392080 | E8(rk=8) V_span=           24246
+    k=10: E_12(rk=10) V_span=          -1443156 | E8(rk=8) V_span=           72036
+    k=11: E_12(rk=11) V_span=          -2731568 | E8(rk=8) V_span=          242210
+    k=20: E_12(rk=12) V_span=     -126971085120 | E8(rk=8) V_span=       989584592
+    k=28: E_12(rk=12) V_span=  -162525036532095 | E8(rk=8) V_span=    761368036741
+    k=30: E_12(rk=12) V_span=  -892925032427559 | E8(rk=8) V_span=   2668420335108
+--- E_13 (det C_n = -4, order H_n = 30, order C_n = None) ---
+  Return times to E8 span in <=40 steps:
+    theta under H_n: [10, 20, 30, 40] (first = 10)
+    theta under C_n: []
+    (n-3)*eps_5 under H_n: []
+    n_1 under H_n:   []
+  V_k^(span) for H_13(theta) at k = 1, 8, 9, 10, 11, 20, 28, 30:
+    k= 1: E_13(rk= 1) V_span=             2 full_det=             0 | E8(rk=1) V_span=           2
+    k= 8: E_13(rk= 8) V_span=        -76139 full_det=             0 | E8(rk=5) V_span=        7320
+    k= 9: E_13(rk= 9) V_span=       -171410 full_det=             0 | E8(rk=5) V_span=       10728
+    k=10: E_13(rk=10) V_span=       -357216 full_det=             0 | E8(rk=5) V_span=       13920
+    k=11: E_13(rk=10) V_span=       -714432 full_det=             0 | E8(rk=5) V_span=       17112
+    k=20: E_13(rk=10) V_span=    -365789184 full_det=             0 | E8(rk=5) V_span=      445440
+    k=28: E_13(rk=10) V_span=   -9374776704 full_det=             0 | E8(rk=5) V_span=     2809080
+    k=30: E_13(rk=10) V_span=  -21093247584 full_det=             0 | E8(rk=5) V_span=     3382560
+  V_k^(span) for C_13(theta) at k = 1, 8, 9, 10, 11, 20, 28, 30:
+    k= 1: E_13(rk= 1) V_span=                 2 | E8(rk=1) V_span=               2
+    k= 8: E_13(rk= 8) V_span=           -117068 | E8(rk=8) V_span=               1
+    k= 9: E_13(rk= 9) V_span=           -398800 | E8(rk=8) V_span=           30037
+    k=10: E_13(rk=10) V_span=          -1082373 | E8(rk=8) V_span=          103778
+    k=11: E_13(rk=11) V_span=          -2893968 | E8(rk=8) V_span=          332584
+    k=20: E_13(rk=13) V_span=      -33781183488 | E8(rk=8) V_span=       927433433
+    k=28: E_13(rk=13) V_span=   -95821951059072 | E8(rk=8) V_span=    518157967442
+    k=30: E_13(rk=13) V_span=  -554496607692000 | E8(rk=8) V_span=   2342824529562
+
+=== Return-time check inside fixed E13 vs link switch-off E13 -> E12 -> E11 ===
+  All 240 E8 roots under fixed H_13: return-time tuples = {(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30): 8, (6, 7, 8, 9, 10, 16, 17, 18, 19, 20, 26, 27, 28, 29, 30): 12, (7, 8, 9, 10, 17, 18, 19, 20, 27, 28, 29, 30): 8, (1, 7, 8, 9, 10, 11, 17, 18, 19, 20, 21, 27, 28, 29, 30): 12, (8, 9, 10, 18, 19, 20, 28, 29, 30): 12, (1, 8, 9, 10, 11, 18, 19, 20, 21, 28, 29, 30): 8, (1, 2, 8, 9, 10, 11, 12, 18, 19, 20, 21, 22, 28, 29, 30): 12, (9, 10, 19, 20, 29, 30): 22, (1, 9, 10, 11, 19, 20, 21, 29, 30): 12, (1, 2, 9, 10, 11, 12, 19, 20, 21, 22, 29, 30): 8, (1, 2, 3, 9, 10, 11, 12, 13, 19, 20, 21, 22, 23, 29, 30): 12, (10, 20, 30): 60, (1, 10, 11, 20, 21, 30): 22, (1, 2, 10, 11, 12, 20, 21, 22, 30): 12, (1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 30): 8, (1, 2, 3, 4, 10, 11, 12, 13, 14, 20, 21, 22, 23, 24, 30): 12}
+  Cumulative switch-off (n=13 -> n=12 -> n=11 -> n=10): H_n theta first returns = 10, 9, 8, 7 => cumulative 1, 11, 20, 28 (NOT realized in fixed E_13 alone).
+
+=== Triple window scan (k1 < k2 < k3 <= 30) for (206.768, 16.818) within 5% / 2% log error ===
+  E9_H_E8part       : hits(5%)= 0, hits(2%)= 0, best=none
+  E9_C_E8part       : hits(5%)= 0, hits(2%)= 0, best=none
+  E9_H_absSpan      : hits(5%)= 0, hits(2%)= 0, best=none
+  E9_C_absSpan      : hits(5%)= 0, hits(2%)= 0, best=none
+  E10_H_E8part      : hits(5%)= 0, hits(2%)= 0, best=none
+  E10_C_E8part      : hits(5%)= 1, hits(2%)= 0, best=(13, 20, 24) (err=0.0359)
+  E10_H_absSpan     : hits(5%)= 1, hits(2%)= 0, best=(8, 17, 25) (err=0.0498)
+  E10_C_absSpan     : hits(5%)= 0, hits(2%)= 0, best=none
+  E11_H_E8part      : hits(5%)= 0, hits(2%)= 0, best=none
+  E11_C_E8part      : hits(5%)= 0, hits(2%)= 0, best=none
+  E11_H_absSpan     : hits(5%)= 0, hits(2%)= 0, best=none
+  E11_C_absSpan     : hits(5%)= 0, hits(2%)= 0, best=none
+  E12_H_E8part      : hits(5%)= 0, hits(2%)= 0, best=none
+  E12_C_E8part      : hits(5%)= 0, hits(2%)= 0, best=none
+  E12_H_absSpan     : hits(5%)= 0, hits(2%)= 0, best=none
+  E12_C_absSpan     : hits(5%)= 0, hits(2%)= 0, best=none
+  E13_H_E8part      : hits(5%)= 0, hits(2%)= 0, best=none
+  E13_C_E8part      : hits(5%)= 0, hits(2%)= 0, best=none
+  E13_H_absSpan     : hits(5%)= 1, hits(2%)= 0, best=(14, 23, 30) (err=0.0437)
+  E13_C_absSpan     : hits(5%)= 0, hits(2%)= 0, best=none
+  Smooth monotone null (500 curves): hit rate(5%) = 166/500 (33.2%), hit rate(2%) = 32/500 (6.4%)

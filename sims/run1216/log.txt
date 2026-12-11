@@ -1,0 +1,8 @@
+Case 1 (B held): largest difference of any single amplitude, grid rule against present rule: 1.85e-15
+         A's mean place went from 290 to 333.488 (B at 340)
+t=   0  A at  295.000  B at  345.000  purity of A alone 1.000000  |<both shifted>| 0.994910952487  arg +0.00e+00  |<A shifted>| arg +0.0000
+t=  60  A at  297.632  B at  342.368  purity of A alone 0.910611  |<both shifted>| 0.994910952487  arg +1.12e-16  |<A shifted>| arg -0.0546
+t= 120  A at  306.759  B at  333.241  purity of A alone 0.479565  |<both shifted>| 0.994910952487  arg +7.39e-16  |<A shifted>| arg -0.1072
+t= 180  A at  318.167  B at  321.833  purity of A alone 0.260171  |<both shifted>| 0.994910952487  arg -9.76e-17  |<A shifted>| arg -0.1017
+t= 240  A at  327.028  B at  312.972  purity of A alone 0.261597  |<both shifted>| 0.994910952487  arg +3.28e-16  |<A shifted>| arg -0.0633
+present rule, B held at 345: A at 338.488 after 240 ticks

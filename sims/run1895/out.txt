@@ -1,0 +1,57 @@
+1. inversion exact residues (all should be 0):
+   u_prime=1/u = 0
+   N_prime=-N = 0
+   psi_prime=psi/u = 0
+   alpha_prime=-alpha/u = 0
+   omega_prime=omega/u = 0
+   alpha_prime+omega_prime=1 = 0
+   radial: psi_p^2 |drho_p| - psi^2 drho = 0
+   angular: psi_p^4 rho_p^2 - psi^4 rho^2 = 0
+   Jacobian^2 vs u^4: (drho_p/drho)^2 - u^4 = 0
+   readings at sample u (outside point u<1, its mirror u'=1/u):
+   u=0.10 alpha'=-4.5000 omega'=5.5000 | (i) swap=(5.5000,-4.5000) admissible=False | |alpha'|+omega'=10.0000 | (ii) own=(0.4500,0.5500) | ruler 2w'=11.0000 psi'=11.0000 ruler_ii=1.1000 (ratio to psi' = u = 0.1000)
+   u=0.50 alpha'=-0.5000 omega'=1.5000 | (i) swap=(1.5000,-0.5000) admissible=False | |alpha'|+omega'=2.0000 | (ii) own=(0.2500,0.7500) | ruler 2w'=3.0000 psi'=3.0000 ruler_ii=1.5000 (ratio to psi' = u = 0.5000)
+   u=0.90 alpha'=-0.0556 omega'=1.0556 | (i) swap=(1.0556,-0.0556) admissible=False | |alpha'|+omega'=1.1111 | (ii) own=(0.0500,0.9500) | ruler 2w'=2.1111 psi'=2.1111 ruler_ii=1.9000 (ratio to psi' = u = 0.9000)
+   u=0.99 alpha'=-0.0051 omega'=1.0051 | (i) swap=(1.0051,-0.0051) admissible=False | |alpha'|+omega'=1.0101 | (ii) own=(0.0050,0.9950) | ruler 2w'=2.0101 psi'=2.0101 ruler_ii=1.9900 (ratio to psi' = u = 0.9900)
+2. N(theta)-tan^2(pi/4-theta/2) = (-(sin(theta) + 1)*cot(theta/2 + pi/4)**2 - sin(theta) + 1)/(sin(theta) + 1)
+   s(theta) = (M/2)(1/sin-sin) - M ln sin ; check ds/dtheta = psi^2 drho/dtheta : 0
+   N - exp(-2phi) = -((tanh(phi) - 1)*exp(2*phi) + tanh(phi) + 1)*exp(-2*phi)/(tanh(phi) + 1)
+   dt/dphi - 8M/(1-e^{-4phi})^2 = 0
+   d/dphi[8M phi + 2M ln(1-e^{-4phi}) - 2M/(1-e^{-4phi})] - 8M/(1-e^{-4phi})^2 = 0
+   t(phi) numeric vs closed form (diff): 0.0
+   e^{-4phi} under +i pi/2: 0 ; N=e^{-2phi} under +i pi: 0 ; N under +i pi/2: N' = -1 x N
+   => Delta t(+i pi/2) = 8M*i*pi/2 = 4 pi i M (= i beta/2),  Delta t(+i pi) = 8 pi i M = 2 pi i/kappa, kappa=1/(4M): exact
+   u under +i pi/2: 0 (u -> 1/u)
+   near limit: eps=pi/2-theta; 1-u = e**2/2
+   sin(pi-theta)-sin(theta) = 0 ; cos(pi-theta)+cos(theta) = 0
+   s(pi/2-eps)/M series: e**2 + e**4/6 + O(e**6)
+   inverted side u>1: sin(theta)=u>1 needs theta=pi/2+i*arccosh(u); tau^2=1-u^2<0; alpha'=-alpha/u<0 gives tau=2 sqrt(alpha' omega') imaginary: 0
+   u->-u: alpha<->omega: 0 N->1/N: 0
+3. entropy tabulation, limit sphere u=1 (psi=2, psi^4=16)
+   1 place thick (ds=ell), one side                 c=sqrt(3)/4    = 0.433013   a_eq=2 sqrt(c)=1.3161 l_P
+   same, both sides of the shell (x2)               c=sqrt(3)/2    = 0.866025   a_eq=2 sqrt(c)=1.8612 l_P
+   crossing links, one place each                   c=sqrt(3)/8    = 0.216506   a_eq=2 sqrt(c)=0.9306 l_P
+   crossing links x psi^2=4                         c=sqrt(3)/2    = 0.866025   a_eq=2 sqrt(c)=1.8612 l_P
+   shell one cube side thick (ds=a, B=4M), one side c=1/2          = 0.500000   a_eq=2 sqrt(c)=1.4142 l_P
+   same, both sides                                 c=1            = 1.000000   a_eq=2 sqrt(c)=2.0000 l_P
+   1 place thick x ln2 (a bit a place)              c=sqrt(3)*log(2)/4 = 0.300142   a_eq=2 sqrt(c)=1.0957 l_P
+   both sides x ln2                                 c=sqrt(3)*log(2)/2 = 0.600283   a_eq=2 sqrt(c)=1.5496 l_P
+   both sides, ds=a, x ln2                          c=log(2)       = 0.693147   a_eq=2 sqrt(c)=1.6651 l_P
+   needed c for a=2.287: 1.30759225  for a=1.1435: 0.3268980625  for a=1: 0.25  for a=2/sqrt3: 0.3333333333333334
+   s(rho_1)*B/M ->  4  (so s1 ~ 4M/B)
+   angle over 8 pi M ticks at rho_1 : (B-1)/B^2*8 pi M ~ 8 pi M/B = 2 pi s1 /unit: 0
+   per-tick angle at rho_1 ~ 1/B equals kappa=1/(4M) iff B=4M (angle per tick = Rindler rapidity per tick)
+   rho_1 in phi: phi1 = atanh(1-2/B) = 1/2 ln(B-1): -log(B - 1)/2 + atanh(1 - 2/B)
+   wrapping: L/R with L=circumference, R=radius (limit sphere: coordinate radius M/2, areal 2M, psi=2):
+     flat L=pi M , flat R=M/2         angle = 2*pi = 6.28319
+     proper L=4 pi M, areal R=2M      angle = 2*pi = 6.28319
+     flat L=pi M , areal R=2M         angle = pi/2 = 1.57080
+     proper L=4 pi M, flat R=M/2      angle = 8*pi = 25.13274
+   BOT-245 quarter turn = pi/2 ; 2 pi/psi^2(limit)=2pi/4 = 1.5707963267948966
+4. near the limit: delta=rho-M/2; inversion delta' = -u delta : 0
+   t = -4M ln delta + ... ; time per e-fold of delta = 4M = 1/kappa; per e-fold of s ... same
+0.3 1.1102230246251565e-16
+1.0 0.0
+1.5 -4.9873299934333204e-18
+0.3 1.1102230246251565e-16
+1.2 1.3877787807814457e-17

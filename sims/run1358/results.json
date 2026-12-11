@@ -1,0 +1,9853 @@
+{
+ "run": 1358,
+ "hub_direction": {
+  "h": [
+   10,
+   15,
+   20,
+   30,
+   24,
+   18,
+   12,
+   6
+  ],
+  "pair(h,h)": 30
+ },
+ "second_four_simple_roots": [
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   0
+  ],
+  [
+   2,
+   2,
+   3,
+   4,
+   3,
+   2,
+   1,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ]
+ ],
+ "second_four_cartan_is_D4": true,
+ "eight_copies_triples": [
+  [
+   -3,
+   -2,
+   -1
+  ],
+  [
+   -1,
+   -1,
+   -1
+  ],
+  [
+   -1,
+   -1,
+   0
+  ],
+  [
+   -1,
+   0,
+   0
+  ],
+  [
+   1,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   0
+  ],
+  [
+   1,
+   1,
+   1
+  ],
+  [
+   3,
+   2,
+   1
+  ]
+ ],
+ "control_nine_turn": {
+  "kind": "pure shift",
+  "k": 30,
+  "beta": [
+   -7,
+   -9,
+   -12,
+   -15,
+   -10,
+   -6,
+   -3,
+   -1
+  ],
+  "norm": 30
+ },
+ "control_beta_vs_h": {
+  "pair(beta,h)": -15
+ },
+ "1_storey_turns": [
+  {
+   "storey": 1,
+   "nodes": [
+    1
+   ],
+   "order": 2,
+   "trace": 6,
+   "cycles_on_own_2_roots": {
+    "2": 1
+   },
+   "cycles_on_all_240": {
+    "1": 126,
+    "2": 57
+   },
+   "h": "fixed"
+  },
+  {
+   "storey": 2,
+   "nodes": [
+    1,
+    2
+   ],
+   "order": 2,
+   "trace": 4,
+   "cycles_on_own_4_roots": {
+    "2": 2
+   },
+   "cycles_on_all_240": {
+    "1": 60,
+    "2": 90
+   },
+   "h": "fixed"
+  },
+  {
+   "storey": 3,
+   "nodes": [
+    1,
+    2,
+    3
+   ],
+   "order": 6,
+   "trace": 3,
+   "cycles_on_own_8_roots": {
+    "2": 1,
+    "3": 2
+   },
+   "cycles_on_all_240": {
+    "1": 30,
+    "2": 21,
+    "3": 32,
+    "6": 12
+   },
+   "h": "fixed"
+  },
+  {
+   "storey": 4,
+   "nodes": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "order": 5,
+   "trace": 3,
+   "cycles_on_own_20_roots": {
+    "5": 4
+   },
+   "cycles_on_all_240": {
+    "1": 20,
+    "5": 44
+   },
+   "h": "moved(pair with itself 29 of 30)"
+  },
+  {
+   "storey": 5,
+   "nodes": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 8,
+   "trace": 2,
+   "cycles_on_own_40_roots": {
+    "8": 5
+   },
+   "cycles_on_all_240": {
+    "1": 12,
+    "2": 6,
+    "8": 27
+   },
+   "h": "moved(pair with itself 29 of 30)"
+  },
+  {
+   "storey": 6,
+   "nodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "order": 12,
+   "trace": 1,
+   "cycles_on_own_72_roots": {
+    "12": 6
+   },
+   "cycles_on_all_240": {
+    "1": 6,
+    "3": 6,
+    "12": 18
+   },
+   "h": "moved(pair with itself 29 of 30)"
+  },
+  {
+   "storey": 7,
+   "nodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "order": 18,
+   "trace": 0,
+   "cycles_on_own_126_roots": {
+    "18": 7
+   },
+   "cycles_on_all_240": {
+    "1": 2,
+    "2": 2,
+    "18": 13
+   },
+   "h": "moved(pair with itself 29 of 30)"
+  },
+  {
+   "storey": 8,
+   "nodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "order": 30,
+   "trace": -1,
+   "cycles_on_own_240_roots": {
+    "30": 8
+   },
+   "cycles_on_all_240": {
+    "30": 8
+   },
+   "h": "moved(pair with itself 29 of 30)"
+  }
+ ],
+ "3_fours": {
+  "first_four": {
+   "turn": "nodes 2,3,4,5",
+   "order": 6,
+   "cycles_on_24": {
+    "6": 4
+   },
+   "cycles_on_240": {
+    "1": 24,
+    "2": 24,
+    "6": 28
+   },
+   "cube_is_minus_identity_on_span": true,
+   "hub_direction": "moved(pair with itself 29 of 30)"
+  },
+  "second_four": {
+   "turn": "its four simple roots in one order",
+   "order": 6,
+   "cycles_on_24": {
+    "6": 4
+   },
+   "cycles_on_240": {
+    "1": 24,
+    "2": 24,
+    "6": 28
+   },
+   "cube_is_minus_identity_on_span": true,
+   "hub_direction": "moved(pair with itself 10 of 30)"
+  },
+  "both_fours": {
+   "order": 6,
+   "cube_is_minus_identity_on_all_8": true,
+   "commute": true,
+   "cycles_on_240": {
+    "2": 6,
+    "6": 38
+   },
+   "nine": {
+    "kind": "pure shift",
+    "k": 6,
+    "beta": [
+     -6,
+     -9,
+     -12,
+     -18,
+     -15,
+     -12,
+     -9,
+     -3
+    ],
+    "norm": 18
+   }
+  }
+ },
+ "1_arms": {
+  "arm of two (nodes 3,1)": {
+   "order": 3,
+   "trace": 5,
+   "own_roots": 6,
+   "cycles_on_own": {
+    "3": 2
+   },
+   "cycles_on_240": {
+    "1": 72,
+    "3": 56
+   },
+   "h": "fixed"
+  },
+  "arm of one (node 2)": {
+   "order": 2,
+   "trace": 6,
+   "own_roots": 2,
+   "cycles_on_own": {
+    "2": 1
+   },
+   "cycles_on_240": {
+    "1": 126,
+    "2": 57
+   },
+   "h": "fixed"
+  },
+  "arm of four (nodes 5..8)": {
+   "order": 5,
+   "trace": 3,
+   "own_roots": 20,
+   "cycles_on_own": {
+    "5": 4
+   },
+   "cycles_on_240": {
+    "1": 20,
+    "5": 44
+   },
+   "h": "fixed"
+  }
+ },
+ "2_subset_orders_found": {
+  "2": 114,
+  "3": 15,
+  "4": 78,
+  "5": 6,
+  "6": 185,
+  "7": 3,
+  "8": 12,
+  "10": 40,
+  "12": 34,
+  "14": 5,
+  "15": 5,
+  "18": 2,
+  "20": 2,
+  "24": 2,
+  "30": 7
+ },
+ "2_sample_orders_of_random_words": {
+  "1": 12,
+  "2": 1289,
+  "3": 752,
+  "4": 3340,
+  "5": 1041,
+  "6": 6306,
+  "7": 1773,
+  "8": 2546,
+  "9": 488,
+  "10": 2907,
+  "12": 4207,
+  "14": 993,
+  "15": 752,
+  "18": 1281,
+  "20": 848,
+  "24": 769,
+  "30": 696
+ },
+ "2_textbook_orders_W(E8)_from_memory": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  12,
+  14,
+  15,
+  18,
+  20,
+  24,
+  30
+ ],
+ "2_textbook_orders_missing_from_sample": [],
+ "2_orders_3_6_24_by_action": {
+  "3": [
+   {
+    "elements": [
+     "+13"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 18 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as identity",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+24"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 23 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as identity",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+34",
+     "+45"
+    ],
+    "count": 2,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 27 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as identity",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+56"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 27 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1356"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 15 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '1': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+67"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 27 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1367"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 15 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+2467"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 20 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+3467"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 24 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+78"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 4,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 27 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1378"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 12,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 15 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+2478"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 12,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 20 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+3478",
+     "+4578"
+    ],
+    "count": 2,
+    "nine": {
+     "k": 12,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 24 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   }
+  ],
+  "6": [
+   {
+    "elements": [
+     "-13"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -18 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 6)(2 5)(3 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+123"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 9 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as identity",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-123"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -9 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 6)(2 5)(3 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-24"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -23 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 6)(2 5)(3 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+124"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 19 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as identity",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-124"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -19 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 6)(2 5)(3 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-34",
+     "-45"
+    ],
+    "count": 2,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -27 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 6)(2 5)(3 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+135"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 17 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as identity",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-135"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -17 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 6)(2 5)(3 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1235"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 8 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as identity",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1235"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -8 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 6)(2 5)(3 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+145"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 23 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as identity",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-145"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -23 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 6)(2 5)(3 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+2345"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 24 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as identity",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-2345"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -24 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 6)(2 5)(3 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+136"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 17 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-136"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -17 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1236"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 8 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1236"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -8 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+246"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 22 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-246"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -22 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1246"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 18 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1246"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -18 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+346",
+     "+467"
+    ],
+    "count": 2,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 26 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-346",
+     "-467"
+    ],
+    "count": 2,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -26 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-56"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -27 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+156"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 23 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '1': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-156"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -23 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '1': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+256"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 18 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-256"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -18 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1256"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 14 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '1': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1256"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -14 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '1': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+356"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 23 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-356"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -23 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1356"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -15 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '1': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+2356"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 14 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-2356"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -14 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+12356"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 6 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '1': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-12356"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -6 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '1': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+13456"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 24 of 30)",
+     "classes": "does not keep the classes whole: [{'2': 20, '1': 12, 'None': 12, '0': 20}, {'2': 12, '1': 20, '0': 20, 'None': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-13456"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -24 of 30)",
+     "classes": "does not keep the classes whole: [{'2': 20, '1': 12, 'None': 12, '0': 20}, {'2': 12, '1': 20, '0': 20, 'None': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+137"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 17 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (2 3)(4 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-137"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -17 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 6)(2 4)(3 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1237"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 8 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (2 3)(4 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1237"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -8 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 6)(2 4)(3 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+247"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 22 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (2 3)(4 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-247"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -22 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 6)(2 4)(3 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1247"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 18 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (2 3)(4 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1247"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -18 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 6)(2 4)(3 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+347",
+     "+457"
+    ],
+    "count": 2,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 26 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (2 3)(4 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-347",
+     "-457"
+    ],
+    "count": 2,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -26 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 6)(2 4)(3 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1357"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 16 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (2 3)(4 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1357"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -16 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 6)(2 4)(3 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+12357"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 7 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (2 3)(4 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-12357"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -7 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 6)(2 4)(3 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1457"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 22 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (2 3)(4 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1457"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -22 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 6)(2 4)(3 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+23457"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 23 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (2 3)(4 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-23457"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -23 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 6)(2 4)(3 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-67"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -27 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+167"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 23 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-167"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -23 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+267"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 18 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-267"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -18 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1267"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 14 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1267"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -14 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+367"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 23 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-367"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -23 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1367"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -15 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+2367"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 14 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-2367"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -14 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+12367"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 6 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-12367"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -6 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1467"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 22 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1467"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -22 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-2467"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -20 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+12467"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 16 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-12467"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -16 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-3467"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -24 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+24567"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 23 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'0': 32, '2': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-24567"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -23 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'0': 32, '2': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+124567"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 19 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, '1': 12, 'None': 12, '2': 20}, {'0': 12, '1': 20, '2': 20, 'None': 12}, {'0': 20, '2': 12, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-124567"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -19 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, '1': 12, 'None': 12, '2': 20}, {'0': 12, '1': 20, '2': 20, 'None': 12}, {'0': 20, '2': 12, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+34567"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 24 of 30)",
+     "classes": "does not keep the classes whole: [{'2': 32, '0': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-34567"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -18,
+      -12
+     ],
+     "k": 6,
+     "kind": "pure shift",
+     "norm": 72
+    },
+    "sig": {
+     "beta": "moved(pair with itself -24 of 30)",
+     "classes": "does not keep the classes whole: [{'2': 32, '0': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+138"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 3,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 17 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2)(5 6)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-138"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -17 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5)(2 6)(3 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1238"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 8 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2)(5 6)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1238"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -8 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5)(2 6)(3 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+248"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 3,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 22 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (1 2)(5 6)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-248"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -22 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 5)(2 6)(3 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1248"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 18 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2)(5 6)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1248"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -18 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5)(2 6)(3 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+348",
+     "+458"
+    ],
+    "count": 2,
+    "nine": {
+     "k": 3,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 26 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (1 2)(5 6)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-348",
+     "-458"
+    ],
+    "count": 2,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -26 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 5)(2 6)(3 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1358"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 16 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2)(5 6)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1358"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -16 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5)(2 6)(3 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+12358"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 7 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2)(5 6)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-12358"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -7 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5)(2 6)(3 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1458"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 22 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2)(5 6)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1458"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -22 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5)(2 6)(3 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+23458"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 23 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (1 2)(5 6)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-23458"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -23 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 5)(2 6)(3 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1368"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 16 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1368"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -16 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+12368"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 7 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-12368"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -7 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+2468"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 21 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-2468"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -21 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+12468"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 17 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-12468"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -17 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '2': 20, '1': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}, {'2': 12, '0': 20, '1': 20, 'None': 12}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+3468"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 25 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-3468"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -25 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'1': 40, 'None': 24}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 3,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 26 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -26 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 22 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '1': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -22 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '1': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+2568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 17 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-2568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -17 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+12568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 13 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '1': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-12568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -13 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '1': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+3568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 22 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-3568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -22 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+13568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 3,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 14 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '1': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-13568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -14 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '1': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+23568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 13 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-23568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -13 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+123568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 5 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '1': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-123568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -5 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, 'None': 12, '1': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "+134568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 23 of 30)",
+     "classes": "does not keep the classes whole: [{'2': 20, '1': 12, 'None': 12, '0': 20}, {'2': 12, '1': 20, '0': 20, 'None': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-134568"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 6,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -23 of 30)",
+     "classes": "does not keep the classes whole: [{'2': 20, '1': 12, 'None': 12, '0': 20}, {'2': 12, '1': 20, '0': 20, 'None': 12}, {'2': 20, '0': 12, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-78"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -4,
+      -6,
+      -8,
+      -12,
+      -10,
+      -8,
+      -4,
+      -4
+     ],
+     "k": 4,
+     "kind": "pure shift",
+     "norm": 16
+    },
+    "sig": {
+     "beta": "moved(pair with itself -27 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+178"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 4,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 23 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-178"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -4,
+      -6,
+      -8,
+      -12,
+      -10,
+      -8,
+      -4,
+      -4
+     ],
+     "k": 4,
+     "kind": "pure shift",
+     "norm": 16
+    },
+    "sig": {
+     "beta": "moved(pair with itself -23 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+278"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 4,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 18 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-278"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -4,
+      -6,
+      -8,
+      -12,
+      -10,
+      -8,
+      -4,
+      -4
+     ],
+     "k": 4,
+     "kind": "pure shift",
+     "norm": 16
+    },
+    "sig": {
+     "beta": "moved(pair with itself -18 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1278"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 4,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 14 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1278"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -4,
+      -6,
+      -8,
+      -12,
+      -10,
+      -8,
+      -4,
+      -4
+     ],
+     "k": 4,
+     "kind": "pure shift",
+     "norm": 16
+    },
+    "sig": {
+     "beta": "moved(pair with itself -14 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+378"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 4,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 23 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-378"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -4,
+      -6,
+      -8,
+      -12,
+      -10,
+      -8,
+      -4,
+      -4
+     ],
+     "k": 4,
+     "kind": "pure shift",
+     "norm": 16
+    },
+    "sig": {
+     "beta": "moved(pair with itself -23 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1378"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -12,
+      -12
+     ],
+     "k": 12,
+     "kind": "pure shift",
+     "norm": 144
+    },
+    "sig": {
+     "beta": "moved(pair with itself -15 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+2378"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 4,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 14 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-2378"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -4,
+      -6,
+      -8,
+      -12,
+      -10,
+      -8,
+      -4,
+      -4
+     ],
+     "k": 4,
+     "kind": "pure shift",
+     "norm": 16
+    },
+    "sig": {
+     "beta": "moved(pair with itself -14 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+12378"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 12,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 6 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-12378"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -12,
+      -12
+     ],
+     "k": 12,
+     "kind": "pure shift",
+     "norm": 144
+    },
+    "sig": {
+     "beta": "moved(pair with itself -6 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+478"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 4,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 26 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-478"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -4,
+      -6,
+      -8,
+      -12,
+      -10,
+      -8,
+      -4,
+      -4
+     ],
+     "k": 4,
+     "kind": "pure shift",
+     "norm": 16
+    },
+    "sig": {
+     "beta": "moved(pair with itself -26 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1478"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 4,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 22 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1478"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -4,
+      -6,
+      -8,
+      -12,
+      -10,
+      -8,
+      -4,
+      -4
+     ],
+     "k": 4,
+     "kind": "pure shift",
+     "norm": 16
+    },
+    "sig": {
+     "beta": "moved(pair with itself -22 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-2478"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -12,
+      -12
+     ],
+     "k": 12,
+     "kind": "pure shift",
+     "norm": 144
+    },
+    "sig": {
+     "beta": "moved(pair with itself -20 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+12478"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 12,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 16 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-12478"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -12,
+      -12
+     ],
+     "k": 12,
+     "kind": "pure shift",
+     "norm": 144
+    },
+    "sig": {
+     "beta": "moved(pair with itself -16 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-3478",
+     "-4578"
+    ],
+    "count": 2,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -12,
+      -12
+     ],
+     "k": 12,
+     "kind": "pure shift",
+     "norm": 144
+    },
+    "sig": {
+     "beta": "moved(pair with itself -24 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+578"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 4,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 26 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-578"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -4,
+      -6,
+      -8,
+      -12,
+      -10,
+      -8,
+      -4,
+      -4
+     ],
+     "k": 4,
+     "kind": "pure shift",
+     "norm": 16
+    },
+    "sig": {
+     "beta": "moved(pair with itself -26 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+1578"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 4,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 22 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1578"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -4,
+      -6,
+      -8,
+      -12,
+      -10,
+      -8,
+      -4,
+      -4
+     ],
+     "k": 4,
+     "kind": "pure shift",
+     "norm": 16
+    },
+    "sig": {
+     "beta": "moved(pair with itself -22 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+2578"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 4,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 17 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-2578"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -4,
+      -6,
+      -8,
+      -12,
+      -10,
+      -8,
+      -4,
+      -4
+     ],
+     "k": 4,
+     "kind": "pure shift",
+     "norm": 16
+    },
+    "sig": {
+     "beta": "moved(pair with itself -17 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+12578"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 4,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 13 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-12578"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -4,
+      -6,
+      -8,
+      -12,
+      -10,
+      -8,
+      -4,
+      -4
+     ],
+     "k": 4,
+     "kind": "pure shift",
+     "norm": 16
+    },
+    "sig": {
+     "beta": "moved(pair with itself -13 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+3578"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 4,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 22 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-3578"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -4,
+      -6,
+      -8,
+      -12,
+      -10,
+      -8,
+      -4,
+      -4
+     ],
+     "k": 4,
+     "kind": "pure shift",
+     "norm": 16
+    },
+    "sig": {
+     "beta": "moved(pair with itself -22 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+13578"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 12,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 14 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-13578"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -12,
+      -12
+     ],
+     "k": 12,
+     "kind": "pure shift",
+     "norm": 144
+    },
+    "sig": {
+     "beta": "moved(pair with itself -14 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+23578"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 4,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 13 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-23578"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -4,
+      -6,
+      -8,
+      -12,
+      -10,
+      -8,
+      -4,
+      -4
+     ],
+     "k": 4,
+     "kind": "pure shift",
+     "norm": 16
+    },
+    "sig": {
+     "beta": "moved(pair with itself -13 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+123578"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 12,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 5 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "fixed",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-123578"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -12,
+      -12
+     ],
+     "k": 12,
+     "kind": "pure shift",
+     "norm": 144
+    },
+    "sig": {
+     "beta": "moved(pair with itself -5 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "negated",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+14578"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 12,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 20 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-14578"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -12,
+      -12
+     ],
+     "k": 12,
+     "kind": "pure shift",
+     "norm": 144
+    },
+    "sig": {
+     "beta": "moved(pair with itself -20 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+234578"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 12,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 21 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "-234578"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -12,
+      -18,
+      -24,
+      -36,
+      -30,
+      -24,
+      -12,
+      -12
+     ],
+     "k": 12,
+     "kind": "pure shift",
+     "norm": 144
+    },
+    "sig": {
+     "beta": "moved(pair with itself -21 of 30)",
+     "classes": "permutes classes as identity",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 24
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 24
+     }
+    }
+   },
+   {
+    "elements": [
+     "+45678"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 7,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 15 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-45678"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 14,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -15 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 32, '2': 32}, {'None': 24, '1': 40}, {'2': 32, '0': 32}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "+145678"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 14,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 11 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, '1': 12, 'None': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   },
+   {
+    "elements": [
+     "-145678"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 14,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself -11 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 20, '1': 12, 'None': 12, '2': 20}, {'0': 12, '2': 20, 'None': 12, '1': 20}, {'2': 12, '0': 20, 'None': 12, '1': 20}]",
+     "copies": "not a permutation of the eight copies",
+     "first_four_goes_to": {
+      "F": 6,
+      "rest": 18
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 6,
+      "rest": 18
+     }
+    }
+   }
+  ],
+  "24": [
+   {
+    "elements": [
+     "+1234578"
+    ],
+    "count": 1,
+    "nine": {
+     "k": 8,
+     "kind": "finite"
+    },
+    "sig": {
+     "beta": "moved(pair with itself 17 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (1 2 3)(4 6 5)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself 29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   },
+   {
+    "elements": [
+     "-1234578"
+    ],
+    "count": 1,
+    "nine": {
+     "beta": [
+      -8,
+      -12,
+      -16,
+      -24,
+      -20,
+      -16,
+      -8,
+      -8
+     ],
+     "k": 8,
+     "kind": "pure shift",
+     "norm": 64
+    },
+    "sig": {
+     "beta": "moved(pair with itself -17 of 30)",
+     "classes": "does not keep the classes whole: [{'0': 40, 'None': 24}, {'2': 32, '1': 32}, {'2': 32, '1': 32}]",
+     "copies": "permutes copies as (0 7)(1 5 3 6 2 4)",
+     "first_four_goes_to": {
+      "F": 12,
+      "rest": 12
+     },
+     "h": "moved(pair with itself -29 of 30)",
+     "second_four_goes_to": {
+      "B": 12,
+      "rest": 12
+     }
+    }
+   }
+  ]
+ },
+ "2_order24_subsets": [
+  "+1234578",
+  "-1234578"
+ ],
+ "2_order3_minimal_subsets": [
+  "+13",
+  "+24",
+  "+34",
+  "+45",
+  "+56",
+  "+67",
+  "+78"
+ ],
+ "2_D5_plus_A2_all_5040_orders_give_orders": {
+  "24": 5040
+ },
+ "Tm": {
+  "order": 3,
+  "trace": 2,
+  "cycles_on_240": {
+   "1": 12,
+   "3": 76
+  },
+  "roots_to_roots": true,
+  "sig": {
+   "h": "moved(pair with itself 4 of 30)",
+   "beta": "moved(pair with itself 23 of 30)",
+   "first_four_goes_to": {
+    "F": 24
+   },
+   "second_four_goes_to": {
+    "B": 24
+   },
+   "copies": "not a permutation of the eight copies",
+   "classes": "permutes classes as (0 2 1)"
+  },
+  "nine": {
+   "kind": "finite",
+   "k": 6
+  }
+ },
+ "order3_classes_trace_reference": {
+  "A2": 5,
+  "2A2 (nodes 1,3 and 6,7... orth.)": 2,
+  "3A2": 0,
+  "note": "Tm trace compared with these; traces of order-3 classes of W(E8) A2, 2A2, 3A2, 4A2 are 5, 2, -1, -4"
+ },
+ "4_nine_turn_kinds_over_255_subsets_x_2_signs": {
+  "finite": 337,
+  "pure shift": 173
+ },
+ "4_pure_shifts": [
+  {
+   "g": "-1",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-2",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-12",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-3",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-13",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-23",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-123",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-4",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-14",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-24",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-124",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-34",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-134",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-234",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-1234",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 10,
+   "beta": [
+    -20,
+    -30,
+    -40,
+    -60,
+    -50,
+    -40,
+    -30,
+    -20
+   ],
+   "norm": 200
+  },
+  {
+   "g": "-5",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-15",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-25",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-125",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-35",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-135",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-235",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-1235",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-45",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-145",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-245",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-1245",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-345",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-1345",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 10,
+   "beta": [
+    -20,
+    -30,
+    -40,
+    -60,
+    -50,
+    -40,
+    -30,
+    -20
+   ],
+   "norm": 200
+  },
+  {
+   "g": "-2345",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-12345",
+   "order_of_g": 8,
+   "kind": "pure shift",
+   "k": 8,
+   "beta": [
+    -16,
+    -24,
+    -32,
+    -48,
+    -40,
+    -32,
+    -24,
+    -16
+   ],
+   "norm": 128
+  },
+  {
+   "g": "-6",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-16",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-26",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-126",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-36",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-136",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-236",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-1236",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-46",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-146",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-246",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-1246",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-346",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-1346",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-2346",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-12346",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 10,
+   "beta": [
+    -20,
+    -30,
+    -40,
+    -60,
+    -50,
+    -40,
+    -30,
+    -20
+   ],
+   "norm": 200
+  },
+  {
+   "g": "-56",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-156",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-256",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-1256",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-356",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-1356",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-2356",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-12356",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-456",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-1456",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-2456",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 10,
+   "beta": [
+    -20,
+    -30,
+    -40,
+    -60,
+    -50,
+    -40,
+    -30,
+    -20
+   ],
+   "norm": 200
+  },
+  {
+   "g": "-12456",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 10,
+   "beta": [
+    -20,
+    -30,
+    -40,
+    -60,
+    -50,
+    -40,
+    -30,
+    -20
+   ],
+   "norm": 200
+  },
+  {
+   "g": "-3456",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 10,
+   "beta": [
+    -20,
+    -30,
+    -40,
+    -60,
+    -50,
+    -40,
+    -30,
+    -20
+   ],
+   "norm": 200
+  },
+  {
+   "g": "-13456",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-23456",
+   "order_of_g": 8,
+   "kind": "pure shift",
+   "k": 8,
+   "beta": [
+    -16,
+    -24,
+    -32,
+    -48,
+    -40,
+    -32,
+    -24,
+    -16
+   ],
+   "norm": 128
+  },
+  {
+   "g": "-123456",
+   "order_of_g": 12,
+   "kind": "pure shift",
+   "k": 12,
+   "beta": [
+    -24,
+    -36,
+    -48,
+    -72,
+    -60,
+    -48,
+    -36,
+    -24
+   ],
+   "norm": 288
+  },
+  {
+   "g": "-7",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-17",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-27",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-127",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-37",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-137",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-237",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-1237",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-47",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-147",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-247",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-1247",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-347",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-1347",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-2347",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-12347",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 10,
+   "beta": [
+    -20,
+    -30,
+    -40,
+    -60,
+    -50,
+    -40,
+    -30,
+    -20
+   ],
+   "norm": 200
+  },
+  {
+   "g": "-57",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-157",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-257",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-1257",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-357",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-1357",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-2357",
+   "order_of_g": 2,
+   "kind": "pure shift",
+   "k": 2,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "norm": 8
+  },
+  {
+   "g": "-12357",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-457",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-1457",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-2457",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-12457",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-3457",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-13457",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 10,
+   "beta": [
+    -20,
+    -30,
+    -40,
+    -60,
+    -50,
+    -40,
+    -30,
+    -20
+   ],
+   "norm": 200
+  },
+  {
+   "g": "-23457",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-123457",
+   "order_of_g": 8,
+   "kind": "pure shift",
+   "k": 8,
+   "beta": [
+    -16,
+    -24,
+    -32,
+    -48,
+    -40,
+    -32,
+    -24,
+    -16
+   ],
+   "norm": 128
+  },
+  {
+   "g": "-67",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-167",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-267",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-1267",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-367",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-1367",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-2367",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-12367",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-467",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-1467",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-2467",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-12467",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-3467",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-13467",
+   "order_of_g": 12,
+   "kind": "pure shift",
+   "k": 12,
+   "beta": [
+    -24,
+    -36,
+    -48,
+    -72,
+    -60,
+    -48,
+    -36,
+    -24
+   ],
+   "norm": 288
+  },
+  {
+   "g": "-23467",
+   "order_of_g": 12,
+   "kind": "pure shift",
+   "k": 12,
+   "beta": [
+    -24,
+    -36,
+    -48,
+    -72,
+    -60,
+    -48,
+    -36,
+    -24
+   ],
+   "norm": 288
+  },
+  {
+   "g": "-123467",
+   "order_of_g": 30,
+   "kind": "pure shift",
+   "k": 30,
+   "beta": [
+    -60,
+    -90,
+    -120,
+    -180,
+    -150,
+    -120,
+    -90,
+    -60
+   ],
+   "norm": 1800
+  },
+  {
+   "g": "-567",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-1567",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-2567",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-12567",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-3567",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-13567",
+   "order_of_g": 12,
+   "kind": "pure shift",
+   "k": 12,
+   "beta": [
+    -24,
+    -36,
+    -48,
+    -72,
+    -60,
+    -48,
+    -36,
+    -24
+   ],
+   "norm": 288
+  },
+  {
+   "g": "-23567",
+   "order_of_g": 4,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-123567",
+   "order_of_g": 12,
+   "kind": "pure shift",
+   "k": 12,
+   "beta": [
+    -24,
+    -36,
+    -48,
+    -72,
+    -60,
+    -48,
+    -36,
+    -24
+   ],
+   "norm": 288
+  },
+  {
+   "g": "-4567",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 10,
+   "beta": [
+    -20,
+    -30,
+    -40,
+    -60,
+    -50,
+    -40,
+    -30,
+    -20
+   ],
+   "norm": 200
+  },
+  {
+   "g": "-14567",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 10,
+   "beta": [
+    -20,
+    -30,
+    -40,
+    -60,
+    -50,
+    -40,
+    -30,
+    -20
+   ],
+   "norm": 200
+  },
+  {
+   "g": "-24567",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-124567",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-34567",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ],
+   "norm": 72
+  },
+  {
+   "g": "-134567",
+   "order_of_g": 14,
+   "kind": "pure shift",
+   "k": 14,
+   "beta": [
+    -28,
+    -42,
+    -56,
+    -84,
+    -70,
+    -56,
+    -42,
+    -28
+   ],
+   "norm": 392
+  },
+  {
+   "g": "-234567",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 10,
+   "beta": [
+    -20,
+    -30,
+    -40,
+    -60,
+    -50,
+    -40,
+    -30,
+    -20
+   ],
+   "norm": 200
+  },
+  {
+   "g": "-1234567",
+   "order_of_g": 18,
+   "kind": "pure shift",
+   "k": 9,
+   "beta": [
+    -18,
+    -27,
+    -36,
+    -54,
+    -45,
+    -36,
+    -27,
+    -18
+   ],
+   "norm": 162
+  },
+  {
+   "g": "-78",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-178",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-278",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-1278",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-378",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-1378",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 12,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -12,
+    -12
+   ],
+   "norm": 144
+  },
+  {
+   "g": "-2378",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-12378",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 12,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -12,
+    -12
+   ],
+   "norm": 144
+  },
+  {
+   "g": "-478",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-1478",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-2478",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 12,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -12,
+    -12
+   ],
+   "norm": 144
+  },
+  {
+   "g": "-12478",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 12,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -12,
+    -12
+   ],
+   "norm": 144
+  },
+  {
+   "g": "-3478",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 12,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -12,
+    -12
+   ],
+   "norm": 144
+  },
+  {
+   "g": "-13478",
+   "order_of_g": 12,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-23478",
+   "order_of_g": 12,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-123478",
+   "order_of_g": 30,
+   "kind": "pure shift",
+   "k": 20,
+   "beta": [
+    -20,
+    -30,
+    -40,
+    -60,
+    -50,
+    -40,
+    -20,
+    -20
+   ],
+   "norm": 400
+  },
+  {
+   "g": "-578",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-1578",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-2578",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-12578",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-3578",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-13578",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 12,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -12,
+    -12
+   ],
+   "norm": 144
+  },
+  {
+   "g": "-23578",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-123578",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 12,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -12,
+    -12
+   ],
+   "norm": 144
+  },
+  {
+   "g": "-4578",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 12,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -12,
+    -12
+   ],
+   "norm": 144
+  },
+  {
+   "g": "-14578",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 12,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -12,
+    -12
+   ],
+   "norm": 144
+  },
+  {
+   "g": "-24578",
+   "order_of_g": 12,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-124578",
+   "order_of_g": 12,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-34578",
+   "order_of_g": 12,
+   "kind": "pure shift",
+   "k": 4,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 16
+  },
+  {
+   "g": "-134578",
+   "order_of_g": 30,
+   "kind": "pure shift",
+   "k": 20,
+   "beta": [
+    -20,
+    -30,
+    -40,
+    -60,
+    -50,
+    -40,
+    -20,
+    -20
+   ],
+   "norm": 400
+  },
+  {
+   "g": "-234578",
+   "order_of_g": 6,
+   "kind": "pure shift",
+   "k": 12,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -12,
+    -12
+   ],
+   "norm": 144
+  },
+  {
+   "g": "-1234578",
+   "order_of_g": 24,
+   "kind": "pure shift",
+   "k": 8,
+   "beta": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -16,
+    -8,
+    -8
+   ],
+   "norm": 64
+  },
+  {
+   "g": "-5678",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -8,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 24
+  },
+  {
+   "g": "-15678",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -8,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 24
+  },
+  {
+   "g": "-25678",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -8,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 24
+  },
+  {
+   "g": "-125678",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -8,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 24
+  },
+  {
+   "g": "-35678",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -8,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 24
+  },
+  {
+   "g": "-135678",
+   "order_of_g": 30,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -8,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 24
+  },
+  {
+   "g": "-235678",
+   "order_of_g": 10,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -8,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 24
+  },
+  {
+   "g": "-1235678",
+   "order_of_g": 30,
+   "kind": "pure shift",
+   "k": 6,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -8,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 24
+  },
+  {
+   "g": "-245678",
+   "order_of_g": 14,
+   "kind": "pure shift",
+   "k": 8,
+   "beta": [
+    -4,
+    -4,
+    -8,
+    -12,
+    -8,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-1245678",
+   "order_of_g": 14,
+   "kind": "pure shift",
+   "k": 8,
+   "beta": [
+    -4,
+    -4,
+    -8,
+    -12,
+    -8,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-345678",
+   "order_of_g": 14,
+   "kind": "pure shift",
+   "k": 8,
+   "beta": [
+    -4,
+    -6,
+    -6,
+    -12,
+    -8,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 32
+  },
+  {
+   "g": "-2345678",
+   "order_of_g": 12,
+   "kind": "pure shift",
+   "k": 7,
+   "beta": [
+    -4,
+    -5,
+    -7,
+    -12,
+    -8,
+    -8,
+    -4,
+    -4
+   ],
+   "norm": 28
+  },
+  {
+   "g": "+12345678",
+   "order_of_g": 30,
+   "kind": "pure shift",
+   "k": 30,
+   "beta": [
+    -7,
+    -9,
+    -12,
+    -15,
+    -10,
+    -6,
+    -3,
+    -1
+   ],
+   "norm": 30
+  },
+  {
+   "g": "-12345678",
+   "order_of_g": 15,
+   "kind": "pure shift",
+   "k": 30,
+   "beta": [
+    -15,
+    -15,
+    -30,
+    -45,
+    -30,
+    -30,
+    -15,
+    -15
+   ],
+   "norm": 450
+  }
+ ],
+ "4_targeted": {
+  "ring tick -T3 (T3 = nodes 3,1)": {
+   "order_g": 6,
+   "nine": {
+    "kind": "pure shift",
+    "k": 6,
+    "beta": [
+     -12,
+     -18,
+     -24,
+     -36,
+     -30,
+     -24,
+     -18,
+     -12
+    ],
+    "norm": 72
+   }
+  },
+  "T3": {
+   "order_g": 3,
+   "nine": {
+    "kind": "finite",
+    "k": 6
+   }
+  },
+  "D5+A2 nodes 1,2,3,4,5,7,8": {
+   "order_g": 24,
+   "nine": {
+    "kind": "finite",
+    "k": 8
+   }
+  },
+  "minus D5+A2": {
+   "order_g": 24,
+   "nine": {
+    "kind": "pure shift",
+    "k": 8,
+    "beta": [
+     -8,
+     -12,
+     -16,
+     -24,
+     -20,
+     -16,
+     -8,
+     -8
+    ],
+    "norm": 64
+   }
+  },
+  "storey 3 nodes 1,2,3": {
+   "order_g": 6,
+   "nine": {
+    "kind": "finite",
+    "k": 6
+   }
+  },
+  "minus storey 3": {
+   "order_g": 6,
+   "nine": {
+    "kind": "pure shift",
+    "k": 6,
+    "beta": [
+     -12,
+     -18,
+     -24,
+     -36,
+     -30,
+     -24,
+     -18,
+     -12
+    ],
+    "norm": 72
+   }
+  },
+  "storey 5": {
+   "order_g": 8,
+   "nine": {
+    "kind": "finite",
+    "k": 8
+   }
+  },
+  "minus storey 5": {
+   "order_g": 8,
+   "nine": {
+    "kind": "pure shift",
+    "k": 8,
+    "beta": [
+     -16,
+     -24,
+     -32,
+     -48,
+     -40,
+     -32,
+     -24,
+     -16
+    ],
+    "norm": 128
+   }
+  },
+  "first four": {
+   "order_g": 6,
+   "nine": {
+    "kind": "finite",
+    "k": 6
+   }
+  },
+  "minus first four": {
+   "order_g": 6,
+   "nine": {
+    "kind": "pure shift",
+    "k": 6,
+    "beta": [
+     -12,
+     -18,
+     -24,
+     -36,
+     -30,
+     -24,
+     -18,
+     -12
+    ],
+    "norm": 72
+   }
+  },
+  "both fours": {
+   "order_g": 6,
+   "nine": {
+    "kind": "pure shift",
+    "k": 6,
+    "beta": [
+     -6,
+     -9,
+     -12,
+     -18,
+     -15,
+     -12,
+     -9,
+     -3
+    ],
+    "norm": 18
+   }
+  },
+  "full E8 turn": {
+   "order_g": 30,
+   "nine": {
+    "kind": "pure shift",
+    "k": 30,
+    "beta": [
+     -7,
+     -9,
+     -12,
+     -15,
+     -10,
+     -6,
+     -3,
+     -1
+    ],
+    "norm": 30
+   }
+  },
+  "minus full E8 turn": {
+   "order_g": 15,
+   "nine": {
+    "kind": "pure shift",
+    "k": 30,
+    "beta": [
+     -15,
+     -15,
+     -30,
+     -45,
+     -30,
+     -30,
+     -15,
+     -15
+    ],
+    "norm": 450
+   }
+  },
+  "full E8 turn squared": {
+   "order_g": 15,
+   "nine": {
+    "kind": "pure shift",
+    "k": 8,
+    "beta": [
+     -4,
+     -5,
+     -7,
+     -9,
+     -6,
+     -4,
+     -2,
+     -1
+    ],
+    "norm": 8
+   }
+  }
+ },
+ "4_D5_plus_A2_all_orders_nine_kind": {
+  "finite": 5040
+ },
+ "4_sampled_elements_nine_kind": {
+  "sample_sizes": {
+   "3": 150,
+   "6": 150,
+   "24": 150
+  },
+  "table (kind,k,norm of beta)": {
+   "order 3, plus g": {
+    "('finite', 12, None)": 71,
+    "('finite', 4, None)": 9,
+    "('finite', 6, None)": 70
+   },
+   "order 3, minus g": {
+    "('pure shift', 12, 144)": 71,
+    "('pure shift', 4, 16)": 9,
+    "('pure shift', 6, 72)": 70
+   },
+   "order 6, plus g": {
+    "('finite', 10, None)": 1,
+    "('finite', 12, None)": 15,
+    "('finite', 14, None)": 14,
+    "('finite', 24, None)": 5,
+    "('finite', 3, None)": 7,
+    "('finite', 4, None)": 13,
+    "('finite', 6, None)": 69,
+    "('finite', 7, None)": 23,
+    "('finite', 8, None)": 3
+   },
+   "order 6, minus g": {
+    "('finite', 12, None)": 2,
+    "('finite', 14, None)": 37,
+    "('finite', 24, None)": 5,
+    "('finite', 6, None)": 26,
+    "('finite', 8, None)": 3,
+    "('pure shift', 10, 120)": 1,
+    "('pure shift', 12, 144)": 13,
+    "('pure shift', 4, 16)": 13,
+    "('pure shift', 6, 72)": 50
+   },
+   "order 24, plus g": {
+    "('finite', 12, None)": 7,
+    "('finite', 30, None)": 27,
+    "('finite', 8, None)": 44,
+    "('pure shift', 12, 12)": 3,
+    "('pure shift', 14, 14)": 4,
+    "('pure shift', 20, 20)": 65
+   },
+   "order 24, minus g": {
+    "('finite', 12, None)": 7,
+    "('finite', 8, None)": 11,
+    "('pure shift', 12, 12)": 3,
+    "('pure shift', 14, 98)": 4,
+    "('pure shift', 15, 180)": 27,
+    "('pure shift', 20, 100)": 65,
+    "('pure shift', 8, 64)": 33
+   }
+  }
+ },
+ "4_wide_sample_pure_shifts_k_norm_counts": {
+  "(2, 8)": 415,
+  "(4, 4)": 2,
+  "(4, 16)": 940,
+  "(4, 20)": 2,
+  "(4, 32)": 848,
+  "(5, 20)": 1,
+  "(5, 50)": 3,
+  "(6, 6)": 30,
+  "(6, 18)": 22,
+  "(6, 24)": 969,
+  "(6, 42)": 8,
+  "(6, 48)": 43,
+  "(6, 72)": 1589,
+  "(7, 14)": 43,
+  "(7, 28)": 417,
+  "(7, 56)": 13,
+  "(7, 98)": 126,
+  "(8, 8)": 121,
+  "(8, 16)": 2,
+  "(8, 32)": 1188,
+  "(8, 48)": 2,
+  "(8, 64)": 113,
+  "(8, 72)": 9,
+  "(8, 128)": 469,
+  "(9, 54)": 84,
+  "(9, 162)": 100,
+  "(10, 20)": 7,
+  "(10, 80)": 233,
+  "(10, 100)": 7,
+  "(10, 120)": 16,
+  "(10, 200)": 834,
+  "(12, 12)": 146,
+  "(12, 24)": 6,
+  "(12, 36)": 3,
+  "(12, 48)": 2,
+  "(12, 72)": 6,
+  "(12, 96)": 45,
+  "(12, 108)": 146,
+  "(12, 144)": 604,
+  "(12, 180)": 1,
+  "(12, 192)": 17,
+  "(12, 288)": 563,
+  "(14, 14)": 197,
+  "(14, 56)": 103,
+  "(14, 98)": 197,
+  "(14, 224)": 5,
+  "(14, 392)": 141,
+  "(15, 30)": 39,
+  "(15, 180)": 89,
+  "(15, 270)": 6,
+  "(15, 300)": 19,
+  "(15, 450)": 26,
+  "(18, 54)": 7,
+  "(18, 162)": 7,
+  "(18, 216)": 239,
+  "(18, 648)": 176,
+  "(20, 20)": 289,
+  "(20, 80)": 1,
+  "(20, 100)": 290,
+  "(20, 320)": 145,
+  "(20, 400)": 286,
+  "(20, 500)": 1,
+  "(24, 48)": 90,
+  "(24, 144)": 90,
+  "(24, 576)": 11,
+  "(24, 768)": 17,
+  "(30, 30)": 304,
+  "(30, 120)": 9,
+  "(30, 450)": 304,
+  "(30, 1080)": 6,
+  "(30, 1800)": 47
+ },
+ "4_wide_sample_examples_k_3_6_24": {
+  "(6, 24)": {
+   "word": [
+    5,
+    7,
+    5,
+    4,
+    8,
+    1,
+    1,
+    5,
+    5,
+    2,
+    7,
+    2,
+    6,
+    5
+   ],
+   "sign": -1,
+   "order_g": 5,
+   "beta": [
+    -4,
+    -6,
+    -8,
+    -10,
+    -10,
+    -10,
+    -6,
+    -4
+   ]
+  },
+  "(6, 72)": {
+   "word": [
+    1,
+    6,
+    1,
+    1,
+    6,
+    7,
+    7,
+    3,
+    4,
+    6,
+    3,
+    3,
+    4,
+    5,
+    3,
+    5,
+    6,
+    4,
+    8,
+    5,
+    3,
+    7,
+    3,
+    8,
+    8,
+    1,
+    8,
+    7,
+    8,
+    1,
+    1,
+    5,
+    4,
+    8,
+    3,
+    3,
+    5,
+    5,
+    4,
+    3,
+    5,
+    1,
+    1,
+    2,
+    4,
+    2,
+    3,
+    3,
+    6,
+    8,
+    1,
+    5,
+    7,
+    2,
+    5
+   ],
+   "sign": -1,
+   "order_g": 6,
+   "beta": [
+    -12,
+    -18,
+    -24,
+    -36,
+    -30,
+    -24,
+    -18,
+    -12
+   ]
+  },
+  "(6, 48)": {
+   "word": [
+    2,
+    1,
+    6,
+    3,
+    5,
+    1,
+    1,
+    3,
+    2,
+    2,
+    3,
+    7,
+    7,
+    1,
+    5,
+    4,
+    5,
+    6,
+    2,
+    3,
+    8,
+    6,
+    5,
+    2,
+    8,
+    7,
+    2,
+    5,
+    3,
+    8,
+    8,
+    8,
+    7,
+    3,
+    7,
+    7,
+    3,
+    6,
+    2,
+    7,
+    2,
+    5,
+    3,
+    8,
+    4,
+    8,
+    2,
+    5,
+    1,
+    8,
+    3,
+    7,
+    2
+   ],
+   "sign": -1,
+   "order_g": 12,
+   "beta": [
+    -6,
+    -10,
+    -16,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8
+   ]
+  },
+  "(24, 48)": {
+   "word": [
+    6,
+    4,
+    8,
+    4,
+    6,
+    1,
+    7,
+    2,
+    4,
+    8,
+    3,
+    1,
+    4,
+    1,
+    6,
+    7,
+    3,
+    5,
+    5,
+    6,
+    2,
+    5,
+    3,
+    3,
+    8,
+    7,
+    4,
+    7,
+    8,
+    8,
+    3,
+    3,
+    6,
+    8,
+    4,
+    2,
+    5,
+    3,
+    8,
+    2,
+    4,
+    8,
+    7,
+    5,
+    8,
+    5,
+    2,
+    3,
+    7,
+    7,
+    8,
+    1,
+    4,
+    7,
+    3,
+    5,
+    3,
+    2,
+    3,
+    3,
+    4,
+    4,
+    2,
+    6,
+    2,
+    2,
+    3,
+    2,
+    4,
+    1,
+    5,
+    2,
+    7,
+    5,
+    2,
+    1,
+    5,
+    4
+   ],
+   "sign": 1,
+   "order_g": 20,
+   "beta": [
+    4,
+    6,
+    10,
+    14,
+    10,
+    6,
+    4,
+    -2
+   ]
+  },
+  "(24, 144)": {
+   "word": [
+    6,
+    4,
+    8,
+    4,
+    6,
+    1,
+    7,
+    2,
+    4,
+    8,
+    3,
+    1,
+    4,
+    1,
+    6,
+    7,
+    3,
+    5,
+    5,
+    6,
+    2,
+    5,
+    3,
+    3,
+    8,
+    7,
+    4,
+    7,
+    8,
+    8,
+    3,
+    3,
+    6,
+    8,
+    4,
+    2,
+    5,
+    3,
+    8,
+    2,
+    4,
+    8,
+    7,
+    5,
+    8,
+    5,
+    2,
+    3,
+    7,
+    7,
+    8,
+    1,
+    4,
+    7,
+    3,
+    5,
+    3,
+    2,
+    3,
+    3,
+    4,
+    4,
+    2,
+    6,
+    2,
+    2,
+    3,
+    2,
+    4,
+    1,
+    5,
+    2,
+    7,
+    5,
+    2,
+    1,
+    5,
+    4
+   ],
+   "sign": -1,
+   "order_g": 20,
+   "beta": [
+    0,
+    -6,
+    -6,
+    -18,
+    -18,
+    -18,
+    -12,
+    -6
+   ]
+  },
+  "(6, 6)": {
+   "word": [
+    4,
+    6,
+    6,
+    3,
+    1,
+    4,
+    2,
+    5,
+    8,
+    3,
+    4,
+    3,
+    5,
+    2,
+    4,
+    2,
+    2,
+    6,
+    7,
+    4,
+    4,
+    4,
+    3,
+    7,
+    4,
+    6,
+    1,
+    6,
+    8,
+    2,
+    2,
+    6,
+    3,
+    8,
+    4,
+    7,
+    2,
+    1,
+    1,
+    6,
+    3,
+    2,
+    4,
+    5,
+    3,
+    3,
+    5,
+    4,
+    7,
+    6,
+    6,
+    8,
+    5,
+    2,
+    3,
+    6,
+    3,
+    2,
+    8,
+    7,
+    6,
+    3,
+    8,
+    6,
+    1,
+    1,
+    7,
+    5,
+    5,
+    1,
+    5
+   ],
+   "sign": 1,
+   "order_g": 14,
+   "beta": [
+    -2,
+    -3,
+    -5,
+    -6,
+    -4,
+    -2,
+    -1,
+    -1
+   ]
+  },
+  "(6, 42)": {
+   "word": [
+    4,
+    6,
+    6,
+    3,
+    1,
+    4,
+    2,
+    5,
+    8,
+    3,
+    4,
+    3,
+    5,
+    2,
+    4,
+    2,
+    2,
+    6,
+    7,
+    4,
+    4,
+    4,
+    3,
+    7,
+    4,
+    6,
+    1,
+    6,
+    8,
+    2,
+    2,
+    6,
+    3,
+    8,
+    4,
+    7,
+    2,
+    1,
+    1,
+    6,
+    3,
+    2,
+    4,
+    5,
+    3,
+    3,
+    5,
+    4,
+    7,
+    6,
+    6,
+    8,
+    5,
+    2,
+    3,
+    6,
+    3,
+    2,
+    8,
+    7,
+    6,
+    3,
+    8,
+    6,
+    1,
+    1,
+    7,
+    5,
+    5,
+    1,
+    5
+   ],
+   "sign": -1,
+   "order_g": 14,
+   "beta": [
+    -4,
+    -9,
+    -11,
+    -18,
+    -14,
+    -14,
+    -11,
+    -7
+   ]
+  },
+  "(6, 18)": {
+   "word": [
+    8,
+    3,
+    5,
+    2,
+    8,
+    5,
+    2,
+    2,
+    4,
+    8,
+    4,
+    1,
+    5,
+    4,
+    7,
+    3,
+    5,
+    2,
+    3,
+    7,
+    2,
+    1,
+    3,
+    6,
+    8,
+    8,
+    7,
+    2,
+    3,
+    7,
+    4,
+    5,
+    6,
+    7,
+    1,
+    4,
+    2,
+    2,
+    6,
+    7,
+    5,
+    7,
+    3,
+    4,
+    3,
+    3,
+    1,
+    7,
+    1,
+    1,
+    6,
+    3,
+    8,
+    6,
+    7,
+    3,
+    3,
+    6,
+    3,
+    4,
+    2,
+    5,
+    4,
+    6,
+    4,
+    1,
+    8,
+    4,
+    2,
+    2,
+    4,
+    4,
+    1,
+    7,
+    1,
+    2,
+    1,
+    7
+   ],
+   "sign": -1,
+   "order_g": 12,
+   "beta": [
+    -3,
+    -6,
+    -6,
+    -9,
+    -9,
+    -6,
+    -6,
+    -3
+   ]
+  },
+  "(24, 768)": {
+   "word": [
+    8,
+    3,
+    7,
+    5,
+    3,
+    3,
+    8,
+    6,
+    4,
+    3,
+    6,
+    5,
+    4,
+    1,
+    2,
+    8,
+    3,
+    8,
+    2,
+    8,
+    3,
+    5,
+    5,
+    3,
+    1,
+    7,
+    5,
+    1,
+    3,
+    4,
+    5,
+    8,
+    5,
+    4,
+    8,
+    1,
+    2,
+    1,
+    8,
+    4,
+    3,
+    6,
+    5,
+    4,
+    5,
+    1,
+    3,
+    6,
+    8,
+    3,
+    3,
+    7,
+    3,
+    8,
+    8,
+    8,
+    6,
+    3
+   ],
+   "sign": -1,
+   "order_g": 8,
+   "beta": [
+    -24,
+    -40,
+    -48,
+    -72,
+    -64,
+    -64,
+    -48,
+    -32
+   ]
+  },
+  "(24, 576)": {
+   "word": [
+    7,
+    8,
+    8,
+    5,
+    8,
+    8,
+    7,
+    1,
+    6,
+    2,
+    5,
+    5,
+    3,
+    7,
+    8,
+    1,
+    3,
+    7,
+    7,
+    7,
+    8,
+    2,
+    1,
+    2,
+    4,
+    8,
+    5,
+    6,
+    3,
+    1,
+    5,
+    7,
+    7,
+    4,
+    8,
+    5,
+    3,
+    5,
+    1,
+    5,
+    2,
+    6,
+    6,
+    6,
+    5,
+    3,
+    1,
+    8,
+    4,
+    4,
+    1,
+    4
+   ],
+   "sign": -1,
+   "order_g": 15,
+   "beta": [
+    -24,
+    -36,
+    -48,
+    -84,
+    -60,
+    -48,
+    -36,
+    -24
+   ]
+  }
+ }
+}

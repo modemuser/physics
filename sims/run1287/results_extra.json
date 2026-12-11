@@ -1,0 +1,228 @@
+{
+ "bloch_mismatch": {
+  "0.1": [
+   [
+    0.0,
+    0.9999999999999998
+   ],
+   [
+    0.05,
+    0.8011997961927358
+   ],
+   [
+    0.1,
+    0.5025041568738745
+   ],
+   [
+    0.2,
+    0.20322461980398923
+   ],
+   [
+    0.4,
+    0.062252282497672964
+   ],
+   [
+    0.7,
+    0.023682516529604288
+   ],
+   [
+    1.0,
+    0.01401821359106327
+   ]
+  ],
+  "0.3": [
+   [
+    0.0,
+    0.9999999999999996
+   ],
+   [
+    0.05,
+    0.9745595484372312
+   ],
+   [
+    0.1,
+    0.9056679571283349
+   ],
+   [
+    0.2,
+    0.7079759922553456
+   ],
+   [
+    0.4,
+    0.3868789229962582
+   ],
+   [
+    0.7,
+    0.1873661916223263
+   ],
+   [
+    1.0,
+    0.11905125597815065
+   ]
+  ],
+  "0.8": [
+   [
+    0.0,
+    0.9999999999999998
+   ],
+   [
+    0.05,
+    0.9976493584987792
+   ],
+   [
+    0.1,
+    0.9906863810184803
+   ],
+   [
+    0.2,
+    0.9641063991786419
+   ],
+   [
+    0.4,
+    0.8748585826222078
+   ],
+   [
+    0.7,
+    0.7186657336991834
+   ],
+   [
+    1.0,
+    0.5995578470273603
+   ]
+  ]
+ },
+ "refocus": {
+  "th0.1_s4_t1100": {
+   "width0": 4.0,
+   "width_after_t1_plain": 64.57583358348633,
+   "min_width_under_mirrored": 64.57583358348633,
+   "at_t2": 0,
+   "overlap_with_start_there": 0.25061805822210353,
+   "at_t2_equals_t1": {
+    "width": 101.1104120689022,
+    "overlap_with_start": 0.5799330565597149
+   }
+  },
+  "th0.1_s4_t1400": {
+   "width0": 4.0,
+   "width_after_t1_plain": 257.1354899414695,
+   "min_width_under_mirrored": 257.1354899414695,
+   "at_t2": 0,
+   "overlap_with_start_there": 0.12684304114051362,
+   "at_t2_equals_t1": {
+    "width": 402.4888128406656,
+    "overlap_with_start": 0.5893169891633016
+   }
+  },
+  "th0.1_s30_t1300": {
+   "width0": 29.999999999999996,
+   "width_after_t1_plain": 57.21558158761834,
+   "min_width_under_mirrored": 39.90406589932874,
+   "at_t2": 248,
+   "overlap_with_start_there": 0.9844038556312279,
+   "at_t2_equals_t1": {
+    "width": 41.41378589849992,
+    "overlap_with_start": 0.9770204810029738
+   }
+  },
+  "th0.1_s30_t11000": {
+   "width0": 29.999999999999996,
+   "width_after_t1_plain": 162.77796629619365,
+   "min_width_under_mirrored": 87.41397207208395,
+   "at_t2": 860,
+   "overlap_with_start_there": 0.9572252672567065,
+   "at_t2_equals_t1": {
+    "width": 90.78815456026467,
+    "overlap_with_start": 0.9755165959371277
+   }
+  },
+  "th0.3_s4_t1100": {
+   "width0": 4.0,
+   "width_after_t1_plain": 34.24822455722597,
+   "min_width_under_mirrored": 29.758785953769962,
+   "at_t2": 46,
+   "overlap_with_start_there": 0.5997263258167995,
+   "at_t2_equals_t1": {
+    "width": 34.494292302118254,
+    "overlap_with_start": 0.8895644092263594
+   }
+  },
+  "th0.3_s4_t1400": {
+   "width0": 4.0,
+   "width_after_t1_plain": 135.80811008505327,
+   "min_width_under_mirrored": 117.75823949650429,
+   "at_t2": 194,
+   "overlap_with_start_there": 0.3085883596899831,
+   "at_t2_equals_t1": {
+    "width": 136.25852793258815,
+    "overlap_with_start": 0.8849989312907145
+   }
+  },
+  "th0.3_s30_t1300": {
+   "width0": 29.999999999999996,
+   "width_after_t1_plain": 34.15715857071995,
+   "min_width_under_mirrored": 30.25479187281195,
+   "at_t2": 303,
+   "overlap_with_start_there": 0.9991090388442582,
+   "at_t2_equals_t1": {
+    "width": 30.463472547249832,
+    "overlap_with_start": 0.9973487863301681
+   }
+  },
+  "th0.3_s30_t11000": {
+   "width0": 29.999999999999996,
+   "width_after_t1_plain": 61.534075098130685,
+   "min_width_under_mirrored": 31.73635221620156,
+   "at_t2": 993,
+   "overlap_with_start_there": 0.9986685075715935,
+   "at_t2_equals_t1": {
+    "width": 31.924071614522518,
+    "overlap_with_start": 0.9971001002216588
+   }
+  },
+  "th0.8_s4_t1100": {
+   "width0": 4.0,
+   "width_after_t1_plain": 12.520235981184095,
+   "min_width_under_mirrored": 6.1382451388543755,
+   "at_t2": 93,
+   "overlap_with_start_there": 0.9910207505668459,
+   "at_t2_equals_t1": {
+    "width": 6.287486652231915,
+    "overlap_with_start": 0.9863711526336546
+   }
+  },
+  "th0.8_s4_t1400": {
+   "width0": 4.0,
+   "width_after_t1_plain": 47.388247087068954,
+   "min_width_under_mirrored": 18.717917509522938,
+   "at_t2": 366,
+   "overlap_with_start_there": 0.9426539782310412,
+   "at_t2_equals_t1": {
+    "width": 19.118367571344635,
+    "overlap_with_start": 0.9862492937804148
+   }
+  },
+  "th0.8_s30_t1300": {
+   "width0": 29.999999999999996,
+   "width_after_t1_plain": 30.419282228925002,
+   "min_width_under_mirrored": 30.01140655239409,
+   "at_t2": 317,
+   "overlap_with_start_there": 0.9999230827681533,
+   "at_t2_equals_t1": {
+    "width": 30.060696410755256,
+    "overlap_with_start": 0.9995043189506483
+   }
+  },
+  "th0.8_s30_t11000": {
+   "width0": 29.999999999999996,
+   "width_after_t1_plain": 34.103650180065856,
+   "min_width_under_mirrored": 30.026734072475616,
+   "at_t2": 985,
+   "overlap_with_start_there": 0.9998931996534667,
+   "at_t2_equals_t1": {
+    "width": 30.04248658821454,
+    "overlap_with_start": 0.9997599062179263
+   }
+  }
+ }
+}

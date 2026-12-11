@@ -1,0 +1,50 @@
+{
+  "sympy": {
+    "gram_residual_V_T_eta_V_minus_J_minus_I": "Matrix([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])",
+    "link_to_cartesian_tr_residual": "0",
+    "link_to_cartesian_frob_residual": "0",
+    "P_GR": "2*(a00**2 - a00*a11 - a00*a22 + 3*a01**2 + 3*a02**2 + a11**2 - a11*a22 + 3*a12**2 + a22**2)/15",
+    "P_chi_det_T0": "-(a00**2 + a00*a11 + a01**2 + a02**2 + a11**2 + a12**2)/10",
+    "P_chi_maxwell_T0": "(a00**2 + a00*a11 + a01**2 + a02**2 + a11**2 + a12**2)/10",
+    "P_chi_grav4_T0": "-3*(a00**2 + a00*a11 + a01**2 + a02**2 + a11**2 + a12**2)/5",
+    "P_pair_raw_general": "(4*a00**2 + a00*a11 + a00*a22 + 7*a01**2 + 7*a02**2 + 4*a11**2 + a11*a22 + 7*a12**2 + 4*a22**2)/15",
+    "P_pair_raw_T0": "7*(a00**2 + a00*a11 + a01**2 + a02**2 + a11**2 + a12**2)/15",
+    "P_pair_PF_lorenz_general": "2*(a00**2 - a00*a11 - a00*a22 + 3*a01**2 + 3*a02**2 + a11**2 - a11*a22 + 3*a12**2 + a22**2)/15",
+    "P_pair_TT_general": "2*(a00**2 - a00*a11 - a00*a22 + 3*a01**2 + 3*a02**2 + a11**2 - a11*a22 + 3*a12**2 + a22**2)/15",
+    "res_pair_PF_minus_GR_general": "0",
+    "res_pair_TT_minus_GR_general": "0",
+    "res_pair_PF_minus_TT_general": "0"
+  },
+  "bcc_rows": [
+    {
+      "omega": 0.12,
+      "P_GR": 1.9110297599999997e-05,
+      "ratio_scalar_00": 0.13641861114114287,
+      "ratio_flow_raw": 0.4366614777427538,
+      "ratio_tens_raw": 1.1278610553475708,
+      "ratio_chi_maxwell": 0.26257843925693153,
+      "ratio_pair_raw_2Tr": 0.7819134220064118,
+      "ratio_pair_PF": 0.648089867895565
+    },
+    {
+      "omega": 0.16,
+      "P_GR": 0.00010737418240000003,
+      "ratio_scalar_00": 0.18158008423292152,
+      "ratio_flow_raw": 0.35914103871924563,
+      "ratio_tens_raw": 1.3083037801388828,
+      "ratio_chi_maxwell": 0.21545282547420308,
+      "ratio_pair_raw_2Tr": 1.543203573866626,
+      "ratio_pair_PF": 1.3677395484057384
+    },
+    {
+      "omega": 0.22,
+      "P_GR": 0.0007256313856000001,
+      "ratio_scalar_00": 0.14746990848274807,
+      "ratio_flow_raw": 0.4076095625603211,
+      "ratio_tens_raw": 1.0263673160039821,
+      "ratio_chi_maxwell": 0.2439665707699029,
+      "ratio_pair_raw_2Tr": 0.7172361987321757,
+      "ratio_pair_PF": 0.5790879349497078
+    }
+  ]
+}

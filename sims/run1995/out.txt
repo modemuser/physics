@@ -1,0 +1,1067 @@
+Run 1995. Class C read leg by leg: every way an entry can read v(a) or v(b) alone from what is on file; relations for all amounts; then the measured masses (a guide).
+[P] = exact identity here; [digits] = a flag decided at random amounts in floats; [C] = comparison with measured values.
+
+=== 0. The enumeration: 38 variants. Each multiplies the entry (a, b) of the table by ONE quantity on file, read on a single leg or on the two legs apart ===
+  single-leg quantities: own time T; m^2 = T^2 - sum f^2; the drift (sum f^2)/30 = (T^2 - m^2)/30 (CRY-1750); the modem's angle of the leg, sin^2 m = Q/30 (CRY-1750), as sin^2 m, sin m, cos m, tan m.
+  which leg: the left-handed one (L for the lepton, Q for the quarks), the right-handed one (e^c, d^c, u^c), the ten (the table's row) or the five-bar (the table's column; for the up type the column u^c).
+  two legs apart: T_L T_R, T_L - T_R (the split itself, since T_L + T_R = -T_h is fixed), m2_L m2_R, m2_L - m2_R, <v_L, v_R> (E12's form), drift_L drift_R, the angle's products and difference.
+  NOT enumerated: an added term (it needs a new amount); other functions of the same quantities (the leg values are printed, so any function can be read off); weights on the kept sectors instead of on roots.
+  variants: ['T(left)', 'T(right)', 'T(ten/row)', 'T(five/col)', 'm2(left)', 'm2(right)', 'm2(ten/row)', 'm2(five/col)', 'drift(left)', 'drift(right)', 'drift(ten/row)', 'drift(five/col)', 'sin2m(left)', 'sin2m(right)', 'sin2m(ten/row)', 'sin2m(five/col)', 'sinm(left)', 'sinm(right)', 'sinm(ten/row)', 'sinm(five/col)', 'cosm(left)', 'cosm(right)', 'cosm(ten/row)', 'cosm(five/col)', 'tanm(left)', 'tanm(right)', 'tanm(ten/row)', 'tanm(five/col)', 'T_L*T_R', 'T_L-T_R (the split)', 'm2_L*m2_R', 'm2_L-m2_R', '<v_L,v_R>', 'drift_L*drift_R', 'sin2m_L*sin2m_R', 'sin2m_L-sin2m_R', 'sinm_L*sinm_R', 'tanm_L*tanm_R']
+
+=== 1. Class C as it stands, entry by entry (tick's labels) ===
+  entry (a, b) of a table = eps(a, b) sgm(h) phi(h), h = -(a + b): the sign of the bracket [E_a, E_b] and the amount on the joining root; then the projection on the mirrors' kept sectors.
+  It reads: the ROOT h (through phi) and the cocycle sign of the pair. It reads no frame at all (not v(h), not v(a), not v(b)).
+  --- frame pairs 14,23, J=1X: a on 14, b on 23, v on 1X; generations ['(1~4)', '(2~3)', 'X']; five-bars kept ['14', '(1X~4X)', '23', '(2X~3X)']
+      base [P]: lepton = down (three colours) = (x-a^2)(x-b^2)(x-(a^2+b^2+v^2/2)): True; up (three colours) = (x-b^2)(x^2-(a^2+v^2)x+v^4/4): True
+      lepton table (rows e^c, columns L): [['0', 'I*b', 'sqrt(2)*I*v/2', '0'], ['0', '0', '0', 'I*a'], ['b', '0', 'a', '0']]
+      down table, first colour (rows Q, columns d^c): [['0', 'I*b', '-sqrt(2)*I*v/2', '0'], ['0', '0', '0', 'I*a'], ['b', '0', '-a', '0']]
+      up table, first colour (rows Q, columns u^c): [['-I*a', '0', '-sqrt(2)*v/2'], ['0', '-I*b', '0'], ['-sqrt(2)*v/2', '0', '0']]
+      lepton entries, the root pairs each reads (ten leg + five-bar leg -> the pair of the joining root): {'(1~4) x (1X~4X)': ['e1+L-4X->h on 23', 'e4+L-1X->h on 23'], '(1~4) x 23': ['e4+L-23->h on 1X'], '(2~3) x (2X~3X)': ['e2+L-3X->h on 14', 'e3+L-2X->h on 14'], 'X x 14': ['eX+L-14->h on 23'], 'X x 23': ['eX+L-23->h on 14']}
+  --- frame pairs 14,23, J=4X: a on 14, b on 23, v on 4X; generations ['(1~4)', '(2~3)', 'X']; five-bars kept ['14', '(1X~4X)', '23', '(2X~3X)']
+      base [P]: lepton = down (three colours) = (x-a^2)(x-b^2)(x-(a^2+b^2+v^2/2)): True; up (three colours) = (x-b^2)(x^2-(a^2+v^2)x+v^4/4): True
+      lepton table (rows e^c, columns L): [['0', 'I*b', '-sqrt(2)*v/2', '0'], ['0', '0', '0', 'I*a'], ['b', '0', 'a', '0']]
+      down table, first colour (rows Q, columns d^c): [['0', 'I*b', 'sqrt(2)*v/2', '0'], ['0', '0', '0', 'I*a'], ['b', '0', '-a', '0']]
+      up table, first colour (rows Q, columns u^c): [['-I*a', '0', '-sqrt(2)*I*v/2'], ['0', '-I*b', '0'], ['sqrt(2)*I*v/2', '0', '0']]
+      lepton entries, the root pairs each reads (ten leg + five-bar leg -> the pair of the joining root): {'(1~4) x (1X~4X)': ['e1+L-4X->h on 23', 'e4+L-1X->h on 23'], '(1~4) x 23': ['e1+L-23->h on 4X'], '(2~3) x (2X~3X)': ['e2+L-3X->h on 14', 'e3+L-2X->h on 14'], 'X x 14': ['eX+L-14->h on 23'], 'X x 23': ['eX+L-23->h on 14']}
+  --- frame pairs 14,23, J=2X: a on 23, b on 14, v on 2X; generations ['(1~4)', '(2~3)', 'X']; five-bars kept ['14', '(1X~4X)', '23', '(2X~3X)']
+      base [P]: lepton = down (three colours) = (x-a^2)(x-b^2)(x-(a^2+b^2+v^2/2)): True; up (three colours) = (x-b^2)(x^2-(a^2+v^2)x+v^4/4): True
+      lepton table (rows e^c, columns L): [['0', 'I*a', '0', '0'], ['sqrt(2)*I*v/2', '0', '0', 'I*b'], ['a', '0', 'b', '0']]
+      down table, first colour (rows Q, columns d^c): [['0', 'I*a', '0', '0'], ['sqrt(2)*I*v/2', '0', '0', 'I*b'], ['a', '0', '-b', '0']]
+      up table, first colour (rows Q, columns u^c): [['-I*b', '0', '0'], ['0', '-I*a', '-sqrt(2)*v/2'], ['0', '-sqrt(2)*v/2', '0']]
+      lepton entries, the root pairs each reads (ten leg + five-bar leg -> the pair of the joining root): {'(1~4) x (1X~4X)': ['e1+L-4X->h on 23', 'e4+L-1X->h on 23'], '(2~3) x 14': ['e3+L-14->h on 2X'], '(2~3) x (2X~3X)': ['e2+L-3X->h on 14', 'e3+L-2X->h on 14'], 'X x 14': ['eX+L-14->h on 23'], 'X x 23': ['eX+L-23->h on 14']}
+  --- frame pairs 14,23, J=3X: a on 23, b on 14, v on 3X; generations ['(1~4)', '(2~3)', 'X']; five-bars kept ['14', '(1X~4X)', '23', '(2X~3X)']
+      base [P]: lepton = down (three colours) = (x-a^2)(x-b^2)(x-(a^2+b^2+v^2/2)): True; up (three colours) = (x-b^2)(x^2-(a^2+v^2)x+v^4/4): True
+      lepton table (rows e^c, columns L): [['0', 'I*a', '0', '0'], ['sqrt(2)*v/2', '0', '0', 'I*b'], ['a', '0', 'b', '0']]
+      down table, first colour (rows Q, columns d^c): [['0', 'I*a', '0', '0'], ['sqrt(2)*v/2', '0', '0', 'I*b'], ['a', '0', '-b', '0']]
+      up table, first colour (rows Q, columns u^c): [['-I*b', '0', '0'], ['0', '-I*a', 'sqrt(2)*I*v/2'], ['0', '-sqrt(2)*I*v/2', '0']]
+      lepton entries, the root pairs each reads (ten leg + five-bar leg -> the pair of the joining root): {'(1~4) x (1X~4X)': ['e1+L-4X->h on 23', 'e4+L-1X->h on 23'], '(2~3) x 14': ['e2+L-14->h on 3X'], '(2~3) x (2X~3X)': ['e2+L-3X->h on 14', 'e3+L-2X->h on 14'], 'X x 14': ['eX+L-14->h on 23'], 'X x 23': ['eX+L-23->h on 14']}
+  --- run 1968 pairs 12,34, J=1X: a on 12, b on 34, v on 1X; generations ['(1~2)', '(3~4)', 'X']; five-bars kept ['12', '(1X~2X)', '34', '(3X~4X)']
+      base [P]: lepton = down (three colours) = (x-a^2)(x-b^2)(x-(a^2+b^2+v^2/2)): True; up (three colours) = (x-b^2)(x^2-(a^2+v^2)x+v^4/4): True
+      lepton table (rows e^c, columns L): [['0', '-I*b', 'sqrt(2)*I*v/2', '0'], ['0', '0', '0', 'I*a'], ['b', '0', 'a', '0']]
+      down table, first colour (rows Q, columns d^c): [['0', '-I*b', '-sqrt(2)*I*v/2', '0'], ['0', '0', '0', 'I*a'], ['b', '0', '-a', '0']]
+      up table, first colour (rows Q, columns u^c): [['-I*a', '0', '-sqrt(2)*v/2'], ['0', '-I*b', '0'], ['-sqrt(2)*v/2', '0', '0']]
+      lepton entries, the root pairs each reads (ten leg + five-bar leg -> the pair of the joining root): {'(1~2) x (1X~2X)': ['e1+L-2X->h on 34', 'e2+L-1X->h on 34'], '(1~2) x 34': ['e2+L-34->h on 1X'], '(3~4) x (3X~4X)': ['e3+L-4X->h on 12', 'e4+L-3X->h on 12'], 'X x 12': ['eX+L-12->h on 34'], 'X x 34': ['eX+L-34->h on 12']}
+  [4 s]
+
+  [P] a class-C down-type table with every entry multiplied by a number (zero pattern kept): D = [[0, b x1, v x2/sqrt2, 0], [0, 0, 0, a x3], [b x4, 0, a x5, 0]] (run 1968's order); with y = a^2, z = b^2, u = v^2/2:
+      m1^2 = y x3^2;   m2^2 + m3^2 = z (x1^2 + x4^2) + u x2^2 + y x5^2;   m2^2 m3^2 = z (z x1^2 x4^2 + y x1^2 x5^2 + u x2^2 x4^2): True
+      up: U = [[a x1, 0, v x2/sqrt2], [0, b x3, 0], [v x4/sqrt2, 0, 0]]: m1^2 = b^2 x3^2; m2^2 + m3^2 = a^2 x1^2 + v^2 (x2^2 + x4^2)/2; m2 m3 = v^2 x2 x4/2: True
+      So a variant is FIVE numbers per kind (down type) and FOUR (up type). Lepton = down holds for all amounts iff the five squares agree; the lepton is the down type times c iff all five ratios are c.
+      Relations for all amounts between a lepton and a down table with numbers x (lepton) and w (down): y = m1^2/w3^2 from the down mass that factors; z solves w4^4 z^2 - (w4^2 S + y w5^2 (w1^2 - w4^2)) z + P = 0 (S, P sum and product of the other two down mass^2);
+      u = (S - z (w1^2 + w4^2) - y w5^2)/w2^2; the lepton masses follow from the closed form with x. Three relations (six masses, three amounts), with y, z, u >= 0 as conditions.
+
+=== 2. The variants on class C (tick's labels): what the tables become, for all amounts; 3. the test [C] ===
+  For each variant and placement: is the zero pattern kept; the squares of the five factors for the lepton and for the down quark (colour sum: the weight read on the MEAN frame of the three colours; the modem's angle on the mean share);
+  does a quark's mass depend on its colour when the weight is read colour by colour [digits]; lepton = down?; lepton = c x down?; a mass that is 0 for all amounts?;
+  test [C]: the three amounts from the measured d, s, b (colour-sum weights), then the predicted e, mu, tau; factors predicted/measured (lightest, middle, heaviest); PASS needs every factor within 2 and both ratios within the kind within 1.3 (fixed in predictions.md).
+  measured [C]: {'u': '2.16 MeV', 'c': '1272.9 MeV', 't': '172604 MeV', 'd': '4.7 MeV', 's': '92.9 MeV', 'b': '4186 MeV', 'e': '0.510999 MeV', 'mu': '105.658 MeV', 'tau': '1776.93 MeV'} ; sources: sims/run1926/pdg (as run 1987).
+  the legs (tick's labels; by place; quarks: the three colours, then the colour mean):
+      e^c at 1: T [-18] (mean -18); m^2 [238] (mean frame 238); Q [6]; mean frame ['-6', '-3', '-4', '-5']
+      e^c at 2: T [-24] (mean -24); m^2 [432] (mean frame 432); Q [6]; mean frame ['-6', '-6', '-6', '-6']
+      e^c at 3: T [-24] (mean -24); m^2 [432] (mean frame 432); Q [6]; mean frame ['-6', '-6', '-6', '-6']
+      e^c at 4: T [-18] (mean -18); m^2 [238] (mean frame 238); Q [6]; mean frame ['-6', '-5', '-4', '-3']
+      e^c at X: T [-16] (mean -16); m^2 [184] (mean frame 184); Q [6]; mean frame ['-6', '-4', '-2', '-4']
+      L(-1) at 12: T [10] (mean 10); m^2 [70] (mean frame 70); Q [15]; mean frame ['3', '4', '1', '2']
+      L(-1) at 13: T [10] (mean 10); m^2 [70] (mean frame 70); Q [15]; mean frame ['3', '4', '1', '2']
+      L(-1) at 14: T [16] (mean 16); m^2 [188] (mean frame 188); Q [15]; mean frame ['3', '5', '3', '5']
+      L(-1) at 1X: T [18] (mean 18); m^2 [238] (mean frame 238); Q [15]; mean frame ['3', '6', '5', '4']
+      L(-1) at 23: T [4] (mean 4); m^2 [4] (mean frame 4); Q [15]; mean frame ['3', '1', '-1', '1']
+      L(-1) at 24: T [10] (mean 10); m^2 [70] (mean frame 70); Q [15]; mean frame ['3', '2', '1', '4']
+      L(-1) at 2X: T [12] (mean 12); m^2 [108] (mean frame 108); Q [15]; mean frame ['3', '3', '3', '3']
+      L(-1) at 34: T [10] (mean 10); m^2 [70] (mean frame 70); Q [15]; mean frame ['3', '2', '1', '4']
+      L(-1) at 3X: T [12] (mean 12); m^2 [108] (mean frame 108); Q [15]; mean frame ['3', '3', '3', '3']
+      L(-1) at 4X: T [18] (mean 18); m^2 [238] (mean frame 238); Q [15]; mean frame ['3', '4', '5', '6']
+      Q(-1/3) at 1: T [0, 0, 2] (mean 2/3); m^2 [-12, -4, -2] (mean frame -14/3); Q [16, 16, 16]; mean frame ['-1', '2', '-1/3', '0']
+      Q(-1/3) at 2: T [-6, -6, -4] (mean -16/3); m^2 [12, 22, 22] (mean frame 20); Q [16, 16, 16]; mean frame ['-1', '-1', '-7/3', '-1']
+      Q(-1/3) at 3: T [-6, -6, -4] (mean -16/3); m^2 [12, 22, 22] (mean frame 20); Q [16, 16, 16]; mean frame ['-1', '-1', '-7/3', '-1']
+      Q(-1/3) at 4: T [0, 0, 2] (mean 2/3); m^2 [-12, -4, -2] (mean frame -14/3); Q [16, 16, 16]; mean frame ['-1', '0', '-1/3', '2']
+      Q(-1/3) at X: T [2, 2, 4] (mean 8/3); m^2 [-2, -2, 4] (mean frame 4/3); Q [16, 16, 16]; mean frame ['-1', '1', '5/3', '1']
+      d^c at 12: T [-10, -8, -8] (mean -26/3); m^2 [40, 48, 70] (mean frame 54); Q [14, 14, 14]; mean frame ['-2', '-1', '-8/3', '-3']
+      d^c at 13: T [-10, -8, -8] (mean -26/3); m^2 [40, 48, 70] (mean frame 54); Q [14, 14, 14]; mean frame ['-2', '-1', '-8/3', '-3']
+      d^c at 14: T [-4, -2, -2] (mean -8/3); m^2 [-2, -2, 8] (mean frame 8/3); Q [14, 14, 14]; mean frame ['-2', '0', '-2/3', '0']
+      d^c at 1X: T [-2, 0, 0] (mean -2/3); m^2 [-16, -8, -2] (mean frame -22/3); Q [14, 14, 14]; mean frame ['-2', '1', '4/3', '-1']
+      d^c at 23: T [-16, -14, -14] (mean -44/3); m^2 [142, 142, 184] (mean frame 472/3); Q [14, 14, 14]; mean frame ['-2', '-4', '-14/3', '-4']
+      d^c at 24: T [-10, -8, -8] (mean -26/3); m^2 [40, 48, 70] (mean frame 54); Q [14, 14, 14]; mean frame ['-2', '-3', '-8/3', '-1']
+      d^c at 2X: T [-8, -6, -6] (mean -20/3); m^2 [22, 22, 48] (mean frame 32); Q [14, 14, 14]; mean frame ['-2', '-2', '-2/3', '-2']
+      d^c at 34: T [-10, -8, -8] (mean -26/3); m^2 [40, 48, 70] (mean frame 54); Q [14, 14, 14]; mean frame ['-2', '-3', '-8/3', '-1']
+      d^c at 3X: T [-8, -6, -6] (mean -20/3); m^2 [22, 22, 48] (mean frame 32); Q [14, 14, 14]; mean frame ['-2', '-2', '-2/3', '-2']
+      d^c at 4X: T [-2, 0, 0] (mean -2/3); m^2 [-16, -8, -2] (mean frame -22/3); Q [14, 14, 14]; mean frame ['-2', '-1', '4/3', '1']
+      Q(2/3) at 1: T [-4, -4, -2] (mean -10/3); m^2 [-2, 4, 12] (mean frame 6); Q [16, 16, 16]; mean frame ['-1', '0', '-1/3', '-2']
+      Q(2/3) at 2: T [-10, -10, -8] (mean -28/3); m^2 [44, 70, 70] (mean frame 188/3); Q [16, 16, 16]; mean frame ['-1', '-3', '-7/3', '-3']
+      Q(2/3) at 3: T [-10, -10, -8] (mean -28/3); m^2 [44, 70, 70] (mean frame 188/3); Q [16, 16, 16]; mean frame ['-1', '-3', '-7/3', '-3']
+      Q(2/3) at 4: T [-4, -4, -2] (mean -10/3); m^2 [-2, 4, 12] (mean frame 6); Q [16, 16, 16]; mean frame ['-1', '-2', '-1/3', '0']
+      Q(2/3) at X: T [-2, -2, 0] (mean -4/3); m^2 [-12, -2, -2] (mean frame -4); Q [16, 16, 16]; mean frame ['-1', '-1', '5/3', '-1']
+      u^c at 1: T [14, 16, 16] (mean 46/3); m^2 [142, 184, 192] (mean frame 174); Q [12, 12, 12]; mean frame ['4', '5', '10/3', '3']
+      u^c at 2: T [8, 10, 10] (mean 28/3); m^2 [40, 70, 70] (mean frame 184/3); Q [12, 12, 12]; mean frame ['4', '2', '4/3', '2']
+      u^c at 3: T [8, 10, 10] (mean 28/3); m^2 [40, 70, 70] (mean frame 184/3); Q [12, 12, 12]; mean frame ['4', '2', '4/3', '2']
+      u^c at 4: T [14, 16, 16] (mean 46/3); m^2 [142, 184, 192] (mean frame 174); Q [12, 12, 12]; mean frame ['4', '3', '10/3', '5']
+      u^c at X: T [16, 18, 18] (mean 52/3); m^2 [192, 238, 238] (mean frame 224); Q [12, 12, 12]; mean frame ['4', '4', '16/3', '4']
+
+  -- variant: entry x T(left)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['324', '16', '144', '256', '16']; x^2 down ['4/9', '4/9', '256/9', '64/9', '64/9']; x^2 up ['100/9', '100/9', '784/9', '16/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[8.29, 5.16, 5.77], [2.25, 8.31, 7.79], [27.0, 1.5, 2.25]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (20.7, 5.28, 14.1); ratios within the kind off by (3.92, 2.68); best of 2 solution(s); amounts (a, b, v) = (0.881, 34.8, 8880.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (432.0, 133.0, 11.8); ratios off by (3.26, 11.3); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['324', '16', '144', '256', '16']; x^2 down ['4/9', '4/9', '256/9', '64/9', '64/9']; x^2 up ['100/9', '100/9', '784/9', '16/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[8.29, 5.16, 5.77], [2.25, 8.31, 7.79], [27.0, 1.5, 2.25]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (20.7, 5.28, 14.1); ratios within the kind off by (3.92, 2.68); best of 2 solution(s); amounts (a, b, v) = (0.881, 34.8, 8880.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (432.0, 133.0, 11.8); ratios off by (3.26, 11.3); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['324', '256', '144', '256', '16']; x^2 down ['4/9', '256/9', '256/9', '64/9', '64/9']; x^2 up ['100/9', '784/9', '784/9', '16/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[16.3, 3.77, 2.82], [27.0, 1.51, 2.92], [2.25, 24.0, 6.74]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (15.2, 23.7, 7.15); ratios within the kind off by (1.56, 3.32); best of 2 solution(s); amounts (a, b, v) = (139.0, 1.74, 1110.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (433.0, 133.0, 11.8); ratios off by (3.26, 11.3); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['324', '256', '144', '256', '16']; x^2 down ['4/9', '256/9', '256/9', '64/9', '64/9']; x^2 up ['100/9', '784/9', '784/9', '16/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[16.3, 3.77, 2.82], [27.0, 1.51, 2.92], [2.25, 24.0, 6.74]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (15.2, 23.7, 7.15); ratios within the kind off by (1.56, 3.32); best of 2 solution(s); amounts (a, b, v) = (139.0, 1.74, 1110.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (433.0, 133.0, 11.8); ratios off by (3.26, 11.3); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['225', '100', '225', '100', '100']; x^2 down ['49/9', '256/9', '49/9', '64/9', '64/9']; x^2 up ['361/9', '100/9', '361/9', '16/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[6.43, 4.13, 3.07], [6.43, 3.75, 2.11], [6.42, 4.29, 5.61]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (34.5, 5.65, 4.42); ratios within the kind off by (6.11, 1.28); best of 2 solution(s); amounts (a, b, v) = (39.8, 1.76, 1110.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (99.8, 684.0, 17.4); ratios off by (6.86, 39.4); best of 3
+  [4 s]
+
+  -- variant: entry x T(right)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['324', '324', '576', '256', '256']; x^2 down ['4/9', '1936/9', '400/9', '64/9', '1936/9']; x^2 up ['2116/9', '2704/9', '784/9', '2116/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[6.26, 4.1, 1.57], [3.6, 6.01, 1.3], [26.8, 2.4, 1.64]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (33.1, 5.28, 2.91); ratios within the kind off by (6.28, 1.81); best of 2 solution(s); amounts (a, b, v) = (0.705, 34.8, 404.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (118.0, 133.0, 11.8); ratios off by (1.13, 11.3); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['324', '324', '576', '256', '256']; x^2 down ['4/9', '1936/9', '400/9', '64/9', '1936/9']; x^2 up ['2116/9', '2704/9', '784/9', '2116/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[6.26, 4.1, 1.57], [3.6, 6.01, 1.3], [26.8, 2.4, 1.64]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (33.1, 5.28, 2.91); ratios within the kind off by (6.28, 1.81); best of 2 solution(s); amounts (a, b, v) = (0.705, 34.8, 404.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (118.0, 133.0, 11.8); ratios off by (1.13, 11.3); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['324', '576', '576', '256', '256']; x^2 down ['4/9', '64/9', '400/9', '64/9', '1936/9']; x^2 up ['2116/9', '784/9', '2704/9', '784/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[27.0, 2.37, 2.35], [27.0, 1.61, 4.8], [3.59, 24.0, 6.73]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (10.1, 23.7, 21.2); ratios within the kind off by (2.35, 1.12); best of 2 solution(s); amounts (a, b, v) = (139.0, 0.321, 2210.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (118.0, 133.0, 11.8); ratios off by (1.13, 11.3); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['324', '576', '576', '256', '256']; x^2 down ['4/9', '64/9', '400/9', '64/9', '1936/9']; x^2 up ['2116/9', '784/9', '2704/9', '784/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[27.0, 2.37, 2.35], [27.0, 1.61, 4.8], [3.59, 24.0, 6.73]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (10.1, 23.7, 21.2); ratios within the kind off by (2.35, 1.12); best of 2 solution(s); amounts (a, b, v) = (139.0, 0.321, 2210.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (118.0, 133.0, 11.8); ratios off by (1.13, 11.3); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['441', '576', '441', '256', '256']; x^2 down ['121/9', '676/9', '121/9', '676/9', '676/9']; x^2 up ['1369/9', '2704/9', '1369/9', '2116/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[5.73, 2.37, 2.77], [5.73, 1.85, 2.87], [5.71, 4.37, 2.42]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (17.0, 5.04, 6.52); ratios within the kind off by (3.38, 1.29); best of 2 solution(s); amounts (a, b, v) = (25.3, 0.543, 682.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (80.5, 552.0, 29.0); ratios off by (6.86, 19.1); best of 3
+  [5 s]
+
+  -- variant: entry x T(ten/row)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['324', '324', '576', '256', '256']; x^2 down ['4/9', '4/9', '256/9', '64/9', '64/9']; x^2 up ['100/9', '100/9', '784/9', '16/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[16.6, 5.25, 8.39], [4.5, 8.31, 19.5], [27.0, 6.0, 4.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (41.4, 5.28, 63.6); ratios within the kind off by (7.85, 12.1); best of 2 solution(s); amounts (a, b, v) = (0.881, 34.8, 8880.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (432.0, 133.0, 11.8); ratios off by (3.26, 11.3); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['324', '324', '576', '256', '256']; x^2 down ['4/9', '4/9', '256/9', '64/9', '64/9']; x^2 up ['100/9', '100/9', '784/9', '16/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[16.6, 5.25, 8.39], [4.5, 8.31, 19.5], [27.0, 6.0, 4.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (41.4, 5.28, 63.6); ratios within the kind off by (7.85, 12.1); best of 2 solution(s); amounts (a, b, v) = (0.881, 34.8, 8880.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (432.0, 133.0, 11.8); ratios off by (3.26, 11.3); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['324', '576', '576', '256', '256']; x^2 down ['4/9', '256/9', '256/9', '64/9', '64/9']; x^2 up ['100/9', '784/9', '784/9', '16/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[27.0, 5.92, 4.56], [27.0, 6.0, 4.5], [4.5, 24.0, 6.74]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (55.0, 23.7, 10.6); ratios within the kind off by (2.32, 2.23); best of 2 solution(s); amounts (a, b, v) = (139.0, 1.74, 1110.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (433.0, 133.0, 11.8); ratios off by (3.26, 11.3); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['324', '576', '576', '256', '256']; x^2 down ['4/9', '256/9', '256/9', '64/9', '64/9']; x^2 up ['100/9', '784/9', '784/9', '16/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[27.0, 5.92, 4.56], [27.0, 6.0, 4.5], [4.5, 24.0, 6.74]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (55.0, 23.7, 10.6); ratios within the kind off by (2.32, 2.23); best of 2 solution(s); amounts (a, b, v) = (139.0, 1.74, 1110.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (433.0, 133.0, 11.8); ratios off by (3.26, 11.3); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['441', '576', '441', '256', '256']; x^2 down ['49/9', '256/9', '49/9', '64/9', '64/9']; x^2 up ['361/9', '100/9', '361/9', '16/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[9.0, 6.3, 5.47], [9.0, 6.0, 4.66], [8.99, 6.86, 7.86]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (55.2, 7.91, 10.6); ratios within the kind off by (6.98, 1.34); best of 2 solution(s); amounts (a, b, v) = (39.8, 1.76, 1110.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (99.8, 684.0, 17.4); ratios off by (6.86, 39.4); best of 3
+  [6 s]
+
+  -- variant: entry x T(five/col)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['324', '16', '144', '256', '16']; x^2 down ['4/9', '1936/9', '400/9', '64/9', '1936/9']; x^2 up ['2116/9', '2704/9', '784/9', '2116/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[3.13, 4.04, 1.08], [1.8, 6.01, 0.522], [26.8, 0.601, 0.818]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (16.6, 5.28, 0.733); ratios within the kind off by (3.14, 7.2); best of 2 solution(s); amounts (a, b, v) = (0.705, 34.8, 404.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (118.0, 133.0, 11.8); ratios off by (1.13, 11.3); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['324', '16', '144', '256', '16']; x^2 down ['4/9', '1936/9', '400/9', '64/9', '1936/9']; x^2 up ['2116/9', '2704/9', '784/9', '2116/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[3.13, 4.04, 1.08], [1.8, 6.01, 0.522], [26.8, 0.601, 0.818]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (16.6, 5.28, 0.733); ratios within the kind off by (3.14, 7.2); best of 2 solution(s); amounts (a, b, v) = (0.705, 34.8, 404.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (118.0, 133.0, 11.8); ratios off by (1.13, 11.3); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['324', '256', '144', '256', '16']; x^2 down ['4/9', '64/9', '400/9', '64/9', '1936/9']; x^2 up ['2116/9', '784/9', '2704/9', '784/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[16.3, 1.51, 1.45], [27.0, 0.407, 3.12], [1.8, 24.0, 6.73]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (2.59, 23.7, 14.1); ratios within the kind off by (9.15, 1.68); best of 2 solution(s); amounts (a, b, v) = (139.0, 0.321, 2210.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (118.0, 133.0, 11.8); ratios off by (1.13, 11.3); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['324', '256', '144', '256', '16']; x^2 down ['4/9', '64/9', '400/9', '64/9', '1936/9']; x^2 up ['2116/9', '784/9', '2704/9', '784/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[16.3, 1.51, 1.45], [27.0, 0.407, 3.12], [1.8, 24.0, 6.73]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (2.59, 23.7, 14.1); ratios within the kind off by (9.15, 1.68); best of 2 solution(s); amounts (a, b, v) = (139.0, 0.321, 2210.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (118.0, 133.0, 11.8); ratios off by (1.13, 11.3); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['225', '100', '225', '100', '100']; x^2 down ['121/9', '676/9', '121/9', '676/9', '676/9']; x^2 up ['1369/9', '2704/9', '1369/9', '2116/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[4.09, 1.55, 1.56], [4.09, 1.16, 1.3], [4.08, 2.73, 1.73]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (10.6, 3.6, 2.72); ratios within the kind off by (2.96, 1.32); best of 2 solution(s); amounts (a, b, v) = (25.3, 0.543, 682.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (80.5, 552.0, 29.0); ratios off by (6.86, 19.1); best of 3
+  [6 s]
+
+  -- variant: entry x m2(left)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['56644', '16', '11664', '35344', '16']; x^2 down ['196/9', '196/9', '400', '16/9', '16/9']; x^2 up ['36', '36', '35344/9', '16']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[44.9, 28.5, 19.8], [10.3, 73.7, 17.4], [51.2, 3.62, 5.4]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (49.7, 124.0, 9.55); ratios within the kind off by (2.5, 13.0); best of 2 solution(s); amounts (a, b, v) = (0.235, 69.7, 1260.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (784.0, 45.6, 3.07); ratios off by (17.2, 14.8); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['56644', '16', '11664', '35344', '16']; x^2 down ['196/9', '196/9', '400', '16/9', '16/9']; x^2 up ['36', '36', '35344/9', '16']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[44.9, 28.5, 19.8], [10.3, 73.7, 17.4], [51.2, 3.62, 5.4]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (49.7, 124.0, 9.55); ratios within the kind off by (2.5, 13.0); best of 2 solution(s); amounts (a, b, v) = (0.235, 69.7, 1260.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (784.0, 45.6, 3.07); ratios off by (17.2, 14.8); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['56644', '35344', '11664', '35344', '16']; x^2 down ['196/9', '400', '400', '16/9', '16/9']; x^2 up ['36', '35344/9', '35344/9', '16']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[35.5, 51.0, 8.44], [10.6, 22.8, 9.03], [5.91, 129.0, 51.0]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (75.4, 44.8, 22.2); ratios within the kind off by (1.68, 2.02); best of 2 solution(s); amounts (a, b, v) = (19.9, 3.51, 296.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (746.0, 48.0, 3.07); ratios off by (15.5, 15.6); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['56644', '35344', '11664', '35344', '16']; x^2 down ['196/9', '400', '400', '16/9', '16/9']; x^2 up ['36', '35344/9', '35344/9', '16']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[35.5, 51.0, 8.44], [10.6, 22.8, 9.03], [5.91, 129.0, 51.0]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (75.4, 44.8, 22.2); ratios within the kind off by (1.68, 2.02); best of 2 solution(s); amounts (a, b, v) = (19.9, 3.51, 296.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (746.0, 48.0, 3.07); ratios off by (15.5, 15.6); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['29929', '4900', '29929', '4900', '4900']; x^2 down ['529/9', '400', '529/9', '16/9', '16/9']; x^2 up ['10609/9', '36', '10609/9', '16']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[58.5, 22.6, 8.81], [22.6, 52.7, 4.66], [24.6, 48.1, 22.6]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (208.0, 46.2, 10.6); ratios within the kind off by (4.5, 4.34); best of 2 solution(s); amounts (a, b, v) = (0.613, 69.7, 294.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (60.4, 72.2, 9.21); ratios off by (1.2, 7.84); best of 3
+  [7 s]
+
+  -- variant: entry x m2(right)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['56644', '56644', '186624', '33856', '33856']; x^2 down ['484/9', '222784/9', '1024', '64/9', '222784/9']; x^2 up ['30276', '50176', '33856/9', '30276']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[43.4, 13.5, 1.91], [20.5, 45.1, 1.61], [32.5, 5.75, 2.74]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (124.0, 60.7, 5.87); ratios within the kind off by (2.05, 10.3); best of 2 solution(s); amounts (a, b, v) = (0.147, 34.8, 37.6) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (32.4, 342.0, 37.3); ratios off by (10.6, 9.16); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['56644', '56644', '186624', '33856', '33856']; x^2 down ['484/9', '222784/9', '1024', '64/9', '222784/9']; x^2 up ['30276', '50176', '33856/9', '30276']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[43.4, 13.5, 1.91], [20.5, 45.1, 1.61], [32.5, 5.75, 2.74]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (124.0, 60.7, 5.87); ratios within the kind off by (2.05, 10.3); best of 2 solution(s); amounts (a, b, v) = (0.147, 34.8, 37.6) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (32.4, 342.0, 37.3); ratios off by (10.6, 9.16); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['56644', '186624', '186624', '33856', '33856']; x^2 down ['484/9', '64/9', '1024', '64/9', '222784/9']; x^2 up ['30276', '33856/9', '50176', '33856/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[32.5, 6.17, 3.9], [32.5, 5.61, 8.05], [13.4, 52.3, 32.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (10.8, 28.5, 382.0); ratios within the kind off by (2.65, 13.4); best of 2 solution(s); amounts (a, b, v) = (12.7, 0.0299, 2220.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (32.3, 342.0, 37.3); ratios off by (10.6, 9.16); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['56644', '186624', '186624', '33856', '33856']; x^2 down ['484/9', '64/9', '1024', '64/9', '222784/9']; x^2 up ['30276', '33856/9', '50176', '33856/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[32.5, 6.17, 3.9], [32.5, 5.61, 8.05], [13.4, 52.3, 32.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (10.8, 28.5, 382.0); ratios within the kind off by (2.65, 13.4); best of 2 solution(s); amounts (a, b, v) = (12.7, 0.0299, 2220.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (32.3, 342.0, 37.3); ratios off by (10.6, 9.16); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['112225', '186624', '112225', '33856', '33856']; x^2 down ['1369/9', '2916', '1369/9', '2916', '2916']; x^2 up ['124609/9', '50176', '124609/9', '30276']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[26.1, 4.89, 7.58], [27.2, 3.41, 8.27], [26.9, 15.0, 6.2]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (31.5, 23.9, 18.8); ratios within the kind off by (1.32, 1.27); best of 2 solution(s); amounts (a, b, v) = (7.53, 0.0874, 109.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (28.4, 195.0, 18.9); ratios off by (6.86, 10.3); best of 3
+  [7 s]
+
+  -- variant: entry x m2(ten/row)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['56644', '56644', '186624', '33856', '33856']; x^2 down ['196/9', '196/9', '400', '16/9', '16/9']; x^2 up ['36', '36', '35344/9', '16']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[133.0, 39.3, 29.0], [41.3, 72.1, 51.0], [51.2, 137.0, 21.6]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (199.0, 121.0, 120.0); ratios within the kind off by (1.64, 1.01); best of 2 solution(s); amounts (a, b, v) = (0.235, 69.7, 1260.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (784.0, 45.6, 3.07); ratios off by (17.2, 14.8); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['56644', '56644', '186624', '33856', '33856']; x^2 down ['196/9', '196/9', '400', '16/9', '16/9']; x^2 up ['36', '36', '35344/9', '16']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[133.0, 39.3, 29.0], [41.3, 72.1, 51.0], [51.2, 137.0, 21.6]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (199.0, 121.0, 120.0); ratios within the kind off by (1.64, 1.01); best of 2 solution(s); amounts (a, b, v) = (0.235, 69.7, 1260.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (784.0, 45.6, 3.07); ratios off by (17.2, 14.8); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['56644', '186624', '186624', '33856', '33856']; x^2 down ['196/9', '400', '400', '16/9', '16/9']; x^2 up ['36', '35344/9', '35344/9', '16']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[98.5, 70.8, 21.8], [51.0, 138.0, 21.6], [23.6, 126.0, 51.0]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (469.0, 121.0, 50.9); ratios within the kind off by (3.87, 2.38); best of 2 solution(s); amounts (a, b, v) = (1.01, 69.7, 279.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (746.0, 48.0, 3.07); ratios off by (15.5, 15.6); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['56644', '186624', '186624', '33856', '33856']; x^2 down ['196/9', '400', '400', '16/9', '16/9']; x^2 up ['36', '35344/9', '35344/9', '16']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[98.5, 70.8, 21.8], [51.0, 138.0, 21.6], [23.6, 126.0, 51.0]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (469.0, 121.0, 50.9); ratios within the kind off by (3.87, 2.38); best of 2 solution(s); amounts (a, b, v) = (1.01, 69.7, 279.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (746.0, 48.0, 3.07); ratios off by (15.5, 15.6); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['112225', '186624', '112225', '33856', '33856']; x^2 down ['529/9', '400', '529/9', '16/9', '16/9']; x^2 up ['10609/9', '36', '10609/9', '16']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[142.0, 43.7, 25.9], [43.7, 138.0, 22.2], [47.5, 127.0, 43.7]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (402.0, 121.0, 52.1); ratios within the kind off by (3.31, 2.33); best of 2 solution(s); amounts (a, b, v) = (0.613, 69.7, 294.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (60.4, 72.2, 9.21); ratios off by (1.2, 7.84); best of 3
+  [8 s]
+
+  -- variant: entry x m2(five/col)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['56644', '16', '11664', '35344', '16']; x^2 down ['484/9', '222784/9', '1024', '64/9', '222784/9']; x^2 up ['30276', '50176', '33856/9', '30276']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[14.6, 9.79, 1.31], [5.13, 46.0, 0.549], [32.5, 0.152, 0.686]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (31.0, 62.0, 4.67); ratios within the kind off by (2.0, 13.3); best of 2 solution(s); amounts (a, b, v) = (0.147, 34.8, 37.6) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (32.4, 342.0, 37.3); ratios off by (10.6, 9.16); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['56644', '16', '11664', '35344', '16']; x^2 down ['484/9', '222784/9', '1024', '64/9', '222784/9']; x^2 up ['30276', '50176', '33856/9', '30276']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[14.6, 9.79, 1.31], [5.13, 46.0, 0.549], [32.5, 0.152, 0.686]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (31.0, 62.0, 4.67); ratios within the kind off by (2.0, 13.3); best of 2 solution(s); amounts (a, b, v) = (0.147, 34.8, 37.6) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (32.4, 342.0, 37.3); ratios off by (10.6, 9.16); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['56644', '35344', '11664', '35344', '16']; x^2 down ['484/9', '64/9', '1024', '64/9', '222784/9']; x^2 up ['30276', '33856/9', '50176', '33856/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[11.7, 4.45, 1.51], [6.75, 0.925, 3.37], [3.35, 53.4, 32.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.62, 1.44, 166.0); ratios within the kind off by (3.2, 115.0); best of 2 solution(s); amounts (a, b, v) = (0.641, 0.59, 2220.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (32.3, 342.0, 37.3); ratios off by (10.6, 9.16); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['56644', '35344', '11664', '35344', '16']; x^2 down ['484/9', '64/9', '1024', '64/9', '222784/9']; x^2 up ['30276', '33856/9', '50176', '33856/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[11.7, 4.45, 1.51], [6.75, 0.925, 3.37], [3.35, 53.4, 32.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.62, 1.44, 166.0); ratios within the kind off by (3.2, 115.0); best of 2 solution(s); amounts (a, b, v) = (0.641, 0.59, 2220.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (32.3, 342.0, 37.3); ratios off by (10.6, 9.16); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['29929', '4900', '29929', '4900', '4900']; x^2 down ['1369/9', '2916', '1369/9', '2916', '2916']; x^2 up ['124609/9', '50176', '124609/9', '30276']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[10.8, 2.52, 2.57], [14.0, 1.3, 1.73], [13.9, 5.68, 3.2]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (12.3, 12.3, 3.05); ratios within the kind off by (1.01, 4.04); best of 2 solution(s); amounts (a, b, v) = (7.53, 0.0874, 109.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (28.4, 195.0, 18.9); ratios off by (6.86, 10.3); best of 3
+  [8 s]
+
+  -- variant: entry x drift(left)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/225', '4/25', '36/25', '1156/225', '4/25']; x^2 down ['529/18225', '529/18225', '1444/18225', '676/18225', '676/18225']; x^2 up ['529/18225', '529/18225', '484/729', '676/18225']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[4.26, 12.3, 10.7], [4.26, 11.8, 6.14], [16.8, 2.08, 4.26]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (39.2, 10.3, 5.58); ratios within the kind off by (3.79, 1.85); best of 2 solution(s); amounts (a, b, v) = (16.7, 482.0, 34700.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (56.6, 2100.0, 68.1); ratios off by (37.1, 30.8); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/225', '4/25', '36/25', '1156/225', '4/25']; x^2 down ['529/18225', '529/18225', '1444/18225', '676/18225', '676/18225']; x^2 up ['529/18225', '529/18225', '484/729', '676/18225']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[4.26, 12.3, 10.7], [4.26, 11.8, 6.14], [16.8, 2.08, 4.26]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (39.2, 10.3, 5.58); ratios within the kind off by (3.79, 1.85); best of 2 solution(s); amounts (a, b, v) = (16.7, 482.0, 34700.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (56.6, 2100.0, 68.1); ratios off by (37.1, 30.8); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/225', '1156/225', '36/25', '1156/225', '4/25']; x^2 down ['529/18225', '1444/18225', '1444/18225', '676/18225', '676/18225']; x^2 up ['529/18225', '484/729', '484/729', '676/18225']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[6.64, 8.45, 6.96], [16.8, 2.09, 7.71], [4.26, 13.3, 14.9]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (19.2, 14.8, 19.0); ratios within the kind off by (1.3, 1.28); best of 2 solution(s); amounts (a, b, v) = (545.0, 24.4, 21000.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (56.4, 2100.0, 68.1); ratios off by (37.2, 30.8); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/225', '1156/225', '36/25', '1156/225', '4/25']; x^2 down ['529/18225', '1444/18225', '1444/18225', '676/18225', '676/18225']; x^2 up ['529/18225', '484/729', '484/729', '676/18225']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[6.64, 8.45, 6.96], [16.8, 2.09, 7.71], [4.26, 13.3, 14.9]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (19.2, 14.8, 19.0); ratios within the kind off by (1.3, 1.28); best of 2 solution(s); amounts (a, b, v) = (545.0, 24.4, 21000.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (56.4, 2100.0, 68.1); ratios off by (37.2, 30.8); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['3721/900', '1', '3721/900', '1', '1']; x^2 down ['3721/72900', '1444/18225', '3721/72900', '676/18225', '676/18225']; x^2 up ['17689/72900', '529/18225', '17689/72900', '676/18225']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[8.31, 6.19, 6.09], [9.0, 5.2, 4.24], [9.0, 5.19, 9.0]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (47.8, 7.91, 8.37); ratios within the kind off by (6.04, 1.06); best of 2 solution(s); amounts (a, b, v) = (411.0, 24.4, 21000.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (124.0, 726.0, 18.9); ratios off by (5.86, 38.4); best of 3
+  [9 s]
+
+  -- variant: entry x drift(right)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/225', '1849/225', '576/25', '144/25', '144/25']; x^2 down ['49/729', '2704/729', '3136/18225', '16/729', '2704/729']; x^2 up ['3025/729', '118336/18225', '13456/18225', '3025/729']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[13.5, 11.6, 1.89], [11.6, 16.2, 1.58], [11.1, 5.79, 2.49]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (106.0, 14.2, 3.65); ratios within the kind off by (7.47, 3.91); best of 2 solution(s); amounts (a, b, v) = (11.3, 627.0, 3070.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (81.7, 378.0, 39.0); ratios off by (4.63, 9.71); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/225', '1849/225', '576/25', '144/25', '144/25']; x^2 down ['49/729', '2704/729', '3136/18225', '16/729', '2704/729']; x^2 up ['3025/729', '118336/18225', '13456/18225', '3025/729']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[13.5, 11.6, 1.89], [11.6, 16.2, 1.58], [11.1, 5.79, 2.49]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (106.0, 14.2, 3.65); ratios within the kind off by (7.47, 3.91); best of 2 solution(s); amounts (a, b, v) = (11.3, 627.0, 3070.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (81.7, 378.0, 39.0); ratios off by (4.63, 9.71); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/225', '576/25', '576/25', '144/25', '144/25']; x^2 down ['49/729', '16/729', '3136/18225', '16/729', '2704/729']; x^2 up ['3025/729', '13456/18225', '118336/18225', '13456/18225']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[11.1, 5.85, 3.55], [11.1, 4.13, 7.31], [11.5, 15.9, 11.1]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (11.5, 9.72, 76.3); ratios within the kind off by (1.18, 7.85); best of 2 solution(s); amounts (a, b, v) = (358.0, 2.44, 40000.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (81.5, 378.0, 39.0); ratios off by (4.64, 9.71); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/225', '576/25', '576/25', '144/25', '144/25']; x^2 down ['49/729', '16/729', '3136/18225', '16/729', '2704/729']; x^2 up ['3025/729', '13456/18225', '118336/18225', '13456/18225']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[11.1, 5.85, 3.55], [11.1, 4.13, 7.31], [11.5, 15.9, 11.1]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (11.5, 9.72, 76.3); ratios within the kind off by (1.18, 7.85); best of 2 solution(s); amounts (a, b, v) = (358.0, 2.44, 40000.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (81.5, 378.0, 39.0); ratios off by (4.64, 9.71); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['529/36', '576/25', '529/36', '144/25', '144/25']; x^2 down ['8281/72900', '361/729', '8281/72900', '361/729', '361/729']; x^2 up ['152881/72900', '118336/18225', '152881/72900', '3025/729']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[11.4, 4.31, 6.45], [11.4, 3.42, 6.99], [11.3, 7.13, 5.44]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (31.4, 10.0, 16.1); ratios within the kind off by (3.14, 1.61); best of 2 solution(s); amounts (a, b, v) = (276.0, 6.68, 8400.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (63.0, 432.0, 20.0); ratios off by (6.86, 21.6); best of 3
+  [10 s]
+
+  -- variant: entry x drift(ten/row)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/225', '1849/225', '576/25', '144/25', '144/25']; x^2 down ['529/18225', '529/18225', '1444/18225', '676/18225', '676/18225']; x^2 up ['529/18225', '529/18225', '484/729', '676/18225']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[14.7, 15.6, 15.6], [17.1, 12.5, 16.8], [16.8, 12.5, 17.1]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (115.0, 15.0, 39.6); ratios within the kind off by (7.64, 2.64); best of 2 solution(s); amounts (a, b, v) = (330.0, 24.4, 34700.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (56.6, 2100.0, 68.1); ratios off by (37.1, 30.8); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/225', '1849/225', '576/25', '144/25', '144/25']; x^2 down ['529/18225', '529/18225', '1444/18225', '676/18225', '676/18225']; x^2 up ['529/18225', '529/18225', '484/729', '676/18225']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[14.7, 15.6, 15.6], [17.1, 12.5, 16.8], [16.8, 12.5, 17.1]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (115.0, 15.0, 39.6); ratios within the kind off by (7.64, 2.64); best of 2 solution(s); amounts (a, b, v) = (330.0, 24.4, 34700.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (56.6, 2100.0, 68.1); ratios off by (37.1, 30.8); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/225', '576/25', '576/25', '144/25', '144/25']; x^2 down ['529/18225', '1444/18225', '1444/18225', '676/18225', '676/18225']; x^2 up ['529/18225', '484/729', '484/729', '676/18225']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[16.8, 12.6, 16.8], [16.8, 12.5, 17.0], [17.0, 14.1, 14.9]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (115.0, 14.8, 40.2); ratios within the kind off by (7.75, 2.71); best of 2 solution(s); amounts (a, b, v) = (545.0, 24.4, 21000.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (56.4, 2100.0, 68.1); ratios off by (37.2, 30.8); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/225', '576/25', '576/25', '144/25', '144/25']; x^2 down ['529/18225', '1444/18225', '1444/18225', '676/18225', '676/18225']; x^2 up ['529/18225', '484/729', '484/729', '676/18225']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[16.8, 12.6, 16.8], [16.8, 12.5, 17.0], [17.0, 14.1, 14.9]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (115.0, 14.8, 40.2); ratios within the kind off by (7.75, 2.71); best of 2 solution(s); amounts (a, b, v) = (545.0, 24.4, 21000.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (56.4, 2100.0, 68.1); ratios off by (37.2, 30.8); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['529/36', '576/25', '529/36', '144/25', '144/25']; x^2 down ['3721/72900', '1444/18225', '3721/72900', '676/18225', '676/18225']; x^2 up ['17689/72900', '529/18225', '17689/72900', '676/18225']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[17.0, 12.7, 16.6], [17.0, 12.5, 17.0], [17.0, 12.5, 17.0]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (115.0, 14.9, 40.2); ratios within the kind off by (7.68, 2.69); best of 2 solution(s); amounts (a, b, v) = (411.0, 24.4, 21000.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (124.0, 726.0, 18.9); ratios off by (5.86, 38.4); best of 3
+  [10 s]
+
+  -- variant: entry x drift(five/col)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/225', '4/25', '36/25', '1156/225', '4/25']; x^2 down ['49/729', '2704/729', '3136/18225', '16/729', '2704/729']; x^2 up ['3025/729', '118336/18225', '13456/18225', '3025/729']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[3.9, 9.16, 1.29], [2.89, 15.3, 0.577], [11.1, 0.968, 0.623]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (26.6, 13.5, 1.12); ratios within the kind off by (1.98, 12.0); best of 2 solution(s); amounts (a, b, v) = (11.3, 627.0, 3070.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (81.7, 378.0, 39.0); ratios off by (4.63, 9.71); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/225', '4/25', '36/25', '1156/225', '4/25']; x^2 down ['49/729', '2704/729', '3136/18225', '16/729', '2704/729']; x^2 up ['3025/729', '118336/18225', '13456/18225', '3025/729']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[3.9, 9.16, 1.29], [2.89, 15.3, 0.577], [11.1, 0.968, 0.623]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (26.6, 13.5, 1.12); ratios within the kind off by (1.98, 12.0); best of 2 solution(s); amounts (a, b, v) = (11.3, 627.0, 3070.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (81.7, 378.0, 39.0); ratios off by (4.63, 9.71); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/225', '1156/225', '36/25', '1156/225', '4/25']; x^2 down ['49/729', '16/729', '3136/18225', '16/729', '2704/729']; x^2 up ['3025/729', '13456/18225', '118336/18225', '13456/18225']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[4.37, 3.91, 1.47], [11.1, 0.693, 3.31], [2.87, 15.0, 11.1]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (1.91, 9.72, 36.0); ratios within the kind off by (5.09, 3.71); best of 2 solution(s); amounts (a, b, v) = (358.0, 2.44, 40000.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (81.5, 378.0, 39.0); ratios off by (4.64, 9.71); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/225', '1156/225', '36/25', '1156/225', '4/25']; x^2 down ['49/729', '16/729', '3136/18225', '16/729', '2704/729']; x^2 up ['3025/729', '13456/18225', '118336/18225', '13456/18225']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[4.37, 3.91, 1.47], [11.1, 0.693, 3.31], [2.87, 15.0, 11.1]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (1.91, 9.72, 36.0); ratios within the kind off by (5.09, 3.71); best of 2 solution(s); amounts (a, b, v) = (358.0, 2.44, 40000.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (81.5, 378.0, 39.0); ratios off by (4.64, 9.71); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['3721/900', '1', '3721/900', '1', '1']; x^2 down ['8281/72900', '361/729', '8281/72900', '361/729', '361/729']; x^2 up ['152881/72900', '118336/18225', '152881/72900', '3025/729']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[5.57, 2.09, 2.36], [6.03, 1.43, 1.74], [6.02, 2.97, 2.89]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (13.1, 5.3, 3.35); ratios within the kind off by (2.47, 1.58); best of 2 solution(s); amounts (a, b, v) = (276.0, 6.68, 8400.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (63.0, 432.0, 20.0); ratios off by (6.86, 21.6); best of 3
+  [11 s]
+
+  -- variant: entry x sin2m(left)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['64/225', '64/225', '64/225', '64/225', '64/225']; x^2 up ['64/225', '64/225', '64/225', '64/225']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.937; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.937, 0.938, 0.937], [0.937, 0.937, 0.938], [0.938, 0.938, 0.938]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.62, 0.824, 2.21); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (8.81, 174.0, 11100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['64/225', '64/225', '64/225', '64/225', '64/225']; x^2 up ['64/225', '64/225', '64/225', '64/225']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.937; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.937, 0.938, 0.937], [0.938, 0.937, 0.938], [0.937, 0.938, 0.938]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.62, 0.824, 2.21); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (174.0, 8.81, 11100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['64/225', '64/225', '64/225', '64/225', '64/225']; x^2 up ['64/225', '64/225', '64/225', '64/225']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.937; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.937, 0.938, 0.937], [0.938, 0.937, 0.938], [0.938, 0.938, 0.938]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.62, 0.824, 2.21); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (174.0, 8.81, 11100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['64/225', '64/225', '64/225', '64/225', '64/225']; x^2 up ['64/225', '64/225', '64/225', '64/225']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.937; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.937, 0.938, 0.937], [0.938, 0.937, 0.938], [0.937, 0.938, 0.938]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.62, 0.824, 2.21); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (174.0, 8.81, 11100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['64/225', '64/225', '64/225', '64/225', '64/225']; x^2 up ['64/225', '64/225', '64/225', '64/225']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.937; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.937, 0.938, 0.937], [0.937, 0.937, 0.938], [0.938, 0.938, 0.938]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.62, 0.824, 2.21); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (8.81, 174.0, 11100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+  [11 s]
+
+  -- variant: entry x sin2m(right)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/25', '1/25', '1/25', '1/25', '1/25']; x^2 down ['49/225', '49/225', '49/225', '49/225', '49/225']; x^2 up ['4/25', '4/25', '4/25', '4/25']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.429; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.429, 0.429, 0.429], [0.429, 0.429, 0.429], [0.429, 0.429, 0.429]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (3.94, 0.377, 1.01); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (199.0, 10.1, 12700.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (316.0, 2170.0, 48.1); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/25', '1/25', '1/25', '1/25', '1/25']; x^2 down ['49/225', '49/225', '49/225', '49/225', '49/225']; x^2 up ['4/25', '4/25', '4/25', '4/25']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.429; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.429, 0.429, 0.429], [0.429, 0.429, 0.429], [0.429, 0.429, 0.429]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (3.94, 0.377, 1.01); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (199.0, 10.1, 12700.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (316.0, 2170.0, 48.1); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/25', '1/25', '1/25', '1/25', '1/25']; x^2 down ['49/225', '49/225', '49/225', '49/225', '49/225']; x^2 up ['4/25', '4/25', '4/25', '4/25']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.429; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.429, 0.429, 0.429], [0.429, 0.429, 0.429], [0.429, 0.429, 0.429]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (3.94, 0.377, 1.01); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (199.0, 10.1, 12700.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (316.0, 2170.0, 48.1); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/25', '1/25', '1/25', '1/25', '1/25']; x^2 down ['49/225', '49/225', '49/225', '49/225', '49/225']; x^2 up ['4/25', '4/25', '4/25', '4/25']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.429; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.429, 0.429, 0.429], [0.429, 0.429, 0.429], [0.429, 0.429, 0.429]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (3.94, 0.377, 1.01); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (199.0, 10.1, 12700.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (316.0, 2170.0, 48.1); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/25', '1/25', '1/25', '1/25', '1/25']; x^2 down ['49/225', '49/225', '49/225', '49/225', '49/225']; x^2 up ['4/25', '4/25', '4/25', '4/25']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.429; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.429, 0.429, 0.429], [0.429, 0.429, 0.429], [0.429, 0.429, 0.429]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (3.94, 0.377, 1.01); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (199.0, 10.1, 12700.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (316.0, 2170.0, 48.1); ratios off by (6.86, 45.1); best of 3
+  [12 s]
+
+  -- variant: entry x sin2m(ten/row)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/25', '1/25', '1/25', '1/25', '1/25']; x^2 down ['64/225', '64/225', '64/225', '64/225', '64/225']; x^2 up ['64/225', '64/225', '64/225', '64/225']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.375; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.375, 0.375, 0.375], [0.375, 0.375, 0.375], [0.375, 0.375, 0.375]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (3.45, 0.33, 0.883); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (174.0, 8.81, 11100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/25', '1/25', '1/25', '1/25', '1/25']; x^2 down ['64/225', '64/225', '64/225', '64/225', '64/225']; x^2 up ['64/225', '64/225', '64/225', '64/225']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.375; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.375, 0.375, 0.375], [0.375, 0.375, 0.375], [0.375, 0.375, 0.375]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (3.45, 0.33, 0.883); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (8.81, 174.0, 11100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/25', '1/25', '1/25', '1/25', '1/25']; x^2 down ['64/225', '64/225', '64/225', '64/225', '64/225']; x^2 up ['64/225', '64/225', '64/225', '64/225']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.375; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.375, 0.375, 0.375], [0.375, 0.375, 0.375], [0.375, 0.375, 0.375]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (3.45, 0.33, 0.883); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (8.81, 174.0, 11100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/25', '1/25', '1/25', '1/25', '1/25']; x^2 down ['64/225', '64/225', '64/225', '64/225', '64/225']; x^2 up ['64/225', '64/225', '64/225', '64/225']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.375; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.375, 0.375, 0.375], [0.375, 0.375, 0.375], [0.375, 0.375, 0.375]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (3.45, 0.33, 0.883); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (8.81, 174.0, 11100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/25', '1/25', '1/25', '1/25', '1/25']; x^2 down ['64/225', '64/225', '64/225', '64/225', '64/225']; x^2 up ['64/225', '64/225', '64/225', '64/225']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.375; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.375, 0.375, 0.375], [0.375, 0.375, 0.375], [0.375, 0.375, 0.375]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (3.45, 0.33, 0.883); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (8.81, 174.0, 11100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+  [12 s]
+
+  -- variant: entry x sin2m(five/col)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['49/225', '49/225', '49/225', '49/225', '49/225']; x^2 up ['4/25', '4/25', '4/25', '4/25']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.07; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.07, 1.07, 1.07], [1.07, 1.07, 1.07], [1.07, 1.07, 1.07]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.85, 0.942, 2.52); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (199.0, 10.1, 12700.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (316.0, 2170.0, 48.1); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['49/225', '49/225', '49/225', '49/225', '49/225']; x^2 up ['4/25', '4/25', '4/25', '4/25']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.07; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.07, 1.07, 1.07], [1.07, 1.07, 1.07], [1.07, 1.07, 1.07]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.85, 0.942, 2.52); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (10.1, 199.0, 12700.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (316.0, 2170.0, 48.1); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['49/225', '49/225', '49/225', '49/225', '49/225']; x^2 up ['4/25', '4/25', '4/25', '4/25']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.07; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.07, 1.07, 1.07], [1.07, 1.07, 1.07], [1.07, 1.07, 1.07]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.85, 0.942, 2.52); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (10.1, 199.0, 12700.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (316.0, 2170.0, 48.1); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['49/225', '49/225', '49/225', '49/225', '49/225']; x^2 up ['4/25', '4/25', '4/25', '4/25']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.07; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.07, 1.07, 1.07], [1.07, 1.07, 1.07], [1.07, 1.07, 1.07]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.85, 0.942, 2.52); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (199.0, 10.1, 12700.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (316.0, 2170.0, 48.1); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['49/225', '49/225', '49/225', '49/225', '49/225']; x^2 up ['4/25', '4/25', '4/25', '4/25']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.07; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.07, 1.07, 1.07], [1.07, 1.07, 1.07], [1.07, 1.07, 1.07]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.85, 0.942, 2.52); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (199.0, 10.1, 12700.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (316.0, 2170.0, 48.1); ratios off by (6.86, 45.1); best of 3
+  [13 s]
+
+  -- variant: entry x sinm(left)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['8/15', '8/15', '8/15', '8/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.968; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.968, 0.968, 0.968], [0.968, 0.968, 0.968], [0.968, 0.968, 0.968]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.91, 0.851, 2.28); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (127.0, 6.44, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['8/15', '8/15', '8/15', '8/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.968; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.968, 0.968, 0.968], [0.968, 0.968, 0.968], [0.968, 0.968, 0.968]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.91, 0.851, 2.28); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.44, 127.0, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['8/15', '8/15', '8/15', '8/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.968; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.968, 0.968, 0.968], [0.968, 0.968, 0.968], [0.968, 0.968, 0.968]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.91, 0.851, 2.28); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.44, 127.0, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['8/15', '8/15', '8/15', '8/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.968; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.968, 0.968, 0.968], [0.968, 0.968, 0.968], [0.968, 0.968, 0.968]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.91, 0.851, 2.28); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.44, 127.0, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['8/15', '8/15', '8/15', '8/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.968; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.968, 0.968, 0.968], [0.968, 0.968, 0.968], [0.968, 0.968, 0.968]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.91, 0.851, 2.28); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (127.0, 6.44, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+  [13 s]
+
+  -- variant: entry x sinm(right)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/5', '1/5', '1/5', '1/5', '1/5']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['2/5', '2/5', '2/5', '2/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.655; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.655, 0.655, 0.655], [0.655, 0.655, 0.655], [0.655, 0.655, 0.655]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (6.02, 0.576, 1.54); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.88, 136.0, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (293.0, 2010.0, 44.5); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/5', '1/5', '1/5', '1/5', '1/5']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['2/5', '2/5', '2/5', '2/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.655; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.655, 0.655, 0.655], [0.655, 0.655, 0.655], [0.655, 0.655, 0.655]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (6.02, 0.576, 1.54); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.88, 136.0, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (293.0, 2010.0, 44.5); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/5', '1/5', '1/5', '1/5', '1/5']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['2/5', '2/5', '2/5', '2/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.655; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.655, 0.655, 0.655], [0.655, 0.655, 0.655], [0.655, 0.655, 0.655]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (6.02, 0.576, 1.54); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (136.0, 6.88, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (293.0, 2010.0, 44.5); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/5', '1/5', '1/5', '1/5', '1/5']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['2/5', '2/5', '2/5', '2/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.655; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.655, 0.655, 0.655], [0.655, 0.655, 0.655], [0.655, 0.655, 0.655]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (6.02, 0.576, 1.54); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (136.0, 6.88, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (293.0, 2010.0, 44.5); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/5', '1/5', '1/5', '1/5', '1/5']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['2/5', '2/5', '2/5', '2/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.655; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.655, 0.655, 0.655], [0.655, 0.655, 0.655], [0.655, 0.655, 0.655]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (6.02, 0.576, 1.54); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.88, 136.0, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (293.0, 2010.0, 44.5); ratios off by (6.86, 45.1); best of 3
+  [14 s]
+
+  -- variant: entry x sinm(ten/row)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/5', '1/5', '1/5', '1/5', '1/5']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['8/15', '8/15', '8/15', '8/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.612; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.612, 0.612, 0.612], [0.612, 0.612, 0.612], [0.612, 0.612, 0.612]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (5.63, 0.538, 1.44); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.44, 127.0, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/5', '1/5', '1/5', '1/5', '1/5']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['8/15', '8/15', '8/15', '8/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.612; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.612, 0.612, 0.612], [0.612, 0.612, 0.612], [0.612, 0.612, 0.612]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (5.63, 0.538, 1.44); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (127.0, 6.44, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/5', '1/5', '1/5', '1/5', '1/5']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['8/15', '8/15', '8/15', '8/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.612; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.612, 0.612, 0.612], [0.612, 0.612, 0.612], [0.612, 0.612, 0.612]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (5.63, 0.538, 1.44); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (127.0, 6.44, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/5', '1/5', '1/5', '1/5', '1/5']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['8/15', '8/15', '8/15', '8/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.612; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.612, 0.612, 0.612], [0.612, 0.612, 0.612], [0.612, 0.612, 0.612]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (5.63, 0.538, 1.44); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (127.0, 6.44, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/5', '1/5', '1/5', '1/5', '1/5']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['8/15', '8/15', '8/15', '8/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.612; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.612, 0.612, 0.612], [0.612, 0.612, 0.612], [0.612, 0.612, 0.612]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (5.63, 0.538, 1.44); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.44, 127.0, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+  [14 s]
+
+  -- variant: entry x sinm(five/col)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['2/5', '2/5', '2/5', '2/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.04; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.04, 1.04, 1.04], [1.04, 1.04, 1.04], [1.04, 1.04, 1.04]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.52, 0.91, 2.44); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.88, 136.0, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (293.0, 2010.0, 44.5); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['2/5', '2/5', '2/5', '2/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.04; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.04, 1.04, 1.04], [1.04, 1.04, 1.04], [1.04, 1.04, 1.04]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.52, 0.91, 2.44); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.88, 136.0, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (293.0, 2010.0, 44.5); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['2/5', '2/5', '2/5', '2/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.04; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.04, 1.04, 1.04], [1.04, 1.04, 1.04], [1.04, 1.04, 1.04]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.52, 0.91, 2.44); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (136.0, 6.88, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (293.0, 2010.0, 44.5); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['2/5', '2/5', '2/5', '2/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.04; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.04, 1.04, 1.04], [1.04, 1.04, 1.04], [1.04, 1.04, 1.04]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.52, 0.91, 2.44); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.88, 136.0, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (293.0, 2010.0, 44.5); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['2/5', '2/5', '2/5', '2/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.04; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.04, 1.04, 1.04], [1.04, 1.04, 1.04], [1.04, 1.04, 1.04]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.52, 0.91, 2.44); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.88, 136.0, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (293.0, 2010.0, 44.5); ratios off by (6.86, 45.1); best of 3
+  [15 s]
+
+  -- variant: entry x cosm(left)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['7/15', '7/15', '7/15', '7/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.04; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.04, 1.04, 1.04], [1.04, 1.04, 1.04], [1.04, 1.04, 1.04]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.52, 0.91, 2.44); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (136.0, 6.88, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['7/15', '7/15', '7/15', '7/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.04; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.04, 1.04, 1.04], [1.04, 1.04, 1.04], [1.04, 1.04, 1.04]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.52, 0.91, 2.44); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (136.0, 6.88, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['7/15', '7/15', '7/15', '7/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.04; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.04, 1.04, 1.04], [1.04, 1.04, 1.04], [1.04, 1.04, 1.04]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.52, 0.91, 2.44); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (136.0, 6.88, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['7/15', '7/15', '7/15', '7/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.04; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.04, 1.04, 1.04], [1.04, 1.04, 1.04], [1.04, 1.04, 1.04]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.52, 0.91, 2.44); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (136.0, 6.88, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['7/15', '7/15', '7/15', '7/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.04; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.04, 1.04, 1.04], [1.04, 1.04, 1.04], [1.04, 1.04, 1.04]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.52, 0.91, 2.44); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.88, 136.0, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+  [15 s]
+
+  -- variant: entry x cosm(right)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['4/5', '4/5', '4/5', '4/5', '4/5']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['3/5', '3/5', '3/5', '3/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.22; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.22, 1.22, 1.22], [1.22, 1.22, 1.22], [1.22, 1.22, 1.22]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (11.3, 1.08, 2.89); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (127.0, 6.44, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (255.0, 1750.0, 38.9); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['4/5', '4/5', '4/5', '4/5', '4/5']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['3/5', '3/5', '3/5', '3/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.22; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.22, 1.22, 1.22], [1.22, 1.22, 1.22], [1.22, 1.22, 1.22]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (11.3, 1.08, 2.89); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.44, 127.0, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (255.0, 1750.0, 38.9); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['4/5', '4/5', '4/5', '4/5', '4/5']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['3/5', '3/5', '3/5', '3/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.22; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.22, 1.22, 1.22], [1.22, 1.22, 1.22], [1.22, 1.22, 1.22]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (11.3, 1.08, 2.89); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.44, 127.0, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (255.0, 1750.0, 38.9); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['4/5', '4/5', '4/5', '4/5', '4/5']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['3/5', '3/5', '3/5', '3/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.22; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.22, 1.22, 1.22], [1.22, 1.22, 1.22], [1.22, 1.22, 1.22]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (11.3, 1.08, 2.89); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (127.0, 6.44, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (255.0, 1750.0, 38.9); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['4/5', '4/5', '4/5', '4/5', '4/5']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['3/5', '3/5', '3/5', '3/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.22; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.22, 1.22, 1.22], [1.22, 1.22, 1.22], [1.22, 1.22, 1.22]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (11.3, 1.08, 2.89); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (127.0, 6.44, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (255.0, 1750.0, 38.9); ratios off by (6.86, 45.1); best of 3
+  [16 s]
+
+  -- variant: entry x cosm(ten/row)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['4/5', '4/5', '4/5', '4/5', '4/5']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['7/15', '7/15', '7/15', '7/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.31; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.31, 1.31, 1.31], [1.31, 1.31, 1.31], [1.31, 1.31, 1.31]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (12.0, 1.15, 3.08); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.88, 136.0, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['4/5', '4/5', '4/5', '4/5', '4/5']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['7/15', '7/15', '7/15', '7/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.31; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.31, 1.31, 1.31], [1.31, 1.31, 1.31], [1.31, 1.31, 1.31]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (12.0, 1.15, 3.08); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.88, 136.0, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['4/5', '4/5', '4/5', '4/5', '4/5']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['7/15', '7/15', '7/15', '7/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.31; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.31, 1.31, 1.31], [1.31, 1.31, 1.31], [1.31, 1.31, 1.31]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (12.0, 1.15, 3.08); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (136.0, 6.88, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['4/5', '4/5', '4/5', '4/5', '4/5']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['7/15', '7/15', '7/15', '7/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.31; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.31, 1.31, 1.31], [1.31, 1.31, 1.31], [1.31, 1.31, 1.31]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (12.0, 1.15, 3.08); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (136.0, 6.88, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['4/5', '4/5', '4/5', '4/5', '4/5']; x^2 down ['7/15', '7/15', '7/15', '7/15', '7/15']; x^2 up ['7/15', '7/15', '7/15', '7/15']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.31; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.31, 1.31, 1.31], [1.31, 1.31, 1.31], [1.31, 1.31, 1.31]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (12.0, 1.15, 3.08); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (136.0, 6.88, 8660.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+  [16 s]
+
+  -- variant: entry x cosm(five/col)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['3/5', '3/5', '3/5', '3/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.968; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.968, 0.968, 0.968], [0.968, 0.968, 0.968], [0.968, 0.968, 0.968]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.91, 0.851, 2.28); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (6.44, 127.0, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (255.0, 1750.0, 38.9); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['3/5', '3/5', '3/5', '3/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.968; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.968, 0.968, 0.968], [0.968, 0.968, 0.968], [0.968, 0.968, 0.968]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.91, 0.851, 2.28); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (127.0, 6.44, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (255.0, 1750.0, 38.9); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['3/5', '3/5', '3/5', '3/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.968; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.968, 0.968, 0.968], [0.968, 0.968, 0.968], [0.968, 0.968, 0.968]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.91, 0.851, 2.28); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (127.0, 6.44, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (255.0, 1750.0, 38.9); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['3/5', '3/5', '3/5', '3/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.968; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.968, 0.968, 0.968], [0.968, 0.968, 0.968], [0.968, 0.968, 0.968]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.91, 0.851, 2.28); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (127.0, 6.44, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (255.0, 1750.0, 38.9); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/2', '1/2', '1/2', '1/2', '1/2']; x^2 down ['8/15', '8/15', '8/15', '8/15', '8/15']; x^2 up ['3/5', '3/5', '3/5', '3/5']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.968; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.968, 0.968, 0.968], [0.968, 0.968, 0.968], [0.968, 0.968, 0.968]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.91, 0.851, 2.28); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (127.0, 6.44, 8100.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (255.0, 1750.0, 38.9); ratios off by (6.86, 45.1); best of 3
+  [17 s]
+
+  -- variant: entry x tanm(left)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1', '1', '1', '1', '1']; x^2 down ['8/7', '8/7', '8/7', '8/7', '8/7']; x^2 up ['8/7', '8/7', '8/7', '8/7']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.935; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.935, 0.935, 0.935], [0.935, 0.935, 0.935], [0.935, 0.935, 0.935]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.6, 0.822, 2.2); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (4.4, 86.9, 5540.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1', '1', '1', '1', '1']; x^2 down ['8/7', '8/7', '8/7', '8/7', '8/7']; x^2 up ['8/7', '8/7', '8/7', '8/7']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.935; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.935, 0.935, 0.935], [0.935, 0.935, 0.935], [0.935, 0.935, 0.935]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.6, 0.822, 2.2); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (86.9, 4.4, 5540.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1', '1', '1', '1', '1']; x^2 down ['8/7', '8/7', '8/7', '8/7', '8/7']; x^2 up ['8/7', '8/7', '8/7', '8/7']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.935; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.935, 0.935, 0.935], [0.935, 0.935, 0.935], [0.935, 0.935, 0.935]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.6, 0.822, 2.2); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (86.9, 4.4, 5540.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1', '1', '1', '1', '1']; x^2 down ['8/7', '8/7', '8/7', '8/7', '8/7']; x^2 up ['8/7', '8/7', '8/7', '8/7']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.935; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.935, 0.935, 0.935], [0.935, 0.935, 0.935], [0.935, 0.935, 0.935]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.6, 0.822, 2.2); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (4.4, 86.9, 5540.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1', '1', '1', '1', '1']; x^2 down ['8/7', '8/7', '8/7', '8/7', '8/7']; x^2 up ['8/7', '8/7', '8/7', '8/7']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.935; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.935, 0.935, 0.935], [0.935, 0.935, 0.935], [0.935, 0.935, 0.935]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (8.6, 0.822, 2.2); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (4.4, 86.9, 5540.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+  [17 s]
+
+  -- variant: entry x tanm(right)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['7/8', '7/8', '7/8', '7/8', '7/8']; x^2 up ['2/3', '2/3', '2/3', '2/3']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.535; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.535, 0.535, 0.535], [0.535, 0.535, 0.535], [0.535, 0.535, 0.535]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.92, 0.47, 1.26); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (5.02, 99.3, 6330.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (310.0, 2130.0, 47.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['7/8', '7/8', '7/8', '7/8', '7/8']; x^2 up ['2/3', '2/3', '2/3', '2/3']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.535; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.535, 0.535, 0.535], [0.535, 0.535, 0.535], [0.535, 0.535, 0.535]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.92, 0.47, 1.26); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (99.3, 5.02, 6330.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (310.0, 2130.0, 47.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['7/8', '7/8', '7/8', '7/8', '7/8']; x^2 up ['2/3', '2/3', '2/3', '2/3']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.535; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.535, 0.535, 0.535], [0.535, 0.535, 0.535], [0.535, 0.535, 0.535]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.92, 0.47, 1.26); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (99.3, 5.02, 6330.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (310.0, 2130.0, 47.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['7/8', '7/8', '7/8', '7/8', '7/8']; x^2 up ['2/3', '2/3', '2/3', '2/3']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.535; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.535, 0.535, 0.535], [0.535, 0.535, 0.535], [0.535, 0.535, 0.535]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.92, 0.47, 1.26); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (5.02, 99.3, 6330.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (310.0, 2130.0, 47.2); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['7/8', '7/8', '7/8', '7/8', '7/8']; x^2 up ['2/3', '2/3', '2/3', '2/3']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.535; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.535, 0.535, 0.535], [0.535, 0.535, 0.535], [0.535, 0.535, 0.535]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.92, 0.47, 1.26); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (5.02, 99.3, 6330.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (310.0, 2130.0, 47.2); ratios off by (6.86, 45.1); best of 3
+  [18 s]
+
+  -- variant: entry x tanm(ten/row)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['8/7', '8/7', '8/7', '8/7', '8/7']; x^2 up ['8/7', '8/7', '8/7', '8/7']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.468; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.468, 0.468, 0.468], [0.468, 0.468, 0.468], [0.468, 0.468, 0.468]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.3, 0.411, 1.1); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (4.4, 86.9, 5540.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['8/7', '8/7', '8/7', '8/7', '8/7']; x^2 up ['8/7', '8/7', '8/7', '8/7']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.468; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.468, 0.468, 0.468], [0.468, 0.468, 0.468], [0.468, 0.468, 0.468]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.3, 0.411, 1.1); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (86.9, 4.4, 5540.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['8/7', '8/7', '8/7', '8/7', '8/7']; x^2 up ['8/7', '8/7', '8/7', '8/7']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.468; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.468, 0.468, 0.468], [0.468, 0.468, 0.468], [0.468, 0.468, 0.468]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.3, 0.411, 1.1); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (4.4, 86.9, 5540.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['8/7', '8/7', '8/7', '8/7', '8/7']; x^2 up ['8/7', '8/7', '8/7', '8/7']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.468; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.468, 0.468, 0.468], [0.468, 0.468, 0.468], [0.468, 0.468, 0.468]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.3, 0.411, 1.1); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (86.9, 4.4, 5540.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['8/7', '8/7', '8/7', '8/7', '8/7']; x^2 up ['8/7', '8/7', '8/7', '8/7']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.468; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.468, 0.468, 0.468], [0.468, 0.468, 0.468], [0.468, 0.468, 0.468]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.3, 0.411, 1.1); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (4.4, 86.9, 5540.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (271.0, 1860.0, 41.2); ratios off by (6.86, 45.1); best of 3
+  [18 s]
+
+  -- variant: entry x tanm(five/col)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1', '1', '1', '1', '1']; x^2 down ['7/8', '7/8', '7/8', '7/8', '7/8']; x^2 up ['2/3', '2/3', '2/3', '2/3']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.07; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.07, 1.07, 1.07], [1.07, 1.07, 1.07], [1.07, 1.07, 1.07]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.83, 0.94, 2.52); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (99.3, 5.02, 6330.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (310.0, 2130.0, 47.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1', '1', '1', '1', '1']; x^2 down ['7/8', '7/8', '7/8', '7/8', '7/8']; x^2 up ['2/3', '2/3', '2/3', '2/3']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.07; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.07, 1.07, 1.07], [1.07, 1.07, 1.07], [1.07, 1.07, 1.07]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.83, 0.94, 2.52); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (5.02, 99.3, 6330.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (310.0, 2130.0, 47.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1', '1', '1', '1', '1']; x^2 down ['7/8', '7/8', '7/8', '7/8', '7/8']; x^2 up ['2/3', '2/3', '2/3', '2/3']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.07; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.07, 1.07, 1.07], [1.07, 1.07, 1.07], [1.07, 1.07, 1.07]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.83, 0.94, 2.52); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (5.02, 99.3, 6330.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (310.0, 2130.0, 47.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1', '1', '1', '1', '1']; x^2 down ['7/8', '7/8', '7/8', '7/8', '7/8']; x^2 up ['2/3', '2/3', '2/3', '2/3']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.07; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.07, 1.07, 1.07], [1.07, 1.07, 1.07], [1.07, 1.07, 1.07]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.83, 0.94, 2.52); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (99.3, 5.02, 6330.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (310.0, 2130.0, 47.2); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1', '1', '1', '1', '1']; x^2 down ['7/8', '7/8', '7/8', '7/8', '7/8']; x^2 up ['2/3', '2/3', '2/3', '2/3']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 1.07; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[1.07, 1.07, 1.07], [1.07, 1.07, 1.07], [1.07, 1.07, 1.07]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (9.83, 0.94, 2.52); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (99.3, 5.02, 6330.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (310.0, 2130.0, 47.2); ratios off by (6.86, 45.1); best of 3
+  [19 s]
+
+  -- variant: entry x T_L*T_R
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['104976', '5184', '82944', '65536', '4096']; x^2 down ['16/81', '7744/81', '102400/81', '4096/81', '123904/81']; x^2 up ['211600/81', '270400/81', '614656/81', '33856/81']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[65.0, 12.1, 12.7], [8.1, 36.7, 13.8], [724.0, 1.8, 7.36]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (74.5, 31.7, 17.5); ratios within the kind off by (2.35, 1.81); best of 2 solution(s); amounts (a, b, v) = (0.132, 13.1, 605.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (187.0, 9.51, 3.37); ratios off by (19.7, 2.82); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['104976', '5184', '82944', '65536', '4096']; x^2 down ['16/81', '7744/81', '102400/81', '4096/81', '123904/81']; x^2 up ['211600/81', '270400/81', '614656/81', '33856/81']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[65.0, 12.1, 12.7], [8.1, 36.7, 13.8], [724.0, 1.8, 7.36]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (74.5, 31.7, 17.5); ratios within the kind off by (2.35, 1.81); best of 2 solution(s); amounts (a, b, v) = (0.132, 13.1, 605.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (187.0, 9.51, 3.37); ratios off by (19.7, 2.82); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['104976', '147456', '82944', '65536', '4096']; x^2 down ['16/81', '16384/81', '102400/81', '4096/81', '123904/81']; x^2 up ['211600/81', '614656/81', '2119936/81', '12544/81']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[409.0, 5.14, 12.4], [729.0, 1.65, 20.7], [9.47, 492.0, 45.3]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (299.0, 32.4, 63.6); ratios within the kind off by (9.22, 1.96); best of 2 solution(s); amounts (a, b, v) = (10.6, 2.38, 416.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (187.0, 9.53, 3.37); ratios off by (19.7, 2.83); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['104976', '147456', '82944', '65536', '4096']; x^2 down ['16/81', '16384/81', '102400/81', '4096/81', '123904/81']; x^2 up ['211600/81', '614656/81', '2119936/81', '12544/81']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[409.0, 5.14, 12.4], [729.0, 1.65, 20.7], [9.47, 492.0, 45.3]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (299.0, 32.4, 63.6); ratios within the kind off by (9.22, 1.96); best of 2 solution(s); amounts (a, b, v) = (10.6, 2.38, 416.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (187.0, 9.53, 3.37); ratios off by (19.7, 2.83); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['104976', '57600', '104976', '25600', '25600']; x^2 down ['16/81', '173056/81', '16/81', '43264/81', '43264/81']; x^2 up ['614656/81', '270400/81', '614656/81', '33856/81']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[658.0, 8.9, 8.4], [729.0, 6.93, 5.78], [227.0, 360.0, 14.0]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (6710.0, 274.0, 33.0); ratios within the kind off by (24.4, 8.32); best of 2 solution(s); amounts (a, b, v) = (10.6, 181.0, 1.43) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (1.89, 9.48, 10.9); ratios off by (5.02, 1.15); best of 3
+  [20 s]
+
+  -- variant: entry x T_L-T_R (the split)
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1296', '484', '1296', '1024', '400']; x^2 down ['16/9', '2116/9', '16/9', '256/9', '2704/9']; x^2 up ['3136/9', '3844/9', '3136/9', '2500/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[27.0, 7.42, 2.31], [27.0, 6.01, 1.67], [26.9, 15.0, 2.08]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (57.9, 23.7, 3.33); ratios within the kind off by (2.44, 7.13); best of 2 solution(s); amounts (a, b, v) = (69.7, 0.918, 370.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (19.3, 133.0, 38.3); ratios off by (6.86, 3.47); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1296', '484', '1296', '1024', '400']; x^2 down ['16/9', '2116/9', '16/9', '256/9', '2704/9']; x^2 up ['3136/9', '3844/9', '3136/9', '2500/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[27.0, 7.42, 2.31], [27.0, 6.01, 1.67], [26.9, 15.0, 2.08]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (57.9, 23.7, 3.33); ratios within the kind off by (2.44, 7.13); best of 2 solution(s); amounts (a, b, v) = (69.7, 0.918, 370.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (19.3, 133.0, 38.3); ratios off by (6.86, 3.47); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1296', '1600', '1296', '1024', '400']; x^2 down ['16/9', '64/9', '16/9', '256/9', '2704/9']; x^2 up ['3136/9', '3136/9', '6400/9', '1024/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[27.0, 7.83, 3.16], [27.0, 2.68, 6.69], [26.5, 24.0, 6.74]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (10.7, 23.7, 35.2); ratios within the kind off by (2.22, 1.48); best of 2 solution(s); amounts (a, b, v) = (69.7, 0.272, 2210.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (19.3, 133.0, 38.3); ratios off by (6.88, 3.47); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1296', '1600', '1296', '1024', '400']; x^2 down ['16/9', '64/9', '16/9', '256/9', '2704/9']; x^2 up ['3136/9', '3136/9', '6400/9', '1024/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[27.0, 7.83, 3.16], [27.0, 2.68, 6.69], [26.5, 24.0, 6.74]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (10.7, 23.7, 35.2); ratios within the kind off by (2.22, 1.48); best of 2 solution(s); amounts (a, b, v) = (69.7, 0.272, 2210.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (19.3, 133.0, 38.3); ratios off by (6.88, 3.47); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1296', '1156', '1296', '676', '676']; x^2 down ['16/9', '100/9', '16/9', '1156/9', '1156/9']; x^2 up ['3136/9', '3844/9', '3136/9', '2500/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[27.0, 8.86, 3.82], [27.0, 2.86, 8.67], [26.9, 19.5, 3.18]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (21.5, 23.7, 23.6); ratios within the kind off by (1.1, 1.01); best of 2 solution(s); amounts (a, b, v) = (69.7, 0.422, 1740.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (19.3, 133.0, 25.0); ratios off by (6.86, 5.3); best of 3
+  [20 s]
+
+  -- variant: entry x m2_L*m2_R
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['3208542736', '906304', '2176782336', '1196606464', '541696']; x^2 down ['94864/81', '43665664/81', '409600', '1024/81', '3564544/81']; x^2 up ['1089936', '1806336', '1196606464/81', '484416']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[4110.0, 90.1, 76.7], [1660.0, 424.0, 28.0], [1660.0, 4.25, 72.9]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (671.0, 8550.0, 833.0); ratios within the kind off by (12.8, 10.3); best of 2 solution(s); amounts (a, b, v) = (0.00734, 26.1, 7.88) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (64.0, 8.38, 0.367); ratios off by (7.64, 22.8); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['3208542736', '906304', '2176782336', '1196606464', '541696']; x^2 down ['94864/81', '43665664/81', '409600', '1024/81', '3564544/81']; x^2 up ['1089936', '1806336', '1196606464/81', '484416']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[4110.0, 90.1, 76.7], [1660.0, 424.0, 28.0], [1660.0, 4.25, 72.9]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (671.0, 8550.0, 833.0); ratios within the kind off by (12.8, 10.3); best of 2 solution(s); amounts (a, b, v) = (0.00734, 26.1, 7.88) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (64.0, 8.38, 0.367); ratios off by (7.64, 22.8); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['3208542736', '6596038656', '2176782336', '1196606464', '541696']; x^2 down ['94864/81', '25600/9', '409600', '1024/81', '3564544/81']; x^2 up ['1089936', '1196606464/81', '1773420544/9', '541696/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[499.0, 162.0, 147.0], [266.0, 34.5, 348.0], [147.0, 3640.0, 1660.0]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (44.1, 1460.0, 3590.0); ratios within the kind off by (33.0, 2.47); best of 2 solution(s); amounts (a, b, v) = (2.71, 0.0224, 111.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (64.1, 8.4, 0.367); ratios off by (7.63, 22.9); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['3208542736', '6596038656', '2176782336', '1196606464', '541696']; x^2 down ['94864/81', '25600/9', '409600', '1024/81', '3564544/81']; x^2 up ['1089936', '1196606464/81', '1773420544/9', '541696/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[499.0, 162.0, 147.0], [266.0, 34.5, 348.0], [147.0, 3640.0, 1660.0]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (44.1, 1460.0, 3590.0); ratios within the kind off by (33.0, 2.47); best of 2 solution(s); amounts (a, b, v) = (2.71, 0.0224, 111.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (64.1, 8.4, 0.367); ratios off by (7.63, 22.9); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['4129347600', '914457600', '4129347600', '165894400', '165894400']; x^2 down ['21904', '1166400', '21904', '5184', '5184']; x^2 up ['31764496', '1806336', '31764496', '484416']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[203.0, 434.0, 65.7], [434.0, 179.0, 35.3], [463.0, 164.0, 434.0]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (1740.0, 382.0, 66.2); ratios within the kind off by (4.55, 5.77); best of 2 solution(s); amounts (a, b, v) = (0.628, 0.0653, 5.48) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (7.1, 23.7, 1.08); ratios off by (3.34, 21.9); best of 3
+  [21 s]
+
+  -- variant: entry x m2_L-m2_R
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['0', '54756', '104976', '16', '32400']; x^2 down ['64/9', '26244', '144', '16/9', '24336']; x^2 up ['28224', '47524', '16/9', '31684']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[2.05, 27.0, 1.38], [2.99, 27.0, 1.44], [0.0572, 15.0, 2.08]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (24.0, 23.7, 3.35); ratios within the kind off by (1.01, 7.08); best of 2 solution(s); amounts (a, b, v) = (7.74, 3.15, 35.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (542.0, 133.0, 38.3); ratios off by (4.08, 3.47); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['0', '54756', '104976', '16', '32400']; x^2 down ['64/9', '26244', '144', '16/9', '24336']; x^2 up ['28224', '47524', '16/9', '31684']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[2.05, 27.0, 1.38], [2.99, 27.0, 1.44], [0.0572, 15.0, 2.08]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (24.0, 23.7, 3.35); ratios within the kind off by (1.01, 7.08); best of 2 solution(s); amounts (a, b, v) = (7.74, 3.15, 35.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (542.0, 133.0, 38.3); ratios off by (4.08, 3.47); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['0', '59536', '104976', '16', '32400']; x^2 down ['64/9', '2704/9', '144', '16/9', '24336']; x^2 up ['28224', '16/9', '234256/9', '38416/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (True, False, False); lepton/down at three amounts: [[0.0, 8.6, 2.59], [0.0, 3.66, 4.78], [0.0, 1.19, 3.49]]
+        test [C] down -> lepton: FAIL: a mass is 0 for all amounts ( lepton)
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (540.0, 133.0, 38.3); ratios off by (4.07, 3.47); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['0', '59536', '104976', '16', '32400']; x^2 down ['64/9', '2704/9', '144', '16/9', '24336']; x^2 up ['28224', '16/9', '234256/9', '38416/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (True, False, False); lepton/down at three amounts: [[0.0, 8.6, 2.59], [0.0, 3.66, 4.78], [0.0, 1.19, 3.49]]
+        test [C] down -> lepton: FAIL: a mass is 0 for all amounts ( lepton)
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (540.0, 133.0, 38.3); ratios off by (4.07, 3.47); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['26244', '131044', '26244', '12996', '12996']; x^2 down ['196/9', '1156', '196/9', '24964/9', '24964/9']; x^2 up ['62500/9', '47524', '62500/9', '31684']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[34.7, 4.16, 6.19], [34.7, 2.17, 10.7], [33.9, 24.5, 3.08]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (20.6, 30.5, 24.3); ratios within the kind off by (1.48, 1.26); best of 2 solution(s); amounts (a, b, v) = (19.9, 0.0922, 169.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (15.2, 104.0, 26.1); ratios off by (6.86, 3.99); best of 3
+  [21 s]
+
+  -- variant: entry x <v_L,v_R>
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['59536', '2500', '46656', '36864', '1600']; x^2 down ['0', '256/9', '784', '64', '5776/9']; x^2 up ['1296', '1936', '4624', '196']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[54.7, 11.5, 14.0], [7.71, 24.8, 18.5], [4940.0, 1.58, 7.71]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (71.0, 21.1, 22.1); ratios within the kind off by (3.36, 1.05); best of 4 solution(s); amounts (a, b, v) = (0.168, 11.6, 1110.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (2.4, 10.6, 4.86); ratios off by (4.44, 2.19); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['59536', '2500', '46656', '36864', '1600']; x^2 down ['0', '256/9', '784', '64', '5776/9']; x^2 up ['1296', '1936', '4624', '196']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[54.7, 11.5, 14.0], [7.71, 24.8, 18.5], [4940.0, 1.58, 7.71]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (71.0, 21.1, 22.1); ratios within the kind off by (3.36, 1.05); best of 4 solution(s); amounts (a, b, v) = (0.168, 11.6, 1110.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (2.4, 10.6, 4.86); ratios off by (4.44, 2.19); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['59536', '82944', '46656', '36864', '1600']; x^2 down ['0', '1024/9', '784', '64', '5776/9']; x^2 up ['1296', '4624', '132496/9', '400/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, True, False); lepton/down at three amounts: [[None, 5.72, 12.3], [None, 1.6, 20.3], [None, 469.0, 30.4]]
+        test [C] down -> lepton: FAIL: a mass is 0 for all amounts (down)
+        test [C] tied, up -> down: a mass is 0 for all amounts
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['59536', '82944', '46656', '36864', '1600']; x^2 down ['0', '1024/9', '784', '64', '5776/9']; x^2 up ['1296', '4624', '132496/9', '400/9']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, True, False); lepton/down at three amounts: [[None, 5.72, 12.3], [None, 1.6, 20.3], [None, 469.0, 30.4]]
+        test [C] down -> lepton: FAIL: a mass is 0 for all amounts (down)
+        test [C] tied, up -> down: a mass is 0 for all amounts
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['59049', '32400', '59049', '13456', '13456']; x^2 down ['1', '1156', '1', '2500/9', '2500/9']; x^2 up ['4225', '1936', '4225', '196']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[212.0, 9.23, 8.58], [243.0, 6.97, 5.9], [172.0, 116.0, 14.6]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (90.6, 214.0, 13.1); ratios within the kind off by (2.36, 16.3); best of 2 solution(s); amounts (a, b, v) = (92.9, 0.303, 162.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (4.37, 28.6, 10.6); ratios off by (6.54, 2.7); best of 3
+  [22 s]
+
+  -- variant: entry x drift_L*drift_R
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['3418801/50625', '7396/5625', '20736/625', '18496/625', '576/625']; x^2 down ['25921/13286025', '1430416/13286025', '4528384/332150625', '10816/13286025', '1827904/13286025']; x^2 up ['64009/531441', '62599744/332150625', '6512704/13286025', '81796/531441']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[101.0, 78.1, 21.0], [49.3, 190.0, 9.71], [186.0, 8.26, 15.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (454.0, 168.0, 17.2); ratios within the kind off by (2.71, 9.77); best of 2 solution(s); amounts (a, b, v) = (40.3, 3260.0, 18000.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (91.0, 77.1, 2.6); ratios off by (1.18, 29.6); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['3418801/50625', '7396/5625', '20736/625', '18496/625', '576/625']; x^2 down ['25921/13286025', '1430416/13286025', '4528384/332150625', '10816/13286025', '1827904/13286025']; x^2 up ['64009/531441', '62599744/332150625', '6512704/13286025', '81796/531441']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[101.0, 78.1, 21.0], [49.3, 190.0, 9.71], [186.0, 8.26, 15.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (454.0, 168.0, 17.2); ratios within the kind off by (2.71, 9.77); best of 2 solution(s); amounts (a, b, v) = (40.3, 3260.0, 18000.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (91.0, 77.1, 2.6); ratios off by (1.18, 29.6); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['3418801/50625', '73984/625', '20736/625', '18496/625', '576/625']; x^2 down ['25921/13286025', '23104/13286025', '4528384/332150625', '10816/13286025', '1827904/13286025']; x^2 up ['64009/531441', '6512704/13286025', '57274624/13286025', '9096256/332150625']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[66.6, 39.8, 33.8], [172.0, 6.4, 82.3], [48.9, 187.0, 186.0]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (23.9, 164.0, 615.0); ratios within the kind off by (6.86, 3.76); best of 2 solution(s); amounts (a, b, v) = (2100.0, 12.7, 142000.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (91.1, 77.1, 2.6); ratios off by (1.18, 29.6); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['3418801/50625', '73984/625', '20736/625', '18496/625', '576/625']; x^2 down ['25921/13286025', '23104/13286025', '4528384/332150625', '10816/13286025', '1827904/13286025']; x^2 up ['64009/531441', '6512704/13286025', '57274624/13286025', '9096256/332150625']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[66.6, 39.8, 33.8], [172.0, 6.4, 82.3], [48.9, 187.0, 186.0]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (23.9, 164.0, 615.0); ratios within the kind off by (6.86, 3.76); best of 2 solution(s); amounts (a, b, v) = (2100.0, 12.7, 142000.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (91.1, 77.1, 2.6); ratios off by (1.18, 29.6); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1849/25', '576/25', '1849/25', '144/25', '144/25']; x^2 down ['1713481/332150625', '521284/13286025', '1713481/332150625', '244036/13286025', '244036/13286025']; x^2 up ['270898681/332150625', '62599744/332150625', '270898681/332150625', '81796/531441']
+        colour by colour the down masses differ [digits]: True (up: True); lepton = down: False; lepton = c x down: False; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[62.7, 41.0, 42.9], [120.0, 17.8, 28.6], [119.0, 33.5, 63.4]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (164.0, 105.0, 57.1); ratios within the kind off by (1.56, 1.84); best of 2 solution(s); amounts (a, b, v) = (1290.0, 34.7, 29900.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (21.5, 148.0, 6.19); ratios off by (6.86, 23.9); best of 3
+  [23 s]
+
+  -- variant: entry x sin2m_L*sin2m_R
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/100', '1/100', '1/100', '1/100', '1/100']; x^2 down ['3136/50625', '3136/50625', '3136/50625', '3136/50625', '3136/50625']; x^2 up ['256/5625', '256/5625', '256/5625', '256/5625']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.402; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.402, 0.402, 0.402], [0.402, 0.402, 0.402], [0.402, 0.402, 0.402]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (3.7, 0.353, 0.947); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (18.9, 373.0, 23800.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (316.0, 2170.0, 48.1); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/100', '1/100', '1/100', '1/100', '1/100']; x^2 down ['3136/50625', '3136/50625', '3136/50625', '3136/50625', '3136/50625']; x^2 up ['256/5625', '256/5625', '256/5625', '256/5625']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.402; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.402, 0.402, 0.402], [0.402, 0.402, 0.402], [0.402, 0.402, 0.402]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (3.7, 0.353, 0.947); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (373.0, 18.9, 23800.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (316.0, 2170.0, 48.1); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/100', '1/100', '1/100', '1/100', '1/100']; x^2 down ['3136/50625', '3136/50625', '3136/50625', '3136/50625', '3136/50625']; x^2 up ['256/5625', '256/5625', '256/5625', '256/5625']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.402; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.402, 0.402, 0.402], [0.402, 0.402, 0.402], [0.402, 0.402, 0.402]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (3.7, 0.353, 0.947); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (18.9, 373.0, 23800.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (316.0, 2170.0, 48.1); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/100', '1/100', '1/100', '1/100', '1/100']; x^2 down ['3136/50625', '3136/50625', '3136/50625', '3136/50625', '3136/50625']; x^2 up ['256/5625', '256/5625', '256/5625', '256/5625']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.402; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.402, 0.402, 0.402], [0.402, 0.402, 0.402], [0.402, 0.402, 0.402]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (3.7, 0.353, 0.947); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (373.0, 18.9, 23800.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (316.0, 2170.0, 48.1); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/100', '1/100', '1/100', '1/100', '1/100']; x^2 down ['3136/50625', '3136/50625', '3136/50625', '3136/50625', '3136/50625']; x^2 up ['256/5625', '256/5625', '256/5625', '256/5625']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.402; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.402, 0.402, 0.402], [0.402, 0.402, 0.402], [0.402, 0.402, 0.402]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (3.7, 0.353, 0.947); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (373.0, 18.9, 23800.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (316.0, 2170.0, 48.1); ratios off by (6.86, 45.1); best of 3
+  [23 s]
+
+  -- variant: entry x sin2m_L-sin2m_R
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['9/100', '9/100', '9/100', '9/100', '9/100']; x^2 down ['1/225', '1/225', '1/225', '1/225', '1/225']; x^2 up ['4/225', '4/225', '4/225', '4/225']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 4.5; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[4.5, 4.5, 4.5], [4.5, 4.5, 4.5], [4.5, 4.5, 4.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (41.4, 3.96, 10.6); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (1390.0, 70.5, 88800.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (135.0, 929.0, 20.6); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['9/100', '9/100', '9/100', '9/100', '9/100']; x^2 down ['1/225', '1/225', '1/225', '1/225', '1/225']; x^2 up ['4/225', '4/225', '4/225', '4/225']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 4.5; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[4.5, 4.5, 4.5], [4.5, 4.5, 4.5], [4.5, 4.5, 4.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (41.4, 3.96, 10.6); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (70.5, 1390.0, 88800.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (135.0, 929.0, 20.6); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['9/100', '9/100', '9/100', '9/100', '9/100']; x^2 down ['1/225', '1/225', '1/225', '1/225', '1/225']; x^2 up ['4/225', '4/225', '4/225', '4/225']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 4.5; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[4.5, 4.5, 4.5], [4.5, 4.5, 4.5], [4.5, 4.5, 4.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (41.4, 3.96, 10.6); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (70.5, 1390.0, 88800.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (135.0, 929.0, 20.6); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['9/100', '9/100', '9/100', '9/100', '9/100']; x^2 down ['1/225', '1/225', '1/225', '1/225', '1/225']; x^2 up ['4/225', '4/225', '4/225', '4/225']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 4.5; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[4.5, 4.5, 4.5], [4.5, 4.5, 4.5], [4.5, 4.5, 4.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (41.4, 3.96, 10.6); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (1390.0, 70.5, 88800.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (135.0, 929.0, 20.6); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['9/100', '9/100', '9/100', '9/100', '9/100']; x^2 down ['1/225', '1/225', '1/225', '1/225', '1/225']; x^2 up ['4/225', '4/225', '4/225', '4/225']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 4.5; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[4.5, 4.5, 4.5], [4.5, 4.5, 4.5], [4.5, 4.5, 4.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (41.4, 3.96, 10.6); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (70.5, 1390.0, 88800.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (135.0, 929.0, 20.6); ratios off by (6.86, 45.1); best of 3
+  [24 s]
+
+  -- variant: entry x sinm_L*sinm_R
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/10', '1/10', '1/10', '1/10', '1/10']; x^2 down ['56/225', '56/225', '56/225', '56/225', '56/225']; x^2 up ['16/75', '16/75', '16/75', '16/75']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.634; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.634, 0.634, 0.634], [0.634, 0.634, 0.634], [0.634, 0.634, 0.634]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (5.83, 0.557, 1.49); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (186.0, 9.42, 11900.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (293.0, 2010.0, 44.5); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/10', '1/10', '1/10', '1/10', '1/10']; x^2 down ['56/225', '56/225', '56/225', '56/225', '56/225']; x^2 up ['16/75', '16/75', '16/75', '16/75']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.634; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.634, 0.634, 0.634], [0.634, 0.634, 0.634], [0.634, 0.634, 0.634]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (5.83, 0.557, 1.49); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (186.0, 9.42, 11900.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (293.0, 2010.0, 44.5); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/10', '1/10', '1/10', '1/10', '1/10']; x^2 down ['56/225', '56/225', '56/225', '56/225', '56/225']; x^2 up ['16/75', '16/75', '16/75', '16/75']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.634; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.634, 0.634, 0.634], [0.634, 0.634, 0.634], [0.634, 0.634, 0.634]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (5.83, 0.557, 1.49); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (9.42, 186.0, 11900.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (293.0, 2010.0, 44.5); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/10', '1/10', '1/10', '1/10', '1/10']; x^2 down ['56/225', '56/225', '56/225', '56/225', '56/225']; x^2 up ['16/75', '16/75', '16/75', '16/75']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.634; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.634, 0.634, 0.634], [0.634, 0.634, 0.634], [0.634, 0.634, 0.634]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (5.83, 0.557, 1.49); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (186.0, 9.42, 11900.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (293.0, 2010.0, 44.5); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/10', '1/10', '1/10', '1/10', '1/10']; x^2 down ['56/225', '56/225', '56/225', '56/225', '56/225']; x^2 up ['16/75', '16/75', '16/75', '16/75']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.634; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.634, 0.634, 0.634], [0.634, 0.634, 0.634], [0.634, 0.634, 0.634]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (5.83, 0.557, 1.49); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (9.42, 186.0, 11900.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (293.0, 2010.0, 44.5); ratios off by (6.86, 45.1); best of 3
+  [24 s]
+
+  -- variant: entry x tanm_L*tanm_R
+     frame pairs 14,23, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['1', '1', '1', '1', '1']; x^2 up ['16/21', '16/21', '16/21', '16/21']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.5; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.5, 0.5, 0.5], [0.5, 0.5, 0.5], [0.5, 0.5, 0.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.6, 0.44, 1.18); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (4.7, 92.9, 5920.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (310.0, 2130.0, 47.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=4X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['1', '1', '1', '1', '1']; x^2 up ['16/21', '16/21', '16/21', '16/21']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.5; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.5, 0.5, 0.5], [0.5, 0.5, 0.5], [0.5, 0.5, 0.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.6, 0.44, 1.18); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (92.9, 4.7, 5920.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (310.0, 2130.0, 47.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=2X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['1', '1', '1', '1', '1']; x^2 up ['16/21', '16/21', '16/21', '16/21']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.5; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.5, 0.5, 0.5], [0.5, 0.5, 0.5], [0.5, 0.5, 0.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.6, 0.44, 1.18); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (4.7, 92.9, 5920.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (310.0, 2130.0, 47.2); ratios off by (6.86, 45.1); best of 3
+     frame pairs 14,23, J=3X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['1', '1', '1', '1', '1']; x^2 up ['16/21', '16/21', '16/21', '16/21']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.5; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.5, 0.5, 0.5], [0.5, 0.5, 0.5], [0.5, 0.5, 0.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.6, 0.44, 1.18); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (4.7, 92.9, 5920.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (310.0, 2130.0, 47.2); ratios off by (6.86, 45.1); best of 3
+     run 1968 pairs 12,34, J=1X: pattern kept (lep, down, up) (True, True, True); x^2 lepton ['1/4', '1/4', '1/4', '1/4', '1/4']; x^2 down ['1', '1', '1', '1', '1']; x^2 up ['16/21', '16/21', '16/21', '16/21']
+        colour by colour the down masses differ [digits]: False (up: False); lepton = down: False; lepton = c x down: 0.5; zero mass (lep, down, up): (False, False, False); lepton/down at three amounts: [[0.5, 0.5, 0.5], [0.5, 0.5, 0.5], [0.5, 0.5, 0.5]]
+        test [C] down -> lepton: FAIL: e, mu, tau predicted/measured = (4.6, 0.44, 1.18); ratios within the kind off by (10.5, 2.68); best of 2 solution(s); amounts (a, b, v) = (4.7, 92.9, 5920.0) MeV
+        test [C] tied, up -> down: FAIL: d, s, b predicted/measured = (310.0, 2130.0, 47.2); ratios off by (6.86, 45.1); best of 3
+  [25 s]
+
+=== 4. Older labels (core.labels.old_label, raw copies 1 to 4): the same variants on the table of the four copies ===
+  states: e, e^c on copies 1..4; d, d^c by colour [(-1, 1), (0, -1), (1, 0)]; joining roots of the lepton term: 6; the same roots join the down term: True
+      e: by copy: T by colour [[18], [18], [18], [18]]; T of the colour mean ['18', '18', '18', '18']; m^2 by colour [[238], [238], [238], [238]]; m^2 of the mean frame ['238', '238', '238', '238']; Q by colour [[6], [15], [12], [15]]
+      e^c: by copy: T by colour [[-14], [-14], [-14], [-14]]; T of the colour mean ['-14', '-14', '-14', '-14']; m^2 by colour [[142], [142], [142], [142]]; m^2 of the mean frame ['142', '142', '142', '142']; Q by colour [[14], [15], [12], [15]]
+      d: by copy: T by colour [[-6, 2, 10], [-6, 2, 10], [-6, 2, 10], [-6, 2, 10]]; T of the colour mean ['2', '2', '2', '2']; m^2 by colour [[-2, 22, 70], [-2, 22, 70], [-2, 22, 70], [-2, 22, 70]]; m^2 of the mean frame ['-2', '-2', '-2', '-2']; Q by colour [[12, 12, 14], [15, 16, 16], [12, 14, 14], [15, 16, 16]]
+      d^c: by copy: T by colour [[-6, 2, 10], [-6, 2, 10], [-6, 2, 10], [-6, 2, 10]]; T of the colour mean ['2', '2', '2', '2']; m^2 by colour [[-2, 22, 70], [-2, 22, 70], [-2, 22, 70], [-2, 22, 70]]; m^2 of the mean frame ['-2', '-2', '-2', '-2']; Q by colour [[12, 12, 14], [15, 16, 16], [14, 14, 20], [15, 16, 16]]
+      m^2 of the joining root by pair of copies: {'12': 4, '13': 8, '14': 4, '21': 4, '23': 4, '24': 8, '31': 8, '32': 4, '34': 4, '41': 4, '42': 8, '43': 4}
+  base table, lepton (rows e copies 1..4, columns e^c): [['0', 'h2', 'h1', '-h5'], ['-h2', '0', 'h0', 'h4'], ['-h1', '-h0', '0', '-h3'], ['-h5', 'h4', '-h3', '0']]
+  base table, down, first colour: [['0', '-h2', '-h1', 'h5'], ['h2', '0', '-h0', '-h4'], ['h1', 'h0', '0', 'h3'], ['h5', '-h4', 'h3', '0']]
+  [P] base: the lepton and the down mass^2 polynomials agree for all six amounts (each colour): [True, True, True] ; number of masses 4, amounts 6
+  variants in the older labels: the lepton is read (left = e = row, right = e^c = column); the ten/five roles are not defined here, so 28 - 14 single-leg and the 10 two-leg variants.
+  -- T(left): weights lepton ['18']; down colour sum ['2']; down by colour [['2'], ['10'], ['-6']]; one number per kind: True; lepton = c x down: 9; colour by colour the down masses differ [digits]: True
+  -- T(right): weights lepton ['-14']; down colour sum ['2']; down by colour [['2'], ['-6'], ['10']]; one number per kind: True; lepton = c x down: 7; colour by colour the down masses differ [digits]: True
+  -- m2(left): weights lepton ['238']; down colour sum ['-2']; down by colour [['-2'], ['70'], ['22']]; one number per kind: True; lepton = c x down: 119; colour by colour the down masses differ [digits]: True
+  -- m2(right): weights lepton ['142']; down colour sum ['-2']; down by colour [['-2'], ['22'], ['70']]; one number per kind: True; lepton = c x down: 71; colour by colour the down masses differ [digits]: True
+  -- drift(left): weights lepton ['43/15']; down colour sum ['1/5']; down by colour [['1/5'], ['1'], ['7/15']]; one number per kind: True; lepton = c x down: 43/3; colour by colour the down masses differ [digits]: True
+  -- drift(right): weights lepton ['9/5']; down colour sum ['1/5']; down by colour [['1/5'], ['7/15'], ['1']]; one number per kind: True; lepton = c x down: 9; colour by colour the down masses differ [digits]: True
+  -- sin2m(left): weights lepton ['1/2', '1/5', '2/5']; down colour sum ['19/45', '4/9', '47/90']; down by colour [['2/5', '7/15', '8/15'], ['1/2', '2/5', '7/15', '8/15'], ['1/2', '2/5', '7/15', '8/15']]; one number per kind: False; lepton = c x down: False; colour by colour the down masses differ [digits]: True; lepton/down, four masses at three random amounts: [[0.585, 0.954, 0.754, 0.929], [0.513, 0.869, 0.917, 0.957], [0.479, 0.932, 0.917, 0.955]]
+  -- sin2m(right): weights lepton ['1/2', '2/5', '7/15']; down colour sum ['19/45', '47/90', '8/15']; down by colour [['2/3', '7/15', '8/15'], ['1/2', '2/5', '7/15', '8/15'], ['1/2', '2/5', '7/15', '8/15']]; one number per kind: False; lepton = c x down: False; colour by colour the down masses differ [digits]: True; lepton/down, four masses at three random amounts: [[0.945, 0.956, 0.916, 0.92], [0.883, 0.916, 0.983, 0.955], [1.07, 0.899, 0.837, 0.946]]
+  -- sinm(left): weights lepton ['sqrt(10)/5', 'sqrt(2)/2', 'sqrt(5)/5']; down colour sum ['2/3', 'sqrt(470)/30', 'sqrt(95)/15']; down by colour [['2*sqrt(30)/15', 'sqrt(10)/5', 'sqrt(105)/15'], ['2*sqrt(30)/15', 'sqrt(10)/5', 'sqrt(105)/15', 'sqrt(2)/2'], ['2*sqrt(30)/15', 'sqrt(10)/5', 'sqrt(105)/15', 'sqrt(2)/2']]; one number per kind: False; lepton = c x down: False; colour by colour the down masses differ [digits]: True; lepton/down, four masses at three random amounts: [[0.803, 0.977, 0.83, 0.96], [0.749, 0.928, 0.919, 0.978], [0.694, 0.967, 0.954, 0.976]]
+  -- sinm(right): weights lepton ['sqrt(10)/5', 'sqrt(105)/15', 'sqrt(2)/2']; down colour sum ['2*sqrt(30)/15', 'sqrt(470)/30', 'sqrt(95)/15']; down by colour [['2*sqrt(30)/15', 'sqrt(105)/15', 'sqrt(6)/3'], ['2*sqrt(30)/15', 'sqrt(10)/5', 'sqrt(105)/15', 'sqrt(2)/2'], ['2*sqrt(30)/15', 'sqrt(10)/5', 'sqrt(105)/15', 'sqrt(2)/2']]; one number per kind: False; lepton = c x down: False; colour by colour the down masses differ [digits]: True; lepton/down, four masses at three random amounts: [[0.971, 0.978, 0.959, 0.958], [0.931, 0.958, 1.0, 0.977], [1.04, 0.949, 0.912, 0.973]]
+  -- cosm(left): weights lepton ['2*sqrt(5)/5', 'sqrt(15)/5', 'sqrt(2)/2']; down colour sum ['sqrt(130)/15', 'sqrt(430)/30', 'sqrt(5)/3']; down by colour [['2*sqrt(30)/15', 'sqrt(105)/15', 'sqrt(15)/5'], ['2*sqrt(30)/15', 'sqrt(105)/15', 'sqrt(15)/5', 'sqrt(2)/2'], ['2*sqrt(30)/15', 'sqrt(105)/15', 'sqrt(15)/5', 'sqrt(2)/2']]; one number per kind: False; lepton = c x down: False; colour by colour the down masses differ [digits]: True; lepton/down, four masses at three random amounts: [[1.02, 1.07, 1.04, 1.13], [1.04, 1.05, 1.02, 1.15], [1.03, 1.17, 1.03, 1.04]]
+  -- cosm(right): weights lepton ['2*sqrt(30)/15', 'sqrt(15)/5', 'sqrt(2)/2']; down colour sum ['sqrt(105)/15', 'sqrt(130)/15', 'sqrt(430)/30']; down by colour [['2*sqrt(30)/15', 'sqrt(105)/15', 'sqrt(3)/3'], ['2*sqrt(30)/15', 'sqrt(105)/15', 'sqrt(15)/5', 'sqrt(2)/2'], ['2*sqrt(30)/15', 'sqrt(105)/15', 'sqrt(15)/5', 'sqrt(2)/2']]; one number per kind: False; lepton = c x down: False; colour by colour the down masses differ [digits]: True; lepton/down, four masses at three random amounts: [[1.02, 1.03, 1.04, 1.03], [1.04, 1.08, 1.03, 0.989], [1.05, 0.97, 1.03, 1.09]]
+  -- tanm(left): weights lepton ['1', '1/2', 'sqrt(6)/3']; down colour sum ['2*sqrt(5)/5', 'sqrt(2021)/43', 'sqrt(494)/26']; down by colour [['2*sqrt(14)/7', 'sqrt(14)/4', 'sqrt(6)/3'], ['1', '2*sqrt(14)/7', 'sqrt(14)/4', 'sqrt(6)/3'], ['1', '2*sqrt(14)/7', 'sqrt(14)/4', 'sqrt(6)/3']]; one number per kind: False; lepton = c x down: False; colour by colour the down masses differ [digits]: True; lepton/down, four masses at three random amounts: [[0.698, 0.954, 0.787, 0.932], [0.633, 0.88, 0.917, 0.956], [0.59, 0.937, 0.925, 0.954]]
+  -- tanm(right): weights lepton ['1', 'sqrt(14)/4', 'sqrt(6)/3']; down colour sum ['2*sqrt(14)/7', 'sqrt(2021)/43', 'sqrt(494)/26']; down by colour [['2*sqrt(14)/7', 'sqrt(14)/4', 'sqrt(2)'], ['1', '2*sqrt(14)/7', 'sqrt(14)/4', 'sqrt(6)/3'], ['1', '2*sqrt(14)/7', 'sqrt(14)/4', 'sqrt(6)/3']]; one number per kind: False; lepton = c x down: False; colour by colour the down masses differ [digits]: True; lepton/down, four masses at three random amounts: [[0.947, 0.955, 0.921, 0.919], [0.892, 0.916, 0.982, 0.954], [1.06, 0.9, 0.846, 0.945]]
+  -- T_L*T_R: weights lepton ['-252']; down colour sum ['4']; down by colour [['4'], ['-60'], ['-60']]; one number per kind: True; lepton = c x down: 63; colour by colour the down masses differ [digits]: True
+  -- T_L-T_R (the split): weights lepton ['32']; down colour sum ['0']; down by colour [['0'], ['16'], ['-16']]; one number per kind: True; lepton = c x down: None; colour by colour the down masses differ [digits]: True
+  -- m2_L*m2_R: weights lepton ['33796']; down colour sum ['4']; down by colour [['4'], ['1540'], ['1540']]; one number per kind: True; lepton = c x down: 8449; colour by colour the down masses differ [digits]: True
+  -- m2_L-m2_R: weights lepton ['96']; down colour sum ['0']; down by colour [['0'], ['48'], ['-48']]; one number per kind: True; lepton = c x down: None; colour by colour the down masses differ [digits]: True
+  -- <v_L,v_R>: weights lepton ['186', '188']; down colour sum ['-4', '-6']; down by colour [['-4', '-6'], ['42', '44'], ['42', '44']]; one number per kind: False; lepton = c x down: False; colour by colour the down masses differ [digits]: True; lepton/down, four masses at three random amounts: [[35.4, 35.4, 38.4, 38.4], [37.0, 37.0, 38.0, 38.0], [35.2, 35.2, 39.2, 39.2]]
+  -- drift_L*drift_R: weights lepton ['129/25']; down colour sum ['1/25']; down by colour [['1/25'], ['7/15'], ['7/15']]; one number per kind: True; lepton = c x down: 129; colour by colour the down masses differ [digits]: True
+  -- sin2m_L*sin2m_R: weights lepton ['1/10', '1/4', '1/5', '14/75', '2/25', '7/30']; down colour sum ['152/675', '188/675', '2209/8100', '76/405', '893/4050', '94/405']; down by colour [['14/45', '14/75', '16/45', '16/75', '56/225', '64/225'], ['1/4', '1/5', '14/75', '16/75', '56/225', '64/225', '7/30'], ['1/4', '1/5', '14/75', '16/75', '56/225', '64/225', '7/30']]; one number per kind: False; lepton = c x down: False; colour by colour the down masses differ [digits]: True; lepton/down, four masses at three random amounts: [[0.538, 0.9, 0.726, 0.845], [0.47, 0.808, 0.831, 0.941], [0.445, 0.958, 0.878, 0.793]]
+  -- sin2m_L-sin2m_R: weights lepton ['-1/10', '-1/15', '-1/5', '-3/10', '0', '1/10', '1/30']; down colour sum ['-1/10', '-1/9', '-1/90', '-7/90', '0', '1/10', '1/45']; down by colour [['-1/15', '-1/5', '-2/15', '0', '1/15'], ['-1/10', '-1/15', '-1/30', '-2/15', '0', '1/10', '1/15', '1/30', '2/15'], ['-1/10', '-1/15', '-1/30', '-2/15', '0', '1/10', '1/15', '1/30', '2/15']]; one number per kind: False; lepton = c x down: False; colour by colour the down masses differ [digits]: True; lepton/down, four masses at three random amounts: [[4.29, 0.94, 1.23, 2.33], [4.02, 1.17, 0.95, 2.59], [1.76, 1.72, 2.03, 1.88]]
+  -- sinm_L*sinm_R: weights lepton ['1/2', 'sqrt(10)/10', 'sqrt(2)/5', 'sqrt(210)/30', 'sqrt(42)/15', 'sqrt(5)/5']; down colour sum ['2*sqrt(114)/45', '2*sqrt(141)/45', '2*sqrt(95)/45', '47/90', 'sqrt(1786)/90', 'sqrt(470)/45']; down by colour [['2*sqrt(14)/15', '4*sqrt(3)/15', '4*sqrt(5)/15', '8/15', 'sqrt(42)/15', 'sqrt(70)/15'], ['1/2', '2*sqrt(14)/15', '4*sqrt(3)/15', '8/15', 'sqrt(210)/30', 'sqrt(42)/15', 'sqrt(5)/5'], ['1/2', '2*sqrt(14)/15', '4*sqrt(3)/15', '8/15', 'sqrt(210)/30', 'sqrt(42)/15', 'sqrt(5)/5']]; one number per kind: False; lepton = c x down: False; colour by colour the down masses differ [digits]: True; lepton/down, four masses at three random amounts: [[0.778, 0.948, 0.803, 0.919], [0.709, 0.891, 0.882, 0.979], [0.67, 0.982, 0.933, 0.888]]
+  -- tanm_L*tanm_R: weights lepton ['1', '1/2', 'sqrt(14)/4', 'sqrt(21)/6', 'sqrt(6)/3', 'sqrt(6)/6']; down colour sum ['2*sqrt(10105)/215', '2*sqrt(1729)/91', '2*sqrt(28294)/301', '47/43', 'sqrt(2470)/65', 'sqrt(998374)/1118']; down by colour [['1', '4*sqrt(21)/21', '4*sqrt(7)/7', '8/7', 'sqrt(21)/6', 'sqrt(7)/2'], ['1', '4*sqrt(21)/21', '8/7', 'sqrt(14)/4', 'sqrt(21)/6', 'sqrt(6)/3'], ['1', '4*sqrt(21)/21', '8/7', 'sqrt(14)/4', 'sqrt(21)/6', 'sqrt(6)/3']]; one number per kind: False; lepton = c x down: False; colour by colour the down masses differ [digits]: True; lepton/down, four masses at three random amounts: [[0.649, 0.901, 0.752, 0.849], [0.581, 0.815, 0.841, 0.938], [0.552, 0.956, 0.885, 0.8]]
+  test [C] for every variant with lepton = c x down: the ratios within a kind are equal for the two kinds; measured (d/s)/(e/mu) = 10.5, (s/b)/(mu/tau) = 0.373 (tolerance 1.3): FAIL, as CRY-1751.
+      one common factor would need m_e/m_d = m_mu/m_s = m_tau/m_b; measured 0.109, 1.14, 0.424.
+  the variants that are NOT one number per kind, on any three of the four copies (3 amounts on the 3 pairs; colour-sum weights): amounts from d, s, b, predicted e, mu, tau [C]:
+     sin2m(left): [((0, 1, 2), 'a down mass is 0 for all amounts'), ((0, 1, 3), 'a down mass is 0 for all amounts'), ((0, 2, 3), 'a down mass is 0 for all amounts'), ((1, 2, 3), 'a down mass is 0 for all amounts')]
+     sin2m(right): [((0, 1, 2), 'a down mass is 0 for all amounts'), ((0, 1, 3), 'a down mass is 0 for all amounts'), ((0, 2, 3), 'a down mass is 0 for all amounts'), ((1, 2, 3), 'a down mass is 0 for all amounts')]
+     sinm(left): [((0, 1, 2), 'a down mass is 0 for all amounts'), ((0, 1, 3), 'a down mass is 0 for all amounts'), ((0, 2, 3), 'a down mass is 0 for all amounts'), ((1, 2, 3), 'a down mass is 0 for all amounts')]
+     sinm(right): [((0, 1, 2), 'a down mass is 0 for all amounts'), ((0, 1, 3), 'a down mass is 0 for all amounts'), ((0, 2, 3), 'a down mass is 0 for all amounts'), ((1, 2, 3), 'a down mass is 0 for all amounts')]
+     cosm(left): [((0, 1, 2), 'a down mass is 0 for all amounts'), ((0, 1, 3), 'a down mass is 0 for all amounts'), ((0, 2, 3), 'a down mass is 0 for all amounts'), ((1, 2, 3), 'a down mass is 0 for all amounts')]
+     cosm(right): [((0, 1, 2), 'a down mass is 0 for all amounts'), ((0, 1, 3), 'a down mass is 0 for all amounts'), ((0, 2, 3), 'a down mass is 0 for all amounts'), ((1, 2, 3), 'a down mass is 0 for all amounts')]
+     tanm(left): [((0, 1, 2), 'a down mass is 0 for all amounts'), ((0, 1, 3), 'a down mass is 0 for all amounts'), ((0, 2, 3), 'a down mass is 0 for all amounts'), ((1, 2, 3), 'a down mass is 0 for all amounts')]
+     tanm(right): [((0, 1, 2), 'a down mass is 0 for all amounts'), ((0, 1, 3), 'a down mass is 0 for all amounts'), ((0, 2, 3), 'a down mass is 0 for all amounts'), ((1, 2, 3), 'a down mass is 0 for all amounts')]
+     <v_L,v_R>: [((0, 1, 2), 'a down mass is 0 for all amounts'), ((0, 1, 3), 'a down mass is 0 for all amounts'), ((0, 2, 3), 'a down mass is 0 for all amounts'), ((1, 2, 3), 'a down mass is 0 for all amounts')]
+     sin2m_L*sin2m_R: [((0, 1, 2), 'a down mass is 0 for all amounts'), ((0, 1, 3), 'a down mass is 0 for all amounts'), ((0, 2, 3), 'a down mass is 0 for all amounts'), ((1, 2, 3), 'a down mass is 0 for all amounts')]
+     sin2m_L-sin2m_R: [((0, 1, 2), 'no amounts give d, s, b'), ((0, 1, 3), 'not three amounts'), ((0, 2, 3), 'no amounts give d, s, b'), ((1, 2, 3), 'not three amounts')]
+     sinm_L*sinm_R: [((0, 1, 2), 'a down mass is 0 for all amounts'), ((0, 1, 3), 'a down mass is 0 for all amounts'), ((0, 2, 3), 'a down mass is 0 for all amounts'), ((1, 2, 3), 'a down mass is 0 for all amounts')]
+     tanm_L*tanm_R: [((0, 1, 2), 'a down mass is 0 for all amounts'), ((0, 1, 3), 'a down mass is 0 for all amounts'), ((0, 2, 3), 'a down mass is 0 for all amounts'), ((1, 2, 3), 'a down mass is 0 for all amounts')]
+  [26 s]
+
+=== Summary by variant (class C, tick's labels; five placements) ===
+  variant | lepton = down in n of 5 | lepton = c x down in n of 5 (c) | zero pattern kept in n of 5 | a zero mass in n of 5 | colour-dependent quark masses in n of 5 | test down -> lepton passes in n of 5 | tied up -> down passes
+  T(left) | 0 | 0 [] | 5 | 0 | 5 | 0 of 5 | 0
+  T(right) | 0 | 0 [] | 5 | 0 | 5 | 0 of 5 | 0
+  T(ten/row) | 0 | 0 [] | 5 | 0 | 5 | 0 of 5 | 0
+  T(five/col) | 0 | 0 [] | 5 | 0 | 5 | 0 of 5 | 0
+  m2(left) | 0 | 0 [] | 5 | 0 | 5 | 0 of 5 | 0
+  m2(right) | 0 | 0 [] | 5 | 0 | 5 | 0 of 5 | 0
+  m2(ten/row) | 0 | 0 [] | 5 | 0 | 5 | 0 of 5 | 0
+  m2(five/col) | 0 | 0 [] | 5 | 0 | 5 | 0 of 5 | 0
+  drift(left) | 0 | 0 [] | 5 | 0 | 5 | 0 of 5 | 0
+  drift(right) | 0 | 0 [] | 5 | 0 | 5 | 0 of 5 | 0
+  drift(ten/row) | 0 | 0 [] | 5 | 0 | 5 | 0 of 5 | 0
+  drift(five/col) | 0 | 0 [] | 5 | 0 | 5 | 0 of 5 | 0
+  sin2m(left) | 0 | 5 ['0.937'] | 5 | 0 | 0 | 0 of 5 | 0
+  sin2m(right) | 0 | 5 ['0.429'] | 5 | 0 | 0 | 0 of 5 | 0
+  sin2m(ten/row) | 0 | 5 ['0.375'] | 5 | 0 | 0 | 0 of 5 | 0
+  sin2m(five/col) | 0 | 5 ['1.07'] | 5 | 0 | 0 | 0 of 5 | 0
+  sinm(left) | 0 | 5 ['0.968'] | 5 | 0 | 0 | 0 of 5 | 0
+  sinm(right) | 0 | 5 ['0.655'] | 5 | 0 | 0 | 0 of 5 | 0
+  sinm(ten/row) | 0 | 5 ['0.612'] | 5 | 0 | 0 | 0 of 5 | 0
+  sinm(five/col) | 0 | 5 ['1.04'] | 5 | 0 | 0 | 0 of 5 | 0
+  cosm(left) | 0 | 5 ['1.04'] | 5 | 0 | 0 | 0 of 5 | 0
+  cosm(right) | 0 | 5 ['1.22'] | 5 | 0 | 0 | 0 of 5 | 0
+  cosm(ten/row) | 0 | 5 ['1.31'] | 5 | 0 | 0 | 0 of 5 | 0
+  cosm(five/col) | 0 | 5 ['0.968'] | 5 | 0 | 0 | 0 of 5 | 0
+  tanm(left) | 0 | 5 ['0.935'] | 5 | 0 | 0 | 0 of 5 | 0
+  tanm(right) | 0 | 5 ['0.535'] | 5 | 0 | 0 | 0 of 5 | 0
+  tanm(ten/row) | 0 | 5 ['0.468'] | 5 | 0 | 0 | 0 of 5 | 0
+  tanm(five/col) | 0 | 5 ['1.07'] | 5 | 0 | 0 | 0 of 5 | 0
+  T_L*T_R | 0 | 0 [] | 5 | 0 | 5 | 0 of 5 | 0
+  T_L-T_R (the split) | 0 | 0 [] | 5 | 0 | 5 | 0 of 5 | 0
+  m2_L*m2_R | 0 | 0 [] | 5 | 0 | 5 | 0 of 5 | 0
+  m2_L-m2_R | 0 | 0 [] | 5 | 2 | 5 | 0 of 5 | 0
+  <v_L,v_R> | 0 | 0 [] | 5 | 2 | 5 | 0 of 5 | 0
+  drift_L*drift_R | 0 | 0 [] | 5 | 0 | 5 | 0 of 5 | 0
+  sin2m_L*sin2m_R | 0 | 5 ['0.402'] | 5 | 0 | 0 | 0 of 5 | 0
+  sin2m_L-sin2m_R | 0 | 5 ['4.5'] | 5 | 0 | 0 | 0 of 5 | 0
+  sinm_L*sinm_R | 0 | 5 ['0.634'] | 5 | 0 | 0 | 0 of 5 | 0
+  tanm_L*tanm_R | 0 | 5 ['0.5'] | 5 | 0 | 0 | 0 of 5 | 0
+  [26 s]

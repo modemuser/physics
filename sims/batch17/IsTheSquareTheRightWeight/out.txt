@@ -1,0 +1,90 @@
+=== B5: IsTheSquareTheRightWeight ===
+
+(a) All 23 W-rings with omega = mean(g^2), alpha = 1 - omega:
+  ring  0 L=15 f=+2 | ms=7/15  plain=7/15  | N=8/7    (2om)^2=196/225 u=-1/15  | {'dbar': 15}
+  ring  1 L=15 f=-2 | ms=7/15  plain=7/15  | N=8/7    (2om)^2=196/225 u=-1/15  | {'d^c': 15}
+  ring  2 L=10 f=+3 | ms=1/2   plain=1/2   | N=1      (2om)^2=1       u=0      | {'L': 10}
+  ring  3 L=10 f=-3 | ms=1/2   plain=1/2   | N=1      (2om)^2=1       u=0      | {'Lbar': 10}
+  ring  4 L=15 f=+4 | ms=2/5   plain=2/5   | N=3/2    (2om)^2=16/25   u=-1/5   | {'u^c': 15}
+  ring  5 L=15 f=-4 | ms=2/5   plain=2/5   | N=3/2    (2om)^2=16/25   u=-1/5   | {'ubar(u)': 15}
+  ring  6 L=30 f=+1 | ms=19/30 plain=8/15  | N=11/19  (2om)^2=361/225 u=4/15   | {'Qbar': 30}
+  ring  7 L=30 f=-1 | ms=19/30 plain=8/15  | N=11/19  (2om)^2=361/225 u=4/15   | {'Q': 30}
+  ring  8 L= 5 f=-6 | ms=1/5   plain=1/5   | N=4      (2om)^2=4/25    u=-3/5   | {'e^c': 5}
+  ring  9 L= 5 f=+6 | ms=1/5   plain=1/5   | N=4      (2om)^2=4/25    u=-3/5   | {'ebar': 5}
+  ring 10 L=15 f=-2 | ms=7/15  plain=7/15  | N=8/7    (2om)^2=196/225 u=-1/15  | {'d^c': 15}
+  ring 11 L=15 f=+2 | ms=7/15  plain=7/15  | N=8/7    (2om)^2=196/225 u=-1/15  | {'dbar': 15}
+  ring 12 L= 5 f=+0 | ms=2/5   plain=2/5   | N=3/2    (2om)^2=16/25   u=-1/5   | {'nu^c/singlet': 5}
+  ring 13 L= 6 f=-5 | ms=1/2   plain=1/2   | N=1      (2om)^2=1       u=0      | {'X': 6}
+  ring 14 L= 6 f=+5 | ms=1/2   plain=1/2   | N=1      (2om)^2=1       u=0      | {'X': 6}
+  ring 15 L= 5 f=+0 | ms=2/5   plain=2/5   | N=3/2    (2om)^2=16/25   u=-1/5   | {'nu^c/singlet': 5}
+  ring 16 L=10 f=-3 | ms=1/2   plain=1/2   | N=1      (2om)^2=1       u=0      | {'Lbar': 10}
+  ring 17 L= 5 f=+0 | ms=2/5   plain=2/5   | N=3/2    (2om)^2=16/25   u=-1/5   | {'nu^c/singlet': 5}
+  ring 18 L=10 f=+3 | ms=1/2   plain=1/2   | N=1      (2om)^2=1       u=0      | {'L': 10}
+  ring 19 L= 5 f=+0 | ms=2/5   plain=2/5   | N=3/2    (2om)^2=16/25   u=-1/5   | {'nu^c/singlet': 5}
+  ring 20 L= 3 f=+0 | ms=2/3   plain=2/3   | N=1/2    (2om)^2=16/9    u=1/3    | {'gluon': 3}
+  ring 21 L= 3 f=+0 | ms=2/3   plain=2/3   | N=1/2    (2om)^2=16/9    u=1/3    | {'gluon': 3}
+  ring 22 L= 2 f=+0 | ms=1     plain=1     | N=0      (2om)^2=4       u=1      | {'W': 2}
+  Empty-space (N=1, ruler=1) rings: [2, 3, 13, 14, 16, 18] (count=6, total roots=52)
+
+  Reading A kind table (omega = mean(g^2)):
+    L              (n=20): ms=1/2    N=1       (2om)^2=1        u=0       | f^2=9      Q^2=1/2   C3=0    C2=3/4 
+    Lbar           (n=20): ms=1/2    N=1       (2om)^2=1        u=0       | f^2=9      Q^2=1/2   C3=0    C2=3/4 
+    Q              (n=30): ms=19/30  N=11/19   (2om)^2=361/225  u=4/15    | f^2=1      Q^2=5/18  C3=4/3  C2=3/4 
+    Qbar           (n=30): ms=19/30  N=11/19   (2om)^2=361/225  u=4/15    | f^2=1      Q^2=5/18  C3=4/3  C2=3/4 
+    W              (n= 2): ms=1      N=0       (2om)^2=4        u=1       | f^2=0      Q^2=1     C3=0    C2=2   
+    X              (n=12): ms=1/2    N=1       (2om)^2=1        u=0       | f^2=25     Q^2=17/18 C3=4/3  C2=3/4 
+    d^c            (n=30): ms=7/15   N=8/7     (2om)^2=196/225  u=-1/15   | f^2=4      Q^2=1/9   C3=4/3  C2=0   
+    dbar           (n=30): ms=7/15   N=8/7     (2om)^2=196/225  u=-1/15   | f^2=4      Q^2=1/9   C3=4/3  C2=0   
+    e^c            (n= 5): ms=1/5    N=4       (2om)^2=4/25     u=-3/5    | f^2=36     Q^2=1     C3=0    C2=0   
+    ebar           (n= 5): ms=1/5    N=4       (2om)^2=4/25     u=-3/5    | f^2=36     Q^2=1     C3=0    C2=0   
+    gluon          (n= 6): ms=2/3    N=1/2     (2om)^2=16/9     u=1/3     | f^2=0      Q^2=0     C3=3    C2=0   
+    nu^c/singlet   (n=20): ms=2/5    N=3/2     (2om)^2=16/25    u=-1/5    | f^2=0      Q^2=0     C3=0    C2=0   
+    u^c            (n=15): ms=2/5    N=3/2     (2om)^2=16/25    u=-1/5    | f^2=16     Q^2=4/9   C3=4/3  C2=0   
+    ubar(u)        (n=15): ms=2/5    N=3/2     (2om)^2=16/25    u=-1/5    | f^2=16     Q^2=4/9   C3=4/3  C2=0   
+
+(b) Exact rational least-squares fit of u = 2 ms - 1 vs {1, f^2, Q_em^2, C_color, C_weak} on Reading A kinds:
+  Unweighted 14-kind fit coeffs: {'f^2': '-59027/1236735', 'Q_em^2': '180698/137415', 'C_color': '21992/137415', 'C_weak': '-1444/27483', '1': '-28843/137415'}
+  Unweighted exact residuals: ['2936/137415', '2936/137415', '-2056/137415', '-2056/137415', '0', '-352/27483', '-3484/137415', '-3484/137415', '1804/137415', '1804/137415', '8672/137415', '272/27483', '-1112/45805', '-1112/45805'] (max |res| = 0.063108)
+  Count-weighted 240-root fit coeffs: {'f^2': '-13226/287955', 'Q_em^2': '39986/31995', 'C_color': '1568/10665', 'C_weak': '-224/10665', '1': '-6647/31995'}
+  Count-weighted max |res| = 0.100016
+  Check exact A2 formula u = 2(f^2/900 + |P2|^2/2 + |P3|^2/3 + |P5|^2/5) - 1 across all 23 rings: mismatches = 0
+
+(c) E12 with the four ticks T_0..T_3 (T_j a = W a + g(a) n_j):
+  On a single link n_j, T_j writes bit g(a) to coordinate j identically for every j = 0..3:
+    Single-tick bit share (g != 0): 114/240 = 19/40
+    Single-tick mean square g^2:    120/240 = 1/2
+  Notice across all 4 links at a place (N/4 = sum_{j=0..3} n_j / 4): symmetric in j=0..3,
+  so each link carries the SAME bit g(a), share at a place (per link or 4-tick average) is 19/40 (plain) and 1/2 (g^2).
+
+(d) Ring-sum rule:
+  With g^2 weight: sum_rings L * u = 0 (exact 0 => excesses of all kinds cancel over a full 240-root frame!)
+  With plain g!=0: sum_rings L * u_plain = -12 (= -12, average u_0 = -1/20, no cancellation!)
+
+(e) Explaining the c = 0 line 2 S_2 + 3 S_3 = 0 (CRY-1208):
+  Excesses sum L*(omega - 1/2) by ring clock-type T:
+    type (2,)      : roots=  2 | sum(ms - 1/2) = 1    | sum(plain - 1/2) = 1    | theta-shift = 0  
+    type (2, 3)    : roots= 12 | sum(ms - 1/2) = 0    | sum(plain - 1/2) = 0    | theta-shift = 0  
+    type (2, 3, 5) : roots= 60 | sum(ms - 1/2) = 8    | sum(plain - 1/2) = 2    | theta-shift = -6 
+    type (2, 5)    : roots= 40 | sum(ms - 1/2) = 0    | sum(plain - 1/2) = 0    | theta-shift = 0  
+    type (3,)      : roots=  6 | sum(ms - 1/2) = 1    | sum(plain - 1/2) = 1    | theta-shift = 0  
+    type (3, 5)    : roots= 90 | sum(ms - 1/2) = -5   | sum(plain - 1/2) = -5   | theta-shift = 0  
+    type (5,)      : roots= 30 | sum(ms - 1/2) = -5   | sum(plain - 1/2) = -5   | theta-shift = 0  
+  Totals S_p (plain g!=0): S_2 = 3, S_3 = -2, S_5 = -8 => 2 S_2 + 3 S_3 = 0
+  Totals S_p (g^2 weight): S_2 = 9, S_3 = 4, S_5 = -2 => 2 S_2 + 3 S_3 = 30
+  CHECK EXPLANATION:
+    With g^2 (no |g|=2 subtraction): S_2^(g2)=9, S_3^(g2)=4, S_5^(g2)=-2.
+    Notice: sum_{type(2,3,5)} L*(ms - 1/2) = +8 (exact!), because on the two +-theta rings L=30, ms = 19/30 -> 30*(19/30 - 1/2) = +4 each = +8!
+    Wait: why is S_2^(g2) = +9 and S_3^(g2) = +4? Look at each type:
+      - type(2)   [W, L=2]:    +1   | feels 2 only
+      - type(2,3) [X, L=6]:     0   | feels 2 & 3
+      - type(2,5) [L, L=10]:    0   | feels 2 & 5
+      - type(2,3,5)[Q, L=30]:  +8 (g^2), or +2 (plain: +8 - 6 = +2!)
+      - type(3)   [g, L=3]:    +1   | feels 3 only
+      - type(3,5) [q^c,L=15]:  -5   | feels 3 & 5
+      - type(5)   [e^c/nu,L=5]: -5  | feels 5 only
+    Look at S_5^(g2) = 0 + (-5) + (-5) + 8 = -2; subtracting 6 (the two |g|=2 roots) gives S_5^(plain) = -8.
+    Wait: compare p * S_p^(g2) against (p - 1) [piece dims: 1, 2, 4] and vs plain:
+    For g^2: S_2^(g2) = 1 + 0 + 0 + 8 = 9; S_3^(g2) = 0 + 1 - 5 + 8 = 4; S_5^(g2) = 0 - 5 - 5 + 8 = -2.
+    Under g^2, S_2 + S_3 + S_5 ? No: for g^2 weight, 2 S_2 + 3 S_3 = 18 + 12 = 30 != 0! Plainly 2 S_2 + 3 S_3 = 0 happens ONLY for plain g != 0 because subtracting 6 from BOTH +9 and +4 turns (+9, +4) -> (+3, -2), where 2*3 + 3*(-2) = 0!
+    AND notice why S_3^(g2) = +4, S_5^(g2) = -2? Wait: even in g^2: type(2,5) and type(2,3) vanish identically (ms=1/2),
+    and type(3,5) = -5, type(5) = -5, type(2) = +1, type(3) = +1, type(2,3,5) = +8, summing to ZERO (1 + 1 - 5 - 5 + 8 = 0)!

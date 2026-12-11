@@ -1,0 +1,9 @@
+cas (sum G^2) [0.5 0.5 0.5]
+cartesian basis err 1.000310945187266e-12  sgn -1
+Cartesian triplet vectors (8x3) real? 1.663625552910229e-16
+K=0.10 (np.float64(0.333), np.float64(0.667), np.float64(0.667)): theta(K)=0.049975 2theta(K/2)=0.049994 diff=1.85e-05 | pi-th: phase=3.09162 w_cart=1.0000 h=-1.000 | pi: phase=3.14159 w_cart=0.9994 h=+0.000 | [pi vec/K-hat cos=1.000000] -pi+th: phase=-3.09162 w_cart=1.0000 h=+1.000 | 
+K=0.40 (np.float64(0.333), np.float64(0.667), np.float64(0.667)): theta(K)=0.198404 2theta(K/2)=0.199604 diff=1.20e-03 | pi-th: phase=2.94319 w_cart=0.9999 h=-1.000 | pi: phase=3.14159 w_cart=0.9901 h=+0.000 | [pi vec/K-hat cos=0.999999] -pi+th: phase=-2.94319 w_cart=0.9999 h=+1.000 | 
+K=1.00 (np.float64(0.333), np.float64(0.667), np.float64(0.667)): theta(K)=0.473806 2theta(K/2)=0.493732 diff=1.99e-02 | pi-th: phase=2.66779 w_cart=0.9948 h=-1.000 | pi: phase=3.14159 w_cart=0.9402 h=+0.000 | [pi vec/K-hat cos=0.999975] -pi+th: phase=-2.66779 w_cart=0.9948 h=+1.000 | 
+K=1.00 (np.float64(0.0), np.float64(0.0), np.float64(1.0)): theta(K)=0.500000 2theta(K/2)=0.500000 diff=-5.55e-17 | pi-th: phase=2.64159 w_cart=1.0000 h=-1.000 | pi: phase=3.14159 w_cart=0.9388 h=-0.000 | [pi vec/K-hat cos=1.000000] -pi+th: phase=-2.64159 w_cart=1.0000 h=+1.000 | 
+K=1.00 (np.float64(0.707), np.float64(0.707), np.float64(0.0)): theta(K)=0.477278 2theta(K/2)=0.494677 diff=1.74e-02 | pi-th: phase=2.66432 w_cart=0.9954 h=-1.000 | pi: phase=3.14159 w_cart=0.9401 h=-0.000 | [pi vec/K-hat cos=1.000000] -pi+th: phase=-2.66432 w_cart=0.9954 h=+1.000 | 
+K=2.00 (np.float64(0.577), np.float64(0.577), np.float64(0.577)): theta(K)=0.752357 2theta(K/2)=0.941848 diff=1.89e-01 | pi-th: phase=2.38924 w_cart=0.9029 h=-0.997 | pi: phase=3.14159 w_cart=0.7858 h=-0.000 | [pi vec/K-hat cos=0.998114] -pi+th: phase=-2.38924 w_cart=0.9029 h=+0.997 | 

@@ -1,0 +1,82 @@
+{
+ "nucleon in one copy each? NO: colour roots mixed over copies 1-3 : two protons + two neutrons (12)": {
+  "n": 12,
+  "total": 314928,
+  "mean_speed_sq": "185/1944",
+  "mean_dec": 0.09516460905349794,
+  "min": 0.08333,
+  "max": 0.16667,
+  "count_at_1/9": 31968,
+  "fraction_at_1/9": 0.10150891632373114
+ },
+ "nucleon in one copy each? NO: colour roots mixed over copies 1-3 : two protons + two neutrons + two electrons (14)": {
+  "n": 14,
+  "total": 944784,
+  "mean_speed_sq": "7/108",
+  "mean_dec": 0.06481481481481481,
+  "min": 0.05612,
+  "max": 0.13776,
+  "count_at_1/9": 0,
+  "fraction_at_1/9": 0.0
+ },
+ "colour roots mixed over copies 1-4 : two protons + two neutrons (12)": {
+  "n": 12,
+  "total": 27910656,
+  "mean_speed_sq": "1945/32304",
+  "mean_dec": 0.060209262010896485,
+  "min": 0.04167,
+  "max": 0.16667,
+  "count_at_1/9": 127872,
+  "fraction_at_1/9": 0.004581475978207033
+ },
+ "colour roots mixed over copies 1-4 : two protons + two neutrons + two electrons (14)": {
+  "n": 14,
+  "total": 167463936,
+  "mean_speed_sq": "954/32977",
+  "mean_dec": 0.028929253722291295,
+  "min": 0.01531,
+  "max": 0.13776,
+  "count_at_1/9": 0,
+  "fraction_at_1/9": 0.0
+ },
+ "each nucleon in one copy, copies 1-3 : two protons + two neutrons (12)": {
+  "n": 12,
+  "total": 189,
+  "mean_speed_sq": "19/168",
+  "mean_dec": 0.1130952380952381,
+  "min": 0.10417,
+  "max": 0.16667,
+  "count_at_1/9": 0,
+  "fraction_at_1/9": 0.0
+ },
+ "each nucleon in one copy, copies 1-3 : two protons + two neutrons + two electrons (14)": {
+  "n": 14,
+  "total": 567,
+  "mean_speed_sq": "107/1372",
+  "mean_dec": 0.07798833819241982,
+  "min": 0.06122,
+  "max": 0.13776,
+  "count_at_1/9": 0,
+  "fraction_at_1/9": 0.0
+ },
+ "each nucleon in one copy, copies 1-4 : two protons + two neutrons (12)": {
+  "n": 12,
+  "total": 1188,
+  "mean_speed_sq": "43/528",
+  "mean_dec": 0.08143939393939394,
+  "min": 0.04167,
+  "max": 0.16667,
+  "count_at_1/9": 0,
+  "fraction_at_1/9": 0.0
+ },
+ "each nucleon in one copy, copies 1-4 : two protons + two neutrons + two electrons (14)": {
+  "n": 14,
+  "total": 7128,
+  "mean_speed_sq": "24/539",
+  "mean_dec": 0.04452690166975881,
+  "min": 0.01531,
+  "max": 0.13776,
+  "count_at_1/9": 0,
+  "fraction_at_1/9": 0.0
+ }
+}

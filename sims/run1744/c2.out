@@ -1,0 +1,17 @@
+roots 240
+orbit sizes [30, 30, 30, 30, 30, 30, 30, 30]
+orbit index of simple roots 1..8: [6, 4, 2, 0, 1, 3, 5, 7]
+principal 2pi/30 9 [('H/W', 0, 7, np.float64(1.5549)), ('Z/W', 1, 6, np.float64(1.1391)), ('Z/W', 1, 8, np.float64(1.1362)), ('t/H', 2, 3, np.float64(1.3806)), ('H/Z', 2, 3, np.float64(1.3806)), ('Z/W', 4, 6, np.float64(1.1247)), ('t/H', 5, 3, np.float64(1.3846)), ('H/Z', 5, 3, np.float64(1.3846)), ('Z/W', 8, 3, np.float64(1.1258))]
+principal 2pi/24 5 [('Z/W', 1, 2, np.float64(1.139)), ('H/W', 1, 3, np.float64(1.5674)), ('t/H', 2, 3, np.float64(1.3761)), ('H/Z', 2, 3, np.float64(1.3761)), ('Z/W', 8, 4, np.float64(1.1347))]
+principal pi/30 5 [('t/Z', 2, 0, np.float64(1.9063)), ('H/W', 2, 6, np.float64(1.5625)), ('H/W', 3, 8, np.float64(1.5582)), ('Z/W', 8, 1, np.float64(1.1366)), ('H/Z', 8, 6, np.float64(1.36))]
+coweight 1 9 [('Z/W', 2, 5, np.float64(1.1335)), ('t/H', 3, 2, np.float64(1.3742)), ('H/Z', 3, 2, np.float64(1.3742)), ('H/W', 3, 5, np.float64(1.5576)), ('H/W', 4, 1, np.float64(1.5462)), ('t/H', 8, 0, np.float64(1.367)), ('H/Z', 8, 0, np.float64(1.367)), ('t/H', 8, 6, np.float64(1.367)), ('H/Z', 8, 6, np.float64(1.367))]
+coweight 2 4 [('H/W', 2, 6, np.float64(1.5576)), ('H/W', 3, 5, np.float64(1.5671)), ('H/W', 3, 8, np.float64(1.5712)), ('t/Z', 4, 6, np.float64(1.8853))]
+coweight 3 3 [('t/H', 1, 0, np.float64(1.3742)), ('H/Z', 1, 0, np.float64(1.3742)), ('Z/W', 1, 6, np.float64(1.1443))]
+coweight 4 2 [('H/W', 0, 7, np.float64(1.5576)), ('t/Z', 4, 6, np.float64(1.905))]
+coweight 5 2 [('H/W', 0, 7, np.float64(1.5462)), ('t/Z', 2, 0, np.float64(1.9079))]
+coweight 6 6 [('H/W', 3, 5, np.float64(1.5554)), ('t/W', 3, 6, np.float64(2.1495)), ('H/W', 4, 1, np.float64(1.5671)), ('t/H', 5, 6, np.float64(1.382)), ('H/Z', 5, 6, np.float64(1.382)), ('H/Z', 8, 6, np.float64(1.3623))]
+coweight 7 3 [('H/Z', 2, 1, np.float64(1.3611)), ('H/W', 4, 1, np.float64(1.5576)), ('Z/W', 4, 2, np.float64(1.1443))]
+coweight 8 6 [('t/H', 3, 8, np.float64(1.3657)), ('H/Z', 3, 8, np.float64(1.3657)), ('t/H', 8, 0, np.float64(1.3694)), ('H/Z', 8, 0, np.float64(1.3694)), ('t/H', 8, 7, np.float64(1.3694)), ('H/Z', 8, 7, np.float64(1.3694))]
+total hits over 11 fixed candidates (tol 1%): 54
+null: random xi (300), mean hits per xi 4.323, so expected over 11 candidates 47.56
+max orbit mu ratio found over 2000 random xi in [0,1.5]^8: 1.9 (lepton needs 206.8, 3477)

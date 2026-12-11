@@ -1,0 +1,101 @@
+\section{Hypercharge, weak isospin and electric charge as counts of bits on even and odd ticks; colour as the part of period three}\label{charges-as-counts}
+
+The last section counted a root's empty ticks and its ticks with a bit. Here we count the bits themselves, on even and on odd ticks and by residue modulo three, and find that hypercharge, weak isospin, electric charge and colour are sums of bits, each in the tick's own labels. The quark doublets are the roots that the reading root meets once a day, and the tick on which it does tells which quark it is. The sums are theorems in Lean or exact computations; the names $Y$, $T_3$, $q$ and colour are the reading we put on them.
+
+\textbf{Charges are counts of bits.} The charges are counts of bits as well. With $S_e$ and $S_o$ a root's bits of a day on even and on odd ticks,
+
+\[Y = -\frac{S_e + S_o}{6}, \qquad T_3 = \frac{S_e - S_o}{30}, \qquad q = T_3 + Y = -\frac{2 S_e + 3 S_o}{15} ,\]
+
+for every vector of E8's lattice, in the tick's own labels. The first line is the label's definition; the other two are not. The third is the relation of Gell-Mann and Nishijima.
+
+\textbf{One unit of charge.} A bit on a tick of one parity is two fifteenths of a unit of electric charge, on the other three. One unit of charge is one bit in five ticks, three on even and three on odd ticks a day: the right-handed electron, $(S_e, S_o) = (-3, -3)$. The three lines are a theorem in Lean \mk{CRY-1637}.
+
+\textbf{Colour.} Colour is the part of the thirty bits that repeats every three ticks. Pile the bits by tick mod 3: the three piles are equal for the colourless kinds, and for a quark one pile differs from the other two. A root is colourless exactly when its bits have no part of period three; 72 roots are colourless and 168 are not (Lean) \mk{CRY-1638, CRY-1639}.
+
+\textbf{The quark doublets.} The sixty quark-doublet roots are the tick's two rings through the highest root $\theta$ and its opposite. Each is $\pm\theta$ on exactly one tick $t_0$ of the thirty, and its bits are $\theta$'s shifted by $t_0$ (Lean) \mk{CRY-1640, CRY-1641}. That tick tells which quark it is: $t_0$ mod 3 its colour, mod 2 its isospin, mod 5 its place, one to one (computed exactly) \mk{CRY-1561}.
+
+\textbf{Structure and reading.} The structure is these sums of bits. The reading is the names $Y$, $T_3$, $q$ and colour, and that a quark is a $\chi$ that once a day is the reader's root.
+
+\paragraph{Hypercharge, weak isospin and electric charge}
+Let $g_t(r) = \langle W^t r, \theta\rangle$ be the bit of a vector $r$ on tick $t$, and $f(r)$ its day sum. For every whole-number vector $r$ \mk{CRY-1637}:
+
+\[S_e + S_o = f, \qquad 6Y = -(S_e + S_o), \qquad 30\,T_3 = S_e - S_o, \qquad 15\,q = -(2 S_e + 3 S_o) .\]
+
+Here $T_3$ is half the difference of two of the vector's five coordinates on the five objects that the tick carries round, the weak pair of the tick's own labels, and $q = T_3 + Y$. The two sums of bits are two fixed linear forms on the lattice, each the sum of fifteen rows of powers of the tick. By definition: $6Y = -f$. Not by definition: that the weak label is exactly one thirtieth of $S_e - S_o$, and with it the weights 2 and 3 of the two parities in the charge.
+
+On the roots (computed exactly, all 240) \mk{CRY-1559}:
+
+\begin{center}\begin{tabular}{llp{0.5\linewidth}}\hline
+kind & $(S_e, S_o)$ & $q$ \\ \hline
+right-handed electron & $(-3, -3)$ & $1$ \\
+lepton doublet & $(-6, 9)$ and $(9, -6)$ & $-1$ and $0$ \\
+quark doublet & $(-8, 7)$ and $(7, -8)$ & $-\tfrac13$ and $\tfrac23$ \\
+W & $(-15, 15)$ & $-1$ \\
+X & $(-10, 5)$ & $\tfrac13$ \\
+gluons, neutral singlets & $(0, 0)$ & $0$ \\
+\hline\end{tabular}\end{center}
+
+Which parity carries the 2 depends on where the day is begun, and the overall sign is the labels' convention \mk{CRY-1559}. 'A bit on one parity is two fifteenths of a unit' is the pair of sums read tick by tick; as a statement about single ticks it is not a theorem \mk{CRY-1637}.
+
+\paragraph{Colour: the pile that differs}
+Let $s_m(r)$ be the sum of the bits of $r$ on the ten ticks $t \equiv m \pmod 3$. For every vector $s_0 + s_1 + s_2 = f$, and on the 240 roots the three piles are fixed by the kind (Lean) \mk{CRY-1638}:
+
+\begin{center}\begin{tabular}{lp{0.5\linewidth}}\hline
+kind & piles $(s_0, s_1, s_2)$ \\ \hline
+W, neutral singlet & $(0, 0, 0)$ \\
+lepton doublet & $(1, 1, 1)$ \\
+right-handed electron & $(-2, -2, -2)$ \\
+quark doublet & a rotation of $(-7, 3, 3)$ \\
+right-handed down quark & a rotation of $(-4, -4, 6)$ \\
+right-handed up quark & a rotation of $(-2, -2, 8)$ \\
+X & a rotation of $(-5, 5, 5)$ or of $(-5, -5, 5)$ \\
+gluon & one of the six orders of $(-10, 0, 10)$ \\
+\hline\end{tabular}\end{center}
+
+The opposite kinds have the opposite piles. A quark's colour is the residue whose pile differs. Each of the three rotations occurs on a third of a kind's roots and each arrangement of the gluons once (computed) \mk{CRY-1638}. Which residue is which colour weight is not in Lean.
+
+In the words of the tick's rings: with $P_3$ the projection onto the tick's two directions of period three,
+
+\[r \text{ is colourless} \iff P_3\,r = 0 ,\]
+
+root by root; the colourless roots are the 2 W, the 40 lepton-doublet roots and the 10 right-handed electrons (both counted with their opposites) and the 20 neutral singlets, 72 in all (Lean) \mk{CRY-1639}. For a thing of several roots, with the bits of its roots added, the part of period three vanishes exactly when the total colour weight is zero: on all $28\,920$ pairs and on $60\,000$ random sums of three to six roots; every colour-complete triple of triplets and every quark with its antiquark of the same colour cancel (computed exactly) \mk{CRY-1561}. It is true by linearity, the colour weights and $P_3$ having one kernel on the lattice, but it is not a theorem in Lean \mk{CRY-1639}.
+
+\paragraph{The labels as places on the three rings}
+The tick has three rings, of two, three and five (the section on the three clocks), and a root's thirty bits are a steady part and a part on each ring (the section on the four waves). Each label is one of these parts (computed exactly) \mk{CRY-1561}:
+
+\begin{center}\begin{tabular}{lp{0.5\linewidth}}\hline
+part of the thirty bits & what it is \\ \hline
+the steady part & $-6Y$, the day sum \\
+the ring of two & $T_3$, exactly \\
+the ring of three & colour: a third of a turn for each colour, amplitude $\tfrac23$; anti-triplets half a turn on \\
+the ring of five & the place among the five \\
+\hline\end{tabular}\end{center}
+
+No part of period two is carried by the 126 roots with $T_3 = 0$, none of period five by 20 roots (the six gluons, the two W, the twelve X). The length of a root's ring under the tick is the least common multiple of the periods it carries: 30 for a quark doublet, 15 for a right-handed quark, 10 for a lepton doublet, 6 for the X, 5 for a right-handed electron and a neutral singlet, 3 for a gluon, 2 for the W.
+
+\paragraph{The quark doublets are the reader's rings}
+The bit is read by $\theta$, the root of the reflection $s_0$ that closes the tick. Since $\langle\beta, \theta\rangle = 2$ only for $\beta = \theta$, a bit of size two on tick $t$ means that $W^t r$ is $\theta$ or $-\theta$. The theorem \mk{CRY-1640, CRY-1641}:
+
+\begin{itemize}
+\item the 60 roots that have a bit of size two are in one-to-one correspondence with the pairs (tick, sign): each is carried to $\pm\theta$ by $W^{t_0}$ for exactly one tick $t_0$ of the thirty;
+\item its thirty bits are those of $\theta$ shifted by $t_0$, times its sign;
+\item all 60 have day sum $\pm1$ and the squared lengths $\tfrac12$, $\tfrac23$ and $\tfrac45$ on the rings of two, three and five.
+\end{itemize}
+These are the two rings of the tick through $\theta$ and $-\theta$, thirty roots each. In the tick's own labels they are the quark doublets and their opposites, the class of counts $(14, 16)$ \mk{CRY-1558, CRY-1588}. The simple roots of nodes 5, 6, 7 and 8, the long arm, lie on these rings; those of nodes 1 to 4 do not \mk{CRY-1558}.
+
+On the tick $t_0$ the root is the reader's root itself, and its bit is its own squared length, two. That tick, with the sign, tells which quark it is:
+
+\[t_0 \bmod 3 \ \text{its colour}, \qquad t_0 \bmod 2 \ \text{its isospin}, \qquad t_0 \bmod 5 \ \text{its place},\]
+
+one to one (computed exactly; the shift of the bits is the theorem, the encoding is not in Lean) \mk{CRY-1561, CRY-1641}. The right-handed quarks have no second reader: their bits never exceed one \mk{CRY-1561}.
+
+We read this as: a quark is a $\chi$ that once a day is the reader's root \mk{CRY-1558}.
+
+\paragraph{What is open}
+\begin{itemize}
+\item The labels are defined in the standard order of the nine reflections; the bits themselves are carried to every order \mk{CRY-1637}.
+\item In Lean: the map from $t_0$ to colour, isospin and place; the colourless statement for sums of several roots; which residue is which colour \mk{CRY-1641, CRY-1639, CRY-1638}.
+\item Adding the bits of several roots is a definition, not derived \mk{CRY-1561}.
+\item The older labels on the nodes as a theorem of their own: why colour sits on nodes 1 and 3 and weak isospin on node 2. What is proved is that a word of 33 reflections carries one set of labels onto the other (the section on generations on a ring).
+\item What sets the right-handed quarks apart, which are not on the reader's rings \mk{CRY-1558}.
+\end{itemize}

@@ -1,0 +1,50 @@
+== convention A
+k  r n | X=lines0..r-1: nl rk spanroots type | orth type (roots) rk_union | Y=lines r..14: nl rk type | orth type (roots) rk_union
+k= 8 r= 8 n=0  X: 8 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 7 rk7 [D7 84] | [0 0] union_rk 7 max=no
+k= 9 r= 9 n=0  X: 9 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 6 rk6 [A6 42] | [A1 2] union_rk 7 max=no
+k=10 r=10 n=0  X: 10 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 5 rk5 [A5 30] | [A2+A1 8] union_rk 8 max=YES
+k=11 r=11 n=0  X: 11 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 4 rk4 [A4 20] | [A4 20] union_rk 8 max=YES
+k=12 r=12 n=0  X: 12 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 3 rk3 [A3 12] | [D5 40] union_rk 8 max=YES
+k=13 r=13 n=0  X: 13 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 2 rk2 [A2 6] | [E6 72] union_rk 8 max=YES
+k=14 r=14 n=0  X: 14 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 1 rk1 [A1 2] | [E7 126] union_rk 8 max=YES
+k=15 r= 0 n=1  X: 0 rk0 [0 0] | [E8 240] union_rk 8 max=no   ||  Y: 15 rk8 [E8 240] | [0 0] union_rk 8 max=no
+k=16 r= 1 n=1  X: 1 rk1 [A1 2] | [E7 126] union_rk 8 max=YES   ||  Y: 14 rk8 [E8 240] | [0 0] union_rk 8 max=no
+k=17 r= 2 n=1  X: 2 rk2 [A2 6] | [E6 72] union_rk 8 max=YES   ||  Y: 13 rk8 [E8 240] | [0 0] union_rk 8 max=no
+k=18 r= 3 n=1  X: 3 rk3 [A3 12] | [D5 40] union_rk 8 max=YES   ||  Y: 12 rk8 [E8 240] | [0 0] union_rk 8 max=no
+k=19 r= 4 n=1  X: 4 rk4 [A4 20] | [A4 20] union_rk 8 max=YES   ||  Y: 11 rk8 [E8 240] | [0 0] union_rk 8 max=no
+k=20 r= 5 n=1  X: 5 rk5 [A5 30] | [A2+A1 8] union_rk 8 max=YES   ||  Y: 10 rk8 [E8 240] | [0 0] union_rk 8 max=no
+k=21 r= 6 n=1  X: 6 rk6 [A6 42] | [A1 2] union_rk 7 max=no   ||  Y: 9 rk8 [E8 240] | [0 0] union_rk 8 max=no
+k=22 r= 7 n=1  X: 7 rk7 [D7 84] | [0 0] union_rk 7 max=no   ||  Y: 8 rk8 [E8 240] | [0 0] union_rk 8 max=no
+k=23 r= 8 n=1  X: 8 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 7 rk7 [D7 84] | [0 0] union_rk 7 max=no
+k=24 r= 9 n=1  X: 9 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 6 rk6 [A6 42] | [A1 2] union_rk 7 max=no
+k=25 r=10 n=1  X: 10 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 5 rk5 [A5 30] | [A2+A1 8] union_rk 8 max=YES
+k=26 r=11 n=1  X: 11 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 4 rk4 [A4 20] | [A4 20] union_rk 8 max=YES
+k=27 r=12 n=1  X: 12 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 3 rk3 [A3 12] | [D5 40] union_rk 8 max=YES
+k=28 r=13 n=1  X: 13 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 2 rk2 [A2 6] | [E6 72] union_rk 8 max=YES
+k=29 r=14 n=1  X: 14 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 1 rk1 [A1 2] | [E7 126] union_rk 8 max=YES
+k=30 r= 0 n=2  X: 0 rk0 [0 0] | [E8 240] union_rk 8 max=no   ||  Y: 15 rk8 [E8 240] | [0 0] union_rk 8 max=no
+== convention B
+k  r n | X=lines0..r-1: nl rk spanroots type | orth type (roots) rk_union | Y=lines r..14: nl rk type | orth type (roots) rk_union
+k= 8 r= 8 n=0  X: 8 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 7 rk7 [D7 84] | [0 0] union_rk 7 max=no
+k= 9 r= 9 n=0  X: 9 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 6 rk6 [A6 42] | [A1 2] union_rk 7 max=no
+k=10 r=10 n=0  X: 10 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 5 rk5 [A5 30] | [A2+A1 8] union_rk 8 max=YES
+k=11 r=11 n=0  X: 11 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 4 rk4 [A4 20] | [A4 20] union_rk 8 max=YES
+k=12 r=12 n=0  X: 12 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 3 rk3 [A3 12] | [D5 40] union_rk 8 max=YES
+k=13 r=13 n=0  X: 13 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 2 rk2 [A2 6] | [E6 72] union_rk 8 max=YES
+k=14 r=14 n=0  X: 14 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 1 rk1 [A1 2] | [E7 126] union_rk 8 max=YES
+k=15 r= 0 n=1  X: 0 rk0 [0 0] | [E8 240] union_rk 8 max=no   ||  Y: 15 rk8 [E8 240] | [0 0] union_rk 8 max=no
+k=16 r= 1 n=1  X: 1 rk1 [A1 2] | [E7 126] union_rk 8 max=YES   ||  Y: 14 rk8 [E8 240] | [0 0] union_rk 8 max=no
+k=17 r= 2 n=1  X: 2 rk2 [A2 6] | [E6 72] union_rk 8 max=YES   ||  Y: 13 rk8 [E8 240] | [0 0] union_rk 8 max=no
+k=18 r= 3 n=1  X: 3 rk3 [A3 12] | [D5 40] union_rk 8 max=YES   ||  Y: 12 rk8 [E8 240] | [0 0] union_rk 8 max=no
+k=19 r= 4 n=1  X: 4 rk4 [A4 20] | [A4 20] union_rk 8 max=YES   ||  Y: 11 rk8 [E8 240] | [0 0] union_rk 8 max=no
+k=20 r= 5 n=1  X: 5 rk5 [A5 30] | [A2+A1 8] union_rk 8 max=YES   ||  Y: 10 rk8 [E8 240] | [0 0] union_rk 8 max=no
+k=21 r= 6 n=1  X: 6 rk6 [A6 42] | [A1 2] union_rk 7 max=no   ||  Y: 9 rk8 [E8 240] | [0 0] union_rk 8 max=no
+k=22 r= 7 n=1  X: 7 rk7 [D7 84] | [0 0] union_rk 7 max=no   ||  Y: 8 rk8 [E8 240] | [0 0] union_rk 8 max=no
+k=23 r= 8 n=1  X: 8 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 7 rk7 [D7 84] | [0 0] union_rk 7 max=no
+k=24 r= 9 n=1  X: 9 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 6 rk6 [A6 42] | [A1 2] union_rk 7 max=no
+k=25 r=10 n=1  X: 10 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 5 rk5 [A5 30] | [A2+A1 8] union_rk 8 max=YES
+k=26 r=11 n=1  X: 11 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 4 rk4 [A4 20] | [A4 20] union_rk 8 max=YES
+k=27 r=12 n=1  X: 12 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 3 rk3 [A3 12] | [D5 40] union_rk 8 max=YES
+k=28 r=13 n=1  X: 13 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 2 rk2 [A2 6] | [E6 72] union_rk 8 max=YES
+k=29 r=14 n=1  X: 14 rk8 [E8 240] | [0 0] union_rk 8 max=no   ||  Y: 1 rk1 [A1 2] | [E7 126] union_rk 8 max=YES
+k=30 r= 0 n=2  X: 0 rk0 [0 0] | [E8 240] union_rk 8 max=no   ||  Y: 15 rk8 [E8 240] | [0 0] union_rk 8 max=no

@@ -1,0 +1,218 @@
+eps orthonormal: True
+copy 4: all 16 have five signs +-1, and Q, Y from the signs equal Q, Y of the labels: True ; product of the five signs over copy 4: {-1} (-1: odd number of minus signs = the plus-set S even, as in one-generation.md)
+   (the earlier run printed False because I also demanded product +1)
+same check for copies 1-3: True
+
+=== 1. the 16 choices beta = -m, m in copy 4
+  d col(-1, 1) T3=-1/2 Y= 1/6 Q=-1/3 s=-+--+ <u,beta>= 1/2 <tau_j,beta>=['1/2', '1/2', '1/2', '-1/2'] tetra:True time(g u)=-1/2
+  d col(0, -1) T3=-1/2 Y= 1/6 Q=-1/3 s=--+-+ <u,beta>= 1/2 <tau_j,beta>=['1/2', '1/2', '1/2', '-1/2'] tetra:True time(g u)=-1/2
+  d col(1, 0) T3=-1/2 Y= 1/6 Q=-1/3 s=+---+ <u,beta>= 1/2 <tau_j,beta>=['1/2', '1/2', '1/2', '-1/2'] tetra:True time(g u)=-1/2
+ dc col(-1, 0) T3=   0 Y= 1/3 Q= 1/3 s=-++++ <u,beta>= 1/2 <tau_j,beta>=['1/2', '1/2', '1/2', '-1/2'] tetra:True time(g u)=-1/2
+ dc col(0, 1) T3=   0 Y= 1/3 Q= 1/3 s=++-++ <u,beta>= 1/2 <tau_j,beta>=['1/2', '1/2', '1/2', '-1/2'] tetra:True time(g u)=-1/2
+ dc col(1, -1) T3=   0 Y= 1/3 Q= 1/3 s=+-+++ <u,beta>= 1/2 <tau_j,beta>=['1/2', '1/2', '1/2', '-1/2'] tetra:True time(g u)=-1/2
+  e col(0, 0) T3=-1/2 Y=-1/2 Q=  -1 s=+++-+ <u,beta>= 1/2 <tau_j,beta>=['1/2', '1/2', '1/2', '-1/2'] tetra:True time(g u)=-1/2
+ ec col(0, 0) T3=   0 Y=   1 Q=   1 s=---++ <u,beta>= 1/2 <tau_j,beta>=['1/2', '1/2', '1/2', '-1/2'] tetra:True time(g u)=-1/2
+ nu col(0, 0) T3= 1/2 Y=-1/2 Q=   0 s=++++- <u,beta>=-1/2 <tau_j,beta>=['0', '0', '0', '-1'] tetra:True time(g u)=1/2
+nuc col(0, 0) T3=   0 Y=   0 Q=   0 s=----- <u,beta>=-1/2 <tau_j,beta>=['0', '0', '0', '-1'] tetra:True time(g u)=1/2
+  u col(-1, 1) T3= 1/2 Y= 1/6 Q= 2/3 s=-+-+- <u,beta>=-1/2 <tau_j,beta>=['0', '0', '0', '-1'] tetra:True time(g u)=1/2
+  u col(0, -1) T3= 1/2 Y= 1/6 Q= 2/3 s=--++- <u,beta>=-1/2 <tau_j,beta>=['0', '0', '0', '-1'] tetra:True time(g u)=1/2
+  u col(1, 0) T3= 1/2 Y= 1/6 Q= 2/3 s=+--+- <u,beta>=-1/2 <tau_j,beta>=['0', '0', '0', '-1'] tetra:True time(g u)=1/2
+ uc col(-1, 0) T3=   0 Y=-2/3 Q=-2/3 s=-++-- <u,beta>=-1/2 <tau_j,beta>=['0', '0', '0', '-1'] tetra:True time(g u)=1/2
+ uc col(0, 1) T3=   0 Y=-2/3 Q=-2/3 s=++--- <u,beta>=-1/2 <tau_j,beta>=['0', '0', '0', '-1'] tetra:True time(g u)=1/2
+ uc col(1, -1) T3=   0 Y=-2/3 Q=-2/3 s=+-+-- <u,beta>=-1/2 <tau_j,beta>=['0', '0', '0', '-1'] tetra:True time(g u)=1/2
+
+sign of time of g_beta(u) (coefficient of w, i.e. of each n_j, in g(u)) against labels:
+  time sign == s_4 (negated):  True
+  time sign == T3 sign:  False
+  time sign == hand s3*s4 (negated):  False
+  time sign == s_3 (negated):  False
+  time sign == Q>0 or Q=0?:  False
+  time sign == -sign(<u,m>):  False
+  <u,m> for the 16 vs s_4: [('-1/2', 1), ('1/2', -1)]
+  g(u) detail first of each sign:
+    d 1 links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> -1,-1,-1,1 | rest^2 0
+    d 1 links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> -1,-1,-1,1 | rest^2 0
+    d 1 links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> -1,-1,-1,1 | rest^2 0
+    dc 1 links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> -1,-1,-1,1 | rest^2 0
+    dc 1 links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> -1,-1,-1,1 | rest^2 0
+    dc 1 links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> -1,-1,-1,1 | rest^2 0
+    e 1 links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> -1,-1,-1,1 | rest^2 0
+    ec 1 links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> -1,-1,-1,1 | rest^2 0
+    nu -1 links 1/2,1/2,1/2,1/2 | <.,tau_j> 0,0,0,-2 | rest^2 0
+    nuc -1 links 1/2,1/2,1/2,1/2 | <.,tau_j> 0,0,0,-2 | rest^2 0
+    u -1 links 1/2,1/2,1/2,1/2 | <.,tau_j> 0,0,0,-2 | rest^2 0
+    u -1 links 1/2,1/2,1/2,1/2 | <.,tau_j> 0,0,0,-2 | rest^2 0
+    u -1 links 1/2,1/2,1/2,1/2 | <.,tau_j> 0,0,0,-2 | rest^2 0
+    uc -1 links 1/2,1/2,1/2,1/2 | <.,tau_j> 0,0,0,-2 | rest^2 0
+    uc -1 links 1/2,1/2,1/2,1/2 | <.,tau_j> 0,0,0,-2 | rest^2 0
+    uc -1 links 1/2,1/2,1/2,1/2 | <.,tau_j> 0,0,0,-2 | rest^2 0
+  class of d (s_4 = 1 )
+    g(u): links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> -1,-1,-1,1 | rest^2 0 ; norm 1
+    g(tau_1): links -1/2,-1/2,-1/2,1/2 | <.,tau_j> -1/2,-1/2,-1/2,1/2 | rest^2 0 ; norm 1 ; <.,w> = 3
+    g(tau_2): links -1/2,-1/2,1/2,-1/2 | <.,tau_j> -1/2,-1/2,-1/2,1/2 | rest^2 0 ; norm 1 ; <.,w> = 3
+    g(tau_3): links -1/2,1/2,-1/2,-1/2 | <.,tau_j> -1/2,-1/2,-1/2,1/2 | rest^2 0 ; norm 1 ; <.,w> = 3
+    g(tau_4): links 1/2,-1/2,-1/2,-1/2 | <.,tau_j> -1/2,-1/2,-1/2,1/2 | rest^2 0 ; norm 1 ; <.,w> = 3
+    g(w): links 4,4,4,4 | <.,tau_j> 9/2,9/2,9/2,-21/2 | rest^2 9 ; <g w, w> = -48
+    g(n_1): links 1,1,1,1 | <.,tau_j> 1,1,1,-3 | rest^2 0
+    g(n_2): links 1,1,1,1 | <.,tau_j> 3/2,3/2,1/2,-5/2 | rest^2 1
+    g(n_3): links 1,1,1,1 | <.,tau_j> 3/2,1/2,3/2,-5/2 | rest^2 1
+    g(n_4): links 1,1,1,1 | <.,tau_j> 1/2,3/2,3/2,-5/2 | rest^2 1
+  class of nu (s_4 = -1 )
+    g(u): links 1/2,1/2,1/2,1/2 | <.,tau_j> 0,0,0,-2 | rest^2 0 ; norm 1
+    g(tau_1): links 0,0,0,1 | <.,tau_j> 0,0,0,-1 | rest^2 0 ; norm 1 ; <.,w> = -3
+    g(tau_2): links 0,0,1,0 | <.,tau_j> 0,0,0,-1 | rest^2 0 ; norm 1 ; <.,w> = -3
+    g(tau_3): links 0,1,0,0 | <.,tau_j> 0,0,0,-1 | rest^2 0 ; norm 1 ; <.,w> = -3
+    g(tau_4): links 1,0,0,0 | <.,tau_j> 0,0,0,-1 | rest^2 0 ; norm 1 ; <.,w> = -3
+    g(w): links 4,4,4,4 | <.,tau_j> 3,3,3,-12 | rest^2 9 ; <g w, w> = -48
+    g(n_1): links 1,1,1,1 | <.,tau_j> 1,1,1,-3 | rest^2 0
+    g(n_2): links 1,1,1,1 | <.,tau_j> 1,1,0,-3 | rest^2 1
+    g(n_3): links 1,1,1,1 | <.,tau_j> 1,0,1,-3 | rest^2 1
+    g(n_4): links 1,1,1,1 | <.,tau_j> 0,1,1,-3 | rest^2 1
+
+--- beta from other copies / all roots of E8: g(t_j) = s_{5-j} for beta = -r and beta = +r ?
+  (class of r, sign of beta = sign*r): [works, total]: {"('W_L', -1)": [0, 2], "('W_L', 1)": [0, 2], "('carrier', -1)": [0, 12], "('carrier', 1)": [0, 12], "('colourless-other', -1)": [0, 2], "('colourless-other', 1)": [0, 2], "('gluon', -1)": [0, 6], "('gluon', 1)": [0, 6], "('higgs+-', -1)": [0, 12], "('higgs+-', 1)": [0, 12], "('higgs0', -1)": [0, 12], "('higgs0', 1)": [0, 12], "('leptoquark', -1)": [0, 30], "('leptoquark', 1)": [0, 30], "('neg1', -1)": [0, 16], "('neg1', 1)": [0, 16], "('neg2', -1)": [0, 16], "('neg2', 1)": [0, 16], "('neg3', -1)": [0, 16], "('neg3', 1)": [0, 16], "('neg4', -1)": [0, 16], "('neg4', 1)": [16, 16], "('triplet', -1)": [0, 36], "('triplet', 1)": [0, 36], '(1, -1)': [0, 16], '(1, 1)': [0, 16], '(2, -1)': [0, 16], '(2, 1)': [0, 16], '(3, -1)': [0, 16], '(3, 1)': [0, 16], '(4, -1)': [16, 16], '(4, 1)': [0, 16]}
+
+=== 2. the 16 maps
+number of distinct matrices g_beta among 16: 16
+
+same-sign pairs: 56; distinct signature classes: 1
+   56 pairs: {"fixes_E8_pointwise": false, "fixes_all_links": false, "h(n_j) perm of n?": [null, null, null, null], "h(s_j)=s_j": true, "h(tau_j)=tau_j": false, "h(u)=u": true, "h(w)=-w": false, "h(w)=w": false, "order": null, "preserves_E8_span": false, "rank_H_minus_1": 2, "rank_H_plus_1": 12, "trace": "12"}
+
+opp-sign pairs: 64; distinct signature classes: 1
+   64 pairs: {"fixes_E8_pointwise": false, "fixes_all_links": false, "h(n_j) perm of n?": [null, null, null, null], "h(s_j)=s_j": true, "h(tau_j)=tau_j": false, "h(u)=u": false, "h(w)=-w": false, "h(w)=w": false, "order": null, "preserves_E8_span": false, "rank_H_minus_1": 2, "rank_H_plus_1": 12, "trace": "12"}
+
+--- h = g_(ec) g_(nuc)^-1  (opposite sign: nu^c -> e^c)
+  rank(h-1): 2
+  h(n_1) = links 4,3,3,3 | <.,tau_j> 9/2,9/2,9/2,-15/2 | rest^2 9
+  h(n_2) = links 3,4,3,3 | <.,tau_j> 9/2,9/2,9/2,-15/2 | rest^2 9
+  h(n_3) = links 3,3,4,3 | <.,tau_j> 9/2,9/2,9/2,-15/2 | rest^2 9
+  h(n_4) = links 3,3,3,4 | <.,tau_j> 9/2,9/2,9/2,-15/2 | rest^2 9
+  h(w) = links 13,13,13,13 | <.,tau_j> 18,18,18,-30 | rest^2 144
+  h(u) = links 1,1,1,1 | <.,tau_j> 3/2,3/2,3/2,-5/2 | rest^2 0
+  h(tau_1) = links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> 0,-1,-1,1 | rest^2 1
+  h(tau_2) = links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> -1,0,-1,1 | rest^2 1
+  h(tau_3) = links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> -1,-1,0,1 | rest^2 1
+  h(tau_4) = links 7/2,7/2,7/2,7/2 | <.,tau_j> 5,5,5,-8 | rest^2 9
+  h(s_1) = s_1: True
+  h(s_2) = s_2: True
+  h(s_3) = s_3: True
+  h(s_4) = s_4: True
+  h on E8 simple roots: fixes all 8: False ; those moved: [4, 5, 6]
+  if a reflection: root vector None
+
+--- h = g_(uc) g_(nuc)^-1  (same sign: nu^c -> u^c)
+  rank(h-1): 2
+  h(n_1) = links 4,3,3,3 | <.,tau_j> 3,3,3,-9 | rest^2 18
+  h(n_2) = links 3,4,3,3 | <.,tau_j> 3,3,3,-9 | rest^2 18
+  h(n_3) = links 3,3,4,3 | <.,tau_j> 3,3,3,-9 | rest^2 18
+  h(n_4) = links 3,3,3,4 | <.,tau_j> 3,3,3,-9 | rest^2 18
+  h(w) = links 13,13,13,13 | <.,tau_j> 12,12,12,-36 | rest^2 288
+  h(u) = links 0,0,0,0 | <.,tau_j> 1/2,1/2,1/2,1/2 | rest^2 0
+  h(tau_1) = links -1,-1,-1,-1 | <.,tau_j> 0,-1,-1,3 | rest^2 2
+  h(tau_2) = links -1,-1,-1,-1 | <.,tau_j> -1,0,-1,3 | rest^2 2
+  h(tau_3) = links -1,-1,-1,-1 | <.,tau_j> -1,-1,0,3 | rest^2 2
+  h(tau_4) = links 3,3,3,3 | <.,tau_j> 3,3,3,-8 | rest^2 18
+  h(s_1) = s_1: True
+  h(s_2) = s_2: True
+  h(s_3) = s_3: True
+  h(s_4) = s_4: True
+  h on E8 simple roots: fixes all 8: False ; those moved: [1, 4, 6]
+  reflection? None
+
+=== 2b. h for the labelled exchanges: updown (flip s_3,s_4 together: u<->d, nu<->e, uc<->dc, nuc<->ec) and pi (flip s_0..s_3)
+
+updown: m -> partner; classes of h = g_partner g_m^-1: 1
+   16 cases e.g. [('d(-1, 1)', 'u(-1, 1)', 1, -1), ('d(0, -1)', 'u(0, -1)', 1, -1), ('d(1, 0)', 'u(1, 0)', 1, -1)] -> {"fixes_E8_pointwise": false, "fixes_all_links": false, "h(s_j)=s_j": true, "h(u)=u": false, "h(w)=-w": false, "h(w)=w": false, "order": null, "preserves_E8_span": false, "rank_H_minus_1": 2, "rank_H_plus_1": 12, "trace": "12"}
+
+pi: m -> partner; classes of h = g_partner g_m^-1: 1
+   16 cases e.g. [('d(-1, 1)', 'dc(1, -1)', 1, 1), ('d(0, -1)', 'dc(0, 1)', 1, 1), ('d(1, 0)', 'dc(-1, 0)', 1, 1)] -> {"fixes_E8_pointwise": false, "fixes_all_links": false, "h(s_j)=s_j": true, "h(u)=u": true, "h(w)=-w": false, "h(w)=w": false, "order": null, "preserves_E8_span": false, "rank_H_minus_1": 2, "rank_H_plus_1": 12, "trace": "12"}
+
+=== 2c. structure of h_(beta',beta) = g_beta' g_beta^-1
+ranks of (h-1), (h-1)^2, (h-1)^3 for h = g_m g_nuc^-1 over the 15 others: [(2, 1, 0)]
+dimension of the intersection of the 15 image planes: 1
+common vector a = (2,3,4,6,5,4,4,4,4,3,2,1) ; <a,a> = 0 ; desc: links -1,-1,-1,-1 | <.,tau_j> -1,-1,-1,3 | rest^2 0 ; <a,w> = 12 ; <a,u> = 0 ; <a,tau_j> = ['-1', '-1', '-1', '3'] ; <a,s_j> = ['0', '0', '0', '0']
+  pair nuc -> ec: <D x0,a> = 0 (0 for a transvection with isotropic a); trial b = links 1,1,1,1 | <.,tau_j> 3/2,3/2,3/2,-5/2 | rest^2 1 ; <b,b> = 2 ; <b,a> = 0
+   Eichler transvection form E(a,b) with b = trial + k a, k = -40
+   b = links 41,41,41,41 | <.,tau_j> 83/2,83/2,83/2,-245/2 | rest^2 1 ; <b,b> = 2 ; <b,w> = -492 ; <b,u> = 1 ; b - (mult) ... (-82,-123,-164,-246,-206,-164,-164,-164,-164,-123,-82,-41)
+  pair nuc -> uc: <D x0,a> = 0 (0 for a transvection with isotropic a); trial b = links 1,1,1,1 | <.,tau_j> 1,1,1,-3 | rest^2 2 ; <b,b> = 2 ; <b,a> = 0
+   Eichler transvection form E(a,b) with b = trial + k a, k = -40
+   b = links 41,41,41,41 | <.,tau_j> 41,41,41,-123 | rest^2 2 ; <b,b> = 2 ; <b,w> = -492 ; <b,u> = 0 ; b - (mult) ... (-82,-124,-165,-248,-206,-164,-164,-164,-164,-123,-82,-41)
+A = w + P: <A,A> = 0 (null); a = -A: True
+g_beta(x) = -w0(x) - <x,beta> A for all 240 roots x and all 16 beta: True
+  nuc -> ec: g_nuc(beta'-beta) =  links 1,1,1,1 | <.,tau_j> 1/2,1/2,1/2,-7/2 | rest^2 1 ; norm 2 ; h = product of two root reflections of that form: (-1, 3, -1, 'r_{b+k2 a} r_b')
+  nuc -> uc: g_nuc(beta'-beta) =  links 1,1,1,1 | <.,tau_j> 1,1,1,-3 | rest^2 2 ; norm 2 ; h = product of two root reflections of that form: (-1, 3, -1, 'r_{b+k2 a} r_b')
+  nuc -> d: g_nuc(beta'-beta) =  links 1,1,1,1 | <.,tau_j> 1/2,1/2,1/2,-7/2 | rest^2 1 ; norm 2 ; h = product of two root reflections of that form: (-1, 3, -1, 'r_{b+k2 a} r_b')
+  nuc -> u: g_nuc(beta'-beta) =  links 1,1,1,1 | <.,tau_j> 1,1,1,-3 | rest^2 2 ; norm 2 ; h = product of two root reflections of that form: (-1, 3, -1, 'r_{b+k2 a} r_b')
+
+--- k = g_beta^-1 g_beta' (acts on the copies' side): invariants
+  k(nuc <- ec): rank(k-1) = 2 ; rank (k-1)^2 = 1 ; preserves E8 span: False ; k(n_j) = n_j: False ; k(tau_j)=tau_j: False ; k(u) = links -1,0,0,0 | <.,tau_j> 1/2,1/2,1/2,1/2 | rest^2 0 ; k(w) = w: False
+  k(nuc <- uc): rank(k-1) = 2 ; rank (k-1)^2 = 1 ; preserves E8 span: False ; k(n_j) = n_j: False ; k(tau_j)=tau_j: True ; k(u) = links 0,0,0,0 | <.,tau_j> 1/2,1/2,1/2,1/2 | rest^2 0 ; k(w) = w: False
+  k(nuc <- u): rank(k-1) = 2 ; rank (k-1)^2 = 1 ; preserves E8 span: False ; k(n_j) = n_j: False ; k(tau_j)=tau_j: True ; k(u) = links 0,0,0,0 | <.,tau_j> 1/2,1/2,1/2,1/2 | rest^2 0 ; k(w) = w: False
+  k(nuc <- d): rank(k-1) = 2 ; rank (k-1)^2 = 1 ; preserves E8 span: False ; k(n_j) = n_j: False ; k(tau_j)=tau_j: False ; k(u) = links -1,0,0,0 | <.,tau_j> 1/2,1/2,1/2,1/2 | rest^2 0 ; k(w) = w: False
+
+=== 3. g_beta^{-1} of the forward links n_j and backward links -n_j
+  beta=-d(-1, 1) s_4=+1: g^-1(n_1): links 1,1,1,1 | <.,tau_j> 1/2,1/2,1/2,3/2 | rest^2 9 | norms [Fraction(0, 1)]
+  beta=-d(0, -1) s_4=+1: g^-1(n_1): links 1,1,1,1 | <.,tau_j> 1/2,1/2,1/2,3/2 | rest^2 9 | norms [Fraction(0, 1)]
+  beta=-d(1, 0) s_4=+1: g^-1(n_1): links 1,1,1,1 | <.,tau_j> 1/2,1/2,1/2,3/2 | rest^2 9 | norms [Fraction(0, 1)]
+  beta=-dc(-1, 0) s_4=+1: g^-1(n_1): links 1,1,1,1 | <.,tau_j> 1/2,1/2,1/2,3/2 | rest^2 9 | norms [Fraction(0, 1)]
+  beta=-dc(0, 1) s_4=+1: g^-1(n_1): links 1,1,1,1 | <.,tau_j> 1/2,1/2,1/2,3/2 | rest^2 9 | norms [Fraction(0, 1)]
+  beta=-dc(1, -1) s_4=+1: g^-1(n_1): links 1,1,1,1 | <.,tau_j> 1/2,1/2,1/2,3/2 | rest^2 9 | norms [Fraction(0, 1)]
+  beta=-e(0, 0) s_4=+1: g^-1(n_1): links 1,1,1,1 | <.,tau_j> 1/2,1/2,1/2,3/2 | rest^2 9 | norms [Fraction(0, 1)]
+  beta=-ec(0, 0) s_4=+1: g^-1(n_1): links 1,1,1,1 | <.,tau_j> 1/2,1/2,1/2,3/2 | rest^2 9 | norms [Fraction(0, 1)]
+  beta=-nu(0, 0) s_4=-1: g^-1(n_1): links 1,1,1,1 | <.,tau_j> -1,-1,-1,0 | rest^2 9 | norms [Fraction(0, 1)]
+  beta=-nuc(0, 0) s_4=-1: g^-1(n_1): links 1,1,1,1 | <.,tau_j> -1,-1,-1,0 | rest^2 9 | norms [Fraction(0, 1)]
+  beta=-u(-1, 1) s_4=-1: g^-1(n_1): links 1,1,1,1 | <.,tau_j> -1,-1,-1,0 | rest^2 9 | norms [Fraction(0, 1)]
+  beta=-u(0, -1) s_4=-1: g^-1(n_1): links 1,1,1,1 | <.,tau_j> -1,-1,-1,0 | rest^2 9 | norms [Fraction(0, 1)]
+  beta=-u(1, 0) s_4=-1: g^-1(n_1): links 1,1,1,1 | <.,tau_j> -1,-1,-1,0 | rest^2 9 | norms [Fraction(0, 1)]
+  beta=-uc(-1, 0) s_4=-1: g^-1(n_1): links 1,1,1,1 | <.,tau_j> -1,-1,-1,0 | rest^2 9 | norms [Fraction(0, 1)]
+  beta=-uc(0, 1) s_4=-1: g^-1(n_1): links 1,1,1,1 | <.,tau_j> -1,-1,-1,0 | rest^2 9 | norms [Fraction(0, 1)]
+  beta=-uc(1, -1) s_4=-1: g^-1(n_1): links 1,1,1,1 | <.,tau_j> -1,-1,-1,0 | rest^2 9 | norms [Fraction(0, 1)]
+  class s_4 = -1 : g^-1(w): links 4,4,4,4 | <.,tau_j> -3,-3,-3,-3 | rest^2 144 ; <g^-1 w, u> = -6 ; <g^-1 w, e_4> = 6
+  class s_4 = 1 : g^-1(w): links 4,4,4,4 | <.,tau_j> 3,3,3,3 | rest^2 144 ; <g^-1 w, u> = 6 ; <g^-1 w, e_4> = -6
+  (dec gives link coefficients c_j in x = E8 part + sum c_j n_j; time coefficient = c for g^-1 n_j with c = (1,1,1,1)?)
+  j=1: g_+^-1(n_j) + g_-^-1(n_j) = links 2,2,2,2 | <.,tau_j> -1/2,-1/2,-1/2,3/2 | rest^2 9 ; difference:  links 0,0,0,0 | <.,tau_j> -3/2,-3/2,-3/2,-3/2 | rest^2 27
+  j=2: g_+^-1(n_j) + g_-^-1(n_j) = links 2,2,2,2 | <.,tau_j> -1/2,-1/2,3/2,-1/2 | rest^2 9 ; difference:  links 0,0,0,0 | <.,tau_j> -3/2,-3/2,-3/2,-3/2 | rest^2 27
+  j=3: g_+^-1(n_j) + g_-^-1(n_j) = links 2,2,2,2 | <.,tau_j> -1/2,3/2,-1/2,-1/2 | rest^2 9 ; difference:  links 0,0,0,0 | <.,tau_j> -3/2,-3/2,-3/2,-3/2 | rest^2 27
+  j=4: g_+^-1(n_j) + g_-^-1(n_j) = links 2,2,2,2 | <.,tau_j> 3/2,-1/2,-1/2,-1/2 | rest^2 9 ; difference:  links 0,0,0,0 | <.,tau_j> -3/2,-3/2,-3/2,-3/2 | rest^2 27
+ class nu : E8 part of g^-1(n_j) pairing with E8 roots? is E8 part a root of E8 (norm)?
+   j=1: links ['1', '1', '1', '1'], |E8 part|^2 = 12, E8 part = (sum over tau) + rest as above; <E8part, u> = -3/2, <E8part, eps_4> = 3/2
+   j=2: links ['1', '1', '1', '1'], |E8 part|^2 = 12, E8 part = (sum over tau) + rest as above; <E8part, u> = -3/2, <E8part, eps_4> = 3/2
+   j=3: links ['1', '1', '1', '1'], |E8 part|^2 = 12, E8 part = (sum over tau) + rest as above; <E8part, u> = -3/2, <E8part, eps_4> = 3/2
+   j=4: links ['1', '1', '1', '1'], |E8 part|^2 = 12, E8 part = (sum over tau) + rest as above; <E8part, u> = -3/2, <E8part, eps_4> = 3/2
+ class d : E8 part of g^-1(n_j) pairing with E8 roots? is E8 part a root of E8 (norm)?
+   j=1: links ['1', '1', '1', '1'], |E8 part|^2 = 12, E8 part = (sum over tau) + rest as above; <E8part, u> = 3/2, <E8part, eps_4> = -3/2
+   j=2: links ['1', '1', '1', '1'], |E8 part|^2 = 12, E8 part = (sum over tau) + rest as above; <E8part, u> = 3/2, <E8part, eps_4> = -3/2
+   j=3: links ['1', '1', '1', '1'], |E8 part|^2 = 12, E8 part = (sum over tau) + rest as above; <E8part, u> = 3/2, <E8part, eps_4> = -3/2
+   j=4: links ['1', '1', '1', '1'], |E8 part|^2 = 12, E8 part = (sum over tau) + rest as above; <E8part, u> = 3/2, <E8part, eps_4> = -3/2
+
+=== 4. e_4 = eps_4
+<eps_a, u> for a=0..4: ['0', '0', '0', '0', '-1'] ; <eps_a, tau_j>: [['0', '0', '0', '0'], ['0', '0', '0', '0'], ['0', '0', '0', '0'], ['0', '0', '0', '0'], ['-1/2', '-1/2', '-1/2', '-1/2']]
+|u|^2 = 1 ; |eps_4|^2 = 1
+e_4 projected on span(tau): coefficients ['-1/2', '-1/2', '-1/2', '-1/2'] ; remainder norm^2 0
+is e_4 a multiple of u? True
+  d (-1, 1) v+pi(v) = s4 e4 + 2*(copy part): D5 part == s4*eps4: diff = (-3,-9/2,-6,-9,-15/2,-6,-4,-2,0,0,0,0) ; <v+pi v, u> = -1
+  d (0, -1) v+pi(v) = s4 e4 + 2*(copy part): D5 part == s4*eps4: diff = (-3,-9/2,-6,-9,-15/2,-6,-4,-2,0,0,0,0) ; <v+pi v, u> = -1
+  d (1, 0) v+pi(v) = s4 e4 + 2*(copy part): D5 part == s4*eps4: diff = (-3,-9/2,-6,-9,-15/2,-6,-4,-2,0,0,0,0) ; <v+pi v, u> = -1
+g_beta(e_4) for each beta = -m: link part and E8 part (formula: g(e4) = -w0(e4) - <e4,beta>(w+P)):
+  d(-1, 1) s_4=+1: <e4,beta>=-1/2, formula holds: True, g(e4): links 1/2,1/2,1/2,1/2 | <.,tau_j> 1,1,1,-1 | rest^2 0, <g e4,w> = -6
+  d(0, -1) s_4=+1: <e4,beta>=-1/2, formula holds: True, g(e4): links 1/2,1/2,1/2,1/2 | <.,tau_j> 1,1,1,-1 | rest^2 0, <g e4,w> = -6
+  d(1, 0) s_4=+1: <e4,beta>=-1/2, formula holds: True, g(e4): links 1/2,1/2,1/2,1/2 | <.,tau_j> 1,1,1,-1 | rest^2 0, <g e4,w> = -6
+  dc(-1, 0) s_4=+1: <e4,beta>=-1/2, formula holds: True, g(e4): links 1/2,1/2,1/2,1/2 | <.,tau_j> 1,1,1,-1 | rest^2 0, <g e4,w> = -6
+  dc(0, 1) s_4=+1: <e4,beta>=-1/2, formula holds: True, g(e4): links 1/2,1/2,1/2,1/2 | <.,tau_j> 1,1,1,-1 | rest^2 0, <g e4,w> = -6
+  dc(1, -1) s_4=+1: <e4,beta>=-1/2, formula holds: True, g(e4): links 1/2,1/2,1/2,1/2 | <.,tau_j> 1,1,1,-1 | rest^2 0, <g e4,w> = -6
+  e(0, 0) s_4=+1: <e4,beta>=-1/2, formula holds: True, g(e4): links 1/2,1/2,1/2,1/2 | <.,tau_j> 1,1,1,-1 | rest^2 0, <g e4,w> = -6
+  ec(0, 0) s_4=+1: <e4,beta>=-1/2, formula holds: True, g(e4): links 1/2,1/2,1/2,1/2 | <.,tau_j> 1,1,1,-1 | rest^2 0, <g e4,w> = -6
+  nu(0, 0) s_4=-1: <e4,beta>=1/2, formula holds: True, g(e4): links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> 0,0,0,2 | rest^2 0, <g e4,w> = 6
+  nuc(0, 0) s_4=-1: <e4,beta>=1/2, formula holds: True, g(e4): links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> 0,0,0,2 | rest^2 0, <g e4,w> = 6
+  u(-1, 1) s_4=-1: <e4,beta>=1/2, formula holds: True, g(e4): links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> 0,0,0,2 | rest^2 0, <g e4,w> = 6
+  u(0, -1) s_4=-1: <e4,beta>=1/2, formula holds: True, g(e4): links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> 0,0,0,2 | rest^2 0, <g e4,w> = 6
+  u(1, 0) s_4=-1: <e4,beta>=1/2, formula holds: True, g(e4): links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> 0,0,0,2 | rest^2 0, <g e4,w> = 6
+  uc(-1, 0) s_4=-1: <e4,beta>=1/2, formula holds: True, g(e4): links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> 0,0,0,2 | rest^2 0, <g e4,w> = 6
+  uc(0, 1) s_4=-1: <e4,beta>=1/2, formula holds: True, g(e4): links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> 0,0,0,2 | rest^2 0, <g e4,w> = 6
+  uc(1, -1) s_4=-1: <e4,beta>=1/2, formula holds: True, g(e4): links -1/2,-1/2,-1/2,-1/2 | <.,tau_j> 0,0,0,2 | rest^2 0, <g e4,w> = 6
+  w0(e4) = e4? True ; w0(u) = links 0,0,0,0 | <.,tau_j> 1/2,1/2,1/2,1/2 | rest^2 0 ; w0(e4) detail: links 0,0,0,0 | <.,tau_j> -1/2,-1/2,-1/2,-1/2 | rest^2 0
+
+T3(m)+T3(pi m) = -s_4(m)/2 and Y(m)+Y(pi m) = s_4(m)/2 on all 16: True
+e_4 = -u exactly (as vectors of E8 x Q): True
+g_beta(s_4(m) e_4) has time part +1/2 w for all 16: True
+g_beta(x) - g_beta'(x) = <x, beta'-beta> A on every E8 vector: shown by the formula check above

@@ -1,0 +1,4 @@
+first 4 nodes: h=5, p=5 lines, rank 4: classes even(k): [0]  (odd-degree: Q(2r-x) = -Q(x) tested)
+first 5 nodes: h=8, p=4 lines, rank 4: classes even(k): [0, 2]  (odd-degree: Q(2r-x) = -Q(x) tested)
+first 6 nodes: h=12, p=6 lines, rank 4: classes even(k): [0, 2, 3, 4]  (odd-degree: Q(2r-x) = -Q(x) tested)
+first 7 nodes: h=18, p=9 lines, rank 6: classes even(k): [0, 3, 6]  (odd-degree: Q(2r-x) = -Q(x) tested)

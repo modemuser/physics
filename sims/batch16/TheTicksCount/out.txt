@@ -1,0 +1,77 @@
+=== B5: TheTicksCount (extending sims/run1882/) ===
+
+Found 23 W-rings; lengths = [(2, 1), (3, 2), (5, 6), (6, 2), (10, 4), (15, 6), (30, 2)]
+Verified run1882 baseline on R30_0: S_8=1, S_11=364, S_20=65536 (=2^16), S_28=1036800, S_30=1944000
+  Ring  0 (len=15, rk=7): kinds={'dbar': 15} | union ranks={'self': 7, '+conj': 7, '+weak': 7, '+col': 7, '+col+weak': 7, '+col+weak+conj': 7} sizes={'+conj': 30, '+weak': 15, '+col': 15, '+col+weak': 15, '+col+weak+conj': 30}
+  Ring  1 (len=15, rk=7): kinds={'d^c': 15} | union ranks={'self': 7, '+conj': 7, '+weak': 7, '+col': 7, '+col+weak': 7, '+col+weak+conj': 7} sizes={'+conj': 30, '+weak': 15, '+col': 15, '+col+weak': 15, '+col+weak+conj': 30}
+  Ring  2 (len=10, rk=6): kinds={'L': 10} | union ranks={'self': 6, '+conj': 6, '+weak': 6, '+col': 6, '+col+weak': 6, '+col+weak+conj': 6} sizes={'+conj': 20, '+weak': 10, '+col': 10, '+col+weak': 10, '+col+weak+conj': 20}
+  Ring  3 (len=10, rk=6): kinds={'Lbar': 10} | union ranks={'self': 6, '+conj': 6, '+weak': 6, '+col': 6, '+col+weak': 6, '+col+weak+conj': 6} sizes={'+conj': 20, '+weak': 10, '+col': 10, '+col+weak': 10, '+col+weak+conj': 20}
+  Ring  4 (len=15, rk=7): kinds={'u^c': 15} | union ranks={'self': 7, '+conj': 7, '+weak': 7, '+col': 7, '+col+weak': 7, '+col+weak+conj': 7} sizes={'+conj': 30, '+weak': 15, '+col': 15, '+col+weak': 15, '+col+weak+conj': 30}
+  Ring  5 (len=15, rk=7): kinds={'ubar(u)': 15} | union ranks={'self': 7, '+conj': 7, '+weak': 7, '+col': 7, '+col+weak': 7, '+col+weak+conj': 7} sizes={'+conj': 30, '+weak': 15, '+col': 15, '+col+weak': 15, '+col+weak+conj': 30}
+  Ring  6 (len=30, rk=8): kinds={'Qbar': 30} | union ranks={'self': 8, '+conj': 8, '+weak': 8, '+col': 8, '+col+weak': 8, '+col+weak+conj': 8} sizes={'+conj': 60, '+weak': 30, '+col': 30, '+col+weak': 30, '+col+weak+conj': 60}
+  Ring  7 (len=30, rk=8): kinds={'Q': 30} | union ranks={'self': 8, '+conj': 8, '+weak': 8, '+col': 8, '+col+weak': 8, '+col+weak+conj': 8} sizes={'+conj': 60, '+weak': 30, '+col': 30, '+col+weak': 30, '+col+weak+conj': 60}
+  Ring  8 (len= 5, rk=5): kinds={'e^c': 5} | union ranks={'self': 5, '+conj': 5, '+weak': 5, '+col': 5, '+col+weak': 5, '+col+weak+conj': 5} sizes={'+conj': 10, '+weak': 5, '+col': 5, '+col+weak': 5, '+col+weak+conj': 10}
+  Ring  9 (len= 5, rk=5): kinds={'ebar': 5} | union ranks={'self': 5, '+conj': 5, '+weak': 5, '+col': 5, '+col+weak': 5, '+col+weak+conj': 5} sizes={'+conj': 10, '+weak': 5, '+col': 5, '+col+weak': 5, '+col+weak+conj': 10}
+  Ring 10 (len=15, rk=7): kinds={'d^c': 15} | union ranks={'self': 7, '+conj': 7, '+weak': 7, '+col': 7, '+col+weak': 7, '+col+weak+conj': 7} sizes={'+conj': 30, '+weak': 15, '+col': 15, '+col+weak': 15, '+col+weak+conj': 30}
+  Ring 11 (len=15, rk=7): kinds={'dbar': 15} | union ranks={'self': 7, '+conj': 7, '+weak': 7, '+col': 7, '+col+weak': 7, '+col+weak+conj': 7} sizes={'+conj': 30, '+weak': 15, '+col': 15, '+col+weak': 15, '+col+weak+conj': 30}
+  Ring 12 (len= 5, rk=4): kinds={'nu^c/singlet': 5} | union ranks={'self': 4, '+conj': 4, '+weak': 4, '+col': 4, '+col+weak': 4, '+col+weak+conj': 4} sizes={'+conj': 10, '+weak': 5, '+col': 5, '+col+weak': 5, '+col+weak+conj': 10}
+  Ring 13 (len= 6, rk=4): kinds={'X': 6} | union ranks={'self': 4, '+conj': 4, '+weak': 4, '+col': 4, '+col+weak': 4, '+col+weak+conj': 4} sizes={'+conj': 12, '+weak': 6, '+col': 6, '+col+weak': 6, '+col+weak+conj': 12}
+  Ring 14 (len= 6, rk=4): kinds={'X': 6} | union ranks={'self': 4, '+conj': 4, '+weak': 4, '+col': 4, '+col+weak': 4, '+col+weak+conj': 4} sizes={'+conj': 12, '+weak': 6, '+col': 6, '+col+weak': 6, '+col+weak+conj': 12}
+  Ring 15 (len= 5, rk=4): kinds={'nu^c/singlet': 5} | union ranks={'self': 4, '+conj': 4, '+weak': 4, '+col': 4, '+col+weak': 4, '+col+weak+conj': 4} sizes={'+conj': 10, '+weak': 5, '+col': 5, '+col+weak': 5, '+col+weak+conj': 10}
+  Ring 16 (len=10, rk=6): kinds={'Lbar': 10} | union ranks={'self': 6, '+conj': 6, '+weak': 6, '+col': 6, '+col+weak': 6, '+col+weak+conj': 6} sizes={'+conj': 20, '+weak': 10, '+col': 10, '+col+weak': 10, '+col+weak+conj': 20}
+  Ring 17 (len= 5, rk=4): kinds={'nu^c/singlet': 5} | union ranks={'self': 4, '+conj': 4, '+weak': 4, '+col': 4, '+col+weak': 4, '+col+weak+conj': 4} sizes={'+conj': 10, '+weak': 5, '+col': 5, '+col+weak': 5, '+col+weak+conj': 10}
+  Ring 18 (len=10, rk=6): kinds={'L': 10} | union ranks={'self': 6, '+conj': 6, '+weak': 6, '+col': 6, '+col+weak': 6, '+col+weak+conj': 6} sizes={'+conj': 20, '+weak': 10, '+col': 10, '+col+weak': 10, '+col+weak+conj': 20}
+  Ring 19 (len= 5, rk=4): kinds={'nu^c/singlet': 5} | union ranks={'self': 4, '+conj': 4, '+weak': 4, '+col': 4, '+col+weak': 4, '+col+weak+conj': 4} sizes={'+conj': 10, '+weak': 5, '+col': 5, '+col+weak': 5, '+col+weak+conj': 10}
+  Ring 20 (len= 3, rk=2): kinds={'gluon': 3} | union ranks={'self': 2, '+conj': 2, '+weak': 2, '+col': 2, '+col+weak': 2, '+col+weak+conj': 2} sizes={'+conj': 6, '+weak': 3, '+col': 6, '+col+weak': 6, '+col+weak+conj': 6}
+  Ring 21 (len= 3, rk=2): kinds={'gluon': 3} | union ranks={'self': 2, '+conj': 2, '+weak': 2, '+col': 2, '+col+weak': 2, '+col+weak+conj': 2} sizes={'+conj': 6, '+weak': 3, '+col': 6, '+col+weak': 6, '+col+weak+conj': 6}
+  Ring 22 (len= 2, rk=1): kinds={'W': 2} | union ranks={'self': 1, '+conj': 1, '+weak': 1, '+col': 1, '+col+weak': 1, '+col+weak+conj': 1} sizes={'+conj': 2, '+weak': 2, '+col': 2, '+col+weak': 2, '+col+weak+conj': 2}
+
+=== 2. Evaluating S_k (k=8..60) on all 8D unions of rings + hands/colours ===
+  Verified k=11 minor distribution (C(11,8)=165 minors): {0: 45, 1: 52, 2: 60, 3: 8}, sum sq = 364
+  Non-8D candidate: d^c_all (R1+R10) -> size=30, rank=7
+  Non-8D candidate: L_all (R2+R18) -> size=20, rank=6
+  Non-8D candidate: u^c+d^c_1 (R4+R1) -> size=30, rank=7
+  Non-8D candidate: u^c+d^c_2 (R4+R10) -> size=30, rank=7
+  Non-8D candidate: e^c+L_1 (R8+R2) -> size=15, rank=6
+  Non-8D candidate: e^c+L_2 (R8+R18) -> size=15, rank=6
+  Non-8D candidate: gluon+u^c (R20+R4) -> size=18, rank=7
+  Union: R6(len=30, Qbar)self (size=30, subring lens=[30]):
+    nonzero from k=8; S_11=364, S_20=65536, S_28=1036800, S_30=1944000, S_60=497664000
+    pure prime powers (k=8..60): [(20, 65536, '2^16')]
+    {2,3,5}-smooth   (k=8..60): [(9, 20, '2^2*5'), (10, 144, '2^4*3^2'), (15, 6480, '2^4*3^4*5'), (20, 65536, '2^16'), (28, 1036800, '2^9*3^4*5^2'), (30, 1944000, '2^6*3^5*5^3'), (32, 3110400, '2^9*3^5*5^2'), (58, 373248000, '2^12*3^6*5^3'), (60, 497664000, '2^14*3^5*5^3')]
+  Union: R6(len=30, Qbar)+conj (size=60, subring lens=[30, 30]):
+    nonzero from k=9; S_11=170, S_20=63232, S_28=1003200, S_30=1805760, S_60=497664000
+    pure prime powers (k=8..60): [(10, 32, '2^5')]
+    {2,3,5}-smooth   (k=8..60): [(9, 6, '2*3'), (10, 32, '2^5'), (15, 6480, '2^4*3^4*5'), (58, 373248000, '2^12*3^6*5^3'), (60, 497664000, '2^14*3^5*5^3')]
+  Union: R7(len=30, Q)self (size=30, subring lens=[30]):
+    nonzero from k=8; S_11=364, S_20=65536, S_28=1036800, S_30=1944000, S_60=497664000
+    pure prime powers (k=8..60): [(20, 65536, '2^16')]
+    {2,3,5}-smooth   (k=8..60): [(9, 20, '2^2*5'), (10, 144, '2^4*3^2'), (15, 6480, '2^4*3^4*5'), (20, 65536, '2^16'), (28, 1036800, '2^9*3^4*5^2'), (30, 1944000, '2^6*3^5*5^3'), (32, 3110400, '2^9*3^5*5^2'), (58, 373248000, '2^12*3^6*5^3'), (60, 497664000, '2^14*3^5*5^3')]
+  Union: X_1+L_1 (R13+R2) (size=16, subring lens=[10, 6]):
+    nonzero from k=8; S_11=80, S_20=19024, S_28=239760, S_30=451656, S_60=124816464
+    pure prime powers (k=8..60): [(9, 8, '2^3')]
+    {2,3,5}-smooth   (k=8..60): [(9, 8, '2^3'), (11, 80, '2^4*5'), (12, 192, '2^6*3')]
+  Union: R0(len=15, dbar)+s_theta (size=22, subring lens=[15, 15]):
+    nonzero from k=13; S_11=0, S_20=24576, S_28=483840, S_30=907200, S_60=232243200
+    pure prime powers (k=8..60): [(14, 256, '2^8')]
+    {2,3,5}-smooth   (k=8..60): [(13, 96, '2^5*3'), (14, 256, '2^8'), (16, 1920, '2^7*3*5'), (18, 6400, '2^8*5^2'), (20, 24576, '2^13*3')]
+  Union: R1(len=15, d^c)+s_theta (size=22, subring lens=[15, 15]):
+    nonzero from k=13; S_11=0, S_20=24576, S_28=483840, S_30=907200, S_60=232243200
+    pure prime powers (k=8..60): [(14, 256, '2^8')]
+    {2,3,5}-smooth   (k=8..60): [(13, 96, '2^5*3'), (14, 256, '2^8'), (16, 1920, '2^7*3*5'), (18, 6400, '2^8*5^2'), (20, 24576, '2^13*3')]
+  Union: R4(len=15, u^c)+s_theta (size=21, subring lens=[15, 15]):
+    nonzero from k=13; S_11=0, S_20=81920, S_28=1658880, S_30=3110400, S_60=796262400
+    pure prime powers (k=8..60): []
+    {2,3,5}-smooth   (k=8..60): [(13, 384, '2^7*3'), (14, 768, '2^8*3'), (16, 6144, '2^11*3'), (18, 25600, '2^10*5^2'), (20, 81920, '2^14*5'), (28, 1658880, '2^12*3^4*5'), (30, 3110400, '2^9*3^5*5^2'), (60, 796262400, '2^17*3^5*5^2')]
+  Union: R5(len=15, ubar(u))+s_theta (size=21, subring lens=[15, 15]):
+    nonzero from k=13; S_11=0, S_20=81920, S_28=1658880, S_30=3110400, S_60=796262400
+    pure prime powers (k=8..60): []
+    {2,3,5}-smooth   (k=8..60): [(13, 384, '2^7*3'), (14, 768, '2^8*3'), (16, 6144, '2^11*3'), (18, 25600, '2^10*5^2'), (20, 81920, '2^14*5'), (28, 1658880, '2^12*3^4*5'), (30, 3110400, '2^9*3^5*5^2'), (60, 796262400, '2^17*3^5*5^2')]
+  Union: R10(len=15, d^c)+s_theta (size=22, subring lens=[15, 15]):
+    nonzero from k=13; S_11=0, S_20=20480, S_28=483840, S_30=907200, S_60=232243200
+    pure prime powers (k=8..60): [(13, 128, '2^7'), (14, 256, '2^8')]
+    {2,3,5}-smooth   (k=8..60): [(13, 128, '2^7'), (14, 256, '2^8'), (16, 1536, '2^9*3'), (18, 6400, '2^8*5^2'), (20, 20480, '2^12*5')]
+  Union: R11(len=15, dbar)+s_theta (size=22, subring lens=[15, 15]):
+    nonzero from k=13; S_11=0, S_20=16384, S_28=483840, S_30=907200, S_60=232243200
+    pure prime powers (k=8..60): [(20, 16384, '2^14')]
+    {2,3,5}-smooth   (k=8..60): [(13, 96, '2^5*3'), (14, 192, '2^6*3'), (16, 1152, '2^7*3^2'), (18, 3840, '2^8*3*5'), (20, 16384, '2^14')]

@@ -1,0 +1,52 @@
+\section{A crowd and its temperature}\label{crowd-temperature}
+
+The chapter on gravity ended, in the section on dark holes, without a temperature. This section supplies the definition that was missing and reports what it gives. A temperature belongs to a crowd and not to a single walker: it is defined for a collection of whole counts with a conserved total, each arrangement counted once. With that one definition the weights of Boltzmann, of Fermi and Dirac, and of Planck are theorems about counts; for the limiting sphere a temperature still needs one assumption. In the metric the crowd's temperature is the potential, and not a temperature of matter.
+
+\paragraph{The definition}
+A crowd is a collection of whole counts with a conserved total $E$ and $W(E)$ arrangements, and
+
+\[\frac{1}{T} = \frac{d\ln W}{dE} .\]
+
+Nothing else is added \mk{CRY-858}.
+
+\paragraph{The crowd of ticks}
+Take $B$ ticks of which $Q$ carry a bit, so $W = \binom{B}{Q}$, with shares $\omega = Q/B$ and $\alpha = 1 - \omega$. Removing $k$ bits changes the number of arrangements by
+
+\[\frac{\binom{B}{Q-k}}{\binom{B}{Q}} = \prod_{j<k}\frac{Q - j}{B - Q + 1 + j}, \qquad 1 - \frac{k(k-1)}{2Q} - \frac{k(k+1)}{2(B-Q)} \;\le\; \frac{\binom{B}{Q-k}/\binom{B}{Q}}{(\omega/\alpha)^k} \;\le\; 1 ,\]
+
+which is Boltzmann's weight $e^{-k/T}$ with explicit bounds at finite size, and
+
+\[\frac{1}{T} = \ln\frac{\alpha}{\omega}, \qquad \omega = \frac{1}{e^{1/T} + 1} .\]
+
+The second is the share of Fermi and Dirac, as it must be for ticks that hold at most one bit. A whole count with one arrangement per value has the geometric weights and Planck's mean, $\bar n = 1/(e^{\nu/T} - 1)$ for $\omega < \alpha$. All of this is proved \mk{CRY-870}. At $\omega = 1/3$, $e^{-1/T} = 1/2$: there, erasing one bit costs the surroundings one bit-carrying tick in the limit of many ticks; at finite size two whole bits double the number of arrangements only from fifteen ticks up \mk{CRY-864}.
+
+In the metric of the chapter on gravity $\alpha/\omega = N$, so the temperature of the crowd of ticks is the potential in another form, $1/T = \ln N$: it vanishes in flat space, where $N = 1$ and the two shares are equal, and is negative where $N < 1$, that is where more than half the ticks carry a bit; so it is not a temperature of matter. Every place with $u > 0$ has $N < 1$, so over the whole region that the chapter on gravity treats the crowd of ticks has a negative $1/T$, and with $N = e^{-2\phi}$ its size is the height $\phi$ of the section on the map at the modem, $1/T = -2\phi$: a coordinate of the place, not a property of the limit sphere \mk{CRY-1233, CRY-1291}. The two counts called entropy are a Legendre pair, $B\,h(Q/B) = Q\ln N - B\ln\alpha$ with $d/dQ$ of the left side equal to $\ln N = 1/T$ (Lean \mk{CRY-1237}); this is algebra and does not choose which count is the entropy at the limit. A crowd of walkers is a different crowd. For it, the most arrangements at a fixed total of the static Hamiltonian have weights $e^{-\beta_\infty N\varepsilon}$, which is Tolman's law $\Theta N = \Theta_\infty$ of the section on the classical tests, where it is assumed and stays assumed; this step is by hand \mk{CRY-858}. The two are different temperatures and the chapter passes from one to the other by writing the first as the potential and the second as its use in a weight; that a crowd of walkers thermalises to the second is assumed here, not derived.
+
+\paragraph{The crowd of one frame}
+The 240 roots of one frame, with the conserved number $f$ of frames a day, are a crowd with
+
+\[Z(\beta) = 28 + 60\cosh\beta + 60\cosh 2\beta + 40\cosh 3\beta + 30\cosh 4\beta + 12\cosh 5\beta + 10\cosh 6\beta ,\]
+
+the character of E8's adjoint representation along the day less 8. Its entropy runs from $\ln 240$ at $\beta = 0$ to $\ln 5$ at large $\beta$, with $\langle f^2\rangle = 15/2$ at $\beta = 0$ and the largest heat capacity $2.0247$ at $\beta = 1.1054$ (a root found in digits; the limits and $15/2$ are in Lean) \mk{D CRY-858, CRY-864; L CRY-922}.
+
+\paragraph{On the stretch, the rings and a gas}
+With the crowd's inverse temperature $1/T_c = \ln(\alpha/\omega)$, the stretch of the modem is the same number: $1/T_c = \ln N = -2\phi$, with $N = \alpha/\omega$. It is positive, zero or negative as $\omega$ is below, at or above $\tfrac12$ (Lean) \mk{CRY-1382}. It runs from $+0$ at the empty start through infinity at empty space ($\alpha = \omega = \tfrac12$, the equator) to $-0$ at the limit, and $\mathrm{d}S_c/\mathrm{d}\omega = \ln(\alpha/\omega) = 1/T_c$ for the two-level entropy $S_c = -\alpha\ln\alpha - \omega\ln\omega$, whose maximum $\ln 2$ is at $\alpha = \omega$ (computed and by hand) \mk{CRY-1396}. On the 23 rings of the tick the plain share sorts them: 12 cold, 6 at the equator, 4 hot and 1 at the limit, each tied to the sign of $1/T_c$ (Lean; the word temperature and the unit of energy per bit are the reading's) \mk{CRY-1382, CRY-1439}. The whole frame has $T_c = +9.992$ with its plain share $19/40$ (cold), and the equator with its mean square $\tfrac12$ \mk{CRY-1396, CRY-1351}.
+
+This temperature, of ticks at a place, is kept apart from the temperature an observer reads off a field, $\kappa/(2\pi N)$, a period in imaginary height. They go opposite ways toward a mass ($T_c$ negative and shrinking, the observer's positive and growing) and no identity equates them (by hand, a classification) \mk{CRY-1397}.
+
+A gas on the walk: the pressure is $\rho/3$ exactly on the four null links, $0.331$ to $0.316$ on the massless BCC walk for $|k| < 0.4$ to $1$, and falls with mass ($0.225$ at $m = 0.2$); for a periodic Fermi gas $PV/(NT)$ is $1.003$ dilute at $T = 1$ and $3.6$ to $14.5$ where degeneracy matters (computed). The gas law holds with the temperature of the occupation, an observer's, which is put in, and not with the crowd temperature, which is infinite in empty space \mk{CRY-1375, CRY-1424}.
+
+\paragraph{The limiting sphere}
+One assumption gives the temperature that the section on dark holes lacked: where the clock vanishes linearly in proper distance, equilibrium is periodic in imaginary time with one full turn. Then $\beta = 2\pi/\kappa = 8\pi M$, and with $S(0) = 0$
+
+\[\frac{dS}{dM} = 8\pi M \quad\Longrightarrow\quad S = 4\pi M^2 = \frac{A}{4} ;\]
+
+the integration is a theorem with the temperature as its hypothesis \mk{CRY-870}. Of the two weights assumed in the section on dark holes, the first is now the definition of this section; the second is this assumption. The period is applied at a limit sphere which the smooth profile does not reach in any finite far time, and which whole counts reach if the last empty tick is marked; whether it is marked is open (the section on dark holes, \mk{CRY-739, CRY-1269}). That the sphere has arrangements at all, with $E = M$, is still assumed. The clock, the ruler and the harmonic profile with which the period is applied belong to that section and the assumptions stay there; this section only supplies the definition and the integration.
+
+\paragraph{What is not shown}
+We do not show heat death, where a clash stands: a run of ticks all marked has the least entropy and the most is at $\alpha = \omega$ \mk{CRY-858} (taken up in the last section of this chapter); the periodicity in imaginary time (the section on the map at the modem shows the period $8\pi iM$ of the far time and that a period does not select a state); a count of the sphere's arrangements; the density of modes on the walk, without which Planck's mean is not yet a spectrum; that a crowd mixes, and with it the arrow of time (the section on what never returns says what the model has in its place).
+
+\paragraph{What stands}
+Proved in Lean: the bounds on the ratio of arrangements, the derivative of the entropy per tick, the share of Fermi and Dirac, the geometric crowd and Planck's mean, and the integration $dS/dM = 8\pi M$ with the temperature as its hypothesis \mk{L CRY-870}; the Legendre pair \mk{L CRY-1237}; the exact table at $\omega = 1/3$ \mk{L CRY-921, CRY-864}. The sum $Z(\beta)$ of one frame and its entropy limits are Lean theorems, and the largest heat capacity is computed in digits \mk{L CRY-922; D CRY-858, CRY-864}. Tolman's law for a crowd of walkers is by hand, and the thermalisation of such a crowd is assumed \mk{R CRY-858}.
+
+Put in: the periodicity in imaginary time, and that the sphere has arrangements at all with $E = M$.

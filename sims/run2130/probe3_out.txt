@@ -1,0 +1,4 @@
+eps=0.01     D2: max 6.655e-02 (/eps^2 665.5; median/eps^2 8.16; median/eps 0.0816)   B0: max 6.020e-02 (/eps 6.0)   static(run2123): max 3.693e-01 (/eps 36.9)
+eps=0.005    D2: max 1.300e-02 (/eps^2 520.0; median/eps^2 8.41; median/eps 0.0421)   B0: max 1.258e-02 (/eps 2.5)   static(run2123): max 1.275e-01 (/eps 25.5)
+eps=0.0025   D2: max 3.085e-03 (/eps^2 493.7; median/eps^2 8.37; median/eps 0.0209)   B0: max 6.024e-03 (/eps 2.4)   static(run2123): max 7.041e-02 (/eps 28.2)
+eps=0.00125  D2: max 1.165e-03 (/eps^2 745.3; median/eps^2 7.70; median/eps 0.0096)   B0: max 2.975e-03 (/eps 2.4)   static(run2123): max 3.512e-02 (/eps 28.1)

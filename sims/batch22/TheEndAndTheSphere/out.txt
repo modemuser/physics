@@ -1,0 +1,7 @@
+=== K5: TheEndAndTheSphere ===
+Hinge pole comparison: cosmic end and black-sphere surface both sit at alpha=0, omega=1, phi=+inf, N=0, T_c=-0.
+B=  16 | finite ticks to k=0:   344 (asymp ~ ln(B)/c + 1/c =   370.8) | own time tau=110.20 (cont 1/c=100.00)
+B=  64 | finite ticks to k=0:   475 (asymp ~ ln(B)/c + 1/c =   514.3) | own time tau=102.72 (cont 1/c=100.00)
+B= 256 | finite ticks to k=0:   610 (asymp ~ ln(B)/c + 1/c =   654.1) | own time tau=100.90 (cont 1/c=100.00)
+B=1024 | finite ticks to k=0:   748 (asymp ~ ln(B)/c + 1/c =   793.0) | own time tau=100.46 (cont 1/c=100.00)
+B=4096 | finite ticks to k=0:   886 (asymp ~ ln(B)/c + 1/c =   931.8) | own time tau=100.34 (cont 1/c=100.00)

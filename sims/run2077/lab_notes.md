@@ -1,0 +1,8 @@
+# Run 2077: Cartan Adjoint Origin of Z10 = exp(-c k_-(E18))
+- **Verdict:** **FAIL** as a raw Cartan boost `Ad(exp(-t h_{18}))`; **PASS** only on the `SU(5)_{gen}`-projected `10`-plet (`M_1 = M_2^{1+\lambda_{18}}`).
+- **R^8 Orthogonal Decomposition (`h_-` & `h_+`):** `h_{18}` is **67.06% SM-breaking** (`SU(3)_c` 18.66%, `SU(2)_L` 10.56%, `U(1)_Y` 37.84%) and only **32.94%** `SU(5)_{gen}` (`||h_-||_{C8}=0.25727896`, `||h_+||_{C8}=4.35127264`).
+- **Colour & `(Q, u^c, e^c)` Breaking:** Raw `exp(-t_- <h_-, r>)` splits `c=0,1,2` by `1.2e7x` (`0.0002` to `2378.9` on `Q_u(3)`). Even `W^{10}`-averaging leaves a `48.40%` `SU(2)_L + U(1)_Y` piece shifting `u^c/Q_u = 7137x`, `Q_u/e^c = 1.56e9x`, `d^c/L_- = 1e-4`.
+- **Same-sign `10`-plet generation diffs:** On `(1,2,3)`, `Q_u, u^c, e^c` all share identical `SU(5)_{gen}` steps `(-0.06801031, -0.02936650)` with `r13/23 = 1 + \lambda_{18} = 2.31591443`, giving `pred_rel = [8.50e-4, 4.7214e-2, 1]` vs `s_{10} = [8.51e-4, 4.7214e-2, 1]`.
+- **Failed Predictions on `d^c` and `L`:** Even with `h_{SM}` projected out (`h_{gen}` only), `exp(-t_- <h_{gen}, r>)` predicts `[8.50e-4, 1.800e-2, 1]` on both `d^c` (missing non-monotonic `s_{dc}/s_{dc}[2] = [0.05311, 0.00983, 1]` by `62x`) and `L` (violating `s_L = [1, 1, 1]` by `1176x`).
+- **Yukawa Join Invariance:** `max|<h_{18}, a+b+h>| = 0.00e+00` across all `13,440` `a+b+h=0` triples — a global Cartan boost on matter+Higgs cancels identically.
+- **Canonical Norms (`t_- = -103.964485`, `t_+ = -3.549913`):** `|t_-|*||h_-||_{C8} = 26.747875`, `|t_-|*||h_-||_{gen} = 15.352345`, `|t_+|*||h_+||_{C8} = 15.446638`, `|t_+|*||h_+||_{gen} = 8.865830`; `ln(lam18)=0.274532`, `ln D(18)=1.584293`, `ln D(38)=7.188804`.

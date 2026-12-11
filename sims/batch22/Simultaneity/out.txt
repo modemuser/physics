@@ -1,0 +1,15 @@
+=== D3: Simultaneity (Chart slice vs Internal Einstein Radar Synchronization) ===
+Observer A at rest (v=0): simultaneous events at t_A = 0 sit on the chart tick t_chart = 0.
+Observer B moving at v = 0.50 (rapidity eta = 0.5493): radar-simultaneous slice tilts t_e = v x_e / c_sig^2:
+x_e | t_chart | t_B (c=1) | t_B_lat (k=0.02, nearest tick) | t_B (high-k Strang, k=0.60)
++10 |   0.00  |    +5.000 |                             +5 |    +5.1546 (c_sig=0.98489)
++20 |   0.00  |   +10.000 |                            +10 |   +10.3093 (c_sig=0.98489)
++40 |   0.00  |   +20.000 |                            +20 |   +20.6186 (c_sig=0.98489)
+-20 |   0.00  |   -10.000 |                            -10 |   -10.3093 (c_sig=0.98489)
+
+Chromatic & discrete lattice caveat (from Batch 21 dictionary check):
+  1) On global chart, ONE simultaneous slice t = const spans all links regardless of observer.
+  2) Internal Einstein radar gives relativity of simultaneity t_e = v x_e EXACTLY in the k -> 0 limit (c=1),
+     with integer-tick quantization error <= 0.5 tick and O(k^2) chromatic tilt (c_sig=0.98489 at k=0.6).
+  3) Lattice momentum addition k1+k2=0.90 (m=0.25) gives v_g(k1+k2) = 0.950762 vs Einstein sum = 0.988942
+     (diff = -0.038180): rapidity phi adds ONLY in small-k continuum limit, NOT exact at large k!

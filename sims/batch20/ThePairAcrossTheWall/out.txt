@@ -1,0 +1,24 @@
+=== S1: ThePairAcrossTheWall — Spatial Shares vs Tolman Boltzmann Test ===
+M = 1.0, kappa = 0.25, T_H = kappa/(2*pi) = 0.03978874, fixed E_inf = 0.05
+Tolman ratio E_loc/T_loc = E_inf/T_H = 8*pi*M*E_inf = 1.25663706 (CONSTANT in rho!)
+
+   rho/M     u=M/2r      N=a/w        phi      2*phi   E_eff(rho)  alpha/omega  exp(-E_inf/T_H)
+   0.550   0.909091   0.047619   1.522261   3.044522     0.121138     0.047619       0.28460954
+   0.700   0.714286   0.166667   0.895880   1.791759     0.071292     0.166667       0.28460954
+   1.000   0.500000   0.333333   0.549306   1.098612     0.043712     0.333333       0.28460954
+   1.500   0.333333   0.500000   0.346574   0.693147     0.027579     0.500000       0.28460954
+   2.500   0.200000   0.666667   0.202733   0.405465     0.016133     0.666667       0.28460954
+   5.000   0.100000   0.818182   0.100335   0.200671     0.007984     0.818182       0.28460954
+  10.000   0.050000   0.904762   0.050042   0.100083     0.003982     0.904762       0.28460954
+  50.000   0.010000   0.980198   0.010000   0.020001     0.000796     0.980198       0.28460954
+
+--- Unruh/Rindler mode hinge (tan lambda_mode = exp(-pi E / kappa), phi_mode = -pi E / kappa) ---
+  E=0.010: phi_m=-0.125664, omega_m=0.43749680, n_FD=0.43749680, diff=5.55e-17, S_mode=0.685313
+  E=0.050: phi_m=-0.628319, omega_m=0.22155335, n_FD=0.22155335, diff=5.55e-17, S_mode=0.528867
+  E=0.100: phi_m=-1.256637, omega_m=0.07493284, n_FD=0.07493284, diff=0.00e+00, S_mode=0.266216
+  E=0.200: phi_m=-2.513274, omega_m=0.00651865, n_FD=0.00651865, diff=0.00e+00, S_mode=0.039306
+  E=0.500: phi_m=-6.283185, omega_m=0.00000349, n_FD=0.00000349, diff=4.24e-22, S_mode=0.000047
+
+VERDICT: Spatial shares (alpha(rho), omega(rho)) have 2*phi(rho) varying from 0 to +inf,
+so alpha/omega = exp(-2*phi(rho)) is NOT exp(-E_loc/T_loc) for any fixed far frequency E_inf.
+Matching requires position-dependent E_eff(rho) = -ln(N(rho))/(8*pi*M) -> +inf at rho = M/2.

@@ -1,0 +1,90 @@
+\section{A root's day sums laid on the four null links: one day on one link is null, four days are time-like}\label{frames-on-the-links}
+
+This section lays a root of E8 on the four null links of E12 and asks what sort of vector it becomes. The answer is short: one day on one link is null, four days on the four links are time-like, and we read the first as light and the second as a body. We first set up the frame of a root, then compute its interval for the matter roots, and then say which roots are space-like and how the frames of several roots add.
+
+\textbf{Day sums on the links.} A root of E8 has no place in spacetime by itself: E8 is positive, and the four null links lie in what is perpendicular to it. What a root does have is whole numbers, its day sums, and E12 has four null vectors to lay them on. Take the day sums $f_i$ of a root $\alpha$ and of its images under the turn of four, which carries the four generations round, and lay them on the four links:
+
+\[v(\alpha) = \sum_{i=1}^{4} f_i\,n_i, \qquad \langle v, v\rangle = \sum_i f_i^2 - \Big(\sum_i f_i\Big)^2 .\]
+
+\textbf{Matter roots.} For each of the 128 matter roots the four day sums are a ladder $F, F+1, F+2, F+3$, and then
+
+\[T = 4F + 6, \qquad \langle v, v\rangle = -\tfrac34\,T^2 + 5 ,\]
+
+which is never zero: $3T^2 = 20$ has no whole solution.
+
+\textbf{One link.} A single day's sum on one link, $f\,n_i$, is a null vector, and it is not zero for 212 of the 240 roots; no root's four day sums lie on a single link. These are theorems in Lean \mk{CRY-1611, CRY-1612, CRY-1613}.
+
+\textbf{The reading.} That is the structure. The reading is one sentence: one frame on one link is light, four frames on the four links are a body. Of the 128 matter roots 96 have a time-like frame and 32 a space-like one \mk{CRY-1614}. The rule for adding the frames of several roots is by hand, and which objects are light is not answered by a count.
+
+\paragraph{The frame and its interval}
+The four links have $\langle n_i, n_i\rangle = 0$ and $\langle n_i, n_j\rangle = -1$, which gives the squared length of the first display. The part of $v$ along the time direction $w = n_1 + n_2 + n_3 + n_4$ is $(T/4)\,w$, and what is left is the spread of the four numbers about $T/4$. For a ladder the four deviations are $\pm\tfrac12, \pm\tfrac32$, with squares adding to 5:
+
+\[\langle v, v\rangle = -12\Big(\frac{T}{4}\Big)^2 + 5 = -\tfrac34\,T^2 + 5 .\]
+
+This is an identity for every whole $F$, and a finite check gives it for each of the 128 matter roots, those with an odd coefficient on node 6 (Lean) \mk{CRY-1611}. On them $T$ takes the values $-18, -14, \dots, 18$ on $8, 8, 16, 16, 16, 16, 16, 16, 8, 8$ roots. The 32 with $T = \pm2$ have interval $+2$ and are space-like; the other 96 are time-like (Lean) \mk{CRY-1614}.
+
+Over all 240 roots the frames sort into 38 at rest (four equal day sums, not zero), 2 that are zero, 144 time-like, 56 space-like and none light-like; the 40 roots that the turn of four fixes are the 38 and the 2 (computed exactly) \mk{CRY-1550}. That no root has a nonzero light-like frame is a theorem \mk{CRY-1612}.
+
+\paragraph{One day on one link}
+A single day's sum on one link is $f\,n_i$, null because the link is. The day sum is nonzero for 212 roots and zero for 28, and no root's frame of four has exactly one nonzero entry (Lean) \mk{CRY-1613}. So the two kinds of vector do not overlap: what sits on one link is null, and a frame of four never is.
+
+\paragraph{Turning the generations turns the links}
+The turn of four on E8 and the links' own turn of four are joined. For every vector of E8's lattice,
+
+\[v(C_4\,\alpha) = (s_{10}\,s_{11}\,s_{12})^{-1}\,v(\alpha) ,\]
+
+where $s_{10} s_{11} s_{12}$ permutes the four links cyclically (Lean) \mk{CRY-1602}. What carries it is that $C_4$ has order four, so the four day sums shift by one place. On the chain of nodes 7 to 12 the four generations and the four links are weights of one $A_6$: the generations are its first four weights, and each link is one of the weights from the fourth on, shifted by one common vector $\kappa$ with $\langle\kappa, \kappa\rangle = (12 - n)/(n - 5)$ at the storey $E_n$, null at twelve and only there (Lean) \mk{CRY-1601}. The two sets share exactly one weight, the fourth generation's, which is the link along the level (computed exactly) \mk{CRY-1512}. Which generation goes with which of the other three links is not fixed.
+
+\paragraph{Which roots are time-like}
+The split depends on the labels only in its names. In the older labels the 32 space-like roots are quarks, one colour of each kind and generation, and every lepton is time-like (computed exactly) \mk{CRY-1515}. In the tick's own labels the same 32 are 16 quark doublets, 8 right-handed down quarks, 4 gluons and 4 singlets, and every lepton doublet and right-handed electron is time-like (Lean) \mk{CRY-1614}. What reads space-like is a small own time, not colour as such \mk{CRY-1520}.
+
+With the order of the four frames averaged out, every matter root is at rest along the observer's time, $v = (T/4)\,w$, with own time $F + \tfrac32$ a frame. All six turns of four give the same four day sums for the 128 matter roots, so for matter the order of the four frames is a symmetry; the order of the nine reflections is not, since each root's $T$ changes with it and only the distribution over matter is fixed \mk{CRY-1515}.
+
+For $m$ ladder roots added together, on average over how they are aligned,
+
+\[\langle v, v\rangle = -\tfrac34\,T^2 + 5m\]
+
+\mk{CRY-1520}. This average can vanish only when 15 divides $m$ (Lean); at $m = 15$, $T = 10$ it does, and no actual sum of the fifteen frames is light-like (computed exactly) \mk{CRY-1612}. The aligned sum is never light-like, since $3T^2 = 20 s^2$ has no whole solution \mk{CRY-1520}.
+
+Under the turn of four the 240 roots have 22 values of $m^2$ from $-16$ to $432$; the 128 ladder roots have 238, 142, 70, 22 and, at $T = \pm2$, $-2$: one colour of every quark kind is space-like. With the E8 parts 162 whole vectors are time-like and 78 space-like; the four copies' E8 parts add to a vector of squared length 20 (computed \mk{CRY-1721}).
+
+\paragraph{How many links, and a body as 120 bits}
+A frame occupies a link where its day sum is not zero: 146 roots occupy all four links, 80 three, 12 two and 2 none (computed exactly, in the standard order of the nine; the counts change with the order) \mk{CRY-1621, CRY-1623}.
+
+Tick by tick, with the four days in parallel and one on each link,
+
+\[V_t = \sum_{i=1}^{4} g_t\big(C_4^{\,i}\alpha\big)\,n_i .\]
+
+Over the days the day sum has a steady part $F + \tfrac32$, a line of period four days with amplitude $\sqrt2$ and one of period two days with amplitude $\tfrac12$: the four frames add a ring of four days to the rings of 2, 3 and 5. A matter root makes exactly three space-like steps a day and seven time-like ones, and no root is light at every step (computed exactly) \mk{CRY-1564}.
+
+\paragraph{The electron followed through}
+One root, the right-handed electron in the tick's own labels, from its bits to its frame:
+
+\begin{center}\begin{tabular}{lp{0.5\linewidth}}\hline
+what & value \\ \hline
+its thirty bits & one bit every five ticks \\
+its counts & $E = 24$, $Q = 6$; day sum $-6$ \\
+its charge & $(S_e, S_o) = (-3, -3)$: $\lvert q\rvert = 1$ \\
+at the modem & $u = -\tfrac35$, $\cos\theta = \tfrac45$, $N = 4$: a 3, 4, 5 triangle \\
+one day, on one link & $-6\,n_1$: null \\
+four days, one on each link & own time $T = -18$ or $-24$: time-like \\
+\hline\end{tabular}\end{center}
+
+The counts and the charge are computed exactly \mk{CRY-1508, CRY-1559}; the null vector and the time-like frame are the theorems above \mk{CRY-1613, CRY-1611}. For the ladder with $T = -18$ the interval is $-\tfrac34\cdot 18^2 + 5 = -238$.
+
+\paragraph{In Lean: the steps of own time, the charge and the colour clock}
+The following statements are theorems in Lean, with no \texttt{sorry}, or exact computations, as marked; they complete the picture above and fix its details.
+
+\begin{itemize}
+\item The 128 ladder roots have own times $\pm2, \pm6, \pm10, \pm14, \pm18$ on $32, 32, 32, 16, 16$ roots with $4m^2 = 3T^2 - 20$, so $m^2 = -2, 22, 70, 142, 238$; over all 240 roots $m^2$ takes 22 values, 182 time-like, 56 space-like, 2 zero \mk{CRY-1839}.
+\item In the older labels own time is a charge: $T = -(4Y + 12T_3 + 8(w_1 + w_2) + 10(B - L))$ for every integer vector, with $B - L$ taking the textbook values on the 128 matter roots, and the five coefficients are the only ones that fit, with no term for the generation \mk{CRY-1840}.
+\item The 128 matter roots have exactly eight spatial parts, sixteen roots on each: the four turns of $(-6, -2, 2, 6)$ and their opposites. In $x, y, z$ of E12 the four are $(-4,-2,0)$, $(0,2,4)$, $(4,-2,0)$, $(0,2,-4)$, of squared length 80 with products $-16$ and $-48$: a tetragonal disphenoid and not a regular tetrahedron \mk{CRY-1841}.
+\item For a finite family of integer vectors the summed frame is unchanged by the reflection in a root $g$ perpendicular to nodes 7, 8 and the highest root (with day sum not 0) exactly when the family sum has product 0 with $g$: a set's frame is free of colour exactly when the set is colourless \mk{CRY-1842}.
+\item Of the 4,096 threes of quarks with one of each colour, 3,428 are time-like and 668 space-like, none null; within one generation $uuu$ and $uud$ have $m^2 = 630$ and $198$, $udd$ and $ddd$ have $-18$ (the rule for adding frames is stated as a definition, link by link) \mk{CRY-1843}.
+\item On a quark's three colours the colour cycle $C$ and $U = \mathrm{diag}\,e^{2\pi i T/24}$ obey $C U C^{-1} = \omega^{\pm1} U$, have no common eigenvector, and the variance of the three own times is $128/3$; on a weak doublet the reflection in node 2 shifts own time by 12 and $S U S = -U$ \mk{CRY-1844}. The entropic bound $H(\text{colour cycle}) + H(\text{own time}) \ge \ln 3$ was not reached: what is proved is the weaker $-2\ln\frac{1 + 1/\sqrt3}{2} = 0.4748$ for a unit vector and its three-point Fourier transform \mk{CRY-1845}.
+\end{itemize}
+\paragraph{The reading}
+We read a single day's sum on one link as light and the four frames as one body. The first is close to a definition; its content is that a body needs four. From four whole numbers to where and when takes three things that E8 does not hold: the four null links with their products $-1$, the form on them, and the map at the modem \mk{CRY-1502}. No set of vectors in E8 has the links' Gram matrix, since E8's form is positive and theirs has signature $(3, 1)$ (by hand) \mk{CRY-1500}.
+
+\paragraph{What is open}
+The rule for adding frames is by hand, and so is the sign by which frames are aligned: what makes a set of roots one body is open \mk{CRY-1520} \blank{26}{}. Which objects are light is not answered by a count \mk{CRY-1613} \blank{27}{}. What the order of the nine reflections means for what is measured, since a root's own time changes with it \mk{CRY-1515} \blank{28}{}. Which generation goes with which of the other three links \mk{CRY-1602}. A proof for every $m$ that no sum of ladders is light-like; a parity argument covers odd $m$ \mk{CRY-1612}. No mass comes out of the frame: the section on a body and light shows that the $m$ it defines is not yet one mass.

@@ -1,0 +1,115 @@
+\section{Koide's relation from three balanced mixings round a triangle}\label{lepton-masses}
+
+We begin the chapter with the form of the three charged-lepton masses and with no mass at all. Three balanced two-state mixings round the triangle of the generations add to a matrix whose eigenvalues are
+
+\[\sigma_n = 1 + \sqrt2\,\cos\!\Big(\delta + \frac{2\pi n}{3}\Big), \qquad \sum_n \sigma_n^2 = \tfrac23\Big(\sum_n \sigma_n\Big)^2 \quad\text{for every } \delta ,\]
+
+so that the three charged leptons are three equal steps of a third of a turn. The second equation is Koide's relation \cite{koide1982,koide1983} when the masses are the squares, $\sqrt{m_n} \propto \sigma_n$, and the identity is a theorem in Lean. Three things are assumed in it: that the coupling of the generations is this sum of mixings, taken as the $3\times3$ matrix $M = H_{01} + H_{12} + H_{20}$ of the pairs $(0,1)$, $(1,2)$, $(2,0)$ in that cyclic order; that each mixing is balanced; and that a mass is the square of an eigenvalue.
+
+The phase $\delta$ is free in every theorem. With $\delta = 2/9$ the three mass ratios lie within $9.8\times10^{-6}$, $2.1\times10^{-5}$ and $3.1\times10^{-5}$ of the measured ones (computed in digits; a comparison with measurement). The value is Brannen's \cite{brannen2006}, the angle he fitted; it is given here, not derived \mk{H-022}. The number $2/9$ does appear in the structure, exactly, in three places: at E12 as a squared length,
+
+\[\Big\langle \tfrac{w - \omega_4}{9},\ \tfrac{w - \omega_4}{9}\Big\rangle = \frac{30 - 12}{81} ;\]
+
+at the modem as the product of shares $\alpha\omega = \tfrac13\cdot\tfrac23$ of six roots; and in E8 as the product of the shares into which the family cycle $P = s_7 s_8$ splits the highest root (all three Lean). Here $P$ is the element of order three that permutes three of the four generations of the older labels cyclically and fixes the fourth. That any of the three is the phase, in radians, is not shown, and nothing proved joins them.
+
+Said plainly: with the amplitude exactly $\sqrt2$ the muon to electron ratio alone gives a phase $1.75\times10^{-7}$ below $2/9$, some 440 standard deviations of that ratio; with the amplitude free the three masses give $\delta = 2/9 + (2.5 \pm 6.3)\times10^{-6}$ and nothing is detected. So this section gives the form of the three masses and no mass. Where a mass itself would come from, an amount on a joining root, is the subject of the five sections that follow.
+
+\paragraph{Three mixings round a triangle}
+In E8 the family cycle $P = s_7 s_8$, the Coxeter element of the $A_2$ on nodes 7 and 8, has order three; in the older labels it permutes three of the four generations cyclically and fixes the fourth \mk{CRY-708}. On the pair of generations $(i, j)$ let $H_{ij}$ act as
+
+\[H_{ij} = \frac{1}{\sqrt2}\begin{pmatrix} 1 & \bar u \\ u & -1 \end{pmatrix}, \qquad u = e^{i\delta},\]
+
+and as the identity on the third. Each $H_{ij}$ is Hermitian with $H_{ij}^2 = 1$; at $\delta = 0$ it is the Hadamard step. Summed in the cyclic order,
+
+\[M = 1 + \frac{1}{\sqrt2}\big(uP + \bar u P^{-1}\big), \qquad \sigma_n = 1 + \sqrt2\,\cos\!\Big(\delta + \frac{2\pi n}{3}\Big), \quad n = 0, 1, 2,\]
+
+with $P$ acting as the cyclic permutation of the three and $\sigma_n$ the eigenvalues. For every phase $\delta$ the sum of their squares is $\tfrac23$ of the square of their sum; round an $n$-gon the coefficient of the identity is $n - 2$, which is one only for the triangle. These are theorems in Lean \mk{CRY-664}. Written with a phase, the relation is the form of Foot and of Brannen \cite{foot1994,brannen2006}.
+
+The $\sqrt2$ is the mixing's balance. With mixing probability $p = \sin^2\theta_B$ in place of one half, the eigenvalues are $1 + A\cos(\delta + 2\pi n/3)$ with amplitude $A = 2\sin\theta_B$, and
+
+\[Q = \frac{\sum m}{(\sum\sqrt m)^2} = \frac{1 + 2p}{3},\]
+
+so $Q = 2/3$ exactly when $p = \tfrac12$ (Lean) \mk{CRY-725, CRY-731}. At $p = \tfrac12$ all three $\sigma_n$ are non-negative for $|\delta| \le \pi/12$; beyond it the relation holds with signed roots \mk{CRY-731}.
+
+\paragraph{The number 2/9 in three places}
+\textbf{In E8, a product of shares.} Let $\theta$ be the highest root and $\omega_6 = \theta + P\theta + P^2\theta$, a fundamental weight fixed by $P$. Then $\langle\theta,\theta\rangle = 2$, $\langle\theta,\omega_6\rangle = 4$, $\langle\omega_6,\omega_6\rangle = 12$, and $\theta$ splits into a part along $\omega_6$ and a part across it:
+
+\[\Big|\tfrac13\omega_6\Big|^2 = \tfrac43, \qquad \Big|\theta - \tfrac13\omega_6\Big|^2 = \tfrac23, \qquad \tfrac23 \cdot \tfrac13 = \tfrac29 .\]
+
+The shares are $\tfrac23$ and $\tfrac13$ of $\langle\theta,\theta\rangle$ (Lean) \mk{CRY-708}.
+
+\textbf{At the modem, a product of shares of ticks.} The class of counts $(E, Q) = (10, 20)$, the six gluon roots, has $\alpha\omega = \tfrac13\cdot\tfrac23 = \tfrac29$ (Lean) \mk{CRY-1589}.
+
+\textbf{At E12, a squared length.} For $n = 9$ to $16$ the vector $\varepsilon_5 - \theta$ of the arm's ring equals $(w - \omega_4)/(n - 3)$, with $\omega_4$ the weight of E8's hub, of squared length 30, and $w$ the sum of the $n - 8$ null links, of squared length $-(n - 8)(n - 9)$. Its squared length is
+
+\[\frac{30 - (n-8)(n-9)}{(n-3)^2} = \frac{14 - n}{n - 3}: \qquad \tfrac47,\ \tfrac38,\ \tfrac29,\ \tfrac1{10} \ \text{ at } n = 10, 11, 12, 13 ,\]
+
+and at twelve, where $w$ is the observer's time with $\langle w, w\rangle = -12$, it is $(30 - 12)/81 = 2/9$. At twelve the vector is fixed by the reflections in nodes 7 and 8 and is orthogonal to their plane, the plane in which the three generations turn (Lean) \mk{CRY-1603, CRY-1513}. Twelve is not picked by this formula.
+
+None of the three is an angle of the lattice. A vector with rational coordinates $p_1, p_2$ in the plane of a triangle lattice has the rational squared tangent $(p_1 + 2p_2)^2/(3p_1^2)$ of its angle; so, given that $\tan^2(2/9)$ is irrational, none has the angle $2/9$ radian. This is a theorem in Lean with the irrationality as its hypothesis, on a self-contained plane; that the project's lattice vectors project there with rational coordinates is by hand \mk{CRY-1604, CRY-1513}. By the Lindemann–Weierstrass theorem an exact $2/9$ could only be a phase gathered at a rational rate over a whole number of steps \mk{CRY-784}.
+
+Nor is the balance a projection on the lattice: there is no rational reading $(g_0, g_1, g_2) \ne 0$ of a ring of three with $Q = 2/3$ (Lean), and the reading that carries the shares $(\tfrac13, \tfrac23)$ has $Q = \tfrac12$: the triangle that carries the share product is not the balanced one \mk{CRY-1112}.
+
+The reading: the phase is $\tfrac13$ times $\tfrac23$ laid round a circle of radius one. No tie is shown between the lepton phase and the squared length at E12, or between either and the six gluon roots \mk{CRY-1603, CRY-1589}.
+
+\paragraph{What was tried for the phase}
+\begin{itemize}
+\item \textbf{The leptons' own counts.} In the tick's own labels the lepton doublet has counts $(15, 15)$ and the right-handed electron $(24, 6)$ in every generation, so a step between generations shifts nothing; in the older labels the electron's angle changes unevenly from generation to generation. Closed as tested: the phase does not come from the leptons' own counts along the level \mk{CRY-1514}.
+\item \textbf{Pooled counts of left with right.} In the older labels the electron of generation 1 with its right-handed partner pools to $(40, 20)$, shares a third and two thirds, exactly; so does the up quark of generation 4; 2 of 16 cells, moved off by the turns of four and three. In the tick's own labels none does. Kept as a lead. The fact to build on is another: a left and a right partner of one generation are never joined by a root, and all 96 joining roots cross generations \mk{CRY-1519}.
+\item \textbf{The other kinds, as a guide.} Fitting $\sqrt{m_k} = A\,(1 + r\cos(\delta + 2\pi k/3))$ to measured masses gives $r^2 = 1.99999(3)$, $\delta = 0.222225(6)$ for the charged leptons; $r^2 = 2.391(4)$, $\delta = 0.1096(6)$ for the down type and $3.093(2)$, $0.0745(2)$ for the up type, values that move with the scheme. Only the charged leptons fit amplitude $\sqrt2$ and angle $2/9$; the quarks fit no named angle \mk{CRY-1517}. Any count that steps equally across three generations fails the leptons by 55.6 per cent \mk{CRY-1555}.
+\end{itemize}
+\paragraph{The comparison with measurement}
+Set $\delta = 2/9$ and the amplitude $\sqrt2$. With $m_e = 0.51099895069$ MeV, $m_\mu = 105.6583755$ MeV and $m_\tau = 1776.93 \pm 0.09$ MeV \cite{pdg2026}:
+
+\begin{center}\begin{tabular}{lllp{0.5\linewidth}}\hline
+ratio & at $\delta = 2/9$ & measured & relative deviation \\ \hline
+$m_\mu/m_e$ & $206.770316$ & $206.768283$ & $9.8\times10^{-6}$ \\
+$m_\tau/m_\mu$ & $16.818047$ & $16.81769$ & $2.1\times10^{-5}$ \\
+$m_\tau/m_e$ & $3477.4728$ & $3477.365$ & $3.1\times10^{-5}$ \\
+\hline\end{tabular}\end{center}
+
+(computed at 30 digits) \mk{CRY-843}. This is a comparison with measurement, a guide: Brannen's observation that the charged-lepton masses in Koide's form have a phase close to $2/9$ \cite{brannen2006}. The theorems supply the form, not the value.
+
+The two ratios with the $\tau$ agree within the $\tau$ mass's error. The muon's does not:
+
+\begin{itemize}
+\item With the amplitude exactly $\sqrt2$, $m_\mu/m_e$ alone gives $\delta = 0.2222220471$, which is $1.75\times10^{-7}$ below $2/9$, a relative shortfall of $7.88\times10^{-7}$. Since $m_\mu/m_e$ is measured to about $2\times10^{-8}$, the deviation at amplitude $\sqrt2$ exactly is some 440 standard deviations \mk{CRY-843, CRY-709}.
+\item With the amplitude free, the three masses give $\delta = 2/9 + (2.5 \pm 6.3)\times10^{-6}$ and amplitude $1.414209 \pm 1.1\times10^{-5}$: nothing is detected, the error being the $\tau$'s \mk{CRY-843}.
+\item If the phase is exactly $2/9$ the muon needs an amplitude $\sqrt2\,(1 + \epsilon)$ with $\epsilon = -2.13\times10^{-7}$; then $Q = 2/3 - 1.42\times10^{-7}$ and $m_\tau = 1776.9665$ MeV. An amplitude below $\sqrt2$ stands against the exact $1/\sqrt2$ of the triangle \mk{CRY-1574}.
+\item Pole against running masses cannot supply the shortfall: the one-loop shift of $m_\mu/m_e$ is $1.86$ per cent, 1889 times the shift needed \mk{CRY-1574}.
+\item $2\alpha^3 = 7.77\times10^{-7}$, with $\alpha$ here the fine-structure constant, is close to the shortfall; it was found after the fact, a lead with no mechanism, and a match that close has a chance of about 9 to 17 per cent \mk{CRY-1574}.
+\end{itemize}
+So the 440 concerns $\delta = 2/9$ and the amplitude $\sqrt2$ together, not $\delta$ alone. A $\tau$ mass to about 2 keV, or the amplitude derived, would decide \mk{CRY-1574}.
+
+\textbf{Koide's relation and the $\tau$.} Koide's relation alone, with the electron and muon masses, gives $m_\tau = 1776.969$ MeV against the measured $1776.93 \pm 0.09$, 0.43 standard deviations \mk{CRY-843}. This does not use $2/9$; it is Koide's own prediction, and it checks the form and the amplitude, not the phase.
+
+Two negative results on integer ladders. Among the 4,495 triples of whole numbers $0 \le n_1 < n_2 < n_3 \le 30$ with $\ln(m_\mu/m_e) = c\,(n_2 - n_1)$ and $\ln(m_\tau/m_\mu) = c\,(n_3 - n_2)$, none is within three standard deviations of the measured masses, as expected for 0 of 100,000 random triples too; since the integer gaps are free up to 30 and one constant $c$ is fitted to the muon-electron gap, this is effectively one test of whether $d_2/d_1$ equals $0.52938$, and rationals with $d_1 + d_2 \le 30$ are spaced by about $10^{-3}$ near it, so the null result is built in. What it shows is that exact one-constant integer ladders do not fit to the data's precision; it is not a refutation of any mass law \mk{CRY-1378}. And the remainder read as a height through the modem does not carry the masses: the ratio of the two logarithmic steps is $1.889$ for the charged leptons, $1.299$ for the up type and $0.784$ for the down type, where equal steps need 1; with the unseen copy in the middle (two steps, then one) the best single constant gives ratios 226 and 15.0 against $206.8$ and $16.8$, 5.5 per cent off, and quarks 22 and 30 per cent; Koide's form with the remainder as the angle is degenerate, and the quarter turn puts a fourth charged lepton at 1 to 3 GeV. Excluded is mass as a fixed function of the remainder, through the modem's own maps with one constant; not excluded is a different constant for each kind \mk{CRY-1469}.
+
+\paragraph{The phase is the same for every observer}
+One reading was that the phase is $2/9$ divided by the Lorentz factor of the laboratory's speed against the cosmic background, which would account for the shortfall. It predicts a yearly swing of $1.5$ parts per million in $m_\mu/m_e$. Against published data, read at source by the record: the electron to proton mass ratio from atomic clocks through the year is steady to $(-7 \pm 72)\times10^{-18}$ where $1.28\times10^{-6}$ is predicted, which excludes any share of the swing in the electron by about ten orders of magnitude; and for the muon alone the storage ring's run values, where $+2.12$ parts per million is predicted between two runs and $-0.30 \pm 0.43$ is measured, stand $5.6$ standard deviations against (our re-reading of published run values, not a published search). Excluded as stated \mk{CRY-1571}.
+
+A factor common to all masses cancels in every ratio, but a phase that moved with the laboratory's speed would move the three leptons differently, by $d\ln m/d\ln\delta = -11.44$, $+1.03$, $-0.06$, and $m_\mu/m_e$ is itself a ratio within one laboratory. So all we measure being ratios, that reading is ruled out, and what survives is a phase counted for each event of the body, the same for every observer: a computed case, not a proof \mk{CRY-1574}.
+
+If a body's coupling acts on only a share $N$ of its steps, dealt exactly, a word of $n$ steps of which $p$ couple has rest phase $(p/n)\,m$ in any order. With $N = \alpha/\omega$, the clock of the section on the two counts, the three rest frequencies are $N m\sigma_j$, so their ratios, and Koide's relation, do not depend on the potential, for any $\Phi$ in $(-2, 2)$ (Lean) \mk{CRY-732}. That the coupling is dealt at the clock's rate and counted against the body's own steps is assumed \mk{CRY-779}.
+
+\paragraph{Which root joins two generations}
+The mixings $H_{ij}$ act on pairs of generations, and E8 has, on each pair of the four generations of the older labels, a neutral root with the Higgs's charges. Which of them joins a member of one generation to its mass partner in another depends on the kind (Lean) \mk{CRY-853, CRY-841}: for up-type quarks and neutrinos, generations $a$ and $b$ are joined through the root on the pair $\{a, b\}$ itself; for down-type quarks and charged leptons through the root on the other two, $\{c, d\}$. So the charged leptons' triangle runs on the three sides to the fourth generation. This is in the older labels; the same fact in the tick's own labels is the rule 'all five places once' of the section on five minus two. That the mixings $H_{ij}$ are hops along these roots is not shown \mk{CRY-841}.
+
+With amounts $h_0, h_1, h_2$ on the three sides the table is $M = 1 + Z + Z^\dagger$, $z_b = \tfrac{1}{\sqrt2}\bar u h_b$; its spectrum depends on $S = \sum_b |z_b|^2$ and $R = \mathrm{Re}(z_0z_1z_2)$ only, and with all three eigenvalues non-negative $Q = (3 + 2S)/9$ (exact). Equal amounts give the triangle above. Real amounts shared with the charged leptons that keep the electron must be equal (exact). Nothing fixes the amounts \mk{CRY-846, CRY-862}; what they give for the mixing is the section on mixing between generations.
+
+\paragraph{What is open}
+\begin{itemize}
+\item Why a product of shares, or a squared length, should act as a phase in radians; what joins the three appearances of $2/9$, and where it enters.
+\item Whether $\delta$ is exactly $2/9$: that depends on the amplitude. The shortfall $7.88\times10^{-7}$ at amplitude $\sqrt2$ has no cause in the structure.
+\item Why the amplitude is read at shares $(\tfrac12, \tfrac12)$ and the angle at $(\tfrac13, \tfrac23)$: two places for one object.
+\item That the coupling of the generations is the sum of three balanced mixings in a fixed order, and that a mass is the square of an eigenvalue: assumed.
+\item The quarks: mixing probabilities near $\tfrac35$ (down) and $\tfrac56$ (up) were read off by hand after the fact \mk{CRY-725}, and no named amplitude or angle fits them \mk{CRY-1517}.
+\item The overall scale of the masses, and every mass as a number. The next five sections take up what a mass is in the tick's own labels: a join of left to right through a root with the Higgs's charges, three generations as five places less two, the ten neutral roots as one slot, the up type, and two places as one. There the form $(r, r, 0)$ of the up type, the degenerate generations and the absence of a ladder are stated as they are; Koide's shape does not appear in those tables \mk{CRY-1629}.
+\end{itemize}
+
+\paragraph{What is shown, and what is not}
+Proved in Lean: the identity for three mixings round a triangle, with the sum of squares $2/3$ of the squared sum for every phase and the identity coefficient $n - 2$ round an $n$-gon \mk{L CRY-664} (not shown: that the coupling of the families is this sum, the value of $\delta$, and that a mass is the square of an eigenvalue); $Q = (1 + 2p)/3$, so that $2/3$ is $p = 1/2$, with the positivity window $|\delta| \le \pi/12$ at amplitude $\sqrt2$ \mk{L CRY-731, CRY-725}; the split of the highest root of E8 with product of shares $2/9$ \mk{L CRY-708}; the squared length $2/9$ at E12 and the share product of the class of counts $(10, 20)$ \mk{L CRY-1603, CRY-1589}; that no vector with rational coordinates in the plane of a triangle lattice has the angle $2/9$ radian, given that $\tan^2(2/9)$ is irrational \mk{L CRY-1604}; and which root joins which generations \mk{L CRY-853, CRY-841}. Proved in Lean, under the assumption that the coupling acts only at advancing steps dealt exactly at the lapse's frequency: that the ratios of the $\sigma_i$ do not depend on the potential \mk{L CRY-732}. Computed in digits, as a comparison with measurement (the phase put in, not derived): the ratios at $\delta = 2/9$, the muon's shortfall, the other kinds and the laboratory's speed \mk{D CRY-843, CRY-703, CRY-709, CRY-1517, CRY-1555, CRY-1571, CRY-1574}. Computed exactly: that the phase is not the charged leptons' own counts along the level \mk{C CRY-1513, CRY-1514, CRY-1519}. A reading, by hand and after the fact: the quarks' mixing probabilities \mk{R CRY-725}.
+
+Put in: that a body's meeting is dealt at the clock's frequency \mk{CRY-779}, and the readings of the walk that the number $\nu$ is the mass, that the tick count is the observer's time and that the lattice's own time is proper time \mk{CRY-780}. Also assumed are the physical readings recorded elsewhere, on three generations against a fourth copy, the Weinberg angle and its running at one loop, electroweak symmetry breaking with an unbroken photon, CP and the Peccei--Quinn anomaly, and the strong sector \mk{CRY-438}.
+
+What stays open is collected in the list above: why a share product acts as a phase (blank 29), the muon's shortfall (blank 64), and the quarks' amplitude and angle (blank 25).

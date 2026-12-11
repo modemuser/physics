@@ -1,0 +1,118 @@
+{
+  "num_orders": 256,
+  "order_30_all": {
+    "true": 256
+  },
+  "stable_A7_counts": {
+    "1": 256
+  },
+  "W_on_36_A7s_cycles": {
+    "(15, 15, 5, 1)": 256
+  },
+  "W_on_8_objects_cycles": {
+    "(5, 3)": 256
+  },
+  "W_on_10_objects_cycles": {
+    "(5, 3, 2)": 256
+  },
+  "b_in_objects": {
+    "(('3/2',), ('-5/2',))": 256
+  },
+  "gain_tick_histograms": {
+    "((-2, 1), (-1, 56), (0, 126), (1, 56), (2, 1))": 256
+  },
+  "gain_Wtheta_histograms": {
+    "((-2, 1), (-1, 56), (0, 126), (1, 56), (2, 1))": 256
+  },
+  "gamma_theta_pairings": {
+    "1": 256
+  },
+  "b_theta_pairings": {
+    "1": 96,
+    "-1": 160
+  },
+  "theta_in_objects_counts": {
+    "odd(FT,+,lvl=+1)": 160,
+    "odd(FT,-,lvl=+1)": 96
+  },
+  "Akind_equiv_classes_count": 2,
+  "outward_Wtheta_equiv_count": 96,
+  "outward_tick_equiv_count": 128,
+  "num_classes_Wtheta_on_objects": 2,
+  "num_classes_tick_on_objects": 2,
+  "classes_Wtheta_on_objects": [
+    {
+      "count": 160,
+      "b_theta_vals": [
+        -1
+      ],
+      "theta_types": [
+        "odd(FT,+,lvl=+1)"
+      ],
+      "sample_bts": [
+        "11111101",
+        "11111011",
+        "11111001"
+      ],
+      "is_outward_class": false
+    },
+    {
+      "count": 96,
+      "b_theta_vals": [
+        1
+      ],
+      "theta_types": [
+        "odd(FT,-,lvl=+1)"
+      ],
+      "sample_bts": [
+        "11111111",
+        "11111110",
+        "11111100"
+      ],
+      "is_outward_class": true
+    }
+  ],
+  "classes_tick_on_objects": [
+    {
+      "count": 128,
+      "b_theta_vals": [
+        -1,
+        1
+      ],
+      "theta_types": [
+        "odd(FT,+,lvl=+1)",
+        "odd(FT,-,lvl=+1)"
+      ],
+      "sample_bts": [
+        "11111110",
+        "11111101",
+        "11111100"
+      ],
+      "is_outward_class": false
+    },
+    {
+      "count": 128,
+      "b_theta_vals": [
+        -1,
+        1
+      ],
+      "theta_types": [
+        "odd(FT,+,lvl=+1)",
+        "odd(FT,-,lvl=+1)"
+      ],
+      "sample_bts": [
+        "11111111",
+        "11111000",
+        "11110100"
+      ],
+      "is_outward_class": true
+    }
+  ],
+  "outward_ref_meta": {
+    "bt16": "11111111",
+    "theta_in_objects": "odd(FT,-,lvl=+1)",
+    "gamma_theta": 1,
+    "b_theta": 1
+  },
+  "elapsed_s": 29.85
+}

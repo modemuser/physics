@@ -1,0 +1,9 @@
+# Run 2078 Lab Notes — Continuous SU(3)_c Mechanism for Z_{d^c} vs Z_L = I
+- **Setup**: Tested 224 tower operators (`Q_pkt`, `H_BASE`, `Q_CM/unit/Cinv`, `H_CM/unit`, `k_\pm k_\pm^T` for `N=9..38`) against target spacing `r = 0.36490` (`(0.5355, 0.0991, 10.091)`) in `0.92s` float64.
+- **L & SU(3) check**: `A_p(L) = 0.00e+00`, `max|dM_brk(L)| = 2.27e-13`. All 7 Casimirs pass 20-trial `V @ M_p @ V^H` (`rel_diff = 4.20e-14`), but `dM = M - sym_op(M)` fails pre-`W^{10}` `SU(3)` rotation (`rel_diff = 3.389`) because `sym_op` picks a fixed `Z_3`.
+- **Test A (`raw` vs `brk` Casimirs)**: Fully `SU(3)`-covariant `raw` `A_p` never reaches `0.36490` (closest `H_BASE_K8inv raw.|C3|^{1/3}` at `r=0.31396`). `brk` `dM` hits `0.36145` (`H_BASE_I+13J13 brk.op/nuc`, `err=+0.00346`) and `0.37206` (`Q_pkt_13 brk.|C3|^{1/3}`).
+- **Test A fit (`5p_A` / `E18`, NO separate `c_{25}`) — FAIL**:
+  - `x_0 = mean(x)` (`det=1`): `H_BASE_I+13J13 brk.nuc/3` gets `chi2=1231.82` (`max17=1.2185`, `tau/b=-30.4s`, `Z=[0.6693,0.1391,10.7438]`); `Q13 brk.|C3|^{1/3}` gets `chi2=1472.54` (`tau/b=-33.5s`); `K8inv raw.|C3|^{1/3}` gets `chi2=798.07` (`tau/b=-19.5s`). Freeing `tan(beta)` fixes `b/t` (`~0s`) but leaves `tau/b=-19.8..-33.7s` (`chi2>=791.17`); `E18` hits the same wall (`chi2>=780.90`).
+  - `x_0 = 0`: `chi2 >= 123,376.57` across all candidates (`243k..244k` for positive Casimirs).
+- **Test B (`6D` singlet `Tr_{col}/3 - L`) — FAIL**: Closest `Tr/3 - L` is `Q_pkt_38` (`r=0.63158`); `k_+ k_+^T(E_N)` gives `r=-lambda_N` (`-1.3159` at `E18`); `Q_unit_10 Tr/3 / L` (`r=0.34165`) spans only `[1.190..1.209]`.
+- **Failed prediction / bottleneck**: Even matching the non-arithmetic `0.3649` spacing, a `det=1` single exponential misses `det(Z_{d^c}) = c_{25} = 0.5355`, forcing a `+23%` overall `Y_d` shift that `tau/b` rejects at `-20..-34 sigma` (`unfixable by tan(beta)`).

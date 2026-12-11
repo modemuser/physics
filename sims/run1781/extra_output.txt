@@ -1,0 +1,83 @@
+order used (hub, base.py): mirrors applied in node order (1-based) [1, 2, 3, 9, 8, 7, 6, 5, 4] (9 = closing); one tick: (alpha,n) -> (W alpha, n + <alpha, theta>); thirty ticks: n -> n + <alpha, Tvec>
+  exact iia z=+1 S3 mf: up ['-478/2025', '-478/2025', '-478/2025'] opp ['-278/2025', '-278/2025', '-278/2025']; down ['-478/2025', '-478/2025', '-478/2025'] opp ['-278/2025', '-278/2025', '-278/2025']
+  exact iia z=+1 Su mf: up ['-1241/10800', '-1241/10800', '-1241/10800'] opp ['359/10800', '359/10800', '359/10800']; down ['-671/10800', '-671/10800', '-671/10800'] opp ['-1471/10800', '-1471/10800', '-1471/10800']
+  exact iia z=+1 Sd mf: up ['-671/10800', '-671/10800', '-671/10800'] opp ['-1471/10800', '-1471/10800', '-1471/10800']; down ['-1241/10800', '-1241/10800', '-1241/10800'] opp ['359/10800', '359/10800', '359/10800']
+  exact iia z=-1 S3 mf: up ['-1033573/30105712', '-11/155', '-1033573/30105712'] opp ['-6429925/30105712', '-51/155', '-6429925/30105712']; down ['-97908739/270951408', '-16742/195615', '-97908739/270951408'] opp ['-46968707/270951408', '9938/195615', '-46968707/270951408']
+  exact iia z=-1 S3 raw: up ['5417651/30105712', '-37/434', '5417651/30105712'] opp ['21299/30105712', '-149/434', '21299/30105712']; down ['-39847723/270951408', '13051/78246', '-39847723/270951408'] opp ['11092309/270951408', '3389/11178', '11092309/270951408']
+  exact iia z=-1 Su mf: up ['-214597/6947472', '147/1240', '-214597/6947472'] opp ['-804869/6947472', '-333/1240', '-804869/6947472']; down ['-4560/20677', '13481/1043280', '-4560/20677'] opp ['-834/20677', '-93239/1043280', '-834/20677']
+  exact iia z=-1 Su raw: up ['171841/3473736', '393/3472', '171841/3473736'] opp ['-123295/3473736', '-951/3472', '-123295/3473736']; down ['-324627/2315824', '5611/52164', '-324627/2315824'] opp ['92685/2315824', '275/52164', '92685/2315824']
+  exact iia z=-1 Sd mf: up ['1856887/361268544', '-213/1240', '1856887/361268544'] opp ['-16016137/361268544', '27/1240', '-16016137/361268544']; down ['-18236419/361268544', '-80449/1043280', '-18236419/361268544'] opp ['-32397059/361268544', '132991/1043280', '-32397059/361268544']
+  exact iia z=-1 Sd raw: up ['4412485/51609792', '-615/3472', '4412485/51609792'] opp ['13014371/361268544', '57/3472', '13014371/361268544']; down ['10794089/361268544', '1829/104328', '10794089/361268544'] opp ['-3366551/361268544', '23173/104328', '-3366551/361268544']
+  exact iib z=+1 S3 mf: up ['-478/2025', '-478/2025', '-478/2025'] opp ['-278/2025', '-278/2025', '-278/2025']; down ['-478/2025', '-478/2025', '-478/2025'] opp ['-278/2025', '-278/2025', '-278/2025']
+  exact iib z=+1 Su mf: up ['-1241/10800', '-1241/10800', '-1241/10800'] opp ['359/10800', '359/10800', '359/10800']; down ['-671/10800', '-671/10800', '-671/10800'] opp ['-1471/10800', '-1471/10800', '-1471/10800']
+  exact iib z=+1 Sd mf: up ['-671/10800', '-671/10800', '-671/10800'] opp ['-1471/10800', '-1471/10800', '-1471/10800']; down ['-1241/10800', '-1241/10800', '-1241/10800'] opp ['359/10800', '359/10800', '359/10800']
+  exact iib z=-1 S3 mf: up ['-19379257/150528560', '-683/2170', '-19379257/150528560'] opp ['-46361017/150528560', '-123/2170', '-46361017/150528560']; down ['-239254903/1354757040', '-1492/5589', '-239254903/1354757040'] opp ['-328620023/1354757040', '-5108/39123', '-328620023/1354757040']
+  exact iib z=-1 S3 raw: up ['-4305933/30105712', '-4/31', '-4305933/30105712'] opp ['-9702285/30105712', '4/31', '-9702285/30105712']; down ['-51721715/270951408', '14509/78246', '-51721715/270951408'] opp ['-69594739/270951408', '25181/78246', '-69594739/270951408']
+  exact iib z=-1 Su mf: up ['1086413/34737360', '-513/2170', '1086413/34737360'] opp ['-8481587/34737360', '327/2170', '-8481587/34737360']; down ['-403761/2894780', '-11009/208656', '-403761/2894780'] opp ['117879/2894780', '-32353/208656', '117879/2894780']
+  exact iib z=-1 Su raw: up ['11254/434217', '-579/3472', '11254/434217'] opp ['-15478/62031', '765/3472', '-15478/62031']; down ['-335415/2315824', '871/7452', '-335415/2315824'] opp ['81897/2315824', '761/52164', '81897/2315824']
+  exact iib z=-1 Sd mf: up ['-230906789/1806342720', '3/8680', '-230906789/1806342720'] opp ['3399053/258048960', '-1677/8680', '3399053/258048960']; down ['12691961/1806342720', '-30767/208656', '12691961/1806342720'] opp ['-402176519/1806342720', '1703/29808', '-402176519/1806342720']
+  exact iib z=-1 Sd raw: up ['-48116725/361268544', '243/3472', '-48116725/361268544'] opp ['2823307/361268544', '-429/3472', '2823307/361268544']; down ['603025/361268544', '2315/104328', '603025/361268544'] opp ['-82370671/361268544', '23659/104328', '-82370671/361268544']
+  conj check iia: max |c(conj z) - conj c(z)| = 0.0e+00
+  conj check iib: max |c(conj z) - conj c(z)| = 0.0e+00
+  conj check i: max |c(conj z) - conj c(z)| = 0.0e+00
+  conj check iii: max |c(conj z) - conj c(z)| = 0.0e+00
+  small kappa S3 kappa=0.01: Re c - c0 = const + mu f with mu = +0.017778 (by hand -0.005926), residual 6.0e-05; const +1.04e-02; Im c * kappa on the up sides [-0.05332 -0.05333 -0.05333]
+  small kappa S3 kappa=0.001: Re c - c0 = const + mu f with mu = +0.017778 (by hand -0.005926), residual 6.0e-07; const +1.04e-02; Im c * kappa on the up sides [-0.05333 -0.05333 -0.05333]
+  small kappa S3 kappa=0.0001: Re c - c0 = const + mu f with mu = +0.017778 (by hand -0.005926), residual 6.0e-09; const +1.04e-02; Im c * kappa on the up sides [-0.05333 -0.05333 -0.05333]
+  small kappa S4 kappa=0.01: Re c - c0 = const + mu f with mu = -0.000000 (by hand -0.000000), residual 4.8e-05; const -9.27e-08; Im c * kappa on the up sides [ 0.  0. -0.]
+  small kappa S4 kappa=0.001: Re c - c0 = const + mu f with mu = +0.000000 (by hand -0.000000), residual 4.8e-07; const -8.98e-10; Im c * kappa on the up sides [ 0. -0. -0.]
+  small kappa S4 kappa=0.0001: Re c - c0 = const + mu f with mu = +0.000000 (by hand -0.000000), residual 4.8e-09; const -9.50e-10; Im c * kappa on the up sides [ 0. -0. -0.]
+  small kappa Su kappa=0.01: Re c - c0 = const + mu f with mu = -0.000000 (by hand +0.000000), residual 4.9e-05; const +1.94e-03; Im c * kappa on the up sides [-0.  0.  0.]
+  small kappa Su kappa=0.001: Re c - c0 = const + mu f with mu = -0.000000 (by hand +0.000000), residual 4.9e-07; const +1.94e-03; Im c * kappa on the up sides [-0.  0.  0.]
+  small kappa Su kappa=0.0001: Re c - c0 = const + mu f with mu = +0.000000 (by hand +0.000000), residual 4.9e-09; const +1.94e-03; Im c * kappa on the up sides [-0. -0.  0.]
+  small kappa Sd kappa=0.01: Re c - c0 = const + mu f with mu = +0.013332 (by hand -0.004444), residual 3.1e-05; const +3.69e-02; Im c * kappa on the up sides [-0.03999 -0.04    -0.04001]
+  small kappa Sd kappa=0.001: Re c - c0 = const + mu f with mu = +0.013333 (by hand -0.004444), residual 3.1e-07; const +3.69e-02; Im c * kappa on the up sides [-0.04 -0.04 -0.04]
+  small kappa Sd kappa=0.0001: Re c - c0 = const + mu f with mu = +0.013333 (by hand -0.004444), residual 3.1e-09; const +3.69e-02; Im c * kappa on the up sides [-0.04 -0.04 -0.04]
+  z = 1, rule i, S3: up [-0.06842 -0.04874 -0.13527] dn [-0.28945 -0.26144 -0.31236]; spread up 0.608 dn 0.091
+       [Koide both|B modulus hop] (0.3818, 0.1655, 0.02195) score 3.70
+       [Koide both|C real hop] (0.3818, 0.1655, 0.02195) score 3.70
+       [quark fits|B modulus hop] (0.4405, 0.1497, 0.02505) score 3.88
+       [quark fits|C real hop] (0.4405, 0.1497, 0.02505) score 3.88
+  z = 1, rule i, Su: up [ 0.10129  0.16606 -0.01448] dn [-0.20902 -0.14871 -0.2183 ]; spread up 1.172 dn 0.225
+       [Koide both|B modulus hop] (0.7374, 0.2782, 0.14544) score 6.77
+       [Koide both|C real hop] (0.7575, 0.3327, 0.19170) score 7.26
+       [quark fits|B modulus hop] (0.8789, 0.2256, 0.15419) score 6.80
+       [quark fits|C real hop] (0.8702, 0.2660, 0.19757) score 7.20
+  z = 1, rule i, Sd: up [-0.15786 -0.20261 -0.08694] dn [-0.03753 -0.07396 -0.01646]; spread up 0.417 dn 0.734
+       [Koide both|B modulus hop] (0.1701, 0.1266, 0.02485) score 3.31
+       [Koide both|C real hop] (0.1701, 0.1266, 0.02485) score 3.31
+       [quark fits|B modulus hop] (0.1282, 0.1223, 0.02653) score 3.63
+       [quark fits|C real hop] (0.1282, 0.1223, 0.02653) score 3.63
+  z = 1, rule iii, S3: up [-0.20235 -0.18667 -0.19247] dn [-0.22926 -0.20568 -0.20235]; spread up 0.044 dn 0.079
+       [Koide both|B modulus hop] (0.0550, 0.0120, 0.00365) score 2.65
+       [Koide both|C real hop] (0.0550, 0.0120, 0.00365) score 2.65
+       [quark fits|B modulus hop] (0.0913, 0.0103, 0.00438) score 2.45
+       [quark fits|C real hop] (0.0913, 0.0103, 0.00438) score 2.45
+  z = 1, rule iii, Su: up [-0.07083 -0.04083 -0.07083] dn [-0.0825  -0.0725  -0.07083]; spread up 0.329 dn 0.096
+       [Koide both|B modulus hop] (0.3229, 0.0681, 0.04221) score 3.30
+       [Koide both|C real hop] (0.3229, 0.0681, 0.04221) score 3.30
+       [quark fits|B modulus hop] (0.5123, 0.0322, 0.05734) score 3.80
+       [quark fits|C real hop] (0.5123, 0.0322, 0.05734) score 3.80
+  z = 1, rule iii, Sd: up [-0.07815 -0.09917 -0.07074] dn [-0.09426 -0.07269 -0.07815]; spread up 0.199 dn 0.154
+       [Koide both|B modulus hop] (0.3637, 0.0906, 0.01224) score 2.47
+       [Koide both|C real hop] (0.3637, 0.0906, 0.01224) score 2.47
+       [quark fits|B modulus hop] (0.6531, 0.0796, 0.01055) score 2.78
+       [quark fits|C real hop] (0.6531, 0.0796, 0.01055) score 2.78
+  colour-blind? iia z=1: max over roots |c(s v) - c(v)| = 1.22e-15 (on the Higgs-shaped: 0.0e+00)
+  colour-blind? iia kappa=2/3: max over roots |c(s v) - c(v)| = 1.28e-01 (on the Higgs-shaped: 0.0e+00)
+  colour-blind? iib z=1: max over roots |c(s v) - c(v)| = 1.22e-15 (on the Higgs-shaped: 0.0e+00)
+  colour-blind? iib kappa=2/3: max over roots |c(s v) - c(v)| = 2.05e-01 (on the Higgs-shaped: 0.0e+00)
+  colour-blind? i z=1: max over roots |c(s v) - c(v)| = 2.09e-01 (on the Higgs-shaped: 0.0e+00)
+  colour-blind? i kappa=2/3: max over roots |c(s v) - c(v)| = 7.94e-02 (on the Higgs-shaped: 0.0e+00)
+  colour-blind? iii z=1: max over roots |c(s v) - c(v)| = 2.95e-02 (on the Higgs-shaped: 0.0e+00)
+  colour-blind? iii kappa=2/3: max over roots |c(s v) - c(v)| = 4.98e-02 (on the Higgs-shaped: 0.0e+00)
+  one-scale fit [Koide both|A complex hop]: no t in (0, 12) gives |V_us| = 0.225 (max 0.129)
+  one-scale fit [Koide both|B modulus hop]: no t in (0, 12) gives |V_us| = 0.225 (max 0.115)
+  one-scale fit [Koide both|B modulus whole]: no t in (0, 12) gives |V_us| = 0.225 (max 0.104)
+  one-scale fit [Koide both|C real hop]: no t in (0, 12) gives |V_us| = 0.225 (max 0.114)
+  one-scale fit [Koide both|C real whole]: no t in (0, 12) gives |V_us| = 0.225 (max 0.106)
+  one-scale fit [quark fits|A complex hop]: no t in (0, 12) gives |V_us| = 0.225 (max 0.203)
+  one-scale fit [quark fits|B modulus hop]: no t in (0, 12) gives |V_us| = 0.225 (max 0.199)
+  one-scale fit [quark fits|B modulus whole]: no t in (0, 12) gives |V_us| = 0.225 (max 0.176)
+  one-scale fit [quark fits|C real hop]: no t in (0, 12) gives |V_us| = 0.225 (max 0.200)
+  one-scale fit [quark fits|C real whole]: no t in (0, 12) gives |V_us| = 0.225 (max 0.180)

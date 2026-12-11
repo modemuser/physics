@@ -1,0 +1,698 @@
+{
+ "engine_is_core": true,
+ "five_places": [
+  [
+   -1,
+   -2,
+   -3,
+   -5,
+   -4,
+   -3,
+   -2,
+   -1
+  ],
+  [
+   -1,
+   -2,
+   -2,
+   -4,
+   -3,
+   -2,
+   -1,
+   0
+  ],
+  [
+   -1,
+   -1,
+   -2,
+   -3,
+   -2,
+   -1,
+   0,
+   0
+  ],
+  [
+   0,
+   -1,
+   -1,
+   -2,
+   -1,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ "kind_is_sign_of_sigma": {
+  "proton": 1,
+  "neutron": -1
+ },
+ "changer_products": {
+  "with_protons": [
+   1
+  ],
+  "with_neutrons": [
+   -1
+  ],
+  "c_is": "+u2"
+ },
+ "changer_is_u2": true,
+ "join": {
+  "5": {
+   "sets": 1,
+   "joiners": [
+    [
+     6,
+     1
+    ]
+   ]
+  },
+  "6": {
+   "sets": 6,
+   "joiners": [
+    [
+     3,
+     6
+    ]
+   ]
+  },
+  "7": {
+   "sets": 9,
+   "joiners": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     6
+    ]
+   ]
+  },
+  "8": {
+   "sets": 2,
+   "joiners": [
+    [
+     0,
+     2
+    ]
+   ]
+  }
+ },
+ "classes": {
+  "5": [
+   {
+    "sets": 1,
+    "profile": {
+     "(0, 0)": 8,
+     "(0, 1)": 30,
+     "(0, 2)": 30,
+     "(0, 3)": 20,
+     "(0, 4)": 15,
+     "(0, 5)": 6,
+     "(1, 0)": 30,
+     "(1, 1)": 20,
+     "(2, 0)": 30,
+     "(3, 0)": 20,
+     "(4, 0)": 15,
+     "(5, 0)": 6,
+     "opp": 5,
+     "place": 5
+    }
+   }
+  ],
+  "6": [
+   {
+    "sets": 6,
+    "profile": {
+     "(0, 0)": 2,
+     "(0, 1)": 18,
+     "(0, 2)": 30,
+     "(0, 3)": 20,
+     "(0, 4)": 15,
+     "(0, 5)": 12,
+     "(0, 6)": 3,
+     "(1, 0)": 18,
+     "(1, 1)": 30,
+     "(2, 0)": 30,
+     "(3, 0)": 20,
+     "(4, 0)": 15,
+     "(5, 0)": 12,
+     "(6, 0)": 3,
+     "opp": 6,
+     "place": 6
+    }
+   }
+  ],
+  "7": [
+   {
+    "sets": 6,
+    "profile": {
+     "(0, 1)": 7,
+     "(0, 2)": 21,
+     "(0, 3)": 35,
+     "(0, 5)": 21,
+     "(0, 6)": 7,
+     "(0, 7)": 1,
+     "(1, 0)": 7,
+     "(1, 1)": 42,
+     "(2, 0)": 21,
+     "(3, 0)": 35,
+     "(5, 0)": 21,
+     "(6, 0)": 7,
+     "(7, 0)": 1,
+     "opp": 7,
+     "place": 7
+    }
+   },
+   {
+    "sets": 3,
+    "profile": {
+     "(0, 0)": 2,
+     "(0, 2)": 42,
+     "(0, 4)": 35,
+     "(0, 6)": 14,
+     "(1, 1)": 42,
+     "(2, 0)": 42,
+     "(4, 0)": 35,
+     "(6, 0)": 14,
+     "opp": 7,
+     "place": 7
+    }
+   }
+  ],
+  "8": [
+   {
+    "sets": 2,
+    "profile": {
+     "(0, 3)": 56,
+     "(0, 6)": 28,
+     "(1, 1)": 56,
+     "(3, 0)": 56,
+     "(6, 0)": 28,
+     "opp": 8,
+     "place": 8
+    }
+   }
+  ]
+ },
+ "three_fillers": {
+  "5": 20,
+  "6": 20,
+  "7 (the six sevens inside an eight)": 35,
+  "7 (the three sevens with no eighth)": 0,
+  "8": 56
+ },
+ "grading": "grade = <a, w>, w conjugate to the fundamental weight of node 2 (Bourbaki), the node whose removal leaves A7; grades -3..3",
+ "sorting_on_eight": {
+  "movers": 56,
+  "fill3": 56,
+  "against3": 56,
+  "fill6": 28,
+  "against6": 28,
+  "places": 8,
+  "opposites": 8
+ },
+ "sums": {
+  "pairs_to_six_fillers": 280,
+  "triples_to_places_unordered": 840,
+  "triples_as_probe_counts": 529
+ },
+ "closure_by_brackets": {
+  "5": [
+   {
+    "reached": 72,
+    "orthogonal_roots": 6,
+    "is_full_orthogonal_complement": true,
+    "sets": 1
+   }
+  ],
+  "6": [
+   {
+    "reached": 72,
+    "orthogonal_roots": 6,
+    "is_full_orthogonal_complement": true,
+    "sets": 6
+   }
+  ],
+  "7": [
+   {
+    "reached": 126,
+    "orthogonal_roots": 2,
+    "is_full_orthogonal_complement": true,
+    "sets": 6
+   },
+   {
+    "reached": 0,
+    "orthogonal_roots": 0,
+    "is_full_orthogonal_complement": false,
+    "sets": 3
+   }
+  ],
+  "8": [
+   {
+    "reached": 240,
+    "orthogonal_roots": 0,
+    "is_full_orthogonal_complement": true,
+    "sets": 2
+   }
+  ]
+ },
+ "tick": {
+  "ring_of_six": true,
+  "eights_exchanged_each_tick": true,
+  "two_ticks_turn_the_three": true,
+  "frames_a_day_five": -6,
+  "frames_a_day_six": -5
+ },
+ "kinds": [
+  {
+   "proton": {
+    "(3, 0)": 10
+   },
+   "neutron": {
+    "(6, 0)": 10
+   },
+   "electron": {
+    "(0, 3)": 10
+   },
+   "neutrino": {
+    "(0, 6)": 10
+   },
+   "changer": {
+    "(0, 3)": 1,
+    "(3, 0)": 1
+   }
+  },
+  {
+   "proton": {
+    "(6, 0)": 10
+   },
+   "neutron": {
+    "(3, 0)": 10
+   },
+   "electron": {
+    "(0, 6)": 10
+   },
+   "neutrino": {
+    "(0, 3)": 10
+   },
+   "changer": {
+    "(3, 0)": 1,
+    "(0, 3)": 1
+   }
+  }
+ ],
+ "series": {
+  "values_m2_to_9": [
+   2,
+   6,
+   14,
+   28,
+   50,
+   82,
+   126,
+   184
+  ],
+  "named_by_places_n1_to_8": [
+   2,
+   6,
+   14,
+   28,
+   50,
+   82,
+   126,
+   184
+  ],
+  "at_eight": "184 = 240 - 56",
+  "at_five": "50 = 2 (5 places + 10 + 10 nucleon roots)"
+ },
+ "two_126s_share": 70,
+ "m_minus_1_candidates": {
+  "5": {
+   "class sizes by (fill, against)": [
+    5,
+    6,
+    8,
+    15,
+    20,
+    30
+   ],
+   "rank of the movers": 4,
+   "rank of the places": 5,
+   "rank of the three-fillers": 6,
+   "joiners left": 6,
+   "rings of the tick met by the places": 1,
+   "roots that fill exactly 1, 2, 3, ... places (none against)": [
+    30,
+    30,
+    20,
+    15,
+    6
+   ],
+   "rings met by the three-fillers": 2,
+   "rings met by the movers": 4,
+   "distinct day sums f of the three-fillers": [
+    -3
+   ],
+   "distinct f of the movers": [
+    0
+   ],
+   "sum of f over the places": -30,
+   "sum of f over the three-fillers": -60,
+   "three-fillers with f = 0, -1, -2, -3": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "three-fillers kept as three-fillers by one tick": 20,
+   "three-fillers with product 0 with every joiner left": 0,
+   "three-fillers by sigma -2..2": [
+    0,
+    10,
+    0,
+    10,
+    0
+   ],
+   "ring-of-six members that are places": 0,
+   "ring-of-six members with product 0 with some added place": 0,
+   "frames of the stack a day crossed by the places, |f| distinct": [
+    6
+   ],
+   "places stepping a frame on a given tick (min, max over the 30)": [
+    1,
+    1
+   ],
+   "_hits": [
+    "class sizes by (fill, against)",
+    "rank of the movers",
+    "rings met by the movers"
+   ]
+  },
+  "6": {
+   "class sizes by (fill, against)": [
+    2,
+    3,
+    6,
+    12,
+    15,
+    18,
+    20,
+    30
+   ],
+   "rank of the movers": 5,
+   "rank of the places": 6,
+   "rank of the three-fillers": 6,
+   "joiners left": 3,
+   "rings of the tick met by the places": 2,
+   "roots that fill exactly 1, 2, 3, ... places (none against)": [
+    18,
+    30,
+    20,
+    15,
+    12,
+    3
+   ],
+   "rings met by the three-fillers": 4,
+   "rings met by the movers": 6,
+   "distinct day sums f of the three-fillers": [
+    -3,
+    -2
+   ],
+   "distinct f of the movers": [
+    -1,
+    0,
+    1
+   ],
+   "sum of f over the places": -35,
+   "sum of f over the three-fillers": -50,
+   "three-fillers with f = 0, -1, -2, -3": [
+    0,
+    0,
+    10,
+    10
+   ],
+   "three-fillers kept as three-fillers by one tick": 0,
+   "three-fillers with product 0 with every joiner left": 0,
+   "three-fillers by sigma -2..2": [
+    0,
+    0,
+    10,
+    10,
+    0
+   ],
+   "ring-of-six members that are places": 1,
+   "ring-of-six members with product 0 with some added place": 2,
+   "frames of the stack a day crossed by the places, |f| distinct": [
+    5,
+    6
+   ],
+   "places stepping a frame on a given tick (min, max over the 30)": [
+    1,
+    2
+   ],
+   "_hits": [
+    "rank of the movers",
+    "three-fillers with f = 0, -1, -2, -3",
+    "three-fillers by sigma -2..2",
+    "frames of the stack a day crossed by the places, |f| distinct"
+   ]
+  },
+  "7": {
+   "class sizes by (fill, against)": [
+    1,
+    7,
+    21,
+    35,
+    42
+   ],
+   "rank of the movers": 6,
+   "rank of the places": 7,
+   "rank of the three-fillers": 7,
+   "joiners left": 1,
+   "rings of the tick met by the places": 2,
+   "roots that fill exactly 1, 2, 3, ... places (none against)": [
+    7,
+    21,
+    35,
+    0,
+    21,
+    7,
+    1
+   ],
+   "rings met by the three-fillers": 5,
+   "rings met by the movers": 8,
+   "distinct day sums f of the three-fillers": [
+    -3,
+    -2,
+    -1
+   ],
+   "distinct f of the movers": [
+    -1,
+    0,
+    1
+   ],
+   "sum of f over the places": -40,
+   "sum of f over the three-fillers": -75,
+   "three-fillers with f = 0, -1, -2, -3": [
+    0,
+    5,
+    20,
+    10
+   ],
+   "three-fillers kept as three-fillers by one tick": 10,
+   "three-fillers with product 0 with every joiner left": 35,
+   "three-fillers by sigma -2..2": [
+    0,
+    5,
+    20,
+    10,
+    0
+   ],
+   "ring-of-six members that are places": 2,
+   "ring-of-six members with product 0 with some added place": 3,
+   "frames of the stack a day crossed by the places, |f| distinct": [
+    5,
+    6
+   ],
+   "places stepping a frame on a given tick (min, max over the 30)": [
+    1,
+    3
+   ],
+   "_hits": [
+    "rank of the movers",
+    "frames of the stack a day crossed by the places, |f| distinct"
+   ]
+  },
+  "7 (a seven with no eighth)": {
+   "class sizes by (fill, against)": [
+    2,
+    7,
+    14,
+    35,
+    42
+   ],
+   "rank of the movers": 6,
+   "rank of the places": 7,
+   "rank of the three-fillers": 0,
+   "joiners left": 0,
+   "rings of the tick met by the places": 2,
+   "roots that fill exactly 1, 2, 3, ... places (none against)": [
+    0,
+    42,
+    0,
+    35,
+    0,
+    14,
+    0
+   ],
+   "rings met by the three-fillers": 0,
+   "rings met by the movers": 7,
+   "distinct day sums f of the three-fillers": [],
+   "distinct f of the movers": [
+    -1,
+    0,
+    1
+   ],
+   "sum of f over the places": -40,
+   "sum of f over the three-fillers": 0,
+   "three-fillers with f = 0, -1, -2, -3": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "three-fillers kept as three-fillers by one tick": 0,
+   "three-fillers with product 0 with every joiner left": 0,
+   "three-fillers by sigma -2..2": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ring-of-six members that are places": 2,
+   "ring-of-six members with product 0 with some added place": 4,
+   "frames of the stack a day crossed by the places, |f| distinct": [
+    5,
+    6
+   ],
+   "places stepping a frame on a given tick (min, max over the 30)": [
+    2,
+    2
+   ],
+   "_hits": [
+    "rank of the movers",
+    "frames of the stack a day crossed by the places, |f| distinct"
+   ]
+  },
+  "8": {
+   "class sizes by (fill, against)": [
+    8,
+    28,
+    56
+   ],
+   "rank of the movers": 7,
+   "rank of the places": 8,
+   "rank of the three-fillers": 8,
+   "joiners left": 0,
+   "rings of the tick met by the places": 2,
+   "roots that fill exactly 1, 2, 3, ... places (none against)": [
+    0,
+    0,
+    56,
+    0,
+    0,
+    28,
+    0,
+    0
+   ],
+   "rings met by the three-fillers": 6,
+   "rings met by the movers": 8,
+   "distinct day sums f of the three-fillers": [
+    -3,
+    -2,
+    -1,
+    0
+   ],
+   "distinct f of the movers": [
+    -1,
+    0,
+    1
+   ],
+   "sum of f over the places": -45,
+   "sum of f over the three-fillers": -105,
+   "three-fillers with f = 0, -1, -2, -3": [
+    1,
+    15,
+    30,
+    10
+   ],
+   "three-fillers kept as three-fillers by one tick": 30,
+   "three-fillers with product 0 with every joiner left": 56,
+   "three-fillers by sigma -2..2": [
+    1,
+    15,
+    30,
+    10,
+    0
+   ],
+   "ring-of-six members that are places": 3,
+   "ring-of-six members with product 0 with some added place": 3,
+   "frames of the stack a day crossed by the places, |f| distinct": [
+    5,
+    6
+   ],
+   "places stepping a frame on a given tick (min, max over the 30)": [
+    2,
+    3
+   ],
+   "_hits": [
+    "rank of the movers"
+   ]
+  }
+ },
+ "m_minus_1_candidates_all_m": [
+  "rank of the movers"
+ ],
+ "uniqueness": {
+  "fives": 483840,
+  "one_orbit_of_the_weyl_group": true,
+  "stabiliser": 1440,
+  "eights": 17280,
+  "nines": 0,
+  "eights_through_each_five": 2,
+  "fives_kept_by_the_tick": 2
+ },
+ "literal_order": {
+  "rings_of_five_with_product_1": 2,
+  "day_sum_five": [
+   -6
+  ],
+  "day_sum_six": [
+   -5
+  ],
+  "six_one_ring": true,
+  "neighbours_0": true,
+  "others_1": true,
+  "sets": [
+   6,
+   9,
+   2,
+   0
+  ],
+  "eights_exchanged": true,
+  "same_five_as_standard": false
+ },
+ "seconds": 4.9
+}

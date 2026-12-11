@@ -1,0 +1,3 @@
+=== Q6: TheLimitOnTheQueue (alpha -> 0 stalling vs Bragg turn-back) ===
+Light (m=0): norm_drift=3.8e-15, j_min=40.00, j_final=40.00, p_in_horizon_queue(j=40)=1.0000, p_reflected(R)=0.00e+00, turned_back=False
+Massive (m=0.7): norm_drift=1.5e-13, j_min=170.35 (pred j_turn=97.34), N_min=0.3910 (pred N_turn=0.1720), j_final=194.83 at t=22000, p_in_horizon_queue=1.1545e-04, turned_back=True

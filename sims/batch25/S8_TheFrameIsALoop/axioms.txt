@@ -1,0 +1,5 @@
+'Physics.Attach.Batch25.TheFrameIsALoop.frame_loop_pow_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheFrameIsALoop.loop120_sq_bounds_on_rl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheFrameIsALoop.loop120_sq_on_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheFrameIsALoop.tick_sum_sq_120' depends on axioms: [propext]
+'Physics.Attach.Batch25.TheFrameIsALoop.tick_sum_sq_120_at' depends on axioms: [propext, Quot.sound]

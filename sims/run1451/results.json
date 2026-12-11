@@ -1,0 +1,91 @@
+{
+ "A": {
+  "1": {
+   "starts": 16,
+   "violations": 0,
+   "outputs_nothing_histogram": {
+    "0": 8,
+    "3": 8
+   },
+   "three_nothing": 8,
+   "of_them_three_equal_one_minus": 8,
+   "of_them_the_lit_link_saturated": 8
+  },
+  "2": {
+   "starts": 256,
+   "violations": 0,
+   "outputs_nothing_histogram": {
+    "0": 136,
+    "2": 96,
+    "3": 8,
+    "4": 16
+   },
+   "three_nothing": 8,
+   "of_them_three_equal_one_minus": 8,
+   "of_them_the_lit_link_saturated": 8
+  },
+  "3": {
+   "starts": 4096,
+   "violations": 0,
+   "outputs_nothing_histogram": {
+    "0": 2144,
+    "1": 864,
+    "2": 432,
+    "3": 656
+   },
+   "three_nothing": 656,
+   "of_them_three_equal_one_minus": 656,
+   "of_them_the_lit_link_saturated": 8
+  },
+  "4": {
+   "starts": 65536,
+   "violations": 0,
+   "outputs_nothing_histogram": {
+    "0": 37512,
+    "1": 9216,
+    "2": 15456,
+    "3": 2056,
+    "4": 1296
+   },
+   "three_nothing": 2056,
+   "of_them_three_equal_one_minus": 2056,
+   "of_them_the_lit_link_saturated": 8
+  }
+ },
+ "A_W1": {
+  "all alike: sizes (2, 2, 2, 2)": 2,
+  "three and one: sizes (0, 0, 0, 4)": 8,
+  "two and two: sizes (2, 2, 2, 2)": 6
+ },
+ "B": {
+  "1,2": {
+   "starts": 8,
+   "kept": 0
+  },
+  "2,4": {
+   "starts": 64,
+   "kept": 12
+  },
+  "2,3": {
+   "starts": 32,
+   "kept": 0
+  },
+  "1,3": {
+   "starts": 16,
+   "kept": 0
+  }
+ },
+ "B_example": "one nought (share 1) with nothing (0,1): two outputs of count 1 on 3 wires: total 2/3",
+ "C": {
+  "gate_address_pairs": 1024,
+  "absent_on_nothing": 88,
+  "of_them_fire_at_bright_both_open": 0,
+  "of_them_fire_anywhere_with_a_source": 0,
+  "by_gate": {
+   "((0, 0, 0, 0), False, False)": 64,
+   "((0, 0, 1, 0), False, False)": 8,
+   "((0, 1, 0, 0), False, False)": 8,
+   "((0, 1, 1, 0), False, False)": 8
+  }
+ }
+}

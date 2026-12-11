@@ -1,0 +1,230 @@
+=== ITEM 0. The coordinator's argument, step by step ===
+places: tick {'4': 'X', 'X': '1', '1': '2', '2': '3', '3': '4'} | turn of three {'4': '4', 'X': 'X', '1': '2', '2': '3', '3': '1'} | turn of four {'4': '3', 'X': 'X', '1': '4', '2': '1', '3': '2'}
+T1 counts (class, number of places, label type): {('ten', 1, '1'): 100, ('five', 2, '2'): 100, ('gauge', 0, '-'): 20, ('mover', 2, 'r'): 20}
+T1 kinds: {'Q': 30, 'd^c': 30, 'Lbar': 20, 'ubar(u)': 15, 'X': 12, 'Qbar': 30, 'dbar': 30, 'gluon': 6, 'e^c': 5, 'nu^c/singlet': 20, 'L': 20, 'W': 2, 'u^c': 15, 'ebar': 5}
+T1 product of two roots = sum of products of gauge and place weights: plain True  centred True
+T1 weight vectors by class: gauge weights (sorted) and place weights (sorted):
+    ten {(('-3/5', '-3/5', '2/5', '2/5', '2/5'), ('-4/5', '1/5', '1/5', '1/5', '1/5')): 50, (('-2/5', '-2/5', '-2/5', '3/5', '3/5'), ('-1/5', '-1/5', '-1/5', '-1/5', '4/5')): 50}
+    five {(('-1/5', '-1/5', '-1/5', '-1/5', '4/5'), ('-3/5', '-3/5', '2/5', '2/5', '2/5')): 50, (('-4/5', '1/5', '1/5', '1/5', '1/5'), ('-2/5', '-2/5', '-2/5', '3/5', '3/5')): 50}
+    mover {(('0', '0', '0', '0', '0'), ('-1', '0', '0', '0', '1')): 20}
+    gauge {(('-1', '0', '0', '0', '1'), ('0', '0', '0', '0', '0')): 20}
+T1 ten-type roots per (place, sign): {('4', -1): 10, ('3', 1): 10, ('X', -1): 10, ('2', 1): 10, ('1', -1): 10, ('1', 1): 10, ('2', -1): 10, ('X', 1): 10, ('3', -1): 10, ('4', 1): 10}
+T1 five-type roots per (pair, sign): {'{4,X}-': 5, '{2,3}+': 5, '{1,4}-': 5, '{1,X}-': 5, '{1,3}+': 5, '{2,4}-': 5, '{3,X}+': 5, '{1,2}+': 5, '{2,X}-': 5, '{3,4}+': 5, '{3,4}-': 5, '{2,X}+': 5, '{1,2}-': 5, '{3,X}-': 5, '{2,4}+': 5, '{1,3}-': 5, '{1,X}+': 5, '{1,4}+': 5, '{2,3}-': 5, '{4,X}+': 5}
+T1 sign of the place label by kind: {('Q', -1): 30, ('d^c', -1): 30, ('Lbar', 1): 20, ('ubar(u)', 1): 15, ('Qbar', 1): 30, ('dbar', 1): 30, ('e^c', -1): 5, ('L', -1): 20, ('u^c', -1): 15, ('ebar', 1): 5}
+T2 doublet roots on each pair: all pairs carry {L 0, L -1, Lbar 0, Lbar +1} once: True 40
+T2 a five-bar on a pair = 3 d^c + 2 L, same sign of label: True  the L on a pair differ from each d^c on it by an X or gauge root: {'X': 60}
+T3 closed triples a + b + c = 0 among the 240: 2240
+    (('five', 'five', 'gauge'), 'same places') 200
+    (('five', 'five', 'mover'), 'pairs share one place, the mover joins the other two') 300
+    (('five', 'five', 'ten'), 'all five places, each once') 600
+    (('five', 'ten', 'ten'), 'five on the pair of the two tens') 600
+    (('gauge', 'gauge', 'gauge'), 'gauge only') 20
+    (('gauge', 'ten', 'ten'), 'same places') 300
+    (('mover', 'mover', 'mover'), 'triangle on three places') 20
+    (('mover', 'ten', 'ten'), "tens at the mover's two places") 200
+T3 triples holding a colourless doublet, by kinds:
+    (('L', 'L', 'e^c'), 'all five places, each once') 30
+    (('L', 'Lbar', 'W'), 'same places') 20
+    (('L', 'Lbar', 'nu^c/singlet'), 'pairs share one place, the mover joins the other two') 120
+    (('L', 'Q', 'd^c'), 'all five places, each once') 180
+    (('L', 'Qbar', 'ubar(u)'), 'five on the pair of the two tens') 120
+    (('L', 'X', 'dbar'), 'same places') 60
+    (('Lbar', 'Lbar', 'ebar'), 'all five places, each once') 30
+    (('Lbar', 'Q', 'u^c'), 'five on the pair of the two tens') 120
+    (('Lbar', 'Qbar', 'dbar'), 'all five places, each once') 180
+    (('Lbar', 'X', 'd^c'), 'same places') 60
+T4 e: joins 30; per joining root (kind, joins, distinct (left place, right place)): {('L', 3, 3): 10}
+T4 d: joins 90; per joining root (kind, joins, distinct (left place, right place)): {('L', 9, 3): 10}
+T4 u: joins 60; per joining root (kind, joins, distinct (left place, right place)): {('Lbar', 6, 2): 10}
+T4 nu: joins 60; per joining root (kind, joins, distinct (left place, right place)): {('Lbar', 6, 6): 10}
+T4 example, the charged-lepton joins of the root on {4,X}: (L charged, e^c, joiner): [('{1,2}-', '{3}-', '{4,X}-'), ('{1,3}-', '{2}-', '{4,X}-'), ('{2,3}-', '{1}-', '{4,X}-')]
+T4 up-type joins of the root on {4,X}: [('{4}-', '{X}-', '{4,X}+'), ('{X}-', '{4}-', '{4,X}+')]
+T4 does a ten at k ever join a five-bar whose pair holds k: False
+T5 orbits of the tick on the ten pairs: [['{1,2}', '{1,X}', '{2,3}', '{3,4}', '{4,X}'], ['{1,3}', '{1,4}', '{2,4}', '{2,X}', '{3,X}']]
+T5 orbits of the turn of three on the ten pairs: [['{1,2}', '{1,3}', '{2,3}'], ['{1,4}', '{2,4}', '{3,4}'], ['{1,X}', '{2,X}', '{3,X}'], ['{4,X}']]
+T5 orbits of the turn of four on the ten pairs: [['{1,2}', '{1,4}', '{2,3}', '{3,4}'], ['{1,3}', '{2,4}'], ['{1,X}', '{2,X}', '{3,X}', '{4,X}']]
+T5 pairs fixed by the turn of three: ['{4,X}']  by the turn of four: []
+T5 the neutral doublet root on {4,X}: (0, 0, 0, 0, -1, -1, -1, 0) older name: nu 4 | fixed root by root by the turn of three: True | all four doublet roots on {4,X} fixed: True
+T5 assignment: generation p = ten at p with the five-bar on {'1': ('2', '3'), '2': ('1', '3'), '3': ('1', '2')} ; the turn of three carries generation p to {'1': ('2', ('1', '3')), '2': ('3', ('1', '2')), '3': ('1', ('2', '3'))}
+T6 leftover pairs: ['{1,4}', '{1,X}', '{2,4}', '{2,X}', '{3,4}', '{3,X}']
+T6 all relations nu{A} - nu{B} = mover (A, B):
+    mover 1>2 : [('{2,3}', '{1,3}'), ('{2,4}', '{1,4}'), ('{2,X}', '{1,X}')]
+    mover 1>3 : [('{2,3}', '{1,2}'), ('{3,4}', '{1,4}'), ('{3,X}', '{1,X}')]
+    mover 1>4 : [('{2,4}', '{1,2}'), ('{3,4}', '{1,3}'), ('{4,X}', '{1,X}')]
+    mover 1>X : [('{2,X}', '{1,2}'), ('{3,X}', '{1,3}'), ('{4,X}', '{1,4}')]
+    mover 2>1 : [('{1,3}', '{2,3}'), ('{1,4}', '{2,4}'), ('{1,X}', '{2,X}')]
+    mover 2>3 : [('{1,3}', '{1,2}'), ('{3,4}', '{2,4}'), ('{3,X}', '{2,X}')]
+    mover 2>4 : [('{1,4}', '{1,2}'), ('{3,4}', '{2,3}'), ('{4,X}', '{2,X}')]
+    mover 2>X : [('{1,X}', '{1,2}'), ('{3,X}', '{2,3}'), ('{4,X}', '{2,4}')]
+    mover 3>1 : [('{1,2}', '{2,3}'), ('{1,4}', '{3,4}'), ('{1,X}', '{3,X}')]
+    mover 3>2 : [('{1,2}', '{1,3}'), ('{2,4}', '{3,4}'), ('{2,X}', '{3,X}')]
+    mover 3>4 : [('{1,4}', '{1,3}'), ('{2,4}', '{2,3}'), ('{4,X}', '{3,X}')]
+    mover 3>X : [('{1,X}', '{1,3}'), ('{2,X}', '{2,3}'), ('{4,X}', '{3,4}')]
+    mover 4>1 : [('{1,2}', '{2,4}'), ('{1,3}', '{3,4}'), ('{1,X}', '{4,X}')]
+    mover 4>2 : [('{1,2}', '{1,4}'), ('{2,3}', '{3,4}'), ('{2,X}', '{4,X}')]
+    mover 4>3 : [('{1,3}', '{1,4}'), ('{2,3}', '{2,4}'), ('{3,X}', '{4,X}')]
+    mover 4>X : [('{1,X}', '{1,4}'), ('{2,X}', '{2,4}'), ('{3,X}', '{3,4}')]
+    mover X>1 : [('{1,2}', '{2,X}'), ('{1,3}', '{3,X}'), ('{1,4}', '{4,X}')]
+    mover X>2 : [('{1,2}', '{1,X}'), ('{2,3}', '{3,X}'), ('{2,4}', '{4,X}')]
+    mover X>3 : [('{1,3}', '{1,X}'), ('{2,3}', '{2,X}'), ('{3,4}', '{4,X}')]
+    mover X>4 : [('{1,4}', '{1,X}'), ('{2,4}', '{2,X}'), ('{3,4}', '{3,X}')]
+T6 the mover 4>X: (0, 0, 1, 1, 1, 1, 1, 1) older name: -nu^c -4 ; fixed by the turn of three: True ; by the turn of four: False ; movers fixed by the turn of three: ['4>X', 'X>4']
+T6 closed triples holding the mover between 4 and X (either direction), by the two partners (class, places):
+     (('five', '{1,4}'), ('five', '{1,X}')) 10
+     (('five', '{2,4}'), ('five', '{2,X}')) 10
+     (('five', '{3,4}'), ('five', '{3,X}')) 10
+     (('mover', 'mover'), ('mover', 'mover')) 6
+     (('ten', '{4}'), ('ten', '{X}')) 20
+T6 roots of the three generations (and opposites): 90 ; with nonzero product with the mover 4>X: 0 ; doublet roots on {4,X} with nonzero product: 0
+T6 matter-type roots with nonzero product with 4>X: (class, places, product): count {('ten', '{4}', -1): 10, ('ten', '{X}', 1): 10, ('five', '{1,4}', -1): 5, ('five', '{1,X}', 1): 5, ('five', '{2,4}', -1): 5, ('five', '{3,X}', -1): 5, ('five', '{2,X}', 1): 5, ('five', '{3,4}', 1): 5, ('five', '{3,4}', -1): 5, ('five', '{2,X}', -1): 5, ('ten', '{X}', -1): 10, ('five', '{3,X}', 1): 5, ('five', '{2,4}', 1): 5, ('ten', '{4}', 1): 10, ('five', '{1,X}', -1): 5, ('five', '{1,4}', 1): 5}
+T6 charged-lepton joins of the leftover five-bars: the joiner's pair: {'joiner on {2,3}': 2, 'joiner on {3,X}': 2, 'joiner on {2,X}': 2, 'joiner on {3,4}': 2, 'joiner on {2,4}': 2, 'joiner on {1,3}': 2, 'joiner on {1,X}': 2, 'joiner on {1,4}': 2, 'joiner on {1,2}': 2}  (never {4,X}: True )
+T6 nu{q,r} + mover + mover = the root on {4,X}: paths: {'{1,2}': [('2>4', '{1,4}', '1>X'), ('2>X', '{1,X}', '1>4'), ('1>4', '{2,4}', '2>X'), ('1>X', '{2,X}', '2>4')], '{1,3}': [('3>4', '{1,4}', '1>X'), ('3>X', '{1,X}', '1>4'), ('1>4', '{3,4}', '3>X'), ('1>X', '{3,X}', '3>4')], '{2,3}': [('3>4', '{2,4}', '2>X'), ('3>X', '{2,X}', '2>4'), ('2>4', '{3,4}', '3>X'), ('2>X', '{3,X}', '3>4')]}
+T6 one-step: is nu{q,r} + mover + (opposite of the root on {4,X}) = 0 for any mover: False
+T7 the W root as a sum of two roots: 28 {(('Q', 'Qbar'), 1): 15, (('L', 'Lbar'), 2): 10, (('X', 'X'), 0): 3}
+T7 channels inside places 1, 2, 3: lepton 3 on pairs ['{1,2}', '{1,3}', '{2,3}'] ; quark 9; each lepton 1/12; with one quark place closed: 1/9, hadrons 2/3
+T7 neutral doublet members pairing with the Z at 1/2: 10 : three generations 3, leftover 6, the pair {4,X} 1
+T7 e: joins through the root on {4,X}: (ten at, five-bar on, S1, S2, M counts): [('1', '{2,3}', 9, -3, (18, 12, 0)), ('2', '{1,3}', 9, -3, (18, 12, 0)), ('3', '{1,2}', 9, 3, (18, 12, 0))]
+     diagonal (ten at p with the five-bar on the other two of 1, 2, 3): True ; S1 equal: True ; S2 equal: False
+T7 d: joins through the root on {4,X}: (ten at, five-bar on, S1, S2, M counts): [('1', '{2,3}', 7, 5, (6, 16, 8)), ('2', '{1,3}', 7, -1, (6, 16, 8)), ('3', '{1,2}', 7, -1, (6, 16, 8))]
+     diagonal (ten at p with the five-bar on the other two of 1, 2, 3): True ; S1 equal: True ; S2 equal: False
+T7 for each choice of the pair carrying the amount: e: (S1, S2) of its three joins; d likewise:
+     {1,2} neighbours | e [('3', 9, -3), ('4', 9, 3), ('X', 9, -3)] | d [('3', 7, -1), ('4', 7, 5), ('X', 7, -1)]
+     {1,3} not neighbours | e [('2', 9, -3), ('4', 9, 3), ('X', 9, -9)] | d [('2', 7, -1), ('4', 7, -7), ('X', 7, 5)]
+     {1,4} not neighbours | e [('2', 9, 3), ('3', 9, -3), ('X', 9, -3)] | d [('2', 7, -1), ('3', 7, 5), ('X', 7, -1)]
+     {1,X} neighbours | e [('2', 9, -9), ('3', 9, -3), ('4', 9, 3)] | d [('2', 7, 5), ('3', 7, -1), ('4', 7, -7)]
+     {2,3} neighbours | e [('1', 9, -9), ('4', 9, 3), ('X', 9, -3)] | d [('1', 7, 5), ('4', 7, -7), ('X', 7, -1)]
+     {2,4} not neighbours | e [('1', 9, 3), ('3', 9, -3), ('X', 9, -3)] | d [('1', 7, -1), ('3', 7, -1), ('X', 7, 5)]
+     {2,X} not neighbours | e [('1', 9, -3), ('3', 9, -9), ('4', 9, 3)] | d [('1', 7, -1), ('3', 7, 5), ('4', 7, -7)]
+     {3,4} neighbours | e [('1', 9, -3), ('2', 9, -3), ('X', 9, 3)] | d [('1', 7, -1), ('2', 7, 5), ('X', 7, -1)]
+     {3,X} not neighbours | e [('1', 9, -3), ('2', 9, -3), ('4', 9, 3)] | d [('1', 7, -1), ('2', 7, -1), ('4', 7, 5)]
+     {4,X} neighbours | e [('1', 9, -3), ('2', 9, -3), ('3', 9, 3)] | d [('1', 7, 5), ('2', 7, -1), ('3', 7, -1)]
+
+=== ITEM 1. The cast ===
+pair | neighbours on the ring | root | older name | dots over the day | (E,Q) f | steady, ring 2, ring 5 amplitudes, phases (twentieths) | Z, photon, W+ | charged partner
+  {1,2}  n (1, 2, 2, 4, 3, 3, 2, 1) Higgs_10_6 None +..-+.+-..+..-+.+-..+..-+.+-.. (15, 15) f=3 | 1/10 0.5 a3=0.0 0.647214 0.247214 ph  0.00 10.00 | Z 1/2 q 0 W+ 1 T3 1/2 | L q=-1 {1,2}
+  {1,3}  x (1, 3, 3, 5, 4, 3, 2, 1) Higgs_10_6 None +-+-+.....+-+-+.....+-+-+..... (15, 15) f=3 | 1/10 0.5 a3=0.0 0.247214 0.647214 ph  2.00  4.00 | Z 1/2 q 0 W+ 1 T3 1/2 | L q=-1 {1,3}
+  {1,4}  x (0, 1, 0, 1, 0, 0, 0, 0) Higgs_10_6 None ..+-+-+.....+-+-+.....+-+-+... (15, 15) f=3 | 1/10 0.5 a3=0.0 0.247214 0.647214 ph 14.00  8.00 | Z 1/2 q 0 W+ 1 T3 1/2 | L q=-1 {1,4}
+  {1,X}  n (0, 1, 1, 2, 1, 1, 1, 1) nu 1           +.+-..+..-+.+-..+..-+.+-..+..- (15, 15) f=3 | 1/10 0.5 a3=0.0 0.647214 0.247214 ph 16.00  2.00 | Z 1/2 q 0 W+ 1 T3 1/2 | L q=-1 {1,X}
+  {2,3}  n (2, 3, 4, 6, 5, 4, 2, 1) Higgs_10_6 None +-..+..-+.+-..+..-+.+-..+..-+. (15, 15) f=3 | 1/10 0.5 a3=0.0 0.647214 0.247214 ph  4.00 18.00 | Z 1/2 q 0 W+ 1 T3 1/2 | L q=-1 {2,3}
+  {2,4}  x (1, 1, 1, 2, 1, 1, 0, 0) Higgs_10_6 None ....+-+-+.....+-+-+.....+-+-+. (15, 15) f=3 | 1/10 0.5 a3=0.0 0.247214 0.647214 ph  6.00 12.00 | Z 1/2 q 0 W+ 1 T3 1/2 | L q=-1 {2,4}
+  {2,X}  x (1, 1, 2, 3, 2, 2, 1, 1) nu 2           +.....+-+-+.....+-+-+.....+-+- (15, 15) f=3 | 1/10 0.5 a3=0.0 0.247214 0.647214 ph 18.00 16.00 | Z 1/2 q 0 W+ 1 T3 1/2 | L q=-1 {2,X}
+  {3,4}  n (1, 2, 2, 3, 2, 1, 0, 0) Higgs_10_6 None .-+.+-..+..-+.+-..+..-+.+-..+. (15, 15) f=3 | 1/10 0.5 a3=0.0 0.647214 0.247214 ph  8.00  6.00 | Z 1/2 q 0 W+ 1 T3 1/2 | L q=-1 {3,4}
+  {3,X}  x (1, 2, 3, 4, 3, 2, 1, 1) nu 3           +-+.....+-+-+.....+-+-+.....+- (15, 15) f=3 | 1/10 0.5 a3=0.0 0.247214 0.647214 ph 10.00  0.00 | Z 1/2 q 0 W+ 1 T3 1/2 | L q=-1 {3,X}
+  {4,X}  n (0, 0, 0, 0, -1, -1, -1, 0) nu 4           ..+..-+.+-..+..-+.+-..+..-+.+- (15, 15) f=3 | 1/10 0.5 a3=0.0 0.647214 0.247214 ph 12.00 14.00 | Z 1/2 q 0 W+ 1 T3 1/2 | L q=-1 {4,X}
+  amplitudes: (1+sqrt5)/5 = 0.647214  (sqrt5-1)/5 = 0.247214
+  the ten opposites: Z {'-1/2': 10}  kind {'Lbar': 10}
+  phases name the pair: distinct (ph51, ph52): 10
+the 20 place-movers p>q (place weight +1 at p, -1 at q): root | older name | dots | f | level visits | ring 2, 3 parts | Z, photon
+  1>X n (0, -1, 0, -1, -1, -1, -1, 0) -nu^c -1   ...+-...+-...+-...+-...+-...+- f=0 (18, 12) level [0, 1] a2=0.0 a3=0.0 Z 0 q 0
+  2>X x (-1, -1, -1, -2, -2, -2, -1, 0) -nu^c -2   ..+.-..+.-..+.-..+.-..+.-..+.- f=0 (18, 12) level [0, 1] a2=0.0 a3=0.0 Z 0 q 0
+  3>X x (-1, -2, -2, -3, -3, -2, -1, 0) -nu^c -3   .+..-.+..-.+..-.+..-.+..-.+..- f=0 (18, 12) level [0, 1] a2=0.0 a3=0.0 Z 0 q 0
+  4>X n (0, 0, 1, 1, 1, 1, 1, 1) -nu^c -4   +...-+...-+...-+...-+...-+...- f=0 (18, 12) level [0, 1] a2=0.0 a3=0.0 Z 0 q 0
+  X>1 n (0, 1, 0, 1, 1, 1, 1, 0) nu^c 1     ...-+...-+...-+...-+...-+...-+ f=0 (18, 12) level [-1, 0] a2=0.0 a3=0.0 Z 0 q 0
+  X>2 x (1, 1, 1, 2, 2, 2, 1, 0) nu^c 2     ..-.+..-.+..-.+..-.+..-.+..-.+ f=0 (18, 12) level [-1, 0] a2=0.0 a3=0.0 Z 0 q 0
+  X>3 x (1, 2, 2, 3, 3, 2, 1, 0) nu^c 3     .-..+.-..+.-..+.-..+.-..+.-..+ f=0 (18, 12) level [-1, 0] a2=0.0 a3=0.0 Z 0 q 0
+  X>4 n (0, 0, -1, -1, -1, -1, -1, -1) nu^c 4     -...+-...+-...+-...+-...+-...+ f=0 (18, 12) level [-1, 0] a2=0.0 a3=0.0 Z 0 q 0
+  1>2 n (1, 0, 1, 1, 1, 1, 0, 0) room_carrier None ..-+...-+...-+...-+...-+...-+. f=0 (18, 12) level [-1, 0] a2=0.0 a3=0.0 Z 0 q 0
+  1>3 x (1, 1, 2, 2, 2, 1, 0, 0) room_carrier None .-.+..-.+..-.+..-.+..-.+..-.+. f=0 (18, 12) level [-1, 0] a2=0.0 a3=0.0 Z 0 q 0
+  1>4 x (0, -1, -1, -2, -2, -2, -2, -1) room_carrier None -..+.-..+.-..+.-..+.-..+.-..+. f=0 (18, 12) level [-1, 0] a2=0.0 a3=0.0 Z 0 q 0
+  2>1 n (-1, 0, -1, -1, -1, -1, 0, 0) room_carrier None ..+-...+-...+-...+-...+-...+-. f=0 (18, 12) level [0, 1] a2=0.0 a3=0.0 Z 0 q 0
+  2>3 n (0, 1, 1, 1, 1, 0, 0, 0) room_carrier None .-+...-+...-+...-+...-+...-+.. f=0 (18, 12) level [-1, 0] a2=0.0 a3=0.0 Z 0 q 0
+  2>4 x (-1, -1, -2, -3, -3, -3, -2, -1) room_carrier None -.+..-.+..-.+..-.+..-.+..-.+.. f=0 (18, 12) level [-1, 0] a2=0.0 a3=0.0 Z 0 q 0
+  3>1 x (-1, -1, -2, -2, -2, -1, 0, 0) room_carrier None .+.-..+.-..+.-..+.-..+.-..+.-. f=0 (18, 12) level [0, 1] a2=0.0 a3=0.0 Z 0 q 0
+  3>2 n (0, -1, -1, -1, -1, 0, 0, 0) room_carrier None .+-...+-...+-...+-...+-...+-.. f=0 (18, 12) level [0, 1] a2=0.0 a3=0.0 Z 0 q 0
+  3>4 n (-1, -2, -3, -4, -4, -3, -2, -1) room_carrier None -+...-+...-+...-+...-+...-+... f=0 (18, 12) level [-1, 0] a2=0.0 a3=0.0 Z 0 q 0
+  4>1 x (0, 1, 1, 2, 2, 2, 2, 1) room_carrier None +..-.+..-.+..-.+..-.+..-.+..-. f=0 (18, 12) level [0, 1] a2=0.0 a3=0.0 Z 0 q 0
+  4>2 x (1, 1, 2, 3, 3, 3, 2, 1) room_carrier None +.-..+.-..+.-..+.-..+.-..+.-.. f=0 (18, 12) level [0, 1] a2=0.0 a3=0.0 Z 0 q 0
+  4>3 n (1, 2, 3, 4, 4, 3, 2, 1) room_carrier None +-...+-...+-...+-...+-...+-... f=0 (18, 12) level [0, 1] a2=0.0 a3=0.0 Z 0 q 0
+  with X: 8  among the four generation places: 12
+
+=== ITEM 2. What distinguishes the ten ===
+(a) pairs with X: ['{1,X}', '{2,X}', '{3,X}', '{4,X}']  without: ['{1,2}', '{1,3}', '{1,4}', '{2,3}', '{2,4}', '{3,4}']
+(b) tick orbits: neighbours ['{1,2}', '{1,X}', '{2,3}', '{3,4}', '{4,X}']  non-neighbours ['{1,3}', '{1,4}', '{2,4}', '{2,X}', '{3,X}']
+    cross table (with X, neighbours): {(False, True): 3, (False, False): 3, (True, True): 2, (True, False): 2}
+(c) turn of three: [['{1,2}', '{1,3}', '{2,3}'], ['{1,4}', '{2,4}', '{3,4}'], ['{1,X}', '{2,X}', '{3,X}'], ['{4,X}']]
+    turn of four: [['{1,2}', '{1,4}', '{2,3}', '{3,4}'], ['{1,3}', '{2,4}'], ['{1,X}', '{2,X}', '{3,X}', '{4,X}']]
+(d) both turns: group of order 24 orbits [['{1,2}', '{1,3}', '{1,4}', '{2,3}', '{2,4}', '{3,4}'], ['{1,X}', '{2,X}', '{3,X}', '{4,X}']] ; with the tick: order 120 orbits [10] ; tick and turn of three: order 60 ; tick and turn of four: 120
+    neighbour type inside the orbits of the turn of three: [['n', 'x', 'n'], ['x', 'x', 'n'], ['n', 'x', 'x'], ['n']]  of the turn of four: [['n', 'x', 'n', 'n'], ['x', 'x'], ['n', 'x', 'x', 'n']]
+(e) meetings of the ten with the 20 movers: values of (counts of -1, 0, +1): {(6, 18, 6): 100, (12, 6, 12): 100}  signed sums: {0: 200}  largest |M|: 1
+    by (pair and mover of the same neighbour type, counts): {(True, (6, 18, 6)): 100, (False, (12, 6, 12)): 100}
+    so each of the ten meets the 20 movers alike up to its type: per neutral member, the multiset of counts: {(((6, 18, 6), 10), ((12, 6, 12), 10)): 10}
+(f) graph on the ten pairs with an edge when nu{A} + (opposite of nu{B}) + mover = 0: edges 30  degrees {6: 10}  every edge joins pairs sharing one place: True  = the line graph of K5 (30 edges): True ; movers per edge: {2: 30} ; edges per mover: {3: 20}
+    Petersen's graph is the complement (disjoint pairs, 15 edges): disjoint pairs joined by a mover: 0
+(g) nu on {k,X} + mover with X + h = 0: 12
+     ('{1,X}', 'X>2', 'Lbar', '{1,2}')
+     ('{1,X}', 'X>3', 'Lbar', '{1,3}')
+     ('{1,X}', 'X>4', 'Lbar', '{1,4}')
+     ('{2,X}', 'X>1', 'Lbar', '{1,2}')
+     ('{2,X}', 'X>3', 'Lbar', '{2,3}')
+     ('{2,X}', 'X>4', 'Lbar', '{2,4}')
+     ('{3,X}', 'X>1', 'Lbar', '{1,3}')
+     ('{3,X}', 'X>2', 'Lbar', '{2,3}')
+     ('{3,X}', 'X>4', 'Lbar', '{3,4}')
+     ('{4,X}', 'X>1', 'Lbar', '{1,4}')
+     ('{4,X}', 'X>2', 'Lbar', '{2,4}')
+     ('{4,X}', 'X>3', 'Lbar', '{3,4}')
+    example: (X>1) - (X>2) = 2>1
+    two movers X>j, X>k (j != k): {('difference is a mover', 'sum no root'): 12}
+    the movers 1>2, 2>3, 3>4, 4>X have Gram matrix [[2, -1, 0, 0], [-1, 2, -1, 0], [0, -1, 2, -1], [0, 0, -1, 2]] = A4: True ; all 20 movers are whole combinations of them with coefficients of one sign: True
+    movers lie in the tick's ring of five (1 + W + W^2 + W^3 + W^4 kills them): True ; rank of the movers: 4 ; the tick on the movers is the cycle of the five places: (1>2) -> 2>3
+
+=== ITEM 3. Three from ten: the candidates ===
+(i) meeting sums with the right-handed neutrinos (movers with X): nonzero sums: 0 of 80
+    orbit ['{1,2}', '{1,3}', '{2,3}'] : counts with the 8 movers with X: {(12, 6, 12): 12, (6, 18, 6): 12} ; joined to a mover with X (root sum): 6
+    orbit ['{1,4}', '{2,4}', '{3,4}'] : counts with the 8 movers with X: {(6, 18, 6): 12, (12, 6, 12): 12} ; joined to a mover with X (root sum): 6
+    orbit ['{1,X}', '{2,X}', '{3,X}'] : counts with the 8 movers with X: {(12, 6, 12): 12, (6, 18, 6): 12} ; joined to a mover with X (root sum): 9
+    orbit ['{4,X}'] : counts with the 8 movers with X: {(12, 6, 12): 4, (6, 18, 6): 4} ; joined to a mover with X (root sum): 3
+(ii) closed triples among the 20 movers: 20 ; triples per mover: {3: 20} ; movers with X in no triple with carriers: 0
+     triples by number of members with X: {2: 12, 0: 8}
+(iii) W channels inside a set S of places: (size, has X): lepton pairs, of them {k,X}, quark channels, lepton share, with one quark place closed:
+    size 2, with X False: 6 sets: lepton pairs 1 (with X: 0), quark 6, each lepton 1/7 = 14.29 %; top closed: 25.00 %, hadrons 75.0 %
+    size 2, with X True: 4 sets: lepton pairs 1 (with X: 1), quark 6, each lepton 1/7 = 14.29 %; top closed: 25.00 %, hadrons 75.0 %
+    size 3, with X False: 4 sets: lepton pairs 3 (with X: 0), quark 9, each lepton 1/12 = 8.33 %; top closed: 11.11 %, hadrons 66.7 %
+    size 3, with X True: 6 sets: lepton pairs 3 (with X: 2), quark 9, each lepton 1/12 = 8.33 %; top closed: 11.11 %, hadrons 66.7 %
+    size 4, with X False: 1 sets: lepton pairs 6 (with X: 0), quark 12, each lepton 1/18 = 5.56 %; top closed: 6.67 %, hadrons 60.0 %
+    size 4, with X True: 4 sets: lepton pairs 6 (with X: 3), quark 12, each lepton 1/18 = 5.56 %; top closed: 6.67 %, hadrons 60.0 %
+    size 5, with X True: 1 sets: lepton pairs 10 (with X: 4), quark 15, each lepton 1/25 = 4.00 %; top closed: 4.55 %, hadrons 54.5 %
+     stars (a place p with three others q: pairs {p,q}; quarks on the three q): 20 stars: lepton 3, quark 9: the same count as a triangle; the turn of three keeps: star at X on 1,2,3; star at 4 on 1,2,3; triangle 1,2,3
+     s(s-1)/2 = s only at s = 3: [3]
+(iv) neutrino matrix with E8's bracket: rows nu on ['{1,X}', '{2,X}', '{3,X}', '{4,X}']  columns ['X>1', 'X>2', 'X>3', 'X>4']
+     N = [[0, v12, -v13, v14], [-v12, 0, -v23, -v24], [v13, v23, 0, v34], [-v14, v24, -v34, 0]]
+     char. polynomial of N N^T (four generation places): (v12**2*v34**2 - v12**2*x - 2*v12*v13*v24*v34 - 2*v12*v14*v23*v34 + v13**2*v24**2 - v13**2*x + 2*v13*v14*v23*v24 + v14**2*v23**2 - v14**2*x - v23**2*x - v24**2*x - v34**2*x + x**2)**2
+     antisymmetric after sign changes of the basis: True ; det N = (v12*v34 - v13*v24 - v14*v23)**2
+     three places 1, 2, 3 only: char. polynomial of N N^T: x*(-v12**2 - v13**2 - v23**2 + x)**2
+     triangle: rows nu on ['{1,2}', '{1,3}', '{2,3}'] columns ['1>2', '1>3', '2>1', '2>3', '3>1', '3>2']  N = [[0, -v23, 0, v13, 0, 0], [v23, 0, 0, 0, 0, -v12], [0, 0, -v13, 0, v12, 0]]
+     triangle: char. polynomial of N N^T: (-v12**2 - v13**2 + x)*(-v12**2 - v23**2 + x)*(-v13**2 - v23**2 + x) ; at equal amounts: (x - 2)**3
+(v) of the ten, those whose signed meeting sum is zero with every mover with X: 10 ; with every one of the 20: 10
+
+=== ITEM 4. The neutrino as a link: the two A4 ===
+long arm's A4 (nodes 5..8): roots 20 ; of them movers: 0 ; gauge-type: 0 ; kinds: {'dbar': 3, 'd^c': 3, 'Qbar': 4, 'Q': 4, 'ubar(u)': 1, 'u^c': 1, 'Lbar': 2, 'L': 2}
+simple roots in the tick's frame: {1: ('d^c', '{2,4}-'), 2: ('Lbar', '{2,X}+'), 3: ('d^c', '{3,X}-'), 4: ('ebar', '{3}+'), 5: ('Q', '{3}-'), 6: ('Q', '{2}-'), 7: ('Q', '{1}-'), 8: ('Q', '{X}-')}  theta: Qbar {4}+
+through gN the movers are perpendicular to nodes 1, 2, 3, 4: True ; alpha_6, alpha_7, alpha_8, -theta among the images: [True, True, True, True] ; Gram of (6, 7, 8, -theta): [[2, -1, 0, 0], [-1, 2, -1, 0], [0, -1, 2, -1], [0, 0, -1, 2]]
+   so gN(places' A4) = the A4 on nodes 6, 7, 8 and the affine node: True ; the gauge A4 through gN contains nodes 1, 2, 3, 4: True
+   in the tick's frame: nodes perpendicular to all movers: [] ; products of each simple root with the movers (count nonzero): {1: 12, 2: 12, 3: 12, 4: 8, 5: 8, 6: 8, 7: 8, 8: 8}
+A4 subsystems reached from the long arm by the nine reflections (search stopped when both found): 21480
+   the long arm's A4 is carried onto the places' A4 by the reflections (first applied first) [4, 2, 3, 1, 4, 5, 4, 2, 3, 1, 4, 5, 6, 5, 4, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3] length 25
+   the long arm's A4 is carried onto the gauge' A4 by the reflections (first applied first) [0, 4, 2, 3, 1, 4, 5, 4, 2, 3, 1, 4, 3, 5, 6, 5, 4, 2, 3, 4, 5, 7, 6, 5, 8] length 25
+   the tick maps the movers to movers: True  ring lengths [(5, 20)] ; maps the long arm's A4 to itself: False
+   the long arm's own turn c_A4 = s5 s6 s7 s8: order 5 ; on the movers: maps them to themselves: False
+the hub's root alpha_4: ebar {3}+ older (through gN): -e^c -3 ; dots .+....+....+....+....+....+... f 6
+   products with the 20 movers: {1: 4, 0: 12, -1: 4} ; alpha_4 + mover is a root for [('1>3', 'ebar', '{1}+'), ('2>3', 'ebar', '{2}+'), ('4>3', 'ebar', '{4}+'), ('X>3', 'ebar', '{X}+')]
+   alpha_4 - mover is a root for [('3>1', '{1}+'), ('3>2', '{2}+'), ('3>4', '{4}+'), ('3>X', '{X}+')]
+   movers as sums of simple roots: coefficient on node 4 (the hub) for each mover: {-4: 1, -3: 2, -2: 3, -1: 4, 1: 4, 2: 3, 3: 2, 4: 1} ; movers with coefficient 0 on the hub: []
+   mover coordinates: {'1>2': (1, 0, 1, 1, 1, 1, 0, 0), '2>3': (0, 1, 1, 1, 1, 0, 0, 0), '3>4': (-1, -2, -3, -4, -4, -3, -2, -1), '4>X': (0, 0, 1, 1, 1, 1, 1, 1)}
+   s4 applied to the long arm's A4: movers among the images: 0
+   s0 applied to the long arm's A4: movers among the images: 0
+   s4 then s0 applied to the long arm's A4: movers among the images: 0
+   s0 then s4 applied to the long arm's A4: movers among the images: 0
+
+=== ITEM 5. Mixing (candidates named in the notes before evaluating) ===
+M1 the turn of three's modes against the places: |U|^2 = [[1/3, 1/3, 1/3], [1/3, 1/3, 1/3], [1/3, 1/3, 1/3]] : sin^2 = 1/2, 1/2, 1/3 in the standard parametrisation
+M2/M3 basis nu{1,2}, nu{2,3}, nu{1,3} (triangle); joins by movers: {1,2}-{2,3} by 1<>3 (not neighbours: y); the other two by neighbours (x). K = [[0, y, x], [y, 0, x], [x, x, 0]]
+   eigenvalues at x = y: {2*x: 1, -x: 2}  vectors: [(-1, [[-1, 1, 0], [-1, 0, 1]]), (2, [[1, 1, 1]])]
+   general: eigenvalues {-y: 1, y/2 - sqrt(8*x**2 + y**2)/2: 1, y/2 + sqrt(8*x**2 + y**2)/2: 1} ; odd vector (1, -1, 0): K v = [-y, y, 0]
+   weights from unsigned meeting shares (pair with the joining mover, both ends multiplied): x = 8/25  y = 16/25  x/y = 1/2
+   x = y: eigenvalue, |components|^2 on ({1,2}, {2,3}, {1,3}): [('-1', ['1/2', '1/2', '0'], [0.5, 0.5, 0.0]), ('-1', ['1/2', '0', '1/2'], [0.5, 0.0, 0.5]), ('2', ['1/3', '1/3', '1/3'], [0.3333, 0.3333, 0.3333])]
+   meeting shares: eigenvalue, |components|^2 on ({1,2}, {2,3}, {1,3}): [('-16/25', ['1/2', '1/2', '0'], [0.5, 0.5, 0.0]), ('8/25 - 8*sqrt(3)/25', ['1/4 - sqrt(3)/12', '1/4 - sqrt(3)/12', 'sqrt(3)/6 + 1/2'], [0.1057, 0.1057, 0.7887]), ('8/25 + 8*sqrt(3)/25', ['sqrt(3)/12 + 1/4', 'sqrt(3)/12 + 1/4', '1/2 - sqrt(3)/6'], [0.3943, 0.3943, 0.2113])]
+   M3: even plane angle: tan 2 theta = 2 sqrt2 x/y: theta = 27.367805158622673 degrees at the meeting shares; at x = y: 35.264389682754654 (tribimaximal: sin^2 = 1/3: 35.26)
+   read with {1,3} as the row holding the zero (the electron's) and the odd vector as the third column: sin^2 theta_13 = 0, sin^2 theta_23 = 1/2, sin^2 theta_12 = sin^2 theta = 0.2113248654051871 (GUIDE, from memory: 0.022, 0.55, 0.31)
+   star at X (nu{1,X}, nu{2,X}, nu{3,X}): joins by movers 1<>2, 2<>3 (neighbours), 1<>3; weights from meeting shares: 8/25 16/25 8/25
+   star: eigen: [('-16/25', [0.0, 0.5, 0.5]), ('8/25 - 8*sqrt(3)/25', [0.7887, 0.1057, 0.1057]), ('8/25 + 8*sqrt(3)/25', [0.2113, 0.3943, 0.3943])]

@@ -1,0 +1,5 @@
+'Physics.plane_momentum_stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.plane_momentum_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.six_axis_plane_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.walk_forgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+done

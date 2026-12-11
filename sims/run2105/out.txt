@@ -1,0 +1,82 @@
+=== PRE-RUN PREDICTIONS (run2105) ===
+P1 (Test 1): Replacing lam38 by rho=1.32471796 improves chi2 from 7.3759 to <7.1 (~6.91), max17<1.02x, PMNS_chi2<0.5, Mt_pole~172.6 GeV, v_H~246.2 GeV, 0/50 null hits; pi*a1 fails (chi2>60).
+P2 (Test 2): Exact sc=3/5 gives sc_yt_norm within 0.5% of 0.6, all 9 charged masses within ~10% of PDG 2024, Q_L~0.6667 (<0.1% from 2/3), NO neutrinos sum~60-75 meV (<120 Planck), chi2<10 over mu=10^15.90..16.10 & PDG +-1sigma.
+P3 (Test 3): With cond(M_ss)~O(1e3) and cond(M_eff)~O(1e6), 50-digit mpmath agrees with float64 to <1e-10 on v0, v8, ev10, r21 and <1e-8 on chi2.
+P4 (Test 4): D_rho (rho^{m-12}) degrades chi2 (>15) due to low-m lam_13..lam_18 mismatch, whereas D_hybrid (exact 13..25, rho^13 for 25->38) stays near baseline (<8).
+
+=== TEST 1: FULL RHO 17-OBSERVABLE SCORECARD, COMPANION LAWS & NULL CONTROL ===
+rho = 1.3247179572447458 | delta = (g2^2+g3^2)/8 = 0.06932998 rad (3.9723 deg)
+B=10.024081, c25=0.53913305, M2=21.18857, M1=1175.3813, xi_u=14.20314
+SCORE: chi2 = 6.9142 (chi2/17 = 0.4067), max17 = 1.0177x, PMNS_chi2 = 0.4512, d_PMNS = -79.11 deg
+POLES: Mt_pole = 173.427 GeV (PDG 172.57), v_H = 248.07 GeV (SM 246.22), Q_L(pole) = 0.666651
+CONDS: cond(M_ss) = 2665.90, cond(M_eff) = 658231.37, cond(G_nu) = 2256.81
+  c/u    : pred=    512.58  tgt=    508.78  ratio=1.0075x  pull= +0.23s
+  t/c    : pred=    303.72  tgt=    303.12  ratio=1.0020x  pull= +0.39s
+  s/d    : pred=    19.544  tgt=    19.889  ratio=1.0177x  pull= -0.88s
+  b/s    : pred=    46.895  tgt=    47.104  ratio=1.0045x  pull= -0.50s
+  mu/e   : pred=       211  tgt=    211.11  ratio=1.0005x  pull= -1.05s
+  tau/mu : pred=    16.999  tgt=    17.001  ratio=1.0001x  pull= -0.18s
+  b/t    : pred=  0.013646  tgt=   0.01372  ratio=1.0054x  pull= -0.89s
+  tau/b  : pred=    1.5725  tgt=    1.5758  ratio=1.0021x  pull= -0.42s
+  Vus    : pred=   0.22615  tgt=   0.22504  ratio=1.0049x  pull= +1.63s
+  Vcb    : pred=  0.047324  tgt=  0.046934  ratio=1.0083x  pull= +0.44s
+  Vub    : pred= 0.0041359  tgt= 0.0041874  ratio=1.0125x  pull= -0.51s
+  |J_CKM|: pred=3.9141e-05  tgt=3.9185e-05  ratio=1.0011x  pull= -0.04s
+  s2_12  : pred=   0.30397  tgt=   0.30701  ratio=1.0100x  pull= -0.25s
+  s2_23  : pred=   0.55465  tgt=   0.56102  ratio=1.0115x  pull= -0.43s
+  s2_13  : pred=  0.021806  tgt=   0.02203  ratio=1.0103x  pull= -0.39s
+  r21/31 : pred=  0.029713  tgt=   0.02951  ratio=1.0069x  pull= +0.23s
+  d_ckm  : pred=    65.342  tgt=     65.55  ratio=1.0032x  pull= -0.13s
+
+Companion delta laws under rho:
+  pi*(a2+a3)/2    : delta=0.069330 rad | chi2=  6.9142 | max17=1.0177x | PMNS_chi2=0.4512
+  pi*a3           : delta=0.069781 rad | chi2=  6.9555 | max17=1.0176x | PMNS_chi2=0.4506
+  pi*a2           : delta=0.068879 rad | chi2=  6.9862 | max17=1.0177x | PMNS_chi2=0.4519
+  pi*sqrt(a2*a3)  : delta=0.069329 rad | chi2=  6.9142 | max17=1.0177x | PMNS_chi2=0.4512
+  NEG pi*a1       : delta=0.083304 rad | chi2= 65.1090 | max17=1.0362x | PMNS_chi2=0.4341
+  E8-4:3 phase    : delta=0.069330 rad | chi2= 17.2831 | max17=1.0181x | PMNS_chi2=0.4104
+50-trial +-15% null control (seed=42): real(chi2=6.9142, max17=1.0177x) | null chi2[min=925.39, med=52393.89, max=154826.90] | hits(chi2<=real)=0/50, hits(max17<=real)=0/50
+
+=== TEST 2: EXACT kappa_0 = 3/5 MASSES, NEUTRINOS & PDG/SCALE SENSITIVITY ===
+sc_fixed = 0.600000 vs sc_yt_norm = 0.599979 (diff +0.0035%)
+  m_t  : pred=    172.573 GeV  PDG=     172.57 GeV  err=+0.002%
+  m_b  : pred=     4.1642 GeV  PDG=      4.183 GeV  err=-0.449%
+  m_c  : pred=    1.27126 GeV  PDG=      1.273 GeV  err=-0.136%
+  m_s  : pred=  0.0934177 GeV  PDG=     0.0935 GeV  err=-0.088%
+  m_d  : pred= 0.00477877 GeV  PDG=     0.0047 GeV  err=+1.676%
+  m_u  : pred= 0.00213983 GeV  PDG=    0.00216 GeV  err=-0.934%
+  m_tau: pred=    1763.73 MeV  PDG=    1776.93 MeV  err=-0.743%
+  m_mu : pred=    104.883 MeV  PDG=    105.658 MeV  err=-0.734%
+  m_e  : pred=   0.507514 MeV  PDG=   0.510999 MeV  err=-0.682%
+  Q_L(pole) = 0.666651 (dev -0.0024%) | vH(m_t)=246.216 GeV, vH(m_tau)=248.063 GeV
+  Nu [10^16 GeV]: m=(1.055, 8.702, 50.121) meV, sum=59.878 meV, m_beta=8.835 meV, |m_bb|=[0.776, 4.399] meV, dm2_21=7.4611e-5, d_PMNS=-79.11 deg, M_ss_eff=2.7559e+14 GeV
+  Nu [M_t (RGE)]: m=(1.055, 8.702, 50.121) meV, sum=59.878 meV, m_beta=8.835 meV, |m_bb|=[0.776, 4.399] meV, dm2_21=7.4610e-5, d_PMNS=-79.11 deg, M_ss_eff=2.7559e+14 GeV
+
+Scale & PDG +-1sigma sensitivity:
+  mu=10^15.90        : chi2= 7.192, max17=1.0176x, PMNS=0.455, Mt_p=173.158, v_H=247.48, sc_yt=0.602031
+  mu=10^15.95        : chi2= 6.926, max17=1.0176x, PMNS=0.453, Mt_p=173.293, v_H=247.78, sc_yt=0.601003
+  mu=10^16.00        : chi2= 6.914, max17=1.0177x, PMNS=0.451, Mt_p=173.427, v_H=248.07, sc_yt=0.599979
+  mu=10^16.05        : chi2= 7.153, max17=1.0177x, PMNS=0.449, Mt_p=173.561, v_H=248.36, sc_yt=0.598958
+  mu=10^16.10        : chi2= 7.639, max17=1.0177x, PMNS=0.448, Mt_p=173.693, v_H=248.65, sc_yt=0.597940
+  as_MZ-1sig(0.1171) : chi2=17.099, max17=1.0177x, PMNS=0.450, Mt_p=172.902, v_H=246.94, sc_yt=0.604017
+  as_MZ+1sig(0.1189) : chi2=15.547, max17=1.0176x, PMNS=0.453, Mt_p=173.952, v_H=249.20, sc_yt=0.596001
+  Mt-1sig(172.27)    : chi2= 8.756, max17=1.0177x, PMNS=0.451, Mt_p=173.429, v_H=248.72, sc_yt=0.597724
+  Mt+1sig(172.87)    : chi2= 6.145, max17=1.0177x, PMNS=0.451, Mt_p=173.426, v_H=247.42, sc_yt=0.602246
+
+=== TEST 3: 50-DIGIT MPMATH CERTIFICATION UNDER RHO ===
+  ||dv0||        = 4.258e-11
+  ||dv8||        = 9.854e-12
+  max|d_ev10|/ev = 1.121e-09
+  |dr21|         = 1.454e-15
+  |chi2_50-64|   = 2.045e-07  (chi2_50 = 6.91416407535655, chi2_64 = 6.914164279852)
+
+=== TEST 4: TOWER-DEPTH D(m) COLLAPSE TEST (DIST vs D_rho vs D_hybrid) ===
+  (0) DIST  (S3+S4)   : PMNS_chi2=  0.4512 | 0p_chi2=   6.9142 | max17= 1.0177x | worst=Vus( +1.63s) | cond(Mss)=  2665.9 | cond(Gnu)=2256.8
+  (a) D_rho (S4 only) : PMNS_chi2= 17.6371 | 0p_chi2= 231.5116 | max17= 1.0809x | worst=mu/e( -8.92s) | cond(Mss)=  2872.7 | cond(Gnu)=2468.7
+  (b) D_rho (S3 only) : PMNS_chi2=  0.7735 | 0p_chi2=4654.3146 | max17= 1.0501x | worst=mu/e(+67.94s) | cond(Mss)=  2665.9 | cond(Gnu)=2256.8
+  (c) D_rho (S3+S4)   : PMNS_chi2= 19.4537 | 0p_chi2=3801.1980 | max17= 1.0890x | worst=mu/e(+60.08s) | cond(Mss)=  2872.7 | cond(Gnu)=2468.7
+  (d1) D_hyb (S4 only): PMNS_chi2=  0.4502 | 0p_chi2=   7.3409 | max17= 1.0176x | worst=Vus( +1.63s) | cond(Mss)=  2672.7 | cond(Gnu)=2256.9
+  (d2) D_hyb (S3 only): PMNS_chi2=  0.4512 | 0p_chi2=   6.9142 | max17= 1.0177x | worst=Vus( +1.63s) | cond(Mss)=  2665.9 | cond(Gnu)=2256.8
+  (d3) D_hyb (S3+S4)  : PMNS_chi2=  0.4502 | 0p_chi2=   7.3409 | max17= 1.0176x | worst=Vus( +1.63s) | cond(Mss)=  2672.7 | cond(Gnu)=2256.9
+
+Total runtime: 3.35s

@@ -1,0 +1,4 @@
+'Physics.Attach.Batch25.TheOrderOfTheNine.all256_a3_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheOrderOfTheNine.all256_a3_proj_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheOrderOfTheNine.all256_fixedC4_gram_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheOrderOfTheNine.all256_ownC3_gram_circulant' depends on axioms: [propext, Classical.choice, Quot.sound]

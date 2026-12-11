@@ -1,0 +1,90 @@
+setup: <n_i,n_j> = -(1-delta_ij); n_j orthogonal to all E8 simple roots.
+
+=== 2. the four links
+n_{j+1} = s_{9+j} ... s_10 (n_1), j=1..3: [True, True, True, True]
+support of delta_1 (nodes, Bourbaki): [1, 2, 3, 4, 5, 6, 7, 8, 9] (E9 = nodes 1..9); of delta_2: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+s_10, s_11, s_12 fix all E8 simple roots' span pointwise (reflections in nodes 10-12 fix E8 part): <alpha_k, alpha_j> = 0 for k in 10..12, j <= 7: True  (node 9 touches node 8, not 10)
+alpha + m n_j for the 240 roots, m in -5..5 (m != 0), j=1..4: {'real': 9600}
+m n_j (m = 1..5) imaginary: 20 of 20
+<n_j, alpha + m n_k> = -m (j != k), 0 (j = k): (c_j = n_j acts as the frame operator of every other link) True
+
+=== 1. affine level
+electron e_L[1] (E8 coords): (1, 1, 2, 3, 2, 1, 0, 0) norm 2
+wire split of <e_L,e_L> = 2 (photon, Z, colour, room): {'photon': '3/4', 'Z': '1/20', 'colour': '0', 'room': '6/5', 'total': '2'}
+hop amplitudes alpha(H_k) = <alpha,v_k>/|v_k| (squared, per wire): [('photon', '3/4'), ('Z', '1/20'), ('colour_1', '0'), ('colour_2', '0'), ('room_1', '0'), ('room_2', '2/3'), ('room_3', '0'), ('room_4', '8/15')]
+240 roots by which wire classes (photon,Z,colour,room) they pair non-zero with: {(0, 0, 1, 0): 6, (1, 1, 0, 0): 2, (1, 1, 1, 0): 6, (1, 0, 1, 0): 6, (1, 1, 1, 1): 150, (1, 1, 0, 1): 30, (0, 1, 0, 1): 20, (0, 0, 0, 1): 20}
+roots pairing zero with every wire:  0 (a root is nonzero in E8 (x) R: none)
+equal amplitude 1 for all roots of a set needs rank(A) = rank(A|1): (rank A, rank A|1) = {'M+ (64)': (8, 9), 'copy 1 (16)': (6, 6), 'M+ and M- (128)': (8, 9), 'all 240': (8, 9)}
+Leibniz for D = d/dt on 2000 random E8 root pairs (structure constants from lib_hinge): 2000 / 2000 (tautological in the exponents; from memory that D is outer)
+
+=== 3. across links
+electron root + places a (|a_j|<=2): total norm 2 - 2 sum_{i<j} a_i a_j confirmed on all 624 ;  by norm -> class counts:
+   norm 18 {'no': 6}
+   norm 14 {'no': 24}
+   norm 12 {'no': 24}
+   norm 10 {'no': 84}
+   norm 8 {'no': 92}
+   norm 6 {'no': 54}
+   norm 4 {'no': 84}
+   norm 2 {'no': 40, 'real': 16}
+   norm 0 {'no': 24, 'imag': 12}
+   norm -2 {'imag': 24}
+   norm -4 {'no': 24, 'imag': 8}
+   norm -6 {'imag': 12}
+   norm -8 {'imag': 24}
+   norm -10 {'no': 8, 'imag': 2}
+   norm -14 {'imag': 24}
+   norm -16 {'imag': 8}
+   norm -22 {'imag': 8}
+   norm -24 {'imag': 12}
+   norm -34 {'imag': 8}
+   norm -46 {'imag': 2}
+selected places a -> (norm, class) for lambda = e_L: {'(1,0,0,0)': (2, 'real'), '(1,1,0,0)': (0, 'imag'), '(1,-1,0,0)': (4, 'no'), '(2,1,0,0)': (-2, 'imag'), '(3,1,0,0)': (-4, 'imag'), '(1,1,1,0)': (-4, 'imag'), '(2,1,1,0)': (-8, 'imag'), '(1,1,1,1)': (-10, 'imag'), '(2,2,2,2)': (-46, 'imag'), '(-1,1,0,0)': (4, 'no')}
+at rest: a = (m,m,m,m): (norm of e_L + m w, class of e_L + m w, class of m w itself): {1: (-10, 'imag', 'imag'), 2: (-46, 'imag', 'imag'), 3: (-106, 'imag', 'imag')}
+0 + a (pure places): classes of (1,1,0,0),(1,1,1,0),(1,1,1,1),(1,-1,0,0): ['imag', 'imag', 'imag', 'real']
+  dominant rep of n1+n2 : (4, 6, 8, 12, 10, 8, 6, 4, 2, 1, 0, 0) height 61 norm -2 reflections 0 class imag
+  dominant rep of e_L+n1+n2 : (2, 3, 4, 6, 5, 4, 3, 2, 1, 0, 0, 0) height 30 norm 0 reflections 21 class imag
+  dominant rep of e_L+n1+n2+n3 : (4, 6, 8, 12, 10, 8, 6, 4, 3, 2, 1, 0) height 64 norm -4 reflections 19 class imag
+  dominant rep of n1+n2+n3 : (6, 9, 12, 18, 15, 12, 9, 6, 3, 2, 1, 0) height 93 norm -6 reflections 0 class imag
+  dominant rep of w : (8, 12, 16, 24, 20, 16, 12, 8, 4, 3, 2, 1) height 126 norm -12 reflections 0 class imag
+  dominant rep of e_L+w : (6, 9, 12, 18, 15, 12, 9, 6, 4, 3, 2, 1) height 97 norm -10 reflections 19 class imag
+
+=== 4. E12 Cartan, time-like wire, pairings
+charge under w is -3T and under n_i - n_j is c_i - c_j: all 40817 of 40817 checks; <w,w> = -12 , <n_i-n_j, n_i-n_j> = 2
+<x,y> for x = m n_i, y = m' n_j split into time wire part -(3/4) T T' and space wires:
+    {'i': 1, 'm': 1, 'j': 1, 'mp': 1, 'xy': 0, 'time': '-3/4', 'space': '3/4'}
+    {'i': 1, 'm': 1, 'j': 2, 'mp': 1, 'xy': -1, 'time': '-3/4', 'space': '-1/4'}
+    {'i': 1, 'm': 1, 'j': 2, 'mp': -1, 'xy': 1, 'time': '3/4', 'space': '1/4'}
+    {'i': 1, 'm': 3, 'j': 2, 'mp': 1, 'xy': -3, 'time': '-9/4', 'space': '-3/4'}
+    {'i': 1, 'm': 1, 'j': 1, 'mp': -1, 'xy': 0, 'time': '3/4', 'space': '-3/4'}
+E8 wires, like labels e_L,e_L: {'photon': '3/4', 'Z': '1/20', 'colour': '0', 'room': '6/5', 'total': '2'} ; unlike e_L,-e_L: {'photon': '-3/4', 'Z': '-1/20', 'colour': '0', 'room': '-6/5', 'total': '-2'}
+two like labels alpha + m n_i, alpha + m' n_j (both real roots):
+    {'m': 3, 'mp': 1, 'links': (1, 2), 'total': -1, 'cls_a': 'real', 'cls_b': 'real', 'sum_class': 'real', 'sum_norm': 2}
+    {'m': 1, 'mp': 3, 'links': (1, 2), 'total': -1, 'cls_a': 'real', 'cls_b': 'real', 'sum_class': 'real', 'sum_norm': 2}
+    {'m': 1, 'mp': 1, 'links': (1, 2), 'total': 1, 'cls_a': 'real', 'cls_b': 'real', 'sum_class': 'no', 'sum_norm': 6}
+    {'m': 1, 'mp': 1, 'links': (1, 1), 'total': 2, 'cls_a': 'real', 'cls_b': 'real', 'sum_class': 'no', 'sum_norm': 8}
+    {'m': 2, 'mp': 1, 'links': (1, 2), 'total': 0, 'cls_a': 'real', 'cls_b': 'real', 'sum_class': 'no', 'sum_norm': 4}
+
+=== 5. same-copy mass operators
+pairings <e_L[a], e^c[b]> (rows a, cols b):
+    [0, -1, -1, -1]
+    [-1, 0, -1, -1]
+    [-1, -1, 0, -1]
+    [-1, -1, -1, 0]
+ copy 1: lambda = -(e_L+e^c): norm 4, Q-pairing 0, colour (0, 0), T3x2 1, wire split {photon:0, Z:4/5, colour:0, room:16/5, total:4}, day <b,lambda> = -4; real transitions e_L[a]@p -> -e^c[a]@q with operator real: 24
+ copy 2: lambda = -(e_L+e^c): norm 4, Q-pairing 0, colour (0, 0), T3x2 1, wire split {photon:0, Z:4/5, colour:0, room:16/5, total:4}, day <b,lambda> = -2; real transitions e_L[a]@p -> -e^c[a]@q with operator real: 24
+ copy 3: lambda = -(e_L+e^c): norm 4, Q-pairing 0, colour (0, 0), T3x2 1, wire split {photon:0, Z:4/5, colour:0, room:16/5, total:4}, day <b,lambda> = 0; real transitions e_L[a]@p -> -e^c[a]@q with operator real: 24
+ copy 4: lambda = -(e_L+e^c): norm 4, Q-pairing 0, colour (0, 0), T3x2 1, wire split {photon:0, Z:4/5, colour:0, room:16/5, total:4}, day <b,lambda> = 2; real transitions e_L[a]@p -> -e^c[a]@q with operator real: 24
+copy 1 transitions (p, q) as link coordinates: [((-1, 0, 0, 0), (0, 0, 0, 1)), ((-1, 0, 0, 0), (0, 0, 1, 0)), ((-1, 0, 0, 0), (0, 1, 0, 0)), ((0, -1, 0, 0), (0, 0, 0, 1)), ((0, -1, 0, 0), (0, 0, 1, 0)), ((0, -1, 0, 0), (1, 0, 0, 0)), ((0, 0, -1, 0), (0, 0, 0, 1)), ((0, 0, -1, 0), (0, 1, 0, 0)), ((0, 0, -1, 0), (1, 0, 0, 0)), ((0, 0, 0, -1), (0, 0, 1, 0)), ((0, 0, 0, -1), (0, 1, 0, 0)), ((0, 0, 0, -1), (1, 0, 0, 0)), ((0, 0, 0, 1), (-1, 0, 0, 0)), ((0, 0, 0, 1), (0, -1, 0, 0)), ((0, 0, 0, 1), (0, 0, -1, 0)), ((0, 0, 1, 0), (-1, 0, 0, 0)), ((0, 0, 1, 0), (0, -1, 0, 0)), ((0, 0, 1, 0), (0, 0, 0, -1)), ((0, 1, 0, 0), (-1, 0, 0, 0)), ((0, 1, 0, 0), (0, 0, -1, 0)), ((0, 1, 0, 0), (0, 0, 0, -1)), ((1, 0, 0, 0), (0, -1, 0, 0)), ((1, 0, 0, 0), (0, 0, -1, 0)), ((1, 0, 0, 0), (0, 0, 0, -1))]
+copy 1: lambda vs the 12 neutral Higgs roots r: (|lambda - r|^2, <lambda,r>) sorted: [(2, 2), (2, 2), (2, 2), (6, 0), (6, 0), (6, 0), (6, 0), (6, 0), (6, 0), (10, -2), (10, -2), (10, -2)]
+E8 root joins e_L[a] to -e^c[b] iff <e_L[a], e^c[b]> = -1: [[False, True, True, True], [True, False, True, True], [True, True, False, True], [True, True, True, False]]
+random orthogonal root pairs (alpha, beta) at (-s n_i, s n_k): all three real in 60 of 60
+
+=== extras
+copies [1]: (rank A, rank A|1) = (6, 6)
+copies [1, 2]: (rank A, rank A|1) = (7, 7)
+copies [1, 2, 3]: (rank A, rank A|1) = (8, 8)
+copies [1, 2, 3, 4]: (rank A, rank A|1) = (8, 9)
+copies [1, 4]: (rank A, rank A|1) = (7, 7)
+day <b,.> over the 16 of copy 1: values [(-3, 1), (-2, 1), (-1, 2), (0, 2), (1, 2), (2, 2), (3, 2), (4, 2), (5, 1), (6, 1)]
+lambda_1 = r_H + rho with r_H neutral Higgs root, rho: room_carrier ; <r_H, rho> = 0 ; Higgs root wire split Z, room: 4/5 6/5

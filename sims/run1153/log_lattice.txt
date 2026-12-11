@@ -1,0 +1,4 @@
+h = 0.01: budget alike in every cell to 1.8e-15; grows by 1.01000000 a step (1 + h = 1.01000000); field settled to 8.1e-16 of itself over two steps
+   r U at 4-7 cells 1.8274e-01, at 11-14 cells 4.5572e-02 (a full 1/r field would keep it the same); slope of ln(r U): -0.1968; -1/l = -2 sqrt(h) = -0.2000; ratio 0.984
+h = 0.0025: budget alike in every cell to 2.2e-15; grows by 1.00250000 a step (1 + h = 1.00250000); field settled to 1.2e-15 of itself over two steps
+   r U at 4-7 cells 3.2305e-01, at 11-14 cells 1.8673e-01 (a full 1/r field would keep it the same); slope of ln(r U): -0.0751; -1/l = -2 sqrt(h) = -0.1000; ratio 0.751

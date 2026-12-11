@@ -1,0 +1,43 @@
+[
+ {
+  "title": "The dictionary chi = (sqrt(omega), sqrt(alpha)) is forced: a reading of the chronon into the modem's sphere that every turn of the chronon, its phase included, turns as a direction is a multiple of the Hopf map; zero amplitude, zero share gives alpha = |z2|^2, omega = |z1|^2; SU(2) alone leaves a sphere of Hopf maps q v conj q; the degree 2 comes from the event of two alone (Jensen), with no continuity and no homogeneity",
+  "statement": "By hand, each step checked in sympy (run 2235). F(chi) = (t, x), alpha = (t - x_3)/2, omega = (t + x_3)/2. (1) SU(2) acts simply transitively on S^3 (U U_chi = U_(U chi)), so an SU(2)-equivariant x is x_v(chi) = R(U_chi) v for any fixed v: q -> q v conj q, a Hopf map for the complex structure v; x_v(e^{i phi} chi) = R(U_chi) R_3(-2 phi) v, blind to C^2's phase iff v || e_3. (2) If the phase acts on the sphere by one rotation P (U(2) through any homomorphism extending R), P commutes with SO(3), so P = 1; equivalently the stabiliser diag(1, e^{i psi}) turns about e_3 and fixes only e_3: x = a0 h(chi), h = chi^dag sigma chi. (3) alpha + omega = 1 (P1): alpha = (1 - a0)/2 + a0 |z2|^2 (CRY-2041's affine family), |a0| <= 1 by non-negativity, a0 = 1 by zero amplitude zero share (CRY-2028; on the machine the class (0, 30) reaches the pole): alpha = |z2|^2, omega = |z1|^2, u = h_3 (a0 = -1 swaps the labels, BOT-340). (4) Equivariance leaves the radial factor free (alpha/(alpha + omega) = |z2|^2/|chi|^2 for every degree d); the event of two keeping the count, on orthogonal a, b, gives Jensen's T(x) + T(y) = 2T((x + y)/2), and T >= 0, T(0) = 0 force T = c x: degree 2 (x^p passes only at p = 1). No continuity and no homogeneity are used. Premises: (a) chi in C^2 with its i (adopted 25 Nov, CRY-857); (E) every turn of the chronon, phase included, turns the modem's sphere of directions (on SU(2) this is CRY-2037's put-in (1)); (S) P1; (Z) CRY-2028; (K) P3, P4, CRY-2041 (2), for the counts' scale only. The dictionary merges with CRY-2037's put-in (1); the put-in 'a share is blind to the phase in each half' is replaced by 'the phase is a turn of the sphere', equivalent to it given SU(2)-equivariance. New relative to CRY-1317, CRY-1990 (Hopf used, not shown unique) and CRY-2041 (degree from P3, phase-blindness taken as given). Fills B80 given (a), (E), (S), (Z), (K).",
+  "open": "By hand with sympy checks; Jensen's theorem (bounded below gives affine) cited, not proven; no Lean. The extension of (E) to the phase is a premise in a new form, not derived from the discrete turns (run 2234 has not landed). Not shown: which chronon a root is (that a root's counted (E, Q)/30 is (|z2|^2, |z1|^2) of some chronon); the real place of CRY-2039 is untouched (|z|^2 is a norm, sin theta is not). No hostile read.",
+  "status": "computed",
+  "kind": "result",
+  "weight": "major",
+  "see": [
+   "CRY-777",
+   "CRY-2039",
+   "CRY-2041",
+   "BOT-244",
+   "CRY-1990",
+   "CRY-1317",
+   "CRY-2037",
+   "CRY-857",
+   "CRY-2028",
+   "CRY-1583"
+  ],
+  "lean": []
+ },
+ {
+  "title": "A place's shares are its chronons' pooled, exactly by counting: alpha_place = sum w_r alpha_r = rho_22 of the crowd's table sum w_r chi_r chi_r^dag for every phase, u_place = mean u_r; CRY-662's clock reads the pool only when an event's two slots are independent visitors; simultaneous visitors with one bit do not pool",
+  "statement": "Computed exactly (run 2235; core/, standard order; Fractions; sympy for the table with symbolic phases). Census of a root's day (E, Q): (0, 30) x2, (10, 20) x6, (14, 16) x60, (15, 15) x52, (16, 14) x60, (18, 12) x50, (24, 6) x10. (a) With one tick of the place one tick of one visitor and whole-day visits, alpha_place = sum_r w_r alpha_r and u_place = sum_r w_r u_r, w_r = v_r / sum v: all 7 classes, all 240 (alpha = 21/40, u = -1/20, N = 21/19, not empty space) and 300/300 random crowds; partial days depart by at most 47/15 empty ticks, zero on the mean over the 30 phases. (b) With the dictionary's chronons chi_r = (sqrt(omega_r) e^{ib_r}, sqrt(alpha_r) e^{ia_r}), rho_22 = alpha_place and rho_11 - rho_22 = u_place for every phase: Born's chance for a chronon drawn from the crowd, along the machine's axis, is the place's share; rho_12 depends on phases and is not counted. (c) N = alpha/omega is a function of the pooled u, not the mean of clocks (all 240: 21/19 against 815/672). CRY-662's event ladder gives alpha/omega in 300/300 crowds when the two slots are independent visitors; one visitor at free phases 2/300 (median -2.4 per cent, to -76); consecutive ticks of one root 0/300 (median -18 per cent, -69 to +163; all 240: 9/10). (d) Several visitors on one tick with one bit: OR departs by -0.25 to -0.52 in alpha (2 to 8 visitors), the sum of bits (CRY-1723's rule B) by -0.15 to -0.32; all 240 at once: sum alpha = 1, OR alpha = 0. Fills B81 on CRY-662's two conditions (one visitor per tick of the place; independent slots): the clock and Born read one pair of numbers, the diagonal of the crowd's table, at two grains. New relative to CRY-1723 (pooled counts against pooled bits by generation) and CRY-660/662 (the ladder for one share pair).",
+  "open": "The two conditions are CRY-662's assumptions (dealt to one place; batch 17's independent slots), not derived. Uses B80's dictionary for the Born side. Crowds are sets of roots with whole-day visits; no walk, no net; standard order only; not Lean. No hostile read.",
+  "status": "computed",
+  "kind": "result",
+  "weight": "major",
+  "see": [
+   "CRY-660",
+   "CRY-662",
+   "CRY-1723",
+   "CRY-1676",
+   "CRY-1679",
+   "CRY-1829",
+   "CRY-2041",
+   "CRY-1583",
+   "BOT-341"
+  ],
+  "lean": []
+ }
+]

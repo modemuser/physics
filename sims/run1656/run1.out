@@ -1,0 +1,40 @@
+basis_err 1.2878365041046891e-11
+phi_cols_are_walsh [('ty', 1), ('tz', 1), ('tx', 1)]
+exact_rotation {'max_imag_h': np.float64(4.41074323867577e-15), 'max_err_h_equals_minus_R(n,+-theta)': np.float64(1.9984014443252818e-15), 'sign_of_rotation_counts': {'+': 161, '-': 139}, 'static_exact_|Vv0+v0|': np.float64(1.471262332083431e-15), 'T_isometry': np.float64(1.9984014443252818e-15)}
+rotation_sign_table [([0.3, 0.2, 0.1], 'R(-theta) about n', 'n.k sign +1'), ([0.3, 0.2, -0.1], 'R(-theta) about n', 'n.k sign +1'), ([0.3, -0.2, 0.1], 'R(-theta) about n', 'n.k sign +1'), ([-0.3, 0.2, 0.1], 'R(+theta) about n', 'n.k sign -1'), ([0.1, 0.2, 0.3], 'R(-theta) about n', 'n.k sign +1'), ([0.5, 0.5, 0.5], 'R(-theta) about n', 'n.k sign +1'), ([-0.5, 0.5, 0.5], 'R(+theta) about n', 'n.k sign -1')]
+four_squares_identity_err 3.3306690738754696e-16
+sin2theta_err 2.220446049250313e-16
+wave_eq_2tick_on_theta_bands_err 3.2581783028960286e-15
+cayley_leapfrog_err 2.0539125955565396e-15
+V(k+2pi e_x)+V(k) 1.887379141862766e-15
+V real 0.0
+axis_static [{'k': 0.4, 'E_z': -0.9950041652780257, 'scalar': 0.09983341664682827, 'cos(k/4)': 0.9950041652780258, 'sin(k/4)': 0.09983341664682815}, {'k': 0.8, 'E_z': -0.9800665778412416, 'scalar': 0.19866933079506138, 'cos(k/4)': 0.9800665778412416, 'sin(k/4)': 0.19866933079506122}, {'k': 1.6, 'E_z': -0.9210609940028851, 'scalar': 0.3894183423086506, 'cos(k/4)': 0.9210609940028851, 'sin(k/4)': 0.3894183423086505}, {'k': 2.4, 'E_z': -0.825335614909678, 'scalar': 0.564642473395035, 'cos(k/4)': 0.8253356149096783, 'sin(k/4)': 0.5646424733950354}]
+(1, 2, 3)_exp_angle_lowdin_vs_tan(k/2) 3.7760268221798805
+(1, 2, 3)_exp_angle_walsh_vs_tan(k/2) 3.525124522104459
+(1, 2, 3)_exp_angle_walsh_vs_k 2.0008922676174405
+(1, 2, 3)_exp_angle_lowdin_vs_k 2.000892007096101
+(1, 1, 1)_exp_angle_lowdin_vs_tan(k/2) 3.834759518241692
+(1, 1, 1)_exp_angle_walsh_vs_tan(k/2) 3.9800998453027594
+(1, 1, 1)_exp_angle_walsh_vs_k 3.9800998453027594
+(1, 1, 1)_exp_angle_lowdin_vs_k 3.8347595182416905
+{'|k|': 0.05, 'theta': 0.025, 'scalar_amp(1+)': 0.0125, 'B_amp(antisym)': 0.00016, 'angle_lowdin_vs_k': 4e-05, 'angle_walsh_vs_k': 4e-05, 'angle_walsh_vs_sin k': 0.00012, 'angle_walsh_vs_2sin(k/2)': 6e-05, 'angle_lowdin_vs_tan(k/2)': 0.0, 'angle_walsh_vs_tan(k/2)': 0.0}
+{'|k|': 0.1, 'theta': 0.04998, 'scalar_amp(1+)': 0.02499, 'B_amp(antisym)': 0.00062, 'angle_lowdin_vs_k': 0.00017, 'angle_walsh_vs_k': 0.00017, 'angle_walsh_vs_sin k': 0.0005, 'angle_walsh_vs_2sin(k/2)': 0.00025, 'angle_lowdin_vs_tan(k/2)': 0.0, 'angle_walsh_vs_tan(k/2)': 0.0}
+{'|k|': 0.2, 'theta': 0.09983, 'scalar_amp(1+)': 0.0499, 'B_amp(antisym)': 0.0025, 'angle_lowdin_vs_k': 0.00066, 'angle_walsh_vs_k': 0.00066, 'angle_walsh_vs_sin k': 0.00199, 'angle_walsh_vs_2sin(k/2)': 0.00099, 'angle_lowdin_vs_tan(k/2)': 0.0, 'angle_walsh_vs_tan(k/2)': 0.0}
+{'|k|': 0.4, 'theta': 0.19865, 'scalar_amp(1+)': 0.09917, 'B_amp(antisym)': 0.00997, 'angle_lowdin_vs_k': 0.00266, 'angle_walsh_vs_k': 0.00266, 'angle_walsh_vs_sin k': 0.00799, 'angle_walsh_vs_2sin(k/2)': 0.00398, 'angle_lowdin_vs_tan(k/2)': 5e-05, 'angle_walsh_vs_tan(k/2)': 4e-05}
+{'|k|': 0.8, 'theta': 0.38887, 'scalar_amp(1+)': 0.19338, 'B_amp(antisym)': 0.03956, 'angle_lowdin_vs_k': 0.01083, 'angle_walsh_vs_k': 0.01083, 'angle_walsh_vs_sin k': 0.03255, 'angle_walsh_vs_2sin(k/2)': 0.01615, 'angle_lowdin_vs_tan(k/2)': 0.00075, 'angle_walsh_vs_tan(k/2)': 0.00074}
+{'|k|': 1.6, 'theta': 0.70022, 'scalar_amp(1+)': 0.34819, 'B_amp(antisym)': 0.15273, 'angle_lowdin_vs_k': 0.04809, 'angle_walsh_vs_k': 0.04789, 'angle_walsh_vs_sin k': 0.14073, 'angle_walsh_vs_2sin(k/2)': 0.06891, 'angle_lowdin_vs_tan(k/2)': 0.01402, 'angle_walsh_vs_tan(k/2)': 0.01296}
+{'dir': (1, 2, 3), '|k|': 0.05, 'band': 'qp', 'weight_in_Walsh_E': 1.0, '|F.F|/|F|^2 walsh (E.B, |E|-|B|)': 0.0, '|F.F|/|F|^2 dressed': 0.0, '|F.k|/(|F||k|) walsh': 2.9e-05, '|F.tan(k/2)|/..walsh': 0.0, '|F.n|dressed': 0.0}
+{'dir': (1, 2, 3), '|k|': 0.05, 'band': 'qm', 'weight_in_Walsh_E': 1.0, '|F.F|/|F|^2 walsh (E.B, |E|-|B|)': 0.0, '|F.F|/|F|^2 dressed': 0.0, '|F.k|/(|F||k|) walsh': 2.9e-05, '|F.tan(k/2)|/..walsh': 0.0, '|F.n|dressed': 0.0}
+{'dir': (1, 2, 3), '|k|': 0.1, 'band': 'qp', 'weight_in_Walsh_E': 1.0, '|F.F|/|F|^2 walsh (E.B, |E|-|B|)': 0.0, '|F.F|/|F|^2 dressed': 0.0, '|F.k|/(|F||k|) walsh': 0.000117, '|F.tan(k/2)|/..walsh': 0.0, '|F.n|dressed': 0.0}
+{'dir': (1, 2, 3), '|k|': 0.1, 'band': 'qm', 'weight_in_Walsh_E': 1.0, '|F.F|/|F|^2 walsh (E.B, |E|-|B|)': 0.0, '|F.F|/|F|^2 dressed': 0.0, '|F.k|/(|F||k|) walsh': 0.000117, '|F.tan(k/2)|/..walsh': 0.0, '|F.n|dressed': 0.0}
+{'dir': (1, 2, 3), '|k|': 0.2, 'band': 'qp', 'weight_in_Walsh_E': 0.999994, '|F.F|/|F|^2 walsh (E.B, |E|-|B|)': 0.0, '|F.F|/|F|^2 dressed': 0.0, '|F.k|/(|F||k|) walsh': 0.000468, '|F.tan(k/2)|/..walsh': 2e-06, '|F.n|dressed': 0.0}
+{'dir': (1, 2, 3), '|k|': 0.2, 'band': 'qm', 'weight_in_Walsh_E': 0.999994, '|F.F|/|F|^2 walsh (E.B, |E|-|B|)': 0.0, '|F.F|/|F|^2 dressed': 0.0, '|F.k|/(|F||k|) walsh': 0.000468, '|F.tan(k/2)|/..walsh': 2e-06, '|F.n|dressed': 0.0}
+{'dir': (1, 2, 3), '|k|': 0.4, 'band': 'qp', 'weight_in_Walsh_E': 0.999898, '|F.F|/|F|^2 walsh (E.B, |E|-|B|)': 0.0, '|F.F|/|F|^2 dressed': 0.0, '|F.k|/(|F||k|) walsh': 0.001881, '|F.tan(k/2)|/..walsh': 3.2e-05, '|F.n|dressed': 0.0}
+{'dir': (1, 2, 3), '|k|': 0.4, 'band': 'qm', 'weight_in_Walsh_E': 0.999898, '|F.F|/|F|^2 walsh (E.B, |E|-|B|)': 0.0, '|F.F|/|F|^2 dressed': 0.0, '|F.k|/(|F||k|) walsh': 0.001881, '|F.tan(k/2)|/..walsh': 3.2e-05, '|F.n|dressed': 0.0}
+{'dir': (1, 2, 3), '|k|': 0.8, 'band': 'qp', 'weight_in_Walsh_E': 0.998255, '|F.F|/|F|^2 walsh (E.B, |E|-|B|)': 0.0, '|F.F|/|F|^2 dressed': 0.0, '|F.k|/(|F||k|) walsh': 0.007658, '|F.tan(k/2)|/..walsh': 0.000542, '|F.n|dressed': 0.0}
+{'dir': (1, 2, 3), '|k|': 0.8, 'band': 'qm', 'weight_in_Walsh_E': 0.998255, '|F.F|/|F|^2 walsh (E.B, |E|-|B|)': 0.0, '|F.F|/|F|^2 dressed': 0.0, '|F.k|/(|F||k|) walsh': 0.007658, '|F.tan(k/2)|/..walsh': 0.000542, '|F.n|dressed': 0.0}
+{'|k|': 0.05, '||phiVphi - (-R)||': 0.0003124674571162272, 'phi V phi unitarity defect': 0.0006248372783215634}
+{'|k|': 0.1, '||phiVphi - (-R)||': 0.0012494797558277623, 'phi V phi unitarity defect': 0.0024973983115120922}
+{'|k|': 0.2, '||phiVphi - (-R)||': 0.004991704450975935, 'phi V phi unitarity defect': 0.009958491666054808}
+{'|k|': 0.4, '||phiVphi - (-R)||': 0.019869104754004295, 'phi V phi unitarity defect': 0.039343397497173374}
+{'|k|': 0.8, '||phiVphi - (-R)||': 0.07802766296234481, 'phi V phi unitarity defect': 0.14995991933090944}

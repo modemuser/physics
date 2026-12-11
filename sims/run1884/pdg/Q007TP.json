@@ -1,0 +1,21 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-12-04 04:46:23 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/Q007TP",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "Q007TP",
+  "description": "t-Quark Mass (Direct Measurements)",
+  "pdg_values": [
+    {
+      "value": 172.6035595874743,
+      "error_positive": 0.2713750020275726,
+      "error_negative": 0.273047806741856,
+      "value_text": "172.60+-0.27",
+      "unit": "GeV",
+      "scale_factor": 1.519116,
+      "type": "OUR AVERAGE"
+    }
+  ]
+}

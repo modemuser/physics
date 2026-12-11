@@ -1,0 +1,8943 @@
+{
+ "A_checks": {
+  "unitary_err": 2.220446049250313e-16,
+  "W2W1_minus_1": 1.8396516528539876e-17,
+  "Gamma_Us_Gamma_minus_UsDagger": 1.1102230246251565e-16,
+  "Sz_commutes_with_flip": 0.0,
+  "eig_residual": 6.905097879366622e-14,
+  "spectrum_kx_plus_pi_is_shift_by_pi": 1.7763568394002505e-15,
+  "spectrum_kx_ky_plus_pi_same": 1.3322676295501878e-15,
+  "plain_cosE_eq_cos_a_times_r_max_dev": 2.4424906541753444e-15
+ },
+ "B_k0": {
+  "theta=0.2,N=120,slab=40..79": {
+   "E0": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      0.98217,
+      0.98217
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.98007,
+      0.98007
+     ],
+     "speeds_eig_Hy": [
+      -0.98007,
+      0.98007
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.980067,
+     "vy": 0.980067,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      0.98217,
+      0.98217
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.98007,
+      0.98007
+     ],
+     "speeds_eig_Hy": [
+      -0.98007,
+      0.98007
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.980067,
+     "vy": 0.980067,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "Epi": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      0.98217,
+      0.98217
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.98007,
+      0.98007
+     ],
+     "speeds_eig_Hy": [
+      -0.98007,
+      0.98007
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.980067,
+     "vy": 0.980067,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      0.98217,
+      0.98217
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.98007,
+      0.98007
+     ],
+     "speeds_eig_Hy": [
+      -0.98007,
+      0.98007
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.980067,
+     "vy": 0.980067,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "E0_face0_decay_ratio_plain_slab": [],
+   "line_formula_(1-sin)/(1+sin)": 0.668517,
+   "cos_theta": 0.980067
+  },
+  "theta=0.2,N=240,slab=40..79": {
+   "E0": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      0.98217,
+      0.98217
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.98007,
+      0.98007
+     ],
+     "speeds_eig_Hy": [
+      -0.98007,
+      0.98007
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.980067,
+     "vy": 0.980067,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      0.98217,
+      0.98217
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.98007,
+      0.98007
+     ],
+     "speeds_eig_Hy": [
+      -0.98007,
+      0.98007
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.980067,
+     "vy": 0.980067,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "Epi": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      0.98217,
+      0.98217
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.98007,
+      0.98007
+     ],
+     "speeds_eig_Hy": [
+      -0.98007,
+      0.98007
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.980067,
+     "vy": 0.980067,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      0.98217,
+      0.98217
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.98007,
+      0.98007
+     ],
+     "speeds_eig_Hy": [
+      -0.98007,
+      0.98007
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.980067,
+     "vy": 0.980067,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "E0_face0_decay_ratio_plain_slab": [],
+   "line_formula_(1-sin)/(1+sin)": 0.668517,
+   "cos_theta": 0.980067
+  },
+  "theta=0.2,N=240,slab=80..159": {
+   "E0": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      0.98217,
+      0.98217
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.98007,
+      0.98007
+     ],
+     "speeds_eig_Hy": [
+      -0.98007,
+      0.98007
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.980067,
+     "vy": 0.980067,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      0.98217,
+      0.98217
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.98007,
+      0.98007
+     ],
+     "speeds_eig_Hy": [
+      -0.98007,
+      0.98007
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.980067,
+     "vy": 0.980067,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "Epi": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      0.98217,
+      0.98217
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.98007,
+      0.98007
+     ],
+     "speeds_eig_Hy": [
+      -0.98007,
+      0.98007
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.980067,
+     "vy": 0.980067,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      0.98217,
+      0.98217
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.98007,
+      0.98007
+     ],
+     "speeds_eig_Hy": [
+      -0.98007,
+      0.98007
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.980067,
+     "vy": 0.980067,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "E0_face0_decay_ratio_plain_slab": [
+    [
+     0.668517,
+     0.668517
+    ],
+    [
+     0.668517,
+     0.668517
+    ]
+   ],
+   "line_formula_(1-sin)/(1+sin)": 0.668517,
+   "cos_theta": 0.980067
+  },
+  "theta=0.2,N=360,slab=60..119": {
+   "E0": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      0.98217,
+      0.98217
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.98007,
+      0.98007
+     ],
+     "speeds_eig_Hy": [
+      -0.98007,
+      0.98007
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.980067,
+     "vy": 0.980067,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      0.98217,
+      0.98217
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.98007,
+      0.98007
+     ],
+     "speeds_eig_Hy": [
+      -0.98007,
+      0.98007
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.980067,
+     "vy": 0.980067,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "Epi": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      0.98217,
+      0.98217
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.98007,
+      0.98007
+     ],
+     "speeds_eig_Hy": [
+      -0.98007,
+      0.98007
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.980067,
+     "vy": 0.980067,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      0.98217,
+      0.98217
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.98007,
+      0.98007
+     ],
+     "speeds_eig_Hy": [
+      -0.98007,
+      0.98007
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.980067,
+     "vy": 0.980067,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "E0_face0_decay_ratio_plain_slab": [],
+   "line_formula_(1-sin)/(1+sin)": 0.668517,
+   "cos_theta": 0.980067
+  },
+  "theta=0.4,N=120,slab=40..79": {
+   "E0": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      0.99973,
+      0.99973
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.92106,
+      0.92106
+     ],
+     "speeds_eig_Hy": [
+      -0.92106,
+      0.92106
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.921061,
+     "vy": 0.921061,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      0.99973,
+      0.99973
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.92106,
+      0.92106
+     ],
+     "speeds_eig_Hy": [
+      -0.92106,
+      0.92106
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.921061,
+     "vy": 0.921061,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "Epi": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      0.99973,
+      0.99973
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.92106,
+      0.92106
+     ],
+     "speeds_eig_Hy": [
+      -0.92106,
+      0.92106
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.921061,
+     "vy": 0.921061,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      0.99973,
+      0.99973
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.92106,
+      0.92106
+     ],
+     "speeds_eig_Hy": [
+      -0.92106,
+      0.92106
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.921061,
+     "vy": 0.921061,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "E0_face0_decay_ratio_plain_slab": [
+    [
+     0.439451,
+     0.439451
+    ],
+    [
+     0.439451,
+     0.439451
+    ]
+   ],
+   "line_formula_(1-sin)/(1+sin)": 0.439451,
+   "cos_theta": 0.921061
+  },
+  "theta=0.4,N=240,slab=40..79": {
+   "E0": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      0.99973,
+      0.99973
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.92106,
+      0.92106
+     ],
+     "speeds_eig_Hy": [
+      -0.92106,
+      0.92106
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.921061,
+     "vy": 0.921061,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      0.99973,
+      0.99973
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.92106,
+      0.92106
+     ],
+     "speeds_eig_Hy": [
+      -0.92106,
+      0.92106
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.921061,
+     "vy": 0.921061,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "Epi": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      0.99973,
+      0.99973
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.92106,
+      0.92106
+     ],
+     "speeds_eig_Hy": [
+      -0.92106,
+      0.92106
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.921061,
+     "vy": 0.921061,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      0.99973,
+      0.99973
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.92106,
+      0.92106
+     ],
+     "speeds_eig_Hy": [
+      -0.92106,
+      0.92106
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.921061,
+     "vy": 0.921061,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "E0_face0_decay_ratio_plain_slab": [
+    [
+     0.439451,
+     0.439451
+    ],
+    [
+     0.439451,
+     0.439451
+    ]
+   ],
+   "line_formula_(1-sin)/(1+sin)": 0.439451,
+   "cos_theta": 0.921061
+  },
+  "theta=0.4,N=240,slab=80..159": {
+   "E0": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      0.99973,
+      0.99973
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.92106,
+      0.92106
+     ],
+     "speeds_eig_Hy": [
+      -0.92106,
+      0.92106
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.921061,
+     "vy": 0.921061,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      0.99973,
+      0.99973
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.92106,
+      0.92106
+     ],
+     "speeds_eig_Hy": [
+      -0.92106,
+      0.92106
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.921061,
+     "vy": 0.921061,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "Epi": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      0.99973,
+      0.99973
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.92106,
+      0.92106
+     ],
+     "speeds_eig_Hy": [
+      -0.92106,
+      0.92106
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.921061,
+     "vy": 0.921061,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      0.99973,
+      0.99973
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.92106,
+      0.92106
+     ],
+     "speeds_eig_Hy": [
+      -0.92106,
+      0.92106
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.921061,
+     "vy": 0.921061,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "E0_face0_decay_ratio_plain_slab": [
+    [
+     0.439451,
+     0.439451
+    ],
+    [
+     0.439451,
+     0.439451
+    ]
+   ],
+   "line_formula_(1-sin)/(1+sin)": 0.439451,
+   "cos_theta": 0.921061
+  },
+  "theta=0.4,N=360,slab=60..119": {
+   "E0": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      0.99973,
+      0.99973
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.92106,
+      0.92106
+     ],
+     "speeds_eig_Hy": [
+      -0.92106,
+      0.92106
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.921061,
+     "vy": 0.921061,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      0.99973,
+      0.99973
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.92106,
+      0.92106
+     ],
+     "speeds_eig_Hy": [
+      -0.92106,
+      0.92106
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.921061,
+     "vy": 0.921061,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "Epi": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      0.99973,
+      0.99973
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.92106,
+      0.92106
+     ],
+     "speeds_eig_Hy": [
+      -0.92106,
+      0.92106
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.921061,
+     "vy": 0.921061,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      0.99973,
+      0.99973
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.92106,
+      0.92106
+     ],
+     "speeds_eig_Hy": [
+      -0.92106,
+      0.92106
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.921061,
+     "vy": 0.921061,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "E0_face0_decay_ratio_plain_slab": [
+    [
+     0.439451,
+     0.439451
+    ],
+    [
+     0.439451,
+     0.439451
+    ]
+   ],
+   "line_formula_(1-sin)/(1+sin)": 0.439451,
+   "cos_theta": 0.921061
+  },
+  "theta=0.8,N=120,slab=40..79": {
+   "E0": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.69671,
+      0.69671
+     ],
+     "speeds_eig_Hy": [
+      -0.69671,
+      0.69671
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.696707,
+     "vy": 0.696707,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.69671,
+      0.69671
+     ],
+     "speeds_eig_Hy": [
+      -0.69671,
+      0.69671
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.696707,
+     "vy": 0.696707,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "Epi": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.69671,
+      0.69671
+     ],
+     "speeds_eig_Hy": [
+      -0.69671,
+      0.69671
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.696707,
+     "vy": 0.696707,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.69671,
+      0.69671
+     ],
+     "speeds_eig_Hy": [
+      -0.69671,
+      0.69671
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.696707,
+     "vy": 0.696707,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "E0_face0_decay_ratio_plain_slab": [
+    [
+     0.164581,
+     0.164581
+    ],
+    [
+     0.164581,
+     0.164581
+    ]
+   ],
+   "line_formula_(1-sin)/(1+sin)": 0.164581,
+   "cos_theta": 0.696707
+  },
+  "theta=0.8,N=240,slab=40..79": {
+   "E0": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.69671,
+      0.69671
+     ],
+     "speeds_eig_Hy": [
+      -0.69671,
+      0.69671
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.696707,
+     "vy": 0.696707,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.69671,
+      0.69671
+     ],
+     "speeds_eig_Hy": [
+      -0.69671,
+      0.69671
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.696707,
+     "vy": 0.696707,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "Epi": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.69671,
+      0.69671
+     ],
+     "speeds_eig_Hy": [
+      -0.69671,
+      0.69671
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.696707,
+     "vy": 0.696707,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.69671,
+      0.69671
+     ],
+     "speeds_eig_Hy": [
+      -0.69671,
+      0.69671
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.696707,
+     "vy": 0.696707,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "E0_face0_decay_ratio_plain_slab": [
+    [
+     0.164581,
+     0.164581
+    ],
+    [
+     0.164581,
+     0.164581
+    ]
+   ],
+   "line_formula_(1-sin)/(1+sin)": 0.164581,
+   "cos_theta": 0.696707
+  },
+  "theta=0.8,N=240,slab=80..159": {
+   "E0": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.69671,
+      0.69671
+     ],
+     "speeds_eig_Hy": [
+      -0.69671,
+      0.69671
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.696707,
+     "vy": 0.696707,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.69671,
+      0.69671
+     ],
+     "speeds_eig_Hy": [
+      -0.69671,
+      0.69671
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.696707,
+     "vy": 0.696707,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "Epi": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.69671,
+      0.69671
+     ],
+     "speeds_eig_Hy": [
+      -0.69671,
+      0.69671
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.696707,
+     "vy": 0.696707,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.69671,
+      0.69671
+     ],
+     "speeds_eig_Hy": [
+      -0.69671,
+      0.69671
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.696707,
+     "vy": 0.696707,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "E0_face0_decay_ratio_plain_slab": [
+    [
+     0.164581,
+     0.164581
+    ],
+    [
+     0.164581,
+     0.164581
+    ]
+   ],
+   "line_formula_(1-sin)/(1+sin)": 0.164581,
+   "cos_theta": 0.696707
+  },
+  "theta=0.8,N=360,slab=60..119": {
+   "E0": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.69671,
+      0.69671
+     ],
+     "speeds_eig_Hy": [
+      -0.69671,
+      0.69671
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.696707,
+     "vy": 0.696707,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.69671,
+      0.69671
+     ],
+     "speeds_eig_Hy": [
+      -0.69671,
+      0.69671
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.696707,
+     "vy": 0.696707,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "Epi": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.69671,
+      0.69671
+     ],
+     "speeds_eig_Hy": [
+      -0.69671,
+      0.69671
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.696707,
+     "vy": 0.696707,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.69671,
+      0.69671
+     ],
+     "speeds_eig_Hy": [
+      -0.69671,
+      0.69671
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.696707,
+     "vy": 0.696707,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "E0_face0_decay_ratio_plain_slab": [
+    [
+     0.164581,
+     0.164581
+    ],
+    [
+     0.164581,
+     0.164581
+    ]
+   ],
+   "line_formula_(1-sin)/(1+sin)": 0.164581,
+   "cos_theta": 0.696707
+  },
+  "theta=1.2,N=120,slab=40..79": {
+   "E0": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.36236,
+      0.36236
+     ],
+     "speeds_eig_Hy": [
+      -0.36236,
+      0.36236
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.362358,
+     "vy": 0.362358,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.36236,
+      0.36236
+     ],
+     "speeds_eig_Hy": [
+      -0.36236,
+      0.36236
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.362358,
+     "vy": 0.362358,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "Epi": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.36236,
+      0.36236
+     ],
+     "speeds_eig_Hy": [
+      -0.36236,
+      0.36236
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.362358,
+     "vy": 0.362358,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.36236,
+      0.36236
+     ],
+     "speeds_eig_Hy": [
+      -0.36236,
+      0.36236
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.362358,
+     "vy": 0.362358,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "E0_face0_decay_ratio_plain_slab": [
+    [
+     0.035176,
+     0.035176
+    ],
+    [
+     0.035176,
+     0.035176
+    ]
+   ],
+   "line_formula_(1-sin)/(1+sin)": 0.035176,
+   "cos_theta": 0.362358
+  },
+  "theta=1.2,N=240,slab=40..79": {
+   "E0": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.36236,
+      0.36236
+     ],
+     "speeds_eig_Hy": [
+      -0.36236,
+      0.36236
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.362358,
+     "vy": 0.362358,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.36236,
+      0.36236
+     ],
+     "speeds_eig_Hy": [
+      -0.36236,
+      0.36236
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.362358,
+     "vy": 0.362358,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "Epi": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.36236,
+      0.36236
+     ],
+     "speeds_eig_Hy": [
+      -0.36236,
+      0.36236
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.362358,
+     "vy": 0.362358,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.36236,
+      0.36236
+     ],
+     "speeds_eig_Hy": [
+      -0.36236,
+      0.36236
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.362358,
+     "vy": 0.362358,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "E0_face0_decay_ratio_plain_slab": [
+    [
+     0.035176,
+     0.035176
+    ],
+    [
+     0.035176,
+     0.035176
+    ]
+   ],
+   "line_formula_(1-sin)/(1+sin)": 0.035176,
+   "cos_theta": 0.362358
+  },
+  "theta=1.2,N=240,slab=80..159": {
+   "E0": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.36236,
+      0.36236
+     ],
+     "speeds_eig_Hy": [
+      -0.36236,
+      0.36236
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.362358,
+     "vy": 0.362358,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.36236,
+      0.36236
+     ],
+     "speeds_eig_Hy": [
+      -0.36236,
+      0.36236
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.362358,
+     "vy": 0.362358,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "Epi": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.36236,
+      0.36236
+     ],
+     "speeds_eig_Hy": [
+      -0.36236,
+      0.36236
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.362358,
+     "vy": 0.362358,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.36236,
+      0.36236
+     ],
+     "speeds_eig_Hy": [
+      -0.36236,
+      0.36236
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.362358,
+     "vy": 0.362358,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "E0_face0_decay_ratio_plain_slab": [
+    [
+     0.035176,
+     0.035176
+    ],
+    [
+     0.035176,
+     0.035176
+    ]
+   ],
+   "line_formula_(1-sin)/(1+sin)": 0.035176,
+   "cos_theta": 0.362358
+  },
+  "theta=1.2,N=360,slab=60..119": {
+   "E0": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": -0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.36236,
+      0.36236
+     ],
+     "speeds_eig_Hy": [
+      -0.36236,
+      0.36236
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.362358,
+     "vy": 0.362358,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.36236,
+      0.36236
+     ],
+     "speeds_eig_Hy": [
+      -0.36236,
+      0.36236
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.362358,
+     "vy": 0.362358,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "Epi": {
+    "n_states_total_near_E0": 4,
+    "face0": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "Gamma_sum": 0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      1.0,
+      1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.36236,
+      0.36236
+     ],
+     "speeds_eig_Hy": [
+      -0.36236,
+      0.36236
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.362358,
+     "vy": 0.362358,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": 1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": 1.0
+    },
+    "face1": {
+     "n": 2,
+     "window_weights": [
+      1.0,
+      1.0
+     ],
+     "Gamma_Sz_pairs": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "Gamma_sum": -0.0,
+     "Sz_sum": 0.0,
+     "Gamma_times_Sz": [
+      -1.0,
+      -1.0
+     ],
+     "speeds_eig_Hx": [
+      -0.36236,
+      0.36236
+     ],
+     "speeds_eig_Hy": [
+      -0.36236,
+      0.36236
+     ],
+     "anticommutator_Hx_Hy_norm": 0.0,
+     "Gamma_anticommutes_with_Hx": 0.0,
+     "vx": 0.362358,
+     "vy": 0.362358,
+     "Omega_eigs": [
+      -1.0,
+      1.0
+     ],
+     "hand_Omega_dot_Gamma": -1.0,
+     "hand_Omega_dot_Sz": 1.0,
+     "hand_Gamma_Sz_product_trace": -1.0
+    }
+   },
+   "E0_face0_decay_ratio_plain_slab": [
+    [
+     0.035176,
+     0.035176
+    ],
+    [
+     0.035176,
+     0.035176
+    ]
+   ],
+   "line_formula_(1-sin)/(1+sin)": 0.035176,
+   "cos_theta": 0.362358
+  }
+ },
+ "C_scan_theta0.4_N120": [
+  {
+   "kx": -0.5,
+   "ky": -0.5,
+   "faces": [
+    [
+     -0.0,
+     -0.0
+    ],
+    [
+     -0.0,
+     -0.0
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.0
+  },
+  {
+   "kx": -0.5,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ],
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.18067
+  },
+  {
+   "kx": -0.5,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ],
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.36021
+  },
+  {
+   "kx": -0.5,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ],
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.53718
+  },
+  {
+   "kx": -0.5,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.5,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ],
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.87234
+  },
+  {
+   "kx": -0.5,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ],
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.01779
+  },
+  {
+   "kx": -0.5,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ],
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.12755
+  },
+  {
+   "kx": -0.5,
+   "ky": 0.0,
+   "faces": [
+    [
+     -1.970796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.170796,
+     1.170796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.970796
+    ],
+    [
+     -1.970796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.170796,
+     1.170796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.970796
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.1708
+  },
+  {
+   "kx": -0.5,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ],
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.12755
+  },
+  {
+   "kx": -0.5,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ],
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.01779
+  },
+  {
+   "kx": -0.5,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ],
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.87234
+  },
+  {
+   "kx": -0.5,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.5,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ],
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.53718
+  },
+  {
+   "kx": -0.5,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ],
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.36021
+  },
+  {
+   "kx": -0.5,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ],
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.18067
+  },
+  {
+   "kx": -0.5,
+   "ky": 0.5,
+   "faces": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.0
+  },
+  {
+   "kx": -0.4375,
+   "ky": -0.5,
+   "faces": [
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ],
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.18067
+  },
+  {
+   "kx": -0.4375,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.8897,
+     -0.251893,
+     0.251893,
+     2.8897
+    ],
+    [
+     -2.8897,
+     -0.251893,
+     0.251893,
+     2.8897
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.25189
+  },
+  {
+   "kx": -0.4375,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ],
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.39358
+  },
+  {
+   "kx": -0.4375,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ],
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.55113
+  },
+  {
+   "kx": -0.4375,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.4375,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ],
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.85982
+  },
+  {
+   "kx": -0.4375,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ],
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.99256
+  },
+  {
+   "kx": -0.4375,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.051438,
+     -1.090155,
+     1.090155,
+     2.051438
+    ],
+    [
+     -2.051438,
+     -1.090155,
+     1.090155,
+     2.051438
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.09015
+  },
+  {
+   "kx": -0.4375,
+   "ky": 0.0,
+   "faces": [
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ],
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.12755
+  },
+  {
+   "kx": -0.4375,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.051438,
+     -1.090155,
+     1.090155,
+     2.051438
+    ],
+    [
+     -2.051438,
+     -1.090155,
+     1.090155,
+     2.051438
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.09015
+  },
+  {
+   "kx": -0.4375,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ],
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.99256
+  },
+  {
+   "kx": -0.4375,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ],
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.85982
+  },
+  {
+   "kx": -0.4375,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.4375,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ],
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.55113
+  },
+  {
+   "kx": -0.4375,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ],
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.39358
+  },
+  {
+   "kx": -0.4375,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.8897,
+     -0.251893,
+     0.251893,
+     2.8897
+    ],
+    [
+     -2.8897,
+     -0.251893,
+     0.251893,
+     2.8897
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.25189
+  },
+  {
+   "kx": -0.4375,
+   "ky": 0.5,
+   "faces": [
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ],
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.18067
+  },
+  {
+   "kx": -0.375,
+   "ky": -0.5,
+   "faces": [
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ],
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.36021
+  },
+  {
+   "kx": -0.375,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ],
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.39358
+  },
+  {
+   "kx": -0.375,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.663,
+     -0.478593,
+     0.478593,
+     2.663
+    ],
+    [
+     -2.663,
+     -0.478593,
+     0.478593,
+     2.663
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.47859
+  },
+  {
+   "kx": -0.375,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ],
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.58985
+  },
+  {
+   "kx": -0.375,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.375,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ],
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.8244
+  },
+  {
+   "kx": -0.375,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.218184,
+     -0.923409,
+     0.923409,
+     2.218184
+    ],
+    [
+     -2.218184,
+     -0.923409,
+     0.923409,
+     2.218184
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.92341
+  },
+  {
+   "kx": -0.375,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ],
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.99256
+  },
+  {
+   "kx": -0.375,
+   "ky": 0.0,
+   "faces": [
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ],
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.01779
+  },
+  {
+   "kx": -0.375,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ],
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.99256
+  },
+  {
+   "kx": -0.375,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.218184,
+     -0.923409,
+     0.923409,
+     2.218184
+    ],
+    [
+     -2.218184,
+     -0.923409,
+     0.923409,
+     2.218184
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.92341
+  },
+  {
+   "kx": -0.375,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ],
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.8244
+  },
+  {
+   "kx": -0.375,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.375,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ],
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.58985
+  },
+  {
+   "kx": -0.375,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.663,
+     -0.478593,
+     0.478593,
+     2.663
+    ],
+    [
+     -2.663,
+     -0.478593,
+     0.478593,
+     2.663
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.47859
+  },
+  {
+   "kx": -0.375,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ],
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.39358
+  },
+  {
+   "kx": -0.375,
+   "ky": 0.5,
+   "faces": [
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ],
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.36021
+  },
+  {
+   "kx": -0.3125,
+   "ky": -0.5,
+   "faces": [
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ],
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.53718
+  },
+  {
+   "kx": -0.3125,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ],
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.55113
+  },
+  {
+   "kx": -0.3125,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ],
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.58985
+  },
+  {
+   "kx": -0.3125,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.49595,
+     -0.645643,
+     0.645643,
+     2.49595
+    ],
+    [
+     -2.49595,
+     -0.645643,
+     0.645643,
+     2.49595
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.64564
+  },
+  {
+   "kx": -0.3125,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.3125,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.3699,
+     -0.771692,
+     0.771692,
+     2.3699
+    ],
+    [
+     -2.3699,
+     -0.771692,
+     0.771692,
+     2.3699
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.77169
+  },
+  {
+   "kx": -0.3125,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ],
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.8244
+  },
+  {
+   "kx": -0.3125,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ],
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.85982
+  },
+  {
+   "kx": -0.3125,
+   "ky": 0.0,
+   "faces": [
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ],
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.87234
+  },
+  {
+   "kx": -0.3125,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ],
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.85982
+  },
+  {
+   "kx": -0.3125,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ],
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.8244
+  },
+  {
+   "kx": -0.3125,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.3699,
+     -0.771692,
+     0.771692,
+     2.3699
+    ],
+    [
+     -2.3699,
+     -0.771692,
+     0.771692,
+     2.3699
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.77169
+  },
+  {
+   "kx": -0.3125,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.3125,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.49595,
+     -0.645643,
+     0.645643,
+     2.49595
+    ],
+    [
+     -2.49595,
+     -0.645643,
+     0.645643,
+     2.49595
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.64564
+  },
+  {
+   "kx": -0.3125,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ],
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.58985
+  },
+  {
+   "kx": -0.3125,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ],
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.55113
+  },
+  {
+   "kx": -0.3125,
+   "ky": 0.5,
+   "faces": [
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ],
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.53718
+  },
+  {
+   "kx": -0.25,
+   "ky": -0.5,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.25,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.25,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.25,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.25,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.25,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.25,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.25,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.25,
+   "ky": 0.0,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.25,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.25,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.25,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.25,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.25,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.25,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.25,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.25,
+   "ky": 0.5,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.1875,
+   "ky": -0.5,
+   "faces": [
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ],
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.87234
+  },
+  {
+   "kx": -0.1875,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ],
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.85982
+  },
+  {
+   "kx": -0.1875,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ],
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.8244
+  },
+  {
+   "kx": -0.1875,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.3699,
+     -0.771692,
+     0.771692,
+     2.3699
+    ],
+    [
+     -2.3699,
+     -0.771692,
+     0.771692,
+     2.3699
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.77169
+  },
+  {
+   "kx": -0.1875,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.1875,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.49595,
+     -0.645643,
+     0.645643,
+     2.49595
+    ],
+    [
+     -2.49595,
+     -0.645643,
+     0.645643,
+     2.49595
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.64564
+  },
+  {
+   "kx": -0.1875,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ],
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.58985
+  },
+  {
+   "kx": -0.1875,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ],
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.55113
+  },
+  {
+   "kx": -0.1875,
+   "ky": 0.0,
+   "faces": [
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ],
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.53718
+  },
+  {
+   "kx": -0.1875,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ],
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.55113
+  },
+  {
+   "kx": -0.1875,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ],
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.58985
+  },
+  {
+   "kx": -0.1875,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.49595,
+     -0.645643,
+     0.645643,
+     2.49595
+    ],
+    [
+     -2.49595,
+     -0.645643,
+     0.645643,
+     2.49595
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.64564
+  },
+  {
+   "kx": -0.1875,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.1875,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.3699,
+     -0.771692,
+     0.771692,
+     2.3699
+    ],
+    [
+     -2.3699,
+     -0.771692,
+     0.771692,
+     2.3699
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.77169
+  },
+  {
+   "kx": -0.1875,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ],
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.8244
+  },
+  {
+   "kx": -0.1875,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ],
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.85982
+  },
+  {
+   "kx": -0.1875,
+   "ky": 0.5,
+   "faces": [
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ],
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.87234
+  },
+  {
+   "kx": -0.125,
+   "ky": -0.5,
+   "faces": [
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ],
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.01779
+  },
+  {
+   "kx": -0.125,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ],
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.99256
+  },
+  {
+   "kx": -0.125,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.218184,
+     -0.923409,
+     0.923409,
+     2.218184
+    ],
+    [
+     -2.218184,
+     -0.923409,
+     0.923409,
+     2.218184
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.92341
+  },
+  {
+   "kx": -0.125,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ],
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.8244
+  },
+  {
+   "kx": -0.125,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.125,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ],
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.58985
+  },
+  {
+   "kx": -0.125,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.663,
+     -0.478593,
+     0.478593,
+     2.663
+    ],
+    [
+     -2.663,
+     -0.478593,
+     0.478593,
+     2.663
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.47859
+  },
+  {
+   "kx": -0.125,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ],
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.39358
+  },
+  {
+   "kx": -0.125,
+   "ky": 0.0,
+   "faces": [
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ],
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.36021
+  },
+  {
+   "kx": -0.125,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ],
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.39358
+  },
+  {
+   "kx": -0.125,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.663,
+     -0.478593,
+     0.478593,
+     2.663
+    ],
+    [
+     -2.663,
+     -0.478593,
+     0.478593,
+     2.663
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.47859
+  },
+  {
+   "kx": -0.125,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ],
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.58985
+  },
+  {
+   "kx": -0.125,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.125,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ],
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.8244
+  },
+  {
+   "kx": -0.125,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.218184,
+     -0.923409,
+     0.923409,
+     2.218184
+    ],
+    [
+     -2.218184,
+     -0.923409,
+     0.923409,
+     2.218184
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.92341
+  },
+  {
+   "kx": -0.125,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ],
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.99256
+  },
+  {
+   "kx": -0.125,
+   "ky": 0.5,
+   "faces": [
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ],
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.01779
+  },
+  {
+   "kx": -0.0625,
+   "ky": -0.5,
+   "faces": [
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ],
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.12755
+  },
+  {
+   "kx": -0.0625,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.051438,
+     -1.090155,
+     1.090155,
+     2.051438
+    ],
+    [
+     -2.051438,
+     -1.090155,
+     1.090155,
+     2.051438
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.09015
+  },
+  {
+   "kx": -0.0625,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ],
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.99256
+  },
+  {
+   "kx": -0.0625,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ],
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.85982
+  },
+  {
+   "kx": -0.0625,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.0625,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ],
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.55113
+  },
+  {
+   "kx": -0.0625,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ],
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.39358
+  },
+  {
+   "kx": -0.0625,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.8897,
+     -0.251893,
+     0.251893,
+     2.8897
+    ],
+    [
+     -2.8897,
+     -0.251893,
+     0.251893,
+     2.8897
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.25189
+  },
+  {
+   "kx": -0.0625,
+   "ky": 0.0,
+   "faces": [
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ],
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.18067
+  },
+  {
+   "kx": -0.0625,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.8897,
+     -0.251893,
+     0.251893,
+     2.8897
+    ],
+    [
+     -2.8897,
+     -0.251893,
+     0.251893,
+     2.8897
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.25189
+  },
+  {
+   "kx": -0.0625,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ],
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.39358
+  },
+  {
+   "kx": -0.0625,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ],
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.55113
+  },
+  {
+   "kx": -0.0625,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": -0.0625,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ],
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.85982
+  },
+  {
+   "kx": -0.0625,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ],
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.99256
+  },
+  {
+   "kx": -0.0625,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.051438,
+     -1.090155,
+     1.090155,
+     2.051438
+    ],
+    [
+     -2.051438,
+     -1.090155,
+     1.090155,
+     2.051438
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.09015
+  },
+  {
+   "kx": -0.0625,
+   "ky": 0.5,
+   "faces": [
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ],
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.12755
+  },
+  {
+   "kx": 0.0,
+   "ky": -0.5,
+   "faces": [
+    [
+     -1.970796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.170796,
+     1.170796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.970796
+    ],
+    [
+     -1.970796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.170796,
+     1.170796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.970796
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.1708
+  },
+  {
+   "kx": 0.0,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ],
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.12755
+  },
+  {
+   "kx": 0.0,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ],
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.01779
+  },
+  {
+   "kx": 0.0,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ],
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.87234
+  },
+  {
+   "kx": 0.0,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.0,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ],
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.53718
+  },
+  {
+   "kx": 0.0,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ],
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.36021
+  },
+  {
+   "kx": 0.0,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ],
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.18067
+  },
+  {
+   "kx": 0.0,
+   "ky": 0.0,
+   "faces": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.0
+  },
+  {
+   "kx": 0.0,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ],
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.18067
+  },
+  {
+   "kx": 0.0,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ],
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.36021
+  },
+  {
+   "kx": 0.0,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ],
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.53718
+  },
+  {
+   "kx": 0.0,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.0,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ],
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.87234
+  },
+  {
+   "kx": 0.0,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ],
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.01779
+  },
+  {
+   "kx": 0.0,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ],
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.12755
+  },
+  {
+   "kx": 0.0,
+   "ky": 0.5,
+   "faces": [
+    [
+     -1.970796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.170796,
+     1.170796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.970796
+    ],
+    [
+     -1.970796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.170796,
+     1.170796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.970796
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.1708
+  },
+  {
+   "kx": 0.0625,
+   "ky": -0.5,
+   "faces": [
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ],
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.12755
+  },
+  {
+   "kx": 0.0625,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.051438,
+     -1.090155,
+     1.090155,
+     2.051438
+    ],
+    [
+     -2.051438,
+     -1.090155,
+     1.090155,
+     2.051438
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.09015
+  },
+  {
+   "kx": 0.0625,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ],
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.99256
+  },
+  {
+   "kx": 0.0625,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ],
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.85982
+  },
+  {
+   "kx": 0.0625,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.0625,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ],
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.55113
+  },
+  {
+   "kx": 0.0625,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ],
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.39358
+  },
+  {
+   "kx": 0.0625,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.8897,
+     -0.251893,
+     0.251893,
+     2.8897
+    ],
+    [
+     -2.8897,
+     -0.251893,
+     0.251893,
+     2.8897
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.25189
+  },
+  {
+   "kx": 0.0625,
+   "ky": 0.0,
+   "faces": [
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ],
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.18067
+  },
+  {
+   "kx": 0.0625,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.8897,
+     -0.251893,
+     0.251893,
+     2.8897
+    ],
+    [
+     -2.8897,
+     -0.251893,
+     0.251893,
+     2.8897
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.25189
+  },
+  {
+   "kx": 0.0625,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ],
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.39358
+  },
+  {
+   "kx": 0.0625,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ],
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.55113
+  },
+  {
+   "kx": 0.0625,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.0625,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ],
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.85982
+  },
+  {
+   "kx": 0.0625,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ],
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.99256
+  },
+  {
+   "kx": 0.0625,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.051438,
+     -1.090155,
+     1.090155,
+     2.051438
+    ],
+    [
+     -2.051438,
+     -1.090155,
+     1.090155,
+     2.051438
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.09015
+  },
+  {
+   "kx": 0.0625,
+   "ky": 0.5,
+   "faces": [
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ],
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.12755
+  },
+  {
+   "kx": 0.125,
+   "ky": -0.5,
+   "faces": [
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ],
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.01779
+  },
+  {
+   "kx": 0.125,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ],
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.99256
+  },
+  {
+   "kx": 0.125,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.218184,
+     -0.923409,
+     0.923409,
+     2.218184
+    ],
+    [
+     -2.218184,
+     -0.923409,
+     0.923409,
+     2.218184
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.92341
+  },
+  {
+   "kx": 0.125,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ],
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.8244
+  },
+  {
+   "kx": 0.125,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.125,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ],
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.58985
+  },
+  {
+   "kx": 0.125,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.663,
+     -0.478593,
+     0.478593,
+     2.663
+    ],
+    [
+     -2.663,
+     -0.478593,
+     0.478593,
+     2.663
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.47859
+  },
+  {
+   "kx": 0.125,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ],
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.39358
+  },
+  {
+   "kx": 0.125,
+   "ky": 0.0,
+   "faces": [
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ],
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.36021
+  },
+  {
+   "kx": 0.125,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ],
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.39358
+  },
+  {
+   "kx": 0.125,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.663,
+     -0.478593,
+     0.478593,
+     2.663
+    ],
+    [
+     -2.663,
+     -0.478593,
+     0.478593,
+     2.663
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.47859
+  },
+  {
+   "kx": 0.125,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ],
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.58985
+  },
+  {
+   "kx": 0.125,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.125,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ],
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.8244
+  },
+  {
+   "kx": 0.125,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.218184,
+     -0.923409,
+     0.923409,
+     2.218184
+    ],
+    [
+     -2.218184,
+     -0.923409,
+     0.923409,
+     2.218184
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.92341
+  },
+  {
+   "kx": 0.125,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ],
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.99256
+  },
+  {
+   "kx": 0.125,
+   "ky": 0.5,
+   "faces": [
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ],
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.01779
+  },
+  {
+   "kx": 0.1875,
+   "ky": -0.5,
+   "faces": [
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ],
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.87234
+  },
+  {
+   "kx": 0.1875,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ],
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.85982
+  },
+  {
+   "kx": 0.1875,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ],
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.8244
+  },
+  {
+   "kx": 0.1875,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.3699,
+     -0.771692,
+     0.771692,
+     2.3699
+    ],
+    [
+     -2.3699,
+     -0.771692,
+     0.771692,
+     2.3699
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.77169
+  },
+  {
+   "kx": 0.1875,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.1875,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.49595,
+     -0.645643,
+     0.645643,
+     2.49595
+    ],
+    [
+     -2.49595,
+     -0.645643,
+     0.645643,
+     2.49595
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.64564
+  },
+  {
+   "kx": 0.1875,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ],
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.58985
+  },
+  {
+   "kx": 0.1875,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ],
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.55113
+  },
+  {
+   "kx": 0.1875,
+   "ky": 0.0,
+   "faces": [
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ],
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.53718
+  },
+  {
+   "kx": 0.1875,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ],
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.55113
+  },
+  {
+   "kx": 0.1875,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ],
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.58985
+  },
+  {
+   "kx": 0.1875,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.49595,
+     -0.645643,
+     0.645643,
+     2.49595
+    ],
+    [
+     -2.49595,
+     -0.645643,
+     0.645643,
+     2.49595
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.64564
+  },
+  {
+   "kx": 0.1875,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.1875,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.3699,
+     -0.771692,
+     0.771692,
+     2.3699
+    ],
+    [
+     -2.3699,
+     -0.771692,
+     0.771692,
+     2.3699
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.77169
+  },
+  {
+   "kx": 0.1875,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ],
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.8244
+  },
+  {
+   "kx": 0.1875,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ],
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.85982
+  },
+  {
+   "kx": 0.1875,
+   "ky": 0.5,
+   "faces": [
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ],
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.87234
+  },
+  {
+   "kx": 0.25,
+   "ky": -0.5,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.25,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.25,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.25,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.25,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.25,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.25,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.25,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.25,
+   "ky": 0.0,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.25,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.25,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.25,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.25,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.25,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.25,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.25,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.25,
+   "ky": 0.5,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.3125,
+   "ky": -0.5,
+   "faces": [
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ],
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.53718
+  },
+  {
+   "kx": 0.3125,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ],
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.55113
+  },
+  {
+   "kx": 0.3125,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ],
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.58985
+  },
+  {
+   "kx": 0.3125,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.49595,
+     -0.645643,
+     0.645643,
+     2.49595
+    ],
+    [
+     -2.49595,
+     -0.645643,
+     0.645643,
+     2.49595
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.64564
+  },
+  {
+   "kx": 0.3125,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.3125,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.3699,
+     -0.771692,
+     0.771692,
+     2.3699
+    ],
+    [
+     -2.3699,
+     -0.771692,
+     0.771692,
+     2.3699
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.77169
+  },
+  {
+   "kx": 0.3125,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ],
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.8244
+  },
+  {
+   "kx": 0.3125,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ],
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.85982
+  },
+  {
+   "kx": 0.3125,
+   "ky": 0.0,
+   "faces": [
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ],
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.87234
+  },
+  {
+   "kx": 0.3125,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ],
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.85982
+  },
+  {
+   "kx": 0.3125,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ],
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.8244
+  },
+  {
+   "kx": 0.3125,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.3699,
+     -0.771692,
+     0.771692,
+     2.3699
+    ],
+    [
+     -2.3699,
+     -0.771692,
+     0.771692,
+     2.3699
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.77169
+  },
+  {
+   "kx": 0.3125,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.3125,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.49595,
+     -0.645643,
+     0.645643,
+     2.49595
+    ],
+    [
+     -2.49595,
+     -0.645643,
+     0.645643,
+     2.49595
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.64564
+  },
+  {
+   "kx": 0.3125,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ],
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.58985
+  },
+  {
+   "kx": 0.3125,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ],
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.55113
+  },
+  {
+   "kx": 0.3125,
+   "ky": 0.5,
+   "faces": [
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ],
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.53718
+  },
+  {
+   "kx": 0.375,
+   "ky": -0.5,
+   "faces": [
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ],
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.36021
+  },
+  {
+   "kx": 0.375,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ],
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.39358
+  },
+  {
+   "kx": 0.375,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.663,
+     -0.478593,
+     0.478593,
+     2.663
+    ],
+    [
+     -2.663,
+     -0.478593,
+     0.478593,
+     2.663
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.47859
+  },
+  {
+   "kx": 0.375,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ],
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.58985
+  },
+  {
+   "kx": 0.375,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.375,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ],
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.8244
+  },
+  {
+   "kx": 0.375,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.218184,
+     -0.923409,
+     0.923409,
+     2.218184
+    ],
+    [
+     -2.218184,
+     -0.923409,
+     0.923409,
+     2.218184
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.92341
+  },
+  {
+   "kx": 0.375,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ],
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.99256
+  },
+  {
+   "kx": 0.375,
+   "ky": 0.0,
+   "faces": [
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ],
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.01779
+  },
+  {
+   "kx": 0.375,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ],
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.99256
+  },
+  {
+   "kx": 0.375,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.218184,
+     -0.923409,
+     0.923409,
+     2.218184
+    ],
+    [
+     -2.218184,
+     -0.923409,
+     0.923409,
+     2.218184
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.92341
+  },
+  {
+   "kx": 0.375,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ],
+    [
+     -2.317197,
+     -0.824396,
+     0.824396,
+     2.317197
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.8244
+  },
+  {
+   "kx": 0.375,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.375,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ],
+    [
+     -2.551747,
+     -0.589846,
+     0.589846,
+     2.551747
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.58985
+  },
+  {
+   "kx": 0.375,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.663,
+     -0.478593,
+     0.478593,
+     2.663
+    ],
+    [
+     -2.663,
+     -0.478593,
+     0.478593,
+     2.663
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.47859
+  },
+  {
+   "kx": 0.375,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ],
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.39358
+  },
+  {
+   "kx": 0.375,
+   "ky": 0.5,
+   "faces": [
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ],
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.36021
+  },
+  {
+   "kx": 0.4375,
+   "ky": -0.5,
+   "faces": [
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ],
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.18067
+  },
+  {
+   "kx": 0.4375,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.8897,
+     -0.251893,
+     0.251893,
+     2.8897
+    ],
+    [
+     -2.8897,
+     -0.251893,
+     0.251893,
+     2.8897
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.25189
+  },
+  {
+   "kx": 0.4375,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ],
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.39358
+  },
+  {
+   "kx": 0.4375,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ],
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.55113
+  },
+  {
+   "kx": 0.4375,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.4375,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ],
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.85982
+  },
+  {
+   "kx": 0.4375,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ],
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.99256
+  },
+  {
+   "kx": 0.4375,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.051438,
+     -1.090155,
+     1.090155,
+     2.051438
+    ],
+    [
+     -2.051438,
+     -1.090155,
+     1.090155,
+     2.051438
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.09015
+  },
+  {
+   "kx": 0.4375,
+   "ky": 0.0,
+   "faces": [
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ],
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.12755
+  },
+  {
+   "kx": 0.4375,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.051438,
+     -1.090155,
+     1.090155,
+     2.051438
+    ],
+    [
+     -2.051438,
+     -1.090155,
+     1.090155,
+     2.051438
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.09015
+  },
+  {
+   "kx": 0.4375,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ],
+    [
+     -2.149035,
+     -0.992558,
+     0.992558,
+     2.149035
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.99256
+  },
+  {
+   "kx": 0.4375,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ],
+    [
+     -2.281774,
+     -0.859818,
+     0.859818,
+     2.281774
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.85982
+  },
+  {
+   "kx": 0.4375,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.4375,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ],
+    [
+     -2.590465,
+     -0.551128,
+     0.551128,
+     2.590465
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.55113
+  },
+  {
+   "kx": 0.4375,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ],
+    [
+     -2.748013,
+     -0.39358,
+     0.39358,
+     2.748013
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.39358
+  },
+  {
+   "kx": 0.4375,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.8897,
+     -0.251893,
+     0.251893,
+     2.8897
+    ],
+    [
+     -2.8897,
+     -0.251893,
+     0.251893,
+     2.8897
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.25189
+  },
+  {
+   "kx": 0.4375,
+   "ky": 0.5,
+   "faces": [
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ],
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.18067
+  },
+  {
+   "kx": 0.5,
+   "ky": -0.5,
+   "faces": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.0
+  },
+  {
+   "kx": 0.5,
+   "ky": -0.4375,
+   "faces": [
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ],
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.18067
+  },
+  {
+   "kx": 0.5,
+   "ky": -0.375,
+   "faces": [
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ],
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.36021
+  },
+  {
+   "kx": 0.5,
+   "ky": -0.3125,
+   "faces": [
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ],
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.53718
+  },
+  {
+   "kx": 0.5,
+   "ky": -0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.5,
+   "ky": -0.1875,
+   "faces": [
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ],
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.87234
+  },
+  {
+   "kx": 0.5,
+   "ky": -0.125,
+   "faces": [
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ],
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.01779
+  },
+  {
+   "kx": 0.5,
+   "ky": -0.0625,
+   "faces": [
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ],
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.12755
+  },
+  {
+   "kx": 0.5,
+   "ky": 0.0,
+   "faces": [
+    [
+     -1.970796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.170796,
+     1.170796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.970796
+    ],
+    [
+     -1.970796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.570796,
+     -1.170796,
+     1.170796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.570796,
+     1.970796
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.1708
+  },
+  {
+   "kx": 0.5,
+   "ky": 0.0625,
+   "faces": [
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ],
+    [
+     -2.014045,
+     -1.127547,
+     1.127547,
+     2.014045
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.12755
+  },
+  {
+   "kx": 0.5,
+   "ky": 0.125,
+   "faces": [
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ],
+    [
+     -2.123802,
+     -1.01779,
+     1.01779,
+     2.123802
+    ]
+   ],
+   "gaps_bulk_min_absE": 1.01779
+  },
+  {
+   "kx": 0.5,
+   "ky": 0.1875,
+   "faces": [
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ],
+    [
+     -2.269255,
+     -0.872338,
+     0.872338,
+     2.269255
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.87234
+  },
+  {
+   "kx": 0.5,
+   "ky": 0.25,
+   "faces": [
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ],
+    [
+     -2.432311,
+     -0.709281,
+     0.709281,
+     2.432311
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.70928
+  },
+  {
+   "kx": 0.5,
+   "ky": 0.3125,
+   "faces": [
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ],
+    [
+     -2.604414,
+     -0.537179,
+     0.537179,
+     2.604414
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.53718
+  },
+  {
+   "kx": 0.5,
+   "ky": 0.375,
+   "faces": [
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ],
+    [
+     -2.781378,
+     -0.360214,
+     0.360214,
+     2.781378
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.36021
+  },
+  {
+   "kx": 0.5,
+   "ky": 0.4375,
+   "faces": [
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ],
+    [
+     -2.960921,
+     -0.180671,
+     0.180671,
+     2.960921
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.18067
+  },
+  {
+   "kx": 0.5,
+   "ky": 0.5,
+   "faces": [
+    [
+     -0.0,
+     -0.0
+    ],
+    [
+     -0.0,
+     -0.0
+    ]
+   ],
+   "gaps_bulk_min_absE": 0.0
+  }
+ ],
+ "D_points_with_face_mode_at_0_or_pi_in_scan": [
+  [
+   -0.5,
+   -0.5,
+   0
+  ],
+  [
+   -0.5,
+   0.5,
+   0
+  ],
+  [
+   0.0,
+   0.0,
+   0
+  ],
+  [
+   0.5,
+   -0.5,
+   0
+  ],
+  [
+   0.5,
+   0.5,
+   0
+  ]
+ ]
+}

@@ -1,0 +1,329 @@
+{
+ "a4_roots": 20,
+ "third_A4_is_tail_nodes_9_12": true,
+ "ten_null_vectors": {
+  "norm0": true,
+  "shared": [
+   "-1"
+  ],
+  "disjoint": [
+   "-2"
+  ]
+ },
+ "third_complement": {
+  "rank": 8,
+  "det": -15,
+  "sig": [
+   7,
+   1
+  ]
+ },
+ "index_E7_A4_u": 10,
+ "complement_still": {
+  "det": -15,
+  "disc_equal_third": true
+ },
+ "complement_turning": {
+  "det": -15,
+  "disc_equal_third": true
+ },
+ "complement_roots_by_c": {
+  "0": 126,
+  "1": 5544,
+  "2": 133182,
+  "3": 802872
+ },
+ "tail_A4_conjugate_to_E8_A4": true,
+ "classes_same": true,
+ "theta_proj_still": "6/5",
+ "theta_proj_turning": "4/5",
+ "Cox_order": 5,
+ "gKg_perm_tau": [
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   1
+  ]
+ ],
+ "S4_carriers_order": 24,
+ "gKg_on_copies": {
+  "4": [
+   "('+', 1)"
+  ],
+  "1": [
+   "('+', 2)"
+  ],
+  "2": [
+   "('+', 3)"
+  ],
+  "3": [
+   "('+', 4)"
+  ]
+ },
+ "W1_on_tau": [
+  "+[]",
+  "+[]",
+  "+[]",
+  "+[]"
+ ],
+ "W15_on_tau": [
+  "+[(3, -1)]",
+  "+[(2, 1)]",
+  "+[(1, -1)]",
+  "+[(4, 1)]"
+ ],
+ "W10_on_tau": [
+  "+[]",
+  "+[]",
+  "+[]",
+  "+[]"
+ ],
+ "W6_on_tau": [
+  "+[]",
+  "+[]",
+  "+[]",
+  "+[]"
+ ],
+ "Winv_vs_K_on_sixteens": {
+  "stay": 35,
+  "equal": 0,
+  "copymoves": {
+   "(4, 1)": 5,
+   "(1, 2)": 10,
+   "(2, 3)": 10,
+   "(3, 4)": 10
+  }
+ },
+ "A2_conj_tail_E8": true,
+ "diff_group_order": 60,
+ "triangle_235": true,
+ "marks": {
+  "1": 2,
+  "2": 3,
+  "3": 4,
+  "4": 6,
+  "5": 5,
+  "6": 4,
+  "7": 3,
+  "8": 2,
+  "0": 1
+ },
+ "sum_squares": 120,
+ "general_k": {
+  "1": {
+   "k": 1,
+   "rank": 9,
+   "gram_ok": true,
+   "L_signature": [
+    0,
+    0
+   ],
+   "E8_orth": true,
+   "basis_det": -1,
+   "det_Cartan": 0,
+   "beta_norms": [
+    2
+   ],
+   "beta_gram_is_I_plus_J": true,
+   "beta_supported_on_tail": true,
+   "beta_chain": true,
+   "S_order": 2,
+   "A_order": 1,
+   "Tdiff_eq_sbsb": true,
+   "orbit_n1": 1,
+   "A_element_orders": [
+    1
+   ],
+   "S_element_orders": [
+    1,
+    2
+   ]
+  },
+  "2": {
+   "k": 2,
+   "rank": 10,
+   "gram_ok": true,
+   "L_signature": [
+    1,
+    1
+   ],
+   "E8_orth": true,
+   "basis_det": 1,
+   "det_Cartan": -1,
+   "beta_norms": [
+    2
+   ],
+   "beta_gram_is_I_plus_J": true,
+   "beta_supported_on_tail": true,
+   "beta_chain": true,
+   "S_order": 6,
+   "A_order": 3,
+   "Tdiff_eq_sbsb": true,
+   "orbit_n1": 3,
+   "A_element_orders": [
+    1,
+    3
+   ],
+   "S_element_orders": [
+    1,
+    2,
+    3
+   ]
+  },
+  "3": {
+   "k": 3,
+   "rank": 11,
+   "gram_ok": true,
+   "L_signature": [
+    2,
+    1
+   ],
+   "E8_orth": true,
+   "basis_det": -1,
+   "det_Cartan": -2,
+   "beta_norms": [
+    2
+   ],
+   "beta_gram_is_I_plus_J": true,
+   "beta_supported_on_tail": true,
+   "beta_chain": true,
+   "S_order": 24,
+   "A_order": 12,
+   "Tdiff_eq_sbsb": true,
+   "orbit_n1": 6,
+   "A_element_orders": [
+    1,
+    2,
+    3
+   ],
+   "S_element_orders": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "4": {
+   "k": 4,
+   "rank": 12,
+   "gram_ok": true,
+   "L_signature": [
+    3,
+    1
+   ],
+   "E8_orth": true,
+   "basis_det": 1,
+   "det_Cartan": -3,
+   "beta_norms": [
+    2
+   ],
+   "beta_gram_is_I_plus_J": true,
+   "beta_supported_on_tail": true,
+   "beta_chain": true,
+   "S_order": 120,
+   "A_order": 60,
+   "Tdiff_eq_sbsb": true,
+   "orbit_n1": 10,
+   "A_element_orders": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "S_element_orders": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "5": {
+   "k": 5,
+   "rank": 13,
+   "gram_ok": true,
+   "L_signature": [
+    4,
+    1
+   ],
+   "E8_orth": true,
+   "basis_det": -1,
+   "det_Cartan": -4,
+   "beta_norms": [
+    2
+   ],
+   "beta_gram_is_I_plus_J": true,
+   "beta_supported_on_tail": true,
+   "beta_chain": true,
+   "S_order": 720,
+   "A_order": 360,
+   "Tdiff_eq_sbsb": true,
+   "orbit_n1": 15,
+   "A_element_orders": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "S_element_orders": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "6": {
+   "k": 6,
+   "rank": 14,
+   "gram_ok": true,
+   "L_signature": [
+    5,
+    1
+   ],
+   "E8_orth": true,
+   "basis_det": 1,
+   "det_Cartan": -5,
+   "beta_norms": [
+    2
+   ],
+   "beta_gram_is_I_plus_J": true,
+   "beta_supported_on_tail": true,
+   "beta_chain": true,
+   "S_order": 5040,
+   "A_order": 2520,
+   "Tdiff_eq_sbsb": true,
+   "orbit_n1": 21,
+   "A_element_orders": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "S_element_orders": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    12
+   ]
+  }
+ }
+}

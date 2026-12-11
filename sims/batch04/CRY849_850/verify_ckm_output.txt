@@ -1,0 +1,73 @@
+=== 1. INDEPENDENT MPMATH (50-DIGIT) & NUMPY VERIFICATION OF c0 ===
+Best exact-mass branch: u=+-+ (sg=1,k=0), d=+-+ (sg=1,k=0)
+Exact-mass 50-digit mpmath: |Vus|=0.2185559154, |Vcb|=0.04174469139, |Vub|=0.004013836275, J=-3.2834453e-5, delta=1.167139667
+Exact-mass eigvals: u=[0.011565000257026871, -0.2807475108477191, 3.269182510590692], d=[0.11364638707381222, -0.5052595857574614, 3.391613198683649]
+Exact-mass numpy:           |Vus|=0.2185559154, |Vcb|=0.0417446914, |Vub|=0.0040138363, J=-3.28344528e-05, delta=1.1671396665
+Exact-mass chi2 (5 CKM obs): 106.184626, max|res|=9.857394
+Exact-mass residuals (4 masses + 5 CKM): [-0.        0.       -0.       -0.       -9.857394 -0.209216  2.791573
+  0.950533  0.525587]
+Polished (run1785 mode P):   |Vus|=0.2251641182, |Vcb|=0.0419452490, |Vub|=0.0037711730, J=-3.17735910e-05, delta=1.1590094589
+Polished chi2 (9 obs):       0.599260, max|res|=0.521794
+Polished residuals (4 masses + 5 CKM): [ 0.083415  0.46564  -0.176    -0.521794 -0.008637  0.068821  0.093855
+  0.135887  0.200378]
+Polished vs exact mass shifts: su 1.107380->1.109147, du -0.075623->2.017904, sd 0.984069->0.979327, dd 0.357313->2.454860
+Polished eigvals (signs): u=[ 0.011674 -0.284337  3.272663], d=[ 0.112297 -0.493271  3.380974]
+
+=== 2. ALL 16 BRANCH PAIRS & 576 SOLUTIONS AT c0 (EXACT MASSES) ===
+Total branch x delta candidates: 576; distinct modulo common 2pi/3 shift: 192
+Candidates with |x| <= 1 (exact mass match possible): 576 / 576
+
+Best exact-mass chi2 per (bu, bd) branch pair:
+  (+++, +++): chi2_exact=  18264.27 max=  97.19 exact=True | |V|=(0.3018,0.0479,0.01931) J=-2.36e-04 d=2.047
+  (+++, -++): chi2_exact=  31120.09 max= 150.55 exact=True | |V|=(0.1428,0.0524,0.02352) J=-1.74e-04 d=1.543
+  (+++, +-+): chi2_exact=  61917.58 max= 238.90 exact=True | |V|=(0.4628,0.0388,0.00964) J=+9.03e-06 d=0.059
+  (+++, --+): chi2_exact=  86015.84 max= 240.81 exact=True | |V|=(0.1651,0.1663,0.98424) J=+2.75e-03 d=0.992
+  (-++, +++): chi2_exact=  19849.27 max= 106.06 exact=True | |V|=(0.3100,0.0481,0.01860) J=-2.32e-04 d=2.066
+  (-++, -++): chi2_exact=  28162.18 max= 140.80 exact=True | |V|=(0.1471,0.0526,0.02278) J=-1.74e-04 d=1.615
+  (-++, +-+): chi2_exact=  59225.04 max= 231.46 exact=True | |V|=(0.4525,0.0388,0.00909) J=+6.01e-06 d=0.042
+  (-++, --+): chi2_exact=  89884.19 max= 240.90 exact=True | |V|=(0.1548,0.1536,0.98631) J=+2.55e-03 d=1.044
+  (+-+, +++): chi2_exact=  69054.56 max= 240.48 exact=True | |V|=(0.1962,0.2140,0.97683) J=+1.28e-04 d=0.497
+  (+-+, -++): chi2_exact=  35662.86 max= 175.59 exact=True | |V|=(0.3824,0.0590,0.00954) J=-1.86e-04 d=1.927
+  (+-+, +-+): chi2_exact=    106.18 max=   9.86 exact=True | |V|=(0.2186,0.0417,0.00401) J=-3.28e-05 d=1.167
+  (+-+, --+): chi2_exact=  71147.73 max= 232.08 exact=True | |V|=(0.4534,0.0172,0.04577) J=-2.48e-04 d=0.898
+  (--+, +++): chi2_exact=  68185.00 max= 240.33 exact=True | |V|=(0.2097,0.2289,0.97345) J=+1.42e-04 d=0.530
+  (--+, -++): chi2_exact=  39272.09 max= 186.79 exact=True | |V|=(0.3955,0.0590,0.00888) J=-1.82e-04 d=1.856
+  (--+, +-+): chi2_exact=    568.70 max=  22.10 exact=True | |V|=(0.2106,0.0416,0.00447) J=-3.62e-05 d=1.246
+  (--+, --+): chi2_exact=  67412.14 max= 224.46 exact=True | |V|=(0.4431,0.0180,0.04558) J=-2.56e-04 d=0.906
+
+Exact-mass hits (max|res| < 2) among 192 distinct combinations: 0
+  (+-+,+-+) sg=(1,1) dk=0: chi2=106.185 max=9.857 J=-3.283e-05 delta=1.1671
+  (--+,+-+) sg=(1,1) dk=0: chi2=568.697 max=22.102 J=-3.623e-05 delta=1.2457
+  (+++,+++) sg=(-1,-1) dk=0: chi2=18264.266 max=97.191 J=-2.361e-04 delta=2.0473
+  (-++,+++) sg=(-1,-1) dk=0: chi2=19849.272 max=106.063 J=-2.315e-04 delta=2.0658
+  (+-+,+-+) sg=(-1,-1) dk=0: chi2=24012.595 max=112.778 J=-1.922e-04 delta=1.4410
+
+=== 3. DISCRETE / CONVENTION VARIATIONS AT c0 ===
+(a) Conjugate c0_bar: exact chi2=106.1846, J=+3.2834e-05; polished chi2=0.5993, J=+3.1774e-05
+(b) Upper edge orientation (0,2): exact chi2=16540.26, pol chi2=5072.88, J=-1.406e-04
+(c) Linear masses m ~ |lambda|: exact chi2=19943.98, pol chi2=11.79
+(d) Triangle omit 1: exact chi2=58278.96, pol chi2=7708.34, |V|=(0.2220,0.0426,0.02155)
+(d) Triangle omit 2: exact chi2=77349.71, pol chi2=13852.79, |V|=(0.2231,0.0752,0.01884)
+(d) Triangle omit 3: exact chi2=40088.47, pol chi2=10437.53, |V|=(0.2334,0.0869,0.01479)
+(d) Triangle omit 4: exact chi2=106.18, pol chi2=0.60, |V|=(0.2252,0.0419,0.00377)
+(e) Permutations of edges (same perm for u,d): 6/6 pass; scores = [((0, 1, 2), 106.18, 0.6), ((0, 2, 1), 106.18, 0.6), ((1, 0, 2), 106.18, 0.6), ((1, 2, 0), 106.18, 0.6), ((2, 0, 1), 106.18, 0.6), ((2, 1, 0), 106.18, 0.6)]
+
+=== 4. QUARK MASS SCALE SENSITIVITY ===
+  Mixed scales (lib83/84)                     : exact chi2(5 CKM)=  106.18 (max=  9.86) | pol chi2(9)=    0.60 (max=  0.52) | br=(+-+,+-+) | |V|=(0.22516,0.04195,0.003771) d=1.1590
+  Mixed + m_t(m_t)=162.5 + matched b/s=53.88  : exact chi2(5 CKM)=  605.75 (max= 23.60) | pol chi2(9)=    5.01 (max=  2.06) | br=(+-+,+-+) | |V|=(0.22526,0.04194,0.003761) d=1.1522
+  Consistent MS-bar (M_Z)                     : exact chi2(5 CKM)=  989.41 (max= 20.35) | pol chi2(9)=  158.29 (max= 10.26) | br=(+-+,+-+) | |V|=(0.22541,0.04212,0.003990) d=1.2987
+    -> Refitted c at M_Z: +0.029367+0.281873i (|c|=0.283399, pi/2 - arg=0.103810), chi2=150.026
+  Consistent MS-bar (2 GeV)                   : exact chi2(5 CKM)=  894.19 (max= 18.25) | pol chi2(9)=  155.06 (max= 10.14) | br=(+-+,+-+) | |V|=(0.22541,0.04212,0.003987) d=1.2975
+
+Exact-mass vs PDG real mass uncertainties at c0:
+  m_c/m_t shift by polishing: +2.356% (in SIGQ=5%: +0.466 sigma; in PDG 0.39%: +6.09 sigma)
+  m_s/m_b shift by polishing: -4.088% (in SIGQ=8%: -0.522 sigma; in PDG 0.22%: -18.33 sigma)
+  Polished with REAL PDG mass errors: chi2=29.53, max|res|=3.99, res=[ 0.31  0.82 -2.08 -3.99 -2.64  0.01  0.92  0.52  0.63]
+  Exact-mass optimal c (masses held strictly fixed): c=+0.031016+0.292217i (|c|=0.293858, pi/2-arg=0.105744), chi2_exact=5.064957, max|res|=1.695, res=[-0.315  1.695  0.236  1.141  0.857]
+
+=== 5. SELECTIVITY & LOOK-ELSEWHERE IN THE c-PLANE ===
+121-grid hits (all 16 branches): P = 14/121, W = 16/121; extra W branch hits: [('7/24', '1/9', '--+', '+-+', 1.912), ('7/24', '2/9/2', '--+', '+-+', 1.912)]
+Unclipped fine island scan (+-+,+-+): polished hit area = 1.072000e-05 (pts=268, fraction of unit disk = 3.412282e-06)
+Unclipped fine island scan (+-+,+-+): exact-mass hit area = 1.440000e-06 (pts=36, fraction of unit disk = 4.583662e-07)
+2-sigma angle window at |c|=1/sqrt12: [0.10340, 0.10620] (half-width 0.00140 rad; pi/30 = 0.10472)
+2-sigma mod window at a=pi/30:        [0.28280, 0.29500] (rel half-width 2.11%; 1/sqrt12 = 0.28868)

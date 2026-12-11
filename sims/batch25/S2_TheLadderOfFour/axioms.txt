@@ -1,0 +1,9 @@
+'Physics.Attach.Batch25.TheLadderOfFour.odd_n6_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheLadderOfFour.fwd_ladder_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheLadderOfFour.rev_ladder_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheLadderOfFour.ladder_iff_odd_n6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheLadderOfFour.non_ladder_4orbit_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch25.TheLadderOfFour.ladder_T_and_e2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheLadderOfFour.ladder_T_e2_on_rl' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,103 @@
+{
+ "sanity_inverse": 1.4217791915866692e-15,
+ "T1": {
+  "Gam U Gam U = 1 (turn field, link phases)": 1.3414875847488983e-15,
+  "same, reversed order": 1.7764110486817194e-15,
+  "with potential V, against the walk with -V": 1.897149936107019e-15,
+  "with potential V, against the walk with +V (control)": 5.68087147789882,
+  "plain swap X U X U = 1 (control: the swap without the flip)": 4.553311047158187
+ },
+ "T2": {
+  "link phases +carried, potential +V": 7.24776483544568,
+  "link phases +carried, potential -V": 5.665605522754891,
+  "link phases -carried, potential +V": 6.139843541276323,
+  "link phases -carried, potential -V": 0.0,
+  "other order instead (control)": 5.399525274446876
+ },
+ "T3": {
+  "1": [
+   "same order"
+  ],
+  "Pi": [
+   "other order (pair turned a quarter)"
+  ],
+  "Gam": [
+   "same order, undone"
+  ],
+  "Kj": [
+   "other order (pair turned a quarter)"
+  ],
+  "Pi Gam": [
+   "other order, undone (pair turned a quarter)"
+  ],
+  "Pi Kj": [
+   "same order"
+  ],
+  "Gam Kj": [
+   "other order, undone (pair turned a quarter)"
+  ],
+  "Pi Gam Kj": [
+   "same order, undone"
+  ]
+ },
+ "T4_formula_error": 6.106226635438361e-16,
+ "T4_finite_difference_error_max": 5.367262777555837e-07,
+ "T4_writing_ratio_after_mirror": {
+  "1": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "Pi": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "Gam": [
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "Kj": [
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "Pi Gam": [
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "Pi Kj": [
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "Gam Kj": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "Pi Gam Kj": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "check: places formula against tau_y": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "T5_same_as_other_order_at_minus_p": 4.440892098500626e-16,
+ "T5_max_phase_difference_p_vs_minus_p": 0.5196454998040185
+}

@@ -1,0 +1,4 @@
+'Physics.Attach.Batch26.OddHasNoTurn.odd_dim_no_square_neg_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.OddHasNoTurn.odd_dim_no_mul_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]

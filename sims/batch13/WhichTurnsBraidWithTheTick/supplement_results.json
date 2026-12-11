@@ -1,0 +1,79 @@
+{
+  "fp_group_coset_orders": {
+    "B3_p2 (S3)": 6,
+    "B3_p3 (SL2_3)": 24,
+    "B3_p3_quot_cent (A4)": 12,
+    "B3_p5 (SL2_5xC5)": 600,
+    "B3_p5_quot_cent (A5)": 60,
+    "B3_p5_quot_ab (C5)": 5
+  },
+  "verified_orbit_class_counts": {
+    "(6, 1, 3, 24, 2, 8, 60, 1, 60)": 420,
+    "(6, 1, 3, 12, 1, 4, 60, 1, 60)": 330,
+    "(6, 1, 3, 24, 2, 8, 600, 10, 120)": 240,
+    "(6, 1, 3, 12, 1, 4, 5, 5, 1)": 6
+  },
+  "G5_H_derived_check": {
+    "order": 600,
+    "Z": 10,
+    "D": 120,
+    "D_derived": 120,
+    "D_center": 2,
+    "z_cent5_not_in_D": true
+  },
+  "coweight_hits_across_all_996": [
+    {
+      "cw_orbit": 33,
+      "class": "(6, 24, 600)",
+      "b_X": [
+        10,
+        15,
+        20,
+        30,
+        24,
+        18,
+        12,
+        6
+      ],
+      "c8_bX": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bW_dot_bX": -15,
+      "is_H": true,
+      "r_X_pos": [
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "N_W_coset_stays_in_996": {
+    "1": 996,
+    "7": 0,
+    "11": 0,
+    "13": 0,
+    "17": 0,
+    "19": 0,
+    "23": 0,
+    "29": 0
+  },
+  "full_N_W_union_size": 7968,
+  "minus_I_conj_W_eq_W": true,
+  "Hinv_braids": {
+    "p2": true,
+    "p3": false,
+    "p5": false
+  }
+}

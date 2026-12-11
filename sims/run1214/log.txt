@@ -1,0 +1,14 @@
+M1  a body at rest in two places 128 cells apart (around 256 and 384); what ties them: sum |rho| between the two halves, over its start
+    one record over all                                                            at ticks 10, 20, 40: 1.0075 1.0298 1.1059   ((1-p)^t: 0.5987 0.3585 0.1285)
+    blocks of 256: edges at 256 and 512, places in one block? no (256|384 split at 256) at ticks 10, 20, 40: 0.6164 0.3905 0.1725   ((1-p)^t: 0.5987 0.3585 0.1285)
+    blocks of 512: both in one block                                               at ticks 10, 20, 40: 1.0075 1.0298 1.1059   ((1-p)^t: 0.5987 0.3585 0.1285)
+    blocks of 64: different blocks                                                 at ticks 10, 20, 40: 0.6036 0.3698 0.1433   ((1-p)^t: 0.5987 0.3585 0.1285)
+    blocks of 64, p = 0.2                                                          at ticks 10, 20, 40: 0.1089 0.0127 0.0012   ((1-p)^t: 0.1074 0.0115 0.0001)
+M2  let fall from rest (clock slope 8e-04 a cell), read at ticks 150 and 300: how far it has gone, its speed, its width (start 14), share of the amount within 5 cells of an end of the grid
+    no records                     gone   8.62, speed 0.1563, width   22.2, at the ends 2e-178 | gone  34.44, speed 0.2090, width   36.7, at the ends 1e-79
+    blocks of 1, p = 0.003         gone   7.59, speed 0.1219, width   50.1, at the ends 4e-178 | gone  26.95, speed 0.1510, width  124.9, at the ends 4e-74
+    blocks of 1, p = 0.030         gone   3.94, speed 0.0423, width   90.1, at the ends 1e-177 | gone  12.11, speed 0.0659, width  173.3, at the ends 5e-74
+    blocks of 8, p = 0.030         gone   4.64, speed 0.0505, width   78.4, at the ends 6e-178 | gone  13.77, speed 0.0719, width  174.2, at the ends 4e-74
+    blocks of 64, p = 0.030        gone   7.88, speed 0.1232, width   30.9, at the ends 3e-178 | gone  28.92, speed 0.1673, width   71.3, at the ends 5e-75
+    blocks of 256, p = 0.030       gone   8.69, speed 0.1574, width   23.5, at the ends 2e-178 | gone  34.65, speed 0.2195, width   43.2, at the ends 2e-79
+    one record over all, p = 0.03  gone   8.62, speed 0.1563, width   22.2, at the ends 2e-178 | gone  34.44, speed 0.2090, width   36.7, at the ends 1e-79

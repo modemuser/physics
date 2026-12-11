@@ -1,0 +1,931 @@
+seeds 1798; distinct pinned points (up to conjugation, Psi -> -Psi): 155
+
+point: branches +++,-++; J +3.080e-05
+   phi(-1..3) = 0.8268(39), 1, 0.8268(39), 1.2536(60) e^(i +0.0600(145)), 0.8631(60) e^(i +0.0419(352))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9899 (A_u^2 3.9198), delta_u -2.1003; s_d = 0.8565 (A_d^2 2.9346), delta_d -1.9968
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.1647 0.1686] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.8946, cos needed 0.8785
+   nearest linear table (gauge and size free): c = 0.0354-0.0034j, rms misfit 0.1110
+
+point: branches +++,-++; J +3.080e-05
+   phi(-1..3) = 0.8272(44), 1, 0.8272(44), 1.2560(43) e^(i +0.0439(127)), 0.8593(42) e^(i +0.0015(302))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9897 (A_u^2 3.9177), delta_u -0.0079; s_d = 0.8565 (A_d^2 2.9346), delta_d +0.0751
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.1608 0.1725] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.8927, cos needed 0.8804
+   nearest linear table (gauge and size free): c = 0.0347-0.0003j, rms misfit 0.1120
+
+point: branches +-+,+-+; J +3.080e-05
+   phi(-1..3) = 0.8456(43), 1, 0.8456(43), 1.1515(38) e^(i -0.1782(55)), 0.9792(23) e^(i -0.0545(39))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.2641 (A_u^2 6.3916), delta_u +2.0590; s_d = 1.2091 (A_d^2 5.8475), delta_d +1.9074
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2687 0.0646] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9535, cos needed 0.8242
+   nearest linear table (gauge and size free): c = 0.0452+0.0151j, rms misfit 0.0794
+
+point: branches -++,+++; J -3.080e-05
+   phi(-1..3) = 0.8478(43), 1, 0.8478(43), 1.1585(212) e^(i +0.0980(90)), 0.9690(233) e^(i +0.1458(97))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9860 (A_u^2 3.8885), delta_u -2.1432; s_d = 0.7732 (A_d^2 2.3911), delta_d -2.0486
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2661 0.0673] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9518, cos needed 0.8257
+   nearest linear table (gauge and size free): c = 0.0431-0.0328j, rms misfit 0.0729
+
+point: branches +-+,+-+; J -3.080e-05
+   phi(-1..3) = 0.8491(39), 1, 0.8491(39), 1.1435(37) e^(i -0.1677(54)), 0.9856(26) e^(i -0.0285(24))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.2611 (A_u^2 6.3613), delta_u -2.1326; s_d = 1.2091 (A_d^2 5.8475), delta_d -2.2726
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2739 0.0594] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9569, cos needed 0.8212
+   nearest linear table (gauge and size free): c = 0.0448+0.0095j, rms misfit 0.0770
+
+point: branches +++,+++; J +3.080e-05
+   phi(-1..3) = 0.8516(47), 1, 0.8516(47), 1.1696(190) e^(i -0.1041(76)), 0.9522(209) e^(i -0.1440(120))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9729 (A_u^2 3.7863), delta_u -2.0538; s_d = 0.7732 (A_d^2 2.3911), delta_d -2.1551
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2609 0.0724] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9485, cos needed 0.8286
+   nearest linear table (gauge and size free): c = 0.0400+0.0256j, rms misfit 0.0765
+
+point: branches -++,+++; J -3.080e-05
+   phi(-1..3) = 0.8539(81), 1, 0.8539(81), 1.1616(181) e^(i -0.0813(34)), 0.9599(149) e^(i -0.1483(77))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9818 (A_u^2 3.8558), delta_u +2.1467; s_d = 0.7732 (A_d^2 2.3911), delta_d +2.0545
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2666 0.0667] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9522, cos needed 0.8254
+   nearest linear table (gauge and size free): c = 0.0401+0.0290j, rms misfit 0.0732
+
+point: branches +++,+++; J +3.080e-05
+   phi(-1..3) = 0.8546(68), 1, 0.8546(68), 1.1698(159) e^(i +0.0824(33)), 0.9493(138) e^(i +0.1475(85))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9709 (A_u^2 3.7707), delta_u -2.1370; s_d = 0.7732 (A_d^2 2.3911), delta_d -2.0424
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2618 0.0716] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9490, cos needed 0.8281
+   nearest linear table (gauge and size free): c = 0.0386-0.0250j, rms misfit 0.0760
+
+point: branches -++,+++; J +3.080e-05
+   phi(-1..3) = 0.8588(37), 1, 0.8588(37), 1.1641(202) e^(i -0.1091(46)), 0.9526(235) e^(i -0.1403(114))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9785 (A_u^2 3.8297), delta_u -2.0396; s_d = 0.7732 (A_d^2 2.3911), delta_d -2.1405
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2668 0.0665] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9523, cos needed 0.8252
+   nearest linear table (gauge and size free): c = 0.0378+0.0243j, rms misfit 0.0740
+
+point: branches -++,+++; J -3.080e-05
+   phi(-1..3) = 0.8602(67), 1, 0.8602(67), 1.1635(162) e^(i -0.0868(42)), 0.9519(140) e^(i -0.1468(84))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9775 (A_u^2 3.8221), delta_u +2.1499; s_d = 0.7732 (A_d^2 2.3911), delta_d +2.0551
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2676 0.0657] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9528, cos needed 0.8248
+   nearest linear table (gauge and size free): c = 0.0372+0.0251j, rms misfit 0.0733
+
+point: branches --+,+-+; J -3.080e-05
+   phi(-1..3) = 0.8613(39), 1, 0.8613(39), 1.1369(36) e^(i -0.1692(53)), 0.9826(27) e^(i -0.0248(21))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.2639 (A_u^2 6.3895), delta_u -0.0356; s_d = 1.2091 (A_d^2 5.8475), delta_d -0.1826
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2817 0.0516] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9622, cos needed 0.8167
+   nearest linear table (gauge and size free): c = 0.0405+0.0078j, rms misfit 0.0743
+
+point: branches +++,+++; J +3.080e-05
+   phi(-1..3) = 0.8633(35), 1, 0.8633(35), 1.1712(152) e^(i -0.1084(47)), 0.9397(181) e^(i -0.1372(126))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9651 (A_u^2 3.7257), delta_u -2.0465; s_d = 0.7732 (A_d^2 2.3911), delta_d -2.1471
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2634 0.0699] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9501, cos needed 0.8272
+   nearest linear table (gauge and size free): c = 0.0348+0.0197j, rms misfit 0.0762
+
+point: branches +++,-++; J -3.080e-05
+   phi(-1..3) = 0.8642(89), 1, 0.8642(89), 1.1227(239) e^(i +0.0448(56)), 0.9963(198) e^(i +0.1294(68))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9645 (A_u^2 3.7209), delta_u -2.1428; s_d = 0.8565 (A_d^2 2.9346), delta_d -2.1800
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2882 0.0451] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9667, cos needed 0.8130
+   nearest linear table (gauge and size free): c = 0.0404-0.0450j, rms misfit 0.0590
+
+point: branches -++,+++; J -3.080e-05
+   phi(-1..3) = 0.8665(40), 1, 0.8665(40), 1.1029(120) e^(i +0.0754(132)), 1.0162(103) e^(i +0.1395(76))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9732 (A_u^2 3.7888), delta_u -0.0584; s_d = 0.7732 (A_d^2 2.3911), delta_d -0.0038
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2947 0.0386] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9712, cos needed 0.8092
+   nearest linear table (gauge and size free): c = 0.0403-0.0681j, rms misfit 0.0532
+
+point: branches -++,+++; J +3.080e-05
+   phi(-1..3) = 0.8690(96), 1, 0.8690(96), 1.0989(173) e^(i -0.0610(119)), 1.0185(105) e^(i -0.1394(81))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9716 (A_u^2 3.7761), delta_u +2.1538; s_d = 0.7732 (A_d^2 2.3911), delta_d +2.1050
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2966 0.0367] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9726, cos needed 0.8081
+   nearest linear table (gauge and size free): c = 0.0392+0.0729j, rms misfit 0.0518
+
+point: branches +++,+++; J -3.080e-05
+   phi(-1..3) = 0.8709(30), 1, 0.8709(30), 1.1002(59) e^(i +0.0721(92)), 1.0154(46) e^(i +0.1410(67))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9600 (A_u^2 3.6866), delta_u -2.1461; s_d = 0.7732 (A_d^2 2.3911), delta_d -2.1013
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2971 0.0362] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9729, cos needed 0.8077
+   nearest linear table (gauge and size free): c = 0.0388-0.0684j, rms misfit 0.0518
+
+point: branches -++,-++; J -3.080e-05
+   phi(-1..3) = 0.8735(117), 1, 0.8735(117), 1.0887(232) e^(i +0.0392(89)), 1.0255(149) e^(i +0.1207(95))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9686 (A_u^2 3.7524), delta_u -0.0613; s_d = 0.8565 (A_d^2 2.9346), delta_d -0.0966
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3004 0.0329] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9753, cos needed 0.8058
+   nearest linear table (gauge and size free): c = 0.0376-0.0791j, rms misfit 0.0482
+
+point: branches +++,+++; J -3.080e-05
+   phi(-1..3) = 0.8765(73), 1, 0.8765(73), 1.0913(135) e^(i +0.0573(102)), 1.0202(85) e^(i +0.1403(74))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9563 (A_u^2 3.6579), delta_u +2.0402; s_d = 0.7732 (A_d^2 2.3911), delta_d +2.0782
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3012 0.0321] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9758, cos needed 0.8053
+   nearest linear table (gauge and size free): c = 0.0364-0.0772j, rms misfit 0.0487
+
+point: branches +++,-++; J -3.080e-05
+   phi(-1..3) = 0.9012(91), 1, 0.9012(91), 1.0502(183) e^(i -0.0621(60)), 1.0416(108) e^(i -0.1228(84))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9402 (A_u^2 3.5355), delta_u +2.1571; s_d = 0.8565 (A_d^2 2.9346), delta_d +2.1899
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3148 0.0185] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9858, cos needed 0.7972
+   nearest linear table (gauge and size free): c = 0.0256+0.1099j, rms misfit 0.0346
+
+point: branches -++,+++; J -3.080e-05
+   phi(-1..3) = 0.9026(52), 1, 0.9026(52), 1.0484(84) e^(i -0.0734(56)), 1.0422(45) e^(i -0.1364(68))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9493 (A_u^2 3.6049), delta_u +0.0702; s_d = 0.7732 (A_d^2 2.3911), delta_d +0.0251
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3154 0.018 ] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9862, cos needed 0.7969
+   nearest linear table (gauge and size free): c = 0.0247+0.1136j, rms misfit 0.0346
+
+point: branches +++,+++; J +3.080e-05
+   phi(-1..3) = 0.9033(48), 1, 0.9033(48), 1.0516(75) e^(i +0.0756(52)), 1.0384(39) e^(i +0.1388(65))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9388 (A_u^2 3.5255), delta_u -0.0633; s_d = 0.7732 (A_d^2 2.3911), delta_d -0.0237
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3155 0.0178] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9863, cos needed 0.7968
+   nearest linear table (gauge and size free): c = 0.0252-0.1078j, rms misfit 0.0351
+
+point: branches -++,-++; J -3.080e-05
+   phi(-1..3) = 0.9076(104), 1, 0.9076(104), 1.0291(187) e^(i -0.0549(75)), 1.0569(94) e^(i -0.1139(96))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9461 (A_u^2 3.5802), delta_u -2.0230; s_d = 0.8565 (A_d^2 2.9346), delta_d -1.9926
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3167 0.0166] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9872, cos needed 0.7960
+   nearest linear table (gauge and size free): c = 0.0194+0.1355j, rms misfit 0.0300
+
+point: branches +++,-++; J -3.080e-05
+   phi(-1..3) = 0.9091(280), 1, 0.9091(280), 1.0332(546) e^(i +0.0240(162)), 1.0517(305) e^(i +0.1145(189))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9351 (A_u^2 3.4977), delta_u +2.0296; s_d = 0.8565 (A_d^2 2.9346), delta_d +1.9821
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3175 0.0158] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9878, cos needed 0.7956
+   nearest linear table (gauge and size free): c = 0.0180-0.1366j, rms misfit 0.0312
+
+point: branches -++,+++; J +3.080e-05
+   phi(-1..3) = 0.9134(53), 1, 0.9134(53), 1.0325(91) e^(i +0.0606(45)), 1.0486(48) e^(i +0.1353(69))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9423 (A_u^2 3.5521), delta_u +2.0218; s_d = 0.7732 (A_d^2 2.3911), delta_d +2.0616
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.319  0.0143] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9889, cos needed 0.7947
+   nearest linear table (gauge and size free): c = 0.0184-0.1297j, rms misfit 0.0301
+
+point: branches +++,-++; J -3.080e-05
+   phi(-1..3) = 0.9283(107), 1, 0.9283(107), 1.0000(205) e^(i -0.0475(85)), 1.0669(101) e^(i -0.1131(114))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9229 (A_u^2 3.4068), delta_u +0.0688; s_d = 0.8565 (A_d^2 2.9346), delta_d +0.1066
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3209 0.0124] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9904, cos needed 0.7935
+   nearest linear table (gauge and size free): c = 0.0142-0.1172j, rms misfit 0.0281
+
+point: branches +++,-++; J -3.080e-05
+   phi(-1..3) = 0.9286(312), 1, 0.9286(312), 0.9975(536) e^(i +0.0118(217)), 1.0689(221) e^(i +0.1016(207))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9227 (A_u^2 3.4053), delta_u -2.1632; s_d = 0.8565 (A_d^2 2.9346), delta_d -2.2166
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3206 0.0127] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9902, cos needed 0.7937
+   nearest linear table (gauge and size free): c = 0.0040-0.1685j, rms misfit 0.0249
+
+point: branches +-+,-++; J -3.080e-05
+   phi(-1..3) = 0.9305(12), 1, 0.9305(12), 0.9775(38) e^(i +0.0628(36)), 1.0857(38) e^(i -0.0458(15))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1923 (A_u^2 5.6863), delta_u -2.1633; s_d = 0.8565 (A_d^2 2.9346), delta_d -1.9305
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3171 0.0163] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9875, cos needed 0.7958
+   nearest linear table (gauge and size free): c = 0.0104-0.1399j, rms misfit 0.0350
+
+point: branches +-+,-++; J -3.080e-05
+   phi(-1..3) = 0.9308(13), 1, 0.9308(13), 0.9713(31) e^(i -0.0896(36)), 1.0909(31) e^(i +0.0109(17))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1921 (A_u^2 5.6841), delta_u -2.0255; s_d = 0.8565 (A_d^2 2.9346), delta_d -2.2781
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3155 0.0178] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9863, cos needed 0.7968
+   nearest linear table (gauge and size free): c = -0.0113-0.2072j, rms misfit 0.0327
+
+point: branches +-+,-++; J -3.080e-05
+   phi(-1..3) = 0.9324(11), 1, 0.9324(11), 0.9834(28) e^(i +0.0764(50)), 1.0787(27) e^(i -0.0435(21))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1908 (A_u^2 5.6718), delta_u +2.0252; s_d = 0.8565 (A_d^2 2.9346), delta_d +2.2646
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3191 0.0142] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9890, cos needed 0.7946
+   nearest linear table (gauge and size free): c = 0.0124-0.1274j, rms misfit 0.0360
+
+point: branches -++,+-+; J +3.080e-05
+   phi(-1..3) = 0.9324(14), 1, 0.9324(14), 0.9729(33) e^(i +0.0145(39)), 1.0881(26) e^(i +0.1357(43))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9302 (A_u^2 3.4611), delta_u -0.0760; s_d = 1.2091 (A_d^2 5.8475), delta_d +0.1890
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3166 0.0168] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9871, cos needed 0.7961
+   nearest linear table (gauge and size free): c = -0.0066-0.2023j, rms misfit 0.0289
+
+point: branches +-+,-++; J +3.080e-05
+   phi(-1..3) = 0.9325(12), 1, 0.9325(12), 0.9782(24) e^(i +0.1006(38)), 1.0833(23) e^(i -0.0111(22))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1906 (A_u^2 5.6706), delta_u -2.1636; s_d = 0.8565 (A_d^2 2.9346), delta_d -1.9059
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.318  0.0154] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9882, cos needed 0.7953
+   nearest linear table (gauge and size free): c = 0.0110-0.1365j, rms misfit 0.0373
+
+point: branches -++,+-+; J +3.080e-05
+   phi(-1..3) = 0.9327(15), 1, 0.9327(15), 0.9678(45) e^(i +0.0250(55)), 1.0925(34) e^(i +0.1369(46))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9300 (A_u^2 3.4597), delta_u +2.0184; s_d = 1.2091 (A_d^2 5.8475), delta_d +2.2865
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3152 0.0181] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9861, cos needed 0.7970
+   nearest linear table (gauge and size free): c = -0.0071-0.2047j, rms misfit 0.0287
+
+point: branches --+,-++; J +3.080e-05
+   phi(-1..3) = 0.9336(13), 1, 0.9336(13), 0.9744(37) e^(i -0.0641(35)), 1.0858(38) e^(i +0.0442(15))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.2026 (A_u^2 5.7848), delta_u +0.0628; s_d = 0.8565 (A_d^2 2.9346), delta_d -0.1651
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3174 0.0159] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9877, cos needed 0.7956
+   nearest linear table (gauge and size free): c = -0.0095-0.2014j, rms misfit 0.0303
+
+point: branches --+,-++; J -3.080e-05
+   phi(-1..3) = 0.9339(13), 1, 0.9339(13), 0.9687(31) e^(i -0.0906(36)), 1.0906(31) e^(i +0.0094(17))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.2024 (A_u^2 5.7828), delta_u +2.1572; s_d = 0.8565 (A_d^2 2.9346), delta_d +1.9096
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3159 0.0174] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9866, cos needed 0.7965
+   nearest linear table (gauge and size free): c = -0.0127-0.2076j, rms misfit 0.0325
+
+point: branches +++,+-+; J -3.080e-05
+   phi(-1..3) = 0.9344(13), 1, 0.9344(13), 0.9706(33) e^(i -0.0139(37)), 1.0885(25) e^(i -0.1360(43))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9191 (A_u^2 3.3787), delta_u +0.0698; s_d = 1.2091 (A_d^2 5.8475), delta_d -0.1889
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3167 0.0167] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9872, cos needed 0.7961
+   nearest linear table (gauge and size free): c = 0.0060-0.1454j, rms misfit 0.0357
+
+point: branches +++,+-+; J +3.080e-05
+   phi(-1..3) = 0.9346(14), 1, 0.9346(14), 0.9657(43) e^(i +0.0248(53)), 1.0926(33) e^(i +0.1376(46))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9189 (A_u^2 3.3776), delta_u -0.0698; s_d = 1.2091 (A_d^2 5.8475), delta_d +0.1924
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3154 0.018 ] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9862, cos needed 0.7969
+   nearest linear table (gauge and size free): c = -0.0080-0.2054j, rms misfit 0.0287
+
+point: branches -++,+-+; J +3.080e-05
+   phi(-1..3) = 0.9350(12), 1, 0.9350(12), 0.9898(36) e^(i -0.0416(40)), 1.0705(33) e^(i -0.1594(39))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9285 (A_u^2 3.4487), delta_u +0.0763; s_d = 1.2091 (A_d^2 5.8475), delta_d -0.2086
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3214 0.0119] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9908, cos needed 0.7932
+   nearest linear table (gauge and size free): c = 0.0123-0.1137j, rms misfit 0.0330
+
+point: branches --+,-++; J -3.080e-05
+   phi(-1..3) = 0.9355(11), 1, 0.9355(11), 0.9805(27) e^(i +0.0775(50)), 1.0787(27) e^(i -0.0421(20))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.2011 (A_u^2 5.7702), delta_u -0.0631; s_d = 0.8565 (A_d^2 2.9346), delta_d +0.1713
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3196 0.0138] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9894, cos needed 0.7943
+   nearest linear table (gauge and size free): c = 0.0109-0.1292j, rms misfit 0.0357
+
+point: branches -++,+-+; J +3.080e-05
+   phi(-1..3) = 0.9356(11), 1, 0.9356(11), 0.9889(44) e^(i -0.0570(35)), 1.0709(40) e^(i -0.1641(42))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9282 (A_u^2 3.4461), delta_u +2.1708; s_d = 1.2091 (A_d^2 5.8475), delta_d +1.8790
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3214 0.0119] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9908, cos needed 0.7932
+   nearest linear table (gauge and size free): c = 0.0108-0.1193j, rms misfit 0.0324
+
+point: branches --+,-++; J -3.080e-05
+   phi(-1..3) = 0.9356(12), 1, 0.9356(12), 0.9757(24) e^(i -0.1014(39)), 1.0829(23) e^(i +0.0097(22))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.2009 (A_u^2 5.7690), delta_u +2.1575; s_d = 0.8565 (A_d^2 2.9346), delta_d +1.9049
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3185 0.0149] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9885, cos needed 0.7950
+   nearest linear table (gauge and size free): c = -0.0118-0.2021j, rms misfit 0.0334
+
+point: branches +++,+-+; J +3.080e-05
+   phi(-1..3) = 0.9371(12), 1, 0.9371(12), 0.9877(35) e^(i -0.0402(39)), 1.0707(32) e^(i -0.1593(39))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9174 (A_u^2 3.3662), delta_u +0.0702; s_d = 1.2091 (A_d^2 5.8475), delta_d -0.2083
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3217 0.0117] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9910, cos needed 0.7930
+   nearest linear table (gauge and size free): c = 0.0110-0.1163j, rms misfit 0.0329
+
+point: branches +++,+-+; J +3.080e-05
+   phi(-1..3) = 0.9377(11), 1, 0.9377(11), 0.9869(43) e^(i -0.0557(35)), 1.0709(39) e^(i -0.1642(42))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9170 (A_u^2 3.3637), delta_u +0.0703; s_d = 1.2091 (A_d^2 5.8475), delta_d -0.2151
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3217 0.0116] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9910, cos needed 0.7930
+   nearest linear table (gauge and size free): c = 0.0095-0.1213j, rms misfit 0.0323
+
+point: branches -++,-++; J +3.080e-05
+   phi(-1..3) = 0.9395(177), 1, 0.9395(177), 0.9746(311) e^(i +0.0361(149)), 1.0805(126) e^(i +0.1004(180))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9257 (A_u^2 3.4276), delta_u +2.0174; s_d = 0.8565 (A_d^2 2.9346), delta_d +1.9804
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3196 0.0138] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9894, cos needed 0.7943
+   nearest linear table (gauge and size free): c = -0.0022-0.1794j, rms misfit 0.0231
+
+point: branches --+,+++; J +3.080e-05
+   phi(-1..3) = 0.9444(37), 1, 0.9444(37), 0.9637(76) e^(i -0.0599(59)), 1.0860(42) e^(i +0.0594(28))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1938 (A_u^2 5.7005), delta_u +2.1589; s_d = 0.7732 (A_d^2 2.3911), delta_d +1.9968
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3183 0.0151] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9884, cos needed 0.7951
+   nearest linear table (gauge and size free): c = -0.0152-0.2068j, rms misfit 0.0303
+
+point: branches +-+,+++; J +3.080e-05
+   phi(-1..3) = 0.9458(47), 1, 0.9458(47), 0.9579(62) e^(i +0.0892(26)), 1.0899(31) e^(i -0.0244(31))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1800 (A_u^2 5.5695), delta_u +2.0233; s_d = 0.7732 (A_d^2 2.3911), delta_d +2.2124
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.317  0.0163] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9874, cos needed 0.7959
+   nearest linear table (gauge and size free): c = 0.0026-0.1513j, rms misfit 0.0374
+
+point: branches --+,+++; J +3.080e-05
+   phi(-1..3) = 0.9468(40), 1, 0.9468(40), 0.9574(56) e^(i +0.0908(27)), 1.0895(31) e^(i -0.0226(30))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1919 (A_u^2 5.6820), delta_u -2.1592; s_d = 0.7732 (A_d^2 2.3911), delta_d -1.9751
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3172 0.0162] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9876, cos needed 0.7958
+   nearest linear table (gauge and size free): c = 0.0023-0.1512j, rms misfit 0.0374
+
+point: branches --+,+++; J -3.080e-05
+   phi(-1..3) = 0.9472(68), 1, 0.9472(68), 0.9492(138) e^(i +0.0528(35)), 1.0963(62) e^(i -0.0524(37))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1916 (A_u^2 5.6792), delta_u +2.0295; s_d = 0.7732 (A_d^2 2.3911), delta_d +2.1889
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3146 0.0187] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9856, cos needed 0.7973
+   nearest linear table (gauge and size free): c = -0.0018-0.1636j, rms misfit 0.0360
+
+point: branches -++,-++; J +3.080e-05
+   phi(-1..3) = 0.9512(156), 1, 0.9512(156), 0.9536(244) e^(i +0.0185(134)), 1.0889(82) e^(i -0.0681(106))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9184 (A_u^2 3.3736), delta_u -2.0161; s_d = 0.8565 (A_d^2 2.9346), delta_d -1.9525
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3175 0.0159] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9878, cos needed 0.7956
+   nearest linear table (gauge and size free): c = -0.0035-0.1617j, rms misfit 0.0310
+
+point: branches +++,-++; J -3.080e-05
+   phi(-1..3) = 0.9596(112), 1, 0.9596(112), 0.9435(177) e^(i -0.0233(108)), 1.0904(59) e^(i +0.0644(83))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9035 (A_u^2 3.2652), delta_u -2.1672; s_d = 0.8565 (A_d^2 2.9346), delta_d -2.2387
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3167 0.0166] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9872, cos needed 0.7960
+   nearest linear table (gauge and size free): c = -0.0193-0.2053j, rms misfit 0.0274
+
+point: branches --+,+++; J +3.080e-05
+   phi(-1..3) = 0.9642(113), 1, 0.9642(113), 0.9249(128) e^(i -0.0513(47)), 1.1022(25) e^(i +0.0458(58))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1779 (A_u^2 5.5498), delta_u +0.0667; s_d = 0.7732 (A_d^2 2.3911), delta_d -0.0930
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.311  0.0224] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9829, cos needed 0.7995
+   nearest linear table (gauge and size free): c = -0.0288-0.2239j, rms misfit 0.0332
+
+point: branches --+,+-+; J -3.080e-05
+   phi(-1..3) = 0.9695(55), 1, 0.9695(55), 1.1261(52) e^(i -0.1055(78)), 0.8899(26) e^(i +0.0457(76))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1737 (A_u^2 5.5100), delta_u -0.0671; s_d = 1.2091 (A_d^2 5.8475), delta_d -0.1463
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2952 0.0381] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9716, cos needed 0.8089
+   nearest linear table (gauge and size free): c = -0.0039+0.0006j, rms misfit 0.0641
+
+point: branches +-+,+++; J +3.080e-05
+   phi(-1..3) = 0.9700(79), 1, 0.9700(79), 0.9223(109) e^(i -0.0390(50)), 1.0993(32) e^(i +0.0611(46))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1608 (A_u^2 5.3900), delta_u -2.0211; s_d = 0.7732 (A_d^2 2.3911), delta_d -2.1788
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3117 0.0216] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9835, cos needed 0.7991
+   nearest linear table (gauge and size free): c = -0.0295-0.2213j, rms misfit 0.0330
+
+point: branches +-+,+-+; J +3.080e-05
+   phi(-1..3) = 0.9722(49), 1, 0.9722(49), 1.1204(42) e^(i +0.1176(78)), 0.8941(25) e^(i -0.0325(63))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1591 (A_u^2 5.3738), delta_u +2.1678; s_d = 1.2091 (A_d^2 5.8475), delta_d +2.2511
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2986 0.0348] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9739, cos needed 0.8069
+   nearest linear table (gauge and size free): c = -0.0041-0.0005j, rms misfit 0.0627
+
+point: branches -++,+-+; J +3.080e-05
+   phi(-1..3) = 0.9801(42), 1, 0.9801(42), 0.9023(35) e^(i +0.0472(87)), 1.1070(27) e^(i -0.0931(78))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.9007 (A_u^2 3.2450), delta_u +0.0802; s_d = 1.2091 (A_d^2 5.8475), delta_d -0.1477
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3054 0.0279] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9789, cos needed 0.8028
+   nearest linear table (gauge and size free): c = -0.0212-0.1840j, rms misfit 0.0472
+
+point: branches +++,+-+; J -3.080e-05
+   phi(-1..3) = 0.9810(40), 1, 0.9810(40), 0.9011(34) e^(i -0.0482(85)), 1.1071(27) e^(i +0.0925(77))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8906 (A_u^2 3.1727), delta_u -2.1685; s_d = 1.2091 (A_d^2 5.8475), delta_d -1.9474
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3051 0.0282] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9786, cos needed 0.8030
+   nearest linear table (gauge and size free): c = -0.0410-0.2397j, rms misfit 0.0411
+
+point: branches +-+,-++; J +3.080e-05
+   phi(-1..3) = 0.9823(33), 1, 0.9823(33), 1.1007(21) e^(i +0.0604(42)), 0.9075(43) e^(i -0.0327(36))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1513 (A_u^2 5.3017), delta_u +2.1683; s_d = 0.8565 (A_d^2 2.9346), delta_d +1.9496
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3086 0.0247] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9812, cos needed 0.8009
+   nearest linear table (gauge and size free): c = -0.0051-0.0007j, rms misfit 0.0481
+
+point: branches --+,-++; J -3.080e-05
+   phi(-1..3) = 0.9832(32), 1, 0.9832(32), 1.0998(21) e^(i -0.0609(42)), 0.9076(43) e^(i +0.0327(36))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1629 (A_u^2 5.4095), delta_u -2.1622; s_d = 0.8565 (A_d^2 2.9346), delta_d -1.9496
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3089 0.0244] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9814, cos needed 0.8008
+   nearest linear table (gauge and size free): c = -0.0054+0.0007j, rms misfit 0.0479
+
+point: branches -++,+-+; J -3.080e-05
+   phi(-1..3) = 0.9838(32), 1, 0.9838(32), 0.9031(32) e^(i -0.0380(61)), 1.1030(21) e^(i +0.1053(72))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8984 (A_u^2 3.2288), delta_u -0.0803; s_d = 1.2091 (A_d^2 5.8475), delta_d +0.1557
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3069 0.0264] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9800, cos needed 0.8020
+   nearest linear table (gauge and size free): c = -0.0398-0.2355j, rms misfit 0.0405
+
+point: branches +++,+-+; J +3.080e-05
+   phi(-1..3) = 0.9845(30), 1, 0.9845(30), 0.9022(31) e^(i +0.0387(60)), 1.1031(21) e^(i -0.1049(72))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8885 (A_u^2 3.1577), delta_u +2.1687; s_d = 1.2091 (A_d^2 5.8475), delta_d +1.9392
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3066 0.0267] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9798, cos needed 0.8021
+   nearest linear table (gauge and size free): c = -0.0226-0.1818j, rms misfit 0.0468
+
+point: branches +-+,-++; J -3.080e-05
+   phi(-1..3) = 0.9845(31), 1, 0.9845(31), 1.1020(23) e^(i -0.0440(35)), 0.9035(41) e^(i +0.0469(43))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1495 (A_u^2 5.2858), delta_u -0.0740; s_d = 0.8565 (A_d^2 2.9346), delta_d +0.1544
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3073 0.026 ] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9802, cos needed 0.8017
+   nearest linear table (gauge and size free): c = -0.0062+0.0012j, rms misfit 0.0481
+
+point: branches +-+,+++; J +3.080e-05
+   phi(-1..3) = 0.9849(68), 1, 0.9849(68), 0.9182(65) e^(i +0.0724(67)), 1.0894(29) e^(i -0.0411(41))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1493 (A_u^2 5.2833), delta_u -2.1684; s_d = 0.7732 (A_d^2 2.3911), delta_d -1.9901
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3141 0.0193] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9852, cos needed 0.7977
+   nearest linear table (gauge and size free): c = -0.0167-0.1676j, rms misfit 0.0403
+
+point: branches --+,-++; J +3.080e-05
+   phi(-1..3) = 0.9853(30), 1, 0.9853(30), 1.1012(23) e^(i +0.0444(35)), 0.9036(41) e^(i -0.0470(43))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1613 (A_u^2 5.3943), delta_u -2.0265; s_d = 0.8565 (A_d^2 2.9346), delta_d -2.2488
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3076 0.0258] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9804, cos needed 0.8016
+   nearest linear table (gauge and size free): c = -0.0064-0.0013j, rms misfit 0.0479
+
+point: branches --+,+++; J -3.080e-05
+   phi(-1..3) = 0.9858(62), 1, 0.9858(62), 0.9174(61) e^(i -0.0724(67)), 1.0893(28) e^(i +0.0409(41))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1609 (A_u^2 5.3909), delta_u +2.1623; s_d = 0.7732 (A_d^2 2.3911), delta_d +1.9902
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3139 0.0194] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9851, cos needed 0.7977
+   nearest linear table (gauge and size free): c = -0.0359-0.2193j, rms misfit 0.0356
+
+point: branches +-+,+-+; J +3.080e-05
+   phi(-1..3) = 0.9872(77), 1, 0.9872(77), 1.0998(85) e^(i -0.0860(88)), 0.9032(28) e^(i +0.0823(69))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1475 (A_u^2 5.2667), delta_u +2.0203; s_d = 1.2091 (A_d^2 5.8475), delta_d +1.9593
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3079 0.0254] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9807, cos needed 0.8014
+   nearest linear table (gauge and size free): c = -0.0075+0.0026j, rms misfit 0.0558
+
+point: branches +-+,+-+; J -3.080e-05
+   phi(-1..3) = 0.9892(61), 1, 0.9892(61), 1.0972(64) e^(i +0.0988(90)), 0.9042(24) e^(i -0.0688(67))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1459 (A_u^2 5.2526), delta_u -2.0203; s_d = 1.2091 (A_d^2 5.8475), delta_d -1.9499
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3089 0.0245] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9814, cos needed 0.8008
+   nearest linear table (gauge and size free): c = -0.0079-0.0023j, rms misfit 0.0558
+
+point: branches -++,-++; J -3.080e-05
+   phi(-1..3) = 0.9906(224), 1, 0.9906(224), 0.8933(319) e^(i +0.0132(241)), 1.1049(64) e^(i -0.0520(200))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8944 (A_u^2 3.1997), delta_u +2.1749; s_d = 0.8565 (A_d^2 2.9346), delta_d +2.2331
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3038 0.0296] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9777, cos needed 0.8038
+   nearest linear table (gauge and size free): c = -0.0300-0.1991j, rms misfit 0.0411
+
+point: branches +++,-++; J +3.080e-05
+   phi(-1..3) = 0.9928(140), 1, 0.9928(140), 0.8905(198) e^(i -0.0153(165)), 1.1051(39) e^(i +0.0501(128))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8836 (A_u^2 3.1228), delta_u -0.0745; s_d = 0.8565 (A_d^2 2.9346), delta_d -0.1396
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3029 0.0304] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9771, cos needed 0.8043
+   nearest linear table (gauge and size free): c = -0.0385-0.2230j, rms misfit 0.0389
+
+point: branches -++,-++; J +3.080e-05
+   phi(-1..3) = 0.9929(99), 1, 0.9929(99), 0.8895(123) e^(i -0.0343(136)), 1.1058(24) e^(i +0.0316(85))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8930 (A_u^2 3.1897), delta_u +2.0139; s_d = 0.8565 (A_d^2 2.9346), delta_d +1.9426
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3024 0.0309] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9767, cos needed 0.8046
+   nearest linear table (gauge and size free): c = -0.0404-0.2256j, rms misfit 0.0395
+
+point: branches -++,+-+; J +3.080e-05
+   phi(-1..3) = 0.9936(43), 1, 0.9936(43), 0.9069(23) e^(i -0.0875(51)), 1.0910(39) e^(i +0.0772(52))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8926 (A_u^2 3.1869), delta_u -2.1749; s_d = 1.2091 (A_d^2 5.8475), delta_d -1.9620
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3112 0.0221] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9831, cos needed 0.7994
+   nearest linear table (gauge and size free): c = -0.0446-0.2334j, rms misfit 0.0432
+
+point: branches +++,+-+; J -3.080e-05
+   phi(-1..3) = 0.9939(41), 1, 0.9939(41), 0.9066(23) e^(i +0.0877(50)), 1.0910(39) e^(i -0.0772(51))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8829 (A_u^2 3.1183), delta_u +2.1689; s_d = 1.2091 (A_d^2 5.8475), delta_d +1.9622
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3111 0.0222] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9830, cos needed 0.7994
+   nearest linear table (gauge and size free): c = -0.0199-0.1646j, rms misfit 0.0492
+
+point: branches +++,-++; J -3.080e-05
+   phi(-1..3) = 0.9939(83), 1, 0.9939(83), 0.8885(104) e^(i +0.0352(121)), 1.1057(23) e^(i -0.0308(73))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8829 (A_u^2 3.1180), delta_u +0.0745; s_d = 0.8565 (A_d^2 2.9346), delta_d +0.1522
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3021 0.0312] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9765, cos needed 0.8048
+   nearest linear table (gauge and size free): c = -0.0304-0.1987j, rms misfit 0.0430
+
+point: branches -++,+-+; J +3.080e-05
+   phi(-1..3) = 0.9942(35), 1, 0.9942(35), 0.9072(24) e^(i -0.0728(52)), 1.0902(30) e^(i +0.0922(63))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8922 (A_u^2 3.1842), delta_u +2.0138; s_d = 1.2091 (A_d^2 5.8475), delta_d +2.2368
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3115 0.0219] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9833, cos needed 0.7992
+   nearest linear table (gauge and size free): c = -0.0432-0.2312j, rms misfit 0.0424
+
+point: branches +-+,-++; J +3.080e-05
+   phi(-1..3) = 0.9973(48), 1, 0.9973(48), 1.1070(25) e^(i -0.0462(59)), 0.8832(46) e^(i +0.0201(75))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1398 (A_u^2 5.1967), delta_u +2.0202; s_d = 0.8565 (A_d^2 2.9346), delta_d +2.2355
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3001 0.0332] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9750, cos needed 0.8060
+   nearest linear table (gauge and size free): c = -0.0121+0.0008j, rms misfit 0.0508
+
+point: branches +-+,-++; J -3.080e-05
+   phi(-1..3) = 0.9973(35), 1, 0.9973(35), 1.1071(26) e^(i +0.0283(42)), 0.8831(32) e^(i -0.0386(79))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1398 (A_u^2 5.1965), delta_u +0.0742; s_d = 0.8565 (A_d^2 2.9346), delta_d -0.1531
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3    0.0333] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9750, cos needed 0.8061
+   nearest linear table (gauge and size free): c = -0.0121-0.0017j, rms misfit 0.0504
+
+point: branches --+,-++; J -3.080e-05
+   phi(-1..3) = 0.9974(45), 1, 0.9974(45), 1.1068(24) e^(i +0.0462(59)), 0.8832(46) e^(i -0.0202(74))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1519 (A_u^2 5.3079), delta_u -2.0263; s_d = 0.8565 (A_d^2 2.9346), delta_d -2.2355
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3001 0.0332] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9750, cos needed 0.8060
+   nearest linear table (gauge and size free): c = -0.0122-0.0008j, rms misfit 0.0508
+
+point: branches --+,-++; J +3.080e-05
+   phi(-1..3) = 0.9974(33), 1, 0.9974(33), 1.1069(25) e^(i -0.0283(42)), 0.8831(32) e^(i +0.0386(78))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1519 (A_u^2 5.3078), delta_u -0.0681; s_d = 0.8565 (A_d^2 2.9346), delta_d +0.1532
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3    0.0333] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9750, cos needed 0.8060
+   nearest linear table (gauge and size free): c = -0.0122+0.0017j, rms misfit 0.0504
+
+point: branches --+,-++; J -3.080e-05
+   phi(-1..3) = 1.0015(26), 1, 1.0015(26), 0.8803(30) e^(i +0.0227(42)), 1.1055(24) e^(i -0.0426(54))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1488 (A_u^2 5.2793), delta_u -0.0681; s_d = 0.8565 (A_d^2 2.9346), delta_d +0.1428
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2995 0.0339] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9746, cos needed 0.8064
+   nearest linear table (gauge and size free): c = -0.0350-0.2019j, rms misfit 0.0447
+
+point: branches +-+,-++; J -3.080e-05
+   phi(-1..3) = 1.0016(27), 1, 1.0016(27), 0.8802(30) e^(i +0.0227(42)), 1.1055(24) e^(i -0.0425(54))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1365 (A_u^2 5.1670), delta_u +2.0202; s_d = 0.8565 (A_d^2 2.9346), delta_d +2.2372
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2994 0.0339] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9746, cos needed 0.8064
+   nearest linear table (gauge and size free): c = -0.0350-0.2019j, rms misfit 0.0448
+
+point: branches --+,-++; J -3.080e-05
+   phi(-1..3) = 1.0022(28), 1, 1.0022(28), 0.8806(29) e^(i +0.0416(54)), 1.1047(25) e^(i -0.0249(38))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1483 (A_u^2 5.2745), delta_u -2.1625; s_d = 0.8565 (A_d^2 2.9346), delta_d -1.9392
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2998 0.0335] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9748, cos needed 0.8062
+   nearest linear table (gauge and size free): c = -0.0336-0.1992j, rms misfit 0.0452
+
+point: branches +-+,-++; J -3.080e-05
+   phi(-1..3) = 1.0023(30), 1, 1.0023(30), 0.8804(30) e^(i +0.0417(53)), 1.1046(25) e^(i -0.0248(39))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1360 (A_u^2 5.1619), delta_u +2.0202; s_d = 0.8565 (A_d^2 2.9346), delta_d +2.2496
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2998 0.0336] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9748, cos needed 0.8062
+   nearest linear table (gauge and size free): c = -0.0336-0.1992j, rms misfit 0.0452
+
+point: branches +++,+-+; J +3.080e-05
+   phi(-1..3) = 1.0055(36), 1, 1.0055(36), 1.0837(23) e^(i -0.0714(34)), 0.9025(32) e^(i +0.0961(50))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8761 (A_u^2 3.0701), delta_u +0.0745; s_d = 1.2091 (A_d^2 5.8475), delta_d -0.1278
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3116 0.0217] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9834, cos needed 0.7991
+   nearest linear table (gauge and size free): c = -0.0128+0.0054j, rms misfit 0.0511
+
+point: branches -++,+-+; J +3.080e-05
+   phi(-1..3) = 1.0058(38), 1, 1.0058(38), 1.0834(24) e^(i -0.0711(34)), 0.9025(32) e^(i +0.0963(51))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8853 (A_u^2 3.1351), delta_u -2.0138; s_d = 1.2091 (A_d^2 5.8475), delta_d -2.2221
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3117 0.0216] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9835, cos needed 0.7991
+   nearest linear table (gauge and size free): c = -0.0129+0.0055j, rms misfit 0.0510
+
+point: branches +++,-++; J -3.080e-05
+   phi(-1..3) = 1.0060(106), 1, 1.0060(106), 1.0994(120) e^(i +0.0434(48)), 0.8827(38) e^(i -0.0240(37))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8758 (A_u^2 3.0680), delta_u -0.0745; s_d = 0.8565 (A_d^2 2.9346), delta_d -0.1442
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3019 0.0314] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9763, cos needed 0.8049
+   nearest linear table (gauge and size free): c = -0.0146-0.0013j, rms misfit 0.0487
+
+point: branches +++,+-+; J +3.080e-05
+   phi(-1..3) = 1.0063(41), 1, 1.0063(41), 1.0840(23) e^(i -0.0859(39)), 0.9012(37) e^(i +0.0805(38))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8756 (A_u^2 3.0669), delta_u -2.0199; s_d = 1.2091 (A_d^2 5.8475), delta_d -2.2320
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3112 0.0221] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9831, cos needed 0.7994
+   nearest linear table (gauge and size free): c = -0.0131+0.0046j, rms misfit 0.0520
+
+point: branches -++,+-+; J +3.080e-05
+   phi(-1..3) = 1.0067(44), 1, 1.0067(44), 1.0837(24) e^(i -0.0855(38)), 0.9011(38) e^(i +0.0808(38))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8848 (A_u^2 3.1315), delta_u -2.0139; s_d = 1.2091 (A_d^2 5.8475), delta_d -2.2318
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3112 0.0221] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9831, cos needed 0.7994
+   nearest linear table (gauge and size free): c = -0.0133+0.0046j, rms misfit 0.0519
+
+point: branches -++,-++; J -3.080e-05
+   phi(-1..3) = 1.0069(120), 1, 1.0069(120), 1.0987(132) e^(i +0.0431(50)), 0.8827(37) e^(i -0.0244(38))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8847 (A_u^2 3.1309), delta_u -2.1749; s_d = 0.8565 (A_d^2 2.9346), delta_d -2.2389
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3021 0.0313] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9764, cos needed 0.8048
+   nearest linear table (gauge and size free): c = -0.0149-0.0013j, rms misfit 0.0485
+
+point: branches +++,-++; J -3.080e-05
+   phi(-1..3) = 1.0091(119), 1, 1.0091(119), 1.0953(138) e^(i +0.0265(31)), 0.8843(44) e^(i -0.0431(48))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8740 (A_u^2 3.0555), delta_u +2.0200; s_d = 0.8565 (A_d^2 2.9346), delta_d +1.9374
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3034 0.0299] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9774, cos needed 0.8040
+   nearest linear table (gauge and size free): c = -0.0153-0.0025j, rms misfit 0.0470
+
+point: branches --+,-++; J +3.080e-05
+   phi(-1..3) = 1.0107(24), 1, 1.0107(24), 0.8871(28) e^(i +0.0284(46)), 1.0916(29) e^(i -0.0578(34))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1418 (A_u^2 5.2151), delta_u -0.0680; s_d = 0.8565 (A_d^2 2.9346), delta_d +0.1425
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3052 0.0282] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9787, cos needed 0.8030
+   nearest linear table (gauge and size free): c = -0.0333-0.1868j, rms misfit 0.0435
+
+point: branches -++,-++; J +3.080e-05
+   phi(-1..3) = 1.0109(142), 1, 1.0109(142), 1.0935(162) e^(i -0.0260(31)), 0.8845(46) e^(i +0.0437(48))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8823 (A_u^2 3.1141), delta_u -2.0139; s_d = 0.8565 (A_d^2 2.9346), delta_d -1.9368
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3039 0.0295] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9777, cos needed 0.8038
+   nearest linear table (gauge and size free): c = -0.0158+0.0026j, rms misfit 0.0465
+
+point: branches +-+,-++; J +3.080e-05
+   phi(-1..3) = 1.0112(25), 1, 1.0112(25), 0.8865(28) e^(i +0.0284(46)), 1.0916(29) e^(i -0.0575(34))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1293 (A_u^2 5.1009), delta_u -2.1685; s_d = 0.8565 (A_d^2 2.9346), delta_d -1.9519
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.305  0.0284] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9785, cos needed 0.8031
+   nearest linear table (gauge and size free): c = -0.0336-0.1870j, rms misfit 0.0437
+
+point: branches --+,-++; J -3.080e-05
+   phi(-1..3) = 1.0117(24), 1, 1.0117(24), 0.8876(27) e^(i -0.0447(55)), 1.0902(28) e^(i +0.0436(33))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1411 (A_u^2 5.2081), delta_u +2.1624; s_d = 0.8565 (A_d^2 2.9346), delta_d +1.9415
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3056 0.0277] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9790, cos needed 0.8027
+   nearest linear table (gauge and size free): c = -0.0444-0.2178j, rms misfit 0.0407
+
+point: branches +-+,-++; J +3.080e-05
+   phi(-1..3) = 1.0124(25), 1, 1.0124(25), 0.8870(28) e^(i +0.0447(55)), 1.0901(28) e^(i -0.0434(33))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1284 (A_u^2 5.0933), delta_u +2.0203; s_d = 0.8565 (A_d^2 2.9346), delta_d +2.2473
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3054 0.0279] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9789, cos needed 0.8028
+   nearest linear table (gauge and size free): c = -0.0324-0.1838j, rms misfit 0.0442
+
+point: branches +++,+-+; J -3.080e-05
+   phi(-1..3) = 1.0189(45), 1, 1.0189(45), 1.0840(38) e^(i -0.0480(32)), 0.8870(26) e^(i +0.1041(58))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8684 (A_u^2 3.0162), delta_u -2.0202; s_d = 1.2091 (A_d^2 5.8475), delta_d -2.2088
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3065 0.0268] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9797, cos needed 0.8022
+   nearest linear table (gauge and size free): c = -0.0183+0.0075j, rms misfit 0.0506
+
+point: branches -++,+-+; J -3.080e-05
+   phi(-1..3) = 1.0200(48), 1, 1.0200(48), 1.0829(41) e^(i -0.0463(33)), 0.8871(25) e^(i +0.1053(59))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8771 (A_u^2 3.0770), delta_u +0.0802; s_d = 1.2091 (A_d^2 5.8475), delta_d -0.1136
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3068 0.0266] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9798, cos needed 0.8020
+   nearest linear table (gauge and size free): c = -0.0186+0.0077j, rms misfit 0.0503
+
+point: branches +++,+-+; J -3.080e-05
+   phi(-1..3) = 1.0232(65), 1, 1.0232(65), 1.0836(49) e^(i -0.0591(57)), 0.8826(32) e^(i +0.0897(61))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8659 (A_u^2 2.9990), delta_u +2.1684; s_d = 1.2091 (A_d^2 5.8475), delta_d +1.9725
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3049 0.0284] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9785, cos needed 0.8031
+   nearest linear table (gauge and size free): c = -0.0199+0.0068j, rms misfit 0.0513
+
+point: branches +-+,+++; J +3.080e-05
+   phi(-1..3) = 1.0232(117), 1, 1.0232(117), 1.0696(91) e^(i +0.0374(47)), 0.8994(38) e^(i -0.0735(81))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1203 (A_u^2 5.0204), delta_u +2.1681; s_d = 0.7732 (A_d^2 2.3911), delta_d +1.9895
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3129 0.0204] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9844, cos needed 0.7984
+   nearest linear table (gauge and size free): c = -0.0178-0.0060j, rms misfit 0.0416
+
+point: branches -++,+-+; J -3.080e-05
+   phi(-1..3) = 1.0249(72), 1, 1.0249(72), 1.0820(56) e^(i -0.0565(62)), 0.8825(32) e^(i +0.0916(66))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8742 (A_u^2 3.0569), delta_u -2.0144; s_d = 1.2091 (A_d^2 5.8475), delta_d -2.2149
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3051 0.0282] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9787, cos needed 0.8030
+   nearest linear table (gauge and size free): c = -0.0204+0.0071j, rms misfit 0.0509
+
+point: branches +-+,+++; J +3.080e-05
+   phi(-1..3) = 1.0324(66), 1, 1.0324(66), 1.0641(99) e^(i +0.0030(49)), 0.8954(51) e^(i +0.0956(96))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1135 (A_u^2 4.9598), delta_u -2.1676; s_d = 0.7732 (A_d^2 2.3911), delta_d -1.9695
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.312  0.0213] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9837, cos needed 0.7989
+   nearest linear table (gauge and size free): c = -0.0208+0.0090j, rms misfit 0.0392
+
+point: branches --+,+++; J -3.080e-05
+   phi(-1..3) = 1.0421(98), 1, 1.0421(98), 1.0562(187) e^(i -0.0133(123)), 0.8936(113) e^(i -0.0977(166))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1184 (A_u^2 5.0032), delta_u +0.0663; s_d = 0.7732 (A_d^2 2.3911), delta_d -0.1289
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3118 0.0216] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9835, cos needed 0.7990
+   nearest linear table (gauge and size free): c = -0.0237-0.0106j, rms misfit 0.0379
+
+point: branches +-+,+++; J +3.080e-05
+   phi(-1..3) = 1.0445(91), 1, 1.0445(91), 1.0526(147) e^(i +0.0136(113)), 0.8949(73) e^(i +0.0989(152))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1047 (A_u^2 4.8814), delta_u -0.0724; s_d = 0.7732 (A_d^2 2.3911), delta_d +0.1299
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3124 0.0209] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9840, cos needed 0.7987
+   nearest linear table (gauge and size free): c = -0.0243+0.0112j, rms misfit 0.0372
+
+point: branches +++,-++; J +3.080e-05
+   phi(-1..3) = 1.0465(89), 1, 1.0465(89), 1.0420(119) e^(i +0.0674(28)), 0.9051(41) e^(i -0.0325(37))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8527 (A_u^2 2.9085), delta_u -2.1669; s_d = 0.8565 (A_d^2 2.9346), delta_d -2.2406
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3163 0.0171] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9869, cos needed 0.7963
+   nearest linear table (gauge and size free): c = -0.0236-0.0040j, rms misfit 0.0371
+
+point: branches --+,+++; J +3.080e-05
+   phi(-1..3) = 1.0493(76), 1, 1.0493(76), 1.0450(96) e^(i +0.0203(69)), 0.8983(34) e^(i -0.0848(47))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1131 (A_u^2 4.9557), delta_u +2.1600; s_d = 0.7732 (A_d^2 2.3911), delta_d +1.9793
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3137 0.0196] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9850, cos needed 0.7979
+   nearest linear table (gauge and size free): c = -0.0253-0.0105j, rms misfit 0.0374
+
+point: branches +-+,+++; J -3.080e-05
+   phi(-1..3) = 1.0494(90), 1, 1.0494(90), 1.0448(111) e^(i -0.0229(73)), 0.8984(34) e^(i +0.0836(49))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1012 (A_u^2 4.8502), delta_u -0.0719; s_d = 0.7732 (A_d^2 2.3911), delta_d +0.1139
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3138 0.0195] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9850, cos needed 0.7978
+   nearest linear table (gauge and size free): c = -0.0253+0.0104j, rms misfit 0.0375
+
+point: branches -++,-++; J -3.080e-05
+   phi(-1..3) = 1.0520(99), 1, 1.0520(99), 1.0369(129) e^(i -0.0662(28)), 0.9045(40) e^(i +0.0325(37))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8588 (A_u^2 2.9499), delta_u +0.0783; s_d = 0.8565 (A_d^2 2.9346), delta_d +0.1464
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.316  0.0174] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9866, cos needed 0.7965
+   nearest linear table (gauge and size free): c = -0.0252+0.0043j, rms misfit 0.0367
+
+point: branches +++,-++; J +3.080e-05
+   phi(-1..3) = 1.0520(89), 1, 1.0520(89), 1.0339(120) e^(i +0.0556(33)), 0.9079(40) e^(i -0.0473(48))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8496 (A_u^2 2.8875), delta_u +2.0224; s_d = 0.8565 (A_d^2 2.9346), delta_d +1.9389
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3171 0.0162] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9875, cos needed 0.7958
+   nearest linear table (gauge and size free): c = -0.0249-0.0066j, rms misfit 0.0355
+
+point: branches --+,+++; J -3.080e-05
+   phi(-1..3) = 1.0583(46), 1, 1.0583(46), 1.0172(137) e^(i -0.0295(40)), 0.9194(105) e^(i -0.1214(50))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1065 (A_u^2 4.8978), delta_u -2.0297; s_d = 0.7732 (A_d^2 2.3911), delta_d -2.2437
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.32   0.0133] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9897, cos needed 0.7940
+   nearest linear table (gauge and size free): c = -0.0261-0.0211j, rms misfit 0.0304
+
+point: branches +-+,+++; J -3.080e-05
+   phi(-1..3) = 1.0596(31), 1, 1.0596(31), 1.0147(68) e^(i -0.0130(34)), 0.9208(49) e^(i -0.1175(30))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0939 (A_u^2 4.7862), delta_u -2.0235; s_d = 0.7732 (A_d^2 2.3911), delta_d -2.2371
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3203 0.0131] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9899, cos needed 0.7939
+   nearest linear table (gauge and size free): c = -0.0263-0.0210j, rms misfit 0.0310
+
+point: branches +-+,+++; J -3.080e-05
+   phi(-1..3) = 1.0598(29), 1, 1.0598(29), 1.0167(106) e^(i -0.0279(32)), 0.9183(89) e^(i -0.1201(26))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0937 (A_u^2 4.7849), delta_u -2.0235; s_d = 0.7732 (A_d^2 2.3911), delta_d -2.2423
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3196 0.0137] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9894, cos needed 0.7943
+   nearest linear table (gauge and size free): c = -0.0266-0.0210j, rms misfit 0.0307
+
+point: branches -++,-++; J -3.080e-05
+   phi(-1..3) = 1.0599(99), 1, 1.0599(99), 1.0256(132) e^(i -0.0552(30)), 0.9081(39) e^(i +0.0470(49))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8543 (A_u^2 2.9194), delta_u +2.1719; s_d = 0.8565 (A_d^2 2.9346), delta_d +2.2497
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3167 0.0167] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9872, cos needed 0.7961
+   nearest linear table (gauge and size free): c = -0.0271+0.0073j, rms misfit 0.0352
+
+point: branches +++,+-+; J -3.080e-05
+   phi(-1..3) = 1.0642(33), 1, 1.0642(33), 1.0345(79) e^(i -0.0201(63)), 0.8929(60) e^(i +0.1191(32))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8429 (A_u^2 2.8419), delta_u +2.1651; s_d = 1.2091 (A_d^2 5.8475), delta_d +1.9917
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3111 0.0223] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9830, cos needed 0.7995
+   nearest linear table (gauge and size free): c = -0.0305+0.0172j, rms misfit 0.0413
+
+point: branches +++,+++; J +3.080e-05
+   phi(-1..3) = 1.0651(134), 1, 1.0651(134), 0.8570(42) e^(i -0.1213(113)), 1.0635(136) e^(i -0.0173(56))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8424 (A_u^2 2.8383), delta_u -0.0706; s_d = 0.7732 (A_d^2 2.3911), delta_d -0.1210
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2941 0.0392] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9708, cos needed 0.8095
+   nearest linear table (gauge and size free): c = -0.0650-0.2119j, rms misfit 0.0552
+
+point: branches -++,+-+; J -3.080e-05
+   phi(-1..3) = 1.0654(39), 1, 1.0654(39), 1.0334(88) e^(i -0.0158(70)), 0.8928(63) e^(i +0.1212(35))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8513 (A_u^2 2.8988), delta_u +0.0769; s_d = 1.2091 (A_d^2 5.8475), delta_d -0.1005
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3109 0.0224] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9829, cos needed 0.7995
+   nearest linear table (gauge and size free): c = -0.0309+0.0177j, rms misfit 0.0410
+
+point: branches +++,+-+; J -3.080e-05
+   phi(-1..3) = 1.0661(20), 1, 1.0661(20), 1.0230(49) e^(i -0.0247(47)), 0.9038(41) e^(i +0.1209(26))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8418 (A_u^2 2.8346), delta_u +2.1648; s_d = 1.2091 (A_d^2 5.8475), delta_d +1.9886
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3147 0.0186] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9857, cos needed 0.7973
+   nearest linear table (gauge and size free): c = -0.0301+0.0196j, rms misfit 0.0396
+
+point: branches +++,+-+; J +3.080e-05
+   phi(-1..3) = 1.0666(23), 1, 1.0666(23), 1.0321(46) e^(i -0.0548(49)), 0.8929(39) e^(i +0.0872(29))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8416 (A_u^2 2.8331), delta_u +2.1648; s_d = 1.2091 (A_d^2 5.8475), delta_d +1.9696
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3109 0.0225] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9829, cos needed 0.7996
+   nearest linear table (gauge and size free): c = -0.0310+0.0129j, rms misfit 0.0426
+
+point: branches --+,-++; J +3.080e-05
+   phi(-1..3) = 1.0667(12), 1, 1.0667(12), 0.9953(28) e^(i +0.0234(42)), 0.9335(33) e^(i +0.1170(41))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1005 (A_u^2 4.8443), delta_u -0.0636; s_d = 0.8565 (A_d^2 2.9346), delta_d +0.2074
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3219 0.0114] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9911, cos needed 0.7929
+   nearest linear table (gauge and size free): c = -0.0275+0.0280j, rms misfit 0.0286
+
+point: branches --+,-++; J -3.080e-05
+   phi(-1..3) = 1.0673(13), 1, 1.0673(13), 0.9998(31) e^(i -0.0081(33)), 0.9280(38) e^(i -0.1085(35))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.1001 (A_u^2 4.8405), delta_u +0.0635; s_d = 0.8565 (A_d^2 2.9346), delta_d -0.1989
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3208 0.0125] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9903, cos needed 0.7936
+   nearest linear table (gauge and size free): c = -0.0279-0.0240j, rms misfit 0.0299
+
+point: branches -++,+-+; J -3.080e-05
+   phi(-1..3) = 1.0677(22), 1, 1.0677(22), 1.0214(52) e^(i -0.0200(47)), 0.9037(42) e^(i +0.1233(26))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8500 (A_u^2 2.8899), delta_u +2.1711; s_d = 1.2091 (A_d^2 5.8475), delta_d +1.9911
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3145 0.0188] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9856, cos needed 0.7974
+   nearest linear table (gauge and size free): c = -0.0306+0.0204j, rms misfit 0.0392
+
+point: branches -++,+-+; J -3.080e-05
+   phi(-1..3) = 1.0678(26), 1, 1.0678(26), 1.0311(49) e^(i +0.0510(52)), 0.8925(39) e^(i -0.0897(29))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8499 (A_u^2 2.8895), delta_u +2.0177; s_d = 1.2091 (A_d^2 5.8475), delta_d +2.2170
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3106 0.0227] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9827, cos needed 0.7997
+   nearest linear table (gauge and size free): c = -0.0314-0.0134j, rms misfit 0.0424
+
+point: branches +++,+-+; J +3.080e-05
+   phi(-1..3) = 1.0679(18), 1, 1.0679(18), 1.0230(33) e^(i -0.0567(38)), 0.9018(29) e^(i +0.0902(35))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8409 (A_u^2 2.8283), delta_u -2.0242; s_d = 1.2091 (A_d^2 5.8475), delta_d -2.2206
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3139 0.0195] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9851, cos needed 0.7978
+   nearest linear table (gauge and size free): c = -0.0305+0.0147j, rms misfit 0.0413
+
+point: branches -++,+-+; J -3.080e-05
+   phi(-1..3) = 1.0694(20), 1, 1.0694(20), 1.0218(35) e^(i +0.0524(39)), 0.9013(29) e^(i -0.0930(35))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8490 (A_u^2 2.8834), delta_u -2.1709; s_d = 1.2091 (A_d^2 5.8475), delta_d -1.9708
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3135 0.0198] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9848, cos needed 0.7980
+   nearest linear table (gauge and size free): c = -0.0310-0.0153j, rms misfit 0.0410
+
+point: branches +-+,-++; J +3.080e-05
+   phi(-1..3) = 1.0697(12), 1, 1.0697(12), 0.9915(28) e^(i +0.0219(42)), 0.9342(34) e^(i +0.1165(41))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0867 (A_u^2 4.7234), delta_u +2.0247; s_d = 0.8565 (A_d^2 2.9346), delta_d +2.3009
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3214 0.0119] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9908, cos needed 0.7932
+   nearest linear table (gauge and size free): c = -0.0284+0.0294j, rms misfit 0.0291
+
+point: branches +++,+++; J +3.080e-05
+   phi(-1..3) = 1.0698(423), 1, 1.0698(423), 0.8540(257) e^(i +0.1061(229)), 1.0612(213) e^(i -0.0147(165))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8398 (A_u^2 2.8210), delta_u +2.1644; s_d = 0.7732 (A_d^2 2.3911), delta_d +2.1978
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2924 0.041 ] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9696, cos needed 0.8106
+   nearest linear table (gauge and size free): c = -0.0449-0.1604j, rms misfit 0.0598
+
+point: branches +-+,-++; J -3.080e-05
+   phi(-1..3) = 1.0703(13), 1, 1.0703(13), 0.9960(31) e^(i -0.0065(33)), 0.9286(38) e^(i -0.1080(35))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0862 (A_u^2 4.7197), delta_u +0.0696; s_d = 0.8565 (A_d^2 2.9346), delta_d -0.1980
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3204 0.013 ] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9900, cos needed 0.7938
+   nearest linear table (gauge and size free): c = -0.0288-0.0252j, rms misfit 0.0303
+
+point: branches --+,-++; J -3.080e-05
+   phi(-1..3) = 1.0710(13), 1, 1.0710(13), 1.0174(29) e^(i +0.0044(40)), 0.9043(31) e^(i +0.0851(32))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0974 (A_u^2 4.8174), delta_u +2.0314; s_d = 0.8565 (A_d^2 2.9346), delta_d +2.2811
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3143 0.019 ] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9854, cos needed 0.7975
+   nearest linear table (gauge and size free): c = -0.0308+0.0150j, rms misfit 0.0329
+
+point: branches --+,-++; J +3.080e-05
+   phi(-1..3) = 1.0713(12), 1, 1.0713(12), 1.0144(37) e^(i -0.0238(50)), 0.9074(39) e^(i -0.0934(45))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0972 (A_u^2 4.8155), delta_u +0.0629; s_d = 0.8565 (A_d^2 2.9346), delta_d -0.1964
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3152 0.0182] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9860, cos needed 0.7970
+   nearest linear table (gauge and size free): c = -0.0306-0.0171j, rms misfit 0.0317
+
+point: branches +-+,-++; J +3.080e-05
+   phi(-1..3) = 1.0740(13), 1, 1.0740(13), 1.0137(31) e^(i -0.0026(40)), 0.9049(31) e^(i -0.0846(32))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0836 (A_u^2 4.6970), delta_u +2.1635; s_d = 0.8565 (A_d^2 2.9346), delta_d +1.9086
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.314  0.0193] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9852, cos needed 0.7977
+   nearest linear table (gauge and size free): c = -0.0316-0.0156j, rms misfit 0.0330
+
+point: branches -++,+++; J -3.080e-05
+   phi(-1..3) = 1.0743(224), 1, 1.0743(224), 0.8552(46) e^(i +0.1256(116)), 1.0557(247) e^(i +0.0208(61))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8464 (A_u^2 2.8653), delta_u +0.0759; s_d = 0.7732 (A_d^2 2.3911), delta_d +0.1223
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2929 0.0405] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9699, cos needed 0.8103
+   nearest linear table (gauge and size free): c = -0.0436-0.1538j, rms misfit 0.0603
+
+point: branches +-+,-++; J -3.080e-05
+   phi(-1..3) = 1.0744(13), 1, 1.0744(13), 1.0106(39) e^(i +0.0221(51)), 0.9080(40) e^(i +0.0928(44))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0834 (A_u^2 4.6948), delta_u -0.0691; s_d = 0.8565 (A_d^2 2.9346), delta_d +0.1954
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3149 0.0185] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9858, cos needed 0.7972
+   nearest linear table (gauge and size free): c = -0.0315+0.0178j, rms misfit 0.0318
+
+point: branches +-+,+-+; J +3.080e-05
+   phi(-1..3) = 1.0811(40), 1, 1.0811(40), 0.9659(70) e^(i -0.0830(61)), 0.9477(29) e^(i -0.1767(56))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0786 (A_u^2 4.6538), delta_u +0.0681; s_d = 1.2091 (A_d^2 5.8475), delta_d +0.0543
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.32   0.0134] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9897, cos needed 0.7941
+   nearest linear table (gauge and size free): c = -0.0347-0.0628j, rms misfit 0.0344
+
+point: branches +++,+++; J +3.080e-05
+   phi(-1..3) = 1.0853(160), 1, 1.0853(160), 0.8458(78) e^(i -0.1271(127)), 1.0521(206) e^(i -0.0285(90))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8314 (A_u^2 2.7651), delta_u +2.0266; s_d = 0.7732 (A_d^2 2.3911), delta_d +1.9758
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2868 0.0465] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9657, cos needed 0.8138
+   nearest linear table (gauge and size free): c = -0.0697-0.2045j, rms misfit 0.0600
+
+point: branches +-+,+-+; J +3.080e-05
+   phi(-1..3) = 1.0895(44), 1, 1.0895(44), 0.9536(74) e^(i -0.0989(73)), 0.9506(29) e^(i -0.1752(52))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0728 (A_u^2 4.6038), delta_u +2.1612; s_d = 1.2091 (A_d^2 5.8475), delta_d +2.1423
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3173 0.0161] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9876, cos needed 0.7957
+   nearest linear table (gauge and size free): c = -0.0386-0.0732j, rms misfit 0.0369
+
+point: branches --+,+-+; J -3.080e-05
+   phi(-1..3) = 1.0896(42), 1, 1.0896(42), 0.9476(73) e^(i +0.1049(71)), 0.9564(30) e^(i +0.1756(51))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0843 (A_u^2 4.7026), delta_u -2.1543; s_d = 1.2091 (A_d^2 5.8475), delta_d -2.1401
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3172 0.0162] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9875, cos needed 0.7958
+   nearest linear table (gauge and size free): c = -0.0396+0.0809j, rms misfit 0.0375
+
+point: branches +++,+++; J -3.080e-05
+   phi(-1..3) = 1.0926(491), 1, 1.0926(491), 0.8432(139) e^(i -0.1143(74)), 1.0466(416) e^(i +0.0050(246))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8275 (A_u^2 2.7391), delta_u -0.0666; s_d = 0.7732 (A_d^2 2.3911), delta_d -0.1004
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2845 0.0488] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9641, cos needed 0.8151
+   nearest linear table (gauge and size free): c = -0.0694-0.2000j, rms misfit 0.0620
+
+point: branches -++,+++; J -3.080e-05
+   phi(-1..3) = 1.0969(178), 1, 1.0969(178), 0.8470(64) e^(i +0.1317(117)), 1.0389(222) e^(i +0.0348(94))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8341 (A_u^2 2.7826), delta_u +2.1670; s_d = 0.7732 (A_d^2 2.3911), delta_d +2.2158
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2862 0.0472] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9653, cos needed 0.8142
+   nearest linear table (gauge and size free): c = -0.0474-0.1402j, rms misfit 0.0642
+
+point: branches +-+,+-+; J +3.080e-05
+   phi(-1..3) = 1.1073(40), 1, 1.1073(40), 0.9241(72) e^(i +0.0848(65)), 0.9591(27) e^(i +0.1704(54))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0606 (A_u^2 4.4993), delta_u -0.0635; s_d = 1.2091 (A_d^2 5.8475), delta_d -0.0494
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3089 0.0244] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9814, cos needed 0.8008
+   nearest linear table (gauge and size free): c = -0.0470+0.0923j, rms misfit 0.0433
+
+point: branches --+,+-+; J -3.080e-05
+   phi(-1..3) = 1.1120(67), 1, 1.1120(67), 0.7709(81) e^(i -0.1317(46)), 1.0813(79) e^(i -0.0747(199))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0688 (A_u^2 4.5691), delta_u +2.1495; s_d = 1.2091 (A_d^2 5.8475), delta_d +2.1021
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2256 0.1077] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9269, cos needed 0.8478
+   nearest linear table (gauge and size free): c = -0.0953-0.2332j, rms misfit 0.0811
+
+point: branches --+,+-+; J +3.080e-05
+   phi(-1..3) = 1.1129(142), 1, 1.1129(142), 0.7708(93) e^(i +0.1354(42)), 1.0804(111) e^(i +0.0619(274))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0682 (A_u^2 4.5641), delta_u -2.1493; s_d = 1.2091 (A_d^2 5.8475), delta_d -2.1050
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2254 0.1079] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9268, cos needed 0.8479
+   nearest linear table (gauge and size free): c = -0.0689-0.1909j, rms misfit 0.0863
+
+point: branches --+,+-+; J -3.080e-05
+   phi(-1..3) = 1.1132(28), 1, 1.1132(28), 0.9082(54) e^(i -0.1066(69)), 0.9674(27) e^(i -0.1682(49))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0680 (A_u^2 4.5623), delta_u -2.0396; s_d = 1.2091 (A_d^2 5.8475), delta_d -2.0542
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.3044 0.029 ] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9781, cos needed 0.8035
+   nearest linear table (gauge and size free): c = -0.0522-0.1090j, rms misfit 0.0471
+
+point: branches +-+,+-+; J +3.080e-05
+   phi(-1..3) = 1.1140(31), 1, 1.1140(31), 0.9142(57) e^(i +0.1020(73)), 0.9609(24) e^(i +0.1679(50))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0561 (A_u^2 4.4611), delta_u +2.0323; s_d = 1.2091 (A_d^2 5.8475), delta_d +2.0522
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.305  0.0284] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9785, cos needed 0.8031
+   nearest linear table (gauge and size free): c = -0.0508+0.1007j, rms misfit 0.0462
+
+point: branches +-+,+-+; J -3.080e-05
+   phi(-1..3) = 1.1146(59), 1, 1.1146(59), 0.7786(78) e^(i -0.1387(39)), 1.0730(79) e^(i -0.0842(172))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0556 (A_u^2 4.4575), delta_u +0.0619; s_d = 1.2091 (A_d^2 5.8475), delta_d +0.0085
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2329 0.1004] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9312, cos needed 0.8439
+   nearest linear table (gauge and size free): c = -0.0936-0.2275j, rms misfit 0.0794
+
+point: branches +-+,+-+; J -3.080e-05
+   phi(-1..3) = 1.1180(112), 1, 1.1180(112), 0.7770(81) e^(i -0.1415(37)), 1.0707(109) e^(i -0.0743(221))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0534 (A_u^2 4.4383), delta_u +0.0612; s_d = 1.2091 (A_d^2 5.8475), delta_d +0.0092
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.231  0.1024] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9301, cos needed 0.8450
+   nearest linear table (gauge and size free): c = -0.0945-0.2273j, rms misfit 0.0805
+
+point: branches -++,+++; J -3.080e-05
+   phi(-1..3) = 1.1252(198), 1, 1.1252(198), 0.8604(42) e^(i +0.1259(109)), 0.9967(233) e^(i +0.0225(45))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8191 (A_u^2 2.6836), delta_u +2.1616; s_d = 0.7732 (A_d^2 2.3911), delta_d +2.2094
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2859 0.0475] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9650, cos needed 0.8143
+   nearest linear table (gauge and size free): c = -0.0468-0.0911j, rms misfit 0.0637
+
+point: branches -++,+++; J +3.080e-05
+   phi(-1..3) = 1.1264(86), 1, 1.1264(86), 0.8643(71) e^(i -0.1283(113)), 0.9920(147) e^(i -0.0362(64))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8184 (A_u^2 2.6794), delta_u -0.0670; s_d = 0.7732 (A_d^2 2.3911), delta_d -0.1217
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.287  0.0463] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9658, cos needed 0.8137
+   nearest linear table (gauge and size free): c = -0.0626-0.1437j, rms misfit 0.0611
+
+point: branches +++,+++; J -3.080e-05
+   phi(-1..3) = 1.1290(83), 1, 1.1290(83), 0.8704(56) e^(i +0.1244(104)), 0.9838(130) e^(i +0.0298(67))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8084 (A_u^2 2.6142), delta_u +2.1532; s_d = 0.7732 (A_d^2 2.3911), delta_d +2.2142
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2883 0.0451] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9667, cos needed 0.8129
+   nearest linear table (gauge and size free): c = -0.0438-0.0619j, rms misfit 0.0614
+
+point: branches +++,+++; J +3.080e-05
+   phi(-1..3) = 1.1296(101), 1, 1.1296(101), 0.8638(41) e^(i -0.1213(102)), 0.9888(115) e^(i -0.0176(47))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8081 (A_u^2 2.6122), delta_u -2.1531; s_d = 0.7732 (A_d^2 2.3911), delta_d -2.2060
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2856 0.0477] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9649, cos needed 0.8145
+   nearest linear table (gauge and size free): c = -0.0615-0.1376j, rms misfit 0.0620
+
+point: branches --+,+-+; J +3.080e-05
+   phi(-1..3) = 1.1385(32), 1, 1.1385(32), 0.7545(99) e^(i -0.1036(39)), 1.0652(75) e^(i -0.0869(181))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0509 (A_u^2 4.4175), delta_u -2.0469; s_d = 1.2091 (A_d^2 5.8475), delta_d -2.1032
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2043 0.1291] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9149, cos needed 0.8589
+   nearest linear table (gauge and size free): c = -0.0976-0.2179j, rms misfit 0.0870
+
+point: branches +-+,+-+; J +3.080e-05
+   phi(-1..3) = 1.1397(32), 1, 1.1397(32), 0.7647(102) e^(i -0.1114(33)), 1.0565(73) e^(i -0.0972(155))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 1.0389 (A_u^2 4.3171), delta_u -2.0388; s_d = 1.2091 (A_d^2 5.8475), delta_d -2.0976
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2148 0.1185] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9208, cos needed 0.8535
+   nearest linear table (gauge and size free): c = -0.0953-0.2118j, rms misfit 0.0844
+
+point: branches +++,-++; J -3.080e-05
+   phi(-1..3) = 1.1422(37), 1, 1.1422(37), 0.8719(46) e^(i -0.0853(68)), 0.9670(33) e^(i -0.0320(24))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8017 (A_u^2 2.5707), delta_u -0.0552; s_d = 0.8565 (A_d^2 2.9346), delta_d -0.1800
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.283  0.0504] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9630, cos needed 0.8160
+   nearest linear table (gauge and size free): c = -0.0564-0.0990j, rms misfit 0.0588
+
+point: branches +++,-++; J +3.080e-05
+   phi(-1..3) = 1.1425(34), 1, 1.1425(34), 0.8692(36) e^(i -0.0815(71)), 0.9691(31) e^(i -0.0015(27))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8015 (A_u^2 2.5699), delta_u -2.1495; s_d = 0.8565 (A_d^2 2.9346), delta_d -2.2625
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.282  0.0513] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9624, cos needed 0.8166
+   nearest linear table (gauge and size free): c = -0.0548-0.0941j, rms misfit 0.0604
+
+point: branches -++,-++; J -3.080e-05
+   phi(-1..3) = 1.1487(35), 1, 1.1487(35), 0.8726(53) e^(i -0.0777(73)), 0.9587(30) e^(i -0.0365(27))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8070 (A_u^2 2.6050), delta_u +2.0329; s_d = 0.8565 (A_d^2 2.9346), delta_d +1.9171
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2799 0.0535] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9609, cos needed 0.8178
+   nearest linear table (gauge and size free): c = -0.0562-0.0865j, rms misfit 0.0592
+
+point: branches -++,-++; J +3.080e-05
+   phi(-1..3) = 1.1497(30), 1, 1.1497(30), 0.8682(37) e^(i -0.0763(77)), 0.9614(26) e^(i -0.0058(30))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8065 (A_u^2 2.6015), delta_u +2.0332; s_d = 0.8565 (A_d^2 2.9346), delta_d +1.9287
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.278  0.0553] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9597, cos needed 0.8189
+   nearest linear table (gauge and size free): c = -0.0548-0.0802j, rms misfit 0.0613
+
+point: branches +++,-++; J -3.080e-05
+   phi(-1..3) = 1.1507(40), 1, 1.1507(40), 0.8548(49) e^(i +0.0717(65)), 0.9722(34) e^(i -0.0016(20))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.7974 (A_u^2 2.5432), delta_u +0.0526; s_d = 0.8565 (A_d^2 2.9346), delta_d +0.1589
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2729 0.0605] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9563, cos needed 0.8218
+   nearest linear table (gauge and size free): c = -0.0533-0.0745j, rms misfit 0.0646
+
+point: branches +++,-++; J -3.080e-05
+   phi(-1..3) = 1.1509(47), 1, 1.1509(47), 0.8567(67) e^(i -0.0751(63)), 0.9702(37) e^(i -0.0302(26))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.7973 (A_u^2 2.5425), delta_u -0.0525; s_d = 0.8565 (A_d^2 2.9346), delta_d -0.1710
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2735 0.0598] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9567, cos needed 0.8215
+   nearest linear table (gauge and size free): c = -0.0607-0.1072j, rms misfit 0.0630
+
+point: branches -++,-++; J +3.080e-05
+   phi(-1..3) = 1.1576(47), 1, 1.1576(47), 0.8576(79) e^(i +0.0661(68)), 0.9615(34) e^(i +0.0350(29))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8025 (A_u^2 2.5758), delta_u +2.1534; s_d = 0.8565 (A_d^2 2.9346), delta_d +2.2623
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2703 0.0631] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9545, cos needed 0.8233
+   nearest linear table (gauge and size free): c = -0.0604+0.0947j, rms misfit 0.0635
+
+point: branches -++,-++; J +3.080e-05
+   phi(-1..3) = 1.1582(36), 1, 1.1582(36), 0.8538(51) e^(i -0.0658(72)), 0.9641(28) e^(i -0.0027(22))   [gauge: phi real at F = -1, 0, 1; uncertainties in units of 1e-4 from one tolerance on each target]
+   s_u = 0.8022 (A_u^2 2.5739), delta_u +2.0356; s_d = 0.8565 (A_d^2 2.9346), delta_d +1.9383
+   electron's second condition: the rule's own phases must give A_1 + A_2 + A_3 = [1.2686 0.0648] (mod 2 pi); |phi(1) phi(2) phi(3)| = 0.9534, cos needed 0.8243
+   nearest linear table (gauge and size free): c = -0.0588-0.0894j, rms misfit 0.0654

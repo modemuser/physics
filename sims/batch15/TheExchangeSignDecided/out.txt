@@ -1,0 +1,62 @@
+10 SU(5)_still states I=0..9 in a ten:
+  I=0: ('u^c', '3b', '-2/3', '0', '-2/3')
+  I=1: ('u^c', '3b', '-2/3', '0', '-2/3')
+  I=2: ('Q', '3', '-1/3', '-1/2', '1/6')
+  I=3: ('Q', '3', '2/3', '1/2', '1/6')
+  I=4: ('u^c', '3b', '-2/3', '0', '-2/3')
+  I=5: ('Q', '3', '-1/3', '-1/2', '1/6')
+  I=6: ('Q', '3', '2/3', '1/2', '1/6')
+  I=7: ('Q', '3', '-1/3', '-1/2', '1/6')
+  I=8: ('Q', '3', '2/3', '1/2', '1/6')
+  I=9: ('e^c', '1', '1', '0', '1')
+
+=== SETTING (a): ONE left-handed Weyl multiplet in the 248 ===
+1. Max |T(a,b,h) + T(b,a,h)| over ALL 248 x 248 x 248 states: 0
+  Q(2/3) indices: [3, 6, 8] u^c indices: [0, 1, 4]
+  Coupled colour pairs (Q_I, u^c_J): [(3, 4, '3', '3b'), (6, 1, '3', '3b'), (8, 0, '3', '3b')]
+  Colour block (3, 3b):
+    M_Qu[p, q] = T(Q_p, u^c_q, h_pq):
+[[  0  60 -60  60 -60]
+ [-60   0 -60 -60 -60]
+ [ 60  60   0  60 -60]
+ [-60  60 -60   0  60]
+ [-60 -60 -60  60   0]]
+    M_uQ[p, q] = T(u^c_q, Q_p, h_pq) [SAME pair of fields, exchanged!]:
+[[  0 -60  60 -60  60]
+ [ 60   0  60  60  60]
+ [-60 -60   0 -60  60]
+ [ 60 -60  60   0 -60]
+ [ 60  60  60 -60   0]]
+    M_Qu + M_uQ (Lagrangian coeff of Q_p u^c_q in ONE multiplet 248):
+[[0 0 0 0 0]
+ [0 0 0 0 0]
+ [0 0 0 0 0]
+ [0 0 0 0 0]
+ [0 0 0 0 0]]
+    M_Qu[p,q] vs M_Qu[q,p] (swapping p<->q in Q_p u^c_q, i.e. M_Qu + M_Qu.T):
+[[   0    0    0    0 -120]
+ [   0    0    0    0 -120]
+ [   0    0    0    0 -120]
+ [   0    0    0    0  120]
+ [-120 -120 -120  120    0]]
+    Notice: T(u^c_p, Q_q, h_pq) = -M_Qu[q, p] = +M_Qu[p, q], so M_Qu[p,q] == T(u^c_p, Q_q, h_pq)? max diff = 120
+  Setting (a) symmetrised 50x50 (M50 + M50^T): max entry = 0.00e+00, rank = 0
+  Setting (a) down/lepton symmetrised T(a,b,h)+T(b,a,h) max = 0
+
+=== SETTING (b): The walk (two hands as separate fields) ===
+  Equal-VEV 3x3 on triple {0,1,2}:
+[[  0  60 -60]
+ [-60   0 -60]
+ [ 60  60   0]]
+  M3^T = -M3? True
+  Exact eigenvalues of M3^T M3 (equal VEVs): [(0, 1), (10800, 2)]
+  Exact singular values on triple {0,1,2} (1 colour): [0, 60*sqrt(3), 60*sqrt(3)]
+  In Chevalley normalization (divided by 60): [0, sqrt(3), sqrt(3)]
+  Exact singular values on all 5 places (1 colour, divided by 60): [0, sqrt(3), sqrt(3), sqrt(7), sqrt(7)]
+  Setting (b) 50x50 (random VEVs): nonzero count = 24 zero count = 26 (20 unused + 6 massless up modes = 26)
+  Setting (b) 30x30 triple (random VEVs): nonzero count = 12 zero count = 18 (12 unused + 6 massless up modes = 18)
+  Setting (b) lepton 3x3 on triple via L^0_{3,4} (divided by 60):
+[[ 1  0  0]
+ [ 0 -1  0]
+ [ 0  0  1]]
+  Lepton 3x3 singular values (divided by 60): [1.0, 1.0, 1.0]

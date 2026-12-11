@@ -1,0 +1,27 @@
+\section{The stack of frames as a time axis: one E8 at every whole number, a day shifts each root by its own number of frames, E8 returns in thirty ticks and E9 does not}\label{stack-as-time}
+
+This section says in what sense the stack of frames is a time axis, as far as the records go. What is ours is that the frames are one E8 at every whole number along a direction of length nought; that a day shifts each root's frame number by that root's own whole number and not by one for all; that the tick on E8 returns every root in thirty ticks while E9's step never does on 212 of the 240; and that a count rising by one a tick forbids any return. All of this is in Lean. What is textbook, from memory, is that E9 is affine E8 and that a one-to-one map of a finite set recurs. That the stack of frames is the history of the world is a picture of ours, a reading, and nothing here turns it into a result: no expansion law and no beginning follow from it.
+
+\paragraph{The frames and what moves them}
+E9 is one E8 for every whole number $n$, along one direction $\delta$ of length nought: every vector of length two is a root of E8 plus a whole multiple of $\delta$, each frame has exactly 240 roots, and the frame number is the coefficient on the closing node \mk{CRY-034}. A hop taken a frame up adds one to the frame number and keeps its root among the four's 24; a shift moves no root, only frame numbers, so far away in the stack is a re-timing of the same frame and not a new root \mk{CRY-123}.
+
+A tick sends $\alpha + n\delta$ to $W\alpha + (n + \langle\alpha,\varphi\rangle)\delta$, and thirty ticks are the translation
+
+\[\alpha + n\delta \;\longmapsto\; \alpha + \big(n + f(\alpha)\big)\delta, \qquad f(\alpha) = \langle\alpha, b\rangle, \quad \langle b, b\rangle = 30 ,\]
+
+with $f$ taking thirteen values from $-6$ to $6$ on $5, 6, 15, 20, 30, 30, 28, 30, 30, 20, 15, 6, 5$ roots \mk{CRY-053, CRY-252, CRY-922}. In all 256 orientations of the diagram the E8 part of one tick, the nine mirrors each once, has order exactly thirty, and the day's vector is half a signed sum of eight vectors at right angles whose squares add to 120, so $\langle b,b\rangle = 30$ (the order is computed on all 256, the closed form in Lean) \mk{CRY-246}. On the larger lattice $E_8 \oplus U$ the same day is the Eichler transformation of the section on the Coxeter element, a translation of the stack and a shear off it \mk{CRY-265}.
+
+It is not true that every root moves one frame a day. No map that carries roots to roots can do it: if a root climbs $k$ frames its opposite falls $k$. The uniform step of one frame is a definition, not a symmetry \mk{CRY-830}. The record that sets the stack puts in that a day moves the frame count by one; for the roots' own shifts that is false, and where one frame-number clock is wanted it is a definition and a debt \mk{CRY-034, CRY-830}.
+
+\paragraph{What returns and what does not}
+The tick on E8 has order thirty, so every root returns to itself in thirty ticks. On E9 the step is again one-to-one but never returns on 212 of the 240 roots, the ones with $f(\alpha) \ne 0$; the 28 roots with $f = 0$ stay in their frame \mk{CRY-080}. And a finite one-to-one step returns every state, while if some count of the state rises by exactly one each tick no state returns, whatever the step \mk{COS-057}. The lemma does not say where such a count lives, and the frame number is not one: it moves by $f(\alpha)$ in thirty ticks, not by thirty. So what makes a history is not given by the lemma; it is the translation of E9 for the roots that move, and the presupposition that the total count grows for the rest (the section on what never returns).
+
+\paragraph{A picture, and what it needs}
+The picture is that E8 is the machine, that each day it projects one frame onto the roof, and that the stack of frames, taken in order, is the history of the world, with spacetime living in the stack and not in E8 \mk{CRY-020}. The records leave open which number is a day (the older day of twenty-four is a setting, E8's own period is thirty), what a frame holds, and what the roof hands to the floor at the end of a day. They also leave open the tie between the two thirties: that the sum of the marks of the null root and E8's Coxeter number are both thirty is textbook only \mk{CRY-034}. What could sink the picture is that no consistent day gives a frame projected once and fed back \mk{CRY-020}.
+
+\paragraph{How this stands}
+Lean: the frames and the shift of the stack, the hop, the day as a translation by $f(\alpha)$ and its thirteen counts, the order of the tick on E8 and the non-return of E9 on 212 roots, and the lemma on a rising count \mk{CRY-034, CRY-123, CRY-053, CRY-252, CRY-922, CRY-080, COS-057}. Computed exactly: the order thirty on all 256 orientations, and that no uniform shift by one exists \mk{CRY-246, CRY-830}. A reading: that the stack of frames is the history of the world \mk{CRY-020}.
+
+Not shown: a rate of the frame number in the walk's units; a light cone in the stack; that a day is projected into one frame; which count is the one the arrow rests on.
+
+\paragraph{What stays open.} A rate of the frame number in the walk's units; a light cone in the stack; that a day is projected into one frame; which count the arrow rests on.

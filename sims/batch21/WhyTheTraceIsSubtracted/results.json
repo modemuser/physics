@@ -1,0 +1,14 @@
+{
+  "tr_rho1": "1",
+  "tr_rho2": "1",
+  "tr_rho_sym": "1",
+  "Psi_00_from_trace1_pair": "1",
+  "lorentz_tr_Psi_from_trace1_pair": "-x1*x2 - y1*y2 - z1*z2 + 1",
+  "id_4D_traceless_projection_coeff": "-1/2 (exact residual: 0)",
+  "id_trace_reversal_coeff": "-1 (exact residual: 0)",
+  "power_target_GR": "(1/5)*(A:A) + (-1/15)*T^2",
+  "power_raw_c0": "(7/30)*(A:A) + (1/30)*T^2",
+  "power_4D_traceless_proj_c_half": "(13/60)*(A:A) + (-1/60)*T^2",
+  "power_trace_reversed_c1": "(1/5)*(A:A) + (-1/15)*T^2",
+  "power_drop_00_9of10_Euclidean": "(1/6)*(A:A) + (0)*T^2"
+}

@@ -1,0 +1,258 @@
+matter roots 128
+generation labels [-1, -2, -3, -4, 1, 2, 3, 4]
+spatial part (x4) of each generation label: {'4': [(-6, -2, 2, 6)], '-3': [(2, -2, -6, 6)], '-2': [(-2, -6, 6, 2)], '-1': [(-6, 6, 2, -2)], '1': [(6, -6, -2, 2)], '2': [(2, 6, -6, -2)], '3': [(-2, 2, 6, -6)], '-4': [(6, 2, -2, -6)]}
+Gram <s_g, s_g'> for the four generations (g=1..4):
+    ['5', '-1', '-3', '-1']
+    ['-1', '5', '-1', '-3']
+    ['-3', '-1', '5', '-1']
+    ['-1', '-3', '-1', '5']
+opposite labels: s_(-g) = -s_g : True
+quarks 48 antiquarks 48 leptons 32 Counter({'nu^c': 4, 'e^c': 4, 'e': 4, '-nu': 4, 'nu': 4, '-e': 4, '-e^c': 4, '-nu^c': 4})
+Q1 formula m^2 = (3/4)T^2 - |S|^2 with T from charges; failures on 0 of 100000 random matter sets (all sizes 1..6, colour included in T)
+colours {(0, -1): 16, (-1, 1): 16, (1, 0): 16}
+colourless threes 4096
+Q1 check on all 4096 colourless threes: failures 0
+Q2 table by content: content | Q | Y | T3 | T | |S|^2 values {value: (n time-like, n space-like)} by number of generations (1,2,3)
+  dLdLdL: Q=-1 Y=1/2 T3=-3/2 T=6 (3/4)T^2=27
+      1 generation(s): {'45': (0, 4)}
+      2 generation(s): {'13': (12, 0), '21': (24, 0)}
+      3 generation(s): {'5': (24, 0)}
+  dLdLdR: Q=-1 Y=0 T3=-1 T=2 (3/4)T^2=3
+      2 generation(s): {'5': (0, 12), '29': (0, 24), '37': (0, 12)}
+      3 generation(s): {'5': (0, 72), '13': (0, 24), '21': (0, 48)}
+  dLdLuL: Q=0 Y=1/2 T3=-1/2 T=-6 (3/4)T^2=27
+      1 generation(s): {'45': (0, 12)}
+      2 generation(s): {'13': (36, 0), '21': (72, 0)}
+      3 generation(s): {'5': (72, 0)}
+  dLdLuR: Q=0 Y=1 T3=-1 T=-2 (3/4)T^2=3
+      2 generation(s): {'5': (0, 12), '29': (0, 24), '37': (0, 12)}
+      3 generation(s): {'5': (0, 72), '13': (0, 24), '21': (0, 48)}
+  dLdRdR: Q=-1 Y=-1/2 T3=-1/2 T=-2 (3/4)T^2=3
+      2 generation(s): {'5': (0, 12), '29': (0, 24), '37': (0, 12)}
+      3 generation(s): {'5': (0, 72), '13': (0, 24), '21': (0, 48)}
+  dLdRuL: Q=0 Y=0 T3=0 T=-10 (3/4)T^2=75
+      2 generation(s): {'5': (24, 0), '29': (48, 0), '37': (24, 0)}
+      3 generation(s): {'5': (144, 0), '13': (48, 0), '21': (96, 0)}
+  dLdRuR: Q=0 Y=1/2 T3=-1/2 T=-6 (3/4)T^2=27
+      2 generation(s): {'5': (24, 0), '29': (0, 48), '37': (0, 24)}
+      3 generation(s): {'5': (144, 0), '13': (48, 0), '21': (96, 0)}
+  dLuLuL: Q=1 Y=1/2 T3=1/2 T=-18 (3/4)T^2=243
+      1 generation(s): {'45': (12, 0)}
+      2 generation(s): {'13': (36, 0), '21': (72, 0)}
+      3 generation(s): {'5': (72, 0)}
+  dLuLuR: Q=1 Y=1 T3=0 T=-14 (3/4)T^2=147
+      2 generation(s): {'5': (24, 0), '29': (48, 0), '37': (24, 0)}
+      3 generation(s): {'5': (144, 0), '13': (48, 0), '21': (96, 0)}
+  dLuRuR: Q=1 Y=3/2 T3=-1/2 T=-10 (3/4)T^2=75
+      2 generation(s): {'5': (12, 0), '29': (24, 0), '37': (12, 0)}
+      3 generation(s): {'5': (72, 0), '13': (24, 0), '21': (48, 0)}
+  dRdRdR: Q=-1 Y=-1 T3=0 T=-6 (3/4)T^2=27
+      1 generation(s): {'45': (0, 4)}
+      2 generation(s): {'13': (12, 0), '21': (24, 0)}
+      3 generation(s): {'5': (24, 0)}
+  dRdRuL: Q=0 Y=-1/2 T3=1/2 T=-14 (3/4)T^2=147
+      2 generation(s): {'5': (12, 0), '29': (24, 0), '37': (12, 0)}
+      3 generation(s): {'5': (72, 0), '13': (24, 0), '21': (48, 0)}
+  dRdRuR: Q=0 Y=0 T3=0 T=-10 (3/4)T^2=75
+      1 generation(s): {'45': (12, 0)}
+      2 generation(s): {'13': (36, 0), '21': (72, 0)}
+      3 generation(s): {'5': (72, 0)}
+  dRuLuL: Q=1 Y=0 T3=1 T=-22 (3/4)T^2=363
+      2 generation(s): {'5': (12, 0), '29': (24, 0), '37': (12, 0)}
+      3 generation(s): {'5': (72, 0), '13': (24, 0), '21': (48, 0)}
+  dRuLuR: Q=1 Y=1/2 T3=1/2 T=-18 (3/4)T^2=243
+      2 generation(s): {'5': (24, 0), '29': (48, 0), '37': (24, 0)}
+      3 generation(s): {'5': (144, 0), '13': (48, 0), '21': (96, 0)}
+  dRuRuR: Q=1 Y=1 T3=0 T=-14 (3/4)T^2=147
+      1 generation(s): {'45': (12, 0)}
+      2 generation(s): {'13': (36, 0), '21': (72, 0)}
+      3 generation(s): {'5': (72, 0)}
+  uLuLuL: Q=2 Y=1/2 T3=3/2 T=-30 (3/4)T^2=675
+      1 generation(s): {'45': (4, 0)}
+      2 generation(s): {'13': (12, 0), '21': (24, 0)}
+      3 generation(s): {'5': (24, 0)}
+  uLuLuR: Q=2 Y=1 T3=1 T=-26 (3/4)T^2=507
+      2 generation(s): {'5': (12, 0), '29': (24, 0), '37': (12, 0)}
+      3 generation(s): {'5': (72, 0), '13': (24, 0), '21': (48, 0)}
+  uLuRuR: Q=2 Y=3/2 T3=1/2 T=-22 (3/4)T^2=363
+      2 generation(s): {'5': (12, 0), '29': (24, 0), '37': (12, 0)}
+      3 generation(s): {'5': (72, 0), '13': (24, 0), '21': (48, 0)}
+  uRuRuR: Q=2 Y=2 T3=0 T=-18 (3/4)T^2=243
+      1 generation(s): {'45': (4, 0)}
+      2 generation(s): {'13': (12, 0), '21': (24, 0)}
+      3 generation(s): {'5': (24, 0)}
+time-like iff (3/4) T^2 > |S|^2 : check True
+Q2 electric charge of time-like threes (Q, ngens): count [((Fraction(-1, 1), 2), 72), ((Fraction(-1, 1), 3), 48), ((Fraction(0, 1), 1), 12), ((Fraction(0, 1), 2), 384), ((Fraction(0, 1), 3), 864), ((Fraction(1, 1), 1), 24), ((Fraction(1, 1), 2), 504), ((Fraction(1, 1), 3), 1008), ((Fraction(2, 1), 1), 8), ((Fraction(2, 1), 2), 168), ((Fraction(2, 1), 3), 336)]
+   space-like [((Fraction(-1, 1), 1), 8), ((Fraction(-1, 1), 2), 96), ((Fraction(-1, 1), 3), 288), ((Fraction(0, 1), 1), 12), ((Fraction(0, 1), 2), 120), ((Fraction(0, 1), 3), 144)]
+   null {}
+   one generation: time-like Q: ['0', '1', '2']  space-like Q: ['-1', '0']
+   all: time-like 3428 space-like 668 null 0
+Q3 colourless quark-antiquark pairs (not a root and its opposite): 720
+    {'time': 456, 'space': 216, 'null': 48}
+    (quark, antiquark, T, same generation): ('-d^c', '-d', Fraction(-4, 1), False) {('t', '8'): 24, ('t', '4'): 12}
+    (quark, antiquark, T, same generation): ('-d^c', '-d', Fraction(-4, 1), True) {('s', '20'): 12}
+    (quark, antiquark, T, same generation): ('-d^c', '-u', Fraction(8, 1), False) {('t', '8'): 24, ('t', '4'): 12}
+    (quark, antiquark, T, same generation): ('-d^c', '-u', Fraction(8, 1), True) {('t', '20'): 12}
+    (quark, antiquark, T, same generation): ('-d^c', 'd^c', Fraction(0, 1), False) {('s', '12'): 24, ('s', '16'): 12}
+    (quark, antiquark, T, same generation): ('-d^c', 'u^c', Fraction(4, 1), False) {('n', '12'): 24, ('s', '16'): 12}
+    (quark, antiquark, T, same generation): ('-d^c', 'u^c', Fraction(4, 1), True) {('t', '0'): 12}
+    (quark, antiquark, T, same generation): ('-u^c', '-d', Fraction(-8, 1), False) {('t', '8'): 24, ('t', '4'): 12}
+    (quark, antiquark, T, same generation): ('-u^c', '-d', Fraction(-8, 1), True) {('t', '20'): 12}
+    (quark, antiquark, T, same generation): ('-u^c', '-u', Fraction(4, 1), False) {('t', '8'): 24, ('t', '4'): 12}
+    (quark, antiquark, T, same generation): ('-u^c', '-u', Fraction(4, 1), True) {('s', '20'): 12}
+    (quark, antiquark, T, same generation): ('-u^c', 'd^c', Fraction(-4, 1), False) {('n', '12'): 24, ('s', '16'): 12}
+    (quark, antiquark, T, same generation): ('-u^c', 'd^c', Fraction(-4, 1), True) {('t', '0'): 12}
+    (quark, antiquark, T, same generation): ('-u^c', 'u^c', Fraction(0, 1), False) {('s', '12'): 24, ('s', '16'): 12}
+    (quark, antiquark, T, same generation): ('d', '-d', Fraction(0, 1), False) {('s', '12'): 24, ('s', '16'): 12}
+    (quark, antiquark, T, same generation): ('d', '-u', Fraction(12, 1), False) {('t', '12'): 24, ('t', '16'): 12}
+    (quark, antiquark, T, same generation): ('d', '-u', Fraction(12, 1), True) {('t', '0'): 12}
+    (quark, antiquark, T, same generation): ('d', 'd^c', Fraction(4, 1), False) {('t', '8'): 24, ('t', '4'): 12}
+    (quark, antiquark, T, same generation): ('d', 'd^c', Fraction(4, 1), True) {('s', '20'): 12}
+    (quark, antiquark, T, same generation): ('d', 'u^c', Fraction(8, 1), False) {('t', '8'): 24, ('t', '4'): 12}
+    (quark, antiquark, T, same generation): ('d', 'u^c', Fraction(8, 1), True) {('t', '20'): 12}
+    (quark, antiquark, T, same generation): ('u', '-d', Fraction(-12, 1), False) {('t', '12'): 24, ('t', '16'): 12}
+    (quark, antiquark, T, same generation): ('u', '-d', Fraction(-12, 1), True) {('t', '0'): 12}
+    (quark, antiquark, T, same generation): ('u', '-u', Fraction(0, 1), False) {('s', '12'): 24, ('s', '16'): 12}
+    (quark, antiquark, T, same generation): ('u', 'd^c', Fraction(-8, 1), False) {('t', '8'): 24, ('t', '4'): 12}
+    (quark, antiquark, T, same generation): ('u', 'd^c', Fraction(-8, 1), True) {('t', '20'): 12}
+    (quark, antiquark, T, same generation): ('u', 'u^c', Fraction(-4, 1), False) {('t', '8'): 24, ('t', '4'): 12}
+    (quark, antiquark, T, same generation): ('u', 'u^c', Fraction(-4, 1), True) {('s', '20'): 12}
+   Q of the pairs: Counter({'0': 336, '-1': 192, '1': 192})
+   null pairs: 48
+      ('-d^c', 'u^c', 'diff gen', 4, (-2, 2, 2, 2), 'multiple', '-1') x 12
+      ('-d^c', 'u^c', 'diff gen', 4, (0, 0, 0, 4), 'one link', '-1') x 12
+      ('-u^c', 'd^c', 'diff gen', -4, (-2, -2, -2, 2), 'multiple', '1') x 12
+      ('-u^c', 'd^c', 'diff gen', -4, (-4, 0, 0, 0), 'one link', '1') x 12
+   null pair frames reduced by gcd, sorted entries: {(0, 0, 0, 1): 12, (-1, 1, 1, 1): 12, (-1, -1, -1, 1): 12, (-1, 0, 0, 0): 12}
+Q4 colourless six quarks (two of each colour): 1728000  by total Q and kind: [(('-1', 'null'), 11520), (('-1', 'space'), 43980), (('-1', 'time'), 95028), (('-2', 'null'), 640), (('-2', 'space'), 14244), (('-2', 'time'), 7068), (('0', 'null'), 1392), (('0', 'space'), 6822), (('0', 'time'), 401706), (('1', 'null'), 56), (('1', 'space'), 4), (('1', 'time'), 563140), (('2', 'time'), 409920), (('3', 'time'), 150528), (('4', 'time'), 21952)]
+   example min m^2 for each key: {('-1', 'null'): (0, -12), ('-1', 'space'): (-132, -4), ('-1', 'time'): (8, -8), ('-2', 'null'): (0, 8), ('-2', 'space'): (-144, 0), ('-2', 'time'): (4, 8), ('0', 'null'): (0, -8), ('0', 'space'): (-96, -8), ('0', 'time'): (4, -12), ('1', 'null'): (0, -12), ('1', 'space'): (-36, -12), ('1', 'time'): (12, -12), ('2', 'time'): (196, -20), ('3', 'time'): (508, -28), ('4', 'time'): (900, -36)}
+   six quarks by own time T: (T, kind): count [((-60, 'time'), 216), ((-56, 'time'), 1728), ((-52, 'time'), 6984), ((-48, 'time'), 20224), ((-44, 'time'), 46416), ((-40, 'time'), 87552), ((-36, 'time'), 140848), ((-32, 'time'), 195840), ((-28, 'time'), 237408), ((-24, 'time'), 253568), ((-20, 'time'), 237408), ((-16, 'time'), 195840), ((-12, 'null'), 320), ((-12, 'space'), 400), ((-12, 'time'), 140128), ((-8, 'null'), 1440), ((-8, 'space'), 10524), ((-8, 'time'), 75588), ((-4, 'null'), 10680), ((-4, 'space'), 29820), ((-4, 'time'), 5916), ((0, 'null'), 544), ((0, 'space'), 19680), ((4, 'null'), 576), ((4, 'space'), 4554), ((4, 'time'), 1854), ((8, 'null'), 48), ((8, 'space'), 72), ((8, 'time'), 1608), ((12, 'time'), 216)] 
+   max |S|^2 at each T: {-60: '72', -56: '80', -52: '104', -48: '144', -44: '144', -40: '148', -36: '148', -32: '160', -28: '160', -24: '180', -20: '160', -16: '160', -12: '148', -8: '148', -4: '144', 0: '144', 4: '104', 8: '80', 12: '72'}
+   three quarks + 1 or 2 leptons (n leptons, total Q, kind):
+       (1, '-1', 'null') 1920
+       (1, '-1', 'space') 4300
+       (1, '-1', 'time') 14260
+       (1, '-2', 'space') 4
+       (1, '-2', 'time') 4092
+       (1, '0', 'null') 1080
+       (1, '0', 'space') 15424
+       (1, '0', 'time') 24456
+       (1, '1', 'null') 1536
+       (1, '1', 'space') 3440
+       (1, '1', 'time') 35984
+       (1, '2', 'space') 4
+       (1, '2', 'time') 20476
+       (1, '3', 'time') 4096
+       (2, '-1', 'space') 124584
+       (2, '-1', 'time') 209240
+       (2, '-2', 'space') 10312
+       (2, '-2', 'time') 98232
+       (2, '-3', 'time') 14336
+       (2, '0', 'space') 152104
+       (2, '0', 'time') 407000
+       (2, '1', 'space') 62168
+       (2, '1', 'time') 496936
+       (2, '2', 'space') 4368
+       (2, '2', 'time') 329456
+       (2, '3', 'time') 108544
+       (2, '4', 'time') 14336
+Q4 smallest colourless time-like sets of matter roots, by total electric charge (distinct roots)
+   Q -2 size 2 first time-like example ('e', '-e^c') m^2 756  (count of later ones seen: 27 )
+   Q -2 size 3 first time-like example ('nu^c', 'e', '-e^c') m^2 334  (count of later ones seen: 2495 )
+   Q -1 size 1 first time-like example ('e',) m^2 238  (count of later ones seen: 7 )
+   Q -1 size 2 first time-like example ('nu^c', 'e') m^2 28  (count of later ones seen: 319 )
+   Q -1 size 3 first time-like example ('nu^c', 'u^c', '-d^c') m^2 22  (count of later ones seen: 9352 )
+   Q 0 size 1 first time-like example ('nu^c',) m^2 70  (count of later ones seen: 15 )
+   Q 0 size 2 first time-like example ('nu^c', '-nu') m^2 180  (count of later ones seen: 567 )
+   Q 0 size 3 first time-like example ('nu^c', 'e^c', '-e^c') m^2 46  (count of later ones seen: 13870 )
+   Q 1 size 1 first time-like example ('e^c',) m^2 142  (count of later ones seen: 7 )
+   Q 1 size 2 first time-like example ('nu^c', 'e^c') m^2 412  (count of later ones seen: 319 )
+   Q 1 size 3 first time-like example ('nu^c', 'e^c', '-nu') m^2 646  (count of later ones seen: 9375 )
+   Q 2 size 2 first time-like example ('e^c', '-e') m^2 756  (count of later ones seen: 27 )
+   Q 2 size 3 first time-like example ('nu^c', 'e^c', '-e') m^2 1294  (count of later ones seen: 2495 )
+   charges with no time-like colourless set up to size 3: []
+Q5 alpha_2 frame (-3, -3, -3, -3) f(alpha_2) = -3
+   (size, total T3 = 0, frame blind to the weak reflection): [((1, False, False), 7400), ((1, True, True), 7461), ((2, False, False), 9414), ((2, True, True), 5590), ((3, False, False), 10327), ((3, True, True), 4752), ((4, False, False), 10921), ((4, True, True), 4135)]
+   all 240 roots and pairs: (size, <sum,alpha_2>=0, blind): [(('1', False, False), 114), (('1', True, True), 126), (('2', False, False), 17668), (('2', True, True), 11012)]
+   smallest matter sets free of colour and weak choice:
+    size 1 total sets 16
+      by (Q, kind): [(('-1', 'time'), 4), (('0', 'time'), 8), (('1', 'time'), 4)]
+      by content: [((('-e^c',), '-1', 'time'), 4), ((('-nu^c',), '0', 'time'), 4), ((('e^c',), '1', 'time'), 4), ((('nu^c',), '0', 'time'), 4)]
+    size 2 total sets 472
+      by (Q, kind): [(('-1', 'space/null'), 48), (('-1', 'time'), 48), (('-2', 'time'), 6), (('0', 'space/null'), 256), (('0', 'time'), 12), (('1', 'space/null'), 48), (('1', 'time'), 48), (('2', 'time'), 6)]
+      by content: [((('-d', 'd'), '0', 'space/null'), 48), ((('-d^c', 'd^c'), '0', 'space/null'), 48), ((('-d^c', 'u^c'), '-1', 'space/null'), 36), ((('-d^c', 'u^c'), '-1', 'time'), 12), ((('-e', '-nu'), '1', 'time'), 16), ((('-e', 'e'), '0', 'space/null'), 16), ((('-e^c', '-e^c'), '-2', 'time'), 6), ((('-e^c', '-nu^c'), '-1', 'time'), 16), ((('-e^c', 'e^c'), '0', 'space/null'), 16), ((('-e^c', 'nu^c'), '-1', 'space/null'), 12), ((('-e^c', 'nu^c'), '-1', 'time'), 4), ((('-nu', 'nu'), '0', 'space/null'), 16), ((('-nu^c', '-nu^c'), '0', 'time'), 6), ((('-nu^c', 'e^c'), '1', 'space/null'), 12), ((('-nu^c', 'e^c'), '1', 'time'), 4), ((('-nu^c', 'nu^c'), '0', 'space/null'), 16), ((('-u', 'u'), '0', 'space/null'), 48), ((('-u^c', 'd^c'), '1', 'space/null'), 36), ((('-u^c', 'd^c'), '1', 'time'), 12), ((('-u^c', 'u^c'), '0', 'space/null'), 48), ((('e', 'nu'), '-1', 'time'), 16), ((('e^c', 'e^c'), '2', 'time'), 6), ((('e^c', 'nu^c'), '1', 'time'), 16), ((('nu^c', 'nu^c'), '0', 'time'), 6)]
+    size 3 total sets 11824
+      by (Q, kind): [(('-1', 'space/null'), 40), (('-1', 'time'), 2912), (('-2', 'time'), 368), (('-3', 'time'), 4), (('0', 'time'), 5176), (('1', 'space/null'), 40), (('1', 'time'), 2912), (('2', 'time'), 368), (('3', 'time'), 4)]
+      contents (quark kinds / leptons): [((('-d', '-d^c', '-nu'), '0'), 1), ((('-d', '-d^c', 'e'), '-1'), 1), ((('-d', '-e^c', 'd'), '-1'), 1), ((('-d', '-nu', '-u^c'), '1'), 1), ((('-d', '-nu^c', 'd'), '0'), 1), ((('-d', '-u', 'd^c'), '0'), 1), ((('-d', '-u', 'u^c'), '-1'), 1), ((('-d', '-u^c', 'e'), '0'), 1), ((('-d', 'd', 'e^c'), '1'), 1), ((('-d', 'd', 'nu^c'), '0'), 1), ((('-d^c', '-d^c', '-d^c'), '-1'), 2), ((('-d^c', '-d^c', '-u^c'), '0'), 1), ((('-d^c', '-e', '-u'), '0'), 1), ((('-d^c', '-e^c', 'd^c'), '-1'), 1), ((('-d^c', '-e^c', 'u^c'), '-2'), 1), ((('-d^c', '-nu^c', 'd^c'), '0'), 1), ((('-d^c', '-nu^c', 'u^c'), '-1'), 1), ((('-d^c', '-u', 'nu'), '-1'), 1), ((('-d^c', '-u^c', '-u^c'), '1'), 1), ((('-d^c', 'd', 'u'), '0'), 1), ((('-d^c', 'd^c', 'e^c'), '1'), 1), ((('-d^c', 'd^c', 'nu^c'), '0'), 1), ((('-d^c', 'e^c', 'u^c'), '0'), 1), ((('-d^c', 'nu^c', 'u^c'), '-1'), 2), ((('-e', '-e^c', '-nu'), '0'), 1), ((('-e', '-e^c', 'e'), '-1'), 1), ((('-e', '-nu', '-nu^c'), '1'), 1), ((('-e', '-nu', 'e^c'), '2'), 1), ((('-e', '-nu', 'nu^c'), '1'), 1), ((('-e', '-nu^c', 'e'), '0'), 1), ((('-e', '-u', '-u^c'), '1'), 1), ((('-e', 'd', 'd^c'), '1'), 1), ((('-e', 'd', 'u^c'), '0'), 1), ((('-e', 'e', 'e^c'), '1'), 1), ((('-e', 'e', 'nu^c'), '0'), 1), ((('-e^c', '-e^c', '-e^c'), '-3'), 1), ((('-e^c', '-e^c', '-nu^c'), '-2'), 1), ((('-e^c', '-e^c', 'e^c'), '-1'), 1), ((('-e^c', '-e^c', 'nu^c'), '-2'), 1), ((('-e^c', '-nu', 'nu'), '-1'), 1), ((('-e^c', '-nu^c', '-nu^c'), '-1'), 1), ((('-e^c', '-nu^c', 'e^c'), '0'), 1), ((('-e^c', '-nu^c', 'nu^c'), '-1'), 1), ((('-e^c', '-u', 'u'), '-1'), 1), ((('-e^c', '-u^c', 'd^c'), '0'), 1), ((('-e^c', '-u^c', 'u^c'), '-1'), 1), ((('-e^c', 'e', 'nu'), '-2'), 1), ((('-e^c', 'e^c', 'e^c'), '1'), 1), ((('-e^c', 'e^c', 'nu^c'), '0'), 1), ((('-e^c', 'nu^c', 'nu^c'), '-1'), 1), ((('-nu', '-nu^c', 'nu'), '0'), 1), ((('-nu', 'd^c', 'u'), '1'), 1), ((('-nu', 'e^c', 'nu'), '1'), 1), ((('-nu', 'nu', 'nu^c'), '0'), 1), ((('-nu', 'u', 'u^c'), '0'), 1), ((('-nu^c', '-nu^c', '-nu^c'), '0'), 1), ((('-nu^c', '-nu^c', 'e^c'), '1'), 1), ((('-nu^c', '-nu^c', 'nu^c'), '0'), 1), ((('-nu^c', '-u', 'u'), '0'), 1), ((('-nu^c', '-u^c', 'd^c'), '1'), 2)]
+   (size, colourless, weak singlet, integer Q) counts: [((1, False, False, False), 48), ((1, False, True, False), 48), ((1, True, False, True), 16), ((1, True, True, True), 16), ((2, False, False, False), 3336), ((2, False, False, True), 960), ((2, False, True, False), 1992), ((2, False, True, True), 576), ((2, True, False, True), 792), ((2, True, True, True), 472), ((3, False, False, False), 156480), ((3, False, False, True), 51792), ((3, False, True, False), 71616), ((3, False, True, True), 23760), ((3, True, False, True), 25904), ((3, True, True, True), 11824)]
+Q6 ordered pairs of colourless threes with v_A - v_B = c n_j: 299168  CRY-1705 formula failures 0
+   by (A kind, B kind, c): [(('s', 's', -12), 12), (('s', 's', -4), 6108), (('s', 's', -8), 48), (('s', 's', 12), 12), (('s', 's', 4), 6108), (('s', 's', 8), 48), (('s', 't', -8), 216), (('s', 't', 12), 364), (('s', 't', 4), 16932), (('s', 't', 8), 4332), (('t', 's', -12), 364), (('t', 's', -4), 16932), (('t', 's', -8), 4332), (('t', 's', 8), 216), (('t', 't', -12), 192), (('t', 't', -4), 111960), (('t', 't', -8), 9420), (('t', 't', 12), 192), (('t', 't', 4), 111960), (('t', 't', 8), 9420)]
+   between udd and uud (left-handed): [((('dL', 'dL', 'uL'), ('dL', 'uL', 'uL'), 12), 36), ((('dL', 'uL', 'uL'), ('dL', 'dL', 'uL'), -12), 36)]
+   by contents (A, B, c), top 40:
+       (('dL', 'dR', 'uL'), ('dL', 'uL', 'uR'), 4) 20304
+       (('dL', 'uL', 'uR'), ('dL', 'dR', 'uL'), -4) 20304
+       (('dL', 'dR', 'dR'), ('dL', 'dR', 'uR'), 4) 10152
+       (('dL', 'dR', 'uR'), ('dL', 'dR', 'dR'), -4) 10152
+       (('dL', 'dR', 'uR'), ('dL', 'uR', 'uR'), 4) 10152
+       (('dL', 'uR', 'uR'), ('dL', 'dR', 'uR'), -4) 10152
+       (('dR', 'dR', 'uL'), ('dR', 'uL', 'uR'), 4) 10152
+       (('dR', 'uL', 'uR'), ('dR', 'dR', 'uL'), -4) 10152
+       (('dR', 'uL', 'uR'), ('uL', 'uR', 'uR'), 4) 10152
+       (('uL', 'uR', 'uR'), ('dR', 'uL', 'uR'), -4) 10152
+       (('dL', 'dR', 'uL'), ('dR', 'uR', 'uR'), 4) 10080
+       (('dL', 'uL', 'uR'), ('dR', 'dR', 'uR'), -4) 10080
+       (('dR', 'dR', 'uR'), ('dL', 'uL', 'uR'), 4) 10080
+       (('dR', 'uR', 'uR'), ('dL', 'dR', 'uL'), -4) 10080
+       (('dL', 'dL', 'dR'), ('dL', 'dL', 'uR'), 4) 5076
+       (('dL', 'dL', 'uR'), ('dL', 'dL', 'dR'), -4) 5076
+       (('dL', 'uR', 'uR'), ('dR', 'dR', 'uL'), 4) 5076
+       (('dR', 'uL', 'uL'), ('uL', 'uL', 'uR'), 4) 5076
+       (('uL', 'uL', 'uR'), ('dR', 'uL', 'uL'), -4) 5076
+       (('dR', 'dR', 'uL'), ('dL', 'uR', 'uR'), -4) 5076
+       (('dR', 'dR', 'uR'), ('dR', 'uR', 'uR'), 4) 5076
+       (('dR', 'uR', 'uR'), ('dR', 'dR', 'uR'), -4) 5076
+       (('dL', 'dL', 'uL'), ('dL', 'dR', 'dR'), -4) 5040
+       (('dL', 'dL', 'uL'), ('dL', 'uR', 'uR'), 4) 5040
+       (('dL', 'uL', 'uL'), ('dR', 'dR', 'uL'), -4) 5040
+       (('dL', 'uL', 'uL'), ('uL', 'uR', 'uR'), 4) 5040
+       (('dL', 'dR', 'dR'), ('dL', 'dL', 'uL'), 4) 5040
+       (('dL', 'uR', 'uR'), ('dL', 'dL', 'uL'), -4) 5040
+       (('dR', 'dR', 'uL'), ('dL', 'uL', 'uL'), 4) 5040
+       (('uL', 'uR', 'uR'), ('dL', 'uL', 'uL'), -4) 5040
+       (('dL', 'dR', 'uL'), ('dR', 'dR', 'dR'), -4) 3360
+       (('dL', 'uL', 'uR'), ('uR', 'uR', 'uR'), 4) 3360
+       (('dR', 'dR', 'dR'), ('dL', 'dR', 'uL'), 4) 3360
+       (('uR', 'uR', 'uR'), ('dL', 'uL', 'uR'), -4) 3360
+       (('dL', 'dL', 'uR'), ('dL', 'dR', 'uL'), 8) 1728
+       (('dL', 'dR', 'uL'), ('dL', 'dL', 'uR'), -8) 1728
+       (('dL', 'uL', 'uR'), ('dR', 'uL', 'uL'), 8) 1728
+       (('dL', 'dR', 'uR'), ('dR', 'dR', 'uL'), 8) 1728
+       (('dL', 'uR', 'uR'), ('dR', 'uL', 'uR'), 8) 1728
+       (('dR', 'uL', 'uL'), ('dL', 'uL', 'uR'), -8) 1728
+   distinct (A content, B content, c) triples: 100
+distinct frames among the threes: 432
+EXTRA generation label of each quark kind (older labels): {'u': [1, 2, 3, 4], 'd': [1, 2, 3, 4], '-u^c': [-4, -3, -2, -1], '-d^c': [-4, -3, -2, -1], '-u': [-4, -3, -2, -1], '-d': [-4, -3, -2, -1], 'u^c': [1, 2, 3, 4], 'd^c': [1, 2, 3, 4], 'e': [1, 2, 3, 4], 'nu': [1, 2, 3, 4], 'e^c': [1, 2, 3, 4], 'nu^c': [1, 2, 3, 4]}
+EXTRA null pairs: (quark kind, gen, antiquark kind, gen, one link?) counts
+      ('-d^c', -1, 'u^c', 2, 'link') 3
+      ('-d^c', -1, 'u^c', 4, 'ray') 3
+      ('-d^c', -2, 'u^c', 1, 'ray') 3
+      ('-d^c', -2, 'u^c', 3, 'link') 3
+      ('-d^c', -3, 'u^c', 2, 'ray') 3
+      ('-d^c', -3, 'u^c', 4, 'link') 3
+      ('-d^c', -4, 'u^c', 1, 'link') 3
+      ('-d^c', -4, 'u^c', 3, 'ray') 3
+      ('-u^c', -1, 'd^c', 2, 'ray') 3
+      ('-u^c', -1, 'd^c', 4, 'link') 3
+      ('-u^c', -2, 'd^c', 1, 'link') 3
+      ('-u^c', -2, 'd^c', 3, 'ray') 3
+      ('-u^c', -3, 'd^c', 2, 'link') 3
+      ('-u^c', -3, 'd^c', 4, 'ray') 3
+      ('-u^c', -4, 'd^c', 1, 'ray') 3
+      ('-u^c', -4, 'd^c', 3, 'link') 3
+EXTRA udd (dLdLuL) -> uud (dLuLuL), c=12: A=udd, B=uud with v_A = v_B + 12 n_j
+     (A gens, B gens, link j, c, m2_A, m2_B, p_j) (1, 1, 0, 12, -18, 198, -9) 9
+     (A gens, B gens, link j, c, m2_A, m2_B, p_j) (1, 1, 1, 12, -18, 198, -9) 9
+     (A gens, B gens, link j, c, m2_A, m2_B, p_j) (1, 1, 2, 12, -18, 198, -9) 9
+     (A gens, B gens, link j, c, m2_A, m2_B, p_j) (1, 1, 3, 12, -18, 198, -9) 9
+EXTRA shedding c values overall: [-12, -8, -4, 4, 8, 12]
+EXTRA space->time with one generation A (udd) etc: sets of (A time/space, B time/space, c) listed above

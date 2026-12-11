@@ -1,0 +1,14 @@
+[
+ {"statement": "First 2+ energies and B(E2; 2+_1 -> 0+_1) of even-even nuclei: high energy and small strength at the closures 2, 8, 20, 28, 50, 82, 126, low energy and large strength at mid-shell; R42 = E(4+_1)/E(2+_1) from below 2 at closures to 10/3 for rotors (measured: IAEA adopted levels and gammas in registry/data; 673 nuclei with a 2+, 410 with the B(E2))",
+  "what_the_structure_gives_now": "hollow",
+  "detail": "Measured in the repo's table (run 2181): median E(2+_1) 3973 keV doubly magic, 1333 one magic, 252 mid-shell; median B(E2) 4.3, 8.5, 78.7 W.u.; R42 1.26, 1.64, 2.66; higher at a closure than two away in 212 of 227 chains. The structure on five places: the least pair-breaking change of |S|^2 is 0 or 2 and does not follow the trend for Z, N <= 10 (rank correlation -0.16); the closures are not in the pair count; no energy, no spin.",
+  "run": "run2181"},
+ {"statement": "Mirror transitions: reduced strengths of the same transition in mirror nuclei (Z, N) and (N, Z) are of the same order, not equal and not zero for neutrons; the textbook describes them with effective charges for protons and neutrons (measured: 77 E2, 55 M1, 28 E1 mirror pairs with both strengths in registry/data)",
+  "what_the_structure_gives_now": "different",
+  "detail": "Measured (run 2181): E2 ratio proton-rich over neutron-rich, quartiles 0.75, 1.52, 3.33; twelve even-even 2+_1 -> 0+_1 pairs median 1.27; nuclei with only neutrons outside closures shed E2 as strongly as those with only protons outside (9.0 against 8.45 W.u.). The structure's two readings on file both miss: bare charge (only proton roots shed, CRY-1932) gives 0 or infinity on 94 per cent of the transitions between orbits; the places' directions (CRY-1933) give exactly 1. Both parts of the charge direction (equal on both kinds; opposite) would have to act with different weights; nothing gives the weights.",
+  "run": "run2181"},
+ {"statement": "The E1 isospin rule: electric dipole transitions between T = 0 states of N = Z nuclei are forbidden to first order (textbook, from memory); measured: median B(E1) for T 0 -> 0 in N = Z nuclei 5.65e-5 W.u. (132 transitions) against 4.75e-4 for 0 -> 1 and 3.2e-3 for 1 -> 0 (registry/data)",
+  "what_the_structure_gives_now": "in part",
+  "detail": "By hand only (run 2181): the charge direction is s5/6 + c/2; the s5 part is Y = 1/2 on every nucleon root, the same for both kinds, so in a dipole it is the motion of the whole; what is left is the c part, opposite on proton and neutron roots, which is the textbook's isovector operator. Not computed: any matrix element; a mover does not change the changer's count, so what carries the isovector dipole is open. The reading with the places' directions (blind to the kind) cannot give the rule.",
+  "run": "run2181"}
+]

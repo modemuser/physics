@@ -1,0 +1,359 @@
+====================================================================================================
+RUN 2012: CANONICAL SYNTHESIS — MASS TRIANGLES, BOOST (k+, k-), MIRRORS & COXETER TURNS
+====================================================================================================
+
+Building exact En (n = 12, 13, 18, 25, 38) and E9 operators for standard and bipartite...
+  E12 (standard ): ranks(boost, mir, rest)=(2, 2, 8), lam=1.26123096113714, <u+0, u-0>=-12.20054177
+  E13 (standard ): ranks(boost, mir, rest)=(2, 5, 6), lam=1.28063815626776, <u+0, u-0>=-20.3326543
+  E18 (standard ): ranks(boost, mir, rest)=(2, 6, 10), lam=1.31591443192595, <u+0, u-0>=-135.6662661
+  E25 (standard ): ranks(boost, mir, rest)=(2, 7, 16), lam=1.3235762016468, <u+0, u-0>=-1138.418979
+  E38 (standard ): ranks(boost, mir, rest)=(2, 8, 28), lam=1.32468895106771, <u+0, u-0>=-45635.37164
+  E12 (bipartite): ranks(boost, mir, rest)=(2, 2, 8), lam=1.26123096113714, <u+0, u-0>=-12.20054177
+  E13 (bipartite): ranks(boost, mir, rest)=(2, 5, 6), lam=1.28063815626776, <u+0, u-0>=-20.3326543
+  E18 (bipartite): ranks(boost, mir, rest)=(2, 6, 10), lam=1.31591443192595, <u+0, u-0>=-135.6662661
+  E25 (bipartite): ranks(boost, mir, rest)=(2, 7, 16), lam=1.3235762016468, <u+0, u-0>=-1138.418979
+  E38 (bipartite): ranks(boost, mir, rest)=(2, 8, 28), lam=1.32468895106771, <u+0, u-0>=-45635.37164
+Built & verified all exact projectors and Q(lambda_n) fields in 21.47s.
+
+Constructing exact W(E8) x W(A_{n-9}) conjugator (g_8 g_L) with node 9 FIXED...
+  Verified UNIQUE node-9-fixed g_8 word [4, 2, 3, 1, 5, 4, 2, 3, 1, 6, 5, 4, 7, 6, 8] (det=-1, g_8(b_std) == -b_bip, g_9 W_9,std g_9^-1 == W_9,bip): conjugates c_{n,std} -> c_{n,bip} across ALL n in [12, 13, 18, 25, 38]!
+  Verified exact E8 Lie-algebra automorphism Lift tilde_g_8 (is_auto = True, signed permutation of 240 roots).
+
+====================================================================================================
+PART 1: SPECTRAL DECOMPOSITION OF -1 = <a, b> ON ALL 13,440 TRIANGLES a + b + h = 0
+====================================================================================================
+  [E9 standard] Verified -1 = <a, Pi_b b> + <a, Pi_2 b> + <a, Pi_3 b> + <a, Pi_5 b> and polarization on all 13,440 triangles.
+    E9 distinct: Pi_b=27 [Fraction(-6, 5), Fraction(-1, 1), Fraction(-5, 6)]..[Fraction(3, 10)], Pi_2=4 [Fraction(-1, 1), Fraction(-1, 2), Fraction(0, 1), Fraction(1, 2)], Pi_3=5, Pi_5=8
+  [E12 standard] Verified ALL 13,440 triangles exactly in Q(lam_12)!
+    distinct values: Pi_boost=624 in [-1.48645, 1.50065], Omega_boost=412 in [-1.22146, 1.22146], Pi_mir=5 in [-3/4, 1/4]
+    Pi_boost signs (-,0,+): (6576, 0, 6864); tick matter ranges: {'lep': {'boost_range': [-0.9508621878017186, -0.06532305439944373], 'mir_range': [0.0, 0.0], 'rest_range': [-0.9346769456005563, -0.04913781219828138]}, 'dn': {'boost_range': [-0.21782911229875765, 1.4447669408253754], 'mir_range': [-0.5, -0.5], 'rest_range': [-1.9447669408253754, -0.2821708877012424]}, 'up': {'boost_range': [-0.43423014361714396, 0.9044911548916054], 'mir_range': [-0.5, -0.5], 'rest_range': [-1.4044911548916053, -0.06576985638285603]}}
+  [E13 standard] Verified ALL 13,440 triangles exactly in Q(lam_13)!
+    distinct values: Pi_boost=452 in [-1.49805, 1.6569], Omega_boost=373 in [-1.2743, 1.2743], Pi_mir=51 in [-52/21, 4/7]
+    Pi_boost signs (-,0,+): (6416, 80, 6944); tick matter ranges: {'lep': {'boost_range': [-0.9786415459036536, 0.0], 'mir_range': [-1.0, 0.42857142857142855], 'rest_range': [-0.46690320090729404, 0.01697331823951903]}, 'dn': {'boost_range': [-0.24874847467210467, 1.5886262108530398], 'mir_range': [-2.0, 0.42857142857142855], 'rest_range': [-1.2635210348547024, -0.11745324579410166]}, 'up': {'boost_range': [-0.46399618693662575, 1.0170061677841535], 'mir_range': [-1.4285714285714286, 0.14285714285714285], 'rest_range': [-1.0383646218805, -0.11745324579410166]}}
+  [E18 standard] Verified ALL 13,440 triangles exactly in Q(lam_18)!
+    distinct values: Pi_boost=770 in [-1.46015, 1.86315], Omega_boost=446 in [-1.30686, 1.30686], Pi_mir=59 in [-64/39, 3/13]
+    Pi_boost signs (-,0,+): (6376, 0, 7064); tick matter ranges: {'lep': {'boost_range': [-0.9887019175642878, 0.11227004379068384], 'mir_range': [-0.5384615384615384, 0.07692307692307693], 'rest_range': [-0.625606926275834, -0.03642273841210043]}, 'dn': {'boost_range': [-0.29231951506591514, 1.7746941503147717], 'mir_range': [-1.641025641025641, -0.10256410256410256], 'rest_range': [-1.2820565232764105, 0.010268233014633064]}, 'up': {'boost_range': [-0.49738864540703, 1.172055802092917], 'mir_range': [-1.2564102564102564, -0.10256410256410256], 'rest_range': [-1.0122351387232515, -0.059293648457977285]}}
+  [E25 standard] Verified ALL 13,440 triangles exactly in Q(lam_25)!
+    distinct values: Pi_boost=781 in [-1.41635, 1.858], Omega_boost=446 in [-1.27953, 1.27953], Pi_mir=130 in [-163/146, 10/73]
+    Pi_boost signs (-,0,+): (6376, 0, 7064); tick matter ranges: {'lep': {'boost_range': [-0.9661379035535704, 0.13172360642394185], 'mir_range': [-0.547945205479452, 0.136986301369863], 'rest_range': [-0.8763878470733049, 0.12176104831252249]}, 'dn': {'boost_range': [-0.2936930370559122, 1.7674755378885336], 'mir_range': [-0.8767123287671232, 0.0547945205479452], 'rest_range': [-2.219530332409082, -0.42166537429661943]}, 'up': {'boost_range': [-0.4916680164584021, 1.1738068623634643], 'mir_range': [-0.7123287671232876, 0.136986301369863], 'rest_range': [-1.6333062270289334, -0.1907571334980946]}}
+  [E38 standard] Verified ALL 13,440 triangles exactly in Q(lam_38)!
+    distinct values: Pi_boost=781 in [-1.40164, 1.84595], Omega_boost=446 in [-1.26791, 1.26791], Pi_mir=56 in [-619/1711, 17/1711]
+    Pi_boost signs (-,0,+): (6376, 0, 7064); tick matter ranges: {'lep': {'boost_range': [-0.9571206842780567, 0.13361012488099341], 'mir_range': [-0.17358270017533606, -0.04266510812390415], 'rest_range': [-1.0780870389663235, 0.11784540666262718]}, 'dn': {'boost_range': [-0.2920905938346005, 1.7556898023143173], 'mir_range': [-0.3617767387492694, -0.03331385154880187], 'rest_range': [-2.722375950765515, -0.3978236717316042]}, 'up': {'boost_range': [-0.4878766273233616, 1.1668894270875296], 'mir_range': [-0.3267095265926359, -0.055523085914669784], 'rest_range': [-2.11136634117286, -0.18541384608400252]}}
+
+====================================================================================================
+PART 2: CANONICAL COXETER-TURN PAIRING T_n(m; a, b) = <a, c_n^m b> & STRUCTURE-DRIVEN m(a,b)
+====================================================================================================
+  Storey-dependence of T_n(m; a, b) across n in {12, 13, 18, 25, 38} vs <a, W^m b> (standard order):
+    m=-10: all_n_equal=False | eq_E9(38)=False | (12,13,18,25)==38: (False, False, True, True)
+    m= -9: all_n_equal=False | eq_E9(38)=False | (12,13,18,25)==38: (False, False, True, True)
+    m= -8: all_n_equal=False | eq_E9(38)=False | (12,13,18,25)==38: (False, False, True, True)
+    m= -7: all_n_equal=False | eq_E9(38)=False | (12,13,18,25)==38: (False, False, True, True)
+    m= -6: all_n_equal=False | eq_E9(38)=False | (12,13,18,25)==38: (False, False, True, True)
+    m= -5: all_n_equal=False | eq_E9(38)=False | (12,13,18,25)==38: (False, True, True, True)
+    m= -4: all_n_equal=True  | eq_E9(38)=False | (12,13,18,25)==38: (True, True, True, True)
+    m= -3: all_n_equal=True  | eq_E9(38)=False | (12,13,18,25)==38: (True, True, True, True)
+    m= -2: all_n_equal=True  | eq_E9(38)=False | (12,13,18,25)==38: (True, True, True, True)
+    m= -1: all_n_equal=True  | eq_E9(38)=True  | (12,13,18,25)==38: (True, True, True, True)
+    m= +0: all_n_equal=True  | eq_E9(38)=True  | (12,13,18,25)==38: (True, True, True, True)
+    m= +1: all_n_equal=True  | eq_E9(38)=True  | (12,13,18,25)==38: (True, True, True, True)
+    m= +2: all_n_equal=True  | eq_E9(38)=False | (12,13,18,25)==38: (True, True, True, True)
+    m= +3: all_n_equal=True  | eq_E9(38)=False | (12,13,18,25)==38: (True, True, True, True)
+    m= +4: all_n_equal=True  | eq_E9(38)=False | (12,13,18,25)==38: (True, True, True, True)
+    m= +5: all_n_equal=False | eq_E9(38)=False | (12,13,18,25)==38: (False, True, True, True)
+    m= +6: all_n_equal=False | eq_E9(38)=False | (12,13,18,25)==38: (False, False, True, True)
+    m= +7: all_n_equal=False | eq_E9(38)=False | (12,13,18,25)==38: (False, False, True, True)
+    m= +8: all_n_equal=False | eq_E9(38)=False | (12,13,18,25)==38: (False, False, True, True)
+    m= +9: all_n_equal=False | eq_E9(38)=False | (12,13,18,25)==38: (False, False, True, True)
+    m=+10: all_n_equal=False | eq_E9(38)=False | (12,13,18,25)==38: (False, False, True, True)
+
+Building Plain 5-2, Older 4x4/3x3, and Class C (all 60 placements) across std, bip_fixed, bip_g8_roots_only, bip_g8_matched...
+Built all representation setups in 188.61s.
+Total weight specs: 583 (core=146, turn_scan=455)
+
+====================================================================================================
+PART 3: ORDER INVARIANCE VIA g_8-CONJUGATION (std vs bip_fixed vs bip_g8_roots_only vs bip_g8_matched)
+====================================================================================================
+  Running Plain 5-2 across std (all weights) and bip modes (core weights)...
+  Plain 5-2 std vs bip_fixed         : rank_match=78/146, P4X_sv_match=1/146, all10_c0_sv=1/146, all10_tr_sv=1/146
+    sample rank diffs: [('E9_Pi_5_72', (0, 10), (9, 10)), ('E9_Pi_5_144', (0, 10), (9, 10)), ('E9_W(1)', (0, 0), (6, 10)), ('E9_W(-1)', (0, 0), (3, 10)), ('E9_W(2)', (0, 0), (1, 10)), ('E9_W(-2)', (0, 0), (2, 9))]
+  Plain 5-2 std vs bip_g8_roots_only : rank_match=136/146, P4X_sv_match=146/146, all10_c0_sv=146/146, all10_tr_sv=9/146
+    sample rank diffs: [('base', (0, 10), (0, 9)), ('E9_Pi_b', (0, 10), (0, 9)), ('E9_Pi_3', (0, 10), (0, 9)), ('E9_Pi_5', (0, 10), (0, 9)), ('E9_Pi_E3', (0, 10), (0, 9)), ('E9_Pi_5_72', (0, 10), (0, 9))]
+  Plain 5-2 std vs bip_g8_matched    : rank_match=146/146, P4X_sv_match=146/146, all10_c0_sv=146/146, all10_tr_sv=146/146
+  Running Older 4x4 & 3x3 across std (all weights) and bip modes (core weights)...
+  Older 4x4/3x3 std vs bip_fixed         : sv4_match=9/146, r3_counts_match=79/146
+  Older 4x4/3x3 std vs bip_g8_roots_only : sv4_match=2/146, r3_counts_match=135/146
+  Older 4x4/3x3 std vs bip_g8_matched    : sv4_match=146/146, r3_counts_match=146/146
+  Checking Class C canonical placements across std vs bip_fixed vs bip_g8_roots_only vs bip_g8_matched...
+  Class C 5-canon std vs bip_fixed         : spectra_match=1/146, CKM_match=1/146
+  Class C 5-canon std vs bip_g8_roots_only : spectra_match=28/146, CKM_match=18/146
+  Class C 5-canon std vs bip_g8_matched    : spectra_match=146/146, CKM_match=146/146
+
+====================================================================================================
+PART 4: MASS MATRICES & MIXING (PLAIN 5-2, CLASS C, OLDER 3x3/4x4) — STRUCTURE FIRST
+====================================================================================================
+
+--- 4A. Plain 5-2 WITHOUT mirrors (std / g8-invariant): Up rank-3 lifting, lepton != down, and CKM mixing ---
+  base                      : up_r3(c0/all/tr)=( 0, 0,10)/10 | lep=dn:10, c*dn:10 | unmix(c0,tr)=(0,0) | max(U,D,L)=(1.92,1.79,2) | P4X det(Uc0)=0
+  E9_Pi_b                   : up_r3(c0/all/tr)=( 0, 0,10)/10 | lep=dn: 0, c*dn:10 | unmix(c0,tr)=(0,0) | max(U,D,L)=(1.92,1.79,2) | P4X det(Uc0)=0
+  E9_Pi_2                   : up_r3(c0/all/tr)=( 0, 0, 0)/10 | lep=dn:10, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(0,0,0) | P4X det(Uc0)=0
+  E9_Pi_3                   : up_r3(c0/all/tr)=( 0, 0,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(1.92,1.79,0) | P4X det(Uc0)=0
+  E9_Pi_5                   : up_r3(c0/all/tr)=( 0, 0,10)/10 | lep=dn:10, c*dn:10 | unmix(c0,tr)=(0,0) | max(U,D,L)=(1.92,1.79,2) | P4X det(Uc0)=0
+  E9_Pi_E3                  : up_r3(c0/all/tr)=( 0, 0,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(1.92,1.79,0) | P4X det(Uc0)=0
+  E9_Pi_5_72                : up_r3(c0/all/tr)=( 0, 0,10)/10 | lep=dn:10, c*dn:10 | unmix(c0,tr)=(0,0) | max(U,D,L)=(4.09,3.54,3.73) | P4X det(Uc0)=(Fraction(0, 1), Fraction(0, 1))
+  E9_W(1)                   : up_r3(c0/all/tr)=( 0, 0, 0)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(0,1.41,1) | P4X det(Uc0)=0
+  E12_Pi_boost              : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(556,7.16,9.06) | P4X det(Uc0)=-2849403/6656764921 + 8151328/66
+  E12_Omega_boost           : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 1, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(356,3.34,23) | P4X det(Uc0)=-37845911/6656764921 + 36416196/
+  E12_Pi_mir                : up_r3(c0/all/tr)=( 0, 0,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(1.92,1.79,0) | P4X det(Uc0)=0
+  E12_Pi_rest               : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(2.23e+03,2.87,10) | P4X det(Uc0)=-4983141/6656764921 + 79230491/6
+  E12_T(1)                  : up_r3(c0/all/tr)=( 0, 0, 0)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(0,1.41,1) | P4X det(Uc0)=0
+  E12_T(-1)                 : up_r3(c0/all/tr)=( 0, 0, 0)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(0,1.41,1) | P4X det(Uc0)=0
+  E12_T(2)                  : up_r3(c0/all/tr)=( 0, 0, 9)/10 | lep=dn: 3, c*dn: 0 | unmix(c0,tr)=(0,1) | max(U,D,L)=(10.3,2.65,2.62) | P4X det(Uc0)=0
+  E12_T(-2)                 : up_r3(c0/all/tr)=( 1, 0, 2)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,1) | max(U,D,L)=(4.74,2.65,2.62) | P4X det(Uc0)=0
+  E12_T(3)                  : up_r3(c0/all/tr)=( 0, 0,10)/10 | lep=dn: 1, c*dn: 0 | unmix(c0,tr)=(0,1) | max(U,D,L)=(8.26,4.12,3.73) | P4X det(Uc0)=0
+  E12_B(3)                  : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(363,12.5,4.48) | P4X det(Uc0)=-1066567/6656764921 + -30047704/
+  E12_Tm_rule(mir_diff_min) : up_r3(c0/all/tr)=( 4, 2,10)/10 | lep=dn: 1, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(6.58e+03,506,119) | P4X det(Uc0)=0
+  E12_Tm_rule(sto_LR)       : up_r3(c0/all/tr)=( 5, 0,10)/10 | lep=dn: 3, c*dn: 1 | unmix(c0,tr)=(0,0) | max(U,D,L)=(4.05,2.65,1) | P4X det(Uc0)=0
+  E12_Bm_rule(mir_diff_min) : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(4.38e+03,1.34e+03,679) | P4X det(Uc0)=-5483337/641615896 + -855434/802
+  E13_Pi_boost              : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(324,7.02,5.07) | P4X det(Uc0)=40987/26808943 + 24678/187662601
+  E13_Omega_boost           : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 1, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(340,3.36,23.3) | P4X det(Uc0)=314889/187662601 + 14314/9876979
+  E13_Pi_mir                : up_r3(c0/all/tr)=( 4, 0,10)/10 | lep=dn: 1, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(67.4,4.05,8.38) | P4X det(Uc0)=0
+  E13_Pi_rest               : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(2.5e+03,1.98,13.3) | P4X det(Uc0)=-11717746/187662601 + -727241/18
+  E13_T(1)                  : up_r3(c0/all/tr)=( 0, 0, 0)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(0,1.41,1) | P4X det(Uc0)=0
+  E13_T(-1)                 : up_r3(c0/all/tr)=( 0, 0, 0)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(0,1.41,1) | P4X det(Uc0)=0
+  E13_T(2)                  : up_r3(c0/all/tr)=( 0, 0, 9)/10 | lep=dn: 3, c*dn: 0 | unmix(c0,tr)=(0,1) | max(U,D,L)=(10.3,2.65,2.62) | P4X det(Uc0)=0
+  E13_T(-2)                 : up_r3(c0/all/tr)=( 1, 0, 2)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,1) | max(U,D,L)=(4.74,2.65,2.62) | P4X det(Uc0)=0
+  E13_T(4)                  : up_r3(c0/all/tr)=( 1, 0,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,1) | max(U,D,L)=(8.39,7.16,6.85) | P4X det(Uc0)=0
+  E13_B(4)                  : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(885,13.2,6.37) | P4X det(Uc0)=14138/26808943 + -123644/1876626
+  E13_Tm_rule(mir_diff_min) : up_r3(c0/all/tr)=( 5, 5,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(1.44e+04,1.33e+03,174) | P4X det(Uc0)=0
+  E13_Tm_rule(sto_LR)       : up_r3(c0/all/tr)=( 5, 0,10)/10 | lep=dn: 4, c*dn: 1 | unmix(c0,tr)=(0,1) | max(U,D,L)=(4.69,2.65,1) | P4X det(Uc0)=0
+  E13_Bm_rule(mir_diff_min) : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(4.93e+03,1.99e+03,616) | P4X det(Uc0)=-354850/26808943 + -3977332/1876
+  E18_Pi_boost              : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(166,6.81,6.85) | P4X det(Uc0)=27711488444/70176257054917 + 711
+  E18_Omega_boost           : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 1, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(317,3.39,23.8) | P4X det(Uc0)=16663650702378/11859787442280973
+  E18_Pi_mir                : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(2.78e+03,2.66,6.55) | P4X det(Uc0)=10/507
+  E18_Pi_rest               : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(484,2.71,14.7) | P4X det(Uc0)=17182503937200/912291341713921 +
+  E18_T(1)                  : up_r3(c0/all/tr)=( 0, 0, 0)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(0,1.41,1) | P4X det(Uc0)=0
+  E18_T(-1)                 : up_r3(c0/all/tr)=( 0, 0, 0)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(0,1.41,1) | P4X det(Uc0)=0
+  E18_T(2)                  : up_r3(c0/all/tr)=( 0, 0, 9)/10 | lep=dn: 3, c*dn: 0 | unmix(c0,tr)=(0,1) | max(U,D,L)=(10.3,2.65,2.62) | P4X det(Uc0)=0
+  E18_T(-2)                 : up_r3(c0/all/tr)=( 1, 0, 2)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,1) | max(U,D,L)=(4.74,2.65,2.62) | P4X det(Uc0)=0
+  E18_T(6)                  : up_r3(c0/all/tr)=( 0, 0,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,1) | max(U,D,L)=(23.6,9.58,6.65) | P4X det(Uc0)=0
+  E18_T(9)                  : up_r3(c0/all/tr)=( 1, 0,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(140,13.5,16) | P4X det(Uc0)=0
+  E18_B(9)                  : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(2.56e+04,14,26.6) | P4X det(Uc0)=-383805442781/912291341713921 + 
+  E18_Tm_rule(mir_diff_min) : up_r3(c0/all/tr)=( 2, 0,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,2) | max(U,D,L)=(1.17e+05,2.94e+03,315) | P4X det(Uc0)=0
+  E18_Tm_rule(sto_LR)       : up_r3(c0/all/tr)=( 5, 0,10)/10 | lep=dn: 4, c*dn: 1 | unmix(c0,tr)=(0,0) | max(U,D,L)=(4.69,2.65,1) | P4X det(Uc0)=0
+  E18_Bm_rule(mir_diff_min) : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(1.46e+04,4.03e+03,2.38e+03) | P4X det(Uc0)=-1465426601487/70176257054917 + 
+  E25_Pi_boost              : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(149,6.77,8.96) | P4X det(Uc0)=2140822862225444989506/190804621
+  E25_Omega_boost           : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 1, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(314,3.39,24) | P4X det(Uc0)=335141767818536756055778/1392873
+  E25_Pi_mir                : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(787,4.37,67.5) | P4X det(Uc0)=2418/389017
+  E25_Pi_rest               : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(775,2.5,10.5) | P4X det(Uc0)=12050797390714177918385323/13928
+  E25_T(1)                  : up_r3(c0/all/tr)=( 0, 0, 0)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(0,1.41,1) | P4X det(Uc0)=0
+  E25_T(-1)                 : up_r3(c0/all/tr)=( 0, 0, 0)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(0,1.41,1) | P4X det(Uc0)=0
+  E25_T(2)                  : up_r3(c0/all/tr)=( 0, 0, 9)/10 | lep=dn: 3, c*dn: 0 | unmix(c0,tr)=(0,1) | max(U,D,L)=(10.3,2.65,2.62) | P4X det(Uc0)=0
+  E25_T(-2)                 : up_r3(c0/all/tr)=( 1, 0, 2)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,1) | max(U,D,L)=(4.74,2.65,2.62) | P4X det(Uc0)=0
+  E25_T(13)                 : up_r3(c0/all/tr)=( 1, 0,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(2.79e+03,14.3,12.3) | P4X det(Uc0)=0
+  E25_T(16)                 : up_r3(c0/all/tr)=( 1, 0,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(1.6e+03,14.2,12.7) | P4X det(Uc0)=0
+  E25_B(16)                 : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(3.88e+07,14.2,260) | P4X det(Uc0)=-13274078597984197453535/1908046
+  E25_Tm_rule(mir_diff_min) : up_r3(c0/all/tr)=( 2, 0,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,2) | max(U,D,L)=(8.39e+03,3.39e+03,348) | P4X det(Uc0)=0
+  E25_Tm_rule(sto_LR)       : up_r3(c0/all/tr)=( 5, 0,10)/10 | lep=dn: 4, c*dn: 1 | unmix(c0,tr)=(0,0) | max(U,D,L)=(4.69,2.65,1) | P4X det(Uc0)=0
+  E25_Bm_rule(mir_diff_min) : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(9.71e+04,4.67e+03,4.16e+03) | P4X det(Uc0)=-322310976165336196694948/190804
+  E38_Pi_boost              : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(147,6.77,9.47) | P4X det(Uc0)=20815588719235345862030655798312
+  E38_Omega_boost           : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 1, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(313,3.39,24) | P4X det(Uc0)=22036268325969374861871599951742
+  E38_Pi_mir                : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(4.7e+03,1.79,3.39) | P4X det(Uc0)=-1464/2927521
+  E38_Pi_rest               : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(9.08e+04,2.82,10.1) | P4X det(Uc0)=-1418194365222168406105612504660
+  E38_T(1)                  : up_r3(c0/all/tr)=( 0, 0, 0)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(0,1.41,1) | P4X det(Uc0)=0
+  E38_T(-1)                 : up_r3(c0/all/tr)=( 0, 0, 0)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(0,1.41,1) | P4X det(Uc0)=0
+  E38_T(2)                  : up_r3(c0/all/tr)=( 0, 0, 9)/10 | lep=dn: 3, c*dn: 0 | unmix(c0,tr)=(0,1) | max(U,D,L)=(10.3,2.65,2.62) | P4X det(Uc0)=0
+  E38_T(-2)                 : up_r3(c0/all/tr)=( 1, 0, 2)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,1) | max(U,D,L)=(4.74,2.65,2.62) | P4X det(Uc0)=0
+  E38_T(26)                 : up_r3(c0/all/tr)=( 1, 0,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(5.71e+05,14.2,12.6) | P4X det(Uc0)=0
+  E38_T(29)                 : up_r3(c0/all/tr)=( 1, 0,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(3.26e+05,14.2,12.6) | P4X det(Uc0)=0
+  E38_B(29)                 : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(2.72e+13,14.2,1.07e+04) | P4X det(Uc0)=-3306989784312589745118780328255
+  E38_Tm_rule(mir_diff_min) : up_r3(c0/all/tr)=( 0, 0,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,3) | max(U,D,L)=(1.17e+03,3.44e+03,351) | P4X det(Uc0)=0
+  E38_Tm_rule(sto_LR)       : up_r3(c0/all/tr)=( 5, 0,10)/10 | lep=dn: 4, c*dn: 1 | unmix(c0,tr)=(0,0) | max(U,D,L)=(4.69,2.65,1) | P4X det(Uc0)=0
+  E38_Bm_rule(mir_diff_min) : up_r3(c0/all/tr)=(10,10,10)/10 | lep=dn: 0, c*dn: 0 | unmix(c0,tr)=(0,0) | max(U,D,L)=(3.85e+06,4.78e+03,1.34e+04) | P4X det(Uc0)=-3739694016235540915124238802405
+
+  Plain 5-2 T_n(m) (m = -15..15) and B_n(m) summary across storeys:
+    E12 T_n(m): r3_c0==0 at [-5, -1, 0, 1, 2, 3, 8], ==10 at 2/31 (min_nz=1); lep=c*dn>0 at [0, 5]
+    E12 B_n(m=1..15): r3_c0 = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+    E13 T_n(m): r3_c0==0 at [-5, -1, 0, 1, 2, 3, 5], ==10 at 1/31 (min_nz=1); lep=c*dn>0 at [-6, 0]
+    E13 B_n(m=1..15): r3_c0 = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+    E18 T_n(m): r3_c0==0 at [-5, -1, 0, 1, 2, 3, 5, 6], ==10 at 2/31 (min_nz=1); lep=c*dn>0 at [0]
+    E18 B_n(m=1..15): r3_c0 = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+    E25 T_n(m): r3_c0==0 at [-5, -1, 0, 1, 2, 3, 5, 6], ==10 at 0/31 (min_nz=1); lep=c*dn>0 at [0]
+    E25 B_n(m=1..15): r3_c0 = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+    E38 T_n(m): r3_c0==0 at [-5, -1, 0, 1, 2, 3, 5, 6], ==10 at 0/31 (min_nz=1); lep=c*dn>0 at [0]
+    E38 B_n(m=1..15): r3_c0 = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+
+--- 4B. Class C all 60 placements: 1+(2x2) pattern, lepton=c*down, and unmixed generation ---
+  Class C base                    : kept=60/60, lep=c*dn=12/60, unmixed_CKM=60/60, max|J|=0.000e+00, zero(L,D,U)=[0, 0, 0]
+  Class C E12_Pi_boost            : kept=60/60, lep=c*dn=0/60, unmixed_CKM=60/60, max|J|=0.000e+00, zero(L,D,U)=[0, 0, 0]
+  Class C E12_Omega_boost         : kept=60/60, lep=c*dn=0/60, unmixed_CKM=60/60, max|J|=0.000e+00, zero(L,D,U)=[6, 0, 0]
+  Class C E38_Pi_boost            : kept=60/60, lep=c*dn=0/60, unmixed_CKM=60/60, max|J|=0.000e+00, zero(L,D,U)=[0, 0, 0]
+  Class C E38_Omega_boost         : kept=60/60, lep=c*dn=0/60, unmixed_CKM=60/60, max|J|=0.000e+00, zero(L,D,U)=[6, 0, 0]
+  Class C E38_Pi_mir              : kept=60/60, lep=c*dn=0/60, unmixed_CKM=60/60, max|J|=0.000e+00, zero(L,D,U)=[0, 0, 0]
+  Class C E38_T(1)                : kept=60/60, lep=c*dn=0/60, unmixed_CKM=15/60, max|J|=0.000e+00, zero(L,D,U)=[10, 10, 56]
+  Class C E38_T(29)               : kept=60/60, lep=c*dn=0/60, unmixed_CKM=60/60, max|J|=0.000e+00, zero(L,D,U)=[0, 0, 0]
+  Class C E38_B(29)               : kept=60/60, lep=c*dn=0/60, unmixed_CKM=60/60, max|J|=0.000e+00, zero(L,D,U)=[0, 0, 0]
+  Class C E38_Tm_rule(mir_diff_min): kept=60/60, lep=c*dn=0/60, unmixed_CKM=55/60, max|J|=0.000e+00, zero(L,D,U)=[6, 2, 14]
+  TOTAL Class C 60-placement structural check (3240 cases): pattern_broken=0/3240, 1-gen-unmixed=2740/3240, max|J|=0.000e+00
+
+--- 4C. Older 4x4 & 3x3 subtables (std / g8-invariant) ---
+  Older base                    : 4x4 eq(L,D,U)=(True, True, True) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 0, 0, 0, 0)/4 | lep=dn=0/4
+  Older E9_Pi_b                 : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 0, 4, 0, 4)/4 | lep=dn=0/4
+  Older E9_Pi_2                 : 4x4 eq(L,D,U)=(True, True, True) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 0, 0, 0, 0)/4 | lep=dn=2/4
+  Older E9_Pi_3                 : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 0, 4, 0, 4)/4 | lep=dn=0/4
+  Older E9_Pi_5                 : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 0, 4, 4, 4)/4 | lep=dn=0/4
+  Older E9_Pi_E3                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(1, 0, 4, 1, 4)/4 | lep=dn=0/4
+  Older E9_Pi_5_72              : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 1, 4, 2, 4)/4 | lep=dn=0/4
+  Older E9_W(1)                 : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(1, 0, 1, 0, 4)/4 | lep=dn=0/4
+  Older E12_Pi_boost            : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E12_Omega_boost         : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E12_Pi_mir              : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 0, 4, 0, 4)/4 | lep=dn=0/4
+  Older E12_Pi_rest             : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E12_T(1)                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(1, 0, 1, 0, 4)/4 | lep=dn=0/4
+  Older E12_T(-1)               : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 1, 3, 1, 4)/4 | lep=dn=0/4
+  Older E12_T(2)                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 1, 1, 0, 1)/4 | lep=dn=0/4
+  Older E12_T(-2)               : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(1, 0, 4, 0, 4)/4 | lep=dn=0/4
+  Older E12_T(3)                : 4x4 eq(L,D,U)=(True, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 0, 3, 0, 3)/4 | lep=dn=0/4
+  Older E12_B(3)                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E12_Tm_rule(mir_diff_min): 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 3, 4, 4, 4)/4 | lep=dn=0/4
+  Older E12_Tm_rule(sto_LR)     : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(2, 0, 4, 0, 4)/4 | lep=dn=0/4
+  Older E12_Bm_rule(mir_diff_min): 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E13_Pi_boost            : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E13_Omega_boost         : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E13_Pi_mir              : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(1, 4, 4, 2, 4)/4 | lep=dn=0/4
+  Older E13_Pi_rest             : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E13_T(1)                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(1, 0, 1, 0, 4)/4 | lep=dn=0/4
+  Older E13_T(-1)               : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 1, 3, 1, 4)/4 | lep=dn=0/4
+  Older E13_T(2)                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 1, 1, 0, 1)/4 | lep=dn=0/4
+  Older E13_T(-2)               : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(1, 0, 4, 0, 4)/4 | lep=dn=0/4
+  Older E13_T(4)                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 1, 3, 2, 3)/4 | lep=dn=0/4
+  Older E13_B(4)                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E13_Tm_rule(mir_diff_min): 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 2, 4)/4 | lep=dn=0/4
+  Older E13_Tm_rule(sto_LR)     : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(2, 0, 4, 0, 4)/4 | lep=dn=0/4
+  Older E13_Bm_rule(mir_diff_min): 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E18_Pi_boost            : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E18_Omega_boost         : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E18_Pi_mir              : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E18_Pi_rest             : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E18_T(1)                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(1, 0, 1, 0, 4)/4 | lep=dn=0/4
+  Older E18_T(-1)               : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 1, 3, 1, 4)/4 | lep=dn=0/4
+  Older E18_T(2)                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 1, 1, 0, 1)/4 | lep=dn=0/4
+  Older E18_T(-2)               : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(1, 0, 4, 0, 4)/4 | lep=dn=0/4
+  Older E18_T(6)                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 1, 3, 1, 3)/4 | lep=dn=0/4
+  Older E18_T(9)                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 1, 3, 1, 3)/4 | lep=dn=0/4
+  Older E18_B(9)                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E18_Tm_rule(mir_diff_min): 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 1, 4, 4, 4)/4 | lep=dn=0/4
+  Older E18_Tm_rule(sto_LR)     : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(2, 0, 4, 0, 4)/4 | lep=dn=0/4
+  Older E18_Bm_rule(mir_diff_min): 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E25_Pi_boost            : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E25_Omega_boost         : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E25_Pi_mir              : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 3, 4, 4, 4)/4 | lep=dn=0/4
+  Older E25_Pi_rest             : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E25_T(1)                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(1, 0, 1, 0, 4)/4 | lep=dn=0/4
+  Older E25_T(-1)               : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 1, 3, 1, 4)/4 | lep=dn=0/4
+  Older E25_T(2)                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 1, 1, 0, 1)/4 | lep=dn=0/4
+  Older E25_T(-2)               : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(1, 0, 4, 0, 4)/4 | lep=dn=0/4
+  Older E25_T(13)               : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 1, 3, 1, 3)/4 | lep=dn=0/4
+  Older E25_T(16)               : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 0, 3, 1, 3)/4 | lep=dn=0/4
+  Older E25_B(16)               : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E25_Tm_rule(mir_diff_min): 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 1, 4, 4, 4)/4 | lep=dn=0/4
+  Older E25_Tm_rule(sto_LR)     : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(2, 0, 4, 0, 4)/4 | lep=dn=0/4
+  Older E25_Bm_rule(mir_diff_min): 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E38_Pi_boost            : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E38_Omega_boost         : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E38_Pi_mir              : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 3, 4, 4, 4)/4 | lep=dn=0/4
+  Older E38_Pi_rest             : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E38_T(1)                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(1, 0, 1, 0, 4)/4 | lep=dn=0/4
+  Older E38_T(-1)               : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 1, 3, 1, 4)/4 | lep=dn=0/4
+  Older E38_T(2)                : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 1, 1, 0, 1)/4 | lep=dn=0/4
+  Older E38_T(-2)               : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(1, 0, 4, 0, 4)/4 | lep=dn=0/4
+  Older E38_T(26)               : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 1, 3, 1, 3)/4 | lep=dn=0/4
+  Older E38_T(29)               : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(0, 1, 3, 1, 3)/4 | lep=dn=0/4
+  Older E38_B(29)               : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+  Older E38_Tm_rule(mir_diff_min): 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(3, 0, 4, 4, 4)/4 | lep=dn=0/4
+  Older E38_Tm_rule(sto_LR)     : 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(2, 0, 4, 0, 4)/4 | lep=dn=0/4
+  Older E38_Bm_rule(mir_diff_min): 4x4 eq(L,D,U)=(False, False, False) | 3x3 r3(L,Dc0,Dtr,Uc0,Utr)=(4, 4, 4, 4, 4)/4 | lep=dn=0/4
+
+====================================================================================================
+PART 4D: GUIDE LAST — PDG, M_Z (MZ_MEM), AND CKM COMPARISON (NEVER FITTED DURING STRUCTURE)
+====================================================================================================
+  PDG ratios (m2/m1, m3/m2): up=(589.3055555555554, 135.59867985503521), dn=(19.76595744680851, 45.05920344456405), lep=(206.76828270846718, 16.81771517615364)
+  MZ  ratios (m2/m1, m3/m2): up=(487.4015748031496, 277.38287560581585), dn=(18.96551724137931, 52.54545454545455), lep=(211.1063156380377, 17.000331003329503)
+
+  Gate G1 (unit amounts, within-kind <= 1.3 across 50257 rank-3 spectra):
+    PDG hits: 13, MZ hits: 12
+    G1 PDG HIT: ('older3x3', 'lep', 'E13_B_rev(12)', '(1, 2, 4)', 1.1136, (230.247, 16.955))
+    G1 PDG HIT: ('classC_unit', 'lep', 'E13_Bm_rule(mir_sum12)', 'frame 14,23 J=1X', 1.1662, (187.483, 14.421))
+    G1 PDG HIT: ('classC_unit', 'lep', 'E13_Bm_rule(mir_sum12)', 'frame 14,23 J=4X', 1.1663, (187.483, 14.42))
+    G1 PDG HIT: ('classC_unit', 'lep', 'E13_Bm_rule(mir_sum12)', 'frame 14,23 J=2X', 1.1664, (187.455, 14.418))
+    G1 PDG HIT: ('classC_unit', 'lep', 'E13_Bm_rule(mir_sum12)', 'frame 14,23 J=3X', 1.1666, (187.404, 14.416))
+    G1 PDG HIT: ('classC_unit', 'lep', 'E13_Tm_rule(mir_sum12)', 'frame 14,23 J=1X', 1.1721, (190.011, 14.348))
+    G1 PDG HIT: ('classC_unit', 'lep', 'E13_Tm_rule(mir_sum12)', 'frame 14,23 J=4X', 1.1722, (190.011, 14.347))
+    G1 PDG HIT: ('classC_unit', 'lep', 'E13_Tm_rule(mir_sum12)', 'frame 14,23 J=2X', 1.1724, (189.968, 14.345))
+    G1 MZ HIT : ('older3x3', 'lep', 'E13_B_rev(12)', '(1, 2, 4)', 1.0907, (230.247, 16.955))
+    G1 MZ HIT : ('classC_unit', 'dn_tr', 'E25_Tm_rule(mir_diff_min)', 'P=1X,34 J=12', 1.1108, (18.228, 58.366))
+    G1 MZ HIT : ('classC_unit', 'dn_tr', 'E38_Tm_rule(mir_diff_min)', 'P=1X,34 J=12', 1.1273, (18.228, 59.236))
+    G1 MZ HIT : ('classC_unit', 'dn_tr', 'E18_Tm_rule(mir_diff_min)', 'P=1X,34 J=12', 1.1395, (16.643, 55.383))
+    G1 MZ HIT : ('classC_unit', 'lep', 'E13_Bm_rule(mir_sum12)', 'frame 14,23 J=1X', 1.1788, (187.483, 14.421))
+    G1 MZ HIT : ('classC_unit', 'lep', 'E13_Bm_rule(mir_sum12)', 'frame 14,23 J=4X', 1.179, (187.483, 14.42))
+    G1 MZ HIT : ('classC_unit', 'lep', 'E13_Bm_rule(mir_sum12)', 'frame 14,23 J=2X', 1.1791, (187.455, 14.418))
+    G1 MZ HIT : ('classC_unit', 'lep', 'E13_Bm_rule(mir_sum12)', 'frame 14,23 J=3X', 1.1793, (187.404, 14.416))
+    Closest G1 PDG per sector: {'up': (2.0922, 'plain52', 'up_c0', 'E38_Bm_rule(mir_diff_max)', '24', (922.016, 64.813)), 'dn': (1.2291, 'classC_unit', 'dn_tr', 'E18_Tm_rule(mir_diff_min)', 'P=1X,34 J=12', (16.643, 55.383)), 'lep': (1.1136, 'older3x3', 'lep', 'E13_B_rev(12)', '(1, 2, 4)', (230.247, 16.955))}
+    Closest G1 MZ  per sector: {'up': (2.585, 'plain52', 'up_c0', 'E38_Bm_rule(mir_diff_min)', '3X', (188.548, 111.128)), 'dn': (1.1108, 'classC_unit', 'dn_tr', 'E25_Tm_rule(mir_diff_min)', 'P=1X,34 J=12', (18.228, 58.366)), 'lep': (1.0907, 'older3x3', 'lep', 'E13_B_rev(12)', '(1, 2, 4)', (230.247, 16.955))}
+    Best SIMULTANEOUS (up, dn, lep) unit-amount PDG match (worst of 6 step factors):
+      (4.911, 'plain52', 'E38_Bm_rule(mir_diff_min)', '23', (2894.09, 72.69), (13.05, 67.06), (155.13, 6.09))
+      (6.156, 'plain52', 'E38_Bm_rule(mir_diff_max)', '23', (2894.09, 72.69), (3.56, 17.14), (1272.86, 6.28))
+      (7.414, 'plain52', 'E25_Bm_rule(mir_diff_max)', '23', (79.48, 69.88), (3.53, 17.07), (880.58, 6.25))
+      (10.166, 'classC_unit', 'E38_Bm_rule(mir_sum12)', 'frame 14,23 J=1X', (57.97, 102.81), (107.88, 44.76), (401.99, 22.92))
+      (10.288, 'classC_unit', 'E25_Bm_rule(mir_sum12)', 'frame 14,23 J=1X', (57.28, 101.25), (106.44, 44.3), (394.47, 22.65))
+      (11.176, 'classC_unit', 'E18_Bm_rule(mir_sum12)', 'frame 14,23 J=1X', (52.73, 91.08), (97.03, 41.3), (346.19, 20.91))
+
+  Plain 5-2 CKM V = U_L^+ D_L (sorted rising mass order, 12079 rank-3 pairs vs PDG |V|):
+    max|dV|=0.0113 rms=0.0081 | E38_Bm_rule(mir_diff_min) P=2X ckm_c0  | |V|=[[0.9719, 0.2352, 0.0124], [0.2356, 0.9705, 0.051], [0.0, 0.0525, 0.9986]] | ratios(U,D,L)=((1.201, 803.682), (1.463, 514.381), (32.211, 142.728))
+    max|dV|=0.0446 rms=0.0283 | E12_Bm_rule(mir_diff_max) P=24 ckm_tr  | |V|=[[0.9832, 0.1806, 0.0261], [0.1804, 0.9835, 0.0109], [0.0276, 0.006, 0.9996]] | ratios(U,D,L)=((4.002, 3.277), (6.337, 2.071), (1.0, 5.056))
+    max|dV|=0.0514 rms=0.0245 | E12_T(-12)               P=24 ckm_wtr | |V|=[[0.9731, 0.2259, 0.0456], [0.2225, 0.9725, 0.0692], [0.06, 0.0572, 0.9966]] | ratios(U,D,L)=((1.683, 1.494), (1.736, 2.175), (2.144, 1.701))
+    max|dV|=0.0650 rms=0.0370 | E18_T(-15)               P=12 ckm_c0  | |V|=[[0.9871, 0.1602, 0.0], [0.1602, 0.9871, 0.0], [0.0, 0.0, 1.0]] | ratios(U,D,L)=((37.974, 2.11), (1.397, 3.727), (7.0, 4.857))
+    max|dV|=0.0729 rms=0.0479 | E13_Tm_rule(mir_diff_max) P=24 ckm_tr  | |V|=[[0.9523, 0.2966, 0.0725], [0.2979, 0.9546, 0.0081], [0.0668, 0.0293, 0.9973]] | ratios(U,D,L)=((1.93, 3.186), (3.0, 2.415), (1.0, 4.5))
+    max|dV|=0.0747 rms=0.0403 | E18_Tm_rule(mir_sum12)   P=23 ckm_c0  | |V|=[[0.9886, 0.1505, 0.0005], [0.1505, 0.9886, 0.003], [0.0, 0.0031, 1.0]] | ratios(U,D,L)=((1847.707, 7.852), (2.264, 70.451), (1.129, 40.797))
+
+  Gate G2 Class C (4990 candidates):
+    PDG: literal_trace=18, mean=9, tied_up=0 (closest tied_up=(np.float64(18.686), 'E18_Bm_rule(mir_sum12)', 'frame 14,23 J=1X', [np.float64(39.309), np.float64(954.373), np.float64(78219.048)], [8.364, 10.273, 18.686]))
+      G2 PDG TRACE: ('E12_Omega_boost', 'P=1X,34 J=12', False, [1.5774, 1.5006, 1.7444], [np.float64(1.0512), np.float64(1.1625)])
+      G2 PDG TRACE: ('E12_Omega_boost', 'P=1X,34 J=2X', False, [1.5774, 1.5008, 1.7383], [np.float64(1.051), np.float64(1.1582)])
+      G2 PDG TRACE: ('E13_Omega_boost', 'P=1X,34 J=12', False, [1.5901, 1.5356, 1.6824], [np.float64(1.0355), np.float64(1.0956)])
+      G2 PDG TRACE: ('E13_Omega_boost', 'P=1X,34 J=2X', False, [1.5901, 1.5359, 1.6943], [np.float64(1.0353), np.float64(1.1031)])
+      G2 PDG TRACE: ('E18_Omega_boost', 'P=1X,34 J=12', False, [1.6146, 1.6099, 1.5724], [np.float64(1.0029), np.float64(1.0238)])
+      G2 PDG TRACE: ('E18_Omega_boost', 'P=1X,34 J=2X', False, [1.6146, 1.6102, 1.6141], [np.float64(1.0028), np.float64(1.0024)])
+      G2 PDG TRACE: ('E25_Omega_boost', 'P=1X,34 J=12', False, [1.6202, 1.628, 1.5491], [np.float64(1.0049), np.float64(1.051)])
+      G2 PDG TRACE: ('E25_Omega_boost', 'P=1X,34 J=2X', False, [1.6202, 1.6283, 1.5968], [np.float64(1.005), np.float64(1.0198)])
+      G2 PDG TRACE: ('E38_Omega_boost', 'P=1X,34 J=12', False, [1.621, 1.6307, 1.5457], [np.float64(1.006), np.float64(1.055)])
+      G2 PDG TRACE: ('E38_Omega_boost', 'P=1X,34 J=2X', False, [1.621, 1.631, 1.5943], [np.float64(1.0062), np.float64(1.0231)])
+      G2 PDG MEAN : ('E13_B(-4)', 'frame 14,23 J=2X', True, [1.4072, 1.1338, 1.327], [np.float64(1.2411), np.float64(1.1703)])
+      G2 PDG MEAN : ('E13_B(-4)', 'frame 14,23 J=3X', True, [1.4072, 1.1337, 1.4688], [np.float64(1.2413), np.float64(1.2956)])
+      G2 PDG MEAN : ('E18_Bm_rule(mir_diff_min)', 'frame 14,23 J=2X', True, [1.0425, 1.135, 1.2582], [np.float64(1.0887), np.float64(1.1085)])
+      G2 PDG MEAN : ('E25_Bm_rule(mir_diff_min)', 'frame 14,23 J=2X', True, [0.8675, 1.0651, 1.2171], [np.float64(1.2278), np.float64(1.1426)])
+      G2 PDG MEAN : ('E38_Bm_rule(mir_diff_min)', 'frame 14,23 J=2X', True, [0.8435, 1.0557, 1.2113], [np.float64(1.2515), np.float64(1.1474)])
+      G2 PDG MEAN : ('E12_B_rev(4)', 'frame 14,23 J=2X', True, [1.0864, 1.276, 1.0599], [np.float64(1.1745), np.float64(1.2039)])
+      G2 PDG MEAN : ('E12_B_rev(4)', 'frame 14,23 J=3X', True, [1.0864, 1.2757, 1.0576], [np.float64(1.1743), np.float64(1.2063)])
+      G2 PDG MEAN : ('E13_B_rev(4)', 'frame 14,23 J=2X', True, [1.4072, 1.1338, 1.327], [np.float64(1.2411), np.float64(1.1703)])
+      G2 PDG MEAN : ('E13_B_rev(4)', 'frame 14,23 J=3X', True, [1.4072, 1.1337, 1.4688], [np.float64(1.2413), np.float64(1.2956)])
+    MZ : literal_trace=15, mean=14, tied_up=0 (closest tied_up=(np.float64(15.403), 'E38_Bm_rule(mir_sum12)', 'frame 14,23 J=1X', [np.float64(31.618), np.float64(847.148), np.float64(41429.169)], [10.903, 15.403, 14.335]))
+      G2 MZ  TRACE: ('E12_B(3)', 'P=1X,34 J=12', False, [1.8867, 1.5713, 1.589], [np.float64(1.2007), np.float64(1.0113)])
+      G2 MZ  TRACE: ('E12_B(3)', 'P=1X,34 J=2X', False, [1.8867, 1.5713, 1.6904], [np.float64(1.2007), np.float64(1.0758)])
+      G2 MZ  TRACE: ('E13_Omega_boost', 'P=1X,34 J=12', False, [1.0304, 0.9351, 1.1819], [np.float64(1.1019), np.float64(1.2639)])
+      G2 MZ  TRACE: ('E13_Omega_boost', 'P=1X,34 J=2X', False, [1.0304, 0.9353, 1.1902], [np.float64(1.1016), np.float64(1.2725)])
+      G2 MZ  TRACE: ('E13_B(4)', 'P=1X,34 J=12', False, [1.5559, 1.5721, 1.4318], [np.float64(1.0104), np.float64(1.098)])
+      G2 MZ  TRACE: ('E13_B(4)', 'P=1X,34 J=2X', False, [1.5559, 1.5721, 1.5014], [np.float64(1.0104), np.float64(1.0471)])
+      G2 MZ  TRACE: ('E18_Omega_boost', 'P=1X,34 J=12', False, [1.0463, 0.9804, 1.1046], [np.float64(1.0672), np.float64(1.1267)])
+      G2 MZ  TRACE: ('E18_Omega_boost', 'P=1X,34 J=2X', False, [1.0463, 0.9806, 1.1339], [np.float64(1.067), np.float64(1.1564)])
+      G2 MZ  TRACE: ('E18_T(6)', 'P=14,3X J=12', False, [0.9424, 0.7571, 0.6179], [np.float64(1.2448), np.float64(1.2252)])
+      G2 MZ  TRACE: ('E25_Omega_boost', 'P=1X,34 J=12', False, [1.0499, 0.9914, 1.0882], [np.float64(1.059), np.float64(1.0976)])
+      G2 MZ  MEAN : ('E18_Omega_boost', 'P=1X,34 J=12', False, [1.8122, 1.698, 1.9132], [np.float64(1.0672), np.float64(1.1267)])
+      G2 MZ  MEAN : ('E18_Omega_boost', 'P=1X,34 J=2X', False, [1.8122, 1.6984, 1.9639], [np.float64(1.067), np.float64(1.1564)])
+      G2 MZ  MEAN : ('E18_T(6)', 'P=14,3X J=12', False, [1.6322, 1.3113, 1.0703], [np.float64(1.2448), np.float64(1.2252)])
+      G2 MZ  MEAN : ('E25_Omega_boost', 'P=1X,34 J=12', False, [1.8184, 1.7172, 1.8848], [np.float64(1.059), np.float64(1.0976)])
+      G2 MZ  MEAN : ('E25_Omega_boost', 'P=1X,34 J=2X', False, [1.8184, 1.7175, 1.9428], [np.float64(1.0587), np.float64(1.1312)])
+      G2 MZ  MEAN : ('E38_Omega_boost', 'P=1X,34 J=12', False, [1.8193, 1.72, 1.8807], [np.float64(1.0577), np.float64(1.0934)])
+      G2 MZ  MEAN : ('E38_Omega_boost', 'P=1X,34 J=2X', False, [1.8193, 1.7204, 1.9398], [np.float64(1.0575), np.float64(1.1275)])
+      G2 MZ  MEAN : ('E13_Bm_rule(mir_diff_min)', 'frame 14,23 J=2X', True, [1.3759, 1.0723, 1.0386], [np.float64(1.2832), np.float64(1.0325)])
+      G2 MZ  MEAN : ('E13_Bm_rule(mir_diff_min)', 'frame 14,23 J=3X', True, [1.3759, 1.2354, 1.0386], [np.float64(1.1137), np.float64(1.1896)])
+      G2 MZ  MEAN : ('E18_Bm_rule(mir_diff_min)', 'frame 14,23 J=2X', True, [0.6756, 0.7394, 0.8839], [np.float64(1.0946), np.float64(1.1954)])

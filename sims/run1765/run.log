@@ -1,0 +1,66 @@
+== 1. beta(n) from eigenvectors, 120 digits, bipartite order
+E10 q=2 lambda=1.176280818259 beta=0.08100095207422075483 beta-=0.08100095207422075483 formula-eig=-3.87e-121 ratio_dev=0.0
+E11 q=3 lambda=1.230391434407 beta=0.11906487147700850782 beta-=0.11906487147700850782 formula-eig=-9.68e-122 ratio_dev=9.68e-121
+E12 q=4 lambda=1.261230961137 beta=0.14835562399051511000 beta-=0.14835562399051511000 formula-eig=-1.27e-121 ratio_dev=4.84e-121
+E13 q=5 lambda=1.280638156267 beta=0.17221902755094617753 beta-=0.17221902755094617753 formula-eig=-4.84e-122 ratio_dev=7.75e-121
+E14 q=6 lambda=1.293485953125 beta=0.19218275200877945960 beta-=0.19218275200877945960 formula-eig=2.72e-121 ratio_dev=9.68e-121
+E15 q=7 lambda=1.302268805094 beta=0.20915955501168299633 beta-=0.20915955501168299633 formula-eig=0.0 ratio_dev=1.16e-120
+E16 q=8 lambda=1.308409006213 beta=0.22376361615537005774 beta-=0.22376361615537005774 formula-eig=3.33e-121 ratio_dev=3.1e-120
+E17 q=9 lambda=1.312773239526 beta=0.23643679332826460996 beta-=0.23643679332826460996 formula-eig=0.0 ratio_dev=2.42e-120
+E18 q=10 lambda=1.315914431925 beta=0.24751117218976925309 beta-=0.24751117218976925309 formula-eig=-4.24e-122 ratio_dev=3.29e-120
+E19 q=11 lambda=1.318197504431 beta=0.25724427996724927725 beta-=0.25724427996724927725 formula-eig=1.57e-121 ratio_dev=7.26e-120
+E20 q=12 lambda=1.319869661883 beta=0.26584062556861801410 beta-=0.26584062556861801410 formula-eig=2.06e-121 ratio_dev=8.52e-120
+E25 q=17 lambda=1.323576201646 beta=0.29665361841943301788 beta-=0.29665361841943301788 formula-eig=4.6e-121 ratio_dev=7.94e-119
+E30 q=22 lambda=1.324441583513 beta=0.31497855049854167304 beta-=0.31497855049854167304 formula-eig=1.09e-121 ratio_dev=9.79e-119
+E38 q=30 lambda=1.324688951067 beta=0.33176200615200408847 beta-=0.33176200615200408847 formula-eig=2.06e-121 ratio_dev=1.97e-117
+E40 q=32 lambda=1.324701433212 beta=0.33460079625692863153 beta-=0.33460079625692863153 formula-eig=1.57e-121 ratio_dev=1.12e-117
+== 2. closed form
+coxeter polynomial formula = charpoly: {10: True, 11: True, 12: True, 13: True}
+E40 {'lambda': '1.32470143321222068529434593072', 'beta2': '0.11195769285577066531801133557', 'beta': '0.334600796256928631532602531329'}
+E80 {'lambda': '1.32471795702947528404494865587', 'beta2': '0.127563407470263388980788588548', 'beta': '0.35716019860878029949207153186'}
+E160 {'lambda': '1.32471795724474602592434001931', 'beta2': '0.133983102406676773818739698543', 'beta': '0.366037023273161227114617095091'}
+E400 {'lambda': '1.32471795724474602596090885448', 'beta2': '0.137480276579216778707257205027', 'beta': '0.370783328345837009407895988181'}
+E1000 {'lambda': '1.32471795724474602596090885448', 'beta2': '0.138812449384599071209099411614', 'beta': '0.372575427778858050671279977515'}
+E4000 {'lambda': '1.32471795724474602596090885448', 'beta2': '0.13946501712063574919484271251', 'beta': '0.373450153461791670469058779038'}
+{'plastic': '1.324717957244746025960908854478097340734', 'beta2_inf = (rho-1)/(rho+1) (q->inf, lambda->rho)': '0.1396805819961065318227999162391372976796', 'rho^-7': '0.1396805819961065318227999162391372976796', 'beta_inf': '0.3737386546720937344777427388001706923097', 'identity rho^4(rho-1)=1': '1.0'}
+E10 exact: beta2==closed form True; geometric chain True; minpoly deg 5: Y**5 + 43*Y**4 + 314*Y**3 + 518*Y**2 + 149*Y - 1 ; beta: [(Z**10 + 43*Z**8 + 314*Z**6 + 518*Z**4 + 149*Z**2 - 1, 1)]  (0.9s)
+E11 exact: beta2==closed form True; geometric chain True; minpoly deg 5: Y**5 - 14*Y**4 + 10*Y**3 + 179*Y**2 + 68*Y - 1 ; beta: [(Z**10 - 14*Z**8 + 10*Z**6 + 179*Z**4 + 68*Z**2 - 1, 1)]  (1.1s)
+E12 exact: beta2==closed form True; geometric chain True; minpoly deg 5: 243*Y**5 + 6561*Y**4 + 47358*Y**3 + 60354*Y**2 + 16959*Y - 403 ; beta: [(243*Z**10 + 6561*Z**8 + 47358*Z**6 + 60354*Z**4 + 16959*Z**2 - 403, 1)]  (0.9s)
+E13 exact: beta2==closed form True; geometric chain True; minpoly deg 4: 16*Y**4 - 264*Y**3 + 596*Y**2 + 286*Y - 9 ; beta: [(16*Z**8 - 264*Z**6 + 596*Z**4 + 286*Z**2 - 9, 1)]  (0.9s)
+E10 lemma facts {'Gram(links)=J-I(neg)': True, 'links orthogonal to E8 nodes': True, 'alpha_7 . links (nought, then -1 each)': [0, -1], 's_{7+k} (k>=1) swaps links k,k+1 exactly': True, 'E8 nodes and tail nodes 8..n-2 not adjacent': True}
+E11 lemma facts {'Gram(links)=J-I(neg)': True, 'links orthogonal to E8 nodes': True, 'alpha_7 . links (nought, then -1 each)': [0, -1, -1], 's_{7+k} (k>=1) swaps links k,k+1 exactly': True, 'E8 nodes and tail nodes 8..n-2 not adjacent': True}
+E12 lemma facts {'Gram(links)=J-I(neg)': True, 'links orthogonal to E8 nodes': True, 'alpha_7 . links (nought, then -1 each)': [0, -1, -1, -1], 's_{7+k} (k>=1) swaps links k,k+1 exactly': True, 'E8 nodes and tail nodes 8..n-2 not adjacent': True}
+E13 lemma facts {'Gram(links)=J-I(neg)': True, 'links orthogonal to E8 nodes': True, 'alpha_7 . links (nought, then -1 each)': [0, -1, -1, -1, -1], 's_{7+k} (k>=1) swaps links k,k+1 exactly': True, 'E8 nodes and tail nodes 8..n-2 not adjacent': True}
+E14 lemma facts {'Gram(links)=J-I(neg)': True, 'links orthogonal to E8 nodes': True, 'alpha_7 . links (nought, then -1 each)': [0, -1, -1, -1, -1, -1], 's_{7+k} (k>=1) swaps links k,k+1 exactly': True, 'E8 nodes and tail nodes 8..n-2 not adjacent': True}
+E20 lemma facts {'Gram(links)=J-I(neg)': True, 'links orthogonal to E8 nodes': True, 'alpha_7 . links (nought, then -1 each)': [0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], 's_{7+k} (k>=1) swaps links k,k+1 exactly': True, 'E8 nodes and tail nodes 8..n-2 not adjacent': True}
+== 3. all Coxeter elements (orientations of the tree), float64
+E10 {'n_orientations': 512, 'max_dev_sorted_shares_across_all': 1.9984014443252818e-15, 'max_dev_of_ratios_from_1/lambda': 5.551115123125783e-15, 'distinct_assignments': 2, 'orientations_of_path_7..n-2 (2^(q-1))': 2, 'assignment_depends_only_on_path_edges': True, 'unimodal_rule_holds_for_all': True}
+E11 {'n_orientations': 1024, 'max_dev_sorted_shares_across_all': 8.548717289613705e-15, 'max_dev_of_ratios_from_1/lambda': 3.574918139293004e-14, 'distinct_assignments': 4, 'orientations_of_path_7..n-2 (2^(q-1))': 4, 'assignment_depends_only_on_path_edges': True, 'unimodal_rule_holds_for_all': True}
+E12 {'n_orientations': 2048, 'max_dev_sorted_shares_across_all': 4.6074255521944e-15, 'max_dev_of_ratios_from_1/lambda': 1.9761969838327786e-14, 'distinct_assignments': 8, 'orientations_of_path_7..n-2 (2^(q-1))': 8, 'assignment_depends_only_on_path_edges': True, 'unimodal_rule_holds_for_all': True}
+E13 {'n_orientations': 4096, 'max_dev_sorted_shares_across_all': 1.1102230246251565e-14, 'max_dev_of_ratios_from_1/lambda': 7.4495964952348e-14, 'distinct_assignments': 16, 'orientations_of_path_7..n-2 (2^(q-1))': 16, 'assignment_depends_only_on_path_edges': True, 'unimodal_rule_holds_for_all': True}
+E14 random 300 shuffled orders: max dev of ratios from 1/lambda 4.451994328746878e-14
+E15 random 300 shuffled orders: max dev of ratios from 1/lambda 1.27675647831893e-13
+{'cos(angle(v2, s_7 v1))': '1.0', 'kappa = (B of s_7 v)/(B of v)': '1.26123096113713885194667150307', '1/lambda': '0.792876190652971029846135626283', 'sorted shares equal': True}
+== 4. direction in space at E12
+unit_vector_components_(|x1|,|x2|,|x3|)_up_to_axis_order ['0.88733418150553652529', '0.44958838531278913451', '0.10251016595313175433']
+components_prop_to ((1+r)^2, 1+r^2, 1-r^2), r = 1/lambda
+|x|^2 (sum b = 1) 0.01650704337721132684
+sum b^2 - 1/4 0.01650704337721132684
+sorted |components| of x (largest first) ['0.114004464196526', '0.0577629984788838', '0.0131704793839398']
+ratios to the largest ['1.0', '0.506673127986543', '0.115525996957768']
+angle of x from the nearest cube axis (deg) 27.4598505048
+angle of x from the nearest body diagonal (deg) 33.7925417557
+angle of x from the nearest face diagonal (deg) 19.0301697432
+symbolic: components equal only at r=0 (or r=1), so never an axis, face diagonal or body diagonal for 0<r<1 True
+sympy: solutions in (0,1) of (1+r)^2=1+r^2, (1+r)^2=1-r^2, 1+r^2=1-r^2, 1-r^2=0 ['EmptySet', 'EmptySet', 'EmptySet', 'EmptySet']
+8_space_vectors_(one per orientation of path edges 7-8,8-9,9-10) {'(0, 0, 0)': [np.float64(-0.1140044642), np.float64(-0.0577629985), np.float64(0.0131704794)], '(1, 0, 0)': [np.float64(0.0131704794), np.float64(0.0577629985), np.float64(0.1140044642)], '(0, 1, 0)': [np.float64(0.0131704794), np.float64(-0.1140044642), np.float64(-0.0577629985)], '(1, 1, 0)': [np.float64(0.1140044642), np.float64(0.0131704794), np.float64(0.0577629985)], '(0, 0, 1)': [np.float64(-0.1140044642), np.float64(0.0131704794), np.float64(-0.0577629985)], '(1, 0, 1)': [np.float64(0.0131704794), np.float64(0.1140044642), np.float64(0.0577629985)], '(0, 1, 1)': [np.float64(0.0131704794), np.float64(-0.0577629985), np.float64(-0.1140044642)], '(1, 1, 1)': [np.float64(0.1140044642), np.float64(0.0577629985), np.float64(0.0131704794)]}
+norms_all_equal 0.0
+T_d generic orbit size (24 expected) 24
+all 8 vectors lie in the T_d orbit of the first True
+parity of axis permutation taking the first vector to each of the 8 (0 = proper rotation in T, 1 = mirror image) [0, 1, 0, 1, 1, 0, 1, 0]
+== 5. guide numbers (labelled guide, not result)
+rows {'E12': {'beta': '0.148355623991', 'beta^2': '0.0220093911696', 'beta*137.036 (k nearest integer?)': '20.330061', 'beta^2*137.036': '3.0160789', 'beta/(2/9)': '0.66760031', 'beta^2/(2/9)^2': '0.44569017', 'beta^2/(2/9)': '0.09904226', 'beta/sin(2/9)': '0.67312678', 'beta/tan(2/9)': '0.65657465', 'beta/sin(2*pi*2/9)': '0.15064425', 'log(beta)/log(1/lambda)  (beta = lambda^-k, k)': '8.2216289', 'log(beta^2)/log(1/lambda)': '16.443258'}, 'E13': {'beta': '0.172219027551', 'beta^2': '0.0296593934506', 'beta*137.036 (k nearest integer?)': '23.600206', 'beta^2*137.036': '4.0644046', 'beta/(2/9)': '0.77498562', 'beta^2/(2/9)^2': '0.60060272', 'beta^2/(2/9)': '0.13346727', 'beta/sin(2/9)': '0.78140105', 'beta/tan(2/9)': '0.76218646', 'beta/sin(2*pi*2/9)': '0.17487578', 'log(beta)/log(1/lambda)  (beta = lambda^-k, k)': '7.1110882', 'log(beta^2)/log(1/lambda)': '14.222176'}}
+against_alpha {'E12 beta*137.036 = 20.330061': 'nearest integer 20, miss 1.62%', 'E12 beta^2*137.036 = 3.0160789': 'nearest integer 3, miss 0.533%', 'E13 beta*137.036 = 23.600206': 'nearest integer 24, miss 1.69%', 'E13 beta^2*137.036 = 4.0644046': 'nearest integer 4, miss 1.58%'}
+beta2_increment_per_rung {'E11-E10': '0.00761529', 'E12-E11': '0.00783295', 'E13-E12': '0.00765', 'E14-E13': '0.00727482', 'E15-E14': '0.00681351', 'E16-E15': '0.00632244', 'E17-E16': '0.0058322', 'E18-E17': '0.00535942', 'E19-E18': '0.00491284', 'E20-E19': '0.00449662'}
+note guide only: beta^2 per rung is not constant (formula above), so 'about 0.0077 a rung' is a coincidence of the first rungs; peak 0.0078 at E11-E12 then falling
+done

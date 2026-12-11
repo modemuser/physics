@@ -1,0 +1,5 @@
+q=0.25   nu=0.160 B   : adv/orbit 0.28156  ratio to GR 1.3593   predicted 1-(5/3)nu = 0.7333
+q=0.0001 nu=0.000 B   : adv/orbit 0.21403  ratio to GR 1.0333   predicted 1-(5/3)nu = 0.9998
+q=1.0    nu=0.250 B   : adv/orbit 0.32071  ratio to GR 1.5483   predicted 1-(5/3)nu = 0.5833
+q=0.25   nu=0.160 B+5m1m2 (guide): adv/orbit 0.20771 ratio to GR 1.0027
+q=1.0    nu=0.250 B+5m1m2 (guide): adv/orbit 0.20424 ratio to GR 0.9860

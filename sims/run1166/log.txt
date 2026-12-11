@@ -1,0 +1,7 @@
+heat with k = 1: 0.3693971826; G0 = 2.70711323
+A. drawn  2 times larger: k = 0.269752; heat over the heat at k = 1: 0.3333333333 (1/b = 0.5000000000, off by 1.7e-01)
+A. drawn  3 times larger: k = 0.155903; heat over the heat at k = 1: 0.2000000000 (1/b = 0.3333333333, off by 1.3e-01)
+A. drawn  5 times larger: k = 0.084542; heat over the heat at k = 1: 0.1111111111 (1/b = 0.2000000000, off by 8.9e-02)
+A. drawn 10 times larger: k = 0.039426; heat over the heat at k = 1: 0.0526315789 (1/b = 0.1000000000, off by 4.7e-02)
+B. drawn twice, 2 then 3: k = 0.269752 then 0.068797; heat ratio 0.0909090909 (1/6 = 0.1666666667, off by 7.6e-02)
+C. membrane drawn in plain space (202 cells), matter taken out: outside changes by at most 0.0e+00 (field there up to 0.0447); inside by up to 0.5326 (field there up to 0.5949)

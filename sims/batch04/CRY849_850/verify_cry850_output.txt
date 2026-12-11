@@ -1,0 +1,44 @@
+=== 1. REWRITINGS & 30 TICK PHASES ===
+Exact sympy identities c0 = e^{2pi i * 7/30}/sqrt(12) and c0^2 = -(1/12)e^{-2pi i/30} verified.
+30 tick phases hits under P: [(7, 0.5992600346392046, 0.5217942917360784, 1.159009458904527), (23, 0.5992600346262071, 0.5217949965105424, 1.1590094191481477)]
+30 tick phases hits under W: [(7, 0.4718734042397086, 0.5657396308413593), (23, 0.4718734042400498, 0.5657395714904893)]
+
+=== 2. ELECTRON PART 0 & QUADRATIC JOINT FIT ===
+Electron targets: Koide +++ (S_e=1.4999901, R_e=0.2778487); flipped -++ (S_e=1.6681456, R_e=0.3038448)
+Part 0(a) size 1: S=2.2643819 (dS=+0.7644), R=0.4548859 (dR=+0.1770), Q=0.6243063, m_e=13.86445 MeV, m_mu=78.0716 MeV
+Part 0(b) p from S_e (+++): p=0.813897, R=0.2452508 (dR=-0.03260), Q=0.6611458, m_e=0.01241 MeV (-97.57%), m_mu=131.3100 MeV (+24.28%)
+Part 0(b) p from S_e (-++): p=0.858306, R=0.2876265 (dR=-0.01622), m_e=1.11785 MeV, m_mu=116.0387 MeV
+Part 0(c) free (A_e, delta_e): A_e=1.151024, delta_e=0.271921 (diff from (sqrt2, 2/9): dA=-0.263190, ddelta=+0.049699)
+Section 8 quadratic c2 fit: total chi2=325.466, quark chi2=325.456 (all-branch check: 325.456), c2=+0.01166-0.01007i, p=0.79931
+
+=== 3. READING 1 & 4: INDEPENDENT E8 ROOTS, GRAM MATRIX, RHO & COXETER ===
+Reading 1: 12 neutral Higgs Gram rank: 4 ; eigenvals: {12: 1, 4: 3, 0: 8}
+Reading 1: closed under own reflections: False
+Reading 1: <u,u> = 1 ; <r+, u> = [1]
+Reading 1: +-1/sqrt(12) is exact eigenvector of G12 with eigenvalue 12: verified.
+Reading 4: rho = [46, 68, 91, 135, 110, 84, 57, 29], |rho|^2 = 620, h*dim/12 = 620
+Reading 4: |b|^2 = 30, sum_240 f^2 = 1800, mean = 15/2
+Reading 4: E8 Coxeter eigenvalues (thirtieths): [-13.0, -11.0, -7.0, -1.0, 1.0, 7.0, 11.0, 13.0]
+
+=== 4. READING 2 & 5: E12 TETRAHEDRON & DISCRIMINANT FORMS / GAUSS SUMS ===
+Reading 2: s1 . s2_hat = -sqrt(3)/6 (exact -1/sqrt(12))
+Reading 5 E10 (d=1): det=-1, glue g.g=0, Gamma=1, Gamma/(2|D|)=1/2, w.w=-2
+Reading 5 E11 (d=2): det=-2, glue g.g=1/2, Gamma=1 + I, Gamma/(2|D|)=1/4 + I/4, w.w=-6
+Reading 5 E12 (d=3): det=-3, glue g.g=2/3, Gamma=sqrt(3)*I, Gamma/(2|D|)=sqrt(3)*I/6, w.w=-12
+
+=== 5. READING 3 & 6: SYMPY EXACT INTEGRALS & CANDIDATE SCORING ===
+Reading 3: -Cov(u, e^{-i tau u}) = i e^{-i tau/2} K verified symbolically for all tau; K(pi/15) = 0.0174341603
+Reading 6: Euler-Maclaurin ratio = (tau/2)/sin(tau/2) e^{i tau/2} verified symbolically; arg = pi/30, modulus = 1.0018300456
+  3a  <e^{-i tau F u}>                : exact chi2= 295792.73 | pol chi2=  37392.38 (max=165.66)
+  3b  <e^{-i tau u}>^F                : exact chi2= 306595.98 | pol chi2=  36933.30 (max=165.66)
+  3e  sinh(sF/2)/(sF/2)               : exact chi2=  13048.16 | pol chi2=    338.18 (max= 15.10)
+  3h  e^{c0 F}                        : exact chi2=  30496.21 | pol chi2=   4431.12 (max= 42.92)
+  3d  1 + i/sqrt12 F <e^{-i tau u}>   : exact chi2=    130.28 | pol chi2=      0.68 (max=  0.59)
+  6b  1 + i/sqrt12 F / <e^{+i tau u}> : exact chi2=     84.73 | pol chi2=      0.65 (max=  0.48)
+  3dd 1 + i*sigma30 F e^{-i pi/30}    : exact chi2=    113.23 | pol chi2=      0.61 (max=  0.54)
+  cov 1 + i*(K/sigma_A) e^{-i pi/30} F: exact chi2=    110.79 | pol chi2=      0.61 (max=  0.54)
+  std 1 + i*(sigma_A/tau) e^{-i pi/30} F: exact chi2=    115.50 | pol chi2=      0.62 (max=  0.55)
+  L0  1 + c0 F                        : exact chi2=    106.18 | pol chi2=      0.60 (max=  0.52)
+
+=== 6. SECTION 9: LEPTON MIXING WITH SHARED 1 + c0 F ===
+Lepton scan (36x121): max sin^2(theta23) = 0.3664; nearest = (s12=0.0223, s23=0.3664, s13=0.0278)

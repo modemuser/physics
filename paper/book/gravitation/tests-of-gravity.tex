@@ -1,0 +1,107 @@
+\section{Bending, delay, redshift and orbits in the isotropic metric}\label{tests-of-gravity}
+This section takes the isotropic metric through the classical tests: bending, delay, redshift, orbits and Newton's limit. Each is a theorem with its scope said beside it, and each rests on what is put in and not derived, listed at the end, the motion law among it.
+
+\textbf{The classical tests.} The metric of the sections before is now taken through the classical tests. With $u = M/(2\rho)$:
+
+\begin{center}\begin{tabular}{lp{0.5\linewidth}}\hline
+test & result \\ \hline
+light bending & $4M/b$ \\
+perihelion & $6\pi M/p$ a turn \\
+orbits & light's circle at $R = 3M$; a body's circles for $R > 3M$, stable for $R > 6M$ \\
+Newton's limit & the gradient of $\ln N$ is $M/\rho^2 + O(M^3/\rho^4)$ \\
+\hline\end{tabular}\end{center}
+
+\textbf{Scope.} Each is a theorem in Lean, with its scope said beside it below \mk{CRY-086, CRY-815, CRY-144, CRY-1592, CRY-823, CRY-1597, CRY-1594}. In textbook words $R = 3M$ is the photon sphere and $R = 6M$ the innermost stable circular orbit. The circles and the bound orbit hold as well for the metric built from a radial harmonic excess, and for the join's metric beyond its radius $\rho_1$ \mk{CRY-1686, CRY-1702}.
+
+\textbf{What is added.} One thing is added for all of this and not derived: that a body moves by Hamilton's equations of the static-metric Hamiltonian, which is geodesic motion, and that light follows the ray whose index is one over its coordinate speed \mk{CRY-776}.
+
+\paragraph{Motion is the geodesic motion}
+The Hamiltonian of a body of mass $m$ in the metric is
+
+\[H = N\,\sqrt{m^2 + |p|^2/\psi^4} .\]
+
+Its Hamilton's equations are all four components of the geodesic equation of $\mathrm{diag}(-N^2, \psi^4, \psi^4, \psi^4)$, in both directions, on any open interval of proper time on which $\rho > M/2$; the energy $N^2\,dt/d\tau$, the norm and the angular momenta are kept \mk{CRY-788, CRY-816, CRY-076, CRY-751}. Nothing is said at or inside $\rho = M/2$. So what is added is one thing: bodies follow geodesics of this metric.
+
+\paragraph{Light}
+Light's coordinate speed is $C = N/\psi^2 = (1 - u)/(1 + u)^3$ \mk{CRY-1597}. To first order each factor contributes one unit,
+
+\[|N - (1 - 2u)| \le 2u^2, \qquad |\psi^{-2} - (1 - 2u)| \le 4u^2, \qquad |1/C - (1 + 4u)| \le 16u^2 ,\]
+
+so the index is $1 + 4u$ and the deflection of a ray with impact parameter $b$, integrated along the straight line, is $4M/b$: half from the clock, half from the ruler \mk{CRY-086, CRY-736}. This is first order. Beyond it there is a ray. The index is
+
+\[n = \frac{\psi^2}{N} = \frac{(2\rho + M)^3}{4\rho^2\,(2\rho - M)} ,\]
+
+and every ray of it, like every null geodesic of the metric, obeys $(ds/d\phi)^2 = 2M s^3 - s^2 + 1/b^2$ with $s = 1/R$ the inverse areal radius. For each $b > 3\sqrt3\,M$ a ray is constructed in a plane that comes in from far away, passes once through its closest approach and leaves, turning by $\pi + \Delta\phi$ with
+
+\[0 \le \Delta\phi - \frac{4M}{b} \le 130\,\Big(\frac{M}{b}\Big)^2 \qquad (b \ge 6M)\]
+
+\mk{CRY-815}. So the straight-line value $4M/b$ stands beside the true ray's $4M/b + O((M/b)^2)$; the constant proven is $36\pi + 16$ \mk{CRY-1594}. Had the share of bits set a volume and not a length, the ruler would be $(2\omega)^{2/3}$ and light would bend by $8M/(3b)$, a third short (proved in earlier work) \mk{STA-043}. That reading is set aside by comparison with the measured deflection; the length reading is itself part of what is read \mk{CRY-637}.
+
+Along a straight path from $x_1$ to $x_2$ past the mass, light's time is longer than in flat space by Shapiro's delay at first order \mk{CRY-085}:
+
+\[\Delta t = 2M \ln\frac{x_2 + r_2}{x_1 + r_1}, \qquad r_i = \sqrt{x_i^2 + b^2} .\]
+
+If the model's own index $1/C$ is integrable along the straight path, which is assumed and not proven, its integral differs from the path's length plus this delay by at most $4\pi M^2/b$ \mk{CRY-1594}.
+
+\paragraph{Clocks, and the parameters of the expansion}
+Two clocks at rest at $r_1 \le r_2$ run in the ratio, exactly \mk{CRY-084},
+
+\[\frac{N(r_1)}{N(r_2)} = \frac{(2r_1 - M)(2r_2 + M)}{(2r_1 + M)(2r_2 - M)} .\]
+
+On $0 \le u \le \tfrac12$, $|N^2 - (1 - 4u + 8u^2)| \le 16u^3$ and $|\psi^4 - (1 + 4u)| \le 12u^2$, and $\beta = \gamma = 1$ are the only post-Newtonian parameters \cite{will2014} for which bounds of that form hold \mk{CRY-087}. This restates the clock and the ruler in another form \mk{CRY-646}; it is not a separate test.
+
+\paragraph{Newton's limit}
+For $0 \le M \le \rho$ the gradient of $\ln N$ is
+
+\[(\ln N)' = \frac{4M}{4\rho^2 - M^2} = \frac{M}{\rho^2} + \frac{M^3}{\rho^2\,(4\rho^2 - M^2)} ,\]
+
+and the motion law's coordinate acceleration of a body at rest is $N^2/\psi^4$ times it, $(M/\rho^2)(1 - 4M/\rho + \dots)$: Newton's $M/\rho^2$ at leading order (Lean) \mk{CRY-1594}.
+
+\paragraph{Orbits}
+For a bound orbit of eccentricity $0 \le e < 1$ and semi-latus rectum $p > (6 + 2e)M$, an orbit exists for all time, and $s = 1/R$ obeys, with $\ell$ the angular momentum per unit mass,
+
+\[s'' + s = \frac{M}{\ell^2} + 3M s^2 .\]
+
+Its perihelion advances per revolution by $\Delta\phi$ with
+
+\[0 \le \Delta\phi - \frac{6\pi M}{p} \le \frac{128\pi\,(M/p)^2}{\sqrt{1 - 2(3 + e)M/p}}\]
+
+\mk{CRY-144, CRY-753}: Einstein's value at leading order, with a remainder whose constant is loose; for $p \ge 9M$ the remainder is at most $384\pi\,(M/p)^2$.
+
+The advance follows from the motion law itself. Every solution of the four geodesic equations of the metric that is defined for all proper time, stays outside $\rho = M/2$, lies in a plane through the centre and has unit norm obeys the three first integrals,
+
+\[N^2\,\dot t = E, \qquad \rho^2\psi^4\,\dot\phi = \ell, \qquad -N^2\,\dot t^2 + \psi^4\big(\dot\rho^2 + \rho^2\dot\phi^2\big) = -1 ,\]
+
+with $E$ and $\ell$ its own conserved values, and so the orbit's equation and the advance above (Lean) \mk{CRY-1592}. And such an orbit exists: for every $M > 0$, $0 \le e < 1$ and $p > (6 + 2e)M$ a bound orbit is written down in closed form as a solution of the second-order equations for all proper time, in a plane, of unit norm, outside $\rho = M/2$, with areal radius running between $p/(1 + e)$ and $p/(1 - e)$ (Lean) \mk{CRY-1669}. So the advance $6\pi M/p$ is that of an orbit that exists.
+
+A body moves on a circle exactly when the areal radius is $R > 3M$, with $\ell^2 = M R^2/(R - 3M)$, and the circle is a minimum of the effective potential exactly when $R > 6M$. Light has its circle at $R = 3M$, where $N^2 = 1/3$; it is unstable, and its critical impact parameter is $3\sqrt3\,M$ \mk{CRY-823, CRY-789, CRY-752, CRY-1597}. Rays traced in the index from far away are captured below $b = 5.19615242\,M$, which is $\sqrt{27}\,M$ to $5.6\times10^{-10}$ (computed) \mk{CRY-1309}.
+
+\paragraph{The same tests for the join's metric}
+The statements above are about the metric with $M/(2\rho)$ written in. They carry over to the metric built from an excess. For a radial harmonic excess on all $\rho > 0$: light's circle at $R = 3M$, a maximum of its potential; a circular geodesic exactly when $R > 3M$, stable exactly beyond $6M$; and the bound orbit as a geodesic for all proper time, each through the agreement of the two metrics near every point with $\rho > M/2$ (Lean) \mk{CRY-1686}.
+
+For the join of the section 'From shares to the metric', where shares with $\alpha > 0$ beyond a radius $\rho_1$ have a radial harmonic excess there only, the same holds beyond $\rho_1$ (Lean) \mk{CRY-1702}:
+
+\begin{itemize}
+\item at every $\rho > \rho_1$ the clock is $(1 - M/2\rho)/(1 + M/2\rho)$, the ruler $(1 + M/2\rho)^2$, light's speed their quotient and the areal radius $\rho\,(1 + M/2\rho)^2$;
+\item light's potential has a stationary point exactly at areal radius $3M$, a maximum;
+\item a circular geodesic exists at $\rho_0 > \rho_1$ exactly when the areal radius exceeds $3M$, and it is stable exactly beyond $6M$;
+\item the bound orbit above satisfies the geodesic equations of this metric at every proper time at which it is beyond $\rho_1$, with the same norm, energy, angular momentum and areal radius.
+\end{itemize}
+That the orbit stays beyond $\rho_1$ is now a conclusion, not a condition at each time. A bound orbit of the shares' metric with $p > (6 + 2e)M$ that starts at its farthest point never comes nearer than its nearest point, areal radius $p/(1 + e)$, for all proper time: by the first integral and the cubic factor of the orbit's equation, $1/R$ cannot cross the band above $(1 + e)/p$. So the single hypothesis that this nearest point lies beyond $\rho_1$ replaces the hypothesis at every time, and the bound orbit is a geodesic of the join's metric throughout; $M = 1$, $\rho_1 = 1/2$, $p = 10$, $e = 1/2$ is a witness (Lean) \mk{CRY-1856}. Bending and delay are not restated for the excess's metric: as proven they are formulas in $M$.
+
+\paragraph{On the walk itself}
+The same tests were run on the walk, not only on the metric. With the two working rules, a place is a pair of bits on a link and the clock sits on the hop, so a visit takes $\omega/\alpha$ ticks for light too: the walk bends light by $2.0006$ times Newton's angle, gives the Shapiro factor 2, Newton's fall, the lapse's redshift and $1 + v^2$ for fast bodies (computed) \mk{CRY-639}; the perihelion is $0.99999$ of Einstein's when the counts live on the joins, and $7/6$ of it if the places along a link scattered too (computed) \mk{CRY-646}. With the speed $N/\psi^2$ put in, rays in the optical dispersion of the body-centred walk bend by $2.00$ times Newton's and keep Kepler's period to ten digits, but the three-dimensional unitary walk with whole delays bends outward \mk{CRY-1358}. Circular orbits are stable only with three directions of space: in $V = \ell^2/2r^2 - k/r^n$ a circle is stable exactly when $n < 2$, and with seven directions none is (Lean) \mk{CRY-988}.
+
+\paragraph{Heat in a static field}
+If thermal equilibrium means that a mode's weight, Boltzmann's or Planck's, is one function of the frequency it has far away, and the local frequency is the far one divided by the clock \mk{CRY-813}, then equilibrium holds exactly when the local temperature $\Theta$ satisfies Tolman's law \mk{CRY-111} \cite{tolman1930}:
+
+\[\Theta(x)\,N(x) = \Theta_\infty .\]
+
+The assumption stays in this section. The first section of the chapter on thermodynamics obtains the same law by hand from a definition of temperature for a crowd of counts, with the same clock and the static Hamiltonian taken as given \mk{CRY-858}.
+
+\paragraph{What is not shown}
+Deflection and delay are not carried to second order, the delay along the bent ray is not proven, and it is not shown that every ray with a given $b$ is the constructed one; bending and delay are not restated for the join's metric. Stability of the circles is that of the effective potential; nearby solutions are not followed. Orbits with $p \le (6 + 2e)M$ and the uniqueness of the bound orbit are not treated; that an orbit stays beyond $\rho_1$ is shown for bound orbits of bodies only, not for unbound orbits or light \mk{CRY-1856}. That a body follows the geodesic is added, not derived \mk{CRY-776}; how far the walk moves by this Hamiltonian is the subject of the section on the bridges.
+
+
+\paragraph{What is put in}
+The two working rules are put in: the ruler, by which a link holds $(2\omega)^2$ places (pairs of bits), and the clock on the hop, by which a visit takes $\omega/\alpha$ ticks, for light too. The counts live on the places where links join \mk{CRY-640}. The excess round a body at rest is harmonic, $U = M/\rho$ \mk{CRY-775}. A body moves by Hamilton's motion with $H = N\sqrt{m^2 + p^2/\psi^4}$, and light follows the ray of index $1/C$ \mk{CRY-776}. Thermal equilibrium in a static field means one weight as a function of the frequency seen far away \mk{CRY-813}. Still open: second-order deflection and delay, that every ray with a given $b$ is the constructed one, and deriving geodesic motion from the walk.

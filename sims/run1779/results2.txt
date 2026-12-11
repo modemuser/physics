@@ -1,0 +1,70 @@
+=== joining root by type, as a named root r^{+}_{jk} (T3=+1/2, Y=-1/2) or r^{-}_{jk} (T3=-1/2, Y=+1/2)
+  u ['12:r+12', '13:r+13', '14:r+14', '23:r+23', '24:r+24', '34:r+34']
+  nu ['12:r+12', '13:r+13', '14:r+14', '23:r+23', '24:r+24', '34:r+34']
+  d ['12:r-34', '13:r-24', '14:r-23', '23:r-14', '24:r-13', '34:r-12']
+  e ['12:r-34', '13:r-24', '14:r-23', '23:r-14', '24:r-13', '34:r-12']
+  uc ['12:r+12', '13:r+13', '14:r+14', '23:r+23', '24:r+24', '34:r+34']
+  nuc ['12:r+12', '13:r+13', '14:r+14', '23:r+23', '24:r+24', '34:r+34']
+  dc ['12:r-34', '13:r-24', '14:r-23', '23:r-14', '24:r-13', '34:r-12']
+  ec ['12:r-34', '13:r-24', '14:r-23', '23:r-14', '24:r-13', '34:r-12']
+  join root of u equals that of nu for all a!=b: True
+  join root of d equals that of e for all a!=b: True
+  join root of u equals that of nuc for all a!=b: True
+  join root of d equals that of dc for all a!=b: True
+  join root of e equals that of ec for all a!=b: True
+  join root of u equals that of uc for all a!=b: True
+  root a->b equals root b->a for all types: True
+  up-type (u,nu,uc,nuc) join {a,b} on pair {a,b}: True
+  down-type (d,e,dc,ec) join {a,b} on the COMPLEMENT pair: True
+  'uc' join root pair:  [(1, 2, (1, 2)), (1, 3, (1, 3)), (1, 4, (1, 4))] ... equals {a,b}: True
+
+=== relations inside a partition {ab|cd} ===
+  (1, 2) (3, 4) : <r+_12, r-_34> = 0 ; sum root? False diff root? False ; <r+_ab, r+_cd> = 0
+  (1, 3) (2, 4) : <r+_13, r-_24> = 0 ; sum root? False diff root? False ; <r+_ab, r+_cd> = 0
+  (1, 4) (2, 3) : <r+_14, r-_23> = 0 ; sum root? False diff root? False ; <r+_ab, r+_cd> = 0
+  pairings among all 12 neutral roots: set of values [-2, -1, 0, 1]
+
+=== P = s_7 s_8 carries the join roots with the copies ===
+  P(copy of e1) = copy of P(e1): True
+  P(join root for (type,a,b)) = join root for (type, P a, P b): True
+  P^3 = identity on roots: True  order of P on the 24 Higgs-shaped: ring {1,2}->{2,3}->{1,3}, {1,4}->{2,4}->{3,4}
+  Gram of r+_12,r+_23,r+_13: [[2, 1, 1], [1, 2, 1], [1, 1, 2]]
+  Gram of r-_{34},r-_{14},r-_{24} (the electron's sides): [[2, 1, 1], [1, 2, 1], [1, 1, 2]]
+  Gram of r+ on sides to the fourth {1,4},{2,4},{3,4}: [[2, 1, 1], [1, 2, 1], [1, 1, 2]]
+
+=== B continued: 256 orders ===
+pairs of the twenty at rest (Higgs pairs on 1..4 or neutrino pairs {0,k}) by order:
+    ((0, 1), (2, 3)) 32
+    ((0, 1), (2, 4)) 32
+    ((0, 1),) 32
+    ((0, 3), (1, 4)) 16
+    ((0, 4), (1, 3)) 16
+    ((0, 2), (1, 3)) 16
+    ((0, 2), (1, 4)) 16
+    ((0, 2),) 16
+    ((1, 2),) 16
+    ((3, 4),) 16
+    ((0, 4),) 8
+    ((0, 3),) 8
+    ((1, 4),) 8
+    ((1, 3),) 8
+    ((2, 4),) 8
+    ((2, 3),) 8
+f of r+ on pairs [(1, 2), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)] hub: (Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-2, 1), Fraction(-3, 1))
+f of r- hub: (Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1), Fraction(2, 1), Fraction(3, 1))
+orders with an f-pattern equal to the atlas's (-4,-3,-2,-2,-1,0) on r+ or r- : 8 [(1, 1, 1, -1, -1, -1, -1, 1), (1, 1, -1, 1, 1, 1, 1, -1), (1, -1, 1, -1, -1, -1, -1, 1), (1, -1, -1, 1, 1, 1, 1, -1)]
+distinct r+ patterns over 256 orders: 48
+    (Fraction(-3, 1), Fraction(-2, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1)) 8
+    (Fraction(-3, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(-2, 1), Fraction(-1, 1), Fraction(1, 1)) 8
+    (Fraction(-1, 1), Fraction(-3, 1), Fraction(0, 1), Fraction(-2, 1), Fraction(1, 1), Fraction(-1, 1)) 8
+    (Fraction(-1, 1), Fraction(-2, 1), Fraction(1, 1), Fraction(-3, 1), Fraction(0, 1), Fraction(-1, 1)) 8
+    (Fraction(-1, 1), Fraction(0, 1), Fraction(-3, 1), Fraction(1, 1), Fraction(-2, 1), Fraction(-1, 1)) 8
+    (Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1), Fraction(2, 1), Fraction(3, 1)) 8
+    (Fraction(-1, 1), Fraction(1, 1), Fraction(-2, 1), Fraction(0, 1), Fraction(-3, 1), Fraction(-1, 1)) 8
+    (Fraction(-1, 1), Fraction(1, 1), Fraction(2, 1), Fraction(0, 1), Fraction(1, 1), Fraction(3, 1)) 8
+    (Fraction(1, 1), Fraction(-1, 1), Fraction(-2, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-3, 1)) 8
+    (Fraction(1, 1), Fraction(-1, 1), Fraction(2, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1)) 8
+    (Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-2, 1), Fraction(-3, 1)) 8
+    (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(-1, 1), Fraction(2, 1), Fraction(1, 1)) 8
+atlas-like order (1, 1, 1, -1, -1, -1, -1, 1) b= (Fraction(-3, 1), Fraction(-9, 1), Fraction(-8, 1), Fraction(-15, 1), Fraction(-10, 1), Fraction(-6, 1), Fraction(-3, 1), Fraction(-1, 1)) f(r+)= (Fraction(-4, 1), Fraction(-3, 1), Fraction(-2, 1), Fraction(-2, 1), Fraction(-1, 1), Fraction(0, 1)) f(r-)= (Fraction(4, 1), Fraction(3, 1), Fraction(2, 1), Fraction(2, 1), Fraction(1, 1), Fraction(0, 1))
+atlas-like order (1, 1, -1, 1, 1, 1, 1, -1) b= (Fraction(7, 1), Fraction(9, 1), Fraction(12, 1), Fraction(15, 1), Fraction(10, 1), Fraction(6, 1), Fraction(3, 1), Fraction(1, 1)) f(r+)= (Fraction(4, 1), Fraction(3, 1), Fraction(2, 1), Fraction(2, 1), Fraction(1, 1), Fraction(0, 1)) f(r-)= (Fraction(-4, 1), Fraction(-3, 1), Fraction(-2, 1), Fraction(-2, 1), Fraction(-1, 1), Fraction(0, 1))

@@ -1,0 +1,29 @@
+# Private companion repository & local assistant entry point
+private/
+CLAUDE.local.md
+
+# The papers' PDFs: built by CI (job papers), attached to releases, served on the site
+/paper/*.pdf
+/paper/version.tex
+
+# The migration program (it holds the owner's address, private file names and the unscrubbed wording):
+# it lives with the private companion, never in the public history
+tools/migrate/
+
+# Lean / Python caches & build artifacts
+.lake/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# The web site: every generated page (the web papers, the spine, the map, the crystal, claims/), assembled
+# by tools/build_site.sh exactly as GitHub Pages serves it; CI's site job builds and uploads it
+/site/
+
+# LaTeX build outputs
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc

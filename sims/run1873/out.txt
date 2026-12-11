@@ -1,0 +1,341 @@
+run 1873: linear (|<a,c>|) and quadratic (a^T K a) mass forms on roots; exact. Reading A and B.
+Counts: A matter roots 100 (Q, u^c, d^c, L, e^c), Higgs-type 40, triples a+b+h=0: 360 (neutral h: 180); B matter (M_PLUS, four copies) 64, Higgs_10_6 24, triples 192 (neutral h 96); gluon roots A 6 B 6
+A linear functional f in Q^8 is the value of m-before-absolute-value on the simple roots: f(a) = a.f, c = C^-1 f, so <a,c> = f(a). A triple (a,b,h): |f(a)|=|f(b)| iff f(h)=0 or f(a-b)=0.
+
+== 1/2. LINEAR: maximal families of c (union over the sign choices of every triple); dims by scenario
+  [A all 360 triples | no colour condition] triples 360, distinct constraints 360: 1 maximal family, dims [(2, 1)]
+  [A all 360 triples | gluon-orth] triples 360, distinct constraints 360: 0 maximal families, dims []
+  [A all 360 triples | gluon+W-orth] triples 360, distinct constraints 360: 0 maximal families, dims []
+  [A neutral-h (the 180 mass terms) | no colour condition] triples 180, distinct constraints 180: 1 maximal family, dims [(3, 1)]
+  [A neutral-h (the 180 mass terms) | gluon-orth] triples 180, distinct constraints 180: 1 maximal family, dims [(1, 1)]
+  [A neutral-h (the 180 mass terms) | gluon+W-orth] triples 180, distinct constraints 180: 0 maximal families, dims []
+  [A one link (3, 4) | no colour condition] triples 18, distinct constraints 18: 2 maximal families, dims [(1, 1), (7, 1)]
+  [A one link (3, 4) | gluon-orth] triples 18, distinct constraints 18: 2 maximal families, dims [(1, 1), (5, 1)]
+  [A one link (3, 4) | gluon+W-orth] triples 18, distinct constraints 18: 1 maximal family, dims [(4, 1)]
+  [A one link (0, 1) | no colour condition] triples 18, distinct constraints 18: 2 maximal families, dims [(1, 1), (7, 1)]
+  [A one link (0, 1) | gluon-orth] triples 18, distinct constraints 18: 2 maximal families, dims [(1, 1), (5, 1)]
+  [A one link (0, 1) | gluon+W-orth] triples 18, distinct constraints 18: 1 maximal family, dims [(4, 1)]
+  [A one link (0, 2) | no colour condition] triples 18, distinct constraints 18: 2 maximal families, dims [(1, 1), (7, 1)]
+  [A one link (0, 2) | gluon-orth] triples 18, distinct constraints 18: 2 maximal families, dims [(1, 1), (5, 1)]
+  [A one link (0, 2) | gluon+W-orth] triples 18, distinct constraints 18: 1 maximal family, dims [(4, 1)]
+  [A one link (1, 2) | no colour condition] triples 18, distinct constraints 18: 2 maximal families, dims [(1, 1), (7, 1)]
+  [A one link (1, 2) | gluon-orth] triples 18, distinct constraints 18: 2 maximal families, dims [(1, 1), (5, 1)]
+  [A one link (1, 2) | gluon+W-orth] triples 18, distinct constraints 18: 1 maximal family, dims [(4, 1)]
+  [A triangle {0,1,2} | no colour condition] triples 54, distinct constraints 54: 1 maximal family, dims [(5, 1)]
+  [A triangle {0,1,2} | gluon-orth] triples 54, distinct constraints 54: 1 maximal family, dims [(3, 1)]
+  [A triangle {0,1,2} | gluon+W-orth] triples 54, distinct constraints 54: 1 maximal family, dims [(2, 1)]
+  [A triangle+{3,4} | no colour condition] triples 72, distinct constraints 72: 2 maximal families, dims [(1, 1), (4, 1)]
+  [A triangle+{3,4} | gluon-orth] triples 72, distinct constraints 72: 2 maximal families, dims [(1, 1), (2, 1)]
+  [A triangle+{3,4} | gluon+W-orth] triples 72, distinct constraints 72: 1 maximal family, dims [(1, 1)]
+  [B all 192 triples | no colour condition] triples 192, distinct constraints 192: 6 maximal families, dims [(1, 5), (3, 1)]
+  [B all 192 triples | gluon-orth] triples 192, distinct constraints 192: 6 maximal families, dims [(1, 6)]
+  [B all 192 triples | gluon+W-orth] triples 192, distinct constraints 192: 4 maximal families, dims [(1, 4)]
+  [B neutral-h (96) | no colour condition] triples 96, distinct constraints 96: 5 maximal families, dims [(1, 4), (4, 1)]
+  [B neutral-h (96) | gluon-orth] triples 96, distinct constraints 96: 5 maximal families, dims [(1, 4), (2, 1)]
+  [B neutral-h (96) | gluon+W-orth] triples 96, distinct constraints 96: 4 maximal families, dims [(1, 4)]
+  [B one link copies (1, 2) | no colour condition] triples 16, distinct constraints 16: 2 maximal families, dims [(3, 1), (6, 1)]
+  [B one link copies (1, 2) | gluon-orth] triples 16, distinct constraints 16: 2 maximal families, dims [(3, 1), (4, 1)]
+  [B one link copies (1, 2) | gluon+W-orth] triples 16, distinct constraints 16: 2 maximal families, dims [(2, 1), (3, 1)]
+  [B one link copies (1, 3) | no colour condition] triples 16, distinct constraints 16: 2 maximal families, dims [(3, 1), (6, 1)]
+  [B one link copies (1, 3) | gluon-orth] triples 16, distinct constraints 16: 2 maximal families, dims [(3, 1), (4, 1)]
+  [B one link copies (1, 3) | gluon+W-orth] triples 16, distinct constraints 16: 2 maximal families, dims [(2, 1), (3, 1)]
+  [B one link copies (1, 4) | no colour condition] triples 16, distinct constraints 16: 2 maximal families, dims [(3, 1), (6, 1)]
+  [B one link copies (1, 4) | gluon-orth] triples 16, distinct constraints 16: 2 maximal families, dims [(3, 1), (4, 1)]
+  [B one link copies (1, 4) | gluon+W-orth] triples 16, distinct constraints 16: 2 maximal families, dims [(2, 1), (3, 1)]
+  [B one link copies (2, 3) | no colour condition] triples 16, distinct constraints 16: 2 maximal families, dims [(3, 1), (6, 1)]
+  [B one link copies (2, 3) | gluon-orth] triples 16, distinct constraints 16: 2 maximal families, dims [(3, 1), (4, 1)]
+  [B one link copies (2, 3) | gluon+W-orth] triples 16, distinct constraints 16: 2 maximal families, dims [(2, 1), (3, 1)]
+  [B one link copies (2, 4) | no colour condition] triples 16, distinct constraints 16: 2 maximal families, dims [(3, 1), (6, 1)]
+  [B one link copies (2, 4) | gluon-orth] triples 16, distinct constraints 16: 2 maximal families, dims [(3, 1), (4, 1)]
+  [B one link copies (2, 4) | gluon+W-orth] triples 16, distinct constraints 16: 2 maximal families, dims [(2, 1), (3, 1)]
+  [B one link copies (3, 4) | no colour condition] triples 16, distinct constraints 16: 2 maximal families, dims [(3, 1), (6, 1)]
+  [B one link copies (3, 4) | gluon-orth] triples 16, distinct constraints 16: 2 maximal families, dims [(3, 1), (4, 1)]
+  [B one link copies (3, 4) | gluon+W-orth] triples 16, distinct constraints 16: 2 maximal families, dims [(2, 1), (3, 1)]
+  [B triangle copies 1-3 | no colour condition] triples 48, distinct constraints 48: 5 maximal families, dims [(1, 3), (2, 1), (4, 1)]
+  [B triangle copies 1-3 | gluon-orth] triples 48, distinct constraints 48: 5 maximal families, dims [(1, 3), (2, 2)]
+  [B triangle copies 1-3 | gluon+W-orth] triples 48, distinct constraints 48: 5 maximal families, dims [(1, 5)]
+
+  Reading B: how the gluon-orthogonal families of the 96 neutral-h triples sit against the three copy directions (f = e6, e7, e8: mass depends on the copy only)
+     family dim 2, contained in the copy directions: False; dimension of its meet with them: 0
+     family dim 1, contained in the copy directions: True; dimension of its meet with them: 1
+     family dim 1, contained in the copy directions: True; dimension of its meet with them: 1
+     family dim 1, contained in the copy directions: True; dimension of its meet with them: 1
+     family dim 1, contained in the copy directions: False; dimension of its meet with them: 0
+
+== patterns (gluon-orth families; f(a) as a vector over the family's basis, mass = |.| times the parameters; * = root in no triple of the scenario)
+   -- A all ten links dim 1
+      up pairs: 1 distinct |f| forms, 0 massless, rank of forms 1
+      down pairs: 1 distinct |f| forms, 0 massless, rank of forms 1
+      lept pairs: 1 distinct |f| forms, 0 massless, rank of forms 1
+      ten at place 0: Qu: ['(1)']; Qd: ['(1/2)']; uc: ['(1)']; ec: ['(3/2)']
+      ten at place 1: Qu: ['(1)']; Qd: ['(1/2)']; uc: ['(1)']; ec: ['(3/2)']
+      ten at place 2: Qu: ['(1)']; Qd: ['(1/2)']; uc: ['(1)']; ec: ['(3/2)']
+      ten at place 3: Qu: ['(1)']; Qd: ['(1/2)']; uc: ['(1)']; ec: ['(3/2)']
+      ten at place 4: Qu: ['(1)']; Qd: ['(1/2)']; uc: ['(1)']; ec: ['(3/2)']
+   -- A one link (3,4) dim 5
+      up pairs: 2 distinct |f| forms, 0 massless, rank of forms 2
+      down pairs: 3 distinct |f| forms, 0 massless, rank of forms 3
+      lept pairs: 3 distinct |f| forms, 0 massless, rank of forms 3
+      ten at place 0: Qu(not in a triple): ['(1, 1, 0, 0, 1)']; Qd: ['(0, 0, 0, 1, 0)']; uc(not in a triple): ['(1, 2, -1, -1, 1)']; ec: ['(0, 1, -1, -2, 0)']
+      ten at place 1: Qu(not in a triple): ['(0, 0, 1, 0, 0)']; Qd: ['(1, 1, -1, -1, 1)']; uc(not in a triple): ['(0, 1, 0, -1, 0)']; ec: ['(1, 2, -2, -2, 1)']
+      ten at place 2: Qu(not in a triple): ['(1, 1, -1, -2, 1)']; Qd: ['(0, 0, 1, 1, 0)']; uc(not in a triple): ['(1, 2, -2, -3, 1)']; ec: ['(0, 1, 0, 0, 0)']
+      ten at place 3: Qu: ['(0, 1, -1, -1, 1)']; Qd(not in a triple): ['(1, 2, -1, -2, 2)']; uc: ['(0, 0, 0, 0, 1)']; ec(not in a triple): ['(1, 3, -2, -3, 2)']
+      ten at place 4: Qu: ['(0, 0, 0, 0, 1)']; Qd(not in a triple): ['(1, 1, 0, -1, 0)']; uc: ['(0, 1, -1, -1, 1)']; ec(not in a triple): ['(1, 2, -1, -2, 0)']
+   -- A one link (3,4) dim 1
+      up pairs: 1 distinct |f| forms, 0 massless, rank of forms 1
+      down pairs: 1 distinct |f| forms, 0 massless, rank of forms 1
+      lept pairs: 1 distinct |f| forms, 0 massless, rank of forms 1
+      ten at place 0: Qu(not in a triple): ['(0)']; Qd: ['(1)']; uc(not in a triple): ['(0)']; ec: ['(1)']
+      ten at place 1: Qu(not in a triple): ['(0)']; Qd: ['(1)']; uc(not in a triple): ['(0)']; ec: ['(1)']
+      ten at place 2: Qu(not in a triple): ['(0)']; Qd: ['(1)']; uc(not in a triple): ['(0)']; ec: ['(1)']
+      ten at place 3: Qu: ['(1)']; Qd(not in a triple): ['(0)']; uc: ['(1)']; ec(not in a triple): ['(0)']
+      ten at place 4: Qu: ['(1)']; Qd(not in a triple): ['(0)']; uc: ['(1)']; ec(not in a triple): ['(0)']
+   -- A triangle {0,1,2} dim 3
+      up pairs: 1 distinct |f| forms, 0 massless, rank of forms 1
+      down pairs: 3 distinct |f| forms, 0 massless, rank of forms 3
+      lept pairs: 3 distinct |f| forms, 0 massless, rank of forms 3
+      ten at place 0: Qu: ['(1, 0, 0)']; Qd: ['(0, 1, 0)']; uc: ['(1, 0, 0)']; ec: ['(2, 1, 0)']
+      ten at place 1: Qu: ['(1, 0, 0)']; Qd: ['(0, 1, 0)']; uc: ['(1, 0, 0)']; ec: ['(2, 1, 0)']
+      ten at place 2: Qu: ['(1, 0, 0)']; Qd: ['(0, 1, 0)']; uc: ['(1, 0, 0)']; ec: ['(2, 1, 0)']
+      ten at place 3: Qu(not in a triple): ['(1, -2, -1)']; Qd: ['(0, 1, 1)']; uc(not in a triple): ['(1, 2, 1)']; ec: ['(2, -1, -1)']
+      ten at place 4: Qu(not in a triple): ['(0, 0, 1)']; Qd: ['(1, -1, -1)']; uc(not in a triple): ['(2, 0, -1)']; ec: ['(1, 1, 1)']
+   -- A triangle+{3,4} dim 2
+      up pairs: 3 distinct |f| forms, 0 massless, rank of forms 2
+      down pairs: 3 distinct |f| forms, 0 massless, rank of forms 2
+      lept pairs: 3 distinct |f| forms, 0 massless, rank of forms 2
+      ten at place 0: Qu: ['(2, 0)']; Qd: ['(1, 0)']; uc: ['(2, 0)']; ec: ['(3, 0)']
+      ten at place 1: Qu: ['(2, 0)']; Qd: ['(1, 0)']; uc: ['(2, 0)']; ec: ['(3, 0)']
+      ten at place 2: Qu: ['(2, 0)']; Qd: ['(1, 0)']; uc: ['(2, 0)']; ec: ['(3, 0)']
+      ten at place 3: Qu: ['(4, 1)']; Qd: ['(1, 1)']; uc: ['(0, 1)']; ec: ['(5, 1)']
+      ten at place 4: Qu: ['(0, 1)']; Qd: ['(3, 1)']; uc: ['(4, 1)']; ec: ['(1, -1)']
+   -- A triangle+{3,4} dim 1
+      up pairs: 2 distinct |f| forms, 1 massless, rank of forms 1
+      down pairs: 2 distinct |f| forms, 1 massless, rank of forms 1
+      lept pairs: 2 distinct |f| forms, 1 massless, rank of forms 1
+      ten at place 0: Qu: ['(0)']; Qd: ['(1)']; uc: ['(0)']; ec: ['(1)']
+      ten at place 1: Qu: ['(0)']; Qd: ['(1)']; uc: ['(0)']; ec: ['(1)']
+      ten at place 2: Qu: ['(0)']; Qd: ['(1)']; uc: ['(0)']; ec: ['(1)']
+      ten at place 3: Qu: ['(1)']; Qd: ['(0)']; uc: ['(1)']; ec: ['(0)']
+      ten at place 4: Qu: ['(1)']; Qd: ['(0)']; uc: ['(1)']; ec: ['(0)']
+   -- B all six links dim 2
+      pairs (a,b) with different |f| forms: 0 of 4 distinct; massless pairs (both 0): 0
+      copy 1: u:(2/3, 1/3)  d:(1/3, -1/3)  e:(1, 1)  nu:(0, 1)  u^c:(2/3, 1/3)  d^c:(1/3, -1/3)  e^c:(1, 1)  nu^c:(0, 1)
+      copy 2: u:(2/3, 1/3)  d:(1/3, -1/3)  e:(1, 1)  nu:(0, 1)  u^c:(2/3, 1/3)  d^c:(1/3, -1/3)  e^c:(1, 1)  nu^c:(0, 1)
+      copy 3: u:(2/3, 1/3)  d:(1/3, -1/3)  e:(1, 1)  nu:(0, 1)  u^c:(2/3, 1/3)  d^c:(1/3, -1/3)  e^c:(1, 1)  nu^c:(0, 1)
+      copy 4: u:(2/3, 1/3)  d:(1/3, -1/3)  e:(1, 1)  nu:(0, 1)  u^c:(2/3, 1/3)  d^c:(1/3, -1/3)  e^c:(1, 1)  nu^c:(0, 1)
+   -- B all six links dim 1
+      pairs (a,b) with different |f| forms: 0 of 1 distinct; massless pairs (both 0): 0
+      copy 1: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 2: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 3: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 4: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+   -- B all six links dim 1
+      pairs (a,b) with different |f| forms: 0 of 1 distinct; massless pairs (both 0): 0
+      copy 1: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 2: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 3: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 4: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+   -- B all six links dim 1
+      pairs (a,b) with different |f| forms: 0 of 1 distinct; massless pairs (both 0): 0
+      copy 1: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 2: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 3: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 4: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+   -- B all six links dim 1
+      pairs (a,b) with different |f| forms: 0 of 1 distinct; massless pairs (both 0): 0
+      copy 1: u:(1)  d:(1)  e:(1)  nu:(1)  u^c:(1)  d^c:(1)  e^c:(1)  nu^c:(1)
+      copy 2: u:(1)  d:(1)  e:(1)  nu:(1)  u^c:(1)  d^c:(1)  e^c:(1)  nu^c:(1)
+      copy 3: u:(1)  d:(1)  e:(1)  nu:(1)  u^c:(1)  d^c:(1)  e^c:(1)  nu^c:(1)
+      copy 4: u:(1)  d:(1)  e:(1)  nu:(1)  u^c:(1)  d^c:(1)  e^c:(1)  nu^c:(1)
+   -- B one link (1,2) dim 4
+      pairs (a,b) with different |f| forms: 0 of 8 distinct; massless pairs (both 0): 0
+      copy 1: u:(2/3, 1/3, -1/3, 0)  d:(1/3, -1/3, 1/3, 0)  e:(1, 1, 1, 0)  nu:(0, 1, 1, 0)  u^c:(2/3, 1/3, 2/3, 0)  d^c:(1/3, -1/3, -2/3, 0)  e^c:(1, 1, 0, 0)  nu^c:(0, 1, 0, 0)
+      copy 2: u:(2/3, 1/3, 2/3, 0)  d:(1/3, -1/3, -2/3, 0)  e:(1, 1, 0, 0)  nu:(0, 1, 0, 0)  u^c:(2/3, 1/3, -1/3, 0)  d^c:(1/3, -1/3, 1/3, 0)  e^c:(1, 1, 1, 0)  nu^c:(0, 1, 1, 0)
+      copy 3: u*:(2/3, 1/3, 2/3, 1)  d*:(1/3, -1/3, -2/3, -1)  e*:(1, 1, 0, -1)  nu*:(0, 1, 0, -1)  u^c*:(2/3, 1/3, -1/3, -1)  d^c*:(1/3, -1/3, 1/3, 1)  e^c*:(1, 1, 1, 1)  nu^c*:(0, 1, 1, 1)
+      copy 4: u*:(2/3, 1/3, -1/3, -1)  d*:(1/3, -1/3, 1/3, 1)  e*:(1, 1, 1, 1)  nu*:(0, 1, 1, 1)  u^c*:(2/3, 1/3, 2/3, 1)  d^c*:(1/3, -1/3, -2/3, -1)  e^c*:(1, 1, 0, -1)  nu^c*:(0, 1, 0, -1)
+   -- B one link (1,2) dim 3
+      pairs (a,b) with different |f| forms: 0 of 2 distinct; massless pairs (both 0): 0
+      copy 1: u:(0, 1, 0)  d:(1, 1, 0)  e:(1, 1, 0)  nu:(0, 1, 0)  u^c:(0, 1, 0)  d^c:(1, 1, 0)  e^c:(1, 1, 0)  nu^c:(0, 1, 0)
+      copy 2: u:(0, 1, 0)  d:(1, 1, 0)  e:(1, 1, 0)  nu:(0, 1, 0)  u^c:(0, 1, 0)  d^c:(1, 1, 0)  e^c:(1, 1, 0)  nu^c:(0, 1, 0)
+      copy 3: u*:(0, 1, 1)  d*:(1, 1, 1)  e*:(1, 1, 1)  nu*:(0, 1, 1)  u^c*:(0, 1, 1)  d^c*:(1, 1, 1)  e^c*:(1, 1, 1)  nu^c*:(0, 1, 1)
+      copy 4: u*:(2, 3, 1)  d*:(1, 3, 1)  e*:(1, 3, 1)  nu*:(2, 3, 1)  u^c*:(2, 3, 1)  d^c*:(1, 3, 1)  e^c*:(1, 3, 1)  nu^c*:(2, 3, 1)
+   -- B triangle copies 1-3 dim 2
+      pairs (a,b) with different |f| forms: 0 of 2 distinct; massless pairs (both 0): 0
+      copy 1: u:(0, 1)  d:(1, 1)  e:(1, 1)  nu:(0, 1)  u^c:(0, 1)  d^c:(1, 1)  e^c:(1, 1)  nu^c:(0, 1)
+      copy 2: u:(0, 1)  d:(1, 1)  e:(1, 1)  nu:(0, 1)  u^c:(0, 1)  d^c:(1, 1)  e^c:(1, 1)  nu^c:(0, 1)
+      copy 3: u:(0, 1)  d:(1, 1)  e:(1, 1)  nu:(0, 1)  u^c:(0, 1)  d^c:(1, 1)  e^c:(1, 1)  nu^c:(0, 1)
+      copy 4: u*:(2, 3)  d*:(1, 3)  e*:(1, 3)  nu*:(2, 3)  u^c*:(2, 3)  d^c*:(1, 3)  e^c*:(1, 3)  nu^c*:(2, 3)
+   -- B triangle copies 1-3 dim 2
+      pairs (a,b) with different |f| forms: 0 of 4 distinct; massless pairs (both 0): 0
+      copy 1: u:(2/3, 1/3)  d:(1/3, -1/3)  e:(1, 1)  nu:(0, 1)  u^c:(2/3, 1/3)  d^c:(1/3, -1/3)  e^c:(1, 1)  nu^c:(0, 1)
+      copy 2: u:(2/3, 1/3)  d:(1/3, -1/3)  e:(1, 1)  nu:(0, 1)  u^c:(2/3, 1/3)  d^c:(1/3, -1/3)  e^c:(1, 1)  nu^c:(0, 1)
+      copy 3: u:(2/3, 1/3)  d:(1/3, -1/3)  e:(1, 1)  nu:(0, 1)  u^c:(2/3, 1/3)  d^c:(1/3, -1/3)  e^c:(1, 1)  nu^c:(0, 1)
+      copy 4: u*:(2/3, 1/3)  d*:(1/3, -1/3)  e*:(1, 1)  nu*:(0, 1)  u^c*:(2/3, 1/3)  d^c*:(1/3, -1/3)  e^c*:(1, 1)  nu^c*:(0, 1)
+   -- B triangle copies 1-3 dim 1
+      pairs (a,b) with different |f| forms: 0 of 1 distinct; massless pairs (both 0): 0
+      copy 1: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 2: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 3: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 4: u*:(1/2)  d*:(1/2)  e*:(1/2)  nu*:(1/2)  u^c*:(1/2)  d^c*:(1/2)  e^c*:(1/2)  nu^c*:(1/2)
+   -- B triangle copies 1-3 dim 1
+      pairs (a,b) with different |f| forms: 0 of 1 distinct; massless pairs (both 0): 0
+      copy 1: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 2: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 3: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 4: u*:(1/2)  d*:(1/2)  e*:(1/2)  nu*:(1/2)  u^c*:(1/2)  d^c*:(1/2)  e^c*:(1/2)  nu^c*:(1/2)
+   -- B triangle copies 1-3 dim 1
+      pairs (a,b) with different |f| forms: 0 of 1 distinct; massless pairs (both 0): 0
+      copy 1: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 2: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 3: u:(1/2)  d:(1/2)  e:(1/2)  nu:(1/2)  u^c:(1/2)  d^c:(1/2)  e^c:(1/2)  nu^c:(1/2)
+      copy 4: u*:(1/2)  d*:(1/2)  e*:(1/2)  nu*:(1/2)  u^c*:(1/2)  d^c*:(1/2)  e^c*:(1/2)  nu^c*:(1/2)
+
+== scan: all 1023 non-empty sets of the ten links (reading A), gluon-orthogonal families; best case of the number of distinct nonzero |f| forms per type
+  link sets with a gluon-orthogonal family: 1023 of 1023; max distinct nonzero mass forms: {'up': 4, 'down': 5, 'lept': 5}; (set, dim, counts) with at least 3 distinct masses in each of up, down, lepton: 55 cases [(20, 4, {'up': 4, 'down': 5, 'lept': 5}), (24, 4, {'up': 4, 'down': 5, 'lept': 5}), (28, 3, {'up': 4, 'down': 4, 'lept': 4}), (34, 4, {'up': 4, 'down': 5, 'lept': 5}), (40, 4, {'up': 4, 'down': 5, 'lept': 5})]
+
+== 3. QUADRATIC: m^2(a) = a^T K a, K symmetric 8x8 (36 numbers): the equalities m^2(a) = m^2(b) are linear in K
+  [A all 360] triples 360, colour groups 0: solution space of K has dimension 4 of 36; roots with m^2 forced 0: 0 of 100; forced-equal classes among the rest: 4; K = Cartan matrix (all m^2 = 2) is a solution: True
+  [A all 360 + colour] triples 360, colour groups 25: solution space of K has dimension 2 of 36; roots with m^2 forced 0: 0 of 100; forced-equal classes among the rest: 2; K = Cartan matrix (all m^2 = 2) is a solution: True
+  [A neutral 180] triples 180, colour groups 0: solution space of K has dimension 7 of 36; roots with m^2 forced 0: 0 of 100; forced-equal classes among the rest: 8; K = Cartan matrix (all m^2 = 2) is a solution: True
+  [A neutral + colour] triples 180, colour groups 25: solution space of K has dimension 3 of 36; roots with m^2 forced 0: 0 of 100; forced-equal classes among the rest: 4; K = Cartan matrix (all m^2 = 2) is a solution: True
+  [A link (3,4)] triples 18, colour groups 0: solution space of K has dimension 29 of 36; roots with m^2 forced 0: 0 of 100; forced-equal classes among the rest: 82; K = Cartan matrix (all m^2 = 2) is a solution: True
+  [A link (3,4) + colour] triples 18, colour groups 25: solution space of K has dimension 17 of 36; roots with m^2 forced 0: 0 of 100; forced-equal classes among the rest: 42; K = Cartan matrix (all m^2 = 2) is a solution: True
+  [A triangle] triples 54, colour groups 25: solution space of K has dimension 8 of 36; roots with m^2 forced 0: 0 of 100; forced-equal classes among the rest: 17; K = Cartan matrix (all m^2 = 2) is a solution: True
+  [B all 192] triples 192, colour groups 0: solution space of K has dimension 11 of 36; roots with m^2 forced 0: 0 of 64; forced-equal classes among the rest: 4; K = Cartan matrix (all m^2 = 2) is a solution: True
+  [B neutral 96] triples 96, colour groups 0: solution space of K has dimension 14 of 36; roots with m^2 forced 0: 0 of 64; forced-equal classes among the rest: 8; K = Cartan matrix (all m^2 = 2) is a solution: True
+  [B neutral + colour] triples 96, colour groups 16: solution space of K has dimension 10 of 36; roots with m^2 forced 0: 0 of 64; forced-equal classes among the rest: 4; K = Cartan matrix (all m^2 = 2) is a solution: True
+  [B link (1,2) + colour] triples 16, colour groups 16: solution space of K has dimension 18 of 36; roots with m^2 forced 0: 0 of 64; forced-equal classes among the rest: 24; K = Cartan matrix (all m^2 = 2) is a solution: True
+  [B triangle + colour] triples 48, colour groups 16: solution space of K has dimension 12 of 36; roots with m^2 forced 0: 0 of 64; forced-equal classes among the rest: 8; K = Cartan matrix (all m^2 = 2) is a solution: True
+  detail, reading A, neutral triples + colour: forced-zero roots by kind: {}
+  m^2(Q_d,p)=m^2(e^c,p) forced: [False, False, False, False, False] ; m^2(Q_u,p)=m^2(u^c,p) forced: [True, True, True, True, True] ; Q_u,p = Q_d,p forced: [False, False, False, False, False] ; place 0 vs place 1 (Q_d) forced: True
+
+== 4. THE LATTICE'S OWN STATEMENT: vector a + p of E12 (a in E8's lattice, p in M with Gram 0 on the diagonal, -1 off it: p.p = -2 sum_{i<j} x_i x_j), norm 2 <=> p.p = 2 - a.a, m^2 = -p.p = a.a - 2
+  reading A: mass pairs (a,b) with a+b+h=0 (360): a.b = {-1: 360}; |a+b|^2 = |h|^2 = 2 (a root, p null, m^2 = 0); |a-b|^2 = 2+2+2 = 6 (m^2 = 4)
+  reading B: mass pairs (a,b) with a+b+h=0 (192): a.b = {-1: 192}; |a+b|^2 = |h|^2 = 2 (a root, p null, m^2 = 0); |a-b|^2 = 2+2+2 = 6 (m^2 = 4)
+  p in M with small coordinates: p.p = -2 j exists for every j >= 1 (counts for |x_i| <= 3): {-8: 12, -6: 80, -4: 72, -2: 108, 0: 73}
+  reading A, 40 sampled neutral mass pairs: (state, norm in E8, needed p.p, p exists with |x_i|<=3, some a+p is a real root of E12): count {('a+b', 2, 0, True, True): 45, ('a-b', 6, -4, True, True): 45}
+  reading B, 40 sampled neutral mass pairs: (state, norm in E8, needed p.p, p exists with |x_i|<=3, some a+p is a real root of E12): count {('a+b', 2, 0, True, True): 48, ('a-b', 6, -4, True, True): 48}
+  sums of two roots with norm 4 (e1.e2 = 0; sample): (e1.e2, # of the p with p.p=-2, |x|<=3, that give a real root, # candidates): count {(0, 12, 108): 740}
+  E8 lattice: a.a = 0 only for a = 0 (p.p = 2: the space-like A3 roots, no charge); a root: a.a = 2 (p null); norm 4: 2160 vectors, 6: 6720, 8: 17520 (CRY-645), m^2 = a.a - 2 = 2, 4, 6
+
+time 92 s
+
+== 6. candidates (31): the structure's own vectors as c
+(i) triples passed |f(a)|=|f(b)|  [A: all360, neutral180, link{3,4} (18), triangle{012} (54) | B: all192, neutral96, link(1,2) (16), triangle 1-3 (48)]; massless counts (f=0 among the 240 roots); colour constancy (groups with equal |f|, of 25 A / 16 B groups)
+  b (tick, b_A)      A [0, 0, 0, 0]  colours 25/25 | B [38, 16, 0, 8] colours 0/16 | zero f: 28 of 240 | passes whole: []
+  omega_4            A [72, 34, 18, 6]  colours 0/25 | B [0, 0, 0, 0] colours 16/16 | zero f: 28 of 240 | passes whole: ['link34']
+  theta              A [180, 72, 18, 0]  colours 0/25 | B [64, 32, 16, 16] colours 16/16 | zero f: 126 of 240 | passes whole: ['link34', 'link12']
+  gamma_0            A [180, 0, 0, 0]  colours 0/25 | B [96, 48, 8, 24] colours 16/16 | zero f: 126 of 240 | passes whole: []
+  v = W^-1 theta     A [180, 108, 18, 18]  colours 0/25 | B [96, 48, 8, 24] colours 0/16 | zero f: 126 of 240 | passes whole: ['link34']
+  rho (f=1,..,1)     A [2, 2, 0, 1]  colours 0/25 | B [6, 2, 0, 2] colours 0/16 | zero f: 0 of 240 | passes whole: []
+  coweight w_1       A [170, 62, 18, 8]  colours 0/25 | B [0, 0, 0, 0] colours 0/16 | zero f: 84 of 240 | passes whole: ['link34']
+  coweight w_2       A [96, 37, 18, 5]  colours 0/25 | B [36, 18, 6, 18] colours 16/16 | zero f: 56 of 240 | passes whole: ['link34']
+  coweight w_3       A [115, 51, 18, 8]  colours 0/25 | B [48, 24, 8, 24] colours 0/16 | zero f: 44 of 240 | passes whole: ['link34']
+  coweight w_4       A [72, 34, 18, 6]  colours 0/25 | B [0, 0, 0, 0] colours 16/16 | zero f: 28 of 240 | passes whole: ['link34']
+  coweight w_5       A [71, 29, 0, 4]  colours 0/25 | B [36, 18, 6, 18] colours 16/16 | zero f: 32 of 240 | passes whole: []
+  coweight w_6       A [79, 34, 0, 6]  colours 0/25 | B [96, 48, 16, 48] colours 16/16 | zero f: 46 of 240 | passes whole: ['link12', 'tri123']
+  coweight w_7       A [131, 72, 0, 18]  colours 0/25 | B [32, 16, 0, 16] colours 16/16 | zero f: 74 of 240 | passes whole: []
+  coweight w_8       A [180, 72, 18, 0]  colours 0/25 | B [64, 32, 16, 16] colours 16/16 | zero f: 126 of 240 | passes whole: ['link34', 'link12']
+  tau_1              A [110, 48, 0, 10]  colours 0/25 | B [72, 72, 8, 32] colours 16/16 | zero f: 84 of 240 | passes whole: []
+  tau_2              A [144, 72, 0, 18]  colours 0/25 | B [72, 72, 8, 32] colours 16/16 | zero f: 84 of 240 | passes whole: []
+  tau_3              A [110, 62, 0, 18]  colours 0/25 | B [72, 72, 16, 32] colours 16/16 | zero f: 84 of 240 | passes whole: ['link12']
+  tau_4              A [128, 64, 0, 10]  colours 0/25 | B [72, 72, 16, 48] colours 16/16 | zero f: 84 of 240 | passes whole: ['link12', 'tri123']
+  u = (1/2) sum tau  A [110, 62, 0, 18]  colours 0/25 | B [192, 96, 16, 48] colours 16/16 | zero f: 84 of 240 | passes whole: ['all192', 'neutral96', 'link12', 'tri123']
+  turning c'_0       A [72, 36, 6, 6]  colours 25/25 | B [46, 23, 2, 12] colours 0/16 | zero f: 32 of 240 | passes whole: []
+  turning c'_1       A [72, 36, 6, 6]  colours 25/25 | B [42, 18, 0, 9] colours 0/16 | zero f: 32 of 240 | passes whole: []
+  turning c'_2       A [72, 36, 6, 6]  colours 25/25 | B [26, 18, 0, 9] colours 0/16 | zero f: 32 of 240 | passes whole: []
+  turning c'_3       A [72, 36, 0, 18]  colours 25/25 | B [46, 23, 2, 12] colours 0/16 | zero f: 32 of 240 | passes whole: []
+  turning c'_4       A [72, 36, 0, 18]  colours 25/25 | B [32, 26, 4, 13] colours 0/16 | zero f: 32 of 240 | passes whole: []
+  still c_0          A [0, 0, 0, 0]  colours 0/25 | B [42, 24, 0, 13] colours 0/16 | zero f: 32 of 240 | passes whole: []
+  still c_1          A [0, 0, 0, 0]  colours 0/25 | B [46, 23, 2, 12] colours 0/16 | zero f: 32 of 240 | passes whole: []
+  still c_2          A [0, 0, 0, 0]  colours 0/25 | B [46, 23, 2, 12] colours 0/16 | zero f: 32 of 240 | passes whole: []
+  still c_3          A [60, 60, 6, 18]  colours 25/25 | B [32, 6, 0, 4] colours 0/16 | zero f: 32 of 240 | passes whole: []
+  still c_4          A [60, 0, 0, 0]  colours 25/25 | B [26, 8, 4, 4] colours 0/16 | zero f: 32 of 240 | passes whole: []
+  b + omega_4        A [72, 38, 0, 1]  colours 0/25 | B [47, 25, 10, 13] colours 0/16 | zero f: 28 of 240 | passes whole: []
+  b - omega_4        A [35, 11, 0, 3]  colours 0/25 | B [10, 6, 2, 4] colours 0/16 | zero f: 16 of 240 | passes whole: []
+
+(ii)/(iii) tables of |f|: reading A: tens at places 0..4: Qu | Qd | u^c | e^c (colour set shown if not constant); neutrino L^0 and the kinds with f = 0
+  b (tick, b_A)      p0 1|1|4|6  p1 1|1|4|6  p2 1|1|4|6  p3 1|1|4|6  p4 1|1|4|6  nu(L0): ['3']  gluon ['0'] W ['0']  zero kinds {'nu^c/singlet': 20, 'gluon': 6, 'W': 2}
+  omega_4            p0 1,3|0,2,4|0,2,4|3  p1 0,2,4|1,3|1,3,5|2  p2 1,3,5|0,2|2,4,6|1  p3 1,3|2,4,6|0,2|5  p4 0,2|1,3,5|1,3|4  nu(L0): ['0', '1', '2', '3', '4', '5', '6']  gluon ['2', '4'] W ['3']  zero kinds {'dbar': 5, 'd^c': 5, 'L': 3, 'Lbar': 3, 'u^c': 2, 'ubar(u)': 2, 'Qbar': 4, 'Q': 4}
+  theta              p0 0,1|0,1|0,1|0  p1 0,1|0,1|0,1|0  p2 0,1|0,1|0,1|0  p3 0,1|1,2|0,1|1  p4 0,1|0,1|0,1|0  nu(L0): ['0', '1']  gluon ['0', '1'] W ['1']  zero kinds {'dbar': 16, 'd^c': 16, 'L': 10, 'Lbar': 10, 'u^c': 9, 'ubar(u)': 9, 'Qbar': 14, 'Q': 14, 'e^c': 4, 'ebar': 4, 'nu^c/singlet': 12, 'X': 6, 'gluon': 2}
+  gamma_0            p0 0,1|0,1|0,1|1  p1 0,1|0,1|0,1|1  p2 0,1|0,1|0,1|1  p3 0,1|0,1|0,1|1  p4 0,1|0,1|0,1|1  nu(L0): ['1']  gluon ['0', '1'] W ['1']  zero kinds {'dbar': 20, 'd^c': 20, 'L': 10, 'Lbar': 10, 'u^c': 5, 'ubar(u)': 5, 'Q': 15, 'nu^c/singlet': 20, 'X': 4, 'Qbar': 15, 'gluon': 2}
+  v = W^-1 theta     p0 0,1|0,1|0,1|0  p1 0,1|0,1|0,1|0  p2 1,2|0,1|0,1|1  p3 0,1|0,1|0,1|0  p4 0,1|0,1|0,1|0  nu(L0): ['0', '1']  gluon ['0', '1'] W ['1']  zero kinds {'dbar': 16, 'd^c': 16, 'Lbar': 10, 'ubar(u)': 9, 'u^c': 9, 'L': 10, 'Q': 14, 'e^c': 4, 'Qbar': 14, 'ebar': 4, 'nu^c/singlet': 12, 'X': 6, 'gluon': 2}
+  rho (f=1,..,1)     p0 4,6,15|1,8,18|2,7,17|10  p1 1,11,20|3,6,13|3,12,22|5  p2 5,15,24|1,9,10|7,16,26|1  p3 4,5,15|10,19,29|4,6,13|21  p4 1,9,10|4,13,23|2,7,12|15  nu(L0): ['2', '3', '7', '8', '11', '13', '17', '18', '22', '27']  gluon ['9', '10', '19'] W ['14']  zero kinds {}
+  coweight w_1       p0 0,1|0,1,2|0,1|1  p1 0,1,2|0,1|0,1,2|0  p2 0,1,2|0,1|0,1,2|0  p3 0,1|0,1,2|0,1|1  p4 0,1|0,1,2|0,1|1  nu(L0): ['0', '1', '2']  gluon ['1', '2'] W ['1']  zero kinds {'L': 9, 'Lbar': 9, 'dbar': 10, 'd^c': 10, 'Q': 10, 'ubar(u)': 5, 'e^c': 2, 'ebar': 2, 'u^c': 5, 'Qbar': 10, 'nu^c/singlet': 8, 'X': 4}
+  coweight w_2       p0 0,1,2|0,1,2|0,1,2|1  p1 0,1,2|0,1,2|0,1,2|1  p2 1,2,3|0,1|1,2,3|0  p3 0,1|1,2,3|0,1|2  p4 0,1|1,2,3|0,1|2  nu(L0): ['0', '1', '2', '3']  gluon ['1', '2'] W ['2']  zero kinds {'dbar': 9, 'd^c': 9, 'u^c': 4, 'ubar(u)': 4, 'e^c': 1, 'ebar': 1, 'Q': 7, 'Lbar': 4, 'X': 2, 'Qbar': 7, 'L': 4, 'nu^c/singlet': 4}
+  coweight w_3       p0 0,1,2|0,2,3|1,2|2  p1 0,1,3|1,2|0,2,3|1  p2 1,2,4|0,1,2|1,3,4|0  p3 1,2|1,3,4|0,1,2|3  p4 0,1,2|0,2,3|1,2|2  nu(L0): ['0', '1', '2', '3', '4']  gluon ['1', '2', '3'] W ['2']  zero kinds {'dbar': 6, 'd^c': 6, 'L': 5, 'Lbar': 5, 'e^c': 1, 'ebar': 1, 'X': 2, 'Qbar': 6, 'Q': 6, 'ubar(u)': 2, 'u^c': 2, 'nu^c/singlet': 2}
+  coweight w_4       p0 1,3|0,2,4|0,2,4|3  p1 0,2,4|1,3|1,3,5|2  p2 1,3,5|0,2|2,4,6|1  p3 1,3|2,4,6|0,2|5  p4 0,2|1,3,5|1,3|4  nu(L0): ['0', '1', '2', '3', '4', '5', '6']  gluon ['2', '4'] W ['3']  zero kinds {'dbar': 5, 'd^c': 5, 'L': 3, 'Lbar': 3, 'u^c': 2, 'ubar(u)': 2, 'Qbar': 4, 'Q': 4}
+  coweight w_5       p0 1,2|0,1,3|0,1,3|2  p1 0,2,3|0,1,2|1,2,4|1  p2 1,3,4|1,2|2,3,5|0  p3 0,1,3|2,3,5|1,2|4  p4 0,1,2|1,2,4|0,1,2|3  nu(L0): ['0', '1', '2', '3', '4', '5']  gluon ['1', '2', '3'] W ['2']  zero kinds {'dbar': 5, 'd^c': 5, 'L': 3, 'Lbar': 3, 'u^c': 2, 'ubar(u)': 2, 'Qbar': 5, 'Q': 5, 'e^c': 1, 'ebar': 1}
+  coweight w_6       p0 0,1,2|0,1,2|0,1,2|1  p1 1,2,3|0,1|1,2,3|0  p2 1,2,3|0,1|1,2,3|0  p3 0,1,2|2,3,4|0,1,2|3  p4 0,1|1,2,3|0,1|2  nu(L0): ['0', '1', '2', '3', '4']  gluon ['1', '2'] W ['2']  zero kinds {'dbar': 7, 'd^c': 7, 'L': 3, 'Lbar': 3, 'u^c': 3, 'ubar(u)': 3, 'Qbar': 6, 'Q': 6, 'e^c': 2, 'ebar': 2, 'nu^c/singlet': 2, 'X': 2}
+  coweight w_7       p0 0,1,2|0,1|0,1,2|0  p1 0,1,2|0,1|0,1,2|0  p2 0,1,2|0,1|0,1,2|0  p3 0,1,2|1,2,3|0,1,2|2  p4 0,1|0,1,2|0,1|1  nu(L0): ['0', '1', '2']  gluon ['1', '2'] W ['1']  zero kinds {'dbar': 9, 'd^c': 9, 'L': 6, 'Lbar': 6, 'u^c': 5, 'ubar(u)': 5, 'Qbar': 9, 'Q': 9, 'e^c': 3, 'ebar': 3, 'nu^c/singlet': 6, 'X': 4}
+  coweight w_8       p0 0,1|0,1|0,1|0  p1 0,1|0,1|0,1|0  p2 0,1|0,1|0,1|0  p3 0,1|1,2|0,1|1  p4 0,1|0,1|0,1|0  nu(L0): ['0', '1']  gluon ['0', '1'] W ['1']  zero kinds {'dbar': 16, 'd^c': 16, 'L': 10, 'Lbar': 10, 'u^c': 9, 'ubar(u)': 9, 'Qbar': 14, 'Q': 14, 'e^c': 4, 'ebar': 4, 'nu^c/singlet': 12, 'X': 6, 'gluon': 2}
+  tau_1              p0 0,1/2|1/2,1|0,1/2|1/2  p1 1/2,1|0,1/2|0,1/2|0  p2 1/2,1|0,1/2|0,1/2|0  p3 1/2,1|0,1/2|0,1/2|0  p4 0,1/2|1/2,1|0,1/2|1/2  nu(L0): ['0', '1/2', '1']  gluon ['0', '1/2'] W ['1']  zero kinds {'dbar': 15, 'd^c': 15, 'u^c': 7, 'ubar(u)': 7, 'e^c': 3, 'ebar': 3, 'nu^c/singlet': 8, 'Lbar': 4, 'gluon': 2, 'L': 4, 'Q': 7, 'Qbar': 7, 'X': 2}
+  tau_2              p0 0,1/2,1|0,1/2,1|0,1/2,1|1/2  p1 0,1/2|0,1/2|0,1/2|0  p2 0,1/2|0,1/2|0,1/2|0  p3 0,1/2|0,1/2|0,1/2|0  p4 0,1/2,1|0,1/2,1|0,1/2,1|1/2  nu(L0): ['0', '1/2']  gluon ['1/2', '1'] W ['0']  zero kinds {'dbar': 10, 'd^c': 10, 'u^c': 5, 'ubar(u)': 5, 'e^c': 3, 'ebar': 3, 'nu^c/singlet': 6, 'Lbar': 8, 'Q': 10, 'L': 8, 'X': 4, 'Qbar': 10, 'W': 2}
+  tau_3              p0 1/2,1|0,1/2|0,1/2|1/2  p1 0,1/2|1/2,1|0,1/2|0  p2 0,1/2|1/2,1|0,1/2|0  p3 0,1/2|1/2,1|0,1/2|0  p4 1/2,1|0,1/2|0,1/2|1/2  nu(L0): ['0', '1/2', '1']  gluon ['0', '1/2'] W ['1']  zero kinds {'dbar': 15, 'd^c': 15, 'u^c': 7, 'ubar(u)': 7, 'e^c': 3, 'ebar': 3, 'nu^c/singlet': 8, 'Lbar': 4, 'Q': 7, 'L': 4, 'X': 2, 'Qbar': 7, 'gluon': 2}
+  tau_4              p0 0,1/2|0,1/2|0,1/2|1/2  p1 0,1/2|0,1/2|1/2,1|0  p2 0,1/2|0,1/2|1/2,1|0  p3 1/2,1|1/2,1|0,1/2|1  p4 0,1/2|0,1/2|0,1/2|1/2  nu(L0): ['0', '1/2', '1']  gluon ['0', '1/2'] W ['0']  zero kinds {'dbar': 11, 'd^c': 11, 'u^c': 5, 'ubar(u)': 5, 'e^c': 2, 'ebar': 2, 'nu^c/singlet': 4, 'Lbar': 6, 'Q': 12, 'L': 6, 'X': 4, 'Qbar': 12, 'gluon': 2, 'W': 2}
+  u = (1/2) sum tau  p0 1/2,1|0,1/2|0,1/2|1/2  p1 0,1/2|1/2,1|0,1/2|0  p2 0,1/2|1/2,1|0,1/2|0  p3 1/2,1|0,1/2|0,1/2|1/2  p4 0,1/2|1/2,1|0,1/2|0  nu(L0): ['0', '1/2', '1']  gluon ['0', '1/2'] W ['1']  zero kinds {'dbar': 15, 'd^c': 15, 'u^c': 7, 'ubar(u)': 7, 'e^c': 3, 'ebar': 3, 'nu^c/singlet': 8, 'Qbar': 7, 'Q': 7, 'Lbar': 4, 'gluon': 2, 'X': 2, 'L': 4}
+  turning c'_0       p0 4/5|4/5|4/5|4/5  p1 1/5|1/5|1/5|1/5  p2 1/5|1/5|1/5|1/5  p3 1/5|1/5|1/5|1/5  p4 1/5|1/5|1/5|1/5  nu(L0): ['2/5', '3/5']  gluon ['0'] W ['0']  zero kinds {'nu^c/singlet': 12, 'X': 12, 'gluon': 6, 'W': 2}
+  turning c'_1       p0 1/5|1/5|1/5|1/5  p1 4/5|4/5|4/5|4/5  p2 1/5|1/5|1/5|1/5  p3 1/5|1/5|1/5|1/5  p4 1/5|1/5|1/5|1/5  nu(L0): ['2/5', '3/5']  gluon ['0'] W ['0']  zero kinds {'X': 12, 'nu^c/singlet': 12, 'gluon': 6, 'W': 2}
+  turning c'_2       p0 1/5|1/5|1/5|1/5  p1 1/5|1/5|1/5|1/5  p2 4/5|4/5|4/5|4/5  p3 1/5|1/5|1/5|1/5  p4 1/5|1/5|1/5|1/5  nu(L0): ['2/5', '3/5']  gluon ['0'] W ['0']  zero kinds {'X': 12, 'nu^c/singlet': 12, 'gluon': 6, 'W': 2}
+  turning c'_3       p0 1/5|1/5|1/5|1/5  p1 1/5|1/5|1/5|1/5  p2 1/5|1/5|1/5|1/5  p3 4/5|4/5|4/5|4/5  p4 1/5|1/5|1/5|1/5  nu(L0): ['2/5', '3/5']  gluon ['0'] W ['0']  zero kinds {'nu^c/singlet': 12, 'X': 12, 'gluon': 6, 'W': 2}
+  turning c'_4       p0 1/5|1/5|1/5|1/5  p1 1/5|1/5|1/5|1/5  p2 1/5|1/5|1/5|1/5  p3 1/5|1/5|1/5|1/5  p4 4/5|4/5|4/5|4/5  nu(L0): ['2/5', '3/5']  gluon ['0'] W ['0']  zero kinds {'nu^c/singlet': 12, 'X': 12, 'gluon': 6, 'W': 2}
+  still c_0          p0 2/5,3/5|2/5,3/5|2/5,3/5|2/5  p1 2/5,3/5|2/5,3/5|2/5,3/5|2/5  p2 2/5,3/5|2/5,3/5|2/5,3/5|2/5  p3 2/5,3/5|2/5,3/5|2/5,3/5|2/5  p4 2/5,3/5|2/5,3/5|2/5,3/5|2/5  nu(L0): ['1/5']  gluon ['0', '1'] W ['0']  zero kinds {'nu^c/singlet': 20, 'X': 8, 'gluon': 2, 'W': 2}
+  still c_1          p0 2/5,3/5|2/5,3/5|2/5,3/5|2/5  p1 2/5,3/5|2/5,3/5|2/5,3/5|2/5  p2 2/5,3/5|2/5,3/5|2/5,3/5|2/5  p3 2/5,3/5|2/5,3/5|2/5,3/5|2/5  p4 2/5,3/5|2/5,3/5|2/5,3/5|2/5  nu(L0): ['1/5']  gluon ['0', '1'] W ['0']  zero kinds {'nu^c/singlet': 20, 'X': 8, 'W': 2, 'gluon': 2}
+  still c_2          p0 2/5,3/5|2/5,3/5|2/5,3/5|2/5  p1 2/5,3/5|2/5,3/5|2/5,3/5|2/5  p2 2/5,3/5|2/5,3/5|2/5,3/5|2/5  p3 2/5,3/5|2/5,3/5|2/5,3/5|2/5  p4 2/5,3/5|2/5,3/5|2/5,3/5|2/5  nu(L0): ['1/5']  gluon ['0', '1'] W ['0']  zero kinds {'nu^c/singlet': 20, 'X': 8, 'gluon': 2, 'W': 2}
+  still c_3          p0 2/5|3/5|2/5|3/5  p1 2/5|3/5|2/5|3/5  p2 2/5|3/5|2/5|3/5  p3 2/5|3/5|2/5|3/5  p4 2/5|3/5|2/5|3/5  nu(L0): ['4/5']  gluon ['0'] W ['1']  zero kinds {'nu^c/singlet': 20, 'X': 6, 'gluon': 6}
+  still c_4          p0 3/5|2/5|2/5|3/5  p1 3/5|2/5|2/5|3/5  p2 3/5|2/5|2/5|3/5  p3 3/5|2/5|2/5|3/5  p4 3/5|2/5|2/5|3/5  nu(L0): ['1/5']  gluon ['0'] W ['1']  zero kinds {'nu^c/singlet': 20, 'X': 6, 'gluon': 6}
+  b + omega_4        p0 0,2,4|1,3|0,2,4|3  p1 1,3,5|0,2|1,3|4  p2 2,4,6|1,3|0,2|5  p3 0,2|1,3,5|2,4,6|1  p4 1,3|0,2,4|1,3,5|2  nu(L0): ['0', '1', '2', '3']  gluon ['2', '4'] W ['3']  zero kinds {'Q': 4, 'Qbar': 4, 'd^c': 5, 'dbar': 5, 'Lbar': 3, 'L': 3, 'ubar(u)': 2, 'u^c': 2}
+  b - omega_4        p0 0,2|1,3,5|4,6,8|9  p1 1,3|0,2,4|5,7,9|8  p2 0,2,4|1,3|6,8,10|7  p3 0,2,4|3,5,7|2,4,6|11  p4 1,3|2,4,6|3,5,7|10  nu(L0): ['3', '4', '5', '6', '7', '8', '9']  gluon ['2', '4'] W ['3']  zero kinds {'Qbar': 4, 'Q': 4, 'dbar': 3, 'd^c': 3, 'L': 1, 'Lbar': 1}
+
+  reading B: per copy 1..4: |f| of u d e nu | u^c d^c e^c nu^c (sets over colours)
+  b (tick, b_A)      c1 1,3 0,2,4 6 3 1,3,5 0,2,4 2 1 || c2 0,2,4 1,3 5 2 0,2,4 1,3 3 2 || c3 1,3,5 0,2 4 1 1,3 0,2 4 3 || c4 2,4,6 1,3 3 0 0,2 1,3 5 4 | zero: {'other_triplet_or_10_6': 8, 'matter:-d^c': 2, 'matter:-d': 2, 'matter:d': 2, 'matter:d^c': 2, 'Higgs_10_6': 4, 'matter:-u^c': 2, 'matter:-u': 1, 'matter:u': 1, 'matter:u^c': 2, 'matter:nu': 1, 'matter:-nu': 1}
+  omega_4            c1 1 1 3 3 2 2 0 0 || c2 1 1 3 3 2 2 0 0 || c3 1 1 3 3 2 2 0 0 || c4 5 5 3 3 4 4 6 6 | zero: {'gluon': 6, 'W_boson': 2, 'other_triplet_or_10_6': 2, 'matter:-e^c': 3, 'matter:-nu^c': 3, 'matter:nu^c': 3, 'matter:e^c': 3, 'room_carrier': 6}
+  theta              c1 0 0 0 0 0 0 0 0 || c2 0 0 0 0 0 0 0 0 || c3 1 1 1 1 1 1 1 1 || c4 1 1 1 1 1 1 1 1 | zero: {'gluon': 6, 'W_boson': 2, 'leptoquark_3_2': 12, 'other_triplet_or_10_6': 32, 'matter:-nu': 2, 'matter:-e': 2, 'matter:-d^c': 6, 'matter:-u^c': 6, 'matter:-u': 6, 'matter:-d': 6, 'matter:-e^c': 2, 'matter:-nu^c': 2, 'matter:nu^c': 2, 'matter:e^c': 2, 'matter:d': 6, 'matter:u': 6, 'matter:u^c': 6, 'matter:d^c': 6, 'matter:e': 2, 'matter:nu': 2, 'Higgs_10_6': 8, 'room_carrier': 2}
+  gamma_0            c1 0 0 1 1 1 0 1 0 || c2 0 0 1 1 1 0 1 0 || c3 0 0 1 1 1 0 1 0 || c4 1 1 0 0 0 1 2 1 | zero: {'gluon': 6, 'W_boson': 2, 'other_triplet_or_10_6': 30, 'matter:-d^c': 9, 'matter:-u': 9, 'matter:-d': 9, 'matter:-nu^c': 3, 'matter:nu^c': 3, 'matter:d': 9, 'matter:u': 9, 'matter:d^c': 9, 'Higgs_10_6': 12, 'room_carrier': 6, 'matter:u^c': 3, 'matter:e': 1, 'matter:nu': 1, 'matter:-nu': 1, 'matter:-e': 1, 'matter:-u^c': 3}
+  v = W^-1 theta     c1 0,1 0,1 0 1 0,1 0,1 0 0 || c2 0,1 0,1 0 1 0,1 0,1 0 0 || c3 0,1 0,1 0 1 0,1 0,1 0 0 || c4 0,1 1,2 1 0 0,1 0,1 1 1 | zero: {'gluon': 2, 'leptoquark_3_2': 6, 'other_triplet_or_10_6': 30, 'matter:-e': 3, 'matter:-d^c': 7, 'matter:-u^c': 7, 'matter:-d': 6, 'matter:-u': 5, 'matter:-e^c': 3, 'matter:-nu^c': 3, 'matter:nu^c': 3, 'matter:e^c': 3, 'matter:d': 6, 'matter:u': 5, 'matter:u^c': 7, 'matter:d^c': 7, 'matter:e': 3, 'Higgs_10_6': 12, 'room_carrier': 6, 'matter:nu': 1, 'matter:-nu': 1}
+  rho (f=1,..,1)     c1 4,5,6 3,4,5 10 11 6,7,8 7,8,9 2 1 || c2 5,6,7 4,5,6 11 12 7,8,9 8,9,10 3 2 || c3 6,7,8 5,6,7 12 13 8,9,10 9,10,11 4 3 || c4 21,22,23 22,23,24 17 16 19,20,21 18,19,20 25 26 | zero: {}
+  coweight w_1       c1 0,1 0,1 1 1 0,1 0,1 0 0 || c2 0,1 0,1 1 1 0,1 0,1 0 0 || c3 0,1 0,1 1 1 0,1 0,1 0 0 || c4 1,2 1,2 1 1 1,2 1,2 2 2 | zero: {'W_boson': 2, 'gluon': 2, 'leptoquark_3_2': 8, 'other_triplet_or_10_6': 18, 'matter:-d^c': 3, 'matter:-u^c': 3, 'matter:-u': 6, 'matter:-d': 6, 'matter:-e^c': 3, 'matter:-nu^c': 3, 'matter:nu^c': 3, 'matter:e^c': 3, 'matter:d': 6, 'matter:u': 6, 'matter:u^c': 3, 'matter:d^c': 3, 'room_carrier': 6}
+  coweight w_2       c1 1 0 1 2 1 1 0 0 || c2 1 0 1 2 1 1 0 0 || c3 1 0 1 2 1 1 0 0 || c4 2 3 2 1 2 2 3 3 | zero: {'gluon': 6, 'leptoquark_3_2': 6, 'other_triplet_or_10_6': 8, 'matter:-d': 9, 'matter:-e^c': 3, 'matter:-nu^c': 3, 'matter:nu^c': 3, 'matter:e^c': 3, 'matter:d': 9, 'room_carrier': 6}
+  coweight w_3       c1 0,1 0,1 2 2 1,2 1,2 0 0 || c2 0,1 0,1 2 2 1,2 1,2 0 0 || c3 0,1 0,1 2 2 1,2 1,2 0 0 || c4 3,4 3,4 2 2 2,3 2,3 4 4 | zero: {'gluon': 2, 'W_boson': 2, 'leptoquark_3_2': 4, 'other_triplet_or_10_6': 6, 'matter:-u': 3, 'matter:-d': 3, 'matter:-e^c': 3, 'matter:-nu^c': 3, 'matter:nu^c': 3, 'matter:e^c': 3, 'matter:d': 3, 'matter:u': 3, 'room_carrier': 6}
+  coweight w_4       c1 1 1 3 3 2 2 0 0 || c2 1 1 3 3 2 2 0 0 || c3 1 1 3 3 2 2 0 0 || c4 5 5 3 3 4 4 6 6 | zero: {'gluon': 6, 'W_boson': 2, 'other_triplet_or_10_6': 2, 'matter:-e^c': 3, 'matter:-nu^c': 3, 'matter:nu^c': 3, 'matter:e^c': 3, 'room_carrier': 6}
+  coweight w_5       c1 1 1 2 2 1 2 1 0 || c2 1 1 2 2 1 2 1 0 || c3 1 1 2 2 1 2 1 0 || c4 4 4 3 3 4 3 4 5 | zero: {'gluon': 6, 'W_boson': 2, 'leptoquark_3_2': 12, 'matter:-nu^c': 3, 'matter:nu^c': 3, 'room_carrier': 6}
+  coweight w_6       c1 1 1 1 1 1 1 1 1 || c2 1 1 1 1 1 1 1 1 || c3 1 1 1 1 1 1 1 1 || c4 3 3 3 3 3 3 3 3 | zero: {'gluon': 6, 'W_boson': 2, 'leptoquark_3_2': 12, 'other_triplet_or_10_6': 20, 'room_carrier': 6}
+  coweight w_7       c1 0 0 0 0 0 0 0 0 || c2 1 1 1 1 1 1 1 1 || c3 1 1 1 1 1 1 1 1 || c4 2 2 2 2 2 2 2 2 | zero: {'gluon': 6, 'W_boson': 2, 'leptoquark_3_2': 12, 'other_triplet_or_10_6': 20, 'matter:-nu': 1, 'matter:-e': 1, 'matter:-d^c': 3, 'matter:-u^c': 3, 'matter:-u': 3, 'matter:-d': 3, 'matter:-e^c': 1, 'matter:-nu^c': 1, 'matter:nu^c': 1, 'matter:e^c': 1, 'matter:d': 3, 'matter:u': 3, 'matter:u^c': 3, 'matter:d^c': 3, 'matter:e': 1, 'matter:nu': 1, 'room_carrier': 2}
+  coweight w_8       c1 0 0 0 0 0 0 0 0 || c2 0 0 0 0 0 0 0 0 || c3 1 1 1 1 1 1 1 1 || c4 1 1 1 1 1 1 1 1 | zero: {'gluon': 6, 'W_boson': 2, 'leptoquark_3_2': 12, 'other_triplet_or_10_6': 32, 'matter:-nu': 2, 'matter:-e': 2, 'matter:-d^c': 6, 'matter:-u^c': 6, 'matter:-u': 6, 'matter:-d': 6, 'matter:-e^c': 2, 'matter:-nu^c': 2, 'matter:nu^c': 2, 'matter:e^c': 2, 'matter:d': 6, 'matter:u': 6, 'matter:u^c': 6, 'matter:d^c': 6, 'matter:e': 2, 'matter:nu': 2, 'Higgs_10_6': 8, 'room_carrier': 2}
+  tau_1              c1 1 1/2 1/2 1 1 1/2 1/2 1 || c2 0 1/2 1/2 0 0 1/2 1/2 0 || c3 0 1/2 1/2 0 0 1/2 1/2 0 || c4 0 1/2 1/2 0 0 1/2 1/2 0 | zero: {'gluon': 6, 'leptoquark_3_2': 6, 'other_triplet_or_10_6': 12, 'matter:-nu': 3, 'Higgs_10_6': 6, 'matter:-u^c': 9, 'matter:-u': 9, 'matter:-nu^c': 3, 'matter:nu^c': 3, 'matter:u': 9, 'matter:u^c': 9, 'matter:nu': 3, 'room_carrier': 6}
+  tau_2              c1 0 1/2 1/2 0 0 1/2 1/2 0 || c2 1 1/2 1/2 1 1 1/2 1/2 1 || c3 0 1/2 1/2 0 0 1/2 1/2 0 || c4 0 1/2 1/2 0 0 1/2 1/2 0 | zero: {'gluon': 6, 'leptoquark_3_2': 6, 'other_triplet_or_10_6': 12, 'matter:-nu': 3, 'matter:-u^c': 9, 'matter:-u': 9, 'matter:-nu^c': 3, 'matter:nu^c': 3, 'matter:u': 9, 'matter:u^c': 9, 'matter:nu': 3, 'Higgs_10_6': 6, 'room_carrier': 6}
+  tau_3              c1 0 1/2 1/2 0 0 1/2 1/2 0 || c2 0 1/2 1/2 0 0 1/2 1/2 0 || c3 1 1/2 1/2 1 1 1/2 1/2 1 || c4 0 1/2 1/2 0 0 1/2 1/2 0 | zero: {'gluon': 6, 'leptoquark_3_2': 6, 'other_triplet_or_10_6': 12, 'matter:-nu': 3, 'matter:-u^c': 9, 'matter:-u': 9, 'matter:-nu^c': 3, 'matter:nu^c': 3, 'matter:u': 9, 'matter:u^c': 9, 'matter:nu': 3, 'Higgs_10_6': 6, 'room_carrier': 6}
+  tau_4              c1 0 1/2 1/2 0 0 1/2 1/2 0 || c2 0 1/2 1/2 0 0 1/2 1/2 0 || c3 0 1/2 1/2 0 0 1/2 1/2 0 || c4 1 1/2 1/2 1 1 1/2 1/2 1 | zero: {'gluon': 6, 'leptoquark_3_2': 6, 'other_triplet_or_10_6': 12, 'matter:-nu': 3, 'matter:-u^c': 9, 'matter:-u': 9, 'matter:-nu^c': 3, 'matter:nu^c': 3, 'matter:u': 9, 'matter:u^c': 9, 'matter:nu': 3, 'Higgs_10_6': 6, 'room_carrier': 6}
+  u = (1/2) sum tau  c1 1/2 1/2 1/2 1/2 1/2 1/2 1/2 1/2 || c2 1/2 1/2 1/2 1/2 1/2 1/2 1/2 1/2 || c3 1/2 1/2 1/2 1/2 1/2 1/2 1/2 1/2 || c4 1/2 1/2 1/2 1/2 1/2 1/2 1/2 1/2 | zero: {'gluon': 6, 'leptoquark_3_2': 6, 'other_triplet_or_10_6': 48, 'Higgs_10_6': 12, 'room_carrier': 12}
+  turning c'_0       c1 1/5,3/5 1/5,3/5,1 4/5 2/5 0,2/5,4/5 1/5,3/5,1 2/5 1/5 || c2 1/5,3/5,1 1/5,3/5 0 2/5 0,2/5,4/5 1/5,3/5 2/5 3/5 || c3 0,2/5,4/5 0,2/5 1/5 1/5 1/5,3/5 0,2/5 1/5 2/5 || c4 1/5,3/5 1/5,3/5 2/5 0 0,2/5 1/5,3/5 0 1/5 | zero: {'other_triplet_or_10_6': 10, 'matter:-u^c': 3, 'matter:u^c': 3, 'Higgs_10_6': 4, 'matter:-e': 1, 'matter:e': 1, 'matter:e^c': 1, 'matter:nu': 1, 'matter:-d^c': 1, 'matter:-u': 1, 'matter:-d': 1, 'matter:d': 1, 'matter:u': 1, 'matter:d^c': 1, 'matter:-nu': 1, 'matter:-e^c': 1}
+  turning c'_1       c1 1/5,2/5 2/5,4/5,1 1/5 2/5 0,1/5,3/5 0,1/5,2/5 3/5 4/5 || c2 0,1/5,2/5 1/5,3/5,4/5 0 3/5 0,1/5,2/5 1/5,2/5 2/5 3/5 || c3 0,1/5,3/5 0,2/5,3/5 1/5 4/5 1/5,2/5 0,2/5,3/5 1/5 2/5 || c4 1/5,2/5,4/5 1/5,2/5 2/5 1 0,2/5,3/5 1/5,3/5,4/5 0 1/5 | zero: {'other_triplet_or_10_6': 8, 'matter:-d^c': 2, 'matter:-u^c': 3, 'matter:u^c': 3, 'matter:d^c': 2, 'Higgs_10_6': 4, 'matter:-e': 1, 'matter:-u': 2, 'matter:u': 2, 'matter:e': 1, 'matter:e^c': 1, 'matter:-d': 1, 'matter:d': 1, 'matter:-e^c': 1}
+  turning c'_2       c1 1/5,2/5,4/5 0,1/5,2/5 1/5 3/5 0,1/5,2/5 2/5,4/5,1 3/5 1/5 || c2 0,1/5,3/5 1/5,2/5 0 2/5 0,1/5,3/5 1/5,3/5,4/5 2/5 2/5 || c3 0,1/5,2/5 0,2/5,3/5 1/5 1/5 1/5,2/5,4/5 0,2/5,3/5 1/5 3/5 || c4 1/5,2/5 1/5,3/5,4/5 2/5 0 2/5,3/5,1 1/5,2/5 0 4/5 | zero: {'other_triplet_or_10_6': 10, 'matter:-d': 2, 'matter:-u^c': 2, 'matter:u^c': 2, 'matter:d': 2, 'matter:-e': 1, 'matter:-u': 2, 'matter:u': 2, 'matter:e': 1, 'matter:e^c': 1, 'Higgs_10_6': 2, 'matter:nu': 1, 'matter:-d^c': 1, 'matter:d^c': 1, 'matter:-nu': 1, 'matter:-e^c': 1}
+  turning c'_3       c1 1/5,2/5 0,1/5,3/5 1/5 3/5 0,1/5,3/5 0,1/5,2/5 2/5 1/5 || c2 0,1/5,2/5 1/5,2/5,4/5 0 2/5 0,1/5,2/5 1/5,2/5 3/5 2/5 || c3 0,1/5,3/5 2/5,3/5,1 1/5 1/5 1/5,2/5 0,2/5,3/5 4/5 3/5 || c4 1/5,3/5,4/5 1/5,2/5 3/5 1 2/5,3/5,1 1/5,2/5,4/5 0 1/5 | zero: {'other_triplet_or_10_6': 10, 'matter:-d^c': 2, 'matter:-d': 1, 'matter:-u^c': 2, 'matter:u^c': 2, 'matter:d': 1, 'matter:d^c': 2, 'Higgs_10_6': 4, 'matter:-e': 1, 'matter:-u': 2, 'matter:u': 2, 'matter:e': 1, 'matter:e^c': 1, 'matter:-e^c': 1}
+  turning c'_4       c1 1/5,3/5,4/5 0,1/5,2/5 1/5 2/5 0,1/5,2/5 0,1/5,3/5 2/5 1/5 || c2 2/5,4/5,1 1/5,2/5 0 3/5 0,1/5,3/5 1/5,2/5,4/5 3/5 2/5 || c3 0,1/5,2/5 2/5,3/5,1 4/5 1/5 1/5,3/5,4/5 0,2/5,3/5 1/5 2/5 || c4 1/5,2/5 1/5,2/5,4/5 3/5 0 0,2/5,3/5 1/5,2/5 0 1/5 | zero: {'other_triplet_or_10_6': 10, 'matter:-d^c': 2, 'matter:-d': 1, 'matter:-u^c': 3, 'matter:u^c': 3, 'matter:d': 1, 'matter:d^c': 2, 'matter:-e': 1, 'matter:e': 1, 'matter:e^c': 1, 'Higgs_10_6': 2, 'matter:nu': 1, 'matter:-u': 1, 'matter:u': 1, 'matter:-nu': 1, 'matter:-e^c': 1}
+  still c_0          c1 1/5,2/5 0,1/5,3/5 2/5 1/5 0,1/5,3/5 0,3/5,4/5 1/5 2/5 || c2 0,3/5,4/5 1/5,2/5,3/5 0 1/5 1/5,2/5,1 1/5,2/5 1/5 4/5 || c3 0,1/5,3/5 0,1/5,4/5 3/5 2/5 1/5,2/5 1/5,4/5,1 2/5 1/5 || c4 1/5,2/5,3/5 1/5,2/5 1/5 0 0,1/5,4/5 1/5,2/5,3/5 0 3/5 | zero: {'other_triplet_or_10_6': 8, 'matter:-d^c': 1, 'matter:-d': 2, 'matter:-u^c': 2, 'matter:u^c': 2, 'matter:d': 2, 'matter:d^c': 1, 'Higgs_10_6': 4, 'matter:-e': 1, 'matter:-u': 2, 'matter:u': 2, 'matter:e': 1, 'matter:e^c': 1, 'matter:nu': 1, 'matter:-nu': 1, 'matter:-e^c': 1}
+  still c_1          c1 1/5,2/5,3/5 0,1/5,2/5 2/5 1/5 0,1/5,2/5 0,1/5,2/5 4/5 2/5 || c2 0,1/5,2/5 1/5,2/5,3/5 1 4/5 3/5,4/5,1 1/5,2/5,3/5 1/5 1/5 || c3 0,1/5,2/5 0,1/5 3/5 2/5 1/5,2/5,3/5 0,1/5 3/5 1/5 || c4 2/5,3/5,4/5 1/5,2/5,3/5 1/5 0 0,1/5 1/5,2/5,3/5 1 3/5 | zero: {'other_triplet_or_10_6': 10, 'matter:-d^c': 2, 'matter:-d': 2, 'matter:-u^c': 2, 'matter:u^c': 2, 'matter:d': 2, 'matter:d^c': 2, 'Higgs_10_6': 4, 'matter:-u': 2, 'matter:u': 2, 'matter:nu': 1, 'matter:-nu': 1}
+  still c_2          c1 1/5,2/5,3/5 0,3/5,4/5 2/5 1/5 1/5,2/5,1 0,1/5,3/5 1/5 3/5 || c2 0,1/5,3/5 1/5,2/5 0 1/5 0,1/5,3/5 1/5,2/5,3/5 1/5 1/5 || c3 1/5,2/5,1 0,1/5,4/5 2/5 3/5 1/5,2/5,3/5 1/5,4/5,1 3/5 1/5 || c4 1/5,2/5 1/5,2/5,3/5 1/5 0 0,1/5,4/5 1/5,2/5 0 2/5 | zero: {'other_triplet_or_10_6': 10, 'matter:-d^c': 1, 'matter:-d': 2, 'matter:d': 2, 'matter:d^c': 1, 'Higgs_10_6': 4, 'matter:-e': 1, 'matter:-u^c': 2, 'matter:-u': 1, 'matter:u': 1, 'matter:u^c': 2, 'matter:e': 1, 'matter:e^c': 1, 'matter:nu': 1, 'matter:-nu': 1, 'matter:-e^c': 1}
+  still c_3          c1 1/5,2/5,3/5 0,1/5,2/5 3/5 4/5 3/5,4/5,1 0,1/5,2/5 1/5 2/5 || c2 0,1/5,2/5 1/5,2/5,3/5 0 1/5 0,1/5,2/5 1/5,2/5,3/5 4/5 1/5 || c3 0,1/5,2/5 0,1/5 2/5 3/5 2/5,3/5,4/5 0,1/5 2/5 1/5 || c4 1/5,2/5,3/5 2/5,3/5,4/5 1/5 0 0,1/5 2/5,3/5,4/5 1 2/5 | zero: {'other_triplet_or_10_6': 10, 'matter:-d^c': 2, 'matter:-d': 2, 'matter:d': 2, 'matter:d^c': 2, 'Higgs_10_6': 2, 'matter:-e': 1, 'matter:-u^c': 2, 'matter:-u': 2, 'matter:u': 2, 'matter:u^c': 2, 'matter:e': 1, 'matter:nu': 1, 'matter:-nu': 1}
+  still c_4          c1 2/5,3/5,4/5 0,1/5,2/5 3/5 1/5 0,1/5,2/5 0,1/5,2/5 1/5 3/5 || c2 0,1/5,2/5 2/5,3/5,4/5 1 1/5 0,1/5,2/5 2/5,3/5,4/5 1/5 1/5 || c3 3/5,4/5,1 0,1/5 2/5 2/5 1/5,2/5,3/5 0,1/5 2/5 4/5 || c4 1/5,2/5,3/5 1/5,2/5,3/5 4/5 0 0,1/5 1/5,2/5,3/5 0 2/5 | zero: {'other_triplet_or_10_6': 10, 'matter:-d^c': 2, 'matter:-d': 2, 'matter:-u^c': 3, 'matter:u^c': 3, 'matter:d': 2, 'matter:d^c': 2, 'Higgs_10_6': 2, 'matter:-u': 1, 'matter:u': 1, 'matter:e^c': 1, 'matter:nu': 1, 'matter:-nu': 1, 'matter:-e^c': 1}
+  b + omega_4        c1 0,2,4 1,3 3 0 1,3 0,2 2 1 || c2 1,3,5 0,2 2 1 0,2 1,3 3 2 || c3 2,4,6 1,3 1 2 1,3 0,2,4 4 3 || c4 1,3 2,4,6 6 3 2,4,6 1,3,5 1 2 | zero: {'leptoquark_3_2': 2, 'other_triplet_or_10_6': 10, 'matter:-nu': 1, 'matter:-d^c': 2, 'matter:-u': 1, 'matter:u': 1, 'matter:d^c': 2, 'matter:nu': 1, 'Higgs_10_6': 4, 'matter:-u^c': 1, 'matter:-d': 1, 'matter:d': 1, 'matter:u^c': 1}
+  b - omega_4        c1 0,2 1,3,5 9 6 3,5,7 2,4,6 2 1 || c2 1,3 0,2,4 8 5 2,4,6 1,3,5 3 2 || c3 0,2,4 1,3 7 4 1,3,5 0,2,4 4 3 || c4 7,9,11 4,6,8 0 3 2,4,6 3,5,7 11 10 | zero: {'leptoquark_3_2': 2, 'matter:-u': 2, 'matter:u': 2, 'other_triplet_or_10_6': 4, 'matter:-d': 1, 'matter:d': 1, 'matter:e': 1, 'matter:-d^c': 1, 'matter:d^c': 1, 'matter:-e': 1}
+
+== 5. GUIDE ONLY: measured masses fetched from the PDG service by plain GET (pdgapi.lbl.gov/summaries/<node>); light quark masses are MS-bar values at 2 GeV, m_c, m_b at their own scale, m_t direct: scheme-dependent, a guide
+   e S003 ('e', 'e MASS', 0.51099895069, 'MeV', 'OUR AVERAGE') -> MeV 0.51099895069
+   mu S004 ('mu', 'mu MASS', 105.6583755, 'MeV', 'OUR AVERAGE') -> MeV 105.6583755
+   tau S035 ('tau', 'tau MASS', 1776.93246513409, 'MeV', 'OUR AVERAGE') -> MeV 1776.93246513409
+   u Q002 ('u', 'u-QUARK MASS', 2.16, 'MeV', 'OUR EVALUATION') -> MeV 2.16
+   c Q004 ('c', 'c-QUARK MASS', 1.2729, 'GeV', 'OUR EVALUATION') -> MeV 1272.8999999999999
+   t Q006 ('t', 't-Quark Mass (Direct Measurements)', 172.6035595874743, 'GeV', 'direct') -> MeV 172603.5595874743
+   d Q001 ('d', 'd-QUARK MASS', 4.7, 'MeV', 'OUR EVALUATION') -> MeV 4.7
+   s Q003 ('s', 's-QUARK MASS', 92.9, 'MeV', 'OUR EVALUATION') -> MeV 92.9
+   b Q005 ('b', 'b-QUARK MASS', 4.186, 'GeV', 'OUR EVALUATION') -> MeV 4186.0
+  generation by generation: m_d/m_e, m_u/m_e, m_u/m_d (the all-links charge family forces 1/3, 2/3, 2 in every generation):
+    e: 9.198  4.227  0.460   (m_b/m_tau-type Georgi-Jarlskog ratio m_d-type/m_lepton: 9.198)
+    mu: 0.879  12.047  13.702   (m_b/m_tau-type Georgi-Jarlskog ratio m_d-type/m_lepton: 0.879)
+    tau: 2.356  97.136  41.234   (m_b/m_tau-type Georgi-Jarlskog ratio m_d-type/m_lepton: 2.356)
+  one link {3,4}, colour-invariant family (5 parameters): the six forms of (e0,e1,e2,d0,d1,d2) have rank 4; left-null relations (signed): [[1, -1, 0, 1, 1, 0], [1, 0, -1, 1, 0, 1]]
+  best residual of the two relations (sum |relation| / sum |terms|; 0 = exact) over 36 place-to-generation assignments and all signs: 0.3785 for leptons by place (1, 0, 2), downs by place (0, 1, 2), signs (1, -1, 1, -1, -1)
+  best with the same generation for e_p and d_p (ten at place p = generation): 0.3889 ((1, 0, 2), (1, 0, 2), (1, -1, -1, 1, -1))
+  number of assignment/sign choices with residual below 0.05: 0 of 1152
+  up-type forms in the same family: Q_u at places 3, 4 and u^c at 4, 3: ['(0, 1, -1, -1, 1)', '(0, 0, 0, 0, 1)', '(0, 0, 0, 0, 1)', '(0, 1, -1, -1, 1)'] rank of all 8 forms (e,d,u): 5

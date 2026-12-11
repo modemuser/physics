@@ -1,0 +1,14 @@
+[
+ {"statement": "One-pion exchange carries the long-range part of the force between nucleons (Yukawa 1935; textbook, from memory, not opened)",
+  "what_the_structure_gives_now": "in part",
+  "detail": "By charges: the charged pion on left-handed quarks (u dbar) is the changer, one of the 32 roots that can join nucleon roots in two pixels (CRY-1927), joining a proton and a neutron root of one slot; the neutral pion is the changer's Cartan direction. Not reached: the range (a mass), the potential e^(-m r)/r, spin and parity of the pion, the tensor part. The other 30 joining roots (movers, places) are not pions by charge.",
+  "run": "run2177"},
+ {"statement": "The neutral pion decays to two photons (textbook, from memory)",
+  "what_the_structure_gives_now": "hollow",
+  "detail": "Only the count behind it holds on the tick's labels: sum over colours of 2 T3 Q^2 on (u_L, d_L) = 3 (4/9 - 1/9) = 1, and <h_c, Qdir> = 1. Both the pi0 direction and the photon are weight-0 directions; no rate, no vertex.",
+  "run": "run2177"},
+ {"statement": "The charged pion decays to a muon and a neutrino, far more often than to an electron and a neutrino (textbook, from memory)",
+  "what_the_structure_gives_now": "in part",
+  "detail": "By charges: the changer (u_L + dbar_L) is in ten closed threes c = p_S - n_S, a charged anti-doublet root and a neutrino root of one pair of ring places (CRY-1886's W vertices). Not reached: which pair is the muon's, and the suppression of the electron (it needs a mass and a handedness rule).",
+  "run": "run2177"}
+]

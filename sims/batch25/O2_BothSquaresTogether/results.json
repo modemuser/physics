@@ -1,0 +1,29 @@
+{
+  "row_classes_960": {
+    "at_rest": 152,
+    "zero": 8,
+    "time_like": 576,
+    "space_like": 224
+  },
+  "col_classes_960": {
+    "space_like": 192,
+    "time_like": 528,
+    "at_rest": 224,
+    "zero": 16
+  },
+  "sum_c4_latch4_classes": {
+    "space_like": 36,
+    "time_like": 144,
+    "at_rest": 48,
+    "zero": 12
+  },
+  "sum_latch_c4_classes": {
+    "zero": 4,
+    "at_rest": 36,
+    "time_like": 156,
+    "space_like": 44
+  },
+  "n_light_like_rows": 0,
+  "n_light_like_cols": 0,
+  "distinct_roots_with_light_like_c4_row": 0
+}

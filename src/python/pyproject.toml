@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "physics"
+version = "0.1.0"
+description = "The Exceptional Universe in Python: the calculations of the papers, every quoted number a test"
+readme = "physics/README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+full = ["scipy", "sympy==1.14.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["physics*"]

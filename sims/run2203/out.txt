@@ -1,0 +1,116 @@
+PASS 240 roots, all norm 2
+
+(1) The bracket and the event of two
+PASS eps(a,b) eps(b,a) = (-1)^{a.b} on all 57,600 ordered pairs
+PASS eps(a,a) = -1 for every root (= (-1)^{a.a/2})
+PASS eps bimultiplicative on 3000 random triples of lattice vectors
+   ordered root pairs by a.b: {-2: 240, -1: 13440, 0: 30240, 1: 13440, 2: 240}
+PASS a.b = -1 (a + b a root, 13,440 pairs): eps antisymmetric, so the bracket sign eps(a,b) = (eps(a,b) - eps(b,a))/2, symmetric part 0
+PASS a.b even (0, +-2, incl. a = b and a = -b): antisymmetric part 0, symmetric part = eps
+PASS a.b = +1 (13,440 pairs, a + b of norm 6, no root): eps also antisymmetric -- the difference channel is nonzero here too
+PASS difference channel of the event on (e_a e_b, e_b e_a): = sqrt2 eps(a,b) e_{a+b} iff a.b odd, 0 iff a.b even
+PASS sum channel: = sqrt2 eps(a,b) e_{a+b} iff a.b even (norm of a + b: 4 for a.b = 0, 0 for a = -b, 8 for a = b)
+PASS like roots (a = b): difference channel empty; sum channel e_a e_a = eps(a,a) e_{2a} = -e_{2a}
+   [[a,b],c] = [a,[b,c]] (Jacobi with [b,[a,c]] = 0 since a.c = 0) checked on 506 sampled triples, bad: 0
+PASS the Lie bracket on roots is the restriction of the associative commutator: Jacobi holds on sampled triples
+PASS ball of norm <= 4: 1 + 240 + 2160 = 2401 points
+PASS signed hop A = sum_a L(e_a) restricted to the ball is real ANTISYMMETRIC (eps(a,a) = -1), so K = iA is Hermitian
+PASS unsigned hop symmetric
+   degrees: origin 240, roots [np.int64(183)], norm 4 [np.int64(78)]
+   triangle fluxes of K (sampled): {'(-0-1j)': 27806, '1j': 27976}
+PASS flux of K through every sampled triangle = i eps(b, a) = -i x (the bracket sign [e_a, e_b]): a quarter turn signed by the bracket
+PASS H_s = sum_{a>0} (L(e_a) + L(e_a)^T) symmetric; its hop by a negative root is -L(e_-a) (Chevalley-like signs)
+   (t = 5.7 s)
+   unsigned hop, E = -U: 16 levels; first 14 (E, mult): (-103.3, 1), (-69.34, 8), (-41.63, 35), (-23.16, 1), (-21.11, 112), (-8, 210), (-6.663, 8), (-6.325, 84), (-1.177e-14, 560), (1.633, 35), (4, 700), (5.115, 112), (6, 400), (6.325, 84)
+      cumulative counts N at the 10 largest gaps (from the bottom): [1, 9, 44, 45, 157, 367, 459, 1019, 1054, 2351]; 2N: [2, 18, 88, 90, 314, 734, 918, 2038, 2108, 4702]
+      cumulative N at the first 12 level ends: [1, 9, 44, 45, 157, 367, 375, 459, 1019, 1054, 1754, 1866]
+      magic lists against N, 2N at the 10 largest gaps (prefix matched, hits): {'hydrogen 2N': (1, [2]), 'oscillator 2N': (1, [2]), 'spin-orbit 2N': (1, [2]), 'Madelung 2N': (1, [2, 18])}
+      (few levels) magic hits against ALL level ends, N or 2N: {'hydrogen': [2], 'oscillator': [2], 'spin-orbit': [2], 'Madelung': [2, 18]}
+   multiplicities of the unsigned hop (all levels): [(1, 3), (8, 2), (35, 2), (50, 1), (84, 2), (112, 2), (210, 1), (400, 1), (560, 1), (700, 1)]
+PASS A^T A: nonzero eigenvalues come in pairs (K = iA: +lam and -lam, conjugate eigenvectors)
+   signed hop K = iA: 2383 levels; first 14 (E, mult): (-22.23, 1), (-22.1, 1), (-21.87, 1), (-21.82, 1), (-21.54, 1), (-21.54, 1), (-21.28, 1), (-21.18, 1), (-21.16, 1), (-20.97, 1), (-20.94, 1), (-20.88, 1), (-20.85, 1), (-20.76, 1)
+      cumulative counts N at the 10 largest gaps (from the bottom): [2, 4, 6, 29, 33, 2368, 2372, 2395, 2397, 2399]; 2N: [4, 8, 12, 58, 66, 4736, 4744, 4790, 4794, 4798]
+      cumulative N at the first 12 level ends: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      magic lists against N, 2N at the 10 largest gaps (prefix matched, hits): {'hydrogen N': (1, [2]), 'oscillator N': (1, [2]), 'oscillator 2N': (0, [8]), 'spin-orbit N': (2, [2, 6]), 'Madelung N': (1, [2])}
+PASS K spectrum symmetric about 0
+   multiplicities of K (all levels): [(1, 2382), (19, 1)]
+   H_s (positive-system signs), E = -H_s: 2401 levels; first 14 (E, mult): (-22.04, 1), (-21.83, 1), (-21.79, 1), (-21.76, 1), (-21.55, 1), (-21.44, 1), (-21.21, 1), (-21.11, 1), (-21.04, 1), (-20.99, 1), (-20.88, 1), (-20.74, 1), (-20.69, 1), (-20.66, 1)
+      cumulative counts N at the 10 largest gaps (from the bottom): [1, 4, 6, 16, 20, 2381, 2385, 2395, 2397, 2400]; 2N: [2, 8, 12, 32, 40, 4762, 4770, 4790, 4794, 4800]
+      cumulative N at the first 12 level ends: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      magic lists against N, 2N at the 10 largest gaps (prefix matched, hits): {'hydrogen 2N': (1, [2]), 'oscillator N': (0, [20]), 'oscillator 2N': (2, [2, 8, 40]), 'spin-orbit N': (0, [6]), 'spin-orbit 2N': (1, [2]), 'Madelung 2N': (1, [2])}
+   multiplicities of H_s: [(1, 2401)]
+   (t = 15.5 s)
+
+(3) The point group
+PASS simple reflections map the ball to itself
+   unsigned levels: (E, dim, chi(s_1), chi(s_1 s_2), chi(-1), chi(Coxeter))
+      (-103.2579, 1, 1, 1, 1, 1)
+      (-69.3369, 8, 6, 4, -8, -1)
+      (-41.6333, 35, 21, 11, 35, 0)
+      (-23.1639, 1, 1, 1, 1, 1)
+      (-21.1149, 112, 56, 24, -112, 1)
+      (-8.0, 210, 84, 26, 210, 0)
+      (-6.6631, 8, 6, 4, -8, -1)
+      (-6.3246, 84, 42, 20, 84, -1)
+      (-0.0, 560, 196, 56, -560, 0)
+      (1.6333, 35, 21, 11, 35, 0)
+      (4.0, 700, 210, 60, 700, 0)
+      (5.1149, 112, 56, 24, -112, 1)
+      (6.0, 400, 120, 40, -400, 0)
+      (6.3246, 84, 42, 20, 84, -1)
+      (6.4218, 1, 1, 1, 1, 1)
+      (8.0, 50, 20, 10, 50, 0)
+   (characters rounded; all close to integers: True)
+PASS unsigned: the eigenspaces are W(E8)-invariant (characters integers); dims from the list of W(E8) irreducibles (by hand: 1, 8, 28, 35, 50, 56, 84, 112, 160, 168, 175, 210, 300, 350, 400, 448, 525, 560, 567, 700, 840, 972, 1008, 1050, 1134, 1296, 1344, 1400, 1575; from memory)
+   does a signed lift of g commute (+) / anticommute (-) with the signed hop A? {'s1': (False, False), 's2': (False, False), 's3': (False, False), 's4': (False, False), 's5': (False, False), 's6': (False, False), 's7': (False, False), 's8': (False, False), '-1': (True, False), 'Coxeter': (True, False)}
+   of the 120 reflections: 0 lift to a symmetry of A, 0 to an anti-symmetry
+   (t = 16.5 s)
+
+   GUIDE: radial wells. bandwidths: unsigned 103.258, signed 22.231
+   well V0 = 0.25 x bandwidth, unsigned: 16 levels; first 14 (E, mult): (-117.4, 1), (-80.75, 8), (-50.93, 35), (-37.18, 1), (-29.88, 112), (-23.07, 84), (-21.07, 8), (-17.01, 1), (-14.88, 35), (-11.94, 112), (-8, 210), (-2.742, 84), (-9.624e-14, 560), (4, 700)
+      cumulative counts N at the 8 largest gaps (from the bottom): [1, 9, 44, 45, 157, 249, 607, 1251]; 2N: [2, 18, 88, 90, 314, 498, 1214, 2502]
+      cumulative N at the first 12 level ends: [1, 9, 44, 45, 157, 241, 249, 250, 285, 397, 607, 691]
+      magic lists against N, 2N at the 8 largest gaps (prefix matched, hits): {'hydrogen 2N': (1, [2]), 'oscillator 2N': (1, [2]), 'spin-orbit 2N': (1, [2]), 'Madelung 2N': (1, [2, 18])}
+      (few levels) magic hits against ALL level ends, N or 2N: {'hydrogen': [2], 'oscillator': [2], 'spin-orbit': [2], 'Madelung': [2, 18]}
+   well V0 = 0.25 x bandwidth, signed (lowest 159 states): 159 levels; first 14 (E, mult): (-26.22, 1), (-26.17, 1), (-26.08, 1), (-25.59, 1), (-25.45, 1), (-25.01, 1), (-24.79, 1), (-24.77, 1), (-24.75, 1), (-24.66, 1), (-24.53, 1), (-24.42, 1), (-24.27, 1), (-24.14, 1)
+      cumulative counts N at the 8 largest gaps (from the bottom): [3, 5, 6, 16, 21, 24, 26, 31]; 2N: [6, 10, 12, 32, 42, 48, 52, 62]
+      cumulative N at the first 12 level ends: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      magic lists against N, 2N at the 8 largest gaps (prefix matched, hits): {'hydrogen 2N': (0, [10]), 'spin-orbit N': (0, [6]), 'spin-orbit 2N': (0, [6]), 'Madelung 2N': (0, [10])}
+   well V0 = 1.00 x bandwidth, unsigned: 16 levels; first 14 (E, mult): (-178, 1), (-140.8, 8), (-115.2, 35), (-102.1, 112), (-101, 1), (-99.51, 84), (-47.57, 1), (-38.49, 8), (-28.1, 35), (-17.14, 112), (-8, 210), (-3.749, 84), (-2.62e-13, 560), (4, 700)
+      cumulative counts N at the 8 largest gaps (from the bottom): [1, 9, 44, 241, 242, 250, 285, 397]; 2N: [2, 18, 88, 482, 484, 500, 570, 794]
+      cumulative N at the first 12 level ends: [1, 9, 44, 156, 157, 241, 242, 250, 285, 397, 607, 691]
+      magic lists against N, 2N at the 8 largest gaps (prefix matched, hits): {'hydrogen 2N': (1, [2]), 'oscillator 2N': (1, [2]), 'spin-orbit 2N': (1, [2]), 'Madelung 2N': (1, [2, 18])}
+      (few levels) magic hits against ALL level ends, N or 2N: {'hydrogen': [2], 'oscillator': [2], 'spin-orbit': [2], 'Madelung': [2, 18]}
+   well V0 = 1.00 x bandwidth, signed (lowest 159 states): 159 levels; first 14 (E, mult): (-41.28, 1), (-40.86, 1), (-40.83, 1), (-39.96, 1), (-39.63, 1), (-39.24, 1), (-38.94, 1), (-38.59, 1), (-38.54, 1), (-38.52, 1), (-38.34, 1), (-38.32, 1), (-38.1, 1), (-37.81, 1)
+      cumulative counts N at the 8 largest gaps (from the bottom): [1, 3, 5, 7, 22, 33, 98, 139]; 2N: [2, 6, 10, 14, 44, 66, 196, 278]
+      cumulative N at the first 12 level ends: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      magic lists against N, 2N at the 8 largest gaps (prefix matched, hits): {'hydrogen 2N': (2, [2, 10]), 'oscillator 2N': (1, [2]), 'spin-orbit 2N': (3, [2, 6, 14]), 'Madelung 2N': (2, [2, 10])}
+   harmonic V = 0.05 x bandwidth x |x|^2/2, unsigned: 16 levels; first 14 (E, mult): (-95.51, 1), (-60.87, 8), (-32.57, 35), (-16.95, 1), (-11.53, 112), (0.3554, 8), (2.326, 210), (2.644, 84), (7.955, 1), (8.06, 35), (10.33, 560), (11.02, 112), (12.84, 84), (14.33, 700)
+      cumulative counts N at the 8 largest gaps (from the bottom): [1, 9, 44, 45, 157, 459, 495, 2351]; 2N: [2, 18, 88, 90, 314, 918, 990, 4702]
+      cumulative N at the first 12 level ends: [1, 9, 44, 45, 157, 165, 375, 459, 460, 495, 1055, 1167]
+      magic lists against N, 2N at the 8 largest gaps (prefix matched, hits): {'hydrogen 2N': (1, [2]), 'oscillator 2N': (1, [2]), 'spin-orbit 2N': (1, [2]), 'Madelung 2N': (1, [2, 18])}
+      (few levels) magic hits against ALL level ends, N or 2N: {'hydrogen': [2], 'oscillator': [2], 'spin-orbit': [2], 'Madelung': [2, 18]}
+   harmonic V = 0.05 x bandwidth x |x|^2/2, signed (lowest 159 states): 159 levels; first 14 (E, mult): (-20.73, 1), (-20.72, 1), (-20.6, 1), (-20.33, 1), (-20.04, 1), (-19.95, 1), (-19.69, 1), (-19.61, 1), (-19.56, 1), (-19.44, 1), (-19.32, 1), (-19.25, 1), (-19.14, 1), (-18.95, 1)
+      cumulative counts N at the 8 largest gaps (from the bottom): [3, 4, 6, 13, 28, 31, 38, 54]; 2N: [6, 8, 12, 26, 56, 62, 76, 108]
+      cumulative N at the first 12 level ends: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      magic lists against N, 2N at the 8 largest gaps (prefix matched, hits): {'hydrogen N': (0, [28]), 'oscillator 2N': (0, [8]), 'spin-orbit N': (0, [6, 28]), 'spin-orbit 2N': (0, [6]), 'Madelung N': (0, [54])}
+   harmonic V = 0.25 x bandwidth x |x|^2/2, unsigned: 16 levels; first 14 (E, mult): (-66.43, 1), (-29.12, 8), (-1.745, 1), (0.6989, 35), (21.75, 112), (25.62, 1), (28.56, 84), (30.56, 8), (36.74, 35), (39.69, 112), (43.63, 210), (48.89, 84), (51.63, 560), (55.63, 700)
+      cumulative counts N at the 8 largest gaps (from the bottom): [1, 9, 45, 157, 250, 397, 607, 1251]; 2N: [2, 18, 90, 314, 500, 794, 1214, 2502]
+      cumulative N at the first 12 level ends: [1, 9, 10, 45, 157, 158, 242, 250, 285, 397, 607, 691]
+      magic lists against N, 2N at the 8 largest gaps (prefix matched, hits): {'hydrogen 2N': (1, [2]), 'oscillator 2N': (1, [2]), 'spin-orbit 2N': (1, [2]), 'Madelung 2N': (1, [2, 18])}
+      (few levels) magic hits against ALL level ends, N or 2N: {'hydrogen': [2, 10], 'oscillator': [2, 20], 'spin-orbit': [2], 'Madelung': [2, 10, 18]}
+   harmonic V = 0.25 x bandwidth x |x|^2/2, signed (lowest 159 states): 159 levels; first 14 (E, mult): (-16.93, 1), (-15.1, 1), (-14.97, 1), (-14.48, 1), (-14.34, 1), (-13.89, 1), (-13.67, 1), (-13.66, 1), (-13.64, 1), (-13.55, 1), (-13.41, 1), (-13.31, 1), (-13.16, 1), (-13.02, 1)
+      cumulative counts N at the 8 largest gaps (from the bottom): [1, 3, 5, 6, 16, 21, 24, 31]; 2N: [2, 6, 10, 12, 32, 42, 48, 62]
+      cumulative N at the first 12 level ends: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      magic lists against N, 2N at the 8 largest gaps (prefix matched, hits): {'hydrogen 2N': (2, [2, 10]), 'oscillator 2N': (1, [2]), 'spin-orbit N': (0, [6]), 'spin-orbit 2N': (2, [2, 6]), 'Madelung 2N': (2, [2, 10])}
+   (t = 54.1 s)
+
+   multiplets: unsigned dims (first 20 levels): [1, 8, 35, 1, 112, 210, 8, 84, 560, 35, 700, 112, 400, 84, 1, 50]
+   signed K dims (levels with E <= 0, first 20): [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+
+   other cocycles in the same class (the order of the Dynkin edges; e_a rephased by beta(a) = (-1)^Q(a))
+   order reversed   [7, 6, 5, 4, 3, 2, 1, 0]: zero modes 19, max |lambda| 22.2305, multiplicities [(1, 2382), (19, 1)], max |spec - standard| = 5.86e-13
+   order random 0   [5, 1, 3, 0, 4, 2, 7, 6]: zero modes 19, max |lambda| 22.2305, multiplicities [(1, 2382), (19, 1)], max |spec - standard| = 1.19e-13
+   order random 1   [0, 4, 1, 7, 6, 5, 2, 3]: zero modes 19, max |lambda| 22.2305, multiplicities [(1, 2382), (19, 1)], max |spec - standard| = 8.43e-13
+
+checks: 20 PASS, 0 FAIL; time 65.8 s

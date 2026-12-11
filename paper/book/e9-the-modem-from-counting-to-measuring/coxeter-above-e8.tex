@@ -1,0 +1,187 @@
+\section{The Coxeter element from E8 up: finite order, translation, boost}\label{coxeter-above-e8}
+
+This section follows the Coxeter element of $E_n$ as the diagram grows past $E_8$, and shows why the modem stands at E9. The Coxeter element is the product of all the simple reflections of a diagram, each once. On $E_8$ it has order thirty, the Coxeter number. On affine $E_9$ it never comes round: thirty steps are a translation along the null root. From $E_{10}$ on it is a boost times rotations. One number, the determinant $9 - n$ of the form, decides which of the three regimes a storey is in: a rotation of finite order, a translation along a direction of no length, or a boost. So below nine a whole number is kept, at nine it only counts along the null direction, and above nine what is kept is continuous: circle, line, hyperbola.
+
+We first state the three regimes and what is proved of them. We then follow the element through each regime in detail, with the characteristic polynomials, the clocks of the chain and the overlap map of the storeys they make. Then one function that runs through all three regimes, the two ways of continuing it past nine, and the lattices that sit above twelve. The reading, that the regimes are what is counted, the modem and what is measured, is marked as such.
+
+\textbf{Three regimes.} Continue E8's diagram node by node and one number decides what kind of lattice each storey is:
+
+\[\det(E_n) = 9 - n .\]
+
+\textbf{Rotation, translation, boost.} Up to eight nodes the form is positive and the Coxeter element is a rotation of finite order; at nine the form has one direction of no length, $\delta$, and the Coxeter element is a translation along it that never returns; from ten on the form is Lorentzian and the Coxeter element is a boost. Circle, line, hyperbola:
+
+\begin{center}\begin{tabular}{llp{0.5\linewidth}l}\hline
+$n$ & form & the Coxeter element & we read it as \\ \hline
+6, 7, 8 & positive & a rotation: order 12, 18, 30 & what is counted \\
+9 & one null direction $\delta$ & a translation: $x \mapsto x - \langle x, b\rangle\,\delta$ after thirty steps & the modem \\
+10, 11, 12 & signature $(n - 1, 1)$ & a boost: eigenvalues $\lambda$ and $1/\lambda$, $\lambda > 1$ & what is measured \\
+\hline\end{tabular}\end{center}
+
+\textbf{What is proved.} The first three columns are theorems in Lean for $n = 6$ to $12$, as one statement keyed by the sign of $9 - n$ \mk{CRY-1346, CRY-1437}, and collected with the orders $2, 2, 6, 5, 8$ of the first five storeys \mk{CRY-1590}. The last column is a reading. Below nine every power of the element comes round, and what is kept there is a whole number; at and above nine nothing comes round. That a finite order goes with whole charges is not itself a theorem \mk{CRY-1590}.
+
+\textbf{Why E9.} This is why the modem is at E9, and it is the frame for the two equations of the modem. The section "The map at the modem" measures one step with the same three forms.
+
+\paragraph{The series in one statement}
+In Lean, for the Cartan matrices of $E_n$ \mk{CRY-1346, CRY-1437, CRY-1590}:
+
+\begin{itemize}
+\item $\det = 3, 2, 1, 0, -1, -2, -3$ for $n = 6, \dots, 12$;
+\item for $n = 6, 7, 8$ the form is positive definite and the Coxeter element has order exactly 12, 18, 30; for $n = 1, \dots, 5$ its order is 2, 2, 6, 5, 8;
+\item at $n = 9$ the kernel of the form is spanned by $\delta$, the Coxeter element $T_9$ fixes $\delta$, $(T_9^{30} - 1)^2 = 0$, $(x - 1)^2$ divides its characteristic polynomial, and $T_9^k \ne 1$ for every $k \ge 1$;
+\item for $n = 10, 11, 12$ the signature is $(n - 1, 1)$, and the characteristic polynomial has a real root $\lambda > 1$ whose inverse is a root too; at $n = 10$, $1.1762 < \lambda < 1.1764$.
+\end{itemize}
+The determinant $9 - n$ and the signatures are known mathematics, checked here on seven matrices; there is no induction on $n$, so $n \ge 13$ and the general statement are not in Lean.
+
+One function runs through all three regimes. With $x = e^s$ the zeros of the Coxeter polynomial of $E_n$ give
+
+\[n = 9 + 30\,s^2 + \tfrac{455}{2}\,s^4 + \tfrac{24661}{12}\,s^6 + \dots, \qquad s = i\theta \ (n < 9), \qquad s = \ln\lambda_n \ (n > 9) ,\]
+
+with $\theta$ a Coxeter angle below nine (computed; the polynomial checked for $n = 4$ to $16$) \mk{CRY-1913}. The coefficient is $30 = 2\cdot3\cdot5$, the value at $x = 1$ of the factors of period 2, 3 and 5 in E9's polynomial; it is also E8's Coxeter number, and which of the two it is here is open \mk{CRY-1913}. The continuation through nine is from an angle to a rapidity; it is not Mercator's pairing $\sin\theta = \tanh\varphi$ of the section "The map at the modem" \mk{CRY-1913, CRY-1923}. The section "The storey function and three views" below gives it in full.
+
+One remark on names. The tick of this paper is the projection onto E8 of E9's Coxeter element, with the rings of two, three and five. E8's own Coxeter element, also of order thirty, is a different element.
+
+\paragraph{The three regimes in detail}
+For $n \ge 9$ let $E_n$ continue E8's diagram as a chain: the extended node 9 hangs on node 8, node 10 on node 9, and so on, giving the diagram $T_{2,3,n-3}$. Its Coxeter element is the product of all $n$ simple reflections. The diagram is a tree, so its nodes fall into two classes with no edge inside either, and we take the bipartite order $T_n = G F$, with $F$ and $G$ the products of the reflections in the two classes; on a tree every order gives a conjugate element, so nothing below depends on the choice. Climbing from E8 to E9 to E10, $T_n$ passes through the three kinds of isometry: of finite order, unipotent, and stretching.
+
+\paragraph{E8: finite order}
+On E8 the Coxeter element has characteristic polynomial $\Phi_{30}$, the thirtieth cyclotomic polynomial. Its eigenvalues are $e^{2\pi i m/30}$ for the exponents $m \in \{1, 7, 11, 13, 17, 19, 23, 29\}$ (computed exactly) \mk{CRY-552}, and
+
+\[T_8^{30} = 1 :\]
+
+every root comes back to itself after thirty steps, and the 240 roots fall into eight orbits of thirty. This is a theorem \mk{CRY-080, CRY-053}. It is the recurrence of a finite system.
+
+\paragraph{E9: a translation, and no return}
+One node up, the characteristic polynomial is
+
+\[\chi_{T_9}(x) = (x - 1)^2\,(x + 1)\,(x^2 + x + 1)\,(x^4 + x^3 + x^2 + x + 1),\]
+
+with one Jordan block of size two at the eigenvalue 1 (computed exactly, and in Lean for the matrix of the element itself \mk{CRY-552, CRY-1211}). Its finite factors have orders 2, 3 and 5, those of the three rings of the chapter on the day, and not 30. No power of $T_9$ is the identity. On the lattice of E9 the thirtieth power is a translation along the null root,
+
+\[T_9^{30}\,x = x - \langle x, b\rangle\,\delta, \qquad \langle b, b\rangle = 30 ,\]
+
+and on 212 of each frame's 240 roots no power of $T_9$ brings a root back to itself; the other 28 are those with $\langle \alpha, b\rangle = 0$ (the non-return is a theorem) \mk{CRY-080, CRY-552}. Where E8 recurs, E9 does not. The section "The frames stack" followed each root along the stack through such a day; this section adds what the day does off the stack.
+
+The nine reflections also act on the larger lattice $E_8 \oplus U$, which the chapter on spacetime meets as E10's lattice. Write its vectors $(x, L, f)$ with $x$ in E8's lattice and $L, f$ whole numbers, with square $x \cdot x - 2Lf$; the stack is $L = 0$. There thirty steps act as
+
+\[(x, L, f) \;\longmapsto\; \big(x + L\,T_d,\ L,\ f + x \cdot T_d + 15\,L\big), \qquad T_d = (1, 0, 0, 3, 0, 2, 0, 1),\]
+
+with $T_d$ in simple-root coordinates and $\tfrac12\,T_d \cdot T_d = 15$. This is a theorem \mk{CRY-265}, and it keeps the form $x\cdot x - 2Lf$ \mk{CRY-836}. Without coordinates it is the Eichler transformation
+
+\[x \;\longmapsto\; x - \langle x, b\rangle\,\delta + \langle x, \delta\rangle\, b - 15\,\langle x, \delta\rangle\,\delta ,\]
+
+which reduces to the translation on the stack, where $\langle x, \delta\rangle = 0$ (computed exactly; $b = -T_d$, the sign depending on the order of the reflections) \mk{CRY-552}. Read with $x$ as transverse momentum, $L$ and $f$ as the two light-front components and $T_d$ as a velocity, it is term by term the light-front Galilean boost, and the $15\,L$ is the kinematic $\tfrac12 |T_d|^2$ of that boost, not a force (computed exactly, not in Lean; `not a force' is a verdict about what the formulas contain, and the day is not thirty ticks of the walk) \mk{CRY-831, CRY-559}; the day is $D = \exp(X)$ with $X^3 = 0$, a null rotation \mk{CRY-882}. So a day is a translation of the stack and, off it, a change of viewpoint, a shear of coordinates rather than a motion.
+
+\paragraph{E10 and above: a boost times rotations}
+From E10 on the Coxeter element stretches. We write $\lambda_n$ for its largest eigenvalue, the $\lambda$ of the table above. At E10 the matrix satisfies Lehmer's polynomial \cite{lehmer1933}
+
+\[x^{10} + x^9 - x^7 - x^6 - x^5 - x^4 - x^3 + x + 1 ,\]
+
+whose real root $\lambda_{10} = 1.17628\ldots$ lies in $(1.17628, 1.17629)$; both are theorems \mk{CRY-265}. That this is the characteristic polynomial of the element's own matrix, with a real root in $[1.17, 1.18]$, is proved in Lean (sequential order) \mk{CRY-1211}; that no power fixes a nonzero vector is computed and standard, not proven here \mk{CRY-265, CRY-552}. Above E10 the characteristic polynomials are computed exactly to E13, with largest roots
+
+\[\lambda_{11} = 1.23039, \quad \lambda_{12} = 1.26123, \quad \lambda_{13} = 1.28064 ,\]
+
+and for every $n$ checked the polynomial is
+
+\[\chi_{T_n}(x) = \frac{x^{\,n-2}\,(x^3 - x - 1) + x^3 + x^2 - 1}{x - 1},\]
+
+tested against the matrices for $n \le 14$ and at $n = 18, 25, 38$ \mk{CRY-774}, and for E8 to E24, E33 and E38 \mk{CRY-1170}. In Lean the characteristic polynomial and this identity are proved for $n = 9, \dots, 16$ only, for the sequential order, which is conjugate to the bipartite one \mk{CRY-1211}; for general $n$ Lean has only the conditional step that three consecutive instances of the identity give the recurrence $P_{n+1} = (x+1)P_n - xP_{n-1}$, so the formula for all $n$ is computed, not proved. It is the Coxeter polynomial of $E_n$ as Gross, Hironaka and McMullen state it, with Lehmer's polynomial at $n = 10$ \cite{gross2009}; Lehmer's polynomial, its Salem root and the plastic limit are standard results. As $n$ grows the largest root tends to the real root of $x^3 = x + 1$, the plastic number $1.32472$.
+
+The two real eigenvectors $v_\pm$, with eigenvalues $\lambda^{\pm 1}$, are null and $\langle v_+, v_- \rangle \ne 0$. So $T_n$ is a boost of rapidity $\log \lambda$ in the plane of signature $(1,1)$ that they span, times a rotation on the orthogonal complement, which is positive definite of dimension $n - 2$ (computed, $\lambda$ to 150 digits) \mk{CRY-781}. Under iteration every vector tends to the line of $v_+$. No rational relation was found among the rotation angles, so nothing is seen to return; this is evidence, not a proof \mk{CRY-781}. An argument from the irreducibility of the trace polynomials, checked by sympy though not through the full Galois group, makes every rotation angle irrational and, at E10 to E13, independent of the others and of $\pi$ over $\mathbb{Q}$; it is not in Lean \mk{CRY-556}.
+
+\paragraph{The clocks of the chain, and the clock of eight}
+The Coxeter element of $T_{2,3,n-3}$, which is $E_n$, has characteristic polynomial $\big[x^{n-2}(x^3 - x - 1) + (x^3 + x^2 - 1)\big]/(x - 1)$ (checked against the matrices for $n = 3$ to $40$). The cyclotomic polynomial $\Phi_m$ divides it exactly when $n \equiv k \pmod m$, for $(m, k) = (2,1), (3,0), (5,4), (8,5), (12,6), (18,7), (30,8)$: $m$ is the Coxeter number of the $k$-th member of the chain $A_1, A_2, A_4, D_5, E_6, E_7, E_8$, the days of the first storeys being $2, 3, 5, 8, 12, 18, 30$. No other $\Phi_m$ occurs in the Coxeter element; in particular there is no $\Phi_{13}$, nor $\Phi_{21}$ or $\Phi_{34}$. The product without the hub node, $H_n$, is another element: its order is $\mathrm{lcm}(2, 3, n-3)$, thirty exactly at $n = 8, 13, 18, 33$, and at E13 its sixth power agrees with E8's on the 20 roots that stay in E8, and its cube on 40 \mk{CRY-1170, CRY-1210, CRY-1209}. So the clock of thirty returns at E13 in $H_{13}$, not in the Coxeter element. A storey's clock comes round again every $m$ storeys: the clock of $5$ of the fourth storey returns at $E_9 = 4 + 5$, the clock of $8$ of the fifth at $E_{13} = 5 + 8$, E8's own clock of $30$ at $E_{38} = 8 + 30$. Nothing depends on $13$ as a number; why the days begin $2, 3, 5, 8$ has no structural reason found. The growth of the Coxeter elements tends to the real root $1.3247\ldots$ of $x^3 = x + 1$ (computed exactly for $n$ to $40$ on matrices and the divisibility pattern to $300$; beyond that from the literature, which we have not checked) \mk{CRY-1000}.
+
+The clock of eight is the Coxeter element of $D_5$ on nodes $1, 3, 4, 2, 5$, with characteristic polynomial $(x+1)(x^4+1)$. On its $40$ roots it has five cycles of $8$; on the sixteen of each generation it makes two rings of eight, and four steps carry every member to its mass partner. It is the first clock in the chain whose square is a quarter turn; no power of the tick or of E8's own Coxeter element has an eigenvalue of order $4$. At $E_{13}$ the $\Phi_8$ subspace has $T^4 = -1$ and $J = T^2$ with $J^2 = -1$ \mk{CRY-1002}. The Bell–CHSH value with settings on multiples of $2\pi/m$ of a turn reaches $2\sqrt2$ exactly when $8 \mid m$ (found by search for $m = 2, \dots, 48$ and $120$, not proved); for $m = 15$ and $30$ it is $2.81641$, $0.43$ per cent short, so the tick's clocks of $2, 3, 5$ alone fall short of the full value \mk{CRY-1002}. The quarter turn of the clock of eight is not the walk's complex unit: they are two different quarter turns, and whether some operator of E12 or E13 squares to the walk's is open \mk{CRY-1002}. Computed exactly except for the search.
+
+\paragraph{The 360-storey overlap map and the ceilings}
+Every finite mirror in the series comes from the seven days $2, 3, 5, 8, 12, 18, 30$ of the storeys below the modem, returning at $n \equiv k \pmod m$ for $(m, k) = (2,1), (3,0), (5,4), (8,5), (12,6), (18,7), (30,8)$ \mk{CRY-1753, CRY-1775}; no other cyclotomic factor $\Phi_d$ divides $P_n(x)$ up to $d = 240$ \mk{CRY-1000, CRY-1775}, and the 14 mixed-period modes of the 30-tick cycle ($\Phi_6, \Phi_{10}, \Phi_{15}$) never divide $P_n(x)$ at all \mk{CRY-1773}. Since $\operatorname{lcm}(2, 3, 5, 8, 12, 18, 30) = 360$, every mirror combination repeats verbatim every $360$ storeys from $E_9$ to $E_{368}$ (with repeated-return norm factors scaling linearly as $\kappa_m(j) = 1 + j(\kappa_m(1) - 1)$ \mk{CRY-1769}). Thus the series closes in four ceilings: \textbf{E8} (all finite roots and counts), \textbf{E9} (the unique modem with a count, since $P_n(1) = 9 - n$ vanishes only at $n = 9$), \textbf{E38} (the first complete 30-step octave where all seven clocks have returned at least once and $\lambda_{38} = 1.324689$ lies within $0.000029$ of the plastic limit), and \textbf{E368} with its final brand-new patch at \textbf{E349} (the ceiling for every multi-mirror overlap).
+
+Above E9, out of the $21$ pairs of finite clocks, $11$ meet and $10$ never meet, which gives three permanent exclusions:
+
+\begin{itemize}
+\item \textbf{E8 (period 30)} meets \textbf{none} of the other six clocks at any $n \ge 9$: E9 and E38 are neighbours at $(E_8, E_9), (E_{38}, E_{39}), (E_{68}, E_{69}), \dots$, and never merge on a single storey \mk{CRY-1773, CRY-1775}.
+\item \textbf{E6 (period 12)} sees only $3$ and $5$ (never $2, 8, 18, 30$).
+\item \textbf{E7 (period 18)} sees only $2, 5, 8$ (never $3, 12, 30$).
+\item \textbf{E4 (period 5)} is the sole clock compatible with every other clock except $E_8(30)$ (\texttt{E9/E39}, \texttt{E29}, \texttt{E54}, \texttt{E79}).
+\end{itemize}
+Over one complete $360$-storey super-cycle ($E_9$ to $E_{368}$), $14$ distinct multi-clock overlaps appear, capped at four clocks simultaneously across eight maximal ($\ge 3$-clock) patches (the remaining patches above E38):
+
+\begin{center}\small\begin{tabular}{llllp{.3\linewidth}}\hline
+Clocks meeting & First storey ($\ge 9$) & Repeats every & Exact /360 & Role in the map \\ \hline
+$2, 3, 5$ & \textbf{E9} (then \textbf{E39}) & \texttt{30} & \texttt{9} (+3 with 8) & Opening modem ($E_9$ uniquely adds $\Phi_1^2$) \\
+$2, 3, 8$ & \textbf{E21} & \texttt{24} & \texttt{12} (+3 with 5) & First meeting of colour and $D_5$ \\
+$2, 5, 8$ & \textbf{E29} & \texttt{40} & \texttt{5} (+4 with 3 or 18) & First meeting of five-clock and $D_5$ \\
+$3, 5, 12$ & \textbf{E54} & \texttt{60} & \texttt{6} & Maximal patch for $E_6$ \\
+$2, 8, 18$ & \textbf{E61} & \texttt{72} & \texttt{4} (+1 with 5) & First meeting of $D_5$ and $E_7$ \\
+$2, 3, 5, 8$ & \textbf{E69} (\texttt{69, 189, 309}) & \texttt{120} & \texttt{3} & Maximal colour patch \\
+$2, 5, 18$ & \textbf{E79} & \texttt{90} & \texttt{3} (+1 with 8) & First meeting of five-clock and $E_7$ \\
+$2, 5, 8, 18$ & \textbf{E349} & \texttt{360} & \texttt{1} & Grand odd patch (last new patch before E368) \\
+\hline\end{tabular}\end{center}
+
+Computed exactly, verified on $P_n(x)$ through $n = 369$ \mk{CRY-1775}.
+
+\paragraph{The storey function and three views}
+Divide the Coxeter polynomial of $E_n$ by $x^{(n+1)/2}$. At a zero each side is then a power less its inverse, and the zeros obey one equation on both sides of nine \mk{CRY-1913}:
+
+\[S\big(\tfrac{n+1}{2}z\big) = S\big(\tfrac{n-3}{2}z\big) + S\big(\tfrac{n-5}{2}z\big), \qquad S = \sin,\ z = \tfrac{2\pi m}{h} \ (n = 4, \dots, 8); \qquad S = \sinh,\ z = \eta_n = \ln\lambda_n \ (n \ge 10) .\]
+
+At E8 it is $\sin 54^\circ = \sin 30^\circ + \sin 18^\circ$; above nine it is checked for $n = 10$ to $24$, the identities to 40 digits, and none of it is in Lean. Solved for the storey,
+
+\[n(z) = 5 + \frac1z \ln\frac{e^{-3z} - e^{-z} - 1}{e^{3z} - e^{z} - 1} = 9 + 30\,z^2 + \tfrac{455}{2}\,z^4 + \tfrac{24661}{12}\,z^6 + \dots,\]
+
+even in $z$, with $z^2 = -\theta^2$ below nine, $0$ at E9 and $\eta_n^2$ above. Since $x^7(x^3 - x - 1) + x^3 + x^2 - 1 = (x-1)^3\,\Phi_2\Phi_3\Phi_5$, it reads in the three clocks of the modulation \mk{CRY-1923}:
+
+\[e^{(n-9)z} = 1 + \frac{8\,\sinh z\,\sinh\frac{3z}{2}\,\sinh\frac{5z}{2}}{e^{2z} + e^{3z} - e^{5z}} .\]
+
+The passage through nine is the quarter turn $\theta \to i\eta$. The modem's projection is a different pairing of circle and hyperbola: for a rotation $R$ and a boost $B$ with $u = \sin\theta = \tanh\varphi$, $\operatorname{tr}R\,\operatorname{tr}B = 4$, so the projection keeps $u$ and inverts the trace, the quarter turn keeps the trace, and the two agree at the shear of E9 \mk{CRY-1923}. As functions they are tied by the textbook identity of the Gudermannian, $M(\theta) = -i\,M^{-1}(i\theta)$, quoted from memory.
+
+The function gives two continuations of the whole series, and we use both as tools; the view we take as real is split at nine: discrete to E8, the modem, continuous from E10 (a reading).
+
+\begin{itemize}
+\item \textbf{All discrete.} Every $E_n$ with $n \ge 10$ (computed for $n = 10$ to $24$) holds nine finite root systems of rank $n - 1$, one for each node of E9 left out, each orthogonal to a time-like clock: $D_{n-1}$, $A_{n-1}$, $A_{n-2} + A_1$, $A_{n-4} + A_2 + A_1$, $A_{n-5} + A_4$, $D_5 + A_{n-6}$, $E_6 + A_{n-7}$, $E_7 + A_{n-8}$, $E_8 + A_{n-9}$. The last alone holds E8 whole; at E12 it is $E_8 + A_3$ and the $A_3$ is the twelve steps of space. Neither the tick nor the turn keeps any of the nine \mk{CRY-1914}. That these are all the maximal finite systems of real roots is a textbook theorem, quoted from memory; iterating a Coxeter element above nine is a probe.
+\item \textbf{All continuous.} The complement of $E_k$ in $E_n$ is Lorentzian for every $k$ once $n \ge 10$ (computed for $n$ up to 16), with three directions of space and one of time at $(k, n) = (6, 10), (7, 11), (8, 12)$; that of E6 in E10 is isometric to the spacetime lattice of E12 \mk{CRY-1915}.
+\item \textbf{One chord.} Two stages of four links read both ways share the vector between their clocks: $12\sinh^2(\eta/2) = |P|^2\sin^2(\theta/2)$. Mercator's pairing is excluded between the two readings; at E16 the 70 projected clocks with the 56 steps are the 126 roots of an $E_7$ (checked for the projections into $E_8 + A_{K-1}$ with $K = 8, 9, 13$; the exclusion is by hand) \mk{CRY-1922}.
+\end{itemize}
+Above twelve the complement of E8 holds the series again, shifted by nine: $E_n \supset E_8 \oplus E_{n-9} \oplus$ a line for every $n$ from 12 to 60 \mk{CRY-1902, CRY-1916}. At E16 no second E8 fits, and the eight links stand against the eight places of the nucleus's picture, a pairing put in by a common $A_7$ and not an isometry \mk{CRY-1901}; $E_{17} = E_8 \oplus E_8' \oplus \mathbb{Z}t$, the E8 on the nine links being $E_8'$ seen from the other time axis \mk{CRY-1907}; at E18 the two are joined by a plane with two null lines; $E_{21} = E_8 \oplus E_{12}' \oplus \langle 4\rangle$, two holons joined by a copy of our spacetime lattice that shares twelve steps with ours \mk{CRY-1918, CRY-1924}. A new orthogonal E8 appears at 17, 25, 33 \mk{CRY-1907}. The turn does not follow this nesting \mk{CRY-1908, CRY-1917}. Behind its returns stands one identity, for every shift $h$:
+
+\[\chi_n(x) = x^h\,\chi_{n-h}(x) - (x^3 + x^2 - 1)\,\frac{x^h - 1}{x - 1} ,\]
+
+so $\Phi_d$ with $d \mid h$ divides $\chi_n$ exactly when it divides $\chi_{n-h}$ (checked for $n = 12$ to $40$ and $h = 5, 8, 9, 12, 18, 30$) \mk{CRY-1917}. All of this is computed, with one choice of the line $t$ and of $E_8'$, other time axes not searched; none of it is in Lean.
+
+\paragraph{Two time axes}
+At E17 the two E8 on the nine links stand at right angles to two time axes: $E_8''$, of the steps and triples, to $N$, and $E_8' = r(E_8'')$ to $t = (-5, -5, 3^7)$. The mirror moves every root along one direction, $r(a) = a + \ell(a)\,d_0$, $d_0 = (-2, -2, 1^7)$, with $\ell(a) = a_i + a_j$ the root's coordinates on the two links $t$ singles out. With $\tau_0$ the part of $d_0$ at right angles to $N$, $|\tau_0|^2 = 14$, every root is a straight part and a part in the plane of the two axes, with 44, 84, 70, 28 and 14 roots at $|\ell| = 0, \tfrac13, \tfrac23, 1, \tfrac43$ (computed, one choice of $t$, not in Lean) \mk{CRY-1946}:
+
+\[a = a_0 + c\,\tau_0 , \qquad c = -\tfrac{3}{14}\,\ell(a) , \qquad |a_0|^2 = 2 - \tfrac{9}{14}\,\ell(a)^2 .\]
+
+With $r_N$ the mirror in $N$, $r\,r_N$ is the identity on seven dimensions and minus a boost by $\eta$ on the plane, of infinite order:
+
+\[(r\,r_N)^m a = a_0 + c\,(-1)^m\Big[\cosh(m\eta)\,\tau_0 + \tfrac{14}{9}\,\frac{\sinh(m\eta)}{\sinh\eta}\,N\Big], \qquad \cosh\eta = \tfrac{11}{3}, \quad e^{\eta} = \frac{(2 + \sqrt7)^2}{3} .\]
+
+The images $(r\,r_N)^m E_8''$ are a ladder of E8, each at right angles to a time axis at rapidity $m\eta$, all sharing the same $A_6 + A_1$ (the 44 roots with $\ell = 0$) and no other root pairwise, for $m = 0$ to $3$ \mk{CRY-1946}.
+
+Turn the time axis by a quarter, so that its squared length changes sign, and the mirror gives a rotation. For a mirror in $\tau + n$ with $|\tau|^2 = a$ and $|n|^2 = \mp b$,
+
+\[\cosh\eta = \frac{a + b}{a - b}, \quad \cos\theta = \frac{a - b}{a + b} : \qquad \cos\theta\,\cosh\eta = 1 , \qquad u = \sin\theta = \tanh\eta = \frac{2\sqrt{ab}}{a + b} , \qquad \tan\frac\theta2 = \tanh\frac\eta2 = \sqrt{\frac ba} .\]
+
+This holds for any mirror once the sign of one norm is flipped, and the flip is put in by hand: it is the modem's pairing, $\operatorname{tr}R\,\operatorname{tr}B = 4$ (the same $u$, the trace inverted), and what E17 supplies is the numbers. For $N$ against $t$, $(a, b) = (14, 8)$, $\cos\theta = \tfrac{3}{11}$ and $u = \tfrac{4\sqrt7}{11}$; inside the seven nucleon dimensions, $(8, 2)$, $\cos\theta = \tfrac35$, $\cosh\eta = \tfrac53$, $u = \tfrac45$ \mk{CRY-1946}. This corrects an earlier reading of the two axes, which took the $\sqrt7$ to mean that the modem has no clean $u$ there \mk{CRY-1907}. Between two stages of four links the pairing stays excluded, as above \mk{CRY-1922}. Not shown: that the turned axis is a lattice of the series.
+
+The mirror hands over no nucleon state whole: no nucleon root has $\ell = 0$ in any of the 72 placements of the labels, and one root splits into an even and an odd combination, $\tfrac12|a \pm r\,a|^2 = 4 - 3\ell^2$ and $3\ell^2$ \mk{CRY-1947, CRY-1948}. As a guide only: of eight rules of sign fixed before the run, one has lithium-6 and lithium-7 bound with $A = 5$ and beryllium-8 not (8 of 14 nuclides against a baseline of 7), on half the placements, a split chosen after the run; it misses six (lithium-8, helium-8 and boron-8 called unbound, beryllium-6, helium-7 and boron-7 bound), and the sign is not derived \mk{CRY-1948}.
+
+\paragraph{Structure and reading}
+The structure: the determinants, the orders, the translation at nine and the real pair $\lambda$, $1/\lambda$ above it. The reading: that the three regimes are what is counted, the modem and what is measured, and that the circle, the line and the hyperbola of the series are those of the map at the modem. No theorem relates $9 - n$ to the functions of the map; Lean joins a boost plane to the map for any real $\rho > 1$, not for the root of a Coxeter polynomial \mk{CRY-1346, CRY-1322}.
+
+\paragraph{What stays open}
+\begin{itemize}
+\item What the boost above E9 corresponds to physically: an expansion, a loss of phase coherence, or both.
+\item That the other eigenvalues above nine lie on the unit circle and that nothing above E9 returns: computed, not proven \mk{CRY-1346, CRY-781}.
+\item The determinant and the regimes for every $n$ by induction; Lean has $n = 6$ to $12$ and the orders for $n = 1$ to $5$.
+\item Any link from a finite order to whole charges, kinds or generations \mk{CRY-1590}.
+\item Whether some operator of E12 or E13 squares to the walk's complex unit \mk{CRY-1002}.
+\item Whether the quarter turn $\theta \to i\eta$ and the modem's $\sin\theta = \tanh\varphi$ can be made one statement, and whether the 30 of the storey function is the product of the three periods or E8's Coxeter number \mk{CRY-1913, CRY-1923}.
+\item Whether the time axis turned by a quarter, which gives the mirror of E17 the modem's pairing (as it would any mirror), is realised in the series; the ladder beyond $m = 3$ \mk{CRY-1946}.
+\item Other time axes for the islands above twelve, and whether anything uses the spacetime lattice inside E10 \mk{CRY-1914, CRY-1915, CRY-1918}; a meaning for the storey function between whole storeys.
+\item Whether some composite of the mirror of E17 with a Weyl element exchanges the two kinds of the twenty.
+\item What the coexisting mirror pockets in the maximal multi-clock overlap patches ($E_{21}, E_{29}, E_{54}, E_{61}, E_{69}, E_{79}, E_{349}$) couple to geometrically inside $E_n$ \mk{CRY-1775}.
+\end{itemize}
+
+\paragraph{What is put in.} The extension of $E_8$ to $E_9$ through $E_{13}$, the cut at node 9, and a manual Wick rotation of $i$ in the boosts of $\mathrm{Spin}(1,3)$ \mk{CRY-418}. Time is given: it is the ticking \mk{CRY-002}.

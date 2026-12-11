@@ -1,0 +1,116 @@
+{
+  "A8_det": 1,
+  "G_det": -3,
+  "n_roots_E8": 240,
+  "b_e8": [
+    -1,
+    0,
+    0,
+    -3,
+    0,
+    -2,
+    0,
+    -1
+  ],
+  "A8_times_b": [
+    -2,
+    3,
+    4,
+    -6,
+    5,
+    -4,
+    3,
+    -2
+  ],
+  "eb_value_counts_on_R8": {
+    "-6": 5,
+    "-5": 6,
+    "-4": 15,
+    "-3": 20,
+    "-2": 30,
+    "-1": 30,
+    "0": 28,
+    "1": 30,
+    "2": 30,
+    "3": 20,
+    "4": 15,
+    "5": 6,
+    "6": 5
+  },
+  "days": {
+    "D1": {
+      "isometry": true,
+      "det": 1,
+      "link_formula_exact": true,
+      "e8_formula_exact": true,
+      "hops_kept_in_H": 28,
+      "hops_mapped_to_neg_H": 30,
+      "hops_kept_in_H_pm": 58
+    },
+    "D2": {
+      "isometry": true,
+      "det": 1,
+      "link_formula_exact": true,
+      "e8_formula_exact": true,
+      "hops_kept_in_H": 28,
+      "hops_mapped_to_neg_H": 30,
+      "hops_kept_in_H_pm": 58
+    },
+    "D3": {
+      "isometry": true,
+      "det": 1,
+      "link_formula_exact": true,
+      "e8_formula_exact": true,
+      "hops_kept_in_H": 28,
+      "hops_mapped_to_neg_H": 30,
+      "hops_kept_in_H_pm": 58
+    },
+    "D4": {
+      "isometry": true,
+      "det": 1,
+      "link_formula_exact": true,
+      "e8_formula_exact": true,
+      "hops_kept_in_H": 28,
+      "hops_mapped_to_neg_H": 30,
+      "hops_kept_in_H_pm": 58
+    }
+  },
+  "ips_on_H": [
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2
+  ],
+  "ips_on_H_pm": [
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3
+  ],
+  "n_pairs_ip_m3_in_H": 2880,
+  "n_pairs_ip_m3_in_H_pm": 5760,
+  "n_distinct_sums_ip_m3_in_H": 6,
+  "n_distinct_sums_ip_m3_in_H_pm": 12,
+  "all_m3_pairs_strictly_opposite_e_diff_link_same_sign": true,
+  "all_sums_in_M_H": true,
+  "all_sums_in_M_H_pm": true,
+  "rank_sums_H": 4,
+  "rank_sums_H_pm": 4,
+  "rank_H_full": 12,
+  "stabiliser_M_on_H_count": 24,
+  "stabiliser_M_on_H_pm_count": 48,
+  "s4_gens_keep_H": true,
+  "we8_gens_keep_H": true,
+  "w_norm": -12,
+  "affine_reflection_S_preserves_G": true,
+  "affine_reflection_S_det_linear": -1,
+  "affine_reflection_S_is_direct_sum_linear": true,
+  "affine_reflection_S_fixes_all_960_hops": true,
+  "affine_reflection_v_in_M": true,
+  "verdict_direct_sum_claim": "CONFIRMED: every linear isometry keeping H or H U (-H) is a direct sum (stabiliser W(E8) x S4 on H, W(E8) x (S4 x Z2) on H U -H); every affine isometry keeping H has linear part in (W(E8) x S4) x {I, R_w} (direct sum) and translation v in {0, w/2} in M, with affine reflection S(x) = R_w(x) + w/2 fixing H pointwise (affine stabiliser (W(E8) x S4) x Z2)."
+}

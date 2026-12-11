@@ -1,0 +1,130 @@
+{
+ "roots_scan": {
+  "not a multiple of omega6": 228,
+  "0": 6,
+  "('k', -1)": 3,
+  "('k', 1)": 3
+ },
+ "table": [
+  {
+   "reading": "R1 one frame = one radian (unit arc), pitch 1 per round",
+   "flux": 1.0,
+   "delta": 0.3333333333333333,
+   "delta_reduced": 0.33333333333333326,
+   "all_amplitudes_nonneg": false,
+   "mu_over_e": 112.98853607509879,
+   "tau_over_mu": 10.172214042004834,
+   "note": "count laid round radius one, no share"
+  },
+  {
+   "reading": "R2 observer tick = frame; angle alpha*omega per frame",
+   "flux": 0.2222222222222222,
+   "delta": 0.07407407407407407,
+   "delta_reduced": 0.07407407407407418,
+   "all_amplitudes_nonneg": true,
+   "mu_over_e": 3.563695074946804,
+   "tau_over_mu": 39.09949788015922,
+   "note": "per frame 2/9: fails (factor three)"
+  },
+  {
+   "reading": "R3 observer tick = family step; angle alpha*omega per step, 3 steps",
+   "flux": 0.6666666666666666,
+   "delta": 0.2222222222222222,
+   "delta_reduced": 0.2222222222222221,
+   "all_amplitudes_nonneg": true,
+   "mu_over_e": 206.77031597272907,
+   "tau_over_mu": 16.81804673337755,
+   "note": "2/9 per step: the guide"
+  },
+  {
+   "reading": "R4 angle alpha*omega per E8 tick, 30 ticks a frame",
+   "flux": 6.666666666666666,
+   "delta": 2.222222222222222,
+   "delta_reduced": 0.12782711982902684,
+   "all_amplitudes_nonneg": true,
+   "mu_over_e": 10.181138351624126,
+   "tau_over_mu": 27.91030864143596,
+   "note": "frame = 30 ticks; flux 20/3 mod 2pi"
+  },
+  {
+   "reading": "R5 angle alpha*omega per E8 tick, 24 ticks a frame",
+   "flux": 5.333333333333333,
+   "delta": 1.7777777777777777,
+   "delta_reduced": -0.3166173246154178,
+   "all_amplitudes_nonneg": false,
+   "mu_over_e": 177.20683052252213,
+   "tau_over_mu": 10.917921058635413,
+   "note": "day of 24"
+  },
+  {
+   "reading": "R6 angle alpha*omega per E8 tick, 10 ticks per step: same as R4",
+   "flux": 6.666666666666667,
+   "delta": 2.2222222222222223,
+   "delta_reduced": 0.12782711982902684,
+   "all_amplitudes_nonneg": true,
+   "mu_over_e": 10.18113835162424,
+   "tau_over_mu": 27.910308641435826,
+   "note": ""
+  },
+  {
+   "reading": "R7 spiral phase 2 pi/30 per E8 tick, 30 ticks a frame",
+   "flux": 6.283185307179585,
+   "delta": 2.0943951023931953,
+   "delta_reduced": 2.220446049250313e-16,
+   "all_amplitudes_nonneg": true,
+   "mu_over_e": 1.000000000000006,
+   "tau_over_mu": 67.9411254969542,
+   "note": "whole turn: no flux"
+  },
+  {
+   "reading": "R8 spiral phase 2pi/30 per tick, one tick per frame",
+   "flux": 0.20943951023931953,
+   "delta": 0.06981317007977318,
+   "delta_reduced": 0.06981317007977328,
+   "all_amplitudes_nonneg": true,
+   "mu_over_e": 3.3009022991624044,
+   "tau_over_mu": 40.237458750374245,
+   "note": "0.2094 rad flux; delta=0.0698"
+  },
+  {
+   "reading": "R9 spiral phase 2pi/30 per tick, per step of 10 ticks, flux 3 steps: 2pi",
+   "flux": 6.283185307179585,
+   "delta": 2.0943951023931953,
+   "delta_reduced": 2.220446049250313e-16,
+   "all_amplitudes_nonneg": true,
+   "mu_over_e": 1.000000000000006,
+   "tau_over_mu": 67.9411254969542,
+   "note": ""
+  },
+  {
+   "reading": "R10 flux = share of bits omega per frame (same number as R3 since alpha = 1/3)",
+   "flux": 0.6666666666666666,
+   "delta": 0.2222222222222222,
+   "delta_reduced": 0.2222222222222221,
+   "all_amplitudes_nonneg": true,
+   "mu_over_e": 206.77031597272907,
+   "tau_over_mu": 16.81804673337755,
+   "note": ""
+  },
+  {
+   "reading": "R11 flux per frame = (pitch 1) x sqrt(2/9) (observer reads the root)",
+   "flux": 0.4714045207910317,
+   "delta": 0.15713484026367722,
+   "delta_reduced": 0.1571348402636772,
+   "all_amplitudes_nonneg": true,
+   "mu_over_e": 20.128015096306807,
+   "tau_over_mu": 23.61027279580558,
+   "note": "tower run 730: observer phase ruled out"
+  },
+  {
+   "reading": "R12 guide: delta = 2/9 (flux 2/3)",
+   "flux": 0.6666666666666666,
+   "delta": 0.2222222222222222,
+   "delta_reduced": 0.2222222222222221,
+   "all_amplitudes_nonneg": true,
+   "mu_over_e": 206.77031597272907,
+   "tau_over_mu": 16.81804673337755,
+   "note": "reference"
+  }
+ ]
+}

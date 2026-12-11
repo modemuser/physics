@@ -1,0 +1,82 @@
+import Reached.BigBangHeatDeathCMBAndArrowOfTime
+import Reached.CasiniBekensteinSecondLawAndHolography
+import Reached.ChandrasekharLimit
+import Reached.CheapRebases
+import Reached.ClassicGRKerrRNBirkhoffAndPlanckLocking
+import Reached.CoulombAndPeierls
+import Reached.DarkEnergyHiggsGenerationsAndQuantumDarwinism
+import Reached.DeBroglieOnTheWalk
+import Reached.DeepPutInReductionsAndE1SpinSelection
+import Reached.DegeneracyPressure
+import Reached.DiscreteCosmology
+import Reached.DiscreteMaxwellFCC
+import Reached.DoubleSlitAndSternGerlach
+import Reached.E10Symmetric126YukawaAndPetersonSupertrace
+import Reached.EnergyAndMass
+import Reached.EquivalencePrinciple
+import Reached.EquivalencePrincipleTurnRulesAndSpinStatistics
+import Reached.FCC12CosmologicalPrincipleAndIntrinsicPlanckTurn
+import Reached.FCC12JeansDeuteronNucleusAndModuliInflation
+import Reached.FCCDiracWalk3D
+import Reached.GalileoOnTheRule
+import Reached.GalileoSlowLimitOnTheWalk
+import Reached.GeodesicEquation
+import Reached.GravitationalWaves
+import Reached.GravityEntanglement
+import Reached.HiggsAndPhoton
+import Reached.HorizonInversionAndLatticeTurnaround
+import Reached.HorizonThermodynamics
+import Reached.HydrogenAtom
+import Reached.KerrVacuumBirkhoffGaugeAndLenseThirring
+import Reached.LightBendingAndShapiro
+import Reached.LightConeAndLocality
+import Reached.LoopSignsOnTheNet
+import Reached.LorentzBoostOfSolutions
+import Reached.LorentzBoostOnTheWalk
+import Reached.LorentzForce
+import Reached.MaxwellsDemonAndTolman
+import Reached.MultiSlitInterference
+import Reached.NewtonAndRedshift
+import Reached.NonDegenerateDTFlavorNoGoAndUnitaryPageCurve
+import Reached.PairCreation
+import Reached.PathIntegralAndAharonovBohm
+import Reached.Photon
+import Reached.PlancksLaw
+import Reached.PutInReductionsAndNonGreenLeadClosures
+import Reached.PutInReductionsPart3DerivativesIntegralsAndAlgebra
+import Reached.PutInReductionsPart4GroupActionsPDEsAndIntegrals
+import Reached.QuantumCompletionAndModuliInflation
+import Reached.QuantumFoundations
+import Reached.QuantumMotionAndTunnelling
+import Reached.QuaternionicE1GravityAndHorizonWalk
+import Reached.RapidityIsAHeight
+import Reached.ReversibleComputationAndLandauer
+import Reached.RiemannBigBangBounceThomsonCMBAndKacEnsembleArrow
+import Reached.SchrodingerOnTheWalk
+import Reached.SchwarzschildAndEinstein
+import Reached.SingularitiesFCC12LichnerowiczAndDynamical4DEinstein
+import Reached.SpecialRelativity
+import Reached.Static3DEinsteinLinearizedEIHAndFresnelDrag
+import Reached.SternGerlachAndNoSignalling
+import Reached.StrongForce
+import Reached.TargetsAttachFirst
+import Reached.TargetsAttachSecond
+import Reached.ThermodynamicsAndBoltzmann
+import Reached.TunnellingOnTheWalk
+import Reached.UncertaintyAndEhrenfest
+import Reached.UnruhEffect
+import Reached.Why3Plus1HuygensProtonBaryogenesisAndDarkMatter
+import Reached.Why3Plus1SpinStatisticsAndEverettLoopholes
+import Reached.Z2GaugeLoops
+import Reached.Z5AnarchyDW45EscapeAndBlochHorizonNoGo
+
+/-!
+# Reached laws library root (`Reached`)
+
+**Records:** none
+**Shows:**
+- Imports every module in `Reached` proving that objects of `Physics` satisfy named physical laws.
+**Does not show:**
+- Aggregator root only; introduces no declarations of its own and leaves law statements and explicit put-in hypotheses to the imported modules.
+**Rests on:** none (mathematics only)
+-/

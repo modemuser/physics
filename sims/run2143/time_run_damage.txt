@@ -1,0 +1,5 @@
+<local-path>:63: RuntimeWarning: invalid value encountered in scalar divide
+  return [round(float(abs(c[m]) / abs(c[0])), 4) for m in range(1, 7)], h
+real 44.72
+user 39.08
+sys 5.29

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: >-
+  If you use this work, please cite it as below. For a fixed version, cite a release
+  (a tag v...); its PDFs are attached to the release and carry the same version under their titles.
+title: "The Exceptional Universe: particles from E8, spacetime from E12, and gravity and the quantum from E9, the modem between them"
+type: software
+authors:
+  - family-names: Misera
+    given-names: Thomas
+    affiliation: Independent researcher
+repository-code: "https://github.com/modemuser/physics"
+url: "https://modemuser.github.io/physics/"
+license:
+  - Apache-2.0   # code and Lean
+  - CC-BY-4.0    # text, papers and figures (LICENSE-text)
+keywords:
+  - E8
+  - Lean 4
+  - quantum mechanics
+  - general relativity
+  - modem

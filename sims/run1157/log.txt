@@ -1,0 +1,6 @@
+c = 8.1650e-03; ceiling passes one at budget 2/(3c) = 81.6
+budget     1: p = 1: share 1.2245%, least made on the spot 0.9870; p = 1/B: share 1.2245%, least made on the spot 0.9870; p = 1/B^2: share 1.2245%, least made on the spot 0.9870 | 1.5cB = 1.2247%, 1.5c = 1.2247%, 1.5c/B = 1.22474%; ceiling 2/(3cB) = 81.650
+budget     4: p = 1: share 4.8989%, least made on the spot 0.9508; p = 1/B: share 1.2247%, least made on the spot 0.9877; p = 1/B^2: share 0.3062%, least made on the spot 0.9969 | 1.5cB = 4.8990%, 1.5c = 1.2247%, 1.5c/B = 0.30619%; ceiling 2/(3cB) = 20.412
+budget    16: p = 1: share 19.5959%, least made on the spot 0.8040; p = 1/B: share 1.2247%, least made on the spot 0.9877; p = 1/B^2: share 0.0765%, least made on the spot 0.9992 | 1.5cB = 19.5959%, 1.5c = 1.2247%, 1.5c/B = 0.07655%; ceiling 2/(3cB) = 5.103
+budget    64: p = 1: share 78.3837%, least made on the spot 0.2162; p = 1/B: share 1.2247%, least made on the spot 0.9878; p = 1/B^2: share 0.0191%, least made on the spot 0.9998 | 1.5cB = 78.3837%, 1.5c = 1.2247%, 1.5c/B = 0.01914%; ceiling 2/(3cB) = 1.276
+budget   128: p = 1: share 156.7673%, least made on the spot -0.5677; p = 1/B: share 1.2247%, least made on the spot 0.9878; p = 1/B^2: share 0.0096%, least made on the spot 0.9999 | 1.5cB = 156.7673%, 1.5c = 1.2247%, 1.5c/B = 0.00957%; ceiling 2/(3cB) = 0.638

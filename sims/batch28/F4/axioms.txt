@@ -1,0 +1,3 @@
+'Physics.Attach.Batch28.AKindIsHowManyItMeets.a_kind_is_how_many_it_meets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

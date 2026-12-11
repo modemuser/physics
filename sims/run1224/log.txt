@@ -1,0 +1,27 @@
+<local-path>:19: RuntimeWarning: Mean of empty slice
+  prof = np.array([N[(r >= a) & (r < b)].mean() for a, b in zip(edges[:-1], edges[1:])])
+<local-path>:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+lattice
+   field at distance 4: u = 0.0771, clock = 0.8569
+   field at distance 8: u = 0.0346, clock = 0.9331
+   field at distance 16.0: u = 0.0111, clock = 0.9781
+lattice: 43904 places; source 0.6; packet 5.0 wide starts 16.0 away; m = 1.0
+   tick   distance   speed inward   law's speed   speed/law   off the line   clock over the packet
+     10    15.180      0.01519       0.03539      0.429       0.0000        0.97631    | clock at the middle 0.97563: law 0.01759, speed/law 0.864
+     20    14.827      0.03532       0.07182      0.492       0.0000        0.97342    | clock at the middle 0.97487: law 0.03658, speed/law 0.966
+     30    14.282      0.05448       0.10405      0.524       0.0000        0.96924    | clock at the middle 0.97356: law 0.05573, speed/law 0.977
+     40    13.547      0.07354       0.12429      0.592       0.0001        0.96584    | clock at the middle 0.97165: law 0.07550, speed/law 0.974
+     50    12.602      0.09453       0.13835      0.683       0.0002        0.96313    | clock at the middle 0.96869: law 0.09862, speed/law 0.959
+     60    11.425      0.11763       0.16650      0.706       0.0004        0.95686    | clock at the middle 0.96394: law 0.12730, speed/law 0.924
+liquid
+   field at distance 4: u = 0.1142, clock = 0.7958
+   field at distance 8: u = 0.0457, clock = 0.9126
+   field at distance 13.0: u = 0.0207, clock = 0.9594
+liquid: 110592 places; source 1.0; packet 4.0 wide starts 13.0 away; m = 1.0
+   tick   distance   speed inward   law's speed   speed/law   off the line   clock over the packet
+     20    12.561      0.01074       0.03563      0.301       0.1385        0.95165    | clock at the middle 0.95744: law 0.01461, speed/law 0.735
+     40    12.002      0.02795       0.06370      0.439       0.1408        0.94313    | clock at the middle 0.95507: law 0.03134, speed/law 0.892
+     60    11.220      0.03911       0.08469      0.462       0.1396        0.93368    | clock at the middle 0.95035: law 0.05014, speed/law 0.780
+     80    10.284      0.04681       0.10257      0.456       0.1674        0.92358    | clock at the middle 0.94340: law 0.06917, speed/law 0.677
+    100     9.310      0.04872       0.11195      0.435       0.2587        0.91754    | clock at the middle 0.93430: law 0.08815, speed/law 0.553

@@ -1,0 +1,20 @@
+{
+ "control_j_down_first_rule1": {
+  "score": 11,
+  "misses": [
+   "Li-7",
+   "B-10",
+   "O-17"
+  ]
+ },
+ "A_j_up_first_rule1": {
+  "score": 13,
+  "misses": [
+   "B-10"
+  ]
+ },
+ "B_j_up_first_rule2": {
+  "score": 14,
+  "misses": []
+ }
+}

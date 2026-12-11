@@ -1,0 +1,24 @@
+{
+ "so8": {
+  "alg": "so8",
+  "D": 28,
+  "aut_group_rank": 7,
+  "aut_group_order": "2^7",
+  "single_unflippable": [],
+  "pairs_generic": {
+   "walls": 14,
+   "unflippable": []
+  }
+ },
+ "so16": {
+  "alg": "so16",
+  "D": 120,
+  "aut_group_rank": 15,
+  "aut_group_order": "2^15",
+  "single_unflippable": [],
+  "pairs_generic": {
+   "walls": 60,
+   "unflippable": []
+  }
+ }
+}

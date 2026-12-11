@@ -1,0 +1,73 @@
+63 rules
+sub 0 [8] 112 roots
+sub 1 [8] 72 roots
+sub 2 [7, 1] 58 roots
+sub 3 [5, 2, 1] 38 roots
+sub 4 [4, 4] 40 roots
+sub 5 [5, 3] 52 roots
+sub 6 [6, 2] 78 roots
+sub 7 [7, 1] 128 roots
+G1 1-1/(k-1)^1                                          V=(72,15750,267904) mid=218.7500 dm=+5.79e-02 end=3720.889 de=+7.00e-02 J1=False J2=False J3=False 
+G1 1-1/(k-1)^2                                          V=(79.2,16578.9,277826) mid=209.3301 dm=+1.24e-02 end=3507.909 de=+8.72e-03 J1=False J2=False J3=False 
+G1 1-2/(k-1)^1                                          V=(64,14875,257600) mid=232.4219 dm=+1.24e-01 end=4025.000 de=+1.57e-01 J1=False J2=False J3=False 
+G1 1-2/(k-1)^2                                          V=(78.4,16532.9,277445) mid=210.8788 dm=+1.99e-02 end=3538.836 de=+1.76e-02 J1=False J2=False J3=False 
+G1 1-3/(k-1)^1                                          V=(56,14000,247296) mid=250.0000 dm=+2.09e-01 end=4416.000 de=+2.70e-01 J1=False J2=False J3=False 
+G1 1-3/(k-1)^2                                          V=(77.6,16486.8,277063) mid=212.4593 dm=+2.75e-02 end=3570.401 de=+2.67e-02 J1=False J2=False J3=False 
+G1 1-2/9/(k-1)^1                                        V=(78.2222,16430.6,275918) mid=210.0497 dm=+1.59e-02 end=3527.364 de=+1.43e-02 J1=False J2=False J3=False 
+G1 1-2/9/(k-1)^2                                        V=(79.8222,16614.8,278123) mid=208.1471 dm=+6.67e-03 end=3484.283 de=+1.92e-03 J1=False J2=False J3=False 
+G2 1-2/3/(k-1)                                          V=(74.6667,16041.7,271339) mid=214.8438 dm=+3.91e-02 end=3634.000 de=+4.50e-02 J1=False J2=False J3=False 
+G2 1-1/3/(k-1)                                          V=(77.3333,16333.3,274773) mid=211.2069 dm=+2.15e-02 end=3553.103 de=+2.17e-02 J1=False J2=False J3=False 
+G1 1-1/(k)^1                                            V=(72.7273,15793.8,268272) mid=217.1641 dm=+5.03e-02 end=3688.740 de=+6.07e-02 J1=False J2=False J3=False 
+G1 1-1/(k)^2                                            V=(79.3388,16583.4,277853) mid=209.0204 dm=+1.09e-02 end=3502.107 de=+7.05e-03 J1=False J2=False J3=False 
+G1 1-2/(k)^1                                            V=(65.4545,14962.5,258336) mid=228.5938 dm=+1.06e-01 end=3946.800 de=+1.35e-01 J1=False J2=False J3=False 
+G1 1-2/(k)^2                                            V=(78.6777,16541.9,277498) mid=210.2486 dm=+1.68e-02 end=3527.027 de=+1.42e-02 J1=False J2=False J3=False 
+G1 1-3/(k)^1                                            V=(58.1818,14131.2,248400) mid=242.8809 dm=+1.75e-01 end=4269.375 de=+2.28e-01 J1=False J2=False J3=False 
+G1 1-3/(k)^2                                            V=(78.0165,16500.3,277143) mid=211.4976 dm=+2.29e-02 end=3552.368 de=+2.15e-02 J1=False J2=False J3=False 
+G1 1-2/9/(k)^1                                          V=(78.3838,16440.3,276000) mid=209.7407 dm=+1.44e-02 end=3521.134 de=+1.25e-02 J1=False J2=False J3=False 
+G1 1-2/9/(k)^2                                          V=(79.8531,16615.8,278129) mid=208.0792 dm=+6.34e-03 end=3483.011 de=+1.56e-03 J1=False J2=False J3=False 
+G2 1-2/3/(k)                                            V=(75.1515,16070.8,271584) mid=213.8458 dm=+3.42e-02 end=3613.819 de=+3.92e-02 J1=False J2=False J3=False 
+G2 1-1/3/(k)                                            V=(77.5758,16347.9,274896) mid=210.7349 dm=+1.92e-02 end=3543.581 de=+1.90e-02 J1=False J2=False J3=False 
+G1 1-1/(k+1)^1                                          V=(73.3333,15833.3,268615) mid=215.9091 dm=+4.42e-02 end=3662.927 de=+5.33e-02 J1=False J2=False J3=False 
+G1 1-1/(k+1)^2                                          V=(79.4444,16587.3,277877) mid=208.7912 dm=+9.78e-03 end=3497.755 de=+5.80e-03 J1=False J2=False J3=False 
+G1 1-2/(k+1)^1                                          V=(66.6667,15041.7,259021) mid=225.6250 dm=+9.12e-02 end=3885.319 de=+1.17e-01 J1=False J2=False J3=False 
+G1 1-2/(k+1)^2                                          V=(78.8889,16549.6,277546) mid=209.7837 dm=+1.46e-02 end=3518.194 de=+1.17e-02 J1=False J2=False J3=False 
+G1 1-3/(k+1)^1                                          V=(60,14250,249428) mid=237.5000 dm=+1.49e-01 end=4157.131 de=+1.95e-01 J1=False J2=False J3=False 
+G1 1-3/(k+1)^2                                          V=(78.3333,16511.9,277216) mid=210.7903 dm=+1.95e-02 end=3538.922 de=+1.76e-02 J1=False J2=False J3=False 
+G1 1-2/9/(k+1)^1                                        V=(78.5185,16449.1,276076) mid=209.4929 dm=+1.32e-02 end=3516.064 de=+1.11e-02 J1=False J2=False J3=False 
+G1 1-2/9/(k+1)^2                                        V=(79.8765,16616.6,278134) mid=208.0288 dm=+6.10e-03 end=3482.055 de=+1.28e-03 J1=False J2=False J3=False 
+G2 1-2/3/(k+1)                                          V=(75.5556,16097.2,271812) mid=213.0515 dm=+3.04e-02 end=3597.517 de=+3.45e-02 J1=False J2=False J3=False 
+G2 1-1/3/(k+1)                                          V=(77.7778,16361.1,275010) mid=210.3571 dm=+1.74e-02 end=3535.846 de=+1.67e-02 J1=False J2=False J3=False 
+G1 1-1/(k+8)^1                                          V=(75.7895,16031.2,270480) mid=211.5234 dm=+2.30e-02 end=3568.833 de=+2.62e-02 J1=False J2=False J3=False 
+G1 1-1/(k+8)^2                                          V=(79.7784,16603.8,277993) mid=208.1240 dm=+6.56e-03 end=3484.569 de=+2.00e-03 J1=False J2=False J3=False 
+G1 1-2/(k+8)^1                                          V=(71.5789,15437.5,262752) mid=215.6710 dm=+4.31e-02 end=3670.800 de=+5.56e-02 J1=False J2=False J3=False 
+G1 1-2/(k+8)^2                                          V=(79.5568,16582.6,277779) mid=208.4371 dm=+8.07e-03 end=3491.577 de=+4.02e-03 J1=False J2=False J3=False 
+G1 1-3/(k+8)^1                                          V=(67.3684,14843.8,255024) mid=220.3369 dm=+6.56e-02 end=3785.512 de=+8.85e-02 J1=False J2=False J3=False 
+G1 1-3/(k+8)^2                                          V=(79.3352,16561.4,277564) mid=208.7521 dm=+9.59e-03 end=3498.624 de=+6.05e-03 J1=False J2=False J3=False 
+G1 1-2/9/(k+8)^1                                        V=(79.0643,16493.1,276491) mid=208.6030 dm=+8.87e-03 end=3497.034 de=+5.59e-03 J1=False J2=False J3=False 
+G1 1-2/9/(k+8)^2                                        V=(79.9508,16620.3,278160) mid=207.8816 dm=+5.38e-03 end=3479.145 de=+4.44e-04 J1=False J2=False J3=False 
+G2 1-2/3/(k+8)                                          V=(77.193,16229.2,273056) mid=210.2415 dm=+1.68e-02 end=3537.316 de=+1.72e-02 J1=False J2=False J3=False 
+G2 1-1/3/(k+8)                                          V=(78.5965,16427.1,275632) mid=209.0053 dm=+1.08e-02 end=3506.925 de=+8.43e-03 J1=False J2=False J3=False 
+G3 1-1/D_island                                         V=(79.8817,16624,278191) mid=208.1074 dm=+6.48e-03 end=3482.534 de=+1.42e-03 J1=False J2=False J3=False 
+G3 1-1/sqrt(D_island)                                   V=(76.9231,16493.5,276008) mid=214.4157 dm=+3.70e-02 end=3588.100 de=+3.18e-02 J1=False J2=False J3=False 
+G4 1-1/h^2                                              V=(79.4444,16573.7,277349) mid=208.6199 dm=+8.95e-03 end=3491.110 de=+3.89e-03 J1=False J2=False J3=False 
+G4 1-1/h                                                V=(73.3333,15701.4,262752) mid=214.1098 dm=+3.55e-02 end=3582.982 de=+3.03e-02 J1=False J2=False J3=False 
+G4 1-1/(h(h-1))                                         V=(79.3939,16570.7,277299) mid=208.7145 dm=+9.41e-03 end=3492.695 de=+4.34e-03 J1=False J2=False J3=False 
+G5 V-84                                                 V=(-4,16541,278124) mid=-4135.2500 dm=-2.10e+01 end=-69531.000 de=-2.10e+01 J1=False J2=False J3=False 
+G5 V-80 invalid
+G5 V-Vp_{k-9}                                           V=(80,16545,267208) mid=206.8125 dm=+2.14e-04 end=3340.100 de=-3.95e-02 J1=False J2=False J3=True 
+G5 V-Vp_{k-8}                                           V=(80,16433,261583) mid=205.4125 dm=-6.56e-03 end=3269.787 de=-5.98e-02 J1=False J2=False J3=False 
+G5 V-bases in sub 8 (remove node 0)                     V=(80,16625,278208) mid=207.8125 dm=+5.05e-03 end=3477.600 de=+0.00e+00 J1=False J2=True J3=False 
+G5 V-bases in sub 8 (remove node 1)                     V=(80,16625,278208) mid=207.8125 dm=+5.05e-03 end=3477.600 de=+0.00e+00 J1=False J2=True J3=False 
+G5 V-bases in sub 7x1 (remove node 2)                   V=(80,16625,278208) mid=207.8125 dm=+5.05e-03 end=3477.600 de=+0.00e+00 J1=False J2=True J3=False 
+G5 V-bases in sub 5x2x1 (remove node 3)                 V=(80,16625,278208) mid=207.8125 dm=+5.05e-03 end=3477.600 de=+0.00e+00 J1=False J2=True J3=False 
+G5 V-bases in sub 4x4 (remove node 4)                   V=(80,16625,278208) mid=207.8125 dm=+5.05e-03 end=3477.600 de=+0.00e+00 J1=False J2=True J3=False 
+G5 V-bases in sub 5x3 (remove node 5)                   V=(80,16625,278208) mid=207.8125 dm=+5.05e-03 end=3477.600 de=+0.00e+00 J1=False J2=True J3=False 
+G5 V-bases in sub 6x2 (remove node 6)                   V=(80,16625,278208) mid=207.8125 dm=+5.05e-03 end=3477.600 de=+0.00e+00 J1=False J2=True J3=False 
+G5 V-bases in sub 7x1 (remove node 7)                   V=(80,16625,278208) mid=207.8125 dm=+5.05e-03 end=3477.600 de=+0.00e+00 J1=False J2=True J3=False 
+G6 fast pair loses 1                                    V=(79.2857,16583.3,277841) mid=209.1592 dm=+1.16e-02 end=3504.307 de=+7.68e-03 J1=False J2=False J3=False 
+G6 fast pair loses 2                                    V=(78.5714,16541.7,277475) mid=210.5303 dm=+1.82e-02 end=3531.499 de=+1.55e-02 J1=False J2=False J3=False 
+G6 fast pair loses 3                                    V=(77.8571,16500,277108) mid=211.9266 dm=+2.49e-02 end=3559.190 de=+2.35e-02 J1=False J2=False J3=False 
+G7 P_r(k-3/250)                                         V=(79.1479,16541.3,277238) mid=208.9929 dm=+1.08e-02 end=3502.781 de=+7.24e-03 J1=False J2=False J3=False 
+G7 P_r(k-5/417)                                         V=(79.1485,16541.4,277238) mid=208.9920 dm=+1.08e-02 end=3502.761 de=+7.24e-03 J1=False J2=False J3=False 
+G7 k->k(1-6e-4)                                         V=(79.5304,16541.3,276850) mid=207.9878 dm=+5.90e-03 end=3481.064 de=+9.96e-04 J1=False J2=False J3=False 
+hits 0

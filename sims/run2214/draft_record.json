@@ -1,0 +1,43 @@
+[
+ {
+  "title": "Z2 of the Born derivation reduced: a far turn leaves A's reduced state unchanged for every unitary (real or complex composition, the one i not needed), the walk keeps it inside the cone; Z2 is then equivalent to Z0's local form (the chance of a reading of A is a function of A's reduced state), so Z0 and Z2 merge into one premise",
+  "statement": "Computed exactly (run 2214, sympy and Gaussian-integer matrices); the general identities by hand. (A) For any rho on C^dA x C^dB and any V on B, (tr_B[(1 x V) rho (1 x V)^+])_ij = sum rho_(ib')(jb'') (V^+ V)_(b''b'), so tr_B is blind to every far V for every rho iff V^+ V = 1 (symbolic: generic 3 x 3 V; unit quaternion V with residual (|q|^2 - 1) tr_B rho); an unread far reading in any basis leaves rho_A too. (B) Over the reals (R^4 x R^4, two chronons as quaternions) every orthogonal far map, conjugation included, leaves rho_A (CRY-098 in reduced-state form): no-signalling does not need the one shared i (CRY-857); with the one i a far conjugation is not a map of C^2 (x)_C C^2 at all ((ia) x b = a x (ib) go to opposite images), so the one i narrows the far maps to C-linear ones. (C) A far reading kept and conditioned on steers: on the singlet rho_A goes from 1/2 to a projector; QUA-089 (the far place writes nothing) closes this route and makes the far operation a turn. (D) Two pure states with one rho_A are related by a far unitary (Schmidt/Uhlmann; exact example 3/5|00> + 4/5|11> with b0 = (3/5, 4i/5), b1 = (4i/5, 3/5)), so for chances on pure states: p = f(rho_A) iff p is invariant under every far unitary (Z2). (E) Two chronons with spin on a ring of 10 places, rational coin in Q(i), far turn (1 + 2i + 2j + 4k)/5 at d(A, B) = 4: every A-local block (either walker, both) is unchanged exactly for t < d and changes at t = d (walker 2 arriving: a signal at one link a step); with the product walk walker 1's whole reduced state never changes (t <= 10); with a meeting gate (spins swap when both at one place) it changes at t = 2, the first meeting, inside B's cone. (F) [W^-t X_A W^t, u_B] = 0 for t < d and nonzero at t = d (projector and spin at A; d = 4 and 3). Verdict: Z2 is supplied given Z0L, the chance of a reading of A is a function of A's reduced state; by (D) Z0L and Z2 are the same premise on pure states, so run 2212's Z0 and Z2 merge into one. QUA-089 supplies the far turn (no record, no steering) but not Z0L, and puts the reading at the meeting, where the cone gives no protection; there Z0L must be stated for the chronon's reduced state at a product reading. NEW relative to CRY-2026 and CRY-2027 (Z2 no longer a separate premise), CRY-098 (reduced-state and complex forms; the one i not needed), CRY-065 and BOT-113 (used: the cone protects places, not walkers, once a meeting interacts), QUA-089 (what it supplies made exact), CRY-170 and CRY-429 (the clean-crystal complex partial trace is drafted, not in Lean).",
+  "open": "Z0L (chance of a reading of A is a function of A's reduced state) is put in, not derived; it is equivalent to Z2 on pure states, so this reduces two premises to one, it does not remove one. The walk is a 1D ring of 10 places with a rational coin and a stand-in meeting gate, not the tower's eight-link tick; the cone statements rest on CRY-065 and BOT-113. Mixed global states not covered by (D). No Lean: a draft (ptraceB_far_turn, ptraceB_far_iff, Z2_of_Z0L, uhlmann_pure, far_turn_unseen_in_cone) is in sims/run2214/lab_notes.md; the clean-crystal complex partial trace exists only in Targets/ (CRY-429) and in Mixed/Counts/ThePairAcrossTheWall.",
+  "open_class": "assumption",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "see": [
+   "CRY-2026",
+   "CRY-2027",
+   "CRY-098",
+   "CRY-065",
+   "BOT-113",
+   "QUA-089",
+   "QUA-096",
+   "QUA-122",
+   "QUA-090",
+   "CRY-857",
+   "CRY-860",
+   "CRY-854",
+   "CRY-170",
+   "CRY-429",
+   "CRY-1829",
+   "QUA-023",
+   "QUA-116"
+  ],
+  "rung": "Quantum equations",
+  "runs": [
+   2214
+  ],
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [
+   "TOWER",
+   "MATH",
+   "MEET"
+  ],
+  "part_of": "CRY-2026"
+ }
+]

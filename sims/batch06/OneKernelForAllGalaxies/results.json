@@ -1,0 +1,38 @@
+{
+  "btfr_Lelli2019_N": 123,
+  "btfr_obs_slopes": {
+    "OLS_y_on_x": 3.4863446052195513,
+    "inverse_OLS": 3.75410208801395,
+    "error_weighted": 3.6669125432766574
+  },
+  "a6_M1b_universal": {
+    "btfr_slope": 2.4213135390115643,
+    "rar_rms_dex": 0.3654378116247653,
+    "rar_bias_at_minus11p75": -0.6340029853208424
+  },
+  "a6_S3b_accel_scaled": {
+    "btfr_slope": 3.4910220047079004,
+    "rar_rms_dex": 0.20348510699720346,
+    "W": 19.48813141053461,
+    "a_star_m_s2": 3.1485488987245836e-13
+  },
+  "dwarfs": {
+    "sparc_galaxies_exceeding_W54_at_outer_edge": "63 / 175",
+    "ultrafaint_Mdyn_over_Mstar_mem": "100 - 1000 (vs 6.4 max at W=5.4)"
+  },
+  "clusters_from_memory": {
+    "M_b_cluster_Msun": 100000000000000.0,
+    "R_cl_S3a_kpc": 1782.3236292930737,
+    "R_cl_S3b_kpc": 6653.492682422331,
+    "enclosed_dark_frac_at_500kpc_S3a": 0.28053266633642504,
+    "enclosed_dark_frac_at_500kpc_S3b": 0.07514850077477886,
+    "effective_Mdark_over_Mb_500kpc_S3a": 1.5148763982166953,
+    "effective_Mdark_over_Mb_500kpc_S3b": 1.4646442801004398
+  },
+  "verdicts": {
+    "a_BTFR": "DISAGREES (one linear kernel gives v^2 ~ M_b, slope ~2.4 vs 3.5-4.0)",
+    "b_RAR": "DISAGREES (one linear kernel gives 0.365 dex scatter & -0.63 dex low-g bias)",
+    "c_dwarfs": "DISAGREES (63/175 SPARC galaxies exceed W=5.4 bound; ultra-faints ~100-1000)",
+    "c_clusters": "NEEDS DATA (global W~5.4 matches cosmic/cluster budget from memory, but radial lensing + X-ray gas profiles needed; galaxy-scaled S3 spreads to 1.8-6.7 Mpc)"
+  }
+}

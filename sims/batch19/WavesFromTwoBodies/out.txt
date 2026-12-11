@@ -1,0 +1,22 @@
+B2 WavesFromTwoBodies (3D BCC L=40, detector r_det=8.5)
+============================================================================
+Static BCC Poisson calibration (Dirichlet R_bound=18.5, M=1.0): fitted M = 0.9946 (target 1.000)
+
+1) Markovian diffusive count walk (B13-type) l=2 rms amplitude at r=10:
+   omega=0.10: rms l=2 amp = 6.671e-06 (strongly damped)
+   omega=0.16: rms l=2 amp = 4.938e-06 (strongly damped)
+
+2) BCC Wave Solvers: Scalar Count (Box Phi = -4 pi T00) vs Conserved Rank-2 (Box Psi_ab = -4 pi T_ab):
+   omega   GR_pred     P_scalar   P_sc/GR   l2_frac   P_rank2    P_r2/GR   (TT/total)
+    0.10   6.400e-06  2.173e-07   0.034    0.9979    5.422e-06   0.847
+    0.13   3.089e-05  2.225e-06   0.072    0.9987    1.066e-05   0.345
+    0.16   1.074e-04  3.788e-05   0.353    0.9985    1.148e-04   1.069
+    0.20   4.096e-04  4.217e-05   0.103    0.9786    3.123e-04   0.762
+    0.24   1.223e-03  2.060e-04   0.168    0.9880    1.020e-03   0.834
+
+Frequency scaling slopes (log P vs log omega; GR exact = 6.000):
+  Scalar wave slope = 7.670, mean P_scalar / P_GR = 0.1460 (exact continuum 1/6 = 0.1667)
+  Rank-2 TT slope   = 6.312, mean P_rank2  / P_GR = 0.7715 (exact GR = 1.0000)
+  Polarisations at omega=0.20: pole (h_+=4.5600e-03, h_x=4.5773e-03); equator (h_+=2.2539e-03, h_x=0.0000e+00)
+
+Unequal-mass control (M1=0.7, M2=0.3, CM-centered, omega=0.10): P_scalar/P_GR = 0.2519, l0=0.0001, l1=0.0000, l2=0.9899

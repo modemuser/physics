@@ -1,0 +1,27 @@
+=== R1: TwoHandsAsTwoHalves ===
+1. W_fix(p/2) @ W_rev(p/2) == W_strang(p) error        : 1.923e-16
+   W_fix(p/2)^dag == W_rev(-p/2) error                  : 4.389e-17
+   W_fix(p/2) @ W_fix(p/2)^dag == I error               : 1.509e-18
+2. Swap-factorized (same-sign W_rev): H_half@S@H_half@S == diag(W_strang, W_strang_rev) 4x4 : 2.633e-16, 16-wire : 5.299e-16
+   Dirac-Strang form H_1(p) = diag(W_fix(p/2), W_fix(-p/2)): H_1@S@H_1^dag@S == diag(W_strang(p), W_strang(p)^dag) 4x4 : 2.748e-16, 16-wire : 5.527e-16
+   (Contrast missing-R-slot L_half@S@R_half@S vs both moving: err = 5.869e-01)
+   CRITICAL SIGN DISTINCTION: On a chiral L/R pair, H_1@S@H_1^dag@S moves L by W_fix(p/2)W_rev(p/2) = W_strang(p)
+   and R by W_fix(-p/2)W_rev(-p/2) = W_strang(p)^dag; with H_half@S@H_half@S, R uses W_rev(p/2) = W_fix(-p/2)^dag.
+
+3. O(p^2) Anisotropy Comparison (m = 0):
+   q=0.005 | fixed=3.8490e-03 | strang_single=2.7778e-06 | strang_half=6.9444e-07
+   q=0.02  | fixed=1.5396e-02 | strang_single=4.4446e-05 | strang_half=1.1111e-05
+   q=0.05  | fixed=3.8497e-02 | strang_single=2.7785e-04 | strang_half=6.9449e-05
+   q=0.1   | fixed=7.7039e-02 | strang_single=1.1122e-03 | strang_half=2.7785e-04
+   E_LV,2 (q=0.05, 1 step = 1.14349 l_P): single-step phase 4.530e+19 / group 2.615e+19 GeV;
+                                          two-half-step phase 9.060e+19 / group 5.230e+19 GeV.
+   (Note: CRY-1338 / N21-18's 2.615e19 GeV vs 1.307e19 GeV follows exact q^2 coefficient matching E_LV,2 ~ M_Pl/sqrt(c2).)
+
+4. All 23 E8 W-rings Dirac-Strang mass shells (m=0.08):
+   L= 2: rest_err=2.78e-17, exact cos(w)=cos(m)*Tr(W_s)/2 err=8.88e-16, diag k1=2pi/L aniso=1.477e+00
+   L= 3: rest_err=2.78e-17, exact cos(w)=cos(m)*Tr(W_s)/2 err=7.08e-16, diag k1=2pi/L aniso=5.659e-01
+   L= 5: rest_err=2.78e-17, exact cos(w)=cos(m)*Tr(W_s)/2 err=7.08e-16, diag k1=2pi/L aniso=1.175e-01
+   L= 6: rest_err=2.78e-17, exact cos(w)=cos(m)*Tr(W_s)/2 err=8.88e-16, diag k1=2pi/L aniso=6.674e-02
+   L=10: rest_err=2.78e-17, exact cos(w)=cos(m)*Tr(W_s)/2 err=8.88e-16, diag k1=2pi/L aniso=1.392e-02
+   L=15: rest_err=2.78e-17, exact cos(w)=cos(m)*Tr(W_s)/2 err=8.88e-16, diag k1=2pi/L aniso=4.040e-03
+   L=30: rest_err=2.78e-17, exact cos(w)=cos(m)*Tr(W_s)/2 err=1.67e-15, diag k1=2pi/L aniso=4.772e-04

@@ -1,0 +1,330 @@
+======================================================================
+PART 1: the formula for a full orbit, by isotypic pieces
+======================================================================
+Proof (also in lab_notes.md): X isometry of C, X^h = 1, orbit {X^j r} of period l | h, G = sum_{j<l} X^j r r^T X^-j, A = G C acts v -> sum_j X^j r <X^j r, v>.
+ (i) A X = X A (X permutes the orbit); so A preserves each rational isotypic piece V_d = ker Phi_d(X) (Phi_d cyclotomic, d | h).
+ (ii) pieces are C-orthogonal: <v,w> = <Xv,Xw>; eigenvalues lam, mu of X with lam mu != 1 give <v,w> = lam mu <v,w> = 0; lam mu = 1 means mu = conj lam, same Phi_d.
+ (iii) so <X^j r, v> = <X^j P_d r, v> for v in V_d, and tr(A|V_d) = sum_j <X^j P_d r, X^j P_d r> = l <P_d r, P_d r>.
+ (iv) a single orbit generates in V_d only the cyclic module Q[x]/Phi_d, dimension phi(d), so A is nonzero on a phi(d)-dim subspace; there A is X-commuting and C-self-adjoint, i.e. an element of the real field Q(zeta_d)^+ acting by multiplication: its eigenvalues are the conjugates of one number lam_d with trace l <P_d r, P_d r>.
+ (v) hence pdet(G C) = prod_d N_{Q(zeta_d)^+/Q}(lam_d) (d = 1, 2: lam = l <Pr,Pr>/1); it equals prod_d (l n_d / phi(d))^phi(d) exactly when all conjugates are equal (the real planes have equal shares) -- 'scalar'. No Gram factor: the pieces are orthogonal, A is block-diagonal.
+
+-- W (tick, order 30) on all rings of the 240 roots
+  fixed vector b = [3, 6, 8, 15, 10, 6, 3, 1]  <b,b> = 30
+  number of rings: 23  lengths: [(2, 1), (3, 2), (5, 6), (6, 2), (10, 4), (15, 6), (30, 2)]
+  ring 0 (f=-1): ring 30, span 8, pieces orthogonal True, product-over-pieces = pdet True; pdet = 1944000 = 2^6 3^5 5^3
+      d=1(dim 1) share=1/60 scalar lam=1 det=1; d=2(dim 1) share=1/4 scalar lam=15 det=15; d=3(dim 2) share=1/3 scalar lam=10 det=100; d=5(dim 4) share=2/5 scalar lam=6 det=1296
+  ring 1 (f=-2): ring 15, span 7, pieces orthogonal True, product-over-pieces = pdet True; pdet = 4050 = 2^1 3^4 5^2
+      d=1(dim 1) share=1/15 scalar lam=2 det=2; d=3(dim 2) share=1/3 scalar lam=5 det=25; d=5(dim 4) share=3/5 NOT scalar lam=9/2 det=81
+  ring 2 (f=-3): ring 10, span 6, pieces orthogonal True, product-over-pieces = pdet True; pdet = 240 = 2^4 3^1 5^1
+      d=1(dim 1) share=3/20 scalar lam=3 det=3; d=2(dim 1) share=1/4 scalar lam=5 det=5; d=5(dim 4) share=3/5 NOT scalar lam=3 det=16
+  ring 3 (f=-4): ring 15, span 7, pieces orthogonal True, product-over-pieces = pdet True; pdet = 16200 = 2^3 3^4 5^2
+      d=1(dim 1) share=4/15 scalar lam=8 det=8; d=3(dim 2) share=1/3 scalar lam=5 det=25; d=5(dim 4) share=2/5 scalar lam=3 det=81
+  ring 4 (f=-5): ring 6, span 4, pieces orthogonal True, product-over-pieces = pdet True; pdet = 60 = 2^2 3^1 5^1
+      d=1(dim 1) share=5/12 scalar lam=5 det=5; d=2(dim 1) share=1/4 scalar lam=3 det=3; d=3(dim 2) share=1/3 scalar lam=2 det=4
+  ring 5 (f=1): ring 30, span 8, pieces orthogonal True, product-over-pieces = pdet True; pdet = 1944000 = 2^6 3^5 5^3
+      d=1(dim 1) share=1/60 scalar lam=1 det=1; d=2(dim 1) share=1/4 scalar lam=15 det=15; d=3(dim 2) share=1/3 scalar lam=10 det=100; d=5(dim 4) share=2/5 scalar lam=6 det=1296
+  ring 6 (f=-2): ring 15, span 7, pieces orthogonal True, product-over-pieces = pdet True; pdet = 4050 = 2^1 3^4 5^2
+      d=1(dim 1) share=1/15 scalar lam=2 det=2; d=3(dim 2) share=1/3 scalar lam=5 det=25; d=5(dim 4) share=3/5 NOT scalar lam=9/2 det=81
+  ring 7 (f=2): ring 15, span 7, pieces orthogonal True, product-over-pieces = pdet True; pdet = 4050 = 2^1 3^4 5^2
+      d=1(dim 1) share=1/15 scalar lam=2 det=2; d=3(dim 2) share=1/3 scalar lam=5 det=25; d=5(dim 4) share=3/5 NOT scalar lam=9/2 det=81
+  ring 8 (f=0): ring 3, span 2, pieces orthogonal True, product-over-pieces = pdet True; pdet = 9 = 3^2
+      d=3(dim 2) share=1 scalar lam=3 det=9
+  ring 9 (f=-3): ring 10, span 6, pieces orthogonal True, product-over-pieces = pdet True; pdet = 240 = 2^4 3^1 5^1
+      d=1(dim 1) share=3/20 scalar lam=3 det=3; d=2(dim 1) share=1/4 scalar lam=5 det=5; d=5(dim 4) share=3/5 NOT scalar lam=3 det=16
+  ring 10 (f=-6): ring 5, span 5, pieces orthogonal True, product-over-pieces = pdet True; pdet = 6 = 2^1 3^1
+      d=1(dim 1) share=3/5 scalar lam=6 det=6; d=5(dim 4) share=2/5 scalar lam=1 det=1
+  ring 11 (f=0): ring 5, span 4, pieces orthogonal True, product-over-pieces = pdet True; pdet = 25 = 5^2
+      d=5(dim 4) share=1 NOT scalar lam=5/2 det=25
+  ring 12 (f=3): ring 10, span 6, pieces orthogonal True, product-over-pieces = pdet True; pdet = 240 = 2^4 3^1 5^1
+      d=1(dim 1) share=3/20 scalar lam=3 det=3; d=2(dim 1) share=1/4 scalar lam=5 det=5; d=5(dim 4) share=3/5 NOT scalar lam=3 det=16
+  ring 13 (f=2): ring 15, span 7, pieces orthogonal True, product-over-pieces = pdet True; pdet = 4050 = 2^1 3^4 5^2
+      d=1(dim 1) share=1/15 scalar lam=2 det=2; d=3(dim 2) share=1/3 scalar lam=5 det=25; d=5(dim 4) share=3/5 NOT scalar lam=9/2 det=81
+  ring 14 (f=0): ring 5, span 4, pieces orthogonal True, product-over-pieces = pdet True; pdet = 25 = 5^2
+      d=5(dim 4) share=1 NOT scalar lam=5/2 det=25
+  ring 15 (f=0): ring 2, span 1, pieces orthogonal True, product-over-pieces = pdet True; pdet = 4 = 2^2
+      d=2(dim 1) share=1 scalar lam=4 det=4
+  ring 16 (f=4): ring 15, span 7, pieces orthogonal True, product-over-pieces = pdet True; pdet = 16200 = 2^3 3^4 5^2
+      d=1(dim 1) share=4/15 scalar lam=8 det=8; d=3(dim 2) share=1/3 scalar lam=5 det=25; d=5(dim 4) share=2/5 scalar lam=3 det=81
+  ring 17 (f=3): ring 10, span 6, pieces orthogonal True, product-over-pieces = pdet True; pdet = 240 = 2^4 3^1 5^1
+      d=1(dim 1) share=3/20 scalar lam=3 det=3; d=2(dim 1) share=1/4 scalar lam=5 det=5; d=5(dim 4) share=3/5 NOT scalar lam=3 det=16
+  ring 18 (f=0): ring 5, span 4, pieces orthogonal True, product-over-pieces = pdet True; pdet = 25 = 5^2
+      d=5(dim 4) share=1 NOT scalar lam=5/2 det=25
+  ring 19 (f=0): ring 3, span 2, pieces orthogonal True, product-over-pieces = pdet True; pdet = 9 = 3^2
+      d=3(dim 2) share=1 scalar lam=3 det=9
+  ring 20 (f=5): ring 6, span 4, pieces orthogonal True, product-over-pieces = pdet True; pdet = 60 = 2^2 3^1 5^1
+      d=1(dim 1) share=5/12 scalar lam=5 det=5; d=2(dim 1) share=1/4 scalar lam=3 det=3; d=3(dim 2) share=1/3 scalar lam=2 det=4
+  ring 21 (f=0): ring 5, span 4, pieces orthogonal True, product-over-pieces = pdet True; pdet = 25 = 5^2
+      d=5(dim 4) share=1 NOT scalar lam=5/2 det=25
+  ring 22 (f=6): ring 5, span 5, pieces orthogonal True, product-over-pieces = pdet True; pdet = 6 = 2^1 3^1
+      d=1(dim 1) share=3/5 scalar lam=6 det=6; d=5(dim 4) share=2/5 scalar lam=1 det=1
+  ring of thirty: 2^6 3^5 5^3   = prod_p (30/p)^(p-1) = 15 x 10^2 x 6^4 = 1944000
+  exponent of prime q in prod_{p|30} (30/p)^(p-1) (the fixed line gives 1): 7 - (q - 1) = 8 - q: {2: 6, 3: 5, 5: 3}
+-- H0 (hub-less turn of E8, order 30), orbit of theta and of alpha_4 (the hub), and of alpha_8
+  H0 on theta: ring 5, span 5, pieces orthogonal True, product-over-pieces = pdet True; pdet = 6 = 2^1 3^1
+      d=1(dim 1) share=3/5 scalar lam=6 det=6; d=5(dim 4) share=2/5 scalar lam=1 det=1
+  H0 on alpha_4: ring 30, span 8, pieces orthogonal True, product-over-pieces = pdet True; pdet = 1944000 = 2^6 3^5 5^3
+      d=1(dim 1) share=1/60 scalar lam=1 det=1; d=2(dim 1) share=1/4 scalar lam=15 det=15; d=3(dim 2) share=1/3 scalar lam=10 det=100; d=5(dim 4) share=2/5 scalar lam=6 det=1296
+  H0 on alpha_8: ring 5, span 4, pieces orthogonal True, product-over-pieces = pdet True; pdet = 25 = 5^2
+      d=5(dim 4) share=1 NOT scalar lam=5/2 det=25
+-- c = Coxeter element of E8 (order 30, no fixed line), orbit of theta
+  c on theta: ring 30, span 8, pieces orthogonal True, product-over-pieces = pdet True; pdet = 518400 = 2^8 3^4 5^2
+      d=30(dim 8) share=1 NOT scalar lam=15/2 det=518400
+  shares of theta in the four real planes (exponent pairs 1/29, 7/23, 11/19, 13/17), total 2: {1: np.float64(1.298624176), 7: np.float64(0.328242487), 11: np.float64(0.14858942), 13: np.float64(0.224543918)}  sum 2.0
+  exact: eigenvalues of C G_30 are 15 x (plane share), each twice; minimal polynomial of 15 s:
+   charpoly(C G_30) = (x**4 - 30*x**3 + 240*x**2 - 720*x + 720)**2
+-- E7: theta = [2, 2, 3, 4, 3, 2, 1], W_7 = s_theta c of order 12, charpoly (x - 1)*(x + 1)**2*(x**2 + 1)*(x**2 + x + 1)
+  E7 turn on theta: ring 12, span 6, pieces orthogonal True, product-over-pieces = pdet True; pdet = 1296 = 2^4 3^4
+      d=1(dim 1) share=1/24 scalar lam=1 det=1; d=2(dim 1) share=3/8 scalar lam=9 det=9; d=3(dim 2) share=1/3 scalar lam=4 det=16; d=4(dim 2) share=1/4 scalar lam=3 det=9
+-- E6: theta = [1, 2, 2, 3, 2, 1], W_6 = s_theta c of order 6, charpoly (x - 1)*(x + 1)*(x**2 + x + 1)**2
+  E6 turn on theta: ring 6, span 4, pieces orthogonal True, product-over-pieces = pdet True; pdet = 48 = 2^4 3^1
+      d=1(dim 1) share=1/12 scalar lam=1 det=1; d=2(dim 1) share=1/4 scalar lam=3 det=3; d=3(dim 2) share=2/3 scalar lam=4 det=16
+-- H_10 (hub-less) order 42: charpoly (x - 1)*(x + 1)*(x**2 + x + 1)*(x**6 + x**5 + x**4 + x**3 + x**2 + x + 1)
+  H_10 on theta(E8): ring 7, span 7, pieces orthogonal True, product-over-pieces = pdet True; pdet = -5046 = 2^1 3^1 29^2
+      d=1(dim 1) share=-3/7 scalar lam=-6 det=-6; d=7(dim 6) share=10/7 NOT scalar lam=10/3 det=841
+  H_10 on alpha_9: ring 7, span 6, pieces orthogonal True, product-over-pieces = pdet True; pdet = 49 = 7^2
+      d=7(dim 6) share=1 NOT scalar lam=7/3 det=49
+  H_10 on alpha_10: ring 7, span 6, pieces orthogonal True, product-over-pieces = pdet True; pdet = 49 = 7^2
+      d=7(dim 6) share=1 NOT scalar lam=7/3 det=49
+-- H_11 (hub-less) order 24: charpoly (x - 1)*(x + 1)**2*(x**2 + 1)*(x**4 + 1)*(x**2 + x + 1)
+  H_11 on theta(E8): ring 8, span 8, pieces orthogonal True, product-over-pieces = pdet True; pdet = -49152 = 2^14 3^1
+      d=1(dim 1) share=-3/4 scalar lam=-12 det=-12; d=2(dim 1) share=1/4 scalar lam=4 det=4; d=4(dim 2) share=1/2 scalar lam=4 det=16; d=8(dim 4) share=1 NOT scalar lam=4 det=64
+  H_11 on alpha_9: ring 8, span 7, pieces orthogonal True, product-over-pieces = pdet True; pdet = 64 = 2^6
+      d=2(dim 1) share=1/4 scalar lam=4 det=4; d=4(dim 2) share=1/4 scalar lam=2 det=4; d=8(dim 4) share=1/2 NOT scalar lam=2 det=4
+  H_11 on alpha_11: ring 8, span 7, pieces orthogonal True, product-over-pieces = pdet True; pdet = 64 = 2^6
+      d=2(dim 1) share=1/4 scalar lam=4 det=4; d=4(dim 2) share=1/4 scalar lam=2 det=4; d=8(dim 4) share=1/2 NOT scalar lam=2 det=4
+-- H_12 (hub-less) order 18: charpoly (x - 1)*(x + 1)*(x**2 + x + 1)**2*(x**6 + x**3 + 1)
+  H_12 on theta(E8): ring 9, span 9, pieces orthogonal True, product-over-pieces = pdet True; pdet = -526338 = 2^1 3^6 19^2
+      d=1(dim 1) share=-1 scalar lam=-18 det=-18; d=3(dim 2) share=1/3 scalar lam=3 det=9; d=9(dim 6) share=5/3 NOT scalar lam=5 det=3249
+  H_12 on alpha_9: ring 9, span 8, pieces orthogonal True, product-over-pieces = pdet True; pdet = 81 = 3^4
+      d=3(dim 2) share=1/3 scalar lam=3 det=9; d=9(dim 6) share=2/3 NOT scalar lam=2 det=9
+  H_12 on alpha_12: ring 9, span 8, pieces orthogonal True, product-over-pieces = pdet True; pdet = 81 = 3^4
+      d=3(dim 2) share=1/3 scalar lam=3 det=9; d=9(dim 6) share=2/3 NOT scalar lam=2 det=9
+-- H_13 (hub-less) order 30: charpoly (x - 1)*(x + 1)**2*(x**2 + x + 1)*(x**4 - x**3 + x**2 - x + 1)*(x**4 + x**3 + x**2 + x + 1)
+  H_13 on theta(E8): ring 10, span 10, pieces orthogonal True, product-over-pieces = pdet True; pdet = -357216 = 2^5 3^1 61^2
+      d=1(dim 1) share=-6/5 scalar lam=-24 det=-24; d=2(dim 1) share=1/5 scalar lam=4 det=4; d=5(dim 4) share=1/5 scalar lam=1 det=1; d=10(dim 4) share=9/5 NOT scalar lam=9 det=3721
+  H_13 on alpha_9: ring 10, span 9, pieces orthogonal True, product-over-pieces = pdet True; pdet = 100 = 2^2 5^2
+      d=2(dim 1) share=1/5 scalar lam=4 det=4; d=5(dim 4) share=1/2 NOT scalar lam=5/2 det=25; d=10(dim 4) share=3/10 NOT scalar lam=3/2 det=1
+  H_13 on alpha_13: ring 10, span 9, pieces orthogonal True, product-over-pieces = pdet True; pdet = 100 = 2^2 5^2
+      d=2(dim 1) share=1/5 scalar lam=4 det=4; d=5(dim 4) share=1/2 NOT scalar lam=5/2 det=25; d=10(dim 4) share=3/10 NOT scalar lam=3/2 det=1
+======================================================================
+PART 2: partial days by the clocks
+======================================================================
+checks: S_20, S_28, S_30 = 65536 1036800 1944000  V_11, V_20, V_28, V_30 = 80 16625 278208 518400
+closed form: S_k / S_30 = T_k(E_W) / 30^8 with T_k(E) = det[ sin(pi (e_a - e_b) k / 30) / sin(pi (e_a - e_b) / 30) ]  (diagonal k), E_W = [0, 15, 10, 20, 6, 12, 18, 24]
+  max relative deviation over k = 1..60 (60 digits): 2.42e-55
+  c: V_k / V_30 = T_k(E_c) / 30^8, E_c = [1, 7, 11, 13, 17, 19, 23, 29]  max rel deviation k = 1..60: 2.7e-55
+  other ring of thirty of W: S_k ratio to S_k of theta's ring, k = 8..30: [1]
+  block vanishing (rational pieces b=1, clock 2, 3, 5; off-diagonal blocks, and the non-scalar part of the diagonal blocks) vs the rule 'ratio of eigenvalues has order dividing k': mismatches over k = 0..59: 0
+  classes k = 30 n + r: sides of S (n + eigenvalue of G30^-1 G_r), irreducible factor degrees; remainders (k mod 2, k mod 3, k mod 5)
+   r= 0 rem=(0,0,0) incomplete clocks []         degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r= 1 rem=(1,1,1) incomplete clocks [2, 3, 5]  degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r= 2 rem=(0,2,2) incomplete clocks [3, 5]     degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r= 3 rem=(1,0,3) incomplete clocks [2, 5]     degrees [1, 1, 1, 1, 1, 1, 2] 
+   r= 4 rem=(0,1,4) incomplete clocks [3, 5]     degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r= 5 rem=(1,2,0) incomplete clocks [2, 3]     degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r= 6 rem=(0,0,1) incomplete clocks [5]        degrees [1, 1, 1, 1, 2, 2] 
+   r= 7 rem=(1,1,2) incomplete clocks [2, 3, 5]  degrees [1, 1, 3, 3] 
+   r= 8 rem=(0,2,3) incomplete clocks [3, 5]     degrees [1, 1, 3, 3] 
+   r= 9 rem=(1,0,4) incomplete clocks [2, 5]     degrees [1, 1, 1, 2, 3] 
+   r=10 rem=(0,1,0) incomplete clocks [3]        degrees [1, 1, 1, 1, 1, 1, 2] 
+   r=11 rem=(1,2,1) incomplete clocks [2, 3, 5]  degrees [1, 1, 1, 1, 1, 1, 2] 
+   r=12 rem=(0,0,2) incomplete clocks [5]        degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r=13 rem=(1,1,3) incomplete clocks [2, 3, 5]  degrees [1, 1, 1, 1, 1, 1, 2] 
+   r=14 rem=(0,2,4) incomplete clocks [3, 5]     degrees [1, 1, 1, 1, 1, 1, 2] 
+   r=15 rem=(1,0,0) incomplete clocks [2]        degrees [1, 1, 1, 1, 1, 1, 2] 
+   r=16 rem=(0,1,1) incomplete clocks [3, 5]     degrees [1, 1, 1, 1, 1, 1, 2] 
+   r=17 rem=(1,2,2) incomplete clocks [2, 3, 5]  degrees [1, 1, 1, 1, 1, 1, 2] 
+   r=18 rem=(0,0,3) incomplete clocks [5]        degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r=19 rem=(1,1,4) incomplete clocks [2, 3, 5]  degrees [1, 1, 1, 1, 1, 1, 2] 
+   r=20 rem=(0,2,0) incomplete clocks [3]        degrees [1, 1, 1, 1, 1, 1, 2] 
+   r=21 rem=(1,0,1) incomplete clocks [2, 5]     degrees [1, 1, 1, 2, 3] 
+   r=22 rem=(0,1,2) incomplete clocks [3, 5]     degrees [1, 1, 3, 3] 
+   r=23 rem=(1,2,3) incomplete clocks [2, 3, 5]  degrees [1, 1, 3, 3] 
+   r=24 rem=(0,0,4) incomplete clocks [5]        degrees [1, 1, 1, 1, 2, 2] 
+   r=25 rem=(1,1,0) incomplete clocks [2, 3]     degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r=26 rem=(0,2,1) incomplete clocks [3, 5]     degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r=27 rem=(1,0,2) incomplete clocks [2, 5]     degrees [1, 1, 1, 1, 1, 1, 2] 
+   r=28 rem=(0,1,3) incomplete clocks [3, 5]     degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r=29 rem=(1,2,4) incomplete clocks [2, 3, 5]  degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+  split classes: [0, 1, 2, 4, 5, 12, 18, 25, 26, 28, 29]   expected from run 1882: [0,1,2,4,5,12,18,25,26,28,29]: True
+  by the set of incomplete clocks:
+     () [(0, 'S')]
+     (2,) [(15, '-')]
+     (2, 3) [(5, 'S'), (25, 'S')]
+     (2, 3, 5) [(1, 'S'), (7, '-'), (11, '-'), (13, '-'), (17, '-'), (19, '-'), (23, '-'), (29, 'S')]
+     (2, 5) [(3, '-'), (9, '-'), (21, '-'), (27, '-')]
+     (3,) [(10, '-'), (20, '-')]
+     (3, 5) [(2, 'S'), (4, 'S'), (8, '-'), (14, '-'), (16, '-'), (22, '-'), (26, 'S'), (28, 'S')]
+     (5,) [(6, '-'), (12, 'S'), (18, 'S'), (24, '-')]
+-- Schur decomposition: S_k = det(G_cc) det(G_ii - G_ic G_cc^-1 G_ci); complete pieces decoupled from each other
+  det(B)^2 = 1/225 (B = bases of the four rational pieces, so S_k = det(B)^2 det G'_k)
+  r=6: incomplete [5], complete pieces [1, 2, 3] decoupled: True; S_k = [det(B)^2 det G_cc] x [det Schur] ; identity True
+       det(B)^2 det G_cc = k**4/2700
+       Schur determinant of the incomplete piece(s) = (k - 6)**2*(k - 1)*(k + 5)*(k**2 - k - 5)*(k**2 + 9*k + 15)/(125*k**4)
+       S_k = (k - 6)**2*(k - 1)*(k + 5)*(k**2 - k - 5)*(k**2 + 9*k + 15)/337500
+  r=12: incomplete [5], complete pieces [1, 2, 3] decoupled: True; S_k = [det(B)^2 det G_cc] x [det Schur] ; identity True
+       det(B)^2 det G_cc = k**4/2700
+       Schur determinant of the incomplete piece(s) = (k - 5)**2*(k - 2)**2*(k + 3)**3*(k + 5)/(125*k**4)
+       S_k = (k - 5)**2*(k - 2)**2*(k + 3)**3*(k + 5)/337500
+  r=18: incomplete [5], complete pieces [1, 2, 3] decoupled: True; S_k = [det(B)^2 det G_cc] x [det Schur] ; identity True
+       det(B)^2 det G_cc = k**4/2700
+       Schur determinant of the incomplete piece(s) = (k - 5)*(k - 3)**3*(k + 2)**2*(k + 5)**2/(125*k**4)
+       S_k = (k - 5)*(k - 3)**3*(k + 2)**2*(k + 5)**2/337500
+  r=24: incomplete [5], complete pieces [1, 2, 3] decoupled: True; S_k = [det(B)^2 det G_cc] x [det Schur] ; identity True
+       det(B)^2 det G_cc = k**4/2700
+       Schur determinant of the incomplete piece(s) = (k - 5)*(k + 1)*(k + 6)**2*(k**2 - 9*k + 15)*(k**2 + k - 5)/(125*k**4)
+       S_k = (k - 5)*(k + 1)*(k + 6)**2*(k**2 - 9*k + 15)*(k**2 + k - 5)/337500
+  r=10: incomplete [3], complete pieces [1, 2, 5] decoupled: True; S_k = [det(B)^2 det G_cc] x [det Schur] ; identity True
+       det(B)^2 det G_cc = k**6/112500
+       Schur determinant of the incomplete piece(s) = (k - 4)*(k + 5)*(k**2 - k - 36)/(3*k**2)
+       S_k = k**4*(k - 4)*(k + 5)*(k**2 - k - 36)/337500
+  r=20: incomplete [3], complete pieces [1, 2, 5] decoupled: True; S_k = [det(B)^2 det G_cc] x [det Schur] ; identity True
+       det(B)^2 det G_cc = k**6/112500
+       Schur determinant of the incomplete piece(s) = (k - 5)*(k + 4)*(k**2 + k - 36)/(3*k**2)
+       S_k = k**4*(k - 5)*(k + 4)*(k**2 + k - 36)/337500
+  r=15: incomplete [2], complete pieces [1, 3, 5] decoupled: True; S_k = [det(B)^2 det G_cc] x [det Schur] ; identity True
+       det(B)^2 det G_cc = k**7/337500
+       Schur determinant of the incomplete piece(s) = (k**2 - 33)/k
+       S_k = k**6*(k**2 - 33)/337500
+  r=20: incomplete [3], complete pieces [1, 2, 5] decoupled: True; S_k = [det(B)^2 det G_cc] x [det Schur] ; identity True
+       det(B)^2 det G_cc = k**6/112500
+       Schur determinant of the incomplete piece(s) = (k - 5)*(k + 4)*(k**2 + k - 36)/(3*k**2)
+       S_k = k**4*(k - 5)*(k + 4)*(k**2 + k - 36)/337500
+  class 20 in n: 16*(2*n + 1)*(3*n + 2)**4*(5*n + 4)*(150*n**2 + 205*n + 64)  ; at n = 0: 65536
+  S_20 = (complete part) x (3-part): 5120/9 = 2^3 71^1   x  576/5 = 2^6 3^2 / (5^1)  -> product 65536
+-- c: classes k = 15 n + r, V_k = det(n G_15 + G_r)
+   r= 0 (k mod 3, k mod 5) = (0,0) degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r= 1 (k mod 3, k mod 5) = (1,1) degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r= 2 (k mod 3, k mod 5) = (2,2) degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r= 3 (k mod 3, k mod 5) = (0,3) degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r= 4 (k mod 3, k mod 5) = (1,4) degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r= 5 (k mod 3, k mod 5) = (2,0) degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r= 6 (k mod 3, k mod 5) = (0,1) degrees [1, 1, 1, 1, 2, 2] 
+   r= 7 (k mod 3, k mod 5) = (1,2) degrees [1, 1, 3, 3] 
+   r= 8 (k mod 3, k mod 5) = (2,3) degrees [1, 1, 3, 3] 
+   r= 9 (k mod 3, k mod 5) = (0,4) degrees [1, 1, 1, 1, 2, 2] 
+   r=10 (k mod 3, k mod 5) = (1,0) degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r=11 (k mod 3, k mod 5) = (2,1) degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r=12 (k mod 3, k mod 5) = (0,2) degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r=13 (k mod 3, k mod 5) = (1,3) degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+   r=14 (k mod 3, k mod 5) = (2,4) degrees [1, 1, 1, 1, 1, 1, 1, 1] SPLIT
+  split classes of c: [0, 1, 2, 3, 4, 5, 10, 11, 12, 13, 14]  expected 0..5, 10..14: True
+  c split by (k mod 3, k mod 5): [(0, 0), (0, 2), (0, 3), (1, 0), (1, 1), (1, 3), (1, 4), (2, 0), (2, 1), (2, 2), (2, 4)]  not split: [(0, 1), (0, 4), (1, 2), (2, 3)]
+======================================================================
+PART 3: the windows 11, 20, 28 in clock language
+======================================================================
+V_k = (prod_a |alpha_a|^2) T_k(E_c), T_k = det[D_k(e_a - e_b)] (Dirichlet kernel, diagonal k); the root enters only through the constant prod|alpha|^2 = V_30/30^8 = 1/1265625 = 1/(3^4 5^6). The ratios V_28/V_11 etc. are the same for any start vector with all eight coordinates nonzero.
+  1265625 = 3^4 5^6 ;  V_30 / 30^8 = 1/1265625
+  other start (alpha_1) under c: counts at 11, 20, 28, 30: {11: 80, 20: 16625, 28: 278208, 30: 518400}  ratios to V: [1, 1, 1, 1]
+  (equal ratio would mean start independence; alpha_1's orbit has the same period 30 and the same spectrum)
+  k = 11: (k mod 2, mod 3, mod 5) = (1,2,1), gcd(k,30) = 1; vanishing entries of the 8 x 8 kernel matrix (pairs of exponents): 0 []
+  k = 20: (k mod 2, mod 3, mod 5) = (0,2,0), gcd(k,30) = 10; vanishing entries of the 8 x 8 kernel matrix (pairs of exponents): 12 [(1, 7), (1, 13), (1, 19), (7, 13), (7, 19), (11, 17), (11, 23), (11, 29), (13, 19), (17, 23), (17, 29), (23, 29)]
+  k = 28: (k mod 2, mod 3, mod 5) = (0,1,3), gcd(k,30) = 2; vanishing entries of the 8 x 8 kernel matrix (pairs of exponents): 0 []
+  number of vanishing pairs of exponents (of 28) as a function of k mod 15: {0: 28, 1: 0, 2: 0, 3: 4, 4: 0, 5: 12, 6: 4, 7: 0, 8: 0, 9: 4, 10: 12, 11: 0, 12: 4, 13: 0, 14: 0}
+  orders of the eigenvalue ratios between planes (differences a-b and a+b): 1-7: [5, 15]; 1-11: [3, 5]; 1-13: [5, 15]; 7-11: [5, 15]; 7-13: [3, 5]; 11-13: [5, 15]; inside a plane (2a): 15
+-- candidate (after the fact) rule from clock language: windows k = 11, 20, 28 have residues (k mod 3, k mod 5) = (2,1), (2,0), (1,3); 3 does not divide any; test what it predicts
+  c (E8 Coxeter): triples (k1<k2<k3 in 8..60) with count(k3)/count(k1) within 1% of 3477.48 and count(k2)/count(k1) within 2% of 206.768: [(11, 20, 28)] (1)
+     ratios at (11,20,28): [80.0, 16625.0, 278208.0]  20/11, 28/20, 28/11 = 207.8125 16.734315789473683 3477.6
+  W (tick): triples (k1<k2<k3 in 8..60) with count(k3)/count(k1) within 1% of 3477.48 and count(k2)/count(k1) within 2% of 206.768: [] (0)
+     ratios at (11,20,28): [364.0, 65536.0, 1036800.0]  20/11, 28/20, 28/11 = 180.04395604395606 15.8203125 2848.3516483516482
+  E7 turn W_7 (day 12): triples (k1<k2<k3 in 8..60) with count(k3)/count(k1) within 1% of 3477.48 and count(k2)/count(k1) within 2% of 206.768: [] (0)
+  E6 turn W_6 (day 6): triples (k1<k2<k3 in 8..60) with count(k3)/count(k1) within 1% of 3477.48 and count(k2)/count(k1) within 2% of 206.768: [] (0)
+  H0 (hub-less) on alpha_4: triples (k1<k2<k3 in 8..60) with count(k3)/count(k1) within 1% of 3477.48 and count(k2)/count(k1) within 2% of 206.768: [] (0)
+  E7 counts k = 8..24: [60, 150, 315, 648, 1296, 1944, 2907, 4332, 6384, 9108, 12987, 18270, 25500, 34680, 46512, 62208, 82944]
+  E6 counts k = 8..24: [132, 216, 336, 512, 768, 1024, 1360, 1800, 2340, 3024, 3888, 4752, 5796, 7056, 8512, 10240, 12288]
+======================================================================
+PART 5: the two sides: c (pure turning) and W = s_theta c
+======================================================================
+  <c^j theta, theta> and <W^j theta, theta>, j = 0..29:
+   c: [2, 1, 1, 1, 1, 1, 0, 0, 0, 0, -1, -1, -1, -1, -1, -2, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 1]
+   W: [2, -1, 0, 0, 0, 0, 1, -1, 0, 0, 1, -1, 1, -1, 0, 1, 0, -1, 1, -1, 1, 0, 0, -1, 1, 0, 0, 0, 0, -1]
+  first j with r_j != rho_j: 1 ; r_j = rho_j for j < 1
+  agreement r_j == rho_j positions: [0] ; r_j == -rho_j: [29]
+  r_j = rho_j' : (j, j' with +, j' with -): [(0, 0, 15), (1, None, None), (2, None, None), (3, None, None), (4, None, None), (5, None, None), (6, None, None), (7, None, None), (8, None, None), (9, None, None), (10, None, None), (11, None, None), (12, None, None), (13, None, None), (14, None, None), (15, None, None), (16, None, None), (17, None, None), (18, None, None), (19, None, None), (20, None, None), (21, None, None), (22, None, None), (23, None, None), (24, None, None), (25, None, None), (26, None, None), (27, None, None), (28, None, None), (29, 14, 29)]
+  r_j as a line of the c-orbit (index mod 15 of rho): [15, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, 29]
+  the c-orbit has 30 distinct roots (rho_{j+15} = -rho_j, 15 lines); the W-ring of thirty has 30 roots; lines of the W-ring: 30 ; common roots: 2
+(b) S_k, V_k, ranks of G^W_k - G^c_k, k = 1..30
+   k= 1 S=        0 V=        0 rank(G^W-G^c)=0 S/V=None
+   k= 2 S=        0 V=        0 rank(G^W-G^c)=2 S/V=None
+   k= 3 S=        0 V=        0 rank(G^W-G^c)=3 S/V=None
+   k= 4 S=        0 V=        0 rank(G^W-G^c)=3 S/V=None
+   k= 5 S=        0 V=        0 rank(G^W-G^c)=5 S/V=None
+   k= 6 S=        0 V=        0 rank(G^W-G^c)=6 S/V=None
+   k= 7 S=        0 V=        0 rank(G^W-G^c)=7 S/V=None
+   k= 8 S=        1 V=        1 rank(G^W-G^c)=7 S/V=1
+   k= 9 S=       20 V=        7 rank(G^W-G^c)=8 S/V=20/7
+   k=10 S=      144 V=       33 rank(G^W-G^c)=8 S/V=48/11
+   k=11 S=      364 V=       80 rank(G^W-G^c)=8 S/V=91/20
+   k=12 S=      833 V=      192 rank(G^W-G^c)=8 S/V=833/192
+   k=13 S=     1680 V=      432 rank(G^W-G^c)=8 S/V=35/9
+   k=14 S=     3312 V=      945 rank(G^W-G^c)=8 S/V=368/105
+   k=15 S=     6480 V=     2025 rank(G^W-G^c)=8 S/V=16/5
+   k=16 S=    10593 V=     3105 rank(G^W-G^c)=8 S/V=1177/345
+   k=17 S=    17250 V=     4752 rank(G^W-G^c)=8 S/V=2875/792
+   k=18 S=    27508 V=     7260 rank(G^W-G^c)=8 S/V=6877/1815
+   k=19 S=    42688 V=    11000 rank(G^W-G^c)=8 S/V=5336/1375
+   k=20 S=    65536 V=    16625 rank(G^W-G^c)=8 S/V=65536/16625
+   k=21 S=    95040 V=    24375 rank(G^W-G^c)=8 S/V=6336/1625
+   k=22 S=   137396 V=    35485 rank(G^W-G^c)=8 S/V=137396/35485
+   k=23 S=   198414 V=    51352 rank(G^W-G^c)=8 S/V=99207/25676
+   k=24 S=   282625 V=    74304 rank(G^W-G^c)=8 S/V=282625/74304
+   k=25 S=   397100 V=   106496 rank(G^W-G^c)=8 S/V=99275/26624
+   k=26 S=   547200 V=   147200 rank(G^W-G^c)=8 S/V=171/46
+   k=27 S=   753984 V=   203136 rank(G^W-G^c)=8 S/V=3927/1058
+   k=28 S=  1036800 V=   278208 rank(G^W-G^c)=8 S/V=600/161
+   k=29 S=  1425600 V=   380160 rank(G^W-G^c)=8 S/V=15/4
+   k=30 S=  1944000 V=   518400 rank(G^W-G^c)=8 S/V=15/4
+  k with S_k = V_k (k = 8..90): [8]
+  S_k / V_k = (S_30/V_30) T_k(E_W)/T_k(E_c) = 15/4 x T_k(E_W)/T_k(E_c); S_30 = 2^6 3^5 5^3, V_30 = 2^8 3^4 5^2 -> 2^6 3^5 5^3 | 2^8 3^4 5^2
+  prod |alpha_a|^2 for W: (1/30)(1/2)(1/3)^2(1/5)^4 = 1/337500 ; x 30^8 = 1944000 ; for c: 1/1265625; ratio = 15/4
+  15/4 = (1265625/337500): c's four plane shares multiply to 1/(3^2 5^3) per plane-pair, W's pieces to 1/(2.3^3.5^5 ... ) see shares: fixed line 1/60 -> alpha_b^2 = f^2/30 = 1/30; the -1 line 1/2; plane of three 1/3 each; five-planes 1/5 each (4 numbers)
+(c) c-window 11: lines 11; V_11 = 80; smallest W-window k' containing the same lines: None; common lines of the windows 11 (c) and 11 (W): 1; W-windows with S = V_11: []
+(c) c-window 20: lines 15; V_20 = 16625; smallest W-window k' containing the same lines: None; common lines of the windows 20 (c) and 20 (W): 1; W-windows with S = V_20: []
+(c) c-window 28: lines 15; V_28 = 278208; smallest W-window k' containing the same lines: None; common lines of the windows 28 (c) and 28 (W): 1; W-windows with S = V_28: []
+    W-window 20 (S = 2^16): lines 20; smallest c-window containing them: None; common lines with c-window 20: 1; c-windows with V = 65536: []; V_k nearest: [(19, 11000), (20, 16625), (21, 24375)]
+    W-window 11: S = 364, common lines with c-window 11: 1
+    W-window 28: S = 1036800, common lines with c-window 28: 1
+(d) powers: c^m vs W^m
+   m= 1: equal False; charpoly c^m = x**8 + x**7 - x**5 - x**4 - x**3 + x + 1 ; W^m = (x - 1)*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1); rank(c^m - W^m) = 1; order c^m 30, W^m 30
+   m= 2: equal False; charpoly c^m = x**8 - x**7 + x**5 - x**4 + x**3 - x + 1 ; W^m = (x - 1)**2*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1); rank(c^m - W^m) = 2; order c^m 15, W^m 15
+   m= 3: equal False; charpoly c^m = (x**4 - x**3 + x**2 - x + 1)**2 ; W^m = (x - 1)**3*(x + 1)*(x**4 + x**3 + x**2 + x + 1); rank(c^m - W^m) = 3; order c^m 10, W^m 10
+   m= 5: equal False; charpoly c^m = (x**2 - x + 1)**4 ; W^m = (x - 1)**5*(x + 1)*(x**2 + x + 1); rank(c^m - W^m) = 5; order c^m 6, W^m 6
+   m= 6: equal False; charpoly c^m = (x**4 + x**3 + x**2 + x + 1)**2 ; W^m = (x - 1)**4*(x**4 + x**3 + x**2 + x + 1); rank(c^m - W^m) = 6; order c^m 5, W^m 5
+   m=10: equal False; charpoly c^m = (x**2 + x + 1)**4 ; W^m = (x - 1)**6*(x**2 + x + 1); rank(c^m - W^m) = 8; order c^m 3, W^m 3
+   m=15: equal False; charpoly c^m = (x + 1)**8 ; W^m = (x - 1)**7*(x + 1); rank(c^m - W^m) = 7; order c^m 2, W^m 2
+   m=30: equal True; charpoly c^m = (x - 1)**8 ; W^m = (x - 1)**8; rank(c^m - W^m) = 0; order c^m 1, W^m 1
+  order of <c, s_theta> acting on the 240 roots: 696729600 ; |W(E8)| = 696729600; contains W: True
+   m= 1: cycle types on the 240 roots c^m [(30, 8)] ; W^m [(2, 1), (3, 2), (5, 6), (6, 2), (10, 4), (15, 6), (30, 2)] ; same: False
+   m= 2: cycle types on the 240 roots c^m [(15, 16)] ; W^m [(1, 2), (3, 6), (5, 14), (15, 10)] ; same: False
+   m= 3: cycle types on the 240 roots c^m [(10, 24)] ; W^m [(1, 6), (2, 7), (5, 24), (10, 10)] ; same: False
+   m= 5: cycle types on the 240 roots c^m [(6, 40)] ; W^m [(1, 30), (2, 21), (3, 32), (6, 12)] ; same: False
+   m= 6: cycle types on the 240 roots c^m [(5, 48)] ; W^m [(1, 20), (5, 44)] ; same: False
+   m=10: cycle types on the 240 roots c^m [(3, 80)] ; W^m [(1, 72), (3, 56)] ; same: False
+   m=15: cycle types on the 240 roots c^m [(2, 120)] ; W^m [(1, 126), (2, 57)] ; same: False
+  exponents of eigenvalues: c [1, 7, 11, 13, 17, 19, 23, 29] ; W [0, 15, 10, 20, 6, 12, 18, 24] ; c x W combined cannot be simultaneous (no common fixed structure)
+  Sum of |<rho_j, theta>| structure: s_theta acts on rho_j as rho_j - <rho_j,theta> theta; positions with <c r_j, theta> != 0:
+   j with <c r_j, theta> != 0: [0, 5, 6, 9, 10, 11, 12, 14, 16, 17, 18, 19, 22, 23, 28, 29]  values: [1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -2]
+======================================================================
+PART 4: counts by kind (f = <r,b>) and by ring
+======================================================================
+  |f| = 0: (ring length, span, count, factorisation) [(3, 2, 9, '3^2'), (5, 4, 25, '5^2'), (5, 4, 25, '5^2'), (2, 1, 4, '2^2'), (5, 4, 25, '5^2'), (3, 2, 9, '3^2'), (5, 4, 25, '5^2')]
+  |f| = 1: (ring length, span, count, factorisation) [(30, 8, 1944000, '2^6 3^5 5^3'), (30, 8, 1944000, '2^6 3^5 5^3')]
+  |f| = 2: (ring length, span, count, factorisation) [(15, 7, 4050, '2^1 3^4 5^2'), (15, 7, 4050, '2^1 3^4 5^2'), (15, 7, 4050, '2^1 3^4 5^2'), (15, 7, 4050, '2^1 3^4 5^2')]
+  |f| = 3: (ring length, span, count, factorisation) [(10, 6, 240, '2^4 3^1 5^1'), (10, 6, 240, '2^4 3^1 5^1'), (10, 6, 240, '2^4 3^1 5^1'), (10, 6, 240, '2^4 3^1 5^1')]
+  |f| = 4: (ring length, span, count, factorisation) [(15, 7, 16200, '2^3 3^4 5^2'), (15, 7, 16200, '2^3 3^4 5^2')]
+  |f| = 5: (ring length, span, count, factorisation) [(6, 4, 60, '2^2 3^1 5^1'), (6, 4, 60, '2^2 3^1 5^1')]
+  |f| = 6: (ring length, span, count, factorisation) [(5, 5, 6, '2^1 3^1'), (5, 5, 6, '2^1 3^1')]
+  fixed-line eigenvalue = ell f^2 / 30: {0: [0, 0, 0, 0, 0, 0, 0], 1: [1, 1], 2: [2, 2, 2, 2], 3: [3, 3, 3, 3], 4: [8, 8], 5: [5, 5], 6: [6, 6]}
+  kinds Q, d^c, L, u^c, e^c = f of 1, 2, 3, 4, 6 (shares f^2/60 = 1,4,9,16,36 sixtieths); roots per |f|: 
+  roots per |f| (240): [(0, 28), (1, 60), (2, 60), (3, 40), (4, 30), (5, 12), (6, 10)]
+  rings of H0 (hub-less, ring of five = generation ring in reading B): lengths [(2, 1), (3, 2), (5, 6), (6, 2), (10, 4), (15, 6), (30, 2)]
+   H0 rings of length 2, span 1: counts [(('2^2', (3,)), 1)]
+   H0 rings of length 3, span 2: counts [(('3^2', (2, 4)), 2)]
+   H0 rings of length 5, span 4: counts [(('5^2', (1, 4)), 2), (('5^2', (2, 3)), 2)]
+   H0 rings of length 5, span 5: counts [(('2^1 3^1', (1, 2, 3, 4, 5)), 2)]
+   H0 rings of length 6, span 4: counts [(('2^2 3^1 5^1', (1, 2, 3, 4, 6)), 2)]
+   H0 rings of length 10, span 6: counts [(('2^4 3^1 5^1', (0, 1, 2, 3, 4, 5)), 2), (('2^4 3^1 5^1', (0, 1, 2, 3, 4, 6)), 2)]
+   H0 rings of length 15, span 7: counts [(('2^1 3^4 5^2', (0, 1, 2, 3, 4, 5)), 2), (('2^1 3^4 5^2', (0, 1, 2, 3, 4, 6)), 2), (('2^3 3^4 5^2', (0, 1, 2, 3, 4, 5, 6)), 2)]
+   H0 rings of length 30, span 8: counts [(('2^6 3^5 5^3', (0, 1, 2, 3, 4, 5, 6)), 2)]
+  five of the ring of five of H0 as generation ring: the count of each ring of five (all 5 places at once) is 6 (span 5) or 25 (span 4): [6, 25]
+time 9.3

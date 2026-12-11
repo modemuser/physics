@@ -1,0 +1,24 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-07",
+ "kind": "result",
+ "rung": "One frame light, four a body",
+ "rests": [],
+ "origin": "ours",
+ "status": "computed",
+ "open_class": "lead",
+ "weight": "major",
+ "see": [
+  "CRY-1735",
+  "CRY-1734",
+  "CRY-1642",
+  "CRY-1611",
+  "CRY-1512",
+  "CRY-1468"
+ ],
+ "title": "Charges move own time because the day vector b is not fixed by the turn of four: b = m + y with |m|^2 = 25, |y|^2 = 5; carried into the tick's own labels the turn of four fixes b and every one of the 240 frames is (f, f, f, f), blind to every charge and to generation",
+ "statement": "Computed exactly (run 1976; core/). Older labels: f = <a,b> = -Y - 3 T3 - 2(p1+p3) - (5/2)(B-L) + (3/2)c6 - c7 - c8 on the 128 matter roots, unique; own time T is its sum over the four generations (generation terms cancel). Squared parts of b (<b,b> = 30): hypercharge 15/2, weak 9/2, colour plane 8, B-L 5 (orthogonalised after Y), rest 5; cos^2(b, older Y) = 1/4; g_N b lies in the span of nodes 1 to 4, cos(b, g_N b) = 1/2. Tick's own labels: f = -6Y; the turn of four carried over, C4' = g_N^-1 C4 g_N, fixes b and each of the five chi, and gives frames (f,f,f,f) on all 240 roots (m^2 = 12 f^2, T = -24 Y); the tick's colour cycle W^10 changes no frame under C4' but, against the older C4, changes the spatial part of 88 of 128 matter roots and has no clock-and-shift. Spatial parts of the four generations: a tetragonal disphenoid (products -1 and -3 against squared length 5), not a regular tetrahedron; C4 a rotoreflection. Not shown: Lean; which turn of four is the machine's.",
+ "open": "A lead. Whether the machine's turn of four is C4 (charges move own time, generations are directions) or C4' (no frame sees any charge, no spatial part) is open; STRUCTURE only, no reading of which is the observer's.",
+ "file": "sims/run1976/run.py"
+}

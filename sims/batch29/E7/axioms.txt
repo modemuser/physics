@@ -1,0 +1,6 @@
+'Physics.Attach.Batch29.ThreeFromTwoMirrors.three_from_two_mirrors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch29.ThreeFromTwoMirrors.witness_two_mirrors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

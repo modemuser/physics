@@ -1,0 +1,57 @@
+# run 1649: is light's first-order polarisation split forced by "a pair of chi walking by their spins"?
+
+Files (all in <local-path>): run.py (parts 1-6), run2.py (identity checks), t_pal.py, t_pal2.py (first probes of the palindrome vs the net),
+results.json, results2.json. Floating point (residuals stated) plus sympy exact where stated. No Lean, no registry, no git, nothing else touched.
+
+## Searched first
+registry.py find: "pair of chi light" (0 hits), "handed cubic" (CRY-536), "Weyl walk", birefringence, QUA-118, FixedOrderHand; read BOD-041, QUA-118, QUA-126, QUA-127, CRY-566, CRY-584.
+seen.py "birefringence helicity", "palindromic alternating order". Notes read: runs 1647, 1632, 1628, 1613. Standard physics used only as a guide, from memory:
+a helicity-dependent light speed linear in energy over the Planck energy is bounded very tightly (far tighter than second-order effects).
+Already on the map (QUA-118, QUA-127): "a palindromic step on the same net has no cubic and a quartic -4Q4/3" (old k units); the cubic's sign is the order of the thirds. Not on the map: the helicity reading of it, nor the exact link palindrome = the net's light.
+
+## Predictions (written before running)
+P1 Split of right/left light along n is first order: (omega_R - omega_L)/omega = |q| nx ny nz (q = k/2), zero on axes and coordinate planes.
+P2 Order xyz vs zyx flips the cubic's sign; cyclic orders agree; sign = parity of the permutation. Palindromic two-tick step has only even terms.
+P3 Opposite-hand pair: eigenphases +-(E(q)+E(-q)) and +-(E(q)-E(-q)): the first even in q. I expected (wrongly, see below) that this would remove the split for light.
+P4 No constant nu makes the net's moving pair the single Weyl walk (net is even at nu = 0; Weyl is not).
+P5 Net at nu = 0 (no odd term at all) is NOT simply the palindromic walk (I expected only the quartic to differ).
+
+## 1. The split, exactly (run.py, sympy and 6-order scan)
+Conventions: M_a(q) = exp(i q_a sigma_a/2); U_W(q) = M_z M_y M_x (x applied first); c_a = cos(q_a/2), s_a = sin(q_a/2).
+Eigenphases of U_W: +-E(q), cos E = c_x c_y c_z - s_x s_y s_z (err 4e-16, 100 random q).
+Series (sympy): E^2 = |q|^2/4 + q_x q_y q_z/4 - Q4(q)/48 + O(q^6), Q4 = q_x^2q_y^2 + q_x^2q_z^2 + q_y^2q_z^2.
+Vector walk U_vec(k) = e^{i k_z S_z/2} e^{i k_y S_y/2} e^{i k_x S_x/2}: phases 0, +-2E(q = k/2): omega^2 = |k|^2/4 + k_x k_y k_z/8 - Q4(k)/192 (units: cube side 1, tick 1, c = 1/2 per tick).
+Real field: F = E + iB evolves by U_vec(k); Ftilde = E - iB = conj F(-k) evolves by conj U_vec(-k). So the real-field walk is diag(U_vec(k), conj U_vec(-k)). Positive-frequency branches at +k: F gives omega_R(k) = 2E(q) (helicity +), Ftilde gives omega_L(k) = 2E(-q) (helicity -). Checked from the 3x3 matrices directly (num_check column) and from the closed form.
+Exact: omega_R/omega_L = E(q)/E(-q). Leading: (omega_R - omega_L)/omega_mean = |q| n_x n_y n_z = |k| n_x n_y n_z / 2 (phase speeds); group speeds (d omega/d|k|) differ by 2x that: (v_R - v_L)/v = |k| n_x n_y n_z. Mean speed 1/2 (cube units per tick), isotropic at leading order.
+Numbers (relative phase split / predicted): n=(111)/sqrt3, |k| = 0.4: 0.038547/0.03849; 0.1: 0.009623/0.009623; 0.025: 0.002406/0.002406. n=(123)/|.|, |k| = 0.1: 0.005727/0.005727. n=(1,-1,1): sign reversed. Zero (0.0) on (100) and (110). Maximum of n_x n_y n_z is 1/(3 sqrt3) = 0.19245 (body diagonals). The split is odd in k (R along +n is the L along -n of the other tetrahedron): equal under parity combined with helicity flip, so parity does not forbid it; it needs no inversion symmetry of the net (the cubic xyz is allowed by the tetrahedral group T_d, forbidden by the full cube group O_h).
+So: P1 holds. First relative order in step/wavelength.
+
+## 2a. Origin: the order's parity = which tetrahedron
+All six orders of the three axis moves (run.py six_orders): even permutations of (x,y,z) (xyz, yzx, zxy, as orders of application) give E(q) exactly, odd permutations give E(-q) exactly (err < 1e-12). So the cubic's sign is the parity of the order (the sign of the cubic xyz = the sign of the product of the three signs on a tetrahedron's corners: the hand = which tetrahedron). Exact identity (run2.py): cos E(k) = Re[(1+i) conj S_+(k)] and cos E(-k) = Re[(1-i) conj S_+(k)] (err 4e-16), S_+ = mean over the four product +1 corners of exp(i k.eps/2): the (1 +- i)/2 weights of run 1613.
+BCH view: first generator correction of e^A e^B e^C is (1/2)([A,B]+[A,C]+[B,C]); its sign flips with the order, giving the cubic in E^2.
+Palindromic two-tick step U2 = M_x M_y M_z M_z M_y M_x (zyx then xyz). Exact (sympy, difference simplifies to 0): half trace of U2 = cos q_x cos q_y cos q_z. Per tick (phi2/2 = E_pal):
+E_pal^2 = |q|^2/4 - Q4(q)/12 + O(q^6): NO cubic, even in q exactly (max |E(q)-E(-q)| = 4e-16 over 200 random q, both palindromes (zyx then xyz, xyz then zyx) have the same spectrum), isotropic leading speed (speeds / q = 0.5000 in 8 random directions at |q| = 1e-3). Strang single tick z/2 y/2 x y/2 z/2: E^2 = |q|^2/4 - Q4/48, also no cubic. The quartic of the palindrome is 4 times the single walk's (Q4/12 against Q4/48) because its unit is two ticks at the same angle per tick (it is Strang at angle 2q).
+Vector (spin-1) version: omega^2 = |k|^2/4 - Q4(k)/48 + O(k^6) per tick (k = 2q), zero on axes, bands 0, +-2E_pal; R and L equal EXACTLY (spectrum even).
+
+## 2b. Pair with opposite hands
+Tensor U_W(q) (zyx) x U_W(q) (xyz): phases +-(E(q)+E(-q)) and +-(E(q)-E(-q)): measured +-0.307855, +-0.00609 against E = 0.15697, E(-q) = 0.15088. The first pair is exactly even in q; the second is a slow handed pair of order q^2 (E(q)-E(-q) ~ |q|^2 n_x n_y n_z). This is (1/2,1/2), a four-vector-like object (not F): it has no 3-component Maxwell form, and it has two slow handed bands. Same hands: +-2E, 0, 0 (run 1647's U_vec as sym square).
+NOT removing the split for light as a field: for F in (1,0) plus an independent field in (0,1) of the opposite hand, helicity + along +n gets E(q) (from the first), helicity - gets E(-q) (the second's positive branch): the split stays, and the theory is parity symmetric (v_+(k) = v_-(-k)). The 6-component real field has no extra freedom (Ftilde is conj F). Only a walk whose own spectrum is even (palindrome, Strang) cancels it. [P3 half-failed: the pair's band set is even but that is not helicity equality for light.]
+Massive 4-component test (R(mu) = exp(i mu sigma_x x 1) after diag(U_W, W2), n = (111)/sqrt3, k = 0.2 .. 0.05): sorted band phases at q against -q: chi2 = reversed order (opposite hand): asym 1e-16 at mu = 0 and 0.5, exactly even; chi2 = inverse of the reversed order: 1e-16; chi2 = same walk: 9.6e-4, 2.4e-4, 6.0e-5 (scales k^2) at mu = 0 and mass-independent; chi2 = the inverse of the same product (what the old Lean latticeStep uses, weylInv): 9.6e-4 at mu = 0, at mu = 0.5: 8.8e-5, 1.1e-5, 1.4e-6 (scales k^3). So the old Dirac pair (chi2 = inverse of the same product, i.e. time reversal not parity) keeps the cubic; the Dirac pair with chi2 opposite-hand (reversed order = e^{-i q sigma}, the chirality flip) has a band set that is exactly even. Caution: even band set does not say that particle helicity speeds in the massless limit are equal (see the light argument).
+
+## 3. What is left when the split is removed
+Light, per tick: omega^2 = |k|^2/4 - Q4(k)/48 + O(k^6): even quartic, zero on axes, so relative second order; helicity-independent. Massive spin-1/2, old Dirac pair (QUA-118, BOD-041): cubic -2xyz cos^2(mu), mass-independent, relative k (not recomputed here; run 1649 only the sorted-band odd part above). Net with mass (run 1632): the odd term is nu k_x k_y k_z/4 in omega^2, proportional to the mass, vanishing for light.
+
+## 4. The net against the Weyl walk (exact)
+Net: cos omega = C cos nu - Sg sin nu = Re[e^{i nu} conj S_+] (err 2e-16), C = prod cos(k_a/2), Sg = prod sin(k_a/2).
+Weyl single hand: cos E = C -+ Sg = Re[(1 +- i) conj S_+]. So cos E_+ = sqrt2 cos omega_net(nu = pi/4) exactly (err 3e-16), but no constant nu makes them equal (best error 0.19 at nu = 0.545 on 400 random k): the unit-modulus weights (cos nu, sin nu) of the net against the (1,1) of the Weyl walk (a factor sqrt 2), and Weyl is massless (E = 0 at k = 0) where the net at nu = pi/4 is at omega = pi/4. P4 holds.
+Net law as a mixture of the two hands at the same momentum k: cos omega = (1/2)(cos nu + sin nu) cos E_+(k) + (1/2)(cos nu - sin nu) cos E_-(k) (err 2e-16); at nu = 0 an equal-weight mixture of the two tetrahedra's Weyl cosines (this is the "mean of the two orders is the field" of BOD-043), so the net's light has no hand because it sums both.
+Palindrome identity (new, P5 FAILED: I expected only the quartic to agree): the net's massless 8-link dispersion is EXACTLY the palindromic spin-1/2 walk with half momentum: omega_net(k) = phi2(q = k/2) = 2 E_pal(k/2), i.e. cos omega_net = cos q_x cos q_y cos q_z at q = k/2 (500 random k: 3.5e-16; sympy: half trace of M_x M_y M_z M_z M_y M_x equals cos q_x cos q_y cos q_z, exactly). In words: one net tick of light (both tetrahedra) has the phase of two Weyl steps of opposite order at an angle k_a/4 per axis (M_a = e^{i k_a sigma_a/4}; "a quarter of a quarter turn" on each axis at k = pi), and the spin-1 version of that is the Maxwell form with equal helicities. This is an identity of eigenphases (the net's 8x8 tick has no spin matrices, run 1647); it is not a unitary equivalence, and a k-dependent change of basis between any two SU(2)-valued 2x2 symbols with equal trace always exists, so only the spectral statement is meaningful here.
+
+## Slips and failures
+- First S_+ check (run2.py) had the wrong sign of the exponent (errors 1.8, 1.9); fixed by conjugating S_+ (that is a convention of hand, nothing else).
+- P3 failed as stated: an opposite-hand pair makes the band SET even but does not equalise the two helicities of a real light field.
+- P5 failed as stated (the identity is exact, not only at quartic order).
+- Not done: Lean; massive palindromic Dirac law; packets; whether the net's tick is intertwined with the palindromic walk by a local (trigonometric polynomial) basis change; helicity speeds of a Dirac pair particle by particle; whether alternating the order tick by tick is forced by anything (the old Lean has weylMove fixed order and DwellFlip alternating the mass sign, not the order).
+
+## Verdict
+The first-order split is forced by a SINGLE fixed order of the thirds (one tetrahedron per tick, the hand of QUA-127): omega_R/omega_L = E(q)/E(-q), relative |k| n_x n_y n_z in group speed. It is not forced by "a pair of chi walking by their spins" as such: (i) alternating the order tick by tick (the two tetrahedra in turn) cancels it exactly, leaving omega^2 = k^2/4 - Q4(k)/48 (relative order k^2, zero on axes), and (ii) that alternating spin walk has, in the net's variable, exactly the dispersion of the tower's own 8-link walk for light (nu = 0), which has no cubic term at all. An opposite-hand partner does not cancel it. Put in for the version without the split: spin matrices for the moves along each axis (AXES), the order alternating between the two tetrahedra each tick (or the Strang halves), the pair of chi in the symmetric channel with equal momentum, and the quarter-angles M_a = e^{i k_a sigma_a/4} per step; on the net itself nothing of this is put in because the net's dispersion already is the alternating one.

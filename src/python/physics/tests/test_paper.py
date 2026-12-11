@@ -1,0 +1,391 @@
+"""Every number the article quotes, as a test.  Run:  .venv/bin/python -m physics.tests.test_paper
+(pytest-compatible names).  Each test names what the paper says and carries the record id."""
+from __future__ import annotations
+
+import math
+import sys
+from collections import Counter
+from fractions import Fraction as F
+
+import numpy as np
+
+from .. import dictionary, e8, frame, gravity, hinge, labels, spacetime, tick
+from ..blanks import list_blanks
+
+ROOTS = e8.ROOTS
+
+
+# ---------------------------------------------------------------- Part I: what is counted
+def test_storeys_roots_and_weyl_orders_CRY_1471():
+    assert [len(e8.storey_roots(n)) for n in range(1, 9)] == [2, 4, 8, 20, 40, 72, 126, 240]
+    assert [e8.weyl_order(n) for n in range(1, 9)] == [2, 4, 12, 120, 1920, 51840, 2903040, 696729600]
+    assert [e8.storey_orbit_sizes()[n] for n in (5, 6, 7, 8)] == [16, 27, 56, 240]
+
+
+def test_W_has_order_30_in_all_256_orders_CRY_246():
+    orders = tick.all_orders()
+    assert len(orders) == 256
+    assert {tick.tick_order(o) for o in orders} == {30}
+    assert tick.tick_order(tick.LITERAL_ORDER) == 30
+
+
+def test_day_vector_and_norm_CRY_056():
+    b = tick.day_vector()
+    assert b == (3, 6, 8, 15, 10, 6, 3, 1)
+    assert e8.inner(b, b) == 30
+    assert (tick.tick_matrix() @ np.array(b) == np.array(b)).all()
+    assert all(tick.day_sum(r) == e8.inner(r, b) for r in ROOTS)
+
+
+def test_W_is_identity_on_E8_and_shifts_the_level_by_f_CRY_053_056():
+    W30 = np.linalg.matrix_power(tick.tick_matrix(), 30)
+    assert (W30 == e8.I8).all()
+    for r in ROOTS[::7]:
+        assert tick.stack_level_after(r, 30) == -tick.day_sum(r)
+        assert tick.level_after(r, 30) == -tick.day_sum(r)
+
+
+def test_bits_shift_by_one_under_W_CRY_1480():
+    W = tick.tick_matrix()
+    for r in ROOTS[::5]:
+        g, g1 = tick.bits(r), tick.bits(e8.act(W, r))
+        assert g1 == g[1:] + g[:1]
+    assert len({tick.bits(r) for r in ROOTS}) == 240          # the 30 bits differ for all 240 roots
+    assert all(sum(tick.bits(r)) == tick.day_sum(r) for r in ROOTS)     # over a day the signed bits add to f [C CRY-1508]
+
+
+def test_mean_square_of_the_bit_is_one_half_CRY_1208():
+    assert tick.mean_square_bit() == F(1, 2)
+
+
+def test_classes_of_counts_2_6_60_52_60_50_10_CRY_1509():
+    c = Counter(tick.counts(r) for r in ROOTS)
+    assert dict(c) == {(0, 30): 2, (10, 20): 6, (14, 16): 60, (15, 15): 52, (16, 14): 60, (18, 12): 50, (24, 6): 10}
+    assert all(sum(tick.counts(r)) == 30 for r in ROOTS)
+
+
+def test_126_empty_to_114_carrying_over_all_roots_and_ticks_CRY_1106():
+    E = sum(tick.counts(r)[0] for r in ROOTS)
+    assert F(E, 240 * 30 - E) == F(126, 114)
+
+
+def test_counts_constant_on_the_23_rings_CRY_1508():
+    rings = tick.rings()
+    assert len(rings) == 23
+    assert all(len({tick.counts(r) for r in ring}) == 1 for ring in rings)
+
+
+def test_counts_are_a_function_of_the_day_sum_for_f_nonzero_and_three_classes_at_f_zero_CRY_1509():
+    by_f: dict = {}
+    for r in ROOTS:
+        by_f.setdefault(tick.day_sum(r), set()).add(tick.counts(r))
+    assert all(len(v) == 1 for f, v in by_f.items() if f != 0)
+    assert by_f[0] == {(0, 30), (10, 20), (18, 12)}
+
+
+def test_28_roots_close_212_do_not_CRY_080():
+    assert sum(1 for r in ROOTS if tick.day_sum(r) == 0) == 28
+
+
+def test_who_sits_in_each_class_tick_frame_labels_CRY_1509():
+    t = labels.count_class_table()
+    assert t[(0, 30)]["tick_frame"] == {"W": 2}
+    assert t[(10, 20)]["tick_frame"] == {"gluon": 6}
+    assert t[(14, 16)]["tick_frame"] == {"Q": 30, "Qbar": 30}
+    assert t[(15, 15)]["tick_frame"] == {"L": 20, "Lbar": 20, "X": 12}
+    assert t[(16, 14)]["tick_frame"] == {"d^c": 30, "dbar": 30}
+    assert t[(18, 12)]["tick_frame"] == {"u^c": 15, "ubar(u)": 15, "nu^c/singlet": 20}
+    assert t[(24, 6)]["tick_frame"] == {"e^c": 5, "ebar": 5}
+    # whole multiplets in these labels, mixtures in the old ones
+    assert len(t[(14, 16)]["old"]) > 5 and len(t[(0, 30)]["old"]) == 1
+
+
+def test_ring_of_nine_and_tick_is_ring_times_flip_CRY_1506_1507():
+    R9 = tick.ring_of_nine()
+    assert e8.matrix_order(R9) == 9
+    assert e8.matrix_order(tick.tick_from_ring()) == 30
+    assert tick.ring_lengths_of_nine() == {9: 26, 3: 2}
+    # (turn of the rest) . s_k has order 30 for each k = 0..8 [C CRY-1507]
+    for k in range(9):
+        # the rest of the nine in the standard order, then s_k
+        rest = [x for x in tick.STANDARD_ORDER if x != k]
+        assert e8.matrix_order(e8.word(rest + [k])) == 30
+
+
+def test_latch_frame_is_A_plus_x_A_plus_y_A_minus_x_A_minus_y_CRY_1472_1435():
+    assert e8.matrix_order(e8.S[1] @ e8.S[2]) == 2            # s_1 and s_2 commute: the product has order 2 ...
+    group = {e8.S[1].tobytes(), e8.S[2].tobytes(), (e8.S[1] @ e8.S[2]).tobytes(), e8.I8.tobytes()}
+    assert len(group) == 4                                    # ... the group they generate has order 4 (the latch)
+    for r in ROOTS:
+        f0, f1, f2, f3 = tick.latch_frame(r)
+        A, x, y = tick.latch_parts(r)
+        assert (f0, f1, f2, f3) == (A + x, A + y, A - x, A - y)
+        assert f0 + f2 == f1 + f3 == 2 * A
+        assert f0 == tick.day_sum(r)
+
+
+def test_turn_of_three_and_of_four_CRY_809_1468_1470():
+    assert e8.matrix_order(tick.turn_of_three()) == 3
+    assert e8.matrix_order(tick.turn_of_four()) == 4
+
+
+def test_every_matter_root_has_four_generations_with_day_sums_F_to_F3_CRY_1468_1470():
+    matter = labels.matter_roots()
+    assert len(matter) == 128
+    for r in matter:
+        s = sorted(tick.generation_day_sums(r))
+        assert s == list(range(s[0], s[0] + 4))
+    ladder = [r for r in ROOTS if sorted(frame.frame(r)) == list(range(min(frame.frame(r)), min(frame.frame(r)) + 4))]
+    assert set(ladder) == set(matter)
+
+
+def test_frame_is_four_days_120_is_four_times_30_CRY_1475():
+    C4i = np.rint(np.linalg.inv(tick.turn_of_four())).astype(np.int64)
+    b = np.array(tick.day_vector())
+    assert sum(e8.inner(np.linalg.matrix_power(C4i, i) @ b, np.linalg.matrix_power(C4i, i) @ b) for i in range(4)) == 120
+
+
+def test_charges_anomalies_and_weak_mixing_on_the_sixteen_CRY_012_109_010():
+    s16 = [labels.old_label(r) for r in ROOTS if labels.copy_of(r) == 1]
+    assert len(s16) == 16
+    assert {l.charge for l in s16} == {F(0), F(1, 3), F(-1, 3), F(2, 3), F(-2, 3), F(1), F(-1)}
+    assert sum(l.charge for l in s16) == 0 and sum(l.charge ** 3 for l in s16) == 0
+    assert sum(l.Y for l in s16) == 0 and sum(l.Y ** 3 for l in s16) == 0      # four of the anomaly sums (not all 24)
+    assert sum(l.T3 ** 2 for l in s16) / sum(l.charge ** 2 for l in s16) == F(3, 8)
+
+
+def test_E8_mass_ratios_CRY_563():
+    r = e8.e8_mass_ratios()
+    for a, b in zip(r, [1, 1.618, 1.989, 2.405, 2.956, 3.218, 3.891, 4.783]):
+        assert abs(a - b) < 6e-4
+
+
+def test_koide_two_thirds_for_every_phase_CRY_664():
+    for d in (0.0, 0.1, 2 / 9, 1.0, 2.5):
+        assert abs(hinge.koide_ratio(d) - 2 / 3) < 1e-12
+
+
+# ---------------------------------------------------------------- Part II: the map
+def test_det_of_En_is_9_minus_n_CRY_1346_1437():
+    assert [spacetime.det_En(n) for n in range(6, 15)] == [9 - n for n in range(6, 15)]
+
+
+def test_coxeter_polynomial_and_the_one_function_through_nine_CRY_1508():
+    # charpoly of W on E8 = (x^6 (x^3 - x - 1) + x^3 + x^2 - 1)/(x - 1) = x^8 + x^7 - x^5 - x^4 - x^3 + x + 1
+    cox8 = e8.word(tick.STANDARD_ORDER[:-1])      # the eight reflections of E8 (W without s_0)
+    assert list(np.rint(np.poly(cox8.astype(float))).astype(int)) == [1, 1, 0, -1, -1, -1, 0, 1, 1]
+    import sympy as sp
+    s = sp.symbols("s")
+    x = sp.exp(s)
+    R = -(x ** 3 + x ** 2 - 1) / (x ** 3 - x - 1)
+    ser = sp.series(sp.log(R) / s, s, 0, 6).removeO()
+    assert sp.expand(ser) == 7 + 30 * s ** 2 + sp.Rational(455, 2) * s ** 4
+    assert abs(hinge.n_of_s(1e-3 + 0j) - 9) < 1e-4
+
+
+def test_hinge_identities_CRY_1508():
+    for E, Q in [(10, 20), (14, 16), (15, 15), (16, 14), (18, 12), (24, 6)]:
+        h = hinge.from_counts(E, Q)
+        assert h.alpha + h.omega == 1 and h.u == h.omega - h.alpha == F(Q - E, E + Q)
+        assert h.N * h.psi2 == 4 * h.alpha * h.omega == 1 - h.u ** 2 == h.interval
+        assert abs(math.sin(h.theta) - math.tanh(h.phi)) < 1e-12                      # sin theta = tanh phi
+        assert abs(math.cos(h.theta) * math.cosh(h.phi) - 1) < 1e-12                  # cos theta cosh phi = 1
+        assert abs(h.N - F(math.exp(-2 * h.phi)).limit_denominator(10 ** 9)) < F(1, 10 ** 9)   # N = e^(-2 phi)
+        assert hinge.alpha_omega_from_u(h.u) == (h.alpha, h.omega) and hinge.omega_from_N(h.N) == h.omega
+        assert abs(hinge.omega_from_theta(h.theta) - float(h.omega)) < 1e-12
+        a, w, lam = hinge.amplitudes(float(h.u))
+        assert abs(a ** 2 - float(h.alpha)) < 1e-12 and abs(math.tan(lam) - math.exp(h.phi)) < 1e-9
+        assert abs(h.theta - (2 * lam - math.pi / 2)) < 1e-12                         # theta = 2 lam - pi/2
+
+
+def test_class_24_6_has_u_minus_3_5_and_clock_4_CRY_1508():
+    h = hinge.from_counts(24, 6)
+    assert h.u == F(-3, 5) and h.N == 4
+    assert hinge.from_counts(0, 30).N == 0 and hinge.from_counts(10, 20).N == F(1, 2)
+    assert hinge.from_counts(15, 15).N == 1 and hinge.from_counts(14, 16).N == F(7, 8)
+
+
+def test_share_product_two_ninths_iff_u_is_one_third_CRY_1288_1508():
+    assert F(1, 3) * F(2, 3) == F(2, 9)
+    for u in (F(1, 3), F(-1, 3)):
+        a, w = hinge.alpha_omega_from_u(u)
+        assert a * w == F(2, 9)
+    assert sum(1 for r in ROOTS if F(tick.counts(r)[0] * tick.counts(r)[1], 900) == F(2, 9)) == 6
+
+
+# ---------------------------------------------------------------- Part III: what is measured
+def test_complement_is_U_plus_A_signature_n_minus_9_1_CRY_1511():
+    for n in range(10, 15):
+        assert spacetime.is_U_plus_A(n)
+        assert spacetime.signature(n) == (n - 9, 1)
+    assert spacetime.det(spacetime.complement_gram(12)) == spacetime.det(spacetime.complement_gram_UA(12)) == -3   # det E12 = 9 - 12, E8 is unimodular
+
+
+def test_n_minus_8_null_links_with_mutual_product_minus_1_CRY_1512():
+    for n in range(9, 15):
+        L = spacetime.null_links(n)
+        assert len(L) == n - 8
+        G = spacetime.link_gram(n)
+        assert all(G[i][j] == (0 if i == j else -1) for i in range(len(L)) for j in range(len(L)))
+        assert all(spacetime.form(n, v, [int(i == k) for i in range(n)]) == 0 for v in L for k in range(8))   # orthogonal to E8
+
+
+def test_observer_time_squared_minus_12_at_E12_CRY_1512():
+    w, nn = spacetime.observer_time(12)
+    assert nn == -12
+    assert all(spacetime.observer_time(n)[1] == -(n - 8) * (n - 9) for n in range(9, 15))
+
+
+def test_fourth_generation_is_the_link_along_the_level_CRY_867_868_1512():
+    e = spacetime.weights_e()
+    assert all(spacetime.form(12, e[a], e[b]) == (1 if a == b else 0) - F(1, 7) for a in e for b in e)
+    L, kap = spacetime.null_links(12), spacetime.kappa()
+    assert all(tuple(F(L[j][i]) for i in range(12)) == tuple(e[4 + j][i] + kap[i] for i in range(12)) for j in range(4))
+    assert L[0] == tuple(-x for x in spacetime.delta(12))      # link 1 = minus the level delta = e_4 + kappa
+
+
+def test_turning_the_generations_turns_the_links_CRY_1512():
+    assert frame.link_turn_order() == 4
+    assert all(frame.turn_intertwines(r) for r in ROOTS)
+
+
+def test_two_ninths_is_a_squared_length_CRY_1513():
+    v, n = spacetime.two_ninths_vector(12)
+    assert n == F(2, 9) == F(30 - 12, 81)
+    assert all(spacetime.two_ninths_vector(n_)[1] == F(14 - n_, n_ - 3) for n_ in range(9, 15))
+
+
+def test_ladder_roots_interval_minus_three_quarters_T_squared_plus_5_CRY_1515():
+    ladder = labels.matter_roots()
+    for r in ladder:
+        fr = frame.frame(r)
+        T, Fm = frame.own_time(fr), min(fr)
+        assert T == 4 * Fm + 6
+        assert 4 * frame.interval(fr) == -3 * T * T + 20
+        assert F(frame.interval(fr)) == F(spacetime.form(12, frame.on_links(fr), frame.on_links(fr)))
+    assert frame.averaged([frame.frame(ladder[0])]) == F(-3, 4) * frame.own_time(frame.frame(ladder[0])) ** 2 + 5
+
+
+def test_32_space_like_matter_roots_all_quarks_CRY_1515():
+    sp = [r for r in labels.matter_roots() if frame.kind_of_frame(frame.frame(r)) == "space-like"]
+    assert len(sp) == 32
+    assert {labels.old_label(r).kind for r in sp} <= {"u", "d", "u^c", "d^c", "-u", "-d", "-u^c", "-d^c"}
+    # every lepton is time-like
+    assert all(frame.kind_of_frame(frame.frame(r)) == "time-like"
+               for r in labels.matter_roots() if labels.old_label(r).kind.lstrip("-") in ("e", "nu", "e^c", "nu^c"))
+
+
+def test_averaged_over_alignments_minus_three_quarters_T_squared_plus_5m_CRY_1520():
+    L = labels.matter_roots()
+    for idx in [(0, 7), (0, 7, 9), (3, 50, 100)]:
+        frs = [frame.frame(L[i]) for i in idx]
+        T = sum(frame.own_time(f) for f in frs)
+        assert frame.averaged(frs) == F(-3, 4) * T * T + 5 * len(frs)
+
+
+def test_light_is_one_link_212_of_the_roots_CRY_1520():
+    kinds = Counter(frame.kind_of_vector(frame.light(r)) for r in ROOTS)
+    assert kinds == {"null": 212, "zero": 28}
+    assert frame.kind_of_frame(frame.frame(ROOTS[0])) in ("time-like", "space-like", "zero")
+    assert not any(frame.kind_of_frame(frame.frame(r)) == "null" for r in ROOTS)      # no root's frame is light
+
+
+def test_six_orders_of_the_four_renderings_CRY_1470_1512():
+    assert frame.renderings_gram()[0] == [30, 24, 22, 24]
+    rows = Counter(frame.gram_for_cycles())
+    assert {tuple(int(x) for x in k): v for k, v in rows.items()} == {(30, 24, 22, 24): 2, (30, 21, 28, 21): 2, (30, 25, 20, 25): 2}
+    mean = [sum(r[k] for r in frame.gram_for_cycles()) / 6 for k in range(4)]
+    assert mean == [30, F(70, 3), F(70, 3), F(70, 3)]           # regular tetrahedron, c = 20/3
+
+
+def test_turns_available_0_1_0_3_0_1_0_7_CRY_1516_908():
+    assert [spacetime.turns_available(k) for k in range(1, 9)] == [0, 1, 0, 3, 0, 1, 0, 7]
+    assert [n["n"] for n in spacetime.stage_table(17) if n["step"]] == [9, 10, 12, 16]
+    assert spacetime.stages_of_our_kind() == 70
+
+
+def test_gravity_clock_ruler_and_schwarzschild_CRY_188():
+    M = F(3)
+    for rho in (F(7), F(10), F(100)):
+        N, R = gravity.clock(M, rho), gravity.areal_radius(M, rho)
+        assert N ** 2 == 1 - 2 * M / R
+        a, w = gravity.shares(M, rho)
+        assert a / w == N and gravity.ruler(M, rho) == (2 * w) ** 2
+        assert gravity.light_speed(M, rho) == N / gravity.ruler(M, rho)
+    assert abs(float(gravity.static_acceleration(1, 10 ** 6)) * 10 ** 12 - 1) < 1e-5          # Newton M/rho^2, CRY-083
+    assert gravity.circular_light_radius(1) == 3 and gravity.last_stable_radius(1) == 6        # CRY-789, CRY-823
+    # dL^2/dR vanishes at 6M (exact, by finite difference of a rational function)
+    f = gravity.circular_angular_momentum_sq
+    assert f(1, F(6) + F(1, 10 ** 6)) - f(1, F(6) - F(1, 10 ** 6)) < F(1, 10 ** 9)
+
+
+def test_numeric_check_light_bending_4M_over_b_CRY_086_815():
+    b = 1000.0
+    assert abs(gravity.bending_isotropic(1.0, b) * b / 4 - 1) < 0.01
+
+
+def test_numeric_check_perihelion_6_pi_M_over_p_CRY_144():
+    p = 1e4
+    assert abs(gravity.perihelion_shift(1.0, p) / (6 * math.pi / p) - 1) < 0.01
+
+
+def test_dictionary_redshift_velocity_heat_walk_bell():
+    # velocities add as heights, clock rates multiply [L CRY-1352, CRY-1356]
+    v1, v2 = F(1, 2), F(2, 5)
+    n = lambda v: hinge.clock(v)
+    assert n(dictionary.add_velocities(v1, v2)) == n(v1) * n(v2)
+    assert dictionary.redshift(F(1, 2), F(1)) == 2
+    # heat: omega = Fermi form of 1/T = ln(alpha/omega); W largest at alpha = omega [L CRY-870; C CRY-858]
+    a, w = F(2, 5), F(3, 5)
+    assert abs(dictionary.fermi_share(dictionary.inverse_temperature(a, w)) - 0.6) < 1e-12
+    assert max(range(31), key=lambda q: dictionary.ways(30, q)) == 15
+    # horizon: kappa = 1/(4M), temperature 1/(8 pi M), area 16 pi M^2 [L CRY-791, CRY-1259]
+    assert dictionary.surface_gravity(F(3)) == F(1, 12) and dictionary.temperature(F(3)) == F(1, 24)
+    assert dictionary.limit_sphere_area_over_pi(F(2)) == 64
+    assert abs(dictionary.cold_start_clock(0.3, 2.0) - math.exp(-0.6)) < 1e-15
+    # walk: at rest w = m [L CRY-088]; light covers half a cube side a step: w ~ |k|/2 [L CRY-065]
+    assert abs(dictionary.walk_omega(0.4, 0, 0, 0) - 0.4) < 1e-12
+    k = 1e-3
+    assert abs(dictionary.walk_omega(0.0, k, 0, 0) / k - 0.5) < 1e-5
+    # Bell: CHSH reaches 2 sqrt 2 [L CRY-097]
+    assert abs(dictionary.chsh(0, math.pi / 4, math.pi / 8, 3 * math.pi / 8) - 2 * math.sqrt(2)) < 1e-12
+
+
+def test_paper_level_is_one_tick_off_the_stack_action_inside_a_day():
+    """Paper: level_(t+1) = level_t - g_t with g_t = <W^t a, theta>.  The E9 action (s_0 last) moves the level by -g_(t+1) at tick t,
+    so the two differ by g_0 - g_t inside a day and agree at 0 and 30.  Recorded as a convention note, not a failure."""
+    for r in ROOTS[::9]:
+        g = tick.bits(r)
+        for t in range(0, 31):
+            assert tick.stack_level_after(r, t) - tick.level_after(r, t) == g[0] - g[t % 30]
+
+
+def test_blanks_are_all_functions_that_raise():
+    bl = list_blanks()
+    assert len(bl) >= 61
+    from .. import blanks
+    for k, t in bl:
+        try:
+            getattr(blanks, "blank_" + k.replace(".", "_"))()
+        except NotImplementedError as e:
+            assert str(e).startswith(k + ":")
+        else:
+            raise AssertionError(k)
+
+
+def main() -> int:
+    tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
+    failed = 0
+    for n, f in tests:
+        try:
+            f()
+            print("ok    ", n)
+        except Exception as e:      # noqa: BLE001
+            failed += 1
+            print("FAILED", n, "->", type(e).__name__, e)
+    print(f"{len(tests) - failed} passed, {failed} failed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

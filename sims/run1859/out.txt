@@ -1,0 +1,317 @@
+rings: 23 lengths [2, 3, 3, 5, 5, 5, 5, 5, 5, 6, 6, 10, 10, 10, 10, 15, 15, 15, 15, 15, 15, 30, 30] A!=B: [2, 3, 6, 7, 13, 14, 16, 18, 22]
+
+=== 1. ALGEBRA ===
+exact: S8 Rev = Rev S8: True ; S8^2 = 1: True ; Rev^2 = 1: True
+Pi (block diag(Q,Q), entries +-1/2):  Pi^T Pi = 1: True ; Pi^2 = -1: False ; Pi S8 = S8 Pi: True ; Pi Rev = Rev Pi: True
+exact: T1 = -Pi S8: False ; T1 = -S8 Pi: False
+exact at 9 rational points k (Pythagorean half-angles), both hands:
+  (i)   S8 U_h(k) S8 = U_h(-k)^-1 : True
+  (ii)  Pi U_L(k) Pi^-1 = U_R(-k) : True
+  (iii) S8 U_R(k) S8 = Pi U_L(k)^-1 Pi^-1 : True
+  (iv)  S8 (Rev blk S8) S8 = Rev S8 blk (coin after the hop = coin before, run in the other order): True
+  A(k)^-1 = A(k)^T = B(-k) (exact): True
+exact: T1 against S8*Pi: [('+S8 Pi', True), ('-S8 Pi', False), ('+Pi S8^T..', True), ('-Pi S8', False)]
+exact at 9 rational k, rational m (cos m = 3/5):  T1 U_L(k) T1^T = U_R(k)^-1 : True
+  lag step:  X16 W_lag(k) X16 = W_lag(-k)  (parity = the mass swap X16 itself): True
+  base step: [[0,Pi^T],[Pi,0]] W_base(k) [[0,Pi^T],[Pi,0]]^-1 = W_base(-k): True
+  base step: X16 W_base(k) X16 = W_base(-k): False (false = with hands alike the mass swap is not a parity operator)
+
+1b. 'inv' rule (R' = Pi U_L^-1 Pi^T) equals 'conj' rule tick by tick (max entry diff over random k): 1.2212453270876722e-15
+ring  L   spec-dist day(conj) vs day(shift1) | vs shift3 | vs shift5 | vs shift15 | vs connshift1 | intertwiner dim conj->shift1, conj->shift15 (min singular val ratio ok)
+  0  15  s1 3.44e-01 s3 3.92e-01 s5 4.01e-01 s15 4.08e-01 cs1 1.20e-01 base 4.08e-01 | dims s1 (0, False) s15 (0, False)
+  1  15  s1 3.44e-01 s3 3.92e-01 s5 4.01e-01 s15 4.08e-01 cs1 1.20e-01 base 4.08e-01 | dims s1 (0, False) s15 (0, False)
+  2  10  s1 6.27e-02 s3 6.06e-02 s5 5.64e-02 s15 5.64e-02 cs1 5.72e-01 base 5.36e-01 | dims s1 (0, False) s15 (0, False)
+  3  10  s1 6.27e-02 s3 6.06e-02 s5 5.64e-02 s15 5.64e-02 cs1 5.72e-01 base 5.36e-01 | dims s1 (0, False) s15 (0, False)
+  4  15  s1 2.02e-01 s3 2.42e-01 s5 2.28e-01 s15 2.55e-01 cs1 6.33e-02 base 2.55e-01 | dims s1 (0, False) s15 (0, False)
+  5  15  s1 2.02e-01 s3 2.42e-01 s5 2.28e-01 s15 2.55e-01 cs1 6.33e-02 base 2.55e-01 | dims s1 (0, False) s15 (0, False)
+  6  30  s1 2.36e-01 s3 2.17e-01 s5 2.14e-01 s15 1.38e-01 cs1 1.52e+00 base 1.43e+00 | dims s1 (0, False) s15 (0, False)
+  7  30  s1 2.36e-01 s3 2.17e-01 s5 2.14e-01 s15 1.38e-01 cs1 1.52e+00 base 1.43e+00 | dims s1 (0, False) s15 (0, False)
+  8   5  s1 1.53e-02 s3 2.14e-02 s5 2.80e-02 s15 2.80e-02 cs1 1.29e-02 base 2.80e-02 | dims s1 (0, False) s15 (0, False)
+  9   5  s1 1.53e-02 s3 2.14e-02 s5 2.80e-02 s15 2.80e-02 cs1 1.29e-02 base 2.80e-02 | dims s1 (0, False) s15 (0, False)
+ 10  15  s1 3.56e-01 s3 3.72e-01 s5 3.62e-01 s15 3.72e-01 cs1 3.73e-02 base 3.72e-01 | dims s1 (0, False) s15 (0, False)
+ 11  15  s1 3.56e-01 s3 3.72e-01 s5 3.62e-01 s15 3.72e-01 cs1 3.73e-02 base 3.72e-01 | dims s1 (0, False) s15 (0, False)
+ 12   5  s1 1.21e-01 s3 1.34e-01 s5 1.32e-01 s15 1.32e-01 cs1 4.40e-02 base 1.32e-01 | dims s1 (0, False) s15 (0, False)
+ 13   6  s1 4.54e-02 s3 4.27e-02 s5 4.54e-02 s15 4.27e-02 cs1 3.51e-01 base 3.27e-01 | dims s1 (0, False) s15 (0, False)
+ 14   6  s1 4.54e-02 s3 4.27e-02 s5 4.54e-02 s15 4.27e-02 cs1 3.51e-01 base 3.19e-01 | dims s1 (0, False) s15 (0, False)
+ 15   5  s1 1.21e-01 s3 1.34e-01 s5 1.32e-01 s15 1.32e-01 cs1 4.40e-02 base 1.32e-01 | dims s1 (0, False) s15 (0, False)
+ 16  10  s1 6.29e-02 s3 7.14e-02 s5 5.67e-02 s15 5.67e-02 cs1 5.81e-01 base 5.45e-01 | dims s1 (0, False) s15 (0, False)
+ 17   5  s1 1.03e-01 s3 1.10e-01 s5 1.04e-01 s15 1.04e-01 cs1 1.56e-02 base 1.04e-01 | dims s1 (0, False) s15 (0, False)
+ 18  10  s1 6.29e-02 s3 7.14e-02 s5 5.67e-02 s15 5.67e-02 cs1 5.81e-01 base 5.45e-01 | dims s1 (0, False) s15 (0, False)
+ 19   5  s1 1.03e-01 s3 1.10e-01 s5 1.04e-01 s15 1.04e-01 cs1 1.56e-02 base 1.04e-01 | dims s1 (0, False) s15 (0, False)
+ 20   3  s1 1.20e-01 s3 1.17e-01 s5 1.20e-01 s15 1.17e-01 cs1 1.85e-02 base 1.17e-01 | dims s1 (0, False) s15 (0, False)
+ 21   3  s1 1.20e-01 s3 1.17e-01 s5 1.20e-01 s15 1.17e-01 cs1 1.85e-02 base 1.17e-01 | dims s1 (0, False) s15 (0, False)
+ 22   2  s1 1.15e-02 s3 1.15e-02 s5 1.15e-02 s15 1.15e-02 cs1 1.09e-01 base 1.07e-01 | dims s1 (0, False) s15 (0, False)
+
+=== 2. SYMMETRY BETWEEN THE HANDS (8x8, one tick, all k; nullspace over 8 random k; 'dim, unitary-ok') ===
+  L->L       : holds for: U+q, U-q-inv, A+q, A-q-inv   (dims: U+q:1, U-q-inv:1, A+q:1, A-q-inv:1)
+  L->R       : holds for: U+q-inv, U-q, A+q-inv, A-q   (dims: U+q-inv:1, U-q:1, A+q-inv:1, A-q:1)
+  L->R'(lag) : holds for: U+q-inv, U-q, A+q-inv, A-q   (dims: U+q-inv:1, U-q:1, A+q-inv:1, A-q:1)
+  R->R'      : holds for: U+q, U-q-inv, A+q, A-q-inv   (dims: U+q:1, U-q-inv:1, A+q:1, A-q-inv:1)
+
+=== 4. SYMMETRIES OF THE FULL ONE-TICK STEP W(k) = M(m) diag(U_L(k), U_hat_R(k)), m = 0.3 (16x16; classes (anti, s, inv): Pi W(k)^(*) = W(s k)^(inv) Pi) ===
+  base (hands alike)  : unitary-realised classes: U+q, U+q-inv, U-q, U-q-inv, A+q, A+q-inv, A-q, A-q-inv
+  lag (S8-conj)       : unitary-realised classes: U+q, U+q-inv, U-q, U-q-inv, A+q, A+q-inv, A-q, A-q-inv
+  no mass, base       : unitary-realised classes: U+q, U+q-inv, U-q, U-q-inv, A+q, A+q-inv, A-q, A-q-inv
+  no mass, lag        : unitary-realised classes: U+q, U+q-inv, U-q, U-q-inv, A+q, A+q-inv, A-q, A-q-inv
+  legend: U/A unitary or antiunitary (A = complex conjugation included); +q/-q momentum kept/reversed; -inv step inverted.
+  P = U-q ; T = A-q-inv ; C = A-q (C H(k) C^-1 = -H(-k)) ; CP = A+q ; PT = A-q-inv x U-q = A+q-inv ; CPT = U-q-inv.
+
+Day operator, per ring, classes (checked on 4 momenta) for rules conj and shift1; 'none' = no unitary intertwiner:
+  ring  0 L=15: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv']
+  ring  1 L=15: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv']
+  ring  2 L=10: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'A+q']
+  ring  3 L=10: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'A+q']
+  ring  4 L=15: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'A+q']
+  ring  5 L=15: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'A+q']
+  ring  6 L=30: conj: ['U+q', 'U-q', 'A+q', 'A-q'] | shift1: ['U+q', 'A+q']
+  ring  7 L=30: conj: ['U+q', 'U-q', 'A+q', 'A-q'] | shift1: ['U+q', 'A+q']
+  ring  8 L= 5: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'U+q-inv', 'A+q', 'A+q-inv']
+  ring  9 L= 5: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'U+q-inv', 'A+q', 'A+q-inv']
+  ring 10 L=15: conj: ['U+q', 'U-q', 'A+q', 'A-q'] | shift1: ['U+q', 'A+q']
+  ring 11 L=15: conj: ['U+q', 'U-q', 'A+q', 'A-q'] | shift1: ['U+q', 'A+q']
+  ring 12 L= 5: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'A+q']
+  ring 13 L= 6: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'A+q']
+  ring 14 L= 6: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'A+q']
+  ring 15 L= 5: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'A+q']
+  ring 16 L=10: conj: ['U+q', 'U-q', 'A+q', 'A-q'] | shift1: ['U+q', 'A+q']
+  ring 17 L= 5: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'A+q']
+  ring 18 L=10: conj: ['U+q', 'U-q', 'A+q', 'A-q'] | shift1: ['U+q', 'U+q-inv', 'A+q', 'A+q-inv']
+  ring 19 L= 5: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'A+q']
+  ring 20 L= 3: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'A+q']
+  ring 21 L= 3: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'A+q']
+  ring 22 L= 2: conj: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv']
+
+=== 3. ONE RULE ON ALL 23 RINGS (R hand S8-conjugated; m = 0.01) ===
+  ring  0 L=15 f= -2 (A,B)=(   1,   1) rest u^L e^(-ixmL): True | max slope x 1.05e-12 xyz 1.75e-12 | c/c_light x [0.018, 0.066] xyz [0.018, 0.062, 0.066, 0.089]
+  ring  1 L=15 f=  2 (A,B)=(  -1,  -1) rest u^L e^(-ixmL): True | max slope x 1.19e-12 xyz 1.81e-12 | c/c_light x [0.018, 0.066] xyz [0.018, 0.062, 0.066, 0.089]
+  ring  2 L=10 f= -3 (A,B)=(  -6,   9) rest u^L e^(-ixmL): True | max slope x 2.92e-09 xyz 2.93e-09 | c/c_light x [0.1, 0.5] xyz [0.094, 0.099, 0.1, 0.105, 0.5]
+  ring  3 L=10 f=  3 (A,B)=(   6,  -9) rest u^L e^(-ixmL): True | max slope x 2.92e-09 xyz 2.93e-09 | c/c_light x [0.1, 0.5] xyz [0.094, 0.099, 0.1, 0.105, 0.5]
+  ring  4 L=15 f= -4 (A,B)=(   2,   2) rest u^L e^(-ixmL): True | max slope x 1.50e-11 xyz 1.58e-11 | c/c_light x [0.014, 0.133] xyz [0.014, 0.036, 0.133, 0.137]
+  ring  5 L=15 f=  4 (A,B)=(  -2,  -2) rest u^L e^(-ixmL): True | max slope x 1.51e-11 xyz 1.52e-11 | c/c_light x [0.014, 0.133] xyz [0.014, 0.036, 0.133, 0.137]
+  ring  6 L=30 f= -1 (A,B)=(  -7,   8) rest u^L e^(-ixmL): True | max slope x 2.93e-09 xyz 2.93e-09 | c/c_light x [0.032, 0.5] xyz [0.025, 0.028, 0.032, 0.038, 0.5]
+  ring  7 L=30 f=  1 (A,B)=(  -8,   7) rest u^L e^(-ixmL): True | max slope x 2.93e-09 xyz 2.93e-09 | c/c_light x [0.032, 0.5] xyz [0.025, 0.028, 0.032, 0.038, 0.5]
+  ring  8 L= 5 f=  6 (A,B)=(  -3,  -3) rest u^L e^(-ixmL): True | max slope x 7.56e-11 xyz 7.59e-11 | c/c_light x [0.01, 0.2] xyz [0.01, 0.015, 0.2]
+  ring  9 L= 5 f= -6 (A,B)=(   3,   3) rest u^L e^(-ixmL): True | max slope x 7.59e-11 xyz 7.68e-11 | c/c_light x [0.01, 0.2] xyz [0.01, 0.015, 0.2]
+  ring 10 L=15 f=  2 (A,B)=(  -1,  -1) rest u^L e^(-ixmL): True | max slope x 1.38e-12 xyz 1.49e-12 | c/c_light x [0.012, 0.066] xyz [0.012, 0.061, 0.066, 0.089]
+  ring 11 L=15 f= -2 (A,B)=(   1,   1) rest u^L e^(-ixmL): True | max slope x 1.59e-12 xyz 1.68e-12 | c/c_light x [0.012, 0.066] xyz [0.012, 0.061, 0.066, 0.089]
+  ring 12 L= 5 f=  0 (A,B)=(   0,   0) rest u^L e^(-ixmL): True | max slope x 2.14e-12 xyz 1.37e-12 | c/c_light x [0.008, 0.018] xyz [0.008, 0.018, 0.067, 0.069]
+  ring 13 L= 6 f=  5 (A,B)=(   5, -10) rest u^L e^(-ixmL): True | max slope x 2.93e-09 xyz 2.93e-09 | c/c_light x [0.166, 0.5] xyz [0.161, 0.166, 0.172, 0.5]
+  ring 14 L= 6 f= -5 (A,B)=(  -5,  10) rest u^L e^(-ixmL): True | max slope x 2.93e-09 xyz 2.93e-09 | c/c_light x [0.166, 0.5] xyz [0.161, 0.166, 0.172, 0.5]
+  ring 15 L= 5 f=  0 (A,B)=(   0,   0) rest u^L e^(-ixmL): True | max slope x 1.02e-12 xyz 2.03e-12 | c/c_light x [0.008, 0.018] xyz [0.008, 0.018, 0.067, 0.069]
+  ring 16 L=10 f=  3 (A,B)=(  -9,   6) rest u^L e^(-ixmL): True | max slope x 2.93e-09 xyz 2.93e-09 | c/c_light x [0.1, 0.5] xyz [0.094, 0.099, 0.1, 0.105, 0.5]
+  ring 17 L= 5 f=  0 (A,B)=(   0,   0) rest u^L e^(-ixmL): True | max slope x 8.42e-13 xyz 7.50e-13 | c/c_light x [0.01, 0.013] xyz [0.01, 0.013, 0.067, 0.069]
+  ring 18 L=10 f= -3 (A,B)=(  -6,   9) rest u^L e^(-ixmL): True | max slope x 2.93e-09 xyz 2.93e-09 | c/c_light x [0.1, 0.5] xyz [0.094, 0.099, 0.1, 0.105, 0.5]
+  ring 19 L= 5 f=  0 (A,B)=(   0,   0) rest u^L e^(-ixmL): True | max slope x 1.16e-12 xyz 1.51e-12 | c/c_light x [0.01, 0.013] xyz [0.01, 0.013, 0.067, 0.069]
+  ring 20 L= 3 f=  0 (A,B)=(   0,   0) rest u^L e^(-ixmL): True | max slope x 2.84e-12 xyz 4.25e-12 | c/c_light x [0.009, 0.016] xyz [0.009, 0.016, 0.087, 0.089]
+  ring 21 L= 3 f=  0 (A,B)=(   0,   0) rest u^L e^(-ixmL): True | max slope x 3.24e-12 xyz 2.73e-12 | c/c_light x [0.009, 0.016] xyz [0.009, 0.016, 0.087, 0.089]
+  ring 22 L= 2 f=  0 (A,B)=( -15,  15) rest u^L e^(-ixmL): True | max slope x 4.69e-08 xyz 4.69e-08 | c/c_light x [0.01, 1.0] xyz [0.01, 0.015, 1.0]
+
+3b. LEADING (1/m) speeds c/c_light (Richardson m = 0.002, 0.004), conj rule, per direction (multiplicities), vs the note's |A-B|/30 (x2) and |f|/30 (x6) of light:
+  ring  0 L=15 |A-B|/30=0.000 |f|/30=0.067 | lead x {0.0: 4, 0.067: 12} | isotropic x=xyz=gen: False | xyz {0.0: 4, 0.064: 2, 0.067: 10} gen {0.0: 4, 0.064: 2, 0.067: 10}
+  ring  1 L=15 |A-B|/30=0.000 |f|/30=0.067 | lead x {0.0: 4, 0.067: 12} | isotropic x=xyz=gen: False | xyz {0.0: 4, 0.064: 2, 0.067: 10} gen {0.0: 4, 0.064: 2, 0.067: 10}
+  ring  2 L=10 |A-B|/30=0.500 |f|/30=0.100 | lead x {0.1: 12, 0.5: 4} | isotropic x=xyz=gen: True
+  ring  3 L=10 |A-B|/30=0.500 |f|/30=0.100 | lead x {0.1: 12, 0.5: 4} | isotropic x=xyz=gen: True
+  ring  4 L=15 |A-B|/30=0.000 |f|/30=0.133 | lead x {0.0: 4, 0.133: 12} | isotropic x=xyz=gen: True
+  ring  5 L=15 |A-B|/30=0.000 |f|/30=0.133 | lead x {0.0: 4, 0.133: 12} | isotropic x=xyz=gen: True
+  ring  6 L=30 |A-B|/30=0.500 |f|/30=0.033 | lead x {0.033: 12, 0.5: 4} | isotropic x=xyz=gen: False | xyz {0.033: 10, 0.034: 2, 0.5: 4} gen {0.033: 10, 0.034: 2, 0.5: 4}
+  ring  7 L=30 |A-B|/30=0.500 |f|/30=0.033 | lead x {0.033: 12, 0.5: 4} | isotropic x=xyz=gen: False | xyz {0.033: 10, 0.034: 2, 0.5: 4} gen {0.033: 10, 0.034: 2, 0.5: 4}
+  ring  8 L= 5 |A-B|/30=0.000 |f|/30=0.200 | lead x {0.0: 4, 0.2: 12} | isotropic x=xyz=gen: True
+  ring  9 L= 5 |A-B|/30=0.000 |f|/30=0.200 | lead x {0.0: 4, 0.2: 12} | isotropic x=xyz=gen: True
+  ring 10 L=15 |A-B|/30=0.000 |f|/30=0.067 | lead x {0.0: 4, 0.067: 12} | isotropic x=xyz=gen: False | xyz {0.0: 4, 0.064: 2, 0.067: 10} gen {0.0: 4, 0.064: 2, 0.067: 10}
+  ring 11 L=15 |A-B|/30=0.000 |f|/30=0.067 | lead x {0.0: 4, 0.067: 12} | isotropic x=xyz=gen: False | xyz {0.0: 4, 0.064: 2, 0.067: 10} gen {0.0: 4, 0.064: 2, 0.067: 10}
+  ring 12 L= 5 |A-B|/30=0.000 |f|/30=0.000 | lead x {0.0: 16} | isotropic x=xyz=gen: False | xyz {0.0: 14, 0.004: 2} gen {0.0: 14, 0.004: 2}
+  ring 13 L= 6 |A-B|/30=0.500 |f|/30=0.167 | lead x {0.167: 12, 0.5: 4} | isotropic x=xyz=gen: True
+  ring 14 L= 6 |A-B|/30=0.500 |f|/30=0.167 | lead x {0.167: 12, 0.5: 4} | isotropic x=xyz=gen: True
+  ring 15 L= 5 |A-B|/30=0.000 |f|/30=0.000 | lead x {0.0: 16} | isotropic x=xyz=gen: False | xyz {0.0: 14, 0.004: 2} gen {0.0: 14, 0.004: 2}
+  ring 16 L=10 |A-B|/30=0.500 |f|/30=0.100 | lead x {0.1: 12, 0.5: 4} | isotropic x=xyz=gen: True
+  ring 17 L= 5 |A-B|/30=0.000 |f|/30=0.000 | lead x {0.0: 16} | isotropic x=xyz=gen: False | xyz {0.0: 14, 0.003: 2} gen {0.0: 14, 0.003: 2}
+  ring 18 L=10 |A-B|/30=0.500 |f|/30=0.100 | lead x {0.1: 12, 0.5: 4} | isotropic x=xyz=gen: True
+  ring 19 L= 5 |A-B|/30=0.000 |f|/30=0.000 | lead x {0.0: 16} | isotropic x=xyz=gen: False | xyz {0.0: 14, 0.003: 2} gen {0.0: 14, 0.003: 2}
+  ring 20 L= 3 |A-B|/30=0.000 |f|/30=0.000 | lead x {0.0: 16} | isotropic x=xyz=gen: False | xyz {0.0: 14, 0.004: 2} gen {0.0: 14, 0.004: 2}
+  ring 21 L= 3 |A-B|/30=0.000 |f|/30=0.000 | lead x {0.0: 16} | isotropic x=xyz=gen: False | xyz {0.0: 14, 0.004: 2} gen {0.0: 14, 0.004: 2}
+  ring 22 L= 2 |A-B|/30=1.000 |f|/30=0.000 | lead x {0.0: 12, 0.999: 4} | isotropic x=xyz=gen: True
+
+3c. EXACT leading-order charpoly of H2/(L|d|^2) per sector (sympy, rational arithmetic), conj rule, all 23 rings (58 s):
+  ring  0 L=15 f= -2 (A,B)=(1,1) h1_zero True | c_tick (x, both x-signs together) {'1/30': 12, '0': 4} | same on xyz: True
+  ring  1 L=15 f=  2 (A,B)=(-1,-1) h1_zero True | c_tick (x, both x-signs together) {'1/30': 12, '0': 4} | same on xyz: True
+  ring  2 L=10 f= -3 (A,B)=(-6,9) h1_zero True | c_tick (x, both x-signs together) {'1/4': 4, '1/20': 12} | same on xyz: True
+  ring  3 L=10 f=  3 (A,B)=(6,-9) h1_zero True | c_tick (x, both x-signs together) {'1/4': 4, '1/20': 12} | same on xyz: True
+  ring  4 L=15 f= -4 (A,B)=(2,2) h1_zero True | c_tick (x, both x-signs together) {'1/15': 12, '0': 4} | same on xyz: True
+  ring  5 L=15 f=  4 (A,B)=(-2,-2) h1_zero True | c_tick (x, both x-signs together) {'1/15': 12, '0': 4} | same on xyz: True
+  ring  6 L=30 f= -1 (A,B)=(-7,8) h1_zero True | c_tick (x, both x-signs together) {'1/4': 4, '1/60': 12} | same on xyz: True
+  ring  7 L=30 f=  1 (A,B)=(-8,7) h1_zero True | c_tick (x, both x-signs together) {'1/4': 4, '1/60': 12} | same on xyz: True
+  ring  8 L= 5 f=  6 (A,B)=(-3,-3) h1_zero True | c_tick (x, both x-signs together) {'1/10': 12, '0': 4} | same on xyz: True
+  ring  9 L= 5 f= -6 (A,B)=(3,3) h1_zero True | c_tick (x, both x-signs together) {'1/10': 12, '0': 4} | same on xyz: True
+  ring 10 L=15 f=  2 (A,B)=(-1,-1) h1_zero True | c_tick (x, both x-signs together) {'1/30': 12, '0': 4} | same on xyz: True
+  ring 11 L=15 f= -2 (A,B)=(1,1) h1_zero True | c_tick (x, both x-signs together) {'1/30': 12, '0': 4} | same on xyz: True
+  ring 12 L= 5 f=  0 (A,B)=(0,0) h1_zero True | c_tick (x, both x-signs together) {'0': 16} | same on xyz: True
+  ring 13 L= 6 f=  5 (A,B)=(5,-10) h1_zero True | c_tick (x, both x-signs together) {'1/4': 4, '1/12': 12} | same on xyz: True
+  ring 14 L= 6 f= -5 (A,B)=(-5,10) h1_zero True | c_tick (x, both x-signs together) {'1/4': 4, '1/12': 12} | same on xyz: True
+  ring 15 L= 5 f=  0 (A,B)=(0,0) h1_zero True | c_tick (x, both x-signs together) {'0': 16} | same on xyz: True
+  ring 16 L=10 f=  3 (A,B)=(-9,6) h1_zero True | c_tick (x, both x-signs together) {'1/4': 4, '1/20': 12} | same on xyz: True
+  ring 17 L= 5 f=  0 (A,B)=(0,0) h1_zero True | c_tick (x, both x-signs together) {'0': 16} | same on xyz: True
+  ring 18 L=10 f= -3 (A,B)=(-6,9) h1_zero True | c_tick (x, both x-signs together) {'1/4': 4, '1/20': 12} | same on xyz: True
+  ring 19 L= 5 f=  0 (A,B)=(0,0) h1_zero True | c_tick (x, both x-signs together) {'0': 16} | same on xyz: True
+  ring 20 L= 3 f=  0 (A,B)=(0,0) h1_zero True | c_tick (x, both x-signs together) {'0': 16} | same on xyz: True
+  ring 21 L= 3 f=  0 (A,B)=(0,0) h1_zero True | c_tick (x, both x-signs together) {'0': 16} | same on xyz: True
+  ring 22 L= 2 f=  0 (A,B)=(-15,15) h1_zero True | c_tick (x, both x-signs together) {'1/2': 4, '0': 12} | same on xyz: True
+
+3d. Anisotropy at equal |q| (conj rule): delta = max matched |z_x - z_xyz| / L. Table: delta(m, lam); p_lam from lam 0.05 -> 0.10 at m = 0.0125; p_m from m 0.05 -> 0.0125 at lam = 0.05
+  ring  0 L=15: delta(0.05,0.05) 2.06e-04  delta(0.0125,0.05) 1.18e-04  delta(0.0125,0.10) 4.70e-04  p_lam 1.99  p_m 0.40
+  ring  1 L=15: delta(0.05,0.05) 2.06e-04  delta(0.0125,0.05) 1.18e-04  delta(0.0125,0.10) 4.70e-04  p_lam 1.99  p_m 0.40
+  ring  2 L=10: delta(0.05,0.05) 3.61e-05  delta(0.0125,0.05) 3.55e-05  delta(0.0125,0.10) 1.36e-04  p_lam 1.94  p_m 0.01
+  ring  3 L=10: delta(0.05,0.05) 3.61e-05  delta(0.0125,0.05) 3.55e-05  delta(0.0125,0.10) 1.36e-04  p_lam 1.94  p_m 0.01
+  ring  4 L=15: delta(0.05,0.05) 9.29e-05  delta(0.0125,0.05) 4.23e-05  delta(0.0125,0.10) 1.68e-04  p_lam 1.99  p_m 0.57
+  ring  5 L=15: delta(0.05,0.05) 9.29e-05  delta(0.0125,0.05) 4.23e-05  delta(0.0125,0.10) 1.68e-04  p_lam 1.99  p_m 0.57
+  ring  6 L=30: delta(0.05,0.05) 3.32e-05  delta(0.0125,0.05) 1.20e-05  delta(0.0125,0.10) 4.84e-05  p_lam 2.01  p_m 0.73
+  ring  7 L=30: delta(0.05,0.05) 3.32e-05  delta(0.0125,0.05) 1.20e-05  delta(0.0125,0.10) 4.84e-05  p_lam 2.01  p_m 0.73
+  ring  8 L= 5: delta(0.05,0.05) 1.86e-05  delta(0.0125,0.05) 5.17e-06  delta(0.0125,0.10) 2.06e-05  p_lam 2.00  p_m 0.93
+  ring  9 L= 5: delta(0.05,0.05) 1.86e-05  delta(0.0125,0.05) 5.17e-06  delta(0.0125,0.10) 2.06e-05  p_lam 2.00  p_m 0.93
+  ring 10 L=15: delta(0.05,0.05) 1.88e-04  delta(0.0125,0.05) 2.34e-04  delta(0.0125,0.10) 9.27e-04  p_lam 1.99  p_m -0.16
+  ring 11 L=15: delta(0.05,0.05) 1.88e-04  delta(0.0125,0.05) 2.34e-04  delta(0.0125,0.10) 9.27e-04  p_lam 1.99  p_m -0.16
+  ring 12 L= 5: delta(0.05,0.05) 1.66e-04  delta(0.0125,0.05) 1.49e-04  delta(0.0125,0.10) 5.97e-04  p_lam 2.00  p_m 0.08
+  ring 13 L= 6: delta(0.05,0.05) 6.00e-05  delta(0.0125,0.05) 5.76e-05  delta(0.0125,0.10) 2.07e-04  p_lam 1.85  p_m 0.03
+  ring 14 L= 6: delta(0.05,0.05) 6.00e-05  delta(0.0125,0.05) 5.76e-05  delta(0.0125,0.10) 2.07e-04  p_lam 1.85  p_m 0.03
+  ring 15 L= 5: delta(0.05,0.05) 1.66e-04  delta(0.0125,0.05) 1.49e-04  delta(0.0125,0.10) 5.97e-04  p_lam 2.00  p_m 0.08
+  ring 16 L=10: delta(0.05,0.05) 3.61e-05  delta(0.0125,0.05) 3.55e-05  delta(0.0125,0.10) 1.36e-04  p_lam 1.94  p_m 0.01
+  ring 17 L= 5: delta(0.05,0.05) 1.50e-04  delta(0.0125,0.05) 1.46e-04  delta(0.0125,0.10) 5.82e-04  p_lam 2.00  p_m 0.02
+  ring 18 L=10: delta(0.05,0.05) 3.61e-05  delta(0.0125,0.05) 3.55e-05  delta(0.0125,0.10) 1.36e-04  p_lam 1.94  p_m 0.01
+  ring 19 L= 5: delta(0.05,0.05) 1.50e-04  delta(0.0125,0.05) 1.46e-04  delta(0.0125,0.10) 5.82e-04  p_lam 2.00  p_m 0.02
+  ring 20 L= 3: delta(0.05,0.05) 2.55e-04  delta(0.0125,0.05) 2.44e-04  delta(0.0125,0.10) 9.75e-04  p_lam 2.00  p_m 0.03
+  ring 21 L= 3: delta(0.05,0.05) 2.55e-04  delta(0.0125,0.05) 2.44e-04  delta(0.0125,0.10) 9.75e-04  p_lam 2.00  p_m 0.03
+  ring 22 L= 2: delta(0.05,0.05) 2.07e-05  delta(0.0125,0.05) 5.21e-06  delta(0.0125,0.10) 2.08e-05  p_lam 2.00  p_m 1.00
+
+3e. Leading speeds at smaller m (Richardson m = 0.0005, 0.001): is the x / xyz difference of the 1/m term real? (rings 0, 6, 12, 20)
+  ring  0: x {0.0: 4, 0.0667: 12} | xyz {0.0: 4, 0.0664: 2, 0.0667: 10} | gen {0.0: 4, 0.0665: 2, 0.0667: 10}
+  ring  6: x {0.0333: 12, 0.4981: 4} | xyz {0.0333: 10, 0.0334: 2, 0.4981: 4} | gen {0.0333: 10, 0.0334: 2, 0.4981: 4}
+  ring 12: x {0.0: 16} | xyz {0.0: 14, 0.001: 2} | gen {0.0: 14, 0.001: 2}
+  ring 20: x {0.0: 16} | xyz {0.0: 14, 0.0009: 2} | gen {0.0: 14, 0.0009: 2}
+
+3f. WITHOUT the lag (hands alike), leading speeds c/c_light (x), Richardson m = 0.002, 0.004:
+  ring  0 L=15 (A,B)=(1,1): base {0.0: 4, 0.067: 12} | conj {0.0: 4, 0.067: 12} | same: True
+  ring  1 L=15 (A,B)=(-1,-1): base {0.0: 4, 0.067: 12} | conj {0.0: 4, 0.067: 12} | same: True
+  ring  2 L=10 (A,B)=(-6,9): base {0.0: 4, 0.1: 12} | conj {0.1: 12, 0.5: 4} | same: False
+  ring  3 L=10 (A,B)=(6,-9): base {0.0: 4, 0.1: 12} | conj {0.1: 12, 0.5: 4} | same: False
+  ring  4 L=15 (A,B)=(2,2): base {0.0: 4, 0.133: 12} | conj {0.0: 4, 0.133: 12} | same: True
+  ring  5 L=15 (A,B)=(-2,-2): base {0.0: 4, 0.133: 12} | conj {0.0: 4, 0.133: 12} | same: True
+  ring  6 L=30 (A,B)=(-7,8): base {0.0: 4, 0.033: 12} | conj {0.033: 12, 0.5: 4} | same: False
+  ring  7 L=30 (A,B)=(-8,7): base {0.0: 4, 0.033: 12} | conj {0.033: 12, 0.5: 4} | same: False
+  ring  8 L= 5 (A,B)=(-3,-3): base {0.0: 4, 0.2: 12} | conj {0.0: 4, 0.2: 12} | same: True
+  ring  9 L= 5 (A,B)=(3,3): base {0.0: 4, 0.2: 12} | conj {0.0: 4, 0.2: 12} | same: True
+  ring 10 L=15 (A,B)=(-1,-1): base {0.0: 4, 0.067: 12} | conj {0.0: 4, 0.067: 12} | same: True
+  ring 11 L=15 (A,B)=(1,1): base {0.0: 4, 0.067: 12} | conj {0.0: 4, 0.067: 12} | same: True
+  ring 12 L= 5 (A,B)=(0,0): base {0.0: 16} | conj {0.0: 16} | same: True
+  ring 13 L= 6 (A,B)=(5,-10): base {0.0: 4, 0.167: 12} | conj {0.167: 12, 0.5: 4} | same: False
+  ring 14 L= 6 (A,B)=(-5,10): base {0.0: 4, 0.167: 12} | conj {0.167: 12, 0.5: 4} | same: False
+  ring 15 L= 5 (A,B)=(0,0): base {0.0: 16} | conj {0.0: 16} | same: True
+  ring 16 L=10 (A,B)=(-9,6): base {0.0: 4, 0.1: 12} | conj {0.1: 12, 0.5: 4} | same: False
+  ring 17 L= 5 (A,B)=(0,0): base {0.0: 16} | conj {0.0: 16} | same: True
+  ring 18 L=10 (A,B)=(-6,9): base {0.0: 4, 0.1: 12} | conj {0.1: 12, 0.5: 4} | same: False
+  ring 19 L= 5 (A,B)=(0,0): base {0.0: 16} | conj {0.0: 16} | same: True
+  ring 20 L= 3 (A,B)=(0,0): base {0.0: 16} | conj {0.0: 16} | same: True
+  ring 21 L= 3 (A,B)=(0,0): base {0.0: 16} | conj {0.0: 16} | same: True
+  ring 22 L= 2 (A,B)=(-15,15): base {0.0: 16} | conj {0.0: 12, 0.999: 4} | same: False
+
+3g. Set distance between day spectra of conj and shift1 rules along x, m = 0.05, lam = 0.02, 0.04 (per tick, /L) and exponent in lam:
+  ring  2 L=10: 1.23e-06, 4.90e-06, exponent 2.00
+  ring  6 L=30: 1.58e-06, 6.33e-06, exponent 2.00
+  ring 13 L= 6: 1.18e-06, 4.72e-06, exponent 2.00
+  ring 22 L= 2: 2.50e-06, 1.00e-05, exponent 2.00
+  ring  0 L=15: 1.18e-06, 4.74e-06, exponent 2.00
+  ring  8 L= 5: 5.06e-07, 2.02e-06, exponent 2.00
+
+3h. delta(lam)/lam^2 = a + b lam^2 + c lam^4 (lam = 0.03, 0.06, 0.09, 0.12; m = 0.0125; conj rule): a = O(m^0) second-order anisotropy, b = quartic anisotropy
+  ring  0 L=15: a = 4.738e-02  b = -3.723e-02  c = 1.49e-03   (a/(c_lead^2/m) = 0.528)
+  ring  1 L=15: a = 4.738e-02  b = -3.723e-02  c = 1.49e-03   (a/(c_lead^2/m) = 0.528)
+  ring  2 L=10: a = 1.443e-02  b = -8.968e-02  c = 8.19e-01   (a/(c_lead^2/m) = 0.003)
+  ring  3 L=10: a = 1.443e-02  b = -8.968e-02  c = 8.19e-01   (a/(c_lead^2/m) = 0.003)
+  ring  4 L=15: a = 1.695e-02  b = -1.280e-02  c = 6.47e-03   (a/(c_lead^2/m) = 0.048)
+  ring  5 L=15: a = 1.695e-02  b = -1.280e-02  c = 6.47e-03   (a/(c_lead^2/m) = 0.048)
+  ring  6 L=30: a = 4.811e-03  b = 2.891e-03  c = -1.24e-04   (a/(c_lead^2/m) = 0.001)
+  ring  7 L=30: a = 4.811e-03  b = 2.891e-03  c = -1.24e-04   (a/(c_lead^2/m) = 0.001)
+  ring  8 L= 5: a = 2.067e-03  b = -2.286e-04  c = 7.21e-06   (a/(c_lead^2/m) = 0.003)
+  ring  9 L= 5: a = 2.067e-03  b = -2.286e-04  c = 7.21e-06   (a/(c_lead^2/m) = 0.003)
+  ring 10 L=15: a = 9.376e-02  b = -1.089e-01  c = 1.99e-01   (a/(c_lead^2/m) = 1.044)
+  ring 11 L=15: a = 9.376e-02  b = -1.089e-01  c = 1.99e-01   (a/(c_lead^2/m) = 1.044)
+  ring 12 L= 5: a = 5.977e-02  b = -4.538e-03  c = -1.69e-03   (a/(c_lead^2/m) = 747166590.430)
+  ring 13 L= 6: a = 2.402e-02  b = -4.091e-01  c = 7.61e+00   (a/(c_lead^2/m) = 0.005)
+  ring 14 L= 6: a = 2.402e-02  b = -4.091e-01  c = 7.61e+00   (a/(c_lead^2/m) = 0.005)
+  ring 15 L= 5: a = 5.977e-02  b = -4.538e-03  c = -1.69e-03   (a/(c_lead^2/m) = 747166590.428)
+  ring 16 L=10: a = 1.443e-02  b = -8.924e-02  c = 8.12e-01   (a/(c_lead^2/m) = 0.003)
+  ring 17 L= 5: a = 5.824e-02  b = -5.973e-03  c = -5.39e-03   (a/(c_lead^2/m) = 727980007.106)
+  ring 18 L=10: a = 1.443e-02  b = -8.924e-02  c = 8.12e-01   (a/(c_lead^2/m) = 0.003)
+  ring 19 L= 5: a = 5.824e-02  b = -5.973e-03  c = -5.39e-03   (a/(c_lead^2/m) = 727980007.106)
+  ring 20 L= 3: a = 9.762e-02  b = -7.606e-03  c = -7.08e-03   (a/(c_lead^2/m) = 1220312258.384)
+  ring 21 L= 3: a = 9.762e-02  b = -7.606e-03  c = -7.08e-03   (a/(c_lead^2/m) = 1220312258.384)
+  ring 22 L= 2: a = 2.083e-03  b = -2.314e-04  c = 7.33e-06   (a/(c_lead^2/m) = 0.000)
+
+=== 5. IS THE LAG IN THE TOWER? ===
+exact (eight wires, hop D = diag(z_j), fold theta_(j+4) = -theta_j i.e. z_(j+4) = 1/z_j, coin S_8):
+  Rev D Rev = D^-1: True | Rev (D S8) Rev = D^-1 S8 (the fold sends coin-before-hop to coin-before-hop at -q): True
+  Rev (D S8)^-1 Rev = S8 D (the fold sends the INVERSE of coin-before-hop to coin-after-hop): True
+  S8 (D S8) S8 = S8 D (S8-conjugation sends coin-before to coin-after): True | (D^-1 S8)^-1 = S8 D: True
+  S8 has entries 1/4 (rational isometry of the link lattice, run 1848, not an automorphism); Rev is a permutation of the eight links (an automorphism).
+gain g(alpha) = +<W alpha, theta> on all 240 roots: True
+W^30 = 1: True | W^15 trace: 6 (a reflection in 8 dims has trace 6) | W^15 squared = 1: True
+W^15 = s_gamma with gamma the root(s) it negates: [(-1, -2, -2, -3, -2, -2, -1, -1), (1, 2, 2, 3, 2, 2, 1, 1)] (gamma = Omega4 - Omega5 guess was wrong)
+  W^15 == refl8_root(gamma): True
+  W^15 acts on a ring of length L as the shift by 15 mod L: odd shift (exchanges A and B) exactly on the rings of even L; the 14 odd-L rings are fixed pointwise.
+inverse-turn gains g^inv_t = <W^-1 beta_t, theta> along the ring traversed backwards, against g_(tau - t) (reversal, offset tau, sign) and g_(t + tau):
+  g^inv_t = g_(-t-2) on all 23 rings: True
+
+Operator level: classes (anti, s, inv) with a q-independent unitary Pi: Pi P[g_alt](k)^(*) = P[g](s k)^(inv) Pi (m = 0.3). g_alt = inverse-turn gains g_(-t-2), or the pure time-reversed sequence g_(-t-1):
+  ring 0 L=15: conj/inverse-turn: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | conj/pure reversal: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1/inverse-turn: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1/pure reversal: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv']
+  ring 2 L=10: conj/inverse-turn: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | conj/pure reversal: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1/inverse-turn: none | shift1/pure reversal: none
+  ring 6 L=30: conj/inverse-turn: ['U+q-inv', 'U-q-inv', 'A+q-inv', 'A-q-inv'] | conj/pure reversal: ['U+q-inv', 'U-q-inv', 'A+q-inv', 'A-q-inv'] | shift1/inverse-turn: none | shift1/pure reversal: none
+  ring 13 L=6: conj/inverse-turn: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | conj/pure reversal: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1/inverse-turn: none | shift1/pure reversal: none
+  ring 22 L=2: conj/inverse-turn: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | conj/pure reversal: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1/inverse-turn: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv'] | shift1/pure reversal: ['U+q', 'U+q-inv', 'U-q', 'U-q-inv', 'A+q', 'A+q-inv', 'A-q', 'A-q-inv']
+
+Does inversion of the turn (reversed gains, offset -2) map the day operator of the rule to the day operator (or its inverse / conjugate), at +-q? min set-distance over {+q,-q} x {z, z*}; m = 0.3:
+  ring  0 L=15: base 2.2e-15  conj 2.2e-15  shift1 2.1e-15  shift15 2.2e-15
+  ring  1 L=15: base 2.3e-15  conj 1.8e-15  shift1 2.2e-15  shift15 2.3e-15
+  ring  2 L=10: base 2.1e-15  conj 1.2e-15  shift1 1.3e-15  shift15 1.7e-15
+  ring  3 L=10: base 1.8e-15  conj 1.4e-15  shift1 1.3e-15  shift15 1.7e-15
+  ring  4 L=15: base 2.7e-15  conj 1.7e-15  shift1 2.1e-15  shift15 2.7e-15
+  ring  5 L=15: base 2.5e-15  conj 1.3e-15  shift1 2.2e-15  shift15 2.5e-15
+  ring  6 L=30: base 2.6e-15  conj 1.8e-15  shift1 1.9e-15  shift15 2.0e-15
+  ring  7 L=30: base 1.7e-15  conj 2.8e-15  shift1 1.6e-15  shift15 2.0e-15
+  ring  8 L= 5: base 1.8e-15  conj 1.6e-15  shift1 2.2e-15  shift15 1.8e-15
+  ring  9 L= 5: base 2.2e-15  conj 2.5e-15  shift1 2.1e-15  shift15 2.2e-15
+  ring 10 L=15: base 2.4e-15  conj 2.5e-15  shift1 2.3e-15  shift15 2.4e-15
+  ring 11 L=15: base 1.8e-15  conj 2.4e-15  shift1 1.9e-15  shift15 1.8e-15
+  ring 12 L= 5: base 1.4e-15  conj 2.2e-15  shift1 2.4e-15  shift15 1.4e-15
+  ring 13 L= 6: base 2.4e-15  conj 2.0e-15  shift1 1.9e-15  shift15 1.0e-15
+  ring 14 L= 6: base 2.4e-15  conj 2.5e-15  shift1 1.8e-15  shift15 1.9e-15
+  ring 15 L= 5: base 2.4e-15  conj 1.5e-15  shift1 1.7e-15  shift15 2.4e-15
+  ring 16 L=10: base 1.7e-15  conj 2.1e-15  shift1 1.4e-15  shift15 1.3e-15
+  ring 17 L= 5: base 2.6e-15  conj 1.5e-15  shift1 1.9e-15  shift15 2.6e-15
+  ring 18 L=10: base 2.0e-15  conj 1.6e-15  shift1 1.6e-15  shift15 1.5e-15
+  ring 19 L= 5: base 2.2e-15  conj 1.9e-15  shift1 1.1e-15  shift15 2.2e-15
+  ring 20 L= 3: base 0.0e+00  conj 0.0e+00  shift1 0.0e+00  shift15 0.0e+00
+  ring 21 L= 3: base 0.0e+00  conj 0.0e+00  shift1 0.0e+00  shift15 0.0e+00
+  ring 22 L= 2: base 0.0e+00  conj 0.0e+00  shift1 0.0e+00  shift15 0.0e+00
+
+Leading speeds c/c_light (x) for the shift rules (R uses g_(t+s)), s = 1, 15, against the conj rule:
+  ring  0 L=15 (A,B)=(1,1): conj {0.0: 4, 0.067: 12} | s1 {0.0: 4, 0.067: 12} (xyz {0.0: 4, 0.067: 12}) | s15 {0.0: 4, 0.067: 12} (xyz {0.0: 4, 0.067: 12})
+  ring  1 L=15 (A,B)=(-1,-1): conj {0.0: 4, 0.067: 12} | s1 {0.0: 4, 0.067: 12} (xyz {0.0: 4, 0.067: 12}) | s15 {0.0: 4, 0.067: 12} (xyz {0.0: 4, 0.067: 12})
+  ring  2 L=10 (A,B)=(-6,9): conj {0.1: 12, 0.5: 4} | s1 {0.1: 12, 0.5: 4} (xyz {0.1: 12, 0.5: 4}) | s15 {0.1: 12, 0.5: 4} (xyz {0.1: 12, 0.5: 4})
+  ring  3 L=10 (A,B)=(6,-9): conj {0.1: 12, 0.5: 4} | s1 {0.1: 12, 0.5: 4} (xyz {0.1: 12, 0.5: 4}) | s15 {0.1: 12, 0.5: 4} (xyz {0.1: 12, 0.5: 4})
+  ring  4 L=15 (A,B)=(2,2): conj {0.0: 4, 0.133: 12} | s1 {0.0: 4, 0.133: 12} (xyz {0.0: 4, 0.133: 12}) | s15 {0.0: 4, 0.133: 12} (xyz {0.0: 4, 0.133: 12})
+  ring  5 L=15 (A,B)=(-2,-2): conj {0.0: 4, 0.133: 12} | s1 {0.0: 4, 0.133: 12} (xyz {0.0: 4, 0.133: 12}) | s15 {0.0: 4, 0.133: 12} (xyz {0.0: 4, 0.133: 12})
+  ring  6 L=30 (A,B)=(-7,8): conj {0.033: 12, 0.5: 4} | s1 {0.033: 12, 0.5: 4} (xyz {0.033: 12, 0.5: 4}) | s15 {0.033: 12, 0.5: 4} (xyz {0.033: 12, 0.5: 4})
+  ring  7 L=30 (A,B)=(-8,7): conj {0.033: 12, 0.5: 4} | s1 {0.033: 12, 0.5: 4} (xyz {0.033: 12, 0.5: 4}) | s15 {0.033: 12, 0.5: 4} (xyz {0.033: 12, 0.5: 4})
+  ring  8 L= 5 (A,B)=(-3,-3): conj {0.0: 4, 0.2: 12} | s1 {0.0: 4, 0.2: 12} (xyz {0.0: 4, 0.2: 12}) | s15 {0.0: 4, 0.2: 12} (xyz {0.0: 4, 0.2: 12})
+  ring  9 L= 5 (A,B)=(3,3): conj {0.0: 4, 0.2: 12} | s1 {0.0: 4, 0.2: 12} (xyz {0.0: 4, 0.2: 12}) | s15 {0.0: 4, 0.2: 12} (xyz {0.0: 4, 0.2: 12})
+  ring 10 L=15 (A,B)=(-1,-1): conj {0.0: 4, 0.067: 12} | s1 {0.0: 4, 0.067: 12} (xyz {0.0: 4, 0.067: 12}) | s15 {0.0: 4, 0.067: 12} (xyz {0.0: 4, 0.067: 12})
+  ring 11 L=15 (A,B)=(1,1): conj {0.0: 4, 0.067: 12} | s1 {0.0: 4, 0.067: 12} (xyz {0.0: 4, 0.067: 12}) | s15 {0.0: 4, 0.067: 12} (xyz {0.0: 4, 0.067: 12})
+  ring 12 L= 5 (A,B)=(0,0): conj {0.0: 16} | s1 {0.0: 16} (xyz {0.0: 16}) | s15 {0.0: 16} (xyz {0.0: 16})
+  ring 13 L= 6 (A,B)=(5,-10): conj {0.167: 12, 0.5: 4} | s1 {0.167: 12, 0.5: 4} (xyz {0.167: 12, 0.5: 4}) | s15 {0.167: 12, 0.5: 4} (xyz {0.167: 12, 0.5: 4})
+  ring 14 L= 6 (A,B)=(-5,10): conj {0.167: 12, 0.5: 4} | s1 {0.167: 12, 0.5: 4} (xyz {0.167: 12, 0.5: 4}) | s15 {0.167: 12, 0.5: 4} (xyz {0.167: 12, 0.5: 4})
+  ring 15 L= 5 (A,B)=(0,0): conj {0.0: 16} | s1 {0.0: 16} (xyz {0.0: 16}) | s15 {0.0: 16} (xyz {0.0: 16})
+  ring 16 L=10 (A,B)=(-9,6): conj {0.1: 12, 0.5: 4} | s1 {0.1: 12, 0.5: 4} (xyz {0.1: 12, 0.5: 4}) | s15 {0.1: 12, 0.5: 4} (xyz {0.1: 12, 0.5: 4})
+  ring 17 L= 5 (A,B)=(0,0): conj {0.0: 16} | s1 {0.0: 16} (xyz {0.0: 16}) | s15 {0.0: 16} (xyz {0.0: 16})
+  ring 18 L=10 (A,B)=(-6,9): conj {0.1: 12, 0.5: 4} | s1 {0.1: 12, 0.5: 4} (xyz {0.1: 12, 0.5: 4}) | s15 {0.1: 12, 0.5: 4} (xyz {0.1: 12, 0.5: 4})
+  ring 19 L= 5 (A,B)=(0,0): conj {0.0: 16} | s1 {0.0: 16} (xyz {0.0: 16}) | s15 {0.0: 16} (xyz {0.0: 16})
+  ring 20 L= 3 (A,B)=(0,0): conj {0.0: 16} | s1 {0.0: 16} (xyz {0.0: 16}) | s15 {0.0: 16} (xyz {0.0: 16})
+  ring 21 L= 3 (A,B)=(0,0): conj {0.0: 16} | s1 {0.0: 16} (xyz {0.0: 16}) | s15 {0.0: 16} (xyz {0.0: 16})
+  ring 22 L= 2 (A,B)=(-15,15): conj {0.0: 12, 0.999: 4} | s1 {0.0: 12, 0.999: 4} (xyz {0.0: 12, 0.999: 4}) | s15 {0.0: 12, 0.999: 4} (xyz {0.0: 12, 0.999: 4})

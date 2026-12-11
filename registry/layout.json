@@ -1,0 +1,1053 @@
+{
+ "_about": "The NEW map (28 Nov 2026): the clean crystal. The old map's layout is registry/layout-old.json and its records are untouched. This map hangs on five places, in the order of our picture: the ground, the machine (E8, storey by storey), a frame, the stack of frames, the view from inside (the old crystal re-based). Records are in registry/results/crystal.jsonl (ids CRY-nnn). Same rules as the old layout: a rope is a list of rungs (file, rung name); 'moves' places single records by id.",
+ "title": "the framework: the clean crystal",
+ "intro": "Built up the tower with no space put in. E0 is the One; E1 the χ; the floors between by what they hold; E8 the ρ, the holon, one frame rendered at the roof each day; E9 the stack of frames; E10 the web and its 16D Weil floor; E11 onward the mirror ladder and turning pockets up to E38. Then the names: every big name of physics the climb aims at, in green, hung by subject; the names are humanity's, given, and each says what it still waits for. Nothing of the old crystal hangs here (28 Nov); the bridges that were tried are archived on the old map. E8, the order of its nodes and the tower's readings are put in and say so. Gates are parked.",
+ "places": [
+  {
+   "key": "ground",
+   "short": "E0: the One",
+   "name": "1. E0, the One: the one, the nought, whole ticks; time as the straight and the coil"
+  },
+  {
+   "key": "machine",
+   "short": "E1 to E7: the machine",
+   "name": "2. The machine, storey by storey: E1 the χ, the latch, the triangle, the hub, the four, the sixteen, the families"
+  },
+  {
+   "key": "frame",
+   "short": "E8: the ρ",
+   "name": "3. E8, the ρ, the holon: the roof and the frame it renders in one day"
+  },
+  {
+   "key": "stack",
+   "short": "E9, E10 & Weil",
+   "name": "4. Above the roof: E9 the stack of frames, E10 the web, and the 16D Weil floor"
+  },
+  {
+   "key": "ladder",
+   "short": "E11 to E38",
+   "name": "5. Above the web: E11 onward, the mirror ladder, body lockouts, and turning pockets to E38"
+  },
+  {
+   "key": "view",
+   "short": "The names",
+   "name": "6. The names of physics, by subject: given by humanity, to be found"
+  }
+ ],
+ "spine": {
+  "key": "ground",
+  "place": "ground",
+  "short": "E0: the One",
+  "name": "E0, the One: the one, the nought, whole ticks; time",
+  "rungs": [
+   [
+    "crystal",
+    "What is presupposed"
+   ],
+   [
+    "crystal",
+    "the chain of storeys"
+   ],
+   [
+    "crystal",
+    "time: the straight and the coil"
+   ]
+  ]
+ },
+ "rows": [
+  [
+   {
+    "key": "chi",
+    "place": "machine",
+    "short": "E1: the χ",
+    "name": "E1: the χ",
+    "rungs": [
+     [
+      "crystal",
+      "E1: the χ"
+     ]
+    ]
+   },
+   {
+    "key": "latch",
+    "place": "machine",
+    "short": "E2: the latch",
+    "name": "E1 to E2: the latch, the weak pair",
+    "rungs": [
+     [
+      "crystal",
+      "E2: the latch"
+     ]
+    ]
+   },
+   {
+    "key": "triangle",
+    "place": "machine",
+    "short": "E3: the triangle",
+    "name": "E2 to E3: the triangle, colour completed",
+    "rungs": [
+     [
+      "crystal",
+      "E3: the triangle"
+     ]
+    ]
+   },
+   {
+    "key": "hub",
+    "place": "machine",
+    "short": "E4: the hub",
+    "name": "E3 to E4: the hub, hypercharge, colour and weak join",
+    "rungs": [
+     [
+      "crystal",
+      "E4: the hub"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "four",
+    "place": "machine",
+    "short": "E5: the four",
+    "name": "E4 to E5: the four, colour or lepton",
+    "rungs": [
+     [
+      "crystal",
+      "E5: the four"
+     ]
+    ]
+   },
+   {
+    "key": "sixteen",
+    "place": "machine",
+    "short": "E6: the sixteen",
+    "name": "E5 to E6: the sixteen, one generation, mass",
+    "rungs": [
+     [
+      "crystal",
+      "E6: the sixteen"
+     ]
+    ]
+   },
+   {
+    "key": "families",
+    "place": "machine",
+    "short": "E7, E8: families",
+    "name": "E6 to E8: the families, the hands",
+    "rungs": [
+     [
+      "crystal",
+      "E7 and E8: the families"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "roof",
+    "place": "frame",
+    "short": "E8: the roof",
+    "name": "E8, the roof: the closing node, E8's own turn, meetings",
+    "rungs": [
+     [
+      "crystal",
+      "the roof"
+     ]
+    ]
+   },
+   {
+    "key": "frame",
+    "place": "frame",
+    "short": "E8: a frame",
+    "name": "E8, a frame: the frame of eight, the two fours, the room no force touches",
+    "rungs": [
+     [
+      "crystal",
+      "the frame of eight"
+     ],
+     [
+      "crystal",
+      "the two fours"
+     ],
+     [
+      "crystal",
+      "the room no force touches"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "stack",
+    "place": "stack",
+    "short": "E9: the stack",
+    "name": "E9, the stack: one E8 for every whole number; frames day after day, the 256 cuts and edge axes",
+    "rungs": [
+     [
+      "crystal",
+      "E9: the stack"
+     ],
+     [
+      "crystal",
+      "frames day after day"
+     ],
+     [
+      "crystal",
+      "the 256 cuts and edge axes"
+     ]
+    ]
+   },
+   {
+    "key": "web",
+    "place": "stack",
+    "short": "E10: the web",
+    "name": "E10, the web: negative length, bodies, the billiard, orbit weights, and imaginary roots",
+    "rungs": [
+     [
+      "crystal",
+      "E10: the web"
+     ],
+     [
+      "crystal",
+      "bodies, billiard, and orbit weights"
+     ],
+     [
+      "crystal",
+      "imaginary roots"
+     ]
+    ]
+   },
+   {
+    "key": "weil",
+    "place": "stack",
+    "short": "Tits & 16D Weil",
+    "name": "Tits double cover, matter parity P_F, and the 16D SO(16) Weil floor on level 1",
+    "rungs": [
+     [
+      "crystal",
+      "Tits cover and matter parity"
+     ],
+     [
+      "crystal",
+      "16D Weil floor and walks"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "sp_01",
+    "place": "stack",
+    "short": "The two counts",
+    "name": "Spine chapter: The two counts",
+    "rungs": [
+     [
+      "crystal",
+      "Two counts"
+     ]
+    ]
+   },
+   {
+    "key": "sp_02",
+    "place": "stack",
+    "short": "The chronon",
+    "name": "Spine chapter: The chronon",
+    "rungs": [
+     [
+      "crystal",
+      "The χ"
+     ],
+     [
+      "crystal",
+      "A χ and its opposite"
+     ],
+     [
+      "crystal",
+      "One storey for each χ"
+     ]
+    ]
+   },
+   {
+    "key": "sp_03",
+    "place": "stack",
+    "short": "The roots of E8: what the chronon passes",
+    "name": "Spine chapter: The roots of E8: what the chronon passes",
+    "rungs": [
+     [
+      "crystal",
+      "Roots by meetings"
+     ],
+     [
+      "crystal",
+      "Code and lattice"
+     ],
+     [
+      "crystal",
+      "Census of E8"
+     ],
+     [
+      "crystal",
+      "Cuts of E8"
+     ],
+     [
+      "crystal",
+      "Ten objects"
+     ],
+     [
+      "crystal",
+      "Storey charges"
+     ],
+     [
+      "crystal",
+      "Hub is the charge"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "sp_04",
+    "place": "stack",
+    "short": "The tick: one loop of nine reflections",
+    "name": "Spine chapter: The tick: one loop of nine reflections",
+    "rungs": [
+     [
+      "crystal",
+      "The tick taken apart"
+     ],
+     [
+      "crystal",
+      "Ticks and events"
+     ],
+     [
+      "crystal",
+      "A bit is a meeting"
+     ],
+     [
+      "crystal",
+      "The turn of four"
+     ],
+     [
+      "crystal",
+      "Two turns braid"
+     ],
+     [
+      "crystal",
+      "Reversing the turn"
+     ],
+     [
+      "crystal",
+      "The lifted turn"
+     ]
+    ]
+   },
+   {
+    "key": "sp_05",
+    "place": "stack",
+    "short": "The day: thirty ticks, kinds and charges",
+    "name": "Spine chapter: The day: thirty ticks, kinds and charges",
+    "rungs": [
+     [
+      "crystal",
+      "Thirty from three arms"
+     ],
+     [
+      "crystal",
+      "Three clocks"
+     ],
+     [
+      "crystal",
+      "Seven classes of counts"
+     ],
+     [
+      "crystal",
+      "The five χ"
+     ],
+     [
+      "crystal",
+      "Kind by the five"
+     ],
+     [
+      "crystal",
+      "Charges as counts of bits"
+     ],
+     [
+      "crystal",
+      "The W as a hand-over"
+     ],
+     [
+      "crystal",
+      "Hypercharge and 3/8"
+     ]
+    ]
+   },
+   {
+    "key": "sp_06",
+    "place": "stack",
+    "short": "Generations",
+    "name": "Spine chapter: Generations",
+    "rungs": [
+     [
+      "crystal",
+      "One generation"
+     ],
+     [
+      "crystal",
+      "Three and a fourth"
+     ],
+     [
+      "crystal",
+      "Generations on a ring"
+     ],
+     [
+      "crystal",
+      "The fourth and the Z"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "sp_07",
+    "place": "stack",
+    "short": "Modulation: bits in, a wave out",
+    "name": "Spine chapter: Modulation: bits in, a wave out",
+    "rungs": [
+     [
+      "crystal",
+      "Thirty bits as four waves"
+     ]
+    ]
+   },
+   {
+    "key": "sp_08",
+    "place": "stack",
+    "short": "A frame: the holon",
+    "name": "Spine chapter: A frame: the holon",
+    "rungs": [
+     [
+      "crystal",
+      "The frames stack"
+     ],
+     [
+      "crystal",
+      "Eight E8 masses"
+     ],
+     [
+      "crystal",
+      "One E8 at every place"
+     ]
+    ]
+   },
+   {
+    "key": "sp_09",
+    "place": "stack",
+    "short": "E9, the modem: from counting to measuring",
+    "name": "Spine chapter: E9, the modem: from counting to measuring",
+    "rungs": [
+     [
+      "crystal",
+      "The map at the modem"
+     ],
+     [
+      "crystal",
+      "The observer's angle"
+     ],
+     [
+      "crystal",
+      "Coxeter element above E8"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "sp_10",
+    "place": "stack",
+    "short": "Spacetime: E10 to E12",
+    "name": "Spine chapter: Spacetime: E10 to E12",
+    "rungs": [
+     [
+      "crystal",
+      "Where spacetime comes from"
+     ],
+     [
+      "crystal",
+      "The lattice of links"
+     ],
+     [
+      "crystal",
+      "χ that all meet"
+     ],
+     [
+      "crystal",
+      "Storeys that carry a step"
+     ],
+     [
+      "crystal",
+      "Eight links"
+     ],
+     [
+      "crystal",
+      "Other four-link sets"
+     ],
+     [
+      "crystal",
+      "Lorentz to fourth order"
+     ]
+    ]
+   },
+   {
+    "key": "sp_11",
+    "place": "stack",
+    "short": "The storeys above",
+    "name": "Spine chapter: The storeys above",
+    "rungs": [
+     [
+      "crystal",
+      "The turn above E8"
+     ],
+     [
+      "crystal",
+      "Arm ring above E8"
+     ],
+     [
+      "crystal",
+      "A row of seven"
+     ],
+     [
+      "crystal",
+      "The stretch above the stack"
+     ],
+     [
+      "crystal",
+      "How fast words grow"
+     ]
+    ]
+   },
+   {
+    "key": "sp_12",
+    "place": "stack",
+    "short": "Matter on the four links",
+    "name": "Spine chapter: Matter on the four links",
+    "rungs": [
+     [
+      "crystal",
+      "One frame light, four a body"
+     ],
+     [
+      "crystal",
+      "The mass shell"
+     ],
+     [
+      "crystal",
+      "Two chiralities forced"
+     ],
+     [
+      "crystal",
+      "What a mass keeps"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "sp_13",
+    "place": "stack",
+    "short": "Quantum mechanics: the walk",
+    "name": "Spine chapter: Quantum mechanics: the walk",
+    "rungs": [
+     [
+      "crystal",
+      "Two walks"
+     ],
+     [
+      "crystal",
+      "Grover coin in W(E8)"
+     ],
+     [
+      "crystal",
+      "Quantum equations"
+     ],
+     [
+      "crystal",
+      "Kochen-Specker and Gleason"
+     ],
+     [
+      "crystal",
+      "Bell"
+     ],
+     [
+      "crystal",
+      "Exchange sign and charge"
+     ]
+    ]
+   },
+   {
+    "key": "sp_14",
+    "place": "stack",
+    "short": "Electromagnetism and light",
+    "name": "Spine chapter: Electromagnetism and light",
+    "rungs": [
+     [
+      "crystal",
+      "A band of light"
+     ],
+     [
+      "crystal",
+      "A body and light"
+     ],
+     [
+      "crystal",
+      "Interactions"
+     ]
+    ]
+   },
+   {
+    "key": "sp_15",
+    "place": "stack",
+    "short": "Gravitation",
+    "name": "Spine chapter: Gravitation",
+    "rungs": [
+     [
+      "crystal",
+      "Schwarzschild's metric"
+     ],
+     [
+      "crystal",
+      "From shares to the metric"
+     ],
+     [
+      "crystal",
+      "The steady count is unique"
+     ],
+     [
+      "crystal",
+      "The classical tests"
+     ],
+     [
+      "crystal",
+      "Weight equals inertia"
+     ],
+     [
+      "crystal",
+      "Newton's force"
+     ],
+     [
+      "crystal",
+      "Bridges to the walk"
+     ],
+     [
+      "crystal",
+      "Newton's constant"
+     ],
+     [
+      "crystal",
+      "Beyond rest"
+     ],
+     [
+      "crystal",
+      "A charged body"
+     ],
+     [
+      "crystal",
+      "The limit u to 1"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "sp_16",
+    "place": "stack",
+    "short": "Atomic and nuclear physics",
+    "name": "Spine chapter: Atomic and nuclear physics",
+    "rungs": [
+     [
+      "crystal",
+      "The first atom"
+     ],
+     [
+      "crystal",
+      "The nucleus in units of E8"
+     ]
+    ]
+   },
+   {
+    "key": "sp_17",
+    "place": "stack",
+    "short": "Particle physics: the masses",
+    "name": "Spine chapter: Particle physics: the masses",
+    "rungs": [
+     [
+      "crystal",
+      "The charged-lepton masses"
+     ],
+     [
+      "crystal",
+      "Counts along the orbit"
+     ],
+     [
+      "crystal",
+      "A mass joins left to right"
+     ],
+     [
+      "crystal",
+      "Three is five minus two"
+     ],
+     [
+      "crystal",
+      "Higgs and neutrinos: one slot"
+     ],
+     [
+      "crystal",
+      "The up type"
+     ],
+     [
+      "crystal",
+      "Two places as one"
+     ],
+     [
+      "crystal",
+      "Mixing between generations"
+     ]
+    ]
+   },
+   {
+    "key": "sp_18",
+    "place": "stack",
+    "short": "Thermodynamics",
+    "name": "Spine chapter: Thermodynamics",
+    "rungs": [
+     [
+      "crystal",
+      "A crowd and its temperature"
+     ],
+     [
+      "crystal",
+      "What a bit costs to erase"
+     ],
+     [
+      "crystal",
+      "The crowd of one frame"
+     ],
+     [
+      "crystal",
+      "What never returns"
+     ],
+     [
+      "crystal",
+      "Two counts called entropy"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "sp_19",
+    "place": "stack",
+    "short": "Cosmology: the world as a whole",
+    "name": "Spine chapter: Cosmology: the world as a whole",
+    "rungs": [
+     [
+      "crystal",
+      "The stack as a time axis"
+     ],
+     [
+      "crystal",
+      "E10 and its billiard"
+     ],
+     [
+      "crystal",
+      "Billiard and the beginning"
+     ],
+     [
+      "crystal",
+      "The cold start"
+     ],
+     [
+      "crystal",
+      "Readings in a window"
+     ],
+     [
+      "crystal",
+      "What the stretch is not"
+     ],
+     [
+      "crystal",
+      "Cosmology as named targets"
+     ]
+    ]
+   },
+   {
+    "key": "sp_20",
+    "place": "stack",
+    "short": "The constants",
+    "name": "Spine chapter: The constants",
+    "rungs": [
+     [
+      "crystal",
+      "The constants"
+     ]
+    ]
+   },
+   {
+    "key": "sp_21",
+    "place": "stack",
+    "short": "What is put in",
+    "name": "Spine chapter: What is put in",
+    "rungs": [
+     [
+      "crystal",
+      "The ledger of put-ins"
+     ],
+     [
+      "crystal",
+      "The crystal agrees with itself"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "sp_22",
+    "place": "stack",
+    "short": "What nobody has measured",
+    "name": "Spine chapter: What nobody has measured",
+    "rungs": [
+     [
+      "crystal",
+      "Departures at short wavelength"
+     ],
+     [
+      "crystal",
+      "Departures in a field"
+     ],
+     [
+      "crystal",
+      "Weakened leads"
+     ]
+    ]
+   },
+   {
+    "key": "sp_23",
+    "place": "stack",
+    "short": "Negative results",
+    "name": "Spine chapter: Negative results",
+    "rungs": [
+     [
+      "crystal",
+      "Negative results"
+     ]
+    ]
+   },
+   {
+    "key": "sp_24",
+    "place": "stack",
+    "short": "Relatives in print",
+    "name": "Spine chapter: Relatives in print",
+    "rungs": [
+     [
+      "crystal",
+      "Relatives in print"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "sp_none",
+    "place": "stack",
+    "short": "Not yet in the spine",
+    "name": "Not yet in the spine: subjects the spine has no section for",
+    "rungs": [
+     [
+      "crystal",
+      "no section yet: surveys and summaries"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "e11",
+    "place": "ladder",
+    "short": "E11 & E12",
+    "name": "E11 and E12: eleven nodes, the mirror about the stack, and first same-y pairs",
+    "rungs": [
+     [
+      "crystal",
+      "E11: eleven nodes"
+     ],
+     [
+      "crystal",
+      "E12: twelve nodes and first pairs"
+     ]
+    ]
+   },
+   {
+    "key": "mirror_ladder",
+    "place": "ladder",
+    "short": "E11+: lockouts",
+    "name": "The mirror ladder E_(10+m): body lockouts, the A_m partition cutoff, and Lean proofs",
+    "rungs": [
+     [
+      "crystal",
+      "E11+: the mirror ladder"
+     ],
+     [
+      "crystal",
+      "all-rung lockouts and partitions"
+     ]
+    ]
+   },
+   {
+    "key": "pockets",
+    "place": "ladder",
+    "short": "E13 to E38: pockets",
+    "name": "Turning pockets across the ladder: E13, E18, E25, E38 and the four copies",
+    "rungs": [
+     [
+      "crystal",
+      "E13: the Phi_8 turning pocket"
+     ],
+     [
+      "crystal",
+      "E18 to E38: the pocket ladder"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "names_statics",
+    "place": "view",
+    "short": "Gravity at rest",
+    "name": "Gravity at rest: Newton, Schwarzschild, redshift, bending",
+    "rungs": [
+     [
+      "crystal",
+      "names: gravity at rest"
+     ]
+    ]
+   },
+   {
+    "key": "names_einstein",
+    "place": "view",
+    "short": "Einstein in time",
+    "name": "Einstein in time: the equations, waves, Lorentz",
+    "rungs": [
+     [
+      "crystal",
+      "names: Einstein in time"
+     ]
+    ]
+   },
+   {
+    "key": "names_quantum",
+    "place": "view",
+    "short": "Quantum",
+    "name": "Quantum: Dirac, Schrödinger, Heisenberg, Born, Bell",
+    "rungs": [
+     [
+      "crystal",
+      "names: quantum"
+     ]
+    ]
+   },
+   {
+    "key": "names_matter",
+    "place": "view",
+    "short": "Matter",
+    "name": "Matter: Maxwell, Coulomb, the charges",
+    "rungs": [
+     [
+      "crystal",
+      "names: matter"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "names_wall",
+    "place": "view",
+    "short": "The horizon",
+    "name": "The horizon: thermodynamics, Hawking, Unruh, area",
+    "rungs": [
+     [
+      "crystal",
+      "names: the horizon"
+     ]
+    ]
+   },
+   {
+    "key": "names_cosmology",
+    "place": "view",
+    "short": "Cosmology",
+    "name": "Cosmology: Friedmann, the swelling world",
+    "rungs": [
+     [
+      "crystal",
+      "names: cosmology"
+     ]
+    ]
+   },
+   {
+    "key": "names_bottom",
+    "place": "view",
+    "short": "The floor",
+    "name": "The floor: the rule, the net, the body",
+    "rungs": [
+     [
+      "crystal",
+      "names: the floor"
+     ]
+    ]
+   },
+   {
+    "key": "names_constants",
+    "place": "view",
+    "short": "Physical constants",
+    "name": "Physical constants: dimensionless couplings, mixing angles, mass ratios, and pure numbers",
+    "rungs": [
+     [
+      "crystal",
+      "names: physical constants"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "putin",
+    "short": "What is put in",
+    "name": "What is put in: E8, the order of nodes, the tower's readings",
+    "rungs": [
+     [
+      "crystal",
+      "what is put in"
+     ]
+    ]
+   },
+   {
+    "key": "pictures",
+    "short": "Pictures",
+    "name": "Pictures, in his words",
+    "rungs": [
+     [
+      "crystal",
+      "Pictures"
+     ]
+    ]
+   }
+  ]
+ ],
+ "moves": {
+  "CRY-152": "names_constants"
+ },
+ "rest": {
+  "crystal": "pictures"
+ }
+}

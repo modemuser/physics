@@ -1,0 +1,88 @@
+=== PART 1: 2-component BCC Weyl walk pair (exact sympy) ===
+Verified: sy * conj(W_R_same(-p)) * sy = W_L(p) exactly.
+Verified: sy * conj(W_R_rev(-p)) * sy = F_x F_y F_z (L-hand, rev order) = W_L(p)^T? Let's check:
+Verified: in 3 (+) 1 basis, (sigma_a/2)(x)I + I(x)(sigma_a/2) = diag(S_a, 0) EXACTLY.
+Check Jdiff[0] = (sigma_x/2)(x)I - I(x)(sigma_x/2) in 3 (+) 1 basis:
+  Jdiff[0] =
+ Matrix([[0, 0, 0, 1], [0, 0, 0, 0], [0, 0, 0, 0], [1, 0, 0, 0]])
+  Jdiff[1] =
+ Matrix([[0, 0, 0, 0], [0, 0, 0, 1], [0, 0, 0, 0], [0, 1, 0, 0]])
+  Jdiff[2] =
+ Matrix([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]])
+
+--- same_order (W_L(k1) (x) W_L(k2)) ---
+H1 = (1/2) sum_a K_a diag(S_a, 0) + sum_a q_a Jdiff_a (EXACT).
+  Triplet-singlet coupling block H1[0:3, 3] = [qx, qy, qz]
+At q = 0:
+  H2 (O(K^2)) triplet block [0:3, 0:3] =
+ Matrix([[0, I*Kx*Ky/8, I*Kx*Kz/8], [-I*Kx*Ky/8, 0, I*Ky*Kz/8], [-I*Kx*Kz/8, -I*Ky*Kz/8, 0]])
+  H2 (O(K^2)) triplet-singlet [0:3, 3] = [0, 0, 0]
+  H2 (O(K^2)) singlet [3, 3] = 0
+  H3 (O(K^3)) triplet-singlet [0:3, 3] = [0, 0, 0]
+
+--- rev_order (W_L(k1) (x) W_L_rev(k2)) ---
+H1 = (1/2) sum_a K_a diag(S_a, 0) + sum_a q_a Jdiff_a (EXACT).
+  Triplet-singlet coupling block H1[0:3, 3] = [qx, qy, qz]
+At q = 0:
+  H2 (O(K^2)) triplet block [0:3, 0:3] =
+ Matrix([[0, 0, 0], [0, 0, 0], [0, 0, 0]])
+  H2 (O(K^2)) triplet-singlet [0:3, 3] = [-Ky*Kz/8, Kx*Kz/8, -Kx*Ky/8]
+  H2 (O(K^2)) singlet [3, 3] = 0
+  H3 (O(K^3)) triplet-singlet [0:3, 3] = [0, 0, 0]
+
+--- Numerical check of Maxwell equations for 2-comp pair ---
+Scaling in K at q = 0 along n = (1,2,2)/3:
+  mode = same:
+    |K|=0.200: omega/|K|=0.496220, curl_res=2.005e-03, div_res=3.741e-03, singlet=2.102e-16
+    |K|=0.100: omega/|K|=0.498129, curl_res=4.999e-04, div_res=9.306e-04, singlet=8.511e-18
+    |K|=0.050: omega/|K|=0.499069, curl_res=1.248e-04, div_res=2.321e-04, singlet=2.320e-15
+    |K|=0.025: omega/|K|=0.499536, curl_res=3.118e-05, div_res=5.794e-05, singlet=1.686e-15
+  mode = rev:
+    |K|=0.200: omega/|K|=0.499925, curl_res=4.202e-05, div_res=3.804e-05, singlet=1.852e-02
+    |K|=0.100: omega/|K|=0.499981, curl_res=5.252e-06, div_res=4.755e-06, singlet=9.259e-03
+    |K|=0.050: omega/|K|=0.499995, curl_res=6.565e-07, div_res=5.944e-07, singlet=4.630e-03
+    |K|=0.025: omega/|K|=0.499999, curl_res=8.207e-08, div_res=7.430e-08, singlet=2.315e-03
+
+Effect of q != 0 at fixed |K| = 0.05 along n = (1,2,2)/3:
+  mode = same:
+    q=0                   : omega/(|K|/2)=0.99814, curl_res=1.248e-04, div_res=2.321e-04, singlet=2.320e-15
+    q_collinear (0.3 K/2) : omega/(|K|/2)=0.99797, curl_res=1.265e-04, div_res=2.321e-04, singlet=1.396e-03
+    q_perp (|q|=0.01)     : omega/(|K|/2)=1.07580, curl_res=2.705e-03, div_res=2.149e-04, singlet=2.629e-01
+    q_perp (|q|=0.025)    : omega/(|K|/2)=1.41524, curl_res=1.444e-02, div_res=1.828e-04, singlet=4.996e-01
+  mode = rev:
+    q=0                   : omega/(|K|/2)=0.99999, curl_res=6.565e-07, div_res=5.944e-07, singlet=4.630e-03
+    q_collinear (0.3 K/2) : omega/(|K|/2)=0.99888, curl_res=4.487e-05, div_res=7.008e-05, singlet=4.637e-03
+    q_perp (|q|=0.01)     : omega/(|K|/2)=1.07841, curl_res=2.790e-03, div_res=1.332e-04, singlet=2.663e-01
+    q_perp (|q|=0.025)    : omega/(|K|/2)=1.41683, curl_res=1.457e-02, div_res=2.815e-04, singlet=5.022e-01
+
+=== PART 2: 8-link tower pair V_L(k1) (x) conj(V_R(-k2)) (CRY-622) ===
+Verified conj(V_R(-k)) = T2 V_L(k) T2^T across 10 random k: max diff = 2.22e-16
+Check 4D generator 2*G4 commutators:
+  max |(2G_x)^2 - I| = 2.000177801164682e-12
+  max |[2G_x, 2G_y] - 2i (2G_z)| = 1.999733711954832e-12
+  max |[2G_x, 2G_y] + 2i (2G_z)| = 4.000000000006
+  eigenvalues of (2G_x)(2G_y)(2G_z): [0.+1.j 0.+1.j 0.+1.j 0.+1.j]
+  max |[G4_a, R4_b]| = 1.11e-16
+  2*G on doublet 1 (U_plus): max |Gx - sx|= 9.99644811372491e-13 max |Gy - sy|= 9.99644811372491e-13 max |Gz - sz|= 9.99644811372491e-13
+  sign of sy in Gp_chk: 1
+Verified: on the 16D (spin-1/2 (x) spin-1/2) sector of CRY-622,
+  J1 + J2 = diag(S_a, 0) (x) I_4 (four triplets + four singlets) EXACTLY!
+
+Scaling in K at q = 0 for CRY-622 (theta, theta) pair along n = (1,2,2)/3:
+  (Note: VL ~ exp(+i k.G4), so E + iB = conj(f_triplet) satisfies omega*F - 0.5*(S.K)F = O(K^3))
+  |K|=0.40: omega_s/|K|=0.499010, curl_res=3.990e-04, div_res=9.797e-05, singlet=1.429e-17, out_16D=1.489e-05
+  |K|=0.20: omega_s/|K|=0.499753, curl_res=4.980e-05, div_res=1.232e-05, singlet=5.168e-18, out_16D=9.271e-07
+  |K|=0.10: omega_s/|K|=0.499938, curl_res=6.222e-06, div_res=1.542e-06, singlet=2.708e-17, out_16D=5.789e-08
+  |K|=0.05: omega_s/|K|=0.499985, curl_res=7.776e-07, div_res=1.929e-07, singlet=9.908e-18, out_16D=3.617e-09
+
+Effect of q != 0 at |K| = 0.10 for CRY-622 (theta, theta) pair:
+  q=0                   : omega/(|K|/2)=0.99988, curl_res=6.222e-06, div_res=1.542e-06, singlet_frac=9.470e-29
+  q_collinear (0.3 K/2) : omega/(|K|/2)=0.99984, curl_res=7.886e-06, div_res=1.681e-06, singlet_frac=8.555e-11
+  q_perp (|q|=0.02)     : omega/(|K|/2)=1.07689, curl_res=5.438e-03, div_res=7.257e-07, singlet_frac=6.897e-02
+  q_perp (|q|=0.05)     : omega/(|K|/2)=1.41394, curl_res=2.886e-02, div_res=7.135e-06, singlet_frac=2.500e-01
+
+Triplet subspace non-closure ||P_singlet W(k1,k2) P_triplet||_op (all 3 triplet modes):
+  q=0                   : ||P_singlet W P_triplet|| = 3.652672e-18
+  q_collinear (0.3 K/2) : ||P_singlet W P_triplet|| = 1.488778e-02
+  q_perp (|q|=0.02)     : ||P_singlet W P_triplet|| = 1.999845e-02
+  q_perp (|q|=0.05)     : ||P_singlet W P_triplet|| = 4.997584e-02

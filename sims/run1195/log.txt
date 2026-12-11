@@ -1,0 +1,10 @@
+two tables on n lines in general directions (amounts 4n, cross meetings n^2):
+  n = 1:  4 amounts,  1 cross meetings; free  1  (even part:  1 entries, free  1; odd part:  0 entries, free  0); with budget one for every chi ( 2 amounts): free  1
+  n = 2:  8 amounts,  4 cross meetings; free  4  (even part:  3 entries, free  3; odd part:  1 entries, free  1); with budget one for every chi ( 4 amounts): free  3
+  n = 3: 12 amounts,  9 cross meetings; free  9  (even part:  6 entries, free  6; odd part:  3 entries, free  3); with budget one for every chi ( 6 amounts): free  5
+  n = 4: 16 amounts, 16 cross meetings; free 14  (even part: 10 entries, free 10; odd part:  6 entries, free  6); with budget one for every chi ( 8 amounts): free  7
+  n = 5: 20 amounts, 25 cross meetings; free 18  (even part: 15 entries, free 15; odd part: 10 entries, free 10); with budget one for every chi (10 amounts): free  9
+  n = 6: 24 amounts, 36 cross meetings; free 22  (even part: 21 entries, free 21; odd part: 15 entries, free 15); with budget one for every chi (12 amounts): free 11
+  n = 7: 28 amounts, 49 cross meetings; free 26  (even part: 28 entries, free 26; odd part: 21 entries, free 21); with budget one for every chi (14 amounts): free 13
+the lattice's four lines: 16 amounts, 16 cross meetings; free 14 (even 10 of 10, odd 6 of 6)
+three lines along the axes: 12 amounts, 9 cross meetings; free 8 (even 6 of 6, odd 3 of 3)

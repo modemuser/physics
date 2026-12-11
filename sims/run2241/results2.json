@@ -1,0 +1,297 @@
+{
+ "Q1_P_fixed_eq_perp_alpha7_alpha8": true,
+ "Q1_P_fixed_count": 72,
+ "Q1_fixed_closed": true,
+ "Q1_A2_family_roots": 6,
+ "Q1_rest_split": [
+  162,
+  81,
+  81
+ ],
+ "Q1_S_R_size": 81,
+ "Q1_S_R_contents_B": {
+  "other_triplet_or_10_6": 18,
+  "Higgs_10_6": 12,
+  "copy1": 16,
+  "copy2": 16,
+  "copy3": 16,
+  "room_carrier": 3
+ },
+ "Q1_one_of_each_pair": true,
+ "Q1_fixed_contents_B": {
+  "copy4": 16,
+  "other_triplet_or_10_6": 20,
+  "leptoquark_3_2": 12,
+  "gluon": 6,
+  "W_boson": 2,
+  "copy-4": 16
+ },
+ "Q2_SM_kinds_in_S_R": {
+  "d^c": 18,
+  "L": 12,
+  "Lbar": 6,
+  "dbar": 9,
+  "nu^c/singlet": 6,
+  "e^c": 3,
+  "Q": 18,
+  "u^c": 9
+ },
+ "Q2_SM_index": {
+  "Q": "3",
+  "u^c": "3",
+  "d^c": "3",
+  "L": "3",
+  "e^c": "3"
+ },
+ "Q2_anomalies_S_R": {
+  "SU3^3": "0",
+  "SU3^2 Y": "0",
+  "SU2^2 Y": "0",
+  "Y^3": "0",
+  "Y": "0",
+  "doublet comps": "36",
+  "Witten (doublets mod 2)": "0"
+ },
+ "Q2_anomalies_Mplus": {
+  "SU3^3": "0",
+  "SU3^2 Y": "0",
+  "SU2^2 Y": "0",
+  "Y^3": "0",
+  "Y": "0",
+  "doublet comps": "32",
+  "Witten (doublets mod 2)": "0"
+ },
+ "Q3_invariant_pairs": {
+  "d^c|dbar": 54,
+  "L|Lbar": 36,
+  "nu^c/singlet|nu^c/singlet": 15
+ },
+ "Q3_joins": {
+  "d^c|dbar / c in S_R / c SM-neutral / room_carrier": 18,
+  "L|Lbar / c in S_R / c SM-neutral / room_carrier": 12,
+  "L|Lbar / c in S_R / c SM-neutral / nu^c": 12,
+  "d^c|dbar / c in S_R / c SM-neutral / nu^c": 18
+ },
+ "Q3_pairs_with_no_joining_root": {
+  "d^c|dbar": 18,
+  "L|Lbar": 12,
+  "nu^c/singlet|nu^c/singlet": 15
+ },
+ "Q3_SM_neutral_roots_in_S_R": [
+  [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "nu^c",
+   1
+  ],
+  [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "nu^c",
+   2
+  ],
+  [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "nu^c",
+   3
+  ],
+  [
+   [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    2,
+    1
+   ],
+   "room_carrier",
+   null
+  ],
+  [
+   [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    1
+   ],
+   "room_carrier",
+   null
+  ],
+  [
+   [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "room_carrier",
+   null
+  ]
+ ],
+ "Q3_carriers_copy_j_to_copy4": {
+  "1": [
+   -2,
+   -3,
+   -4,
+   -6,
+   -5,
+   -4,
+   -2,
+   -1
+  ],
+  "2": [
+   -2,
+   -3,
+   -4,
+   -6,
+   -5,
+   -4,
+   -3,
+   -1
+  ],
+  "3": [
+   -2,
+   -3,
+   -4,
+   -6,
+   -5,
+   -4,
+   -3,
+   -2
+  ]
+ },
+ "Q3_neutral_roots_are_carriers_pm": [
+  "-",
+  "-",
+  "-",
+  "no",
+  "no",
+  "no"
+ ],
+ "Q4_neutral_higgs_in_S_R_or_opposite": {
+  "in S_R": 6,
+  "opposite in S_R": 6
+ },
+ "Q4_generation_pairs_joined_by_root": {
+  "c in S_R / other_triplet_or_10_6 / -1/3": 72,
+  "c in S_R / Higgs_10_6 / 1": 24,
+  "c in S_R / Higgs_10_6 / 0": 48,
+  "c in S_R / Higgs_10_6 / -1": 24,
+  "c in S_R / other_triplet_or_10_6 / 1/3": 72
+ },
+ "Q4_copy4_with_S_R_root_sums": {
+  "gen / -c in S_R": 240,
+  "nu^c/singlet / -c in S_R": 48
+ },
+ "Q5_S_R_in_A": {
+  "L 2 (0, 3) -1": 2,
+  "L 2 (0, 4) -1": 2,
+  "L 2 (1, 3) -1": 2,
+  "L 2 (1, 4) -1": 2,
+  "L 2 (2, 3) -1": 2,
+  "L 2 (2, 4) -1": 2,
+  "Lbar 2 (0, 1) 1": 2,
+  "Lbar 2 (0, 2) 1": 2,
+  "Lbar 2 (1, 2) 1": 2,
+  "Q 1 0 -1": 6,
+  "Q 1 1 -1": 6,
+  "Q 1 2 -1": 6,
+  "d^c 2 (0, 3) -1": 3,
+  "d^c 2 (0, 4) -1": 3,
+  "d^c 2 (1, 3) -1": 3,
+  "d^c 2 (1, 4) -1": 3,
+  "d^c 2 (2, 3) -1": 3,
+  "d^c 2 (2, 4) -1": 3,
+  "dbar 2 (0, 1) 1": 3,
+  "dbar 2 (0, 2) 1": 3,
+  "dbar 2 (1, 2) 1": 3,
+  "e^c 1 0 -1": 1,
+  "e^c 1 1 -1": 1,
+  "e^c 1 2 -1": 1,
+  "nu^c/singlet r (3, 0) None": 1,
+  "nu^c/singlet r (3, 1) None": 1,
+  "nu^c/singlet r (3, 2) None": 1,
+  "nu^c/singlet r (4, 0) None": 1,
+  "nu^c/singlet r (4, 1) None": 1,
+  "nu^c/singlet r (4, 2) None": 1,
+  "u^c 1 0 -1": 3,
+  "u^c 1 1 -1": 3,
+  "u^c 1 2 -1": 3
+ },
+ "Q5_fixed_in_A": {
+  "L 2 (3, 4) -1": 2,
+  "Lbar 2 (3, 4) 1": 2,
+  "Q 1 3 -1": 6,
+  "Q 1 4 -1": 6,
+  "Qbar 1 3 1": 6,
+  "Qbar 1 4 1": 6,
+  "W None None None": 2,
+  "X None None None": 12,
+  "d^c 2 (3, 4) -1": 3,
+  "dbar 2 (3, 4) 1": 3,
+  "e^c 1 3 -1": 1,
+  "e^c 1 4 -1": 1,
+  "ebar 1 3 1": 1,
+  "ebar 1 4 1": 1,
+  "gluon None None None": 6,
+  "nu^c/singlet r (3, 4) None": 1,
+  "nu^c/singlet r (4, 3) None": 1,
+  "u^c 1 3 -1": 3,
+  "u^c 1 4 -1": 3,
+  "ubar(u) 1 3 1": 3,
+  "ubar(u) 1 4 1": 3
+ },
+ "Q3b": {
+  "dbar": {
+   "rows": 9,
+   "cols": 18,
+   "rank": 9,
+   "chiral_left": 9
+  },
+  "Lbar": {
+   "rows": 6,
+   "cols": 12,
+   "rank": 6,
+   "chiral_left": 6
+  },
+  "dbar carriers only": 9,
+  "Lbar carriers only": 6,
+  "dbar nu^c only": 9,
+  "Lbar nu^c only": 6
+ }
+}

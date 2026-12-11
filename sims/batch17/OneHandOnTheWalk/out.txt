@@ -1,0 +1,80 @@
+=== B2: OneHandOnTheWalk ===
+Matter roots: M+=64, M-=64, 23 W-rings, Higgs_10_6=24, (10,6)=60
+
+1. Bracket partner gain matching on M_+ <-> M_-:
+  Higgs_10_6 (24): 384 M+->M- edges | t=0 g(a)==g(b): 192, g(a)==-g(b): 120, zero/nonzero mismatch: 180 | all 30 ticks same: 0, neg: 0
+  (10,6)     (60): 960 M+->M- edges | t=0 g(a)==g(b): 480, g(a)==-g(b): 300, zero/nonzero mismatch: 450 | all 30 ticks same: 0, neg: 0
+  Across ALL 64x64=4096 (M_+, M_-) pairs: same gain all 30 ticks = 0; opposite gain all 30 ticks = 64 (including all 64/64 b=-a pairs)
+
+2. Single-pair step W_pair(k, m) = exp(-i m H_ab) diag(U_L(g_a k), U_R'(g_b k)):
+  All 384 Higgs_10_6 pairs at t=0: worst unitarity error = 5.55e-16; exact match to walk mass shell Wref(g_a) = 192/384
+    (g_a, g_b)=(0, -1)  (nu^c + None -> -e): spec_diff=0.1503, dirac_err=0.0347
+    (g_a, g_b)=(0, 0)   (nu^c + None -> -e): spec_diff=0.0000, dirac_err=0.0000
+    (g_a, g_b)=(0, 1)   (nu^c + None -> -nu): spec_diff=0.1503, dirac_err=0.0347
+    (g_a, g_b)=(1, 0)   (d + None -> -d^c): spec_diff=0.1428, dirac_err=0.0350
+    (g_a, g_b)=(1, 1)   (d + None -> -d^c): spec_diff=0.0000, dirac_err=0.0072
+    (g_a, g_b)=(2, 1)   (d + None -> -d^c): spec_diff=0.1995, dirac_err=0.1043
+
+3. Full C1 coherent bracket operator W_C1(k, m) = exp(-i m H_br) diag_{C1}(D):
+  H_higgs (1024x1024): Hermitian err = 0.00e+00, spectral norm = 3.464102
+  H_higgs distinct eigenvalues (1024): [-3.4641, -0.0, 3.4641]
+  U_mass_C1 = exp(-i m H_norm) unitarity err = 2.22e-16
+  W_C1(k, m=0.3) unitarity err = 8.88e-16
+
+  Checking W_C1(q * u, m=0.3) across directions (axis, diag110, diag111) vs Lorentz cos w = cos m cos phi:
+  Spectrum invariance under k -> -k (P on W_C1): max|ang(k) - ang(-k)| = 1.557433
+
+  Lorentz Taylor expansion w(q u) of pair step W_pair(g_a, g_b, q*u, m=0.3):
+    (g_a=+1, g_b=+1): max |dw/dq| at q->0: axis=0.0040, face=0.0044, body=0.0045
+    (g_a=+1, g_b=-1): max |dw/dq| at q->0: axis=0.5000, face=0.5000, body=0.5000
+    (g_a=+1, g_b=+0): max |dw/dq| at q->0: axis=0.2510, face=0.2510, body=0.2510
+    (g_a=+2, g_b=+1): max |dw/dq| at q->0: axis=0.2591, face=0.2591, body=0.2591
+
+4. Ring-by-ring check across all 23 W-rings (does ANY C1-preserving Higgs coupling give a mass shell on a ring?):
+  ring  0 (L=15, dbar        ): M+= 4, M-= 4 | Higgs g_b=g_a at t0:  8/15, all 30 ticks:  0/15
+  ring  1 (L=15, d^c         ): M+= 4, M-= 4 | Higgs g_b=g_a at t0:  8/15, all 30 ticks:  0/15
+  ring  2 (L=10, L           ): M+= 2, M-= 2 | Higgs g_b=g_a at t0:  3/10, all 30 ticks:  0/10
+  ring  3 (L=10, Lbar        ): M+= 2, M-= 2 | Higgs g_b=g_a at t0:  3/10, all 30 ticks:  0/10
+  ring  4 (L=15, u^c         ): M+= 4, M-= 4 | Higgs g_b=g_a at t0:  8/15, all 30 ticks:  0/15
+  ring  5 (L=15, ubar(u)     ): M+= 4, M-= 4 | Higgs g_b=g_a at t0:  8/15, all 30 ticks:  0/15
+  ring  6 (L=30, Qbar        ): M+= 8, M-= 8 | Higgs g_b=g_a at t0: 14/30, all 30 ticks:  0/30
+  ring  7 (L=30, Q           ): M+= 8, M-= 8 | Higgs g_b=g_a at t0: 14/30, all 30 ticks:  0/30
+  ring  8 (L= 5, e^c         ): M+= 1, M-= 1 | Higgs g_b=g_a at t0:  2/ 5, all 30 ticks:  0/ 5
+  ring  9 (L= 5, ebar        ): M+= 1, M-= 1 | Higgs g_b=g_a at t0:  2/ 5, all 30 ticks:  0/ 5
+  ring 10 (L=15, d^c         ): M+= 3, M-= 3 | Higgs g_b=g_a at t0:  6/15, all 30 ticks:  0/15
+  ring 11 (L=15, dbar        ): M+= 3, M-= 3 | Higgs g_b=g_a at t0:  6/15, all 30 ticks:  0/15
+  ring 12 (L= 5, nu^c/singlet): M+= 0, M-= 4 | Higgs g_b=g_a at t0:  4/ 5, all 30 ticks:  0/ 5
+  ring 13 (L= 6, X           ): M+= 2, M-= 2 | Higgs g_b=g_a at t0:  4/ 6, all 30 ticks:  0/ 6
+  ring 14 (L= 6, X           ): M+= 2, M-= 2 | Higgs g_b=g_a at t0:  4/ 6, all 30 ticks:  0/ 6
+  ring 15 (L= 5, nu^c/singlet): M+= 4, M-= 0 | Higgs g_b=g_a at t0:  4/ 5, all 30 ticks:  0/ 5
+  ring 16 (L=10, Lbar        ): M+= 4, M-= 4 | Higgs g_b=g_a at t0:  7/10, all 30 ticks:  0/10
+  ring 17 (L= 5, nu^c/singlet): M+= 0, M-= 2 | Higgs g_b=g_a at t0:  2/ 5, all 30 ticks:  0/ 5
+  ring 18 (L=10, L           ): M+= 4, M-= 4 | Higgs g_b=g_a at t0:  7/10, all 30 ticks:  0/10
+  ring 19 (L= 5, nu^c/singlet): M+= 2, M-= 0 | Higgs g_b=g_a at t0:  2/ 5, all 30 ticks:  0/ 5
+  ring 20 (L= 3, gluon       ): M+= 0, M-= 2 | Higgs g_b=g_a at t0:  2/ 3, all 30 ticks:  0/ 3
+  ring 21 (L= 3, gluon       ): M+= 2, M-= 0 | Higgs g_b=g_a at t0:  2/ 3, all 30 ticks:  0/ 3
+  ring 22 (L= 2, W           ): M+= 0, M-= 0 | Higgs g_b=g_a at t0:  0/ 2, all 30 ticks:  0/ 2
+
+5. Which label b plays the second hand, nu^c necessity, and Bell CHSH:
+  e[cp=1] (g=0): Higgs_10_6 M_- partners = ['-e^c[cp=-2](Q=-1, g=0)', '-e^c[cp=-3](Q=-1, g=0)', '-e^c[cp=-4](Q=-1, g=-1)', '-nu^c[cp=-2](Q=0, g=0)', '-nu^c[cp=-3](Q=0, g=0)', '-nu^c[cp=-4](Q=0, g=-1)']
+  nu[cp=1] (g=-1): Higgs_10_6 M_- partners = ['-e^c[cp=-2](Q=-1, g=0)', '-e^c[cp=-3](Q=-1, g=0)', '-e^c[cp=-4](Q=-1, g=-1)', '-nu^c[cp=-2](Q=0, g=0)', '-nu^c[cp=-3](Q=0, g=0)', '-nu^c[cp=-4](Q=0, g=-1)']
+  d[cp=1] (g=1): Higgs_10_6 M_- partners = ['-d^c[cp=-2](Q=-1/3, g=1)', '-d^c[cp=-3](Q=-1/3, g=1)', '-d^c[cp=-4](Q=-1/3, g=0)', '-u^c[cp=-2](Q=2/3, g=1)', '-u^c[cp=-3](Q=2/3, g=1)', '-u^c[cp=-4](Q=2/3, g=0)']
+  u[cp=1] (g=0): Higgs_10_6 M_- partners = ['-d^c[cp=-2](Q=-1/3, g=1)', '-d^c[cp=-3](Q=-1/3, g=1)', '-d^c[cp=-4](Q=-1/3, g=0)', '-u^c[cp=-2](Q=2/3, g=1)', '-u^c[cp=-3](Q=2/3, g=1)', '-u^c[cp=-4](Q=2/3, g=0)']
+  Neutrino mass edges from nu in M_+ via (10,6): to nu^c in M_- = 12; to other M_- roots = 48
+  Bell CHSH on a single (L(a), R(b)) helicity pair = 2.828427124746 (Tsirelson 2*sqrt(2) = 2.828427124746)
+
+6. Exhaustive check for a C1-closed mass-shell step on all 23 rings:
+  Intertwiner dims K U1(k) = U2(k) K (0 => NO K matches velocities):
+    L(+1) -> R'(+1) [same gain, lagged]   = 0
+    L(+1) -> R'(-1) [b=-a, lagged]        = 1
+    L(+1) -> R(+1)  [same gain, unlagged] = 0
+    L(+1) -> R(-1)  [b=-a, unlagged]      = 1
+    L(+1)^-1 -> R'(-1) [time-rev, b=-a]   = 0
+    L(+1)^-1 -> R(-1)  [time-rev, unlag]  = 0
+  Direct spectral mismatch on (a, L) <-> (-a, R) vs Dirac shell (g_a=1, m=0.3):
+    lagged R'(-g) + X16:     spec_diff = 0.136546, dirac_err = 0.129324
+    unlagged R(-g) + X16:    spec_diff = 0.136546, dirac_err = 0.129324
+    unlagged R(-g) + PiSwap: spec_diff = 0.136546
+  Check flipped-sign right step U_R_anti(g_b k) := URlag(-g_b k) for b = -a (since g(-a) = -g(a)):
+    Notice that for (a, L) <-> (-a, R), changing the right-hand step sign g_b -> -g_b maps R'(-a) -> R'(+a) identically,
+    WHICH MEANS (-a, R) moves as a right-handed antiparticle (g(-a) = -g(a) inverted) AND violates U(1)_em charge if L(a) mixes directly with R(-a) unless it is a Majorana mass on neutral nu <-> -nu^c!

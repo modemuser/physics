@@ -1,0 +1,4 @@
+'Physics.Attach.Batch28.CountsToTheSlope.shares_and_u_from_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.CountsToTheSlope.u_le_one_of_nat_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.CountsToTheSlope.radial_harmonic_u_iff_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.CountsToTheSlope.counts_to_the_slope' depends on axioms: [propext, Classical.choice, Quot.sound]

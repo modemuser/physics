@@ -1,0 +1,48 @@
+a_B=4 100: f0/f0H=2.7087
+   p a=0.10 p/p0= 0.40  net/H=0.6565  net/tail=0.0478
+   p a=0.20 p/p0= 0.80  net/H=0.8474  net/tail=0.1582
+   p a=0.30 p/p0= 1.20  net/H=1.0978  net/tail=0.2822
+   p a=0.50 p/p0= 2.00  net/H=1.6667  net/tail=0.5025
+   p a=0.70 p/p0= 2.80  net/H=2.3101  net/tail=0.6856
+   p a=1.00 p/p0= 4.00  net/H=3.4840  net/tail=0.9225
+   p a=1.50 p/p0= 6.00  net/H=6.2630  net/tail=1.2572
+a_B=4 111: f0/f0H=2.7087
+   p a=0.10 p/p0= 0.40  net/H=0.6565  net/tail=0.0478
+   p a=0.20 p/p0= 0.80  net/H=0.8489  net/tail=0.1576
+   p a=0.30 p/p0= 1.20  net/H=1.1049  net/tail=0.2799
+   p a=0.50 p/p0= 2.00  net/H=1.7098  net/tail=0.4921
+   p a=0.70 p/p0= 2.80  net/H=2.4442  net/tail=0.6595
+   p a=1.00 p/p0= 4.00  net/H=3.9432  net/tail=0.8564
+   p a=1.50 p/p0= 6.00  net/H=8.4227  net/tail=1.0818
+a_B=6 100: f0/f0H=1.7423
+   p a=0.10 p/p0= 0.60  net/H=0.9260  net/tail=0.1547
+   p a=0.20 p/p0= 1.20  net/H=1.0713  net/tail=0.3793
+   p a=0.30 p/p0= 1.80  net/H=1.2124  net/tail=0.5335
+   p a=0.50 p/p0= 3.00  net/H=1.4934  net/tail=0.7167
+   p a=0.70 p/p0= 4.20  net/H=1.8129  net/tail=0.8388
+   p a=1.00 p/p0= 6.00  net/H=2.4121  net/tail=0.9861
+   p a=1.50 p/p0= 9.00  net/H=3.8511  net/tail=1.1895
+a_B=6 111: f0/f0H=1.7423
+   p a=0.10 p/p0= 0.60  net/H=0.9264  net/tail=0.1545
+   p a=0.20 p/p0= 1.20  net/H=1.0750  net/tail=0.3780
+   p a=0.30 p/p0= 1.80  net/H=1.2248  net/tail=0.5297
+   p a=0.50 p/p0= 3.00  net/H=1.5444  net/tail=0.7044
+   p a=0.70 p/p0= 4.20  net/H=1.9436  net/tail=0.8130
+   p a=1.00 p/p0= 6.00  net/H=2.7950  net/tail=0.9308
+   p a=1.50 p/p0= 9.00  net/H=5.4249  net/tail=1.0621
+a_B=8 100: f0/f0H=1.4371
+   p a=0.10 p/p0= 0.80  net/H=0.9901  net/tail=0.2789
+   p a=0.20 p/p0= 1.60  net/H=1.0863  net/tail=0.5466
+   p a=0.30 p/p0= 2.40  net/H=1.1741  net/tail=0.6809
+   p a=0.50 p/p0= 4.00  net/H=1.3602  net/tail=0.8164
+   p a=0.70 p/p0= 5.60  net/H=1.5848  net/tail=0.9020
+   p a=1.00 p/p0= 8.00  net/H=2.0165  net/tail=1.0049
+   p a=1.50 p/p0=12.00  net/H=3.0612  net/tail=1.1471
+a_B=8 111: f0/f0H=1.4371
+   p a=0.10 p/p0= 0.80  net/H=0.9907  net/tail=0.2787
+   p a=0.20 p/p0= 1.60  net/H=1.0911  net/tail=0.5449
+   p a=0.30 p/p0= 2.40  net/H=1.1881  net/tail=0.6766
+   p a=0.50 p/p0= 4.00  net/H=1.4119  net/tail=0.8042
+   p a=0.70 p/p0= 5.60  net/H=1.7103  net/tail=0.8785
+   p a=1.00 p/p0= 8.00  net/H=2.3659  net/tail=0.9586
+   p a=1.50 p/p0=12.00  net/H=4.4246  net/tail=1.0485

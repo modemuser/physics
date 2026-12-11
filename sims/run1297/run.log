@@ -1,0 +1,131 @@
+== free monoid (binary tree)
+4 16 2.0 depth 0 0.0 0 bound 2.0 exact 2
+5 32 2.0 depth 0 0.0 0 bound 2.5 exact 2
+6 64 2.0 depth 0 0.0 0 bound 3.0 exact 3
+7 128 2.0 depth 0 0.0 0 bound 3.5 exact 3
+8 256 2.0 depth 0 0.0 0 bound 4.0 exact 4
+9 512 2.0 depth 0 0.0 0 bound 4.5 exact 4
+10 1024 2.0 depth 0 0.0 0 bound 5.0 exact 5
+11 2048 2.0 depth 0 0.0 0 bound 5.5 exact 5
+12 4096 2.0 depth 0 0.0 0 bound 6.0 exact 6
+13 8192 2.0 depth 0 0.0 0 bound 6.5 exact 6
+14 16384 2.0 depth 0 0.0 0 bound 7.0 exact 7
+copies True overlap 0
+== Z^2 steps (1,0),(0,1)
+4 5 1.25 depth 0 1 2 bound 3.03 exact 2
+8 9 1.125 depth 0 2 4 bound 6.84 exact 5
+12 13 1.083 depth 0 3 6 bound 10.76 exact 8
+16 17 1.062 depth 0 4 8 bound 14.71 exact 12
+20 21 1.05 depth 0 5 10 bound 18.68 exact 15
+24 25 1.042 depth 0 6 12 bound 22.67 exact 19
+28 29 1.036 depth 0 7 14 bound 26.65 exact 23
+32 33 1.031 depth 0 8 16 bound 30.64 exact 27
+36 37 1.028 depth 0 9 18 bound 34.63 exact 31
+40 41 1.025 depth 0 10 20 bound 38.62 exact 34
+copies True overlap 0
+== BS(1,2) a: x+1, t: 2x
+4 16 2.0 depth 0 0.0 0 bound 2.0 exact 2
+6 58 1.871 depth 0 0.0 1 bound 3.15 exact 3
+8 185 1.762 depth 0 0 1 bound 4.4 exact 4
+10 541 1.696 depth 0 0 1 bound 5.68 exact 5
+12 1503 1.659 depth 0 0 1 bound 6.94 exact 6
+14 4058 1.639 depth 0 0.0 1 bound 8.17 exact 7
+16 10790 1.628 depth 0 0.0 1 bound 9.39 exact 8
+18 28464 1.623 depth 0 0.0 1 bound 10.6 exact 9
+20 74791 1.62 depth 0 0.0 1 bound 11.79 exact 10
+copies True overlap 119575
+== BS(1,3) a: x+1, t: 3x
+4 16 2.0 depth 0 0.0 0 bound 2.0 exact 2
+6 63 1.969 depth 0 0 1 bound 3.03 exact 3
+8 233 1.91 depth 0 0 1 bound 4.14 exact 4
+10 824 1.873 depth 0 0.0 1 bound 5.25 exact 5
+12 2844 1.854 depth 0 0.0 1 bound 6.35 exact 6
+14 9703 1.845 depth 0 0.0 1 bound 7.43 exact 7
+copies True overlap 6032
+== Heisenberg group, steps x, y
+4 15 1.875 depth 0 0 1 bound 2.1 exact 2
+8 93 1.453 depth 0 0 2 bound 5.2 exact 4
+12 299 1.289 depth 0 1 3 bound 8.78 exact 6
+16 697 1.21 depth 0 1 4 bound 12.55 exact 8
+20 1351 1.165 depth 0 1 5 bound 16.39 exact 11
+24 2325 1.135 depth 0 2 6 bound 20.29 exact 14
+28 3683 1.115 depth 0 2.0 6 bound 24.21 exact 18
+copies True overlap 0
+== lamplighter Z2 wr Z, steps t and at
+4 16 2.0 depth 0 0.0 0 bound 2.0 exact 2
+5 32 2.0 depth 0 0.0 0 bound 2.5 exact 2
+6 64 2.0 depth 0 0.0 0 bound 3.0 exact 3
+7 128 2.0 depth 0 0.0 0 bound 3.5 exact 3
+8 256 2.0 depth 0 0.0 0 bound 4.0 exact 4
+9 512 2.0 depth 0 0.0 0 bound 4.5 exact 4
+10 1024 2.0 depth 0 0.0 0 bound 5.0 exact 5
+11 2048 2.0 depth 0 0.0 0 bound 5.5 exact 5
+12 4096 2.0 depth 0 0.0 0 bound 6.0 exact 6
+13 8192 2.0 depth 0 0.0 0 bound 6.5 exact 6
+14 16384 2.0 depth 0 0.0 0 bound 7.0 exact 7
+copies True overlap 0
+== lamplighter Z2 wr Z, steps a and t
+4 12 1.714 depth 0 0.0 1 bound 2.25 exact 2
+6 33 1.65 depth 0 0 1 bound 3.48 exact 3
+8 88 1.63 depth 0 0.0 1 bound 4.69 exact 4
+10 232 1.622 depth 0 0.0 1 bound 5.89 exact 5
+12 609 1.62 depth 0 0 1 bound 7.08 exact 6
+14 1596 1.619 depth 0 0.0 1 bound 8.26 exact 7
+16 4180 1.618 depth 0 0.0 1 bound 9.44 exact 8
+18 10945 1.618 depth 0 0.0 1 bound 10.62 exact 10
+20 28656 1.618 depth 0 0.0 1 bound 11.8 exact 11
+copies True overlap 28635
+== PSL(2,Z) steps T=[[1,1],[0,1]] and ST=[[0,-1],[1,1]] (ST has order 3)
+4 14 1.75 depth 0 0.0 1 bound 2.21 exact 2
+6 40 1.667 depth 0 0.0 1 bound 3.45 exact 3
+8 108 1.636 depth 0 0.0 2 bound 4.68 exact 4
+10 286 1.625 depth 0 0.0 3 bound 5.88 exact 5
+12 752 1.621 depth 0 0.0 3 bound 7.07 exact 6
+14 1972 1.619 depth 0 0.0 4 bound 8.26 exact 7
+16 5166 1.618 depth 0 0.0 3 bound 9.44 exact 8
+18 13528 1.618 depth 0 0.0 3 bound 10.62 exact 9
+20 35420 1.618 depth 0 0.0 4 bound 11.8 exact 11
+copies True overlap 21853
+== PSL(2,Z) steps ST and ST^2
+4 14 1.75 depth 0 0.0 1 bound 2.21 exact 2
+6 40 1.667 depth 0 0.0 1 bound 3.45 exact 3
+8 102 1.569 depth 0 0.0 2 bound 4.85 exact 4
+10 242 1.532 depth 0 0.0 3 bound 6.19 exact 5
+12 552 1.504 depth 0 0.0 3 bound 7.55 exact 6
+14 1227 1.487 depth 0 0 4 bound 8.9 exact 7
+16 2686 1.477 depth 0 0.0 4 bound 10.24 exact 8
+18 5829 1.472 depth 0 0.0 3 bound 11.56 exact 10
+20 12589 1.469 depth 0 0.0 4 bound 12.86 exact 11
+copies True overlap 26425
+== SL(2,Z) Sanov steps [[1,1],[0,1]],[[1,0],[1,1]] (free monoid)
+4 16 2.0 depth 0 0.0 0 bound 2.0 exact 2
+6 64 2.0 depth 0 0.0 0 bound 3.0 exact 3
+8 256 2.0 depth 0 0.0 0 bound 4.0 exact 4
+10 1024 2.0 depth 0 0.0 0 bound 5.0 exact 5
+12 4096 2.0 depth 0 0.0 0 bound 6.0 exact 6
+14 16384 2.0 depth 0 0.0 0 bound 7.0 exact 7
+16 65536 2.0 depth 0 0.0 0 bound 8.0 exact 8
+18 262144 2.0 depth 0 0.0 0 bound 9.0 exact 9
+copies True overlap 0
+== SL(2,7) Sanov steps mod 7 (finite)
+4 16 2.0 depth 0 0.0 0 bound 2.0 exact 2
+6 60 1.935 depth 0 0.0 1 bound 3.07 exact 3
+8 169 1.594 depth 0 0 2 bound 4.78 exact 4
+10 313 1.283 depth 0 1 3 bound 7.36 exact 5
+12 336 1.009 depth 0 2.0 4 bound 11.85 exact 6
+14 336 1.0 depth 2 3.0 4 bound 14.0 exact 7
+16 336 1.0 depth 4 5.0 6 bound 16.0 exact 8
+18 336 1.0 depth 6 6.0 7 bound 18.0 exact 9
+20 336 1.0 depth 8 8.0 9 bound 20.0 exact 11
+copies True overlap 3975
+== screw (Z^3, steps 0 and e_(t mod 3))
+4 12 1.5 depth 0 0.0 1 bound 2.52 exact 2
+8 48 1.333 depth 0 0.5 3 bound 5.65 exact 4
+12 125 1.25 depth 0 1 6 bound 9.08 exact 6
+16 252 1.167 depth 0 1.0 7 bound 13.09 exact 9
+20 448 1.143 depth 0 2.0 9 bound 16.77 exact 12
+24 729 1.125 depth 0 2 12 bound 20.51 exact 16
+28 1100 1.1 depth 0 3.0 13 bound 24.62 exact 19
+32 1584 1.091 depth 0 3.0 15 bound 28.43 exact 22
+36 2197 1.083 depth 0 3 18 bound 32.27 exact 26
+copies True overlap 20280

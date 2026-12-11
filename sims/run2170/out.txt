@@ -1,0 +1,189 @@
+== 0. the links from core, n = 9..40
+OK   0a core: for n = 9..40 the k = n - 8 links have Gram delta_ij - 1 and are orthogonal to the first E8; M_n = Z^k with <a,b> = a.b - AB
+OK   0b det M_n = 9 - n for n = 10..40 (so E_n = E8 + M_n with no glue)
+
+== 1. t-perp in M_n is E_(n-9)
+OK   1a for every n = 12..60: the simple system n_1-n_2, n_(k-1)+n_k-n_1, n_(k-1)-n_k, n_(k-2)-n_(k-1), .., n_3-n_4 is orthogonal to t, has the Cartan matrix of E_(n-9) = T(2,3,n-12) (core.spacetime.cartan), and spans ALL of t-perp = {2(a_1+a_2)+a_3+..+a_k = 0}
+OK   1b bookkeeping for n = 12..60: det(t-perp) = 18 - n; t_0 = t/gcd(n-9,3) primitive, <t_0,t_0> = (n-9)(n-18)/gcd^2; index of E8 + E_(n-9) + Z t_0 in E_n = |n-18|/gcd(n-9,3); (9-n) index^2 = (18-n) <t_0,t_0>
+OK   1c signature of t-perp (digits): positive for n < 18, one null direction at n = 18, Lorentzian (n-10, 1) for n >= 19
+     n : t-perp, det, <t0,t0>, gcd, index, signature (+,-,0)
+     12 : E3   det   6  <t0,t0>   -2  g 3  index  2  (3, 0, 0)
+     13 : E4   det   5  <t0,t0>  -20  g 1  index  5  (4, 0, 0)
+     14 : E5   det   4  <t0,t0>  -20  g 1  index  4  (5, 0, 0)
+     15 : E6   det   3  <t0,t0>   -2  g 3  index  1  (6, 0, 0)
+     16 : E7   det   2  <t0,t0>  -14  g 1  index  2  (7, 0, 0)
+     17 : E8   det   1  <t0,t0>   -8  g 1  index  1  (8, 0, 0)
+     18 : E9   det   0  <t0,t0>    0  g 3  index  0  (8, 0, 1)
+     19 : E10  det  -1  <t0,t0>   10  g 1  index  1  (9, 1, 0)
+     20 : E11  det  -2  <t0,t0>   22  g 1  index  2  (10, 1, 0)
+     21 : E12  det  -3  <t0,t0>    4  g 3  index  1  (11, 1, 0)
+     22 : E13  det  -4  <t0,t0>   52  g 1  index  4  (12, 1, 0)
+     23 : E14  det  -5  <t0,t0>   70  g 1  index  5  (13, 1, 0)
+     24 : E15  det  -6  <t0,t0>   10  g 3  index  2  (14, 1, 0)
+     25 : E16  det  -7  <t0,t0>  112  g 1  index  7  (15, 1, 0)
+     26 : E17  det  -8  <t0,t0>  136  g 1  index  8  (16, 1, 0)
+     27 : E18  det  -9  <t0,t0>   18  g 3  index  3  (17, 1, 0)
+     28 : E19  det -10  <t0,t0>  190  g 1  index 10  (18, 1, 0)
+     29 : E20  det -11  <t0,t0>  220  g 1  index 11  (19, 1, 0)
+     30 : E21  det -12  <t0,t0>   28  g 3  index  4  (20, 1, 0)
+     31 : E22  det -13  <t0,t0>  286  g 1  index 13  (21, 1, 0)
+     32 : E23  det -14  <t0,t0>  322  g 1  index 14  (22, 1, 0)
+     33 : E24  det -15  <t0,t0>   40  g 3  index  5  (23, 1, 0)
+     34 : E25  det -16  <t0,t0>  400  g 1  index 16  (24, 1, 0)
+     35 : E26  det -17  <t0,t0>  442  g 1  index 17  (25, 1, 0)
+     36 : E27  det -18  <t0,t0>   54  g 3  index  6  (26, 1, 0)
+     37 : E28  det -19  <t0,t0>  532  g 1  index 19  (27, 1, 0)
+     38 : E29  det -20  <t0,t0>  580  g 1  index 20  (28, 1, 0)
+     39 : E30  det -21  <t0,t0>   70  g 3  index  7  (29, 1, 0)
+     40 : E31  det -22  <t0,t0>  682  g 1  index 22  (30, 1, 0)
+OK   1d small storeys: n = 10: t-perp = A1 (one root n_1 - n_2, det 2); n = 11: t-perp has Gram [[2,1],[1,4]], det 7 = 9 - 2, ONE pair of roots: the lattice K-perp of rank 2, not the latch A1 x A1 (det 4) | n = 9: M_9 = Z n_1, null, nothing orthogonal but itself
+OK   1e the two time axes N and t (both time-like for n = 10..17): cosh^2(eta) = <t,N>^2 / (<t,t><N,N>) = (k+2)^2 / (k(10-k)), k = n - 8 | [(10, '1'), (11, '25/21'), (12, '3/2'), (13, '49/25'), (14, '8/3'), (15, '27/7'), (16, '25/4'), (17, '121/9')]
+
+== 1f. other pairs (a, b), a + b = n - 1, E_a = the first a nodes (a = 3..8)
+OK   1f the model: the vectors e_i - e_(i+1), h - e_1 - e_2 - e_3 of Z^(n,1) have the Cartan matrix of E_n in core's numbering (n = 8, 12, 17, 25); the complement of the first a nodes is C(a,n) = {(c; y) in Z x Z^(n-a) : sum y = (9-a) c}, <,> = y.y' - (9-a) c c' (by hand; a = 8: the links, y = coefficients)
+     1g a = 3 (9 - a = 6): a stable family E_a + E_b, b >= 6 (six core nodes on seven coordinates, then y_i - y_(i+1)): |c| <= 1: 252 roots, none, exhausted; |c| <= 2: 882 roots, none, exhausted : None
+     1g a = 4 (9 - a = 5): a stable family E_a + E_b, b >= 6 (six core nodes on seven coordinates, then y_i - y_(i+1)): |c| <= 1: 336 roots, FOUND : [(0, 0, 0, 0, 1, -1, 0, 0), (-1, -1, 0, -2, -1, -1, 0, 0), (-1, -2, 0, -1, -1, 0, -1, 0), (-1, 0, 0, -1, -1, -1, -2, 0), (-1, -1, -1, -2, 0, 0, -1, 0), (0, 0, 1, 0, 0, 0, 0, -1)]
+     1g a = 5 (9 - a = 4): a stable family E_a + E_b, b >= 6 (six core nodes on seven coordinates, then y_i - y_(i+1)): |c| <= 1: 336 roots, none, exhausted; |c| <= 2: 2016 roots, none, exhausted : None
+     1g a = 6 (9 - a = 3): a stable family E_a + E_b, b >= 6 (six core nodes on seven coordinates, then y_i - y_(i+1)): |c| <= 1: 336 roots, none, exhausted; |c| <= 2: 2016 roots, none, exhausted : None
+     1g a = 7 (9 - a = 2): a stable family E_a + E_b, b >= 6 (six core nodes on seven coordinates, then y_i - y_(i+1)): |c| <= 1: 336 roots, FOUND : [(0, 0, 0, 0, 1, -1, 0, 0), (0, -1, 0, 1, 0, 0, 0, 0), (0, 0, -1, 0, 0, 1, 0, 0), (-1, 1, 0, 0, -1, -1, -1, 0), (-1, 0, -1, 0, -1, -1, 1, 0), (1, 0, 1, 0, 1, 1, 0, -1)]
+     1g a = 8 (9 - a = 1): a stable family E_a + E_b, b >= 6 (six core nodes on seven coordinates, then y_i - y_(i+1)): |c| <= 1: 252 roots, FOUND : [(0, 0, 0, 0, 0, 1, -1, 0), (1, 0, 0, 0, -1, 1, 1, 0), (1, -1, 1, 0, 0, 0, 1, 0), (-1, 1, 0, 0, 0, -1, -1, 0), (-1, 0, -1, -1, 1, 0, 0, 0), (0, 0, 0, 1, 0, 0, 0, -1)]
+OK   1g index of E_a + E_(n-1-a) + Z tau in E_n on the three families: s |n - 10 - a| / gcd(n - 9, beta s), s = 9 - a, (s, beta) = (1, 3), (2, 2), (5, 1): the solutions of s (beta^2 + 1) = 10
+OK   1g every family found extends to all n <= 40: Gram of the b - 1 = n - a - 1 vectors is the Cartan matrix of E_(n-a-1); det C(a,n) = (9-a)(9-n); index^2 = (9-a)(9-b)<tau,tau>/(9-n) a square | samples (a, n, b, <tau,tau>, index): [(4, 17, 12, 120, 15), (4, 20, 15, 330, 30), (4, 21, 16, 420, 35), (4, 25, 20, 880, 55), (4, 30, 25, 1680, 80), (4, 38, 33, 3480, 120), (7, 20, 12, 66, 6), (7, 21, 13, 6, 2), (7, 25, 17, 16, 4), (7, 30, 22, 546, 26), (7, 38, 30, 1218, 42), (8, 17, 8, -8, 1), (8, 20, 11, 22, 2), (8, 21, 12, 4, 1), (8, 25, 16, 112, 7), (8, 30, 21, 28, 4), (8, 38, 29, 580, 20)]
+     1h partners b = 3..8 of the standard E_a, searched without the family layout (n = a + b + 1 >= 12):
+        a = 3: b=8 none (box |c| <= 1 exhausted)
+        a = 4: b=7 found, b=8 found
+        a = 5: b=6 none (box |c| <= 1 exhausted), b=7 none (box |c| <= 1 exhausted), b=8 found
+        a = 6: b=5 none (box |c| <= 2 exhausted), b=6 none (box |c| <= 1 exhausted), b=7 found, b=8 none (box |c| <= 1 exhausted)
+        a = 7: b=4 found, b=5 found, b=6 found, b=7 found, b=8 found
+        a = 8: b=3 found, b=4 found, b=5 found, b=6 found, b=7 found, b=8 found
+     1i pairs (a, b) found per storey, with index (a = the summand on the first a nodes or its partner):
+        n = 12: (8,3) idx 2, (7,4) idx 10, (4,7) idx 10, (3,8) idx 2
+        n = 13: (8,4) idx 5, (7,5) idx 2, (5,7) idx 2, (4,8) idx 5
+        n = 14: (8,5) idx 4, (7,6) idx 6, (6,7) idx 6, (5,8) idx 4, (4,9) idx degenerate (E9; tau null)
+        n = 15: (8,6) idx 1, (7,7) idx 2, (6,8) idx 1, (4,10) idx 5
+        n = 16: (8,7) idx 2, (7,8) idx 2, (4,11) idx 10
+        n = 17: (8,8) idx 1, (7,9) idx degenerate (E9; tau null), (4,12) idx 15
+        n = 18: (8,9) idx degenerate (E9; tau null), (7,10) idx 2, (4,13) idx 20
+        n = 19: (8,10) idx 1, (7,11) idx 2, (4,14) idx 5
+        n = 20: (8,11) idx 2, (7,12) idx 6, (4,15) idx 30
+        n = 21: (8,12) idx 1, (7,13) idx 2, (4,16) idx 35
+        n = 22: (8,13) idx 4, (7,14) idx 10, (4,17) idx 40
+        n = 23: (8,14) idx 5, (7,15) idx 6, (4,18) idx 45
+        n = 24: (8,15) idx 2, (7,16) idx 14, (4,19) idx 10
+        n = 25: (8,16) idx 7, (7,17) idx 4, (4,20) idx 55
+        n = 26: (8,17) idx 8, (7,18) idx 18, (4,21) idx 60
+        n = 27: (8,18) idx 3, (7,19) idx 10, (4,22) idx 65
+        n = 28: (8,19) idx 10, (7,20) idx 22, (4,23) idx 70
+        n = 29: (8,20) idx 11, (7,21) idx 6, (4,24) idx 15
+        n = 30: (8,21) idx 4, (7,22) idx 26, (4,25) idx 80
+        n = 31: (8,22) idx 13, (7,23) idx 14, (4,26) idx 85
+        n = 32: (8,23) idx 14, (7,24) idx 30, (4,27) idx 90
+        n = 33: (8,24) idx 5, (7,25) idx 8, (4,28) idx 95
+        n = 34: (8,25) idx 16, (7,26) idx 34, (4,29) idx 20
+        n = 35: (8,26) idx 17, (7,27) idx 18, (4,30) idx 105
+        n = 36: (8,27) idx 6, (7,28) idx 38, (4,31) idx 110
+        n = 37: (8,28) idx 19, (7,29) idx 10, (4,32) idx 115
+        n = 38: (8,29) idx 20, (7,30) idx 42, (4,33) idx 120
+        n = 39: (8,30) idx 7, (7,31) idx 22, (4,34) idx 25
+        n = 40: (8,31) idx 22, (7,32) idx 46, (4,35) idx 130
+
+== 2. the chain E_n > E8 + E_(n-9) > E8 + E8 + E_(n-18) > ...
+OK   2a the chain by explicit vectors for every n = 9..40: at each step the simple system has the Cartan matrix of E_(m-9), the new links (n'_1 = -(node 9 + theta'), n'_j = n'_(j-1) - node_(8+j)) are null with products -1 and orthogonal to the E8 just split off; everything orthogonal to all earlier E8s and lines; index of the whole sum = product of |m-18|/gcd(m-9,3) over the steps (2 for the step 10 > 1); rest of the E8s has det 9 - n
+      n | E8s (chain) | E8s (most, run 2168) | storeys = 0 mod 9 in chain | storey = 3 mod 9 (12, 21, 30, 39) in chain | remainder r | chain | index | rest of the E8s: rank, det, signature | returns of the turn (h)
+      9 |  1  |  1  |  1  |  0  | E9 | 9                      | 1    | rank  1 det   0 (0, 0, 1) | [2, 3, 5]
+     10 |  1  |  1  |  0  |  0  | E1 | 10 > 1                 | 2    | rank  2 det  -1 (1, 1, 0) | []
+     11 |  1  |  1  |  0  |  0  | E2 | 11 > 2                 | 7    | rank  3 det  -2 (2, 1, 0) | [2]
+     12 |  1  |  1  |  0  |  1  | E3 | 12 > 3                 | 2    | rank  4 det  -3 (3, 1, 0) | [3]
+     13 |  1  |  1  |  0  |  0  | E4 | 13 > 4                 | 5    | rank  5 det  -4 (4, 1, 0) | [2, 8]
+     14 |  1  |  1  |  0  |  0  | E5 | 14 > 5                 | 4    | rank  6 det  -5 (5, 1, 0) | [5]
+     15 |  1  |  1  |  0  |  0  | E6 | 15 > 6                 | 1    | rank  7 det  -6 (6, 1, 0) | [2, 3]
+     16 |  1  |  1  |  0  |  0  | E7 | 16 > 7                 | 2    | rank  8 det  -7 (7, 1, 0) | []
+     17 |  2  |  2  |  0  |  0  | E8 | 17 > 8                 | 1    | rank  1 det  -8 (0, 1, 0) | [2]
+     18 |  2  |  2  |  1  |  0  | E9 | 18 > 9                 | none | rank  2 det  -9 (1, 1, 0) | [3, 12]
+     19 |  2  |  2  |  0  |  0  | E1 | 19 > 10 > 1            | 2    | rank  3 det -10 (2, 1, 0) | [2, 5]
+     20 |  2  |  2  |  0  |  0  | E2 | 20 > 11 > 2            | 14   | rank  4 det -11 (3, 1, 0) | []
+     21 |  2  |  2  |  0  |  1  | E3 | 21 > 12 > 3            | 2    | rank  5 det -12 (4, 1, 0) | [2, 3, 8]
+     22 |  2  |  2  |  0  |  0  | E4 | 22 > 13 > 4            | 20   | rank  6 det -13 (5, 1, 0) | []
+     23 |  2  |  2  |  0  |  0  | E5 | 23 > 14 > 5            | 20   | rank  7 det -14 (6, 1, 0) | [2]
+     24 |  2  |  2  |  0  |  0  | E6 | 24 > 15 > 6            | 2    | rank  8 det -15 (7, 1, 0) | [3, 5]
+     25 |  2  |  3  |  0  |  0  | E7 | 25 > 16 > 7            | 14   | rank  9 det -16 (8, 1, 0) | [2, 18]
+     26 |  3  |  3  |  0  |  0  | E8 | 26 > 17 > 8            | 8    | rank  2 det -17 (1, 1, 0) | []
+     27 |  3  |  3  |  1  |  0  | E9 | 27 > 18 > 9            | none | rank  3 det -18 (2, 1, 0) | [2, 3]
+     28 |  3  |  3  |  0  |  0  | E1 | 28 > 19 > 10 > 1       | 20   | rank  4 det -19 (3, 1, 0) | []
+     29 |  3  |  3  |  0  |  0  | E2 | 29 > 20 > 11 > 2       | 154  | rank  5 det -20 (4, 1, 0) | [2, 5, 8]
+     30 |  3  |  3  |  0  |  1  | E3 | 30 > 21 > 12 > 3       | 8    | rank  6 det -21 (5, 1, 0) | [3, 12]
+     31 |  3  |  3  |  0  |  0  | E4 | 31 > 22 > 13 > 4       | 260  | rank  7 det -22 (6, 1, 0) | [2]
+     32 |  3  |  3  |  0  |  0  | E5 | 32 > 23 > 14 > 5       | 280  | rank  8 det -23 (7, 1, 0) | []
+     33 |  3  |  4  |  0  |  0  | E6 | 33 > 24 > 15 > 6       | 10   | rank  9 det -24 (8, 1, 0) | [2, 3]
+     34 |  3  |  4  |  0  |  0  | E7 | 34 > 25 > 16 > 7       | 224  | rank 10 det -25 (9, 1, 0) | [5]
+     35 |  4  |  4  |  0  |  0  | E8 | 35 > 26 > 17 > 8       | 136  | rank  3 det -26 (2, 1, 0) | [2]
+     36 |  4  |  4  |  1  |  0  | E9 | 36 > 27 > 18 > 9       | none | rank  4 det -27 (3, 1, 0) | [3]
+     37 |  4  |  4  |  0  |  0  | E1 | 37 > 28 > 19 > 10 > 1  | 380  | rank  5 det -28 (4, 1, 0) | [2, 8]
+     38 |  4  |  4  |  0  |  0  | E2 | 38 > 29 > 20 > 11 > 2  | 3080 | rank  6 det -29 (5, 1, 0) | [30]
+     39 |  4  |  4  |  0  |  1  | E3 | 39 > 30 > 21 > 12 > 3  | 56   | rank  7 det -30 (6, 1, 0) | [2, 3, 5]
+     40 |  4  |  4  |  0  |  0  | E4 | 40 > 31 > 22 > 13 > 4  | 5720 | rank  8 det -31 (7, 1, 0) | []
+     2b remainder storey r = n - 9 floor((n-1)/9) in 1..9 : {1: 'E1 = A1 (the chronon)', 2: 'rank 2, det 7 (K-perp; not the latch)', 3: 'E3 = A2+A1 (the triangle)', 4: 'E4 = A4 (the hub)', 5: 'E5 = D5 (the four)', 6: 'E6 (the sixteen)', 7: 'E7 (the families)', 8: 'E8 (a holon)', 9: 'E9 (affine: a stack)'}
+OK   2c three lists: returns of the turn n = k + h_k = 9, 13, 18, 25, 38 (remainders by nine: 9, 4, 9, 7, 2: equal to k only at 25, because 18 = 2 x 9); most E8s jumps at n = 1 mod 8 (17, 25, 33); the chain adds an E8 at n = 8 mod 9 (17, 26, 35). E38: chain 38 > 29 > 20 > 11 > 2, same class as 11, 20, 29
+
+== 3. the turn against the splitting
+OK   3a chi_n(x) = [x^(n-2)(x^3-x-1) + x^3+x^2-1]/(x-1) against the matrix of c_n (tick in the standard order, then s_10..s_n), n = 9, 10, 12, 13, 17, 18, 21, 25, 26 (CRY-774, CRY-1170)
+OK   3b the shift identity, for EVERY shift h (so nine is not special in it): chi_n = x^h chi_(n-h) - (x^3+x^2-1) (x^h - 1)/(x - 1); (x^h-1)/(x-1) is the turn of the chain A_(h-1). With h = 9: chi_n = x^9 chi_(n-9) - (x^3+x^2-1) Phi_3 Phi_9
+OK   3c the diagram's own identity (cut the edge 8-9; textbook, from memory): chi_n = chi_8 chi(A_(n-8)) - x chi_7 chi(A_(n-9)), n = 10..40
+     3d storeys n = 9..40 where chi_8 = Phi_30 divides chi_n : [38]
+     3d common factor of chi_n and chi_(n-9), n = 12..40 (only where there is one) : {12: 'x**2 + x + 1', 15: 'x**2 + x + 1', 18: 'x**2 + x + 1', 21: 'x**2 + x + 1', 24: 'x**2 + x + 1', 27: 'x**2 + x + 1', 30: 'x**2 + x + 1', 33: 'x**2 + x + 1', 36: 'x**2 + x + 1', 39: 'x**2 + x + 1'}
+OK   3d chi_n is not chi_8 chi_(n-9) (x - 1): chi_n(1) = 9 - n is not 0; Phi_30 divides chi_n only at n = 38 (n <= 40); chi_n and chi_(n-9) share exactly Phi_3 when 3 | n, and nothing else
+     3e growth per turn (digits): lambda_n, lambda_(n-9), ratio of the rapidities ln lambda_n / ln lambda_(n-9) : [(19, 1.318197504, 1.176280818, 1.701585), (20, 1.319869662, 1.230391434, 1.33859), (21, 1.321101848, 1.261230961, 1.199829), (25, 1.323576202, 1.308409006, 1.042875), (26, 1.323859346, 1.31277324, 1.030901), (30, 1.324441584, 1.321101848, 1.009067), (38, 1.324688951, 1.324351296, 1.000907)]
+OK   3f the turn c_n pushed back onto the E_(n-9) part (n = 12..17, 19..22, 25, 26): its polynomial is NOT chi_(n-9), it is not an isometry of E_(n-9), and no non-zero subspace of the E_(n-9) part is kept by the turn; |det| = |2n - 27| / |n - 18|
+        n = 12: different; not an isometry; fractions; det -1/2; kept subspace dim 0
+        n = 13: different; not an isometry; fractions; det 1/5; kept subspace dim 0
+        n = 14: different; not an isometry; fractions; det 1/4; kept subspace dim 0
+        n = 15: different; not an isometry; integral; det -1; kept subspace dim 0
+        n = 16: different; not an isometry; fractions; det 5/2; kept subspace dim 0
+        n = 17: different; not an isometry; integral; det -7; kept subspace dim 0
+        n = 19: different; not an isometry; integral; det 11; kept subspace dim 0
+        n = 20: different; not an isometry; fractions; det -13/2; kept subspace dim 0
+        n = 21: different; not an isometry; integral; det 5; kept subspace dim 0
+        n = 22: different; not an isometry; fractions; det -17/4; kept subspace dim 0
+        n = 25: different; not an isometry; fractions; det 23/7; kept subspace dim 0
+        n = 26: different; not an isometry; fractions; det -25/8; kept subspace dim 0
+
+== 4. what sits at E18, E19, E20, E21, E25/26, E30, E38
+OK   4a E18: t_0 = (-2,-2,1^8) is null, <t_0, M_18> = 3 Z, <t_0, n_j> = -6, -6, -3 (x8); t-perp is the affine E8 (Gram = Cartan of E9) and its null root node 9 + theta' is +-t_0 | node 9 + theta' = (-2, -2, 1, 1, 1, 1, 1, 1, 1, 1)
+OK   4a E18 = E8 + E8' + H exactly: H = the complement of both, rank 2, det -9, two null lines | Gram of H = [[10, 17], [17, 28]]; null vectors [(-7, -7, -4, 5, 5, 5, 5, 5, 5, 5), (-2, -2, 1, 1, 1, 1, 1, 1, 1, 1)] with product -9 and divisors in M_18: [3, 3]; H = U(3)? False
+     4a H in a basis (u, v), u null: [[0, 3], [3, c]] with c = <v,v> mod 6 (0 would be U(3)) : ([[0, 3], [3, 22]], 4)
+     4a the first stack's null direction n_1 against the second: <n_1, t_0>, its products with the simple roots of E8', norm of its part in E8' : (-6, [1, 0, -2, 0, 0, 0, 0, 0], '32')
+OK   4b E19 = E8 + E8' + U + <10> exactly: t_0 = (-7,-7,3^9), <t_0,t_0> = 10, <t_0, M_19> = 10 Z; t-perp even unimodular (9,1) = E10's lattice; the complement of E8' in it has Gram of det -1, even: U | t_0 = (-7, -7, 3, 3, 3, 3, 3, 3, 3, 3, 3), Gram of U part [[2, -1], [-1, 0]]
+OK   4c E20 = E8 + E8' + R, R of signature (3,1), det -11: R = U + (positive binary form of det 11), not our U + A2 (det -3) | binary part (reduced) [[2, 1], [1, 6]]
+OK   4d E21 = E8 + E12' + <4> exactly (index 1): t_0 = (-3,-3,1^11), <t_0,t_0> = 4; E12' = E8' + M'_12 with four null links of products -1, Gram det -3 = our U + A2; det of the whole 1 x 1 x (-3) x 4 = -12 = 9 - 21 | the second space-time's links: [(2, 2, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1), (2, 2, 0, 0, -1, 0, -1, -1, -1, -1, -1, -1, -1), (2, 2, 0, -1, 0, 0, -1, -1, -1, -1, -1, -1, -1), (2, 2, -1, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1)]
+     4d products of the second space-time's four links with our thirteen links (rows n'_1..n'_4) : [[6, 6, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3], [6, 6, 4, 4, 3, 4, 3, 3, 3, 3, 3, 3, 3], [6, 6, 4, 3, 4, 4, 3, 3, 3, 3, 3, 3, 3], [6, 6, 3, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3]]
+     4d dimension of (span of n'_1..n'_4) cut (span of our first four links n_1..n_4); and cut the span of any four of our links (largest) : (1, 3)
+     4d time axes: <N',N'> (second space-time's observer), <N_4,N_4> (ours), <N',N_4>, cosh^2 between them; and against the sum of all thirteen links : (-12, -12, 78, '169/4', '256/13')
+     4d N' in our links : (8, 8, -1, -1, -1, -1, -4, -4, -4, -4, -4, -4, -4)
+OK   4d the second space-time shares its three directions of space with the stage of OUR links 3, 4, 5, 6: n'_i - n'_j = -(n_(7-i) - n_(7-j)) (the twelve steps, one A3; the links enter with the opposite sign); its time axis is another one: cosh^2 between N' and n_3+n_4+n_5+n_6 below | 25
+     4d our four links against t_0 (<n_j, t_0>, zero would mean inside E12') : [-8, -8, -4, -4]
+     4e E25: chain 25 > 16 > 7; index 14; lines <t_0,t_0> = [112, -14]; rest of its 2 E8s: rank 9, det -16, signature (8, 1, 0) : 
+     4e E26: chain 26 > 17 > 8; index 8; lines <t_0,t_0> = [136, -8]; rest of its 3 E8s: rank 2, det -17, signature (1, 1, 0); Gram [[256, -23], [-23, 2]] : 
+     4e E27: chain 27 > 18 > 9; index None; lines <t_0,t_0> = [18, 0]; rest of its 3 E8s: rank 3, det -18, signature (2, 1, 0) : 
+     4e E29: chain 29 > 20 > 11 > 2; index 154; lines <t_0,t_0> = [220, 22, -14]; rest of its 3 E8s: rank 5, det -20, signature (4, 1, 0) : 
+     4e E30: chain 30 > 21 > 12 > 3; index 8; lines <t_0,t_0> = [28, 4, -2]; rest of its 3 E8s: rank 6, det -21, signature (5, 1, 0) : 
+     4e E33: chain 33 > 24 > 15 > 6; index 10; lines <t_0,t_0> = [40, 10, -2]; rest of its 3 E8s: rank 9, det -24, signature (8, 1, 0) : 
+     4e E35: chain 35 > 26 > 17 > 8; index 136; lines <t_0,t_0> = [442, 136, -8]; rest of its 4 E8s: rank 3, det -26, signature (2, 1, 0) : 
+     4e E36: chain 36 > 27 > 18 > 9; index None; lines <t_0,t_0> = [54, 18, 0]; rest of its 4 E8s: rank 4, det -27, signature (3, 1, 0) : 
+     4e E38: chain 38 > 29 > 20 > 11 > 2; index 3080; lines <t_0,t_0> = [580, 220, 22, -14]; rest of its 4 E8s: rank 6, det -29, signature (5, 1, 0) : 
+OK   4f E30 > E8 + E8' + E8'' + (U + A2)'' + <4> + <28>, index 4 (and E12 > E8 + E3 + <-2>, index 2: 8 in all): three holons, ONE (3,1) lattice, two space-like lines (never two orthogonal space-times: the form has one negative direction) | lines [28, 4, -2]
+
+== 5. A holons and the rest between them (the chain's E8s)
+     n = 12: 1 E8s (chain), rest rank 4 det -3 signature (3, 1, 0)
+     n = 17: 2 E8s (chain), rest rank 1 det -8 signature (0, 1, 0)
+     n = 18: 2 E8s (chain), rest rank 2 det -9 signature (1, 1, 0)
+     n = 19: 2 E8s (chain), rest rank 3 det -10 signature (2, 1, 0)
+     n = 20: 2 E8s (chain), rest rank 4 det -11 signature (3, 1, 0)
+     n = 26: 3 E8s (chain), rest rank 2 det -17 signature (1, 1, 0)
+     n = 27: 3 E8s (chain), rest rank 3 det -18 signature (2, 1, 0)
+     n = 28: 3 E8s (chain), rest rank 4 det -19 signature (3, 1, 0)
+     n = 35: 4 E8s (chain), rest rank 3 det -26 signature (2, 1, 0)
+     n = 36: 4 E8s (chain), rest rank 4 det -27 signature (3, 1, 0)
+     5a storeys n = 8A + 4 where the chain gives A holons and a (3,1) rest: (det, positive binary part after splitting U, U split found?) : {12: (-3, [[2, 1], [1, 2]], True), 20: (-11, [[2, 1], [1, 6]], True), 28: (-19, [[2, 1], [1, 10]], True), 36: (-27, [[2, 1], [1, 14]], True)}
+OK   5a A holons joined by a (3,1) lattice at n = 8A + 4 = 12, 20, 28, 36 (A = 1..4): rest = U + [[2,1],[1,4A-2]], det 8A - 5 = 3, 11, 19, 27; A = 1 is U + A2 (six roots in the binary part), A >= 2 has one pair of roots there | {12: [[2, 1], [1, 2]], 20: [[2, 1], [1, 6]], 28: [[2, 1], [1, 10]], 36: [[2, 1], [1, 14]]}
+
+checks: 25, failed: 0 []   (48 s)

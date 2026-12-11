@@ -1,0 +1,112 @@
+import Mixed.Bridge.CountsFromZero
+import Mixed.Bridge.DayHistories
+import Mixed.Bridge.EightWires
+import Mixed.Bridge.FarFormPaid
+import Mixed.Bridge.FieldOnDays
+import Mixed.Bridge.FourAlikeNet
+import Mixed.Bridge.FourIsAChi
+import Mixed.Bridge.Green12
+import Mixed.Bridge.HubIsThePlace
+import Mixed.Bridge.LazyFromHops
+import Mixed.Bridge.MatchedLines
+import Mixed.Bridge.NewtonFromHopDays
+import Mixed.Bridge.NoStillCount
+import Mixed.Bridge.NotsInPairs
+import Mixed.Bridge.PlaceOnTheKeptFrame
+import Mixed.Bridge.RestFromDays
+import Mixed.Bridge.RestIsRelabelling
+import Mixed.Bridge.RestOnArmPairs
+import Mixed.Bridge.RestOnShifts
+import Mixed.Bridge.ReturnBound12
+import Mixed.Bridge.RoofIsThePlace
+import Mixed.Bridge.RoundsOnTwoBlocks
+import Mixed.Bridge.RuleInAKeptRoot
+import Mixed.Bridge.RuleOnARun
+import Mixed.Bridge.TwoTablesOnTheRoof
+import Mixed.Bridge.TwoThrees
+import Mixed.Bridge.WebIsTheInterval
+import Mixed.Counts.ARootPairIsNotLightLike
+import Mixed.Counts.Agree
+import Mixed.Counts.ChiAsATable
+import Mixed.Counts.ChiIsTheFirstStorey
+import Mixed.Counts.ChiSelfFedNor
+import Mixed.Counts.TheChiOfTheFirstStoreyIsTheTable
+import Mixed.Counts.TheHinge
+import Mixed.Counts.TheHingeOnTheModel
+import Mixed.Counts.TheMirrorOnTheTable
+import Mixed.Counts.ThePairAcrossTheWall
+import Mixed.Counts.ThePhaseOfAChi
+import Mixed.E8.Latch
+import Mixed.E8.Triangle
+import Mixed.E8.TwoFoursInE8
+import Mixed.Gravity.AChainWithNoIdleStep
+import Mixed.Gravity.ChainInOneFile
+import Mixed.Gravity.ChainToSchwarzschild
+import Mixed.Gravity.CircularOrbitsFromTheMotion
+import Mixed.Gravity.ClassicalTestsCorollaries
+import Mixed.Gravity.ClockAndRulerStructure
+import Mixed.Gravity.CountsToTheSlope
+import Mixed.Gravity.CowOnTheTowerPair
+import Mixed.Gravity.EhrenfestWithField
+import Mixed.Gravity.EinsteinAtRestFromTheShares
+import Mixed.Gravity.EinsteinAtRestWithSource
+import Mixed.Gravity.EinsteinFirstOrderTied
+import Mixed.Gravity.EquivalenceEveryPath
+import Mixed.Gravity.EquivalenceOnTheTowerPair
+import Mixed.Gravity.EquivalenceUniquePath
+import Mixed.Gravity.GaussOnTheNet
+import Mixed.Gravity.GeodesicOnAnInterval
+import Mixed.Gravity.GeodesicWithAngles
+import Mixed.Gravity.GravityPremisesOnTheTower
+import Mixed.Gravity.HarmonicSpread
+import Mixed.Gravity.LightBendingFromTheRay
+import Mixed.Gravity.MeanValueToLaplaceOnTheNet
+import Mixed.Gravity.NewtonsForceFromTheStress
+import Mixed.Gravity.NewtonsForceUnequalMasses
+import Mixed.Gravity.PerihelionFromTheMotion
+import Mixed.Gravity.PhotonSphereAndLastOrbit
+import Mixed.Gravity.RadialHarmonicOnTheShares
+import Mixed.Gravity.ReissnerNordstromAtRest
+import Mixed.Gravity.StressOfTwoBodiesAtRest
+import Mixed.Gravity.SurfaceGravityFromTheShares
+import Mixed.Gravity.SymmetricProductOfLightLike
+import Mixed.Gravity.TheBoundOrbitExists
+import Mixed.Gravity.TheJoinOutsideARadius
+import Mixed.Gravity.ThePairOfChiInLean
+import Mixed.Gravity.TheSlopeIntoTheMetric
+import Mixed.Gravity.TheTestsBeyondTheBody
+import Mixed.Gravity.TheTestsForTheSlopesMetric
+import Mixed.Gravity.TheTestsOutsideARadius
+import Mixed.Gravity.TheTwoCrystalsMeet
+import Mixed.Gravity.ThreeRecordsTightened
+import Mixed.Gravity.TolmanOnTheShares
+import Mixed.Gravity.TwoBodyChargedAtRest
+import Mixed.Gravity.TwoSmearingsOrOne
+import Mixed.Gravity.WalkMovesByTowerH
+import Mixed.Gravity.WeightEqualsInertia
+import Mixed.Matter.AharonovBohmOnTheLinks
+import Mixed.Particles.FamiliesCount
+import Mixed.Particles.Four
+import Mixed.Particles.HandedSlab
+import Mixed.Particles.HandedSlabCount
+import Mixed.Particles.SlabGauge
+import Mixed.Quantum.CubicIsRotorSign
+import Mixed.Quantum.FixedOrderHand
+import Mixed.Quantum.ThreeMirrors
+import Mixed.SpaceTime.EhrenfestManyTicks
+import Mixed.SpaceTime.StableOrbitsOnlyAtThree
+import Mixed.Stack.ClockCountsEvents
+import Mixed.Stack.Time
+import Mixed.Thermo.TheMarkAsLosingThePhase
+import Mixed.Thermo.VeryDarkNotBlack
+
+/-!
+# Mixed-tree library root (`Mixed`)
+
+**Records:** none
+**Shows:**
+- Imports every module in `Mixed` connecting bottom-up `Physics` and `Reached` objects with top-down `TopDown` interfaces.
+**Does not show:**
+- Aggregator root only; introduces no declarations of its own and does not derive top-down target premises bottom-up.
+**Rests on:** none (mathematics only)
+-/

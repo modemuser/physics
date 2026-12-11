@@ -1,0 +1,16 @@
+static eps=0.01 q=1.0   V=0.02  prec_rest=0.069334 boosted=0.069695  Delta/prec=+5.208e-03 +- 1.1e-04  max|rel_b - rel|/a=1.16e-01  max body dev/a=1.77e+00  orbits=9
+static eps=0.01 q=1.0   V=0.05  prec_rest=0.069334 boosted=0.071581  Delta/prec=+3.241e-02 +- 7.2e-04  max|rel_b - rel|/a=6.99e-01  max body dev/a=4.61e+00  orbits=9
+static eps=0.01 q=1.0   V=0.1   prec_rest=0.069334 boosted=0.078182  Delta/prec=+1.276e-01 +- 3.7e-03  max|rel_b - rel|/a=1.87e+00  max body dev/a=1.04e+01  orbits=9
+static eps=0.01 q=1.0   V=0.3   prec_rest=0.069334 boosted=0.151531  Delta/prec=+1.186e+00 +- 4.7e-02  max|rel_b - rel|/a=2.28e+00  max body dev/a=7.86e+01  orbits=9
+static eps=0.01 q=0.25  V=0.02  prec_rest=0.119893 boosted=0.160906  Delta/prec=+3.421e-01 +- 7.8e-02  max|rel_b - rel|/a=3.11e-01  max body dev/a=1.08e+00  orbits=9
+static eps=0.01 q=0.25  V=0.05  prec_rest=0.119893 boosted=0.318944  Delta/prec=+1.660e+00 +- 4.2e-01  max|rel_b - rel|/a=1.10e+00  max body dev/a=2.75e+00  orbits=9
+static eps=0.01 q=0.25  V=0.1   prec_rest=0.119893 boosted=0.404094  Delta/prec=+2.370e+00 +- 1.3e+00  max|rel_b - rel|/a=2.56e+00  max body dev/a=6.09e+00  orbits=9
+static eps=0.01 q=0.25  V=0.3   blew up before one orbit
+static eps=0.005 q=1.0   V=0.02  prec_rest=0.034596 boosted=0.034947  Delta/prec=+1.014e-02 +- 6.4e-05  max|rel_b - rel|/a=1.14e-01  max body dev/a=1.30e+00  orbits=9
+static eps=0.005 q=1.0   V=0.05  prec_rest=0.034596 boosted=0.036782  Delta/prec=+6.318e-02 +- 4.7e-04  max|rel_b - rel|/a=6.94e-01  max body dev/a=3.51e+00  orbits=9
+static eps=0.005 q=1.0   V=0.1   prec_rest=0.034596 boosted=0.043236  Delta/prec=+2.497e-01 +- 3.0e-03  max|rel_b - rel|/a=1.87e+00  max body dev/a=7.57e+00  orbits=9
+static eps=0.005 q=1.0   V=0.3   prec_rest=0.034596 boosted=0.102830  Delta/prec=+1.972e+00 +- 1.2e-01  max|rel_b - rel|/a=2.29e+00  max body dev/a=6.09e+01  orbits=9
+static eps=0.005 q=0.25  V=0.02  prec_rest=0.059571 boosted=0.072020  Delta/prec=+2.090e-01 +- 4.7e-02  max|rel_b - rel|/a=2.77e-01  max body dev/a=8.06e-01  orbits=9
+static eps=0.005 q=0.25  V=0.05  prec_rest=0.059571 boosted=0.156470  Delta/prec=+1.627e+00 +- 5.9e-01  max|rel_b - rel|/a=9.87e-01  max body dev/a=2.15e+00  orbits=9
+static eps=0.005 q=0.25  V=0.1   prec_rest=0.059571 boosted=0.356928  Delta/prec=+4.992e+00 +- 2.2e+00  max|rel_b - rel|/a=2.34e+00  max body dev/a=4.83e+00  orbits=9
+static eps=0.005 q=0.25  V=0.3   blew up before one orbit

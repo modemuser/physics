@@ -1,0 +1,44 @@
+=== 1. Reconciling run1869 vs CRY-1130 on Rings 6, 7, 10, 11, 16, 18 ===
+  ring  6 (L=30, Qbar        ): pal_shifts=[], seq==rev_at_0? False, uT_shifts=[], uCPT_shifts=[], aT(+q)_shifts=[]
+  ring  7 (L=30, Q           ): pal_shifts=[], seq==rev_at_0? False, uT_shifts=[], uCPT_shifts=[], aT(+q)_shifts=[]
+  ring 10 (L=15, d^c         ): pal_shifts=[2], seq==rev_at_0? False, uT_shifts=[2], uCPT_shifts=[2], aT(+q)_shifts=[2]
+  ring 11 (L=15, dbar        ): pal_shifts=[10], seq==rev_at_0? False, uT_shifts=[10], uCPT_shifts=[10], aT(+q)_shifts=[10]
+  ring 16 (L=10, Lbar        ): pal_shifts=[], seq==rev_at_0? False, uT_shifts=[2, 3], uCPT_shifts=[2, 3], aT(+q)_shifts=[2, 3]
+  ring 18 (L=10, L           ): pal_shifts=[], seq==rev_at_0? False, uT_shifts=[5, 6], uCPT_shifts=[5, 6], aT(+q)_shifts=[5, 6]
+
+Reconciliation Explanation:
+  Wait — look closely at uT_shifts above! Rings 10, 11, 16, 18 HAVE exact palindromic origin shifts (s in pal_shifts), where Z(const) works identically!
+  Wait: WHY did CRY-1130 say rings 10, 11, 16, 18 are NOT repaired by a shift? Let's test if CRY-1130 tested S^120 / conjugated Z D_0 Z^-1 against SHIFTED D_s, or tested the 8x8 hand/block shift Z vs 16x16 general Z, OR shifted ONLY the gain vector at t=0 without noticing rings 6, 7 ALREADY have a palindrome shift iff ...
+  Wait: look at pal_shifts for rings 6 and 7 (Q and Qbar, L=30) above! Why did uT_shifts FAIL at ALL shifts s=0..29 on rings 6 and 7 despite pal_shifts? Wait — DO rings 6 and 7 have NO palindromic shift where g_0..g_{29} == g_{29}..g_0? Look at pal_shifts for 6, 7 above!
+  g[6] (L=30): [1, -1, 0, 0, 1, -1, 1, -1, 0, 1, 0, -1, 1, -1, 1, 0, 0, -1, 1, 0, 0, 0, 0, -1, 2, -1, 0, 0, 0, 0]
+  g[7] (L=30): [1, -2, 1, 0, 0, 0, 0, -1, 1, 0, 0, -1, 1, -1, 1, 0, -1, 0, 1, -1, 1, -1, 0, 0, 1, -1, 0, 0, 0, 0]
+  g[10] (L=15): [1, -1, -1, 1, 0, 0, 0, -1, 0, 1, 0, -1, 0, 0, 0]
+  g[11] (L=15): [1, 0, -1, 0, 1, 0, 0, 0, -1, 1, 1, -1, 0, 0, 0]
+  g[16] (L=10): [1, -1, 0, -1, 1, 0, 0, -1, 0, 0]
+  g[18] (L=10): [1, 0, 0, -1, 1, 0, 1, -1, 0, 0]
+
+=== 2. Momentum-Dependent Polynomial Z(q) Search on Ring 7 (Q, L=30) and Ring 6 (Qbar) ===
+Searching unitary intertwiner Z(q) Day(q) = Day(q)^-1 Z(q) on Ring 7 (Q, L=30) [deg <= 1]:
+  deg <= 0 ( 1 monoms, dim= 256): null_dim= 0, min_sv=3.419e+00, hold_res=None, min_cond=None
+  deg <= 1 ( 7 monoms, dim=1792): null_dim= 0, min_sv=5.676e-01, hold_res=None, min_cond=None
+Searching antiunitary intertwiner Z(q) conj(Day(q)) = Day(q)^-1 Z(q) on Ring 7 (Q, L=30) [deg <= 1]:
+  deg <= 0 ( 1 monoms, dim= 256): null_dim= 0, min_sv=3.419e+00, hold_res=None, min_cond=None
+  deg <= 1 ( 7 monoms, dim=1792): null_dim= 0, min_sv=5.676e-01, hold_res=None, min_cond=None
+Searching unitary intertwiner Z(q) on Ring 6 (Qbar, L=30) [deg <= 1]:
+  deg <= 0 ( 1 monoms, dim= 256): null_dim= 0, min_sv=3.419e+00, hold_res=None, min_cond=None
+  deg <= 1 ( 7 monoms, dim=1792): null_dim= 0, min_sv=5.676e-01, hold_res=None, min_cond=None
+
+=== 2b. Exact Analytical Polynomial-in-Hops Unitary Z(q) from Site-Centered Palindrome ===
+Single-step constant intertwiner Z0 (Z0 step(g,q) = step(g,q)^-1 Z0 for ALL g,q): null_dim=1, min_sv=1.226e-14
+  Constructed unitary Z0: max residual across all g, q = 4.309e-15
+  Exact intertwiner Z(q) = step(g_0=-2; q)^-1 Z0 for ring 7 (shift s=1): max ||Z D - D^-1 Z|| = 5.151e-15, ||Z Z^dag - I|| = 1.776e-15
+  Exact intertwiner Z(q) = step(g_0=+2; q)^-1 Z0 for ring 6 (shift s=24): max ||Z D - D^-1 Z|| = 5.672e-15, ||Z Z^dag - I|| = 1.332e-15
+  Exact intertwiner Z(q) = step(g_0=-1; q)^-1 Z0 for ring 7 (shift s=16): max ||Z D - D^-1 Z|| = 5.419e-15, ||Z Z^dag - I|| = 1.332e-15
+  Exact intertwiner Z(q) = step(g_0=+1; q)^-1 Z0 for ring 6 (shift s=9): max ||Z D - D^-1 Z|| = 5.488e-15, ||Z Z^dag - I|| = 1.332e-15
+
+=== 3. Testing the +/-2 Bit Obstruction on Rings 6 & 7 ===
+Ring 7 (Q) has 1 entries of +/-2: [(1, -2)] (root +-theta's neighbours under W!)
+Closest shift of Ring 7 to palindrome is s=4, matching 10/30 slots; mismatches (t, g_t, g_{29-t}): [(1, 0, 1), (2, 0, -2), (3, -1, 1), (4, 1, 0), (7, -1, 0), (8, 1, -1), (9, -1, 1), (10, 1, 0), (13, 0, 1), (14, 1, -1)]
+Check: do mismatches involve the +/-2 entries? [(2, 0, -2)]
+  Modified Ring 7 (clamp ±2 -> ±1): pal_shifts=[], uT_const_shifts=[]
+  Modified Ring 7 (zero ±2 -> 0): pal_shifts=[], uT_const_shifts=[1, 2]

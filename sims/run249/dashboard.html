@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run 249 live</title>
+<style>
+:root { --bg:#fbfaf7; --fg:#1d1d1b; --mut:#6b6a66; --card:#fff; --line:#e4e1da; --a:#2a6fdb; --b:#d9622b; --c:#2f8a4c; --ok:#2f8a4c; --bad:#b3312c; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161615; --fg:#ecebe6; --mut:#9a988f; --card:#201f1d; --line:#34322e; --a:#6aa1ff; --b:#ff8f5c; --c:#5ec27e; --ok:#5ec27e; --bad:#ff6b63; } }
+body { background:var(--bg); color:var(--fg); font:14px/1.45 -apple-system, system-ui, sans-serif; margin:0; padding:16px; }
+h1 { font-size:20px; margin:0 0 4px; } .mut { color:var(--mut); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:12px; margin-top:12px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; overflow-x:auto; }
+.card h2 { font-size:15px; margin:0 0 6px; }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; } td,th { padding:2px 6px; text-align:right; border-bottom:1px solid var(--line); } th:first-child,td:first-child{text-align:left}
+.bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; } .bar>div { height:100%; background:var(--a); }
+svg { width:100%; height:auto; } .ok{color:var(--ok)} .bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<h1>Run 249: is the label just conserved momentum?</h1>
+<div class="mut" id="upd">waiting for results/live.json …</div>
+<div class="card" style="margin-top:12px"><h2>Verdict so far</h2><div id="verdict" class="mut">–</div></div>
+<div class="grid">
+  <div class="card"><h2>Step 1: closed-box momentum ledger (2000 steps)</h2><div id="audit">–</div></div>
+  <div class="card"><h2>Transport (periodic box)</h2><div id="transport">–</div></div>
+</div>
+<div class="grid" id="runs"></div>
+<div class="grid" id="reports"></div>
+<script>
+function fmt(x, d=4){ return (x===undefined||x===null||Number.isNaN(x)) ? '–' : (+x).toPrecision(d); }
+function pm(v, d=4){ return Array.isArray(v) ? `${fmt(v[0],d)} ± ${fmt(v[1],2)}` : fmt(v,d); }
+function plot(series, opts={}){
+  const W=320,H=170,P=34; let xs=[],ys=[];
+  series.forEach(s=>s.pts.forEach(([x,y])=>{ if(isFinite(x)&&isFinite(y)){xs.push(x);ys.push(y);} }));
+  if(!xs.length) return '';
+  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(0,...ys),y1=Math.max(...ys); if(y1===y0)y1=y0+1;
+  const X=x=>P+(x-x0)/(x1-x0)*(W-P-8), Y=y=>H-20-(y-y0)/(y1-y0)*(H-30);
+  let g=`<svg viewBox="0 0 ${W} ${H}"><line x1="${P}" y1="${Y(0)}" x2="${W-8}" y2="${Y(0)}" stroke="var(--line)"/>`;
+  g+=`<text x="${P-4}" y="${Y(y1)+4}" font-size="9" text-anchor="end" fill="var(--mut)">${fmt(y1,3)}</text><text x="${P-4}" y="${Y(y0)}" font-size="9" text-anchor="end" fill="var(--mut)">${fmt(y0,3)}</text>`;
+  g+=`<text x="${P}" y="${H-6}" font-size="9" fill="var(--mut)">${fmt(x0,3)}</text><text x="${W-8}" y="${H-6}" font-size="9" text-anchor="end" fill="var(--mut)">${opts.xl||''} ${fmt(x1,3)}</text>`;
+  series.forEach(s=>{ g+= s.pts.filter(([x,y])=>isFinite(x)&&isFinite(y)).map(([x,y])=>`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="2.2" fill="${s.c}"/>`).join(''); });
+  g+= series.map((s,i)=>`<text x="${W-10}" y="${14+12*i}" font-size="10" text-anchor="end" fill="${s.c}">${s.name}</text>`).join('');
+  return g+'</svg>';
+}
+async function get(u){ try { return await (await fetch(u+'?'+Date.now())).json(); } catch(e){ return null; } }
+async function tick(){
+  const live = await get('results/live.json'), sum = await get('results/summary.json');
+  if (live) document.getElementById('upd').textContent = 'updated ' + live.updated;
+  if (sum && sum.verdict) document.getElementById('verdict').innerHTML = sum.verdict.html;
+  if (sum && sum.audit) {
+    const rows = Object.entries(sum.audit).map(([k,v])=>`<tr><td>${k}</td><td>${v.P_kin_start[0]} → ${v.P_kin_after_1[0]} → ${v.P_kin_end[0]}</td><td>${v.hop_kin_abs_sum.reduce((a,b)=>a+b,0)}</td><td>${v.pairs_kin_abs_sum.reduce((a,b)=>a+b,0)}</td><td>${v.lab_plus_matter_drift.join(',')}</td></tr>`).join('');
+    document.getElementById('audit').innerHTML = `<table><tr><th>world</th><th>P_kin,x start → 1 step → end</th><th>Σ|ΔP| hops</th><th>Σ|ΔP| pairs</th><th>labels+matter drift</th></tr>${rows}</table><div class="mut">Pair events never touch a walker; the hop erases kinematic momentum in one step.</div>`;
+  }
+  if (sum) {
+    let t = '<table><tr><th>rule / measure</th><th>D_tag</th><th>ν (shear)</th></tr>';
+    sum.msd.forEach(m=>{ t += `<tr><td>${m.motion} MSD L${m.L} r${m.rounds} s${m.seed}</td><td>${fmt(m[Object.keys(m).find(k=>k.startsWith('D_from'))],3)}</td><td></td></tr>`; });
+    sum.transport.filter(d=>d.L>=48).forEach(d=>{ t += `<tr><td>${d.motion} wave L${d.L} m${d.m} r${d.rounds} ${d.direction||'x'}</td><td>${d.tag&&d.tag.D_eff?fmt(d.tag.D_eff,3):'–'}</td><td>${d.shear&&d.shear.D_eff!==undefined?fmt(d.shear.D_eff,3):'gone'}</td></tr>`; });
+    document.getElementById('transport').innerHTML = t + '</table><div class="mut">Units: WALK D = 1/6. GAS6 shear ν = 0 exactly (plane invariant).</div>';
+  }
+  const runs = Object.entries((live&&live.runs)||{}).filter(([k])=>k.startsWith('F-'));
+  document.getElementById('runs').innerHTML = runs.map(([k,r])=>{
+    const pct = 100*r.step/r.total;
+    return `<div class="card"><h2>${k}</h2><div class="mut">${r.motion} · R=${r.R} a=${r.a} · ${r.walkers} walkers · ${fmt(r.ms_per_step,3)} ms/step · ETA ${fmt(r.eta_min,2)} min</div><div class="bar"><div style="width:${pct}%"></div></div><div class="mut">${r.step} / ${r.total} steps</div></div>`; }).join('');
+  const reps = Object.entries((sum&&sum.reports)||{}).filter(([k])=>k.startsWith('F-'));
+  document.getElementById('reports').innerHTML = reps.map(([k,r])=>{
+    let s = `<div class="card"><h2>${k} (${r.motion})</h2><table>`;
+    s += `<tr><td>M (from U)</td><td>${pm(r.M)}</td></tr><tr><td>J_lab / M</td><td>${pm(r.J_lab_over_M)}</td></tr><tr><td>Ω⟨ρ²⟩ source</td><td>${pm(r.J_over_M_source)}</td></tr>`;
+    if (r.J_mom) s += `<tr><td><b>J_mom / M</b></td><td><b>${pm(r.J_mom_over_M)}</b></td></tr><tr><td>J_mom / J_lab</td><td>${pm(r.J_mom_over_J_lab)}</td></tr><tr><td>τ_net / τ_v</td><td>${pm(r.torque_net_over_v)}</td></tr>`;
+    if (r.offslab_Wphi_mom) s += `<tr><td>W_φ off both slabs: mom / lab</td><td>${pm(r.offslab_Wphi_mom,3)} / ${pm(r.offslab_Wphi_lab,3)}</td></tr>`;
+    s += `<tr><td>density in matter</td><td>${pm(r.density_matter)}</td></tr>`;
+    if (r.exact_M) s += `<tr><td>exact mean M, J/M</td><td>${fmt(r.exact_M)} , ${fmt(r.exact_J_over_M)}</td></tr>`;
+    s += '</table><div class="mut" style="margin-top:6px">equatorial ω·ρ³ (labels ● blue, momentum ● orange)</div>';
+    const ser = [{name:'labels', c:'var(--a)', pts:r.drag_lab_r.map((x,i)=>[x, r.drag_lab_omega[i]*x**3]).filter(([x])=>x>r.a+1&&x<r.R-1)}];
+    if (r.drag_mom_r) ser.push({name:'momentum', c:'var(--b)', pts:r.drag_mom_r.map((x,i)=>[x, r.drag_mom_omega[i]*x**3]).filter(([x])=>x>r.a+1&&x<r.R-1)});
+    return s + plot(ser,{xl:'ρ'}) + '</div>'; }).join('');
+}
+tick(); setInterval(tick, 4000);
+</script>
+</body>
+</html>

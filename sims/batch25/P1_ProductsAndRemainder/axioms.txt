@@ -1,0 +1,6 @@
+'Physics.Attach.Batch25.ProductsAndRemainder.dayVec_pair_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.ProductsAndRemainder.daySum_sMat_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.ProductsAndRemainder.daySum_from_p1_to_p8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.ProductsAndRemainder.pAt_eq_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.ProductsAndRemainder.FAt_eq_daySum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.ProductsAndRemainder.all256_c1_c2_c3' depends on axioms: [propext, Classical.choice, Quot.sound]

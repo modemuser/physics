@@ -1,0 +1,5763 @@
+{
+  "runtime_sec": 20.2645,
+  "part1": {
+    "direct_charpoly_verified_N": [
+      8,
+      40
+    ],
+    "max_d_checked": 330,
+    "num_phis_checked": 160,
+    "all_ds_seen_8_80": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      12,
+      18,
+      30
+    ],
+    "new_ds_41_80": [],
+    "congruence_ns": {
+      "1": [
+        9
+      ],
+      "2": [
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43,
+        45,
+        47,
+        49,
+        51,
+        53,
+        55,
+        57,
+        59,
+        61,
+        63,
+        65,
+        67,
+        69,
+        71,
+        73,
+        75,
+        77,
+        79
+      ],
+      "3": [
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33,
+        36,
+        39,
+        42,
+        45,
+        48,
+        51,
+        54,
+        57,
+        60,
+        63,
+        66,
+        69,
+        72,
+        75,
+        78
+      ],
+      "5": [
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54,
+        59,
+        64,
+        69,
+        74,
+        79
+      ],
+      "8": [
+        13,
+        21,
+        29,
+        37,
+        45,
+        53,
+        61,
+        69,
+        77
+      ],
+      "12": [
+        18,
+        30,
+        42,
+        54,
+        66,
+        78
+      ],
+      "18": [
+        25,
+        43,
+        61,
+        79
+      ],
+      "30": [
+        8,
+        38,
+        68
+      ]
+    },
+    "exact_h_matches": [
+      {
+        "N": 9,
+        "deleted_node": 5,
+        "components": [
+          "A_4",
+          "A_4"
+        ],
+        "h": 5,
+        "dets": [
+          5,
+          5
+        ],
+        "common_phis": [
+          5
+        ],
+        "node10_active": false
+      },
+      {
+        "N": 13,
+        "deleted_node": 6,
+        "components": [
+          "D_5",
+          "A_7"
+        ],
+        "h": 8,
+        "dets": [
+          4,
+          8
+        ],
+        "common_phis": [
+          2,
+          8
+        ],
+        "node10_active": true
+      },
+      {
+        "N": 18,
+        "deleted_node": 7,
+        "components": [
+          "E_6",
+          "A_11"
+        ],
+        "h": 12,
+        "dets": [
+          3,
+          12
+        ],
+        "common_phis": [
+          3,
+          12
+        ],
+        "node10_active": true
+      },
+      {
+        "N": 25,
+        "deleted_node": 8,
+        "components": [
+          "E_7",
+          "A_17"
+        ],
+        "h": 18,
+        "dets": [
+          2,
+          18
+        ],
+        "common_phis": [
+          2,
+          18
+        ],
+        "node10_active": true
+      },
+      {
+        "N": 38,
+        "deleted_node": 9,
+        "components": [
+          "E_8",
+          "A_29"
+        ],
+        "h": 30,
+        "dets": [
+          1,
+          30
+        ],
+        "common_phis": [
+          30
+        ],
+        "node10_active": true
+      }
+    ],
+    "shared_phi_matches_count": 144,
+    "nonzero_Lf_pockets": [
+      {
+        "N": 9,
+        "d": 1,
+        "mult": 2,
+        "dim": 1,
+        "zero_nodes": [],
+        "has_L": false,
+        "has_f": true
+      },
+      {
+        "N": 9,
+        "d": 2,
+        "mult": 1,
+        "dim": 1,
+        "zero_nodes": [
+          1,
+          3,
+          4,
+          6,
+          8
+        ],
+        "has_L": false,
+        "has_f": true
+      },
+      {
+        "N": 9,
+        "d": 3,
+        "mult": 1,
+        "dim": 2,
+        "zero_nodes": [
+          2,
+          4,
+          7
+        ],
+        "has_L": false,
+        "has_f": true
+      },
+      {
+        "N": 9,
+        "d": 5,
+        "mult": 1,
+        "dim": 4,
+        "zero_nodes": [
+          5
+        ],
+        "has_L": false,
+        "has_f": true
+      },
+      {
+        "N": 13,
+        "d": 8,
+        "mult": 1,
+        "dim": 4,
+        "zero_nodes": [
+          6
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 18,
+        "d": 12,
+        "mult": 1,
+        "dim": 4,
+        "zero_nodes": [
+          7
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 21,
+        "d": 8,
+        "mult": 1,
+        "dim": 4,
+        "zero_nodes": [
+          6,
+          14
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 25,
+        "d": 18,
+        "mult": 1,
+        "dim": 6,
+        "zero_nodes": [
+          8
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 29,
+        "d": 8,
+        "mult": 1,
+        "dim": 4,
+        "zero_nodes": [
+          6,
+          14,
+          22
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 30,
+        "d": 12,
+        "mult": 1,
+        "dim": 4,
+        "zero_nodes": [
+          7,
+          19
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 37,
+        "d": 8,
+        "mult": 1,
+        "dim": 4,
+        "zero_nodes": [
+          6,
+          14,
+          22,
+          30
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 38,
+        "d": 30,
+        "mult": 1,
+        "dim": 8,
+        "zero_nodes": [
+          9
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 42,
+        "d": 12,
+        "mult": 1,
+        "dim": 4,
+        "zero_nodes": [
+          7,
+          19,
+          31
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 43,
+        "d": 18,
+        "mult": 1,
+        "dim": 6,
+        "zero_nodes": [
+          8,
+          26
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 45,
+        "d": 8,
+        "mult": 1,
+        "dim": 4,
+        "zero_nodes": [
+          6,
+          14,
+          22,
+          30,
+          38
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 53,
+        "d": 8,
+        "mult": 1,
+        "dim": 4,
+        "zero_nodes": [
+          6,
+          14,
+          22,
+          30,
+          38,
+          46
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 54,
+        "d": 12,
+        "mult": 1,
+        "dim": 4,
+        "zero_nodes": [
+          7,
+          19,
+          31,
+          43
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 61,
+        "d": 8,
+        "mult": 1,
+        "dim": 4,
+        "zero_nodes": [
+          6,
+          14,
+          22,
+          30,
+          38,
+          46,
+          54
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 61,
+        "d": 18,
+        "mult": 1,
+        "dim": 6,
+        "zero_nodes": [
+          8,
+          26,
+          44
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 66,
+        "d": 12,
+        "mult": 1,
+        "dim": 4,
+        "zero_nodes": [
+          7,
+          19,
+          31,
+          43,
+          55
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 68,
+        "d": 30,
+        "mult": 1,
+        "dim": 8,
+        "zero_nodes": [
+          9,
+          39
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 69,
+        "d": 8,
+        "mult": 1,
+        "dim": 4,
+        "zero_nodes": [
+          6,
+          14,
+          22,
+          30,
+          38,
+          46,
+          54,
+          62
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 77,
+        "d": 8,
+        "mult": 1,
+        "dim": 4,
+        "zero_nodes": [
+          6,
+          14,
+          22,
+          30,
+          38,
+          46,
+          54,
+          62,
+          70
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 78,
+        "d": 12,
+        "mult": 1,
+        "dim": 4,
+        "zero_nodes": [
+          7,
+          19,
+          31,
+          43,
+          55,
+          67
+        ],
+        "has_L": true,
+        "has_f": true
+      },
+      {
+        "N": 79,
+        "d": 18,
+        "mult": 1,
+        "dim": 6,
+        "zero_nodes": [
+          8,
+          26,
+          44,
+          62
+        ],
+        "has_L": true,
+        "has_f": true
+      }
+    ],
+    "N_records_41_80": [
+      {
+        "N": 41,
+        "det_C": -32,
+        "rem_deg": 40,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 41,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_39"
+            ],
+            "hs": [
+              2,
+              40
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 41,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_35"
+            ],
+            "hs": [
+              8,
+              36
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 41,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_33"
+            ],
+            "hs": [
+              18,
+              34
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 42,
+        "det_C": -33,
+        "rem_deg": 36,
+        "phi_factors": [
+          {
+            "d": 3,
+            "mult": 1,
+            "dim": 2,
+            "zero_nodes": [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28,
+              31,
+              34,
+              37,
+              40
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 12,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              7,
+              19,
+              31
+            ],
+            "has_L": true,
+            "has_f": true
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 42,
+            "deleted_node": 7,
+            "components": [
+              "E_6",
+              "A_35"
+            ],
+            "hs": [
+              12,
+              36
+            ],
+            "common_phis": [
+              3,
+              12
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 43,
+        "det_C": -34,
+        "rem_deg": 36,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 18,
+            "mult": 1,
+            "dim": 6,
+            "zero_nodes": [
+              8,
+              26
+            ],
+            "has_L": true,
+            "has_f": true
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 43,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_41"
+            ],
+            "hs": [
+              2,
+              42
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 43,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_37"
+            ],
+            "hs": [
+              8,
+              38
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 43,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_35"
+            ],
+            "hs": [
+              18,
+              36
+            ],
+            "common_phis": [
+              2,
+              18
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 44,
+        "det_C": -35,
+        "rem_deg": 40,
+        "phi_factors": [
+          {
+            "d": 5,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              35,
+              40
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 44,
+            "deleted_node": 5,
+            "components": [
+              "A_4",
+              "A_39"
+            ],
+            "hs": [
+              5,
+              40
+            ],
+            "common_phis": [
+              5
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 45,
+        "det_C": -36,
+        "rem_deg": 38,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 3,
+            "mult": 1,
+            "dim": 2,
+            "zero_nodes": [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28,
+              31,
+              34,
+              37,
+              40,
+              43
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 8,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              6,
+              14,
+              22,
+              30,
+              38
+            ],
+            "has_L": true,
+            "has_f": true
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 45,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_43"
+            ],
+            "hs": [
+              2,
+              44
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 45,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_39"
+            ],
+            "hs": [
+              8,
+              40
+            ],
+            "common_phis": [
+              2,
+              8
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 45,
+            "deleted_node": 7,
+            "components": [
+              "E_6",
+              "A_38"
+            ],
+            "hs": [
+              12,
+              39
+            ],
+            "common_phis": [
+              3
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 45,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_37"
+            ],
+            "hs": [
+              18,
+              38
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 46,
+        "det_C": -37,
+        "rem_deg": 46,
+        "phi_factors": [],
+        "exact_h_1node": [],
+        "shared_phi_1node": []
+      },
+      {
+        "N": 47,
+        "det_C": -38,
+        "rem_deg": 46,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 47,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_45"
+            ],
+            "hs": [
+              2,
+              46
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 47,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_41"
+            ],
+            "hs": [
+              8,
+              42
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 47,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_39"
+            ],
+            "hs": [
+              18,
+              40
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 48,
+        "det_C": -39,
+        "rem_deg": 46,
+        "phi_factors": [
+          {
+            "d": 3,
+            "mult": 1,
+            "dim": 2,
+            "zero_nodes": [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28,
+              31,
+              34,
+              37,
+              40,
+              43,
+              46
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 48,
+            "deleted_node": 7,
+            "components": [
+              "E_6",
+              "A_41"
+            ],
+            "hs": [
+              12,
+              42
+            ],
+            "common_phis": [
+              3
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 49,
+        "det_C": -40,
+        "rem_deg": 44,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 5,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              35,
+              40,
+              45
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 49,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_47"
+            ],
+            "hs": [
+              2,
+              48
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 49,
+            "deleted_node": 5,
+            "components": [
+              "A_4",
+              "A_44"
+            ],
+            "hs": [
+              5,
+              45
+            ],
+            "common_phis": [
+              5
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 49,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_43"
+            ],
+            "hs": [
+              8,
+              44
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 49,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_41"
+            ],
+            "hs": [
+              18,
+              42
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 50,
+        "det_C": -41,
+        "rem_deg": 50,
+        "phi_factors": [],
+        "exact_h_1node": [],
+        "shared_phi_1node": []
+      },
+      {
+        "N": 51,
+        "det_C": -42,
+        "rem_deg": 48,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 3,
+            "mult": 1,
+            "dim": 2,
+            "zero_nodes": [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28,
+              31,
+              34,
+              37,
+              40,
+              43,
+              46,
+              49
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 51,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_49"
+            ],
+            "hs": [
+              2,
+              50
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 51,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_45"
+            ],
+            "hs": [
+              8,
+              46
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 51,
+            "deleted_node": 7,
+            "components": [
+              "E_6",
+              "A_44"
+            ],
+            "hs": [
+              12,
+              45
+            ],
+            "common_phis": [
+              3
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 51,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_43"
+            ],
+            "hs": [
+              18,
+              44
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 52,
+        "det_C": -43,
+        "rem_deg": 52,
+        "phi_factors": [],
+        "exact_h_1node": [],
+        "shared_phi_1node": []
+      },
+      {
+        "N": 53,
+        "det_C": -44,
+        "rem_deg": 48,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              52
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 8,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              6,
+              14,
+              22,
+              30,
+              38,
+              46
+            ],
+            "has_L": true,
+            "has_f": true
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 53,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_51"
+            ],
+            "hs": [
+              2,
+              52
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 53,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_47"
+            ],
+            "hs": [
+              8,
+              48
+            ],
+            "common_phis": [
+              2,
+              8
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 53,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_45"
+            ],
+            "hs": [
+              18,
+              46
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 54,
+        "det_C": -45,
+        "rem_deg": 44,
+        "phi_factors": [
+          {
+            "d": 3,
+            "mult": 1,
+            "dim": 2,
+            "zero_nodes": [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28,
+              31,
+              34,
+              37,
+              40,
+              43,
+              46,
+              49,
+              52
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 5,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              35,
+              40,
+              45,
+              50
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 12,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              7,
+              19,
+              31,
+              43
+            ],
+            "has_L": true,
+            "has_f": true
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 54,
+            "deleted_node": 5,
+            "components": [
+              "A_4",
+              "A_49"
+            ],
+            "hs": [
+              5,
+              50
+            ],
+            "common_phis": [
+              5
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 54,
+            "deleted_node": 7,
+            "components": [
+              "E_6",
+              "A_47"
+            ],
+            "hs": [
+              12,
+              48
+            ],
+            "common_phis": [
+              3,
+              12
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 55,
+        "det_C": -46,
+        "rem_deg": 54,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              52,
+              54
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 55,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_53"
+            ],
+            "hs": [
+              2,
+              54
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 55,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_49"
+            ],
+            "hs": [
+              8,
+              50
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 55,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_47"
+            ],
+            "hs": [
+              18,
+              48
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 56,
+        "det_C": -47,
+        "rem_deg": 56,
+        "phi_factors": [],
+        "exact_h_1node": [],
+        "shared_phi_1node": []
+      },
+      {
+        "N": 57,
+        "det_C": -48,
+        "rem_deg": 54,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              52,
+              54,
+              56
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 3,
+            "mult": 1,
+            "dim": 2,
+            "zero_nodes": [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28,
+              31,
+              34,
+              37,
+              40,
+              43,
+              46,
+              49,
+              52,
+              55
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 57,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_55"
+            ],
+            "hs": [
+              2,
+              56
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 57,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_51"
+            ],
+            "hs": [
+              8,
+              52
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 57,
+            "deleted_node": 7,
+            "components": [
+              "E_6",
+              "A_50"
+            ],
+            "hs": [
+              12,
+              51
+            ],
+            "common_phis": [
+              3
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 57,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_49"
+            ],
+            "hs": [
+              18,
+              50
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 58,
+        "det_C": -49,
+        "rem_deg": 58,
+        "phi_factors": [],
+        "exact_h_1node": [],
+        "shared_phi_1node": []
+      },
+      {
+        "N": 59,
+        "det_C": -50,
+        "rem_deg": 54,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              52,
+              54,
+              56,
+              58
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 5,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              35,
+              40,
+              45,
+              50,
+              55
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 59,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_57"
+            ],
+            "hs": [
+              2,
+              58
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 59,
+            "deleted_node": 5,
+            "components": [
+              "A_4",
+              "A_54"
+            ],
+            "hs": [
+              5,
+              55
+            ],
+            "common_phis": [
+              5
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 59,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_53"
+            ],
+            "hs": [
+              8,
+              54
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 59,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_51"
+            ],
+            "hs": [
+              18,
+              52
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 60,
+        "det_C": -51,
+        "rem_deg": 58,
+        "phi_factors": [
+          {
+            "d": 3,
+            "mult": 1,
+            "dim": 2,
+            "zero_nodes": [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28,
+              31,
+              34,
+              37,
+              40,
+              43,
+              46,
+              49,
+              52,
+              55,
+              58
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 60,
+            "deleted_node": 7,
+            "components": [
+              "E_6",
+              "A_53"
+            ],
+            "hs": [
+              12,
+              54
+            ],
+            "common_phis": [
+              3
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 61,
+        "det_C": -52,
+        "rem_deg": 50,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              52,
+              54,
+              56,
+              58,
+              60
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 8,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              6,
+              14,
+              22,
+              30,
+              38,
+              46,
+              54
+            ],
+            "has_L": true,
+            "has_f": true
+          },
+          {
+            "d": 18,
+            "mult": 1,
+            "dim": 6,
+            "zero_nodes": [
+              8,
+              26,
+              44
+            ],
+            "has_L": true,
+            "has_f": true
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 61,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_59"
+            ],
+            "hs": [
+              2,
+              60
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 61,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_55"
+            ],
+            "hs": [
+              8,
+              56
+            ],
+            "common_phis": [
+              2,
+              8
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 61,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_53"
+            ],
+            "hs": [
+              18,
+              54
+            ],
+            "common_phis": [
+              2,
+              18
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 62,
+        "det_C": -53,
+        "rem_deg": 62,
+        "phi_factors": [],
+        "exact_h_1node": [],
+        "shared_phi_1node": []
+      },
+      {
+        "N": 63,
+        "det_C": -54,
+        "rem_deg": 60,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              52,
+              54,
+              56,
+              58,
+              60,
+              62
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 3,
+            "mult": 1,
+            "dim": 2,
+            "zero_nodes": [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28,
+              31,
+              34,
+              37,
+              40,
+              43,
+              46,
+              49,
+              52,
+              55,
+              58,
+              61
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 63,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_61"
+            ],
+            "hs": [
+              2,
+              62
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 63,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_57"
+            ],
+            "hs": [
+              8,
+              58
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 63,
+            "deleted_node": 7,
+            "components": [
+              "E_6",
+              "A_56"
+            ],
+            "hs": [
+              12,
+              57
+            ],
+            "common_phis": [
+              3
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 63,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_55"
+            ],
+            "hs": [
+              18,
+              56
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 64,
+        "det_C": -55,
+        "rem_deg": 60,
+        "phi_factors": [
+          {
+            "d": 5,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              35,
+              40,
+              45,
+              50,
+              55,
+              60
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 64,
+            "deleted_node": 5,
+            "components": [
+              "A_4",
+              "A_59"
+            ],
+            "hs": [
+              5,
+              60
+            ],
+            "common_phis": [
+              5
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 65,
+        "det_C": -56,
+        "rem_deg": 64,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              52,
+              54,
+              56,
+              58,
+              60,
+              62,
+              64
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 65,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_63"
+            ],
+            "hs": [
+              2,
+              64
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 65,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_59"
+            ],
+            "hs": [
+              8,
+              60
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 65,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_57"
+            ],
+            "hs": [
+              18,
+              58
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 66,
+        "det_C": -57,
+        "rem_deg": 60,
+        "phi_factors": [
+          {
+            "d": 3,
+            "mult": 1,
+            "dim": 2,
+            "zero_nodes": [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28,
+              31,
+              34,
+              37,
+              40,
+              43,
+              46,
+              49,
+              52,
+              55,
+              58,
+              61,
+              64
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 12,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              7,
+              19,
+              31,
+              43,
+              55
+            ],
+            "has_L": true,
+            "has_f": true
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 66,
+            "deleted_node": 7,
+            "components": [
+              "E_6",
+              "A_59"
+            ],
+            "hs": [
+              12,
+              60
+            ],
+            "common_phis": [
+              3,
+              12
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 67,
+        "det_C": -58,
+        "rem_deg": 66,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              52,
+              54,
+              56,
+              58,
+              60,
+              62,
+              64,
+              66
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 67,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_65"
+            ],
+            "hs": [
+              2,
+              66
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 67,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_61"
+            ],
+            "hs": [
+              8,
+              62
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 67,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_59"
+            ],
+            "hs": [
+              18,
+              60
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 68,
+        "det_C": -59,
+        "rem_deg": 60,
+        "phi_factors": [
+          {
+            "d": 30,
+            "mult": 1,
+            "dim": 8,
+            "zero_nodes": [
+              9,
+              39
+            ],
+            "has_L": true,
+            "has_f": true
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 68,
+            "deleted_node": 9,
+            "components": [
+              "E_8",
+              "A_59"
+            ],
+            "hs": [
+              30,
+              60
+            ],
+            "common_phis": [
+              30
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 69,
+        "det_C": -60,
+        "rem_deg": 58,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              52,
+              54,
+              56,
+              58,
+              60,
+              62,
+              64,
+              66,
+              68
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 3,
+            "mult": 1,
+            "dim": 2,
+            "zero_nodes": [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28,
+              31,
+              34,
+              37,
+              40,
+              43,
+              46,
+              49,
+              52,
+              55,
+              58,
+              61,
+              64,
+              67
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 5,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              35,
+              40,
+              45,
+              50,
+              55,
+              60,
+              65
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 8,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              6,
+              14,
+              22,
+              30,
+              38,
+              46,
+              54,
+              62
+            ],
+            "has_L": true,
+            "has_f": true
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 69,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_67"
+            ],
+            "hs": [
+              2,
+              68
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 69,
+            "deleted_node": 5,
+            "components": [
+              "A_4",
+              "A_64"
+            ],
+            "hs": [
+              5,
+              65
+            ],
+            "common_phis": [
+              5
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 69,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_63"
+            ],
+            "hs": [
+              8,
+              64
+            ],
+            "common_phis": [
+              2,
+              8
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 69,
+            "deleted_node": 7,
+            "components": [
+              "E_6",
+              "A_62"
+            ],
+            "hs": [
+              12,
+              63
+            ],
+            "common_phis": [
+              3
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 69,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_61"
+            ],
+            "hs": [
+              18,
+              62
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 70,
+        "det_C": -61,
+        "rem_deg": 70,
+        "phi_factors": [],
+        "exact_h_1node": [],
+        "shared_phi_1node": []
+      },
+      {
+        "N": 71,
+        "det_C": -62,
+        "rem_deg": 70,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              52,
+              54,
+              56,
+              58,
+              60,
+              62,
+              64,
+              66,
+              68,
+              70
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 71,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_69"
+            ],
+            "hs": [
+              2,
+              70
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 71,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_65"
+            ],
+            "hs": [
+              8,
+              66
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 71,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_63"
+            ],
+            "hs": [
+              18,
+              64
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 72,
+        "det_C": -63,
+        "rem_deg": 70,
+        "phi_factors": [
+          {
+            "d": 3,
+            "mult": 1,
+            "dim": 2,
+            "zero_nodes": [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28,
+              31,
+              34,
+              37,
+              40,
+              43,
+              46,
+              49,
+              52,
+              55,
+              58,
+              61,
+              64,
+              67,
+              70
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 72,
+            "deleted_node": 7,
+            "components": [
+              "E_6",
+              "A_65"
+            ],
+            "hs": [
+              12,
+              66
+            ],
+            "common_phis": [
+              3
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 73,
+        "det_C": -64,
+        "rem_deg": 72,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              52,
+              54,
+              56,
+              58,
+              60,
+              62,
+              64,
+              66,
+              68,
+              70,
+              72
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 73,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_71"
+            ],
+            "hs": [
+              2,
+              72
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 73,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_67"
+            ],
+            "hs": [
+              8,
+              68
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 73,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_65"
+            ],
+            "hs": [
+              18,
+              66
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 74,
+        "det_C": -65,
+        "rem_deg": 70,
+        "phi_factors": [
+          {
+            "d": 5,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              35,
+              40,
+              45,
+              50,
+              55,
+              60,
+              65,
+              70
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 74,
+            "deleted_node": 5,
+            "components": [
+              "A_4",
+              "A_69"
+            ],
+            "hs": [
+              5,
+              70
+            ],
+            "common_phis": [
+              5
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 75,
+        "det_C": -66,
+        "rem_deg": 72,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              52,
+              54,
+              56,
+              58,
+              60,
+              62,
+              64,
+              66,
+              68,
+              70,
+              72,
+              74
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 3,
+            "mult": 1,
+            "dim": 2,
+            "zero_nodes": [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28,
+              31,
+              34,
+              37,
+              40,
+              43,
+              46,
+              49,
+              52,
+              55,
+              58,
+              61,
+              64,
+              67,
+              70,
+              73
+            ],
+            "has_L": false,
+            "has_f": false
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 75,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_73"
+            ],
+            "hs": [
+              2,
+              74
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 75,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_69"
+            ],
+            "hs": [
+              8,
+              70
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 75,
+            "deleted_node": 7,
+            "components": [
+              "E_6",
+              "A_68"
+            ],
+            "hs": [
+              12,
+              69
+            ],
+            "common_phis": [
+              3
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 75,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_67"
+            ],
+            "hs": [
+              18,
+              68
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 76,
+        "det_C": -67,
+        "rem_deg": 76,
+        "phi_factors": [],
+        "exact_h_1node": [],
+        "shared_phi_1node": []
+      },
+      {
+        "N": 77,
+        "det_C": -68,
+        "rem_deg": 72,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              52,
+              54,
+              56,
+              58,
+              60,
+              62,
+              64,
+              66,
+              68,
+              70,
+              72,
+              74,
+              76
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 8,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              6,
+              14,
+              22,
+              30,
+              38,
+              46,
+              54,
+              62,
+              70
+            ],
+            "has_L": true,
+            "has_f": true
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 77,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_75"
+            ],
+            "hs": [
+              2,
+              76
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 77,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_71"
+            ],
+            "hs": [
+              8,
+              72
+            ],
+            "common_phis": [
+              2,
+              8
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 77,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_69"
+            ],
+            "hs": [
+              18,
+              70
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 78,
+        "det_C": -69,
+        "rem_deg": 72,
+        "phi_factors": [
+          {
+            "d": 3,
+            "mult": 1,
+            "dim": 2,
+            "zero_nodes": [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28,
+              31,
+              34,
+              37,
+              40,
+              43,
+              46,
+              49,
+              52,
+              55,
+              58,
+              61,
+              64,
+              67,
+              70,
+              73,
+              76
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 12,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              7,
+              19,
+              31,
+              43,
+              55,
+              67
+            ],
+            "has_L": true,
+            "has_f": true
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 78,
+            "deleted_node": 7,
+            "components": [
+              "E_6",
+              "A_71"
+            ],
+            "hs": [
+              12,
+              72
+            ],
+            "common_phis": [
+              3,
+              12
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 79,
+        "det_C": -70,
+        "rem_deg": 68,
+        "phi_factors": [
+          {
+            "d": 2,
+            "mult": 1,
+            "dim": 1,
+            "zero_nodes": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              52,
+              54,
+              56,
+              58,
+              60,
+              62,
+              64,
+              66,
+              68,
+              70,
+              72,
+              74,
+              76,
+              78
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 5,
+            "mult": 1,
+            "dim": 4,
+            "zero_nodes": [
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              35,
+              40,
+              45,
+              50,
+              55,
+              60,
+              65,
+              70,
+              75
+            ],
+            "has_L": false,
+            "has_f": false
+          },
+          {
+            "d": 18,
+            "mult": 1,
+            "dim": 6,
+            "zero_nodes": [
+              8,
+              26,
+              44,
+              62
+            ],
+            "has_L": true,
+            "has_f": true
+          }
+        ],
+        "exact_h_1node": [],
+        "shared_phi_1node": [
+          {
+            "N": 79,
+            "deleted_node": 3,
+            "components": [
+              "A_1",
+              "A_77"
+            ],
+            "hs": [
+              2,
+              78
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 79,
+            "deleted_node": 5,
+            "components": [
+              "A_4",
+              "A_74"
+            ],
+            "hs": [
+              5,
+              75
+            ],
+            "common_phis": [
+              5
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 79,
+            "deleted_node": 6,
+            "components": [
+              "D_5",
+              "A_73"
+            ],
+            "hs": [
+              8,
+              74
+            ],
+            "common_phis": [
+              2
+            ],
+            "node10_active": true
+          },
+          {
+            "N": 79,
+            "deleted_node": 8,
+            "components": [
+              "E_7",
+              "A_71"
+            ],
+            "hs": [
+              18,
+              72
+            ],
+            "common_phis": [
+              2,
+              18
+            ],
+            "node10_active": true
+          }
+        ]
+      },
+      {
+        "N": 80,
+        "det_C": -71,
+        "rem_deg": 80,
+        "phi_factors": [],
+        "exact_h_1node": [],
+        "shared_phi_1node": []
+      }
+    ],
+    "N_records_8_40_summary": [
+      {
+        "N": 8,
+        "rem_deg": 0,
+        "ds": [
+          [
+            30,
+            1,
+            [],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 9,
+        "rem_deg": 0,
+        "ds": [
+          [
+            1,
+            2,
+            [],
+            false
+          ],
+          [
+            2,
+            1,
+            [
+              1,
+              3,
+              4,
+              6,
+              8
+            ],
+            false
+          ],
+          [
+            3,
+            1,
+            [
+              2,
+              4,
+              7
+            ],
+            false
+          ],
+          [
+            5,
+            1,
+            [
+              5
+            ],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 10,
+        "rem_deg": 10,
+        "ds": []
+      },
+      {
+        "N": 11,
+        "rem_deg": 10,
+        "ds": [
+          [
+            2,
+            1,
+            [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10
+            ],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 12,
+        "rem_deg": 10,
+        "ds": [
+          [
+            3,
+            1,
+            [
+              2,
+              4,
+              7,
+              10
+            ],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 13,
+        "rem_deg": 8,
+        "ds": [
+          [
+            2,
+            1,
+            [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            false
+          ],
+          [
+            8,
+            1,
+            [
+              6
+            ],
+            true
+          ]
+        ]
+      },
+      {
+        "N": 14,
+        "rem_deg": 10,
+        "ds": [
+          [
+            5,
+            1,
+            [
+              5,
+              10
+            ],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 15,
+        "rem_deg": 12,
+        "ds": [
+          [
+            2,
+            1,
+            [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ],
+            false
+          ],
+          [
+            3,
+            1,
+            [
+              2,
+              4,
+              7,
+              10,
+              13
+            ],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 16,
+        "rem_deg": 16,
+        "ds": []
+      },
+      {
+        "N": 17,
+        "rem_deg": 16,
+        "ds": [
+          [
+            2,
+            1,
+            [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16
+            ],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 18,
+        "rem_deg": 12,
+        "ds": [
+          [
+            3,
+            1,
+            [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16
+            ],
+            false
+          ],
+          [
+            12,
+            1,
+            [
+              7
+            ],
+            true
+          ]
+        ]
+      },
+      {
+        "N": 19,
+        "rem_deg": 14,
+        "ds": [
+          [
+            2,
+            1,
+            [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18
+            ],
+            false
+          ],
+          [
+            5,
+            1,
+            [
+              5,
+              10,
+              15
+            ],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 20,
+        "rem_deg": 20,
+        "ds": []
+      },
+      {
+        "N": 21,
+        "rem_deg": 14,
+        "ds": [
+          [
+            2,
+            1,
+            [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20
+            ],
+            false
+          ],
+          [
+            3,
+            1,
+            [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19
+            ],
+            false
+          ],
+          [
+            8,
+            1,
+            [
+              6,
+              14
+            ],
+            true
+          ]
+        ]
+      },
+      {
+        "N": 22,
+        "rem_deg": 22,
+        "ds": []
+      },
+      {
+        "N": 23,
+        "rem_deg": 22,
+        "ds": [
+          [
+            2,
+            1,
+            [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22
+            ],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 24,
+        "rem_deg": 18,
+        "ds": [
+          [
+            3,
+            1,
+            [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22
+            ],
+            false
+          ],
+          [
+            5,
+            1,
+            [
+              5,
+              10,
+              15,
+              20
+            ],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 25,
+        "rem_deg": 18,
+        "ds": [
+          [
+            2,
+            1,
+            [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24
+            ],
+            false
+          ],
+          [
+            18,
+            1,
+            [
+              8
+            ],
+            true
+          ]
+        ]
+      },
+      {
+        "N": 26,
+        "rem_deg": 26,
+        "ds": []
+      },
+      {
+        "N": 27,
+        "rem_deg": 24,
+        "ds": [
+          [
+            2,
+            1,
+            [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26
+            ],
+            false
+          ],
+          [
+            3,
+            1,
+            [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25
+            ],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 28,
+        "rem_deg": 28,
+        "ds": []
+      },
+      {
+        "N": 29,
+        "rem_deg": 20,
+        "ds": [
+          [
+            2,
+            1,
+            [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28
+            ],
+            false
+          ],
+          [
+            5,
+            1,
+            [
+              5,
+              10,
+              15,
+              20,
+              25
+            ],
+            false
+          ],
+          [
+            8,
+            1,
+            [
+              6,
+              14,
+              22
+            ],
+            true
+          ]
+        ]
+      },
+      {
+        "N": 30,
+        "rem_deg": 24,
+        "ds": [
+          [
+            3,
+            1,
+            [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28
+            ],
+            false
+          ],
+          [
+            12,
+            1,
+            [
+              7,
+              19
+            ],
+            true
+          ]
+        ]
+      },
+      {
+        "N": 31,
+        "rem_deg": 30,
+        "ds": [
+          [
+            2,
+            1,
+            [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30
+            ],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 32,
+        "rem_deg": 32,
+        "ds": []
+      },
+      {
+        "N": 33,
+        "rem_deg": 30,
+        "ds": [
+          [
+            2,
+            1,
+            [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32
+            ],
+            false
+          ],
+          [
+            3,
+            1,
+            [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28,
+              31
+            ],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 34,
+        "rem_deg": 30,
+        "ds": [
+          [
+            5,
+            1,
+            [
+              5,
+              10,
+              15,
+              20,
+              25,
+              30
+            ],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 35,
+        "rem_deg": 34,
+        "ds": [
+          [
+            2,
+            1,
+            [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34
+            ],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 36,
+        "rem_deg": 34,
+        "ds": [
+          [
+            3,
+            1,
+            [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28,
+              31,
+              34
+            ],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 37,
+        "rem_deg": 32,
+        "ds": [
+          [
+            2,
+            1,
+            [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36
+            ],
+            false
+          ],
+          [
+            8,
+            1,
+            [
+              6,
+              14,
+              22,
+              30
+            ],
+            true
+          ]
+        ]
+      },
+      {
+        "N": 38,
+        "rem_deg": 30,
+        "ds": [
+          [
+            30,
+            1,
+            [
+              9
+            ],
+            true
+          ]
+        ]
+      },
+      {
+        "N": 39,
+        "rem_deg": 32,
+        "ds": [
+          [
+            2,
+            1,
+            [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38
+            ],
+            false
+          ],
+          [
+            3,
+            1,
+            [
+              2,
+              4,
+              7,
+              10,
+              13,
+              16,
+              19,
+              22,
+              25,
+              28,
+              31,
+              34,
+              37
+            ],
+            false
+          ],
+          [
+            5,
+            1,
+            [
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              35
+            ],
+            false
+          ]
+        ]
+      },
+      {
+        "N": 40,
+        "rem_deg": 40,
+        "ds": []
+      }
+    ]
+  },
+  "part2": {
+    "total_orientations": 4096,
+    "max_flip_dist": 38,
+    "s6_nontrivial_flips": 0,
+    "edge_pairs": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        13,
+        12
+      ]
+    ],
+    "distinct_240_root_proj_vectors": 96,
+    "distinct_240_root_proj_multisets": 1,
+    "distinct_240_zero_sets": 70,
+    "distinct_zero_species_triples": 20,
+    "zero_species_triples_top": [
+      [
+        [
+          "nu^c",
+          "e^c",
+          "d"
+        ],
+        32,
+        512
+      ],
+      [
+        [
+          "nu^c",
+          "e^c",
+          "u"
+        ],
+        32,
+        512
+      ],
+      [
+        [
+          "e^c",
+          "nu^c",
+          "d"
+        ],
+        16,
+        256
+      ],
+      [
+        [
+          "e^c",
+          "nu^c",
+          "u"
+        ],
+        16,
+        256
+      ],
+      [
+        [
+          "nu^c",
+          "d",
+          "e^c"
+        ],
+        16,
+        256
+      ],
+      [
+        [
+          "nu^c",
+          "d",
+          "u^c"
+        ],
+        16,
+        256
+      ],
+      [
+        [
+          "nu^c",
+          "u",
+          "e^c"
+        ],
+        16,
+        256
+      ],
+      [
+        [
+          "nu^c",
+          "u",
+          "u^c"
+        ],
+        16,
+        256
+      ],
+      [
+        [
+          "d",
+          "nu^c",
+          "e^c"
+        ],
+        8,
+        128
+      ],
+      [
+        [
+          "d",
+          "nu^c",
+          "u^c"
+        ],
+        8,
+        128
+      ],
+      [
+        [
+          "d",
+          "u^c",
+          "e"
+        ],
+        8,
+        128
+      ],
+      [
+        [
+          "d",
+          "u^c",
+          "nu^c"
+        ],
+        8,
+        128
+      ],
+      [
+        [
+          "e^c",
+          "d",
+          "d^c"
+        ],
+        8,
+        128
+      ],
+      [
+        [
+          "e^c",
+          "d",
+          "nu^c"
+        ],
+        8,
+        128
+      ],
+      [
+        [
+          "e^c",
+          "u",
+          "d^c"
+        ],
+        8,
+        128
+      ],
+      [
+        [
+          "e^c",
+          "u",
+          "nu^c"
+        ],
+        8,
+        128
+      ],
+      [
+        [
+          "u",
+          "nu^c",
+          "e^c"
+        ],
+        8,
+        128
+      ],
+      [
+        [
+          "u",
+          "nu^c",
+          "u^c"
+        ],
+        8,
+        128
+      ],
+      [
+        [
+          "u",
+          "u^c",
+          "nu"
+        ],
+        8,
+        128
+      ],
+      [
+        [
+          "u",
+          "u^c",
+          "nu^c"
+        ],
+        8,
+        128
+      ]
+    ],
+    "per_copy_ql_invariant": [
+      [
+        "16/21",
+        "4/7"
+      ],
+      [
+        "16/21",
+        "4/7"
+      ],
+      [
+        "16/21",
+        "4/7"
+      ],
+      [
+        "34/21",
+        "10/7"
+      ]
+    ],
+    "pooled_ql_lr_ud_invariant": [
+      "41/42",
+      "11/14",
+      "13/14",
+      "13/14",
+      "13/14",
+      "13/14"
+    ],
+    "zero_nodes_counts": {
+      "[6]": 4096
+    },
+    "zero_nodes_bits45": {
+      "[6]": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "dist_vs_Torbit_mismatch": 0,
+    "split_dist_counts": {
+      "3 + 1": 4096
+    },
+    "split_groups_counts": {
+      "3 + 1 ((1, 2, 3), (4,))": 4096
+    },
+    "split_mean_counts": {
+      "3 + 1 ((1, 2, 3), (4,))": 4096
+    },
+    "split_T_orbit_counts": {
+      "3 + 1 ((1, 2, 3), (4,))": 4096
+    },
+    "depends_only_on_e9": true,
+    "depends_only_on_bits_4_7": true,
+    "bit_analysis": {
+      "3 + 1 ((1, 2, 3), (4,))": {
+        "e9_count": 256,
+        "e13_count": 4096,
+        "const_bits": {},
+        "distinct_bits_0_3": 16,
+        "bits_4_7_set": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "zeros_by_copy_dist": {
+          "[1, 1, 1, 0]": 256
+        },
+        "zeros_240_dist": {
+          "6": 256
+        },
+        "means_dist": {
+          "['5/7', '5/7', '5/7', '11/7']": 256
+        }
+      }
+    },
+    "b47_table": [
+      {
+        "bits_4_7": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "e9_count": 16,
+        "e13_count": 256,
+        "split_str": "3 + 1",
+        "groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "torb_groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "zeros_by_copy": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zeros_240": 6,
+        "means": [
+          "5/7",
+          "5/7",
+          "5/7",
+          "11/7"
+        ],
+        "all_same_means_in_b47": true,
+        "all_same_z240_in_b47": true
+      },
+      {
+        "bits_4_7": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "e9_count": 16,
+        "e13_count": 256,
+        "split_str": "3 + 1",
+        "groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "torb_groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "zeros_by_copy": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zeros_240": 6,
+        "means": [
+          "5/7",
+          "5/7",
+          "5/7",
+          "11/7"
+        ],
+        "all_same_means_in_b47": true,
+        "all_same_z240_in_b47": true
+      },
+      {
+        "bits_4_7": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "e9_count": 16,
+        "e13_count": 256,
+        "split_str": "3 + 1",
+        "groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "torb_groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "zeros_by_copy": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zeros_240": 6,
+        "means": [
+          "5/7",
+          "5/7",
+          "5/7",
+          "11/7"
+        ],
+        "all_same_means_in_b47": true,
+        "all_same_z240_in_b47": true
+      },
+      {
+        "bits_4_7": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "e9_count": 16,
+        "e13_count": 256,
+        "split_str": "3 + 1",
+        "groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "torb_groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "zeros_by_copy": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zeros_240": 6,
+        "means": [
+          "5/7",
+          "5/7",
+          "5/7",
+          "11/7"
+        ],
+        "all_same_means_in_b47": true,
+        "all_same_z240_in_b47": true
+      },
+      {
+        "bits_4_7": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "e9_count": 16,
+        "e13_count": 256,
+        "split_str": "3 + 1",
+        "groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "torb_groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "zeros_by_copy": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zeros_240": 6,
+        "means": [
+          "5/7",
+          "5/7",
+          "5/7",
+          "11/7"
+        ],
+        "all_same_means_in_b47": true,
+        "all_same_z240_in_b47": true
+      },
+      {
+        "bits_4_7": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "e9_count": 16,
+        "e13_count": 256,
+        "split_str": "3 + 1",
+        "groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "torb_groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "zeros_by_copy": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zeros_240": 6,
+        "means": [
+          "5/7",
+          "5/7",
+          "5/7",
+          "11/7"
+        ],
+        "all_same_means_in_b47": true,
+        "all_same_z240_in_b47": true
+      },
+      {
+        "bits_4_7": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "e9_count": 16,
+        "e13_count": 256,
+        "split_str": "3 + 1",
+        "groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "torb_groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "zeros_by_copy": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zeros_240": 6,
+        "means": [
+          "5/7",
+          "5/7",
+          "5/7",
+          "11/7"
+        ],
+        "all_same_means_in_b47": true,
+        "all_same_z240_in_b47": true
+      },
+      {
+        "bits_4_7": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "e9_count": 16,
+        "e13_count": 256,
+        "split_str": "3 + 1",
+        "groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "torb_groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "zeros_by_copy": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zeros_240": 6,
+        "means": [
+          "5/7",
+          "5/7",
+          "5/7",
+          "11/7"
+        ],
+        "all_same_means_in_b47": true,
+        "all_same_z240_in_b47": true
+      },
+      {
+        "bits_4_7": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "e9_count": 16,
+        "e13_count": 256,
+        "split_str": "3 + 1",
+        "groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "torb_groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "zeros_by_copy": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zeros_240": 6,
+        "means": [
+          "5/7",
+          "5/7",
+          "5/7",
+          "11/7"
+        ],
+        "all_same_means_in_b47": true,
+        "all_same_z240_in_b47": true
+      },
+      {
+        "bits_4_7": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "e9_count": 16,
+        "e13_count": 256,
+        "split_str": "3 + 1",
+        "groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "torb_groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "zeros_by_copy": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zeros_240": 6,
+        "means": [
+          "5/7",
+          "5/7",
+          "5/7",
+          "11/7"
+        ],
+        "all_same_means_in_b47": true,
+        "all_same_z240_in_b47": true
+      },
+      {
+        "bits_4_7": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "e9_count": 16,
+        "e13_count": 256,
+        "split_str": "3 + 1",
+        "groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "torb_groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "zeros_by_copy": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zeros_240": 6,
+        "means": [
+          "5/7",
+          "5/7",
+          "5/7",
+          "11/7"
+        ],
+        "all_same_means_in_b47": true,
+        "all_same_z240_in_b47": true
+      },
+      {
+        "bits_4_7": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "e9_count": 16,
+        "e13_count": 256,
+        "split_str": "3 + 1",
+        "groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "torb_groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "zeros_by_copy": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zeros_240": 6,
+        "means": [
+          "5/7",
+          "5/7",
+          "5/7",
+          "11/7"
+        ],
+        "all_same_means_in_b47": true,
+        "all_same_z240_in_b47": true
+      },
+      {
+        "bits_4_7": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "e9_count": 16,
+        "e13_count": 256,
+        "split_str": "3 + 1",
+        "groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "torb_groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "zeros_by_copy": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zeros_240": 6,
+        "means": [
+          "5/7",
+          "5/7",
+          "5/7",
+          "11/7"
+        ],
+        "all_same_means_in_b47": true,
+        "all_same_z240_in_b47": true
+      },
+      {
+        "bits_4_7": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "e9_count": 16,
+        "e13_count": 256,
+        "split_str": "3 + 1",
+        "groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "torb_groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "zeros_by_copy": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zeros_240": 6,
+        "means": [
+          "5/7",
+          "5/7",
+          "5/7",
+          "11/7"
+        ],
+        "all_same_means_in_b47": true,
+        "all_same_z240_in_b47": true
+      },
+      {
+        "bits_4_7": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "e9_count": 16,
+        "e13_count": 256,
+        "split_str": "3 + 1",
+        "groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "torb_groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "zeros_by_copy": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zeros_240": 6,
+        "means": [
+          "5/7",
+          "5/7",
+          "5/7",
+          "11/7"
+        ],
+        "all_same_means_in_b47": true,
+        "all_same_z240_in_b47": true
+      },
+      {
+        "bits_4_7": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "e9_count": 16,
+        "e13_count": 256,
+        "split_str": "3 + 1",
+        "groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "torb_groups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "zeros_by_copy": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zeros_240": 6,
+        "means": [
+          "5/7",
+          "5/7",
+          "5/7",
+          "11/7"
+        ],
+        "all_same_means_in_b47": true,
+        "all_same_z240_in_b47": true
+      }
+    ]
+  }
+}

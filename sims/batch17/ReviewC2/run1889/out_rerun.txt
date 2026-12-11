@@ -1,0 +1,73 @@
+== 0. point particle: Hamilton's equations of N(y) w_e(q) against v^2 = 1 - sin^2 m / sin^2(m N0/N)
+M=   20 m=0.1: rmax=1.144  max|v2_Hamilton - v2_lattice law|=1.46e-05 (finite-difference of record spacing)  max|v2_Hamilton - Einstein|=7.72e-04  v2_lat/v2_Ein at rmax=0.99666
+M=   20 m=0.3: rmax=1.122  max|v2_Hamilton - v2_lattice law|=1.38e-05 (finite-difference of record spacing)  max|v2_Hamilton - Einstein|=6.24e-03  v2_lat/v2_Ein at rmax=0.96968
+M=   20 m=0.6: rmax=1.078  max|v2_Hamilton - v2_lattice law|=6.82e-06 (finite-difference of record spacing)  max|v2_Hamilton - Einstein|=1.73e-02  v2_lat/v2_Ein at rmax=0.87554
+M=   20 m=1.0: rmax=1.033  max|v2_Hamilton - v2_lattice law|=7.36e-07 (finite-difference of record spacing)  max|v2_Hamilton - Einstein|=2.26e-02  v2_lat/v2_Ein at rmax=0.63689
+M=  200 m=0.1: rmax=4.213  max|v2_Hamilton - v2_lattice law|=2.52e-05 (finite-difference of record spacing)  max|v2_Hamilton - Einstein|=3.23e-03  v2_lat/v2_Ein at rmax=0.99655
+M=  200 m=0.3: rmax=4.013  max|v2_Hamilton - v2_lattice law|=2.14e-05 (finite-difference of record spacing)  max|v2_Hamilton - Einstein|=3.81e-02  v2_lat/v2_Ein at rmax=0.95934
+M=  200 m=0.6: rmax=3.292  max|v2_Hamilton - v2_lattice law|=3.24e-05 (finite-difference of record spacing)  max|v2_Hamilton - Einstein|=2.85e-01  v2_lat/v2_Ein at rmax=0.68603
+M=  200 m=1.0: rmax=1.979  max|v2_Hamilton - v2_lattice law|=2.05e-05 (finite-difference of record spacing)  max|v2_Hamilton - Einstein|=5.85e-01  v2_lat/v2_Ein at rmax=0.21456
+M=  800 m=0.1: rmax=1.847  max|v2_Hamilton - v2_lattice law|=3.27e-06 (finite-difference of record spacing)  max|v2_Hamilton - Einstein|=2.37e-03  v2_lat/v2_Ein at rmax=0.99665
+M=  800 m=0.3: rmax=1.821  max|v2_Hamilton - v2_lattice law|=3.09e-06 (finite-difference of record spacing)  max|v2_Hamilton - Einstein|=2.20e-02  v2_lat/v2_Ein at rmax=0.96851
+M=  800 m=0.6: rmax=1.728  max|v2_Hamilton - v2_lattice law|=2.53e-06 (finite-difference of record spacing)  max|v2_Hamilton - Einstein|=9.54e-02  v2_lat/v2_Ein at rmax=0.85656
+M=  800 m=1.0: rmax=1.491  max|v2_Hamilton - v2_lattice law|=1.43e-06 (finite-difference of record spacing)  max|v2_Hamilton - Einstein|=2.63e-01  v2_lat/v2_Ein at rmax=0.52245
+== 1. the fall of a packet from rest, 1D walk, three fields (weak u0=0.02, u0=0.2, strong u0=0.8)
+strong case: point reaches r=3 at t = 5810.0
+-- weak: M=20 x0=500.0 u0=0.020 N0=0.9605 m=0.3 sigma=40 T=2000  (r_final=1.027, 4s)
+   |E(t)-E(0)|max=1.40e-13  E2 rel drift=4.86e-13  norm=1.000000000000
+   t      r=N0/N   v_walk   v_ens   v_lat   v_Ein  | v2walk-v2lat  v2walk-v2Ein | meff(walk) meff(ens)
+     330  1.0003  0.02412 0.02408 0.02541 0.02580 | -6.35e-05  -8.35e-05 | 0.30026 0.30026
+     660  1.0014  0.04903 0.04893 0.05174 0.05254 | -2.73e-04  -3.56e-04 | 0.30029 0.30029
+     990  1.0033  0.07566 0.07550 0.08017 0.08141 | -7.04e-04  -9.04e-04 | 0.30035 0.30035
+    1320  1.0066  0.10540 0.10516 0.11258 0.11432 | -1.57e-03  -1.96e-03 | 0.30047 0.30047
+    1650  1.0123  0.14070 0.14036 0.15310 0.15547 | -3.64e-03  -4.37e-03 | 0.30075 0.30074
+    1980  1.0252  0.18622 0.18569 0.21690 0.22026 | -1.24e-02  -1.38e-02 | 0.30166 0.30131
+   max over t: |v2-v2_lat|=1.24e-02 |v2-v2_Ein|=1.38e-02 |v2_walk-v2_ens|=2.01e-04; displacement walk/ens-1=2.27e-03, ens/point-1=3.50e-02; meff max dev walk=1.77e-03 ens=1.31e-03; CDF at -2..+2 sigma max diff=2.76e-02
+-- mid: M=200 x0=500.0 u0=0.200 N0=0.6659 m=0.3 sigma=40 T=1500  (r_final=1.245, 3s)
+   |E(t)-E(0)|max=2.94e-14  E2 rel drift=1.47e-13  norm=1.000000000000
+   t      r=N0/N   v_walk   v_ens   v_lat   v_Ein  | v2walk-v2lat  v2walk-v2Ein | meff(walk) meff(ens)
+     250  1.0046  0.09361 0.09352 0.09428 0.09574 | -1.27e-04  -4.04e-04 | 0.30026 0.30026
+     490  1.0183  0.18429 0.18412 0.18568 0.18855 | -5.13e-04  -1.59e-03 | 0.30027 0.30027
+     740  1.0439  0.28031 0.28005 0.28256 0.28693 | -1.27e-03  -3.76e-03 | 0.30028 0.30028
+     980  1.0827  0.37423 0.37390 0.37751 0.38335 | -2.46e-03  -6.91e-03 | 0.30026 0.30026
+    1230  1.1438  0.47340 0.47300 0.47797 0.48539 | -4.35e-03  -1.15e-02 | 0.30010 0.30011
+    1480  1.2354  0.57217 0.57173 0.57820 0.58722 | -6.95e-03  -1.75e-02 | 0.29957 0.29958
+   max over t: |v2-v2_lat|=6.95e-03 |v2-v2_Ein|=1.75e-02 |v2_walk-v2_ens|=5.03e-04; displacement walk/ens-1=3.86e-04, ens/point-1=-6.50e-03; meff max dev walk=5.00e-04 ens=4.97e-04; CDF at -2..+2 sigma max diff=3.70e-02
+-- strong: M=800 x0=500.0 u0=0.800 N0=0.1109 m=0.3 sigma=40 T=5810.0  (r_final=2.995, 10s)
+   |E(t)-E(0)|max=1.90e-14  E2 rel drift=5.68e-13  norm=0.999999999999
+   t      r=N0/N   v_walk   v_ens   v_lat   v_Ein  | v2walk-v2lat  v2walk-v2Ein | meff(walk) meff(ens)
+     970  1.0425  0.27801 0.27799 0.27846 0.28277 | -2.53e-04  -2.67e-03 | 0.30019 0.30019
+    1930  1.1727  0.51363 0.51360 0.51430 0.52230 | -6.92e-04  -8.98e-03 | 0.30000 0.30000
+    2890  1.4029  0.68984 0.68982 0.69048 0.70134 | -8.85e-04  -1.60e-02 | 0.29956 0.29956
+    3860  1.7589  0.80916 0.80915 0.80965 0.82265 | -7.84e-04  -2.20e-02 | 0.29868 0.29868
+    4820  2.2652  0.88222 0.88221 0.88254 0.89728 | -5.70e-04  -2.68e-02 | 0.29686 0.29687
+    5790  2.9777  0.92508 0.92507 0.92528 0.94192 | -3.77e-04  -3.15e-02 | 0.29260 0.29260
+   max over t: |v2-v2_lat|=8.74e-04 |v2-v2_Ein|=1.47e-02 |v2_walk-v2_ens|=3.15e-05; displacement walk/ens-1=-1.38e-03, ens/point-1=-1.05e-03; meff max dev walk=7.55e-03 ens=7.54e-03; CDF at -2..+2 sigma max diff=2.98e-02
+== 2. sweeps on the mid field (u0 = 0.2): packet width sigma and mass angle m
+ sigma | max|v2-v2lat| | max|v2-v2Ein| | max|v2w-v2ens| | disp w/ens-1 | ens/point-1 | meff max dev | CDF diff
+    20 | 1.50e-02 | 2.54e-02 | 4.86e-04 | +3.8e-04 | -1.8e-02 | 1.07e-03 | 4.1e-02
+    40 | 6.95e-03 | 1.75e-02 | 5.03e-04 | +3.9e-04 | -6.5e-03 | 5.00e-04 | 3.7e-02
+    80 | 1.37e-02 | 2.43e-02 | 4.83e-04 | +3.7e-04 | -9.3e-03 | 1.95e-03 | 3.2e-02
+   160 | 2.73e-02 | 3.47e-02 | 1.99e-04 | +2.5e-05 | -3.5e-02 | 9.53e-03 | 2.9e-02
+   m  | max|v2-v2lat| | max|v2-v2Ein| | max|v2w-v2ens| | disp w/ens-1 | rfinal | v2lat/v2Ein-1 at end
+  0.1 | 3.58e-02 | 3.70e-02 | 4.69e-04 | +3.7e-04 | 1.253 | -3.339e-03
+  0.3 | 6.95e-03 | 1.75e-02 | 5.03e-04 | +3.9e-04 | 1.245 | -3.047e-02
+  0.6 | 3.30e-03 | 4.28e-02 | 4.22e-04 | +4.1e-04 | 1.212 | -1.272e-01
+  1.0 | 1.33e-03 | 8.63e-02 | 2.15e-04 | +4.6e-04 | 1.139 | -3.813e-01
+== 3. the far frequency: steady rule (E conserved) against a rule that changes in time (control)
+ steady: max|<H>(t)-<H>(0)| over 1500 ticks = 2.94e-14; clock varying in time by 20%: 2.20e-02  (<H> = 0.199938)
+== 4a. light in the 1D walk (m=0): coordinate speed
+ max |(dy/dt)/N - 1| = 2.15e-05; max |(dx/dt)/(N/psi^2) - 1| = 5.67e-06  (the packet's spread makes the packet-average N differ from N at the centre)
+== 4b. light bending (3D rays on the lattice shell, m=0), impact b along y, ray along x
+ k0=0.02: deflection = 8.004333e-04 rad;  /(4M/b) = 1.00054 (Einstein 1; Newton 0.5);  (k/2)cot(k/2) = 0.99997
+ k0=0.50: deflection = 7.837087e-04 rad;  /(4M/b) = 0.97964 (Einstein 1; Newton 0.5);  (k/2)cot(k/2) = 0.97908
+ k0=1.00: deflection = 7.325967e-04 rad;  /(4M/b) = 0.91575 (Einstein 1; Newton 0.5);  (k/2)cot(k/2) = 0.91524
+ k0=1.50: deflection = 6.443867e-04 rad;  /(4M/b) = 0.80548 (Einstein 1; Newton 0.5);  (k/2)cot(k/2) = 0.80507
+ k0=2.00: deflection = 5.139119e-04 rad;  /(4M/b) = 0.64239 (Einstein 1; Newton 0.5);  (k/2)cot(k/2) = 0.64209
+ ratio of the angle to the small-k angle: 1.00000, 0.97911, 0.91525, 0.80505, 0.64204
+== 5. 3D BCC combined step: radial fall from rest, point and Wigner ensemble (6D Sobol, 2^14 rays), m=0.3
+ M=40 (u0=0.20) axis: point rmax=2.93: max|v2-law|=2.1e-04, max|v2-Ein|=3.1e-02, law/Ein at rmax=0.9652; ensemble (sigma=25 cube sides, r<1.5): max|v2-law|=3.6e-02, displacement ens/point-1=-6.1e-02
+ M=40 (u0=0.20) diag: point rmax=2.84: max|v2-law|=1.6e-04, max|v2-Ein|=2.3e-01, law/Ein at rmax=0.7380; ensemble (sigma=25 cube sides, r<1.5): max|v2-law|=3.2e-02, displacement ens/point-1=-5.8e-02
+ M=160 (u0=0.80) axis: point rmax=2.99: max|v2-law|=2.0e-05, max|v2-Ein|=3.1e-02, law/Ein at rmax=0.9649; ensemble (sigma=25 cube sides, r<1.5): max|v2-law|=1.9e-01, displacement ens/point-1=+3.1e-01
+ M=160 (u0=0.80) diag: point rmax=2.99: max|v2-law|=2.0e-05, max|v2-Ein|=2.6e-01, law/Ein at rmax=0.7064; ensemble (sigma=25 cube sides, r<1.5): max|v2-law|=1.9e-01, displacement ens/point-1=+3.2e-01
+total time 384.82876682281494

@@ -1,0 +1,61 @@
+248-state E8 Lie algebra built: antisymmetry err = 0
+Killing form K(e_a, e_{-a}) over 240 roots: {60: 240}
+Killing form K on Cartan 8x8 / C8 ratio: [[60, 0, 60, 0, 0, 0, 0, 0], [0, 60, 0, 60, 0, 0, 0, 0], [60, 0, 60, 60, 0, 0, 0, 0], [0, 60, 60, 60, 60, 0, 0, 0], [0, 0, 0, 60, 60, 60, 0, 0], [0, 0, 0, 0, 60, 60, 60, 0], [0, 0, 0, 0, 0, 60, 60, 60], [0, 0, 0, 0, 0, 0, 60, 60]] max|K_hh - 60*C8| = 0
+Nonzero K(e_a, e_b) for b != -a: 0
+Jacobi check on 4000 random triples of 248 states: failures = 0
+Total antisymmetry of T(a, b, h) = K([e_a, e_b], e_h) check (1000 triples): failures = 0
+
+=== (a) Full tensor T(ten_p, ten_q, h_{pq}) across all colour & weak indices ===
+Total nonzero T(a, b, h) with a, b in tens (50), h in higgs (40): 240
+By (kind_a, Q_a, kind_b, Q_b, kind_h, Q_h): {('u^c', '-2/3', 'Q', '2/3', 'Lbar', '0'): 60, ('u^c', '-2/3', 'Q', '-1/3', 'Lbar', '1'): 60, ('Q', '-1/3', 'u^c', '-2/3', 'Lbar', '1'): 60, ('Q', '2/3', 'u^c', '-2/3', 'Lbar', '0'): 60}
+W6 on tens at place 0: keeps (col, T3, Y) identically? True
+Sample LA keys: ['idx', 'root', 'y', 'yp', 'f', 'Y', 'T3', 'Q', 'col', 'wk', 'kind', 'w', 'tl']
+Verified: W^6 shifts places m -> (m+1)%5? Let's check: [(1,), (1,), (1,)]
+W^6 orbit order of places: [0, 1, 2, 3, 4]
+  still state I=0: ('u^c', '3b', '-2/3') sig=(-3, -3, 2, 2, 2)
+  still state I=1: ('u^c', '3b', '-2/3') sig=(-3, 2, -3, 2, 2)
+  still state I=2: ('Q', '3', '-1/3') sig=(-3, 2, 2, -3, 2)
+  still state I=3: ('Q', '3', '2/3') sig=(-3, 2, 2, 2, -3)
+  still state I=4: ('u^c', '3b', '-2/3') sig=(2, -3, -3, 2, 2)
+  still state I=5: ('Q', '3', '-1/3') sig=(2, -3, 2, -3, 2)
+  still state I=6: ('Q', '3', '2/3') sig=(2, -3, 2, 2, -3)
+  still state I=7: ('Q', '3', '-1/3') sig=(2, 2, -3, -3, 2)
+  still state I=8: ('Q', '3', '2/3') sig=(2, 2, -3, 2, -3)
+  still state I=9: ('e^c', '1', '1') sig=(2, 2, 2, -3, -3)
+
+=== Symmetry under p <-> q and under (I, p) <-> (J, q) ===
+  Example h=Lbar^0 on (3,4): M_34 == M_34^T (sym in SU(5)_still I<->J)? False; M_34 == -M_43 (antisym in p<->q)? False
+  Nonzero entries (I, J, K([e_3I, e_4J], e_h)): [(('u^c', '3b', '-2/3'), ('Q', '3', '2/3'), 60), (('u^c', '3b', '-2/3'), ('Q', '3', '2/3'), 60), (('Q', '3', '2/3'), ('u^c', '3b', '-2/3'), 60), (('u^c', '3b', '-2/3'), ('Q', '3', '2/3'), -60), (('Q', '3', '2/3'), ('u^c', '3b', '-2/3'), -60), (('Q', '3', '2/3'), ('u^c', '3b', '-2/3'), -60)]
+Over all 20 Lbar Higgs roots on 10 pairs: sym in (I,J) [hence antisym in p<->q] = 4, asym in (I,J) = 2, neither = 14
+Nonzero T(10_p, 10_q, h) with h in L (not Lbar): 0
+All (I, J) pairs in 10 x 10 with nonzero Lbar^0 coupling: [(0, ('u^c', '3b', '-2/3'), 8, ('Q', '3', '2/3')), (1, ('u^c', '3b', '-2/3'), 6, ('Q', '3', '2/3')), (3, ('Q', '3', '2/3'), 4, ('u^c', '3b', '-2/3')), (4, ('u^c', '3b', '-2/3'), 3, ('Q', '3', '2/3')), (6, ('Q', '3', '2/3'), 1, ('u^c', '3b', '-2/3')), (8, ('Q', '3', '2/3'), 0, ('u^c', '3b', '-2/3'))]
+  (I=('u^c', '3b', '-2/3'), J=('Q', '3', '2/3')): cycle invariants over 10 triples = {-1: 10}
+  (I=('u^c', '3b', '-2/3'), J=('Q', '3', '2/3')): cycle invariants over 10 triples = {-1: 10}
+  (I=('Q', '3', '2/3'), J=('u^c', '3b', '-2/3')): cycle invariants over 10 triples = {-1: 10}
+  (I=('u^c', '3b', '-2/3'), J=('Q', '3', '2/3')): cycle invariants over 10 triples = {-1: 10}
+  (I=('Q', '3', '2/3'), J=('u^c', '3b', '-2/3')): cycle invariants over 10 triples = {-1: 10}
+  (I=('Q', '3', '2/3'), J=('u^c', '3b', '-2/3')): cycle invariants over 10 triples = {-1: 10}
+
+Full 50 x 50 matrix M_{(I,p),(J,q)} for random complex vevs v_{pq}:
+  M50 == -M50.T (antisymmetric 50x50)? True
+  Singular values (50, notice 30 nonzero, 20 zero because d^c/L/e^c don't pair via Lbar^0; wait: Q(2/3) x u^c is 3 colours -> 3x5 = 15 Q + 15 u^c = 30 states!):
+  Wait: in 30 x 30 (Q_c, u^c_c) subspace, Q_1..3 x u^c_1..3: each colour block is 5x5 antisymmetric, so 3 x (s1, s1, s2, s2, 0) -> 3 pairs of (s1,s1,s2,s2,0) = 6 modes zero (3 of Q, 3 of u^c)!
+  Nonzero sv50 (rounded 4 dec): [316.4996, 316.4996, 316.4996, 316.4996, 316.4996, 316.4996, 316.4996, 316.4996, 316.4996, 316.4996, 316.4996, 316.4996, 182.0689, 182.0689, 182.0689, 182.0689, 182.0689, 182.0689, 182.0689, 182.0689, 182.0689, 182.0689, 182.0689, 182.0689]
+  Count of zero sv in 50: 26 (20 unused Q(-1/3), e^c + 6 massless up modes from 3 colours x (Q + u^c))
+  On triple {0,1,2} (30x30): nonzero sv: [226.8892, 226.8892, 226.8892, 226.8892, 226.8892, 226.8892, 226.8892, 226.8892, 226.8892, 226.8892, 226.8892, 226.8892] ; zero sv count: 18 (12 unused Q(-1/3), e^c + 6 massless up modes = 18!)
+
+=== Comparison: Down-type & Lepton full 248-state tensor (10_p, 5bar_{qr}, L^0_{st}) ===
+Total nonzero T(ten_p, fivebar_{qr}, L^0_{st}): 120
+Nonzero down/lepton couplings for L^0_{3,4}: 12
+   ('Q', '3', '-1/3', (1,), 'd^c', '3b', '1/3', (0, 2), 60)
+   ('e^c', '1', '1', (2,), 'L', '1', '-1', (0, 1), 60)
+   ('e^c', '1', '1', (1,), 'L', '1', '-1', (0, 2), -60)
+   ('Q', '3', '-1/3', (2,), 'd^c', '3b', '1/3', (0, 1), 60)
+   ('e^c', '1', '1', (0,), 'L', '1', '-1', (1, 2), 60)
+   ('Q', '3', '-1/3', (0,), 'd^c', '3b', '1/3', (1, 2), -60)
+   ('Q', '3', '-1/3', (0,), 'd^c', '3b', '1/3', (1, 2), -60)
+   ('Q', '3', '-1/3', (1,), 'd^c', '3b', '1/3', (0, 2), -60)
+   ('Q', '3', '-1/3', (2,), 'd^c', '3b', '1/3', (0, 1), 60)
+   ('Q', '3', '-1/3', (0,), 'd^c', '3b', '1/3', (1, 2), 60)
+   ('Q', '3', '-1/3', (1,), 'd^c', '3b', '1/3', (0, 2), -60)
+   ('Q', '3', '-1/3', (2,), 'd^c', '3b', '1/3', (0, 1), 60)

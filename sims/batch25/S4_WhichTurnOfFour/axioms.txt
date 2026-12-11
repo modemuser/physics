@@ -1,0 +1,9 @@
+'Physics.Attach.Batch25.WhichTurnOfFour.ord4A3_card_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.WhichTurnOfFour.coxeterProds_card_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.WhichTurnOfFour.ord4A3_grams_and_dets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.WhichTurnOfFour.ord4A3_fixes_40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.WhichTurnOfFour.latch_perp_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.WhichTurnOfFour.weylA3_commutes_latch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.WhichTurnOfFour.selection_by_coxeter_and_rank4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,81 @@
+lean_files: 16, spine_paper_files: 8, registry_records: 50
+
+=== LEAN FILES ===
+  Physics/SpaceTime/FourTicksOnTheRoots.lean (5 lines): 7: # Four ticks on the roots in E12 (`A1 FourTicksOnTheRoots`)
+  Physics/SpaceTime/LinksSymmetryPermutesTicks.lean (5 lines): 7: # Symmetry of the links permutes the four ticks (`A3 LinksSymmetryPermutesTicks`)
+  Physics/SpaceTime/NoTickTreatsLinksAlike.lean (5 lines): 7: # No tick with a gain treats the four links alike (`A5 NoTickTreatsLinksAlike`)
+  Physics/SpaceTime/TheCoins.lean (1 lines): 32: * Embedding of `G4` and `G8` inside `E12` and `E16` (see `FourTicksOnTheRoots` and `E8k_UnimodularBasis`).
+  Physics/SpaceTime/TheDayIsAShear.lean (8 lines): 7: # A day of each tick is a shear along its link (`A2 TheDayIsAShear`)
+  Physics/SpaceTime/ShearsAboutALink.lean (1 lines): 16: 3. `12 × 12` matrix instance on `E12 = E8 + L` (`TheDayIsAShear.eichler12`): composition
+  Physics/World/StretchIsNull.lean (2 lines): 193: theorem link_part_geometric_12 (v : Fin 12 → ℝ) (ρ : ℝ)
+  Physics/Stack/TicksShear.lean (19 lines): 8: # The tick's shear (`A6 TheTicksShear`)
+  Physics/Gravity/TheUniversalSecondOrder.lean (1 lines): 10: Formalizes the algebraic core of Batch 17 B1 (`TheTicksShear` / `TheMarkLivesOnTheStack`) and
+  Physics/Stack/HundredAndTwenty.lean (1 lines): 85: theorem sjt_orbit_dayVec_120_distinct :
+  Physics/Billiard/E10E15CyclotomicSubspaces.lean (2 lines): 418: theorem levelNQ_castQVec_12 (v : Fin 12 → ℤ) :
+  Physics/SpaceTime/TickOnTheLinks.lean (3 lines): 10: # The tick on the links (`A6 TickOnTheLinks`)
+  Physics/Billiard/AtlasE8ToE12FormsAndThetaQCDNoGo.lean (2 lines): 4453: /-- Scaled dual fundamental weights `3 * w_11`, `3 * w_12` for `C_12`. -/
+  Physics/Particles/FourthIsThree.lean (2 lines): 336: theorem sa_ABC_12 : cntA B C (A.getD 12 0) = 60 := by decide +kernel
+  Reached/MaxwellsDemonAndTolman.lean (12 lines): 42: - Proves all 4 independent clean-crystal derivations of Tolman's law `T_1 * N_1 = T_2 * N_2`
+  Reached/PutInReductionsPart3DerivativesIntegralsAndAlgebra.lean (2 lines): 3624: have hc_123 : HiggsAndPhoton.e8Coeff
+
+=== SPINE / PAPER ===
+  spine/eight-links.md (1 lines): 9: At E16, $E_{16} = E_8 \oplus L_8$ with eight null links of determinant $-7$ and signature $(7,1)$. The splitting is a unimodular isomorphism, Lean: an explicit $B \in GL(16, \mathb
+  spine/hub-is-the-charge.md (1 lines): 19: the three bits sum to $-3Q$ and their colour-blind average is $-Q$ (Lean) [CRY-1178]. By computation on all $240$ roots, with $Q = T_3 + Y$ in both readings and the colour charges 
+  spine/interactions.md (1 lines): 41: Three things are put in, and the lead stands or falls with them: the strength $g_c$; the reading that a mode's norm is the sign of the links' form (the previous record calls the ne
+  spine/pauli-and-charge.md (1 lines): 63: of the first raising and lowering modes of the photon's Cartan element $H_Q$ in the affine algebra. It has norm $-4/3$ under the split form $(x\,t^m \,|\, y\,t^n) = \langle x, y\ra
+  spine/row-of-seven.md (1 lines): 29: Each copy splits as $\tau_j = \tfrac12 u + t_j$ with $u$ a unit vector common to the four, and each link as $n_j = \tfrac14 w + s_j$ with $\langle w, w\rangle = -12$. The parts of 
+  spine/stretch-above-the-stack.md (1 lines): 30: Two further limits. A turn of all the reflections is not a tick: at E12 it contains one tick and the link cycle, it is not the walk's step, and whether the tick at E12 is nine refl
+  spine/turn-above-e8.md (8 lines): 16: $$T_j\,\alpha = W\alpha + g(\alpha)\,n_j, \qquad g(\alpha) = \langle W\alpha, \theta\rangle,$$
+  paper/spine.tex (21 lines): 1191: Let $Q_6 = 3\alpha_2 + Y_{v6}$ be the charge axis of the old labels, so that $6Q = 3(2T_3) + 6Y$; the identity $\langle r, Q_6\rangle = 3\langle r, \alpha_2\rangle + \langle r, Y_{
+
+=== REGISTRY ===
+  CRY-276 [proven] (E12: twelve nodes and first pairs): Twelve nodes (6/12, classes of three) and why E11 excluded the first body kind: the twelfth mirror makes a genuine same-y pair on light and m=3 bodies, while m=
+  CRY-552 [computed] (E9: the stack): Complex time made exact: the day is an Eichler transformation, T_9^30 x = x - (x.b) delta with delta = -n_1, and no periodic tick above E9
+  CRY-556 [computed] (Coxeter element above E8): Smooth above E9, in exactly what sense: irrational turns and dense null directions, with the error terms; velocities fill a tetrahedron, not a ball
+  CRY-684 [computed] (E18 to E38: the pocket ladder): The islands E38_Phi30 and E61: the E38 pocket is {(a, c(a)) : a in E8} with c_k(a) = <a, T^k theta>, every E8 vector once with the record of what the top root r
+  CRY-851 [computed] (A row of seven): The four copies are four orthonormal vectors tau_j whose common part is a unit vector u and whose differences are a regular tetrahedron, the same tetrahedron as
+  CRY-853 [proven] (A row of seven): In Lean: the four copies are four orthonormal vectors whose sums in pairs are the twelve neutral Higgs-shaped roots; their parts apart from a common unit vector
+  CRY-972 [computed] (Two walks): The turn of all twelve reflections at E12 (run 1821): it is the tick followed by a cycle of the four links; it carries a link through n_1, n_4, n_3 + n_4, n_2 +
+  CRY-987 [proven] (A row of seven): In Lean: the tick on the links. It fixes the first link, shifts the other three by tau_3 - tau_4 + n_1, and in one, two and three ticks carries the link set {4,
+  CRY-1010 [computed] (Three clocks): The tick acts on the lattice's shifts: exact lifts of c and of the twelve-turn to C[E8 + L] (10,000 of 10,000 random cocycle checks), link 1 fixed and links 2, 
+  CRY-1012 [computed] (Coxeter element above E8): The twelve-turn's stretch: lambda = 1.261230961 is the real root of (x^2 + x + 1)(x^10 - x^8 - x^5 - x^2 + 1), lambda^3 = 2.00624 and not 2 (x^3 - 2 leaves the 
+  CRY-1021 [proven] (Two walks): In Lean: the shifts along the links come from the lattice and anticommute. The sign eps(x, y) = (-1)^B(x, y) on Z^12 obeys the cocycle identity and eps(x, y) ep
+  CRY-1022 [computed] (The turn above E8): The tick in E12: four ticks, one for each link, permuted by the symmetry of the links; a day of each is a shear along its link by the day's vector; no tick with
+  CRY-1025 [computed] (The turn above E8): The glue between E8 and the links: the four ticks' closing roots are the tail A4 of E12's diagram, the twelve steps of space plus eight roots carrying theta; be
+  CRY-1027 [computed] (The turn above E8): The time-like vector beside the tail: u_k = (k-1) theta + 2 N_k of norm -2(k^2 - 1), the stack's null direction grown to k links; its -30 at four links matches 
+  CRY-1029 [computed] (Eight links): The tick in the 7+1 space: E16 is E8 and eight null links with eight ticks; the walk's coin is exactly minus the reflection in its time direction; the paper's w
+  CRY-1042 [computed] (Three clocks): The affine lift with centre and derivation (batch 10, run C2): over the loop algebra T^30 of the lifted tick is E_alpha t^n -> (-1)^f E_alpha t^(n+f), H_i t^n -
+  CRY-1057 [proven] (The turn above E8): In Lean: the four ticks of E12, T_j = s_(beta_j) s8 s7 s6 s1 s5 s3 s2 s4 with beta_j = -n_j - theta, are isometries of E8 + L_4 and act on all 240 roots as T_j 
+  CRY-1058 [proven] (The turn above E8): In Lean: the day of each link's tick is a shear, T_j^30 = E(n_j, v) with v = b (= -b_pos of run 1842): alpha -> alpha - f(alpha) n_j on all 240 roots, n_j fixed
+  CRY-1059 [proven] (The turn above E8): In Lean: the symmetry of the four links, S_4 generated by s_10, s_11, s_12, fixes E8 pointwise and permutes the four ticks, M T_j M^-1 = T_sigma(j) for all 24 p
+  CRY-1060 [proven] (The turn above E8): In Lean: the closing roots of the four ticks are the tail A4 of E12 (beta_j = alpha_9 + ... + alpha_(8+j), Gram I + J, twenty roots: +-beta_j and the twelve ste
+  CRY-1061 [proven] (The turn above E8): In Lean: no tick of the form alpha -> W alpha + g(alpha) x with a gain vector x in the links, fixed by the 4-cycle of the links, preserves the E12 form on the r
+  CRY-1065 [computed] (Two walks): The tick-walk with the lattice's own tilt kept (batch 11, run B1): on the real roots of E12 the tilted four-link walk washes the weight out of E8 within half a 
+  CRY-1069 [computed] (The turn above E8): The group G of the four ticks (batch 11, run B5): its smallest translation lattice is all of E12, G mod m grows without bound for m = 2..11, the pure link permu
+  CRY-1088 [computed] (Bell): The half unit stays external (batch 12, run B3): in the affine Tits group over all 2^8 torus sign classes no lift of W^15 or H^15 acts on the loop variable as t
+  CRY-1092 [computed] (Eight links): Eight ticks at E16 with the true closing root (batch 12, run B6): T'_j = S(gamma', e_j) o diag(s_gamma' M, 1), gamma' = +-[1,2,2,3,2,2,1,1] (not lib_batch9's GA
+  CRY-1102 [computed] (Two turns braid): The two turns' clocks of the same prime braid: a b a = b a b for the clocks of two, three and five of the tick W and the hub-less turn H, generating S_3, SL(2,3
+  CRY-1139 [computed] (Hub is the charge): The tick's bit is minus an integer electric charge: in the old labels g(a) = <a, alpha_4> = -(Q_em - w_3), the Han-Nambu form with one colour singled out; for e
+  CRY-1160 [computed] (Two counts): The sharing of the turn's bit against gravity (batch 14, run B7): alpha = 126/240 over all roots, not 1/2; exactly 1/2 only on six rings (52 roots); N = alpha/o
+  CRY-1194 [computed] (Two counts): Shares at a place (batch 15, run B10): a uniform 240-root background has (alpha, omega, u, N) = (126/240, 114/240, -0.05, 21/19) at every place; a resting walke
+  CRY-1202 [computed] (Interactions): Coulomb's sign and form from the tick's bit: with the four null links read as the modes that a walker's bit excites and each mode's norm taken as the sign of th
+  CRY-1204 [computed] (Interactions): Newton and Coulomb from one link space: a source of rank k on the four links gives E = -2 g_k^2 c_a c_b <s_a, s_b>^k K(r), like sources repelling for odd k and 
+  CRY-1206 [computed] (The stretch above the stack): Where the full turn's stretch points: the expanding eigenvector is null, half in E8 and half on the links in the form's sense; its link part is the run (1, rho,
+  CRY-1222 [computed] (Arm ring above E8): The rules behind 2/9 (batch 16, run B3): at E_n the arm's fifth object minus the highest root has squared length (14 - n)/(n - 3), exactly 2/9 at E12 and 1/10 a
+  CRY-1239 [proven] (The turn above E8): In Lean: at E12 the tick is T_j = E_tick(n_j, -theta) W12 and its day T_j^30 = E(n_j, -b), shears with X^3 = 0 and E = 1 + X + X^2/2; on a label the first-order
+  CRY-1242 [proven] (The stretch above the stack): In Lean: the turns C_10..C_13 preserve the Cartan form; an eigenvector of an isometry with rho^2 != 1 is null and its link part is a geometric run a_(j+1) = rho
+  CRY-1248 [computed] (Two counts): Weighting the bit by its square gives each ring's excess u = 2 mean g^2 - 1 exactly and the rings sum to zero (the plain bit: -12); a rational fit in f^2, Q^2 a
+  CRY-1250 [computed] (Bridges to the walk): Fed the tick's own bit stream on the 23 rings, the one-link process gives the clock alpha/omega and light's time 4 omega^3/alpha only if the two slots of an eve
+  CRY-1251 [computed] (The stretch above the stack): Of the 24 orders of the link-cycled ticks A_j = K T_j at E12, 4 (the cyclic-backward ones) are parabolic with a Jordan block of size 3, 4 stretch by 1.914450 an
+  CRY-1255 [computed] (Two counts): At E12 in one table: closing root of norm 2, det C_12 = -3, hub-less turn of order 18 shifting the nine, ||eps_5 - theta||^2 = 2/9 = 10/27 (E8) - 4/27 (links), 
+  CRY-1270 [computed] (The limit u to 1): Near the limit N = s/(4M) - s^3/(96 M^3) + 11 s^5/(15360 M^5), a Rindler boost of rapidity 1/(4M) a tick; the observer's angle alpha omega is 2 pi over 8 pi M t
+  CRY-1398 [by-hand] (The hinge): Redshift of light from an early time on the cold-start history is the ratio of rulers psi^2(now)/psi^2(then), not the ratio of clocks, so radiation emitted hot 
+  CRY-1413 [computed] (The turn above E8): The lifted E12 turns T_j preserve the indefinite form diag(C8, 1 - J_4) of signature (1, 3), so they are not unitary on l^2 (norms 11.4, 25.6, 71.2 at 1, 30, 60
+  CRY-1416 [computed] (Coxeter element above E8): The classification of the turns: E8's W is a rotation (|lambda| = 1, order 30), E9's T_9 a parabolic shear of rank 1, and at E12 T_1 a shear while T_1 T_2, T_1.
+  CRY-1434 [computed] (The frames stack): One chi turned four times: a chi and its opposite are one calculation; two such pairs give a plane; quaternion turns of E8 give four perpendicular renderings wi
+  CRY-1435 [computed] (The frames stack): The latch turns the chi: the second storey E2 is two perpendicular roots whose Weyl group has four elements, a cycle of four sign flips; rendered by the same to
+  CRY-1462 [computed] (The turn above E8): E12's Cartan form has det -3 and signature (11, 1) and its turn T12 has rho = 1.26123; a positive norm exists only on the 10-dimensional complement of the boost
+  CRY-1465 [computed] (The frames stack): The latch's frame in plain form: a root's two products with the latch's two roots and the day sum of the part the latch does not move; at storey n a frame is th
+  CRY-1466 [computed] (The frames stack): At every storey a frame is n products and one remainder, ending with no remainder at E8; the plain tower and three single flips of E3's nodes give four renderin
+  CRY-1468 [computed] (Three and a fourth): The four copies of every kind of matter differ by exactly one in their day sum, in all 256 orders of the nine reflections; the remainder at E3 adds nothing to t
+  CRY-1470 [computed] (Three and a fourth): The square of the four copies as the maker of a frame: its three reflections are in node 7, node 8 and the highest root (the node E9 adds), so it is the turn of

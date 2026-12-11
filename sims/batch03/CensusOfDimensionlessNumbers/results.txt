@@ -1,0 +1,335 @@
+==========================================================================================
+CENSUS OF DIMENSIONLESS NUMBERS (Batch 3 / A1)
+==========================================================================================
+Registry records parsed: 2126 across 10 files
+Headlines parsed:        39
+Distinct constant rows:  35
+
+Physical-constant summit records (CRY-152, CRY-344..358):
+  CRY-152: status=open, kind=lead, cited=True | the fine-structure constant
+  CRY-344: status=open, kind=lead, cited=True | the weak mixing angle (sin^2 theta_W)
+  CRY-345: status=open, kind=lead, cited=True | the strong coupling constant (alpha_s)
+  CRY-346: status=open, kind=lead, cited=True | the electron-to-proton mass ratio (m_e / m_p)
+  CRY-347: status=open, kind=lead, cited=True | charged lepton mass ratios (m_mu / m_e, m_tau / m_e)
+  CRY-348: status=open, kind=lead, cited=True | quark mass ratios (m_u, m_d, m_s, m_c, m_b, m_t)
+  CRY-349: status=open, kind=lead, cited=True | neutrino mass-squared ratios
+  CRY-350: status=open, kind=lead, cited=True | CKM quark mixing angles and CP phase
+  CRY-351: status=open, kind=lead, cited=True | PMNS neutrino mixing angles and CP phase
+  CRY-352: status=open, kind=lead, cited=True | W-to-Z and Higgs-to-Z mass ratios (m_W / m_Z, m_H / m_Z)
+  CRY-353: status=open, kind=lead, cited=True | the electroweak hierarchy and Higgs self-coupling (v_EW / M_Pl, lambda_H)
+  CRY-354: status=open, kind=lead, cited=True | the gravitational coupling constant (alpha_G)
+  CRY-355: status=open, kind=lead, cited=True | the strong CP angle (theta_QCD)
+  CRY-356: status=open, kind=lead, cited=True | the cosmological constant in Planck units (Lambda l_Pl^2)
+  CRY-357: status=open, kind=lead, cited=True | the baryon-to-photon and dark-matter ratios (eta_B, Omega_DM / Omega_b)
+  CRY-358: status=open, kind=lead, cited=True | the number of fermion generations (N_gen = 3)
+
+Verdict summary counts:
+   1  DIFFERENT (tree 1.581 or 1.0) / OUT OF REACH (low-energy)
+   1  DIFFERENT (tree 3/8 & 1-step SM 0.2076) / OUT OF REACH (low-energy)
+   1  DIFFERENT (tree sqrt(5/8) = 0.7906) / OUT OF REACH (low-energy)
+   1  FALLS OUT GIVEN CRY-013 (names assumed)
+   2  FALLS OUT GIVEN delta = 2/9 and amplitude sqrt2 (a reading)
+   2  LEAD
+   1  NOT DONE
+  25  OUT OF REACH
+   1  OUT OF REACH (Koide delta=2/9 is DIFFERENT: 0.0035)
+
+------------------------------------------------------------------------------------------
+FULL 35-ROW TABLE
+------------------------------------------------------------------------------------------
+[01] Gauge couplings | alpha_EM (Fine-structure constant)
+     Measured: alpha_EM^-1(0) = 137.035999(1); alpha_EM^-1(M_Z) = 127.95(2) (from memory, to be checked)
+     Records:  CRY-152[open], CRY-506[parked/Tgt], CRY-402[computed], CRY-582[computed], MAT-081[parked], MAT-114[parked] | Headlines: HL-39
+     Formula:  Tree GUT relation alpha_EM(M_GUT) = (3/8)*alpha_GUT; 1-loop b_EM = 11/3; RG scaling degeneracy alpha_0 -> c*alpha_0 leaves sin^2(theta_W) invariant. Blind scan in CRY-402 (128, 133) ruled statistical coincidence (p ~ 10%).
+     Standing: Lean (Targets/parked) for b_EM & RG degeneracy; computed for blind scan; open for value
+     Verdict:  OUT OF REACH
+     Missing:  Lattice/UV coupling alpha_0 (alpha_GUT) and dynamical hierarchy scale M_GUT / m_e.
+
+[02] Gauge couplings | sin^2(theta_W) (Weak mixing angle)
+     Measured: 0.23122(4) at M_Z (MS-bar, from memory, to be checked)
+     Records:  CRY-344[open], CRY-010[proven/Lean], CRY-624[proven/Lean], CRY-308[proven/Lean], CRY-435[computed], CRY-436[proven/Lean/Tgt], CRY-457[proven/Lean/Tgt], CRY-402[computed], CRY-642[computed], CRY-206[put-in], CRY-438[put-in], MAT-056[proven/Lean] | Headlines: HL-07, HL-09
+     Formula:  Tree: ||h_T3L||^2 / ||h_Q||^2 = (1/2)/(4/3) = 3/8 (0.375), k_Y = 5/3 (det E4 / det E3 = 5/6); 1-loop E8 betas (41/10, -19/6, -7) give sin^2(theta_W)(M_Z) = 0.20756 (3.974-decade unification failure); QCD-pole invariant 23/134.
+     Standing: Lean for tree 3/8 & 1-loop E8 betas; computed for RG; a reading for g_i^2 ||h_i||^2 = const (CRY-206)
+     Verdict:  DIFFERENT (tree 3/8 & 1-step SM 0.2076) / OUT OF REACH (low-energy)
+     Missing:  Dynamical unification/running scale M_GUT / M_Z, UV alpha_GUT, and QFT 1-loop beta derivation.
+
+[03] Gauge couplings | alpha_s (Strong coupling constant)
+     Measured: 0.1180(9) at M_Z (from memory, to be checked)
+     Records:  CRY-345[open], CRY-155[open/Tgt], CRY-435[computed], CRY-436[proven/Lean/Tgt], CRY-402[computed], CRY-582[computed] | Headlines: HL-07
+     Formula:  1-loop QCD beta b_0 = 11 - 4*N_gen/3 = 7 (> 0 asymptotic freedom); 1-step SM RG gives alpha_s(M_Z) = 0.07114 (-39.7%). No formula for alpha_0 or Lambda_QCD / M_Pl.
+     Standing: Lean for b_0 = 7 (Physics/StrongForce); computed for 1-step RG; open for value
+     Verdict:  OUT OF REACH
+     Missing:  UV gauge coupling alpha_0 and dynamical QCD confinement scale Lambda_QCD.
+
+[04] Quark mass ratios | m_u / m_d (Up quark mass ratio (m_u))
+     Measured: m_u/m_d ~ 0.46(5) (m_u(2 GeV) ~ 2.16(50) MeV; from memory, to be checked)
+     Records:  CRY-348[open], CRY-403[computed], CRY-406[computed], CRY-408[proven/Lean], CRY-436[proven/Lean/Tgt], CRY-470[parked/Tgt], CRY-581[computed], CRY-725[computed], CRY-728[computed] | Headlines: HL-39
+     Formula:  Bare E8 skew Yukawas give (0, M, M). 2-step E8 & Z_5 FN texture Y_u ~ (eps^4, eps^2, 1) (CRY-470, shape only). Koide-quark scan p = 5/6, delta = 2/27 gives (57, 186) vs (589, 136), fails (CRY-728).
+     Standing: Lean for skew (0,M,M) & FN shapes (Targets/parked); computed for negative Koide/2-step scans; open
+     Verdict:  OUT OF REACH
+     Missing:  Dynamical Yukawa eigenvalues, up/down sector hierarchy eps, and quark mass mechanism.
+
+[05] Quark mass ratios | m_d / m_s (Down quark mass ratio (m_d))
+     Measured: m_d/m_s ~ 0.050(5) (m_d(2 GeV) ~ 4.70(50) MeV; from memory, to be checked)
+     Records:  CRY-348[open], CRY-403[computed], CRY-406[computed], CRY-408[proven/Lean], CRY-436[proven/Lean/Tgt], CRY-470[parked/Tgt], CRY-581[computed], CRY-725[computed], CRY-728[computed] | Headlines: HL-39
+     Formula:  Bare E8 skew Yukawas give (0, M, M). Z_5 FN texture Y_d ~ (eps^2, eps, 1) (shape only). Koide-quark scan p = 3/5, delta = 1/9 gives (21.7, 44.9) at chance level (CRY-728).
+     Standing: Lean for skew (0,M,M) & FN shapes (Targets/parked); computed for chance-level Koide scan; open
+     Verdict:  OUT OF REACH
+     Missing:  Dynamical Yukawa eigenvalues and Froggatt-Nielsen expansion parameter eps.
+
+[06] Quark mass ratios | m_s / m_c (Strange quark mass ratio (m_s))
+     Measured: m_s/m_c ~ 0.074(7) (m_s(2 GeV) ~ 93.5(8) MeV; from memory, to be checked)
+     Records:  CRY-348[open], CRY-403[computed], CRY-406[computed], CRY-408[proven/Lean], CRY-436[proven/Lean/Tgt], CRY-470[parked/Tgt], CRY-581[computed], CRY-728[computed] | Headlines: HL-39
+     Formula:  Bare E8 gives (0, M, M); GJ -3 in E_10 (126bar, 10) gives relative y_e/y_d = -3 (CRY-464), no strange mass ratio.
+     Standing: Lean for skew (0,M,M) & GJ -3 shape; computed for 2-step E8/Koide scans; open
+     Verdict:  OUT OF REACH
+     Missing:  Dynamical quark Yukawa eigenvalues and EWSB VEVs (v_u / v_d).
+
+[07] Quark mass ratios | m_c / m_b (Charm quark mass ratio (m_c))
+     Measured: m_c/m_b ~ 0.304(6) (m_c(m_c) ~ 1.27(2) GeV; from memory, to be checked)
+     Records:  CRY-348[open], CRY-403[computed], CRY-406[computed], CRY-408[proven/Lean], CRY-470[parked/Tgt], CRY-581[computed], CRY-728[computed] | Headlines: HL-39
+     Formula:  Bare E8 gives (0, M, M); 2-step E8 B5 gives u 1:2.27:4.62 (CRY-406), far from charm/top.
+     Standing: Lean for skew (0,M,M) & FN shapes (Targets/parked); computed for 2-step scans; open
+     Verdict:  OUT OF REACH
+     Missing:  Dynamical up-type Yukawa hierarchy mechanism.
+
+[08] Quark mass ratios | m_b / m_t (Bottom quark mass ratio (m_b))
+     Measured: m_b/m_t ~ 0.0242(3) (m_b(m_b) ~ 4.18(3) GeV; from memory, to be checked)
+     Records:  CRY-348[open], CRY-403[computed], CRY-406[computed], CRY-408[proven/Lean], CRY-464[proven/Lean/Tgt], CRY-470[parked/Tgt], CRY-581[computed], CRY-728[computed] | Headlines: HL-39
+     Formula:  Bare E8 gives (0, M, M); 2-step E8 B5 gives d 1:6.29:7.80 (CRY-406); no m_b/m_t ratio.
+     Standing: Lean for skew (0,M,M) & FN shapes (Targets/parked); computed for 2-step scans; open
+     Verdict:  OUT OF REACH
+     Missing:  Dynamical down-type Yukawa eigenvalues and tan(beta) / EWSB mechanism.
+
+[09] Quark mass ratios | m_t / v_EW (Top quark mass ratio (m_t))
+     Measured: m_t/v_EW ~ 0.701(2) (y_t ~ 0.992(3), m_t(pole) ~ 172.7(4) GeV; from memory, to be checked)
+     Records:  CRY-348[open], CRY-353[open], CRY-403[computed], CRY-406[computed], CRY-457[proven/Lean/Tgt], CRY-470[parked/Tgt], CRY-581[computed] | Headlines: HL-39
+     Formula:  No top Yukawa y_t derived; CRY-457 notes 1-loop CW quartic theorem explicitly assumes y_t = 0.
+     Standing: Lean for skew (0,M,M) & FN shapes (Targets/parked); open for y_t value
+     Verdict:  OUT OF REACH
+     Missing:  Dynamical top Yukawa coupling y_t and EWSB scale v_EW.
+
+[10] Charged-lepton mass ratios | m_e / m_p (Electron-to-proton mass ratio)
+     Measured: 5.44617021e-4 (1 / 1836.1526734(1); from memory, to be checked)
+     Records:  CRY-346[open], CRY-582[computed], CRY-155[open/Tgt] | Headlines: none
+     Formula:  None. Requires both fermion Yukawa mass mechanism for m_e and dynamical QCD bound-state scale Lambda_QCD for m_p.
+     Standing: Open (no formula)
+     Verdict:  OUT OF REACH
+     Missing:  Dynamical QCD confinement scale Lambda_QCD / M_Pl and electron Yukawa scale.
+
+[11] Charged-lepton mass ratios | m_mu / m_e (Muon-to-electron mass ratio)
+     Measured: 206.768283(5) (from memory, to be checked)
+     Records:  CRY-347[open], CRY-635[computed], CRY-664[proven/Lean], CRY-731[proven/Lean], CRY-708[proven/Lean], CRY-703[computed], CRY-706[computed], CRY-709[computed], CRY-725[computed], CRY-648[computed], CRY-702[computed], CRY-704[computed], CRY-710[computed], CRY-716[proven/Lean], CRY-403[computed], CRY-581[computed], CRY-360[computed] | Headlines: HL-26, HL-27, HL-37, HL-39
+     Formula:  Koide triangle m_j proportional to (1 + A cos(delta + 2*pi*j/3))^2 with Q = (1 + 2*sin^2(theta_B))/3 = 2/3 at hop share p = 1/2 (A = sqrt(2)) and delta = 2/9 rad gives m_mu/m_e = 206.7703 (1.0e-5 above PDG; E8 share product 2/3 * 1/3 = 2/9 in Lean, phase reading put in; bare E8 gives 0:M:M). Coxeter volume scan Vp_20/Vp_11 = 16625/80 = 207.8125 (+0.5%, scan).
+     Standing: Lean for triangle Koide Q=2/3 (Physics/Masses/KoideFromEvents) & share product 2/9 (Physics/Masses/FamilyStepShares); a reading for delta=2/9 rad, A=sqrt(2), m=sigma^2; computed for ratios
+     Verdict:  FALLS OUT GIVEN delta = 2/9 and amplitude sqrt2 (a reading)
+     Missing:  Note: 206.7703 is 1.0e-5 off the 2e-8 muonium measurement; without the reading delta=2/9, A=sqrt(2), E8 gives (0,M,M) (DIFFERENT).
+
+[12] Charged-lepton mass ratios | m_tau / m_e (Tau-to-electron mass ratio)
+     Measured: 3477.2(2) (m_tau/m_mu = 16.817(1); from memory, to be checked)
+     Records:  CRY-347[open], CRY-635[computed], CRY-664[proven/Lean], CRY-731[proven/Lean], CRY-708[proven/Lean], CRY-703[computed], CRY-706[computed], CRY-710[computed], CRY-716[proven/Lean], CRY-403[computed], CRY-581[computed] | Headlines: HL-26, HL-27, HL-37, HL-39
+     Formula:  Koide triangle with A = sqrt(2), delta = 2/9 gives m_tau/m_e = 3477.47 (m_tau/m_mu = 16.8180; m_tau = 1776.969 MeV, within 0.4-0.9 sigma of measured tau). Coxeter volume scan Vp_28/Vp_11 = 278208/80 = 17388/5 = 3477.6 (3.7e-5 from Koide).
+     Standing: Lean for triangle Koide Q=2/3 & share product 2/9; a reading for delta=2/9 rad, A=sqrt(2), m=sigma^2; computed for ratios
+     Verdict:  FALLS OUT GIVEN delta = 2/9 and amplitude sqrt2 (a reading)
+     Missing:  Deriving delta = 2/9 rad, A = sqrt(2), and the triangle coupling from the walk/E8; bare E8 gives (0,M,M).
+
+[13] Electroweak / Higgs ratios | m_W / m_Z (W-to-Z boson mass ratio)
+     Measured: 0.88145(13) (from m_W ~ 80.37(1) GeV, m_Z ~ 91.188(2) GeV; from memory, to be checked)
+     Records:  CRY-352[open], CRY-435[computed], CRY-436[proven/Lean/Tgt], CRY-457[proven/Lean/Tgt], CRY-402[computed], CRY-438[put-in], CRY-156[open/Tgt] | Headlines: HL-07
+     Formula:  Tree-level E8 Chevalley EWSB on higgs24 gives custodial rho = 1 and m_W/m_Z = cos(theta_W)_tree = sqrt(5/8) = 0.790569 at g'^2/g^2 = 3/5 (-10.3% vs measured).
+     Standing: Lean (Physics/HiggsAndPhoton, Reached/Photon) for tree sqrt(5/8) & rho=1; computed (CRY-402); open (CRY-352)
+     Verdict:  DIFFERENT (tree sqrt(5/8) = 0.7906) / OUT OF REACH (low-energy)
+     Missing:  Dynamical EWSB (v != 0) and RG running of sin^2(theta_W) from M_GUT to M_Z.
+
+[14] Electroweak / Higgs ratios | m_H / m_Z (Higgs-to-Z boson mass ratio)
+     Measured: 1.3736(15) (from m_H ~ 125.25(17) GeV, m_Z ~ 91.188 GeV; from memory, to be checked)
+     Records:  CRY-352[open], CRY-457[proven/Lean/Tgt], CRY-156[open/Tgt], CRY-402[computed], CRY-438[put-in] | Headlines: none
+     Formula:  Tree-level E8 1-plane YM quartic lambda = g^2/2 gives m_H^2/m_W^2 = 4, m_H^2/m_Z^2 = 5/2 (m_H/m_Z = sqrt(5/2) = 1.5811); 4/5 Cartan-share reading gives m_H/m_Z = 1. CRY-402 blind hit 18/13 = 1.3846 ruled coincidence.
+     Standing: Lean for E8 1-plane YM quartic tree ratio (Physics/HiggsAndPhoton); computed for blind scan; open (CRY-352)
+     Verdict:  DIFFERENT (tree 1.581 or 1.0) / OUT OF REACH (low-energy)
+     Missing:  Dynamical EWSB potential past V_YM >= 0 no-go and loop running of lambda(mu) with y_t != 0.
+
+[15] Electroweak / Higgs ratios | lambda_H (Higgs quartic self-coupling)
+     Measured: ~0.129(1) (from m_H^2 / (2 v_EW^2); from memory, to be checked)
+     Records:  CRY-353[open], CRY-457[proven/Lean/Tgt], CRY-156[open/Tgt], CRY-467[proven/Lean] | Headlines: none
+     Formula:  Tree E8 1-plane YM gives V_YM = (1/2) g^2 |H|^4 >= 0 (lambda_tree = g^2/2 or g^2/5 Cartan share, with V=0 <-> H=0 no-go); 1-loop y_t = 0 CW running stays strictly positive on [0, 1/7].
+     Standing: Lean for V_YM >= 0 & y_t=0 CW barrier (Physics/HiggsAndPhoton, WeinbergAngle); open for value
+     Verdict:  OUT OF REACH
+     Missing:  UV gauge coupling g^2, dynamical EWSB mechanism, and y_t != 0 RG running.
+
+[16] CKM parameters | theta_12^CKM (CKM Cabibbo angle)
+     Measured: sin(theta_12) ~ 0.2250(7) (~13.0 deg; from memory, to be checked)
+     Records:  CRY-350[open], CRY-157[open/Tgt], CRY-403[computed], CRY-406[computed], CRY-470[parked/Tgt] | Headlines: HL-39
+     Formula:  KM counting gives 3 angles + 1 phase at N_gen = 3 (CRY-157, Targets). Z_6xZ_7 FN matrix fnMatZ7 & Z_5 FN shapes (CRY-470, Targets); aligned h_u, h_d give I_3, T_bip/T_hub give O(1) mixing with O(2) ambiguity (CRY-403).
+     Standing: Lean (Targets/parked) for KM count & FN matrix shape; computed for O(1) misalignment tests; open
+     Verdict:  OUT OF REACH
+     Missing:  Zero-parameter up/down Yukawa misalignment and FN expansion parameter eps.
+
+[17] CKM parameters | theta_23^CKM (CKM 2-3 mixing angle)
+     Measured: sin(theta_23) ~ 0.0418(8) (~2.4 deg; from memory, to be checked)
+     Records:  CRY-350[open], CRY-157[open/Tgt], CRY-403[computed], CRY-406[computed], CRY-470[parked/Tgt] | Headlines: HL-39
+     Formula:  Texture shapes only (Z_6xZ_7 FN / Z_5 FN, CRY-470); bare E8 (0, M, M) leaves rows 1-2 ambiguous up to O(2) rotation (CRY-403).
+     Standing: Lean (Targets/parked) for FN texture shapes; computed for 2-step O(1) mixing; open
+     Verdict:  OUT OF REACH
+     Missing:  Dynamical up/down mass-basis misalignment and non-degenerate 2-3 mass splitting.
+
+[18] CKM parameters | theta_13^CKM (CKM 1-3 mixing angle)
+     Measured: sin(theta_13) ~ 0.0037(2) (~0.21 deg; from memory, to be checked)
+     Records:  CRY-350[open], CRY-157[open/Tgt], CRY-403[computed], CRY-406[computed], CRY-470[parked/Tgt] | Headlines: HL-39
+     Formula:  Texture shapes only (CRY-470); no quantitative prediction for |V_ub|.
+     Standing: Lean (Targets/parked) for FN texture shapes; open for value
+     Verdict:  OUT OF REACH
+     Missing:  Dynamical 1-3 Yukawa hierarchy and up/down basis misalignment.
+
+[19] CKM parameters | delta_CP^CKM (CKM CP-violating phase)
+     Measured: ~1.14(4) rad (~65(2) deg; J_CKM ~ 3.1(2)e-5; from memory, to be checked)
+     Records:  CRY-350[open], CRY-157[open/Tgt], CRY-461[proven/Lean], CRY-467[proven/Lean], CRY-138[open/Tgt], CRY-506[parked/Tgt], CRY-524[parked/Tgt] | Headlines: none
+     Formula:  KM counting proves 1 CP phase at N_gen = 3 (CRY-157); 1-step skew J_CP = 0 no-go vs 1+2-step w_0*CP Nelson-Barr J_CP != 0 witnesses on Gaussian/Z_5/Z_30 VEVs (CRY-461, CRY-467). No value for delta_CP^CKM.
+     Standing: Lean for KM 1-phase threshold & J_CP != 0 witnesses (Physics/Particles/Z5Z6OrbifoldAndNelsonBarrCP); open for value
+     Verdict:  OUT OF REACH
+     Missing:  Dynamical Higgs/flavon VEV phases and quark mass eigenvalues.
+
+[20] Strong CP | theta_QCD (Strong CP topological angle)
+     Measured: < 1e-10 (from neutron EDM bound, from memory, to be checked)
+     Records:  CRY-355[open], CRY-435[computed], CRY-436[proven/Lean/Tgt], CRY-461[proven/Lean], CRY-521[proven/Lean], CRY-138[open/Tgt] | Headlines: HL-07
+     Formula:  Three Lean structures: (1) Chevalley reality involution gives real Yukawas with arg det(Y_u Y_d) in {0, pi} (CRY-436); (2) unique U(1)_{v5} PQ anomaly A_3 = 6, E/N = 8/3 on 3 copies (CRY-436, CRY-461); (3) discrete Vafa-Witten Z(theta) < Z(0) & Wilson-Dirac det > 0, plus Z_6xZ_7 W(SU(5)') Nelson-Barr no-go (CRY-521).
+     Standing: Lean for Chevalley reality, U(1)_{v5} PQ, discrete Vafa-Witten, and NB no-go; open (CRY-355)
+     Verdict:  LEAD
+     Missing:  PQ quality / global vs gauged U(1)_{v5} resolution, 2-step det(Y_u Y_d) < 0 (arg=pi) sign, and continuum B_{mu nu}.
+
+[21] Neutrinos & PMNS | Delta m^2_21 / |Delta m^2_31| (Neutrino mass-squared splitting ratio)
+     Measured: ~0.0295(15) (from 7.4e-5 / 2.51e-3 eV^2; from memory, to be checked)
+     Records:  CRY-349[open], CRY-157[open/Tgt], CRY-403[computed], CRY-406[computed], CRY-470[parked/Tgt], CRY-725[computed] | Headlines: none
+     Formula:  Type-I seesaw |lam_-| -> m_D^2 / M_R (CRY-157, Targets); no 126 in E8 (CRY-403), 126bar in E10 (CRY-406); Z_5 5bar-anarchy O(eps^0) M_nu (CRY-470). Koide at delta = 2/9 gives 0.0035 vs ~0.030 (CRY-725).
+     Standing: Lean (Targets/parked) for seesaw & anarchy shapes; computed (CRY-406, CRY-725); open
+     Verdict:  OUT OF REACH (Koide delta=2/9 is DIFFERENT: 0.0035)
+     Missing:  Forced Majorana M_R spectrum and Dirac neutrino Yukawas.
+
+[22] Neutrinos & PMNS | m_nu / m_e (Absolute neutrino mass scale ratio)
+     Measured: ~1e-7 (from sqrt(|Delta m^2_31|) ~ 0.050 eV; sum m_nu < 0.12 eV; from memory, to be checked)
+     Records:  CRY-349[open], CRY-157[open/Tgt], CRY-406[computed], CRY-470[parked/Tgt] | Headlines: none
+     Formula:  Type-I seesaw scaling m_D^2 / M_R (CRY-157, Targets) and E10 (126bar, 10) channel (CRY-406, CRY-464); no scale M_R or m_D derived.
+     Standing: Lean (Targets/parked) for seesaw scaling; computed for E10 126bar existence; open
+     Verdict:  OUT OF REACH
+     Missing:  Dynamical seesaw scale M_R / M_Pl and Dirac neutrino Yukawa scale.
+
+[23] Neutrinos & PMNS | theta_12^PMNS (PMNS solar mixing angle)
+     Measured: sin^2(theta_12) ~ 0.307(13) (~33.6 deg; from memory, to be checked)
+     Records:  CRY-351[open], CRY-470[parked/Tgt], CRY-157[open/Tgt], CRY-403[computed], CRY-406[computed], CRY-725[computed] | Headlines: none
+     Formula:  Universal Abelian seesaw no-go vs Z_5 SU(5) 5bar-anarchy Takagi witness U_PMNS_wit (|U_ij| >= 1/3, CRY-470, Targets); qualitative O(1) mixing only.
+     Standing: Lean (Targets/parked) for Abelian seesaw no-go & anarchy witness; open (CRY-351)
+     Verdict:  OUT OF REACH
+     Missing:  Zero-parameter charged-lepton vs neutrino Yukawa diagonalization.
+
+[24] Neutrinos & PMNS | theta_23^PMNS (PMNS atmospheric mixing angle)
+     Measured: sin^2(theta_23) ~ 0.55(3) (~48 deg; from memory, to be checked)
+     Records:  CRY-351[open], CRY-470[parked/Tgt], CRY-157[open/Tgt], CRY-403[computed], CRY-406[computed] | Headlines: none
+     Formula:  Z_5 5bar-anarchy gives generic O(1) mixing (CRY-470, Targets); no specific prediction for theta_23.
+     Standing: Lean (Targets/parked) for anarchy witness; open (CRY-351)
+     Verdict:  OUT OF REACH
+     Missing:  Zero-parameter neutrino and charged-lepton mass matrices.
+
+[25] Neutrinos & PMNS | theta_13^PMNS (PMNS reactor mixing angle)
+     Measured: sin^2(theta_13) ~ 0.0220(7) (~8.5 deg; from memory, to be checked)
+     Records:  CRY-351[open], CRY-470[parked/Tgt], CRY-157[open/Tgt], CRY-403[computed], CRY-406[computed] | Headlines: none
+     Formula:  Z_5 5bar-anarchy witness gives |U_e3| >= 1/3 (larger than 0.15) as an existence witness only; no derived theta_13.
+     Standing: Lean (Targets/parked) for anarchy witness; open (CRY-351)
+     Verdict:  OUT OF REACH
+     Missing:  Zero-parameter lepton mixing mechanism.
+
+[26] Neutrinos & PMNS | delta_CP^PMNS (PMNS leptonic CP phase)
+     Measured: ~195(30) deg (normal ordering, weakly constrained; from memory, to be checked)
+     Records:  CRY-351[open], CRY-470[parked/Tgt], CRY-157[open/Tgt], CRY-138[open/Tgt], CRY-467[proven/Lean] | Headlines: none
+     Formula:  Z_5 5bar-anarchy witness gives J = 16/225 != 0 (CRY-470, Targets); w_0*CP leptogenesis gives high-scale CP asymmetry (CRY-467); no low-energy delta_CP^PMNS value.
+     Standing: Lean (Targets/parked) for J = 16/225 witness; open (CRY-351)
+     Verdict:  OUT OF REACH
+     Missing:  Dynamical lepton Yukawa and Majorana phase structure.
+
+[27] Discrete SM structure | N_gen (Number of fermion generations)
+     Measured: 3 (exact integer; N_nu = 2.984(8) from Z width; from memory, to be checked)
+     Records:  CRY-358[open], CRY-213[computed], CRY-216[proven/Lean], CRY-809[proven/Lean], CRY-435[computed], CRY-436[proven/Lean/Tgt], CRY-457[proven/Lean/Tgt], CRY-461[proven/Lean], CRY-470[parked/Tgt], CRY-403[computed], CRY-633[computed] | Headlines: HL-08, HL-09, HL-39
+     Formula:  E8 (16, 4) + (16bar, 4bar) splits 3 + 1 identically under omega_6 (v[5] = +1,+1,+1,-3), E_6 x A_2^{(7,8)}, s_7 s_8 3-cycle, and E_{13} Phi_8 (CRY-809, CRY-436); affine E9 Z_5 / Z_6 orbifolds isolate copyList3 (CRY-461). Bare E8 still holds 4th copy and mirrors.
+     Standing: Lean for 3+1 structural splits (Physics/Particles/ThreeAndTheFourth, Physics/Particles/ThreeFamiliesCount, Physics/Particles/ThreeGenerations) & Z_5/Z_6 orbifolds; open for dynamical 3-vs-4 selection
+     Verdict:  LEAD
+     Missing:  Dynamical selection of chiral Z_5/Z_6 over Z_3/N=4, removal of 4th copy (or mass > m_Z/2), and dynamical chirality (16 vs 16bar).
+
+[28] Discrete SM structure | Q (in thirds) (Standard Model electric charges)
+     Measured: {0, +-1/3, +-2/3, +-1} (exact quantization; from memory, to be checked)
+     Records:  CRY-013[proven/Lean], CRY-625[proven/Lean], CRY-028[put-in], CRY-764[proven/Lean], CRY-011[proven/Lean], CRY-012[proven/Lean], CRY-628[proven/Lean], CRY-808[proven/Lean], CRY-503[parked/Tgt], MAT-055[proven/Lean] | Headlines: HL-06, HL-07
+     Formula:  On slab 6's 16 even sign choices (Physics/Particles/Sixteen.up_bijOn), Q = T_{3L} + Y gives {0 (x2), +-2/3 (x3), +-1/3 (x3), +-1 (x1)} and all 24 anomaly sums vanish (sixteen_sums); colour + mirror-symmetric spectrum forces Q (CRY-764).
+     Standing: Lean (Physics/Particles/Sixteen, Physics/E8/Hub, Physics/Particles/ChargesForcedOnTheSixteen)
+     Verdict:  FALLS OUT GIVEN CRY-013 (names assumed)
+     Missing:  Put-in: E8 & node order (CRY-026), colour/weak/LH conventions (CRY-027, CRY-028, CRY-205, CRY-013), and overall charge sign.
+
+[29] Gravity | alpha_G (Gravitational coupling (G m_p^2 / hbar c))
+     Measured: ~5.9061(1)e-39 (from memory, to be checked)
+     Records:  CRY-354[open], CRY-582[computed], CRY-346[open], CRY-634[computed], STA-064[adopted/Lean], STA-065[computed/Lean], WAL-058[computed/Lean], QUA-081[open] | Headlines: none
+     Formula:  In lattice units (hbar=c=1), CRY-582 gives G = 24/(pi^2 (3 G_0 - 1)) = 0.76478 axis-steps^2 (G_0 = Gamma(1/4)^4/(4 pi^3) = 1.393204) under 2 untested assumptions (passive mass = nu; 3rd law up to q(pi/2)=1), giving G * nu_max^2 = 1.887 at the maximal body. No formula for proton mass angle nu_p.
+     Standing: Computed for lattice G in steps (under 2 untested assumptions, CRY-582); open (CRY-354) for alpha_G
+     Verdict:  OUT OF REACH
+     Missing:  Proton mass angle nu_p in lattice/Planck units (requires QCD confinement scale & quark masses) and verification of G = 0.7648.
+
+[30] Gravity | m_e / M_Pl (Electron-to-Planck mass ratio)
+     Measured: ~4.1854(1)e-23 (M_Pl = sqrt(hbar c/G) ~ 1.2209e19 GeV; from memory, to be checked)
+     Records:  CRY-354[open], CRY-346[open], CRY-582[computed], CRY-634[computed], STA-065[computed/Lean], WAL-058[computed/Lean] | Headlines: none
+     Formula:  CRY-582 gives l_Pl = sqrt(G) = 0.87452 axis-steps (M_Pl = 1.1435 steps^-1) conditionally; no formula fixes the electron mass angle nu_e.
+     Standing: Computed for M_Pl in steps (conditional, CRY-582); open for m_e / M_Pl
+     Verdict:  OUT OF REACH
+     Missing:  Electron mass angle nu_e (both EWSB scale v_EW/M_Pl and electron Yukawa y_e).
+
+[31] Gravity | v_EW / M_Pl (Electroweak-to-Planck hierarchy)
+     Measured: ~2.017(1)e-17 (v_EW ~ 246.22 GeV; from memory, to be checked)
+     Records:  CRY-353[open], CRY-457[proven/Lean/Tgt], CRY-467[proven/Lean], CRY-470[parked/Tgt], CRY-582[computed] | Headlines: none
+     Formula:  Z_6xZ_6 1-loop betas give dimensional transmutation form exp(-2*pi/(7*alpha_0)) with alpha_0 unfixed; Z_30 Hosotani minimum gives m_W/M_c = 3/8 (O(1), no exponential hierarchy, CRY-467).
+     Standing: Lean for Z_30 Hosotani 3/8 & DW45 algebraic escape (CRY-467, Targets/CRY-470); open (CRY-353)
+     Verdict:  OUT OF REACH
+     Missing:  UV gauge coupling alpha_0 (to fix exp(-2*pi/(7*alpha_0))) or dynamical hierarchy mechanism.
+
+[32] Cosmology | Lambda l_Pl^2 (Cosmological constant in Planck units)
+     Measured: ~2.89(6)e-122 (from Omega_Lambda ~ 0.685, H_0 ~ 67.4 km/s/Mpc; from memory, to be checked)
+     Records:  CRY-356[open], CRY-134[open/Tgt], CRY-464[proven/Lean/Tgt], CRY-582[computed], CRY-583[computed], BOT-118[adopted], COS-041[open], COS-124[open] | Headlines: none
+     Formula:  Unimodular 4x4 trace-free decoupling leaves Lambda_int unfixed (CRY-134, CRY-464); CRY-582/583 note Lambda*(c*age)^2 ~ O(1) with age ~ 2^202 ticks as a guide only, and CRY-583 finds no tower rule gives exponential growth ending in a power law.
+     Standing: Lean for unimodular decoupling leaving Lambda_int free (CRY-464); computed negative growth test (CRY-583); open (CRY-356)
+     Verdict:  OUT OF REACH
+     Missing:  Dynamical vacuum energy mechanism and cosmological tick count / expansion history.
+
+[33] Cosmology | eta_B (Baryon-to-photon ratio)
+     Measured: ~6.12(4)e-10 (Planck BBN/CMB; from memory, to be checked)
+     Records:  CRY-357[open], CRY-138[open/Tgt], CRY-461[proven/Lean], CRY-467[proven/Lean] | Headlines: none
+     Formula:  6x6 sphaleron equilibrium B/(B-L) = (8*N_g + 4*N_H)/(22*N_g + 13*N_H) = 28/79 at (3,1) (CRY-138, Targets); 1+2-step w_0*CP leptogenesis gives crvEpsilon < 0 existence witnesses (CRY-467). No value for eta_B.
+     Standing: Lean (Targets/parked) for 28/79 sphaleron ratio; Lean for crvEpsilon < 0 witnesses (CRY-467); open (CRY-357)
+     Verdict:  OUT OF REACH
+     Missing:  Dynamical leptogenesis mass scales (M_1, m_tilde_1), reheating temperature, and cosmological dilution.
+
+[34] Cosmology | Omega_DM / Omega_b (Dark-matter-to-baryon density ratio)
+     Measured: ~5.36(8) (Omega_c h^2 ~ 0.120, Omega_b h^2 ~ 0.0224; from memory, to be checked)
+     Records:  CRY-357[open], CRY-135[open/Tgt], CRY-461[proven/Lean], CRY-467[proven/Lean], CRY-587[computed], CRY-213[computed] | Headlines: none
+     Formula:  Candidates formalized: Z_5 hidden SU(5)' & E10 alpha_9 stable DM (CRY-467), Z_5 PQ axion (E/N = 8/3, cold dust scaling sin(mt)/(mt), CRY-135, CRY-461), 48 leftover E8 multiplets (CRY-213), frozen sector hunch (CRY-587). No abundance ratio computed.
+     Standing: Lean for alpha_9 stability & axion cold-dust scaling (CRY-467, Targets/CRY-135); open (CRY-357)
+     Verdict:  OUT OF REACH
+     Missing:  Dark matter mass, initial misalignment/freeze-out couplings, and dynamical eta_B.
+
+[35] Cosmology | n_s (Primordial scalar spectral index)
+     Measured: ~0.965(4) (Planck; from memory, to be checked)
+     Records:  CRY-141[open/Tgt], CRY-509[parked/Tgt], CRY-491[parked/Tgt], CRY-583[computed], COS-023[open], COS-029[open] | Headlines: none
+     Formula:  None. CRY-509 explicitly lists (n_s, r) in Limits as uncomputed; toy EscA & exactFLRWScalarV reach N_e >= 60 in Targets (CRY-141), while CRY-583 finds no tower rule gives inflation ending in a power law.
+     Standing: Lean (Targets/parked) for toy N_e >= 60 only; n_s itself uncomputed
+     Verdict:  NOT DONE
+     Missing:  Tower-derived inflaton potential, cosmological perturbations, and slow-roll (n_s, r) calculation.
+
+------------------------------------------------------------------------------------------
+KEYWORD CROSS-CHECK HITS IN REGISTRY
+------------------------------------------------------------------------------------------
+  sin^2_theta_W: 14 records -> CRY-152, CRY-206, CRY-308, CRY-344, CRY-402, CRY-408, CRY-435, CRY-436, CRY-438, CRY-457, CRY-503, CRY-582, CRY-642, CRY-643
+  alpha_s: 4 records -> CRY-345, CRY-402, CRY-406, CRY-582
+  alpha_G: 10 records -> CRY-140, CRY-152, CRY-344, CRY-354, CRY-402, CRY-445, CRY-447, CRY-457, CRY-515, CRY-582
+  theta_QCD: 5 records -> CRY-355, CRY-435, CRY-438, CRY-467, CRY-582
+  eta_B: 6 records -> CRY-133, CRY-357, CRY-582, CRY-725, CRY-728, CRY-731
+  Omega_DM: 2 records -> CRY-357, CRY-582
+  spectral_index_n_s: 3 records -> COS-029, COS-033, CRY-509
+  Koide: 45 records -> CRY-347, CRY-360, CRY-364, CRY-403, CRY-406, CRY-408, CRY-412, CRY-635, CRY-647, CRY-648, CRY-654, CRY-657, CRY-658, CRY-661, CRY-664, CRY-668, CRY-670, CRY-674, CRY-675, CRY-677, CRY-680, CRY-681, CRY-682, CRY-683, CRY-687, CRY-690, CRY-694, CRY-695, CRY-696, CRY-698, CRY-702, CRY-703, CRY-704, CRY-706, CRY-709, CRY-710, CRY-714, CRY-717, CRY-720, CRY-721, CRY-723, CRY-725, CRY-728, CRY-731, CRY-732
+  m_W_over_m_Z: 6 records -> CRY-352, CRY-402, CRY-435, CRY-436, CRY-438, CRY-582
+  m_H_over_m_Z: 3 records -> CRY-352, CRY-402, CRY-436
+  lambda_H: 2 records -> CRY-353, CRY-582
+  CKM: 5 records -> CRY-350, CRY-403, CRY-406, CRY-412, CRY-582
+  PMNS: 7 records -> CRY-351, CRY-403, CRY-406, CRY-412, CRY-470, CRY-472, CRY-582

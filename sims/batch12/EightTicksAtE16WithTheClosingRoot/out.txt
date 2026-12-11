@@ -1,0 +1,31 @@
+[  2.90s] (1) Exact 16x16 match of build_T_prime(theta, W, j) == run1848 split16(T_j) for all j=0..7.
+[  2.90s] 
+(2) Checking T'_j at E16 with closing root gamma':
+[  2.90s]   [FrameA_gam_W] iso=True, root_act_bad=0, TiTj^-1=SuSj=True, S8_symm=True, gain_hist={-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}, gvec=[-1, -2, -2, -3, -2, -2, -1, -1], <r_c,b>=0, <gvec,b>=0
+[  2.91s]   [FrameB_g8gam_H] iso=True, root_act_bad=0, TiTj^-1=SuSj=True, S8_symm=True, gain_hist={-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}, gvec=[0, -1, 0, 0, 0, 0, 0, 0], <r_c,b>=0, <gvec,b>=0
+[  2.91s]   [FrameA_neg_gam_W] iso=True, root_act_bad=0, TiTj^-1=SuSj=True, S8_symm=True, gain_hist={-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}, gvec=[1, 2, 2, 3, 2, 2, 1, 1], <r_c,b>=0, <gvec,b>=0
+[  2.91s]   [FrameB_neg_g8gam_H] iso=True, root_act_bad=0, TiTj^-1=SuSj=True, S8_symm=True, gain_hist={-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}, gvec=[0, 1, 0, 0, 0, 0, 0, 0], <r_c,b>=0, <gvec,b>=0
+[  2.91s]   Frame equivalence diag(g8, I_8) T'^A_j diag(g8^-1, I_8) == T'^B_j (j=0..7): True
+[  2.91s] 
+(3) Projection of closing root gamma' and gain vector M^-1 gamma' on A4 still objects:
+[  2.91s]   [FrameA] b on A4 c1..c5 = ['2', '2', '2', '-3', '-3']
+[  2.91s]     <gamma', c_i>   = ['0', '0', '0', '1', '-1'] (norm^2 in A4 = 2 / 2)
+[  2.91s]     <M^-1 gamma',c> = ['0', '0', '0', '-1', '1'] (norm^2 in A4 = 2 / 2)
+[  2.91s]     <theta, c_i>    = ['3/5', '-2/5', '-2/5', '3/5', '-2/5'] (norm^2 in A4 = 6/5 / 2)
+[  2.91s]   [FrameB] b on A4 c1..c5 = ['2', '2', '2', '-3', '-3']
+[  2.91s]     <gamma', c_i>   = ['0', '0', '0', '1', '-1'] (norm^2 in A4 = 2 / 2)
+[  2.91s]     <M^-1 gamma',c> = ['0', '0', '0', '-1', '1'] (norm^2 in A4 = 2 / 2)
+[  2.91s]     <theta, c_i>    = ['3/5', '-2/5', '-2/5', '3/5', '-2/5'] (norm^2 in A4 = 6/5 / 2)
+[  2.91s] 
+(4) phi-equivariance on E7_L:
+[  2.91s]   W(E7_L) cap E7_L size = 72/126 (intersects D6+A1? W theta = [0, 0, 0, 0, 0, 0, 0, -1]); W(E7(gam)) cap E7(gam) = 126/126 (W gam = [-1, -2, -2, -3, -2, -2, -1, -1])
+[  2.91s]   8 <W e_i, theta> = [6, -2, -2, 6, -2, -2, -2, -2]
+[  2.91s]   objects e_i orthogonal to W^-1 theta: 0/8
+[  2.91s]   E7_L cap W^-1(E7_L) size = 72
+[  2.91s]   On L_both (72 roots): multiset(phi(W alpha)) == multiset(phi(alpha)) fails on 40/72 roots; abs-multiset fails on 40/72!
+[  2.92s]   Block counts of T_0(theta):         {'E7_L<-E7_L': 29, 'E7_L<-theta': 6, 'theta<-E7_L': 3, 'theta<-theta': 1, 'theta<-E7_S': 1, 'theta<-N8': 1, 'E7_S<-E7_L': 21, 'E7_S<-theta': 7, 'E7_S<-E7_S': 13, 'E7_S<-N8': 7, 'N8<-E7_L': 3, 'N8<-theta': 1, 'N8<-E7_S': 1, 'N8<-N8': 1}
+[  2.92s]   Block counts of Phi T_0(theta) Phi: {'E7_L<-E7_L': 13, 'E7_L<-theta': 7, 'E7_L<-E7_S': 21, 'E7_L<-N8': 7, 'theta<-E7_L': 1, 'theta<-theta': 1, 'theta<-E7_S': 3, 'theta<-N8': 1, 'E7_S<-theta': 6, 'E7_S<-E7_S': 29, 'N8<-E7_L': 1, 'N8<-theta': 1, 'N8<-E7_S': 3, 'N8<-N8': 1}
+[  2.92s]   Block counts of T'_0(gamma):        {'E7_L<-E7_L': 29, 'E7_L<-theta': 6, 'E7_L<-E7_S': 7, 'E7_L<-N8': 7, 'theta<-E7_L': 3, 'theta<-theta': 1, 'theta<-E7_S': 1, 'theta<-N8': 1, 'E7_S<-E7_L': 21, 'E7_S<-theta': 7, 'E7_S<-E7_S': 13, 'E7_S<-N8': 7, 'N8<-E7_L': 3, 'N8<-theta': 1, 'N8<-E7_S': 1, 'N8<-N8': 1}
+[  2.92s]   Block counts of Phi T'_0(gamma)Phi: {'E7_L<-E7_L': 13, 'E7_L<-theta': 7, 'E7_L<-E7_S': 21, 'E7_L<-N8': 7, 'theta<-E7_L': 1, 'theta<-theta': 1, 'theta<-E7_S': 3, 'theta<-N8': 1, 'E7_S<-E7_L': 7, 'E7_S<-theta': 6, 'E7_S<-E7_S': 29, 'E7_S<-N8': 7, 'N8<-E7_L': 1, 'N8<-theta': 1, 'N8<-E7_S': 3, 'N8<-N8': 1}
+[  2.93s]   56 steps n_i - n_j kept inside L_8 by T_0(theta): 42/56; by T'_0(gamma): 42/56 (Wait: n_i - n_j with i,j != 0 stay fixed! C_8*3+... = 7*6 = 42!)
+[  2.93s]   [E7(gamma) with A3's W-stable objects] W perm = [1, 2, 3, 4, 0, 6, 7, 5], W(E7(gam))=E7(gam)? True, phi_gam(W alpha) == perm(phi_gam(alpha)) on all 126? True, T'_j link gain on E7(gam)==0? True

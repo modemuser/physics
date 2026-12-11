@@ -1,0 +1,329 @@
+=== A9: The 256 orders as a source of spread ===
+Distinct b_ord: 128 (of 256); distinct 5-sets (unordered): 128
+
+Number of distinct (kind_ord, f_ord, r_ord) distribution orbits over the 256 orders: 65
+
+Orbit 1: size=1, <r, theta>={-2: 1}
+  Total distinct (kind, f) visited = 1: {('Q', -1): 256}
+  Standard-order TL kinds in this orbit: {'Q': 1}
+
+Orbit 2: size=1, <r, theta>={2: 1}
+  Total distinct (kind, f) visited = 1: {('Qbar', 1): 256}
+  Standard-order TL kinds in this orbit: {'Qbar': 1}
+
+Orbit 3: size=2, <r, theta>={0: 2}
+  Total distinct (kind, f) visited = 2: {('L', 3): 128, ('Lbar', -3): 128}
+  Standard-order TL kinds in this orbit: {'L': 1, 'Lbar': 1}
+
+Orbit 4: size=2, <r, theta>={0: 2}
+  Total distinct (kind, f) visited = 13: {('L', 3): 16, ('Lbar', -3): 16, ('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 16, ('Xbar', 5): 16, ('d^c', -2): 24, ('dbar', 2): 24, ('e^c', -6): 8, ('ebar', 6): 8, ('gluon', 0): 32, ('u^c', 4): 16, ('ubar', -4): 16}
+  Standard-order TL kinds in this orbit: {'gluon': 2}
+
+Orbit 5: size=2, <r, theta>={-1: 2}
+  Total distinct (kind, f) visited = 13: {('L', 3): 16, ('Lbar', -3): 24, ('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 16, ('Xbar', 5): 8, ('d^c', -2): 32, ('dbar', 2): 24, ('e^c', -6): 8, ('gluon', 0): 24, ('mover', 0): 8, ('u^c', 4): 16, ('ubar', -4): 16}
+  Standard-order TL kinds in this orbit: {'Lbar': 1, 'dbar': 1}
+
+Orbit 6: size=2, <r, theta>={1: 2}
+  Total distinct (kind, f) visited = 13: {('L', 3): 24, ('Lbar', -3): 16, ('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 8, ('Xbar', 5): 16, ('d^c', -2): 24, ('dbar', 2): 32, ('ebar', 6): 8, ('gluon', 0): 24, ('mover', 0): 8, ('u^c', 4): 16, ('ubar', -4): 16}
+  Standard-order TL kinds in this orbit: {'d^c': 1, 'L': 1}
+
+Orbit 7: size=2, <r, theta>={0: 2}
+  Total distinct (kind, f) visited = 14: {('L', 3): 24, ('Lbar', -3): 24, ('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 8, ('Xbar', 5): 8, ('d^c', -2): 24, ('dbar', 2): 24, ('e^c', -6): 8, ('ebar', 6): 8, ('gluon', 0): 16, ('mover', 0): 16, ('u^c', 4): 16, ('ubar', -4): 16}
+  Standard-order TL kinds in this orbit: {'Qbar': 1, 'Q': 1}
+
+Orbit 8: size=2, <r, theta>={1: 2}
+  Total distinct (kind, f) visited = 13: {('L', 3): 24, ('Lbar', -3): 24, ('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 8, ('Xbar', 5): 8, ('d^c', -2): 24, ('dbar', 2): 32, ('ebar', 6): 8, ('gluon', 0): 16, ('mover', 0): 16, ('u^c', 4): 24, ('ubar', -4): 8}
+  Standard-order TL kinds in this orbit: {'Lbar': 1, 'u^c': 1}
+
+Orbit 9: size=2, <r, theta>={1: 2}
+  Total distinct (kind, f) visited = 12: {('L', 3): 24, ('Lbar', -3): 24, ('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 8, ('Xbar', 5): 8, ('d^c', -2): 24, ('dbar', 2): 32, ('ebar', 6): 8, ('mover', 0): 32, ('u^c', 4): 24, ('ubar', -4): 8}
+  Standard-order TL kinds in this orbit: {'ubar(u)': 1, 'X': 1}
+
+Orbit 10: size=2, <r, theta>={-1: 2}
+  Total distinct (kind, f) visited = 13: {('L', 3): 24, ('Lbar', -3): 24, ('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 8, ('Xbar', 5): 8, ('d^c', -2): 32, ('dbar', 2): 24, ('e^c', -6): 8, ('gluon', 0): 16, ('mover', 0): 16, ('u^c', 4): 8, ('ubar', -4): 24}
+  Standard-order TL kinds in this orbit: {'ubar(u)': 1, 'L': 1}
+
+Orbit 11: size=2, <r, theta>={-1: 2}
+  Total distinct (kind, f) visited = 12: {('L', 3): 24, ('Lbar', -3): 24, ('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 8, ('Xbar', 5): 8, ('d^c', -2): 32, ('dbar', 2): 24, ('e^c', -6): 8, ('mover', 0): 32, ('u^c', 4): 8, ('ubar', -4): 24}
+  Standard-order TL kinds in this orbit: {'X': 1, 'u^c': 1}
+
+Orbit 12: size=2, <r, theta>={-1: 2}
+  Total distinct (kind, f) visited = 12: {('L', 3): 24, ('Lbar', -3): 8, ('Q', -1): 48, ('Qbar', 1): 16, ('X', -5): 24, ('Xbar', 5): 8, ('d^c', -2): 16, ('dbar', 2): 8, ('e^c', -6): 8, ('gluon', 0): 48, ('u^c', 4): 24, ('ubar', -4): 24}
+  Standard-order TL kinds in this orbit: {'d^c': 1, 'Qbar': 1}
+
+Orbit 13: size=2, <r, theta>={0: 2}
+  Total distinct (kind, f) visited = 10: {('L', 3): 32, ('Lbar', -3): 32, ('Q', -1): 16, ('Qbar', 1): 16, ('X', -5): 16, ('Xbar', 5): 16, ('d^c', -2): 32, ('dbar', 2): 32, ('u^c', 4): 32, ('ubar', -4): 32}
+  Standard-order TL kinds in this orbit: {'L': 1, 'Lbar': 1}
+
+Orbit 14: size=2, <r, theta>={0: 2}
+  Total distinct (kind, f) visited = 11: {('L', 3): 32, ('Lbar', -3): 32, ('Q', -1): 32, ('Qbar', 1): 32, ('d^c', -2): 16, ('dbar', 2): 16, ('e^c', -6): 16, ('ebar', 6): 16, ('mover', 0): 32, ('u^c', 4): 16, ('ubar', -4): 16}
+  Standard-order TL kinds in this orbit: {'nu^c/singlet': 2}
+
+Orbit 15: size=2, <r, theta>={0: 2}
+  Total distinct (kind, f) visited = 8: {('L', 3): 32, ('Lbar', -3): 32, ('Q', -1): 32, ('Qbar', 1): 32, ('d^c', -2): 32, ('dbar', 2): 32, ('u^c', 4): 32, ('ubar', -4): 32}
+  Standard-order TL kinds in this orbit: {'dbar': 1, 'd^c': 1}
+
+Orbit 16: size=2, <r, theta>={-1: 2}
+  Total distinct (kind, f) visited = 6: {('L', 3): 32, ('Lbar', -3): 64, ('Qbar', 1): 32, ('d^c', -2): 32, ('dbar', 2): 64, ('ubar', -4): 32}
+  Standard-order TL kinds in this orbit: {'ubar(u)': 1, 'L': 1}
+
+Orbit 17: size=2, <r, theta>={1: 2}
+  Total distinct (kind, f) visited = 8: {('L', 3): 48, ('Lbar', -3): 48, ('Q', -1): 16, ('Xbar', 5): 16, ('d^c', -2): 48, ('dbar', 2): 16, ('u^c', 4): 48, ('ubar', -4): 16}
+  Standard-order TL kinds in this orbit: {'ubar(u)': 1, 'X': 1}
+
+Orbit 18: size=2, <r, theta>={-1: 2}
+  Total distinct (kind, f) visited = 8: {('L', 3): 48, ('Lbar', -3): 48, ('Qbar', 1): 16, ('X', -5): 16, ('d^c', -2): 16, ('dbar', 2): 48, ('u^c', 4): 16, ('ubar', -4): 48}
+  Standard-order TL kinds in this orbit: {'X': 1, 'u^c': 1}
+
+Orbit 19: size=2, <r, theta>={1: 2}
+  Total distinct (kind, f) visited = 6: {('L', 3): 64, ('Lbar', -3): 32, ('Q', -1): 32, ('d^c', -2): 64, ('dbar', 2): 32, ('u^c', 4): 32}
+  Standard-order TL kinds in this orbit: {'Lbar': 1, 'u^c': 1}
+
+Orbit 20: size=2, <r, theta>={0: 2}
+  Total distinct (kind, f) visited = 4: {('L', 3): 64, ('Lbar', -3): 64, ('Q', -1): 64, ('Qbar', 1): 64}
+  Standard-order TL kinds in this orbit: {'Qbar': 1, 'Q': 1}
+
+Orbit 21: size=2, <r, theta>={1: 2}
+  Total distinct (kind, f) visited = 4: {('L', 3): 64, ('Q', -1): 64, ('d^c', -2): 64, ('dbar', 2): 64}
+  Standard-order TL kinds in this orbit: {'d^c': 1, 'L': 1}
+
+Orbit 22: size=2, <r, theta>={1: 2}
+  Total distinct (kind, f) visited = 12: {('L', 3): 8, ('Lbar', -3): 24, ('Q', -1): 16, ('Qbar', 1): 48, ('X', -5): 8, ('Xbar', 5): 24, ('d^c', -2): 8, ('dbar', 2): 16, ('ebar', 6): 8, ('gluon', 0): 48, ('u^c', 4): 24, ('ubar', -4): 24}
+  Standard-order TL kinds in this orbit: {'Q': 1, 'dbar': 1}
+
+Orbit 23: size=2, <r, theta>={-1: 2}
+  Total distinct (kind, f) visited = 4: {('Lbar', -3): 64, ('Qbar', 1): 64, ('d^c', -2): 64, ('dbar', 2): 64}
+  Standard-order TL kinds in this orbit: {'Lbar': 1, 'dbar': 1}
+
+Orbit 24: size=2, <r, theta>={1: 2}
+  Total distinct (kind, f) visited = 2: {('Q', -1): 128, ('dbar', 2): 128}
+  Standard-order TL kinds in this orbit: {'Q': 1, 'dbar': 1}
+
+Orbit 25: size=2, <r, theta>={0: 2}
+  Total distinct (kind, f) visited = 8: {('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 32, ('Xbar', 5): 32, ('d^c', -2): 32, ('dbar', 2): 32, ('u^c', 4): 32, ('ubar', -4): 32}
+  Standard-order TL kinds in this orbit: {'dbar': 1, 'd^c': 1}
+
+Orbit 26: size=2, <r, theta>={0: 2}
+  Total distinct (kind, f) visited = 4: {('Q', -1): 64, ('Qbar', 1): 64, ('X', -5): 64, ('Xbar', 5): 64}
+  Standard-order TL kinds in this orbit: {'Qbar': 1, 'Q': 1}
+
+Orbit 27: size=2, <r, theta>={0: 2}
+  Total distinct (kind, f) visited = 4: {('Q', -1): 64, ('Qbar', 1): 64, ('u^c', 4): 64, ('ubar', -4): 64}
+  Standard-order TL kinds in this orbit: {'Qbar': 1, 'Q': 1}
+
+Orbit 28: size=2, <r, theta>={-1: 2}
+  Total distinct (kind, f) visited = 2: {('Qbar', 1): 128, ('d^c', -2): 128}
+  Standard-order TL kinds in this orbit: {'d^c': 1, 'Qbar': 1}
+
+Orbit 29: size=2, <r, theta>={0: 2}
+  Total distinct (kind, f) visited = 2: {('d^c', -2): 128, ('dbar', 2): 128}
+  Standard-order TL kinds in this orbit: {'dbar': 1, 'd^c': 1}
+
+Orbit 30: size=2, <r, theta>={0: 2}
+  Total distinct (kind, f) visited = 8: {('d^c', -2): 56, ('dbar', 2): 56, ('e^c', -6): 8, ('ebar', 6): 8, ('gluon', 0): 32, ('mover', 0): 32, ('u^c', 4): 32, ('ubar', -4): 32}
+  Standard-order TL kinds in this orbit: {'dbar': 1, 'd^c': 1}
+
+Orbit 31: size=2, <r, theta>={0: 2}
+  Total distinct (kind, f) visited = 7: {('d^c', -2): 56, ('dbar', 2): 56, ('e^c', -6): 8, ('ebar', 6): 8, ('mover', 0): 64, ('u^c', 4): 32, ('ubar', -4): 32}
+  Standard-order TL kinds in this orbit: {'e^c': 1, 'ebar': 1}
+
+Orbit 32: size=2, <r, theta>={0: 2}
+  Total distinct (kind, f) visited = 4: {('d^c', -2): 96, ('dbar', 2): 96, ('e^c', -6): 32, ('ebar', 6): 32}
+  Standard-order TL kinds in this orbit: {'d^c': 1, 'dbar': 1}
+
+Orbit 33: size=4, <r, theta>={0: 4}
+  Total distinct (kind, f) visited = 13: {('L', 3): 16, ('Lbar', -3): 16, ('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 16, ('Xbar', 5): 16, ('d^c', -2): 40, ('dbar', 2): 40, ('e^c', -6): 8, ('ebar', 6): 8, ('mover', 0): 16, ('u^c', 4): 8, ('ubar', -4): 8}
+  Standard-order TL kinds in this orbit: {'Q': 1, 'ubar(u)': 1, 'u^c': 1, 'Qbar': 1}
+
+Orbit 34: size=4, <r, theta>={-1: 4}
+  Total distinct (kind, f) visited = 13: {('L', 3): 16, ('Lbar', -3): 28, ('Q', -1): 40, ('Qbar', 1): 32, ('X', -5): 8, ('Xbar', 5): 4, ('d^c', -2): 32, ('dbar', 2): 28, ('e^c', -6): 4, ('gluon', 0): 36, ('mover', 0): 4, ('u^c', 4): 8, ('ubar', -4): 16}
+  Standard-order TL kinds in this orbit: {'Qbar': 1, 'Q': 1, 'gluon': 1, 'd^c': 1}
+
+Orbit 35: size=4, <r, theta>={0: 4}
+  Total distinct (kind, f) visited = 13: {('L', 3): 20, ('Lbar', -3): 20, ('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 12, ('Xbar', 5): 12, ('d^c', -2): 28, ('dbar', 2): 28, ('e^c', -6): 4, ('ebar', 6): 4, ('mover', 0): 32, ('u^c', 4): 16, ('ubar', -4): 16}
+  Standard-order TL kinds in this orbit: {'nu^c/singlet': 2, 'Lbar': 1, 'L': 1}
+
+Orbit 36: size=4, <r, theta>={1: 4}
+  Total distinct (kind, f) visited = 13: {('L', 3): 20, ('Lbar', -3): 20, ('Q', -1): 40, ('Qbar', 1): 40, ('X', -5): 4, ('Xbar', 5): 4, ('d^c', -2): 20, ('dbar', 2): 40, ('ebar', 6): 4, ('gluon', 0): 24, ('mover', 0): 16, ('u^c', 4): 20, ('ubar', -4): 4}
+  Standard-order TL kinds in this orbit: {'Qbar': 1, 'Q': 1, 'dbar': 1, 'gluon': 1}
+
+Orbit 37: size=4, <r, theta>={1: 4}
+  Total distinct (kind, f) visited = 12: {('L', 3): 20, ('Lbar', -3): 20, ('Q', -1): 40, ('Qbar', 1): 40, ('X', -5): 4, ('Xbar', 5): 4, ('d^c', -2): 20, ('dbar', 2): 40, ('ebar', 6): 4, ('mover', 0): 40, ('u^c', 4): 20, ('ubar', -4): 4}
+  Standard-order TL kinds in this orbit: {'nu^c/singlet': 1, 'd^c': 1, 'L': 1, 'Qbar': 1}
+
+Orbit 38: size=4, <r, theta>={0: 4}
+  Total distinct (kind, f) visited = 14: {('L', 3): 20, ('Lbar', -3): 20, ('Q', -1): 40, ('Qbar', 1): 40, ('X', -5): 4, ('Xbar', 5): 4, ('d^c', -2): 28, ('dbar', 2): 28, ('e^c', -6): 4, ('ebar', 6): 4, ('gluon', 0): 24, ('mover', 0): 8, ('u^c', 4): 16, ('ubar', -4): 16}
+  Standard-order TL kinds in this orbit: {'Q': 1, 'Lbar': 1, 'L': 1, 'Qbar': 1}
+
+Orbit 39: size=4, <r, theta>={-1: 4}
+  Total distinct (kind, f) visited = 13: {('L', 3): 20, ('Lbar', -3): 20, ('Q', -1): 40, ('Qbar', 1): 40, ('X', -5): 4, ('Xbar', 5): 4, ('d^c', -2): 40, ('dbar', 2): 20, ('e^c', -6): 4, ('gluon', 0): 24, ('mover', 0): 16, ('u^c', 4): 4, ('ubar', -4): 20}
+  Standard-order TL kinds in this orbit: {'gluon': 1, 'd^c': 1, 'Qbar': 1, 'Q': 1}
+
+Orbit 40: size=4, <r, theta>={-1: 4}
+  Total distinct (kind, f) visited = 12: {('L', 3): 20, ('Lbar', -3): 20, ('Q', -1): 40, ('Qbar', 1): 40, ('X', -5): 4, ('Xbar', 5): 4, ('d^c', -2): 40, ('dbar', 2): 20, ('e^c', -6): 4, ('mover', 0): 40, ('u^c', 4): 4, ('ubar', -4): 20}
+  Standard-order TL kinds in this orbit: {'Q': 1, 'Lbar': 1, 'dbar': 1, 'nu^c/singlet': 1}
+
+Orbit 41: size=4, <r, theta>={1: 4}
+  Total distinct (kind, f) visited = 12: {('L', 3): 20, ('Lbar', -3): 24, ('Q', -1): 24, ('Qbar', 1): 40, ('X', -5): 4, ('Xbar', 5): 16, ('d^c', -2): 20, ('dbar', 2): 24, ('ebar', 6): 4, ('mover', 0): 40, ('u^c', 4): 24, ('ubar', -4): 16}
+  Standard-order TL kinds in this orbit: {'dbar': 2, 'Q': 2}
+
+Orbit 42: size=4, <r, theta>={-1: 4}
+  Total distinct (kind, f) visited = 13: {('L', 3): 20, ('Lbar', -3): 28, ('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 12, ('Xbar', 5): 4, ('d^c', -2): 32, ('dbar', 2): 28, ('e^c', -6): 4, ('gluon', 0): 24, ('mover', 0): 8, ('u^c', 4): 12, ('ubar', -4): 20}
+  Standard-order TL kinds in this orbit: {'dbar': 1, 'nu^c/singlet': 1, 'Q': 1, 'Lbar': 1}
+
+Orbit 43: size=4, <r, theta>={-1: 4}
+  Total distinct (kind, f) visited = 12: {('L', 3): 24, ('Lbar', -3): 20, ('Q', -1): 40, ('Qbar', 1): 24, ('X', -5): 16, ('Xbar', 5): 4, ('d^c', -2): 24, ('dbar', 2): 20, ('e^c', -6): 4, ('mover', 0): 40, ('u^c', 4): 16, ('ubar', -4): 24}
+  Standard-order TL kinds in this orbit: {'Qbar': 2, 'd^c': 2}
+
+Orbit 44: size=4, <r, theta>={0: 4}
+  Total distinct (kind, f) visited = 14: {('L', 3): 24, ('Lbar', -3): 24, ('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 8, ('Xbar', 5): 8, ('d^c', -2): 28, ('dbar', 2): 28, ('e^c', -6): 4, ('ebar', 6): 4, ('gluon', 0): 16, ('mover', 0): 16, ('u^c', 4): 16, ('ubar', -4): 16}
+  Standard-order TL kinds in this orbit: {'d^c': 1, 'ubar(u)': 1, 'u^c': 1, 'dbar': 1}
+
+Orbit 45: size=4, <r, theta>={1: 4}
+  Total distinct (kind, f) visited = 12: {('L', 3): 24, ('Lbar', -3): 8, ('Q', -1): 48, ('Qbar', 1): 24, ('X', -5): 8, ('Xbar', 5): 16, ('d^c', -2): 24, ('dbar', 2): 48, ('ebar', 6): 8, ('mover', 0): 24, ('u^c', 4): 8, ('ubar', -4): 16}
+  Standard-order TL kinds in this orbit: {'u^c': 1, 'nu^c/singlet': 1, 'Qbar': 1, 'Lbar': 1}
+
+Orbit 46: size=4, <r, theta>={1: 4}
+  Total distinct (kind, f) visited = 13: {('L', 3): 28, ('Lbar', -3): 16, ('Q', -1): 32, ('Qbar', 1): 40, ('X', -5): 4, ('Xbar', 5): 8, ('d^c', -2): 28, ('dbar', 2): 32, ('ebar', 6): 4, ('gluon', 0): 36, ('mover', 0): 4, ('u^c', 4): 16, ('ubar', -4): 8}
+  Standard-order TL kinds in this orbit: {'dbar': 1, 'gluon': 1, 'Qbar': 1, 'Q': 1}
+
+Orbit 47: size=4, <r, theta>={1: 4}
+  Total distinct (kind, f) visited = 13: {('L', 3): 28, ('Lbar', -3): 20, ('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 4, ('Xbar', 5): 12, ('d^c', -2): 28, ('dbar', 2): 32, ('ebar', 6): 4, ('gluon', 0): 24, ('mover', 0): 8, ('u^c', 4): 20, ('ubar', -4): 12}
+  Standard-order TL kinds in this orbit: {'L': 1, 'Qbar': 1, 'nu^c/singlet': 1, 'd^c': 1}
+
+Orbit 48: size=4, <r, theta>={0: 4}
+  Total distinct (kind, f) visited = 13: {('L', 3): 32, ('Lbar', -3): 32, ('Q', -1): 24, ('Qbar', 1): 24, ('X', -5): 8, ('Xbar', 5): 8, ('d^c', -2): 24, ('dbar', 2): 24, ('e^c', -6): 8, ('ebar', 6): 8, ('mover', 0): 48, ('u^c', 4): 8, ('ubar', -4): 8}
+  Standard-order TL kinds in this orbit: {'d^c': 1, 'X': 2, 'dbar': 1}
+
+Orbit 49: size=4, <r, theta>={0: 4}
+  Total distinct (kind, f) visited = 8: {('L', 3): 32, ('Lbar', -3): 32, ('Q', -1): 32, ('Qbar', 1): 32, ('d^c', -2): 32, ('dbar', 2): 32, ('e^c', -6): 32, ('ebar', 6): 32}
+  Standard-order TL kinds in this orbit: {'Lbar': 1, 'e^c': 1, 'ebar': 1, 'L': 1}
+
+Orbit 50: size=4, <r, theta>={0: 4}
+  Total distinct (kind, f) visited = 5: {('L', 3): 64, ('Lbar', -3): 64, ('e^c', -6): 16, ('ebar', 6): 16, ('mover', 0): 96}
+  Standard-order TL kinds in this orbit: {'Lbar': 1, 'e^c': 1, 'ebar': 1, 'L': 1}
+
+Orbit 51: size=4, <r, theta>={-1: 4}
+  Total distinct (kind, f) visited = 12: {('L', 3): 8, ('Lbar', -3): 24, ('Q', -1): 24, ('Qbar', 1): 48, ('X', -5): 16, ('Xbar', 5): 8, ('d^c', -2): 48, ('dbar', 2): 24, ('e^c', -6): 8, ('mover', 0): 24, ('u^c', 4): 16, ('ubar', -4): 8}
+  Standard-order TL kinds in this orbit: {'L': 1, 'Q': 1, 'nu^c/singlet': 1, 'ubar(u)': 1}
+
+Orbit 52: size=4, <r, theta>={0: 4}
+  Total distinct (kind, f) visited = 7: {('d^c', -2): 48, ('dbar', 2): 48, ('e^c', -6): 16, ('ebar', 6): 16, ('mover', 0): 64, ('u^c', 4): 32, ('ubar', -4): 32}
+  Standard-order TL kinds in this orbit: {'ubar(u)': 1, 'e^c': 1, 'ebar': 1, 'u^c': 1}
+
+Orbit 53: size=4, <r, theta>={0: 4}
+  Total distinct (kind, f) visited = 8: {('d^c', -2): 60, ('dbar', 2): 60, ('e^c', -6): 4, ('ebar', 6): 4, ('gluon', 0): 48, ('mover', 0): 32, ('u^c', 4): 24, ('ubar', -4): 24}
+  Standard-order TL kinds in this orbit: {'nu^c/singlet': 2, 'd^c': 1, 'dbar': 1}
+
+Orbit 54: size=4, <r, theta>={0: 4}
+  Total distinct (kind, f) visited = 7: {('d^c', -2): 60, ('dbar', 2): 60, ('e^c', -6): 4, ('ebar', 6): 4, ('mover', 0): 80, ('u^c', 4): 24, ('ubar', -4): 24}
+  Standard-order TL kinds in this orbit: {'d^c': 1, 'ubar(u)': 1, 'u^c': 1, 'dbar': 1}
+
+Orbit 55: size=4, <r, theta>={0: 4}
+  Total distinct (kind, f) visited = 4: {('d^c', -2): 64, ('dbar', 2): 64, ('u^c', 4): 64, ('ubar', -4): 64}
+  Standard-order TL kinds in this orbit: {'u^c': 1, 'dbar': 1, 'd^c': 1, 'ubar(u)': 1}
+
+Orbit 56: size=6, <r, theta>={0: 6}
+  Total distinct (kind, f) visited = 10: {('L', 3): 16, ('Lbar', -3): 16, ('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 16, ('Xbar', 5): 16, ('d^c', -2): 48, ('dbar', 2): 48, ('e^c', -6): 16, ('ebar', 6): 16}
+  Standard-order TL kinds in this orbit: {'Q': 1, 'd^c': 1, 'X': 2, 'dbar': 1, 'Qbar': 1}
+
+Orbit 57: size=8, <r, theta>={0: 8}
+  Total distinct (kind, f) visited = 10: {('L', 3): 16, ('Lbar', -3): 16, ('Q', -1): 48, ('Qbar', 1): 48, ('d^c', -2): 16, ('dbar', 2): 16, ('e^c', -6): 16, ('ebar', 6): 16, ('u^c', 4): 32, ('ubar', -4): 32}
+  Standard-order TL kinds in this orbit: {'Qbar': 2, 'd^c': 1, 'Q': 2, 'ubar(u)': 1, 'u^c': 1, 'dbar': 1}
+
+Orbit 58: size=8, <r, theta>={-1: 8}
+  Total distinct (kind, f) visited = 12: {('L', 3): 16, ('Lbar', -3): 26, ('Q', -1): 40, ('Qbar', 1): 36, ('X', -5): 8, ('Xbar', 5): 2, ('d^c', -2): 36, ('dbar', 2): 26, ('e^c', -6): 2, ('mover', 0): 40, ('u^c', 4): 8, ('ubar', -4): 16}
+  Standard-order TL kinds in this orbit: {'Q': 1, 'ubar(u)': 1, 'Lbar': 1, 'e^c': 1, 'X': 1, 'dbar': 1, 'L': 1, 'nu^c/singlet': 1}
+
+Orbit 59: size=8, <r, theta>={-1: 8}
+  Total distinct (kind, f) visited = 13: {('L', 3): 16, ('Lbar', -3): 32, ('Q', -1): 40, ('Qbar', 1): 24, ('W', 0): 32, ('X', -5): 8, ('Xbar', 5): 8, ('d^c', -2): 24, ('dbar', 2): 32, ('e^c', -6): 8, ('mover', 0): 8, ('u^c', 4): 8, ('ubar', -4): 16}
+  Standard-order TL kinds in this orbit: {'dbar': 1, 'Qbar': 2, 'W': 1, 'Q': 1, 'd^c': 2, 'Lbar': 1}
+
+Orbit 60: size=8, <r, theta>={0: 8}
+  Total distinct (kind, f) visited = 13: {('L', 3): 22, ('Lbar', -3): 22, ('Q', -1): 36, ('Qbar', 1): 36, ('X', -5): 6, ('Xbar', 5): 6, ('d^c', -2): 30, ('dbar', 2): 30, ('e^c', -6): 2, ('ebar', 6): 2, ('mover', 0): 40, ('u^c', 4): 12, ('ubar', -4): 12}
+  Standard-order TL kinds in this orbit: {'u^c': 1, 'Qbar': 2, 'dbar': 1, 'Q': 2, 'd^c': 1, 'ubar(u)': 1}
+
+Orbit 61: size=8, <r, theta>={0: 8}
+  Total distinct (kind, f) visited = 13: {('L', 3): 24, ('Lbar', -3): 24, ('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 8, ('Xbar', 5): 8, ('d^c', -2): 28, ('dbar', 2): 28, ('e^c', -6): 4, ('ebar', 6): 4, ('mover', 0): 40, ('u^c', 4): 12, ('ubar', -4): 12}
+  Standard-order TL kinds in this orbit: {'L': 1, 'nu^c/singlet': 2, 'Qbar': 1, 'd^c': 1, 'dbar': 1, 'Q': 1, 'Lbar': 1}
+
+Orbit 62: size=8, <r, theta>={1: 8}
+  Total distinct (kind, f) visited = 12: {('L', 3): 26, ('Lbar', -3): 16, ('Q', -1): 36, ('Qbar', 1): 40, ('X', -5): 2, ('Xbar', 5): 8, ('d^c', -2): 26, ('dbar', 2): 36, ('ebar', 6): 2, ('mover', 0): 40, ('u^c', 4): 16, ('ubar', -4): 8}
+  Standard-order TL kinds in this orbit: {'nu^c/singlet': 1, 'Lbar': 1, 'd^c': 1, 'X': 1, 'ebar': 1, 'L': 1, 'u^c': 1, 'Qbar': 1}
+
+Orbit 63: size=8, <r, theta>={1: 8}
+  Total distinct (kind, f) visited = 13: {('L', 3): 32, ('Lbar', -3): 16, ('Q', -1): 24, ('Qbar', 1): 40, ('W', 0): 32, ('X', -5): 8, ('Xbar', 5): 8, ('d^c', -2): 32, ('dbar', 2): 24, ('ebar', 6): 8, ('mover', 0): 8, ('u^c', 4): 16, ('ubar', -4): 8}
+  Standard-order TL kinds in this orbit: {'L': 1, 'dbar': 2, 'Qbar': 1, 'W': 1, 'Q': 2, 'd^c': 1}
+
+Orbit 64: size=12, <r, theta>={0: 12}
+  Total distinct (kind, f) visited = 11: {('L', 3): 16, ('Lbar', -3): 16, ('Q', -1): 48, ('Qbar', 1): 48, ('d^c', -2): 24, ('dbar', 2): 24, ('e^c', -6): 8, ('ebar', 6): 8, ('mover', 0): 16, ('u^c', 4): 24, ('ubar', -4): 24}
+  Standard-order TL kinds in this orbit: {'nu^c/singlet': 2, 'Q': 1, 'Lbar': 1, 'ubar(u)': 2, 'd^c': 1, 'u^c': 2, 'dbar': 1, 'L': 1, 'Qbar': 1}
+
+Orbit 65: size=12, <r, theta>={0: 12}
+  Total distinct (kind, f) visited = 13: {('L', 3): 24, ('Lbar', -3): 24, ('Q', -1): 32, ('Qbar', 1): 32, ('X', -5): 8, ('Xbar', 5): 8, ('d^c', -2): 24, ('dbar', 2): 24, ('e^c', -6): 8, ('ebar', 6): 8, ('mover', 0): 32, ('u^c', 4): 16, ('ubar', -4): 16}
+  Standard-order TL kinds in this orbit: {'Lbar': 2, 'dbar': 1, 'Q': 1, 'X': 2, 'nu^c/singlet': 2, 'L': 2, 'Qbar': 1, 'd^c': 1}
+
+Number of orbits ignoring sign (|f|, unsigned kind): 63
+  Unsigned orbit 1: size=2, <r, theta>={-2: 1, 2: 1}, visited={'Q': 256}
+  Unsigned orbit 2: size=2, <r, theta>={-1: 2}, visited={'Q': 128, 'd^c': 128}
+  Unsigned orbit 3: size=2, <r, theta>={-1: 2}, visited={'L': 96, 'Q': 32, 'd': 64, 'd^c': 32, 'u': 32}
+  Unsigned orbit 4: size=2, <r, theta>={-1: 2}, visited={'L': 96, 'Q': 16, 'X': 16, 'd': 48, 'd^c': 16, 'u': 48, 'u^c': 16}
+  Unsigned orbit 5: size=2, <r, theta>={-1: 2}, visited={'L': 32, 'Q': 64, 'X': 32, 'd': 8, 'd^c': 16, 'e^c': 8, 'gluon': 48, 'u': 24, 'u^c': 24}
+  Unsigned orbit 6: size=2, <r, theta>={-1: 2}, visited={'L': 40, 'Q': 64, 'X': 24, 'd': 24, 'd^c': 32, 'e^c': 8, 'gluon': 24, 'mover': 8, 'u': 16, 'u^c': 16}
+  Unsigned orbit 7: size=2, <r, theta>={-1: 2}, visited={'L': 48, 'Q': 64, 'X': 16, 'd': 24, 'd^c': 32, 'e^c': 8, 'gluon': 16, 'mover': 16, 'u': 24, 'u^c': 8}
+  Unsigned orbit 8: size=2, <r, theta>={-1: 2}, visited={'L': 48, 'Q': 64, 'X': 16, 'd': 24, 'd^c': 32, 'e^c': 8, 'mover': 32, 'u': 24, 'u^c': 8}
+  Unsigned orbit 9: size=2, <r, theta>={0: 2}, visited={'d': 56, 'd^c': 56, 'e': 8, 'e^c': 8, 'mover': 64, 'u': 32, 'u^c': 32}
+  Unsigned orbit 10: size=2, <r, theta>={0: 2}, visited={'d': 56, 'd^c': 56, 'e': 8, 'e^c': 8, 'gluon': 32, 'mover': 32, 'u': 32, 'u^c': 32}
+  Unsigned orbit 11: size=2, <r, theta>={0: 2}, visited={'L': 48, 'Q': 64, 'X': 16, 'd': 24, 'd^c': 24, 'e': 8, 'e^c': 8, 'gluon': 16, 'mover': 16, 'u': 16, 'u^c': 16}
+  Unsigned orbit 12: size=2, <r, theta>={0: 2}, visited={'L': 64, 'Q': 64, 'd': 16, 'd^c': 16, 'e': 16, 'e^c': 16, 'mover': 32, 'u': 16, 'u^c': 16}
+  Unsigned orbit 13: size=2, <r, theta>={0: 2}, visited={'L': 32, 'Q': 64, 'X': 32, 'd': 24, 'd^c': 24, 'e': 8, 'e^c': 8, 'gluon': 32, 'u': 16, 'u^c': 16}
+  Unsigned orbit 14: size=2, <r, theta>={0: 2}, visited={'d': 96, 'd^c': 96, 'e': 32, 'e^c': 32}
+  Unsigned orbit 15: size=2, <r, theta>={0: 2}, visited={'d': 128, 'd^c': 128}
+  Unsigned orbit 16: size=2, <r, theta>={0: 2}, visited={'L': 256}
+  Unsigned orbit 17: size=2, <r, theta>={0: 2}, visited={'L': 64, 'Q': 32, 'X': 32, 'd': 32, 'd^c': 32, 'u': 32, 'u^c': 32}
+  Unsigned orbit 18: size=2, <r, theta>={0: 2}, visited={'Q': 64, 'X': 64, 'd': 32, 'd^c': 32, 'u': 32, 'u^c': 32}
+  Unsigned orbit 19: size=2, <r, theta>={0: 2}, visited={'Q': 128, 'X': 128}
+  Unsigned orbit 20: size=2, <r, theta>={0: 2}, visited={'L': 64, 'Q': 64, 'd': 32, 'd^c': 32, 'u': 32, 'u^c': 32}
+  Unsigned orbit 21: size=2, <r, theta>={0: 2}, visited={'Q': 128, 'u': 64, 'u^c': 64}
+  Unsigned orbit 22: size=2, <r, theta>={0: 2}, visited={'L': 128, 'Q': 128}
+  Unsigned orbit 23: size=2, <r, theta>={1: 2}, visited={'Q': 128, 'd': 128}
+  Unsigned orbit 24: size=2, <r, theta>={1: 2}, visited={'L': 96, 'Q': 32, 'd': 32, 'd^c': 64, 'u^c': 32}
+  Unsigned orbit 25: size=2, <r, theta>={1: 2}, visited={'L': 96, 'Q': 16, 'X': 16, 'd': 16, 'd^c': 48, 'u': 16, 'u^c': 48}
+  Unsigned orbit 26: size=2, <r, theta>={1: 2}, visited={'L': 32, 'Q': 64, 'X': 32, 'd': 16, 'd^c': 8, 'e': 8, 'gluon': 48, 'u': 24, 'u^c': 24}
+  Unsigned orbit 27: size=2, <r, theta>={1: 2}, visited={'L': 40, 'Q': 64, 'X': 24, 'd': 32, 'd^c': 24, 'e': 8, 'gluon': 24, 'mover': 8, 'u': 16, 'u^c': 16}
+  Unsigned orbit 28: size=2, <r, theta>={1: 2}, visited={'L': 48, 'Q': 64, 'X': 16, 'd': 32, 'd^c': 24, 'e': 8, 'gluon': 16, 'mover': 16, 'u': 8, 'u^c': 24}
+  Unsigned orbit 29: size=2, <r, theta>={1: 2}, visited={'L': 48, 'Q': 64, 'X': 16, 'd': 32, 'd^c': 24, 'e': 8, 'mover': 32, 'u': 8, 'u^c': 24}
+  Unsigned orbit 30: size=4, <r, theta>={-1: 2, 1: 2}, visited={'L': 64, 'Q': 64, 'd': 64, 'd^c': 64}
+  Unsigned orbit 31: size=4, <r, theta>={-1: 4}, visited={'L': 44, 'Q': 64, 'X': 20, 'd': 20, 'd^c': 24, 'e^c': 4, 'mover': 40, 'u': 24, 'u^c': 16}
+  Unsigned orbit 32: size=4, <r, theta>={-1: 4}, visited={'L': 48, 'Q': 64, 'X': 16, 'd': 28, 'd^c': 32, 'e^c': 4, 'gluon': 24, 'mover': 8, 'u': 20, 'u^c': 12}
+  Unsigned orbit 33: size=4, <r, theta>={-1: 4}, visited={'L': 44, 'Q': 72, 'X': 12, 'd': 28, 'd^c': 32, 'e^c': 4, 'gluon': 36, 'mover': 4, 'u': 16, 'u^c': 8}
+  Unsigned orbit 34: size=4, <r, theta>={-1: 4}, visited={'L': 40, 'Q': 80, 'X': 8, 'd': 20, 'd^c': 40, 'e^c': 4, 'gluon': 24, 'mover': 16, 'u': 20, 'u^c': 4}
+  Unsigned orbit 35: size=4, <r, theta>={-1: 4}, visited={'L': 40, 'Q': 80, 'X': 8, 'd': 20, 'd^c': 40, 'e^c': 4, 'mover': 40, 'u': 20, 'u^c': 4}
+  Unsigned orbit 36: size=4, <r, theta>={0: 4}, visited={'d': 60, 'd^c': 60, 'e': 4, 'e^c': 4, 'mover': 80, 'u': 24, 'u^c': 24}
+  Unsigned orbit 37: size=4, <r, theta>={-1: 4}, visited={'L': 32, 'Q': 72, 'X': 24, 'd': 24, 'd^c': 48, 'e^c': 8, 'mover': 24, 'u': 8, 'u^c': 16}
+  Unsigned orbit 38: size=4, <r, theta>={0: 4}, visited={'L': 64, 'Q': 48, 'X': 16, 'd': 24, 'd^c': 24, 'e': 8, 'e^c': 8, 'mover': 48, 'u': 8, 'u^c': 8}
+  Unsigned orbit 39: size=4, <r, theta>={0: 4}, visited={'L': 128, 'e': 16, 'e^c': 16, 'mover': 96}
+  Unsigned orbit 40: size=4, <r, theta>={0: 4}, visited={'d': 60, 'd^c': 60, 'e': 4, 'e^c': 4, 'gluon': 48, 'mover': 32, 'u': 24, 'u^c': 24}
+  Unsigned orbit 41: size=4, <r, theta>={0: 4}, visited={'L': 40, 'Q': 80, 'X': 8, 'd': 28, 'd^c': 28, 'e': 4, 'e^c': 4, 'gluon': 24, 'mover': 8, 'u': 16, 'u^c': 16}
+  Unsigned orbit 42: size=4, <r, theta>={0: 4}, visited={'L': 48, 'Q': 64, 'X': 16, 'd': 28, 'd^c': 28, 'e': 4, 'e^c': 4, 'gluon': 16, 'mover': 16, 'u': 16, 'u^c': 16}
+  Unsigned orbit 43: size=4, <r, theta>={0: 4}, visited={'d': 48, 'd^c': 48, 'e': 16, 'e^c': 16, 'mover': 64, 'u': 32, 'u^c': 32}
+  Unsigned orbit 44: size=4, <r, theta>={0: 4}, visited={'d': 64, 'd^c': 64, 'u': 64, 'u^c': 64}
+  Unsigned orbit 45: size=4, <r, theta>={0: 4}, visited={'L': 40, 'Q': 64, 'X': 24, 'd': 28, 'd^c': 28, 'e': 4, 'e^c': 4, 'mover': 32, 'u': 16, 'u^c': 16}
+  Unsigned orbit 46: size=4, <r, theta>={0: 4}, visited={'L': 32, 'Q': 64, 'X': 32, 'd': 40, 'd^c': 40, 'e': 8, 'e^c': 8, 'mover': 16, 'u': 8, 'u^c': 8}
+  Unsigned orbit 47: size=4, <r, theta>={0: 4}, visited={'L': 64, 'Q': 64, 'd': 32, 'd^c': 32, 'e': 32, 'e^c': 32}
+  Unsigned orbit 48: size=4, <r, theta>={1: 4}, visited={'L': 44, 'Q': 64, 'X': 20, 'd': 24, 'd^c': 20, 'e': 4, 'mover': 40, 'u': 16, 'u^c': 24}
+  Unsigned orbit 49: size=4, <r, theta>={1: 4}, visited={'L': 48, 'Q': 64, 'X': 16, 'd': 32, 'd^c': 28, 'e': 4, 'gluon': 24, 'mover': 8, 'u': 12, 'u^c': 20}
+  Unsigned orbit 50: size=4, <r, theta>={1: 4}, visited={'L': 44, 'Q': 72, 'X': 12, 'd': 32, 'd^c': 28, 'e': 4, 'gluon': 36, 'mover': 4, 'u': 8, 'u^c': 16}
+  Unsigned orbit 51: size=4, <r, theta>={1: 4}, visited={'L': 40, 'Q': 80, 'X': 8, 'd': 40, 'd^c': 20, 'e': 4, 'gluon': 24, 'mover': 16, 'u': 4, 'u^c': 20}
+  Unsigned orbit 52: size=4, <r, theta>={1: 4}, visited={'L': 40, 'Q': 80, 'X': 8, 'd': 40, 'd^c': 20, 'e': 4, 'mover': 40, 'u': 4, 'u^c': 20}
+  Unsigned orbit 53: size=4, <r, theta>={1: 4}, visited={'L': 32, 'Q': 72, 'X': 24, 'd': 48, 'd^c': 24, 'e': 8, 'mover': 24, 'u': 16, 'u^c': 8}
+  Unsigned orbit 54: size=6, <r, theta>={0: 6}, visited={'L': 32, 'Q': 64, 'X': 32, 'd': 48, 'd^c': 48, 'e': 16, 'e^c': 16}
+  Unsigned orbit 55: size=8, <r, theta>={-1: 8}, visited={'L': 42, 'Q': 76, 'X': 10, 'd': 26, 'd^c': 36, 'e^c': 2, 'mover': 40, 'u': 16, 'u^c': 8}
+  Unsigned orbit 56: size=8, <r, theta>={-1: 8}, visited={'L': 48, 'Q': 64, 'W': 32, 'X': 16, 'd': 32, 'd^c': 24, 'e^c': 8, 'mover': 8, 'u': 16, 'u^c': 8}
+  Unsigned orbit 57: size=8, <r, theta>={0: 8}, visited={'L': 44, 'Q': 72, 'X': 12, 'd': 30, 'd^c': 30, 'e': 2, 'e^c': 2, 'mover': 40, 'u': 12, 'u^c': 12}
+  Unsigned orbit 58: size=8, <r, theta>={0: 8}, visited={'L': 48, 'Q': 64, 'X': 16, 'd': 28, 'd^c': 28, 'e': 4, 'e^c': 4, 'mover': 40, 'u': 12, 'u^c': 12}
+  Unsigned orbit 59: size=8, <r, theta>={0: 8}, visited={'L': 32, 'Q': 96, 'd': 16, 'd^c': 16, 'e': 16, 'e^c': 16, 'u': 32, 'u^c': 32}
+  Unsigned orbit 60: size=8, <r, theta>={1: 8}, visited={'L': 42, 'Q': 76, 'X': 10, 'd': 36, 'd^c': 26, 'e': 2, 'mover': 40, 'u': 8, 'u^c': 16}
+  Unsigned orbit 61: size=8, <r, theta>={1: 8}, visited={'L': 48, 'Q': 64, 'W': 32, 'X': 16, 'd': 24, 'd^c': 32, 'e': 8, 'mover': 8, 'u': 8, 'u^c': 16}
+  Unsigned orbit 62: size=12, <r, theta>={0: 12}, visited={'L': 32, 'Q': 96, 'd': 24, 'd^c': 24, 'e': 8, 'e^c': 8, 'mover': 16, 'u': 24, 'u^c': 24}
+  Unsigned orbit 63: size=12, <r, theta>={0: 12}, visited={'L': 48, 'Q': 64, 'X': 16, 'd': 24, 'd^c': 24, 'e': 8, 'e^c': 8, 'mover': 32, 'u': 16, 'u^c': 16}

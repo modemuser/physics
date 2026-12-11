@@ -1,0 +1,4 @@
+g=3.142 K=0.200 dir=[0, 0, 1] share=0.20  cK=0.1000  (phase window +-2cK, flat bands at 0 expected)
+  phi=+0.0008 (phi/cK=+0.008) sigma(eps .02,.01,.005)=0.0099 0.0050 0.0025 ratios 0.50 0.51
+  phi=+0.0159 (phi/cK=+0.159) sigma(eps .02,.01,.005)=0.0127 0.0084 0.0046 ratios 0.66 0.54
+  phi=-0.0159 (phi/cK=-0.159) sigma(eps .02,.01,.005)=0.0127 0.0084 0.0046 ratios 0.66 0.54

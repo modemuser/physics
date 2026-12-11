@@ -1,0 +1,96 @@
+{
+  "coherent_recovery": 0.9989100240578037,
+  "dephase": [
+    {
+      "p_mark": 0.05,
+      "outer_recovery": 0.6640354835886966,
+      "trapped_frac": 0.13190005198560212,
+      "E_end_over_E0": -0.01457140030209635
+    },
+    {
+      "p_mark": 0.25,
+      "outer_recovery": 0.7227044894808252,
+      "trapped_frac": 0.11097723375056287,
+      "E_end_over_E0": 0.041949990276611865
+    },
+    {
+      "p_mark": 0.8,
+      "outer_recovery": 0.7887967089173937,
+      "trapped_frac": 0.08740875601012824,
+      "E_end_over_E0": 0.003003230915757442
+    }
+  ],
+  "energy_loss": [
+    {
+      "gamma_rad": 0.005,
+      "outer_recovery": 0.9933561768463521,
+      "trapped_frac": 1.461539147721764e-07,
+      "E_end_over_E0": 0.986783335476143,
+      "y_mean_end": 520.5332349608302
+    },
+    {
+      "gamma_rad": 0.025,
+      "outer_recovery": 0.33056911345619633,
+      "trapped_frac": 0.019050074280949843,
+      "E_end_over_E0": 0.904101036266723,
+      "y_mean_end": 391.8970830108447
+    },
+    {
+      "gamma_rad": 0.12,
+      "outer_recovery": 0.8225868946940789,
+      "trapped_frac": 0.16868597982803743,
+      "E_end_over_E0": 0.6888986218216545,
+      "y_mean_end": 935.3830787684753
+    }
+  ],
+  "two_body": [
+    {
+      "U_int": 0.0,
+      "rec_A": 0.9049951879820429,
+      "rec_B": 0.7384999427613261,
+      "EA_end": 0.46597120791472846,
+      "EB_end": 0.3387392612873541,
+      "norm": 1.0000000000000815
+    },
+    {
+      "U_int": 0.45,
+      "rec_A": 0.5079575065869701,
+      "rec_B": 0.8306588234493888,
+      "EA_end": 0.45425340875592013,
+      "EB_end": 0.3903497078528151,
+      "norm": 1.0000000000002358
+    }
+  ],
+  "thermal_crowd": [
+    {
+      "T": 0.05,
+      "thermal_outer_recovery": 0.9192021499366825
+    },
+    {
+      "T": 0.15,
+      "thermal_outer_recovery": 0.835598168886965
+    },
+    {
+      "T": 0.4,
+      "thermal_outer_recovery": 0.7813722920977684
+    }
+  ],
+  "physical_scales": [
+    {
+      "particle": "electron",
+      "m_over_MPl": 4.1854626599447943e-23,
+      "gap": 2.6645482858270663e-23,
+      "round_trip_over_M": 415.8353807549068,
+      "round_trip_1Msun_ms": 2.048193009554486,
+      "round_trip_SgrA_s": 8192.772038217943
+    },
+    {
+      "particle": "proton",
+      "m_over_MPl": 7.68514844089148e-20,
+      "gap": 4.892517451051407e-20,
+      "round_trip_over_M": 355.71195898160465,
+      "round_trip_1Msun_ms": 1.7520556968443037,
+      "round_trip_SgrA_s": 7008.222787377215
+    }
+  ]
+}

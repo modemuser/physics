@@ -1,0 +1,4 @@
+15:31:56 3D check: fall a=20 and light b=24
+  fall3d a=20 axis m=2.0 w=4 eps=0.05: lambda_lat = 1.0037 ± 0.0012 [fails] (lambda 0.9729, cw 0.9692, chi2 1.45); g/gN = 0.8943 ± 0.0011, g/gGR = 0.9650, 1-4U = 0.9236; 68.4s
+  fall2d a=20 axis m=2.0 w=4 eps=0.05: lambda_lat = 0.9952 ± 0.0011 [fails] (lambda 0.9646, cw 0.9692, chi2 1.16); g/gN = 0.9568 ± 0.0012, g/gGR = 1.0325, 1-4U = 0.9236; 2.8s
+  light2d b=24: kappa*v^2 = -0.076 ± 0.034 [fails]; 4s

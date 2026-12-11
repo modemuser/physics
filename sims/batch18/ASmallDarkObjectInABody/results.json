@@ -1,0 +1,104 @@
+{
+  "part_a_smallest": [
+    {
+      "criterion": "rho_lim = M/2 = 1 place at u->1 (ell/4)",
+      "M_over_a": 0.4330127018922193,
+      "M_min_MPl_bound": 0.9902913889734676
+    },
+    {
+      "criterion": "rho_lim = M/2 = 1 axis step (s = a/2)",
+      "M_over_a": 1.0,
+      "M_min_MPl_bound": 2.28698
+    },
+    {
+      "criterion": "rho_lim = M/2 = 1 BCC link (ell = sqrt3*a/2)",
+      "M_over_a": 1.7320508075688772,
+      "M_min_MPl_bound": 3.9611655558938703
+    },
+    {
+      "criterion": "rho_lim = M/2 = 1 cube side (a)",
+      "M_over_a": 2.0,
+      "M_min_MPl_bound": 4.57396
+    },
+    {
+      "criterion": "Areal R_lim = 2M = 1 BCC link (ell)",
+      "M_over_a": 0.4330127018922193,
+      "M_min_MPl_bound": 0.9902913889734676
+    },
+    {
+      "criterion": "B5(c) E12 equality kappa = ln(lambda_12)",
+      "M_over_a": 1.077177,
+      "M_min_MPl_bound": 2.4634822554599998
+    }
+  ],
+  "part_b_earth": {
+    "u_earth_0": 5.22098348287912e-10,
+    "compactness_GM_Rc2": 6.961311310505493e-10,
+    "rho_earth_mean": 5513.443375519388,
+    "cases": [
+      {
+        "m_bh_kg": 1.0,
+        "rho_lim_m": 3.7130801345593328e-28,
+        "R_areal_m": 1.4852320538237331e-27,
+        "r_shell_m": 3.7130802165260995e-28,
+        "tau_grow_s": 2.182518267995934e+40,
+        "tau_grow_yr": 6.915983053197752e+32,
+        "tau_grow_ticks": 4.0482628453152364e+83
+      },
+      {
+        "m_bh_kg": 1000000.0,
+        "rho_lim_m": 3.7130801345593327e-22,
+        "R_areal_m": 1.485232053823733e-21,
+        "r_shell_m": 3.713080136498006e-22,
+        "tau_grow_s": 2.182518267995934e+34,
+        "tau_grow_yr": 6.915983053197753e+26,
+        "tau_grow_ticks": 4.0482628453152365e+77
+      },
+      {
+        "m_bh_kg": 1000000000000.0,
+        "rho_lim_m": 3.7130801345593324e-16,
+        "R_areal_m": 1.485232053823733e-15,
+        "r_shell_m": 3.7130801364979255e-16,
+        "tau_grow_s": 2.1825182679959337e+28,
+        "tau_grow_yr": 6.915983053197752e+20,
+        "tau_grow_ticks": 4.048262845315236e+71
+      },
+      {
+        "m_bh_kg": 1000000000000000.0,
+        "rho_lim_m": 3.713080134559333e-13,
+        "R_areal_m": 1.4852320538237332e-12,
+        "r_shell_m": 3.713080136497926e-13,
+        "tau_grow_s": 2.182518267995934e+25,
+        "tau_grow_yr": 6.915983053197752e+17,
+        "tau_grow_ticks": 4.0482628453152363e+68
+      }
+    ]
+  },
+  "part_c_polytropes": [
+    {
+      "n": 0.0,
+      "xi_1": 2.449489742783178,
+      "rho_c_over_rho_mean": 1.0,
+      "u0_over_M_over_R": 0.75,
+      "MR_crit": 1.3333333333333333
+    },
+    {
+      "n": 1.5,
+      "xi_1": 3.653764483929462,
+      "neg_xi1_sq_dth1": 2.7140710874900544,
+      "I_mass_err": 1.596739166620509e-05,
+      "rho_c_over_rho_mean": 5.990722137651961,
+      "u0_over_M_over_R": 1.1731205341712365,
+      "MR_crit": 0.8524273259835663
+    },
+    {
+      "n": 3.0,
+      "xi_1": 6.89689723805536,
+      "neg_xi1_sq_dth1": 2.0182644058330554,
+      "I_mass_err": 2.8454866438210047e-05,
+      "rho_c_over_rho_mean": 54.1828630604671,
+      "u0_over_M_over_R": 2.2086484502386985,
+      "MR_crit": 0.4527655815446435
+    }
+  ]
+}

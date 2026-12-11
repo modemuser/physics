@@ -1,0 +1,12 @@
+{
+  "res_tau": "0",
+  "res_prod": "0",
+  "res_psi": "0",
+  "res_N_trig": "(-(sin(theta) + 1)*cot(theta/2 + pi/4)**2 - sin(theta) + 1)/(sin(theta) + 1)",
+  "res_N_phi": "0",
+  "dtheta_dphi": "0",
+  "max_err_N": 1.1102230246251565e-16,
+  "max_err_tan": 3.3306690738754696e-16,
+  "max_err_gd": 1.7659484985443896e-15,
+  "max_err_complement": 1.249000902703301e-16
+}

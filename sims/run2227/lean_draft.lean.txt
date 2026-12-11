@@ -1,0 +1,44 @@
+/-
+Draft only (run 2227), not compiled. Finite exact statements of the run, for a later batch.
+Rests on: TOWER, MATH.  Imports would be Storeys (cartanE, E8 roots, the tick W, C4) as in core/.
+
+Shown (if it builds): E12 = E8 (+) M with index 1; W(E9) moves M-parts only along delta;
+the frame-number change of a root shift; the per-tick step, day vector and wobble bounds over the 240 roots;
+the last meeting tick of every pair of chronons.
+NOT shown: that the dictionary (four renderings on four links, frame numbers as places) is forced;
+anything about expansion, last scattering, the 10^-5, or Bell.
+-/
+
+-- (1) The four links and E8 span E12 with index 1: det of the 12 x 12 basis matrix (a_1..a_8, n_1..n_4) is ±1.
+theorem e12_eq_e8_sum_links : |Matrix.det basisE8Links| = 1 := by decide  -- 12 x 12 integer determinant
+
+-- (2) Every generator of W(E9) moves the link coordinates only in the first slot (along delta = -n_1).
+theorem wE9_moves_along_delta (k : Fin 9) (j : Fin 12) :
+    let c := linkCoords (refl12 (k.val+1) (unit j) - unit j)
+    c 1 = 0 ∧ c 2 = 0 ∧ c 3 = 0 := by decide
+
+-- (3) A root shift changes a frame number by <α, β> ∈ {-2, …, 2}, with counts 1, 56, 126, 56, 1 for every α.
+theorem shift_pairing_counts (α : E8Root) :
+    (roots.filter (fun β => pair α β = 2)).length = 1 ∧
+    (roots.filter (fun β => pair α β = 1)).length = 56 ∧
+    (roots.filter (fun β => pair α β = 0)).length = 126 := by decide
+
+-- (4) Day vectors v(α) = (f(C4^i α))_i: |x_day|^2 = Σ v_i^2 − (Σ v_i)^2/4 ≤ 16, i.e. 4 Σv² − (Σv)² ≤ 64,
+--     and kinds under Q_E = Σv² − (Σv)²: 56 space-like, 2 zero.
+theorem day_speed_le_four (α : E8Root) : 4 * sumSq (dayVec α) - (sumV (dayVec α))^2 ≤ 64 := by decide
+theorem spacelike_count : (roots.filter (fun α => qE (dayVec α) > 0)).length = 56 := by decide
+
+-- (5) One tick: 4 Σ g_i^2 − (Σ g_i)^2 ≤ 24 (|Δx|^2 ≤ 6), g_i = g_t(C4^i α), all α, t < 30.
+theorem tick_step_le (α : E8Root) (t : Fin 30) :
+    4 * sumSq (tickVec α t) - (sumV (tickVec α t))^2 ≤ 24 := by decide
+
+-- (6) Wobble: for all α, t0 < 30, s ≤ 30, with d = 30 (c(t0+s) − c(t0)) − s v(α) (integer 4-vector),
+--     4 Σd² − (Σd)² ≤ 4 · 900 · 1576/225 = 25216  (i.e. |Δx − (s/30) x_day|^2 ≤ 1576/225), with equality somewhere.
+theorem wobble_bound (α : E8Root) (t0 s : Fin 31) :
+    4 * sumSq (wob α t0 s) - (sumV (wob α t0 s))^2 ≤ 25216 := by decide
+
+-- (7) Last meeting: for α ≠ β with dayVec α ≠ dayVec β, every t with c_α(t) = c_β(t) has t ≤ 62
+--     (t = 30k + r, k (v_α − v_β) = c_β(r) − c_α(r) has finitely many solutions; the check is over r < 30, k ≤ 2).
+theorem last_meeting_le_62 (α β : E8Root) (h : dayVec α ≠ dayVec β) (t : ℕ)
+    (hm : place α t = place β t) : t ≤ 62 := by
+  sorry -- reduce t mod 30 and bound k by the first nonzero coordinate of v_α − v_β; then decide

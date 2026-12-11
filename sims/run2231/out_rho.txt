@@ -1,0 +1,81 @@
+
+=== L=6 K=16 seed=0 n=3840 rho=2.963  meetings/chronon 461, link firings/chronon 200  [2s]
+  pooled            624476 ev    +0.41 +-  0.35 %
+  noncomoving       624087 ev    +0.45 +-  0.35 %
+  comoving             389 ev   -69.39 +- 15.70 %
+  first             571224 ev    +0.58 +-  0.37 %
+  repeat             52863 ev    -0.96 +-  1.21 %
+  repeat_found       40956 ev    -0.79 +-  1.38 %
+  repeat_far         11907 ev    -1.54 +-  2.55 %
+  windows (300 ticks): +0.89  +1.19  +0.16  +0.16  +0.99  -0.95  +0.40
+
+=== L=7 K=16 seed=0 n=3840 rho=1.599  meetings/chronon 939, link firings/chronon 407  [4s]
+  pooled           1301979 ev    +0.05 +-  0.24 %
+  noncomoving      1301846 ev    +0.05 +-  0.24 %
+  comoving             133 ev   -26.26 +- 22.54 %
+  first            1095370 ev    +0.66 +-  0.27 %
+  repeat            206476 ev    -3.18 +-  0.61 %
+  repeat_found      107640 ev    -6.11 +-  0.85 %
+  repeat_far         98836 ev    -0.02 +-  0.89 %
+  windows (300 ticks): -0.52  +0.19  +0.27  +0.54  -0.30  -0.09  +0.24
+
+=== L=10 K=16 seed=0 n=3840 rho=0.384  meetings/chronon 772, link firings/chronon 333  [7s]
+  pooled           1054163 ev    +0.16 +-  0.27 %
+  noncomoving      1054062 ev    +0.16 +-  0.27 %
+  comoving             101 ev   -39.08 +- 27.16 %
+  first             865858 ev    +2.19 +-  0.30 %
+  repeat            188204 ev    -9.19 +-  0.64 %
+  repeat_found      138123 ev   -12.36 +-  0.75 %
+  repeat_far         50081 ev    -0.43 +-  1.25 %
+  windows (300 ticks): -1.15  +0.84  -0.32  +0.62  +0.79  -0.25  +0.56
+
+=== L=12 K=16 seed=0 n=3840 rho=0.185  meetings/chronon 470, link firings/chronon 200  [9s]
+  pooled            620399 ev    +0.63 +-  0.35 %
+  noncomoving       620338 ev    +0.63 +-  0.35 %
+  comoving              61 ev    -6.88 +- 36.34 %
+  first             520389 ev    +3.40 +-  0.39 %
+  repeat             99949 ev   -13.74 +-  0.88 %
+  repeat_found       92397 ev   -15.03 +-  0.92 %
+  repeat_far          7552 ev    +2.06 +-  3.20 %
+  windows (300 ticks): +1.87  +2.80  +1.09  +0.24  -0.64  -1.04  +0.07
+
+=== L=14 K=16 seed=0 n=3840 rho=0.100  meetings/chronon 294, link firings/chronon 123  [11s]
+  pooled            365107 ev    +0.20 +-  0.46 %
+  noncomoving       365077 ev    +0.20 +-  0.46 %
+  comoving              30 ev   +21.32 +- 50.77 %
+  first             309328 ev    +3.28 +-  0.50 %
+  repeat             55749 ev   -16.86 +-  1.18 %
+  repeat_found       55580 ev   -16.99 +-  1.18 %
+  repeat_far           169 ev   +25.18 +- 21.46 %
+  windows (300 ticks): -1.24  +2.34  -0.81  +0.22  -1.33  +1.87  +0.35
+
+=== L=10 K=64 seed=0 n=15360 rho=1.536  meetings/chronon 972, link firings/chronon 422  [20s]
+  pooled           5325371 ev    +0.09 +-  0.12 %
+  noncomoving      5324732 ev    +0.09 +-  0.12 %
+  comoving             639 ev   -13.12 +- 10.95 %
+  first            4986922 ev    +0.78 +-  0.12 %
+  repeat            337810 ev   -10.10 +-  0.48 %
+  repeat_found      217942 ev   -15.62 +-  0.60 %
+  repeat_far        119868 ev    -0.06 +-  0.81 %
+  windows (300 ticks): +0.23  -0.43  -0.06  +0.15  +0.20  +0.17  +0.34
+
+=== L=12 K=64 seed=0 n=15360 rho=0.741  meetings/chronon 1045, link firings/chronon 453  [29s]
+  pooled           5694939 ev    +0.06 +-  0.12 %
+  noncomoving      5694359 ev    +0.06 +-  0.12 %
+  comoving             580 ev    -5.67 +- 11.23 %
+  first            5175267 ev    +1.42 +-  0.12 %
+  repeat            519092 ev   -13.52 +-  0.39 %
+  repeat_found      385057 ev   -19.03 +-  0.45 %
+  repeat_far        134035 ev    +2.23 +-  0.76 %
+  windows (300 ticks): +0.26  +0.34  +0.33  -0.09  -0.31  -0.05  -0.07
+
+=== L=14 K=64 seed=0 n=15360 rho=0.400  meetings/chronon 799, link firings/chronon 345  [38s]
+  pooled           4323803 ev    +0.23 +-  0.13 %
+  noncomoving      4323368 ev    +0.23 +-  0.13 %
+  comoving             435 ev   +22.59 +- 13.34 %
+  first            3865193 ev    +2.18 +-  0.14 %
+  repeat            458175 ev   -16.17 +-  0.41 %
+  repeat_found      398052 ev   -18.99 +-  0.44 %
+  repeat_far         60123 ev    +2.60 +-  1.14 %
+  windows (300 ticks): +0.65  -0.14  +0.19  +0.31  -0.05  +0.49  +0.19
+done rho [38s]

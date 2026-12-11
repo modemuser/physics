@@ -1,0 +1,41 @@
+beta = -(copy-4 nuc ): g(t_j)=s_{5-j}: True ; split of copy 1: [1, 5, 10] ; g(u)=w/2-2tau_4: True ; g(tau_1) = n_4 - tau_4: True
+beta = -(copy-4 ec ): g(t_j)=s_{5-j}: True ; split of copy 1: [1, 5, 10] ; g(u)=w/2-2tau_4: False ; g(tau_1) = n_4 - tau_4: False
+beta = -(copy-4 d ): g(t_j)=s_{5-j}: True ; split of copy 1: [1, 5, 10] ; g(u)=w/2-2tau_4: False ; g(tau_1) = n_4 - tau_4: False
+beta = -(copy-4 d ): g(t_j)=s_{5-j}: True ; split of copy 1: [1, 5, 10] ; g(u)=w/2-2tau_4: False ; g(tau_1) = n_4 - tau_4: False
+beta = -(copy-4 u ): g(t_j)=s_{5-j}: True ; split of copy 1: [1, 5, 10] ; g(u)=w/2-2tau_4: True ; g(tau_1) = n_4 - tau_4: True
+beta = -(copy-4 u ): g(t_j)=s_{5-j}: True ; split of copy 1: [1, 5, 10] ; g(u)=w/2-2tau_4: True ; g(tau_1) = n_4 - tau_4: True
+beta = -(copy-4 uc ): g(t_j)=s_{5-j}: True ; split of copy 1: [1, 5, 10] ; g(u)=w/2-2tau_4: True ; g(tau_1) = n_4 - tau_4: True
+beta = -(copy-4 dc ): g(t_j)=s_{5-j}: True ; split of copy 1: [1, 5, 10] ; g(u)=w/2-2tau_4: False ; g(tau_1) = n_4 - tau_4: False
+beta = -(copy-4 d ): g(t_j)=s_{5-j}: True ; split of copy 1: [1, 5, 10] ; g(u)=w/2-2tau_4: False ; g(tau_1) = n_4 - tau_4: False
+beta = -(copy-4 u ): g(t_j)=s_{5-j}: True ; split of copy 1: [1, 5, 10] ; g(u)=w/2-2tau_4: True ; g(tau_1) = n_4 - tau_4: True
+beta = -(copy-4 uc ): g(t_j)=s_{5-j}: True ; split of copy 1: [1, 5, 10] ; g(u)=w/2-2tau_4: True ; g(tau_1) = n_4 - tau_4: True
+beta = -(copy-4 dc ): g(t_j)=s_{5-j}: True ; split of copy 1: [1, 5, 10] ; g(u)=w/2-2tau_4: False ; g(tau_1) = n_4 - tau_4: False
+beta = -(copy-4 uc ): g(t_j)=s_{5-j}: True ; split of copy 1: [1, 5, 10] ; g(u)=w/2-2tau_4: True ; g(tau_1) = n_4 - tau_4: True
+beta = -(copy-4 dc ): g(t_j)=s_{5-j}: True ; split of copy 1: [1, 5, 10] ; g(u)=w/2-2tau_4: False ; g(tau_1) = n_4 - tau_4: False
+beta = -(copy-4 e ): g(t_j)=s_{5-j}: True ; split of copy 1: [1, 5, 10] ; g(u)=w/2-2tau_4: False ; g(tau_1) = n_4 - tau_4: False
+beta = -(copy-4 nu ): g(t_j)=s_{5-j}: True ; split of copy 1: [1, 5, 10] ; g(u)=w/2-2tau_4: True ; g(tau_1) = n_4 - tau_4: True
+20 roots staying in E8: pairing with tau_j: [('-1/2', '-1/2', '-1/2', '-1/2'), ('0', '0', '0', '0'), ('1/2', '1/2', '1/2', '1/2')]
+   pairing with beta: {'0'} ; with the day b: ['-1', '-2', '-3', '-4', '-6', '1', '2', '3', '4', '6']
+   are they exactly the E8 roots orthogonal to span(tau) and beta? count of roots orthogonal to all tau_j: 24 ; orthogonal to all tau_j and beta: 12
+   g(r) = -r for them: True ; g(r) = -w0(r) with w0(r) = r: True
+roots orthogonal to span(tau) (a D4, 24): 24 ; g(r) in E8 span for those: 12 ; g(r) = -r: 12
+g(e_L of copy 1): links ['-1', '-1', '-1', '0']; E8 part pairs with tau_j: ['-1/2', '-1/2', '-1/2', '5/2']; E8 part = sum <.,tau_j> tau_j + rest, |rest|^2 = 1
+g(e_L of copy 4): links ['0', '-1', '-1', '-1']; E8 part pairs with tau_j: ['-1/2', '-1/2', '-1/2', '5/2']; E8 part = sum <.,tau_j> tau_j + rest, |rest|^2 = 1
+
+sign of time vs the choice of beta:
+  beta = -( nuc ): <u,beta> = -1/2 ; link coefficients of g(u): ['1/2', '1/2', '1/2', '1/2'] ; |E8 part of g(u)|^2 = 4 ; g(u) = -u - <u,beta>(w+P): True
+  beta = -( ec ): <u,beta> = 1/2 ; link coefficients of g(u): ['-1/2', '-1/2', '-1/2', '-1/2'] ; |E8 part of g(u)|^2 = 4 ; g(u) = -u - <u,beta>(w+P): True
+  beta = -( d ): <u,beta> = 1/2 ; link coefficients of g(u): ['-1/2', '-1/2', '-1/2', '-1/2'] ; |E8 part of g(u)|^2 = 4 ; g(u) = -u - <u,beta>(w+P): True
+  beta = -( d ): <u,beta> = 1/2 ; link coefficients of g(u): ['-1/2', '-1/2', '-1/2', '-1/2'] ; |E8 part of g(u)|^2 = 4 ; g(u) = -u - <u,beta>(w+P): True
+  beta = -( u ): <u,beta> = -1/2 ; link coefficients of g(u): ['1/2', '1/2', '1/2', '1/2'] ; |E8 part of g(u)|^2 = 4 ; g(u) = -u - <u,beta>(w+P): True
+  beta = -( u ): <u,beta> = -1/2 ; link coefficients of g(u): ['1/2', '1/2', '1/2', '1/2'] ; |E8 part of g(u)|^2 = 4 ; g(u) = -u - <u,beta>(w+P): True
+  beta = -( uc ): <u,beta> = -1/2 ; link coefficients of g(u): ['1/2', '1/2', '1/2', '1/2'] ; |E8 part of g(u)|^2 = 4 ; g(u) = -u - <u,beta>(w+P): True
+  beta = -( dc ): <u,beta> = 1/2 ; link coefficients of g(u): ['-1/2', '-1/2', '-1/2', '-1/2'] ; |E8 part of g(u)|^2 = 4 ; g(u) = -u - <u,beta>(w+P): True
+  beta = -( d ): <u,beta> = 1/2 ; link coefficients of g(u): ['-1/2', '-1/2', '-1/2', '-1/2'] ; |E8 part of g(u)|^2 = 4 ; g(u) = -u - <u,beta>(w+P): True
+  beta = -( u ): <u,beta> = -1/2 ; link coefficients of g(u): ['1/2', '1/2', '1/2', '1/2'] ; |E8 part of g(u)|^2 = 4 ; g(u) = -u - <u,beta>(w+P): True
+  beta = -( uc ): <u,beta> = -1/2 ; link coefficients of g(u): ['1/2', '1/2', '1/2', '1/2'] ; |E8 part of g(u)|^2 = 4 ; g(u) = -u - <u,beta>(w+P): True
+  beta = -( dc ): <u,beta> = 1/2 ; link coefficients of g(u): ['-1/2', '-1/2', '-1/2', '-1/2'] ; |E8 part of g(u)|^2 = 4 ; g(u) = -u - <u,beta>(w+P): True
+  beta = -( uc ): <u,beta> = -1/2 ; link coefficients of g(u): ['1/2', '1/2', '1/2', '1/2'] ; |E8 part of g(u)|^2 = 4 ; g(u) = -u - <u,beta>(w+P): True
+  beta = -( dc ): <u,beta> = 1/2 ; link coefficients of g(u): ['-1/2', '-1/2', '-1/2', '-1/2'] ; |E8 part of g(u)|^2 = 4 ; g(u) = -u - <u,beta>(w+P): True
+  beta = -( e ): <u,beta> = 1/2 ; link coefficients of g(u): ['-1/2', '-1/2', '-1/2', '-1/2'] ; |E8 part of g(u)|^2 = 4 ; g(u) = -u - <u,beta>(w+P): True
+  beta = -( nu ): <u,beta> = -1/2 ; link coefficients of g(u): ['1/2', '1/2', '1/2', '1/2'] ; |E8 part of g(u)|^2 = 4 ; g(u) = -u - <u,beta>(w+P): True

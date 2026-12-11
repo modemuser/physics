@@ -1,0 +1,5 @@
+k=0.00  budget 1.000000000000   purity of the lone walker 1.000000   smallest overlap of two of its paths 1.0000
+k=0.05  budget 1.000000000000   purity of the lone walker 0.529200   smallest overlap of two of its paths 0.2904
+k=0.10  budget 1.000000000000   purity of the lone walker 0.364142   smallest overlap of two of its paths 0.0843
+k=0.20  budget 1.000000000000   purity of the lone walker 0.245261   smallest overlap of two of its paths 0.0071
+k=0.40  budget 1.000000000000   purity of the lone walker 0.166963   smallest overlap of two of its paths 0.0001

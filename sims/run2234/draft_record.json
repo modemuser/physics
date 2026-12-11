@@ -1,0 +1,42 @@
+[
+ {
+  "title": "Born's put-in (iv), a share's blindness to the phase, is not a separate premise: a phase on a system's line is the same phase on the partner's matching line, and every such phase between reached states (all of U_1(Q(zeta8)), dense in the circle, first the tetrahedral angle arccos(-1/3)) is made at the far place by one meeting with a fresh chronon and a reading that writes nothing of the pair; the turns alone give only finite phase groups (mu_8 for Clifford+T, +-1 for the tick's normaliser and the half turns)",
+  "statement": "Computed exactly (run 2234; sympy, exact E8 matrices from core/), BFS in digits with exact re-checks; by hand where said. (1) One-branch phases diag(u, 1) on the far chronon psi = (z1, conj z2): the tick's normaliser (480 rebuilt; eigenvalue orders 1, 2, 3, 4, 5, 6, 10) acts C-linearly on a quaternion half in 8 cases, all +-1; the half turns (Q8 in W(E8)) give +-1, +-diag(i, -i); any group inside W(E8) is finite. By hand: if u conj u = 1 with denominators only at conjugation-stable primes of a CM field, u is a root of unity (valuations + Kronecker); for Q(zeta_n) 2 is stable iff -1 in <2> mod n' (true n = 8, 20, 24, 40; false 60, 120). So Clifford+T gives exactly mu_8, H, T, m with the order-24 turn about a coordinate axis mu_24, with the icosian order-20 turn mu_8 (BFS 120,000 each agrees). (2) The meeting of CRY-2035, W = [[M, -conj(n) 1], [n 1, M^+]], M = c diag(u, 1)/sqrt2^k, c = z conj z, n conj n = 1 - c^2/2^k, N(a + b z + c z^2 + d z^3) = a^2 + b^2 + c^2 + d^2 + sqrt2 (ab + bc + cd - ad): built and unitary exactly for u = z/conj z with z = 1 + i sqrt2 (cos -1/3, p = 9/64), 2 + i (3/5, 25/64), 3 + i sqrt2 (7/11, 121/256), 1 + 4i (-15/17, 289/1024), 1 + 2 zeta8 (c = 5 + 2 sqrt2, p = 0.239), on two- and four-line far sides; every u in U_1(Q(zeta8)) is z/conj z, z = 1 + u (Hilbert 90). (3) Envariance: (D x 1) Psi = (1 x D) Psi for every diagonal D on a Schmidt state (two and four lines). CRY-2034's pair psi = ((1 - i sqrt2)/2)|00> + (1/2)|11> and psi' with + i sqrt2 (same moduli, phase u3 on branch 0) are joined by no turn (unique far joiner diag(u3, 1) not in Clifford+T; turns on both sides give ratios in mu_8) but by one meeting: chance 9/64 for every state of the pair, success branch psi' exactly, failure branch psi, so p_A(psi) = (1 - p) p_A(psi) + p p_A(psi') gives p_A(psi') = p_A(psi). By hand: two reached Schmidt states with equal moduli differ by diag(u_k), u_k in U_1(Q(zeta8)), a product of one-line phases, each one meeting with p > 0; so on the counted stage the chance is blind to the phase exactly, with no continuum; off it, continuity extends it (the phases are dense; on the continuum even far Clifford+T turns suffice). The Galois twist of CRY-2030 is phase-blind, so no counterexample of that kind exists. Verdict: (iv) follows from (ii) on the reached states and from (iii) on the continuum; the papers' put-in list loses its last item. NEW relative to CRY-2026 (its phase step by Z2 now says which far operations do it), CRY-2034/2035 (their joiners read as the phase premise; one-line phases for general u, four-line far side), CRY-2036 (one-line phases built, not only needed), CRY-2040 (its order 8/20/24 turns give finite phase groups), CRY-2041 (its 'taken as given: a share is phase-blind per half' supplied).",
+  "open": "Used, counted in (ii): the reading of a line leaves its label in the meeting's partner as orthogonal states (Zurek's pre-measurement; QUA-096, CRY-2028's one meeting, one mark); a lone state with no partner is not covered. QUA-089 widened to readings at B that write nothing of the pair, a fresh chronon at B, the normalised branch (as CRY-2035). Norm equation solved in every case built (and CRY-2035's 52 primes), not proven for all u; obstruction only at inert primes above 7 mod 8 to odd power (CRY-2036). Off the reached field the continuum (iii) is used. No Lean; no hostile read.",
+  "status": "computed",
+  "kind": "result",
+  "weight": "major",
+  "see": [
+   "CRY-2026",
+   "CRY-2028",
+   "CRY-2029",
+   "CRY-2030",
+   "CRY-2031",
+   "CRY-2034",
+   "CRY-2035",
+   "CRY-2036",
+   "CRY-2039",
+   "CRY-2040",
+   "CRY-2041",
+   "CRY-1990",
+   "QUA-089",
+   "QUA-096"
+  ],
+  "lean": []
+ },
+ {
+  "title": "Lead: a turn of order 24 (or its square, order 12) about the chronon's body diagonal (i + j + k)/sqrt3, with the eighth turn or with the icosian turn, gives irrational one-branch phases from turns alone: (-1 - 2 sqrt2 i)/3 (the tetrahedral angle) and (-2 + sqrt5 i)/3; about a coordinate axis it gives only mu_24",
+  "statement": "Computed exactly (run 2234; found by BFS in digits, each word re-multiplied in sympy). With R24h = cos 15 + sin 15 (i + j + k)/sqrt3 in SU(2): the word H T H R24h^2 m T H (rightmost first) is diagonal with ratio (-1 - 2 sqrt2 i)/3, minimal polynomial 3x^2 + 2x + 3; Q20^2 R24h^2 Q20^2 H (Q20 = L_{q^2} R_i, CRY-2040) has ratio -(sqrt5 - i)^2/6 = (-2 + sqrt5 i)/3, minimal polynomial 3x^2 + 4x + 3; neither a root of unity, so each generates a dense subgroup of U(1). The 1/sqrt3 of the body-diagonal axis brings the prime 3, which splits into a conjugate pair in Q(zeta8) and in Q(sqrt -5); with R24 about a coordinate axis (2-power denominators, 2 stable in Q(zeta24)) only mu_24 occurs. H, m, R24h without the eighth turn: mu_4 only to depth 17. NEW relative to CRY-2040 (which order-24 turn matters) and CRY-2036 (the prime 3 and the tetrahedral angle reached by a turn, not a meeting).",
+  "open": "A reading: whether the machine has a turn of order 24 or 12 about the body diagonal of a chronon (it is not an element of W(E8), whose groups are finite); if it has, the phase step of Born's rule needs no meeting on that turn's reach. Whether H, m, R24 and Q20 together (2 splits in Q(zeta24, sqrt5), witness (-7 + sqrt -15)/8) give irrational phases was not found to depth 8 to 10 (not absence).",
+  "status": "computed",
+  "kind": "lead",
+  "weight": "minor",
+  "see": [
+   "CRY-2040",
+   "CRY-2036",
+   "CRY-2035",
+   "CRY-2031"
+  ],
+  "lean": []
+ }
+]

@@ -1,0 +1,895 @@
+{
+ "A_series_smallest_k_counts": {
+  "(2, 'plain')": 41,
+  "(3, 'plain')": 58,
+  "(3, 'with swaps')": 38,
+  "(2, 'with swaps')": 23,
+  "None": 68,
+  "(4, 'plain')": 16,
+  "(4, 'with swaps')": 12
+ },
+ "A_one_to_one_gates": 24,
+ "A_orders_of_one_to_one_gates": {
+  "2": 9,
+  "4": 6,
+  "3": 8,
+  "1": 1
+ },
+ "A_plain_series_k_is_order_plus_one": 24,
+ "A_series_named": {
+  "(NOR, NOR)": [
+   3,
+   "plain"
+  ],
+  "(NAND, NAND)": [
+   3,
+   "plain"
+  ],
+  "(OR, OR)": [
+   2,
+   "plain"
+  ],
+  "(AND, AND)": [
+   2,
+   "plain"
+  ],
+  "(XOR, XOR)": null,
+  "(r, XOR)": [
+   3,
+   "plain"
+  ],
+  "(XOR, l)": [
+   3,
+   "plain"
+  ],
+  "(l, XOR)": [
+   3,
+   "with swaps"
+  ],
+  "(l, r)": [
+   2,
+   "with swaps"
+  ],
+  "(NOR, r)": [
+   3,
+   "with swaps"
+  ],
+  "(NOR, l)": [
+   3,
+   "plain"
+  ],
+  "(NOR, OR)": null
+ },
+ "B_diamond4_code_count": 91,
+ "B_diamond4_projection_count": 87,
+ "B_diamond4_either_count": 91,
+ "B_diamond4_code_by_kind": {
+  "no output reads both": 23,
+  "one output reads both": 48,
+  "both outputs read both inputs": 20
+ },
+ "B_diamond4_projection_by_kind": {
+  "no output reads both": 23,
+  "one output reads both": 48,
+  "both outputs read both inputs": 16
+ },
+ "B_kind_totals": {
+  "no output reads both": 36,
+  "one output reads both": 120,
+  "both outputs read both inputs": 100
+ },
+ "B_code_gates_both_outputs_read_both": [
+  "(AND, AND)",
+  "(AND, OR)",
+  "(AND, l AND NOT r)",
+  "(AND, l OR NOT r)",
+  "(OR, AND)",
+  "(OR, OR)",
+  "(OR, l AND NOT r)",
+  "(OR, l OR NOT r)",
+  "(XNOR, XNOR)",
+  "(XNOR, XOR)",
+  "(XOR, XNOR)",
+  "(XOR, XOR)",
+  "(r AND NOT l, AND)",
+  "(r AND NOT l, OR)",
+  "(r AND NOT l, l AND NOT r)",
+  "(r AND NOT l, l OR NOT r)",
+  "(r OR NOT l, AND)",
+  "(r OR NOT l, OR)",
+  "(r OR NOT l, l AND NOT r)",
+  "(r OR NOT l, l OR NOT r)"
+ ],
+ "B_projection_gates_both_outputs_read_both": [
+  "(AND, AND)",
+  "(AND, l AND NOT r)",
+  "(AND, l OR NOT r)",
+  "(OR, OR)",
+  "(OR, l AND NOT r)",
+  "(OR, l OR NOT r)",
+  "(XNOR, XNOR)",
+  "(XNOR, XOR)",
+  "(XOR, XNOR)",
+  "(XOR, XOR)",
+  "(r AND NOT l, AND)",
+  "(r AND NOT l, OR)",
+  "(r AND NOT l, l OR NOT r)",
+  "(r OR NOT l, AND)",
+  "(r OR NOT l, OR)",
+  "(r OR NOT l, l AND NOT r)"
+ ],
+ "B_one_to_one_code": [
+  "(NOT l, NOT r)",
+  "(NOT l, XNOR)",
+  "(NOT l, XOR)",
+  "(XNOR, NOT r)",
+  "(XNOR, l)",
+  "(XNOR, r)",
+  "(XOR, NOT r)",
+  "(XOR, l)",
+  "(XOR, r)",
+  "(l, XNOR)",
+  "(l, XOR)",
+  "(l, r)",
+  "(r, XNOR)",
+  "(r, XOR)",
+  "(r, l)"
+ ],
+ "B_one_to_one_projection": [
+  "(NOT l, NOT r)",
+  "(NOT l, XNOR)",
+  "(NOT l, XOR)",
+  "(XNOR, NOT r)",
+  "(XNOR, l)",
+  "(XNOR, r)",
+  "(XOR, NOT r)",
+  "(XOR, l)",
+  "(XOR, r)",
+  "(l, XNOR)",
+  "(l, XOR)",
+  "(l, r)",
+  "(r, XNOR)",
+  "(r, XOR)",
+  "(r, l)"
+ ],
+ "B_one_to_one_neither": [
+  "(NOT l, r)",
+  "(NOT r, NOT l)",
+  "(NOT r, XNOR)",
+  "(NOT r, XOR)",
+  "(NOT r, l)",
+  "(XNOR, NOT l)",
+  "(XOR, NOT l)",
+  "(l, NOT r)",
+  "(r, NOT l)"
+ ],
+ "B_named": {
+  "(NOR, NOR)": {
+   "code": null,
+   "projection": null
+  },
+  "(NAND, NAND)": {
+   "code": null,
+   "projection": null
+  },
+  "(OR, OR)": {
+   "code": [
+    {
+     "R": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       1,
+       1
+      ]
+     },
+     "L": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       1,
+       1
+      ]
+     }
+    },
+    1
+   ],
+   "projection": [
+    {
+     "R": {
+      "(0, 0)": 0,
+      "(0, 1)": 1,
+      "(1, 0)": 1,
+      "(1, 1)": 1
+     },
+     "L": {
+      "(0, 0)": 0,
+      "(0, 1)": 1,
+      "(1, 0)": 1,
+      "(1, 1)": 1
+     }
+    },
+    1
+   ]
+  },
+  "(AND, AND)": {
+   "code": [
+    {
+     "R": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       1,
+       1
+      ]
+     },
+     "L": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       1,
+       1
+      ]
+     }
+    },
+    1
+   ],
+   "projection": [
+    {
+     "R": {
+      "(0, 0)": 0,
+      "(0, 1)": 0,
+      "(1, 0)": 0,
+      "(1, 1)": 1
+     },
+     "L": {
+      "(0, 0)": 0,
+      "(0, 1)": 0,
+      "(1, 0)": 0,
+      "(1, 1)": 1
+     }
+    },
+    1
+   ]
+  },
+  "(XOR, XOR)": {
+   "code": [
+    {
+     "R": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       0,
+       1
+      ]
+     },
+     "L": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       1,
+       1
+      ]
+     }
+    },
+    3
+   ],
+   "projection": [
+    {
+     "R": {
+      "(0, 0)": 0,
+      "(0, 1)": 1,
+      "(1, 0)": 1,
+      "(1, 1)": 0
+     },
+     "L": {
+      "(0, 0)": 0,
+      "(0, 1)": 0,
+      "(1, 0)": 1,
+      "(1, 1)": 1
+     }
+    },
+    3
+   ]
+  },
+  "(XNOR, XNOR)": {
+   "code": [
+    {
+     "R": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       1,
+       1
+      ]
+     },
+     "L": {
+      "0": [
+       1,
+       0
+      ],
+      "1": [
+       1,
+       1
+      ]
+     }
+    },
+    3
+   ],
+   "projection": [
+    {
+     "R": {
+      "(0, 0)": 1,
+      "(0, 1)": 0,
+      "(1, 0)": 0,
+      "(1, 1)": 1
+     },
+     "L": {
+      "(0, 0)": 0,
+      "(0, 1)": 0,
+      "(1, 0)": 1,
+      "(1, 1)": 1
+     }
+    },
+    3
+   ]
+  },
+  "(r, XOR)": {
+   "code": [
+    {
+     "R": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       0,
+       1
+      ]
+     },
+     "L": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       1,
+       1
+      ]
+     }
+    },
+    16
+   ],
+   "projection": [
+    {
+     "R": {
+      "(0, 0)": 0,
+      "(0, 1)": 1,
+      "(1, 0)": 1,
+      "(1, 1)": 0
+     },
+     "L": {
+      "(0, 0)": 1,
+      "(0, 1)": 1,
+      "(1, 0)": 0,
+      "(1, 1)": 0
+     }
+    },
+    4
+   ]
+  },
+  "(XOR, l)": {
+   "code": [
+    {
+     "R": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       1,
+       1
+      ]
+     },
+     "L": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       0,
+       1
+      ]
+     }
+    },
+    16
+   ],
+   "projection": [
+    {
+     "R": {
+      "(0, 0)": 1,
+      "(0, 1)": 1,
+      "(1, 0)": 0,
+      "(1, 1)": 0
+     },
+     "L": {
+      "(0, 0)": 0,
+      "(0, 1)": 1,
+      "(1, 0)": 1,
+      "(1, 1)": 0
+     }
+    },
+    4
+   ]
+  },
+  "(l, XOR)": {
+   "code": [
+    {
+     "R": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       0,
+       1
+      ]
+     },
+     "L": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       1,
+       0
+      ]
+     }
+    },
+    3
+   ],
+   "projection": [
+    {
+     "R": {
+      "(0, 0)": 0,
+      "(0, 1)": 1,
+      "(1, 0)": 1,
+      "(1, 1)": 0
+     },
+     "L": {
+      "(0, 0)": 0,
+      "(0, 1)": 0,
+      "(1, 0)": 1,
+      "(1, 1)": 1
+     }
+    },
+    3
+   ]
+  },
+  "(XOR, r)": {
+   "code": [
+    {
+     "R": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       0,
+       1
+      ]
+     },
+     "L": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       1,
+       1
+      ]
+     }
+    },
+    3
+   ],
+   "projection": [
+    {
+     "R": {
+      "(0, 0)": 0,
+      "(0, 1)": 1,
+      "(1, 0)": 1,
+      "(1, 1)": 0
+     },
+     "L": {
+      "(0, 0)": 0,
+      "(0, 1)": 1,
+      "(1, 0)": 0,
+      "(1, 1)": 1
+     }
+    },
+    3
+   ]
+  },
+  "(NOR, r)": {
+   "code": null,
+   "projection": null
+  },
+  "(NOR, OR)": {
+   "code": null,
+   "projection": null
+  },
+  "(AND, OR)": {
+   "code": [
+    {
+     "R": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       0,
+       1
+      ]
+     },
+     "L": {
+      "0": [
+       0,
+       1
+      ],
+      "1": [
+       1,
+       1
+      ]
+     }
+    },
+    5
+   ],
+   "projection": null
+  },
+  "(OR, AND)": {
+   "code": [
+    {
+     "R": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       1,
+       1
+      ]
+     },
+     "L": {
+      "0": [
+       0,
+       0
+      ],
+      "1": [
+       1,
+       1
+      ]
+     }
+    },
+    5
+   ],
+   "projection": null
+  },
+  "(NOR, NAND)": {
+   "code": null,
+   "projection": null
+  },
+  "(AND, XOR)": {
+   "code": null,
+   "projection": null
+  },
+  "(XOR, AND)": {
+   "code": null,
+   "projection": null
+  }
+ },
+ "C_diamond9_code_count": 124,
+ "C_diamond9_code_by_kind": {
+  "no output reads both": 36,
+  "one output reads both": 64,
+  "both outputs read both inputs": 24
+ },
+ "C_diamond9_code_gates_both_outputs_read_both": [
+  "(AND, AND)",
+  "(AND, OR)",
+  "(AND, l AND NOT r)",
+  "(AND, l OR NOT r)",
+  "(AND, r OR NOT l)",
+  "(NAND, l OR NOT r)",
+  "(NOR, l AND NOT r)",
+  "(OR, AND)",
+  "(OR, OR)",
+  "(OR, l AND NOT r)",
+  "(OR, l OR NOT r)",
+  "(OR, r AND NOT l)",
+  "(l AND NOT r, OR)",
+  "(l OR NOT r, AND)",
+  "(r AND NOT l, AND)",
+  "(r AND NOT l, NOR)",
+  "(r AND NOT l, OR)",
+  "(r AND NOT l, l AND NOT r)",
+  "(r AND NOT l, l OR NOT r)",
+  "(r OR NOT l, AND)",
+  "(r OR NOT l, NAND)",
+  "(r OR NOT l, OR)",
+  "(r OR NOT l, l AND NOT r)",
+  "(r OR NOT l, l OR NOT r)"
+ ],
+ "C_named": {
+  "(NOR, NOR)": null,
+  "(NAND, NAND)": null,
+  "(OR, OR)": "(((0, 0, 0), (1, 1, 1)), ((0, 0, 0), (1, 1, 1)))",
+  "(AND, AND)": "(((0, 0, 0), (1, 1, 1)), ((0, 0, 0), (1, 1, 1)))",
+  "(XOR, XOR)": null,
+  "(XNOR, XNOR)": null,
+  "(r, XOR)": "(((0, 0, 0), (0, 0, 1)), ((0, 0, 0), (1, 1, 1)))",
+  "(XOR, l)": "(((0, 0, 0), (1, 1, 1)), ((0, 0, 0), (0, 0, 1)))",
+  "(l, XOR)": null,
+  "(XOR, r)": null,
+  "(NOR, r)": null,
+  "(NOR, OR)": null,
+  "(AND, OR)": "(((0, 0, 0), (0, 0, 1)), ((0, 1, 1), (1, 1, 1)))",
+  "(OR, AND)": "(((0, 0, 0), (1, 1, 1)), ((0, 0, 0), (1, 1, 1)))",
+  "(NOR, NAND)": null,
+  "(AND, XOR)": null,
+  "(XOR, AND)": null
+ },
+ "C_in_9_not_in_4": [
+  "(0, NAND)",
+  "(0, NOT l)",
+  "(0, r AND NOT l)",
+  "(1, NOR)",
+  "(1, NOT l)",
+  "(1, r OR NOT l)",
+  "(AND, NOT l)",
+  "(AND, r OR NOT l)",
+  "(NAND, 0)",
+  "(NAND, l OR NOT r)",
+  "(NAND, l)",
+  "(NOR, 1)",
+  "(NOR, l AND NOT r)",
+  "(NOR, l)",
+  "(NOT l, NOT l)",
+  "(NOT l, r)",
+  "(NOT r, 0)",
+  "(NOT r, 1)",
+  "(NOT r, AND)",
+  "(NOT r, NOT l)",
+  "(NOT r, NOT r)",
+  "(NOT r, OR)",
+  "(NOT r, l AND NOT r)",
+  "(NOT r, l OR NOT r)",
+  "(NOT r, l)",
+  "(NOT r, r)",
+  "(OR, NOT l)",
+  "(OR, r AND NOT l)",
+  "(l AND NOT r, 0)",
+  "(l AND NOT r, OR)",
+  "(l AND NOT r, l)",
+  "(l OR NOT r, 1)",
+  "(l OR NOT r, AND)",
+  "(l OR NOT r, l)",
+  "(l, NOT l)",
+  "(l, NOT r)",
+  "(r AND NOT l, NOR)",
+  "(r AND NOT l, NOT l)",
+  "(r OR NOT l, NAND)",
+  "(r OR NOT l, NOT l)",
+  "(r, NAND)",
+  "(r, NOR)",
+  "(r, NOT l)",
+  "(r, r AND NOT l)",
+  "(r, r OR NOT l)"
+ ],
+ "C_in_4_not_in_9": [
+  "(NOT l, XNOR)",
+  "(NOT l, XOR)",
+  "(XNOR, NOT r)",
+  "(XNOR, XNOR)",
+  "(XNOR, XOR)",
+  "(XNOR, r)",
+  "(XOR, NOT r)",
+  "(XOR, XNOR)",
+  "(XOR, XOR)",
+  "(XOR, r)",
+  "(l, XNOR)",
+  "(l, XOR)"
+ ],
+ "D_gate_of_three_place_tick_by_turn": {
+  "(0, 1, 2)": {
+   "cycles": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "order": 2
+  },
+  "(0, 2, 1)": {
+   "cycles": [
+    1,
+    1,
+    1,
+    2,
+    3
+   ],
+   "order": 6
+  },
+  "(1, 0, 2)": {
+   "cycles": [
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "order": 2
+  },
+  "(1, 2, 0)": {
+   "cycles": [
+    1,
+    3,
+    4
+   ],
+   "order": 12
+  },
+  "(2, 0, 1)": {
+   "cycles": [
+    1,
+    3,
+    4
+   ],
+   "order": 12
+  },
+  "(2, 1, 0)": {
+   "cycles": [
+    1,
+    1,
+    1,
+    2,
+    3
+   ],
+   "order": 6
+  }
+ },
+ "F_code4_gates_with_a_NOR_or_NAND_output": [],
+ "F_code9_gates_with_a_NOR_or_NAND_output": [
+  "(0, NAND)",
+  "(1, NOR)",
+  "(NAND, 0)",
+  "(NAND, l OR NOT r)",
+  "(NAND, l)",
+  "(NOR, 1)",
+  "(NOR, l AND NOT r)",
+  "(NOR, l)",
+  "(r AND NOT l, NOR)",
+  "(r OR NOT l, NAND)",
+  "(r, NAND)",
+  "(r, NOR)"
+ ],
+ "F_code4_gates_with_an_XOR_or_XNOR_output": [
+  "(0, XOR)",
+  "(1, XNOR)",
+  "(NOT l, XNOR)",
+  "(NOT l, XOR)",
+  "(XNOR, 1)",
+  "(XNOR, NOT r)",
+  "(XNOR, XNOR)",
+  "(XNOR, XOR)",
+  "(XNOR, l)",
+  "(XNOR, r)",
+  "(XOR, 0)",
+  "(XOR, NOT r)",
+  "(XOR, XNOR)",
+  "(XOR, XOR)",
+  "(XOR, l)",
+  "(XOR, r)",
+  "(l, XNOR)",
+  "(l, XOR)",
+  "(r, XNOR)",
+  "(r, XOR)"
+ ],
+ "F_code9_gates_with_an_XOR_or_XNOR_output": [
+  "(0, XOR)",
+  "(1, XNOR)",
+  "(XNOR, 1)",
+  "(XNOR, l)",
+  "(XOR, 0)",
+  "(XOR, l)",
+  "(r, XNOR)",
+  "(r, XOR)"
+ ],
+ "F_code_at_both_4_and_9_count": 79,
+ "F_code_at_both_by_kind": {
+  "no output reads both": 23,
+  "one output reads both": 40,
+  "both outputs read both inputs": 16
+ },
+ "F_code_at_both_with_NOR_NAND_XOR_XNOR_output": [
+  "(0, XOR)",
+  "(1, XNOR)",
+  "(XNOR, 1)",
+  "(XNOR, l)",
+  "(XOR, 0)",
+  "(XOR, l)",
+  "(r, XNOR)",
+  "(r, XOR)"
+ ],
+ "F_gates_with_one_XOR_type_and_one_NOR_type_output_in_4_or_9": [],
+ "F_one_to_one_code9": [
+  "(NOT l, NOT r)",
+  "(NOT l, r)",
+  "(NOT r, NOT l)",
+  "(NOT r, l)",
+  "(XNOR, l)",
+  "(XOR, l)",
+  "(l, NOT r)",
+  "(l, r)",
+  "(r, NOT l)",
+  "(r, XNOR)",
+  "(r, XOR)",
+  "(r, l)"
+ ],
+ "F_antitone_somewhere_code4": [
+  "(0, NOT r)",
+  "(0, l AND NOT r)",
+  "(0, l OR NOT r)",
+  "(1, NOT r)",
+  "(1, l AND NOT r)",
+  "(1, l OR NOT r)",
+  "(AND, l AND NOT r)",
+  "(AND, l OR NOT r)",
+  "(NOT l, 0)",
+  "(NOT l, 1)",
+  "(NOT l, NOT r)",
+  "(NOT l, XNOR)",
+  "(NOT l, XOR)",
+  "(NOT l, l AND NOT r)",
+  "(NOT l, l OR NOT r)",
+  "(NOT l, l)",
+  "(OR, l AND NOT r)",
+  "(OR, l OR NOT r)",
+  "(XNOR, NOT r)",
+  "(XOR, NOT r)",
+  "(r AND NOT l, 0)",
+  "(r AND NOT l, 1)",
+  "(r AND NOT l, AND)",
+  "(r AND NOT l, NOT r)",
+  "(r AND NOT l, OR)",
+  "(r AND NOT l, l AND NOT r)",
+  "(r AND NOT l, l OR NOT r)",
+  "(r AND NOT l, l)",
+  "(r OR NOT l, 0)",
+  "(r OR NOT l, 1)",
+  "(r OR NOT l, AND)",
+  "(r OR NOT l, NOT r)",
+  "(r OR NOT l, OR)",
+  "(r OR NOT l, l AND NOT r)",
+  "(r OR NOT l, l OR NOT r)",
+  "(r OR NOT l, l)",
+  "(r, NOT r)",
+  "(r, l AND NOT r)",
+  "(r, l OR NOT r)"
+ ]
+}

@@ -1,0 +1,18 @@
+=== T7: TheAngleAndTheMass ===
+dT/dt = dw/dm = sin(m)*cos(phi_k)/sqrt(-cos(m)**2*cos(phi_k)**2 + 1)
+dT/dt at rest (phi_k = 0, 0 < m < pi) = sin(m)/Abs(sin(m))
+dT/dt for light (m = 0, phi_k > 0) = 0
+
+Comparison table (theta, u=sin theta, phi, N, alpha*omega, m, dT/dt_rest, E_rest=m*N):
+  theta=0.0000 (u=0.0000, phi=0.0000, N=1.0000, ao=0.2500) | m=0.0 -> dT/dt=0.0, m*N=0.000000
+  theta=0.0000 (u=0.0000, phi=0.0000, N=1.0000, ao=0.2500) | m=0.1 -> dT/dt=1.0, m*N=0.100000
+  theta=0.0000 (u=0.0000, phi=0.0000, N=1.0000, ao=0.2500) | m=0.3 -> dT/dt=1.0, m*N=0.300000
+  theta=0.3398 (u=0.3333, phi=0.3466, N=0.5000, ao=0.2222) | m=0.0 -> dT/dt=0.0, m*N=0.000000
+  theta=0.3398 (u=0.3333, phi=0.3466, N=0.5000, ao=0.2222) | m=0.1 -> dT/dt=1.0, m*N=0.050000
+  theta=0.3398 (u=0.3333, phi=0.3466, N=0.5000, ao=0.2222) | m=0.3 -> dT/dt=1.0, m*N=0.150000
+  theta=0.8000 (u=0.7174, phi=0.9022, N=0.1646, ao=0.1214) | m=0.0 -> dT/dt=0.0, m*N=0.000000
+  theta=0.8000 (u=0.7174, phi=0.9022, N=0.1646, ao=0.1214) | m=0.1 -> dT/dt=1.0, m*N=0.016458
+  theta=0.8000 (u=0.7174, phi=0.9022, N=0.1646, ao=0.1214) | m=0.3 -> dT/dt=1.0, m*N=0.049374
+  theta=1.4000 (u=0.9854, phi=2.4580, N=0.0073, ao=0.0072) | m=0.0 -> dT/dt=0.0, m*N=0.000000
+  theta=1.4000 (u=0.9854, phi=2.4580, N=0.0073, ao=0.0072) | m=0.1 -> dT/dt=1.0, m*N=0.000733
+  theta=1.4000 (u=0.9854, phi=2.4580, N=0.0073, ao=0.0072) | m=0.3 -> dT/dt=1.0, m*N=0.002199

@@ -1,0 +1,100 @@
+{
+ "n_anticommuting_triples_of_4096": 128,
+ "pair_not_counts_s=+1": [
+  1,
+  3
+ ],
+ "pair_not_counts_s=-1": [
+  1,
+  3
+ ],
+ "min_NOTs_per_tick_over_all_solutions": [
+  12
+ ],
+ "before_only_possible_s": [
+  -1
+ ],
+ "after_only_possible_s": [
+  1
+ ],
+ "solutions_with_NOTs_only_before": 0,
+ "distinct_ticks_over_six_orders": [
+  6
+ ],
+ "pairs_noncommuting_total": 384,
+ "pairs_anticommuting_total": 0,
+ "entries_of_unscaled_product": [
+  1
+ ],
+ "det_unscaled_product_values": [
+  4096
+ ],
+ "det_rule": -1,
+ "product_Q=T^T*rule_is_signed_permutation_count": 0,
+ "product_Q_not_signed_perm_count": 128,
+ "example_P^T_scatter8_row0": [
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8
+ ],
+ "solutions_equal_to_octonion_L1_L2_L4_up_to_basis_signs": 128,
+ "octonion_L_product_equals_L_of_product": {
+  "L1L2==L(e1e2)": false,
+  "L1L4==L(e1e4)": false,
+  "L2L4==L(e2e4)": false,
+  "L3L4==L(e3e4)": false,
+  "L1L6==L(e1e6)": false,
+  "L2L5==L(e2e5)": false
+ },
+ "octonion_tick_equals_left_mult_by_its_own_image_of_1": false,
+ "octonion_tick_image_of_1": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  -1
+ ],
+ "quaternion_triple_tick_equals_left_mult": false,
+ "components_of_cube_matchings": 1,
+ "components_of_pair_of_quaternion_ijk_matchings": 2,
+ "rule_eq_tick_NOTrow_tick_count": 96,
+ "rule_as_tick_NOT_tick": {
+  "hits_by_(first,second,#NOT)": {
+   "('fwd(0, 1, 2)', 'back(0, 1, 2)', 7)": 8,
+   "('back(2, 1, 0)', 'fwd(2, 1, 0)', 7)": 8,
+   "('fwd(0, 2, 1)', 'back(0, 2, 1)', 7)": 8,
+   "('back(1, 2, 0)', 'fwd(1, 2, 0)', 7)": 8,
+   "('fwd(2, 0, 1)', 'back(2, 0, 1)', 7)": 8,
+   "('back(1, 0, 2)', 'fwd(1, 0, 2)', 7)": 8,
+   "('fwd(1, 0, 2)', 'back(1, 0, 2)', 7)": 8,
+   "('back(2, 0, 1)', 'fwd(2, 0, 1)', 7)": 8,
+   "('fwd(1, 2, 0)', 'back(1, 2, 0)', 7)": 8,
+   "('back(0, 2, 1)', 'fwd(0, 2, 1)', 7)": 8,
+   "('fwd(2, 1, 0)', 'back(2, 1, 0)', 7)": 8,
+   "('back(0, 1, 2)', 'fwd(0, 1, 2)', 7)": 8
+  },
+  "example": [
+   0,
+   "fwd(0, 1, 2)",
+   "back(0, 1, 2)",
+   [
+    1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  ]
+ }
+}

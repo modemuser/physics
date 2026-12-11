@@ -1,0 +1,32 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-06",
+ "kind": "result",
+ "rung": "The stretch above the stack",
+ "rests": [],
+ "origin": "ours",
+ "status": "computed",
+ "open_class": "lead",
+ "weight": "major",
+ "runs": [
+  1998
+ ],
+ "see": [
+  "CRY-1760",
+  "CRY-1759",
+  "CRY-1206",
+  "CRY-1242",
+  "CRY-295",
+  "CRY-1705",
+  "CRY-1744",
+  "CRY-1734",
+  "CRY-1741",
+  "CRY-1755",
+  "CRY-078"
+ ],
+ "title": "Above E8 a root has a future k+ and a past k-: their product mu^2 is the autocorrelation of its thirty bits and no turn changes it, their ratio is a position y along the turn, whole or half turns on most roots and n + 2 turns wide; mass ratios e^(dy) fail on all 4040 triples",
+ "statement": "Mixed sides: a Coxeter element of E_n iterates a turn above the stack (a probe, as CRY-1760). Computed exactly (run 1998; integer matrices; Q(lambda_n) as integer vectors modulo the Salem factor with the automorphism sigma: lambda -> 1/lambda; digits for display; core/; n = 12, 13, 14, 38, and 18, 25 for one reading; not Lean). Orders of the reflections: c (CRY-1760's c_n, the tick in the standard order then s_10..s_n), two that agree with it on E8, the literal order and the bipartite one. Objects: for each of the 240 roots a = k+ u+ + k- u- + a_perp, the invariant mu^2 = 2 k+ k- <u+,u-> = 2 - |a_perp|^2 and y = (1/2) ln|k+/k-| (a turn adds ln lambda_n). The hypothesis H (mass ratios are e^(y_i - y_j)) was written down before the numbers. NEW relative to CRY-1760 (k+ only). STRUCTURE. (1) k- = sigma(k+); as series k+(a) = kappa sum_(t>=1) lambda^(-t) g_t(a) (the bits to come) and k-(a) = -sigma(kappa) sum_(s>=0) lambda^(-s) g_(-s)(a) (the bits behind). (2) Order c: the root map R with g_t(R a) = +-g_(1-t)(a) is an involution and isometry of E8 with k+(R a) = c0 k-(a) for one c0, mu^2(R a) = mu^2(a), y(R a) + y(a) = -(n - 9) ln lambda_n exactly; so y has a zero, y_sym = y + (n - 9)/2 turns. (3) mu^2 = 2 <a, Pi_lambda a> lies in Q(lambda + 1/lambda), is never rational on a root, and for c is C_n sum_l A_l(a) lambda^l with A_l the autocorrelation of the day's thirty bits (cut at t = 1); 32, 33, 35, 36 distinct values at n = 12, 13, 14, 38; 112 roots time-like and 128 space-like at every storey; range -1.377 to 1.016 at E12; the multiset is the same in all five orders, the assignment to roots is not; it is not one value per kind, generation or place in either labelling; sum over the roots = 120 x (E8 share of <u+,u->). (4) y_sym spans exactly n + 2 turns (all five orders) and is an exact whole or half number of turns on 164, 208, 156, 156 of the 240 roots; at E38 180 roots lie within 3.31 turns of zero and 30 + 30 at +-(16 to 20) turns (the roots whose bit polynomial the plastic factor divides, and their reversals). (5) Older labels, order c: six of the sixteen states (e, e^c, nu^c, one colour each of u, u^c, d) step by exactly -1/2 turn from copy 1 to 2 and from 2 to 3 (storeys 6, 7, 8) at every storey tested, with mu^2 changing along the way, so k+ shows no power there; the literal order has six such states with +1/2, the bipartite order none. (6) Tick's labels, order c: the e^c of storey s (4 to 8, CRY-1759) has its one bit in five at t0 = s - 3, k+ = +-kappa lambda^(8-s)/(lambda^5 - 1): one turn of y down per storey up, one mu^2 = 2 <u+,u-> kappa sigma(kappa)/((lambda^5-1)(lambda^-5-1)) = 1.0162 at E12, the largest of all roots; 104 of 220 steps place to next place are exact whole or half turns; only e^c has one mu^2 on its five places. (7) The state m turns later, v_m = c^m a (m = 0..60, integers): its E8 part is W^m a on all roots only for m <= 1 (126, 72, 40, 20 roots at m = 2..5, none from m = 10); its link part is k+ lambda^m (1, lambda, lambda^2, lambda^3) + k- lambda^-m (1, 1/lambda, ..) + a bounded quasi-periodic part (|p| <= 1.37 at E12); m^2 of the link part tends to k+^2 A lambda^(2m), A = 2 sum_(i<j) lambda^(i+j) = 25.172 at E12 (relative deviation 8e-5 at m = 60), the whole frame through the day sums likewise (A_F = 1590.9); ratios between two roots tend to (k+ ratio)^2, not to e^(2 dy); all frames tend to one direction, speed 0.148 of light at E12. (8) Guide only, predictions written before the measured values (sims/run1926/pdg) were read: e^(dy) for charged leptons, up and down quarks over every storey, order, labelling, state and triple of generations, 4040 triples: none has both ratios within three errors; at E12 to E14 no triple reaches the measured spread (largest 61); at E38 the spreads are large enough and the closest triples are off by factors 2 to 5; y depends on a quark's colour; read at each copy's own mirror storey (E18, E25, E38) 0 of 28. NOT shown: Lean; a reason for the half-turn ladder, for the width n + 2, or which roots R fixes; the reversal for the literal and bipartite orders; that a mass is any of k+, mu^2, e^y; a bound on the quasi-periodic part by proof.",
+ "open": "A lead and a negative answer. STRUCTURE: the formulas above. READING (not claimed): y is where a root sits along the turn, not how heavy it is; the generation shows as a step of half a turn (older labels, six states) or one turn (e^c, by storey); the frame of a state m turns later grows by lambda a turn with coefficient k+, so 'mass grows along the turn' is a fact of the frame and sizes would have to come from a count of turns, which nothing here supplies. H failed as written; missing: a storey per state and a rule for how many turns apart two states sit. Failed predictions: 60 to 120 distinct mu^2 expected (32 to 36 found); no whole or simple steps expected between the older copies (six states step by half a turn); few exact steps expected in the tick's labels (104 of 220). Next: the exact factor behind the half-turn step and whether the carriers alpha_7, alpha_8 act on y by half a turn on a stated set of roots.",
+ "file": "sims/run1998/run.py"
+}

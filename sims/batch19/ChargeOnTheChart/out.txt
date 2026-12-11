@@ -1,0 +1,13 @@
+=== U5: ChargeOnTheChart ===
+SymPy N(rho') + N(rho) = 0
+SymPy radial metric invariance = 0
+SymPy angular metric invariance = 0
+max |dt/dphi_* - R(phi_*)^2/rho_H| (M=2.5, Q=1.5): 5.009e-13
+complex derivative check |t_RN'(p) - R^2/rho_H|: 4.006e-09
+complex period check |Delta t(+i pi) - 2*pi*i/kappa_+|: 1.421e-14
+Outer/inner horizons (M=2.5, Q=1.5): R_+=4.5000 (T_+=0.015719), R_-=0.5000 (T_-=1.273240)
+
+Extremal limit Q -> M (rho_0 = 5.0):
+  1 - Q/M = 0.100: rho_H=0.54486, T_+=0.013459, proper dist s(rho_H -> 5)=10.4819
+  1 - Q/M = 0.010: rho_H=0.17633, T_+=0.006897, proper dist s(rho_H -> 5)=13.3555
+  1 - Q/M = 0.001: rho_H=0.05589, T_+=0.002608, proper dist s(rho_H -> 5)=16.2337

@@ -1,0 +1,123 @@
+{
+  "W_total_from_memory": 5.4,
+  "single_world_rms_contrast": 1.8412956316898694,
+  "smoothness_vs_N": [
+    {
+      "N": 7,
+      "rms_contrast": 0.7203086949138616,
+      "rms_contrast_std_across_trials": 0.08553388559871357,
+      "expected_from_1_over_sqrt_N": 0.6959443330858536,
+      "ratio_to_1_over_sqrt_N": 1.0350090670614058
+    },
+    {
+      "N": 15,
+      "rms_contrast": 0.46790484288795736,
+      "rms_contrast_std_across_trials": 0.051113404177825894,
+      "expected_from_1_over_sqrt_N": 0.475420487798622,
+      "ratio_to_1_over_sqrt_N": 0.9841915838640759
+    },
+    {
+      "N": 100,
+      "rms_contrast": 0.1837277673646248,
+      "rms_contrast_std_across_trials": 0.019528239250737323,
+      "expected_from_1_over_sqrt_N": 0.18412956316898693,
+      "ratio_to_1_over_sqrt_N": 0.9978178636963724
+    },
+    {
+      "N": 1000,
+      "rms_contrast": 0.05349416570421098,
+      "rms_contrast_std_across_trials": 0.005889864964100872,
+      "expected_from_1_over_sqrt_N": 0.05822688041858498,
+      "ratio_to_1_over_sqrt_N": 0.9187194182420357
+    }
+  ],
+  "sparc_galaxies": {
+    "NGC3198": {
+      "Rdisk_kpc": 3.14,
+      "Vflat_obs_kms": 150.1,
+      "r_max_obs_kpc": 44.08,
+      "V_tot_at_2p2Rd_kms": 225.96596526107945,
+      "V_tot_at_10Rd_kms": 156.8816417976981,
+      "falloff_ratio_10Rd_over_2p2Rd": 0.6942711112110985,
+      "V_tot_at_rmax_obs_kms": 147.80151020569525,
+      "V_obs_at_rmax_kms": 149.0,
+      "chi2_per_point_SPARC": 846.4861682296389,
+      "sample_points_r_over_Rd": [
+        {
+          "r_over_Rd": 0.5,
+          "r_kpc": 1.57,
+          "V_tot_avg_kms": 185.6398577513532
+        },
+        {
+          "r_over_Rd": 2.0,
+          "r_kpc": 6.28,
+          "V_tot_avg_kms": 225.96596526107945
+        },
+        {
+          "r_over_Rd": 4.0,
+          "r_kpc": 12.56,
+          "V_tot_avg_kms": 204.34890742238528
+        },
+        {
+          "r_over_Rd": 6.0,
+          "r_kpc": 18.84,
+          "V_tot_avg_kms": 181.98210287083725
+        },
+        {
+          "r_over_Rd": 8.0,
+          "r_kpc": 25.12,
+          "V_tot_avg_kms": 167.48912795162843
+        },
+        {
+          "r_over_Rd": 10.0,
+          "r_kpc": 31.400000000000002,
+          "V_tot_avg_kms": 156.8816417976981
+        }
+      ]
+    },
+    "NGC2403": {
+      "Rdisk_kpc": 1.39,
+      "Vflat_obs_kms": 131.2,
+      "r_max_obs_kpc": 20.87,
+      "V_tot_at_2p2Rd_kms": 176.54871015400735,
+      "V_tot_at_10Rd_kms": 132.33313365925042,
+      "falloff_ratio_10Rd_over_2p2Rd": 0.7495559358310423,
+      "V_tot_at_rmax_obs_kms": 113.8849992691827,
+      "V_obs_at_rmax_kms": 134.0,
+      "chi2_per_point_SPARC": 1587.242836278313,
+      "sample_points_r_over_Rd": [
+        {
+          "r_over_Rd": 0.5,
+          "r_kpc": 0.695,
+          "V_tot_avg_kms": 161.73348664587346
+        },
+        {
+          "r_over_Rd": 2.0,
+          "r_kpc": 2.78,
+          "V_tot_avg_kms": 176.54871015400735
+        },
+        {
+          "r_over_Rd": 4.0,
+          "r_kpc": 5.56,
+          "V_tot_avg_kms": 160.65165172314448
+        },
+        {
+          "r_over_Rd": 6.0,
+          "r_kpc": 8.34,
+          "V_tot_avg_kms": 146.35436583333424
+        },
+        {
+          "r_over_Rd": 8.0,
+          "r_kpc": 11.12,
+          "V_tot_avg_kms": 140.23890714409882
+        },
+        {
+          "r_over_Rd": 10.0,
+          "r_kpc": 13.899999999999999,
+          "V_tot_avg_kms": 132.33313365925042
+        }
+      ]
+    }
+  },
+  "textbook_exp_disk_10Rd_over_2p2Rd": 0.5075463009635746
+}

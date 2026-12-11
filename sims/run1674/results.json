@@ -1,0 +1,226 @@
+{
+ "order_P": 3,
+ "order_P24": 24,
+ "P_equals_A78_squared": true,
+ "P_equals_A78_inverse": true,
+ "A78_word_inverse_check": true,
+ "copy_map_on_Mplus": {
+  "1->2": 16,
+  "2->3": 16,
+  "3->1": 16,
+  "4->4": 16
+ },
+ "copy4_fixed_rootwise": true,
+ "member_kept_copies123": true,
+ "names_kept_on_Mplus": true,
+ "all_charges_kept_on_240": true,
+ "cycle_type_P_on_240": {
+  "3": 56,
+  "1": 72
+ },
+ "orbit_sizes_under_D5xA3": {
+  "12": 12,
+  "64": 128,
+  "60": 60,
+  "40": 40
+ },
+ "P_on_H60": {
+  "3": 20
+ },
+ "P_on_D5_40": {
+  "1": 40
+ },
+ "P_on_SU4_12": {
+  "3": 4
+ },
+ "P_on_matter128": {
+  "1": 32,
+  "3": 32
+ },
+ "orbit_sizes_note": "osz 40:D5 roots, 12:SU(4) roots, 32:(16,4)+(16bar,4bar), 60:(10,6) Higgs-shaped",
+ "n_neutral_colourless_H": 12,
+ "NC_by_node6coef": {
+  "-2": 6,
+  "2": 6
+ },
+ "NC_cycles_under_P": [
+  [
+   3,
+   4
+  ]
+ ],
+ "n_NC_node6_plus2": 6,
+ "NC_(T3,Y)": [
+  [
+   [
+    "-1/2",
+    "1/2"
+   ],
+   6
+  ],
+  [
+   [
+    "1/2",
+    "-1/2"
+   ],
+   6
+  ]
+ ],
+ "NCsel_trips": [
+  [
+   2,
+   1,
+   0
+  ],
+  [
+   2,
+   1,
+   1
+  ],
+  [
+   2,
+   2,
+   1
+  ]
+ ],
+ "NCsel_closed_under_P": true,
+ "NCsel_cycles": [
+  3,
+  3
+ ],
+ "H60_fixed_by_P": [],
+ "n_H60_fixed": 0,
+ "charpoly_P": "(x - 1)**6*(x**2 + x + 1)",
+ "charpoly_P24": "(x - 1)*(x + 1)*(x**4 + 1)*(x**2 + x + 1)",
+ "P24_eigen_angles_in_units_of_2pi/24": [
+  0.0,
+  3.0,
+  8.0,
+  9.0,
+  12.0,
+  15.0,
+  16.0,
+  21.0
+ ],
+ "P_eigen_angles_in_units_of_2pi/3": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0,
+  2.0
+ ],
+ "P_fixed_space_dim": 6,
+ "P_fixed_vectors_basis": [
+  [
+   "1",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "0",
+   "1",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "0",
+   "0",
+   "1",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "0",
+   "0",
+   "0",
+   "1",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "0",
+   "0",
+   "0",
+   "0",
+   "1",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "3",
+   "2",
+   "1"
+  ]
+ ],
+ "fixed_space_orthogonal_to_nodes_7_8": true,
+ "T5_eig_angles(2pi/8)": [
+  0.0,
+  0.0,
+  0.0,
+  1.0,
+  3.0,
+  4.0,
+  5.0,
+  7.0
+ ],
+ "A78_eig_angles(2pi/3)": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0,
+  2.0
+ ],
+ "P24_eq_T5_A78": true,
+ "A3_generators_copy_permutations": {
+  "a0": [
+   0,
+   1,
+   3,
+   2
+  ],
+  "node8": [
+   0,
+   2,
+   1,
+   3
+  ],
+  "node7": [
+   1,
+   0,
+   2,
+   3
+  ]
+ },
+ "P_copy_perm": [
+  2,
+  3,
+  1,
+  4
+ ]
+}

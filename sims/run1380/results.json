@@ -1,0 +1,3927 @@
+{
+ "Q4": {
+  "copies": {
+   "(1, 0, 0)": {
+    "place": 1,
+    "slab (all 16 roots)": [
+     6
+    ],
+    "hub_levels": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "lines_through_members_by_completing_storey": {
+     "6": 160,
+     "7": 96,
+     "8": 192
+    },
+    "total_lines": 448,
+    "mirror_copy_lines_by_completing_storey": {
+     "6": 160,
+     "7": 96,
+     "8": 192
+    },
+    "lines_by_member_name_and_storey": {
+     "d": {
+      "6": 30,
+      "7": 18,
+      "8": 36
+     },
+     "d^c": {
+      "6": 30,
+      "7": 18,
+      "8": 36
+     },
+     "e": {
+      "6": 10,
+      "7": 6,
+      "8": 12
+     },
+     "e^c": {
+      "6": 10,
+      "7": 6,
+      "8": 12
+     },
+     "nu": {
+      "6": 10,
+      "7": 6,
+      "8": 12
+     },
+     "nu^c": {
+      "6": 10,
+      "7": 6,
+      "8": 12
+     },
+     "u": {
+      "6": 30,
+      "7": 18,
+      "8": 36
+     },
+     "u^c": {
+      "6": 30,
+      "7": 18,
+      "8": 36
+     }
+    }
+   },
+   "(1, 1, 0)": {
+    "place": 2,
+    "slab (all 16 roots)": [
+     7
+    ],
+    "hub_levels": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "lines_through_members_by_completing_storey": {
+     "7": 256,
+     "8": 192
+    },
+    "total_lines": 448,
+    "mirror_copy_lines_by_completing_storey": {
+     "7": 256,
+     "8": 192
+    },
+    "lines_by_member_name_and_storey": {
+     "d": {
+      "7": 48,
+      "8": 36
+     },
+     "d^c": {
+      "7": 48,
+      "8": 36
+     },
+     "e": {
+      "7": 16,
+      "8": 12
+     },
+     "e^c": {
+      "7": 16,
+      "8": 12
+     },
+     "nu": {
+      "7": 16,
+      "8": 12
+     },
+     "nu^c": {
+      "7": 16,
+      "8": 12
+     },
+     "u": {
+      "7": 48,
+      "8": 36
+     },
+     "u^c": {
+      "7": 48,
+      "8": 36
+     }
+    }
+   },
+   "(1, 1, 1)": {
+    "place": 3,
+    "slab (all 16 roots)": [
+     8
+    ],
+    "hub_levels": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "lines_through_members_by_completing_storey": {
+     "8": 448
+    },
+    "total_lines": 448,
+    "mirror_copy_lines_by_completing_storey": {
+     "8": 448
+    },
+    "lines_by_member_name_and_storey": {
+     "d": {
+      "8": 84
+     },
+     "d^c": {
+      "8": 84
+     },
+     "e": {
+      "8": 28
+     },
+     "e^c": {
+      "8": 28
+     },
+     "nu": {
+      "8": 28
+     },
+     "nu^c": {
+      "8": 28
+     },
+     "u": {
+      "8": 84
+     },
+     "u^c": {
+      "8": 84
+     }
+    }
+   },
+   "(-3, -2, -1)": {
+    "place": 4,
+    "slab (all 16 roots)": [
+     8
+    ],
+    "hub_levels": [
+     -6,
+     -5,
+     -4,
+     -3
+    ],
+    "lines_through_members_by_completing_storey": {
+     "8": 448
+    },
+    "total_lines": 448,
+    "mirror_copy_lines_by_completing_storey": {
+     "8": 448
+    },
+    "lines_by_member_name_and_storey": {
+     "d": {
+      "8": 84
+     },
+     "d^c": {
+      "8": 84
+     },
+     "e": {
+      "8": 28
+     },
+     "e^c": {
+      "8": 28
+     },
+     "nu": {
+      "8": 28
+     },
+     "nu^c": {
+      "8": 28
+     },
+     "u": {
+      "8": 84
+     },
+     "u^c": {
+      "8": 84
+     }
+    }
+   }
+  },
+  "room_roots_touching_place_lines_by_storey": {
+   "0": {
+    "roots": 8,
+    "storeys_of_these_roots": {
+     "6": 2,
+     "7": 2,
+     "8": 4
+    },
+    "hub_levels": {
+     "-6": 1,
+     "0": 6,
+     "6": 1
+    },
+    "lines_by_completing_storey": {
+     "6": 20,
+     "7": 44,
+     "8": 160
+    }
+   },
+   "1": {
+    "roots": 8,
+    "storeys_of_these_roots": {
+     "6": 2,
+     "7": 2,
+     "8": 4
+    },
+    "hub_levels": {
+     "-6": 1,
+     "0": 6,
+     "6": 1
+    },
+    "lines_by_completing_storey": {
+     "6": 20,
+     "7": 44,
+     "8": 160
+    }
+   },
+   "2": {
+    "roots": 8,
+    "storeys_of_these_roots": {
+     "7": 4,
+     "8": 4
+    },
+    "hub_levels": {
+     "-6": 1,
+     "0": 6,
+     "6": 1
+    },
+    "lines_by_completing_storey": {
+     "7": 64,
+     "8": 160
+    }
+   },
+   "3": {
+    "roots": 8,
+    "storeys_of_these_roots": {
+     "8": 8
+    },
+    "hub_levels": {
+     "-6": 1,
+     "0": 6,
+     "6": 1
+    },
+    "lines_by_completing_storey": {
+     "8": 224
+    }
+   },
+   "4": {
+    "roots": 8,
+    "storeys_of_these_roots": {
+     "8": 8
+    },
+    "hub_levels": {
+     "-6": 4,
+     "6": 4
+    },
+    "lines_by_completing_storey": {
+     "8": 224
+    }
+   }
+  },
+  "carriers": {
+   "1->2": {
+    "storey": 7,
+    "hub": 0,
+    "room_label": [
+     2,
+     1
+    ]
+   },
+   "1->3": {
+    "storey": 8,
+    "hub": 0,
+    "room_label": [
+     3,
+     1
+    ]
+   },
+   "1->4": {
+    "storey": 8,
+    "hub": -6,
+    "room_label": [
+     4,
+     1
+    ]
+   },
+   "2->1": {
+    "storey": 7,
+    "hub": 0,
+    "room_label": [
+     1,
+     2
+    ]
+   },
+   "2->3": {
+    "storey": 8,
+    "hub": 0,
+    "room_label": [
+     3,
+     2
+    ]
+   },
+   "2->4": {
+    "storey": 8,
+    "hub": -6,
+    "room_label": [
+     4,
+     2
+    ]
+   },
+   "3->1": {
+    "storey": 8,
+    "hub": 0,
+    "room_label": [
+     1,
+     3
+    ]
+   },
+   "3->2": {
+    "storey": 8,
+    "hub": 0,
+    "room_label": [
+     2,
+     3
+    ]
+   },
+   "3->4": {
+    "storey": 8,
+    "hub": -6,
+    "room_label": [
+     4,
+     3
+    ]
+   },
+   "4->1": {
+    "storey": 8,
+    "hub": 6,
+    "room_label": [
+     1,
+     4
+    ]
+   },
+   "4->2": {
+    "storey": 8,
+    "hub": 6,
+    "room_label": [
+     2,
+     4
+    ]
+   },
+   "4->3": {
+    "storey": 8,
+    "hub": 6,
+    "room_label": [
+     3,
+     4
+    ]
+   }
+  },
+  "alignment": {
+   "1->2": {
+    "carrier_root": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "name_and_colour_kept_by_translation": true
+   },
+   "2->3": {
+    "carrier_root": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "name_and_colour_kept_by_translation": true
+   },
+   "1->3": {
+    "carrier_root": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    "name_and_colour_kept_by_translation": true
+   },
+   "3->4": {
+    "carrier_root": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -3,
+     -2
+    ],
+    "name_and_colour_kept_by_translation": true
+   }
+  },
+  "labels_differing": {
+   "1->2": {
+    "st": {
+     "differs": 16
+    },
+    "rl": {
+     "differs": 16
+    },
+    "coef7": {
+     "1": 16
+    },
+    "beta (the day)": {
+     "1": 16
+    },
+    "w7": {
+     "1": 16
+    }
+   },
+   "2->3": {
+    "st": {
+     "differs": 16
+    },
+    "rl": {
+     "differs": 16
+    },
+    "coef8": {
+     "1": 16
+    },
+    "beta (the day)": {
+     "1": 16
+    },
+    "w8": {
+     "1": 16
+    }
+   },
+   "1->3": {
+    "st": {
+     "differs": 16
+    },
+    "rl": {
+     "differs": 16
+    },
+    "coef7": {
+     "1": 16
+    },
+    "coef8": {
+     "1": 16
+    },
+    "beta (the day)": {
+     "2": 16
+    },
+    "w7": {
+     "1": 16
+    },
+    "w8": {
+     "1": 16
+    }
+   },
+   "3->4": {
+    "w2": {
+     "-3": 16
+    },
+    "hub": {
+     "differs": 16
+    },
+    "rl": {
+     "differs": 16
+    },
+    "coef1": {
+     "-2": 16
+    },
+    "coef2": {
+     "-3": 16
+    },
+    "coef3": {
+     "-4": 16
+    },
+    "coef4": {
+     "-6": 16
+    },
+    "coef5": {
+     "-5": 16
+    },
+    "coef6": {
+     "-4": 16
+    },
+    "coef7": {
+     "-3": 16
+    },
+    "coef8": {
+     "-2": 16
+    },
+    "beta (the day)": {
+     "1": 16
+    },
+    "rho (place rule root)": {
+     "-1": 16
+    },
+    "w1": {
+     "-2": 16
+    },
+    "w3": {
+     "-4": 16
+    },
+    "w4": {
+     "-6": 16
+    },
+    "w5": {
+     "-5": 16
+    },
+    "w6": {
+     "-4": 16
+    },
+    "w7": {
+     "-3": 16
+    },
+    "w8": {
+     "-2": 16
+    }
+   }
+  },
+  "labels_blind_to_all_three_pairs": [
+   "Q",
+   "T3",
+   "Y",
+   "blk",
+   "c",
+   "cell",
+   "cen",
+   "coef1",
+   "coef2",
+   "coef3",
+   "coef4",
+   "coef5",
+   "coef6",
+   "col",
+   "fl",
+   "g",
+   "hub",
+   "kind",
+   "mem",
+   "mult",
+   "rho (place rule root)",
+   "w1",
+   "w2",
+   "w3",
+   "w4",
+   "w5",
+   "w6"
+  ],
+  "arrow_sums_per_copy": {
+   "(1, 0, 0)": {
+    "beta (the day)": -24,
+    "rho (place rule root)": 4,
+    "w1": 8,
+    "w2": 12,
+    "w3": 16,
+    "w4": 24,
+    "w5": 20,
+    "w6": 16,
+    "w7": 0,
+    "w8": 0
+   },
+   "(1, 1, 0)": {
+    "beta (the day)": -8,
+    "rho (place rule root)": 4,
+    "w1": 8,
+    "w2": 12,
+    "w3": 16,
+    "w4": 24,
+    "w5": 20,
+    "w6": 16,
+    "w7": 16,
+    "w8": 0
+   },
+   "(1, 1, 1)": {
+    "beta (the day)": 8,
+    "rho (place rule root)": 4,
+    "w1": 8,
+    "w2": 12,
+    "w3": 16,
+    "w4": 24,
+    "w5": 20,
+    "w6": 16,
+    "w7": 16,
+    "w8": 16
+   },
+   "(-3, -2, -1)": {
+    "beta (the day)": 24,
+    "rho (place rule root)": -12,
+    "w1": -24,
+    "w2": -36,
+    "w3": -48,
+    "w4": -72,
+    "w5": -60,
+    "w6": -48,
+    "w7": -32,
+    "w8": -16
+   }
+  },
+  "arrow_sorted_values_beta": {
+   "(1, 0, 0)": [
+    -6,
+    -5,
+    -4,
+    -4,
+    -3,
+    -3,
+    -2,
+    -2,
+    -1,
+    -1,
+    0,
+    0,
+    1,
+    1,
+    2,
+    3
+   ],
+   "(1, 1, 0)": [
+    -5,
+    -4,
+    -3,
+    -3,
+    -2,
+    -2,
+    -1,
+    -1,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    4
+   ],
+   "(1, 1, 1)": [
+    -4,
+    -3,
+    -2,
+    -2,
+    -1,
+    -1,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    5
+   ],
+   "(-3, -2, -1)": [
+    -3,
+    -2,
+    -1,
+    -1,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    6
+   ]
+  },
+  "triangle_roots_labels": {
+   "roots": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ]
+   ],
+   "hub": [
+    0,
+    0,
+    0
+   ],
+   "storey": [
+    7,
+    8,
+    8
+   ],
+   "colour": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "weak2": [
+    0,
+    0,
+    0
+   ],
+   "Y": [
+    "0",
+    "0",
+    "0"
+   ],
+   "Q": [
+    "0",
+    "0",
+    "0"
+   ],
+   "beta_values": [
+    1,
+    1,
+    2
+   ],
+   "rho_values": [
+    0,
+    0,
+    0
+   ]
+  },
+  "hub_keeping_group_order": 1440,
+  "group_chain": {
+   "keeps hub level of every root": 1440,
+   "and keeps storey 5 as a set": 144,
+   "and keeps the fourth copy as a set": 144,
+   "and permutes the three copies among themselves": 144,
+   "image on the three (permutation of places 1,2,3 shown as images of copy index 0,1,2): count of group elements": {
+    "(0, 1, 2)": 24,
+    "(0, 2, 1)": 24,
+    "(1, 0, 2)": 24,
+    "(1, 2, 0)": 24,
+    "(2, 0, 1)": 24,
+    "(2, 1, 0)": 24
+   }
+  },
+  "group_variants": {
+   "hub only": {
+    "(0, 1, 2)": 24,
+    "(0, 2, 1)": 24,
+    "(1, 0, 2)": 24,
+    "(1, 2, 0)": 24,
+    "(2, 0, 1)": 24,
+    "(2, 1, 0)": 24
+   },
+   "hub and storey 5": {
+    "(0, 1, 2)": 24,
+    "(0, 2, 1)": 24,
+    "(1, 0, 2)": 24,
+    "(1, 2, 0)": 24,
+    "(2, 0, 1)": 24,
+    "(2, 1, 0)": 24
+   },
+   "hub and fourth copy (no storey 5 condition)": {
+    "(0, 1, 2)": 24,
+    "(0, 2, 1)": 24,
+    "(1, 0, 2)": 24,
+    "(1, 2, 0)": 24,
+    "(2, 0, 1)": 24,
+    "(2, 1, 0)": 24
+   }
+  },
+  "A78_acts_on_three_as": [
+   2,
+   0,
+   1
+  ],
+  "A78_in_the_kept_group": true,
+  "lines_by_type_and_completing_storey": {
+   "(1, 0, 0)": {
+    "carriers | mirror of copy@1": {
+     "6": 32
+    },
+    "coltrip | copy@2": {
+     "7": 48
+    },
+    "coltrip | copy@3": {
+     "8": 48
+    },
+    "coltrip | copy@4": {
+     "8": 48
+    },
+    "copy@2 | weakpair": {
+     "7": 32
+    },
+    "copy@3 | weakpair": {
+     "8": 32
+    },
+    "copy@4 | weakpair": {
+     "8": 32
+    },
+    "leptoquark | mirror of copy@1": {
+     "6": 48
+    },
+    "mirror of copy@1 | slab5": {
+     "6": 80
+    },
+    "mirror of copy@2 | nocharge": {
+     "7": 16
+    },
+    "mirror of copy@3 | nocharge": {
+     "8": 16
+    },
+    "mirror of copy@4 | nocharge": {
+     "8": 16
+    }
+   },
+   "(1, 1, 0)": {
+    "carriers | mirror of copy@2": {
+     "7": 32
+    },
+    "coltrip | copy@1": {
+     "7": 48
+    },
+    "coltrip | copy@3": {
+     "8": 48
+    },
+    "coltrip | copy@4": {
+     "8": 48
+    },
+    "copy@1 | weakpair": {
+     "7": 32
+    },
+    "copy@3 | weakpair": {
+     "8": 32
+    },
+    "copy@4 | weakpair": {
+     "8": 32
+    },
+    "leptoquark | mirror of copy@2": {
+     "7": 48
+    },
+    "mirror of copy@1 | nocharge": {
+     "7": 16
+    },
+    "mirror of copy@2 | slab5": {
+     "7": 80
+    },
+    "mirror of copy@3 | nocharge": {
+     "8": 16
+    },
+    "mirror of copy@4 | nocharge": {
+     "8": 16
+    }
+   },
+   "(1, 1, 1)": {
+    "carriers | mirror of copy@3": {
+     "8": 32
+    },
+    "coltrip | copy@1": {
+     "8": 48
+    },
+    "coltrip | copy@2": {
+     "8": 48
+    },
+    "coltrip | copy@4": {
+     "8": 48
+    },
+    "copy@1 | weakpair": {
+     "8": 32
+    },
+    "copy@2 | weakpair": {
+     "8": 32
+    },
+    "copy@4 | weakpair": {
+     "8": 32
+    },
+    "leptoquark | mirror of copy@3": {
+     "8": 48
+    },
+    "mirror of copy@1 | nocharge": {
+     "8": 16
+    },
+    "mirror of copy@2 | nocharge": {
+     "8": 16
+    },
+    "mirror of copy@3 | slab5": {
+     "8": 80
+    },
+    "mirror of copy@4 | nocharge": {
+     "8": 16
+    }
+   },
+   "(-3, -2, -1)": {
+    "carriers | mirror of copy@4": {
+     "8": 32
+    },
+    "coltrip | copy@1": {
+     "8": 48
+    },
+    "coltrip | copy@2": {
+     "8": 48
+    },
+    "coltrip | copy@3": {
+     "8": 48
+    },
+    "copy@1 | weakpair": {
+     "8": 32
+    },
+    "copy@2 | weakpair": {
+     "8": 32
+    },
+    "copy@3 | weakpair": {
+     "8": 32
+    },
+    "leptoquark | mirror of copy@4": {
+     "8": 48
+    },
+    "mirror of copy@1 | nocharge": {
+     "8": 16
+    },
+    "mirror of copy@2 | nocharge": {
+     "8": 16
+    },
+    "mirror of copy@3 | nocharge": {
+     "8": 16
+    },
+    "mirror of copy@4 | slab5": {
+     "8": 80
+    }
+   }
+  },
+  "mirror of node 7": {
+   "acts_on_the_three_as(copy index 0,1,2 -> )": [
+    1,
+    0,
+    2
+   ],
+   "fixes_fourth_copy": true,
+   "fixes_storey_5": true,
+   "labels_kept_root_by_root": [
+    "c",
+    "w2",
+    "T3",
+    "Y",
+    "Q",
+    "hub",
+    "blk",
+    "cell",
+    "fl",
+    "g",
+    "mult",
+    "kind",
+    "col",
+    "cenk"
+   ],
+   "member_name_and_colour_kept": true,
+   "is_in_the_hub_keeping_group": true
+  },
+  "mirror of node 8": {
+   "acts_on_the_three_as(copy index 0,1,2 -> )": [
+    0,
+    2,
+    1
+   ],
+   "fixes_fourth_copy": true,
+   "fixes_storey_5": true,
+   "labels_kept_root_by_root": [
+    "c",
+    "w2",
+    "T3",
+    "Y",
+    "Q",
+    "hub",
+    "blk",
+    "cell",
+    "fl",
+    "g",
+    "mult",
+    "kind",
+    "col",
+    "cenk"
+   ],
+   "member_name_and_colour_kept": true,
+   "is_in_the_hub_keeping_group": true
+  },
+  "chain_sixteen_on_the_eight_copies": {
+   "0000": {
+    "+1": "+1",
+    "+2": "+2",
+    "+3": "+3",
+    "+4": "+4",
+    "-1": "-1",
+    "-2": "-2",
+    "-3": "-3",
+    "-4": "-4"
+   },
+   "0001": {
+    "+1": "-1",
+    "+2": "-2",
+    "+3": "-3",
+    "+4": "-4",
+    "-1": "+1",
+    "-2": "+2",
+    "-3": "+3",
+    "-4": "+4"
+   },
+   "0010": {
+    "+1": "+1",
+    "+2": "+2",
+    "+3": "+4",
+    "+4": "+3",
+    "-1": "-1",
+    "-2": "-2",
+    "-3": "-4",
+    "-4": "-3"
+   },
+   "0011": {
+    "+1": "-1",
+    "+2": "-2",
+    "+3": "-4",
+    "+4": "-3",
+    "-1": "+1",
+    "-2": "+2",
+    "-3": "+4",
+    "-4": "+3"
+   },
+   "0100": {
+    "+1": "+1",
+    "+2": "+2",
+    "+3": "+3",
+    "+4": "+4",
+    "-1": "-1",
+    "-2": "-2",
+    "-3": "-3",
+    "-4": "-4"
+   },
+   "0101": {
+    "+1": "-1",
+    "+2": "-2",
+    "+3": "-3",
+    "+4": "-4",
+    "-1": "+1",
+    "-2": "+2",
+    "-3": "+3",
+    "-4": "+4"
+   },
+   "0110": {
+    "+1": "+1",
+    "+2": "+2",
+    "+3": "+4",
+    "+4": "+3",
+    "-1": "-1",
+    "-2": "-2",
+    "-3": "-4",
+    "-4": "-3"
+   },
+   "0111": {
+    "+1": "-1",
+    "+2": "-2",
+    "+3": "-4",
+    "+4": "-3",
+    "-1": "+1",
+    "-2": "+2",
+    "-3": "+4",
+    "-4": "+3"
+   },
+   "1000": {
+    "+1": "+1",
+    "+2": "+2",
+    "+3": "+3",
+    "+4": "+4",
+    "-1": "-1",
+    "-2": "-2",
+    "-3": "-3",
+    "-4": "-4"
+   },
+   "1001": {
+    "+1": "-1",
+    "+2": "-2",
+    "+3": "-3",
+    "+4": "-4",
+    "-1": "+1",
+    "-2": "+2",
+    "-3": "+3",
+    "-4": "+4"
+   },
+   "1010": {
+    "+1": "+1",
+    "+2": "+2",
+    "+3": "+4",
+    "+4": "+3",
+    "-1": "-1",
+    "-2": "-2",
+    "-3": "-4",
+    "-4": "-3"
+   },
+   "1011": {
+    "+1": "-1",
+    "+2": "-2",
+    "+3": "-4",
+    "+4": "-3",
+    "-1": "+1",
+    "-2": "+2",
+    "-3": "+4",
+    "-4": "+3"
+   },
+   "1100": {
+    "+1": "+1",
+    "+2": "+2",
+    "+3": "+3",
+    "+4": "+4",
+    "-1": "-1",
+    "-2": "-2",
+    "-3": "-3",
+    "-4": "-4"
+   },
+   "1101": {
+    "+1": "-1",
+    "+2": "-2",
+    "+3": "-3",
+    "+4": "-4",
+    "-1": "+1",
+    "-2": "+2",
+    "-3": "+3",
+    "-4": "+4"
+   },
+   "1110": {
+    "+1": "+1",
+    "+2": "+2",
+    "+3": "+4",
+    "+4": "+3",
+    "-1": "-1",
+    "-2": "-2",
+    "-3": "-4",
+    "-4": "-3"
+   },
+   "1111": {
+    "+1": "-1",
+    "+2": "-2",
+    "+3": "-4",
+    "+4": "-3",
+    "-1": "+1",
+    "-2": "+2",
+    "-3": "+4",
+    "-4": "+3"
+   }
+  },
+  "chain_sixteen_moves_which_of_copies_1_2_3": [
+   "+1",
+   "+2",
+   "+3"
+  ],
+  "chain_sixteen_orbits_of_copies_up_to_sign": "places 1 and 2 are fixed by every element up to the sign; the top root mirror exchanges place 3 with place 4"
+ },
+ "Q8": {
+  "order_T5": 8,
+  "rings": {
+   "(1, 0, 0)": [
+    {
+     "length": 8,
+     "steps_in_order": [
+      "nu^c",
+      "e^c",
+      "d (third colour)",
+      "d^c (first anticolour)",
+      "e",
+      "nu",
+      "u^c (third anticolour)",
+      "u (first colour)"
+     ],
+     "weak_class": [
+      "N",
+      "N",
+      "W",
+      "N",
+      "W",
+      "W",
+      "N",
+      "W"
+     ]
+    },
+    {
+     "length": 8,
+     "steps_in_order": [
+      "d (first colour)",
+      "u (third colour)",
+      "d (second colour)",
+      "d^c (second anticolour)",
+      "u^c (first anticolour)",
+      "d^c (third anticolour)",
+      "u^c (second anticolour)",
+      "u (second colour)"
+     ],
+     "weak_class": [
+      "W",
+      "W",
+      "W",
+      "N",
+      "N",
+      "N",
+      "N",
+      "W"
+     ]
+    }
+   ],
+   "(1, 1, 0)": [
+    {
+     "length": 8,
+     "steps_in_order": [
+      "nu^c",
+      "e^c",
+      "d (third colour)",
+      "d^c (first anticolour)",
+      "e",
+      "nu",
+      "u^c (third anticolour)",
+      "u (first colour)"
+     ],
+     "weak_class": [
+      "N",
+      "N",
+      "W",
+      "N",
+      "W",
+      "W",
+      "N",
+      "W"
+     ]
+    },
+    {
+     "length": 8,
+     "steps_in_order": [
+      "d (first colour)",
+      "u (third colour)",
+      "d (second colour)",
+      "d^c (second anticolour)",
+      "u^c (first anticolour)",
+      "d^c (third anticolour)",
+      "u^c (second anticolour)",
+      "u (second colour)"
+     ],
+     "weak_class": [
+      "W",
+      "W",
+      "W",
+      "N",
+      "N",
+      "N",
+      "N",
+      "W"
+     ]
+    }
+   ],
+   "(1, 1, 1)": [
+    {
+     "length": 8,
+     "steps_in_order": [
+      "nu^c",
+      "e^c",
+      "d (third colour)",
+      "d^c (first anticolour)",
+      "e",
+      "nu",
+      "u^c (third anticolour)",
+      "u (first colour)"
+     ],
+     "weak_class": [
+      "N",
+      "N",
+      "W",
+      "N",
+      "W",
+      "W",
+      "N",
+      "W"
+     ]
+    },
+    {
+     "length": 8,
+     "steps_in_order": [
+      "d (first colour)",
+      "u (third colour)",
+      "d (second colour)",
+      "d^c (second anticolour)",
+      "u^c (first anticolour)",
+      "d^c (third anticolour)",
+      "u^c (second anticolour)",
+      "u (second colour)"
+     ],
+     "weak_class": [
+      "W",
+      "W",
+      "W",
+      "N",
+      "N",
+      "N",
+      "N",
+      "W"
+     ]
+    }
+   ],
+   "(-3, -2, -1)": [
+    {
+     "length": 8,
+     "steps_in_order": [
+      "nu^c",
+      "e^c",
+      "d (third colour)",
+      "d^c (first anticolour)",
+      "e",
+      "nu",
+      "u^c (third anticolour)",
+      "u (first colour)"
+     ],
+     "weak_class": [
+      "N",
+      "N",
+      "W",
+      "N",
+      "W",
+      "W",
+      "N",
+      "W"
+     ]
+    },
+    {
+     "length": 8,
+     "steps_in_order": [
+      "d (first colour)",
+      "u (third colour)",
+      "d (second colour)",
+      "d^c (second anticolour)",
+      "u^c (first anticolour)",
+      "d^c (third anticolour)",
+      "u^c (second anticolour)",
+      "u (second colour)"
+     ],
+     "weak_class": [
+      "W",
+      "W",
+      "W",
+      "N",
+      "N",
+      "N",
+      "N",
+      "W"
+     ]
+    }
+   ]
+  },
+  "same_rings_in_every_copy_name_for_name": true,
+  "same_in_mirror_copies_too": null,
+  "four_steps_apart_pairs": [
+   [
+    [
+     "nu^c",
+     "e"
+    ],
+    [
+     "e^c",
+     "nu"
+    ],
+    [
+     "d (third colour)",
+     "u^c (third anticolour)"
+    ],
+    [
+     "d^c (first anticolour)",
+     "u (first colour)"
+    ]
+   ],
+   [
+    [
+     "d (first colour)",
+     "u^c (first anticolour)"
+    ],
+    [
+     "u (third colour)",
+     "d^c (third anticolour)"
+    ],
+    [
+     "d (second colour)",
+     "u^c (second anticolour)"
+    ],
+    [
+     "d^c (second anticolour)",
+     "u (second colour)"
+    ]
+   ]
+  ],
+  "T5_4_swaps_weak_classes_in_every_ring": true,
+  "ring_A_weak_classes_per_position": [
+   "N",
+   "N",
+   "W",
+   "N",
+   "W",
+   "W",
+   "N",
+   "W"
+  ],
+  "ring_B_weak_classes_per_position": [
+   "W",
+   "W",
+   "W",
+   "N",
+   "N",
+   "N",
+   "N",
+   "W"
+  ],
+  "W_count_in_each_ring": [
+   4,
+   4
+  ],
+  "position_of_neutrino_and_conjugate": {
+   "nu^c": [
+    [
+     0,
+     0
+    ]
+   ],
+   "nu": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  "T5_commutes_with_minus_one": true,
+  "ring_blocks": [
+   [
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   [
+    "2",
+    "1",
+    "1",
+    "2",
+    "1",
+    "2",
+    "2",
+    "1"
+   ]
+  ],
+  "ring_hub": [
+   [
+    "0",
+    "0",
+    "1",
+    "2",
+    "3",
+    "3",
+    "2",
+    "1"
+   ],
+   [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1"
+   ]
+  ],
+  "ring_charge": [
+   [
+    "0",
+    "1",
+    "-1/3",
+    "1/3",
+    "-1",
+    "0",
+    "-2/3",
+    "2/3"
+   ],
+   [
+    "-1/3",
+    "2/3",
+    "-1/3",
+    "1/3",
+    "-2/3",
+    "1/3",
+    "-2/3",
+    "2/3"
+   ]
+  ],
+  "ring_T3": [
+   [
+    "0",
+    "0",
+    "-1/2",
+    "0",
+    "-1/2",
+    "1/2",
+    "0",
+    "1/2"
+   ],
+   [
+    "-1/2",
+    "1/2",
+    "-1/2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1/2"
+   ]
+  ],
+  "ring_Y": [
+   [
+    "0",
+    "1",
+    "1/6",
+    "1/3",
+    "-1/2",
+    "-1/2",
+    "-2/3",
+    "1/6"
+   ],
+   [
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/3",
+    "-2/3",
+    "1/3",
+    "-2/3",
+    "1/6"
+   ]
+  ],
+  "ring_colour_words": [
+   [
+    "None",
+    "None",
+    "third colour",
+    "first anticolour",
+    "None",
+    "None",
+    "third anticolour",
+    "first colour"
+   ],
+   [
+    "first colour",
+    "third colour",
+    "second colour",
+    "second anticolour",
+    "first anticolour",
+    "third anticolour",
+    "second anticolour",
+    "second colour"
+   ]
+  ],
+  "T5_fixes_every_carrier_between_copies_root_by_root": true
+ },
+ "Q7": {
+  "maps_tried": 138,
+  "maps_that_keep_W_or_N_pointwise_in_some_copy_or_exchange_W_N": {
+   "mirror of node 2": {
+    "same_copy_every": true,
+    "keeps_W_root_by_root_moves_N_in_all": false,
+    "keeps_N_root_by_root_moves_W_in_all": true,
+    "keeps_W_pointwise_in": [],
+    "keeps_N_pointwise_in": [
+     "(1, 0, 0)",
+     "(1, 1, 0)",
+     "(1, 1, 1)",
+     "(-3, -2, -1)",
+     "(-1, 0, 0)",
+     "(-1, -1, 0)",
+     "(-1, -1, -1)",
+     "(3, 2, 1)"
+    ],
+    "exchanges_W_and_N_in_every_copy": false,
+    "keeps_both_sets_as_sets": true
+   },
+   "mirror of node 5": {
+    "same_copy_every": true,
+    "keeps_W_root_by_root_moves_N_in_all": true,
+    "keeps_N_root_by_root_moves_W_in_all": false,
+    "keeps_W_pointwise_in": [
+     "(1, 0, 0)",
+     "(1, 1, 0)",
+     "(1, 1, 1)",
+     "(-3, -2, -1)",
+     "(-1, 0, 0)",
+     "(-1, -1, 0)",
+     "(-1, -1, -1)",
+     "(3, 2, 1)"
+    ],
+    "keeps_N_pointwise_in": [],
+    "exchanges_W_and_N_in_every_copy": false,
+    "keeps_both_sets_as_sets": true
+   },
+   "T3^3 (storey 3 turn, order 6)": {
+    "same_copy_every": true,
+    "keeps_W_root_by_root_moves_N_in_all": false,
+    "keeps_N_root_by_root_moves_W_in_all": true,
+    "keeps_W_pointwise_in": [],
+    "keeps_N_pointwise_in": [
+     "(1, 0, 0)",
+     "(1, 1, 0)",
+     "(1, 1, 1)",
+     "(-3, -2, -1)",
+     "(-1, 0, 0)",
+     "(-1, -1, 0)",
+     "(-1, -1, -1)",
+     "(3, 2, 1)"
+    ],
+    "exchanges_W_and_N_in_every_copy": false,
+    "keeps_both_sets_as_sets": true
+   },
+   "T5^4 (storey 5 turn, order 8)": {
+    "same_copy_every": true,
+    "keeps_W_root_by_root_moves_N_in_all": false,
+    "keeps_N_root_by_root_moves_W_in_all": false,
+    "keeps_W_pointwise_in": [],
+    "keeps_N_pointwise_in": [],
+    "exchanges_W_and_N_in_every_copy": true,
+    "keeps_both_sets_as_sets": false
+   },
+   "P24 (nodes 1-5,7,8)^12 (order 24)": {
+    "same_copy_every": true,
+    "keeps_W_root_by_root_moves_N_in_all": false,
+    "keeps_N_root_by_root_moves_W_in_all": false,
+    "keeps_W_pointwise_in": [],
+    "keeps_N_pointwise_in": [],
+    "exchanges_W_and_N_in_every_copy": true,
+    "keeps_both_sets_as_sets": false
+   },
+   "arm A1 turn (node 2)^1 (order 2)": {
+    "same_copy_every": true,
+    "keeps_W_root_by_root_moves_N_in_all": false,
+    "keeps_N_root_by_root_moves_W_in_all": true,
+    "keeps_W_pointwise_in": [],
+    "keeps_N_pointwise_in": [
+     "(1, 0, 0)",
+     "(1, 1, 0)",
+     "(1, 1, 1)",
+     "(-3, -2, -1)",
+     "(-1, 0, 0)",
+     "(-1, -1, 0)",
+     "(-1, -1, -1)",
+     "(3, 2, 1)"
+    ],
+    "exchanges_W_and_N_in_every_copy": false,
+    "keeps_both_sets_as_sets": true
+   },
+   "chain symmetry 0100 (node1,node2,top,minus)": {
+    "same_copy_every": true,
+    "keeps_W_root_by_root_moves_N_in_all": false,
+    "keeps_N_root_by_root_moves_W_in_all": true,
+    "keeps_W_pointwise_in": [],
+    "keeps_N_pointwise_in": [
+     "(1, 0, 0)",
+     "(1, 1, 0)",
+     "(1, 1, 1)",
+     "(-3, -2, -1)",
+     "(-1, 0, 0)",
+     "(-1, -1, 0)",
+     "(-1, -1, -1)",
+     "(3, 2, 1)"
+    ],
+    "exchanges_W_and_N_in_every_copy": false,
+    "keeps_both_sets_as_sets": true
+   },
+   "chain symmetry 0110 (node1,node2,top,minus)": {
+    "same_copy_every": false,
+    "keeps_W_root_by_root_moves_N_in_all": false,
+    "keeps_N_root_by_root_moves_W_in_all": false,
+    "keeps_W_pointwise_in": [],
+    "keeps_N_pointwise_in": [
+     "(1, 0, 0)",
+     "(1, 1, 0)",
+     "(-1, 0, 0)",
+     "(-1, -1, 0)"
+    ],
+    "exchanges_W_and_N_in_every_copy": false,
+    "keeps_both_sets_as_sets": false
+   },
+   "mass pairing (mirrors in four orthogonal roots of storey 5)": {
+    "same_copy_every": true,
+    "keeps_W_root_by_root_moves_N_in_all": false,
+    "keeps_N_root_by_root_moves_W_in_all": false,
+    "keeps_W_pointwise_in": [],
+    "keeps_N_pointwise_in": [],
+    "exchanges_W_and_N_in_every_copy": true,
+    "keeps_both_sets_as_sets": false
+   }
+  },
+  "maps_that_exchange_W_and_N_in_every_copy": [
+   "T5^4 (storey 5 turn, order 8)",
+   "P24 (nodes 1-5,7,8)^12 (order 24)",
+   "mass pairing (mirrors in four orthogonal roots of storey 5)"
+  ],
+  "maps_that_keep_W_pointwise_and_move_N_in_every_copy": [
+   "mirror of node 5"
+  ],
+  "maps_that_keep_N_pointwise_and_move_W_in_every_copy": [
+   "mirror of node 2",
+   "T3^3 (storey 3 turn, order 6)",
+   "arm A1 turn (node 2)^1 (order 2)",
+   "chain symmetry 0100 (node1,node2,top,minus)"
+  ],
+  "hub_keeping_1440_elements": {
+   "exchange_W_N_in_every_copy": 0,
+   "keep_W_pointwise_move_N_all_copies": 1,
+   "keep_N_pointwise_move_W_all_copies": 1,
+   "keep_W_pointwise_in_some_copy": 6,
+   "keep_both_sets_as_sets_in_every_copy_and_every_copy_kept": 24,
+   "keep_every_copy_as_a_set": 24
+  },
+  "arrows": {
+   "beta (the day)": {
+    "same_multiset_W_vs_N_in_all_8_copies": false,
+    "sums_equal_in_all_8": true,
+    "copies_where_multisets_differ": [
+     "(1, 0, 0)",
+     "(1, 1, 0)",
+     "(1, 1, 1)",
+     "(-3, -2, -1)",
+     "(-1, 0, 0)",
+     "(-1, -1, 0)",
+     "(-1, -1, -1)",
+     "(3, 2, 1)"
+    ]
+   },
+   "rho (place rule root)": {
+    "same_multiset_W_vs_N_in_all_8_copies": false,
+    "sums_equal_in_all_8": true,
+    "copies_where_multisets_differ": [
+     "(1, 0, 0)",
+     "(1, 1, 0)",
+     "(1, 1, 1)",
+     "(-3, -2, -1)",
+     "(-1, 0, 0)",
+     "(-1, -1, 0)",
+     "(-1, -1, -1)",
+     "(3, 2, 1)"
+    ]
+   },
+   "w1": {
+    "same_multiset_W_vs_N_in_all_8_copies": true,
+    "sums_equal_in_all_8": true,
+    "copies_where_multisets_differ": []
+   },
+   "w2": {
+    "same_multiset_W_vs_N_in_all_8_copies": false,
+    "sums_equal_in_all_8": true,
+    "copies_where_multisets_differ": [
+     "(1, 0, 0)",
+     "(1, 1, 0)",
+     "(1, 1, 1)",
+     "(-3, -2, -1)",
+     "(-1, 0, 0)",
+     "(-1, -1, 0)",
+     "(-1, -1, -1)",
+     "(3, 2, 1)"
+    ]
+   },
+   "w3": {
+    "same_multiset_W_vs_N_in_all_8_copies": true,
+    "sums_equal_in_all_8": true,
+    "copies_where_multisets_differ": []
+   },
+   "w4": {
+    "same_multiset_W_vs_N_in_all_8_copies": false,
+    "sums_equal_in_all_8": true,
+    "copies_where_multisets_differ": [
+     "(1, 0, 0)",
+     "(1, 1, 0)",
+     "(1, 1, 1)",
+     "(-3, -2, -1)",
+     "(-1, 0, 0)",
+     "(-1, -1, 0)",
+     "(-1, -1, -1)",
+     "(3, 2, 1)"
+    ]
+   },
+   "w5": {
+    "same_multiset_W_vs_N_in_all_8_copies": false,
+    "sums_equal_in_all_8": true,
+    "copies_where_multisets_differ": [
+     "(1, 0, 0)",
+     "(1, 1, 0)",
+     "(1, 1, 1)",
+     "(-3, -2, -1)",
+     "(-1, 0, 0)",
+     "(-1, -1, 0)",
+     "(-1, -1, -1)",
+     "(3, 2, 1)"
+    ]
+   },
+   "w6": {
+    "same_multiset_W_vs_N_in_all_8_copies": true,
+    "sums_equal_in_all_8": true,
+    "copies_where_multisets_differ": []
+   },
+   "w7": {
+    "same_multiset_W_vs_N_in_all_8_copies": true,
+    "sums_equal_in_all_8": true,
+    "copies_where_multisets_differ": []
+   },
+   "w8": {
+    "same_multiset_W_vs_N_in_all_8_copies": true,
+    "sums_equal_in_all_8": true,
+    "copies_where_multisets_differ": []
+   }
+  },
+  "sum_of_W_roots_equals_sum_of_N_roots_as_vectors": {
+   "(1, 0, 0)": {
+    "sum_of_W_roots": [
+     4,
+     6,
+     8,
+     12,
+     10,
+     8,
+     0,
+     0
+    ],
+    "sum_of_N_roots": [
+     4,
+     6,
+     8,
+     12,
+     10,
+     8,
+     0,
+     0
+    ],
+    "equal": true
+   },
+   "(1, 1, 0)": {
+    "sum_of_W_roots": [
+     4,
+     6,
+     8,
+     12,
+     10,
+     8,
+     8,
+     0
+    ],
+    "sum_of_N_roots": [
+     4,
+     6,
+     8,
+     12,
+     10,
+     8,
+     8,
+     0
+    ],
+    "equal": true
+   },
+   "(1, 1, 1)": {
+    "sum_of_W_roots": [
+     4,
+     6,
+     8,
+     12,
+     10,
+     8,
+     8,
+     8
+    ],
+    "sum_of_N_roots": [
+     4,
+     6,
+     8,
+     12,
+     10,
+     8,
+     8,
+     8
+    ],
+    "equal": true
+   },
+   "(-3, -2, -1)": {
+    "sum_of_W_roots": [
+     -12,
+     -18,
+     -24,
+     -36,
+     -30,
+     -24,
+     -16,
+     -8
+    ],
+    "sum_of_N_roots": [
+     -12,
+     -18,
+     -24,
+     -36,
+     -30,
+     -24,
+     -16,
+     -8
+    ],
+    "equal": true
+   },
+   "(-1, 0, 0)": {
+    "sum_of_W_roots": [
+     -4,
+     -6,
+     -8,
+     -12,
+     -10,
+     -8,
+     0,
+     0
+    ],
+    "sum_of_N_roots": [
+     -4,
+     -6,
+     -8,
+     -12,
+     -10,
+     -8,
+     0,
+     0
+    ],
+    "equal": true
+   },
+   "(-1, -1, 0)": {
+    "sum_of_W_roots": [
+     -4,
+     -6,
+     -8,
+     -12,
+     -10,
+     -8,
+     -8,
+     0
+    ],
+    "sum_of_N_roots": [
+     -4,
+     -6,
+     -8,
+     -12,
+     -10,
+     -8,
+     -8,
+     0
+    ],
+    "equal": true
+   },
+   "(-1, -1, -1)": {
+    "sum_of_W_roots": [
+     -4,
+     -6,
+     -8,
+     -12,
+     -10,
+     -8,
+     -8,
+     -8
+    ],
+    "sum_of_N_roots": [
+     -4,
+     -6,
+     -8,
+     -12,
+     -10,
+     -8,
+     -8,
+     -8
+    ],
+    "equal": true
+   },
+   "(3, 2, 1)": {
+    "sum_of_W_roots": [
+     12,
+     18,
+     24,
+     36,
+     30,
+     24,
+     16,
+     8
+    ],
+    "sum_of_N_roots": [
+     12,
+     18,
+     24,
+     36,
+     30,
+     24,
+     16,
+     8
+    ],
+    "equal": true
+   }
+  },
+  "roots_as_arrows_with_W_nonneg_N_nonpos_or_reverse_in_some_matter_copy": 0,
+  "roots_as_arrows_with_that_in_all_four_matter_copies": 0,
+  "mirror_of_node_2": {
+   "keeps_every_copy": true,
+   "fixes_N_pointwise_in_all_8": true,
+   "on_W: u<->d, nu<->e (weak sign flips)": [
+    [
+     "d",
+     "u"
+    ],
+    [
+     "e",
+     "nu"
+    ],
+    [
+     "nu",
+     "e"
+    ],
+    [
+     "u",
+     "d"
+    ]
+   ],
+   "changes_charge_by": {
+    "1": 16,
+    "-1": 16
+   },
+   "commutes_with_mirror_of_node_5": true
+  },
+  "mass_pairing": {
+   "on_weak_classes": "W<->N in every copy",
+   "half_blocks_exchanged_in_every_copy": true,
+   "keeps_every_copy_as_a_set": true,
+   "fixes_which_roots": 24,
+   "fixed_roots_in_copies": 0,
+   "names_swapped_in_copy1": [
+    [
+     "d (first colour)",
+     "d^c (first anticolour)"
+    ],
+    [
+     "d (second colour)",
+     "d^c (second anticolour)"
+    ],
+    [
+     "d (third colour)",
+     "d^c (third anticolour)"
+    ],
+    [
+     "d^c (first anticolour)",
+     "d (first colour)"
+    ],
+    [
+     "d^c (second anticolour)",
+     "d (second colour)"
+    ],
+    [
+     "d^c (third anticolour)",
+     "d (third colour)"
+    ],
+    [
+     "e",
+     "e^c"
+    ],
+    [
+     "e^c",
+     "e"
+    ],
+    [
+     "nu",
+     "nu^c"
+    ],
+    [
+     "nu^c",
+     "nu"
+    ],
+    [
+     "u (first colour)",
+     "u^c (first anticolour)"
+    ],
+    [
+     "u (second colour)",
+     "u^c (second anticolour)"
+    ],
+    [
+     "u (third colour)",
+     "u^c (third anticolour)"
+    ],
+    [
+     "u^c (first anticolour)",
+     "u (first colour)"
+    ],
+    [
+     "u^c (second anticolour)",
+     "u (second colour)"
+    ],
+    [
+     "u^c (third anticolour)",
+     "u (third colour)"
+    ]
+   ],
+   "order": 2,
+   "equals_the_stored_word_of_20_node_mirrors": true,
+   "word_nodes_used": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "word_length": 20,
+   "storey5_positive_roots": 20,
+   "sends_every_positive_root_of_storey5_to_a_negative_one": true,
+   "fixes_every_root_with_nodes_6_7_8_in_support?": null,
+   "acts_on_roots_outside_storey5_as_permutation_of_copies": {
+    "(1, 0, 0)": [
+     "(1, 0, 0)"
+    ],
+    "(1, 1, 0)": [
+     "(1, 1, 0)"
+    ],
+    "(1, 1, 1)": [
+     "(1, 1, 1)"
+    ],
+    "(-3, -2, -1)": [
+     "(-3, -2, -1)"
+    ]
+   },
+   "equals_a_power_of_T5": [],
+   "equals_a_power_of_any_storey_turn": [],
+   "on_storey5_roots_equals_T5_power": [],
+   "on_storey5_roots_equals_any_storey_turn_power": [],
+   "minus_one_space_dimension": null,
+   "rank_of_matrix_minus_identity": 4,
+   "eigenvalue_minus_one_multiplicity": 4
+  },
+  "T5_4th_power": {
+   "order": 2,
+   "fixed_roots": 24,
+   "exchanges_W_N_in_every_copy": true,
+   "equal_to_mass_pairing_on_whole_240": false,
+   "agree_with_mass_pairing_on_how_many_roots": 60
+  },
+  "node2_and_node5_roots_orthogonal": true,
+  "pairing_with_node2_root_nonzero_iff_W_every_copy": true,
+  "pairing_with_node5_root_nonzero_iff_N_every_copy": true,
+  "pairing_values_W_with_node2": {
+   "-1": 4,
+   "1": 4
+  },
+  "pairing_values_N_with_node5": {
+   "-1": 4,
+   "1": 4
+  },
+  "mirror_of_node_5": {
+   "keeps_every_copy": true,
+   "fixes_W_pointwise_in_all_8": true,
+   "on_N (name pairs, copy 1)": [
+    [
+     "d^c (first anticolour)",
+     "u^c (first anticolour)"
+    ],
+    [
+     "d^c (second anticolour)",
+     "u^c (second anticolour)"
+    ],
+    [
+     "d^c (third anticolour)",
+     "u^c (third anticolour)"
+    ],
+    [
+     "e^c",
+     "nu^c"
+    ],
+    [
+     "nu^c",
+     "e^c"
+    ],
+    [
+     "u^c (first anticolour)",
+     "d^c (first anticolour)"
+    ],
+    [
+     "u^c (second anticolour)",
+     "d^c (second anticolour)"
+    ],
+    [
+     "u^c (third anticolour)",
+     "d^c (third anticolour)"
+    ]
+   ],
+   "keeps_colour_and_weak_and_hub": true,
+   "changes_charge_by": {
+    "1": 16,
+    "-1": 16
+   }
+  },
+  "T3_cubed": "T3^3 acts on the roots like the mirror of node 2 on copies: True",
+  "node_mirror_table": {
+   "1": {
+    "same_copy_every": true,
+    "keeps_W_root_by_root_moves_N_in_all": false,
+    "keeps_N_root_by_root_moves_W_in_all": false,
+    "exchanges_W_and_N_in_every_copy": false
+   },
+   "2": {
+    "same_copy_every": true,
+    "keeps_W_root_by_root_moves_N_in_all": false,
+    "keeps_N_root_by_root_moves_W_in_all": true,
+    "exchanges_W_and_N_in_every_copy": false
+   },
+   "3": {
+    "same_copy_every": true,
+    "keeps_W_root_by_root_moves_N_in_all": false,
+    "keeps_N_root_by_root_moves_W_in_all": false,
+    "exchanges_W_and_N_in_every_copy": false
+   },
+   "4": {
+    "same_copy_every": true,
+    "keeps_W_root_by_root_moves_N_in_all": false,
+    "keeps_N_root_by_root_moves_W_in_all": false,
+    "exchanges_W_and_N_in_every_copy": false
+   },
+   "5": {
+    "same_copy_every": true,
+    "keeps_W_root_by_root_moves_N_in_all": true,
+    "keeps_N_root_by_root_moves_W_in_all": false,
+    "exchanges_W_and_N_in_every_copy": false
+   },
+   "6": {
+    "same_copy_every": false,
+    "keeps_W_root_by_root_moves_N_in_all": false,
+    "keeps_N_root_by_root_moves_W_in_all": false,
+    "exchanges_W_and_N_in_every_copy": false
+   },
+   "7": {
+    "same_copy_every": false,
+    "keeps_W_root_by_root_moves_N_in_all": false,
+    "keeps_N_root_by_root_moves_W_in_all": false,
+    "exchanges_W_and_N_in_every_copy": false
+   },
+   "8": {
+    "same_copy_every": false,
+    "keeps_W_root_by_root_moves_N_in_all": false,
+    "keeps_N_root_by_root_moves_W_in_all": false,
+    "exchanges_W_and_N_in_every_copy": false
+   }
+  },
+  "T5_4_vs_mass_pairing": {
+   "both_involutions": true,
+   "T5_4_fixed_roots": 24,
+   "mass_fixed_roots": 24,
+   "product_order": 2,
+   "agree_on_roots": 60,
+   "both_exchange_W_and_N_in_every_copy": true,
+   "both_exchange_half_blocks_in_every_copy": true,
+   "T5_4_names_swapped_copy1": [
+    [
+     "d (first colour)",
+     "u^c (first anticolour)"
+    ],
+    [
+     "d (second colour)",
+     "u^c (second anticolour)"
+    ],
+    [
+     "d (third colour)",
+     "u^c (third anticolour)"
+    ],
+    [
+     "d^c (first anticolour)",
+     "u (first colour)"
+    ],
+    [
+     "d^c (second anticolour)",
+     "u (second colour)"
+    ],
+    [
+     "d^c (third anticolour)",
+     "u (third colour)"
+    ],
+    [
+     "e",
+     "nu^c"
+    ],
+    [
+     "e^c",
+     "nu"
+    ],
+    [
+     "nu",
+     "e^c"
+    ],
+    [
+     "nu^c",
+     "e"
+    ],
+    [
+     "u (first colour)",
+     "d^c (first anticolour)"
+    ],
+    [
+     "u (second colour)",
+     "d^c (second anticolour)"
+    ],
+    [
+     "u (third colour)",
+     "d^c (third anticolour)"
+    ],
+    [
+     "u^c (first anticolour)",
+     "d (first colour)"
+    ],
+    [
+     "u^c (second anticolour)",
+     "d (second colour)"
+    ],
+    [
+     "u^c (third anticolour)",
+     "d (third colour)"
+    ]
+   ],
+   "T5_4_keeps_hub_level": false,
+   "T5_4_hub_levels_copy1": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "mass_keeps_hub_level": false,
+   "mass_keeps_charge_of_every_root_up_to_sign": {
+    "(True, True)": 8,
+    "(False, True)": 56
+   }
+  },
+  "roots_of_storey5_reversed": {
+   "T5_4": 24,
+   "mass_pairing": 24
+  }
+ },
+ "_verdicts_all": {
+  "mirror of node 1": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "mirror of node 2": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": true,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [
+    "(1, 0, 0)",
+    "(1, 1, 0)",
+    "(1, 1, 1)",
+    "(-3, -2, -1)",
+    "(-1, 0, 0)",
+    "(-1, -1, 0)",
+    "(-1, -1, -1)",
+    "(3, 2, 1)"
+   ],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "mirror of node 3": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "mirror of node 4": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "mirror of node 5": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": true,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [
+    "(1, 0, 0)",
+    "(1, 1, 0)",
+    "(1, 1, 1)",
+    "(-3, -2, -1)",
+    "(-1, 0, 0)",
+    "(-1, -1, 0)",
+    "(-1, -1, -1)",
+    "(3, 2, 1)"
+   ],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "mirror of node 6": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "mirror of node 7": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "mirror of node 8": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T2^1 (storey 2 turn, order 2)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "T3^1 (storey 3 turn, order 6)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "T3^2 (storey 3 turn, order 6)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "T3^3 (storey 3 turn, order 6)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": true,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [
+    "(1, 0, 0)",
+    "(1, 1, 0)",
+    "(1, 1, 1)",
+    "(-3, -2, -1)",
+    "(-1, 0, 0)",
+    "(-1, -1, 0)",
+    "(-1, -1, -1)",
+    "(3, 2, 1)"
+   ],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "T3^4 (storey 3 turn, order 6)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "T3^5 (storey 3 turn, order 6)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "T4^1 (storey 4 turn, order 5)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T4^2 (storey 4 turn, order 5)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T4^3 (storey 4 turn, order 5)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T4^4 (storey 4 turn, order 5)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T5^1 (storey 5 turn, order 8)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T5^2 (storey 5 turn, order 8)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T5^3 (storey 5 turn, order 8)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T5^4 (storey 5 turn, order 8)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": true,
+   "keeps_both_sets_as_sets": false
+  },
+  "T5^5 (storey 5 turn, order 8)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T5^6 (storey 5 turn, order 8)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T5^7 (storey 5 turn, order 8)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T6^1 (storey 6 turn, order 12)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T6^2 (storey 6 turn, order 12)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T6^3 (storey 6 turn, order 12)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T6^4 (storey 6 turn, order 12)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T6^5 (storey 6 turn, order 12)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T6^6 (storey 6 turn, order 12)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T6^7 (storey 6 turn, order 12)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T6^8 (storey 6 turn, order 12)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T6^9 (storey 6 turn, order 12)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T6^10 (storey 6 turn, order 12)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T6^11 (storey 6 turn, order 12)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^1 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^2 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^3 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^4 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^5 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^6 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^7 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^8 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^9 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^10 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^11 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^12 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^13 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^14 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^15 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^16 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T7^17 (storey 7 turn, order 18)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^1 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^2 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^3 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^4 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^5 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^6 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^7 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^8 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^9 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^10 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^11 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^12 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^13 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^14 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^15 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^16 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^17 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^18 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^19 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^20 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^21 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^22 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^23 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^24 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^25 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^26 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^27 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^28 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "T8^29 (storey 8 turn, order 30)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^1 (order 24)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^2 (order 24)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^3 (order 24)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^4 (order 24)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^5 (order 24)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^6 (order 24)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^7 (order 24)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^8 (order 24)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^9 (order 24)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^10 (order 24)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^11 (order 24)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^12 (order 24)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": true,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^13 (order 24)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^14 (order 24)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^15 (order 24)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^16 (order 24)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^17 (order 24)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^18 (order 24)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^19 (order 24)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^20 (order 24)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^21 (order 24)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^22 (order 24)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "P24 (nodes 1-5,7,8)^23 (order 24)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "A78 (nodes 7,8)^1 (order 3)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "A78 (nodes 7,8)^2 (order 3)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "TF first four (nodes 2-5)^1 (order 6)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "TF first four (nodes 2-5)^2 (order 6)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "TF first four (nodes 2-5)^3 (order 6)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "TF first four (nodes 2-5)^4 (order 6)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "TF first four (nodes 2-5)^5 (order 6)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "arm A1 turn (node 2)^1 (order 2)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": true,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [
+    "(1, 0, 0)",
+    "(1, 1, 0)",
+    "(1, 1, 1)",
+    "(-3, -2, -1)",
+    "(-1, 0, 0)",
+    "(-1, -1, 0)",
+    "(-1, -1, -1)",
+    "(3, 2, 1)"
+   ],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "arm A2 turn (nodes 3,1)^1 (order 3)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "arm A2 turn (nodes 3,1)^2 (order 3)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "arm A4 turn (nodes 5,6,7,8)^1 (order 5)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "arm A4 turn (nodes 5,6,7,8)^2 (order 5)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "arm A4 turn (nodes 5,6,7,8)^3 (order 5)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "arm A4 turn (nodes 5,6,7,8)^4 (order 5)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "place rule: minus the mirror in rho": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "mirror in the top root": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "minus one": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "chain symmetry 0001 (node1,node2,top,minus)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "chain symmetry 0010 (node1,node2,top,minus)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "chain symmetry 0011 (node1,node2,top,minus)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "chain symmetry 0100 (node1,node2,top,minus)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": true,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [
+    "(1, 0, 0)",
+    "(1, 1, 0)",
+    "(1, 1, 1)",
+    "(-3, -2, -1)",
+    "(-1, 0, 0)",
+    "(-1, -1, 0)",
+    "(-1, -1, -1)",
+    "(3, 2, 1)"
+   ],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "chain symmetry 0101 (node1,node2,top,minus)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "chain symmetry 0110 (node1,node2,top,minus)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [
+    "(1, 0, 0)",
+    "(1, 1, 0)",
+    "(-1, 0, 0)",
+    "(-1, -1, 0)"
+   ],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "chain symmetry 0111 (node1,node2,top,minus)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "chain symmetry 1000 (node1,node2,top,minus)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "chain symmetry 1001 (node1,node2,top,minus)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "chain symmetry 1010 (node1,node2,top,minus)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "chain symmetry 1011 (node1,node2,top,minus)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "chain symmetry 1100 (node1,node2,top,minus)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": true
+  },
+  "chain symmetry 1101 (node1,node2,top,minus)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "chain symmetry 1110 (node1,node2,top,minus)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "chain symmetry 1111 (node1,node2,top,minus)": {
+   "same_copy_every": false,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": false,
+   "keeps_both_sets_as_sets": false
+  },
+  "mass pairing (mirrors in four orthogonal roots of storey 5)": {
+   "same_copy_every": true,
+   "keeps_W_root_by_root_moves_N_in_all": false,
+   "keeps_N_root_by_root_moves_W_in_all": false,
+   "keeps_W_pointwise_in": [],
+   "keeps_N_pointwise_in": [],
+   "exchanges_W_and_N_in_every_copy": true,
+   "keeps_both_sets_as_sets": false
+  }
+ },
+ "Q5": {
+  "exchange": {
+   "rebuilt as": "an isometry with E(place wire j) = slot wire pi(j), E(slot wire i) = minus place wire tau(i), pi = (4,2,1,0,3), tau = inverse; sign pattern (+,-) is one of two that carry the 240 roots onto themselves ((+,+) and (-,-) do not)",
+   "is_root_map": true,
+   "order": 4
+  },
+  "table_places_to_slots_checked_by_wires": [
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    3
+   ]
+  ],
+  "six_carriers": {
+   "count": 6,
+   "hub_levels": {
+    "-6": 3,
+    "6": 3
+   },
+   "storeys": {
+    "8": 6
+   },
+   "room_labels": [
+    "(1, 4)",
+    "(2, 4)",
+    "(3, 4)",
+    "(4, 1)",
+    "(4, 2)",
+    "(4, 3)"
+   ]
+  },
+  "slab4": {
+   "roots": 12,
+   "using_charged_slot_3": 6,
+   "using_slot_4": 6
+  },
+  "E_carries_the_six_onto_the_slab4_charged_slot_six": true,
+  "E_carries_slot4_pair_to": null,
+  "lines_through_the_six_carriers": {
+   "count": 168,
+   "by_named_group_of_the_three": {
+    "nocharge | coltrip | coltrip": 36,
+    "nocharge | matter | matter": 96,
+    "nocharge | nocharge | nocharge": 12,
+    "nocharge | weakpair | weakpair": 24
+   }
+  },
+  "lines_through_the_six_slab4_charged_roots": {
+   "count": 168,
+   "by_named_group_of_the_three": {
+    "leptoquark | carriers | leptoquark": 18,
+    "leptoquark | coltrip | weakpair": 36,
+    "leptoquark | matter | matter": 96,
+    "leptoquark | slab5 | slab5": 18
+   }
+  },
+  "named_group_sorting_equal": false,
+  "E_carries_every_line_through_the_six_onto_a_line_through_their_images": true,
+  "cell_map_of_E": {
+   "(0, 0)->(0, 0)": 40,
+   "(1, 3)->(3, 4)": 50,
+   "(2, 1)->(1, 3)": 50,
+   "(3, 4)->(4, 2)": 50,
+   "(4, 2)->(2, 1)": 50
+  },
+  "lines_through_carriers_sorted_by_cells_then_translated_equals_slab4_sorted_by_cells": true,
+  "lines_through_carriers_by_cell_triples": {
+   "((0, 0), (0, 0), (0, 0))": 18,
+   "((0, 0), (1, 3), (4, 2))": 90,
+   "((0, 0), (2, 1), (3, 4))": 60
+  },
+  "lines_through_slab4_charged_by_cell_triples": {
+   "((0, 0), (0, 0), (0, 0))": 18,
+   "((0, 0), (1, 3), (4, 2))": 60,
+   "((0, 0), (2, 1), (3, 4))": 90
+  },
+  "image_of_fourth_copy": {
+   "cells": {
+    "(0, 0)": 1,
+    "(1, 3)": 10,
+    "(2, 1)": 5
+   },
+   "groups": {
+    "carriers": 1,
+    "matter": 8,
+    "weakpair": 6,
+    "slab5": 1
+   },
+   "storeys": {
+    "2": 1,
+    "5": 1,
+    "6": 2,
+    "7": 4,
+    "8": 8
+   },
+   "hub": {
+    "-6": 1,
+    "-3": 6,
+    "0": 5,
+    "3": 4
+   },
+   "room_labels": {
+    "('zero', ())": 1,
+    "('set', (1, 2, 3))": 1,
+    "('set', (2, 3, 4))": 1,
+    "('set', (1, 3, 4))": 1,
+    "('set', (0, 2, 3))": 1,
+    "('set', (0, 1, 3))": 1,
+    "('set', (0, 3, 4))": 1,
+    "('set', (3,))": 1
+   },
+   "forces_labels_have_slot_3_set_label": 15
+  },
+  "fourth_copy_room_label_shapes": {
+   "('set', 1, (4,))": 10,
+   "('set', 2, (0, 4))": 5,
+   "('pair', 0, (0, 4))": 1
+  },
+  "image_of_fourth_copy_forces_label_shapes": {
+   "('set', 1, True)": 10,
+   "('set', 2, True)": 5,
+   "('pair', 2, True)": 1
+  },
+  "image_of_copy_place_1": {
+   "forces_slots_in_label": {
+    "('set', (2,))": 10,
+    "('set', (2, 4))": 5,
+    "('pair', (2, 4))": 1
+   },
+   "slot_expected": 2
+  },
+  "image_of_copy_place_2": {
+   "forces_slots_in_label": {
+    "('set', (1,))": 10,
+    "('set', (1, 4))": 5,
+    "('pair', (1, 4))": 1
+   },
+   "slot_expected": 1
+  },
+  "image_of_copy_place_3": {
+   "forces_slots_in_label": {
+    "('set', (0,))": 10,
+    "('set', (0, 4))": 5,
+    "('pair', (0, 4))": 1
+   },
+   "slot_expected": 0
+  },
+  "atlas_row_nuc_of_three_goes_to_slab4_slot4_colour_six": true,
+  "atlas_row_nuc_of_fourth_goes_to_weak_pair_roots": true,
+  "atlas_row_triangle_goes_to_colour_six": true,
+  "lines_through_the_six_slab4_slot4_roots": {
+   "count": 168,
+   "by_named_group_of_the_three": {
+    "leptoquark | carriers | leptoquark": 18,
+    "leptoquark | coltrip | weakpair": 36,
+    "leptoquark | matter | matter": 96,
+    "leptoquark | slab5 | slab5": 18
+   }
+  },
+  "mirror_of_node_2_carries_slab4_slot3_six_onto_slot4_six": true,
+  "lines_through_slot3_six_and_slot4_six_equal_by_named_groups_after_s2": true,
+  "E_carries_the_96_matter_lines_through_the_carriers_onto": {
+   "the 96 matter lines through slab4 charged six": false,
+   "overlap": 48,
+   "count": 96
+  },
+  "matter_lines_through_carriers_join": {
+   "('copy@3', 'mirror of copy@4')": 16,
+   "('copy@2', 'mirror of copy@4')": 16,
+   "('copy@1', 'mirror of copy@4')": 16,
+   "('copy@4', 'mirror of copy@1')": 16,
+   "('copy@4', 'mirror of copy@2')": 16,
+   "('copy@4', 'mirror of copy@3')": 16
+  },
+  "matter_lines_through_slab4_slot3_join_places": {
+   "('copy@2', 'mirror of copy@2')": 24,
+   "('copy@3', 'mirror of copy@3')": 24,
+   "('copy@1', 'mirror of copy@1')": 24,
+   "('copy@4', 'mirror of copy@4')": 24
+  },
+  "matter_lines_through_slab4_slot3_join": {
+   "('u', 'u^c')": 48,
+   "('d', 'e^c')": 24,
+   "('d^c', 'e')": 24
+  },
+  "the_other_exchanges_with_the_same_place_4_to_slot_3": "every exchange is E composed with any permutation of the three colour slots, of the places 1,2,3 and of places 0,4 alike; each is an isometry of E8, so each carries the lines through the six carriers onto lines through the six slab-4 roots: the six images are the same six roots for any permutation of colours"
+ }
+}

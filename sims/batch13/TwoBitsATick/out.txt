@@ -1,0 +1,62 @@
+[ 2.90s] === 1. Both bits on all 240 roots (Reading A & Reading B) ===
+[ 2.90s]   T3 consistency check: A (-2*T3_A vs bA) mismatches = 114/240, (+2*T3_A vs bA) = 0/240; B (+2*T3_B vs bB) = 0/240
+[ 2.90s]   Reading A histograms: gA={-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}, bA={-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+[ 2.90s]   Reading B histograms: gB={-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}, bB={-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+[ 2.90s]   Joint histogram (g, b) Reading A == Reading B? True:
+[ 2.90s]     (g=-2, b=+1): count=  1 | A_kinds={'Q': 1}
+[ 2.90s]                   B_cls  ={'leptoquark_3_2': 1}
+[ 2.90s]     (g=-1, b=-1): count=  1 | A_kinds={'Q': 1}
+[ 2.90s]                   B_cls  ={'leptoquark_3_2': 1}
+[ 2.90s]     (g=-1, b=+0): count= 27 | A_kinds={'d^c': 8, 'dbar': 6, 'e^c': 1, 'gluon': 2, 'nu^c/singlet': 4, 'u^c': 2, 'ubar(u)': 4}
+[ 2.90s]                   B_cls  ={'gluon': 2, 'matter(-u^c[-1])': 2, 'matter(-u^c[-2])': 2, 'matter(-u^c[-3])': 2, 'matter(-u^c[-4])': 2, 'matter(d^c[1])': 1, 'matter(d^c[2])': 1, 'matter(d^c[3])': 1, 'matter(d^c[4])': 1, 'matter(e^c[1])': 1, 'matter(e^c[2])': 1, 'matter(e^c[3])': 1, 'matter(e^c[4])': 1, 'other_triplet_or_10_6': 9}
+[ 2.90s]     (g=-1, b=+1): count= 27 | A_kinds={'L': 4, 'Lbar': 6, 'Q': 6, 'Qbar': 8, 'X': 3}
+[ 2.90s]                   B_cls  ={'Higgs_10_6': 6, 'leptoquark_3_2': 2, 'matter(-d[-1])': 1, 'matter(-d[-2])': 1, 'matter(-d[-3])': 1, 'matter(-d[-4])': 1, 'matter(-e[-1])': 1, 'matter(-e[-2])': 1, 'matter(-e[-3])': 1, 'matter(-e[-4])': 1, 'matter(u[1])': 2, 'matter(u[2])': 2, 'matter(u[3])': 2, 'matter(u[4])': 2, 'other_triplet_or_10_6': 3}
+[ 2.90s]     (g=-1, b=+2): count=  1 | A_kinds={'W': 1}
+[ 2.90s]                   B_cls  ={'W_boson': 1}
+[ 2.90s]     (g=+0, b=-1): count= 27 | A_kinds={'L': 4, 'Lbar': 6, 'Q': 6, 'Qbar': 8, 'X': 3}
+[ 2.91s]                   B_cls  ={'Higgs_10_6': 6, 'leptoquark_3_2': 2, 'matter(-nu[-1])': 1, 'matter(-nu[-2])': 1, 'matter(-nu[-3])': 1, 'matter(-nu[-4])': 1, 'matter(-u[-1])': 1, 'matter(-u[-2])': 1, 'matter(-u[-3])': 1, 'matter(-u[-4])': 1, 'matter(d[1])': 2, 'matter(d[2])': 2, 'matter(d[3])': 2, 'matter(d[4])': 2, 'other_triplet_or_10_6': 3}
+[ 2.91s]     (g=+0, b=+0): count= 72 | A_kinds={'d^c': 16, 'dbar': 16, 'e^c': 4, 'ebar': 4, 'gluon': 2, 'nu^c/singlet': 12, 'u^c': 9, 'ubar(u)': 9}
+[ 2.91s]                   B_cls  ={'gluon': 2, 'matter(-d^c[-1])': 2, 'matter(-d^c[-2])': 2, 'matter(-d^c[-3])': 2, 'matter(-d^c[-4])': 2, 'matter(-nu^c[-1])': 1, 'matter(-nu^c[-2])': 1, 'matter(-nu^c[-3])': 1, 'matter(-nu^c[-4])': 1, 'matter(-u^c[-1])': 1, 'matter(-u^c[-2])': 1, 'matter(-u^c[-3])': 1, 'matter(-u^c[-4])': 1, 'matter(d^c[1])': 2, 'matter(d^c[2])': 2, 'matter(d^c[3])': 2, 'matter(d^c[4])': 2, 'matter(nu^c[1])': 1, 'matter(nu^c[2])': 1, 'matter(nu^c[3])': 1, 'matter(nu^c[4])': 1, 'matter(u^c[1])': 1, 'matter(u^c[2])': 1, 'matter(u^c[3])': 1, 'matter(u^c[4])': 1, 'other_triplet_or_10_6': 26, 'room_carrier': 12}
+[ 2.91s]     (g=+0, b=+1): count= 27 | A_kinds={'L': 6, 'Lbar': 4, 'Q': 8, 'Qbar': 6, 'X': 3}
+[ 2.91s]                   B_cls  ={'Higgs_10_6': 6, 'leptoquark_3_2': 2, 'matter(-d[-1])': 2, 'matter(-d[-2])': 2, 'matter(-d[-3])': 2, 'matter(-d[-4])': 2, 'matter(nu[1])': 1, 'matter(nu[2])': 1, 'matter(nu[3])': 1, 'matter(nu[4])': 1, 'matter(u[1])': 1, 'matter(u[2])': 1, 'matter(u[3])': 1, 'matter(u[4])': 1, 'other_triplet_or_10_6': 3}
+[ 2.91s]     (g=+1, b=-2): count=  1 | A_kinds={'W': 1}
+[ 2.91s]                   B_cls  ={'W_boson': 1}
+[ 2.91s]     (g=+1, b=-1): count= 27 | A_kinds={'L': 6, 'Lbar': 4, 'Q': 8, 'Qbar': 6, 'X': 3}
+[ 2.91s]                   B_cls  ={'Higgs_10_6': 6, 'leptoquark_3_2': 2, 'matter(-u[-1])': 2, 'matter(-u[-2])': 2, 'matter(-u[-3])': 2, 'matter(-u[-4])': 2, 'matter(d[1])': 1, 'matter(d[2])': 1, 'matter(d[3])': 1, 'matter(d[4])': 1, 'matter(e[1])': 1, 'matter(e[2])': 1, 'matter(e[3])': 1, 'matter(e[4])': 1, 'other_triplet_or_10_6': 3}
+[ 2.91s]     (g=+1, b=+0): count= 27 | A_kinds={'d^c': 6, 'dbar': 8, 'ebar': 1, 'gluon': 2, 'nu^c/singlet': 4, 'u^c': 4, 'ubar(u)': 2}
+[ 2.91s]                   B_cls  ={'gluon': 2, 'matter(-d^c[-1])': 1, 'matter(-d^c[-2])': 1, 'matter(-d^c[-3])': 1, 'matter(-d^c[-4])': 1, 'matter(-e^c[-1])': 1, 'matter(-e^c[-2])': 1, 'matter(-e^c[-3])': 1, 'matter(-e^c[-4])': 1, 'matter(u^c[1])': 2, 'matter(u^c[2])': 2, 'matter(u^c[3])': 2, 'matter(u^c[4])': 2, 'other_triplet_or_10_6': 9}
+[ 2.91s]     (g=+1, b=+1): count=  1 | A_kinds={'Qbar': 1}
+[ 2.91s]                   B_cls  ={'leptoquark_3_2': 1}
+[ 2.91s]     (g=+2, b=-1): count=  1 | A_kinds={'Qbar': 1}
+[ 2.91s]                   B_cls  ={'leptoquark_3_2': 1}
+[ 2.91s] 
+=== 2. Exact charge expression for g_A = <W r, theta> and g_B = <H r, theta_B> ===
+[ 3.10s]   Projection of W^-1 theta onto (C_A[1], C_A[2], T3_A, Y_A):
+[ 3.10s]     coeffs = ['-2/3', '-1/3', '-1', '-1/5']
+[ 3.10s]     <rem_A, rem_A> = 4/5 (non-zero => g is NOT in span of (colour, T_3, Y_A) alone!)
+[ 3.10s]   Exact decomposition of W^-1 theta in Reading A (with zero-sum place coefficients):
+[ 3.10s]     C_A = (-2/3, -1/3), T3_A = -1, Y_A = -1/5
+[ 3.10s]     cT_A[0..4] = ['-1/5', '-1/5', '4/5', '-1/5', '-1/5'] (sum = 0)
+[ 3.11s]   Exact decomposition of H^-1 theta_B in Reading B (using Y_H): C_B=(-1/3, -2/3), T3_B=-1, Y_H=-1/5, cT_B=['-1/5', '-1/5', '4/5', '-1/5', '-1/5']
+[ 3.11s]   Exact decomposition of H^-1 theta_B in Reading B (using Y_old): C_B=(-1/3, -2/3), T3_B=-1, Y_old=-1, cT_B=['0', '0', '0', '0', '0']
+[ 3.11s] 
+=== 3. Per-day (30-tick W/H ring) sums of both bits ===
+[ 3.11s]   W ring lengths on 240 roots: {15: 6, 10: 4, 30: 2, 5: 6, 6: 2, 3: 2, 2: 1}
+[ 3.11s]   Per-ring un-alternating sums (L, sum_g, sum_b): {(15, 1, 0): 2, (15, -1, 0): 2, (10, 1, 0): 2, (10, -1, 0): 2, (15, 2, 0): 1, (15, -2, 0): 1, (30, 1, 0): 1, (30, -1, 0): 1, (5, -1, 0): 1, (5, 1, 0): 1, (5, 0, 0): 4, (6, -1, 0): 1, (6, 1, 0): 1, (3, 0, 0): 2, (2, 0, 0): 1}
+[ 3.11s]   Per-ring alternating sums (L, |sum (-1)^t g|, |sum (-1)^t b|): {(2, 2, 4): 1, (3, 2, 0): 2, (5, 0, 0): 2, (5, 1, 0): 2, (5, 2, 0): 2, (6, 3, 6): 2, (10, 5, 10): 4, (15, 0, 0): 2, (15, 1, 0): 4, (30, 15, 30): 2}
+[ 3.11s] 
+=== 4. 4+4 E16 tick-walk with gamma bit alone vs both bits (g, b) ===
+[ 3.11s]   [Gamma bit alone on both 4-link halves: (a, b) = (|b_gamma|, |b_gamma|)]
+[ 3.11s]     |b_gam|=0 (126 roots): m=0 speeds[100]=[0.0] | m=0.3 unlag c1=[0.0], c2=[0.0] | lag c1=[0.0], c2[100]=[0.0], c2[111]=[0.0]
+[ 3.12s]     |b_gam|=1 (112 roots): m=0 speeds[100]=[-0.5, 0.0, 0.5] | m=0.3 unlag c1=[0.0], c2=[-0.0, 0.40424] | lag c1=[0.0], c2[100]=[-0.03867, 0.40424], c2[111]=[-0.08157, 0.40427, 0.44717]
+[ 3.12s]     |b_gam|=2 (  2 roots): m=0 speeds[100]=[-1.0, 0.0, 1.0] | m=0.3 unlag c1=[-1e-05, -0.0], c2=[0.0, 1.61879] | lag c1=[-1e-05, 0.0], c2[100]=[-0.15468, 1.61879], c2[111]=[-0.32631, 1.61919, 1.79079]
+[ 3.12s]   [Gamma on L_4, nothing on R_4: (|b_gamma|, 0)]
+[ 3.13s]     (|b_gam|=1, 0) (112 roots): m=0 speeds[100]=[-0.5, 0.0, 0.5] | m=0.3 unlag c1[100]=[-0.25, 0.0, 0.25] (DRIFTS!), lag c1=[-0.25, 0.0, 0.25], c2[100]=[-0.00967, 0.10103]
+[ 3.13s]     (|b_gam|=2, 0) (  2 roots): m=0 speeds[100]=[-1.0, 0.0, 1.0] | m=0.3 unlag c1[100]=[-0.5, 0.0, 0.5] (DRIFTS!), lag c1=[-0.5, 0.0, 0.5], c2[100]=[-0.03867, 0.40424]
+[ 3.13s]   [Both bits on 4+4 links: (|b_gamma|, |g_theta|) across all occurring cells]
+[ 3.14s]     (|b|=0, |g|=0) ( 72 roots): m=0 speeds[100]=[0.0] | m=0.3 unlag c1[100]=[0.0] | lag c1[100]=[0.0], c2[100]=[0.0], c2[111]=[0.0]
+[ 3.14s]     (|b|=0, |g|=1) ( 54 roots): m=0 speeds[100]=[-0.5, 0.0, 0.5] | m=0.3 unlag c1[100]=[-0.25, 0.0, 0.25] | lag c1[100]=[-0.25, 0.0, 0.25], c2[100]=[-0.00967, 0.10103], c2[111]=[-0.00967, 0.10103, 0.10104]
+[ 3.15s]     (|b|=1, |g|=0) ( 54 roots): m=0 speeds[100]=[-0.5, 0.0, 0.5] | m=0.3 unlag c1[100]=[-0.25, 0.0, 0.25] | lag c1[100]=[-0.25, 0.0, 0.25], c2[100]=[-0.00967, 0.10103], c2[111]=[-0.00967, 0.10103, 0.10104]
+[ 3.15s]     (|b|=1, |g|=1) ( 56 roots): m=0 speeds[100]=[-0.5, 0.0, 0.5] | m=0.3 unlag c1[100]=[0.0] | lag c1[100]=[0.0], c2[100]=[-0.03867, 0.40424], c2[111]=[-0.08157, 0.40427, 0.44717]
+[ 3.16s]     (|b|=1, |g|=2) (  2 roots): m=0 speeds[100]=[-1.0, -0.5, 0.0, 0.5, 1.0] | m=0.3 unlag c1[100]=[-0.25, 0.0, 0.25] | lag c1[100]=[-0.25, 0.0, 0.25], c2[100]=[-0.087, 0.90997], c2[111]=[-0.08778, 0.91015, 0.91044, 0.91053]
+[ 3.16s]     (|b|=2, |g|=1) (  2 roots): m=0 speeds[100]=[-1.0, -0.5, 0.0, 0.5, 1.0] | m=0.3 unlag c1[100]=[-0.25, 0.0, 0.25] | lag c1[100]=[-0.25, 0.0, 0.25], c2[100]=[-0.087, 0.90997], c2[111]=[-0.08778, 0.91015, 0.91044, 0.91053]

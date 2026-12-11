@@ -1,0 +1,24 @@
+{
+  "H12_order": 18,
+  "H12_pow9_eq_I": false,
+  "C4_12_order": 4,
+  "commute": false,
+  "H12_simple_roots_kept_in_E8": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8
+  ],
+  "C4_12_simple_roots_kept_in_E8": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ]
+}

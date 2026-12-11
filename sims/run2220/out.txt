@@ -1,0 +1,125 @@
+
+======== A. P3's difference channel on two chronons is det[chi1 chi2] times the singlet (CRY-2006) ========
+D - det*S = OK
+(U x U) S = det U * S for symbolic U: OK
+
+======== B. The Hopf square turns overlaps into dot products: |<chi_a, chi>|^2 = (1 + a.h(chi))/2 ========
+|h|^2 = |chi|^4: OK
+Fierz |<A,chi>|^2 = (|A|^2|chi|^2 + h(A).h(chi))/2: OK
+chi chi^+ = (|chi|^2 + h.sigma)/2 (the modem's table, CRY-1317): OK
+shares: chi = (sqrt(omega) e^ia, sqrt(alpha) e^ib): h = [sqrt(alpha)*sqrt(omega)*(exp(2*I*a) + exp(2*I*b))*exp(-I*(a + b)), I*sqrt(alpha)*sqrt(omega)*(exp(2*I*a) - exp(2*I*b))*exp(-I*(a + b)), -alpha + omega] ; u = h_3 = omega - alpha, |h_1 + i h_2| = 2 sqrt(alpha omega) = cos theta
+
+======== C. Equivariance: h(U chi) = R(U) h(chi); a turn of the sphere by g is a turn of the chronon by g/2 ========
+h(U chi) - R h(chi) = 0 identically: True
+R^T R = |U|^4 * 1: OK ; det R = |U|^6: OK
+R(-U) = R(U): two-to-one: OK
+U = exp(-i g sigma_z/2) gives R = [[cos(g), -sin(g), 0], [sin(g), cos(g), 0], [0, 0, 1]]  (turn by g)
+
+======== D. Readings along a, b at the meeting: P(x,y|a,b) = (1 - x y a.b)/4, E = -a.b ========
+h(chi_a^+1) = 1 * a: OK
+h(chi_a^-1) = -1 * a: OK
+|<chi_A x chi_B, S>|^2 = (|A|^2|B|^2 - h(A).h(B))/4 identically: OK -> with h(chi_a^x) = x a, h(chi_b^y) = y b: P(x,y) = (1 - x y a.b)/4
+E(a,b) + a.b: OK
+turn-then-read: U_a chi_a^+ = |0>: OK ; U_a chi_a^- = |1>: OK -> P(x,y) = |<x y|(U_a x U_b) S>|^2, the setting is a far turn (QUA-089), the reading the modem's split
+
+======== E. Mercator: the partner's shares after A's mark, and the CHSH point ========
+after A reads + along a, B's chronon has h = -a; along b: omega_b = 1/2 - c/2 , u = omega - alpha = -c = E(a,b); cos^2 theta = 4 alpha omega = -(c - 1)*(c + 1)
+at a.b = -1/sqrt2: u = 1/sqrt2, theta = asin(1/sqrt2) = pi/4 ; phi = atanh(1/sqrt2) - log(1+sqrt2) = OK ; N = exp(-2 phi) = 3 - 2*sqrt(2) ; omega = sqrt(2)/4 + 1/2 = cos^2(pi/8): OK
+every marginal sits on the modem's equator: rho_A = 1/2, u = 0, theta = 0, phi = 0, stretch sec^2 theta = 1
+
+======== F. CRY-100's Rebit is the chronon on the x-z great circle: one chain read two ways ========
+J = m: J^T = -J, J^2 = -1, ZJ = -JZ, JZ = sigma_x: OK
+obs(a) = n(a).sigma with n(a) = (sin 2a, 0, cos 2a): OK
+Phi+ = (m on A) S
+Phi+ = -(m on B) S
+E_Phi+(a,b) = cos(2*a - 2*b)  (CRY-100); E_S(n(a), n(b)) = -cos(2*a - 2*b)  = -n(a).n(b) with sphere angle Theta = 2(a - b)
+R(a) = cos a + sin a J = exp(-i (2a) sigma_y / 2): a chronon turn by a is a sphere turn by 2a: OK
+Phi+ has <sigma_y x sigma_y> = -1 (not rotation invariant: -a.b only on the real great circle); S has -1
+helicity 1/2 : a space turn by g about the beam turns the sphere by 1*g (R_xx = cos(g) ) -> E_S = -cos(1 (g_a - g_b))
+helicity 1 : a space turn by g about the beam turns the sphere by 2*g (R_xx = cos(2*g) ) -> E_S = -cos(2 (g_a - g_b))
+Wigner D^1_{11}(g,0,0) = exp(-I*g) , D^1_{-1-1} = exp(I*g) (light: relative phase 2g)
+
+======== G. QUA-094's one bit at the meeting (P3's event on the turned pair) against two marks ========
+turns about y (perp to the reading axis z) : P(difference channel) = cos(g_A - g_B)/2 + 1/2 ; parity law of two z-marks P(x != y) = cos(g_A - g_B)/2 + 1/2 ; equal: True
+turns about x (perp) : P(difference channel) = cos(g_A - g_B)/2 + 1/2 ; parity law of two z-marks P(x != y) = cos(g_A - g_B)/2 + 1/2 ; equal: True
+turns about z (the reading axis) : P(difference channel) = cos(g_A - g_B)/2 + 1/2 ; parity law of two z-marks P(x != y) = 1 ; equal: False
+in general P(difference) = |tr(U_a U_b^+)|^2/4 = cos^2(g/2), g the angle of the relative turn (by hand: (U_a x U_b)S = (U_a U_b^-1 x 1)S)
+two marks = parity bit + one fair bit: P(x, same) = (1+E)/4 for each x, so x is fair and independent of the parity (from D)
+
+======== H. Without the one i: two quaternion chronons on R^4 (x) R^4 (real, CRY-2029 B) ========
+A_n = -L_i R_n is a symmetric involution and <q|A_n|q> = h(q).n with h(q) = conj(q) i q: True
+A_n commutes with the complex structure L_i: True
+h(1) = [1, 0, 0] , h(j) = [-1, 0, 0]
+P3 difference over R, E(a,b) table (rows a, cols b):
+    x [-1, 0, 0]
+    y [0, 0, 0]
+    z [0, 0, -1]
+|D|^2 = 2 = |C-linear part|^2 1 + |antilinear part|^2 1
+with the one i (the part where I x 1 = 1 x I), E(a,b):
+    x [-1, 0, 0]
+    y [0, -1, 0]
+    z [0, 0, -1]
+the conjugate part (I x 1 = -(1 x I)), E(a,b):
+    x [-1, 0, 0]
+    y [0, 1, 0]
+    z [0, 0, -1]
+one-i part, general a, b: E + a.b = 0
+no one i, general a, b: E = -a1*b1 - a3*b3
+conjugate part, general a, b: E = -a1*b1 + a2*b2 - a3*b3
+
+======== I. CHSH: the bound by hand, the optimum, and Tsirelson's Lean lemma on the realified chain ========
+S = -[a.(b+b') + a'.(b-b')] <= |b+b'| + |b-b'| <= sqrt(2(|b+b'|^2+|b-b'|^2)) = 2 sqrt2; equality iff b perp b', a || b+b', a' || b-b'
+digits: best over 20,000 random (b, b') with optimal a, a': 2.828427110463127  vs 2 sqrt2 = 2.8284271247461903
+realified H: symmetric: True ; H_R^2 = |v|^2 * 1: OK ; psi_R^T H_R psi_R = <S|H|S>: OK
+-> Reached/CheapRebases.tsirelson_vec (no commutation, any real vector, any symmetric involutions on R^iota) applies to this chain with iota = Fin 8; tsirelson_corr applies to section H's R^4 (x) R^4 with n = Fin 4
+
+======== J. E12's directions from the four null vectors (CRY-1598/1692): axes, A3 roots, null directions ========
+<w,w> = -12 ; <x,x>,<y,y>,<z,z> = 4 4 4 ; all perpendicular: True
+directions: 26 {'axis': 6, 'A3': 12, 'null': 8}
+   axis [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0)] ...
+   A3 [(0, sqrt(2)/2, sqrt(2)/2), (sqrt(2)/2, 0, sqrt(2)/2), (sqrt(2)/2, sqrt(2)/2, 0), (0, -sqrt(2)/2, -sqrt(2)/2)] ...
+   null [(sqrt(3)/3, sqrt(3)/3, sqrt(3)/3), (-sqrt(3)/3, -sqrt(3)/3, -sqrt(3)/3), (sqrt(3)/3, -sqrt(3)/3, -sqrt(3)/3), (-sqrt(3)/3, sqrt(3)/3, sqrt(3)/3)] ...
+  E between A3/A3          values [-1, -1/2, 0, 1/2, 1] ; all in Z[sqrt2,1/2]: True
+  E between A3/axis        values [-sqrt(2)/2, 0, sqrt(2)/2] ; all in Z[sqrt2,1/2]: True
+  E between A3/null        values [-sqrt(6)/3, 0, sqrt(6)/3] ; all in Z[sqrt2,1/2]: False
+  E between axis/axis      values [-1, 0, 1] ; all in Z[sqrt2,1/2]: True
+  E between axis/null      values [-sqrt(3)/3, sqrt(3)/3] ; all in Z[sqrt2,1/2]: False
+  E between null/null      values [-1, -1/3, 1/3, 1] ; all in Z[sqrt2,1/2]: False
+E between two different null directions n_i, n_j (i != j, same sign): [1/3]  -> P(x,y) = (1 + x y/3)/4 = 1/3, 1/6: non-dyadic
+
+======== K. CHSH over all quadruples of the 26 directions (exact) ========
+  axes                         max |S| = 2 = 2.0000000000, optimal quadruples: 168, e.g. a=axis +x a'=axis +x b=axis -x b'=axis +x
+  A3 roots (face diagonals)    max |S| = 5/2 = 2.5000000000, optimal quadruples: 192, e.g. a=A3 root n_1 - n_2 a'=A3 root n_1 - n_3 b=A3 root n_2 - n_1 b'=A3 root n_2 - n_3
+  null directions              max |S| = 2 = 2.0000000000, optimal quadruples: 512, e.g. a=null n_1 (time part 1/4) a'=null n_1 (time part 1/4) b=null n_1- (time part -1/4) b'=null n_1 (time part 1/4)
+  axes + A3                    max |S| = 2*sqrt(2) = 2.8284271247, optimal quadruples: 48, e.g. a=A3 root n_1 - n_2 a'=A3 root n_3 - n_4 b=axis -y b'=axis -z
+  all 26                       max |S| = 2*sqrt(2) = 2.8284271247, optimal quadruples: 48, e.g. a=A3 root n_1 - n_2 a'=A3 root n_3 - n_4 b=axis -y b'=axis -z
+
+======== L. Which reading chronons the machine's turns reach: H, S, T on the sphere (exact in Q(sqrt2)) ========
+directions reached from z by words in H, S, T up to depth 10: 109
+  axis  6 of 6 reached
+  A3    12 of 12 reached
+  null  0 of 8 reached (1/sqrt3 is not in Q(sqrt2): never, at any depth, nor over Q(zeta8, 1/p))
+  reading x            word H      chi = [sqrt(2)/2, sqrt(2)/2], h(chi) = [1, 0, 0]
+  reading y            word SH     chi = [sqrt(2)/2, sqrt(2)*I/2], h(chi) = [0, 1, 0]
+  reading (x+y)/sqrt2  word TH     chi = [sqrt(2)/2, (-1)**(1/4)*sqrt(2)/2], h(chi) = [sqrt(2)/2, sqrt(2)/2, 0]
+  reading (x-y)/sqrt2  word THSH   chi = [1/2 + I/2, (-1)**(1/4)*(1 - I)/2], h(chi) = [sqrt(2)/2, -sqrt(2)/2, 0]
+  E(x, (x+y)/sqrt2) = -sqrt(2)/2 ; P(++,+-,-+,--) = [1/4 - sqrt(2)/8, sqrt(2)/8 + 1/4, sqrt(2)/8 + 1/4, 1/4 - sqrt(2)/8]
+  E(x, (x-y)/sqrt2) = -sqrt(2)/2 ; P(++,+-,-+,--) = [1/4 - sqrt(2)/8, sqrt(2)/8 + 1/4, sqrt(2)/8 + 1/4, 1/4 - sqrt(2)/8]
+  E(y, (x+y)/sqrt2) = -sqrt(2)/2 ; P(++,+-,-+,--) = [1/4 - sqrt(2)/8, sqrt(2)/8 + 1/4, sqrt(2)/8 + 1/4, 1/4 - sqrt(2)/8]
+  E(y, (x-y)/sqrt2) = sqrt(2)/2 ; P(++,+-,-+,--) = [sqrt(2)/8 + 1/4, 1/4 - sqrt(2)/8, 1/4 - sqrt(2)/8, sqrt(2)/8 + 1/4]
+  CHSH at x, y, (x+y)/sqrt2, (x-y)/sqrt2: -2*sqrt(2) ; |S| = 2 sqrt2: True
+
+======== M. CRY-097's optimum (0, pi/4, pi/8, -pi/8) in chronon angle: the eighth turn, up to a phase ========
+cos(pi/8) minimal polynomial 8*t**4 - 8*t**2 + 1 (degree 4, real; Q(zeta8) cap R = Q(sqrt2) has degree 2): R(pi/8) is not over Q(zeta8)
+zeta16 * R(pi/8) = [[(1+z8)/2, -(z8-1)/2i], [(z8-1)/2i, (1+z8)/2]] in M2(Z[zeta8,1/2]): OK
+V = zeta8^k * word in H, S, T, word = HSHTHS
+   exact: V = (1) * word: OK
+A(pi/8) = (Z + JZ)/sqrt2 itself has entries 1/sqrt2 in Z[zeta8,1/2]: the reading is exact, only the real turn needs zeta16
+
+======== N. No signalling with local meetings (detector chronons) and a far turn; exact at rational unit quaternions ========
+settings: 8 x 8 rational unit quaternions; reduced states of E_A met: [[1/2, 0, 0, 1/2]]
+detectors' joint law = (1 - x y a.b)/4 with a, b = R(U)^T z, 256 exact checks: True
+by hand for every U_a, U_b: tr_B of (1 x V) rho (1 x V)^+ = tr_B rho for unitary V (CRY-2029 A); the meeting at B acts on B, E_B only
+
+elapsed 4.6 s
+exit 0

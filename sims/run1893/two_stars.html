@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two stars below the limit</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b0d12;color:#e7eaf0;font:13px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;cursor:grab}
+#ui{position:fixed;left:14px;top:12px;width:330px;background:rgba(22,26,34,.82);border:1px solid #2e3542;border-radius:10px;padding:12px 14px;backdrop-filter:blur(6px)}
+h1{font:600 15px 'Space Grotesk',Inter,system-ui,sans-serif;margin:0 0 6px}label{display:grid;grid-template-columns:110px 1fr 52px;gap:8px;align-items:center;margin:5px 0;color:#9aa3b2}
+input[type=range]{width:100%;accent-color:#55b4d1}output{font-variant-numeric:tabular-nums;color:#e7eaf0;text-align:right}
+button{font:500 12px Inter,system-ui,sans-serif;background:#1b2029;color:#e7eaf0;border:1px solid #2e3542;border-radius:6px;padding:4px 10px;cursor:pointer;margin-right:6px}
+#read{margin-top:8px;border-top:1px solid #2e3542;padding-top:8px;color:#9aa3b2}#read b{color:#e7eaf0;font-weight:600;font-variant-numeric:tabular-nums}
+.warn{color:#e0a13a}.note{font-size:11.5px;color:#7f899a;margin-top:6px}
+</style></head><body><canvas id="c"></canvas>
+<div id="ui"><h1>Two stars, each below the limit</h1>
+<label>separation d / R<input id="d" type="range" min="0" max="5" step="0.01" value="3.2"><output id="dv"></output></label>
+<label>compactness M / R<input id="k" type="range" min="0.3" max="1.33" step="0.005" value="0.8"><output id="kv"></output></label>
+<div><button id="play">approach</button><button id="reset">apart</button></div>
+<div id="read"></div>
+<div class="note">Excess u = M/(2r) outside a star, (M/4R)(3 − r²/R²) inside, summed over the two (the field's counts scatter linearly). Clock N = (1 − u)/(1 + u). Amber: where the sum reaches u ≥ 1, the clock's limit. The sum cannot really exceed 1; what the lattice does there is not computed. Static picture: no motion, no dynamics. Drag to turn.</div><div class="note">For scale, M/R = GM/(Rc²), values from memory: Earth 7×10⁻¹⁰, Sun 2×10⁻⁶, a white dwarf 10⁻⁴, a neutron star about 0.2. A body reaches the limit at its own centre when ½∫dm/r = 1 (uniform: M/R = 4/3).</div></div>
+<script>
+const cv=document.getElementById('c'),gl=cv.getContext('webgl',{antialias:false});
+const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+const fs=`precision highp float;uniform vec2 res;uniform float d,k,yaw,pitch;
+float f(float r){return r<1.?(3.-r*r)*.25:.5/r;}
+float U(vec3 p){return k*(f(length(p-vec3(-.5*d,0.,0.)))+f(length(p-vec3(.5*d,0.,0.))));}
+float dens(vec3 p){return (length(p-vec3(-.5*d,0.,0.))<1.?1.:0.)+(length(p-vec3(.5*d,0.,0.))<1.?1.:0.);}
+mat3 rot(){float cy=cos(yaw),sy=sin(yaw),cp=cos(pitch),sp=sin(pitch);return mat3(cy,0.,-sy, sy*sp,cp,cy*sp, sy*cp,-sp,cy*cp);}
+void main(){vec2 q=(gl_FragCoord.xy-.5*res)/res.y;mat3 R=rot();vec3 ro=R*vec3(0.,0.,9.),rd=normalize(R*vec3(q,-1.6));
+ vec3 col=vec3(0.);float a=0.;float t=4.;float dt=.045;bool hit=false;vec3 hp;float prev=0.;
+ for(int i=0;i<230;i++){vec3 p=ro+rd*t;float u=U(p);
+  if(u>=1.){ // refine the crossing
+   float lo=t-dt,hi=t;for(int j=0;j<6;j++){float m=.5*(lo+hi);if(U(ro+rd*m)>=1.)hi=m;else lo=m;}hp=ro+rd*hi;hit=true;break;}
+  float de=dens(p);float glow=de*.0045+smoothstep(.35,1.,u)*.0035;vec3 c=mix(vec3(.18,.45,.75),vec3(.75,.92,1.),smoothstep(.3,1.,u));
+  col+=(1.-a)*c*glow*3.;a+=(1.-a)*glow;prev=u;t+=dt;if(t>14.)break;}
+ if(hit){float e=.01;vec3 n=normalize(vec3(U(hp+vec3(e,0,0))-U(hp-vec3(e,0,0)),U(hp+vec3(0,e,0))-U(hp-vec3(0,e,0)),U(hp+vec3(0,0,e))-U(hp-vec3(0,0,e))));n=-n;
+  float rim=pow(1.-max(dot(n,-rd),0.),2.5);vec3 s=vec3(.0,.0,.0)+vec3(1.,.62,.18)*(rim*2.2+.10);col=col*.55+(1.-a)*s;a=1.;}
+ col+= (1.-a)*vec3(.02,.025,.035);gl_FragColor=vec4(pow(col,vec3(.8)),1.);}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+const un=n=>gl.getUniformLocation(pr,n);let yaw=.5,pitch=.25,playing=false;
+const $=i=>document.getElementById(i);
+const f=r=>r<1?(3-r*r)/4:.5/r;
+function U(x,y,z,d,k){return k*(f(Math.hypot(x+d/2,y,z))+f(Math.hypot(x-d/2,y,z)))}
+function read(){const d=+$('d').value,k=+$('k').value;$('dv').textContent=d.toFixed(2);$('kv').textContent=k.toFixed(3);
+ let mx=0,mxx=0;for(let i=0;i<=2000;i++){const x=-d/2-1+i*(d+2)/2000,u=U(x,0,0,d,k);if(u>mx){mx=u;mxx=x}}
+ let n=0;const L=d/2+1.2,h=2*L/60,hy=2.4/60;for(let i=0;i<60;i++)for(let j=0;j<60;j++){const x=-L+(i+.5)*h,r=(j+.5)*hy/2*2; if(U(x,r,0,d,k)>=1)n+=h*hy*2*Math.PI*r/2*1;}
+ // n: volume by rings (r from 0 to 1.2)
+ let vol=0;for(let i=0;i<120;i++)for(let j=0;j<120;j++){const x=-L+(i+.5)*2*L/120,r=(j+.5)*1.6/120;if(U(x,r,0,d,k)>=1)vol+=(2*L/120)*(1.6/120)*2*Math.PI*r;}
+ const req=Math.cbrt(3*vol/(4*Math.PI)),own=k*.75,lim=2*k/2; // merged mass 2M: limiting radius (2M)/2 = k in units of R
+ $('read').innerHTML=`each star alone: largest u = <b>${own.toFixed(3)}</b> at its centre ${own<1?'(below the limit)':'<span class="warn">(not subcritical)</span>'}<br>`+
+ `the two together: largest u = <b>${mx.toFixed(3)}</b> at x = <b>${mxx.toFixed(2)}</b> R ${Math.abs(mxx)<.02?'(the midpoint)':''}<br>`+
+ (mx>=1?`<span class="warn">critical region</span>: volume <b>${vol.toFixed(3)}</b> R³, as a sphere of radius <b>${req.toFixed(3)}</b> R<br>limiting radius of the merged mass, ρ = (2M)/2 = <b>${k.toFixed(3)}</b> R`:`no place at the limit yet; smallest clock N = <b>${((1-mx)/(1+mx)).toFixed(3)}</b>`);}
+function draw(){const w=cv.width=innerWidth*Math.min(devicePixelRatio,1.5),h=cv.height=innerHeight*Math.min(devicePixelRatio,1.5);gl.viewport(0,0,w,h);
+ gl.uniform2f(un('res'),w,h);gl.uniform1f(un('d'),+$('d').value);gl.uniform1f(un('k'),+$('k').value);gl.uniform1f(un('yaw'),yaw);gl.uniform1f(un('pitch'),pitch);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+function tick(){if(playing){const e=$('d');e.value=Math.max(0,+e.value-.008);if(+e.value<=0){playing=false;$('play').textContent='approach'}read();draw()}requestAnimationFrame(tick)}
+$('d').oninput=$('k').oninput=()=>{read();draw()};$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'pause':'approach'};
+$('reset').onclick=()=>{playing=false;$('play').textContent='approach';$('d').value=3.2;read();draw()};
+let drag=null;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointerup=()=>drag=null;
+cv.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.008;pitch=Math.max(-1.4,Math.min(1.4,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];draw()};
+onresize=draw;read();draw();tick();
+</script></body></html>

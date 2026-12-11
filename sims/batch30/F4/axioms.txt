@@ -1,0 +1,21 @@
+Physics/Matter/AGenerationIsADirection.lean:82:92: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Physics/Matter/AGenerationIsADirection.lean:82:88: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Matter/AGenerationIsADirection.lean:82:92: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Physics.Attach.Batch30.AGenerationIsADirection.eight_spatial_directions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.AGenerationIsADirection.spatial_norm_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.AGenerationIsADirection.disphenoid_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.AGenerationIsADirection.witness_eight_directions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

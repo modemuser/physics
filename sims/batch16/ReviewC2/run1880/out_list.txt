@@ -1,0 +1,1 @@
+E8 day-orbit candidates: Coxeter elements ['bip', 'out'] x u per element 19 x sequences 8 x modes 2 = 608

@@ -1,0 +1,118 @@
+{
+  "part_a_image_sum": [
+    {
+      "L": 400,
+      "chart_img_vs_ctrl_err": 5.29455019767916e-16,
+      "chart_T0_vs_ctrl_err": 0.02694851032687377,
+      "rindler_T1_vs_image_sum_err": 0.012870579993761387,
+      "rindler_ctrl_vs_image_sum_err": 4.954097074003235e-15,
+      "rindler_boulware_vs_image_sum_err": 0.013616002636171248
+    },
+    {
+      "L": 800,
+      "chart_img_vs_ctrl_err": 6.023042541828397e-16,
+      "chart_T0_vs_ctrl_err": 0.028985103029007447,
+      "rindler_T1_vs_image_sum_err": 0.009646422496172412,
+      "rindler_ctrl_vs_image_sum_err": 1.6278323952217052e-15,
+      "rindler_boulware_vs_image_sum_err": 0.013524609192850263
+    },
+    {
+      "L": 1600,
+      "chart_img_vs_ctrl_err": 1.6971314278196292e-12,
+      "chart_T0_vs_ctrl_err": 0.029590517535940955,
+      "rindler_T1_vs_image_sum_err": 0.005555748782832955,
+      "rindler_ctrl_vs_image_sum_err": 1.6319947100271631e-15,
+      "rindler_boulware_vs_image_sum_err": 0.013495381231583317
+    }
+  ],
+  "part_b_e9_projection": {
+    "e8_roots": 240,
+    "coxeter_order": 30,
+    "closed_loop_1day_30": {
+      "n_visited_roots": 30,
+      "n_levels_spanned": 7,
+      "rank": 7,
+      "purity": 0.15555555555555564,
+      "entropy_nats": 1.898926789336329,
+      "max_weight": 0.2000000000000001,
+      "min_weight": 0.06666666666666667,
+      "weights_flat_ratio_max_min": 3.0000000000000013,
+      "top_5_weights": [
+        0.2000000000000001,
+        0.2,
+        0.13333333333333341,
+        0.1333333333333334,
+        0.1333333333333334
+      ]
+    },
+    "closed_loop_3days_90": {
+      "n_visited_roots": 30,
+      "n_levels_spanned": 7,
+      "rank": 7,
+      "purity": 0.15555555555555572,
+      "entropy_nats": 1.8989267893363293,
+      "max_weight": 0.20000000000000012,
+      "min_weight": 0.0666666666666667,
+      "weights_flat_ratio_max_min": 3.0000000000000004,
+      "top_5_weights": [
+        0.20000000000000012,
+        0.2000000000000001,
+        0.13333333333333353,
+        0.13333333333333341,
+        0.1333333333333334
+      ]
+    },
+    "open_coil_1day_30": {
+      "n_visited_roots": 30,
+      "n_levels_spanned": 7,
+      "rank": 7,
+      "purity": 0.15555555555555564,
+      "entropy_nats": 1.898926789336329,
+      "max_weight": 0.2000000000000001,
+      "min_weight": 0.06666666666666667,
+      "weights_flat_ratio_max_min": 3.0000000000000013,
+      "top_5_weights": [
+        0.2000000000000001,
+        0.2,
+        0.13333333333333341,
+        0.1333333333333334,
+        0.1333333333333334
+      ]
+    },
+    "open_coil_3days_90": {
+      "n_visited_roots": 30,
+      "n_levels_spanned": 9,
+      "rank": 7,
+      "purity": 0.2701234567901238,
+      "entropy_nats": 1.4810931441517488,
+      "max_weight": 0.3588635999610311,
+      "min_weight": 0.011283557051424626,
+      "weights_flat_ratio_max_min": 31.804119775839848,
+      "top_5_weights": [
+        0.3588635999610311,
+        0.32163685175849066,
+        0.16918619955587114,
+        0.08636302156475091,
+        0.038444421209451074
+      ]
+    },
+    "open_coil_6days_180": {
+      "n_visited_roots": 30,
+      "n_levels_spanned": 12,
+      "rank": 7,
+      "purity": 0.43259259259259275,
+      "entropy_nats": 1.1068053127349542,
+      "max_weight": 0.5881602293025172,
+      "min_weight": 0.0083422651682751,
+      "weights_flat_ratio_max_min": 70.50366026954391,
+      "top_5_weights": [
+        0.5881602293025172,
+        0.2867080142851593,
+        0.05341577391357172,
+        0.03248720256300054,
+        0.01674839828230264
+      ]
+    }
+  },
+  "elapsed_s": 3.9172568321228027
+}

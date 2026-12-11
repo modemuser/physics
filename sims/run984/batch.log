@@ -1,0 +1,55 @@
+984 hop c2=4.0 v=0.3: 0.131 s/tick; Q last 20 ticks 0.7452..0.9036 (mean 0.8378); tau in [-23.293, 24.423]; alt mode at t=T/2, T: 158.27, 583.09
+      d= 8  d*U/(Q/pi): ahead -183.2379  behind -1266.1209  side -10.3149   (wave: 1, 1, 1.0483)
+      d=12  d*U/(Q/pi): ahead -208.5763  behind -860.3662  side 11.6952   (wave: 1, 1, 1.0483)
+      d=16  d*U/(Q/pi): ahead -199.2457  behind -2658.7669  side -8.5209   (wave: 1, 1, 1.0483)
+      d=24  d*U/(Q/pi): ahead -140.7968  behind -1791.5526  side -0.4281   (wave: 1, 1, 1.0483)
+984 hop c2=4.0 v=0.6: 0.131 s/tick; Q last 20 ticks 0.7597..0.8790 (mean 0.8234); tau in [-22.184, 24.306]; alt mode at t=T/2, T: 233.93, 911.42
+      d= 8  d*U/(Q/pi): ahead -86.6363  behind -706.3717  side -7.4969   (wave: 1, 1, 1.2500)
+      d=12  d*U/(Q/pi): ahead -74.2153  behind -1598.6380  side -2.9231   (wave: 1, 1, 1.2500)
+      d=16  d*U/(Q/pi): ahead -51.6893  behind -1878.7170  side 1.5962   (wave: 1, 1, 1.2500)
+      d=24  d*U/(Q/pi): ahead -10.0143  behind -4107.6044  side 3.1980   (wave: 1, 1, 1.2500)
+984 hop c2=3.99 v=0.3: 0.131 s/tick; Q last 20 ticks 0.7461..0.9016 (mean 0.8378); tau in [-7.106, 9.125]; alt mode at t=T/2, T: 31.19, 28.01
+      d= 8  d*U/(Q/pi): ahead 0.6429  behind 67.7102  side -4.2206   (wave: 1, 1, 1.0483)
+      d=12  d*U/(Q/pi): ahead -8.1497  behind -81.7114  side 4.0345   (wave: 1, 1, 1.0483)
+      d=16  d*U/(Q/pi): ahead -9.4041  behind 270.2598  side -1.5045   (wave: 1, 1, 1.0483)
+      d=24  d*U/(Q/pi): ahead 8.0267  behind -126.0845  side 2.3198   (wave: 1, 1, 1.0483)
+984 hop c2=3.99 v=0.6: 0.131 s/tick; Q last 20 ticks 0.7576..0.8804 (mean 0.8237); tau in [-4.667, 6.863]; alt mode at t=T/2, T: 60.51, 16.55
+      d= 8  d*U/(Q/pi): ahead -11.0899  behind -193.2513  side -3.8357   (wave: 1, 1, 1.2500)
+      d=12  d*U/(Q/pi): ahead -10.3791  behind -278.5118  side 0.2190   (wave: 1, 1, 1.2500)
+      d=16  d*U/(Q/pi): ahead -9.6686  behind -20.8502  side 2.9778   (wave: 1, 1, 1.2500)
+      d=24  d*U/(Q/pi): ahead -3.8307  behind 750.6444  side 2.7505   (wave: 1, 1, 1.2500)
+985 diag v=0.3: Q 0.94371 (last 20: 0.94371..0.94371); tau in [0.914, 1.000]
+      r=  6.9  r*U/(Q/pi): ahead 1.0048  behind 1.0048   side(r=5.7) 1.0458   (wave: 1, 1, 1.0483)
+      r= 10.4  r*U/(Q/pi): ahead 1.0022  behind 1.0022   side(r=8.5) 1.0474   (wave: 1, 1, 1.0483)
+      r= 13.9  r*U/(Q/pi): ahead 1.0013  behind 1.0013   side(r=11.3) 1.0478   (wave: 1, 1, 1.0483)
+      r= 20.8  r*U/(Q/pi): ahead 1.0006  behind 1.0006   side(r=17.0) 1.0481   (wave: 1, 1, 1.0483)
+      r= 27.7  r*U/(Q/pi): ahead 1.0003  behind 1.0003   side(r=22.6) 1.0482   (wave: 1, 1, 1.0483)
+985 diag v=0.5: Q 0.94022 (last 20: 0.94022..0.94022); tau in [0.909, 1.000]
+      r=  6.9  r*U/(Q/pi): ahead 1.0113  behind 1.0113   side(r=5.7) 1.1447   (wave: 1, 1, 1.1547)
+      r= 10.4  r*U/(Q/pi): ahead 1.0051  behind 1.0051   side(r=8.5) 1.1504   (wave: 1, 1, 1.1547)
+      r= 13.9  r*U/(Q/pi): ahead 1.0029  behind 1.0028   side(r=11.3) 1.1523   (wave: 1, 1, 1.1547)
+      r= 20.8  r*U/(Q/pi): ahead 1.0013  behind 1.0013   side(r=17.0) 1.1536   (wave: 1, 1, 1.1547)
+      r= 27.7  r*U/(Q/pi): ahead 1.0032  behind 1.0007   side(r=22.6) 1.1541   (wave: 1, 1, 1.1547)
+985 diag v=0.7: Q 0.93295 (last 20: 0.93295..0.93295); tau in [0.897, 1.000]
+      r=  6.9  r*U/(Q/pi): ahead 1.0217  behind 1.0218   side(r=5.7) 1.3671   (wave: 1, 1, 1.4003)
+      r= 10.4  r*U/(Q/pi): ahead 1.0094  behind 1.0094   side(r=8.5) 1.3852   (wave: 1, 1, 1.4003)
+      r= 13.9  r*U/(Q/pi): ahead 1.0036  behind 1.0053   side(r=11.3) 1.3917   (wave: 1, 1, 1.4003)
+      r= 20.8  r*U/(Q/pi): ahead 0.6490  behind 1.0023   side(r=17.0) 1.3965   (wave: 1, 1, 1.4003)
+      r= 27.7  r*U/(Q/pi): ahead 0.0074  behind 1.0013   side(r=22.6) 1.3981   (wave: 1, 1, 1.4003)
+985 diag v=0.85: Q 0.92078 (last 20: 0.92078..0.92078); tau in [0.878, 1.000]
+      r=  6.9  r*U/(Q/pi): ahead 1.0685  behind 1.0335   side(r=5.7) 1.7937   (wave: 1, 1, 1.8983)
+      r= 10.4  r*U/(Q/pi): ahead 0.5945  behind 1.0140   side(r=8.5) 1.8456   (wave: 1, 1, 1.8983)
+      r= 13.9  r*U/(Q/pi): ahead 0.0721  behind 1.0077   side(r=11.3) 1.8654   (wave: 1, 1, 1.8983)
+      r= 20.8  r*U/(Q/pi): ahead 0.0000  behind 1.0035   side(r=17.0) 1.8899   (wave: 1, 1, 1.8983)
+      r= 27.7  r*U/(Q/pi): ahead 0.0000  behind 1.0013   side(r=22.6) 1.8858   (wave: 1, 1, 1.8983)
+986 cell k=0.99: M = Q/pi = 0.4537 (20 ticks earlier 0.4537); static value 0.4537; ratio 1.00000; 2-U at centre 1.325e-02; tau in [0.0066, 1.0000]; 40*U(40)/M = 1.0107
+986 cell k=1: M = Q/pi = 0.4569 (20 ticks earlier 0.4569); static value 0.4569; ratio 1.00000; 2-U at centre -1.387e-03; tau in [-0.0007, 1.0000]; 40*U(40)/M = 1.0110
+986 ball R=4 k=0.5 (257 cells): M = Q/pi = 6.6653 (20 ticks earlier 6.5543); static value 6.6140; ratio 1.00775; 2-U at centre -4.512e-03; tau in [-0.0023, 1.0000]; 40*U(40)/M = 0.9990
+986 ball R=4 k=0.99 (257 cells): M = Q/pi = 27.4539 (20 ticks earlier -15.2954); static value 7.0640; ratio 3.88645; 2-U at centre -2.362e+00; tau in [-1.1811, 1.0580]; 40*U(40)/M = 0.4592
+986 ball R=6 k=0.5 (925 cells): M = Q/pi = 16.1835 (20 ticks earlier 28.5450); static value 10.8210; ratio 1.49557; 2-U at centre -3.165e-01; tau in [-0.1582, 1.0000]; 40*U(40)/M = 0.6967
+987 K=0.1 sigma=1.5: Q(0)=0.197711  self-shielding 1-Q/2K = 0.0114;  (1-Q(v)/Q(0))/v^2 = 0.0041 (v=0.3), 0.0050 (v=0.6);  coef/shielding = 0.360, 0.440
+987 K=0.5 sigma=1.5: Q(0)=0.945379  self-shielding 1-Q/2K = 0.0546;  (1-Q(v)/Q(0))/v^2 = 0.0196 (v=0.3), 0.0238 (v=0.6);  coef/shielding = 0.359, 0.436
+987 K=2.0 sigma=1.5: Q(0)=3.253241  self-shielding 1-Q/2K = 0.1867;  (1-Q(v)/Q(0))/v^2 = 0.0662 (v=0.3), 0.0790 (v=0.6);  coef/shielding = 0.354, 0.423
+987 K=0.5 sigma=1.0: Q(0)=0.923220  self-shielding 1-Q/2K = 0.0768;  (1-Q(v)/Q(0))/v^2 = 0.0281 (v=0.3), 0.0341 (v=0.6);  coef/shielding = 0.367, 0.444
+987 K=0.5 sigma=2.5: Q(0)=0.965777  self-shielding 1-Q/2K = 0.0342;  (1-Q(v)/Q(0))/v^2 = 0.0121 (v=0.3), 0.0148 (v=0.6);  coef/shielding = 0.354, 0.432
+done

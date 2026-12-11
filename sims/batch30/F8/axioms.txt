@@ -1,0 +1,12 @@
+'Physics.Attach.Batch30.AChiAndItsOppositeOnALink.chi_and_opposite_on_one_link' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.AChiAndItsOppositeOnALink.chi_and_opposite_on_two_links' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.AChiAndItsOppositeOnALink.daySum_coeffs_cancel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.AChiAndItsOppositeOnALink.witness_chi_on_link' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

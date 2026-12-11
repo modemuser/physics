@@ -1,0 +1,102 @@
+{
+ "S1": {
+  "max_v": 0.8660254037844387,
+  "max_v_T0": 0.7071067811865476,
+  "null_mixed_examples": [
+   [
+    -2,
+    -2,
+    -2,
+    2
+   ],
+   [
+    -2,
+    -2,
+    0,
+    1
+   ],
+   [
+    -2,
+    -2,
+    1,
+    0
+   ],
+   [
+    -2,
+    -2,
+    2,
+    -2
+   ],
+   [
+    -2,
+    0,
+    -2,
+    1
+   ],
+   [
+    -2,
+    0,
+    1,
+    -2
+   ]
+  ],
+  "boundary": "v_max^2 = 1/2 + tau^2/4"
+ },
+ "hinge_A": {
+  "v/c_link=omega-alpha": [
+   312,
+   24309
+  ],
+  "T/t=omega-alpha": [
+   1148,
+   24309
+  ],
+  "T/t=2sqrt(alpha omega)": [
+   1784,
+   24309
+  ],
+  "T/t=+-2sqrt(alpha omega)": [
+   1819,
+   24309
+  ],
+  "(sqrt3/2 T/t)^2+v^2=1": [
+   72,
+   24309
+  ],
+  "v=omega-alpha (cube sides/tick, c=1)": [
+   130,
+   24309
+  ]
+ },
+ "hinge_B": {
+  "v/c_link=omega-alpha": [
+   745,
+   24301
+  ],
+  "T/t=omega-alpha": [
+   14165,
+   24301
+  ],
+  "T/t=2sqrt(alpha omega)": [
+   0,
+   24301
+  ],
+  "T/t=+-2sqrt(alpha omega)": [
+   0,
+   24301
+  ],
+  "(sqrt3/2 T/t)^2+v^2=1": [
+   72,
+   24301
+  ],
+  "v=omega-alpha (cube sides/tick, c=1)": [
+   209,
+   24301
+  ]
+ },
+ "trivial_circle_residual": 4.440892098500626e-16,
+ "S2": {
+  "max_v": 2.0,
+  "max_v_T0": 2.0
+ }
+}

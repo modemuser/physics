@@ -1,0 +1,60 @@
+\section{Light and massive particles depart from Lorentz invariance at short wavelength}\label{predictions-firm}
+
+Three statements follow from the two walks as they stand, with no reading about gravity or the generations. Each is a departure from Lorentz invariance at short wavelength, and together they are what the papers state in one line: at short wavelength the walk departs from the Lorentz shell at fourth order, with a hand and by direction \mk{CRY-168}. The first is that the speed of light depends on direction and wavelength, the second that a massive particle has a quartic correction that is odd with the hand, the third that the limiting speed depends on the mass. All three scale with the lattice spacing $a$, the cube side of the chapter on space-time: light moves $a/2$, one axis step, in one step. The spacing is bounded but not fixed.
+
+For the anisotropy, write $k$ for the wave vector, $n = k/|k|$ for its direction, $K = |k|\,a$ for the wavenumber in radians per cube side, and
+
+\[Q(n) = n_x^2 n_y^2 + n_x^2 n_z^2 + n_y^2 n_z^2 ,\]
+
+which is nought along the cube axes and largest, $1/3$, along the body diagonals.
+
+\paragraph{Light's speed depends on direction and wavelength}
+Light is read as the band of the walk whose states are transverse with helicity $+1$ and $-1$ (the section on light). That this band is light is a reading \mk{CRY-820}. Its frequency per step is
+
+\[\theta = \frac{K}{2}\Big(1 - \frac{K^2\,Q(n)}{6}\Big) + \dots ,\]
+
+computed exactly in the expansion \mk{CRY-820, CRY-636}. The walk therefore predicts a group speed
+
+\[\frac{v_g}{c} = 1 - \tfrac12\,Q(n)\,K^2 + \dots, \qquad c = \tfrac{a}{2} \text{ a step} .\]
+
+There is no correction along the cube axes and the largest along the body diagonals. This is the massless step. The coupling of the hands of the section on mass acts on all sixteen bands and would give this band the mass angle $m$; the law above is for the step without that coupling \mk{CRY-617}. Both helicities have the same law: on the lattice's own step there is no split between the two polarisations at first order, and no term odd in $k$ anywhere in the spectrum \mk{CRY-603, CRY-636}. The other moving band of the step, a mixture of scalar and vector, has $\frac{K}{2}(1 - K^2 Q/24)$, so its group speed is $1 - \tfrac18 Q K^2$ \mk{CRY-820}.
+
+\begin{itemize}
+\item Scales with: $K^2 = (2\pi a/\lambda)^2$, so the fractional change of speed is $2\pi^2 Q(n)\,(a/\lambda)^2$.
+\item Standard theory: light moves at $c$ at every wavelength and in every direction.
+\item What would test it: arrival times of photons of different energies from distant sources, compared over directions on the sky against one fixed frame. Mlodinow and Brun turned such data into a bound on the spacing of a cubic-lattice automaton whose photon has a linear correction \cite{mlodinow2025}. For the quadratic correction here, the gamma-ray burst limits on a quadratic departure \cite{lhaaso2024,vasileiou2013} exclude a cube side above about $10^{-27}$ m in generic directions, about $5 \times 10^7$ Planck lengths; this is our arithmetic from the published limits, with an order-one uncertainty from the convention for the quadratic scale, and it says nothing along a cube axis, where $Q = 0$. The published body-centred cubic walk's photon has a linear correction odd in helicity \cite{bisio2015b}, which birefringence limits constrain far more strongly \cite{kislat2017}; that term is absent here \mk{CRY-603, CRY-636}.
+\end{itemize}
+\paragraph{A quartic, chirality-odd correction for a massive particle}
+For the scattering walk with mass parameter $\nu$ let $(a_1, a_2, a_3)$ be the momentum along the three axes in link units and $|p|^2 = a_1^2 + a_2^2 + a_3^2$. This is a theorem: if the law of the rule in time $\cos\omega = F(a_1, a_2, a_3, \nu)$ holds and all four link momenta are at most $\epsilon \le 1$, then
+
+\[\omega^2 = \nu^2 + |p|^2 + \Delta_4 + R, \qquad |R| \le \tfrac{55}{576}\,\epsilon^6 ,\]
+
+\[\Delta_4 = 2\,a_1 a_2 a_3\,\nu - \tfrac13\big(a_1^2a_2^2 + a_2^2a_3^2 + a_3^2a_1^2 + \nu^2(a_1^2 + a_2^2 + a_3^2)\big)\]
+
+\mk{CRY-748, CRY-168}. There is no term cubic in $p$. The term $2a_1a_2a_3\nu$ is odd under $p \to -p$, linear in the mass, and changes sign with the hand. The theorem exhibits two states of equal mass and equal $|p|$, with momenta $(\tfrac1{100}, \tfrac1{100}, \tfrac1{100})$ and $(-\tfrac1{100}, \tfrac1{100}, \tfrac1{100})$ at $\nu = \tfrac1{100}$, whose frequencies differ; and it shows that $\Delta_4$ differs between an axis and a diagonal of equal $|p|$. The same law, written in $k = 2p$, was found by computation on the scattering walk \mk{CRY-566}. The published Dirac walk carries a term odd in the momentum of another kind \cite{dariano2014}; whether the two can be compared order by order was not examined.
+
+\begin{itemize}
+\item Scales with: relative to $|p|^2$, the handed term is of order $\nu\,|p|$ and the others of order $|p|^2$ and $\nu^2$, all in lattice units.
+\item Standard theory: $\omega^2 = m^2 + |p|^2$ exactly, the same in every direction and for $p$ and $-p$.
+\item What would test it: the dispersion of a massive particle against direction in a fixed frame, and a difference between opposite momenta. We name no experiment \mk{CRY-748}.
+\end{itemize}
+\paragraph{The limiting speed depends on the mass}
+The coefficient $-\nu^2/3$ in $\Delta_4$ is a mass-dependent limiting speed. Computed on the scattering walk,
+
+\[c(\nu)^2 = c_0^2\,\nu\cot\nu = c_0^2\Big(1 - \frac{\nu^2}{3} - \dots\Big), \qquad c_0 = \tfrac{a}{2}\text{ a step},\]
+
+and boosts with $c(\nu)$ in place of $c_0$ hold exactly at order $k^2$ \mk{CRY-566}. A body at the quarter turn, $\nu = \pi/2$, cannot move at all \mk{CRY-555, CRY-584}.
+
+\begin{itemize}
+\item Scales with: $\nu^2/3$, where $\nu$ is the rest phase a step. It is of order $m/M_{\rm Planck}$ only if a step is a Planck time, which is a reading \mk{QUA-081}.
+\item Standard theory: every massive particle has the same limiting speed $c$.
+\item What would test it: the highest speeds reached by particles of different mass. We name no test.
+\end{itemize}
+A fourth statement is not listed, because it is under study. For the massive combined step, the lagged one with its three hops in a fixed order, the eigenvalues depart from rotational isotropy already at second order in the momentum, with the cube group kept, for every order of the three hops and under averaging over orders; it is a property of the mass coupling in its present form (the section on Lorentz, \mk{CRY-1133, CRY-1159}). If it survives a change of the coupling it would make a massive particle's speed depend on direction at second order in the momentum; we state no size, no experiment, and no comparison.
+
+Two caveats on the evidence. The expansion of the quartic law is in the link momenta; that $(a_1, a_2, a_3) = k/2$ and $\nu$ are the physical momentum and mass is not part of the theorem. For the helicity band the kernel dimensions are exact at rational points and the expansions were done symbolically.
+
+\paragraph{What is not shown}
+Not shown are the size of any of the three in laboratory units, since $a$ is not fixed; for an axis against a diagonal the theorem shows that $\Delta_4$ differs, not $\omega$; rotations and the full Lorentz group are not shown; and that the helicity band is light is a reading.
+
+\paragraph{What stays open.} The lattice spacing in metres; a comparison with existing bounds on Lorentz violation.

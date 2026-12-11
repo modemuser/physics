@@ -1,0 +1,344 @@
+{
+ "E8": {
+  "height_counts": [
+   8,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   6,
+   6,
+   6,
+   6,
+   5,
+   5,
+   4,
+   4,
+   4,
+   4,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "total": 120,
+  "depth_hist": {
+   "0": 8,
+   "1": 7,
+   "2": 13,
+   "3": 26,
+   "4": 37,
+   "5": 29
+  },
+  "cum_by_depth": {
+   "0": {
+    "N": 8,
+    "maxheight": 1,
+    "N_in_cap_heights<=2^d": 8
+   },
+   "1": {
+    "N": 15,
+    "maxheight": 2,
+    "N_in_cap_heights<=2^d": 15
+   },
+   "2": {
+    "N": 28,
+    "maxheight": 4,
+    "N_in_cap_heights<=2^d": 29
+   },
+   "3": {
+    "N": 54,
+    "maxheight": 8,
+    "N_in_cap_heights<=2^d": 56
+   },
+   "4": {
+    "N": 91,
+    "maxheight": 15,
+    "N_in_cap_heights<=2^d": 96
+   },
+   "5": {
+    "N": 120,
+    "maxheight": 29,
+    "N_in_cap_heights<=2^d": 120
+   }
+  }
+ },
+ "E9": {
+  "height_counts": [
+   9,
+   8,
+   8,
+   8,
+   8,
+   8,
+   9,
+   8,
+   8,
+   8,
+   9,
+   8,
+   9,
+   8,
+   8,
+   8,
+   9,
+   8,
+   9,
+   8,
+   8,
+   8,
+   9,
+   8,
+   8,
+   8,
+   8,
+   8,
+   9,
+   0,
+   9,
+   8,
+   8,
+   8,
+   8,
+   8,
+   9,
+   8,
+   8,
+   8,
+   9,
+   8,
+   9,
+   8,
+   8,
+   8,
+   9,
+   8,
+   9,
+   8,
+   8,
+   8,
+   9,
+   8,
+   8,
+   8,
+   8,
+   8,
+   9,
+   0,
+   9,
+   8,
+   8,
+   8
+  ],
+  "total": 513,
+  "depth_hist": {
+   "0": 9,
+   "1": 8,
+   "2": 15,
+   "3": 31,
+   "4": 60,
+   "5": 115,
+   "6": 230,
+   "7": 45
+  },
+  "cum_by_depth": {
+   "0": {
+    "N": 9,
+    "maxheight": 1,
+    "N_in_cap_heights<=2^d": 9
+   },
+   "1": {
+    "N": 17,
+    "maxheight": 2,
+    "N_in_cap_heights<=2^d": 17
+   },
+   "2": {
+    "N": 32,
+    "maxheight": 4,
+    "N_in_cap_heights<=2^d": 33
+   },
+   "3": {
+    "N": 63,
+    "maxheight": 8,
+    "N_in_cap_heights<=2^d": 66
+   },
+   "4": {
+    "N": 123,
+    "maxheight": 15,
+    "N_in_cap_heights<=2^d": 132
+   },
+   "5": {
+    "N": 238,
+    "maxheight": 29,
+    "N_in_cap_heights<=2^d": 257
+   },
+   "6": {
+    "N": 468,
+    "maxheight": 58,
+    "N_in_cap_heights<=2^d": 513
+   },
+   "7": {
+    "N": 513,
+    "maxheight": 64,
+    "N_in_cap_heights<=2^d": 513
+   }
+  }
+ },
+ "E10": {
+  "height_counts": [
+   10,
+   9,
+   9,
+   9,
+   9,
+   9,
+   10,
+   10,
+   10,
+   10,
+   11,
+   11
+  ],
+  "total": 117,
+  "depth_hist": {
+   "0": 10,
+   "1": 9,
+   "2": 17,
+   "3": 36,
+   "4": 45
+  },
+  "cum_by_depth": {
+   "0": {
+    "N": 10,
+    "maxheight": 1,
+    "N_in_cap_heights<=2^d": 10
+   },
+   "1": {
+    "N": 19,
+    "maxheight": 2,
+    "N_in_cap_heights<=2^d": 19
+   },
+   "2": {
+    "N": 36,
+    "maxheight": 4,
+    "N_in_cap_heights<=2^d": 37
+   },
+   "3": {
+    "N": 72,
+    "maxheight": 8,
+    "N_in_cap_heights<=2^d": 75
+   },
+   "4": {
+    "N": 117,
+    "maxheight": 12,
+    "N_in_cap_heights<=2^d": 117
+   }
+  }
+ },
+ "E11": {
+  "height_counts": [
+   11,
+   10,
+   10,
+   10,
+   10,
+   10,
+   11,
+   11,
+   12
+  ],
+  "total": 95,
+  "depth_hist": {
+   "0": 11,
+   "1": 10,
+   "2": 19,
+   "3": 40,
+   "4": 15
+  },
+  "cum_by_depth": {
+   "0": {
+    "N": 11,
+    "maxheight": 1,
+    "N_in_cap_heights<=2^d": 11
+   },
+   "1": {
+    "N": 21,
+    "maxheight": 2,
+    "N_in_cap_heights<=2^d": 21
+   },
+   "2": {
+    "N": 40,
+    "maxheight": 4,
+    "N_in_cap_heights<=2^d": 41
+   },
+   "3": {
+    "N": 80,
+    "maxheight": 8,
+    "N_in_cap_heights<=2^d": 83
+   },
+   "4": {
+    "N": 95,
+    "maxheight": 9,
+    "N_in_cap_heights<=2^d": 95
+   }
+  }
+ },
+ "E12": {
+  "height_counts": [
+   12,
+   11,
+   11,
+   11,
+   11,
+   11,
+   12,
+   12
+  ],
+  "total": 91,
+  "depth_hist": {
+   "0": 12,
+   "1": 11,
+   "2": 21,
+   "3": 44,
+   "4": 3
+  },
+  "cum_by_depth": {
+   "0": {
+    "N": 12,
+    "maxheight": 1,
+    "N_in_cap_heights<=2^d": 12
+   },
+   "1": {
+    "N": 23,
+    "maxheight": 2,
+    "N_in_cap_heights<=2^d": 23
+   },
+   "2": {
+    "N": 44,
+    "maxheight": 4,
+    "N_in_cap_heights<=2^d": 45
+   },
+   "3": {
+    "N": 88,
+    "maxheight": 8,
+    "N_in_cap_heights<=2^d": 91
+   },
+   "4": {
+    "N": 91,
+    "maxheight": 8,
+    "N_in_cap_heights<=2^d": 91
+   }
+  }
+ }
+}

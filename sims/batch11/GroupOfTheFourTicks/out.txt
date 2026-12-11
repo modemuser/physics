@@ -1,0 +1,71 @@
+[  0.00s] Checked exact split T_1..T_4 isometries, inverses, dets: [-1, -1, -1, -1]
+[  0.00s] 
+== 1. Sublattice L_trans spanned by N = <<T_j^30>> and quotient G/N & G mod m ==
+[  0.01s] G-invariant translation sublattice L_trans rank = 12
+[  0.01s] L_trans full rank 12! Smith Normal Form invariants: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[  0.01s] Exact Smith diag: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[  0.01s] Non-trivial torsion coords: [] Free Z coords: []
+[  0.01s] Active quotient coords (E12 / L_trans): [] moduli: []
+[  0.01s] Action of G on E12 / L_trans: order = 1 (capped 200k)
+[  0.30s] BFS |G mod 2| = 50003 (CAPPED >=50000)
+[  0.30s]   mod 2: dim(L_trans mod 2) = 12 (quotient is 0!)
+[  0.59s] BFS |G mod 3| = 50003 (CAPPED >=50000)
+[  0.59s]   mod 3: dim(L_trans mod 3) = 12 (quotient is 0!)
+[  0.86s] BFS |G mod 5| = 50003 (CAPPED >=50000)
+[  0.86s]   mod 5: dim(L_trans mod 5) = 12 (quotient is 0!)
+[  1.14s] BFS |G mod 7| = 50003 (CAPPED >=50000)
+[  1.14s]   mod 7: dim(L_trans mod 7) = 12 (quotient is 0!)
+[  1.41s] BFS |G mod 11| = 50003 (CAPPED >=50000)
+[  1.41s]   mod 11: dim(L_trans mod 11) = 12 (quotient is 0!)
+[  1.41s] 
+== 2. Homomorphism test G -> S_4 & length-10 BFS in T_1..T_4 ==
+[  1.41s] Action of T_1 T_2^{-1} on n_1..n_4 (split coords):
+[  1.41s]   T_1 T_2^-1 (n_1): E8=[0, 0, 0, 0, 0, 0, 0, 0], L=[0, 1, 0, 0]
+[  1.41s]   T_1 T_2^-1 (n_2): E8=[2, 3, 4, 6, 5, 4, 3, 2], L=[1, 1, 0, 0]
+[  1.41s]   T_1 T_2^-1 (n_3): E8=[2, 3, 4, 6, 5, 4, 3, 2], L=[0, 1, 1, 0]
+[  1.41s]   T_1 T_2^-1 (n_4): E8=[2, 3, 4, 6, 5, 4, 3, 2], L=[0, 1, 0, 1]
+[  1.41s] Action of T_1 on n_1..n_4 (split coords):
+[  1.41s]   T_1 (n_1): E8=[0, 0, 0, 0, 0, 0, 0, 0], L=[1, 0, 0, 0]
+[  1.41s]   T_1 (n_2): E8=[2, 3, 4, 6, 5, 4, 3, 2], L=[1, 1, 0, 0]
+[  1.41s]   T_1 (n_3): E8=[2, 3, 4, 6, 5, 4, 3, 2], L=[1, 0, 1, 0]
+[  1.41s]   T_1 (n_4): E8=[2, 3, 4, 6, 5, 4, 3, 2], L=[1, 0, 0, 1]
+[  1.41s] Enumerating B(5) (all exact 12x12 matrices at word length <= 5 in {T_j^{+-1}})...
+[  1.41s]   dist 1: +8 new (total 9)
+[  1.41s]   dist 2: +56 new (total 65)
+[  1.42s]   dist 3: +380 new (total 445)
+[  1.42s]   dist 4: +2128 new (total 2573)
+[  1.48s]   dist 5: +10952 new (total 13525)
+[  2.20s] Pure link permutations (fixing E8 pointwise) found in length <= 10: 12 / 24
+[  2.20s]   perm (0, 1, 2, 3) (sgn=+1): min_len=0, word=
+[  2.20s]   perm (0, 2, 3, 1) (sgn=+1): min_len=4, word=T2^-1 T4 T3^-1 T2
+[  2.20s]   perm (0, 3, 1, 2) (sgn=+1): min_len=4, word=T2^-1 T3 T4^-1 T2
+[  2.20s]   perm (1, 2, 0, 3) (sgn=+1): min_len=4, word=T1^-1 T3 T2^-1 T1
+[  2.20s]   perm (1, 3, 2, 0) (sgn=+1): min_len=4, word=T1^-1 T4 T2^-1 T1
+[  2.20s]   perm (2, 0, 1, 3) (sgn=+1): min_len=4, word=T1^-1 T2 T3^-1 T1
+[  2.20s]   perm (2, 1, 3, 0) (sgn=+1): min_len=4, word=T1^-1 T4 T3^-1 T1
+[  2.20s]   perm (3, 0, 2, 1) (sgn=+1): min_len=4, word=T1^-1 T2 T4^-1 T1
+[  2.20s]   perm (3, 1, 0, 2) (sgn=+1): min_len=4, word=T1^-1 T3 T4^-1 T1
+[  2.20s]   perm (1, 0, 3, 2) (sgn=+1): min_len=6, word=T3 T4^-1 T3 T1^-1 T2 T1^-1
+[  2.20s]   perm (2, 3, 0, 1) (sgn=+1): min_len=6, word=T1 T3^-1 T2 T4^-1 T2 T1^-1
+[  2.20s]   perm (3, 2, 1, 0) (sgn=+1): min_len=6, word=T1 T4^-1 T2 T3^-1 T2 T1^-1
+[  2.20s] Checking weaker class: M[8:, :8] == 0 and M[8:, 8:] in S_4 (links mod E8 permuted, E8 allowed arbitrary):
+[  2.78s] Link-permutations mod E8 (M[8:,:8]=0, M[8:,8:] in S_4) found in length <= 10: 24 / 24
+[  2.78s] Odd permutations in that class: ['(0, 1, 3, 2)', '(0, 2, 1, 3)', '(0, 3, 2, 1)', '(1, 0, 2, 3)', '(1, 2, 3, 0)', '(1, 3, 0, 2)', '(2, 0, 3, 1)', '(2, 1, 0, 3)', '(2, 3, 1, 0)', '(3, 0, 1, 2)', '(3, 1, 2, 0)', '(3, 2, 0, 1)']
+[  2.78s] Check T_j mod 2 determinants / invariant quadratic or linear forms (spinor norm / Dickson invariant)!
+[  2.78s] 
+== 3. Order-3 rotations T_i T_j^-1 vs family cycle (Frames A and B) ==
+[  2.78s]   T_1 T_2^-1 moves simple root alpha_8 -> split [-2, -3, -4, -6, -5, -4, -3, -1, 0, -1, 0, 0]
+[  2.78s] E8 roots kept inside E8 by T_1 T_2^-1: 126 / 240 (the rest pick up n_1 - n_2 or u_4 shifts!)
+[  2.79s] In E8 simple basis (Frame B copies tau_1..4), s_7 s_8 maps tau_1..4 -> [2, 3, 1, 4]
+[  2.79s] In E8 simple basis (Frame B copies tau_1..4), s_8 s_7 maps tau_1..4 -> [3, 1, 2, 4]
+[  2.79s] g8^-1 (s_7 s_8) g8 in Frame A commutes with W? max diff: 3.0
+[  2.79s] Sample order-3 rotation T1 T2^-1 vs T2 T1^-1 on alpha_8 (simple coords): [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0] vs [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0]
+[  3.08s] Under run 1804's dictionary g, s_7 s_8 maps to a link permutation (fixing E8?):
+[  3.08s]   E8 block diff from I_8: 0.0
+[  3.08s]   Link block [8:, 8:] of g(s_7 s_8)g^-1:
+ [[1 0 0 0]
+ [0 0 1 0]
+ [0 0 0 1]
+ [0 1 0 0]]
+[  3.08s]   Perm on links (0..3) induced by g (s_7 s_8) g^-1: [0, 3, 1, 2] match in pure_link_hits: {'min_len': 4, 'word': 'T2^-1 T3 T4^-1 T2', 'parity': 1}
+[  3.08s] Frame B e[1..4] under W^10 vs s_7 s_8: {'e[1]': {'W10_kind': 'matter(e[1])', 's7s8_kind': 'matter(e[2])'}, 'e[2]': {'W10_kind': 'matter(-u[-3])', 's7s8_kind': 'matter(e[3])'}, 'e[3]': {'W10_kind': 'leptoquark_3_2', 's7s8_kind': 'matter(e[1])'}, 'e[4]': {'W10_kind': 'matter(e[4])', 's7s8_kind': 'matter(e[4])'}}

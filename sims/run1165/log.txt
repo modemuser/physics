@@ -1,0 +1,2 @@
+wall cells read the inside: outside, eta^2 - tau^2 departs by at most 1.1e-13 of its largest, clock off the formula by 2.4e-15; inside, ticks over bits off tanh(phi) by 2.8e-15 (tanh at the end 0.964028)
+wall cells left as plain cells: outside, eta^2 - tau^2 departs by at most 9.0e-01 of its largest, clock off the formula by 3.6e-01; inside, ticks over bits off tanh(phi) by 5.0e-01 (tanh at the end 0.964028)

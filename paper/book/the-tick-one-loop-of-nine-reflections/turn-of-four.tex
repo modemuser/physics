@@ -1,0 +1,77 @@
+\section{An element of order four on nodes 7, 8 and the affine node: day sums one apart along four generations}\label{turn-of-four}
+
+The tick is a product of nine reflections, and at the end of the long arm of the diagram three of them make a smaller turn of their own, of order four. This section shows that this turn steps the day sums of 128 roots by one along an orbit of four, that this holds in every one of the 256 orders of the reflections, and where the ladder ends. The statements are about E8 and are in Lean or computed exactly. That the four steps are four generations is a reading of the older labels, and that they are four frames of a body is taken up in a later section.
+
+\textbf{The turn of four.} At the end of the long arm of affine E8's diagram stand nodes 7 and 8 and the affine node, whose root is $-\theta$. Their three reflections generate a Weyl group of type $A_3$, with 24 elements. One of them,
+
+\[C_4 = s_\theta\, s_8\, s_7, \qquad C_4^{\,4} = 1,\]
+
+gives a ladder: round its orbit a root has the day sums
+
+\[F,\quad F + 1,\quad F + 2,\quad F + 3\]
+
+exactly when its coefficient on node 6 is odd.
+
+\textbf{The 128.} There are 128 such roots, in 32 orbits of four. These are theorems in Lean, stated with no particle label \mk{CRY-1521, CRY-1522}. In the older labels the 128 are the matter roots and the four members of an orbit are one kind in its four generations: the generations of a kind differ by exactly one in the day sum.
+
+\textbf{Which turns step.} All six elements of order four in that group give the 128 roots the same four day sums as a set; exactly two, $C_4$ and its inverse, give them as consecutive steps \mk{CRY-1581}. And in each of the 256 orders of the nine reflections, the turn of four that the order itself induces, with that order's day vector, steps each of the 128 by one \mk{CRY-1615}. Both are Lean. What changes with the order is the direction of the ladder and which generation stands at its end.
+
+\textbf{The reading.} That the four members are the four generations is a reading of the older labels. That four days turned by $C_4$ are the four frames of one body is a reading taken up in the section 'One frame light, four a body'.
+
+\paragraph{The group on nodes 7, 8 and 0}
+The roots $\alpha_7$, $\alpha_8$ and $-\theta$ have the Cartan matrix of $A_3$. The twelve roots of that $A_3$ are the twelve roots that, in the older labels, carry one generation to another. Its Weyl group has 24 elements; it maps each of the four blocks of sixteen onto a block and gives all $24 = 4!$ permutations of them. Every element fixes a vector's products with nodes 1 to 5, because the three roots are perpendicular to those nodes (Lean) \mk{CRY-1523}. The twelve roots themselves have products zero with nodes 1 to 5 \mk{CRY-1531}.
+
+The products $(p_1, \dots, p_5)$ with nodes 1 to 5 take 83 values on the 240 roots, and two roots have the same five products exactly when an element of the group carries one to the other. The 83 orbits are 40 of one root, 32 of four, 10 of six and 1 of twelve; the 128 roots in orbits of four are those with odd coefficient on node 6 (Lean) \mk{CRY-1533}.
+
+\paragraph{The element}
+$C_4$ has exact order 4 and characteristic polynomial
+
+\[(x - 1)^5\,(x + 1)\,(x^2 + 1) .\]
+
+It fixes nodes 1 to 5 and 40 roots; 20 roots lie in orbits of two and 180 in orbits of four. Its square is the product of the reflections in two perpendicular roots. It does not commute with the tick. The four images $C_4^{-i}\, b$ of the day vector have squared length 30 and Gram matrix the circulant
+
+\[(30,\ 24,\ 22,\ 24), \qquad \det = 25600, \qquad \text{rank } 4\]
+
+(all Lean) \mk{CRY-1521}.
+
+\paragraph{The ladder}
+A root's four day sums round its orbit are $(a, a+1, a+2, a+3)$ or $(a, a-1, a-2, a-3)$ if and only if its coefficient on node 6 is odd: 64 roots step forward and 64 in reverse. For them the sum of the four and their second symmetric function are
+
+\[T = 4F + 6, \qquad e_2 = 6F^2 + 18F + 11,\]
+
+with $F$ the smallest of the four; $e_2$ is odd, so never zero. The other 52 roots in orbits of four are not ladders (Lean) \mk{CRY-1522}. Under each of the products of the three reflections the ladder roots are these same 128 and no others \mk{CRY-1610}.
+
+The step is the day sum of one of the twelve roots: $f(\alpha_7) = f(\alpha_8) = f(-\theta) = -1$ in the standard order, and since every element of the group fixes $p_1$ to $p_5$, any function of those five products cancels between the members of an orbit (Lean) \mk{CRY-1531}. Tick by tick the difference between a root's thirty bits and those of its image is one whole sequence, that of $\alpha_7$, of $\alpha_8$ or of $-\theta$, each a shift of the next by one tick; the extra bit of the day is not on one tick (Lean) \mk{CRY-1527}.
+
+\paragraph{Which element of order four}
+The group has six elements of order four. Their Gram rows, with the standard day vector, are of three kinds: $(30, 24, 22, 24)$ for $C_4$ and its inverse, $(30, 25, 20, 25)$ with determinant zero for two, and $(30, 21, 28, 21)$ for two (Lean) \mk{CRY-1524}. The three kinds are three arrangements of the same four day sums round the cycle. On the 128 roots all six give the same set $\{F, \dots, F+3\}$, and only $C_4$ and its inverse give consecutive steps (Lean) \mk{CRY-1581}. A scan of the 92,160 elements of E8's Weyl group that commute with the reflections of nodes 1 and 2 finds 18,240 of order four; six give that set on the 128 roots, the six above (computed exactly) \mk{CRY-1524}.
+
+\paragraph{In all 256 orders}
+The four day sums of every such orbit are spaced by exactly one in all 256 orders: each order's day vector has a nonzero product with each of the twelve roots (Lean) \mk{CRY-1531}. With the element $C_4$ held fixed, the Gram row is $(30, 24, 22, 24)$ in 128 orders, $(30, 21, 28, 21)$ in 64 and $(30, 25, 20, 25)$ in 64. With the product of nodes 7, 8 and 0 taken in the order that the tick's own order induces, it is $(30, 24, 22, 24)$ in all 256 (Lean) \mk{CRY-1526}, and the steps are consecutive on all 128 roots in all 256 (Lean) \mk{CRY-1615}. So the rank four belongs to the pair: an order's own turn of four with that order's day vector.
+
+With the signed day vector the steps $(f(\alpha_7), f(\alpha_8), f(-\theta))$ take 8 patterns, 32 orders each: four patterns and their negatives, the negative belonging to the reversed order (computed exactly) \mk{CRY-1468, CRY-1615}. The fourth generation, the one that $s_7 s_8$ fixes, is at an end of the ladder in 64 of the 256 orders \mk{CRY-1468}.
+
+\paragraph{The tick as the turn of four times the rest}
+Cut the diagram at the join of nodes 6 and 7. In the standard order
+
+\[W = C_4\, c_6, \qquad c_6^{\,12} = 1,\]
+
+with $c_6$ a Coxeter element of the $E_6$ on nodes 1 to 6, of order exactly 12, which does not commute with $C_4$. In each of the 256 orders the tick is the product of the induced turn of nodes 7, 8, 0 and the induced turn of nodes 1 to 6, in one order of the two for 128 orders and in the other for 128 (Lean) \mk{CRY-1525}. No theorem relates the 30 to the 4 and the 12.
+
+\paragraph{On the stack}
+Lifted to affine E8, with the affine node's reflection in place of $s_\theta$, the turn of four still has order 4 and no translation. On the 128 ladder roots the level steps of one turn are $(1, -1, 0, 0)$ or its mirror, so three members stand at one level and one a level off. The reflections of nodes 1 and 2 never move the level (Lean) \mk{CRY-1529}. A day of thirty ticks sends a root at level $n$ to level $n - f$; so after one day the four members of a ladder stand at levels $n - F$ plus $(0, 1, 2, 3)$ (Lean) \mk{CRY-1535}.
+
+\paragraph{Where the ladder ends}
+Take away from the day sum a combination of the products with the first $n$ nodes. For $n$ up to 5 the four members still step by $0, -1, -2, -3$. From node 6 on the remainder takes three values, not four in a row, and at $n = 8$ one (Lean for the chain of the three roots, by a script for all 128) \mk{CRY-1532}. On the four generations of the older labels the products with nodes 7 and 8 are $(-1, 0)$, $(1, -1)$, $(0, 1)$, $(0, 0)$ (Lean) \mk{CRY-1539}. Across the sixteen kinds, the day sum is the one count found that steps evenly from generation to generation for every kind (computed exactly) \mk{CRY-1544}.
+
+\paragraph{With the reflections of nodes 1 and 2}
+The reflections $s_1$ and $s_2$ commute with each other and with $C_4$: together an abelian group of 16 elements (Lean) \mk{CRY-1541}. The sixteen images of the day vector span rank 6 (Lean) \mk{CRY-1582}. The four days turned by $s_1$ and $s_2$ alone give rank 3, the four turned by $C_4$ rank 4 (computed exactly) \mk{CRY-1470}.
+
+\paragraph{What is open}
+\begin{itemize}
+\item Which square makes a frame: the reflections of nodes 1 and 2 (rank 3) or the turn of four (rank 4).
+\item The direction of the ladder and which generation stands at its end: they change with the order of the nine and its sign.
+\item Why the tick splits at the join of nodes 6 and 7 rather than at node 2 (section 'The affine Coxeter element taken apart'): two cuts of one element.
+\item The four blocks are generations in the older labels only; in the tick's own labels the same group mixes the gauge classes \mk{CRY-1523}.
+\item Nothing here links the ladder to a mass.
+\end{itemize}

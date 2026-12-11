@@ -1,0 +1,44 @@
+\section{E10: finite-order pieces, a billiard that never escapes, and σ₄}\label{e10-billiard}
+
+This section collects three computed facts about E10 and its neighbours up to E14: where the Coxeter element of the chapter on E9 still has pieces of finite order, which of these diagrams gives a billiard that never escapes, and how the orbits of $W(E_{10})$ are counted. We begin with the lattice.
+
+E10 is E9 with a tenth node hung on the extended node. Its Cartan matrix has determinant $-1$, and its root lattice is the even unimodular Lorentzian lattice $II_{9,1} = E_8 \oplus U$, with $U$ the hyperbolic plane. Write a vector as $(x, L, f)$, with $x$ in the lattice of E8, $L$ its level, the coefficient of the vector on the tenth node, and $f$ the coefficient on the extended node less the level. Then
+
+\[\langle v, v\rangle = x \cdot x - 2\,L f .\]
+
+At level nought this is E9, and $f$ is its frame number; the tenth reflection exchanges level and frame number. These are theorems \mk{CRY-035, CRY-044}. Going further, every Cartan matrix of $E_{10}$ to $E_{14}$ has Lorentzian signature $(n-1, 1)$ and determinant $-(n - 9)$, the sign being that of the signature (computed exactly) \mk{CRY-341}.
+
+\paragraph{Finite-order pieces of the Coxeter element}
+The chapter on E9 showed that from E10 on the Coxeter element $T_n$ stretches. Where its characteristic polynomial has a cyclotomic factor $\Phi_m$, the kind of factor Gross, Hironaka and McMullen study \cite{gross2009}, it still has an invariant subspace on which it has finite order $m$. Such factors occur exactly for
+
+\[(m,\ n \bmod m) \in \{(2,1),\ (3,0),\ (5,4),\ (8,5),\ (12,6),\ (18,7),\ (30,8)\},\]
+
+checked for $n < 70$, not proven \mk{CRY-774}; these are the factors of the full turn, and the turn without the hub node has other finite-order behaviour (order $\mathrm{lcm}(2,3,n-3)$, thirty at E13) \mk{CRY-1170}. The orders $2, 3, 5, 8, 12, 18, 30$ are the Coxeter numbers of A1, A2, A4, D5, E6, E7 and E8. For the five sub-diagrams A4, D5, E6, E7, E8 of E8's chain, with Coxeter number $h$, the factor $\Phi_h$ first appears above E8 at
+
+\[n = h + \operatorname{rank}: \qquad E_9,\ E_{13},\ E_{18},\ E_{25},\ E_{38},\]
+
+and the roots of E8 orthogonal to the sub-diagram number 20, 12, 6, 2 and 0, of types A4, A3, A2, A1 and none \mk{CRY-685, CRY-774}. The six finite-order subspaces of $E_{12}$ to $E_{15}$ are all positive definite, and among them the four-dimensional $\Phi_8$ subspace of E13, on which $T_{13}^4 = -1$, is the only one with nonzero level and frame number; the other five lie at $L = f = 0$: computed exactly, and now a theorem in Lean \mk{C CRY-284; L CRY-891}. The rest of this paragraph is computed exactly.
+
+Read together, the five sub-diagrams form the chain of unification groups $SU(5) \subset SO(10) \subset E_6 \subset E_7 \subset E_8$. That reading is a lead, not a result \mk{CRY-685}.
+
+\paragraph{The billiard}
+The future cone of $II_{9,1}$, taken up to scale, is hyperbolic space $H^9$, and the ten simple roots cut out of it a chamber bounded by ten mirrors. A billiard is a geodesic in that chamber that reflects at its walls. We follow the name of the work on cosmological billiards of Damour, Henneaux and Nicolai, in which E10's chamber governs the dynamics near a space-like singularity \cite{damour2003}; the computation below says in what sense E10's billiard never ends. For E10 the chamber has nine vertices inside hyperbolic space and one at infinity, a cusp. For $E_n$ with $n = 11$ to 14 the same construction has, besides nine time-like vertices and one cusp, $n - 10$ vertices beyond infinity \mk{CRY-341}. Fifty billiards were started in each of E10 to E14, both as true geodesics and as exact null reflections with quadratic irrational coordinates, for up to 5000 bounces. In E10 none escaped; in each of E11 to E14 all fifty escaped \mk{CRY-341}. Among E10 to E14, E10 alone keeps every billiard bouncing in a chamber of finite volume; the vertex types are exact, and that they give a finite volume is textbook.
+
+The chaos is numerical evidence over finite times. The billiard numerics here are exploratory, not proofs. In E10 the shortest words in the ten reflections that stretch are of length ten, and they stretch by Lehmer's number $\lambda_{10} = 1.17628$, the stretch of the Coxeter element of the chapter on E9 (argued by hand and spot-checked). Accordingly the billiard's measured Lyapunov exponent per bounce, $0.016082$, lies within one per cent of $\log(\lambda_{10})/10 = 0.016236$; the entropy estimate on a million bounces falls to $0.122$ \mk{CRY-341}. No comparison with the cosmological billiards of that work is made here.
+
+\paragraph{Counting the orbits}
+Weight each orbit of $W(E_{10})$ on the lattice vectors $v$ in the future cone with $\langle v, v\rangle = -2m$ by the inverse order of its stabiliser, and add:
+
+\[\Omega(m) = \sum_{\text{orbits}} \frac{1}{\lvert \operatorname{Stab}(v)\rvert}, \qquad \frac{\Omega(m)}{\Omega(1)} = \sigma_4(m) = \sum_{d \mid m} d^4, \qquad \Omega(1) = \frac{1}{\lvert W(E_8 \times A_1)\rvert} .\]
+
+This is computed exactly for every $m \le 60$, over 1015 orbits \mk{CRY-325}. For all $m$ it follows by an argument by hand from standard theorems, credited to their authors: Vinberg's, that $O^+(II_{9,1}) = W(E_{10})$ \cite{vinberg1975}; Nikulin's gluing of discriminant forms \cite{nikulin1979}; and the Smith-Minkowski-Siegel mass formula \cite{conway1988} \mk{CRY-325}. The local densities are not checked in Lean.
+
+\paragraph{The turn as a closed word, and the plane of the links}
+The turn at $n = 10$ is a word of ten bounces, $T = s_9 \cdots s_0$. Computed: its reverse and the bipartite product keep the form of E10, have determinant 1 and $\det(T - 1) = -1$, and all three orders have the Lehmer polynomial $x^{10} + x^9 - x^7 - x^6 - x^5 - x^4 - x^3 + x + 1$, no fixed vector, and two null directions $u_\pm$ with factors $1.17628$ and $1/1.17628$ and product $-1$ \mk{CRY-1864}. The time-like line $\gamma(s) = e^{s} u_+ + e^{-s} u_-$ is moved along itself by $\ln 1.17628 = 0.16236$ a turn, so a turn is a closed path of the billiard in the sense of a closed word. For the bipartite order the axis runs through the inside of the fundamental chamber for exactly half a period: the five walls of one part are crossed together, then the five of the other, and between them all ten products $\langle\gamma, \alpha_i\rangle$ are negative; the axis of the linear order does not enter the chamber \mk{CRY-1864}. That the bipartite axis crosses five walls at once, twice a turn, which a generic billiard path never does, means it runs through corners. Whether a turn is one of the published periodic orbits was not compared with any paper \mk{CRY-1864}.
+
+In Lean: the lattice of E10 is E8 plus a hyperbolic plane. The two null links at $n = 10$ have Gram matrix $\begin{pmatrix}0&-1\\-1&0\end{pmatrix}$; a unimodular change of basis carries the form of E10 to E8 $\oplus\, U$; the determinant is $-1$, the form is even, and every whole vector perpendicular to E8 is a unique whole combination of the two null links. This is the textbook fact of the even unimodular lattice of signature $(9,1)$, reached on our own objects; the determinant $9 - n$ was in Lean before \mk{CRY-1859, CRY-1346}.
+
+None of the statements on the billiard and the orbit count is in Lean; E10's Lehmer polynomial and a Lorentzian $(3,1)$ lattice inside E10, orthogonal to E6, are proven elsewhere \mk{CRY-265, CRY-394}. What the finite-order subspaces do in the dynamics of the chapter on quantum mechanics is not shown.
+
+\paragraph{What is put in.} Extending E8 to E9..E13, the node-9 cut, and manual Wick i in Spin(1,3) boosts \mk{CRY-418}.
+\paragraph{What stays open.} What the finite-order subspaces do in the walk.

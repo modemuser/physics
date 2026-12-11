@@ -1,0 +1,19 @@
+built 256 orders
+item 1 done; both neutral: 0 a7 neutral 0 a8 0 a7 in turning 0 0
+item 2 done
+item 3 a-c done {'gamma_last': {'pairs': 30720, 'with_tick_spectrum': 3840, 'of_which_gamma_is_plus_minus_theta': 256, 'distinct_gamma_with_tick_spectrum': 212, 'alpha7_alpha8_both_in_turning_five': 768, 'at_least_one_in_turning_five': 1152, 'both_distinct_gamma': 114, 'both_orientations': 128, 'both_with_gamma_one_signed_against_simple_roots': 0, 'both_gamma_is_theta': 0}, 'gamma_first': {'pairs': 30720, 'with_tick_spectrum': 3840, 'of_which_gamma_is_plus_minus_theta': 256, 'distinct_gamma_with_tick_spectrum': 212, 'alpha7_alpha8_both_in_turning_five': 768, 'at_least_one_in_turning_five': 1152, 'both_distinct_gamma': 114, 'both_orientations': 128, 'both_with_gamma_one_signed_against_simple_roots': 0, 'both_gamma_is_theta': 0}, 'n_with_fixed_vector': 61440, 'n_distinct_spectra': 8, 'spectra_counts': [('gamma_last', '(1, 0, -1, 0, 0, 0, 1, 0, -1)', 3840), ('gamma_last', '(1, 0, 0, 0, 0, 0, 0, 0, -1)', 3840), ('gamma_last', '(1, 1, 0, 0, 0, 0, 0, -1, -1)', 3840), ('gamma_last', '(1, 0, -1, -1, 0, 1, 1, 0, -1)', 3840), ('gamma_last', '(1, 2, 2, 1, 0, -1, -2, -2, -1)', 3840), ('gamma_last', '(1, 1, -1, -2, 0, 2, 1, -1, -1)', 3840), ('gamma_last', '(1, 1, 1, 1, 0, -1, -1, -1, -1)', 3840), ('gamma_last', '(1, 1, 0, -1, 0, 1, 0, -1, -1)', 3840), ('gamma_first', '(1, 0, -1, 0, 0, 0, 1, 0, -1)', 3840), ('gamma_first', '(1, 0, 0, 0, 0, 0, 0, 0, -1)', 3840), ('gamma_first', '(1, 1, 0, 0, 0, 0, 0, -1, -1)', 3840), ('gamma_first', '(1, 0, -1, -1, 0, 1, 1, 0, -1)', 3840), ('gamma_first', '(1, 2, 2, 1, 0, -1, -2, -2, -1)', 3840), ('gamma_first', '(1, 1, -1, -2, 0, 2, 1, -1, -1)', 3840), ('gamma_first', '(1, 1, 1, 1, 0, -1, -1, -1, -1)', 3840), ('gamma_first', '(1, 1, 0, -1, 0, 1, 0, -1, -1)', 3840)]}
+item 3 d done {'n_orientations': 2048, 'charpoly_annihilated_by_Phi3_times_Q_all': True, 'both_orthogonal_to_Phi3_plane': 0, 'a7_orthogonal': 1024, 'a8_orthogonal': 0, 'outward': {'a7': '1/2', 'a8': '1/2', 'a78': '-1/4'}, 'inward': {'a7': '1/2', 'a8': '1/2'}}
+{
+ "alpha7_clock_components_n1_n2_n3_n5": {
+  "('1/30', '1/2', '2/3', '4/5')": 128,
+  "('3/10', '1/2', '0', '6/5')": 128
+ },
+ "alpha8_clock_components_n1_n2_n3_n5": {
+  "('1/30', '1/2', '2/3', '4/5')": 128,
+  "('2/15', '0', '2/3', '6/5')": 128
+ },
+ "f_E1_to_E4_four_consecutive_all256": true,
+ "F_is_order_3_on_8D_with_fixed_6D": true,
+ "colour_plane_vs_F_plane_equal_orders": 0
+}
+done

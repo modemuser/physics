@@ -1,0 +1,28 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-06",
+ "kind": "result",
+ "status": "computed",
+ "rung": "A mass joins left to right",
+ "rests": [],
+ "origin": "ours",
+ "weight": "major",
+ "runs": [2012],
+ "see": [
+  "CRY-1755",
+  "CRY-1760",
+  "CRY-1761",
+  "CRY-1762",
+  "CRY-1768",
+  "CRY-1769",
+  "CRY-1770",
+  "CRY-1771",
+  "CRY-1772",
+  "CRY-1774"
+ ],
+ "title": "Exact boost-mirror-rest triangle decomposition across E12..E38, n-7 turn horizon, tilde_g_8 invariance across Plain 5-2 / Older / Class C, and unit-amount Plain 5-2 CKM |V| within 0.0113",
+ "statement": "Run 2012 (sims/run2012/run.py), exact arithmetic in Z, Fractions, Q(phi) (phi^2 = phi + 1), Q(lambda_n) = Q[x]/<S_n(x)> for n in {12, 13, 18, 25, 38} plus E9, across standard and bipartite Coxeter orders, four conjugation modes (std, bip_fixed, bip_g8_roots_only, bip_g8_matched), and both tick_frame_label and old_label; 70-dps mpmath only for singular values, CKM |V|, and post-computation PDG/MZ_MEM guide comparisons. NEW relative to CRY-1755, CRY-1760, CRY-1761, CRY-1762, CRY-1768, CRY-1769, CRY-1770, CRY-1771, CRY-1772, CRY-1774. STRUCTURE. (1) Dual boost normalization u_+ = u_+^(0), u_- = u_-^(0)/Delta (Delta = <u_+^(0), u_-^(0)> in {-12.2005, -20.3327, -135.6663, -1138.4190, -45635.3716} for n = 12, 13, 18, 25, 38) satisfies <u_+, u_-> = +1 identically in Q(lambda_n). Across all 13,440 E8 triangles a + b + h = 0 in both orders and all 5 storeys, I_n = Pi_{boost,n} + Pi_{mir,n} + Pi_{rest,n} splits cleanly into G-orthogonal subspaces of ranks (2,2,8), (2,5,6), (2,6,10), (2,7,16), (2,8,28), giving -1 = <a, Pi_{boost,n} b> + <a, Pi_{mir,n} b> + <a, Pi_{rest,n} b>, the boost triangle identity <a, Pi_{boost,n} b> = (mu^2(h) - mu^2(a) - mu^2(b))/2 = k_+(a)k_-(b) + k_-(a)k_+(b) (624..781 distinct values, (-,0,+) signs (6376,0,7064) for n>=18), and sigma-anti-invariant Omega_{boost,n}(a, b) = k_+(a)k_-(b) - k_-(a)k_+(b) (412..446 values); at E9, -1 = <a, Pi_b b> + <a, Pi_2 b> + <a, Pi_3 b> + <a, Pi_5 b> with Pi_5 split over Q(phi). (2) Canonical Coxeter-turn pairings T_n(m; a, b) = <a, c_n^m b> in Z expand identically as lambda_n^m k_-(a)k_+(b) + lambda_n^(-m) k_+(a)k_-(b) + <a_perp, c_n^m b_perp> (with m -> -m on <c_n^m a, b>) and obey an exact n - 7 horizon law across standard storeys: |m| <= 1 agrees with E9 <a, W^m b>, 2 <= |m| <= 4 differs from E9 yet stays equal across all n in {12, 13, 18, 25, 38}, while E12 diverges at |m| = 5 = 12 - 7, E13 at |m| = 6 = 13 - 7, and E18 at |m| = 11 = 18 - 7. (3) The unique node-9-fixed conjugator g_8 in W(E8) ([4,2,3,1,5,4,2,3,1,6,5,4,7,6,8], det = -1) satisfies g_9 W_{9,std} g_9^-1 = W_{9,bip}, (g_8 g_L) c_{n,std} (g_8 g_L)^-1 = c_{n,bip} for all n, and g_8(b_std) = -b_bip (FAILED prediction P3b: +b_bip). Across 146 core weights, fixed-label bip_fixed matches std on only 78/146 (Plain 5-2 ranks), 9/146 (Older sv4), and 1/146 (Class C); g8_roots_only matches 146/146 on Plain 5-2 single-colour SVs (all10_c0_sv) yet drops to 9/146 on 3-colour trace (all10_tr_sv) and 28/146 on Class C due to dropped eta cocycle signs between colours; full Lie-algebra automorphism tilde_g_8 transport (bip_g8_matched) gives 146/146 EXACT invariance across Plain 5-2, Older 4x4/3x3, AND Class C (spectra and CKM). (4) In Plain 5-2 without mirrors: base gives 0/10 single-colour up rank 3 and 10/10 lep = c*dn; Pi_{boost,n}, Omega_{boost,n}, Pi_{rest,n}, B_n(m) (m=1..15, 75/75 cases), and Bm_rule(mir_diff_min) lift 10/10 pairs on all 3 colours and trace across all 5 storeys, break lep = c*dn on 10/10, and produce 0/10 unmixed CKM pairs (J_CKM = 0); Pi_{mir,n} lifts (0, 4, 10, 10, 10)/10 single-colour pairs at n = (12, 13, 18, 25, 38); whereas integer T_n(m) (FAILED prediction P4a: 8..10/10) reaches 10/10 single-colour rank 3 on only 2/31, 1/31, 2/31, 0/31, 0/31 turns in [-15, 15]. In Class C across 3,240 cases (60 placements x 54 weights), 0/3240 break the 1+(2x2) zero-pattern and 100% of rank-3 non-degenerate cases keep 1 unmixed generation (J_CKM = 0; 500/3240 show <4 zeros only from rank collapse). Older 4x4 equal pairs are broken and all 4 3x3 subtables hit rank 3 under boost weights. READING (PDG/MZ_MEM/CKM guides last). Unit-amount Gate G1 (within 1.3x across 50,257 spectra) yields 13 PDG and 12 MZ hits (1.091x in Older leptons E13_B_rev(12); 1.111x in Class C dn_tr E25_Tm_rule(mir_diff_min); 1.166x in Class C lep E13_Bm_rule(mir_sum12)), 0 simultaneous 3-sector passes (best Plain 5-2 E38_Bm_rule(mir_diff_min) P=23 at 4.911x). Unit-amount Plain 5-2 CKM V = U_L^+ D_L hits PDG |V| to max|dV| = 0.0113 (rms = 0.0081) at E38_Bm_rule(mir_diff_min) P=2X ckm_c0 (with flat u/c=1.20, d/s=1.46). Class C Gate G2 (4,990 candidates) gives 18 PDG (including E12..E38 Omega_boost at 1.0024..1.055x ratios and canonical E18, E25 Bm_rule(mir_diff_min)) and 15 MZ literal-trace lepton passes, and 0 tied_up passes (best 15.40x). NOT shown: J_CKM != 0 (structurally zero for real weights/amounts); simultaneous 9-fermion pass; Lean.",
+ "open": "Introduce complex phase via asymmetric boost-turn pairing (lambda_n^m vs lambda_n^-m or Pi_boost + i*Omega_boost) on Plain 5-2 (especially E38_Bm_rule(mir_diff_min) + E9 place-3 weights) to test J_CKM != 0 and u/c, d/s splitting simultaneously; formalize the dual (k_+, k_-) triangle identity and n - 7 horizon in Lean.",
+ "open_class": "lead"
+}

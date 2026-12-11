@@ -1,0 +1,29 @@
+mean of neighbours less V, inside: 1.7e-16
+tick 1: field against V 2.2e-16 ; link amounts against the formula 1.4e-16 ; a line's ticking change per tick against half the difference across it 3.1e-02
+tick 2: field against V 2.8e-16 ; link amounts against the formula 2.8e-16 ; a line's ticking change per tick against half the difference across it 2.9e-02
+tick 3: field against V 3.3e-16 ; link amounts against the formula 4.2e-16 ; a line's ticking change per tick against half the difference across it 2.7e-02
+tick 4: field against V 3.9e-16 ; link amounts against the formula 4.4e-16 ; a line's ticking change per tick against half the difference across it 2.5e-02
+tick 5: field against V 4.4e-16 ; link amounts against the formula 5.0e-16 ; a line's ticking change per tick against half the difference across it 2.2e-02
+tick 6: field against V 4.4e-16 ; link amounts against the formula 6.1e-16 ; a line's ticking change per tick against half the difference across it 2.0e-02
+tick 7: field against V 4.4e-16 ; link amounts against the formula 6.4e-16 ; a line's ticking change per tick against half the difference across it 1.8e-02
+tick 8: field against V 3.9e-16 ; link amounts against the formula 6.1e-16 ; a line's ticking change per tick against half the difference across it 1.6e-02
+left over after the best fixed recombination, as a share of the target's spread (0 = it is there, 1 = it is not)
+target          whole chi   tickings     halves
+stress            2.5e-01    5.5e-02    5.4e-02
+density           3.7e-01    3.3e-02    4.9e-02
+gothic_space      2.7e-03    4.7e+01    5.3e-04
+sum_of_fields     1.5e+02    1.3e+02    4.7e-03
+ruler             8.9e+01    9.7e+01    2.6e-03
+clock             2.7e+02    1.7e+02    3.0e+02
+ruler_sq          2.3e+01    4.4e+01    1.5e+01
+clock_sq          3.8e+02    1.6e+02    6.0e+02
+left over after the best fixed recombination, as a share of the target's spread (0 = it is there, 1 = it is not)
+target          whole chi   tickings     halves
+stress            5.2e-01    2.2e-05    2.2e-05
+density           6.7e-01    2.7e-05    2.2e-05
+gothic_space      1.6e-06    6.7e-01    2.4e-10
+sum_of_fields     2.2e-01    7.0e-01    2.0e-09
+ruler             2.0e-01    7.0e-01    1.8e-09
+clock             2.3e-01    7.1e-01    3.9e-02
+ruler_sq          1.7e-01    6.9e-01    2.0e-02
+clock_sq          2.6e-01    7.2e-01    6.0e-02

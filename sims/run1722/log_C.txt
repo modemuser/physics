@@ -1,0 +1,65 @@
+copies sizes [16, 16, 16, 16]
+copy 1 p at 10,19,27: [-0.5, -0.25, 0.25] at 11,20,28 (28-> 0.25 ): [-0.25, 0.5, 0.25]
+copy 2 p at 10,19,27: [0.5, -0.25, 0.25] at 11,20,28 (28-> 0.25 ): [-0.25, -0.5, 0.25]
+copy 3 p at 10,19,27: [-0.5, -0.25, 0.25] at 11,20,28 (28-> 0.25 ): [-0.25, -0.5, 0.25]
+copy 4 p at 10,19,27: [0.5, 0.75, -0.75] at 11,20,28 (28-> -0.75 ): [0.75, 0.5, -0.75]
+C4 size of reflection closure of first k links (k=1..30): [2, 6, 12, 20, 30, 42, 84, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240]
+C5a roots in Q-span of the first k links (k=1..8, then 240): [2, 6, 12, 20, 30, 42, 84, 240, 240, 240]
+k 1 reachable vectors 3 roots among them 2
+k 2 reachable vectors 9 roots among them 6
+k 3 reachable vectors 27 roots among them 12
+k 4 reachable vectors 81 roots among them 20
+k 5 reachable vectors 243 roots among them 30
+k 6 reachable vectors 729 roots among them 42
+k 7 reachable vectors 2187 roots among them 84
+k 8 reachable vectors 6561 roots among them 198
+k 9 reachable vectors 18531 roots among them 236
+k 10 reachable vectors 49001 roots among them 240
+k 11 reachable vectors 98547 roots among them 240
+k 12 reachable vectors 196929 roots among them 240
+k 13 reachable vectors 380379 roots among them 240
+k 14 reachable vectors 724121 roots among them 240
+a_k: [2, 1, 1, 1, 1, 1, 0, 0, 0, 0, -1, -1, -1, -1, -1, -2, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 1]
+heights: [29, 28, 26, 24, 20, 16, 10, 4, -1, -7, -13, -18, -22, -25, -27, -29, -28, -26, -24, -20, -16, -10, -4, 1, 7, 13, 18, 22, 25, 27]
+
+feature change-sets (k where value differs from k-1):
+height_k (rho_k)                     changes at 29 of 29 steps; contains 11,20,28: True ; 10,19,27: True
+partial height sum                   changes at 29 of 29 steps; contains 11,20,28: True ; 10,19,27: True
+a_k=<theta,rho_k>                    changes at 7 of 29 steps; contains 11,20,28: False ; 10,19,27: False
+partial sums of a_k                  changes at 21 of 29 steps; contains 11,20,28: True ; 10,19,27: False
+p_copy1(k)                           changes at 17 of 29 steps; contains 11,20,28: False ; 10,19,27: False
+partial sum p_copy1                  changes at 22 of 29 steps; contains 11,20,28: True ; 10,19,27: True
+p_copy2(k)                           changes at 18 of 29 steps; contains 11,20,28: False ; 10,19,27: False
+partial sum p_copy2                  changes at 22 of 29 steps; contains 11,20,28: True ; 10,19,27: True
+p_copy3(k)                           changes at 19 of 29 steps; contains 11,20,28: False ; 10,19,27: False
+partial sum p_copy3                  changes at 21 of 29 steps; contains 11,20,28: True ; 10,19,27: True
+p_copy4(k)                           changes at 16 of 29 steps; contains 11,20,28: False ; 10,19,27: False
+partial sum p_copy4                  changes at 25 of 29 steps; contains 11,20,28: True ; 10,19,27: True
+closure size                         changes at 7 of 29 steps; contains 11,20,28: False ; 10,19,27: False
+roots in Q-span                      changes at 7 of 29 steps; contains 11,20,28: False ; 10,19,27: False
+roots as {0,+-1} combos (k<=14)      changes at 9 of 29 steps; contains 11,20,28: False ; 10,19,27: False
+nonzero minors (=Vp)                 changes at 29 of 29 steps; contains 11,20,28: True ; 10,19,27: True
+number of bases fraction of C(k,8)   changes at 21 of 29 steps; contains 11,20,28: True ; 10,19,27: True
+a_k=<theta,rho_k> -> [2, 7, 11, 16, 17, 22, 26]
+partial sums of a_k -> [2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 26, 27, 28, 29, 30]
+p_copy1(k) -> [3, 6, 7, 8, 10, 11, 12, 15, 16, 18, 21, 22, 23, 25, 26, 27, 30]
+partial sum p_copy1 -> [3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 25, 26, 27, 28, 29, 30]
+p_copy2(k) -> [2, 3, 6, 7, 8, 10, 11, 12, 15, 17, 18, 21, 22, 23, 25, 26, 27, 30]
+partial sum p_copy2 -> [2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 17, 18, 19, 20, 21, 22, 25, 26, 27, 28, 29]
+p_copy3(k) -> [2, 3, 6, 7, 8, 10, 11, 12, 15, 16, 17, 18, 21, 22, 23, 25, 26, 27, 30]
+partial sum p_copy3 -> [3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 16, 18, 19, 20, 21, 22, 25, 26, 27, 28, 29]
+p_copy4(k) -> [3, 6, 7, 8, 10, 11, 12, 15, 18, 21, 22, 23, 25, 26, 27, 30]
+closure size -> [2, 3, 4, 5, 6, 7, 8]
+roots in Q-span -> [2, 3, 4, 5, 6, 7, 8]
+roots as {0,+-1} combos (k<=14) -> [2, 3, 4, 5, 6, 7, 8, 9, 10]
+number of bases fraction of C(k,8) -> [8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+C8: windows end positions (last link) 10,19,27 ; triple {29,0,1}; antipode {14,15,16}
+dist of 10,19,27 to 29 (cyclic): [19, 10, 2] to 0: [10, 19, 27] to 15: [5, 26, 18]
+and 11,20,28 to 0 (as position): [11, 20, 28] to 15: [26, 5, 13]
+A1 2 first k: [1] all k: [1]
+A2 6 first k: [2] all k: [2]
+A4 20 first k: [4] all k: [4]
+D5 40 first k: [] all k: []
+E6 72 first k: [] all k: []
+E7 126 first k: [] all k: []
+E8 240 first k: [8] all k: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]

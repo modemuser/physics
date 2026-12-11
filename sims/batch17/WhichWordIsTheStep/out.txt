@@ -1,0 +1,84 @@
+=== B8: WhichWordIsTheStep ===
+Checking E12 link/A_j candidates against (x-1)^6 (x^2+x+1)(x^4+x^3+x^2+x+1):
+  linkbeta_I_1234                   : (lambda**2 + lambda + 1)*(lambda**10 - 2*lambda**9 - 3*lambda**8 + 4*lambda**7 + 2*lambda**6 - 5*lambda**5 + 2*lambda**4 + 4*lambda**3 - 3*lambda**2 - 2*lambda + 1)
+  linkbeta_I_4321                   : (lambda**2 + lambda + 1)*(lambda**10 - 2*lambda**9 - 3*lambda**8 + 4*lambda**7 + 2*lambda**6 - 5*lambda**5 + 2*lambda**4 + 4*lambda**3 - 3*lambda**2 - 2*lambda + 1)
+  linkbeta_S11S10S9_1234            : (lambda - 1)**2*(lambda**10 - lambda**9 - lambda**7 - 3*lambda**6 - lambda**5 - 3*lambda**4 - lambda**3 - lambda + 1)
+  linkbeta_S11S10S9_4321            : (lambda - 1)**6*(lambda**2 + lambda + 1)*(lambda**4 + lambda**3 + lambda**2 + lambda + 1)
+  linkbeta_S9S10S11_1234            : (lambda - 1)**6*(lambda**2 + lambda + 1)*(lambda**4 + lambda**3 + lambda**2 + lambda + 1)
+  linkbeta_S9S10S11_4321            : (lambda - 1)**2*(lambda**10 - lambda**9 - lambda**7 - 3*lambda**6 - lambda**5 - 3*lambda**4 - lambda**3 - lambda + 1)
+  out_[3,1,2,4,0,5,6,7]_S11*S10*S9_fwd: (lambda - 1)**2*(lambda**10 - lambda**9 - lambda**8 + lambda**5 - lambda**2 - lambda + 1)
+  out_[3,1,2,4,0,5,6,7]_S11*S10*S9_rev: (lambda - 1)**2*(lambda**10 - lambda**9 - lambda**8 + lambda**5 - lambda**2 - lambda + 1)
+  out_[3,1,2,4,0,5,6,7]_S9*S10*S11_fwd: (lambda - 1)**2*(lambda**10 - lambda**9 - lambda**8 + lambda**5 - lambda**2 - lambda + 1)
+  out_[3,1,2,4,0,5,6,7]_S9*S10*S11_rev: (lambda - 1)**2*(lambda**10 - lambda**9 - lambda**8 + lambda**5 - lambda**2 - lambda + 1)
+  seq_[0..7]_S11*S10*S9_fwd         : (lambda - 1)**2*(lambda**10 - lambda**9 - lambda**8 + lambda**5 - lambda**2 - lambda + 1)
+  seq_[0..7]_S11*S10*S9_rev         : (lambda - 1)**2*(lambda**10 - lambda**9 - lambda**8 + lambda**5 - lambda**2 - lambda + 1)
+  seq_[0..7]_S9*S10*S11_fwd         : (lambda - 1)**2*(lambda**10 - lambda**9 - lambda**8 + lambda**5 - lambda**2 - lambda + 1)
+  seq_[0..7]_S9*S10*S11_rev         : (lambda - 1)**2*(lambda**10 - lambda**9 - lambda**8 + lambda**5 - lambda**2 - lambda + 1)
+
+Selected canonical A_j construction: linkbeta_S11S10S9_1234
+Selected bare T_j = s_(theta - n_j) c8_out; also comparing T_j^(simple) = s_(8+j) c8_out.
+
+--- Scanning all 24 permutations of A_j = K T_j (link beta) (M = ops[p[3]] ops[p[2]] ops[p[1]] ops[p[0]]) ---
+Distinct charpolys across 24 permutations: 3
+  count= 4 | type=expanding       | rho=1.914450 | charpoly=(x - 1)**2*(x**10 - x**9 - x**7 - 3*x**6 - x**5 - 3*x**4 - x**3 - x + 1)
+           perms=[[0, 1, 2, 3], [1, 2, 3, 0], [2, 3, 0, 1], [3, 0, 1, 2]]
+  count=16 | type=expanding       | rho=2.242002 | charpoly=(x - 1)**2*(x**10 - 3*x**8 - 4*x**7 - x**6 + x**5 - x**4 - 4*x**3 - 3*x**2 + 1)
+           perms=[[0, 1, 3, 2], [0, 2, 1, 3], [0, 2, 3, 1], [0, 3, 1, 2], [1, 0, 2, 3], [1, 2, 0, 3], [1, 3, 0, 2], [1, 3, 2, 0], [2, 0, 1, 3], [2, 0, 3, 1], [2, 1, 3, 0], [2, 3, 1, 0], [3, 0, 2, 1], [3, 1, 0, 2], [3, 1, 2, 0], [3, 2, 0, 1]]
+  count= 4 | type=parabolic(J3)   | rho=1.000000 | charpoly=(x - 1)**6*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)
+           perms=[[0, 3, 2, 1], [1, 0, 3, 2], [2, 1, 0, 3], [3, 2, 1, 0]]
+
+--- Scanning all 24 permutations of T_j = s_{theta-n_j} c_8 (link beta) (M = ops[p[3]] ops[p[2]] ops[p[1]] ops[p[0]]) ---
+Distinct charpolys across 24 permutations: 1
+  count=24 | type=expanding       | rho=2.530338 | charpoly=(x**2 + x + 1)*(x**10 - 2*x**9 - 3*x**8 + 4*x**7 + 2*x**6 - 5*x**5 + 2*x**4 + 4*x**3 - 3*x**2 - 2*x + 1)
+           perms=[[0, 1, 2, 3], [0, 1, 3, 2], [0, 2, 1, 3], [0, 2, 3, 1], [0, 3, 1, 2], [0, 3, 2, 1], [1, 0, 2, 3], [1, 0, 3, 2], [1, 2, 0, 3], [1, 2, 3, 0], [1, 3, 0, 2], [1, 3, 2, 0], [2, 0, 1, 3], [2, 0, 3, 1], [2, 1, 0, 3], [2, 1, 3, 0], [2, 3, 0, 1], [2, 3, 1, 0], [3, 0, 1, 2], [3, 0, 2, 1], [3, 1, 0, 2], [3, 1, 2, 0], [3, 2, 0, 1], [3, 2, 1, 0]]
+
+--- Scanning all 24 permutations of T_j^(simple) = s_{8+j} c_8 (M = ops[p[3]] ops[p[2]] ops[p[1]] ops[p[0]]) ---
+Distinct charpolys across 24 permutations: 1
+  count=24 | type=expanding       | rho=1.734439 | charpoly=x**12 - x**11 - x**10 - x**8 + x**6 - x**4 - x**2 - x + 1
+           perms=[[0, 1, 2, 3], [0, 1, 3, 2], [0, 2, 1, 3], [0, 2, 3, 1], [0, 3, 1, 2], [0, 3, 2, 1], [1, 0, 2, 3], [1, 0, 3, 2], [1, 2, 0, 3], [1, 2, 3, 0], [1, 3, 0, 2], [1, 3, 2, 0], [2, 0, 1, 3], [2, 0, 3, 1], [2, 1, 0, 3], [2, 1, 3, 0], [2, 3, 0, 1], [2, 3, 1, 0], [3, 0, 1, 2], [3, 0, 2, 1], [3, 1, 0, 2], [3, 1, 2, 0], [3, 2, 0, 1], [3, 2, 1, 0]]
+
+Subwords of length 1, 2, 3 of T_j and A_j:
+  T_j           : {'len=1': {'parabolic(J3)(rho=1.0000)': 4}, 'len=2': {'expanding(rho=1.3836)': 12}, 'len=3': {'expanding(rho=1.8626)': 24}}
+  A_j           : {'len=1': {'expanding(rho=1.2612)': 4}, 'len=2': {'expanding(rho=1.3600)': 8, 'expanding(rho=1.5907)': 4}, 'len=3': {'expanding(rho=1.9790)': 12, 'expanding(rho=1.7531)': 12}}
+  T_j^(simple)  : {'len=1': {'parabolic(J3)(rho=1.0000)': 1, 'elliptic(rho=1.0000)': 3}, 'len=2': {'expanding(rho=1.3510)': 2, 'parabolic(J3)(rho=1.0000)': 4, 'elliptic(rho=1.0000)': 6}, 'len=3': {'expanding(rho=1.6356)': 6, 'expanding(rho=1.5061)': 6, 'parabolic(J3)(rho=1.0000)': 6, 'elliptic(rho=1.0000)': 6}}
+
+--- Parabolic null-rotation analysis: A_use perm=[0, 3, 2, 1] ---
+  dim ker(M-I)=4, dim ker(M-I)^2=5, dim ker(M-I)^3=6
+  Jordan-3 invariant null vector v0 = [2, 3, 4, 6, 5, 4, 3, 2, 1, 0, 0, 0] (norm <v0,v0> = 0)
+  E8 part zeros? e8_dots=[0, 0, 0, 0, 0, 0, 0, 0]; link coords a = ['1', '0', '0', '0']
+  3D link-space direction (using tetra s0=(1,1,1)...): [1, 1, 1]
+  Action of M^k on resting body v_rest = sum n_j (norm <v_rest, v_rest> = -12):
+    k= 1: a_L=['4', '1', '1', '1'], time_L=    1.750, |p_3d|=   5.1962, <e,e>=18
+    k= 2: a_L=['7', '1', '1', '1'], time_L=    2.500, |p_3d|=  10.3923, <e,e>=36
+    k= 3: a_L=['10', '1', '1', '1'], time_L=    3.250, |p_3d|=  15.5885, <e,e>=54
+    k= 4: a_L=['16', '1', '1', '1'], time_L=    4.750, |p_3d|=  25.9808, <e,e>=90
+    k= 5: a_L=['22', '1', '1', '1'], time_L=    6.250, |p_3d|=  36.3731, <e,e>=126
+    k= 6: a_L=['31', '1', '1', '1'], time_L=    8.500, |p_3d|=  51.9615, <e,e>=180
+    k=10: a_L=['82', '1', '1', '1'], time_L=   21.250, |p_3d|= 140.2961, <e,e>=486
+
+--- Expanding word analysis: A_use perm=[0, 1, 2, 3] ---
+  charpoly = (lambda - 1)**2*(lambda**10 - lambda**9 - lambda**7 - 3*lambda**6 - lambda**5 - 3*lambda**4 - lambda**3 - lambda + 1)
+  top |lambda| = [1.91445014, 1.0, 1.0, 1.0], min |lambda| = 0.52234319
+    k=1: time_L=      2.5000, p_3d=[0.0, 6.0, 0.0]
+    k=2: time_L=      4.7500, p_3d=[-3.0, 15.0, -3.0]
+    k=3: time_L=      7.7500, p_3d=[-3.0, 27.0, -3.0]
+    k=4: time_L=     15.2500, p_3d=[-3.0, 57.0, -3.0]
+    k=5: time_L=     30.2500, p_3d=[-9.0, 117.0, -9.0]
+
+--- Expanding word analysis: T_use perm=[0, 1, 2, 3] ---
+  charpoly = (lambda**2 + lambda + 1)*(lambda**10 - 2*lambda**9 - 3*lambda**8 + 4*lambda**7 + 2*lambda**6 - 5*lambda**5 + 2*lambda**4 + 4*lambda**3 - 3*lambda**2 - 2*lambda + 1)
+  top |lambda| = [2.53033774, 1.0, 1.0, 1.0], min |lambda| = 0.39520416
+    k=1: time_L=      4.0000, p_3d=[0.0, 0.0, 0.0]
+    k=2: time_L=      6.2500, p_3d=[-9.0, -3.0, 3.0]
+    k=3: time_L=     17.5000, p_3d=[-12.0, -6.0, 0.0]
+    k=4: time_L=     43.0000, p_3d=[-42.0, -24.0, 6.0]
+    k=5: time_L=    109.0000, p_3d=[-96.0, -48.0, 12.0]
+
+--- Expanding word analysis: T_simple perm=[0, 1, 2, 3] ---
+  charpoly = lambda**12 - lambda**11 - lambda**10 - lambda**8 + lambda**6 - lambda**4 - lambda**2 - lambda + 1
+  top |lambda| = [1.7344388, 1.0, 1.0, 1.0], min |lambda| = 0.57655537
+    k=1: time_L=      1.7500, p_3d=[-3.0, -3.0, 3.0]
+    k=2: time_L=      2.5000, p_3d=[-6.0, 0.0, 0.0]
+    k=3: time_L=      4.0000, p_3d=[-6.0, -6.0, 0.0]
+    k=4: time_L=      7.0000, p_3d=[-12.0, -6.0, 6.0]
+    k=5: time_L=     11.5000, p_3d=[-24.0, -12.0, 6.0]

@@ -1,0 +1,15 @@
+'Physics.Attach.Batch30.TheSheddingsOfTheRoots.sheddings_all_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheSheddingsOfTheRoots.sheddings_timelike' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheSheddingsOfTheRoots.sheddings_to_space_like_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheSheddingsOfTheRoots.witness_timelike_shedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheSheddingsOfTheRoots.witness_space_like_shedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

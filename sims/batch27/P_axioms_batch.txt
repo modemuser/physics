@@ -1,0 +1,12 @@
+'Physics.Attach.Batch27.LoopHopTurn.loop_hop_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch27.AllMeet.all_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch27.FourMeetOnFourLinks.no_four_mutual_neg1_E8_E9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch27.FourMeetOnFourLinks.four_meet_on_four_links' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch27.FourMeetAlreadyAtTen.four_meet_already_at_ten' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch27.TheStepOfFour.the_step_of_four' depends on axioms: [propext, Classical.choice, Quot.sound]

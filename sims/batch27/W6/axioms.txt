@@ -1,0 +1,1 @@
+'Physics.Attach.Batch27.NodeByRing.node_by_ring' depends on axioms: [propext, Classical.choice, Quot.sound]

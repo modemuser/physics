@@ -1,0 +1,410 @@
+[
+ [
+  "A1",
+  "parallelogram(a,c) abs",
+  "2*sqrt(2)/3",
+  0.9428090415820634
+ ],
+ [
+  "A1",
+  "triangle(a,c) abs",
+  "sqrt(2)/3",
+  0.4714045207910317
+ ],
+ [
+  "A1",
+  "parallelogram(a,c) /<th,th>",
+  "sqrt(2)/3",
+  0.4714045207910317
+ ],
+ [
+  "A1",
+  "triangle(a,c) /<th,th>",
+  "sqrt(2)/6",
+  0.23570226039551584
+ ],
+ [
+  "A1",
+  "parallelogram(a,c) /A2cell",
+  "2*sqrt(6)/9",
+  0.5443310539518174
+ ],
+ [
+  "A1",
+  "triangle(a,c) /A2cell",
+  "sqrt(6)/9",
+  0.2721655269759087
+ ],
+ [
+  "A1",
+  "parallelogram(a,c) /(sqrt3/2)",
+  "4*sqrt(6)/9",
+  1.0886621079036347
+ ],
+ [
+  "A1",
+  "triangle(a,c) /(sqrt3/2)",
+  "2*sqrt(6)/9",
+  0.5443310539518174
+ ],
+ [
+  "A1",
+  "parallelogram(a,c) /<a,a>",
+  "sqrt(2)/2",
+  0.7071067811865476
+ ],
+ [
+  "A1",
+  "triangle(a,c) /<a,a>",
+  "sqrt(2)/4",
+  0.3535533905932738
+ ],
+ [
+  "A1",
+  "parallelogram(a,c) /<c,c>",
+  "sqrt(2)",
+  1.4142135623730951
+ ],
+ [
+  "A1",
+  "triangle(a,c) /<c,c>",
+  "sqrt(2)/2",
+  0.7071067811865476
+ ],
+ [
+  "A1",
+  "parallelogram(a,c) /cell(om6,a7)",
+  "sqrt(3)/9",
+  0.19245008972987526
+ ],
+ [
+  "A1",
+  "triangle(a,c) /cell(om6,a7)",
+  "sqrt(3)/18",
+  0.09622504486493763
+ ],
+ [
+  "A1",
+  "sin(phi)cos(phi) = parallelogram of unit-normalised theta parts",
+  "sqrt(2)/3",
+  0.4714045207910317
+ ],
+ [
+  "A1",
+  "half of it",
+  "sqrt(2)/6",
+  0.23570226039551584
+ ],
+ [
+  "A2",
+  "triangle of the 3 across points (per cycle)",
+  "sqrt(3)/6",
+  0.28867513459481287
+ ],
+ [
+  "A2",
+  "  per step",
+  "sqrt(3)/18",
+  0.09622504486493763
+ ],
+ [
+  "A2",
+  "triangle axis,x_n,x_n+1 per step",
+  "sqrt(3)/18",
+  0.09622504486493763
+ ],
+ [
+  "A2",
+  "disc sector per step r^2 pi/3",
+  "2*pi/27",
+  0.23271056693257727
+ ],
+ [
+  "A2",
+  "disc sector per step / pi",
+  "2/27",
+  0.07407407407407407
+ ],
+ [
+  "A2",
+  "disc area r^2 pi",
+  "2*pi/9",
+  0.6981317007977318
+ ],
+ [
+  "A2",
+  "across triangle (O,c,Pc) per step from the origin",
+  "sqrt(3)/6",
+  0.28867513459481287
+ ],
+ [
+  "A3",
+  "plane(arrow,c) polygon per step",
+  "sqrt(2)/3",
+  0.4714045207910317
+ ],
+ [
+  "A4",
+  "spherical triangle theta,P theta,P^2 theta",
+  "-pi + 3*acos(1/3)",
+  0.5512855984325308
+ ],
+ [
+  "A4",
+  "  a third (holonomy per step)",
+  "-pi/3 + acos(1/3)",
+  0.18376186614417694
+ ],
+ [
+  "A4",
+  "  fraction of sphere Om/4pi",
+  "(-pi + 3*acos(1/3))/(4*pi)",
+  0.04386991402295545
+ ],
+ [
+  "A4",
+  "hemisphere/3 (across images on a great circle)",
+  "2*pi/3",
+  2.0943951023931957
+ ],
+ [
+  "C",
+  "angle phi(theta,arrow)",
+  "atan(sqrt(2)/2)",
+  0.6154797086703874
+ ],
+ [
+  "C",
+  "2 phi = arccos(1/3)",
+  "2*atan(sqrt(2)/2)",
+  1.2309594173407747
+ ],
+ [
+  "C",
+  "pi/2-phi",
+  "-atan(sqrt(2)/2) + pi/2",
+  0.9553166181245093
+ ],
+ [
+  "C",
+  "phi/3",
+  "atan(sqrt(2)/2)/3",
+  0.20515990289012911
+ ],
+ [
+  "C",
+  "phi^2",
+  "atan(sqrt(2)/2)**2",
+  0.37881527178498486
+ ],
+ [
+  "C",
+  "sin^2(phi) cos^2(phi) * ... product of shares",
+  "2/9",
+  0.2222222222222222
+ ],
+ [
+  "B",
+  "<om6,om6>",
+  "12",
+  12.0
+ ],
+ [
+  "B",
+  "<om6,a>",
+  "4",
+  4.0
+ ],
+ [
+  "B",
+  "<om6,theta>",
+  "4",
+  4.0
+ ],
+ [
+  "B",
+  "<theta,om6>",
+  "4",
+  4.0
+ ],
+ [
+  "B",
+  "<theta,a>",
+  "4/3",
+  1.3333333333333333
+ ],
+ [
+  "B",
+  "<theta,theta>",
+  "2",
+  2.0
+ ],
+ [
+  "B",
+  "<a,om6>",
+  "4",
+  4.0
+ ],
+ [
+  "B",
+  "<a,a>",
+  "4/3",
+  1.3333333333333333
+ ],
+ [
+  "B",
+  "<a,theta>",
+  "4/3",
+  1.3333333333333333
+ ],
+ [
+  "B",
+  "<c,om6>",
+  "0",
+  0.0
+ ],
+ [
+  "B",
+  "<c,a>",
+  "0",
+  0.0
+ ],
+ [
+  "B",
+  "<c,theta>",
+  "2/3",
+  0.6666666666666666
+ ],
+ [
+  "B",
+  "nu=1 per translation, 1/3 translation per step",
+  "1/3",
+  0.3333333333333333
+ ],
+ [
+  "B",
+  "nu=2/3 per translation, 1/3 translation per step",
+  "2/9",
+  0.2222222222222222
+ ],
+ [
+  "B",
+  "nu=1/3 per translation, 1/3 translation per step",
+  "1/9",
+  0.1111111111111111
+ ],
+ [
+  "B",
+  "nu_len x |a| with nu_len=1",
+  "2*sqrt(3)/3",
+  1.1547005383792515
+ ],
+ [
+  "B",
+  "|a|*|theta|... <a,theta>*|c|",
+  "4*sqrt(6)/9",
+  1.0886621079036347
+ ],
+ [
+  "C",
+  "helix radius r",
+  "sqrt(2)/3",
+  0.4714045207910317
+ ],
+ [
+  "C",
+  "helix radius^2",
+  "2/9",
+  0.2222222222222222
+ ],
+ [
+  "C",
+  "pitch per turn",
+  "2*sqrt(3)",
+  3.4641016151377544
+ ],
+ [
+  "C",
+  "b = pitch/2pi",
+  "sqrt(3)/pi",
+  0.5513288954217921
+ ],
+ [
+  "C",
+  "helix angle atan(pitch/(2 pi r))",
+  "atan(3*sqrt(6)/(2*pi))",
+  0.8633874668101511
+ ],
+ [
+  "C",
+  "arc per step",
+  "2*pi*sqrt(2/9 + 3/pi**2)/3",
+  1.5192462198902457
+ ],
+ [
+  "C",
+  "curvature",
+  "sqrt(2)/(3*(2/9 + 3/pi**2))",
+  0.8958899020961045
+ ],
+ [
+  "C",
+  "torsion",
+  "sqrt(3)/(pi*(2/9 + 3/pi**2))",
+  1.047783736382826
+ ],
+ [
+  "C",
+  "curvature x arc",
+  "2*sqrt(2)*pi/(9*sqrt(2/9 + 3/pi**2))",
+  1.3610773471973492
+ ],
+ [
+  "C",
+  "torsion x arc",
+  "2*sqrt(3)/(3*sqrt(2/9 + 3/pi**2))",
+  1.591841480762086
+ ],
+ [
+  "C",
+  "turn per step 2pi/3",
+  "2*pi/3",
+  2.0943951023931957
+ ],
+ [
+  "C",
+  "advance per step in units of radius |a|/r",
+  "sqrt(6)",
+  2.449489742783178
+ ],
+ [
+  "C",
+  "|c|/r (chord, unit circle)",
+  "sqrt(3)",
+  1.7320508075688772
+ ],
+ [
+  "C",
+  "r/|a|",
+  "sqrt(6)/6",
+  0.408248290463863
+ ],
+ [
+  "C",
+  "2pi/3 * r/|a|",
+  "sqrt(6)*pi/9",
+  0.8550332201079094
+ ],
+ [
+  "C",
+  "arc across per step on unit cylinder 2pi/3 * (r/|theta|)",
+  "2*pi/9",
+  0.6981317007977318
+ ],
+ [
+  "C",
+  "chord polygon step |theta|",
+  "sqrt(2)",
+  1.4142135623730951
+ ]
+]

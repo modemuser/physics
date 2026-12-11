@@ -1,0 +1,22 @@
+
+======== A. Sectors of two chronons combined over R ========
+rank agree sector: 8  rank conjugate sector: 8  (of 16)
+readings A_n x A_m commute with I x I (keep each sector): True
+
+======== B. Bell inside one pair: P3's difference 1 (x) j - j (x) 1 by sector ========
+(a0) one i per pair (agree sector): E(a,b) = -a1*b1 - a2*b2 - a3*b3;  T = [-1, 0, 0, 0, -1, 0, 0, 0, -1];  CHSH max = 2*sqrt(2)
+conjugate sector: E(a,b) = -a1*b1 + a2*b2 - a3*b3;  T = [-1, 0, 0, 0, 1, 0, 0, 0, -1];  CHSH max = 2*sqrt(2)
+(a1) no identification (P3's real difference, both sectors): E(a,b) = -a1*b1 - a3*b3;  T = [-1, 0, 0, 0, 0, 0, 0, 0, -1];  CHSH max = 2*sqrt(2)
+weights of P3's real difference in the two sectors: 1 1
+
+======== D. Born's envariance step (CRY-2062) without the one i ========
+u = z / conj z = -1/3 + 2*sqrt(2)*I/3  |u| = 1
+CRY-2034's pair, agree: full rho_A sees the phase: False; C-linear part sees it: False
+CRY-2034's pair, conj: full rho_A sees the phase: False; C-linear part sees it: False
+CRY-2034's pair, both: full rho_A sees the phase: True; C-linear part sees it: False
+singlet, agree: full rho_A sees the phase: False; C-linear part sees it: False
+singlet, conj: full rho_A sees the phase: False; C-linear part sees it: False
+singlet, both: full rho_A sees the phase: True; C-linear part sees it: False
+far phase at B leaves rho_A: True
+phase made at A equals phase made at B on the cross-sector state: False
+A's C-linear state after phase at A equals before: True

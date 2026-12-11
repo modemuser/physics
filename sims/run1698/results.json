@@ -1,0 +1,724 @@
+{
+ "A": {
+  "scalar walk forward-link-1 phase minus exp(i(k.s1-nu))": 0.0,
+  "scalar walk backward-link-1 phase minus exp(-i(k.s1-nu))": 0.0,
+  "T1 V_L(k,nu) T1^-1  vs  V_R(k*,nu*)^p": {
+   "k->+1k, nu->+1nu, power +1": 1.5053320489361577,
+   "k->+1k, nu->+1nu, power -1": 1.2658490090568385e-15,
+   "k->+1k, nu->-1nu, power +1": 1.2665111875487753,
+   "k->+1k, nu->-1nu, power -1": 1.2594460430854777,
+   "k->-1k, nu->+1nu, power +1": 0.8406886648738244,
+   "k->-1k, nu->+1nu, power -1": 1.402027320019928,
+   "k->-1k, nu->-1nu, power +1": 1.120701116963378,
+   "k->-1k, nu->-1nu, power -1": 1.2426068536671608
+  },
+  "T2 V_L(k,nu) T2^-1  vs  V_R(k*,nu*)^p": {
+   "k->+1k, nu->+1nu, power +1": 1.3750143802980432,
+   "k->+1k, nu->+1nu, power -1": 0.8079333445179236,
+   "k->+1k, nu->-1nu, power +1": 1.2004667508159297,
+   "k->+1k, nu->-1nu, power -1": 1.2998117062445294,
+   "k->-1k, nu->+1nu, power +1": 1.8107264345324705e-15,
+   "k->-1k, nu->+1nu, power -1": 1.3980693564037943,
+   "k->-1k, nu->-1nu, power +1": 1.2785847209556125,
+   "k->-1k, nu->-1nu, power -1": 1.1916154064162383
+  },
+  "S8 V_L(k,nu) S8  vs  V_L(k*,nu*)^p": {
+   "k->+1k, nu->+1nu, power +1": 0.8738187603245008,
+   "k->+1k, nu->+1nu, power -1": 1.3133710331639161,
+   "k->+1k, nu->-1nu, power +1": 1.0126234565140617,
+   "k->+1k, nu->-1nu, power -1": 1.3540401381451221,
+   "k->-1k, nu->+1nu, power +1": 1.392545001198447,
+   "k->-1k, nu->+1nu, power -1": 5.900916318210353e-16,
+   "k->-1k, nu->-1nu, power +1": 1.249024045865171,
+   "k->-1k, nu->-1nu, power -1": 0.9232004065884951
+  },
+  "S8 V_R(k,nu) S8  vs  V_R(k*,nu*)^p": {
+   "k->+1k, nu->+1nu, power +1": 0.7764986433613486,
+   "k->+1k, nu->+1nu, power -1": 1.3157129445279665,
+   "k->+1k, nu->-1nu, power +1": 1.2763123809615384,
+   "k->+1k, nu->-1nu, power -1": 1.2614515772560955,
+   "k->-1k, nu->+1nu, power +1": 1.4410357070515367,
+   "k->-1k, nu->+1nu, power -1": 4.742874840267547e-16,
+   "k->-1k, nu->-1nu, power +1": 1.1102707126650617,
+   "k->-1k, nu->-1nu, power -1": 1.3352913407721707
+  }
+ },
+ "A_exact": {
+  "T1 V_L(k,nu) T1^-1  vs  V_R(k*,nu*)^p": [
+   "k->+1k, nu->+1nu, power -1"
+  ],
+  "T2 V_L(k,nu) T2^-1  vs  V_R(k*,nu*)^p": [
+   "k->-1k, nu->+1nu, power +1"
+  ],
+  "S8 V_L(k,nu) S8  vs  V_L(k*,nu*)^p": [
+   "k->-1k, nu->+1nu, power -1"
+  ],
+  "S8 V_R(k,nu) S8  vs  V_R(k*,nu*)^p": [
+   "k->-1k, nu->+1nu, power -1"
+  ]
+ },
+ "B_shift_by_start_copy": [
+  [
+   1,
+   0
+  ],
+  [
+   2,
+   1
+  ],
+  [
+   3,
+   0
+  ],
+  [
+   4,
+   -1
+  ]
+ ],
+ "B_weyl": {
+  "[6]": {
+   "preserves M+": false
+  },
+  "[7]": {
+   "preserves M+": true,
+   "conjugates P to P^-1": true,
+   "copy map": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  "[8]": {
+   "preserves M+": true,
+   "conjugates P to P^-1": true,
+   "copy map": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  "[7, 8, 7]": {
+   "preserves M+": true,
+   "conjugates P to P^-1": true,
+   "copy map": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  "[6, 7, 6]": {
+   "preserves M+": false
+  },
+  "[6, 8]": {
+   "preserves M+": false
+  },
+  "[5]": {
+   "preserves M+": true,
+   "conjugates P to P^-1": false,
+   "copy map": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  "[4]": {
+   "preserves M+": true,
+   "conjugates P to P^-1": false,
+   "copy map": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  "[1]": {
+   "preserves M+": true,
+   "conjugates P to P^-1": false,
+   "copy map": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  "[2]": {
+   "preserves M+": true,
+   "conjugates P to P^-1": false,
+   "copy map": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  "[3]": {
+   "preserves M+": true,
+   "conjugates P to P^-1": false,
+   "copy map": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  }
+ },
+ "C_table": [
+  {
+   "Phi": "identity (same copy)",
+   "kappa_R": "+1 kappa",
+   "pitch_R": -1,
+   "involution |X U0 X - U0^-1|": 0.8546058940499247,
+   "|Phi F_L Phi^+ - F_R^-1|": 1.0,
+   "distinct singular values of K=M_R Phi M_L^+": [
+    0.00552,
+    0.105615,
+    4.458062,
+    5.32292
+   ]
+  },
+  {
+   "Phi": "identity (same copy)",
+   "kappa_R": "+1 kappa",
+   "pitch_R": 1,
+   "involution |X U0 X - U0^-1|": 1.056924956811776,
+   "|Phi F_L Phi^+ - F_R^-1|": 1.236739606139474,
+   "distinct singular values of K=M_R Phi M_L^+": [
+    0.001628,
+    0.336646,
+    4.458062,
+    5.661726
+   ]
+  },
+  {
+   "Phi": "identity (same copy)",
+   "kappa_R": "-1 kappa",
+   "pitch_R": -1,
+   "involution |X U0 X - U0^-1|": 1.056924956811776,
+   "|Phi F_L Phi^+ - F_R^-1|": 1.236739606139474,
+   "distinct singular values of K=M_R Phi M_L^+": [
+    0.001628,
+    0.336646,
+    4.458062,
+    5.661726
+   ]
+  },
+  {
+   "Phi": "identity (same copy)",
+   "kappa_R": "-1 kappa",
+   "pitch_R": 1,
+   "involution |X U0 X - U0^-1|": 0.8546058940499247,
+   "|Phi F_L Phi^+ - F_R^-1|": 1.0,
+   "distinct singular values of K=M_R Phi M_L^+": [
+    0.00552,
+    0.105615,
+    4.458062,
+    5.32292
+   ]
+  },
+  {
+   "Phi": "reflection fixing copy 1",
+   "kappa_R": "+1 kappa",
+   "pitch_R": -1,
+   "involution |X U0 X - U0^-1|": 1.319485001705613e-15,
+   "|Phi F_L Phi^+ - F_R^-1|": 0.0,
+   "distinct singular values of K=M_R Phi M_L^+": [
+    0.001628,
+    0.336646,
+    4.458062,
+    5.661726
+   ]
+  },
+  {
+   "Phi": "reflection fixing copy 1",
+   "kappa_R": "+1 kappa",
+   "pitch_R": 1,
+   "involution |X U0 X - U0^-1|": 1.056924956811776,
+   "|Phi F_L Phi^+ - F_R^-1|": 1.236739606139474,
+   "distinct singular values of K=M_R Phi M_L^+": [
+    0.00552,
+    0.105615,
+    4.458062,
+    5.32292
+   ]
+  },
+  {
+   "Phi": "reflection fixing copy 1",
+   "kappa_R": "-1 kappa",
+   "pitch_R": -1,
+   "involution |X U0 X - U0^-1|": 1.056924956811776,
+   "|Phi F_L Phi^+ - F_R^-1|": 1.236739606139474,
+   "distinct singular values of K=M_R Phi M_L^+": [
+    0.00552,
+    0.105615,
+    4.458062,
+    5.32292
+   ]
+  },
+  {
+   "Phi": "reflection fixing copy 1",
+   "kappa_R": "-1 kappa",
+   "pitch_R": 1,
+   "involution |X U0 X - U0^-1|": 1.319485001705613e-15,
+   "|Phi F_L Phi^+ - F_R^-1|": 0.0,
+   "distinct singular values of K=M_R Phi M_L^+": [
+    0.001628,
+    0.336646,
+    4.458062,
+    5.661726
+   ]
+  },
+  {
+   "Phi": "reflection fixing copy 2",
+   "kappa_R": "+1 kappa",
+   "pitch_R": -1,
+   "involution |X U0 X - U0^-1|": 0.5592450327677391,
+   "|Phi F_L Phi^+ - F_R^-1|": 0.6543893935923045,
+   "distinct singular values of K=M_R Phi M_L^+": [
+    0.001711,
+    0.335741,
+    4.458062,
+    5.401561
+   ]
+  },
+  {
+   "Phi": "reflection fixing copy 2",
+   "kappa_R": "+1 kappa",
+   "pitch_R": 1,
+   "involution |X U0 X - U0^-1|": 1.056924956811776,
+   "|Phi F_L Phi^+ - F_R^-1|": 1.236739606139474,
+   "distinct singular values of K=M_R Phi M_L^+": [
+    0.010845,
+    0.051334,
+    4.458062,
+    5.573825
+   ]
+  },
+  {
+   "Phi": "reflection fixing copy 2",
+   "kappa_R": "-1 kappa",
+   "pitch_R": -1,
+   "involution |X U0 X - U0^-1|": 1.056924956811776,
+   "|Phi F_L Phi^+ - F_R^-1|": 1.236739606139474,
+   "distinct singular values of K=M_R Phi M_L^+": [
+    0.010845,
+    0.051334,
+    4.458062,
+    5.573825
+   ]
+  },
+  {
+   "Phi": "reflection fixing copy 2",
+   "kappa_R": "-1 kappa",
+   "pitch_R": 1,
+   "involution |X U0 X - U0^-1|": 0.5592450327677391,
+   "|Phi F_L Phi^+ - F_R^-1|": 0.6543893935923045,
+   "distinct singular values of K=M_R Phi M_L^+": [
+    0.001711,
+    0.335741,
+    4.458062,
+    5.401561
+   ]
+  },
+  {
+   "Phi": "reflection fixing copy 3",
+   "kappa_R": "+1 kappa",
+   "pitch_R": -1,
+   "involution |X U0 X - U0^-1|": 0.5592450327677391,
+   "|Phi F_L Phi^+ - F_R^-1|": 0.6543893935923045,
+   "distinct singular values of K=M_R Phi M_L^+": [
+    0.001711,
+    0.335741,
+    4.458062,
+    5.401561
+   ]
+  },
+  {
+   "Phi": "reflection fixing copy 3",
+   "kappa_R": "+1 kappa",
+   "pitch_R": 1,
+   "involution |X U0 X - U0^-1|": 1.056924956811776,
+   "|Phi F_L Phi^+ - F_R^-1|": 1.236739606139474,
+   "distinct singular values of K=M_R Phi M_L^+": [
+    0.010845,
+    0.051334,
+    4.458062,
+    5.573825
+   ]
+  },
+  {
+   "Phi": "reflection fixing copy 3",
+   "kappa_R": "-1 kappa",
+   "pitch_R": -1,
+   "involution |X U0 X - U0^-1|": 1.056924956811776,
+   "|Phi F_L Phi^+ - F_R^-1|": 1.236739606139474,
+   "distinct singular values of K=M_R Phi M_L^+": [
+    0.010845,
+    0.051334,
+    4.458062,
+    5.573825
+   ]
+  },
+  {
+   "Phi": "reflection fixing copy 3",
+   "kappa_R": "-1 kappa",
+   "pitch_R": 1,
+   "involution |X U0 X - U0^-1|": 0.5592450327677391,
+   "|Phi F_L Phi^+ - F_R^-1|": 0.6543893935923045,
+   "distinct singular values of K=M_R Phi M_L^+": [
+    0.001711,
+    0.335741,
+    4.458062,
+    5.401561
+   ]
+  }
+ ],
+ "C_scan_delta_(delta, kappaR x pitch=+1 violation, =-1 violation)": [
+  [
+   0.0,
+   1.1290291521249898e-15,
+   1.1290291521249898e-15
+  ],
+  [
+   0.5235987755982988,
+   1.7092117880998483,
+   1.4563083652713201e-15
+  ],
+  [
+   1.0471975511965976,
+   1.395804689683384e-15,
+   1.395804689683384e-15
+  ],
+  [
+   1.5707963267948966,
+   1.7092117880998485,
+   1.6883057536160648e-15
+  ],
+  [
+   2.0943951023931953,
+   1.5100665727558131e-15,
+   1.422862452080264e-15
+  ],
+  [
+   2.617993877991494,
+   1.7092117880998483,
+   1.6091054089879256e-15
+  ],
+  [
+   3.141592653589793,
+   1.550590514150343e-15,
+   1.5184608422413791e-15
+  ]
+ ],
+ "D_law_dressing_crossing": {
+  "identity (same copy) | stack: kappa_R=+kappa, pitch -1": {
+   "cos law with sigma(K) dev": 1.9539806961256865e-14
+  },
+  "identity (same copy) | kappa_R=-kappa, pitch -1": {
+   "cos law with sigma(K) dev": 1.3322242614632884e-14
+  },
+  "identity (same copy) | kappa_R=+kappa, pitch +1": {
+   "cos law with sigma(K) dev": 1.3322242614632884e-14
+  },
+  "reflection fixing copy 1 | stack: kappa_R=+kappa, pitch -1": {
+   "cos law with sigma(K) dev": 1.3766331824482947e-14
+  },
+  "reflection fixing copy 1 | kappa_R=-kappa, pitch -1": {
+   "cos law with sigma(K) dev": 1.998388916198148e-14
+  },
+  "reflection fixing copy 1 | kappa_R=+kappa, pitch +1": {
+   "cos law with sigma(K) dev": 1.998388916198148e-14
+  }
+ },
+ "D_law_with_family_step_in_the_tick": {
+  "refl, kR=+k, pitch -1": {
+   "involution": 1.319485001705613e-15,
+   "cos law (each band phi of U0 mapped to nearest predicted omega) dev": 5.340622819896309e-15
+  },
+  "refl, kR=-k, pitch -1": {
+   "involution": 1.056924956811776,
+   "cos law (each band phi of U0 mapped to nearest predicted omega) dev": 0.05392151701380143
+  },
+  "identity, kR=+k, pitch -1": {
+   "involution": 0.8546058940499247,
+   "cos law (each band phi of U0 mapped to nearest predicted omega) dev": 0.01071649925601896
+  }
+ },
+ "E_crossing_copy_pairs(c1,c2): number of (e1,e2) with e1+e2 Higgs-shaped": {
+  "(1, 2)": 80,
+  "(1, 3)": 80,
+  "(1, 4)": 80,
+  "(2, 1)": 80,
+  "(2, 3)": 80,
+  "(2, 4)": 80,
+  "(3, 1)": 80,
+  "(3, 2)": 80,
+  "(3, 4)": 80,
+  "(4, 1)": 80,
+  "(4, 2)": 80,
+  "(4, 3)": 80
+ },
+ "E_h_in_E8_frame_coefficient": 0,
+ "E_stack_inversion_flips_pitch": true,
+ "F_family_sv_kappa_2/3_reflection": [
+  0.0016281150932980623,
+  0.336645872281292,
+  5.661726012625411
+ ],
+ "F_family_sv_kappa_2/3_identity": [
+  0.005519902925842424,
+  0.10561506367936538,
+  5.322920006127526
+ ],
+ "F_dispersion": {
+  "along s_1 (1,1,1)/sqrt3": {
+   "branch 0": {
+    "omega(0)": 0.6666666749203586,
+    "d omega/dk at 0": -7.60430830493153e-05,
+    "sigma_n(0)": 0.0016281150932980623,
+    "omega(k) tuples": [
+     0.6732224788729091,
+     0.670330960383009,
+     0.6682833206864186,
+     0.6670674925192251,
+     0.6666666749203586,
+     0.6670598882109202,
+     0.6682225991162305,
+     0.6701273816160705,
+     0.6727445811377472
+    ]
+   },
+   "branch 1": {
+    "omega(0)": 0.6670194493109733,
+    "d omega/dk at 0": -0.0010246327951712877,
+    "sigma_n(0)": 0.336645872281292,
+    "omega(k) tuples": [
+     0.6738010423545973,
+     0.6708462055869439,
+     0.6687398537423528,
+     0.667469892562274,
+     0.6670194493109733,
+     0.6673674292827568,
+     0.6684891437059979,
+     0.6703569744445811,
+     0.6729410428663144
+    ]
+   },
+   "branch 2": {
+    "omega(0)": 0.7598037873556636,
+    "d omega/dk at 0": 0.013127394078268354,
+    "sigma_n(0)": 5.661726012625411,
+    "omega(k) tuples": [
+     0.7623280969242253,
+     0.760701432743471,
+     0.7597496678667814,
+     0.7594567539534203,
+     0.7598037873556636,
+     0.7607694933612471,
+     0.7623307292411993,
+     0.7644629831715081,
+     0.7671408492413132
+    ]
+   }
+  },
+  "(1,-1,0)/sqrt2 (perp to s_1)": {
+   "branch 0": {
+    "omega(0)": 0.6666666749203586,
+    "d omega/dk at 0": -2.2204460492503135e-15,
+    "sigma_n(0)": 0.0016281150932980623,
+    "omega(k) tuples": [
+     0.6729852717057218,
+     0.6702296767687802,
+     0.6682530417705561,
+     0.6670636901895975,
+     0.6666666749203586,
+     0.6670636901895973,
+     0.6682530417705553,
+     0.6702296767687804,
+     0.672985271705722
+    ]
+   },
+   "branch 1": {
+    "omega(0)": 0.6670194493109733,
+    "d omega/dk at 0": -2.2204460492503135e-15,
+    "sigma_n(0)": 0.336645872281292,
+    "omega(k) tuples": [
+     0.6733334977826771,
+     0.6705798774960703,
+     0.6686046674149168,
+     0.6674161766532923,
+     0.6670194493109733,
+     0.6674161766532921,
+     0.668604667414916,
+     0.6705798774960705,
+     0.6733334977826773
+    ]
+   },
+   "branch 2": {
+    "omega(0)": 0.7598037873556636,
+    "d omega/dk at 0": -1.1102230246251567e-15,
+    "sigma_n(0)": 5.661726012625411,
+    "omega(k) tuples": [
+     0.7650433237981608,
+     0.7627567115059513,
+     0.76111801201017,
+     0.7601326165343699,
+     0.7598037873556636,
+     0.7601326165343698,
+     0.7611180120101694,
+     0.7627567115059515,
+     0.7650433237981609
+    ]
+   }
+  },
+  "(1,-1,-1)/sqrt3 (along s_2)": {
+   "branch 0": {
+    "omega(0)": 0.6666666749203586,
+    "d omega/dk at 0": -7.64070313408194e-05,
+    "sigma_n(0)": 0.0016281150932980623,
+    "omega(k) tuples": [
+     0.673222519756997,
+     0.6703309895829035,
+     0.66828334065288,
+     0.6670675043820982,
+     0.6666666749203586,
+     0.6670598636789641,
+     0.6682225240760468,
+     0.6701272120938423,
+     0.6727442502662134
+    ]
+   },
+   "branch 1": {
+    "omega(0)": 0.6670194493109733,
+    "d omega/dk at 0": 0.00023948353036429287,
+    "sigma_n(0)": 0.336645872281292,
+    "omega(k) tuples": [
+     0.6735124242390969,
+     0.6706364703119158,
+     0.668604527068498,
+     0.6674044724530996,
+     0.6670194493109733,
+     0.6674284208061361,
+     0.6686067958528519,
+     0.6705270901405034,
+     0.6731595903740022
+    ]
+   },
+   "branch 2": {
+    "omega(0)": 0.7598037873556636,
+    "d omega/dk at 0": -0.004460819955316443,
+    "sigma_n(0)": 5.661726012625411,
+    "omega(k) tuples": [
+     0.766076294936598,
+     0.7634773010803821,
+     0.7615733098313551,
+     0.76035348452606,
+     0.7598037873556636,
+     0.7599074025305284,
+     0.7606451922049301,
+     0.7619961627274365,
+     0.7639379210482603
+    ]
+   }
+  }
+ }
+}

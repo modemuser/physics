@@ -1,0 +1,11 @@
+range of Vp_k: min 1 max 518400 (k>=9: 7..518400); ln-range of the k>=9 part 11.21, of all 13.16
+strictly increasing for k>=8: True ; Vp_k/Vp_{k-1} decreasing for k>=10: True
+  ratio not decreasing at k = []
+Vp_k / [720^2 (k/30)^8] at k=11,20,28: [0.4723, 0.8219, 0.932]
+pairs: 435
+206.768 (mu/e)     tol 1%: pairs found 1 [(11, 20, 207.812)] ; local-density expectation 0.64 (pairs within +-0.5 in ln: 32) ; log-uniform-over-range expectation 0.66
+206.768 (mu/e)     tol 2%: pairs found 1 [(11, 20, 207.812)] ; local-density expectation 1.27 (pairs within +-0.5 in ln: 32) ; log-uniform-over-range expectation 1.31
+16.817 (tau/mu)    tol 1%: pairs found 2 [(13, 18, 16.806), (20, 28, 16.734)] ; local-density expectation 0.92 (pairs within +-0.5 in ln: 46) ; log-uniform-over-range expectation 0.66
+16.817 (tau/mu)    tol 2%: pairs found 4 [(1, 10, 16.5), (13, 18, 16.806), (16, 23, 16.538), (20, 28, 16.734)] ; local-density expectation 1.82 (pairs within +-0.5 in ln: 46) ; log-uniform-over-range expectation 1.31
+3477.2 (tau/e)     tol 1%: pairs found 3 [(6, 21, 3482.143), (9, 21, 3482.143), (11, 28, 3477.6)] ; local-density expectation 0.60 (pairs within +-0.5 in ln: 30) ; log-uniform-over-range expectation 0.66
+3477.2 (tau/e)     tol 2%: pairs found 3 [(6, 21, 3482.143), (9, 21, 3482.143), (11, 28, 3477.6)] ; local-density expectation 1.19 (pairs within +-0.5 in ln: 30) ; log-uniform-over-range expectation 1.31

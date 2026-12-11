@@ -1,0 +1,137 @@
+[ 0.00s] 
+=== A_W15_H6 ===
+[ 0.07s]   |G|=1920, |Z(G)|=1, |G'|=960, |G''|=960, abelian=False, simple=False
+[ 0.09s]   is_solvable=False, is_nilpotent=False
+[ 0.09s]   fix_dim=3, move_dim=5
+[ 0.13s]   Fixed roots: 12 (type A3); Moved-space roots: 40 (type D5)
+[ 0.13s]   Fixed roots overlaps: CA=0, CB=6, gamA=False, alpha2=False
+[ 0.13s]   Moved roots overlaps: CA=0, CB=0, gamA=True, alpha2=False
+[ 0.13s]   240-root orbit sizes: {1: 12, 10: 6, 16: 8, 40: 1}
+[ 0.13s]     orb[12] size= 10 (fix=False, move=False): A={'Q': 2, 'Qbar': 2, 'd^c': 2, 'dbar': 2, 'gluon': 1, 'nu^c/singlet': 1} | B={'leptoquark_3_2': 1, 'matter(-d[-1])': 1, 'matter(-d[-2])': 1, 'matter(-d[-3])': 1, 'matter(d^c[4])': 1, 'matter(u^c[4])': 1, 'other_triplet_or_10_6': 4}
+[ 0.13s]     orb[13] size= 10 (fix=False, move=False): A={'Lbar': 2, 'Q': 2, 'd^c': 2, 'nu^c/singlet': 2, 'ubar(u)': 2} | B={'leptoquark_3_2': 1, 'matter(-d[-1])': 1, 'matter(-d[-2])': 1, 'matter(-d[-3])': 1, 'matter(d^c[4])': 1, 'matter(u^c[4])': 1, 'other_triplet_or_10_6': 4}
+[ 0.13s]     orb[14] size= 10 (fix=False, move=False): A={'Lbar': 2, 'X': 2, 'd^c': 2, 'e^c': 2, 'ubar(u)': 2} | B={'leptoquark_3_2': 1, 'matter(-d[-1])': 1, 'matter(-d[-2])': 1, 'matter(-d[-3])': 1, 'matter(d^c[4])': 1, 'matter(u^c[4])': 1, 'other_triplet_or_10_6': 4}
+[ 0.13s]     orb[15] size= 10 (fix=False, move=False): A={'L': 2, 'X': 2, 'dbar': 2, 'ebar': 2, 'u^c': 2} | B={'leptoquark_3_2': 1, 'matter(-d^c[-4])': 1, 'matter(-u^c[-4])': 1, 'matter(d[1])': 1, 'matter(d[2])': 1, 'matter(d[3])': 1, 'other_triplet_or_10_6': 4}
+[ 0.13s]     orb[16] size= 10 (fix=False, move=False): A={'L': 2, 'Qbar': 2, 'dbar': 2, 'nu^c/singlet': 2, 'u^c': 2} | B={'leptoquark_3_2': 1, 'matter(-d^c[-4])': 1, 'matter(-u^c[-4])': 1, 'matter(d[1])': 1, 'matter(d[2])': 1, 'matter(d[3])': 1, 'other_triplet_or_10_6': 4}
+[ 0.13s]     orb[17] size= 10 (fix=False, move=False): A={'Q': 2, 'Qbar': 2, 'd^c': 2, 'dbar': 2, 'gluon': 1, 'nu^c/singlet': 1} | B={'leptoquark_3_2': 1, 'matter(-d^c[-4])': 1, 'matter(-u^c[-4])': 1, 'matter(d[1])': 1, 'matter(d[2])': 1, 'matter(d[3])': 1, 'other_triplet_or_10_6': 4}
+[ 0.13s]     orb[18] size= 16 (fix=False, move=False): A={'L': 4, 'Qbar': 2, 'X': 2, 'dbar': 3, 'ebar': 1, 'nu^c/singlet': 1, 'u^c': 3} | B={'Higgs_10_6': 6, 'W_boson': 1, 'matter(-e^c[-4])': 1, 'matter(-nu[-4])': 1, 'matter(-nu^c[-4])': 1, 'matter(e[1])': 1, 'matter(e[2])': 1, 'matter(e[3])': 1, 'room_carrier': 3}
+[ 0.13s]     orb[19] size= 16 (fix=False, move=False): A={'Lbar': 4, 'Q': 2, 'X': 2, 'd^c': 3, 'e^c': 1, 'nu^c/singlet': 1, 'ubar(u)': 3} | B={'Higgs_10_6': 6, 'W_boson': 1, 'matter(-e[-1])': 1, 'matter(-e[-2])': 1, 'matter(-e[-3])': 1, 'matter(e^c[4])': 1, 'matter(nu[4])': 1, 'matter(nu^c[4])': 1, 'room_carrier': 3}
+[ 0.13s]     orb[20] size= 16 (fix=False, move=False): A={'L': 4, 'Qbar': 2, 'X': 2, 'dbar': 3, 'ebar': 1, 'nu^c/singlet': 1, 'u^c': 3} | B={'leptoquark_3_2': 1, 'matter(-d[-4])': 1, 'matter(-u[-1])': 1, 'matter(-u[-2])': 1, 'matter(-u[-3])': 1, 'matter(d^c[1])': 1, 'matter(d^c[2])': 1, 'matter(d^c[3])': 1, 'matter(u^c[1])': 1, 'matter(u^c[2])': 1, 'matter(u^c[3])': 1, 'other_triplet_or_10_6': 5}
+[ 0.13s]     orb[21] size= 16 (fix=False, move=False): A={'L': 2, 'Q': 2, 'Qbar': 4, 'd^c': 1, 'dbar': 3, 'gluon': 1, 'nu^c/singlet': 2, 'u^c': 1} | B={'leptoquark_3_2': 1, 'matter(-d[-4])': 1, 'matter(-u[-1])': 1, 'matter(-u[-2])': 1, 'matter(-u[-3])': 1, 'matter(d^c[1])': 1, 'matter(d^c[2])': 1, 'matter(d^c[3])': 1, 'matter(u^c[1])': 1, 'matter(u^c[2])': 1, 'matter(u^c[3])': 1, 'other_triplet_or_10_6': 5}
+[ 0.13s]     orb[22] size= 16 (fix=False, move=False): A={'Lbar': 2, 'Q': 4, 'Qbar': 2, 'd^c': 3, 'dbar': 1, 'gluon': 1, 'nu^c/singlet': 2, 'ubar(u)': 1} | B={'leptoquark_3_2': 1, 'matter(-d[-4])': 1, 'matter(-u[-1])': 1, 'matter(-u[-2])': 1, 'matter(-u[-3])': 1, 'matter(d^c[1])': 1, 'matter(d^c[2])': 1, 'matter(d^c[3])': 1, 'matter(u^c[1])': 1, 'matter(u^c[2])': 1, 'matter(u^c[3])': 1, 'other_triplet_or_10_6': 5}
+[ 0.13s]     orb[23] size= 16 (fix=False, move=False): A={'L': 2, 'Q': 2, 'Qbar': 4, 'd^c': 1, 'dbar': 3, 'gluon': 1, 'nu^c/singlet': 2, 'u^c': 1} | B={'leptoquark_3_2': 1, 'matter(-d^c[-1])': 1, 'matter(-d^c[-2])': 1, 'matter(-d^c[-3])': 1, 'matter(-u^c[-1])': 1, 'matter(-u^c[-2])': 1, 'matter(-u^c[-3])': 1, 'matter(d[4])': 1, 'matter(u[1])': 1, 'matter(u[2])': 1, 'matter(u[3])': 1, 'other_triplet_or_10_6': 5}
+[ 0.13s]     orb[24] size= 16 (fix=False, move=False): A={'Lbar': 2, 'Q': 4, 'Qbar': 2, 'd^c': 3, 'dbar': 1, 'gluon': 1, 'nu^c/singlet': 2, 'ubar(u)': 1} | B={'leptoquark_3_2': 1, 'matter(-d^c[-1])': 1, 'matter(-d^c[-2])': 1, 'matter(-d^c[-3])': 1, 'matter(-u^c[-1])': 1, 'matter(-u^c[-2])': 1, 'matter(-u^c[-3])': 1, 'matter(d[4])': 1, 'matter(u[1])': 1, 'matter(u[2])': 1, 'matter(u[3])': 1, 'other_triplet_or_10_6': 5}
+[ 0.13s]     orb[25] size= 16 (fix=False, move=False): A={'Lbar': 4, 'Q': 2, 'X': 2, 'd^c': 3, 'e^c': 1, 'nu^c/singlet': 1, 'ubar(u)': 3} | B={'leptoquark_3_2': 1, 'matter(-d^c[-1])': 1, 'matter(-d^c[-2])': 1, 'matter(-d^c[-3])': 1, 'matter(-u^c[-1])': 1, 'matter(-u^c[-2])': 1, 'matter(-u^c[-3])': 1, 'matter(d[4])': 1, 'matter(u[1])': 1, 'matter(u[2])': 1, 'matter(u[3])': 1, 'other_triplet_or_10_6': 5}
+[ 0.13s]     orb[26] size= 40 (fix=False, move=True): A={'L': 4, 'Lbar': 4, 'Q': 8, 'Qbar': 8, 'W': 2, 'd^c': 5, 'dbar': 5, 'nu^c/singlet': 2, 'u^c': 1, 'ubar(u)': 1} | B={'Higgs_10_6': 12, 'matter(-e[-4])': 1, 'matter(-e^c[-1])': 1, 'matter(-e^c[-2])': 1, 'matter(-e^c[-3])': 1, 'matter(-nu[-1])': 1, 'matter(-nu[-2])': 1, 'matter(-nu[-3])': 1, 'matter(-nu^c[-1])': 1, 'matter(-nu^c[-2])': 1, 'matter(-nu^c[-3])': 1, 'matter(e[4])': 1, 'matter(e^c[1])': 1, 'matter(e^c[2])': 1, 'matter(e^c[3])': 1, 'matter(nu[1])': 1, 'matter(nu[2])': 1, 'matter(nu[3])': 1, 'matter(nu^c[1])': 1, 'matter(nu^c[2])': 1, 'matter(nu^c[3])': 1, 'other_triplet_or_10_6': 2, 'room_carrier': 6}
+[ 0.13s]   EXPLICIT ISO: explicit isomorphism onto W(D_5) <= O(5) via D_5 simple system (a4=e4-e5, a5=e4+e5, ...) inside moved 5-space, faithful on +-e_1..+-e_5 (order 1920); normal C_2^4 (16) in G_10 (1920), G/N ~= S_5, G'/N ~= A_5.
+[ 0.13s] 
+=== B_H15_W6 ===
+[ 0.20s]   |G|=1920, |Z(G)|=1, |G'|=960, |G''|=960, abelian=False, simple=False
+[ 0.22s]   is_solvable=False, is_nilpotent=False
+[ 0.22s]   fix_dim=3, move_dim=5
+[ 0.25s]   Fixed roots: 12 (type A3); Moved-space roots: 40 (type D5)
+[ 0.25s]   Fixed roots overlaps: CA=6, CB=0, gamA=False, alpha2=False
+[ 0.25s]   Moved roots overlaps: CA=0, CB=0, gamA=False, alpha2=True
+[ 0.25s]   240-root orbit sizes: {1: 12, 10: 6, 16: 8, 40: 1}
+[ 0.25s]     orb[12] size= 10 (fix=False, move=False): A={'Qbar': 5, 'u^c': 5} | B={'gluon': 1, 'matter(-d[-2])': 1, 'matter(-d^c[-2])': 1, 'matter(-u[-2])': 1, 'matter(d[1])': 1, 'matter(d^c[1])': 1, 'matter(u[1])': 1, 'other_triplet_or_10_6': 2, 'room_carrier': 1}
+[ 0.25s]     orb[13] size= 10 (fix=False, move=False): A={'Q': 5, 'ubar(u)': 5} | B={'gluon': 1, 'matter(-d[-1])': 1, 'matter(-d^c[-1])': 1, 'matter(-u[-1])': 1, 'matter(d[2])': 1, 'matter(d^c[2])': 1, 'matter(u[2])': 1, 'other_triplet_or_10_6': 2, 'room_carrier': 1}
+[ 0.25s]     orb[14] size= 10 (fix=False, move=False): A={'Q': 5, 'ubar(u)': 5} | B={'Higgs_10_6': 2, 'leptoquark_3_2': 2, 'matter(-u^c[-1])': 1, 'matter(-u^c[-2])': 1, 'matter(d^c[4])': 1, 'matter(e^c[3])': 1, 'other_triplet_or_10_6': 2}
+[ 0.25s]     orb[15] size= 10 (fix=False, move=False): A={'Qbar': 5, 'u^c': 5} | B={'Higgs_10_6': 2, 'leptoquark_3_2': 2, 'matter(-d^c[-4])': 1, 'matter(-e^c[-3])': 1, 'matter(u^c[1])': 1, 'matter(u^c[2])': 1, 'other_triplet_or_10_6': 2}
+[ 0.25s]     orb[16] size= 10 (fix=False, move=False): A={'Q': 5, 'ubar(u)': 5} | B={'matter(-e[-3])': 1, 'matter(-nu[-3])': 1, 'matter(-u^c[-3])': 1, 'matter(d[4])': 1, 'matter(nu^c[4])': 1, 'matter(u[4])': 1, 'other_triplet_or_10_6': 3, 'room_carrier': 1}
+[ 0.25s]     orb[17] size= 10 (fix=False, move=False): A={'Qbar': 5, 'u^c': 5} | B={'matter(-d[-4])': 1, 'matter(-nu^c[-4])': 1, 'matter(-u[-4])': 1, 'matter(e[3])': 1, 'matter(nu[3])': 1, 'matter(u^c[3])': 1, 'other_triplet_or_10_6': 3, 'room_carrier': 1}
+[ 0.25s]     orb[18] size= 16 (fix=False, move=False): A={'Q': 5, 'X': 1, 'dbar': 10} | B={'Higgs_10_6': 2, 'gluon': 1, 'matter(-d[-3])': 1, 'matter(-d^c[-2])': 1, 'matter(-d^c[-3])': 1, 'matter(-u[-3])': 1, 'matter(d[1])': 1, 'matter(nu^c[1])': 1, 'matter(u[1])': 1, 'matter(u^c[4])': 1, 'other_triplet_or_10_6': 4, 'room_carrier': 1}
+[ 0.25s]     orb[19] size= 16 (fix=False, move=False): A={'Qbar': 5, 'X': 1, 'd^c': 10} | B={'Higgs_10_6': 2, 'gluon': 1, 'matter(-d[-1])': 1, 'matter(-nu^c[-1])': 1, 'matter(-u[-1])': 1, 'matter(-u^c[-4])': 1, 'matter(d[3])': 1, 'matter(d^c[2])': 1, 'matter(d^c[3])': 1, 'matter(u[3])': 1, 'other_triplet_or_10_6': 4, 'room_carrier': 1}
+[ 0.25s]     orb[20] size= 16 (fix=False, move=False): A={'Q': 5, 'X': 1, 'dbar': 10} | B={'Higgs_10_6': 2, 'gluon': 1, 'matter(-d[-2])': 1, 'matter(-nu^c[-2])': 1, 'matter(-u[-2])': 1, 'matter(-u^c[-4])': 1, 'matter(d[3])': 1, 'matter(d^c[1])': 1, 'matter(d^c[3])': 1, 'matter(u[3])': 1, 'other_triplet_or_10_6': 4, 'room_carrier': 1}
+[ 0.25s]     orb[21] size= 16 (fix=False, move=False): A={'Qbar': 5, 'X': 1, 'd^c': 10} | B={'Higgs_10_6': 2, 'gluon': 1, 'matter(-d[-3])': 1, 'matter(-d^c[-1])': 1, 'matter(-d^c[-3])': 1, 'matter(-u[-3])': 1, 'matter(d[2])': 1, 'matter(nu^c[2])': 1, 'matter(u[2])': 1, 'matter(u^c[4])': 1, 'other_triplet_or_10_6': 4, 'room_carrier': 1}
+[ 0.25s]     orb[22] size= 16 (fix=False, move=False): A={'Qbar': 5, 'X': 1, 'd^c': 10} | B={'Higgs_10_6': 2, 'leptoquark_3_2': 2, 'matter(-e[-2])': 1, 'matter(-nu[-2])': 1, 'matter(-u^c[-2])': 1, 'matter(-u^c[-3])': 1, 'matter(d[4])': 1, 'matter(d^c[4])': 1, 'matter(e^c[1])': 1, 'matter(u[4])': 1, 'other_triplet_or_10_6': 3, 'room_carrier': 1}
+[ 0.25s]     orb[23] size= 16 (fix=False, move=False): A={'Lbar': 10, 'W': 1, 'e^c': 5} | B={'Higgs_10_6': 2, 'leptoquark_3_2': 2, 'matter(-e[-1])': 1, 'matter(-nu[-1])': 1, 'matter(-u^c[-1])': 1, 'matter(-u^c[-3])': 1, 'matter(d[4])': 1, 'matter(d^c[4])': 1, 'matter(e^c[2])': 1, 'matter(u[4])': 1, 'other_triplet_or_10_6': 3, 'room_carrier': 1}
+[ 0.25s]     orb[24] size= 16 (fix=False, move=False): A={'L': 10, 'W': 1, 'ebar': 5} | B={'Higgs_10_6': 2, 'leptoquark_3_2': 2, 'matter(-d[-4])': 1, 'matter(-d^c[-4])': 1, 'matter(-e^c[-2])': 1, 'matter(-u[-4])': 1, 'matter(e[1])': 1, 'matter(nu[1])': 1, 'matter(u^c[1])': 1, 'matter(u^c[3])': 1, 'other_triplet_or_10_6': 3, 'room_carrier': 1}
+[ 0.25s]     orb[25] size= 16 (fix=False, move=False): A={'Q': 5, 'X': 1, 'dbar': 10} | B={'Higgs_10_6': 2, 'leptoquark_3_2': 2, 'matter(-d[-4])': 1, 'matter(-d^c[-4])': 1, 'matter(-e^c[-1])': 1, 'matter(-u[-4])': 1, 'matter(e[2])': 1, 'matter(nu[2])': 1, 'matter(u^c[2])': 1, 'matter(u^c[3])': 1, 'other_triplet_or_10_6': 3, 'room_carrier': 1}
+[ 0.25s]     orb[26] size= 40 (fix=False, move=True): A={'L': 10, 'Lbar': 10, 'nu^c/singlet': 20} | B={'Higgs_10_6': 4, 'W_boson': 2, 'matter(-d[-1])': 1, 'matter(-d[-2])': 1, 'matter(-d[-3])': 1, 'matter(-d^c[-1])': 1, 'matter(-d^c[-2])': 1, 'matter(-e[-4])': 1, 'matter(-nu[-4])': 1, 'matter(-nu^c[-3])': 1, 'matter(-u[-1])': 1, 'matter(-u[-2])': 1, 'matter(-u[-3])': 1, 'matter(-u^c[-4])': 1, 'matter(d[1])': 1, 'matter(d[2])': 1, 'matter(d[3])': 1, 'matter(d^c[1])': 1, 'matter(d^c[2])': 1, 'matter(e[4])': 1, 'matter(nu[4])': 1, 'matter(nu^c[3])': 1, 'matter(u[1])': 1, 'matter(u[2])': 1, 'matter(u[3])': 1, 'matter(u^c[4])': 1, 'other_triplet_or_10_6': 10}
+[ 0.26s]   EXPLICIT ISO: explicit isomorphism onto W(D_5) <= O(5) via D_5 simple system (a4=e4-e5, a5=e4+e5, ...) inside moved 5-space, faithful on +-e_1..+-e_5 (order 1920); normal C_2^4 (16) in G_10 (1920), G/N ~= S_5, G'/N ~= A_5.
+[ 0.26s] 
+=== A_W10_H6 ===
+[ 2.91s]   conjugacy classes count=20, normal closures of nontrivial classes=[25920]
+[ 2.91s]   |G|=25920, |Z(G)|=1, |G'|=25920, |G''|=25920, abelian=False, simple=True
+[ 2.91s]   fix_dim=2, move_dim=6
+[ 2.94s]   Fixed roots: 6 (type A2); Moved-space roots: 72 (type E6)
+[ 2.94s]   Fixed roots overlaps: CA=0, CB=0, gamA=False, alpha2=True
+[ 2.94s]   Moved roots overlaps: CA=6, CB=2, gamA=False, alpha2=False
+[ 2.94s]   240-root orbit sizes: {1: 6, 27: 6, 72: 1}
+[ 2.94s]     orb[0] size=  1 (fix=True, move=False): A={'L': 1} | B={'W_boson': 1}
+[ 2.94s]     orb[1] size=  1 (fix=True, move=False): A={'Lbar': 1} | B={'W_boson': 1}
+[ 2.94s]     orb[2] size=  1 (fix=True, move=False): A={'Lbar': 1} | B={'matter(d[4])': 1}
+[ 2.94s]     orb[3] size=  1 (fix=True, move=False): A={'e^c': 1} | B={'matter(u[4])': 1}
+[ 2.94s]     orb[4] size=  1 (fix=True, move=False): A={'ebar': 1} | B={'matter(-u[-4])': 1}
+[ 2.94s]     orb[5] size=  1 (fix=True, move=False): A={'L': 1} | B={'matter(-d[-4])': 1}
+[ 2.94s]     orb[6] size= 27 (fix=False, move=False): A={'L': 5, 'Qbar': 3, 'X': 3, 'dbar': 6, 'ebar': 2, 'nu^c/singlet': 2, 'u^c': 6} | B={'gluon': 2, 'matter(-d^c[-4])': 2, 'matter(-e^c[-4])': 1, 'matter(-nu^c[-4])': 1, 'matter(-u^c[-4])': 2, 'matter(d^c[1])': 1, 'matter(d^c[2])': 1, 'matter(d^c[3])': 1, 'matter(u^c[1])': 1, 'matter(u^c[2])': 1, 'matter(u^c[3])': 1, 'other_triplet_or_10_6': 10, 'room_carrier': 3}
+[ 2.94s]     orb[7] size= 27 (fix=False, move=False): A={'Lbar': 5, 'Q': 3, 'X': 3, 'd^c': 6, 'e^c': 2, 'nu^c/singlet': 2, 'ubar(u)': 6} | B={'gluon': 2, 'matter(-d^c[-1])': 1, 'matter(-d^c[-2])': 1, 'matter(-d^c[-3])': 1, 'matter(-u^c[-1])': 1, 'matter(-u^c[-2])': 1, 'matter(-u^c[-3])': 1, 'matter(d^c[4])': 2, 'matter(e^c[4])': 1, 'matter(nu^c[4])': 1, 'matter(u^c[4])': 2, 'other_triplet_or_10_6': 10, 'room_carrier': 3}
+[ 2.94s]     orb[8] size= 27 (fix=False, move=False): A={'L': 5, 'Qbar': 3, 'X': 3, 'dbar': 6, 'ebar': 2, 'nu^c/singlet': 2, 'u^c': 6} | B={'Higgs_10_6': 6, 'leptoquark_3_2': 3, 'matter(-nu[-4])': 1, 'matter(-u[-1])': 1, 'matter(-u[-2])': 1, 'matter(-u[-3])': 1, 'matter(-u[-4])': 2, 'matter(d[1])': 2, 'matter(d[2])': 2, 'matter(d[3])': 2, 'matter(e[1])': 1, 'matter(e[2])': 1, 'matter(e[3])': 1, 'other_triplet_or_10_6': 3}
+[ 2.94s]     orb[9] size= 27 (fix=False, move=False): A={'L': 2, 'Lbar': 2, 'Q': 6, 'Qbar': 6, 'W': 1, 'd^c': 3, 'dbar': 3, 'nu^c/singlet': 4} | B={'Higgs_10_6': 6, 'leptoquark_3_2': 3, 'matter(-d[-1])': 1, 'matter(-d[-2])': 1, 'matter(-d[-3])': 1, 'matter(-d[-4])': 2, 'matter(-e[-4])': 1, 'matter(nu[1])': 1, 'matter(nu[2])': 1, 'matter(nu[3])': 1, 'matter(u[1])': 2, 'matter(u[2])': 2, 'matter(u[3])': 2, 'other_triplet_or_10_6': 3}
+[ 2.94s]     orb[10] size= 27 (fix=False, move=False): A={'L': 2, 'Lbar': 2, 'Q': 6, 'Qbar': 6, 'W': 1, 'd^c': 3, 'dbar': 3, 'nu^c/singlet': 4} | B={'Higgs_10_6': 6, 'leptoquark_3_2': 3, 'matter(-nu[-1])': 1, 'matter(-nu[-2])': 1, 'matter(-nu[-3])': 1, 'matter(-u[-1])': 2, 'matter(-u[-2])': 2, 'matter(-u[-3])': 2, 'matter(d[1])': 1, 'matter(d[2])': 1, 'matter(d[3])': 1, 'matter(d[4])': 2, 'matter(e[4])': 1, 'other_triplet_or_10_6': 3}
+[ 2.94s]     orb[11] size= 27 (fix=False, move=False): A={'Lbar': 5, 'Q': 3, 'X': 3, 'd^c': 6, 'e^c': 2, 'nu^c/singlet': 2, 'ubar(u)': 6} | B={'Higgs_10_6': 6, 'leptoquark_3_2': 3, 'matter(-d[-1])': 2, 'matter(-d[-2])': 2, 'matter(-d[-3])': 2, 'matter(-e[-1])': 1, 'matter(-e[-2])': 1, 'matter(-e[-3])': 1, 'matter(nu[4])': 1, 'matter(u[1])': 1, 'matter(u[2])': 1, 'matter(u[3])': 1, 'matter(u[4])': 2, 'other_triplet_or_10_6': 3}
+[ 2.94s]     orb[12] size= 72 (fix=False, move=True): A={'L': 4, 'Lbar': 4, 'Q': 12, 'Qbar': 12, 'd^c': 12, 'dbar': 12, 'gluon': 6, 'nu^c/singlet': 4, 'u^c': 3, 'ubar(u)': 3} | B={'gluon': 2, 'matter(-d^c[-1])': 2, 'matter(-d^c[-2])': 2, 'matter(-d^c[-3])': 2, 'matter(-d^c[-4])': 1, 'matter(-e^c[-1])': 1, 'matter(-e^c[-2])': 1, 'matter(-e^c[-3])': 1, 'matter(-nu^c[-1])': 1, 'matter(-nu^c[-2])': 1, 'matter(-nu^c[-3])': 1, 'matter(-u^c[-1])': 2, 'matter(-u^c[-2])': 2, 'matter(-u^c[-3])': 2, 'matter(-u^c[-4])': 1, 'matter(d^c[1])': 2, 'matter(d^c[2])': 2, 'matter(d^c[3])': 2, 'matter(d^c[4])': 1, 'matter(e^c[1])': 1, 'matter(e^c[2])': 1, 'matter(e^c[3])': 1, 'matter(nu^c[1])': 1, 'matter(nu^c[2])': 1, 'matter(nu^c[3])': 1, 'matter(u^c[1])': 2, 'matter(u^c[2])': 2, 'matter(u^c[3])': 2, 'matter(u^c[4])': 1, 'other_triplet_or_10_6': 24, 'room_carrier': 6}
+[ 2.96s]   EXPLICIT ISO: G72 == W(E_6)^+ exact match? True (|W(E_6)|=51840, |W(E_6)^+|=25920, simple=True).
+[ 2.97s] 
+=== B_H10_W6 ===
+[ 5.62s]   conjugacy classes count=20, normal closures of nontrivial classes=[25920]
+[ 5.62s]   |G|=25920, |Z(G)|=1, |G'|=25920, |G''|=25920, abelian=False, simple=True
+[ 5.62s]   fix_dim=2, move_dim=6
+[ 5.64s]   Fixed roots: 6 (type A2); Moved-space roots: 72 (type E6)
+[ 5.64s]   Fixed roots overlaps: CA=0, CB=0, gamA=True, alpha2=False
+[ 5.64s]   Moved roots overlaps: CA=2, CB=6, gamA=False, alpha2=False
+[ 5.64s]   240-root orbit sizes: {1: 6, 27: 6, 72: 1}
+[ 5.64s]     orb[0] size=  1 (fix=True, move=False): A={'X': 1} | B={'matter(-e[-2])': 1}
+[ 5.64s]     orb[1] size=  1 (fix=True, move=False): A={'X': 1} | B={'matter(e[2])': 1}
+[ 5.64s]     orb[2] size=  1 (fix=True, move=False): A={'X': 1} | B={'matter(e^c[4])': 1}
+[ 5.64s]     orb[3] size=  1 (fix=True, move=False): A={'W': 1} | B={'Higgs_10_6': 1}
+[ 5.64s]     orb[4] size=  1 (fix=True, move=False): A={'W': 1} | B={'Higgs_10_6': 1}
+[ 5.64s]     orb[5] size=  1 (fix=True, move=False): A={'X': 1} | B={'matter(-e^c[-4])': 1}
+[ 5.64s]     orb[6] size= 27 (fix=False, move=False): A={'L': 10, 'Q': 5, 'Qbar': 10, 'X': 2} | B={'Higgs_10_6': 3, 'W_boson': 1, 'matter(-nu^c[-1])': 1, 'matter(-nu^c[-3])': 1, 'matter(-u[-1])': 3, 'matter(-u[-3])': 3, 'matter(d[2])': 3, 'matter(d^c[2])': 3, 'matter(e[4])': 1, 'other_triplet_or_10_6': 6, 'room_carrier': 2}
+[ 5.64s]     orb[7] size= 27 (fix=False, move=False): A={'Lbar': 10, 'Q': 10, 'Qbar': 5, 'X': 2} | B={'Higgs_10_6': 3, 'W_boson': 1, 'matter(-d[-2])': 3, 'matter(-d^c[-2])': 3, 'matter(-e[-4])': 1, 'matter(nu^c[1])': 1, 'matter(nu^c[3])': 1, 'matter(u[1])': 3, 'matter(u[3])': 3, 'other_triplet_or_10_6': 6, 'room_carrier': 2}
+[ 5.64s]     orb[8] size= 27 (fix=False, move=False): A={'Lbar': 10, 'Q': 10, 'Qbar': 5, 'X': 2} | B={'Higgs_10_6': 3, 'leptoquark_3_2': 3, 'matter(-nu[-1])': 1, 'matter(-nu[-3])': 1, 'matter(-u^c[-1])': 3, 'matter(-u^c[-3])': 3, 'matter(d[4])': 3, 'matter(d^c[4])': 3, 'matter(e^c[2])': 1, 'other_triplet_or_10_6': 4, 'room_carrier': 2}
+[ 5.64s]     orb[9] size= 27 (fix=False, move=False): A={'d^c': 10, 'e^c': 5, 'gluon': 2, 'ubar(u)': 10} | B={'Higgs_10_6': 2, 'leptoquark_3_2': 3, 'matter(-e[-1])': 1, 'matter(-e[-3])': 1, 'matter(-nu[-2])': 1, 'matter(-u^c[-2])': 3, 'matter(e^c[1])': 1, 'matter(e^c[3])': 1, 'matter(nu^c[4])': 1, 'matter(u[4])': 3, 'other_triplet_or_10_6': 9, 'room_carrier': 1}
+[ 5.64s]     orb[10] size= 27 (fix=False, move=False): A={'dbar': 10, 'ebar': 5, 'gluon': 2, 'u^c': 10} | B={'Higgs_10_6': 2, 'leptoquark_3_2': 3, 'matter(-e^c[-1])': 1, 'matter(-e^c[-3])': 1, 'matter(-nu^c[-4])': 1, 'matter(-u[-4])': 3, 'matter(e[1])': 1, 'matter(e[3])': 1, 'matter(nu[2])': 1, 'matter(u^c[2])': 3, 'other_triplet_or_10_6': 9, 'room_carrier': 1}
+[ 5.64s]     orb[11] size= 27 (fix=False, move=False): A={'L': 10, 'Q': 5, 'Qbar': 10, 'X': 2} | B={'Higgs_10_6': 3, 'leptoquark_3_2': 3, 'matter(-d[-4])': 3, 'matter(-d^c[-4])': 3, 'matter(-e^c[-2])': 1, 'matter(nu[1])': 1, 'matter(nu[3])': 1, 'matter(u^c[1])': 3, 'matter(u^c[3])': 3, 'other_triplet_or_10_6': 4, 'room_carrier': 2}
+[ 5.64s]     orb[12] size= 72 (fix=False, move=True): A={'d^c': 20, 'dbar': 20, 'gluon': 2, 'nu^c/singlet': 20, 'u^c': 5, 'ubar(u)': 5} | B={'Higgs_10_6': 6, 'gluon': 6, 'matter(-d[-1])': 3, 'matter(-d[-3])': 3, 'matter(-d^c[-1])': 3, 'matter(-d^c[-3])': 3, 'matter(-nu[-4])': 1, 'matter(-nu^c[-2])': 1, 'matter(-u[-2])': 3, 'matter(-u^c[-4])': 3, 'matter(d[1])': 3, 'matter(d[3])': 3, 'matter(d^c[1])': 3, 'matter(d^c[3])': 3, 'matter(nu[4])': 1, 'matter(nu^c[2])': 1, 'matter(u[2])': 3, 'matter(u^c[4])': 3, 'other_triplet_or_10_6': 18, 'room_carrier': 2}
+[ 5.66s]   EXPLICIT ISO: G72 == W(E_6)^+ exact match? True (|W(E_6)|=51840, |W(E_6)^+|=25920, simple=True).
+[ 5.67s] 
+=== A_W15_H10 ===
+[ 5.68s]   |G|=6, |Z(G)|=6, |G'|=1, |G''|=1, abelian=True, simple=False
+[ 5.68s]   is_solvable=True, is_nilpotent=True
+[ 5.68s]   fix_dim=5, move_dim=3
+[ 5.71s]   Fixed roots: 30 (type A5); Moved-space roots: 8 (type A1 + A2)
+[ 5.71s]   Fixed roots overlaps: CA=0, CB=0, gamA=False, alpha2=False
+[ 5.71s]   Moved roots overlaps: CA=0, CB=6, gamA=True, alpha2=False
+[ 5.72s]   240-root orbit sizes: {1: 30, 2: 21, 3: 32, 6: 12}
+[ 5.72s]   EXPLICIT GEN C_6: x = A * B has order 6; x^3 == A, x^4 == B; G == <x> (True).
+[ 5.72s] 
+=== B_H15_W10 ===
+[ 5.72s]   |G|=6, |Z(G)|=6, |G'|=1, |G''|=1, abelian=True, simple=False
+[ 5.72s]   is_solvable=True, is_nilpotent=True
+[ 5.72s]   fix_dim=5, move_dim=3
+[ 5.76s]   Fixed roots: 30 (type A5); Moved-space roots: 8 (type A1 + A2)
+[ 5.76s]   Fixed roots overlaps: CA=0, CB=0, gamA=False, alpha2=False
+[ 5.76s]   Moved roots overlaps: CA=6, CB=0, gamA=False, alpha2=True
+[ 5.76s]   240-root orbit sizes: {1: 30, 2: 21, 3: 32, 6: 12}
+[ 5.76s]   EXPLICIT GEN C_6: x = A * B has order 6; x^3 == A, x^4 == B; G == <x> (True).
+[ 5.76s] 
+=== Conjugacy between Reading A and Reading B subsystems under g_8 ===
+[ 5.83s]   <W^10, H^6> fixed A_2 roots count = 6; <H^10, W^6> fixed A_2 = 6
+[ 5.83s]   Does g_8(A2_A) == A2_B? False (overlap: 0)
+[ 5.83s]   Check inner products between A2_A and CA / CB / gamma / alpha_2:
+[ 5.83s]     A2(W10,H6): <., gamA>={0: 2, 1: 2, -1: 2}, <., alpha2>={-1: 2, -2: 1, 2: 1, 1: 2}, overlap CA=0, CB=0, W^10-stable=True, H^10-stable=False
+[ 5.83s]     A2(H10,W6): <., gamA>={1: 2, -1: 2, -2: 1, 2: 1}, <., alpha2>={0: 2, 1: 2, -1: 2}, overlap CA=0, CB=0, W^10-stable=False, H^10-stable=True
+[ 5.83s]   Roots of A2(W10,H6):
+[ 5.83s]     idx=  2 r=[0, -1, 0, 0, 0, 0, 0, 0] | A=L              | B=W_boson
+[ 5.83s]     idx=  3 r=[0, 1, 0, 0, 0, 0, 0, 0] | A=Lbar           | B=W_boson
+[ 5.83s]     idx=139 r=[-1, -3, -3, -5, -4, -3, -2, -1] | A=Lbar           | B=matter(d[4])
+[ 5.83s]     idx=140 r=[-1, -2, -3, -5, -4, -3, -2, -1] | A=e^c            | B=matter(u[4])
+[ 5.83s]     idx=225 r=[1, 2, 3, 5, 4, 3, 2, 1] | A=ebar           | B=matter(-u[-4])
+[ 5.83s]     idx=226 r=[1, 3, 3, 5, 4, 3, 2, 1] | A=L              | B=matter(-d[-4])
+[ 5.83s]   Roots of A2(H10,W6):
+[ 5.83s]     idx= 80 r=[-1, -1, -2, -3, -2, -1, -1, 0] | A=X              | B=matter(-e[-2])
+[ 5.83s]     idx=117 r=[1, 1, 2, 3, 2, 1, 1, 0] | A=X              | B=matter(e[2])
+[ 5.83s]     idx=130 r=[-2, -3, -4, -6, -4, -3, -2, -1] | A=X              | B=matter(e^c[4])
+[ 5.83s]     idx=153 r=[-1, -2, -2, -3, -2, -2, -1, -1] | A=W              | B=Higgs_10_6
+[ 5.83s]     idx=212 r=[1, 2, 2, 3, 2, 2, 1, 1] | A=W              | B=Higgs_10_6
+[ 5.83s]     idx=235 r=[2, 3, 4, 6, 4, 3, 2, 1] | A=X              | B=matter(-e^c[-4])

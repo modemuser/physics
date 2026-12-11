@@ -1,0 +1,27 @@
+{
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-06",
+  "kind": "result",
+  "rung": "The turn above E8",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "open_class": "lead",
+  "weight": "major",
+  "runs": [
+    2017
+  ],
+  "see": [
+    "CRY-1775",
+    "CRY-1769",
+    "CRY-1768",
+    "CRY-1773",
+    "CRY-1759",
+    "CRY-1633",
+    "CRY-975"
+  ],
+  "title": "On multi-clock overlap storeys (E21, E29, E54, E61, E69), E9 sub-clocks project orthogonally onto W's eigenspaces (keeping a Phi_3 tick quark-lepton gap) while Phi_8, Phi_12, Phi_18 interfere without separating copies 1..4",
+  "statement": "Machine side and E8 (a probe). Computed exactly (run 2017; sympy integer matrices, Rationals, Z[x], DomainMatrix over QQ, sqrt(5) via phi^2 = phi + 1; 70-dps mpmath only for display; standard and bipartite orders; both old_label and tick_frame_label; not Lean). Objects: exact C_N-orthogonal pocket projectors Pi_m on E21 (Phi_2*Phi_3*Phi_8), E29 (Phi_2*Phi_5*Phi_8), E54 (Phi_3*Phi_5*Phi_12), E61 (Phi_2*Phi_8*Phi_18), and E69 (Phi_2*Phi_3*Phi_5*Phi_8); literal coordinate slices Pi_m[:8,:8] and Q_{N,m} = (c_N Pi_m)[:8,:8]; and C_N-orthogonal E8 projections F_{N,m} = (C_N Pi_m)[:8,:8], Pi~_{N,m} = C_8^-1 F_{N,m}, and Q~_{N,m} = C_8^-1 (C_N c_N Pi_m)[:8,:8]; evaluated on all 240 roots. STRUCTURE. (1) In Q^N all coexisting pockets satisfy Pi_{m1} Pi_{m2} = 0, and none vanishes on node 9 (so literal [:8,:8] slices differ from Pi~_{N,m}). (2) Under C_N-orthogonal E8 projection, the E9 sub-clocks project strictly inside the mutually C_8-orthogonal eigenspaces of E9's tick W: Pi~_{N,2} = (8/(N-1)) Pi_2^(W), Pi~_{N,3} = (9/N) Pi_3^(W), and Pi~_{N,5} commutes with W on im(Pi_5^(W)) with eigenvalues ((2j+3)+(j-1)phi)/(j^2+3j+1) and ((3j+2)-(j-1)phi)/(j^2+3j+1) for N = 4 + 5j. Hence all pairs among {Phi_2, Phi_3, Phi_5} stay strictly orthogonal and commuting in Pi~_{N,m} and Q~_{N,m} (Tr = 0, commutator = 0 at E21, E29, E54, E69). (3) Every pair involving a higher clock (Phi_8, Phi_12, Phi_18) interferes non-trivially in E8 with positive Gram overlap and non-zero commutators, identical in standard and bipartite orders: e.g. Tr(Pi~_1 Pi~_2) and ||[Q~_1, Q~_2]||_{HS,C8}^2 equal 6/85 & 206/7225 (E21: 2,8), 32/119 & 1740/14161 (E21: 3,8), 524/1271 & 117212/1615441 (E29: 5,8), 2026/15851 & 1210558/251254201 (E54: 5,12), 66148/384429 & 531874540/147785656041 (E61: 8,18), 152/1771 & 199876/59592379 (E69: 5,8). Full-patch sums reach rank 7 at E21 and rank 8 at E29, E54, E61, E69 with 0 blind roots. (4) Across all 240 roots, no single or pairwise operator cleanly separates old copies 1..4 into disjoint bands or separates old quarks from leptons; copy 4 separates in mean on Phi_8, Phi_12, Phi_18. In tick_frame_label (standard order), Phi_3 (at E21, E54, E69) kills all leptons (0) and gives constant nonzero values (2/7, 1/9, 2/23) on all quarks, preserved by (2,3) sums, while all five e^c places (1,2,3,4,X) share one value under every single pocket and total sum. Failed predictions: (i) E9-clock pairs (2,3), (2,5), (3,5) did NOT interfere under Pi~_{N,m} (whereas literal (2,18) slice at E61 unexpectedly vanished); (ii) literal-slice commutator HS norms ||[Q_{N,m1}, Q_{N,m2}]||_{HS,C8}^2 and Frobenius norms failed standard/bipartite invariance; (iii) Phi_3 in tick_frame_label (standard) kept an exact quark-lepton gap. READING: Multi-clock overlap patches split into an orthogonal E9-modem core (colour/weak) plus interfering higher-clock sectors (Phi_8, Phi_12, Phi_18). NOT shown: Lean proofs; E79 and E349; projections back onto E12's four null links.",
+  "open": "Lead: project E21, E29, E69, and the final 4-clock patch E349 (Phi_2*Phi_5*Phi_8*Phi_18) onto E12's four null links n_1..n_4 to test whether higher-clock interference creates new link-frame gaps or mixed-period DFT modes. Not Lean."
+}

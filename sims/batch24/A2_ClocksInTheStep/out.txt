@@ -1,0 +1,195 @@
+lean_files: 53, spine_paper_files: 16, registry_records: 119
+
+=== LEAN FILES ===
+  Mixed/Gravity/CircularOrbitsFromTheMotion.lean (1 lines): 71: open Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/EhrenfestWithField.lean (1 lines): 59: open Physics.Storeys.TwoRulesGiveSchwarzschild (N)
+  Mixed/Gravity/EinsteinAtRestWithSource.lean (2 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/EquivalenceEveryPath.lean (1 lines): 42: open Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/GeodesicOnAnInterval.lean (3 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/GravityPremisesOnTheTower.lean (2 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/NewtonsForceFromTheStress.lean (1 lines): 42: open Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/CowOnTheTowerPair.lean (1 lines): 49: open Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/EinsteinAtRestFromTheShares.lean (4 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Physics/Gravity/EinsteinFirstOrderFromTheShares.lean (2 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Physics/Gravity/EpicyclicPrecessionFromTheShares.lean (4 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/EquivalenceOnTheTowerPair.lean (2 lines): 47: (`GravityPremisesOnTheTower` and `TwoRulesGiveSchwarzschild` NOT-shown lists);
+  Physics/Gravity/FresnelDragFromTheBoost.lean (69 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Physics/Gravity/GeodesicFromTheShares.lean (5 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Physics/Gravity/PerihelionFromTheShares.lean (5 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/RadialHarmonicOnTheShares.lean (4 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Thermo/VeryDarkNotBlack.lean (3 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Physics/Thermo/VeryDarkBridge.lean (4 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Thermo/VeryDarkNotBlack.lean (4 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Physics/Gravity/TwoMassesOfABody.lean (5 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Physics/Thermo/VeryDarkBridge.lean (4 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Thermo/VeryDarkNotBlack.lean (4 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Physics/Gravity/ShellsOfTheLimit.lean (1 lines): 13: (identical to `Physics.Storeys.TwoRulesGiveSchwarzschild`).
+  Mixed/SpaceTime/EhrenfestManyTicks.lean (3 lines): 83: open Physics.Storeys.TwoRulesGiveSchwarzschild (N)
+  Mixed/Gravity/EinsteinFirstOrderTied.lean (2 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/EquivalenceUniquePath.lean (1 lines): 62: open Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/GeodesicWithAngles.lean (4 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/LightBendingFromTheRay.lean (5 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/PhotonSphereAndLastOrbit.lean (4 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/StressOfTwoBodiesAtRest.lean (2 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/SurfaceGravityFromTheShares.lean (5 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/TolmanOnTheShares.lean (4 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/WeightEqualsInertia.lean (3 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Counts/TheHinge.lean (1 lines): 35: `Storeys.TwoRulesGiveSchwarzschild`, `Attach.Batch3.CoilReturnsOneFrameOn`,
+  Physics/Counts/TheSquareDoublesTheAngle.lean (1 lines): 24: (`(tau, u) = (Im a^2, -Re a^2)`), clock `N`, and ruler `psi^2` as squares of `amp h`.
+  Physics/Gravity/TheTwoRulesOnTheHinge.lean (16 lines): 8: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Physics/Gravity/TheTwoRulesAreAtAPoint.lean (12 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/NewtonsForceUnequalMasses.lean (1 lines): 36: open Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/ReissnerNordstromAtRest.lean (1 lines): 65: open Physics.Storeys.TwoRulesGiveSchwarzschild
+  Physics/Masses/MassRatiosOwnSteps.lean (2 lines): 4: /-! **Rests on:** TOWER, MATH. (Names: `PREMISES.md`.) The clock rule `N(Φ) = α/ω`, Lorentz factor
+  Physics/Gravity/RulerClockFromTwoRules.lean (6 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/Gravity/TwoBodyChargedAtRest.lean (1 lines): 51: open Physics.Storeys.TwoRulesGiveSchwarzschild
+  Mixed/SpaceTime/StableOrbitsOnlyAtThree.lean (1 lines): 13: * Clock `N = (1 - u)/(1 + u)` and ruler `ψ = 1 + u` (`TwoRulesGiveSchwarzschild`), harmonic profile
+  Mixed/Gravity/WalkMovesByTowerH.lean (3 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  TopDown/Body/WeightInertiaUnique.lean (3 lines): 55: namespace Physics.WeightInertiaUnique
+  TopDown/Chi/PairHop.lean (1 lines): 69: /-- **A wait that is alike for ticks and bits keeps the shares.** -/
+  TopDown/Einstein/FresnelDragging.lean (2 lines): 25: Fresnel's dragging from waiting at bits that move (run 1172). A thing goes one cell a tick and
+  Physics/SpaceTime/E11E12ShiftAndDynamicalOrbifoldLeptogenesis.lean (1 lines): 676: `N = 1 - alpha U`, isotropic spatial metric `g_{ij} = psi^4 delta_{ij}` (`e^i = psi^2 dx^i`,
+  Physics/Gravity/GravityTests.lean (3 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Physics/Gravity/MatterWaveInGravity.lean (3 lines): 5: `N = α/ω` of `TwoRulesGiveSchwarzschild`), and the three premises of `ThreeFamiliesOneClock`
+  Physics/Masses/ThreeFamiliesOneClock.lean (10 lines): 2: import Physics.Storeys.TwoRulesGiveSchwarzschild
+  Physics/Gravity/TwoRulesGiveSchwarzschild.lean (2 lines): 30: namespace Physics.Storeys.TwoRulesGiveSchwarzschild
+  Reached/HorizonInversionAndLatticeTurnaround.lean (1 lines): 58: `(256/3125) * psi^5 - (psi - 1) = (4 * psi - 5)^2 * (16 * psi^3 + 40 * psi^2 + 75 * psi + 125) / 3125`,
+
+=== SPINE / PAPER ===
+  spine/_gravity-the-two-counts-as-clock-and-ruler.md (1 lines): 1: This chapter closes the arc opened in the chapter on the two counts. There the two shares gave two combinations, the quotient $N = \alpha/\omega = (1 - u)/(1 + u)$ and the square $
+  spine/bridges-to-gravity.md (2 lines): 5: Along one line, the walk's mass shell is $\cos w = \cos m \cos q$, with $m$ the mass angle (the phase per step of a walker at rest), $q$ the momentum and $w$ the phase per step. Tw
+  spine/charged-body.md (3 lines): 29: $$\psi^2 = (1 + u)^2 - \tau^2, \qquad N\psi^2 = 1 - u^2 + \tau^2, \qquad A_t = \frac{2\tau}{\psi^2} .$$
+  spine/dark-holes.md (3 lines): 9: where $\alpha = 0$, $\psi^2 = 4$ and the coordinate speed of light is nought [CRY-739, CRY-651]. On a place of whole counts, $Q$ ticks carrying a bit out of $B \ge 2$, $N = (B - Q)
+  spine/newtons-force.md (2 lines): 17: The denominator is removed by a weight. Since $N\psi^2 = 1 - u^2$, which is the identity $N L = 4\alpha\omega$ of the chapter on the two counts, the spread,
+  spine/predictions-conditional.md (1 lines): 17: Reading: the clock $N$ (the lapse) slows the whole step of the walk at a place, and the momentum is counted per place. Both are put in [CRY-776]. Along a line this is a theorem: fo
+  spine/schwarzschild.md (3 lines): 3: ruler: the length factor $L = \psi^2$, proper length per unit of coordinate length; here $L = (2\omega)^2$
+  spine/tests-of-gravity.md (2 lines): 13: Light's coordinate speed is $C = N/\psi^2$. To first order each factor contributes one unit,
+  spine/the-hinge.md (2 lines): 27: With the two rules and the harmonic profile $u = M/(2\rho)$ of the chapter on gravity, and light of coordinate speed $d\rho/dt = -N/\psi^2$ with $\psi = 1 + u$ [CRY-640, CRY-775, C
+  spine/what-the-stretch-is-not.md (1 lines): 21: - The swelling world and its expansion law with a free rate: the rule that every tick is marked with chance $h$ is put in and not adopted, and waits on $h$ [WAL-116]; the energy an
+  paper/core.tex (3 lines): 471: This chapter closes the arc opened in the chapter on the two counts. There the two shares gave two combinations, the quotient $N = \alpha/\omega = (1 - u)/(1 + u)$ and the square $
+  paper/counts.tex (3 lines): 92: \head{Loops go back; time does not.} Every rung above the floor adds a way back: a wire from output to input makes the loops, and the backward direction $t-x$ makes the zigzag. Tim
+  paper/ladder.tex (4 lines): 141: \head{Fresnel's dragging from waiting at bits that move.} Where things go at one cell a tick it comes out, in one direction and to first order. Let a thing go one cell a tick and w
+  paper/record/dynamics.tex (2 lines): 74: For $U=M/r$ clock and ruler are the Schwarzschild exterior in isotropic coordinates. $U$ is a sum of lattice Green's functions with source strengths $Q_s$ that shield each other; f
+  paper/record/statics.tex (4 lines): 75: \head{Ticks and bits.} There are ticks and there are bits, and nothing else. A tick is time passing. A bit is a tick that has been written down. A bit written is heat in Landauer's
+  paper/spine.tex (20 lines): 1363: With the two rules and the harmonic profile $u = M/(2\rho)$ of the chapter on gravity, and light of coordinate speed $d\rho/dt = -N/\psi^2$ with $\psi = 1 + u$ {\footnotesize\texts
+
+=== REGISTRY ===
+  BOT-080 [parked] (the rungs (one to five χ)): Open on the spine
+  BOT-118 [adopted] (the finite start and the growing graph): The start is finite: a single NOR; the gate graph grows by design
+  BOT-223 [put-in] (the tower: clocks, days and growth): The floor machine put in: plain NOR gates, all firing on one common tick, a gate of several inputs in one tick, in the tower's wiring
+  COS-005 [parked] (Light and weight in a world that swells): Light left over from the beginning (the microwave background)
+  CRY-084 [proven] (names: gravity at rest): Gravitational redshift: two clocks at rest run in the ratio (2r_1 - M)(2r_2 + M)/((2r_1 + M)(2r_2 - M))
+  CRY-085 [proven] (names: gravity at rest): Shapiro delay: light's time along a straight path past a mass is longer by 2M ln((x_2 + r_2)/(x_1 + r_1))
+  CRY-188 [proven] (names: gravity at rest): Schwarzschild: Given the two working rules, the shares give the isotropic Schwarzschild form exactly: N^2 = 1 - 2M/R at the areal radius R = rho psi^2, beta = g
+  CRY-327 [computed] (bodies, billiard, and orbit weights): Exact cusp-corrected Poincare growth series for W(E_9), W(E_{10}) (gamma_{E10} = 1.13807874 < Lehmer), and W(E_{11}) (gamma_{E11} = 1.18291659), lattice spectra
+  CRY-637 [computed] (The classical tests): The missing ruler: the new crystal has a clock and no ruler for light; the counts give 1/6 of the ruler as a volume density, and the whole of it only if pairs o
+  CRY-639 [computed] (Bridges to the walk): The ruler built into a walk: with a ruler (a link holds (2w)^2 places) and a clock on every hop (a visit takes w/a ticks) the walk gives light K = 2.0006, Shapi
+  CRY-640 [adopted] (what is put in): Two working rules (1 Dec): the ruler (a link holds (2w)^2 places, pairs of bits) and the clock on the hop (a visit takes w/a ticks, for light too); the cou
+  CRY-646 [computed] (The classical tests): Gravity under the two working rules: the perihelion is 0.99999 of Einstein's when the counts live on the joins (7/6 if the ruler feeds the counts); the field ke
+  CRY-649 [computed] (Bridges to the walk): The two rules of gravity against events of two: the ruler (2w)^2 follows from two bits making a place with one extra assumption, transmission and the reading in
+  CRY-651 [proven] (Schwarzschild's metric): Given the two working rules, the shares give the isotropic Schwarzschild form exactly: N^2 = 1 - 2M/R at the areal radius R = rho psi^2, beta = gamma = 1 with e
+  CRY-660 [computed] (Bridges to the walk): The clock as proper time per tick: N = alpha/omega FOLLOWS WITH ONE ASSUMPTION (the link's events shared among its places), not derived from P1; of 36 (driver, 
+  CRY-662 [computed] (Bridges to the walk): The sharing as a process: one event of two per link per tick, dealt fairly to ONE of the link's places, gives the per-place advance rate alpha/omega exactly (ti
+  CRY-663 [computed] (Arm ring above E8): Looking up: E13 and the fifth link: the shape is there (ten pair counts 1 + 4 + 5, the quintet E + T2 irreducible, the four pairs with the fifth link a Kaluza-K
+  CRY-670 [computed] (The charged-lepton masses): Exploration: what is odd under reversal for the family flux: the free tick is a real matrix at every k, so plain conjugation is an exact symmetry and loop phase
+  CRY-719 [computed] (The observer's angle): Gravity's clock and the number of the family angle from one count (alpha omega per tick; the family stack needs it per third): the process of dealt events gives
+  CRY-720 [computed] (The observer's angle): Why a share is an angle: an inventory. Three distinct bridges: shares as squared direction cosines (theorems), the count of events as a rate (put in), the share
+  CRY-721 [computed] (Bell): Root and count: inside a body the root is the amplitude of the mixed event and the count its square; a body's rate in a field is the product (count over ruler) 
+  CRY-728 [computed] (The charged-lepton masses): Koide's half and empty space's half are both the balance of an event of two (a reading: that a family event is the tick's event of two is put in); a hop share t
+  CRY-729 [computed] (Beyond rest): Gravity that moves: light squared is on the scalar band exactly for a plane wave, with helicity two and no sharing put in, but it is energy-like (falls as 1/r^2
+  CRY-732 [proven] (The charged-lepton masses): Three families on one clock, in Lean: meetings add as turns, a meeting acting on p of n ticks in any order has rest phase (p/n) m, and with the clock N = alpha/
+  CRY-736 [proven] (Schwarzschild's metric): The classical tests of gravity from the two working rules, in Lean: Newton's inverse square, the redshift ratio, light bending by 4M/b, Shapiro's delay, and bet
+  CRY-737 [proven] (Weight equals inertia): A matter wave in gravity, in Lean: two arms at different potential differ by the turn R(n (q_1 - q_2) mu), the recombined intensity is 2 |v|^2 (1 + cos Delta), 
+  CRY-738 [proven] (Bridges to the walk): The old crystal's gravity premises on the tower, in Lean: the rule is supplied (the tower's shares are the old rule's functions and its net an instance of the o
+  CRY-749 [proven] (Bridges to the walk): A radial harmonic excess is a + b/rho, in Lean, with Gauss's flux; with U -> 0 far away and flux 4 pi M the shares take Schwarzschild's isotropic form
+  CRY-762 [proven] (The classical tests): Velocity addition applied to light's speed in a field, in Lean: slope 1 - C^2 = 1 - 1/tau^2
+  CRY-767 [computed] (The frames stack): A one never has to become a nought: a place counts over a window; the whole history is excluded by a source that moves, and the day of 30 taken in ticks is too 
+  CRY-768 [open] (The frames stack): The window grows up the tower: 30 ticks in E8, four frames together in E9 (120); what the rungs above multiply by is not known. The redshift coefficient is off 
+  CRY-776 [put-in] (what is put in): A body moves by Hamilton's motion in the tower's H = N sqrt(m^2 + p^2/psi^4); light follows the ray of index 1/C
+  CRY-789 [proven] (The classical tests): Light circles the tower's dark hole only at areal radius 3M, and a body's circle is stable only beyond 6M, in Lean
+  CRY-791 [proven] (The limit u to 1): The surface gravity of the tower's dark hole is 1/(4M), as the limit of the redshifted pull on a body held at rest, in Lean
+  CRY-815 [proven] (The classical tests): Light bending on an actual ray, in Lean: for every impact parameter b > 3 sqrt(3) M a ray of the tower's index n = psi^2/N comes in from far away and turns by 4
+  CRY-818 [computed] (Newton's force): The stress that holds two bodies at rest carries exactly Newton's force: with the weight N psi^2 the flux through any plane between them is M1 M2/d^2
+  CRY-822 [proven] (Newton's force): Newton's force between two equal bodies at rest, in Lean, from the stress the shares ask for: the flux of N psi^2 G_zz through the mid plane, over 8 pi, is M^2/
+  CRY-823 [proven] (The classical tests): Circles in the motion itself, in Lean: a body moves on a circle of the shares exactly for areal radius R > 3M, with L^2 = M R^2/(R - 3M), and the circle is stab
+  CRY-825 [computed] (Bridges to the walk): The bridge from the walk to gravity: with the whole tick slowed by the clock and the momentum counted per place, the walk's own law is the tower's Hamiltonian H
+  CRY-828 [proven] (Bridges to the walk): The walk's law in a field is the tower's Hamiltonian, in Lean, along a line: N arccos(cos m cos q) differs from N sqrt(m^2 + q^2) by at most 4 N m^2 q^2/sqrt(m^
+  CRY-833 [proven] (Newton's force): Newton's force between two bodies of any masses, in Lean: the flux of N psi^2 G_zz over 8 pi through every plane between them is M1 M2/d^2
+  CRY-855 [computed] (Code and lattice): Five published statements reached on the tower's objects: the golden-ratio fold of E8 onto two 600-cells and the 40 Witting rays; E10 by level under its A9 (100
+  CRY-859 [computed] (A charged body): Charge as a steady source of turns, as mass is of counts: Coulomb's law with the sign from i^2, the stress between two charges with coefficient one, the electri
+  CRY-865 [computed] (A charged body): Second read of charge as a source of turns (CRY-859): Reissner-Nordstrom for one body and the stress between two charges are confirmed in symbols; for two bodie
+  CRY-873 [proven] (A charged body): In Lean: with the ruler psi^2 = (1 + u)^2 - tau^2, the clock N psi^2 = 1 - u^2 + tau^2 and A_t = 2 tau/psi^2, u = M/(2 rho), tau = Q/(2 rho), all sixteen of Ein
+  CRY-927 [proven] (A charged body): In Lean: two charged bodies at rest in the shares, for any harmonic pair (u, tau). With w = tau grad u - u grad tau: whenever w = 0 the energy equation, the mix
+  CRY-943 [computed] (Where space-time comes from): Stable orbits by storey (run 1800): with the count falling as 1/r^(d-2), a circular orbit is stable only at d = 3 among the storeys that have a walker with spin
+  CRY-977 [computed] (Ten objects): The tick's frame against the tower's labels (run 1825): the grading of E8 by the hub is (2,3,5), (1,3bar,10), (2,1,10bar), (1,3,5bar), (2,3bar,1), (1,1,5) on le
+  CRY-1151 [proven] (A crowd and its temperature): In Lean: on whole counts (B, Q) the clock ratio N = alpha/omega = (B - Q)/Q vanishes only for Q = B and is at least 1/(B - 1) for Q < B; and with the model's sp
+  CRY-1154 [computed] (Generations on a ring): What breaks the clock of five (batch 14, run B1): the tick's five places see only the pentagon average of any static link set, the Higgs-type roots sit on four 
+  CRY-1160 [computed] (Two counts): The sharing of the turn's bit against gravity (batch 14, run B7): alpha = 126/240 over all roots, not 1/2; exactly 1/2 only on six rings (52 roots); N = alpha/o
+  CRY-1175 [proven] (A crowd and its temperature): In Lean: for whole counts (B, Q), B >= 3, Q < B, a place with empty-tick share (B - Q)/B equal to the harmonic alpha(M/x) lies at x = (M/2) B/(2Q - B), at least
+  CRY-1194 [computed] (Two counts): Shares at a place (batch 15, run B10): a uniform 240-root background has (alpha, omega, u, N) = (126/240, 114/240, -0.05, 21/19) at every place; a resting walke
+  CRY-1196 [computed] (Reversing the turn): The fifteen conjugations on the walk (batch 15, run B12): on label x link x hand C = P_c x I_16 differs from P = I_240 x X_16; CP = P_c4 x X_16 is an exact symm
+  CRY-1205 [computed] (Weight equals inertia): The fall from rest on the walk with the clock and the ruler, in closed form: v^2 = 1 - sin^2 m / sin^2(m N_0/N); Einstein's 1 - (N/N_0)^2 as the mass angle goes
+  CRY-1218 [proven] (Newton's constant): In Lean: names for the gravity chapter's two masses: the rest mass angle m (the rest frequency of cos omega = cos m cos(q/2) at q = 0 is m) and the active mass 
+  CRY-1233 [computed] (The limit u to 1): The bits of the nearly-full shell and the temperature as dM/dS: at a fixed number of ticks B every count goes as the volume; an area law needs B to grow as the 
+  CRY-1262 [proven] (The limit u to 1): In Lean: with the two rules, N/s tends to kappa = 1/(4M) as rho falls to M/2 (s the proper distance from the limit), the quadratic term of N(s) vanishes, and th
+  CRY-1266 [computed] (The limit u to 1): Six ways to fix the tick count B of a place at the limit, each from the two rules, give B = beta M/a with beta = 8/sqrt3 = 4.619, 2, 4, 8 or 18.5, or B ~ M ln M
+  CRY-1267 [computed] (Schwarzschild's metric): Counting the body-centred cubic lattice exactly (8 links per cube, 2 sqrt3/a^2 crossing a sphere per unit area) with psi^2 on every link gives places as 8 psi^2
+  CRY-1270 [computed] (The limit u to 1): Near the limit N = s/(4M) - s^3/(96 M^3) + 11 s^5/(15360 M^5), a Rindler boost of rapidity 1/(4M) a tick; the observer's angle alpha omega is 2 pi over 8 pi M t
+  CRY-1278 [computed] (The limit u to 1): On a 40^3 body-centred box with the field moving one link a step, two subcritical crowds (u_max 0.569 each) released at d = 10 fall together by t = 200 to a com
+  CRY-1282 [proven] (The hinge): In Lean: along a radial light ray (d rho/dt = -N/psi^2, u = M/(2 rho) = tanh phi) dt/d phi = 8M/(1 - e^(-4 phi))^2 with t = 8M phi + 2M ln(1 - e^(-4 phi)) - 2M/
+  CRY-1284 [proven] (The hinge): In Lean: phi -> phi + i pi/2 sends tanh to 1/tanh and N to -N and shifts the continued far time by 4 pi i M; the real inversion rho -> M^2/(4 rho) sends u -> 1/
+  CRY-1292 [computed] (The limit u to 1): Whole counts on the chart: the shell with k empty ticks of B is at theta_k = arcsin((B - 2k)/B), phi_k = (1/2) ln((B - k)/k); the last step k = 1 -> 0 is infini
+  CRY-1294 [computed] (A charged body): A charged body (|Q| < M) on the chart: phi_* = artanh(rho_H/rho), rho_H = sqrt(M^2 - Q^2)/2; inversion rho -> rho_H^2/rho sends N -> -N; the continued far time 
+  CRY-1295 [computed] (The limit u to 1): Two bodies u = M_1/(2 r_1) + M_2/(2 r_2): the surface gravity |grad u|/8 along u = 1 varies by 1.7 per cent (d = 10), 12.8 (d = 4) and 45 per cent (d = 2.5) for
+  CRY-1297 [computed] (The classical tests): On the circle and the chart the optical index n = psi^2/N = (1 + sin theta)^3/(1 - sin theta) = e^(4 phi)/cosh^2 phi; the photon sphere R = 3M is at sin theta =
+  CRY-1300 [computed] (Bridges to the walk): For m = 0, in x* = -t(phi) and psi~ = sqrt(N) psi the continuum walk H = {N, W}/2 is -i sigma_z d/dx*, translation invariant (a known conformal fact); the mass 
+  CRY-1309 [computed] (The classical tests): Ray tracing in n = psi^2/N = (1 + u)^3/(1 - u) finds the capture threshold b_crit = 5.19615242 M, sqrt(27) M to 5.6e-10, with the photon sphere at R = 3M; weak-
+  CRY-1313 [proven] (The hinge): In Lean: the amplitude sqrt alpha + i sqrt omega is exp(i lambda) and its square is alpha - omega + 2 i sqrt(alpha omega) = i exp(i theta), so squaring doubles 
+  CRY-1320 [proven] (Schwarzschild's metric): In Lean: with the two rules (clock alpha/omega, ruler 2 omega) and u = M/(2 rho) put in, the Hinge of a place has rho = M/(2 sin theta), exp(-4 phi) = 1 - 2M/R,
+  CRY-1329 [by-hand] (The hinge): A table of seven of the model's objects (shares, a walker's state, a mark, a pair, light, a body at rest, the limit) against the three seats (outside: height ph
+  CRY-1341 [computed] (The hinge): Mercator's stretch sec^2 theta = 1/(4 alpha omega) = cosh^2 phi diverges (5507 at phi = 5) while the model's ruler factor psi^4 = 16 omega^4 stays below 16 and 
+  CRY-1345 [by-hand] (The hinge): Every premise row of the two-trees table (35 tagged, 17 untagged) is read against the three seats and the Hinge's maps with a standing (identity, model theorem,
+  CRY-1350 [proven] (Schwarzschild's metric): In Lean: with the two rules and u = M/(2 rho) put in, rho_of_phi inverts rho -> Hinge, so schwarzschildHinge M (rho_of_phi M phi) = Hinge.ofPhi phi; N^2 = exp(-
+  CRY-1353 [proven] (The hinge): In Lean: one theorem collects, over Batch 20's Hinge, the determinants 9 - n and the T9 shift, the 28 and 212 roots, the chi table's det 0, the two-rules profil
+  CRY-1357 [computed] (Weight equals inertia): On a 1D chain with the same coin at every place and tick, a ruler-only chain gives light 1/psi^2 and no fall, while whole-number delay queues of mean length 1/N
+  CRY-1358 [computed] (The classical tests): Rays in the optical dispersion of the BCC Weyl walk with the speed N/psi^2 put in give bending 2.00 times Newton's for b = 30 to 200 and Kepler's period in area
+  CRY-1359 [by-hand] (Bridges to the walk): In the chart coordinate dx* = psi^2 dx/N the 1+1D massless walk is free (CRY-1300) and a mass falls only as m N(x*); in 3+1D the optical index (1 + u)^3/(1 - u)
+  CRY-1364 [computed] (Newton's force): On a 47^3 BCC box scattered marks from a body of marking chance q give the harmonic profile u = (M/2)(1/r - 1/Rmax) with M about 0.57 to 0.64 q (a 12 per cent d
+  CRY-1383 [proven] (The hinge): In Lean: the logistic share omega(t) = 1/(1 + e^(-ct)) has d omega/dt = c alpha omega, u = tanh(ct/2), phi = ct/2, N = e^(-ct), own time tau = (1 - e^(-ct))/c t
+  CRY-1387 [computed] (Weight equals inertia): Splitting the prescribed queue into psi^2 real sites per link and scale/N waits per site gives light speed N/psi^2 (1.00195) and a fall of v^2 = 0.1710 against 
+  CRY-1388 [computed] (Weight equals inertia): Replacing the prescribed waits by live rings of field bits does not give a fall in any of four versions, quotient rate included; a classical timing of the same 
+  CRY-1389 [computed] (The classical tests): On a 3D BCC walk the integer shells of the queue repel light (dy_inward = -3.66, -1.56, -0.24 at b = 12, 18, 24), and spatial dithering of the waits gives bendi
+  CRY-1391 [computed] (Weight equals inertia): On the queue chain a massless packet moves at (dx/dt)/(N/psi^2) = 1.0016 and a redshift 1 + z = 1.222715 is read from its phase advance per local wait against e
+  CRY-1392 [computed] (The limit u to 1): With a wait of 20,000 ticks at the place where alpha = 0 a massless packet stalls there (probability 1.0000, no reflection) and a massive one (m = 0.70) turns b
+  CRY-1394 [by-hand] (Bridges to the walk): The ledger of what Q1 to Q7 put in: two rules as tables, the profile u = M/(2 rho), a dither of the waits, the body's occupation rule q_occ(m), the cap at the l
+  CRY-1398 [by-hand] (The hinge): Redshift of light from an early time on the cold-start history is the ratio of rulers psi^2(now)/psi^2(then), not the ratio of clocks, so radiation emitted hot 
+  CRY-1403 [computed] (The hinge): If the share of bit-carrying ticks grows as d omega/dt = c alpha omega from omega = 1/2 then omega = 1/(1 + e^(-ct)), phi = ct/2, N = e^(-ct), lengths psi^2 = (
+  CRY-1405 [computed] (The hinge): On a massless walk whose ruler grows as psi^2(t) the redshift comes out as the ratio of rulers, 4.969 against 4.953, and with the clock alone it is 1.000, but b
+  CRY-1406 [computed] (The hinge): A massive 1+1D Dirac field on the logistic ruler and clock history gives total pair number 2.3e-4 to 1.9e-2 (m = 0.10, c = 0.02 to 0.40) created late, ct betwee
+  CRY-1407 [computed] (The limit u to 1): The cosmic end (t -> infinity on the logistic history) and the limit sphere of a body (rho -> M/2) sit at the same point of the Hinge, alpha = 0, omega = 1, u =
+  CRY-1409 [by-hand] (The hinge): A static body in the cold-start history has two compositions at first order in c: adding the height (N = e^(-ct) N_Schw, force shape and horizon at rho = M/2 un
+  CRY-1428 [by-hand] (The hinge): The dictionary is brought up to Batch 22 with 16 rows, but rows 1, 2, 6, 8, 9, 15 and 16 say 'proves', 'matches' or 'strictly' where the run shows a table-drive
+  CRY-1429 [computed] (Schwarzschild's metric): With every walker stepping one place a tick, the ruler alone gives no fall and half of light's bending; a mass angle lowered by the clock's factor gives Newton'
+  CRY-1440 [computed] (The limit u to 1): Carrying the plain walk's filled lower band onto Batch 22's queue chain, a static detector reads 1.03 to 1.06 times a thermal control only for modes |k| <= 0.60
+  CRY-1441 [computed] (The limit u to 1): The flat vacuum is not stationary under the queue step (commutator 0.946 of the projector's norm); a packet released from rest tracks the Rindler geodesic with 
+  CRY-1444 [computed] (The limit u to 1): With a whole-number budget B = 100 the last active place sits at x = 8.50, just outside M/2 = 8; a falling detector reads vacuum (2e-4) down to it and a packet 
+  CRY-1445 [computed] (The hinge): A comoving detector in the cold-start history does not read c/(2 pi): over all modes it reads 3.6 to 52.8 times a thermal control, and for |k| <= 0.1 it is almo
+  CRY-1446 [computed] (Weight equals inertia): On the queue chain a holding kick that cancels the fall reads 0.93 to 0.99 of the inertial force, and the weight over geometric inertia follows m/tan(m) only at
+  CRY-1447 [by-hand] (The limit u to 1): What Part E puts in: of the thermal readings only the plain uniform step, the integer budget and the cold-start curve are the model's; the filled sea, the detec
+  CRY-1448 [computed] (Weight equals inertia): At one place a tick on a chain of S psi^2 places per link, light goes at 1/psi^2 with no shift of its frequency, and a massive walker falls only when the mass c
+  CRY-1449 [computed] (Weight equals inertia): A pair of walkers bouncing between walls a fixed number of links apart slows as 1/psi^2 (0.771 against 0.778) and drifts inward 1.8 links, while a pair a fixed 
+  CRY-1450 [computed] (The classical tests): With body clocks 1/psi^2 and light's index psi^2 the metric -psi^-4 dt^2 + dx^2 has gamma = 0 and beta = 5/4, giving half the light bending and Shapiro delay an
+  CRY-1452 [computed] (The classical tests): On a Halton-dithered 2D walk the ruler's bending is 0.59 to 0.60 of 4M/b at b = 24 but 0.91 to 0.66 at b = 12 and 0.42 at b = 48; 3D eikonal rays settle at 0.50
+  CRY-1453 [computed] (The limit u to 1): On the static ruler chain light slows only to 1/4 and a pair's meeting rate to 0.266 at u = 1, so nothing stops there; two chi closing at two places a tick neve
+  CRY-1454 [computed] (Newton's force): Making places where bodies meet pulls two free join-coin walkers together on a 1D chain (50.00 to 41.82), but the places follow a 1/r kernel, the target psi^2 t
+  CRY-1455 [by-hand] (Bridges to the walk): What Parts H and W put in: with one place a tick the clock rule goes, but the ruler table psi^2, the coin at the joins, the size counted in links and the source
+  CRY-1458 [computed] (The hinge): Rounding the cold start's ruler (2 omega)^2 to whole places leaves (dH/dtau)/H^2 = +1/2 and no deceleration; a deceleration to acceleration change needs matter 
+  CRY-1459 [computed] (The hinge): A massive Dirac mode on the cold start's imposed history makes 8e-5 to 2e-2 pairs a place for c/m from 0.08 to 3.2, mostly after omega = 1/2, but max |beta|^2 a
+  CRY-1460 [by-hand] (The hinge): A three-page skeleton for the three most solid dictionary rows (rapidity, redshift E = mN, crowd temperature) that separates their identities from dynamics and 
+  CRY-1464 [by-hand] (Bridges to the walk): Counting Nights 20 to 23, eleven put-in rows stand in the ledger, but two are one withdrawn queue, two repeat the unit of energy and the psi^2 ruler, one is a c
+  QUA-080 [open] (Where two sources disagree): Weight against inertia: the rest phase follows the clock, or the body falls like its inertia
+  QUA-082 [open] (What could be seen): Heavy single bodies fall a little unequally
+  QUA-085 [parked] (What could be seen): Does gravity entangle two bodies, and how fast is a place lost
+  QUA-089 [adopted] (Bell and the shared grid): For a pair, the two far places only turn what passes; the one reading is where the two meet
+  QUA-136 [proven] (Where two sources disagree): Weight against inertia for every turn rule: the slope is forced at rest, and no rule removes the mass dependence at speed
+  STA-054 [parked] (inside matter and horizons): Does a cell that marks every tick exist?

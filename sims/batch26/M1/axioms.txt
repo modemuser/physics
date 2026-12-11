@@ -1,0 +1,5 @@
+'Physics.Attach.Batch26.TheStep.step_field_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.TheStep.step_rat_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.TheStep.step_real_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.TheStep.cos_theta_cosh_phi_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.TheStep.step_hinge_identities' depends on axioms: [propext, Classical.choice, Quot.sound]

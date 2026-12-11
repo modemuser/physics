@@ -1,0 +1,33 @@
+# Lab notes: B13 TheTorusDefect
+
+## Searches before compute
+1. `.venv/bin/python scripts/registry.py find "128" "112" "torus"` — surfaced `CRY-1091` (`B5 FrameBBridgeWithTheHubLessInverted`: `D_torus` before inverting `[3, 5, 6]` acts non-identically on `128 / 240` roots, whereas `CRY-1072` counts `mu` on the `112` odd states; `CRY-1091` explicitly noted `"not reconciled"`).
+2. `.venv/bin/python scripts/seen.py "CRY-1072" "112"` — surfaced `CRY-1072` / `HalfUnitFromTheAffineLift` and `sims/batch12/FrameBBridgeWithTheHubLessInverted/run.py` (`D_torus_orig = w_conj * h_hat^{-1}`, where `h_hat` omits node `4` and hasn't inverted `[3, 5, 6]`).
+
+## Predictions before running
+- P1 (`D_torus_orig` sign pattern on the `240` roots = `(-1)^{<mu, alpha>}`):
+  - Because inverting `[3, 5, 6]` fixes `D_torus = I_248` (`B5` Batch 12) and swapping `n_k -> n_k^{-1} = n_k t_{alpha_k}` shifts the torus character by `alpha_k^\vee` (Cartan row `k` mod `2`), predict `D_torus_orig` on the `240` roots is an EXACT order-2 torus character `t_v(E_alpha) = (-1)^{<v, alpha>}` where `v` is the `(Z/2)^8` element (`w(c_3) + ...` or directly the image of `e_3 + e_5 + e_6` in `H_hat / 2`, Wait: in `h_hat = n_2 n_3 n_5 n_1 n_6 n_7 n_8`, inverting `n_k` multiplies on the right/left by `s_k ...`, wait: ANY character `(-1)^{<v, alpha>}` with `v != 0 mod 2` inside `L_8 / 2 L_8 ~= F_2^8` ALWAYS takes `-1` on EXACTLY **`128`** roots and `+1` on **`112`** roots! Wait: IS THAT TRUE FOR EVERY NONZERO `v in F_2^8`? Check!).
+  - Wait — let's check that algebraically BEFORE running! In `E_8 = D_8^+` (`112` roots `(±1, ±1, 0^6)` + `128` half-spinors `(±1/2)^8`), `E_8 / 2 E_8` has non-degenerate bilinear form mod `2`? No! Look at `v in E_8 / 2 E_8`:
+    - If `v` is a ROOT parity (`norm^2 = 2 mod 4`), wait: `<alpha, beta> mod 2` for two `E_8` roots: `<alpha, beta> in {-2, -1, 0, +1, +2}`! Notice `<alpha, beta>` is ODD (`+-1`) ONLY when `alpha` and `beta` form a `120` or `60` degree angle — there are **`56 + 56 = 112`** roots `beta` with `<alpha, beta> = +-1` (ODD!), and **`128`** roots with `<alpha, beta>` EVEN (`0, +-2`)!!
+    - WAIT A SECOND! If `<v, beta> mod 2` is ODD on **`112`** roots when `v` is a root (norm `2`), how can a character `(-1)^{<v, beta>}` be `-1` (`ODD`) on **`128`** roots and `+1` (`EVEN`) on **`112`** roots?!
+    - BECAUSE in `E_8 / 2 E_8`, nonzero cosets come in TWO orbits under `W(E_8)`:
+      1. `120` cosets of norm `2 mod 4` (root cosets `{±alpha}`, e.g. `gamma` or `alpha_2`): each has **`112`** roots with `<v, beta>` odd (`-1`) and **`128`** roots with `<v, beta>` even (`+1`)!
+      2. `135` cosets of norm `4 mod 4` (`D_8` / ortho-axis cosets, e.g. `2 e_1 = (2, 0^7)` or `[2, 3, 4, 6, 4, 3, 2, 1]`!): for `v = 2 e_1` (norm `4`), `<2 e_1, beta>` is `0` on `C(7,2)*4 = 84` + `28?`? Wait: on the `112` `D_8` roots `(±1, ±1, 0^6)`, `<2 e_1, beta>` is ALWAYS EVEN (`0` or `±2`), while on the `128` half-spinors `(±1/2)^8`, `<2 e_1, beta> = ±1` is ALWAYS ODD (`128` roots)!
+    - THEREFORE **`D_torus_orig`'s `128`-root `-1` defect MUST correspond to a norm-4 coset `v in E_8 / 2 E_8` (`128` odd + `112` even = the `D_8 + S^+` split!)**, whereas **`CRY-1072`'s `112` odd states correspond to a norm-2 root coset (`gamma` in A, `alpha_2` in B: `112` odd + `128` even = the `E_7 + A_1` split!)**!!
+  - Let's predict how `D_torus_orig` (`128` flipped) intersects the `112` odd states of `CRY-1072` (`<beta, alpha_2>` odd in Reading B, and conjugate `<beta, gamma>` odd in Reading A):
+    - Wait: two DISTINCT nonzero cosets `v_torus` (norm `4`, giving `128` flipped) and `alpha_2` (norm `2`, giving `112` odd) over `F_2`: their linear functionals on `F_2^8`? Since `E_8` has a nondegenerate inner product mod `2`? Wait: if they are linearly independent mod `2`, wait — on `112` odd roots of `alpha_2`, how many have `D_torus_orig = -1`? Probably **`64`** (`64` in intersection, `64` flipped outside `112`, `48` fixed inside `112`, `64` fixed outside `112`! Check: `64 + 64 = 128`, `64 + 48 = 112`!), UNLESS `v_torus` and `alpha_2` are aligned with `D_8` in a special way (e.g., for `v = 2 e_1` and `root = e_1 + e_2`, wait: on `128` half-spinors, `e_1 + e_2` pairs ODD only with `e_1` and `e_2` having SAME sign = **`64`** roots, while `<e_1 + e_2, beta>` is ODD on **`64`** half-spinors + **`48`** `D_8` roots = `112`!! Wait: `|128 cap 112|` = `64`, `|128 \ 112| = 64`, `|112 \ 128| = 48`, so `|128| - |112| = 64 - 48 = 16`!!).
+- P2 (Readings A & B):
+  - Reading B (`h_hat`, `alpha_2`, `Y_old`, `RB` labels): compute `D_torus_orig` directly via `B5`'s `w_conj @ inv(h_hat)` and compare its `128`-root `-1` set directly with `CRY-1072`'s `112` `alpha_2`-odd states! Note ALSO: in `B5`, inverting `[3, 5, 6]` changed `n_3, n_5, n_6` (`3` reflections inside `HUB_LESS_8 = [2, 3, 5, 1, 6, 7, 8]`), whose accumulated conjugated `F_2`-vector `v_torus` determines the exact norm-`4` `D_8` subsystem whose half-spinor is the `128`-root set!
+  - Reading A (`w_hat`, `gamma`, `RA` labels): transport the same comparison cleanly by `g_hat^{-1}` (`w_hat * (g_hat^{-1} h_hat^{-1} g_hat)` vs `gamma`-odd `112` states in Reading A). Because `g_hat` is a `248`-automorphism, the intersection sizes (`64, 64, 48, 64` or whatever exact split occurs) are identical across Reading A and Reading B, with `RA` vs `RB` labels reported symmetrically on all four Boolean regions (`128 cap 112`, `128 \ 112`, `112 \ 128`, `complement`)!
+
+## Outcomes (`run.py`, `3.33s`, exact 248x248 Tits integers)
+- **P1 confirmed identically**:
+  - `D_torus_orig = (g_hat w_hat g_hat^-1) h_hat_orig^-1 == h_hat_inv356 h_hat_orig^-1` on all `248` entries.
+  - Its `-1` set (`128` roots) is the exact order-2 torus character `(-1)^(<r, v_B>)`:
+    - Reading B: `<alpha_k, v_B> mod 2 = [1, 0, 1, 0, 0, 1, 0, 0]`, `v_B mod 2 = [1, 0, 1, 0, 1, 0, 0, 0]` (`norm^2 = 4 == 0 mod 4`).
+    - Reading A: `<alpha_k, v_A> mod 2 = [0, 1, 1, 1, 1, 0, 1, 0]`, `v_A mod 2 = [0, 1, 0, 1, 0, 0, 0, 1]` (`norm^2 = 4 == 0 mod 4`).
+  - Its `+1` set (`112` roots) is a `D_8` subsystem distinct from Batch 12 `A9`'s matter `D_8` (`48/112` overlap, `64/128` half-spinor overlap).
+  - `h_hat_orig^30 == (-1)^(<., alpha_2>)` holds on all `240/240` roots (`0/240` difference), confirming `D_torus_orig` is a single-step `t_{v_B}` discrepancy rather than a `30`-th power obstruction.
+- **P2 confirmed (exact `64 / 64 / 48 / 64` reconciliation in both A & B)**:
+  - `|128 cap 112| = 64` (`D_torus = -1` AND odd under `alpha_2`/`gamma`), `|128 \ 112| = 64` (`D_torus = -1` AND even), `|112 \ 128| = 48` (`D_torus = +1` AND odd), `|neither| = 64`, explaining `|128| - |112| = 64 - 48 = 16` exactly.
+

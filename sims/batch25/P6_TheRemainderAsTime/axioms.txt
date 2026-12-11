@@ -1,0 +1,3 @@
+'Physics.Attach.Batch25.TheRemainderAsTime.betaC_eq_neg_dayVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheRemainderAsTime.Mc9_30_ofPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheRemainderAsTime.one_day_copy_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]

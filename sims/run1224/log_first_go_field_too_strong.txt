@@ -1,0 +1,23 @@
+lattice
+   field at distance 4: u = 0.7715, clock = 0.1319
+   field at distance 8: u = 0.3460, clock = 0.4863
+   field at distance 16.0: u = 0.1109, clock = 0.8003
+lattice: 43904 places; source 6.0; packet 5.0 wide starts 16.0 away; m = 1.0
+   tick   distance   speed inward   law's speed   speed/law   off the line   clock over the packet
+     10    14.220      0.11123       0.30351      0.366       0.0000        0.75328
+     20    11.450      0.27702       0.56056      0.494       0.0000        0.63664
+     30     7.297      0.41528       0.74688      0.556       0.0000        0.49766
+     40     2.723      0.45745       0.74397      0.615       0.0000        0.50032
+     50    -1.276      0.39986       0.76522      0.523       0.0000        0.48043
+     60    -4.541      0.32653       0.65736      0.497       0.0001        0.57161
+liquid
+   field at distance 4: u = 0.3425, clock = 0.4935
+   field at distance 8: u = 0.1372, clock = 0.7589
+   field at distance 13.0: u = 0.0621, clock = 0.8831
+liquid: 110592 places; source 3.0; packet 4.0 wide starts 13.0 away; m = 1.0
+   tick   distance   speed inward   law's speed   speed/law   off the line   clock over the packet
+     20    12.128      0.03242       0.09934      0.326       0.1327        0.84900
+     40    10.832      0.06476       0.15016      0.431       0.1674        0.81645
+     60     9.560      0.06362       0.18415      0.345       0.2684        0.78740
+     80     8.740      0.04101       0.19227      0.213       0.2087        0.77959
+    100     8.154      0.02930       0.19007      0.154       0.3231        0.78174

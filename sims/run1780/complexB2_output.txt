@@ -1,0 +1,4 @@
+smallest solution: |x| = 0.6513; |V| 0.2250 0.0410 0.00370 J +3.00e-05
+  eta_up on (12),(13),(23): |eta| [0.6158 0.0762 0.555 ], arg/pi [ 0.6548 -0.1514 -0.3702]
+  eta_down on (12),(13),(23): |eta| [0.5771 0.1494 0.4734], arg/pi [ 0.606  -0.1694 -0.4595]
+  mass ratios (light/heavy, middle/heavy): up 1.395e-04, 0.0372; down 4.425e-05, 0.0397; unperturbed 2.876e-04, 0.0595; Koide Q up 0.71478, down 0.71501

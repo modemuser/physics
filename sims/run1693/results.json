@@ -1,0 +1,868 @@
+{
+ "N0_net": {
+  "dim": 10,
+  "unitary": 0.0,
+  "T2_err": 1.5108,
+  "T1_err": 0.0,
+  "pair_err": 0.0,
+  "even_err": 0.0,
+  "n_flat(<0.02)": 8,
+  "n_moving_dir0": 2,
+  "speed_sets": [
+   [
+    0.447
+   ],
+   [
+    0.447
+   ],
+   [
+    0.447
+   ]
+  ],
+  "iso_spread": 0.0
+ },
+ "A_eigs_of_4cycle_on_R4": [
+  "(-1+0j)",
+  "-1j",
+  "1j",
+  "(1+0j)"
+ ],
+ "A_frame_orthonormal_residual": 5.917329054833015e-17,
+ "A_Q_cycles_the_four_diagonal_moves": true,
+ "A_Q^4_is_identity": true,
+ "A_is_diagonal_in_link_basis": true,
+ "A_spectrum_equals_net_at_rotated_k": 0.08542220904232117,
+ "A_analysis_mirror_mode": {
+  "dim": 10,
+  "unitary": 0.0,
+  "T2_err": 1.7688,
+  "T1_err": 0.0,
+  "pair_err": 0.6888,
+  "even_err": 0.0,
+  "n_flat(<0.02)": 8,
+  "n_moving_dir0": 2,
+  "speed_sets": [
+   [
+    0.447
+   ],
+   [
+    0.447
+   ],
+   [
+    0.447
+   ]
+  ],
+  "iso_spread": 0.779
+ },
+ "dim_argument": "a real complex structure (L^2=-1) needs even real dimension: none on R^5; q anticommuting ones on R^n need n multiple of 4 (q=3), 8 (q=4,5): Cl(0,3)=H+H (R^4), Cl(0,4)=M2(H) (R^8), Cl(0,5)=M4(C) (R^8); complex Hermitian version: q=4,5 gammas need C^4",
+ "E5_so5_boosts": {
+  "dim": 10,
+  "unitary": 0.0,
+  "T2_err": 0.0,
+  "T1_err": 1.0702,
+  "pair_err": 0.0138,
+  "even_err": 0.0,
+  "n_flat(<0.02)": 8,
+  "n_moving_dir0": 2,
+  "speed_sets": [
+   [
+    0.447
+   ],
+   [
+    0.447
+   ],
+   [
+    0.447
+   ]
+  ],
+  "iso_spread": 0.0,
+  "slow_band_ratio_k_2k": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.05,
+   2.0,
+   2.0
+  ]
+ },
+ "B_spinor_only_T2": {
+  "dim": 40,
+  "unitary": 0.0,
+  "T2_err": 0.0,
+  "T1_err": 0.9841,
+  "pair_err": 0.2168,
+  "even_err": 0.0,
+  "n_flat(<0.02)": 0,
+  "n_moving_dir0": 40,
+  "speed_sets": [
+   [
+    0.5
+   ],
+   [
+    0.5
+   ],
+   [
+    0.5
+   ]
+  ],
+  "iso_spread": 0.0001
+ },
+ "C_gamma_diag_T2": {
+  "dim": 40,
+  "unitary": 0.0,
+  "T2_err": 0.0,
+  "T1_err": 1.4787,
+  "pair_err": 0.2846,
+  "even_err": 0.0,
+  "n_flat(<0.02)": 4,
+  "n_moving_dir0": 36,
+  "speed_sets": [
+   [
+    0.145,
+    0.2,
+    0.345,
+    0.5
+   ],
+   [
+    0.145,
+    0.2,
+    0.345,
+    0.5
+   ],
+   [
+    0.111,
+    0.2,
+    0.224,
+    0.726,
+    0.894
+   ]
+  ]
+ },
+ "C_gamma_diag_T1": {
+  "dim": 40,
+  "unitary": 0.0,
+  "T2_err": 1.4829,
+  "T1_err": 0.0,
+  "pair_err": 0.0,
+  "even_err": 0.0,
+  "n_flat(<0.02)": 32,
+  "n_moving_dir0": 8,
+  "speed_sets": [
+   [
+    0.447
+   ],
+   [
+    0.447
+   ],
+   [
+    0.447
+   ]
+  ],
+  "iso_spread": 0.0
+ },
+ "C_T1_spectrum_vs_4_net_copies": 4.0412728104402656e-16,
+ "C2_complex_spinor_T2": {
+  "unitary": 0.0,
+  "T2_err": 0.0,
+  "pair_vs_net_err": 0.0151,
+  "even_err": 0.0325,
+  "n_states": 8,
+  "n_flat(speed<0.02)": 2,
+  "n_moving": 6,
+  "speed_values": [
+   0.447
+  ]
+ },
+ "C2R_links_T2_u=chir+": {
+  "unitary": 0.0,
+  "T2_err": 0.0,
+  "pair_vs_net_err": 0.0264,
+  "even_err": 0.0,
+  "n_states": 16,
+  "n_flat(speed<0.02)": 2,
+  "n_moving": 14,
+  "speed_values": [
+   0.447
+  ]
+ },
+ "W_axes_T2_u=e1": {
+  "unitary": 0.0,
+  "T2_err": 0.0,
+  "pair_vs_net_err": 0.0347,
+  "even_err": 0.0,
+  "n_states": 16,
+  "n_flat(speed<0.02)": 2,
+  "n_moving": 14,
+  "speed_values": [
+   0.5
+  ]
+ },
+ "law_C2R_cos2theta=prod_i cos(2 alpha k.s_i)": 2.482534153247273e-16,
+ "law_W_cos2theta=prod_a cos(2 lam k_a)": 1.5700924586837752e-16,
+ "multiplicities_C2R": {
+  "flat0": 1,
+  "flatpi": 1,
+  "plus_theta": 3,
+  "minus_theta": 3,
+  "plus_pi_minus_theta": 3,
+  "minus_pi_minus_theta": 3,
+  "other_phases": [
+   -0.25752,
+   0.25752
+  ],
+  "theta": 0.25589
+ },
+ "multiplicities_W": {
+  "flat0": 1,
+  "flatpi": 1,
+  "plus_theta": 3,
+  "minus_theta": 3,
+  "plus_pi_minus_theta": 3,
+  "minus_pi_minus_theta": 3,
+  "other_phases": [
+   -0.28637,
+   0.28637
+  ],
+  "theta": 0.28335
+ },
+ "W_pair_vs_chirality": {
+  "chi=1.0": [
+   0.0946,
+   0.0946,
+   0.0946
+  ],
+  "chi=0.5": [
+   0.0466,
+   0.0466,
+   0.0466
+  ],
+  "chi=0.0": [
+   6.47e-16,
+   3.14e-16,
+   6.47e-16
+  ],
+  "chi=-0.5": [
+   0.0453,
+   0.0453,
+   0.0453
+  ],
+  "chi=-1.0": [
+   0.0896,
+   0.0896,
+   0.0896
+  ]
+ },
+ "W_pair_error_generic_u": 0.00773,
+ "W_u,L_a u orthonormal": true,
+ "W_rank_of_bivector_images_L_aL_b_u": 6,
+ "W_rank_of_all (u, L_a u, L_aL_b u)": 8,
+ "C2R_pair_vs_net_err_e1,e2": [
+  0.0673,
+  0.0595
+ ],
+ "W_pair_omega_s(k)=2theta(k/2)_err": 4.0029660424867215e-16,
+ "sectors_C2R": [
+  {
+   "eps": 1.0,
+   "dim": 9,
+   "hel": {
+    "[G_z,J_xy]": 0.0,
+    "(G_z/c, J_xy) of the band states": [
+     [
+      -1.0,
+      -0.5
+     ],
+     [
+      -1.0,
+      -0.5
+     ],
+     [
+      -1.0,
+      0.5
+     ],
+     [
+      -1.0,
+      0.5
+     ],
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      1.0,
+      -0.5
+     ],
+     [
+      1.0,
+      -0.5
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      1.0,
+      0.5
+     ]
+    ],
+    "J_xy eig": [
+     -0.5,
+     -0.5,
+     -0.5,
+     -0.5,
+     -0.0,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "[Jx,Jy]=i*s*Jz  s=": -1.0,
+    "su2 resid": 0.0,
+    "J2 eig (scaled so s=1)": [
+     0.0,
+     0.75,
+     0.75,
+     0.75,
+     0.75,
+     0.75,
+     0.75,
+     0.75,
+     0.75
+    ]
+   }
+  },
+  {
+   "eps": -1.0,
+   "dim": 7,
+   "hel": {
+    "[G_z,J_xy]": 0.0,
+    "(G_z/c, J_xy) of the band states": [
+     [
+      -1.0,
+      -1.0
+     ],
+     [
+      -1.0,
+      0.0
+     ],
+     [
+      -1.0,
+      1.0
+     ],
+     [
+      -0.0,
+      0.0
+     ],
+     [
+      1.0,
+      -1.0
+     ],
+     [
+      1.0,
+      -0.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "J_xy eig": [
+     -1.0,
+     -1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "[Jx,Jy]=i*s*Jz  s=": -1.0,
+    "su2 resid": 0.0,
+    "J2 eig (scaled so s=1)": [
+     0.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ]
+   }
+  }
+ ],
+ "sectors_W": [
+  {
+   "eps": 1.0,
+   "dim": 9,
+   "hel": {
+    "[G_z,J_xy]": 0.0,
+    "(G_z/c, J_xy) of the band states": [
+     [
+      -1.118,
+      -0.5
+     ],
+     [
+      -1.118,
+      -0.5
+     ],
+     [
+      -1.118,
+      0.5
+     ],
+     [
+      -1.118,
+      0.5
+     ],
+     [
+      -0.0,
+      0.0
+     ],
+     [
+      1.118,
+      -0.5
+     ],
+     [
+      1.118,
+      -0.5
+     ],
+     [
+      1.118,
+      0.5
+     ],
+     [
+      1.118,
+      0.5
+     ]
+    ],
+    "J_xy eig": [
+     -0.5,
+     -0.5,
+     -0.5,
+     -0.5,
+     0.0,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "[Jx,Jy]=i*s*Jz  s=": -1.0,
+    "su2 resid": 0.0,
+    "J2 eig (scaled so s=1)": [
+     0.0,
+     0.75,
+     0.75,
+     0.75,
+     0.75,
+     0.75,
+     0.75,
+     0.75,
+     0.75
+    ]
+   }
+  },
+  {
+   "eps": -1.0,
+   "dim": 7,
+   "hel": {
+    "[G_z,J_xy]": 0.0,
+    "(G_z/c, J_xy) of the band states": [
+     [
+      -1.118,
+      -1.0
+     ],
+     [
+      -1.118,
+      -0.0
+     ],
+     [
+      -1.118,
+      1.0
+     ],
+     [
+      -0.0,
+      -0.0
+     ],
+     [
+      1.118,
+      -1.0
+     ],
+     [
+      1.118,
+      0.0
+     ],
+     [
+      1.118,
+      1.0
+     ]
+    ],
+    "J_xy eig": [
+     -1.0,
+     -1.0,
+     -0.0,
+     -0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "[Jx,Jy]=i*s*Jz  s=": -1.0,
+    "su2 resid": 0.0,
+    "J2 eig (scaled so s=1)": [
+     0.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ]
+   }
+  }
+ ],
+ "sectors_C2_complex": [
+  {
+   "eps": 1.0,
+   "dim": 5,
+   "hel": {
+    "[G_z,J_xy]": 0.0,
+    "(G_z/c, J_xy) of the band states": [
+     [
+      -1.0,
+      -0.5
+     ],
+     [
+      -1.0,
+      0.5
+     ],
+     [
+      -0.0,
+      0.0
+     ],
+     [
+      1.0,
+      -0.5
+     ],
+     [
+      1.0,
+      0.5
+     ]
+    ],
+    "J_xy eig": [
+     -0.5,
+     -0.5,
+     -0.0,
+     0.5,
+     0.5
+    ],
+    "[Jx,Jy]=i*s*Jz  s=": -1.0,
+    "su2 resid": 0.0,
+    "J2 eig (scaled so s=1)": [
+     0.0,
+     0.75,
+     0.75,
+     0.75,
+     0.75
+    ]
+   }
+  },
+  {
+   "eps": -1.0,
+   "dim": 3,
+   "hel": {
+    "rot3": "not all covariant",
+    "planes": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "[G_z,J_xy]": 0.0,
+    "(G_z/c, J_xy) of the band states": [
+     [
+      -1.0,
+      -0.333
+     ],
+     [
+      -0.0,
+      0.667
+     ],
+     [
+      1.0,
+      -0.333
+     ]
+    ],
+    "J_xy eig": [
+     -0.333,
+     -0.333,
+     0.667
+    ]
+   }
+  }
+ ],
+ "hidden_momentum_theta_vs_|k|": [
+  {
+   "tick": "C2R",
+   "kz": 0.1,
+   "k4": 0,
+   "theta": 0.044699,
+   "theta_over_c_norm": 0.9995
+  },
+  {
+   "tick": "W",
+   "kz": 0.1,
+   "k4": 0,
+   "theta": 0.05,
+   "theta_over_c_norm": 1.0
+  },
+  {
+   "tick": "C2R",
+   "kz": 0,
+   "k4": 0.1,
+   "theta": 0.044711,
+   "theta_over_c_norm": 0.99977
+  },
+  {
+   "tick": "W",
+   "kz": 0,
+   "k4": 0.1,
+   "theta": 0.05,
+   "theta_over_c_norm": 1.0
+  },
+  {
+   "tick": "C2R",
+   "kz": 0.07,
+   "k4": 0.07,
+   "theta": 0.044252,
+   "theta_over_c_norm": 0.99954
+  },
+  {
+   "tick": "W",
+   "kz": 0.07,
+   "k4": 0.07,
+   "theta": 0.049477,
+   "theta_over_c_norm": 0.99959
+  },
+  {
+   "tick": "C2R",
+   "kz": 0.2,
+   "k4": 0,
+   "theta": 0.089264,
+   "theta_over_c_norm": 0.998
+  },
+  {
+   "tick": "W",
+   "kz": 0.2,
+   "k4": 0,
+   "theta": 0.1,
+   "theta_over_c_norm": 1.0
+  },
+  {
+   "tick": "C2R",
+   "kz": 0,
+   "k4": 0.2,
+   "theta": 0.089359,
+   "theta_over_c_norm": 0.99907
+  },
+  {
+   "tick": "W",
+   "kz": 0,
+   "k4": 0.2,
+   "theta": 0.1,
+   "theta_over_c_norm": 1.0
+  },
+  {
+   "tick": "C2R",
+   "kz": 0.1,
+   "k4": 0.2,
+   "theta": 0.099824,
+   "theta_over_c_norm": 0.99824
+  },
+  {
+   "tick": "W",
+   "kz": 0.1,
+   "k4": 0.2,
+   "theta": 0.111654,
+   "theta_over_c_norm": 0.99866
+  },
+  {
+   "tick": "C2R",
+   "kz": 0.4,
+   "k4": 0.4,
+   "theta": 0.249168,
+   "theta_over_c_norm": 0.98492
+  },
+  {
+   "tick": "W",
+   "kz": 0.4,
+   "k4": 0.4,
+   "theta": 0.278965,
+   "theta_over_c_norm": 0.98629
+  }
+ ],
+ "E12_Vstar_phases": [
+  -2.86995,
+  -0.27485,
+  -0.27164,
+  0.0,
+  0.27164,
+  0.27485,
+  2.86995,
+  3.14159
+ ],
+ "E13_W_k4=0_u in Omega3=+1_phases": [
+  -2.86995,
+  -2.86995,
+  -2.86995,
+  -0.27485,
+  -0.27164,
+  -0.27164,
+  -0.27164,
+  0.0,
+  0.27164,
+  0.27164,
+  0.27164,
+  0.27485,
+  2.86995,
+  2.86995,
+  2.86995,
+  3.14159
+ ],
+ "E12_W(k4=0) contains V* spectrum (max dist of V* phases to W phases)": 5.551115123125783e-17,
+ "C2R_k4=0: theta (links form), V*: theta (axes form)": [
+  0.24449,
+  0.27164
+ ],
+ "C2R_k4=0_matches_V*_by_rescaling_k?": "theta_C2R(k)^2~ al^2|k|^2 (speed al), V* speed 1/2; forms prod_i cos(2 al k.s_i) over four tetra links against prod_a cos k_a differ at k^4",
+ "k4=0 check at (.5,.5,.5): prod_i<=4 cos(k.eps_i/2) vs cos kx cos ky cos kz (alpha=1/2, links form vs axes form)": [
+  0.6655489756179048,
+  0.6758712218347053
+ ],
+ "E5_sorted_|phase| at k=0.01 and 0.02 (distance to 0/pi)": [
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.004472,
+   0.004472
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.008944,
+   0.008944
+  ]
+ ],
+ "commutant_dims_of_first_order_G_C2R": [
+  [
+   1.0,
+   9,
+   5
+  ],
+  [
+   -1.0,
+   7,
+   1
+  ]
+ ],
+ "so4_content_-1_sector_C2R": {
+  "L": {
+   "scale": 1.0,
+   "resid": 0.0,
+   "Casimir_eigs": [
+    0.75,
+    0.75,
+    0.75,
+    0.75,
+    2.0,
+    2.0,
+    2.0
+   ]
+  },
+  "R": {
+   "scale": 1.0,
+   "resid": 0.0,
+   "Casimir_eigs": [
+    -0.0,
+    0.0,
+    0.0,
+    0.75,
+    0.75,
+    0.75,
+    0.75
+   ]
+  }
+ },
+ "so4_content_-1_sector_W": {
+  "L": {
+   "scale": 1.0,
+   "resid": 0.0,
+   "Casimir_eigs": [
+    0.75,
+    0.75,
+    0.75,
+    0.75,
+    2.0,
+    2.0,
+    2.0
+   ]
+  },
+  "R": {
+   "scale": 1.0,
+   "resid": 0.0,
+   "Casimir_eigs": [
+    0.0,
+    0.0,
+    0.0,
+    0.75,
+    0.75,
+    0.75,
+    0.75
+   ]
+  }
+ },
+ "so4_content_+1_sector_C2R": {
+  "L": {
+   "Casimir_eigs": [
+    -0.0,
+    -0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.75,
+    0.75,
+    0.75,
+    0.75
+   ]
+  },
+  "R": {
+   "Casimir_eigs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.75,
+    0.75,
+    0.75,
+    0.75
+   ]
+  }
+ }
+}

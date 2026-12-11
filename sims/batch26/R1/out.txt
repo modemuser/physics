@@ -1,0 +1,45 @@
+=== 1. Conjugation gMat ===
+gMat * dayVec = [10, 15, 20, 30, 24, 18, 12, 6] (equals omega4)
+gInvMat * C4 * gMat order = 4
+gMat * C4 * gInvMat order = 4
+Gram row of C4_H^(-i) omega4: [30, 24, 22, 24]
+C4_H fixed roots: 40
+C4_A_pulled fixed roots: 40
+  C4_H(a_1) = [1, 0, 1, 1, 1, 1, 1, 0]
+  C4_H(a_2) = [-1, -1, -1, -2, -2, -2, -1, -1]
+  C4_H(a_3) = [0, 1, 1, 1, 1, 1, 0, 0]
+  C4_H(a_4) = [1, 1, 1, 2, 1, 1, 1, 1]
+  C4_H(a_5) = [0, 0, 0, 0, 1, 0, 0, 0]
+  C4_H(a_6) = [-1, -2, -2, -3, -3, -2, -2, -1]
+  C4_H(a_7) = [0, 1, 0, 1, 1, 1, 1, 0]
+  C4_H(a_8) = [0, 0, 1, 1, 1, 1, 1, 1]
+
+=== 2. Ring of five in H-frame (gMat * d5) ===
+  gMat * d5[0] = [0, 0, 0, 0, -4, -3, -2, -1]  (<., omega4> = 0)
+  gMat * d5[1] = [0, 0, 0, 0, 1, -3, -2, -1]  (<., omega4> = 0)
+  gMat * d5[2] = [0, 0, 0, 0, 1, 2, -2, -1]  (<., omega4> = 0)
+  gMat * d5[3] = [0, 0, 0, 0, 1, 2, 3, -1]  (<., omega4> = 0)
+  gMat * d5[4] = [0, 0, 0, 0, 1, 2, 3, 4]  (<., omega4> = 0)
+  Simple-like differences (gMat*d5[i] - gMat*d5[(i+1)%5])/5:
+    diff 0->1: [0, 0, 0, 0, -1, 0, 0, 0], in ROOTS? True
+    diff 1->2: [0, 0, 0, 0, 0, -1, 0, 0], in ROOTS? True
+    diff 2->3: [0, 0, 0, 0, 0, 0, -1, 0], in ROOTS? True
+    diff 3->4: [0, 0, 0, 0, 0, 0, 0, -1], in ROOTS? True
+    diff 4->0: [0, 0, 0, 0, 1, 1, 1, 1], in ROOTS? True
+
+T4_A in H-frame fixes omega4? True
+gMat * eTurn roots:
+  gMat * eTurn[0] = [0, 0, 0, 0, 0, 1, 0, 0]
+  gMat * eTurn[1] = [0, 0, 0, 0, 1, 0, 0, 0]
+  gMat * eTurn[2] = [0, 0, 0, 0, -1, -1, -1, -1]
+
+=== 3. Standard order preservation counts ===
+  C4 keeps RA Y: 46/240, T3: 84/240, tl: 40/240
+  W  keeps RB gen: 56/240, Y: 72/240
+
+=== 4. Across all 256 orders (with inducedC3 and own b_ord) ===
+  |{r : F_ord(ind_ord r) = F_ord(r)}| values: [46]
+  CRY-1509 (E,Q) class tables across 256 orders: 1 distinct
+    (((0, 30), 2), ((10, 20), 6), ((14, 16), 60), ((15, 15), 52), ((16, 14), 60), ((18, 12), 50), ((24, 6), 10))
+  |{r : gen_RB(W_ord r) = gen_RB(r)}| values: [56]
+  |{r : Y_RB(W_ord r) = Y_RB(r)}| values: [72]

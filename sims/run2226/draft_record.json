@@ -1,0 +1,24 @@
+[
+ {
+  "title": "The observer's settings are free of the pair's hidden ripples exactly until their meeting histories touch; after contact a small closed plate is superdeterministic, and with more chronons the excess washes to a finite-size floor",
+  "statement": "Computed on exact ensembles (run 2226; the plate of run 2149: hop, tick, 'passing the bit'; every hidden root enumerated, equal weight at the start; four systems on tori 6 and 12 with 4 to 10 chronons, 1,200 ticks). (1) Exact: while no member has a contact (two or more on one pixel, firing or not) linking the setting chronons' influence sets with the pair's, the joint law of (settings, pair's hidden part) is a product: I = 0, Hall's M = 0, best local CHSH = 2 (first contact at tick 3 to 5; a theorem: a product map on a product measure). (2) Exact, all 21 x 21 fibre pairs: the shared tick carries nothing of the hidden ripples, I((p3+p5)_X(t); (p3+p5)_Y(t)) = 0 even with t unknown; on raw labels it carries exactly 1 bit, the tick's parity through the drift sign, for the 196 pairs with both sigma != 0; 0 at whole days or with t known. (3) After contact the fine-grained dependence is large and does not decay: I(setting chronons; pair's ripple functions) = 11.2, 12.4, 5.4, 14.6 bits at tick 1,200 (far above the 0.0465 bits a local model needs for 2 sqrt2, computed here by Blahut-Arimoto; Hall's overlap bound |S| <= 2 + 2 M_ov derived by hand). For binary settings and the coarse hidden part that decides the next meeting (present ripple values): with 0 to 2 environment chronons the dynamics stays above a shuffle null (S1: I 0.019 vs 0.011 bits, best local CHSH 2.32 vs 2.18); natural settings (the setting chronon's present bit) reach M_ov 0.44 to 1.0 and CHSH 2.96 to 4.0; with six environment chronons the excess decays to the null within about 270 ticks (I 0.0153 vs 0.0149, CHSH 2.284 vs 2.283), a finite-size floor about 3|lambda|/(2 E ln 2) bits.",
+  "open": "Put in: equal weight at the start; one known visible start; the meeting rule (run 2145); setting functions and the grain of lambda. Settings are functions of a root's state, not run 2220's reading chronon (how a root becomes an SU(2) turn is not on file); the pair is two chronons started on one pixel, not P3's singlet. Small worlds (4 to 10 chronons); the decay to the floor seen in one world only. Reading: the Bell evasion of CRY-2037 is honest where the setting chronons share no meeting history with the pair (exact) or the world is at equilibrium (run 2225 A1: the uniform measure is invariant and a product); conditioned on a known start with contacts, a small world is superdeterministic. Not Lean; no hostile read.",
+  "status": "computed",
+  "kind": "result",
+  "weight": "major",
+  "see": ["CRY-170", "BOT-308", "QUA-122", "QUA-093", "QUA-120", "QUA-089", "CRY-1829", "CRY-2037", "CRY-650"],
+  "lean": [],
+  "moves": "CRY-170 stays open (Socket 2 untouched) but gains the machine's measured M and the derived overlap bound; BOT-308 gets its first net test: exact for disjoint histories, the time-average form fails at the fine grain and holds at the coarse grain only in the larger world, so it stays open with numbers."
+ },
+ {
+  "title": "Question: are the Bell settings' chronons outside the pair's meeting history, or is the world large enough that the contact washes to the floor?",
+  "statement": "Run 2226 leaves the Bell evasion (CRY-2037) resting on one of two conditions: (a) the setting chronons have no contact, direct or through others, with the pair's chronons before the reading (then independence is exact), or (b) the hidden configurations behind a setting are many more than the cells of the hidden part the outcome reads, and the world mixes (then measurement dependence falls to a floor about 3|lambda|/(2 E ln 2) bits, seen once on a 10-chronon torus). Which holds for a laboratory's settings in the machine (a common start; settings from far sources) is not decided.",
+  "open": "A run on larger plates (many environment chronons, open boundary or growing net) measuring the floor against E; how a root becomes a setting turn.",
+  "status": "open",
+  "kind": "question",
+  "weight": "minor",
+  "see": ["BOT-308", "CRY-170", "CRY-2037", "QUA-122"],
+  "lean": [],
+  "moves": "none by itself; names what BOT-308 now needs."
+ }
+]

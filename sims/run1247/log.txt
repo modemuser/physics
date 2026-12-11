@@ -1,0 +1,16 @@
+m 0.02 k 0.1 v 0.9805 |r|^2-R 1.3e-15 |r r'| 1.000000 | R 0.0098 Ravg 0.0103 measured 0.0105 A 0.0105 | B back 0.3028 passed 0.2024 count 0.4948 total 1.000000 | total 1.000000 T 743
+m 0.02 k 0.5 v 0.9991 |r|^2-R 3.9e-18 |r r'| 1.000000 | R 0.0004 Ravg 0.0004 measured 0.0004 A 0.0004 | B back 0.2593 passed 0.2410 count 0.4998 total 1.000000 | total 1.000000 T 730
+m 0.02 k 0.9 v 0.9997 |r|^2-R 5.1e-17 |r r'| 1.000000 | R 0.0002 Ravg 0.0002 measured 0.0002 A 0.0002 | B back 0.2540 passed 0.2461 count 0.4999 total 1.000000 | total 1.000000 T 730
+m 0.02 k 1.4 v 0.9998 |r|^2-R 3.3e-17 |r r'| 1.000000 | R 0.0001 Ravg 0.0001 measured 0.0001 A 0.0001 | B back 0.2509 passed 0.2492 count 0.4999 total 1.000000 | total 1.000000 T 730
+m 0.10 k 0.1 v 0.7053 |r|^2-R 3.8e-15 |r r'| 1.000000 | R 0.1728 Ravg 0.1765 measured 0.1773 A 0.1773 | B back 0.5028 passed 0.0858 count 0.4113 total 0.999995 | total 0.999995 T 1022
+m 0.10 k 0.5 v 0.9788 |r|^2-R 2.7e-16 |r r'| 1.000000 | R 0.0107 Ravg 0.0107 measured 0.0107 A 0.0107 | B back 0.2981 passed 0.2072 count 0.4946 total 1.000000 | total 1.000000 T 745
+m 0.10 k 0.9 v 0.9919 |r|^2-R 1.7e-18 |r r'| 1.000000 | R 0.0041 Ravg 0.0041 measured 0.0041 A 0.0041 | B back 0.2708 passed 0.2312 count 0.4980 total 1.000000 | total 1.000000 T 735
+m 0.10 k 1.4 v 0.9949 |r|^2-R 5.9e-17 |r r'| 1.000000 | R 0.0026 Ravg 0.0026 measured 0.0026 A 0.0026 | B back 0.2550 passed 0.2463 count 0.4987 total 1.000000 | total 1.000000 T 733
+m 0.30 k 0.1 v 0.3071 |r|^2-R 1.1e-16 |r r'| 1.000000 | R 0.5301 Ravg 0.5319 measured 0.5322 A 0.5322 | B back 0.7457 passed 0.0204 count 0.2339 total 0.999983 | total 0.999983 T 2309
+m 0.30 k 0.5 v 0.8403 |r|^2-R 1.4e-17 |r r'| 1.000000 | R 0.0868 Ravg 0.0869 measured 0.0869 A 0.0869 | B back 0.4011 passed 0.1424 count 0.4565 total 1.000000 | total 1.000000 T 863
+m 0.30 k 0.9 v 0.9301 |r|^2-R 9.0e-17 |r r'| 1.000000 | R 0.0362 Ravg 0.0362 measured 0.0362 A 0.0362 | B back 0.3182 passed 0.1999 count 0.4819 total 1.000000 | total 1.000000 T 782
+m 0.30 k 1.4 v 0.9541 |r|^2-R 5.6e-17 |r r'| 1.000000 | R 0.0235 Ravg 0.0235 measured 0.0235 A 0.0235 | B back 0.2689 passed 0.2428 count 0.4883 total 1.000000 | total 1.000000 T 763
+m 0.80 k 0.1 v 0.0965 |r|^2-R 4.4e-16 |r r'| 1.000000 | R 0.8240 Ravg 0.8242 measured 0.8243 A 0.8243 | B back 0.9077 passed 0.0044 count 0.0878 total 0.999998 | total 0.999998 T 7283
+m 0.80 k 0.5 v 0.4221 |r|^2-R 5.6e-17 |r r'| 1.000000 | R 0.4064 Ravg 0.4065 measured 0.4065 A 0.4065 | B back 0.6314 passed 0.0719 count 0.2967 total 1.000000 | total 1.000000 T 1688
+m 0.80 k 0.9 v 0.6055 |r|^2-R 2.8e-17 |r r'| 1.000000 | R 0.2457 Ravg 0.2458 measured 0.2458 A 0.2458 | B back 0.4655 passed 0.1574 count 0.3771 total 1.000000 | total 1.000000 T 1186
+m 0.80 k 1.4 v 0.6914 |r|^2-R 1.1e-16 |r r'| 1.000000 | R 0.1824 Ravg 0.1824 measured 0.1825 A 0.1825 | B back 0.3319 passed 0.2593 count 0.4088 total 1.000000 | total 1.000000 T 1042

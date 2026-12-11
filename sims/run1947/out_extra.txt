@@ -1,0 +1,11 @@
+ C4^0 u2 = (1, 2, 2, 3, 2, 2, 1, 1) W day sum 0 counts (0, 30) | older label: Higgs_10_6
+ C4^1 u2 = (-1, -1, -2, -3, -3, -2, -1, -1) d^c day sum -2 counts (16, 14) | older label: Higgs_10_6
+ C4^2 u2 = (1, 2, 2, 3, 2, 2, 1, 1) W day sum 0 counts (0, 30) | older label: Higgs_10_6
+ C4^3 u2 = (-1, -1, -2, -3, -3, -2, -1, -1) d^c day sum -2 counts (16, 14) | older label: Higgs_10_6
+ older label of u2: Higgs_10_6 1/2 0
+ the 20 roots of the ring of five: all perpendicular to u2: True | labels: Counter({'r': 20})
+ turns of four of the places (a b c d), fifth fixed: 30 | of order 4, fixing u2, keeping kind, charge and counts of all 240 roots: 30
+ so in the tick's frame a W root's four frames are the same root four times: 120 dots in 120 ticks, alpha = 0
+ lepton channels of W+: (hand-overs a day, the pair of places): {(18, 'neighbours on the ring of five'): 5, (6, 'not neighbours'): 5}
+ places of an e^c root under the tick: [3, 4, 0, 1, 2]
+ three tens on three places, three five-bars on any three pairs: placements with a fixed vector: {('B-L', 'pairs inside the three places: 0, pairs wholly outside: 0, pairs with one foot in: 3'): 20, ('B-L', 'pairs inside the three places: 0, pairs wholly outside: 1, pairs with one foot in: 2'): 60}

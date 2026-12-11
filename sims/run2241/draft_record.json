@@ -1,0 +1,59 @@
+[
+ {
+  "id": "CRY-NEW-1",
+  "rope": "crystal",
+  "rung": "The fourth and the Z",
+  "title": "The fourth sixteen can neither be paired off nor kept from the Higgs-shaped roots: within one walker for each chronon pair no charged member has a partner of conjugate charges that is not an antiparticle, and every neutral Higgs-shaped root joins members of all four copies",
+  "statement": "Computed exactly (run 2241, run.py; core/ and run 1937's gN; both readings). (1) Inside M+ the only pairs whose SM weights cancel are nu^c with nu^c; inside reading A's 100 matter-type roots none. (2) The roots with weight opposite to a member of the fourth are, for Q, u^c, e^c, the opposites of matter roots and SO(10)'s own gauge roots (reading B), the opposites of matter roots only (reading A); for d^c and L also the (10,6) roots. So the fourth's ten-part (t', b'_L, t'^c, tau'^c) has no independent partner in E8. (3) Each of the six neutral Higgs-shaped chronon pairs joins up type and neutrino on its own pair of copies and down type and charged lepton on the complementary pair: M^u_jk = v_jk, M^d_jk = v_(complement of jk), zero diagonal; the amounts touching copy 4 are all six, so a fourth untouched forces every amount to zero. Every root sum e1 + e2 with e1 in copy 4 that is a root is a doublet or a colour triplet, never SM-neutral. In reading A each of the ten Higgs-type roots joins the ten at the fourth's place (down type if its pair avoids it, up type if it holds it). (4) C4 keeps colour, T3 and Y on all 240 roots; the tick's orbits mix copy 4 with the three; day sums by copy are a ladder: nothing in the tick or the day separates the fourth's couplings. NEW relative to CRY-838 (one walker per chi, chiral, mass partner Higgs-shaped), CRY-841 and CRY-853 (the complementary pair, reproduced), CRY-1576 (the Z): the conjugate partners root by root in both readings, and that no placing of the amounts leaves the fourth uncoupled. Against H-135 (Eberhardt et al. 2012): the fourth's quark masses are all made by doublet amounts, so in the alignment limit h couples to them as M/v and gg -> H is multiplied as for a sequential fourth generation (textbook, memory).",
+  "open": "Incidence tables only (the bracket's signs not used; not needed for the no-go). The gg -> H step is textbook, not computed. Rests on one walker for each chronon pair (CRY-832, CRY-838) and on SO(10) x SU(4) (B) or the tick's SU(5) x SU(5) (A) as the forces; the exit through E6 x SU(3) is CRY-NEW-2. Not Lean.",
+  "status": "computed",
+  "kind": "result",
+  "date": "2026-12-10",
+  "runs": [
+   2241
+  ],
+  "see": [
+   "CRY-838",
+   "CRY-832",
+   "CRY-841",
+   "CRY-853",
+   "CRY-1576",
+   "CRY-1622",
+   "CRY-1627",
+   "CRY-1153",
+   "CRY-229"
+  ],
+  "lean": [],
+  "rests": []
+ },
+ {
+  "id": "CRY-NEW-2",
+  "rope": "crystal",
+  "rung": "Three and a fourth",
+  "title": "The fourth sixteen sits in the adjoint of the E6 that E8's own family turn fixes: if the forces are what the turn of three fixes, one walker for each chronon pair gives three chiral 27s, SM index exactly 3, and every extra pairs off through SM-neutral amounts with no Higgs",
+  "statement": "Computed exactly (run 2241, run2.py and run3.py; core/; reading B, and A through gN). The turn of three P = s_7 s_8 (E8 alone; CRY-809, CRY-1540) fixes exactly the 72 roots orthogonal to alpha_7 and alpha_8, closed under addition: E6 = SO(10)'s 40 + copy 4 (16) + its opposites (16). So E8 > E6 x SU(3)_P with 248 = (78,1) + (1,8) + (27,3) + (27b,3b) and the fourth sixteen inside the 78 with its mirror. Under reflections in the 78 roots of E6 x SU(3)_P the other 162 roots are two orbits, (27,3) and its opposite (the analogue of CRY-838): one walker for each chronon pair gives the 81 roots of (27,3) = copies 1, 2, 3 (48) + 12 Higgs-shaped + 18 triplets + the 3 carriers from copy 4 to copies 1-3. On it the SM index n(R) - n(Rbar) is 3 for Q, u^c, d^c, L, e^c and all six anomaly sums vanish. Its SM-invariant pairs (d^c, dbar) and (L, Lbar) are joined only by SM-neutral roots of (27,3) (the three nu^c, the three carriers); with amounts there the dbar x d^c table (9 x 18) has rank 9 and Lbar x L (6 x 12) rank 6: every extra gets a Higgs-independent mass, three generations stay chiral. In reading A, P's fixed set is the tens at the fourth's place and at X, the five-bar on {4, X}, the movers 4 <-> X and the 20 gauge roots. NEW relative to CRY-403 and CRY-436 (the branching, top-down; CRY-562: CRY-436's copy 4 is another copy), CRY-1181 and CRY-1217 (81 roots under E7's turn in A), CRY-1418: this fourth (the one P fixes) in E6's adjoint, the orbit theorem, and the vector-like masses, as the one exit from H-135 the structure offers.",
+  "open": "A READING, not forced: that the forces are the commutant of E8's own family turn (E6), not of the stack's turn of four (SO(10), which needs E9's node: CRY-1540). Costs if taken: 32 E6 carriers with a sixteen's charges (must be heavy); three vector-like D quarks and three vector-like lepton doublets (new particles, heavy only if the SM-neutral amounts are large); the electroweak amount must sit on a (10,3) root, which this reading makes a matter label (as reading A's one slot, CRY-1627). Proton decay through the E6 carriers not looked at. Not Lean (the orbit statement is a finite check, a natural port).",
+  "status": "computed",
+  "kind": "lead",
+  "date": "2026-12-10",
+  "runs": [
+   2241
+  ],
+  "see": [
+   "CRY-809",
+   "CRY-1540",
+   "CRY-838",
+   "CRY-403",
+   "CRY-436",
+   "CRY-562",
+   "CRY-1181",
+   "CRY-1217",
+   "CRY-1418",
+   "CRY-216",
+   "CRY-254",
+   "CRY-NEW-1"
+  ],
+  "lean": [],
+  "rests": []
+ }
+]

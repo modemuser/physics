@@ -1,0 +1,54 @@
+[
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2176
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "open_class": "lead",
+  "see": [
+   "CRY-1926",
+   "CRY-1925",
+   "CRY-1900",
+   "CRY-1899",
+   "CRY-1887",
+   "CRY-1888",
+   "CRY-1885"
+  ],
+  "title": "A second pixel does not tell lithium from A = 5: beside a closed four every nucleon root has sum <b,a> = 2<b,h> >= 0, so closures through the edge never exceed exchange pairs; only 32 of 240 edges join nucleon roots (places, movers, the changer) and the best is a mover; nine criteria scored, none binds lithium with A = 5 and Be-8 unbound",
+  "statement": "Computed, exact (run 2176; tick's-frame labels, standard order, five places; raster of CRY-1887; 17 assertions), measured side as run 2174 (a guide, nothing fitted). STRUCTURE. With slots S (two of five places): <P_S,P_T> = <N_S,N_T> = 1 if S, T share one place, 0 if disjoint; <P_S,N_T> = +1, 0, -1 for the same slot, one shared place, disjoint. A link sums to a place, an exchange pair differs by a mover (same kind) or the changer (same slot): only the 10 places, 20 movers and +-changer can be the edge of a closed three between nucleon roots in two adjacent pixels; no gluon and none of the other 202 roots. For a closed four F about h and any nucleon root b, sum over F of <b,a> = 2<b,h> in {0, 2}: the fifth root is (links, exchange, same root) = (1,3,0) 4 roots, (1,1,0) 8, (0,2,0) 4, (0,0,1) 4. With blocks (all products 0) in each pixel and edge r: closures C = #(a + b = +-r) + #(a - b = +-r) less exchange pairs E is <= 0 beside a four for every block and edge (0 only with nothing closed). One edge closes 4 pairs with a four for the changer, its own place and two movers (the partner is the kind-flipped four, whose 4 links and 12 exchange pairs lie on these four edges), else 2. With exchange pairs on the edge not counted (U = E - CE): best C - U = 1 (He-5, He-6), 2 (Li-6: {P15 N45} beside {P12 P34 N13 N24}, edge the mover h2 - h5, both members ending at a common pixel), 2 (Li-7, Be-8 with roots twice), always on a mover between the four's own place and one of its places. Two pixels hold at most (4,4); He-7, He-8, Li-8, B-8 need three. Triangles of pixels: 169 classes of edge triples, the changer in none with a place or a mover; three fours reach 8 closures (8/3 a pair, against 4 for two), four fours 13 (13/6). GUIDE. Nine parameter-free criteria ('some cluster on the fewest pixels with ...') in two families against 27 nuclides with A <= 8 (13 bound) and C-12, O-16: baseline of run 2174 20 of 27; E = 0 with a closure 17 (four in pixel 0; met by nothing above A = 4 that holds a four) or 16 (any blocks; binds A = 5); every exchange pair on the edge 13 (binds everything on two or three pixels except C-12, O-16); the same with no root twice 17 (Li-6 and A = 5 bound, Li-7, Be-7, Be-8 not); L > U 15. Whenever Li-6 is bound, A = 5 is. A post hoc search over ten yes/no features finds no rule that separates. NOT shown: anything with linked members inside a pixel, chains of pixels, or more pixels than the fewest; that a criterion is a law of binding.",
+  "open": "What tells lithium from A = 5 is not in pair counts with one edge per pair of pixels. Next: the outside unit as a linked deuteron or triton (the measured channels alpha + d, alpha + t) instead of a block."
+ },
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2176
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "open_class": "lead",
+  "see": [
+   "CRY-1909",
+   "CRY-1907",
+   "CRY-1908",
+   "CRY-1902",
+   "CRY-1926"
+  ],
+  "title": "The second holon at E17 against a closed four: a triangle of the links and a root of E8' never sum to a root of E8' or a vector of M_17 (products in thirds except at levels 0, +-3); mirrored into E8' a nucleon root rests with one or three link masses and a closed four with four; the sum of a four and members of E8' rests for every A = 5 to 8",
+  "statement": "Computed, exact (run 2176; E17, M_17 on nine null links with <a,b> = a.b - AB; phi of CRY-1909 with origin -> link 9, the five places -> links 1..5; E8' = r(E8''), r the mirror in d_0 for a marked pair of links, five classes of the pair against the five places, the added three and the origin; observer's side; 'at rest' is CRY-1909's projection on the 126 four-link stages). STRUCTURE. A proton root is the triangle of the three places outside its slot, a neutron root minus the triangle of the origin and its slot. <triangle, b> = (sum of b on its three links) - A/3 for b in E8' at level A: integers only at levels 0 and +-3; values to +-5/3, +-8/3, +-4, +-13/3 at |A| = 1, 2, 3, 4. Product -1 occurs 1848 times with roots of the common A6 + A1 (the sum is a root of the rational E8, the first holon's own bracket) and 1008 times at level +-3 (the sum is in thirds, in neither E8 and not in M_17): the two holons do not bracket into each other. mu = r(phi(a)) has level +-1 (at rest in 15 stages, m^2 = 4/3, one link's mass), +-2 (at rest in 1) or +-4 (m^2 = 12, time-like in all 126), by kind and marked pair. A closed four mirrored, r(2(n_k - n_9)), is a doubled root of level +-3 when the marked pair holds exactly one of k and the origin: time-like in all 126 stages, at rest in 15 with m^2 = 64/3 = 16 x 4/3, four link masses (12, 6, 24, 0, 30 of 30 fours in the five classes). All members of a four at rest in one stage: 0, so 0 for any cluster holding one; but the SUM of a four on the links and a block of mu rests in some stage for one more member already (282, 228, 300, 120, 300 of 300 clusters for one neutron; a second four 360, 180, 720, 0, 900 of 900), with m^2 at rest 4/3 or 12 (A = 5), 4/3 to 64/3 (A = 6), up to 100/3 (A = 7), 64/3 (A = 8). With all members in the first holon the sum rests for every cluster at A = 5 and 7 and for none of Li-6 and Be-8. GUIDE: 'bound iff such a sum rests' scores 21 of 27 at best and binds A = 5 and Be-8. NOT shown: that mu is the right copy of a nucleon in the second holon (a choice); other phi; C-12 and O-16 (E25, E33); any mass compared with a measured one.",
+  "open": "The second holon gives a rest frame to a four with anything added, A = 5 included: no gap. Whether the mirrored four's four link masses and the nucleon's one are more than a count is open (not compared with measurement)."
+ }
+]

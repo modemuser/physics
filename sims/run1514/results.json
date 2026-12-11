@@ -1,0 +1,5441 @@
+{
+  "meta": {
+    "run": 1514,
+    "elapsed_sec": 6.18,
+    "python_version": "3.9.6",
+    "a_e_root": [
+      1,
+      1,
+      2,
+      3,
+      2,
+      1,
+      0,
+      0
+    ],
+    "a_e_index": 70
+  },
+  "part1_tits_walk_interference": {
+    "all_words": {
+      "E8_from_alpha1": [
+        {
+          "k": 1,
+          "total_words": 8,
+          "targets_reached_unsigned": 3,
+          "targets_nonzero_signed": 3,
+          "constructive_all_plus": 2,
+          "constructive_all_minus": 1,
+          "constructive_total": 3,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 2,
+          "nonstart_partial_destructive": 0,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 8,
+          "l1_unsigned": 8,
+          "l1_ratio_signed_over_unsigned": "1",
+          "l2_signed_sq": 38,
+          "l2_unsigned_sq": 38,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": []
+        },
+        {
+          "k": 2,
+          "total_words": 64,
+          "targets_reached_unsigned": 6,
+          "targets_nonzero_signed": 6,
+          "constructive_all_plus": 4,
+          "constructive_all_minus": 1,
+          "constructive_total": 5,
+          "partial_destructive": 1,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 5,
+          "nonstart_partial_destructive": 0,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 62,
+          "l1_unsigned": 64,
+          "l1_ratio_signed_over_unsigned": "31/32",
+          "l2_signed_sq": 1564,
+          "l2_unsigned_sq": 1712,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": []
+        },
+        {
+          "k": 3,
+          "total_words": 512,
+          "targets_reached_unsigned": 11,
+          "targets_nonzero_signed": 11,
+          "constructive_all_plus": 5,
+          "constructive_all_minus": 3,
+          "constructive_total": 8,
+          "partial_destructive": 3,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 8,
+          "nonstart_partial_destructive": 2,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 468,
+          "l1_unsigned": 512,
+          "l1_ratio_signed_over_unsigned": "117/128",
+          "l2_signed_sq": 67240,
+          "l2_unsigned_sq": 85128,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 2,
+              "minus_paths": 109,
+              "net_signed_amp": -107,
+              "sample_plus_word_1based": [
+                3,
+                3,
+                1
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 92,
+              "minus_paths": 3,
+              "net_signed_amp": 89,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "k": 4,
+          "total_words": 4096,
+          "targets_reached_unsigned": 19,
+          "targets_nonzero_signed": 19,
+          "constructive_all_plus": 7,
+          "constructive_all_minus": 6,
+          "constructive_total": 13,
+          "partial_destructive": 6,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 13,
+          "nonstart_partial_destructive": 5,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 3452,
+          "l1_unsigned": 4096,
+          "l1_ratio_signed_over_unsigned": "863/1024",
+          "l2_signed_sq": 2939290,
+          "l2_unsigned_sq": 4477730,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 46,
+              "minus_paths": 888,
+              "net_signed_amp": -842,
+              "sample_plus_word_1based": [
+                3,
+                3,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                -1,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 194,
+              "minus_paths": 5,
+              "net_signed_amp": 189,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                3
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 694,
+              "minus_paths": 63,
+              "net_signed_amp": 631,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                2,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "k": 5,
+          "total_words": 32768,
+          "targets_reached_unsigned": 31,
+          "targets_nonzero_signed": 31,
+          "constructive_all_plus": 11,
+          "constructive_all_minus": 9,
+          "constructive_total": 20,
+          "partial_destructive": 11,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 20,
+          "nonstart_partial_destructive": 10,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 24940,
+          "l1_unsigned": 32768,
+          "l1_ratio_signed_over_unsigned": "6235/8192",
+          "l2_signed_sq": 128804688,
+          "l2_unsigned_sq": 243560840,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 666,
+              "minus_paths": 6849,
+              "net_signed_amp": -6183,
+              "sample_plus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 4998,
+              "minus_paths": 837,
+              "net_signed_amp": 4161,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "target_root": [
+                -1,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 1858,
+              "minus_paths": 135,
+              "net_signed_amp": 1723,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                2,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "k": 6,
+          "total_words": 262144,
+          "targets_reached_unsigned": 49,
+          "targets_nonzero_signed": 49,
+          "constructive_all_plus": 18,
+          "constructive_all_minus": 12,
+          "constructive_total": 30,
+          "partial_destructive": 19,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 30,
+          "nonstart_partial_destructive": 18,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 176844,
+          "l1_unsigned": 262144,
+          "l1_ratio_signed_over_unsigned": "44211/65536",
+          "l2_signed_sq": 5629258748,
+          "l2_unsigned_sq": 13537484496,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 7770,
+              "minus_paths": 51276,
+              "net_signed_amp": -43506,
+              "sample_plus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                -1,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 16162,
+              "minus_paths": 2202,
+              "net_signed_amp": 13960,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 35329,
+              "minus_paths": 9010,
+              "net_signed_amp": 26319,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                2,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "k": 7,
+          "total_words": 2097152,
+          "targets_reached_unsigned": 70,
+          "targets_nonzero_signed": 70,
+          "constructive_all_plus": 21,
+          "constructive_all_minus": 18,
+          "constructive_total": 39,
+          "partial_destructive": 31,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 39,
+          "nonstart_partial_destructive": 30,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 1233106,
+          "l1_unsigned": 2097152,
+          "l1_ratio_signed_over_unsigned": "616553/1048576",
+          "l2_signed_sq": 245210127578,
+          "l2_unsigned_sq": 763829283506,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 79942,
+              "minus_paths": 377826,
+              "net_signed_amp": -297884,
+              "sample_plus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 248947,
+              "minus_paths": 86097,
+              "net_signed_amp": 162850,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "target_root": [
+                -1,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 132783,
+              "minus_paths": 28130,
+              "net_signed_amp": 104653,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                2,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "k": 8,
+          "total_words": 16777216,
+          "targets_reached_unsigned": 91,
+          "targets_nonzero_signed": 91,
+          "constructive_all_plus": 21,
+          "constructive_all_minus": 21,
+          "constructive_total": 42,
+          "partial_destructive": 49,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 42,
+          "nonstart_partial_destructive": 48,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 8473134,
+          "l1_unsigned": 16777216,
+          "l1_ratio_signed_over_unsigned": "4236567/8388608",
+          "l2_signed_sq": 10658059076538,
+          "l2_unsigned_sq": 43580062738438,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 758494,
+              "minus_paths": 2763180,
+              "net_signed_amp": -2004686,
+              "sample_plus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                -1,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 1054189,
+              "minus_paths": 310437,
+              "net_signed_amp": 743752,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 1763711,
+              "minus_paths": 764521,
+              "net_signed_amp": 999190,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "k": 9,
+          "total_words": 134217728,
+          "targets_reached_unsigned": 112,
+          "targets_nonzero_signed": 112,
+          "constructive_all_plus": 22,
+          "constructive_all_minus": 20,
+          "constructive_total": 42,
+          "partial_destructive": 70,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 42,
+          "nonstart_partial_destructive": 69,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 57509314,
+          "l1_unsigned": 134217728,
+          "l1_ratio_signed_over_unsigned": "28754657/67108864",
+          "l2_signed_sq": 462916083304864,
+          "l2_unsigned_sq": 2507967195569072,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 6810396,
+              "minus_paths": 20162004,
+              "net_signed_amp": -13351608,
+              "sample_plus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 12612840,
+              "minus_paths": 6477884,
+              "net_signed_amp": 6134956,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "target_root": [
+                -1,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 8205221,
+              "minus_paths": 3111229,
+              "net_signed_amp": 5093992,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "k": 10,
+          "total_words": 1073741824,
+          "targets_reached_unsigned": 131,
+          "targets_nonzero_signed": 131,
+          "constructive_all_plus": 21,
+          "constructive_all_minus": 19,
+          "constructive_total": 40,
+          "partial_destructive": 91,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 40,
+          "nonstart_partial_destructive": 90,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 386520522,
+          "l1_unsigned": 1073741824,
+          "l1_ratio_signed_over_unsigned": "193260261/536870912",
+          "l2_signed_sq": 20116770480183782,
+          "l2_unsigned_sq": 145327381479290278,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 58821260,
+              "minus_paths": 147245876,
+              "net_signed_amp": -88424616,
+              "sample_plus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                -1,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 63194252,
+              "minus_paths": 29166878,
+              "net_signed_amp": 34027374,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 91145688,
+              "minus_paths": 53242672,
+              "net_signed_amp": 37903016,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "E8_from_a_e": [
+        {
+          "k": 1,
+          "total_words": 8,
+          "targets_reached_unsigned": 4,
+          "targets_nonzero_signed": 4,
+          "constructive_all_plus": 2,
+          "constructive_all_minus": 2,
+          "constructive_total": 4,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 3,
+          "nonstart_partial_destructive": 0,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 8,
+          "l1_unsigned": 8,
+          "l1_ratio_signed_over_unsigned": "1",
+          "l2_signed_sq": 28,
+          "l2_unsigned_sq": 28,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": []
+        },
+        {
+          "k": 2,
+          "total_words": 64,
+          "targets_reached_unsigned": 10,
+          "targets_nonzero_signed": 10,
+          "constructive_all_plus": 3,
+          "constructive_all_minus": 6,
+          "constructive_total": 9,
+          "partial_destructive": 1,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 9,
+          "nonstart_partial_destructive": 0,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 58,
+          "l1_unsigned": 64,
+          "l1_ratio_signed_over_unsigned": "29/32",
+          "l2_signed_sq": 762,
+          "l2_unsigned_sq": 1062,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": []
+        },
+        {
+          "k": 3,
+          "total_words": 512,
+          "targets_reached_unsigned": 21,
+          "targets_nonzero_signed": 21,
+          "constructive_all_plus": 8,
+          "constructive_all_minus": 9,
+          "constructive_total": 17,
+          "partial_destructive": 4,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 17,
+          "nonstart_partial_destructive": 3,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 384,
+          "l1_unsigned": 512,
+          "l1_ratio_signed_over_unsigned": "3/4",
+          "l2_signed_sq": 20474,
+          "l2_unsigned_sq": 47266,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                1,
+                2,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 5,
+              "minus_paths": 91,
+              "net_signed_amp": -86,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 7,
+              "minus_paths": 61,
+              "net_signed_amp": -54,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                4
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0
+              ],
+              "plus_paths": 49,
+              "minus_paths": 9,
+              "net_signed_amp": 40,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                7
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "k": 4,
+          "total_words": 4096,
+          "targets_reached_unsigned": 34,
+          "targets_nonzero_signed": 34,
+          "constructive_all_plus": 15,
+          "constructive_all_minus": 9,
+          "constructive_total": 24,
+          "partial_destructive": 10,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 24,
+          "nonstart_partial_destructive": 9,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 2328,
+          "l1_unsigned": 4096,
+          "l1_ratio_signed_over_unsigned": "291/512",
+          "l2_signed_sq": 572728,
+          "l2_unsigned_sq": 2304764,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                1,
+                2,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 100,
+              "minus_paths": 671,
+              "net_signed_amp": -571,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 118,
+              "minus_paths": 369,
+              "net_signed_amp": -251,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                4
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0
+              ],
+              "plus_paths": 272,
+              "minus_paths": 141,
+              "net_signed_amp": 131,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                7
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                1,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "k": 5,
+          "total_words": 32768,
+          "targets_reached_unsigned": 49,
+          "targets_nonzero_signed": 49,
+          "constructive_all_plus": 17,
+          "constructive_all_minus": 11,
+          "constructive_total": 28,
+          "partial_destructive": 21,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 28,
+          "nonstart_partial_destructive": 20,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 12892,
+          "l1_unsigned": 32768,
+          "l1_ratio_signed_over_unsigned": "3223/8192",
+          "l2_signed_sq": 17209378,
+          "l2_unsigned_sq": 118570750,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                1,
+                2,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 1264,
+              "minus_paths": 4692,
+              "net_signed_amp": -3428,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 1266,
+              "minus_paths": 2176,
+              "net_signed_amp": -910,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                4
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0
+              ],
+              "plus_paths": 1545,
+              "minus_paths": 1418,
+              "net_signed_amp": 127,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                7
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "k": 6,
+          "total_words": 262144,
+          "targets_reached_unsigned": 64,
+          "targets_nonzero_signed": 64,
+          "constructive_all_plus": 17,
+          "constructive_all_minus": 13,
+          "constructive_total": 30,
+          "partial_destructive": 34,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 30,
+          "nonstart_partial_destructive": 33,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 76466,
+          "l1_unsigned": 262144,
+          "l1_ratio_signed_over_unsigned": "38233/131072",
+          "l2_signed_sq": 540281134,
+          "l2_unsigned_sq": 6307582190,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                1,
+                2,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 12911,
+              "minus_paths": 32166,
+              "net_signed_amp": -19255,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 11043,
+              "minus_paths": 13303,
+              "net_signed_amp": -2260,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                4
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0
+              ],
+              "plus_paths": 9800,
+              "minus_paths": 11704,
+              "net_signed_amp": -1904,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                7
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "k": 7,
+          "total_words": 2097152,
+          "targets_reached_unsigned": 78,
+          "targets_nonzero_signed": 78,
+          "constructive_all_plus": 19,
+          "constructive_all_minus": 10,
+          "constructive_total": 29,
+          "partial_destructive": 49,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 29,
+          "nonstart_partial_destructive": 48,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 450932,
+          "l1_unsigned": 2097152,
+          "l1_ratio_signed_over_unsigned": "112733/524288",
+          "l2_signed_sq": 16857141176,
+          "l2_unsigned_sq": 343255621216,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                1,
+                2,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 116911,
+              "minus_paths": 220416,
+              "net_signed_amp": -103505,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 86561,
+              "minus_paths": 86762,
+              "net_signed_amp": -201,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                4
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0
+              ],
+              "plus_paths": 69775,
+              "minus_paths": 88054,
+              "net_signed_amp": -18279,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                7
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "k": 8,
+          "total_words": 16777216,
+          "targets_reached_unsigned": 89,
+          "targets_nonzero_signed": 89,
+          "constructive_all_plus": 19,
+          "constructive_all_minus": 6,
+          "constructive_total": 25,
+          "partial_destructive": 64,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 25,
+          "nonstart_partial_destructive": 63,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 2615658,
+          "l1_unsigned": 16777216,
+          "l1_ratio_signed_over_unsigned": "1307829/8388608",
+          "l2_signed_sq": 508136728374,
+          "l2_unsigned_sq": 18996256389958,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                1,
+                2,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 984185,
+              "minus_paths": 1524585,
+              "net_signed_amp": -540400,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 644819,
+              "minus_paths": 599474,
+              "net_signed_amp": 45345,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                4
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0
+              ],
+              "plus_paths": 527709,
+              "minus_paths": 641664,
+              "net_signed_amp": -113955,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                7
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "k": 9,
+          "total_words": 134217728,
+          "targets_reached_unsigned": 100,
+          "targets_nonzero_signed": 100,
+          "constructive_all_plus": 15,
+          "constructive_all_minus": 7,
+          "constructive_total": 22,
+          "partial_destructive": 78,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 22,
+          "nonstart_partial_destructive": 77,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 14920358,
+          "l1_unsigned": 134217728,
+          "l1_ratio_signed_over_unsigned": "7460179/67108864",
+          "l2_signed_sq": 14756303317428,
+          "l2_unsigned_sq": 1065401453318600,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                1,
+                2,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 7919203,
+              "minus_paths": 10680353,
+              "net_signed_amp": -2761150,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 4715840,
+              "minus_paths": 4294523,
+              "net_signed_amp": 421317,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                4
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0
+              ],
+              "plus_paths": 4048869,
+              "minus_paths": 4680682,
+              "net_signed_amp": -631813,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                7
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "k": 10,
+          "total_words": 1073741824,
+          "targets_reached_unsigned": 110,
+          "targets_nonzero_signed": 110,
+          "constructive_all_plus": 11,
+          "constructive_all_minus": 10,
+          "constructive_total": 21,
+          "partial_destructive": 89,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 21,
+          "nonstart_partial_destructive": 88,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 83259228,
+          "l1_unsigned": 1073741824,
+          "l1_ratio_signed_over_unsigned": "20814807/268435456",
+          "l2_signed_sq": 415793795734940,
+          "l2_unsigned_sq": 60424906505905728,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                1,
+                2,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 61946023,
+              "minus_paths": 75773338,
+              "net_signed_amp": -13827315,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 34404657,
+              "minus_paths": 31378001,
+              "net_signed_amp": 3026656,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                4
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0
+              ],
+              "plus_paths": 31004857,
+              "minus_paths": 34547788,
+              "net_signed_amp": -3542931,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                7
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                7
+              ]
+            }
+          ]
+        }
+      ],
+      "E9_from_alpha1_f0": [
+        {
+          "k": 1,
+          "total_words": 9,
+          "targets_reached_unsigned": 3,
+          "targets_nonzero_signed": 3,
+          "constructive_all_plus": 2,
+          "constructive_all_minus": 1,
+          "constructive_total": 3,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 2,
+          "nonstart_partial_destructive": 0,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 9,
+          "l1_unsigned": 9,
+          "l1_ratio_signed_over_unsigned": "1",
+          "l2_signed_sq": 51,
+          "l2_unsigned_sq": 51,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": []
+        },
+        {
+          "k": 2,
+          "total_words": 81,
+          "targets_reached_unsigned": 6,
+          "targets_nonzero_signed": 6,
+          "constructive_all_plus": 4,
+          "constructive_all_minus": 1,
+          "constructive_total": 5,
+          "partial_destructive": 1,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 5,
+          "nonstart_partial_destructive": 0,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 79,
+          "l1_unsigned": 81,
+          "l1_ratio_signed_over_unsigned": "79/81",
+          "l2_signed_sq": 2769,
+          "l2_unsigned_sq": 2969,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": []
+        },
+        {
+          "k": 3,
+          "total_words": 729,
+          "targets_reached_unsigned": 11,
+          "targets_nonzero_signed": 11,
+          "constructive_all_plus": 5,
+          "constructive_all_minus": 3,
+          "constructive_total": 8,
+          "partial_destructive": 3,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 8,
+          "nonstart_partial_destructive": 2,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 679,
+          "l1_unsigned": 729,
+          "l1_ratio_signed_over_unsigned": "679/729",
+          "l2_signed_sq": 156373,
+          "l2_unsigned_sq": 188213,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 2,
+              "minus_paths": 148,
+              "net_signed_amp": -146,
+              "sample_plus_word_1based": [
+                3,
+                3,
+                1
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 128,
+              "minus_paths": 3,
+              "net_signed_amp": 125,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "k": 4,
+          "total_words": 6561,
+          "targets_reached_unsigned": 19,
+          "targets_nonzero_signed": 19,
+          "constructive_all_plus": 7,
+          "constructive_all_minus": 6,
+          "constructive_total": 13,
+          "partial_destructive": 6,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 13,
+          "nonstart_partial_destructive": 5,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 5729,
+          "l1_unsigned": 6561,
+          "l1_ratio_signed_over_unsigned": "5729/6561",
+          "l2_signed_sq": 9006211,
+          "l2_unsigned_sq": 12579475,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 54,
+              "minus_paths": 1400,
+              "net_signed_amp": -1346,
+              "sample_plus_word_1based": [
+                3,
+                3,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                -1,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 268,
+              "minus_paths": 5,
+              "net_signed_amp": 263,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                3
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 1132,
+              "minus_paths": 75,
+              "net_signed_amp": 1057,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                2,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "k": 5,
+          "total_words": 59049,
+          "targets_reached_unsigned": 31,
+          "targets_nonzero_signed": 31,
+          "constructive_all_plus": 11,
+          "constructive_all_minus": 9,
+          "constructive_total": 20,
+          "partial_destructive": 11,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 20,
+          "nonstart_partial_destructive": 10,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 47541,
+          "l1_unsigned": 59049,
+          "l1_ratio_signed_over_unsigned": "15847/19683",
+          "l2_signed_sq": 522397161,
+          "l2_unsigned_sq": 869202877,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 916,
+              "minus_paths": 12504,
+              "net_signed_amp": -11588,
+              "sample_plus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 9503,
+              "minus_paths": 1182,
+              "net_signed_amp": 8321,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "target_root": [
+                -1,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 3008,
+              "minus_paths": 160,
+              "net_signed_amp": 2848,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                2,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "k": 6,
+          "total_words": 531441,
+          "targets_reached_unsigned": 49,
+          "targets_nonzero_signed": 49,
+          "constructive_all_plus": 18,
+          "constructive_all_minus": 12,
+          "constructive_total": 30,
+          "partial_destructive": 19,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 30,
+          "nonstart_partial_destructive": 18,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 388603,
+          "l1_unsigned": 531441,
+          "l1_ratio_signed_over_unsigned": "388603/531441",
+          "l2_signed_sq": 30322182735,
+          "l2_unsigned_sq": 61387853023,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 12496,
+              "minus_paths": 108056,
+              "net_signed_amp": -95560,
+              "sample_plus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                -1,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 30575,
+              "minus_paths": 3087,
+              "net_signed_amp": 27488,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 77738,
+              "minus_paths": 15037,
+              "net_signed_amp": 62701,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                2,
+                3
+              ],
+              "sample_minus_word_1based": [
+                3,
+                3,
+                1,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "E9_from_a_e_f0": [
+        {
+          "k": 1,
+          "total_words": 9,
+          "targets_reached_unsigned": 4,
+          "targets_nonzero_signed": 4,
+          "constructive_all_plus": 2,
+          "constructive_all_minus": 2,
+          "constructive_total": 4,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 3,
+          "nonstart_partial_destructive": 0,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 9,
+          "l1_unsigned": 9,
+          "l1_ratio_signed_over_unsigned": "1",
+          "l2_signed_sq": 39,
+          "l2_unsigned_sq": 39,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": []
+        },
+        {
+          "k": 2,
+          "total_words": 81,
+          "targets_reached_unsigned": 10,
+          "targets_nonzero_signed": 10,
+          "constructive_all_plus": 3,
+          "constructive_all_minus": 6,
+          "constructive_total": 9,
+          "partial_destructive": 1,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 9,
+          "nonstart_partial_destructive": 0,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 75,
+          "l1_unsigned": 81,
+          "l1_ratio_signed_over_unsigned": "25/27",
+          "l2_signed_sq": 1491,
+          "l2_unsigned_sq": 1923,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": []
+        },
+        {
+          "k": 3,
+          "total_words": 729,
+          "targets_reached_unsigned": 22,
+          "targets_nonzero_signed": 22,
+          "constructive_all_plus": 9,
+          "constructive_all_minus": 9,
+          "constructive_total": 18,
+          "partial_destructive": 4,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 18,
+          "nonstart_partial_destructive": 3,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 583,
+          "l1_unsigned": 729,
+          "l1_ratio_signed_over_unsigned": "583/729",
+          "l2_signed_sq": 56113,
+          "l2_unsigned_sq": 108865,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                1,
+                2,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 5,
+              "minus_paths": 127,
+              "net_signed_amp": -122,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 7,
+              "minus_paths": 91,
+              "net_signed_amp": -84,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                4
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 76,
+              "minus_paths": 9,
+              "net_signed_amp": 67,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                7
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "k": 4,
+          "total_words": 6561,
+          "targets_reached_unsigned": 38,
+          "targets_nonzero_signed": 38,
+          "constructive_all_plus": 16,
+          "constructive_all_minus": 12,
+          "constructive_total": 28,
+          "partial_destructive": 10,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 28,
+          "nonstart_partial_destructive": 9,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 4245,
+          "l1_unsigned": 6561,
+          "l1_ratio_signed_over_unsigned": "1415/2187",
+          "l2_signed_sq": 2139173,
+          "l2_unsigned_sq": 6713933,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                1,
+                2,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 120,
+              "minus_paths": 1105,
+              "net_signed_amp": -985,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 146,
+              "minus_paths": 671,
+              "net_signed_amp": -525,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                4
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 520,
+              "minus_paths": 176,
+              "net_signed_amp": 344,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                7
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                1,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "k": 5,
+          "total_words": 59049,
+          "targets_reached_unsigned": 59,
+          "targets_nonzero_signed": 59,
+          "constructive_all_plus": 21,
+          "constructive_all_minus": 16,
+          "constructive_total": 37,
+          "partial_destructive": 22,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 37,
+          "nonstart_partial_destructive": 21,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 28993,
+          "l1_unsigned": 59049,
+          "l1_ratio_signed_over_unsigned": "28993/59049",
+          "l2_signed_sq": 85211225,
+          "l2_unsigned_sq": 436597941,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                1,
+                2,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 1814,
+              "minus_paths": 9072,
+              "net_signed_amp": -7258,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 1926,
+              "minus_paths": 4726,
+              "net_signed_amp": -2800,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                4
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 3481,
+              "minus_paths": 2190,
+              "net_signed_amp": 1291,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                7
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "k": 6,
+          "total_words": 531441,
+          "targets_reached_unsigned": 82,
+          "targets_nonzero_signed": 82,
+          "constructive_all_plus": 25,
+          "constructive_all_minus": 19,
+          "constructive_total": 44,
+          "partial_destructive": 38,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 44,
+          "nonstart_partial_destructive": 37,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 185647,
+          "l1_unsigned": 531441,
+          "l1_ratio_signed_over_unsigned": "185647/531441",
+          "l2_signed_sq": 3571941061,
+          "l2_unsigned_sq": 29357139517,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                1,
+                2,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 22095,
+              "minus_paths": 72368,
+              "net_signed_amp": -50273,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                0,
+                0,
+                0
+              ],
+              "plus_paths": 20549,
+              "minus_paths": 33249,
+              "net_signed_amp": -12700,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                4
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0,
+                0
+              ],
+              "plus_paths": 24239,
+              "minus_paths": 22188,
+              "net_signed_amp": 2051,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                7
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                7
+              ]
+            }
+          ]
+        }
+      ],
+      "E10_from_p0": [
+        {
+          "k": 1,
+          "total_words": 10,
+          "targets_reached_unsigned": 3,
+          "targets_nonzero_signed": 3,
+          "constructive_all_plus": 1,
+          "constructive_all_minus": 2,
+          "constructive_total": 3,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 2,
+          "nonstart_partial_destructive": 0,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 10,
+          "l1_unsigned": 10,
+          "l1_ratio_signed_over_unsigned": "1",
+          "l2_signed_sq": 66,
+          "l2_unsigned_sq": 66,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": []
+        },
+        {
+          "k": 2,
+          "total_words": 100,
+          "targets_reached_unsigned": 6,
+          "targets_nonzero_signed": 6,
+          "constructive_all_plus": 2,
+          "constructive_all_minus": 3,
+          "constructive_total": 5,
+          "partial_destructive": 1,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 5,
+          "nonstart_partial_destructive": 0,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 98,
+          "l1_unsigned": 100,
+          "l1_ratio_signed_over_unsigned": "49/50",
+          "l2_signed_sq": 4580,
+          "l2_unsigned_sq": 4840,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": []
+        },
+        {
+          "k": 3,
+          "total_words": 1000,
+          "targets_reached_unsigned": 10,
+          "targets_nonzero_signed": 10,
+          "constructive_all_plus": 2,
+          "constructive_all_minus": 5,
+          "constructive_total": 7,
+          "partial_destructive": 3,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 7,
+          "nonstart_partial_destructive": 2,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 944,
+          "l1_unsigned": 1000,
+          "l1_ratio_signed_over_unsigned": "118/125",
+          "l2_signed_sq": 329046,
+          "l2_unsigned_sq": 381942,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "plus_paths": 3,
+              "minus_paths": 170,
+              "net_signed_amp": -167,
+              "sample_plus_word_1based": [
+                9,
+                9,
+                9
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                9
+              ]
+            },
+            {
+              "target_root": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1
+              ],
+              "plus_paths": 2,
+              "minus_paths": 193,
+              "net_signed_amp": -191,
+              "sample_plus_word_1based": [
+                9,
+                9,
+                10
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "k": 4,
+          "total_words": 10000,
+          "targets_reached_unsigned": 15,
+          "targets_nonzero_signed": 15,
+          "constructive_all_plus": 3,
+          "constructive_all_minus": 6,
+          "constructive_total": 9,
+          "partial_destructive": 6,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 9,
+          "nonstart_partial_destructive": 5,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 8956,
+          "l1_unsigned": 10000,
+          "l1_ratio_signed_over_unsigned": "2239/2500",
+          "l2_signed_sq": 24130100,
+          "l2_unsigned_sq": 31660084,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "plus_paths": 88,
+              "minus_paths": 1726,
+              "net_signed_amp": -1638,
+              "sample_plus_word_1based": [
+                9,
+                9,
+                1,
+                9
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                9
+              ]
+            },
+            {
+              "target_root": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1
+              ],
+              "plus_paths": 62,
+              "minus_paths": 2080,
+              "net_signed_amp": -2018,
+              "sample_plus_word_1based": [
+                9,
+                9,
+                1,
+                10
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                10
+              ]
+            },
+            {
+              "target_root": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ],
+              "plus_paths": 324,
+              "minus_paths": 6,
+              "net_signed_amp": 318,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                9,
+                8
+              ],
+              "sample_minus_word_1based": [
+                9,
+                9,
+                9,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "k": 5,
+          "total_words": 100000,
+          "targets_reached_unsigned": 21,
+          "targets_nonzero_signed": 21,
+          "constructive_all_plus": 3,
+          "constructive_all_minus": 8,
+          "constructive_total": 11,
+          "partial_destructive": 10,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 11,
+          "nonstart_partial_destructive": 9,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 83816,
+          "l1_unsigned": 100000,
+          "l1_ratio_signed_over_unsigned": "10477/12500",
+          "l2_signed_sq": 1787629260,
+          "l2_unsigned_sq": 2712420180,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "plus_paths": 1622,
+              "minus_paths": 16577,
+              "net_signed_amp": -14955,
+              "sample_plus_word_1based": [
+                9,
+                9,
+                1,
+                1,
+                9
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                9
+              ]
+            },
+            {
+              "target_root": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1
+              ],
+              "plus_paths": 1206,
+              "minus_paths": 21129,
+              "net_signed_amp": -19923,
+              "sample_plus_word_1based": [
+                9,
+                9,
+                1,
+                1,
+                10
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                10
+              ]
+            },
+            {
+              "target_root": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ],
+              "plus_paths": 3994,
+              "minus_paths": 215,
+              "net_signed_amp": 3779,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                9,
+                8
+              ],
+              "sample_minus_word_1based": [
+                9,
+                9,
+                1,
+                9,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "k": 6,
+          "total_words": 1000000,
+          "targets_reached_unsigned": 28,
+          "targets_nonzero_signed": 28,
+          "constructive_all_plus": 4,
+          "constructive_all_minus": 9,
+          "constructive_total": 13,
+          "partial_destructive": 15,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 13,
+          "nonstart_partial_destructive": 14,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 774796,
+          "l1_unsigned": 1000000,
+          "l1_ratio_signed_over_unsigned": "193699/250000",
+          "l2_signed_sq": 132930850608,
+          "l2_unsigned_sq": 237726366072,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "plus_paths": 24051,
+              "minus_paths": 154473,
+              "net_signed_amp": -130422,
+              "sample_plus_word_1based": [
+                9,
+                9,
+                1,
+                1,
+                1,
+                9
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                9
+              ]
+            },
+            {
+              "target_root": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1
+              ],
+              "plus_paths": 18842,
+              "minus_paths": 207258,
+              "net_signed_amp": -188416,
+              "sample_plus_word_1based": [
+                9,
+                9,
+                1,
+                1,
+                1,
+                10
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                10
+              ]
+            },
+            {
+              "target_root": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ],
+              "plus_paths": 44561,
+              "minus_paths": 4640,
+              "net_signed_amp": 39921,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                9,
+                8
+              ],
+              "sample_minus_word_1based": [
+                9,
+                9,
+                1,
+                1,
+                9,
+                8
+              ]
+            }
+          ]
+        }
+      ],
+      "E10_from_a_e_L1_f0": [
+        {
+          "k": 1,
+          "total_words": 10,
+          "targets_reached_unsigned": 6,
+          "targets_nonzero_signed": 6,
+          "constructive_all_plus": 3,
+          "constructive_all_minus": 3,
+          "constructive_total": 6,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 5,
+          "nonstart_partial_destructive": 0,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 10,
+          "l1_unsigned": 10,
+          "l1_ratio_signed_over_unsigned": "1",
+          "l2_signed_sq": 30,
+          "l2_unsigned_sq": 30,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": []
+        },
+        {
+          "k": 2,
+          "total_words": 100,
+          "targets_reached_unsigned": 19,
+          "targets_nonzero_signed": 19,
+          "constructive_all_plus": 7,
+          "constructive_all_minus": 11,
+          "constructive_total": 18,
+          "partial_destructive": 1,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 18,
+          "nonstart_partial_destructive": 0,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 90,
+          "l1_unsigned": 100,
+          "l1_ratio_signed_over_unsigned": "9/10",
+          "l2_signed_sq": 924,
+          "l2_unsigned_sq": 1424,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": []
+        },
+        {
+          "k": 3,
+          "total_words": 1000,
+          "targets_reached_unsigned": 46,
+          "targets_nonzero_signed": 46,
+          "constructive_all_plus": 19,
+          "constructive_all_minus": 21,
+          "constructive_total": 40,
+          "partial_destructive": 6,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 40,
+          "nonstart_partial_destructive": 5,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 728,
+          "l1_unsigned": 1000,
+          "l1_ratio_signed_over_unsigned": "91/125",
+          "l2_signed_sq": 30574,
+          "l2_unsigned_sq": 85294,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                3,
+                5,
+                6,
+                9,
+                7,
+                5,
+                3,
+                2,
+                1,
+                1
+              ],
+              "plus_paths": 11,
+              "minus_paths": 91,
+              "net_signed_amp": -80,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                3,
+                4,
+                6,
+                8,
+                7,
+                5,
+                3,
+                2,
+                1,
+                1
+              ],
+              "plus_paths": 61,
+              "minus_paths": 13,
+              "net_signed_amp": 48,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                4
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                4
+              ]
+            },
+            {
+              "target_root": [
+                3,
+                4,
+                6,
+                9,
+                7,
+                5,
+                4,
+                2,
+                1,
+                1
+              ],
+              "plus_paths": 49,
+              "minus_paths": 15,
+              "net_signed_amp": 34,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                7
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "k": 4,
+          "total_words": 10000,
+          "targets_reached_unsigned": 93,
+          "targets_nonzero_signed": 93,
+          "constructive_all_plus": 37,
+          "constructive_all_minus": 37,
+          "constructive_total": 74,
+          "partial_destructive": 19,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 74,
+          "nonstart_partial_destructive": 18,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 5386,
+          "l1_unsigned": 10000,
+          "l1_ratio_signed_over_unsigned": "2693/5000",
+          "l2_signed_sq": 1129642,
+          "l2_unsigned_sq": 5879874,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                3,
+                5,
+                6,
+                9,
+                7,
+                5,
+                3,
+                2,
+                1,
+                1
+              ],
+              "plus_paths": 236,
+              "minus_paths": 671,
+              "net_signed_amp": -435,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                3,
+                4,
+                6,
+                8,
+                7,
+                5,
+                3,
+                2,
+                1,
+                1
+              ],
+              "plus_paths": 369,
+              "minus_paths": 230,
+              "net_signed_amp": 139,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                4
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                1,
+                4
+              ]
+            },
+            {
+              "target_root": [
+                3,
+                4,
+                6,
+                9,
+                7,
+                5,
+                4,
+                2,
+                1,
+                1
+              ],
+              "plus_paths": 272,
+              "minus_paths": 243,
+              "net_signed_amp": 29,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                7
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                1,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "k": 5,
+          "total_words": 100000,
+          "targets_reached_unsigned": 163,
+          "targets_nonzero_signed": 163,
+          "constructive_all_plus": 65,
+          "constructive_all_minus": 52,
+          "constructive_total": 117,
+          "partial_destructive": 46,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 117,
+          "nonstart_partial_destructive": 45,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 39598,
+          "l1_unsigned": 100000,
+          "l1_ratio_signed_over_unsigned": "19799/50000",
+          "l2_signed_sq": 45713834,
+          "l2_unsigned_sq": 442837438,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                3,
+                5,
+                6,
+                9,
+                7,
+                5,
+                3,
+                2,
+                1,
+                1
+              ],
+              "plus_paths": 3199,
+              "minus_paths": 4817,
+              "net_signed_amp": -1618,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                3,
+                4,
+                6,
+                8,
+                7,
+                5,
+                3,
+                2,
+                1,
+                1
+              ],
+              "plus_paths": 2341,
+              "minus_paths": 2581,
+              "net_signed_amp": -240,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                4
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "target_root": [
+                3,
+                4,
+                6,
+                9,
+                7,
+                5,
+                4,
+                2,
+                1,
+                1
+              ],
+              "plus_paths": 1741,
+              "minus_paths": 2524,
+              "net_signed_amp": -783,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                7
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "k": 6,
+          "total_words": 1000000,
+          "targets_reached_unsigned": 261,
+          "targets_nonzero_signed": 261,
+          "constructive_all_plus": 84,
+          "constructive_all_minus": 84,
+          "constructive_total": 168,
+          "partial_destructive": 93,
+          "exact_zero_destructive": 0,
+          "nonstart_constructive": 168,
+          "nonstart_partial_destructive": 92,
+          "nonstart_exact_zero_destructive": 0,
+          "l1_signed": 273196,
+          "l1_unsigned": 1000000,
+          "l1_ratio_signed_over_unsigned": "68299/250000",
+          "l2_signed_sq": 1951550916,
+          "l2_unsigned_sq": 35288951012,
+          "sample_exact_zero_examples": [],
+          "sample_nonstart_partial_examples": [
+            {
+              "target_root": [
+                3,
+                5,
+                6,
+                9,
+                7,
+                5,
+                3,
+                2,
+                1,
+                1
+              ],
+              "plus_paths": 35032,
+              "minus_paths": 36145,
+              "net_signed_amp": -1113,
+              "sample_plus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                2
+              ],
+              "sample_minus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                3,
+                4,
+                6,
+                8,
+                7,
+                5,
+                3,
+                2,
+                1,
+                1
+              ],
+              "plus_paths": 17712,
+              "minus_paths": 23474,
+              "net_signed_amp": -5762,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                4
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "target_root": [
+                3,
+                4,
+                6,
+                9,
+                7,
+                5,
+                4,
+                2,
+                1,
+                1
+              ],
+              "plus_paths": 14731,
+              "minus_paths": 21479,
+              "net_signed_amp": -6748,
+              "sample_plus_word_1based": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                7
+              ],
+              "sample_minus_word_1based": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                7
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "reduced_weyl_elements": {
+      "E8_from_alpha1": [
+        {
+          "k": 1,
+          "distinct_weyl_elements_len_k": 8,
+          "targets_reached": 3,
+          "constructive_same_sign": 3,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": []
+        },
+        {
+          "k": 2,
+          "distinct_weyl_elements_len_k": 35,
+          "targets_reached": 6,
+          "constructive_same_sign": 6,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": []
+        },
+        {
+          "k": 3,
+          "distinct_weyl_elements_len_k": 112,
+          "targets_reached": 11,
+          "constructive_same_sign": 11,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": []
+        },
+        {
+          "k": 4,
+          "distinct_weyl_elements_len_k": 294,
+          "targets_reached": 19,
+          "constructive_same_sign": 19,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": []
+        },
+        {
+          "k": 5,
+          "distinct_weyl_elements_len_k": 672,
+          "targets_reached": 31,
+          "constructive_same_sign": 31,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": []
+        },
+        {
+          "k": 6,
+          "distinct_weyl_elements_len_k": 1386,
+          "targets_reached": 49,
+          "constructive_same_sign": 49,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": []
+        },
+        {
+          "k": 7,
+          "distinct_weyl_elements_len_k": 2640,
+          "targets_reached": 70,
+          "constructive_same_sign": 70,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": []
+        },
+        {
+          "k": 8,
+          "distinct_weyl_elements_len_k": 4718,
+          "targets_reached": 91,
+          "constructive_same_sign": 87,
+          "partial_destructive": 4,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": [
+            {
+              "target_root": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "plus_weyl_elements": 1,
+              "minus_weyl_elements": 49,
+              "word_plus_1based": [
+                3,
+                1,
+                4,
+                2,
+                3,
+                4,
+                5,
+                4
+              ],
+              "word_minus_1based": [
+                2,
+                3,
+                1,
+                4,
+                2,
+                3,
+                1,
+                6
+              ]
+            },
+            {
+              "target_root": [
+                0,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "plus_weyl_elements": 1,
+              "minus_weyl_elements": 49,
+              "word_plus_1based": [
+                3,
+                1,
+                4,
+                2,
+                3,
+                5,
+                4,
+                3
+              ],
+              "word_minus_1based": [
+                2,
+                3,
+                1,
+                4,
+                2,
+                5,
+                7,
+                8
+              ]
+            },
+            {
+              "target_root": [
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "plus_weyl_elements": 49,
+              "minus_weyl_elements": 1,
+              "word_plus_1based": [
+                2,
+                3,
+                1,
+                4,
+                3,
+                1,
+                5,
+                7
+              ],
+              "word_minus_1based": [
+                3,
+                1,
+                4,
+                2,
+                3,
+                5,
+                4,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "E8_from_a_e": [
+        {
+          "k": 1,
+          "distinct_weyl_elements_len_k": 8,
+          "targets_reached": 4,
+          "constructive_same_sign": 4,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": []
+        },
+        {
+          "k": 2,
+          "distinct_weyl_elements_len_k": 35,
+          "targets_reached": 10,
+          "constructive_same_sign": 10,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": []
+        },
+        {
+          "k": 3,
+          "distinct_weyl_elements_len_k": 112,
+          "targets_reached": 21,
+          "constructive_same_sign": 20,
+          "partial_destructive": 1,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": [
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_weyl_elements": 18,
+              "minus_weyl_elements": 1,
+              "word_plus_1based": [
+                1,
+                3,
+                1
+              ],
+              "word_minus_1based": [
+                2,
+                4,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "k": 4,
+          "distinct_weyl_elements_len_k": 294,
+          "targets_reached": 34,
+          "constructive_same_sign": 32,
+          "partial_destructive": 2,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": [
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_weyl_elements": 18,
+              "minus_weyl_elements": 7,
+              "word_plus_1based": [
+                1,
+                3,
+                1,
+                5
+              ],
+              "word_minus_1based": [
+                1,
+                2,
+                4,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0
+              ],
+              "plus_weyl_elements": 18,
+              "minus_weyl_elements": 1,
+              "word_plus_1based": [
+                1,
+                3,
+                1,
+                7
+              ],
+              "word_minus_1based": [
+                2,
+                4,
+                2,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "k": 5,
+          "distinct_weyl_elements_len_k": 672,
+          "targets_reached": 49,
+          "constructive_same_sign": 42,
+          "partial_destructive": 7,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": [
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_weyl_elements": 12,
+              "minus_weyl_elements": 25,
+              "word_plus_1based": [
+                1,
+                3,
+                1,
+                5,
+                6
+              ],
+              "word_minus_1based": [
+                1,
+                2,
+                3,
+                4,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0
+              ],
+              "plus_weyl_elements": 18,
+              "minus_weyl_elements": 7,
+              "word_plus_1based": [
+                1,
+                3,
+                1,
+                5,
+                7
+              ],
+              "word_minus_1based": [
+                1,
+                2,
+                4,
+                2,
+                7
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_weyl_elements": 2,
+              "minus_weyl_elements": 36,
+              "word_plus_1based": [
+                2,
+                4,
+                2,
+                3,
+                4
+              ],
+              "word_minus_1based": [
+                1,
+                3,
+                1,
+                4,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "k": 6,
+          "distinct_weyl_elements_len_k": 1386,
+          "targets_reached": 64,
+          "constructive_same_sign": 50,
+          "partial_destructive": 14,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": [
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_weyl_elements": 5,
+              "minus_weyl_elements": 60,
+              "word_plus_1based": [
+                1,
+                3,
+                1,
+                5,
+                6,
+                5
+              ],
+              "word_minus_1based": [
+                1,
+                2,
+                3,
+                1,
+                4,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                2,
+                2,
+                3,
+                2,
+                2,
+                1,
+                0
+              ],
+              "plus_weyl_elements": 43,
+              "minus_weyl_elements": 1,
+              "word_plus_1based": [
+                1,
+                2,
+                3,
+                1,
+                7,
+                6
+              ],
+              "word_minus_1based": [
+                4,
+                7,
+                6,
+                5,
+                4,
+                2
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0
+              ],
+              "plus_weyl_elements": 13,
+              "minus_weyl_elements": 25,
+              "word_plus_1based": [
+                1,
+                3,
+                1,
+                5,
+                6,
+                7
+              ],
+              "word_minus_1based": [
+                1,
+                2,
+                3,
+                4,
+                2,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "k": 7,
+          "distinct_weyl_elements_len_k": 2640,
+          "targets_reached": 78,
+          "constructive_same_sign": 53,
+          "partial_destructive": 25,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": [
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_weyl_elements": 1,
+              "minus_weyl_elements": 109,
+              "word_plus_1based": [
+                1,
+                3,
+                1,
+                5,
+                6,
+                5,
+                8
+              ],
+              "word_minus_1based": [
+                1,
+                2,
+                3,
+                1,
+                4,
+                2,
+                3
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0
+              ],
+              "plus_weyl_elements": 12,
+              "minus_weyl_elements": 60,
+              "word_plus_1based": [
+                1,
+                3,
+                1,
+                5,
+                6,
+                5,
+                7
+              ],
+              "word_minus_1based": [
+                1,
+                2,
+                3,
+                1,
+                4,
+                2,
+                7
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                2,
+                2,
+                3,
+                2,
+                2,
+                1,
+                0
+              ],
+              "plus_weyl_elements": 78,
+              "minus_weyl_elements": 7,
+              "word_plus_1based": [
+                1,
+                2,
+                3,
+                1,
+                4,
+                7,
+                6
+              ],
+              "word_minus_1based": [
+                1,
+                4,
+                7,
+                6,
+                5,
+                4,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "k": 8,
+          "distinct_weyl_elements_len_k": 4718,
+          "targets_reached": 89,
+          "constructive_same_sign": 54,
+          "partial_destructive": 35,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": [
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                0,
+                0
+              ],
+              "plus_weyl_elements": 90,
+              "minus_weyl_elements": 30,
+              "word_plus_1based": [
+                1,
+                2,
+                3,
+                1,
+                4,
+                2,
+                3,
+                4
+              ],
+              "word_minus_1based": [
+                1,
+                3,
+                1,
+                5,
+                4,
+                2,
+                6,
+                8
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                1,
+                1,
+                0
+              ],
+              "plus_weyl_elements": 26,
+              "minus_weyl_elements": 108,
+              "word_plus_1based": [
+                1,
+                3,
+                1,
+                5,
+                6,
+                5,
+                8,
+                7
+              ],
+              "word_minus_1based": [
+                1,
+                2,
+                3,
+                1,
+                4,
+                2,
+                3,
+                7
+              ]
+            },
+            {
+              "target_root": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                2,
+                1,
+                0
+              ],
+              "plus_weyl_elements": 113,
+              "minus_weyl_elements": 5,
+              "word_plus_1based": [
+                1,
+                2,
+                3,
+                1,
+                4,
+                2,
+                7,
+                6
+              ],
+              "word_minus_1based": [
+                1,
+                3,
+                1,
+                5,
+                6,
+                5,
+                7,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "E10_from_p0": [
+        {
+          "k": 1,
+          "distinct_weyl_elements_len_k": 10,
+          "targets_reached": 3,
+          "constructive_same_sign": 3,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": []
+        },
+        {
+          "k": 2,
+          "distinct_weyl_elements_len_k": 54,
+          "targets_reached": 6,
+          "constructive_same_sign": 6,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": []
+        },
+        {
+          "k": 3,
+          "distinct_weyl_elements_len_k": 210,
+          "targets_reached": 10,
+          "constructive_same_sign": 10,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": []
+        },
+        {
+          "k": 4,
+          "distinct_weyl_elements_len_k": 660,
+          "targets_reached": 15,
+          "constructive_same_sign": 15,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": []
+        },
+        {
+          "k": 5,
+          "distinct_weyl_elements_len_k": 1782,
+          "targets_reached": 21,
+          "constructive_same_sign": 21,
+          "partial_destructive": 0,
+          "exact_zero_destructive": 0,
+          "opposite_sign_examples": []
+        }
+      ]
+    },
+    "e8_all_240_roots_with_exact_zero_k1_to_6": 0,
+    "e8_alpha1_k1_to_60_exact_zero_total": 0,
+    "e8_ae_k1_to_60_exact_zero_total": 0
+  },
+  "part2_bell_chsh_16d": {
+    "L_q_cosets": [
+      [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "M_q_cosets": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ]
+    ],
+    "subalgebras": {
+      "D5": {
+        "name": "D5_nodes_1_to_5",
+        "size": 32,
+        "nonzero_q0_count": 11,
+        "nonzero_q1_count": 20,
+        "q0_cosets": [
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "anticommuting_q0_pairs_count": 40,
+        "anticommuting_q1_pairs_count": 120,
+        "first_anticommuting_q0_pair": [
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "first_anticommuting_q1_pair": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "A3": {
+        "name": "A3_blind5_nodes_7_8_negTHETA",
+        "size": 8,
+        "nonzero_q0_count": 1,
+        "nonzero_q1_count": 6,
+        "q0_cosets": [
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "anticommuting_q0_pairs_count": 0,
+        "anticommuting_q1_pairs_count": 12,
+        "first_anticommuting_q0_pair": null,
+        "first_anticommuting_q1_pair": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "D5_A3_all_commute": true,
+      "D4": {
+        "name": "D4_nodes_1_to_4",
+        "size": 16,
+        "nonzero_q0_count": 5,
+        "nonzero_q1_count": 10,
+        "q0_cosets": [
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "anticommuting_q0_pairs_count": 10,
+        "anticommuting_q1_pairs_count": 30,
+        "first_anticommuting_q0_pair": [
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "first_anticommuting_q1_pair": [
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "A4": {
+        "name": "A4_blind4_nodes_6_7_8_negTHETA",
+        "size": 16,
+        "nonzero_q0_count": 5,
+        "nonzero_q1_count": 10,
+        "q0_cosets": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "anticommuting_q0_pairs_count": 10,
+        "anticommuting_q1_pairs_count": 30,
+        "first_anticommuting_q0_pair": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "first_anticommuting_q1_pair": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "D4_A4_all_commute": true
+    },
+    "test_2A_pure_2_1_8": {
+      "D4_A4_anticommuting_q0_quads_checked": 100,
+      "all_D4_A4_quads_charpoly_exact": [
+        1,
+        0,
+        -32,
+        0,
+        384,
+        0,
+        -2048,
+        0,
+        4096,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "eigenvalues_S_pure_exact": "+2*sqrt(2) (x4), 0 (x8), -2*sqrt(2) (x4)",
+      "eigenvalues_S_pure_approx": [
+        2.8284271247461903,
+        0.0,
+        -2.8284271247461903
+      ],
+      "D5_A3_skew_charpoly_exact": [
+        1,
+        0,
+        32,
+        0,
+        384,
+        0,
+        2048,
+        0,
+        4096,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "canonical_quad": {
+        "cA": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cAp": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cB": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "cBp": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "Qsqrt2_eigenspace_dim_over_Q": 8,
+        "sample_eigenvector_a_part": [
+          "-1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "-1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "-1",
+          "0"
+        ],
+        "sample_eigenvector_b_part": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "-1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "comp_basis_expectations": [
+          "-1",
+          "1"
+        ],
+        "one_U_expectations": [
+          "-1",
+          "0",
+          "1"
+        ],
+        "two_U_expectations": [
+          "-1",
+          "0",
+          "1"
+        ]
+      },
+      "max_abs_comp_basis_across_all_D4_A4": "1",
+      "max_abs_one_U_across_all_D4_A4": "1"
+    },
+    "test_2B_weil_rotated": {
+      "D4_vs_A4": {
+        "label": "D4_vs_A4_with_U6_U7_U8",
+        "valid_configs_tested": 60,
+        "max_comp_basis_S_times_sqrt2": 2,
+        "max_comp_basis_S_approx": 1.414213562373095,
+        "max_1U_S_times_sqrt2": "2",
+        "max_1U_S_approx": 1.414213562373095,
+        "single_U_hits_2sqrt2": false,
+        "single_U_example": null,
+        "two_U_hits_2sqrt2": false,
+        "two_U_example": null
+      },
+      "A4_vs_D4": {
+        "label": "A4_vs_D4_with_U1_to_U4",
+        "valid_configs_tested": 80,
+        "max_comp_basis_S_times_sqrt2": 2,
+        "max_comp_basis_S_approx": 1.414213562373095,
+        "max_1U_S_times_sqrt2": "2",
+        "max_1U_S_approx": 1.414213562373095,
+        "single_U_hits_2sqrt2": false,
+        "single_U_example": null,
+        "two_U_hits_2sqrt2": false,
+        "two_U_example": null
+      },
+      "D4_vs_A4_bfs_min_U_depth": {
+        "total_D4_A4_configs": 60,
+        "min_U_depth": 5,
+        "U_nodes_1based_eval_order": [
+          1,
+          3,
+          4,
+          6,
+          5
+        ],
+        "weil_obs_node_1based": 6,
+        "cA": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cAp": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cB": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "plus_2sqrt2_states_t_and_compS_sqrt2": [
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "minus_2sqrt2_states_t_and_compS_sqrt2": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "general_sample": {
+        "label": "general_2_1_8_sample",
+        "valid_configs_tested": 39,
+        "max_comp_basis_S_times_sqrt2": 2,
+        "max_comp_basis_S_approx": 1.414213562373095,
+        "max_1U_S_times_sqrt2": "4",
+        "max_1U_S_approx": 2.82842712474619,
+        "single_U_hits_2sqrt2": true,
+        "single_U_example": {
+          "cA": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cAp": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cB": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "weil_obs_node_1based": 1,
+          "state_t_idx": 12,
+          "state_U_node_1based": 6,
+          "comp_state_S_times_sqrt2": 2,
+          "comp_state_S_approx": 1.414213562373095,
+          "weil_state_S_times_sqrt2": 4,
+          "weil_state_S_exact": "2*sqrt(2)",
+          "weil_state_S_approx": 2.82842712474619,
+          "superposition_vector_times_sqrt2": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "two_U_hits_2sqrt2": false,
+        "two_U_example": null
+      }
+    }
+  }
+}

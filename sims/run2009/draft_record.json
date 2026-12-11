@@ -1,0 +1,26 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "kind": "result",
+ "status": "computed",
+ "date": "2026-12-06",
+ "rung": "A mass joins left to right",
+ "origin": "ours",
+ "rests": [],
+ "weight": "major",
+ "runs": [
+  2009
+ ],
+ "title": "Multi-storey mirror nexus (E12/1..E38): order-free lambda_n*kappa_max factors, Class C 1+2 preservation (0/12210 broken) with order-c literal-trace passes (3 PDG, 3 M_Z), and failure of run2003's passes at M_Z",
+ "statement": "Run 2009 (sims/run2009/run.py), exact in Q(lambda_n), sympy, and 70-dps mpmath across reflection orders (c, lit, bip) and tick's five places (3,2,1,X,4) -> (1/E12, E13, E18, E25, E38). STRUCTURE. (1) Order-free mirror-distance factors verified from (x-1)chi_n(x) = x^(n-2)(x^3-x-1)+(x^3+x^2-1) across c, lit, bip for N = 13, 18, 25, 38: prod_{13}^N lambda_n = (1.2806, 4.8758, 34.3215, 1324.5185), prod_{10}^N lambda_n = 1.825362 * prod_{13}^N lambda_n, lambda_N^(N-12) = (1.2806, 5.1924, 38.2592, 1496.1039), lambda_N^(N-9) = (2.6897, 11.8317, 88.7122, 3477.7912), and kappa_max(N)*prod_{13}^N lambda_n = (5.6530, 27.9486, 300.6142, 27125.2939) using exact kappa_max = (3+sqrt(2), 4+sqrt(3), 5+4cos(pi/9), 3*phi+7+phi^2*sqrt(3(phi+2))) with phi=(1+sqrt(5))/2. Against PDG (sims/run1926/pdg) as guide only, (E18, E25, E38) gives 0/132 step-ratio hits within 1.3x, while (E13, E18, E25) with lambda_N^(2(N-12)) and lambda_N^(2(N-9)) matches down-quark steps within 1.02..1.25x (1.02..1.15x at M_Z). (2) Across all 12210 multi-storey Class C assignments (8880 core + 3330 distance-rescaled), 0/12210 break the 1+2 block-diagonal zero pattern (pattern_broken_down = 0), so run2003's exact block quadratic holds throughout. READING (run1987 tolerances <=2.0 abs, <=1.3 within). (3) Under literal trace sum_c M_c M_c^+ (no sqrt(3) colour-mean factor), 36/12210 multi-storey cases pass at PDG including 3 in order c (p3=1 sym kp(right) frame 14,23 J=4X: min_place [0.6632, 0.8187, 0.9016], within [1.2346, 1.1012]; ten_mirror [0.9238, 0.8155, 1.0357]), and 14/12210 pass at M_Z (MZ_MEM from sims/run1875/run.py) including 3 dist cases in order c (ten_mirror kp_L*km_R+km_L*kp_R J=2X,3X, e.g. [1.2749, 1.1694, 0.9555]). (4) Re-testing run2003's passes at common-scale M_Z: E12 c km(left) run1968 12,34 J=1X fails both literal trace ([0.2121, 0.2186, 0.2717]) and colour mean ([0.3673, 0.3786, 0.4706]); all 8 literal-trace passes of run2003 (lit kp_L*kp_R, bip y_sym(ten)) fail literal trace at M_Z (<0.5), surviving only under colour mean (15/3330 mean, 3/3330 trace, 0 in c). NOT shown: up-quark masses or CKM mixing on the order-c multi-storey passes; derivation of place 3's E9 weight without choosing 1 vs E12; in-repo 4-loop RG integration from PDG to M_Z; Lean.",
+ "open": "Test up-quark masses and CKM mixing on the order-c multi-storey literal-trace candidates (p3=1 sym kp(right) frame 14,23 J=4X and dist ten_mirror kp_L*km_R+km_L*kp_R frame 14,23 J=2X,3X), and check whether E9's E3/E4 projection fixes place 3's weight without choosing 1 vs E12.",
+ "open_class": "lead",
+ "see": [
+  "CRY-1767",
+  "CRY-1759",
+  "CRY-1766",
+  "CRY-1751",
+  "CRY-1758",
+  "CRY-330"
+ ]
+}

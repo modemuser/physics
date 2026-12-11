@@ -1,0 +1,82 @@
+\section{The black sphere: where the lapse vanishes}\label{dark-holes}
+The chapter ends with the limit of the modem's number. The number has an end: as $u \to 1$ no tick is empty, the clock $N$ goes to nought and the ruler $L = \psi^2$ to four.
+
+\[N = 0 \iff \alpha = 0 \iff u = 1 .\]
+
+In the metric of this chapter that end is the sphere $\rho = M/2$, at areal radius $R = 2M$ and of proper area $16\pi M^2$. Where every tick carries a bit the clock stops. Counts are never negative, one of the few things we put in, counted once in our ledger; so beyond the sphere a share would be negative: whole counts give $u \le 1$, the areal radius $R = \rho\,\psi^2$ is at least $2M$ with equality only at $\rho = M/2$, and $\rho \to M^2/(4\rho)$ keeps it, so the chart's inside is the outside again. The chart has no inside of its own, and we postulate a black sphere, not a black hole. That is not the absence of a singularity: a falling body reaches $\rho = M/2$ in finite proper time, and what the model has there is open. A body with mass turns back strictly outside. These are theorems in Lean \mk{CRY-739, CRY-1593, CRY-1670, CRY-1264}.
+
+This section says what is shown at the limit and what is not, in three layers kept apart: the smooth excess (calculus), whole counts at a place (integer shares), and the lattice's dynamics (stochastic counts on the body-centred lattice). It ends with what is given by hand.
+
+The result that bears on the model most is an open problem and is stated as one: the model, as it stands, turns coherent matter back before the limit, where no surface that returns matter is observed, and a place with whole counts fills in finitely many ticks if the rules are read literally. It is not a singularity-free theorem: a place with $\alpha = 0$ exactly is allowed by the counts.
+
+\paragraph{The clock as a ratio of whole counts}
+With $u = M/(2\rho)$ the clock is
+
+\[N = \frac{1 - u}{1 + u} = \frac{\alpha}{\omega}, \qquad \text{nought exactly when } u = 1,\ \text{that is } \rho = M/2 ,\]
+
+where $\alpha = 0$, $\psi^2 = 4$ and the coordinate speed of light is nought \mk{CRY-739, CRY-651}. On a place of whole counts, $Q$ ticks carrying a bit out of $B \ge 2$, $N = (B - Q)/Q$, which is nought if and only if $Q = B$, and whenever one tick at least is empty,
+
+\[N \;\ge\; \frac{1}{B - 1} > 0 .\]
+
+This is Lean \mk{CRY-739, CRY-1175}. With the harmonic profile, the place with $k$ empty ticks lies at
+
+\[\rho_k = \frac{M}{2}\,\frac{B}{B - 2k}, \qquad \alpha = \frac{k}{B}, \qquad N = \frac{k}{B - k},\]
+
+so the first shell is $M/(B - 2)$ outside $M/2$ and the black sphere has proper area $16\pi M^2$ (Lean \mk{CRY-1259}; the shells are defined by $\alpha = k/B$, so this is a change of description and not a test of the profile against counts). The theorems are for real $B$ and $k$ with the stated non-vanishing hypotheses.
+
+\paragraph{The far time diverges for the smooth profile}
+For $\rho_0 > M/2$ the far observer's time $\int_\rho^{\rho_0}\psi^2/N\,d\rho'$ is at least $\tfrac{M}{2}\ln\frac{\rho_0 - M/2}{\rho - M/2}$ and so diverges as $\rho \to M/2$; the speed rule $d\rho/dt = -N/\psi^2$ is a hypothesis of the theorem (Lean \mk{CRY-1175}). The integrand has the residue $4M$, so the time is $4M\ln\frac{1}{\rho - M/2} + O(1)$ (computed exactly \mk{CRY-1266}); in the chart of the section on the map at the modem it is $8M\phi + O(1)$ at infinite height (Lean \mk{CRY-1282}). No walker arriving from outside reaches $\alpha = 0$ in finite far time of the profile; this is the ordinary far-observer divergence of any horizon, and the time along the body's own worldline is a different quantity, not treated here.
+
+Near the limit the proper distance $s$ from it is $s = \rho + M\ln(2\rho/M) - M^2/(4\rho)$ and, in Lean \mk{CRY-1262},
+
+\[\frac{N}{s} \to \kappa = \frac{1}{4M}, \qquad N = \kappa s + 0\cdot s^2 + O(s^3) ,\]
+
+the quadratic term vanishing; by series $N = \frac{s}{4M} - \frac{s^3}{96M^3} + \frac{11 s^5}{15360 M^5} + O(s^7)$ (computed, and re-derived by inversion) \mk{CRY-1270}. The coordinate gap $\rho - M/2$ shrinks at the rate $\kappa$ and not $2\kappa$ (bounds in Lean, the limit by hand); the areal gap $R - 2M$ goes as $N^2$ (by hand) \mk{CRY-1262, CRY-1270}. The far tick then acts as the boost of Rindler's form (known). A body held at rest at $\rho > M/2$ has proper acceleration $a = N'/(N\psi^2) = M/(R^2 N)$, which grows without bound, while
+
+\[N a = \frac{M}{R^2}, \qquad 0 < \frac{1}{4M} - N a \le \frac{(\rho - M/2)^2}{2M^3}\]
+
+tends to $\kappa$, the surface gravity of Schwarzschild's solution, as a limit (Lean \mk{CRY-791}). The number $\kappa/(2\pi) = 1/(8\pi M)$ is a number of that limit. We read it as a temperature, and the reading is given by hand (the section 'What is given by hand' below): no thermal spectrum is derived, and Tolman's law of the section on the tests makes the local temperature of a field in equilibrium grow without bound in the same limit.
+
+\paragraph{A body with mass turns back strictly outside the limit}
+On the walk's shell $\cos w = \cos m\cos q$ a body of mass angle $m$ released at rest at lapse $N_0$ turns back where $N_0/N = (\pi - m)/m$, which we write $N_\mathrm{turn} = N_0\,m/(\pi - m)$. For $0 < m < \pi/2$ one has $0 < N_\mathrm{turn} < N_0$; released from $N_0 = 1$ it turns at $u = 1 - 2m/\pi$, strictly between $0$ and $1$, so $\rho_\mathrm{turn} > M/2$ (Lean; the turn-back condition is the definition and the strict inequalities are the content) \mk{CRY-1264, CRY-1241}. A coherent wave packet of rest mass in the static field is reflected whole: $98.2$ per cent returns at $M = 120$ and $99.89$ per cent at $m = 0.8$, with transmission below $10^{-9}$ (computed, in one dimension, for $H = \tfrac12\{N, W\}$) \mk{CRY-1254, CRY-1271, CRY-1306}. The turn lies about $4Mm/\pi$ from the limit, more than one link out for $m$ above $0.68/(M/a)$ \mk{CRY-1271}.
+
+What the computation does not cover: a body that is not coherent or is not alone. Dephasing leaves $66$ to $79$ per cent of the return, a thermal crowd $78$ to $92$, a contact between two walkers $51$, and a $10$ per cent loss of energy in the strong zone cuts it to $33$ (computed, one dimension) \mk{CRY-1306}; two equal bodies raise the bounce threshold from $m = 1.25$ to about $1.4$ \mk{CRY-1274}. A packet of mass angle nought is not covered by the strict inequality: in the continuum chain it stalls where $N \to 0$, and whether it turns at the band top $N = \omega/\pi$ was not decided \mk{CRY-1271}. With the walk as it stands an accreting proton would return in about two milliseconds per solar mass (constants from memory) \mk{CRY-1306}. Observation, as we recall it and have not read at a source, shows no surface that turns matter back. This is in tension with the model and is an open problem; it would be removed by a shedding of energy in the strong zone, which the model does not contain.
+
+\paragraph{Whether a place fills}
+That a place never has $Q = B$ is not proved, and with whole counts the rules, read literally, say that it does. A place with $Q = B - 1$ is marked with the chance $N \ge 1/(B - 1) > 0$ a tick, so with bits still arriving it fills: for one place with whole counts, $20$ of $20$ reached $Q = B$, in $373$ ticks on average (computed) \mk{CRY-1269}. So the claim that no place becomes full needs a further rule, that the last empty tick is never marked, and is not established.
+
+The rules under which a place never fills are those with real-valued counts and a deposit proportional to the gap, which multiply the gap by a factor below one at every step. For the real recurrence $Q' = Q + \lambda(B - Q)/Q$ with $0 < \lambda < Q_0 < B$ every $Q_t$ stays below $B$ (Lean), and for a constant arrival $Q' = \min(B, Q + \lambda)$ a place reaches $B$ in finitely many ticks (Lean); the first is a Zeno form by hypothesis, is not about whole counts, and does not cover the empty start, from which it overshoots: $B = 30$, $\lambda = 10$, $Q_0 = 5$ gives $55$ \mk{CRY-1261}. A lattice of real-valued counts fills under a constant arrival at tick $2$ and under a clock that slows only what leaves at tick $23$, and does not under the rules that multiply the gap \mk{CRY-1269}.
+
+With whole stochastic counts on the body-centred lattice ($B = 30$), a cap that forwards the excess of a full place (pass\_on) makes the full places form a solid ball, $42$ to $1191$ of them for far mass $2$ to $10.3$, in finitely many ticks and with nothing lost, and strict refusal freezes at one place with no far mass; no hollow shell of one place was found under any cap, the exponents are limited by the box, and the cap is given by hand (computed) \mk{CRY-1302}. A ball of full places is not its own black sphere: its interior is neither at the limit nor outside it \mk{CRY-1233}.
+
+\paragraph{Beyond the limit}
+For $\rho < M/2$ the share of empty ticks $\alpha = (1 - u)/2$ would be negative, and whole counts have $Q \le B$: there are no states there to count. In Lean, in one statement \mk{CRY-1593, CRY-1670}:
+
+\begin{itemize}
+\item for whole counts $E \ge 0$ and $Q > 0$, $u = (Q - E)/(Q + E) \le 1$, and every real $u > 1$ has $\alpha = (1 - u)/2 < 0$;
+\item at $u = 1$: $\alpha = 0$, $N = 0$, $\psi^2 = 4$, and light's speed is nought;
+\item for every $\rho > 0$ the areal radius satisfies
+\end{itemize}
+\[R = \rho\,\psi^2 = \rho\Big(1 + \frac{M}{2\rho}\Big)^2 \ \ge\ 2M, \qquad R - 2M = \frac{(\rho - M/2)^2}{\rho} ,\]
+
+with equality only at $\rho = M/2$; and $R(M^2/4\rho) = R(\rho)$, the inversion being its own inverse and exchanging $\rho < M/2$ with $\rho > M/2$.
+
+So no pair of counts has $u > 1$, and no place of the chart has an areal radius below $2M$: the chart's inside is the outside again. This is why we speak of a black sphere and not a black hole: inside it there are no counts. The inversion $\rho \to M^2/(4\rho)$ of the section on the map at the modem sends the clock to its negative and the share $\alpha$ to $-\alpha/u$; it is a symmetry of the smooth excess, read as the same counts with time reversed, and is not a count of ticks and not a symmetry of the lattice \mk{CRY-1258, CRY-1284}.
+
+What these do not say: the vacuum equations at $\rho < M/2$; that curvature stays bounded; that no place reaches $\alpha = 0$. A place with no empty tick, $E = 0$, is allowed by the first statement and has $u = 1$. And no line joins a pair of counts to a place $\rho$ of the chart: the join of the section 'From shares to the metric' is stated for shares beyond a radius $\rho_1 \ge M/2$ and says nothing at or inside it \mk{CRY-1700}.
+
+\paragraph{Two bodies below the limit}
+A uniform body of mass $M$ and radius $R$ has $u(0) = 3M/(4R)$ and is below the limit alone when $M/R < 4/3$. For two equal bodies with excesses added, the sum first reaches $1$ near each centre for $M/R$ above $0.978$, at the midpoint of the overlap and growing from a point for $2/3 < M/R < 0.82$, and never for $M/R < 2/3$ (computed on the axis and by a scan) \mk{CRY-1232}. The central excess, the contact values $1$ and the midpoint table $1, \tfrac{39}{32}, \tfrac{11}{8}, \tfrac{47}{32}, \tfrac32$ times $M/R$ are exact rationals in Lean \mk{CRY-1263}. With the flux-conserving cap the far field is $2M$ and the near-full region is the linear sum outside a flat core at $u = 1$; the first holds by conservation and the cap is given by hand, while clipping or refusing loses up to eight per cent \mk{CRY-1273}. Two equal bodies released at $d = 10$ reach the separation $2$ where the common region appears in finite far time ($33$ to $62$), and beyond it the time grows as $2M\ln$ \mk{CRY-1274}. On a box with the field moving one link a step, two crowds fall together to a common region of $23$ sites at $u \ge 0.9$ at a marking rate tuned to $3.2$ \mk{CRY-1278}; with fixed sources the full places grow from $88$ to $561$ as the sources merge at constant far mass, which is overlap of fixed balls and not a merger \mk{CRY-1304}. The surface gravity along $u = 1$ of two static sources varies by $1.7$, $12.8$ and $45$ per cent at $d = 10$, $4$, $2.5$, as it does for a static superposition with an interaction stress, not for an equilibrium pair \mk{CRY-1295}. A common black sphere of two bodies is not derived.
+
+\paragraph{What is given by hand}
+The number of ticks $B$ of a place. Six ways of fixing it from the two rules give $B = \beta M/a$ with $\beta = 8/\sqrt3$, $2$, $4$, $8$ or $18.5$, or $B \sim M\ln M$, $M^2$ or a constant; none is forced, and an area law needs $B$ to grow as the mass \mk{CRY-1266, CRY-1233}. The cap rule of a full place. The temperature: $T = 1/(8\pi M)$ is the value for which $S = A/4$ and needs the full turn $2\pi$ and the two-sided vacuum of the section on the map at the modem, neither derived \mk{CRY-1289, CRY-1283}. The entropy as an area: if $T = 1/(8\pi M)$, only the count of places, and of empty ticks at fixed $k$, goes as $M^2$ at a fixed cube side $a$, while bits go as $M^3$ and arrangements as $M^2\ln M$; the temperature fixes $B$ and $a$ and not the other way \mk{CRY-1268, CRY-1290}. The cube side that results, $1.316$ Planck lengths for one place thick (a convention good to a factor four), lies below the bound $2.287$ of the section on Newton's constant; the two are inferences from different matchings and are not consistent yet \mk{CRY-1233, CRY-1267}. The temperature of the crowd of ticks of the first section of the chapter on thermodynamics, $1/T = \ln N = -2\phi$, is the chart height of the section on the map at the modem and not the sphere's temperature \mk{CRY-1291}. If $dS/dM = 8\pi M$ with $S(0) = 0$ then $S = 4\pi M^2 = A/4$, and a count $S = c\,16\pi M^2/a^2$ gives Hawking's temperature if and only if $a^2 = 4c$; the temperature is the hypothesis and the rest is calculus \mk{CRY-1260}. In earlier work the same entropy $4\pi M^2$ follows from two assumed weights, the second carrying $2\pi$ \mk{WAL-050, WAL-051}; this adds no ground.
+
+\paragraph{No emission found, and the creation test}
+Under linear scattering with permanent marks no steady flux leaves a fed or isolated nearly full shell: the flux out equals the flux in. The zero is built in, since such a rule conserves the count and only removes walkers into marks, so the run could not have found an emission; the rules used cannot create anything \mk{CRY-1272}. A test with a prescribed clock, on the walk with the lower band filled (by hand): quanta are created while the clock changes and none once it is held, a static clock creates nothing ($10^{-27}$), and a few thousandths of a quantum reach the far region \mk{CRY-1279}. With a resolved spacing on $640$ sites the burst ends at $4M\ln(B - 1)$ within one per cent, at $3$ to $5$ per cent of the Fermi–Dirac occupations at $\kappa/(2\pi)$, with a fitted temperature that does not follow $\kappa$; the state is one-sided, so the failure to be thermal is expected and not a second test, and at $M$ of order one the burst is not asymptotic (computed) \mk{CRY-1307, CRY-1279}.
+
+\paragraph{What is not shown}
+A singularity-free theorem; a thermal spectrum, a derived temperature and the $\tfrac14$ of entropy over area; anything at or inside $\rho = M/2$; that no place becomes full, how the matter that would turn back at the limit is absorbed, an open problem against observation, which count is the entropy, and a common limit sphere of two bodies. The definition of a temperature for a crowd of counts is the first section of the chapter on thermodynamics; the assumptions of this section stay here.
+
+
+\paragraph{What is put in}
+Thermal equilibrium in a static field means one weight as a function of the frequency seen far away \mk{CRY-813}. The two working rules are the ruler, by which a link holds $(2\omega)^2$ places (pairs of bits), and the clock on the hop, by which a visit takes $\omega/\alpha$ ticks, for light too; the counts live on the places where links join \mk{CRY-640}. The excess round a body at rest is harmonic, $U = M/\rho$ \mk{CRY-775}. The tick count $B$ of a place at the limit has six ways of being fixed from the two rules, none forced and none giving $M/\ln M$, and the one-place-thick shell is reached only by putting its thickness in \mk{CRY-1266}. Open besides: a thermal spectrum and the $\tfrac14$ of entropy over area, and what fixes $B$.

@@ -1,0 +1,19 @@
+== X1: T_r = sum_{e|30} mu(30/e) e [e | i-j] (all divisors including e=30,15)
+ r=5: True
+ r=11: True
+ r=13: True
+ r=14: True
+== X2: 15 lines: all C(15,8)=6435 eight-minors are 0 or +-1; number of bases =2025; Vp_k = sum over bases prod m_j
+ minor values: [-1, 0, 1]  number of bases: 2025
+ k=11: sum over bases of prod m_j = 80
+ k=20: sum over bases of prod m_j = 16625
+ k=28: sum over bases of prod m_j = 278208
+ k=33: sum over bases of prod m_j = 1051392
+ k=47: sum over bases of prod m_j = 18423288
+ k=100: sum over bases of prod m_j = 7841339121
+== X3: Pi = (1/p) Ramanujan matrix c_h(i-j) on other days (exact)
+ A4: h=5, p=5, rank 4 = phi(h)=4: Pi == c_h(i-j)/p ? True
+ D5: h=8, p=4, rank 4 = phi(h)=4: Pi == c_h(i-j)/p ? True
+ E6: h=12, p=6, rank 4 = phi(h)=4: Pi == c_h(i-j)/p ? True
+ E7: h=18, p=9, rank 6 = phi(h)=6: Pi == c_h(i-j)/p ? True
+ E8: h=30, p=15, rank 8 = phi(h)=8: Pi == c_h(i-j)/p ? True

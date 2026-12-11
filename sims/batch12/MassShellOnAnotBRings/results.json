@@ -1,0 +1,4552 @@
+{
+  "AnotB_rings": [
+    {
+      "ring": 2,
+      "L": 10,
+      "f": -3,
+      "A": -6,
+      "B": 9,
+      "A_ne_B": true,
+      "kindsA": {
+        "L": 10
+      },
+      "kindsB": {
+        "W_boson": 1,
+        "matter(-d[-4])": 1,
+        "matter(-u[-3])": 1,
+        "other_triplet_or_10_6": 3,
+        "Higgs_10_6": 1,
+        "matter(d^c[2])": 1,
+        "matter(u^c[1])": 1,
+        "leptoquark_3_2": 1
+      }
+    },
+    {
+      "ring": 3,
+      "L": 10,
+      "f": 3,
+      "A": 6,
+      "B": -9,
+      "A_ne_B": true,
+      "kindsA": {
+        "Lbar": 10
+      },
+      "kindsB": {
+        "W_boson": 1,
+        "matter(d[4])": 1,
+        "matter(u[3])": 1,
+        "other_triplet_or_10_6": 3,
+        "Higgs_10_6": 1,
+        "matter(-d^c[-2])": 1,
+        "matter(-u^c[-1])": 1,
+        "leptoquark_3_2": 1
+      }
+    },
+    {
+      "ring": 6,
+      "L": 30,
+      "f": -1,
+      "A": -7,
+      "B": 8,
+      "A_ne_B": true,
+      "kindsA": {
+        "Qbar": 30
+      },
+      "kindsB": {
+        "leptoquark_3_2": 2,
+        "matter(-d[-4])": 1,
+        "matter(-u[-3])": 1,
+        "matter(-d[-2])": 1,
+        "matter(-u[-1])": 1,
+        "matter(-d^c[-4])": 1,
+        "matter(-u^c[-3])": 1,
+        "other_triplet_or_10_6": 5,
+        "matter(-d^c[-2])": 1,
+        "Higgs_10_6": 4,
+        "matter(nu[3])": 1,
+        "matter(d^c[2])": 1,
+        "matter(u^c[1])": 1,
+        "matter(d^c[4])": 1,
+        "matter(u^c[3])": 1,
+        "matter(d[2])": 1,
+        "matter(u[1])": 1,
+        "matter(d[4])": 1,
+        "room_carrier": 3,
+        "matter(-nu^c[-1])": 1
+      }
+    },
+    {
+      "ring": 7,
+      "L": 30,
+      "f": 1,
+      "A": -8,
+      "B": 7,
+      "A_ne_B": true,
+      "kindsA": {
+        "Q": 30
+      },
+      "kindsB": {
+        "leptoquark_3_2": 2,
+        "matter(-d[-4])": 1,
+        "room_carrier": 3,
+        "matter(nu^c[1])": 1,
+        "other_triplet_or_10_6": 5,
+        "matter(d[4])": 1,
+        "matter(u[3])": 1,
+        "matter(d[2])": 1,
+        "matter(u[1])": 1,
+        "matter(d^c[4])": 1,
+        "matter(u^c[3])": 1,
+        "matter(d^c[2])": 1,
+        "Higgs_10_6": 4,
+        "matter(-nu[-3])": 1,
+        "matter(-d^c[-2])": 1,
+        "matter(-u^c[-1])": 1,
+        "matter(-d^c[-4])": 1,
+        "matter(-u^c[-3])": 1,
+        "matter(-d[-2])": 1,
+        "matter(-u[-1])": 1
+      }
+    },
+    {
+      "ring": 13,
+      "L": 6,
+      "f": 5,
+      "A": 5,
+      "B": -10,
+      "A_ne_B": true,
+      "kindsA": {
+        "X": 6
+      },
+      "kindsB": {
+        "other_triplet_or_10_6": 2,
+        "matter(e^c[4])": 1,
+        "matter(u[3])": 1,
+        "matter(-e[-2])": 1,
+        "matter(-u^c[-1])": 1
+      }
+    },
+    {
+      "ring": 14,
+      "L": 6,
+      "f": -5,
+      "A": -5,
+      "B": 10,
+      "A_ne_B": true,
+      "kindsA": {
+        "X": 6
+      },
+      "kindsB": {
+        "other_triplet_or_10_6": 2,
+        "matter(-e^c[-4])": 1,
+        "matter(-u[-3])": 1,
+        "matter(e[2])": 1,
+        "matter(u^c[1])": 1
+      }
+    },
+    {
+      "ring": 16,
+      "L": 10,
+      "f": 3,
+      "A": -9,
+      "B": 6,
+      "A_ne_B": true,
+      "kindsA": {
+        "Lbar": 10
+      },
+      "kindsB": {
+        "matter(-nu[-1])": 1,
+        "matter(-e[-4])": 1,
+        "matter(-u^c[-3])": 1,
+        "matter(-d[-2])": 1,
+        "room_carrier": 1,
+        "matter(nu^c[3])": 1,
+        "matter(e^c[2])": 1,
+        "matter(u[1])": 1,
+        "matter(d^c[4])": 1,
+        "Higgs_10_6": 1
+      }
+    },
+    {
+      "ring": 18,
+      "L": 10,
+      "f": -3,
+      "A": -6,
+      "B": 9,
+      "A_ne_B": true,
+      "kindsA": {
+        "L": 10
+      },
+      "kindsB": {
+        "matter(-u[-1])": 1,
+        "matter(-d^c[-4])": 1,
+        "Higgs_10_6": 1,
+        "matter(nu[1])": 1,
+        "matter(e[4])": 1,
+        "matter(u^c[3])": 1,
+        "matter(d[2])": 1,
+        "room_carrier": 1,
+        "matter(-nu^c[-3])": 1,
+        "matter(-e^c[-2])": 1
+      }
+    },
+    {
+      "ring": 22,
+      "L": 2,
+      "f": 0,
+      "A": -15,
+      "B": 15,
+      "A_ne_B": true,
+      "kindsA": {
+        "W": 2
+      },
+      "kindsB": {
+        "Higgs_10_6": 2
+      }
+    }
+  ],
+  "variants": {
+    "baseline_X16": [
+      {
+        "ring": 2,
+        "L": 10,
+        "f": -3,
+        "A": -6,
+        "B": 9,
+        "kindsA": {
+          "L": 10
+        },
+        "kindsB": {
+          "W_boson": 1,
+          "matter(-d[-4])": 1,
+          "matter(-u[-3])": 1,
+          "other_triplet_or_10_6": 3,
+          "Higgs_10_6": 1,
+          "matter(d^c[2])": 1,
+          "matter(u^c[1])": 1,
+          "leptoquark_3_2": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.25000000000082245,
+            "slopes_light_units": [
+              0.0,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.248566,
+              0.0,
+              0.248566
+            ],
+            "c_eff_from_curv": [
+              1e-05,
+              1.6e-05,
+              1.7e-05,
+              2e-05,
+              0.099713
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.2500000002700938,
+            "slopes_light_units": [
+              0.0,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.277434,
+              -0.248567,
+              -0.248566,
+              -0.219699,
+              -8e-06,
+              8e-06,
+              0.219699,
+              0.248566,
+              0.277434
+            ],
+            "c_eff_from_curv": [
+              0.000568,
+              0.000569,
+              0.093744,
+              0.099713,
+              0.105344
+            ]
+          }
+        }
+      },
+      {
+        "ring": 3,
+        "L": 10,
+        "f": 3,
+        "A": 6,
+        "B": -9,
+        "kindsA": {
+          "Lbar": 10
+        },
+        "kindsB": {
+          "W_boson": 1,
+          "matter(d[4])": 1,
+          "matter(u[3])": 1,
+          "other_triplet_or_10_6": 3,
+          "Higgs_10_6": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-u^c[-1])": 1,
+          "leptoquark_3_2": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.25000000000008443,
+            "slopes_light_units": [
+              0.0,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.248566,
+              0.0,
+              0.248566
+            ],
+            "c_eff_from_curv": [
+              1e-05,
+              1.2e-05,
+              1.3e-05,
+              0.099713
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.25000000027056585,
+            "slopes_light_units": [
+              0.0,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.277434,
+              -0.248566,
+              -0.219699,
+              -8e-06,
+              8e-06,
+              0.219699,
+              0.248566,
+              0.277434
+            ],
+            "c_eff_from_curv": [
+              0.000568,
+              0.000569,
+              0.093744,
+              0.099713,
+              0.105344
+            ]
+          }
+        }
+      },
+      {
+        "ring": 6,
+        "L": 30,
+        "f": -1,
+        "A": -7,
+        "B": 8,
+        "kindsA": {
+          "Qbar": 30
+        },
+        "kindsB": {
+          "leptoquark_3_2": 2,
+          "matter(-d[-4])": 1,
+          "matter(-u[-3])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-u[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "other_triplet_or_10_6": 5,
+          "matter(-d^c[-2])": 1,
+          "Higgs_10_6": 4,
+          "matter(nu[3])": 1,
+          "matter(d^c[2])": 1,
+          "matter(u^c[1])": 1,
+          "matter(d^c[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d[4])": 1,
+          "room_carrier": 3,
+          "matter(-nu^c[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.24999999999984593,
+            "slopes_light_units": [
+              0.0,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.025611,
+              -0.0,
+              0.025611
+            ],
+            "c_eff_from_curv": [
+              2e-06,
+              3e-06,
+              4e-06,
+              1e-05,
+              0.032007
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.25000000038963704,
+            "slopes_light_units": [
+              0.0,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.035233,
+              -0.025611,
+              -0.015988,
+              -1.2e-05,
+              1.2e-05,
+              0.015988,
+              0.025611,
+              0.035233
+            ],
+            "c_eff_from_curv": [
+              0.000682,
+              0.000683,
+              0.025289,
+              0.032007,
+              0.037541
+            ]
+          }
+        }
+      },
+      {
+        "ring": 7,
+        "L": 30,
+        "f": 1,
+        "A": -8,
+        "B": 7,
+        "kindsA": {
+          "Q": 30
+        },
+        "kindsB": {
+          "leptoquark_3_2": 2,
+          "matter(-d[-4])": 1,
+          "room_carrier": 3,
+          "matter(nu^c[1])": 1,
+          "other_triplet_or_10_6": 5,
+          "matter(d[4])": 1,
+          "matter(u[3])": 1,
+          "matter(d[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d^c[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d^c[2])": 1,
+          "Higgs_10_6": 4,
+          "matter(-nu[-3])": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-u^c[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-u[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.2499999999998471,
+            "slopes_light_units": [
+              0.0,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.025611,
+              0.0,
+              0.025611
+            ],
+            "c_eff_from_curv": [
+              5e-06,
+              7e-06,
+              9e-06,
+              0.032007
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.2500000003893827,
+            "slopes_light_units": [
+              0.0,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.035233,
+              -0.025611,
+              -0.015988,
+              -1.2e-05,
+              1.2e-05,
+              0.015988,
+              0.025611,
+              0.035233
+            ],
+            "c_eff_from_curv": [
+              0.000681,
+              0.000683,
+              0.025289,
+              0.032007,
+              0.037541
+            ]
+          }
+        }
+      },
+      {
+        "ring": 13,
+        "L": 6,
+        "f": 5,
+        "A": 5,
+        "B": -10,
+        "kindsA": {
+          "X": 6
+        },
+        "kindsB": {
+          "other_triplet_or_10_6": 2,
+          "matter(e^c[4])": 1,
+          "matter(u[3])": 1,
+          "matter(-e[-2])": 1,
+          "matter(-u^c[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.250000000000523,
+            "slopes_light_units": [
+              0.0,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.693055,
+              0.0,
+              0.693055
+            ],
+            "c_eff_from_curv": [
+              1.4e-05,
+              1.5e-05,
+              2e-05,
+              2.2e-05,
+              0.1665
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.2500000002553549,
+            "slopes_light_units": [
+              0.0,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.741167,
+              -0.693055,
+              -0.644942,
+              -8e-06,
+              8e-06,
+              0.644942,
+              0.693055,
+              0.741167
+            ],
+            "c_eff_from_curv": [
+              0.000552,
+              0.000553,
+              0.160617,
+              0.1665,
+              0.172182
+            ]
+          }
+        }
+      },
+      {
+        "ring": 14,
+        "L": 6,
+        "f": -5,
+        "A": -5,
+        "B": 10,
+        "kindsA": {
+          "X": 6
+        },
+        "kindsB": {
+          "other_triplet_or_10_6": 2,
+          "matter(-e^c[-4])": 1,
+          "matter(-u[-3])": 1,
+          "matter(e[2])": 1,
+          "matter(u^c[1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.25000000000106376,
+            "slopes_light_units": [
+              0.0,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.693055,
+              0.0,
+              0.693055
+            ],
+            "c_eff_from_curv": [
+              7e-06,
+              1.4e-05,
+              1.6e-05,
+              2.4e-05,
+              0.1665
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.2500000002554901,
+            "slopes_light_units": [
+              0.0,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.741167,
+              -0.693055,
+              -0.644942,
+              -8e-06,
+              8e-06,
+              0.644942,
+              0.693055,
+              0.741167
+            ],
+            "c_eff_from_curv": [
+              0.000552,
+              0.000554,
+              0.160617,
+              0.1665,
+              0.172182
+            ]
+          }
+        }
+      },
+      {
+        "ring": 16,
+        "L": 10,
+        "f": 3,
+        "A": -9,
+        "B": 6,
+        "kindsA": {
+          "Lbar": 10
+        },
+        "kindsB": {
+          "matter(-nu[-1])": 1,
+          "matter(-e[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(-d[-2])": 1,
+          "room_carrier": 1,
+          "matter(nu^c[3])": 1,
+          "matter(e^c[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d^c[4])": 1,
+          "Higgs_10_6": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.250000000000641,
+            "slopes_light_units": [
+              0.0,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.247766,
+              0.0,
+              0.247766
+            ],
+            "c_eff_from_curv": [
+              6e-06,
+              1e-05,
+              1.4e-05,
+              2.2e-05,
+              0.099552
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.2500000002705134,
+            "slopes_light_units": [
+              0.0,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.276634,
+              -0.247766,
+              -0.218899,
+              -8e-06,
+              8e-06,
+              0.218899,
+              0.247766,
+              0.276634
+            ],
+            "c_eff_from_curv": [
+              0.000568,
+              0.000569,
+              0.093573,
+              0.099552,
+              0.105192
+            ]
+          }
+        }
+      },
+      {
+        "ring": 18,
+        "L": 10,
+        "f": -3,
+        "A": -6,
+        "B": 9,
+        "kindsA": {
+          "L": 10
+        },
+        "kindsB": {
+          "matter(-u[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "Higgs_10_6": 1,
+          "matter(nu[1])": 1,
+          "matter(e[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d[2])": 1,
+          "room_carrier": 1,
+          "matter(-nu^c[-3])": 1,
+          "matter(-e^c[-2])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.25000000000027545,
+            "slopes_light_units": [
+              0.0,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.247766,
+              -0.0,
+              0.247766
+            ],
+            "c_eff_from_curv": [
+              1.4e-05,
+              1.5e-05,
+              1.6e-05,
+              1.9e-05,
+              0.099552
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.2500000002706385,
+            "slopes_light_units": [
+              0.0,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.276634,
+              -0.247766,
+              -0.218899,
+              -8e-06,
+              8e-06,
+              0.218899,
+              0.247766,
+              0.276634
+            ],
+            "c_eff_from_curv": [
+              0.000568,
+              0.000569,
+              0.093573,
+              0.099552,
+              0.105192
+            ]
+          }
+        }
+      },
+      {
+        "ring": 22,
+        "L": 2,
+        "f": 0,
+        "A": -15,
+        "B": 15,
+        "kindsA": {
+          "W": 2
+        },
+        "kindsB": {
+          "Higgs_10_6": 2
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.5000000000015073,
+            "slopes_light_units": [
+              0.0,
+              1.0
+            ],
+            "curvs_tick": [
+              -0.0025,
+              -0.0,
+              0.0025
+            ],
+            "c_eff_from_curv": [
+              1e-05,
+              2.9e-05,
+              3e-05,
+              0.01
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.5000000005596609,
+            "slopes_light_units": [
+              0.0,
+              1.0
+            ],
+            "curvs_tick": [
+              -0.0025,
+              -1.7e-05,
+              1.7e-05,
+              0.0025
+            ],
+            "c_eff_from_curv": [
+              0.000814,
+              0.000815,
+              0.000818,
+              0.01
+            ]
+          }
+        }
+      }
+    ],
+    "R_neg_gain": [
+      {
+        "ring": 2,
+        "L": 10,
+        "f": -3,
+        "A": -6,
+        "B": 9,
+        "kindsA": {
+          "L": 10
+        },
+        "kindsB": {
+          "W_boson": 1,
+          "matter(-d[-4])": 1,
+          "matter(-u[-3])": 1,
+          "other_triplet_or_10_6": 3,
+          "Higgs_10_6": 1,
+          "matter(d^c[2])": 1,
+          "matter(u^c[1])": 1,
+          "leptoquark_3_2": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.05000000000070104,
+            "slopes_light_units": [
+              0.0,
+              0.1
+            ],
+            "curvs_tick": [
+              -6.244093,
+              -0.0,
+              6.244093
+            ],
+            "c_eff_from_curv": [
+              2e-06,
+              3e-06,
+              8e-06,
+              9e-06,
+              1e-05,
+              1.1e-05,
+              1.5e-05,
+              1.6e-05,
+              0.499764
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.05000000001901222,
+            "slopes_light_units": [
+              0.0,
+              0.1
+            ],
+            "curvs_tick": [
+              -6.244093,
+              -0.009623,
+              -0.009622,
+              0.0,
+              0.009622,
+              0.009623,
+              6.244093
+            ],
+            "c_eff_from_curv": [
+              0.000128,
+              0.000131,
+              0.000133,
+              0.019618,
+              0.019619,
+              0.499764
+            ]
+          }
+        }
+      },
+      {
+        "ring": 3,
+        "L": 10,
+        "f": 3,
+        "A": 6,
+        "B": -9,
+        "kindsA": {
+          "Lbar": 10
+        },
+        "kindsB": {
+          "W_boson": 1,
+          "matter(d[4])": 1,
+          "matter(u[3])": 1,
+          "other_triplet_or_10_6": 3,
+          "Higgs_10_6": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-u^c[-1])": 1,
+          "leptoquark_3_2": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.05000000000093231,
+            "slopes_light_units": [
+              0.0,
+              0.1
+            ],
+            "curvs_tick": [
+              -6.244093,
+              -0.0,
+              6.244093
+            ],
+            "c_eff_from_curv": [
+              3e-06,
+              5e-06,
+              6e-06,
+              7e-06,
+              9e-06,
+              1.1e-05,
+              1.2e-05,
+              1.6e-05,
+              1.8e-05,
+              0.499764
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.05000000001878822,
+            "slopes_light_units": [
+              0.0,
+              0.1
+            ],
+            "curvs_tick": [
+              -6.244093,
+              -0.009623,
+              -0.009622,
+              0.0,
+              0.009622,
+              0.009623,
+              6.244093
+            ],
+            "c_eff_from_curv": [
+              0.000127,
+              0.000128,
+              0.00013,
+              0.000131,
+              0.019618,
+              0.019619,
+              0.499764
+            ]
+          }
+        }
+      },
+      {
+        "ring": 6,
+        "L": 30,
+        "f": -1,
+        "A": -7,
+        "B": 8,
+        "kindsA": {
+          "Qbar": 30
+        },
+        "kindsB": {
+          "leptoquark_3_2": 2,
+          "matter(-d[-4])": 1,
+          "matter(-u[-3])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-u[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "other_triplet_or_10_6": 5,
+          "matter(-d^c[-2])": 1,
+          "Higgs_10_6": 4,
+          "matter(nu[3])": 1,
+          "matter(d^c[2])": 1,
+          "matter(u^c[1])": 1,
+          "matter(d^c[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d[4])": 1,
+          "room_carrier": 3,
+          "matter(-nu^c[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.01666666666695135,
+            "slopes_light_units": [
+              0.0,
+              0.033333
+            ],
+            "curvs_tick": [
+              -6.245096,
+              0.0,
+              6.245096
+            ],
+            "c_eff_from_curv": [
+              2e-06,
+              4e-06,
+              5e-06,
+              6e-06,
+              7e-06,
+              8e-06,
+              9e-06,
+              1.5e-05,
+              0.499804
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.016666666784179635,
+            "slopes_light_units": [
+              0.0,
+              0.033333
+            ],
+            "curvs_tick": [
+              -6.245096,
+              -0.003211,
+              -0.003204,
+              -3e-06,
+              3e-06,
+              0.003204,
+              0.003211,
+              6.245096
+            ],
+            "c_eff_from_curv": [
+              0.000372,
+              0.000373,
+              0.011321,
+              0.011333,
+              0.499804
+            ]
+          }
+        }
+      },
+      {
+        "ring": 7,
+        "L": 30,
+        "f": 1,
+        "A": -8,
+        "B": 7,
+        "kindsA": {
+          "Q": 30
+        },
+        "kindsB": {
+          "leptoquark_3_2": 2,
+          "matter(-d[-4])": 1,
+          "room_carrier": 3,
+          "matter(nu^c[1])": 1,
+          "other_triplet_or_10_6": 5,
+          "matter(d[4])": 1,
+          "matter(u[3])": 1,
+          "matter(d[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d^c[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d^c[2])": 1,
+          "Higgs_10_6": 4,
+          "matter(-nu[-3])": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-u^c[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-u[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.016666666666953,
+            "slopes_light_units": [
+              0.0,
+              0.033333
+            ],
+            "curvs_tick": [
+              -6.245096,
+              0.0,
+              6.245096
+            ],
+            "c_eff_from_curv": [
+              2e-06,
+              3e-06,
+              4e-06,
+              5e-06,
+              6e-06,
+              8e-06,
+              9e-06,
+              0.499804
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.016666666784829993,
+            "slopes_light_units": [
+              0.0,
+              0.033333
+            ],
+            "curvs_tick": [
+              -6.245096,
+              -0.003211,
+              -0.003204,
+              -3e-06,
+              3e-06,
+              0.003204,
+              0.003211,
+              6.245096
+            ],
+            "c_eff_from_curv": [
+              0.000372,
+              0.000373,
+              0.011321,
+              0.011333,
+              0.499804
+            ]
+          }
+        }
+      },
+      {
+        "ring": 13,
+        "L": 6,
+        "f": 5,
+        "A": 5,
+        "B": -10,
+        "kindsA": {
+          "X": 6
+        },
+        "kindsB": {
+          "other_triplet_or_10_6": 2,
+          "matter(e^c[4])": 1,
+          "matter(u[3])": 1,
+          "matter(-e[-2])": 1,
+          "matter(-u^c[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.08333333333431457,
+            "slopes_light_units": [
+              0.0,
+              0.166667
+            ],
+            "curvs_tick": [
+              -6.247431,
+              0.0,
+              6.247431
+            ],
+            "c_eff_from_curv": [
+              2e-06,
+              5e-06,
+              6e-06,
+              7e-06,
+              9e-06,
+              1.1e-05,
+              1.2e-05,
+              1.4e-05,
+              1.8e-05,
+              0.499897
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.08333333336503611,
+            "slopes_light_units": [
+              0.0,
+              0.166667
+            ],
+            "curvs_tick": [
+              -6.247431,
+              -0.016038,
+              -0.016037,
+              -1e-06,
+              1e-06,
+              0.016037,
+              0.016038,
+              6.247431
+            ],
+            "c_eff_from_curv": [
+              0.000166,
+              0.000168,
+              0.025327,
+              0.025329,
+              0.499897
+            ]
+          }
+        }
+      },
+      {
+        "ring": 14,
+        "L": 6,
+        "f": -5,
+        "A": -5,
+        "B": 10,
+        "kindsA": {
+          "X": 6
+        },
+        "kindsB": {
+          "other_triplet_or_10_6": 2,
+          "matter(-e^c[-4])": 1,
+          "matter(-u[-3])": 1,
+          "matter(e[2])": 1,
+          "matter(u^c[1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.08333333333394505,
+            "slopes_light_units": [
+              0.0,
+              0.166667
+            ],
+            "curvs_tick": [
+              -6.247431,
+              0.0,
+              6.247431
+            ],
+            "c_eff_from_curv": [
+              6e-06,
+              8e-06,
+              1e-05,
+              1.3e-05,
+              1.4e-05,
+              1.5e-05,
+              1.7e-05,
+              1.9e-05,
+              2.3e-05,
+              2.5e-05,
+              0.499897
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.08333333336584327,
+            "slopes_light_units": [
+              0.0,
+              0.166667
+            ],
+            "curvs_tick": [
+              -6.247431,
+              -0.016038,
+              -0.016037,
+              -1e-06,
+              1e-06,
+              0.016037,
+              0.016038,
+              6.247431
+            ],
+            "c_eff_from_curv": [
+              0.000166,
+              0.000167,
+              0.000168,
+              0.025327,
+              0.025329,
+              0.499897
+            ]
+          }
+        }
+      },
+      {
+        "ring": 16,
+        "L": 10,
+        "f": 3,
+        "A": -9,
+        "B": 6,
+        "kindsA": {
+          "Lbar": 10
+        },
+        "kindsB": {
+          "matter(-nu[-1])": 1,
+          "matter(-e[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(-d[-2])": 1,
+          "room_carrier": 1,
+          "matter(nu^c[3])": 1,
+          "matter(e^c[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d^c[4])": 1,
+          "Higgs_10_6": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.05000000000085641,
+            "slopes_light_units": [
+              0.0,
+              0.1
+            ],
+            "curvs_tick": [
+              -6.248097,
+              0.0,
+              6.248097
+            ],
+            "c_eff_from_curv": [
+              3e-06,
+              5e-06,
+              7e-06,
+              8e-06,
+              1e-05,
+              1.1e-05,
+              1.3e-05,
+              1.8e-05,
+              0.499924
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.05000000001903898,
+            "slopes_light_units": [
+              0.0,
+              0.1
+            ],
+            "curvs_tick": [
+              -6.248097,
+              -0.009623,
+              -0.009622,
+              0.0,
+              0.009622,
+              0.009623,
+              6.248097
+            ],
+            "c_eff_from_curv": [
+              0.000129,
+              0.00013,
+              0.000131,
+              0.019618,
+              0.019619,
+              0.499924
+            ]
+          }
+        }
+      },
+      {
+        "ring": 18,
+        "L": 10,
+        "f": -3,
+        "A": -6,
+        "B": 9,
+        "kindsA": {
+          "L": 10
+        },
+        "kindsB": {
+          "matter(-u[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "Higgs_10_6": 1,
+          "matter(nu[1])": 1,
+          "matter(e[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d[2])": 1,
+          "room_carrier": 1,
+          "matter(-nu^c[-3])": 1,
+          "matter(-e^c[-2])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.050000000000694926,
+            "slopes_light_units": [
+              0.0,
+              0.1
+            ],
+            "curvs_tick": [
+              -6.248097,
+              -0.0,
+              6.248097,
+              6.248098
+            ],
+            "c_eff_from_curv": [
+              0.0,
+              3e-06,
+              5e-06,
+              6e-06,
+              9e-06,
+              1.1e-05,
+              1.3e-05,
+              1.6e-05,
+              1.7e-05,
+              0.499924
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.05000000001971161,
+            "slopes_light_units": [
+              0.0,
+              0.1
+            ],
+            "curvs_tick": [
+              -6.248097,
+              -0.009623,
+              -0.009622,
+              0.0,
+              0.009622,
+              0.009623,
+              6.248097
+            ],
+            "c_eff_from_curv": [
+              0.000125,
+              0.000129,
+              0.000131,
+              0.000132,
+              0.019618,
+              0.019619,
+              0.499924
+            ]
+          }
+        }
+      },
+      {
+        "ring": 22,
+        "L": 2,
+        "f": 0,
+        "A": -15,
+        "B": 15,
+        "kindsA": {
+          "W": 2
+        },
+        "kindsB": {
+          "Higgs_10_6": 2
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 4.6868528203047035e-08,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -24.998073,
+              0.0,
+              24.998073
+            ],
+            "c_eff_from_curv": [
+              5e-06,
+              6e-06,
+              7e-06,
+              8e-06,
+              1.1e-05,
+              1.2e-05,
+              2.2e-05,
+              2.3e-05,
+              2.7e-05,
+              2.9e-05,
+              0.999961
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 4.6873872506076364e-08,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -24.998073,
+              0.0,
+              24.998073
+            ],
+            "c_eff_from_curv": [
+              4e-06,
+              6e-06,
+              8e-06,
+              1.3e-05,
+              1.4e-05,
+              1.8e-05,
+              2e-05,
+              2.1e-05,
+              2.3e-05,
+              2.5e-05,
+              0.999961
+            ]
+          }
+        }
+      }
+    ],
+    "R_shift1_ABswap": [
+      {
+        "ring": 2,
+        "L": 10,
+        "f": -3,
+        "A": -6,
+        "B": 9,
+        "kindsA": {
+          "L": 10
+        },
+        "kindsB": {
+          "W_boson": 1,
+          "matter(-d[-4])": 1,
+          "matter(-u[-3])": 1,
+          "other_triplet_or_10_6": 3,
+          "Higgs_10_6": 1,
+          "matter(d^c[2])": 1,
+          "matter(u^c[1])": 1,
+          "leptoquark_3_2": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 2.9256649976484628e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.244719,
+              -0.249792,
+              0.249792,
+              6.244719
+            ],
+            "c_eff_from_curv": [
+              0.099958,
+              0.499789
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 2.925665275792907e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.244719,
+              -0.249806,
+              -0.249792,
+              -0.249777,
+              0.249777,
+              0.249792,
+              0.249806,
+              6.244719
+            ],
+            "c_eff_from_curv": [
+              0.099955,
+              0.099958,
+              0.099961,
+              0.499789
+            ]
+          }
+        }
+      },
+      {
+        "ring": 3,
+        "L": 10,
+        "f": 3,
+        "A": 6,
+        "B": -9,
+        "kindsA": {
+          "Lbar": 10
+        },
+        "kindsB": {
+          "W_boson": 1,
+          "matter(d[4])": 1,
+          "matter(u[3])": 1,
+          "other_triplet_or_10_6": 3,
+          "Higgs_10_6": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-u^c[-1])": 1,
+          "leptoquark_3_2": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 2.925436074183094e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.244719,
+              -0.249792,
+              0.249792,
+              6.244719
+            ],
+            "c_eff_from_curv": [
+              0.099958,
+              0.499789
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 2.92545542390962e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.244719,
+              -0.249806,
+              -0.249792,
+              -0.249777,
+              0.249777,
+              0.249792,
+              0.249806,
+              6.244719
+            ],
+            "c_eff_from_curv": [
+              0.099955,
+              0.099958,
+              0.099961,
+              0.499789
+            ]
+          }
+        }
+      },
+      {
+        "ring": 6,
+        "L": 30,
+        "f": -1,
+        "A": -7,
+        "B": 8,
+        "kindsA": {
+          "Qbar": 30
+        },
+        "kindsB": {
+          "leptoquark_3_2": 2,
+          "matter(-d[-4])": 1,
+          "matter(-u[-3])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-u[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "other_triplet_or_10_6": 5,
+          "matter(-d^c[-2])": 1,
+          "Higgs_10_6": 4,
+          "matter(nu[3])": 1,
+          "matter(d^c[2])": 1,
+          "matter(u^c[1])": 1,
+          "matter(d^c[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d[4])": 1,
+          "room_carrier": 3,
+          "matter(-nu^c[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 2.925973410532543e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.246054,
+              -0.027192,
+              0.027192,
+              6.246054
+            ],
+            "c_eff_from_curv": [
+              0.03298,
+              0.499842
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 2.926488042975581e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.246054,
+              -0.027193,
+              -0.027192,
+              -0.02719,
+              0.02719,
+              0.027192,
+              0.027193,
+              6.246054
+            ],
+            "c_eff_from_curv": [
+              0.032979,
+              0.03298,
+              0.032981,
+              0.499842
+            ]
+          }
+        }
+      },
+      {
+        "ring": 7,
+        "L": 30,
+        "f": 1,
+        "A": -8,
+        "B": 7,
+        "kindsA": {
+          "Q": 30
+        },
+        "kindsB": {
+          "leptoquark_3_2": 2,
+          "matter(-d[-4])": 1,
+          "room_carrier": 3,
+          "matter(nu^c[1])": 1,
+          "other_triplet_or_10_6": 5,
+          "matter(d[4])": 1,
+          "matter(u[3])": 1,
+          "matter(d[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d^c[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d^c[2])": 1,
+          "Higgs_10_6": 4,
+          "matter(-nu[-3])": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-u^c[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-u[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 2.926155338668881e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.246054,
+              -0.027192,
+              0.027192,
+              6.246054
+            ],
+            "c_eff_from_curv": [
+              0.03298,
+              0.499842
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 2.9264357676313808e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.246054,
+              -0.027193,
+              -0.027192,
+              -0.02719,
+              0.02719,
+              0.027192,
+              0.027193,
+              6.246054
+            ],
+            "c_eff_from_curv": [
+              0.032979,
+              0.03298,
+              0.032981,
+              0.499842
+            ]
+          }
+        }
+      },
+      {
+        "ring": 13,
+        "L": 6,
+        "f": 5,
+        "A": 5,
+        "B": -10,
+        "kindsA": {
+          "X": 6
+        },
+        "kindsB": {
+          "other_triplet_or_10_6": 2,
+          "matter(e^c[4])": 1,
+          "matter(u[3])": 1,
+          "matter(-e[-2])": 1,
+          "matter(-u^c[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 2.9291102116054235e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.248056,
+              -0.694235,
+              0.694235,
+              6.248056
+            ],
+            "c_eff_from_curv": [
+              0.166642,
+              0.499922
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 2.9284221276553275e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.248056,
+              -0.694275,
+              -0.694235,
+              -0.694195,
+              0.694195,
+              0.694235,
+              0.694275,
+              6.248056
+            ],
+            "c_eff_from_curv": [
+              0.166637,
+              0.166642,
+              0.166646,
+              0.499922
+            ]
+          }
+        }
+      },
+      {
+        "ring": 14,
+        "L": 6,
+        "f": -5,
+        "A": -5,
+        "B": 10,
+        "kindsA": {
+          "X": 6
+        },
+        "kindsB": {
+          "other_triplet_or_10_6": 2,
+          "matter(-e^c[-4])": 1,
+          "matter(-u[-3])": 1,
+          "matter(e[2])": 1,
+          "matter(u^c[1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 2.92815958652872e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.248056,
+              -0.694235,
+              0.694235,
+              6.248056
+            ],
+            "c_eff_from_curv": [
+              0.166642,
+              0.499922
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 2.930564475943352e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.248056,
+              -0.694275,
+              -0.694235,
+              -0.694195,
+              0.694195,
+              0.694235,
+              0.694275,
+              6.248056
+            ],
+            "c_eff_from_curv": [
+              0.166637,
+              0.166642,
+              0.166646,
+              0.499922
+            ]
+          }
+        }
+      },
+      {
+        "ring": 16,
+        "L": 10,
+        "f": 3,
+        "A": -9,
+        "B": 6,
+        "kindsA": {
+          "Lbar": 10
+        },
+        "kindsB": {
+          "matter(-nu[-1])": 1,
+          "matter(-e[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(-d[-2])": 1,
+          "room_carrier": 1,
+          "matter(nu^c[3])": 1,
+          "matter(e^c[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d^c[4])": 1,
+          "Higgs_10_6": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 2.9291257486425425e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.248723,
+              -0.248991,
+              0.248991,
+              6.248723
+            ],
+            "c_eff_from_curv": [
+              0.099798,
+              0.499949
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 2.929572823008257e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.248723,
+              -0.249006,
+              -0.248991,
+              -0.248977,
+              0.248977,
+              0.248991,
+              0.249006,
+              6.248723
+            ],
+            "c_eff_from_curv": [
+              0.099795,
+              0.099798,
+              0.099801,
+              0.499949
+            ]
+          }
+        }
+      },
+      {
+        "ring": 18,
+        "L": 10,
+        "f": -3,
+        "A": -6,
+        "B": 9,
+        "kindsA": {
+          "L": 10
+        },
+        "kindsB": {
+          "matter(-u[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "Higgs_10_6": 1,
+          "matter(nu[1])": 1,
+          "matter(e[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d[2])": 1,
+          "room_carrier": 1,
+          "matter(-nu^c[-3])": 1,
+          "matter(-e^c[-2])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 2.928799425070327e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.248723,
+              -0.248991,
+              0.248991,
+              6.248723
+            ],
+            "c_eff_from_curv": [
+              0.099798,
+              0.499949
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 2.9289445385430926e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.248723,
+              -0.249006,
+              -0.248991,
+              -0.248977,
+              0.248977,
+              0.248991,
+              0.249006,
+              6.248723
+            ],
+            "c_eff_from_curv": [
+              0.099795,
+              0.099798,
+              0.099801,
+              0.499949
+            ]
+          }
+        }
+      },
+      {
+        "ring": 22,
+        "L": 2,
+        "f": 0,
+        "A": -15,
+        "B": 15,
+        "kindsA": {
+          "W": 2
+        },
+        "kindsB": {
+          "Higgs_10_6": 2
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 4.6868528203047035e-08,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -24.998073,
+              0.0,
+              24.998073
+            ],
+            "c_eff_from_curv": [
+              5e-06,
+              6e-06,
+              7e-06,
+              8e-06,
+              1.1e-05,
+              1.2e-05,
+              2.2e-05,
+              2.3e-05,
+              2.7e-05,
+              2.9e-05,
+              0.999961
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 4.6873872506076364e-08,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -24.998073,
+              0.0,
+              24.998073
+            ],
+            "c_eff_from_curv": [
+              4e-06,
+              6e-06,
+              8e-06,
+              1.3e-05,
+              1.4e-05,
+              1.8e-05,
+              2e-05,
+              2.1e-05,
+              2.3e-05,
+              2.5e-05,
+              0.999961
+            ]
+          }
+        }
+      }
+    ],
+    "R_S8_conj": [
+      {
+        "ring": 2,
+        "L": 10,
+        "f": -3,
+        "A": -6,
+        "B": 9,
+        "kindsA": {
+          "L": 10
+        },
+        "kindsB": {
+          "W_boson": 1,
+          "matter(-d[-4])": 1,
+          "matter(-u[-3])": 1,
+          "other_triplet_or_10_6": 3,
+          "Higgs_10_6": 1,
+          "matter(d^c[2])": 1,
+          "matter(u^c[1])": 1,
+          "leptoquark_3_2": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 2.924537532209405e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.244093,
+              -0.248566,
+              0.248566,
+              6.244093
+            ],
+            "c_eff_from_curv": [
+              0.099713,
+              0.499764
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 2.926639142712529e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.247566,
+              -6.244232,
+              -0.277434,
+              -0.248427,
+              -0.245094,
+              -0.219699,
+              0.219699,
+              0.245094,
+              0.248427,
+              0.277434,
+              6.244232,
+              6.247566
+            ],
+            "c_eff_from_curv": [
+              0.093744,
+              0.099014,
+              0.099685,
+              0.105344,
+              0.499769,
+              0.499903
+            ]
+          }
+        }
+      },
+      {
+        "ring": 3,
+        "L": 10,
+        "f": 3,
+        "A": 6,
+        "B": -9,
+        "kindsA": {
+          "Lbar": 10
+        },
+        "kindsB": {
+          "W_boson": 1,
+          "matter(d[4])": 1,
+          "matter(u[3])": 1,
+          "other_triplet_or_10_6": 3,
+          "Higgs_10_6": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-u^c[-1])": 1,
+          "leptoquark_3_2": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 2.924268360597119e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.244093,
+              -0.248566,
+              0.248566,
+              6.244093
+            ],
+            "c_eff_from_curv": [
+              0.099713,
+              0.499764
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 2.926792244447141e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.247566,
+              -6.244232,
+              -0.277434,
+              -0.248427,
+              -0.245094,
+              -0.219699,
+              0.219699,
+              0.245094,
+              0.248427,
+              0.277434,
+              6.244232,
+              6.247566
+            ],
+            "c_eff_from_curv": [
+              0.093744,
+              0.099014,
+              0.099685,
+              0.105344,
+              0.499769,
+              0.499903
+            ]
+          }
+        }
+      },
+      {
+        "ring": 6,
+        "L": 30,
+        "f": -1,
+        "A": -7,
+        "B": 8,
+        "kindsA": {
+          "Qbar": 30
+        },
+        "kindsB": {
+          "leptoquark_3_2": 2,
+          "matter(-d[-4])": 1,
+          "matter(-u[-3])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-u[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "other_triplet_or_10_6": 5,
+          "matter(-d^c[-2])": 1,
+          "Higgs_10_6": 4,
+          "matter(nu[3])": 1,
+          "matter(d^c[2])": 1,
+          "matter(u^c[1])": 1,
+          "matter(d^c[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d[4])": 1,
+          "room_carrier": 3,
+          "matter(-nu^c[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 2.9250133008044127e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.245096,
+              -0.025611,
+              0.025611,
+              6.245096
+            ],
+            "c_eff_from_curv": [
+              0.032007,
+              0.499804
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 2.9280957790603473e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.250465,
+              -6.24511,
+              -0.035233,
+              -0.025596,
+              -0.020241,
+              -0.015988,
+              0.015988,
+              0.020241,
+              0.025596,
+              0.035233,
+              6.24511,
+              6.250465
+            ],
+            "c_eff_from_curv": [
+              0.025289,
+              0.028454,
+              0.031998,
+              0.037541,
+              0.499804,
+              0.500019
+            ]
+          }
+        }
+      },
+      {
+        "ring": 7,
+        "L": 30,
+        "f": 1,
+        "A": -8,
+        "B": 7,
+        "kindsA": {
+          "Q": 30
+        },
+        "kindsB": {
+          "leptoquark_3_2": 2,
+          "matter(-d[-4])": 1,
+          "room_carrier": 3,
+          "matter(nu^c[1])": 1,
+          "other_triplet_or_10_6": 5,
+          "matter(d[4])": 1,
+          "matter(u[3])": 1,
+          "matter(d[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d^c[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d^c[2])": 1,
+          "Higgs_10_6": 4,
+          "matter(-nu[-3])": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-u^c[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-u[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 2.9250622379917683e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.245096,
+              -0.025611,
+              0.025611,
+              6.245096
+            ],
+            "c_eff_from_curv": [
+              0.032007,
+              0.499804
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 2.9281784216650845e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.250465,
+              -6.24511,
+              -0.035233,
+              -0.025596,
+              -0.020241,
+              -0.015988,
+              0.015988,
+              0.020241,
+              0.025596,
+              0.035233,
+              6.24511,
+              6.250465
+            ],
+            "c_eff_from_curv": [
+              0.025289,
+              0.028454,
+              0.031998,
+              0.037541,
+              0.499804,
+              0.500019
+            ]
+          }
+        }
+      },
+      {
+        "ring": 13,
+        "L": 6,
+        "f": 5,
+        "A": 5,
+        "B": -10,
+        "kindsA": {
+          "X": 6
+        },
+        "kindsB": {
+          "other_triplet_or_10_6": 2,
+          "matter(e^c[4])": 1,
+          "matter(u[3])": 1,
+          "matter(-e[-2])": 1,
+          "matter(-u^c[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 2.927715533476589e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.247431,
+              -0.693055,
+              0.693055,
+              6.247431
+            ],
+            "c_eff_from_curv": [
+              0.1665,
+              0.499897
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 2.9316204342433744e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.251179,
+              -6.247848,
+              -0.741167,
+              -0.692638,
+              -0.689306,
+              -0.644942,
+              0.644942,
+              0.689306,
+              0.692638,
+              0.741167,
+              6.247848,
+              6.251179
+            ],
+            "c_eff_from_curv": [
+              0.160617,
+              0.166049,
+              0.16645,
+              0.172182,
+              0.499914,
+              0.500047
+            ]
+          }
+        }
+      },
+      {
+        "ring": 14,
+        "L": 6,
+        "f": -5,
+        "A": -5,
+        "B": 10,
+        "kindsA": {
+          "X": 6
+        },
+        "kindsB": {
+          "other_triplet_or_10_6": 2,
+          "matter(-e^c[-4])": 1,
+          "matter(-u[-3])": 1,
+          "matter(e[2])": 1,
+          "matter(u^c[1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 2.9275750247396226e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.247431,
+              -0.693055,
+              0.693055,
+              6.247431
+            ],
+            "c_eff_from_curv": [
+              0.1665,
+              0.499897
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 2.930164920443616e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.251179,
+              -6.247848,
+              -0.741167,
+              -0.692638,
+              -0.689306,
+              -0.644942,
+              0.644942,
+              0.689306,
+              0.692638,
+              0.741167,
+              6.247848,
+              6.251179
+            ],
+            "c_eff_from_curv": [
+              0.160617,
+              0.166049,
+              0.16645,
+              0.172182,
+              0.499914,
+              0.500047
+            ]
+          }
+        }
+      },
+      {
+        "ring": 16,
+        "L": 10,
+        "f": 3,
+        "A": -9,
+        "B": 6,
+        "kindsA": {
+          "Lbar": 10
+        },
+        "kindsB": {
+          "matter(-nu[-1])": 1,
+          "matter(-e[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(-d[-2])": 1,
+          "room_carrier": 1,
+          "matter(nu^c[3])": 1,
+          "matter(e^c[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d^c[4])": 1,
+          "Higgs_10_6": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 2.9286206564374686e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.248097,
+              -0.247766,
+              0.247766,
+              6.248097
+            ],
+            "c_eff_from_curv": [
+              0.099552,
+              0.499924
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 2.930261045430593e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.251567,
+              -6.248236,
+              -0.276634,
+              -0.247627,
+              -0.244296,
+              -0.218899,
+              0.218899,
+              0.244296,
+              0.247627,
+              0.276634,
+              6.248236,
+              6.251567
+            ],
+            "c_eff_from_curv": [
+              0.093573,
+              0.098853,
+              0.099524,
+              0.105192,
+              0.499929,
+              0.500063
+            ]
+          }
+        }
+      },
+      {
+        "ring": 18,
+        "L": 10,
+        "f": -3,
+        "A": -6,
+        "B": 9,
+        "kindsA": {
+          "L": 10
+        },
+        "kindsB": {
+          "matter(-u[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "Higgs_10_6": 1,
+          "matter(nu[1])": 1,
+          "matter(e[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d[2])": 1,
+          "room_carrier": 1,
+          "matter(-nu^c[-3])": 1,
+          "matter(-e^c[-2])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 2.928437588583007e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.248097,
+              -0.247766,
+              0.247766,
+              6.248097
+            ],
+            "c_eff_from_curv": [
+              0.099552,
+              0.499924
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 2.9305617357741214e-09,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -6.251567,
+              -6.248236,
+              -0.276634,
+              -0.247627,
+              -0.244296,
+              -0.218899,
+              0.218899,
+              0.244296,
+              0.247627,
+              0.276634,
+              6.248236,
+              6.251567
+            ],
+            "c_eff_from_curv": [
+              0.093573,
+              0.098853,
+              0.099524,
+              0.105192,
+              0.499929,
+              0.500063
+            ]
+          }
+        }
+      },
+      {
+        "ring": 22,
+        "L": 2,
+        "f": 0,
+        "A": -15,
+        "B": 15,
+        "kindsA": {
+          "W": 2
+        },
+        "kindsB": {
+          "Higgs_10_6": 2
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 4.6869555980649135e-08,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -24.998073,
+              -0.0025,
+              0.0025,
+              24.998073
+            ],
+            "c_eff_from_curv": [
+              0.01,
+              0.999961
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 4.688003507310829e-08,
+            "slopes_light_units": [
+              0.0
+            ],
+            "curvs_tick": [
+              -25.001406,
+              -24.998073,
+              -0.005833,
+              -0.0025,
+              0.0025,
+              0.005833,
+              24.998073,
+              25.001405
+            ],
+            "c_eff_from_curv": [
+              0.01,
+              0.015274,
+              0.999961,
+              1.000028
+            ]
+          }
+        }
+      }
+    ],
+    "R_neg_shift1": [
+      {
+        "ring": 2,
+        "L": 10,
+        "f": -3,
+        "A": -6,
+        "B": 9,
+        "kindsA": {
+          "L": 10
+        },
+        "kindsB": {
+          "W_boson": 1,
+          "matter(-d[-4])": 1,
+          "matter(-u[-3])": 1,
+          "other_triplet_or_10_6": 3,
+          "Higgs_10_6": 1,
+          "matter(d^c[2])": 1,
+          "matter(u^c[1])": 1,
+          "leptoquark_3_2": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.24999999999986633,
+            "slopes_light_units": [
+              0.1,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.001225,
+              -0.000626,
+              0.000626,
+              0.001225
+            ],
+            "c_eff_from_curv": [
+              0.005002,
+              0.007
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.25000000027948854,
+            "slopes_light_units": [
+              0.1,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.001227,
+              -0.001223,
+              -0.000634,
+              -0.000617,
+              0.000617,
+              0.000634,
+              0.001223,
+              0.001227
+            ],
+            "c_eff_from_curv": [
+              0.004969,
+              0.005035,
+              0.006995,
+              0.007005
+            ]
+          }
+        }
+      },
+      {
+        "ring": 3,
+        "L": 10,
+        "f": 3,
+        "A": 6,
+        "B": -9,
+        "kindsA": {
+          "Lbar": 10
+        },
+        "kindsB": {
+          "W_boson": 1,
+          "matter(d[4])": 1,
+          "matter(u[3])": 1,
+          "other_triplet_or_10_6": 3,
+          "Higgs_10_6": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-u^c[-1])": 1,
+          "leptoquark_3_2": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.24999999999930134,
+            "slopes_light_units": [
+              0.1,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.001225,
+              -0.000626,
+              0.000626,
+              0.001225
+            ],
+            "c_eff_from_curv": [
+              0.005002,
+              0.007
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.25000000028006714,
+            "slopes_light_units": [
+              0.1,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.001227,
+              -0.001223,
+              -0.000634,
+              -0.000617,
+              0.000617,
+              0.000634,
+              0.001223,
+              0.001227
+            ],
+            "c_eff_from_curv": [
+              0.004969,
+              0.005035,
+              0.006995,
+              0.007005
+            ]
+          }
+        }
+      },
+      {
+        "ring": 6,
+        "L": 30,
+        "f": -1,
+        "A": -7,
+        "B": 8,
+        "kindsA": {
+          "Qbar": 30
+        },
+        "kindsB": {
+          "leptoquark_3_2": 2,
+          "matter(-d[-4])": 1,
+          "matter(-u[-3])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-u[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "other_triplet_or_10_6": 5,
+          "matter(-d^c[-2])": 1,
+          "Higgs_10_6": 4,
+          "matter(nu[3])": 1,
+          "matter(d^c[2])": 1,
+          "matter(u^c[1])": 1,
+          "matter(d^c[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d[4])": 1,
+          "room_carrier": 3,
+          "matter(-nu^c[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.25000000000006856,
+            "slopes_light_units": [
+              0.033333,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.001581,
+              -0.000959,
+              0.000959,
+              0.001581
+            ],
+            "c_eff_from_curv": [
+              0.006193,
+              0.007952
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.25000000039057974,
+            "slopes_light_units": [
+              0.033333,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.001585,
+              -0.001577,
+              -0.00097,
+              -0.000947,
+              0.000947,
+              0.00097,
+              0.001577,
+              0.001585
+            ],
+            "c_eff_from_curv": [
+              0.006155,
+              0.00623,
+              0.007942,
+              0.007961
+            ]
+          }
+        }
+      },
+      {
+        "ring": 7,
+        "L": 30,
+        "f": 1,
+        "A": -8,
+        "B": 7,
+        "kindsA": {
+          "Q": 30
+        },
+        "kindsB": {
+          "leptoquark_3_2": 2,
+          "matter(-d[-4])": 1,
+          "room_carrier": 3,
+          "matter(nu^c[1])": 1,
+          "other_triplet_or_10_6": 5,
+          "matter(d[4])": 1,
+          "matter(u[3])": 1,
+          "matter(d[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d^c[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d^c[2])": 1,
+          "Higgs_10_6": 4,
+          "matter(-nu[-3])": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-u^c[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-u[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.25000000000002376,
+            "slopes_light_units": [
+              0.033333,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.001581,
+              -0.000959,
+              0.000959,
+              0.001581
+            ],
+            "c_eff_from_curv": [
+              0.006193,
+              0.007952
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.2500000003902103,
+            "slopes_light_units": [
+              0.033333,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.001585,
+              -0.001577,
+              -0.00097,
+              -0.000947,
+              0.000947,
+              0.00097,
+              0.001577,
+              0.001585
+            ],
+            "c_eff_from_curv": [
+              0.006155,
+              0.00623,
+              0.007942,
+              0.007961
+            ]
+          }
+        }
+      },
+      {
+        "ring": 13,
+        "L": 6,
+        "f": 5,
+        "A": 5,
+        "B": -10,
+        "kindsA": {
+          "X": 6
+        },
+        "kindsB": {
+          "other_triplet_or_10_6": 2,
+          "matter(e^c[4])": 1,
+          "matter(u[3])": 1,
+          "matter(-e[-2])": 1,
+          "matter(-u^c[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.2500000000011388,
+            "slopes_light_units": [
+              0.166667,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.001181,
+              -0.000625,
+              0.000625,
+              0.001181
+            ],
+            "c_eff_from_curv": [
+              0.005001,
+              0.006872
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.250000000280011,
+            "slopes_light_units": [
+              0.166667,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.001183,
+              -0.001178,
+              -0.000633,
+              -0.000617,
+              0.000617,
+              0.000634,
+              0.001178,
+              0.001183
+            ],
+            "c_eff_from_curv": [
+              0.004967,
+              0.005034,
+              0.006864,
+              0.00688
+            ]
+          }
+        }
+      },
+      {
+        "ring": 14,
+        "L": 6,
+        "f": -5,
+        "A": -5,
+        "B": 10,
+        "kindsA": {
+          "X": 6
+        },
+        "kindsB": {
+          "other_triplet_or_10_6": 2,
+          "matter(-e^c[-4])": 1,
+          "matter(-u[-3])": 1,
+          "matter(e[2])": 1,
+          "matter(u^c[1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.25000000000111583,
+            "slopes_light_units": [
+              0.166667,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.001181,
+              -0.000625,
+              0.000625,
+              0.001181
+            ],
+            "c_eff_from_curv": [
+              0.005001,
+              0.006872
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.2500000002810326,
+            "slopes_light_units": [
+              0.166667,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.001183,
+              -0.001178,
+              -0.000633,
+              -0.000617,
+              0.000617,
+              0.000633,
+              0.001178,
+              0.001183
+            ],
+            "c_eff_from_curv": [
+              0.004967,
+              0.005034,
+              0.006864,
+              0.00688
+            ]
+          }
+        }
+      },
+      {
+        "ring": 16,
+        "L": 10,
+        "f": 3,
+        "A": -9,
+        "B": 6,
+        "kindsA": {
+          "Lbar": 10
+        },
+        "kindsB": {
+          "matter(-nu[-1])": 1,
+          "matter(-e[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(-d[-2])": 1,
+          "room_carrier": 1,
+          "matter(nu^c[3])": 1,
+          "matter(e^c[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d^c[4])": 1,
+          "Higgs_10_6": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.25000000000035566,
+            "slopes_light_units": [
+              0.1,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.001225,
+              -0.000625,
+              0.000625,
+              0.001225
+            ],
+            "c_eff_from_curv": [
+              0.005,
+              0.007
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.25000000027897556,
+            "slopes_light_units": [
+              0.1,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.001227,
+              -0.001223,
+              -0.000633,
+              -0.000617,
+              0.000617,
+              0.000633,
+              0.001223,
+              0.001227
+            ],
+            "c_eff_from_curv": [
+              0.004967,
+              0.005034,
+              0.006996,
+              0.007005
+            ]
+          }
+        }
+      },
+      {
+        "ring": 18,
+        "L": 10,
+        "f": -3,
+        "A": -6,
+        "B": 9,
+        "kindsA": {
+          "L": 10
+        },
+        "kindsB": {
+          "matter(-u[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "Higgs_10_6": 1,
+          "matter(nu[1])": 1,
+          "matter(e[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d[2])": 1,
+          "room_carrier": 1,
+          "matter(-nu^c[-3])": 1,
+          "matter(-e^c[-2])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.24999999999937214,
+            "slopes_light_units": [
+              0.1,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.001225,
+              -0.000625,
+              0.000625,
+              0.001225
+            ],
+            "c_eff_from_curv": [
+              0.005,
+              0.005001,
+              0.007
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.2500000002791121,
+            "slopes_light_units": [
+              0.1,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.001227,
+              -0.001223,
+              -0.000633,
+              -0.000617,
+              0.000617,
+              0.000633,
+              0.001223,
+              0.001227
+            ],
+            "c_eff_from_curv": [
+              0.004967,
+              0.005034,
+              0.006996,
+              0.007005
+            ]
+          }
+        }
+      },
+      {
+        "ring": 22,
+        "L": 2,
+        "f": 0,
+        "A": -15,
+        "B": 15,
+        "kindsA": {
+          "W": 2
+        },
+        "kindsB": {
+          "Higgs_10_6": 2
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.5000000000015073,
+            "slopes_light_units": [
+              0.0,
+              1.0
+            ],
+            "curvs_tick": [
+              -0.0025,
+              -0.0,
+              0.0025
+            ],
+            "c_eff_from_curv": [
+              1e-05,
+              2.9e-05,
+              3e-05,
+              0.01
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.5000000005596609,
+            "slopes_light_units": [
+              0.0,
+              1.0
+            ],
+            "curvs_tick": [
+              -0.0025,
+              -1.7e-05,
+              1.7e-05,
+              0.0025
+            ],
+            "c_eff_from_curv": [
+              0.000814,
+              0.000815,
+              0.000818,
+              0.01
+            ]
+          }
+        }
+      }
+    ],
+    "R_S8_neg": [
+      {
+        "ring": 2,
+        "L": 10,
+        "f": -3,
+        "A": -6,
+        "B": 9,
+        "kindsA": {
+          "L": 10
+        },
+        "kindsB": {
+          "W_boson": 1,
+          "matter(-d[-4])": 1,
+          "matter(-u[-3])": 1,
+          "other_triplet_or_10_6": 3,
+          "Higgs_10_6": 1,
+          "matter(d^c[2])": 1,
+          "matter(u^c[1])": 1,
+          "leptoquark_3_2": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.2500000000005214,
+            "slopes_light_units": [
+              0.1,
+              0.5
+            ],
+            "curvs_tick": [
+              0.0
+            ],
+            "c_eff_from_curv": [
+              5e-06,
+              6e-06,
+              7e-06,
+              8e-06,
+              9e-06,
+              1e-05,
+              1.1e-05,
+              1.3e-05,
+              1.4e-05,
+              1.5e-05,
+              1.7e-05
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.25000000006646195,
+            "slopes_light_units": [
+              0.1,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.009623,
+              -0.009622,
+              -2e-06,
+              -1e-06,
+              1e-06,
+              2e-06,
+              0.009622,
+              0.009623
+            ],
+            "c_eff_from_curv": [
+              0.000198,
+              0.000199,
+              0.0002,
+              0.00028,
+              0.000281,
+              0.019618,
+              0.019619
+            ]
+          }
+        }
+      },
+      {
+        "ring": 3,
+        "L": 10,
+        "f": 3,
+        "A": 6,
+        "B": -9,
+        "kindsA": {
+          "Lbar": 10
+        },
+        "kindsB": {
+          "W_boson": 1,
+          "matter(d[4])": 1,
+          "matter(u[3])": 1,
+          "other_triplet_or_10_6": 3,
+          "Higgs_10_6": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-u^c[-1])": 1,
+          "leptoquark_3_2": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.2500000000002759,
+            "slopes_light_units": [
+              0.1,
+              0.5
+            ],
+            "curvs_tick": [
+              0.0
+            ],
+            "c_eff_from_curv": [
+              1e-06,
+              3e-06,
+              8e-06,
+              9e-06,
+              1.1e-05,
+              1.4e-05,
+              1.5e-05,
+              1.7e-05,
+              1.8e-05,
+              2.1e-05
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.25000000006632805,
+            "slopes_light_units": [
+              0.1,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.009623,
+              -0.009622,
+              -2e-06,
+              -1e-06,
+              1e-06,
+              2e-06,
+              0.009622,
+              0.009623
+            ],
+            "c_eff_from_curv": [
+              0.000199,
+              0.0002,
+              0.00028,
+              0.000281,
+              0.019618,
+              0.019619
+            ]
+          }
+        }
+      },
+      {
+        "ring": 6,
+        "L": 30,
+        "f": -1,
+        "A": -7,
+        "B": 8,
+        "kindsA": {
+          "Qbar": 30
+        },
+        "kindsB": {
+          "leptoquark_3_2": 2,
+          "matter(-d[-4])": 1,
+          "matter(-u[-3])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-u[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "other_triplet_or_10_6": 5,
+          "matter(-d^c[-2])": 1,
+          "Higgs_10_6": 4,
+          "matter(nu[3])": 1,
+          "matter(d^c[2])": 1,
+          "matter(u^c[1])": 1,
+          "matter(d^c[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d[4])": 1,
+          "room_carrier": 3,
+          "matter(-nu^c[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.24999999999988623,
+            "slopes_light_units": [
+              0.033333,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.0
+            ],
+            "c_eff_from_curv": [
+              2e-06,
+              3e-06,
+              4e-06,
+              5e-06,
+              6e-06,
+              8e-06,
+              9e-06,
+              1e-05,
+              1.2e-05
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.2500000000542014,
+            "slopes_light_units": [
+              0.033333,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.003211,
+              -0.003204,
+              -4e-06,
+              -2e-06,
+              2e-06,
+              4e-06,
+              0.003204,
+              0.003211
+            ],
+            "c_eff_from_curv": [
+              0.000255,
+              0.000385,
+              0.011321,
+              0.011333
+            ]
+          }
+        }
+      },
+      {
+        "ring": 7,
+        "L": 30,
+        "f": 1,
+        "A": -8,
+        "B": 7,
+        "kindsA": {
+          "Q": 30
+        },
+        "kindsB": {
+          "leptoquark_3_2": 2,
+          "matter(-d[-4])": 1,
+          "room_carrier": 3,
+          "matter(nu^c[1])": 1,
+          "other_triplet_or_10_6": 5,
+          "matter(d[4])": 1,
+          "matter(u[3])": 1,
+          "matter(d[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d^c[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d^c[2])": 1,
+          "Higgs_10_6": 4,
+          "matter(-nu[-3])": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-u^c[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-u[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.250000000000242,
+            "slopes_light_units": [
+              0.033333,
+              0.5
+            ],
+            "curvs_tick": [
+              0.0
+            ],
+            "c_eff_from_curv": [
+              2e-06,
+              4e-06,
+              7e-06,
+              8e-06,
+              9e-06,
+              1e-05,
+              1.1e-05,
+              1.2e-05,
+              1.5e-05
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.2500000000544719,
+            "slopes_light_units": [
+              0.033333,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.003211,
+              -0.003204,
+              -4e-06,
+              -2e-06,
+              2e-06,
+              4e-06,
+              0.003204,
+              0.003211
+            ],
+            "c_eff_from_curv": [
+              0.000254,
+              0.000255,
+              0.000385,
+              0.011321,
+              0.011333
+            ]
+          }
+        }
+      },
+      {
+        "ring": 13,
+        "L": 6,
+        "f": 5,
+        "A": 5,
+        "B": -10,
+        "kindsA": {
+          "X": 6
+        },
+        "kindsB": {
+          "other_triplet_or_10_6": 2,
+          "matter(e^c[4])": 1,
+          "matter(u[3])": 1,
+          "matter(-e[-2])": 1,
+          "matter(-u^c[-1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.2500000000015332,
+            "slopes_light_units": [
+              0.166667,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.0
+            ],
+            "c_eff_from_curv": [
+              5e-06,
+              6e-06,
+              7e-06,
+              9e-06,
+              1.1e-05,
+              1.3e-05,
+              1.4e-05,
+              1.5e-05,
+              1.6e-05,
+              2.4e-05,
+              2.9e-05,
+              3e-05
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.2500000000613171,
+            "slopes_light_units": [
+              0.166667,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.016038,
+              -0.016037,
+              -2e-06,
+              2e-06,
+              0.016037,
+              0.016038
+            ],
+            "c_eff_from_curv": [
+              0.000262,
+              0.000263,
+              0.000264,
+              0.000265,
+              0.000267,
+              0.025327,
+              0.025329
+            ]
+          }
+        }
+      },
+      {
+        "ring": 14,
+        "L": 6,
+        "f": -5,
+        "A": -5,
+        "B": 10,
+        "kindsA": {
+          "X": 6
+        },
+        "kindsB": {
+          "other_triplet_or_10_6": 2,
+          "matter(-e^c[-4])": 1,
+          "matter(-u[-3])": 1,
+          "matter(e[2])": 1,
+          "matter(u^c[1])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.25000000000060907,
+            "slopes_light_units": [
+              0.166667,
+              0.5
+            ],
+            "curvs_tick": [
+              0.0
+            ],
+            "c_eff_from_curv": [
+              0.0,
+              4e-06,
+              5e-06,
+              6e-06,
+              7e-06,
+              8e-06,
+              9e-06,
+              1.5e-05,
+              1.7e-05,
+              1.8e-05,
+              2.2e-05,
+              2.3e-05,
+              2.9e-05
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.25000000005989853,
+            "slopes_light_units": [
+              0.166667,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.016038,
+              -0.016037,
+              -2e-06,
+              2e-06,
+              0.016037,
+              0.016038
+            ],
+            "c_eff_from_curv": [
+              0.000262,
+              0.000263,
+              0.000264,
+              0.000266,
+              0.025327,
+              0.025329
+            ]
+          }
+        }
+      },
+      {
+        "ring": 16,
+        "L": 10,
+        "f": 3,
+        "A": -9,
+        "B": 6,
+        "kindsA": {
+          "Lbar": 10
+        },
+        "kindsB": {
+          "matter(-nu[-1])": 1,
+          "matter(-e[-4])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(-d[-2])": 1,
+          "room_carrier": 1,
+          "matter(nu^c[3])": 1,
+          "matter(e^c[2])": 1,
+          "matter(u[1])": 1,
+          "matter(d^c[4])": 1,
+          "Higgs_10_6": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.25000000000146966,
+            "slopes_light_units": [
+              0.1,
+              0.5
+            ],
+            "curvs_tick": [
+              0.0
+            ],
+            "c_eff_from_curv": [
+              3e-06,
+              4e-06,
+              7e-06,
+              9e-06,
+              1.1e-05,
+              1.2e-05,
+              1.4e-05,
+              1.5e-05,
+              1.6e-05,
+              1.8e-05,
+              2e-05,
+              2.6e-05,
+              2.7e-05
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.25000000006736534,
+            "slopes_light_units": [
+              0.1,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.009623,
+              -0.009622,
+              -2e-06,
+              -1e-06,
+              1e-06,
+              2e-06,
+              0.009622,
+              0.009623
+            ],
+            "c_eff_from_curv": [
+              0.000198,
+              0.000199,
+              0.0002,
+              0.000201,
+              0.000281,
+              0.000282,
+              0.019618,
+              0.019619
+            ]
+          }
+        }
+      },
+      {
+        "ring": 18,
+        "L": 10,
+        "f": -3,
+        "A": -6,
+        "B": 9,
+        "kindsA": {
+          "L": 10
+        },
+        "kindsB": {
+          "matter(-u[-1])": 1,
+          "matter(-d^c[-4])": 1,
+          "Higgs_10_6": 1,
+          "matter(nu[1])": 1,
+          "matter(e[4])": 1,
+          "matter(u^c[3])": 1,
+          "matter(d[2])": 1,
+          "room_carrier": 1,
+          "matter(-nu^c[-3])": 1,
+          "matter(-e^c[-2])": 1
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.25000000000120387,
+            "slopes_light_units": [
+              0.1,
+              0.5
+            ],
+            "curvs_tick": [
+              0.0
+            ],
+            "c_eff_from_curv": [
+              3e-06,
+              4e-06,
+              6e-06,
+              7e-06,
+              8e-06,
+              9e-06,
+              1.2e-05,
+              1.3e-05,
+              1.4e-05,
+              1.5e-05,
+              1.8e-05,
+              2.2e-05,
+              2.6e-05
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.2500000000660036,
+            "slopes_light_units": [
+              0.1,
+              0.5
+            ],
+            "curvs_tick": [
+              -0.009623,
+              -0.009622,
+              -2e-06,
+              -1e-06,
+              1e-06,
+              2e-06,
+              0.009622,
+              0.009623
+            ],
+            "c_eff_from_curv": [
+              0.000199,
+              0.0002,
+              0.00028,
+              0.000281,
+              0.019618,
+              0.019619
+            ]
+          }
+        }
+      },
+      {
+        "ring": 22,
+        "L": 2,
+        "f": 0,
+        "A": -15,
+        "B": 15,
+        "kindsA": {
+          "W": 2
+        },
+        "kindsB": {
+          "Higgs_10_6": 2
+        },
+        "branches": {
+          "x": {
+            "max_abs_slope": 0.5000000000001964,
+            "slopes_light_units": [
+              0.0,
+              1.0
+            ],
+            "curvs_tick": [
+              0.0
+            ],
+            "c_eff_from_curv": [
+              4e-06,
+              6e-06,
+              1.1e-05,
+              1.3e-05,
+              1.4e-05,
+              1.5e-05,
+              1.7e-05,
+              1.9e-05,
+              2e-05,
+              3.2e-05,
+              4e-05
+            ]
+          },
+          "xyz": {
+            "max_abs_slope": 0.5000000001430562,
+            "slopes_light_units": [
+              0.0,
+              1.0
+            ],
+            "curvs_tick": [
+              -4e-06,
+              0.0,
+              4e-06
+            ],
+            "c_eff_from_curv": [
+              3e-06,
+              4e-06,
+              7e-06,
+              8e-06,
+              9e-06,
+              1.2e-05,
+              1.7e-05,
+              1.8e-05,
+              2e-05,
+              2.6e-05,
+              0.000409,
+              0.00041
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "sym_S8": {
+    "2": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(400*w + 1)**6/1048576000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(400*w - 1)**6/1048576000000000000"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(400*w + 1)**6/1048576000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(400*w - 1)**6/1048576000000000000"
+        }
+      ]
+    },
+    "3": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(400*w + 1)**6/1048576000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(400*w - 1)**6/1048576000000000000"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(400*w + 1)**6/1048576000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(400*w - 1)**6/1048576000000000000"
+        }
+      ]
+    },
+    "6": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(3600*w + 1)**6/557256278016000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(3600*w - 1)**6/557256278016000000000000"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(3600*w + 1)**6/557256278016000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(3600*w - 1)**6/557256278016000000000000"
+        }
+      ]
+    },
+    "7": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(3600*w + 1)**6/557256278016000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(3600*w - 1)**6/557256278016000000000000"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(3600*w + 1)**6/557256278016000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(3600*w - 1)**6/557256278016000000000000"
+        }
+      ]
+    },
+    "13": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(144*w + 1)**6/2282521714753536"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(144*w - 1)**6/2282521714753536"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(144*w + 1)**6/2282521714753536"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(144*w - 1)**6/2282521714753536"
+        }
+      ]
+    },
+    "14": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(144*w + 1)**6/2282521714753536"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(144*w - 1)**6/2282521714753536"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(144*w + 1)**6/2282521714753536"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(144*w - 1)**6/2282521714753536"
+        }
+      ]
+    },
+    "16": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(400*w + 1)**6/1048576000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(400*w - 1)**6/1048576000000000000"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(400*w + 1)**6/1048576000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(400*w - 1)**6/1048576000000000000"
+        }
+      ]
+    },
+    "18": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(400*w + 1)**6/1048576000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(400*w - 1)**6/1048576000000000000"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(400*w + 1)**6/1048576000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(400*w - 1)**6/1048576000000000000"
+        }
+      ]
+    },
+    "22": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "w**6*(4*w + 1)**2/16"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "w**6*(4*w - 1)**2/16"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "w**6*(4*w + 1)**2/16"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "w**6*(4*w - 1)**2/16"
+        }
+      ]
+    }
+  },
+  "sym_shift1": {
+    "2": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(400*w + 1)**6/1048576000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(400*w - 1)**6/1048576000000000000"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(400*w + 1)**6/1048576000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(400*w - 1)**6/1048576000000000000"
+        }
+      ]
+    },
+    "3": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(400*w + 1)**6/1048576000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(400*w - 1)**6/1048576000000000000"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(400*w + 1)**6/1048576000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(400*w - 1)**6/1048576000000000000"
+        }
+      ]
+    },
+    "6": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(3600*w + 1)**6/557256278016000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(3600*w - 1)**6/557256278016000000000000"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(3600*w + 1)**6/557256278016000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(3600*w - 1)**6/557256278016000000000000"
+        }
+      ]
+    },
+    "7": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(3600*w + 1)**6/557256278016000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(3600*w - 1)**6/557256278016000000000000"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(3600*w + 1)**6/557256278016000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(3600*w - 1)**6/557256278016000000000000"
+        }
+      ]
+    },
+    "13": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(144*w + 1)**6/2282521714753536"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(144*w - 1)**6/2282521714753536"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(144*w + 1)**6/2282521714753536"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(144*w - 1)**6/2282521714753536"
+        }
+      ]
+    },
+    "14": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(144*w + 1)**6/2282521714753536"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(144*w - 1)**6/2282521714753536"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(144*w + 1)**6/2282521714753536"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(144*w - 1)**6/2282521714753536"
+        }
+      ]
+    },
+    "16": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(400*w + 1)**6/1048576000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(400*w - 1)**6/1048576000000000000"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(400*w + 1)**6/1048576000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(400*w - 1)**6/1048576000000000000"
+        }
+      ]
+    },
+    "18": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(400*w + 1)**6/1048576000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(400*w - 1)**6/1048576000000000000"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w + 1)**2*(400*w + 1)**6/1048576000000000000"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "(16*w - 1)**2*(400*w - 1)**6/1048576000000000000"
+        }
+      ]
+    },
+    "22": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "w**6*(4*w + 1)**2/16"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "w**6*(4*w - 1)**2/16"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": true,
+          "cp_neg1": "w**6*(4*w + 1)**2/16"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": true,
+          "cp_neg1": "w**6*(4*w - 1)**2/16"
+        }
+      ]
+    }
+  },
+  "sym_S8_neg": {
+    "2": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ]
+    },
+    "3": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ]
+    },
+    "6": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ]
+    },
+    "7": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ]
+    },
+    "13": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ]
+    },
+    "14": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ]
+    },
+    "16": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ]
+    },
+    "18": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ]
+    },
+    "22": {
+      "x": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ],
+      "xyz": [
+        {
+          "x_sign": 1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        },
+        {
+          "x_sign": -1,
+          "h1_zero": false,
+          "cp_neg1": "w**8"
+        }
+      ]
+    }
+  }
+}

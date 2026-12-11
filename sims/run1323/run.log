@@ -1,0 +1,66 @@
+{
+ "axis": {
+  "map": {
+   "0": "acos(cos(mu))",
+   "1": "0",
+   "2": "cos(mu)/(2*Abs(sin(mu)))",
+   "3": "0"
+  },
+  "palindrome": {
+   "0": "asin(Abs(sin(mu)))",
+   "1": "0",
+   "2": "cos(mu)**2/(2*Abs(sin(mu))*Abs(cos(mu)))",
+   "3": "0"
+  }
+ },
+ "face": {
+  "map": {
+   "0": "acos(cos(mu))",
+   "1": "0",
+   "2": "cos(mu)/(2*Abs(sin(mu)))",
+   "3": "0"
+  },
+  "palindrome": {
+   "0": "asin(Abs(sin(mu)))",
+   "1": "0",
+   "2": "cos(mu)**2/(2*Abs(sin(mu))*Abs(cos(mu)))",
+   "3": "0"
+  }
+ },
+ "body+": {
+  "map": {
+   "0": "acos(cos(mu))",
+   "1": "0",
+   "2": "cos(mu)/(2*Abs(sin(mu)))",
+   "3": "-sqrt(3)*cos(mu)/(9*Abs(sin(mu)))"
+  },
+  "palindrome": {
+   "0": "asin(Abs(sin(mu)))",
+   "1": "0",
+   "2": "cos(mu)**2/(2*Abs(sin(mu))*Abs(cos(mu)))",
+   "3": "0"
+  }
+ },
+ "body-": {
+  "map": {
+   "0": "acos(cos(mu))",
+   "1": "0",
+   "2": "cos(mu)/(2*Abs(sin(mu)))",
+   "3": "sqrt(3)*cos(mu)/(9*Abs(sin(mu)))"
+  },
+  "palindrome": {
+   "0": "asin(Abs(sin(mu)))",
+   "1": "0",
+   "2": "cos(mu)**2/(2*Abs(sin(mu))*Abs(cos(mu)))",
+   "3": "0"
+  }
+ }
+}
+map xyz 0.4 {'fall_measured': 1.1890640667249093, 'fall_law_avg': 1.3685044784538296, 'fit_acc': 0.0015034319471304103, 'fit_v0': -0.00023009754657679724, 'norm_end': 0.999999999999984, 'cos_avg_start_end': [0.9201022216560835, 0.8205435594446188]}
+palindrome xyz,zyx 0.4 {'fall_measured': 1.171964363297713, 'fall_law_avg': 1.3695282121175927, 'fit_acc': 0.0014825177832969519, 'fit_v0': -0.00024265843035008728, 'norm_end': 0.9999999999999841, 'cos_avg_start_end': [0.9203044931182072, 0.8240439637710381]}
+map xyz 0.8 {'fall_measured': 1.0803989277026695, 'fall_law_avg': 1.1444404396325236, 'fit_acc': 0.0013811937011281436, 'fit_v0': -0.0005887306816439797, 'norm_end': 0.9999999999999841, 'cos_avg_start_end': [0.9239151500809158, 0.9017655369670718]}
+palindrome xyz,zyx 0.8 {'fall_measured': 1.0500222130426258, 'fall_law_avg': 1.1447131941137412, 'fit_acc': 0.0013426132021645784, 'fit_v0': -0.0005779028429454232, 'norm_end': 0.9999999999999839, 'cos_avg_start_end': [0.9239621451941609, 0.9031121905068655]}
+map xyz {'measured': 0.9086128812877671, 'law_avg': 0.8362708764574457, 'm_cot_m_ratio': 0.8212458941890248}
+palindrome xyz,zyx {'measured': 0.8959506329083571, 'law_avg': 0.835844916508702, 'm_cot_m_ratio': 0.8212458941890248}
+walks differ 0.4 -0.014380809163878528
+walks differ 0.8 -0.028116202155657424

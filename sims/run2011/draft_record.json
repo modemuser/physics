@@ -1,0 +1,28 @@
+{
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-06",
+  "kind": "result",
+  "rung": "The turn above E8",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "open_class": "lead",
+  "weight": "major",
+  "runs": [
+    2011
+  ],
+  "see": [
+    "CRY-1771",
+    "CRY-1769",
+    "CRY-1766",
+    "CRY-1761",
+    "CRY-1759",
+    "CRY-1611",
+    "CRY-1556",
+    "CRY-1512"
+  ],
+  "title": "The 14 mixed-period modes (Phi_6, Phi_10, Phi_15) never divide any E_N Coxeter polynomial (N >= 1), while projecting E38's Phi_30 pocket wave onto E12's four null links yields space-like average frames invariant across four orders that excite Phi_15 in m^2(t)",
+  "statement": "Machine side and above (a probe). Computed exactly (run 2011; integer matrices, sympy Rationals, Z[x], Q[z]/<Phi_30(z)> for exact 30-point DFT, Q[t]/<t^4 + t^3 - 4t^2 - 4t + 1>, and Q(phi) with phi^2 = phi + 1; four reflection orders: standard, bipartite, c_rev_chain, literal; both old_label and tick_frame_label; not Lean). Objects: the 30 DFT modes k = 0..29 on the 30-tick cycle; Coxeter polynomials P_N(x) for N = 1..39 and all N >= 1 via (x-1)P_N(x) = x^(N-2)(x^3-x-1) + x^3 + x^2 - 1; E38's pocket wave v_t = c_38^t Pi_P r = (u(t), 0, w(t)) projected onto E12's four null links L_4 = span(n_1..n_4), unprojected c_38^t r -> Pi_{L_4}, and core.frame.frame(u(t)) across all 8 c_8-orbits O_0..O_7. STRUCTURE. (1) Under (Z/30Z)^x = {1,7,11,13,17,19,23,29} ~= Z_2 x Z_4, the 30 modes form 8 Galois orbits by period d | 30: the 8 E9 modes (d = 1, 2, 3, 5: k = 0; 15; 10,20; 6,12,18,24), the 8 E38 modes (d = 30: k = 1,7,11,13,17,19,23,29), and 14 mixed-period modes (d = 6: 5,25; d = 10: 3,9,21,27; d = 15: 2,4,8,14,16,22,26,28). Using N mod d on P_N(zeta_d) for all N >= 1: Phi_1 vanishes only at N = 9 (mult 2); Phi_2 at N = 2 and all odd N; Phi_3 at N >= 3 with 3 | N; Phi_5 at N >= 4 with N = 4 (mod 5); Phi_30 at N >= 8 with N = 8 (mod 30); whereas Phi_6, Phi_10, Phi_15 NEVER vanish on P_N for ANY N >= 1 (checked by exact norm/unit tests in Q(zeta_30)). Every repeated return of CRY-1769 (E9, E13, E14, E15, E18, E21, E25, E30, E38, E39) maps cleanly to 30-cycle modes plus off-cycle factors Phi_8 (N=13,21), Phi_12 (N=18,30), Phi_18 (N=25). (2) Because E12 = E8 (+) L_4 orthogonally with G_{L_4}^-1 = I_4 - (1/3)J_4 and v_t[8] = 0, Pi_{L_4}(v_t) = sum f_{38,i}(t) n_i depends only on doorway nodes w_{10}..w_{13}: T(t) = -w_{13}(t)/3, f_{38}(t+15) = -f_{38}(t), <f_{38}> = <T> = 0, and m^2(t) = T(t)^2 - sum f_{38,i}(t)^2 has period 15 and is strictly invariant (up to shift) on each c_8-orbit. Across all 4 tested orders (standard, bipartite, c_rev_chain, literal), all 8 orbits give identical exact <m^2> in [-5881056, -1690800]/131738445 (-0.044642 at O7 to -0.012835 at O0, all space-like on average; O1,O3,O5,O6,O7 are space-like on 30/30 ticks while O0,O2,O4 reach m^2 > 0 at 4,10,2 ticks), identical sum_t T^2 in [764420, 2863728]/26347689 (min at O6, max 318192/2927521 at O0), and identical sum_t ||f_{38}||^2 in [1445392/2927521, 12220768/8782563] (with sum_t f_{38,i}^2 = [a,b,b,a] in standard/c_rev_chain/literal and [b,b,a,a] in bipartite). By contrast, core.frame.frame(u(t)) gives positive <m^2_u> > 0 on all 8 orbits with order-invariant sum_t T_u^2 and order-dependent <m^2_u> across bipartite/literal, while unprojected c_38^t r -> Pi_{L_4} grows exponentially, varies across roots of O0, and excites all d | 30. (3) In the exact 30-point DFT, f_{38,i}(t) and T(t) sit 100% on Phi_30, while m^2(t) vanishes on all 15 odd modes (d in {2,6,10,30}) and is nonzero on all 4 even Galois classes (d in {1,3,5,15}), exciting Phi_15 and pairing Galois sigma^2-partners identically at d=3. Failed prediction: reversing the chain (c_rev_chain) and changing Coxeter order did not change <m^2>, sum_t T^2, or DFT orbit-sums of Pi_{L_4}(v_t). NOT shown: Lean proofs; whether order-invariance of Pi_{L_4}(v_t) holds over all 2^37 orientations of E38; coupling of Pi_{L_4}(v_t) to static matter frames frame(r).",
+  "open": "Lead: check how Pi_{L_4}(v_t) pairs with static E12 matter frames frame(r) and link turn s_10 s_11 s_12 (CRY-1512, CRY-1611), and prove the four-order invariance of Pi_{L_4}(v_t) across all E38 orientations. Not Lean."
+}

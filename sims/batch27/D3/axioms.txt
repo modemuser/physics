@@ -1,0 +1,1 @@
+'Physics.Attach.Batch27.OnlyHyperchargeIsSteady.only_hypercharge_is_steady' depends on axioms: [propext, Classical.choice, Quot.sound]

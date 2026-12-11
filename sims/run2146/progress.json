@@ -1,0 +1,116 @@
+{
+ "started": "19:16:56",
+ "stages": [
+  {
+   "stage": "start",
+   "secs": 0.0,
+   "info": "tables built; run 2139 files: {'roots': [240, 8], 'D': [240, 241, 4], 'root_index': [240, 241], 'bit': [240, 241], 'hop': [240, 241], 'link_of_tick': [241], 'space_parts_times_2': [4, 3], 'layouts': [3, 4, 2], 'wperm': [240], 'g_hop': [240], 'ring_of': [240], 'A_odd': [240], 'B_even': [240], 'T_matrix': [240, 240], 'M_plus1': [240, 240], 'M_minus1': [240, 240], 'M_plus2': [240, 240], 'M_minus2': [240, 240]}"
+  },
+  {
+   "stage": "the rules on the roots (exact)",
+   "secs": 2.1,
+   "info": "R1 turns 6272 ordered pairs, by product {-2: 112, -1: 3024, 0: 3024, 1: 112}; R2 with product +1 is the exchange: True; R2 with product -1: candidate roots c {54: 13440}, theta among them for 3024 of 13440; fours with all products -1: 0, threes: 2240"
+  },
+  {
+   "stage": "pairs, layout (i), phase 0",
+   "secs": 43.8,
+   "info": "R1 nbr: periodic 115200, separating 0, undecided 0, bound by meetings 0, freed 0; R1 same: periodic 57600, separating 0, undecided 0, bound by meetings 0, freed 0; R3 nbr: periodic 115200, separating 0, undecided 0, bound by meetings 0, freed 0; R3 same: periodic 57600, separating 0, undecided 0, bound by meetings 0, freed 0"
+  },
+  {
+   "stage": "pairs, layout (i), phase 1",
+   "secs": 85.4,
+   "info": "R1 nbr: periodic 230400, separating 0, undecided 0, bound by meetings 0, freed 0; R1 same: periodic 115200, separating 0, undecided 0, bound by meetings 0, freed 0; R3 nbr: periodic 230400, separating 0, undecided 0, bound by meetings 0, freed 0; R3 same: periodic 115200, separating 0, undecided 0, bound by meetings 0, freed 0"
+  },
+  {
+   "stage": "pairs, layout (i), phase 2",
+   "secs": 127.3,
+   "info": "R1 nbr: periodic 345600, separating 0, undecided 0, bound by meetings 0, freed 0; R1 same: periodic 172800, separating 0, undecided 0, bound by meetings 0, freed 0; R3 nbr: periodic 345600, separating 0, undecided 0, bound by meetings 0, freed 0; R3 same: periodic 172800, separating 0, undecided 0, bound by meetings 0, freed 0"
+  },
+  {
+   "stage": "pairs, layout (i), phase 3",
+   "secs": 169.8,
+   "info": "R1 nbr: periodic 460800, separating 0, undecided 0, bound by meetings 0, freed 0; R1 same: periodic 230400, separating 0, undecided 0, bound by meetings 0, freed 0; R3 nbr: periodic 460800, separating 0, undecided 0, bound by meetings 0, freed 0; R3 same: periodic 230400, separating 0, undecided 0, bound by meetings 0, freed 0"
+  },
+  {
+   "stage": "pairs, layout (ii), phase 0",
+   "secs": 210.4,
+   "info": "R1 nbr: periodic 37398, separating 77802, undecided 0, bound by meetings 0, freed 6902; R1 same: periodic 16492, separating 41108, undecided 0, bound by meetings 0, freed 5658; R3 nbr: periodic 44300, separating 70900, undecided 0, bound by meetings 0, freed 0; R3 same: periodic 22150, separating 35450, undecided 0, bound by meetings 0, freed 0"
+  },
+  {
+   "stage": "pairs, layout (ii), phase 1",
+   "secs": 251.2,
+   "info": "R1 nbr: periodic 74490, separating 155910, undecided 0, bound by meetings 0, freed 14110; R1 same: periodic 32872, separating 82328, undecided 0, bound by meetings 0, freed 11428; R3 nbr: periodic 88600, separating 141800, undecided 0, bound by meetings 0, freed 0; R3 same: periodic 44300, separating 70900, undecided 0, bound by meetings 0, freed 0"
+  },
+  {
+   "stage": "pairs, layout (ii), phase 2",
+   "secs": 293.0,
+   "info": "R1 nbr: periodic 111888, separating 233712, undecided 0, bound by meetings 0, freed 21012; R1 same: periodic 49364, separating 123436, undecided 0, bound by meetings 0, freed 17086; R3 nbr: periodic 132900, separating 212700, undecided 0, bound by meetings 0, freed 0; R3 same: periodic 66450, separating 106350, undecided 0, bound by meetings 0, freed 0"
+  },
+  {
+   "stage": "pairs, layout (ii), phase 3",
+   "secs": 335.3,
+   "info": "R1 nbr: periodic 148980, separating 311820, undecided 0, bound by meetings 0, freed 28220; R1 same: periodic 65744, separating 164656, undecided 0, bound by meetings 0, freed 22856; R3 nbr: periodic 177200, separating 283600, undecided 0, bound by meetings 0, freed 0; R3 same: periodic 88600, separating 141800, undecided 0, bound by meetings 0, freed 0"
+  },
+  {
+   "stage": "sets of mutually meetable chronons",
+   "secs": 335.5,
+   "info": "{3: 1120, 7: 34560, 8: 8640}"
+  },
+  {
+   "stage": "sets: four of a set of 8 that all meet (signs at random)",
+   "secs": 379.7,
+   "info": "one pixel | layout (ii) | R1: returned 344/8000 (free periodic 804), returned though free flies apart 0; one pixel | layout (ii) | R3: returned 382/8000 (free periodic 804), returned though free flies apart 0; block | layout (ii) | R1: returned 334/8000 (free periodic 804), returned though free flies apart 0; block | layout (ii) | R3: returned 456/8000 (free periodic 804), returned though free flies apart 5"
+  },
+  {
+   "stage": "sets: four perpendicular roots (CRY-1619, one per link)",
+   "secs": 422.1,
+   "info": "one pixel | layout (ii) | R1: returned 80/8000 (free periodic 364), returned though free flies apart 0; one pixel | layout (ii) | R3: returned 364/8000 (free periodic 364), returned though free flies apart 0; block | layout (ii) | R1: returned 132/8000 (free periodic 364), returned though free flies apart 0; block | layout (ii) | R3: returned 364/8000 (free periodic 364), returned though free flies apart 0"
+  },
+  {
+   "stage": "sets: four random roots",
+   "secs": 465.7,
+   "info": "one pixel | layout (ii) | R1: returned 216/8000 (free periodic 616), returned though free flies apart 0; one pixel | layout (ii) | R3: returned 444/8000 (free periodic 616), returned though free flies apart 2; block | layout (ii) | R1: returned 254/8000 (free periodic 616), returned though free flies apart 0; block | layout (ii) | R3: returned 504/8000 (free periodic 616), returned though free flies apart 0"
+  },
+  {
+   "stage": "sets: three with all products -1 (all 2240)",
+   "secs": 497.5,
+   "info": "one pixel | layout (ii) | R1: returned 1408/8960 (free periodic 2688), returned though free flies apart 0; one pixel | layout (ii) | R3: returned 1272/8960 (free periodic 2688), returned though free flies apart 0; block | layout (ii) | R1: returned 626/8960 (free periodic 2688), returned though free flies apart 0; block | layout (ii) | R3: returned 1823/8960 (free periodic 2688), returned though free flies apart 0"
+  },
+  {
+   "stage": "sets: three random roots",
+   "secs": 525.4,
+   "info": "one pixel | layout (ii) | R1: returned 712/8000 (free periodic 1376), returned though free flies apart 0; one pixel | layout (ii) | R3: returned 1158/8000 (free periodic 1376), returned though free flies apart 2; block | layout (ii) | R1: returned 838/8000 (free periodic 1376), returned though free flies apart 0; block | layout (ii) | R3: returned 1249/8000 (free periodic 1376), returned though free flies apart 3"
+  },
+  {
+   "stage": "sets: four random roots of class 0",
+   "secs": 569.1,
+   "info": "one pixel | layout (ii) | R1: returned 2442/8000 (free periodic 8000), returned though free flies apart 0; one pixel | layout (ii) | R3: returned 5246/8000 (free periodic 8000), returned though free flies apart 0; block | layout (ii) | R1: returned 2775/8000 (free periodic 8000), returned though free flies apart 0; block | layout (ii) | R3: returned 6088/8000 (free periodic 8000), returned though free flies apart 0"
+  },
+  {
+   "stage": "extra.py: R1, layout (ii)",
+   "secs": 0.0,
+   "info": "every pair that R1 turns parts: 23,080 of 23,080 same-pixel starts; 23,056 after one turning meeting, 24 after two; last meeting at tick 60 at the latest; no periodic pair has a turning meeting"
+  },
+  {
+   "stage": "extra2.py: R3, the centre",
+   "secs": 0.0,
+   "info": "R3 keeps a - b, so separations are exactly the free ones; it reverses a + b, so the centre changes: class (0,0) pairs with meetings: 12,320 stay, 3,808 travel (up to 1/6 pixel a tick, also off the diagonal); class (+-1,+-1): 448, none drifts as free, 64 stand still"
+  },
+  {
+   "stage": "extra2.py: R3, threes and fours with unequal classes",
+   "secs": 0.0,
+   "info": "of 160,000 random threes on one pixel 52 return though their classes differ (50 are a standing pair beside a resting third; 2 are one three with classes 0, -1, +1, period 120, 12 meetings, within 15 pixels); fours: 12 and 19, all a pair beside two resting"
+  },
+  {
+   "stage": "check.py, check3.py (slow, on root vectors)",
+   "secs": 0.0,
+   "info": "24 pairs: 0 differ; the three [75, 229, 167] returns in place after 120 ticks with 12 meetings, and flies apart without"
+  },
+  {
+   "stage": "done",
+   "secs": 0.0,
+   "info": "run.py 569 s; extra.py, extra2.py, checks about 8 min more"
+  }
+ ],
+ "done": true
+}

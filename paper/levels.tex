@@ -1,0 +1,20 @@
+% The four levels, one line under each title (10 Dec): the same line in note, letter, article and book, the
+% present one in bold, the others linked. \levels{note|letter|article|book}, or \levels{questions} for the companion.
+% scripts/webbook.py writes the same line for the web pages, with links to the pages.
+% The PDFs are named for a download folder (10 Dec): Exceptional-Universe-<Level>-<version>.pdf, as CI names them;
+% a PDF links to the other levels of its own version.
+\newcommand{\levelurl}{https://modemuser.github.io/physics/paper/}
+\newcommand{\lvlfile}[1]{Exceptional-Universe-#1-\paperversion.pdf}
+\newcommand{\lvl}[2]{\def\lvlthis{#1}\ifx\lvlthis\lvlnow\textbf{#2}\else\href{\levelurl\lvlfile{#2}}{#2}\fi}
+\newcommand{\levels}[1]{\def\lvlnow{#1}\def\lvlq{questions}%
+  \begin{center}\small
+  \lvl{note}{Note}\enspace\textperiodcentered\enspace
+  \lvl{letter}{Letter}\enspace\textperiodcentered\enspace
+  \lvl{article}{Article}\enspace\textperiodcentered\enspace
+  \lvl{book}{Book}\\[0.2em]
+  \ifx\lvlnow\lvlq
+    \emph{Beside them: these questions and answers, the objections a referee asks first.}
+  \else
+    \emph{One work at four lengths: each says what the shorter ones say, with more of the detail and the proofs.}
+  \fi
+  \end{center}}

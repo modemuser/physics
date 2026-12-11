@@ -1,0 +1,278 @@
+RUN 1951: the cloud without the line (an exploration; the continued tick W_n is run 1946's play-through, node 9's full reflection).
+
+==============================================================================================================
+E12: 4 null links, complement of signature (3, 1); order as applied (4, 2, 3, 5, 1, 6, 7, 8, 9, 10, 11, 12)
+==============================================================================================================
+  characteristic polynomial: (x**2 + x + 1) (x**10 - x**8 - x**5 - x**2 + 1)
+  rho = 1.26123096113713885194667150307; 1/rho = 0.792876190652971029846135626283; ln rho = 0.232088197338557
+  EXACT in Q(rho) (integers modulo the degree-10 factor): W u_+ = rho u_+: True; u_- = u_+ with rho -> 1/rho, W u_- = u_-/rho: True
+    <u_+, u_+> = 0: True; <u_-, u_-> = 0: True; link part of u_+ = (1, rho, .., rho^3): True; of u_- = (1, 1/rho, ..): True
+    <u_+, u_-> = 4*x**9 + 6*x**8 - 5*x**7 - 3*x**6 + x**5 - 10*x**4 - 5*x**3 - 2*x**2 - 12*x + 5 = -12.2005417675311
+    u_+: <E8 part>^2 = 25.1722032983; link part: space 0.566493035813 + time -25.7386963341 = -25.1722032983; sum = 1.0998e-148 (half and half: E8 = -links); share of the positive norm in E8: 0.977991
+      space direction cosines of its link part: ['0.887334', '0.449588', '0.10251'] (signs ['-', '-', '+']); speed relative to w: 0.148355624
+    u_-: <E8 part>^2 = 6.25393682824; link part: space 0.140743009963 + time -6.3946798382 = -6.25393682824; sum = 1.5886e-149 (half and half: E8 = -links); share of the positive norm in E8: 0.977991
+      space direction cosines of its link part: ['0.887334', '0.449588', '0.10251'] (signs ['+', '+', '+']); speed relative to w: 0.148355624
+    c_+(chi) = <chi, k>, k = (E8 part of u_-)/<u_+, u_->, in E8's simple-root coordinates, each a polynomial in rho of degree < 10 with rational coefficients:
+      k_1 = 24179*x**9/326356 + 6058*x**8/81589 + 6141*x**7/163178 + 31331*x**6/326356 - 39*x**5/3932 - 56257*x**4/326356 - 80421*x**3/326356 - 34989*x**2/163178 - 24911*x/81589 - 50309/326356  = -0.191405996819773
+      k_2 = 31447*x**9/326356 + 16097*x**8/81589 + 633*x**7/163178 + 41195*x**6/326356 + 679*x**5/326356 - 90633*x**4/326356 - 120465*x**3/326356 - 49643*x**2/163178 - 40790*x/81589 - 80489/326356  = -0.22866144460753
+      k_3 = 41725*x**9/326356 + 74999*x**8/326356 + 23991*x**7/326356 + 19995*x**6/163178 + 4595*x**5/326356 - 58475*x**4/163178 - 164705*x**3/326356 - 132177*x**2/326356 - 213*x/332 - 28573/81589  = -0.307771630401747
+      k_4 = 42903*x**9/163178 + 29640*x**8/81589 + 3257*x**7/81589 + 29859*x**6/163178 + 679*x**5/163178 - 90753*x**4/163178 - 120605*x**3/163178 - 52775*x**2/81589 - 83197*x/81589 - 85821/163178  = -0.329494034533232
+      k_5 = 16216*x**9/81589 + 85037*x**8/326356 + 11183*x**7/326356 + 50427*x**6/326356 + 10057*x**5/163178 - 144525*x**4/326356 - 98365*x**3/163178 - 177929*x**2/326356 - 263377*x/326356 - 131371/326356  = -0.351736304094675
+      k_6 = 44495*x**9/326356 + 15188*x**8/81589 + 2591*x**7/163178 + 38771*x**6/326356 + 16771*x**5/326356 - 85445*x**4/326356 - 149885*x**3/326356 - 847*x**2/1966 - 50801*x/81589 - 91673/326356  = -0.31980044178484
+      k_7 = 24699*x**9/326356 + 9260*x**8/81589 + 3923*x**7/163178 + 22959*x**6/326356 + 11063*x**5/326356 - 49037*x**4/326356 - 80941*x**3/326356 - 50455*x**2/163178 - 34862*x/81589 - 61213/326356  = -0.244908028660212
+      k_8 = 14141*x**9/326356 + 13901*x**8/326356 + 1845*x**7/326356 + 3953*x**6/81589 + 1199*x**5/326356 - 6058*x**4/81589 - 34669*x**3/326356 - 39119*x**2/326356 - 82565*x/326356 - 13585/163178  = -0.135956389161959
+  eigenvalues: rho, 1/rho and 10 on the unit circle (|lambda| - 1 below 1e-60 for each)
+  the rotating eigenvectors are orthogonal to each other and to u_+, u_- for the form (largest product 2.53e-150); each has positive norm: True
+  angle (fraction of a turn, 12 digits) | factor | E8 share | link space share | link time share | what its plane draws in the links' space (two half axes) | time amplitude
+      0.138272339157 | Salem     | 1.157063 | 0.276939 | -0.434001 | [0.483116, 0.208655] | 0.658788
+      0.239925554343 | Salem     | 0.608617 | 0.393903 | -0.002519 | [0.457992, 0.429123] | 0.050192
+      0.333333333333 | x**2 + x + 1 | 0.750000 | 0.312500 | -0.062500 | [0.433013, 0.353553] | 0.250000
+      0.391191416784 | Salem     | 0.878227 | 0.155578 | -0.033805 | [0.310631, 0.243076] | 0.183861
+      0.455288583851 | Salem     | 0.680286 | 0.338424 | -0.018709 | [0.558972, 0.161164] | 0.136782
+  the degree-10 factor is not a cyclotomic polynomial (m up to 199): True; it has a root off the circle, so none of its roots is a root of unity (they are conjugate): the angles are not rational
+  every chi = c_+ u_+ + c_- u_- + sum of its parts in the rotating planes: largest error over 240 x 12 coordinates: 1.16e-149
+  c_+ non-zero for all 240: True (smallest |c_+| = 0.002651514, largest 0.22918131); c_- non-zero for all: True; forward (c_+ > 0): 120, backward: 120
+  c_+(-chi) = -c_+(chi) for all (linearity): True: the backward 120 are exactly the opposites of the forward 120
+  length of the rotating part for the form (constant in t): |R|^2 = 2 - 2 c_+ c_- <u_+, u_-> = sum |a|^2 (error 1.19e-149); over the 240: from 0.98381476 to 3.3773206; sign of c_+ c_-: Counter({'-': 128, '+': 112})
+  check: exact integer path minus c_+ rho^t u_+ - c_- rho^-t u_- (150 digits) against the sum over the rotating planes, 4 chi x t = 0, 1, 7, 30, 120, 600: largest difference 6.25e-14
+
+--- the factor x^2 + x + 1 at E12, exactly (rational arithmetic)
+  kernel of W^2 + W + 1: dimension 2
+  a lattice vector in it, E12 simple-root coordinates: v = [0, 0, -1, 0, 1, 0, 0, 1, 0, 0, 1, 0]; W v = [1, 0, 1, 0, -1, -1, 0, -1, -1, 0, -1, -1]; W^2 v = -v - W v: True
+  Gram of (v, W v) for E12's form: [[8, -4], [-4, 8]] (an A2 triangle scaled by 4: True)
+    E8 part [0, 0, -1, 0, 1, 0, 0, 1] (norm 6); link part c = [0, 1, -1, 0] (form 2; space^2 = 2, time^2 = 0; x, y, z = (1, -1, 0))
+    E8 part [3, 3, 5, 6, 4, 3, 3, 1] (norm 6); link part c = [1, -1, 0, 1] (form 2; space^2 = 11/4, time^2 = 3/4; x, y, z = (-1/2, 1/2, 3/2))
+  the plane lies inside M (E8 parts zero): False
+  Gram of the E8 parts: [[6, -3], [-3, 6]]; Gram of the link parts (M's form): [[2, -1], [-1, 2]]; shares of the plane's norm: E8 3/4, links 1/4
+  its shadow on the links: rank 2; time parts (sum of c): [0, 1]; space shadow: rank 2
+  for comparison, the turn of the links alone (s_10 s_11 s_12: link 1's content to 4, 4 to 3, 3 to 2, 2 to 1) is a 4-cycle: in space an improper turn of order 4 (a quarter turn with a mirror), not a third of a turn;
+  M is not invariant under W_12 (the hop mixes E8 and link 1), so no plane of M is turned into itself.
+    the link turn on (x, y, z): [[0, 0, -1], [0, -1, 0], [1, 0, 0]], determinant -1, order 4: True
+
+--- 2. subtract the line: the rotating parts of the 240 chi, projected on the links (3 + 1) and on space (perpendicular to w)
+  at t = 0 the link part is zero, so the rotating part's shadow is minus the line's: it lies in the plane of the link parts of u_+ and u_-: largest distance from that plane: 3.33e-16
+  [E12 raw] t = 0..600: largest radius over all chi and ticks: 1.6418; rms radius: min 0.1052, mean 0.7566, max 0.9073; rms of the time part: mean 0.5355
+    principal rms radii tick by tick (largest, .., smallest): at t = 0: [0.1045, 0.0116, 0.0]; t = 1: [0.5808, 0.0658, 0.0028]; t = 2: [0.5552, 0.494, 0.0326]; t = 5: [0.5365, 0.5, 0.4999]; t = 30: [0.5203, 0.4108, 0.2406]; t = 600: [0.4494, 0.2819, 0.1429]
+    their ranges over t: axis 1: 0.1045 .. 0.6313 (mean 0.5237); axis 2: 0.0116 .. 0.5000 (mean 0.4238); axis 3: 0.0000 .. 0.4999 (mean 0.3317)
+    time-averaged second moments: principal rms radii [0.4601, 0.4314, 0.427]; ratio of variances largest/smallest: 1.161
+    their axes in (x, y, z): [[0.9205, 0.3908, -0.0046], [0.0245, -0.0459, 0.9986], [-0.3901, 0.9193, 0.0519]]
+    radii pooled over every 7th tick, over the largest: quantiles 5, 25, 50, 75, 95 per cent: [0.168, 0.336, 0.466, 0.591, 0.757]; histogram in tenths: [370, 1106, 2468, 3622, 4228, 3970, 2774, 1560, 462, 80]; coefficient of variation of the radius: 0.385
+  bound by hand: |space part of R(t)| <= sum over the ten eigenvectors of |a| |space shadow|: over the 240: 1.3809 .. 2.8563 (largest attained in 0..600: 1.6418)
+    t =   0: singular values of the 240 x 4 table of link parts: [6.8124, 1.6193, 0.0, 0.0]
+    t =   1: singular values of the 240 x 4 table of link parts: [9.0035, 4.0321, 0.998, 0.0]
+    t =   2: singular values of the 240 x 4 table of link parts: [8.8507, 7.6912, 2.6183, 0.4633]
+    t =   3: singular values of the 240 x 4 table of link parts: [8.3843, 7.7464, 7.2523, 1.5806]
+    t =   4: singular values of the 240 x 4 table of link parts: [8.2397, 7.7478, 7.746, 5.7177]
+    t =  10: singular values of the 240 x 4 table of link parts: [6.7941, 6.0677, 5.9365, 1.4986]
+    t = 100: singular values of the 240 x 4 table of link parts: [8.8483, 7.521, 5.2378, 2.4991]
+  the long-run average of the second moments (each plane contributes its own ellipse; cross terms average out): share of the transverse space variance by plane:
+    angle 0.138272: 0.2759   (mean |a|^2 over the 240: 0.289266)
+    angle 0.239926: 0.2064   (mean |a|^2 over the 240: 0.152154)
+    angle 0.333333: 0.2018   (mean |a|^2 over the 240: 0.187500)
+    angle 0.391191: 0.1176   (mean |a|^2 over the 240: 0.219557)
+    angle 0.455289: 0.1982   (mean |a|^2 over the 240: 0.170071)
+    long-run rms radius: 0.7620
+  how it moves: five angles, four of them irrational: no exact return.  Near-returns (largest |lambda^t - 1| over the five planes), t up to 10^6:
+    record near-returns: tick | largest phase miss | rms displacement of the cloud from its t = 0 shape over (sqrt 2 x mean rms radius): 1 | 1.9803 | 0.5564; 3 | 1.9288 | 0.7796; 5 | 1.7321 | 0.8357; 7 | 1.7321 | 0.7716; 28 | 1.7321 | 0.8205; 51 | 1.3516 | 0.6135; 66 | 1.0789 | 0.5443; 138 | 1.0190 | 0.4309; 312 | 0.8699 | 0.5034; 984 | 0.5383 | 0.2415; 2697 | 0.5380 | 0.3598; 6552 | 0.5348 | 0.1929; 7536 | 0.4912 | 0.2046; 12012 | 0.4579 | 0.2637; 16851 | 0.4236 | 0.1915; 19548 | 0.4040 | 0.2157; 28863 | 0.2848 | 0.1425; 68271 | 0.2661 | 0.0993; 137526 | 0.2614 | 0.1244; 205797 | 0.2550 | 0.1506; 225345 | 0.1871 | 0.0892; 362871 | 0.1621 | 0.0966; 391734 | 0.1475 | 0.0828
+    within 600 ticks the cloud's space shape comes closest to its t = 0 shape at tick 246: 0.3293 (1 = unrelated shapes); ticks below 0.5: [32, 108, 138, 246, 344, 482, 492, 502]
+
+--- 3. the forward half (c_+ > 0) by kind
+  tick's-frame labels (reading A): kind | forward | backward
+    L              |  17 |   3
+    Lbar           |   3 |  17
+    Q              |  10 |  20
+    Qbar           |  20 |  10
+    W              |   1 |   1
+    X              |   6 |   6
+    d^c            |   7 |  23
+    dbar           |  23 |   7
+    e^c            |   0 |   5
+    ebar           |   5 |   0
+    gluon          |   3 |   3
+    nu^c/singlet   |  10 |  10
+    u^c            |  14 |   1
+    ubar(u)        |   1 |  14
+  old labels (reading B, the default labels): kind | forward | backward
+    -d             |   4 |   8
+    -d^c           |   6 |   6
+    -e             |   0 |   4
+    -e^c           |   4 |   0
+    -nu            |   2 |   2
+    -nu^c          |   3 |   1
+    -u             |  10 |   2
+    -u^c           |   3 |   9
+    Higgs_10_6     |  12 |  12
+    W_boson        |   1 |   1
+    d              |   8 |   4
+    d^c            |   6 |   6
+    e              |   4 |   0
+    e^c            |   0 |   4
+    gluon          |   3 |   3
+    leptoquark_3_2 |   6 |   6
+    nu             |   2 |   2
+    nu^c           |   1 |   3
+    other_triplet_or_10_6 |  28 |  28
+    room_carrier   |   6 |   6
+    u              |   2 |  10
+    u^c            |   9 |   3
+  class of counts (E, Q), day sum f | forward | backward
+    ((0, 30), 0)     |   1 |   1
+    ((10, 20), 0)    |   3 |   3
+    ((14, 16), -1)   |  10 |  20
+    ((14, 16), 1)    |  20 |  10
+    ((15, 15), -5)   |   0 |   6
+    ((15, 15), -3)   |   3 |  17
+    ((15, 15), 3)    |  17 |   3
+    ((15, 15), 5)    |   6 |   0
+    ((16, 14), -2)   |   7 |  23
+    ((16, 14), 2)    |  23 |   7
+    ((18, 12), -4)   |   1 |  14
+    ((18, 12), 0)    |  10 |  10
+    ((18, 12), 4)    |  14 |   1
+    ((24, 6), -6)    |   0 |   5
+    ((24, 6), 6)     |   5 |   0
+  candidate rules for the sign of c_+:
+    sign of the day sum f = <chi, b>: defined on 212 chi; agrees with forward on 170, opposite on 42
+    sign of the hypercharge Y (tick's frame): defined on 212 chi; agrees with forward on 42, opposite on 170
+    sign of the charge (tick's frame): defined on 194 chi; agrees with forward on 34, opposite on 160
+    sign of the charge (old labels): defined on 194 chi; agrees with forward on 46, opposite on 148
+    sign of <chi, theta> (the first bit g_0): defined on 114 chi; agrees with forward on 26, opposite on 88
+    sign of the height (sum of simple-root coordinates): defined on 240 chi; agrees with forward on 90, opposite on 150
+    sign of the bit g_1: defined on 114 chi; agrees with forward on 104, opposite on 10
+  k (c_+ = <chi, k>): <k, k> = 0.04201412; cosine with the day vector b: 0.676749; with theta: -0.469015; <k, b> = 0.759777; <k, theta> = c_+(theta) = -0.135956
+  k_- (c_- = <chi, k_->): <k_-, k_-> = 0.16910755; cosine with b: -0.676749; with theta: -0.713888; cosine of k with k_-: 0.072144
+    c_+ of the eight simple roots a_1..a_8: [-0.07504, -0.127829, -0.094643, 0.229181, -0.054178, -0.042957, -0.034059, -0.027005]
+  the forward half is the set of roots on one side of a hyperplane that holds no root (k is regular): a system of positive roots of E8. Its simple roots (the forward chi that are not sums of two forward chi): 8
+    (1, 1, 1, 2, 1, 1, 1, 1)  c_+ = 0.002652  f = +1  class (14, 16)  tick's frame: Qbar  old: u^c
+    (0, 0, 1, 1, 1, 1, 1, 0)  c_+ = 0.003344  f = +1  class (14, 16)  tick's frame: Qbar  old: d
+    (0, 1, 0, 1, 1, 1, 0, 0)  c_+ = 0.004218  f = +1  class (14, 16)  tick's frame: Qbar  old: u
+    (1, 0, 1, 1, 1, 0, 0, 0)  c_+ = 0.005320  f = +1  class (14, 16)  tick's frame: Qbar  old: other_triplet_or_10_6
+    (0, 1, 1, 1, 0, 0, 0, 0)  c_+ = 0.006709  f = +1  class (14, 16)  tick's frame: Qbar  old: leptoquark_3_2
+    (-1, -2, -3, -4, -3, -2, -1, -1)  c_+ = 0.007414  f = -3  class (15, 15)  tick's frame: Lbar  old: other_triplet_or_10_6
+    (-1, -2, -2, -3, -2, -1, -1, 0)  c_+ = 0.017813  f = -2  class (16, 14)  tick's frame: d^c  old: -nu
+    (0, 1, 1, 2, 2, 1, 1, 1)  c_+ = 0.023514  f = +2  class (16, 14)  tick's frame: dbar  old: d^c
+    their diagram's degrees: [1, 1, 1, 2, 2, 2, 2, 3] (E8's: [1, 1, 1, 2, 2, 2, 2, 3]); all mutual products 0 or -1: True
+    forward chi that are positive in the diagram's own sense (all simple-root coordinates >= 0): 45 of 120
+    the chi with the largest c_+: (0, 0, 0, 1, 0, 0, 0, 0) (c_+ = 0.229181); theta's c_+ = -0.135956
+  particle against antiparticle, tick's-frame kinds: kind: forward/backward | its conjugate kind: forward/backward
+    Q        10/20 | Qbar     20/10
+    u^c      14/ 1 | ubar(u)   1/14
+    d^c       7/23 | dbar     23/ 7
+    L        17/ 3 | Lbar      3/17
+    e^c       0/ 5 | ebar      5/ 0
+  the transverse cloud of the forward half alone (the backward half is its point reflection):
+    t =   0: centre (x, y, z) = [0.0557, 0.0282, -0.0066] (|centre| = 0.0628); principal rms radii about the centre: [0.0839, 0.0081, 0.0]
+    t =   1: centre (x, y, z) = [-0.1293, -0.1642, 0.1917] (|centre| = 0.2836); principal rms radii about the centre: [0.5089, 0.0478, 0.0024]
+    t =   5: centre (x, y, z) = [0.1469, 0.0746, -0.0209] (|centre| = 0.1661); principal rms radii about the centre: [0.5103, 0.5, 0.4997]
+    t =  30: centre (x, y, z) = [-0.2026, 0.0265, 0.0402] (|centre| = 0.2082); principal rms radii about the centre: [0.5023, 0.386, 0.2296]
+    t = 200: centre (x, y, z) = [0.1767, 0.0504, -0.0254] (|centre| = 0.1855); principal rms radii about the centre: [0.4742, 0.4567, 0.4299]
+    t = 600: centre (x, y, z) = [0.1014, 0.0449, 0.0348] (|centre| = 0.1162); principal rms radii about the centre: [0.4485, 0.2781, 0.0994]
+    |centre of the forward half| over t = 0..600: min 0.0291, mean 0.2109, max 0.3409: the two halves are two overlapping clouds whose centres swing about the origin
+
+--- 4. the co-moving view: positions over rho^t; transverse over longitudinal
+    cosine between the space directions of u_+ and u_-: -0.978983; |space of u_+| = 0.752657, |space of u_-| = 0.375157
+    t =   0: transverse rms 0.1052 (max 0.2396); longitudinal rms 10^-1.113; transverse/longitudinal: rms 10^0.135, max/max 10^0.143; the shrinking mode's rms: 7.714e-02
+    t =   5: transverse rms 0.8875 (max 1.4081); longitudinal rms 10^-0.609; transverse/longitudinal: rms 10^0.557, max/max 10^0.408; the shrinking mode's rms: 2.417e-02
+    t =  10: transverse rms 0.6200 (max 1.1428); longitudinal rms 10^-0.105; transverse/longitudinal: rms 10^-0.103, max/max 10^-0.187; the shrinking mode's rms: 7.574e-03
+    t =  20: transverse rms 0.6714 (max 1.2106); longitudinal rms 10^0.903; transverse/longitudinal: rms 10^-1.076, max/max 10^-1.170; the shrinking mode's rms: 7.437e-04
+    t =  30: transverse rms 0.7052 (max 1.2728); longitudinal rms 10^1.911; transverse/longitudinal: rms 10^-2.063, max/max 10^-2.156; the shrinking mode's rms: 7.302e-05
+    t =  60: transverse rms 0.8420 (max 1.4380); longitudinal rms 10^4.935; transverse/longitudinal: rms 10^-5.010, max/max 10^-5.127; the shrinking mode's rms: 6.912e-08
+    t = 120: transverse rms 0.7815 (max 1.4236); longitudinal rms 10^10.983; transverse/longitudinal: rms 10^-11.090, max/max 10^-11.179; the shrinking mode's rms: 6.193e-14
+    t = 600: transverse rms 0.5494 (max 1.0973); longitudinal rms 10^59.364; transverse/longitudinal: rms 10^-59.624, max/max 10^-59.673; the shrinking mode's rms: 2.573e-62
+    in the frame that grows with the line (everything over rho^t) the steady picture is 240 points ON the line at c_+ (120 distinct |c_+|); the transverse part is a fossil shrinking as rho^-t.
+    the line's rms passes the transverse rms at tick 10
+    |c_+| over the 240: min 0.002652, quartiles 0.037637, 0.079110, 0.122509, max 0.229181; distinct to 9 digits: 120
+
+--- 6. through the wall: time in events, lengths by each chi's own ruler (2 omega_r(t))^2 (run 1946's mapped view)
+  [E12 through the wall (ruled lengths)] t = 0..600: largest radius over all chi and ticks: 6.5100; rms radius: min 0.0000, mean 0.8128, max 1.9570; rms of the time part: mean 0.5318
+    principal rms radii tick by tick (largest, .., smallest): at t = 0: [0.0, 0.0, 0.0]; t = 1: [1.7376, 0.1685, 0.0085]; t = 2: [1.7301, 0.9126, 0.0611]; t = 5: [0.9033, 0.6604, 0.5965]; t = 30: [0.6649, 0.4198, 0.2196]; t = 600: [0.539, 0.2602, 0.134]
+    their ranges over t: axis 1: 0.0000 .. 1.7376 (mean 0.5936); axis 2: 0.0000 .. 0.9126 (mean 0.4329); axis 3: 0.0000 .. 0.6639 (mean 0.3294)
+    time-averaged second moments: principal rms radii [0.5189, 0.4578, 0.445]; ratio of variances largest/smallest: 1.360
+    their axes in (x, y, z): [[-0.0587, -0.9983, 0.0063], [-0.9912, 0.0591, 0.1183], [-0.1184, 0.0007, -0.993]]
+    radii pooled over every 7th tick, over the largest: quantiles 5, 25, 50, 75, 95 per cent: [0.02, 0.081, 0.121, 0.17, 0.25]; histogram in tenths: [7586, 10194, 2406, 258, 64, 34, 18, 36, 28, 16]; coefficient of variation of the radius: 0.642
+    time: tick t is 19 t/40 world events (21 t/40 of world own time): the angles per world event are the angles per tick x 40/19: 0.291100, 0.505106, 0.701754, 0.823561, 0.958502 of a turn (the third becomes 40/57).
+    by class of counts: class | chi | raw rms transverse radius over t (mean of the class) | ruler (2 omega)^2 | ruled
+      (0, 30)   |   2 | 0.8836 | 4.0000 | 3.5346
+      (10, 20)  |   6 | 0.8524 | 1.7778 | 1.5154
+      (14, 16)  |  60 | 0.8196 | 1.1378 | 0.9325
+      (15, 15)  |  52 | 0.7258 | 1.0000 | 0.7258
+      (16, 14)  |  60 | 0.7710 | 0.8711 | 0.6717
+      (18, 12)  |  50 | 0.7251 | 0.6400 | 0.4641
+      (24, 6)   |  10 | 0.5069 | 0.1600 | 0.0811
+
+==============================================================================================================
+E10: 2 null links, complement of signature (1, 1); order as applied (4, 2, 3, 5, 1, 6, 7, 8, 9, 10)
+==============================================================================================================
+  characteristic polynomial: (x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1)
+  rho = 1.17628081825991750654407033847; 1/rho = 0.850137130927042352491132170457; ln rho = 0.162357612007738
+  EXACT in Q(rho) (integers modulo the degree-10 factor): W u_+ = rho u_+: True; u_- = u_+ with rho -> 1/rho, W u_- = u_-/rho: True
+    <u_+, u_+> = 0: True; <u_-, u_-> = 0: True; link part of u_+ = (1, rho, .., rho^1): True; of u_- = (1, 1/rho, ..): True
+    <u_+, u_-> = x**9 + 6*x**8 - 2*x**6 - 2*x**5 - 5*x**4 - 4*x**3 - 5*x**2 - 6*x + 11 = -2.55804180313601
+    u_+: <E8 part>^2 = 2.35256163652; link part: space 0.0155374634432 + time -2.36809909996 = -2.35256163652; sum = -7.3318e-150 (half and half: E8 = -links); share of the positive norm in E8: 0.993439
+    u_-: <E8 part>^2 = 1.70027426185; link part: space 0.0112294397634 + time -1.71150370162 = -1.70027426185; sum = -3.0549e-150 (half and half: E8 = -links); share of the positive norm in E8: 0.993439
+  eigenvalues: rho, 1/rho and 8 on the unit circle (|lambda| - 1 below 1e-60 for each)
+  the rotating eigenvectors are orthogonal to each other and to u_+, u_- for the form (largest product 2.07e-150); each has positive norm: True
+  angle (fraction of a turn, 12 digits) | factor | E8 share | link space share | link time share | what its plane draws in the links' space (two half axes) | time amplitude
+      0.174485970136 | Salem     | 1.117682 | 0.069951 | -0.187633 | [0.264483, 0.0] | 0.433166
+      0.297215613947 | Salem     | 0.932993 | 0.148112 | -0.081105 | [0.384853, 0.0] | 0.284789
+      0.381277082136 | Salem     | 0.930305 | 0.082295 | -0.012600 | [0.286872, 0.0] | 0.112251
+      0.446150494114 | Salem     | 0.811196 | 0.194478 | -0.005674 | [0.440996, 0.0] | 0.075325
+  the degree-10 factor is not a cyclotomic polynomial (m up to 199): True; it has a root off the circle, so none of its roots is a root of unity (they are conjugate): the angles are not rational
+  every chi = c_+ u_+ + c_- u_- + sum of its parts in the rotating planes: largest error over 240 x 10 coordinates: 2.23e-149
+  c_+ non-zero for all 240: True (smallest |c_+| = 0.010854427, largest 0.59780017); c_- non-zero for all: True; forward (c_+ > 0): 120, backward: 120
+  c_+(-chi) = -c_+(chi) for all (linearity): True: the backward 120 are exactly the opposites of the forward 120
+  length of the rotating part for the form (constant in t): |R|^2 = 2 - 2 c_+ c_- <u_+, u_-> = sum |a|^2 (error 9.47e-150); over the 240: from 0.87664593 to 2.6986831; sign of c_+ c_-: Counter({'-': 144, '+': 96})
+  check: exact integer path minus c_+ rho^t u_+ - c_- rho^-t u_- (150 digits) against the sum over the rotating planes, 4 chi x t = 0, 1, 7, 30, 120, 600: largest difference 4.45e-14
+
+--- the same subtraction at E10
+  [E10 raw] t = 0..600: largest radius over all chi and ticks: 1.4412; rms radius: min 0.0505, mean 0.4712, max 0.5646; rms of the time part: mean 0.3867
+    principal rms radii tick by tick (largest, .., smallest): at t = 0: [0.0505]; t = 1: [0.4896]; t = 2: [0.4978]; t = 5: [0.5007]; t = 30: [0.4986]; t = 600: [0.4771]
+    their ranges over t: axis 1: 0.0505 .. 0.5646 (mean 0.4712)
+    time-averaged second moments: principal rms radii [0.4745]; ratio of variances largest/smallest: 1.000
+    radii pooled over every 7th tick, over the largest: quantiles 5, 25, 50, 75, 95 per cent: [0.021, 0.11, 0.236, 0.398, 0.633]; histogram in tenths: [4688, 4286, 3546, 3014, 2326, 1440, 870, 330, 126, 14]; coefficient of variation of the radius: 0.716
+  forward (c_+ > 0) at E10: 120; the same half as at E12 for 232 of 240 chi
+  its k: cosine with E12's k: 0.984597; with b: 0.794282; with theta: -0.365420
+
+==============================================================================================================
+E11: 3 null links, complement of signature (2, 1); order as applied (4, 2, 3, 5, 1, 6, 7, 8, 9, 10, 11)
+==============================================================================================================
+  characteristic polynomial: (x + 1) (x**10 - x**7 - x**5 - x**3 + 1)
+  rho = 1.23039143440722470279017793898; 1/rho = 0.812749481210244132820650817128; ln rho = 0.20733235811239
+  EXACT in Q(rho) (integers modulo the degree-10 factor): W u_+ = rho u_+: True; u_- = u_+ with rho -> 1/rho, W u_- = u_-/rho: True
+    <u_+, u_+> = 0: True; <u_-, u_-> = 0: True; link part of u_+ = (1, rho, .., rho^2): True; of u_- = (1, 1/rho, ..): True
+    <u_+, u_-> = 5*x**9 + x**8 + x**7 - 4*x**6 - x**5 - 7*x**4 - 3*x**3 - 7*x**2 - 6*x + 8 = -6.4746270424316
+    u_+: <E8 part>^2 = 9.21379737012; link part: space 0.132497218287 + time -9.3462945884 = -9.21379737012; sum = -3.6659e-149 (half and half: E8 = -links); share of the positive norm in E8: 0.985824
+    u_-: <E8 part>^2 = 4.02036479002; link part: space 0.0578140727193 + time -4.07817886274 = -4.02036479002; sum = -1.0387e-149 (half and half: E8 = -links); share of the positive norm in E8: 0.985824
+  eigenvalues: rho, 1/rho and 9 on the unit circle (|lambda| - 1 below 1e-60 for each)
+  the rotating eigenvectors are orthogonal to each other and to u_+, u_- for the form (largest product 1.48e-150); each has positive norm: True
+  angle (fraction of a turn, 12 digits) | factor | E8 share | link space share | link time share | what its plane draws in the links' space (two half axes) | time amplitude
+      0.154425819422 | Salem     | 1.178216 | 0.172429 | -0.350645 | [0.397254, 0.120908] | 0.592153
+      0.265936817346 | Salem     | 0.746962 | 0.298794 | -0.045757 | [0.460766, 0.29409] | 0.213908
+      0.360205811956 | Salem     | 0.799653 | 0.203848 | -0.003502 | [0.350211, 0.284957] | 0.059174
+      0.411171000755 | Salem     | 0.842129 | 0.178173 | -0.020302 | [0.3781, 0.187653] | 0.142483
+                 0.5 | x + 1     | 0.800000 | 0.266667 | -0.066667 | [0.516398, 0.0] | 0.258199  (a real eigenvector: a flip every tick, one direction)
+  the degree-10 factor is not a cyclotomic polynomial (m up to 199): True; it has a root off the circle, so none of its roots is a root of unity (they are conjugate): the angles are not rational
+  every chi = c_+ u_+ + c_- u_- + sum of its parts in the rotating planes: largest error over 240 x 11 coordinates: 2.02e-149
+  c_+ non-zero for all 240: True (smallest |c_+| = 0.0029561875, largest 0.35259437); c_- non-zero for all: True; forward (c_+ > 0): 120, backward: 120
+  c_+(-chi) = -c_+(chi) for all (linearity): True: the backward 120 are exactly the opposites of the forward 120
+  length of the rotating part for the form (constant in t): |R|^2 = 2 - 2 c_+ c_- <u_+, u_-> = sum |a|^2 (error 7.26e-150); over the 240: from 0.93657001 to 3.125509; sign of c_+ c_-: Counter({'-': 132, '+': 108})
+  check: exact integer path minus c_+ rho^t u_+ - c_- rho^-t u_- (150 digits) against the sum over the rotating planes, 4 chi x t = 0, 1, 7, 30, 120, 600: largest difference 6.86e-14
+
+--- the same subtraction at E11
+  [E11 raw] t = 0..600: largest radius over all chi and ticks: 1.5659; rms radius: min 0.0811, mean 0.6459, max 0.7805; rms of the time part: mean 0.4914
+    principal rms radii tick by tick (largest, .., smallest): at t = 0: [0.081, 0.0047]; t = 1: [0.5561, 0.0403]; t = 2: [0.5042, 0.4568]; t = 5: [0.5123, 0.5]; t = 30: [0.5132, 0.457]; t = 600: [0.5577, 0.4202]
+    their ranges over t: axis 1: 0.0810 .. 0.6166 (mean 0.5006); axis 2: 0.0047 .. 0.5000 (mean 0.4032)
+    time-averaged second moments: principal rms radii [0.4684, 0.4509]; ratio of variances largest/smallest: 1.079
+    radii pooled over every 7th tick, over the largest: quantiles 5, 25, 50, 75, 95 per cent: [0.094, 0.237, 0.369, 0.51, 0.694]; histogram in tenths: [1126, 2656, 3684, 3974, 3648, 2910, 1666, 798, 156, 22]; coefficient of variation of the radius: 0.482
+  forward (c_+ > 0) at E11: 120; the same half as at E12 for 238 of 240 chi
+  its k: cosine with E12's k: 0.998438; with b: 0.716437; with theta: -0.438324
+  the factor x + 1: one real eigenvector, flipped every tick; its coordinates (scaled): ['0.0', '-1.0', '0.0', '0.0', '1.0', '0.0', '1.0', '0.0', '1.0', '0.0', '1.0']
+    its amplitude over the 240: 0.0000 .. 1.2649; values: [(np.float64(0.0), 126), (np.float64(0.632456), 112), (np.float64(1.264911), 2)]
+
+--- 4b. subtract the dimension itself: the rotating parts seen in the line's own frame (the 3 directions of M perpendicular, for M's form, to the link part of u_+, which is time-like)
+  radius (M's form, positive there) over all chi and t = 0..600: largest 1.6837; rms 0.7695; rms of the part along the line's own time: 0.5460
+  principal rms radii: t = 0: [0.1552, 0.0, 0.0]; t = 5: [0.5595, 0.5, 0.5]; t = 30: [0.5297, 0.4598, 0.2334]; t = 600: [0.4511, 0.282, 0.1228]; means over t: [0.5322, 0.4256, 0.3337]; of the time-averaged second moments: [0.4727, 0.4317, 0.427] (variance ratio 1.225)
+  radii over the largest: quantiles 5, 25, 50, 75, 95 per cent: [0.167, 0.326, 0.452, 0.575, 0.741]; coefficient of variation 0.385 (a thin shell: 0; a uniform ball: 0.258; a Gaussian blob: 0.422)
+  at t = 0 this cloud is flat: the shadow of -c_- u_- alone, ONE direction: second and third principal radii 6.15e-10, 6.15e-10
+
+written: out.txt, results.json, page_data.json

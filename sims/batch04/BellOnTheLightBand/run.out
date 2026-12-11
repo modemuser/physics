@@ -1,0 +1,12 @@
+BellOnTheLightBand numerical verification summary:
+2*sqrt(2) = 2.828427124746190
+6*sqrt(2) = 8.485281374238571
+axis=x k=0.3: |PE-q|=7.4e-15, |JE-Jexp|=8.7e-15, cyc=6.8e-15, CHSH=2.828427124746 (err 1.0e-14), Renou2=8.485281374239, Renou8=8.485281374239 (err 7.8e-14), real_yy=-1.000000000000
+axis=x k=1.0: |PE-q|=6.0e-16, |JE-Jexp|=1.0e-15, cyc=7.9e-16, CHSH=2.828427124746 (err 5.8e-15), Renou2=8.485281374239, Renou8=8.485281374239 (err 5.7e-14), real_yy=-1.000000000000
+axis=x k=2.0: |PE-q|=4.4e-16, |JE-Jexp|=3.9e-16, cyc=6.1e-16, CHSH=2.828427124746 (err 4.0e-15), Renou2=8.485281374239, Renou8=8.485281374239 (err 4.3e-14), real_yy=-1.000000000000
+axis=y k=0.3: |PE-q|=1.0e-14, |JE-Jexp|=1.1e-14, cyc=1.1e-14, CHSH=2.828427124746 (err 1.2e-14), Renou2=8.485281374238, Renou8=8.485281374238 (err 1.0e-13), real_yy=-1.000000000000
+axis=y k=1.0: |PE-q|=7.8e-16, |JE-Jexp|=1.1e-15, cyc=7.3e-16, CHSH=2.828427124746 (err 1.6e-14), Renou2=8.485281374239, Renou8=8.485281374239 (err 1.2e-13), real_yy=-1.000000000000
+axis=y k=2.0: |PE-q|=3.3e-16, |JE-Jexp|=6.7e-16, cyc=6.7e-16, CHSH=2.828427124746 (err 9.3e-15), Renou2=8.485281374239, Renou8=8.485281374239 (err 6.8e-14), real_yy=-1.000000000000
+axis=z k=0.3: |PE-q|=1.1e-14, |JE-Jexp|=9.2e-15, cyc=8.0e-15, CHSH=2.828427124746 (err 3.1e-15), Renou2=8.485281374239, Renou8=8.485281374239 (err 2.3e-14), real_yy=-1.000000000000
+axis=z k=1.0: |PE-q|=1.3e-15, |JE-Jexp|=1.2e-15, cyc=1.2e-15, CHSH=2.828427124746 (err 4.4e-16), Renou2=8.485281374239, Renou8=8.485281374239 (err 5.3e-15), real_yy=-1.000000000000
+axis=z k=2.0: |PE-q|=7.2e-16, |JE-Jexp|=1.3e-15, cyc=6.7e-16, CHSH=2.828427124746 (err 3.7e-14), Renou2=8.485281374238, Renou8=8.485281374238 (err 3.0e-13), real_yy=-1.000000000000

@@ -1,0 +1,27 @@
+{
+  "id": "DRAFT",
+  "rope": "crystal",
+  "kind": "result",
+  "status": "computed",
+  "date": "2026-12-06",
+  "rung": "A mass joins left to right",
+  "open_class": "lead",
+  "weight": "major",
+  "origin": "ours",
+  "rests": [],
+  "runs": [
+    2016
+  ],
+  "see": [
+    "CRY-1760",
+    "CRY-1761",
+    "CRY-1771",
+    "CRY-1772",
+    "CRY-647",
+    "CRY-1007",
+    "CRY-1626"
+  ],
+  "title": "Intrinsic (c_8, W) triangle distances stay <= 14 while d_mir = 38 - 9 = 29 and d_weyl8 hit 29, Tits-lifted g_8 restores exact standard/bipartite invariance, and Copy-4 Schur decoupling splits lepton = down and CKM but gives at most one large gap (0/280 double-hierarchical; PDG 0/17,492)",
+  "statement": "Run 2016, exact in sympy Rationals, integer matrices, and Salem factors of E_n (n = 12, 13, 18, 25, 38), with 70-dps mpmath for eigsy/SVD; across both tick's five places (plain 5-2) and older 4 copies (4x4 and 3x3) in four regimes: standard, bipartite_fixed, bipartite_g8 (root map without Higgs Tits signs eta(h)), and bipartite_g8_tits (full Aut(E_8) Tits lift g_8_tilde). STRUCTURE. (1) Canonical distances on all 13,440 triangles a+b+h=0: d_{ip=+1}(a,b) = 2 identically; all 12 (c_8, W, b)-intrinsic distances match 13,440/13,440 under g_8, whereas fixed-simple d_weyl8 (max 57 on E_8) matches on 628/13,440. Undirected d_c8_in (<=14), d_W_in (<=13), d_c8_pos1 (<=10), d_W_pos1 (<=4), d_weyl9 (<=16), d_sto (<=7), d_f (<=12), and d_y38 (0..40) never hit 29; only directed 30-cycle shifts (29 = 30-1) and basis-dependent d_mir = |N(s(a))-N(s(b))| (576/13,440, 10/180 plain 5-2 from 38-9), d_weyl8 (196/13,440), and d_ht (272/13,440) hit 29. (2) Under lambda_n^(+-d(a,b)) (n=12, 38), d_c8_dir_peak and d_weyl9 lift plain 5-2 up to rank 3 (10/10 all colours) and break lepton = c*down (10/10), while d_W_peak and d_f preserve lepton = c*down (10/10); only basis-dependent wide distances (d_weyl8, d_ht, d_mir) and d_y38 reach 10^3-10^6 ratios. (3) Full Tits lift g_8_tilde satisfies eta(a)eta(b)eps(g_8 a, g_8 b)sgm(g_8 h) = eta(h)eps(a,b)sgm(h) on 13,440/13,440 triangles, restoring exact standard-vs-bipartite invariance on all 36/36 intrinsic Probe-1 weights (both plain 5-2 and older 4x4, vs 4/56 older 4x4 without eta(h)) and 280/280 Probe-2 seesaw models (vs 0/280 without eta(h)). (4) Older 4x4 Copy-4 seesaw M_eff = M_{3x3} - M_{31} M_{44}^-1 M_{13} with E_{12} same-copy signs (<a_i,b_i>=0: e=[-1,-1,-1,1], d=[+,-,-], u=[-,+,+]) and structural scales (370/1711, 1711/370, kappa_max = 20.479, 34, lambda_38^15, kappa_max^2, 1711, lambda_38^29 = 3477.79): exact det(M_eff) = -9/Lambda_4 (base), while K_8^-1 and tower_mean_mir split lepton != down and produce V_CKM != I_3 (K_8^-1 diag [0.9969, 0.9924, 0.9921]; tower_mean_mir diag [0.9768, 0.7805, 0.7747]), converging to full 4x4 light-3 singular values within 1.44e-9 at lambda_38^29. In standard (= bipartite_g8_tits), 0/280 seesaw models have both m_2/m_1 >= 10 and m_3/m_2 >= 10. GUIDE (sims/run1926/pdg/*.json): Gate G1 (<=1.3x) passes 0/11,948 (Probe 1; closest up 1.685x, dn 1.543x, lep 1.774x) and 0/5,544 (Probe 2; closest 11.48x, 2.12x, 5.84x). NOT shown: multi-storey copy weights (E18, E25, E38) combined with Copy-4 seesaw; Class C under g_8_tilde. READING: Neither a single distance lambda_n^+-d nor Copy-4 decoupling alone generates two independent exponential jumps m_1 << m_2 << m_3; Tits-lifting g_8 is mandatory for order-invariant multi-h mass spectra.",
+  "open": "Lead: test multi-storey copy/place hierarchy weights across (E18, E25, E38, E38) combined with Copy-4 seesaw, and verify Class C under the full Tits lift g_8_tilde. Not Lean."
+}

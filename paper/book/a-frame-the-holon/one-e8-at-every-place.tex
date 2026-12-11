@@ -1,0 +1,75 @@
+\section{E12 is E8 plus the four null links: the ninth reflection moves a root along a link by its bit}\label{one-e8-at-every-place}
+
+This section looks at the frame from one storey higher, at E12, and finds E8 again at every place. Every integer vector of E12 is one vector of E8 plus a whole combination of the four null links, and the squared lengths add. On that split the reflection in node 9, the one that closes the loop of nine, moves a root along the first link by the bit it carries. We read the split as one E8, a holon, at every place of the lattice of the links, and that reflection as the hop; that is a reading, and we say where the theorems stop. The section ends with explorations played on the reading, which are computed in digits and are not results.
+
+Three terms are used throughout. The \emph{split} is the writing of every integer vector of E12 as $v = a + x$, with $a$ in E8's lattice and $x = \sum_j x_j n_j$ a whole combination of the four null links. A \emph{place} is here a point $x$ of the lattice of the four links. The \emph{hop} is the reflection in node 9 of E12, written on the split.
+
+\textbf{The split.} Every integer vector of E12 is one vector of E8 plus one whole combination of the four null links, and the squared lengths add:
+
+\[v = a + x, \qquad \langle v, v\rangle = \langle a, a\rangle + x^{\mathsf T}(1 - J)\,x .\]
+
+\textbf{The ninth reflection.} On this split the reflection in node 9, the one that closes the loop of nine, acts as
+
+\[s_9:\ (a,\ x)\ \longmapsto\ \big(a + p\,\theta,\ \ x - p\,n_1\big), \qquad p = \langle x, \delta\rangle - \langle a, \theta\rangle ,\]
+
+with $\theta$ the highest root of E8 and $\delta = n_1$ the first link. Where $\langle x, \delta\rangle = 0$, a root with $\langle a, \theta\rangle = 0$ is left where it is, and one with $\langle a, \theta\rangle = s$ moves $s$ steps along the first link. Both statements are theorems in Lean, for all integer vectors \mk{CRY-1656, CRY-1657}.
+
+\textbf{The reading.} We read the split as one E8 at every place of the links' lattice, and the ninth reflection as the hop: the product $\langle a, \theta\rangle$ is the bit of the tick, so an empty tick leaves the $\chi$ where it is and a bit moves it along a link. That is a reading. That the ninth reflection on E12 is the tick carried through the modem is a ruling of the reading, not derived, and nothing in the theorems says that a $\chi$ is at a place or moves.
+
+\textbf{Explorations.} Three explorations were run on this reading. They are reported below as explorations, computed in digits, not as results.
+
+\paragraph{The split}
+Let $a$ be an integer vector on nodes 1 to 8 and $x = (x_1, \dots, x_4)$ whole numbers. Then $a + \sum_j x_j n_j$ has squared length $\langle a, a\rangle + x^{\mathsf T}(1 - J)x$, and $a$ and $x$ are recovered from the vector; with the lemma that every vector of E12 is such a sum, the split is one-to-one and onto \mk{CRY-1656}. This is the orthogonal sum of E8's lattice and the lattice of the links, with no glue, of the section on the row of seven \mk{CRY-982}, with its inverse written out.
+
+Two counts come with it, also in Lean \mk{CRY-1656}:
+
+\begin{itemize}
+\item a vector of E8's lattice is one of the 240 roots if and only if its squared length is 2;
+\item E8 has $1$, $240$ and $2160$ vectors of squared length $0$, $2$ and $4$.
+\end{itemize}
+So above a place $x$ the vectors of E12 of squared length 2 are the vectors of E8 of squared length $2 - q$, with $q = x^{\mathsf T}(1 - J)x$ the interval of the place from the origin: none for $q \ge 4$, one for $q = 2$, the 240 roots for $q = 0$, 2160 for $q = -2$. The next two numbers, 6720 for $q = -4$ and 17520 for $q = -6$, are computed, not in Lean \mk{CRY-1572, CRY-1656}.
+
+\paragraph{The ninth reflection}
+For every integer $a$ and $x$, with $p = \langle x, \delta\rangle - \langle a, \theta\rangle$,
+
+\[s_9\,(a + x) = (a + p\,\theta) + (x - p\,n_1) ,\]
+
+and if $\langle x, \delta\rangle = 0$: for $\langle a, \theta\rangle = 0$ the vector is fixed, and for $\langle a, \theta\rangle = s$ it goes to $(a - s\,\theta) + (x + s\,n_1)$, for every whole $s$ \mk{CRY-1657}. The theorem is for any $s$: for $a = \pm\theta$, where $s = \pm 2$, the vector moves two steps and its E8 part becomes the opposite root. The condition $\langle x, \delta\rangle = 0$ is a hypothesis; for other $x$ the step depends on the place \mk{CRY-1657}. The theorem says nothing about the other three links or about successive ticks. The signs are those of the Lean files, in which the first link is $+\delta$; the exploration below writes the same statement with $n_1 = -\delta$ \mk{CRY-1657, CRY-1572}.
+
+\paragraph{The product of the twelve reflections}
+Take E8's eight reflections in the order 4, 2, 3, 5, 1, 6, 7, 8, then node 9, then nodes 12, 11, 10. The product has the characteristic polynomial
+
+\[(x^2 + x + 1)\,(x^{10} - x^8 - x^5 - x^2 + 1)\]
+
+over the rationals; a theorem in Lean for this order \mk{CRY-1658}. Its largest root, $1.2612309611$, is computed \mk{CRY-1012}; the section on the Coxeter element above E8 has the polynomial and its literature. We read the three factors of the product as loop, hop and the turn of the links; these names are a reading, and the decomposition is the definition of the product, not a theorem \mk{CRY-1658}.
+
+\paragraph{Explorations, not yet results}
+Three explorations, each with its rules written before running.
+
+\emph{The 240 carried to E12} \mk{CRY-1572}. With all 240 roots present exactly 114 carry a bit on every tick, so the shares are
+
+\[\alpha = \tfrac{21}{40}, \qquad \omega = \tfrac{19}{40}\]
+
+from the first tick on: there is no history. Carried to E12 by the full reflection of node 9, the 240 settle from about tick 33 on one line, 120 forward and 120 backward in time, and the logarithm of its size grows by $0.232$ a tick. What looks like the world: growth at a constant rate. What does not: one line, not isotropic; half of it backward in time; no hot start; never a deceleration; nothing created \mk{CRY-1572}.
+
+\emph{The line subtracted} \mk{CRY-1577}. With the growing and the shrinking direction taken away, the 240 form a filled ball about one link across (root-mean-square radius $0.76$ links, never above $1.64$) that never grows, opens one direction a tick, is full by tick 5 and is nearly isotropic on average (ratio of variances $1.16$). The 120 that run forward are one system of positive roots of E8, the 120 that run backward exactly their opposites; this is not the split of the kinds into particle and antiparticle. The ball is the rotating part of one whole-number isometry seen on four of its twelve coordinates: bounded and of size one by construction \mk{CRY-1577}.
+
+\emph{Events cause events} \mk{CRY-1579}. If each bit sets free one more $\chi$, the root $\theta$ itself, the causal graph has two in and two out and its layers by depth double exactly; the count grows by $1.4205$ a tick. But the world that comes out holds quark doublets and their opposites only, grows ever denser and does not expand. Everything that grows there was added by the rule and not given by the structure \mk{CRY-1579}.
+
+\paragraph{Meetings of chronons, and a plate of pixels}
+Further explorations, with the rules written before running, all with their put-ins named. Where a record says that something was put in it is counted once in our ledger.
+
+\emph{Who meets whom builds no locality.} A net grown from E8's meeting rule alone, with synchronised clocks and a uniform random matching, has no near and far. The sum or difference of two chronons inflates by exactly $3/2$ a tick; the reflection of each in the other keeps the number, gives a steady strip in which each root can meet 112 of the 240, and the Myrheim-Meyer dimension grows with size without a plateau. Four roots that all meet cannot keep meeting by themselves under reflection: after one inner matching the new product is a sum of four $\pm1$, even, never $\pm1$, so a body needs outsiders. No body's eight links balance (computed, exact where said) \mk{CRY-1805}. A meeting is forgotten after two ticks, the history of meetings is a tree-like expander, and every meeting leaves the pair equal or opposite, barred from meeting again, so like chronons are nearest in the history \mk{CRY-1807}. Who can meet whom must come from elsewhere; this is a lead, not closed \mk{CRY-1805}.
+
+\emph{Pauli's principle is not in the signed sums.} With a sign per reflection every route is $+1$; with a sign per meeting every reachable exchange has routes of both parities (an exact three-meeting loop, in an $A_2$); walls do not cancel; the tick commutes with every permutation of labels, so an antisymmetric start stays antisymmetric only because it was put in. Antisymmetry appears only if put in at the start (computed, exact). The lead: two chronons meet exactly when their lattice operators anticommute, and eight mutually meetable chronons give a Clifford algebra of eight generators \mk{CRY-1809}.
+
+\emph{A plate of pixels.} E8 pixels on a square plate ticking in unison run, but no record gives the modem's picture and with the frame map as a candidate the pixels show no parallax: no single three-dimensional scene yet \mk{CRY-1811}. With the hop as the coupling, the plate is exactly periodic with period 60 when opposite links are opposite directions, and otherwise drifts along one diagonal by $-15\langle\alpha, u_2\rangle$ per 60 ticks \mk{CRY-1812}. Five views triangulate where and when each source emitted, but that is time of flight inside the plate and not depth \mk{CRY-1814}. With the full hop a source's dropped coordinates show on the plate and are read back exactly, as a stretch of $1.2612$ a tick about a centre, 97 per cent of it in the dropped lattice time \mk{CRY-1815}. Acting three ways in one tick (a put-in rule) spreads a change to all sides, and an exact carrier travels at half a pixel a tick \mk{CRY-1816}. E8's addition as a rule of Life, new state the sum of the neighbours if that is a root, balances creation and annihilation at a fixed occupied share, but no finite pattern holds its size and nothing travels \mk{CRY-1817}. What holds a body together on the plate stays open \mk{CRY-1818}.
+
+\emph{Under E12's own tick.} Everything slides along one null line at $\rho = 1.2612$ a tick, the same for every root; the recession of two sources is a linear reading of their separation, mostly lattice time; the integer states that do not grow form a rank-two lattice in the plane the tick turns by a third, and twelve ordered pairs of period-3 roots never part \mk{CRY-1825}. The only chronons that hold together are the six period-3 roots: six pairs and two triangles of three roots adding to nought, at fixed space-like offsets; the largest set is three \mk{CRY-1830}. The lead, which we keep: a body is a set of chronons whose differences all lie in that plane. The turn of a third, $W^{10}$, moves 168 roots and fixes 72, the roots of E6, and a root and its copy ten ticks later differ by a root of the thirds, so three copies at ticks 0, 10, 20 are three chronons whose differences lie in the plane; whether the three are colours or generations is the open question of the two readings of the labels, both carried \mk{CRY-1827}. The plate's observers disagree on the order of events while the machine's order is fixed and cause is never reversed: a mover at half of light's speed reverses a pair exactly when $\sigma\,\mathrm{d}y < -\mathrm{d}t$, and its radar coordinates are $\gamma$ times Lorentz's with $\beta = \tfrac12$; the lattice's own time is not proper time, and no observer's radar reading is one-to-one \mk{CRY-1826}. A root's bits are $g_t = f/30 + (\sigma/2)(-1)^t + p_3 + p_5$; a coarse observer loses exactly the period-3 and period-5 parts, which decide whether a meeting fires \mk{CRY-1829}.
+
+\emph{Binding.} A resting pair reaches the light pair in two sum-keeping reflections and never in one; under the put-in rule of passing the bit a pair returns in one day; a meeting fires in 7 to 100 per cent of cases by relative drift \mk{CRY-1824}. A meeting at one pixel binds no pair when the rule keeps the sum or reflects in the root the meeting makes \mk{CRY-1831}. With the ninth root made where two chronons combine (one counted put-in): a lonely chronon never moves, every pair of product $-1$ is bound on one pixel for ever and advances only in lattice time, at rest in space, and no three holds \mk{CRY-1832}. With both of these inputs together, pairs form from free chronons (4.3 to 13 per cent of starts), rest in space, and are broken by a third chronon; with both reflections at a meeting nothing binds, and the full E12 forms bind nothing \mk{CRY-1833}.
+
+\emph{Places and movers in E8.} The five chronons the tick keeps grow inside E8 to eight roots with product $+1$ two by two, five and three. In all of E8 there are 483,840 fives and 17,280 eights, no nine. The roots that do not drift are exactly the differences within the five (20, period 5) and within the three (6, period 3); light is the root that fills the three; and the sum of the eight is $-\tfrac32(b \pm u_2)$, so the grade of a root over the eight is $-(f \pm \sigma)/2$, the coarse observer's two readings \mk{CRY-1834}. Chronons on E8's own lattice as the raster: a day's displacement is $P_1 + 15P_2 + 10P_3 + 6P_5$, which carries the plate's hop over exactly and adds the plane of the thirds \mk{CRY-1835}. E12's four null links are four of the still five: for the form $-5|P_1|^2 + 3|P_2|^2 + |P_3|^2$, which the tick keeps, all five weights are null and four have the links' Gram; the map is a lattice bijection carrying a lattice automorphism of the complement into the tick; the plate's link order is a quarter turn where the tick has a third \mk{CRY-1836}. Open questions on file: is the ladder of kinds a spectrum \mk{CRY-1819}; do the period-3 and period-5 roots travel \mk{CRY-1820}; annihilation of a resting pair to light without a hidden root \mk{CRY-1821}; what the stretch of $1.2612$ a tick is, a recession or a real centre \mk{CRY-1822}; whether observers disagree on order \mk{CRY-1823}; the feedback loop, in which what the observer's reading loses is the periodic part of the bits, kept on the screen, and decides which meetings fire \mk{CRY-1828}.
+
+\paragraph{What stays open}
+That the ninth reflection on E12 is the tick carried through the modem: a ruling of the reading, not derived \mk{CRY-1657}. What it would mean for a $\chi$ to be at a place. In Lean are not: the irreducibility of the factor of degree ten, its largest root, and that the direction it stretches has no length \mk{CRY-1658}. In the explorations, what is given by the structure and what is added by the rule; one order of the reflections and one frame were played \mk{CRY-1572}.

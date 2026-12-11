@@ -1,0 +1,3 @@
+'Physics.Attach.Batch26.OrderOfTheNine.all_256_orders_ladder_distribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

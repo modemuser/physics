@@ -1,0 +1,2 @@
+'Physics.Attach.Batch26.ThreeForms.three_forms_on_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.ThreeForms.series_forms_at_8_9_10' depends on axioms: [propext, Classical.choice, Quot.sound]

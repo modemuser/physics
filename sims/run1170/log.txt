@@ -1,0 +1,6 @@
+A. ball r <= 2 at rest: whole heat 1.63127; share that counts far away 0.1326; times r: 0.265
+A. ball r <= 4 at rest: whole heat 3.36006; share that counts far away 0.0799; times r: 0.320
+A. ball r <= 6 at rest: whole heat 7.04438; share that counts far away 0.0625; times r: 0.375
+B. ball r <= 3 at rest: whole heat 2.52823; front half 1.23993, back half 1.28830
+   moved at 0.100 of a cell a tick: front 1.53408, back 1.13273 (front over back 1.3543); whole heat over rest 1.0609; field 6 ahead 0.00000, 6 behind 0.00000; least heat in any cell at the end 0.0e+00
+   moved at 0.050 of a cell a tick: front 1.38846, back 1.16613 (front over back 1.1907); whole heat over rest 1.0133; field 6 ahead 0.00000, 6 behind 0.00000; least heat in any cell at the end 0.0e+00

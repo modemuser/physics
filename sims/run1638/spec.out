@@ -1,0 +1,43 @@
+Process SpawnPoolWorker-2:
+Traceback (most recent call last):
+  File "<local-path>", line 131, in worker
+    put((job, i, result))
+  File "<local-path>", line 377, in put
+    self._writer.send_bytes(obj)
+  File "<local-path>", line 200, in send_bytes
+    self._send_bytes(m[offset:offsconv 0.3 12 (0.2+0j) 52
+conv 0.1 12 (0.2+0j) 224
+small 0.1 16 (0.05+0j) 607
+small 0.1 16 (0.1+0j) 595
+static 1.0 16 0.2j 19
+static 1.0 16 0.4j 19
+static 1.0 16 0.8j 14
+static 0.5 16 0.2j 21
+static 0.5 16 0.4j 20
+small 0.1 16 (0.2+0j) 697
+small 0.1 16 (1+0j) 692
+small 0.1 16 (0.4+0j) 751
+small 0.1 16 (0.7+0j) 761
+small 0.1 16 (1.5+0j) 813
+conv 0.3 24 (0.2+0j) 377
+static 0.3 16 0.2j 194
+static 0.5 16 0.8j 486
+static 0.1 16 0.8j 612
+<local-path>:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+the author/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "<local-path>", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "<local-path>", line 377, in put
+    self._writer.send_bytes(obj)
+  File "<local-path>", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "<local-path>", line 427, in _send_bytes
+    self._send(header + buf)
+  File "<local-path>", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+<local-path>:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

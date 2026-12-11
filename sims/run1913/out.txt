@@ -1,0 +1,133 @@
+== 1. data (guide side; PDG service values cached by run 1884; MeV; quark masses: MS-bar 2 GeV for u,d,s; m_c(m_c), m_b(m_b); t direct: scheme-dependent)
+  lepton e MASS [OUR AVERAGE, MeV]                        0.5109989507 +- 1.6e-10 MeV
+  lepton mu MASS [OUR AVERAGE, MeV]                       105.6583755 +- 2.3e-06 MeV
+  lepton tau MASS [OUR AVERAGE, MeV]                      1776.932465 +- 0.0862 MeV
+    m2/m1 = 206.77, m3/m2 = 16.818; ln: 5.3316, 2.8224
+  up     u-QUARK MASS [OUR EVALUATION, MeV]               2.16 +- 0.07 MeV
+  up     c-QUARK MASS [OUR EVALUATION, GeV]               1272.9 +- 4.5 MeV
+  up     t-Quark Mass (Direct Measurements) [OUR AVERAGE, GeV] 172603.5596 +- 272 MeV
+    m2/m1 = 589.31, m3/m2 = 135.6; ln: 6.3789, 4.9097
+  down   d-QUARK MASS [OUR EVALUATION, MeV]               4.7 +- 0.07 MeV
+  down   s-QUARK MASS [OUR EVALUATION, MeV]               92.9 +- 0.7 MeV
+  down   b-QUARK MASS [OUR EVALUATION, GeV]               4186 +- 6 MeV
+    m2/m1 = 19.766, m3/m2 = 45.059; ln: 2.9840, 3.8080
+  neutrino mass-squared differences: NOT on file as a cached value; not used.
+
+== 2. equal steps: m = exp(c R + h0) with R spaced by one gives ln(m2/m1) = ln(m3/m2). Ratio rho = ln(m2/m1)/ln(m3/m2) (1 = equal). GUIDE
+  lepton rho = 1.8890 +- 0.0000   (equal steps need 1: off by factor 1.889)
+  up     rho = 1.2993 +- 0.0068   (equal steps need 1: off by factor 1.299)
+  down   rho = 0.7836 +- 0.0053   (equal steps need 1: off by factor 0.784)
+
+== 3. steps (1,1), (1,2) or (2,1): rho near 1, 2 or 1/2? distance d = min_t |ln(rho/t)|, t in {1/2,1,2}
+  lepton rho = 1.8890; nearest 2; d = 0.0571 (relative 5.5 per cent; 1 sigma of rho = 0.0000)
+  up     rho = 1.2993; nearest 1; d = 0.2618 (relative 29.9 per cent; 1 sigma of rho = 0.0068)
+  down   rho = 0.7836; nearest 1; d = 0.2438 (relative 21.6 per cent; 1 sigma of rho = 0.0053)
+  null A: 3 points uniform in ln m: P(d <= observed) = lepton 0.079, up 0.362, down 0.337  (leptons: chance of this closeness to one of 3 targets)
+  null B: gaps uniform [1.5,6.5]: P(d <= observed) = lepton 0.165, up 0.714, down 0.668  (leptons: chance of this closeness to one of 3 targets)
+  null C: gaps log-uniform [1,8]: P(d <= observed) = lepton 0.128, up 0.573, down 0.534  (leptons: chance of this closeness to one of 3 targets)
+
+== table (machine side, whole counts; run 1911): {"d": [-2.5, -1.5, -0.5, 0.5], "u": [-2.5, -1.5, -0.5, 0.5], "dc": [-1, 0, 1, 2], "uc": [0, 1, 2, 3], "e": [1.5, 2.5, 3.5, 4.5], "nu": [1.5, 2.5, 3.5, 4.5], "ec": [-5, -4, -3, -2], "nuc": [-4, -3, -2, -1]}
+  reading L: doublet's R; c: conjugate's R; S: sum of the two (mass term couples both).  S offsets: {"lepton": -3.5, "up": -2.5, "down": -3.5}
+
+== 4. one hinge map per run: m = A g(h)^p, h = c R + h0. Residual = RMS of ln m (0.1 = 10 per cent). Free constants listed. GUIDE only
+   exp with h0 = 0 (A, c): 2 constants for 3 leptons (1 degree of freedom); h0 variants add one constant (and are degenerate with A for exp).
+   leptons alone, best 14 of 78 fits (reading, map, p, h0 free; rms ln m; c; h0; omitted copy; orientation):
+     S lambda=atan(e^h)  p=1 h0free=1  rms 0.0005  c 2.668  h0 1.60  omit 3 orient 1   constants 3 vs 3 data
+     L sinh              p=2 h0free=1  rms 0.0035  c -1.367  h0 1.90  omit 3 orient 1   constants 3 vs 3 data
+     c cosh              p=2 h0free=1  rms 0.0036  c -1.407  h0 -1.90  omit 2 orient -1   constants 3 vs 3 data
+     L cosh              p=2 h0free=1  rms 0.0040  c 1.407  h0 -1.20  omit 1 orient 1   constants 3 vs 3 data
+     S cosh              p=2 h0free=1  rms 0.0055  c 0.703  h0 -2.70  omit 2 orient -1   constants 3 vs 3 data
+     S sech              p=2 h0free=1  rms 0.0065  c 1.335  h0 -0.20  omit 3 orient 1   constants 3 vs 3 data
+     S lambda=atan(e^h)  p=2 h0free=1  rms 0.0085  c 1.357  h0 1.00  omit 3 orient 1   constants 3 vs 3 data
+     S sech              p=1 h0free=1  rms 0.0114  c 2.678  h0 -0.10  omit 3 orient 1   constants 3 vs 3 data
+     S sinh              p=2 h0free=1  rms 0.0117  c 0.690  h0 -0.50  omit 3 orient -1   constants 3 vs 3 data
+     c sinh              p=2 h0free=1  rms 0.0120  c -1.377  h0 -2.60  omit 0 orient -1   constants 3 vs 3 data
+     S sinh              p=1 h0free=1  rms 0.0153  c 1.428  h0 2.10  omit 0 orient 1   constants 3 vs 3 data
+     c sinh              p=1 h0free=1  rms 0.0277  c 1.405  h0 2.80  omit 1 orient -1   constants 3 vs 3 data
+     L cosh              p=1 h0free=1  rms 0.0327  c -2.745  h0 3.00  omit 1 orient 1   constants 3 vs 3 data
+     L cosh              p=2 h0free=0  rms 0.0433  c -1.360  h0 0.00  omit 1 orient 1   constants 2 vs 3 data
+   exp map, reading L, leptons, the three gap patterns (steps 1,1 / 1,2 / 2,1), c fitted on ln m, per-pattern rms:
+     steps 1,1: c = 4.0770 per step, rms 0.5914; implied m2/m1 59.0 (meas 206.8), m3/m2 58.97 (meas 16.82)
+     steps 1,2: c = 2.5313 per step, rms 1.2099; implied m2/m1 12.6 (meas 206.8), m3/m2 158.01 (meas 16.82)
+     steps 2,1: c = 2.7106 per step, rms 0.0483; implied m2/m1 226.1 (meas 206.8), m3/m2 15.04 (meas 16.82)
+     up steps 1,1: c = 5.6443, rms 0.3463
+     up steps 1,2: c = 3.5760, rms 1.2110
+     up steps 2,1: c = 3.6810, rms 0.5309
+     down steps 1,1: c = 3.3960, rms 0.1942
+     down steps 1,2: c = 2.2126, rms 0.3333
+     down steps 2,1: c = 2.1537, rms 0.7147
+   all three families, SAME c, a scale per family (shared omitted copy), best per reading and map:
+     S lambda=atan(e^h)  p=2  rms 0.6144  c -1.362  omit 1 orient -1   constants: c + 3 scales = 4 vs 9 data
+     S lambda=atan(e^h)  p=1  rms 0.7224  c -2.833  omit 1 orient -1   constants: c + 3 scales = 4 vs 9 data
+     c exp               p=1  rms 0.8717  c -4.373  omit 0 orient -1   constants: c + 3 scales = 4 vs 9 data
+     L exp               p=1  rms 0.8717  c -4.373  omit 0 orient -1   constants: c + 3 scales = 4 vs 9 data
+     L exp               p=2  rms 0.8717  c -2.185  omit 0 orient -1   constants: c + 3 scales = 4 vs 9 data
+     S exp               p=2  rms 0.8717  c -1.093  omit 0 orient -1   constants: c + 3 scales = 4 vs 9 data
+     c exp               p=2  rms 0.8717  c 2.185  omit 3 orient 1   constants: c + 3 scales = 4 vs 9 data
+     S exp               p=1  rms 0.8717  c -2.185  omit 0 orient -1   constants: c + 3 scales = 4 vs 9 data
+   all three families, ONE c and ONE scale A (the offsets alone separate the kinds), 2 constants vs 9 data:
+     S exp               p=1  rms 0.9622 (factor 2.62) c 2.197 omit 3 orient 1
+     S exp               p=2  rms 0.9622 (factor 2.62) c 1.100 omit 0 orient 1
+     S lambda=atan(e^h)  p=2  rms 1.2962 (factor 3.66) c 1.272 omit 3 orient 1
+     S lambda=atan(e^h)  p=1  rms 1.3777 (factor 3.97) c 2.535 omit 3 orient 1
+     S sech              p=2  rms 2.3876 (factor 10.89) c -1.390 omit 3 orient 1
+     S sech              p=1  rms 2.4145 (factor 11.18) c 2.662 omit 3 orient 1
+     S cosh              p=2  rms 2.6125 (factor 13.63) c -1.452 omit 0 orient 1
+     S cosh              p=1  rms 2.6641 (factor 14.36) c 2.797 omit 0 orient 1
+
+== 4b. Koide's form as angles: sqrt m_k = A(1 + sqrt2 cos(delta + 2 pi R_k/3)), delta = 0 (the table's offsets alone), three of four copies
+   reading L lepton omit copy 0: R = [2.5, 3.5, 4.5], angles/pi = [1.6667, 2.3333, 3.0], (1+sqrt2 cos)^2 sorted = [0.17157, 2.91421, 2.91421]
+   reading L lepton omit copy 3: R = [1.5, 2.5, 3.5], angles/pi = [1.0, 1.6667, 2.3333], (1+sqrt2 cos)^2 sorted = [0.17157, 2.91421, 2.91421]
+   reading L lepton omit copy 1: R = [1.5, 3.5, 4.5], angles/pi = [1.0, 2.3333, 3.0], (1+sqrt2 cos)^2 sorted = [0.17157, 0.17157, 2.91421]
+   reading S lepton omit copy 0: R = [-1.5, 0.5, 2.5], angles/pi = [-1.0, 0.3333, 1.6667], (1+sqrt2 cos)^2 sorted = [0.17157, 2.91421, 2.91421]
+   reading S lepton omit copy 3: R = [-3.5, -1.5, 0.5], angles/pi = [-2.3333, -1.0, 0.3333], (1+sqrt2 cos)^2 sorted = [0.17157, 2.91421, 2.91421]
+   reading S lepton omit copy 1: R = [-3.5, 0.5, 2.5], angles/pi = [-2.3333, 0.3333, 1.6667], (1+sqrt2 cos)^2 sorted = [2.91421, 2.91421, 2.91421]
+   Every R is a multiple of 1/2, so 2 pi R/3 is a multiple of pi/3: two of the three values coincide or one vanishes (degenerate masses) for EVERY kind and reading. Offsets give delta in (pi/3)Z.
+   largest distance of any table angle from a multiple of pi/3: 0.0e+00. So the observed 2/9 = 0.2222 rad (= 12.73 deg) is an extra phase delta0 NOT supplied by R: needs (2/9)/(pi/3) = 0.2122 of a sixth-turn.
+   lepton: with r = sqrt2, delta0 fitted to m2/m1 in [0, pi/3]: 0.22222 rad (2/9 = 0.22222); predicts m3/m2 = 16.82 vs measured 16.82  (guide; one constant for one ratio, one ratio left)
+   up    : with r = sqrt2, delta0 fitted to m2/m1 in [0, pi/3]: 0.28990 rad (2/9 = 0.22222); predicts m3/m2 = 12.27 vs measured 135.6  (guide; one constant for one ratio, one ratio left)
+   down  : with r = sqrt2, delta0 fitted to m2/m1 in [0, pi/3]: 0.52407 rad (2/9 = 0.22222); predicts m3/m2 = 4.941 vs measured 45.06  (guide; one constant for one ratio, one ratio left)
+
+== 5. quarter-turn form: s_k = sqrt m = A(1 + r cos(delta + pi k/2)), the three leptons at positions 0,1,2 (any other omitted copy is the same up to delta -> delta + k pi/2), 4th at k = 3
+   perm = which lepton sits at position 0,1,2 (0 = e, 1 = mu, 2 = tau); signs of sqrt m; r; delta; fourth mass (MeV; A positive or not):
+     (0, 1, 2) (1, 1, 1): r = 1.0978 (nearest 1, 9.8%), delta = 2.6477 (nearest 5pi/6, off 0.030), m4 = 1.062 GeV
+     (0, 1, 2) (1, 1, -1): r = 1.8189 (nearest sqrt3, 5.0%), delta = 5.3174 (nearest 5pi/3, off 0.081), m4 = 2.675 GeV
+     (0, 1, 2) (1, -1, 1): r = 1.7673 (nearest sqrt3, 2.0%), delta = 2.1495 (nearest 2pi/3, off 0.055), m4 = 2.825 GeV
+     (0, 1, 2) (-1, 1, 1): r = 1.1507 (nearest 1, 15.1%), delta = 2.6883 (nearest 7pi/8, off 0.061), m4 = 0.9709 GeV
+     (0, 2, 1) (1, 1, 1): r = 6.7251 (nearest 2, 236.3%), delta = 4.5827 (nearest 3pi/2, off 0.130), m4 = 0.9709 GeV
+     (0, 2, 1) (1, 1, -1): r = 9.8820 (nearest 2, 394.1%), delta = 4.8290 (nearest 3pi/2, off 0.117), m4 = 2.675 GeV
+     (0, 2, 1) (1, -1, 1): r = 8.7121 (nearest 2, 335.6%), delta = 1.6708 (nearest 1pi/2, off 0.100), m4 = 2.825 GeV
+     (0, 2, 1) (-1, 1, 1): r = 7.8990 (nearest 2, 294.9%), delta = 4.5663 (nearest 17pi/12, off 0.116), m4 = 1.062 GeV
+     (1, 0, 2) (1, 1, 1): r = 1.1471 (nearest 1, 14.7%), delta = 2.1294 (nearest 2pi/3, off 0.035), m4 = 2.675 GeV
+     (1, 0, 2) (1, 1, -1): r = 1.9488 (nearest 2, 2.6%), delta = 5.7173 (nearest 11pi/6, off 0.042), m4 = 1.062 GeV
+     (1, 0, 2) (1, -1, 1): r = 1.1937 (nearest 1, 19.4%), delta = 2.1051 (nearest 2pi/3, off 0.011), m4 = 2.825 GeV
+     (1, 0, 2) (-1, 1, 1): r = 1.9022 (nearest 2, 4.9%), delta = 2.6155 (nearest 5pi/6, off 0.002), m4 = 0.9709 GeV
+     (1, 2, 0) (1, 1, 1): r = 6.7251 (nearest 2, 236.3%), delta = 4.8421 (nearest 3pi/2, off 0.130), m4 = 0.9709 GeV
+     (1, 2, 0) (1, 1, -1): r = 7.8990 (nearest 2, 294.9%), delta = 4.8584 (nearest 19pi/12, off 0.116), m4 = 1.062 GeV
+     (1, 2, 0) (1, -1, 1): r = 8.7121 (nearest 2, 335.6%), delta = 1.4708 (nearest 1pi/2, off 0.100), m4 = 2.825 GeV
+     (1, 2, 0) (-1, 1, 1): r = 9.8820 (nearest 2, 394.1%), delta = 4.5958 (nearest 3pi/2, off 0.117), m4 = 2.675 GeV
+     (2, 0, 1) (1, 1, 1): r = 1.1471 (nearest 1, 14.7%), delta = 1.0122 (nearest 1pi/3, off 0.035), m4 = 2.675 GeV
+     (2, 0, 1) (1, 1, -1): r = 1.9022 (nearest 2, 4.9%), delta = 0.5261 (nearest 1pi/6, off 0.002), m4 = 0.9709 GeV
+     (2, 0, 1) (1, -1, 1): r = 1.1937 (nearest 1, 19.4%), delta = 1.0364 (nearest 1pi/3, off 0.011), m4 = 2.825 GeV
+     (2, 0, 1) (-1, 1, 1): r = 1.9488 (nearest 2, 2.6%), delta = 3.7075 (nearest 7pi/6, off 0.042), m4 = 1.062 GeV
+     (2, 1, 0) (1, 1, 1): r = 1.0978 (nearest 1, 9.8%), delta = 0.4939 (nearest 1pi/6, off 0.030), m4 = 1.062 GeV
+     (2, 1, 0) (1, 1, -1): r = 1.1507 (nearest 1, 15.1%), delta = 0.4533 (nearest 1pi/8, off 0.061), m4 = 0.9709 GeV
+     (2, 1, 0) (1, -1, 1): r = 1.7673 (nearest sqrt3, 2.0%), delta = 0.9921 (nearest 1pi/3, off 0.055), m4 = 2.825 GeV
+     (2, 1, 0) (-1, 1, 1): r = 1.8189 (nearest sqrt3, 5.0%), delta = 4.1074 (nearest 4pi/3, off 0.081), m4 = 2.675 GeV
+   solutions with r within 3% of 1, sqrt2 or 2: 2 of 24
+   null (6000 random triples, ln m uniform over span 8.5): chance that some solution has r within 1% of {1, sqrt2, 2}: 0.258; r AND delta within 0.02 of a multiple of pi/8: 0.0240
+   bound for a fourth charged lepton: about 100 GeV (LEP direct searches), FROM MEMORY, not fetched.
+
+== 6. offsets between kinds: exp map, c from the leptons' best exp fit under each reading, ratios between kinds at equal generation (same copies), A common. GUIDE
+   reading L: c = -2.710, omit 2, orient -1
+     m_lepton/m_down (tau/b, mu/s, e/d): predicted 1.96e-05, 1.96e-05, 1.96e-05 ; measured 0.424, 1.14, 0.109
+     m_lepton/m_up (tau/t, mu/c, e/u): predicted 1.96e-05, 1.96e-05, 1.96e-05 ; measured 0.0103, 0.083, 0.237
+     m_up/m_down (t/b, c/s, u/d): predicted 1, 1, 1 ; measured 41.2, 13.7, 0.46
+   reading c: c = -2.710, omit 2, orient -1
+     m_lepton/m_down (tau/b, mu/s, e/d): predicted 5.1e+04, 5.1e+04, 5.1e+04 ; measured 0.424, 1.14, 0.109
+     m_lepton/m_up (tau/t, mu/c, e/u): predicted 7.67e+05, 7.67e+05, 7.67e+05 ; measured 0.0103, 0.083, 0.237
+     m_up/m_down (t/b, c/s, u/d): predicted 0.0665, 0.0665, 0.0665 ; measured 41.2, 13.7, 0.46
+   reading S: c = 1.355, omit 1, orient 1
+     m_lepton/m_down (tau/b, mu/s, e/d): predicted 1, 1, 1 ; measured 0.424, 1.14, 0.109
+     m_lepton/m_up (tau/t, mu/c, e/u): predicted 0.258, 0.258, 0.258 ; measured 0.0103, 0.083, 0.237
+     m_up/m_down (t/b, c/s, u/d): predicted 3.88, 3.88, 3.88 ; measured 41.2, 13.7, 0.46

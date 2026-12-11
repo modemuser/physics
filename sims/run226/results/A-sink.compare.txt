@@ -1,0 +1,23 @@
+== A-sink  R=32 a=6.0 steps=40000
+  M  mc 12.8369 ± 0.0135   exact 12.8434
+  U per-cell pull: {'mean': -0.07975505025478932, 'rms': 1.1254299239979353, 'n': 136140}
+  loop s= 2: tot mc +0.0430 ± 0.0317 exact +0.00e+00 | tick mc +0.0004 ± 0.0005 exact +0.00e+00
+  loop s= 3: tot mc -0.0229 ± 0.0250 exact +0.00e+00 | tick mc -0.0015 ± 0.0017 exact +0.00e+00
+  loop s= 4: tot mc -0.0130 ± 0.0336 exact +0.00e+00 | tick mc -0.0015 ± 0.0035 exact +0.00e+00
+  loop s= 5: tot mc +0.0020 ± 0.0363 exact +0.00e+00 | tick mc -0.0043 ± 0.0051 exact +0.00e+00
+  loop s= 6: tot mc -0.0503 ± 0.0215 exact +0.00e+00 | tick mc -0.0024 ± 0.0182 exact +0.00e+00
+  loop s= 7: tot mc -0.0623 ± 0.0351 exact +0.00e+00 | tick mc -0.0191 ± 0.0184 exact +0.00e+00
+  loop s= 8: tot mc -0.0208 ± 0.0537 exact +0.00e+00 | tick mc -0.0047 ± 0.0270 exact +0.00e+00
+  loop s= 9: tot mc +0.0598 ± 0.0429 exact +0.00e+00 | tick mc +0.0437 ± 0.0292 exact +0.00e+00
+  loop s=10: tot mc -0.0174 ± 0.0446 exact +0.00e+00 | tick mc -0.0077 ± 0.0255 exact +0.00e+00
+  loop s=11: tot mc +0.1176 ± 0.0484 exact +0.00e+00 | tick mc +0.0192 ± 0.0209 exact +0.00e+00
+  loop s=12: tot mc -0.1070 ± 0.0669 exact +0.00e+00 | tick mc -0.0457 ± 0.0437 exact +0.00e+00
+  loop s=13: tot mc +0.0613 ± 0.0359 exact +0.00e+00 | tick mc +0.0121 ± 0.0200 exact +0.00e+00
+  loop s=14: tot mc +0.0902 ± 0.0452 exact +0.00e+00 | tick mc +0.0692 ± 0.0213 exact +0.00e+00
+  loop s=15: tot mc -0.0048 ± 0.0781 exact +0.00e+00 | tick mc -0.0042 ± 0.0506 exact +0.00e+00
+  loop s=16: tot mc -0.0415 ± 0.0645 exact +0.00e+00 | tick mc -0.0216 ± 0.0356 exact +0.00e+00
+  loop s=17: tot mc -0.0176 ± 0.0816 exact +0.00e+00 | tick mc +0.0077 ± 0.0352 exact +0.00e+00
+  loop s=18: tot mc +0.0544 ± 0.0863 exact +0.00e+00 | tick mc +0.0931 ± 0.0340 exact +0.00e+00
+  loop s=19: tot mc -0.0273 ± 0.0932 exact +0.00e+00 | tick mc +0.0031 ± 0.0781 exact +0.00e+00
+  loop s=20: tot mc -0.0979 ± 0.0623 exact +0.00e+00 | tick mc -0.0304 ± 0.0368 exact +0.00e+00
+  loop s=21: tot mc -0.1389 ± 0.0899 exact +0.00e+00 | tick mc -0.0070 ± 0.0398 exact +0.00e+00

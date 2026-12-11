@@ -1,0 +1,13 @@
+lines in general directions:
+  n = 2 lines:  4 amounts,  1 links among their chi; free links  1; free meetings  1
+  n = 3 lines:  6 amounts,  3 links among their chi; free links  3; free meetings  3
+  n = 4 lines:  8 amounts,  6 links among their chi; free links  6; free meetings  6
+  n = 5 lines: 10 amounts, 10 links among their chi; free links  9; free meetings 10
+  n = 6 lines: 12 amounts, 15 links among their chi; free links 11; free meetings 12
+  n = 7 lines: 14 amounts, 21 links among their chi; free links 13; free meetings 14
+  n = 8 lines: 16 amounts, 28 links among their chi; free links 15; free meetings 16
+named nets:
+  the lattice's four lines (eight corner links):  8 amounts,  6 links; free links  6; free meetings  6
+  three lines along the axes (six links):         6 amounts,  3 links; free links  3; free meetings  3
+  six lines (twelve links, face diagonals):      12 amounts, 15 links; free links 11; free meetings 12
+  the fourteen links' seven lines:               14 amounts, 21 links; free links 13; free meetings 14

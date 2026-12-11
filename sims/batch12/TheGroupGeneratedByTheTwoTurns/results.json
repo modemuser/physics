@@ -1,0 +1,646 @@
+{
+  "named_roots": {
+    "+gamma": {
+      "idx": 212,
+      "coords": [
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        1
+      ]
+    },
+    "-gamma": {
+      "idx": 153,
+      "coords": [
+        -1,
+        -2,
+        -2,
+        -3,
+        -2,
+        -2,
+        -1,
+        -1
+      ]
+    },
+    "+alpha_2": {
+      "idx": 3,
+      "coords": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "-alpha_2": {
+      "idx": 2,
+      "coords": [
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "+alpha_5": {
+      "idx": 30,
+      "coords": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "-alpha_5": {
+      "idx": 29,
+      "coords": [
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ]
+    },
+    "+theta": {
+      "idx": 239,
+      "coords": [
+        2,
+        3,
+        4,
+        6,
+        5,
+        4,
+        3,
+        2
+      ]
+    },
+    "-theta": {
+      "idx": 126,
+      "coords": [
+        -2,
+        -3,
+        -4,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2
+      ]
+    }
+  },
+  "pairing_gamma_alpha2": 1,
+  "bfs_cap": 100000,
+  "shortest_words_max8": {
+    "+gamma": {
+      "+gamma": {
+        "dist": 0,
+        "word_left_act": "1"
+      },
+      "-gamma": {
+        "dist": 1,
+        "word_left_act": "W"
+      },
+      "+alpha_2": {
+        "dist": 7,
+        "word_left_act": "W^-1 H^-1 W^-1 H^-1 W^-1 H^-1 W"
+      },
+      "-alpha_2": {
+        "dist": 6,
+        "word_left_act": "W^-1 H^-1 W^-1 H^-1 W^-1 H^-1"
+      },
+      "+alpha_5": {
+        "dist": 5,
+        "word_left_act": "W^-1 H W W H^-1"
+      },
+      "-alpha_5": {
+        "dist": 6,
+        "word_left_act": "W^-1 H W W H^-1 W"
+      },
+      "+theta": {
+        "dist": 5,
+        "word_left_act": "H W W W H^-1"
+      },
+      "-theta": {
+        "dist": 6,
+        "word_left_act": "H W W W H^-1 W"
+      }
+    },
+    "-gamma": {
+      "+gamma": {
+        "dist": 1,
+        "word_left_act": "W"
+      },
+      "-gamma": {
+        "dist": 0,
+        "word_left_act": "1"
+      },
+      "+alpha_2": {
+        "dist": 6,
+        "word_left_act": "W^-1 H^-1 W^-1 H^-1 W^-1 H^-1"
+      },
+      "-alpha_2": {
+        "dist": 7,
+        "word_left_act": "W^-1 H^-1 W^-1 H^-1 W^-1 H^-1 W"
+      },
+      "+alpha_5": {
+        "dist": 6,
+        "word_left_act": "W^-1 H W W H^-1 W"
+      },
+      "-alpha_5": {
+        "dist": 5,
+        "word_left_act": "W^-1 H W W H^-1"
+      },
+      "+theta": {
+        "dist": 6,
+        "word_left_act": "H W W W H^-1 W"
+      },
+      "-theta": {
+        "dist": 5,
+        "word_left_act": "H W W W H^-1"
+      }
+    },
+    "+alpha_2": {
+      "+gamma": {
+        "dist": 7,
+        "word_left_act": "W H W H W H W"
+      },
+      "-gamma": {
+        "dist": 6,
+        "word_left_act": "H W H W H W"
+      },
+      "+alpha_2": {
+        "dist": 0,
+        "word_left_act": "1"
+      },
+      "-alpha_2": {
+        "dist": 1,
+        "word_left_act": "H"
+      },
+      "+alpha_5": {
+        "dist": 5,
+        "word_left_act": "W^-1 W^-1 H^-1 H^-1 W"
+      },
+      "-alpha_5": {
+        "dist": 6,
+        "word_left_act": "W^-1 W^-1 H^-1 W^-1 H W^-1"
+      },
+      "+theta": {
+        "dist": 4,
+        "word_left_act": "W H H W"
+      },
+      "-theta": {
+        "dist": 5,
+        "word_left_act": "W H H W H"
+      }
+    },
+    "-alpha_2": {
+      "+gamma": {
+        "dist": 6,
+        "word_left_act": "H W H W H W"
+      },
+      "-gamma": {
+        "dist": 7,
+        "word_left_act": "W H W H W H W"
+      },
+      "+alpha_2": {
+        "dist": 1,
+        "word_left_act": "H"
+      },
+      "-alpha_2": {
+        "dist": 0,
+        "word_left_act": "1"
+      },
+      "+alpha_5": {
+        "dist": 6,
+        "word_left_act": "W^-1 W^-1 H^-1 W^-1 H W^-1"
+      },
+      "-alpha_5": {
+        "dist": 5,
+        "word_left_act": "W^-1 W^-1 H^-1 H^-1 W"
+      },
+      "+theta": {
+        "dist": 5,
+        "word_left_act": "W H H W H"
+      },
+      "-theta": {
+        "dist": 4,
+        "word_left_act": "W H H W"
+      }
+    },
+    "+alpha_5": {
+      "+gamma": {
+        "dist": 5,
+        "word_left_act": "H W^-1 W^-1 H^-1 W"
+      },
+      "-gamma": {
+        "dist": 6,
+        "word_left_act": "W H W^-1 W^-1 H^-1 W"
+      },
+      "+alpha_2": {
+        "dist": 5,
+        "word_left_act": "W^-1 H H W W"
+      },
+      "-alpha_2": {
+        "dist": 6,
+        "word_left_act": "W H^-1 W H W W"
+      },
+      "+alpha_5": {
+        "dist": 0,
+        "word_left_act": "1"
+      },
+      "-alpha_5": {
+        "dist": 7,
+        "word_left_act": "H^-1 H^-1 W H W H^-1 W"
+      },
+      "+theta": {
+        "dist": 4,
+        "word_left_act": "H W H^-1 W"
+      },
+      "-theta": {
+        "dist": 3,
+        "word_left_act": "W^-1 H H"
+      }
+    },
+    "-alpha_5": {
+      "+gamma": {
+        "dist": 6,
+        "word_left_act": "W H W^-1 W^-1 H^-1 W"
+      },
+      "-gamma": {
+        "dist": 5,
+        "word_left_act": "H W^-1 W^-1 H^-1 W"
+      },
+      "+alpha_2": {
+        "dist": 6,
+        "word_left_act": "W H^-1 W H W W"
+      },
+      "-alpha_2": {
+        "dist": 5,
+        "word_left_act": "W^-1 H H W W"
+      },
+      "+alpha_5": {
+        "dist": 7,
+        "word_left_act": "H^-1 H^-1 W H W H^-1 W"
+      },
+      "-alpha_5": {
+        "dist": 0,
+        "word_left_act": "1"
+      },
+      "+theta": {
+        "dist": 3,
+        "word_left_act": "W^-1 H H"
+      },
+      "-theta": {
+        "dist": 4,
+        "word_left_act": "H W H^-1 W"
+      }
+    },
+    "+theta": {
+      "+gamma": {
+        "dist": 5,
+        "word_left_act": "H W W W H^-1"
+      },
+      "-gamma": {
+        "dist": 6,
+        "word_left_act": "H W H W H^-1 W^-1"
+      },
+      "+alpha_2": {
+        "dist": 4,
+        "word_left_act": "W^-1 H^-1 H^-1 W^-1"
+      },
+      "-alpha_2": {
+        "dist": 5,
+        "word_left_act": "H W^-1 H^-1 H^-1 W^-1"
+      },
+      "+alpha_5": {
+        "dist": 4,
+        "word_left_act": "W^-1 H W^-1 H^-1"
+      },
+      "-alpha_5": {
+        "dist": 3,
+        "word_left_act": "H^-1 H^-1 W"
+      },
+      "+theta": {
+        "dist": 0,
+        "word_left_act": "1"
+      },
+      "-theta": {
+        "dist": 5,
+        "word_left_act": "H H W^-1 H^-1 W"
+      }
+    },
+    "-theta": {
+      "+gamma": {
+        "dist": 6,
+        "word_left_act": "H W H W H^-1 W^-1"
+      },
+      "-gamma": {
+        "dist": 5,
+        "word_left_act": "H W W W H^-1"
+      },
+      "+alpha_2": {
+        "dist": 5,
+        "word_left_act": "H W^-1 H^-1 H^-1 W^-1"
+      },
+      "-alpha_2": {
+        "dist": 4,
+        "word_left_act": "W^-1 H^-1 H^-1 W^-1"
+      },
+      "+alpha_5": {
+        "dist": 3,
+        "word_left_act": "H^-1 H^-1 W"
+      },
+      "-alpha_5": {
+        "dist": 4,
+        "word_left_act": "W^-1 H W^-1 H^-1"
+      },
+      "+theta": {
+        "dist": 5,
+        "word_left_act": "H H W^-1 H^-1 W"
+      },
+      "-theta": {
+        "dist": 0,
+        "word_left_act": "1"
+      }
+    }
+  },
+  "subgroups_divisors_of_30": {
+    "1": {
+      "k": 1,
+      "order_W_k": 30,
+      "order_H_k": 30,
+      "cycle_type_W_k": {
+        "2": 1,
+        "3": 2,
+        "5": 6,
+        "6": 2,
+        "10": 4,
+        "15": 6,
+        "30": 2
+      },
+      "cycle_type_H_k": {
+        "2": 1,
+        "3": 2,
+        "5": 6,
+        "6": 2,
+        "10": 4,
+        "15": 6,
+        "30": 2
+      },
+      "order_Wk_Hk": 9,
+      "cycle_type_Wk_Hk": {
+        "3": 2,
+        "9": 26
+      },
+      "order_commutator": 6,
+      "fixed_roots_W_k": 0,
+      "fixed_roots_H_k": 0,
+      "joint_fixed_roots": 0,
+      "joint_fixed_rank": 0,
+      "hit_bfs_cap": true,
+      "order_or_lower_bound": ">100000"
+    },
+    "2": {
+      "k": 2,
+      "order_W_k": 15,
+      "order_H_k": 15,
+      "cycle_type_W_k": {
+        "1": 2,
+        "3": 6,
+        "5": 14,
+        "15": 10
+      },
+      "cycle_type_H_k": {
+        "1": 2,
+        "3": 6,
+        "5": 14,
+        "15": 10
+      },
+      "order_Wk_Hk": 30,
+      "cycle_type_Wk_Hk": {
+        "30": 8
+      },
+      "order_commutator": 18,
+      "fixed_roots_W_k": 2,
+      "fixed_roots_H_k": 2,
+      "joint_fixed_roots": 0,
+      "joint_fixed_rank": 0,
+      "hit_bfs_cap": true,
+      "order_or_lower_bound": ">100000"
+    },
+    "3": {
+      "k": 3,
+      "order_W_k": 10,
+      "order_H_k": 10,
+      "cycle_type_W_k": {
+        "1": 6,
+        "2": 7,
+        "5": 24,
+        "10": 10
+      },
+      "cycle_type_H_k": {
+        "1": 6,
+        "2": 7,
+        "5": 24,
+        "10": 10
+      },
+      "order_Wk_Hk": 7,
+      "cycle_type_Wk_Hk": {
+        "1": 2,
+        "7": 34
+      },
+      "order_commutator": 12,
+      "fixed_roots_W_k": 6,
+      "fixed_roots_H_k": 6,
+      "joint_fixed_roots": 0,
+      "joint_fixed_rank": 0,
+      "hit_bfs_cap": true,
+      "order_or_lower_bound": ">100000"
+    },
+    "5": {
+      "k": 5,
+      "order_W_k": 6,
+      "order_H_k": 6,
+      "cycle_type_W_k": {
+        "1": 30,
+        "2": 21,
+        "3": 32,
+        "6": 12
+      },
+      "cycle_type_H_k": {
+        "1": 30,
+        "2": 21,
+        "3": 32,
+        "6": 12
+      },
+      "order_Wk_Hk": 6,
+      "cycle_type_Wk_Hk": {
+        "2": 6,
+        "3": 8,
+        "6": 34
+      },
+      "order_commutator": 12,
+      "fixed_roots_W_k": 30,
+      "fixed_roots_H_k": 30,
+      "joint_fixed_roots": 0,
+      "joint_fixed_rank": 0,
+      "hit_bfs_cap": false,
+      "order_or_lower_bound": 144,
+      "element_orders": {
+        "1": 1,
+        "2": 7,
+        "3": 26,
+        "4": 24,
+        "6": 74,
+        "12": 12
+      },
+      "roots_moved": 240
+    },
+    "6": {
+      "k": 6,
+      "order_W_k": 5,
+      "order_H_k": 5,
+      "cycle_type_W_k": {
+        "1": 20,
+        "5": 44
+      },
+      "cycle_type_H_k": {
+        "1": 20,
+        "5": 44
+      },
+      "order_Wk_Hk": 30,
+      "cycle_type_Wk_Hk": {
+        "30": 8
+      },
+      "order_commutator": 10,
+      "fixed_roots_W_k": 20,
+      "fixed_roots_H_k": 20,
+      "joint_fixed_roots": 0,
+      "joint_fixed_rank": 0,
+      "hit_bfs_cap": false,
+      "order_or_lower_bound": 600,
+      "element_orders": {
+        "1": 1,
+        "2": 1,
+        "3": 20,
+        "4": 30,
+        "5": 124,
+        "6": 20,
+        "10": 124,
+        "15": 80,
+        "20": 120,
+        "30": 80
+      },
+      "roots_moved": 240
+    },
+    "10": {
+      "k": 10,
+      "order_W_k": 3,
+      "order_H_k": 3,
+      "cycle_type_W_k": {
+        "1": 72,
+        "3": 56
+      },
+      "cycle_type_H_k": {
+        "1": 72,
+        "3": 56
+      },
+      "order_Wk_Hk": 6,
+      "cycle_type_Wk_Hk": {
+        "1": 24,
+        "2": 24,
+        "6": 28
+      },
+      "order_commutator": 4,
+      "fixed_roots_W_k": 72,
+      "fixed_roots_H_k": 72,
+      "joint_fixed_roots": 24,
+      "joint_fixed_rank": 4,
+      "hit_bfs_cap": false,
+      "order_or_lower_bound": 24,
+      "element_orders": {
+        "1": 1,
+        "2": 1,
+        "3": 8,
+        "4": 6,
+        "6": 8
+      },
+      "roots_moved": 216
+    },
+    "15": {
+      "k": 15,
+      "order_W_k": 2,
+      "order_H_k": 2,
+      "cycle_type_W_k": {
+        "1": 126,
+        "2": 57
+      },
+      "cycle_type_H_k": {
+        "1": 126,
+        "2": 57
+      },
+      "order_Wk_Hk": 3,
+      "cycle_type_Wk_Hk": {
+        "1": 72,
+        "3": 56
+      },
+      "order_commutator": 3,
+      "fixed_roots_W_k": 126,
+      "fixed_roots_H_k": 126,
+      "joint_fixed_roots": 72,
+      "joint_fixed_rank": 6,
+      "hit_bfs_cap": false,
+      "order_or_lower_bound": 6,
+      "element_orders": {
+        "1": 1,
+        "2": 3,
+        "3": 2
+      },
+      "roots_moved": 168
+    },
+    "30": {
+      "k": 30,
+      "order_W_k": 1,
+      "order_H_k": 1,
+      "cycle_type_W_k": {
+        "1": 240
+      },
+      "cycle_type_H_k": {
+        "1": 240
+      },
+      "order_Wk_Hk": 1,
+      "cycle_type_Wk_Hk": {
+        "1": 240
+      },
+      "order_commutator": 1,
+      "fixed_roots_W_k": 240,
+      "fixed_roots_H_k": 240,
+      "joint_fixed_roots": 240,
+      "joint_fixed_rank": 8,
+      "hit_bfs_cap": false,
+      "order_or_lower_bound": 1,
+      "element_orders": {
+        "1": 1
+      },
+      "roots_moved": 0
+    }
+  },
+  "elapsed_s": 0.55
+}

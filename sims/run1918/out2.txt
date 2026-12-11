@@ -1,0 +1,39 @@
+run 1918. W order 30 ; b = [3, 6, 8, 15, 10, 6, 3, 1] <b,b> = 30 ; W b = b: True
+signed sum of bits = <alpha,b> for all 240: True
+reproduced run 1917 (E,Q,sq) for all 240 (mismatches): 0
+run1917's f equals mine / equals minus mine: {(np.True_, np.False_): 212, (np.True_, np.True_): 28}
+classes (E,Q): count {(0, 30): 2, (10, 20): 6, (14, 16): 60, (15, 15): 52, (16, 14): 60, (18, 12): 50, (24, 6): 10}
+  W-rings: lengths {2: 1, 3: 2, 5: 6, 6: 2, 10: 4, 15: 6, 30: 2} ; (E,Q) constant on each ring: True
+
+== part 2
+the two: roots [[-1, -2, -2, -3, -2, -2, -1, -1], [1, 2, 2, 3, 2, 2, 1, 1]]  p_k = <a,alpha_k>: [[0, -1, 0, 0, 1, -1, 1, -1], [0, 1, 0, 0, -1, 1, -1, 1]]
+the six: p_2, p_4 over the six: [0] [0] (both zero: every s_2, s_4 fixes each of the six pointwise)
+two vs six orthogonal: True
+roots with f=0: 28 generated subsystem 28 A1 + A2 + A4 | sum of classes: 2 + 6 + 20 = 28
+the 20 at (18,12) with f=0: type A4 ; orthogonal to two and six: True
+ W s_2 (apply s_2 first? matrix product W@S2): order 9; acts on the six as W does: True; fixes each of the two: False; two -> classes {(15, 15): 2}; ten -> classes {(15, 15): 6, (24, 6): 4}
+ S2 @ W: order 9; acts on the six as W does: True; fixes each of the two: False; two -> classes {(15, 15): 2}; ten -> classes {(24, 6): 4, (15, 15): 6}
+W on the two: W(a) == -a: [True, True]  W^2 = id on them: True
+running sum (level) range over 30 ticks, and net slope f/30, by class:
+  (0, 30): (min,max,f) [(-1, 0, 0), (0, 1, 0)]; per-ring advance f*ringlen/30: [Fraction(0, 1)]
+  (10, 20): (min,max,f) [(-1, 0, 0), (0, 1, 0)]; per-ring advance f*ringlen/30: [Fraction(0, 1)]
+  (14, 16): (min,max,f) [(-2, -1, -1), (-2, 0, -1), (-1, 1, -1), (-1, 1, 1), (0, 2, 1), (1, 2, 1)]; per-ring advance f*ringlen/30: [Fraction(-1, 1), Fraction(1, 1)]
+  (15, 15): (min,max,f) [(-6, -1, -5), (-5, 0, -5), (-5, 1, -5), (-4, -1, -3), (-4, 0, -3), (-3, 0, -3), (-3, 1, -3), (-1, 3, 3), (-1, 5, 5), (0, 3, 3), (0, 4, 3), (0, 5, 5), (1, 4, 3), (1, 6, 5)]; per-ring advance f*ringlen/30: [Fraction(-1, 1), Fraction(1, 1)]
+  (16, 14): (min,max,f) [(-3, -1, -2), (-3, 0, -2), (-2, 0, -2), (-2, 1, -2), (-1, 2, 2), (0, 2, 2), (0, 3, 2), (1, 3, 2)]; per-ring advance f*ringlen/30: [Fraction(-1, 1), Fraction(1, 1)]
+  (18, 12): (min,max,f) [(-5, -1, -4), (-5, 0, -4), (-4, 0, -4), (-4, 1, -4), (-1, 0, 0), (-1, 4, 4), (0, 1, 0), (0, 4, 4), (0, 5, 4), (1, 5, 4)]; per-ring advance f*ringlen/30: [Fraction(-2, 1), Fraction(0, 1), Fraction(2, 1)]
+  (24, 6): (min,max,f) [(-6, -1, -6), (-6, 0, -6), (0, 6, 6), (1, 6, 6)]; per-ring advance f*ringlen/30: [Fraction(-1, 1), Fraction(1, 1)]
+alpha*omega = 2/9 roots: 6 ; alpha*omega by class {(0, 30): '0', (10, 20): '2/9', (14, 16): '56/225', (15, 15): '1/4', (16, 14): '56/225', (18, 12): '6/25', (24, 6): '4/25'}
+reading A: |6Y| = |f| for all: True
+   |f| = 0 {((0, 30), 'W'): 2, ((10, 20), 'gluon'): 6, ((18, 12), 'nu^c/singlet'): 20}
+   |f| = 1 {((14, 16), 'Q'): 30, ((14, 16), 'Qbar'): 30}
+   |f| = 2 {((16, 14), 'd^c'): 30, ((16, 14), 'dbar'): 30}
+   |f| = 3 {((15, 15), 'L'): 20, ((15, 15), 'Lbar'): 20}
+   |f| = 4 {((18, 12), 'u^c'): 15, ((18, 12), 'ubar(u)'): 15}
+   |f| = 5 {((15, 15), 'X'): 12}
+   |f| = 6 {((24, 6), 'e^c'): 5, ((24, 6), 'ebar'): 5}
+the 52 by ring length: {10: 40, 6: 12} ; ring 6 or 10 roots overall: 52 ; all in (15,15): True
+ring length by class: {(0, 30): {2: 2}, (10, 20): {3: 6}, (14, 16): {30: 60}, (15, 15): {10: 40, 6: 12}, (16, 14): {15: 60}, (18, 12): {15: 30, 5: 20}, (24, 6): {5: 10}}
+example ring-10 root bits over 10 ticks: [1, 0, 0, -1, 0, 0, 1, -1, 0, -1]  ring-6 root bits over 6 ticks: [1, -1, 0, 0, 0, -1]
+c_k (k=0 is the affine root -theta): {1: -2, 2: -3, 3: -2, 4: 6, 5: -1, 6: -1, 7: -1, 8: -1, 0: -1} ; sum mark_k c_k = 0
+classes of the nine reflection roots (s_0: theta, -theta): {0: (14, 16), 1: (16, 14), 2: (15, 15), 3: (16, 14), 4: (24, 6), 5: (14, 16), 6: (14, 16), 7: (14, 16), 8: (14, 16)} -theta: (14, 16)
+done 2

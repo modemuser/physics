@@ -1,0 +1,222 @@
+{
+  "fp_ref": {
+    "G_8": 96,
+    "S_4": 24
+  },
+  "part_a_lifted_mirrors": {
+    "orders": {
+      "w": 60,
+      "h_direct": 60,
+      "h_conj": 60,
+      "w15": 4
+    },
+    "h15_dir_eq_conj": true,
+    "plain_group": {
+      "order": 24,
+      "Z": 1,
+      "D": 12,
+      "ord_hist": {
+        "1": 1,
+        "4": 6,
+        "2": 9,
+        "3": 8
+      }
+    },
+    "twists_kept": 16384,
+    "braid_pos_cnt": 256,
+    "braid_neg_cnt": 256,
+    "braiding_twist_groups": {
+      "('braid', 24, 1, 12)": 256
+    },
+    "sample_nonbraid_group": {
+      "order": 48,
+      "Z": 2,
+      "D": 12,
+      "ord_hist": {
+        "1": 1,
+        "4": 12,
+        "2": 19,
+        "6": 8,
+        "3": 8
+      }
+    },
+    "nonbraid_identification": {
+      "order": 48,
+      "Z": 2,
+      "D": 12,
+      "ord_hist": {
+        "1": 1,
+        "4": 12,
+        "2": 19,
+        "6": 8,
+        "3": 8
+      },
+      "a2_eq_z": false,
+      "b2_eq_z": false,
+      "aba_bab_inv_in_Z": true,
+      "ab3_in_Z": true,
+      "id": "C_2 x S_4 (Z=C_2, [G,G]=A_4 order 12, matches ord_hist {1:1,2:19,3:8,4:12,6:8})"
+    },
+    "g8_derived_2nd_order": 8
+  },
+  "part_b_A6": {
+    "('(1, 1, 1, 4)', 24, 1, 12)": 16,
+    "('(1, 1, 1, 4)', 4, 4, 1)": 1,
+    "('(1, 2, 4)', 24, 1, 12)": 16,
+    "('(1, 2, 4)', 4, 4, 1)": 1,
+    "('(1, 2, 4)', 12, 2, 3)": 4
+  },
+  "part_b_En": {
+    "E12": {
+      "N": 12,
+      "refl_explored": 8000,
+      "refl_ord4": 1599,
+      "mix_explored": 8000,
+      "mix_ord4": 301,
+      "low_rk_ord4": 150,
+      "g8_found": false,
+      "braid_groups": {
+        "('refl_words', 3, 24, 1, 12)": 568,
+        "('refl_words_inv', 3, 24, 1, 12)": 568,
+        "('refl_words_inv', 3, 4, 4, 1)": 112,
+        "('refl_words', 4, 24, 1, 12)": 1304,
+        "('refl_words_inv', 4, 24, 1, 12)": 1304,
+        "('refl_words_inv', 4, 4, 4, 1)": 227,
+        "('refl_words', 4, 12, 2, 3)": 842,
+        "('refl_words', 5, 24, 1, 12)": 1932,
+        "('refl_words_inv', 5, 24, 1, 12)": 1932,
+        "('refl_words', 5, 12, 2, 3)": 1660,
+        "('refl_words_inv', 5, 4, 4, 1)": 336,
+        "('refl_words', 6, 24, 1, 12)": 328,
+        "('refl_words_inv', 6, 24, 1, 12)": 328,
+        "('refl_words', 6, 12, 2, 3)": 349,
+        "('refl_words_inv', 6, 4, 4, 1)": 70,
+        "('refl_words', 6, 48, 2, 12)": 216,
+        "('refl_and_shears', 3, 24, 1, 12)": 908,
+        "('refl_and_shears_inv', 3, 24, 1, 12)": 908,
+        "('refl_and_shears_inv', 3, 4, 4, 1)": 48,
+        "('low_rk_pair', 3, 24, 1, 12)": 644,
+        "('low_rk_pair', 3, 4, 4, 1)": 71
+      }
+    },
+    "E13": {
+      "N": 13,
+      "refl_explored": 8000,
+      "refl_ord4": 1619,
+      "mix_explored": 8000,
+      "mix_ord4": 269,
+      "low_rk_ord4": 150,
+      "g8_found": false,
+      "braid_groups": {
+        "('refl_words', 3, 24, 1, 12)": 388,
+        "('refl_words_inv', 3, 24, 1, 12)": 388,
+        "('refl_words_inv', 3, 4, 4, 1)": 81,
+        "('refl_words', 4, 24, 1, 12)": 1182,
+        "('refl_words_inv', 4, 24, 1, 12)": 1182,
+        "('refl_words_inv', 4, 4, 4, 1)": 190,
+        "('refl_words', 4, 12, 2, 3)": 660,
+        "('refl_words', 5, 24, 1, 12)": 2811,
+        "('refl_words_inv', 5, 24, 1, 12)": 2811,
+        "('refl_words', 5, 12, 2, 3)": 2619,
+        "('refl_words_inv', 5, 4, 4, 1)": 486,
+        "('refl_and_shears', 3, 24, 1, 12)": 820,
+        "('refl_and_shears_inv', 3, 24, 1, 12)": 820,
+        "('refl_and_shears_inv', 3, 4, 4, 1)": 39,
+        "('low_rk_pair', 3, 24, 1, 12)": 638,
+        "('low_rk_pair', 3, 4, 4, 1)": 73
+      }
+    },
+    "E16": {
+      "N": 16,
+      "refl_explored": 8000,
+      "refl_ord4": 1317,
+      "mix_explored": 8000,
+      "mix_ord4": 184,
+      "low_rk_ord4": 150,
+      "g8_found": false,
+      "braid_groups": {
+        "('refl_words', 3, 24, 1, 12)": 254,
+        "('refl_words_inv', 3, 24, 1, 12)": 254,
+        "('refl_words_inv', 3, 4, 4, 1)": 39,
+        "('refl_words', 4, 24, 1, 12)": 1992,
+        "('refl_words_inv', 4, 24, 1, 12)": 1992,
+        "('refl_words_inv', 4, 4, 4, 1)": 328,
+        "('refl_words', 4, 12, 2, 3)": 1248,
+        "('refl_words', 5, 24, 1, 12)": 1584,
+        "('refl_words_inv', 5, 24, 1, 12)": 1584,
+        "('refl_words', 5, 12, 2, 3)": 1591,
+        "('refl_words_inv', 5, 4, 4, 1)": 311,
+        "('refl_and_shears', 3, 24, 1, 12)": 588,
+        "('refl_and_shears_inv', 3, 24, 1, 12)": 588,
+        "('refl_and_shears_inv', 3, 4, 4, 1)": 15,
+        "('low_rk_pair', 3, 24, 1, 12)": 252,
+        "('low_rk_pair', 3, 4, 4, 1)": 43
+      }
+    }
+  },
+  "part_c_walk_higgs": {
+    "LR_links": {
+      "group_order": 32,
+      "ord4": 12,
+      "braiding_groups": {}
+    },
+    "Higgs_units": {
+      "group_order": 32,
+      "ord4": 12,
+      "braiding_groups": {}
+    },
+    "W_B4_all": {
+      "group_order": 384,
+      "ord4": 132,
+      "braiding_groups": {
+        "(24, 1, 12, True)": 384
+      }
+    },
+    "walk_8x8_L": {
+      "explored_cap400": 128,
+      "ord4": 96,
+      "braiding_orders": {
+        "4": 48
+      }
+    }
+  },
+  "part_d_four_ticks": {
+    "t_orders": [
+      {
+        "j": 1,
+        "T30_eq_I": false,
+        "T30_minus_I_sq_0": false
+      },
+      {
+        "j": 2,
+        "T30_eq_I": false,
+        "T30_minus_I_sq_0": false
+      },
+      {
+        "j": 3,
+        "T30_eq_I": false,
+        "T30_minus_I_sq_0": false
+      },
+      {
+        "j": 4,
+        "T30_eq_I": false,
+        "T30_minus_I_sq_0": false
+      }
+    ],
+    "T1_pow_orders": {
+      "1": ">100",
+      "6": ">100",
+      "10": ">100",
+      "15": ">100",
+      "30": ">100"
+    },
+    "braid_ticks_1_to_60": [],
+    "pair_sizes_cap1000": {
+      "1": ">=1000",
+      "6": ">=1000",
+      "10": ">=1000",
+      "15": ">=1000",
+      "30": ">=1000"
+    }
+  }
+}

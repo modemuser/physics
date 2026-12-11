@@ -1,0 +1,13 @@
+'Physics.Attach.Batch28.ThreeIsFiveMinusTwo.kind_place_cards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.ThreeIsFiveMinusTwo.lepton_sum_zero_iff_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch28.ThreeIsFiveMinusTwo.sum_zero_implies_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch28.ThreeIsFiveMinusTwo.joining_exists_at_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch28.ThreeIsFiveMinusTwo.joining_joins_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

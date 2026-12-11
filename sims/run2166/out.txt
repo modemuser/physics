@@ -1,0 +1,119 @@
+
+== 1. the two eights
+OK   1a places: Gram 1 + J (norm 2, products +1), 56 movers; roots orthogonal to all movers: none; orthogonal line holds w = s/3 of norm 8
+OK   1b the root gamma with W gamma = -gamma is unique up to sign
+     1b day vector b: <b,b>, <b,gamma>, b + (sum of the five places) : (30, 0, [0, 0, 0, 0, 0, 0, 0, 0])
+     1c try sg, s3 = 1 1 steps that are roots: 26
+     1c try sg, s3 = 1 -1 steps that are roots: 56
+     1c try sg, s3 = -1 1 steps that are roots: 26
+     1c try sg, s3 = -1 -1 steps that are roots: 26
+OK   1c CRY-1077's objects rebuilt: e_i = (weight of the five's A4) + sg b/20, e_a = (weight of the three's A2) - sg b/12; the 56 differences are roots | sg = 1, sign of the three's weights s3 = -1
+OK   1c objects: e_i.e_j = delta - 1/8, sum zero, all orthogonal to gamma, the 56 steps kept by the tick as a set, <b,e> = 3/2 (five), -5/2 (three) up to the sign sg | ['3/2', '3/2', '3/2', '3/2', '3/2', '-5/2', '-5/2', '-5/2']
+OK   1d the two A7: the places' movers and CRY-1077's steps share exactly the 26 roots of the five's A4 and the three's A2 | 26
+     1d common roots: movers(E) & movers(E'), movers(E') & steps : (26, 26)
+     1d A7 subsystems holding this A4 + A2: number, and how many have a root orthogonal to them (class A7 + A1) / none (class in A8) : (3, 1, 2, 'candidates 3')
+OK   1d the places' A7 (both sets) have NO orthogonal root, CRY-1077's has +-gamma: two Weyl classes of A7, so no Weyl element carries one eight to the other
+OK   1e exact map: e_i = h_i + x5 b + y5 gamma on the five and e_a = s3 h_a + x3 b + y3 gamma on the three, s3 = -1: the three enter with the opposite sign (constants below) | (x5, y5) = (1/4, 0); (x3, y3) = (-1/4, 1/2)
+OK   1f the 70 fours e_S are 70 roots orthogonal to gamma, with the 56 steps the 126 of gamma's E7
+     1f the eight places in CRY-1077's reading (index 0..4 the five, 5..7 the three) : {0: ('four', (0, 5, 6, 7)), 1: ('four', (1, 5, 6, 7)), 2: ('four', (2, 5, 6, 7)), 3: ('four', (3, 5, 6, 7)), 4: ('four', (4, 5, 6, 7)), 5: ('odd', 1), 6: ('odd', 1), 7: ('odd', 1)}
+OK   1f each of the five places is the four e_S with S = that place and the three: h_k = e_(k + three)
+     1g cross table: CRY-1077 kind x kind on the nine pixels (set E)
+        +-gamma            +triple (fills 3)            1
+        +-gamma            -triple (against 3)          1
+        four(1 of five)    edge at o (+place)           5
+        four(2 of five)    +triple (fills 3)            30
+        four(3 of five)    -triple (against 3)          30
+        four(4 of five)    edge at o (-place)           5
+        odd                +triple (fills 3)            25
+        odd                +triple with o (against 6)   13
+        odd                -triple (against 3)          25
+        odd                -triple with o (fills 6)     13
+        odd                edge (mover)                 30
+        odd                edge at o (+place)           3
+        odd                edge at o (-place)           3
+        step               +triple with o (against 6)   15
+        step               -triple with o (fills 6)     15
+        step               edge (mover)                 26
+OK   1g margins: 56 steps + 70 fours + 112 odd + 2 = 240 and 72 edges + 84 + 84 triples = 240 | {'+triple (fills 3)': 56, '-triple with o (fills 6)': 28, 'edge at o (+place)': 8, 'edge (mover)': 56, '-triple (against 3)': 56, '+triple with o (against 6)': 28, 'edge at o (-place)': 8}
+OK   1h mod 2 the places are a basis: a root's class is a subset of 1, 2, 5 or 6 places (8 + 28 + 56 + 28 chronons)
+     1h the 70 fours e_S of CRY-1077 mod 2: sizes of their subsets of places (35 chronon classes) : {1: 10, 5: 60}
+     1h the 56 steps of CRY-1077 mod 2: sizes : {6: 30, 2: 26}
+     1i closed fours p + p' + n + n' = 2h: (kind of h for CRY-1077, kinds of members there, kinds on the nine pixels, subset sizes mod 2) : {('four(1 of five)', ('odd', 'odd', 'odd', 'odd'), ('+triple (fills 3)', '+triple (fills 3)', '-triple with o (fills 6)', '-triple with o (fills 6)'), (5, 5, 6, 6)): 30}
+OK   1i a closed four sums to 2 h_k = 2 e_S with S = {k} + the three; the two proton roots sit on disjoint slots, the two neutron roots on disjoint slots, all within the other four places (30 of 30)
+     1i the three frame classes of a closed four (pair sums p+p' = n+n', p+n, p+n') as subsets of places: (size, holds the place k or not, how many of the five) -> count over 30 fours : {(4, 'without k', 4): 30, (3, 'holds k', 3): 60}
+OK   1j E16: eight links with Gram 1 - J, orthogonal to E8; det(1 - J_8) = -7 = det E16, so E16 = E8 + (span of the links), no glue
+OK   1j the map n_i <-> h_i (Gram 1 - J <-> 1 + J): for x = sum a_i h_i, <sum a_i n_i, same> = |x|^2 - 2 g^2/9, g the grade; on roots 0 (places), 2 (movers), 16/9 (grade +-1), 10/9 (grade +-2) | {(1, '16/9'): 56, (2, '10/9'): 28, (3, '0'): 8, (0, '2'): 56, (-1, '16/9'): 56, (-2, '10/9'): 28, (-3, '0'): 8}
+OK   1j both are A7 glued along a line with index 8: det A7 x 56 / 7 = 64 = det A7 x 8 / 1 (N.N = -56, w.w = 8); the places span A8, index 3 in E8 (det(1 + J_8) = 9)
+
+== 2. overlaps
+OK   2a the 70 pixels H_S = sum of four places: |H_S - H_S'|^2 = 2 (4 - k): 2, 4, 6, 8 for k = 3, 2, 1, 0 shared; sharing a sheet = adjacent pixels (the difference is a mover) | {(3, 2, 'root'): 1120, (2, 4, ''): 2520, (1, 6, ''): 1120, (0, 8, ''): 70}
+OK   2a the same numbers for the links: <N_S - N_S', same> = 2 (4 - k) (differences lie in the common A7)
+OK   2b mod 2 the class of H_S is the subset S: 70 distinct classes of the 135
+OK   2b q(T) = |T|(|T| + 1)/2 mod 2: 120 chronon classes (q = 1) and 135 classes of sixteen vectors of norm 4 (q = 0); 2160 vectors of norm 4
+OK   2b <T, U> = |T & U| + |T||U| mod 2 is the product of the lattice mod 2 (all pairs of roots); q(T + U) = q(T) + q(U) + <T, U>
+     2c two stages S, S': (k shared, <S,S'> mod 2, size of S + S', its kind) -> ordered pairs : {(3, 1, 2, 'chronon'): 1120, (2, 0, 4, 'of the 135'): 2520, (1, 1, 6, 'chronon'): 1120, (0, 0, 8, 'of the 135'): 70}
+OK   2c sheet (k = 3) and point (k = 1): product odd, classes add to a chronon (a mover class {i,j}; a six-subset); line (k = 2) and complement: product even, sum is a four-subset / the full set
+     2c in all of the 135: per class (others orthogonal, others not):  : {(70, 64): 135}
+     2c of those, for a four-subset: orthogonal others among the 70 = 36 + 1 = 37, not orthogonal = 16 + 16 = 32; the rest lie among subsets of 3, 7, 8 places : 
+OK   2d lines of three stages (S, S', S + S', two links shared two by two): 420; with the full set 35 more (S, its complement, all eight) | 420
+OK   2e sets of 16 classes {0, all eight, 14 fours} closed under addition: 30 (CRY-899's 30 Fano planes: seven stages and their complements, any two sharing two links) | 30
+OK   2e each is totally singular; its preimage in E8 has index 16, all products even, and 240 vectors of norm 4 with the products of E8's roots doubled: a copy of the raster scaled by sqrt2 (even unimodular of rank 8 after halving: by hand, det 256/2^8 = 1) | {240: 30}
+     2e CRY-1893's Q = pi E8, Q' (c = the tick without s_theta, two conventions): (classes, is it one of the 30, sizes of its subsets of places) : {'s_theta W pi': (16, False, [(0, 1), (3, 7), (4, 7), (7, 1)]), 's_theta W pi*': (16, False, [(0, 1), (3, 7), (4, 7), (7, 1)]), 'W s_theta pi': (16, False, [(0, 1), (3, 7), (4, 7), (7, 1)]), 'W s_theta pi*': (16, False, [(0, 1), (3, 7), (4, 7), (7, 1)])}
+
+== 3. crossing: what a root is in each of the 70 stages (map n_i <-> h_i; READING)
+OK   3a CRY-1518 reproduced: a body at rest in a stage sharing k links, seen in ours: (M/m)^2 = 10/9, 23/18, 3/2, 16/9; v^2 = 9/169, 3/49, 1/25, 0; E/m = (16 - k)/12 | {4: ('time-like', '1', '0', '1'), 3: ('time-like', '10/9', '9/169', '13/12'), 2: ('time-like', '23/18', '3/49', '7/6'), 1: ('time-like', '3/2', '1/25', '5/4'), 0: ('time-like', '16/9', '0', '4/3')}
+     3b +triple (fills 3)            (56 roots): per root over the 70 stages -> {('space-like', '-14/27', ''): 30, ('space-like', '-20/27', ''): 5, ('space-like', '-26/27', ''): 30, ('time-like', '16/27', 'at rest'): 5} ; stages at rest per root: {5: 56}
+     3b +triple with o (against 6)   (28 roots): per root over the 70 stages -> {('space-like', '-2/27', ''): 15, ('space-like', '-8/27', ''): 40, ('time-like', '4/27', 'at rest'): 15} ; stages at rest per root: {15: 28}
+     3b -triple (against 3)          (56 roots): per root over the 70 stages -> {('space-like', '-14/27', ''): 30, ('space-like', '-20/27', ''): 5, ('space-like', '-26/27', ''): 30, ('time-like', '16/27', 'at rest'): 5} ; stages at rest per root: {5: 56}
+     3b -triple with o (fills 6)     (28 roots): per root over the 70 stages -> {('space-like', '-2/27', ''): 15, ('space-like', '-8/27', ''): 40, ('time-like', '4/27', 'at rest'): 15} ; stages at rest per root: {15: 28}
+     3b edge (mover)                 (56 roots): per root over the 70 stages -> {('nothing', '0', ''): 15, ('space-like', '-2', ''): 15, ('space-like', '-2/3', ''): 40} ; stages at rest per root: {0: 56}
+     3b edge at o (+place)           (8 roots): per root over the 70 stages -> {('null', '0', ''): 35, ('time-like', '4/3', 'at rest'): 35} ; stages at rest per root: {35: 8}
+     3b edge at o (-place)           (8 roots): per root over the 70 stages -> {('null', '0', ''): 35, ('time-like', '4/3', 'at rest'): 35} ; stages at rest per root: {35: 8}
+OK   3b a place (= a link) is null in the 35 stages that hold it and at rest with m^2 = 4/3 in the other 35
+OK   3b a three-filler is at rest in exactly 5 stages (four of the five links it does not fill), m^2 = 16/27
+OK   3b a mover is never time-like
+OK   3b no root is a MOVING body in any stage: every time-like projection of a root is at rest (240 x 70)
+     3c the twenty nucleon roots on the nine pixels of set E : {('+triple (fills 3)', 'p'): 10, ('-triple with o (fills 6)', 'n'): 10}
+     3c a proton root over the 70 stages : {('space-like', '-14/27', ''): 30, ('space-like', '-20/27', ''): 5, ('space-like', '-26/27', ''): 30, ('time-like', '16/27', 'at rest'): 5}
+     3c a neutron root over the 70 stages : {('space-like', '-2/27', ''): 15, ('space-like', '-8/27', ''): 40, ('time-like', '4/27', 'at rest'): 15}
+     3c a closed four's sum 2h over the 70 stages : {('null', '0', ''): 35, ('time-like', '16/3', 'at rest'): 35}
+     3c a proton root: stages at rest 5; in the 16 neighbours (sharing a sheet) of such a stage : {('space-like', '-14/27', ''): 60, ('time-like', '16/27', 'at rest'): 20}
+     3d map phi of CRY-1047 (an isometry on gamma's E7): a four over the 70 stages, per root : {('space-like', '-1', ''): 36, ('space-like', '-2/3', ''): 32, ('time-like', '1/3', 'at rest'): 2}
+     3d map phi of CRY-1047 (an isometry on gamma's E7): a step over the 70 stages, per root : {('nothing', '0', ''): 15, ('space-like', '-2', ''): 15, ('space-like', '-2/3', ''): 40}
+
+== 4. the complement M_n of E8 in E_n, n = 9..20: Z-span of k = n - 8 links, Gram 1 - J_k
+     n = 9: {"k": 1, "links ok, E_n = E8 + M_n": true, "det": 0, "signature": "(0, 1)", "roots by level A = 0..3 (sum of coefficients)": {"0": 0, "1": 0, "2": 0, "3": 0}, "roots orthogonal to N (N.N = 0)": "0"}
+     n = 10: {"k": 2, "links ok, E_n = E8 + M_n": true, "det": -1, "signature": "(1, 1)", "roots by level A = 0..3 (sum of coefficients)": {"0": 2, "1": 0, "2": 0, "3": 0}, "roots orthogonal to N (N.N = -2)": "2 = A1"}
+     n = 11: {"k": 3, "links ok, E_n = E8 + M_n": true, "det": -2, "signature": "(2, 1)", "roots by level A = 0..3 (sum of coefficients)": {"0": 6, "1": 3, "2": 6, "3": 6}, "roots orthogonal to N (N.N = -6)": "6 = A2", "t = 3N - (k-1)(n1 + n2), primitive": [1, 1, 3], "t.t": -14, "gcd of t.M": 2, "index of (t-perp + Zt) in M_n": 7, "roots orthogonal to t": "2: A1", "levels A of those roots": {"0": 2}}
+     n = 12: {"k": 4, "links ok, E_n = E8 + M_n": true, "det": -3, "signature": "(3, 1)", "roots by level A = 0..3 (sum of coefficients)": {"0": 12, "1": 12, "2": 24, "3": 24}, "roots orthogonal to N (N.N = -12)": "12 = A3", "t = 3N - (k-1)(n1 + n2), primitive": [0, 0, 1, 1], "t.t": -2, "gcd of t.M": 1, "index of (t-perp + Zt) in M_n": 2, "roots orthogonal to t": "8: A1 + A2", "levels A of those roots": {"-1": 2, "0": 4, "1": 2}}
+     n = 13: {"k": 5, "links ok, E_n = E8 + M_n": true, "det": -4, "signature": "(4, 1)", "roots by level A = 0..3 (sum of coefficients)": {"0": 20, "1": 30, "2": 60, "3": 110}, "roots orthogonal to N (N.N = -20)": "20 = A4", "t = 3N - (k-1)(n1 + n2), primitive": [-1, -1, 3, 3, 3], "t.t": -20, "gcd of t.M": 4, "index of (t-perp + Zt) in M_n": 5, "roots orthogonal to t": "20: A4", "levels A of those roots": {"-1": 6, "0": 8, "1": 6}}
+     n = 14: {"k": 6, "links ok, E_n = E8 + M_n": true, "det": -5, "signature": "(5, 1)", "roots by level A = 0..3 (sum of coefficients)": {"0": 30, "1": 60, "2": 135, "3": 420}, "roots orthogonal to N (N.N = -30)": "30 = A5", "t = 3N - (k-1)(n1 + n2), primitive": [-2, -2, 3, 3, 3, 3], "t.t": -20, "gcd of t.M": 5, "index of (t-perp + Zt) in M_n": 4, "roots orthogonal to t": "40: D5", "levels A of those roots": {"-2": 1, "-1": 12, "0": 14, "1": 12, "2": 1}}
+     n = 15: {"k": 7, "links ok, E_n = E8 + M_n": true, "det": -6, "signature": "(6, 1)", "roots by level A = 0..3 (sum of coefficients)": {"0": 42, "1": 105, "2": 315, "3": 1260}, "roots orthogonal to N (N.N = -42)": "42 = A6", "t = 3N - (k-1)(n1 + n2), primitive": [-1, -1, 1, 1, 1, 1, 1], "t.t": -2, "gcd of t.M": 2, "index of (t-perp + Zt) in M_n": 1, "roots orthogonal to t": "72: E6", "levels A of those roots": {"-2": 5, "-1": 20, "0": 22, "1": 20, "2": 5}}
+     n = 16: {"k": 8, "links ok, E_n = E8 + M_n": true, "det": -7, "signature": "(7, 1)", "roots by level A = 0..3 (sum of coefficients)": {"0": 56, "1": 168, "2": 756, "3": 3472}, "roots orthogonal to N (N.N = -56)": "56 = A7", "t = 3N - (k-1)(n1 + n2), primitive": [-4, -4, 3, 3, 3, 3, 3, 3], "t.t": -14, "gcd of t.M": 7, "index of (t-perp + Zt) in M_n": 2, "roots orthogonal to t": "126: E7", "levels A of those roots": {"-3": 2, "-2": 15, "-1": 30, "0": 32, "1": 30, "2": 15, "3": 2}}
+     n = 17: {"k": 9, "links ok, E_n = E8 + M_n": true, "det": -8, "signature": "(8, 1)", "roots by level A = 0..3 (sum of coefficients)": {"0": 72, "1": 252, "2": 1764, "3": 9828}, "roots orthogonal to N (N.N = -72)": "72 = A8", "t = 3N - (k-1)(n1 + n2), primitive": [-5, -5, 3, 3, 3, 3, 3, 3, 3], "t.t": -8, "gcd of t.M": 8, "index of (t-perp + Zt) in M_n": 1, "roots orthogonal to t": "240: E8", "levels A of those roots": {"-4": 7, "-3": 14, "-2": 35, "-1": 42, "0": 44, "1": 42, "2": 35, "3": 14, "4": 7}}
+     n = 18: {"k": 10, "links ok, E_n = E8 + M_n": true, "det": -9, "signature": "(9, 1)", "roots by level A = 0..3 (sum of coefficients)": {"0": 90, "1": 360, "2": 3870, "3": 28440}, "roots orthogonal to N (N.N = -90)": "90 = A9", "t = 3N - (k-1)(n1 + n2), primitive": [-2, -2, 1, 1, 1, 1, 1, 1, 1, 1], "t.t": 0, "gcd of t.M": 3, "index of (t-perp + Zt) in M_n": "null", "roots orthogonal to the null t, levels |A| <= 4, counted modulo t": 240}
+     n = 19: {"k": 11, "links ok, E_n = E8 + M_n": true, "det": -10, "signature": "(10, 1)", "roots by level A = 0..3 (sum of coefficients)": {"0": 110, "1": 495, "2": 7920, "3": 79860}, "roots orthogonal to N (N.N = -110)": "110 = A10", "t = 3N - (k-1)(n1 + n2), primitive": [-7, -7, 3, 3, 3, 3, 3, 3, 3, 3, 3], "t.t": 10, "gcd of t.M": 10, "index of (t-perp + Zt) in M_n": 1}
+     n = 20: {"k": 12, "links ok, E_n = E8 + M_n": true, "det": -11, "signature": "(11, 1)", "roots by level A = 0..3 (sum of coefficients)": {"0": 132, "1": 660, "2": 15180, "3": 211200}, "roots orthogonal to N (N.N = -132)": "132 = A11", "t = 3N - (k-1)(n1 + n2), primitive": [-8, -8, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "t.t": 22, "gcd of t.M": 11, "index of (t-perp + Zt) in M_n": 2}
+OK   4a for every n = 9..20 the links have Gram 1 - J, are orthogonal to E8 and det(1 - J_k) = 9 - n = det E_n: E_n = E8 + M_n exactly, no glue
+OK   4a roots of M_n: none at n = 9, two at n = 10 (+-(n1 - n2)); for n >= 11 the family n1 - n2 + c (n1 + n2 - ... ) is infinite: (1, -1, c) has sum(a^2) - (sum a)^2 = 2 for every c
+OK   4b orthogonal to t = 3N - (k-1)(n1 + n2), t.t = (k-1)(k-10): A2 + A1, A4, D5, E6, E7, E8 at n = 12..17 | {12: '8: A1 + A2', 13: '20: A4', 14: '40: D5', 15: '72: E6', 16: '126: E7', 17: '240: E8'}
+OK   4c E17 = E8 + E8' + Z t exactly: t = (-5,-5,3,..,3) on the nine links, t.t = -8, t.M = 8Z (index 1), 240 roots orthogonal to t: the first storey with a second E8 orthogonal to the first; nothing joins them in the lattice | [-5, -5, 3, 3, 3, 3, 3, 3, 3]
+OK   4c E16: M_16 holds the A7 of the 56 steps (orthogonal to N, index 8) and an E7 of 126 lattice roots orthogonal to t = (-4,-4,3,..,3), t.t = -14, index 2
+     4c the lattice E7 at E16 against the steps: common roots (steps among links 3..8 and +-(n1 - n2)) : 32: A1 + A5
+     4c the lattice E7 at E16: are the half-integral h_S = N_S - N/2 of CRY-1089 among them : no: its roots are integer vectors; h_S has halves
+     4d the nine links at E17 = (vector of E8') + c t: c : ['2', '2', '1', '1', '1', '1', '1', '1', '1']
+     4d Gram of their E8' parts (rows 1, 2, 3) : [['32', '31', '15', '15', '15', '15', '15', '15', '15'], ['31', '32', '15', '15', '15', '15', '15', '15', '15'], ['15', '15', '8', '7', '7', '7', '7', '7', '7']]
+OK   4d nine mutually adjacent points need a positive lattice of rank 8, so n >= 17; at n = 17 the nine links themselves are such a set (their 72 differences: the A8 orthogonal to N, N.N = -72), not inside E8' (N is not t) | steps orthogonal to t: 44
+OK   4e E17: the nine links seen off their sum, n_j - N/9, have the Gram of the nine pixels seen from their centre, p_j - s/9: delta_ij - 1/9 (norm 8/9, products -1/9)
+OK   4e E17: the 72 steps n_i - n_j and the 168 vectors +-(n_i + n_j + n_k - N/3) are 240 vectors of norm 2 orthogonal to N with the products of E8's roots: the rule of run 2161 holds for the nine links isometrically (the triples have thirds: not lattice vectors; the lattice part is A8)
+     4e norm of n_i + n_j + n_k - (3/k) N (the part of three links orthogonal to N) for k = 4..12 links: (3k - 9)/k; equal to 2 only at k = 9 : ['3/4', '6/5', '3/2', '12/7', '15/8', '2', '21/10', '24/11', '9/4']
+     4e the lattice E8' (orthogonal to t) against this one (orthogonal to N): N.N = -72 = 9 (t.t); N/3 and t have the same norm; N.t : -88
+
+== 5. twelve
+OK   5a each stage S has twelve steps n_i - n_j = the twelve movers among its four places, a closed A3 (a net of twelve): 70 of 70 (CRY-1896's 70 A3 in the A7 of the places)
+     5a a mover lies in C(6,2) = 15 of the 70 nets; a sheet (three links) in 5 stages, a line in 15, a link in 35; a stage has 4 sheets x 4 = 16, 6 lines x 6 = 36 neighbours : (15, 5, 15, 35)
+     5b the pixel H_S has 16 adjacent pixels among the 70 (the stages sharing a sheet); these 16 are the roots e_i - e_j, i in S, j outside: 4 x 4 : 16
+     5b products among those 16 movers : {1: 96, 0: 144}
+
+38 checks, 0 failed: []
+     6 grades of the proton / neutron roots on set E and on the other set E' (three-filler = +1, six-filler = +2) : ({1: 10}, {2: 10}, {2: 10}, {1: 10})

@@ -1,0 +1,71 @@
+
+=== 0. Check: the single wing's departure against P_eq reproduces run 2231 (CRY-2056)   [0.1s]
+0_eps_vs_Peq_by_gcd(l,30): {"1": [["86/1279", "1/14"]], "2": [["-29/224", "-4/49"]], "3": [["-109/1279", "-4/49"]], "5": [["-109/1279", "-4/49"]], "6": [["1/64", "1/14"]], "10": [["1/64", "1/14"]], "15": [["86/1279", "1/14"]], "30": [["33/32", "8/7"]]}
+0_day_mean_eps_vs_Peq (CRY-2056: 16/2623): "16/2623"
+0_raw_single_wing_rate_factor_day_mean (reading rate / unconditioned 112/240): ["29/28", 1.0357142857142858]
+0_raw_rate_factor_by_l: {"1": "15/14", "2": "45/49", "3": "45/49", "4": "45/49", "5": "45/49", "6": "15/14", "7": "15/14", "8": "45/49", "9": "45/49", "10": "15/14", "11": "15/14", "12": "15/14", "13": "15/14", "14": "45/49", "15": "15/14", "16": "45/49", "17": "15/14", "18": "15/14", "19": "15/14", "20": "15/14", "21": "45/49", "22": "45/49", "23": "15/14", "24": "15/14", "25": "45/49", "26": "45/49", "27": "45/49", "28": "45/49", "29": "15/14", "30": "15/7"}
+
+=== 1. Settings as root permutations   [0.8s]
+1_theta_fixing_reading_keeping_normaliser_elements_(k): [1, 7, 11, 13, 17, 19, 23, 29]
+1_C4_order_4_and_in_W(E8): true
+2_readable_fibre_sizes_|X_f|: [[[-2, 0], 1], [[-1, -5], 2], [[-1, -3], 6], [[-1, -1], 6], [[-1, 1], 9], [[-1, 3], 4], [[-1, 5], 1], [[0, -6], 1], [[0, -4], 6], [[0, -2], 14], [[0, 0], 12], [[0, 2], 14], [[0, 4], 6], [[0, 6], 1], [[1, -5], 1], [[1, -3], 4], [[1, -1], 9], [[1, 1], 6], [[1, 3], 6], [[1, 5], 2], [[2, 0], 1]]
+
+=== 3. M1: marks from the amplitude (run 2220), the hidden part gates the reading   [2.7s]
+3_M1_E_pooled_with_any_gates (symbolic, 3 flights): "-c"
+3_M1_P(x=+|a,b)_pooled: "1/2"
+3_M1_S_at_run2220_optimum (any gates, any reading of the turn): "2*sqrt(2)"
+3_M1(i)_day_mean_rate_factors (coinc, singlesA, singlesB) per pair, exact: {"a,b": ["841/784", "29/28", "29/28"], "a,b'": ["841/784", "29/28", "29/28"], "a',b": ["841/784", "29/28", "29/28"], "a',b'": ["841/784", "29/28", "29/28"]}
+3_M1(i)_coinc_factor_at_fixed_flights: distinct values (min, max), count: ["2025/2401", "225/49", 6]
+3_M1(i)_coinc_factor_by_(gcd lA, gcd lB) (exact): [[[1, 1], "225/196"], [[1, 2], "675/686"], [[1, 3], "675/686"], [[1, 5], "675/686"], [[1, 6], "225/196"], [[1, 10], "225/196"], [[1, 15], "225/196"], [[1, 30], "225/98"], [[2, 1], "675/686"], [[2, 2], "2025/2401"], [[2, 3], "2025/2401"], [[2, 5], "2025/2401"], [[2, 6], "675/686"], [[2, 10], "675/686"], [[2, 15], "675/686"], [[2, 30], "675/343"], [[3, 1], "675/686"], [[3, 2], "2025/2401"], [[3, 3], "2025/2401"], [[3, 5], "2025/2401"], [[3, 6], "675/686"], [[3, 10], "675/686"], [[3, 15], "675/686"], [[3, 30], "675/343"], [[5, 1], "675/686"], [[5, 2], "2025/2401"], [[5, 3], "2025/2401"], [[5, 5], "2025/2401"], [[5, 6], "675/686"], [[5, 10], "675/686"], [[5, 15], "675/686"], [[5, 30], "675/343"], [[6, 1], "225/196"], [[6, 2], "675/686"], [[6, 3], "675/686"], [[6, 5], "675/686"], [[6, 6], "225/196"], [[6, 10], "225/196"], [[6, 15], "225/196"], [[6, 30], "225/98"]]
+3_M1(i)_coinc_factor_day_mean (independent flights): ["841/784", 1.072704081632653]
+3_M1(i)_coinc_factor_day_mean_with_fixed_lB-lA = d (min, max over d): [1.0636193252811328, 1.1206268221574345, {"0": 1.12063, "1": 1.07768, "2": 1.0644, "3": 1.06362, "4": 1.0644, "5": 1.06674, "6": 1.07846, "7": 1.07768, "8": 1.0644, "9": 1.06362, "10": 1.07533, "11": 1.07768, "12": 1.07846, "13": 1.07768, "14": 1.0644, "15": 1.07143, "16": 1.0644, "17": 1.07768, "18": 1.07846, "19": 1.07768, "20": 1.07533, "21": 1.06362, "22": 1.0644, "23": 1.07768, "24": 1.07846, "25": 1.06674, "26": 1.0644, "27": 1.06362, "28": 1.0644, "29": 1.07768}]
+
+=== 3b. M1 rates under (ii): settings permute roots   [2.9s]
+3b_(ii-c)_centraliser_W^j: max coinc spread over setting pairs, day mean, 50 assignments: 0.0
+3b_(ii-c)_fixed_flights_(7,11): coinc factor by pair (equals flights shifted by j): [1.147959, 0.983965, 1.147959, 0.983965, 1.1479591836734695, 0.9839650145772595, 1.1479591836734695, 0.9839650145772595]
+3b_(ii-n)_theta-fixing_normaliser: max coinc spread over setting pairs, day mean, all 8^4: 0.0
+3b_(ii-4)_C4: singles factor of a wing turned by C4^j, day mean, j = 0..3: [1.035714, 0.994898, 1.035714, 1.035714]
+3b_(ii-4)_C4: max coinc spread over setting pairs (256 assignments): [0.082882, [0, 1, 0, 1]]
+3b_(ii-4)_C4: the 45-degree map (a, a', b, b') = (C4, C4^3, 1, C4^2): {"coinc_factor_by_pair": [1.03043, 1.03043, 1.072704, 1.072704], "coinc_spread_over_pairs": 0.042274, "singlesA_factor": {"a": 0.994898, "a'": 1.035714}, "singlesB_factor": {"b": 1.035714, "b'": 1.035714}, "singlesA_far_setting_dependence": 0.0}
+3b_(ii-g)_random_W(E8): singles factor range, coinc spread over pairs (median, max), far-setting dependence of singles: [0.94898, 1.07143, 0.050643, 0.140098, 0.0]
+3b_identity_singles_factor (i): day mean: {"a": 1.035714, "a'": 1.035714}
+
+=== 4. M2: the index-range joint rule on the hidden pair, tilted by the day law   [9.1s]
+4_day_law_TV_inside_class_pairs_(given both readings): 0.025151
+4_class_pair_weight_TV_(day vs equal): 0.062476
+4_TV_inside_class_pairs_at_fixed_flights: [[[1, 1], 0.7723], [[2, 3], 0.8471], [[5, 7], 0.7433], [[30, 30], 0.3803], [[6, 10], 0.6675], [[1, 2], 0.8269]]
+4_M2(i)_natural: {"S_eq": 2.8698979591836733, "S_day": 2.882956393020942, "dS": 0.013058433837268558, "dS_exact": "615/47096", "E_eq": [0.7222576530612245, 0.7222576530612245, 0.7222576530612245, -0.703125], "E_day": [0.7312722948870393, 0.7312722948870393, 0.7312722948870393, -0.6891395083598243], "sig_eq": [0.0, 0.0, 0.0, 0.0], "sig_day": [0.0, 0.0, 0.0, 0.0], "PxPy_day_(a,b)": [0.4966967167366352, 0.4966967167366352]}
+4_M2(i)_aligned_desc: {"S_eq": 2.8698979591836733, "S_day": 2.891935014195928, "dS": 0.022037055012254603, "dS_exact": "7265/329672", "E_eq": [0.7222576530612245, 0.7222576530612245, 0.7222576530612245, -0.703125], "E_day": [0.7311994952558907, 0.7311994952558907, 0.7311994952558907, -0.698336528428256], "sig_eq": [0.0, 0.0, 0.0, 0.0], "sig_day": [0.0, 0.01607658521196826, 0.0, 0.0], "PxPy_day_(a,b)": [0.5073497294280376, 0.508769322235434]}
+4_M2(i)_aligned_asc: {"S_eq": 2.8698979591836733, "S_day": 2.891935014195928, "dS": 0.022037055012254603, "dS_exact": "7265/329672", "E_eq": [0.7222576530612245, 0.7222576530612245, 0.7222576530612245, -0.703125], "E_day": [0.7311994952558907, 0.7311994952558907, 0.7311994952558907, -0.698336528428256], "sig_eq": [0.0, 0.0, 0.0, 0.0], "sig_day": [0.0, -0.01607658521196826, 0.0, 0.0], "PxPy_day_(a,b)": [0.48604370404523284, 0.4846241112378364]}
+4_M2(i)_class_reweighting_only: dS (finite-fibre rounding part): 0.00930790469180165
+4_M2(i)_random_orders_dS: mean, sd, min, max, mean|dS|: [0.011181295348103793, 0.015385733659384273, -0.027575893615472413, 0.03475272391953199, 0.015787934674464363]
+4_M2(i)_random_orders_max_signalling: mean, max: [0.0056365114416753615, 0.0207600281491907]
+4_M2(i)_natural_fixed_flights_dS: min, max, mean over 900 (= pooled? no: pooled weights by coincidences): [-0.7692035147392287, 0.6057964852607709, 0.011371094734190157]
+4_M2(i)_natural_fixed_flights_dS_at_(30,30),(1,1),(2,2),(6,6),(5,3): [0.02168, -0.30612, 0.36969, 0.27806, -0.42198]
+4_M2(i)_natural_fixed_lB-lA=d_dS: min, max: [-0.053408597481545694, 0.06909552379967199]
+
+=== 4b. M2 under (ii)   [11.6s]
+4b_M2_(ii-c) W^(3,7,0,11): {"S_eq": 2.869898, "S_day": 2.882956, "dS": 0.013058, "max_sig_day": 0.0, "max_sig_eq": 0.0}
+4b_M2_(ii-4) C4 45-degree map: {"S_eq": 2.869898, "S_day": 2.859927, "dS": -0.009971, "max_sig_day": 0.000363, "max_sig_eq": 0.0}
+4b_M2_(ii-n) k=1 on a only: {"S_eq": 2.869898, "S_day": 2.882956, "dS": 0.013058, "max_sig_day": 0.0, "max_sig_eq": 0.0}
+4b_M2_(ii-n) k=7 on a only: {"S_eq": 2.869898, "S_day": 2.882956, "dS": 0.013058, "max_sig_day": 0.0, "max_sig_eq": 0.0}
+4b_M2_(ii-n) k=11 on a only: {"S_eq": 2.869898, "S_day": 2.882956, "dS": 0.013058, "max_sig_day": 0.0, "max_sig_eq": 0.0}
+4b_M2_(ii-g) random 0: {"S_eq": 2.869898, "S_day": 2.823683, "dS": -0.046215, "max_sig_day": 0.000317, "max_sig_eq": 0.0}
+4b_M2_(ii-g) random 1: {"S_eq": 2.869898, "S_day": 2.861495, "dS": -0.008403, "max_sig_day": 0.000355, "max_sig_eq": 0.0}
+4b_M2_(ii-g) random 2: {"S_eq": 2.869898, "S_day": 2.849042, "dS": -0.020856, "max_sig_day": 0.001215, "max_sig_eq": 0.0}
+4b_M2_(ii-g) random 3: {"S_eq": 2.869898, "S_day": 2.895157, "dS": 0.025259, "max_sig_day": 0.000496, "max_sig_eq": 0.0}
+4b_M2_(ii-g) random 4: {"S_eq": 2.869898, "S_day": 2.863063, "dS": -0.006835, "max_sig_day": 0.000331, "max_sig_eq": 0.0}
+4b_M2_(ii-g) random 5: {"S_eq": 2.869898, "S_day": 2.913679, "dS": 0.043781, "max_sig_day": 0.000256, "max_sig_eq": 0.0}
+
+=== 5. Sorkin: three paths with flight times l + d_s   [11.7s]
+5_Sorkin_S1_offsets(0, 1, 2): kappa per l (min, max), kappa of the day-pooled counts: [0.0, 2.500348003583741e-16, 1.1085286715395893e-16]
+5_Sorkin_S2_offsets(0, 1, 2): kappa per l (min, max), kappa of the day-pooled counts: [-4.727678695891612e-16, 6.3340877226103e-16, 1.1170787507944037e-16]
+5_Sorkin_S3_offsets(0, 1, 2): kappa per l (min, max), kappa of the day-pooled counts: [-0.1467808897881314, 0.14088105662059525, -1.1085286715395893e-16]
+5_Sorkin_S1_offsets(0, 7, 13): kappa per l (min, max), kappa of the day-pooled counts: [0.0, 2.500348003583741e-16, 1.1085286715395893e-16]
+5_Sorkin_S2_offsets(0, 7, 13): kappa per l (min, max), kappa of the day-pooled counts: [-1.1792901662864816e-16, 3.8868126495063127e-16, 1.1163513752413447e-16]
+5_Sorkin_S3_offsets(0, 7, 13): kappa per l (min, max), kappa of the day-pooled counts: [-0.1467808897881314, 0.13853466054509736, 2.771321678848974e-16]
+5_Sorkin_S1_offsets(0, 3, 5): kappa per l (min, max), kappa of the day-pooled counts: [0.0, 2.500348003583741e-16, 1.1085286715395893e-16]
+5_Sorkin_S2_offsets(0, 3, 5): kappa per l (min, max), kappa of the day-pooled counts: [-2.2167010885416185e-16, 3.8868126495063127e-16, -5.597025531345302e-16]
+5_Sorkin_S3_offsets(0, 3, 5): kappa per l (min, max), kappa of the day-pooled counts: [-0.17901043592947422, 0.1736476061245501, 0.0]
+runtime_s: 11.7
+done

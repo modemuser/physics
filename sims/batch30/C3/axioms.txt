@@ -1,0 +1,6 @@
+'Physics.Attach.Batch30.TheMeanSquareIsOneHalf.mean_square_and_counted_shares' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheMeanSquareIsOneHalf.witness_mean_square_one_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

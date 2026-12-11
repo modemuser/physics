@@ -1,0 +1,41 @@
+fixed xyz                                     T=1 E2: o2=x**2 + y**2 + z**2, o3=-2*x*y*z, first=order 3: -2*x*y*z | zeros0 h1/h2=2/2 pi=2 | odd=1.44e+00 | band0=0.0e+00 bandθ=2.2e-16
+fixed yzx                                     T=1 E2: o2=x**2 + y**2 + z**2, o3=-2*x*y*z, first=order 3: -2*x*y*z | zeros0 h1/h2=2/2 pi=2 | odd=1.73e+00 | band0=0.0e+00 bandθ=4.4e-16
+fixed zxy                                     T=1 E2: o2=x**2 + y**2 + z**2, o3=-2*x*y*z, first=order 3: -2*x*y*z | zeros0 h1/h2=2/2 pi=2 | odd=1.82e+00 | band0=0.0e+00 bandθ=2.2e-16
+fixed zyx                                     T=1 E2: o2=x**2 + y**2 + z**2, o3=2*x*y*z, first=order 3: 2*x*y*z | zeros0 h1/h2=2/2 pi=2 | odd=1.62e+00 | band0=0.0e+00 bandθ=2.2e-16
+fixed yxz                                     T=1 E2: o2=x**2 + y**2 + z**2, o3=2*x*y*z, first=order 3: 2*x*y*z | zeros0 h1/h2=2/2 pi=2 | odd=1.65e+00 | band0=0.0e+00 bandθ=2.2e-16
+fixed xzy                                     T=1 E2: o2=x**2 + y**2 + z**2, o3=2*x*y*z, first=order 3: 2*x*y*z | zeros0 h1/h2=2/2 pi=2 | odd=1.63e+00 | band0=0.0e+00 bandθ=2.2e-16
+alt xyz/zyx                                   T=2 E2: o2=x**2 + y**2 + z**2, o3=0, first=order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3 | zeros0 h1/h2=8/8 pi=8 | odd=2.22e-16 | band0=2.2e-16 bandθ=6.2e-01
+alt xyz/yxz                                   T=2 E2: o2=x**2 + y**2 + z**2, o3=0, first=order 4: -(4*x**2*y**2 + x**2*z**2 + y**2*z**2)/3 | zeros0 h1/h2=4/4 pi=-1 | odd=2.22e-16 | band0=4.4e-16 bandθ=5.1e-01
+alt xyz/xzy                                   T=2 E2: o2=x**2 + y**2 + z**2, o3=0, first=order 4: -(x**2*y**2 + x**2*z**2 + 4*y**2*z**2)/3 | zeros0 h1/h2=4/4 pi=-1 | odd=1.67e-16 | band0=2.2e-16 bandθ=7.3e-01
+alt yzx/zyx                                   T=2 E2: o2=x**2 + y**2 + z**2, o3=0, first=order 4: -(x**2*y**2 + x**2*z**2 + 4*y**2*z**2)/3 | zeros0 h1/h2=4/4 pi=-1 | odd=2.22e-16 | band0=2.2e-16 bandθ=4.6e-01
+alt yzx/yxz                                   T=2 E2: o2=x**2 + y**2 + z**2, o3=0, first=order 4: -(x**2*y**2 + 4*x**2*z**2 + y**2*z**2)/3 | zeros0 h1/h2=4/4 pi=-1 | odd=2.22e-16 | band0=2.2e-16 bandθ=7.0e-01
+alt yzx/xzy                                   T=2 E2: o2=x**2 + y**2 + z**2, o3=0, first=order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3 | zeros0 h1/h2=8/8 pi=8 | odd=1.11e-16 | band0=2.2e-16 bandθ=7.7e-01
+alt zxy/zyx                                   T=2 E2: o2=x**2 + y**2 + z**2, o3=0, first=order 4: -(4*x**2*y**2 + x**2*z**2 + y**2*z**2)/3 | zeros0 h1/h2=4/4 pi=-1 | odd=1.11e-16 | band0=2.2e-16 bandθ=6.5e-01
+alt zxy/yxz                                   T=2 E2: o2=x**2 + y**2 + z**2, o3=0, first=order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3 | zeros0 h1/h2=8/8 pi=8 | odd=1.39e-16 | band0=2.2e-16 bandθ=7.3e-01
+alt zxy/xzy                                   T=2 E2: o2=x**2 + y**2 + z**2, o3=0, first=order 4: -(x**2*y**2 + 4*x**2*z**2 + y**2*z**2)/3 | zeros0 h1/h2=4/4 pi=-1 | odd=3.33e-16 | band0=2.2e-16 bandθ=3.8e-01
+alt xyz/yzx (both even)                       T=2 E2: o2=x**2 + y**2 + z**2, o3=-2*x*y*z, first=order 3: -2*x*y*z | zeros0 h1/h2=-1/-1 pi=-1 | odd=8.51e-01 | band0=2.2e-16 bandθ=6.6e-01
+alt zyx/xzy (both odd)                        T=2 E2: o2=x**2 + y**2 + z**2, o3=2*x*y*z, first=order 3: 2*x*y*z | zeros0 h1/h2=-1/-1 pi=-1 | odd=8.73e-01 | band0=2.2e-16 bandθ=6.4e-01
+screw of orders xyz,yzx,zxy                   T=3 E2: o2=x**2 + y**2 + z**2, o3=-2*x*y*z, first=order 3: -2*x*y*z | zeros0 h1/h2=18/22 pi=21 | odd=1.33e+00 | band0=9.8e-01 bandθ=1.9e+00
+screw of orders zyx,yxz,xzy                   T=3 E2: o2=x**2 + y**2 + z**2, o3=2*x*y*z, first=order 3: 2*x*y*z | zeros0 h1/h2=21/22 pi=22 | odd=1.37e+00 | band0=8.9e-01 bandθ=1.6e+00
+palindrome of palindromes xyz,zyx,zyx,xyz     T=4 E2: o2=x**2 + y**2 + z**2, o3=0, first=order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3 | zeros0 h1/h2=-1/-1 pi=24 | odd=4.44e-16 | band0=3.3e-16 bandθ=4.4e-16
+all six, lexicographic                        T=6 E2: o2=x**2 + y**2 + z**2, o3=0, first=order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3 | zeros0 h1/h2=117/111 pi=36 | odd=1.29e+00 | band0=8.4e-01 bandθ=1.2e+00
+all six, adjacent swaps (SJT)                 T=6 E2: o2=x**2 + y**2 + z**2, o3=0, first=order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3 | zeros0 h1/h2=-1/-1 pi=28 | odd=7.79e-01 | band0=8.6e-01 bandθ=1.3e+00
+all six, each cyclic order then its reverse   T=6 E2: o2=x**2 + y**2 + z**2, o3=0, first=order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3 | zeros0 h1/h2=28/28 pi=-1 | odd=1.39e+00 | band0=1.5e+00 bandθ=1.7e+00
+period-4 pairings with one band at theta=0.2: 16 of 36
+    ('xyz', 'xyz', 'zyx', 'zyx') (1, -1, 1, -1)
+    ('xyz', 'xyz', 'zyx', 'zyx') (-1, 1, -1, 1)
+    ('xyz', 'zyx', 'xyz', 'zyx') (1, 1, -1, -1)
+    ('xyz', 'zyx', 'xyz', 'zyx') (1, -1, -1, 1)
+    ('xyz', 'zyx', 'xyz', 'zyx') (-1, 1, 1, -1)
+    ('xyz', 'zyx', 'xyz', 'zyx') (-1, -1, 1, 1)
+    ('xyz', 'zyx', 'zyx', 'xyz') (1, -1, 1, -1)
+    ('xyz', 'zyx', 'zyx', 'xyz') (-1, 1, -1, 1)
+    ('zyx', 'xyz', 'xyz', 'zyx') (1, -1, 1, -1)
+    ('zyx', 'xyz', 'xyz', 'zyx') (-1, 1, -1, 1)
+    ('zyx', 'xyz', 'zyx', 'xyz') (1, 1, -1, -1)
+    ('zyx', 'xyz', 'zyx', 'xyz') (1, -1, -1, 1)
+    ('zyx', 'xyz', 'zyx', 'xyz') (-1, 1, 1, -1)
+    ('zyx', 'xyz', 'zyx', 'xyz') (-1, -1, 1, 1)
+    ('zyx', 'zyx', 'xyz', 'xyz') (1, -1, 1, -1)
+    ('zyx', 'zyx', 'xyz', 'xyz') (-1, 1, -1, 1)
+{"field_thirds_commute_max_commutator": 2.482534153247273e-16, "walk_thirds_commutator_xy_at_(0.4,0.3,0.2)": 0.23016197799353733} 0.9783694293195591

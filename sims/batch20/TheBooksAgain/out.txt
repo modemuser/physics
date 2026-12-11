@@ -1,0 +1,30 @@
+J7 TheBooksAgain (Merger 4 books: M_far, n_shell, B*n_full, and shell entanglement S_ent)
+================================================================================================
+  mode      sep    M_far   dM/M     n_full  n_shell   links    B*n_full   S(om=1)   S_shell    S_zone(0.5<=u<1)
+  pass_on  12.0    7.603  +0.000       86       74     152       2580     0.000      8.590      1420.626
+  pass_on   8.0    7.601  +0.000      283      184     320       8490     0.000     13.987      1493.863
+  pass_on   5.0    7.594  -0.001      543      250     424      16290     0.000     18.388      1460.347
+  pass_on   3.0    7.587  -0.002      541      250     400      16230     0.000      9.330      1443.509
+  pass_on   0.0    7.582  -0.002      537      254     248      16110     0.000      3.469      1474.982
+  clip     12.0    7.603  +0.000       86       74     152       2580     0.000      8.601      1420.815
+  clip      8.0    7.563  -0.005      194      146     232       5820     0.000     12.022      1449.122
+  clip      5.0    7.439  -0.021      261      150     320       7830     0.000     12.704      1268.978
+  clip      3.0    7.325  -0.036      247      142     240       7410     0.000     11.326      1077.982
+  clip      0.0    7.220  -0.050      259      146     168       7770     0.000     10.589       886.402
+  refuse   12.0    7.737  +0.018      258      178     344       7740     0.000      5.762      1621.660
+  refuse    8.0    7.655  +0.007      373      226     496      11190     0.000     12.543      1567.228
+  refuse    5.0    7.592  -0.001      499      246     248      14970     0.000     12.219      1425.629
+  refuse    3.0    7.538  -0.008      469      218     400      14070     0.000      3.281      1370.431
+  refuse    0.0    7.517  -0.011      459      224     512      13770     0.000      0.000      1324.215
+
+Continuum 4-book comparison for equal-mass merger (M1=M2=M):
+  Case A (0% loss, M_f = 2 M):
+    Area / Surface places (S ~ M^2): ratio = 2.000^2 / 2 = 2.0000 (+100% -> grows)
+    Shell entanglement S_ent ~ M^2:  ratio = 2.0000 (+100% -> tracks area book, zero un-writing!)
+    Interior bits B*n_full ~ M^3:    ratio = 2.000^3 / 2 = 4.0000 (+300% -> grows)
+    Linear active mass M_marks ~ M:  ratio = 1.0000 (0% change; static pass_on matches)
+  Case B (4.6% GW loss f_rad = 0.046, M_f = 1.908 M, from memory):
+    Area / Surface places:           ratio = 1.8202 (+82.0% -> grows)
+    Shell entanglement (J6+S6):      ratio = 1.8202 (+82.0% -> grows)
+    Interior bits (product H=0):     ratio = 3.4730 (+247.3% -> grows)
+    Linear active mass (marks fed):  ratio = 0.9540 (-4.6% -> ONLY book that shrinks; requires un-writing/radiating)

@@ -1,0 +1,3 @@
+'Physics.Attach.Batch25.FourSubframesAtNine.P3_order_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.FourSubframesAtNine.P3_fixes_72_and_copy4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.FourSubframesAtNine.P3_E9_fixes_frame' depends on axioms: [propext, Classical.choice, Quot.sound]

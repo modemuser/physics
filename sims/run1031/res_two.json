@@ -1,0 +1,815 @@
+{
+ "tally": {
+  "0_True": 1,
+  "2_True": 5,
+  "6_False": 16,
+  "8_False": 53,
+  "6_True": 13,
+  "12_False": 196,
+  "4_True": 10,
+  "10_False": 108,
+  "14_False": 358,
+  "4_False": 2,
+  "8_True": 11,
+  "16_False": 505,
+  "18_False": 741,
+  "20_False": 885,
+  "22_False": 706,
+  "24_False": 403,
+  "10_True": 8,
+  "26_False": 75
+ },
+ "alike": {
+  "2": [
+   {
+    "speeds": [
+     0.577,
+     0.577
+    ],
+    "content": {
+     "a direction": 1.0,
+     "one number": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     1.0,
+     1.0
+    ],
+    "content": {
+     "all three directions": 1.0,
+     "two directions": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.667,
+     0.667
+    ],
+    "content": {
+     "a direction": 1.0,
+     "one number": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.745,
+     0.745
+    ],
+    "content": {
+     "a direction": 1.0,
+     "one number": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.816,
+     0.816
+    ],
+    "content": {
+     "a direction": 1.0,
+     "one number": 1.0
+    },
+    "rules": 1
+   }
+  ],
+  "4": [
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 1.0,
+     "all three directions": 1.0,
+     "one number": 1.0,
+     "two directions": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.333,
+     0.333,
+     0.816,
+     0.816
+    ],
+    "content": {
+     "a direction": 2.0,
+     "one number": 2.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.667,
+     0.667,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 1.0,
+     "all three directions": 1.0,
+     "one number": 1.0,
+     "two directions": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.745,
+     0.745
+    ],
+    "content": {
+     "a direction": 2.0,
+     "one number": 2.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.745,
+     0.745,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 1.0,
+     "all three directions": 1.0,
+     "one number": 1.0,
+     "two directions": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.425,
+     0.425,
+     0.905,
+     0.905
+    ],
+    "content": {
+     "a direction": 2.0,
+     "one number": 2.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.943,
+     0.943
+    ],
+    "content": {
+     "a direction": 2.0,
+     "one number": 2.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.667,
+     0.667,
+     0.816,
+     0.816
+    ],
+    "content": {
+     "a direction": 2.0,
+     "one number": 2.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.816,
+     0.816,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 1.0,
+     "all three directions": 1.0,
+     "one number": 1.0,
+     "two directions": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.816,
+     0.816
+    ],
+    "content": {
+     "a direction": 2.0,
+     "one number": 2.0
+    },
+    "rules": 1
+   }
+  ],
+  "6": [
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 3.0,
+     "diagonal parts": 1.14,
+     "one number": 0.56,
+     "two directions": 1.31
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.816,
+     0.816
+    ],
+    "content": {
+     "a direction": 3.0,
+     "diagonal parts": 1.19,
+     "one number": 0.33,
+     "two directions": 1.48
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.333,
+     0.333,
+     0.816,
+     0.816,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 2.0,
+     "all three directions": 1.0,
+     "one number": 2.0,
+     "two directions": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.745,
+     0.745,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 2.0,
+     "all three directions": 1.0,
+     "one number": 2.0,
+     "two directions": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.147,
+     0.147,
+     0.655,
+     0.655,
+     0.939,
+     0.939
+    ],
+    "content": {
+     "a direction": 3.0,
+     "one number": 3.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.425,
+     0.425,
+     0.905,
+     0.905,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 2.0,
+     "all three directions": 1.0,
+     "one number": 2.0,
+     "two directions": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.816,
+     0.816,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 3.0,
+     "one number": 3.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.344,
+     0.344,
+     0.755,
+     0.755,
+     0.989,
+     0.989
+    ],
+    "content": {
+     "a direction": 3.0,
+     "one number": 3.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.943,
+     0.943,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 2.0,
+     "all three directions": 1.0,
+     "one number": 2.0,
+     "two directions": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.943,
+     0.943
+    ],
+    "content": {
+     "a direction": 3.0,
+     "one number": 3.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.667,
+     0.667,
+     0.816,
+     0.816,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 2.0,
+     "all three directions": 1.0,
+     "one number": 2.0,
+     "two directions": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.333,
+     0.333,
+     0.816,
+     0.816,
+     0.816,
+     0.816
+    ],
+    "content": {
+     "a direction": 3.0,
+     "one number": 3.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.816,
+     0.816,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 2.0,
+     "all three directions": 1.0,
+     "one number": 2.0,
+     "two directions": 1.0
+    },
+    "rules": 1
+   }
+  ],
+  "8": [
+   {
+    "speeds": [
+     0.471,
+     0.471,
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.882,
+     0.882
+    ],
+    "content": {
+     "a direction": 4.0,
+     "diagonal parts": 1.17,
+     "one number": 1.43,
+     "two directions": 1.41
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.471,
+     0.471,
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.667,
+     0.667
+    ],
+    "content": {
+     "a direction": 4.0,
+     "diagonal parts": 1.26,
+     "one number": 1.0,
+     "two directions": 1.74
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.745,
+     0.745,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 4.0,
+     "diagonal parts": 1.14,
+     "one number": 1.56,
+     "two directions": 1.31
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.745,
+     0.745,
+     0.816,
+     0.816
+    ],
+    "content": {
+     "a direction": 4.0,
+     "diagonal parts": 1.19,
+     "one number": 1.33,
+     "two directions": 1.48
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.147,
+     0.147,
+     0.655,
+     0.655,
+     0.939,
+     0.939,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 3.0,
+     "all three directions": 1.0,
+     "one number": 3.0,
+     "two directions": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.816,
+     0.816,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 3.0,
+     "all three directions": 1.0,
+     "one number": 3.0,
+     "two directions": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.344,
+     0.344,
+     0.755,
+     0.755,
+     0.989,
+     0.989,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 3.0,
+     "all three directions": 1.0,
+     "one number": 3.0,
+     "two directions": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.943,
+     0.943,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 3.0,
+     "all three directions": 1.0,
+     "one number": 3.0,
+     "two directions": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.333,
+     0.333,
+     0.816,
+     0.816,
+     0.816,
+     0.816,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 3.0,
+     "all three directions": 1.0,
+     "one number": 3.0,
+     "two directions": 1.0
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.816,
+     0.816,
+     0.816,
+     0.816
+    ],
+    "content": {
+     "a direction": 4.0,
+     "diagonal parts": 1.19,
+     "one number": 1.33,
+     "two directions": 1.48
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.816,
+     0.816,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 4.0,
+     "diagonal parts": 1.14,
+     "one number": 1.56,
+     "two directions": 1.31
+    },
+    "rules": 1
+   }
+  ],
+  "10": [
+   {
+    "speeds": [
+     0.182,
+     0.182,
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.863,
+     0.863,
+     0.882,
+     0.882
+    ],
+    "content": {
+     "a direction": 5.0,
+     "diagonal parts": 1.17,
+     "one number": 2.43,
+     "two directions": 1.41
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.182,
+     0.182,
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.667,
+     0.667,
+     0.863,
+     0.863
+    ],
+    "content": {
+     "a direction": 5.0,
+     "diagonal parts": 1.26,
+     "one number": 2.0,
+     "two directions": 1.74
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.667,
+     0.667,
+     0.702,
+     0.702,
+     0.975,
+     0.975
+    ],
+    "content": {
+     "a direction": 5.0,
+     "diagonal parts": 1.26,
+     "one number": 2.0,
+     "two directions": 1.74
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.702,
+     0.702,
+     0.882,
+     0.882,
+     0.975,
+     0.975
+    ],
+    "content": {
+     "a direction": 5.0,
+     "diagonal parts": 1.17,
+     "one number": 2.43,
+     "two directions": 1.41
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.816,
+     0.816,
+     0.943,
+     0.943
+    ],
+    "content": {
+     "a direction": 5.0,
+     "diagonal parts": 1.19,
+     "one number": 2.33,
+     "two directions": 1.48
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.943,
+     0.943,
+     1.0,
+     1.0
+    ],
+    "content": {
+     "a direction": 5.0,
+     "diagonal parts": 1.14,
+     "one number": 2.56,
+     "two directions": 1.31
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.471,
+     0.471,
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.667,
+     0.667,
+     0.816,
+     0.816
+    ],
+    "content": {
+     "a direction": 5.0,
+     "diagonal parts": 1.26,
+     "one number": 2.0,
+     "two directions": 1.74
+    },
+    "rules": 1
+   },
+   {
+    "speeds": [
+     0.471,
+     0.471,
+     0.577,
+     0.577,
+     0.577,
+     0.577,
+     0.816,
+     0.816,
+     0.882,
+     0.882
+    ],
+    "content": {
+     "a direction": 5.0,
+     "diagonal parts": 1.17,
+     "one number": 2.43,
+     "two directions": 1.41
+    },
+    "rules": 1
+   }
+  ]
+ }
+}

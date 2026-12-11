@@ -1,0 +1,13 @@
+400 starts; lowest chi^2 (12 residuals in tolerances): [np.float64(218.388), np.float64(218.497), np.float64(219.139), np.float64(219.293), np.float64(219.922), np.float64(220.279), np.float64(220.279), np.float64(220.279), np.float64(220.279), np.float64(220.279)]
+  chi^2 218.4: m_u/m_t 1.376e-05 m_c/m_t 0.007394 m_d/m_b 0.001115 m_s/m_b 0.02229 | |V| 0.2250 0.0410 0.00370 J +3.004e-05; PMNS 0.3099 0.9933 0.02204; splitting ratio 0.0296; residuals [ 0.000e+00 -2.000e-02  0.000e+00  1.000e-02 -0.000e+00  4.000e-02
+ -2.000e-02  3.000e-02 -0.000e+00  1.478e+01  6.000e-02  0.000e+00]
+     moduli spread up 0.086 down 0.129, relative phase spread 0.108; electron Q 0.66666667, ratio errors [0. 0.]; neutrino masses/m3 [0.3922 0.4229 1.    ]
+  chi^2 218.5: m_u/m_t 1.374e-05 m_c/m_t 0.007392 m_d/m_b 0.001115 m_s/m_b 0.0223 | |V| 0.2250 0.0411 0.00370 J -2.998e-05; PMNS 0.3101 0.9934 0.02204; splitting ratio 0.0296; residuals [-0.000e+00 -2.000e-02  0.000e+00  1.000e-02  0.000e+00  6.000e-02
+  2.000e-02 -1.000e-02  1.000e-02  1.478e+01  6.000e-02  0.000e+00]
+     moduli spread up 0.094 down 0.127, relative phase spread 0.108; electron Q 0.66666667, ratio errors [0. 0.]; neutrino masses/m3 [0.1257 0.212  1.    ]
+  chi^2 219.1: m_u/m_t 1.373e-05 m_c/m_t 0.007388 m_d/m_b 0.001116 m_s/m_b 0.02233 | |V| 0.2250 0.0411 0.00371 J +2.994e-05; PMNS 0.3101 0.9943 0.02204; splitting ratio 0.0296; residuals [-1.00e-02 -3.00e-02  1.00e-02  3.00e-02  1.00e-02  4.00e-02  3.00e-02
+ -4.00e-02  0.00e+00  1.48e+01  7.00e-02  0.00e+00]
+     moduli spread up 0.079 down 0.126, relative phase spread 0.095; electron Q 0.66666667, ratio errors [0. 0.]; neutrino masses/m3 [0.1404 0.2207 1.    ]
+  chi^2 219.3: m_u/m_t 1.381e-05 m_c/m_t 0.007445 m_d/m_b 0.001125 m_s/m_b 0.0218 | |V| 0.2250 0.0411 0.00371 J +2.995e-05; PMNS 0.3101 0.9944 0.02203; splitting ratio 0.0296; residuals [ 2.000e-02  1.200e-01  9.000e-02 -2.700e-01  2.000e-02  4.000e-02
+  6.000e-02 -3.000e-02  1.000e-02  1.481e+01  5.000e-02 -0.000e+00]
+     moduli spread up 0.118 down 0.104, relative phase spread 0.092; electron Q 0.66666667, ratio errors [0. 0.]; neutrino masses/m3 [0.1073 0.2019 1.    ]

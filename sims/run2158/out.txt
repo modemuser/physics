@@ -1,0 +1,311 @@
+
+==============================================================================================================
+0. THE TABLE
+==============================================================================================================
+rows in file 3386; Extraction_date values ['2023-10-18']
+measured bindings used (Z >= 2, N >= 2, me_systematics != Y): 2540; of them A >= 16, Z, N >= 8: 2457
+largest N 160, largest Z 110, largest A 270; with N > 126: 333
+error of the binding of a nucleus (unc_ba x A), MeV: median 0.0061, mean 0.0247, max 0.838; over 0.1 MeV: 132, over 0.5 MeV: 13
+the loader's rounding to 1 keV a nucleon, MeV: mean size 0.0325, max 0.125
+
+==============================================================================================================
+1. REPRODUCTION (nucleus.py as it is)
+==============================================================================================================
+whole table: mean miss 1.687 MeV, rms 2.213, signed -0.059, n = 2540      [write-up: 1.69 over 2540]
+the wave by size, signed (+ = ours holds too much)                        [write-up: -0.10, +1.09, -1.30, -0.70, +1.90]
+   A   4- 15: signed +0.55  mean miss 1.64  rms 1.98  n = 56
+   A  16- 59: signed -0.10  mean miss 2.13  rms 2.76  n = 362
+   A  60- 99: signed +1.09  mean miss 1.88  rms 2.35  n = 414
+   A 100-149: signed -1.30  mean miss 1.82  rms 2.34  n = 628
+   A 150-208: signed -0.70  mean miss 0.94  rms 1.26  n = 704
+   A 209-400: signed +1.90  mean miss 2.23  rms 2.65  n = 376
+PAIR, UNIT read again by least squares on the 2457: 5.2799, 1.0309    [module: 5.28, 1.0309]
+
+neutron shell gaps 2B(N) - B(N-2) - B(N+2)        [write-up: 2047 gaps, correlation 0.78, mean miss 0.58]
+every measured triple, no lower size: n = 2081, correlation 0.819, mean miss 0.623
+measured                           n = 2047  correlation 1.000  mean miss 0.000 MeV | 8: 10.2 14: 5.2 20: 4.4 28: 5.2 50: 4.7 82: 4.5 126: 3.6 elsewhere: 1.2
+ours                               n = 2047  correlation 0.780  mean miss 0.582 MeV | 8: 10.6 14: 7.7 20: 7.0 28: 6.1 50: 2.6 82: 2.4 126: 3.3 elsewhere: 1.2
+   [write-up, measured / ours: 8: 8.6/9.7  14: 5.2/7.7  20: 4.4/7.0  28: 5.2/6.1  50: 4.7/2.6  82: 4.5/2.4  126: 3.6/3.3  elsewhere 0.9/1.1]
+
+==============================================================================================================
+3. THE YARDSTICK: the textbook semi-empirical mass formula on the same table
+==============================================================================================================
+textbook, five terms, Coulomb Z(Z-1), fitted on all 2540:
+    volume 15.2899, surface 16.4696, Coulomb 0.6870, asymmetry 22.1964, pairing 12.5896   MeV
+textbook, five terms, Coulomb Z(Z-1), fitted on the 2457:
+    volume 15.5657, surface 17.3407, Coulomb 0.7052, asymmetry 22.8796, pairing 12.4236   MeV
+textbook, five terms, Coulomb Z^2, fitted on all 2540:
+    volume 15.2674, surface 16.0870, Coulomb 0.6853, asymmetry 22.3386, pairing 12.6545   MeV
+textbook, five terms, Coulomb Z^2, fitted on the 2457:
+    volume 15.5415, surface 16.9445, Coulomb 0.7033, asymmetry 23.0218, pairing 12.5049   MeV
+five terms + a1 F + a2 F^2, F = nucleons to the nearest closure, both kinds: 15.3061, 16.2248, 0.6901, 22.3610, 12.3097, -0.5324, 0.0074
+five terms + w x our (layers + inner): 15.1900, 15.7759, 0.6797, 22.1091, 11.8096, 0.3400     [our own weight: UNIT/4 = 0.2577]
+
+model                                                                                        fitted   mean   rms   A>=16
+OURS (nucleus.py): 2 fitted on the 2457, see the ledger for what else                           2   1.687  2.213  1.689
+textbook, five terms, Coulomb Z(Z-1), fitted on all 2540                                        5   2.506  3.537  2.441
+textbook, five terms, Coulomb Z(Z-1), fitted on the 2457                                        5   2.465  3.643  2.369
+textbook, five terms, Coulomb Z^2, fitted on all 2540                                           5   2.494  3.521  2.427
+textbook, five terms, Coulomb Z^2, fitted on the 2457                                           5   2.457  3.627  2.358
+textbook + shell (valence counts F, F^2 to nearest of 2,8,20,28,50,82,126,184), all 2540        7   2.011  2.970  1.933
+textbook + shell (valence counts), fitted on the 2457                                           7   1.937  3.148  1.814
+textbook + OUR open-layer count (layers + inner, our closures), one weight, all 2540            6   1.914  2.687  1.835
+textbook + OUR open-layer count without inner, one weight, all 2540                             6   2.025  2.936  1.942
+textbook + our layers + our odd term, all 2540                                                  7   1.912  2.685  1.832
+
+ours without the rule that no nucleon is held at a loss: mean 1.850; A >= 16: 1.785
+
+where each wins: mean miss, MeV (ours | five terms | five + valence shell (7) | five + our layers (6))
+   A 4-15                                                     n =   56   1.64 | 5.41 | 5.49 | 5.43    best: ours
+   A 16-39                                                    n =  183   2.43 | 3.99 | 3.93 | 3.77    best: ours
+   A 40-99                                                    n =  593   1.86 | 2.54 | 2.23 | 2.02    best: ours
+   A 100-149                                                  n =  628   1.82 | 2.36 | 1.25 | 1.37    best: five+valence
+   A 150-208                                                  n =  704   0.94 | 1.45 | 1.53 | 1.42    best: ours
+   A 209 up                                                   n =  376   2.23 | 3.51 | 2.39 | 2.16    best: five+our layers
+   N > 126                                                    n =  333   2.44 | 3.56 | 2.63 | 2.25    best: five+our layers
+   N or Z within 1 of 8, 20                                   n =  165   2.24 | 3.99 | 4.68 | 4.29    best: ours
+   N or Z within 1 of 28                                      n =  104   1.28 | 1.83 | 2.50 | 1.80    best: ours
+   N or Z within 1 of 50                                      n =  160   2.38 | 3.52 | 1.67 | 1.67    best: five+valence
+   N or Z within 1 of 82                                      n =  175   2.22 | 4.17 | 2.17 | 2.39    best: five+valence
+   N within 1 of 126                                          n =   40   1.03 | 5.21 | 1.49 | 2.08    best: ours
+   far from every closure (4 or more, both kinds), A >= 40    n = 1254   1.50 | 1.90 | 1.62 | 1.51    best: ours
+   N = Z, A >= 16                                             n =   35   1.75 | 2.61 | 2.26 | 1.89    best: ours
+
+by name, formula - measured, MeV (ours | five | five + valence | five + our layers):
+   helium-4     measured     28.30     +0.00 |   -3.21 |   -2.67 |   -2.24
+   beryllium-8  measured     56.50     -2.87 |   +0.27 |   -0.75 |   +0.66
+   carbon-12    measured     92.16     -2.24 |   -0.38 |   -1.03 |   +1.93
+   oxygen-16    measured    127.62     +1.63 |   +0.33 |   +2.00 |   +3.10
+   calcium-40   measured    342.04     -1.14 |   +2.58 |   +5.71 |   +7.39
+   calcium-48   measured    416.02     +3.69 |   +0.76 |   +4.19 |   +5.89
+   nickel-56    measured    484.01     +0.15 |   -2.92 |   +0.93 |   +2.98
+   iron-56      measured    492.24     +0.72 |   +1.54 |   +3.42 |   +1.98
+   nickel-62    measured    545.29     +1.66 |   +2.17 |   +3.37 |   +2.26
+   nickel-78    not a measured binding in the file
+   tin-100      measured    825.20     -6.78 |  -12.42 |   -7.15 |   -3.68
+   tin-132      measured   1102.86     -6.38 |  -13.25 |   -7.52 |   -4.32
+   lead-208     measured   1636.34     +0.25 |  -10.12 |   -3.09 |   +2.42
+   uranium-238  measured   1801.66     +2.50 |   +5.53 |   +3.35 |   +1.99
+
+the same shell-gap measure for the yardsticks:
+five terms (no closures at all)    n = 2047  correlation 0.730  mean miss 0.653 MeV | 8: 11.8 14: 4.9 20: 3.8 28: 2.8 50: 1.5 82: 0.9 126: 0.6 elsewhere: 1.4
+five + valence shell               n = 2047  correlation 0.803  mean miss 0.565 MeV | 8: 13.9 14: 3.3 20: 5.8 28: 4.8 50: 3.2 82: 2.5 126: 2.4 elsewhere: 1.3
+five + our layers                  n = 2047  correlation 0.800  mean miss 0.556 MeV | 8: 14.3 14: 10.2 20: 9.2 28: 7.3 50: 2.9 82: 2.8 126: 4.2 elsewhere: 1.2
+with the smooth part (the five terms' own gap) taken off both: correlation of measured with ours 0.544, with five + valence 0.469
+at the seven closures only (n = 89): correlation measured with ours 0.543, mean miss 2.12; away from them (n = 1958): 0.762, 0.51; five terms away from them: 0.770, 0.56
+
+==============================================================================================================
+2. THE LEDGER: what the table would take if the put-in numbers were free
+==============================================================================================================
+as it is, before the rule, on the 2457: mean miss 1.713
+all seven weights free (least squares on the 2457): mean miss 1.661
+   pair                   as it is    5.2800   free    5.3218   ratio  1.008
+   constant (pair x -1)   as it is   -5.2800   free   -5.4015   ratio  1.023
+   push                   as it is    1.0309   free    1.0375   ratio  1.006
+   layers                 as it is    0.2577   free    0.2996   ratio  1.163
+   inner                  as it is    0.2577   free    0.2428   ratio  0.942
+   odd                    as it is    1.0309   free    0.9928   ratio  0.963
+   bit of kind            as it is   30.8312   free   31.2360   ratio  1.013
+one at a time (the other put-ins kept; PAIR and UNIT read again), mean miss on the 2457 before the rule:
+   pairs left out   free:   0.8797 pairs left out (put in: 1)       mean miss 1.705
+   layers           free:   0.2572 counts a seat (put in: 1/4)      mean miss 1.715
+   inner            free:   0.2273 counts a seat (put in: 1/4)      mean miss 1.714
+   odd              free:   0.8598 counts (put in: 1)               mean miss 1.708
+   bit of kind      free:  31.1232 MeV a bit (put in: 30.831)       mean miss 1.659
+inner's range (a kind between 8 and X pays double), PAIR and UNIT read again, whole table with the rule:
+   between  8 and   8: mean miss 1.816   (PAIR 5.272, UNIT 1.0286)   <- no inner at all
+   between  8 and  20: mean miss 1.770   (PAIR 5.274, UNIT 1.0294)
+   between  8 and  28: mean miss 1.686   (PAIR 5.280, UNIT 1.0309)   <- nucleus.py
+   between  8 and  50: mean miss 2.231   (PAIR 5.349, UNIT 1.0491)
+   between  2 and  28: mean miss 1.687   (PAIR 5.280, UNIT 1.0309)
+   between  0 and  28: mean miss 1.687   (PAIR 5.280, UNIT 1.0309)
+   between  8 and  82: mean miss 4.126   (PAIR 5.453, UNIT 1.0722)
+   between  0 and 400: mean miss 3.464   (PAIR 5.383, UNIT 1.0380)
+closures taken out one at a time (PAIR, UNIT read again; whole table with the rule):
+   without None : mean miss 1.686
+   without 6    : mean miss 1.683
+   without 8    : mean miss 1.684
+   without 14   : mean miss 1.780
+   without 20   : mean miss 1.877
+   without 28   : mean miss 1.940
+   without 50   : mean miss 3.321
+   without 82   : mean miss 4.051
+   without 126  : mean miss 2.913
+other lists (PAIR, UNIT read again):
+   the textbook's list 2, 8, 20, 28, 50, 82, 126, 184              : mean miss 1.779
+   the series alone 2, 6, 14, 28, 50, 82, 126, 184 (no 8, no 20)   : mean miss 1.878
+   doubled tetrahedra alone 2, 8, 20, 40, 70, 112, 168             : mean miss 2.821
+   no closures at all                                              : mean miss 6.352
+the two fitted numbers read from a part, scored on the rest (before the rule):
+   read from both counts even   (n = 642): PAIR 5.272, UNIT 1.0287; mean miss there 1.769, on the rest 1.690
+   read from A < 100            (n = 749): PAIR 5.298, UNIT 1.0424; mean miss there 1.921, on the rest 3.993
+   read from A >= 100           (n = 1708): PAIR 5.287, UNIT 1.0326; mean miss there 1.568, on the rest 2.043
+   read from random half        (n = 1223): PAIR 5.281, UNIT 1.0311; mean miss there 1.758, on the rest 1.668
+
+==============================================================================================================
+4. WHAT IS OURS: fit-free tests against the measured table
+==============================================================================================================
+(a) the size of the (N - Z)^2 / A term. Ours, to second order: BIT (N-Z)^2 / (2 ln 2 A) = 10 B(d) (N-Z)^2 / A = 22.24 MeV.
+    The textbook fit reads 22.20 (all 2540), 22.88 (the 2457); Z^2 Coulomb: 22.34. Ratio ours / fitted: 1.002
+    Limit of the test: with a surface part (N-Z)^2 / A^(4/3) added, the fitted coefficient becomes 27.46 (surface part 25.12); mean miss 2.092
+(a') the unshared square c (N-Z)^2 / 2 beside the textbook's five: c = +0.02642 MeV, mean miss 2.087 (five alone 2.506). [write-up, beside ours: c = 0.0026, 1.73]
+
+(b) nickel-56 as the limit: the measured line N = Z, both even (whole fours)
+    u   nucleus   B/A      B - u B(He-4)   last four worth less its unit   P(u)-1   ours: B - measured
+     1   Z = N =  2  7.0740        0.00                                     -1.0    +0.00
+     2   Z = N =  4  7.0620       -0.10           -0.10                      0.0    -2.87
+     3   Z = N =  6  7.6800        7.27            7.37                      2.0    -2.24
+     4   Z = N =  8  7.9760       14.43            7.16                      5.0    +1.63
+     5   Z = N = 10  8.0320       19.16            4.73                      7.0    -2.84
+     6   Z = N = 12  8.2610       28.49            9.33                     11.0    +1.57
+     7   Z = N = 14  8.4480       38.47            9.98                     14.0    +3.29
+     8   Z = N = 16  8.4930       45.41            6.94                     17.0    -1.29
+     9   Z = N = 18  8.5200       52.06            6.65                     20.0    -2.63
+    10   Z = N = 20  8.5510       59.08            7.02                     23.0    -1.14
+    11   Z = N = 22  8.5340       64.24            5.16                     27.6    +1.20
+    12   Z = N = 24  8.5720       71.90            7.66                     31.3    -1.03
+    13   Z = N = 26  8.6100       79.87            7.97                     35.0    -2.19
+    14   Z = N = 28  8.6430       87.86            7.99                     38.8    +0.15   <- top of B/A on the line
+    15   Z = N = 30  8.5830       90.54            2.68                     42.7    -0.69
+    16   Z = N = 32  8.5290       93.12            2.58                     46.6    -0.62
+    17   Z = N = 34  8.4770       95.40            2.28                     50.6    +0.24
+    18   Z = N = 36  8.4290       97.56            2.16                     54.6    +1.50
+    19   Z = N = 38  8.3940      100.32            2.76                     58.7    +1.80
+    23   Z = N = 46  8.2760      110.58           10.26                     75.2    -3.27
+    25   Z = N = 50  8.2520      117.80            7.22                     83.7    -6.78
+    26   Z = N = 52  8.1570      112.63           -5.17                     88.0    -4.34
+    27   Z = N = 54  8.0750      108.11           -4.52                     92.3    -4.04
+    last four worth less its unit, u = 12..18: measured 7.7 8.0 8.0 2.7 2.6 2.3 2.2
+                                              ours     5.4 6.8 10.3 1.8 2.6 3.1 3.4
+                                              five     6.1 5.6 5.1 4.5 4.0 3.5 2.9
+                                              five + valence shell 4.5 7.5 7.2 2.7 2.4 2.1 1.8
+    top of B/A on N = Z: Z = 28 (u = 14); the measured line ends at Z = 54 in this file
+    top of B/A on the whole table: Z = 28, N = 34: 8.7950; ours puts it at Z = 28, N = 34: 8.8218; five terms at Z = 26, N = 32: 8.8370
+    measured excess B - u B(He-4) for u = 2..14 as k x P(u) - 1    : k =  2.378 MeV, rms left   3.45 MeV
+    measured excess B - u B(He-4) for u = 2..14 as k x P(u)        : k =  2.292 MeV, rms left   2.76 MeV
+    measured excess B - u B(He-4) for u = 2..14 as k x u - 1       : k =  6.481 MeV, rms left   3.73 MeV
+    measured excess B - u B(He-4) for u = 2..14 as k x u (u-1) / 2 : k =  1.119 MeV, rms left   9.51 MeV
+    beryllium-8: measured B - 2 B(He-4) = -0.096 MeV (file value -0.0925); ours -2.969
+
+(c) which neutron and proton numbers show a gap in the measured table (mean of 2B(n) - B(n-2) - B(n+2), both counts even)
+    neutrons up to 40, largest first: 6: 9.6 (4)  8: 8.3 (4)  4: 7.9 (3)  14: 5.4 (6)  16: 5.3 (6)  28: 5.1 (6)  20: 4.3 (6)  12: 4.0 (5)  10: 3.9 (5)
+      in order: 4:7.9 6:9.6 8:8.3 10:3.9 12:4.0 14:5.4 16:5.3 18:3.3 20:4.3 22:2.0 24:2.2 26:2.4 28:5.1 30:2.6 32:2.4 34:2.0 36:1.4 38:1.4 40:1.4
+      above 40, largest first: 50: 4.5 (9)  82: 4.5 (11)  126: 3.6 (6)  56: 1.3 (10)  152: 1.2 (4)  52: 1.2 (10)  42: 1.1 (6)  54: 1.1 (10)
+    protons  up to 40, largest first: 6: 12.7 (5)  8: 12.2 (6)  4: 8.2 (4)  14: 7.9 (7)  28: 6.8 (7)  16: 6.8 (7)  12: 6.4 (6)  20: 6.2 (7)  10: 5.3 (6)
+      in order: 4:8.2 6:12.7 8:12.2 10:5.3 12:6.4 14:7.9 16:6.8 18:5.2 20:6.2 22:3.0 24:3.9 26:4.0 28:6.8 30:3.6 32:3.4 34:3.0 36:2.8 38:3.3 40:2.9
+      above 40, largest first: 50: 6.0 (17)  82: 3.7 (14)  44: 2.6 (12)  46: 2.5 (12)  48: 2.5 (14)  42: 2.4 (10)  80: 2.4 (15)  54: 2.3 (14)
+
+(d) the series: 2 [C(m,3) + m - 1] for m = 2..10 = 2, 6, 14, 28, 50, 82, 126, 184, 258
+    (n^3 + 5n)/3 for n = 1..9                 = 2, 6, 14, 28, 50, 82, 126, 184, 258   (identical with m = n + 1)
+    doubled tetrahedral numbers n(n+1)(n+2)/3  = 2, 8, 20, 40, 70, 112, 168, 240
+    closure(n) = doubled tetrahedron(n-1) + 2n: 0+2, 2+4, 8+6, 20+8, 40+10, 70+12, 112+14, 168+16
+
+==============================================================================================================
+5. THE LAYER AFTER 126: what the measured nuclei past 126 neutrons say
+==============================================================================================================
+measured nuclei with N > 126: 333; N from 127 to 160, Z from 80 to 110; median error of their bindings 0.008 MeV, max 0.200
+N of the heaviest measured: N 150: 9, N 151: 8, N 152: 10, N 153: 9, N 154: 11, N 155: 7, N 156: 6, N 157: 6, N 158: 1, N 159: 1, N 160: 1
+
+end of the neutron layer after 126 (the proton layer after 82 kept ending at 126), PAIR and UNIT read again each time:
+   end      all: mean   past 126: mean  signed   rms    N 127-140  141-150  151-160 (mean miss)   PAIR    UNIT
+     164   1.907       3.198       +3.103   3.634     3.32     3.58     2.19                5.285  1.0330
+     168   1.848       2.985       +2.871   3.392     3.22     3.14     2.04                5.284  1.0326
+     172   1.795       2.803       +2.651   3.191     3.16     2.75     1.89                5.283  1.0322
+     176   1.751       2.655       +2.447   3.029     3.11     2.43     1.76                5.282  1.0317
+     180   1.715       2.538       +2.260   2.904     3.08     2.16     1.66                5.281  1.0313
+     184   1.686       2.451       +2.088   2.812     3.06     1.96     1.58                5.280  1.0309  <- nucleus.py
+     188   1.664       2.394       +1.931   2.749     3.05     1.81     1.56                5.279  1.0304
+     192   1.650       2.361       +1.787   2.711     3.04     1.71     1.58                5.278  1.0300
+     196   1.640       2.344       +1.655   2.693     3.03     1.64     1.63                5.277  1.0297
+     200   1.635       2.346       +1.534   2.691     3.03     1.58     1.75                5.276  1.0293
+     210   1.634       2.394       +1.271   2.736     3.03     1.52     2.12                5.274  1.0285
+     220   1.645       2.491       +1.054   2.822     3.04     1.55     2.59                5.272  1.0278
+     240   1.681       2.718       +0.718   3.038     3.06     1.70     3.52                5.269  1.0267
+     258   1.711       2.890       +0.494   3.229     3.08     1.85     4.17                5.267  1.0260  <- next of the series
+     300   1.772       3.199       +0.136   3.599     3.12     2.16     5.22                5.264  1.0247
+     400   1.863       3.621       -0.296   4.125     3.18     2.65     6.53                5.260  1.0231
+    none   2.073       4.488       -1.099   5.257     3.33     3.73     9.06                5.251  1.0199  <- no end
+
+the same with the list itself changed, as the write-up did (the proton layer after 126 does not come into play: Z <= 110):
+   end 184  : all 1.686, past 126 neutrons 2.451      [write-up: 1.686/2.45, 1.711/2.89, 2.073/4.49]
+   end 258  : all 1.711, past 126 neutrons 2.890      [write-up: 1.686/2.45, 1.711/2.89, 2.073/4.49]
+   end none : all 2.073, past 126 neutrons 4.488      [write-up: 1.686/2.45, 1.711/2.89, 2.073/4.49]
+
+paired bootstrap over the nuclei past 126 neutrons (4000 draws): difference of mean miss
+   end 258 less end 184: +0.439 MeV, standard error 0.101 (nuclei drawn singly), 0.268 (whole elements drawn)
+   end none less end 184: +2.037 MeV, standard error 0.192 (nuclei drawn singly), 0.572 (whole elements drawn)
+   end 200 less end 184: -0.105 MeV, standard error 0.041 (nuclei drawn singly), 0.078 (whole elements drawn)
+   end 220 less end 184: +0.040 MeV, standard error 0.070 (nuclei drawn singly), 0.165 (whole elements drawn)
+   end 172 less end 184: +0.352 MeV, standard error 0.037 (nuclei drawn singly), 0.069 (whole elements drawn)
+   end none less end 258: +1.598 MeV, standard error 0.110 (nuclei drawn singly), 0.320 (whole elements drawn)
+
+closure or curvature? the neutron layer past 126 as a free parabola in f = N - 126 (cost = a f - b f^2; a closure at E is a/b = E - 126):
+   PAIR 5.278, UNIT 1.0290, a = 1.6212 MeV a neutron, b = 0.03787 MeV; the parabola comes back to zero at f = a/b = 42.8, that is N = 168.8
+   mean miss before the rule: all (2457) 1.527, past 126 1.494;  with 184 put in: 2.436
+   bootstrap (1000 draws of the 2457): the zero lies at N = 169, 16th to 84th hundredth 168 to 169, 2.5th to 97.5th 168 to 170; no zero in 0 draws
+   textbook + valence shell, list with 184    : all 2.011, past 126 neutrons 2.634
+   textbook + valence shell, list without 184 : all 2.013, past 126 neutrons 2.644
+   five terms alone, past 126 neutrons: 3.558; five + our layers: 2.254
+
+what the two endings say where nothing is measured (formula run out; a guide to what to measure):
+   two-neutron gap 2B(N) - B(N-2) - B(N+2) at N = 184, and alpha energy Q = B(Z-2, N-2) + B(He-4) - B(Z, N) at N = 184 and 186
+   end 184  | Z 110: gap(184)  1.10, gap(176)  0.49, Q_a(184)  6.72, Q_a(186)  7.14 | Z 114: gap(184)  1.76, gap(176)  0.63, Q_a(184)  8.15, Q_a(186)  9.42 | Z 120: gap(184)  3.08, gap(176)  0.67, Q_a(184)  9.33, Q_a(186) 11.50
+   end 258  | Z 110: gap(184)  0.18, gap(176)  0.49, Q_a(184)  7.91, Q_a(186)  7.50 | Z 114: gap(184)  0.39, gap(176)  0.65, Q_a(184) 10.26, Q_a(186) 10.31 | Z 120: gap(184)  0.62, gap(176)  0.18, Q_a(184) 13.08, Q_a(186) 13.03
+   no end   | Z 110: gap(184)  0.20, gap(176)  0.51, Q_a(184)  9.02, Q_a(186)  8.67 | Z 114: gap(184)  0.42, gap(176)  0.67, Q_a(184) 11.70, Q_a(186) 11.83 | Z 120: gap(184)  0.66, gap(176)  0.22, Q_a(184) 15.10, Q_a(186) 15.19
+   the measured two-neutron gaps at the closures, for scale: 50: 4.7, 82: 4.5, 126: 3.6; elsewhere 1.2 MeV
+
+==============================================================================================================
+5b. ALPHA ENERGIES IN THE FILE PAST THE LAST MEASURED MASS (column qa; N 161 and up)
+==============================================================================================================
+rows with qa and N >= 161: 75; error under 0.1 MeV: 42; N up to 177; mass flagged as estimate: 75
+   end 184  | N 127-160, mass measured (both ends) (n = 288): mean miss 0.76, signed +0.18 | N 161-177, qa error < 0.1 (n = 42): mean miss 0.36, signed -0.07 | N 161-177, all rows (n = 75): mean miss 0.37, signed -0.03 | N 170-177, qa error < 0.1 (n = 20): mean miss 0.39, signed +0.02
+   end 258  | N 127-160, mass measured (both ends) (n = 288): mean miss 0.96, signed +0.52 | N 161-177, qa error < 0.1 (n = 42): mean miss 0.98, signed +0.97 | N 161-177, all rows (n = 75): mean miss 0.86, signed +0.84 | N 170-177, qa error < 0.1 (n = 20): mean miss 1.60, signed +1.60
+   no end   | N 127-160, mass measured (both ends) (n = 288): mean miss 1.28, signed +0.92 | N 161-177, qa error < 0.1 (n = 42): mean miss 1.82, signed +1.82 | N 161-177, all rows (n = 75): mean miss 1.63, signed +1.63 | N 170-177, qa error < 0.1 (n = 20): mean miss 2.67, signed +2.67
+   nuclide by nuclide, N 170 and up (qa in the file +- its error | ours with end 184, end 258, no end):
+      Z 113 N 171:  10.28 +- 0.04 |  10.74   11.85   12.72
+      Z 113 N 172:  10.01 +- 0.04 |  10.50   11.66   12.56
+      Z 113 N 173:   9.79 +- 0.05 |  10.24   11.45   12.39
+      Z 114 N 171:  10.56 +- 0.07 |  11.09   12.33   13.24
+      Z 114 N 172:  10.36 +- 0.04 |  10.84   12.14   13.09
+      Z 114 N 173:  10.17 +- 0.05 |  10.61   11.97   12.95
+      Z 114 N 174:  10.08 +- 0.01 |  10.38   11.80   12.82
+      Z 114 N 175:   9.95 +- 0.07 |  10.02   11.50   12.56
+      Z 114 N 176:   9.86 +- 0.03 |   9.66   11.21   12.31
+      Z 115 N 172:  10.76 +- 0.07 |  11.19   12.50   13.48
+      Z 115 N 173:  10.65 +- 0.05 |  10.95   12.47   13.50
+      Z 115 N 174:  10.49 +- 0.05 |  10.60   12.18   13.25
+      Z 115 N 175:  10.41 +- 0.04 |  10.23   11.88   13.00
+      Z 116 N 174:  11.00 +- 0.06 |  10.81   12.56   13.69
+      Z 116 N 175:  10.89 +- 0.09 |  10.51   12.34   13.51
+      Z 116 N 176:  10.79 +- 0.01 |  10.21   12.13   13.35
+      Z 116 N 177:  10.68 +- 0.06 |  10.17   12.17   13.43
+      Z 117 N 176:  11.32 +- 0.05 |  10.73   12.54   13.71
+      Z 117 N 177:  11.18 +- 0.04 |  10.69   12.76   13.96
+      Z 118 N 176:  11.87 +- 0.03 |  11.25   13.56   14.90
+
+==============================================================================================================
+5c. THE SAME ALPHA ENERGIES: scan of the end, and the yardsticks
+==============================================================================================================
+   end of the neutron layer after 126 (PAIR, UNIT read again from the masses each time; the alpha energies are not fitted)
+   end     N 161-177 (42): mean miss  signed     N 170-177 (20): mean miss  signed     slope of the miss with N over the 42 (MeV a neutron)
+    178        0.426     -0.276              0.486     -0.343             -0.0380
+    180        0.399     -0.202              0.443     -0.213             -0.0270
+    182        0.376     -0.132              0.406     -0.094             -0.0170
+    184        0.364     -0.067              0.391     +0.017             -0.0080
+    186        0.356     -0.006              0.380     +0.119             +0.0003
+    188        0.350     +0.051              0.375     +0.214             +0.0078
+    190        0.356     +0.105              0.392     +0.302             +0.0147
+    192        0.364     +0.156              0.417     +0.385             +0.0210
+    196        0.416     +0.249              0.534     +0.534             +0.0322
+    200        0.477     +0.333              0.666     +0.666             +0.0418
+    210        0.603     +0.506              0.931     +0.931             +0.0601
+    220        0.704     +0.642              1.132     +1.132             +0.0731
+    258        0.983     +0.973              1.597     +1.597             +0.0999
+   the yardsticks on the same alpha energies (coefficients as fitted on the 2540 masses):
+      five terms                               | N 127-160: mean miss 1.14, signed -0.76 | N 161-177: mean miss 0.45, signed +0.09 | N 170-177: mean miss 0.50, signed +0.50
+      five + valence shell, list with 184      | N 127-160: mean miss 0.85, signed -0.08 | N 161-177: mean miss 0.37, signed -0.25 | N 170-177: mean miss 0.28, signed -0.28
+      five + valence shell, list without 184   | N 127-160: mean miss 0.87, signed -0.09 | N 161-177: mean miss 0.44, signed +0.07 | N 170-177: mean miss 0.49, signed +0.49
+      five + our layers (end 184)              | N 127-160: mean miss 0.50, signed +0.20 | N 161-177: mean miss 0.72, signed -0.71 | N 170-177: mean miss 0.70, signed -0.70
+   the measured alpha energies along Z = 114 and 116, N 171..177, fall by 0.141 and 0.107 MeV a neutron
+
+done; results.json written

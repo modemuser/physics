@@ -1,0 +1,40 @@
+[
+ {
+  "rope": "crystal",
+  "rung": "Quantum equations",
+  "kind": "result",
+  "status": "computed",
+  "weight": "minor",
+  "date": "2026-12-10",
+  "runs": [
+   2223
+  ],
+  "origin": "ours",
+  "rests": [
+   "MATH"
+  ],
+  "title": "The dictionary chi = (sqrt alpha e^ia, sqrt omega e^ib) from P3: on one chi the event forces nothing beyond g(x) + g(1-x) = 1 (dimension 2); on the pair (two chi, four lines, one normalisation, every simplex point an event output) the same share rule on every line gives Cauchy's g(x) + g(y) = g(x + y), killing every non-additive g; what survives on the reached field is exactly CRY-2030's Galois twist, so the dictionary merges with Born's continuum premise: one put-in, not two",
+  "statement": "Computed exactly (run 2223; sympy; exact Z[zeta8, 1/2]); the general steps by hand. (1) P3's outputs s, d = (a +- b)/sqrt2 have |s|^2, |d|^2 = (|a|^2 + |b|^2)/2 +- Re<a, b>, degree 2; for quaternions the cross term is Re(q_a conj q_b) (QUA-099), never Re(q_a q_b). (2) Of sum |z|^p the event keeps only p = 2 (2^(1 - p/2) = 1). (3) One chi: the event maps (x, 1 - x) into the same two-line simplex; g_c = x + c x(1-x)(1-2x) (degree 6 in chi, in [0,1] for |c| <= 1) and x + c sin 2 pi x pass; polynomials of degree <= 8 solving g(x) + g(1-x) = 1 have 4 free coefficients. (4) Pair: |s|^2 = 1 + Re<a, b> (3/2, 4/3 at sample points), so the outputs share one normalisation over four lines; every point of the 4-simplex is an output of two unit chi (s = sqrt2 (sqrt x1, sqrt x2), d = i sqrt2 (sqrt x3, sqrt x4)); with the same g on each line and the four half-outcomes' shares adding to one, sum_4 g(x_i) = 1, so g(0) = 0 and g(x) + g(y) = g(x + y); positivity makes g monotone and g = x. Polynomials of degree <= 8: four lines alone leave c1 x + (1 - c1)/4, with g(0) = 0 only g = x; g_c fails by 3c/16 at (1/2, 1/4, 1/4, 0). (5) On 38,572 reached pair states (H on any two of four lines, eighth turns, depth 6): Born and sigma (sqrt2 -> -sqrt2) both sum to 1 and sigma(w) >= 0 everywhere (0 failures), 25,468 states differ; g_c fails on 38,257; additive g(a + b sqrt2) = a + k b nonnegative on reached weights needs k in [-17/12, 17/12] (-> [-sqrt2, sqrt2]): g = t x + (1-t) sigma(x), t in [0,1], CRY-2030's family. (6) BOT-244: sum and difference keeps sum |q|^2 and sum Re(q^2) alike; the single-wire quarter turn flips Re(z^2) and keeps |z|^2 (the only invariant real quadratic forms on a line are p|z|^2); plain squares go below nothing (-1/4 at z = i/2, P4) and sum to 0 on (1, i)/sqrt2: shares are sizes squared, decided by the turns and P4, P3 supplying the degree. Verdict: P3 forces degree 2 on the pair up to the continuum; the dictionary is not a separate put-in but the same one as CRY-2030/2039 (the chance is defined on the continuum, the observer's real place). NEW relative to BOT-244 (decided for shares, and by what), CRY-1313 (its Born put-in at the amplitude narrows to the continuum), CRY-2039 (the dictionary's remaining content is that premise), CRY-777 (one line, not two), PREMISES.md's by-hand 'so a wire's share is its square' (needs the pair and the continuum), CRY-627 (same frame-additivity mechanism at the pair, frames from P3's event).",
+  "open_class": "assumption",
+  "open": "By hand: the Cauchy step and the simplex cover (checked at points and as polynomial identities); no Lean (statement as text in sims/run2223/lab_notes.md). Taken as given: a share is phase-blind per half (not derived from the discrete eighth turns); readings: the same g on every line (P3's 'lines treated alike') and the shares of the four half-outcomes add to one (Z0); a half of an outcome chi has the same share rule as a lone chi. Cited from memory: Gleason in complex dimension >= 3 (would give tr(rho P) on the pair without phase-blindness, on the continuum); Kochen-Specker colourings of Q^3 (Godsil-Zaks). The k interval is that of a depth-6 reached set. Left: the continuum premise of CRY-2030/2039, unchanged.",
+  "see": [
+   "BOT-244",
+   "BOT-241",
+   "QUA-099",
+   "CRY-777",
+   "CRY-1313",
+   "CRY-1312",
+   "CRY-1281",
+   "CRY-1324",
+   "CRY-2026",
+   "CRY-2027",
+   "CRY-2028",
+   "CRY-2029",
+   "CRY-2030",
+   "CRY-2039",
+   "CRY-2040",
+   "CRY-627",
+   "CRY-096"
+  ]
+ }
+]

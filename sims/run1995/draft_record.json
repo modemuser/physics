@@ -1,0 +1,25 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "kind": "result",
+ "rung": "A mass joins left to right",
+ "status": "computed",
+ "weight": "minor",
+ "title": "Class C read leg by leg: 38 ways to multiply an entry by a quantity of one leg all break lepton = down, the modem's angle by one factor per kind (tan m_L tan m_R: exactly 1/2), the frame generation by generation and upward; measured, none passes",
+ "statement": "Both labellings, said each time; standard order, the turn of four, standard sign of the bracket, kept sectors of runs 1966/1968. Computed exactly (run 1995; sympy, Fractions; run 1968's code and core/); flags on colour dependence and proportionality in digits at three sets of amounts; the comparison with measured values in floats, from sims/run1926/pdg only, after the structure, as a guide. NEW relative to CRY-1751 (relations of the tables as they stand) and CRY-1755 (where lepton and down differ; no table). STRUCTURE. (1) An entry of class C is eps(a,b) sgm(h) phi(h): it reads the joining ROOT and the bracket's sign, no frame. (2) Enumerated, not chosen: the entry (a,b) times one quantity on file of a leg: own time T, m^2, the drift (sum f^2)/30, the modem's angle sin^2 m = Q/30 (as sin^2, sin, cos, tan), each on the left, right, ten or five-bar leg (28), and T_L T_R, T_L - T_R, m2_L m2_R, m2_L - m2_R, <v_L,v_R>, drift_L drift_R and four products or differences of the angle (10). (3) Tick's labels, five class-C placements (frame pairs 14, 23 with J = 1X, 4X, 2X, 3X; pairs 12, 34 with J = 1X): the zero pattern is kept in 190 of 190, so a variant is five numbers x per kind: D = [[0, b x1, v x2/sqrt2, 0], [0, 0, 0, a x3], [b x4, 0, a x5, 0]], m1^2 = a^2 x3^2, m2^2 + m3^2 = b^2 (x1^2 + x4^2) + v^2 x2^2/2 + a^2 x5^2, m2^2 m3^2 = b^2 (b^2 x1^2 x4^2 + a^2 x1^2 x5^2 + v^2 x2^2 x4^2/2) (up: four numbers). Lepton = down is broken by all 38. The 14 angle variants give lepton = c x down, colour-blind (Q = 6, 15, 16, 14, 12 for e^c, L, Q, d^c, u^c): c = 15/16, 3/7, 3/8, 15/14 for sin^2 m on the left, right, ten, five-bar leg, and 1/2 for tan m_L tan m_R. The 24 frame variants are not a common factor; left-leg own time: T(L on S) = T_mean(Q at k) + 40/3 + g_S - g_k, g = (2,-4,-4,2,4); the lepton is moved up (lepton/down 1.3 to 27 for T, more for m^2 and <v_L,v_R>), because a quark's colour-summed legs nearly cancel. Read colour by colour every frame variant gives a quark a colour-dependent mass; the colour sum of the leg is needed and was used. (4) Older labels (four copies, six amounts, no mirrors): T, m^2 and drift variants are one number per kind, lepton = c x down, c = (2+16)/2 = 9 (left), 7 (right), 63 (T_L T_R); the colour-summed split T_L - T_R is 32 for the lepton and 0 for the down quark (16, 0, -16 by colour); <v_L,v_R> = 188, 186 against -4, -6; the counts depend on the copy; the base table has masses in equal pairs and any three copies a zero (kept by every variant but the difference of the angles). COMPARISON (tolerances fixed beforehand: 2 across kinds, 1.3 within): amounts from d, s, b, predicted e, mu, tau: 0 of 190 pass; the angle variants keep CRY-1751's 10.5 and 2.68; the frame variants put the lepton 5 to 200 times too heavy; nearest (post hoc): the split on pairs 12, 34, J = 1X has both ratios within the kind right (1.10, 1.01) with all three masses 22 to 24 times too heavy. NOT shown: that a mass term multiplies by a leg quantity at all; other functions of the quantities; a colour trace instead of a colour-summed leg; added terms; other placements; completeness of the numerical solutions; Lean.",
+ "open": "A negative result and a lead. STRUCTURE: the five-number form; the angle as one factor per kind; the place formula; the vanishing colour-summed split. READING (not claimed): the leg split enters a mass term as a weight. By hand: the multiplicative form, the colour sum on the leg, kept sectors and placements. Next: the colour trace of M M^+ (each colour with its own leg) in place of the colour-summed leg.",
+ "open_class": "lead",
+ "see": [
+  "CRY-1704",
+  "CRY-1742",
+  "CRY-1750",
+  "CRY-1751",
+  "CRY-1755",
+  "CRY-1736",
+  "CRY-1739"
+ ],
+ "date": "2026-12-07",
+ "rests": [],
+ "origin": "ours",
+ "file": "sims/run1995/run.py"
+}

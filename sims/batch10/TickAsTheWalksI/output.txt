@@ -1,0 +1,12 @@
+[  4.19s] Built J_tick on 248 states: singular dims (k=0,30) = 18, |J^2+P| = 3.22e-15
+[  4.20s] Built J_H0 on 248 states: singular dims = 18
+[  4.21s] Reading A electron 10-cycles under W: [10, 10] 6-cycles: 2 3-cycles: 2
+[ 12.40s] Reading B e[1..4] indices: 4 cycles under H0: [1, 1, 1, 1] cycles under W: [1, 1, 1, 1]
+[ 12.40s] Reading B H0 orbit of e[1..4] len: 30 cycle lens: [10, 10, 10]
+[ 12.40s] Reading B 10-cycles of H0 touching e[1..4]: 3 total 10-cycles of H0: 4
+[ 19.86s] Reading B W-cycles touching e[1..4]: [5, 6, 10, 15] 10-cycles: 1
+[ 27.30s] === SUMMARY ===
+[ 27.30s] reading_A_nonsingular_16: sing_16=0, chsh_walk=2.828427, chsh_tick=2.828427124746197, renou_walk_shared_i=8.485281, renou_Rprime=4.242640687119279, renou_seesaw=6.928203230019777
+[ 27.30s] reading_A_with_singular_16: sing_16=2, chsh_walk=2.828427, chsh_tick=None, renou_walk_shared_i=8.485281, renou_Rprime=None, renou_seesaw=None
+[ 27.30s] reading_B_H0_16: sing_16=0, chsh_walk=2.828427, chsh_tick=2.8284271247461854, renou_walk_shared_i=8.485281, renou_Rprime=4.242640687119279, renou_seesaw=6.928203230019777
+[ 27.30s] reading_B_W_16: sing_16=0, chsh_walk=2.828427, chsh_tick=2.8284271247461965, renou_walk_shared_i=8.485281, renou_Rprime=4.242640687119279, renou_seesaw=6.928203230019777

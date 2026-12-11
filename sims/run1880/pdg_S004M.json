@@ -1,0 +1,20 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-12-04 03:37:06 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S004M",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S004M",
+  "description": "mu MASS",
+  "pdg_values": [
+    {
+      "value": 105.6583755,
+      "error_positive": 2.3E-6,
+      "error_negative": 2.3E-6,
+      "value_text": "105.6583755+-0.0000023",
+      "unit": "MeV",
+      "type": "OUR AVERAGE"
+    }
+  ]
+}

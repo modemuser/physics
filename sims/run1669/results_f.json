@@ -1,0 +1,24 @@
+{
+ "n_frames": 2025,
+ "frames_per_line": [
+  135
+ ],
+ "rank_A": 85,
+ "rank_Aug": 85,
+ "solution_space_dim_(w,c)": 36,
+ "rank_B": 36,
+ "AB_equals_ones_trace_err": 2.220446049250313e-16,
+ "solution_space_equals_image_of_B": true,
+ "min_eig_nonneg_on_lines": -0.2071067811865478,
+ "min_weight_on_lines_of_that_M": -1.4349075703333856e-15,
+ "eigs_of_that_M": [
+  -0.2071067811865478,
+  -2.060045419476807e-15,
+  -6.909636654004359e-16,
+  -5.827087330978199e-16,
+  -3.3520822303810792e-18,
+  4.0227742986967364e-16,
+  1.8851378950378772e-15,
+  1.207106781186548
+ ]
+}

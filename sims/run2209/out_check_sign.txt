@@ -1,0 +1,4 @@
+Z=92 N=146 b2=0.3 b4=0.04 S sign kept   : dE +0.004314; neutron levels near the Fermi level -0.00276 -0.00273 -0.00272 -0.00254 -0.00099 -0.00020
+Z=92 N=146 b2=0.3 b4=0.04 S sign removed: dE +0.003470; neutron levels near the Fermi level -0.00313 -0.00302 -0.00256 -0.00223 -0.00093 -0.00035
+Z=68 N=98 b2=0.3 b4=0.04 S sign kept   : dE -0.000857; neutron levels near the Fermi level -0.00724 -0.00571 -0.00554 -0.00366 -0.00307 -0.00245
+Z=68 N=98 b2=0.3 b4=0.04 S sign removed: dE +0.000067; neutron levels near the Fermi level -0.00756 -0.00556 -0.00554 -0.00388 -0.00282 -0.00280

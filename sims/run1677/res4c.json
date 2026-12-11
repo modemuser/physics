@@ -1,0 +1,40 @@
+{
+ "kernel_A_kappa0.75": {
+  "on_cone": 2,
+  "off_cone": 0,
+  "off_cone_2": 0,
+  "omega=0": 0
+ },
+ "kernel_B_kappa0.75": {
+  "on_cone": 2,
+  "off_cone": 0,
+  "off_cone_2": 0,
+  "omega=0": 3
+ },
+ "kernel_A_kappa0.25": {
+  "on_cone": 2,
+  "off_cone": 0,
+  "off_cone_2": 0,
+  "omega=0": 0
+ },
+ "kernel_B_kappa0.25": {
+  "on_cone": 2,
+  "off_cone": 0,
+  "off_cone_2": 0,
+  "omega=0": 3
+ },
+ "A_cone_kernel_0": {
+  "TT_norm": 1.0271804272591993,
+  "nonTT_norm": 0.7989942453484307
+ },
+ "A_cone_kernel_1": {
+  "TT_norm": 1.0790480628845038,
+  "nonTT_norm": 0.7410673581388291
+ },
+ "interferometer": {
+  "dL_over_L_x": "h/2",
+  "dL_over_L_y": "-h/2",
+  "differential": "h",
+  "pair_sums_gaugeB": "P12+P34 shifts by +h (x), -h (y), 0 (z): per-pair counts +h/2 (x pairs), -h/2 (y pairs)"
+ }
+}

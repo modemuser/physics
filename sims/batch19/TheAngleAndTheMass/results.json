@@ -1,0 +1,5 @@
+{
+  "dT_dt": "sin(m)*cos(phi_k)/sqrt(-cos(m)**2*cos(phi_k)**2 + 1)",
+  "dT_dt_rest": "sin(m)/Abs(sin(m))",
+  "dT_dt_light": "0"
+}

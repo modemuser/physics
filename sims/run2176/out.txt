@@ -1,0 +1,281 @@
+== 0. the nucleon roots by slot (P_S, N_S; S two of the five places), and which edges can close anything
+OK   0 products by slot: <P_S,P_T> = <N_S,N_T> = 1 (share one place), 0 (disjoint); <P_S,N_T> = +1 (same slot), 0 (share one), -1 (disjoint)
+OK   0 every link sums to a place (60 pairs), every exchange pair differs by a mover (same kind) or the changer (same slot): only 32 of the 240 edges (10 + 20 + 2) can close a three with nucleon roots; no gluon (6) and no other root (202) does | {'other': 208, 'place': 10, 'mover': 20, 'changer': 2}
+OK   0 blocks (all products 0): 259 non-empty; by (protons, neutrons): (1,0) 10, (0,1) 10, (2,0) 15, (0,2) 15, (1,1) 60, (2,1) 60, (1,2) 60, (2,2) 30 closed fours; none larger | 260
+OK   0 under S_5 (the places permuted) the blocks of one composition are one orbit: the first block of each composition is its representative
+
+== A1. a closed four in pixel 0 and k more nucleon roots in the neighbouring pixel x + r
+   the four: {P12 P34 N13 N24}, about the place h5 (its sum is 2 h5: True)
+OK   A1 for every nucleon root b: sum over the four of <b,a> = 2<b,h> is 0 or 2, so a root linked to a member has an exchange pair with another; the fifth root is (L,E,D) = (1,3,0) 4 roots, (1,1,0) 8, (0,2,0) 4, (0,0,1) 4 (the four itself, next pixel) | {(0, 0, 1): 4, (1, 3, 0): 4, (0, 2, 0): 4, (1, 1, 0): 8}
+OK   A1 pairs one edge can close with the four: 4 for the changer, for the four's own place and for the two movers between its places that are not its slots (the partners are each time the kind-flipped four: its 4 links and 12 exchange pairs with the four lie on these four edges), 2 for every other mover and place  [predicted: only the changer and the own place: FAILED for the two movers] | {'place h1': 2, 'place h2': 2, 'place h3': 2, 'place h4': 2, 'place h5': 4, 'mover h1-h2': 2, 'mover h1-h3': 2, 'mover h1-h4': 4, 'mover h1-h5': 2, 'mover h2-h3': 4, 'mover h2-h4': 2, 'mover h2-h5': 2, 'mover h3-h4': 2, 'mover h3-h5': 2, 'mover h4-h5': 2, 'changer': 4}
+   outside (dZ,dN) | nuclide | sets X | (L,E,D): how many X | most closures C by one edge [edge kinds] | best C - E = CL - U [edge kinds; example] | best C - U (exchange on the edge forgiven) [edge kinds; example]
+   (0, 1) | He-5 | 10 | {(0, 0, 1): 2, (0, 2, 0): 2, (1, 1, 0): 4, (1, 3, 0): 2} | C = 1 ['changer', 'mover', 'place'] (20 cases) | 0 ['changer', 'mover', 'other', 'place'] (42; {N13} edge place h1: L 0 E 0 D 1 CL 0 CE 0) | 1 ['mover'] (4; {N15} edge mover h3-h5: L 1 E 1 D 0 CL 0 CE 1) | distinct (L,E,D,CL,CE): 9
+   (1, 0) | Li-5 | 10 | {(0, 0, 1): 2, (0, 2, 0): 2, (1, 1, 0): 4, (1, 3, 0): 2} | C = 1 ['changer', 'mover', 'place'] (20 cases) | 0 ['changer', 'mover', 'other', 'place'] (42; {P12} edge place h1: L 0 E 0 D 1 CL 0 CE 0) | 1 ['mover'] (4; {P15} edge mover h2-h5: L 1 E 1 D 0 CL 0 CE 1) | distinct (L,E,D,CL,CE): 9
+   (0, 2) | He-6 | 15 | {(0, 0, 2): 1, (0, 4, 0): 1, (1, 1, 1): 4, (1, 3, 0): 4, (2, 4, 0): 4, (2, 6, 0): 1} | C = 2 ['changer', 'mover', 'place'] (6 cases) | 0 ['changer', 'mover', 'other', 'place'] (25; {N13 N24} edge place h1: L 0 E 0 D 2 CL 0 CE 0) | 1 ['mover'] (4; {N13 N25} edge mover h4-h5: L 1 E 1 D 1 CL 0 CE 1) | distinct (L,E,D,CL,CE): 15
+   (1, 1) | Li-6 | 60 | {(0, 0, 2): 4, (0, 2, 1): 8, (1, 1, 1): 8, (1, 3, 0): 8, (1, 5, 0): 8, (2, 2, 0): 12, (2, 4, 0): 8, (2, 6, 0): 4} | C = 2 ['changer', 'mover', 'place'] (24 cases) | 0 ['changer', 'mover', 'other', 'place'] (92; {P12 N13} edge place h1: L 0 E 0 D 2 CL 0 CE 0) | 2 ['mover'] (4; {P15 N45} edge mover h2-h5: L 2 E 2 D 0 CL 0 CE 2) | distinct (L,E,D,CL,CE): 23
+   (2, 0) | Be-6 | 15 | {(0, 0, 2): 1, (0, 4, 0): 1, (1, 1, 1): 4, (1, 3, 0): 4, (2, 4, 0): 4, (2, 6, 0): 1} | C = 2 ['changer', 'mover', 'place'] (6 cases) | 0 ['changer', 'mover', 'other', 'place'] (25; {P12 P34} edge place h1: L 0 E 0 D 2 CL 0 CE 0) | 1 ['mover'] (4; {P12 P35} edge mover h4-h5: L 1 E 1 D 1 CL 0 CE 1) | distinct (L,E,D,CL,CE): 15
+   (1, 2) | Li-7 | 60 | {(0, 0, 3): 2, (0, 2, 2): 2, (0, 4, 1): 2, (1, 1, 2): 4, (1, 3, 1): 8, (1, 7, 0): 2, (2, 2, 1): 8, (2, 4, 0): 8, (2, 6, 0): 8, (2, 8, 0): 2, (3, 5, 0): 8, (3, 7, 0): 4, (3, 9, 0): 2} | C = 3 ['changer', 'mover', 'place'] (8 cases) | 0 ['changer', 'mover', 'other', 'place'] (50; {P12 N13 N24} edge place h1: L 0 E 0 D 3 CL 0 CE 0) | 2 ['mover'] (4; {P15 N13 N45} edge mover h2-h5: L 2 E 2 D 1 CL 0 CE 2) | distinct (L,E,D,CL,CE): 43
+   (2, 1) | Be-7 | 60 | {(0, 0, 3): 2, (0, 2, 2): 2, (0, 4, 1): 2, (1, 1, 2): 4, (1, 3, 1): 8, (1, 7, 0): 2, (2, 2, 1): 8, (2, 4, 0): 8, (2, 6, 0): 8, (2, 8, 0): 2, (3, 5, 0): 8, (3, 7, 0): 4, (3, 9, 0): 2} | C = 3 ['changer', 'mover', 'place'] (8 cases) | 0 ['changer', 'mover', 'other', 'place'] (50; {P12 P34 N13} edge place h1: L 0 E 0 D 3 CL 0 CE 0) | 2 ['mover'] (4; {P12 P35 N25} edge mover h4-h5: L 2 E 2 D 1 CL 0 CE 2) | distinct (L,E,D,CL,CE): 43
+   (2, 2) | Be-8 | 30 | {(0, 0, 4): 1, (0, 4, 2): 2, (2, 2, 2): 4, (2, 4, 1): 8, (2, 10, 0): 2, (3, 7, 0): 8, (4, 8, 0): 4, (4, 12, 0): 1} | C = 4 ['changer', 'mover', 'place'] (4 cases) | 0 ['changer', 'mover', 'other', 'place'] (25; {P12 P34 N13 N24} edge place h1: L 0 E 0 D 4 CL 0 CE 0) | 2 ['mover'] (4; {P12 P35 N13 N25} edge mover h4-h5: L 2 E 2 D 2 CL 0 CE 2) | distinct (L,E,D,CL,CE): 21
+   not possible on two pixels (a pixel holds at most two of a kind): outside (0,3) He-7, (0,4) He-8, (1,3) Li-8, (3,1) B-8, (3,0) B-7, (4,0) C-8: these need a third pixel
+   Li-6 with both exchange pairs on one edge: {P25 N35}, edge mover h1-h5; signed (a+b=r, a+b=-r, a-b=r, a-b=-r) for r and -r: (0, 0, 0, 2) (0, 0, 2, 0)  [a - b = r: the two members END at the same pixel, x + a = (x + r) + b]
+
+== A2. clusters on the fewest pixels, m = max(ceil(Z/2), ceil(N/2)); edges r_ij with r_ij + r_jk = r_ik
+   m = 2: 240 ordered sets of edges at a pixel, 17 distinct tuples of edge classes
+   m = 3: 13440 ordered sets of edges at a pixel, 169 distinct tuples of edge classes
+   m = 4: 362880 ordered sets of edges at a pixel, 1297 distinct tuples of edge classes
+   triangles of pixels by the kinds of their three edges: {('mover', 'place', 'place'): 60, ('other', 'other', 'place'): 15, ('mover', 'mover', 'mover'): 60, ('mover', 'other', 'other'): 30, ('changer', 'other', 'other'): 3, ('other', 'other', 'other'): 1}
+OK   C the measured table of run 2174 reloaded: 27 nuclides with A <= 8, 13 bound (n, p, d, t, He-3, He-4, He-6, Li-6, Li-7, Be-7, He-8, Li-8, B-8), A = 5 and Be-8 unbound; C-12 and O-16 bound | (27, ['n-1', 'H-1', 'H-2', 'H-3', 'He-3', 'He-4', 'He-6', 'Li-6', 'Li-7', 'Be-7', 'He-8', 'Li-8', 'B-8'])
+   (Z,N) with Z <= N | pixels | family: clusters x edge tuples looked at, feature vectors met, best C - E [example], most closures, best C - U
+   (0, 1): one pixel; a block exists: True
+   (1, 1): one pixel; a block exists: True
+   (1, 2): one pixel; a block exists: True
+   (0, 4) m=2 four   : 255 looked at, 6 vectors | best C-E 0 [{N12 N34} | {N12 N34} ; edges ['place h1']] | most C 2 | best C-U 1 [{N12 N34} | {N12 N35} ; edges ['mover h4-h5']]
+   (0, 4) m=2 general: 255 looked at, 6 vectors | best C-E 0 [{N12 N34} | {N12 N34} ; edges ['place h1']] | most C 2 | best C-U 1 [{N12 N34} | {N12 N35} ; edges ['mover h4-h5']]
+   (1, 3) m=2 four   : 425 looked at, 8 vectors | best C-E 1 [{P12 N13} | {N13 N45} ; edges ['place h3']] | most C 1 | best C-U 1 [{P12 N13 N24} | {N15} ; edges ['mover h3-h5']]
+   (1, 3) m=2 general: 425 looked at, 8 vectors | best C-E 1 [{P12 N13} | {N13 N45} ; edges ['place h3']] | most C 1 | best C-U 1 [{P12 N13 N24} | {N15} ; edges ['mover h3-h5']]
+   (2, 2): one pixel; a block exists: True
+   (1, 4) m=2 four   : 255 looked at, 8 vectors | best C-E 0 [{P12 N13 N24} | {N13 N24} ; edges ['place h1']] | most C 2 | best C-U 1 [{P12 N13 N24} | {N13 N25} ; edges ['mover h4-h5']]
+   (1, 4) m=2 general: 255 looked at, 8 vectors | best C-E 0 [{P12 N13 N24} | {N13 N24} ; edges ['place h1']] | most C 2 | best C-U 1 [{P12 N13 N24} | {N13 N25} ; edges ['mover h4-h5']]
+   (2, 3) m=2 four   : 170 looked at, 5 vectors | best C-E 0 [{P12 P34 N13 N24} | {N13} ; edges ['place h1']] | most C 1 | best C-U 1 [{P12 P34 N13 N24} | {N15} ; edges ['mover h3-h5']]
+   (2, 3) m=2 general: 1445 looked at, 16 vectors | best C-E 1 [{P12 P34 N13} | {N13 N25} ; edges ['place h1']] | most C 2 | best C-U 2 [{P12 N13 N24} | {P15 N45} ; edges ['mover h2-h5']]
+   (0, 6) m=3 four   : 38025 looked at, 9 vectors | best C-E 0 [{N12 N34} | {N12 N34} | {N12 N34} ; edges ['place h1', 'place h2', 'mover h1-h2']] | most C 6 | best C-U 3 [{N12 N34} | {N12 N35} | {N12 N45} ; edges ['mover h4-h5', 'mover h3-h5', 'mover h3-h4']]
+   (0, 6) m=3 general: 38025 looked at, 9 vectors | best C-E 0 [{N12 N34} | {N12 N34} | {N12 N34} ; edges ['place h1', 'place h2', 'mover h1-h2']] | most C 6 | best C-U 3 [{N12 N34} | {N12 N35} | {N12 N45} ; edges ['mover h4-h5', 'mover h3-h5', 'mover h3-h4']]
+   (1, 5) m=3 four   : 63375 looked at, 26 vectors | best C-E 1 [{P12 N13} | {N13 N45} | {N13 N45} ; edges ['place h1', 'place h3', 'mover h1-h3']] | most C 4 | best C-U 3 [{P12 N13 N24} | {N13 N25} | {N45} ; edges ['mover h4-h5', 'mover h2-h5', 'mover h2-h4']]
+   (1, 5) m=3 general: 63375 looked at, 26 vectors | best C-E 1 [{P12 N13} | {N13 N45} | {N13 N45} ; edges ['place h1', 'place h3', 'mover h1-h3']] | most C 4 | best C-U 3 [{P12 N13 N24} | {N13 N25} | {N45} ; edges ['mover h4-h5', 'mover h2-h5', 'mover h2-h4']]
+   (2, 4) m=2 four   : 255 looked at, 8 vectors | best C-E 0 [{P12 P34 N13 N24} | {N13 N24} ; edges ['place h1']] | most C 2 | best C-U 1 [{P12 P34 N13 N24} | {N13 N25} ; edges ['mover h4-h5']]
+   (2, 4) m=2 general: 1275 looked at, 13 vectors | best C-E 0 [{P12 P34 N13 N24} | {N13 N24} ; edges ['place h1']] | most C 3 | best C-U 2 [{P12 N13 N24} | {P15 N13 N45} ; edges ['mover h2-h5']]
+   (3, 3) m=2 four   : 1020 looked at, 11 vectors | best C-E 0 [{P12 P34 N13 N24} | {P12 N13} ; edges ['place h1']] | most C 2 | best C-U 2 [{P12 P34 N13 N24} | {P15 N45} ; edges ['mover h2-h5']]
+   (3, 3) m=2 general: 2040 looked at, 15 vectors | best C-E 1 [{P12 P34 N13} | {P12 N13 N25} ; edges ['place h1']] | most C 3 | best C-U 2 [{P12 P34 N13 N24} | {P15 N45} ; edges ['mover h2-h5']]
+   (1, 6) m=3 four   : 38025 looked at, 19 vectors | best C-E 0 [{P12 N13 N24} | {N13 N24} | {N13 N24} ; edges ['place h1', 'place h2', 'mover h1-h2']] | most C 6 | best C-U 3 [{P12 N13 N24} | {N13 N25} | {N13 N45} ; edges ['mover h4-h5', 'mover h2-h5', 'mover h2-h4']]
+   (1, 6) m=3 general: 38025 looked at, 19 vectors | best C-E 0 [{P12 N13 N24} | {N13 N24} | {N13 N24} ; edges ['place h1', 'place h2', 'mover h1-h2']] | most C 6 | best C-U 3 [{P12 N13 N24} | {N13 N25} | {N13 N45} ; edges ['mover h4-h5', 'mover h2-h5', 'mover h2-h4']]
+   (2, 5) m=3 four   : 25350 looked at, 21 vectors | best C-E 0 [{P12 P34 N13 N24} | {N13 N24} | {N13} ; edges ['place h1', 'place h2', 'mover h1-h2']] | most C 4 | best C-U 3 [{P12 P34 N13 N24} | {N13 N25} | {N45} ; edges ['mover h4-h5', 'mover h2-h5', 'mover h2-h4']]
+   (2, 5) m=3 general: 316875 looked at, 36 vectors | best C-E 1 [{P12 P34 N13} | {N13 N25} | {N13 N25} ; edges ['place h1', 'place h2', 'mover h1-h2']] | most C 5 | best C-U 4 [{P12 N13 N24} | {P15 N13 N45} | {N25} ; edges ['mover h2-h5', 'mover h4-h5', 'mover h2-h4']]
+   (3, 4) m=2 four   : 1020 looked at, 11 vectors | best C-E 0 [{P12 P34 N13 N24} | {P12 N13 N24} ; edges ['place h1']] | most C 3 | best C-U 2 [{P12 P34 N13 N24} | {P15 N13 N45} ; edges ['mover h2-h5']]
+   (3, 4) m=2 general: 1020 looked at, 11 vectors | best C-E 0 [{P12 P34 N13 N24} | {P12 N13 N24} ; edges ['place h1']] | most C 3 | best C-U 2 [{P12 P34 N13 N24} | {P15 N13 N45} ; edges ['mover h2-h5']]
+   (2, 6) m=3 four   : 38025 looked at, 20 vectors | best C-E 0 [{P12 P34 N13 N24} | {N13 N24} | {N13 N24} ; edges ['place h1', 'place h2', 'mover h1-h2']] | most C 6 | best C-U 3 [{P12 P34 N13 N24} | {N13 N25} | {N13 N45} ; edges ['mover h4-h5', 'mover h2-h5', 'mover h2-h4']]
+   (2, 6) m=3 general: 190125 looked at, 26 vectors | best C-E 0 [{P12 P34 N13 N24} | {N13 N24} | {N13 N24} ; edges ['place h1', 'place h2', 'mover h1-h2']] | most C 7 | best C-U 4 [{P12 N13 N24} | {P15 N13 N45} | {N13 N25} ; edges ['mover h2-h5', 'mover h4-h5', 'mover h2-h4']]
+   (3, 5) m=3 four   : 253500 looked at, 26 vectors | best C-E 0 [{P12 P34 N13 N24} | {P12 N13 N24} | {N13} ; edges ['place h1', 'place h2', 'mover h1-h2']] | most C 5 | best C-U 4 [{P12 P34 N13 N24} | {P15 N13 N45} | {N25} ; edges ['mover h2-h5', 'mover h4-h5', 'mover h2-h4']]
+   (3, 5) m=3 general: 1014000 looked at, 36 vectors | best C-E 1 [{P12 P34 N13} | {P12 N13 N25} | {N13 N25} ; edges ['place h1', 'place h2', 'mover h1-h2']] | most C 7 | best C-U 4 [{P12 P34 N13 N24} | {P15 N13 N45} | {N25} ; edges ['mover h2-h5', 'mover h4-h5', 'mover h2-h4']]
+   (4, 4) m=2 four   : 510 looked at, 12 vectors | best C-E 0 [{P12 P34 N13 N24} | {P12 P34 N13 N24} ; edges ['place h1']] | most C 4 | best C-U 2 [{P12 P34 N13 N24} | {P12 P35 N13 N25} ; edges ['mover h4-h5']]
+   (4, 4) m=2 general: 510 looked at, 12 vectors | best C-E 0 [{P12 P34 N13 N24} | {P12 P34 N13 N24} ; edges ['place h1']] | most C 4 | best C-U 2 [{P12 P34 N13 N24} | {P12 P35 N13 N25} ; edges ['mover h4-h5']]
+   (6, 6) m=3 four   : 152100 looked at, 16 vectors | best C-E 0 [{P12 P34 N13 N24} | {P12 P34 N13 N24} | {P12 P34 N13 N24} ; edges ['place h1', 'place h2', 'mover h1-h2']] | most C 8 | best C-U 2 [{P12 P34 N13 N24} | {P12 P35 N13 N25} | {P12 P45 N14 N25} ; edges ['mover h4-h5', 'mover h3-h5', 'mover h3-h4']]
+   (6, 6) m=3 general: 152100 looked at, 16 vectors | best C-E 0 [{P12 P34 N13 N24} | {P12 P34 N13 N24} | {P12 P34 N13 N24} ; edges ['place h1', 'place h2', 'mover h1-h2']] | most C 8 | best C-U 2 [{P12 P34 N13 N24} | {P12 P35 N13 N25} | {P12 P45 N14 N25} ; edges ['mover h4-h5', 'mover h3-h5', 'mover h3-h4']]
+   (time 0 s)
+   (8, 8) m=4 four fours: 18093150 looked at, 20 vectors | best C-E 0 [{P12 P34 N13 N24} | {P12 P34 N13 N24} | {P12 P34 N13 N24} | {P12 P34 N13 N24} ; ['place h1', 'place h2', 'place h3', 'mover h1-h2', 'mover h1-h3', 'mover h2-h3']] | most C 13 | best C-U 0 [{P12 P34 N13 N24} | {P12 P34 N13 N24} | {P12 P34 N13 N24} | {P12 P34 N13 N24} ; ['place h1', 'place h2', 'place h3', 'mover h1-h2', 'mover h1-h3', 'mover h2-h3']]  (time 2 s)
+
+== A3. two, three, four closed fours: what the triangle and the tetrahedron of pixels add
+   feature vectors of (6, 6) not met by (4, 4): 11
+        CL>=1
+        D=0, CL>=1
+        CE>=1
+        D=0, CE>=1
+        CL>=1, CE>=1
+        D=0, CL>=1, CE>=1
+        CL>=1, CE>=1, every pixel pair closed
+        D=0, CL>=1, CE>=1, every pixel pair closed
+        CE>=1, L>U
+        CE>=1, every pixel pair closed, L>U
+        CL>=1, all links closed
+   feature vectors of (4, 4) not met by (6, 6): 7 ['CL>=1, every pixel pair closed', 'D=0, CL>=1, every pixel pair closed', 'D=0, CE>=1, every pixel pair closed, every member closed', 'U=0, CE>=1, every pixel pair closed, L>U', 'CL>=1, every pixel pair closed, all links closed', 'D=0, CL>=1, every pixel pair closed, all links closed']
+   feature vectors of (8, 8) not met by (6, 6): 5
+        CE>=1, every member closed
+        CL>=1, CE>=1, every member closed
+        CE>=1, every pixel pair closed, every member closed
+        CL>=1, CE>=1, every pixel pair closed, every member closed
+        CL>=1, CE>=1, L>U
+   feature vectors of (6, 6) not met by (8, 8): 1 ['CE>=1, every pixel pair closed, L>U']
+   (4, 4): pixel pairs 1 | best C - E = 0 (per pair 0) | most closures 4 (per pair 4) | best C - U = 2 (per pair 2)
+   (6, 6): pixel pairs 3 | best C - E = 0 (per pair 0) | most closures 8 (per pair 8/3) | best C - U = 2 (per pair 2/3)
+   (8, 8): pixel pairs 6 | best C - E = 0 (per pair 0) | most closures 13 (per pair 13/6) | best C - U = 0 (per pair 0)
+   a four against the 30 fours (itself included): (L, E, D, most closures by one edge, by which kinds): how many
+        (0, 0, 4, 0, ()): 1
+        (0, 4, 2, 2, ('mover',)): 2
+        (2, 2, 2, 2, ('mover', 'place')): 4
+        (2, 4, 1, 1, ('mover', 'place')): 8
+        (2, 10, 0, 2, ('changer', 'mover', 'place')): 2
+        (3, 7, 0, 1, ('changer', 'mover', 'place')): 8
+        (4, 8, 0, 2, ('changer', 'mover', 'place')): 4
+        (4, 12, 0, 4, ('changer', 'mover', 'place')): 1
+
+== C. the score: class (bound / unbound) for the 27 nuclides with A <= 8 and C-12, O-16
+   columns: measured; R12 (run 2174, one E8); K1..K9 four-first; K1..K9 general.  b = bound, . = unbound
+           m  meas   R12 | K1  K2  K3  K4  K5  K6  K7  K8  K9  | K1  K2  K3  K4  K5  K6  K7  K8  K9 
+   n-1     1     b     b | b   b   b   b   b   b   b   b   b   | b   b   b   b   b   b   b   b   b  
+   H-1     1     b     b | b   b   b   b   b   b   b   b   b   | b   b   b   b   b   b   b   b   b  
+   H-2     1     b     b | b   b   b   b   b   b   b   b   b   | b   b   b   b   b   b   b   b   b  
+   H-3     1     b     b | b   b   b   b   b   b   b   b   b   | b   b   b   b   b   b   b   b   b  
+   He-3    1     b     b | b   b   b   b   b   b   b   b   b   | b   b   b   b   b   b   b   b   b  
+   n-4     2     .     . | .   b   .   b   .   .   .   .   .   | .   b   .   b   .   .   .   .   .  
+   H-4     2     .     . | b   b   b   b   .   b   b   .   .   | b   b   b   b   .   b   b   .   .  
+   He-4    1     b     b | b   b   b   b   b   b   b   b   b   | b   b   b   b   b   b   b   b   b  
+   Li-4    2     .     . | b   b   b   b   .   b   b   .   .   | b   b   b   b   .   b   b   .   .  
+   H-5     2     .     . | .   b   .   b   .   b   .   .   .   | .   b   .   b   .   b   .   .   .  
+   He-5    2     .     . | .   b   .   b   .   b   b   .   .   | b   b   b   b   .   b   b   .   .  
+   Li-5    2     .     . | .   b   .   b   .   b   b   .   .   | b   b   b   b   .   b   b   .   .  
+   n-6     3     .     . | .   b   .   b   .   .   .   .   .   | .   b   .   b   .   .   .   .   .  
+   H-6     3     .     . | b   b   b   b   .   b   .   .   .   | b   b   b   b   .   b   .   .   .  
+   He-6    2     b     . | .   b   .   b   .   b   .   .   .   | .   b   .   b   .   b   .   .   .  
+   Li-6    2     b     . | .   b   .   b   .   b   b   .   .   | b   b   b   b   .   b   b   .   .  
+   Be-6    2     .     . | .   b   .   b   .   b   .   .   .   | .   b   .   b   .   b   .   .   .  
+   H-7     3     .     . | .   b   .   b   .   b   .   .   .   | .   b   .   b   .   b   .   .   .  
+   He-7    3     .     . | .   b   .   b   .   b   .   .   .   | b   b   b   b   .   b   .   .   .  
+   Li-7    2     b     . | .   b   .   b   .   b   .   .   .   | .   b   .   b   .   b   .   .   .  
+   Be-7    2     b     . | .   b   .   b   .   b   .   .   .   | .   b   .   b   .   b   .   .   .  
+   B-7     3     .     . | .   b   .   b   .   b   .   .   .   | b   b   b   b   .   b   .   .   .  
+   He-8    3     b     . | .   b   .   b   .   b   .   .   .   | .   b   .   b   .   b   .   .   .  
+   Li-8    3     b     . | .   b   .   b   .   b   .   .   .   | b   b   b   b   .   b   .   .   .  
+   Be-8    2     .     . | .   b   .   b   .   b   .   .   .   | .   b   .   b   .   b   .   .   .  
+   B-8     3     b     . | .   b   .   b   .   b   .   .   .   | b   b   b   b   .   b   .   .   .  
+   C-8     3     .     . | .   b   .   b   .   b   .   .   .   | .   b   .   b   .   b   .   .   .  
+   C-12    3     b     . | .   .   .   .   .   b   .   .   .   | .   .   .   .   .   b   .   .   .  
+   O-16    4     b     . | .   .   .   .   .   b   .   .   .   | .   .   .   .   .   b   .   .   .  
+
+   criterion (family): hits of 27 (A <= 8) | hits of 29 | He-5, Li-5 | Be-8 | lithium (Li-6, Li-7, Li-8) | misses
+   R12 baseline (run 2174: one E8, all products 0): 20/27 | 20/29 | unbound | unbound | ... | He-6(.) Li-6(.) Li-7(.) Be-7(.) He-8(.) Li-8(.) B-8(.) C-12(.) O-16(.)
+   all bound                                   : 13/27 | 15/29 | BOUND | BOUND | bbb | n-4(b) H-4(b) Li-4(b) H-5(b) He-5(b) Li-5(b) n-6(b) H-6(b) Be-6(b) H-7(b) He-7(b) B-7(b) Be-8(b) C-8(b)
+   all unbound                                 : 14/27 | 14/29 | unbound | unbound | ... | n-1(.) H-1(.) H-2(.) H-3(.) He-3(.) He-4(.) He-6(.) Li-6(.) Li-7(.) Be-7(.) He-8(.) Li-8(.) B-8(.) C-12(.) O-16(.)
+   K1 four: E = 0 and a closure (the brief's)  : 17/27 | 17/29 | unbound | unbound | ... | H-4(b) Li-4(b) H-6(b) He-6(.) Li-6(.) Li-7(.) Be-7(.) He-8(.) Li-8(.) B-8(.) C-12(.) O-16(.)
+   K2 four: every exchange pair on the edge, a closure: 13/27 | 13/29 | BOUND | BOUND | bbb | n-4(b) H-4(b) Li-4(b) H-5(b) He-5(b) Li-5(b) n-6(b) H-6(b) Be-6(b) H-7(b) He-7(b) B-7(b) Be-8(b) C-8(b) C-12(.) O-16(.)
+   K3 four: CL > U                             : 17/27 | 17/29 | unbound | unbound | ... | H-4(b) Li-4(b) H-6(b) He-6(.) Li-6(.) Li-7(.) Be-7(.) He-8(.) Li-8(.) B-8(.) C-12(.) O-16(.)
+   K4 four: U = 0, every pixel pair closed     : 13/27 | 13/29 | BOUND | BOUND | bbb | n-4(b) H-4(b) Li-4(b) H-5(b) He-5(b) Li-5(b) n-6(b) H-6(b) Be-6(b) H-7(b) He-7(b) B-7(b) Be-8(b) C-8(b) C-12(.) O-16(.)
+   K5 four: U = 0, every member closed         : 20/27 | 20/29 | unbound | unbound | ... | He-6(.) Li-6(.) Li-7(.) Be-7(.) He-8(.) Li-8(.) B-8(.) C-12(.) O-16(.)
+   K6 four: L > U                              : 15/27 | 17/29 | BOUND | BOUND | bbb | H-4(b) Li-4(b) H-5(b) He-5(b) Li-5(b) H-6(b) Be-6(b) H-7(b) He-7(b) B-7(b) Be-8(b) C-8(b)
+   K7 four: K2, no root twice                  : 17/27 | 17/29 | BOUND | unbound | b.. | H-4(b) Li-4(b) He-5(b) Li-5(b) He-6(.) Li-7(.) Be-7(.) He-8(.) Li-8(.) B-8(.) C-12(.) O-16(.)
+   K8 four: K5, no root twice                  : 20/27 | 20/29 | unbound | unbound | ... | He-6(.) Li-6(.) Li-7(.) Be-7(.) He-8(.) Li-8(.) B-8(.) C-12(.) O-16(.)
+   K9 four: K1, no root twice                  : 20/27 | 20/29 | unbound | unbound | ... | He-6(.) Li-6(.) Li-7(.) Be-7(.) He-8(.) Li-8(.) B-8(.) C-12(.) O-16(.)
+   K1 general: E = 0 and a closure (the brief's): 16/27 | 16/29 | BOUND | unbound | b.b | H-4(b) Li-4(b) He-5(b) Li-5(b) H-6(b) He-6(.) He-7(b) Li-7(.) Be-7(.) B-7(b) He-8(.) C-12(.) O-16(.)
+   K2 general: every exchange pair on the edge, a closure: 13/27 | 13/29 | BOUND | BOUND | bbb | n-4(b) H-4(b) Li-4(b) H-5(b) He-5(b) Li-5(b) n-6(b) H-6(b) Be-6(b) H-7(b) He-7(b) B-7(b) Be-8(b) C-8(b) C-12(.) O-16(.)
+   K3 general: CL > U                          : 16/27 | 16/29 | BOUND | unbound | b.b | H-4(b) Li-4(b) He-5(b) Li-5(b) H-6(b) He-6(.) He-7(b) Li-7(.) Be-7(.) B-7(b) He-8(.) C-12(.) O-16(.)
+   K4 general: U = 0, every pixel pair closed  : 13/27 | 13/29 | BOUND | BOUND | bbb | n-4(b) H-4(b) Li-4(b) H-5(b) He-5(b) Li-5(b) n-6(b) H-6(b) Be-6(b) H-7(b) He-7(b) B-7(b) Be-8(b) C-8(b) C-12(.) O-16(.)
+   K5 general: U = 0, every member closed      : 20/27 | 20/29 | unbound | unbound | ... | He-6(.) Li-6(.) Li-7(.) Be-7(.) He-8(.) Li-8(.) B-8(.) C-12(.) O-16(.)
+   K6 general: L > U                           : 15/27 | 17/29 | BOUND | BOUND | bbb | H-4(b) Li-4(b) H-5(b) He-5(b) Li-5(b) H-6(b) Be-6(b) H-7(b) He-7(b) B-7(b) Be-8(b) C-8(b)
+   K7 general: K2, no root twice               : 17/27 | 17/29 | BOUND | unbound | b.. | H-4(b) Li-4(b) He-5(b) Li-5(b) He-6(.) Li-7(.) Be-7(.) He-8(.) Li-8(.) B-8(.) C-12(.) O-16(.)
+   K8 general: K5, no root twice               : 20/27 | 20/29 | unbound | unbound | ... | He-6(.) Li-6(.) Li-7(.) Be-7(.) He-8(.) Li-8(.) B-8(.) C-12(.) O-16(.)
+   K9 general: K1, no root twice               : 20/27 | 20/29 | unbound | unbound | ... | He-6(.) Li-6(.) Li-7(.) Be-7(.) He-8(.) Li-8(.) B-8(.) C-12(.) O-16(.)
+
+   GUIDE (post hoc): is there ANY rule 'a cluster with this feature vector exists' that separates?  A vector is a witness for a bound nuclide if no unbound nuclide on two or more pixels meets it
+   four: witnesses per bound nuclide: He-6 0, Li-6 1, Li-7 0, Be-7 0, He-8 0, Li-8 3, B-8 3, C-12 0, O-16 5
+   four (mirror conflicts He-6/Be-6, He-8/C-8 set aside): witnesses per bound nuclide: He-6 0, Li-6 1, Li-7 0, Be-7 0, He-8 1, Li-8 4, B-8 4, C-12 1, O-16 6
+        Li-6 e.g.: D=0, CE>=1, every pixel pair closed, L>U
+        Li-8 e.g.: CL>=1, CE>=1, every pixel pair closed || L>U || CL>=1, L>U
+        He-8 e.g.: CL>=1, CE>=1, every pixel pair closed
+        C-12 e.g.: CL>=1, CE>=1, every pixel pair closed
+        O-16 e.g.: CL>=1, CE>=1, every pixel pair closed || CE>=1, every member closed || CL>=1, CE>=1, every member closed
+   general: witnesses per bound nuclide: He-6 0, Li-6 0, Li-7 0, Be-7 0, He-8 0, Li-8 2, B-8 2, C-12 0, O-16 4
+   general (mirror conflicts He-6/Be-6, He-8/C-8 set aside): witnesses per bound nuclide: He-6 1, Li-6 0, Li-7 0, Be-7 0, He-8 0, Li-8 2, B-8 2, C-12 0, O-16 4
+        Li-8 e.g.: CL>=1, CE>=1, every pixel pair closed, L>U || CL>=1, L>U, CL>U
+        He-6 e.g.: CL>=1, every pixel pair closed, L>U
+        O-16 e.g.: CE>=1, every member closed || CL>=1, CE>=1, every member closed || CE>=1, every pixel pair closed, every member closed
+   four: vectors He-5 5, Li-6 11, Li-7 11, Be-8 12; Li-6 not in He-5: 6; Li-6 not in (He-5 or Be-8): 1; Li-7 not in (He-5 or Be-8): 1
+        Li-6 only: D=0, CE>=1, every pixel pair closed, L>U
+        Li-7 only: CE>=1, every pixel pair closed, L>U
+   general: vectors He-5 16, Li-6 15, Li-7 11, Be-8 12; Li-6 not in He-5: 2; Li-6 not in (He-5 or Be-8): 0; Li-7 not in (He-5 or Be-8): 1
+        Li-7 only: CE>=1, every pixel pair closed, L>U
+
+== B. E17: a closed four on the links (phi) and further members in the second holon E8' = r(E8'')
+OK   B phi (run 2168) in integers: 9 phi(x) has q-products 81 <x,y> with all 240 (an isometry onto the edges and triangles of the nine links); nucleon roots are triangles: a proton +(the three places of the five outside its slot), a neutron -(origin, the two places of its slot)  [kinds the other way round in the by-hand guess: a slip]
+OK   B check against run 2168: each nucleon triangle is at rest in 15 stages with m^2 = 4/27 and is time-like nowhere else
+OK   B check against run 2168: a closed four's sum is a doubled edge 2(n_k - n_9), at rest (and time-like) in 0 of 126 stages; its four members rest together in 0 stages: so NO cluster holding a four has all members at rest in one stage, whatever is added
+
+   -- marked pair of links (1, 2): both of the five
+OK   B [both of the five] the mirror r in d_0 carries the 240 edges and triangles onto 240 integer vectors of norm 2 orthogonal to t, levels 44, 84, 70, 28, 14 (E8')
+      the nucleon roots in the second holon, mu = r(phi): (kind, level): how many: {('N', -4): 1, ('N', -1): 6, ('N', 2): 3, ('P', -2): 1, ('P', 1): 6, ('P', 4): 3}
+      mu alone in the 126 stages: (kind, level, stages at rest, m^2 at rest, stages time-like): how many: {('N', -4, 15, '[Fraction(12, 1)]', 126): 1, ('N', -1, 15, '[Fraction(4, 3)]', 35): 6, ('N', 2, 1, '[Fraction(4, 3)]', 118): 3, ('P', -2, 1, '[Fraction(4, 3)]', 118): 1, ('P', 1, 15, '[Fraction(4, 3)]', 35): 6, ('P', 4, 15, '[Fraction(12, 1)]', 126): 3}
+      a closed four of the second holon, r(phi(sum)): (stages at rest, m^2, stages time-like): how many of 30: {(0, '[]', 0): 18, (15, '[Fraction(64, 3)]', 126): 12}
+      products <phi(a), mu(b)> by the relation of a, b in one E8: {'exchange pair -13/3': 6, 'exchange pair -5/3': 8, 'exchange pair -1/3': 42, 'exchange pair 2/3': 36, 'exchange pair 4/3': 12, 'exchange pair 5/3': 36, 'link -5/3': 12, 'link -2/3': 24, 'link 1/3': 18, 'link 13/3': 6, 'perpendicular -8/3': 12, 'perpendicular -4/3': 12, 'perpendicular -2/3': 36, 'perpendicular -1/3': 24, 'perpendicular 1/3': 36, 'perpendicular 2/3': 12, 'perpendicular 4/3': 36, 'perpendicular 8/3': 12, 'same root -10/3': 4, 'same root 2/3': 4, 'same root 5/3': 12}
+      four + (0, 1) in E8' (He-5): 300 clusters; sum at rest in some stage: 282 (most stages 15; {0: 18, 1: 36, 5: 162, 15: 84}); m^2 at rest {'12': 270, '4/3': 1836} | all in the first holon: at rest 300 (no root twice: 240), time-like somewhere 300
+      four + (1, 0) in E8' (Li-5): 300 clusters; sum at rest in some stage: 270 (most stages 5; {0: 30, 1: 108, 5: 162}); m^2 at rest {'4/3': 612, '12': 306} | all in the first holon: at rest 300 (no root twice: 240), time-like somewhere 300
+      four + (0, 2) in E8' (He-6): 450 clusters; sum at rest in some stage: 252 (most stages 1; {0: 198, 1: 252}); m^2 at rest {'16/3': 216, '4/3': 36} | all in the first holon: at rest 450 (no root twice: 300), time-like somewhere 450
+      four + (1, 1) in E8' (Li-6): 1800 clusters; sum at rest in some stage: 1044 (most stages 5; {0: 756, 1: 792, 5: 252}); m^2 at rest {'16/3': 1440, '64/3': 612} | all in the first holon: at rest 0 (no root twice: 0), time-like somewhere 0
+      four + (2, 0) in E8' (Be-6): 450 clusters; sum at rest in some stage: 0 (most stages 0; {0: 450}); m^2 at rest {} | all in the first holon: at rest 90 (no root twice: 60), time-like somewhere 90
+      four + (1, 2) in E8' (Li-7): 1800 clusters; sum at rest in some stage: 1620 (most stages 5; {0: 180, 1: 864, 5: 756}); m^2 at rest {'12': 900, '4/3': 3744} | all in the first holon: at rest 1800 (no root twice: 1020), time-like somewhere 1800
+      four + (2, 1) in E8' (Be-7): 1800 clusters; sum at rest in some stage: 1548 (most stages 5; {0: 252, 1: 720, 5: 828}); m^2 at rest {'4/3': 2448, '12': 1188, '100/3': 1224} | all in the first holon: at rest 1800 (no root twice: 1020), time-like somewhere 1800
+      four + (2, 2) in E8' (Be-8): 900 clusters; sum at rest in some stage: 360 (most stages 15; {0: 540, 5: 216, 15: 144}); m^2 at rest {'64/3': 3240} | all in the first holon: at rest 0 (no root twice: 0), time-like somewhere 0
+      four + ONE root of E8' of level |A| = 0..4: (clusters with a rest stage, clusters, most stages, m^2): {0: (0, 1320, 0, []), 1: (2520, 2520, 15, ['4/3']), 2: (780, 2100, 5, ['4/3']), 3: (840, 840, 35, ['16/3']), 4: (420, 420, 15, ['12'])}
+
+   -- marked pair of links (1, 6): one of the five, one added
+OK   B [one of the five, one added] the mirror r in d_0 carries the 240 edges and triangles onto 240 integer vectors of norm 2 orthogonal to t, levels 44, 84, 70, 28, 14 (E8')
+      the nucleon roots in the second holon, mu = r(phi): (kind, level): how many: {('N', -1): 4, ('N', 2): 6, ('P', -2): 4, ('P', 1): 6}
+      mu alone in the 126 stages: (kind, level, stages at rest, m^2 at rest, stages time-like): how many: {('N', -1, 15, '[Fraction(4, 3)]', 35): 4, ('N', 2, 1, '[Fraction(4, 3)]', 118): 6, ('P', -2, 1, '[Fraction(4, 3)]', 118): 4, ('P', 1, 15, '[Fraction(4, 3)]', 35): 6}
+      a closed four of the second holon, r(phi(sum)): (stages at rest, m^2, stages time-like): how many of 30: {(0, '[]', 0): 24, (15, '[Fraction(64, 3)]', 126): 6}
+      products <phi(a), mu(b)> by the relation of a, b in one E8: {'exchange pair -1/3': 36, 'exchange pair 1/3': 20, 'exchange pair 2/3': 36, 'exchange pair 5/3': 48, 'link -5/3': 12, 'link -2/3': 24, 'link 1/3': 24, 'perpendicular -4/3': 6, 'perpendicular -2/3': 72, 'perpendicular -1/3': 6, 'perpendicular 1/3': 24, 'perpendicular 2/3': 48, 'perpendicular 4/3': 24, 'same root 2/3': 10, 'same root 5/3': 10}
+      four + (0, 1) in E8' (He-5): 300 clusters; sum at rest in some stage: 228 (most stages 15; {0: 72, 1: 72, 5: 132, 15: 24}); m^2 at rest {'4/3': 1092} | all in the first holon: at rest 300 (no root twice: 240), time-like somewhere 300
+      four + (1, 0) in E8' (Li-5): 300 clusters; sum at rest in some stage: 180 (most stages 5; {0: 120, 1: 108, 5: 72}); m^2 at rest {'4/3': 468} | all in the first holon: at rest 300 (no root twice: 240), time-like somewhere 300
+      four + (0, 2) in E8' (He-6): 450 clusters; sum at rest in some stage: 162 (most stages 1; {0: 288, 1: 162}); m^2 at rest {'4/3': 144, '12': 18} | all in the first holon: at rest 450 (no root twice: 300), time-like somewhere 450
+      four + (1, 1) in E8' (Li-6): 1800 clusters; sum at rest in some stage: 648 (most stages 5; {0: 1152, 1: 504, 5: 144}); m^2 at rest {'16/3': 1224} | all in the first holon: at rest 0 (no root twice: 0), time-like somewhere 0
+      four + (2, 0) in E8' (Be-6): 450 clusters; sum at rest in some stage: 162 (most stages 1; {0: 288, 1: 162}); m^2 at rest {'4/3': 162} | all in the first holon: at rest 90 (no root twice: 60), time-like somewhere 90
+      four + (1, 2) in E8' (Li-7): 1800 clusters; sum at rest in some stage: 1080 (most stages 5; {0: 720, 1: 792, 5: 288}); m^2 at rest {'4/3': 2016, '12': 216} | all in the first holon: at rest 1800 (no root twice: 1020), time-like somewhere 1800
+      four + (2, 1) in E8' (Be-7): 1800 clusters; sum at rest in some stage: 1080 (most stages 5; {0: 720, 1: 720, 5: 360}); m^2 at rest {'4/3': 1872, '12': 648} | all in the first holon: at rest 1800 (no root twice: 1020), time-like somewhere 1800
+      four + (2, 2) in E8' (Be-8): 900 clusters; sum at rest in some stage: 180 (most stages 15; {0: 720, 5: 144, 15: 36}); m^2 at rest {'64/3': 1260} | all in the first holon: at rest 0 (no root twice: 0), time-like somewhere 0
+      four + ONE root of E8' of level |A| = 0..4: (clusters with a rest stage, clusters, most stages, m^2): {0: (0, 1320, 0, []), 1: (2520, 2520, 15, ['4/3']), 2: (540, 2100, 5, ['4/3']), 3: (840, 840, 35, ['16/3']), 4: (420, 420, 15, ['12'])}
+
+   -- marked pair of links (1, 9): one of the five and the origin
+OK   B [one of the five and the origin] the mirror r in d_0 carries the 240 edges and triangles onto 240 integer vectors of norm 2 orthogonal to t, levels 44, 84, 70, 28, 14 (E8')
+      the nucleon roots in the second holon, mu = r(phi): (kind, level): how many: {('N', -4): 4, ('N', -1): 6, ('P', -2): 4, ('P', 1): 6}
+      mu alone in the 126 stages: (kind, level, stages at rest, m^2 at rest, stages time-like): how many: {('N', -4, 15, '[Fraction(12, 1)]', 126): 4, ('N', -1, 15, '[Fraction(4, 3)]', 35): 6, ('P', -2, 1, '[Fraction(4, 3)]', 118): 4, ('P', 1, 15, '[Fraction(4, 3)]', 35): 6}
+      a closed four of the second holon, r(phi(sum)): (stages at rest, m^2, stages time-like): how many of 30: {(15, '[Fraction(64, 3)]', 126): 24, (0, '[]', 0): 6}
+      products <phi(a), mu(b)> by the relation of a, b in one E8: {'exchange pair -13/3': 12, 'exchange pair -5/3': 8, 'exchange pair -1/3': 36, 'exchange pair 2/3': 48, 'exchange pair 4/3': 12, 'exchange pair 5/3': 24, 'link -5/3': 24, 'link -2/3': 12, 'link 1/3': 24, 'perpendicular -8/3': 24, 'perpendicular -4/3': 24, 'perpendicular -2/3': 24, 'perpendicular -1/3': 12, 'perpendicular 1/3': 48, 'perpendicular 2/3': 24, 'perpendicular 4/3': 24, 'same root -10/3': 4, 'same root 2/3': 4, 'same root 5/3': 12}
+      four + (0, 1) in E8' (He-5): 300 clusters; sum at rest in some stage: 300 (most stages 15; {1: 72, 5: 180, 15: 48}); m^2 at rest {'12': 1080, '4/3': 612} | all in the first holon: at rest 300 (no root twice: 240), time-like somewhere 300
+      four + (1, 0) in E8' (Li-5): 300 clusters; sum at rest in some stage: 300 (most stages 15; {1: 24, 5: 204, 15: 72}); m^2 at rest {'4/3': 2124} | all in the first holon: at rest 300 (no root twice: 240), time-like somewhere 300
+      four + (0, 2) in E8' (He-6): 450 clusters; sum at rest in some stage: 306 (most stages 1; {0: 144, 1: 306}); m^2 at rest {'64/3': 288, '4/3': 18} | all in the first holon: at rest 450 (no root twice: 300), time-like somewhere 450
+      four + (1, 1) in E8' (Li-6): 1800 clusters; sum at rest in some stage: 1080 (most stages 5; {0: 720, 1: 288, 5: 792}); m^2 at rest {'64/3': 1224, '16/3': 3024} | all in the first holon: at rest 0 (no root twice: 0), time-like somewhere 0
+      four + (2, 0) in E8' (Be-6): 450 clusters; sum at rest in some stage: 90 (most stages 1; {0: 360, 1: 90}); m^2 at rest {'16/3': 72, '4/3': 18} | all in the first holon: at rest 90 (no root twice: 60), time-like somewhere 90
+      four + (1, 2) in E8' (Li-7): 1800 clusters; sum at rest in some stage: 1800 (most stages 5; {1: 576, 5: 1224}); m^2 at rest {'100/3': 2448, '12': 3024, '4/3': 1224} | all in the first holon: at rest 1800 (no root twice: 1020), time-like somewhere 1800
+      four + (2, 1) in E8' (Be-7): 1800 clusters; sum at rest in some stage: 1656 (most stages 5; {0: 144, 1: 1008, 5: 648}); m^2 at rest {'12': 576, '4/3': 3672} | all in the first holon: at rest 1800 (no root twice: 1020), time-like somewhere 1800
+      four + (2, 2) in E8' (Be-8): 900 clusters; sum at rest in some stage: 720 (most stages 15; {0: 180, 5: 432, 15: 288}); m^2 at rest {'64/3': 6480} | all in the first holon: at rest 0 (no root twice: 0), time-like somewhere 0
+      four + ONE root of E8' of level |A| = 0..4: (clusters with a rest stage, clusters, most stages, m^2): {0: (0, 1320, 0, []), 1: (2520, 2520, 15, ['4/3']), 2: (1620, 2100, 5, ['4/3']), 3: (840, 840, 35, ['16/3']), 4: (420, 420, 15, ['12'])}
+
+   -- marked pair of links (6, 7): both added
+OK   B [both added] the mirror r in d_0 carries the 240 edges and triangles onto 240 integer vectors of norm 2 orthogonal to t, levels 44, 84, 70, 28, 14 (E8')
+      the nucleon roots in the second holon, mu = r(phi): (kind, level): how many: {('N', 2): 10, ('P', -2): 10}
+      mu alone in the 126 stages: (kind, level, stages at rest, m^2 at rest, stages time-like): how many: {('N', 2, 1, '[Fraction(4, 3)]', 118): 10, ('P', -2, 1, '[Fraction(4, 3)]', 118): 10}
+      a closed four of the second holon, r(phi(sum)): (stages at rest, m^2, stages time-like): how many of 30: {(0, '[]', 0): 30}
+      products <phi(a), mu(b)> by the relation of a, b in one E8: {'exchange pair -1/3': 120, 'exchange pair 7/3': 20, 'link 1/3': 60, 'perpendicular -4/3': 60, 'perpendicular 4/3': 120, 'same root 2/3': 20}
+      four + (0, 1) in E8' (He-5): 300 clusters; sum at rest in some stage: 120 (most stages 1; {0: 180, 1: 120}); m^2 at rest {'4/3': 120} | all in the first holon: at rest 300 (no root twice: 240), time-like somewhere 300
+      four + (1, 0) in E8' (Li-5): 300 clusters; sum at rest in some stage: 0 (most stages 0; {0: 300}); m^2 at rest {} | all in the first holon: at rest 300 (no root twice: 240), time-like somewhere 300
+      four + (0, 2) in E8' (He-6): 450 clusters; sum at rest in some stage: 90 (most stages 1; {0: 360, 1: 90}); m^2 at rest {'12': 90} | all in the first holon: at rest 450 (no root twice: 300), time-like somewhere 450
+      four + (1, 1) in E8' (Li-6): 1800 clusters; sum at rest in some stage: 0 (most stages 0; {0: 1800}); m^2 at rest {} | all in the first holon: at rest 0 (no root twice: 0), time-like somewhere 0
+      four + (2, 0) in E8' (Be-6): 450 clusters; sum at rest in some stage: 90 (most stages 1; {0: 360, 1: 90}); m^2 at rest {'12': 90} | all in the first holon: at rest 90 (no root twice: 60), time-like somewhere 90
+      four + (1, 2) in E8' (Li-7): 1800 clusters; sum at rest in some stage: 0 (most stages 0; {0: 1800}); m^2 at rest {} | all in the first holon: at rest 1800 (no root twice: 1020), time-like somewhere 1800
+      four + (2, 1) in E8' (Be-7): 1800 clusters; sum at rest in some stage: 720 (most stages 1; {0: 1080, 1: 720}); m^2 at rest {'12': 720} | all in the first holon: at rest 1800 (no root twice: 1020), time-like somewhere 1800
+      four + (2, 2) in E8' (Be-8): 900 clusters; sum at rest in some stage: 0 (most stages 0; {0: 900}); m^2 at rest {} | all in the first holon: at rest 0 (no root twice: 0), time-like somewhere 0
+      four + ONE root of E8' of level |A| = 0..4: (clusters with a rest stage, clusters, most stages, m^2): {0: (0, 1320, 0, []), 1: (2520, 2520, 15, ['4/3']), 2: (300, 2100, 1, ['4/3']), 3: (840, 840, 5, ['16/3']), 4: (420, 420, 5, ['12'])}
+
+   -- marked pair of links (6, 9): one added and the origin
+OK   B [one added and the origin] the mirror r in d_0 carries the 240 edges and triangles onto 240 integer vectors of norm 2 orthogonal to t, levels 44, 84, 70, 28, 14 (E8')
+      the nucleon roots in the second holon, mu = r(phi): (kind, level): how many: {('N', -1): 10, ('P', -2): 10}
+      mu alone in the 126 stages: (kind, level, stages at rest, m^2 at rest, stages time-like): how many: {('N', -1, 15, '[Fraction(4, 3)]', 35): 10, ('P', -2, 1, '[Fraction(4, 3)]', 118): 10}
+      a closed four of the second holon, r(phi(sum)): (stages at rest, m^2, stages time-like): how many of 30: {(15, '[Fraction(64, 3)]', 126): 30}
+      products <phi(a), mu(b)> by the relation of a, b in one E8: {'exchange pair -1/3': 60, 'exchange pair 1/3': 20, 'exchange pair 2/3': 60, 'link -5/3': 60, 'perpendicular -4/3': 30, 'perpendicular -2/3': 120, 'perpendicular -1/3': 30, 'same root 2/3': 10, 'same root 5/3': 10}
+      four + (0, 1) in E8' (He-5): 300 clusters; sum at rest in some stage: 300 (most stages 5; {1: 180, 5: 120}); m^2 at rest {'4/3': 780} | all in the first holon: at rest 300 (no root twice: 240), time-like somewhere 300
+      four + (1, 0) in E8' (Li-5): 300 clusters; sum at rest in some stage: 300 (most stages 5; {1: 120, 5: 180}); m^2 at rest {'4/3': 1020} | all in the first holon: at rest 300 (no root twice: 240), time-like somewhere 300
+      four + (0, 2) in E8' (He-6): 450 clusters; sum at rest in some stage: 90 (most stages 1; {0: 360, 1: 90}); m^2 at rest {'4/3': 90} | all in the first holon: at rest 450 (no root twice: 300), time-like somewhere 450
+      four + (1, 1) in E8' (Li-6): 1800 clusters; sum at rest in some stage: 1800 (most stages 5; {1: 720, 5: 1080}); m^2 at rest {'16/3': 6120} | all in the first holon: at rest 0 (no root twice: 0), time-like somewhere 0
+      four + (2, 0) in E8' (Be-6): 450 clusters; sum at rest in some stage: 90 (most stages 1; {0: 360, 1: 90}); m^2 at rest {'12': 90} | all in the first holon: at rest 90 (no root twice: 60), time-like somewhere 90
+      four + (1, 2) in E8' (Li-7): 1800 clusters; sum at rest in some stage: 1800 (most stages 5; {1: 720, 5: 1080}); m^2 at rest {'12': 6120} | all in the first holon: at rest 1800 (no root twice: 1020), time-like somewhere 1800
+      four + (2, 1) in E8' (Be-7): 1800 clusters; sum at rest in some stage: 1080 (most stages 1; {0: 720, 1: 1080}); m^2 at rest {'12': 1080} | all in the first holon: at rest 1800 (no root twice: 1020), time-like somewhere 1800
+      four + (2, 2) in E8' (Be-8): 900 clusters; sum at rest in some stage: 900 (most stages 15; {5: 720, 15: 180}); m^2 at rest {'64/3': 6300} | all in the first holon: at rest 0 (no root twice: 0), time-like somewhere 0
+      four + ONE root of E8' of level |A| = 0..4: (clusters with a rest stage, clusters, most stages, m^2): {0: (0, 1320, 0, []), 1: (2520, 2520, 15, ['4/3']), 2: (1500, 2100, 5, ['4/3']), 3: (840, 840, 35, ['16/3']), 4: (420, 420, 15, ['12'])}
+
+   products <triangle of the links, root of E8'> over all 168 x 240 (marked pair both of the five; the same for every pair by S_9): level: {product: count}
+      |A| = 0: {'-1': 1848, '0': 3696, '1': 1848}
+      |A| = 1: {'-5/3': 504, '-4/3': 1260, '-2/3': 2604, '-1/3': 2688, '1/3': 2688, '2/3': 2604, '4/3': 1260, '5/3': 504}
+      |A| = 2: {'-8/3': 210, '-7/3': 280, '-5/3': 700, '-4/3': 1260, '-2/3': 1750, '-1/3': 1680, '1/3': 1680, '2/3': 1750, '4/3': 1260, '5/3': 700, '7/3': 280, '8/3': 210}
+      |A| = 3: {'-4': 28, '-3': 168, '-2': 728, '-1': 1008, '0': 840, '1': 1008, '2': 728, '3': 168, '4': 28}
+      |A| = 4: {'-13/3': 84, '-10/3': 14, '-8/3': 210, '-5/3': 280, '-4/3': 420, '-1/3': 168, '1/3': 168, '4/3': 420, '5/3': 280, '8/3': 210, '10/3': 14, '13/3': 84}
+OK   B <triangle, b> = (sum of b on its three links) - A/3: an integer exactly at levels 0 and +-3
+   pairs (triangle, root of E8') with product -1, i.e. a sum of norm 2: (level of the root, coordinates, N-perp?, t-perp?): count
+      ('level 0', 'thirds', "in E8''", 'not t-perp'): 1848
+      ('level 3', 'thirds', 'not N-perp', 'not t-perp'): 1008
+OK   B a triangle plus a root of E8' is never a lattice vector of M_17 unless the root is at level 0 or +-3, and is never a root of E8'; it is a root of E8'' exactly when the root of E8' is a common one (level 0) | {'level 3': 1008, 'level 0': 1848}
+
+   C (B as a criterion): 'four on the links + the rest in the second holon; bound iff the sum rests in some stage'; A <= 4 as R12; nuclides whose rest does not fit one block: no cluster (unbound)
+   KB both of the five                         : 21/27 | 21/29 | BOUND | BOUND | bb. | He-5(b) Li-5(b) He-8(.) Li-8(.) Be-8(b) B-8(.) C-12(.) O-16(.)
+   KB one of the five, one added               : 20/27 | 20/29 | BOUND | BOUND | bb. | He-5(b) Li-5(b) Be-6(b) He-8(.) Li-8(.) Be-8(b) B-8(.) C-12(.) O-16(.)
+   KB one of the five and the origin           : 20/27 | 20/29 | BOUND | BOUND | bb. | He-5(b) Li-5(b) Be-6(b) He-8(.) Li-8(.) Be-8(b) B-8(.) C-12(.) O-16(.)
+   KB both added                               : 20/27 | 20/29 | BOUND | unbound | ... | He-5(b) Li-6(.) Be-6(b) Li-7(.) He-8(.) Li-8(.) B-8(.) C-12(.) O-16(.)
+   KB one added and the origin                 : 20/27 | 20/29 | BOUND | BOUND | bb. | He-5(b) Li-5(b) Be-6(b) He-8(.) Li-8(.) Be-8(b) B-8(.) C-12(.) O-16(.)
+   KB any marked pair                          : 20/27 | 20/29 | BOUND | BOUND | bb. | He-5(b) Li-5(b) Be-6(b) He-8(.) Li-8(.) Be-8(b) B-8(.) C-12(.) O-16(.)
+
+checks: 17, failing: 0 []   (total time 8 s)

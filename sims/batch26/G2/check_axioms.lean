@@ -1,0 +1,6 @@
+import Physics.Attach.Batch26.PerihelionFromTheMotion
+
+open Physics.Attach.Batch26.PerihelionFromTheMotion
+
+#print axioms geodesic4_equatorial_isTowerGeodesic
+#print axioms perihelion_from_geodesic4

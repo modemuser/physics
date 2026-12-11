@@ -1,0 +1,655 @@
+{
+ "1a_inner_walk_charges": {
+  "0.05": {
+   "scale": 0.05,
+   "Theta": 0.9833906025417483,
+   "mu": 0.18251345638118083,
+   "moving_eigenvalues_phase": [
+    -0.18251345638118044,
+    0.1825134563811807
+   ],
+   "phase=-0.1825": {
+    "weights": {
+     "M+": 0.2650458556225374,
+     "M-": 0.2683141911388781,
+     "D5": 0.08777820602691261,
+     "A3": 0.088959630029816,
+     "H(10,6)": 0.2899021171818559
+    },
+    "Q_electric": {
+     "exp": 0.027379584407769348,
+     "pred_formula": 0.027379584407769306,
+     "var": 0.3002757786227235,
+     "sqrt<q^2>_uniform": 0.5773502691896257
+    },
+    "T3": {
+     "exp": 0.0013972552704655033,
+     "pred_formula": 0.0013972552704654931,
+     "var": 0.11265949734088601,
+     "sqrt<q^2>_uniform": 0.3535533905932738
+    },
+    "Y_A": {
+     "exp": 0.025982329137303847,
+     "pred_formula": 0.025982329137303816,
+     "var": 0.18763086677133767,
+     "sqrt<q^2>_uniform": 0.45643546458763845
+    },
+    "colour1": {
+     "exp": 0.015927408010172454,
+     "pred_formula": 0.015927408010172523,
+     "var": 0.450588526626819,
+     "sqrt<q^2>_uniform": 0.7071067811865476
+    },
+    "colour3": {
+     "exp": -0.022566453729110807,
+     "pred_formula": -0.02256645372911079,
+     "var": 0.4505371989263268,
+     "sqrt<q^2>_uniform": 0.7071067811865476
+    },
+    "node6_coeff": {
+     "exp": -1.6952610889382043,
+     "pred_formula": -1.6952610889382018,
+     "var": 2.126478042886087,
+     "sqrt<q^2>_uniform": 1.7320508075688772
+    }
+   },
+   "phase=0.1825": {
+    "weights": {
+     "M+": 0.268314191138878,
+     "M-": 0.2650458556225372,
+     "D5": 0.08777820602691266,
+     "A3": 0.08895963002981636,
+     "H(10,6)": 0.289902117181856
+    },
+    "Q_electric": {
+     "exp": -0.02737958440776941,
+     "pred_formula": -0.027379584407769306,
+     "var": 0.3002757786227235,
+     "sqrt<q^2>_uniform": 0.5773502691896257
+    },
+    "T3": {
+     "exp": -0.0013972552704655493,
+     "pred_formula": -0.0013972552704654931,
+     "var": 0.112659497340886,
+     "sqrt<q^2>_uniform": 0.3535533905932738
+    },
+    "Y_A": {
+     "exp": -0.02598232913730386,
+     "pred_formula": -0.025982329137303816,
+     "var": 0.18763086677133764,
+     "sqrt<q^2>_uniform": 0.45643546458763845
+    },
+    "colour1": {
+     "exp": -0.01592740801017254,
+     "pred_formula": -0.015927408010172523,
+     "var": 0.45058852662681903,
+     "sqrt<q^2>_uniform": 0.7071067811865476
+    },
+    "colour3": {
+     "exp": 0.022566453729110744,
+     "pred_formula": 0.02256645372911079,
+     "var": 0.45053719892632693,
+     "sqrt<q^2>_uniform": 0.7071067811865476
+    },
+    "node6_coeff": {
+     "exp": 1.695261088938205,
+     "pred_formula": 1.6952610889382018,
+     "var": 2.1264780428860877,
+     "sqrt<q^2>_uniform": 1.7320508075688772
+    }
+   },
+   "n_plus1,n_minus1": [
+    119,
+    119
+   ],
+   "frozen_max_abs_matrix_element_of_Q_inside_eigenspace": {
+    "+1": 7.576573084311063e-14,
+    "+1_max|p(e)-p(-e)|": 1.723066134218243e-13,
+    "-1": 1.7049489670464046e-13,
+    "-1_max|p(e)-p(-e)|": 2.1582735598713043e-13
+   },
+   "diag_operators_commuting_with_A": 1
+  },
+  "0.3": {
+   "scale": 0.3,
+   "Theta": 0.7902896675776172,
+   "mu": 0.6595147269095695,
+   "moving_eigenvalues_phase": [
+    -0.6595147269095699,
+    0.6595147269095695
+   ],
+   "phase=-0.6595": {
+    "weights": {
+     "M+": 0.2469970865616134,
+     "M-": 0.28574756615961183,
+     "D5": 0.10820714206361519,
+     "A3": 0.07525244364875082,
+     "H(10,6)": 0.2837957615664091
+    },
+    "Q_electric": {
+     "exp": 0.09157280042027441,
+     "pred_formula": 0.09157280042027435,
+     "var": 0.3039621186191814,
+     "sqrt<q^2>_uniform": 0.5773502691896257
+    },
+    "T3": {
+     "exp": -0.010656185327485442,
+     "pred_formula": -0.010656185327485473,
+     "var": 0.11461061553896225,
+     "sqrt<q^2>_uniform": 0.3535533905932738
+    },
+    "Y_A": {
+     "exp": 0.10222898574775985,
+     "pred_formula": 0.1022289857477598,
+     "var": 0.18888459800302176,
+     "sqrt<q^2>_uniform": 0.45643546458763845
+    },
+    "colour1": {
+     "exp": -0.04512152592037792,
+     "pred_formula": -0.045121525920377936,
+     "var": 0.45807762283236225,
+     "sqrt<q^2>_uniform": 0.7071067811865476
+    },
+    "colour3": {
+     "exp": -0.004869265013595417,
+     "pred_formula": -0.004869265013595415,
+     "var": 0.4585293131552886,
+     "sqrt<q^2>_uniform": 0.7071067811865476
+    },
+    "node6_coeff": {
+     "exp": -1.4892568602752974,
+     "pred_formula": -1.4892568602752967,
+     "var": 2.2778132536617965,
+     "sqrt<q^2>_uniform": 1.7320508075688772
+    }
+   },
+   "phase=0.6595": {
+    "weights": {
+     "M+": 0.2857475661596116,
+     "M-": 0.24699708656161323,
+     "D5": 0.10820714206361509,
+     "A3": 0.07525244364875086,
+     "H(10,6)": 0.28379576156640907
+    },
+    "Q_electric": {
+     "exp": -0.09157280042027428,
+     "pred_formula": -0.09157280042027435,
+     "var": 0.30396211861918127,
+     "sqrt<q^2>_uniform": 0.5773502691896257
+    },
+    "T3": {
+     "exp": 0.010656185327485499,
+     "pred_formula": 0.010656185327485473,
+     "var": 0.1146106155389622,
+     "sqrt<q^2>_uniform": 0.3535533905932738
+    },
+    "Y_A": {
+     "exp": -0.10222898574775979,
+     "pred_formula": -0.1022289857477598,
+     "var": 0.18888459800302165,
+     "sqrt<q^2>_uniform": 0.45643546458763845
+    },
+    "colour1": {
+     "exp": 0.04512152592037796,
+     "pred_formula": 0.045121525920377936,
+     "var": 0.4580776228323619,
+     "sqrt<q^2>_uniform": 0.7071067811865476
+    },
+    "colour3": {
+     "exp": 0.004869265013595437,
+     "pred_formula": 0.004869265013595415,
+     "var": 0.45852931315528833,
+     "sqrt<q^2>_uniform": 0.7071067811865476
+    },
+    "node6_coeff": {
+     "exp": 1.4892568602752962,
+     "pred_formula": 1.4892568602752967,
+     "var": 2.277813253661799,
+     "sqrt<q^2>_uniform": 1.7320508075688772
+    }
+   },
+   "n_plus1,n_minus1": [
+    119,
+    119
+   ],
+   "frozen_max_abs_matrix_element_of_Q_inside_eigenspace": {
+    "+1": 3.5365594471852047e-13,
+    "+1_max|p(e)-p(-e)|": 3.943512183468556e-13,
+    "-1": 1.7892333413328877e-11,
+    "-1_max|p(e)-p(-e)|": 5.5104143470430245e-11
+   },
+   "diag_operators_commuting_with_A": 1
+  },
+  "C_commutes_with_A (|Rev conj(A) Rev - A|)": 0.0,
+  "conj(A(xi)) = A(-xi) error": 0.0,
+  "Rev A(-xi) Rev = A(xi) error": 0.0,
+  "C maps eigenvalue phase -0.6595 to": 0.6595147269095695,
+  "1.0": {
+   "scale": 1.0,
+   "Theta": -0.035801960718500885,
+   "mu": 1.6066059403035613,
+   "moving_eigenvalues_phase": [
+    -1.6066059403035613,
+    1.6066059403035613
+   ],
+   "phase=-1.6066": {
+    "weights": {
+     "M+": 0.1848543734852477,
+     "M-": 0.34618688459512326,
+     "D5": 0.16984634952295607,
+     "A3": 0.050098352622990235,
+     "H(10,6)": 0.249014039773683
+    },
+    "Q_electric": {
+     "exp": 0.005060924403121166,
+     "pred_formula": 0.005060924403121214,
+     "var": 0.33427862693294824,
+     "sqrt<q^2>_uniform": 0.5773502691896257
+    },
+    "T3": {
+     "exp": -0.002612805390199589,
+     "pred_formula": -0.002612805390199559,
+     "var": 0.12545635153541132,
+     "sqrt<q^2>_uniform": 0.3535533905932738
+    },
+    "Y_A": {
+     "exp": 0.0076737297933207466,
+     "pred_formula": 0.007673729793320777,
+     "var": 0.20879457587834896,
+     "sqrt<q^2>_uniform": 0.45643546458763845
+    },
+    "colour1": {
+     "exp": -0.0018535021801638846,
+     "pred_formula": -0.0018535021801638959,
+     "var": 0.5008562884672613,
+     "sqrt<q^2>_uniform": 0.7071067811865476
+    },
+    "colour3": {
+     "exp": -0.001477245974185754,
+     "pred_formula": -0.001477245974185728,
+     "var": 0.5014377005062215,
+     "sqrt<q^2>_uniform": 0.7071067811865476
+    },
+    "node6_coeff": {
+     "exp": -0.019811174475155457,
+     "pred_formula": -0.01981117447515553,
+     "var": 3.0050438478208883,
+     "sqrt<q^2>_uniform": 1.7320508075688772
+    }
+   },
+   "phase=1.6066": {
+    "weights": {
+     "M+": 0.34618688459512315,
+     "M-": 0.18485437348524758,
+     "D5": 0.169846349522956,
+     "A3": 0.05009835262299022,
+     "H(10,6)": 0.2490140397736829
+    },
+    "Q_electric": {
+     "exp": -0.0050609244031212045,
+     "pred_formula": -0.005060924403121214,
+     "var": 0.3342786269329481,
+     "sqrt<q^2>_uniform": 0.5773502691896257
+    },
+    "T3": {
+     "exp": 0.002612805390199577,
+     "pred_formula": 0.002612805390199559,
+     "var": 0.12545635153541126,
+     "sqrt<q^2>_uniform": 0.3535533905932738
+    },
+    "Y_A": {
+     "exp": -0.007673729793320785,
+     "pred_formula": -0.007673729793320777,
+     "var": 0.2087945758783489,
+     "sqrt<q^2>_uniform": 0.45643546458763845
+    },
+    "colour1": {
+     "exp": 0.0018535021801638438,
+     "pred_formula": 0.0018535021801638959,
+     "var": 0.500856288467261,
+     "sqrt<q^2>_uniform": 0.7071067811865476
+    },
+    "colour3": {
+     "exp": 0.0014772459741857601,
+     "pred_formula": 0.001477245974185728,
+     "var": 0.5014377005062213,
+     "sqrt<q^2>_uniform": 0.7071067811865476
+    },
+    "node6_coeff": {
+     "exp": 0.019811174475155457,
+     "pred_formula": 0.01981117447515553,
+     "var": 3.0050438478208865,
+     "sqrt<q^2>_uniform": 1.7320508075688772
+    }
+   },
+   "n_plus1,n_minus1": [
+    119,
+    119
+   ],
+   "frozen_max_abs_matrix_element_of_Q_inside_eigenspace": {
+    "+1": 2.935481733709889e-13,
+    "+1_max|p(e)-p(-e)|": 1.9664270212160773e-12,
+    "-1": 3.126078571631429e-13,
+    "-1_max|p(e)-p(-e)|": 4.0536463075113716e-12
+   },
+   "diag_operators_commuting_with_A": 1
+  }
+ },
+ "1a_weight_diagram_hops_from_M+": {
+  "('D5', 'M+')": 640,
+  "('H(10,6)', 'M-')": 960,
+  "('A3', 'M+')": 192
+ },
+ "1a_graph: gauge hops (40+12) on M+": {
+  "n": 64,
+  "symmetric": true,
+  "degrees": [
+   13
+  ],
+  "normalised_adjacency_eigs(cos mu): value:mult": {
+   "1.0": 1,
+   "0.692308": 3,
+   "0.384615": 5,
+   "0.076923": 25,
+   "-0.230769": 30
+  },
+  "components": 1
+ },
+ "1a_graph: gauge hops on M+uM-": {
+  "n": 128,
+  "symmetric": true,
+  "degrees": [
+   13
+  ],
+  "normalised_adjacency_eigs(cos mu): value:mult": {
+   "1.0": 2,
+   "0.692308": 6,
+   "0.384615": 10,
+   "0.076923": 50,
+   "-0.230769": 60
+  },
+  "components": 2
+ },
+ "1a_graph: (10,6) hops only on M+uM-": {
+  "n": 128,
+  "symmetric": true,
+  "degrees": [
+   15
+  ],
+  "normalised_adjacency_eigs(cos mu): value:mult": {
+   "1.0": 1,
+   "0.6": 5,
+   "0.333333": 3,
+   "0.2": 25,
+   "0.066667": 30,
+   "-0.066667": 30,
+   "-0.2": 25,
+   "-0.333333": 3,
+   "-0.6": 5,
+   "-1.0": 1
+  },
+  "components": 1,
+  "edges within M+ / within M- / between": [
+   0.0,
+   0.0,
+   1920.0
+  ],
+  "bipartite_between_M+_and_M-": true
+ },
+ "1a_graph: all non-matter roots on M+uM-": {
+  "n": 128,
+  "symmetric": true,
+  "degrees": [
+   28
+  ],
+  "normalised_adjacency_eigs(cos mu): value:mult": {
+   "1.0": 1,
+   "0.5": 8,
+   "0.142857": 28,
+   "-0.071429": 56,
+   "-0.142857": 35
+  },
+  "components": 1
+ },
+ "1a_Rev_is_automorphism_of_all_root_graph": true,
+ "1b_counts": {
+  "c_eL (full gauge charge of the left electron)": "(T3=-1/2,Y=-1/2,col=('0', '0'))",
+  "c_eR (right electron: T3=0,Y=-1)": "(T3=0,Y=-1,col=('0', '0'))",
+  "rules": {
+   "R1 M+ (every label V_L)": {
+    "fields": 64,
+    "species_total_L,R": [
+     64,
+     64
+    ],
+    "vector_like": false,
+    "N(c_eL,L),N(c_eL,R)": [
+     4,
+     0
+    ],
+    "N(c_eR,L),N(c_eR,R)": [
+     0,
+     4
+    ],
+    "n_charge_vectors_with_N(c,L)!=N(c,R)": 30
+   },
+   "R1 M+uM- (every label V_L)": {
+    "fields": 128,
+    "species_total_L,R": [
+     128,
+     128
+    ],
+    "vector_like": true,
+    "N(c_eL,L),N(c_eL,R)": [
+     4,
+     4
+    ],
+    "N(c_eR,L),N(c_eR,R)": [
+     4,
+     4
+    ],
+    "n_charge_vectors_with_N(c,L)!=N(c,R)": 0
+   },
+   "R2 (V_L on M+, V_R on M-), independent": {
+    "fields": 128,
+    "species_total_L,R": [
+     128,
+     128
+    ],
+    "vector_like": false,
+    "N(c_eL,L),N(c_eL,R)": [
+     8,
+     0
+    ],
+    "N(c_eR,L),N(c_eR,R)": [
+     0,
+     8
+    ],
+    "n_charge_vectors_with_N(c,L)!=N(c,R)": 30
+   },
+   "R3 M+ (V_L+V_R on each label of M+)": {
+    "fields": 128,
+    "species_total_L,R": [
+     128,
+     128
+    ],
+    "vector_like": true,
+    "N(c_eL,L),N(c_eL,R)": [
+     4,
+     4
+    ],
+    "N(c_eR,L),N(c_eR,R)": [
+     4,
+     4
+    ],
+    "n_charge_vectors_with_N(c,L)!=N(c,R)": 0
+   },
+   "R3 M+uM- (V_L+V_R on each label)": {
+    "fields": 256,
+    "species_total_L,R": [
+     256,
+     256
+    ],
+    "vector_like": true,
+    "N(c_eL,L),N(c_eL,R)": [
+     8,
+     8
+    ],
+    "N(c_eR,L),N(c_eR,R)": [
+     8,
+     8
+    ],
+    "n_charge_vectors_with_N(c,L)!=N(c,R)": 0
+   },
+   "R2 identified: (-e,R)=conj(e,L)": {
+    "fields": 64,
+    "species_total_L,R": [
+     64,
+     64
+    ],
+    "vector_like": false,
+    "N(c_eL,L),N(c_eL,R)": [
+     4,
+     0
+    ],
+    "N(c_eR,L),N(c_eR,R)": [
+     0,
+     4
+    ],
+    "n_charge_vectors_with_N(c,L)!=N(c,R)": 30
+   },
+   "R3 M+ identified": {
+    "fields": 128,
+    "species_total_L,R": [
+     128,
+     128
+    ],
+    "vector_like": true,
+    "N(c_eL,L),N(c_eL,R)": [
+     4,
+     4
+    ],
+    "N(c_eR,L),N(c_eR,R)": [
+     4,
+     4
+    ],
+    "n_charge_vectors_with_N(c,L)!=N(c,R)": 0
+   },
+   "R3 M+uM- identified": {
+    "fields": 128,
+    "species_total_L,R": [
+     128,
+     128
+    ],
+    "vector_like": true,
+    "N(c_eL,L),N(c_eL,R)": [
+     4,
+     4
+    ],
+    "N(c_eR,L),N(c_eR,R)": [
+     4,
+     4
+    ],
+    "n_charge_vectors_with_N(c,L)!=N(c,R)": 0
+   }
+  }
+ },
+ "1b_Q_only_electron_R1M+ (L,R) at Q=-1,colourless": [
+  4,
+  4
+ ],
+ "2_inversion_spin_tick": {
+  "Rev8 V_L(-k) Rev8 (inversion applied to V_L)": {
+   "V_L(k)": 0,
+   "V_L(k)^-1": 1,
+   "V_R(k)": 1,
+   "V_R(k)^-1": 0
+  },
+  "Rev8 V_R(-k) Rev8 (inversion applied to V_R)": {
+   "V_L(k)": 1,
+   "V_L(k)^-1": 0,
+   "V_R(k)": 0,
+   "V_R(k)^-1": 1
+  },
+  "pure Rev8 as map: |Rev8 V_L(-k) Rev8 - V_L(k)|, vs V_R(k), V_L(k)^-1": [
+   0.9471757619368633,
+   0.760645603145095,
+   0.5161772901037032
+  ],
+  "X found residual": 4.996003610813204e-16,
+  "X proportional to T2?": 1.0000000000000007,
+  "X proportional to T2 Rev8?": 2.6645352591003757e-15,
+  "X proportional to Rev8 T2?": 3.1086244689504383e-15,
+  "X proportional to T1?": 1.3333333333333335,
+  "CRY-622: |conj(V_R(k)) - T2 V_L(-k) T2^-1|": 1.1518563880486e-15,
+  "CRY-622 for L: |conj(V_L(k)) - T2^-1 V_R(-k) T2|": 1.0754743449969961e-15,
+  "|conj V_L(k) - V_L(-k)|, |conj V_R(k)-V_R(-k)|": [
+   1.0609754466954278,
+   1.0609754466954278
+  ]
+ },
+ "2_scalar_1920_walk": {
+  "|Inv U(-P) Inv - U(P)| (unitary inversion, P=(k,xi))": 0.0,
+  "|Inv U(-P) Inv - U(P)^-1|": 0.0020833333331302015,
+  "tick reversal permutation maps (n_j,e)->(-n_j,-e): Rev8 x Rev240 (the whole root); this is the same permutation as Inv": true,
+  "label e conserved by the tick? max |<l,-e| U |l,e>| leak: coin spreads uniformly over all 240 e: weight per e of an output state = 1/240 each": true
+ },
+ "3_copy_pairs": {
+  "(1, 2)": {
+   "n_roots": 80,
+   "distinct_joining_roots": 10,
+   "U1 charge of joining root": [
+    "-2/3"
+   ]
+  },
+  "(1, 3)": {
+   "n_roots": 80,
+   "distinct_joining_roots": 10,
+   "U1 charge of joining root": [
+    "-2/3"
+   ]
+  },
+  "(1, 4)": {
+   "n_roots": 80,
+   "distinct_joining_roots": 10,
+   "U1 charge of joining root": [
+    "2/3"
+   ]
+  },
+  "(2, 3)": {
+   "n_roots": 80,
+   "distinct_joining_roots": 10,
+   "U1 charge of joining root": [
+    "-2/3"
+   ]
+  },
+  "(2, 4)": {
+   "n_roots": 80,
+   "distinct_joining_roots": 10,
+   "U1 charge of joining root": [
+    "2/3"
+   ]
+  },
+  "(3, 4)": {
+   "n_roots": 80,
+   "distinct_joining_roots": 10,
+   "U1 charge of joining root": [
+    "2/3"
+   ]
+  }
+ },
+ "3_selection": {
+  "joining roots with U(1)=-2/3: copies and number of pair-types they appear in": {
+   "1": 2,
+   "2": 2,
+   "3": 2
+  },
+  "joining roots with U(1)=2/3: copies and number of pair-types they appear in": {
+   "1": 1,
+   "4": 3,
+   "2": 1,
+   "3": 1
+  }
+ },
+ "3_any_joining_root_with_U1_zero": false
+}

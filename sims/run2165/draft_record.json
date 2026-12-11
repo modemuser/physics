@@ -1,0 +1,76 @@
+[
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2165
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "open_class": "lead",
+  "kind": "result",
+  "weight": "minor",
+  "see": [
+   "CRY-1835",
+   "CRY-1836",
+   "CRY-1890",
+   "CRY-1692",
+   "CRY-1620"
+  ],
+  "title": "The raster's 240 steps projected to space give the body-centred lattice of the four links (time along their sum) or a hexagonal prism (time along the day vector), never a net of twelve alone; no time axis of the complement's lattice tried gives twelve nearest neighbours",
+  "statement": "Computed, exact (run 2165; a subagent's run; raster = E8's root lattice, CRY-1835; V4 = b, u2 and the plane of thirds; links n1..n4 = c1, c2, c3, -c4 of the still five, Phi_5 of CRY-1836, re-derived from core). STRUCTURE. 240 = 20 (moving A4: no part in V4) + 20 (still A4) + 100 + 100. Frame (T), time = tau = n1+n2+n3+n4, place = sum a_j s_j: 43 distinct steps; squared length -> (steps, roots): 0 (1, 20), 3/4 (8, 90), 1 (6, 36), 2 (12, 36), 11/4 (6, 30), 3 (2, 20), 19/4 (6, 6), 27/4 (2, 2); the image is the body-centred lattice A3*; the twelve face-centred steps s_i - s_j are all images, six of one root and six of five; the 20 movers of the five places stay at one place; the picture is not symmetric under the cube (link 4 singled out), and the tick does not keep tau (tau = 3b/10 - u2/2). Frame (B), time = b: 29 distinct steps; 30 roots stay (the movers and +-the five places); the image is A2* (|w|^2 = 2/3) + Z u2/2, a hexagonal prism for every form c2|P2|^2 + c3|P3|^2, nearest steps 6 or 2; a face-centred lattice lies in it iff c2/c3 = 8/(3 m^2) (by hand): not for q5 (3), Phi_Z (1), the day map D4 (9/4); for Phi_tau (1/6) six of its twelve steps are images of no root. The nine pixels of the tick's simplex in frame (B) are one point (the origin and the five places) and a triangle (the three added places at u2/2 - w_k), a regular tetrahedron iff c2/c3 = 8/3; q5 gives 13/6 against 2. Scan: M projected along the 401 primitive time-like axes with |t_i| <= 3 has 2, 6 or 8 nearest neighbours (368, 28, 5 axes; 8 only for tau and its images), never 12. NOT shown: axes beyond the scan; any dynamics; that a nucleon is a pixel. Frame (T) depends on which of c4, c5 is the fourth link and on Phi_5 among the maps of CRY-1836.",
+  "open": "Predictions: body-centred in frame (T) with the twelve present but unequal, held; hexagonal prism in frame (B), held; 'a few time axes give twelve' FAILED (none). The net of twelve of CRY-1890 does not come out of the projection; it stays a put-in of the nuclear table. Lead: the ratio 8/3 beside q5's 3."
+ },
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2165
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "open_class": "lead",
+  "kind": "result",
+  "weight": "minor",
+  "see": [
+   "CRY-1835",
+   "CRY-1836",
+   "CRY-975",
+   "CRY-1692",
+   "CRY-1893"
+  ],
+  "title": "Of the 7560 subsystems A3 of E8 (nets of twelve) the tick keeps none and the eight reflections' turn none; two ticks keep exactly two, the A3 on four of the still five, which is the four links' own but has signature (2, 1) for the links' form and shares only the plane of thirds with space's twelve",
+  "statement": "Computed, exact (run 2165; standard order, orbit lengths repeated for the literal order). STRUCTURE. E8 has 7560 subsystems of type A3. Orbits under the tick W: lengths 2 (1 orbit), 3 (1), 5 (15), 10 (22), 15 (104), 30 (190); under c: 504 orbits of length 15. Kept by W^k: 2 (k = 2), 3 (k = 3), 75 (k = 5), 5 (k = 6), 297 (k = 10), 1638 (k = 15). The two kept by W^2 are the roots c_i - c_j on {c1, c2, c3, c4} and on {c1, c2, c3, c5} (inside the still A4): W exchanges them, W^2 turns each by a third. In link coordinates (n_k = c_k, n_4 = -c_4) the first is n_i - n_j (six, q5 = +2) and +-(n_k + n_4) (six, q5 = -2): q5 = -5|P1|^2 + 3|P2|^2 + |P3|^2 has signature (2, 1) on its three-space (det -8). E12's own twelve n_i - n_j share the six of the plane of thirds; the other six are +-(c_k + c_4), of squared length 6/5 in E8, not roots (five roots project on each). The only rank-three root system the tick keeps is A2 + A1 (the plane of thirds and +-u2): eight neighbours, at most three mutually adjacent pixels. The moving A4 holds five A3 (four of the five places, one orbit, kept by W^5, as CRY-1835), the still A4 five, the A7 of the eight places 70; the three added places give an A2; the tick's twelve pixels have 9 or 11 neighbours among themselves. READING: three directions for the nuclei and three of space are the same number with two directions in common (the plane of thirds), not the same three. NOT shown: anything for subsystems of other types of rank three beyond A2 + A1 in the tick's invariant spaces; nothing in Lean.",
+  "open": "Predictions: 7560, none kept, the two kept by W^2 and only those: held. Whether W^2 (a day of fifteen) is the element that should keep the nuclei's net is not decided by anything here. Lead."
+ },
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2165
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "open_class": "lead",
+  "kind": "result",
+  "weight": "minor",
+  "see": [
+   "CRY-1894",
+   "CRY-1873",
+   "CRY-1887",
+   "CRY-1890"
+  ],
+  "title": "Saturation as counts: a net of rank r has at most r + 1 mutually adjacent pixels (four on an A3: 12 links, 24 triangles, 8 tetrahedra at a pixel; nine in E8); a closed four is not that four: it fits in no A3, its steps span five dimensions on the five places and it is two points in space",
+  "statement": "Computed, exact (run 2165). STRUCTURE. On an A3 sub-raster of E8's lattice a pixel has 12 links, 24 triangles and 8 tetrahedra and no five pixels are mutually adjacent; in E8 each of those tetrahedra has 16 further common neighbours and extends to nine mutually adjacent pixels (CRY-1887). Largest mutually adjacent sets: A2 + A1 three, A3 four, A4 five, A5 six, A7 eight, E8 nine. An A3 holds at most two mutually orthogonal roots, so a closed four (four mutually orthogonal steps with sum 2h, CRY-1873) lies in no A3. With the tick's kinds the 30 closed fours give five coarse steps 2h_k, ten with opposites: a net of ten spanning five dimensions with no triangle; projected to space the five places are one point (time along b) or one and the same step (time along the links' sum). Without the kinds every root h has 630 such fours: the net is 2 E8 with 240 neighbours. The four pixels of a closed four are a regular tetrahedron of side 2 whose twelve differences are an A3 scaled by sqrt2 (30 of 30), in three directions of which one is u2 and two lie in the fifths; in space the four is two points, the two of kind P at -u2/2 and the two of kind N at +u2/2. NOT shown: that saturation of the measured table is this count (CRY-1890 is a guide); any energy.",
+  "open": "Predictions: four on an A3 and no fifth, held; 'at most three orthogonal roots in an A3' FAILED (two); the net of ten in five dimensions, held; a first count of ten further neighbours was a slip (16). 'A closed four is the largest closed unit because the net has twelve' does not follow: the tetrahedron of adjacent pixels and the closed four are different fours. Lead."
+ }
+]

@@ -1,0 +1,13 @@
+budget 1: h = 8.16420e-03
+   G1 share of a far cell's bits that arrive by hopping: 1.2245%; 1.5 c B = 1.2247% (ratio 0.9998); least bits made on the spot over all empty cells, over h tau: 0.9870
+   G2 heat made by matter in a step 5.000000e-02; 24 h^2 sum eta^5 over the other cells 4.968061e-02 (ratio 0.99361)
+   G3 clock's equation, (left - right)/(6 h^2): far cells 7.41e-04 (largest); next to a mass: from 0.0074 to 0.0502, against 5(1 - B/2 eta): from 0.0074 to 0.0502 (largest difference 1.0e-12)
+budget 2: h = 1.02061e-03
+   G1 share of a far cell's bits that arrive by hopping: 2.4494%; 1.5 c B = 2.4495% (ratio 1.0000); least bits made on the spot over all empty cells, over h tau: 0.9751
+   G2 heat made by matter in a step 2.500000e-02; 24 h^2 sum eta^5 over the other cells 2.486702e-02 (ratio 0.99468)
+   G3 clock's equation, (left - right)/(6 h^2): far cells 1.89e-04 (largest); next to a mass: from 0.0018 to 0.0127, against 5(1 - B/2 eta): from 0.0018 to 0.0127 (largest difference 5.7e-12)
+budget 4: h = 1.27578e-04
+   G1 share of a far cell's bits that arrive by hopping: 4.8989%; 1.5 c B = 4.8990% (ratio 1.0000); least bits made on the spot over all empty cells, over h tau: 0.9508
+   G2 heat made by matter in a step 1.250000e-02; 24 h^2 sum eta^5 over the other cells 1.243652e-02 (ratio 0.99492)
+   G3 clock's equation, (left - right)/(6 h^2): far cells 4.68e-05 (largest); next to a mass: from 0.0005 to 0.0032, against 5(1 - B/2 eta): from 0.0005 to 0.0032 (largest difference 2.7e-11)
+budget at which hopping would have to bring all of it: 1/(1.5 c) = 81.6 (a = 6667)

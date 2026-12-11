@@ -1,0 +1,80 @@
+{
+  "rows": [
+    {
+      "profile": "1_Linear_Rindler (kappa=0.08)",
+      "s_probe": 10.0,
+      "N_s": 0.8,
+      "kappa_H": 0.08,
+      "kappa_from_queue": 0.07999999999341867,
+      "T_grad_local": 0.01591549430788022,
+      "T_uncal": 0.03012676237241705,
+      "T_ctrl": 0.02117268913220954,
+      "T_uncal_over_grad": 1.8929203070683405,
+      "Ctrl_over_grad": 1.3303192927992398,
+      "T_cal_over_grad": 1.422906754276474,
+      "T_cal_times_N": 0.01811701147866523,
+      "kappa_from_T_cal": 0.1138325403327533
+    },
+    {
+      "profile": "2_Schwarzschild_TwoRules (M=3.125)",
+      "s_probe": 0.5,
+      "N_s": 0.03998930157000192,
+      "kappa_H": 0.08,
+      "kappa_from_queue": 0.07974269814901037,
+      "T_grad_local": 0.31737099893288595,
+      "T_uncal": 0.45539759094174553,
+      "T_ctrl": 0.4381063000254842,
+      "T_uncal_over_grad": 1.4349061271286727,
+      "Ctrl_over_grad": 1.3804232317967087,
+      "T_cal_over_grad": 1.0394682544287894,
+      "T_cal_times_N": 0.013192353749885113,
+      "kappa_from_T_cal": 0.08289000324839367
+    },
+    {
+      "profile": "2_Schwarzschild_TwoRules (M=3.125, s=4)",
+      "s_probe": 4.0,
+      "N_s": 0.3003618048996973,
+      "kappa_H": 0.08,
+      "kappa_from_queue": 0.06621547218212928,
+      "T_grad_local": 0.035086084632062295,
+      "T_uncal": 0.05363392018454123,
+      "T_ctrl": 0.04665267465490917,
+      "T_uncal_over_grad": 1.5286379414227824,
+      "Ctrl_over_grad": 1.3296631739945446,
+      "T_cal_over_grad": 1.1496429857724662,
+      "T_cal_times_N": 0.0121155352615197,
+      "kappa_from_T_cal": 0.07612415314379678
+    },
+    {
+      "profile": "3_Tanh (kappa=0.08, s=1)",
+      "s_probe": 1.0,
+      "N_s": 0.07982976911113136,
+      "kappa_H": 0.08,
+      "kappa_from_queue": 0.07949017664201474,
+      "T_grad_local": 0.1584779046800536,
+      "T_uncal": 0.22352975269406464,
+      "T_ctrl": 0.21070540321871115,
+      "T_uncal_over_grad": 1.41047897588842,
+      "Ctrl_over_grad": 1.329556972904823,
+      "T_cal_over_grad": 1.0608638852134318,
+      "T_cal_times_N": 0.013421259043942353,
+      "kappa_from_T_cal": 0.08432825762874975
+    },
+    {
+      "profile": "3_Tanh (kappa=0.08, s=6)",
+      "s_probe": 6.0,
+      "N_s": 0.4462436102487796,
+      "kappa_H": 0.08,
+      "kappa_from_queue": 0.06406933122885829,
+      "T_grad_local": 0.022850637032046154,
+      "T_uncal": 0.038689398129091584,
+      "T_ctrl": 0.030387356402768163,
+      "T_uncal_over_grad": 1.6931430872072784,
+      "Ctrl_over_grad": 1.3298253506084918,
+      "T_cal_over_grad": 1.2732071068073278,
+      "T_cal_times_N": 0.012982830182608762,
+      "kappa_from_T_cal": 0.08157352784897504
+    }
+  ],
+  "elapsed_s": 2.6781890392303467
+}

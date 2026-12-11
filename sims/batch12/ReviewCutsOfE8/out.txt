@@ -1,0 +1,13 @@
+Affine E8 marks sum: 30
+Cuts table (node, mark, roots, copies_in_E8, kept_by_W, kept_by_H):
+  alpha_8 | m=2 | roots=128 | copies=  120 | W=1 | H=1
+  alpha_1 | m=2 | roots=112 | copies=  135 | W=0 | H=0
+  alpha_7 | m=3 | roots= 78 | copies= 1120 | W=1 | H=1
+  alpha_2 | m=3 | roots= 72 | copies=  960 | W=0 | H=0
+  alpha_6 | m=4 | roots= 52 | copies= 7560 | W=0 | H=0
+  alpha_3 | m=4 | roots= 58 | copies= 4320 | W=1 | H=1
+  alpha_5 | m=5 | roots= 40 | copies=12096 | W=1 | H=1
+  alpha_4 | m=6 | roots= 38 | copies=40320 | W=1 | H=1
+Kept A5+A2+A1 factors: A5_contains_turning_A4=True, A2_is_clock3=True, A1_is_gamma=True
+<gamma, theta> = -1 (so +-(e_i+e_j) +- (1/2)theta in line 57 is WRONG: the half shift is +-(1/2)gamma, since <e_i,gamma>=0!)
+D8 count=135, unique matter D8=1, complement 112 classes={'Higgs_10_6': 24, 'W_boson': 2, 'gluon': 6, 'leptoquark_3_2': 12, 'other_triplet_or_10_6': 56, 'room_carrier': 12}

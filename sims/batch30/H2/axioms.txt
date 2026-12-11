@@ -1,0 +1,12 @@
+'Physics.Attach.Batch30.TheWalkIsForcedByTheLinks.symmetries_preserve_linkGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheWalkIsForcedByTheLinks.no_link_symmetry_squares_to_neg_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheWalkIsForcedByTheLinks.klein_four_in_S4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheWalkIsForcedByTheLinks.signed_lifts_force_quaternions_and_break_linkGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

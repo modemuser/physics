@@ -1,0 +1,30 @@
+one shape (b = a/2): control
+  P1 energy equation: 3R - 2E^2 = -3.312168642111238e-170   (3R = 0.00030083517529571555 )
+  P2 Gauss for the tables' field: 5.299469827377981e-169
+  P4 field from potential minus tables' field: [4.239575861902385e-168, 8.47915172380477e-168, 2.1197879309511924e-168]  Gauss for the potential: 5.299469827377981e-169
+  leftover with tables' field : time-time 1.656e-170 ; trace of space-space 0.000e+00 ; size of space-space 7.300e-04
+  leftover with potential's field : time-time 1.656e-170 ; trace of space-space 0.000e+00 ; size of space-space 7.300e-04
+balanced, minus table flat: control
+  P1 energy equation: 3R - 2E^2 = -1.3248674568444952e-169   (3R = 0.0016200632063958329 )
+  P2 Gauss for the tables' field: 0.0
+  P4 field from potential minus tables' field: [8.47915172380477e-168, 1.695830344760954e-167, 4.239575861902385e-168]  Gauss for the potential: 0.0
+  leftover with tables' field : time-time -6.624e-170 ; trace of space-space 1.987e-169 ; size of space-space 5.299e-169
+  leftover with potential's field : time-time -6.624e-170 ; trace of space-space 1.987e-169 ; size of space-space 5.299e-169
+two bodies without charge
+  P1 energy equation: 3R - 2E^2 = 4.239575861902385e-168   (3R = 4.239575861902385e-168 )
+  P2 Gauss for the tables' field: 0.0
+  P4 field from potential minus tables' field: [0.0, 0.0, 0.0]  Gauss for the potential: 0.0
+  leftover with tables' field : time-time -4.004e-146 ; trace of space-space 0.000e+00 ; size of space-space 1.287e-03
+  leftover with potential's field : time-time -4.004e-146 ; trace of space-space 0.000e+00 ; size of space-space 1.287e-03
+two shapes: bodies with different charge for their mass
+  P1 energy equation: 3R - 2E^2 = -6.624337284222476e-170   (3R = 0.00040045628332277533 )
+  P2 Gauss for the tables' field: 8.47915172380477e-168
+  P4 field from potential minus tables' field: [-0.0004449561455355271, 0.00071510809103924, 0.0021238535674294964]  Gauss for the potential: 9.320737758932744e-05
+  leftover with tables' field : time-time 3.207e-05 ; trace of space-space -3.207e-05 ; size of space-space 1.529e-03
+  leftover with potential's field : time-time -3.729e-05 ; trace of space-space -1.014e-04 ; size of space-space 1.574e-03
+two shapes: one body in each table (opposite balanced charges)
+  P1 energy equation: 3R - 2E^2 = 1.3248674568444952e-169   (3R = 0.00168319116141827 )
+  P2 Gauss for the tables' field: 0.0
+  P4 field from potential minus tables' field: [-0.000607842820460837, 0.0009768902471692024, 0.0029013401784088394]  Gauss for the potential: 7.559373979771329e-05
+  leftover with tables' field : time-time 9.030e-05 ; trace of space-space -9.030e-05 ; size of space-space 1.325e-03
+  leftover with potential's field : time-time -1.000e-04 ; trace of space-space -2.806e-04 ; size of space-space 1.454e-03

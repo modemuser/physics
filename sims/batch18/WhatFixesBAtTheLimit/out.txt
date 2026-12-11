@@ -1,0 +1,33 @@
+Exact proper distance s(rho): -M**2/(4*rho) + rho + log(rho**M/(M/2)**M)
+Shell 0 coordinate thickness rho_1 - M/2: M/(B - 2)
+Shell 0 proper thickness s(rho_1): M*(B**2 + 2*B*(B - 2)*log(B/(B - 2)) - (B - 2)**2)/(2*B*(B - 2))
+P0_exact = 32*pi*M**3*(3*B**2 - 9*B + 7)/(3*a**3*(B**3 - 6*B**2 + 12*B - 8))
+Integrand psi^2/N = -(M + 2*rho)**3/(4*rho**2*(M - 2*rho))
+Residue of psi^2/N at rho = M/2: 4*M (so leading log is 4*M*ln(...))
+Antiderivative of psi^2/N: M**2/(4*rho) - 2*M*log(rho) + 4*M*log(-M/2 + rho) + rho
+Candidate (b) self-consistent B (u0=0.05): {'10.0': {'B': 355.1787801761917, 'B_over_M': 35.51787801761917, 'B_over_MlnM': 15.425218431964812}, '100.0': {'B': 4575.139822884366, 'B_over_M': 45.75139822884366, 'B_over_MlnM': 9.934789895072505}, '1000.0': {'B': 55753.40602951663, 'B_over_M': 55.753406029516626, 'B_over_MlnM': 8.071132195310188}, '10000.0': {'B': 656152.9322806878, 'B_over_M': 65.61529322806878, 'B_over_MlnM': 7.12408994435352}, '1000000.0': {'B': 85074871.67243546, 'B_over_M': 85.07487167243546, 'B_over_MlnM': 6.157924552661}}
+Candidate (b) self-consistent B (rho0=1e7): {'10.0': {'B': 10000897.174660627, 'B_over_M': 1000089.7174660626, 'B_over_MlnM': 434333.44570369314}, '100.0': {'B': 10008511.532443684, 'B_over_M': 100085.11532443683, 'B_over_MlnM': 21733.20665302675}, '1000.0': {'B': 10080538.680021346, 'B_over_M': 10080.538680021345, 'B_over_MlnM': 1459.307441115187}, '10000.0': {'B': 10761935.69299822, 'B_over_M': 1076.193569299822, 'B_over_MlnM': 116.84623215166937}, '1000000.0': {'B': 85074871.6972974, 'B_over_M': 85.0748716972974, 'B_over_MlnM': 6.157924554460566}}
+Candidate (f) exact product (places across x 1/N) limit as Delta_rho -> 0: 8*sqrt(3)*M/(3*a)
+n_across at rho_1: 2*sqrt(3)*M*(log(B/(B - 2)) + 1/(B - 2) + 1/B)/(3*a)
+Candidate (f) self-consistent B = n_across * (1/N(rho_1)): {'10.0': {'B': 46.203097775107935, 'B_over_M': 4.620309777510793, 'beta_target': 4.618802153517007, 'n_across': 1.0221223776515305}, '100.0': {'B': 461.8816649947523, 'B_over_M': 4.618816649947523, 'beta_target': 4.618802153517007, 'n_across': 1.0021697543555164}, '1000.0': {'B': 4618.80229791684, 'B_over_M': 4.61880229791684, 'beta_target': 4.618802153517007, 'n_across': 1.0002165532292515}, '10000.0': {'B': 46188.02154963666, 'B_over_M': 4.6188021549636655, 'beta_target': 4.618802153517007, 'n_across': 1.0000216511038482}, '1000000.0': {'B': 4618802.153075963, 'B_over_M': 4.618802153075963, 'beta_target': 4.618802153517007, 'n_across': 1.000000216730115}}
+Solutions to psi^2/N(rho_1) = B: [4/3 + 2*2**(1/3)*(-1/2 - sqrt(3)*I/2)/3 + 2**(2/3)/(3*(-1/2 - sqrt(3)*I/2)), 4/3 + 2**(2/3)/(3*(-1/2 + sqrt(3)*I/2)) + 2*2**(1/3)*(-1/2 + sqrt(3)*I/2)/3, 2**(2/3)/3 + 2*2**(1/3)/3 + 4/3]
+Real root of 4(B-1)^3/B^2 = B: [2.702414383919315]
+
+=== SUMMARY TABLE OF CANDIDATES ===
+(a1) ticks per place 1/N at s = ell              | B~M/a                      | beta=4.618802 | S~M^2        | a_eq=1.316074
+(a2) ticks per link psi^2/N at s = ell           | B~M/a                      | beta=18.47520 | S~M^2        | a_eq=0.658037
+(a3) ticks per place 1/N at s = a/2              | B~M/a                      | beta=8.0      | S~M^2        | a_eq=1.0     
+(b) far fall time t_fall(rho0 -> rho1)           | B~M ln M (or M ln(rho0/a)) | beta=diverges | S~M^2 / ln M | a_eq=scales a
+(c1) mark interval at fixed far body rate Gamma_inf | B~M^2 / (Gamma_inf a^2)    | beta=proporti | S~M (linear in M!) | a_eq=None    
+(c2) mark interval at fixed local rate Gamma_loc per place | B~M / (Gamma_loc a) if at s=ell | beta=depends  | S~M^2        | a_eq=None    
+(d1) e-folding time 1/(2 kappa) = 2 M (of R - 2M) | B~M/a                      | beta=2.0      | S~M^2        | a_eq=2.0     
+(d2) e-folding time 1/kappa = 4 M (of rho - M/2) | B~M/a                      | beta=4.0      | S~M^2        | a_eq=1.414213
+(e) day (30) x (a1) 8/sqrt(3)                    | B~M/a                      | beta=138.5640 | S~M^2        | a_eq=0.240281
+(e) day (30) x (d1) 2                            | B~M/a                      | beta=60.0     | S~M^2        | a_eq=0.365148
+(e) day (30) x (d2) 4                            | B~M/a                      | beta=120.0    | S~M^2        | a_eq=0.258198
+(e) frame (120) x (a1) 8/sqrt(3)                 | B~M/a                      | beta=554.2562 | S~M^2        | a_eq=0.120140
+(e) frame (120) x (d1) 2                         | B~M/a                      | beta=240.0    | S~M^2        | a_eq=0.182574
+(e) frame (120) x (d2) 4                         | B~M/a                      | beta=480.0    | S~M^2        | a_eq=0.129099
+(f) (places across shell) x (ticks per place 1/N) | B~M/a                      | beta=4.618802 | S~M^2        | a_eq=1.316074
+
+Saved results.json successfully.

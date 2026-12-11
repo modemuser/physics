@@ -1,0 +1,96 @@
+{
+ "RevS8_vs_1-2Pminus": 5.551115123125783e-17,
+ "rank_Pminus": 3,
+ "eig_RevS8": [
+  -1.0,
+  -1.0,
+  -0.9999999999999998,
+  0.9999999999999991,
+  0.9999999999999998,
+  0.9999999999999999,
+  1.0,
+  1.0000000000000002
+ ],
+ "Pminus_eq_triplet_u*ImH": 1.6653345369377348e-16,
+ "u_dot_triplet": 0.0,
+ "Rev*S8 on w(sym scalar)": 0.9999999999999998,
+ "Rev*S8 on w'(antisym scalar)": 0.9999999999999998,
+ "Rev*S8 on triplet_sym0": -0.9999999999999998,
+ "Rev*S8 on triplet_sym1": -0.9999999999999998,
+ "Rev*S8 on triplet_sym2": -0.9999999999999998,
+ "Rev*S8 on triplet_anti0": 0.9999999999999998,
+ "Rev*S8 on triplet_anti1": 0.9999999999999998,
+ "Rev*S8 on triplet_anti2": 0.9999999999999998,
+ "rank2": {
+  "(1, 0, 0)": {
+   "rank": 2,
+   "P2_is_projector": 1.1102230246251565e-16,
+   "invariant": 2.220446049250313e-16,
+   "Rn2_minus_meeting": 2.220446049250313e-16,
+   "Rn_skew": 3.0814879110195774e-33,
+   "meeting_is_minus1": 2.220446049250313e-16,
+   "P2_in_sym": 5.551115123125783e-17,
+   "P2_eq_Pminus_minus_tn": null,
+   "removed_rank": 1,
+   "removed_vec_in_triplet_dir": [
+    -0.9999999999999999,
+    -1.1102230246251565e-16,
+    -1.1102230246251565e-16
+   ]
+  },
+  "(0, 1, 0)": {
+   "rank": 2,
+   "P2_is_projector": 6.938893903907228e-17,
+   "invariant": 1.1102230246251565e-16,
+   "Rn2_minus_meeting": 2.220446049250313e-16,
+   "Rn_skew": 0.0,
+   "meeting_is_minus1": 2.220446049250313e-16,
+   "P2_in_sym": 5.551115123125783e-17,
+   "P2_eq_Pminus_minus_tn": null,
+   "removed_rank": 1,
+   "removed_vec_in_triplet_dir": [
+    1.1102230246251565e-16,
+    -0.9999999999999999,
+    8.326672684688674e-17
+   ]
+  },
+  "(0, 0, 1)": {
+   "rank": 2,
+   "P2_is_projector": 1.6653345369377348e-16,
+   "invariant": 2.7755575615628914e-16,
+   "Rn2_minus_meeting": 2.220446049250313e-16,
+   "Rn_skew": 1.4301235165316534e-33,
+   "meeting_is_minus1": 2.220446049250313e-16,
+   "P2_in_sym": 5.551115123125783e-17,
+   "P2_eq_Pminus_minus_tn": null,
+   "removed_rank": 1,
+   "removed_vec_in_triplet_dir": [
+    -1.1102230246251565e-16,
+    -1.1102230246251565e-16,
+    -0.9999999999999998
+   ]
+  },
+  "(1, 2, 3)": {
+   "rank": 2,
+   "P2_is_projector": 1.0755285551056204e-16,
+   "invariant": 3.608224830031759e-16,
+   "Rn2_minus_meeting": 4.440892098500626e-16,
+   "Rn_skew": 3.4649981303107284e-17,
+   "meeting_is_minus1": 4.440892098500626e-16,
+   "P2_in_sym": 9.71445146547012e-17,
+   "P2_eq_Pminus_minus_tn": null,
+   "removed_rank": 1,
+   "removed_vec_in_triplet_dir": [
+    -0.2672612419124243,
+    -0.5345224838248487,
+    -0.8017837257372733
+   ]
+  }
+ },
+ "commutant_dim_Vprime_x": 2,
+ "R_n in commutant": 1.1102230246251565e-16,
+ "1 in commutant span": 1.3587204816581076e-15,
+ "R8x in commutant span": 2.323861343296332e-15,
+ "note_2x2": "real J with J^2=-1 on R^2: [[a,b],[c,-a]], a^2+bc=-1 : 2-parameter family; orthogonal ones: +-rot90",
+ "commutant_dim_Vstar": 1
+}

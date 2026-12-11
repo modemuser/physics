@@ -1,0 +1,9 @@
+{
+  "res_mobius": "0",
+  "res_ruler": "-M/(2*rho) + M/(2*R) + R/rho - 1",
+  "max_kelvin_err": 2.220446049250313e-16,
+  "on_bcc_count": 75,
+  "bcc_total": 1456,
+  "edge_preserved": 2,
+  "edge_total": 1455
+}

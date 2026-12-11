@@ -1,0 +1,77 @@
+{
+ "C2 spatial monopole  m_i = a_i(1+a_j/2d) | total ruler A=a1+a2": {
+  "E_int": "lam**2*m1**2*m2/2 + lam**2*m1*m2**2/2 - lam*m1*m2",
+  "k1": "1",
+  "k2": "1/2"
+ },
+ "C2 spatial monopole  m_i = a_i(1+a_j/2d) | total g00 (A+B)/2": {
+  "E_int": "3*lam**2*m1**2*m2/2 + 3*lam**2*m1*m2**2/2 - 2*lam*m1*m2",
+  "k1": "2",
+  "k2": "3/2"
+ },
+ "C2 spatial monopole  m_i = a_i(1+a_j/2d) | total clock B=b1+b2": {
+  "E_int": "5*lam**2*m1**2*m2/2 + 5*lam**2*m1*m2**2/2 - 3*lam*m1*m2",
+  "k1": "3",
+  "k2": "5/2"
+ },
+ "C3 clock-redshift   m_i = a_i(1+u_i)/(1-u_i) | total ruler A=a1+a2": {
+  "E_int": "3*lam**2*m1**2*m2/2 + 3*lam**2*m1*m2**2/2 - 2*lam*m1*m2",
+  "k1": "2",
+  "k2": "3/2"
+ },
+ "C3 clock-redshift   m_i = a_i(1+u_i)/(1-u_i) | total g00 (A+B)/2": {
+  "E_int": "3*lam**2*m1**2*m2 + 3*lam**2*m1*m2**2 - 3*lam*m1*m2",
+  "k1": "3",
+  "k2": "3"
+ },
+ "C3 clock-redshift   m_i = a_i(1+u_i)/(1-u_i) | total clock B=b1+b2": {
+  "E_int": "9*lam**2*m1**2*m2/2 + 9*lam**2*m1*m2**2/2 - 4*lam*m1*m2",
+  "k1": "4",
+  "k2": "9/2"
+ },
+ "clock amount over local rate m_i = b_i/N_i (= a_i) | total ruler A=a1+a2": {
+  "E_int": "0",
+  "k1": "0",
+  "k2": "0"
+ },
+ "clock amount over local rate m_i = b_i/N_i (= a_i) | total g00 (A+B)/2": {
+  "E_int": "lam**2*m1**2*m2/2 + lam**2*m1*m2**2/2 - lam*m1*m2",
+  "k1": "1",
+  "k2": "1/2"
+ },
+ "clock amount over local rate m_i = b_i/N_i (= a_i) | total clock B=b1+b2": {
+  "E_int": "lam**2*m1**2*m2 + lam**2*m1*m2**2 - 2*lam*m1*m2",
+  "k1": "2",
+  "k2": "1"
+ },
+ "C8 marking net      a_i = m_i(1-a_j/2d) | total ruler A=a1+a2": {
+  "E_int": "lam**2*m1**2*m2/4 + lam**2*m1*m2**2/4 - lam*m1*m2",
+  "k1": "1",
+  "k2": "1/4"
+ },
+ "C8 marking net      a_i = m_i(1-a_j/2d) | total g00 (A+B)/2": {
+  "E_int": "5*lam**2*m1**2*m2/4 + 5*lam**2*m1*m2**2/4 - 2*lam*m1*m2",
+  "k1": "2",
+  "k2": "5/4"
+ },
+ "C8 marking net      a_i = m_i(1-a_j/2d) | total clock B=b1+b2": {
+  "E_int": "9*lam**2*m1**2*m2/4 + 9*lam**2*m1*m2**2/4 - 3*lam*m1*m2",
+  "k1": "3",
+  "k2": "9/4"
+ },
+ "C8 at the clock count b_i = m_i(1-b_j/2d) | total ruler A=a1+a2": {
+  "E_int": "lam**2*m1**2*m2/4 + lam**2*m1*m2**2/4 + lam*m1*m2",
+  "k1": "-1",
+  "k2": "1/4"
+ },
+ "C8 at the clock count b_i = m_i(1-b_j/2d) | total g00 (A+B)/2": {
+  "E_int": "lam**2*m1**2*m2/4 + lam**2*m1*m2**2/4",
+  "k1": "0",
+  "k2": "1/4"
+ },
+ "C8 at the clock count b_i = m_i(1-b_j/2d) | total clock B=b1+b2": {
+  "E_int": "lam**2*m1**2*m2/4 + lam**2*m1*m2**2/4 - lam*m1*m2",
+  "k1": "1",
+  "k2": "1/4"
+ }
+}

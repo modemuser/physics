@@ -1,0 +1,443 @@
+{
+ "cycle_lengths": {
+  "E8 turn": {
+   "30": 8
+  },
+  "arms turn": {
+   "2": 1,
+   "3": 2,
+   "5": 6,
+   "6": 2,
+   "10": 4,
+   "15": 6,
+   "30": 2
+  },
+  "arm2 (A1, order 2)": {
+   "1": 126,
+   "2": 57
+  },
+  "arm3 (A2, order 3)": {
+   "1": 72,
+   "3": 56
+  },
+  "arm5 (A4, order 5)": {
+   "1": 20,
+   "5": 44
+  },
+  "hub mirror": {
+   "1": 126,
+   "2": 57
+  },
+  "place rule": {
+   "1": 2,
+   "2": 119
+  }
+ },
+ "turn_order_on_roots": 30,
+ "kept_by_d": [
+  {
+   "d": 1,
+   "kept": 8
+  },
+  {
+   "d": 2,
+   "kept": 16
+  },
+  {
+   "d": 3,
+   "kept": 24
+  },
+  {
+   "d": 5,
+   "kept": 40
+  },
+  {
+   "d": 6,
+   "kept": 48
+  },
+  {
+   "d": 10,
+   "kept": 80
+  },
+  {
+   "d": 15,
+   "kept": 120
+  },
+  {
+   "d": 30,
+   "kept": 240
+  }
+ ],
+ "kind_eigenvalues_of_generic_combination": {
+  "-188": 8,
+  "-8": 112,
+  "6": 84,
+  "30": 35,
+  "846": 1
+ },
+ "moment_kind_eigenvalue": -188,
+ "kinds": {
+  "-188": {
+   "size": 8,
+   "parity_of_minus1": -1,
+   "is_moment_kind": true
+  },
+  "-8": {
+   "size": 112,
+   "parity_of_minus1": -1,
+   "is_moment_kind": false
+  },
+  "6": {
+   "size": 84,
+   "parity_of_minus1": 1,
+   "is_moment_kind": false
+  },
+  "30": {
+   "size": 35,
+   "parity_of_minus1": 1,
+   "is_moment_kind": false
+  },
+  "846": {
+   "size": 1,
+   "parity_of_minus1": 1,
+   "is_moment_kind": false
+  }
+ },
+ "fixed_amounts_by_kind_one_application": {
+  "E8 turn": {
+   "8odd": 0,
+   "112odd": 0,
+   "84even": 4,
+   "35even": 3,
+   "1even": 1
+  },
+  "arms turn": {
+   "8odd": 1,
+   "112odd": 10,
+   "84even": 7,
+   "35even": 4,
+   "1even": 1
+  },
+  "arm2 (A1, order 2)": {
+   "8odd": 7,
+   "112odd": 84,
+   "84even": 63,
+   "35even": 28,
+   "1even": 1
+  },
+  "arm3 (A2, order 3)": {
+   "8odd": 6,
+   "112odd": 58,
+   "84even": 42,
+   "35even": 21,
+   "1even": 1
+  },
+  "arm5 (A4, order 5)": {
+   "8odd": 4,
+   "112odd": 28,
+   "84even": 20,
+   "35even": 11,
+   "1even": 1
+  },
+  "hub mirror": {
+   "8odd": 7,
+   "112odd": 84,
+   "84even": 63,
+   "35even": 28,
+   "1even": 1
+  },
+  "place rule": {
+   "8odd": 1,
+   "112odd": 28,
+   "84even": 63,
+   "35even": 28,
+   "1even": 1
+  }
+ },
+ "turn_to_d_fixed_by_kind": {
+  "1": {
+   "8odd": 0,
+   "112odd": 0,
+   "84even": 4,
+   "35even": 3,
+   "1even": 1
+  },
+  "2": {
+   "8odd": 0,
+   "112odd": 8,
+   "84even": 4,
+   "35even": 3,
+   "1even": 1
+  },
+  "3": {
+   "8odd": 0,
+   "112odd": 0,
+   "84even": 16,
+   "35even": 7,
+   "1even": 1
+  },
+  "5": {
+   "8odd": 0,
+   "112odd": 0,
+   "84even": 24,
+   "35even": 15,
+   "1even": 1
+  },
+  "6": {
+   "8odd": 0,
+   "112odd": 24,
+   "84even": 16,
+   "35even": 7,
+   "1even": 1
+  },
+  "10": {
+   "8odd": 0,
+   "112odd": 40,
+   "84even": 24,
+   "35even": 15,
+   "1even": 1
+  },
+  "15": {
+   "8odd": 0,
+   "112odd": 0,
+   "84even": 84,
+   "35even": 35,
+   "1even": 1
+  },
+  "30": {
+   "8odd": 8,
+   "112odd": 112,
+   "84even": 84,
+   "35even": 35,
+   "1even": 1
+  }
+ },
+ "by_kind": [
+  {
+   "kind": "8odd",
+   "size": 8,
+   "eigen_exponents_multiplicity": {
+    "1": 1,
+    "7": 1,
+    "11": 1,
+    "13": 1,
+    "17": 1,
+    "19": 1,
+    "23": 1,
+    "29": 1
+   }
+  },
+  {
+   "kind": "112odd",
+   "size": 112,
+   "eigen_exponents_multiplicity": {
+    "1": 7,
+    "3": 8,
+    "5": 8,
+    "7": 7,
+    "9": 8,
+    "11": 7,
+    "13": 7,
+    "15": 8,
+    "17": 7,
+    "19": 7,
+    "21": 8,
+    "23": 7,
+    "25": 8,
+    "27": 8,
+    "29": 7
+   }
+  },
+  {
+   "kind": "84even",
+   "size": 84,
+   "eigen_exponents_multiplicity": {
+    "0": 4,
+    "2": 6,
+    "4": 6,
+    "6": 5,
+    "8": 6,
+    "10": 6,
+    "12": 5,
+    "14": 6,
+    "16": 6,
+    "18": 5,
+    "20": 6,
+    "22": 6,
+    "24": 5,
+    "26": 6,
+    "28": 6
+   }
+  },
+  {
+   "kind": "35even",
+   "size": 35,
+   "eigen_exponents_multiplicity": {
+    "0": 3,
+    "2": 2,
+    "4": 2,
+    "6": 3,
+    "8": 2,
+    "10": 2,
+    "12": 3,
+    "14": 2,
+    "16": 2,
+    "18": 3,
+    "20": 2,
+    "22": 2,
+    "24": 3,
+    "26": 2,
+    "28": 2
+   }
+  },
+  {
+   "kind": "1even",
+   "size": 1,
+   "eigen_exponents_multiplicity": {
+    "0": 1
+   }
+  }
+ ],
+ "all_240_eigen_exponents_multiplicity": {
+  "0": 8,
+  "1": 8,
+  "2": 8,
+  "3": 8,
+  "4": 8,
+  "5": 8,
+  "6": 8,
+  "7": 8,
+  "8": 8,
+  "9": 8,
+  "10": 8,
+  "11": 8,
+  "12": 8,
+  "13": 8,
+  "14": 8,
+  "15": 8,
+  "16": 8,
+  "17": 8,
+  "18": 8,
+  "19": 8,
+  "20": 8,
+  "21": 8,
+  "22": 8,
+  "23": 8,
+  "24": 8,
+  "25": 8,
+  "26": 8,
+  "27": 8,
+  "28": 8,
+  "29": 8
+ },
+ "char_poly_of_turn_on_vector_of_eight": "x**8 + x**7 - x**5 - x**4 - x**3 + x + 1",
+ "is_30th_cyclotomic": true,
+ "cycle_moment_vectors": [
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ "place_commutes_with_turn": false,
+ "roots_where_commutator_fails": 180,
+ "place_conjugates_turn_to_inverse": false,
+ "order_of_place_times_turn_on_roots": 20,
+ "hub_commutes_with_turn": false,
+ "wire_planes_exponents": [
+  1,
+  7,
+  11,
+  13
+ ],
+ "day_average_kinds": {
+  "8odd": 0,
+  "112odd": 0,
+  "84even": 4,
+  "35even": 3,
+  "1even": 1
+ },
+ "first_harmonic_complex_numbers_total": 8,
+ "first_harmonic_by_kind": {
+  "8odd": 1,
+  "112odd": 7,
+  "84even": 0,
+  "35even": 0,
+  "1even": 0
+ }
+}

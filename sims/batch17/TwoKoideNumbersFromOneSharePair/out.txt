@@ -1,0 +1,46 @@
+=== B15: TwoKoideNumbersFromOneSharePair (guide only / after the fact) ===
+Cached PDG Koide (Q, r, delta) [assign (k=0,1,2) = (heavy, light, mid)]:
+  leptons (e, mu, tau): Q = 0.66666460, r = 1.41420918, delta = 0.22222459 (vs 2/9 = 0.22222222)
+  down    (d, s, b)   : Q = 0.73184840, r = 1.54631510, delta = 0.10959458
+  up      (u, c, t)   : Q = 0.84881065, r = 1.75865401, delta = 0.07450621
+
+(a) Rings of nine at E_12 (alpha, omega) = (1/3, 2/3): testing natural hop rules:
+  3-coset integer count partitions of 6 ones on a 9-ring (C_3 circulant): (0, 3, 3): N=|b/a|^2=0.2500 (Q=0.5000), (1, 2, 3): N=|b/a|^2=0.0833 (Q=0.3889), (2, 2, 2): N=|b/a|^2=0.0000 (Q=0.3333)
+  Check natural E_12 hop rules on ring of 9 vs required r = sqrt(omega/alpha) = sqrt(2) (|b/a| = 1/sqrt(2), N = 1/2):
+    - A_8 arm Gram off/diag = -1/8 -> r = 2*sqrt(1/64)... (|b/a| = 1/8 != 1/sqrt(2))
+    - 3-coset splits of 6/9: N in {0, 1/12, 1/4} <= 1/4 (NONE reaches N = 1/2!)
+    - Variance/mean^2 of Bernoulli(omega=2/3) = alpha/omega = 1/2 (INVERTED! alpha/omega = 1/2 gives r = 1/sqrt(2), Q = 5/12, whereas Koide needs r = sqrt(omega/alpha) = sqrt(2), the INVERSE ratio 1/N!)
+    - Note algebraically: sqrt(omega/alpha) = 1/sqrt(N), where N = alpha/omega = 1/2; mean(g^2) on E_12 = 1/2 is quadratic moment, not hop r = sqrt(2).
+
+(b) Formula table with PLAIN bit share omega = mean(g != 0) [plus reference rings (1/3,2/3), (4/9,5/9), (8/15,7/15)]:
+  ref_9ring(1/3,2/3)    : alpha=1/3  , omega=2/3   | r^2=2      (2.0000) | Q=2/3     (0.66667), delta=2/9     (0.22222)
+  ref(4/9,5/9)          : alpha=4/9  , omega=5/9   | r^2=5/4    (1.2500) | Q=13/24   (0.54167), delta=20/81   (0.24691)
+  ref(8/15,7/15)        : alpha=8/15 , omega=7/15  | r^2=7/8    (0.8750) | Q=23/48   (0.47917), delta=56/225  (0.24889)
+  ref_swap(7/15,8/15)   : alpha=7/15 , omega=8/15  | r^2=8/7    (1.1429) | Q=11/21   (0.52381), delta=56/225  (0.24889)
+  ring(8/15 ,7/15 ) n= 60: Q=23/48 (0.47917) , delta=56/225  (0.24889) | kinds=['d^c', 'dbar']
+  ring(1/2  ,1/2  ) n= 52: Q=1/2 (0.50000)   , delta=1/4     (0.25000) | kinds=['L', 'Lbar', 'X']
+  ring(3/5  ,2/5  ) n= 50: Q=4/9 (0.44444)   , delta=6/25    (0.24000) | kinds=['nu^c/singlet', 'u^c', 'ubar(u)']
+  ring(7/15 ,8/15 ) n= 60: Q=11/21 (0.52381) , delta=56/225  (0.24889) | kinds=['Q', 'Qbar']
+  ring(4/5  ,1/5  ) n= 10: Q=3/8 (0.37500)   , delta=4/25    (0.16000) | kinds=['e^c', 'ebar']
+  ring(1/3  ,2/3  ) n=  6: Q=2/3 (0.66667)   , delta=2/9     (0.22222) | kinds=['gluon']
+  ring(0    ,1    ) n=  2: Q=inf (omega=1)   , delta=0       (0.00000) | kinds=['W']
+
+(d) Same table using omega = mean(g^2) [B5 weight] across all 23 W-rings:
+  ring(8/15 ,7/15 ) n= 60: Q=23/48 (0.47917) , delta=56/225  (0.24889) | kinds=['d^c', 'dbar']
+  ring(1/2  ,1/2  ) n= 52: Q=1/2 (0.50000)   , delta=1/4     (0.25000) | kinds=['L', 'Lbar', 'X']
+  ring(3/5  ,2/5  ) n= 50: Q=4/9 (0.44444)   , delta=6/25    (0.24000) | kinds=['nu^c/singlet', 'u^c', 'ubar(u)']
+  ring(11/30,19/30) n= 60: Q=41/66 (0.62121) , delta=209/900 (0.23222) | kinds=['Q', 'Qbar']
+  ring(4/5  ,1/5  ) n= 10: Q=3/8 (0.37500)   , delta=4/25    (0.16000) | kinds=['e^c', 'ebar']
+  ring(1/3  ,2/3  ) n=  6: Q=2/3 (0.66667)   , delta=2/9     (0.22222) | kinds=['gluon']
+  ring(0    ,1    ) n=  2: Q=inf (omega=1)   , delta=0       (0.00000) | kinds=['W']
+  Closest finite ring to PDG Q_dn=0.73185 (plain): Q=0.66667 (err=-0.06518) kinds=['gluon']
+  Closest finite ring to PDG Q_up=0.84881 (plain): Q=0.66667 (err=-0.18214) kinds=['gluon']
+  Closest finite ring to PDG Q_dn=0.73185 (g^2): Q=0.66667 (err=-0.06518) kinds=['gluon']
+  Closest finite ring to PDG Q_up=0.84881 (g^2): Q=0.66667 (err=-0.18214) kinds=['gluon']
+
+(c) Null search over rational share pairs omega = p/q (gcd=1, 1 <= p < q <= Q_max):
+  Q_max= 15 (total reduced pairs=  71): hit<1e-5: 1 [(2, 3)] | hit<1e-3: 1 | hit<1e-2: 1
+  Q_max= 30 (total reduced pairs= 277): hit<1e-5: 1 [(2, 3)] | hit<1e-3: 1 | hit<1e-2: 1
+  Q_max= 50 (total reduced pairs= 773): hit<1e-5: 1 [(2, 3)] | hit<1e-3: 1 | hit<1e-2: 2
+  Q_max=100 (total reduced pairs=3043): hit<1e-5: 1 [(2, 3)] | hit<1e-3: 1 | hit<1e-2: 35
+  Analytic note for (c): for Q = (1 + omega/(2(1-omega)))/3 = 2/3, algebra forces omega = 2/3 identically, so alpha*omega = 2/9 = 0.22222222 follows tautologically whenever omega = 2/3; any distinct reduced p/q != 2/3 differs in Q by >= 1/(2q).

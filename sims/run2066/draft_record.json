@@ -1,0 +1,17 @@
+{
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-06",
+  "kind": "result",
+  "rung": "Higgs and neutrinos: one slot",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "open_class": "lead",
+  "weight": "major",
+  "runs": [2066],
+  "see": ["CRY-1695", "CRY-1622", "CRY-1626", "CRY-1629", "CRY-1709", "CRY-1731", "CRY-1785"],
+  "title": "Full 40x40 m_{4X} adjoint lifts all 12 cross L0 and 12 cross S20 states (rank 24, N_nu = 3), decouples P0 identically from Pcp (rank 6), recovers PMNS chi2 = 11.46 via c18 H18, and proves charged Schur requires cross Higgs support",
+  "statement": "Run 2066 (sims/run2066/run.py, 8.726s, pure float64, tick_frame_label {1,2,3,4,X}, std_ord with second orders rev_std and bip_ord checked W^30=I). GUIDE: get_sm_3L_Mt(1e16, True) and SIGMA17_PDG from sims/run2057/run.py. NEW relative to CRY-1695, CRY-1622, CRY-1626, CRY-1709, CRY-1731, CRY-1785. STRUCTURE. (1) On the 40x40 neutral block L^0(10) + Lbar^0(10) + S20(20), S_{4X} = {m_{4X}, m_{X4}} acts in the E8 adjoint with exact rank 24 (12 on L^0+Lbar^0 + 12 on S20, both bare and tower-weighted), leaving 16 zero modes (8 in L^0+Lbar^0, 8 in S20); in M_{40}(Lambda_{4X}), 24 heavy singular values scale as O(Lambda_{4X}) (3.66e13..1.47e14 at 1e12). (2) On the decoupled 8x8 (P_{cp}+P_0) subspace, B_{0,8x8} and M_{ss,8x8} both have exact rank 6 because P_0={4,X} (L^0_{4X}, Lbar^0_{4X} and movers (4,X),(X,4)) has identically 0.0 E8 bracket with all P_{cp} states (leaving an active 6x6 P_{cp} seesaw, sv = 0.0873..37.98 at 5p_A). (3) On charged blocks U_5, D_5, L_5, setting v_0[CROSS]=0 forces ||U_{32}||_F = ||U_{23}||_F = ||D_{23}||_F = ||L_{23}||_F = 0.0 identically, leaving U_c = U_{33} with zero diagonal (CRY-1626). (4) On the decoupled 6x6 P_{cp} block (N_nu=3), H_nu = (H_{38} + c_{25} H_{25} + c_{18} H_{18})^* with (c_{25}, c_{18}) = (0.37100, -0.38100) gives pmns_chi2 = 11.456: (s^2_{12}, s^2_{23}, s^2_{13}, r_{21}) = (0.29385, 0.51831, 0.02272, 0.02930), and full17 chi2 = 13.687 when paired with 5p_A charged matrices. Failed predictions: B_{0,8x8} and M_{ss,8x8} are rank 6 (not 8); full 17-observable optimization using decoupled v_0 fails (chi2 = 1.78e6, t/c = -1030 sigma) even with explicit P_0 Higgs mixing c_{P0}; c_{25} alone fails on 6x6 (pmns_chi2 >= 1422.4). READING: N_nu=3 decoupling via m_{4X} is compatible with realistic PMNS once H_{18} enters H_nu, but the Higgs VEV v_H driving charged-sector Schur cannot equal the decoupled light-neutrino P_{cp} seesaw ground state v_0. NOT SHOWN: 70-dps mpmath / exact Q(lambda_n) check, or Lean proofs.",
+  "open": "How a separate electroweak Higgs VEV v_H (retaining P_0 and ~2.4% CROSS support) coexists with Lambda_{4X} >> M_Z decoupling in M_{40} to yield simultaneous 17-observable chi2 < 10 and N_nu = 3; not Lean."
+}

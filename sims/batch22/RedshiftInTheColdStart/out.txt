@@ -1,0 +1,4 @@
+=== K3: RedshiftInTheColdStart (m=0 walk, c=0.0008, t=-1000..+1000) ===
+ruler_only  | 1+z_proper=4.96939 | ruler_pred(psi2_ratio)=4.95303 | clock_factor(N_em/N_ob)=4.95303 | Omega_ratio=4.96939
+clock_only  | 1+z_proper=1.00000 | ruler_pred(psi2_ratio)=4.95303 | clock_factor(N_em/N_ob)=4.95303 | Omega_ratio=4.94444
+both        | 1+z_proper=4.96939 | ruler_pred(psi2_ratio)=4.95303 | clock_factor(N_em/N_ob)=4.95303 | Omega_ratio=24.57086

@@ -1,0 +1,10 @@
+m = 0.2, g = 4e-04; speed down the slope (cells a tick); net's wave speed 0.7071
+ clock/start   law c*sqrt(1-sin^2/sin^2)   slope along a line   slope between two lines   speed across (both)
+   0.97           0.17082                  0.17158              0.17165                 -5.6e-17, 0.0e+00
+   0.95           0.21946                  0.22069              0.22084                 0.0e+00, 4.2e-17
+   0.92           0.27555                  0.27590              0.27619                 2.8e-17, 2.8e-17
+   0.90           0.30655                  0.30635              0.30674                 0.0e+00, 0.0e+00
+shares of the amount on the four directions (+x,-x,+y,-y) at the last mark:
+   slope along x:         [0.4151 0.1088 0.2381 0.2381]
+   slope between x and y: [0.3584 0.1416 0.3584 0.1416]
+total amount kept: 1.000000000000 1.000000000000 ; ticks 1610 1610

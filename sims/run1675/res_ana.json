@@ -1,0 +1,148 @@
+{
+ "needed_series": "U**3 + 7*U**2/4 + 2*U + 1",
+ "needed_K": 2.0,
+ "crossing_time_rows": [
+  {
+   "rule": "ruler alone: psi^2 places, one tick-independent step each",
+   "series": "U**2/4 + U + 1",
+   "K": 1.0,
+   "c2": 0.25,
+   "c2_needed": 1.75
+  },
+  {
+   "rule": "BB places + advance on a tick ARRIVAL (1/(2a))",
+   "series": "U**3/2 + U**2 + 3*U/2 + 1",
+   "K": 1.5,
+   "c2": 1.0,
+   "c2_needed": 1.75
+  },
+  {
+   "rule": "BB places + advance on TB event (1/(4aw))",
+   "series": "U**3/4 + U**2/2 + U + 1",
+   "K": 1.0,
+   "c2": 0.5,
+   "c2_needed": 1.75
+  },
+  {
+   "rule": "BB places + advance on TT event (1/(4a^2))",
+   "series": "3*U**3/2 + 2*U**2 + 2*U + 1",
+   "K": 2.0,
+   "c2": 2.0,
+   "c2_needed": 1.75
+  },
+  {
+   "rule": "no ruler + TT event",
+   "series": "U**3/2 + 3*U**2/4 + U + 1",
+   "K": 1.0,
+   "c2": 0.75,
+   "c2_needed": 1.75
+  },
+  {
+   "rule": "no ruler + TB event",
+   "series": "U**2/4 + 1",
+   "K": 0.0,
+   "c2": 0.25,
+   "c2_needed": 1.75
+  },
+  {
+   "rule": "no ruler + tick arrival",
+   "series": "U**3/8 + U**2/4 + U/2 + 1",
+   "K": 0.5,
+   "c2": 0.25,
+   "c2_needed": 1.75
+  },
+  {
+   "rule": "BB places + clock N per place (RULE 2, put in)",
+   "series": "U**3 + 7*U**2/4 + 2*U + 1",
+   "K": 2.0,
+   "c2": 1.75,
+   "c2_needed": 1.75
+  },
+  {
+   "rule": "one-count variant (places 1/N, ticks/place 1/N)",
+   "series": "3*U**3/2 + 2*U**2 + 2*U + 1",
+   "K": 2.0,
+   "c2": 2.0,
+   "c2_needed": 1.75
+  },
+  {
+   "rule": "race, places made ahead (BB), advance TB: psi^2/(4w(2a-w))",
+   "series": "9*U**3/2 + 3*U**2 + 2*U + 1",
+   "K": 2.0,
+   "c2": 3.0,
+   "c2_needed": 1.75
+  },
+  {
+   "rule": "race, no ruler: 1/(4w(2a-w))",
+   "series": "5*U**3/2 + 7*U**2/4 + U + 1",
+   "K": 1.0,
+   "c2": 1.75,
+   "c2_needed": 1.75
+  }
+ ],
+ "ppn": {
+  "Schwarzschild rules (A=N, L=psi^2)": {
+   "A": "(2 - U)/(U + 2)",
+   "L": "(U + 2)**2/4",
+   "speed_series": "-2*U**3 + 9*U**2/4 - 2*U + 1",
+   "beta": "1",
+   "gamma": "1",
+   "delta": "1",
+   "perihelion_factor": "1",
+   "first_order_A": "-1",
+   "gtt_U1_check": "0"
+  },
+  "events of two: TT time, BB space (A=(2a)^2, L=(2w)^2)": {
+   "A": "(U - 2)**2/4",
+   "L": "(U + 2)**2/4",
+   "speed_series": "-3*U**3/2 + 2*U**2 - 2*U + 1",
+   "beta": "3/4",
+   "gamma": "1",
+   "delta": "1",
+   "perihelion_factor": "13/12",
+   "first_order_A": "-1",
+   "gtt_U1_check": "0"
+  },
+  "BB space, TB time (A=4aw, L=(2w)^2)": {
+   "A": "1 - U**2/4",
+   "L": "(U + 2)**2/4",
+   "speed_series": "-U**3/4 + U**2/2 - U + 1",
+   "beta": "-1/4",
+   "gamma": "1",
+   "delta": "1",
+   "perihelion_factor": "17/12",
+   "first_order_A": "0",
+   "gtt_U1_check": "2"
+  },
+  "BB space, tick arrival time (A=2a, L=(2w)^2)": {
+   "A": "1 - U/2",
+   "L": "(U + 2)**2/4",
+   "speed_series": "-7*U**3/8 + 5*U**2/4 - 3*U/2 + 1",
+   "beta": "1/8",
+   "gamma": "1",
+   "delta": "1",
+   "perihelion_factor": "31/24",
+   "first_order_A": "-1/2",
+   "gtt_U1_check": "1"
+  },
+  "A = N^2 (TT/BB ratio again), L=psi^2": {
+   "A": "(U - 2)**2/(U + 2)**2",
+   "L": "(U + 2)**2/4",
+   "speed_series": "-11*U**3/2 + 19*U**2/4 - 3*U + 1",
+   "beta": "4",
+   "gamma": "1",
+   "delta": "1",
+   "perihelion_factor": "0",
+   "first_order_A": "-2",
+   "gtt_U1_check": "-2"
+  }
+ },
+ "ladder": {
+  "TT_over_TB": "(2 - U)/(U + 2)",
+  "TB_over_BB": "(2 - U)/(U + 2)",
+  "note": "ratio of consecutive event types is N = a/w each: clock = TB/BB = TT/TB (EIN-023 dictionary in one table)"
+ },
+ "speed_TB_over_BB2": "-2*U**3 + 9*U**2/4 - 2*U + 1",
+ "race_uniform_insertion_series": "-3*U**2*exp(1/2)/(8*(1 - exp(1/2))) - U*exp(1/2)/(2*(1 - exp(1/2))) + 1/(1 - exp(1/2)) - exp(1/2)/(1 - exp(1/2))",
+ "race_uniform_insertion_K": 1.2707470412683992
+}

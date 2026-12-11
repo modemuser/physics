@@ -1,0 +1,14 @@
+P1 symbolic difference: n_r/sqrt(Za**2 + (n_r + sqrt(-Za**2 + kappa**2))**2) + sqrt(-Za**2 + kappa**2)/sqrt(Za**2 + (n_r + sqrt(-Za**2 + kappa**2))**2) - 1/sqrt(Za**2/(n_r + sqrt(-Za**2 + kappa**2))**2 + 1)
+P2 ground state (n_r=0): sqrt(-Za**2 + kappa**2)/kappa
+level (1, 0.5) E-m [eV] = -13.6058742749098  |geo-dirac| = 6.02e-36
+level (2, 0.5) E-m [eV] = -3.40147988975407  |geo-dirac| = 0.0
+level (2, 1.5) E-m [eV] = -3.40143460564756  |geo-dirac| = 6.02e-36
+level (3, 0.5) E-m [eV] = -1.51176380829684  |geo-dirac| = 0.0
+level (3, 1.5) E-m [eV] = -1.51175039076892  |geo-dirac| = 6.02e-36
+level (3, 2.5) E-m [eV] = -1.51174591837208  |geo-dirac| = 0.0
+P3 2p3/2-2p1/2: 4.52841e-5 eV = 10.9496 GHz
+P4 H-alpha (3, 0.5) -> (2, 0.5) vacuum nm: 656.099609971
+P4 H-alpha (3, 1.5) -> (2, 0.5) vacuum nm: 656.094951508
+P4 H-alpha (3, 0.5) -> (2, 1.5) vacuum nm: 656.115332754
+P4 H-alpha (3, 1.5) -> (2, 1.5) vacuum nm: 656.110674068
+P4 H-alpha (3, 2.5) -> (2, 1.5) vacuum nm: 656.109121227

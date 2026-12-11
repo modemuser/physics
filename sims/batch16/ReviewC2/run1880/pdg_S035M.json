@@ -1,0 +1,20 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-12-04 03:37:09 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S035M",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S035M",
+  "description": "tau MASS",
+  "pdg_values": [
+    {
+      "value": 1776.93246513409,
+      "error_positive": 0.08491495391323055,
+      "error_negative": 0.08758019173411406,
+      "value_text": "1776.93+-0.09",
+      "unit": "MeV",
+      "type": "OUR AVERAGE"
+    }
+  ]
+}

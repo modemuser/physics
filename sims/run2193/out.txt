@@ -1,0 +1,8 @@
+adjoint 248 under the four's SU(2)_L x SU(2)_R (coords 1,2):
+  (j1,j2)=(1,0)  dim 3  x1
+  (j1,j2)=(1/2,1/2)  dim 4  x12   <- hydrogen level n=2
+  (j1,j2)=(0,1)  dim 3  x1
+  (j1,j2)=(1/2,0)  dim 2  x32
+  (j1,j2)=(0,1/2)  dim 2  x32
+  (j1,j2)=(0,0)  dim 1  x66   <- hydrogen level n=1
+check total dim: 248

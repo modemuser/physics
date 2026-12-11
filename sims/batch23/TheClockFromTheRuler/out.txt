@@ -1,0 +1,11 @@
+=== H3: TheClockFromTheRuler ===
+
+Clock comparison: 1/psi^2 - N = u**2/(u**2 + 2*u + 1) = u**2 - 2*u**3 + 3*u**4 + O(u**5)
+  1/psi^2 = 1 - 2*u + 3*u**2 - 4*u**3 + 5*u**4 + O(u**5)
+  N_two   = 1 - 2*u + 2*u**2 - 2*u**3 + 2*u**4 + O(u**5)
+
+--- Classical Tests Scoreboard (SymPy Exact + Numerical Integrals) ---
+  1_ruler_psi2_only          | Fall=1.000, Redshift=1.000, Bend=0.500 (num 0.50059), Shapiro=0.500, Peri=1/4=0.2500 (num 0.25008) [gamma=0.00, beta=1.25]
+  2_light_psi4_body_psi2     | Fall=1.000, Redshift=1.000, Bend=1.000 (num 1.00276), Shapiro=1.000, Peri=11/12=0.9167 (num 0.91799) [gamma=1.00, beta=1.25]
+  3_both_psi4                | Fall=2.000, Redshift=2.000, Bend=1.500 (num 1.50651), Shapiro=1.500, Peri=5/4=1.2500 (num 1.25269) [gamma=1.00, beta=4.50]
+  4_two_rule_schwarzschild   | Fall=1.000, Redshift=1.000, Bend=1.000 (num 1.00296), Shapiro=1.000, Peri=1=1.0000 (num 1.00173) [gamma=1.00, beta=1.00]

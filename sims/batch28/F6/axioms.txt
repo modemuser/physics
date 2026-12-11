@@ -1,0 +1,3 @@
+'Physics.Attach.Batch28.TheDoubletAndTheFive.the_doublet_and_the_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,499 @@
+{
+  "meeting_table": {
+    "-2": {
+      "num_beta": 1,
+      "label_sum_norm": 0,
+      "same_link_real_per_beta": 0,
+      "diff_link_real_per_beta": 24,
+      "diff_link_imag_per_beta": 384
+    },
+    "-1": {
+      "num_beta": 56,
+      "label_sum_norm": 2,
+      "same_link_real_per_beta": 256,
+      "diff_link_real_per_beta": 0,
+      "diff_link_imag_per_beta": 384
+    },
+    "0": {
+      "num_beta": 126,
+      "label_sum_norm": 4,
+      "same_link_real_per_beta": 0,
+      "diff_link_real_per_beta": 24,
+      "diff_link_imag_per_beta": 360
+    },
+    "1": {
+      "num_beta": 56,
+      "label_sum_norm": 6,
+      "same_link_real_per_beta": 0,
+      "diff_link_real_per_beta": 48,
+      "diff_link_imag_per_beta": 312
+    },
+    "2": {
+      "num_beta": 1,
+      "label_sum_norm": 8,
+      "same_link_real_per_beta": 0,
+      "diff_link_real_per_beta": 48,
+      "diff_link_imag_per_beta": 264
+    }
+  },
+  "dual_lattice_index": 3,
+  "norm4_count": 2160,
+  "norm4_decomp_ways": {
+    "7": 2160
+  },
+  "norm4_Q0_col0": 90,
+  "norm4_Q0_col0_T30_Y0": 30,
+  "census_by_k": {
+    "k=1": {
+      "total": 240,
+      "Q0": 46,
+      "Q0_col0": 40,
+      "SM_neutral": 20
+    },
+    "k=2": {
+      "total": 2160,
+      "Q0": 330,
+      "Q0_col0": 90,
+      "SM_neutral": 30
+    },
+    "k=3": {
+      "total": 6720,
+      "Q0": 786,
+      "Q0_col0": 240,
+      "SM_neutral": 60
+    },
+    "k=4a": {
+      "total": 240,
+      "Q0": 46,
+      "Q0_col0": 40,
+      "SM_neutral": 20
+    },
+    "k=4b": {
+      "total": 17280,
+      "Q0": 1840,
+      "Q0_col0": 160,
+      "SM_neutral": 40
+    }
+  },
+  "spectrum": {
+    "k=0 (0)": {
+      "norm_lambda": 0,
+      "m_sq": -2,
+      "num_real_places_box5": 12,
+      "shapes": {
+        "(1, 1, 0, 0)": 12
+      },
+      "sample_places": [
+        [
+          -1,
+          0,
+          0,
+          1
+        ],
+        [
+          -1,
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          1
+        ],
+        [
+          0,
+          -1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          1
+        ]
+      ]
+    },
+    "k=1 (a0)": {
+      "norm_lambda": 2,
+      "m_sq": 0,
+      "num_real_places_box5": 41,
+      "shapes": {
+        "(0, 0, 0, 0)": 1,
+        "(1, 0, 0, 0)": 8,
+        "(2, 0, 0, 0)": 8,
+        "(3, 0, 0, 0)": 8,
+        "(4, 0, 0, 0)": 8,
+        "(5, 0, 0, 0)": 8
+      },
+      "sample_places": [
+        [
+          -5,
+          0,
+          0,
+          0
+        ],
+        [
+          -4,
+          0,
+          0,
+          0
+        ],
+        [
+          -3,
+          0,
+          0,
+          0
+        ],
+        [
+          -2,
+          0,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -5,
+          0,
+          0
+        ]
+      ]
+    },
+    "k=2 (a0+a1)": {
+      "norm_lambda": 4,
+      "m_sq": 2,
+      "num_real_places_box5": 12,
+      "shapes": {
+        "(1, 1, 0, 0)": 12
+      },
+      "sample_places": [
+        [
+          -1,
+          -1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          -1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          -1,
+          -1,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          -1
+        ],
+        [
+          0,
+          0,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "k=3 (a0+a1+a2)": {
+      "norm_lambda": 6,
+      "m_sq": 4,
+      "num_real_places_box5": 24,
+      "shapes": {
+        "(2, 1, 0, 0)": 24
+      },
+      "sample_places": [
+        [
+          -2,
+          -1,
+          0,
+          0
+        ],
+        [
+          -2,
+          0,
+          -1,
+          0
+        ],
+        [
+          -2,
+          0,
+          0,
+          -1
+        ],
+        [
+          -1,
+          -2,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          -2,
+          0
+        ],
+        [
+          -1,
+          0,
+          0,
+          -2
+        ]
+      ]
+    },
+    "k=4a (2*a0)": {
+      "norm_lambda": 8,
+      "m_sq": 6,
+      "num_real_places_box5": 24,
+      "shapes": {
+        "(3, 1, 0, 0)": 24
+      },
+      "sample_places": [
+        [
+          -3,
+          -1,
+          0,
+          0
+        ],
+        [
+          -3,
+          0,
+          -1,
+          0
+        ],
+        [
+          -3,
+          0,
+          0,
+          -1
+        ],
+        [
+          -1,
+          -3,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          -3,
+          0
+        ],
+        [
+          -1,
+          0,
+          0,
+          -3
+        ]
+      ]
+    },
+    "k=4b (4 orth != 2r)": {
+      "norm_lambda": 8,
+      "m_sq": 6,
+      "num_real_places_box5": 32,
+      "shapes": {
+        "(1, 1, 1, 0)": 8,
+        "(3, 1, 0, 0)": 24
+      },
+      "sample_places": [
+        [
+          -3,
+          -1,
+          0,
+          0
+        ],
+        [
+          -3,
+          0,
+          -1,
+          0
+        ],
+        [
+          -3,
+          0,
+          0,
+          -1
+        ],
+        [
+          -1,
+          -3,
+          0,
+          0
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          0
+        ],
+        [
+          -1,
+          -1,
+          0,
+          -1
+        ]
+      ]
+    },
+    "k=5 (a0+..+a4)": {
+      "norm_lambda": 10,
+      "m_sq": 8,
+      "num_real_places_box5": 36,
+      "shapes": {
+        "(2, 2, 0, 0)": 12,
+        "(4, 1, 0, 0)": 24
+      },
+      "sample_places": [
+        [
+          -4,
+          -1,
+          0,
+          0
+        ],
+        [
+          -4,
+          0,
+          -1,
+          0
+        ],
+        [
+          -4,
+          0,
+          0,
+          -1
+        ],
+        [
+          -2,
+          -2,
+          0,
+          0
+        ],
+        [
+          -2,
+          0,
+          -2,
+          0
+        ],
+        [
+          -2,
+          0,
+          0,
+          -2
+        ]
+      ]
+    },
+    "k=6 (a0+..+a5)": {
+      "norm_lambda": 12,
+      "m_sq": 10,
+      "num_real_places_box5": 48,
+      "shapes": {
+        "(2, 1, 1, 0)": 24,
+        "(5, 1, 0, 0)": 24
+      },
+      "sample_places": [
+        [
+          -5,
+          -1,
+          0,
+          0
+        ],
+        [
+          -5,
+          0,
+          -1,
+          0
+        ],
+        [
+          -5,
+          0,
+          0,
+          -1
+        ],
+        [
+          -2,
+          -1,
+          -1,
+          0
+        ],
+        [
+          -2,
+          -1,
+          0,
+          -1
+        ],
+        [
+          -2,
+          0,
+          -1,
+          -1
+        ]
+      ]
+    }
+  },
+  "dirac_cases": {
+    "e_L[1] + (-e^c[2])  [Batch7 Dirac pair]": {
+      "ip": 1,
+      "Q": "-2",
+      "sum_norm": 6,
+      "e8_class": "non-root (norm 6)",
+      "at_n1+n2": "not-a-root",
+      "at_2n1+n2": "real"
+    },
+    "e_L[1] + (+e^c[2])  [Higgs-shaped root]": {
+      "ip": -1,
+      "Q": "0",
+      "sum_norm": 2,
+      "e8_class": "Higgs_10_6",
+      "at_n1+n2": "imag",
+      "at_2n1+n2": "imag"
+    },
+    "e_L[1] + (-e^c[1])  [same-copy mass root]": {
+      "ip": 0,
+      "Q": "-2",
+      "sum_norm": 4,
+      "e8_class": "non-root (norm 4)",
+      "at_n1+n2": "real",
+      "at_2n1+n2": "imag"
+    },
+    "e_L[1] + (+e^c[1])  [same-copy sum]": {
+      "ip": 0,
+      "Q": "0",
+      "sum_norm": 4,
+      "e8_class": "non-root (norm 4)",
+      "at_n1+n2": "real",
+      "at_2n1+n2": "imag"
+    }
+  },
+  "non_axis_null_count_box5": 160,
+  "pure_null_classes": {
+    "mixed": 54,
+    "not-a-root": 106
+  },
+  "eL_null_classes": {
+    "mixed": 54,
+    "not-a-root": 106
+  }
+}

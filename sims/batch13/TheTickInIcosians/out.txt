@@ -1,0 +1,484 @@
+|D5| = 120
+D5 orbits on 240 roots: [120, 120]
+dim_Q Span_Q(D5) = 8
+dim_Q Z(Span_Q(D5)) = 2
+Found exact S5_mat (S5^2 = 5 I) and phi_mat (phi^2 = phi + 1) in Z(A).
+Elements of order 4 in D5 (pure unit quaternions in I): 30
+Verified {1, i, j, k, phi, phi*i, phi*j, phi*k} is a Q-basis of A = Span_Q(D5)!
+Base root idx=0 (det_ev=16): Z^8 closed=True (denoms=[1])
+  Exact bilinear form <x, y>_E8 == Tr((6 - 2*phi)/5 * x * y*) on all 8x8 basis & 240 roots? True
+  O0 norms: {(1, 0): 120}, O1 norms: {(1, 1): 120}
+Operators for base root in O0: {
+  "a5=W^6": {
+    "id": {
+      "type": "id",
+      "Qphi_tensor_rank": 1,
+      "l": [
+        [
+          "0",
+          "1/2"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1/2",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "0"
+        ]
+      ],
+      "r": [
+        [
+          "0",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/2",
+          "-1/2"
+        ]
+      ],
+      "norm_l": [
+        "1",
+        "0"
+      ],
+      "norm_r": [
+        "1",
+        "0"
+      ]
+    },
+    "conj": {
+      "type": "conj",
+      "Qphi_tensor_rank": 4
+    }
+  },
+  "b5=H^6": {
+    "id": {
+      "type": "id",
+      "Qphi_tensor_rank": 1,
+      "l": [
+        [
+          "0",
+          "1/2"
+        ],
+        [
+          "-1/2",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1/2",
+          "1/2"
+        ]
+      ],
+      "r": [
+        [
+          "0",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/2",
+          "-1/2"
+        ]
+      ],
+      "norm_l": [
+        "1",
+        "0"
+      ],
+      "norm_r": [
+        "1",
+        "0"
+      ]
+    },
+    "conj": {
+      "type": "conj",
+      "Qphi_tensor_rank": 4
+    }
+  },
+  "z5": {
+    "id": {
+      "type": "id",
+      "Qphi_tensor_rank": 1,
+      "l": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "r": [
+        [
+          "-1/2",
+          "1/2"
+        ],
+        [
+          "0",
+          "1/2"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1/2",
+          "0"
+        ]
+      ],
+      "norm_l": [
+        "1",
+        "0"
+      ],
+      "norm_r": [
+        "1",
+        "0"
+      ]
+    },
+    "conj": {
+      "type": "conj",
+      "Qphi_tensor_rank": 4
+    }
+  },
+  "a3=W^10": {
+    "mixed_64": {
+      "det": 1,
+      "commutes_with_phi": false,
+      "anticommutes_with_S5": false,
+      "rank_id_gal": [
+        4,
+        4
+      ],
+      "rank_conj_galconj": [
+        4,
+        4
+      ],
+      "O0_goes_to_(O0,O1)": [
+        84,
+        36
+      ]
+    }
+  },
+  "b3=H^10": {
+    "mixed_64": {
+      "det": 1,
+      "commutes_with_phi": false,
+      "anticommutes_with_S5": false,
+      "rank_id_gal": [
+        4,
+        4
+      ],
+      "rank_conj_galconj": [
+        4,
+        4
+      ],
+      "O0_goes_to_(O0,O1)": [
+        84,
+        36
+      ]
+    }
+  },
+  "a2=s_gamma": {
+    "mixed_64": {
+      "det": -1,
+      "commutes_with_phi": false,
+      "anticommutes_with_S5": false,
+      "rank_id_gal": [
+        4,
+        4
+      ],
+      "rank_conj_galconj": [
+        4,
+        4
+      ],
+      "O0_goes_to_(O0,O1)": [
+        96,
+        24
+      ]
+    }
+  },
+  "b2=s_alpha2": {
+    "mixed_64": {
+      "det": -1,
+      "commutes_with_phi": false,
+      "anticommutes_with_S5": false,
+      "rank_id_gal": [
+        4,
+        4
+      ],
+      "rank_conj_galconj": [
+        4,
+        4
+      ],
+      "O0_goes_to_(O0,O1)": [
+        96,
+        24
+      ]
+    }
+  },
+  "W": {
+    "mixed_64": {
+      "det": -1,
+      "commutes_with_phi": false,
+      "anticommutes_with_S5": false,
+      "rank_id_gal": [
+        4,
+        4
+      ],
+      "rank_conj_galconj": [
+        4,
+        4
+      ],
+      "O0_goes_to_(O0,O1)": [
+        96,
+        24
+      ]
+    }
+  },
+  "H": {
+    "mixed_64": {
+      "det": -1,
+      "commutes_with_phi": false,
+      "anticommutes_with_S5": false,
+      "rank_id_gal": [
+        4,
+        4
+      ],
+      "rank_conj_galconj": [
+        4,
+        4
+      ],
+      "O0_goes_to_(O0,O1)": [
+        96,
+        24
+      ]
+    }
+  },
+  "g": {
+    "id": {
+      "type": "id",
+      "Qphi_tensor_rank": 1,
+      "l": [
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "-1/2",
+          "0"
+        ],
+        [
+          "-1/2",
+          "0"
+        ]
+      ],
+      "r": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "norm_l": [
+        "1",
+        "0"
+      ],
+      "norm_r": [
+        "1",
+        "0"
+      ]
+    },
+    "conj": {
+      "type": "conj",
+      "Qphi_tensor_rank": 4
+    }
+  },
+  "-1": {
+    "id": {
+      "type": "id",
+      "Qphi_tensor_rank": 1,
+      "l": [
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "r": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "norm_l": [
+        "1",
+        "0"
+      ],
+      "norm_r": [
+        "1",
+        "0"
+      ]
+    },
+    "conj": {
+      "type": "conj",
+      "Qphi_tensor_rank": 4
+    }
+  }
+}
+Vectors for base root in O0: {
+  "bW": [
+    [
+      "-1",
+      "-1/2"
+    ],
+    [
+      "-1/2",
+      "-3/2"
+    ],
+    [
+      "-1/2",
+      "1"
+    ],
+    [
+      "1",
+      "3"
+    ]
+  ],
+  "bH": [
+    [
+      "0",
+      "5/2"
+    ],
+    [
+      "-3/2",
+      "-2"
+    ],
+    [
+      "0",
+      "0"
+    ],
+    [
+      "1/2",
+      "3/2"
+    ]
+  ],
+  "gamma": [
+    [
+      "0",
+      "1/2"
+    ],
+    [
+      "1/2",
+      "-1/2"
+    ],
+    [
+      "1/2",
+      "0"
+    ],
+    [
+      "0",
+      "0"
+    ]
+  ],
+  "alpha2": [
+    [
+      "0",
+      "-1/2"
+    ],
+    [
+      "-1/2",
+      "0"
+    ],
+    [
+      "0",
+      "0"
+    ],
+    [
+      "-1/2",
+      "1/2"
+    ]
+  ]
+}
+Base root idx=4 (det_ev=16): Z^8 closed=True (denoms=[1])
+  Exact bilinear form <x, y>_E8 == Tr((4 + 2*phi)/5 * x * y*) on all 8x8 basis & 240 roots? True
+  O0 norms: {(2, -1): 120}, O1 norms: {(1, 0): 120}
+Base dependence O0[7] det_ev: 16 W form: {'mixed_64': {'det': -1, 'commutes_with_phi': False, 'anticommutes_with_S5': False, 'rank_id_gal': [4, 4], 'rank_conj_galconj': [4, 4], 'O0_goes_to_(O0,O1)': [96, 24]}}
+Base dependence O1[0] det_ev: 16 W form: {'mixed_64': {'det': -1, 'commutes_with_phi': False, 'anticommutes_with_S5': False, 'rank_id_gal': [4, 4], 'rank_conj_galconj': [4, 4], 'O0_goes_to_(O0,O1)': [96, 24]}}
+p=3 spaces: |roots_fixed(D4)| = 24, |roots_U(D4^perp)| = 24
+|G4_U| = 24, |Q8_U| = 8
+24 roots in D4^perp as Hurwitz units (sample 6): [['1', '0', '0', '0'], ['-1', '0', '0', '0'], ['1/2', '-1/2', '-1/2', '1/2'], ['-1/2', '-1/2', '-1/2', '1/2'], ['1/2', '1/2', '1/2', '-1/2'], ['-1/2', '1/2', '1/2', '-1/2']]
+Verified 24 roots in D4^perp == EXACT 24 Hurwitz units {+-1,+-i,+-j,+-k,(+-1+-i+-j+-k)/2}!
+p=3 Hurwitz decomposition: a3 = {'l': ['1/2', '1/2', '1/2', '1/2'], 'r': ['1/2', '-1/2', '-1/2', '1/2'], 'norm_l': '1', 'norm_r': '1'}, b3 = {'l': ['1/2', '-1/2', '-1/2', '1/2'], 'r': ['1/2', '-1/2', '-1/2', '1/2'], 'norm_l': '1', 'norm_r': '1'}
+Overlap of CopiesAsQuaternions (CRY-869: -alpha_7, -alpha_8, theta in span(tau)) with (fixed_D4, U=D4^perp):
+  -alpha_7 (norm2=2): (norm2_in_D4_fixed, norm2_in_U) = ('1', '1', '2')
+  -alpha_8 (norm2=2): (norm2_in_D4_fixed, norm2_in_U) = ('1', '1', '2')
+  theta    (norm2=2): (norm2_in_D4_fixed, norm2_in_U) = ('1', '1', '2')

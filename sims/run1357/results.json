@@ -1,0 +1,315 @@
+{
+ "P1_degree": [
+  56,
+  56
+ ],
+ "P1_balls_hop": [
+  1,
+  57,
+  239,
+  240
+ ],
+ "P1_balls_meet": [
+  1,
+  57,
+  239,
+  240
+ ],
+ "P1_opposite_pairs": 28,
+ "P1_tangent_pairings": [
+  "-1/2",
+  "-3/2",
+  "1/2",
+  "3/2"
+ ],
+ "P2_mean_hop_is_half": true,
+ "P2_mean_meet_is_minus_half": true,
+ "fours": [
+  24,
+  24
+ ],
+ "P3_P4_P5_P7_first_four": {
+  "links": 8,
+  "balls_hop": [
+   1,
+   9,
+   23,
+   24
+  ],
+  "balls_meet": [
+   1,
+   9,
+   23,
+   24
+  ],
+  "profile": [
+   1,
+   8,
+   6,
+   8,
+   1
+  ],
+  "alike_everywhere": true,
+  "sets_of_four_arms": 2,
+  "hub_relation": [
+   true,
+   true
+  ],
+  "arms_seen_at_right_angles": [
+   [
+    "-1/2",
+    "two"
+   ],
+   [
+    "3/2",
+    "self"
+   ]
+  ],
+  "arms_sum_nought_seen": true,
+  "targets_are_roots_of_four": true,
+  "targets_view": [
+   "-1/2",
+   "self 3/2"
+  ],
+  "opposites_are_the_other_four_links": true,
+  "steps_2a_plus_h": {
+   "norm": [
+    6
+   ],
+   "pairings": [
+    -2
+   ],
+   "sum_nought": true,
+   "at_right_angles_to_h": true
+  },
+  "eights": [
+   8,
+   8,
+   8
+  ],
+  "closed_classes": true,
+  "hops_change_eight": true,
+  "four_alike_go_one_way": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "per_place_up_down": [
+   [
+    4,
+    4
+   ]
+  ],
+  "up_four_always_alike": true,
+  "hexagon": true,
+  "field_counts_from_class_one": {
+   "2": 1,
+   "1": 3,
+   "0": 3,
+   "-1": 1,
+   "-2": 0
+  },
+  "field_a": "1/6",
+  "field_checks": true,
+  "source_strength": "5/6"
+ },
+ "second_four": {
+  "links": 8,
+  "balls_hop": [
+   1,
+   9,
+   23,
+   24
+  ],
+  "balls_meet": [
+   1,
+   9,
+   23,
+   24
+  ],
+  "profile": [
+   1,
+   8,
+   6,
+   8,
+   1
+  ],
+  "alike_everywhere": true,
+  "sets_of_four_arms": 2,
+  "hub_relation": [
+   true,
+   true
+  ],
+  "arms_seen_at_right_angles": [
+   [
+    "-1/2",
+    "two"
+   ],
+   [
+    "3/2",
+    "self"
+   ]
+  ],
+  "arms_sum_nought_seen": true,
+  "targets_are_roots_of_four": true,
+  "targets_view": [
+   "-1/2",
+   "self 3/2"
+  ],
+  "opposites_are_the_other_four_links": true,
+  "steps_2a_plus_h": {
+   "norm": [
+    6
+   ],
+   "pairings": [
+    -2
+   ],
+   "sum_nought": true,
+   "at_right_angles_to_h": true
+  },
+  "eights": [
+   8,
+   8,
+   8
+  ],
+  "closed_classes": true,
+  "hops_change_eight": true,
+  "four_alike_go_one_way": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "per_place_up_down": [
+   [
+    4,
+    4
+   ]
+  ],
+  "up_four_always_alike": true,
+  "hexagon": true,
+  "field_counts_from_class_one": {
+   "2": 1,
+   "1": 3,
+   "0": 3,
+   "-1": 1,
+   "-2": 0
+  },
+  "field_a": "1/6",
+  "field_checks": true,
+  "source_strength": "5/6"
+ },
+ "P7_frame": {
+  "counts": {
+   "2": 1,
+   "1": 27,
+   "0": 27,
+   "-1": 1,
+   "-2": 0
+  },
+  "a": "1/30",
+  "checks": true
+ },
+ "length4": {
+  "count": 24,
+  "dA_in": true,
+  "wires_in": true,
+  "neighbours_of_dA": 8,
+  "they_are_wires_and_dA_minus_wires": true,
+  "roots_at_right_angles_to_dA": 12,
+  "roots_pairing_2_with_dA": 6
+ },
+ "P6_rho": {
+  "rho_in_fours": [
+   false,
+   false
+  ],
+  "neighbours": 56,
+  "split (threeA, threeB, dA-dB) nonzero": {
+   "(True, True, False)": 32,
+   "(True, False, True)": 12,
+   "(False, True, True)": 12
+  },
+  "neighbours_in_first_four": 6,
+  "in_second_four": 6
+ },
+ "P8_balls": [
+  1,
+  9,
+  35,
+  91,
+  189,
+  341,
+  559,
+  855,
+  1241,
+  1729,
+  2331,
+  3059,
+  3925
+ ],
+ "P8_matches_old_net": true,
+ "P8_note": {
+  "aA_norm": [
+   12
+  ],
+  "steps_norm": [
+   6
+  ]
+ },
+ "P8_norms_by_distance": [
+  0,
+  6,
+  8,
+  16,
+  22,
+  24,
+  32,
+  38
+ ],
+ "P9": {
+  "table": [
+   [
+    2,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   [
+    -1,
+    2,
+    0,
+    0,
+    0
+   ],
+   [
+    -1,
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    -1,
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    -1,
+    0,
+    0,
+    0,
+    2
+   ]
+  ],
+  "two_h_plus_four_arms_is_delta": true
+ }
+}

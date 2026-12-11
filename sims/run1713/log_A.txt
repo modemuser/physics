@@ -1,0 +1,7 @@
+s7s8 {'order': 3, 'matter': True, 'perm': [[1], [2], [0], [3]]}
+s8s7 {'order': 3, 'matter': True, 'perm': [[2], [0], [1], [3]]}
+s7s8 ==Lean P: True  ==Lean P^-1: False
+s8s7 ==Lean P: False  ==Lean P^-1: True
+(s8 s7)^2 == Lean: True  (s7 s8)^2==Lean: False
+|W(A3)| 24
+matter-preserving & fixing copy4: 6 ; order-3 elements (fix copy4, preserves matter): [(True, True), (True, True), (False, True), (False, True), (False, True), (False, True), (False, True), (False, True)]

@@ -1,0 +1,87 @@
+=== D3: WHAT WOULD LIFT A DEGENERACY IN UP-TYPE M_u ===
+Symbolic 3x3 M_u on C1 {1,2,3} from CRY-1626:
+⎡0   c  -b⎤
+⎢         ⎥
+⎢-c  0  -a⎥
+⎢         ⎥
+⎣b   a  0 ⎦
+
+Symbolic 3x3 M_d on C1 (Q_{1,2,3} x d^c_{12,13,23}) with L0 on {12,13,23,4X}:
+⎡0  0   h⎤
+⎢        ⎥
+⎢0  -h  0⎥
+⎢        ⎥
+⎣h  0   0⎦
+
+Baseline M0 at (a,b,c)=(2,3,5): singular^2 = ['0', '38']
+
+  Ingredient: 1a. Single lifted mirror CRY-1632: rank-1 diag(1, 0, 0)
+    det(M0 + eps dM) = 4*eps
+    zero lifted (0 -> nonzero)? True | remaining degeneracy m_2==m_3? False
+    at eps=1/100: sorted m^2 eigenvalues = [1.11e-06, 37.94489414, 38.05520475] (r^2 baseline = 38)
+
+  Ingredient: 1b. Two lifted mirrors CRY-1632: diag(1, 3, 0)
+    det(M0 + eps dM) = 31*eps
+    zero lifted (0 -> nonzero)? True | remaining degeneracy m_2==m_3? False
+    at eps=1/100: sorted m^2 eigenvalues = [6.655e-05, 37.90811365, 38.0928198] (r^2 baseline = 38)
+
+  Ingredient: 2a. B1 body m^2 (multiplicative uniform: dM = M0)
+    det(M0 + eps dM) = 0
+    zero lifted (0 -> nonzero)? False | remaining degeneracy m_2==m_3? True
+    at eps=1/100: sorted m^2 eigenvalues = [0.0, 38.7638, 38.7638] (r^2 baseline = 38)
+
+  Ingredient: 2b. B1 body m^2 (additive uniform diag: dM = I_3)
+    det(M0 + eps dM) = eps*(eps**2 + 38)
+    zero lifted (0 -> nonzero)? True | remaining degeneracy m_2==m_3? True
+    at eps=1/100: sorted m^2 eigenvalues = [0.0001, 38.0001, 38.0001] (r^2 baseline = 38)
+
+  A5 entrywise factors on M0 (cos Delta c): [['0', '-1/4 + sqrt(5)/4', '-sqrt(5)/4 - 1/4'], ['-1/4 + sqrt(5)/4', '0', '-1/4 + sqrt(5)/4'], ['-sqrt(5)/4 - 1/4', '-1/4 + sqrt(5)/4', '0']]
+
+  Ingredient: 3a. A5 ring-of-five cos(Delta c_1) modulating M0
+    det(M0 + eps dM) = 0
+    zero lifted (0 -> nonzero)? False | remaining degeneracy m_2==m_3? True
+    at eps=1/100: sorted m^2 eigenvalues = [-0.0, 38.03447278, 38.03447278] (r^2 baseline = 38)
+
+  Ingredient: 3b. A5 ring-of-five complex e^{i Delta c_1} modulating M0
+    det(M0 + eps dM) = 15*I*eps*(-2*eps**2*sqrt(10*sqrt(5) + 50) + eps**2*sqrt(50 - 10*sqrt(5)) + 5*eps**2*sqrt(10 - 2*sqrt(5)) - 10*eps*sqrt(50 - 10*sqrt(5)) - 10*eps*sqrt(2*sqrt(5) + 10) - 2*eps*sqrt(10*sqrt(5) + 50) + 10*eps*sqrt(10 - 2*sqrt(5)) + 16*sqrt(50 - 10*sqrt(5)))/16
+    zero lifted (0 -> nonzero)? True | remaining degeneracy m_2==m_3? False
+    at eps=1/100: sorted m^2 eigenvalues = [0.00042128, 37.91060957, 38.16378275] (r^2 baseline = 38)
+
+  Ingredient: 4. A7 hinge height e^{Delta phi} = sqrt(12/7) (constant)
+    det(M0 + eps dM) = 0
+    zero lifted (0 -> nonzero)? False | remaining degeneracy m_2==m_3? True
+    at eps=1/100: sorted m^2 eigenvalues = [-0.0, 39.00158787, 39.00158787] (r^2 baseline = 38)
+
+  A6 discrete t_h^{exact} weights on (i,j): [[0, 21, 21], [18, 0, 18], [12, 12, 0]]
+
+  Ingredient: 5a. A6 discrete t_h^{exact} multiplying M0
+    det(M0 + eps dM) = 0
+    zero lifted (0 -> nonzero)? False | remaining degeneracy m_2==m_3? False
+    at eps=1/100: sorted m^2 eigenvalues = [-0.0, 51.36559557, 55.10060443] (r^2 baseline = 38)
+
+  Ingredient: 5b. A6 u-values diag(8, 8, 20) additive
+    det(M0 + eps dM) = 1280*eps**3 + 604*eps
+    zero lifted (0 -> nonzero)? True | remaining degeneracy m_2==m_3? False
+    at eps=1/100: sorted m^2 eigenvalues = [0.02525779, 37.76053557, 38.26700664] (r^2 baseline = 38)
+
+  Ingredient: 5c. A6 e-values diag(7, 8, 10) additive
+    det(M0 + eps dM) = 560*eps**3 + 350*eps
+    zero lifted (0 -> nonzero)? True | remaining degeneracy m_2==m_3? False
+    at eps=1/100: sorted m^2 eigenvalues = [0.00848328, 37.92056006, 38.09225666] (r^2 baseline = 38)
+
+  Ingredient: 6. A1 ripple energy r (constant across places)
+    det(M0 + eps dM) = 0
+    zero lifted (0 -> nonzero)? False | remaining degeneracy m_2==m_3? True
+    at eps=1/100: sorted m^2 eigenvalues = [0.0, 38.7638, 38.7638] (r^2 baseline = 38)
+
+  A3 directed skew matrix <Q_i, W u^c_j> - <u^c_j, W Q_i>: [[0, -1, 0], [1, 0, -1], [0, 1, 0]]
+
+  Ingredient: 7a. A3 directed skew additive on M0
+    det(M0 + eps dM) = 0
+    zero lifted (0 -> nonzero)? False | remaining degeneracy m_2==m_3? True
+    at eps=1/100: sorted m^2 eigenvalues = [-0.0, 37.9402, 37.9402] (r^2 baseline = 38)
+
+  Ingredient: 7b. A3 directed skew multiplying M0
+    det(M0 + eps dM) = 120*eps
+    zero lifted (0 -> nonzero)? True | remaining degeneracy m_2==m_3? False
+    at eps=1/100: sorted m^2 eigenvalues = [0.00099725, 37.53947836, 38.46532439] (r^2 baseline = 38)

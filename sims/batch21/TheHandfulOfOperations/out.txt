@@ -1,0 +1,19 @@
+=== 1. ONE CHI & PAIR OF CHIS PRIMITIVE INVARIANTS ===
+  1 chi SU(2) conjugation Tr(rho)=1 err : 2.24e-16
+  Single event H_2^2 = I_2 err          : 3.16e-16
+  Pair SWAP = H_12 T_2(pi) H_12 err     : 3.39e-16
+  Bell H_2 x H_2 involution err         : 8.88e-16
+  2-wire event H_12 involution err      : 3.16e-16
+
+=== 2. EXACT WORDS FOR EVERY STEP IN USE ===
+Step                                         |  Ops | Depth |   Max Err | Word
+-------------------------------------------------------------------------------------------------------------------
+Grover coin S_8 = (1/4)J_8 - I_8             |   15 |     7 |  1.01e-15 | T_tree^dag . (-T_0(pi)) . T_tree, tree = E_04(E_02 E_46)(E_01 E_23 E_45 E_67) [or H^{x3}(-T_0(pi))H^{x3}]
+Hop Weyl move qx(p0) qy(p1) qz(p2)           |    9 |     9 |  5.41e-16 | [H2 Z(p0) H2] [S H2 Z(p1) H2 S^dag] [Z(p2)] (9 ops, or 8 after S^dag.1 fusion)
+Mass swap X_16 = sigma_x^{hand} x I_8        |   24 |     3 |  9.58e-16 | prod_{a=0..7} H_{L_a,R_a} T_{R_a}(pi) H_{L_a,R_a} [8 parallel pairs]
+Dirac mass flip exp(-i m X_16)               |   32 |     3 |  9.22e-16 | prod_{a=0..7} H_{L_a,R_a} Z_{L_a,R_a}(m) H_{L_a,R_a} [8 parallel pairs]
+E8 bracket mass block (inter-root pair (L_a, R_b)) |    5 |     5 |  2.32e-16 | T_b(-phi) H_{a,b} Z_{a,b}(lam*s) H_{a,b} T_b(+phi) per Yukawa singular pair s (up: 2 pairs/col; down/lep: 3/col)
+FIFO Lag cycle (depth D=4)                   |    9 |     9 |  8.14e-16 | prod_{k=0..2} SWAP_{k,k+1} (each SWAP = H_{k,k+1} T_{k+1}(pi) H_{k,k+1})
+FIFO Lag cycle (depth D=6)                   |   15 |    15 |  1.28e-15 | prod_{k=0..4} SWAP_{k,k+1} (each SWAP = H_{k,k+1} T_{k+1}(pi) H_{k,k+1})
+
+Elapsed: 0.082s

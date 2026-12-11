@@ -1,0 +1,932 @@
+{
+ "A_one_wire_rings": {
+  "1": {
+   "one_lap_adds_parity_all_patterns": true,
+   "still_states_by_parity": {
+    "parity0_still2": 1,
+    "parity1_still0": 1
+   }
+  },
+  "2": {
+   "one_lap_adds_parity_all_patterns": true,
+   "still_states_by_parity": {
+    "parity0_still2": 2,
+    "parity1_still0": 2
+   }
+  },
+  "3": {
+   "one_lap_adds_parity_all_patterns": true,
+   "still_states_by_parity": {
+    "parity0_still2": 4,
+    "parity1_still0": 4
+   }
+  },
+  "4": {
+   "one_lap_adds_parity_all_patterns": true,
+   "still_states_by_parity": {
+    "parity0_still2": 8,
+    "parity1_still0": 8
+   }
+  },
+  "5": {
+   "one_lap_adds_parity_all_patterns": true,
+   "still_states_by_parity": {
+    "parity0_still2": 16,
+    "parity1_still0": 16
+   }
+  },
+  "6": {
+   "one_lap_adds_parity_all_patterns": true,
+   "still_states_by_parity": {
+    "parity0_still2": 32,
+    "parity1_still0": 32
+   }
+  },
+  "7": {
+   "one_lap_adds_parity_all_patterns": true,
+   "still_states_by_parity": {
+    "parity0_still2": 64,
+    "parity1_still0": 64
+   }
+  },
+  "8": {
+   "one_lap_adds_parity_all_patterns": true,
+   "still_states_by_parity": {
+    "parity0_still2": 128,
+    "parity1_still0": 128
+   }
+  }
+ },
+ "G5_gate_of_three": {
+  "cycle_types": {
+   "1": {
+    "NOR": {
+     "1": 1,
+     "3": 1,
+     "4": 1
+    },
+    "AND": {
+     "1": 1,
+     "3": 1,
+     "4": 1
+    },
+    "NAND": {
+     "1": 1,
+     "2": 1,
+     "5": 1
+    },
+    "OR": {
+     "1": 1,
+     "2": 1,
+     "5": 1
+    },
+    "NOR_eq_AND": true,
+    "NAND_eq_OR": true,
+    "NOR_eq_NAND": false
+   },
+   "2": {
+    "NOR": {
+     "1": 1,
+     "3": 1,
+     "4": 6,
+     "6": 2,
+     "12": 2
+    },
+    "AND": {
+     "1": 1,
+     "3": 1,
+     "4": 6,
+     "6": 2,
+     "12": 2
+    },
+    "NAND": {
+     "1": 3,
+     "2": 3,
+     "5": 1,
+     "10": 5
+    },
+    "OR": {
+     "1": 3,
+     "2": 3,
+     "5": 1,
+     "10": 5
+    },
+    "NOR_eq_AND": true,
+    "NAND_eq_OR": true,
+    "NOR_eq_NAND": false
+   },
+   "3": {
+    "NOR": {
+     "1": 1,
+     "3": 1,
+     "4": 1,
+     "9": 8,
+     "15": 1,
+     "26": 3,
+     "339": 1
+    },
+    "AND": {
+     "1": 1,
+     "3": 1,
+     "4": 1,
+     "9": 8,
+     "15": 1,
+     "26": 3,
+     "339": 1
+    },
+    "NAND": {
+     "1": 1,
+     "2": 1,
+     "5": 1,
+     "504": 1
+    },
+    "OR": {
+     "1": 1,
+     "2": 1,
+     "5": 1,
+     "504": 1
+    },
+    "NOR_eq_AND": true,
+    "NAND_eq_OR": true,
+    "NOR_eq_NAND": false
+   },
+   "4": {
+    "NOR": {
+     "1": 1,
+     "3": 1,
+     "4": 12,
+     "6": 2,
+     "12": 35,
+     "84": 43
+    },
+    "AND": {
+     "1": 1,
+     "3": 1,
+     "4": 12,
+     "6": 2,
+     "12": 35,
+     "84": 43
+    },
+    "NAND": {
+     "1": 3,
+     "2": 3,
+     "5": 1,
+     "10": 5,
+     "28": 10,
+     "84": 38,
+     "140": 1,
+     "420": 1
+    },
+    "OR": {
+     "1": 3,
+     "2": 3,
+     "5": 1,
+     "10": 5,
+     "28": 10,
+     "84": 38,
+     "140": 1,
+     "420": 1
+    },
+    "NOR_eq_AND": true,
+    "NAND_eq_OR": true,
+    "NOR_eq_NAND": false
+   },
+   "5": {
+    "NOR": {
+     "1": 1,
+     "3": 1,
+     "4": 1,
+     "5": 2,
+     "15": 90,
+     "3660": 1,
+     "4385": 5,
+     "5815": 1
+    },
+    "AND": {
+     "1": 1,
+     "3": 1,
+     "4": 1,
+     "5": 2,
+     "15": 90,
+     "3660": 1,
+     "4385": 5,
+     "5815": 1
+    },
+    "NAND": {
+     "1": 1,
+     "2": 1,
+     "5": 1,
+     "535": 5,
+     "4351": 5,
+     "8330": 1
+    },
+    "OR": {
+     "1": 1,
+     "2": 1,
+     "5": 1,
+     "535": 5,
+     "4351": 5,
+     "8330": 1
+    },
+    "NOR_eq_AND": true,
+    "NAND_eq_OR": true,
+    "NOR_eq_NAND": false
+   },
+   "6": {
+    "NOR": {
+     "1": 1,
+     "3": 1,
+     "4": 6,
+     "6": 2,
+     "9": 8,
+     "12": 2,
+     "13": 6,
+     "15": 1,
+     "18": 316,
+     "26": 237,
+     "30": 11,
+     "36": 16,
+     "52": 12,
+     "60": 2,
+     "78": 6,
+     "90": 24,
+     "234": 48,
+     "339": 1,
+     "390": 6,
+     "678": 173,
+     "1356": 2,
+     "2034": 24,
+     "3390": 3,
+     "8814": 6
+    },
+    "AND": {
+     "1": 1,
+     "3": 1,
+     "4": 6,
+     "6": 2,
+     "9": 8,
+     "12": 2,
+     "13": 6,
+     "15": 1,
+     "18": 316,
+     "26": 237,
+     "30": 11,
+     "36": 16,
+     "52": 12,
+     "60": 2,
+     "78": 6,
+     "90": 24,
+     "234": 48,
+     "339": 1,
+     "390": 6,
+     "678": 173,
+     "1356": 2,
+     "2034": 24,
+     "3390": 3,
+     "8814": 6
+    },
+    "NAND": {
+     "1": 3,
+     "2": 3,
+     "5": 1,
+     "10": 5,
+     "504": 510,
+     "2520": 2
+    },
+    "OR": {
+     "1": 3,
+     "2": 3,
+     "5": 1,
+     "10": 5,
+     "504": 510,
+     "2520": 2
+    },
+    "NOR_eq_AND": true,
+    "NAND_eq_OR": true,
+    "NOR_eq_NAND": false
+   }
+  },
+  "relabelling_search": {
+   "1": {
+    "NOR_to_AND": {
+     "patterns": 1,
+     "examples": [
+      7
+     ]
+    },
+    "NOR_to_NAND": {
+     "patterns": 0,
+     "examples": []
+    },
+    "NOR_to_OR": {
+     "patterns": 0,
+     "examples": []
+    },
+    "NOR_to_NOR": {
+     "patterns": 1,
+     "examples": [
+      0
+     ]
+    }
+   },
+   "2": {
+    "NOR_to_AND": {
+     "patterns": 1,
+     "examples": [
+      63
+     ]
+    },
+    "NOR_to_NAND": {
+     "patterns": 0,
+     "examples": []
+    },
+    "NOR_to_OR": {
+     "patterns": 0,
+     "examples": []
+    },
+    "NOR_to_NOR": {
+     "patterns": 1,
+     "examples": [
+      0
+     ]
+    }
+   },
+   "3": {
+    "NOR_to_AND": {
+     "patterns": 1,
+     "examples": [
+      511
+     ]
+    },
+    "NOR_to_NAND": {
+     "patterns": 0,
+     "examples": []
+    },
+    "NOR_to_OR": {
+     "patterns": 0,
+     "examples": []
+    },
+    "NOR_to_NOR": {
+     "patterns": 1,
+     "examples": [
+      0
+     ]
+    }
+   }
+  }
+ },
+ "loss_one_loop_nets": {
+  "3": {
+   "bare": {
+    "on_cycles": 8,
+    "no_forerunner": 0,
+    "longest_lead_in": 0,
+    "cycle_type": {
+     "2": 1,
+     "6": 1
+    },
+    "merged_pairs_differ_at": {}
+   },
+   "chord_from_0": {
+    "on_cycles": 2,
+    "no_forerunner": 2,
+    "longest_lead_in": 5,
+    "cycle_type": {
+     "2": 1
+    },
+    "merged_pairs_differ_at": {
+     "[2]": 2
+    }
+   },
+   "chord_from_1": {
+    "on_cycles": 3,
+    "no_forerunner": 2,
+    "longest_lead_in": 4,
+    "cycle_type": {
+     "1": 1,
+     "2": 1
+    },
+    "merged_pairs_differ_at": {
+     "[2]": 2
+    }
+   }
+  },
+  "4": {
+   "bare": {
+    "on_cycles": 16,
+    "no_forerunner": 0,
+    "longest_lead_in": 0,
+    "cycle_type": {
+     "1": 2,
+     "2": 1,
+     "4": 3
+    },
+    "merged_pairs_differ_at": {}
+   },
+   "chord_from_0": {
+    "on_cycles": 7,
+    "no_forerunner": 4,
+    "longest_lead_in": 4,
+    "cycle_type": {
+     "1": 1,
+     "2": 1,
+     "4": 1
+    },
+    "merged_pairs_differ_at": {
+     "[3]": 4
+    }
+   },
+   "chord_from_1": {
+    "on_cycles": 4,
+    "no_forerunner": 4,
+    "longest_lead_in": 4,
+    "cycle_type": {
+     "1": 2,
+     "2": 1
+    },
+    "merged_pairs_differ_at": {
+     "[3]": 4
+    }
+   },
+   "chord_from_2": {
+    "on_cycles": 7,
+    "no_forerunner": 4,
+    "longest_lead_in": 4,
+    "cycle_type": {
+     "1": 1,
+     "2": 1,
+     "4": 1
+    },
+    "merged_pairs_differ_at": {
+     "[3]": 4
+    }
+   }
+  },
+  "5": {
+   "bare": {
+    "on_cycles": 32,
+    "no_forerunner": 0,
+    "longest_lead_in": 0,
+    "cycle_type": {
+     "2": 1,
+     "10": 3
+    },
+    "merged_pairs_differ_at": {}
+   },
+   "chord_from_0": {
+    "on_cycles": 7,
+    "no_forerunner": 8,
+    "longest_lead_in": 7,
+    "cycle_type": {
+     "2": 2,
+     "3": 1
+    },
+    "merged_pairs_differ_at": {
+     "[4]": 8
+    }
+   },
+   "chord_from_1": {
+    "on_cycles": 4,
+    "no_forerunner": 8,
+    "longest_lead_in": 7,
+    "cycle_type": {
+     "1": 2,
+     "2": 1
+    },
+    "merged_pairs_differ_at": {
+     "[4]": 8
+    }
+   },
+   "chord_from_2": {
+    "on_cycles": 10,
+    "no_forerunner": 8,
+    "longest_lead_in": 7,
+    "cycle_type": {
+     "2": 1,
+     "8": 1
+    },
+    "merged_pairs_differ_at": {
+     "[4]": 8
+    }
+   },
+   "chord_from_3": {
+    "on_cycles": 7,
+    "no_forerunner": 8,
+    "longest_lead_in": 6,
+    "cycle_type": {
+     "1": 1,
+     "2": 1,
+     "4": 1
+    },
+    "merged_pairs_differ_at": {
+     "[4]": 8
+    }
+   }
+  },
+  "6": {
+   "bare": {
+    "on_cycles": 64,
+    "no_forerunner": 0,
+    "longest_lead_in": 0,
+    "cycle_type": {
+     "1": 2,
+     "2": 1,
+     "3": 2,
+     "6": 9
+    },
+    "merged_pairs_differ_at": {}
+   },
+   "chord_from_0": {
+    "on_cycles": 18,
+    "no_forerunner": 16,
+    "longest_lead_in": 6,
+    "cycle_type": {
+     "1": 1,
+     "2": 1,
+     "3": 1,
+     "6": 2
+    },
+    "merged_pairs_differ_at": {
+     "[5]": 16
+    }
+   },
+   "chord_from_1": {
+    "on_cycles": 4,
+    "no_forerunner": 16,
+    "longest_lead_in": 8,
+    "cycle_type": {
+     "1": 2,
+     "2": 1
+    },
+    "merged_pairs_differ_at": {
+     "[5]": 16
+    }
+   },
+   "chord_from_2": {
+    "on_cycles": 27,
+    "no_forerunner": 16,
+    "longest_lead_in": 3,
+    "cycle_type": {
+     "1": 1,
+     "2": 1,
+     "6": 4
+    },
+    "merged_pairs_differ_at": {
+     "[5]": 16
+    }
+   },
+   "chord_from_3": {
+    "on_cycles": 9,
+    "no_forerunner": 16,
+    "longest_lead_in": 8,
+    "cycle_type": {
+     "1": 3,
+     "2": 3
+    },
+    "merged_pairs_differ_at": {
+     "[5]": 16
+    }
+   },
+   "chord_from_4": {
+    "on_cycles": 18,
+    "no_forerunner": 16,
+    "longest_lead_in": 6,
+    "cycle_type": {
+     "1": 1,
+     "2": 1,
+     "3": 1,
+     "6": 2
+    },
+    "merged_pairs_differ_at": {
+     "[5]": 16
+    }
+   }
+  },
+  "7": {
+   "bare": {
+    "on_cycles": 128,
+    "no_forerunner": 0,
+    "longest_lead_in": 0,
+    "cycle_type": {
+     "2": 1,
+     "14": 9
+    },
+    "merged_pairs_differ_at": {}
+   },
+   "chord_from_0": {
+    "on_cycles": 19,
+    "no_forerunner": 32,
+    "longest_lead_in": 9,
+    "cycle_type": {
+     "1": 3,
+     "2": 2,
+     "4": 1,
+     "8": 1
+    },
+    "merged_pairs_differ_at": {
+     "[6]": 32
+    }
+   },
+   "chord_from_1": {
+    "on_cycles": 8,
+    "no_forerunner": 32,
+    "longest_lead_in": 9,
+    "cycle_type": {
+     "1": 3,
+     "2": 1,
+     "3": 1
+    },
+    "merged_pairs_differ_at": {
+     "[6]": 32
+    }
+   },
+   "chord_from_2": {
+    "on_cycles": 21,
+    "no_forerunner": 32,
+    "longest_lead_in": 9,
+    "cycle_type": {
+     "2": 3,
+     "5": 1,
+     "10": 1
+    },
+    "merged_pairs_differ_at": {
+     "[6]": 32
+    }
+   },
+   "chord_from_3": {
+    "on_cycles": 10,
+    "no_forerunner": 32,
+    "longest_lead_in": 9,
+    "cycle_type": {
+     "1": 4,
+     "2": 1,
+     "4": 1
+    },
+    "merged_pairs_differ_at": {
+     "[6]": 32
+    }
+   },
+   "chord_from_4": {
+    "on_cycles": 29,
+    "no_forerunner": 32,
+    "longest_lead_in": 9,
+    "cycle_type": {
+     "2": 1,
+     "3": 1,
+     "12": 2
+    },
+    "merged_pairs_differ_at": {
+     "[6]": 32
+    }
+   },
+   "chord_from_5": {
+    "on_cycles": 18,
+    "no_forerunner": 32,
+    "longest_lead_in": 8,
+    "cycle_type": {
+     "1": 1,
+     "2": 1,
+     "3": 1,
+     "6": 2
+    },
+    "merged_pairs_differ_at": {
+     "[6]": 32
+    }
+   }
+  },
+  "8": {
+   "bare": {
+    "on_cycles": 256,
+    "no_forerunner": 0,
+    "longest_lead_in": 0,
+    "cycle_type": {
+     "1": 2,
+     "2": 1,
+     "4": 3,
+     "8": 30
+    },
+    "merged_pairs_differ_at": {}
+   },
+   "chord_from_0": {
+    "on_cycles": 47,
+    "no_forerunner": 64,
+    "longest_lead_in": 8,
+    "cycle_type": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 5
+    },
+    "merged_pairs_differ_at": {
+     "[7]": 64
+    }
+   },
+   "chord_from_1": {
+    "on_cycles": 9,
+    "no_forerunner": 64,
+    "longest_lead_in": 10,
+    "cycle_type": {
+     "1": 3,
+     "2": 3
+    },
+    "merged_pairs_differ_at": {
+     "[7]": 64
+    }
+   },
+   "chord_from_2": {
+    "on_cycles": 47,
+    "no_forerunner": 64,
+    "longest_lead_in": 8,
+    "cycle_type": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 5
+    },
+    "merged_pairs_differ_at": {
+     "[7]": 64
+    }
+   },
+   "chord_from_3": {
+    "on_cycles": 16,
+    "no_forerunner": 64,
+    "longest_lead_in": 8,
+    "cycle_type": {
+     "1": 2,
+     "2": 1,
+     "4": 3
+    },
+    "merged_pairs_differ_at": {
+     "[7]": 64
+    }
+   },
+   "chord_from_4": {
+    "on_cycles": 47,
+    "no_forerunner": 64,
+    "longest_lead_in": 8,
+    "cycle_type": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 5
+    },
+    "merged_pairs_differ_at": {
+     "[7]": 64
+    }
+   },
+   "chord_from_5": {
+    "on_cycles": 49,
+    "no_forerunner": 64,
+    "longest_lead_in": 10,
+    "cycle_type": {
+     "1": 7,
+     "2": 5,
+     "4": 1,
+     "6": 3,
+     "10": 1
+    },
+    "merged_pairs_differ_at": {
+     "[7]": 64
+    }
+   },
+   "chord_from_6": {
+    "on_cycles": 47,
+    "no_forerunner": 64,
+    "longest_lead_in": 8,
+    "cycle_type": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 5
+    },
+    "merged_pairs_differ_at": {
+     "[7]": 64
+    }
+   }
+  },
+  "9": {
+   "bare": {
+    "on_cycles": 512,
+    "no_forerunner": 0,
+    "longest_lead_in": 0,
+    "cycle_type": {
+     "2": 1,
+     "6": 1,
+     "18": 28
+    },
+    "merged_pairs_differ_at": {}
+   },
+   "chord_from_0": {
+    "on_cycles": 50,
+    "no_forerunner": 128,
+    "longest_lead_in": 11,
+    "cycle_type": {
+     "1": 7,
+     "2": 3,
+     "4": 4,
+     "5": 1,
+     "6": 1,
+     "10": 1
+    },
+    "merged_pairs_differ_at": {
+     "[8]": 128
+    }
+   },
+   "chord_from_1": {
+    "on_cycles": 14,
+    "no_forerunner": 128,
+    "longest_lead_in": 11,
+    "cycle_type": {
+     "1": 5,
+     "2": 2,
+     "5": 1
+    },
+    "merged_pairs_differ_at": {
+     "[8]": 128
+    }
+   },
+   "chord_from_2": {
+    "on_cycles": 36,
+    "no_forerunner": 128,
+    "longest_lead_in": 11,
+    "cycle_type": {
+     "1": 5,
+     "2": 7,
+     "4": 2,
+     "9": 1
+    },
+    "merged_pairs_differ_at": {
+     "[8]": 128
+    }
+   },
+   "chord_from_3": {
+    "on_cycles": 22,
+    "no_forerunner": 128,
+    "longest_lead_in": 11,
+    "cycle_type": {
+     "1": 6,
+     "2": 2,
+     "3": 2,
+     "6": 1
+    },
+    "merged_pairs_differ_at": {
+     "[8]": 128
+    }
+   },
+   "chord_from_4": {
+    "on_cycles": 65,
+    "no_forerunner": 128,
+    "longest_lead_in": 11,
+    "cycle_type": {
+     "1": 4,
+     "2": 6,
+     "7": 1,
+     "14": 3
+    },
+    "merged_pairs_differ_at": {
+     "[8]": 128
+    }
+   },
+   "chord_from_5": {
+    "on_cycles": 36,
+    "no_forerunner": 128,
+    "longest_lead_in": 11,
+    "cycle_type": {
+     "1": 10,
+     "2": 1,
+     "6": 4
+    },
+    "merged_pairs_differ_at": {
+     "[8]": 128
+    }
+   },
+   "chord_from_6": {
+    "on_cycles": 90,
+    "no_forerunner": 128,
+    "longest_lead_in": 11,
+    "cycle_type": {
+     "2": 1,
+     "8": 1,
+     "16": 5
+    },
+    "merged_pairs_differ_at": {
+     "[8]": 128
+    }
+   },
+   "chord_from_7": {
+    "on_cycles": 47,
+    "no_forerunner": 128,
+    "longest_lead_in": 10,
+    "cycle_type": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 5
+    },
+    "merged_pairs_differ_at": {
+     "[8]": 128
+    }
+   }
+  }
+ }
+}

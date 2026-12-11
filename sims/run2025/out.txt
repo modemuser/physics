@@ -1,0 +1,44 @@
+RUN 2025: Built E12..E38 projectors in 1.85s
+  E12          : rk=2 dir_bl=72 e38_bl=72 n_vals= 4 orb_c=False pos=True  cos2=[0.24829534, 0.13939217]
+  E13          : rk=4 dir_bl= 6 e38_bl= 6 n_vals=31 orb_c=False pos=True  cos2=[0.4256481, 0.37879815, 0.0266772, 0.01675165]
+  E14          : rk=4 dir_bl=20 e38_bl=20 n_vals=15 orb_c=False pos=True  cos2=[0.25786631, 0.18391258, 0.15552299, 0.09418104]
+  E18          : rk=4 dir_bl= 4 e38_bl= 4 n_vals=39 orb_c=False pos=True  cos2=[0.43030065, 0.32385225, 0.13680953, 0.046546]
+  E25          : rk=6 dir_bl= 2 e38_bl= 2 n_vals=61 orb_c=False pos=True  cos2=[0.49503766, 0.18013661, 0.09317288, 0.086011, 0.01955778, 0.00294586]
+  E38          : rk=8 dir_bl= 0 e38_bl= 0 n_vals= 8 orb_c=True  pos=True  cos2=[]
+  Casc13_18_25 : rk=4 dir_bl= 0 e38_bl= 6 n_vals=42 orb_c=False pos=True  cos2=[]
+  Casc12_18_25 : rk=2 dir_bl= 0 e38_bl=72 n_vals= 6 orb_c=False pos=True  cos2=[]
+  Casc_all     : rk=2 dir_bl= 0 e38_bl=72 n_vals= 6 orb_c=False pos=True  cos2=[]
+g8-conjugacy of induced u=omega-alpha: {'E12': 0.000920048607, 'E13': 0.18477159104, 'E14': 0.010943755954, 'E18': 0.128451449545, 'E25': 0.199321309278, 'E38': 0.0, 'Casc13_18_25': 0.04309906399, 'Casc12_18_25': 0.416106005249, 'Casc_all': 0.162900096172}
+g8-conjugacy of 8x8 operators: Qn/KQK/K8inv all= True | P38P/Casc any= False
+
+[Unit P52_noSS] (n=5743):
+  ew=25.665(MZ=46.89) abs=93.00 dV=0.2040 J=+0.00e+00 | KQK_13_real none 24 c0 w=False dm= U=(39.2,5.9) D=(10.7,6.4) L=(8.1,1.2)
+  ew=40.728(MZ=67.41) abs=110.60 dV=0.6178 J=-0.00e+00 | KQK_13_real none 3X c0 w=False dm= U=(25.0,4.1) D=(3.7,5.0) L=(5.1,1.3)
+
+[Unit P52_Pss] (n=5606):
+  ew=19.714(MZ=18.92) abs=16.86 dV=0.8835 J=+0.00e+00 | KQK_14_real none 3X c0 w=False dm= U=(206.9,104.2) D=(1.0,4.2) L=(26.1,1.3)
+  ew=21.199(MZ=43.36) abs=154.11 dV=0.6044 J=+0.00e+00 | KQK_18_real none 4X c0 w=True dm= U=(95.6,6.4) D=(3.2,3.0) L=(13.8,2.3)
+
+[1D P52_noSS] (n=243):
+  ew=21.834(MZ=26.04) abs=26.57 dV=0.9960 J=+0.00e+00 | KQK_13_real none 24 c0 w=True dm= U=(12690.1,13.7) D=(6.4,36.1) L=(9.5,206.4)
+  ew=21.916(MZ=22.38) abs=19.59 dV=0.9958 J=+0.00e+00 | KQK_13_real none 24 c0 w=True dm= U=(8031.4,13.7) D=(6.4,28.7) L=(9.4,164.0)
+
+[1D P52_Pss] (n=292):
+  ew=14.722(MZ=15.08) abs=10.75 dV=0.9101 J=-1.79e-02 | KQK_14_real none 3X omega w=True dm= U=(40.0,18.4) D=(6.5,31.2) L=(14.8,23.7)
+  ew=19.417(MZ=18.63) abs=7.54 dV=0.6949 J=-0.00e+00 | KQK_14_real none 3X c0 w=True dm= U=(38.2,38.4) D=(1.0,121.1) L=(11.5,41.6)
+
+[Unit old_C4ss] (n=65):
+  ew=118.234(MZ=217.93) abs=199.32 dV=0.7896 J=+0.00e+00 | KQK_25_real none   w= dm=only4_E12 U=(5.0,1.3) D=(5.5,1.3) L=(208.9,1.6)
+  ew=136.977(MZ=227.60) abs=213.55 dV=0.9093 J=+0.00e+00 | KQK_14_real none   w= dm=only4_E12 U=(4.3,1.2) D=(4.0,1.4) L=(28.6,3.2)
+
+[1D old_C4ss] (n=19):
+  ew=21.159(MZ=21.60) abs=50.59 dV=0.1937 J=-1.06e-04 | KQK_13_herm none   w= dm=only4_E12 U=(66.1,38.1) D=(2.5,932.3) L=(9.8,302.3)
+  ew=21.159(MZ=21.60) abs=52.81 dV=0.1936 J=-1.67e-04 | KQK_13_herm none   w= dm=only4_E12 U=(57.8,30.3) D=(2.5,740.6) L=(9.8,240.1)
+
+[Unit Best CKM]: dV=0.0551 V=(0.2371,0.0370,0.05661) J=+0.00e+00 ew=107.09 | P52_noSS KQK_14_real none P=14 c0
+
+[70-dps mpmath std == bip_g8_tits verification]:
+  Winner#1 (P52_Pss KQK_14_real none): std==bip_g8_tits diff=1.39e-67
+  Winner#2 (P52_Pss KQK_14_real none): std==bip_g8_tits diff=4.55e-68
+  Winner#3 (old_C4ss KQK_13_herm none): std==bip_g8_tits diff=5.57e-69
+Done in 29.68s.

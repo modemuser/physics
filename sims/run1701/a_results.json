@@ -1,0 +1,80 @@
+{
+ "kernel_dim": 4,
+ "saturation_gcd_of_minors": 1,
+ "nullspace_in_span": true,
+ "T_sub": [
+  [
+   "0",
+   "0",
+   "1",
+   "0"
+  ],
+  [
+   "-1",
+   "0",
+   "0",
+   "1"
+  ],
+  [
+   "0",
+   "0",
+   "0",
+   "1"
+  ],
+  [
+   "0",
+   "1",
+   "0",
+   "0"
+  ]
+ ],
+ "T6_minus1": true,
+ "T12_one": true,
+ "T+Ti squared": [
+  [
+   "3",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "0",
+   "3",
+   "0",
+   "0"
+  ],
+  [
+   "0",
+   "0",
+   "3",
+   "0"
+  ],
+  [
+   "0",
+   "0",
+   "0",
+   "3"
+  ]
+ ],
+ "theta_series_first": {
+  "6": 12,
+  "10": 12,
+  "12": 12,
+  "14": 12
+ },
+ "n_short6": 12,
+ "short_single_12cycle": true,
+ "aut_order": 24,
+ "aut_span_dim": 8,
+ "T_span_dim": 4,
+ "aut_det_plus": 24,
+ "aut_commuting_with_T": 12,
+ "aut_orders": {
+  "3": 2,
+  "2": 13,
+  "4": 2,
+  "12": 4,
+  "6": 2,
+  "1": 1
+ }
+}

@@ -1,0 +1,292 @@
+part1 done 1796117535.62864
+scal 1796117540.332051
+scal eig done 1796117544.537556
+spin trial 0 1796117546.248787
+inv done 1796117555.011392
+eig done 1796117586.1231701
+pred 1796117586.1868339
+spin trial 1 1796117587.248362
+inv done 1796117596.6797519
+eig done 1796117627.634092
+pred 1796117627.693781
+{
+ "1_inner_walk_spectrum": [
+  {
+   "name": "random small",
+   "Theta": 0.8846994960307601,
+   "unit_err": 8.881784197001252e-16,
+   "n_plus1": 119,
+   "n_minus1": 119,
+   "n_moving": 2,
+   "cos_moving": [
+    0.88469949603076,
+    0.8846994960307603
+   ],
+   "mu": 0.48494734511266746
+  },
+  {
+   "name": "random",
+   "Theta": 0.7931787123999449,
+   "unit_err": 7.771561172376096e-16,
+   "n_plus1": 119,
+   "n_minus1": 119,
+   "n_moving": 2,
+   "cos_moving": [
+    0.7931787123999449,
+    0.7931787123999451
+   ],
+   "mu": 0.6547852735825229
+  },
+  {
+   "name": "xi=2pi v (v=e1+e2 root)",
+   "Theta": 1.0,
+   "unit_err": 2.6645352591003757e-15,
+   "n_plus1": 121,
+   "n_minus1": 119,
+   "n_moving": 0,
+   "cos_moving": [],
+   "mu": 0.0
+  },
+  {
+   "name": "xi=pi v (v=2e1, norm 4)",
+   "Theta": -0.06666666666666667,
+   "unit_err": 2.6645352591003757e-15,
+   "n_plus1": 119,
+   "n_minus1": 119,
+   "n_moving": 2,
+   "cos_moving": [
+    -0.06666666666666855,
+    -0.06666666666666855
+   ],
+   "mu": 1.6375124752051218
+  },
+  {
+   "name": "xi=0",
+   "Theta": 1.0,
+   "unit_err": 2.6645352591003757e-15,
+   "n_plus1": 121,
+   "n_minus1": 119,
+   "n_moving": 0,
+   "cos_moving": [],
+   "mu": 0.0
+  },
+  {
+   "name": "Theta=0 along norm-4 (xi=s*2e1)",
+   "Theta": -5.921189464667501e-17,
+   "unit_err": 3.9968028886505635e-15,
+   "n_plus1": 119,
+   "n_minus1": 119,
+   "n_moving": 2,
+   "cos_moving": [
+    2.83276944882399e-16,
+    5.053215498074303e-16
+   ],
+   "mu": 1.5707963267948966
+  }
+ ],
+ "1_invariance": {
+  "Au_minus_w": 2.237726045655905e-16,
+  "Aw_minus_2Thw_plus_u": 7.531577218171524e-17,
+  "u_dot_w_minus_Theta": 1.1443916996305594e-16,
+  "RevD_squared_minus_1": 2.220446049250313e-16,
+  "trace_RevD": 0.0,
+  "A_on_complement_equals_minus_RevD": 1.1157603309187458e-15
+ },
+ "1_no_Rev": {
+  "n_plus1": 1,
+  "n_minus1": 1,
+  "n_nonflat": 238
+ },
+ "2_scalar_joined": {
+  "S8 N S8 - N^-1 (scalar tick has the involution S8)": 4.577566798522237e-16,
+  "U1920: unitary err": 1.6653345369377348e-15,
+  "U1920: n flat, n moving, cos moving, Theta*(1/4)sum cos p": [
+   1918,
+   2,
+   [
+    0.77120435501069,
+    0.7712043550106903
+   ],
+   0.7712043550106903
+  ],
+  "W_scal: unitary err": 4.6629367034256575e-15,
+  "W_scal: n flat, n non-flat": [
+   1428,
+   492
+  ],
+  "W_scal = direct sum over inner phases of e^{i mu_a S8} N: multiset dev": 3.552713678800501e-15,
+  "W_scal blocks: cos w = cos mu_a cos phi_j (all 8 bands, all 240 blocks): dev": 7.494005416219807e-16,
+  "cos of the moving bands of W_scal near Theta*cos phi: min |cos w - Theta cphi|": 0.0,
+  "W_scal distinct cos w (value,count)": [
+   [
+    -1.0,
+    714
+   ],
+   [
+    -0.924801,
+    238
+   ],
+   [
+    -0.833913,
+    6
+   ],
+   [
+    0.771204,
+    4
+   ],
+   [
+    0.833913,
+    6
+   ],
+   [
+    0.924801,
+    238
+   ],
+   [
+    1.0,
+    714
+   ]
+  ],
+  "U1920 distinct cos w (value,count)": [
+   [
+    -1.0,
+    959
+   ],
+   [
+    0.771204,
+    2
+   ],
+   [
+    1.0,
+    959
+   ]
+  ],
+  "U1920 : <u|D|u> = (1/8)sum e^{i d_l} * Theta (overlap factorises)": [
+   0.7712043550106902,
+   0.7712043550106903,
+   1.3877787807814457e-17
+  ]
+ },
+ "2_structure_U1920_equals_T8(P8 (x) A - Q8 (x) B)": 1.5700924586837752e-16,
+ "3_spin_joined": {
+  "trial0": {
+   "unitary err": 7.993605777301127e-15,
+   "W + W^-1 - C (x) (U0+U0^-1)": 6.240758806058172e-13,
+   "X U0 X - U0^-1 (k)": 9.43689570931383e-16,
+   "multiset dev from direct sum of U_m(m=-mu_a), 240 blocks": 6.661338147750939e-15,
+   "massive law bands present: max over predicted of min dist to spectrum": 1.2008898127460164e-15,
+   "n bands with U0 spectrum (m=0 or pi), count of 3840 eigenvalues within 1e-8 of spec(U0) or spec(-U0)": 3808,
+   "Theta": 0.8242181832199091,
+   "mu": 0.6019761546890532
+  },
+  "trial1": {
+   "unitary err": 8.215650382226158e-15,
+   "W + W^-1 - C (x) (U0+U0^-1)": 7.159293822186971e-13,
+   "X U0 X - U0^-1 (k)": 1.1102230246251565e-15,
+   "multiset dev from direct sum of U_m(m=-mu_a), 240 blocks": 5.88418203051333e-15,
+   "massive law bands present: max over predicted of min dist to spectrum": 1.336885555457667e-15,
+   "n bands with U0 spectrum (m=0 or pi), count of 3840 eigenvalues within 1e-8 of spec(U0) or spec(-U0)": 3808,
+   "Theta": 0.7312807647701436,
+   "mu": 0.7505985180095077
+  },
+  "time s": 82.50204372406006
+ },
+ "3_plain_tensor": {
+  "max_dev_from_sum_of_phases": 2.220446049250313e-15,
+  "note": "12x12 random unitary stand-in (spectrum of a Kronecker product is the product, trivial); phases add: omega = mu + phi, a shift, not a mass shell"
+ },
+ "4_small_xi_mu_over_|xi|": [
+  {
+   "direction": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mu_over_abs_xi": [
+    0.49970824837644956,
+    0.49992707801819125,
+    0.49998177050103804,
+    0.49999927083752516
+   ]
+  },
+  {
+   "direction": [
+    0.707,
+    0.707,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mu_over_abs_xi": [
+    0.49970824823748716,
+    0.4999270780160362,
+    0.49998177050112685,
+    0.4999992708308638
+   ]
+  },
+  {
+   "direction": [
+    0.354,
+    0.354,
+    0.354,
+    0.354,
+    0.354,
+    0.354,
+    0.354,
+    0.354
+   ],
+   "mu_over_abs_xi": [
+    0.4997082482374927,
+    0.4999270780160362,
+    0.49998177050112685,
+    0.4999992708308638
+   ]
+  },
+  {
+   "direction": [
+    0.107,
+    0.195,
+    0.006,
+    -0.512,
+    -0.326,
+    -0.074,
+    0.758,
+    0.049
+   ],
+   "mu_over_abs_xi": [
+    0.4997082483452154,
+    0.4999270780177469,
+    0.49998177050103804,
+    0.4999992708353047
+   ]
+  }
+ ],
+ "5_conj": {
+  "Theta_even": 0.0,
+  "conj_UE8_equals_UE8_minus_xi": 0.0,
+  "plain_pair_inner_phases_xi_minus_xi": [
+   -6.283185,
+   -3.769027,
+   -3.141593,
+   -2.514159,
+   -1.254868,
+   -0.627434,
+   -0.0,
+   0.627434,
+   1.254868,
+   2.514159,
+   3.141593,
+   3.769027,
+   6.283185
+  ],
+  "mu": 0.6274341301677059
+ }
+}

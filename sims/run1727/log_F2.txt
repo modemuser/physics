@@ -1,0 +1,14 @@
+Vp mid 207.8125: delta=0.222311681  rel to 2/9: +4.026e-04
+Vp top 3477.6: delta=0.222222936  rel to 2/9: +3.212e-06
+guide mid 206.768283: delta=0.222222047  rel to 2/9: -7.881e-07
+guide top 3477.2: delta=0.222220691  rel to 2/9: -6.893e-06
+Koide-from-ends mid 206.7786: delta=0.222222936  rel to 2/9: +3.212e-06
+Koide mid for tau/e = 3477.2 with Q=2/3: delta from top alone above; mid then: 206.75253595101182
+sensitivity dln(top)/d delta: 51.26231173781193  dln(mid)/d delta: 56.17917331727007
+16000 mid ratio 200.0 delta_mid 0.22162527397492035
+16300 mid ratio 203.75 delta_mid 0.22195935340888212
+16541.46 mid ratio 206.76825 delta_mid 0.22222204425624167
+16542.288 mid ratio 206.7786 delta_mid 0.22222293579567384
+16625 mid ratio 207.8125 delta_mid 0.2223116808446823
+16800 mid ratio 210.0 delta_mid 0.2224974200580056
+17000 mid ratio 212.5 delta_mid 0.22270639728483568

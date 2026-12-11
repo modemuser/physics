@@ -1,0 +1,9 @@
+'Physics.Attach.Batch27.NothingInsideOneStatement.paper_dict_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch27.NothingInsideOneStatement.arealRU_eq_arealR' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch27.NothingInsideOneStatement.nothing_inside_one_statement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

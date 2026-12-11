@@ -1,0 +1,4481 @@
+{
+ "nand|full|nor": {
+  "valve": "nand",
+  "full": true,
+  "entry": "nor",
+  "starts": 1024,
+  "states_on_cycles": 10,
+  "cycle_lengths": [
+   2,
+   2,
+   6
+  ],
+  "bits_lost": 6.6781,
+  "last_merge_tick": 22,
+  "ticks": [
+   {
+    "tick": 1,
+    "states_before": 1024,
+    "states_after": 640,
+    "merged": 384,
+    "groups": 256,
+    "diff_sets": {
+     "b4+l1": 128,
+     "a2": 128
+    },
+    "node_hits": {
+     "b4": 128,
+     "l1": 128,
+     "a2": 128
+    }
+   },
+   {
+    "tick": 2,
+    "states_before": 640,
+    "states_after": 400,
+    "merged": 240,
+    "groups": 160,
+    "diff_sets": {
+     "b4+l1": 80,
+     "a2": 80
+    },
+    "node_hits": {
+     "b4": 80,
+     "l1": 80,
+     "a2": 80
+    }
+   },
+   {
+    "tick": 3,
+    "states_before": 400,
+    "states_after": 280,
+    "merged": 120,
+    "groups": 100,
+    "diff_sets": {
+     "b4": 60,
+     "b4+l1": 20,
+     "a2": 20
+    },
+    "node_hits": {
+     "b4": 80,
+     "l1": 20,
+     "a2": 20
+    }
+   },
+   {
+    "tick": 4,
+    "states_before": 280,
+    "states_after": 208,
+    "merged": 72,
+    "groups": 60,
+    "diff_sets": {
+     "a2": 12,
+     "b4": 36,
+     "b4+l1": 12
+    },
+    "node_hits": {
+     "a2": 12,
+     "b4": 48,
+     "l1": 12
+    }
+   },
+   {
+    "tick": 5,
+    "states_before": 208,
+    "states_after": 160,
+    "merged": 48,
+    "groups": 44,
+    "diff_sets": {
+     "a2": 4,
+     "b4+l1": 4,
+     "b4": 36
+    },
+    "node_hits": {
+     "a2": 4,
+     "b4": 40,
+     "l1": 4
+    }
+   },
+   {
+    "tick": 6,
+    "states_before": 160,
+    "states_after": 114,
+    "merged": 46,
+    "groups": 42,
+    "diff_sets": {
+     "b4": 36,
+     "b4+l1": 4,
+     "a2": 2
+    },
+    "node_hits": {
+     "b4": 40,
+     "l1": 4,
+     "a2": 2
+    }
+   },
+   {
+    "tick": 7,
+    "states_before": 114,
+    "states_after": 80,
+    "merged": 34,
+    "groups": 32,
+    "diff_sets": {
+     "b4": 30,
+     "b4+l1": 2
+    },
+    "node_hits": {
+     "b4": 32,
+     "l1": 2
+    }
+   },
+   {
+    "tick": 8,
+    "states_before": 80,
+    "states_after": 60,
+    "merged": 20,
+    "groups": 18,
+    "diff_sets": {
+     "b4+l1": 2,
+     "b4": 16
+    },
+    "node_hits": {
+     "b4": 18,
+     "l1": 2
+    }
+   },
+   {
+    "tick": 9,
+    "states_before": 60,
+    "states_after": 47,
+    "merged": 13,
+    "groups": 12,
+    "diff_sets": {
+     "b4": 11,
+     "b4+l1": 1
+    },
+    "node_hits": {
+     "b4": 12,
+     "l1": 1
+    }
+   },
+   {
+    "tick": 10,
+    "states_before": 47,
+    "states_after": 37,
+    "merged": 10,
+    "groups": 9,
+    "diff_sets": {
+     "b4+l1": 1,
+     "b4": 8
+    },
+    "node_hits": {
+     "b4": 9,
+     "l1": 1
+    }
+   },
+   {
+    "tick": 11,
+    "states_before": 37,
+    "states_after": 33,
+    "merged": 4,
+    "groups": 4,
+    "diff_sets": {
+     "b4": 4
+    },
+    "node_hits": {
+     "b4": 4
+    }
+   },
+   {
+    "tick": 12,
+    "states_before": 33,
+    "states_after": 29,
+    "merged": 4,
+    "groups": 4,
+    "diff_sets": {
+     "b4": 4
+    },
+    "node_hits": {
+     "b4": 4
+    }
+   },
+   {
+    "tick": 13,
+    "states_before": 29,
+    "states_after": 26,
+    "merged": 3,
+    "groups": 3,
+    "diff_sets": {
+     "b4": 3
+    },
+    "node_hits": {
+     "b4": 3
+    }
+   },
+   {
+    "tick": 14,
+    "states_before": 26,
+    "states_after": 23,
+    "merged": 3,
+    "groups": 3,
+    "diff_sets": {
+     "b4": 3
+    },
+    "node_hits": {
+     "b4": 3
+    }
+   },
+   {
+    "tick": 15,
+    "states_before": 23,
+    "states_after": 20,
+    "merged": 3,
+    "groups": 3,
+    "diff_sets": {
+     "b4": 3
+    },
+    "node_hits": {
+     "b4": 3
+    }
+   },
+   {
+    "tick": 16,
+    "states_before": 20,
+    "states_after": 17,
+    "merged": 3,
+    "groups": 3,
+    "diff_sets": {
+     "b4": 3
+    },
+    "node_hits": {
+     "b4": 3
+    }
+   },
+   {
+    "tick": 17,
+    "states_before": 17,
+    "states_after": 15,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "b4": 2
+    },
+    "node_hits": {
+     "b4": 2
+    }
+   },
+   {
+    "tick": 18,
+    "states_before": 15,
+    "states_after": 14,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 1
+    }
+   },
+   {
+    "tick": 19,
+    "states_before": 14,
+    "states_after": 13,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 1
+    }
+   },
+   {
+    "tick": 20,
+    "states_before": 13,
+    "states_after": 12,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 1
+    }
+   },
+   {
+    "tick": 21,
+    "states_before": 12,
+    "states_after": 11,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 1
+    }
+   },
+   {
+    "tick": 22,
+    "states_before": 11,
+    "states_after": 10,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 1
+    }
+   }
+  ],
+  "differing_nodes_total": {
+   "b4": 514,
+   "l1": 254,
+   "a2": 246
+  },
+  "all_differing_nodes_read_only_by_two_input_gates": true,
+  "states_per_tick": [
+   1024,
+   640,
+   400,
+   280,
+   208,
+   160,
+   114,
+   80,
+   60,
+   47,
+   37,
+   33,
+   29,
+   26,
+   23,
+   20,
+   17,
+   15,
+   14,
+   13,
+   12,
+   11,
+   10,
+   10
+  ]
+ },
+ "nand|full|xnor": {
+  "valve": "nand",
+  "full": true,
+  "entry": "xnor",
+  "starts": 1024,
+  "states_on_cycles": 256,
+  "cycle_lengths": [
+   4,
+   12,
+   20,
+   20,
+   20,
+   60,
+   60,
+   60
+  ],
+  "bits_lost": 2.0,
+  "last_merge_tick": 20,
+  "ticks": [
+   {
+    "tick": 1,
+    "states_before": 1024,
+    "states_after": 768,
+    "merged": 256,
+    "groups": 256,
+    "diff_sets": {
+     "l1": 128,
+     "a2+b4+l1": 128
+    },
+    "node_hits": {
+     "l1": 256,
+     "a2": 128,
+     "b4": 128
+    }
+   },
+   {
+    "tick": 2,
+    "states_before": 768,
+    "states_after": 576,
+    "merged": 192,
+    "groups": 192,
+    "diff_sets": {
+     "l1": 96,
+     "a2+b4+l1": 96
+    },
+    "node_hits": {
+     "l1": 192,
+     "a2": 96,
+     "b4": 96
+    }
+   },
+   {
+    "tick": 3,
+    "states_before": 576,
+    "states_after": 480,
+    "merged": 96,
+    "groups": 96,
+    "diff_sets": {
+     "l1": 48,
+     "a2+b4+l1": 48
+    },
+    "node_hits": {
+     "l1": 96,
+     "a2": 48,
+     "b4": 48
+    }
+   },
+   {
+    "tick": 4,
+    "states_before": 480,
+    "states_after": 416,
+    "merged": 64,
+    "groups": 64,
+    "diff_sets": {
+     "l1": 32,
+     "a2+b4+l1": 32
+    },
+    "node_hits": {
+     "l1": 64,
+     "a2": 32,
+     "b4": 32
+    }
+   },
+   {
+    "tick": 5,
+    "states_before": 416,
+    "states_after": 376,
+    "merged": 40,
+    "groups": 40,
+    "diff_sets": {
+     "l1": 16,
+     "a2+b4+l1": 24
+    },
+    "node_hits": {
+     "l1": 40,
+     "a2": 24,
+     "b4": 24
+    }
+   },
+   {
+    "tick": 6,
+    "states_before": 376,
+    "states_after": 340,
+    "merged": 36,
+    "groups": 36,
+    "diff_sets": {
+     "l1": 16,
+     "a2+b4+l1": 20
+    },
+    "node_hits": {
+     "l1": 36,
+     "a2": 20,
+     "b4": 20
+    }
+   },
+   {
+    "tick": 7,
+    "states_before": 340,
+    "states_after": 318,
+    "merged": 22,
+    "groups": 22,
+    "diff_sets": {
+     "l1": 16,
+     "a2+b4+l1": 6
+    },
+    "node_hits": {
+     "l1": 22,
+     "a2": 6,
+     "b4": 6
+    }
+   },
+   {
+    "tick": 8,
+    "states_before": 318,
+    "states_after": 299,
+    "merged": 19,
+    "groups": 19,
+    "diff_sets": {
+     "l1": 16,
+     "a2+b4+l1": 3
+    },
+    "node_hits": {
+     "l1": 19,
+     "a2": 3,
+     "b4": 3
+    }
+   },
+   {
+    "tick": 9,
+    "states_before": 299,
+    "states_after": 288,
+    "merged": 11,
+    "groups": 11,
+    "diff_sets": {
+     "a2+b4+l1": 3,
+     "l1": 8
+    },
+    "node_hits": {
+     "a2": 3,
+     "b4": 3,
+     "l1": 11
+    }
+   },
+   {
+    "tick": 10,
+    "states_before": 288,
+    "states_after": 278,
+    "merged": 10,
+    "groups": 10,
+    "diff_sets": {
+     "l1": 8,
+     "a2+b4+l1": 2
+    },
+    "node_hits": {
+     "l1": 10,
+     "a2": 2,
+     "b4": 2
+    }
+   },
+   {
+    "tick": 11,
+    "states_before": 278,
+    "states_after": 272,
+    "merged": 6,
+    "groups": 6,
+    "diff_sets": {
+     "l1": 6
+    },
+    "node_hits": {
+     "l1": 6
+    }
+   },
+   {
+    "tick": 12,
+    "states_before": 272,
+    "states_after": 267,
+    "merged": 5,
+    "groups": 5,
+    "diff_sets": {
+     "l1": 5
+    },
+    "node_hits": {
+     "l1": 5
+    }
+   },
+   {
+    "tick": 13,
+    "states_before": 267,
+    "states_after": 264,
+    "merged": 3,
+    "groups": 3,
+    "diff_sets": {
+     "l1": 3
+    },
+    "node_hits": {
+     "l1": 3
+    }
+   },
+   {
+    "tick": 14,
+    "states_before": 264,
+    "states_after": 262,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   },
+   {
+    "tick": 15,
+    "states_before": 262,
+    "states_after": 261,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "l1": 1
+    },
+    "node_hits": {
+     "l1": 1
+    }
+   },
+   {
+    "tick": 16,
+    "states_before": 261,
+    "states_after": 260,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "l1": 1
+    },
+    "node_hits": {
+     "l1": 1
+    }
+   },
+   {
+    "tick": 17,
+    "states_before": 260,
+    "states_after": 259,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "l1": 1
+    },
+    "node_hits": {
+     "l1": 1
+    }
+   },
+   {
+    "tick": 18,
+    "states_before": 259,
+    "states_after": 258,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "l1": 1
+    },
+    "node_hits": {
+     "l1": 1
+    }
+   },
+   {
+    "tick": 19,
+    "states_before": 258,
+    "states_after": 257,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "l1": 1
+    },
+    "node_hits": {
+     "l1": 1
+    }
+   },
+   {
+    "tick": 20,
+    "states_before": 257,
+    "states_after": 256,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "l1": 1
+    },
+    "node_hits": {
+     "l1": 1
+    }
+   }
+  ],
+  "differing_nodes_total": {
+   "l1": 768,
+   "a2": 362,
+   "b4": 362
+  },
+  "all_differing_nodes_read_only_by_two_input_gates": true,
+  "states_per_tick": [
+   1024,
+   768,
+   576,
+   480,
+   416,
+   376,
+   340,
+   318,
+   299,
+   288,
+   278,
+   272,
+   267,
+   264,
+   262,
+   261,
+   260,
+   259,
+   258,
+   257,
+   256,
+   256
+  ]
+ },
+ "nand|full|xor": {
+  "valve": "nand",
+  "full": true,
+  "entry": "xor",
+  "starts": 1024,
+  "states_on_cycles": 257,
+  "cycle_lengths": [
+   1,
+   4,
+   12,
+   20,
+   20,
+   20,
+   60,
+   60,
+   60
+  ],
+  "bits_lost": 1.9944,
+  "last_merge_tick": 18,
+  "ticks": [
+   {
+    "tick": 1,
+    "states_before": 1024,
+    "states_after": 768,
+    "merged": 256,
+    "groups": 256,
+    "diff_sets": {
+     "l1": 128,
+     "a2+b4+l1": 128
+    },
+    "node_hits": {
+     "l1": 256,
+     "a2": 128,
+     "b4": 128
+    }
+   },
+   {
+    "tick": 2,
+    "states_before": 768,
+    "states_after": 576,
+    "merged": 192,
+    "groups": 192,
+    "diff_sets": {
+     "l1": 96,
+     "a2+b4+l1": 96
+    },
+    "node_hits": {
+     "l1": 192,
+     "a2": 96,
+     "b4": 96
+    }
+   },
+   {
+    "tick": 3,
+    "states_before": 576,
+    "states_after": 480,
+    "merged": 96,
+    "groups": 96,
+    "diff_sets": {
+     "l1": 48,
+     "a2+b4+l1": 48
+    },
+    "node_hits": {
+     "l1": 96,
+     "a2": 48,
+     "b4": 48
+    }
+   },
+   {
+    "tick": 4,
+    "states_before": 480,
+    "states_after": 416,
+    "merged": 64,
+    "groups": 64,
+    "diff_sets": {
+     "l1": 32,
+     "a2+b4+l1": 32
+    },
+    "node_hits": {
+     "l1": 64,
+     "a2": 32,
+     "b4": 32
+    }
+   },
+   {
+    "tick": 5,
+    "states_before": 416,
+    "states_after": 376,
+    "merged": 40,
+    "groups": 40,
+    "diff_sets": {
+     "l1": 16,
+     "a2+b4+l1": 24
+    },
+    "node_hits": {
+     "l1": 40,
+     "a2": 24,
+     "b4": 24
+    }
+   },
+   {
+    "tick": 6,
+    "states_before": 376,
+    "states_after": 340,
+    "merged": 36,
+    "groups": 36,
+    "diff_sets": {
+     "l1": 16,
+     "a2+b4+l1": 20
+    },
+    "node_hits": {
+     "l1": 36,
+     "a2": 20,
+     "b4": 20
+    }
+   },
+   {
+    "tick": 7,
+    "states_before": 340,
+    "states_after": 318,
+    "merged": 22,
+    "groups": 22,
+    "diff_sets": {
+     "l1": 16,
+     "a2+b4+l1": 6
+    },
+    "node_hits": {
+     "l1": 22,
+     "a2": 6,
+     "b4": 6
+    }
+   },
+   {
+    "tick": 8,
+    "states_before": 318,
+    "states_after": 299,
+    "merged": 19,
+    "groups": 19,
+    "diff_sets": {
+     "l1": 16,
+     "a2+b4+l1": 3
+    },
+    "node_hits": {
+     "l1": 19,
+     "a2": 3,
+     "b4": 3
+    }
+   },
+   {
+    "tick": 9,
+    "states_before": 299,
+    "states_after": 287,
+    "merged": 12,
+    "groups": 12,
+    "diff_sets": {
+     "l1": 12
+    },
+    "node_hits": {
+     "l1": 12
+    }
+   },
+   {
+    "tick": 10,
+    "states_before": 287,
+    "states_after": 277,
+    "merged": 10,
+    "groups": 10,
+    "diff_sets": {
+     "l1": 10
+    },
+    "node_hits": {
+     "l1": 10
+    }
+   },
+   {
+    "tick": 11,
+    "states_before": 277,
+    "states_after": 271,
+    "merged": 6,
+    "groups": 6,
+    "diff_sets": {
+     "l1": 6
+    },
+    "node_hits": {
+     "l1": 6
+    }
+   },
+   {
+    "tick": 12,
+    "states_before": 271,
+    "states_after": 266,
+    "merged": 5,
+    "groups": 5,
+    "diff_sets": {
+     "l1": 5
+    },
+    "node_hits": {
+     "l1": 5
+    }
+   },
+   {
+    "tick": 13,
+    "states_before": 266,
+    "states_after": 263,
+    "merged": 3,
+    "groups": 3,
+    "diff_sets": {
+     "l1": 3
+    },
+    "node_hits": {
+     "l1": 3
+    }
+   },
+   {
+    "tick": 14,
+    "states_before": 263,
+    "states_after": 261,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   },
+   {
+    "tick": 15,
+    "states_before": 261,
+    "states_after": 260,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "l1": 1
+    },
+    "node_hits": {
+     "l1": 1
+    }
+   },
+   {
+    "tick": 16,
+    "states_before": 260,
+    "states_after": 259,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "l1": 1
+    },
+    "node_hits": {
+     "l1": 1
+    }
+   },
+   {
+    "tick": 17,
+    "states_before": 259,
+    "states_after": 258,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "l1": 1
+    },
+    "node_hits": {
+     "l1": 1
+    }
+   },
+   {
+    "tick": 18,
+    "states_before": 258,
+    "states_after": 257,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "l1": 1
+    },
+    "node_hits": {
+     "l1": 1
+    }
+   }
+  ],
+  "differing_nodes_total": {
+   "l1": 767,
+   "a2": 357,
+   "b4": 357
+  },
+  "all_differing_nodes_read_only_by_two_input_gates": true,
+  "states_per_tick": [
+   1024,
+   768,
+   576,
+   480,
+   416,
+   376,
+   340,
+   318,
+   299,
+   287,
+   277,
+   271,
+   266,
+   263,
+   261,
+   260,
+   259,
+   258,
+   257,
+   257
+  ]
+ },
+ "nand|full|not": {
+  "valve": "nand",
+  "full": true,
+  "entry": "not",
+  "starts": 1024,
+  "states_on_cycles": 258,
+  "cycle_lengths": [
+   2,
+   2,
+   2,
+   6,
+   6,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30
+  ],
+  "bits_lost": 1.9888,
+  "last_merge_tick": 10,
+  "ticks": [
+   {
+    "tick": 1,
+    "states_before": 1024,
+    "states_after": 640,
+    "merged": 384,
+    "groups": 256,
+    "diff_sets": {
+     "a2+l1": 128,
+     "a2": 128
+    },
+    "node_hits": {
+     "a2": 256,
+     "l1": 128
+    }
+   },
+   {
+    "tick": 2,
+    "states_before": 640,
+    "states_after": 400,
+    "merged": 240,
+    "groups": 160,
+    "diff_sets": {
+     "a2+l1": 80,
+     "a2": 80
+    },
+    "node_hits": {
+     "a2": 160,
+     "l1": 80
+    }
+   },
+   {
+    "tick": 3,
+    "states_before": 400,
+    "states_after": 340,
+    "merged": 60,
+    "groups": 40,
+    "diff_sets": {
+     "a2+l1": 20,
+     "a2": 20
+    },
+    "node_hits": {
+     "a2": 40,
+     "l1": 20
+    }
+   },
+   {
+    "tick": 4,
+    "states_before": 340,
+    "states_after": 292,
+    "merged": 48,
+    "groups": 32,
+    "diff_sets": {
+     "a2+l1": 16,
+     "a2": 16
+    },
+    "node_hits": {
+     "a2": 32,
+     "l1": 16
+    }
+   },
+   {
+    "tick": 5,
+    "states_before": 292,
+    "states_after": 279,
+    "merged": 13,
+    "groups": 9,
+    "diff_sets": {
+     "a2": 4,
+     "a2+l1": 5
+    },
+    "node_hits": {
+     "a2": 9,
+     "l1": 5
+    }
+   },
+   {
+    "tick": 6,
+    "states_before": 279,
+    "states_after": 266,
+    "merged": 13,
+    "groups": 9,
+    "diff_sets": {
+     "a2": 4,
+     "a2+l1": 5
+    },
+    "node_hits": {
+     "a2": 9,
+     "l1": 5
+    }
+   },
+   {
+    "tick": 7,
+    "states_before": 266,
+    "states_after": 262,
+    "merged": 4,
+    "groups": 3,
+    "diff_sets": {
+     "a2+l1": 2,
+     "l1": 1
+    },
+    "node_hits": {
+     "a2": 2,
+     "l1": 3
+    }
+   },
+   {
+    "tick": 8,
+    "states_before": 262,
+    "states_after": 260,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   },
+   {
+    "tick": 9,
+    "states_before": 260,
+    "states_after": 259,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "l1": 1
+    },
+    "node_hits": {
+     "l1": 1
+    }
+   },
+   {
+    "tick": 10,
+    "states_before": 259,
+    "states_after": 258,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "l1": 1
+    },
+    "node_hits": {
+     "l1": 1
+    }
+   }
+  ],
+  "differing_nodes_total": {
+   "a2": 508,
+   "l1": 261
+  },
+  "all_differing_nodes_read_only_by_two_input_gates": true,
+  "states_per_tick": [
+   1024,
+   640,
+   400,
+   340,
+   292,
+   279,
+   266,
+   262,
+   260,
+   259,
+   258,
+   258
+  ]
+ },
+ "nand|oneway|nor": {
+  "valve": "nand",
+  "full": false,
+  "entry": "nor",
+  "starts": 1024,
+  "states_on_cycles": 10,
+  "cycle_lengths": [
+   2,
+   2,
+   6
+  ],
+  "bits_lost": 6.6781,
+  "last_merge_tick": 20,
+  "ticks": [
+   {
+    "tick": 1,
+    "states_before": 1024,
+    "states_after": 640,
+    "merged": 384,
+    "groups": 256,
+    "diff_sets": {
+     "l1": 128,
+     "b4+l1": 128
+    },
+    "node_hits": {
+     "l1": 256,
+     "b4": 128
+    }
+   },
+   {
+    "tick": 2,
+    "states_before": 640,
+    "states_after": 400,
+    "merged": 240,
+    "groups": 160,
+    "diff_sets": {
+     "l1": 80,
+     "b4+l1": 80
+    },
+    "node_hits": {
+     "l1": 160,
+     "b4": 80
+    }
+   },
+   {
+    "tick": 3,
+    "states_before": 400,
+    "states_after": 260,
+    "merged": 140,
+    "groups": 100,
+    "diff_sets": {
+     "b4": 20,
+     "l1": 40,
+     "b4+l1": 40
+    },
+    "node_hits": {
+     "b4": 60,
+     "l1": 80
+    }
+   },
+   {
+    "tick": 4,
+    "states_before": 260,
+    "states_after": 160,
+    "merged": 100,
+    "groups": 68,
+    "diff_sets": {
+     "b4+l1": 32,
+     "b4": 16,
+     "l1": 20
+    },
+    "node_hits": {
+     "b4": 48,
+     "l1": 52
+    }
+   },
+   {
+    "tick": 5,
+    "states_before": 160,
+    "states_after": 101,
+    "merged": 59,
+    "groups": 43,
+    "diff_sets": {
+     "b4": 17,
+     "l1": 10,
+     "b4+l1": 16
+    },
+    "node_hits": {
+     "b4": 33,
+     "l1": 26
+    }
+   },
+   {
+    "tick": 6,
+    "states_before": 101,
+    "states_after": 67,
+    "merged": 34,
+    "groups": 28,
+    "diff_sets": {
+     "l1": 20,
+     "b4+l1": 6,
+     "b4": 2
+    },
+    "node_hits": {
+     "l1": 26,
+     "b4": 8
+    }
+   },
+   {
+    "tick": 7,
+    "states_before": 67,
+    "states_after": 49,
+    "merged": 18,
+    "groups": 14,
+    "diff_sets": {
+     "b4+l1": 4,
+     "b4": 2,
+     "l1": 8
+    },
+    "node_hits": {
+     "b4": 6,
+     "l1": 12
+    }
+   },
+   {
+    "tick": 8,
+    "states_before": 49,
+    "states_after": 37,
+    "merged": 12,
+    "groups": 10,
+    "diff_sets": {
+     "b4+l1": 2,
+     "b4": 4,
+     "l1": 4
+    },
+    "node_hits": {
+     "b4": 6,
+     "l1": 6
+    }
+   },
+   {
+    "tick": 9,
+    "states_before": 37,
+    "states_after": 30,
+    "merged": 7,
+    "groups": 6,
+    "diff_sets": {
+     "b4+l1": 1,
+     "l1": 3,
+     "b4": 2
+    },
+    "node_hits": {
+     "b4": 3,
+     "l1": 4
+    }
+   },
+   {
+    "tick": 10,
+    "states_before": 30,
+    "states_after": 25,
+    "merged": 5,
+    "groups": 4,
+    "diff_sets": {
+     "b4+l1": 1,
+     "l1": 1,
+     "b4": 2
+    },
+    "node_hits": {
+     "b4": 3,
+     "l1": 2
+    }
+   },
+   {
+    "tick": 11,
+    "states_before": 25,
+    "states_after": 22,
+    "merged": 3,
+    "groups": 3,
+    "diff_sets": {
+     "b4": 2,
+     "l1": 1
+    },
+    "node_hits": {
+     "b4": 2,
+     "l1": 1
+    }
+   },
+   {
+    "tick": 12,
+    "states_before": 22,
+    "states_after": 20,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "b4": 2
+    },
+    "node_hits": {
+     "b4": 2
+    }
+   },
+   {
+    "tick": 13,
+    "states_before": 20,
+    "states_after": 18,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "b4": 2
+    },
+    "node_hits": {
+     "b4": 2
+    }
+   },
+   {
+    "tick": 14,
+    "states_before": 18,
+    "states_after": 16,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "b4": 2
+    },
+    "node_hits": {
+     "b4": 2
+    }
+   },
+   {
+    "tick": 15,
+    "states_before": 16,
+    "states_after": 15,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 1
+    }
+   },
+   {
+    "tick": 16,
+    "states_before": 15,
+    "states_after": 14,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 1
+    }
+   },
+   {
+    "tick": 17,
+    "states_before": 14,
+    "states_after": 13,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 1
+    }
+   },
+   {
+    "tick": 18,
+    "states_before": 13,
+    "states_after": 12,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 1
+    }
+   },
+   {
+    "tick": 19,
+    "states_before": 12,
+    "states_after": 11,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 1
+    }
+   },
+   {
+    "tick": 20,
+    "states_before": 11,
+    "states_after": 10,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 1
+    }
+   }
+  ],
+  "differing_nodes_total": {
+   "l1": 625,
+   "b4": 389
+  },
+  "all_differing_nodes_read_only_by_two_input_gates": true,
+  "states_per_tick": [
+   1024,
+   640,
+   400,
+   260,
+   160,
+   101,
+   67,
+   49,
+   37,
+   30,
+   25,
+   22,
+   20,
+   18,
+   16,
+   15,
+   14,
+   13,
+   12,
+   11,
+   10,
+   10
+  ]
+ },
+ "nand|oneway|xnor": {
+  "valve": "nand",
+  "full": false,
+  "entry": "xnor",
+  "starts": 1024,
+  "states_on_cycles": 256,
+  "cycle_lengths": [
+   4,
+   12,
+   20,
+   20,
+   20,
+   60,
+   60,
+   60
+  ],
+  "bits_lost": 2.0,
+  "last_merge_tick": 16,
+  "ticks": [
+   {
+    "tick": 1,
+    "states_before": 1024,
+    "states_after": 768,
+    "merged": 256,
+    "groups": 256,
+    "diff_sets": {
+     "l1": 256
+    },
+    "node_hits": {
+     "l1": 256
+    }
+   },
+   {
+    "tick": 2,
+    "states_before": 768,
+    "states_after": 576,
+    "merged": 192,
+    "groups": 192,
+    "diff_sets": {
+     "l1": 192
+    },
+    "node_hits": {
+     "l1": 192
+    }
+   },
+   {
+    "tick": 3,
+    "states_before": 576,
+    "states_after": 480,
+    "merged": 96,
+    "groups": 96,
+    "diff_sets": {
+     "l1": 96
+    },
+    "node_hits": {
+     "l1": 96
+    }
+   },
+   {
+    "tick": 4,
+    "states_before": 480,
+    "states_after": 400,
+    "merged": 80,
+    "groups": 80,
+    "diff_sets": {
+     "l1": 80
+    },
+    "node_hits": {
+     "l1": 80
+    }
+   },
+   {
+    "tick": 5,
+    "states_before": 400,
+    "states_after": 360,
+    "merged": 40,
+    "groups": 40,
+    "diff_sets": {
+     "l1": 40
+    },
+    "node_hits": {
+     "l1": 40
+    }
+   },
+   {
+    "tick": 6,
+    "states_before": 360,
+    "states_after": 324,
+    "merged": 36,
+    "groups": 36,
+    "diff_sets": {
+     "l1": 36
+    },
+    "node_hits": {
+     "l1": 36
+    }
+   },
+   {
+    "tick": 7,
+    "states_before": 324,
+    "states_after": 306,
+    "merged": 18,
+    "groups": 18,
+    "diff_sets": {
+     "l1": 18
+    },
+    "node_hits": {
+     "l1": 18
+    }
+   },
+   {
+    "tick": 8,
+    "states_before": 306,
+    "states_after": 289,
+    "merged": 17,
+    "groups": 17,
+    "diff_sets": {
+     "l1": 17
+    },
+    "node_hits": {
+     "l1": 17
+    }
+   },
+   {
+    "tick": 9,
+    "states_before": 289,
+    "states_after": 280,
+    "merged": 9,
+    "groups": 9,
+    "diff_sets": {
+     "l1": 9
+    },
+    "node_hits": {
+     "l1": 9
+    }
+   },
+   {
+    "tick": 10,
+    "states_before": 280,
+    "states_after": 272,
+    "merged": 8,
+    "groups": 8,
+    "diff_sets": {
+     "l1": 8
+    },
+    "node_hits": {
+     "l1": 8
+    }
+   },
+   {
+    "tick": 11,
+    "states_before": 272,
+    "states_after": 268,
+    "merged": 4,
+    "groups": 4,
+    "diff_sets": {
+     "l1": 4
+    },
+    "node_hits": {
+     "l1": 4
+    }
+   },
+   {
+    "tick": 12,
+    "states_before": 268,
+    "states_after": 264,
+    "merged": 4,
+    "groups": 4,
+    "diff_sets": {
+     "l1": 4
+    },
+    "node_hits": {
+     "l1": 4
+    }
+   },
+   {
+    "tick": 13,
+    "states_before": 264,
+    "states_after": 262,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   },
+   {
+    "tick": 14,
+    "states_before": 262,
+    "states_after": 260,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   },
+   {
+    "tick": 15,
+    "states_before": 260,
+    "states_after": 258,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   },
+   {
+    "tick": 16,
+    "states_before": 258,
+    "states_after": 256,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   }
+  ],
+  "differing_nodes_total": {
+   "l1": 768
+  },
+  "all_differing_nodes_read_only_by_two_input_gates": true,
+  "states_per_tick": [
+   1024,
+   768,
+   576,
+   480,
+   400,
+   360,
+   324,
+   306,
+   289,
+   280,
+   272,
+   268,
+   264,
+   262,
+   260,
+   258,
+   256,
+   256
+  ]
+ },
+ "nand|oneway|xor": {
+  "valve": "nand",
+  "full": false,
+  "entry": "xor",
+  "starts": 1024,
+  "states_on_cycles": 256,
+  "cycle_lengths": [
+   4,
+   12,
+   20,
+   20,
+   20,
+   60,
+   60,
+   60
+  ],
+  "bits_lost": 2.0,
+  "last_merge_tick": 16,
+  "ticks": [
+   {
+    "tick": 1,
+    "states_before": 1024,
+    "states_after": 768,
+    "merged": 256,
+    "groups": 256,
+    "diff_sets": {
+     "l1": 256
+    },
+    "node_hits": {
+     "l1": 256
+    }
+   },
+   {
+    "tick": 2,
+    "states_before": 768,
+    "states_after": 576,
+    "merged": 192,
+    "groups": 192,
+    "diff_sets": {
+     "l1": 192
+    },
+    "node_hits": {
+     "l1": 192
+    }
+   },
+   {
+    "tick": 3,
+    "states_before": 576,
+    "states_after": 480,
+    "merged": 96,
+    "groups": 96,
+    "diff_sets": {
+     "l1": 96
+    },
+    "node_hits": {
+     "l1": 96
+    }
+   },
+   {
+    "tick": 4,
+    "states_before": 480,
+    "states_after": 400,
+    "merged": 80,
+    "groups": 80,
+    "diff_sets": {
+     "l1": 80
+    },
+    "node_hits": {
+     "l1": 80
+    }
+   },
+   {
+    "tick": 5,
+    "states_before": 400,
+    "states_after": 360,
+    "merged": 40,
+    "groups": 40,
+    "diff_sets": {
+     "l1": 40
+    },
+    "node_hits": {
+     "l1": 40
+    }
+   },
+   {
+    "tick": 6,
+    "states_before": 360,
+    "states_after": 324,
+    "merged": 36,
+    "groups": 36,
+    "diff_sets": {
+     "l1": 36
+    },
+    "node_hits": {
+     "l1": 36
+    }
+   },
+   {
+    "tick": 7,
+    "states_before": 324,
+    "states_after": 306,
+    "merged": 18,
+    "groups": 18,
+    "diff_sets": {
+     "l1": 18
+    },
+    "node_hits": {
+     "l1": 18
+    }
+   },
+   {
+    "tick": 8,
+    "states_before": 306,
+    "states_after": 289,
+    "merged": 17,
+    "groups": 17,
+    "diff_sets": {
+     "l1": 17
+    },
+    "node_hits": {
+     "l1": 17
+    }
+   },
+   {
+    "tick": 9,
+    "states_before": 289,
+    "states_after": 280,
+    "merged": 9,
+    "groups": 9,
+    "diff_sets": {
+     "l1": 9
+    },
+    "node_hits": {
+     "l1": 9
+    }
+   },
+   {
+    "tick": 10,
+    "states_before": 280,
+    "states_after": 272,
+    "merged": 8,
+    "groups": 8,
+    "diff_sets": {
+     "l1": 8
+    },
+    "node_hits": {
+     "l1": 8
+    }
+   },
+   {
+    "tick": 11,
+    "states_before": 272,
+    "states_after": 268,
+    "merged": 4,
+    "groups": 4,
+    "diff_sets": {
+     "l1": 4
+    },
+    "node_hits": {
+     "l1": 4
+    }
+   },
+   {
+    "tick": 12,
+    "states_before": 268,
+    "states_after": 264,
+    "merged": 4,
+    "groups": 4,
+    "diff_sets": {
+     "l1": 4
+    },
+    "node_hits": {
+     "l1": 4
+    }
+   },
+   {
+    "tick": 13,
+    "states_before": 264,
+    "states_after": 262,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   },
+   {
+    "tick": 14,
+    "states_before": 262,
+    "states_after": 260,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   },
+   {
+    "tick": 15,
+    "states_before": 260,
+    "states_after": 258,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   },
+   {
+    "tick": 16,
+    "states_before": 258,
+    "states_after": 256,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   }
+  ],
+  "differing_nodes_total": {
+   "l1": 768
+  },
+  "all_differing_nodes_read_only_by_two_input_gates": true,
+  "states_per_tick": [
+   1024,
+   768,
+   576,
+   480,
+   400,
+   360,
+   324,
+   306,
+   289,
+   280,
+   272,
+   268,
+   264,
+   262,
+   260,
+   258,
+   256,
+   256
+  ]
+ },
+ "nand|oneway|not": {
+  "valve": "nand",
+  "full": false,
+  "entry": "not",
+  "starts": 1024,
+  "states_on_cycles": 272,
+  "cycle_lengths": [
+   2,
+   2,
+   2,
+   2,
+   6,
+   6,
+   6,
+   6,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30
+  ],
+  "bits_lost": 1.9125,
+  "last_merge_tick": 10,
+  "ticks": [
+   {
+    "tick": 1,
+    "states_before": 1024,
+    "states_after": 768,
+    "merged": 256,
+    "groups": 256,
+    "diff_sets": {
+     "l1": 256
+    },
+    "node_hits": {
+     "l1": 256
+    }
+   },
+   {
+    "tick": 2,
+    "states_before": 768,
+    "states_after": 576,
+    "merged": 192,
+    "groups": 192,
+    "diff_sets": {
+     "l1": 192
+    },
+    "node_hits": {
+     "l1": 192
+    }
+   },
+   {
+    "tick": 3,
+    "states_before": 576,
+    "states_after": 480,
+    "merged": 96,
+    "groups": 96,
+    "diff_sets": {
+     "l1": 96
+    },
+    "node_hits": {
+     "l1": 96
+    }
+   },
+   {
+    "tick": 4,
+    "states_before": 480,
+    "states_after": 400,
+    "merged": 80,
+    "groups": 80,
+    "diff_sets": {
+     "l1": 80
+    },
+    "node_hits": {
+     "l1": 80
+    }
+   },
+   {
+    "tick": 5,
+    "states_before": 400,
+    "states_after": 360,
+    "merged": 40,
+    "groups": 40,
+    "diff_sets": {
+     "l1": 40
+    },
+    "node_hits": {
+     "l1": 40
+    }
+   },
+   {
+    "tick": 6,
+    "states_before": 360,
+    "states_after": 320,
+    "merged": 40,
+    "groups": 40,
+    "diff_sets": {
+     "l1": 40
+    },
+    "node_hits": {
+     "l1": 40
+    }
+   },
+   {
+    "tick": 7,
+    "states_before": 320,
+    "states_after": 304,
+    "merged": 16,
+    "groups": 16,
+    "diff_sets": {
+     "l1": 16
+    },
+    "node_hits": {
+     "l1": 16
+    }
+   },
+   {
+    "tick": 8,
+    "states_before": 304,
+    "states_after": 288,
+    "merged": 16,
+    "groups": 16,
+    "diff_sets": {
+     "l1": 16
+    },
+    "node_hits": {
+     "l1": 16
+    }
+   },
+   {
+    "tick": 9,
+    "states_before": 288,
+    "states_after": 280,
+    "merged": 8,
+    "groups": 8,
+    "diff_sets": {
+     "l1": 8
+    },
+    "node_hits": {
+     "l1": 8
+    }
+   },
+   {
+    "tick": 10,
+    "states_before": 280,
+    "states_after": 272,
+    "merged": 8,
+    "groups": 8,
+    "diff_sets": {
+     "l1": 8
+    },
+    "node_hits": {
+     "l1": 8
+    }
+   }
+  ],
+  "differing_nodes_total": {
+   "l1": 752
+  },
+  "all_differing_nodes_read_only_by_two_input_gates": true,
+  "states_per_tick": [
+   1024,
+   768,
+   576,
+   480,
+   400,
+   360,
+   320,
+   304,
+   288,
+   280,
+   272,
+   272
+  ]
+ },
+ "nor|full|nor": {
+  "valve": "nor",
+  "full": true,
+  "entry": "nor",
+  "starts": 1024,
+  "states_on_cycles": 34,
+  "cycle_lengths": [
+   2,
+   2,
+   10,
+   10,
+   10
+  ],
+  "bits_lost": 4.9125,
+  "last_merge_tick": 16,
+  "ticks": [
+   {
+    "tick": 1,
+    "states_before": 1024,
+    "states_after": 640,
+    "merged": 384,
+    "groups": 128,
+    "diff_sets": {
+     "a2+b4+l1": 128
+    },
+    "node_hits": {
+     "a2": 128,
+     "b4": 128,
+     "l1": 128
+    }
+   },
+   {
+    "tick": 2,
+    "states_before": 640,
+    "states_after": 400,
+    "merged": 240,
+    "groups": 80,
+    "diff_sets": {
+     "a2+b4+l1": 80
+    },
+    "node_hits": {
+     "a2": 80,
+     "b4": 80,
+     "l1": 80
+    }
+   },
+   {
+    "tick": 3,
+    "states_before": 400,
+    "states_after": 260,
+    "merged": 140,
+    "groups": 60,
+    "diff_sets": {
+     "a2+b4+l1": 20,
+     "a2+b4": 40
+    },
+    "node_hits": {
+     "a2": 60,
+     "b4": 60,
+     "l1": 20
+    }
+   },
+   {
+    "tick": 4,
+    "states_before": 260,
+    "states_after": 194,
+    "merged": 66,
+    "groups": 36,
+    "diff_sets": {
+     "a2+b4": 12,
+     "b4+l1": 6,
+     "a2+b4+l1": 6,
+     "b4": 12
+    },
+    "node_hits": {
+     "a2": 18,
+     "b4": 36,
+     "l1": 12
+    }
+   },
+   {
+    "tick": 5,
+    "states_before": 194,
+    "states_after": 143,
+    "merged": 51,
+    "groups": 29,
+    "diff_sets": {
+     "a2+b4": 11,
+     "b4+l1": 3,
+     "a2+b4+l1": 4,
+     "b4": 11
+    },
+    "node_hits": {
+     "a2": 15,
+     "b4": 29,
+     "l1": 7
+    }
+   },
+   {
+    "tick": 6,
+    "states_before": 143,
+    "states_after": 111,
+    "merged": 32,
+    "groups": 21,
+    "diff_sets": {
+     "a2+b4": 11,
+     "b4+l1": 2,
+     "a2+b4+l1": 3,
+     "b4": 3,
+     "a2+l1": 1,
+     "l1": 1
+    },
+    "node_hits": {
+     "a2": 15,
+     "b4": 19,
+     "l1": 7
+    }
+   },
+   {
+    "tick": 7,
+    "states_before": 111,
+    "states_after": 88,
+    "merged": 23,
+    "groups": 16,
+    "diff_sets": {
+     "a2+b4": 8,
+     "b4+l1": 1,
+     "a2+b4+l1": 2,
+     "b4": 4,
+     "l1": 1
+    },
+    "node_hits": {
+     "a2": 10,
+     "b4": 15,
+     "l1": 4
+    }
+   },
+   {
+    "tick": 8,
+    "states_before": 88,
+    "states_after": 75,
+    "merged": 13,
+    "groups": 10,
+    "diff_sets": {
+     "a2+b4": 6,
+     "b4": 2,
+     "a2+l1": 1,
+     "a2": 1
+    },
+    "node_hits": {
+     "a2": 8,
+     "b4": 8,
+     "l1": 1
+    }
+   },
+   {
+    "tick": 9,
+    "states_before": 75,
+    "states_after": 65,
+    "merged": 10,
+    "groups": 9,
+    "diff_sets": {
+     "a2+b4": 4,
+     "a2": 3,
+     "b4": 2
+    },
+    "node_hits": {
+     "a2": 7,
+     "b4": 6
+    }
+   },
+   {
+    "tick": 10,
+    "states_before": 65,
+    "states_after": 56,
+    "merged": 9,
+    "groups": 8,
+    "diff_sets": {
+     "a2": 3,
+     "b4": 2,
+     "a2+b4": 3
+    },
+    "node_hits": {
+     "a2": 6,
+     "b4": 5
+    }
+   },
+   {
+    "tick": 11,
+    "states_before": 56,
+    "states_after": 49,
+    "merged": 7,
+    "groups": 6,
+    "diff_sets": {
+     "a2": 3,
+     "b4": 2,
+     "a2+b4": 1
+    },
+    "node_hits": {
+     "a2": 4,
+     "b4": 3
+    }
+   },
+   {
+    "tick": 12,
+    "states_before": 49,
+    "states_after": 43,
+    "merged": 6,
+    "groups": 5,
+    "diff_sets": {
+     "a2": 2,
+     "b4": 2,
+     "a2+b4": 1
+    },
+    "node_hits": {
+     "a2": 3,
+     "b4": 3
+    }
+   },
+   {
+    "tick": 13,
+    "states_before": 43,
+    "states_after": 39,
+    "merged": 4,
+    "groups": 3,
+    "diff_sets": {
+     "b4": 1,
+     "a2": 1,
+     "a2+b4": 1
+    },
+    "node_hits": {
+     "b4": 2,
+     "a2": 2
+    }
+   },
+   {
+    "tick": 14,
+    "states_before": 39,
+    "states_after": 36,
+    "merged": 3,
+    "groups": 3,
+    "diff_sets": {
+     "b4": 1,
+     "a2": 2
+    },
+    "node_hits": {
+     "b4": 1,
+     "a2": 2
+    }
+   },
+   {
+    "tick": 15,
+    "states_before": 36,
+    "states_after": 35,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "a2": 1
+    },
+    "node_hits": {
+     "a2": 1
+    }
+   },
+   {
+    "tick": 16,
+    "states_before": 35,
+    "states_after": 34,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "a2": 1
+    },
+    "node_hits": {
+     "a2": 1
+    }
+   }
+  ],
+  "differing_nodes_total": {
+   "a2": 360,
+   "b4": 395,
+   "l1": 259
+  },
+  "all_differing_nodes_read_only_by_two_input_gates": true,
+  "states_per_tick": [
+   1024,
+   640,
+   400,
+   260,
+   194,
+   143,
+   111,
+   88,
+   75,
+   65,
+   56,
+   49,
+   43,
+   39,
+   36,
+   35,
+   34,
+   34
+  ]
+ },
+ "nor|full|xnor": {
+  "valve": "nor",
+  "full": true,
+  "entry": "xnor",
+  "starts": 1024,
+  "states_on_cycles": 32,
+  "cycle_lengths": [
+   2,
+   10,
+   10,
+   10
+  ],
+  "bits_lost": 5.0,
+  "last_merge_tick": 21,
+  "ticks": [
+   {
+    "tick": 1,
+    "states_before": 1024,
+    "states_after": 640,
+    "merged": 384,
+    "groups": 256,
+    "diff_sets": {
+     "a2+b4+l1": 128,
+     "a2+b4": 128
+    },
+    "node_hits": {
+     "a2": 256,
+     "b4": 256,
+     "l1": 128
+    }
+   },
+   {
+    "tick": 2,
+    "states_before": 640,
+    "states_after": 400,
+    "merged": 240,
+    "groups": 160,
+    "diff_sets": {
+     "a2+b4+l1": 80,
+     "a2+b4": 80
+    },
+    "node_hits": {
+     "a2": 160,
+     "b4": 160,
+     "l1": 80
+    }
+   },
+   {
+    "tick": 3,
+    "states_before": 400,
+    "states_after": 260,
+    "merged": 140,
+    "groups": 120,
+    "diff_sets": {
+     "a2+b4+l1": 20,
+     "a2+b4": 100
+    },
+    "node_hits": {
+     "a2": 120,
+     "b4": 120,
+     "l1": 20
+    }
+   },
+   {
+    "tick": 4,
+    "states_before": 260,
+    "states_after": 212,
+    "merged": 48,
+    "groups": 42,
+    "diff_sets": {
+     "a2+b4": 30,
+     "l1": 6,
+     "a2+b4+l1": 6
+    },
+    "node_hits": {
+     "a2": 36,
+     "b4": 36,
+     "l1": 12
+    }
+   },
+   {
+    "tick": 5,
+    "states_before": 212,
+    "states_after": 173,
+    "merged": 39,
+    "groups": 35,
+    "diff_sets": {
+     "a2+b4": 28,
+     "l1": 2,
+     "a2+b4+l1": 5
+    },
+    "node_hits": {
+     "a2": 33,
+     "b4": 33,
+     "l1": 7
+    }
+   },
+   {
+    "tick": 6,
+    "states_before": 173,
+    "states_after": 140,
+    "merged": 33,
+    "groups": 29,
+    "diff_sets": {
+     "a2+b4": 22,
+     "l1": 2,
+     "a2+b4+l1": 5
+    },
+    "node_hits": {
+     "a2": 27,
+     "b4": 27,
+     "l1": 7
+    }
+   },
+   {
+    "tick": 7,
+    "states_before": 140,
+    "states_after": 119,
+    "merged": 21,
+    "groups": 19,
+    "diff_sets": {
+     "a2+b4": 16,
+     "l1": 1,
+     "a2+b4+l1": 2
+    },
+    "node_hits": {
+     "a2": 18,
+     "b4": 18,
+     "l1": 3
+    }
+   },
+   {
+    "tick": 8,
+    "states_before": 119,
+    "states_after": 101,
+    "merged": 18,
+    "groups": 17,
+    "diff_sets": {
+     "a2+b4": 16,
+     "a2+b4+l1": 1
+    },
+    "node_hits": {
+     "a2": 17,
+     "b4": 17,
+     "l1": 1
+    }
+   },
+   {
+    "tick": 9,
+    "states_before": 101,
+    "states_after": 87,
+    "merged": 14,
+    "groups": 14,
+    "diff_sets": {
+     "a2+b4": 14
+    },
+    "node_hits": {
+     "a2": 14,
+     "b4": 14
+    }
+   },
+   {
+    "tick": 10,
+    "states_before": 87,
+    "states_after": 76,
+    "merged": 11,
+    "groups": 11,
+    "diff_sets": {
+     "a2+b4": 11
+    },
+    "node_hits": {
+     "a2": 11,
+     "b4": 11
+    }
+   },
+   {
+    "tick": 11,
+    "states_before": 76,
+    "states_after": 66,
+    "merged": 10,
+    "groups": 10,
+    "diff_sets": {
+     "a2+b4": 10
+    },
+    "node_hits": {
+     "a2": 10,
+     "b4": 10
+    }
+   },
+   {
+    "tick": 12,
+    "states_before": 66,
+    "states_after": 57,
+    "merged": 9,
+    "groups": 9,
+    "diff_sets": {
+     "a2+b4": 9
+    },
+    "node_hits": {
+     "a2": 9,
+     "b4": 9
+    }
+   },
+   {
+    "tick": 13,
+    "states_before": 57,
+    "states_after": 50,
+    "merged": 7,
+    "groups": 7,
+    "diff_sets": {
+     "a2+b4": 7
+    },
+    "node_hits": {
+     "a2": 7,
+     "b4": 7
+    }
+   },
+   {
+    "tick": 14,
+    "states_before": 50,
+    "states_after": 45,
+    "merged": 5,
+    "groups": 5,
+    "diff_sets": {
+     "a2+b4": 5
+    },
+    "node_hits": {
+     "a2": 5,
+     "b4": 5
+    }
+   },
+   {
+    "tick": 15,
+    "states_before": 45,
+    "states_after": 42,
+    "merged": 3,
+    "groups": 3,
+    "diff_sets": {
+     "a2+b4": 3
+    },
+    "node_hits": {
+     "a2": 3,
+     "b4": 3
+    }
+   },
+   {
+    "tick": 16,
+    "states_before": 42,
+    "states_after": 39,
+    "merged": 3,
+    "groups": 3,
+    "diff_sets": {
+     "a2+b4": 3
+    },
+    "node_hits": {
+     "a2": 3,
+     "b4": 3
+    }
+   },
+   {
+    "tick": 17,
+    "states_before": 39,
+    "states_after": 37,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "a2+b4": 2
+    },
+    "node_hits": {
+     "a2": 2,
+     "b4": 2
+    }
+   },
+   {
+    "tick": 18,
+    "states_before": 37,
+    "states_after": 35,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "a2+b4": 2
+    },
+    "node_hits": {
+     "a2": 2,
+     "b4": 2
+    }
+   },
+   {
+    "tick": 19,
+    "states_before": 35,
+    "states_after": 34,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "a2+b4": 1
+    },
+    "node_hits": {
+     "a2": 1,
+     "b4": 1
+    }
+   },
+   {
+    "tick": 20,
+    "states_before": 34,
+    "states_after": 33,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "a2+b4": 1
+    },
+    "node_hits": {
+     "a2": 1,
+     "b4": 1
+    }
+   },
+   {
+    "tick": 21,
+    "states_before": 33,
+    "states_after": 32,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "a2+b4": 1
+    },
+    "node_hits": {
+     "a2": 1,
+     "b4": 1
+    }
+   }
+  ],
+  "differing_nodes_total": {
+   "a2": 736,
+   "b4": 736,
+   "l1": 258
+  },
+  "all_differing_nodes_read_only_by_two_input_gates": true,
+  "states_per_tick": [
+   1024,
+   640,
+   400,
+   260,
+   212,
+   173,
+   140,
+   119,
+   101,
+   87,
+   76,
+   66,
+   57,
+   50,
+   45,
+   42,
+   39,
+   37,
+   35,
+   34,
+   33,
+   32,
+   32
+  ]
+ },
+ "nor|full|xor": {
+  "valve": "nor",
+  "full": true,
+  "entry": "xor",
+  "starts": 1024,
+  "states_on_cycles": 32,
+  "cycle_lengths": [
+   1,
+   1,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "bits_lost": 5.0,
+  "last_merge_tick": 19,
+  "ticks": [
+   {
+    "tick": 1,
+    "states_before": 1024,
+    "states_after": 640,
+    "merged": 384,
+    "groups": 256,
+    "diff_sets": {
+     "a2+b4+l1": 128,
+     "a2+b4": 128
+    },
+    "node_hits": {
+     "a2": 256,
+     "b4": 256,
+     "l1": 128
+    }
+   },
+   {
+    "tick": 2,
+    "states_before": 640,
+    "states_after": 400,
+    "merged": 240,
+    "groups": 160,
+    "diff_sets": {
+     "a2+b4+l1": 80,
+     "a2+b4": 80
+    },
+    "node_hits": {
+     "a2": 160,
+     "b4": 160,
+     "l1": 80
+    }
+   },
+   {
+    "tick": 3,
+    "states_before": 400,
+    "states_after": 260,
+    "merged": 140,
+    "groups": 120,
+    "diff_sets": {
+     "a2+b4+l1": 20,
+     "a2+b4": 100
+    },
+    "node_hits": {
+     "a2": 120,
+     "b4": 120,
+     "l1": 20
+    }
+   },
+   {
+    "tick": 4,
+    "states_before": 260,
+    "states_after": 212,
+    "merged": 48,
+    "groups": 42,
+    "diff_sets": {
+     "a2+b4": 30,
+     "a2+b4+l1": 6,
+     "l1": 6
+    },
+    "node_hits": {
+     "a2": 36,
+     "b4": 36,
+     "l1": 12
+    }
+   },
+   {
+    "tick": 5,
+    "states_before": 212,
+    "states_after": 173,
+    "merged": 39,
+    "groups": 35,
+    "diff_sets": {
+     "a2+b4": 28,
+     "a2+b4+l1": 5,
+     "l1": 2
+    },
+    "node_hits": {
+     "a2": 33,
+     "b4": 33,
+     "l1": 7
+    }
+   },
+   {
+    "tick": 6,
+    "states_before": 173,
+    "states_after": 147,
+    "merged": 26,
+    "groups": 26,
+    "diff_sets": {
+     "a2+b4": 26
+    },
+    "node_hits": {
+     "a2": 26,
+     "b4": 26
+    }
+   },
+   {
+    "tick": 7,
+    "states_before": 147,
+    "states_after": 123,
+    "merged": 24,
+    "groups": 24,
+    "diff_sets": {
+     "a2+b4": 24
+    },
+    "node_hits": {
+     "a2": 24,
+     "b4": 24
+    }
+   },
+   {
+    "tick": 8,
+    "states_before": 123,
+    "states_after": 102,
+    "merged": 21,
+    "groups": 21,
+    "diff_sets": {
+     "a2+b4": 21
+    },
+    "node_hits": {
+     "a2": 21,
+     "b4": 21
+    }
+   },
+   {
+    "tick": 9,
+    "states_before": 102,
+    "states_after": 84,
+    "merged": 18,
+    "groups": 18,
+    "diff_sets": {
+     "a2+b4": 18
+    },
+    "node_hits": {
+     "a2": 18,
+     "b4": 18
+    }
+   },
+   {
+    "tick": 10,
+    "states_before": 84,
+    "states_after": 67,
+    "merged": 17,
+    "groups": 17,
+    "diff_sets": {
+     "a2+b4": 17
+    },
+    "node_hits": {
+     "a2": 17,
+     "b4": 17
+    }
+   },
+   {
+    "tick": 11,
+    "states_before": 67,
+    "states_after": 58,
+    "merged": 9,
+    "groups": 9,
+    "diff_sets": {
+     "a2+b4": 9
+    },
+    "node_hits": {
+     "a2": 9,
+     "b4": 9
+    }
+   },
+   {
+    "tick": 12,
+    "states_before": 58,
+    "states_after": 51,
+    "merged": 7,
+    "groups": 7,
+    "diff_sets": {
+     "a2+b4": 7
+    },
+    "node_hits": {
+     "a2": 7,
+     "b4": 7
+    }
+   },
+   {
+    "tick": 13,
+    "states_before": 51,
+    "states_after": 46,
+    "merged": 5,
+    "groups": 5,
+    "diff_sets": {
+     "a2+b4": 5
+    },
+    "node_hits": {
+     "a2": 5,
+     "b4": 5
+    }
+   },
+   {
+    "tick": 14,
+    "states_before": 46,
+    "states_after": 42,
+    "merged": 4,
+    "groups": 4,
+    "diff_sets": {
+     "a2+b4": 4
+    },
+    "node_hits": {
+     "a2": 4,
+     "b4": 4
+    }
+   },
+   {
+    "tick": 15,
+    "states_before": 42,
+    "states_after": 39,
+    "merged": 3,
+    "groups": 3,
+    "diff_sets": {
+     "a2+b4": 3
+    },
+    "node_hits": {
+     "a2": 3,
+     "b4": 3
+    }
+   },
+   {
+    "tick": 16,
+    "states_before": 39,
+    "states_after": 37,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "a2+b4": 2
+    },
+    "node_hits": {
+     "a2": 2,
+     "b4": 2
+    }
+   },
+   {
+    "tick": 17,
+    "states_before": 37,
+    "states_after": 35,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "a2+b4": 2
+    },
+    "node_hits": {
+     "a2": 2,
+     "b4": 2
+    }
+   },
+   {
+    "tick": 18,
+    "states_before": 35,
+    "states_after": 33,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "a2+b4": 2
+    },
+    "node_hits": {
+     "a2": 2,
+     "b4": 2
+    }
+   },
+   {
+    "tick": 19,
+    "states_before": 33,
+    "states_after": 32,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "a2+b4": 1
+    },
+    "node_hits": {
+     "a2": 1,
+     "b4": 1
+    }
+   }
+  ],
+  "differing_nodes_total": {
+   "a2": 746,
+   "b4": 746,
+   "l1": 247
+  },
+  "all_differing_nodes_read_only_by_two_input_gates": true,
+  "states_per_tick": [
+   1024,
+   640,
+   400,
+   260,
+   212,
+   173,
+   147,
+   123,
+   102,
+   84,
+   67,
+   58,
+   51,
+   46,
+   42,
+   39,
+   37,
+   35,
+   33,
+   32,
+   32
+  ]
+ },
+ "nor|full|not": {
+  "valve": "nor",
+  "full": true,
+  "entry": "not",
+  "starts": 1024,
+  "states_on_cycles": 34,
+  "cycle_lengths": [
+   2,
+   2,
+   10,
+   10,
+   10
+  ],
+  "bits_lost": 4.9125,
+  "last_merge_tick": 13,
+  "ticks": [
+   {
+    "tick": 1,
+    "states_before": 1024,
+    "states_after": 640,
+    "merged": 384,
+    "groups": 256,
+    "diff_sets": {
+     "a2+l1": 128,
+     "a2": 128
+    },
+    "node_hits": {
+     "a2": 256,
+     "l1": 128
+    }
+   },
+   {
+    "tick": 2,
+    "states_before": 640,
+    "states_after": 400,
+    "merged": 240,
+    "groups": 160,
+    "diff_sets": {
+     "a2+l1": 80,
+     "a2": 80
+    },
+    "node_hits": {
+     "a2": 160,
+     "l1": 80
+    }
+   },
+   {
+    "tick": 3,
+    "states_before": 400,
+    "states_after": 260,
+    "merged": 140,
+    "groups": 120,
+    "diff_sets": {
+     "a2+l1": 20,
+     "a2": 100
+    },
+    "node_hits": {
+     "a2": 120,
+     "l1": 20
+    }
+   },
+   {
+    "tick": 4,
+    "states_before": 260,
+    "states_after": 176,
+    "merged": 84,
+    "groups": 72,
+    "diff_sets": {
+     "a2": 60,
+     "a2+l1": 12
+    },
+    "node_hits": {
+     "a2": 72,
+     "l1": 12
+    }
+   },
+   {
+    "tick": 5,
+    "states_before": 176,
+    "states_after": 115,
+    "merged": 61,
+    "groups": 57,
+    "diff_sets": {
+     "a2": 52,
+     "a2+l1": 5
+    },
+    "node_hits": {
+     "a2": 57,
+     "l1": 5
+    }
+   },
+   {
+    "tick": 6,
+    "states_before": 115,
+    "states_after": 82,
+    "merged": 33,
+    "groups": 29,
+    "diff_sets": {
+     "a2+l1": 5,
+     "a2": 24
+    },
+    "node_hits": {
+     "a2": 29,
+     "l1": 5
+    }
+   },
+   {
+    "tick": 7,
+    "states_before": 82,
+    "states_after": 58,
+    "merged": 24,
+    "groups": 23,
+    "diff_sets": {
+     "a2+l1": 2,
+     "a2": 20,
+     "l1": 1
+    },
+    "node_hits": {
+     "a2": 22,
+     "l1": 3
+    }
+   },
+   {
+    "tick": 8,
+    "states_before": 58,
+    "states_after": 45,
+    "merged": 13,
+    "groups": 13,
+    "diff_sets": {
+     "a2": 13
+    },
+    "node_hits": {
+     "a2": 13
+    }
+   },
+   {
+    "tick": 9,
+    "states_before": 45,
+    "states_after": 40,
+    "merged": 5,
+    "groups": 5,
+    "diff_sets": {
+     "a2": 5
+    },
+    "node_hits": {
+     "a2": 5
+    }
+   },
+   {
+    "tick": 10,
+    "states_before": 40,
+    "states_after": 38,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "a2": 2
+    },
+    "node_hits": {
+     "a2": 2
+    }
+   },
+   {
+    "tick": 11,
+    "states_before": 38,
+    "states_after": 36,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "a2": 2
+    },
+    "node_hits": {
+     "a2": 2
+    }
+   },
+   {
+    "tick": 12,
+    "states_before": 36,
+    "states_after": 35,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "a2": 1
+    },
+    "node_hits": {
+     "a2": 1
+    }
+   },
+   {
+    "tick": 13,
+    "states_before": 35,
+    "states_after": 34,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "a2": 1
+    },
+    "node_hits": {
+     "a2": 1
+    }
+   }
+  ],
+  "differing_nodes_total": {
+   "a2": 740,
+   "l1": 253
+  },
+  "all_differing_nodes_read_only_by_two_input_gates": true,
+  "states_per_tick": [
+   1024,
+   640,
+   400,
+   260,
+   176,
+   115,
+   82,
+   58,
+   45,
+   40,
+   38,
+   36,
+   35,
+   34,
+   34
+  ]
+ },
+ "nor|oneway|nor": {
+  "valve": "nor",
+  "full": false,
+  "entry": "nor",
+  "starts": 1024,
+  "states_on_cycles": 16,
+  "cycle_lengths": [
+   2,
+   2,
+   6,
+   6
+  ],
+  "bits_lost": 6.0,
+  "last_merge_tick": 20,
+  "ticks": [
+   {
+    "tick": 1,
+    "states_before": 1024,
+    "states_after": 640,
+    "merged": 384,
+    "groups": 256,
+    "diff_sets": {
+     "l1": 128,
+     "b4+l1": 128
+    },
+    "node_hits": {
+     "l1": 256,
+     "b4": 128
+    }
+   },
+   {
+    "tick": 2,
+    "states_before": 640,
+    "states_after": 400,
+    "merged": 240,
+    "groups": 160,
+    "diff_sets": {
+     "l1": 80,
+     "b4+l1": 80
+    },
+    "node_hits": {
+     "l1": 160,
+     "b4": 80
+    }
+   },
+   {
+    "tick": 3,
+    "states_before": 400,
+    "states_after": 260,
+    "merged": 140,
+    "groups": 100,
+    "diff_sets": {
+     "l1": 40,
+     "b4+l1": 40,
+     "b4": 20
+    },
+    "node_hits": {
+     "l1": 80,
+     "b4": 60
+    }
+   },
+   {
+    "tick": 4,
+    "states_before": 260,
+    "states_after": 160,
+    "merged": 100,
+    "groups": 68,
+    "diff_sets": {
+     "b4+l1": 32,
+     "b4": 16,
+     "l1": 20
+    },
+    "node_hits": {
+     "b4": 48,
+     "l1": 52
+    }
+   },
+   {
+    "tick": 5,
+    "states_before": 160,
+    "states_after": 101,
+    "merged": 59,
+    "groups": 43,
+    "diff_sets": {
+     "b4+l1": 16,
+     "b4": 17,
+     "l1": 10
+    },
+    "node_hits": {
+     "b4": 33,
+     "l1": 26
+    }
+   },
+   {
+    "tick": 6,
+    "states_before": 101,
+    "states_after": 80,
+    "merged": 21,
+    "groups": 15,
+    "diff_sets": {
+     "b4+l1": 6,
+     "l1": 7,
+     "b4": 2
+    },
+    "node_hits": {
+     "b4": 8,
+     "l1": 13
+    }
+   },
+   {
+    "tick": 7,
+    "states_before": 80,
+    "states_after": 66,
+    "merged": 14,
+    "groups": 10,
+    "diff_sets": {
+     "b4+l1": 4,
+     "l1": 4,
+     "b4": 2
+    },
+    "node_hits": {
+     "b4": 6,
+     "l1": 8
+    }
+   },
+   {
+    "tick": 8,
+    "states_before": 66,
+    "states_after": 53,
+    "merged": 13,
+    "groups": 9,
+    "diff_sets": {
+     "b4+l1": 4,
+     "l1": 3,
+     "b4": 2
+    },
+    "node_hits": {
+     "b4": 6,
+     "l1": 7
+    }
+   },
+   {
+    "tick": 9,
+    "states_before": 53,
+    "states_after": 45,
+    "merged": 8,
+    "groups": 6,
+    "diff_sets": {
+     "b4+l1": 2,
+     "l1": 3,
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 3,
+     "l1": 5
+    }
+   },
+   {
+    "tick": 10,
+    "states_before": 45,
+    "states_after": 38,
+    "merged": 7,
+    "groups": 5,
+    "diff_sets": {
+     "b4+l1": 2,
+     "l1": 2,
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 3,
+     "l1": 4
+    }
+   },
+   {
+    "tick": 11,
+    "states_before": 38,
+    "states_after": 34,
+    "merged": 4,
+    "groups": 4,
+    "diff_sets": {
+     "l1": 2,
+     "b4": 2
+    },
+    "node_hits": {
+     "l1": 2,
+     "b4": 2
+    }
+   },
+   {
+    "tick": 12,
+    "states_before": 34,
+    "states_after": 30,
+    "merged": 4,
+    "groups": 4,
+    "diff_sets": {
+     "l1": 2,
+     "b4": 2
+    },
+    "node_hits": {
+     "l1": 2,
+     "b4": 2
+    }
+   },
+   {
+    "tick": 13,
+    "states_before": 30,
+    "states_after": 27,
+    "merged": 3,
+    "groups": 3,
+    "diff_sets": {
+     "b4": 2,
+     "l1": 1
+    },
+    "node_hits": {
+     "b4": 2,
+     "l1": 1
+    }
+   },
+   {
+    "tick": 14,
+    "states_before": 27,
+    "states_after": 24,
+    "merged": 3,
+    "groups": 3,
+    "diff_sets": {
+     "b4": 2,
+     "l1": 1
+    },
+    "node_hits": {
+     "b4": 2,
+     "l1": 1
+    }
+   },
+   {
+    "tick": 15,
+    "states_before": 24,
+    "states_after": 22,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 1,
+     "b4": 1
+    },
+    "node_hits": {
+     "l1": 1,
+     "b4": 1
+    }
+   },
+   {
+    "tick": 16,
+    "states_before": 22,
+    "states_after": 20,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 1,
+     "b4": 1
+    },
+    "node_hits": {
+     "l1": 1,
+     "b4": 1
+    }
+   },
+   {
+    "tick": 17,
+    "states_before": 20,
+    "states_after": 19,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 1
+    }
+   },
+   {
+    "tick": 18,
+    "states_before": 19,
+    "states_after": 18,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 1
+    }
+   },
+   {
+    "tick": 19,
+    "states_before": 18,
+    "states_after": 17,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 1
+    }
+   },
+   {
+    "tick": 20,
+    "states_before": 17,
+    "states_after": 16,
+    "merged": 1,
+    "groups": 1,
+    "diff_sets": {
+     "b4": 1
+    },
+    "node_hits": {
+     "b4": 1
+    }
+   }
+  ],
+  "differing_nodes_total": {
+   "l1": 619,
+   "b4": 389
+  },
+  "all_differing_nodes_read_only_by_two_input_gates": true,
+  "states_per_tick": [
+   1024,
+   640,
+   400,
+   260,
+   160,
+   101,
+   80,
+   66,
+   53,
+   45,
+   38,
+   34,
+   30,
+   27,
+   24,
+   22,
+   20,
+   19,
+   18,
+   17,
+   16,
+   16
+  ]
+ },
+ "nor|oneway|xnor": {
+  "valve": "nor",
+  "full": false,
+  "entry": "xnor",
+  "starts": 1024,
+  "states_on_cycles": 256,
+  "cycle_lengths": [
+   4,
+   12,
+   20,
+   20,
+   20,
+   60,
+   60,
+   60
+  ],
+  "bits_lost": 2.0,
+  "last_merge_tick": 16,
+  "ticks": [
+   {
+    "tick": 1,
+    "states_before": 1024,
+    "states_after": 768,
+    "merged": 256,
+    "groups": 256,
+    "diff_sets": {
+     "l1": 256
+    },
+    "node_hits": {
+     "l1": 256
+    }
+   },
+   {
+    "tick": 2,
+    "states_before": 768,
+    "states_after": 576,
+    "merged": 192,
+    "groups": 192,
+    "diff_sets": {
+     "l1": 192
+    },
+    "node_hits": {
+     "l1": 192
+    }
+   },
+   {
+    "tick": 3,
+    "states_before": 576,
+    "states_after": 480,
+    "merged": 96,
+    "groups": 96,
+    "diff_sets": {
+     "l1": 96
+    },
+    "node_hits": {
+     "l1": 96
+    }
+   },
+   {
+    "tick": 4,
+    "states_before": 480,
+    "states_after": 400,
+    "merged": 80,
+    "groups": 80,
+    "diff_sets": {
+     "l1": 80
+    },
+    "node_hits": {
+     "l1": 80
+    }
+   },
+   {
+    "tick": 5,
+    "states_before": 400,
+    "states_after": 360,
+    "merged": 40,
+    "groups": 40,
+    "diff_sets": {
+     "l1": 40
+    },
+    "node_hits": {
+     "l1": 40
+    }
+   },
+   {
+    "tick": 6,
+    "states_before": 360,
+    "states_after": 324,
+    "merged": 36,
+    "groups": 36,
+    "diff_sets": {
+     "l1": 36
+    },
+    "node_hits": {
+     "l1": 36
+    }
+   },
+   {
+    "tick": 7,
+    "states_before": 324,
+    "states_after": 306,
+    "merged": 18,
+    "groups": 18,
+    "diff_sets": {
+     "l1": 18
+    },
+    "node_hits": {
+     "l1": 18
+    }
+   },
+   {
+    "tick": 8,
+    "states_before": 306,
+    "states_after": 289,
+    "merged": 17,
+    "groups": 17,
+    "diff_sets": {
+     "l1": 17
+    },
+    "node_hits": {
+     "l1": 17
+    }
+   },
+   {
+    "tick": 9,
+    "states_before": 289,
+    "states_after": 280,
+    "merged": 9,
+    "groups": 9,
+    "diff_sets": {
+     "l1": 9
+    },
+    "node_hits": {
+     "l1": 9
+    }
+   },
+   {
+    "tick": 10,
+    "states_before": 280,
+    "states_after": 272,
+    "merged": 8,
+    "groups": 8,
+    "diff_sets": {
+     "l1": 8
+    },
+    "node_hits": {
+     "l1": 8
+    }
+   },
+   {
+    "tick": 11,
+    "states_before": 272,
+    "states_after": 268,
+    "merged": 4,
+    "groups": 4,
+    "diff_sets": {
+     "l1": 4
+    },
+    "node_hits": {
+     "l1": 4
+    }
+   },
+   {
+    "tick": 12,
+    "states_before": 268,
+    "states_after": 264,
+    "merged": 4,
+    "groups": 4,
+    "diff_sets": {
+     "l1": 4
+    },
+    "node_hits": {
+     "l1": 4
+    }
+   },
+   {
+    "tick": 13,
+    "states_before": 264,
+    "states_after": 262,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   },
+   {
+    "tick": 14,
+    "states_before": 262,
+    "states_after": 260,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   },
+   {
+    "tick": 15,
+    "states_before": 260,
+    "states_after": 258,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   },
+   {
+    "tick": 16,
+    "states_before": 258,
+    "states_after": 256,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   }
+  ],
+  "differing_nodes_total": {
+   "l1": 768
+  },
+  "all_differing_nodes_read_only_by_two_input_gates": true,
+  "states_per_tick": [
+   1024,
+   768,
+   576,
+   480,
+   400,
+   360,
+   324,
+   306,
+   289,
+   280,
+   272,
+   268,
+   264,
+   262,
+   260,
+   258,
+   256,
+   256
+  ]
+ },
+ "nor|oneway|xor": {
+  "valve": "nor",
+  "full": false,
+  "entry": "xor",
+  "starts": 1024,
+  "states_on_cycles": 256,
+  "cycle_lengths": [
+   4,
+   12,
+   20,
+   20,
+   20,
+   60,
+   60,
+   60
+  ],
+  "bits_lost": 2.0,
+  "last_merge_tick": 16,
+  "ticks": [
+   {
+    "tick": 1,
+    "states_before": 1024,
+    "states_after": 768,
+    "merged": 256,
+    "groups": 256,
+    "diff_sets": {
+     "l1": 256
+    },
+    "node_hits": {
+     "l1": 256
+    }
+   },
+   {
+    "tick": 2,
+    "states_before": 768,
+    "states_after": 576,
+    "merged": 192,
+    "groups": 192,
+    "diff_sets": {
+     "l1": 192
+    },
+    "node_hits": {
+     "l1": 192
+    }
+   },
+   {
+    "tick": 3,
+    "states_before": 576,
+    "states_after": 480,
+    "merged": 96,
+    "groups": 96,
+    "diff_sets": {
+     "l1": 96
+    },
+    "node_hits": {
+     "l1": 96
+    }
+   },
+   {
+    "tick": 4,
+    "states_before": 480,
+    "states_after": 400,
+    "merged": 80,
+    "groups": 80,
+    "diff_sets": {
+     "l1": 80
+    },
+    "node_hits": {
+     "l1": 80
+    }
+   },
+   {
+    "tick": 5,
+    "states_before": 400,
+    "states_after": 360,
+    "merged": 40,
+    "groups": 40,
+    "diff_sets": {
+     "l1": 40
+    },
+    "node_hits": {
+     "l1": 40
+    }
+   },
+   {
+    "tick": 6,
+    "states_before": 360,
+    "states_after": 324,
+    "merged": 36,
+    "groups": 36,
+    "diff_sets": {
+     "l1": 36
+    },
+    "node_hits": {
+     "l1": 36
+    }
+   },
+   {
+    "tick": 7,
+    "states_before": 324,
+    "states_after": 306,
+    "merged": 18,
+    "groups": 18,
+    "diff_sets": {
+     "l1": 18
+    },
+    "node_hits": {
+     "l1": 18
+    }
+   },
+   {
+    "tick": 8,
+    "states_before": 306,
+    "states_after": 289,
+    "merged": 17,
+    "groups": 17,
+    "diff_sets": {
+     "l1": 17
+    },
+    "node_hits": {
+     "l1": 17
+    }
+   },
+   {
+    "tick": 9,
+    "states_before": 289,
+    "states_after": 280,
+    "merged": 9,
+    "groups": 9,
+    "diff_sets": {
+     "l1": 9
+    },
+    "node_hits": {
+     "l1": 9
+    }
+   },
+   {
+    "tick": 10,
+    "states_before": 280,
+    "states_after": 272,
+    "merged": 8,
+    "groups": 8,
+    "diff_sets": {
+     "l1": 8
+    },
+    "node_hits": {
+     "l1": 8
+    }
+   },
+   {
+    "tick": 11,
+    "states_before": 272,
+    "states_after": 268,
+    "merged": 4,
+    "groups": 4,
+    "diff_sets": {
+     "l1": 4
+    },
+    "node_hits": {
+     "l1": 4
+    }
+   },
+   {
+    "tick": 12,
+    "states_before": 268,
+    "states_after": 264,
+    "merged": 4,
+    "groups": 4,
+    "diff_sets": {
+     "l1": 4
+    },
+    "node_hits": {
+     "l1": 4
+    }
+   },
+   {
+    "tick": 13,
+    "states_before": 264,
+    "states_after": 262,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   },
+   {
+    "tick": 14,
+    "states_before": 262,
+    "states_after": 260,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   },
+   {
+    "tick": 15,
+    "states_before": 260,
+    "states_after": 258,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   },
+   {
+    "tick": 16,
+    "states_before": 258,
+    "states_after": 256,
+    "merged": 2,
+    "groups": 2,
+    "diff_sets": {
+     "l1": 2
+    },
+    "node_hits": {
+     "l1": 2
+    }
+   }
+  ],
+  "differing_nodes_total": {
+   "l1": 768
+  },
+  "all_differing_nodes_read_only_by_two_input_gates": true,
+  "states_per_tick": [
+   1024,
+   768,
+   576,
+   480,
+   400,
+   360,
+   324,
+   306,
+   289,
+   280,
+   272,
+   268,
+   264,
+   262,
+   260,
+   258,
+   256,
+   256
+  ]
+ },
+ "nor|oneway|not": {
+  "valve": "nor",
+  "full": false,
+  "entry": "not",
+  "starts": 1024,
+  "states_on_cycles": 272,
+  "cycle_lengths": [
+   2,
+   2,
+   2,
+   2,
+   6,
+   6,
+   6,
+   6,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30
+  ],
+  "bits_lost": 1.9125,
+  "last_merge_tick": 10,
+  "ticks": [
+   {
+    "tick": 1,
+    "states_before": 1024,
+    "states_after": 768,
+    "merged": 256,
+    "groups": 256,
+    "diff_sets": {
+     "l1": 256
+    },
+    "node_hits": {
+     "l1": 256
+    }
+   },
+   {
+    "tick": 2,
+    "states_before": 768,
+    "states_after": 576,
+    "merged": 192,
+    "groups": 192,
+    "diff_sets": {
+     "l1": 192
+    },
+    "node_hits": {
+     "l1": 192
+    }
+   },
+   {
+    "tick": 3,
+    "states_before": 576,
+    "states_after": 480,
+    "merged": 96,
+    "groups": 96,
+    "diff_sets": {
+     "l1": 96
+    },
+    "node_hits": {
+     "l1": 96
+    }
+   },
+   {
+    "tick": 4,
+    "states_before": 480,
+    "states_after": 400,
+    "merged": 80,
+    "groups": 80,
+    "diff_sets": {
+     "l1": 80
+    },
+    "node_hits": {
+     "l1": 80
+    }
+   },
+   {
+    "tick": 5,
+    "states_before": 400,
+    "states_after": 360,
+    "merged": 40,
+    "groups": 40,
+    "diff_sets": {
+     "l1": 40
+    },
+    "node_hits": {
+     "l1": 40
+    }
+   },
+   {
+    "tick": 6,
+    "states_before": 360,
+    "states_after": 320,
+    "merged": 40,
+    "groups": 40,
+    "diff_sets": {
+     "l1": 40
+    },
+    "node_hits": {
+     "l1": 40
+    }
+   },
+   {
+    "tick": 7,
+    "states_before": 320,
+    "states_after": 304,
+    "merged": 16,
+    "groups": 16,
+    "diff_sets": {
+     "l1": 16
+    },
+    "node_hits": {
+     "l1": 16
+    }
+   },
+   {
+    "tick": 8,
+    "states_before": 304,
+    "states_after": 288,
+    "merged": 16,
+    "groups": 16,
+    "diff_sets": {
+     "l1": 16
+    },
+    "node_hits": {
+     "l1": 16
+    }
+   },
+   {
+    "tick": 9,
+    "states_before": 288,
+    "states_after": 280,
+    "merged": 8,
+    "groups": 8,
+    "diff_sets": {
+     "l1": 8
+    },
+    "node_hits": {
+     "l1": 8
+    }
+   },
+   {
+    "tick": 10,
+    "states_before": 280,
+    "states_after": 272,
+    "merged": 8,
+    "groups": 8,
+    "diff_sets": {
+     "l1": 8
+    },
+    "node_hits": {
+     "l1": 8
+    }
+   }
+  ],
+  "differing_nodes_total": {
+   "l1": 752
+  },
+  "all_differing_nodes_read_only_by_two_input_gates": true,
+  "states_per_tick": [
+   1024,
+   768,
+   576,
+   480,
+   400,
+   360,
+   320,
+   304,
+   288,
+   280,
+   272,
+   272
+  ]
+ }
+}

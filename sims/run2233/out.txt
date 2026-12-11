@@ -1,0 +1,136 @@
+C4 commutes with W: False
+sigma(W r) = -sigma(r): True
+f(W r) = f(r): True
+-1 commutes with W and s_theta, negates the bit: True
+orbit sizes of <W, C4> on the 240 roots: [240]
+orbit sizes of <W>: [2, 3, 3, 5, 5, 5, 5, 5, 5, 6, 6, 10, 10, 10, 10, 15, 15, 15, 15, 15, 15, 30, 30]
+uniform x uniform numerator (must be 0): 0
+
+=== 0. run 2231 reproduced (product model, link 0, fresh uniform partner)
+  fired      l=1..30: 86/1279 -29/224 -109/1279 -29/224 -109/1279 1/64 ... l=30: 33/32
+0 day mean fired: 16/2623 (+0.00610)
+  not_fired  l=1..30: -86/10421 29/1726 109/10421 29/1726 109/10421 -7/3452 ... l=30: -231/1726
+0 day mean not_fired: -16/20777 (-0.00077)
+  any        l=1..30: 0 0 0 0 0 0 ... l=30: 0
+0 day mean any: 0 (+0.00000)
+  fired_b+1  l=1..30: 86/1279 -29/224 -109/1279 -29/224 -109/1279 1/64 ... l=30: 33/32
+0 day mean fired_b+1: 16/2623 (+0.00610)
+  fired_b-1  l=1..30: 86/1279 -29/224 -109/1279 -29/224 -109/1279 1/64 ... l=30: 33/32
+0 day mean fired_b-1: 16/2623 (+0.00610)
+0 gcd table fired (gcd 1,2,3,6,30): ['86/1279', '-29/224', '-109/1279', '1/64', '33/32']
+
+=== B. the source's two outcomes, weighted by their probabilities
+B P(fire) at a uniform meeting: 49/450 (+0.10889)
+  l= 1: numerators fired     1682903040 + not fired    -1682903040 =   0; any 0
+  l= 2: numerators fired    -3404943360 + not fired     3404943360 =   0; any 0
+  l= 3: numerators fired    -2132981760 + not fired     2132981760 =   0; any 0
+  l= 6: numerators fired      410941440 + not fired     -410941440 =   0; any 0
+  l=30: numerators fired    27122135040 + not fired   -27122135040 =   0; any 0
+B mixture of both outcomes = unconditioned, every l = 1..30, numerator zero: True
+B fired b=+1 and b=-1 same departure at every l: True
+B day mean fired b=+1 / b=-1: ['16/2623 (+0.00610)', '16/2623 (+0.00610)']
+
+=== A1/A2. product model, reading pooled over the four links
+A1 pooled over four links, fired on link 0: gcd 1,2,3,6,30: ['86/5101 (+0.01686)', '-29/861 (-0.03368)', '-109/5101 (-0.02137)', '1/246 (+0.00407)', '11/41 (+0.26829)']
+A1 day mean: 16/10267 (+0.00156)
+A2 'fired on any link', pooled (same per link): gcd 1,2,3,6,30: ['5545383286/394203904379 (+0.01407)', '-1869954829/66399197074 (-0.02816)', '-7028450909/394203904379 (-0.01783)', '64481201/18971199164 (+0.00340)', '2127879633/9485599582 (+0.22433)']
+A2 day mean: 1031699216/792599086823 (+0.00130)
+A2 'fired on link i, read on link i', pooled: identical to link 0 by construction: unchanged
+
+=== A3. one start: renderings W^t0 C4^i alpha, source at tick t0, fired on link 0
+A3[fired] link 0, averaged over t0: l=1,2,3,6,30: ['86/1279 (+0.06724)', '-29/224 (-0.12946)', '-109/1279 (-0.08522)', '1/64 (+0.01562)', '33/32 (+1.03125)']
+A3[fired] pooled four links, averaged over t0: l=1,2,3,6,30: ['187222/4312013 (+0.04342)', '-4729/104569 (-0.04522)', '-238853/4312013 (-0.05539)', '1657/209138 (+0.00792)', '44671/104569 (+0.42719)']
+A3[fired] link 0, over t0 and the day: 16/2623 (+0.00610)
+A3[fired] pooled, over t0 and the day: 17984/8703911 (+0.00207)
+A3[fired] link 0 alone, over t0 and the day: 16/2623 (+0.00610)
+A3[fired] link 1 alone, over t0 and the day: 2640/4329571 (+0.00061)
+A3[fired] link 2 alone, over t0 and the day: 476/542755 (+0.00088)
+A3[fired] link 3 alone, over t0 and the day: 2640/4329571 (+0.00061)
+A3[fired] pooled cells (t0, l) with departure exactly 0, of 900: 0
+A3[fired] pooled departure range over (t0, l): (-0.12946, 1.03125)
+A3[fired_any_link] link 0, averaged over t0: l=1,2,3,6,30: ['547423/10908242 (+0.05018)', '-8575/314998 (-0.02722)', '-473597/10908242 (-0.04342)', '-2959/314998 (-0.00939)', '309580/1102493 (+0.28080)']
+A3[fired_any_link] pooled four links, averaged over t0: l=1,2,3,6,30: ['547423/10908242 (+0.05018)', '-8575/314998 (-0.02722)', '-473597/10908242 (-0.04342)', '-2959/314998 (-0.00939)', '309580/1102493 (+0.28080)']
+A3[fired_any_link] link 0, over t0 and the day: 6308/5483293 (+0.00115)
+A3[fired_any_link] pooled, over t0 and the day: 6308/5483293 (+0.00115)
+A3[fired_any_link] link 0 alone, over t0 and the day: 6308/5483293 (+0.00115)
+A3[fired_any_link] link 1 alone, over t0 and the day: 6308/5483293 (+0.00115)
+A3[fired_any_link] link 2 alone, over t0 and the day: 6308/5483293 (+0.00115)
+A3[fired_any_link] link 3 alone, over t0 and the day: 6308/5483293 (+0.00115)
+A3[fired_any_link] pooled cells (t0, l) with departure exactly 0, of 900: 0
+A3[fired_any_link] pooled departure range over (t0, l): (-0.12946, 1.03125)
+A3[any] link 0, averaged over t0: l=1,2,3,6,30: ['0 (+0.00000)', '0 (+0.00000)', '0 (+0.00000)', '0 (+0.00000)', '0 (+0.00000)']
+A3[any] pooled four links, averaged over t0: l=1,2,3,6,30: ['0 (+0.00000)', '0 (+0.00000)', '0 (+0.00000)', '0 (+0.00000)', '0 (+0.00000)']
+A3[any] link 0, over t0 and the day: 0 (+0.00000)
+A3[any] pooled, over t0 and the day: 0 (+0.00000)
+A3[any] link 0 alone, over t0 and the day: 0 (+0.00000)
+A3[any] link 1 alone, over t0 and the day: 0 (+0.00000)
+A3[any] link 2 alone, over t0 and the day: 0 (+0.00000)
+A3[any] link 3 alone, over t0 and the day: 0 (+0.00000)
+A3[any] pooled cells (t0, l) with departure exactly 0, of 900: 900
+A3[any] pooled departure range over (t0, l): (0.0, 0.0)
+A3[fired] link-0 departure independent of t0 (every l): True
+
+=== A4. the link turning with the tick (link t mod 4), one start, period 60
+A4 over t0 = 0..59 and l = 1..60: 8992/4381225 (+0.00205)
+A4 reading on the source's own link (4 | l): 1/168 (+0.00595)
+A4 reading on another link (4 does not divide l): 2272/3252265 (+0.00070)
+A4 product model, l = 1..60: 4/2583 (+0.00155)
+
+=== A5. the reading's root carried round the frame by the turn of four
+A5 W^l C4^i: l=1,2,3,6,30: ['-49/2584 (-0.01896)', '-74/659 (-0.11229)', '-61/646 (-0.09443)', '-101/2636 (-0.03832)', '679/2636 (+0.25759)']
+A5 W^l C4^i over the frame (120): 1/870 (+0.00115)
+A5 C4^i W^l: l=1,2,3,6,30: ['679/2636 (+0.25759)', '679/2636 (+0.25759)', '1/194 (+0.00515)', '-1/66 (-0.01515)', '679/2636 (+0.25759)']
+A5 C4^i W^l over the frame (120): 319/38876 (+0.00821)
+A5 law spread by <W, C4> (400 rounds): max |240 p - 1|: 1.021405182655144e-14
+
+=== C. both sides conditioned on their own last firing (product model, free flight)
+C both fired, l1 = l2 = 1, 2, 3, 6, 30: ['227384/1635841 (+0.13900)', '-12151/50176 (-0.24217)', '-266941/1635841 (-0.16318)', '129/4096 (+0.03149)', '3201/1024 (+3.12598)']
+C both fired, day x day: 84192/6880129 (+0.01224)
+C both fired: cells with negative / zero departure, of 900: (616, 0)
+C reader fired, partner not fired, day x day: 290208/54498071 (+0.00533)
+C crowd lag weights l = 1..6 (of l = 1..60): [195503, 182127, 174362, 168323, 161584, 154631, 4307545]
+C reader day mean, partner fired at crowd lags (l2 = 1..60): -5886038709/987356681771 (-0.00596)
+C reader at crowd lags, partner at crowd lags: -3376940518282965/141694031759846329 (-0.02383)
+C reader at crowd lags, fresh partner: -4512619/376422677 (-0.01199)
+C partner averaged to the stationary (uniform) law: = the fresh-partner day mean: 16/2623 (+0.00610)
+
+=== D1. the firing link: product model, every link the same machine (unchanged by construction)
+D1 one start, fired on link 0, read on link 0, over t0 and the day: 16/2623 (+0.00610)
+D1 one start, fired on link 1, read on link 1, over t0 and the day: 16/2623 (+0.00610)
+D1 one start, fired on link 2, read on link 2, over t0 and the day: 16/2623 (+0.00610)
+D1 one start, fired on link 3, read on link 3, over t0 and the day: 16/2623 (+0.00610)
+
+=== D2. the reader's root beta (the source still fires on theta)
+D2 reader beta = theta, day mean (check): 16/2623 (+0.00610)
+D2 averaged over all 240 reader roots, day mean: 0 (+0.00000)
+D2 reader roots with day mean exactly 0: 2
+D2 reader over the W-orbit of theta (the day of theta), day mean: 16/2623 (+0.00610)
+D2 reader over the W-orbit of theta at fixed l = 1, 2, 3: ['16/2623 (+0.00610)', '16/2623 (+0.00610)', '16/2623 (+0.00610)']
+D2 range of per-beta day means: (-0.01422, 0.01603)
+
+=== D3. the reading's phase relative to the day
+D3 product model: the departure depends on the source's tick phase? (no: W permutes the uniform partner): no; only on l
+D3 one start: link-0 departure independent of t0: True
+
+=== D4. the source's partner not at equal weight (itself fired l2 ago)
+D4 source partner fired l2 ago, day x day: 16/2623 (+0.00610)
+D4 source partner at crowd lags, day mean: 16/2623 (+0.00610)
+
+=== D2'. the reader averaged over all 240 roots, per l; why; the two roots with day mean 0
+D2' sum over all 240 readers of the numerator vector is 0 for every root (any law, any l): True
+D2' #{beta: |<r, beta>| = 1} for every r: [112]
+D2' zero-mean reader root 31: W-orbit size, (sigma, f), per-l departures l=1..6: (2, (-2, 0), ['0', '0', '0', '0', '0', '0'])
+D2' zero-mean reader root 208: W-orbit size, (sigma, f), per-l departures l=1..6: (2, (2, 0), ['0', '0', '0', '0', '0', '0'])
+
+=== E (side). both wings of one source: the coincidence of two fresh-partner readings (integers, per cell)
+E coincidence, source any: cells (lA, lB) exactly 0, of 900: 900
+E coincidence, source any: lA = lB = 1, 2, 3, 6, 30: ['0 (+0.00000)', '0 (+0.00000)', '0 (+0.00000)', '0 (+0.00000)', '0 (+0.00000)']
+E coincidence, source any: day x day: 0 (+0.00000)
+E coincidence, source fired: cells (lA, lB) exactly 0, of 900: 0
+E coincidence, source fired: lA = lB = 1, 2, 3, 6, 30: ['227384/1635841 (+0.13900)', '-12151/50176 (-0.24217)', '-266941/1635841 (-0.16318)', '129/4096 (+0.03149)', '3201/1024 (+3.12598)']
+E coincidence, source fired: day x day: 84192/6880129 (+0.01224)
+E coincidence, source not_fired: cells (lA, lB) exactly 0, of 900: 0
+E coincidence, source not_fired: lA = lB = 1, 2, 3, 6, 30: ['-227384/13269959 (-0.01714)', '12151/363874 (+0.03339)', '266941/13269959 (+0.02012)', '-129/29704 (-0.00434)', '-3201/7426 (-0.43105)']
+E coincidence, source not_fired: day x day: -84192/52743071 (-0.00160)
+
+done

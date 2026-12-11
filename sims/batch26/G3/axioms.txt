@@ -1,0 +1,2 @@
+'Physics.Attach.Batch26.NothingInside.counts_bound_u_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.NothingInside.nothing_inside_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]

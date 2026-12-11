@@ -1,0 +1,42 @@
+=== T8: TheSameMapOnTheStack ===
+E8 roots count: 240; E9 f(alpha) range: [-6, 6], zeros: 28
+
+E_8 (det=1): rho=1.0000000000, ln(rho)=0.00000000, M_n=1/(4 ln rho)=inf
+  unit-circle half-angles (deg): 12.000, 84.000, 132.000, 156.000
+
+E_9 (det=0): rho=1.0000000000, ln(rho)=0.00000000, M_n=1/(4 ln rho)=inf
+  unit-circle half-angles (deg): 72.000, 120.000, 144.000, 180.000
+
+E_10 (det=-1): rho=1.1762808183, ln(rho)=0.16235761, M_n=1/(4 ln rho)=1.53981
+  unit-circle half-angles (deg): 62.815, 106.998, 137.260, 160.614
+  <v+,Gv+>=2.12e-16, <v-,Gv->=2.88e-16, <v+,Gv->=-0.012935
+  240 roots on boost plane: min|c+|=0.12277, max|c+|=6.76169, phi_0 range=[-2.1660, 1.5682], theta_0 range=[-1.3425, 1.1598]
+  corr(|f|, |phi_0|) = +0.0163
+  alpha_1 boost-plane u_stack(t) vs tanh(t ln rho + phi_0): t=1: -0.374712 (err=4.9e-15), t=5: 0.250116 (err=4.1e-15), t=10: 0.788451 (err=5.1e-15), t=20: 0.990843 (err=1.8e-14)
+
+E_11 (det=-2): rho=1.2303914344, ln(rho)=0.20733236, M_n=1/(4 ln rho)=1.20579
+  unit-circle half-angles (deg): 55.593, 95.737, 129.674, 148.022, 180.000
+  <v+,Gv+>=-3.12e-17, <v-,Gv->=1.67e-16, <v+,Gv->=-0.020638
+  240 roots on boost plane: min|c+|=0.04475, max|c+|=5.33768, phi_0 range=[-2.5414, 1.8126], theta_0 range=[-1.4136, 1.2472]
+  corr(|f|, |phi_0|) = +0.0650
+  alpha_1 boost-plane u_stack(t) vs tanh(t ln rho + phi_0): t=1: -0.361605 (err=6.5e-15), t=5: 0.422391 (err=6.8e-15), t=10: 0.902819 (err=6.1e-15), t=20: 0.998386 (err=3.2e-15)
+
+E_12 (det=-3): rho=1.2612309611, ln(rho)=0.23208820, M_n=1/(4 ln rho)=1.07718
+  unit-circle half-angles (deg): 49.778, 86.373, 120.000, 140.829, 163.904
+  <v+,Gv+>=-1.80e-16, <v-,Gv->=1.11e-16, <v+,Gv->=-0.025242
+  240 roots on boost plane: min|c+|=0.05597, max|c+|=4.83791, phi_0 range=[-2.0134, 1.2358], theta_0 range=[-1.3053, 1.0052]
+  corr(|f|, |phi_0|) = +0.0600
+  alpha_1 boost-plane u_stack(t) vs tanh(t ln rho + phi_0): t=1: -0.351126 (err=1.9e-15), t=5: 0.509183 (err=2.0e-15), t=10: 0.938111 (err=5.9e-15), t=20: 0.999384 (err=6.4e-15)
+
+E_13 (det=-4): rho=1.2806381563, ln(rho)=0.24735851, M_n=1/(4 ln rho)=1.01068
+  unit-circle half-angles (deg): 45.000, 78.570, 110.299, 135.000, 151.885, 180.000
+  <v+,Gv+>=-2.08e-17, <v-,Gv->=-3.96e-16, <v+,Gv->=-0.027942
+  240 roots on boost plane: min|c+|=0.03469, max|c+|=4.62571, phi_0 range=[-2.2497, 1.4607], theta_0 range=[-1.3607, 1.1147]
+  corr(|f|, |phi_0|) = +0.0567
+  alpha_1 boost-plane u_stack(t) vs tanh(t ln rho + phi_0): t=1: -0.338002 (err=0.0e+00), t=5: 0.563262 (err=4.2e-15), t=10: 0.953991 (err=3.3e-16), t=20: 0.999666 (err=3.3e-16)
+
+Number check (not a derivation): 8 pi M = 30 ticks => M_day = 15/(4 pi) = 1.193662, kappa = pi/15 = 0.209440
+  E_10: M_n = 1.539811 vs M_day = 1.193662 (ratio 1.2900)
+  E_11: M_n = 1.205793 vs M_day = 1.193662 (ratio 1.0102)
+  E_12: M_n = 1.077177 vs M_day = 1.193662 (ratio 0.9024)
+  E_13: M_n = 1.010679 vs M_day = 1.193662 (ratio 0.8467)

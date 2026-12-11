@@ -1,0 +1,21 @@
+=== U8: LightOnTheChart ===
+Photon sphere R = 3M: u = 2 - sqrt(3) = 0.26794919, theta = 0.271264 rad (15.542 deg), phi = 0.274653, N = 1/sqrt(3) = 0.577350
+ISCO          R = 6M: u = 5 - 2*sqrt(6) = 0.10102051, theta = 0.101193 rad (5.798 deg), phi = 0.101366, N = sqrt(2/3) = 0.816497
+
+Null ray slope |d phi / d varphi_az| vs phi (NOT constant => NOT rhumb lines on Mercator's chart):
+  b/M = 10.0:
+    phi=0.01 (u=0.0100): |dphi/daz| = 0.051071
+    phi=0.05 (u=0.0500): |dphi/daz| = 0.034946
+    phi=0.10 (u=0.0997): |dphi/daz| = forbidden (past turning pt)
+    phi=0.20 (u=0.1974): |dphi/daz| = forbidden (past turning pt)
+    phi=0.50 (u=0.4621): |dphi/daz| = forbidden (past turning pt)
+    phi=1.00 (u=0.7616): |dphi/daz| = 2.040555
+    phi=2.00 (u=0.9640): |dphi/daz| = 148.422004
+  b/M = 3.0:
+    phi=0.01 (u=0.0100): |dphi/daz| = 0.173180
+    phi=0.05 (u=0.0500): |dphi/daz| = 0.197310
+    phi=0.10 (u=0.0997): |dphi/daz| = 0.227347
+    phi=0.20 (u=0.1974): |dphi/daz| = 0.308877
+    phi=0.50 (u=0.4621): |dphi/daz| = 1.082285
+    phi=1.00 (u=0.7616): |dphi/daz| = 8.917167
+    phi=2.00 (u=0.9640): |dphi/daz| = 496.638922

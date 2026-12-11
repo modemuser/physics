@@ -1,0 +1,1318 @@
+{
+ "sum_is_a_root": {
+  "coarse_(n_sixteen_roots,n_mirror_roots,sum_kind)": {
+   "(0, 3, 'sixteen')": {
+    "count": 3840,
+    "colourless": 960,
+    "charge0": 480,
+    "both": 480
+   },
+   "(1, 2, 'mirror')": {
+    "count": 13632,
+    "colourless": 3408,
+    "charge0": 1704,
+    "both": 1704
+   },
+   "(2, 1, 'sixteen')": {
+    "count": 13632,
+    "colourless": 3408,
+    "charge0": 1704,
+    "both": 1704
+   },
+   "(3, 0, 'mirror')": {
+    "count": 3840,
+    "colourless": 960,
+    "charge0": 480,
+    "both": 480
+   }
+  },
+  "all_sixteen_triples_by_members": {
+   "d+u+u^c": {
+    "count": 360,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 360
+    },
+    "sum_kind": {
+     "d^c~(mirror)": 360
+    }
+   },
+   "d+d^c+u": {
+    "count": 360,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 360
+    },
+    "sum_kind": {
+     "u^c~(mirror)": 360
+    }
+   },
+   "d+d^c+u^c": {
+    "count": 360,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 360
+    },
+    "sum_kind": {
+     "u~(mirror)": 360
+    }
+   },
+   "d^c+u+u^c": {
+    "count": 360,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 360
+    },
+    "sum_kind": {
+     "d~(mirror)": 360
+    }
+   },
+   "d^c+nu^c+u^c": {
+    "count": 144,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 144
+    },
+    "sum_kind": {
+     "d^c~(mirror)": 144
+    }
+   },
+   "d^c+e^c+u^c": {
+    "count": 144,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 144
+    },
+    "sum_kind": {
+     "u^c~(mirror)": 144
+    }
+   },
+   "d+e+u": {
+    "count": 144,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 144
+    },
+    "sum_kind": {
+     "u~(mirror)": 144
+    }
+   },
+   "d+nu+u": {
+    "count": 144,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 144
+    },
+    "sum_kind": {
+     "d~(mirror)": 144
+    }
+   },
+   "d+d^c+nu^c": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 72,
+    "both": 72,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "nu~(mirror)": 72
+    }
+   },
+   "d+e^c+u^c": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 72,
+    "both": 72,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "nu~(mirror)": 72
+    }
+   },
+   "d+d+u": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 72,
+    "both": 72,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "nu~(mirror)": 72
+    }
+   },
+   "d^c+nu^c+u": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "e~(mirror)": 72
+    }
+   },
+   "e^c+u+u^c": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "e~(mirror)": 72
+    }
+   },
+   "d+u+u": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "e~(mirror)": 72
+    }
+   },
+   "d+nu+nu^c": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "d^c~(mirror)": 72
+    }
+   },
+   "e+nu^c+u": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "d^c~(mirror)": 72
+    }
+   },
+   "e^c+u^c+u^c": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "d^c~(mirror)": 72
+    }
+   },
+   "d^c+d^c+nu^c": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "u^c~(mirror)": 72
+    }
+   },
+   "d+e^c+nu": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "u^c~(mirror)": 72
+    }
+   },
+   "e+e^c+u": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "u^c~(mirror)": 72
+    }
+   },
+   "d^c+e+nu^c": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "u~(mirror)": 72
+    }
+   },
+   "e+e^c+u^c": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "u~(mirror)": 72
+    }
+   },
+   "d+d+nu": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "u~(mirror)": 72
+    }
+   },
+   "d^c+nu+nu^c": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "d~(mirror)": 72
+    }
+   },
+   "e^c+nu+u^c": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "d~(mirror)": 72
+    }
+   },
+   "e+u+u": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "d~(mirror)": 72
+    }
+   },
+   "d+nu+u^c": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "e^c~(mirror)": 72
+    }
+   },
+   "e+u+u^c": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "e^c~(mirror)": 72
+    }
+   },
+   "d^c+u^c+u^c": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "e^c~(mirror)": 72
+    }
+   },
+   "d+d^c+nu": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 72,
+    "both": 72,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "nu^c~(mirror)": 72
+    }
+   },
+   "d^c+e+u": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 72,
+    "both": 72,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "nu^c~(mirror)": 72
+    }
+   },
+   "d^c+d^c+u^c": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 72,
+    "both": 72,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {
+     "nu^c~(mirror)": 72
+    }
+   },
+   "e+e^c+nu^c": {
+    "count": 24,
+    "colourless": 24,
+    "charge0": 24,
+    "both": 24,
+    "number_of_distinct_copies:count": {
+     "3": 24
+    },
+    "sum_kind": {
+     "nu~(mirror)": 24
+    }
+   },
+   "e^c+nu+nu^c": {
+    "count": 24,
+    "colourless": 24,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 24
+    },
+    "sum_kind": {
+     "e~(mirror)": 24
+    }
+   },
+   "e+nu+nu^c": {
+    "count": 24,
+    "colourless": 24,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 24
+    },
+    "sum_kind": {
+     "e^c~(mirror)": 24
+    }
+   },
+   "e+e^c+nu": {
+    "count": 24,
+    "colourless": 24,
+    "charge0": 24,
+    "both": 24,
+    "number_of_distinct_copies:count": {
+     "3": 24
+    },
+    "sum_kind": {
+     "nu^c~(mirror)": 24
+    }
+   }
+  }
+ },
+ "sum_square_4": {
+  "coarse_(n_sixteen_roots,n_mirror_roots,sum_kind)": {
+   "(0, 3, 'vector sq 4')": {
+    "count": 12480,
+    "colourless": 2112,
+    "charge0": 1896,
+    "both": 888
+   },
+   "(1, 2, 'vector sq 4')": {
+    "count": 34112,
+    "colourless": 5168,
+    "charge0": 5384,
+    "both": 2024
+   },
+   "(2, 1, 'vector sq 4')": {
+    "count": 34112,
+    "colourless": 5168,
+    "charge0": 5384,
+    "both": 2024
+   },
+   "(3, 0, 'vector sq 4')": {
+    "count": 12480,
+    "colourless": 2112,
+    "charge0": 1896,
+    "both": 888
+   }
+  },
+  "all_sixteen_triples_by_members": {
+   "d+u+u^c": {
+    "count": 684,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 540,
+     "3": 144
+    },
+    "sum_kind": {}
+   },
+   "d+d^c+u": {
+    "count": 684,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 540,
+     "3": 144
+    },
+    "sum_kind": {}
+   },
+   "d+d^c+u^c": {
+    "count": 684,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 540,
+     "3": 144
+    },
+    "sum_kind": {}
+   },
+   "d^c+u+u^c": {
+    "count": 684,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 540,
+     "3": 144
+    },
+    "sum_kind": {}
+   },
+   "d+d+u": {
+    "count": 324,
+    "colourless": 108,
+    "charge0": 324,
+    "both": 108,
+    "number_of_distinct_copies:count": {
+     "2": 108,
+     "3": 216
+    },
+    "sum_kind": {}
+   },
+   "d+u+u": {
+    "count": 324,
+    "colourless": 108,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108,
+     "3": 216
+    },
+    "sum_kind": {}
+   },
+   "d^c+u^c+u^c": {
+    "count": 324,
+    "colourless": 108,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108,
+     "3": 216
+    },
+    "sum_kind": {}
+   },
+   "d^c+d^c+u^c": {
+    "count": 324,
+    "colourless": 108,
+    "charge0": 324,
+    "both": 108,
+    "number_of_distinct_copies:count": {
+     "2": 108,
+     "3": 216
+    },
+    "sum_kind": {}
+   },
+   "d^c+nu^c+u^c": {
+    "count": 288,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 216,
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "d^c+e^c+u^c": {
+    "count": 288,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 216,
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "d+e+u": {
+    "count": 288,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 216,
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "d+nu+u": {
+    "count": 288,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 216,
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "d+d^c+nu^c": {
+    "count": 252,
+    "colourless": 108,
+    "charge0": 252,
+    "both": 108,
+    "number_of_distinct_copies:count": {
+     "2": 108,
+     "3": 144
+    },
+    "sum_kind": {}
+   },
+   "d+e^c+u^c": {
+    "count": 252,
+    "colourless": 108,
+    "charge0": 252,
+    "both": 108,
+    "number_of_distinct_copies:count": {
+     "2": 108,
+     "3": 144
+    },
+    "sum_kind": {}
+   },
+   "d^c+nu^c+u": {
+    "count": 252,
+    "colourless": 108,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108,
+     "3": 144
+    },
+    "sum_kind": {}
+   },
+   "e^c+u+u^c": {
+    "count": 252,
+    "colourless": 108,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108,
+     "3": 144
+    },
+    "sum_kind": {}
+   },
+   "d+nu+u^c": {
+    "count": 252,
+    "colourless": 108,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108,
+     "3": 144
+    },
+    "sum_kind": {}
+   },
+   "e+u+u^c": {
+    "count": 252,
+    "colourless": 108,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108,
+     "3": 144
+    },
+    "sum_kind": {}
+   },
+   "d+d^c+nu": {
+    "count": 252,
+    "colourless": 108,
+    "charge0": 252,
+    "both": 108,
+    "number_of_distinct_copies:count": {
+     "2": 108,
+     "3": 144
+    },
+    "sum_kind": {}
+   },
+   "d^c+e+u": {
+    "count": 252,
+    "colourless": 108,
+    "charge0": 252,
+    "both": 108,
+    "number_of_distinct_copies:count": {
+     "2": 108,
+     "3": 144
+    },
+    "sum_kind": {}
+   },
+   "d+d+u^c": {
+    "count": 180,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 180
+    },
+    "sum_kind": {}
+   },
+   "d+d+d^c": {
+    "count": 180,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 180
+    },
+    "sum_kind": {}
+   },
+   "d+u^c+u^c": {
+    "count": 180,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 180
+    },
+    "sum_kind": {}
+   },
+   "d+d^c+d^c": {
+    "count": 180,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 180
+    },
+    "sum_kind": {}
+   },
+   "u+u+u^c": {
+    "count": 180,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 180
+    },
+    "sum_kind": {}
+   },
+   "d^c+u+u": {
+    "count": 180,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 180
+    },
+    "sum_kind": {}
+   },
+   "u+u^c+u^c": {
+    "count": 180,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 180
+    },
+    "sum_kind": {}
+   },
+   "d^c+d^c+u": {
+    "count": 180,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 180
+    },
+    "sum_kind": {}
+   },
+   "e^c+u^c+u^c": {
+    "count": 144,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108,
+     "3": 36
+    },
+    "sum_kind": {}
+   },
+   "d^c+d^c+nu^c": {
+    "count": 144,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108,
+     "3": 36
+    },
+    "sum_kind": {}
+   },
+   "d+d+nu": {
+    "count": 144,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108,
+     "3": 36
+    },
+    "sum_kind": {}
+   },
+   "e+u+u": {
+    "count": 144,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108,
+     "3": 36
+    },
+    "sum_kind": {}
+   },
+   "d+nu^c+u": {
+    "count": 144,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 144
+    },
+    "sum_kind": {}
+   },
+   "d+e^c+u": {
+    "count": 144,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 144
+    },
+    "sum_kind": {}
+   },
+   "d^c+e+u^c": {
+    "count": 144,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 144
+    },
+    "sum_kind": {}
+   },
+   "d^c+nu+u^c": {
+    "count": 144,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 144
+    },
+    "sum_kind": {}
+   },
+   "d+nu+nu^c": {
+    "count": 108,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108
+    },
+    "sum_kind": {}
+   },
+   "e+nu^c+u": {
+    "count": 108,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108
+    },
+    "sum_kind": {}
+   },
+   "d+e^c+nu": {
+    "count": 108,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108
+    },
+    "sum_kind": {}
+   },
+   "e+e^c+u": {
+    "count": 108,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108
+    },
+    "sum_kind": {}
+   },
+   "d^c+e+nu^c": {
+    "count": 108,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108
+    },
+    "sum_kind": {}
+   },
+   "e+e^c+u^c": {
+    "count": 108,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108
+    },
+    "sum_kind": {}
+   },
+   "d^c+nu+nu^c": {
+    "count": 108,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108
+    },
+    "sum_kind": {}
+   },
+   "e^c+nu+u^c": {
+    "count": 108,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 108
+    },
+    "sum_kind": {}
+   },
+   "e^c+nu^c+u^c": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "d^c+e^c+nu^c": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "d+nu^c+u^c": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "d+d^c+e^c": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "d+e+nu^c": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "d+e+e^c": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "nu^c+u+u^c": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 72,
+    "both": 72,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "d^c+e^c+u": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "e+nu^c+u^c": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "d^c+e+e^c": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "nu+nu^c+u": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "e^c+nu+u": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "nu+nu^c+u^c": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "d^c+e^c+nu": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "d+e+u^c": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "d+d^c+e": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "d+e+nu": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "nu+u+u^c": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 72,
+    "both": 72,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "d^c+nu+u": {
+    "count": 72,
+    "colourless": 72,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "e+nu+u": {
+    "count": 72,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 72
+    },
+    "sum_kind": {}
+   },
+   "e+e^c+nu^c": {
+    "count": 36,
+    "colourless": 36,
+    "charge0": 36,
+    "both": 36,
+    "number_of_distinct_copies:count": {
+     "2": 36
+    },
+    "sum_kind": {}
+   },
+   "e^c+nu+nu^c": {
+    "count": 36,
+    "colourless": 36,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 36
+    },
+    "sum_kind": {}
+   },
+   "e+nu+nu^c": {
+    "count": 36,
+    "colourless": 36,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "2": 36
+    },
+    "sum_kind": {}
+   },
+   "e+e^c+nu": {
+    "count": 36,
+    "colourless": 36,
+    "charge0": 36,
+    "both": 36,
+    "number_of_distinct_copies:count": {
+     "2": 36
+    },
+    "sum_kind": {}
+   },
+   "d^c+nu^c+nu^c": {
+    "count": 36,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 36
+    },
+    "sum_kind": {}
+   },
+   "e^c+e^c+u^c": {
+    "count": 36,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 36
+    },
+    "sum_kind": {}
+   },
+   "e+e+u": {
+    "count": 36,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 36
+    },
+    "sum_kind": {}
+   },
+   "d+nu+nu": {
+    "count": 36,
+    "colourless": 0,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 36
+    },
+    "sum_kind": {}
+   },
+   "e+nu^c+nu^c": {
+    "count": 12,
+    "colourless": 12,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 12
+    },
+    "sum_kind": {}
+   },
+   "e+e^c+e^c": {
+    "count": 12,
+    "colourless": 12,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 12
+    },
+    "sum_kind": {}
+   },
+   "nu+nu^c+nu^c": {
+    "count": 12,
+    "colourless": 12,
+    "charge0": 12,
+    "both": 12,
+    "number_of_distinct_copies:count": {
+     "3": 12
+    },
+    "sum_kind": {}
+   },
+   "e^c+e^c+nu": {
+    "count": 12,
+    "colourless": 12,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 12
+    },
+    "sum_kind": {}
+   },
+   "e+e+nu^c": {
+    "count": 12,
+    "colourless": 12,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 12
+    },
+    "sum_kind": {}
+   },
+   "e+e+e^c": {
+    "count": 12,
+    "colourless": 12,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 12
+    },
+    "sum_kind": {}
+   },
+   "nu+nu+nu^c": {
+    "count": 12,
+    "colourless": 12,
+    "charge0": 12,
+    "both": 12,
+    "number_of_distinct_copies:count": {
+     "3": 12
+    },
+    "sum_kind": {}
+   },
+   "e^c+nu+nu": {
+    "count": 12,
+    "colourless": 12,
+    "charge0": 0,
+    "both": 0,
+    "number_of_distinct_copies:count": {
+     "3": 12
+    },
+    "sum_kind": {}
+   }
+  }
+ }
+}

@@ -1,0 +1,30 @@
+phi = +0.00 (gap 4 phi = +0.000 rad)
+   side y > c: packet's kind kept 0.98810, energy 0.57051 (law 0.57036); fits on 13 and 15 steps; speed before 0.7504 (law 0.7527)
+      turn in lattice terms -0.00022 rad; law and the face's two kept numbers -0.00000
+      angle to the shared y link, own lengths: before 1.57078, after 1.57100 (differ by +0.00022)
+      angle to the shared +x link after, towards it: +0.00020 (law -0.00268); thrown back 0.412%; weight in the window at the end 0.8538
+   side y < c: packet's kind kept 0.98810, energy 0.57051 (law 0.57036); fits on 13 and 15 steps; speed before 0.7504 (law 0.7527)
+      turn in lattice terms +0.00010 rad; law and the face's two kept numbers -0.00000
+      angle to the shared y link, own lengths: before 1.57087, after 1.57078 (differ by -0.00010)
+      angle to the shared +x link after, towards it: +0.00002 (law +0.00268); thrown back 0.412%; weight in the window at the end 0.8538
+   the two come together by +0.00022 rad (law +0.00000); the gap is +0.00000
+phi = +0.05 (gap 4 phi = +0.200 rad)
+   side y > c: packet's kind kept 0.98814, energy 0.56999 (law 0.56979); fits on 13 and 15 steps; speed before 0.7476 (law 0.7513)
+      turn in lattice terms -0.11793 rad; law and the face's two kept numbers -0.10073 (ratio 1.1708)
+      angle to the shared y link, own lengths: before 1.62163, after 1.64012 (differ by +0.01849)
+      angle to the shared +x link after, towards it: +0.11932 (law +0.09952); thrown back 0.405%; weight in the window at the end 0.8619
+   side y < c: packet's kind kept 0.98814, energy 0.56999 (law 0.56993); fits on 13 and 15 steps; speed before 0.7484 (law 0.7509)
+      turn in lattice terms +0.11753 rad; law and the face's two kept numbers +0.10071 (ratio 1.1670)
+      angle to the shared y link, own lengths: before 1.52003, after 1.50196 (differ by -0.01808)
+      angle to the shared +x link after, towards it: +0.11884 (law +0.10493); thrown back 0.406%; weight in the window at the end 0.8609
+   the two come together by +0.23817 rad (law +0.20445); the gap is +0.20000; ratio 1.1908
+phi = -0.05 (gap 4 phi = -0.200 rad)
+   side y > c: packet's kind kept 0.98814, energy 0.56999 (law 0.56993); fits on 13 and 15 steps; speed before 0.7483 (law 0.7509)
+      turn in lattice terms +0.10980 rad; law and the face's two kept numbers +0.10071 (ratio 1.0903)
+      angle to the shared y link, own lengths: before 1.51969, after 1.50941 (differ by -0.01028)
+      angle to the shared +x link after, towards it: -0.11139 (law -0.10493); thrown back 0.417%; weight in the window at the end 0.8483
+   side y < c: packet's kind kept 0.98814, energy 0.56999 (law 0.56979); fits on 13 and 15 steps; speed before 0.7475 (law 0.7513)
+      turn in lattice terms -0.10942 rad; law and the face's two kept numbers -0.10073 (ratio 1.0863)
+      angle to the shared y link, own lengths: before 1.62199, after 1.63189 (differ by +0.00990)
+      angle to the shared +x link after, towards it: -0.11109 (law -0.09952); thrown back 0.416%; weight in the window at the end 0.8492
+   the two come together by -0.22248 rad (law -0.20445); the gap is -0.20000; ratio 1.1124

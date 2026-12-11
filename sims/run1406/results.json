@@ -1,0 +1,1652 @@
+{
+ "classes_mod2_seen": 256,
+ "matter_is_the_odd_half_of_a_class_mod_2": {
+  "class kind": "even, not nought",
+  "a least member": [
+   -2,
+   -3,
+   -4,
+   -6,
+   -5,
+   -4,
+   -4,
+   -2
+  ],
+  "least half-square": 2
+ },
+ "pairing_formula_holds": true,
+ "two_body_split_holds": true,
+ "nets_by_level": {
+  "1": {
+   "classes": 1,
+   "nets of roots (half-square 1 mod L)": 1,
+   "formula L^7 prod(1 - 1/p^4)": 1,
+   "classes by half-square mod L": {
+    "0": 1
+   }
+  },
+  "2": {
+   "classes": 256,
+   "nets of roots (half-square 1 mod L)": 120,
+   "formula L^7 prod(1 - 1/p^4)": 120,
+   "classes by half-square mod L": {
+    "0": 136,
+    "1": 120
+   }
+  },
+  "3": {
+   "classes": 6561,
+   "nets of roots (half-square 1 mod L)": 2160,
+   "formula L^7 prod(1 - 1/p^4)": 2160,
+   "classes by half-square mod L": {
+    "0": 2241,
+    "1": 2160,
+    "2": 2160
+   }
+  },
+  "4": {
+   "classes": 65536,
+   "nets of roots (half-square 1 mod L)": 15360,
+   "formula L^7 prod(1 - 1/p^4)": 15360,
+   "classes by half-square mod L": {
+    "0": 17536,
+    "1": 15360,
+    "2": 17280,
+    "3": 15360
+   }
+  },
+  "5": {
+   "classes": 390625,
+   "nets of roots (half-square 1 mod L)": 78000,
+   "formula L^7 prod(1 - 1/p^4)": 78000,
+   "classes by half-square mod L": {
+    "0": 78625,
+    "1": 78000,
+    "2": 78000,
+    "3": 78000,
+    "4": 78000
+   }
+  },
+  "6": {
+   "classes": 1679616,
+   "nets of roots (half-square 1 mod L)": 259200,
+   "formula L^7 prod(1 - 1/p^4)": 259200,
+   "classes by half-square mod L": {
+    "0": 304776,
+    "1": 259200,
+    "2": 293760,
+    "3": 268920,
+    "4": 293760,
+    "5": 259200
+   }
+  },
+  "7": {
+   "classes": 5764801,
+   "nets of roots (half-square 1 mod L)": 823200,
+   "formula L^7 prod(1 - 1/p^4)": 823200,
+   "classes by half-square mod L": {
+    "0": 825601,
+    "1": 823200,
+    "2": 823200,
+    "3": 823200,
+    "4": 823200,
+    "5": 823200,
+    "6": 823200
+   }
+  }
+ },
+ "nets_formula_holds_1_to_7": true,
+ "nets_formula_8_to_12": {
+  "8": 1966080,
+  "9": 4723920,
+  "10": 9360000,
+  "11": 19485840,
+  "12": 33177600
+ },
+ "e8_counts_by_half_square_1_to_7": [
+  240,
+  2160,
+  6720,
+  17520,
+  30240,
+  60480,
+  82560
+ ],
+ "bowls": [
+  {
+   "level": 1,
+   "bottom of the bowl, frame over level": "-1",
+   "bottom in frames": "-1",
+   "half-squares allowed": "any",
+   "least frame": -1,
+   "things at the least frame": 1,
+   "half-square of the least tilt": "0",
+   "square of the least tilt": "0",
+   "roots at frames 0..4": [
+    240,
+    2160,
+    6720,
+    17520,
+    30240
+   ],
+   "frame over level at frames 0..4": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "half-square of the tilt at frames 0..4": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "nets": 1
+  },
+  {
+   "level": 2,
+   "bottom of the bowl, frame over level": "-1/4",
+   "bottom in frames": "-1/2",
+   "half-squares allowed": "1 mod 2",
+   "least frame": 0,
+   "things at the least frame": 240,
+   "half-square of the least tilt": "1/4",
+   "square of the least tilt": "1/2",
+   "roots at frames 0..4": [
+    240,
+    6720,
+    30240,
+    82560,
+    181680
+   ],
+   "frame over level at frames 0..4": [
+    "0",
+    "1/2",
+    "1",
+    "3/2",
+    "2"
+   ],
+   "half-square of the tilt at frames 0..4": [
+    "1/4",
+    "3/4",
+    "5/4",
+    "7/4",
+    "9/4"
+   ],
+   "nets": 120
+  },
+  {
+   "level": 3,
+   "bottom of the bowl, frame over level": "-1/9",
+   "bottom in frames": "-1/3",
+   "half-squares allowed": "1 mod 3",
+   "least frame": 0,
+   "things at the least frame": 240,
+   "half-square of the least tilt": "1/9",
+   "square of the least tilt": "2/9",
+   "roots at frames 0..4": [
+    240,
+    17520,
+    82560,
+    272160,
+    527520
+   ],
+   "frame over level at frames 0..4": [
+    "0",
+    "1/3",
+    "2/3",
+    "1",
+    "4/3"
+   ],
+   "half-square of the tilt at frames 0..4": [
+    "1/9",
+    "4/9",
+    "7/9",
+    "10/9",
+    "13/9"
+   ],
+   "nets": 2160
+  },
+  {
+   "level": 4,
+   "bottom of the bowl, frame over level": "-1/16",
+   "bottom in frames": "-1/4",
+   "half-squares allowed": "1 mod 4",
+   "least frame": 0,
+   "things at the least frame": 240,
+   "half-square of the least tilt": "1/16",
+   "square of the least tilt": "1/8",
+   "roots at frames 0..4": [
+    240,
+    30240,
+    181680,
+    527520,
+    1179360
+   ],
+   "frame over level at frames 0..4": [
+    "0",
+    "1/4",
+    "1/2",
+    "3/4",
+    "1"
+   ],
+   "half-square of the tilt at frames 0..4": [
+    "1/16",
+    "5/16",
+    "9/16",
+    "13/16",
+    "17/16"
+   ],
+   "nets": 15360
+  },
+  {
+   "level": 5,
+   "bottom of the bowl, frame over level": "-1/25",
+   "bottom in frames": "-1/5",
+   "half-squares allowed": "1 mod 5",
+   "least frame": 0,
+   "things at the least frame": 240,
+   "half-square of the least tilt": "1/25",
+   "square of the least tilt": "2/25",
+   "roots at frames 0..4": [
+    240,
+    60480,
+    319680,
+    1123440,
+    2311680
+   ],
+   "frame over level at frames 0..4": [
+    "0",
+    "1/5",
+    "2/5",
+    "3/5",
+    "4/5"
+   ],
+   "half-square of the tilt at frames 0..4": [
+    "1/25",
+    "6/25",
+    "11/25",
+    "16/25",
+    "21/25"
+   ],
+   "nets": 78000
+  },
+  {
+   "level": 6,
+   "bottom of the bowl, frame over level": "-1/36",
+   "bottom in frames": "-1/6",
+   "half-squares allowed": "1 mod 6",
+   "least frame": 0,
+   "things at the least frame": 240,
+   "half-square of the least tilt": "1/36",
+   "square of the least tilt": "1/18",
+   "roots at frames 0..4": [
+    240,
+    82560,
+    527520,
+    1646400,
+    3780240
+   ],
+   "frame over level at frames 0..4": [
+    "0",
+    "1/6",
+    "1/3",
+    "1/2",
+    "2/3"
+   ],
+   "half-square of the tilt at frames 0..4": [
+    "1/36",
+    "7/36",
+    "13/36",
+    "19/36",
+    "25/36"
+   ],
+   "nets": 259200
+  }
+ ],
+ "pairings_seen_from_the_lowest": {
+  "the nought place (level 1)": {
+   "roots of level 1": {
+    "largest pairing": 2,
+    "counts from the largest down (from E8 parts of half-square up to 7 only: whole for level 1, not for higher levels)": [
+     1,
+     240,
+     2160,
+     6720,
+     17520,
+     30240
+    ]
+   },
+   "roots of level 2": {
+    "largest pairing": 2,
+    "counts from the largest down (from E8 parts of half-square up to 7 only: whole for level 1, not for higher levels)": [
+     240,
+     6720,
+     30240,
+     82560,
+     0,
+     0
+    ]
+   },
+   "roots of level 3": {
+    "largest pairing": 3,
+    "counts from the largest down (from E8 parts of half-square up to 7 only: whole for level 1, not for higher levels)": [
+     240,
+     17520,
+     82560,
+     0,
+     0,
+     0
+    ]
+   },
+   "roots of level 4": {
+    "largest pairing": 4,
+    "counts from the largest down (from E8 parts of half-square up to 7 only: whole for level 1, not for higher levels)": [
+     240,
+     30240,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "a lowest level-two root": {
+   "roots of level 1": {
+    "largest pairing": 2,
+    "counts from the largest down (from E8 parts of half-square up to 7 only: whole for level 1, not for higher levels)": [
+     2,
+     56,
+     252,
+     688,
+     1514,
+     2664
+    ]
+   },
+   "roots of level 2": {
+    "largest pairing": 2,
+    "counts from the largest down (from E8 parts of half-square up to 7 only: whole for level 1, not for higher levels)": [
+     1,
+     112,
+     1008,
+     3136,
+     8303,
+     12600
+    ]
+   },
+   "roots of level 3": {
+    "largest pairing": 2,
+    "counts from the largest down (from E8 parts of half-square up to 7 only: whole for level 1, not for higher levels)": [
+     2,
+     688,
+     4270,
+     9632,
+     15751,
+     17696
+    ]
+   },
+   "roots of level 4": {
+    "largest pairing": 2,
+    "counts from the largest down (from E8 parts of half-square up to 7 only: whole for level 1, not for higher levels)": [
+     127,
+     1568,
+     4284,
+     5600,
+     7561,
+     5544
+    ]
+   }
+  },
+  "a lowest level-three root, first kind": {
+   "roots of level 1": {
+    "largest pairing": 3,
+    "counts from the largest down (from E8 parts of half-square up to 7 only: whole for level 1, not for higher levels)": [
+     1,
+     1,
+     56,
+     126,
+     182,
+     577
+    ]
+   },
+   "roots of level 2": {
+    "largest pairing": 2,
+    "counts from the largest down (from E8 parts of half-square up to 7 only: whole for level 1, not for higher levels)": [
+     1,
+     56,
+     182,
+     812,
+     1639,
+     3584
+    ]
+   },
+   "roots of level 3": {
+    "largest pairing": 2,
+    "counts from the largest down (from E8 parts of half-square up to 7 only: whole for level 1, not for higher levels)": [
+     1,
+     57,
+     702,
+     2184,
+     6105,
+     9702
+    ]
+   },
+   "roots of level 4": {
+    "largest pairing": 2,
+    "counts from the largest down (from E8 parts of half-square up to 7 only: whole for level 1, not for higher levels)": [
+     1,
+     182,
+     1638,
+     4214,
+     5545,
+     7560
+    ]
+   }
+  },
+  "a lowest level-three root, second kind": {
+   "roots of level 1": {
+    "largest pairing": 2,
+    "counts from the largest down (from E8 parts of half-square up to 7 only: whole for level 1, not for higher levels)": [
+     9,
+     36,
+     126,
+     252,
+     513,
+     756
+    ]
+   },
+   "roots of level 2": {
+    "largest pairing": 1,
+    "counts from the largest down (from E8 parts of half-square up to 7 only: whole for level 1, not for higher levels)": [
+     36,
+     252,
+     756,
+     1764,
+     3108,
+     4852
+    ]
+   },
+   "roots of level 3": {
+    "largest pairing": 2,
+    "counts from the largest down (from E8 parts of half-square up to 7 only: whole for level 1, not for higher levels)": [
+     1,
+     84,
+     632,
+     1540,
+     3256,
+     4228
+    ]
+   },
+   "roots of level 4": {
+    "largest pairing": 1,
+    "counts from the largest down (from E8 parts of half-square up to 7 only: whole for level 1, not for higher levels)": [
+     56,
+     336,
+     764,
+     1428,
+     1848,
+     2912
+    ]
+   }
+  }
+ },
+ "level_two_roots_seen_from_a_lowest_level_two_root (pairing: count)": {
+  "2": 1,
+  "1": 112,
+  "0": 1008,
+  "-1": 3136,
+  "-2": 8304,
+  "-3": 14112,
+  "-4": 28224,
+  "-5": 38528
+ },
+ "level_three_roots_seen_from_a_lowest_level_three_root (pairing: count)": {
+  "first kind": {
+   "2": 1,
+   "1": 57,
+   "0": 702,
+   "-1": 2184,
+   "-2": 6105,
+   "-3": 9828,
+   "-4": 19656,
+   "-5": 27384
+  },
+  "second kind": {
+   "2": 1,
+   "1": 84,
+   "0": 702,
+   "-1": 2184,
+   "-2": 5889,
+   "-3": 9828,
+   "-4": 19656,
+   "-5": 27924
+  }
+ },
+ "light_and_inside_by_frame": {
+  "level 2": [
+   {
+    "frame": 0,
+    "roots": 240,
+    "light": 1,
+    "of the light, twice a light vector of level one": 1,
+    "inside": 0
+   },
+   {
+    "frame": 1,
+    "roots": 6720,
+    "light": 2160,
+    "of the light, twice a light vector of level one": 0,
+    "inside": 241
+   },
+   {
+    "frame": 2,
+    "roots": 30240,
+    "light": 17520,
+    "of the light, twice a light vector of level one": 240,
+    "inside": 9121
+   },
+   {
+    "frame": 3,
+    "roots": 82560,
+    "light": 60480,
+    "of the light, twice a light vector of level one": 0,
+    "inside": 56881
+   },
+   {
+    "frame": 4,
+    "roots": 181680,
+    "light": 140400,
+    "of the light, twice a light vector of level one": 2160,
+    "inside": 199921
+   }
+  ],
+  "level 3": [
+   {
+    "frame": 0,
+    "roots": 240,
+    "light": 1,
+    "of the light, three times a light vector of level one": 1,
+    "inside": 0
+   },
+   {
+    "frame": 1,
+    "roots": 17520,
+    "light": 6720,
+    "of the light, three times a light vector of level one": 0,
+    "inside": 2401
+   },
+   {
+    "frame": 2,
+    "roots": 82560,
+    "light": 60480,
+    "of the light, three times a light vector of level one": 0,
+    "inside": 56881
+   },
+   {
+    "frame": 3,
+    "roots": 272160,
+    "light": 181680,
+    "of the light, three times a light vector of level one": 240,
+    "inside": 340321
+   },
+   {
+    "frame": 4,
+    "roots": 527520,
+    "light": 490560,
+    "of the light, three times a light vector of level one": 0,
+    "inside": 1113841
+   }
+  ]
+ },
+ "level_two": {
+  "classes_mod2": {
+   "nought": {
+    "classes": 1,
+    "members_by_half_square_0_to_7": [
+     [
+      1,
+      0,
+      0,
+      0,
+      240,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "a root with its opposite": {
+    "classes": 120,
+    "members_by_half_square_0_to_7": [
+     [
+      0,
+      2,
+      0,
+      56,
+      0,
+      252,
+      0,
+      688
+     ]
+    ]
+   },
+   "even, not nought": {
+    "classes": 135,
+    "members_by_half_square_0_to_7": [
+     [
+      0,
+      0,
+      16,
+      0,
+      128,
+      0,
+      448,
+      0
+     ]
+    ]
+   }
+  },
+  "one_net_counts_by_frame": {
+   "0": 2,
+   "1": 56,
+   "2": 252,
+   "3": 688
+  },
+  "pairings_inside_one_net": {
+   "2": 998,
+   "-2": 70478,
+   "-6": 250272,
+   "-10": 301784,
+   "-14": 246540,
+   "-18": 102060,
+   "-22": 23184,
+   "-26": 688
+  },
+  "from_lowest_root_inside_its_net": {
+   "0": {
+    "2": 1,
+    "-2": 1
+   },
+   "1": {
+    "-2": 56
+   },
+   "2": {
+    "-2": 126,
+    "-6": 126
+   },
+   "3": {
+    "-2": 56,
+    "-6": 576,
+    "-10": 56
+   }
+  },
+  "net_neighbours_of_lowest_within_frames_0_3": 239,
+  "net_neighbours_differ_by_twice_a_root": true,
+  "lowest_two_pair_to": -2,
+  "half_square_3_as_two_roots_ordered_ways": {
+   "2": 400
+  },
+  "their_pairing": {
+   "1": 800
+  },
+  "frame_one_ring_is_root_plus_twice_a_neighbour": true,
+  "one_chi_against_the_120": {
+   "itself (pairing 2)": 1,
+   "pairing plus or minus one": 56,
+   "at right angles": 63
+  },
+  "pairings_between_two_nets_frames_0_1 (58 x 58)": {
+   "their chi pair to plus or minus one": {
+    "1": 60,
+    "-1": 652,
+    "-3": 1080,
+    "-5": 976,
+    "-7": 542,
+    "-9": 54
+   },
+   "their chi at right angles": {
+    "0": 292,
+    "-2": 896,
+    "-4": 1168,
+    "-6": 768,
+    "-8": 240
+   }
+  },
+  "joined_by_stack_roots": {
+   "lowest (frame 0)": {
+    "stack roots leading to a level-two root": 112,
+    "nets reached": 56,
+    "roots reached in each": [
+     2
+    ],
+    "own net reached": false
+   },
+   "a frame-1 root": {
+    "stack roots leading to a level-two root": 112,
+    "nets reached": 56,
+    "roots reached in each": [
+     2
+    ],
+    "own net reached": false
+   },
+   "a frame-2 root": {
+    "stack roots leading to a level-two root": 112,
+    "nets reached": 56,
+    "roots reached in each": [
+     2
+    ],
+    "own net reached": false
+   }
+  },
+  "triangles_of_three_nets": 1120,
+  "nets_by_name": [
+   {
+    "chi": "colour carrier (one of colour's eight)",
+    "kind": "colour's six",
+    "lowest two": [
+     "colour carrier (one of colour's eight)",
+     "colour carrier (one of colour's eight)"
+    ],
+    "the 56 at frame one, by kind of the root added twice": {
+     "colour's six": 2,
+     "slab 4": 4,
+     "slab 5": 6,
+     "mirrors of the three copies": 12,
+     "the three copies": 12,
+     "triplets of the tens": 12,
+     "the fourth copy": 4,
+     "mirror of the fourth copy": 4
+    },
+    "joined nets (56), by kind of their chi": {
+     "(\"colour's six\",)": 2,
+     "('slab 4',)": 4,
+     "('slab 5',)": 6,
+     "('mirrors of the three copies', 'the three copies')": 24,
+     "('triplets of the tens',)": 12,
+     "('mirror of the fourth copy', 'the fourth copy')": 8
+    },
+    "nets at right angles (63), by kind": {
+     "('the weak pair',)": 1,
+     "('slab 4',)": 2,
+     "('slab 5',)": 4,
+     "('mirrors of the three copies', 'the three copies')": 24,
+     "('carriers between copies',)": 6,
+     "('triplets of the tens',)": 6,
+     "('Higgs-shaped',)": 12,
+     "('mirror of the fourth copy', 'the fourth copy')": 8
+    }
+   },
+   {
+    "chi": "weak carrier (one of weak's three)",
+    "kind": "the weak pair",
+    "lowest two": [
+     "weak carrier (one of weak's three)",
+     "weak carrier (one of weak's three)"
+    ],
+    "the 56 at frame one, by kind of the root added twice": {
+     "slab 4": 6,
+     "slab 5": 6,
+     "mirrors of the three copies": 12,
+     "the three copies": 12,
+     "Higgs-shaped": 12,
+     "the fourth copy": 4,
+     "mirror of the fourth copy": 4
+    },
+    "joined nets (56), by kind of their chi": {
+     "('slab 4',)": 6,
+     "('slab 5',)": 6,
+     "('mirrors of the three copies', 'the three copies')": 24,
+     "('Higgs-shaped',)": 12,
+     "('mirror of the fourth copy', 'the fourth copy')": 8
+    },
+    "nets at right angles (63), by kind": {
+     "(\"colour's six\",)": 3,
+     "('slab 5',)": 4,
+     "('mirrors of the three copies', 'the three copies')": 24,
+     "('carriers between copies',)": 6,
+     "('triplets of the tens',)": 18,
+     "('mirror of the fourth copy', 'the fourth copy')": 8
+    }
+   },
+   {
+    "chi": "one of the twelve that would turn a quark into a lepton",
+    "kind": "slab 4",
+    "lowest two": [
+     "one of the twelve that would turn a quark into a lepton",
+     "one of the twelve that would turn a quark into a lepton"
+    ],
+    "the 56 at frame one, by kind of the root added twice": {
+     "colour's six": 2,
+     "the weak pair": 1,
+     "slab 4": 3,
+     "slab 5": 6,
+     "mirrors of the three copies": 12,
+     "the three copies": 12,
+     "Higgs-shaped": 6,
+     "triplets of the tens": 6,
+     "the fourth copy": 4,
+     "mirror of the fourth copy": 4
+    },
+    "joined nets (56), by kind of their chi": {
+     "(\"colour's six\",)": 2,
+     "('the weak pair',)": 1,
+     "('slab 4',)": 3,
+     "('slab 5',)": 6,
+     "('mirrors of the three copies', 'the three copies')": 24,
+     "('Higgs-shaped',)": 6,
+     "('triplets of the tens',)": 6,
+     "('mirror of the fourth copy', 'the fourth copy')": 8
+    },
+    "nets at right angles (63), by kind": {
+     "(\"colour's six\",)": 1,
+     "('slab 4',)": 2,
+     "('slab 5',)": 4,
+     "('mirrors of the three copies', 'the three copies')": 24,
+     "('carriers between copies',)": 6,
+     "('triplets of the tens',)": 12,
+     "('Higgs-shaped',)": 6,
+     "('mirror of the fourth copy', 'the fourth copy')": 8
+    }
+   },
+   {
+    "chi": "in a matter-like set of slab 5 that belongs to no copy: shape (3,1)_{2/3}, third colour",
+    "kind": "slab 5",
+    "lowest two": [
+     "in a matter-like set of slab 5 that belongs to no copy: shape (3,1)_{2/3}, third colour",
+     "in a matter-like set of slab 5 that belongs to no copy: shape (3bar,1)_{-2/3}, third anticolour"
+    ],
+    "the 56 at frame one, by kind of the root added twice": {
+     "colour's six": 2,
+     "slab 4": 4,
+     "slab 5": 6,
+     "mirrors of the three copies": 12,
+     "the three copies": 12,
+     "triplets of the tens": 12,
+     "the fourth copy": 4,
+     "mirror of the fourth copy": 4
+    },
+    "joined nets (56), by kind of their chi": {
+     "(\"colour's six\",)": 2,
+     "('slab 4',)": 4,
+     "('slab 5',)": 6,
+     "('mirrors of the three copies', 'the three copies')": 24,
+     "('triplets of the tens',)": 12,
+     "('mirror of the fourth copy', 'the fourth copy')": 8
+    },
+    "nets at right angles (63), by kind": {
+     "(\"colour's six\",)": 1,
+     "('the weak pair',)": 1,
+     "('slab 4',)": 2,
+     "('slab 5',)": 3,
+     "('mirrors of the three copies', 'the three copies')": 24,
+     "('carriers between copies',)": 6,
+     "('triplets of the tens',)": 6,
+     "('Higgs-shaped',)": 12,
+     "('mirror of the fourth copy', 'the fourth copy')": 8
+    }
+   },
+   {
+    "chi": "neutrino turned over, of the mirror of the copy arriving at slab 6",
+    "kind": "mirrors of the three copies",
+    "lowest two": [
+     "neutrino turned over, of the mirror of the copy arriving at slab 6",
+     "neutrino, of the copy arriving at slab 6"
+    ],
+    "the 56 at frame one, by kind of the root added twice": {
+     "the weak pair": 1,
+     "slab 4": 3,
+     "slab 5": 6,
+     "the three copies": 12,
+     "mirrors of the three copies": 10,
+     "carriers between copies": 3,
+     "Higgs-shaped": 6,
+     "triplets of the tens": 9,
+     "the fourth copy": 1,
+     "mirror of the fourth copy": 5
+    },
+    "joined nets (56), by kind of their chi": {
+     "('the weak pair',)": 1,
+     "('slab 4',)": 3,
+     "('slab 5',)": 6,
+     "('mirrors of the three copies', 'the three copies')": 22,
+     "('carriers between copies',)": 3,
+     "('Higgs-shaped',)": 6,
+     "('triplets of the tens',)": 9,
+     "('mirror of the fourth copy', 'the fourth copy')": 6
+    },
+    "nets at right angles (63), by kind": {
+     "(\"colour's six\",)": 3,
+     "('slab 4',)": 3,
+     "('slab 5',)": 4,
+     "('mirrors of the three copies', 'the three copies')": 25,
+     "('triplets of the tens',)": 9,
+     "('Higgs-shaped',)": 6,
+     "('carriers between copies',)": 3,
+     "('mirror of the fourth copy', 'the fourth copy')": 10
+    }
+   },
+   {
+    "chi": "neutrino's conjugate, of the copy arriving at slab 6",
+    "kind": "the three copies",
+    "lowest two": [
+     "neutrino's conjugate, of the copy arriving at slab 6",
+     "neutrino's conjugate turned over, of the mirror of the copy arriving at slab 6"
+    ],
+    "the 56 at frame one, by kind of the root added twice": {
+     "slab 5": 10,
+     "mirrors of the three copies": 12,
+     "Higgs-shaped": 6,
+     "triplets of the tens": 9,
+     "carriers between copies": 3,
+     "the three copies": 10,
+     "the fourth copy": 5,
+     "mirror of the fourth copy": 1
+    },
+    "joined nets (56), by kind of their chi": {
+     "('slab 5',)": 10,
+     "('mirrors of the three copies', 'the three copies')": 22,
+     "('Higgs-shaped',)": 6,
+     "('triplets of the tens',)": 9,
+     "('carriers between copies',)": 3,
+     "('mirror of the fourth copy', 'the fourth copy')": 6
+    },
+    "nets at right angles (63), by kind": {
+     "(\"colour's six\",)": 3,
+     "('the weak pair',)": 1,
+     "('slab 4',)": 6,
+     "('mirrors of the three copies', 'the three copies')": 25,
+     "('Higgs-shaped',)": 6,
+     "('triplets of the tens',)": 9,
+     "('carriers between copies',)": 3,
+     "('mirror of the fourth copy', 'the fourth copy')": 10
+    }
+   },
+   {
+    "chi": "in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour",
+    "kind": "triplets of the tens",
+    "lowest two": [
+     "in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour",
+     "in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour"
+    ],
+    "the 56 at frame one, by kind of the root added twice": {
+     "colour's six": 2,
+     "slab 4": 2,
+     "slab 5": 4,
+     "the three copies": 16,
+     "triplets of the tens": 8,
+     "Higgs-shaped": 4,
+     "mirrors of the three copies": 8,
+     "carriers between copies": 4,
+     "mirror of the fourth copy": 8
+    },
+    "joined nets (56), by kind of their chi": {
+     "(\"colour's six\",)": 2,
+     "('slab 4',)": 2,
+     "('slab 5',)": 4,
+     "('mirrors of the three copies', 'the three copies')": 24,
+     "('triplets of the tens',)": 8,
+     "('Higgs-shaped',)": 4,
+     "('carriers between copies',)": 4,
+     "('mirror of the fourth copy', 'the fourth copy')": 8
+    },
+    "nets at right angles (63), by kind": {
+     "('the weak pair',)": 1,
+     "(\"colour's six\",)": 1,
+     "('slab 4',)": 4,
+     "('slab 5',)": 6,
+     "('mirrors of the three copies', 'the three copies')": 24,
+     "('carriers between copies',)": 2,
+     "('triplets of the tens',)": 9,
+     "('Higgs-shaped',)": 8,
+     "('mirror of the fourth copy', 'the fourth copy')": 8
+    }
+   },
+   {
+    "chi": "in a weak pair with hypercharge minus a half, outside the copies",
+    "kind": "Higgs-shaped",
+    "lowest two": [
+     "in a weak pair with hypercharge minus a half, outside the copies",
+     "in a weak pair with hypercharge plus a half, outside the copies"
+    ],
+    "the 56 at frame one, by kind of the root added twice": {
+     "the weak pair": 1,
+     "slab 4": 3,
+     "slab 5": 4,
+     "the three copies": 16,
+     "triplets of the tens": 6,
+     "Higgs-shaped": 6,
+     "mirrors of the three copies": 8,
+     "carriers between copies": 4,
+     "mirror of the fourth copy": 8
+    },
+    "joined nets (56), by kind of their chi": {
+     "('the weak pair',)": 1,
+     "('slab 4',)": 3,
+     "('slab 5',)": 4,
+     "('mirrors of the three copies', 'the three copies')": 24,
+     "('triplets of the tens',)": 6,
+     "('Higgs-shaped',)": 6,
+     "('carriers between copies',)": 4,
+     "('mirror of the fourth copy', 'the fourth copy')": 8
+    },
+    "nets at right angles (63), by kind": {
+     "(\"colour's six\",)": 3,
+     "('slab 4',)": 3,
+     "('slab 5',)": 6,
+     "('mirrors of the three copies', 'the three copies')": 24,
+     "('carriers between copies',)": 2,
+     "('Higgs-shaped',)": 5,
+     "('triplets of the tens',)": 12,
+     "('mirror of the fourth copy', 'the fourth copy')": 8
+    }
+   },
+   {
+    "chi": "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (1, 0, 0))",
+    "kind": "carriers between copies",
+    "lowest two": [
+     "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (1, 0, 0))",
+     "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (1, 1, 0))"
+    ],
+    "the 56 at frame one, by kind of the root added twice": {
+     "mirrors of the three copies": 16,
+     "the three copies": 16,
+     "carriers between copies": 4,
+     "triplets of the tens": 12,
+     "Higgs-shaped": 8
+    },
+    "joined nets (56), by kind of their chi": {
+     "('mirrors of the three copies', 'the three copies')": 32,
+     "('carriers between copies',)": 4,
+     "('triplets of the tens',)": 12,
+     "('Higgs-shaped',)": 8
+    },
+    "nets at right angles (63), by kind": {
+     "(\"colour's six\",)": 3,
+     "('the weak pair',)": 1,
+     "('slab 4',)": 6,
+     "('slab 5',)": 10,
+     "('triplets of the tens',)": 6,
+     "('Higgs-shaped',)": 4,
+     "('mirrors of the three copies', 'the three copies')": 16,
+     "('mirror of the fourth copy', 'the fourth copy')": 16,
+     "('carriers between copies',)": 1
+    }
+   },
+   {
+    "chi": "neutrino's conjugate, of the copy arriving at slab 8",
+    "kind": "the fourth copy",
+    "lowest two": [
+     "neutrino's conjugate, of the copy arriving at slab 8",
+     "neutrino's conjugate turned over, of the mirror of the copy arriving at slab 8"
+    ],
+    "the 56 at frame one, by kind of the root added twice": {
+     "slab 5": 10,
+     "mirrors of the three copies": 3,
+     "the three copies": 15,
+     "Higgs-shaped": 6,
+     "triplets of the tens": 9,
+     "mirror of the fourth copy": 10,
+     "carriers between copies": 3
+    },
+    "joined nets (56), by kind of their chi": {
+     "('slab 5',)": 10,
+     "('mirrors of the three copies', 'the three copies')": 18,
+     "('Higgs-shaped',)": 6,
+     "('triplets of the tens',)": 9,
+     "('mirror of the fourth copy', 'the fourth copy')": 10,
+     "('carriers between copies',)": 3
+    },
+    "nets at right angles (63), by kind": {
+     "(\"colour's six\",)": 3,
+     "('the weak pair',)": 1,
+     "('slab 4',)": 6,
+     "('mirrors of the three copies', 'the three copies')": 30,
+     "('carriers between copies',)": 3,
+     "('triplets of the tens',)": 9,
+     "('Higgs-shaped',)": 6,
+     "('mirror of the fourth copy', 'the fourth copy')": 5
+    }
+   },
+   {
+    "chi": "neutrino turned over, of the mirror of the copy arriving at slab 8",
+    "kind": "mirror of the fourth copy",
+    "lowest two": [
+     "neutrino turned over, of the mirror of the copy arriving at slab 8",
+     "neutrino, of the copy arriving at slab 8"
+    ],
+    "the 56 at frame one, by kind of the root added twice": {
+     "the weak pair": 1,
+     "slab 4": 3,
+     "slab 5": 6,
+     "mirrors of the three copies": 15,
+     "the three copies": 3,
+     "Higgs-shaped": 6,
+     "triplets of the tens": 9,
+     "carriers between copies": 3,
+     "the fourth copy": 10
+    },
+    "joined nets (56), by kind of their chi": {
+     "('the weak pair',)": 1,
+     "('slab 4',)": 3,
+     "('slab 5',)": 6,
+     "('mirrors of the three copies', 'the three copies')": 18,
+     "('Higgs-shaped',)": 6,
+     "('triplets of the tens',)": 9,
+     "('carriers between copies',)": 3,
+     "('mirror of the fourth copy', 'the fourth copy')": 10
+    },
+    "nets at right angles (63), by kind": {
+     "(\"colour's six\",)": 3,
+     "('slab 4',)": 3,
+     "('slab 5',)": 4,
+     "('mirrors of the three copies', 'the three copies')": 30,
+     "('carriers between copies',)": 3,
+     "('Higgs-shaped',)": 6,
+     "('triplets of the tens',)": 9,
+     "('mirror of the fourth copy', 'the fourth copy')": 5
+    }
+   },
+   {
+    "chi": "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 1, 1))",
+    "kind": "carriers between copies",
+    "lowest two": [
+     "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 1, 1))",
+     "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 1) onto (-3, -2, -1))"
+    ],
+    "the 56 at frame one, by kind of the root added twice": {
+     "carriers between copies": 4,
+     "the fourth copy": 16,
+     "triplets of the tens": 12,
+     "Higgs-shaped": 8,
+     "mirrors of the three copies": 16
+    },
+    "joined nets (56), by kind of their chi": {
+     "('carriers between copies',)": 4,
+     "('mirror of the fourth copy', 'the fourth copy')": 16,
+     "('triplets of the tens',)": 12,
+     "('Higgs-shaped',)": 8,
+     "('mirrors of the three copies', 'the three copies')": 16
+    },
+    "nets at right angles (63), by kind": {
+     "(\"colour's six\",)": 3,
+     "('the weak pair',)": 1,
+     "('slab 4',)": 6,
+     "('slab 5',)": 10,
+     "('mirrors of the three copies', 'the three copies')": 32,
+     "('carriers between copies',)": 1,
+     "('triplets of the tens',)": 6,
+     "('Higgs-shaped',)": 4
+    }
+   }
+  ],
+  "the_120_nets_by_kind_of_chi": {
+   "('carriers between copies',)": 6,
+   "('mirrors of the three copies', 'the three copies')": 48,
+   "('slab 5',)": 10,
+   "('slab 4',)": 6,
+   "('mirror of the fourth copy', 'the fourth copy')": 16,
+   "(\"colour's six\",)": 3,
+   "('triplets of the tens',)": 18,
+   "('the weak pair',)": 1,
+   "('Higgs-shaped',)": 12
+  },
+  "roots_split_by_class_mod2 (odd count)": {
+   "nought": {
+    "0": 1
+   },
+   "a root with its opposite": {
+    "112": 120
+   },
+   "even, not nought": {
+    "128": 135
+   }
+  },
+  "classes_mod2_that_cut_whole_kinds": [
+   {
+    "class kind": "even, not nought",
+    "least member half-square": 2,
+    "odd half is exactly these kinds": [
+     "mirror of the fourth copy",
+     "mirrors of the three copies",
+     "the fourth copy",
+     "the three copies"
+    ],
+    "odd": 128
+   }
+  ],
+  "two_places_taken_together": [
+   {
+    "vector": "root, frame 0",
+    "square": 2,
+    "q": 0,
+    "squared distance of the two places": 6,
+    "ordered ways": 56,
+    "pairs": 28,
+    "class members of half-square q+3": 56,
+    "pairs by frames of the two places": {
+     "(0, 0)": 28
+    }
+   },
+   {
+    "vector": "root, frame 1",
+    "square": 2,
+    "q": 0,
+    "squared distance of the two places": 6,
+    "ordered ways": 56,
+    "pairs": 28,
+    "class members of half-square q+3": 56,
+    "pairs by frames of the two places": {
+     "(-1, 2)": 1,
+     "(0, 1)": 27
+    }
+   },
+   {
+    "vector": "root, frame 2",
+    "square": 2,
+    "q": 0,
+    "squared distance of the two places": 6,
+    "ordered ways": 56,
+    "pairs": 28,
+    "class members of half-square q+3": 56,
+    "pairs by frames of the two places": {
+     "(0, 2)": 12,
+     "(1, 1)": 16
+    }
+   },
+   {
+    "vector": "root, frame 3",
+    "square": 2,
+    "q": 0,
+    "squared distance of the two places": 6,
+    "ordered ways": 56,
+    "pairs": 28,
+    "class members of half-square q+3": 56,
+    "pairs by frames of the two places": {
+     "(0, 3)": 1,
+     "(1, 2)": 27
+    }
+   },
+   {
+    "vector": "beside, square 6: (root, 2, -1)",
+    "square": 6,
+    "q": -2,
+    "squared distance of the two places": 2,
+    "ordered ways": 2,
+    "pairs": 1,
+    "class members of half-square q+3": 2,
+    "pairs by frames of the two places": {
+     "(-1, 0)": 1
+    }
+   },
+   {
+    "vector": "beside, square 4: (half-square 2, 2, 0)",
+    "square": 4,
+    "q": -1,
+    "squared distance of the two places": 4,
+    "ordered ways": 16,
+    "pairs": 8,
+    "class members of half-square q+3": 16,
+    "pairs by frames of the two places": {
+     "(-1, 1)": 1,
+     "(0, 0)": 7
+    }
+   },
+   {
+    "vector": "beside, square 8: twice a place (0,2,-2)",
+    "square": 8,
+    "q": -3,
+    "squared distance of the two places": 0,
+    "ordered ways": 1,
+    "pairs": 1,
+    "class members of half-square q+3": 1,
+    "pairs by frames of the two places": {
+     "(-1, -1)": 1
+    }
+   },
+   {
+    "vector": "light: (0,2,0), twice the level step",
+    "square": 0,
+    "q": 1,
+    "squared distance of the two places": 8,
+    "ordered ways": 240,
+    "pairs": 120,
+    "class members of half-square q+3": 240,
+    "pairs by frames of the two places": {
+     "(0, 0)": 120
+    }
+   },
+   {
+    "vector": "light: (half-square 2, 2, 1)",
+    "square": 0,
+    "q": 1,
+    "squared distance of the two places": 8,
+    "ordered ways": 128,
+    "pairs": 64,
+    "class members of half-square q+3": 128,
+    "pairs by frames of the two places": {
+     "(0, 1)": 64
+    }
+   },
+   {
+    "vector": "light: (half-square 4 not doubled, 2, 2)",
+    "square": 0,
+    "q": 1,
+    "squared distance of the two places": 8,
+    "ordered ways": 128,
+    "pairs": 64,
+    "class members of half-square q+3": 128,
+    "pairs by frames of the two places": {
+     "(-1, 3)": 1,
+     "(0, 2)": 28,
+     "(1, 1)": 35
+    }
+   },
+   {
+    "vector": "light: (twice a root, 2, 2), twice a light vector of level one",
+    "square": 0,
+    "q": 1,
+    "squared distance of the two places": 8,
+    "ordered ways": 240,
+    "pairs": 120,
+    "class members of half-square q+3": 240,
+    "pairs by frames of the two places": {
+     "(-1, 3)": 1,
+     "(0, 2)": 56,
+     "(1, 1)": 63
+    }
+   },
+   {
+    "vector": "inside, square -2: (root, 2, 1)",
+    "square": -2,
+    "q": 2,
+    "squared distance of the two places": 10,
+    "ordered ways": 252,
+    "pairs": 126,
+    "class members of half-square q+3": 252,
+    "pairs by frames of the two places": {
+     "(0, 1)": 126
+    }
+   },
+   {
+    "vector": "inside, square -4: (half-square 2, 2, 2)",
+    "square": -4,
+    "q": 3,
+    "squared distance of the two places": 12,
+    "ordered ways": 448,
+    "pairs": 224,
+    "class members of half-square q+3": 448,
+    "pairs by frames of the two places": {
+     "(0, 2)": 84,
+     "(1, 1)": 140
+    }
+   },
+   {
+    "vector": "inside, square -8: (0,2,2)",
+    "square": -8,
+    "q": 5,
+    "squared distance of the two places": 16,
+    "ordered ways": 2160,
+    "pairs": 1080,
+    "class members of half-square q+3": null,
+    "pairs by frames of the two places": {
+     "(1, 1)": 1080
+    }
+   }
+  ],
+  "matter_class_sixteen_least_pairings": {
+   "-4": 16,
+   "0": 224,
+   "4": 16
+  },
+  "one_of_the_sixteen_as_two_roots_at_right_angles (ordered, by kinds)": {
+   "('carriers between copies', 'carriers between copies')": 4,
+   "('triplets of the tens', 'triplets of the tens')": 6,
+   "('Higgs-shaped', 'Higgs-shaped')": 4
+  },
+  "every_even_class_least_sixteen_are_eight_axes_at_right_angles": true
+ },
+ "level_three": {
+  "classes_mod3_seen": 6561,
+  "classes_mod3_by (half-square mod 3, least half-square, how many least)": {
+   "(0, 0, 1)": {
+    "classes": 1,
+    "members by half-square 0..7": [
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "(0, 3, 3)": {
+    "classes": 2240,
+    "members by half-square 0..7": [
+     [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      27,
+      0
+     ]
+    ]
+   },
+   "(1, 1, 1)": {
+    "classes": 240,
+    "members by half-square 0..7": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      56
+     ]
+    ]
+   },
+   "(1, 4, 9)": {
+    "classes": 1920,
+    "members by half-square 0..7": [
+     [
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      36
+     ]
+    ]
+   },
+   "(2, 2, 1)": {
+    "classes": 2160,
+    "members by half-square 0..7": [
+     [
+      0,
+      0,
+      1,
+      0,
+      0,
+      14,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "each class of half-square 2 mod 3 holds exactly one vector of half-square 2": true,
+  "second_kind": {
+   "nets": 1920,
+   "the nine add to nought, square 8 each, pair to -1 with each other": true,
+   "the 72 differences are three times a root": true,
+   "different sets of 72 roots": 960,
+   "roots in each set": [
+    72
+   ]
+  },
+  "roots_split_by_pairing_mod3": {
+   "first kind (net of a root)": {
+    "0": 126,
+    "1": 57,
+    "2": 57
+   },
+   "second kind (net of a nine)": {
+    "0": 72,
+    "1": 84,
+    "2": 84
+   }
+  },
+  "second_kind_split_by_kind (pairing 0, 1, 2 mod 3)": {
+   "0": {
+    "colour's six": 6,
+    "the weak pair": 2,
+    "slab 5": 6,
+    "mirrors of the three copies": 12,
+    "the three copies": 12,
+    "Higgs-shaped": 12,
+    "carriers between copies": 6,
+    "the fourth copy": 8,
+    "mirror of the fourth copy": 8
+   },
+   "1": {
+    "slab 4": 6,
+    "slab 5": 7,
+    "mirrors of the three copies": 24,
+    "the three copies": 12,
+    "Higgs-shaped": 6,
+    "triplets of the tens": 18,
+    "carriers between copies": 3,
+    "the fourth copy": 4,
+    "mirror of the fourth copy": 4
+   },
+   "2": {
+    "slab 4": 6,
+    "slab 5": 7,
+    "mirrors of the three copies": 12,
+    "the three copies": 24,
+    "triplets of the tens": 18,
+    "Higgs-shaped": 6,
+    "the fourth copy": 4,
+    "mirror of the fourth copy": 4,
+    "carriers between copies": 3
+   }
+  },
+  "classes_mod3_that_cut_whole_kinds": [],
+  "net_counts_by_frame (half-square 1, 4, 7)": {
+   "first kind": [
+    1,
+    1,
+    56
+   ],
+   "second kind": [
+    0,
+    9,
+    36
+   ]
+  },
+  "first_kind_frame_one_member_is_minus_twice_the_root": true,
+  "pairings_inside_one_net_frames_0_2": {
+   "first kind": {
+    "2": 58,
+    "-7": 1738,
+    "-16": 1512,
+    "-25": 56
+   },
+   "second kind": {
+    "2": 45,
+    "-7": 1080,
+    "-16": 900
+   }
+  },
+  "root_as_place_plus_level_two_root": [
+   {
+    "root": "first kind, frame 0: (a root, 3, 0)",
+    "ways": 56,
+    "by (frame of the place, frame of the level-two root)": {
+     "(0, 0)": 56
+    }
+   },
+   {
+    "root": "first kind, frame 1: (minus twice the root, 3, 1)",
+    "ways": 56,
+    "by (frame of the place, frame of the level-two root)": {
+     "(0, 1)": 56
+    }
+   },
+   {
+    "root": "first kind, frame 2",
+    "ways": 56,
+    "by (frame of the place, frame of the level-two root)": {
+     "(-1, 3)": 1,
+     "(0, 2)": 27,
+     "(1, 1)": 27,
+     "(2, 0)": 1
+    }
+   },
+   {
+    "root": "second kind, frame 1: one of the nine",
+    "ways": 36,
+    "by (frame of the place, frame of the level-two root)": {
+     "(0, 1)": 28,
+     "(1, 0)": 8
+    }
+   },
+   {
+    "root": "second kind, frame 2",
+    "ways": 36,
+    "by (frame of the place, frame of the level-two root)": {
+     "(-1, 3)": 1,
+     "(0, 2)": 14,
+     "(1, 1)": 21
+    }
+   }
+  ],
+  "a_least_member_of_the_second_kind_pairs_with_the_240_roots": {
+   "-3": 8,
+   "-2": 28,
+   "-1": 56,
+   "0": 56,
+   "1": 56,
+   "2": 28,
+   "3": 8
+  },
+  "root_as_three_places": [
+   {
+    "root": "first kind, frame 0",
+    "ordered triples of places": 6009,
+    "by frames of the three (ordered counts)": {
+     "(-1, 0, 1)": 756,
+     "(0, 0, 0)": 5253
+    }
+   },
+   {
+    "root": "second kind, frame 1",
+    "ordered triples of places": 5697,
+    "by frames of the three (ordered counts)": {
+     "(-1, -1, 3)": 3,
+     "(-1, 0, 2)": 168,
+     "(-1, 1, 1)": 210,
+     "(0, 0, 1)": 5316
+    }
+   }
+  ],
+  "light_nets (2240)": {
+   "the three least add to nought and pair to -3; differences are three times a root": true,
+   "different sets of six roots": 1120
+  },
+  "first_kind_frame_two_is_root_plus_three_times_a_neighbour": true
+ },
+ "seconds": 12.1
+}

@@ -1,0 +1,3 @@
+'Physics.Attach.Batch25.BothSquaresCommute.latch_C4_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.BothSquaresCommute.grp16_card_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.BothSquaresCommute.alpha5_commutes_with_both_squares' depends on axioms: [propext, Classical.choice, Quot.sound]

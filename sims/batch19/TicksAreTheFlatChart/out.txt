@@ -1,0 +1,21 @@
+=== T2: TicksAreTheFlatChart ===
+dt/dphi - 8M/(1 - e^-4phi)^2 = 0
+d/dphi[t(phi)] - 8M/(1 - e^-4phi)^2 = 0
+|t(phi) - (-r*(R))| at M=1.7, rho=2.5: 4.441e-15
+ds/dphi - (-N dt/dphi) = 0
+
+phi, u, theta, t(phi)/M, (t(phi)-8M*phi)/M, s(phi)/M, s(phi)/(4M e^-2phi):
+  phi= 0.1: u=0.099668, th=0.099834, t/M= -7.4858, corr/M= -8.2858, s/M=7.272732e+00, s/(4Me^-2phi)=2.220734
+  phi= 0.5: u=0.462117, th=0.480381, t/M=  1.3961, corr/M= -2.6039, s/M=1.622855e+00, s/(4Me^-2phi)=1.102844
+  phi= 1.0: u=0.761594, th=0.865769, t/M=  5.9257, corr/M= -2.0743, s/M=5.480620e-01, s/(4Me^-2phi)=1.012415
+  phi= 2.0: u=0.964028, th=1.301760, t/M= 13.9987, corr/M= -2.0013, s/M=7.327895e-02, s/(4Me^-2phi)=1.000224
+  phi= 4.0: u=0.999329, th=1.534169, t/M= 30.0000, corr/M= -2.0000, s/M=1.341851e-03, s/(4Me^-2phi)=1.000000
+  phi= 8.0: u=1.000000, th=1.570125, t/M= 62.0000, corr/M= -2.0000, s/M=4.501407e-07, s/(4Me^-2phi)=1.000000
+
+Massive turn-back height phi_turn (from phi0 = 0.01, N0 = 0.9802):
+  m=0.001: phi_turn= 4.0361, theta_turn=1.535467 (pi/2 - th = 3.5329e-02), u_turn=0.99937598
+  m=0.010: phi_turn= 2.8834, theta_turn=1.459019 (pi/2 - th = 1.1178e-01), u_turn=0.99375947
+  m=0.100: phi_turn= 1.7175, theta_turn=1.215545 (pi/2 - th = 3.5525e-01), u_turn=0.93755926
+  m=0.300: phi_turn= 1.1342, theta_turn=0.948327 (pi/2 - th = 6.2247e-01), u_turn=0.81244119
+  m=0.500: phi_turn= 0.8423, theta_turn=0.757362 (pi/2 - th = 8.1343e-01), u_turn=0.68700668
+  m=1.000: phi_turn= 0.3908, theta_turn=0.381193 (pi/2 - th = 1.1896e+00), u_turn=0.37202806

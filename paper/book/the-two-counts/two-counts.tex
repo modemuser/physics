@@ -1,0 +1,49 @@
+\section{Two counts and their shares}\label{two-counts}
+
+We show here that two counts, of empty ticks and of ticks that carry a bit, define everything the later chapters need from them: one number $u$ that carries both, a spread that is the product of the shares, and two combinations of the shares, a quotient and a square, that return as gravity's clock and ruler. We then say what the counts become on a root of E8 and what they do not yet give, the shares of a place.
+
+\paragraph{Ticks, bits and shares}
+Time comes in whole steps, the \textbf{ticks}. A tick is either empty, a nought, or it carries a \textbf{bit}, a one. Of $T$ ticks, $\tau$ are empty and $\eta$ carry a bit, and everything in the paper uses these two counts through their shares:
+
+\[\alpha = \frac{\tau}{\tau + \eta}, \qquad \omega = \frac{\eta}{\tau + \eta}, \qquad \alpha + \omega = 1 .\]
+
+Here $\alpha$ is the share of empty ticks and $\omega$ the share of ticks that carry a bit. The sum is the whole: whatever the shares are, they add to one \mk{L CRY-039}.
+
+This is also where the work starts. Before any count there is one distinction, a tick empty or carrying, $0$ or $1$; below the modem only whole numbers are counted up from it, and the modem turns their ratios into real numbers. The first storey makes the distinction a thing, a root with its opposite. Every one of the 240 roots of E8 is its image under E8's reflections \mk{CRY-036}, so the start is one orbit, all of it at one place at the first tick \mk{CRY-2047}. We take the distinction as given and do not derive it; this paragraph is reasoned motivation, not proof. What is put in is the distinction itself and whole ticks \mk{CRY-001}.
+
+\paragraph{The excess and the spread}
+Because the shares add to one, a single number carries both. It is the excess of ticks with a bit over empty ticks, $-1 \le u \le 1$:
+
+\[u = \omega - \alpha, \qquad \alpha = \tfrac12 (1 - u), \qquad \omega = \tfrac12 (1 + u) .\]
+
+Write $-1$ for an empty tick and $+1$ for a tick with a bit. Then $u$ is the mean of the sequence and $1 - u^2$ its variance, the \textbf{spread}. In the shares the spread is the product of the two:
+
+\[4\,\alpha\,\omega = 1 - u^2, \qquad 0 \le \alpha\,\omega \le \tfrac14 .\]
+
+The product is largest, a quarter, when as many ticks are empty as carry a bit, and nought when all are of one kind. It is $2/9$ exactly when one count is twice the other, $u = \pm 1/3$, and $T$ ticks can have that product only if three divides $T$ \mk{L BOT-135, BOT-343, CRY-039}. The first two of these three records are proved on an earlier formalisation of the same counting rule, made before the present one and resting on its own stated assumptions, the third on the present one; the two identities of the next paragraph are on the earlier formalisation too, and each such result is marked where it is used.
+
+\paragraph{Two quotients: the clock and the ruler}
+Two combinations of the shares return in the chapter on gravity as the clock and the ruler:
+
+\[N = \frac{\alpha}{\omega} = \frac{1 - u}{1 + u}, \qquad L = (2\omega)^2 = (1 + u)^2 .\]
+
+Where empty ticks and bits are even, $u = 0$ and both are one. Where no tick is empty, $u = 1$, the clock $N$ is nought and the ruler $L$ is four. Their product is the spread, and the two are tied by an identity that is the sum $\alpha + \omega = 1$ in another form:
+
+\[N\,L = 4\,\alpha\,\omega = 1 - u^2, \qquad (2\omega)^2 - (2\alpha)^2 = 4\,u .\]
+
+The second identity, $\omega^2 - \alpha^2 = \omega - \alpha$, is the one on which the pair meets Schwarzschild's two conditions \cite{schwarzschild1916}. With $u = M/(2\rho)$, $\rho$ the isotropic radius of the chapter on gravity, $N$ is the isotropic Schwarzschild clock (the lapse, $g_{tt} = -N^2$) and $L$ its length factor (a length is multiplied by $L$, so $g_{ij} = L^2\delta_{ij}$), at every strength $0 < u < 1$, and no other clock and ruler of their family does so (the record writes $U = 2u$) \mk{L STA-020, STA-021}. That gravity reads its clock and its ruler from these two combinations is a reading, put in; each follows from one assumption about a link's events, computed \mk{R STA-005, CRY-662, CRY-649}. The chapter on the modem shows the clock to be the ratio of the two null components of one step and the ruler the square of one, and the chapter on gravity argues for the reading.
+
+\paragraph{The two counts of a root}
+On E8 the two counts are a root's own. Over the thirty ticks of a day a root $\alpha$ leaves the bits $g_t(\alpha) = \langle W^t\alpha, \theta\rangle$, of which $E$ are nought and $Q$ are not:
+
+\[E + Q = 30, \qquad \alpha = \frac{E}{30}, \qquad \omega = \frac{Q}{30}, \qquad u = \frac{Q - E}{30} .\]
+
+The 240 roots fall into seven classes of counts, from $(E, Q) = (0, 30)$ to $(24, 6)$, a theorem in Lean \mk{L CRY-1586}; the section `Seven classes of counts' gives the table and who sits in each class. The class $(10, 20)$, six roots, has one count twice the other and so $\alpha\omega = 2/9$.
+
+\paragraph{The shares of a place}
+These are the shares of a thing. The shares of a place are another matter, and the tick is not shown to supply them. Over all 240 roots on one tick, 126 have no bit and 114 have one, so $\alpha = 21/40$ and $\omega = 19/40$, $u = -1/20$ and $N = 21/19$, not $(1/2, 1/2)$ (Lean) \mk{CRY-1351}. Over the 240 roots and thirty ticks the mean square of the bit is exactly $1/2$ while the counted shares are $21/40$ and $19/40$; the difference $1/40$ is the 60 roots of class $(14, 16)$, each with one bit of size two a day (Lean, one statement of facts already proved) \mk{CRY-1855}. The shares are exactly one half on six of the 23 rings of the tick, 52 of the 240 roots \mk{CRY-1160}.
+
+A calculation on a one-dimensional walk over a uniform background finds that a resting walker leaves no excess $u$ where its packet vanishes, so the tick's bit gives no $1/\rho$ profile without a further rule that couples a body's presence to the shares at empty places \mk{CRY-1106}. That a body at rest is a steady source of the excess, which gives $u = M/(2\rho)$, is read, not derived \mk{CRY-775}.
+
+\paragraph{What is put in, and what stays open}
+Put in are the distinction and whole ticks \mk{CRY-001}, and clock and ruler as readings \mk{STA-005}. Open is what fixes the shares at a place; the chapters that follow take the counts as given and climb from them.

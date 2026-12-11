@@ -1,0 +1,125 @@
+{
+  "W_mem": 5.4,
+  "stochastic_model_rows": [
+    {
+      "regime": "Massive early galaxy (high corr r=0.90, z_th=1.5)",
+      "N_eff": 15,
+      "p_cond_twin": 0.6578392584922533,
+      "expected_Mdark_over_Mbar": 3.552331995858168,
+      "prob_shadowless_lt_20pct": 0.14841999878378961,
+      "prob_strict_zero_shadow": 0.03518697753402893,
+      "prob_empty_shadow_gt_30pct_given_dark_site": 0.028350672276578375
+    },
+    {
+      "regime": "Massive early galaxy (high corr r=0.90, z_th=1.5)",
+      "N_eff": 100,
+      "p_cond_twin": 0.6578392584922533,
+      "expected_Mdark_over_Mbar": 3.552331995858168,
+      "prob_shadowless_lt_20pct": 0.12096694336337777,
+      "prob_strict_zero_shadow": 0.005265528225244562,
+      "prob_empty_shadow_gt_30pct_given_dark_site": 0.02643728911059264
+    },
+    {
+      "regime": "Massive early galaxy (high corr r=0.90, z_th=1.5)",
+      "N_eff": 1000,
+      "p_cond_twin": 0.6578392584922533,
+      "expected_Mdark_over_Mbar": 3.552331995858168,
+      "prob_shadowless_lt_20pct": 0.11641126281313924,
+      "prob_strict_zero_shadow": 0.0004988517138099281,
+      "prob_empty_shadow_gt_30pct_given_dark_site": 0.02667595227772922
+    },
+    {
+      "regime": "Typical spiral (med corr r=0.60, z_th=1.0)",
+      "N_eff": 15,
+      "p_cond_twin": 0.45712870468669853,
+      "expected_Mdark_over_Mbar": 2.468495005308172,
+      "prob_shadowless_lt_20pct": 0.27318542728501577,
+      "prob_strict_zero_shadow": 0.05676161440160159,
+      "prob_empty_shadow_gt_30pct_given_dark_site": 0.1155618562466207
+    },
+    {
+      "regime": "Typical spiral (med corr r=0.60, z_th=1.0)",
+      "N_eff": 100,
+      "p_cond_twin": 0.45712870468669853,
+      "expected_Mdark_over_Mbar": 2.468495005308172,
+      "prob_shadowless_lt_20pct": 0.22188838493314172,
+      "prob_strict_zero_shadow": 0.005535300873942994,
+      "prob_empty_shadow_gt_30pct_given_dark_site": 0.10428622778570573
+    },
+    {
+      "regime": "Typical spiral (med corr r=0.60, z_th=1.0)",
+      "N_eff": 1000,
+      "p_cond_twin": 0.45712870468669853,
+      "expected_Mdark_over_Mbar": 2.468495005308172,
+      "prob_shadowless_lt_20pct": 0.2130170667985219,
+      "prob_strict_zero_shadow": 0.0002505393247153879,
+      "prob_empty_shadow_gt_30pct_given_dark_site": 0.10515202987947778
+    },
+    {
+      "regime": "Small late dwarf (low corr r=0.25, z_th=0.5)",
+      "N_eff": 15,
+      "p_cond_twin": 0.41283537835875345,
+      "expected_Mdark_over_Mbar": 2.229311043137269,
+      "prob_shadowless_lt_20pct": 0.22926954485237197,
+      "prob_strict_zero_shadow": 0.019824655079451064,
+      "prob_empty_shadow_gt_30pct_given_dark_site": 0.37184520036376706
+    },
+    {
+      "regime": "Small late dwarf (low corr r=0.25, z_th=0.5)",
+      "N_eff": 100,
+      "p_cond_twin": 0.41283537835875345,
+      "expected_Mdark_over_Mbar": 2.229311043137269,
+      "prob_shadowless_lt_20pct": 0.14404456719292505,
+      "prob_strict_zero_shadow": 0.00015838777750062995,
+      "prob_empty_shadow_gt_30pct_given_dark_site": 0.3507952201481633
+    },
+    {
+      "regime": "Small late dwarf (low corr r=0.25, z_th=0.5)",
+      "N_eff": 1000,
+      "p_cond_twin": 0.41283537835875345,
+      "expected_Mdark_over_Mbar": 2.229311043137269,
+      "prob_shadowless_lt_20pct": 0.1289335472708328,
+      "prob_strict_zero_shadow": 1.3202985871653623e-07,
+      "prob_empty_shadow_gt_30pct_given_dark_site": 0.3568355156552552
+    },
+    {
+      "regime": "Ultra-faint/stochastic (r=0.10, z_th=0.5)",
+      "N_eff": 15,
+      "p_cond_twin": 0.34925402651772885,
+      "expected_Mdark_over_Mbar": 1.885971743195736,
+      "prob_shadowless_lt_20pct": 0.25930101418520246,
+      "prob_strict_zero_shadow": 0.011418542444611964,
+      "prob_empty_shadow_gt_30pct_given_dark_site": 0.44286118561806553
+    },
+    {
+      "regime": "Ultra-faint/stochastic (r=0.10, z_th=0.5)",
+      "N_eff": 100,
+      "p_cond_twin": 0.34925402651772885,
+      "expected_Mdark_over_Mbar": 1.885971743195736,
+      "prob_shadowless_lt_20pct": 0.1182504472910076,
+      "prob_strict_zero_shadow": 1.9591260943986523e-06,
+      "prob_empty_shadow_gt_30pct_given_dark_site": 0.4190913882940437
+    },
+    {
+      "regime": "Ultra-faint/stochastic (r=0.10, z_th=0.5)",
+      "N_eff": 1000,
+      "p_cond_twin": 0.34925402651772885,
+      "expected_Mdark_over_Mbar": 1.885971743195736,
+      "prob_shadowless_lt_20pct": 0.090691726789694,
+      "prob_strict_zero_shadow": 2.898639524661669e-13,
+      "prob_empty_shadow_gt_30pct_given_dark_site": 0.4303979445524029
+    }
+  ],
+  "sparc_empirical_mass_trend": {
+    "n_dwarfs_logMb_lt_9": 35,
+    "median_Mdark_over_Mb_rmax_dwarfs": 3.355123953466002,
+    "median_DM_over_bar_2p2Rd_dwarfs": 2.0895126445406387,
+    "median_Mdyn_over_Mstar_dwarfs": 21.28237121279091,
+    "n_giants_logMb_gt_10p5": 50,
+    "median_Mdark_over_Mb_rmax_giants": 3.1606394147365875,
+    "median_DM_over_bar_2p2Rd_giants": 0.7392166393402673,
+    "median_Mdyn_over_Mstar_giants": 4.941480293635536,
+    "log_DMbar2p2Rd_vs_log_Mb_slope": -0.22698573382421527,
+    "log_MdynMstar_vs_log_Mb_slope": -0.2408963902463481
+  }
+}

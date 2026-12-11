@@ -1,0 +1,111 @@
+{
+  "distinct_frames_240": 91,
+  "zero_frame_roots": 4,
+  "opposite_pairs_nonzero": 45,
+  "fpq_index_in_Z3": 1,
+  "lambda_frame_index_in_hyperplane_Z3": 6,
+  "hnf_basis_Z4": [
+    [
+      6,
+      0,
+      -6,
+      0
+    ],
+    [
+      3,
+      1,
+      -2,
+      0
+    ],
+    [
+      4,
+      0,
+      -3,
+      1
+    ]
+  ],
+  "congruence_characterization": "f0 + f2 = f1 + f3, f1 \u2261 f0 (mod 2), f3 \u2261 f0 (mod 3)",
+  "root_basis_witness": [
+    {
+      "root": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "frame": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "fpq": [
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "root": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "frame": [
+        -2,
+        -4,
+        -4,
+        -2
+      ],
+      "fpq": [
+        -2,
+        -1,
+        0
+      ]
+    },
+    {
+      "root": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "frame": [
+        3,
+        3,
+        6,
+        6
+      ],
+      "fpq": [
+        3,
+        0,
+        1
+      ]
+    }
+  ],
+  "f0_range": [
+    -6,
+    6
+  ],
+  "multiplicity_hist_of_91_frames": {
+    "1": 30,
+    "2": 26,
+    "3": 8,
+    "4": 13,
+    "5": 10,
+    "8": 4
+  }
+}

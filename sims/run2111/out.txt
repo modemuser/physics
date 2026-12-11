@@ -1,0 +1,126 @@
+=== PRE-RUN PREDICTIONS ===
+P1 (Part A): (n_heavy==0 and chi==0) picks Pcp=[('1','2'),('1','3'),('2','3')] identically (3/20); D_{n_heavy}(p) with D(38)^p on LB0 keeps N_nu=3, dG_nu/G0 < 1e-12, PMNS_chi2 ~ 0.451 via QR Schur (cond(Me[Q,:]) < 1e8 while cond(G_QQ) > 1e8), and hits m4/m3 > 1e11 at p=7 (whereas D(m)^p*D(38) stalls < 1e5).
+P2 (Part B): Hypothesis that v_8[9]/v_0[9] real-negative (P0-) or real-positive (P0+) reproduces canon_vecs's 180-deg phase & chi2 < 10 will BE TESTED (fails with chi2 > 130 if arg(v_8[9]/v_0[9]) != 0/180 deg).
+P3 (Part C): Mode-8 improvement (chi2 ~ 16.95 -> 6.91 under rho) decomposes across P0 (k=9) vs ('3','4') (k=7); k=7 alone drives the improvement while k=9 alone worsens chi2.
+
+=== PART A: 20 NEUTRAL STATES (L0 + LB0) & S_3 LIGHT-PLACE PROTECTION ===
+   0: pair=('1', '2') chi=0 n_heavy=0 mir=18 <-- Pcp
+   1: pair=('1', '3') chi=0 n_heavy=0 mir=18 <-- Pcp
+   2: pair=('1', '4') chi=0 n_heavy=1 mir=38
+   3: pair=('1', 'X') chi=0 n_heavy=1 mir=25
+   4: pair=('2', '3') chi=0 n_heavy=0 mir=13 <-- Pcp
+   5: pair=('2', '4') chi=0 n_heavy=1 mir=38
+   6: pair=('2', 'X') chi=0 n_heavy=1 mir=25
+   7: pair=('3', '4') chi=0 n_heavy=1 mir=38
+   8: pair=('3', 'X') chi=0 n_heavy=1 mir=25
+   9: pair=('4', 'X') chi=0 n_heavy=2 mir=38
+  10: pair=('1', '2') chi=1 n_heavy=0 mir=18
+  11: pair=('1', '3') chi=1 n_heavy=0 mir=18
+  12: pair=('1', '4') chi=1 n_heavy=1 mir=38
+  13: pair=('1', 'X') chi=1 n_heavy=1 mir=25
+  14: pair=('2', '3') chi=1 n_heavy=0 mir=13
+  15: pair=('2', '4') chi=1 n_heavy=1 mir=38
+  16: pair=('2', 'X') chi=1 n_heavy=1 mir=25
+  17: pair=('3', '4') chi=1 n_heavy=1 mir=38
+  18: pair=('3', 'X') chi=1 n_heavy=1 mir=25
+  19: pair=('4', 'X') chi=1 n_heavy=2 mir=38
+Verified (n_heavy==0 and chi==0) == Pcp = [('1', '2'), ('1', '3'), ('2', '3')] (3/20 states).
+
+--- PART A (lam38=1.324688951068): cond(G_QQ)=8.83e+08 (>1e8), cond(Me[Q,:])=2.97e+04 (<1e8), dG_qr=8.10e-14, dG_sch=7.33e-11 ---
+  [D(38)^p on LB0]  p | N_nu | m4/m3     | dG_nu/G0 | PMNS_chi2
+                   1 |    3 | 4.292e+03 | 8.10e-14 |    0.4508
+                   2 |    3 | 1.494e+05 | 8.10e-14 |    0.4508
+                   4 |    3 | 1.760e+08 | 8.10e-14 |    0.4508
+                   7 |    3 | 7.114e+12 | 8.10e-14 |    0.4508
+                  13 |    3 | 1.163e+22 | 8.10e-14 |    0.4508
+  [D(m)^p*D(38) on LB0]  p | N_nu | m4/m3     | dG_nu/G0 | PMNS_chi2
+                   1 |    3 | 4.317e+03 | 8.10e-14 |    0.4508
+                   2 |    3 | 3.509e+04 | 8.10e-14 |    0.4508
+                   4 |    3 | 5.870e+04 | 8.10e-14 |    0.4508
+                   7 |    3 | 1.233e+05 | 8.10e-14 |    0.4508
+                  13 |    3 | 5.438e+05 | 8.10e-14 |    0.4508
+
+=== PART B (lam38): v_0 vs v_8 COMPONENT TABLE & P_0 PHASE ALIGNMENT ===
+  k | pair       | |v0[k]|  | |v8[k]|  | |v8/v0|  | arg(v8/v0) deg
+  0 | ('1', '2') | 0.321387 | 0.024676 |   0.0768 |    +6.538
+  1 | ('1', '3') | 0.447521 | 0.015170 |   0.0339 |   +20.869
+  2 | ('1', '4') | 0.018346 | 0.189786 |  10.3450 |   -13.510
+  3 | ('1', 'X') | 0.114126 | 0.063498 |   0.5564 |    +1.064
+  4 | ('2', '3') | 0.819742 | 0.011398 |   0.0139 |  +123.127
+  5 | ('2', '4') | 0.007464 | 0.164281 |  22.0093 |   +55.853
+  6 | ('2', 'X') | 0.081071 | 0.114614 |   1.4137 |  -120.136
+  7 | ('3', '4') | 0.021338 | 0.807353 |  37.8359 |  -132.647
+  8 | ('3', 'X') | 0.061018 | 0.021486 |   0.3521 |  +106.846
+  9 | ('4', 'X') | 0.017036 | 0.516310 |  30.3068 |  +115.016
+  canon (-v8, th=180) : theta=180.000 deg (d_vs_180=  +0.000) | chi2=  7.3759 | max17=1.0178x | worst=Vus(+1.65s)
+  canon (+v8, th=0)   : theta=  0.000 deg (d_vs_180=-180.000) | chi2= 47.3213 | max17=1.0658x | worst=b/s(+4.81s)
+  P0- (-v8*e^-iphi9)  : theta= 64.984 deg (d_vs_180=-115.016) | chi2=134.7111 | max17=1.0440x | worst=Vus(-10.62s)
+  P0+ (+v8*e^-iphi9)  : theta=244.984 deg (d_vs_180= +64.984) | chi2=258.5619 | max17=1.1319x | worst=Vus(+13.82s)
+  k7- (-v8*e^-iphi7)  : theta=312.647 deg (d_vs_180=+132.647) | chi2=238.6928 | max17=1.1429x | worst=Vus(+11.67s)
+  k7+ (+v8*e^-iphi7)  : theta=132.647 deg (d_vs_180= -47.353) | chi2= 84.2123 | max17=1.0503x | worst=Vus(-7.96s)
+  k4- (-v8*e^-iphi4)  : theta= 56.873 deg (d_vs_180=-123.127) | chi2=115.3750 | max17=1.0459x | worst=Vus(-9.77s)
+  k4+ (+v8*e^-iphi4)  : theta=236.873 deg (d_vs_180= +56.873) | chi2=220.7014 | max17=1.1204x | worst=Vus(+12.85s)
+
+--- PART A (rho=1.324717957245): cond(G_QQ)=8.83e+08 (>1e8), cond(Me[Q,:])=2.97e+04 (<1e8), dG_qr=7.43e-14, dG_sch=4.86e-11 ---
+  [D(38)^p on LB0]  p | N_nu | m4/m3     | dG_nu/G0 | PMNS_chi2
+                   1 |    3 | 4.293e+03 | 7.43e-14 |    0.4512
+                   2 |    3 | 1.494e+05 | 7.43e-14 |    0.4512
+                   4 |    3 | 1.760e+08 | 7.43e-14 |    0.4512
+                   7 |    3 | 7.115e+12 | 7.43e-14 |    0.4512
+                  13 |    3 | 1.163e+22 | 7.43e-14 |    0.4512
+  [D(m)^p*D(38) on LB0]  p | N_nu | m4/m3     | dG_nu/G0 | PMNS_chi2
+                   1 |    3 | 4.318e+03 | 7.43e-14 |    0.4512
+                   2 |    3 | 3.510e+04 | 7.43e-14 |    0.4512
+                   4 |    3 | 5.871e+04 | 7.43e-14 |    0.4512
+                   7 |    3 | 1.233e+05 | 7.43e-14 |    0.4512
+                  13 |    3 | 5.439e+05 | 7.43e-14 |    0.4512
+
+=== PART B (rho): v_0 vs v_8 COMPONENT TABLE & P_0 PHASE ALIGNMENT ===
+  k | pair       | |v0[k]|  | |v8[k]|  | |v8/v0|  | arg(v8/v0) deg
+  0 | ('1', '2') | 0.321398 | 0.024678 |   0.0768 |    +6.538
+  1 | ('1', '3') | 0.447507 | 0.015170 |   0.0339 |   +20.869
+  2 | ('1', '4') | 0.018345 | 0.189768 |  10.3441 |   -13.505
+  3 | ('1', 'X') | 0.114127 | 0.063498 |   0.5564 |    +1.063
+  4 | ('2', '3') | 0.819745 | 0.011397 |   0.0139 |  +123.122
+  5 | ('2', '4') | 0.007465 | 0.164315 |  22.0120 |   +55.838
+  6 | ('2', 'X') | 0.081080 | 0.114613 |   1.4136 |  -120.148
+  7 | ('3', '4') | 0.021339 | 0.807363 |  37.8346 |  -132.644
+  8 | ('3', 'X') | 0.061014 | 0.021483 |   0.3521 |  +106.822
+  9 | ('4', 'X') | 0.017038 | 0.516290 |  30.3029 |  +115.015
+  canon (-v8, th=180) : theta=180.000 deg (d_vs_180=  +0.000) | chi2=  6.9142 | max17=1.0177x | worst=Vus(+1.63s)
+  canon (+v8, th=0)   : theta=  0.000 deg (d_vs_180=-180.000) | chi2= 46.8901 | max17=1.0657x | worst=b/s(+4.81s)
+  P0- (-v8*e^-iphi9)  : theta= 64.985 deg (d_vs_180=-115.015) | chi2=134.5516 | max17=1.0442x | worst=Vus(-10.64s)
+  P0+ (+v8*e^-iphi9)  : theta=244.985 deg (d_vs_180= +64.985) | chi2=257.6839 | max17=1.1317x | worst=Vus(+13.80s)
+  k7- (-v8*e^-iphi7)  : theta=312.644 deg (d_vs_180=+132.644) | chi2=237.9251 | max17=1.1428x | worst=Vus(+11.65s)
+  k7+ (+v8*e^-iphi7)  : theta=132.644 deg (d_vs_180= -47.356) | chi2= 84.0015 | max17=1.0504x | worst=Vus(-7.98s)
+  k4- (-v8*e^-iphi4)  : theta= 56.878 deg (d_vs_180=-123.122) | chi2=115.2133 | max17=1.0459x | worst=Vus(-9.78s)
+  k4+ (+v8*e^-iphi4)  : theta=236.878 deg (d_vs_180= +56.878) | chi2=219.8844 | max17=1.1202x | worst=Vus(+12.83s)
+
+=== PART C (rho): MODE-8 COMPONENT ABLATION & c_d=0 REFERENCE ===
+  (i) k=9 only (P0)   : chi2=40.7391 | max17=1.0580x | worst=Vus    ( +4.72s) | b/s= +2.15s
+  (ii) k=7 only (3,4) : chi2= 5.2657 | max17=1.0125x | worst=Vus    ( -1.13s) | b/s= +0.66s
+  (iii) k in {7,9}    : chi2= 9.0662 | max17=1.0247x | worst=Vus    ( +1.83s) | b/s= +0.61s
+  (iv) CR w/o P0      : chi2= 7.3860 | max17=1.0128x | worst=b/t    ( -1.63s) | b/s= -0.45s
+  (v) full v8         : chi2= 6.9142 | max17=1.0177x | worst=Vus    ( +1.63s) | b/s= -0.50s
+  (vi) cd=0 (no v8)   : chi2=16.9472 | max17=1.0420x | worst=b/s    ( +2.20s) | b/s= +2.20s
+
+--- FULL 17-OBSERVABLE PULL TABLE (c_d = 0 under rho) ---
+  c/u    : pred=    512.58  tgt=    508.78  ratio=1.0075x  pull= +0.23s
+  t/c    : pred=    303.72  tgt=    303.12  ratio=1.0020x  pull= +0.39s
+  s/d    : pred=    19.087  tgt=    19.889  ratio=1.0420x  pull= -2.06s
+  b/s    : pred=    48.048  tgt=    47.104  ratio=1.0200x  pull= +2.20s
+  mu/e   : pred=       211  tgt=    211.11  ratio=1.0005x  pull= -1.05s
+  tau/mu : pred=    16.999  tgt=    17.001  ratio=1.0001x  pull= -0.18s
+  b/t    : pred=  0.013642  tgt=   0.01372  ratio=1.0057x  pull= -0.94s
+  tau/b  : pred=    1.5729  tgt=    1.5758  ratio=1.0018x  pull= -0.37s
+  Vus    : pred=   0.22621  tgt=   0.22504  ratio=1.0052x  pull= +1.73s
+  Vcb    : pred=  0.046546  tgt=  0.046934  ratio=1.0083x  pull= -0.44s
+  Vub    : pred= 0.0041154  tgt= 0.0041874  ratio=1.0175x  pull= -0.72s
+  |J_CKM|: pred=3.8903e-05  tgt=3.9185e-05  ratio=1.0073x  pull= -0.25s
+  s2_12  : pred=   0.30397  tgt=   0.30701  ratio=1.0100x  pull= -0.25s
+  s2_23  : pred=   0.55465  tgt=   0.56102  ratio=1.0115x  pull= -0.43s
+  s2_13  : pred=  0.021806  tgt=   0.02203  ratio=1.0103x  pull= -0.39s
+  r21/31 : pred=  0.029713  tgt=   0.02951  ratio=1.0069x  pull= +0.23s
+  d_ckm  : pred=    67.319  tgt=     65.55  ratio=1.0270x  pull= +1.13s
+
+Runtime: 0.08s

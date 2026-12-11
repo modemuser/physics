@@ -1,0 +1,21 @@
+(a) at rest in two places, 2 apart, switched on at tick 0: Lam against the ticks
+    ticks      line      three directions
+        5      7.2999       3.0588
+       10      9.1026       3.0695
+       20     10.8645       3.0518
+       40     12.6285       3.0474
+       80     14.3921       3.0460
+      160     16.1571   (three directions: box too small beyond 80 ticks)
+      320     17.9172   (three directions: box too small beyond 80 ticks)
+      640     19.6621   (three directions: box too small beyond 80 ticks)
+(b) out to 2 and back, one hop every tau ticks, a wait of tau at the far place: Lam against tau
+    tau    three directions (hops of 1)    line (hops of 2, same colour)
+      1       4.24037                      6.79061
+      2       7.83450                     19.01369
+      4       3.69140                     20.36589
+      8       4.80477                     23.50713
+(c) three directions, out to d and straight back at one hop a tick, against d
+    d=1:  Lam = 2.31330
+    d=2:  Lam = 4.24037
+    d=4:  Lam = 11.45432
+    d=8:  Lam = 27.10166

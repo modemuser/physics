@@ -1,0 +1,2 @@
+'Physics.Attach.Batch27.ThreeRings.W_charpoly_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch27.ThreeRings.four_ring_projections' depends on axioms: [propext, Classical.choice, Quot.sound]

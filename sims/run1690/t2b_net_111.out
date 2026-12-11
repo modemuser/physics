@@ -1,0 +1,19 @@
+built 1728 0.18578791618347168
+eps 0.08 free mean 1.0000
+   SWAP mean 1.0000 max|gate-free| 2.4878 at phi=0.000 (free 7.2819 gate 4.7941); max gate 4.794  max free 7.282
+   sqrtSWAP mean 1.0000 max|gate-free| 2.9216 at phi=0.000 (free 7.2819 gate 4.3604); max gate 4.360  max free 7.282
+   pairS64 mean 1.0000 max|gate-free| 5.6177 at phi=0.000 (free 7.2819 gate 1.6642); max gate 2.083  max free 7.282
+   sym36flat_alt1 mean 1.0000 max|gate-free| 3.1059 at phi=0.000 (free 7.2819 gate 4.1760); max gate 4.176  max free 7.282
+   sign-1 mean 1.0000 max|gate-free| 5.7644 at phi=0.000 (free 7.2819 gate 1.5175); max gate 2.095  max free 7.282
+eps 0.03 free mean 1.0000
+   SWAP mean 1.0000 max|gate-free| 6.7747 at phi=0.000 (free 19.1563 gate 12.3816); max gate 12.382  max free 19.156
+   sqrtSWAP mean 1.0000 max|gate-free| 8.0200 at phi=0.000 (free 19.1563 gate 11.1363); max gate 11.136  max free 19.156
+   pairS64 mean 1.0000 max|gate-free| 15.5426 at phi=0.000 (free 19.1563 gate 3.6137); max gate 3.614  max free 19.156
+   sym36flat_alt1 mean 1.0000 max|gate-free| 8.6570 at phi=0.000 (free 19.1563 gate 10.4992); max gate 10.499  max free 19.156
+   sign-1 mean 1.0000 max|gate-free| 15.8310 at phi=0.000 (free 19.1563 gate 3.3253); max gate 3.325  max free 19.156
+delta-like phases (phi, d@.08, d@.03) for free : [(-3.142, 6.91, 18.56), (-3.124, 6.63, 14.01), (-0.017, 7.0, 14.56), (0.0, 7.28, 19.16), (0.017, 7.0, 14.56), (3.124, 6.63, 14.01)]
+delta-like phases (phi, d@.08, d@.03) for SWAP : [(-3.142, 4.56, 12.07), (-3.124, 4.38, 9.12), (-0.017, 4.61, 9.44), (0.0, 4.79, 12.38), (0.017, 4.61, 9.44), (3.124, 4.38, 9.12)]
+delta-like phases (phi, d@.08, d@.03) for sqrtSWAP : [(-3.142, 4.06, 10.64), (-3.124, 3.91, 8.04), (-0.017, 4.19, 8.49), (0.0, 4.36, 11.14), (0.017, 4.2, 8.5), (0.576, 2.24, 4.06), (3.124, 3.9, 8.04)]
+delta-like phases (phi, d@.08, d@.03) for pairS64 : [(-3.142, 1.49, 3.46), (-3.124, 1.45, 2.68), (-0.017, 1.62, 2.92), (0.0, 1.66, 3.61), (0.017, 1.62, 2.92), (3.124, 1.45, 2.68)]
+delta-like phases (phi, d@.08, d@.03) for sym36flat_alt1 : [(-3.142, 3.83, 9.97), (-3.124, 3.68, 7.55), (-0.017, 4.02, 8.11), (0.0, 4.18, 10.5), (0.017, 4.02, 8.11), (3.124, 3.68, 7.55)]
+delta-like phases (phi, d@.08, d@.03) for sign-1 : [(-3.142, 1.61, 3.23), (-0.017, 1.47, 2.66), (0.0, 1.52, 3.33), (0.017, 1.47, 2.66)]

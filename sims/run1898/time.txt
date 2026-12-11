@@ -1,0 +1,1 @@
+timeout 1100 <local-path> run.py > run.log 2>&1  268.52s user 2.48s system 98% cpu 4:34.34 total

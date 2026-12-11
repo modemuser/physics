@@ -1,0 +1,9 @@
+{
+ "commutant dim of 6 random V_L(k,nu), n=8": 1,
+ "commutant dim at fixed nu V_L": 1,
+ "commutant dim at fixed k V_L": 1,
+ "commutant dim of 6 random V_R(k,nu), n=8": 1,
+ "commutant dim at fixed nu V_R": 1,
+ "commutant dim at fixed k V_R": 1,
+ "real commutant dim of V_L (real X, many (k,nu))": 1
+}

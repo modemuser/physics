@@ -1,0 +1,141 @@
+
+==============================================================================================================
+(1a) power maps and Newton-Hooke: which product W W' is invariant?
+==============================================================================================================
+   pulled back: E*gamma**2*rho**(2*gamma)/rho**2 - gamma**2*k*rho**(2*gamma)*rho**(a*gamma)/rho**2
+   the coupling term becomes a constant (the new energy) iff gamma = 2/(a + 2); then the new exponent b = -2*a/(a + 2)
+PASS (a + 2)(b + 2) = 4 (the Newton-Hooke/Bohlin/Arnold relation, derived)
+   new energy E' = -gamma^2 k = -4*k/(a + 2)**2, new coupling k' = -gamma^2 E (energy and coupling swap)
+PASS W^2 = a + 2, W'^2 = b + 2  =>  W W' = 2 (not 1, not 4)
+   pairs under W W' = 2:
+     W = 1/2    (V ~ r^-7/4  )  <->  W' = 4      (V ~ r^14)
+     W = 1      (V ~ r^-1    )  <->  W' = 2      (V ~ r^2)
+     W = sqrt(2) (V ~ r^0     )  <->  W' = sqrt(2) (V ~ r^0)
+     W = 2      (V ~ r^2     )  <->  W' = 1      (V ~ r^-1)
+     W = 4      (V ~ r^14    )  <->  W' = 1/2    (V ~ r^-7/4)
+   so Newton-Hooke pairs hydrogen (1) with the oscillator (2) and the lens (1/2) with r^14 (4); it fixes sqrt 2.
+   It does NOT pair 1/2 with 2.
+PASS Q' and Q'' in terms of y = (B/A) e^((q-p)t)
+PASS exponential pair Q = A e^(pt) - B e^(qt): W_circ^2 = -Q''/(2Q) at the max = p*q/2
+   (energy problem V = k r^a at E: (p, q) = (2, a+2), W^2 = a + 2: Bertrand again)
+   t = gamma tau sends (p, q) -> (gamma p, gamma q), Q -> gamma^2 Q, L -> gamma L, W -> gamma W (run 2207).
+   Newton-Hooke is the gamma that brings q to 2: (2, q) -> (4/q, 2), W -> 2/W.
+   W -> 1/W is gamma = 2/(pq): (p, q) -> (2/q, 2/p): an involution on pairs, fixed where p q = 2; it is a
+   different gamma for every problem, so it is not one map of the plane.
+PASS (p, q) -> (2/q, 2/p) gives W W' = 1
+   (p, q) = (1, 3): W on three orbits [1.1718 1.125  1.0393] (circular sqrt(pq/2) = 1.2247; not Bertrand, so W varies)
+   (p, q) = (2, 3): W on three orbits [   nan 1.7511 1.8569] (circular sqrt(pq/2) = 1.7321; not Bertrand, so W varies)
+   (p, q) = (1, 4): W on three orbits [1.26   1.1752 1.0499] (circular sqrt(pq/2) = 1.4142; not Bertrand, so W varies)
+
+==============================================================================================================
+(1b) Kelvin inversion r -> R^2/r: circles through the centre <-> lines; in Mercator's t it is t -> -t
+==============================================================================================================
+PASS 3D Kelvin at E = 0: v(r) = (r/R) u(R^2/r) solves the radial equation with U~(r) = (R/r)^4 U(R^2/r), the same l
+PASS in t = ln(r/R): Q~(t) = Q(-t), L unchanged: the inversion is the reflection t -> -t
+   W(L) = pi / int L dt/sqrt(gQ - L^2) is unchanged by t -> -t, so the inversion leaves W fixed on every orbit.
+PASS asymmetric Q = 1/(e^-t + e^2t) and its inversion: W = 0.982672, 0.982672
+PASS asymmetric Q = 1/(e^-t + e^2t) and its inversion: W = 0.839545, 0.839545
+PASS asymmetric Q = 1/(e^-t + e^2t) and its inversion: W = 0.694280, 0.694280
+PASS with phi = mu t the inversion is phi -> -phi: alpha <-> omega, and alpha omega is self-dual (the fish-eyes are inversion-symmetric)
+   VERDICT: the geometric inverse (circles <-> lines, the modem's flip) is exact and keeps W. It is not W -> 1/W.
+
+==============================================================================================================
+(1c) the Gudermannian (Liouville) change: the line t -> the latitude theta = gd(mu t)
+==============================================================================================================
+   w'' + [(g/4) sech^2(mu t) - L^2] w = 0  becomes  v_thth + (0) v_th + [g/(4*mu**2) + 1/4 - L**2/(C**2*mu**2) + 1/(4*C**2)] v = 0
+PASS exactly: -v'' + (L^2/mu^2 - 1/4) sec^2(theta) v = (g/(4 mu^2) + 1/4) v on theta in (-pi/2, pi/2)
+   a trigonometric Poschl-Teller well: the old eigenvalue -L^2 is now the coupling, the old coupling g the
+   eigenvalue. Trig PT: -v'' + nu(nu-1) sec^2 v = E v has E = (n + nu)^2, n = 0, 1, ...
+   nu = (L + mu/2)/mu
+PASS both pictures give g = 4 mu^2 lambda(lambda + 1), lambda = n_r + L/mu: the same spectrum, the same grading mu n_r + L, the same W = mu
+   VERDICT: the modem's line -> circle (Mercator's height to the latitude) swaps coupling and eigenvalue exactly
+   (coupling-constant metamorphosis) and keeps W. Not W -> 1/W.
+
+==============================================================================================================
+(1d) the Poschl-Teller (fish-eye) spectrum, the label swap and mu <-> 1/mu
+==============================================================================================================
+PASS exact: sqrt(g + mu^2) = 2 [mu (n_r + 1/2) + (l + 1/2)]  (3D, L = l + 1/2: the radial and angular 1/2 are equal)
+PASS ground state sech^(L/mu)(mu t) at g = 4 mu^2 (L/mu)(L/mu + 1)
+PASS mu = 0.5: thresholds from a 1D generalized eigen-solve match 4 mu^2 lambda(lambda+1) (max rel. err 1.5e-05)
+PASS mu = 1.0: thresholds from a 1D generalized eigen-solve match 4 mu^2 lambda(lambda+1) (max rel. err 5.1e-05)
+PASS mu = 2.0: thresholds from a 1D generalized eigen-solve match 4 mu^2 lambda(lambda+1) (max rel. err 4.2e-05)
+
+   the label swap n_r <-> l on the grading: mu(n_r + 1/2) + (l + 1/2) -> (n_r + 1/2) + mu (l + 1/2)
+   = mu [ (1/mu)(n_r + 1/2) + (l + 1/2) ]: the swapped spectrum is mu times the (1/mu) fish-eye's, exactly.
+   Multiplicities (x2 spin) per level of the grading, lens mu = 1/2 vs mu = 2 vs the lens with labels swapped:
+     grade k:                    [0, 1, 2, 3, 4, 5, 6, 7]
+     lens (n_r + 2l, mult 2l+1): [2, 2, 8, 8, 18, 18, 32, 32]  cumulative [2, 4, 12, 20, 38, 56, 88, 120]
+     mu = 2 (2n_r + l, mult 2l+1): [2, 6, 12, 20, 30, 42, 56, 72]  cumulative [2, 8, 20, 40, 70, 112, 168, 240]
+     lens, labels swapped (n_r' = l, l' = n_r, grade 2n_r' + l', mult rides on n_r'): [2, 2, 8, 8, 18, 18, 32, 32]
+PASS the mu = 2 fish-eye has exactly the oscillator's shells 2, 8, 20, 40, 70 (and sqrt(g+4)/2 = N + 3/2)
+PASS the label swap moves the grading but not the counts: the lens swapped is not the oscillator
+   The mu = 2 fish-eye in r: U = g r^2/(1 + r^4)^2 (a ring well, peak at r = 3^(-1/4)), not a flat bottom.
+PASS mu = 2: U(r) = Q/r^2 = r^2/(1 + r^4)^2
+   Within the family W = mu = d phi/d ln r: the lens is Maxwell on rho = r^(1/2) (r = |q|^2, run 2198), the mu = 2
+   well is Maxwell on rho = r^2 (|q| = r^2): the KS square read forwards and backwards; W -> 1/W exactly, Maxwell
+   (W = 1, the modem's own sphere) the fixed point.
+
+==============================================================================================================
+(1e) the swap t <-> phi on Mercator's cylinder: w = ln z -> i w, z -> z^i
+==============================================================================================================
+PASS z -> z^i: the circle |z| = e^t0 goes to a ray, the ray arg z = phi0 to the circle |z| = e^(-phi0)
+   circle |z| = e^t0 -> e^(-s) e^(i t0): the ray of angle t0 (a line); ray arg z = phi0 -> e^(-phi0) e^(i s): the
+   circle of radius e^(-phi0). Conformal, so the 2D zero-energy equation psi_tt + psi_phiphi + g Q(t) psi = 0 maps
+   exactly, locally, to psi_tt + psi_phiphi + g Q(phi) psi = 0: the well now depends on the ANGLE (not central),
+   and the 2 pi period moves from phi to t: the image is single-valued only if Q is 2 pi-periodic in t, which no
+   bound radial well is. Not a map of the radial problem. On the action torus it is the exchange of the two cycles,
+   which is the label swap of (1d): W -> 1/W on the grading only.
+
+==============================================================================================================
+(2) numbers: the windows, the label-swapped Madelung order against the nucleus, run 2207's W(l)
+==============================================================================================================
+   atom window (1/2, 3/5)  ->  inverted (5/3, 2)
+   atom window (1/2, 4/7)  ->  inverted (7/4, 2)
+PASS (1/2, 3/5) inverted is (5/3, 2) exactly
+   nucleus window (Pb, Woods-Saxon, run 2207): (2, 7/3); run 2200's walk (2, 5/2); Ca (2, 3)
+PASS the inverted atom window (5/3, 2) and the nucleus window (2, 7/3) are disjoint, touching at 2
+   Madelung's order with n_r <-> l (nuclear names, 2n_r + l <= 12): 1s 1p 2s 1d 2p 1f 3s 2d 1g 3p 2f 1h 4s 3d 2g 1i 1k
+   Woods-Saxon Pb (run 2207):                                       1s 1p 1d 2s 1f 2p 1g 2d 3s 1h 2f 3p 1i 2g 3d 4s 1k
+   pairwise inversions: 14 of 136: [('1d', '2s'), ('1f', '2p'), ('1g', '2d'), ('1g', '3s'), ('2d', '3s'), ('1h', '2f'), ('1h', '3p'), ('2f', '3p'), ('1i', '2g'), ('1i', '3d'), ('1i', '4s'), ('2g', '3d'), ('2g', '4s'), ('3d', '4s')]
+PASS every inversion lies inside one oscillator shell N = 2 n_r + l, and every pair inside a shell is inverted: the inverse of Madelung has the nucleus's shells, each shell's order exactly reversed
+PASS the inverse of Madelung puts 2s below 1d (W just below 2); the nucleus has 1d below 2s (W just above 2)
+   exact linear windows: swapped Madelung (first 17 levels) (Fraction(5, 3), Fraction(2, 1)), Pb (Fraction(2, 1), Fraction(7, 3))
+   Spin-orbit: the (2j+1)-weighted mean of <l.s> over j = l +- 1/2 is
+PASS zero for l = 1..6: spin-orbit splits about the centroid, so it cannot turn the 2s-below-1d order into 1d-below-2s (first order)
+
+   run 2207's classical W on the threshold / bound tori (n_r = 0 row, by l):
+     l   TF atom W   1/W_atom   Woods-Saxon W (Pb)   W_atom * W_nuc
+     0   0.5349     1.8695     2.215                1.185
+     1   0.5239     1.9088     2.481                1.300
+     2   0.5210     1.9194     2.639                1.375
+     3   0.5197     1.9242     2.735                1.421
+     4   0.5189     1.9272     2.789                1.447
+   s waves by n_r: TF [0.5349, 0.5643, 0.5815, 0.593, 0.6013]  1/W: [1.87, 1.772, 1.72, 1.686, 1.663]  WS: [2.215, 2.091, 2.052]
+PASS every inverse atom torus has 1/W < 2 (1.66 to 1.93); every nuclear torus W > 2 (2.05 to 2.79)
+PASS W_atom W_nuc > 1 on every l compared: [1.185 1.3   1.375 1.421 1.447]
+   Trends: 1/W_atom rises with l toward 2 from below (circular limit 1/0.516 = 1.94); W_nuc rises with l away
+   from 2. Both sit ABOVE their exact points in W (1/2 and 2), so on opposite sides once one is inverted.
+PASS tail integral int_0^inf ds/sqrt(e^(ks) - 1) = pi/k: in the radial limit Delta phi = 2 pi (1/k1 + 1/k2), so 1/W = 1/k1 + 1/k2 (additive over the two ends; a hard turning point adds 0)
+   lens: 1 + 1 = 2 (W = 1/2); TF atom: 1 + 1/2 = 3/2 (W -> 2/3); Coulomb at E < 0: 1 + 0 (W = 1);
+   flat bottom + hard wall (free motion inside, Q = E r^2, k = 2): 1/2 + 0 (W = 2): the straight line through the
+   centre, Delta phi = pi. The lens's radial orbit turns Delta phi = 4 pi (two full turns), the nucleus's pi.
+PASS disk billiard b/R = 0.05: Delta phi = 2 arccos(b/R) = 3.041551, W = pi/arccos(b/R) = 2.0658
+PASS disk billiard b/R = 0.5: Delta phi = 2 arccos(b/R) = 2.094395, W = pi/arccos(b/R) = 3.0000
+PASS disk billiard b/R = 0.9: Delta phi = 2 arccos(b/R) = 0.902054, W = pi/arccos(b/R) = 6.9654
+   So the sharp-edged nucleus has W in [2, infinity), 2 only for the radial line; its inverse 1/W in (0, 1/2]
+   lies BELOW the lens, while the atom lies above it.
+
+==============================================================================================================
+(3) the modem: alpha on the linear radius (nucleus) against alpha omega on the log radius (atom)
+==============================================================================================================
+PASS alpha omega = -(1/2) d alpha/d phi: the atom's profile is the derivative of the nucleus's (the nucleus's surface, where its spin-orbit term (1/r) dV/dr lives)
+PASS the flip alpha <-> omega sends the nuclear well -V0 alpha to -V0 omega = -V0 + V0 alpha: a bubble on a floor at -V0 that reaches infinity (a continuum), not a bound well
+   The atom's lens Q = lambda alpha omega(mu t) is self-dual under the flip (1b); the nucleus is not.
+   No map of (1a)-(1c) carries the lens to Woods-Saxon: each multiplies W by one constant or keeps it, so each keeps
+   'W the same on every orbit' (true of the lens, W = 1/2); Woods-Saxon's circular W runs sqrt 3 .. 3.26 (run 2207),
+   so it is not the image. The label swap (1d, 1e) acts on gradings, not on wells.
+   Near r = R: phi_nuc = (r - R)/(2a), phi_atom = mu ln(r/R) ~ mu (r - R)/R: the lens is a share with
+   diffuseness a_eff = R/(2 mu) = R at mu = 1/2 (all surface); Pb a/R = 0.088. The atom is the nucleus's
+   surface spread over the whole radius, read on ln r; the nucleus is the atom's share with its surface pulled in.
+
+checks: 35 PASS, 0 FAIL

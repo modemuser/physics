@@ -1,0 +1,7 @@
+T1. R_01 / [(alpha/omega) d_1(omega-dot/alpha)] = -4
+T1. R_02 / [(alpha/omega) d_2(omega-dot/alpha)] = -4
+T2. G_tt/N^2 - [12 h^2 - lap(omega)/(4 omega^5)] = 0
+T3. one moving body, with the flow: largest first-order entry of the ten 1.640e-142 (mixed ones 4.100e-143)
+T3. one moving body, without the flow: largest first-order entry of the ten 8.628e-02 (mixed ones 8.628e-02)
+    L^2 - N^2 for small u: 8*u - 2*u**2 + O(u**3)
+T4. waves: nonzero first-order components: {(1, 1): Derivative(f(t, z), (t, 2))/2 - Derivative(f(t, z), (z, 2))/2, (1, 2): Derivative(q(t, z), (t, 2))/2 - Derivative(q(t, z), (z, 2))/2, (2, 2): -Derivative(f(t, z), (t, 2))/2 + Derivative(f(t, z), (z, 2))/2}

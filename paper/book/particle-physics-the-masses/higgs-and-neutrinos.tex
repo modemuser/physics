@@ -1,0 +1,73 @@
+\section{The ten neutral lepton-doublet roots: Higgs and neutrino as two roles}\label{higgs-and-neutrinos}
+
+A mass needs a joining root with the Higgs's charges, and here we count what roots there are for the purpose. There are exactly ten neutral lepton-doublet roots in the tick's own labels, a root of kind $L$ with electric charge nought, one on each pair of the five places. They are one kind of root: the same charges, the same counts $(15, 15)$, the same day sum $3$, the same products with the W. Two of them, $a$ on the pair $P_a$ and $b$ on $P_b$, have
+
+\[\langle a, b\rangle = 0 \ \text{ if } P_a \cap P_b = \emptyset, \qquad \langle a, b\rangle = +1 \ \text{ if they share a place, and then } a - b \text{ is a mover.}\]
+
+Each is the joining root for exactly the three on disjoint pairs, and those three are neutrinos for it. The counts, the products and the three disjoint partners are theorems in Lean; the joins and the tables below are computed exactly.
+
+We read 'Higgs' and 'neutrino' as two roles of one slot, the slot being the kind of root that the ten share: the one that carries an amount is the Higgs, its three disjoint partners are the neutrinos, and taking another as the Higgs exchanges the roles. That is a reading. What follows from it is plain and negative. Amounts on all ten are one antisymmetric table $A$ over the five places, and the down-type and lepton masses are the complement of the up type's,
+
+\[m_u^2 + m_d^2 = S .\]
+
+Three neutral doublet members stay without mass exactly when one root carries the amount, and then the three generations are degenerate. The hierarchy is not in these tables. And all ten pair with the Z alike, where three light neutrinos are measured.
+
+\paragraph{One kind of root}
+Lean, for the tick's own labels and the standard order \mk{CRY-1694}:
+
+\begin{itemize}
+\item there are exactly ten neutral roots of kind $L$; each has 15 empty ticks, 15 with a bit, and day sum 3;
+\item each W root has one product, $+1$ or $-1$, with all ten;
+\item for two different ones, $\langle a, b\rangle = 0$ exactly when their pairs of places are disjoint; otherwise $\langle a, b\rangle = 1$, they share exactly one place, and $a - b$ is a mover;
+\item each has exactly three others on a disjoint pair.
+\end{itemize}
+Counts and day sum do not set the ten apart from the charged lepton-doublet roots, which have them too. Every lepton-doublet root, neutral or charged, has product $0$ with the two $\chi$ on its own pair of places and $-1$ with the other three (Lean) \mk{CRY-1681, CRY-1624}. That the ten sit one on each pair follows by one line by hand; with it, the relation 'disjoint' on the ten is Petersen's graph, three lines at every point \mk{CRY-1694}. Of the 45 pairs of the ten, 15 are disjoint and 30 share a place \mk{CRY-1627}.
+
+\paragraph{Two roles}
+For a right-handed electron $e^c_k$ at place $k$, a charged lepton-doublet root $\ell_b$ and a neutral one $a$,
+
+\[e^c_k + \ell_b + a = 0 \iff P_a \cap P_b = \emptyset \ \text{ and } k \text{ is the fifth place}\]
+
+(Lean, as the lepton join of the section before) \mk{CRY-1694, CRY-1693}. So root $a$ is the joining root for the doublet on each of the three pairs disjoint from its own, and the relation is symmetric: each of the ten is the joining root for three and a neutrino for the same three, 30 ordered pairs. One root makes 3 charged-lepton and 9 down-type joins; its opposite makes 6 up-type joins and 6 joins of a mover with a doublet (computed exactly) \mk{CRY-1627}.
+
+The gauge roots cannot tell the ten apart. The tick tells them apart only as $5 + 5$: over a day the five on neighbouring pairs of the ring of five carry one pattern of bits, shifted in time, and the other five another. The turn of three fixes one pair, $\{4, X\}$. With the joining root there, the neutrinos of generations 3 and 1 carry its pattern, shifted, and the neutrino of generation 2 the other (computed exactly) \mk{CRY-1627}.
+
+\paragraph{Amounts on all ten}
+Let the ten roots carry amounts $h_P$, one for each pair $P$ of places. They are one antisymmetric $5\times5$ table $A$ over the places. With $S = \sum_P h_P^2$ and $E$ the $5\times10$ table of tens against five-bars, the same for the leptons and the down type,
+
+\[E E^T = S - A A^T .\]
+
+With $x = m^2$ the up type has $x\,(x^2 - Sx + D)^2 = 0$ and the leptons and the down type $(x - S)(x^2 - Sx + D)^2 = 0$, $D$ a sum of squared Pfaffians of $A$. So over the five places
+
+\[\text{up: } (s_1, s_1, s_2, s_2, 0), \qquad \text{down and lepton: } \big(\sqrt{s_1^2 + s_2^2},\ s_1, s_1, s_2, s_2\big), \qquad m_u^2 + m_d^2 = S\]
+
+on each ten: equal pairs whatever the amounts, and the ten that the up type leaves without mass is the heaviest of the others. This is computed exactly, the same in 16 choices of the bracket's signs; it is not Lean \mk{CRY-1629}.
+
+Cases, computed with predictions written first \mk{CRY-1629}:
+
+\begin{itemize}
+\item An amount $v$ on $\{4, X\}$ alone gives three equal leptons, three equal down-type masses and no up-type term on the generations (predicted, held).
+\item Amounts $a, b, c$ on the three neutrino roots besides give $(v, v, \sqrt{v^2 + a^2 + b^2 + c^2})$: two stay equal, and leptons and down type split alike (the prediction of a small second-order term failed).
+\item Two amounts $v, w$ on disjoint pairs: the ten at the fifth place has $\sqrt{v^2 + w^2}$, two tens have $v$, two have $w$.
+\item In the neutral table a root's amount gives the doublet root on $P$ an entry exactly when the pairs share one place. So the three a root serves as joining root are exactly the three it leaves without mass: three neutral doublet members stay without mass exactly when one root carries the amount.
+\end{itemize}
+So, at tree level from amounts on roots, 'which one is the Higgs' and 'three light neutrinos' are the same statement, and then the three generations are degenerate.
+
+The neutral table of forty has rank 24, 26, 34, 32, 36 for one amount, a triangle of three, those with the disjoint pair, two disjoint pairs, all ten; with amounts on all twenty movers as well still 36: two of the ten neutral doublet members stay without a mass (computed, three sign conventions \mk{CRY-1731}; in Lean for typed whole-number amounts: the forty roots are typed and proved to lie in the root lattice, the ranks are 24, 26, 34, 32, 36 as stated, and with all ten amounts on, two independent vectors supported on the doublet roots have no mass \mk{CRY-1852}). The ranks are for those typed amounts; the rank for generic amounts is not a theorem, and equal amounts on a root and its opposite is a choice \mk{CRY-1852}. The six that get a mass with one amount each pair with one mover, at the scale of the amount itself \mk{CRY-1709}.
+
+\paragraph{Against the Z}
+The Z's direction $z$, with $\langle z, z\rangle = 5/16$, pairs with every generation's neutrino at $1/2$, the fourth's exactly as the three; and all ten neutral lepton-doublet roots pair with it at $1/2$, their opposites at $-1/2$ (Lean for the pairings; the count by cases computed) \mk{CRY-1576, CRY-1695}. The measured number of light neutrinos is $2.9963 \pm 0.0074$ \mk{CRY-1576} \cite{pdg2026}. By the charges alone the count is 4 in the older labels and 10 in the tick's own; with a joining root on $\{4, X\}$ there are three on disjoint pairs and six that share a place with it, all at $1/2$. Three is reached only if the others are heavy, by a factor above $10^{11}$ that nothing computed carries \mk{CRY-1576, CRY-1695}. This is a count of pairings; no width and no mass is computed.
+
+\paragraph{What is open}
+\begin{itemize}
+\item Which of the ten carries an amount. Nothing in the charges, the counts or the W's products picks one.
+\item Amounts on several at once: they give masses and mixing together, and equal pairs in every case \mk{CRY-1629}.
+\item The hierarchy. It is not in these tables. The candidates left are places identified by a reflection (the section on two places as one), amounts not on roots, the movers at second order, and how often left meets right \mk{CRY-1629}.
+\item Three light neutrinos against four or ten that pair with the Z alike: the tension stands \mk{CRY-1695}.
+\item That Higgs and neutrino are two roles of one slot stays a reading. What is proved is that counts, day sum and the W's products do not tell the ten apart, and how their pairs of places meet \mk{CRY-1694}.
+\end{itemize}
+
+\paragraph{What is shown, and what is not}
+Proved in Lean: there are exactly ten neutral lepton-doublet roots, all with counts $(15, 15)$ and day sum 3; each W root has one product with all ten; two of them have product 0 if and only if their pairs of places are disjoint, and otherwise $+1$ with a mover as their difference; each is disjoint from three \mk{L CRY-1694}. Every lepton-doublet root sits on exactly two of the five places and meets the three $\chi$ not on its pair \mk{L CRY-1681}. Computed exactly: that each of the ten is the joining root for the three on disjoint pairs and a neutrino for the same three, and that over a day the five on neighbouring pairs of the ring carry one pattern of bits, shifted, and the other five another \mk{C CRY-1627}; and the table of amounts on all ten, with $EE^T = S - AA^T$ \mk{C CRY-1629}. A reading: that Higgs and neutrino are two roles of one slot \mk{R CRY-1627, CRY-1694}.
+
+What stays open: which of the ten carries an amount, and amounts on several at once (blank 72); the hierarchy is not in these tables, since with one root carrying the amount the three generations are degenerate.

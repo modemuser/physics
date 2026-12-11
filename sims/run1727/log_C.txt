@@ -1,0 +1,38 @@
+unit weights                 V11=80 V20=16625 V28=278208 | mid 207.81 (+0.0051) end 3477.6 (+0.0001) | Koide mid 16542.3 ratio 206.78; V20 vs Koide mid +0.00500
+w=|height|                   V11=7.78879e+10 V20=2.0093e+14 V28=1.53372e+15 | mid 2579.7 (+11.4765) end 19691 (+4.6630) | Koide mid 1.0181e+14 ratio 1307.1; V20 vs Koide mid +0.97358
+w=|a_j|                      values 0 2116 12352  (nonpositive)
+w=2+a_j                      V11=114444 V20=1.42276e+06 V28=4.7444e+07 | mid 12.432 (-0.9399) end 414.56 (-0.8808) | Koide mid 1.93124e+06 ratio 16.875; V20 vs Koide mid -0.26329
+w=1+cos(2pi j 1/30)          V11=836.639 V20=1915.68 V28=117772 | mid 2.2897 (-0.9889) end 140.77 (-0.9595) | Koide mid 3030.23 ratio 3.6219; V20 vs Koide mid -0.36781
+w=1+sin(2pi j 1/30)          V11=4974.22 V20=255945 V28=343941 | mid 51.454 (-0.7511) end 69.145 (-0.9801) | Koide mid 5151.37 ratio 1.0356; V20 vs Koide mid +48.68490
+w=1+cos(2pi j 7/30)          V11=11.1463 V20=10399.7 V28=363565 | mid 933.01 (+3.5124) end 32617 (+8.3804) | Koide mid 24562.1 ratio 2203.6; V20 vs Koide mid -0.57660
+w=1+sin(2pi j 7/30)          V11=18.8985 V20=15490 V28=408302 | mid 819.64 (+2.9641) end 21605 (+5.2133) | Koide mid 27200.8 ratio 1439.3; V20 vs Koide mid -0.43053
+w=1+cos(2pi j 11/30)         V11=6.92466 V20=13412.6 V28=359622 | mid 1936.9 (+8.3676) end 51934 (+13.9355) | Koide mid 24605.7 ratio 3553.3; V20 vs Koide mid -0.45490
+w=1+sin(2pi j 11/30)         V11=12.2244 V20=4682.5 V28=225760 | mid 383.05 (+0.8525) end 18468 (+4.3112) | Koide mid 14947.7 ratio 1222.8; V20 vs Koide mid -0.68674
+w=1+cos(2pi j 13/30)         V11=3.36025 V20=11434.4 V28=280944 | mid 3402.9 (+15.4573) end 83608 (+23.0447) | Koide mid 19420.3 ratio 5779.4; V20 vs Koide mid -0.41121
+w=1+sin(2pi j 13/30)         V11=13.5911 V20=11596.2 V28=232942 | mid 853.22 (+3.1264) end 17139 (+3.9291) | Koide mid 15375.4 ratio 1131.3; V20 vs Koide mid -0.24580
+w=1+cos(2pi j 17/30)         V11=3.36025 V20=11434.4 V28=280944 | mid 3402.9 (+15.4573) end 83608 (+23.0447) | Koide mid 19420.3 ratio 5779.4; V20 vs Koide mid -0.41121
+w=1+sin(2pi j 17/30)         V11=10.088 V20=5958.53 V28=301537 | mid 590.65 (+1.8566) end 29891 (+7.5962) | Koide mid 20316 ratio 2013.9; V20 vs Koide mid -0.70671
+w=1+cos(2pi j 19/30)         V11=6.92466 V20=13412.6 V28=359622 | mid 1936.9 (+8.3676) end 51934 (+13.9355) | Koide mid 24605.7 ratio 3553.3; V20 vs Koide mid -0.45490
+w=1+sin(2pi j 19/30)         V11=2.35494 V20=5935.87 V28=277017 | mid 2520.6 (+11.1905) end 1.1763e+05 (+32.8296) | Koide mid 19263.5 ratio 8180; V20 vs Koide mid -0.69186
+w=1+cos(2pi j 23/30)         V11=11.1463 V20=10399.7 V28=363565 | mid 933.01 (+3.5124) end 32617 (+8.3804) | Koide mid 24562.1 ratio 2203.6; V20 vs Koide mid -0.57660
+w=1+sin(2pi j 23/30)         V11=2.69789 V20=3306.79 V28=163121 | mid 1225.7 (+4.9279) end 60462 (+16.3882) | Koide mid 11200.5 ratio 4151.6; V20 vs Koide mid -0.70476
+w=1+cos(2pi j 29/30)         V11=836.639 V20=1915.68 V28=117772 | mid 2.2897 (-0.9889) end 140.77 (-0.9595) | Koide mid 3030.23 ratio 3.6219; V20 vs Koide mid -0.36781
+w=1+sin(2pi j 29/30)         V11=5.2824e-05 V20=41.0036 V28=218612 | mid 7.7623e+05 (+3753.1079) end 4.1385e+09 (+1190181.5781) | Koide mid 15693 ratio 2.9708e+08; V20 vs Koide mid -0.99739
+copy1 w=p^2                  V11=3.23841e-23 V20=2.78931e-05 V28=0.000752002 | mid 8.6132e+17 (+4165632203799774.5000) end 2.3221e+19 (+6678166026183593.0000) | Koide mid 5.39913e-05 ratio 1.6672e+18; V20 vs Koide mid -0.48338
+copy1 w=|p|                  V11=6.09864e-20 V20=0.0800781 V28=1.93555 | mid 1.313e+18 (+6350342868387610.0000) end 3.1737e+19 (+9127276824467548.0000) | Koide mid 0.138966 ratio 2.2786e+18; V20 vs Koide mid -0.42376
+copy1 w=frame sum            V11=7.03365e+07 V20=1.61346e+10 V28=5.94694e+11 | mid 229.39 (+0.1094) end 8455 (+1.4315) | Koide mid 3.78636e+10 ratio 538.32; V20 vs Koide mid -0.57388
+copy2 w=p^2                  V11=5.36442e-07 V20=8.43238e-05 V28=0.00141338 | mid 157.19 (-0.2398) end 2634.7 (-0.2423) | Koide mid 8.1665e-05 ratio 152.23; V20 vs Koide mid +0.03256
+copy2 w=|p|                  V11=0.000732422 V20=0.192139 V28=3.25586 | mid 262.33 (+0.2687) end 4445.3 (+0.2784) | Koide mid 0.197925 ratio 270.23; V20 vs Koide mid -0.02924
+copy2 w=frame sum            V11=6.61045e+08 V20=3.22277e+10 V28=9.50643e+11 | mid 48.753 (-0.7642) end 1438.1 (-0.5864) | Koide mid 5.07528e+10 ratio 76.777; V20 vs Koide mid -0.36501
+copy3 w=p^2                  V11=1.67504e-23 V20=7.12089e-06 V28=0.000106603 | mid 4.2512e+17 (+2056009551646826.7500) end 6.3642e+18 (+1830265119470811.5000) | Koide mid 7.65374e-06 ratio 4.5693e+17; V20 vs Koide mid -0.06962
+copy3 w=|p|                  V11=1.01644e-19 V20=0.0651855 V28=1.02539 | mid 6.4131e+17 (+3101600388767344.5000) end 1.0088e+19 (+2901203026949810.5000) | Koide mid 0.0736197 ratio 7.2429e+17; V20 vs Koide mid -0.11456
+copy3 w=frame sum            V11=1.34038e+08 V20=1.87147e+10 V28=4.99641e+11 | mid 139.62 (-0.3247) end 3727.6 (+0.0720) | Koide mid 2.99038e+10 ratio 223.1; V20 vs Koide mid -0.37417
+copy4 w=p^2                  V11=0.000391066 V20=29.7816 V28=160.537 | mid 76155 (+367.3100) end 4.1051e+05 (+117.0582) | Koide mid 11.3308 ratio 28974; V20 vs Koide mid +1.62836
+copy4 w=|p|                  V11=0.032959 V20=280.198 V28=1969.75 | mid 8501.4 (+40.1156) end 59764 (+16.1873) | Koide mid 135.215 ratio 4102.5; V20 vs Koide mid +1.07224
+copy4 w=frame sum            V11=9.59216e+09 V20=6.87257e+12 V28=7.46738e+13 | mid 716.48 (+2.4651) end 7784.9 (+1.2388) | Koide mid 4.73012e+12 ratio 493.12; V20 vs Koide mid +0.45294
+bases: window0 containing {0,1} V11=37 V20=1885 V28=20288 | mid 50.946 (-0.7536) end 548.32 (-0.8423) | Koide mid 892.953 ratio 24.134; V20 vs Koide mid +1.11097
+bases: window0 avoiding {0,1} V11=7 V20=7260 V28=147200 | mid 1037.1 (+4.0160) end 21029 (+5.0476) | Koide mid 9796.3 ratio 1399.5; V20 vs Koide mid -0.25890
+bases: window-1 containing {29,0,1} V11=28 V20=638 V28=5440 | mid 22.786 (-0.8898) end 194.29 (-0.9441) | Koide mid 165.914 ratio 5.9255; V20 vs Koide mid +2.84537
+bases: window-1 avoiding {29,0,1} V11=1 V20=4752 V28=106496 | mid 4752 (+21.9822) end 1.065e+05 (+29.6269) | Koide mid 7393.53 ratio 7393.5; V20 vs Koide mid -0.35728
+positive links only          V11=1 V20=1 V28=432 | mid 1 (-0.9952) end 432 (-0.8758) | Koide mid 17.8026 ratio 17.803; V20 vs Koide mid -0.94383
+positive-link counts per k: {11: 8, 20: 8, 28: 13}

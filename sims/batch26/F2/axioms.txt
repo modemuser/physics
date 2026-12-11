@@ -1,0 +1,9 @@
+'Physics.Attach.Batch26.AveragedFrame.ladder_interval_algebraic_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.AveragedFrame.all_128_matter_averaged_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.AveragedFrame.m_roots_averaged_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

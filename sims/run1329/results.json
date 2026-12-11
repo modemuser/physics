@@ -1,0 +1,78 @@
+{
+ "all_ok": true,
+ "summary": {
+  "two places, two links | loop sign -1": {
+   "n": 15,
+   "lap": [
+    "onto the odd copy (112 pairs + 128 odd patterns)"
+   ],
+   "two_laps": [
+    "onto the 240"
+   ],
+   "frame_places_with_odd_copy": 20,
+   "all_ok": true
+  },
+  "two places, two links | loop sign 1": {
+   "n": 25,
+   "lap": [
+    "onto the 240"
+   ],
+   "two_laps": [
+    "onto the 240"
+   ],
+   "frame_places_with_odd_copy": 25,
+   "all_ok": true
+  },
+  "triangle | loop sign -1": {
+   "n": 22,
+   "lap": [
+    "onto the odd copy (112 pairs + 128 odd patterns)"
+   ],
+   "two_laps": [
+    "onto the 240"
+   ],
+   "frame_places_with_odd_copy": 29,
+   "all_ok": true
+  },
+  "triangle | loop sign 1": {
+   "n": 18,
+   "lap": [
+    "onto the 240"
+   ],
+   "two_laps": [
+    "onto the 240"
+   ],
+   "frame_places_with_odd_copy": 29,
+   "all_ok": true
+  },
+  "square | loop sign -1": {
+   "n": 19,
+   "lap": [
+    "onto the odd copy (112 pairs + 128 odd patterns)"
+   ],
+   "two_laps": [
+    "onto the 240"
+   ],
+   "frame_places_with_odd_copy": 36,
+   "all_ok": true
+  },
+  "square | loop sign 1": {
+   "n": 21,
+   "lap": [
+    "onto the 240"
+   ],
+   "two_laps": [
+    "onto the 240"
+   ],
+   "frame_places_with_odd_copy": 39,
+   "all_ok": true
+  }
+ },
+ "off_loop_single_NOT_on_even_loop": "onto the odd copy (112 pairs + 128 odd patterns)",
+ "single_NOT_pairs_odds_evens": [
+  112,
+  128,
+  0
+ ],
+ "pairs_kept_by_2000_random": true
+}

@@ -1,0 +1,25 @@
+W1  fine ticks, g = 2e-5 a tick; the signal traced back 'blue' e-foldings
+    w/g   exp(-2 pi w/g)   blue=6       blue=8       blue=10      highest pitch at blue=10 (turns a tick)
+    0.25   2.0788e-01   2.0796e-01   2.0781e-01   2.0781e-01   0.018
+    0.50   4.3214e-02   4.3214e-02   4.3214e-02   4.3214e-02   0.035
+    1.00   1.8674e-03   1.8674e-03   1.8674e-03   1.8674e-03   0.070
+    1.50   8.0700e-05   8.0699e-05   8.0700e-05   8.0699e-05   0.105
+    2.00   3.4873e-06   3.4873e-06   3.4873e-06   3.4874e-06   0.140
+W2  coarser ticks, blue = 10, w/g = 1: ratio over exp(-2 pi), and the highest pitch needed (turns a tick; above 0.5 cannot be on ticks)
+    g = 2e-05: ratio/weight 1.0000 ; highest pitch 0.070
+    g = 1e-04: ratio/weight 1.0000 ; highest pitch 0.351
+    g = 2e-04: ratio/weight 1.0000 ; highest pitch 0.701
+    g = 4e-04: ratio/weight 1.0000 ; highest pitch 1.402
+    g = 1e-03: ratio/weight 0.9775 ; highest pitch 3.506
+    g = 3e-03: ratio/weight 0.4929 ; highest pitch 10.506
+    late end of the window moved (w/g = 1, 2; g = 2e-5): ratio/weight [np.float64(1.0405), np.float64(0.9986), np.float64(1.0002), np.float64(0.9961), np.float64(1.0003), np.float64(1.0)]
+W3  a signal that is a plain number going up and down (no sense of turning): ratio
+    w/g = 0.5: 1.000000000000
+    w/g = 1.0: 1.000000000000
+    w/g = 2.0: 1.000000000000
+W2b traced back only 6 e-foldings, w/g = 1: ratio/weight and highest pitch (turns a tick)
+    g = 1e-03: 1.0000 ; 0.064
+    g = 3e-03: 1.0000 ; 0.193
+    g = 6e-03: 1.0000 ; 0.385
+    g = 1e-02: 1.0000 ; 0.642
+    g = 2e-02: 0.9997 ; 1.284

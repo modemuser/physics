@@ -1,0 +1,761 @@
+{
+ "roots_reversed_by_W15": [
+  [
+   -1,
+   -2,
+   -2,
+   -3,
+   -2,
+   -2,
+   -1,
+   -1
+  ],
+  [
+   1,
+   2,
+   2,
+   3,
+   2,
+   2,
+   1,
+   1
+  ]
+ ],
+ "gamma_in_simple_root_coords": [
+  -1,
+  -2,
+  -2,
+  -3,
+  -2,
+  -2,
+  -1,
+  -1
+ ],
+ "b_in_simple_root_coords": [
+  -3,
+  -6,
+  -8,
+  -15,
+  -10,
+  -6,
+  -3,
+  -1
+ ],
+ "f_mod2_equals_gamma_pairing_mod2": true,
+ "w30_is_diagonal": true,
+ "w30_equals_(-1)^<alpha,gamma>_on_roots_and_1_on_h": true,
+ "(b+gamma)/2_integral": true,
+ "(b-gamma)/2_integral": true,
+ "b/2_integral": false,
+ "gamma/2_integral": false,
+ "norm_(b+gamma)/2": 8,
+ "b_and_gamma_mod_2_coordinates": [
+  [
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  [
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1
+  ]
+ ],
+ "order_of_lift_t_w_vs_c_mod_1": {
+  "0": {
+   "m": 2,
+   "order_of_t_w_hat": 60
+  },
+  "1/2": {
+   "m": 1,
+   "order_of_t_w_hat": 30
+  },
+  "1/3": {
+   "m": 6,
+   "order_of_t_w_hat": 180
+  },
+  "2/3": {
+   "m": 6,
+   "order_of_t_w_hat": 180
+  },
+  "1/4": {
+   "m": 4,
+   "order_of_t_w_hat": 120
+  },
+  "3/4": {
+   "m": 4,
+   "order_of_t_w_hat": 120
+  },
+  "1/5": {
+   "m": 10,
+   "order_of_t_w_hat": 300
+  },
+  "2/5": {
+   "m": 10,
+   "order_of_t_w_hat": 300
+  },
+  "3/5": {
+   "m": 10,
+   "order_of_t_w_hat": 300
+  },
+  "4/5": {
+   "m": 10,
+   "order_of_t_w_hat": 300
+  },
+  "1/6": {
+   "m": 3,
+   "order_of_t_w_hat": 90
+  },
+  "5/6": {
+   "m": 3,
+   "order_of_t_w_hat": 90
+  },
+  "1/7": {
+   "m": 14,
+   "order_of_t_w_hat": 420
+  },
+  "2/7": {
+   "m": 14,
+   "order_of_t_w_hat": 420
+  },
+  "3/7": {
+   "m": 14,
+   "order_of_t_w_hat": 420
+  },
+  "4/7": {
+   "m": 14,
+   "order_of_t_w_hat": 420
+  },
+  "5/7": {
+   "m": 14,
+   "order_of_t_w_hat": 420
+  },
+  "6/7": {
+   "m": 14,
+   "order_of_t_w_hat": 420
+  },
+  "1/8": {
+   "m": 8,
+   "order_of_t_w_hat": 240
+  },
+  "3/8": {
+   "m": 8,
+   "order_of_t_w_hat": 240
+  },
+  "5/8": {
+   "m": 8,
+   "order_of_t_w_hat": 240
+  },
+  "7/8": {
+   "m": 8,
+   "order_of_t_w_hat": 240
+  },
+  "1/9": {
+   "m": 18,
+   "order_of_t_w_hat": 540
+  },
+  "2/9": {
+   "m": 18,
+   "order_of_t_w_hat": 540
+  },
+  "4/9": {
+   "m": 18,
+   "order_of_t_w_hat": 540
+  },
+  "5/9": {
+   "m": 18,
+   "order_of_t_w_hat": 540
+  },
+  "7/9": {
+   "m": 18,
+   "order_of_t_w_hat": 540
+  },
+  "8/9": {
+   "m": 18,
+   "order_of_t_w_hat": 540
+  },
+  "1/10": {
+   "m": 5,
+   "order_of_t_w_hat": 150
+  },
+  "3/10": {
+   "m": 5,
+   "order_of_t_w_hat": 150
+  },
+  "7/10": {
+   "m": 5,
+   "order_of_t_w_hat": 150
+  },
+  "9/10": {
+   "m": 5,
+   "order_of_t_w_hat": 150
+  },
+  "1/11": {
+   "m": 22,
+   "order_of_t_w_hat": 660
+  },
+  "2/11": {
+   "m": 22,
+   "order_of_t_w_hat": 660
+  },
+  "3/11": {
+   "m": 22,
+   "order_of_t_w_hat": 660
+  },
+  "4/11": {
+   "m": 22,
+   "order_of_t_w_hat": 660
+  },
+  "5/11": {
+   "m": 22,
+   "order_of_t_w_hat": 660
+  },
+  "6/11": {
+   "m": 22,
+   "order_of_t_w_hat": 660
+  },
+  "7/11": {
+   "m": 22,
+   "order_of_t_w_hat": 660
+  },
+  "8/11": {
+   "m": 22,
+   "order_of_t_w_hat": 660
+  },
+  "9/11": {
+   "m": 22,
+   "order_of_t_w_hat": 660
+  },
+  "10/11": {
+   "m": 22,
+   "order_of_t_w_hat": 660
+  },
+  "1/12": {
+   "m": 12,
+   "order_of_t_w_hat": 360
+  },
+  "5/12": {
+   "m": 12,
+   "order_of_t_w_hat": 360
+  },
+  "7/12": {
+   "m": 12,
+   "order_of_t_w_hat": 360
+  },
+  "11/12": {
+   "m": 12,
+   "order_of_t_w_hat": 360
+  }
+ },
+ "order30_exactly_for_c_mod_1": [
+  "1/2"
+ ],
+ "order60_for_c_mod_1": [
+  "0"
+ ],
+ "residual_(tw)^30_vs_exp(2 pi i ad(gamma/2+cb))_6_random_x": [
+  7.426537329574257e-14,
+  1.5393713663616247e-14,
+  6.738285521830392e-14,
+  6.283038424959892e-14,
+  9.958961993022751e-14,
+  1.0833780182504383e-14
+ ],
+ "lift_c_half_residual_M30_minus_I": 4.289830510009564e-15,
+ "lift_c_half_distance_of_M6_M10_M15_from_I": {
+  "6": 4.0,
+  "10": 4.0,
+  "15": 3.0
+ },
+ "lift_c_half_order": 30,
+ "lift_c_half_eigenvalue_30ths_multiplicities": {
+  "0": 18,
+  "1": 6,
+  "2": 4,
+  "3": 12,
+  "4": 4,
+  "5": 8,
+  "6": 13,
+  "7": 6,
+  "8": 4,
+  "9": 12,
+  "10": 9,
+  "11": 6,
+  "12": 13,
+  "13": 6,
+  "14": 4,
+  "15": 16,
+  "16": 4,
+  "17": 6,
+  "18": 13,
+  "19": 6,
+  "20": 9,
+  "21": 12,
+  "22": 4,
+  "23": 6,
+  "24": 13,
+  "25": 8,
+  "26": 4,
+  "27": 12,
+  "28": 4,
+  "29": 6
+ },
+ "lift_c_half_phase_dev": 2.1316282072803006e-14,
+ "[e,f]_acts_as_<alpha,gamma>_on_roots_residual": 0.0,
+ "sl2_triple_sign_flip_of_f": false,
+ "sl2_triple_ok_ad_h_ef": [
+  0.0,
+  0.0
+ ],
+ "weights_of_ad_h_gamma_on_248": {
+  "-2": 1,
+  "-1": 56,
+  "0": 134,
+  "1": 56,
+  "2": 1
+ },
+ "dim_even_odd": [
+  136,
+  112
+ ],
+ "odd_weights_under_h_gamma": {
+  "-1": 56,
+  "1": 56
+ },
+ "dim_centraliser_of_A1_gamma": 133,
+ "h_gamma_element_ad_matches": 0.0,
+ "rank_E7_plus_A1": 136,
+ "E7_plus_A1_equals_even_part_residual": 1.4432899320127035e-15,
+ "E7_bracket_closed_in_E7_residual(sample)": 1.7763568394002505e-15,
+ "E7_commutes_with_A1_residual": 3.3306690738754696e-16,
+ "roots_orthogonal_to_gamma": 126,
+ "dim_E7_from_roots": 133,
+ "casimir_on_odd_part_residual_to_3/2": 0.0,
+ "casimir_on_even_part_E7_residual_to_0": 1.3322676295501878e-15,
+ "casimir_on_A1_adjoint_residual_to_4": 0.0,
+ "odd_part_h_eigenvalues_pm1_each": [
+  56,
+  56
+ ],
+ "odd_part_preserved_by_A1": 0.0,
+ "quaternion_residuals_I2,J2,K2,IJ-K,JK-I,KI-J": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "K_equals_-i_ad(e+f)_on_odd_residual": 0.0,
+ "quaternionic_dimension_112/4": 28,
+ "[odd,odd]_odd_component_norm": 0.0,
+ "[even,odd]_even_component_norm": 0.0,
+ "[even,even]_odd_component_norm": 0.0,
+ "[odd,odd]_even_component_norm_nonzero": 12.431664726332034,
+ "pairs_of_odd_roots_whose_sum_is_a_root_and_that_sum_is_even": [
+  1568,
+  1568
+ ],
+ "even_roots_for_norm2_class_(gamma)_and_dim": [
+  128,
+  136
+ ],
+ "even_roots_for_norm4_class_(gamma+orthogonal_root)_and_dim": [
+  112,
+  120,
+  4
+ ],
+ "Lambda_mod_2Lambda_classes_norm2_norm4_zero": [
+  120,
+  135,
+  1,
+  "120+135+1=256 (by hand: 240/2, 2160/16)"
+ ],
+ "n_odd_roots": 112,
+ "old_labels_KIND_of_the_112_odd": {
+  "W_boson": 2,
+  "leptoquark_3_2": 6,
+  "other_triplet_or_10_6": 20,
+  "matter_lepton": 16,
+  "matter_quark": 48,
+  "Higgs_10_6": 12,
+  "room_carrier": 8
+ },
+ "old_labels_KIND_of_the_128_even": {
+  "gluon": 6,
+  "leptoquark_3_2": 6,
+  "other_triplet_or_10_6": 36,
+  "matter_lepton": 16,
+  "matter_quark": 48,
+  "Higgs_10_6": 12,
+  "room_carrier": 4
+ },
+ "old_labels_CLASS_names_of_odd(coarse)": {
+  "W_boson": 2,
+  "leptoquark_3_2": 6,
+  "other_triplet_or_10_6": 20,
+  "matter(-nu": 2,
+  "matter(-u^c": 6,
+  "matter(-u": 6,
+  "matter(-nu^c": 2,
+  "matter(nu^c": 2,
+  "matter(u": 6,
+  "matter(u^c": 6,
+  "matter(nu": 2,
+  "Higgs_10_6": 12,
+  "matter(-e": 2,
+  "matter(-d^c": 6,
+  "matter(-d": 6,
+  "matter(-e^c": 2,
+  "room_carrier": 8,
+  "matter(e^c": 2,
+  "matter(d": 6,
+  "matter(d^c": 6,
+  "matter(e": 2
+ },
+ "old_T3_equals_<alpha,alpha_2>/2": true,
+ "old_weak_doublets_count": 112,
+ "overlap_old_weak_doublets_with_the_112_odd": 56,
+ "old_matter_(128)_in_odd": 64,
+ "old_matter_(128)_total": 128,
+ "old_matter_split_by_odd_parity_of_old_names": {
+  "(False, 'W_boson')": 2,
+  "(False, 'leptoquark_3_2')": 6,
+  "(False, 'other_triplet_or_10_6')": 20,
+  "(True, 'matter_lepton')": 16,
+  "(True, 'matter_quark')": 48,
+  "(False, 'Higgs_10_6')": 12,
+  "(False, 'room_carrier')": 8
+ },
+ "run1826_W_equals_run1837_W": true,
+ "run1826_roots_same_coordinates": true,
+ "tick_frame_gamma_is_c3_minus_c4": true,
+ "tick_frame_odd_iff_weak_doublet(T3'=+-1/2)": true,
+ "tick_frame_kinds_(kind,f)_of_the_112_odd": {
+  "('L', -3)": 20,
+  "('Lbar', 3)": 20,
+  "('Q', 1)": 30,
+  "('Qbar', -1)": 30,
+  "('X', -5)": 6,
+  "('X', 5)": 6
+ },
+ "tick_frame_kinds_(kind,f)_of_the_128_even": {
+  "('W', 0)": 2,
+  "('d^c', 2)": 30,
+  "('dbar', -2)": 30,
+  "('e^c', 6)": 5,
+  "('ebar', -6)": 5,
+  "('gluon', 0)": 6,
+  "('nu^c/singlet', 0)": 20,
+  "('u^c', -4)": 15,
+  "('ubar(u)', 4)": 15
+ },
+ "tick_frame_weak_label_counts_odd,even": [
+  {
+   "2": 112
+  },
+  {
+   "1": 126,
+   "3": 2
+  }
+ ],
+ "tick_frame_odd_by_|f|": {
+  "1": 60,
+  "3": 40,
+  "5": 12
+ },
+ "tick_frame_odd_by_kind": {
+  "L": 20,
+  "Lbar": 20,
+  "Qbar": 30,
+  "Q": 30,
+  "X": 12
+ },
+ "H_order_on_labels": 30,
+ "H15_equals_reflection_in_alpha_2": true,
+ "H_lift_order": 60,
+ "H_lift_30th_power_is_(-1)^<alpha,alpha_2>_on_roots_1_on_h": true,
+ "H_sign_equals_(-1)^(2 T3_old)": true,
+ "H_flipped_by_old_T3": {
+  "('0.0', 1)": 126,
+  "('1.0', 1)": 2,
+  "('0.5', -1)": 112
+ },
+ "H_fixed_line_dim": 1,
+ "H_flipped_old_kinds": {
+  "leptoquark_3_2": 12,
+  "other_triplet_or_10_6": 12,
+  "matter_lepton": 16,
+  "matter_quark": 48,
+  "Higgs_10_6": 24
+ },
+ "H_flipped_count": 112,
+ "n_gamma_integral_residual": 0.0,
+ "n_gamma_order_is_4": true,
+ "n_gamma_squared_equals_w30": true,
+ "n_gamma_acts_on_h_as_s_gamma": true,
+ "w^15_vs_n_gamma_ratio_is_diagonal_(torus)_residual": 0.0,
+ "w^15_n_gamma^-1_phases_on_roots_values": [
+  1
+ ],
+ "theta_coords": [
+  2,
+  3,
+  4,
+  6,
+  5,
+  4,
+  3,
+  2
+ ],
+ "<theta,alpha_j>": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1
+ ],
+ "[E_-theta,E_theta]_acts_as_<alpha,-theta>_residual": 0.0,
+ "n0_finite_part_is_s_theta": true,
+ "n0_shift_equals_<beta,theta>": true,
+ "n0_shift_sign_check_alt_(minus)": false,
+ "tits_relations_braid_or_commute_on_real_root_vectors_failures_of_36": 0,
+ "n_i^2_is_(-1)^<alpha,alpha_i>_on_roots": true,
+ "affine_tick_30th_power_on_E_alpha_t^n": {
+  "outward_(project)": {
+   "standard_lift_all_n_i_plain": {
+    "returns": true,
+    "s_class_vs_(-1)^k": "(-1)^k",
+    "k_histogram": {
+     "-6": 5,
+     "-5": 6,
+     "-4": 15,
+     "-3": 20,
+     "-2": 30,
+     "-1": 30,
+     "0": 28,
+     "1": 30,
+     "2": 30,
+     "3": 20,
+     "4": 15,
+     "5": 6,
+     "6": 5
+    },
+    "k_vs_f": [
+     "k=f"
+    ]
+   },
+   "over_512_choices_n_i_or_n_i^-1": {
+    "classes": {
+     "(-1)^k": 256,
+     "+1": 256
+    },
+    "n_distinct_sign_patterns": 2,
+    "shift_k_independent_of_choice": true,
+    "all_return": true
+   }
+  },
+  "storey_0..8": {
+   "standard_lift_all_n_i_plain": {
+    "returns": true,
+    "s_class_vs_(-1)^k": "(-1)^k",
+    "k_histogram": {
+     "-6": 5,
+     "-5": 6,
+     "-4": 15,
+     "-3": 20,
+     "-2": 30,
+     "-1": 30,
+     "0": 28,
+     "1": 30,
+     "2": 30,
+     "3": 20,
+     "4": 15,
+     "5": 6,
+     "6": 5
+    },
+    "k_vs_f": null
+   },
+   "over_512_choices_n_i_or_n_i^-1": {
+    "classes": {
+     "(-1)^k": 256,
+     "+1": 256
+    },
+    "n_distinct_sign_patterns": 2,
+    "shift_k_independent_of_choice": true,
+    "all_return": true
+   }
+  },
+  "reverse_8..0": {
+   "standard_lift_all_n_i_plain": {
+    "returns": true,
+    "s_class_vs_(-1)^k": "(-1)^k",
+    "k_histogram": {
+     "-6": 5,
+     "-5": 6,
+     "-4": 15,
+     "-3": 20,
+     "-2": 30,
+     "-1": 30,
+     "0": 28,
+     "1": 30,
+     "2": 30,
+     "3": 20,
+     "4": 15,
+     "5": 6,
+     "6": 5
+    },
+    "k_vs_f": null
+   },
+   "over_512_choices_n_i_or_n_i^-1": {
+    "classes": {
+     "(-1)^k": 256,
+     "+1": 256
+    },
+    "n_distinct_sign_patterns": 2,
+    "shift_k_independent_of_choice": true,
+    "all_return": true
+   }
+  },
+  "bipartite_(batch7)": {
+   "standard_lift_all_n_i_plain": {
+    "returns": true,
+    "s_class_vs_(-1)^k": "(-1)^k",
+    "k_histogram": {
+     "-6": 5,
+     "-5": 6,
+     "-4": 15,
+     "-3": 20,
+     "-2": 30,
+     "-1": 30,
+     "0": 28,
+     "1": 30,
+     "2": 30,
+     "3": 20,
+     "4": 15,
+     "5": 6,
+     "6": 5
+    },
+    "k_vs_f": null
+   },
+   "over_512_choices_n_i_or_n_i^-1": {
+    "classes": {
+     "(-1)^k": 256,
+     "+1": 256
+    },
+    "n_distinct_sign_patterns": 2,
+    "shift_k_independent_of_choice": true,
+    "all_return": true
+   }
+  }
+ },
+ "affine_note": "T^30 (E_alpha t^n) = s(alpha) E_alpha t^(n+k(alpha)); class '(-1)^k' means s(alpha) = (-1)^k(alpha) for all 240; 'k' is the frame shift",
+ "single_inversion_of_node_i_gives_+1_(0-based nodes in the 9)": [
+  0,
+  1,
+  0,
+  0,
+  1,
+  0,
+  1,
+  0,
+  1
+ ],
+ "sign_is_+1_iff_an_odd_number_of_the_nodes_with_w=1_are_inverted_(linear_mod_2,_all_512_checked)": true,
+ "pairings_of_b_with_the_nine_affine_simple_roots": [
+  2,
+  3,
+  2,
+  -6,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "run1780_roots_same_set_as_lib_roots": true,
+ "Tvec_pairings_with_nodes": [
+  -2,
+  -3,
+  -2,
+  6,
+  -1,
+  -1,
+  -1,
+  -1
+ ],
+ "carriers_are_integral_E8_roots_count": [
+  12,
+  true
+ ],
+ "g_gamma_all_256_orders_(gamma_is_a_carrier, g(gamma)_is_a_step n_i-n_j)_counts": {
+  "(False, False)": 256
+ },
+ "g_gamma_norms_E12_form": {
+  "2": 256
+ },
+ "g_gamma_distinct_images_(c_links, E8_part)": 8,
+ "g_gamma_example_(c_links_E8part_count)": [
+  [
+   "0",
+   "-1",
+   "0",
+   "-1"
+  ],
+  [
+   "-3",
+   "-4",
+   "-6",
+   "-9",
+   "-8",
+   "-6",
+   "-4",
+   "-2"
+  ],
+  32
+ ],
+ "g_gamma_project_order": {
+  "gamma": [
+   -1,
+   -2,
+   -2,
+   -3,
+   -2,
+   -2,
+   -1,
+   -1
+  ],
+  "link_coefficients": [
+   "0",
+   "-1",
+   "0",
+   "-1"
+  ],
+  "E8_part": [
+   "-3",
+   "-4",
+   "-6",
+   "-9",
+   "-8",
+   "-6",
+   "-4",
+   "-2"
+  ],
+  "norm": "2",
+  "is_step": false,
+  "classify": "real"
+ }
+}

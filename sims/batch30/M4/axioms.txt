@@ -1,0 +1,15 @@
+'Physics.Attach.Batch30.TheMoversPermuteTheFive.moverAxis_norm_and_transposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheMoversPermuteTheFive.movers_in_rl_and_fix_gauge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheMoversPermuteTheFive.W6_in_moverGroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheMoversPermuteTheFive.movers_generate_S5_fixing_gauge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheMoversPermuteTheFive.witness_movers_permute_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

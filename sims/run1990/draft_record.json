@@ -1,0 +1,17 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-07",
+ "kind": "result",
+ "rung": "One frame light, four a body",
+ "rests": [],
+ "origin": "ours",
+ "status": "computed",
+ "open_class": "lead",
+ "weight": "major",
+ "see": ["CRY-1735", "CRY-1737", "CRY-1741", "CRY-1751", "CRY-1611", "CRY-1516", "CRY-877", "CRY-251", "CRY-663", "CRY-1616"],
+ "title": "Frames above twelve: the chain with day sums -1 lengthens to five, six and seven links (b = m + y, |y|^2 = k(k^2-1)/12 = 10, 35/2, 28; |m|^2 = 20, 25/2, 2) and stops at seven because 42 > 30; own time never sees the generation; what it leaves alone shrinks SO(10), SU(5), SU(3) x SU(2)",
+ "statement": "Computed exactly (run 1990; core/; older day vector b, older labels unless said). STRUCTURE. Frames f_i(a) = <a, C_k^-i b> on the k null links of E_(8+k), C_k the turn of a chain of k - 1 roots that all have day sum -1. Such chains exist for k = 4, 5, 6, 7 (360, 720, 720, 720 of them, each length one orbit of the 1440 symmetries of b) and not for k = 8: |rho(A7)|^2 = 42 > <b,b> = 30. Along the diagram: nodes 7,8,0; 6,7,8,0; 5,6,7,8,0; then one root that is not simple (theta - a4 - .. - a8, or a1 + a2 + a3 + a4). y = -rho(A_(k-1)), |m|^2 = 30 - k(k^2-1)/12 = 25, 20, 25/2, 2. m^2 = ((k-1)/k) T^2 - |s|^2 on all 240 roots; ladders 128, 150, 72, 84; null frames 0, 20, 0, 28. Own time T_k = k<a,m>: T_4 = -(4Y + 12T3 + 8(p1+p3) + 10(B-L)), T_5 = -(15Y + 15T3 + 10(p1+p3)), T_6 = -(18T3 + 12(p1+p3)), T_7 = -7p1: no term for the generation at any k (m is perpendicular to the chain, the roots between generations lie in it). Roots fixed by the turn: D5 (40), A4 on nodes 1 to 4 (20), A2 x A1 on nodes 1, 3 and 2 (8), one A1 (2). C5 cycles all five older chi; the fifth, alpha_5, gets a vertex: five spatial parts with products 10, 0, -5, -5, 0. From k = 5 the length |s|^2 depends on the generation for states that are not vectors of the chain (k = 5: 20, 10, 10, 20 for d^c, e, nu; k = 6: 40, 22, 16, 22 for d^c, the same list one generation on for u^c), spread of order one. The joining root of a lepton triple and of the down triple of the same pair is the same root, so lepton = down there at every k. A step exists for 1, 2, 4, 8 links (CRY-1516): of the storeys with more than two links only E12 has both a step and a ladder frame. Tick's own labels: own time depends on the place at every k, as at k = 4. READING: SO(10), SU(5), SU(3) x SU(2) as names of the fixed roots; 'a body' for a frame where there is no step. NOT shown: Lean; any hierarchy of masses (none found); the tick's own turn lengthened; other orders of the factors of the turn; why the lengthening at k = 5 is the diagram's (four exist; it is the only one perpendicular to colour and weak).",
+ "open": "A lead. Generations stay directions above twelve by this construction; the only number that sees a generation is |s|^2, order one. Open: whether the E14 frame, where exactly colour and weak are left alone and hypercharge has become a direction, read on four of its six links gives the E12 body with a generation-dependent remainder; which lengthening the machine takes.",
+ "file": "sims/run1990/run.py"
+}

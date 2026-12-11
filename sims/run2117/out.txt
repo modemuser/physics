@@ -1,0 +1,84 @@
+=== PRE-RUN PREDICTIONS (run2117) ===
+P1: Varying m_had in [0.14, 0.82] GeV changes 1/alpha_QED(MZ) (128.01 vs 128.76) but shifts m_e(MZ)
+    by <0.02% and mu/e by 0.00% (stays 210.656) because m_had > m_mu. Instead, Huang-Zhou (2020)
+    m_l^SM(MZ)=(0.48307, 101.766, 1728.56) matches run2114*(1+dEW_l(MZ)) to <0.02% while XZZ
+    (0.48657, 102.718, 1746.17; mu/e=211.106) is 1L unresummed alpha_eff(MZ). Direct SM 2L RGE
+    running MZ->Mt matches run2114 y_tau(Mt)=0.009990 to <0.15%, confirming tau/b(mu*)~1.66+-0.006.
+P2: Intermediate Type-II 2HDM (tanb=pi) lowers tau/b(mu*) target, closing -5.34% around M_H2~10^11-10^13,
+    but enhances y_b relative to y_t/y_s, creating >2s tension in b/t or b/s (chi2_17 > 15).
+P3: Seesaw Y_nu above M_R=2.093e14 GeV (|Y_nu|~0.59 for m3=50.2 meV) shifts tau/b by ~-0.5% to -1.0%
+    (10-20% of the -5.34% gap); |Y_nu|~1.5-2 needed for ~5% would distort mu/e, tau/mu by >0.2%.
+P4: 1L SU(5) X,Y + T finite matching at M_X=M_T=mu* gives <1% (alpha_GUT/(4pi)=0.18%); +5.6% needs M_X<<mu*.
+P5: Structural checks: L5(vd) shifts tau/b <0.5%; simple rational Hl fails mu/e or tau/mu; prefactor
+    1/sin(beta)=sqrt(1+1/pi^2)=1.04943 (+4.94%) drops chi2_17 from ~135 to <12 & leptons to <-0.7%.
+
+=== PART A: EXACT m_l(M_Z) & tau/b(mu_*) TARGET CALIBRATION ===
+  1) Hadronic VP threshold scan in 2L QED (lepton_pole_to_mz_qed2):
+     m_had=0.82 GeV -> 1/a_QED(MZ)=128.7638 | e=0.48844 mu=102.8928 tau=1747.673 | mu/e=210.6559 tau/mu=16.9854
+     m_had=0.50 GeV -> 1/a_QED(MZ)=128.5538 | e=0.48843 mu=102.8901 tau=1747.627 | mu/e=210.6559 tau/mu=16.9854
+     m_had=0.30 GeV -> 1/a_QED(MZ)=128.3368 | e=0.48841 mu=102.8870 tau=1747.580 | mu/e=210.6559 tau/mu=16.9854
+     m_had=0.20 GeV -> 1/a_QED(MZ)=128.1647 | e=0.48840 mu=102.8844 tau=1747.542 | mu/e=210.6559 tau/mu=16.9855
+     m_had=0.14 GeV -> 1/a_QED(MZ)=128.0133 | e=0.48839 mu=102.8819 tau=1747.508 | mu/e=210.6559 tau/mu=16.9856
+
+  2) 1L EW shifts: dEW_l(MZ)=-1.0868% (mdv=-1.1020%), dEW_l(Mt)=-0.2378%, dEW_b(Mt)=-0.6184%, dEW_t(Mt)=+0.1211%
+     SM m_l(MZ) [2L QED + dEW_l(MZ)]: e=0.48308, mu=101.7637, tau=1728.515 (mu/e=210.6559) vs HZ20 (0.48307, 101.766, 1728.56)
+     XZZ/AM 1L unresummed (1/a_eff=127.43): e=0.48657, mu=102.7181, tau=1746.275 (mu/e=211.1062)
+     Direct SM 2L RGE (MZ->Mt) y_tau(Mt)=0.009983 vs run2114=0.009990 (diff=-0.0727%)
+
+  3) Exact SM target tau/b:
+     @ 1e16: tau/b = 1.66110 +- 0.01371 (as:0.01341, mb:0.00282) | 0p pred = 1.57244 (need 1.05638)
+     @ mu_*: tau/b = 1.65645 +- 0.01367 (as:0.01338, mb:0.00281) | 0p pred = 1.57275 (need 1.05322)
+     0p pole lepton ratios (calibrated 2L QED): mu/e=207.1069 vs PDG=206.7683 (+0.164%), tau/mu=16.8335 vs PDG=16.8177 (+0.094%)
+
+=== PART B.1: INTERMEDIATE TYPE-II 2HDM (tanb=pi, M_H2 SCAN -> mu_*) ===
+  MH2=1.000e+08: chi2=183.90 max17=1.1105x | tgt tau/b=1.5596 (pred=1.5718) | pulls: tau/b=+1.56s b/t=+7.47s b/s=-8.49s Vcb=+3.55s c/u=+0.27s t/c=-2.86s mu/e=+3.36s tau/mu=+0.67s
+  MH2=1.000e+10: chi2=105.71 max17=1.0687x | tgt tau/b=1.5903 (pred=1.5721) | pulls: tau/b=-2.30s b/t=+4.90s b/s=-6.35s Vcb=+2.53s c/u=+0.28s t/c=-2.53s mu/e=+3.34s tau/mu=+0.97s
+  MH2=1.000e+11: chi2= 90.61 max17=1.0511x | tgt tau/b=1.6037 (pred=1.5722) | pulls: tau/b=-3.97s b/t=+3.83s b/s=-5.42s Vcb=+2.09s c/u=+0.29s t/c=-2.40s mu/e=+3.32s tau/mu=+1.12s
+  MH2=1.000e+12: chi2= 86.52 max17=1.0420x | tgt tau/b=1.6161 (pred=1.5723) | pulls: tau/b=-5.49s b/t=+2.85s b/s=-4.58s Vcb=+1.69s c/u=+0.29s t/c=-2.28s mu/e=+3.31s tau/mu=+1.27s
+  MH2=1.000e+13: chi2= 90.87 max17=1.0401x | tgt tau/b=1.6275 (pred=1.5724) | pulls: tau/b=-6.89s b/t=+1.97s b/s=-3.79s Vcb=+1.32s c/u=+0.29s t/c=-2.19s mu/e=+3.30s tau/mu=+1.42s
+  MH2=1.000e+14: chi2=101.74 max17=1.0417x | tgt tau/b=1.6382 (pred=1.5725) | pulls: tau/b=-8.18s b/t=+1.16s b/s=-3.07s Vcb=+0.98s c/u=+0.30s t/c=-2.10s mu/e=+3.29s tau/mu=+1.58s
+  MH2=2.093e+14: chi2=106.35 max17=1.0438x | tgt tau/b=1.6414 (pred=1.5726) | pulls: tau/b=-8.57s b/t=+0.91s b/s=-2.85s Vcb=+0.87s c/u=+0.30s t/c=-2.08s mu/e=+3.29s tau/mu=+1.63s
+  MH2=1.000e+15: chi2=117.65 max17=1.0480x | tgt tau/b=1.6481 (pred=1.5726) | pulls: tau/b=-9.37s b/t=+0.42s b/s=-2.40s Vcb=+0.66s c/u=+0.30s t/c=-2.03s mu/e=+3.28s tau/mu=+1.73s
+  MH2=2.000e+15: chi2=123.24 max17=1.0498x | tgt tau/b=1.6509 (pred=1.5727) | pulls: tau/b=-9.71s b/t=+0.20s b/s=-2.21s Vcb=+0.57s c/u=+0.30s t/c=-2.01s mu/e=+3.28s tau/mu=+1.78s
+  MH2=7.924e+15: chi2=135.28 max17=1.0532x | tgt tau/b=1.6564 (pred=1.5727) | pulls: tau/b=-10.37s b/t=-0.20s b/s=-1.84s Vcb=+0.40s c/u=+0.31s t/c=-1.97s mu/e=+3.27s tau/mu=+1.87s
+
+=== PART B.2: STAGE-4 NEUTRINO SEESAW THRESHOLD RUNNING (M_R=2.093e14 -> mu_*) ===
+  SM (Y_nu=0)               : max|Ynu|=0.0000 | tgt tau/b=1.65642 (-0.001%) | d(mu/e)=-0.0000% d(tau/mu)=+0.0000% | chi2=135.22
+  Stage-4 CI (m3=50.2meV)   : max|Ynu|=0.5887 | tgt tau/b=1.64612 (-0.624%) | d(mu/e)=-0.5951% d(tau/mu)=+0.0738% | chi2=327.74
+  Boosted |Y_nu|~1.0        : max|Ynu|=1.0000 | tgt tau/b=1.62628 (-1.821%) | d(mu/e)=-1.7723% d(tau/mu)=+0.2514% | chi2=1597.28
+  Boosted |Y_nu|~1.5        : max|Ynu|=1.5000 | tgt tau/b=1.58664 (-4.214%) | d(mu/e)=-4.2598% d(tau/mu)=+0.7649% | chi2=8399.81
+  Boosted |Y_nu|~2.0        : max|Ynu|=2.0000 | tgt tau/b=1.52669 (-7.834%) | d(mu/e)=-8.4142% d(tau/mu)=+2.0484% | chi2=33800.94
+
+=== PART B.3: 1-LOOP SU(5) FINITE THRESHOLD MATCHING (X,Y & T) AT mu_* ===
+  a_23(mu*)=0.02216, a_23/(4*pi)=0.00176 (0.1764%), yt^2/(16*pi^2)=0.00115 (0.1150%)
+  M_X=M_T=mu* (finite c_V~-1..+2)   : log=-0.000% | w/ O(2) finite: [-0.353%, +0.353%]
+  M_X=3*mu*, M_T=mu*                : log=-1.163% | w/ O(2) finite: [-1.515%, -0.810%]
+  M_X=mu*/3, M_T=mu*                : log=+1.163% | w/ O(2) finite: [+0.810%, +1.515%]
+  M_X=mu*/10, M_T=mu*/10            : log=+2.834% | w/ O(2) finite: [+2.481%, +3.187%]
+  Required for +5.64%: M_X/mu* = exp(-5.33) = 4.8448e-03 (or M_T/mu* = 6.3997e-15) -> UNPHYSICAL (<< mu*)
+
+=== PART B.4: STRUCTURAL STAGE 2-4 CHECKS ON Y_e (ZERO FITTING) ===
+  (4a) L_5(v_d): tau/b=1.58422 (vs 1.65645, -4.36%) | mu/e=207.039 tau/mu=16.811 | pmns_chi2=1.916 | chi2_17=99.97
+  (4b) Top 6 Stage-2 H_l = H_25 + c_l H_k (out of 32 rationals):
+     H25 + (+0.0833)*H38: chi2_17=280.91 | tau/b=1.6253 (-1.88%) | mu/e_pole=205.192 (-0.76%) tau/mu_pole=16.853 (+0.21%) pmns=3.09
+     H25 + (+0.1000)*H38: chi2_17=401.69 | tau/b=1.6360 (-1.23%) | mu/e_pole=204.827 (-0.94%) tau/mu_pole=16.860 (+0.25%) pmns=3.20
+     H25 + (+0.1250)*H38: chi2_17=636.70 | tau/b=1.6523 (-0.25%) | mu/e_pole=204.292 (-1.20%) tau/mu_pole=16.872 (+0.32%) pmns=3.35
+     H25 + (-0.0833)*H38: chi2_17=842.73 | tau/b=1.5224 (-8.09%) | mu/e_pole=209.180 (+1.17%) tau/mu_pole=16.841 (+0.14%) pmns=1.74
+     H25 + (-0.1000)*H38: chi2_17=1100.78 | tau/b=1.5127 (-8.68%) | mu/e_pole=209.613 (+1.38%) tau/mu_pole=16.846 (+0.17%) pmns=1.59
+     H25 + (+0.1667)*H38: chi2_17=1166.90 | tau/b=1.6798 (+1.41%) | mu/e_pole=203.430 (-1.61%) tau/mu_pole=16.895 (+0.46%) pmns=3.58
+  (4c) Exact existing geometric/GUT prefactors on Y_e (zero new numbers):
+     baseline (1.0)               (x1.00000): chi2_17=135.28 max17=1.0532x | tau/b=1.5727 (-5.05%) | m_e=0.48334 (-5.41%) m_mu=100.104 (-5.26%) m_tau=1685.09 (-5.17%)
+     1/sin(beta)=sqrt(1+1/pi^2)   (x1.04944): chi2_17= 28.25 max17=1.0400x | tau/b=1.6505 (-0.36%) | m_e=0.50724 (-0.74%) m_mu=105.052 (-0.57%) m_tau=1768.39 (-0.48%)
+     1/cos(delta0)                (x1.00243): chi2_17=125.45 max17=1.0507x | tau/b=1.5766 (-4.82%) | m_e=0.48452 (-5.18%) m_mu=100.347 (-5.03%) m_tau=1689.19 (-4.94%)
+     exp(delta0)                  (x1.07211): chi2_17= 40.37 max17=1.0400x | tau/b=1.6862 (+1.79%) | m_e=0.51819 (+1.41%) m_mu=107.322 (+1.57%) m_tau=1806.59 (+1.67%)
+     exp(wd*delta0)               (x1.04137): chi2_17= 32.86 max17=1.0400x | tau/b=1.6378 (-1.13%) | m_e=0.50334 (-1.50%) m_mu=104.245 (-1.34%) m_tau=1754.80 (-1.25%)
+     exp(wl*delta0)               (x1.02952): chi2_17= 48.46 max17=1.0400x | tau/b=1.6192 (-2.25%) | m_e=0.49761 (-2.62%) m_mu=103.058 (-2.46%) m_tau=1734.83 (-2.37%)
+     1 + alpha_3                  (x1.02234): chi2_17= 63.15 max17=1.0400x | tau/b=1.6079 (-2.93%) | m_e=0.49414 (-3.30%) m_mu=102.340 (-3.14%) m_tau=1722.74 (-3.05%)
+     1 + (4/3)*alpha_3            (x1.02979): chi2_17= 47.98 max17=1.0400x | tau/b=1.6196 (-2.22%) | m_e=0.49774 (-2.59%) m_mu=103.086 (-2.44%) m_tau=1735.29 (-2.34%)
+     1 + alpha_2 + alpha_3        (x1.04433): chi2_17= 30.61 max17=1.0400x | tau/b=1.6425 (-0.84%) | m_e=0.50477 (-1.22%) m_mu=104.541 (-1.06%) m_tau=1759.78 (-0.97%)
+     1 + (alpha_2 + alpha_3)/2    (x1.02216): chi2_17= 63.57 max17=1.0400x | tau/b=1.6076 (-2.95%) | m_e=0.49405 (-3.32%) m_mu=102.322 (-3.16%) m_tau=1722.44 (-3.07%)
+     1 + 2*delta0                 (x1.13925): chi2_17=274.35 max17=1.0817x | tau/b=1.7918 (+8.17%) | m_e=0.55065 (+7.76%) m_mu=114.043 (+7.94%) m_tau=1919.72 (+8.04%)
+
+  37-obs tally with 1/sin(beta): z_exp <=1/2/3s: 18/37, 27/37, 30/37 | z_comb <=1/2/3s: 19/37, 29/37, 30/37
+
+Saved results.json | Runtime: 3.12s

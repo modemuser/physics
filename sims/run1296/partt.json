@@ -1,0 +1,112 @@
+[
+ {
+  "L": 4,
+  "SH": [
+   -1,
+   1,
+   -1
+  ],
+  "P": 4,
+  "R": 576,
+  "forget_laps": 8,
+  "tape_share_of_ones_over_R": 0.3333333333333333,
+  "back_one_lap_exact_on_R_with_true_tape": true,
+  "flipped_runs": 2000,
+  "T_laps": 11,
+  "rebuild_flipped_past_exact": true,
+  "frac_tape_differs_from_clean": 0.4935,
+  "mean_tape_diffs": 2.201,
+  "frac_merged_after_T": 0.1295,
+  "frac_merged_with_zero_tape_difference": 0.0,
+  "raw_tape_bits_per_lap": 1,
+  "raw_tape_bits_per_L_ticks": 1.0
+ },
+ {
+  "L": 4,
+  "SH": [
+   -1,
+   1,
+   -1
+  ],
+  "P": 5,
+  "R": 49,
+  "forget_laps": 12,
+  "tape_share_of_ones_over_R": 0.5714285714285714,
+  "back_one_lap_exact_on_R_with_true_tape": true,
+  "flipped_runs": 2000,
+  "T_laps": 15,
+  "rebuild_flipped_past_exact": true,
+  "frac_tape_differs_from_clean": 1.0,
+  "mean_tape_diffs": 3.3335,
+  "frac_merged_after_T": 0.24,
+  "frac_merged_with_zero_tape_difference": 0.0,
+  "raw_tape_bits_per_lap": 1,
+  "raw_tape_bits_per_L_ticks": 0.8
+ },
+ {
+  "L": 5,
+  "SH": [
+   -1,
+   1,
+   -1
+  ],
+  "P": 5,
+  "R": 304,
+  "forget_laps": 310,
+  "tape_share_of_ones_over_R": 0.3881578947368421,
+  "back_one_lap_exact_on_R_with_true_tape": true,
+  "flipped_runs": 2000,
+  "T_laps": 313,
+  "rebuild_flipped_past_exact": true,
+  "frac_tape_differs_from_clean": 0.975,
+  "mean_tape_diffs": 131.439,
+  "frac_merged_after_T": 0.1075,
+  "frac_merged_with_zero_tape_difference": 0.0,
+  "raw_tape_bits_per_lap": 1,
+  "raw_tape_bits_per_L_ticks": 1.0
+ },
+ {
+  "L": 6,
+  "SH": [
+   -1,
+   1,
+   -1
+  ],
+  "P": 7,
+  "R": 225,
+  "forget_laps": 62,
+  "tape_share_of_ones_over_R": 0.4666666666666667,
+  "back_one_lap_exact_on_R_with_true_tape": true,
+  "flipped_runs": 2000,
+  "T_laps": 65,
+  "rebuild_flipped_past_exact": true,
+  "frac_tape_differs_from_clean": 1.0,
+  "mean_tape_diffs": 14.8695,
+  "frac_merged_after_T": 0.123,
+  "frac_merged_with_zero_tape_difference": 0.0,
+  "raw_tape_bits_per_lap": 1,
+  "raw_tape_bits_per_L_ticks": 0.8571428571428571
+ },
+ {
+  "L": 5,
+  "SH": [
+   -1,
+   1,
+   -1
+  ],
+  "P": 3,
+  "R": 91,
+  "forget_laps": 170,
+  "tape_share_of_ones_over_R": 0.37362637362637363,
+  "back_one_lap_exact_on_R_with_true_tape": true,
+  "flipped_runs": 2000,
+  "T_laps": 173,
+  "rebuild_flipped_past_exact": true,
+  "frac_tape_differs_from_clean": 1.0,
+  "mean_tape_diffs": 67.9215,
+  "frac_merged_after_T": 0.1615,
+  "frac_merged_with_zero_tape_difference": 0.0,
+  "raw_tape_bits_per_lap": 1,
+  "raw_tape_bits_per_L_ticks": 1.6666666666666667
+ }
+]

@@ -1,0 +1,20 @@
+phi = +0.05 (gap 4 phi = +0.200 rad)
+   side y > c: packet's kind kept 0.98712, energy 0.96996 (law 0.96972); fits on 13 and 13 steps; speed before 0.7919 (law 0.7935)
+      turn in lattice terms -0.10299 rad; law and the face's two kept numbers -0.10121 (ratio 1.0176)
+      angle to the shared y link, own lengths: before 1.61987, after 1.62325 (differ by +0.00339)
+      angle to the shared +x link after, towards it: +0.10245 (law +0.10127); thrown back 0.170%; weight in the window at the end 0.9519
+   side y < c: packet's kind kept 0.98712, energy 0.96996 (law 0.96978); fits on 13 and 13 steps; speed before 0.7924 (law 0.7930)
+      turn in lattice terms +0.10684 rad; law and the face's two kept numbers +0.10126 (ratio 1.0552)
+      angle to the shared y link, own lengths: before 1.52019, after 1.51290 (differ by -0.00729)
+      angle to the shared +x link after, towards it: +0.10790 (law +0.10258); thrown back 0.182%; weight in the window at the end 0.9527
+   the two come together by +0.21035 rad (law +0.20385); the gap is +0.20000; ratio 1.0518
+phi = -0.05 (gap 4 phi = -0.200 rad)
+   side y > c: packet's kind kept 0.98712, energy 0.96996 (law 0.96978); fits on 13 and 13 steps; speed before 0.7920 (law 0.7930)
+      turn in lattice terms +0.10634 rad; law and the face's two kept numbers +0.10126 (ratio 1.0502)
+      angle to the shared y link, own lengths: before 1.51984, after 1.51305 (differ by -0.00679)
+      angle to the shared +x link after, towards it: -0.10774 (law -0.10258); thrown back 0.188%; weight in the window at the end 0.9445
+   side y < c: packet's kind kept 0.98712, energy 0.96996 (law 0.96972); fits on 13 and 13 steps; speed before 0.7916 (law 0.7935)
+      turn in lattice terms -0.10208 rad; law and the face's two kept numbers -0.10121 (ratio 1.0086)
+      angle to the shared y link, own lengths: before 1.62029, after 1.62276 (differ by +0.00247)
+      angle to the shared +x link after, towards it: -0.10196 (law -0.10127); thrown back 0.175%; weight in the window at the end 0.9446
+   the two come together by -0.20971 rad (law -0.20385); the gap is -0.20000; ratio 1.0485

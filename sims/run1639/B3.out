@@ -1,0 +1,12 @@
+3 3 1.0 241 m 0.17453472547064314 InB 0.17453472547064314 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {} t=0
+3 3 0.5 241 m 0.12937415752692277 InB 0.25874831505384555 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {} t=0
+3 4.5 1.0 749 m 0.1685253253910561 InB 0.1685253253910561 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'coef_1_over_r_over_m': -0.9634280855798574} t=0
+3 4.5 0.5 749 m 0.12604258880729513 InB 0.25208517761459026 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'coef_1_over_r_over_m': -0.9634280855798585} t=0
+3 6 1.0 1819 m 0.16547655943333853 InB 0.16547655943333853 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'coef_1_over_r_over_m': -0.9601353701775838} t=1
+3 6 0.5 1819 m 0.1243293674941837 InB 0.2486587349883674 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'coef_1_over_r_over_m': -0.9601353701785734} t=1
+3 8 1.0 4281 m 0.1633631891873033 InB 0.1633631891873033 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'coef_1_over_r_over_m': -0.9572196817174428} t=4
+3 8 0.5 4281 m 0.12313254025102138 InB 0.24626508050204277 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'coef_1_over_r_over_m': -0.9572196817174797} t=4
+3 10 1.0 8377 m 0.1621027226398663 InB 0.1621027226398663 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'coef_1_over_r_over_m': -0.9563217673611871} t=25
+3 10 0.5 8377 m 0.12241508537644048 InB 0.24483017075288097 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'coef_1_over_r_over_m': -0.9563217673615764} t=28
+3 12 1.0 14343 m 0.16128511419414937 InB 0.16128511419414937 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'coef_1_over_r_over_m': -0.9559306505563377} t=96
+3 12 0.5 14343 m 0.12194824194000872 InB 0.24389648388001745 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'coef_1_over_r_over_m': -0.9559306505563612} t=100

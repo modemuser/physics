@@ -1,0 +1,307 @@
+{
+ "D": {
+  "NAND one-way": {
+   "attractors": 10,
+   "colour_clock_6_and_latch_pinned_starts": 768,
+   "by_period": {
+    "2": 256,
+    "6": 768
+   }
+  },
+  "NAND full loop": {
+   "attractors": 10,
+   "colour_clock_6_and_latch_pinned_starts": 600,
+   "by_period": {
+    "2": 424,
+    "6": 600
+   }
+  },
+  "NOR one-way": {
+   "attractors": 16,
+   "colour_clock_6_and_latch_pinned_starts": 0,
+   "by_period": {
+    "2": 256,
+    "6": 768
+   }
+  },
+  "NOR full loop": {
+   "attractors": 34,
+   "colour_clock_6_and_latch_pinned_starts": 0,
+   "by_period": {
+    "2": 96,
+    "10": 928
+   }
+  },
+  "four NORs one tick each (13 nodes), full loop": {
+   "attractors": 14,
+   "by_period": {
+    "2": 2916,
+    "4": 832,
+    "6": 4444
+   },
+   "colour_period_6_and_latch_pinned_starts": 4444,
+   "colour_period_by_attractor": [
+    [
+     2,
+     8
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "pinned_attractors": 8,
+   "pinned_starts": 7320,
+   "pinned_periods": [
+    2,
+    6
+   ]
+  }
+ },
+ "B": {
+  "colours at 0,1,2; lepton none (run 793)": {
+   "free_bits": 14,
+   "starts_per_memory": 16384,
+   "rows": [
+    {
+     "memory": "red",
+     "cycles": 2,
+     "own": 0,
+     "periods": [
+      2,
+      6
+     ]
+    },
+    {
+     "memory": "green",
+     "cycles": 2,
+     "own": 0,
+     "periods": [
+      2,
+      6
+     ]
+    },
+    {
+     "memory": "blue",
+     "cycles": 2,
+     "own": 0,
+     "periods": [
+      2,
+      6
+     ]
+    },
+    {
+     "memory": "lepton",
+     "cycles": 12,
+     "own": 8,
+     "periods": [
+      2,
+      6
+     ]
+    }
+   ],
+   "total_joint_cycles": 12,
+   "cycles": [
+    {
+     "period": 2,
+     "clock": "blinks",
+     "hub": "blinks/off",
+     "in": [
+      "red",
+      "green",
+      "blue",
+      "lepton"
+     ],
+     "lepton_share": "1364/16384"
+    },
+    {
+     "period": 2,
+     "clock": "blinks",
+     "hub": "blinks/off",
+     "in": [
+      "lepton"
+     ],
+     "lepton_share": "140/16384"
+    },
+    {
+     "period": 6,
+     "clock": "blinks",
+     "hub": "ticks",
+     "in": [
+      "lepton"
+     ],
+     "lepton_share": "1764/16384"
+    },
+    {
+     "period": 6,
+     "clock": "blinks",
+     "hub": "ticks",
+     "in": [
+      "lepton"
+     ],
+     "lepton_share": "828/16384"
+    },
+    {
+     "period": 6,
+     "clock": "ticks",
+     "hub": "blinks/off",
+     "in": [
+      "lepton"
+     ],
+     "lepton_share": "2868/16384"
+    },
+    {
+     "period": 6,
+     "clock": "ticks",
+     "hub": "ticks",
+     "in": [
+      "blue",
+      "lepton"
+     ],
+     "lepton_share": "1452/16384"
+    },
+    {
+     "period": 6,
+     "clock": "ticks",
+     "hub": "ticks",
+     "in": [
+      "green",
+      "lepton"
+     ],
+     "lepton_share": "1452/16384"
+    },
+    {
+     "period": 6,
+     "clock": "ticks",
+     "hub": "ticks",
+     "in": [
+      "lepton"
+     ],
+     "lepton_share": "1140/16384"
+    },
+    {
+     "period": 6,
+     "clock": "ticks",
+     "hub": "ticks",
+     "in": [
+      "red",
+      "lepton"
+     ],
+     "lepton_share": "1452/16384"
+    },
+    {
+     "period": 6,
+     "clock": "ticks",
+     "hub": "ticks",
+     "in": [
+      "lepton"
+     ],
+     "lepton_share": "1140/16384"
+    },
+    {
+     "period": 6,
+     "clock": "ticks",
+     "hub": "ticks",
+     "in": [
+      "lepton"
+     ],
+     "lepton_share": "1140/16384"
+    },
+    {
+     "period": 6,
+     "clock": "ticks",
+     "hub": "blinks/off",
+     "in": [
+      "lepton"
+     ],
+     "lepton_share": "1644/16384"
+    }
+   ]
+  },
+  "four spots squeezed (0,0,1,2) (run 792)": {
+   "free_bits": 14,
+   "starts_per_memory": 16384,
+   "rows": [
+    {
+     "memory": "red",
+     "cycles": 2,
+     "own": 0,
+     "periods": [
+      2,
+      6
+     ]
+    },
+    {
+     "memory": "green",
+     "cycles": 2,
+     "own": 0,
+     "periods": [
+      2,
+      6
+     ]
+    },
+    {
+     "memory": "blue",
+     "cycles": 2,
+     "own": 1,
+     "periods": [
+      2,
+      6
+     ]
+    },
+    {
+     "memory": "lepton",
+     "cycles": 2,
+     "own": 1,
+     "periods": [
+      2,
+      6
+     ]
+    }
+   ],
+   "total_joint_cycles": 4,
+   "cycles": [
+    {
+     "period": 2,
+     "clock": "blinks",
+     "hub": "blinks/off",
+     "in": [
+      "red",
+      "green",
+      "blue",
+      "lepton"
+     ],
+     "lepton_share": "4096/16384"
+    },
+    {
+     "period": 6,
+     "clock": "ticks",
+     "hub": "ticks",
+     "in": [
+      "lepton"
+     ],
+     "lepton_share": "12288/16384"
+    },
+    {
+     "period": 6,
+     "clock": "ticks",
+     "hub": "ticks",
+     "in": [
+      "blue"
+     ],
+     "lepton_share": "0/16384"
+    },
+    {
+     "period": 6,
+     "clock": "ticks",
+     "hub": "ticks",
+     "in": [
+      "red",
+      "green"
+     ],
+     "lepton_share": "0/16384"
+    }
+   ]
+  }
+ }
+}

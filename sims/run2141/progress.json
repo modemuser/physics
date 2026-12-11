@@ -1,0 +1,116 @@
+{
+ "started": "17:18:21",
+ "stages": [
+  {
+   "stage": "data",
+   "secs": 0.0,
+   "info": "paths recomputed to t = 960, equal to run 2139's file on t <= 240; A - B = -15 <a,u2> and <W a,u2> = -<a,u2> hold; D(-a) = -D(a)"
+  },
+  {
+   "stage": "T1 layout (i)",
+   "secs": 1.4,
+   "info": "drops T and y; (a) identical: True; (b) fn of (root,t) 240, of root alone 0, of (root, t mod 60) 26; (c) from (root, level): T 240, tick 0, depth 0; depth from root alone 0, from (root, pixel) 10 (of 240, flat start, t <= 960)"
+  },
+  {
+   "stage": "T1 layout (ii)",
+   "secs": 2.8,
+   "info": "drops T and x; (a) identical: True; (b) fn of (root,t) 240, of root alone 0, of (root, t mod 60) 26; (c) from (root, level): T 240, tick 0, depth 0; depth from root alone 0, from (root, pixel) 44 (of 240, flat start, t <= 960)"
+  },
+  {
+   "stage": "T1 layout (iii)",
+   "secs": 4.1,
+   "info": "drops T and z; (a) identical: True; (b) fn of (root,t) 240, of root alone 0, of (root, t mod 60) 26; (c) from (root, level): T 240, tick 0, depth 0; depth from root alone 0, from (root, pixel) 48 (of 240, flat start, t <= 960)"
+  },
+  {
+   "stage": "T1 level",
+   "secs": 4.2,
+   "info": "level = -T (core's stack level, sampled): True; level step = -hop at every tick, all roots: True; y = (1/2) alternating sum of the hops: True"
+  },
+  {
+   "stage": "T2 rays, layout (i)",
+   "secs": 7.8,
+   "info": "overall explained share (z against 200 pair-keeping shuffles): perspective/current root: 0.0000 (z +nan); perspective/starting root: 0.0000 (z +nan); simple/current root: 0.1688 (z +49.8); simple/starting root: 0.2313 (z +63.5)"
+  },
+  {
+   "stage": "T2 rays, layout (ii)",
+   "secs": 11.4,
+   "info": "overall explained share (z against 200 pair-keeping shuffles): perspective/current root: 0.0000 (z +nan); perspective/starting root: 0.0000 (z +nan); simple/current root: 0.1697 (z +40.5); simple/starting root: 0.1552 (z +41.5)"
+  },
+  {
+   "stage": "T2 rays, layout (iii)",
+   "secs": 15.0,
+   "info": "overall explained share (z against 200 pair-keeping shuffles): perspective/current root: 0.0000 (z +nan); perspective/starting root: 0.0000 (z +nan); simple/current root: 0.1697 (z +58.4); simple/starting root: 0.1592 (z +49.9)"
+  },
+  {
+   "stage": "T3 table, layout (i)",
+   "secs": 15.6,
+   "info": "T=60: A 0.5951, B 0.3547, by-hand form -36.5677, cos(tau, u2) 0.215, cos(Z, t) 0.782; T=240: A 0.5951, B 0.3547, by-hand form -596.2552, cos(tau, u2) 0.215, cos(Z, t) 0.789; T=960: A 0.5951, B 0.3547, by-hand form -9585.0052, cos(tau, u2) 0.215, cos(Z, t) 0.791"
+  },
+  {
+   "stage": "T3 table, layout (ii)",
+   "secs": 16.2,
+   "info": "T=60: A 0.9880, B 0.9833, by-hand form 0.9805, cos(tau, u2) 0.996, cos(Z, t) 1.000; T=240: A 0.9992, B 0.9989, by-hand form 0.9987, cos(tau, u2) 1.000, cos(Z, t) 1.000; T=960: A 1.0000, B 0.9999, by-hand form 0.9999, cos(tau, u2) 1.000, cos(Z, t) 1.000"
+  },
+  {
+   "stage": "T3 table, layout (iii)",
+   "secs": 16.8,
+   "info": "T=60: A 0.9884, B 0.9842, by-hand form 0.9820, cos(tau, u2) 0.997, cos(Z, t) 1.000; T=240: A 0.9993, B 0.9990, by-hand form 0.9988, cos(tau, u2) 1.000, cos(Z, t) 1.000; T=960: A 1.0000, B 0.9999, by-hand form 0.9999, cos(tau, u2) 1.000, cos(Z, t) 1.000"
+  },
+  {
+   "stage": "T3 exact form",
+   "secs": 16.8,
+   "info": "y = -(t/4)<a,u2> + 60-periodic part: True (|part| <= 3/2); x, z 60-periodic: True; for u2: y = -t/2 at every tick: y = -+t/2 exactly at every tick"
+  },
+  {
+   "stage": "T3 two sources, layout (ii)",
+   "secs": 17.7,
+   "info": "ages [300, 200]: outer-view shift (L1) [600, 400], scenes found 1, recovered exactly True, centroid offset from the drift law sigma/current/start: 0/0/0; ages [384, 179]: outer-view shift (L1) [768, 358], scenes found 1, recovered exactly True, centroid offset from the drift law sigma/current/start: 1/2/384/384; ages [180, 120]: outer-view shift (L1) [360, 240], scenes found 1, recovered exactly True, centroid offset from the drift law sigma/current/start: 0/0/0; ages [499, 369]: outer-view shift (L1) [998, 738], scenes found 1, recovered exactly True, centroid offset from the drift law sigma/current/start: 1/2/1/2/999/2"
+  },
+  {
+   "stage": "T3 two sources, layout (iii)",
+   "secs": 18.6,
+   "info": "ages [300, 200]: outer-view shift (L1) [600, 400], scenes found 1, recovered exactly True, centroid offset from the drift law sigma/current/start: 0/0/0; ages [384, 179]: outer-view shift (L1) [768, 358], scenes found 1, recovered exactly True, centroid offset from the drift law sigma/current/start: 1/2/384/384; ages [180, 120]: outer-view shift (L1) [360, 240], scenes found 1, recovered exactly True, centroid offset from the drift law sigma/current/start: 0/0/0; ages [499, 369]: outer-view shift (L1) [998, 738], scenes found 1, recovered exactly True, centroid offset from the drift law sigma/current/start: 1/2/1/2/999/2"
+  },
+  {
+   "stage": "T3 two sources, layout (i)",
+   "secs": 129.2,
+   "info": "ages [300, 200]: outer-view shift (L1) [0, 0], scenes found 544, recovered exactly False, centroid offset from the drift law sigma/current/start: 150/150/150; ages [384, 179]: outer-view shift (L1) [0, 2], scenes found 512, recovered exactly False, centroid offset from the drift law sigma/current/start: 192/192/192; ages [180, 120]: outer-view shift (L1) [0, 0], scenes found 289, recovered exactly False, centroid offset from the drift law sigma/current/start: 90/90/90; ages [499, 369]: outer-view shift (L1) [2, 2], scenes found 1024, recovered exactly False, centroid offset from the drift law sigma/current/start: 501/2/501/2/499/2"
+  },
+  {
+   "stage": "T4 Mercator classes",
+   "secs": 129.3,
+   "info": "7 classes, each closed under a -> -a: True; largest |sum of class displacements| over all classes, ticks <= 960, both conventions: (i) 0, (ii) 0, (iii) 0"
+  },
+  {
+   "stage": "done",
+   "secs": 129.3,
+   "info": "129.3 s; results.json written"
+  },
+  {
+   "stage": "after the fact: T2 linear control",
+   "secs": "-",
+   "info": "(i) simple rule, current root: 0.169 against Weyl-turned frame maps 0.065 +- 0.037 (z +2.8, 5 of 200 at or above); (i) simple rule, starting root: 0.231 against Weyl-turned frame maps 0.062 +- 0.048 (z +3.5, 5 of 200 at or above); (ii) simple rule, current root: 0.170 against Weyl-turned frame maps 0.043 +- 0.056 (z +2.3, 4 of 200 at or above); (ii) simple rule, starting root: 0.155 against Weyl-turned frame maps 0.042 +- 0.054 (z +2.1, 30 of 200 at or above); (iii) simple rule, current root: 0.170 against Weyl-turned frame maps 0.043 +- 0.056 (z +2.3, 5 of 200 at or above); (iii) simple rule, starting root: 0.159 against Weyl-turned frame maps 0.042 +- 0.054 (z +2.1, 30 of 200 at or above)"
+  },
+  {
+   "stage": "after the fact: frame map against u2",
+   "secs": "-",
+   "info": "in-plane frame = (&lt;a,w1&gt;, &lt;a,w2&gt;), |w|^2 = 12, &lt;w,u2&gt; = +-2 in (ii), (iii): cos^2 = 1/6; in (i) |w|^2 = 16, &lt;w,u2&gt; = 0"
+  },
+  {
+   "stage": "after the fact: layout (i) top pair",
+   "secs": "-",
+   "info": "share 0.5951; Z of one sign, 0 at t = 60 (period 60); tau linear in the root (share 1.000)"
+  },
+  {
+   "stage": "after the fact: the five views",
+   "secs": "-",
+   "info": "by Mercator class: {'-2': {'1': 1}, '-1': {'0': 26, '1/15': 30}, '0': {'-3/5': 10, '-1/5': 50, '-1/15': 60, '1/3': 6}, '1': {'0': 26, '1/15': 30}, '2': {'1': 1}}"
+  },
+  {
+   "stage": "after the fact: level and tick",
+   "secs": "-",
+   "info": "(current root, level) pins the tick to within {'0': 960, '1': 59, '2': 28, '3': 17, '4': 11, '5': 7, '6': 4} ticks by |f|"
+  }
+ ],
+ "done": true
+}

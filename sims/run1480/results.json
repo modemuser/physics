@@ -1,0 +1,223 @@
+{
+ "nets": 729,
+ "P1_or_then_not_two_ticks_is_nor_beside_nand": 729,
+ "P2_de_morgan_two_ticks_is_old_on_and_wires": 729,
+ "P3_recurrent_is_square_or_not": 729,
+ "P3_recurrent_is_square_de_morgan": 729,
+ "P4_cycle_divides_2lcm_or_not": 729,
+ "P4_cycle_divides_2lcm_de_morgan": 729,
+ "P4_longest_is_twice_or_not": 713,
+ "P4_longest_is_twice_de_morgan": 713,
+ "old_one_to_one_nets": 6,
+ "or_not_one_to_one_when_old_is": 6,
+ "de_morgan_one_to_one_when_old_is": 0,
+ "or_not_one_to_one_nets": 6,
+ "de_morgan_one_to_one_nets": 0,
+ "examples": [
+  {
+   "net": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "old_cycles": [
+    2
+   ],
+   "old_recurrent": 2,
+   "or_not_cycles": [
+    4
+   ],
+   "or_not_recurrent": 4,
+   "de_morgan_cycles": [
+    4
+   ],
+   "de_morgan_recurrent": 4,
+   "old_image": 4,
+   "or_not_image": 32,
+   "de_morgan_image": 32
+  },
+  {
+   "net": [
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "old_cycles": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "old_recurrent": 5,
+   "or_not_cycles": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    4
+   ],
+   "or_not_recurrent": 25,
+   "de_morgan_cycles": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    4
+   ],
+   "de_morgan_recurrent": 25,
+   "old_image": 5,
+   "or_not_image": 40,
+   "de_morgan_image": 64
+  },
+  {
+   "net": [
+    [
+     2,
+     2
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "old_cycles": [
+    2,
+    6
+   ],
+   "old_recurrent": 8,
+   "or_not_cycles": [
+    4,
+    12,
+    12,
+    12,
+    12,
+    12
+   ],
+   "or_not_recurrent": 64,
+   "de_morgan_cycles": [
+    4,
+    12,
+    12,
+    12,
+    12,
+    12
+   ],
+   "de_morgan_recurrent": 64,
+   "old_image": 8,
+   "or_not_image": 64,
+   "de_morgan_image": 64
+  }
+ ],
+ "P5_redundant_same_function": true,
+ "P6_least_kept_values_by_table(bits: f(1,1) f(1,0) f(0,1) f(0,0))": {
+  "0000": 4,
+  "0001": 3,
+  "0010": 3,
+  "0011": 2,
+  "0100": 3,
+  "0101": 2,
+  "0110": 2,
+  "0111": 3,
+  "1000": 3,
+  "1001": 2,
+  "1010": 2,
+  "1011": 3,
+  "1100": 2,
+  "1101": 3,
+  "1110": 3,
+  "1111": 4
+ },
+ "P6_nor": 3,
+ "P6_xor": 2,
+ "P6_wire_a": 2,
+ "P6_const0": 4,
+ "P7_least_NORs_for_gate_of_three_write": 6,
+ "P7_circuit(wires 0,1,2 = p,q,r; then gates in order)": [
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   5,
+   7
+  ]
+ ],
+ "P7_sum_of_gate_losses_bits_uniform": 4.645157,
+ "P7_box_(p,q,write)_one_to_one": true,
+ "P8_function_same": true,
+ "P8_old_lags": {
+  "c": [
+   2
+  ],
+  "d": [
+   1,
+   2
+  ]
+ },
+ "P8_fine_lags_or_then_not": {
+  "c": [
+   4
+  ],
+  "d": [
+   2,
+   4
+  ]
+ },
+ "P8_nots_on_routes": {
+  "c": [
+   2
+  ],
+  "d": [
+   1,
+   2
+  ]
+ }
+}

@@ -1,0 +1,60 @@
+Run 969 summary, 2026-11-14 09:32:38, 52 configs
+ball R=  4 k=0.5  M=    6.614 M/(R+.5)=1.46981 gap=3.643e-03 skin=0.9583 nskin=200 hps=9.9565e-02 kM=0.238561 (mono 0.238462) link=0.17342 A/M=0.0625 cg=6 t=0s
+ball R=  6 k=0.5  M=   10.821 M/(R+.5)=1.66472 gap=9.736e-05 skin=0.9409 nskin=536 hps=5.9671e-02 kM=0.245808 (mono 0.245832) link=0.20002 A/M=0.0621 cg=8 t=0s
+ball R=  8 k=0.5  M=   14.644 M/(R+.5)=1.72279 gap=3.669e-06 skin=0.9344 nskin=992 hps=4.3332e-02 kM=0.246929 (mono 0.247235) link=0.20261 A/M=0.0621 cg=9 t=0s
+ball R= 12 k=0.5  M=   22.631 M/(R+.5)=1.81047 gap=3.786e-09 skin=0.9259 nskin=2360 hps=2.7893e-02 kM=0.248683 (mono 0.248764) link=0.21285 A/M=0.0623 cg=11 t=0s
+ball R= 16 k=0.5  M=   30.678 M/(R+.5)=1.85926 gap=3.772e-12 skin=0.9245 nskin=4400 hps=2.0251e-02 kM=0.249270 (mono 0.249335) link=0.21748 A/M=0.0604 cg=13 t=0s
+ball R= 24 k=0.5  M=   46.692 M/(R+.5)=1.90580 gap=3.994e-18 skin=0.9208 nskin=10184 hps=1.3263e-02 kM=0.249676 (mono 0.249709) link=0.22226 A/M=0.0588 cg=15 t=1s
+ball R= 32 k=0.5  M=   62.705 M/(R+.5)=1.92939 gap=4.322e-24 skin=0.9203 nskin=18488 hps=9.8061e-03 kM=0.249806 (mono 0.249839) link=0.22404 A/M=0.0589 cg=18 t=4s
+ball R= 48 k=0.5  M=   94.700 M/(R+.5)=1.95258 gap=5.356e-36 skin=0.9183 nskin=42128 hps=6.4853e-03 kM=0.249912 (mono 0.249928) link=0.22654 A/M=0.0562 cg=23 t=12s
+ball R= 64 k=0.5  M=  126.728 M/(R+.5)=1.96477 gap=6.687e-48 skin=0.9178 nskin=75584 hps=4.8345e-03 kM=0.249948 (mono 0.249961) link=0.22770 A/M=0.0598 cg=27 t=39s
+ball R= 96 k=0.5  M=  190.718 M/(R+.5)=1.97636 gap=1.187e-71 skin=0.9169 nskin=171200 hps=3.2091e-03 kM=0.249977 (mono 0.249982) link=0.22877 A/M=0.0563 cg=31 t=165s
+ball R=128 k=0.5  M=  254.717 M/(R+.5)=1.98223 gap=2.256e-95 skin=0.9166 nskin=305528 hps=2.4008e-03 kM=0.249986 (mono 0.249990) link=0.22935 A/M=0.0553 cg=37 t=356s
+ball R=  4 k=0.9  M=    7.008 M/(R+.5)=1.55742 gap=4.032e-06 skin=0.9950 nskin=200 hps=1.0954e-01 kM=0.242454 (mono 0.242321) link=0.17269 A/M=0.0626 cg=7 t=0s
+ball R=  6 k=0.9  M=   11.214 M/(R+.5)=1.72522 gap=3.092e-09 skin=0.9930 nskin=536 hps=6.5267e-02 kM=0.247271 (mono 0.247287) link=0.19792 A/M=0.0622 cg=9 t=0s
+ball R=  8 k=0.9  M=   15.038 M/(R+.5)=1.76914 gap=6.382e-12 skin=0.9922 nskin=992 hps=4.7251e-02 kM=0.247786 (mono 0.248128) link=0.19960 A/M=0.0621 cg=10 t=0s
+ball R= 12 k=0.9  M=   23.023 M/(R+.5)=1.84180 gap=1.072e-17 skin=0.9911 nskin=2360 hps=3.0376e-02 kM=0.249059 (mono 0.249153) link=0.20942 A/M=0.0623 cg=13 t=0s
+ball R= 16 k=0.9  M=   31.070 M/(R+.5)=1.88303 gap=1.985e-23 skin=0.9911 nskin=4400 hps=2.1985e-02 kM=0.249474 (mono 0.249547) link=0.21356 A/M=0.0602 cg=14 t=0s
+ball R= 24 k=0.9  M=   47.084 M/(R+.5)=1.92180 gap=6.859e-35 skin=0.9906 nskin=10184 hps=1.4388e-02 kM=0.249765 (mono 0.249801) link=0.21807 A/M=0.0584 cg=18 t=1s
+ball R= 32 k=0.9  M=   63.099 M/(R+.5)=1.94150 gap=2.989e-46 skin=0.9906 nskin=18488 hps=1.0621e-02 kM=0.249853 (mono 0.249890) link=0.21961 A/M=0.0585 cg=21 t=3s
+ball R= 48 k=0.9  M=   95.093 M/(R+.5)=1.96068 gap=7.227e-69 skin=0.9903 nskin=42128 hps=7.0227e-03 kM=0.249932 (mono 0.249951) link=0.22203 A/M=0.0554 cg=24 t=11s
+ball R= 64 k=0.9  M=  127.121 M/(R+.5)=1.97086 gap=1.786e-91 skin=0.9903 nskin=75584 hps=5.2322e-03 kM=0.249959 (mono 0.249973) link=0.22310 A/M=0.0594 cg=29 t=37s
+ball R= 96 k=0.9  M=  191.112 M/(R+.5)=1.98043 gap=1.306e-136 skin=0.9902 nskin=171200 hps=3.4724e-03 kM=0.249982 (mono 0.249988) link=0.22409 A/M=0.0554 cg=35 t=148s
+ball R=128 k=0.9  M=  255.110 M/(R+.5)=1.98529 gap=1.152e-181 skin=0.9901 nskin=305528 hps=2.5972e-03 kM=0.249989 (mono 0.249993) link=0.22465 A/M=0.0544 cg=40 t=328s
+ball R=  4 k=0.99 M=    7.064 M/(R+.5)=1.56967 gap=2.330e-09 skin=0.9995 nskin=200 hps=1.1090e-01 kM=0.242927 (mono 0.242787) link=0.17243 A/M=0.0626 cg=8 t=0s
+ball R=  6 k=0.99 M=   11.269 M/(R+.5)=1.73366 gap=4.481e-14 skin=0.9994 nskin=536 hps=6.6007e-02 kM=0.247448 (mono 0.247462) link=0.19750 A/M=0.0622 cg=9 t=0s
+ball R=  8 k=0.99 M=   15.093 M/(R+.5)=1.77560 gap=6.258e-18 skin=0.9993 nskin=992 hps=4.7763e-02 kM=0.247890 (mono 0.248237) link=0.19903 A/M=0.0621 cg=10 t=0s
+ball R= 12 k=0.99 M=   23.077 M/(R+.5)=1.84616 gap=1.131e-26 skin=0.9992 nskin=2360 hps=3.0695e-02 kM=0.249106 (mono 0.249201) link=0.20879 A/M=0.0623 cg=13 t=0s
+ball R= 16 k=0.99 M=   31.125 M/(R+.5)=1.88634 gap=2.983e-35 skin=0.9992 nskin=4400 hps=2.2205e-02 kM=0.249499 (mono 0.249573) link=0.21285 A/M=0.0602 cg=14 t=0s
+ball R= 24 k=0.99 M=   47.139 M/(R+.5)=1.92403 gap=1.786e-52 skin=0.9991 nskin=10184 hps=1.4529e-02 kM=0.249775 (mono 0.249813) link=0.21733 A/M=0.0583 cg=17 t=1s
+ball R= 32 k=0.99 M=   63.153 M/(R+.5)=1.94318 gap=1.673e-69 skin=0.9991 nskin=18488 hps=1.0722e-02 kM=0.249859 (mono 0.249896) link=0.21882 A/M=0.0584 cg=21 t=2s
+ball R= 48 k=0.99 M=   95.148 M/(R+.5)=1.96181 gap=3.122e-103 skin=0.9991 nskin=42128 hps=7.0892e-03 kM=0.249935 (mono 0.249954) link=0.22123 A/M=0.0553 cg=27 t=8s
+ball R= 64 k=0.99 M=  127.175 M/(R+.5)=1.97171 gap=5.303e-137 skin=0.9991 nskin=75584 hps=5.2813e-03 kM=0.249961 (mono 0.249975) link=0.22229 A/M=0.0594 cg=30 t=28s
+ball R= 96 k=0.99 M=  191.166 M/(R+.5)=1.98100 gap=5.756e-205 skin=0.9991 nskin=171200 hps=3.5049e-03 kM=0.249983 (mono 0.249989) link=0.22326 A/M=0.0553 cg=37 t=91s
+ball R=128 k=0.99 M=  255.165 M/(R+.5)=1.98572 gap=1.948e-272 skin=0.9991 nskin=305528 hps=2.6214e-03 kM=0.249989 (mono 0.249994) link=0.22382 A/M=0.0542 cg=41 t=255s
+ball R=160 k=0.99 M=  319.170 M/(R+.5)=1.98860 gap=0.000e+00 skin=0.9991 nskin=478424 hps=2.0940e-03 kM=0.249993 (mono 0.249996) link=0.22412 A/M=0.0548 cg=49 t=505s
+k=0.5: gap_rate=1.705, gap_power=-0.3578, gap_rate_last=1.707, mu_axis=1.763, mu_diag=1.697, MR_def_exp=0.9962, MR_def_coef=2.231, MR_def_se=0.001865, skin_exp=2.004, skin_se=0.0009957, skin_coef_last=4.709, face_exp=1.986, hps_exp=-1.008, hps_se=0.001165, hps_coef_last=0.6115, kdef_exp=1.912, kdef_se=0.01265, kdef_coef=0.1444, kdef_mono_exp=2.021, kdef_mono_se=0.004891, klink_def_exp=0.2119, kdef_over_delta2_8_last=1.402
+k=0.9: gap_rate=3.233, gap_power=-1.073, gap_rate_last=3.242, mu_axis=3.637, mu_diag=3.232, MR_def_exp=0.9983, MR_def_coef=1.864, MR_def_se=0.002253, skin_exp=2.014, skin_se=0.001988, skin_coef_last=4.695, face_exp=1.996, hps_exp=-1.014, hps_se=0.002026, hps_coef_last=0.6626, kdef_exp=1.848, kdef_se=0.018, kdef_coef=0.08664, kdef_mono_exp=2.02, kdef_mono_se=0.005543, klink_def_exp=0.1686, kdef_over_delta2_8_last=1.689
+k=0.99: gap_rate=4.858, gap_power=-0.9249, gap_rate_last=4.855, mu_axis=5.986, mu_diag=4.856, MR_def_exp=0.9987, MR_def_coef=1.813, MR_def_se=0.001798, skin_exp=2.014, skin_se=0.001919, skin_coef_last=4.696, face_exp=1.997, hps_exp=-1.014, hps_se=0.001923, hps_coef_last=0.6683, kdef_exp=1.835, kdef_se=0.01463, kdef_coef=0.0795, kdef_mono_exp=2.018, kdef_mono_se=0.004548, klink_def_exp=0.1489, kdef_over_delta2_8_last=1.773
+box [8, 8, 24] k=0.5 M=14.768 M/L=1.8461 kM_link=0.21614 cond=0.19119 face=0.1632 end=0.2386 edge=0.1882 corner=0.2702 gap=4.08e-04
+box [12, 12, 12] k=0.5 M=14.178 M/L=1.1815 kM_link=0.20657 cond=0.18273 face=0.1598 end=0.1598 edge=0.2121 corner=0.2511 gap=1.89e-05
+box [16, 16, 48] k=0.5 M=31.287 M/L=1.9554 kM_link=0.22749 cond=0.21451 face=0.1530 end=0.2174 edge=0.2228 corner=0.3634 gap=1.64e-07
+box [24, 24, 24] k=0.5 M=29.991 M/L=1.2496 kM_link=0.21681 cond=0.20441 face=0.1500 end=0.1500 edge=0.2484 corner=0.3375 gap=2.18e-10
+box [32, 32, 96] k=0.5 M=64.373 M/L=2.0116 kM_link=0.23330 cond=0.22702 face=0.1479 end=0.2064 edge=0.2701 corner=0.4981 gap=5.82e-14
+box [48, 48, 48] k=0.5 M=61.672 M/L=1.2848 kM_link=0.22209 cond=0.21609 face=0.1456 end=0.1456 edge=0.2990 corner=0.4625 gap=6.74e-20
+box [64, 64, 192] k=0.5 M=130.583 M/L=2.0404 kM_link=0.23635 cond=0.23355 face=0.1457 end=0.2015 edge=0.3321 corner=0.6932 gap=1.60e-26
+box [96, 96, 96] k=0.5 M=125.072 M/L=1.3028 kM_link=0.22489 cond=0.22219 face=0.1437 end=0.1437 edge=0.3660 corner=0.6436 gap=1.39e-38
+box [144, 144, 144] k=0.5 M=188.486 M/L=1.3089 kM_link=0.22589 cond=0.22427 face=0.1431 end=0.1431 edge=0.4140 corner=0.7853 gap=3.90e-57
+box [8, 8, 24] k=0.99 M=15.293 M/L=1.9116 kM_link=0.21675 cond=0.20501 face=0.1589 end=0.2293 edge=0.1944 corner=0.2895 gap=1.28e-11
+box [12, 12, 12] k=0.99 M=14.667 M/L=1.2222 kM_link=0.20716 cond=0.19555 face=0.1555 end=0.1555 edge=0.2176 corner=0.2694 gap=1.24e-16
+box [16, 16, 48] k=0.99 M=31.821 M/L=1.9888 kM_link=0.22738 cond=0.22190 face=0.1506 end=0.2122 edge=0.2331 corner=0.3954 gap=2.38e-22
+box [24, 24, 24] k=0.99 M=30.493 M/L=1.2705 kM_link=0.21673 cond=0.21130 face=0.1479 end=0.1479 edge=0.2587 corner=0.3676 gap=1.46e-32
+box [32, 32, 96] k=0.99 M=64.915 M/L=2.0286 kM_link=0.23300 cond=0.23086 face=0.1468 end=0.2039 edge=0.2851 corner=0.5490 gap=1.82e-43
+box [48, 48, 48] k=0.99 M=62.182 M/L=1.2955 kM_link=0.22183 cond=0.21968 face=0.1446 end=0.1446 edge=0.3147 corner=0.5101 gap=4.47e-64
+box [64, 64, 192] k=0.99 M=131.132 M/L=2.0489 kM_link=0.23606 cond=0.23552 face=0.1451 end=0.2003 edge=0.3526 corner=0.7716 gap=2.26e-85
+box [96, 96, 96] k=0.99 M=125.589 M/L=1.3082 kM_link=0.22463 cond=0.22403 face=0.1432 end=0.1432 edge=0.3878 corner=0.7169 gap=8.81e-127
+box [144, 144, 144] k=0.99 M=189.006 M/L=1.3125 kM_link=0.22565 cond=0.22551 face=0.1427 end=0.1427 edge=0.4400 corner=0.8789 gap=2.34e-189
+shape fam=1x1x3, k=0.5, sizes=[np.float64(8.0), np.float64(16.0), np.float64(32.0), np.float64(64.0)], MoL=[np.float64(1.8460615945413488), np.float64(1.9554161078540366), np.float64(2.011645115115117), np.float64(2.0403598600974417)], kM_link=[np.float64(0.21614233217965878), np.float64(0.227489717092982), np.float64(0.23329644947834863), np.float64(0.23635254005962225)], MoL_inf=2.068474363727984, kM_cond_inf=0.24002812415956795, kM_link_inf=0.2392559062523058, A_over_a2=14.0
+shape fam=1x1x3, k=0.99, sizes=[np.float64(8.0), np.float64(16.0), np.float64(32.0), np.float64(64.0)], MoL=[np.float64(1.9116457163466707), np.float64(1.9888357224267927), np.float64(2.028605496294519), np.float64(2.048939974871326)], kM_link=[np.float64(0.21675079359454272), np.float64(0.22738040665797685), np.float64(0.23300032054801684), np.float64(0.23606237727214688)], MoL_inf=2.068824861805191, kM_cond_inf=0.24010947544458486, kM_link_inf=0.23887233421716716, A_over_a2=14.0
+shape fam=cube, k=0.5, sizes=[np.float64(12.0), np.float64(24.0), np.float64(48.0), np.float64(96.0), np.float64(144.0)], MoL=[np.float64(1.1814912434347733), np.float64(1.2496370250695947), np.float64(1.2848307757902762), np.float64(1.3028382841962851), np.float64(1.30892956484703)], kM_link=[np.float64(0.2065731403470862), np.float64(0.21680960354364254), np.float64(0.22209469581509178), np.float64(0.22488900366914424), np.float64(0.22588741965545756)], MoL_inf=1.3209379849836798, kM_cond_inf=0.22840388615897142, kM_link_inf=0.2277528677133501, A_over_a2=6.0, MoL_textbook=1.32136, kM_textbook=0.22854985102366987
+shape fam=cube, k=0.99, sizes=[np.float64(12.0), np.float64(24.0), np.float64(48.0), np.float64(96.0), np.float64(144.0)], MoL=[np.float64(1.2222458160011864), np.float64(1.2705257616257535), np.float64(1.2954588790401886), np.float64(1.3082212186778752), np.float64(1.3125398996152535)], kM_link=[np.float64(0.2071578097527991), np.float64(0.21672521822034488), np.float64(0.221830097216912), np.float64(0.22462591575614801), np.float64(0.2256541238108058)], MoL_inf=1.3210506094144097, kM_cond_inf=0.22844283568509285, kM_link_inf=0.22752170547317765, A_over_a2=6.0, MoL_textbook=1.32136, kM_textbook=0.22854985102366987

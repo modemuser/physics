@@ -1,0 +1,1134 @@
+{
+  "meta": {
+    "run": 1555,
+    "date": "2026-11-28",
+    "elapsed_sec": 48.33,
+    "python_version": "3.9.6"
+  },
+  "part1_e10_geodesic_billiard_525k_shape_not_result": {
+    "elapsed_sec": 16.69,
+    "bounces_continuous": 525000,
+    "geodesic_engine_sec": 6.947,
+    "stability_checks": {
+      "gs_interval": 50,
+      "max_abs_xx_plus_1": 5.395683899678261e-14,
+      "max_abs_vv_minus_1": 3.752553823233029e-14,
+      "max_abs_xv": 4.0745185003743245e-14,
+      "max_positive_wall_pairing": 7.105427357601002e-15
+    },
+    "free_flight_length_l_geo_shape_not_result": {
+      "total_L_geo": 8383.7396,
+      "mean_l_geo": 0.01596903,
+      "eight_times_mean_l_geo": 0.12775222,
+      "eight_l_geo_over_ln_gamma_E10": 0.987712,
+      "distribution": {
+        "count": 525000,
+        "min": 0.0,
+        "p10": 0.0018,
+        "p25": 0.0049,
+        "p50_median": 0.0115,
+        "p75": 0.0225,
+        "p90": 0.0362,
+        "p95": 0.0463,
+        "p99": 0.0683,
+        "max": 0.19501332758092144,
+        "mean": 0.016,
+        "std": 0.0151,
+        "std_over_mean": 0.9473,
+        "frac_le_10": 1.0,
+        "frac_11_to_30": 0.0,
+        "frac_31_to_60": 0.0,
+        "frac_61_to_100": 0.0,
+        "frac_gt_100": 0.0,
+        "frac_gt_200": 0.0,
+        "count_ge_100": 0,
+        "count_ge_200": 0,
+        "count_ge_500": 0
+      },
+      "five_ind_50k_mean_l_geo_mean": 0.01599034,
+      "five_ind_50k_mean_l_geo_std": 2.821e-05,
+      "five_ind_50k_h_kont_mean": 1.62534917,
+      "five_ind_50k_h_kont_std": 0.00691404
+    },
+    "kontoyiannis_scaling_shape_not_result": {
+      "compute_sec": 1.552,
+      "ln_gamma_E10": 0.12934153,
+      "table": [
+        {
+          "T": 20000,
+          "inv_ln_T": 0.10097453,
+          "h_kont_fixed_window": 1.62615966,
+          "h_kont_fixed_window_mean_of_ratios": 1.69112034,
+          "fixed_window_mean_match_len": 6.0901,
+          "fixed_window_samples": 1021,
+          "h_kont_expanding_prefix": 1.62066309,
+          "expanding_mean_match_len": 5.6469,
+          "expanding_samples": 1048
+        },
+        {
+          "T": 50000,
+          "inv_ln_T": 0.09242334,
+          "h_kont_fixed_window": 1.63368732,
+          "h_kont_fixed_window_mean_of_ratios": 1.69236652,
+          "fixed_window_mean_match_len": 6.6229,
+          "fixed_window_samples": 1021,
+          "h_kont_expanding_prefix": 1.62291201,
+          "expanding_mean_match_len": 6.2012,
+          "expanding_samples": 1019
+        },
+        {
+          "T": 100000,
+          "inv_ln_T": 0.0868589,
+          "h_kont_fixed_window": 1.63373133,
+          "h_kont_fixed_window_mean_of_ratios": 1.69123703,
+          "fixed_window_mean_match_len": 7.047,
+          "fixed_window_samples": 1021,
+          "h_kont_expanding_prefix": 1.61201888,
+          "expanding_mean_match_len": 6.6145,
+          "expanding_samples": 1009
+        },
+        {
+          "T": 250000,
+          "inv_ln_T": 0.0804556,
+          "h_kont_fixed_window": 1.61782633,
+          "h_kont_fixed_window_mean_of_ratios": 1.67347677,
+          "fixed_window_mean_match_len": 7.6827,
+          "fixed_window_samples": 1021,
+          "h_kont_expanding_prefix": 1.63846989,
+          "expanding_mean_match_len": 7.0209,
+          "expanding_samples": 1004
+        },
+        {
+          "T": 500000,
+          "inv_ln_T": 0.07620578,
+          "h_kont_fixed_window": 1.62458264,
+          "h_kont_fixed_window_mean_of_ratios": 1.67668551,
+          "fixed_window_mean_match_len": 8.0774,
+          "fixed_window_samples": 1021,
+          "h_kont_expanding_prefix": 1.62294753,
+          "expanding_mean_match_len": 7.494,
+          "expanding_samples": 1002
+        }
+      ],
+      "fit_fixed_window_log": {
+        "h_inf": 1.60227562,
+        "c_over_ln_T": 0.28520027,
+        "rmse": 0.00546557
+      },
+      "fit_fixed_window_power": {
+        "h_inf": 1.56818233,
+        "c": 0.09360247,
+        "alpha": 0.04,
+        "rmse": 0.00537207
+      },
+      "fit_expanding_prefix_log": {
+        "h_inf": 1.65372815,
+        "c_over_ln_T": -0.34704291,
+        "rmse": 0.00797994
+      },
+      "fit_expanding_prefix_power": {
+        "h_inf": 1.69165825,
+        "c": -0.10825914,
+        "alpha": 0.04,
+        "rmse": 0.00795084
+      }
+    },
+    "pre_asymptotic_commutation_diagnostics_shape_not_result": {
+      "commuting_consecutive_bounce_frac": 0.58666,
+      "weyl_vs_raw_distinct_10k_windows": {
+        "m_7": {
+          "windows": 10000,
+          "raw_distinct": 9638,
+          "weyl_element_distinct": 4761
+        },
+        "m_10": {
+          "windows": 10000,
+          "raw_distinct": 9998,
+          "weyl_element_distinct": 8511
+        },
+        "m_15": {
+          "windows": 10000,
+          "raw_distinct": 10000,
+          "weyl_element_distinct": 9865
+        }
+      },
+      "W_E10_poincare_preasymptotic_curve": [
+        {
+          "n": 5,
+          "c_n": 1782,
+          "ln_c_n": 7.4855,
+          "ln_c_n_over_n": 1.497098,
+          "local_slope_ln_cn_over_cnm1": 0.993252
+        },
+        {
+          "n": 7,
+          "c_n": 9439,
+          "ln_c_n": 9.1526,
+          "ln_c_n_over_n": 1.307515,
+          "local_slope_ln_cn_over_cnm1": 0.788563
+        },
+        {
+          "n": 8,
+          "c_n": 19315,
+          "ln_c_n": 9.8686,
+          "ln_c_n_over_n": 1.23358,
+          "local_slope_ln_cn_over_cnm1": 0.716032
+        },
+        {
+          "n": 10,
+          "c_n": 68278,
+          "ln_c_n": 11.1313,
+          "ln_c_n_over_n": 1.113134,
+          "local_slope_ln_cn_over_cnm1": 0.606365
+        },
+        {
+          "n": 14,
+          "c_n": 532919,
+          "ln_c_n": 13.1861,
+          "ln_c_n_over_n": 0.941866,
+          "local_slope_ln_cn_over_cnm1": 0.467812
+        },
+        {
+          "n": 20,
+          "c_n": 5710615,
+          "ln_c_n": 15.5578,
+          "ln_c_n_over_n": 0.777892,
+          "local_slope_ln_cn_over_cnm1": 0.353534
+        },
+        {
+          "n": 30,
+          "c_n": 109895531,
+          "ln_c_n": 18.515,
+          "ln_c_n_over_n": 0.617168,
+          "local_slope_ln_cn_over_cnm1": 0.259318
+        },
+        {
+          "n": 50,
+          "c_n": 7809527936,
+          "ln_c_n": 22.7786,
+          "ln_c_n_over_n": 0.455572,
+          "local_slope_ln_cn_over_cnm1": 0.184195
+        },
+        {
+          "n": 75,
+          "c_n": 474436968451,
+          "ln_c_n": 26.8854,
+          "ln_c_n_over_n": 0.358472,
+          "local_slope_ln_cn_over_cnm1": 0.151225
+        },
+        {
+          "n": 100,
+          "c_n": 17253763220362,
+          "ln_c_n": 30.4791,
+          "ln_c_n_over_n": 0.304791,
+          "local_slope_ln_cn_over_cnm1": 0.138632
+        },
+        {
+          "n": 150,
+          "c_n": 13869741399780847,
+          "ln_c_n": 37.1685,
+          "ln_c_n_over_n": 0.24779,
+          "local_slope_ln_cn_over_cnm1": 0.131112
+        }
+      ]
+    },
+    "wall_frequencies_and_block_entropies_shape_not_result": {
+      "continuous_525k": {
+        "counts": [
+          32460,
+          49244,
+          65775,
+          99252,
+          83403,
+          67923,
+          53040,
+          38409,
+          24304,
+          11190
+        ],
+        "wall_pcts": [
+          6.1829,
+          9.3798,
+          12.5286,
+          18.9051,
+          15.8863,
+          12.9377,
+          10.1029,
+          7.316,
+          4.6293,
+          2.1314
+        ],
+        "p_all": [
+          0.06182857,
+          0.0937981,
+          0.12528571,
+          0.18905143,
+          0.15886286,
+          0.12937714,
+          0.10102857,
+          0.07316,
+          0.04629333,
+          0.02131429
+        ],
+        "e9_cond_pcts": [
+          6.3175,
+          9.5841,
+          12.8014,
+          19.3169,
+          16.2323,
+          13.2195,
+          10.3229,
+          7.4753,
+          4.7302
+        ],
+        "delta_over_30_pcts": [
+          6.6667,
+          10.0,
+          13.3333,
+          20.0,
+          16.6667,
+          13.3333,
+          10.0,
+          6.6667,
+          3.3333
+        ],
+        "l1_dist_cond_e9_vs_delta30": 0.050567,
+        "shannon_H0_nats": 2.17325403
+      },
+      "five_ind_50k_pooled_250k": {
+        "counts": [
+          15437,
+          23477,
+          31108,
+          47236,
+          39667,
+          32560,
+          25396,
+          18288,
+          11622,
+          5209
+        ],
+        "wall_pcts": [
+          6.1748,
+          9.3908,
+          12.4432,
+          18.8944,
+          15.8668,
+          13.024,
+          10.1584,
+          7.3152,
+          4.6488,
+          2.0836
+        ],
+        "p_all": [
+          0.061748,
+          0.093908,
+          0.124432,
+          0.188944,
+          0.158668,
+          0.13024,
+          0.101584,
+          0.073152,
+          0.046488,
+          0.020836
+        ],
+        "e9_cond_pcts": [
+          6.3062,
+          9.5906,
+          12.708,
+          19.2965,
+          16.2044,
+          13.3011,
+          10.3746,
+          7.4709,
+          4.7477
+        ],
+        "delta_over_30_pcts": [
+          6.6667,
+          10.0,
+          13.3333,
+          20.0,
+          16.6667,
+          13.3333,
+          10.0,
+          6.6667,
+          3.3333
+        ],
+        "l1_dist_cond_e9_vs_delta30": 0.051863,
+        "shannon_H0_nats": 2.17274016
+      },
+      "block_entropies_k0_to_6": {
+        "H_block_nats": {
+          "H_1": 2.17325403,
+          "H_2": 4.17505497,
+          "H_3": 6.08034583,
+          "H_4": 7.89829981,
+          "H_5": 9.61861151,
+          "H_6": 11.11924404,
+          "H_7": 12.18789628
+        },
+        "V_distinct": {
+          "V_1": 10,
+          "V_2": 90,
+          "V_3": 738,
+          "V_4": 5596,
+          "V_5": 36420,
+          "V_6": 136038,
+          "V_7": 284819
+        },
+        "N_windows": {
+          "N_1": 525000,
+          "N_2": 524999,
+          "N_3": 524998,
+          "N_4": 524997,
+          "N_5": 524996,
+          "N_6": 524995,
+          "N_7": 524994
+        },
+        "miller_madow_bias": {
+          "m_1": 8.57e-06,
+          "m_2": 8.476e-05,
+          "m_3": 0.00070191,
+          "m_4": 0.0053286,
+          "m_5": 0.03468503,
+          "m_6": 0.12956028,
+          "m_7": 0.27125834
+        },
+        "h_cond_nats": {
+          "h_0": 2.17325403,
+          "h_1": 2.00180095,
+          "h_2": 1.90529086,
+          "h_3": 1.81795398,
+          "h_4": 1.72031169,
+          "h_5": 1.50063253,
+          "h_6": 1.06865224
+        },
+        "h_cond_mm_nats": {
+          "h_0_mm": 2.1732626,
+          "h_1_mm": 2.00187714,
+          "h_2_mm": 1.905908,
+          "h_3_mm": 1.82258068,
+          "h_4_mm": 1.74966812,
+          "h_5_mm": 1.59550778,
+          "h_6_mm": 1.2103503
+        }
+      }
+    },
+    "kasner_epoch_return_distribution_shape_not_result": {
+      "count": 11189,
+      "min": 1,
+      "p10": 6.0,
+      "p25": 16.0,
+      "p50_median": 38.0,
+      "p75": 66.0,
+      "p90": 95.0,
+      "p95": 115.0,
+      "p99": 165.0,
+      "max": 436,
+      "mean": 45.9163,
+      "std": 37.546,
+      "std_over_mean": 0.8177,
+      "frac_le_10": 0.1658,
+      "frac_11_to_30": 0.2572,
+      "frac_31_to_60": 0.2848,
+      "frac_61_to_100": 0.209,
+      "frac_gt_100": 0.0831,
+      "frac_gt_200": 0.0036,
+      "count_ge_100": 965,
+      "count_ge_200": 43,
+      "count_ge_500": 0,
+      "survival_P_ge_k": {
+        "10": 0.850925,
+        "20": 0.710072,
+        "40": 0.485298,
+        "60": 0.301099,
+        "80": 0.168827,
+        "100": 0.086245,
+        "150": 0.016266,
+        "200": 0.003843,
+        "300": 0.000357,
+        "500": 0.0
+      },
+      "tail_k_min": 66,
+      "tail_count_ge_k_min": 2863,
+      "tail_ols_alpha_shape_not_result": 4.3002,
+      "tail_hill_alpha_shape_not_result": 2.8485
+    },
+    "lyapunov_spectra_shape_not_result": {
+      "klein_compute_sec": 3.661,
+      "klein_20k_fast_vs_exact_max_diff": 0.0,
+      "klein_20k_outward": [
+        -0.01571458,
+        -0.01573317,
+        -0.01577767,
+        -0.01578071,
+        -0.01579504,
+        -0.01580272,
+        -0.01585613,
+        -0.01599599,
+        -0.03133153
+      ],
+      "klein_20k_inward_reverse": [
+        0.0314875,
+        0.01584693,
+        0.01580444,
+        0.01579798,
+        0.01578782,
+        0.01576113,
+        0.01574633,
+        0.0157425,
+        0.01573306
+      ],
+      "klein_9d_525k_outward": [
+        -0.01596232,
+        -0.01596644,
+        -0.01596703,
+        -0.01596715,
+        -0.01596724,
+        -0.01596806,
+        -0.01597037,
+        -0.01597551,
+        -0.03192675
+      ],
+      "klein_9d_525k_magnitudes": [
+        0.03192675,
+        0.01597551,
+        0.01597037,
+        0.01596806,
+        0.01596724,
+        0.01596715,
+        0.01596703,
+        0.01596644,
+        0.01596232
+      ],
+      "klein_9d_525k_transverse8_mag_sum": 0.12774412,
+      "klein_9d_525k_growth_rate": 0.01596709,
+      "klein_9d_longitudinal_ratio": 1.999419,
+      "flow_16d_c10_steps": 100000,
+      "flow_16d_c10_mean_l_geo": 0.01598744,
+      "flow_16d_c10_per_bounce": [
+        0.01598398,
+        0.01598398,
+        0.01598398,
+        0.01598398,
+        0.01598398,
+        0.01598398,
+        0.01598398,
+        0.01598398,
+        -0.01598398,
+        -0.01598398,
+        -0.01598398,
+        -0.01598398,
+        -0.01598398,
+        -0.01598398,
+        -0.01598398,
+        -0.01598398
+      ],
+      "flow_16d_c10_per_unit_Lgeo": [
+        0.99978322,
+        0.99978322,
+        0.99978322,
+        0.99978322,
+        0.99978322,
+        0.99978322,
+        0.99978322,
+        0.99978322,
+        -0.99978322,
+        -0.99978322,
+        -0.99978322,
+        -0.99978322,
+        -0.99978322,
+        -0.99978322,
+        -0.99978322,
+        -0.99978322
+      ],
+      "flow_16d_pos8_pesin_sum_per_bounce": 0.12787182,
+      "flow_16d_pos8_over_8lgeo_100k": 0.99978322,
+      "flow_16d_pos8_over_ln_gamma_E10": 0.988637,
+      "flow_16d_eucl_20k_per_bounce": [
+        0.0302394,
+        0.01602327,
+        0.01600359,
+        0.01593213,
+        0.01593189,
+        0.01591908,
+        0.01591419,
+        0.01591226,
+        0.01550003,
+        -0.00152205,
+        -0.00183173,
+        -0.01582818,
+        -0.01587635,
+        -0.01588863,
+        -0.01590391,
+        -0.0159172
+      ],
+      "flow_16d_eucl_20k_per_unit_Lgeo": [
+        1.8964811,
+        1.00490838,
+        1.00367387,
+        0.99919279,
+        0.99917763,
+        0.99837415,
+        0.99806719,
+        0.99794605,
+        0.97209316,
+        -0.09545638,
+        -0.11487816,
+        -0.99267351,
+        -0.99569429,
+        -0.9964643,
+        -0.99742257,
+        -0.99825643
+      ]
+    }
+  },
+  "part2_odd_hyperbolic_weyl_words_shape_not_result": {
+    "elapsed_sec": 31.63,
+    "W10_lehmer_reference": {
+      "mu_lehmer": 1.1762808183,
+      "ln_mu_over_10": 0.0162357612,
+      "charpoly_desc": [
+        1,
+        1,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        1,
+        1
+      ]
+    },
+    "algebraic_parity_constraint": {
+      "det_odd_word": -1,
+      "charpoly_symmetry": "anti-palindromic: cp[10-k] == -cp[k], cp[5] == 0, divisible by (x-1)(x+1)",
+      "eigenvalue_structure_hyperbolic": "{mu, 1/mu, +1, -1, 3 unit-circle complex pairs} -> det = -1"
+    },
+    "len_11_exhaustive_and_random": {
+      "compute_sec": 9.61,
+      "exhaustive_cyclically_reduced_classes": 15309,
+      "exhaustive_hyperbolic_count": 0,
+      "systematic_coxeter_si_tested": 160,
+      "systematic_coxeter_si_hyperbolic": 0,
+      "random_5k_hyperbolic": 0
+    },
+    "odd_lengths_13_15_17": {
+      "len_13_random_5k_exact": {
+        "length": 13,
+        "tested": 5000,
+        "hyperbolic_count": 0,
+        "min_mu_record": null,
+        "max_mu_record": null
+      },
+      "len_13_sys_ijk_W10": {
+        "length": 13,
+        "tested": 729,
+        "hyperbolic_count": 0,
+        "min_mu_record": null,
+        "max_mu_record": null
+      },
+      "len_13_si_times_200_hyp_w12": {
+        "length": 13,
+        "tested": 4000,
+        "hyperbolic_count": 0,
+        "min_mu_record": null,
+        "max_mu_record": null
+      },
+      "len_13_trace64_screen_25k": {
+        "length": 13,
+        "tested": 25000,
+        "hyperbolic_count": 0,
+        "min_mu_record": null,
+        "max_mu_record": null
+      },
+      "len_15_random_2k_exact": {
+        "length": 15,
+        "tested": 2000,
+        "hyperbolic_count": 1,
+        "hyperbolic_pct": 0.05,
+        "min_mu": 1.2806381563,
+        "max_mu": 1.2806381563,
+        "min_rate_ln_mu_over_len": 0.0164905676,
+        "mean_rate_ln_mu_over_len": 0.0164905676,
+        "max_rate_ln_mu_over_len": 0.0164905676,
+        "min_mu_record": {
+          "word_1based": [
+            1,
+            3,
+            6,
+            4,
+            5,
+            9,
+            1,
+            6,
+            10,
+            3,
+            4,
+            2,
+            7,
+            8,
+            5
+          ],
+          "exact_coxeter_len": 15,
+          "cyclic_min_len": 15,
+          "mu": 1.2806381563,
+          "rate": 0.0164905676,
+          "rate_over_lehmer": 1.015694,
+          "charpoly_desc": [
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            -1
+          ],
+          "quotient_deg8_palindromic": [
+            1,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            1
+          ],
+          "salem_core_poly": [
+            1,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            1
+          ],
+          "cyclotomic_factors_removed": []
+        },
+        "max_mu_record": {
+          "word_1based": [
+            1,
+            3,
+            6,
+            4,
+            5,
+            9,
+            1,
+            6,
+            10,
+            3,
+            4,
+            2,
+            7,
+            8,
+            5
+          ],
+          "exact_coxeter_len": 15,
+          "cyclic_min_len": 15,
+          "mu": 1.2806381563,
+          "rate": 0.0164905676,
+          "rate_over_lehmer": 1.015694,
+          "charpoly_desc": [
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            -1
+          ],
+          "salem_core_poly": [
+            1,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "len_15_trace64_screen_25k": {
+        "length": 15,
+        "tested": 25000,
+        "hyperbolic_count": 3,
+        "hyperbolic_pct": 0.012,
+        "min_mu": 1.2806381563,
+        "max_mu": 1.2806381563,
+        "min_rate_ln_mu_over_len": 0.0164905676,
+        "mean_rate_ln_mu_over_len": 0.0164905676,
+        "max_rate_ln_mu_over_len": 0.0164905676,
+        "min_mu_record": {
+          "word_1based": [
+            10,
+            1,
+            6,
+            4,
+            3,
+            9,
+            4,
+            8,
+            7,
+            5,
+            6,
+            4,
+            2,
+            5,
+            7
+          ],
+          "exact_coxeter_len": 15,
+          "cyclic_min_len": 15,
+          "mu": 1.2806381563,
+          "rate": 0.0164905676,
+          "rate_over_lehmer": 1.015694,
+          "charpoly_desc": [
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            -1
+          ],
+          "quotient_deg8_palindromic": [
+            1,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            1
+          ],
+          "salem_core_poly": [
+            1,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            1
+          ],
+          "cyclotomic_factors_removed": []
+        },
+        "max_mu_record": {
+          "word_1based": [
+            10,
+            1,
+            6,
+            4,
+            3,
+            9,
+            4,
+            8,
+            7,
+            5,
+            6,
+            4,
+            2,
+            5,
+            7
+          ],
+          "exact_coxeter_len": 15,
+          "cyclic_min_len": 15,
+          "mu": 1.2806381563,
+          "rate": 0.0164905676,
+          "rate_over_lehmer": 1.015694,
+          "charpoly_desc": [
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            -1
+          ],
+          "salem_core_poly": [
+            1,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "len_17_random_2k_exact": {
+        "length": 17,
+        "tested": 2000,
+        "hyperbolic_count": 3,
+        "hyperbolic_pct": 0.15,
+        "min_mu": 1.2806381563,
+        "max_mu": 1.2806381563,
+        "min_rate_ln_mu_over_len": 0.0145505008,
+        "mean_rate_ln_mu_over_len": 0.0145505008,
+        "max_rate_ln_mu_over_len": 0.0145505008,
+        "min_mu_record": {
+          "word_1based": [
+            9,
+            3,
+            8,
+            2,
+            5,
+            6,
+            7,
+            8,
+            4,
+            5,
+            6,
+            3,
+            4,
+            7,
+            10,
+            1,
+            8
+          ],
+          "exact_coxeter_len": 17,
+          "cyclic_min_len": 17,
+          "mu": 1.2806381563,
+          "rate": 0.0145505008,
+          "rate_over_lehmer": 0.896201,
+          "charpoly_desc": [
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            -1
+          ],
+          "quotient_deg8_palindromic": [
+            1,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            1
+          ],
+          "salem_core_poly": [
+            1,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            1
+          ],
+          "cyclotomic_factors_removed": []
+        },
+        "max_mu_record": {
+          "word_1based": [
+            9,
+            3,
+            8,
+            2,
+            5,
+            6,
+            7,
+            8,
+            4,
+            5,
+            6,
+            3,
+            4,
+            7,
+            10,
+            1,
+            8
+          ],
+          "exact_coxeter_len": 17,
+          "cyclic_min_len": 17,
+          "mu": 1.2806381563,
+          "rate": 0.0145505008,
+          "rate_over_lehmer": 0.896201,
+          "charpoly_desc": [
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            -1
+          ],
+          "salem_core_poly": [
+            1,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "len_17_trace64_screen_10k": {
+        "length": 17,
+        "tested": 10000,
+        "hyperbolic_count": 6,
+        "hyperbolic_pct": 0.06,
+        "min_mu": 1.2806381563,
+        "max_mu": 1.2806381563,
+        "min_rate_ln_mu_over_len": 0.0145505008,
+        "mean_rate_ln_mu_over_len": 0.0145505008,
+        "max_rate_ln_mu_over_len": 0.0145505008,
+        "min_mu_record": {
+          "word_1based": [
+            9,
+            8,
+            1,
+            4,
+            3,
+            6,
+            5,
+            9,
+            4,
+            8,
+            6,
+            5,
+            2,
+            1,
+            10,
+            7,
+            3
+          ],
+          "exact_coxeter_len": 15,
+          "cyclic_min_len": 15,
+          "mu": 1.2806381563,
+          "rate": 0.0145505008,
+          "rate_over_lehmer": 0.896201,
+          "charpoly_desc": [
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            -1
+          ],
+          "quotient_deg8_palindromic": [
+            1,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            1
+          ],
+          "salem_core_poly": [
+            1,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            1
+          ],
+          "cyclotomic_factors_removed": []
+        },
+        "max_mu_record": {
+          "word_1based": [
+            9,
+            8,
+            1,
+            4,
+            3,
+            6,
+            5,
+            9,
+            4,
+            8,
+            6,
+            5,
+            2,
+            1,
+            10,
+            7,
+            3
+          ],
+          "exact_coxeter_len": 15,
+          "cyclic_min_len": 15,
+          "mu": 1.2806381563,
+          "rate": 0.0145505008,
+          "rate_over_lehmer": 0.896201,
+          "charpoly_desc": [
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            -1
+          ],
+          "salem_core_poly": [
+            1,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "exact_minimal_odd_hyperbolic_length": 15
+  }
+}

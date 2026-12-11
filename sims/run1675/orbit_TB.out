@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<local-path>", line 224, in <module>
+    d,rp,ra=advance(f,1.0,p,0.3)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "<local-path>", line 213, in advance
+    L0=mm*np.sqrt(M*p); Ls=brentq(g,0.5*L0,2*L0,xtol=1e-14,rtol=1e-14)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<local-path>", line 846, in brentq
+    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: f(a) and f(b) must have different signs

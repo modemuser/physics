@@ -1,0 +1,10 @@
+'Physics.Attach.Batch30.AClockAndAShift.colour_clock_and_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.AClockAndAShift.weak_clock_and_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.AClockAndAShift.deutsch_entropic_bound_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.AClockAndAShift.witness_clock_and_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

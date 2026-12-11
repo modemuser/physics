@@ -1,0 +1,93 @@
+{
+ "records": [
+  {
+   "id": "DRAFT-1",
+   "rope": "crystal",
+   "date": "2026-12-09",
+   "origin": "ours",
+   "rests": [],
+   "rung": "no section yet: the nucleus from E8 units",
+   "kind": "result",
+   "status": "computed",
+   "case": true,
+   "open_class": "lead",
+   "runs": [
+    2157
+   ],
+   "see": [
+    "CRY-1834",
+    "CRY-1676",
+    "CRY-1677",
+    "CRY-1678",
+    "CRY-1685",
+    "CRY-1835",
+    "CRY-975"
+   ],
+   "title": "Eight places inside E8, recomputed whole: three-fillers 20, 20, 35, 56 (none on the three sevens with no eighth), brackets reach E6, E7, E8; the sorting is the published GL(8) decomposition 8 + 28 + 56 + 64 + 56 + 28 + 8 (grade = the weight of the node that leaves A7); every five is alike under E8's Weyl group",
+   "statement": "Computed, exact (run 2157, one script with assertions, built from core; holodeck/engine.py's tick and bit are core's, asserted; a subagent's run for sections 4 and 5 of notes/NUCLEUS.md). Words of the discussion: place = one of a set of roots with product +1 two by two; mover = a difference of two places; a root fills k places if its product is +1 with k and 0 with the rest. Reproduced as CRY-1834 has them: 6 roots can join the five places, 3 each six, 1 six of the nine sevens, none an eight; two sets of eight; the sorting 56 movers, 56 fill three, 56 against three, 28 fill six, 28 against six, 8 places, 8 opposites on both; the six joiners one ring of the tick (product 0 with the next, +1 with the others), the two eights the five with every second joiner, exchanged by one tick, kept by two, which turn the three added places; frames a day f = -6 for the five, -5 for the six. New relative to CRY-1834: (1) roots that fill exactly three places: 20 on five (2 C(5,3)), 20 = C(6,3) on each six, 35 = C(7,3) on the six sevens that lie in an eight and NONE on the three sevens that take no eighth (those add two joiners opposite on the ring, differing by +-u2; their roots fill 2, 4 or 6: 42, 35, 14), 56 = C(8,3) on eight. (2) By brackets the three-fillers reach 72 on five and on six places (all roots orthogonal to an A2: an E6; a different 72 for each six), 126 on seven (all roots orthogonal to one root: an E7; the root is the eighth place), 240 on eight. On five places the 72 are the places, the twenty nucleon roots, their opposites, the twenty movers and +-u2. (3) grade(a) = (1/3) sum_k <a, h_k> = <a, w>, w a lattice vector of norm 8 and a Weyl image of the fundamental weight of node 2 (the node off the chain, mark 3): the sorting is the Z-grading of e8 by the node whose removal leaves A7, with gl(8) at grade 0. (4) Two three-fillers with product -1 add to a six-filler (280 pairs); three add to a root in 840 unordered triples, always a place (run 2153's 529 is the probe's loop order). (5) The discussion's ten proton and ten neutron roots (the twenty that fill three of the five, split by their bits on even and odd ticks) are split by the sign of sigma = <a, u2>: +1 and -1, both f = -3; the changer p - n is +u2 for all ten slots, with product +1 with every proton root and -1 with every neutron root (the write-up has these signs reversed). On the eight whose added places have sigma = -1 proton roots fill three and neutron roots fill six, electron roots are against three, neutrino roots against six; on the other eight exchanged. (6) All 483,840 fives of E8 are one orbit of its Weyl group (stabiliser 1440 = 5! x 12; A2 + A1 is orthogonal); each has exactly 6 joiners and lies in exactly 2 eights; the 17,280 eights are |W|/8!. So (1) to (4) hold for every five; the statements with the tick hold only for the two fives the tick keeps (the places and their opposites, mirrored), and they hold again for the other order of the nine reflections in core. NOT shown: anything about energies or nuclei; the names proton and neutron root are the discussion's naming; nothing is proven in Lean.",
+   "open": "Predictions (predictions.md, closed before the run): reproduction held throughout; 'three-fillers 35 on every seven' FAILED (three of nine sevens have none); one Weyl orbit, held; kind = sign of sigma, held; 840 not 529, held; E6 and E7 by orthogonality, held. Depends on a choice: which set of eight is called the one where neutron roots fill three (one tick exchanges them); the names of the kinds. Limits: computed, not proven; one other order of the reflections tried, not all 256; no hostile read.",
+   "target_hit": {
+    "source": "Riccioni and West, 'The E11 origin of all maximal supergravities', arXiv:0705.0752 (2007), section 4, D = 3, eq. (4.45); Godazgar, Godazgar and Perry, 'E8 duality and dual gravity', arXiv:1303.2035, JHEP06(2013)044, section 2 and appendix A; for the grading over sl(9): Vinberg and Elashvili 1978 as reported in the abstract of Borovoi, de Graaf and Le, arXiv:2106.00246 (the 1978 paper itself not opened)",
+    "match": "E8's 248 under SL(8): 8 + 28 + 56 + (63 + 1) + 56 + 28 + 8, the generators K^a_b, R^(abc), R^(a1..a6), R^(a1..a8,b) and their duals, a cut of e8 = sl(9) + trivectors + dual trivectors. Our places, six-fillers, three-fillers, movers (with the rank) and their opposites have exactly these sizes, and our grade is the pairing with a Weyl image of the fundamental weight of the node that leaves A7 (computed).",
+    "adds": "The eight indices are eight roots with product +1 that grow from the five chronons the tick keeps; the tick splits them five and three in two sets it exchanges every tick, with frames a day -6 and -5; the grade is -(f +- sigma)/2 (CRY-1834).",
+    "checked": "pages opened 9 Dec 2026: the HTML renderings of arXiv:0705.0752 (eq. 4.45 read) and arXiv:1303.2035 (generators and the sentence with the dimensions read); arXiv:2106.00246 abstract only. No mathematics text with the levels -3..3 as a table was found; journal pages not opened."
+   }
+  },
+  {
+   "id": "DRAFT-2",
+   "rope": "crystal",
+   "date": "2026-12-09",
+   "origin": "ours",
+   "rests": [],
+   "rung": "no section yet: the nucleus from E8 units",
+   "kind": "result",
+   "status": "computed",
+   "case": true,
+   "open_class": "lead",
+   "runs": [
+    2157
+   ],
+   "see": [
+    "CRY-1834",
+    "CRY-1685",
+    "CRY-1678"
+   ],
+   "title": "The closure series 2, 6, 14, 28, 50, 82, 126, 184 is the textbook's spin-orbit count (Haxel's guess) and an exact count on E8: roots named by up to three of n of the eight places, 2 [C(n,1) + C(n,2) + C(n,3)], ending at 184 = 240 - 56; no class of roots counts the write-up's 'm - 1' on m places",
+   "statement": "Computed, exact, with a source check (run 2157). The series the discussion read off the measured table, 2 [C(m,3) + m - 1] for m = 2..9, equals n (n^2 + 5)/3 = 2 [C(n,1) + C(n,2) + C(n,3)] with n = m - 1. Source (pages opened): it is OEIS A033547, 'Otto Haxel's guess for magic numbers of nuclear shells' (twice A004006); Wikipedia's article on magic numbers gives the binomial form and the continuations 184, 258, 350, 462 and says the sequence cannot be extended so; in the shell model with spin-orbit a shell has N (N + 1) + 2 states (an oscillator shell less its highest orbital plus the lowered one from above; by hand), whose sums are the series; its 6 and 14 are subshell closures where the measured table has 8 and 20. So the series is not ours. STRUCTURE: on a set of eight places (CRY-1834) every root that is not a mover is named by one, two or three places, one root and its opposite to each name: h_i (8), +-(h_i + h_j - s/3) (28, the six-filler leaving i and j empty), +-(h_i + h_j + h_k - s/3) (56, the three-filler), s the sum of the eight; asserted for all 184. The roots whose names lie in any chosen n of the eight number 2, 6, 14, 28, 50, 82, 126, 184 for n = 1..8; at n = 5 with the tick's five they are the 5 places, 10 proton and 10 neutron roots and their opposites; the steps 2 [1 + (n - 1) + C(n - 1, 2)] are the names containing the n-th place; the next term 258 exceeds 240. Given the sorting this count is automatic; what is found is that it is the series term by term. In the write-up's own reading (m places, C(m,3) three-fillers): C(m,3) counts three-fillers at m = 6 and 8, at m = 7 on six of the nine sevens only, ten of each kind at m = 5, subsets of the five below, and nothing at m = 9 (no ninth place, CRY-1834). Looked for once, what counts m - 1 on m places for m = 5..8: all class sizes by products with the places, ranks, joiners left (6, 3, 1, 0), rings of the tick met, day sums and sigma of three-fillers and movers and their sums, three-fillers kept by a tick, counts on the ring of six, places stepping a frame on a tick: only the rank of the movers' system A_(m-1), which is trivial and not a class of roots. The 126 reached by brackets on seven places (an E7) is not the 126 named by seven places (70 roots shared). READING: two readings of the series on places stand, neither forced and neither an energy gap: (A) the write-up's, 126 at eight places and 184 needing a ninth, hence our prediction of no closure at 184; (B) every term a count of named roots, 126 at seven places and 184 at eight, the last there is, hence no closure at 258. Against (B): on five places the discussion's counted closure is 28 (fourteen fours on the raster), not 50. Against (A): the m - 1 has no count. Set against the right statement (sources opened): the shell model expects N = 184 as the next neutron closure in the traditional and most self-consistent models; for protons the models give 114, 120 or 126 (Bender et al., arXiv:nucl-th/9906030; Bhuyan and Patra, arXiv:1111.6487: Z = 120, N = 172, 182/184, 208, 258); none is measured. On E8 and magic numbers only a 2026 working paper listing coincidences was found (Zenodo 10.5281/zenodo.19960386, record page read): nothing published ties closures to places in E8. NOT shown: that a closure is a gap in binding; which reading holds; any match beyond the textbook's own.",
+   "open": "Predictions: the series is Haxel's, held; the count of named roots gives the series for n = 1..8 with 184 = 240 - 56, held (predicted by hand before the run); nothing but the trivial rank counts m - 1, held. Open: which reading, if either: the test is the raster count of fours on four, six and seven of the eight places with the kinds as levels, against 14, 28, 50 or 28, 50, 82 of a kind. The prediction 'no closure at 184' rests on reading (A), which this run does not support and does not refute. Limits: the candidate list is a list, not a proof; Haxel's papers and a full review of the superheavy literature were not opened; two searches for E8 and magic numbers; no hostile read."
+  }
+ ],
+ "diamonds": [
+  {
+   "name": "The nuclear magic numbers 2, 8, 20, 28, 50, 82, 126",
+   "tier": 1,
+   "source": "M. G. Mayer, 'On Closed Shells in Nuclei. II', Phys. Rev. 75, 1969 (1949); O. Haxel, J. H. D. Jensen, H. E. Suess, 'On the Magic Numbers in Nuclear Structure', Phys. Rev. 75, 1766 (1949) (both as cited on Wikipedia's 'Magic number (physics)' and on OEIS A033547; the papers themselves not opened); the series with spin-orbit: OEIS A033547 (page read)",
+   "statement": "Nuclei with 2, 8, 20, 28, 50, 82 or 126 protons or neutrons are more tightly bound than their neighbours. The shell model gives 2, 8, 20 from the oscillator and 28, 50, 82, 126 from spin-orbit coupling; the spin-orbit count alone is n (n^2 + 5)/3 = 2, 6, 14, 28, 50, 82, 126, 184.",
+   "test": "From E8 units alone, with no closure put in: derive which neutron and proton numbers close, as a gap in binding. Counted so far (run 2157): the roots named by up to three of n of the eight places number 2, 6, 14, 28, 50, 82, 126, 184 (the spin-orbit series, not the measured 8 and 20); on five places the raster gives 8, 20, 28 (discussion; run 2156). A fill needs one rule that gives 8 and 20 and 28 to 126.",
+   "cost": "new structure",
+   "source_status": "page",
+   "state": "hollow"
+  },
+  {
+   "name": "A closure at 184 neutrons, or none",
+   "tier": 3,
+   "source": "M. Bender, K. Rutz, P.-G. Reinhard, J. A. Maruhn, W. Greiner, 'Shell structure of superheavy nuclei in self-consistent mean-field models', arXiv:nucl-th/9906030, Phys. Rev. C 60, 034304 (1999) (HTML rendering read): doubly magic at Z/N = 114/184, 120/172 or 126/184 by parametrization; M. Bhuyan, S. K. Patra, 'Magic nuclei in superheavy valley', arXiv:1111.6487, Mod. Phys. Lett. A 27, 1250173 (2012) (abstract read): Z = 120; N = 172, 182/184, 208, 258",
+   "statement": "Not measured. The shell model expects the next neutron closure after 126 at N = 184 (traditional macroscopic-microscopic models and most self-consistent ones; some put a closure at 172); for protons 114, 120 or 126 depending on the model. The heaviest nuclei made have fewer than 184 neutrons.",
+   "test": "Say from E8 units, before a measurement, whether a closed layer exists at 184 neutrons. Our prediction (9 Dec): none, because 184 needs a ninth place and there are eight. Run 2157: the series up to 184 is also an exact count on eight places (184 = 240 - 56), which would put the last closure AT 184 and none at 258; the two readings are not decided. A neck stuck out: it cannot be filled until measured; state which reading the paper stands on.",
+   "cost": "new structure",
+   "source_status": "page",
+   "state": "hollow"
+  },
+  {
+   "name": "Shell gaps at the closures",
+   "tier": 2,
+   "source": "measured ground-state masses: holodeck/data/iaea_ground_states.csv (the IAEA table in the repo); the gaps as the discussion read them, notes/NUCLEUS.md section 5 (not recomputed in run 2157)",
+   "statement": "What two more neutrons are worth less than the last two, mean in MeV at the closures (discussion's reading of the table): 8: 8.6; 14: 5.2; 20: 4.4; 28: 5.2; 50: 4.7; 82: 4.5; 126: 3.6; elsewhere 0.9.",
+   "test": "Compute the gaps from E8 units with no closure and no fitted number put in and compare at each closure; the discussion's fitted formula (two fitted numbers, closures put in) gives 9.7, 7.7, 7.0, 6.1, 2.6, 2.4, 3.3: a flashlight, not a fill. The measured column should first be recomputed in a run from the table.",
+   "cost": "new structure",
+   "source_status": "page",
+   "state": "hollow"
+  }
+ ],
+ "note": "records is the LIST of draft records asked for; diamonds are id-less drafts for registry/diamonds.json. Nothing was filed."
+}

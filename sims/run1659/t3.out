@@ -1,0 +1,132 @@
+sgn L 1 sgn R -1
+L J^2 [0.75 0.75 0.75 0.75] comm 3.0886404545071855e-13 axayaz [0.+1.j 0.+1.j 0.+1.j 0.+1.j]
+R J^2 [0.75 0.75 0.75 0.75] comm 4.552469512475454e-13 axayaz [0.+1.j 0.+1.j 0.+1.j 0.+1.j]
+== |k|=0.05 n=(0, 0, 1) (each factor at k, total K=2k)
+L x R : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.05000 h=+0.0000 J2=1.0000 w=1.0000
+    w- t- E=0.05000 h=+0.0000 J2=1.0000 w=1.0000
+    t- w- E=0.05000 h=+0.0000 J2=1.0000 w=1.0000
+    t- t- E=0.05000 h=+0.0000 J2=1.0000 w=1.0000
+    mixed-sign/neg states: h values [np.float64(-1.0), np.float64(-0.0), np.float64(1.0)]  E values [np.float64(-0.05), np.float64(0.0)]
+L x L : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.05000 h=-1.0000 J2=2.0000 w=1.0000
+    w- t- E=0.05000 h=-1.0000 J2=2.0000 w=1.0000
+    t- w- E=0.05000 h=-1.0000 J2=2.0000 w=1.0000
+    t- t- E=0.05000 h=-1.0000 J2=2.0000 w=1.0000
+    mixed-sign/neg states: h values [np.float64(-0.0), np.float64(1.0)]  E values [np.float64(-0.05), np.float64(-0.0)]
+R x R : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.05000 h=+1.0000 J2=2.0000 w=1.0000
+    w- t- E=0.05000 h=+1.0000 J2=2.0000 w=1.0000
+    t- w- E=0.05000 h=+1.0000 J2=2.0000 w=1.0000
+    t- t- E=0.05000 h=+1.0000 J2=2.0000 w=1.0000
+    mixed-sign/neg states: h values [np.float64(-1.0), np.float64(0.0)]  E values [np.float64(-0.05), np.float64(-0.0)]
+L x Rb : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.05000 h=-1.0000 J2=2.0000 w=1.0000
+    w- t- E=0.05000 h=-1.0000 J2=2.0000 w=1.0000
+    t- w- E=0.05000 h=-1.0000 J2=2.0000 w=1.0000
+    t- t- E=0.05000 h=-1.0000 J2=2.0000 w=1.0000
+    mixed-sign/neg states: h values [np.float64(0.0), np.float64(1.0)]  E values [np.float64(-0.05), np.float64(0.0)]
+R x Lb : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.05000 h=+1.0000 J2=2.0000 w=1.0000
+    w- t- E=0.05000 h=+1.0000 J2=2.0000 w=1.0000
+    t- w- E=0.05000 h=+1.0000 J2=2.0000 w=1.0000
+    t- t- E=0.05000 h=+1.0000 J2=2.0000 w=1.0000
+    mixed-sign/neg states: h values [np.float64(-1.0), np.float64(0.0)]  E values [np.float64(-0.05), np.float64(-0.0)]
+L x Lb : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.05000 h=+0.0000 J2=1.0000 w=1.0000
+    w- t- E=0.05000 h=-0.0000 J2=1.0000 w=1.0000
+    t- w- E=0.05000 h=+0.0000 J2=1.0000 w=1.0000
+    t- t- E=0.05000 h=-0.0000 J2=1.0000 w=1.0000
+    mixed-sign/neg states: h values [np.float64(-1.0), np.float64(-0.0), np.float64(1.0)]  E values [np.float64(-0.05), np.float64(-0.0)]
+R x Rb : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.05000 h=+0.0000 J2=1.0000 w=1.0000
+    w- t- E=0.05000 h=-0.0000 J2=1.0000 w=1.0000
+    t- w- E=0.05000 h=+0.0000 J2=1.0000 w=1.0000
+    t- t- E=0.05000 h=-0.0000 J2=1.0000 w=1.0000
+    mixed-sign/neg states: h values [np.float64(-1.0), np.float64(-0.0), np.float64(1.0)]  E values [np.float64(-0.05), np.float64(-0.0)]
+== |k|=0.05 n=(1, 2, 2) (each factor at k, total K=2k)
+L x R : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.05000 h=+0.0000 J2=1.0000 w=0.9998
+    w- t- E=0.05000 h=+0.0000 J2=1.0000 w=0.9999
+    t- w- E=0.05000 h=-0.0000 J2=1.0000 w=0.9999
+    t- t- E=0.04999 h=+0.0000 J2=1.0000 w=1.0000
+    mixed-sign/neg states: h values [np.float64(-1.0), np.float64(-0.0), np.float64(1.0)]  E values [np.float64(-0.05), np.float64(0.0)]
+L x L : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.05000 h=-0.9999 J2=1.9998 w=0.9998
+    w- t- E=0.05000 h=-1.0000 J2=1.9999 w=0.9999
+    t- w- E=0.05000 h=-1.0000 J2=1.9999 w=0.9999
+    t- t- E=0.04999 h=-1.0000 J2=2.0000 w=1.0000
+    mixed-sign/neg states: h values [np.float64(0.0), np.float64(1.0)]  E values [np.float64(-0.05), np.float64(-0.0)]
+R x R : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.05000 h=+0.9999 J2=1.9998 w=0.9998
+    w- t- E=0.05000 h=+1.0000 J2=1.9999 w=0.9999
+    t- w- E=0.05000 h=+1.0000 J2=1.9999 w=0.9999
+    t- t- E=0.04999 h=+1.0000 J2=2.0000 w=1.0000
+    mixed-sign/neg states: h values [np.float64(-1.0), np.float64(-0.0)]  E values [np.float64(-0.05), np.float64(-0.0)]
+L x Rb : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.05000 h=-0.9999 J2=1.9998 w=0.9998
+    w- t- E=0.05000 h=-1.0000 J2=1.9999 w=0.9999
+    t- w- E=0.05000 h=-1.0000 J2=1.9999 w=0.9999
+    t- t- E=0.04999 h=-1.0000 J2=2.0000 w=1.0000
+    mixed-sign/neg states: h values [np.float64(0.0), np.float64(1.0)]  E values [np.float64(-0.05), np.float64(-0.0)]
+R x Lb : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.05000 h=+0.9999 J2=1.9998 w=0.9998
+    w- t- E=0.05000 h=+1.0000 J2=1.9999 w=0.9999
+    t- w- E=0.05000 h=+1.0000 J2=1.9999 w=0.9999
+    t- t- E=0.04999 h=+1.0000 J2=2.0000 w=1.0000
+    mixed-sign/neg states: h values [np.float64(-1.0), np.float64(0.0)]  E values [np.float64(-0.05), np.float64(-0.0)]
+L x Lb : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.05000 h=-0.0000 J2=1.0000 w=0.9998
+    w- t- E=0.05000 h=+0.0000 J2=1.0000 w=0.9999
+    t- w- E=0.05000 h=-0.0000 J2=1.0000 w=0.9999
+    t- t- E=0.04999 h=+0.0000 J2=1.0000 w=1.0000
+    mixed-sign/neg states: h values [np.float64(-1.0), np.float64(0.0), np.float64(1.0)]  E values [np.float64(-0.05), np.float64(-0.0)]
+R x Rb : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.05000 h=+0.0000 J2=1.0000 w=0.9998
+    w- t- E=0.05000 h=-0.0000 J2=1.0000 w=0.9999
+    t- w- E=0.05000 h=+0.0000 J2=1.0000 w=0.9999
+    t- t- E=0.04999 h=-0.0000 J2=1.0000 w=1.0000
+    mixed-sign/neg states: h values [np.float64(-1.0), np.float64(-0.0), np.float64(1.0)]  E values [np.float64(-0.05), np.float64(-0.0)]
+== |k|=0.5 n=(1, 2, 2) (each factor at k, total K=2k)
+L x R : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.49845 h=+0.0000 J2=0.9954 w=0.9815
+    w- t- E=0.49609 h=+0.0045 J2=0.9976 w=0.9904
+    t- w- E=0.49609 h=-0.0045 J2=0.9976 w=0.9904
+    t- t- E=0.49373 h=+0.0000 J2=0.9999 w=0.9994
+    mixed-sign/neg states: h values [np.float64(-1.0), np.float64(-0.99), np.float64(-0.0), np.float64(0.99), np.float64(1.0)]  E values [np.float64(-0.4985), np.float64(-0.4961), np.float64(-0.4937), np.float64(-0.0024), np.float64(-0.0), np.float64(0.0024)]
+L x L : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.49845 h=-0.9907 J2=1.9768 w=0.9815
+    w- t- E=0.49609 h=-0.9952 J2=1.9880 w=0.9904
+    t- w- E=0.49609 h=-0.9952 J2=1.9880 w=0.9904
+    t- t- E=0.49373 h=-0.9997 J2=1.9993 w=0.9994
+    mixed-sign/neg states: h values [np.float64(0.0), np.float64(0.99), np.float64(1.0)]  E values [np.float64(-0.4985), np.float64(-0.4961), np.float64(-0.4937), np.float64(-0.0024), np.float64(-0.0), np.float64(0.0024)]
+R x R : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.49845 h=+0.9907 J2=1.9768 w=0.9815
+    w- t- E=0.49609 h=+0.9952 J2=1.9880 w=0.9904
+    t- w- E=0.49609 h=+0.9952 J2=1.9880 w=0.9904
+    t- t- E=0.49373 h=+0.9997 J2=1.9993 w=0.9994
+    mixed-sign/neg states: h values [np.float64(-1.0), np.float64(-0.99), np.float64(0.0)]  E values [np.float64(-0.4985), np.float64(-0.4961), np.float64(-0.4937), np.float64(-0.0024), np.float64(-0.0), np.float64(0.0024)]
+L x Rb : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.49845 h=-0.9907 J2=1.9768 w=0.9815
+    w- t- E=0.49609 h=-0.9952 J2=1.9880 w=0.9904
+    t- w- E=0.49609 h=-0.9952 J2=1.9880 w=0.9904
+    t- t- E=0.49373 h=-0.9997 J2=1.9993 w=0.9994
+    mixed-sign/neg states: h values [np.float64(0.0), np.float64(0.99), np.float64(1.0)]  E values [np.float64(-0.4985), np.float64(-0.4961), np.float64(-0.4937), np.float64(-0.0024), np.float64(0.0), np.float64(0.0024)]
+R x Lb : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.49845 h=+0.9907 J2=1.9768 w=0.9815
+    w- t- E=0.49609 h=+0.9952 J2=1.9880 w=0.9904
+    t- w- E=0.49609 h=+0.9952 J2=1.9880 w=0.9904
+    t- t- E=0.49373 h=+0.9997 J2=1.9993 w=0.9994
+    mixed-sign/neg states: h values [np.float64(-1.0), np.float64(-0.99), np.float64(0.0)]  E values [np.float64(-0.4985), np.float64(-0.4961), np.float64(-0.4937), np.float64(-0.0024), np.float64(0.0), np.float64(0.0024)]
+L x Lb : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.49845 h=+0.0000 J2=0.9954 w=0.9815
+    w- t- E=0.49609 h=+0.0045 J2=0.9976 w=0.9904
+    t- w- E=0.49609 h=-0.0045 J2=0.9976 w=0.9904
+    t- t- E=0.49373 h=-0.0000 J2=0.9999 w=0.9994
+    mixed-sign/neg states: h values [np.float64(-1.0), np.float64(-0.99), np.float64(-0.0), np.float64(0.99), np.float64(1.0)]  E values [np.float64(-0.4985), np.float64(-0.4961), np.float64(-0.4937), np.float64(-0.0024), np.float64(-0.0), np.float64(0.0024)]
+R x Rb : both positive-energy (phase<0) states:  (labels, E_total, <h_tot>, <J^2>, sector weight)
+    w- w- E=0.49845 h=+0.0000 J2=0.9954 w=0.9815
+    w- t- E=0.49609 h=-0.0045 J2=0.9976 w=0.9904
+    t- w- E=0.49609 h=+0.0045 J2=0.9976 w=0.9904
+    t- t- E=0.49373 h=+0.0000 J2=0.9999 w=0.9994
+    mixed-sign/neg states: h values [np.float64(-1.0), np.float64(-0.99), np.float64(-0.0), np.float64(0.99), np.float64(1.0)]  E values [np.float64(-0.4985), np.float64(-0.4961), np.float64(-0.4937), np.float64(-0.0024), np.float64(0.0), np.float64(0.0024)]

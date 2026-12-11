@@ -1,0 +1,132 @@
+{
+ "rec": {
+  "light/mark": {
+   "count": 0.9999999999999998,
+   "left": 0.0,
+   "right": 9.703162487400061e-24,
+   "total": 0.9999999999999998
+  },
+  "light/mirror": {
+   "count": 0.0,
+   "left": 0.9999997489691678,
+   "right": 5.855863174046852e-24,
+   "total": 0.9999997489691678
+  },
+  "light/open": {
+   "count": 0.0,
+   "left": 0.0,
+   "right": 0.9999999999999999,
+   "total": 0.9999999999999998
+  },
+  "body/mark": {
+   "count": 0.00014208013024279801,
+   "left": 0.08720817858863728,
+   "right": 3.865573314187769e-25,
+   "total": 0.08735025871888008
+  },
+  "body/mirror": {
+   "count": 0.0,
+   "left": 0.08735025871888008,
+   "right": 9.39590393837713e-24,
+   "total": 0.0873502587188801
+  },
+  "body/open": {
+   "count": 0.0,
+   "left": 0.08719423608925864,
+   "right": 0.00015602262962140297,
+   "total": 0.08735025871888004
+  }
+ },
+ "chk": {
+  "light": {
+   "max_abs_diff_per_tick": 5.551115123125783e-17,
+   "sum_diff": 0.0,
+   "monotone": true,
+   "ticks_growing": [
+    63,
+    337
+   ],
+   "open_total_at_W": 0.9999999999999998
+  },
+  "body": {
+   "max_abs_diff_per_tick": 5.617606850622716e-07,
+   "sum_diff": 4.4621996497502955e-05,
+   "monotone": true,
+   "ticks_growing": [
+    94,
+    383
+   ],
+   "open_total_at_W": 0.00018670212674030097
+  }
+ },
+ "ph": {
+  "light": [
+   {
+    "k": 0.5,
+    "global_phase": false,
+    "chirp": 0.0,
+    "count": 0.9999999999999998,
+    "max_hist_diff": 0.0,
+    "arrival_tick_half": 200
+   },
+   {
+    "k": 1.3,
+    "global_phase": false,
+    "chirp": 0.0,
+    "count": 1.0,
+    "max_hist_diff": 3.3306690738754696e-16,
+    "arrival_tick_half": 200
+   },
+   {
+    "k": 0.5,
+    "global_phase": true,
+    "chirp": 0.0,
+    "count": 1.0,
+    "max_hist_diff": 3.3306690738754696e-16,
+    "arrival_tick_half": 200
+   },
+   {
+    "k": 0.5,
+    "global_phase": false,
+    "chirp": 0.004,
+    "count": 0.9999999999999999,
+    "max_hist_diff": 2.220446049250313e-16,
+    "arrival_tick_half": 200
+   },
+   {
+    "k": -2.0,
+    "global_phase": false,
+    "chirp": 0.0,
+    "count": 1.0,
+    "max_hist_diff": 2.220446049250313e-16,
+    "arrival_tick_half": 200
+   }
+  ],
+  "body": [
+   {
+    "k": 0.5,
+    "global_phase": false,
+    "chirp": 0.0,
+    "count": 0.00014208013024279801,
+    "max_hist_diff": 0.0,
+    "arrival_tick_half": 249
+   },
+   {
+    "k": 0.5,
+    "global_phase": true,
+    "chirp": 0.0,
+    "count": 0.00014208013024279804,
+    "max_hist_diff": 2.0328790734103208e-19,
+    "arrival_tick_half": 249
+   },
+   {
+    "k": 0.9,
+    "global_phase": false,
+    "chirp": 0.0,
+    "count": 3.148703440640463e-05,
+    "max_hist_diff": 0.00011059309583639338,
+    "arrival_tick_half": 220
+   }
+  ]
+ }
+}

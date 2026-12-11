@@ -1,0 +1,189 @@
+=== A. P1: every up-type join; is any diagonal ===
+joins Q(2/3) + u^c + h = 0: 60  kinds of h: {('Lbar', '0'): 60}
+joins Q(-1/3) + u^c + h = 0: 60  kinds of h: {('Lbar', '1'): 60}
+P1 joins with Q and u^c at the SAME place: 0
+P1 product <Q_p, u^c_q> by (same place, same colour pairing):  {(True, 1): 30, (False, 0): 120, (True, 0): 15, (False, -1): 60}
+P1 is Q_k + u^c_k ever the opposite of a root (any k, any colours): False ; <Q_k, u^c_k> values: [0, 1]
+P1 the joiner sits on the pair of the two tens (all 120): True
+P1/P3 one joining root per pair of places, whatever the order (Q_i u^c_j or Q_j u^c_i) and the colour: True ; it is the opposite of the neutral L on that pair (kind Lbar, charge 0): True
+
+=== B. P2: the joining root for the three generations ===
+assignment of CRY-1622: generation k = ten at k with the five-bar on {'1': ('2', '3'), '2': ('1', '3'), '3': ('1', '2')} ; its neutrino is the neutral L on that pair
+pair | joins Q_i u^c_j | root (simple-root coefficients) | kind, colour, T3, Y, charge | day sum f | (E, Q) | bits over the day | name through the older dictionary | neighbours on the ring
+  {1,2}  Q_1 u^c_2, Q_2 u^c_1 | (-1, -2, -2, -4, -3, -3, -2, -1) | Lbar 1 T3=-1/2 Y=1/2 q=0 | f=-3 | (15, 15) | -..+-.-+..-..+-.-+..-..+-.-+.. | Higgs_10_6 None | n  = opposite of the neutrino of generation 3
+  {1,3}  Q_1 u^c_3, Q_3 u^c_1 | (-1, -3, -3, -5, -4, -3, -2, -1) | Lbar 1 T3=-1/2 Y=1/2 q=0 | f=-3 | (15, 15) | -+-+-.....-+-+-.....-+-+-..... | Higgs_10_6 None | x  = opposite of the neutrino of generation 2
+  {1,4}  Q_1 u^c_4, Q_4 u^c_1 | (0, -1, 0, -1, 0, 0, 0, 0) | Lbar 1 T3=-1/2 Y=1/2 q=0 | f=-3 | (15, 15) | ..-+-+-.....-+-+-.....-+-+-... | Higgs_10_6 None | x
+  {1,X}  Q_1 u^c_X, Q_X u^c_1 | (0, -1, -1, -2, -1, -1, -1, -1) | Lbar 1 T3=-1/2 Y=1/2 q=0 | f=-3 | (15, 15) | -.-+..-..+-.-+..-..+-.-+..-..+ | -nu -1 | n
+  {2,3}  Q_2 u^c_3, Q_3 u^c_2 | (-2, -3, -4, -6, -5, -4, -2, -1) | Lbar 1 T3=-1/2 Y=1/2 q=0 | f=-3 | (15, 15) | -+..-..+-.-+..-..+-.-+..-..+-. | Higgs_10_6 None | n  = opposite of the neutrino of generation 1
+  {2,4}  Q_2 u^c_4, Q_4 u^c_2 | (-1, -1, -1, -2, -1, -1, 0, 0) | Lbar 1 T3=-1/2 Y=1/2 q=0 | f=-3 | (15, 15) | ....-+-+-.....-+-+-.....-+-+-. | Higgs_10_6 None | x
+  {2,X}  Q_2 u^c_X, Q_X u^c_2 | (-1, -1, -2, -3, -2, -2, -1, -1) | Lbar 1 T3=-1/2 Y=1/2 q=0 | f=-3 | (15, 15) | -.....-+-+-.....-+-+-.....-+-+ | -nu -2 | x
+  {3,4}  Q_3 u^c_4, Q_4 u^c_3 | (-1, -2, -2, -3, -2, -1, 0, 0) | Lbar 1 T3=-1/2 Y=1/2 q=0 | f=-3 | (15, 15) | .+-.-+..-..+-.-+..-..+-.-+..-. | Higgs_10_6 None | n
+  {3,X}  Q_3 u^c_X, Q_X u^c_3 | (-1, -2, -3, -4, -3, -2, -1, -1) | Lbar 1 T3=-1/2 Y=1/2 q=0 | f=-3 | (15, 15) | -+-.....-+-+-.....-+-+-.....-+ | -nu -3 | x
+  {4,X}  Q_4 u^c_X, Q_X u^c_4 | (0, 0, 0, 0, 1, 1, 1, 0) | Lbar 1 T3=-1/2 Y=1/2 q=0 | f=-3 | (15, 15) | ..-..+-.-+..-..+-.-+..-..+-.-+ | -nu -4 | n
+the neutrinos themselves (neutral L on the pair): pair | root | f | (E, Q) | bits | older name
+  {1,2}  (1, 2, 2, 4, 3, 3, 2, 1) f=3 (15, 15) +..-+.+-..+..-+.+-..+..-+.+-.. Higgs_10_6 None
+  {1,3}  (1, 3, 3, 5, 4, 3, 2, 1) f=3 (15, 15) +-+-+.....+-+-+.....+-+-+..... Higgs_10_6 None
+  {1,4}  (0, 1, 0, 1, 0, 0, 0, 0) f=3 (15, 15) ..+-+-+.....+-+-+.....+-+-+... Higgs_10_6 None
+  {1,X}  (0, 1, 1, 2, 1, 1, 1, 1) f=3 (15, 15) +.+-..+..-+.+-..+..-+.+-..+..- nu 1
+  {2,3}  (2, 3, 4, 6, 5, 4, 2, 1) f=3 (15, 15) +-..+..-+.+-..+..-+.+-..+..-+. Higgs_10_6 None
+  {2,4}  (1, 1, 1, 2, 1, 1, 0, 0) f=3 (15, 15) ....+-+-+.....+-+-+.....+-+-+. Higgs_10_6 None
+  {2,X}  (1, 1, 2, 3, 2, 2, 1, 1) f=3 (15, 15) +.....+-+-+.....+-+-+.....+-+- nu 2
+  {3,4}  (1, 2, 2, 3, 2, 1, 0, 0) f=3 (15, 15) .-+.+-..+..-+.+-..+..-+.+-..+. Higgs_10_6 None
+  {3,X}  (1, 2, 3, 4, 3, 2, 1, 1) f=3 (15, 15) +-+.....+-+-+.....+-+-+.....+- nu 3
+  {4,X}  (0, 0, 0, 0, -1, -1, -1, 0) f=3 (15, 15) ..+..-+.+-..+..-+.+-..+..-+.+- nu 4
+P2 for i, j in {1,2,3}: the joiner of Q_i u^c_j is the opposite of the neutrino of the third generation k (not a different Higgs-type partner): True
+P2 the charged member of the same doublet joins Q(-1/3)_i with u^c_j: kind/charge {('Lbar', '1'): 60} ; it differs from the neutral one by a W root: True
+
+=== C. Item 5: the complete list of up-type joins ===
+number of joins Q(2/3) at row place, u^c at column place (three colours each); the joiner is the opposite of the neutral L on {row, column}:
+        u^c@1  u^c@2  u^c@3  u^c@4  u^c@X
+  Q@1       0      3      3      3      3
+  Q@2       3      0      3      3      3
+  Q@3       3      3      0      3      3
+  Q@4       3      3      3      0      3
+  Q@X       3      3      3      3      0
+each (row, column, colour of Q) exactly once: True 60 ; the u^c has the anticolour: <colour weights> sum to nought: True
+per joining root (one per pair of places): joins {'{4,X}': 6, '{1,4}': 6, '{2,4}': 6, '{3,4}': 6, '{1,X}': 6, '{2,X}': 6, '{3,X}': 6, '{1,2}': 6, '{1,3}': 6, '{2,3}': 6}  = 2 orders x 3 colours
+the neutral L roots themselves (not their opposites) join no Q with u^c: True ; they join the opposites (Qbar with ubar): 120
+
+=== D. P3: the signs of the bracket and the 3 x 3 table ===
+cocycle: eps(a,b) eps(b,a) = (-1)^<a,b>: True ; eps(a,a) = -1: True ; on all 13440 ordered closed triples eps(a,b) = eps(b,c) = eps(c,a) = -eps(b,a): True ; Jacobi failures on 3000 random triples (root-to-root terms): 0
+so T(a, b, c) = eps(a, b) for a + b + c = 0 is totally antisymmetric (the bracket [e_a, e_b] = eps(a, b) e_(a+b); built from the ordered bilinear form on the simple roots)
+colour ['-3/5', '2/5', '2/5'] signs eps(Q_p, u^c_q), rows p, columns q (1,2,3,4,X): [[0, -1, 1, 1, 1], [1, 0, 1, -1, 1], [-1, -1, 0, 1, 1], [-1, 1, -1, 0, -1], [1, 1, 1, -1, 0]]  raw: symmetric False antisymmetric False
+   cycle invariant M_pq M_qr M_rp / (M_pr M_rq M_qp) on the ten triples of places: {'123': '-1', '124': '-1', '12X': '-1', '134': '-1', '13X': '-1', '14X': '-1', '234': '-1', '23X': '-1', '24X': '-1', '34X': '-1'}
+colour ['2/5', '-3/5', '2/5'] signs eps(Q_p, u^c_q), rows p, columns q (1,2,3,4,X): [[0, 1, -1, 1, 1], [-1, 0, -1, -1, 1], [1, 1, 0, 1, 1], [-1, 1, -1, 0, 1], [1, 1, 1, 1, 0]]  raw: symmetric False antisymmetric False
+   cycle invariant M_pq M_qr M_rp / (M_pr M_rq M_qp) on the ten triples of places: {'123': '-1', '124': '-1', '12X': '-1', '134': '-1', '13X': '-1', '14X': '-1', '234': '-1', '23X': '-1', '24X': '-1', '34X': '-1'}
+colour ['2/5', '2/5', '-3/5'] signs eps(Q_p, u^c_q), rows p, columns q (1,2,3,4,X): [[0, -1, -1, -1, 1], [1, 0, -1, 1, 1], [1, 1, 0, 1, -1], [1, -1, -1, 0, 1], [1, 1, -1, 1, 0]]  raw: symmetric False antisymmetric False
+   cycle invariant M_pq M_qr M_rp / (M_pr M_rq M_qp) on the ten triples of places: {'123': '-1', '124': '-1', '12X': '-1', '134': '-1', '13X': '-1', '14X': '-1', '234': '-1', '23X': '-1', '24X': '-1', '34X': '-1'}
+P3 the only number a rephasing of the root vectors cannot change, the cycle invariant, is -1 on all ten triples, all colours: True
+the table on generations 1, 2, 3 (rows Q_i, columns u^c_j; a on {2,3}, b on {1,3}, c on {1,2}): [[0, -c, b], [c, 0, a], [-b, -a, 0]]
+   det = 0 ; char. polynomial of M M^T: lambda*(a**2 + b**2 + c**2 - lambda)**2
+   the up-type state with no mass: Q-side [[-a, b, c]]  u^c-side [[-a, b, c]]  -> its shares on generations 1, 2, 3: a^2, b^2, c^2 over a^2 + b^2 + c^2
+for comparison, the SYMMETRIC zero-diagonal table (not what the bracket gives): char. polynomial of M: -a**2*lambda - 2*a*b*c - b**2*lambda - c**2*lambda + lambda**3 ; equal amounts: [(-1, 2), (2, 1)] ; det = 2*a*b*c
+   symmetric, a = 100, b = c = 1: roots of x^3 - (a^2 + 2) x - 2a: [-100.0000000, -0.01999600160, 100.0199960]  (about a + 1/a, -a + 1/a, -2bc/a; they add to nought)
+guide: a zero-diagonal table with SIX independent entries, one large ([[0,100,1],[1,0,1],[1,1,0]]): singular values [100.01000, 1.6152339, 0.62523391] : one heavy and two light is possible there;
+       the bracket does not allow it: the two entries (i, j) and (j, i) are the SAME root's amount, equal in size, and the cycle invariant is -1: singular values (r, r, 0), r^2 = a^2 + b^2 + c^2
+five places, all ten amounts: det = 0 ; rank (generic): 4 ; char. polynomial of M M^T is x times a perfect square: True
+
+=== E. P4: second-order routes to a diagonal up-type term ===
+the root relation: Q_k + u^c_k + (mover between k and 4) + (mover between k and X) + (opposite of the neutral L on {4,X}) = 0  (movers named p>q as in run 1956: place weight +1 at p, -1 at q; a ten carries -1 at its place, so k>4 carries a ten from k to 4):
+  relations Q_k + u^c_k + m + m' + h = 0 (k in 1,2,3; m, m' movers; h any neutral doublet root or its opposite): 162
+  by (k, movers, h), over colours: {"('1', '1>4', '1>X', 'Lbar{4,X}')": 3, "('2', '2>4', '2>X', 'Lbar{4,X}')": 3, "('3', '3>4', '3>X', 'Lbar{4,X}')": 3}
+  with h on {4,X}: per k: {'1': 3, '2': 3, '3': 3} ; kind of h: {'Lbar{4,X}'} ; the u^c is the mass partner (anticolour; <Q, u^c> = {0} )
+  with h on other pairs: by pair of h: {'Lbar{1,4}': 15, 'Lbar{1,X}': 15, 'Lbar{2,4}': 15, 'Lbar{2,X}': 15, 'Lbar{3,4}': 15, 'Lbar{1,2}': 21, 'Lbar{3,X}': 15, 'Lbar{1,3}': 21, 'Lbar{2,3}': 21}
+  k = 1: orders of the three steps from Q_1 to the opposite of u^c_1 with every partial sum a root: 2 of 6: [['Q@4', 'ubar(u)@X', 'ubar(u)@1'], ['Q@X', 'ubar(u)@4', 'ubar(u)@1']]
+  k = 2: orders of the three steps from Q_2 to the opposite of u^c_2 with every partial sum a root: 2 of 6: [['Q@4', 'ubar(u)@X', 'ubar(u)@2'], ['Q@X', 'ubar(u)@4', 'ubar(u)@2']]
+  k = 3: orders of the three steps from Q_3 to the opposite of u^c_3 with every partial sum a root: 2 of 6: [['Q@4', 'ubar(u)@X', 'ubar(u)@3'], ['Q@X', 'ubar(u)@4', 'ubar(u)@3']]
+  charges close: movers and h are colourless and chargeless; Q(2/3) with u^c(-2/3) of the anticolour; the Higgs member is the neutral one
+the up-type sector of one colour: rows ['Q1', 'Q2', 'Q3', 'ub1', 'ub2', 'ub3', 'Q4', 'QX', 'ub4', 'ubX'] columns ['uc1', 'uc2', 'uc3', 'Qb1', 'Qb2', 'Qb3', 'uc4', 'ucX', 'Qb4', 'QbX']
+  amounts: v on the opposite of the neutral L on {4,X}, vbar on that L; M on the mover 4>X, Mbar on X>4; m_pq on the mover p>q between k = 1, 2, 3 and 4 or X (each direction its own symbol)
+  heavy block (rows ['Q4', 'QX', 'ub4', 'ubX'] , columns ['uc4', 'ucX', 'Qb4', 'QbX'] ): [[0, -v, 0, -M], [-v, 0, Mbar, 0], [0, Mbar, 0, vbar], [-M, 0, vbar, 0]]  det = (-M*Mbar + v*vbar)**2
+  entries used between light and heavy: light rows x heavy columns: [[0, 0, 0, 0, 0, 0, 0, 0, m_14, m_1X], [0, 0, 0, 0, 0, 0, 0, 0, -m_24, m_2X], [0, 0, 0, 0, 0, 0, 0, 0, m_34, m_3X], [0, 0, 0, m_41, -m_X1, 0, 0, 0, 0, 0], [0, 0, 0, -m_42, -m_X2, 0, 0, 0, 0, 0], [0, 0, 0, m_43, -m_X3, 0, 0, 0, 0, 0]]
+  effective table after the heavy states are taken out, block (Q_k, u^c_l), k, l = 1, 2, 3:
+      ['0', '-v*(m_14*m_2X + m_1X*m_24)/(-M*Mbar + v*vbar)', '-v*(m_14*m_3X - m_1X*m_34)/(-M*Mbar + v*vbar)']
+      ['v*(m_14*m_2X + m_1X*m_24)/(-M*Mbar + v*vbar)', '0', 'v*(m_24*m_3X + m_2X*m_34)/(-M*Mbar + v*vbar)']
+      ['v*(m_14*m_3X - m_1X*m_34)/(-M*Mbar + v*vbar)', '-v*(m_24*m_3X + m_2X*m_34)/(-M*Mbar + v*vbar)', '0']
+  P4 its diagonal (the term for generation k with itself): ['0', '0', '0']  -> all zero: True
+  the block is antisymmetric up to signs of rows and columns: |entry (k,l)| = |entry (l,k)|: True ; cycle invariant: -1 ; det: 0
+  off-diagonal entry (1, 2) to first order in v: v*(m_14*m_2X + m_1X*m_24)/(M*Mbar)
+  block (Q_k, Qbar_l): the generation tied to the OPPOSITE roots of the three generations, at v = 0:
+      ['(M*m_14*m_X1 - Mbar*m_1X*m_41)/(M*Mbar)', '(M*m_14*m_X2 + Mbar*m_1X*m_42)/(M*Mbar)', '(M*m_14*m_X3 - Mbar*m_1X*m_43)/(M*Mbar)']
+      ['-(M*m_24*m_X1 + Mbar*m_2X*m_41)/(M*Mbar)', '-(M*m_24*m_X2 - Mbar*m_2X*m_42)/(M*Mbar)', '-(M*m_24*m_X3 + Mbar*m_2X*m_43)/(M*Mbar)']
+      ['(M*m_34*m_X1 - Mbar*m_3X*m_41)/(M*Mbar)', '(M*m_34*m_X2 + Mbar*m_3X*m_42)/(M*Mbar)', '(M*m_34*m_X3 - Mbar*m_3X*m_43)/(M*Mbar)']
+  k = 1: the two orders of the chain: Q_k > 4 with u^c_k > X: -m_14*m_1X*v/(M*Mbar);  Q_k > X with u^c_k > 4: m_14*m_1X*v/(M*Mbar);  sum: 0
+  k = 2: the two orders of the chain: Q_k > 4 with u^c_k > X: m_24*m_2X*v/(M*Mbar);  Q_k > X with u^c_k > 4: -m_24*m_2X*v/(M*Mbar);  sum: 0
+  k = 3: the two orders of the chain: Q_k > 4 with u^c_k > X: -m_34*m_3X*v/(M*Mbar);  Q_k > X with u^c_k > 4: m_34*m_3X*v/(M*Mbar);  sum: 0
+E2 the whole up-type sector of one colour (rows Q_p, ubar_p; columns u^c_p, Qbar_p; p = 1..X; an amount on each of the 20 neutral doublet roots and 20 movers, 40 symbols):
+   entries (i, j) and (j, i) carry the same root's amount: True ; signs of rows and columns exist that make the 10 x 10 table antisymmetric: True ; diagonal zero: True ; nonzero entries: 80
+   so with any amounts on roots, taking any matched set of states out leaves an antisymmetric table: no term of Q_k with u^c_k at any order of this kind
+E3 exploration, not a result: add an amount y along hypercharge (in the part of E8 that is not a root; entry -+ y Y between a root and its opposite; Q has Y = 1/6, u^c has -2/3):
+   the term of Q_k with u^c_k (vbar = 0), exact: ['-270*v*y*(M*m_14**2 + Mbar*m_1X**2)/((9*M*Mbar + 4*y**2)*(36*M*Mbar + y**2))', '-270*v*y*(M*m_24**2 + Mbar*m_2X**2)/((9*M*Mbar + 4*y**2)*(36*M*Mbar + y**2))', '-270*v*y*(M*m_34**2 + Mbar*m_3X**2)/((9*M*Mbar + 4*y**2)*(36*M*Mbar + y**2))']
+   to first order in y: ['-5*v*y*(M*m_14**2 + Mbar*m_1X**2)/(6*M**2*Mbar**2)', '-5*v*y*(M*m_24**2 + Mbar*m_2X**2)/(6*M**2*Mbar**2)', '-5*v*y*(M*m_34**2 + Mbar*m_3X**2)/(6*M**2*Mbar**2)']  ; 5/6 = Y(Q) - Y(u^c) = 1/6 + 2/3
+   the direct term of Q_k with its own opposite root at first order in y: ['-(M*Mbar + m_14*m_41 + m_1X*m_X1)/(6*M*Mbar)', '-(M*Mbar + m_24*m_42 + m_2X*m_X2)/(6*M*Mbar)', '-(M*Mbar + m_34*m_43 + m_3X*m_X3)/(6*M*Mbar)']
+
+=== F. Item 6: one Higgs-type choice for all three kinds? ===
+kinds of the joining root: charged lepton {('L', '0'): 30}  down {('L', '0'): 90}  up {('Lbar', '0'): 60}
+so the charged lepton and the down type use the neutral L on a pair; the up type uses the OPPOSITE of a neutral L (the same field's conjugate)
+  amounts on ['{4,X}']: generations with a charged-lepton join 3, with a down join 3; up-type tens joined [], rank of the up-type table 0
+  amounts on ['{4,X}', '{1,2}']: generations with a charged-lepton join 3, with a down join 3; up-type tens joined ['1', '2'], rank of the up-type table 2
+  amounts on ['{4,X}', '{1,2}', '{1,3}']: generations with a charged-lepton join 3, with a down join 3; up-type tens joined ['1', '2', '3'], rank of the up-type table 2
+  amounts on ['{4,X}', '{1,2}', '{1,3}', '{2,3}']: generations with a charged-lepton join 3, with a down join 3; up-type tens joined ['1', '2', '3'], rank of the up-type table 2
+  all 1023 sets of pairs: (number of pairs, lepton joins, down joins, up-type tens of 1,2,3 joined, rank of the up-type table on 1,2,3): count
+      (1, 3, 3, 0, 0) 1
+      (2, 3, 3, 0, 0) 6
+      (2, 3, 3, 2, 2) 3
+      (3, 3, 3, 0, 0) 15
+      (3, 3, 3, 2, 2) 18
+      (3, 3, 3, 3, 2) 3
+      (4, 3, 3, 0, 0) 20
+      (4, 3, 3, 2, 2) 45
+      (4, 3, 3, 3, 2) 19
+      (5, 3, 3, 0, 0) 15
+      (5, 3, 3, 2, 2) 60
+      (5, 3, 3, 3, 2) 51
+      (6, 3, 3, 0, 0) 6
+      (6, 3, 3, 2, 2) 45
+      (6, 3, 3, 3, 2) 75
+      (7, 3, 3, 0, 0) 1
+      (7, 3, 3, 2, 2) 18
+      (7, 3, 3, 3, 2) 65
+      (8, 3, 3, 2, 2) 3
+      (8, 3, 3, 3, 2) 33
+      (9, 3, 3, 3, 2) 9
+      (10, 3, 3, 3, 2) 1
+  largest rank of the up-type table on generations 1, 2, 3 over all sets: 2  (an antisymmetric 3 x 3 table has rank 0 or 2)
+  the turn of three on places: {'4': '4', 'X': 'X', '1': '2', '2': '3', '3': '1'} ; it carries the three pairs of 1, 2, 3 round and fixes {4,X}; root by root: opposite-neutrino roots on {1,2},{1,3},{2,3} -> ['{2,3}', '{1,2}', '{1,3}']
+  the tick on places: {'4': 'X', 'X': '1', '1': '2', '2': '3', '3': '4'} ; sets of pairs it keeps: the five neighbour pairs and the five non-neighbour pairs (CRY-1114 (5)); neither is {4,X} with the triangle
+  --- the other dictionary (old labels, read directly on the roots) ---
+  old labels, up: joins by (copy of the left, copy of the right): {'(1, 2)': 3, '(1, 3)': 3, '(1, 4)': 3, '(2, 1)': 3, '(2, 3)': 3, '(2, 4)': 3, '(3, 1)': 3, '(3, 2)': 3, '(3, 4)': 3, '(4, 1)': 3, '(4, 2)': 3, '(4, 3)': 3}  joiner kinds: {('Higgs_10_6', '0'): 36}  diagonal joins: 0
+      <left, right> in the same copy: {1: 24, 0: 12}
+  old labels, down: joins by (copy of the left, copy of the right): {'(1, 2)': 3, '(1, 3)': 3, '(1, 4)': 3, '(2, 1)': 3, '(2, 3)': 3, '(2, 4)': 3, '(3, 1)': 3, '(3, 2)': 3, '(3, 4)': 3, '(4, 1)': 3, '(4, 2)': 3, '(4, 3)': 3}  joiner kinds: {('Higgs_10_6', '0'): 36}  diagonal joins: 0
+      <left, right> in the same copy: {1: 24, 0: 12}
+  old labels, charged lepton: joins by (copy of the left, copy of the right): {'(1, 2)': 1, '(1, 3)': 1, '(1, 4)': 1, '(2, 1)': 1, '(2, 3)': 1, '(2, 4)': 1, '(3, 1)': 1, '(3, 2)': 1, '(3, 4)': 1, '(4, 1)': 1, '(4, 2)': 1, '(4, 3)': 1}  joiner kinds: {('Higgs_10_6', '0'): 12}  diagonal joins: 0
+      <left, right> in the same copy: {0: 4}
+  old labels, neutrino: joins by (copy of the left, copy of the right): {'(1, 2)': 1, '(1, 3)': 1, '(1, 4)': 1, '(2, 1)': 1, '(2, 3)': 1, '(2, 4)': 1, '(3, 1)': 1, '(3, 2)': 1, '(3, 4)': 1, '(4, 1)': 1, '(4, 2)': 1, '(4, 3)': 1}  joiner kinds: {('Higgs_10_6', '0'): 12}  diagonal joins: 0
+      <left, right> in the same copy: {0: 4}
+  old labels, up type, colour (-1, 1) signs: [[0, -1, -1, -1], [1, 0, -1, 1], [1, 1, 0, -1], [-1, 1, -1, 0]]  cycle invariants on the four triples of copies: {'123': '-1', '124': '-1', '134': '-1', '234': '-1'}
+  old labels, up type, colour (0, -1) signs: [[0, 1, 1, 1], [-1, 0, 1, -1], [-1, -1, 0, 1], [1, -1, 1, 0]]  cycle invariants on the four triples of copies: {'123': '-1', '124': '-1', '134': '-1', '234': '-1'}
+  old labels, up type, colour (1, 0) signs: [[0, 1, 1, 1], [-1, 0, 1, -1], [-1, -1, 0, 1], [1, -1, 1, 0]]  cycle invariants on the four triples of copies: {'123': '-1', '124': '-1', '134': '-1', '234': '-1'}
+  old labels: the Higgs-shaped root that joins u of copy j with u^c of copy k is the same for (j, k) and (k, j): True
+
+=== G. Item 7: day counts of the up-type joins beside e and d ===
+up type: (Q at, u^c at): (blind sum S1, signed sum S2, ticks with M = -1, 0, +1) over the three colours:
+    11:   -    12:6/-2  13:6/-2  14:6/+4  1X:6/+4
+    21:6/-2  22:   -    23:6/+4  24:6/+4  2X:6/-2
+    31:6/+4  32:6/-2  33:   -    34:6/+4  3X:6/-2
+    41:6/-2  42:6/-2  43:6/-2  44:   -    4X:6/-2
+    X1:6/-2  X2:6/+4  X3:6/-2  X4:6/+4  XX:   -  
+   M counts (all 60): {(8, 18, 4)} ; S1 values: [6] ; S2 by (neighbours on the ring): {'neighbours': {-2: 6, 4: 4}, 'not neighbours': {-2: 6, 4: 4}} (ordered pairs)
+   on the three generations: (1,2),(2,1): [(6, -2, (8, 18, 4))]  (1,3),(3,1): [(6, -2, (8, 18, 4)), (6, 4, (8, 18, 4))]  (2,3),(3,2): [(6, -2, (8, 18, 4)), (6, 4, (8, 18, 4))]
+   e through the root on {4,X} (run 1956): (ten at, S1, S2): [('1', 9, -3), ('2', 9, -3), ('3', 9, 3)]
+   d through the root on {4,X} (run 1956): (ten at, S1, S2): [('1', 7, 5), ('2', 7, -1), ('3', 7, -1)]
+   through the root on {4,X} the up type joins only (4, X) and (X, 4): [(6, -2, (8, 18, 4)), (6, 4, (8, 18, 4))]
+
+=== H. Hostile check ===
+cocycles tried: 8 orders of the simple roots (the given one, its reverse, 6 random), each plain and with random signs on the 240 root vectors:
+   cycle invariant -1 everywhere: True ; raw tables (symmetric, antisymmetric) per colour vary: ['[(False, False), (False, False), (False, False)]', '[(False, False), (False, False), (False, True)]'] ...
+   char. polynomial of M M^T on the three generations, all the same: {'lambda*(a**2 + b**2 + c**2 - lambda)**2'}
+   P4 diagonal zero in all: True ; the two orders of the chain cancel in all: True ; Jacobi failures: [0, 0, 0, 0, 0, 0, 0, 0]
+orders of the tick: 256 ; distinct matrices: 256
+orders reached from the standard one by conjugating with single reflections: 257 ; each W_o = g W g^-1 checked: True
+standard order: (S1, S2) of the up joins on {1,2}, {1,3}, {2,3}: (((6, -2),), ((6, -2), (6, 4)), ((6, -2), (6, 4)))
+labels carried along with the tick, the highest root kept (256 positions): distinct profiles: 8
+     55 (((6, -4), (6, 2)), ((6, -4), (6, 2)), ((6, 2),))
+     55 (((6, -2), (6, 4)), ((6, -2), (6, 4)), ((6, -2),))
+     34 (((6, -4), (6, 2)), ((6, -4), (6, 2)), ((6, -4), (6, 2)))
+     34 (((6, -2), (6, 4)), ((6, -2), (6, 4)), ((6, -2), (6, 4)))
+     32 (((6, 2),), ((6, -4), (6, 2)), ((6, -4), (6, 2)))
+     32 (((6, -2),), ((6, -2), (6, 4)), ((6, -2), (6, 4)))
+     7 (((6, -4), (6, 2)), ((6, 2),), ((6, -4), (6, 2)))
+     7 (((6, -2), (6, 4)), ((6, -2),), ((6, -2), (6, 4)))
+   S1 values met: [6] ; S2 values met: [-4, -2, 2, 4]
+labels kept where they are, the tick taken in another order (first 6 of the list): the meeting counts between Q and u^c, and (S1, S2):
+    order (0, 1, 2, 3, 4, 5, 6, 7, 8) : (((7, -1), (7, 3), (10, 10), (12, 0), (12, 12)), ((3, 1), (6, 2), (7, 3), (7, 6), (10, 6), (11, 10)), ((4, 0), (7, -5), (7, -1), (8, 4), (8, 7), (12, 0)))  M counts [(6, 18, 6), (6, 24, 0), (8, 14, 8), (8, 16, 6), (9, 15, 6), (10, 10, 10), (12, 6, 12), (12, 14, 4), (12, 18, 0), (15, 15, 0), (20, 10, 0)]
+    order (0, 1, 2, 3, 4, 5, 6, 8, 7) : (((6, -2), (7, 1), (7, 7), (12, 6)), ((4, 0), (6, 6)), ((6, 0), (6, 2), (7, -1), (7, 3), (8, -7), (8, 9)))  M counts [(6, 16, 8), (6, 18, 6), (8, 16, 6), (8, 18, 4), (12, 6, 12), (12, 12, 6), (12, 18, 0), (14, 16, 0)]
+    order (0, 1, 2, 3, 4, 5, 7, 6, 8) : (((6, -2), (7, 7), (9, 9)), ((4, 0), (6, 0)), ((6, 2), (7, -1), (7, 5), (8, 9), (12, 4), (12, 12)))  M counts [(6, 16, 8), (8, 14, 8), (8, 18, 4), (9, 15, 6), (12, 14, 4), (12, 15, 3), (14, 16, 0), (18, 12, 0), (24, 6, 0)]
+    order (0, 1, 2, 3, 4, 5, 8, 7, 6) : (((4, 4), (6, -2), (6, 2), (6, 6), (10, 10)), ((6, 0), (7, 1), (7, 4), (10, 5), (11, 10), (16, 15)), ((6, 4), (6, 6), (7, 1), (9, 9), (12, 12), (15, 15)))  M counts [(6, 15, 9), (6, 16, 8), (6, 18, 6), (8, 12, 10), (8, 16, 6), (8, 18, 4), (10, 10, 10), (12, 6, 12), (12, 12, 6), (12, 18, 0), (15, 0, 15), (18, 12, 0)]
+    order (0, 1, 2, 3, 4, 6, 5, 7, 8) : (((3, 1), (6, 2), (7, -1), (10, 6), (11, 10)), ((4, 0), (6, 0), (6, 6)), ((6, -2), (7, -1), (7, 1), (7, 7), (10, 10)))  M counts [(6, 24, 0), (8, 14, 8), (8, 16, 6), (8, 18, 4), (9, 15, 6), (10, 10, 10), (12, 12, 6), (12, 14, 4), (12, 15, 3), (12, 18, 0), (14, 16, 0), (15, 15, 0), (20, 10, 0)]
+    order (0, 1, 2, 3, 4, 6, 5, 8, 7) : (((10, 0), (11, -10), (12, -10), (12, 0)), ((3, -1), (6, -2), (6, 0), (7, 4), (10, 5), (16, 15)), ((6, 0), (6, 2), (7, -4), (9, 1), (16, 15)))  M counts [(6, 18, 6), (6, 24, 0), (8, 14, 8), (10, 12, 8), (12, 12, 6), (12, 18, 0), (14, 16, 0), (15, 0, 15)]
+what does not depend on the order or the position at all: the triples, the places, the cocycle's invariant, the singular values, the vanishing diagonal (no tick enters them)

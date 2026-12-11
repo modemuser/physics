@@ -1,0 +1,11 @@
+(a) random functions of (|f|, ring), one per order, 256 orders: colour-blind in 256, quark = lepton in 256
+(b) random amounts per chi, trial 0: colour-blind True, quark = lepton True; u(1->2) per colour [3084386958147.0, 3084386958147.0, 3084386958147.0], nu(1->2) [3084386958147.0]
+(b) random amounts per chi, trial 1: colour-blind True, quark = lepton True; u(1->2) per colour [4196415001405.0, 4196415001405.0, 4196415001405.0], nu(1->2) [4196415001405.0]
+(b) random amounts per chi, trial 2: colour-blind True, quark = lepton True; u(1->2) per colour [3867778531523.0, 3867778531523.0, 3867778531523.0], nu(1->2) [3867778531523.0]
+(c) random colour-blind amounts per chi, trial 0: colour-blind True, quark = lepton True; u(1->2) [1925812036470.0, 1925812036470.0, 1925812036470.0], nu(1->2) [1925812036470.0], u(1->3) [3933322897348.0, 3933322897348.0, 3933322897348.0], nu(1->3) [3933322897348.0]
+(c) random colour-blind amounts per chi, trial 1: colour-blind True, quark = lepton True; u(1->2) [3017954136474.0, 3017954136474.0, 3017954136474.0], nu(1->2) [3017954136474.0], u(1->3) [2086053699655.0, 2086053699655.0, 2086053699655.0], nu(1->3) [2086053699655.0]
+(c) random colour-blind amounts per chi, trial 2: colour-blind True, quark = lepton True; u(1->2) [3422159510107.0, 3422159510107.0, 3422159510107.0], nu(1->2) [3422159510107.0], u(1->3) [5542308270380.0, 5542308270380.0, 5542308270380.0], nu(1->3) [5542308270380.0]
+(d) random colour-blind amounts per ROOT (r, -r independent), trial 0: colour-blind True, quark = lepton False; u(1->2) [3364639018735.0, 3364639018735.0, 3364639018735.0], nu(1->2) [2904129741105.0]
+(d) random colour-blind amounts per ROOT (r, -r independent), trial 1: colour-blind True, quark = lepton False; u(1->2) [2362349529154.0, 2362349529154.0, 2362349529154.0], nu(1->2) [2772594656462.0]
+(d) random colour-blind amounts per ROOT (r, -r independent), trial 2: colour-blind True, quark = lepton False; u(1->2) [2749088992881.0, 2749088992881.0, 2749088992881.0], nu(1->2) [2416647270235.0]
+every member's 12 paths between two copies are exactly the 12 non-matter lines of the join root, as chi pairs: True

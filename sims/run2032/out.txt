@@ -1,0 +1,21 @@
+Pre-filtered 14 (nu, lep) PMNS<=2.35x anchors in 0.27s
+=== PART A: 24 Bijections {E13,E18,E25,E38} -> (u,d,l,nu) (7.70s) ===
+  U_tr  best=2.4009x intPDG=2.3673x MZ=2.8922x | map(u,d,l,nu)=('E18', 'E13', 'E25', 'E38') P=4X uniform/s20_bracket/Schur10_eig0 ex=[-23, -15, -6, 4, -43, -22, 8]
+  U_c0  best=3.4004x intPDG=3.3647x MZ=3.3647x | map(u,d,l,nu)=('E25', 'E18', 'E13', 'E38') P=4X uniform/s20_bracket/Schur10_eig0 ex=[-21, -11, -17, -6, -27, -28, 3]
+  omega best=2.9692x intPDG=2.9692x MZ=2.9692x | map(u,d,l,nu)=('E25', 'E18', 'E13', 'E38') P=24 h_mir_root/none/Schur10_eig0 ex=[-23, -20, -45, 4, -9, -25, -10]
+
+=== PART B: General One-Modem-Per-Charge Pool Search (14.47s) ===
+  U_tr  #1: cont=2.3175x intPDG=2.3170x MZ=3.6618x | map=('E18', 'E38', 'E38', 'E38') P=4X uniform/s20_bracket/Schur10_eig0 worst=tau/b(2.32x) ex=[-22, -14, -9, 6, -39, -15, 8]
+    16-obs: {'c/u': '531.9(1.11x)', 't/c': '75.75(1.79x)', 's/d': '14.3(1.38x)', 'b/s': '19.53(2.31x)', 'mu/e': '92.35(2.24x)', 'tau/mu': '27.07(1.61x)', 'b/t': '0.02568(1.06x)', 'tau/b': '0.1832(2.32x)', 'Vus': '0.319(1.42x)', 'Vcb': '0.03039(1.38x)', 'Vub': '0.008484(2.25x)', '|J_CKM|': '2.378e-05(1.33x)', 's2_12': '0.2822(1.09x)', 's2_23': '0.71(1.33x)', 's2_13': '0.01742(1.25x)', 'r21/31': '0.04267(1.42x)'}
+  U_tr  #2: cont=2.3628x intPDG=2.3171x MZ=3.2983x | map=('E18s', 'E38', 'E38', 'E38') P=4X uniform/s20_bracket/Schur10_eig0 worst=tau/b(2.32x) ex=[-23, -14, -5, 10, -29, -11, 11]
+  U_tr  #3: cont=2.4009x intPDG=2.3673x MZ=2.8922x | map=('E18', 'E13', 'E25', 'E38') P=4X uniform/s20_bracket/Schur10_eig0 worst=Vub(2.37x) ex=[-23, -15, -6, 4, -43, -22, 8]
+  U_c0  #1: cont=1.8377x intPDG=1.8377x MZ=2.0295x | map=('E38', 'E18', 'E25', 'E38') P=4X uniform/s20_bracket/Schur10_eig0 worst=s2_23(1.84x) ex=[-23, -14, -18, -6, -43, -31, 2]
+    16-obs: {'c/u': '989.2(1.68x)', 't/c': '144.1(1.06x)', 's/d': '18.79(1.05x)', 'b/s': '35.16(1.28x)', 'mu/e': '201.9(1.02x)', 'tau/mu': '18.84(1.12x)', 'b/t': '0.02339(1.04x)', 'tau/b': '0.3227(1.32x)', 'Vus': '0.1347(1.67x)', 'Vcb': '0.05896(1.41x)', 'Vub': '0.005644(1.50x)', '|J_CKM|': '4.431e-05(1.40x)', 's2_12': '0.2822(1.09x)', 's2_23': '0.29(1.84x)', 's2_13': '0.01742(1.25x)', 'r21/31': '0.04267(1.42x)'}
+  U_c0  #2: cont=1.8377x intPDG=1.8377x MZ=2.0295x | map=('E38', 'E18s', 'E25', 'E38') P=4X uniform/s20_bracket/Schur10_eig0 worst=s2_23(1.84x) ex=[-23, -14, -18, -6, -25, -31, 2]
+  U_c0  #3: cont=1.8898x intPDG=1.8391x MZ=1.9788x | map=('E8', 'E18', 'E25', 'E38') P=4X uniform/s20_bracket/Schur10_eig0 worst=Vub(1.84x) ex=[-22, -13, -11, -1, -32, -26, 2]
+  omega #1: cont=2.0982x intPDG=2.1142x MZ=2.2034x | map=('E38', 'E18', 'E25', 'E38') P=4X uniform/s20_bracket/Schur10_eig0 worst=s/d(2.11x) ex=[-21, -15, -23, -2, -8, -31, 1]
+    16-obs: {'c/u': '705(1.20x)', 't/c': '187.6(1.38x)', 's/d': '41.79(2.11x)', 'b/s': '30.62(1.47x)', 'mu/e': '100.5(2.06x)', 'tau/mu': '8.089(2.08x)', 'b/t': '0.01288(1.88x)', 'tau/b': '0.348(1.22x)', 'Vus': '0.1316(1.71x)', 'Vcb': '0.04683(1.12x)', 'Vub': '0.006395(1.70x)', '|J_CKM|': '2.872e-05(1.10x)', 's2_12': '0.2822(1.09x)', 's2_23': '0.71(1.33x)', 's2_13': '0.01742(1.25x)', 'r21/31': '0.04267(1.42x)'}
+  omega #2: cont=2.1755x intPDG=2.1147x MZ=2.5805x | map=('E25', 'E18', 'E25', 'E38') P=4X uniform/s20_bracket/Schur10_eig0 worst=s/d(2.11x) ex=[-22, -20, -25, 0, -10, -31, 0]
+  omega #3: cont=2.2652x intPDG=2.3422x MZ=2.4411x | map=('E25', 'E18s', 'E25', 'E38') P=4X uniform/s20_bracket/Schur10_eig0 worst=s/d(2.34x) ex=[-22, -20, -27, 0, -10, -34, 1]
+
+Elapsed: 14.49s

@@ -1,0 +1,51 @@
+ball 4 0.5
+ball 4 0.9
+ball 4 0.99
+ball 6 0.5
+ball 6 0.9
+ball 6 0.99
+ball 8 0.5
+ball 8 0.9
+ball 8 0.99
+ball 12 0.5
+ball 12 0.9
+ball 12 0.99
+ball 16 0.5
+ball 16 0.9
+ball 16 0.99
+ball 24 0.5
+ball 24 0.9
+ball 24 0.99
+ball 32 0.5
+ball 32 0.9
+ball 32 0.99
+ball 48 0.5
+ball 48 0.9
+ball 48 0.99
+ball 64 0.5
+ball 64 0.9
+ball 64 0.99
+box 12 12 12 0.5
+box 12 12 12 0.99
+box 24 24 24 0.5
+box 24 24 24 0.99
+box 48 48 48 0.5
+box 48 48 48 0.99
+box 96 96 96 0.5
+box 96 96 96 0.99
+box 8 8 24 0.5
+box 8 8 24 0.99
+box 16 16 48 0.5
+box 16 16 48 0.99
+box 32 32 96 0.5
+box 32 32 96 0.99
+box 64 64 192 0.5
+box 64 64 192 0.99
+ball 96 0.99
+ball 96 0.9
+ball 96 0.5
+ball 128 0.99
+ball 128 0.9
+ball 128 0.5
+box 144 144 144 0.5
+box 144 144 144 0.99

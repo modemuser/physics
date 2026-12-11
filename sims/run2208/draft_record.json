@@ -1,0 +1,37 @@
+[
+ {
+  "kind": "result",
+  "status": "computed",
+  "weight": "minor",
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2208
+  ],
+  "see": [
+   "CRY-1869",
+   "CRY-1912",
+   "CRY-2019",
+   "CRY-2020",
+   "CRY-2014"
+  ],
+  "title": "Replacing the nuclear chart's hand-put shells (closures, layer weight 1/4, inner term) by the walk's Strutinsky shell correction loses: mean miss 1.687 -> 2.094 MeV (rms 2.213 -> 2.676), half-life rank correlation 0.859 -> 0.795; the walk's shells recover 0.33 of the 0.74 MeV the hand shells carry, and win at the 50 and 82 lines (+2.70 -> +0.78, +1.92 -> +1.07), with one more fitted number and no fewer put-ins",
+  "statement": "Computed in digits (run 2208; a GUIDE: fits to measured binding). src/python/physics/nucleus.py with UNIT*LAYER*(layers + inner) removed (A0: PAIR, UNIT refit, 2.425 / 3.198 MeV, rho 0.764) and then -c dE_shell(Z, N) from run 2206's shells.npz (control B, share well, Strutinsky 1.1 hw, order 6) added (A); PAIR = 5.235, UNIT = 1.030, c = 165.2 MeV per walk unit by linear least squares on the chart's 2457 (A >= 16, Z, N >= 8) as test_nucleus.refit(), evaluated with the no-loss rule on all 2540. A: mean 2.094, rms 2.676 (chart 1.687 / 2.213); by region (mean |miss|, signed): N or Z = 50 2.65, +0.78 (chart 2.70, +2.70); 82 2.19, +1.07 (2.35, +1.92); A > 208 2.43, -0.87 (2.23, -1.90); 150 <= A <= 208 1.50 (0.94); 16 <= A < 100 2.90, -2.05 (2.00, -0.53); 100 <= A < 150 1.60 (1.82); N or Z = 28 2.76 (1.08); Pb-208 +4.87 (-0.25). Half-lives by make_nuclear_chart.py's rules and refit: rho 0.859 -> 0.795 (all 2282), beta direction 1838 -> 1833 of 1863, stable called stable 158 -> 156 of 241, unstable called stable 49 -> 40. Count: chart 2 fitted + about 6 shell put-ins (closure rule with 8 and 20 added, LAYER 1/4, impurity form, cross term, inner window and doubling); A 3 fitted + about 9 shell put-ins (r0, a, D, g_v/g_s from run 2200, isospin 33/51, Coulomb sphere, gamma 1.1 hw, hw100, order 6, continuum subtraction), none of them chosen with the binding in view. Candidate chart sims/run2208/nuclear_chart_walk_shells.svg; paper/figures not touched.",
+  "open": "A hybrid that keeps inner and drops only the closure layers; a deformation energy (the rare earths); the gaps at 82 and 126 too weak against 28 and 50 under one scale.",
+  "open_class": "lead"
+ },
+ {
+  "kind": "result",
+  "status": "computed",
+  "weight": "minor",
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2208
+  ],
+  "see": [
+   "CRY-1869",
+   "CRY-1912"
+  ],
+  "title": "The chart's odd() term (3 rim(A) counts per odd nucleon, worth UNIT) is its pairing term: a free textbook a_p delta/sqrt(A) on top adds nothing (chart: a_p = -1.00, 1.687 -> 1.686 MeV; with the walk's shells: a_p = -1.54, 2.094 -> 2.093)",
+  "statement": "Computed in digits (run 2208; a GUIDE). Replacing odd() by a free a_p delta/sqrt(A) (delta +1, 0, -1) with the walk's shells gives 2.423 MeV (a_p = 10.98; its smooth +a_p/sqrt(A) part is not absorbed); by a free odd-nucleon cost a_p n_odd/sqrt(A) (post hoc) 2.019 MeV, a_p = 18.8, but half-life rank correlation 0.753 against 0.795 with odd() kept. odd() carries no free strength and holds the odd-even staggering as well as a fitted textbook term."
+ }
+]

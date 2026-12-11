@@ -1,0 +1,1146 @@
+{
+  "A": {
+    "1_generations": {
+      "n_sixteens": 20,
+      "n_non_singlet_matter": 100,
+      "n_singlets": 20,
+      "n_mirrors": 100,
+      "ring_distance_split_total": {
+        "1": 10,
+        "2": 10
+      },
+      "ring_distance_split_per_k": {
+        "1": 2,
+        "2": 2
+      },
+      "alpha7_kind_Y": [
+        "Q",
+        "1/6"
+      ],
+      "alpha8_kind_Y": [
+        "Q",
+        "1/6"
+      ],
+      "anomaly_100_matter": {
+        "sum_Y": "0",
+        "sum_Y3": "-25/36",
+        "SU3_cubed": -5,
+        "SU2sq_Y": "-5/2"
+      },
+      "anomaly_200_matter_mirror": {
+        "sum_Y": "0",
+        "sum_Y3": "0",
+        "SU3_cubed": 0,
+        "SU2sq_Y": "0"
+      },
+      "anomaly_1_sixteen": {
+        "sum_Y": "0",
+        "sum_Y3": "0",
+        "SU3_cubed": 0,
+        "SU2sq_Y": "0"
+      }
+    },
+    "2_equal_charges": {
+      "sixteens_identical_content": true,
+      "F_s7s8_keeps_force_labels_of_240": 72
+    },
+    "3_matter_mirror": {
+      "W_commutes_with_minus1": true,
+      "Y_negates_under_minus1": true,
+      "linear_tick_distinguishes_matter_mirror": false,
+      "affine_translation_b_flips_sign": true
+    },
+    "4_masses": {
+      "Higgs_plus_f_values": {
+        "3": 10
+      },
+      "Majorana_Lnu_neutral_entries": 0,
+      "neutrino_20x10_nonzero_entries": 60,
+      "uniform_ring_sym": {
+        "e_5x10": [
+          3.162278,
+          2.645751,
+          2.645751,
+          1.732051,
+          1.732051
+        ],
+        "d_10x5": [
+          3.162278,
+          2.645751,
+          2.645751,
+          1.732051,
+          1.732051
+        ],
+        "u_5x5": [
+          2.645751,
+          2.645751,
+          1.732051,
+          1.732051,
+          0.0
+        ],
+        "nu_20x10_Hplus": [
+          3.162278,
+          3.162278,
+          3.020448,
+          2.689994,
+          2.689994,
+          2.44949,
+          2.0,
+          1.662508,
+          1.662508,
+          0.936426
+        ],
+        "nu_20x10_Hminus": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "e_rank": 5,
+        "nu_rank_Hplus": 10
+      },
+      "single_root": {
+        "e_5x10": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "d_10x5": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "u_5x5": [
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "nu_20x10_Hplus": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "nu_20x10_Hminus": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "e_rank": 3,
+        "nu_rank_Hplus": 6
+      },
+      "generic_complex": {
+        "e_5x10": [
+          4.649821,
+          4.462517,
+          4.462517,
+          1.306436,
+          1.306436
+        ],
+        "d_10x5": [
+          4.649821,
+          4.462517,
+          4.462517,
+          1.306436,
+          1.306436
+        ],
+        "u_5x5": [
+          4.462517,
+          4.462517,
+          1.306436,
+          1.306436,
+          0.0
+        ],
+        "nu_20x10_Hplus": [
+          4.888601,
+          4.639045,
+          4.555266,
+          4.279914,
+          4.119234,
+          3.735824,
+          3.285814,
+          1.218052,
+          1.075504,
+          0.936134
+        ],
+        "nu_20x10_Hminus": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "e_rank": 5,
+        "nu_rank_Hplus": 10
+      },
+      "max_s0sq_equals_s1sq_plus_s2sq_and_up_match_err": 0.0
+    },
+    "5_tick": {
+      "conserves": [
+        "f(=6Y')",
+        "colour_dim",
+        "weak_dim",
+        "|T3'|",
+        "kind"
+      ],
+      "turns": {
+        "T3_Q": 2,
+        "colour": 3,
+        "ring": 5
+      },
+      "electron_orbit_len": 10,
+      "electron_orbit_Q": [
+        "-1",
+        "0",
+        "-1",
+        "0",
+        "-1",
+        "0",
+        "-1",
+        "0",
+        "-1",
+        "0"
+      ],
+      "electron_orbit_eigenstates_summary": [
+        {
+          "m": 0,
+          "phase_2pi": "0",
+          "Q_exp": -0.5,
+          "Q_var": 0.25,
+          "P_e": 0.5
+        },
+        {
+          "m": 1,
+          "phase_2pi": "1/10",
+          "Q_exp": -0.5,
+          "Q_var": 0.25,
+          "P_e": 0.5
+        },
+        {
+          "m": 2,
+          "phase_2pi": "1/5",
+          "Q_exp": -0.5,
+          "Q_var": 0.25,
+          "P_e": 0.5
+        }
+      ]
+    },
+    "6_carriers_massless": {
+      "n_carriers_plus_cartan": 24,
+      "single_root_zero_count_of_24": 11,
+      "uniform_zero_count_of_24": 6,
+      "generic_real_zero_count_of_24": 6,
+      "generic_zero_count_of_24": 6,
+      "generic_min_max_m2": [
+        -0.0,
+        49.701661
+      ],
+      "photon_and_gluons_max_m2_generic": 0.0
+    },
+    "7_mixing": {
+      "ring_D5_order": 10,
+      "ring_Fourier_vs_reflection_|U|^2": [
+        [
+          0.2,
+          0.4,
+          0.4,
+          0.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.038197,
+          0.261803,
+          0.361803,
+          0.138197
+        ],
+        [
+          0.2,
+          0.261803,
+          0.038197,
+          0.138197,
+          0.361803
+        ],
+        [
+          0.2,
+          0.261803,
+          0.038197,
+          0.138197,
+          0.361803
+        ],
+        [
+          0.2,
+          0.038197,
+          0.261803,
+          0.361803,
+          0.138197
+        ]
+      ],
+      "V_CKM_5x5_moduli_generic_Higgs": [
+        [
+          0.3306,
+          0.6296,
+          0.4139,
+          0.4424,
+          0.3568
+        ],
+        [
+          0.2274,
+          0.433,
+          0.2847,
+          0.6957,
+          0.4424
+        ],
+        [
+          0.2127,
+          0.4052,
+          0.7336,
+          0.2847,
+          0.4139
+        ],
+        [
+          0.3236,
+          0.3838,
+          0.4052,
+          0.433,
+          0.6296
+        ],
+        [
+          0.8301,
+          0.3236,
+          0.2127,
+          0.2274,
+          0.3306
+        ]
+      ],
+      "U_PMNS_10x10_massive5x5_block_moduli": [
+        [
+          0.1468,
+          0.2713,
+          0.1699,
+          0.1662,
+          0.182
+        ],
+        [
+          0.2006,
+          0.1006,
+          0.1316,
+          0.3376,
+          0.2746
+        ],
+        [
+          0.1605,
+          0.2386,
+          0.1347,
+          0.362,
+          0.0684
+        ],
+        [
+          0.2145,
+          0.1577,
+          0.2045,
+          0.496,
+          0.1528
+        ],
+        [
+          0.4805,
+          0.1362,
+          0.5761,
+          0.2129,
+          0.5488
+        ]
+      ],
+      "ckm_near_identity_for_free": false
+    },
+    "8_triangle": {
+      "P_operator": "3-cycle in W(A3_k) on 3 of 4 objects j != k (not s7 s8, not W^6)",
+      "distinct_3_masses_uniform": [
+        3.162278,
+        2.645751,
+        1.732051
+      ],
+      "Q_uniform_3_distinct": 0.351786,
+      "Q_generic_3_distinct": 0.398354,
+      "max_Q_over_500_random_Higgs": 0.431233,
+      "bound_from_s0sq_eq_s1sq_plus_s2sq": "Q <= 1/2 always (since s1+s2 >= s0 => Q = 2*s0^2/(s0+s1+s2)^2 <= 1/2 < 2/3)"
+    }
+  },
+  "B": {
+    "1_generations": {
+      "n_copies": 4,
+      "copy_sizes": {
+        "1": 16,
+        "2": 16,
+        "3": 16,
+        "4": 16
+      },
+      "hub_levels_copies_1_to_3": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hub_levels_copy_4": [
+        -6,
+        -5,
+        -4,
+        -3
+      ],
+      "alpha7_cls": "room_carrier",
+      "alpha8_cls": "room_carrier",
+      "anomaly_copy1": {
+        "sum_Y": "0",
+        "sum_Y3": "0",
+        "SU3_cubed": 0,
+        "SU2sq_Y": "0"
+      },
+      "anomaly_all_4_copies": {
+        "sum_Y": "0",
+        "sum_Y3": "0",
+        "SU3_cubed": 0,
+        "SU2sq_Y": "0"
+      }
+    },
+    "2_equal_charges": {
+      "F_keeps_all_force_labels_of_240": 240,
+      "h_equal_on_copies_1_to_3": true,
+      "f_T_diff_per_copy_e": [
+        6,
+        5,
+        4,
+        3
+      ]
+    },
+    "3_matter_mirror": {
+      "H0_commutes_with_minus1": true,
+      "W_commutes_with_minus1": true,
+      "affine_translation_omega4_flips_sign": true
+    },
+    "4_masses": {
+      "use_hp_for_e_d": false,
+      "E8_alone_uniform": {
+        "e": [
+          1.732051,
+          1.732051,
+          1.732051,
+          1.732051
+        ],
+        "nu": [
+          1.732051,
+          1.732051,
+          1.732051,
+          1.732051
+        ],
+        "u": [
+          1.732051,
+          1.732051,
+          1.732051,
+          1.732051
+        ],
+        "d": [
+          1.732051,
+          1.732051,
+          1.732051,
+          1.732051
+        ]
+      },
+      "E8_alone_single_root": {
+        "e": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "nu": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "u": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "d": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "E8_alone_generic": {
+        "e": [
+          3.732333,
+          3.732333,
+          1.144064,
+          1.144064
+        ],
+        "nu": [
+          3.732333,
+          3.732333,
+          1.144064,
+          1.144064
+        ],
+        "u": [
+          3.732333,
+          3.732333,
+          1.144064,
+          1.144064
+        ],
+        "d": [
+          3.732333,
+          3.732333,
+          1.144064,
+          1.144064
+        ]
+      },
+      "with_E12_uniform_diag": {
+        "e": [
+          2.732051,
+          2.0,
+          2.0,
+          0.732051
+        ],
+        "nu": [
+          2.732051,
+          2.0,
+          2.0,
+          0.732051
+        ],
+        "u": [
+          2.732051,
+          2.0,
+          2.0,
+          0.732051
+        ],
+        "d": [
+          2.732051,
+          2.0,
+          2.0,
+          0.732051
+        ]
+      },
+      "with_E12_T_day_diag": {
+        "e": [
+          2.420626,
+          1.992948,
+          1.753959,
+          1.326282
+        ],
+        "nu": [
+          2.420626,
+          1.992948,
+          1.753959,
+          1.326282
+        ],
+        "u": [
+          2.420626,
+          1.992948,
+          1.753959,
+          1.326282
+        ],
+        "d": [
+          2.420626,
+          1.992948,
+          1.753959,
+          1.326282
+        ]
+      },
+      "with_E12_TH_h_diag": {
+        "e": [
+          3.645751,
+          2.0,
+          2.0,
+          1.645751
+        ],
+        "nu": [
+          3.645751,
+          2.0,
+          2.0,
+          1.645751
+        ],
+        "u": [
+          3.645751,
+          2.0,
+          2.0,
+          1.645751
+        ],
+        "d": [
+          3.645751,
+          2.0,
+          2.0,
+          1.645751
+        ]
+      },
+      "e_skew_after_sign_gauge": true
+    },
+    "5_tick": {
+      "H0_conserves": [
+        "h",
+        "colour_dim",
+        "weak_dim",
+        "|T3|"
+      ],
+      "H0_turns": {
+        "T3": 2,
+        "colour": 3,
+        "long_arm_ring_E(-1..3)": 5
+      },
+      "e1_under_H0": {
+        "len": 10,
+        "names": [
+          [
+            "e",
+            1,
+            "matter(e[1])"
+          ],
+          [
+            "nu",
+            3,
+            "matter(nu[3])"
+          ],
+          [
+            null,
+            null,
+            "Higgs_10_6"
+          ],
+          [
+            "-e",
+            -4,
+            "matter(-e[-4])"
+          ],
+          [
+            null,
+            null,
+            "Higgs_10_6"
+          ],
+          [
+            "nu",
+            1,
+            "matter(nu[1])"
+          ],
+          [
+            "e",
+            3,
+            "matter(e[3])"
+          ],
+          [
+            null,
+            null,
+            "Higgs_10_6"
+          ],
+          [
+            "-nu",
+            -4,
+            "matter(-nu[-4])"
+          ],
+          [
+            null,
+            null,
+            "Higgs_10_6"
+          ]
+        ],
+        "Q_seq": [
+          "-1",
+          "0",
+          "-1",
+          "1",
+          "0",
+          "0",
+          "-1",
+          "0",
+          "0",
+          "1"
+        ],
+        "h_seq": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "eigenstates_first3": [
+          {
+            "m": 0,
+            "Q_exp": -0.1,
+            "Q_var": 0.49,
+            "Y_exp": -0.1,
+            "h_exp": 3.0,
+            "P_e": 0.2
+          },
+          {
+            "m": 1,
+            "Q_exp": -0.1,
+            "Q_var": 0.49,
+            "Y_exp": -0.1,
+            "h_exp": 3.0,
+            "P_e": 0.2
+          },
+          {
+            "m": 2,
+            "Q_exp": -0.1,
+            "Q_var": 0.49,
+            "Y_exp": -0.1,
+            "h_exp": 3.0,
+            "P_e": 0.2
+          }
+        ]
+      },
+      "e2_under_H0": {
+        "len": 10,
+        "names": [
+          [
+            "e",
+            2,
+            "matter(e[2])"
+          ],
+          [
+            null,
+            null,
+            "Higgs_10_6"
+          ],
+          [
+            null,
+            null,
+            "Higgs_10_6"
+          ],
+          [
+            null,
+            null,
+            "Higgs_10_6"
+          ],
+          [
+            null,
+            null,
+            "Higgs_10_6"
+          ],
+          [
+            "nu",
+            2,
+            "matter(nu[2])"
+          ],
+          [
+            null,
+            null,
+            "Higgs_10_6"
+          ],
+          [
+            null,
+            null,
+            "Higgs_10_6"
+          ],
+          [
+            null,
+            null,
+            "Higgs_10_6"
+          ],
+          [
+            null,
+            null,
+            "Higgs_10_6"
+          ]
+        ],
+        "Q_seq": [
+          "-1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "-1",
+          "1",
+          "-1",
+          "1"
+        ],
+        "h_seq": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "eigenstates_first3": [
+          {
+            "m": 0,
+            "Q_exp": -0.1,
+            "Q_var": 0.49,
+            "Y_exp": -0.1,
+            "h_exp": 3.0,
+            "P_e": 0.1
+          },
+          {
+            "m": 1,
+            "Q_exp": -0.1,
+            "Q_var": 0.49,
+            "Y_exp": -0.1,
+            "h_exp": 3.0,
+            "P_e": 0.1
+          },
+          {
+            "m": 2,
+            "Q_exp": -0.1,
+            "Q_var": 0.49,
+            "Y_exp": -0.1,
+            "h_exp": 3.0,
+            "P_e": 0.1
+          }
+        ]
+      },
+      "e4_under_H0": {
+        "len": 10,
+        "names": [
+          [
+            "e",
+            4,
+            "matter(e[4])"
+          ],
+          [
+            null,
+            null,
+            "Higgs_10_6"
+          ],
+          [
+            "-nu",
+            -1,
+            "matter(-nu[-1])"
+          ],
+          [
+            "-e",
+            -3,
+            "matter(-e[-3])"
+          ],
+          [
+            null,
+            null,
+            "Higgs_10_6"
+          ],
+          [
+            "nu",
+            4,
+            "matter(nu[4])"
+          ],
+          [
+            null,
+            null,
+            "Higgs_10_6"
+          ],
+          [
+            "-e",
+            -1,
+            "matter(-e[-1])"
+          ],
+          [
+            "-nu",
+            -3,
+            "matter(-nu[-3])"
+          ],
+          [
+            null,
+            null,
+            "Higgs_10_6"
+          ]
+        ],
+        "Q_seq": [
+          "-1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1",
+          "1",
+          "0",
+          "1"
+        ],
+        "h_seq": [
+          -3,
+          -3,
+          -3,
+          -3,
+          -3,
+          -3,
+          -3,
+          -3,
+          -3,
+          -3
+        ],
+        "eigenstates_first3": [
+          {
+            "m": 0,
+            "Q_exp": 0.1,
+            "Q_var": 0.49,
+            "Y_exp": 0.1,
+            "h_exp": -3.0,
+            "P_e": 0.1
+          },
+          {
+            "m": 1,
+            "Q_exp": 0.1,
+            "Q_var": 0.49,
+            "Y_exp": 0.1,
+            "h_exp": -3.0,
+            "P_e": 0.1
+          },
+          {
+            "m": 2,
+            "Q_exp": 0.1,
+            "Q_var": 0.49,
+            "Y_exp": 0.1,
+            "h_exp": -3.0,
+            "P_e": 0.1
+          }
+        ]
+      },
+      "e1_under_W": {
+        "len": 5,
+        "names": [
+          [
+            "e",
+            1,
+            "matter(e[1])"
+          ],
+          [
+            null,
+            null,
+            "other_triplet_or_10_6"
+          ],
+          [
+            null,
+            null,
+            "leptoquark_3_2"
+          ],
+          [
+            "-u",
+            -4,
+            "matter(-u[-4])"
+          ],
+          [
+            null,
+            null,
+            "other_triplet_or_10_6"
+          ]
+        ],
+        "Q_seq": [
+          "-1",
+          "-2/3",
+          "-4/3",
+          "-2/3",
+          "-1/3"
+        ],
+        "h_seq": [
+          3,
+          2,
+          1,
+          5,
+          4
+        ],
+        "eigenstates_first3": [
+          {
+            "m": 0,
+            "Q_exp": -0.8,
+            "Q_var": 0.115556,
+            "Y_exp": -0.5,
+            "h_exp": 3.0,
+            "P_e": 0.2
+          },
+          {
+            "m": 1,
+            "Q_exp": -0.8,
+            "Q_var": 0.115556,
+            "Y_exp": -0.5,
+            "h_exp": 3.0,
+            "P_e": 0.2
+          },
+          {
+            "m": 2,
+            "Q_exp": -0.8,
+            "Q_var": 0.115556,
+            "Y_exp": -0.5,
+            "h_exp": 3.0,
+            "P_e": 0.2
+          }
+        ]
+      }
+    },
+    "6_carriers_massless": {
+      "n_carriers_plus_cartan": 16,
+      "u_orthogonal_to_all_12_higgs": false,
+      "single_root_zero_count_of_16": 7,
+      "uniform_zero_count_of_16": 10,
+      "generic_real_zero_count_of_16": 6,
+      "generic_zero_count_of_16": 6,
+      "generic_eigenvalues": [
+        -0.0,
+        -0.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.671693,
+        6.699137,
+        6.699137,
+        6.699137,
+        6.699137,
+        23.779249,
+        23.779249,
+        23.779249,
+        23.779249,
+        34.902371
+      ],
+      "photon_and_gluons_max_m2_generic": 0.0
+    },
+    "7_mixing": {
+      "group_F_S_order": 24,
+      "tbm_|U|^2_rows_n012": [
+        [
+          0.666667,
+          0.333333,
+          0.0
+        ],
+        [
+          0.166667,
+          0.333333,
+          0.5
+        ],
+        [
+          0.166667,
+          0.333333,
+          0.5
+        ]
+      ],
+      "zero_at_row_n0_heaviest_at_2_over_9": true,
+      "V_CKM_4x4_moduli_uniform_TH": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "V_CKM_4x4_moduli_generic_Higgs_T": [
+        [
+          0.4095,
+          0.3479,
+          0.5024,
+          0.6774
+        ],
+        [
+          0.2679,
+          0.7071,
+          0.6464,
+          0.102
+        ],
+        [
+          0.8602,
+          0.2861,
+          0.1318,
+          0.4012
+        ],
+        [
+          0.1437,
+          0.5451,
+          0.559,
+          0.6081
+        ]
+      ],
+      "U_PMNS_4x4_moduli_generic_Higgs_T": [
+        [
+          0.4095,
+          0.2679,
+          0.8602,
+          0.1437
+        ],
+        [
+          0.3479,
+          0.7071,
+          0.2861,
+          0.5451
+        ],
+        [
+          0.5024,
+          0.6464,
+          0.1318,
+          0.559
+        ],
+        [
+          0.6774,
+          0.102,
+          0.4012,
+          0.6081
+        ]
+      ]
+    },
+    "8_triangle": {
+      "P_operator": "F = s7 s8 (order 3, keeps all 240 force labels)",
+      "3x3_hermitian_circulant_phase": "pi/2 (forced without breaking)",
+      "schur_phases_b1_c1_d4_1_to_5_rad": {
+        "1": 0.785398,
+        "2": 1.107149,
+        "3": 1.249046,
+        "4": 1.325818,
+        "5": 1.373401
+      },
+      "heavy_4th_copy_Schur_phase": "atan2(b, c^2/d_4) -> 2/9 requires tuning d_4 b / c^2 = tan(2/9) = 0.225959"
+    }
+  }
+}

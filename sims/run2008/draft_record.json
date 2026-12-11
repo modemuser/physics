@@ -1,0 +1,30 @@
+{
+  "id": "DRAFT",
+  "rope": "crystal",
+  "kind": "result",
+  "status": "computed",
+  "date": "2026-12-06",
+  "rung": "A mass joins left to right",
+  "weight": "major",
+  "open_class": "lead",
+  "runs": [
+    2008
+  ],
+  "rests": [],
+  "origin": "ours",
+  "title": "Bilinear E38 pocket pairings lift plain 5-2 up to rank 3 without mirrors and break lepton = down across labels, while fixed-label spectra depend on Coxeter order and fail unit-amount PDG fits (0 of 56,828) and shared-order G2 (0)",
+  "statement": "Run 2008, exact in sympy Rationals, Q(phi) (phi^2 = phi + 1, so irrational part is 2*phi - 1), Q[t]/<t^4 + t^3 - 4t^2 - 4t + 1>, and 8x8 integer matrices, with 70-dps mpmath only for Hermitian eigenvalues and radical Mercator display; standard and bipartite Coxeter orders; both tick's five places (plain 5-2 on all 10 joining pairs P and Class C on all 60 two-mirror placements) and older 4 copies (4x4 and four 3x3 subtables), across 113 weights (plus 4 tower-matched in older). STRUCTURE. (1) Pocket operators Q_N = (C_N Pi_P)[:8,:8] match in standard and bipartite orders with exact matrix denominators 5 (E9/E4), 6 (E9/E3), 7 (E13/Phi_8), 26 (E18/Phi_12), 219 (E25/Phi_18), and 1711 = 29*59 (Q_38 = C_8 K_8^-1; sum_m Pi_m/kappa_m = K_8^-1). On all 13,440 triangles a+b+h=0, 2<a,Ob> = <h,Oh> - <a,Oa> - <b,Ob> holds identically; <a, K_8^-1 b> takes 56 rationals in [-619/1711, 17/1711], <a, K_8 b> takes 14 odd integers {-25..1}, and <a, Pi_A b> + <a, Pi_B b> = -1 across 4 Q(phi) values. (2) Plain 5-2 without mirrors: every separable leg weight and h-only weight stays rank <= 2 on each up colour (0/10), whereas non-separable bilinear pairings and leg sums/differences lift single-colour up to rank 3 (c0/all3/trace = (10,10,10)/10 in standard and (9,9,10)/10 in bipartite for K_8^-1 and I-K_8^-1; (10,10,10)/10 both orders for K_8^-1 c_8_asym; (0,0,10)/10 at E_9). Exact P=4X det(U_c0)(a,b,c): standard K_8^-1 = -1464*a*b*c/1711^2, I-K_8^-1 = -3888*a*b*c/1711^2, Pi_A = (phi-3)*a*b*c/25, E25 = 2418*a*b*c/73^3, K_8 = E13 = E18 = Pi_t = 0; bipartite K_8^-1 = 3962200*a*b*c/1711^3, K_8 = 24*a*b*c, E13 = 2*a*b*c/343, E18 = 37*a*b*c/4394, Pi_t = (16*t^3/1125 - 8*t^2/1125 - 19*t/375 + 19/1125)*a*b*c. Notably, base (W=1) up colour trace sum_c U_c U_c^+ is already rank 3 on 10/10 pairs (P=4X eigenvalues (9-sqrt(17))/2, (9+sqrt(17))/2, 9). (3) Breaking lepton = down & hierarchies: K_8^-1, I-K_8^-1, K_8, E18, E25, Pi_m (m=1,7,11,13) break lepton = c*down 10/10 in plain 5-2 and 60/60 in Class C while preserving the Class C 1+2 pattern (60/60, Delta > 0, rank 3); E9_E3 kills Class C lepton 60/60 in standard. Older 4x4 equal pairs split on all bilinear/tower weights in standard, and tower_L/R/mean_mir + E18_Phi12(std) lift all 4 older 3x3 subtables to rank 3 across u, d, e; in bipartite older 4x4, 106/117 weights give sv4_D_tr == sv4_U_tr identically. (4) Order non-invariance under fixed TL/OL labellings: plain 5-2 unordered multisets match standard vs bipartite on only 1/113 weights (base), and rank-3 up counts differ on 46 weights. GUIDE (PDG from sims/run1926/pdg/*.json; tolerances pre-committed in predictions.md): Gate G1 unit-amount passes 0/56,828. Gate G2 Class C (13,315 candidates): 1/13,315 passes literal trace (bipartite N38(L)-N38(R), P=12,4X J=13, pred/meas [0.9571, 0.8258, 0.8495]; 0 pure bilinear), 5/13,315 pass 1/3 colour mean, 0 survive both standard and bipartite orders, 0 tied up -> down, 0/413 older 3x3. Failed predictions: P3 failed on down and lepton at unit amounts (older 3x3 lepton hits 27,702 on chain_norm sum and 6,204 on I-K_8^-1; Class C lepton hits 522.7; plain 5-2 lepton hits 105.0); P2 failed in part because plain 5-2 Pi_A/Pi_B keep lepton = down on 1/10 std and 4/10 bip pairs (E9_Phi5 std 10/10) while Class C base trace already breaks lep = c*dn 48/60; P4 unordered multisets failed order invariance (1/113). READING: Non-separable pocket pairings lift up-type rank and split lepton from down geometrically without extra mirrors, not as an automatic generator of PDG hierarchies or Coxeter-order-invariant spectra under fixed root labellings.",
+  "open": "Test g_8-conjugated matter labellings (CRY-1771) between standard and bipartite orders to separate genuine E_8-invariant modem rank/hierarchy effects from artifacts of holding TL/OL fixed; also check all 256 E_9 orientations and formalize the polarization rank-3 criterion in Lean. Not Lean.",
+  "see": [
+    "CRY-1751",
+    "CRY-1755",
+    "CRY-1758",
+    "CRY-1759",
+    "CRY-1764",
+    "CRY-1766",
+    "CRY-1767",
+    "CRY-1768",
+    "CRY-1771",
+    "CRY-1626"
+  ]
+}

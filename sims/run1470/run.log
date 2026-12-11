@@ -1,0 +1,19 @@
+A 3 {'reversed_is_inverse': True, 'symmetries': 6, 'to_inverse': 6, 'sym_all_turns': True, 'rev_all_mirrors': True, 'flips_in_sym': [0, 7], 'flips_in_rev': [0, 7], 'of': 48}
+A 4 {'reversed_is_inverse': True, 'symmetries': 8, 'to_inverse': 8, 'sym_all_turns': True, 'rev_all_mirrors': True, 'flips_in_sym': [0, 15], 'flips_in_rev': [0, 15], 'of': 128}
+A 5 {'reversed_is_inverse': True, 'symmetries': 10, 'to_inverse': 10, 'sym_all_turns': True, 'rev_all_mirrors': True, 'flips_in_sym': [0, 31], 'flips_in_rev': [0, 31], 'of': 320}
+A 6 {'reversed_is_inverse': True, 'symmetries': 12, 'to_inverse': 12, 'sym_all_turns': True, 'rev_all_mirrors': True, 'flips_in_sym': [0, 63], 'flips_in_rev': [0, 63], 'of': 768}
+A 7 {'reversed_is_inverse': True, 'symmetries': 14, 'to_inverse': 14, 'sym_all_turns': True, 'rev_all_mirrors': True, 'flips_in_sym': [0, 127], 'flips_in_rev': [0, 127], 'of': 1792}
+A 8 {'reversed_is_inverse': True, 'symmetries': 16, 'to_inverse': 16, 'sym_all_turns': True, 'rev_all_mirrors': True, 'flips_in_sym': [0, 255], 'flips_in_rev': [0, 255], 'of': 4096}
+B 3 {'graphs': 512, 'one_to_one': 6, 'one_to_one_perm': 6, 'reversed_is_inverse_among_1to1': 6, 'nor_eq_nand': 27, 'nor_eq_nand_all_indeg1': 27, 'reversed_one_to_one_lossy': 0}
+B 4 {'graphs': 65536, 'one_to_one': 24, 'one_to_one_perm': 24, 'reversed_is_inverse_among_1to1': 24, 'nor_eq_nand': 256, 'nor_eq_nand_all_indeg1': 256, 'reversed_one_to_one_lossy': 0}
+C 3 {'machines': 54, 'with_reversing': 22, 'with_reversing_flip': 0, 'reaches_nand_inverse': 0, 'distinct3': 12, 'distinct3_with_reversing': 4, 'two_equal_or_all': 42, 'two_equal_with_reversing': 18}
+C 4 {'machines': 54, 'with_reversing': 22, 'with_reversing_flip': 0, 'reaches_nand_inverse': 0, 'distinct3': 12, 'distinct3_with_reversing': 4, 'two_equal_or_all': 42, 'two_equal_with_reversing': 18}
+   p<-q,q<-r,r<-p s=(-1, 1, -1) []
+   p<-q,q<-r,r<-p s=(1, -1, -1) [{'mirror': 1, 'wires': (1, 0, 2), 'flip': 0, 'via_gate': 1}]
+   p<-q,q<-r,r<-p s=(1, 0, -1) []
+   p<-q,q<-r,r<-p s=(1, 1, 1) [{'mirror': 1, 'wires': (0, 2, 1), 'flip': 0, 'via_gate': 0}, {'mirror': 1, 'wires': (1, 0, 2), 'flip': 0, 'via_gate': 1}]
+   p<-r,q<-p,r<-q s=(-1, 1, -1) [{'mirror': 1, 'wires': (1, 0, 2), 'flip': 0, 'via_gate': 1}]
+   p<-r,q<-p,r<-q s=(1, -1, -1) []
+   p<-r,q<-p,r<-q s=(1, 0, -1) [{'mirror': 0, 'wires': (1, 0, 2), 'flip': 0, 'via_gate': 1}]
+   p<-r,q<-p,r<-q s=(1, 1, 1) [{'mirror': 1, 'wires': (1, 0, 2), 'flip': 0, 'via_gate': 1}, {'mirror': 1, 'wires': (2, 1, 0), 'flip': 0, 'via_gate': 0}]
+D {'forward': [-1.0], 'edges reversed': [1.0], 'forward, reader conjugate': [1.0], 'forward, every bit flipped': [-1.0]}

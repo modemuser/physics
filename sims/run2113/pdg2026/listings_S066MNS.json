@@ -1,0 +1,1938 @@
+{
+   "status_code":  200,
+   "status_message": "OK",
+   "request_timestamp":    "2026-12-07 01:36:48 PST",
+   "request_url":    "https://pdglive.lbl.gov//api/listings/S066MNS",
+   "edition":     "2026",
+   "about":    "For further information see https://pdg.lbl.gov/api",
+   "pdgid":       "S066MNS",
+   "description": "SUM OF THE NEUTRINO MASSES, mass(tot)",
+   "note": "This is a sum of the neutrino masses, mass(tot), as defined in the above note, of effectively stable neutrinos, i.e. those with mean lifetimes on cosmological scales. When necessary, we have generalized the results reported so they apply to mass(tot). For other limits, see SZALAY 1976, VYSOTSKY 1977, BERNSTEIN 1981, FREESE 1984,  SCHRAMM 1984, and COWSIK 1985. For more information see a note on 'Neutrinos in Cosmology' in this Review.",
+   "parent_pdgid": "S066",
+   "parent_description": "Neutrino Properties",
+   "measurements":[ 
+      {  
+ "document_id": "ABDUL-KARIM 2025 "
+, "publication_name": "PR D112 083515"
+, "publication_year": 2025
+, "doi": "10.1103/tr6y-kpc6"
+, "inspire_id": "2902314"
+, "title": "DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "comment": "DESI"
+, "is_changed": true
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.064
+,   "value_text": "<0.064"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.064"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 1
+,   "text": "ABDUL-KARIM 2025 uses DESI DR2 data in combination with CMB measurements. The limit weakens to < 0.16 eV in the w_{{0}}()w_{{a}} model. This updates ADAME 2025A."
+,   "is_changed": true
+      }  
+]}
+,
+      {  
+ "document_id": "IVANOV 2025 "
+, "publication_name": "PRL 134 091001"
+, "publication_year": 2025
+, "doi": "10.1103/PhysRevLett.134.091001"
+, "inspire_id": "2789215"
+, "title": "Fundamental physics with the Lyman-alpha forest: constraints on the growth of structure and neutrino masses from SDSS with effective field theory"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "comment": "EFT"
+, "is_changed": true
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.08
+,   "value_text": "<0.08"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.08"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 2
+,   "text": "IVANOV 2025 combines an effective field theory likelihood with Planck and BAO data."
+,   "is_changed": true
+      }  
+]}
+,
+      {  
+ "document_id": "SHAO 2025 "
+, "publication_name": "PR D111 083535"
+, "publication_year": 2025
+, "doi": "10.1103/PhysRevD.111.083535"
+, "inspire_id": "2824799"
+, "title": "Cosmological limits on the neutrino mass sum for beyond-$Lambda$CDM models"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": true
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.19
+,   "value_text": "<0.19"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.19"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 3
+,   "text": "SHAO 2025 uses Planck CMB data with ACT lensing data, SN IA data from Pantheon+, and BAO data from SDSS and DESI. Relaxed limit assumes dynamical dark energy."
+,   "is_changed": true
+      }  
+]}
+,
+      {  
+ "document_id": "MADHAVACHERIL 2024 "
+, "publication_name": "APJ 962 113"
+, "publication_year": 2024
+, "doi": "10.3847/1538-4357/acff5f"
+, "inspire_id": "2650496"
+, "title": "The Atacama Cosmology Telescope: DR6 Gravitational Lensing Map and Cosmological Parameters"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "comment": "ACT"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.13
+,   "value_text": "<0.13"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.13"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 4
+,   "text": "MADHAVACHERIL 2024 combines ACT lensing data with Planck CMB anisotropies as well as galaxy BAO and optical depth information from the SRoll2 reanalysis of the Planck data."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "BRIEDEN 2022 "
+, "publication_name": "JCAP 2208 024"
+, "publication_year": 2022
+, "doi": "10.1088/1475-7516/2022/08/024"
+, "inspire_id": "2072439"
+, "title": "Model-agnostic interpretation of 10 billion years of cosmic evolution traced by BOSS and eBOSS data"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "comment": "BOSS, eBOSS, and CMB"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.082
+,   "value_text": "<0.082"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.082"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 5
+,   "text": "BRIEDEN 2022 combines redshift-space distortions and the shape of the matter power spectrum from BOSS and eBOSS data together with Planck CMB data. Absent the CMB data, the limit is 0.40 eV."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "KUMAR 2022 "
+, "publication_name": "JCAP 2209 060"
+, "publication_year": 2022
+, "doi": "10.1088/1475-7516/2022/09/060"
+, "inspire_id": "2078966"
+, "title": "Updating non-standard neutrinos properties with Planck-CMB data and full-shape analysis of BOSS and eBOSS galaxies"
+, "confidence_level": "95.0"
+, "technique": "COMS"
+, "comment": "BOSS and CMB"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.116
+,   "value_text": "<0.116"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.116"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 6
+,   "text": "KUMAR 2022 combine the reconstructed galaxy power spectrum from BOSS data with Planck CMB data."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "TANSERI 2022 "
+, "publication_name": "JHEAP 36 1"
+, "publication_year": 2022
+, "doi": "10.1016/j.jheap.2022.07.002"
+, "inspire_id": "2106148"
+, "title": "Updated neutrino mass constraints from galaxy clustering and CMB lensing-galaxy cross-correlation measurements"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "comment": "BOSS and CMB"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.14
+,   "value_text": "<0.14"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.14"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 7
+,   "text": "TANSERI 2022 combines BOSS galaxy clustering data with measurements of CMB data. Updates  VAGNOZZI 2017."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "ABBOTT 2021A"
+, "publication_name": "PR D105 023520"
+, "publication_year": 2021
+, "doi": "10.1103/PhysRevD.105.023520"
+, "inspire_id": "1866030"
+, "title": "Dark Energy Survey Year 3 results: Cosmological constraints from galaxy clustering and weak lensing"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "comment": "DES and Planck"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.13
+,   "value_text": "<0.13"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.13"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 8
+,   "text": "ABBOTT 2021A combines Dark Energy Survey (DES) year 3 results with Planck CMB lensing measurements."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "ALAM 2021 "
+, "publication_name": "PR D103 083533"
+, "publication_year": 2021
+, "doi": "10.1103/PhysRevD.103.083533"
+, "inspire_id": "1807779"
+, "title": "Completed SDSS-IV extended Baryon Oscillation Spectroscopic Survey: Cosmological implications from two decades of spectroscopic surveys at the Apache Point Observatory"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.12
+,   "value_text": "<0.12"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.12"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 9
+,   "text": "ALAM 2021 limit on the sum of neutrino masses by the eBOSS collaboration is based on galaxy, quasar, and Lyman-alpha 3D clustering data combined with Planck temperature and polarization CMB and supernovae data."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "DI-VALENTINO 2021 "
+, "publication_name": "PR D104 083504"
+, "publication_year": 2021
+, "doi": "10.1103/PhysRevD.104.083504"
+, "inspire_id": "1871784"
+, "title": "On the most constraining cosmological neutrino mass bounds"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.09
+,   "value_text": "<0.09"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.09"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 10
+,   "text": "DI-VALENTINO 2021 combines CMB temperature and polarization, SNIa luminosity distances and baryon acoustic oscillations data."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "GARNY 2021 "
+, "publication_name": "JCAP 2103 049"
+, "publication_year": 2021
+, "doi": "10.1088/1475-7516/2021/03/049"
+, "inspire_id": "1828819"
+, "title": "Neutrino mass bounds from confronting an effective model with BOSS Lyman-? data"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.16
+,   "value_text": "<0.16"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.16"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 11
+,   "text": "GARNY 2021 employs a model for the Lyman-alpha flux power spectrum to set a limit using  BOSS data. When combined with Planck CMB temperature and polarization data, a 95% CL range  0.10 -- 0.13 eV is found."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "STOCKER 2021 "
+, "publication_name": "PR D103 123508"
+, "publication_year": 2021
+, "doi": "10.1103/PhysRevD.103.123508"
+, "inspire_id": "1815503"
+, "title": "Strengthening the bound on the mass of the lightest neutrino with terrestrial and cosmological experiments"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "comment": "Normal mass ordering"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value_text": "<0.06 - 0.14"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.06 - 0.14"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 12
+,   "text": "STOCKER 2021 use terrestrial and cosmological experiments to set a 95% CL range on the sum of neutrino masses of 0.058 -- 0.139 eV for normal ordering and 0.098 -- 0.174 eV for inverse ordering. They also set an upper limit of 0.037 eV (NO) and 0.042 eV (IO) for the lightest neutrino mass."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "AGHANIM 2020 "
+, "publication_name": "AA 641 A6"
+, "publication_year": 2020
+, "doi": "10.1051/0004-6361/201833910"
+, "inspire_id": "1682902"
+, "title": "Planck 2018 results. VI. Cosmological parameters"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.12
+,   "value_text": "<0.12"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.12"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 13
+,   "text": "AGHANIM 2020 limit on the sum of neutrino masses from Planck data combined with lensing and baryon acoustic oscillations (BAO). Without BAO, the limit relaxes to <0.24 eV. Several other limits are quoted based on different combinations of data."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "CHOUDHURY 2020 "
+, "publication_name": "JCAP 2007 037"
+, "publication_year": 2020
+, "doi": "10.1088/1475-7516/2020/07/037"
+, "inspire_id": "1747013"
+, "title": "Updated results on neutrino mass and mass hierarchy from cosmology with Planck 2018 likelihoods"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "comment": "Normal mass hierarchy"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.15
+,   "value_text": "<0.15"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.15"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 14
+,   "text": "CHOUDHURY 2020 combines 2018 Planck CMB temperature and polarization data plus lensing, together with baryon acoustic oscillation data from BOSS, MGS, and 6dFGS. Assumes LambdaCDM model. The upper limit is 0.17 eV for the inverted hierarchy, and 0.12 eV for degenerate neutrinos. Limits are also derived for extended cosmological models."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "IVANOV 2020 "
+, "publication_name": "PR D101 083504"
+, "publication_year": 2020
+, "doi": "10.1103/PhysRevD.101.083504"
+, "inspire_id": "1771540"
+, "title": "Cosmological Parameters and Neutrino Masses from the Final Planck and Full-Shape BOSS Data"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "comment": "Planck and BOSS"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.16
+,   "value_text": "<0.16"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.16"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 15
+,   "text": "IVANOV 2020 combines 2018 Planck CMB data with baryon acoustic oscillation data from BOSS. This study is based on a full-shape likelhood for the redshift-space galaxy power spectrum of the BOSS data."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "PALANQUE-DELABROUILLE 2020 "
+, "publication_name": "JCAP 2004 038"
+, "publication_year": 2020
+, "doi": "10.1088/1475-7516/2020/04/038"
+, "inspire_id": "1766235"
+, "title": "Hints, neutrino bounds and WDM constraints from SDSS DR14 Lyman-$alpha$ and Planck full-survey data"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "comment": "Lyman alpha and CMB"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.11
+,   "value_text": "<0.11"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.11"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 16
+,   "text": "PALANQUE-DELABROUILLE 2020 combine Lyman alpha and Planck temperature and polarization data. Limit improves to 0.09 eV when CMB lensing and baryon acoustic oscillation data are included."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "LOUREIRO 2019 "
+, "publication_name": "PRL 123 081301"
+, "publication_year": 2019
+, "doi": "10.1103/PhysRevLett.123.081301"
+, "inspire_id": "1702426"
+, "title": "On The Upper Bound of Neutrino Masses from Combined Cosmological Observations and Particle Physics Experiments"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.26
+,   "value_text": "<0.26"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.26"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 17
+,   "text": "LOUREIRO 2019 combines data from large scale structure, cosmic microwave background, type Ia supernovae and big bang nucleosynthesis using physically motivated neutrino mass models."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "UPADHYE 2019 "
+, "publication_name": "JCAP 1905 041"
+, "publication_year": 2019
+, "doi": "10.1088/1475-7516/2019/05/041"
+, "inspire_id": "1613501"
+, "title": "Neutrino mass and dark energy constraints from redshift-space distortions"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "comment": "BOSS and CMB"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.18
+,   "value_text": "<0.18"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.18"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 18
+,   "text": "UPADHYE 2019 uses the shape of the BOSS redshift-space galaxy power spectrum in combination with the CMB, and supernovae data. Limit weakens to < 0.54 eV if the dark energy equation of state is allowed to vary."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "CHOUDHURY 2018 "
+, "publication_name": "JCAP 1809 017"
+, "publication_year": 2018
+, "doi": "10.1088/1475-7516/2018/09/017"
+, "inspire_id": "1680037"
+, "title": "Updated Bounds on Sum of Neutrino Masses in Various Cosmological Scenarios"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.152
+,   "value_text": "<0.152"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.152"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 19
+,   "text": "CHOUDHURY 2018 combines 2015 Planck CMB temperature data, information from the optical depth to reionization from Planck 2016 intermediate results together with baryon acoustic oscillation data from BOSS, MGS, and 6dFGS as well as supernovae Type Ia data from the Pantheon Sample. The limit is strengthened to 0.118 eV when high-l CMB polarization data is also included."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "SIMPSON 2017 "
+, "publication_name": "JCAP 1706 029"
+, "publication_year": 2017
+, "doi": "10.1088/1475-7516/2017/06/029"
+, "inspire_id": "1516888"
+, "title": "Strong Bayesian Evidence for the Normal Neutrino Hierarchy"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.064
+,   "error_positive": 0.061
+,   "error_negative": 0.005
+,   "value_text": "0.064 +0.061-0.005"
+,   "unit": "eV"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "0.064 +0.061-0.005"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 20
+,   "text": "SIMPSON 2017 uses a combination of laboratory and cosmological measurements to determine the light neutrino masses and argue that there is strong evidence for the normal mass ordering."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "YECHE 2017 "
+, "publication_name": "JCAP 1706 047"
+, "publication_year": 2017
+, "doi": "10.1088/1475-7516/2017/06/047"
+, "inspire_id": "1513092"
+, "title": "Constraints on Neutrino Masses from Lyman-Alpha Forest Power Spectrum with BOSS and XQ-100"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "comment": "BOSS and XQ-100"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.14
+,   "value_text": "<0.14"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.14"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 21
+,   "text": "Constrains the total mass of neutrinos using the Lyman-alpha forest power spectrum with BOSS (mid-resolution), XQ-100 (high-resolution) and CMB. Without the CMB data, the limit relaxes to 0.8 eV. Supersedes PALANQUE-DELABROUILLE 2015A."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "DIVALENTINO 2016 "
+, "publication_name": "PR D93 083527"
+, "publication_year": 2016
+, "doi": "10.1103/PhysRevD.93.083527"
+, "inspire_id": "1402575"
+, "title": "Cosmological Limits on Neutrino Unknowns Versus Low Redshift Priors"
+, "confidence_level": "90.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.0926
+,   "value_text": "<0.0926"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.0926"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 22
+,   "text": "Constrains the total mass of neutrinos from Planck CMB data combined with baryon acoustic oscillation and Planck cluster data."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "HUANG 2016 "
+, "publication_name": "EPJ C76 489"
+, "publication_year": 2016
+, "doi": "10.1140/epjc/s10052-016-4334-z"
+, "inspire_id": "1410549"
+, "title": "Constraints on the Neutrino Mass and Mass Hierarchy from Cosmological Observations"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "comment": "Normal mass hierarchy"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.18
+,   "value_text": "<0.18"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.18"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 23
+,   "text": "Constrains the total mass of neutrinos from BAO data from SDSS-III/BOSS combined with CMB data from Planck. Limit quoted for normal mass hierarchy. The limit for the inverted mass hierarchy is 0.20 eV and for the degenerate mass hierarchy it is 0.15 eV."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "ROSSI 2015 "
+, "publication_name": "PR D92 063505"
+, "publication_year": 2015
+, "doi": "10.1103/PhysRevD.92.063505"
+, "inspire_id": "1335217"
+, "title": "Constraints on Dark Radiation from Cosmological Probes"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.14
+,   "value_text": "<0.14"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.14"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 24
+,   "text": "ROSSI 2015 sets limits on the sum of neutrino masses using BOSS Lyman alpha forest data combined with Planck CMB data and baryon acoustic oscillations."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "ADE 2014 "
+, "publication_name": "AA 571 A16"
+, "publication_year": 2014
+, "doi": "10.1051/0004-6361/201321591"
+, "inspire_id": "1224741"
+, "title": "Planck 2013 Results. XVI. Cosmological Parameters"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "comment": "Planck"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.23
+,   "value_text": "<0.23"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.23"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 25
+,   "text": "Constrains the total mass of neutrinos from Planck CMB data along with WMAP polarization, high L, and BAO data."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "BATTYE 2014 "
+, "publication_name": "PRL 112 051303"
+, "publication_year": 2014
+, "doi": "10.1103/PhysRevLett.112.051303"
+, "inspire_id": "1251039"
+, "title": "Evidence for Massive Neutrinos from Cosmic Microwave Background and Lensing Observations"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.32
+,   "error_positive": 0.081
+,   "error_negative": 0.081
+,   "value_text": "0.320 +-0.081"
+,   "unit": "eV"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "0.320 +-0.081"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 26
+,   "text": "Finite neutrino mass fit to resolve discrepancy between CMB and lensing measurements."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "BEUTLER 2014 "
+, "publication_name": "MNRAS 444 3501"
+, "publication_year": 2014
+, "doi": "10.1093/mnras/stu1702"
+, "inspire_id": "1286406"
+, "title": "The Clustering of Galaxies in the SDSS-III Baryon Oscillation Spectroscopic Survey: Signs of Neutrino Mass in Current Cosmological Datasets"
+, "technique": "COSM"
+, "comment": "BOSS"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.35
+,   "error_positive": 0.1
+,   "error_negative": 0.1
+,   "value_text": "0.35 +-0.10"
+,   "unit": "eV"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "0.35 +-0.10"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 27
+,   "text": "Fit to the total mass of neutrinos from BOSS data along with WMAP CMB data and data from other BAO constraints and weak lensing."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "COSTANZI 2014 "
+, "publication_name": "JCAP 1410 081"
+, "publication_year": 2014
+, "doi": "10.1088/1475-7516/2014/10/081"
+, "inspire_id": "1309093"
+, "title": "Neutrino Constraints: what Large-Scale Structure and CMB Data are Telling Us?"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.22
+,   "error_positive": 0.09
+,   "error_negative": 0.1
+,   "value_text": "0.22 +0.09-0.10"
+,   "unit": "eV"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "0.22 +0.09-0.10"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 28
+,   "text": "Fit to the total mass of neutrinos from Planck CMB data along with BAO."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "HOU 2014 "
+, "publication_name": "APJ 782 74"
+, "publication_year": 2014
+, "doi": "10.1088/0004-637X/782/2/74"
+, "inspire_id": "1209028"
+, "title": "Constraints on Cosmology from the Cosmic Microwave Background Power Spectrum of the 2500 deg**2 SPT-SZ Survey"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.32
+,   "error_positive": 0.11
+,   "error_negative": 0.11
+,   "value_text": "0.32 +-0.11"
+,   "unit": "eV"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "0.32 +-0.11"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 29
+,   "text": "Fit based on the SPT-SZ survey combined with CMB, BAO, and H_{{0}}() data."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "LEISTEDT 2014 "
+, "publication_name": "PRL 113 041301"
+, "publication_year": 2014
+, "doi": "10.1103/PhysRevLett.113.041301"
+, "inspire_id": "1292062"
+, "title": "No New Cosmological Concordance with Massive Sterile Neutrinos"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.26
+,   "value_text": "<0.26"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.26"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 30
+,   "text": "Constraints the total mass of neutrinos (marginalizing over the effective number of neutrino species) from CMB, CMB lensing, BAO, and galaxy clustering data."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "RIEMER-SORENSEN 2014 "
+, "publication_name": "PR D89 103505"
+, "publication_year": 2014
+, "doi": "10.1103/PhysRevD.89.103505"
+, "inspire_id": "1238909"
+, "title": "Combining Planck Data with Large Scale Structure Information Gives a Strong Neutrino Mass Constraint"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.18
+,   "value_text": "<0.18"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.18"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 31
+,   "text": "Constrains the total mass of neutrinos from Planck CMB data combined with baryon acoustic oscillation data from BOSS, 6dFGS, SDSS, WiggleZ data on the galaxy power spectrum, and HST data on the Hubble parameter. The limit is increased to 0.25 eV if a lower bound to the sum of neutrino masses of 0.04 eV is assumed."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "MORESCO 2012 "
+, "publication_name": "JCAP 1207 053"
+, "publication_year": 2012
+, "doi": "10.1088/1475-7516/2012/07/053"
+, "inspire_id": "1086861"
+, "title": "New Constraints on Cosmological Parameters and Neutrino Properties using the Expansion Rate of the Universe to z ~ 1.75"
+, "confidence_level": "68.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.24
+,   "value_text": "<0.24"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.24"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 32
+,   "text": "Constrains the total mass of neutrinos from observational Hubble parameter data with seven-year WMAP data and the most recent estimate of H_{{0}}()."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "XIA 2012 "
+, "publication_name": "JCAP 1206 010"
+, "publication_year": 2012
+, "doi": "10.1088/1475-7516/2012/06/010"
+, "inspire_id": "1094801"
+, "title": "Constraints on Massive Neutrinos from the CFHTLS Angular Power Spectrum"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.29
+,   "value_text": "<0.29"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.29"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 33
+,   "text": "Constrains the total mass of neutrinos from the CFHTLS combined with seven-year WMAP data and a prior on the Hubble parameter. Limit is relaxed to 0.41 eV when small scales affected by non-linearities are removed."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "SAITO 2011 "
+, "publication_name": "PR D83 043529"
+, "publication_year": 2011
+, "doi": "10.1103/PhysRevD.83.043529"
+, "inspire_id": "859322"
+, "title": "Neutrino Mass Constraint from the Sloan Digital Sky Survey Power Spectrum of Luminous Red Galaxies and Perturbation Theory"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "comment": "SDSS"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.81
+,   "value_text": "<0.81"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.81"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 34
+,   "text": "Constrains the total mass of neutrinos from the Sloan Digital Sky Survey and the five-year WMAP data."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "HANNESTAD 2010 "
+, "publication_name": "JCAP 1008 001"
+, "publication_year": 2010
+, "doi": "10.1088/1475-7516/2010/08/001"
+, "inspire_id": "851034"
+, "title": "Neutrino and Axion Hot Dark Matter Bounds after WMAP-7"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.44
+,   "value_text": "<0.44"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.44"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 35
+,   "text": "Constrains the total mass of neutrinos from the 7-year WMAP data including SDSS and HST data. Limit relaxes to 1.19 eV when CMB data is used alone. Supersedes HANNESTAD 2006."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "SEKIGUCHI 2010 "
+, "publication_name": "JCAP 1003 015"
+, "publication_year": 2010
+, "doi": "10.1088/1475-7516/2010/03/015"
+, "inspire_id": "836152"
+, "title": "Neutrino Mass from Cosmology: Impact of High-Accuracy Measurement of the Hubble Constant"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.6
+,   "value_text": "<0.6"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.6"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 36
+,   "text": "Constrains the total mass of neutrinos from a combination of CMB data, a recent measurement of H_{{0}}() (SHOES), and baryon acoustic oscillation data from SDSS."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "the author 2010 "
+, "publication_name": "PRL 105 031301"
+, "publication_year": 2010
+, "doi": "10.1103/PhysRevLett.105.031301"
+, "inspire_id": "838270"
+, "title": "Upper Bound of 0.28 eV on Neutrino Masses from the Largest  Photometric Redshift Survey"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.28
+,   "value_text": "<0.28"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.28"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 37
+,   "text": "Constrains the total mass of neutrinos from SDSS MegaZ LRG DR7 galaxy clustering data combined with CMB, HST, supernovae and baryon acoustic oscillation data. Limit relaxes to 0.47 eV when the equation of state parameter, w not= 1."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "ICHIKI 2009 "
+, "publication_name": "PR D79 023520"
+, "publication_year": 2009
+, "doi": "10.1103/PhysRevD.79.023520"
+, "inspire_id": "800766"
+, "title": "Constraints on Neutrino Masses from Weak Lensing"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 1.1
+,   "value_text": "<1.1"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<1.1"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 38
+,   "text": "Constrains the total mass of neutrinos from weak lensing measurements when combined with CMB. Limit improves to 0.54 eV when supernovae and baryon acoustic oscillation observations are included. Assumes LambdaCDM model."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "KOMATSU 2009 "
+, "publication_name": "APJS 180 330"
+, "publication_year": 2009
+, "doi": "10.1088/0067-0049/180/2/330"
+, "inspire_id": "780697"
+, "title": "Five-Year Wilkinson Microwave Anisotropy Probe (WMAP) Observations: Cosmological Interpretation"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "comment": "WMAP"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 1.3
+,   "value_text": "<1.3"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<1.3"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 39
+,   "text": "Constrains the total mass of neutrinos from five-year WMAP data. Limit improves to 0.67 eV when supernovae and baryon acoustic oscillation observations are included. Limits quoted assume the LambdaCDM model. Supersedes SPERGEL 2007."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "TERENO 2009 "
+, "publication_name": "AA 500 657"
+, "publication_year": 2009
+, "doi": "10.1051/0004-6361/200811077"
+, "inspire_id": "798407"
+, "title": "CFHTLS Weak-Lensing Constraints on the Neutrino Masses"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 1.2
+,   "value_text": "<1.2"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<1.2"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 40
+,   "text": "Constrains the total mass of neutrinos from weak lensing measurements when combined with CMB. Limit improves to 0.03 <Sigmamass(nu)< 0.54 eV when supernovae and baryon acoustic oscillation observations are included. The slight preference for massive neutrinos at the two-sigma level disappears when systematic errors are taken into account. Assumes LambdaCDM model."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "VIKHLININ 2009 "
+, "publication_name": "APJ 692 1060"
+, "publication_year": 2009
+, "doi": "10.1088/0004-637X/692/2/1060"
+, "inspire_id": "805279"
+, "title": "Chandra Cluster Cosmology Project III: Cosmological Parameter Constraints"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.33
+,   "value_text": "<0.33"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.33"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 41
+,   "text": "Constrains the total mass of neutrinos from recent Chandra X-ray observations of galaxy clusters when combined with CMB, supernovae, and baryon acoustic oscillation measurements. Assumes flat universe and constant dark-energy equation of state, w."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "BERNARDIS 2008 "
+, "publication_name": "PR D78 083535"
+, "publication_year": 2008
+, "doi": "10.1103/PhysRevD.78.083535"
+, "inspire_id": "795746"
+, "title": "Improved Limit on the Neutrino Mass with CMB and Redshift-Dependent Halo Bias-mass Relations from SDSS, DEEP2, and Lyman-break Galaxies"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.28
+,   "value_text": "<0.28"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.28"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 42
+,   "text": "Constraints the total mass of neutrinos from recent CMB and SOSS LRG power spectrum data along with bias mass relations from SDSS, DEEP2, and Lyman-Break Galaxies. It assumes LambdaCDM model. Limit degrades to 0.59 eV in a more general wCDM model."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "FOGLI 2007 "
+, "publication_name": "PR D75 053001"
+, "publication_year": 2007
+, "doi": "10.1103/PhysRevD.75.053001"
+, "inspire_id": "723176"
+, "title": "Observables Sensitive to Absolute Neutrino Masses: A Reappraisal after WMAP 3-Year and First MINOS Results"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value_text": "<0.17 - 2.3"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.17 - 2.3"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 43
+,   "text": "Constrains the total mass of neutrinos from neutrino oscillation experiments and cosmological data. The most conservative limit uses only WMAP three-year data, while the most stringent limit includes CMB, large-scale structure, supernova, and Lyman-alpha data."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "KRISTIANSEN 2007 "
+, "publication_name": "PR D75 083510"
+, "publication_year": 2007
+, "doi": "10.1103/PhysRevD.75.083510"
+, "inspire_id": "732564"
+, "title": "Using the Cluster Mass Function from Weak Lensing to Constrain Neutrino Masses"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.42
+,   "value_text": "<0.42"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.42"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 44
+,   "text": "Constrains the total mass of neutrinos from recent CMB, large scale structure, SN1a, and baryon acoustic oscillation data. The limit relaxes to 1.75 when WMAP data alone is used with no prior. Paper shows results with several combinations of data sets. Supersedes KRISTIANSEN 2006."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "ZUNCKEL 2007 "
+, "publication_name": "JCAP 0708 004"
+, "publication_year": 2007
+, "doi": "10.1088/1475-7516/2007/08/004"
+, "inspire_id": "729492"
+, "title": "Conservative Estimates of the Mass of the Neutrino from Cosmology"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value_text": "<0.63 - 2.2"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.63 - 2.2"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 45
+,   "text": "Constrains the total mass of neutrinos from the CMB and the large scale structure data. The most conservative limit is obtained when generic initial conditions are allowed."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "CIRELLI 2006 "
+, "publication_name": "JCAP 0612 013"
+, "publication_year": 2006
+, "doi": "10.1088/1475-7516/2006/12/013"
+, "inspire_id": "720919"
+, "title": "Cosmology of Neutrinos and Extra-Light Particles after WMAP3"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.24
+,   "value_text": "<0.24"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.24"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 46
+,   "text": "Constrains the total mass of neutrinos from recent CMB, large scale structure, Lyman-alpha forest, and SN1a data."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "HANNESTAD 2006 "
+, "publication_name": "JCAP 0611 016"
+, "publication_year": 2006
+, "doi": "10.1088/1475-7516/2006/11/016"
+, "inspire_id": "720934"
+, "title": "Neutrino Masses and Cosmic Radiation Density: Combined Analysis"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.62
+,   "value_text": "<0.62"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.62"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 47
+,   "text": "Constrains the total mass of neutrinos from recent CMB and large scale structure data. See also GOOBAR 2006. Superseded by HANNESTAD 2010."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "SANCHEZ 2006 "
+, "publication_name": "MNRAS 366 189"
+, "publication_year": 2006
+, "doi": "10.1111/j.1365-2966.2005.09833.x"
+, "inspire_id": "688202"
+, "title": "Cosmological Parameters from Cosmic Microwave Background Measurements and the Final 2dF Galaxy Redshift Survey Power Spectrum"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 1.2
+,   "value_text": "<1.2"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<1.2"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 48
+,   "text": "Constrains the total mass of neutrinos from the CMB and the final 2dF Galaxy Redshift Survey."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "SELJAK 2006 "
+, "publication_name": "JCAP 0610 014"
+, "publication_year": 2006
+, "doi": "10.1088/1475-7516/2006/10/014"
+, "inspire_id": "714443"
+, "title": "Cosmological Parameters from Combining the Lyman-alpha Forest with CMB, Galaxy Clustering and SN Constraints"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.17
+,   "value_text": "<0.17"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.17"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 46
+,   "text": "Constrains the total mass of neutrinos from recent CMB, large scale structure, Lyman-alpha forest, and SN1a data."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "ICHIKAWA 2005 "
+, "publication_name": "PR D71 043001"
+, "publication_year": 2005
+, "doi": "10.1103/PhysRevD.71.043001"
+, "inspire_id": "660745"
+, "title": "Constraining Neutrino Masses by CMB Experiments ALONE"
+, "confidence_level": "95.0"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 2.0
+,   "value_text": "<2.0"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<2.0"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 49
+,   "text": "Constrains the total mass of neutrinos from the CMB experiments alone, assuming LambdaCDM Universe. FUKUGITA 2006 show that this result is unchanged by the 3-year WMAP data."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "BARGER 2004 "
+, "publication_name": "PL B595 55"
+, "publication_year": 2004
+, "doi": "10.1016/j.physletb.2004.06.049"
+, "inspire_id": "634655"
+, "title": "Neutrino Mass Limits from SDSS, 2dFGRS and WMAP"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.75
+,   "value_text": "<0.75"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.75"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 50
+,   "text": "Constrains the total mass of neutrinos from the power spectrum of fluctuations derived from the Sloan Digital Sky Survey and the 2dF galaxy redshift survey, WMAP and 27 other CMB experiments and measurements by the HST Key project."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "CROTTY 2004 "
+, "publication_name": "PR D69 123007"
+, "publication_year": 2004
+, "doi": "10.1103/PhysRevD.69.123007"
+, "inspire_id": "643979"
+, "title": "Current Cosmological Bounds on Neutrino Masses and Relativistic Relics"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 1.0
+,   "value_text": "<1.0"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<1.0"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 51
+,   "text": "Constrains the total mass of neutrinos from the power spectrum of fluctuations derived from the Sloan Digital Sky Survey, the 2dF galaxy redshift survey, WMAP and ACBAR. The limit is strengthened to 0.6 eV when measurements by the HST Key project and supernovae data are included."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "SPERGEL 2003 "
+, "publication_name": "APJS 148 175"
+, "publication_year": 2003
+, "doi": "10.1086/377226"
+, "inspire_id": "613135"
+, "title": "First Year Wilkinson Microwave Anisotropy Probe (WMAP) Observations: Determination of Cosmological Parameters"
+, "technique": "COSM"
+, "comment": "WMAP"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.7
+,   "value_text": "<0.7"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.7"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 52
+,   "text": "Constrains the fractional contribution of neutrinos to the total matter density in the Universe from WMAP data combined with other CMB measurements, the 2dfGRS data, and Lyman alpha data. The limit does not noticeably change if the Lyman alpha data are not used."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "LEWIS 2002 "
+, "publication_name": "PR D66 103511"
+, "publication_year": 2002
+, "doi": "10.1103/PhysRevD.66.103511"
+, "inspire_id": "590144"
+, "title": "Cosmological Parameters from CMB and Other Data: A Monte-Carlo Approach"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 0.9
+,   "value_text": "<0.9"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<0.9"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 53
+,   "text": "LEWIS 2002 constrains the total mass of neutrinos from the power spectrum of fluctuations derived from the CMB, HST Key project, 2dF galaxy redshift survey, supernovae type Ia, and BBN."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "WANG 2002 "
+, "publication_name": "PR D65 123001"
+, "publication_year": 2002
+, "doi": "10.1103/PhysRevD.65.123001"
+, "inspire_id": "571473"
+, "title": "Is Cosmology Consistent?"
+, "technique": "COSM"
+, "comment": "CMB"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 4.2
+,   "value_text": "<4.2"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<4.2"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 54
+,   "text": "WANG 2002 constrains the total mass of neutrinos from the power spectrum of fluctuations derived from the CMB and other cosmological data sets such as galaxy clustering and the Lyman alpha forest."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "FUKUGITA 2000 "
+, "publication_name": "PRL 84 1082"
+, "publication_year": 2000
+, "doi": "10.1103/PhysRevLett.84.1082"
+, "inspire_id": "506038"
+, "title": "Limits on Neutrino Mass from Cosmic Structure Formation"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 2.7
+,   "value_text": "<2.7"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<2.7"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 55
+,   "text": "FUKUGITA 2000 is a limit on neutrino masses from structure formation. The constraint is based on the clustering scale sigma(8) and the COBE normalization and leads to a conservative limit of 0.9 eV assuming 3 nearly degenerate neutrinos. The quoted limit is on the sum of the light neutrino masses."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "CROFT 1999 "
+, "publication_name": "PRL 83 1092"
+, "publication_year": 1999
+, "doi": "10.1103/PhysRevLett.83.1092"
+, "inspire_id": "497191"
+, "title": "Cosmological Limits on the Neutrino Mass from the Ly alpha Forest"
+, "technique": "ASTR"
+, "comment": "Ly alpha power spec"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 5.5
+,   "value_text": "<5.5"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<5.5"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+,   "footnotes":[ 
+      {  
+   "index": 56
+,   "text": "CROFT 1999 result based on the power spectrum of the Ly alpha forest. If Omega(matter)<0.5, the limit is improved to mass(nu)<2.4 (Omega(matter)/0.17 -- 1) eV."
+,   "is_changed": false
+      }  
+]}
+,
+      {  
+ "document_id": "SZALAY 1974 "
+, "publication_name": "APAH 35 8"
+, "publication_year": 1974
+, "doi": "10.1007/BF03159749"
+, "inspire_id": "1254483"
+, "title": "Limit on the Rest Masses from Big Bang Cosmology"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 180.0
+,   "value_text": "<180"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<180"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+ },
+      {  
+ "document_id": "COWSIK 1972 "
+, "publication_name": "PRL 29 669"
+, "publication_year": 1972
+, "doi": "10.1103/PhysRevLett.29.669"
+, "inspire_id": "74919"
+, "title": "An Upper Limit on the Neutrino Rest Mass"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 132.0
+,   "value_text": "<132"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<132"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+ },
+      {  
+ "document_id": "MARX 1972 "
+, "publication_name": "Nu Conf. Budapest"
+, "publication_year": 1972
+, "inspire_id": ""
+, "title": "Neutrino '72. Volume II. Europhysics conference, Balatonfuered, Hungary, June 11--17, 1972. Frenkel, A. Marks, G. (eds.)."
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 280.0
+,   "value_text": "<280"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<280"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+ },
+      {  
+ "document_id": "GERSHTEIN 1966 "
+, "publication_name": "JETPL 4 120"
+, "publication_year": 1966
+, "inspire_id": "50098"
+, "title": "Rest Mass of Muonic Neutrino and Cosmology"
+, "technique": "COSM"
+, "is_changed": false
+,   "measurement_values":[ 
+      {  
+   "column_name": "VALUE"
+,   "value": 400.0
+,   "value_text": "<400"
+,   "unit": "eV"
+,   "limit_type": "U"
+,   "used_in_average": false
+,   "used_in_fit": false
+,   "display_value_text": "<400"
+,   "display_power_of_ten": 0
+,   "display_in_percent": false
+ }
+   ]
+ }
+   ]
+}

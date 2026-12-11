@@ -1,0 +1,225 @@
+{
+  "exact_E8_ratios": {
+    "LL -> LL": {
+      "amp_photon_mu_over_e": "1",
+      "rate_photon_mu_over_e": "1",
+      "amp_all8_mumu": "1",
+      "amp_all8_ee": "2",
+      "rate_all8_mumu_over_ee": "0.25",
+      "room_share_of_e_wire": "3/5"
+    },
+    "LL -> RR": {
+      "amp_photon_mu_over_e": "1",
+      "rate_photon_mu_over_e": "1",
+      "amp_all8_mumu": "1",
+      "amp_all8_ee": "2",
+      "rate_all8_mumu_over_ee": "0.25",
+      "room_share_of_e_wire": "3/5"
+    },
+    "RR -> RR": {
+      "amp_photon_mu_over_e": "1",
+      "rate_photon_mu_over_e": "1",
+      "amp_all8_mumu": "1",
+      "amp_all8_ee": "2",
+      "rate_all8_mumu_over_ee": "0.25",
+      "room_share_of_e_wire": "2/5"
+    },
+    "RR -> LL": {
+      "amp_photon_mu_over_e": "1",
+      "rate_photon_mu_over_e": "1",
+      "amp_all8_mumu": "1",
+      "amp_all8_ee": "2",
+      "rate_all8_mumu_over_ee": "0.25",
+      "room_share_of_e_wire": "2/5"
+    }
+  },
+  "sweep_photon_only": [
+    {
+      "q0": 0.25,
+      "E_total": 0.5814760153380246,
+      "threshold_2m_mu": 0.9,
+      "above_threshold": false,
+      "wires_mode": "photon_only",
+      "P_mumu_total": 3.410493377064797e-05,
+      "P_mumu": 9.106240694707284e-07,
+      "P_ee_same_copy_sch": 0.0002255091125527203,
+      "ratio_mumu_to_ee_sch": 0.004038081029908889,
+      "mu_mean_separation": 12.0233854517606,
+      "norm_err": 2.55351295663786e-15
+    },
+    {
+      "q0": 0.38,
+      "E_total": 0.8143828278453539,
+      "threshold_2m_mu": 0.9,
+      "above_threshold": false,
+      "wires_mode": "photon_only",
+      "P_mumu_total": 6.008038001760795e-05,
+      "P_mumu": 2.1128620308787397e-05,
+      "P_ee_same_copy_sch": 5.826494491177163e-05,
+      "ratio_mumu_to_ee_sch": 0.3626300572459419,
+      "mu_mean_separation": 9.12853394001087,
+      "norm_err": 2.4424906541753444e-15
+    },
+    {
+      "q0": 0.44,
+      "E_total": 0.9265566568414949,
+      "threshold_2m_mu": 0.9,
+      "above_threshold": true,
+      "wires_mode": "photon_only",
+      "P_mumu_total": 8.663467566035531e-05,
+      "P_mumu": 3.539419533978396e-05,
+      "P_ee_same_copy_sch": 3.5552306805898254e-05,
+      "ratio_mumu_to_ee_sch": 0.9955527086617045,
+      "mu_mean_separation": 9.306837038736793,
+      "norm_err": 2.55351295663786e-15
+    },
+    {
+      "q0": 0.5,
+      "E_total": 1.0403659210666099,
+      "threshold_2m_mu": 0.9,
+      "above_threshold": true,
+      "wires_mode": "photon_only",
+      "P_mumu_total": 8.071393780278965e-05,
+      "P_mumu": 4.1974368775127116e-05,
+      "P_ee_same_copy_sch": 2.3506187852867496e-05,
+      "ratio_mumu_to_ee_sch": 1.785673161375961,
+      "mu_mean_separation": 9.79432871427382,
+      "norm_err": 2.4424906541753444e-15
+    },
+    {
+      "q0": 0.65,
+      "E_total": 1.3292613214660294,
+      "threshold_2m_mu": 0.9,
+      "above_threshold": true,
+      "wires_mode": "photon_only",
+      "P_mumu_total": 2.5713894464064613e-05,
+      "P_mumu": 2.1133614223719384e-05,
+      "P_ee_same_copy_sch": 1.0198479783867056e-05,
+      "ratio_mumu_to_ee_sch": 2.072231810191023,
+      "mu_mean_separation": 12.992236890650037,
+      "norm_err": 2.7755575615628914e-15
+    },
+    {
+      "q0": 0.85,
+      "E_total": 1.7196442830237868,
+      "threshold_2m_mu": 0.9,
+      "above_threshold": true,
+      "wires_mode": "photon_only",
+      "P_mumu_total": 8.586221537942913e-06,
+      "P_mumu": 5.858408511463656e-06,
+      "P_ee_same_copy_sch": 4.030615608698802e-06,
+      "ratio_mumu_to_ee_sch": 1.4534773543823292,
+      "mu_mean_separation": 14.78449953744652,
+      "norm_err": 2.220446049250313e-15
+    },
+    {
+      "q0": 1.15,
+      "E_total": 2.3100392804790224,
+      "threshold_2m_mu": 0.9,
+      "above_threshold": true,
+      "wires_mode": "photon_only",
+      "P_mumu_total": 2.6196970195274796e-06,
+      "P_mumu": 1.1049374785145126e-06,
+      "P_ee_same_copy_sch": 1.0557134388139743e-06,
+      "ratio_mumu_to_ee_sch": 1.0466263267007743,
+      "mu_mean_separation": 16.411169840723215,
+      "norm_err": 2.4424906541753444e-15
+    }
+  ],
+  "sweep_all8_massless": [
+    {
+      "q0": 0.38,
+      "E_total": 0.8143828278453539,
+      "threshold_2m_mu": 0.9,
+      "above_threshold": false,
+      "wires_mode": "all8_massless",
+      "P_mumu_total": 0.0001120818137896977,
+      "P_mumu": 4.021706211334326e-05,
+      "P_ee_same_copy_sch": 0.0004378042491272477,
+      "ratio_mumu_to_ee_sch": 0.0918608309387472,
+      "mu_mean_separation": 9.02845075770945,
+      "norm_err": 2.4424906541753444e-15
+    },
+    {
+      "q0": 0.65,
+      "E_total": 1.3292613214660294,
+      "threshold_2m_mu": 0.9,
+      "above_threshold": true,
+      "wires_mode": "all8_massless",
+      "P_mumu_total": 4.5751902031163545e-05,
+      "P_mumu": 3.936130462673537e-05,
+      "P_ee_same_copy_sch": 7.433601681806521e-05,
+      "ratio_mumu_to_ee_sch": 0.529505161987234,
+      "mu_mean_separation": 12.883879489273061,
+      "norm_err": 2.6645352591003757e-15
+    },
+    {
+      "q0": 1.15,
+      "E_total": 2.3100392804790224,
+      "threshold_2m_mu": 0.9,
+      "above_threshold": true,
+      "wires_mode": "all8_massless",
+      "P_mumu_total": 3.3626177863985003e-06,
+      "P_mumu": 1.997792239397615e-06,
+      "P_ee_same_copy_sch": 7.033547764652416e-06,
+      "ratio_mumu_to_ee_sch": 0.2840376302607425,
+      "mu_mean_separation": 16.40731802447739,
+      "norm_err": 2.4424906541753444e-15
+    }
+  ],
+  "sweep_all8_A3massive": [
+    {
+      "q0": 0.38,
+      "E_total": 0.8143828278453539,
+      "threshold_2m_mu": 0.9,
+      "above_threshold": false,
+      "wires_mode": "all8_A3massive",
+      "P_mumu_total": 0.0001358834016814361,
+      "P_mumu": 5.22764879365911e-05,
+      "P_ee_same_copy_sch": 0.0013893690744494886,
+      "ratio_mumu_to_ee_sch": 0.0376260627200909,
+      "mu_mean_separation": 9.049407955775868,
+      "norm_err": 2.4424906541753444e-15
+    },
+    {
+      "q0": 0.65,
+      "E_total": 1.3292613214660294,
+      "threshold_2m_mu": 0.9,
+      "above_threshold": true,
+      "wires_mode": "all8_A3massive",
+      "P_mumu_total": 5.665194265644701e-05,
+      "P_mumu": 4.826646517198559e-05,
+      "P_ee_same_copy_sch": 0.00010924842794295814,
+      "ratio_mumu_to_ee_sch": 0.4418046655754804,
+      "mu_mean_separation": 12.84363585560411,
+      "norm_err": 2.6645352591003757e-15
+    },
+    {
+      "q0": 1.15,
+      "E_total": 2.3100392804790224,
+      "threshold_2m_mu": 0.9,
+      "above_threshold": true,
+      "wires_mode": "all8_A3massive",
+      "P_mumu_total": 4.4756754726565735e-06,
+      "P_mumu": 2.2177274641907023e-06,
+      "P_ee_same_copy_sch": 1.0096308290045445e-05,
+      "ratio_mumu_to_ee_sch": 0.21965726486158238,
+      "mu_mean_separation": 16.41745506697431,
+      "norm_err": 2.3314683517128287e-15
+    }
+  ],
+  "direct_2gamma_comparison_q0.85_g0.12": {
+    "g": 0.12,
+    "P_2gamma": 0.00013293241490313257,
+    "P_2gamma_over_g4": 0.6410706737226688,
+    "F1_end": 2.5566896847970264e-05,
+    "F3_end": 0.923902144834235,
+    "opp_chirality_frac": 0.9848307842459142,
+    "pos_energy_opp_moving_frac": 0.492415392122957,
+    "photon_energy_target_omega_e": 0.8598221415118934,
+    "photon_q_peak": 0.7853981633974483,
+    "photon_q_mean": 0.855392567623442,
+    "rel_separation_speed_sites_per_step": 1.936000211812852,
+    "norm_err": 2.1094237467877974e-15
+  }
+}

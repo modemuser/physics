@@ -1,0 +1,208 @@
+{
+ "gf2_rank": 232,
+ "gf2_free": 8,
+ "n_equations": 6840,
+ "lift_cube_is_identity_on_roots": true,
+ "lift_cube_sign_counts": {
+  "0": 240
+ },
+ "phi4_lift_equation_violations": 0,
+ "eta_even_in_a": true,
+ "Q_cubed_identity": true,
+ "Q_signs_on_copy4": [
+  1
+ ],
+ "vacuum_orbits": 2,
+ "invariant_vacuum_A=1,B=0": {
+  "antisym": true,
+  "covariant_QYQT=Y": true,
+  "singular_values_counts": {
+   "1.732051": 16,
+   "0.0": 48
+  },
+  "n_nonzero_member_blocks": 8,
+  "blocks_circulant": true,
+  "first_rows_(y0,y1,y2)_distinct": [
+   [
+    0.0,
+    -1.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0,
+    -1.0
+   ]
+  ],
+  "fourier_moduli_of_blocks": [
+   [
+    0.0,
+    1.732051,
+    1.732051
+   ]
+  ]
+ },
+ "invariant_vacuum_A=0,B=1": {
+  "antisym": true,
+  "covariant_QYQT=Y": true,
+  "singular_values_counts": {
+   "1.732051": 16,
+   "0.0": 48
+  },
+  "n_nonzero_member_blocks": 8,
+  "blocks_circulant": true,
+  "first_rows_(y0,y1,y2)_distinct": [
+   [
+    0.0,
+    -1.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0,
+    -1.0
+   ]
+  ],
+  "fourier_moduli_of_blocks": [
+   [
+    0.0,
+    1.732051,
+    1.732051
+   ]
+  ]
+ },
+ "invariant_vacuum_A=1,B=1": {
+  "antisym": true,
+  "covariant_QYQT=Y": true,
+  "singular_values_counts": {
+   "1.732051": 32,
+   "0.0": 32
+  },
+  "n_nonzero_member_blocks": 16,
+  "blocks_circulant": true,
+  "first_rows_(y0,y1,y2)_distinct": [
+   [
+    0.0,
+    -1.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0,
+    -1.0
+   ]
+  ],
+  "fourier_moduli_of_blocks": [
+   [
+    0.0,
+    1.732051,
+    1.732051
+   ]
+  ]
+ },
+ "invariant_vacuum_A=1,B=-1": {
+  "antisym": true,
+  "covariant_QYQT=Y": true,
+  "singular_values_counts": {
+   "1.732051": 32,
+   "0.0": 32
+  },
+  "n_nonzero_member_blocks": 16,
+  "blocks_circulant": true,
+  "first_rows_(y0,y1,y2)_distinct": [
+   [
+    0.0,
+    -1.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0,
+    -1.0
+   ]
+  ],
+  "fourier_moduli_of_blocks": [
+   [
+    0.0,
+    1.732051,
+    1.732051
+   ]
+  ]
+ },
+ "invariant_vacuum_A=1,B=0.5": {
+  "antisym": true,
+  "covariant_QYQT=Y": true,
+  "singular_values_counts": {
+   "1.732051": 16,
+   "0.866025": 16,
+   "0.0": 32
+  },
+  "n_nonzero_member_blocks": 16,
+  "blocks_circulant": true,
+  "first_rows_(y0,y1,y2)_distinct": [
+   [
+    0.0,
+    -1.0,
+    1.0
+   ],
+   [
+    0.0,
+    -0.5,
+    0.5
+   ],
+   [
+    0.0,
+    0.5,
+    -0.5
+   ],
+   [
+    0.0,
+    1.0,
+    -1.0
+   ]
+  ],
+  "fourier_moduli_of_blocks": [
+   [
+    0.0,
+    0.866025,
+    0.866025
+   ],
+   [
+    0.0,
+    1.732051,
+    1.732051
+   ]
+  ]
+ },
+ "single_root_vacuum": {
+  "antisym": true,
+  "covariant": false,
+  "sv": {
+   "1.0": 16,
+   "0.0": 48
+  }
+ },
+ "same_copy_couplings_through_any_of_the_60": 0,
+ "member_pairs_in_vacuum_A": [
+  "dL-dc:18",
+  "dc-dL:18",
+  "eL-ec:6",
+  "ec-eL:6"
+ ],
+ "node6_minus2_vacuum_(copy4_star)": {
+  "antisym": true,
+  "covariant": true,
+  "sv": {
+   "1.732051": 16,
+   "0.0": 48
+  }
+ },
+ "three_plus_one_vacuum_c=1,d=0.7": {
+  "covariant": true,
+  "sv": {
+   "1.732051": 16,
+   "1.212436": 16,
+   "0.0": 32
+  }
+ }
+}

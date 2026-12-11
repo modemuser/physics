@@ -1,0 +1,171 @@
+OK   0 five places, 10 + 10 nucleon roots, one changer, 20 movers, six joiners, two eights
+OK   0 Y = <x, s5>/6, T3 = <x, c>/2, Q = <x, qdir> on all 240 (tick labels); |qdir|^2 = 4/3
+
+== 1. quark roots, antiquark roots, and their sums
+   quarks (colour 3; name, Q, T3, Y, number of ring places in the name): count {('dL', '-1/3', '-1/2', '1/6', 1): 15, ('uR', '2/3', '0', '2/3', 1): 15, ('dR', '-1/3', '0', '-1/3', 2): 30, ('uL', '2/3', '1/2', '1/6', 1): 15}
+OK   1 quark roots: 75 = 15 u_L + 15 d_L (one ring place each) + 15 u_R (one place) + 30 d_R (a pair of places), three colours each; antiquarks their 75 opposites; 12 X and 6 gluons the other coloured roots
+OK   1 u_L(k, a) - d_L(k, a) = the changer for every ring place k and colour a (15 of 15)
+   75 x 75 sums q + qbar': {'zero (Cartan h_q)': 75, 'colourless root': 1110, 'coloured root (gluon)': 150, 'not a root': 4290}
+OK   1 the colourless sums that are roots are ALL 72 colourless roots (the E6 beside colour): 10 places and opposites, 20 movers, +-changer, 10 + 10 + 10 + 10 proton, neutron, electron, neutrino roots | {'e': 10, 'mover': 20, 'n': 10, 'c': 2, 'p': 10, 'place': 10, 'nu': 10}
+OK   1 by handedness: sums of two of one hand (L with L~, R with R~) are exactly run 2176's 32 joining roots (10 places and opposites, 20 movers, +-changer); sums of unlike hands exactly the 40 doublet roots (proton, neutron, electron, neutrino roots); no root is both
+   colourless sums by (quark, antiquark, what the sum is): ways
+     dL    + dL~   -> mover      60
+     dL    + dR~   -> n          90
+     dL    + uL~   -> c          15
+     dL    + uR~   -> e          60
+     dR    + dL~   -> nu         90
+     dR    + dR~   -> mover     180
+     dR    + uL~   -> e          90
+     dR    + uR~   -> place      60
+     uL    + dL~   -> c          15
+     uL    + dR~   -> p          90
+     uL    + uL~   -> mover      60
+     uL    + uR~   -> nu         60
+     uR    + dL~   -> p          60
+     uR    + dR~   -> place      60
+     uR    + uL~   -> n          60
+     uR    + uR~   -> mover      60
+   one root of each kind: ways it is a sum, and (Q, T3, Y, A, N - Z):
+     place h0 (e^c)   place0     ways 12 {('uR', 'dR~'): 12} | Q 1 T3 0 Y 1 A 2 N-Z 0
+     -place           -place0    ways 12 {('dR', 'uR~'): 12} | Q -1 T3 0 Y -1 A -2 N-Z 0
+     changer (W+)     c          ways 15 {('uL', 'dL~'): 15} | Q 1 T3 1 Y 0 A 0 N-Z -2
+     -changer (W-)    -c         ways 15 {('dL', 'uL~'): 15} | Q -1 T3 -1 Y 0 A 0 N-Z 2
+     mover            mover4>0   ways 18 {('dL', 'dL~'): 3, ('uR', 'uR~'): 3, ('dR', 'dR~'): 9, ('uL', 'uL~'): 3} | Q 0 T3 0 Y 0 A 0 N-Z 0
+     proton root      p34        ways 15 {('uR', 'dL~'): 6, ('uL', 'dR~'): 9} | Q 1 T3 1/2 Y 1/2 A 1 N-Z -1
+     neutron root     n34        ways 15 {('dL', 'dR~'): 9, ('uR', 'uL~'): 6} | Q 0 T3 -1/2 Y 1/2 A 1 N-Z 1
+     electron root    e34        ways 15 {('dL', 'uR~'): 6, ('dR', 'uL~'): 9} | Q -1 T3 -1/2 Y -1/2 A -1 N-Z 1
+     neutrino root    nu34       ways 15 {('dR', 'dL~'): 9, ('uL', 'uR~'): 6} | Q 0 T3 1/2 Y -1/2 A -1 N-Z -1
+OK   1 every root of a kind is a sum in the same number of ways: place 12, mover 18, changer 15, doublet root 15 (predicted 9, 18, 15, 9: two of four wrong) | {('e', 15): 10, ('mover', 18): 20, ('n', 15): 10, ('c', 15): 2, ('p', 15): 10, ('place', 12): 10, ('nu', 15): 10}
+   colourless roots of charge +1 (the textbook pi+ = u dbar has Q = 1, colourless): (kind, T3, Y): count {('place', '0', '1'): 5, ('p', '1/2', '1/2'): 10, ('c', '1', '0'): 1}
+   of charge 0: {('n', '-1/2', '1/2'): 10, ('mover', '0', '0'): 20, ('nu', '1/2', '-1/2'): 10}
+OK   1 left with left: q_L(place i) + qbar_L(place j), one colour: same kind, i != j -> the mover between places i and j (u and d give the SAME mover); u with dbar at ONE place -> the changer; u with dbar at two places (changer + mover) -> not a root
+   right with right, u_R(k) + dbar_R({i,j}), one colour (what, k against the pair, the place is the OTHER one of the pair): {('root place', 'k in pair', True): 60, ('no root', 'k outside pair', None): 90}
+OK   1 u_R(k) + dbar_R({k, j}) = the place h_j (Q = +1, Y = 1, T3 = 0); with k outside the pair: no root | {('root place', 'k in pair', True): 60, ('no root', 'k outside pair', None): 90}
+   unlike hands (q, qbar, sum, its slot against the ring places in the two names, number of places named): ways
+      ('dL', 'dR~', 'n', 'places of the pair: slot disjoint', 3) 90
+      ('dL', 'uR~', 'e', 'places of the pair: slot = the two', 2) 60
+      ('dR', 'dL~', 'nu', 'places of the pair: slot disjoint', 3) 90
+      ('dR', 'uL~', 'e', 'places of the pair: slot disjoint', 3) 90
+      ('uL', 'dR~', 'p', 'places of the pair: slot disjoint', 3) 90
+      ('uL', 'uR~', 'nu', 'places of the pair: slot = the two', 2) 60
+      ('uR', 'dL~', 'p', 'places of the pair: slot = the two', 2) 60
+      ('uR', 'uL~', 'n', 'places of the pair: slot = the two', 2) 60
+OK   1 pi0 = u ubar - d dbar: the sums that vanish are q + (-q) only (75), i.e. the Cartan element h_q; h_uL - h_dL (one place, one colour) = h_c: the changer's own Cartan direction (T3), the same for all 15
+OK   1 summed over the three colours at ring place k: (h_u - h_d) = 3 h_c (colourless, pure T3: the pi0 shape), and (h_u + h_d) = 6 h_k - s5 (colourless: 1/5 of s5 (Y) and 6 P_k, the place's own direction: the eta/omega shape); between two places the difference is 6 (h_k - h_l) = 6 h_mover
+OK   1 the count behind pi0 -> two photons in the textbook (from memory: the triangle's weight is the sum over colours of 2 T3 Q^2 on u_L, d_L): 3 (4/9 - 1/9) = 1 at every ring place, on the tick's labels; and <h_c, Qdir> = 1: the pi0 direction is not at right angles to the photon's
+OK   1 pi+ -> l+ nu by charges: the changer (= u_L + dbar_L) is in ten closed threes c = p_S + (-n_S), one a slot S: a charged anti-doublet root (positron type) and a neutrino root of the same pair of ring places (CRY-1886's ten W vertices)
+   ring place = generation in the tick's frame (CRY-975): a mover i>j is q_L(i) + qbar_L(j): the textbook's shape d sbar (K0), or its right-handed twin; NOT u ubar - d dbar.
+   the 20 movers as sums, by type (total ways): {('dL', 'dL~'): 60, ('uR', 'uR~'): 60, ('dR', 'dR~'): 180, ('uL', 'uL~'): 60} | per mover: {('dL', 'dL~'): 3, ('uR', 'uR~'): 3, ('dR', 'dR~'): 9, ('uL', 'uL~'): 3}
+   the changer as sums: {('uL', 'dL~'): 15} | a place: {('uR', 'dR~'): 12}
+
+== 2. E8 with its levels (affine E8): [e_(a + m delta), e_(-a + m' delta)]
+OK   2 the sign: eps(a, b) eps(b, a) = (-1)^<a,b> and eps(a, a) = -1 on all pairs of roots
+OK   2 Jacobi's identity for [x t^m, y t^n] = [x, y] t^(m+n) + m delta_(m+n,0) (x, y) K, with the central term, on 89520 triples (30000 random; 60 roots with their opposites against all 248 at four sets of levels)
+OK   2a [e_a t^m, e_-a t^m'] = -(h_a t^(m+m') + m delta_(m+m',0) K) for all 240 roots and seven pairs of levels (h_a = the root a as a Cartan element; the overall sign is the convention (e_a, e_-a) = -1): a root meeting its opposite gives its own Cartan direction on level m + m', nothing else
+OK   2a the level is kept by the day: a root climbs -f(a) levels a day and its opposite +f(a) (core.tick.level_after_a_day), so m + m' is the same every day
+OK   2b [Q t^k, e_b t^n] = Q(b) e_b t^(n+k) for all 240 roots: the direction of Q on a level acts on a root by its electric charge and on nothing else
+OK   2b h_a = (3/4) Q(a) Qdir + (a part perpendicular to Qdir), |h_a|^2 = 2: the share of h_a along Q is 3 Q(a)^2 / 8; it is not 0 exactly for the electrically charged roots
+   coefficient of Qdir in h_a (= 3Q/4) and share of |h_a|^2 along Q (= 3Q^2/8), by kind:
+     -c        Q    -1  coefficient  -3/4  share   3/8   (1 roots)
+     -joiner   Q  -1/3  coefficient  -1/4  share  1/24   (3 roots)
+     -joiner   Q  -4/3  coefficient    -1  share   2/3   (3 roots)
+     -place    Q    -1  coefficient  -3/4  share   3/8   (5 roots)
+     c         Q     1  coefficient   3/4  share   3/8   (1 roots)
+     dL        Q  -1/3  coefficient  -1/4  share  1/24   (15 roots)
+     dL~       Q   1/3  coefficient   1/4  share  1/24   (15 roots)
+     dR        Q  -1/3  coefficient  -1/4  share  1/24   (30 roots)
+     dR~       Q   1/3  coefficient   1/4  share  1/24   (30 roots)
+     e         Q    -1  coefficient  -3/4  share   3/8   (10 roots)
+     gluon     Q     0  coefficient     0  share     0   (6 roots)
+     joiner    Q   1/3  coefficient   1/4  share  1/24   (3 roots)
+     joiner    Q   4/3  coefficient     1  share   2/3   (3 roots)
+     mover     Q     0  coefficient     0  share     0   (20 roots)
+     n         Q     0  coefficient     0  share     0   (10 roots)
+     nu        Q     0  coefficient     0  share     0   (10 roots)
+     p         Q     1  coefficient   3/4  share   3/8   (10 roots)
+     place     Q     1  coefficient   3/4  share   3/8   (5 roots)
+     uL        Q   2/3  coefficient   1/2  share   1/6   (15 roots)
+     uL~       Q  -2/3  coefficient  -1/2  share   1/6   (15 roots)
+     uR        Q   2/3  coefficient   1/2  share   1/6   (15 roots)
+     uR~       Q  -2/3  coefficient  -1/2  share   1/6   (15 roots)
+   electrically charged roots: 194 of 240; neutral: 46 (20 movers, 10 + 10 neutron and neutrino roots, 6 gluons, and the neutral coloured: {})
+
+   2c. the eight Cartan directions in the tick's labels
+OK   2c the eight are four blocks at right angles: Y (along s5, |s5|^2 = 30), T3 (along c), four of the places' sl(5) (P_k = h_k - s5/5, sum P_k = 0), two of colour (the added three's sl(3)); rank 8 | Gram of P_k: <P_i, P_k> = delta_ik - 1/5: True
+OK   2c photon = s5/6 + c/2 (charge Q = Y + T3, squared length 4/3); the Z-type direction = s5 - 5c at right angles to it in the plane of Y and T3: charge <x, s5 - 5c> = 6Y - 10 T3 = -16 (T3 - (3/8) Q), squared length 80: the textbook's Z at sin^2 = 3/8
+   how |h_a|^2 = 2 of a root divides over (Y, T3, places' four, colour's two) = (6Y^2/5, 2 T3^2, ., .):
+     place  {('6/5', '0', '4/5', '0', '2'): 10}
+     mover  {('0', '0', '2', '0', '2'): 20}
+     c      {('0', '2', '0', '0', '2'): 2}
+     p      {('3/10', '1/2', '6/5', '0', '2'): 10}
+     n      {('3/10', '1/2', '6/5', '0', '2'): 10}
+     e      {('3/10', '1/2', '6/5', '0', '2'): 10}
+     nu     {('3/10', '1/2', '6/5', '0', '2'): 10}
+     uL     {('1/30', '1/2', '4/5', '2/3', '2'): 15}
+     dL     {('1/30', '1/2', '4/5', '2/3', '2'): 15}
+     uR     {('8/15', '0', '4/5', '2/3', '2'): 15}
+     dR     {('2/15', '0', '6/5', '2/3', '2'): 30}
+     gluon  {('0', '0', '0', '2', '2'): 6}
+     X      {('5/6', '1/2', '0', '2/3', '2'): 12}
+OK   2c the four parts add to 2 for every root; a mover lies wholly in the places' four; the changer wholly in T3; a gluon wholly in colour; a place is 6/5 Y + 4/5 places
+   charges under the five P_k (sorted; they add to 0):
+     place  {('-1/5', '-1/5', '-1/5', '-1/5', '4/5'): 5, ('-4/5', '1/5', '1/5', '1/5', '1/5'): 5}
+     mover  {('-1', '0', '0', '0', '1'): 20}
+     c      {('0', '0', '0', '0', '0'): 2}
+     p      {('-3/5', '-3/5', '2/5', '2/5', '2/5'): 10}
+     n      {('-3/5', '-3/5', '2/5', '2/5', '2/5'): 10}
+     e      {('-2/5', '-2/5', '-2/5', '3/5', '3/5'): 10}
+     nu     {('-2/5', '-2/5', '-2/5', '3/5', '3/5'): 10}
+     uL     {('-1/5', '-1/5', '-1/5', '-1/5', '4/5'): 15}
+     dL     {('-1/5', '-1/5', '-1/5', '-1/5', '4/5'): 15}
+     uR     {('-4/5', '1/5', '1/5', '1/5', '1/5'): 15}
+     dR     {('-3/5', '-3/5', '2/5', '2/5', '2/5'): 30}
+     gluon  {('0', '0', '0', '0', '0'): 6}
+     X      {('0', '0', '0', '0', '0'): 12}
+OK   2c under P_k: a mover i>j has +1 at one place, -1 at the other, 0 else; a nucleon root 2/5 at the three places outside its slot and -3/5 at the two of its slot (so P_k reads the slot); a place 4/5 at itself and -1/5 else; the changer, the gluons and X: 0
+   the mover mover4>0 meeting its opposite sheds h_m = P_i - P_j; the roots it sees (kind, charge <r, m>): {('dL', 1): 3, ('dR~', 1): 9, ('n', 1): 3, ('uR', 1): 3, ('uL~', 1): 3, ('dR', 1): 9, ('place', 1): 2, ('mover', 2): 1, ('e', 1): 3, ('mover', 1): 6, ('uL', 1): 3, ('p', 1): 3, ('uR~', 1): 3, ('dL~', 1): 3, ('dL', -1): 3, ('dR~', -1): 9, ('n', -1): 3, ('uR', -1): 3, ('uL~', -1): 3, ('dR', -1): 9, ('place', -1): 2, ('nu', 1): 3, ('e', -1): 3, ('mover', -1): 6, ('uL', -1): 3, ('p', -1): 3, ('uR~', -1): 3, ('dL~', -1): 3, ('nu', -1): 3, ('mover', -2): 1}
+OK   2c h_m of a mover i>j: charge on a nucleon root = +1 if j is in its slot and i is not, -1 the other way round, 0 else (6 + 6 of the 20; the same for proton and neutron roots): it reads exactly the slot change the mover makes; on places +1 at i, -1 at j; on the changer 0; electric charge, A and N - Z it does not see
+   the photon direction sees (kind: roots): {'dL': 15, 'dR~': 30, 'uR': 15, 'X': 12, 'uL~': 15, 'dR': 30, 'place': 10, 'e': 10, 'c': 2, 'uL': 15, 'p': 10, 'uR~': 15, 'dL~': 15}
+
+   2d. the imaginary root at E12
+OK   2d delta = a_9 + theta is null and has product 0 with all eight simple roots of E8; m delta = -m n_1: a whole multiple of ONE link; <n_i, n_j> = -1, <n_i, n_i> = 0
+OK   2d the other three links are images of -delta under the turn of the links s_10 s_11 s_12 (order 4, a Weyl element of E12 fixing E8): each link is an imaginary root of E12, null, and carries eight directions as delta does (the multiplicity 8 of a null root, CRY-288, is the same on a Weyl orbit) | [1, 2, 3, 4]
+   so the Cartan direction h on level k is the vector k delta = -k n_1 of E12 for EVERY h: the eight directions sit on the same null vector; the direction is E8's own label (a polarisation in E8), E12 does not see it.
+   a real root a + m delta has complement part m delta (its E8 part is a); CRY-1613's light is f n_i with f a day sum: the same line, the vector c n_1.
+   run 2172's pairs of movers whose frames (turn of four) differ on one link: 20 ordered; (product, difference of frames, m - m' a root?): {(-1, (0, 0, 0, 4), 'no root'): 4, (-1, (0, 4, 0, 0), 'no root'): 4, (-1, (0, -4, 0, 0), 'no root'): 4, (-1, (0, 0, 4, 0), 'no root'): 2, (-1, (0, 0, -4, 0), 'no root'): 2, (-1, (0, 0, 0, -4), 'no root'): 4}
+OK   2d the ten pairs of run 2172 are not a mover with its opposite (product -1, not -2; m - m' is not a root): they are not the pairs that shed a Cartan direction; and for no root is frame(a) - frame(-a) = 2 frame(a) on one link
+   m - m' of those pairs under the P_k: {('-1', '-1', '0', '0', '2'): 10, ('-2', '0', '0', '1', '1'): 10} | squared length {6}
+
+== 3. charged carriers (roots) and neutral carriers (Cartan directions on delta)
+   kind        count  Q      Z=6Y-10T3   P_k                               colour   sheds on meeting its opposite (shares of |h|^2 = 2: Y, T3, places, colour)
+   place          5   1      6          ['-1/5', '-1/5', '-1/5', '-1/5', '4/5'] 1       ('6/5', '0', '4/5', '0')
+   mover         20   0      0          ['-1', '0', '0', '0', '1']         1       ('0', '0', '2', '0')
+   changer        1   1      -10        ['0', '0', '0', '0', '0']          1       ('0', '2', '0', '0')
+   proton rt     10   1      -2         ['-3/5', '-3/5', '2/5', '2/5', '2/5'] 1       ('3/10', '1/2', '6/5', '0')
+   neutron rt    10   0      8          ['-3/5', '-3/5', '2/5', '2/5', '2/5'] 1       ('3/10', '1/2', '6/5', '0')
+   electron rt   10   -1     2          ['-2/5', '-2/5', '-2/5', '3/5', '3/5'] 1       ('3/10', '1/2', '6/5', '0')
+   neutrino rt   10   0      -8         ['-2/5', '-2/5', '-2/5', '3/5', '3/5'] 1       ('3/10', '1/2', '6/5', '0')
+   u_L           15   2/3    -4         ['-1/5', '-1/5', '-1/5', '-1/5', '4/5'] 3       ('1/30', '1/2', '4/5', '2/3')
+   d_L           15   -1/3   6          ['-1/5', '-1/5', '-1/5', '-1/5', '4/5'] 3       ('1/30', '1/2', '4/5', '2/3')
+   gluon          6   0      0          ['0', '0', '0', '0', '0']          8       ('0', '0', '0', '2')
+   X (joiner)     6   1/3    10         ['0', '0', '0', '0', '0']          3b      ('5/6', '1/2', '0', '2/3')
+   photon Q        sees 194 roots: {'dL': 15, 'dR~': 30, 'uR': 15, 'X': 12, 'uL~': 15, 'dR': 30, 'place': 10, 'e': 10, 'c': 2, 'uL': 15, 'p': 10, 'uR~': 15, 'dL~': 15}
+   Z               sees 208 roots: {'dL': 15, 'dR~': 30, 'n': 10, 'uR': 15, 'X': 6, 'uL~': 15, 'dR': 30, 'place': 10, 'e': 10, 'c': 2, 'uL': 15, 'p': 10, 'uR~': 15, 'dL~': 15, 'nu': 10}
+   P_0             sees 208 roots: {'dL': 15, 'dR~': 30, 'n': 10, 'uR': 15, 'uL~': 15, 'dR': 30, 'place': 10, 'mover': 8, 'e': 10, 'uL': 15, 'p': 10, 'uR~': 15, 'dL~': 15, 'nu': 10}
+   h_mover         sees 114 roots: {'dL': 6, 'dR~': 18, 'n': 6, 'uR': 6, 'uL~': 6, 'dR': 18, 'place': 4, 'mover': 14, 'e': 6, 'uL': 6, 'p': 6, 'uR~': 6, 'dL~': 6, 'nu': 6}
+   h_changer (T3)  sees 114 roots: {'dL': 15, 'n': 10, 'X': 12, 'uL~': 15, 'e': 10, 'c': 2, 'uL': 15, 'p': 10, 'dL~': 15, 'nu': 10}
+   Y               sees 212 roots: {'dL': 15, 'dR~': 30, 'n': 10, 'uR': 15, 'X': 12, 'uL~': 15, 'dR': 30, 'place': 10, 'e': 10, 'uL': 15, 'p': 10, 'uR~': 15, 'dL~': 15, 'nu': 10}
+OK   3 the joining roots: a mover is charged under the places' four ONLY (Q = Z = 0, no colour); the changer under T3 only (Q = 1, Z = -10); a place under Y and the places' four (Q = 1, Z = 6)
+OK   3 neutron and neutrino roots: Q = 0 but Z = +-8 and P_k charges: they shed no Q on meeting their opposite, but Z and the places' directions; the only roots that shed places' directions ALONE are the 20 movers
+
+== 4. GUIDE (marked): m^2 = T^2 - sum f_i^2 of the frames at E12 (turn of four, standard order), candidates for the pion against the nucleon roots
+   changer       (T, m^2): count {(-4, 8): 1}
+   place         (T, m^2): count {(-24, 432): 2, (-18, 238): 2, (-16, 184): 1}
+   proton root   (T, m^2): count {(-18, 238): 2, (-16, 188): 1, (-12, 108): 2, (-10, 70): 4, (-4, 4): 1}
+   neutron root  (T, m^2): count {(-14, 142): 2, (-12, 108): 1, (-8, 44): 2, (-6, 22): 4, (0, -12): 1}
+   mover         (T, m^2): count {(-8, 40): 2, (-6, 22): 4, (-2, -2): 2, (0, -8): 2, (0, 0): 2, (2, -2): 2, (6, 22): 4, (8, 40): 2}
+   frames: changer (0, -2, 0, -2) | places [(-6, -5, -4, -3), (-6, -4, -2, -4), (-6, -3, -4, -5), (-6, -6, -6, -6), (-6, -6, -6, -6)] | mean m^2: proton roots 582/5 neutron roots 278/5 places 1524/5
+   m^2(changer) / m^2(proton root) over the ten slots: ['2', '2/27', '2/47', '4/119', '4/35'] | a Cartan direction has weight 0: all day sums 0, the zero frame, m^2 = 0.
+   textbook, from memory (no pion mass is in the repo's PDG files, sims/run1833/pdg/ holds S004 and S035 only): m_pi+ = 139.570 MeV, m_pi0 = 134.977 MeV, m_p = 938.272 MeV: m_pi/m_N = 0.1488, (m_pi/m_N)^2 = 0.0221, m_pi0/m_pi+ = 0.9671.
+
+29 checks, 0 failed: []

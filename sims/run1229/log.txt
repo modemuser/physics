@@ -1,0 +1,18 @@
+eight links, box 56: 43904 places; one tick is 1053696 events of two in, two out (24 a place) and 351232 single turns
+
+eight links, rounds and turns at the place
+   wave after 16 ticks: roundness plain rule 0.6074, graph 0.6074;  largest difference of any amount on any link 9.7e-15
+   fall, 60 ticks: fell by 4.151629 (plain rule), 4.151629 (graph);  largest difference 3.3e-14
+   lone body with its own field, 60 ticks: moved 0.000420 (plain rule), 0.000420 (graph);  difference at the end 3.4e-14
+
+eight links, travel in thirds through the points between
+   wave after 16 ticks: roundness plain rule 0.6074, graph 0.6074;  largest difference of any amount on any link 9.7e-15
+   fall, 60 ticks: fell by 4.151629 (plain rule), 4.151629 (graph);  largest difference 3.3e-14
+   lone body with its own field, 60 ticks: moved 0.000420 (plain rule), 0.000420 (graph);  difference at the end 3.4e-14
+   in thirds: after the first and second third all of it is between places: share on places after the second third 0.0e+00; share off the places after the third third 0.0e+00
+
+four links (diamond), rounds and turns at the place
+   wave after 16 ticks: roundness plain rule 0.6081, graph 0.6081;  largest difference of any amount on any link 6.4e-15
+   fall, 60 ticks: fell by 4.160479 (plain rule), 4.160479 (graph);  largest difference 2.3e-14
+   lone body with its own field, 60 ticks: moved 0.000420 (plain rule), 0.000420 (graph);  difference at the end 2.3e-14
+done

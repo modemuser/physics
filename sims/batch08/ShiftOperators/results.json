@@ -1,0 +1,60 @@
+{
+  "cocycle_triples_simple": 10000,
+  "cocycle_triples_split": 10000,
+  "coboundary_pairs": 5000,
+  "GL_order": 32,
+  "GL_element_orders": {
+    "1": 1,
+    "2": 11,
+    "4": 20
+  },
+  "GL_isomorphism_type": "D_8 o Q_8 (type -)",
+  "U8_algebra_dim": 16,
+  "walk_algebra_dim": 16,
+  "walk_AB_Rev_algebra_dim": 16,
+  "C_forward_complex_dim": 4,
+  "C1_C2_anticomm_norm": 0.353553,
+  "frobenius_schur_4d": -1,
+  "A_k_shifts": {
+    "n_1": {
+      "norm": 0.707107,
+      "rank": 2,
+      "non_proj_err": 0.559
+    },
+    "-n_4": {
+      "norm": 0.707107,
+      "rank": 2,
+      "non_proj_err": 0.559
+    },
+    "-n_3": {
+      "norm": 0.707107,
+      "rank": 2,
+      "non_proj_err": 0.559
+    },
+    "n_2": {
+      "norm": 0.707107,
+      "rank": 2,
+      "non_proj_err": 0.559
+    },
+    "-n_2": {
+      "norm": 0.707107,
+      "rank": 2,
+      "non_proj_err": 0.559
+    },
+    "n_3": {
+      "norm": 0.707107,
+      "rank": 2,
+      "non_proj_err": 0.559
+    },
+    "n_4": {
+      "norm": 0.707107,
+      "rank": 2,
+      "non_proj_err": 0.559
+    },
+    "-n_1": {
+      "norm": 0.707107,
+      "rank": 2,
+      "non_proj_err": 0.559
+    }
+  }
+}

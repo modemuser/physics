@@ -1,0 +1,29 @@
+STATIC m 0.02 [(1.0, '6.80e-27', '4.23e-27', '6.17e-28'), (0.2, '8.81e-27', '1.31e-03', '1.31e-03'), (0.0, '1.43e-25', '6.85e-03', '6.85e-03')]
+STATIC m 0.3 [(1.0, '2.77e-27', '1.62e-27', '4.68e-28'), (0.2, '4.28e-27', '4.97e-12', '4.97e-12'), (0.0, '1.48e-25', '8.38e-12', '8.38e-12')]
+m=0.02 kappa=0.05 B=120 tfill=96 | at fill: n_inst=0.0643 Q50=0.0077 | +50: floor n_inst=0.0673 Q50net=0.00329 Q70net=0.00259 E50net=0.00008; zero n_inst=0.5243 Q50net=0.00182; control n_inst=0.1679 Q50net=0.00223 Q70net=0.00216
+   fermi fit wide: T=0.0292 (kappa/2pi=0.0080) relres=0.000
+   fermi fit low: T=0.0144 (kappa/2pi=0.0080) relres=0.000   [t=31s]
+m=0.3 kappa=0.05 B=120 tfill=96 | at fill: n_inst=0.0010 Q50=0.0000 | +50: floor n_inst=0.0011 Q50net=0.00000 Q70net=0.00000 E50net=0.00000; zero n_inst=0.1897 Q50net=0.00000; control n_inst=0.0112 Q50net=0.00000 Q70net=0.00000
+   fermi fit wide: T=0.2032 (kappa/2pi=0.0080) relres=0.067
+   fermi fit low: T=0.3790 (kappa/2pi=0.0080) relres=0.210   [t=59s]
+m=0.02 kappa=0.1 B=120 tfill=48 | at fill: n_inst=0.0919 Q50=0.0061 | +50: floor n_inst=0.0996 Q50net=0.00662 Q70net=0.00539 E50net=0.00022; zero n_inst=0.5664 Q50net=0.00521; control n_inst=0.3402 Q50net=0.00526 Q70net=0.00485
+   fermi fit wide: T=0.0303 (kappa/2pi=0.0159) relres=0.000
+   fermi fit low: T=0.0222 (kappa/2pi=0.0159) relres=0.000   [t=78s]
+m=0.02 kappa=0.03 B=120 tfill=160 | at fill: n_inst=0.0357 Q50=0.0054 | +40: floor n_inst=0.0368 Q50net=0.00005 Q70net=-0.00007 E50net=0.00001; zero n_inst=0.4750 Q50net=-0.00149; control n_inst=0.0701 Q50net=-0.00062 Q70net=-0.00034
+   fermi fit wide: T=0.0050 (kappa/2pi=0.0048) relres=0.133
+   fermi fit low: T=0.0050 (kappa/2pi=0.0048) relres=0.287   [t=103s]
+m=0.02 kappa=0.05 B=30 tfill=68 | at fill: n_inst=0.0304 Q50=0.0055 | +50: floor n_inst=0.0313 Q50net=0.00413 Q70net=0.00307 E50net=0.00010; zero n_inst=0.5326 Q50net=0.00210; control n_inst=0.1065 Q50net=0.00260 Q70net=0.00243
+   fermi fit wide: T=0.0273 (kappa/2pi=0.0080) relres=0.000
+   fermi fit low: T=0.0151 (kappa/2pi=0.0080) relres=0.000   [t=126s]
+m=0.02 kappa=0.05 B=1000 tfill=139 | at fill: n_inst=0.1493 Q50=0.0086 | +50: floor n_inst=0.1493 Q50net=0.00121 Q70net=0.00044 E50net=0.00005; zero n_inst=0.5209 Q50net=0.00059; control n_inst=0.2764 Q50net=0.00075 Q70net=0.00026
+   fermi fit wide: T=0.0435 (kappa/2pi=0.0080) relres=0.000
+   fermi fit low: T=0.0366 (kappa/2pi=0.0080) relres=0.001   [t=162s]
+m=0.02 kappa=0.3 B=120 tfill=16 | at fill: n_inst=0.0930 Q50=0.0007 | +50: floor n_inst=0.1174 Q50net=0.00828 Q70net=0.00573 E50net=0.00036; zero n_inst=0.5855 Q50net=0.00694; control n_inst=0.5852 Q50net=0.00690 Q70net=0.00520
+   fermi fit wide: T=0.0303 (kappa/2pi=0.0477) relres=0.000
+   fermi fit low: T=0.0354 (kappa/2pi=0.0477) relres=0.001   [t=175s]
+m=0.02 kappa=0.6 B=120 tfill=8 | at fill: n_inst=0.0721 Q50=0.0001 | +50: floor n_inst=0.1196 Q50net=0.00793 Q70net=0.00485 E50net=0.00038; zero n_inst=0.5879 Q50net=0.00659; control n_inst=0.5878 Q50net=0.00657 Q70net=0.00432
+   fermi fit wide: T=0.0366 (kappa/2pi=0.0955) relres=0.000
+   fermi fit low: T=0.0399 (kappa/2pi=0.0955) relres=0.001   [t=187s]
+m=0.3 kappa=0.3 B=120 tfill=16 | at fill: n_inst=0.0016 Q50=0.0000 | +50: floor n_inst=0.0027 Q50net=0.00000 Q70net=0.00000 E50net=0.00000; zero n_inst=0.1941 Q50net=0.00000; control n_inst=0.1938 Q50net=0.00000 Q70net=0.00000
+   fermi fit wide: T=0.2375 (kappa/2pi=0.0477) relres=0.205
+   fermi fit low: T=0.5267 (kappa/2pi=0.0477) relres=0.287   [t=202s]

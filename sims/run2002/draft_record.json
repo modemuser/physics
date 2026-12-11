@@ -1,0 +1,26 @@
+{
+  "id": "DRAFT",
+  "rope": "crystal",
+  "kind": "result",
+  "status": "computed",
+  "date": "2026-12-06",
+  "rung": "The turn above E8",
+  "rests": [],
+  "origin": "ours",
+  "weight": "major",
+  "runs": [
+    2002
+  ],
+  "see": [
+    "CRY-1757",
+    "CRY-1734",
+    "CRY-1735",
+    "CRY-1760",
+    "CRY-1761"
+  ],
+  "title": "E13 period-8 bits across five reflection orders: generation beside colour holds in linear orders and fails in bipartite; generation-free sets are pairs and 4-generation quadruples of pure-time E12 frame; the 6 blind roots are 3 consecutive ticks of a 3 A_1 at storeys 6, 7, 8",
+  "statement": "Mixed sides (probe of E13 above the stack). Computed exactly (run 2002; integers, Fractions, sympy, Q(lambda_n) modulo Salem factor; core/ read-only; reflection orders c, c', b, lit, bip plus all 48 STD+perm(10..13) orders; not Lean). NEW relative to CRY-1757 and CRY-1734/CRY-1735. STRUCTURE. (1) Across all 5 orders: V_8 = E_13 cut ker Phi_8(T) has rank 4, det 196, shortest norm 4; three of e_0..e_3 split as (|gen|^2, |D5|^2) = (2, 2) and one as (0, 2); rank(M_gen) = 3 and rank(M_col) = 2; the |P_8 a|^2 multiset, bit-energy distribution {0:6, 2:118, 4:48, 6:66, 8:2}, and count of 6 blind roots (3 A_1 at storeys 6, 7, 8) are invariant. All 48 STD+chain orders (including c, c', b) give the identical set {+-e_t} up to cyclic shift and sign. Order lit keeps the colour-beside-generation pairing (g_0 = p_3 - c_7 + c_8, g_1 = p_1 - c_6 + c_7, g_2 = -Y + T_3 - (2/3)p_1 - (1/3)p_3 + (B-L)); order bip breaks it (g_1 = p_1 purely colour, g_0 = -p_1 - p_3 - c_8, c_6-c_7 and c_7-c_8 inside g_3, g_2 with Y, T_3, B-L). (2) In all 5 orders, a matter-root set has period-8 bits free of (c_6, c_7, c_8) (equivalently invariant under s_alpha7, s_alpha8, s_theta) iff sum(c_6, c_7, c_8) = (0, 0, 0). Since c_6 is odd on all 128 matter roots, 0 of 128 singles and 0 of 341,376 triples qualify (not 3-generation sets). Small sets are 1,024 pairs (+k, -k) and, among positive copies, exclusively the 65,536 quadruples (1, 2, 3, 4) (one root per generation, any kinds/colours). Every pair and every (1, 2, 3, 4) quadruple has zero E12 spatial part (pure time v = (T/4)w, m^2 = (3/4)T^2 >= 0; 5,076 of 65,536 with T=0, m^2=0, max 3888; 5,536 colourless). (3) Label-free characterization of the 6 blind roots in order c: 3 mutually orthogonal opposite pairs +-r_1, +-r_2, +-r_3 (3 A_1 subsystem; orthogonal complement in E8 is D_4 + A_1, 26 roots) at storeys 6, 7, 8, all in {e_0..e_3}^perp; all have (E,Q) = (18,12), day sum f = 4, <r, u_2> = 0, ring parts (8/15, 0, 2/3, 4/5), W-period 15, and lie in one 15-element W-orbit as three consecutive ticks W r_3 = r_2, W r_2 = r_1. In all 5 orders the 6 blind roots form 3 A_1 at storeys 6, 7, 8 as 3 consecutive ticks of a 15-element orbit of that order's E8 tick. READING: unlike E12 colour (SU(3), colourless triples), older-label generation is SU(4) (4 copies), so generation-free matter sets are 4-generation quadruples whose E12 spatial parts cancel; the g_0, g_1 colour-generation parallel belongs to linear chain orders, not bipartite. NOT shown: whether the 4-spaces of c, lit, bip are W(E8)-conjugate; all 256 orientations of E9; Lean.",
+  "open": "Whether the 4-spaces span(e_0..e_3) in E8 of c, lit, and bip are conjugate in W(E8) (explaining the invariant |P_8 a|^2 multiset and 3 A_1 blind count); behaviour across all 256 E9 orientations. Not in Lean.",
+  "open_class": "lead",
+  "file": "sims/run2002/run.py"
+}

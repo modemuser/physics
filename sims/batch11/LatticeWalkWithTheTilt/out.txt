@@ -1,0 +1,63 @@
+[  0.00s] == 1. Generating real roots of E12 by simple-root height |h| <= H ==
+[  1.05s] Height scan up to 65: total real roots at selected H=51 is 21042
+[  1.05s]   |h| <= 1: 24 real roots
+[  1.05s]   |h| <= 5: 112 real roots
+[  1.05s]   |h| <= 10: 236 real roots
+[  1.05s]   |h| <= 15: 406 real roots
+[  1.05s]   |h| <= 20: 676 real roots
+[  1.05s]   |h| <= 25: 1136 real roots
+[  1.05s]   |h| <= 29: 1772 real roots
+[  1.05s]   |h| <= 30: 1970 real roots
+[  1.05s]   |h| <= 35: 3406 real roots
+[  1.05s]   |h| <= 40: 5958 real roots
+[  1.05s]   |h| <= 51: 21042 real roots
+[  1.06s] Window |h| <= 51: |S| = 21042 real roots (dim 4*|S| = 84168)
+[  1.07s] All 240 E8 roots in window S (max E8 height 29 <= 51): 240/240
+[  1.07s] 
+== 2. Orbit structure of T_1..T_4 on window S ==
+[  1.32s] Height shifts h(T_j r) - h(r) (min, max, mean|dh|): [(-18, 18, 4.306244653550043), (-21, 21, 4.966257960269936), (-24, 24, 5.707062066343504), (-27, 27, 6.54443493964452)]
+[  1.32s] Boundary escape fraction per tick (T_j r not in S): 25320 / 84168 = 0.300827
+[  1.33s] Closed core under all T_j^{+-1} inside S: 0 roots (peel iters 11)
+[  1.36s] Connected components inside S: count = 671, top 10 sizes = [19696, 42, 42, 38, 38, 25, 25, 25, 25, 24]
+[  1.36s] E8 W-orbits with g(alpha)=0 identically along the orbit: []
+[  1.36s] 
+== 3. Sparse walk operator U on window S ==
+[  1.36s] Built sparse U_win (84168 x 84168, nnz = 235392)
+[  3.10s] Largest component in S (size 19696, 78784 states): top 16 |eig(U_lc)| = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.870551, 0.870551, 0.870551, 0.870551, 0.870551, 0.870551, 0.870551, 0.870551]
+[  3.10s] 
+== 4. Boundary-free evolution: E8-root sector leakage (1 tick, 1 day = 30 ticks, and window 30 days = 900 ticks) ==
+[  3.89s]   ring0_Q (uniform_N) stopped exact BFS at tick 17 (n_roots=142644)
+[  3.89s]   BF ring0_Q_uniform_N: tick 1 -> anyplace_e8=1.000000, tick 15 -> n_roots=14907, place0=0.000000, anyplace_e8=0.003807, norm2=1.000000000000
+[  5.48s]   ring0_Q (link0) stopped exact BFS at tick 17 (n_roots=293577)
+[  5.48s]   BF ring0_Q_link0: tick 1 -> anyplace_e8=1.000000, tick 15 -> n_roots=29630, place0=0.000000, anyplace_e8=0.015684, norm2=1.000000000000
+[  6.17s]   ring_e (uniform_N) stopped exact BFS at tick 13 (n_roots=135472)
+[  6.17s]   BF ring_e_uniform_N: tick 1 -> anyplace_e8=1.000000, tick 10 -> n_roots=3159, place0=0.000000, anyplace_e8=0.000004, norm2=1.000000000000
+[  7.20s]   ring_e (link0) stopped exact BFS at tick 13 (n_roots=211030)
+[  7.20s]   BF ring_e_link0: tick 1 -> anyplace_e8=1.000000, tick 10 -> n_roots=4696, place0=0.000000, anyplace_e8=0.000004, norm2=1.000000000000
+[  8.03s]   ring_f0 (uniform_N) stopped exact BFS at tick 18 (n_roots=143029)
+[  8.03s]   BF ring_f0_uniform_N: tick 1 -> anyplace_e8=1.000000, tick 15 -> n_roots=5175, place0=0.160130, anyplace_e8=0.230540, norm2=1.000000000000
+[  9.62s]   ring_f0 (link0) stopped exact BFS at tick 18 (n_roots=293823)
+[  9.62s]   BF ring_f0_link0: tick 1 -> anyplace_e8=1.000000, tick 15 -> n_roots=9643, place0=0.163425, anyplace_e8=0.284279, norm2=1.000000000000
+[ 11.43s]   ring22_W (uniform_N) stopped exact BFS at tick 18 (n_roots=384699)
+[ 11.43s]   BF ring22_W_uniform_N: tick 1 -> anyplace_e8=1.000000, tick 15 -> n_roots=11023, place0=0.000000, anyplace_e8=0.003016, norm2=1.000000000000
+[ 13.50s]   ring22_W (link0) stopped exact BFS at tick 17 (n_roots=364622)
+[ 13.50s]   BF ring22_W_link0: tick 1 -> anyplace_e8=1.000000, tick 15 -> n_roots=38558, place0=0.000000, anyplace_e8=0.006135, norm2=1.000000000000
+[ 13.50s] 
+== 5. Window S evolution (30 ticks and 900 ticks) & spectral return <psi_0|U^t|psi_0> ==
+[ 13.72s]   Window S ring0_Q: t=1 norm2=1.0000 e8_cond=1.0000 | t=30 norm2=0.0000 e8_cond=0.0064 | t=900 norm2=0.00e+00 e8_cond=0.0000
+[ 13.91s]   Window S ring_e: t=1 norm2=1.0000 e8_cond=1.0000 | t=30 norm2=0.0000 e8_cond=0.0000 | t=900 norm2=0.00e+00 e8_cond=0.0000
+[ 14.09s]   Window S ring_f0: t=1 norm2=1.0000 e8_cond=1.0000 | t=30 norm2=0.0124 e8_cond=0.2916 | t=900 norm2=2.16e-107 e8_cond=0.0000
+[ 14.27s]   Window S ring22_W: t=1 norm2=1.0000 e8_cond=1.0000 | t=30 norm2=0.0000 e8_cond=0.0414 | t=900 norm2=2.48e-268 e8_cond=0.0000
+[ 14.27s] 
+== 6. Ring 22 (+-gamma-like, kind W in A, Higgs_10_6 in B) isotropy with the tilt ==
+[ 16.75s]   ring22 uniform_N stopped at t=18 (roots=384699)
+[ 16.75s]   ring22 (uniform_N) t=15: n_roots=11023, in_e8_root=0.003016, mean_<e8,e8>=68.1334, cov_eigs=[1.434, 1.434, 1.434], diag_vars=[1.434, 1.434, 1.434]
+[ 19.56s]   ring22 link0 stopped at t=17 (roots=364622)
+[ 19.56s]   ring22 (link0) t=15: n_roots=38558, in_e8_root=0.006135, mean_<e8,e8>=49.3594, cov_eigs=[1.17632, 1.48436, 1.48436], diag_vars=[1.38168, 1.38168, 1.38168]
+[ 22.43s]   ring22 antisym_space stopped at t=17 (roots=364984)
+[ 22.43s]   ring22 (antisym_space) t=15: n_roots=39083, in_e8_root=0.007174, mean_<e8,e8>=43.1014, cov_eigs=[1.1715, 1.55959, 1.55959], diag_vars=[1.55959, 1.1715, 1.55959]
+[ 22.43s] 
+== 7. Exact 2-tick verification on ring 22 ==
+[ 22.43s] ring22 root0 g=1, after W g=-1; T_j(r0) = W r0 + g0 n_j
+[ 22.43s] T_j(T_j r0) == r0 (all 4): True
+[ 22.43s] T_k(T_j r0) - r0 (k != j) sample: (2, 3, 4, 6, 5, 4, 3, 2, 1, 0, 0, 0) (notice theta + n_j! norm of e8 part = 2)

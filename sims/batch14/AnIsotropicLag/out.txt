@@ -1,0 +1,139 @@
+=== 1. Search O U_L^{+-1}(+-k) O^{-1}, odd shifts (0,1,3,5), and conjugates of M(m) ===
+Tested 8316 combinations (O x (inv_R, sgn_k) x Q x shift):
+  Exact X16 parity (shift=0, par_err < 1e-10): 24 hits
+   parity: ('Pi', -1, 1, 'I16')
+   parity: ('Pi', -1, 1, 'Zc')
+   parity: ('Pi', -1, 1, 'blk_S8')
+   parity: ('Pi', -1, 1, 'blk_Rev')
+   parity: ('Pi', -1, 1, 'blk_1_S8')
+   parity: ('Pi', -1, 1, 'blk_1_Rev')
+   parity: ('T1', 1, -1, 'I16')
+   parity: ('T1', 1, -1, 'Zc')
+   parity: ('T1', 1, -1, 'blk_S8')
+   parity: ('T1', 1, -1, 'blk_Rev')
+   parity: ('T1', 1, -1, 'blk_1_S8')
+   parity: ('T1', 1, -1, 'blk_1_Rev')
+  Rest mass-shell survivors (linear q^1 slope < 1e-4 on all probe rings): 294 hits
+   O=Pi       inv=-1 sgn=+1 Q=blk_1_S8   sh=5(R) slope=2.04e-05 X16_par=1.78e-15 O(q^2)_aniso=4.9142e-05
+   O=-Pi      inv=-1 sgn=+1 Q=blk_1_S8   sh=5(R) slope=2.04e-05 X16_par=1.78e-15 O(q^2)_aniso=4.9142e-05
+   O=Pi       inv=-1 sgn=+1 Q=blk_1_S8   sh=3(R) slope=3.67e-05 X16_par=1.78e-15 O(q^2)_aniso=6.0205e-05
+   O=-Pi      inv=-1 sgn=+1 Q=blk_1_S8   sh=3(R) slope=3.67e-05 X16_par=1.78e-15 O(q^2)_aniso=6.0205e-05
+   O=Pi       inv=-1 sgn=+1 Q=blk_1_S8   sh=3    slope=2.84e-05 X16_par=1.78e-15 O(q^2)_aniso=7.5884e-05
+   O=-Pi      inv=-1 sgn=+1 Q=blk_1_S8   sh=3    slope=2.84e-05 X16_par=1.78e-15 O(q^2)_aniso=7.5884e-05
+   O=Pi       inv=-1 sgn=+1 Q=blk_1_S8   sh=1(R) slope=2.49e-05 X16_par=1.78e-15 O(q^2)_aniso=8.7963e-05
+   O=-Pi      inv=-1 sgn=+1 Q=blk_1_S8   sh=1(R) slope=2.49e-05 X16_par=1.78e-15 O(q^2)_aniso=8.7963e-05
+   O=Pi       inv=-1 sgn=+1 Q=blk_1_S8   sh=5    slope=2.88e-05 X16_par=1.78e-15 O(q^2)_aniso=1.3323e-04
+   O=-Pi      inv=-1 sgn=+1 Q=blk_1_S8   sh=5    slope=2.88e-05 X16_par=1.78e-15 O(q^2)_aniso=1.3323e-04
+   O=Pi       inv=-1 sgn=+1 Q=blk_1_S8   sh=1    slope=2.89e-05 X16_par=1.78e-15 O(q^2)_aniso=1.3831e-04
+   O=-Pi      inv=-1 sgn=+1 Q=blk_1_S8   sh=1    slope=2.89e-05 X16_par=1.78e-15 O(q^2)_aniso=1.3831e-04
+   O=T1       inv=+1 sgn=-1 Q=blk_1_Rev  sh=0    slope=3.30e-05 X16_par=1.78e-15 O(q^2)_aniso=3.1758e-04
+   O=-T1      inv=+1 sgn=-1 Q=blk_1_Rev  sh=0    slope=3.30e-05 X16_par=1.78e-15 O(q^2)_aniso=3.1758e-04
+   O=Pi       inv=-1 sgn=+1 Q=blk_S8     sh=0    slope=3.30e-05 X16_par=1.78e-15 O(q^2)_aniso=3.0998e-01
+   O=-Pi      inv=-1 sgn=+1 Q=blk_S8     sh=0    slope=3.30e-05 X16_par=1.78e-15 O(q^2)_aniso=3.0998e-01
+   O=T1       inv=+1 sgn=-1 Q=I16        sh=0    slope=3.30e-05 X16_par=1.78e-15 O(q^2)_aniso=3.0998e-01
+   O=T1       inv=+1 sgn=-1 Q=Zc         sh=0    slope=3.30e-05 X16_par=1.78e-15 O(q^2)_aniso=3.0998e-01
+   O=T1       inv=+1 sgn=-1 Q=blk_Rev    sh=0    slope=3.30e-05 X16_par=1.78e-15 O(q^2)_aniso=3.0998e-01
+   O=-T1      inv=+1 sgn=-1 Q=I16        sh=0    slope=3.30e-05 X16_par=1.78e-15 O(q^2)_aniso=3.0998e-01
+   O=-T1      inv=+1 sgn=-1 Q=Zc         sh=0    slope=3.30e-05 X16_par=1.78e-15 O(q^2)_aniso=3.0998e-01
+   O=-T1      inv=+1 sgn=-1 Q=blk_Rev    sh=0    slope=3.30e-05 X16_par=1.78e-15 O(q^2)_aniso=3.0998e-01
+   O=T1       inv=+1 sgn=-1 Q=blk_1_S8   sh=5(R) slope=2.04e-05 X16_par=1.89e-15 O(q^2)_aniso=4.9142e-05
+   O=-T1      inv=+1 sgn=-1 Q=blk_1_S8   sh=5(R) slope=2.04e-05 X16_par=1.89e-15 O(q^2)_aniso=4.9142e-05
+   O=T1       inv=+1 sgn=-1 Q=blk_1_S8   sh=3(R) slope=3.67e-05 X16_par=1.89e-15 O(q^2)_aniso=6.0205e-05
+
+=== 2. Check all 23 rings on best survivors ===
+Survivors with BOTH mass shell AND X16 parity X16 W(k) X16 = W(-k): 44
+  23-ring check O=Pi inv=-1 sgn=1 Q=I16 sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.0998e-01
+  23-ring check O=Pi inv=-1 sgn=1 Q=Zc sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.0998e-01
+  23-ring check O=Pi inv=-1 sgn=1 Q=blk_S8 sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.0998e-01
+  23-ring check O=Pi inv=-1 sgn=1 Q=blk_Rev sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.0998e-01
+  23-ring check O=Pi inv=-1 sgn=1 Q=blk_1_S8 sh=1: max_slope=2.89e-05, max_rest_cos_dev=1.64e+00, quad_aniso=1.3831e-04
+  23-ring check O=Pi inv=-1 sgn=1 Q=blk_1_S8 sh=1(R): max_slope=2.49e-05, max_rest_cos_dev=1.64e+00, quad_aniso=8.7963e-05
+  23-ring check O=Pi inv=-1 sgn=1 Q=blk_1_S8 sh=3: max_slope=2.84e-05, max_rest_cos_dev=1.64e+00, quad_aniso=7.5884e-05
+  23-ring check O=Pi inv=-1 sgn=1 Q=blk_1_S8 sh=3(R): max_slope=3.67e-05, max_rest_cos_dev=1.64e+00, quad_aniso=6.0205e-05
+  23-ring check O=Pi inv=-1 sgn=1 Q=blk_1_S8 sh=5: max_slope=2.88e-05, max_rest_cos_dev=1.64e+00, quad_aniso=1.3323e-04
+  23-ring check O=Pi inv=-1 sgn=1 Q=blk_1_S8 sh=5(R): max_slope=2.84e-05, max_rest_cos_dev=1.64e+00, quad_aniso=4.9142e-05
+  23-ring check O=Pi inv=-1 sgn=1 Q=blk_1_Rev sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.1758e-04
+  23-ring check O=T1 inv=1 sgn=-1 Q=I16 sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.0998e-01
+  23-ring check O=T1 inv=1 sgn=-1 Q=Zc sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.0998e-01
+  23-ring check O=T1 inv=1 sgn=-1 Q=blk_S8 sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.0998e-01
+  23-ring check O=T1 inv=1 sgn=-1 Q=blk_Rev sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.0998e-01
+  23-ring check O=T1 inv=1 sgn=-1 Q=blk_1_S8 sh=1: max_slope=2.89e-05, max_rest_cos_dev=1.64e+00, quad_aniso=1.3831e-04
+  23-ring check O=T1 inv=1 sgn=-1 Q=blk_1_S8 sh=1(R): max_slope=2.49e-05, max_rest_cos_dev=1.64e+00, quad_aniso=8.7963e-05
+  23-ring check O=T1 inv=1 sgn=-1 Q=blk_1_S8 sh=3: max_slope=2.84e-05, max_rest_cos_dev=1.64e+00, quad_aniso=7.5884e-05
+  23-ring check O=T1 inv=1 sgn=-1 Q=blk_1_S8 sh=3(R): max_slope=3.67e-05, max_rest_cos_dev=1.64e+00, quad_aniso=6.0205e-05
+  23-ring check O=T1 inv=1 sgn=-1 Q=blk_1_S8 sh=5: max_slope=2.88e-05, max_rest_cos_dev=1.64e+00, quad_aniso=1.3323e-04
+  23-ring check O=T1 inv=1 sgn=-1 Q=blk_1_S8 sh=5(R): max_slope=2.84e-05, max_rest_cos_dev=1.64e+00, quad_aniso=4.9142e-05
+  23-ring check O=T1 inv=1 sgn=-1 Q=blk_1_Rev sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.1758e-04
+  23-ring check O=-T1 inv=1 sgn=-1 Q=I16 sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.0998e-01
+  23-ring check O=-T1 inv=1 sgn=-1 Q=Zc sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.0998e-01
+  23-ring check O=-T1 inv=1 sgn=-1 Q=blk_S8 sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.0998e-01
+  23-ring check O=-T1 inv=1 sgn=-1 Q=blk_Rev sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.0998e-01
+  23-ring check O=-T1 inv=1 sgn=-1 Q=blk_1_S8 sh=1: max_slope=2.89e-05, max_rest_cos_dev=1.64e+00, quad_aniso=1.3831e-04
+  23-ring check O=-T1 inv=1 sgn=-1 Q=blk_1_S8 sh=1(R): max_slope=2.49e-05, max_rest_cos_dev=1.64e+00, quad_aniso=8.7963e-05
+  23-ring check O=-T1 inv=1 sgn=-1 Q=blk_1_S8 sh=3: max_slope=2.84e-05, max_rest_cos_dev=1.64e+00, quad_aniso=7.5884e-05
+  23-ring check O=-T1 inv=1 sgn=-1 Q=blk_1_S8 sh=3(R): max_slope=3.67e-05, max_rest_cos_dev=1.64e+00, quad_aniso=6.0205e-05
+  23-ring check O=-T1 inv=1 sgn=-1 Q=blk_1_S8 sh=5: max_slope=2.88e-05, max_rest_cos_dev=1.64e+00, quad_aniso=1.3323e-04
+  23-ring check O=-T1 inv=1 sgn=-1 Q=blk_1_S8 sh=5(R): max_slope=2.84e-05, max_rest_cos_dev=1.64e+00, quad_aniso=4.9142e-05
+  23-ring check O=-T1 inv=1 sgn=-1 Q=blk_1_Rev sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.1758e-04
+  23-ring check O=-Pi inv=-1 sgn=1 Q=I16 sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.0998e-01
+  23-ring check O=-Pi inv=-1 sgn=1 Q=Zc sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.0998e-01
+  23-ring check O=-Pi inv=-1 sgn=1 Q=blk_S8 sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.0998e-01
+  23-ring check O=-Pi inv=-1 sgn=1 Q=blk_Rev sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.0998e-01
+  23-ring check O=-Pi inv=-1 sgn=1 Q=blk_1_S8 sh=1: max_slope=2.89e-05, max_rest_cos_dev=1.64e+00, quad_aniso=1.3831e-04
+  23-ring check O=-Pi inv=-1 sgn=1 Q=blk_1_S8 sh=1(R): max_slope=2.49e-05, max_rest_cos_dev=1.64e+00, quad_aniso=8.7963e-05
+  23-ring check O=-Pi inv=-1 sgn=1 Q=blk_1_S8 sh=3: max_slope=2.84e-05, max_rest_cos_dev=1.64e+00, quad_aniso=7.5884e-05
+  23-ring check O=-Pi inv=-1 sgn=1 Q=blk_1_S8 sh=3(R): max_slope=3.67e-05, max_rest_cos_dev=1.64e+00, quad_aniso=6.0205e-05
+  23-ring check O=-Pi inv=-1 sgn=1 Q=blk_1_S8 sh=5: max_slope=2.88e-05, max_rest_cos_dev=1.64e+00, quad_aniso=1.3323e-04
+  23-ring check O=-Pi inv=-1 sgn=1 Q=blk_1_S8 sh=5(R): max_slope=2.84e-05, max_rest_cos_dev=1.64e+00, quad_aniso=4.9142e-05
+  23-ring check O=-Pi inv=-1 sgn=1 Q=blk_1_Rev sh=0: max_slope=3.30e-05, max_rest_cos_dev=1.64e+00, quad_aniso=3.1758e-04
+
+=== 3. Exact analysis of odd shifts (1, 3, 5) vs U_L^{+-1}(+-k) ===
+  Ring 0 (L=15, sh=0): L=(A=1,B=1), fwd_shift=(1,1), rev_shift=(1,1)
+  Ring 0 (L=15, sh=1): L=(A=1,B=1), fwd_shift=(1,1), rev_shift=(1,1)
+  Ring 0 (L=15, sh=3): L=(A=1,B=1), fwd_shift=(1,1), rev_shift=(1,1)
+  Ring 0 (L=15, sh=5): L=(A=1,B=1), fwd_shift=(1,1), rev_shift=(1,1)
+  Ring 2 (L=10, sh=0): L=(A=-6,B=9), fwd_shift=(-6,9), rev_shift=(-6,9)
+  Ring 2 (L=10, sh=1): L=(A=-6,B=9), fwd_shift=(9,-6), rev_shift=(9,-6)
+  Ring 2 (L=10, sh=3): L=(A=-6,B=9), fwd_shift=(9,-6), rev_shift=(9,-6)
+  Ring 2 (L=10, sh=5): L=(A=-6,B=9), fwd_shift=(9,-6), rev_shift=(9,-6)
+  Ring 22 (L=2): shifts on 30-tick g30: (A, B)=(-15, 15)
+  Ring 22 (L=2, sh=0): L=(A=-15,B=15), fwd_shift=(-15,15), rev_shift=(-15,15)
+  Ring 22 (L=2, sh=1): L=(A=-15,B=15), fwd_shift=(15,-15), rev_shift=(15,-15)
+  Ring 22 (L=2, sh=3): L=(A=-15,B=15), fwd_shift=(15,-15), rev_shift=(15,-15)
+  Ring 22 (L=2, sh=5): L=(A=-15,B=15), fwd_shift=(15,-15), rev_shift=(15,-15)
+
+=== 4. Exact SymPy O(|q|^2) isotropy at finite m (t=1/40, cm=1599/1601, sm=80/1601) ===
+
+  SymPy exact Tr(Day) for T1_lagged (U_R' = T1 U_L(-k) T1^T):
+    Ring 22 (L=2): O(lam)=[0, 0, 0]; O(lam^2) x=-5075202/2563201, y=-5075202/2563201, z=-5075202/2563201, xy/2=-5075202/2563201, xyz/3=-5075202/2563201
+      Exact O(|q|^2) axis-equal=True, full-SO(3) Tr=True, diff(xy/2 - x)=0
+    Ring 2 (L=10): O(lam)=[0, 0, 0]; O(lam^2) x=-1430751850346870731315250434553614/110640293504994531148267635216001, y=-1430751850346870731315250434553614/110640293504994531148267635216001, z=-1430751850346870731315250434553614/110640293504994531148267635216001, xy/2=-1430751850346870731315250434553614/110640293504994531148267635216001, xyz/3=-1430751850346870731315250434553614/110640293504994531148267635216001
+      Exact O(|q|^2) axis-equal=True, full-SO(3) Tr=True, diff(xy/2 - x)=0
+
+  SymPy exact Tr(Day) for Pi_inv (U_R' = Pi U_L(k)^-1 Pi^T):
+    Ring 22 (L=2): O(lam)=[0, 0, 0]; O(lam^2) x=-5075202/2563201, y=-5075202/2563201, z=-5075202/2563201, xy/2=-5075202/2563201, xyz/3=-5075202/2563201
+      Exact O(|q|^2) axis-equal=True, full-SO(3) Tr=True, diff(xy/2 - x)=0
+    Ring 2 (L=10): O(lam)=[0, 0, 0]; O(lam^2) x=-1430751850346870731315250434553614/110640293504994531148267635216001, y=-1430751850346870731315250434553614/110640293504994531148267635216001, z=-1430751850346870731315250434553614/110640293504994531148267635216001, xy/2=-1430751850346870731315250434553614/110640293504994531148267635216001, xyz/3=-1430751850346870731315250434553614/110640293504994531148267635216001
+      Exact O(|q|^2) axis-equal=True, full-SO(3) Tr=True, diff(xy/2 - x)=0
+
+  SymPy exact Tr(Day) for T1_Strang (symmetrized Strang hop):
+    Ring 22 (L=2): O(lam)=[0, 0, 0]; O(lam^2) x=-15328006/2563201, y=-15328006/2563201, z=-15328006/2563201, xy/2=-15328006/2563201, xyz/3=-15328006/2563201
+      Exact O(|q|^2) axis-equal=True, full-SO(3) Tr=True, diff(xy/2 - x)=0
+    Ring 2 (L=10): O(lam)=[0, 0, 0]; O(lam^2) x=-3928798763762307543230282577171238/110640293504994531148267635216001, y=-3928798763762307543230282577171238/110640293504994531148267635216001, z=-3928798763762307543230282577171238/110640293504994531148267635216001, xy/2=-3928798763762307543230282577171238/110640293504994531148267635216001, xyz/3=-3928798763762307543230282577171238/110640293504994531148267635216001
+      Exact O(|q|^2) axis-equal=True, full-SO(3) Tr=True, diff(xy/2 - x)=0
+
+=== 5. Eigenvalue-level O(|q|^2) band anisotropy: T1_lagged vs Strang at lam = 2e-2 and 2e-3 ===
+  Mode: T1_lagged (F2 F1 F0)
+    ring  0 (L=15) lam=2e-02: max|cx-cxy|/lam^2=1.3412e-01, max|cx-cxyz|/lam^2=1.7499e-01
+    ring  0 (L=15) lam=2e-03: max|cx-cxy|/lam^2=1.3413e-01, max|cx-cxyz|/lam^2=1.7500e-01
+    ring  2 (L=10) lam=2e-02: max|cx-cxy|/lam^2=2.5557e-01, max|cx-cxyz|/lam^2=3.0998e-01
+    ring  2 (L=10) lam=2e-03: max|cx-cxy|/lam^2=2.5553e-01, max|cx-cxyz|/lam^2=3.0992e-01
+    ring 22 (L= 2) lam=2e-02: max|cx-cxy|/lam^2=2.7251e-02, max|cx-cxyz|/lam^2=3.5757e-02
+    ring 22 (L= 2) lam=2e-03: max|cx-cxy|/lam^2=2.7246e-02, max|cx-cxyz|/lam^2=3.5752e-02
+  Mode: T1_Strang (symmetrized)
+    ring  0 (L=15) lam=2e-02: max|cx-cxy|/lam^2=1.5666e-05, max|cx-cxyz|/lam^2=2.0888e-05
+    ring  0 (L=15) lam=2e-03: max|cx-cxy|/lam^2=1.5724e-07, max|cx-cxyz|/lam^2=2.0967e-07
+    ring  2 (L=10) lam=2e-02: max|cx-cxy|/lam^2=3.1189e-06, max|cx-cxyz|/lam^2=4.1585e-06
+    ring  2 (L=10) lam=2e-03: max|cx-cxy|/lam^2=3.1308e-08, max|cx-cxyz|/lam^2=4.1661e-08
+    ring 22 (L= 2) lam=2e-02: max|cx-cxy|/lam^2=3.9114e-06, max|cx-cxyz|/lam^2=5.2152e-06
+    ring 22 (L= 2) lam=2e-03: max|cx-cxy|/lam^2=3.9163e-08, max|cx-cxyz|/lam^2=5.2153e-08

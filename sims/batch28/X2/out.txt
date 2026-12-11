@@ -1,0 +1,303 @@
+=== 1. E12 = E8 (+) M LATTICE DECOMPOSITION ===
+det(E8) = 1, det(E12 tail-7) = -3
+det(I4 - J4) = -3
+
+=== 2. LINK VECTORS IN M = Z^4 (Gram I4 - J4) WITH |c_i| <= 3 ===
+L1=1: count=8, examples=[(-1, 0, 0, 0), (0, -1, 0, 0), (0, 0, -1, 0), (0, 0, 0, -1), (0, 0, 0, 1), (0, 0, 1, 0)]
+L1=2: count=8, examples=[(-2, 0, 0, 0), (0, -2, 0, 0), (0, 0, -2, 0), (0, 0, 0, -2), (0, 0, 0, 2), (0, 0, 2, 0)]
+L1=3: count=8, examples=[(-3, 0, 0, 0), (0, -3, 0, 0), (0, 0, -3, 0), (0, 0, 0, -3), (0, 0, 0, 3), (0, 0, 3, 0)]
+L1=4: count=8, examples=[(-1, -1, -1, 1), (-1, -1, 1, -1), (-1, 1, -1, -1), (-1, 1, 1, 1), (1, -1, -1, -1), (1, -1, 1, 1)]
+L1=5: count=24, examples=[(-2, -2, 0, 1), (-2, -2, 1, 0), (-2, 0, -2, 1), (-2, 0, 1, -2), (-2, 1, -2, 0), (-2, 1, 0, -2)]
+L1=8: count=8, examples=[(-2, -2, -2, 2), (-2, -2, 2, -2), (-2, 2, -2, -2), (-2, 2, 2, 2), (2, -2, -2, -2), (2, -2, 2, 2)]
+L1=12: count=8, examples=[(-3, -3, -3, 3), (-3, -3, 3, -3), (-3, 3, -3, -3), (-3, 3, 3, 3), (3, -3, -3, -3), (3, -3, 3, 3)]
+
+=== 3. SINGLE E8 ROOTS: NEUTRALITY IN TICK VS OLD LABELS ===
+Tick Q=0: 46 (by kind: Counter({'nu^c/singlet': 20, 'Lbar': 10, 'L': 10, 'gluon': 6}))
+Old Q=0: 46 (by kind: Counter({'room_carrier': 12, 'Higgs_10_6': 12, 'gluon': 6, 'nu^c': 4, '-nu': 4, 'nu': 4, '-nu^c': 4}))
+Both Q=0: 6 (tick kinds: Counter({'Lbar': 2, 'nu^c/singlet': 2, 'L': 2}), old kinds: Counter({'room_carrier': 2, '-nu': 2, 'nu': 2}))
+Tick T3=Y=0: 26, Old T3=Y=0: 26, Both T3=Y=0: 0
+
+=== 4. SPECIFIC OWNER PAIRS (v_1, c_1) + (v_2, c_2) WITH |c_a| in {0, 1} ON A SINGLE LINK n_i ===
+
+-- 4a. (chi_k, -chi_k) for k in 0..4 (E8 pairs count = 5) --
+  <r1+r2, r1+r2>_E8: {np.int64(0): 5}
+  Q=0 (tick, old): {(True, True): 5}
+  T3=Y=0 (tick, old): {(True, True): 5}
+  With unit links ±n_i, ±n_j: (rel, sign, c=0, <c,c>_link, <total>_E12, Q_tick=0, Q_old=0): count
+    ('diff', 'opp_sgn', False, 2, np.int64(2), True, True): 120
+    ('diff', 'same_sgn', False, -2, np.int64(-2), True, True): 120
+    ('same', 'opp_sgn', True, 0, np.int64(0), True, True): 40
+    ('same', 'same_sgn', False, 0, np.int64(0), True, True): 40
+
+-- 4b. (chi_k, mover) all 5 x 20 = 100 pairs (E8 pairs count = 100) --
+  <r1+r2, r1+r2>_E8: {np.int64(2): 20, np.int64(4): 60, np.int64(6): 20}
+  Q=0 (tick, old): {(False, False): 88, (False, True): 12}
+  T3=Y=0 (tick, old): {(False, False): 93, (False, True): 7}
+  With unit links ±n_i, ±n_j: (rel, sign, c=0, <c,c>_link, <total>_E12, Q_tick=0, Q_old=0): count
+    ('diff', 'same_sgn', False, -2, np.int64(0), False, False): 480
+    ('diff', 'same_sgn', False, -2, np.int64(2), False, False): 1248
+    ('diff', 'same_sgn', False, -2, np.int64(2), False, True): 192
+    ('same', 'opp_sgn', True, 0, np.int64(2), False, False): 160
+    ('same', 'opp_sgn', True, 0, np.int64(4), False, False): 416
+    ('same', 'opp_sgn', True, 0, np.int64(4), False, True): 64
+    ('same', 'opp_sgn', True, 0, np.int64(6), False, False): 128
+    ('same', 'opp_sgn', True, 0, np.int64(6), False, True): 32
+    ('same', 'same_sgn', False, 0, np.int64(2), False, False): 160
+    ('same', 'same_sgn', False, 0, np.int64(4), False, False): 416
+    ('same', 'same_sgn', False, 0, np.int64(4), False, True): 64
+    ('same', 'same_sgn', False, 0, np.int64(6), False, False): 128
+    ('same', 'same_sgn', False, 0, np.int64(6), False, True): 32
+
+-- 4c-1. (chi_j, +chi_k) all 25 ordered pairs (E8 pairs count = 25) --
+  <r1+r2, r1+r2>_E8: {np.int64(6): 20, np.int64(8): 5}
+  Q=0 (tick, old): {(False, False): 25}
+  T3=Y=0 (tick, old): {(False, False): 25}
+  With unit links ±n_i, ±n_j: (rel, sign, c=0, <c,c>_link, <total>_E12, Q_tick=0, Q_old=0): count
+    ('same', 'opp_sgn', True, 0, np.int64(6), False, False): 160
+    ('same', 'opp_sgn', True, 0, np.int64(8), False, False): 40
+    ('same', 'same_sgn', False, 0, np.int64(6), False, False): 160
+    ('same', 'same_sgn', False, 0, np.int64(8), False, False): 40
+
+-- 4c-2. (chi_j, -chi_k) with j != k (20 pairs, = movers) (E8 pairs count = 20) --
+  <r1+r2, r1+r2>_E8: {np.int64(2): 20}
+  Q=0 (tick, old): {(True, False): 18, (True, True): 2}
+  T3=Y=0 (tick, old): {(True, False): 20}
+  With unit links ±n_i, ±n_j: (rel, sign, c=0, <c,c>_link, <total>_E12, Q_tick=0, Q_old=0): count
+    ('diff', 'opp_sgn', False, 2, np.int64(4), True, True): 48
+    ('diff', 'same_sgn', False, -2, np.int64(0), True, False): 432
+    ('diff', 'same_sgn', False, -2, np.int64(0), True, True): 48
+    ('same', 'opp_sgn', True, 0, np.int64(2), True, False): 144
+    ('same', 'opp_sgn', True, 0, np.int64(2), True, True): 16
+    ('same', 'same_sgn', False, 0, np.int64(2), True, False): 144
+    ('same', 'same_sgn', False, 0, np.int64(2), True, True): 16
+
+-- 4d. (a, b) from {±chi} with <a,b> in {-1, +1} (E8 pairs count = 80) --
+  <r1+r2, r1+r2>_E8: {np.int64(2): 40, np.int64(6): 40}
+  Q=0 (tick, old): {(False, False): 40, (True, False): 36, (True, True): 4}
+  T3=Y=0 (tick, old): {(False, False): 40, (True, False): 40}
+  With unit links ±n_i, ±n_j: (rel, sign, c=0, <c,c>_link, <total>_E12, Q_tick=0, Q_old=0): count
+    ('diff', 'opp_sgn', False, 2, np.int64(4), True, True): 96
+    ('diff', 'same_sgn', False, -2, np.int64(0), True, False): 864
+    ('diff', 'same_sgn', False, -2, np.int64(0), True, True): 96
+    ('same', 'opp_sgn', True, 0, np.int64(2), True, False): 288
+    ('same', 'opp_sgn', True, 0, np.int64(2), True, True): 32
+    ('same', 'opp_sgn', True, 0, np.int64(6), False, False): 320
+    ('same', 'same_sgn', False, 0, np.int64(2), True, False): 288
+    ('same', 'same_sgn', False, 0, np.int64(2), True, True): 32
+    ('same', 'same_sgn', False, 0, np.int64(6), False, False): 320
+
+=== 5. EXHAUSTIVE SEARCH: SUM OF m ROOTS (r_a, s_a n_{i_a}) WITH r_a in E8, s_a in {+1,-1} ===
+Note: any pair (r_a, s_a n_{i_a}) has E12 norm <r_a,r_a> + 0 = 2 (is an E12 root!).
+
+m = 1 unit links sum(s_a n_{i_a}):
+  <c, c>_link distribution: {0: 8}
+  nonzero link-null c (<c,c>_link=0) count=8, examples=[(-1, 0, 0, 0), (0, -1, 0, 0), (0, 0, -1, 0), (0, 0, 0, -1), (0, 0, 0, 1), (0, 0, 1, 0), (0, 1, 0, 0), (1, 0, 0, 0)]
+  c = 0 combinations count=0
+
+m = 2 unit links sum(s_a n_{i_a}):
+  <c, c>_link distribution: {-2: 24, 0: 16, 2: 24}
+  nonzero link-null c (<c,c>_link=0) count=8, examples=[(-2, 0, 0, 0), (0, -2, 0, 0), (0, 0, -2, 0), (0, 0, 0, -2), (0, 0, 0, 2), (0, 0, 2, 0), (0, 2, 0, 0), (2, 0, 0, 0)]
+  c = 0 combinations count=8
+
+m = 3 unit links sum(s_a n_{i_a}):
+  <c, c>_link distribution: {-6: 48, -4: 72, 0: 176, 2: 144, 4: 72}
+  nonzero link-null c (<c,c>_link=0) count=16, examples=[(-3, 0, 0, 0), (-1, 0, 0, 0), (0, -3, 0, 0), (0, -1, 0, 0), (0, 0, -3, 0), (0, 0, -1, 0), (0, 0, 0, -3), (0, 0, 0, -1)]
+  c = 0 combinations count=0
+
+m = 4 unit links sum(s_a n_{i_a}):
+  <c, c>_link distribution: {-12: 48, -10: 288, -8: 72, -6: 96, -2: 864, 0: 688, 2: 1440, 4: 144, 6: 384, 8: 72}
+  nonzero link-null c (<c,c>_link=0) count=24, examples=[(-4, 0, 0, 0), (-2, 0, 0, 0), (-1, -1, -1, 1), (-1, -1, 1, -1), (-1, 1, -1, -1), (-1, 1, 1, 1), (0, -4, 0, 0), (0, -2, 0, 0)]
+  c = 0 combinations count=168
+
+=== 6. NEUTRAL SUMS OF m = 1, 2, 3, 4 E8 ROOTS (E8 PART ONLY) ===
+m=1 (<s,s>, Q_t=0, Q_o=0, s=0): {(np.int64(2), False, True, False): 40, (np.int64(2), True, False, False): 40, (np.int64(2), True, True, False): 6}
+m=2 unordered pairs with Q_t=0 or Q_o=0: (<s,s>_E8, Qt=0, Qo=0, T3Yt=0, T3Yo=0, s=0): count
+  (np.int64(0), True, True, True, True, True): 120
+  (np.int64(2), False, True, False, False, False): 448
+  (np.int64(2), False, True, False, True, False): 672
+  (np.int64(2), True, False, False, False, False): 448
+  (np.int64(2), True, False, True, False, False): 672
+  (np.int64(2), True, True, False, False, False): 56
+  (np.int64(2), True, True, False, True, False): 56
+  (np.int64(2), True, True, True, False, False): 56
+  (np.int64(4), False, True, False, False, False): 1064
+  (np.int64(4), False, True, False, True, False): 826
+  (np.int64(4), True, False, False, False, False): 1064
+  (np.int64(4), True, False, True, False, False): 826
+  (np.int64(4), True, True, False, False, False): 98
+  (np.int64(4), True, True, False, True, False): 98
+  (np.int64(4), True, True, True, False, False): 98
+  (np.int64(4), True, True, True, True, False): 126
+  (np.int64(6), False, True, False, False, False): 468
+  (np.int64(6), False, True, False, True, False): 216
+  (np.int64(6), True, False, False, False, False): 468
+  (np.int64(6), True, False, True, False, False): 216
+  (np.int64(6), True, True, False, False, False): 54
+  (np.int64(6), True, True, False, True, False): 18
+  (np.int64(6), True, True, True, False, False): 18
+  (np.int64(6), True, True, True, True, False): 12
+  (np.int64(8), False, True, False, False, False): 16
+  (np.int64(8), False, True, False, True, False): 24
+  (np.int64(8), True, False, False, False, False): 16
+  (np.int64(8), True, False, True, False, False): 24
+  (np.int64(8), True, True, False, False, False): 2
+  (np.int64(8), True, True, False, True, False): 2
+  (np.int64(8), True, True, True, False, False): 2
+
+=== 7. FULL E12-NULL vs LINK-NULL CLASSIFICATION FOR m=2 PAIRS (r1, s1 n_i) + (r2, s2 n_j) ===
+Link-null (<c,c>_link = 0, c != 0 or c = 0) with Q=0 for m=2:
+  ('s=0', True, True, 'L', '-e^c'): 1
+  ('s=0', True, True, 'L', '-nu^c'): 1
+  ('s=0', True, True, 'L', '-u'): 2
+  ('s=0', True, True, 'L', 'W_boson'): 1
+  ('s=0', True, True, 'L', 'e'): 1
+  ('s=0', True, True, 'L', 'other_triplet_or_10_6'): 1
+  ('s=0', True, True, 'Lbar', '-d'): 1
+  ('s=0', True, True, 'Lbar', '-d^c'): 1
+  ('s=0', True, True, 'Lbar', '-nu'): 1
+  ('s=0', True, True, 'Lbar', '-u^c'): 2
+  ('s=0', True, True, 'Lbar', 'Higgs_10_6'): 2
+  ('s=0', True, True, 'Lbar', 'd'): 1
+  ('s=0', True, True, 'Lbar', 'd^c'): 1
+  ('s=0', True, True, 'Lbar', 'leptoquark_3_2'): 1
+  ('s=0', True, True, 'Lbar', 'other_triplet_or_10_6'): 2
+  ('s=0', True, True, 'Lbar', 'room_carrier'): 1
+  ('s=0', True, True, 'Q', '-d'): 1
+  ('s=0', True, True, 'Q', '-d^c'): 1
+  ('s=0', True, True, 'Q', '-nu'): 1
+  ('s=0', True, True, 'Q', '-u'): 1
+  ('s=0', True, True, 'Q', '-u^c'): 2
+  ('s=0', True, True, 'Q', 'Higgs_10_6'): 2
+  ('s=0', True, True, 'Q', 'd'): 1
+  ('s=0', True, True, 'Q', 'd^c'): 1
+  ('s=0', True, True, 'Q', 'leptoquark_3_2'): 1
+  ('s=0', True, True, 'Q', 'other_triplet_or_10_6'): 3
+  ('s=0', True, True, 'Q', 'room_carrier'): 1
+  ('s=0', True, True, 'Qbar', '-d'): 1
+  ('s=0', True, True, 'Qbar', '-d^c'): 1
+  ('s=0', True, True, 'Qbar', '-nu^c'): 1
+  ('s=0', True, True, 'Qbar', '-u'): 2
+  ('s=0', True, True, 'Qbar', '-u^c'): 1
+  ('s=0', True, True, 'Qbar', 'Higgs_10_6'): 2
+  ('s=0', True, True, 'Qbar', 'd'): 1
+  ('s=0', True, True, 'Qbar', 'd^c'): 1
+  ('s=0', True, True, 'Qbar', 'leptoquark_3_2'): 1
+  ('s=0', True, True, 'Qbar', 'other_triplet_or_10_6'): 2
+  ('s=0', True, True, 'Qbar', 'room_carrier'): 2
+  ('s=0', True, True, 'W', 'Higgs_10_6'): 1
+  ('s=0', True, True, 'X', '-e'): 1
+  ('s=0', True, True, 'X', '-u'): 1
+  ('s=0', True, True, 'X', '-u^c'): 1
+  ('s=0', True, True, 'X', 'e^c'): 1
+  ('s=0', True, True, 'X', 'other_triplet_or_10_6'): 2
+  ('s=0', True, True, 'd^c', '-d'): 2
+  ('s=0', True, True, 'd^c', '-d^c'): 2
+  ('s=0', True, True, 'd^c', '-nu'): 1
+  ('s=0', True, True, 'd^c', '-u^c'): 1
+  ('s=0', True, True, 'd^c', 'Higgs_10_6'): 2
+  ('s=0', True, True, 'd^c', 'leptoquark_3_2'): 1
+  ('s=0', True, True, 'd^c', 'other_triplet_or_10_6'): 5
+  ('s=0', True, True, 'd^c', 'room_carrier'): 1
+  ('s=0', True, True, 'd^c', 'u'): 1
+  ('s=0', True, True, 'd^c', 'u^c'): 1
+  ('s=0', True, True, 'dbar', '-d'): 1
+  ('s=0', True, True, 'dbar', '-d^c'): 1
+  ('s=0', True, True, 'dbar', '-e^c'): 1
+  ('s=0', True, True, 'dbar', '-nu^c'): 1
+  ('s=0', True, True, 'dbar', '-u'): 1
+  ('s=0', True, True, 'dbar', 'Higgs_10_6'): 1
+  ('s=0', True, True, 'dbar', 'gluon'): 2
+  ('s=0', True, True, 'dbar', 'other_triplet_or_10_6'): 3
+  ('s=0', True, True, 'dbar', 'room_carrier'): 1
+  ('s=0', True, True, 'dbar', 'u^c'): 1
+  ('s=0', True, True, 'e^c', '-e'): 1
+  ('s=0', True, True, 'e^c', 'leptoquark_3_2'): 1
+  ('s=0', True, True, 'e^c', 'other_triplet_or_10_6'): 2
+  ('s=0', True, True, 'e^c', 'u'): 1
+  ('s=0', True, True, 'gluon', '-d^c'): 1
+  ('s=0', True, True, 'gluon', '-u^c'): 1
+  ('s=0', True, True, 'gluon', 'other_triplet_or_10_6'): 1
+  ('s=0', True, True, 'nu^c/singlet', '-d'): 2
+  ('s=0', True, True, 'nu^c/singlet', '-d^c'): 1
+  ('s=0', True, True, 'nu^c/singlet', '-u'): 1
+  ('s=0', True, True, 'nu^c/singlet', 'Higgs_10_6'): 1
+  ('s=0', True, True, 'nu^c/singlet', 'nu'): 1
+  ('s=0', True, True, 'nu^c/singlet', 'other_triplet_or_10_6'): 3
+  ('s=0', True, True, 'nu^c/singlet', 'u^c'): 1
+  ('s=0', True, True, 'u^c', '-e^c'): 1
+  ('s=0', True, True, 'u^c', '-u'): 1
+  ('s=0', True, True, 'u^c', 'gluon'): 1
+  ('s=0', True, True, 'u^c', 'other_triplet_or_10_6'): 1
+  ('s=0', True, True, 'ubar(u)', '-d'): 1
+  ('s=0', True, True, 'ubar(u)', '-d^c'): 1
+  ('s=0', True, True, 'ubar(u)', '-e'): 1
+  ('s=0', True, True, 'ubar(u)', '-u^c'): 1
+  ('s=0', True, True, 'ubar(u)', 'Higgs_10_6'): 1
+  ('s=0', True, True, 'ubar(u)', 'leptoquark_3_2'): 1
+  ('s=0', True, True, 'ubar(u)', 'nu^c'): 1
+  ('s=0', True, True, 'ubar(u)', 'other_triplet_or_10_6'): 3
+  ('s=0', True, True, 'ubar(u)', 'u'): 1
+
+Total E12-null (<v,v>_E12 = 0) with Q=0 for m=2 (summarized):
+  ('s in R(E8), diff_link_same_sign(±(n_i+n_j))', False, True): 1120
+  ('s in R(E8), diff_link_same_sign(±(n_i+n_j))', True, False): 1120
+  ('s in R(E8), diff_link_same_sign(±(n_i+n_j))', True, True): 168
+  ('s=0, same_link(0 or ±2n_i)', True, True): 120
+
+Breakdown of m=2 full-E12-null where s in R(E8) and BOTH Q_tick=0 and Q_old=0:
+  sum_kind=L/nu, pair_kinds=('L', 'W'), T3Y_t=0:False, T3Y_o=0:False -> 1
+  sum_kind=L/nu, pair_kinds=('L', 'nu^c/singlet'), T3Y_t=0:False, T3Y_o=0:False -> 6
+  sum_kind=L/nu, pair_kinds=('Lbar', 'ebar'), T3Y_t=0:False, T3Y_o=0:False -> 3
+  sum_kind=L/nu, pair_kinds=('Q', 'u^c'), T3Y_t=0:False, T3Y_o=0:False -> 6
+  sum_kind=L/nu, pair_kinds=('Qbar', 'dbar'), T3Y_t=0:False, T3Y_o=0:False -> 9
+  sum_kind=L/nu, pair_kinds=('X', 'd^c'), T3Y_t=0:False, T3Y_o=0:False -> 3
+  sum_kind=L/room_carrier, pair_kinds=('L', 'W'), T3Y_t=0:False, T3Y_o=0:True -> 1
+  sum_kind=L/room_carrier, pair_kinds=('L', 'nu^c/singlet'), T3Y_t=0:False, T3Y_o=0:True -> 6
+  sum_kind=L/room_carrier, pair_kinds=('Lbar', 'ebar'), T3Y_t=0:False, T3Y_o=0:True -> 3
+  sum_kind=L/room_carrier, pair_kinds=('Q', 'u^c'), T3Y_t=0:False, T3Y_o=0:True -> 6
+  sum_kind=L/room_carrier, pair_kinds=('Qbar', 'dbar'), T3Y_t=0:False, T3Y_o=0:True -> 9
+  sum_kind=L/room_carrier, pair_kinds=('X', 'd^c'), T3Y_t=0:False, T3Y_o=0:True -> 3
+  sum_kind=Lbar/-nu, pair_kinds=('L', 'e^c'), T3Y_t=0:False, T3Y_o=0:False -> 3
+  sum_kind=Lbar/-nu, pair_kinds=('Lbar', 'W'), T3Y_t=0:False, T3Y_o=0:False -> 1
+  sum_kind=Lbar/-nu, pair_kinds=('Lbar', 'nu^c/singlet'), T3Y_t=0:False, T3Y_o=0:False -> 6
+  sum_kind=Lbar/-nu, pair_kinds=('Q', 'd^c'), T3Y_t=0:False, T3Y_o=0:False -> 9
+  sum_kind=Lbar/-nu, pair_kinds=('Qbar', 'ubar(u)'), T3Y_t=0:False, T3Y_o=0:False -> 6
+  sum_kind=Lbar/-nu, pair_kinds=('X', 'dbar'), T3Y_t=0:False, T3Y_o=0:False -> 3
+  sum_kind=Lbar/room_carrier, pair_kinds=('L', 'e^c'), T3Y_t=0:False, T3Y_o=0:True -> 3
+  sum_kind=Lbar/room_carrier, pair_kinds=('Lbar', 'W'), T3Y_t=0:False, T3Y_o=0:True -> 1
+  sum_kind=Lbar/room_carrier, pair_kinds=('Lbar', 'nu^c/singlet'), T3Y_t=0:False, T3Y_o=0:True -> 6
+  sum_kind=Lbar/room_carrier, pair_kinds=('Q', 'd^c'), T3Y_t=0:False, T3Y_o=0:True -> 9
+  sum_kind=Lbar/room_carrier, pair_kinds=('Qbar', 'ubar(u)'), T3Y_t=0:False, T3Y_o=0:True -> 6
+  sum_kind=Lbar/room_carrier, pair_kinds=('X', 'dbar'), T3Y_t=0:False, T3Y_o=0:True -> 3
+  sum_kind=nu^c/singlet/-nu, pair_kinds=('L', 'Lbar'), T3Y_t=0:True, T3Y_o=0:False -> 6
+  sum_kind=nu^c/singlet/-nu, pair_kinds=('Q', 'Qbar'), T3Y_t=0:True, T3Y_o=0:False -> 6
+  sum_kind=nu^c/singlet/-nu, pair_kinds=('d^c', 'dbar'), T3Y_t=0:True, T3Y_o=0:False -> 9
+  sum_kind=nu^c/singlet/-nu, pair_kinds=('e^c', 'ebar'), T3Y_t=0:True, T3Y_o=0:False -> 1
+  sum_kind=nu^c/singlet/-nu, pair_kinds=('nu^c/singlet', 'nu^c/singlet'), T3Y_t=0:True, T3Y_o=0:False -> 3
+  sum_kind=nu^c/singlet/-nu, pair_kinds=('u^c', 'ubar(u)'), T3Y_t=0:True, T3Y_o=0:False -> 3
+  sum_kind=nu^c/singlet/nu, pair_kinds=('L', 'Lbar'), T3Y_t=0:True, T3Y_o=0:False -> 6
+  sum_kind=nu^c/singlet/nu, pair_kinds=('Q', 'Qbar'), T3Y_t=0:True, T3Y_o=0:False -> 6
+  sum_kind=nu^c/singlet/nu, pair_kinds=('d^c', 'dbar'), T3Y_t=0:True, T3Y_o=0:False -> 9
+  sum_kind=nu^c/singlet/nu, pair_kinds=('e^c', 'ebar'), T3Y_t=0:True, T3Y_o=0:False -> 1
+  sum_kind=nu^c/singlet/nu, pair_kinds=('nu^c/singlet', 'nu^c/singlet'), T3Y_t=0:True, T3Y_o=0:False -> 3
+  sum_kind=nu^c/singlet/nu, pair_kinds=('u^c', 'ubar(u)'), T3Y_t=0:True, T3Y_o=0:False -> 3
+
+=== 8. ALL-DISTINCT-LINKS LINK-NULL m=4 QUADRUPLETS: c = n_0 + n_1 + n_2 - n_3 (OR PERMS/NEG) ===
+Distinct pair sums r1+r2 over all 240 roots: 9361
+Pair sum norms <r1+r2, r1+r2>: {np.int64(0): 1, np.int64(2): 240, np.int64(4): 2160, np.int64(6): 6720, np.int64(8): 240}
+
+=== 9. CHI-ONLY 4-TUPLES & GENERAL 4-TUPLES SUMMING TO ZERO IN E8 ===
+4-tuples in ±chi summing to 0 in E8: 15
+  of which NOT just two opposite pairs (a,-a,b,-b): 0
+3-tuples in ±chi summing to 0 in E8: 0
+E8 root triangles (r1 + r2 + r3 = 0, unordered up to ordering with replacement r1<=r2): 6720
+
+=== 10. TEST OF 'LIGHT = PAIR OF CHI THAT MEET' -> MOVER = chi_j - chi_k ===
+All 20 pairs chi_j - chi_k (j!=k): E8 norm = 2 (root, mover), Tick: all 20 have Q=T3=Y=0.
+In old_label, their (kind, Q, T3, Y) distribution: {('other_triplet_or_10_6', Fraction(-2, 3), Fraction(-1, 2), Fraction(-1, 6)): 1, ('-d^c', Fraction(-1, 3), Fraction(0, 1), Fraction(-1, 3)): 1, ('Higgs_10_6', Fraction(-1, 1), Fraction(-1, 2), Fraction(-1, 2)): 1, ('u^c', Fraction(-2, 3), Fraction(0, 1), Fraction(-2, 3)): 1, ('other_triplet_or_10_6', Fraction(2, 3), Fraction(1, 2), Fraction(1, 6)): 1, ('-d', Fraction(1, 3), Fraction(1, 2), Fraction(-1, 6)): 2, ('other_triplet_or_10_6', Fraction(-1, 3), Fraction(0, 1), Fraction(-1, 3)): 2, ('nu', Fraction(0, 1), Fraction(1, 2), Fraction(-1, 2)): 1, ('d^c', Fraction(1, 3), Fraction(0, 1), Fraction(1, 3)): 1, ('d', Fraction(-1, 3), Fraction(-1, 2), Fraction(1, 6)): 2, ('-u', Fraction(-2, 3), Fraction(-1, 2), Fraction(-1, 6)): 1, ('Higgs_10_6', Fraction(1, 1), Fraction(1, 2), Fraction(1, 2)): 1, ('other_triplet_or_10_6', Fraction(1, 3), Fraction(0, 1), Fraction(1, 3)): 2, ('u', Fraction(2, 3), Fraction(1, 2), Fraction(1, 6)): 1, ('-u^c', Fraction(2, 3), Fraction(0, 1), Fraction(2, 3)): 1, ('-nu', Fraction(0, 1), Fraction(-1, 2), Fraction(1, 2)): 1}
+Old Q=0 count: 2/20; Both T3=Y=0: 0/20
+AND in E12, if paired with links ±n_i, ±n_a:
+  (chi_j, n_a) + (-chi_k, n_b) [a != b, SAME link sign]: <E8>=2, <c,c>_link = -2 => TOTAL E12 NORM = 0 (NULL IN E12!)
+  (chi_j, n_a) + (-chi_k, -n_b) [a != b, OPP link sign]: <E8>=2, <c,c>_link = +2 => TOTAL E12 NORM = 4
+  (chi_j, n_a) + (-chi_k, n_a) [same link same sign]: <E8>=2, <c,c>_link = 0 (LINK-NULL!) => TOTAL E12 NORM = 2 (ROOT!)
+  (chi_j, n_a) + (-chi_k, -n_a) [same link opp sign]: <E8>=2, <c,c>_link = 0 (c=0) => TOTAL E12 NORM = 2

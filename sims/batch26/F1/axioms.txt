@@ -1,0 +1,3 @@
+'Physics.Attach.Batch26.LadderInEveryTurn.ladder_in_every_turn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

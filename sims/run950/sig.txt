@@ -1,0 +1,184 @@
+@schwarzschild_far_field : ∀ {k : Z3 → ℝ} {lam : ℝ} {τ η : Z3 → ℝ},
+  BCCSteady k lam τ η →
+    0 < lam →
+      (∀ (x : Z3), x ≠ 0 → k x = 0) →
+        0 ≤ k 0 →
+          (∀ (x : Z3), 0 ≤ τ x) →
+            ∀ {n₀ : ℝ},
+              0 < n₀ →
+                BCCGreenAsymptotics cBCC →
+                  have Q : ℝ := source k lam τ;
+                  have M : ℝ := cBCC * Q;
+                  (∀ (x : Z3), potential lam τ η x = Q * G x) ∧
+                    (∀ (x : Z3),
+                        clockAt τ η x = Nr (potential lam τ η x) ∧ rulerAt n₀ τ η x = Lr (potential lam τ η x)) ∧
+                      (∀ (x : Z3),
+                          0 < M →
+                            0 < potential lam τ η x →
+                              potential lam τ η x < 2 →
+                                S1 M Nr Lr (potential lam τ η x) ∧ S2 M Lr (potential lam τ η x)) ∧
+                        ∀ ε > 0,
+                          ∃ (R : ℝ),
+                            ∀ (x : Z3),
+                              BCC x →
+                                R ≤ eucl x →
+                                  |potential lam τ η x * eucl x - M| ≤ ε ∧
+                                    |clockAt τ η x - Nr (M / eucl x)| ≤ ε / eucl x ∧
+                                      |rulerAt n₀ τ η x - Lr (M / eucl x)| ≤ ε / eucl x ∧
+                                        |clockAt τ η x - (1 - M / eucl x)| ≤ ε / eucl x ∧
+                                          |rulerAt n₀ τ η x - (1 + M / eucl x)| ≤ ε / eucl x
+@far_field_witness : ∀ {k₀ lam n₀ : ℝ},
+  0 < k₀ →
+    k₀ < 1 →
+      0 < lam →
+        0 < n₀ →
+          BCCGreenAsymptotics cBCC →
+            0 < cBCC * Qw k₀ ∧
+              ∀ ε > 0,
+                ∃ (R : ℝ),
+                  ∀ (x : Z3),
+                    BCC x →
+                      R ≤ eucl x →
+                        |potential lam (τw k₀ lam) (ηw k₀ lam) x * eucl x - cBCC * Qw k₀| ≤ ε ∧
+                          |clockAt (τw k₀ lam) (ηw k₀ lam) x - (1 - cBCC * Qw k₀ / eucl x)| ≤ ε / eucl x ∧
+                            |rulerAt n₀ (τw k₀ lam) (ηw k₀ lam) x - (1 + cBCC * Qw k₀ / eucl x)| ≤ ε / eucl x
+pot_far : BCCGreenAsymptotics cBCC →
+  ∀ {S : Finset Z3},
+    (∀ s ∈ S, BCC s) →
+      ∀ (Q : Z3 → ℝ), Filter.Tendsto (fun (x : Z3) => pot S Q x * eucl x) far (nhds (cBCC * ∑ s ∈ S, Q s))
+shape_independent : BCCGreenAsymptotics cBCC →
+  ∀ {S S' : Finset Z3},
+    (∀ s ∈ S, BCC s) →
+      (∀ s ∈ S', BCC s) →
+        ∀ (Q Q' : Z3 → ℝ),
+          ∑ s ∈ S, Q s = ∑ s ∈ S', Q' s →
+            ∀ ε > 0, ∃ (R : ℝ), ∀ (x : Z3), BCC x → R ≤ eucl x → |pot S Q x - pot S' Q' x| ≤ ε / eucl x
+@schwarzschild_extended : ∀ {k : Z3 → ℝ} {lam : ℝ} {τ η : Z3 → ℝ},
+  BCCSteady k lam τ η →
+    0 < lam →
+      ∀ {S : Finset Z3},
+        (∀ s ∈ S, BCC s) →
+          (∀ x ∉ S, k x = 0) →
+            (∀ (x : Z3), 0 ≤ k x) →
+              (∀ (x : Z3), k x < 1) →
+                ∀ {n₀ : ℝ},
+                  0 < n₀ →
+                    BCCGreenAsymptotics cBCC →
+                      have Q : Z3 → ℝ := srcAt k lam τ;
+                      have M : ℝ := cBCC * ∑ s ∈ S, Q s;
+                      (∀ (x : Z3), potential lam τ η x = pot S Q x) ∧
+                        (∀ (s : Z3), 0 ≤ Q s) ∧
+                          (∀ (x : Z3), 0 ≤ potential lam τ η x ∧ potential lam τ η x < 2) ∧
+                            (∀ (x : Z3),
+                                clockAt τ η x = Nr (potential lam τ η x) ∧
+                                  rulerAt n₀ τ η x = Lr (potential lam τ η x)) ∧
+                              ∀ ε > 0,
+                                ∃ (R : ℝ),
+                                  ∀ (x : Z3),
+                                    BCC x →
+                                      R ≤ eucl x →
+                                        |potential lam τ η x * eucl x - M| ≤ ε ∧
+                                          |clockAt τ η x - Nr (M / eucl x)| ≤ ε / eucl x ∧
+                                            |rulerAt n₀ τ η x - Lr (M / eucl x)| ≤ ε / eucl x ∧
+                                              |clockAt τ η x - (1 - M / eucl x)| ≤ ε / eucl x ∧
+                                                |rulerAt n₀ τ η x - (1 + M / eucl x)| ≤ ε / eucl x
+@extended_not_vacuous : ∀ {lam : ℝ} {S : Finset Z3},
+  S.Nonempty →
+    (∀ s ∈ S, BCC s) →
+      ∀ {k : Z3 → ℝ},
+        (∀ s ∈ S, 0 < k s) →
+          (∀ s ∈ S, k s < 1) →
+            0 < lam →
+              BCCGreenAsymptotics cBCC →
+                ∃ (τ : Z3 → ℝ) (η : Z3 → ℝ),
+                  BCCSteady (kS S k) lam τ η ∧
+                    0 < cBCC * ∑ s ∈ S, srcAt (kS S k) lam τ s ∧
+                      ∀ ε > 0,
+                        ∃ (R : ℝ),
+                          ∀ (x : Z3),
+                            BCC x →
+                              R ≤ eucl x → |potential lam τ η x * eucl x - cBCC * ∑ s ∈ S, srcAt (kS S k) lam τ s| ≤ ε
+binding_energy : BCCGreenAsymptotics cBCC →
+  ∀ {κa κb : ℝ},
+    0 < κa →
+      κa < 1 →
+        0 < κb →
+          κb < 1 →
+            ∀ ε > 0,
+              ∃ (R : ℝ),
+                ∀ (a b : Z3) (k τ η : Z3 → ℝ) (lam : ℝ),
+                  0 < lam →
+                    k a = κa →
+                      k b = κb →
+                        BCC (a - b) →
+                          R ≤ eucl (a - b) →
+                            BCCSteady (kS {a, b} k) lam τ η →
+                              |eucl (a - b) *
+                                        (cBCC *
+                                          (Qw κa - srcAt (kS {a, b} k) lam τ a +
+                                            (Qw κb - srcAt (kS {a, b} k) lam τ b))) -
+                                      cBCC * Qw κa * (cBCC * Qw κb)| ≤
+                                  ε ∧
+                                |eucl (a - b) * (cBCC * (Qw κa - srcAt (kS {a, b} k) lam τ a)) -
+                                        cBCC * Qw κa * (cBCC * Qw κb) / 2| ≤
+                                    ε ∧
+                                  |eucl (a - b) * (cBCC * (Qw κb - srcAt (kS {a, b} k) lam τ b)) -
+                                        cBCC * Qw κa * (cBCC * Qw κb) / 2| ≤
+                                    ε
+lazy_F : BCCGreenAsymptotics cBCC → ∀ ε > 0, ∃ (R : ℝ), ∀ (x : Z3), R ≤ eucl x → |Gz x - cL / eucl x| ≤ ε / eucl x
+@schwarzschild_lazy : ∀ {k : Z3 → ℝ} {lam : ℝ} {τ η : Z3 → ℝ},
+  LazySteady k lam τ η →
+    0 < lam →
+      ∀ {S : Finset Z3},
+        (∀ x ∉ S, k x = 0) →
+          (∀ (x : Z3), 0 ≤ k x) →
+            (∀ (x : Z3), k x < 1) →
+              ∀ {n₀ : ℝ},
+                0 < n₀ →
+                  BCCGreenAsymptotics cBCC →
+                    have Q : Z3 → ℝ := srcL k lam τ;
+                    have M : ℝ := cL * ∑ s ∈ S, Q s;
+                    (∀ (x : Z3), potential lam τ η x = potL S Q x) ∧
+                      (∀ (s : Z3), 0 ≤ Q s) ∧
+                        (∀ (x : Z3), 0 ≤ potential lam τ η x ∧ potential lam τ η x < 2) ∧
+                          (∀ (x : Z3),
+                              clockAt τ η x = Nr (potential lam τ η x) ∧ rulerAt n₀ τ η x = Lr (potential lam τ η x)) ∧
+                            (∀ (x : Z3),
+                                0 < M →
+                                  0 < potential lam τ η x →
+                                    potential lam τ η x < 2 →
+                                      S1 M Nr Lr (potential lam τ η x) ∧ S2 M Lr (potential lam τ η x)) ∧
+                              ∀ ε > 0,
+                                ∃ (R : ℝ),
+                                  ∀ (x : Z3),
+                                    R ≤ eucl x →
+                                      |potential lam τ η x * eucl x - M| ≤ ε ∧
+                                        |clockAt τ η x - Nr (M / eucl x)| ≤ ε / eucl x ∧
+                                          |rulerAt n₀ τ η x - Lr (M / eucl x)| ≤ ε / eucl x ∧
+                                            |clockAt τ η x - (1 - M / eucl x)| ≤ ε / eucl x ∧
+                                              |rulerAt n₀ τ η x - (1 + M / eucl x)| ≤ ε / eucl x
+lazy_binding_energy : BCCGreenAsymptotics cBCC →
+  ∀ {κa κb : ℝ},
+    0 < κa →
+      κa < 1 →
+        0 < κb →
+          κb < 1 →
+            ∀ ε > 0,
+              ∃ (R : ℝ),
+                ∀ (a b : Z3) (k τ η : Z3 → ℝ) (lam : ℝ),
+                  0 < lam →
+                    k a = κa →
+                      k b = κb →
+                        R ≤ eucl (a - b) →
+                          LazySteady (kS {a, b} k) lam τ η →
+                            |eucl (a - b) *
+                                      (cL *
+                                        (Qw κa - srcL (kS {a, b} k) lam τ a + (Qw κb - srcL (kS {a, b} k) lam τ b))) -
+                                    cL * Qw κa * (cL * Qw κb)| ≤
+                                ε ∧
+                              |eucl (a - b) * (cL * (Qw κa - srcL (kS {a, b} k) lam τ a)) -
+                                      cL * Qw κa * (cL * Qw κb) / 2| ≤
+                                  ε ∧
+                                |eucl (a - b) * (cL * (Qw κb - srcL (kS {a, b} k) lam τ b)) -
+                                      cL * Qw κa * (cL * Qw κb) / 2| ≤
+                                  ε

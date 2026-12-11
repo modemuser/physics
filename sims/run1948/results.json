@@ -1,0 +1,287 @@
+{
+ "1 one-way out (depends on eps)": "-b*(v - 1)/(a - b*epsilon*(v - 1))",
+ "1 one-way back (depends on eps)": "b*(v + 1)/(a - b*epsilon*(v + 1))",
+ "1 two-way along": "b*(1 - v**2)/a",
+ "1 two-way across": "d*sqrt(1 - v**2)/a",
+ "1 SR values (a=1/gamma, b=gamma, d=1): along, across": [
+  "1",
+  "1"
+ ],
+ "1 eps in two-way": "0",
+ "1 d ln m / d ln delta at 2/9 (tau, e, mu)": [
+  "-0.058219061",
+  "-11.441951",
+  "1.0344674"
+ ],
+ "3 e1 (sum of roots / A)": "3",
+ "3 e2 (pair sum of roots / A^2)": "3/2",
+ "3 e3 - (-1/2 + cos(3 delta)/sqrt2)": "0",
+ "3 sum of masses / A^2": "6",
+ "3 Q": "2/3",
+ "3 numeric check e3": [
+  "1.80780628168388e-17",
+  "-1.72184642118424e-16",
+  "-5.30544329388356e-17"
+ ],
+ "0 pole masses: amplitude - sqrt2": "-4.67384e-6",
+ "0 pole masses: delta - 2/9": "2.53967e-6",
+ "0 pole masses: Q - 2/3 and its error from the tau": [
+  "-2.20326e-6",
+  "5.08096e-6"
+ ],
+ "0 reproduced: delta from mu/e at amplitude sqrt2": "0.222222047074",
+ "0 reproduced: relative shortfall": "7.88168e-7",
+ "0 reproduced: d ln(mu/e)/d delta": "56.143883",
+ "0 shortfall error from mu/e": "1.763e-9",
+ "2d eps (A = sqrt2 (1 + eps), delta = 2/9, mu/e exact)": "-2.1321872e-7",
+ "2d d ln(mu/e)/d ln A": "46.119391",
+ "2d eps error from mu/e": "4.77e-10",
+ "2d tau mass predicted (MeV)": "1776.966509",
+ "2d tau: (pred - measured)/sigma": "0.4057",
+ "2d Q - 2/3": "-1.42146e-7",
+ "2d (Q_measured - Q_d)/sigma": "-0.4057",
+ "2d compare: tau from A = sqrt2 with fitted phase (Koide)": "1776.969027",
+ "2d compare: tau from A = sqrt2, delta = 2/9, m_e": "1776.984971",
+ "2d tau mass error needed to tell (d) from Koide (MeV)": "0.002518",
+ "2d the same, relative": "1.417e-6",
+ "2e running masses at a common scale": [
+  {
+   "scale": "m_e",
+   "mode": "alpha fixed",
+   "mu/e rel. change": "0.0188834",
+   "A - sqrt2": "0.00247701",
+   "delta - 2/9": "-0.00110614",
+   "Q - 2/3": "0.0011687"
+  },
+  {
+   "scale": "m_e",
+   "mode": "alpha running",
+   "mu/e rel. change": "0.0188834",
+   "A - sqrt2": "0.00247701",
+   "delta - 2/9": "-0.00110614",
+   "Q - 2/3": "0.0011687"
+  },
+  {
+   "scale": "m_mu",
+   "mode": "alpha fixed",
+   "mu/e rel. change": "0.0185335",
+   "A - sqrt2": "0.00243097",
+   "delta - 2/9": "-0.0010855",
+   "Q - 2/3": "0.00114696"
+  },
+  {
+   "scale": "m_mu",
+   "mode": "alpha running",
+   "mu/e rel. change": "0.0186874",
+   "A - sqrt2": "0.00245122",
+   "delta - 2/9": "-0.00109458",
+   "Q - 2/3": "0.00115652"
+  },
+  {
+   "scale": "m_tau",
+   "mode": "alpha fixed",
+   "mu/e rel. change": "0.0183534",
+   "A - sqrt2": "0.00240728",
+   "delta - 2/9": "-0.00107488",
+   "Q - 2/3": "0.00113577"
+  },
+  {
+   "scale": "m_tau",
+   "mode": "alpha running",
+   "mu/e rel. change": "0.0186669",
+   "A - sqrt2": "0.00244852",
+   "delta - 2/9": "-0.00109337",
+   "Q - 2/3": "0.00115524"
+  },
+  {
+   "scale": "m_Z",
+   "mode": "alpha fixed",
+   "mu/e rel. change": "0.0181079",
+   "A - sqrt2": "0.00237499",
+   "delta - 2/9": "-0.00106041",
+   "Q - 2/3": "0.00112052"
+  },
+  {
+   "scale": "m_Z",
+   "mode": "alpha running",
+   "mu/e rel. change": "0.0187531",
+   "A - sqrt2": "0.00245986",
+   "delta - 2/9": "-0.00109845",
+   "Q - 2/3": "0.0011606"
+  },
+  {
+   "scale": "1e19 MeV",
+   "mode": "alpha fixed",
+   "mu/e rel. change": "0.0163164",
+   "A - sqrt2": "0.00213935",
+   "delta - 2/9": "-0.000954845",
+   "Q - 2/3": "0.00100926"
+  },
+  {
+   "scale": "1e19 MeV",
+   "mode": "alpha running",
+   "mu/e rel. change": "0.0194919",
+   "A - sqrt2": "0.00255706",
+   "delta - 2/9": "-0.00114202",
+   "Q - 2/3": "0.0012065"
+  }
+ ],
+ "2e one-loop shift of mu/e, first order (scale independent)": "0.0185765",
+ "2e needed shift of mu/e (form at 2/9, sqrt2 against measured)": "9.83354e-6",
+ "2e ratio one-loop / needed": "1889.1",
+ "2e m(m), alpha fixed: mu/e rel. change, A - sqrt2, delta - 2/9": [
+  "2.29589e-41",
+  "-4.67384e-6",
+  "2.53967e-6"
+ ],
+ "2e m(m), alpha running: mu/e rel. change, A - sqrt2, delta - 2/9": [
+  "-1.92922e-5",
+  "-9.45522e-6",
+  "4.97335e-6"
+ ],
+ "2e universal log coefficient needed, cc": "1.84438e-6",
+ "2e cc / (3 alpha / 2 pi)": "0.000529351",
+ "2e cc / (alpha/pi)^2": "0.341837",
+ "2e tau predicted with cc (MeV), and (pred - meas)/sigma": [
+  "1776.958247",
+  "0.3139"
+ ],
+ "4 candidates": [
+  {
+   "what": "Sun against the background, 369.82 km/s (CRY-1571, at source): beta^2/2",
+   "value": "7.609e-7",
+   "over shortfall": "0.9654",
+   "within factor e": true,
+   "within 5 per cent": true
+  },
+  {
+   "what": "year's mean for the Earth (CRY-1571)",
+   "value": "7.658e-7",
+   "over shortfall": "0.9716",
+   "within factor e": true,
+   "within 5 per cent": true
+  },
+  {
+   "what": "Sun about the Galaxy, 220 km/s (memory): beta^2/2",
+   "value": "2.693e-7",
+   "over shortfall": "0.3416",
+   "within factor e": false,
+   "within 5 per cent": false
+  },
+  {
+   "what": "Sun about the Galaxy, 240 km/s (memory): beta^2/2",
+   "value": "3.204e-7",
+   "over shortfall": "0.4066",
+   "within factor e": true,
+   "within 5 per cent": false
+  },
+  {
+   "what": "Galaxy against the background, about 550 km/s (memory): beta^2/2",
+   "value": "1.683e-6",
+   "over shortfall": "2.135",
+   "within factor e": true,
+   "within 5 per cent": false
+  },
+  {
+   "what": "Local Group against the background, 627 km/s (memory): beta^2/2",
+   "value": "2.187e-6",
+   "over shortfall": "2.775",
+   "within factor e": false,
+   "within 5 per cent": false
+  },
+  {
+   "what": "escape from the Galaxy at the Sun, about 540 km/s (memory): beta^2/2 = its potential",
+   "value": "1.622e-6",
+   "over shortfall": "2.058",
+   "within factor e": true,
+   "within 5 per cent": false
+  },
+  {
+   "what": "background dipole, beta = 1.2336e-3 squared (memory)",
+   "value": "1.522e-6",
+   "over shortfall": "1.931",
+   "within factor e": true,
+   "within 5 per cent": false
+  },
+  {
+   "what": "Earth's orbit, 29.78 km/s: beta^2/2",
+   "value": "4.934e-9",
+   "over shortfall": "0.00626",
+   "within factor e": false,
+   "within 5 per cent": false
+  },
+  {
+   "what": "Sun's potential at the Earth, GM/rc^2 (memory)",
+   "value": "9.87e-9",
+   "over shortfall": "0.01252",
+   "within factor e": false,
+   "within 5 per cent": false
+  },
+  {
+   "what": "Sun's surface potential (memory)",
+   "value": "2.12e-6",
+   "over shortfall": "2.69",
+   "within factor e": true,
+   "within 5 per cent": false
+  },
+  {
+   "what": "Earth's surface potential (memory)",
+   "value": "6.96e-10",
+   "over shortfall": "0.0008831",
+   "within factor e": false,
+   "within 5 per cent": false
+  },
+  {
+   "what": "potential of the local supercluster, order (memory)",
+   "value": "1.0e-5",
+   "over shortfall": "12.69",
+   "within factor e": false,
+   "within 5 per cent": false
+  },
+  {
+   "what": "2 alpha^3 (pure number; alpha from memory)",
+   "value": "7.772e-7",
+   "over shortfall": "0.9861",
+   "within factor e": true,
+   "within 5 per cent": true
+  },
+  {
+   "what": "alpha^3",
+   "value": "3.886e-7",
+   "over shortfall": "0.493",
+   "within factor e": true,
+   "within 5 per cent": false
+  },
+  {
+   "what": "(alpha/pi)^2",
+   "value": "5.395e-6",
+   "over shortfall": "6.846",
+   "within factor e": false,
+   "within 5 per cent": false
+  },
+  {
+   "what": "(m_e/m_p)^2 (memory)",
+   "value": "2.966e-7",
+   "over shortfall": "0.3763",
+   "within factor e": true,
+   "within 5 per cent": false
+  },
+  {
+   "what": "alpha^2 m_e/m_mu",
+   "value": "2.575e-7",
+   "over shortfall": "0.3268",
+   "within factor e": false,
+   "within 5 per cent": false
+  }
+ ],
+ "4 count within a factor e": "10",
+ "4 chance of a hit within 3.5 per cent, N=6, decades=2": "0.0878",
+ "4 chance of a hit within 3.5 per cent, N=6, decades=3": "0.0593",
+ "4 chance of a hit within 3.5 per cent, N=6, decades=4": "0.0447",
+ "4 chance of a hit within 3.5 per cent, N=12, decades=2": "0.168",
+ "4 chance of a hit within 3.5 per cent, N=12, decades=3": "0.115",
+ "4 chance of a hit within 3.5 per cent, N=12, decades=4": "0.0875",
+ "4 chance of a hit within 3.5 per cent, N=18, decades=2": "0.241",
+ "4 chance of a hit within 3.5 per cent, N=18, decades=3": "0.168",
+ "4 chance of a hit within 3.5 per cent, N=18, decades=4": "0.128"
+}

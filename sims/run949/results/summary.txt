@@ -1,0 +1,77 @@
+PROBE v2 — fall from rest (2D plane), lambda_ray = measured / walk's own rays (1 = falls as predicted)
+  a= 24 axis m=2.0 w=4: 0.9948 ± 0.0005 [match]  g/gN=0.958 (rays 0.959); vs GR rays 0.956; clock 0.9936; edge 0.0e+00
+  a= 24 diag m=2.0 w=4: 0.9968 ± 0.0036 [match]  g/gN=0.962 (rays 0.962); vs GR rays 0.962; clock 0.9959; edge 0.0e+00
+  a= 32 axis m=2.0 w=4: 0.9953 ± 0.0001 [match]  g/gN=0.960 (rays 0.957); vs GR rays 0.959; clock 0.9942; edge 0.0e+00
+  a= 32 diag m=2.0 w=4: 0.9949 ± 0.0015 [match]  g/gN=0.963 (rays 0.962); vs GR rays 0.962; clock 0.9949; edge 0.0e+00
+  a= 48 axis m=2.0 w=4: 0.9957 ± 0.0001 [match]  g/gN=0.970 (rays 0.963); vs GR rays 0.959; clock 0.9949; edge 2.4e-04
+  a= 48 diag m=2.0 w=4: 0.9924 ± 0.0018 [match]  g/gN=0.964 (rays 0.969); vs GR rays 0.960; clock 0.9939; edge 1.7e-04
+  a= 64 axis m=2.0 w=4: 0.9947 ± 0.0001 [invalid (wall)]  g/gN=0.976 (rays 0.970); vs GR rays 0.957; clock 0.9935; edge 2.3e-02
+  a= 64 diag m=2.0 w=4: 0.9945 ± 0.0023 [invalid (wall)]  g/gN=0.975 (rays 0.977); vs GR rays 0.962; clock 0.9941; edge 2.1e-02
+  a= 48 axis m=2.0 w=3: 0.9963 ± 0.0001 [invalid (wall)]  g/gN=0.937 (rays 0.930); vs GR rays 0.931; clock 0.9952; edge 1.4e-03
+  a= 48 axis m=2.0 w=6: 0.9948 ± 0.0002 [match]  g/gN=1.005 (rays 0.998); vs GR rays 0.978; clock 0.9942; edge 1.4e-04
+  a= 48 axis m=2.0 w=8: 0.9932 ± 0.0004 [match]  g/gN=1.028 (rays 1.029); vs GR rays 0.982; clock 0.9927; edge 6.7e-04
+  a= 32 axis m=1.0 w=4: 0.9992 ± 0.0001 [match]  g/gN=0.960 (rays 0.949); vs GR rays 0.960; clock 0.9973; edge 3.0e-04
+  a= 40 diag m=1.5 w=5: 0.9966 ± 0.0021 [match]  g/gN=0.998 (rays 0.988); vs GR rays 0.975; clock 0.9960; edge 4.0e-05
+  a= 56 axis m=3.0 w=3.5: 0.9974 ± 0.0001 [match]  g/gN=0.957 (rays 0.951); vs GR rays 0.950; clock 0.9967; edge 4.1e-05
+PROBE v2 — light (Weyl), kappa_eff = 4*lambda_L (clock only 2*lambda)
+  b=24 k0=0.8 w=8: kappa_eff 3.802 ± 0.006 [invalid (wall)]; clock 1.911 ± 0.003 [invalid (wall)]; rays full/clock 1.890; edge 2.0e-03
+  b=32 k0=0.8 w=8: kappa_eff 3.911 ± 0.007 [invalid (wall)]; clock 1.989 ± 0.006 [invalid (wall)]; rays full/clock 1.984; edge 1.4e-03
+  b=48 k0=0.8 w=8: kappa_eff 3.977 ± 0.009 [match]; clock 1.997 ± 0.013 [match]; rays full/clock 1.998; edge 1.7e-04
+  b=24 k0=0.5 w=12: kappa_eff 3.933 ± 0.007 [invalid (wall)]; clock 1.790 ± 0.006 [invalid (wall)]; rays full/clock 1.865; edge 1.7e-03
+  b=32 k0=0.5 w=12: kappa_eff 4.162 ± 0.013 [invalid (wall)]; clock 1.950 ± 0.012 [invalid (wall)]; rays full/clock 1.901; edge 1.4e-03
+  b=48 k0=0.5 w=12: kappa_eff 3.960 ± 0.015 [match]; clock 1.976 ± 0.016 [match]; rays full/clock 1.997; edge 2.2e-04
+  b=40 k0=0.6 w=10: kappa_eff 3.946 ± 0.009 [match]; clock 1.973 ± 0.013 [match]; rays full/clock 1.992; edge 5.3e-04
+PROBE v2 — 3D check
+  fall3d: lambda 0.9830 ± 0.0006 [invalid (wall)]; edge 1.0e-01
+  fall2d: lambda 0.9987 ± 0.0006 [invalid (wall)]; edge 3.2e-03
+  light2d: lambda 0.9801 ± 0.0082 [invalid (wall)]; edge 1.1e-02
+  light3d: lambda 0.9917 ± 0.0094 [invalid (wall)]; edge 1.1e-02
+3D vs 2D fall (adaptive box)
+  fall3d: lambda_ray 0.9822 ± 0.0007 [match]; g/gN 0.895 (rays 0.910); edge 0.0e+00
+  fall2d: lambda_ray 0.9982 ± 0.0009 [match]; g/gN 0.959 (rays 0.957); edge 0.0e+00
+ORBIT A: M=2.0 a=60 m=1.6 w=16
+  full: precession -6.3073 ± 0.0560 rad/orbit (rays nan, GR rays nan, point GR nan, 6piM/a(1-e^2) 6.1682) []; period 155.4 ± 31.7 (rays nan) []; Kepler 5.3510 (rays nan, point GR nan); e 0.023; edge 4.3e-03
+  clock: precession -6.2816 ± 0.0148 rad/orbit (rays nan, GR rays -6.3182, point GR nan, 6piM/a(1-e^2) 5.8381) []; period 141.8 ± 10.1 (rays nan) []; Kepler 3.7831 (rays nan, point GR nan); e 0.005; edge 6.1e-03
+EQUIV
+  m=0.5 w=3 eps=0.1 smooth: lambda_ray 1.0760 ± 0.0014 [fails]; g/gN 0.502 (rays 0.493); vs GR rays 1.041; edge 0.0e+00
+  m=0.5 w=4 eps=0.1 smooth: lambda_ray 1.0497 ± 0.0005 [fails]; g/gN 0.715 (rays 0.693); vs GR rays 1.032; edge 0.0e+00
+  m=0.5 w=6 eps=0.1 smooth: lambda_ray 1.0204 ± 0.0002 [inconclusive]; g/gN 0.939 (rays 0.901); vs GR rays 0.996; edge 0.0e+00
+  m=0.5 w=8 eps=0.1 smooth: lambda_ray 1.0031 ± 0.0002 [match]; g/gN 1.018 (rays 0.995); vs GR rays 0.994; edge 0.0e+00
+  m=1.0 w=3 eps=0.1 smooth: lambda_ray 1.0008 ± 0.0002 [match]; g/gN 0.897 (rays 0.877); vs GR rays 0.952; edge 0.0e+00
+  m=1.0 w=4 eps=0.1 smooth: lambda_ray 0.9949 ± 0.0001 [match]; g/gN 0.975 (rays 0.956); vs GR rays 0.963; edge 0.0e+00
+  m=1.0 w=6 eps=0.1 smooth: lambda_ray 0.9930 ± 0.0001 [match]; g/gN 1.017 (rays 1.004); vs GR rays 0.976; edge 0.0e+00
+  m=1.0 w=8 eps=0.1 smooth: lambda_ray 0.9914 ± 0.0003 [match]; g/gN 1.040 (rays 1.036); vs GR rays 0.982; edge 0.0e+00
+  m=2.0 w=3 eps=0.05 smooth: lambda_ray 0.9950 ± 0.0001 [match]; g/gN 0.939 (rays 0.931); vs GR rays 0.930; edge 0.0e+00
+  m=2.0 w=4 eps=0.05 smooth: lambda_ray 0.9945 ± 0.0001 [match]; g/gN 0.971 (rays 0.964); vs GR rays 0.958; edge 0.0e+00
+  m=2.0 w=6 eps=0.05 smooth: lambda_ray 0.9937 ± 0.0002 [match]; g/gN 1.003 (rays 0.999); vs GR rays 0.977; edge 0.0e+00
+  m=2.0 w=8 eps=0.05 smooth: lambda_ray 0.9908 ± 0.0003 [match]; g/gN 1.030 (rays 1.031); vs GR rays 0.980; edge 0.0e+00
+  m=4.0 w=3 eps=0.025 smooth: lambda_ray 0.9947 ± 0.0001 [match]; g/gN 0.928 (rays 0.928); vs GR rays 0.932; edge 0.0e+00
+  m=4.0 w=4 eps=0.025 smooth: lambda_ray 0.9946 ± 0.0002 [match]; g/gN 0.959 (rays 0.959); vs GR rays 0.957; edge 0.0e+00
+  m=4.0 w=6 eps=0.025 smooth: lambda_ray 0.9931 ± 0.0002 [match]; g/gN 0.991 (rays 0.993); vs GR rays 0.974; edge 1.0e-06
+  m=4.0 w=8 eps=0.025 smooth: lambda_ray 0.9912 ± 0.0005 [match]; g/gN 1.019 (rays 1.023); vs GR rays 0.976; edge 0.0e+00
+TICKS
+  m=1.0 w=4 eps=0.025 smooth: lambda_ray 0.9985 ± 0.0001 [match]; g/gN 0.977 (rays 0.956); vs GR rays 0.966; edge 0.0e+00
+  m=2.0 w=4 eps=0.025 smooth: lambda_ray 0.9969 ± 0.0001 [match]; g/gN 0.971 (rays 0.964); vs GR rays 0.960; edge 0.0e+00
+  m=1.0 w=4 eps=0.05 smooth: lambda_ray 0.9980 ± 0.0001 [match]; g/gN 0.977 (rays 0.956); vs GR rays 0.966; edge 0.0e+00
+  m=2.0 w=4 eps=0.05 smooth: lambda_ray 0.9945 ± 0.0001 [match]; g/gN 0.971 (rays 0.964); vs GR rays 0.958; edge 0.0e+00
+  m=1.0 w=4 eps=0.1 smooth: lambda_ray 0.9949 ± 0.0001 [match]; g/gN 0.975 (rays 0.956); vs GR rays 0.963; edge 0.0e+00
+  m=2.0 w=4 eps=0.1 smooth: lambda_ray 0.9839 ± 0.0001 [match]; g/gN 0.961 (rays 0.964); vs GR rays 0.948; edge 0.0e+00
+  m=1.0 w=4 eps=0.15 smooth: lambda_ray 0.9900 ± 0.0001 [match]; g/gN 0.971 (rays 0.956); vs GR rays 0.958; edge 0.0e+00
+  m=2.0 w=4 eps=0.15 smooth: lambda_ray 0.9661 ± 0.0001 [fails]; g/gN 0.943 (rays 0.964); vs GR rays 0.931; edge 0.0e+00
+  m=1.0 w=4 eps=0.2 smooth: lambda_ray 0.9829 ± 0.0001 [match]; g/gN 0.962 (rays 0.956); vs GR rays 0.951; edge 0.0e+00
+  m=2.0 w=4 eps=0.2 smooth: lambda_ray 0.9414 ± 0.0001 [fails]; g/gN 0.916 (rays 0.964); vs GR rays 0.907; edge 0.0e+00
+  m=1.0 w=4 eps=0.3 smooth: lambda_ray 0.9631 ± 0.0001 [fails]; g/gN 0.944 (rays 0.956); vs GR rays 0.932; edge 0.0e+00
+  m=2.0 w=4 eps=0.3 smooth: lambda_ray 0.8695 ± 0.0001 [fails]; g/gN 0.847 (rays 0.964); vs GR rays 0.838; edge 0.0e+00
+  m=2.0 w=4 eps=0.05 ticked/random: lambda_ray 0.8073 ± 0.0011 [fails]; g/gN 0.726 (rays 0.964); vs GR rays 0.778; edge 0.0e+00
+  m=2.0 w=4 eps=0.1 ticked/random: lambda_ray 0.7633 ± 0.0008 [fails]; g/gN 0.657 (rays 0.964); vs GR rays 0.735; edge 0.0e+00
+  m=2.0 w=4 eps=0.05 ticked/zero: lambda_ray 0.9166 ± 0.0007 [fails]; g/gN 0.801 (rays 0.964); vs GR rays 0.883; edge 0.0e+00
+  m=2.0 w=4 eps=0.1 ticked/zero: lambda_ray 0.7583 ± 0.0004 [fails]; g/gN 0.607 (rays 0.964); vs GR rays 0.730; edge 0.0e+00
+LEAK
+  gamma=0.0 m=1.0: lambda_ray 0.9966 ± 0.0180; g/gN 0.969 ± 0.016; end spread 20.5
+  gamma=0.0 m=2.0: lambda_ray 1.0036 ± 0.0109; g/gN 0.970 ± 0.012; end spread 11.1
+  gamma=0.003 m=1.0: lambda_ray 0.6943 ± 0.0240; g/gN 0.554 ± 0.020; end spread 23.2
+  gamma=0.003 m=2.0: lambda_ray 0.7336 ± 0.0124; g/gN 0.582 ± 0.015; end spread 13.5
+  gamma=0.03 m=1.0: lambda_ray 0.0562 ± 0.0413; g/gN -0.104 ± 0.026; end spread 22.2
+  gamma=0.03 m=2.0: lambda_ray 0.1321 ± 0.0362; g/gN -0.002 ± 0.024; end spread 13.9
+  gamma=0.3 m=1.0: lambda_ray -0.0303 ± 0.0253; g/gN -0.005 ± 0.020; end spread 10.0
+  gamma=0.3 m=2.0: lambda_ray -0.0100 ± 0.0113; g/gN 0.014 ± 0.014; end spread 6.7

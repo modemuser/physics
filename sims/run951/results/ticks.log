@@ -1,0 +1,9 @@
+17:08:02   ticked/random eps=0.1: lambda_ray 0.7633 ± 0.0008; shortfall 0.2367; g/gN 0.657; edge 0.0e+00; 14s
+17:08:38   ticked/random eps=0.05: lambda_ray 0.8073 ± 0.0011; shortfall 0.1927; g/gN 0.726; edge 0.0e+00; 30s
+17:09:37   ticked/random eps=0.025: lambda_ray 0.9179 ± 0.0008; shortfall 0.0821; g/gN 0.795; edge 0.0e+00; 53s
+17:11:13   ticked/random eps=0.0125: lambda_ray 0.9887 ± 0.0001; shortfall 0.0113; g/gN 0.965; edge 0.0e+00; 90s
+17:11:37   ticked/zero eps=0.1: lambda_ray 0.7583 ± 0.0004; shortfall 0.2417; g/gN 0.607; edge 0.0e+00; 18s
+17:12:13   ticked/zero eps=0.05: lambda_ray 0.9166 ± 0.0007; shortfall 0.0834; g/gN 0.801; edge 0.0e+00; 30s
+17:13:11   ticked/zero eps=0.025: lambda_ray 0.9487 ± 0.0005; shortfall 0.0513; g/gN 0.830; edge 0.0e+00; 52s
+17:14:52   ticked/zero eps=0.0125: lambda_ray 0.9921 ± 0.0001; shortfall 0.0079; g/gN 0.967; edge 0.0e+00; 95s
+17:16:14   smooth eps=0.0125: lambda_ray 0.9978 ± 0.0001

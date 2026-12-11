@@ -1,0 +1,52 @@
+{
+  "E9_T9_rank": 1,
+  "E9_nilp2": 0.0,
+  "spectra": {
+    "E8_W": {
+      "max_mod": 1.000000000000001,
+      "min_mod": 0.9999999999999962,
+      "all_unit_circle": true,
+      "hyperbolic_real_eigs": []
+    },
+    "E9_T9": {
+      "max_mod": 1.000000000000001,
+      "min_mod": 0.9999999999999996,
+      "all_unit_circle": true,
+      "hyperbolic_real_eigs": []
+    },
+    "E12_T1": {
+      "max_mod": 1.000000000000001,
+      "min_mod": 0.9999999999999996,
+      "all_unit_circle": true,
+      "hyperbolic_real_eigs": []
+    },
+    "E12_T1_T2": {
+      "max_mod": 1.3836365634062175,
+      "min_mod": 0.7227331413808653,
+      "all_unit_circle": false,
+      "hyperbolic_real_eigs": [
+        0.7227331413808653,
+        1.3836365634062175
+      ]
+    },
+    "E12_T1..T4": {
+      "max_mod": 2.5303377436770735,
+      "min_mod": 0.3952041590095409,
+      "all_unit_circle": false,
+      "hyperbolic_real_eigs": [
+        0.3952041590095409,
+        2.5303377436770735
+      ]
+    },
+    "E12_C12_outward": {
+      "max_mod": 1.261230961137138,
+      "min_mod": 0.7928761906529711,
+      "all_unit_circle": false,
+      "hyperbolic_real_eigs": [
+        0.7928761906529711,
+        1.261230961137138
+      ]
+    }
+  },
+  "walk_unitary": true
+}

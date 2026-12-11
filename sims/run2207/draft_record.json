@@ -1,0 +1,43 @@
+[
+ {
+  "title": "One dial for the atom and the nucleus: the price of a radial node in units of l is the classical frequency ratio W = omega_r/omega_phi = 2 pi/Delta phi; hydrogen, the oscillator and Madelung's lens are its exact values 1, 2, 1/2; the Thomas-Fermi atom sits at W = 0.52 to 0.60, just above the lens, and the Woods-Saxon nucleus (and run 2200's walk) at W = 2.0 to 2.7, just above the oscillator; Madelung's full rule is the window 1/2 < W < l_max/(2 l_max - 1)",
+  "statement": "Proven by hand and computed (run 2207). EBK: near a torus the energy (or, at zero energy, the coupling) depends on W(n_r + 1/2) + (l + 1/2), W = omega_r/omega_phi; near circular orbits W^2 = 3 + rV''/V' = p_F + 2, p_F the force exponent (r d ln|V|/d ln r is -2 on every zero-energy circular orbit, so it is not the dial). At zero energy, in Mercator's t = ln r, u = r^(1/2) w: w'' + [g Q - L^2] w = 0, Q = r^2 U, L = l + 1/2, W = pi/int L dt/sqrt(gQ - L^2), W_circ^2 = -Q''/(2Q) at max Q. Exact families: Poschl-Teller Q ~ sech^2(mu t) (the fish-eye family) W = mu on every orbit; Q = A e^{at} - B e^{2at} W = a (Coulomb 1, oscillator 2); radial limit k1 k2/(k1 + k2) for tails e^{k1 t}, e^{-k2 t}. Madelung's order (n + l, then n) through l <= l_max is the linear grading W n_r + l exactly for 1/2 < W < l_max/(2 l_max - 1): (1/2, 3/5) for l <= 3, (1/2, 4/7) for l <= 4 (Fractions). Thomas-Fermi (run 2199's field): x chi peaks at x = 2.104, W_circ = 0.516 (p_F = -1.734 against the lens's -7/4), W rises to 2/3 in the radial limit; on the threshold tori 1s 0.535 ... 5s 0.601, 2p 0.524, 3d 0.521, 4f 0.520, 5g 0.519; finite differences of sqrt(g_c) 0.52 to 0.58 (lens control 0.500 to 0.505). Woods-Saxon Pb-208-like (no spin-orbit): order 1s 1p 1d 2s 1f 2p 1g 2d 3s 1h 2f 3p 1i 2g 3d 4s 1k, exact linear window (2, 7/3), finite differences 2.0 to 2.74, torus W 2.05 to 2.79; circular W^2 = 3 - (r/a) tanh((r - R)/2a) (proven). Run 2200's walk (r_v = 0, cubic multiplets merged): the same order, window (2, 5/2), finite differences 2.14 to 2.60. NEW relative to CRY-1998 (the three gradings as values of one ratio), CRY-2000 (the atom's dial measured), CRY-1993/1994 (the nucleus's dial measured).",
+  "open": "The dial places the atom and the nucleus; it does not say why the atom's well is wide in ln r and the nucleus's edge sharp. W gives gradings, not degeneracies. Kholodenko-Kauffman (arXiv:1906.05278), Demkov-Ostrovsky and Kitagawara-Barut not opened; Bertrand's ratio and EBK are textbook. Woods-Saxon parameters from memory; spin-orbit not included.",
+  "status": "computed",
+  "kind": "lead",
+  "weight": "major",
+  "rung": "The first atom",
+  "runs": [
+   2207
+  ],
+  "see": [
+   "CRY-1998",
+   "CRY-1999",
+   "CRY-2000",
+   "CRY-1993",
+   "CRY-1994",
+   "CRY-2016"
+  ],
+  "open_class": "lead"
+ },
+ {
+  "title": "The chronon's square doubles the dial: at zero energy r = rho^gamma maps the radial equation in Mercator's coordinate to itself with Q -> gamma^2 Q(gamma tau) and L -> gamma L, so the KS square sends l + 1/2 to L4 + 1 with L4 = 2l for every potential and doubles W; the ladder 1/2 (lens) -> 1 -> 2 (oscillator) holds as values, each step one square, but not as one chain of maps (the middle rung is held by 4D Maxwell and by hydrogen, two different problems)",
+  "statement": "Proven by hand, checked in sympy (run 2207). In d dims at E = 0, R = r^(-(d-2)/2) w(ln r) gives w'' + [g r^2 U - (l + (d-2)/2)^2] w = 0. Under r = rho^gamma, t = gamma tau: (Q, L) -> (gamma^2 Q(gamma tau), gamma L). gamma = 2: 2(l + 1/2) = L4 + 1 with L4 = 2l, the 4D Langer value, for every 3D potential; U4(rho) = 4 rho^2 U(rho^2): the lens R/(r(r+R)^2) -> 4R/(rho^2 + R)^2 (Maxwell's 4D fish-eye, CRY-1999), Coulomb -> 4 (coupling to energy; at E: Q4 = 4g e^{2 tau} + 4E e^{4 tau}, the 4D oscillator), Poschl-Teller mu -> 2 mu. In the plane, Maxwell's index pulled back by z -> z^mu is the mu-fish-eye n^2 = 4mu^2/(r^2 (r^mu + r^-mu)^2): a power map multiplies W by its exponent. Ladder: lens s - 1 = n_r + 2l = 4D Maxwell K on L4 = 2l (W 1/2 -> 1); hydrogen n - 1 = n_r + l -> 4D oscillator N4 = 2(n - 1) (W 1 -> 2). The middle rung W = 1: 4D Maxwell levels hold 1, 5, 14, 30, 55 states, hydrogen and 3D Maxwell n^2; they share W and are joined by Fock's identification, not by a square. Also (exact): Sym^N(R + R^3) = sum_m t^(N-m) Sym^m(R^3), so oscillator shell m of N holons carries N - m time quanta; a holon's time part is tr(chi1 chi2^dag) = <chi2, chi1>, the contraction of its own two chronons (Re q); hydrogen's n_r is the degree in t of the 4D harmonic, the oscillator's the number of space traces, Madelung's the degree in the S^4's fifth coordinate with l costing two chronon indices. In the modem's terms the atom's well is lambda alpha omega(phi) with phi = mu ln r, W = mu (phi = ln|q| gives 1/2); the nucleus's alpha((r - R)/2a) on the linear radius at E < 0 is not a Poschl-Teller well in ln r (W_circ 3.0 to 3.2 for Pb): the step between them is not the Mercator map. NEW relative to CRY-1990/CRY-1999 (the square for Coulomb and the lens only), CRY-1995 (time part), CRY-2016 (traces).",
+  "open": "The chain of squares does not compose through W = 1; what joins 4D Maxwell to hydrogen beyond sharing W (Fock's S^3 vs the S^4) is open. The holon reading of time quanta and traces is a reading. Why the modem's phi should be ln|q| for the atom is open (CRY-1999).",
+  "status": "proven",
+  "kind": "lead",
+  "weight": "minor",
+  "rung": "The first atom",
+  "runs": [
+   2207
+  ],
+  "see": [
+   "CRY-1990",
+   "CRY-1995",
+   "CRY-1999",
+   "CRY-2016",
+   "CRY-1998"
+  ],
+  "open_class": "lead"
+ }
+]

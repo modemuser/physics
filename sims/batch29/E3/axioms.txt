@@ -1,0 +1,7 @@
+'Physics.Attach.Batch29.TheNeutralTable.neutralTable_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch29.TheNeutralTable.neutralL_three_without_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch29.TheNeutralTable.witness_neutral_massive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

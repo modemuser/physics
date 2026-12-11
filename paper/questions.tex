@@ -1,0 +1,160 @@
+% Questions and answers: the objections a referee will raise first, each answered. A companion to the four levels (note, letter, article, book). Source, edit by hand. Build: tectonic questions.tex
+% Sources: a working note of the archive (not in this repository) (C-01 to C-28), a working note of the archive (not in this repository) (d), the article's section "What is added to the mathematics, and where it could be wrong", and the records marked.
+% The established result of each objection in registry/established.json is named in a comment beside its answer.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlength{\parskip}{0.26em}\setlength{\parindent}{0pt}
+\emergencystretch=3em
+\definecolor{markc}{RGB}{90,90,90}
+\newcommand{\mk}[1]{{\color{markc}\textsf{\scriptsize[#1]}}}
+\setlist{itemsep=0.1em,topsep=0.2em}
+\makeatletter\g@addto@macro\normalsize{\setlength\abovedisplayskip{7pt plus 2pt minus 3pt}\setlength\belowdisplayskip{7pt plus 2pt minus 3pt}\setlength\abovedisplayshortskip{2pt plus 2pt}\setlength\belowdisplayshortskip{5pt plus 2pt minus 2pt}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -.6ex \@minus -.2ex}{1.2ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.6ex \@plus .6ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}\makeatother
+\title{Questions and answers\\[0.3em]\large What a referee asks first about the Exceptional Universe, and what we find}
+\author{Thomas Misera\\[0.2em]
+  \small Independent researcher\\
+  \small\url{https://github.com/modemuser/physics}}
+% The version: written by CI from the git tag (paper/version.tex, not tracked); "draft" in a local build.
+\input{levels}
+\IfFileExists{version.tex}{\input{version.tex}}{\newcommand{\paperversion}{draft}}
+\date{Unreviewed work in progress, version \paperversion, \today}
+\begin{document}
+\maketitle
+\levels{questions}
+\vspace{-1.6em}
+
+\begin{quote}\small
+We know what a referee will think first; here is what we find. These questions and answers go with the note, the letter and the article, and answers the questions they raise first. It collects every published objection we found when we read the three papers against the literature, twenty-eight in all, and it puts the ones that stand first: three bite as the papers stand, ten are not decided, and the rest dissolve or are failures the papers already state. Each answer says what would settle it. Marks are as in the papers: \mk{L} proven in Lean 4, \mk{C} computed exactly, \mk{D} computed in digits, \mk{H} by hand, each with its record; a record with no letter names a put-in or an open question.
+\end{quote}
+
+\section*{The objections that stand}
+
+% H-135 (not evaded); C-01
+\paragraph{Is a fourth chiral generation not excluded by the Higgs data?} It is, as we have it. $E_8$ holds four sixteens of one chirality; the turn of nodes 7 and 8 carries three of them round and keeps the fourth apart \mk{L CRY-809}, and with one walker for each chronon the matter content is the four sixteens and not their mirrors, with two members summing to a root only as a Higgs-shaped one \mk{L CRY-838}, so a mass must hop along the Higgs-shaped roots \mk{C CRY-832}. Heavy chiral quarks that take their mass from the Higgs do not decouple from $gg \to H$, and a global fit of the Higgs signal strengths with the electroweak precision data excludes a sequential fourth generation at $5.3\sigma$ against three \cite{eberhardt2012}. No mass for the fourth's neutrino rescues it, and the count of light neutrinos, which the article already holds against us, is the weaker of the two bounds. For the construction to survive, the fourth sixteen must not be a sequential chiral copy: it must not take its mass from the Higgs-shaped roots as the other three do, or it must pair with something into a vector-like set, or it must not be a generation at all. Neither the papers nor the records give such a rule, and CRY-838 points the other way. Until one is found, one of our counts proven in Lean, read as four generations, is excluded by data.
+
+% H-136 (not evaded), beside H-010; C-02
+\paragraph{Does the event of two derive the singlet's correlation, or put it in?} It puts it in. Any local rule on the hidden parts of a root's bits, those of period 3 and 5, stays at 2 in Bell's test \mk{C CRY-2046}, as Bell's theorem says it must \cite{bell1964} and as the loophole-free tests confirm \cite{hensen2015,giustina2015,shalm2015}; the joint rule we built at the meeting reaches $S = 2.8699$, above Tsirelson's $2\sqrt2$, and is excluded \mk{C CRY-2059}. What the computations show is that the day cannot spoil the singlet's law: with
+\[
+P(x, y \mid a, b) = \tfrac14\big(1 - xy\, a\cdot b\big)
+\]
+put in at the detector's meeting, $E(a,b) = -\,a\cdot b$ and $S = 2\sqrt2$ hold for every flight, with no signalling \mk{C CRY-2037, CRY-2058}. That law is an input at the reading, with the one $i$ and the same Hopf image of the reading chronon at both ends; the article says so, and where the note and the letter state the correlation it rests on the same input. One window stays open: every two chronons last shared a place at the one start \mk{C CRY-2047}, the common past that cosmic Bell tests push back and cannot close \cite{handsteiner2017}; that is a window, not a derivation. It is settled by deriving the joint rule from the structure and naming which of Bell's hypotheses it gives up, the locality of the reading or the independence of the settings.
+
+% H-077 (hollow), beside H-004 (not evaded) and H-077; C-03
+\paragraph{Does the walk not have fermion doublers?} It does. On the four null links of $E_{12}$ the walk's net chirality is zero, as Nielsen and Ninomiya require of a local, translation-invariant lattice theory \cite{nielsen1981a,nielsen1981b}: beside the two cones at $k = 0$ there are further linear nodes, of spin one, at momenta of the lattice's own scale \mk{C CRY-636}. Here the lattice is not a regulator to be taken away, so each node is a light species unless something gives it a mass or decouples it, and each counts against $N_\mathrm{eff}$ below. Our runs on the nucleus read the walk in its own valley, with the doublers removed by hand \mk{D CRY-1978}. A published cure may apply: Bakircioglu, Arnault and Arrighi remove doubling in quantum cellular automata by a covering map on the Brillouin zone that keeps the chiral symmetry of the massless step, and give a neutrino-like automaton with the weak force and no doublers \cite{bakircioglu2025}. It is settled by applying that map to our walk and checking that Dirac's shell \mk{C CRY-617}, the band of light \mk{C CRY-820} and the reversal law survive it, or by showing what the extra nodes are: heavy, decoupled, or something observed.
+
+\section*{The objections not yet decided}
+
+% H-137 (undecided); C-04
+\paragraph{Does light not take the walker's mass?} Under the coupling that gives matter Dirac's exact shell, it does. The coupling of the two hands gives the walk the shell $\cos\omega = \cos m\cos\phi$ \mk{C CRY-617}, but it acts on all sixteen bands, so the spin-one band we read as light takes the same mass angle $m$ \mk{C CRY-617, CRY-820}. For an electron-like walker that is a photon of about $5\times10^{5}$ eV, against a bound of $10^{-18}$ eV \cite{ryutov2007,pdg2026}. The records give two ways out and neither is free: a massless step for light, and then light and matter run on different steps whose coupling is not given; or the coupling restricted to the spin-one-half sector, and then Dirac's shell is only approximate. It is settled by one step that gives matter the exact shell and leaves the spin-one band massless, or by stating that light and matter run on different steps and deriving what joins them.
+
+% H-138 (undecided, leaning not evaded); C-05
+\paragraph{Is a surface at Sgr A* not excluded?} Not decided, and we lean towards yes. Our object is a black sphere: the clock stops only where no tick is empty \mk{L CRY-739}, counts are never negative so there is no inside \mk{L CRY-1593}, a body with mass turns back strictly outside the limit \mk{L CRY-1264}, and a coherent packet is reflected whole, 98.2 to 99.89 per cent \mk{D CRY-1254, CRY-1306}. The turn lies about $4Mm/\pi$ from the limit, so by our arithmetic $\mu = 1 - 2M/R$ is of order $m^2$ for a mass angle $m$, below the bound $\mu < 10^{-14}$ from the images of Sgr A* \cite{eht2022} and below $10^{-16}$ when the absorption goes to nought \cite{carballorubio2022}. But every one of these constraints rests on one fact: matter that reaches the object does not come back. A thermally emitting surface at Sgr A* would need an efficiency above 99.6 per cent to stay dark in the near infrared \cite{broderick2009}, and stars striking a hard surface would give transients the surveys do not see \cite{lu2017}; our sphere returns an accreting proton in about two milliseconds per solar mass \mk{D CRY-1306}, and where that energy goes is not computed. It is settled by a steady state of accretion onto the sphere, with what comes out and at what wavelength, against those limits; a shedding of energy in the strong zone would remove the tension, and the model does not contain one.
+
+% H-142 (undecided); C-10
+\paragraph{And if it spins?} We have no rotating solution, and the black holes we observe spin. A horizonless, reflecting, spinning object is unstable unless it absorbs: for gravitational perturbations about 0.3 per cent at spin 0.7 and 6 per cent at spin 0.9 \cite{maggio2017,maggio2019}, and ours is built to absorb almost nothing \mk{D CRY-1254, CRY-1306}. The searches in the third catalogue of gravitational waves find no significant echoes \cite{abbott2025}, and the echo delay for our surface, of order $M\ln(1/\mu)$, is not computed. It is settled by a rotating sphere, its absorption of gravitational perturbations, and its echo delay against the searches.
+
+% H-008 (undecided), beside H-008 (hollow, the same paper) and H-019 (not evaded); C-06, C-20
+\paragraph{Does a lattice with a frame not feed Lorentz violation into low energies?} In an interacting theory it generically does: radiative corrections carry a Planck-scale preferred frame into operators of dimension four at the per cent level unless bare parameters are tuned \cite{collins2004}. Our net has a frame, unlike the random discreteness of Bombelli, Henson and Sorkin \cite{bombelli2009}; the test of covariance is passed, since a boosted walk wave is a wave of the same mass to fourth order \mk{L CRY-810} and the shell first departs at fourth order \mk{L CRY-168, CRY-748}. But our walks are free, so the radiative argument has met nothing to act on yet. Once interactions are added, the generic outcome is a limiting speed that differs between species at order $g^2/16\pi^2$, which the bounds on such speeds exclude by many orders \cite{coleman1999,kostelecky2011}. It is settled by an interacting walk on the links with the one-loop shift of each species' limiting speed computed (the published case in one dimension is the Thirring automaton \cite{bisio2018}), or by a symmetry of the net that keeps all species at one speed: the cube group keeps isotropy at dimension four, and one common speed is the question.
+
+% H-139 (undecided, leaning not evaded), beside H-020; C-07
+\paragraph{Does $\sin^2\theta_W = 3/8$ run to the measured value?} Not with the content we have. As the normalisation of hypercharge, forced by blindness to colour and weak isospin, $3/8$ is exact \mk{L CRY-010}, and as that it is harmless. Read as the value at unification it calls for the running, and with the Standard Model's fields alone one loop takes it to $0.2076$ at $m_Z$ against the measured $0.2312$ \mk{C CRY-837} \cite{pdg2026}; with that content the three couplings do not meet \cite{amaldi1991}. Our further content does not help: a fourth whole generation shifts the three slopes alike at one loop, and the X roots and the twenty movers have no masses. What stands is $3/8$ as a normalisation; as a value at unification it fails with our content as it stands. It is settled by giving the content between the weak scale and the scale of unification and running it.
+
+% H-140 (undecided), beside H-020; C-08
+\paragraph{Do the twelve X roots not make the proton decay?} They would if they are gauge directions. $E_8$ holds twelve roots $(\bar 3, 2, \tfrac56)$ and their opposites that nothing observed matches, and ordinary matter is charged under them \mk{C CRY-1940; L CRY-1588}. Exchanged as gauge bosons with couplings of Standard-Model size they violate baryon number, and the lifetime bound $\tau/B(p \to e^+\pi^0) > 2.4\times10^{34}$ years \cite{takenaka2020} then needs their mass near $10^{15.5}$ to $10^{16}$ GeV, our order estimate. We give them no mass, no coupling and nothing that hides them. It is settled by deciding whether the X roots are gauge directions with Standard-Model couplings, and at what scale, or by a selection rule from the structure that forbids the vertex joining quarks to leptons.
+
+% H-143 (undecided), beside H-083, H-085; C-11
+\paragraph{Do gravitational waves come out, at light's speed and with the measured loss?} Not decided: no wave, no polarisation and no radiation reaction is derived. Gravitational waves travel at light's speed to $-3\times10^{-15} \le \Delta v/c \le 7\times10^{-16}$ \cite{abbott2017}, and the double pulsar confirms general relativity's radiative loss to about $1.3\times10^{-4}$ \cite{kramer2021}. We carry two spreading laws for the field and have chosen neither. If it spreads as the counts do, by a heat law that trails a wake \mk{C CRY-2075}, there are no gravitational waves at all, and the pulsars refute it. If it spreads as the walk's amounts do, by the wave rule \mk{C CRY-2073}, it travels at light's speed at leading order and passes GW170817; a carrier of helicity two is on file \mk{C CRY-669}. It is settled by one spreading law and the quadrupole loss of a binary computed on it.
+
+% H-144 (undecided); C-12
+\paragraph{Does a self-gravitating body fall like a test body?} Not computed. A neutron star and a white dwarf fall alike in the field of a third star to $2.6\times10^{-6}$ \cite{archibald2018}, which tests how gravitational binding energy gravitates. Our field is linear: the $-2U^2$ of $g_{00}$ is not supplied by it \mk{C CRY-1803}, $\beta = 1$ is a property of the metric read in \mk{L CRY-087} and not of the linear dynamics, and that a body does not read its own field is put in \mk{CRY-2069}. It is settled by the fall of a body of many walkers with its own gravitational binding.
+
+% H-145 (undecided); C-13
+\paragraph{Do extra light states not spoil $N_\mathrm{eff}$?} They would if they are light. The microwave background gives $N_\mathrm{eff} = 2.99 \pm 0.17$ \cite{planck2020b}. We have twenty movers neutral under hypercharge, weak isospin, charge and colour \mk{C CRY-1940}, ten neutral doublet members in the tick's own labels \mk{C CRY-1576}, and the walk's doublers \mk{C CRY-636}; any of these that is light and was in equilibrium adds to $N_\mathrm{eff}$, and several would exceed it. Nothing in the papers makes them unobservable or gives them masses. It is settled by a mass or a decoupling for each class.
+
+% H-141 (undecided); C-09
+\paragraph{Can the walk become a field theory of many fermions in three dimensions?} Not shown, and a published no-go stands in the way. Mlodinow and Brun turned the one-dimensional Dirac walk into an automaton that approaches the free-fermion field theory, and proved that no construction with similar properties exists in two or more space dimensions \cite{mlodinow2020}. Our walk on the four links is a walk of one particle: Dirac's shell \mk{C CRY-617} and Dirac's algebra \mk{L CRY-088} hold for one walker, and every statement about many, from the event of two to the nucleus, is built from single walkers. It is settled by a many-fermion form of the walk at $E_{12}$ and the hypothesis of the no-go that it gives up.
+
+\section*{The objections that dissolve, and the failures we already state}
+
+% H-002, H-003 (escaped); C-17
+\paragraph{Is there not a theorem that no theory of everything fits inside $E_8$?} There is, and we escape it by a definition we put in. Distler and Garibaldi assume that gravity and the Standard Model sit together inside $E_8$, and show that the content then comes with its mirror \cite{distler2009}. Here spacetime is not inside $E_8$ but in what is perpendicular to it at $E_{12}$, a lattice of signature $(3,1)$ \mk{L CRY-130} on which the reflections of $E_8$ act trivially \mk{C CRY-832}, as in the rank-twelve construction of Truini, Marrani, Rios and Irwin \cite{truini2020}. The mirror is met by defining a chronon as a root with its opposite, carrying one walker: the matter content is then the four sixteens or their opposites, and nothing else \mk{L CRY-838}. Nothing in $E_8$ picks the sixteen over its conjugate; that is one discrete choice made by hand. We count it as a put-in, and the theorem is escaped by it, not refuted.
+
+% H-006 (listed as escaped); C-18
+\paragraph{Do Coleman--Mandula and Haag--{\L}opusza\'nski--Sohnius not forbid mixing internal and spacetime symmetry?} They forbid a nontrivial mixing in a theory with an S-matrix \cite{coleman1967,haag1975}. At $E_{12}$ the two stay apart: every reflection of $E_8$ fixes each null link, and the boosts act on the complement only \mk{C CRY-832}. One storey lower they meet: the day on the lattice of $E_{10}$ is a light-front boost that mixes the coordinates of $E_8$ with the level \mk{C CRY-831; L CRY-836}, and whether that is a symmetry acting on internal labels or a change of viewpoint is not decided. We have no S-matrix, so the theorems' hypotheses are not yet stated for us. The objection dissolves at $E_{12}$ and is not decided at $E_{10}$.
+
+% H-005 (evaded); C-19
+\paragraph{Does Weinberg--Witten not forbid an emergent graviton?} It forbids a massless particle of spin two with a Lorentz-covariant conserved stress tensor \cite{weinberg1980}. The net has neither: there is no covariant stress tensor on it, and no massless spin-two particle is derived \mk{D CRY-646}. So the theorem does not apply. The price is that we have no graviton, which is the question of gravitational waves above.
+
+% H-009 (photon-speed bounds, in part); C-15, C-16
+\paragraph{Are photon arrival times not fatal to a lattice step?} Not for a cube side below about $8\times10^{-28}$ m. On the body-centred cubic lattice the band read as light has the group speed
+\[
+\frac{v_g}{c} = 1 - \tfrac12\,Q(\hat n)\,K^2, \qquad Q = n_x^2n_y^2 + n_y^2n_z^2 + n_z^2n_x^2 \le \tfrac13 ,
+\]
+$K = ka$ the wavenumber per cube side, with no correction along the cube axes, the largest along the body diagonals, and no term odd in $k$ \mk{C CRY-820, CRY-636, CRY-603}. The quadratic bound from GRB 221009A is written $\Delta v/c = \tfrac32 (E/E_{\mathrm{QG},2})^2$ with $E_{\mathrm{QG},2} > 6\times10^{-8}E_\mathrm{Pl}$ \cite{lhaaso2024,vasileiou2013}; with $E = \hbar c k$ and $Q = \tfrac13$ the two meet at $K = 3E/E_{\mathrm{QG},2}$, so
+\[
+a < \frac{3\hbar c}{E_{\mathrm{QG},2}} = \frac{3 \times 1.973\times10^{-16}\ \mathrm{GeV\,m}}{7.33\times10^{11}\ \mathrm{GeV}} \approx 8\times10^{-28}\ \mathrm{m},
+\]
+our arithmetic, with an order-one uncertainty from the convention, and no bound along a cube axis. With no odd term, the bounds from birefringence \cite{kislat2017} and from a linear term on a lattice automaton \cite{mlodinow2025} do not apply. Limiting speeds that differ between species \cite{coleman1999} differ here by $c(\nu)/c_0 = \sqrt{\nu\cot\nu} \approx 1 - \nu^2/6$ with $\nu = mca/\hbar$ \mk{C CRY-566}, below $10^{-22}$ for a proton at that cube side; the radiative question above is what keeps this conditional.
+
+% H-013 (evaded), beside H-013; C-14
+\paragraph{Does a mass-dependent fall not break the equivalence principle?} Not below a cube side of about $10^{-22}$ m, if a mass angle is a walker's. The walk falls at
+\[
+\frac{a_\mathrm{walk}}{a_H} = m\cot m = 1 - \frac{m^2}{3} - \dots
+\]
+of the static-metric rate \mk{C CRY-825; L CRY-828}, so bodies of different mass angle fall differently. With the mass angle per walker $\nu = mca/\hbar$, titanium and platinum differ only through binding and the difference of neutron and proton, a relative $10^{-3}$, so $\eta \sim 10^{-3}\nu^2$, within MICROSCOPE's $\eta = [-1.5 \pm 2.3\,(\mathrm{stat}) \pm 1.5\,(\mathrm{syst})]\times10^{-15}$ \cite{touboul2022} below that cube side: our order estimate. For a body of many walkers the mass angle is not defined, and there the question is not decided. The mass angle $m = \pi/4$ of our runs on the atom is a setting for computing; at it, equal fall would fail at order one.
+
+% H-014, H-080 (filled); C-21
+\paragraph{Do the post-Newtonian tests not bite?} At the metric they are met: $\gamma = \beta = 1$ \mk{L CRY-087}, given the reading of the shares as clock and ruler, against Cassini's $\gamma - 1 = (2.1 \pm 2.3)\times10^{-5}$ \cite{bertotti2003,will2014}. On the walk the bending of light depends on the wavelength, by $1 + \tfrac{5}{24}(ka)^2$ on a square lattice \mk{D CRY-646}, and the Cassini delay bounds the cube side only weakly, $a < 5\times10^{-5}$ m. That $\beta = 1$ comes from the metric read in and not from the linear field is the question of the self-gravitating body above.
+
+% C-22
+\paragraph{Does the shadow not need a horizon?} The shadow's size is set by light's circle, and outside the limit our exterior is Schwarzschild's: light circles at $R = 3M$ and a body's circles are stable only beyond $6M$ \mk{L CRY-789}, which is what the images of M87* and Sgr A* test \cite{eht2019,eht2022}. This holds for a static object only; with no rotating solution, shapes that depend on spin are not covered, and what the surface does to matter is the question above.
+
+% H-022 (undecided), H-089 (filled); C-23
+\paragraph{Is the lepton phase not numerology, and is it not already off?} Koide's ratio $Q = 2/3$ is, for us, a theorem about a form, for every phase \mk{L CRY-664} \cite{koide1982,koide1983}. The phase $\delta = 2/9$ is put in, with the reading $\tfrac13\cdot\tfrac23$ as a product of shares \mk{L CRY-708}. With the amplitude exactly $\sqrt2$ the measured masses put the phase a relative $7.88\times10^{-7}$ below $2/9$ \mk{D CRY-709}, so $Q = 2/3$ and $\delta = 2/9$ are not both exact; with the amplitude free the masses give $\delta = 2/9 + (2.5 \pm 6.3)\times10^{-6}$ \mk{D CRY-843} \cite{pdg2026}. We state the shortfall as a failure of the two together; whether pole or running masses are meant is not decided.
+
+% H-021 (in part); C-24
+\paragraph{Does the count of light neutrinos not exclude the fourth?} It does, and the article says so. Every generation's neutrino pairs with the Z's direction alike, the fourth as the three, so by the charges we count four light neutrinos in the older labels and ten neutral doublet members in the tick's own \mk{C CRY-1576}, against $N_\nu = 2.9963 \pm 0.0074$ \cite{janot2020}. The fourth's neutrino would have to lie above half the Z mass, and the Higgs data of the first question exclude a sequential fourth at any mass. This is a failure we state, not an objection answered.
+
+% C-27
+\paragraph{Is complex quantum theory not an input?} It is, and we say so. The test of Renou et al.\ separates real from complex quantum theory, with $6\sqrt2$ for complex \cite{renou2021}. Our pairs reach $6\sqrt2$ exactly only with one $i$ shared by all walkers, the $i$ of translations and of time one scalar for the whole field \mk{C CRY-854}, and that is put in \mk{CRY-857}. Combined over the reals, the pairs reach only the real bound $4 + 2\sqrt2 \approx 6.83$.
+
+% H-146 (evaded); C-26
+\paragraph{Can whole counts carry quantum statistics?} Not by themselves: an ontological model of even one qubit needs infinitely many ontic states \cite{hardy2004}. Ours does not claim otherwise. On one chronon the event of two forces nothing beyond the squares of sizes \mk{C CRY-2041}, and Born's rule is reached through Cauchy's equation given the continuum \mk{C CRY-2030}, which is put in. Hardy's theorem says this put-in cannot later be removed: the counts are the waves with their phases dropped, a description and not a reduction.
+
+% H-130 (undecided), and the article's stated failures; C-28
+\paragraph{What of the failures the papers state?} They stand. The two W have $\alpha = 0$, no own time \mk{C CRY-1557, CRY-1573}, where the measured W lives $3.08\times10^{-25}$ s in its own time (width $2.137$ GeV) \cite{pdg2026}. The cold start gives a helium mass fraction near $2\times10^{-8}$ against the measured $0.245$, and no reading of time and length gives the measured expansion history \mk{C CRY-1570}. Two photons on a beam splitter leave together \cite{hong1987}; light read as a lone chronon of spin one half gives a peak, visibility $-1$, where every experiment has a dip, and only the spin-one band with the boson's sign carried gives visibility 1 \mk{C CRY-2043, CRY-2044}. Each is a blank in the article, and none is answered here.
+
+\section*{Is this not already known?}
+
+% CITATIONS.md (d); C-25
+\paragraph{Were these results not in print before?} Several were, and we credit them. What is ours in each is narrower than the result.
+\begin{itemize}
+\item The three carriers of period 2, 3 and 5 follow from the classical Coxeter polynomial of affine $E_8$ \cite{gross2009,kac1990}, and from it that of the tick $W$ on $E_8$ \mk{C CRY-1568; L CRY-1633}:
+\begin{gather*}
+\frac{(x^2 - 1)(x^3 - 1)(x^5 - 1)}{x - 1} = \frac{x^{10} - x^8 - x^7 + x^3 + x^2 - 1}{x - 1} = (x - 1)\det(x - W)\big|_{E_8}, \\
+\det(x - W)\big|_{E_8} = (x - 1)(x + 1)(x^2 + x + 1)(x^4 + x^3 + x^2 + x + 1).
+\end{gather*}
+The orders 2, 3 and 5 are those of the turns of the diagram's three arms, from which Steinberg reads the eigenvalues of an affine Coxeter element \cite{steinberg1985}. Ours: the reading as a modulation, and the split of energy into the steady part and the carriers \mk{L CRY-1649, CRY-1652}.
+\item The ratios $1, 1.618, 1.989, 2.405, 2.956, 3.218, 3.891, 4.783$ are Zamolodchikov's masses of the Ising field theory in a magnetic field \cite{zamolodchikov1989}, the Perron--Frobenius vector of $E_8$'s Cartan matrix \cite{fringliao1991,kostant2010}, seen in CoNb$_2$O$_6$ \cite{coldea2010}. Ours: only where they sit, as the mark-weighted reflections of the nine nodes \mk{D CRY-568}; for that we have not searched the literature.
+\item Kochen--Specker on the 120 lines of $E_8$, with 2025 bases, is Waegell and Aravind's \cite{waegell2015}, and the quadratic form is Gleason's \cite{kochen1967,gleason1957}. Ours: a parity proof in Lean and the exponent two as the only additive one \mk{L CRY-627}; the literature's smallest core, 9 bases and 34 rays, we do not reproduce.
+\item The lepton phase $\delta = 2/9$ is Brannen's \cite{brannen2006,zenczykowski2012}. Ours: the reading $\tfrac13\cdot\tfrac23$ \mk{L CRY-708}, a reason offered; the phase itself is put in.
+\item The value $6\sqrt2$ is the test of Renou et al.\ \cite{renou2021}. Ours: reaching it from our pair, with the one $i$ put in \mk{C CRY-854}.
+\item Born's rule from additivity is Busch's in substance \cite{busch2003}, a theorem of Gleason's kind \cite{gleason1957}. Ours holds given our premises, not without them.
+\item That circular orbits are stable only in three space dimensions is Ehrenfest's \cite{ehrenfest1917,tegmark1997}.
+\end{itemize}
+
+\section*{What is put in?}
+
+\paragraph{What does the construction assume?} Every put-in is a hypothesis of the theorems that use it, never an axiom, and is counted once in our ledger; the article lists them in its section ``What is added to the mathematics, and where it could be wrong''. In short: the readings (the shares as a clock and a ruler, a chronon as a direction, and as time and space), that counts are never negative, where the counts' irrational numbers sit among the reals, two signs that the observer's angles fix ($\cos 45^\circ > 0$, $\cos 72^\circ > 0$) and that no count can \mk{C CRY-2030, CRY-2039}, the one $i$ shared by all walkers, the strength of the charge and the masses, which roots carry which names, and, for Born's rule, that a chance is a function of the state. The answers above add three to that list, each named where it arises: the singlet's law at the reading, the choice of the sixteen over its conjugate, and that a body does not read its own field.
+
+{\small\itshape Marks: \mk{L} proven in Lean, \mk{C} computed exactly, \mk{D} computed in digits, \mk{H} by hand, each with its record; a record with no letter names a put-in or an open question. The objections were found in a hostile read of the three papers; their sources were checked at Crossref, the arXiv or the publisher on 10 December 2026. We thank Claude and Gemini for their help with the mathematics, the code and the wording.\par}
+
+\bibliographystyle{unsrturl}
+\bibliography{refs}
+\end{document}

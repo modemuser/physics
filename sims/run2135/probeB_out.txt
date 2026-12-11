@@ -1,0 +1,28 @@
+eps=0.01 q=0.25 T= 10000 smooth       adv/EIH=1.011597 sd=1.3e-03 n=8 a_o*eps=1.0036 e_o=0.2953 intfail=0 maxfl=0 0.03s
+eps=0.01 q=0.25 T= 10000 carry        adv/EIH=4.299359 sd=2.3e+00 n=10 a_o*eps=0.7854 e_o=0.3676 intfail=0 maxfl=0 0.02s
+eps=0.01 q=0.25 T= 10000 carry_levin  adv/EIH=0.951050 sd=1.8e-01 n=8 a_o*eps=0.9988 e_o=0.2907 intfail=0 maxfl=0 0.02s
+eps=0.01 q=0.25 T= 10000 X0 smooth    adv/EIH=0.420646 sd=5.3e-04 n=8 a_o*eps=1.0077 e_o=0.2900 intfail=0 maxfl=0 0.03s
+eps=0.01 q=0.25 T= 10000 X0 carry     adv/EIH=0.433916 sd=7.1e-02 n=8 a_o*eps=1.0082 e_o=0.2865 intfail=0 maxfl=0 0.02s
+eps=0.01 q=0.25 T= 10000 XR smooth    adv/EIH=0.444341 sd=6.1e-02 n=8 a_o*eps=1.0031 e_o=0.2883 intfail=0 maxfl=0 0.03s
+eps=0.01 q=0.25 T= 10000 XR carry     adv/EIH=0.200187 sd=2.1e-01 n=6 a_o*eps=1.2088 e_o=0.2867 intfail=0 maxfl=8 0.02s
+eps=0.01 q=0.25 T=100000 smooth       adv/EIH=1.011568 sd=1.3e-03 n=8 a_o*eps=1.0036 e_o=0.2954 intfail=0 maxfl=0 0.20s
+eps=0.01 q=0.25 T=100000 carry        adv/EIH=0.098212 sd=1.2e+00 n=8 a_o*eps=0.9648 e_o=0.1486 intfail=0 maxfl=0 0.21s
+eps=0.01 q=0.25 T=100000 carry_levin  adv/EIH=1.010257 sd=4.1e-03 n=8 a_o*eps=1.0034 e_o=0.2945 intfail=0 maxfl=0 0.21s
+eps=0.01 q=0.25 T=100000 X0 smooth    adv/EIH=0.420652 sd=5.2e-04 n=8 a_o*eps=1.0077 e_o=0.2900 intfail=0 maxfl=0 0.24s
+eps=0.01 q=0.25 T=100000 X0 carry     adv/EIH=0.420729 sd=1.8e-03 n=8 a_o*eps=1.0077 e_o=0.2900 intfail=0 maxfl=0 0.21s
+eps=0.01 q=0.25 T=100000 XR smooth    adv/EIH=0.449587 sd=3.8e-03 n=8 a_o*eps=0.9989 e_o=0.2868 intfail=0 maxfl=0 0.28s
+eps=0.01 q=0.25 T=100000 XR carry     adv/EIH=0.459458 sd=4.2e-03 n=8 a_o*eps=0.9991 e_o=0.2863 intfail=0 maxfl=8 0.33s
+eps=0.01 q=1.0 T= 10000 smooth       adv/EIH=1.004938 sd=1.3e-03 n=8 a_o*eps=1.0037 e_o=0.2951 intfail=0 maxfl=0 0.02s
+eps=0.01 q=1.0 T= 10000 carry        adv/EIH=0.422781 sd=2.0e+00 n=5 a_o*eps=1.4021 e_o=0.5665 intfail=0 maxfl=0 0.02s
+eps=0.01 q=1.0 T= 10000 carry_levin  adv/EIH=1.414049 sd=3.2e-01 n=7 a_o*eps=1.0147 e_o=0.3421 intfail=0 maxfl=0 0.02s
+eps=0.01 q=1.0 T= 10000 X0 smooth    adv/EIH=0.242907 sd=1.2e-04 n=8 a_o*eps=1.0072 e_o=0.2907 intfail=0 maxfl=0 0.03s
+eps=0.01 q=1.0 T= 10000 X0 carry     adv/EIH=0.254007 sd=1.4e-02 n=8 a_o*eps=1.0001 e_o=0.2887 intfail=0 maxfl=0 0.02s
+eps=0.01 q=1.0 T= 10000 XR smooth    adv/EIH=0.251215 sd=5.9e-02 n=8 a_o*eps=1.0143 e_o=0.2937 intfail=0 maxfl=0 0.03s
+eps=0.01 q=1.0 T= 10000 XR carry     adv/EIH=0.181396 sd=1.1e-01 n=6 a_o*eps=1.2177 e_o=0.2957 intfail=0 maxfl=0 0.02s
+eps=0.01 q=1.0 T=100000 smooth       adv/EIH=1.004894 sd=1.3e-03 n=8 a_o*eps=1.0038 e_o=0.2951 intfail=0 maxfl=0 0.20s
+eps=0.01 q=1.0 T=100000 carry        adv/EIH=1.607399 sd=2.5e+00 n=8 a_o*eps=0.9761 e_o=0.2622 intfail=0 maxfl=0 0.21s
+eps=0.01 q=1.0 T=100000 carry_levin  adv/EIH=1.005027 sd=1.9e-02 n=8 a_o*eps=1.0036 e_o=0.2956 intfail=0 maxfl=0 0.21s
+eps=0.01 q=1.0 T=100000 X0 smooth    adv/EIH=0.242914 sd=1.2e-04 n=8 a_o*eps=1.0072 e_o=0.2907 intfail=0 maxfl=0 0.24s
+eps=0.01 q=1.0 T=100000 X0 carry     adv/EIH=0.243345 sd=4.3e-04 n=8 a_o*eps=1.0071 e_o=0.2907 intfail=0 maxfl=0 0.21s
+eps=0.01 q=1.0 T=100000 XR smooth    adv/EIH=0.241938 sd=2.7e-03 n=8 a_o*eps=1.0048 e_o=0.2879 intfail=0 maxfl=0 0.25s
+eps=0.01 q=1.0 T=100000 XR carry     adv/EIH=0.239459 sd=1.3e-03 n=7 a_o*eps=1.0271 e_o=0.2914 intfail=0 maxfl=0 0.32s

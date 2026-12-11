@@ -1,0 +1,15 @@
+(1) hop weighting: diagonal of M = [1, 1, 1] (c has cancelled)
+    char poly = lambda^3 - 3 lambda^2 + (3 - S) lambda - (1 - S + 2 Re(z0 z1 z2)): True
+    so the spectrum depends on S = sum |z_b|^2 and R = Re(z0 z1 z2) only (exact).
+(2) sum of eigenvalues = 3, sum of squares = tr M^2 = 3 + 2S: True ; for nonnegative eigenvalues Q = (3 + 2S)/9, = 2/3 iff S = 3/2
+    circulant z_b = s conj(u): S = 3 s^2, R = s^3 cos(3 delta); Koide base s = 1/sqrt2: S = 3/2, R = cos(3 delta)/(2 sqrt2)
+(3) real amounts h on the electron's sides: S_e = (1/2) sum h^2, R_e = cos(2/3)/(2 sqrt2) h0 h1 h2;
+    held at the uniform values (3/2, cos(2/3)/(2 sqrt2))  <=>  sum h^2 = 3 and h0 h1 h2 = 1 (cos(2/3) = 0.785887 is not 0)
+    critical points of (h0 h1 h2)^2 on sum h^2 = 3 (|h0|,|h1|,|h2|, prod^2): [(0, 0, sqrt(3), 0), (0, Abs(sqrt(3 - x2**2)), Abs(x2), 0), (1, 1, 1, 1), (Abs(sqrt(3 - x1**2)), Abs(x1), 0, 0), (Abs(sqrt(3 - x2**2)), 0, Abs(x2), 0), (sqrt(6)/2, sqrt(6)/2, 0, 0)]
+    maximum of (h0 h1 h2)^2 on the sphere is 1, reached only at |h_b| = 1: so h0 h1 h2 = 1 forces |h_b| = 1 (exact).
+    the sign patterns with product +1, e.g. (-1,-1,+1), are the rephasing diag(1,-1,1) of the copies (z_b -> z_b d_b/d_{b+1}).
+    linear terms of (sum h^2 - 3) - 2 (prod h - 1) cancel: True
+    on sum eta = 0 (forced at first order by prod h = 1) its t^2 coefficient is 4*(e0**2 + e0*e1 + e1**2) = (2/3) sum_{b<c} (eta_b - eta_c)^2: True
+    so holding the electron's S and R to eps1, eps2 bounds the spread of the amounts: (2/3) sum (eta_b - eta_c)^2 ~ eps1 - 2 eps2
+(4) whole weighting, real h: diagonal = [c*w0 - c*w2 + w1, -c*w0 + c*w1 + w2, -c*w1 + c*w2 + w0] ; off-diagonal (b, b+1) = s conj(u) h_b; the overall scale of h drops out of every ratio
+(5) rephasing D = diag(e^{i p_a}): z_b -> z_b e^{i(p_b - p_{b+1})}; invariants per sector |z_b| and arg(z0 z1 z2); across sectors arg(z^u_b conj z^d_b) - arg(z^u_c conj z^d_c). Real parameters seen by the observables: 3+3 moduli, 2 fluxes, 2 relative = 10.

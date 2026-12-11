@@ -1,0 +1,86 @@
+\section{Own time per tick and per event: alpha = N omega}\label{ticks-and-events}
+
+The tick gives each root a bit or an empty tick, and a day gives it two counts. This section asks what time such a root keeps. We read a bit as a step at the fastest speed there is and an empty tick as rest, and find that a root's own time over a day is its number of empty ticks, so that $\alpha$ is the share of own time per tick and $N = \alpha/\omega$ is the own time per event. We then compare four clocks that can be built from these shares, and split the mean square of the bit into a drift and an energy of three ripples. What is shown here is whole numbers and identities. What is read into them, that a measured clock counts events, is marked as a reading and stated once.
+
+\textbf{Own time.} Between the level on the stack and a height on the map no unit is missing. The level changes by the bit on each tick, so its rate is a pure number: nought on an empty tick, one step on a tick with a bit. Read the bit as a velocity, rest or the fastest step there is. Then the own time of a root's path over a day is its number of empty ticks,
+
+\[\sum_{t=0}^{29}\sqrt{1 - g_t^2} = E \qquad (|g_t| \le 1),\]
+
+for the 180 roots whose bits have size at most one (Lean \mk{CRY-1651}). So $\alpha = E/30$ is the share of own time per tick. Per event, a tick with a bit, the own time is
+
+\[N = \frac{\alpha}{\omega}, \qquad \alpha = N\omega, \qquad 2\alpha = N\psi, \quad \psi = 2\omega\]
+
+(Lean \mk{CRY-1671}). On one side of the modem there are ticks, on the other events.
+
+\textbf{A reading.} That a measured clock counts events and not ticks is a reading; it is the reading at the centre of the chapter on gravity, counted once. What the structure gives beside it is a comparison: with the ruler fixed, of four clocks built from the shares only the count per event gives light's index the slope that goes with Einstein's bending (Lean for the slopes \mk{CRY-1671}).
+
+\textbf{The bit's energy.} The mean square of the bit splits the same way as the bit itself,
+
+\[\omega = v^2 + r,\]
+
+the squared drift plus the energy of the three ripples, and $r$ is never nought on a root (Lean \mk{CRY-1652}).
+
+\paragraph{Own time is the empty ticks}
+Of the 240 roots, 180 have all thirty bits of size at most one, and 60 have exactly one bit of size two a day (Lean \mk{CRY-1651}). For a whole bit of size at most one, $\sqrt{1 - g^2}$ is 1 on an empty tick and 0 on a tick with a bit, so the day's sum is $E$. The theorem states this for the 180, and for the 60 the same sum over the other 29 ticks; on the one tick with $|g| = 2$ one has $1 - g^2 = -3$ and there is no real own time \mk{CRY-1651}.
+
+This is an identity of the indicator of an empty tick. It holds for any sequence with values $-1, 0, 1$ and does not test the reading of a bit as a velocity \mk{CRY-1651}. With the reading: a tick at rest counts one, a tick at the fastest step counts nothing; the clock $N = \alpha/\omega$ is the ticks at rest over the ticks in motion; and $\alpha = 0$, a bit on every tick, is no own time at all (computed exactly \mk{CRY-1557}). Only the right-handed electron moves straight, with no reversal; the W, the gluons and the singlets reverse at every bit (computed \mk{CRY-1557}).
+
+\paragraph{Per tick and per event}
+For $N = \alpha/\omega$ and $\psi = 2\omega$ (Lean, for all real $\alpha$ and $\omega \ne 0$ \mk{CRY-1671}):
+
+\[\alpha = N\omega, \qquad 2\alpha = N\psi, \qquad N\psi^2 = 4\alpha\omega, \qquad \frac{N}{\psi^2} = \frac{\alpha}{4\omega^3} .\]
+
+Own time per tick is $\alpha$; events per tick are $\omega$; own time per event is $N$ \mk{CRY-1563}.
+
+Which of these does a far observer's clock follow? Fix the ruler $(1 + u)^2$ and let the clock be a function $f(u)$ with $f(0) = 1$. Light's index is then $(1 + u)^2/f(u)$, and its slope at $u = 0$ is $2 - f'(0)$ (Lean \mk{CRY-1671}):
+
+\begin{center}\begin{tabular}{llp{0.5\linewidth}}\hline
+clock & $f(u)$ & slope of light's index at $u = 0$ \\ \hline
+own time per event & $\alpha/\omega = (1-u)/(1+u)$ & 4 \\
+twice the own time per tick & $2\alpha = 1 - u$ & 3 \\
+the root of the first & $\sqrt N$ & 3 \\
+the step's interval & $\sqrt{1 - u^2}$ & 2 \\
+\hline\end{tabular}\end{center}
+
+Only the first has the slope 4. "Only" is among these four: any clock with slope $-2$ at $u = 0$ gives the same first order. That the slope 4 is the bending $4M/b$ is not derived there; the bending theorem stands beside it \mk{CRY-1671, CRY-815}. To first order in $u$ the count per tick gives $1 - u$, half the redshift, and the count per event $1 - 2u$ (computed exactly \mk{CRY-1563}).
+
+Two further checks are computed \mk{CRY-1563}. A radar exchange reproduces $N$ only if the place drifts at $u$, that is, if a tick's two outcomes are read as steps left and right. Between two static places the rates of bits compare as $2\omega$ and the rates of rest as $2\alpha$, not as $\alpha/\omega$: the ratio is countable at one place, as the mean run of rest between bits, not between two.
+
+\paragraph{The share of bits as drift and ripple}
+For every integer vector the mean square of the bit is
+
+\[\frac{1}{30}\sum_{t=0}^{29} g_t^2 = v^2 + r, \qquad v = \frac{f}{30}, \qquad r = \frac{|P_2\alpha|^2}{2} + \frac{|P_3\alpha|^2}{3} + \frac{|P_5\alpha|^2}{5} ,\]
+
+with $r > 0$ on all 240 roots; $\omega = v^2 + r$ on the 180 roots and $v^2 + r - \omega = \tfrac{1}{10}$ on the other 60 (Lean \mk{CRY-1652}). It is the identity of the section "Thirty bits as four waves" divided by thirty. Its content is that $r$ is rational and never nought, and the $\tfrac1{10}$ of the 60. By class of counts, in the tick's own labels (Lean for the numbers \mk{CRY-1652}; the names computed \mk{CRY-1557}):
+
+\begin{center}\begin{tabular}{lp{0.5\linewidth}lll}\hline
+$(E, Q)$ & who & $v^2$ & $r$ & $\omega$ \\ \hline
+$(0, 30)$ & the W & 0 & 1 & 1 \\
+$(10, 20)$ & the gluons & 0 & 2/3 & 2/3 \\
+$(14, 16)$ & quark doublets & 1/900 & 569/900 & 8/15 \\
+$(15, 15)$ & lepton doublets & 1/100 & 49/100 & 1/2 \\
+$(15, 15)$ & the X & 1/36 & 17/36 & 1/2 \\
+$(16, 14)$ & right-handed down quarks & 1/225 & 104/225 & 7/15 \\
+$(18, 12)$ & the singlets & 0 & 2/5 & 2/5 \\
+$(18, 12)$ & right-handed up quarks & 4/225 & 86/225 & 2/5 \\
+$(24, 6)$ & right-handed electrons & 1/25 & 4/25 & 1/5 \\
+\hline\end{tabular}\end{center}
+
+By its three parts $(r_2, r_3, r_5)$, the terms of $r$ on the rings of two, three and five: $e^c$ $(0, 0, \tfrac{4}{25})$, $u^c$ $(0, \tfrac29, \tfrac{4}{25})$, movers $(0, 0, \tfrac25)$, $d^c$ $(0, \tfrac29, \tfrac{6}{25})$, $X$ $(\tfrac14, \tfrac29, 0)$, $L$ $(\tfrac14, 0, \tfrac{6}{25})$, $Q$ $(\tfrac14, \tfrac29, \tfrac{4}{25})$, gluons $(0, \tfrac23, 0)$, W $(1, 0, 0)$; $\omega^2 - v^2 = 0$ on the five $\chi$ and their opposites and on no other root (computed \mk{CRY-1718}).
+
+For the right-handed electron $\tfrac15 = \tfrac1{25} + \tfrac4{25}$: a triangle with sides 1, 2 and $\sqrt5$. The quark doublets miss the identity by exactly $\tfrac1{10}$: read as a velocity, their one bit of size two a day is a step faster than the fastest \mk{CRY-1652, CRY-1557}.
+
+\paragraph{Structure and reading}
+The structure: the counts $E$ and $Q$, the identity of the square root, the four identities of $N$ and $\psi$, the slopes of the four clocks, and $\omega = v^2 + r$ with $r > 0$. The reading, counted once: that a bit is a step at the fastest speed there is, and that what a clock measures is the count per event. Nothing in the bits alone decides the first against the other reading, the signed level as own time; in that one $|f|/30$ equals none of $N$, $\alpha$, $\omega$, $\sqrt{1 - v^2}$ in any class (computed \mk{CRY-1557}).
+
+\paragraph{What is open}
+\begin{itemize}
+\item That measured time counts events and not ticks is not derived: $d\tau = N\,dt$ from the counts. Uniform ticks alone give the clock $2\alpha$, whose slope of light's index is 3 where 4 is needed \mk{CRY-1563, CRY-1671}.
+\item "Mass is the ripple" gives no hierarchy and no generations: $\sqrt r$ runs from 0.40 to 1 \mk{CRY-1652}.
+\item For the 60 quark-doublet roots the tick with a bit of size two has no real own time; the theorem leaves it out of the sum \mk{CRY-1651}.
+\item The two readings of a tick's outcomes, rest or move and left or right, are both in use \mk{CRY-1563}.
+\item All statements are for the standard order of the nine reflections.
+\end{itemize}
+
+\paragraph{What is put in}
+Two working rules carry the step from the counts to a clock: the ruler, a link holds $(2\omega)^2$ places, pairs of bits, and the clock on the hop, a visit takes $\omega/\alpha$ ticks, for light too. The counts live on the places where links join \mk{CRY-640}.

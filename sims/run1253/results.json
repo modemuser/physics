@@ -1,0 +1,299 @@
+{
+ "1_net": {
+  "equal 3,3 pulse": {
+   "max |share - cos^2((b-a)/2)|": 7.771561172376096e-16,
+   "max |share - cos^2(b-a)|": 1.0,
+   "max |share - cos^2((b-a + w(LB-LA))/2)|": 7.771561172376096e-16,
+   "total of the two outputs (min,max)": [
+    0.9999999999999993,
+    1.0
+   ],
+   "ticks with output at M (a=.3,b=1.1)": [
+    [
+     3,
+     0.8484,
+     0.1516
+    ]
+   ]
+  },
+  "unequal 3,5 pulse": {
+   "max |share - cos^2((b-a)/2)|": 0.5000000000000003,
+   "max |share - cos^2(b-a)|": 0.5000000000000003,
+   "max |share - cos^2((b-a + w(LB-LA))/2)|": 0.5000000000000003,
+   "total of the two outputs (min,max)": [
+    0.9999999999999993,
+    0.9999999999999998
+   ],
+   "ticks with output at M (a=.3,b=1.1)": [
+    [
+     3,
+     0.25,
+     0.25
+    ],
+    [
+     5,
+     0.25,
+     0.25
+    ]
+   ]
+  },
+  "unequal 3,5 stream w=0": {
+   "max |share - cos^2((b-a)/2)|": 3.3306690738754696e-16,
+   "max |share - cos^2(b-a)|": 1.0,
+   "max |share - cos^2((b-a + w(LB-LA))/2)|": 3.3306690738754696e-16,
+   "total of the two outputs (min,max)": [
+    0.9999999999999993,
+    1.0
+   ],
+   "ticks with output at M (a=.3,b=1.1)": [
+    [
+     3,
+     0.25,
+     0.25
+    ],
+    [
+     4,
+     0.25,
+     0.25
+    ],
+    [
+     5,
+     0.8484,
+     0.1516
+    ],
+    [
+     6,
+     0.8484,
+     0.1516
+    ],
+    [
+     7,
+     0.8484,
+     0.1516
+    ],
+    [
+     8,
+     0.8484,
+     0.1516
+    ]
+   ]
+  },
+  "unequal 3,5 stream w=0.3": {
+   "max |share - cos^2((b-a)/2)|": 0.29530460851724943,
+   "max |share - cos^2(b-a)|": 0.9126678074548394,
+   "max |share - cos^2((b-a + w(LB-LA))/2)|": 0.5646424733950354,
+   "total of the two outputs (min,max)": [
+    0.9999999999999992,
+    1.0000000000000002
+   ],
+   "ticks with output at M (a=.3,b=1.1)": [
+    [
+     3,
+     0.25,
+     0.25
+    ],
+    [
+     4,
+     0.25,
+     0.25
+    ],
+    [
+     5,
+     0.99,
+     0.01
+    ],
+    [
+     6,
+     0.99,
+     0.01
+    ],
+    [
+     7,
+     0.99,
+     0.01
+    ],
+    [
+     8,
+     0.99,
+     0.01
+    ]
+   ]
+  },
+  "equal 3,3 stream w=0.3": {
+   "max |share - cos^2((b-a)/2)|": 2.220446049250313e-16,
+   "max |share - cos^2(b-a)|": 1.0,
+   "max |share - cos^2((b-a + w(LB-LA))/2)|": 2.220446049250313e-16,
+   "total of the two outputs (min,max)": [
+    0.9999999999999991,
+    0.9999999999999999
+   ],
+   "ticks with output at M (a=.3,b=1.1)": [
+    [
+     3,
+     0.8484,
+     0.1516
+    ],
+    [
+     4,
+     0.8484,
+     0.1516
+    ],
+    [
+     5,
+     0.8484,
+     0.1516
+    ],
+    [
+     6,
+     0.8484,
+     0.1516
+    ],
+    [
+     7,
+     0.8484,
+     0.1516
+    ],
+    [
+     8,
+     0.8484,
+     0.1516
+    ]
+   ]
+  }
+ },
+ "1_real_two_wires": {
+  "max |sum-wires - cos^2((b-a)/2)|": 6.661338147750939e-16,
+  "single wires at a=0.3,b=1.1 (depend on a,b apart)": [
+   0.4962727752686429,
+   0.3520805794049395,
+   0.06293584914493998,
+   0.08871079618147729
+  ],
+  "single wires at a=0.8,b=1.6 (same b-a)": [
+   0.11139146118947466,
+   0.7369618934841076,
+   0.1317349642865148,
+   0.019911681039902485
+  ]
+ },
+ "1_single_places": {
+  "arms 3,3": {
+   "A's square on its link, max change with b": 0.0,
+   "A's square each tick (a=.4,b=1)": [
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first tick anything arriving at A changes with b (M's output sent back to A)": 5,
+   "links B->M->A": 4,
+   "total of squares each tick (min,max)": [
+    0.0,
+    1.0
+   ]
+  },
+  "arms 3,5": {
+   "A's square on its link, max change with b": 0.0,
+   "A's square each tick (a=.4,b=1)": [
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first tick anything arriving at A changes with b (M's output sent back to A)": 7,
+   "links B->M->A": 6,
+   "total of squares each tick (min,max)": [
+    0.0,
+    1.0
+   ]
+  }
+ },
+ "2_chi": {
+  "2a same way: Re(qa qb)/2": [
+   "sin^2((b-a)/2)",
+   2.7755575615628914e-16
+  ],
+  "2a opposite ways: Re(qa qb)/2": [
+   "cos^2((b-a)/2)",
+   2.220446049250313e-16
+  ],
+  "2a Re(qa qa_bar-of-b)/2 + Re(qa qb)/2 (min,max)": [
+   0.9999999999999999,
+   1.0
+  ],
+  "2b amounts Re(qa qb)": [
+   "cos(a+b)",
+   8.727155895516364e-16
+  ],
+  "2b amounts Re(qa qb_bar)": [
+   "cos(b-a)",
+   4.057416247971343e-16
+  ],
+  "2b amounts Re(qa qb_bar)^2": [
+   "cos^2(b-a)",
+   3.3306690738754696e-16
+  ],
+  "2b squares: Re(Qa Qb)/2": [
+   "sin^2(b-a)",
+   5.551115123125783e-16
+  ],
+  "2b squares: Re(Qa Qb_bar)/2": [
+   "cos^2(b-a)",
+   3.885780586188048e-16
+  ],
+  "2b event of two on the amounts' four wires, sum-wires": [
+   "cos^2((b-a)/2)",
+   6.661338147750939e-16
+  ],
+  "2b event of two on the squares' four numbers, sum-wires": [
+   "cos^2(b-a)",
+   0.4999999999999999
+  ]
+ },
+ "3a_four_wires_through_A_then_B": {
+  "max |squares - cells|": 2.7755575615628914e-16,
+  "A's own (rows summed), min/max": [
+   0.4999999999999998,
+   0.5000000000000001
+  ]
+ },
+ "3b_two_arms_any_orthogonal_map_at_M": {
+  "largest part at (2,-2) over 200 maps x 4 outputs": 7.618341457473197e-18,
+  "largest part at (1,-1)": 0.12499980512009473,
+  "the cell 1/2 cos^2(b-a): its part at (2,-2)": 0.125
+ },
+ "bell": {
+  "event of two (1): cos^2((b-a)/2)": {
+   "best S (analytic, 48-step search)": 2.8284271247461907,
+   "best settings a,a',b,b' (in units of pi)": [
+    0.125,
+    1.625,
+    1.875,
+    1.375
+   ],
+   "S with the kept counter at those settings, by N": {
+    "8": 2.25,
+    "16": 2.625,
+    "100": 2.8200000000000003,
+    "1000": 2.826
+   }
+  },
+  "turn doubled / grid (3a): cos^2(b-a)": {
+   "best S (analytic, 48-step search)": 2.828427124746191,
+   "best settings a,a',b,b' (in units of pi)": [
+    0.0833,
+    1.3333,
+    1.2083,
+    1.4583
+   ],
+   "S with the kept counter at those settings, by N": {
+    "8": 2.25,
+    "16": 2.625,
+    "100": 2.8200000000000003,
+    "1000": 2.826
+   }
+  }
+ }
+}

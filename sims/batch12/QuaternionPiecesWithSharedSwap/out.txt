@@ -1,0 +1,34 @@
+[ 31.20s] Closure of 8-dim U0 under e7 (133 gens): dim = 112 (of 112); closure of single H-line under su2_gamma: dim = 4
+[ 31.20s] Total pairs in 63: 1953, orthogonal pairs (<p, q> = 0): 945
+[ 31.20s] p[0] (d^c / gluon) has 30 orthogonal partners in E7.
+[ 31.21s]   dim(D_p0 + D_pj) histogram over 30 orthogonal partners: {80: 30}
+[ 31.21s] 
+== Testing sums of 2 orthogonal pieces U = U(p0, 01) + U(pj, 01) (plus orthogonal complement inside pj) ==
+[ 31.30s]   pair (p0=1[d^c/gluon], p=14[ebar/leptoquark_3_2]): keep_dim=18, img_dim=10, alg_dim=48, res=(S8:0.5000, Rev:1.0000, S8Rev:0.8660, T1:0.5000)
+[ 31.41s]   pair (p0=1[d^c/gluon], p=33[dbar/other_triplet_or_10_6]): keep_dim=18, img_dim=10, alg_dim=48, res=(S8:0.5000, Rev:1.0000, S8Rev:0.8660, T1:0.5000)
+[ 31.57s]   pair (p0=1[d^c/gluon], p=39[dbar/other_triplet_or_10_6]): keep_dim=17, img_dim=11, alg_dim=64, res=(S8:0.5000, Rev:1.0000, S8Rev:0.8660, T1:0.5000)
+[ 31.66s]   pair (p0=1[d^c/gluon], p=57[d^c/matter(e^c[1])]): keep_dim=18, img_dim=10, alg_dim=48, res=(S8:0.5000, Rev:1.0000, S8Rev:0.8660, T1:0.5000)
+[ 31.74s]   pair (p0=1[d^c/gluon], p=58[u^c/matter(d[1])]): keep_dim=18, img_dim=10, alg_dim=48, res=(S8:0.5000, Rev:1.0000, S8Rev:0.8660, T1:0.5000)
+[ 33.17s]   pair (p0=1[d^c/gluon], p=69[nu^c/singlet/matter(d^c[1])]): keep_dim=30, img_dim=19, alg_dim=128, res=(S8:0.5000, Rev:1.0000, S8Rev:0.8660, T1:0.5000)
+[ 36.71s] 
+== Testing multi-plane subspaces inside D_p0 (k=2 -> dim 16, k=3 -> dim 24, full D_p0 -> dim 48) ==
+[ 36.82s]   D_p0_pair_planes(16): keep_dim=40, img_dim=12, alg_dim=256, res=(S8:0.0000, Rev:0.0000, S8Rev:0.0000, T1:0.0000)
+[ 36.99s]   D_p0_triple_planes(24): keep_dim=36, img_dim=21, alg_dim=256, res=(S8:0.5105, Rev:0.0000, S8Rev:0.5105, T1:0.6533)
+[ 37.41s]   D_p0_full(48): keep_dim=72, img_dim=72, alg_dim=256, res=(S8:0.6124, Rev:0.0000, S8Rev:0.6124, T1:0.7500)
+[ 37.41s] 
+== Testing Reading B four-copy odd-root pieces and Reading A particle-kind odd pieces ==
+[ 37.41s] 56 odd planes in Frame A: {'Lbar': 7, 'L': 13, 'Qbar': 15, 'Q': 15, 'X': 6}
+[ 37.41s] 56 odd planes in Frame B cls: {'W_boson': 1, 'leptoquark_3_2': 3, 'other_triplet_or_10_6': 10, 'matter(nu^c[1])': 1, 'matter(u[1])': 3, 'matter(u^c[1])': 3, 'matter(nu[1])': 1, 'room_carrier': 4, 'matter(e^c[2])': 1, 'matter(d[2])': 3, 'matter(d^c[2])': 3, 'matter(e[2])': 1, 'Higgs_10_6': 6, 'matter(nu^c[3])': 1, 'matter(u[3])': 3, 'matter(u^c[3])': 3, 'matter(nu[3])': 1, 'matter(-e[-4])': 1, 'matter(-d^c[-4])': 3, 'matter(-d[-4])': 3, 'matter(-e^c[-4])': 1} copy assignment (0=non-copy): {0: 24, 1: 8, 2: 8, 3: 8, -4: 8}
+[ 37.41s] Planes per copy (abs): {1: 8, 2: 8, 3: 8, 4: 8, 'other': 24}
+[ 37.71s]   Reading B copy 1: dim=16, su2_gamma closure=32, e7 closure=112, e8_even stabiliser dim=36
+[ 38.01s]   Reading B copy 2: dim=16, su2_gamma closure=32, e7 closure=112, e8_even stabiliser dim=36
+[ 38.31s]   Reading B copy 3: dim=16, su2_gamma closure=32, e7 closure=112, e8_even stabiliser dim=36
+[ 38.51s]   Reading B copy 4: dim=16, su2_gamma closure=32, e7 closure=112, e8_even stabiliser dim=36
+[ 38.68s]   Reading B copy other: dim=48, su2_gamma closure=48, e7 closure=112, e8_even stabiliser dim=72
+[ 38.73s]   Frame A kind Lbar: dim=14, su2_gamma closure=24, e7 closure=112, e8_even stabiliser dim=16
+[ 38.81s]   Frame A kind L: dim=26, su2_gamma closure=36, e7 closure=112, e8_even stabiliser dim=16
+[ 38.90s]   Frame A kind Qbar: dim=30, su2_gamma closure=44, e7 closure=112, e8_even stabiliser dim=8
+[ 39.01s]   Frame A kind Q: dim=30, su2_gamma closure=44, e7 closure=112, e8_even stabiliser dim=8
+[ 39.05s]   Frame A kind X: dim=12, su2_gamma closure=12, e7 closure=112, e8_even stabiliser dim=36
+[ 39.29s] 
+Triple (1, 14, 33) dim=24: keep_dim=10, img_dim=10, alg_dim=48, res=(S8:0.5774, Rev:1.0000, S8Rev:0.9129, T1:0.7071)

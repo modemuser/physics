@@ -1,0 +1,5 @@
+mu = 0.0500, n = 400: largest |amplitude/mu - J_0(mu s)| over |x| <= 0.8 n: 0.0020 (cell offset -1); largest J_0 there 0.218
+P2. same length: (x, n) = (40, 300), s = 297.45: amplitude/mu 0.0121; (x, n) = (268, 400), s = 297.84: 0.0090; J_0: 0.0120, 0.0080
+    same n = 400, x = 40 against x = 268: amplitude/mu 0.1727 against 0.0090
+mu = 0.0250, n = 800: largest |amplitude/mu - J_0(mu s)| over |x| <= 0.8 n: 0.0005 (cell offset -1); largest J_0 there 0.218
+mu = 0.0125, n = 1600: largest |amplitude/mu - J_0(mu s)| over |x| <= 0.8 n: 0.0001 (cell offset -1); largest J_0 there 0.218

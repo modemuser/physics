@@ -1,0 +1,32 @@
+=== 1. NUMBER OF FIVE MET, WEIGHT w = (# met)/6, AND |f|/6 BY TICK KIND ===
+kind            N     (E,Q) #met w_met=#/6  |f|   |f|/6 pairings pattern
+W               2   (0, 30)    0         0    0       0 (np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0))
+gluon           6  (10, 20)    0         0    0       0 (np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0))
+Q              30  (14, 16)    1       1/6    1     1/6 (np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0))
+Qbar           30  (14, 16)    1       1/6    1     1/6 (np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1))
+d^c            30  (16, 14)    2       1/3    2     1/3 (np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0))
+dbar           30  (16, 14)    2       1/3    2     1/3 (np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1))
+nu^c/singlet   20  (18, 12)    2       1/3    0       0 (np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(1))
+L              20  (15, 15)    3       1/2    3     1/2 (np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1))
+Lbar           20  (15, 15)    3       1/2    3     1/2 (np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0))
+u^c            15  (18, 12)    4       2/3    4     2/3 (np.int64(0), np.int64(1), np.int64(1), np.int64(1), np.int64(1))
+ubar(u)        15  (18, 12)    4       2/3    4     2/3 (np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0))
+X              12  (15, 15)    5       5/6    5     5/6 (np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1))
+X              12  (15, 15)    5       5/6    5     5/6 (np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1))
+e^c             5   (24, 6)    5       5/6    6       1 (np.int64(-2), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1))
+ebar            5   (24, 6)    5       5/6    6       1 (np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(2))
+
+=== 2. LEFT-RIGHT PAIR WEIGHTS (vs CRY-1575 AND MEASURED FERMION ORDERING) ===
+Fermion         w_L    w_R(#/6)   w_L*w_R     w_L+w_R   |f|/6 prod   CRY-1575(|f f'|/30)  CRY-1575(unsigned)
+nu (L x mover)  1/2    1/3        1/6   (0.1667)  5/6      0            0                    4/5 (blind)
+d  (Q x d^c)    1/6    1/3        1/18  (0.0556)  1/2      1/18         1/15                 7/15
+u  (Q x u^c)    1/6    2/3        1/9   (0.1111)  5/6      1/9          2/15                 2/5
+e  (L x e^c)    1/2    5/6        5/12  (0.4167)  4/3      1/2          3/5                  3/5
+
+Measured mass scales (MeV, PDG guide): nu < 4.5e-7; Gen1: e=0.511 < u=2.16 < d=4.67; Gen2: mu=105.7 < s=93.4 < c=1270; Gen3: tau=1777 < b=4180 < t=172690.
+Orderings from w=(#met)/6:
+  - Single-root (#met)/6:      W,g (0) < Q (1/6) < d^c,mover (1/3) < L (1/2) < u^c (2/3) < X,e^c (5/6)
+  - Product w_L*w_R (#met/6):  d (1/18) < u (1/9) < nu (1/6) < e (5/12)
+  - Additive w_L+w_R:          d (1/2) < u (5/6) = nu (5/6) < e (4/3)
+  - Product |f|/6:             nu (0) < d (1/18) < u (1/9) < e (1/2)  [matches CRY-1575's |f f'|/30 ordering, off by factor 5/6 vs 6/5]
+Note: ALL combinations place e above d and u (violated in Gen1 e<u<d and Gen3 tau<b<t), give L!=R for one fermion, and are blind to generation.

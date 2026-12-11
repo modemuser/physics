@@ -1,0 +1,36 @@
+{
+ "relative_rates": {
+  "L": "(1+u)^2",
+  "B": "1-u^2",
+  "A": "(1-u)^2"
+ },
+ "exact_identities": {
+  "dealt: per-place rate B/L": true,
+  "dealt: time per link L/(B/L) = 4w^3/a": true,
+  "unshared: link time L/B = 1/N (light speed N, K=1)": true
+ },
+ "link_time_series": {
+  "needed 4w^3/a": "8*u**3 + 7*u**2 + 4*u + 1",
+  "psi^2/(2a) [advance on tick arrival, run 1675 R1]": "4*u**3 + 4*u**2 + 3*u + 1",
+  "psi^2/(4aw) [unshared TB]": "2*u**3 + 2*u**2 + 2*u + 1",
+  "psi^2/(4a^2) [TT]": "12*u**3 + 8*u**2 + 4*u + 1",
+  "a/w quotient^-1 only (no ruler)": "2*u**3 + 2*u**2 + 2*u + 1"
+ },
+ "body_clock": {
+  "N": "-2*u**3 + 2*u**2 - 2*u + 1",
+  "N/psi^2 (T-link crossed place by place)": "-16*u**3 + 9*u**2 - 4*u + 1",
+  "B unshared": "1 - u**2",
+  "2a per arrival": "1 - u",
+  "(2a)^2 TT": "u**2 - 2*u + 1"
+ },
+ "at_U1.5": {
+  "needed 4w^3/a": 21.4375,
+  "psi^2/(2a) [advance on tick arrival, run 1675 R1]": 12.25,
+  "psi^2/(4aw) [unshared TB]": 7.0,
+  "psi^2/(4a^2) [TT]": 49.0,
+  "a/w quotient^-1 only (no ruler)": 7.0
+ },
+ "beta_reading_A": null,
+ "beta_A": 1.0,
+ "beta_C": null
+}

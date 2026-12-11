@@ -1,0 +1,18 @@
+15:59:15 equivalence: m x w grid
+  fall a=48 axis m=0.5 w=3: lambda_ray = 1.0760 ± 0.0014 [fails]; vs GR rays 1.0410; g/gN 0.502 (rays 0.493); edge 0.0e+00; 430+9s
+  fall a=48 axis m=0.5 w=4: lambda_ray = 1.0497 ± 0.0005 [fails]; vs GR rays 1.0316; g/gN 0.715 (rays 0.693); edge 0.0e+00; 288+8s
+  fall a=48 axis m=0.5 w=6: lambda_ray = 1.0204 ± 0.0002 [inconclusive]; vs GR rays 0.9961; g/gN 0.939 (rays 0.901); edge 0.0e+00; 93+7s
+  fall a=48 axis m=0.5 w=8: lambda_ray = 1.0031 ± 0.0002 [match]; vs GR rays 0.9945; g/gN 1.018 (rays 0.995); edge 0.0e+00; 58+7s
+  fall a=48 axis m=1.0 w=3: lambda_ray = 1.0008 ± 0.0002 [match]; vs GR rays 0.9518; g/gN 0.897 (rays 0.877); edge 0.0e+00; 90+7s
+  fall a=48 axis m=1.0 w=4: lambda_ray = 0.9949 ± 0.0001 [match]; vs GR rays 0.9626; g/gN 0.975 (rays 0.956); edge 0.0e+00; 47+7s
+  fall a=48 axis m=1.0 w=6: lambda_ray = 0.9930 ± 0.0001 [match]; vs GR rays 0.9755; g/gN 1.017 (rays 1.004); edge 0.0e+00; 29+7s
+  fall a=48 axis m=1.0 w=8: lambda_ray = 0.9914 ± 0.0003 [match]; vs GR rays 0.9818; g/gN 1.040 (rays 1.036); edge 0.0e+00; 24+7s
+  fall a=48 axis m=2.0 w=3: lambda_ray = 0.9950 ± 0.0001 [match]; vs GR rays 0.9299; g/gN 0.939 (rays 0.931); edge 0.0e+00; 46+7s
+  fall a=48 axis m=2.0 w=4: lambda_ray = 0.9945 ± 0.0001 [match]; vs GR rays 0.9581; g/gN 0.971 (rays 0.964); edge 0.0e+00; 28+7s
+  fall a=48 axis m=2.0 w=6: lambda_ray = 0.9937 ± 0.0002 [match]; vs GR rays 0.9769; g/gN 1.003 (rays 0.999); edge 0.0e+00; 24+8s
+  fall a=48 axis m=2.0 w=8: lambda_ray = 0.9908 ± 0.0003 [match]; vs GR rays 0.9802; g/gN 1.030 (rays 1.031); edge 0.0e+00; 23+8s
+  fall a=48 axis m=4.0 w=3: lambda_ray = 0.9947 ± 0.0001 [match]; vs GR rays 0.9322; g/gN 0.928 (rays 0.928); edge 0.0e+00; 31+8s
+  fall a=48 axis m=4.0 w=4: lambda_ray = 0.9946 ± 0.0002 [match]; vs GR rays 0.9574; g/gN 0.959 (rays 0.959); edge 0.0e+00; 25+7s
+  fall a=48 axis m=4.0 w=6: lambda_ray = 0.9931 ± 0.0002 [match]; vs GR rays 0.9736; g/gN 0.991 (rays 0.993); edge 1.0e-06; 27+8s
+  fall a=48 axis m=4.0 w=8: lambda_ray = 0.9912 ± 0.0005 [match]; vs GR rays 0.9761; g/gN 1.019 (rays 1.023); edge 0.0e+00; 35+7s
+16:22:54 full equiv done in 1419s

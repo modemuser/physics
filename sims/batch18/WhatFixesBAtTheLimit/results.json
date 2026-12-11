@@ -1,0 +1,318 @@
+{
+  "s_exact": "-M**2/(4*rho) + M*log(2*rho/M) + rho",
+  "rho_1": "B*M/(2*(B - 2))",
+  "delta_rho_0": "M/(B - 2)",
+  "delta_s_0": "M*(B**2 + 2*B*(B - 2)*log(B/(B - 2)) - (B - 2)**2)/(2*B*(B - 2))",
+  "P0_exact": "32*pi*M**3*(3*B**2 - 9*B + 7)/(3*a**3*(B**3 - 6*B**2 + 12*B - 8))",
+  "integrand_fall": "-(M + 2*rho)**3/(4*rho**2*(M - 2*rho))",
+  "fall_log_coeff": "4*M",
+  "fall_antideriv": "M**2/(4*rho) - 2*M*log(rho) + 4*M*log(-M/2 + rho) + rho",
+  "cand_b_u0_005": {
+    "10.0": {
+      "B": 355.1787801761917,
+      "B_over_M": 35.51787801761917,
+      "B_over_MlnM": 15.425218431964812
+    },
+    "100.0": {
+      "B": 4575.139822884366,
+      "B_over_M": 45.75139822884366,
+      "B_over_MlnM": 9.934789895072505
+    },
+    "1000.0": {
+      "B": 55753.40602951663,
+      "B_over_M": 55.753406029516626,
+      "B_over_MlnM": 8.071132195310188
+    },
+    "10000.0": {
+      "B": 656152.9322806878,
+      "B_over_M": 65.61529322806878,
+      "B_over_MlnM": 7.12408994435352
+    },
+    "1000000.0": {
+      "B": 85074871.67243546,
+      "B_over_M": 85.07487167243546,
+      "B_over_MlnM": 6.157924552661
+    }
+  },
+  "cand_b_const_rho0": {
+    "10.0": {
+      "B": 10000897.174660627,
+      "B_over_M": 1000089.7174660626,
+      "B_over_MlnM": 434333.44570369314
+    },
+    "100.0": {
+      "B": 10008511.532443684,
+      "B_over_M": 100085.11532443683,
+      "B_over_MlnM": 21733.20665302675
+    },
+    "1000.0": {
+      "B": 10080538.680021346,
+      "B_over_M": 10080.538680021345,
+      "B_over_MlnM": 1459.307441115187
+    },
+    "10000.0": {
+      "B": 10761935.69299822,
+      "B_over_M": 1076.193569299822,
+      "B_over_MlnM": 116.84623215166937
+    },
+    "1000000.0": {
+      "B": 85074871.6972974,
+      "B_over_M": 85.0748716972974,
+      "B_over_MlnM": 6.157924554460566
+    }
+  },
+  "cand_f_limit": "8*sqrt(3)*M/(3*a)",
+  "n_across_at_rho1": "2*sqrt(3)*M*(log(B/(B - 2)) + 1/(B - 2) + 1/B)/(3*a)",
+  "cand_f_self": {
+    "10.0": {
+      "B": 46.203097775107935,
+      "B_over_M": 4.620309777510793,
+      "beta_target": 4.618802153517007,
+      "n_across": 1.0221223776515305
+    },
+    "100.0": {
+      "B": 461.8816649947523,
+      "B_over_M": 4.618816649947523,
+      "beta_target": 4.618802153517007,
+      "n_across": 1.0021697543555164
+    },
+    "1000.0": {
+      "B": 4618.80229791684,
+      "B_over_M": 4.61880229791684,
+      "beta_target": 4.618802153517007,
+      "n_across": 1.0002165532292515
+    },
+    "10000.0": {
+      "B": 46188.02154963666,
+      "B_over_M": 4.6188021549636655,
+      "beta_target": 4.618802153517007,
+      "n_across": 1.0000216511038482
+    },
+    "1000000.0": {
+      "B": 4618802.153075963,
+      "B_over_M": 4.618802153075963,
+      "beta_target": 4.618802153517007,
+      "n_across": 1.000000216730115
+    }
+  },
+  "sol_psi2_over_N_eq_B": [
+    "4/3 + 2*2**(1/3)*(-1/2 - sqrt(3)*I/2)/3 + 2**(2/3)/(3*(-1/2 - sqrt(3)*I/2))",
+    "4/3 + 2**(2/3)/(3*(-1/2 + sqrt(3)*I/2)) + 2*2**(1/3)*(-1/2 + sqrt(3)*I/2)/3",
+    "2**(2/3)/3 + 2*2**(1/3)/3 + 4/3"
+  ],
+  "real_roots_psi2_over_N_eq_B": [
+    2.702414383919315
+  ],
+  "table": [
+    {
+      "candidate": "(a1) ticks per place 1/N at s = ell",
+      "scaling_B": "M/a",
+      "beta": 4.618802153517007,
+      "c_places": 0.43301270189221924,
+      "S_places_scaling": "M^2",
+      "T_scaling": "1/M",
+      "a_eq_lP": 1.3160740129524924,
+      "passes_cube_bound_2.287": false,
+      "passes_step_bound_1.1435": true,
+      "T_over_TH_at_a1": 0.5773502691896258,
+      "places_across_shell0": 1.0,
+      "note": "Exact cancellation of a gives beta = 8/sqrt(3) = 4.6188; shell thickness = 1.000 place."
+    },
+    {
+      "candidate": "(a2) ticks per link psi^2/N at s = ell",
+      "scaling_B": "M/a",
+      "beta": 18.475208614068027,
+      "c_places": 0.10825317547305481,
+      "S_places_scaling": "M^2",
+      "T_scaling": "1/M",
+      "a_eq_lP": 0.6580370064762462,
+      "passes_cube_bound_2.287": false,
+      "passes_step_bound_1.1435": false,
+      "T_over_TH_at_a1": 2.3094010767585034,
+      "places_across_shell0": 0.25,
+      "note": "Factor psi^2 = 4 increases beta by 4 to 32/sqrt(3) = 18.475; shell thickness = 0.25 place."
+    },
+    {
+      "candidate": "(a3) ticks per place 1/N at s = a/2",
+      "scaling_B": "M/a",
+      "beta": 8.0,
+      "c_places": 0.25,
+      "S_places_scaling": "M^2",
+      "T_scaling": "1/M",
+      "a_eq_lP": 1.0,
+      "passes_cube_bound_2.287": false,
+      "passes_step_bound_1.1435": false,
+      "T_over_TH_at_a1": 1.0,
+      "places_across_shell0": 0.5773502691896258,
+      "note": "1/(kappa * (a/2)) = 8 M/a; c = 1/4, a_eq = 1.000 l_P, shell thickness = 0.577 place."
+    },
+    {
+      "candidate": "(b) far fall time t_fall(rho0 -> rho1)",
+      "scaling_B": "M ln M (or M ln(rho0/a))",
+      "beta": "diverges as ~ 4 ln M (or 4 ln(rho0/a))",
+      "c_places": "~ 1 / (2 ln M)",
+      "S_places_scaling": "M^2 / ln M",
+      "T_scaling": "(ln M) / M",
+      "a_eq_lP": "scales as 1/sqrt(ln M) -> 0 (fails bound)",
+      "passes_cube_bound_2.287": false,
+      "passes_step_bound_1.1435": false,
+      "T_over_TH_at_a1": null,
+      "places_across_shell0": "1/(sqrt(3) ln M) -> 0",
+      "note": "Depends on arbitrary outer radius rho0; gives S ~ M^2/ln M, NOT area law and NOT M/ln M."
+    },
+    {
+      "candidate": "(c1) mark interval at fixed far body rate Gamma_inf",
+      "scaling_B": "M^2 / (Gamma_inf a^2)",
+      "beta": "proportional to M",
+      "c_places": "proportional to 1/M",
+      "S_places_scaling": "M (linear in M!)",
+      "T_scaling": "constant (independent of M)",
+      "a_eq_lP": null,
+      "passes_cube_bound_2.287": false,
+      "passes_step_bound_1.1435": false,
+      "T_over_TH_at_a1": null,
+      "places_across_shell0": "~ 1/M -> 0",
+      "note": "1 walker per far tick shared among ~ M^2 places gives ~ M^2 far ticks per mark at one place; then P0 ~ M."
+    },
+    {
+      "candidate": "(c2) mark interval at fixed local rate Gamma_loc per place",
+      "scaling_B": "M / (Gamma_loc a) if at s=ell",
+      "beta": "depends on Gamma_loc",
+      "c_places": "depends on Gamma_loc",
+      "S_places_scaling": "M^2",
+      "T_scaling": "1/M",
+      "a_eq_lP": null,
+      "passes_cube_bound_2.287": null,
+      "passes_step_bound_1.1435": null,
+      "T_over_TH_at_a1": null,
+      "places_across_shell0": null,
+      "note": "Free feeding rate Gamma_loc is an external parameter, not fixed by the model."
+    },
+    {
+      "candidate": "(d1) e-folding time 1/(2 kappa) = 2 M (of R - 2M)",
+      "scaling_B": "M/a",
+      "beta": 2.0,
+      "c_places": 1.0,
+      "S_places_scaling": "M^2",
+      "T_scaling": "1/M",
+      "a_eq_lP": 2.0,
+      "passes_cube_bound_2.287": false,
+      "passes_step_bound_1.1435": true,
+      "T_over_TH_at_a1": 0.25,
+      "places_across_shell0": 2.3094010767585034,
+      "note": "2M/a -> beta = 2; c = 1, a_eq = 2.000 l_P (passes 1.1435, fails 2.287), shell thickness = 2.309 places."
+    },
+    {
+      "candidate": "(d2) e-folding time 1/kappa = 4 M (of rho - M/2)",
+      "scaling_B": "M/a",
+      "beta": 4.0,
+      "c_places": 0.5,
+      "S_places_scaling": "M^2",
+      "T_scaling": "1/M",
+      "a_eq_lP": 1.4142135623730951,
+      "passes_cube_bound_2.287": false,
+      "passes_step_bound_1.1435": true,
+      "T_over_TH_at_a1": 0.5,
+      "places_across_shell0": 1.1547005383792517,
+      "note": "4M/a -> beta = 4; c = 1/2, a_eq = 1.4142 l_P (passes 1.1435, fails 2.287), shell thickness = 1.155 places."
+    },
+    {
+      "candidate": "(e) day (30) x (a1) 8/sqrt(3)",
+      "scaling_B": "M/a",
+      "beta": 138.5640646055102,
+      "c_places": 0.014433756729740642,
+      "S_places_scaling": "M^2",
+      "T_scaling": "1/M",
+      "a_eq_lP": 0.2402811414134754,
+      "passes_cube_bound_2.287": false,
+      "passes_step_bound_1.1435": false,
+      "T_over_TH_at_a1": 17.320508075688775,
+      "places_across_shell0": 0.03333333333333333,
+      "note": "Multiplies beta by 30, shrinking c and a_eq by sqrt(30)."
+    },
+    {
+      "candidate": "(e) day (30) x (d1) 2",
+      "scaling_B": "M/a",
+      "beta": 60.0,
+      "c_places": 0.03333333333333333,
+      "S_places_scaling": "M^2",
+      "T_scaling": "1/M",
+      "a_eq_lP": 0.3651483716701107,
+      "passes_cube_bound_2.287": false,
+      "passes_step_bound_1.1435": false,
+      "T_over_TH_at_a1": 7.5,
+      "places_across_shell0": 0.07698003589195011,
+      "note": "Multiplies beta by 30, shrinking c and a_eq by sqrt(30)."
+    },
+    {
+      "candidate": "(e) day (30) x (d2) 4",
+      "scaling_B": "M/a",
+      "beta": 120.0,
+      "c_places": 0.016666666666666666,
+      "S_places_scaling": "M^2",
+      "T_scaling": "1/M",
+      "a_eq_lP": 0.2581988897471611,
+      "passes_cube_bound_2.287": false,
+      "passes_step_bound_1.1435": false,
+      "T_over_TH_at_a1": 15.0,
+      "places_across_shell0": 0.03849001794597506,
+      "note": "Multiplies beta by 30, shrinking c and a_eq by sqrt(30)."
+    },
+    {
+      "candidate": "(e) frame (120) x (a1) 8/sqrt(3)",
+      "scaling_B": "M/a",
+      "beta": 554.2562584220408,
+      "c_places": 0.0036084391824351605,
+      "S_places_scaling": "M^2",
+      "T_scaling": "1/M",
+      "a_eq_lP": 0.1201405707067377,
+      "passes_cube_bound_2.287": false,
+      "passes_step_bound_1.1435": false,
+      "T_over_TH_at_a1": 69.2820323027551,
+      "places_across_shell0": 0.008333333333333333,
+      "note": "Multiplies beta by 120, shrinking c and a_eq by sqrt(120)."
+    },
+    {
+      "candidate": "(e) frame (120) x (d1) 2",
+      "scaling_B": "M/a",
+      "beta": 240.0,
+      "c_places": 0.008333333333333333,
+      "S_places_scaling": "M^2",
+      "T_scaling": "1/M",
+      "a_eq_lP": 0.18257418583505536,
+      "passes_cube_bound_2.287": false,
+      "passes_step_bound_1.1435": false,
+      "T_over_TH_at_a1": 30.0,
+      "places_across_shell0": 0.01924500897298753,
+      "note": "Multiplies beta by 120, shrinking c and a_eq by sqrt(120)."
+    },
+    {
+      "candidate": "(e) frame (120) x (d2) 4",
+      "scaling_B": "M/a",
+      "beta": 480.0,
+      "c_places": 0.004166666666666667,
+      "S_places_scaling": "M^2",
+      "T_scaling": "1/M",
+      "a_eq_lP": 0.12909944487358055,
+      "passes_cube_bound_2.287": false,
+      "passes_step_bound_1.1435": false,
+      "T_over_TH_at_a1": 60.0,
+      "places_across_shell0": 0.009622504486493764,
+      "note": "Multiplies beta by 120, shrinking c and a_eq by sqrt(120)."
+    },
+    {
+      "candidate": "(f) (places across shell) x (ticks per place 1/N)",
+      "scaling_B": "M/a",
+      "beta": 4.618802153517007,
+      "c_places": 0.43301270189221924,
+      "S_places_scaling": "M^2",
+      "T_scaling": "1/M",
+      "a_eq_lP": 1.3160740129524924,
+      "passes_cube_bound_2.287": false,
+      "passes_step_bound_1.1435": true,
+      "T_over_TH_at_a1": 0.5773502691896258,
+      "places_across_shell0": 1.0,
+      "note": "Shell width cancels at leading order -> 4M/ell = (8/sqrt(3)) M/a. Setting B = prod at rho_1 forces n_across = B/(B-1) -> 1 (one place thick!)."
+    }
+  ]
+}

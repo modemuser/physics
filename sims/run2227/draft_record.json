@@ -1,0 +1,65 @@
+[
+ {
+  "title": "The horizon problem in the machine: one frame is one place, the machine's reach is a cone of 4 cube sides a day plus a wobble, and every two chronons last met at the start; the sky's common past is the one start, not a short cut through the machine",
+  "statement": "Computed, exact where said (run 2227), through the dictionary of core/frame.py (CRY-1512; frames are places, CRY-831). (1) [exact] E12 = E8 (+) M, M the four links with Gram 1 - J (det 1 x -3 = det E12, index 1): the 240 roots of a frame sit at one place. delta = -n_1, and every element of W(E9) changes any E12 vector by an element of E8 (+) Z delta: one stack moves only along its own null link. A root shift changes a chronon's frame number by -<alpha, beta> in {-2..2} (1, 56, 126, 56, 1); after k shifts at most 2k. (2) With the four renderings on the four links, c_i(t) = sum_{s<t} g_s(C4^i alpha), x = sum c_i s_i: one tick moves a chronon at most sqrt6 cube sides; a day at most 4 (|x_day|^2 in {0,4,5,8,12,16}); |x(t0+s) - x(t0) - (s/30) x_day| <= W, W^2 = 1576/225 (W = 2.647), so the reach is R(k) <= (2/15) k + W, inside the walk's light k/2 from k = 3 on if a tick were a step. Under E12's link form the day vectors are 91 time-like future, 91 time-like past, 56 space-like (24 with T = 0, 32 ladder roots with T = +-2), 2 zero. (3) [exact for all time] All 240 chronons hold one pixel at tick 0; of 28680 pairs 123 (equal day vectors) meet every day, the other 28557 last meet by tick 62 (22864 only at the start); a pair D apart has its common past depth >= (D - 2W)/8 days back, linear in the separation, not bounded. (4) Reading: the horizon problem does not arise because the start is one event (one E8, all 240 at one place), not a space-like surface, and all later motion stays in a bounded-speed cone of it: every two occupied places have the start in both pasts. No signalling: influence goes only with chronons (at most sqrt6 cube sides a tick), so an operation at p changes nothing at q before |p - q|/sqrt6 ticks; the start fixes only the joint law of what chronons carry (partial-trace invariance, CRY-170; factorisation from the cone, QUA-122). New relative to COS-024 (old map, sandbox): the same picture on E12's lattice with exact numbers; relative to CRY-022: the reach of a shift and of a tick are given.",
+  "open": "The dictionary is put in (four renderings in parallel, frame numbers as places, per-tick places a reading); CRY-831 also reads the day as a light-front boost, a change of viewpoint not a motion, under which chronons stay within W of the start and the picture changes; tick versus walk step unsettled; no firings (CRY-1829), no expansion history, no last scattering, the 10^-5 not reached; the plate reading (many pixels from the start) not tested, where the horizon problem returns in E12 terms. Whether the one start (one of each root, a fixed state) leaves settings independent of the pair is open (run 2226 assumes a product start).",
+  "status": "computed",
+  "kind": "result",
+  "weight": "major",
+  "see": [
+   "CRY-022",
+   "CRY-034",
+   "CRY-185",
+   "CRY-531",
+   "CRY-1511",
+   "CRY-1512",
+   "CRY-655",
+   "CRY-656",
+   "CRY-733",
+   "CRY-831",
+   "CRY-170",
+   "QUA-122",
+   "COS-024",
+   "COS-029",
+   "BOT-268"
+  ],
+  "lean": [],
+  "runs": [
+   2227
+  ],
+  "open_class": "lead",
+  "diamonds": {
+   "H-132": {
+    "state": "undecided",
+    "note": "In the one-start reading every pair's common past is the start (last meeting by tick 62), so no causal-contact problem arises; the 10^-5 evenness and the expansion history are not reached."
+   }
+  }
+ },
+ {
+  "title": "Cosmic Bell in the machine: every pair of chronons, settings and source alike, last shared a pixel at the start, inside the window the cosmic Bell tests leave open; correlation can be set there, signalling cannot",
+  "statement": "Reading on run 2227's exact meeting table. Cosmic Bell tests (Handsteiner et al. 2017; Rauch et al. 2018; memory) push a common cause of the settings back to the emission of the light used to choose them, not past the hot start. In the machine read through the four-rendering dictionary every two chronons last held one pixel at tick <= 62 after the start (22864 of 28680 pairs only at tick 0), so the machine's common past of settings and source lies at the start, which those tests do not exclude. The start is a contact of all 240 roots, once each (a fixed state), so a product law over hidden values at t = 0 (the assumption of run 2226, which finds I = 0 exactly before contact) is what this reading denies. No signalling survives: influence travels at most sqrt6 cube sides a tick with the chronons; an operation at p acts as U_p (x) 1_q and leaves q's marginal unchanged.",
+  "open": "How much correlation of the 'one of each' kind at the start reaches a setting chronon and the pair's hidden ripples is not computed; whether it keeps P(y|a,b) independent of a (no-signalling of the statistics, Hall-type) is not shown; Hall's threshold M >= sqrt2 - 1 (least I about 0.046 bits, run 2226) is the target.",
+  "status": "open",
+  "kind": "question",
+  "weight": "minor",
+  "see": [
+   "CRY-170",
+   "QUA-122",
+   "BOT-308",
+   "CRY-1829",
+   "CRY-2045",
+   "CRY-2046"
+  ],
+  "lean": [],
+  "runs": [
+   2227
+  ],
+  "open_class": "lead",
+  "diamonds": {
+   "H-132": {
+    "state": "undecided",
+    "note": "Same fact as the cosmic Bell tests use; the machine's common past is the start."
+   }
+  }
+ }
+]

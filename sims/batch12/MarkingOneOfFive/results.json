@@ -1,0 +1,175 @@
+{
+  "cent_W_order": 60,
+  "W_pow_count_in_cent": 30,
+  "turn_hits_for_g0": [
+    [
+      1,
+      -1
+    ],
+    [
+      2,
+      -1
+    ]
+  ],
+  "marked_dist_over_cent": {
+    "turn_0_sgn_-1": 24,
+    "turn_1_sgn_-1": 24,
+    "turn_2_sgn_-1": 24,
+    "turn_3_sgn_-1": 24,
+    "turn_4_sgn_-1": 24
+  },
+  "no_hit_count": 0,
+  "tail_A4_anoms": [
+    {
+      "m": 0,
+      "b_pair": "2",
+      "sgn": 1,
+      "ga_inv": false,
+      "free": false,
+      "anom": {
+        "su3_3": "0",
+        "su3_2_u1": "0",
+        "su2_2_u1": "0",
+        "u1_3": "162/125",
+        "grav": "0",
+        "witten_odd": "0"
+      }
+    },
+    {
+      "m": 0,
+      "b_pair": "2",
+      "sgn": -1,
+      "ga_inv": false,
+      "free": false,
+      "anom": {
+        "su3_3": "0",
+        "su3_2_u1": "0",
+        "su2_2_u1": "0",
+        "u1_3": "-6/125",
+        "grav": "0",
+        "witten_odd": "0"
+      }
+    },
+    {
+      "m": 1,
+      "b_pair": "2",
+      "sgn": 1,
+      "ga_inv": false,
+      "free": false,
+      "anom": {
+        "su3_3": "0",
+        "su3_2_u1": "0",
+        "su2_2_u1": "0",
+        "u1_3": "162/125",
+        "grav": "0",
+        "witten_odd": "0"
+      }
+    },
+    {
+      "m": 1,
+      "b_pair": "2",
+      "sgn": -1,
+      "ga_inv": false,
+      "free": false,
+      "anom": {
+        "su3_3": "0",
+        "su3_2_u1": "0",
+        "su2_2_u1": "0",
+        "u1_3": "-6/125",
+        "grav": "0",
+        "witten_odd": "0"
+      }
+    },
+    {
+      "m": 2,
+      "b_pair": "2",
+      "sgn": 1,
+      "ga_inv": false,
+      "free": false,
+      "anom": {
+        "su3_3": "0",
+        "su3_2_u1": "0",
+        "su2_2_u1": "0",
+        "u1_3": "162/125",
+        "grav": "0",
+        "witten_odd": "0"
+      }
+    },
+    {
+      "m": 2,
+      "b_pair": "2",
+      "sgn": -1,
+      "ga_inv": false,
+      "free": false,
+      "anom": {
+        "su3_3": "0",
+        "su3_2_u1": "0",
+        "su2_2_u1": "0",
+        "u1_3": "-6/125",
+        "grav": "0",
+        "witten_odd": "0"
+      }
+    },
+    {
+      "m": 3,
+      "b_pair": "-3",
+      "sgn": 1,
+      "ga_inv": false,
+      "free": false,
+      "anom": {
+        "su3_3": "0",
+        "su3_2_u1": "0",
+        "su2_2_u1": "0",
+        "u1_3": "-48/125",
+        "grav": "0",
+        "witten_odd": "0"
+      }
+    },
+    {
+      "m": 3,
+      "b_pair": "-3",
+      "sgn": -1,
+      "ga_inv": false,
+      "free": false,
+      "anom": {
+        "su3_3": "0",
+        "su3_2_u1": "0",
+        "su2_2_u1": "0",
+        "u1_3": "384/125",
+        "grav": "0",
+        "witten_odd": "0"
+      }
+    },
+    {
+      "m": 4,
+      "b_pair": "-3",
+      "sgn": 1,
+      "ga_inv": false,
+      "free": false,
+      "anom": {
+        "su3_3": "0",
+        "su3_2_u1": "0",
+        "su2_2_u1": "0",
+        "u1_3": "-48/125",
+        "grav": "0",
+        "witten_odd": "0"
+      }
+    },
+    {
+      "m": 4,
+      "b_pair": "-3",
+      "sgn": -1,
+      "ga_inv": false,
+      "free": false,
+      "anom": {
+        "su3_3": "0",
+        "su3_2_u1": "0",
+        "su2_2_u1": "0",
+        "u1_3": "384/125",
+        "grav": "0",
+        "witten_odd": "0"
+      }
+    }
+  ],
+  "frameB_crosscheck_free": true
+}

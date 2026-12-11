@@ -1,0 +1,31 @@
+{
+  "exact_statement_isomorphic_fwd_bwd": false,
+  "triple_product_traces": {
+    "E12_fwd_bwd_diag_La_La": -8,
+    "E12_Gh_La": 8,
+    "E12_right_diag_Ra_Ra": 8,
+    "O_diag_La_Ra": 0
+  },
+  "isomorphic_spaces": {
+    "chiral_pair_forward_blocks_diag_La_Ra": true,
+    "sign_flipped_diag_La_negLa_via_diag_I_C": true
+  },
+  "e4_to_e7_analysis": {
+    "det_D4_to_D7": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "det_I4_Rev8": 1,
+    "det_Mm": -1,
+    "Rev8_in_span_e4_e7": false,
+    "S8_in_span_e4_e7": false,
+    "Rev8_commutes_with_E12_diag_La_La": true,
+    "S8_commutes_with_E12_diag_La_La": false,
+    "S8_anticommutes_with_E12_diag_La_La": false,
+    "K_Mm_equals_half_e4_minus_e5_e6_e7": true,
+    "K_Mm_sq": "-I_8",
+    "note_on_DiracOnThePair_mass_K": "DiracOnThePair.K lives on 16D (V_L + V_R), built from T1 = -S8 diag(Mm, Mm); on 8D (H_L, H_R), (e4-e5-e6-e7)/2 is the 4x4 kernel [[0, -Mm^T], [Mm, 0]], which is NOT in the single-walk V*."
+  }
+}

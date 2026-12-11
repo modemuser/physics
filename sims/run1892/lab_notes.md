@@ -1,0 +1,43 @@
+# Run 1892: why the share by ring length weights to 1/2 with (2, 3, 0)
+
+new: (relative to CRY-1106, CRY-1148, CRY-1160) (i) the exact formula for the empty ticks of any ring, `empty = L(1 - ms) + 3 d`, `ms = f^2/900 + |P2 a|^2/2 + |P3 a|^2/3 + |P5 a|^2/5`, with proof; (ii) the weighted statement is one point of a plane, `3a - 2b - 8c = 0`; (iii) the plain 21/40 is exactly 1/2 minus the two bits of size 2 (mean of g^2 = 1/2); (iv) 'stop the five's clock' on the bit is void (a relabelling).
+reproduced: the table by ring length (2:1, 3:2/3, 5:1/3, 6:1/2, 10:1/2, 15:4/9, 30:8/15), the histogram 1, 56, 126, 56, 1, and (2,3,0) -> 1/2, (2,3,5) -> 219/458; solutions 0..6 (2,3,0), (4,2,1), (6,1,2), (6,5,1) (plus the multiple (4,6,0)).
+
+Searched first: registry find / seen.py (share by ring length, weights 2 3, half on rings of six and ten, clock of five excluded); CRY-1106, 1148, 1160, 1194, 1198, 1199, 775, 640, 728, 731 read; notes/two-trees.md, conflict 1.
+
+Predicted (guides): (P1) shares by type follow from the integer patterns; HELD (better: from piece norms). (P2) sub-shares over roots feeling 2, 3 not 1/2, (2,3,0) one point on a plane; HELD (10/19, 41/84, 51/110). (P3) the tick with five's clock stopped, W^25, has share exactly 1/2; FAILED, and trivially: g_k(a) = <W^k a, theta> = g(W^k a) and W^k permutes each ring, so every power of W has the same bit multiset on every ring (empty 126 for k = 0..29). The version that means something (theta replaced by its pieces) is in item 3 below: no 1/2.
+
+Put in: nothing. Exact (Fractions, integer matrices); readings A kinds from run1826; reading B only through the conjugacy of CRY-1106.
+
+## 1. Explaining the table
+
+Pieces of W (P_p = projector, 30 P_p = sum_k c_p(k) W^k with c_0 = 1, c_2 = (-1)^k, c_3 = Ramanujan sum, c_5 likewise): dimensions 1, 1, 2, 4 (fixed line, -1 line, plane of three, two planes of five); |P theta|^2 = 1/30, 1/2, 2/3, 4/5 (CRY-1110, reproduced). New: theta splits 2/5 + 2/5 over the two five-planes (exact integer check: sum_k eps_k <W^k theta, theta> = 0, eps = +1 on k = +-1, -1 on +-2 mod 5). A root a feels clock p iff P_p a != 0; the ring length is the product of the clocks felt (checked on all 240). The roots feeling nothing of p: 126 (E7, the roots orthogonal to the -1 vector nu, itself a root), 72 (E6, orthogonal to the plane of three), 20 (A4, orthogonal to the five's four dimensions): so 114, 168, 220 feel 2, 3, 5.
+
+Lemma A. g(a) = <W a, theta> with a != +-W^-1 theta gives |g| <= 1 (two different roots have <u,v> in {-1,0,1}); |g| = 2 only on Wa = +-theta: two roots, the rings Q and Qbar (L = 30).
+Lemma B (mean square). On a ring of length L the average of g_t^2 is `ms(a) = f^2/900 + |P2 a|^2/2 + |P3 a|^2/3 + |P5 a|^2/5`, with f = <a, b>, |P0 a|^2 = f^2/30, and |P0 a|^2 + |P2 a|^2 + |P3 a|^2 + |P5 a|^2 = 2. Proof: g_t is a sum over pieces; on a plane rotated by 2 pi j/p, <R^t u, v>^2 averages to |u|^2|v|^2/2 over a full period (p >= 3); cross terms between different frequencies average to zero over L, since L is the lcm of the pieces present (absent pieces have u = 0); the five-planes each have |v|^2 = 2/5; the lines give |u|^2|v|^2 with |v|^2 = 1/30, 1/2.
+Theorem (number of empty ticks). `empty(ring) = L (1 - ms) + 3 [ring is Q or Qbar]`, i.e. omega_ring = ms - 3d/L. Proof: by Lemma A, g^2 = 1 on every carrying tick but one with g^2 = 4 on Q, Qbar. Checked on all 23 rings (out.txt, Part 2).
+
+Piece norms are forced by the type: a root feeling 2 has |P2 a|^2 = <a,nu>^2/2 = 1/2 (or 2 when a = +-nu); feeling 3: 2/3 (or 2 for the six gluon roots); the rest is f^2/30 and the five's share 2 - (the others). Hence, per type (f, |P0|^2, ms): {2}: f=0, ms = 1; {3}: f = 0, ms = 2/3 (pattern (1,0,-1): Sum g^2 = 2, sum g = 0, |g| <= 1 forces one empty tick in three); {5}: ms = 2/5 - f^2/180, f = 0 or +-6 (2/5, 1/5: patterns (1,0,0,0,-1) up to order and a single +-1); {2,3}: f = +-5 forced, ms = 1/2; {2,5}: ms = 11/20 - f^2/180, f = +-3, ms = 1/2; {3,5}: ms = 22/45 - f^2/180, f = +-2, +-4: 7/15, 2/5; {2,3,5}: f = +-1, ms = 19/30, minus 3/30 on the theta rings (Q: 14 empty of 30; Qbar 14; omega = 8/15 both).
+All patterns (up to rotation, per ring with the reading A kind) are in out.txt and results.json (`patterns`, `rings`); they are 1, 2, 2, 4, 6, 6, 2 rings by type 2, 3, 23, 25, 35, 5, 235. Reading B: its labels are on the roots, the rings of W mix them (listed); reading B's rings are those of the hub-less turn, conjugate to W by g8 (CRY-1106 item 5), so every share here carries over unchanged.
+Plain shares as one line: sum over roots of ms = 120 (sum_a <a,v>^2 = 60 <v,v>: the roots are a 2-design), so the mean of g^2 is exactly 1/2, and the plain omega = 114/240 = 1/2 - 6/240: the whole departure from 1/2 is the two bits of size 2 (counted once, not four times). This is CRY-1106's remark, now with its cause.
+
+## 2. Why (2, 3, 0)
+
+(a) Sub-shares of bit-carrying ticks: roots feeling 2: 10/19 (60 of 114); feeling 3: 41/84; feeling 5: 51/110; by exact type: {2}: 1; {3}: 2/3; {5}: 1/3; {2,3}: 1/2; {2,5}: 1/2; {3,5}: 4/9; {2,3,5}: 8/15. Not 1/2 separately, so weights matter (P2 held). The types containing 2 with exactly one other clock (23, 25) are the only mixed types at exactly 1/2.
+(c) The weighted share is exactly 1/2 iff `a S_2 + b S_3 + c S_5 = 0`, where S_p = sum over roots feeling p of (omega - 1/2) = 3, -2, -8 (exact). So the plane is `3a - 2b - 8c = 0`, 16 non-zero solutions with 0 <= a,b,c <= 12, all verified directly. Primitive points: (2,3,0) is the only primitive one with c = 0, (8,0,3) the only with b = 0, (4,2,1), (6,1,2), (6,5,1) also; (1,1,x) needs x = 1/8; the orders (2,3,5) give 3*2 - 2*3 - 40 = -40, not on it. Honest statement: a plane meets c = 0 in a line, so 'c = 0' costs nothing; what is special is that the direction of that line is (2, 3), the orders: that is `2 S_2 + 3 S_3 = 0` (net carrying minus empty ticks among the roots feeling 2 is +6, among those feeling 3 it is -4). One coincidence of size about 1 in a few; I give no mechanism for it (a lead, not closed).
+(b) Other weightings (per root, summed over the clocks felt), shares exactly: orders (2,3,5) 219/458; orders on 2,3 only 1/2 (the same statement); dimension p-1 (1,2,4) 316/665; 1/p 1166/2355; (p-1)/p 2494/5175; root's squared piece |P_p a|^2 339/700; times theta's piece 7241/15100; root's pieces of 2 and 3 only 31/60; one for each clock 122/251. None is 1/2 except the orders on 2 and 3. A reason for weight zero on 5: not found.
+
+## 3. The clock of five
+
+W^k, any k (W^25 included, W^6, W^10, W^15): same bit multiset on every ring, all alpha = 21/40: void test, see above. Replacing theta by pieces (bit <W a, P theta>, not integer; 'carries' = non-zero), overall omega and weighted (2,3,0) share: P0+P2+P3: 53/60, 58/61; P2+P3: 13/15, 121/122; P3: 83/120; P2: 19/40 (= the 114 roots feeling 2, trivial); P5: 13/15; P2+P3+P5: 113/120. Values of <Wa,(P2+P3)theta> are in sixths, 32 zero of 240 (28 with the fixed line); nothing near 1/2. So: the statement 'the share is taken on the still part' does not give 1/2 in either reading of 'carry'. NOT done: the closing root gamma, the hub-less turn computed directly (only by conjugacy), and E12's four ticks (3c); these are open, not negative.
+
+## 4. For the conflict
+
+No rule found with a reason. Two exact statements exist: (i) mean of g^2 over the 240 is 1/2 (proved, a second moment); (ii) the ring-length-weighted share with weights 2 on 'feels 2', 3 on 'feels 3' is 1/2 (finite check, one point of a plane). Per kind, omega is ms except on Q, Qbar: u = 2 omega - 1: L, Lbar, X 0; Q, Qbar 1/15 (ms 4/15 before the bit-of-size-2 correction); W 1; gluon 1/3; d^c, dbar -1/15; u^c, ubar, singlet -1/5; e^c, ebar -3/5. Closed form by type, with f = 6Y: type 5: u = -1/5 - f^2/90 (e^c: -3/5, singlet -1/5); type 35: -1/45 - f^2/90; type 25: 1/10 - f^2/90 (0 at f=3). So u depends on (which clocks are felt, f^2) and is not a function of charge squared alone.
+
+## Proofs and Lean
+
+Done by hand above: Lemmas A, B, the theorem, the per-type table, mean g^2 = 1/2, plane equation. Straightforward in Lean: finite checks on the 240 roots (types, piece norms, S_p = 3, -2, -8, the 16 solutions); Lemma A (root pairs have <u,v> in {-1,0,1}); the averaging lemma for rotations of period p >= 3 (finite sum of cos^2); Lemma B itself needs the spectral pieces over Q(sqrt 5) (30 P_5 is not integral): heavier.
+
+## Slips / limits
+Float check only for sqrt5 pieces (exact integer test given). The weighting search is over 0..12 integers; solutions are multiples/combinations of the plane's lattice. The coincidence 2 S_2 + 3 S_3 = 0 is unexplained.

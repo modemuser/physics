@@ -1,0 +1,8701 @@
+{
+ "e8_counts_by_half_square": {
+  "0": 1,
+  "1": 240,
+  "2": 2160,
+  "3": 6720,
+  "4": 17520,
+  "5": 30240,
+  "6": 60480,
+  "7": 82560
+ },
+ "coordinates_agree_with_ten_node_table": true,
+ "labels_agree_with_atlas_table": true,
+ "labels_of_top_root_all_nought_on_forces": "charge 0, colour (0,0), weak 0, hypercharge 0, copy (4,3,2)",
+ "named_roots": {
+  "up quark, first colour, copy 1": {
+   "root": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "kind": "the three copies",
+   "labels": {
+    "charge": "2/3",
+    "colour": [
+     1,
+     0
+    ],
+    "weak": "1/2",
+    "hypercharge": "1/6",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 1
+   }
+  },
+  "up quark, second colour, copy 1": {
+   "root": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "kind": "the three copies",
+   "labels": {
+    "charge": "2/3",
+    "colour": [
+     -1,
+     1
+    ],
+    "weak": "1/2",
+    "hypercharge": "1/6",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 1
+   }
+  },
+  "down quark, first colour, copy 1": {
+   "root": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "kind": "the three copies",
+   "labels": {
+    "charge": "-1/3",
+    "colour": [
+     1,
+     0
+    ],
+    "weak": "-1/2",
+    "hypercharge": "1/6",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 1
+   }
+  },
+  "down quark, third colour, copy 1": {
+   "root": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "kind": "the three copies",
+   "labels": {
+    "charge": "-1/3",
+    "colour": [
+     0,
+     -1
+    ],
+    "weak": "-1/2",
+    "hypercharge": "1/6",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 1
+   }
+  },
+  "electron, copy 1": {
+   "root": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "kind": "the three copies",
+   "labels": {
+    "charge": "-1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1/2",
+    "hypercharge": "-1/2",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 3
+   }
+  },
+  "neutrino, copy 1": {
+   "root": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "kind": "the three copies",
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "1/2",
+    "hypercharge": "-1/2",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 3
+   }
+  },
+  "electron's conjugate, copy 1": {
+   "root": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "kind": "the three copies",
+   "labels": {
+    "charge": "1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "1",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 0
+   }
+  },
+  "neutrino's conjugate, copy 1 (node 6)": {
+   "root": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "kind": "the three copies",
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 0
+   }
+  },
+  "a colour carrier (node 1)": {
+   "root": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "kind": "colour's six",
+   "labels": {
+    "charge": "0",
+    "colour": [
+     2,
+     -1
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   }
+  },
+  "the weak carrier (node 2)": {
+   "root": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "kind": "the weak pair",
+   "labels": {
+    "charge": "1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "1",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   }
+  },
+  "a leptoquark-shaped root (node 4)": {
+   "root": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "kind": "leptoquark-shaped twelve (slab 4)",
+   "labels": {
+    "charge": "-4/3",
+    "colour": [
+     0,
+     -1
+    ],
+    "weak": "-1/2",
+    "hypercharge": "-5/6",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 1
+   }
+  },
+  "the colourless charged root of slab 5 (node 5)": {
+   "root": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "kind": "matter-like twenty (slab 5)",
+   "labels": {
+    "charge": "1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "1",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   }
+  },
+  "a Higgs-shaped root": {
+   "root": [
+    -1,
+    -2,
+    -2,
+    -3,
+    -3,
+    -2,
+    -1,
+    0
+   ],
+   "kind": "Higgs-shaped",
+   "labels": {
+    "charge": "-1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1/2",
+    "hypercharge": "-1/2",
+    "copy": [
+     -2,
+     -1,
+     0
+    ],
+    "hub": -3
+   }
+  },
+  "a triplet root of a ten": {
+   "root": [
+    -2,
+    -2,
+    -3,
+    -4,
+    -3,
+    -2,
+    -1,
+    0
+   ],
+   "kind": "triplets of the tens",
+   "labels": {
+    "charge": "1/3",
+    "colour": [
+     -1,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "1/3",
+    "copy": [
+     -2,
+     -1,
+     0
+    ],
+    "hub": -4
+   }
+  },
+  "a carrier between copies (node 7)": {
+   "root": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "kind": "carriers between copies",
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     1,
+     0
+    ],
+    "hub": 0
+   }
+  },
+  "electron, copy 2": {
+   "root": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    1,
+    1,
+    0
+   ],
+   "kind": "the three copies",
+   "labels": {
+    "charge": "-1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1/2",
+    "hypercharge": "-1/2",
+    "copy": [
+     1,
+     1,
+     0
+    ],
+    "hub": 3
+   }
+  },
+  "up quark, first colour, copy 2": {
+   "root": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "kind": "the three copies",
+   "labels": {
+    "charge": "2/3",
+    "colour": [
+     1,
+     0
+    ],
+    "weak": "1/2",
+    "hypercharge": "1/6",
+    "copy": [
+     1,
+     1,
+     0
+    ],
+    "hub": 1
+   }
+  }
+ },
+ "inside_small": [
+  {
+   "level": 1,
+   "frame": 1,
+   "half_square_of_E8_part": 0,
+   "E8_part_example": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "how_many_such_E8_parts": 1,
+   "square": -2,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 242,
+   "roots_pairing_plus_one": 480
+  },
+  {
+   "level": 1,
+   "frame": 2,
+   "half_square_of_E8_part": 0,
+   "E8_part_example": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "how_many_such_E8_parts": 1,
+   "square": -4,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 241
+  },
+  {
+   "level": 1,
+   "frame": 2,
+   "half_square_of_E8_part": 1,
+   "E8_part_example": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "how_many_such_E8_parts": 240,
+   "square": -2,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 242,
+   "roots_pairing_plus_one": 480
+  },
+  {
+   "level": 1,
+   "frame": 3,
+   "half_square_of_E8_part": 0,
+   "E8_part_example": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "how_many_such_E8_parts": 1,
+   "square": -6,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 240
+  },
+  {
+   "level": 1,
+   "frame": 3,
+   "half_square_of_E8_part": 1,
+   "E8_part_example": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "how_many_such_E8_parts": 240,
+   "square": -4,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 241
+  },
+  {
+   "level": 1,
+   "frame": 3,
+   "half_square_of_E8_part": 2,
+   "E8_part_example": [
+    -4,
+    -5,
+    -7,
+    -10,
+    -8,
+    -6,
+    -4,
+    -2
+   ],
+   "how_many_such_E8_parts": 2160,
+   "square": -2,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 242,
+   "roots_pairing_plus_one": 480
+  },
+  {
+   "level": 1,
+   "frame": 4,
+   "half_square_of_E8_part": 0,
+   "E8_part_example": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "how_many_such_E8_parts": 1,
+   "square": -8,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 240
+  },
+  {
+   "level": 1,
+   "frame": 4,
+   "half_square_of_E8_part": 1,
+   "E8_part_example": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "how_many_such_E8_parts": 240,
+   "square": -6,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 240
+  },
+  {
+   "level": 1,
+   "frame": 4,
+   "half_square_of_E8_part": 2,
+   "E8_part_example": [
+    -4,
+    -5,
+    -7,
+    -10,
+    -8,
+    -6,
+    -4,
+    -2
+   ],
+   "how_many_such_E8_parts": 2160,
+   "square": -4,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 241
+  },
+  {
+   "level": 1,
+   "frame": 4,
+   "half_square_of_E8_part": 3,
+   "E8_part_example": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -3
+   ],
+   "how_many_such_E8_parts": 6720,
+   "square": -2,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 242,
+   "roots_pairing_plus_one": 480
+  },
+  {
+   "level": 1,
+   "frame": 5,
+   "half_square_of_E8_part": 0,
+   "E8_part_example": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "how_many_such_E8_parts": 1,
+   "square": -10,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 240
+  },
+  {
+   "level": 1,
+   "frame": 5,
+   "half_square_of_E8_part": 1,
+   "E8_part_example": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "how_many_such_E8_parts": 240,
+   "square": -8,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 240
+  },
+  {
+   "level": 1,
+   "frame": 5,
+   "half_square_of_E8_part": 2,
+   "E8_part_example": [
+    -4,
+    -5,
+    -7,
+    -10,
+    -8,
+    -6,
+    -4,
+    -2
+   ],
+   "how_many_such_E8_parts": 2160,
+   "square": -6,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 240
+  },
+  {
+   "level": 1,
+   "frame": 5,
+   "half_square_of_E8_part": 3,
+   "E8_part_example": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -3
+   ],
+   "how_many_such_E8_parts": 6720,
+   "square": -4,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 241
+  },
+  {
+   "level": 1,
+   "frame": 5,
+   "half_square_of_E8_part": 4,
+   "E8_part_example": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "how_many_such_E8_parts": 17520,
+   "square": -2,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 242,
+   "roots_pairing_plus_one": null
+  },
+  {
+   "level": 1,
+   "frame": 6,
+   "half_square_of_E8_part": 0,
+   "E8_part_example": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "how_many_such_E8_parts": 1,
+   "square": -12,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 240
+  },
+  {
+   "level": 1,
+   "frame": 6,
+   "half_square_of_E8_part": 1,
+   "E8_part_example": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "how_many_such_E8_parts": 240,
+   "square": -10,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 240
+  },
+  {
+   "level": 1,
+   "frame": 6,
+   "half_square_of_E8_part": 2,
+   "E8_part_example": [
+    -4,
+    -5,
+    -7,
+    -10,
+    -8,
+    -6,
+    -4,
+    -2
+   ],
+   "how_many_such_E8_parts": 2160,
+   "square": -8,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 240
+  },
+  {
+   "level": 1,
+   "frame": 6,
+   "half_square_of_E8_part": 3,
+   "E8_part_example": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -3
+   ],
+   "how_many_such_E8_parts": 6720,
+   "square": -6,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 240
+  },
+  {
+   "level": 1,
+   "frame": 6,
+   "half_square_of_E8_part": 4,
+   "E8_part_example": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "how_many_such_E8_parts": 17520,
+   "square": -4,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 241
+  },
+  {
+   "level": 1,
+   "frame": 6,
+   "half_square_of_E8_part": 5,
+   "E8_part_example": [
+    -6,
+    -8,
+    -11,
+    -16,
+    -13,
+    -10,
+    -7,
+    -4
+   ],
+   "how_many_such_E8_parts": 30240,
+   "square": -2,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 242,
+   "roots_pairing_plus_one": null
+  },
+  {
+   "level": 2,
+   "frame": 1,
+   "half_square_of_E8_part": 0,
+   "E8_part_example": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "how_many_such_E8_parts": 1,
+   "square": -4,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+2": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 241
+  },
+  {
+   "level": 2,
+   "frame": 1,
+   "half_square_of_E8_part": 1,
+   "E8_part_example": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "how_many_such_E8_parts": 240,
+   "square": -2,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "-1+3": 2,
+    "0+2": 112,
+    "1+1": 126
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 242,
+   "roots_pairing_plus_one": 480
+  },
+  {
+   "level": 2,
+   "frame": 2,
+   "half_square_of_E8_part": 0,
+   "E8_part_example": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "how_many_such_E8_parts": 1,
+   "square": -8,
+   "whole_multiple": 2,
+   "pairs_of_roots_by_levels": {
+    "0+2": 240,
+    "1+1": 1080
+   },
+   "pairs_of_roots_total": 1320,
+   "roots_at_right_angles": 242,
+   "roots_pairing_plus_one": 0
+  },
+  {
+   "level": 2,
+   "frame": 2,
+   "half_square_of_E8_part": 1,
+   "E8_part_example": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "how_many_such_E8_parts": 240,
+   "square": -6,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+2": 112,
+    "1+1": 344
+   },
+   "pairs_of_roots_total": 456,
+   "roots_at_right_angles": 132,
+   "roots_pairing_plus_one": 168
+  },
+  {
+   "level": 2,
+   "frame": 2,
+   "half_square_of_E8_part": 2,
+   "E8_part_example": [
+    -4,
+    -5,
+    -7,
+    -10,
+    -8,
+    -6,
+    -4,
+    -2
+   ],
+   "how_many_such_E8_parts": 2160,
+   "square": -4,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+2": 112,
+    "1+1": 224
+   },
+   "pairs_of_roots_total": 336,
+   "roots_at_right_angles": 144,
+   "roots_pairing_plus_one": 256
+  },
+  {
+   "level": 2,
+   "frame": 2,
+   "half_square_of_E8_part": 3,
+   "E8_part_example": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -3
+   ],
+   "how_many_such_E8_parts": 6720,
+   "square": -2,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "-1+3": 2,
+    "0+2": 112,
+    "1+1": 126
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 242,
+   "roots_pairing_plus_one": 480
+  },
+  {
+   "level": 2,
+   "frame": 3,
+   "half_square_of_E8_part": 0,
+   "E8_part_example": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "how_many_such_E8_parts": 1,
+   "square": -12,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+2": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 1
+  },
+  {
+   "level": 2,
+   "frame": 3,
+   "half_square_of_E8_part": 1,
+   "E8_part_example": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "how_many_such_E8_parts": 240,
+   "square": -10,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+2": 112,
+    "1+1": 757
+   },
+   "pairs_of_roots_total": 869,
+   "roots_at_right_angles": 128,
+   "roots_pairing_plus_one": 114
+  },
+  {
+   "level": 2,
+   "frame": 3,
+   "half_square_of_E8_part": 2,
+   "E8_part_example": [
+    -4,
+    -5,
+    -7,
+    -10,
+    -8,
+    -6,
+    -4,
+    -2
+   ],
+   "how_many_such_E8_parts": 2160,
+   "square": -8,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+2": 112,
+    "1+1": 512
+   },
+   "pairs_of_roots_total": 624,
+   "roots_at_right_angles": 112,
+   "roots_pairing_plus_one": 144
+  },
+  {
+   "level": 2,
+   "frame": 3,
+   "half_square_of_E8_part": 3,
+   "E8_part_example": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -3
+   ],
+   "how_many_such_E8_parts": 6720,
+   "square": -6,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+2": 112,
+    "1+1": 344
+   },
+   "pairs_of_roots_total": 456,
+   "roots_at_right_angles": 132,
+   "roots_pairing_plus_one": 168
+  },
+  {
+   "level": 2,
+   "frame": 3,
+   "half_square_of_E8_part": 4,
+   "E8_part_example": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "how_many_such_E8_parts": 17520,
+   "square": -4,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+2": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 241
+  },
+  {
+   "level": 2,
+   "frame": 3,
+   "half_square_of_E8_part": 4,
+   "E8_part_example": [
+    1,
+    2,
+    2,
+    4,
+    2,
+    1,
+    2,
+    0
+   ],
+   "how_many_such_E8_parts": 17520,
+   "square": -4,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+2": 112,
+    "1+1": 224
+   },
+   "pairs_of_roots_total": 336,
+   "roots_at_right_angles": 144,
+   "roots_pairing_plus_one": 256
+  },
+  {
+   "level": 2,
+   "frame": 3,
+   "half_square_of_E8_part": 5,
+   "E8_part_example": [
+    -6,
+    -8,
+    -11,
+    -16,
+    -13,
+    -10,
+    -7,
+    -4
+   ],
+   "how_many_such_E8_parts": 30240,
+   "square": -2,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "-1+3": 2,
+    "0+2": 112,
+    "1+1": 126
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 242,
+   "roots_pairing_plus_one": null
+  },
+  {
+   "level": 3,
+   "frame": 1,
+   "half_square_of_E8_part": 0,
+   "E8_part_example": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "how_many_such_E8_parts": 1,
+   "square": -6,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+3": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 240
+  },
+  {
+   "level": 3,
+   "frame": 1,
+   "half_square_of_E8_part": 1,
+   "E8_part_example": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "how_many_such_E8_parts": 240,
+   "square": -4,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "-1+4": 1,
+    "0+3": 57,
+    "1+2": 182
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 241
+  },
+  {
+   "level": 3,
+   "frame": 1,
+   "half_square_of_E8_part": 2,
+   "E8_part_example": [
+    -4,
+    -5,
+    -7,
+    -10,
+    -8,
+    -6,
+    -4,
+    -2
+   ],
+   "how_many_such_E8_parts": 2160,
+   "square": -2,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "-1+4": 14,
+    "0+3": 78,
+    "1+2": 148
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 242,
+   "roots_pairing_plus_one": 480
+  },
+  {
+   "level": 3,
+   "frame": 2,
+   "half_square_of_E8_part": 0,
+   "E8_part_example": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "how_many_such_E8_parts": 1,
+   "square": -12,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+3": 240
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 1
+  },
+  {
+   "level": 3,
+   "frame": 2,
+   "half_square_of_E8_part": 1,
+   "E8_part_example": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "how_many_such_E8_parts": 240,
+   "square": -10,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+3": 57,
+    "1+2": 812
+   },
+   "pairs_of_roots_total": 869,
+   "roots_at_right_angles": 128,
+   "roots_pairing_plus_one": 114
+  },
+  {
+   "level": 3,
+   "frame": 2,
+   "half_square_of_E8_part": 2,
+   "E8_part_example": [
+    -4,
+    -5,
+    -7,
+    -10,
+    -8,
+    -6,
+    -4,
+    -2
+   ],
+   "how_many_such_E8_parts": 2160,
+   "square": -8,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+3": 78,
+    "1+2": 546
+   },
+   "pairs_of_roots_total": 624,
+   "roots_at_right_angles": 112,
+   "roots_pairing_plus_one": 144
+  },
+  {
+   "level": 3,
+   "frame": 2,
+   "half_square_of_E8_part": 3,
+   "E8_part_example": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -3
+   ],
+   "how_many_such_E8_parts": 6720,
+   "square": -6,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+3": 78,
+    "1+2": 378
+   },
+   "pairs_of_roots_total": 456,
+   "roots_at_right_angles": 132,
+   "roots_pairing_plus_one": 168
+  },
+  {
+   "level": 3,
+   "frame": 2,
+   "half_square_of_E8_part": 4,
+   "E8_part_example": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4
+   ],
+   "how_many_such_E8_parts": 17520,
+   "square": -4,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "-1+4": 1,
+    "0+3": 57,
+    "1+2": 182
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 241
+  },
+  {
+   "level": 3,
+   "frame": 2,
+   "half_square_of_E8_part": 4,
+   "E8_part_example": [
+    1,
+    2,
+    2,
+    4,
+    2,
+    1,
+    2,
+    0
+   ],
+   "how_many_such_E8_parts": 17520,
+   "square": -4,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "0+3": 84,
+    "1+2": 252
+   },
+   "pairs_of_roots_total": 336,
+   "roots_at_right_angles": 144,
+   "roots_pairing_plus_one": 256
+  },
+  {
+   "level": 3,
+   "frame": 2,
+   "half_square_of_E8_part": 5,
+   "E8_part_example": [
+    -6,
+    -8,
+    -11,
+    -16,
+    -13,
+    -10,
+    -7,
+    -4
+   ],
+   "how_many_such_E8_parts": 30240,
+   "square": -2,
+   "whole_multiple": 1,
+   "pairs_of_roots_by_levels": {
+    "-1+4": 14,
+    "0+3": 78,
+    "1+2": 148
+   },
+   "pairs_of_roots_total": 240,
+   "roots_at_right_angles": 242,
+   "roots_pairing_plus_one": null
+  }
+ ],
+ "inside_small_kinds_per_cell": {
+  "1,1,0": 1,
+  "1,2,0": 1,
+  "1,2,1": 1,
+  "1,3,0": 1,
+  "1,3,1": 1,
+  "1,3,2": 1,
+  "1,4,0": 1,
+  "1,4,1": 1,
+  "1,4,2": 1,
+  "1,4,3": 1,
+  "1,5,0": 1,
+  "1,5,1": 1,
+  "1,5,2": 1,
+  "1,5,3": 1,
+  "1,5,4": 1,
+  "1,6,0": 1,
+  "1,6,1": 1,
+  "1,6,2": 1,
+  "1,6,3": 1,
+  "1,6,4": 1,
+  "1,6,5": 1,
+  "2,1,0": 1,
+  "2,1,1": 1,
+  "2,2,0": 1,
+  "2,2,1": 1,
+  "2,2,2": 1,
+  "2,2,3": 1,
+  "2,3,0": 1,
+  "2,3,1": 1,
+  "2,3,2": 1,
+  "2,3,3": 1,
+  "2,3,4": 2,
+  "2,3,5": 1,
+  "3,1,0": 1,
+  "3,1,1": 1,
+  "3,1,2": 1,
+  "3,2,0": 1,
+  "3,2,1": 1,
+  "3,2,2": 1,
+  "3,2,3": 1,
+  "3,2,4": 2,
+  "3,2,5": 1
+ },
+ "squares_that_occur_in_the_list": [
+  -2,
+  -4,
+  -6,
+  -8,
+  -10,
+  -12
+ ],
+ "P1_level_one_always_240_stack_root_plus_place_only": true,
+ "P1_cases": 42,
+ "kinds_under_shifts": {
+  "2": [
+   {
+    "half_square_mod_level": 0,
+    "least_half_square_in_class": 0,
+    "classes": 1
+   },
+   {
+    "half_square_mod_level": 0,
+    "least_half_square_in_class": 2,
+    "classes": 135
+   },
+   {
+    "half_square_mod_level": 1,
+    "least_half_square_in_class": 1,
+    "classes": 120
+   }
+  ],
+  "3": [
+   {
+    "half_square_mod_level": 0,
+    "least_half_square_in_class": 0,
+    "classes": 1
+   },
+   {
+    "half_square_mod_level": 0,
+    "least_half_square_in_class": 3,
+    "classes": 2240
+   },
+   {
+    "half_square_mod_level": 1,
+    "least_half_square_in_class": 1,
+    "classes": 240
+   },
+   {
+    "half_square_mod_level": 1,
+    "least_half_square_in_class": 4,
+    "classes": 1920
+   },
+   {
+    "half_square_mod_level": 2,
+    "least_half_square_in_class": 2,
+    "classes": 2160
+   }
+  ]
+ },
+ "three_roots_endless_example": {
+  "vector": "(0, 1, 2)",
+  "family": "the nought place + (a root at frame j) + (its opposite at frame 3 - j), every whole j",
+  "checked_j": "-50..50",
+  "ok": true
+ },
+ "three_places": [
+  {
+   "vector": "(0, 3, 1)",
+   "square": -6,
+   "ordered_triples_of_places_by_their_frames": {
+    "-1,1,1": 6480,
+    "0,0,1": 90720
+   },
+   "ordered_total": 97200
+  },
+  {
+   "vector": "(a root, 3, 1)",
+   "square": -4,
+   "ordered_triples_of_places_by_their_frames": {
+    "-1,0,2": 336,
+    "-1,1,1": 1728,
+    "0,0,1": 49896
+   },
+   "ordered_total": 51960
+  },
+  {
+   "vector": "(a square-4 vector, 3, 1)",
+   "square": -2,
+   "ordered_triples_of_places_by_their_frames": {
+    "-1,0,2": 504,
+    "-1,1,1": 840,
+    "0,0,1": 25962
+   },
+   "ordered_total": 27306
+  },
+  {
+   "vector": "(0, 3, 2)",
+   "square": -12,
+   "ordered_triples_of_places_by_their_frames": {
+    "0,0,2": 40320,
+    "0,1,1": 414720
+   },
+   "ordered_total": 455040
+  }
+ ],
+ "P2_square_is_4_plus_2p_minus_2k": true,
+ "every_name_sees_the_same_pairings": {
+  "with_the_240_places_of_roots": [
+   [
+    [
+     -2,
+     1
+    ],
+    [
+     -1,
+     56
+    ],
+    [
+     0,
+     126
+    ],
+    [
+     1,
+     56
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  ],
+  "with_the_2160_places_of_square_4": [
+   [
+    [
+     -2,
+     126
+    ],
+    [
+     -1,
+     576
+    ],
+    [
+     0,
+     756
+    ],
+    [
+     1,
+     576
+    ],
+    [
+     2,
+     126
+    ]
+   ]
+  ],
+  "with_the_6720_places_of_square_6": [
+   [
+    [
+     -3,
+     56
+    ],
+    [
+     -2,
+     756
+    ],
+    [
+     -1,
+     1512
+    ],
+    [
+     0,
+     2072
+    ],
+    [
+     1,
+     1512
+    ],
+    [
+     2,
+     756
+    ],
+    [
+     3,
+     56
+    ]
+   ]
+  ],
+  "one_list_for_all_240_names": true
+ },
+ "named_sums": [
+  {
+   "stack_root": "up quark, first colour, copy 1",
+   "place": "the nought place",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "2/3",
+    "colour": [
+     1,
+     0
+    ],
+    "weak": "1/2",
+    "hypercharge": "1/6",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 1
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "up quark, first colour, copy 1",
+   "place": "the place of its opposite",
+   "pairing_of_the_two_E8_parts": -2,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 0,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 1,
+   "the_sum_then": "(x, 1, 1)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "0 - 2k"
+  },
+  {
+   "stack_root": "up quark, first colour, copy 1",
+   "place": "its own place",
+   "pairing_of_the_two_E8_parts": 2,
+   "E8_part_of_sum": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 4,
+   "labels_of_sum": {
+    "charge": "4/3",
+    "colour": [
+     2,
+     0
+    ],
+    "weak": "1",
+    "hypercharge": "1/3",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 2
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 5,
+   "the_sum_then": "(x, 1, 5)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "8 - 2k"
+  },
+  {
+   "stack_root": "up quark, first colour, copy 1",
+   "place": "the place of the up quark, second colour, copy 1",
+   "pairing_of_the_two_E8_parts": 1,
+   "E8_part_of_sum": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 3,
+   "labels_of_sum": {
+    "charge": "4/3",
+    "colour": [
+     0,
+     1
+    ],
+    "weak": "1",
+    "hypercharge": "1/3",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 2
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 4,
+   "the_sum_then": "(x, 1, 4)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "6 - 2k"
+  },
+  {
+   "stack_root": "up quark, first colour, copy 1",
+   "place": "the place of the electron, copy 1",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    2,
+    2,
+    3,
+    4,
+    3,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 2,
+   "labels_of_sum": {
+    "charge": "-1/3",
+    "colour": [
+     1,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "-1/3",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 4
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 3)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "up quark, first colour, copy 1",
+   "place": "the place of the electron's conjugate, copy 1",
+   "pairing_of_the_two_E8_parts": 1,
+   "E8_part_of_sum": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 3,
+   "labels_of_sum": {
+    "charge": "5/3",
+    "colour": [
+     1,
+     0
+    ],
+    "weak": "1/2",
+    "hypercharge": "7/6",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 1
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 4,
+   "the_sum_then": "(x, 1, 4)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "6 - 2k"
+  },
+  {
+   "stack_root": "down quark, first colour, copy 1",
+   "place": "the nought place",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "-1/3",
+    "colour": [
+     1,
+     0
+    ],
+    "weak": "-1/2",
+    "hypercharge": "1/6",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 1
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "down quark, first colour, copy 1",
+   "place": "the place of its opposite",
+   "pairing_of_the_two_E8_parts": -2,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 0,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 1,
+   "the_sum_then": "(x, 1, 1)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "0 - 2k"
+  },
+  {
+   "stack_root": "down quark, first colour, copy 1",
+   "place": "its own place",
+   "pairing_of_the_two_E8_parts": 2,
+   "E8_part_of_sum": [
+    2,
+    0,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 4,
+   "labels_of_sum": {
+    "charge": "-2/3",
+    "colour": [
+     2,
+     0
+    ],
+    "weak": "-1",
+    "hypercharge": "1/3",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 2
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 5,
+   "the_sum_then": "(x, 1, 5)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "8 - 2k"
+  },
+  {
+   "stack_root": "down quark, first colour, copy 1",
+   "place": "the place of the up quark, second colour, copy 1",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 2,
+   "labels_of_sum": {
+    "charge": "1/3",
+    "colour": [
+     0,
+     1
+    ],
+    "weak": "0",
+    "hypercharge": "1/3",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 2
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 3)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "down quark, first colour, copy 1",
+   "place": "the place of the electron, copy 1",
+   "pairing_of_the_two_E8_parts": 1,
+   "E8_part_of_sum": [
+    2,
+    1,
+    3,
+    4,
+    3,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 3,
+   "labels_of_sum": {
+    "charge": "-4/3",
+    "colour": [
+     1,
+     0
+    ],
+    "weak": "-1",
+    "hypercharge": "-1/3",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 4
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 4,
+   "the_sum_then": "(x, 1, 4)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "6 - 2k"
+  },
+  {
+   "stack_root": "down quark, first colour, copy 1",
+   "place": "the place of the electron's conjugate, copy 1",
+   "pairing_of_the_two_E8_parts": 1,
+   "E8_part_of_sum": [
+    1,
+    0,
+    1,
+    1,
+    2,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 3,
+   "labels_of_sum": {
+    "charge": "2/3",
+    "colour": [
+     1,
+     0
+    ],
+    "weak": "-1/2",
+    "hypercharge": "7/6",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 1
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 4,
+   "the_sum_then": "(x, 1, 4)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "6 - 2k"
+  },
+  {
+   "stack_root": "electron, copy 1",
+   "place": "the nought place",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "-1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1/2",
+    "hypercharge": "-1/2",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 3
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "electron, copy 1",
+   "place": "the place of its opposite",
+   "pairing_of_the_two_E8_parts": -2,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 0,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 1,
+   "the_sum_then": "(x, 1, 1)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "0 - 2k"
+  },
+  {
+   "stack_root": "electron, copy 1",
+   "place": "its own place",
+   "pairing_of_the_two_E8_parts": 2,
+   "E8_part_of_sum": [
+    2,
+    2,
+    4,
+    6,
+    4,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 4,
+   "labels_of_sum": {
+    "charge": "-2",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1",
+    "hypercharge": "-1",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 6
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 5,
+   "the_sum_then": "(x, 1, 5)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "8 - 2k"
+  },
+  {
+   "stack_root": "electron, copy 1",
+   "place": "the place of the up quark, second colour, copy 1",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    1,
+    2,
+    3,
+    4,
+    3,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 2,
+   "labels_of_sum": {
+    "charge": "-1/3",
+    "colour": [
+     -1,
+     1
+    ],
+    "weak": "0",
+    "hypercharge": "-1/3",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 4
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 3)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "electron, copy 1",
+   "place": "the place of the electron, copy 1",
+   "pairing_of_the_two_E8_parts": 2,
+   "E8_part_of_sum": [
+    2,
+    2,
+    4,
+    6,
+    4,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 4,
+   "labels_of_sum": {
+    "charge": "-2",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1",
+    "hypercharge": "-1",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 6
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 5,
+   "the_sum_then": "(x, 1, 5)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "8 - 2k"
+  },
+  {
+   "stack_root": "electron, copy 1",
+   "place": "the place of the electron's conjugate, copy 1",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 2,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1/2",
+    "hypercharge": "1/2",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 3
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 3)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "neutrino, copy 1",
+   "place": "the nought place",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "1/2",
+    "hypercharge": "-1/2",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 3
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "neutrino, copy 1",
+   "place": "the place of its opposite",
+   "pairing_of_the_two_E8_parts": -2,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 0,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 1,
+   "the_sum_then": "(x, 1, 1)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "0 - 2k"
+  },
+  {
+   "stack_root": "neutrino, copy 1",
+   "place": "its own place",
+   "pairing_of_the_two_E8_parts": 2,
+   "E8_part_of_sum": [
+    2,
+    4,
+    4,
+    6,
+    4,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 4,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "1",
+    "hypercharge": "-1",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 6
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 5,
+   "the_sum_then": "(x, 1, 5)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "8 - 2k"
+  },
+  {
+   "stack_root": "neutrino, copy 1",
+   "place": "the place of the up quark, second colour, copy 1",
+   "pairing_of_the_two_E8_parts": 1,
+   "E8_part_of_sum": [
+    1,
+    3,
+    3,
+    4,
+    3,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 3,
+   "labels_of_sum": {
+    "charge": "2/3",
+    "colour": [
+     -1,
+     1
+    ],
+    "weak": "1",
+    "hypercharge": "-1/3",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 4
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 4,
+   "the_sum_then": "(x, 1, 4)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "6 - 2k"
+  },
+  {
+   "stack_root": "neutrino, copy 1",
+   "place": "the place of the electron, copy 1",
+   "pairing_of_the_two_E8_parts": 1,
+   "E8_part_of_sum": [
+    2,
+    3,
+    4,
+    6,
+    4,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 3,
+   "labels_of_sum": {
+    "charge": "-1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "-1",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 6
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 4,
+   "the_sum_then": "(x, 1, 4)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "6 - 2k"
+  },
+  {
+   "stack_root": "neutrino, copy 1",
+   "place": "the place of the electron's conjugate, copy 1",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 2,
+   "labels_of_sum": {
+    "charge": "1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "1/2",
+    "hypercharge": "1/2",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 3
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 3)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "electron's conjugate, copy 1",
+   "place": "the nought place",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "1",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "electron's conjugate, copy 1",
+   "place": "the place of its opposite",
+   "pairing_of_the_two_E8_parts": -2,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 0,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 1,
+   "the_sum_then": "(x, 1, 1)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "0 - 2k"
+  },
+  {
+   "stack_root": "electron's conjugate, copy 1",
+   "place": "its own place",
+   "pairing_of_the_two_E8_parts": 2,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 4,
+   "labels_of_sum": {
+    "charge": "2",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "2",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 5,
+   "the_sum_then": "(x, 1, 5)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "8 - 2k"
+  },
+  {
+   "stack_root": "electron's conjugate, copy 1",
+   "place": "the place of the up quark, second colour, copy 1",
+   "pairing_of_the_two_E8_parts": 1,
+   "E8_part_of_sum": [
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 3,
+   "labels_of_sum": {
+    "charge": "5/3",
+    "colour": [
+     -1,
+     1
+    ],
+    "weak": "1/2",
+    "hypercharge": "7/6",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 1
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 4,
+   "the_sum_then": "(x, 1, 4)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "6 - 2k"
+  },
+  {
+   "stack_root": "electron's conjugate, copy 1",
+   "place": "the place of the electron, copy 1",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 2,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1/2",
+    "hypercharge": "1/2",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 3
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 3)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "electron's conjugate, copy 1",
+   "place": "the place of the electron's conjugate, copy 1",
+   "pairing_of_the_two_E8_parts": 2,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 4,
+   "labels_of_sum": {
+    "charge": "2",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "2",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 5,
+   "the_sum_then": "(x, 1, 5)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "8 - 2k"
+  },
+  {
+   "stack_root": "neutrino's conjugate, copy 1 (node 6)",
+   "place": "the nought place",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "neutrino's conjugate, copy 1 (node 6)",
+   "place": "the place of its opposite",
+   "pairing_of_the_two_E8_parts": -2,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 0,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 1,
+   "the_sum_then": "(x, 1, 1)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "0 - 2k"
+  },
+  {
+   "stack_root": "neutrino's conjugate, copy 1 (node 6)",
+   "place": "its own place",
+   "pairing_of_the_two_E8_parts": 2,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 4,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 5,
+   "the_sum_then": "(x, 1, 5)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "8 - 2k"
+  },
+  {
+   "stack_root": "neutrino's conjugate, copy 1 (node 6)",
+   "place": "the place of the up quark, second colour, copy 1",
+   "pairing_of_the_two_E8_parts": 1,
+   "E8_part_of_sum": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 3,
+   "labels_of_sum": {
+    "charge": "2/3",
+    "colour": [
+     -1,
+     1
+    ],
+    "weak": "1/2",
+    "hypercharge": "1/6",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 1
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 4,
+   "the_sum_then": "(x, 1, 4)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "6 - 2k"
+  },
+  {
+   "stack_root": "neutrino's conjugate, copy 1 (node 6)",
+   "place": "the place of the electron, copy 1",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 2,
+   "labels_of_sum": {
+    "charge": "-1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1/2",
+    "hypercharge": "-1/2",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 3
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 3)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "neutrino's conjugate, copy 1 (node 6)",
+   "place": "the place of the electron's conjugate, copy 1",
+   "pairing_of_the_two_E8_parts": 1,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 3,
+   "labels_of_sum": {
+    "charge": "1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "1",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 4,
+   "the_sum_then": "(x, 1, 4)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "6 - 2k"
+  },
+  {
+   "stack_root": "a colour carrier (node 1)",
+   "place": "the nought place",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     2,
+     -1
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "a colour carrier (node 1)",
+   "place": "the place of its opposite",
+   "pairing_of_the_two_E8_parts": -2,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 0,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 1,
+   "the_sum_then": "(x, 1, 1)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "0 - 2k"
+  },
+  {
+   "stack_root": "a colour carrier (node 1)",
+   "place": "its own place",
+   "pairing_of_the_two_E8_parts": 2,
+   "E8_part_of_sum": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 4,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     4,
+     -2
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 5,
+   "the_sum_then": "(x, 1, 5)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "8 - 2k"
+  },
+  {
+   "stack_root": "a colour carrier (node 1)",
+   "place": "the place of the up quark, second colour, copy 1",
+   "pairing_of_the_two_E8_parts": -1,
+   "E8_part_of_sum": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "2/3",
+    "colour": [
+     1,
+     0
+    ],
+    "weak": "1/2",
+    "hypercharge": "1/6",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 1
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 2,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "2 - 2k"
+  },
+  {
+   "stack_root": "a colour carrier (node 1)",
+   "place": "the place of the electron, copy 1",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    2,
+    1,
+    2,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 2,
+   "labels_of_sum": {
+    "charge": "-1",
+    "colour": [
+     2,
+     -1
+    ],
+    "weak": "-1/2",
+    "hypercharge": "-1/2",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 3
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 3)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "a colour carrier (node 1)",
+   "place": "the place of the electron's conjugate, copy 1",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 2,
+   "labels_of_sum": {
+    "charge": "1",
+    "colour": [
+     2,
+     -1
+    ],
+    "weak": "0",
+    "hypercharge": "1",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 3)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "the weak carrier (node 2)",
+   "place": "the nought place",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "1",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "the weak carrier (node 2)",
+   "place": "the place of its opposite",
+   "pairing_of_the_two_E8_parts": -2,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 0,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 1,
+   "the_sum_then": "(x, 1, 1)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "0 - 2k"
+  },
+  {
+   "stack_root": "the weak carrier (node 2)",
+   "place": "its own place",
+   "pairing_of_the_two_E8_parts": 2,
+   "E8_part_of_sum": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 4,
+   "labels_of_sum": {
+    "charge": "2",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "2",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 5,
+   "the_sum_then": "(x, 1, 5)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "8 - 2k"
+  },
+  {
+   "stack_root": "the weak carrier (node 2)",
+   "place": "the place of the up quark, second colour, copy 1",
+   "pairing_of_the_two_E8_parts": 1,
+   "E8_part_of_sum": [
+    0,
+    2,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 3,
+   "labels_of_sum": {
+    "charge": "5/3",
+    "colour": [
+     -1,
+     1
+    ],
+    "weak": "3/2",
+    "hypercharge": "1/6",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 1
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 4,
+   "the_sum_then": "(x, 1, 4)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "6 - 2k"
+  },
+  {
+   "stack_root": "the weak carrier (node 2)",
+   "place": "the place of the electron, copy 1",
+   "pairing_of_the_two_E8_parts": -1,
+   "E8_part_of_sum": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "1/2",
+    "hypercharge": "-1/2",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 3
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 2,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "2 - 2k"
+  },
+  {
+   "stack_root": "the weak carrier (node 2)",
+   "place": "the place of the electron's conjugate, copy 1",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 2,
+   "labels_of_sum": {
+    "charge": "2",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "1",
+    "hypercharge": "1",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 3)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "a Higgs-shaped root",
+   "place": "the nought place",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    -1,
+    -2,
+    -2,
+    -3,
+    -3,
+    -2,
+    -1,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "-1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1/2",
+    "hypercharge": "-1/2",
+    "copy": [
+     -2,
+     -1,
+     0
+    ],
+    "hub": -3
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "a Higgs-shaped root",
+   "place": "the place of its opposite",
+   "pairing_of_the_two_E8_parts": -2,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 0,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 1,
+   "the_sum_then": "(x, 1, 1)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "0 - 2k"
+  },
+  {
+   "stack_root": "a Higgs-shaped root",
+   "place": "its own place",
+   "pairing_of_the_two_E8_parts": 2,
+   "E8_part_of_sum": [
+    -2,
+    -4,
+    -4,
+    -6,
+    -6,
+    -4,
+    -2,
+    0
+   ],
+   "half_square_of_sum_E8_part": 4,
+   "labels_of_sum": {
+    "charge": "-2",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1",
+    "hypercharge": "-1",
+    "copy": [
+     -4,
+     -2,
+     0
+    ],
+    "hub": -6
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 5,
+   "the_sum_then": "(x, 1, 5)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "8 - 2k"
+  },
+  {
+   "stack_root": "a Higgs-shaped root",
+   "place": "the place of the up quark, second colour, copy 1",
+   "pairing_of_the_two_E8_parts": -1,
+   "E8_part_of_sum": [
+    -1,
+    -1,
+    -1,
+    -2,
+    -2,
+    -1,
+    -1,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "-1/3",
+    "colour": [
+     -1,
+     1
+    ],
+    "weak": "0",
+    "hypercharge": "-1/3",
+    "copy": [
+     -1,
+     -1,
+     0
+    ],
+    "hub": -2
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 2,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "2 - 2k"
+  },
+  {
+   "stack_root": "a Higgs-shaped root",
+   "place": "the place of the electron, copy 1",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    0,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    0
+   ],
+   "half_square_of_sum_E8_part": 2,
+   "labels_of_sum": {
+    "charge": "-2",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1",
+    "hypercharge": "-1",
+    "copy": [
+     -1,
+     -1,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 3)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "a Higgs-shaped root",
+   "place": "the place of the electron's conjugate, copy 1",
+   "pairing_of_the_two_E8_parts": -1,
+   "E8_part_of_sum": [
+    -1,
+    -2,
+    -2,
+    -3,
+    -2,
+    -1,
+    -1,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1/2",
+    "hypercharge": "1/2",
+    "copy": [
+     -1,
+     -1,
+     0
+    ],
+    "hub": -3
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 2,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "2 - 2k"
+  },
+  {
+   "stack_root": "a carrier between copies (node 7)",
+   "place": "the nought place",
+   "pairing_of_the_two_E8_parts": 0,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     1,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 3,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "4 - 2k"
+  },
+  {
+   "stack_root": "a carrier between copies (node 7)",
+   "place": "the place of its opposite",
+   "pairing_of_the_two_E8_parts": -2,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square_of_sum_E8_part": 0,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 1,
+   "the_sum_then": "(x, 1, 1)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "0 - 2k"
+  },
+  {
+   "stack_root": "a carrier between copies (node 7)",
+   "place": "its own place",
+   "pairing_of_the_two_E8_parts": 2,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0
+   ],
+   "half_square_of_sum_E8_part": 4,
+   "labels_of_sum": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     2,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 5,
+   "the_sum_then": "(x, 1, 5)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "8 - 2k"
+  },
+  {
+   "stack_root": "a carrier between copies (node 7)",
+   "place": "the place of the up quark, second colour, copy 1",
+   "pairing_of_the_two_E8_parts": -1,
+   "E8_part_of_sum": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "2/3",
+    "colour": [
+     -1,
+     1
+    ],
+    "weak": "1/2",
+    "hypercharge": "1/6",
+    "copy": [
+     1,
+     1,
+     0
+    ],
+    "hub": 1
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 2,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "2 - 2k"
+  },
+  {
+   "stack_root": "a carrier between copies (node 7)",
+   "place": "the place of the electron, copy 1",
+   "pairing_of_the_two_E8_parts": -1,
+   "E8_part_of_sum": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    1,
+    1,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "-1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1/2",
+    "hypercharge": "-1/2",
+    "copy": [
+     1,
+     1,
+     0
+    ],
+    "hub": 3
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 2,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "2 - 2k"
+  },
+  {
+   "stack_root": "a carrier between copies (node 7)",
+   "place": "the place of the electron's conjugate, copy 1",
+   "pairing_of_the_two_E8_parts": -1,
+   "E8_part_of_sum": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "half_square_of_sum_E8_part": 1,
+   "labels_of_sum": {
+    "charge": "1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "1",
+    "copy": [
+     1,
+     1,
+     0
+    ],
+    "hub": 0
+   },
+   "least_frame_of_the_stack_root_for_the_sum_to_be_inside": 2,
+   "the_sum_then": "(x, 1, 2)",
+   "square_then": -2,
+   "square_with_the_stack_root_at_frame_k": "2 - 2k"
+  }
+ ],
+ "labels_by_half_square": [
+  {
+   "half_square": 0,
+   "vectors": 1,
+   "by_charge": {
+    "0": 1
+   },
+   "greatest_charge": "0",
+   "colourless": 1,
+   "greatest_charge_among_colourless": "0",
+   "no_colour_weak_or_hypercharge (the room's own)": 1,
+   "no_charge": 1,
+   "no_label_at_all": 1
+  },
+  {
+   "half_square": 1,
+   "vectors": 240,
+   "by_charge": {
+    "-4/3": 3,
+    "-1": 16,
+    "-2/3": 30,
+    "-1/3": 48,
+    "0": 46,
+    "1/3": 48,
+    "2/3": 30,
+    "1": 16,
+    "4/3": 3
+   },
+   "greatest_charge": "4/3",
+   "colourless": 72,
+   "greatest_charge_among_colourless": "1",
+   "no_colour_weak_or_hypercharge (the room's own)": 20,
+   "no_charge": 46,
+   "no_label_at_all": 0
+  },
+  {
+   "half_square": 2,
+   "vectors": 2160,
+   "by_charge": {
+    "-2": 10,
+    "-5/3": 48,
+    "-4/3": 123,
+    "-1": 176,
+    "-2/3": 270,
+    "-1/3": 288,
+    "0": 330,
+    "1/3": 288,
+    "2/3": 270,
+    "1": 176,
+    "4/3": 123,
+    "5/3": 48,
+    "2": 10
+   },
+   "greatest_charge": "2",
+   "colourless": 270,
+   "greatest_charge_among_colourless": "2",
+   "no_colour_weak_or_hypercharge (the room's own)": 30,
+   "no_charge": 330,
+   "no_label_at_all": 0
+  },
+  {
+   "half_square": 3,
+   "vectors": 6720,
+   "by_charge": {
+    "-8/3": 3,
+    "-7/3": 48,
+    "-2": 140,
+    "-5/3": 288,
+    "-4/3": 396,
+    "-1": 640,
+    "-2/3": 636,
+    "-1/3": 816,
+    "0": 786,
+    "1/3": 816,
+    "2/3": 636,
+    "1": 640,
+    "4/3": 396,
+    "5/3": 288,
+    "2": 140,
+    "7/3": 48,
+    "8/3": 3
+   },
+   "greatest_charge": "8/3",
+   "colourless": 720,
+   "greatest_charge_among_colourless": "2",
+   "no_colour_weak_or_hypercharge (the room's own)": 60,
+   "no_charge": 786,
+   "no_label_at_all": 0
+  },
+  {
+   "half_square": 4,
+   "vectors": 17520,
+   "by_charge": {
+    "-3": 16,
+    "-8/3": 123,
+    "-7/3": 288,
+    "-2": 592,
+    "-5/3": 816,
+    "-4/3": 1230,
+    "-1": 1296,
+    "-2/3": 1776,
+    "-1/3": 1680,
+    "0": 1886,
+    "1/3": 1680,
+    "2/3": 1776,
+    "1": 1296,
+    "4/3": 1230,
+    "5/3": 816,
+    "2": 592,
+    "7/3": 288,
+    "8/3": 123,
+    "3": 16
+   },
+   "greatest_charge": "3",
+   "colourless": 936,
+   "greatest_charge_among_colourless": "3",
+   "no_colour_weak_or_hypercharge (the room's own)": 60,
+   "no_charge": 1886,
+   "no_label_at_all": 0
+  }
+ ],
+ "least_half_square_for_each_size_of_charge": {
+  "0": 0,
+  "1/3": 1,
+  "2/3": 1,
+  "1": 1,
+  "4/3": 1,
+  "5/3": 2,
+  "2": 2,
+  "7/3": 3,
+  "8/3": 3,
+  "3": 4,
+  "10/3": 5
+ },
+ "light_line_examples": [
+  {
+   "vector": "one frame on, (0, 0, 1)",
+   "level": 0,
+   "frame": 1,
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "whole_multiple": 1
+  },
+  {
+   "vector": "one level on, (0, 1, 0)",
+   "level": 1,
+   "frame": 0,
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "whole_multiple": 1,
+   "ordered ways as stack root + root of its own level": 240
+  },
+  {
+   "vector": "(0, 2, 0)",
+   "level": 2,
+   "frame": 0,
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "whole_multiple": 2,
+   "ordered ways as stack root + root of its own level": 240,
+   "ordered ways as place + root one level down": 240
+  },
+  {
+   "vector": "(electron, 1, 1)",
+   "level": 1,
+   "frame": 1,
+   "labels": {
+    "charge": "-1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1/2",
+    "hypercharge": "-1/2",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 3
+   },
+   "whole_multiple": 1,
+   "ordered ways as stack root + root of its own level": 240
+  },
+  {
+   "vector": "(up quark, 1, 1)",
+   "level": 1,
+   "frame": 1,
+   "labels": {
+    "charge": "2/3",
+    "colour": [
+     1,
+     0
+    ],
+    "weak": "1/2",
+    "hypercharge": "1/6",
+    "copy": [
+     1,
+     0,
+     0
+    ],
+    "hub": 1
+   },
+   "whole_multiple": 1,
+   "ordered ways as stack root + root of its own level": 240
+  },
+  {
+   "vector": "(a square-4 vector, 1, 2)",
+   "level": 1,
+   "frame": 2,
+   "labels": {
+    "charge": "1/3",
+    "colour": [
+     -1,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "1/3",
+    "copy": [
+     -6,
+     -4,
+     -2
+    ],
+    "hub": -10
+   },
+   "whole_multiple": 1,
+   "ordered ways as stack root + root of its own level": 240
+  },
+  {
+   "vector": "(a square-4 vector, 2, 1)",
+   "level": 2,
+   "frame": 1,
+   "labels": {
+    "charge": "1/3",
+    "colour": [
+     -1,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "1/3",
+    "copy": [
+     -6,
+     -4,
+     -2
+    ],
+    "hub": -10
+   },
+   "whole_multiple": 1,
+   "ordered ways as stack root + root of its own level": 112,
+   "ordered ways as place + root one level down": 128
+  },
+  {
+   "vector": "(twice a root, 2, 2)",
+   "level": 2,
+   "frame": 2,
+   "labels": {
+    "charge": "0",
+    "colour": [
+     -4,
+     2
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "whole_multiple": 2,
+   "ordered ways as stack root + root of its own level": 240,
+   "ordered ways as place + root one level down": 240
+  },
+  {
+   "vector": "(a square-8 vector not twice a root, 2, 2)",
+   "level": 2,
+   "frame": 2,
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     -8,
+     -6,
+     -4
+    ],
+    "hub": -12
+   },
+   "whole_multiple": 2,
+   "ordered ways as stack root + root of its own level": 240,
+   "ordered ways as place + root one level down": 240
+  },
+  {
+   "vector": "(a square-6 vector, 3, 1)",
+   "level": 3,
+   "frame": 1,
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     -8,
+     -6,
+     -3
+    ],
+    "hub": -12
+   },
+   "whole_multiple": 1,
+   "ordered ways as stack root + root of its own level": 78,
+   "ordered ways as place + root one level down": 81
+  }
+ ],
+ "proton_triple_same_for_each_colour_choice": true,
+ "charge_two_square_four_colourless": 10,
+ "composites": [
+  {
+   "name": "proton-shaped triple of copy 1 (up, up, down, one of each colour)",
+   "E8_part": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "half_square": 4,
+   "square_as_a_vector_of_E8": 8,
+   "labels": {
+    "charge": "1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "1/2",
+    "hypercharge": "1/2",
+    "copy": [
+     3,
+     0,
+     0
+    ],
+    "hub": 3
+   },
+   "is_a_root_of_E8": false,
+   "pairings_among_its_parts": [
+    1,
+    0,
+    0
+   ],
+   "all_parts_on_the_stack": {
+    "vector": "(x, 0, sum of frames)",
+    "square": 8,
+    "kind": "beside"
+   },
+   "with_parts_lifted_to_places": [
+    {
+     "parts_taken_as_places": 1,
+     "vector": "(x, 1, F)",
+     "square": "8 - 2F",
+     "a_root_at_F": "3",
+     "on_the_light_line_at_F": "4",
+     "inside_from_F": 5
+    },
+    {
+     "parts_taken_as_places": 2,
+     "vector": "(x, 2, F)",
+     "square": "8 - 4F",
+     "a_root_at_F": null,
+     "on_the_light_line_at_F": "2",
+     "inside_from_F": 3
+    },
+    {
+     "parts_taken_as_places": 3,
+     "vector": "(x, 3, F)",
+     "square": "8 - 6F",
+     "a_root_at_F": "1",
+     "on_the_light_line_at_F": null,
+     "inside_from_F": 2
+    }
+   ],
+   "by_level": [
+    {
+     "level": 1,
+     "a_root_at_frame": 3,
+     "light_line_at_frame": 4,
+     "inside_from_frame": 5,
+     "square_of_the_first_inside": -2
+    },
+    {
+     "level": 2,
+     "a_root_at_frame": null,
+     "light_line_at_frame": 2,
+     "inside_from_frame": 3,
+     "square_of_the_first_inside": -4
+    },
+    {
+     "level": 3,
+     "a_root_at_frame": 1,
+     "light_line_at_frame": null,
+     "inside_from_frame": 2,
+     "square_of_the_first_inside": -4
+    }
+   ]
+  },
+  {
+   "name": "neutron-shaped triple of copy 1 (up, down, down)",
+   "E8_part": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "half_square": 4,
+   "square_as_a_vector_of_E8": 8,
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1/2",
+    "hypercharge": "1/2",
+    "copy": [
+     3,
+     0,
+     0
+    ],
+    "hub": 3
+   },
+   "is_a_root_of_E8": false,
+   "pairings_among_its_parts": [
+    0,
+    0,
+    1
+   ],
+   "all_parts_on_the_stack": {
+    "vector": "(x, 0, sum of frames)",
+    "square": 8,
+    "kind": "beside"
+   },
+   "with_parts_lifted_to_places": [
+    {
+     "parts_taken_as_places": 1,
+     "vector": "(x, 1, F)",
+     "square": "8 - 2F",
+     "a_root_at_F": "3",
+     "on_the_light_line_at_F": "4",
+     "inside_from_F": 5
+    },
+    {
+     "parts_taken_as_places": 2,
+     "vector": "(x, 2, F)",
+     "square": "8 - 4F",
+     "a_root_at_F": null,
+     "on_the_light_line_at_F": "2",
+     "inside_from_F": 3
+    },
+    {
+     "parts_taken_as_places": 3,
+     "vector": "(x, 3, F)",
+     "square": "8 - 6F",
+     "a_root_at_F": "1",
+     "on_the_light_line_at_F": null,
+     "inside_from_F": 2
+    }
+   ],
+   "by_level": [
+    {
+     "level": 1,
+     "a_root_at_frame": 3,
+     "light_line_at_frame": 4,
+     "inside_from_frame": 5,
+     "square_of_the_first_inside": -2
+    },
+    {
+     "level": 2,
+     "a_root_at_frame": null,
+     "light_line_at_frame": 2,
+     "inside_from_frame": 3,
+     "square_of_the_first_inside": -4
+    },
+    {
+     "level": 3,
+     "a_root_at_frame": 1,
+     "light_line_at_frame": null,
+     "inside_from_frame": 2,
+     "square_of_the_first_inside": -4
+    }
+   ]
+  },
+  {
+   "name": "proton-shaped triple with the electron of copy 1",
+   "E8_part": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    0,
+    0
+   ],
+   "half_square": 6,
+   "square_as_a_vector_of_E8": 12,
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     4,
+     0,
+     0
+    ],
+    "hub": 6
+   },
+   "is_a_root_of_E8": false,
+   "pairings_among_its_parts": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "all_parts_on_the_stack": {
+    "vector": "(x, 0, sum of frames)",
+    "square": 12,
+    "kind": "beside"
+   },
+   "with_parts_lifted_to_places": [
+    {
+     "parts_taken_as_places": 1,
+     "vector": "(x, 1, F)",
+     "square": "12 - 2F",
+     "a_root_at_F": "5",
+     "on_the_light_line_at_F": "6",
+     "inside_from_F": 7
+    },
+    {
+     "parts_taken_as_places": 2,
+     "vector": "(x, 2, F)",
+     "square": "12 - 4F",
+     "a_root_at_F": null,
+     "on_the_light_line_at_F": "3",
+     "inside_from_F": 4
+    },
+    {
+     "parts_taken_as_places": 3,
+     "vector": "(x, 3, F)",
+     "square": "12 - 6F",
+     "a_root_at_F": null,
+     "on_the_light_line_at_F": "2",
+     "inside_from_F": 3
+    },
+    {
+     "parts_taken_as_places": 4,
+     "vector": "(x, 4, F)",
+     "square": "12 - 8F",
+     "a_root_at_F": null,
+     "on_the_light_line_at_F": null,
+     "inside_from_F": 2
+    }
+   ],
+   "by_level": [
+    {
+     "level": 1,
+     "a_root_at_frame": 5,
+     "light_line_at_frame": 6,
+     "inside_from_frame": 7,
+     "square_of_the_first_inside": -2
+    },
+    {
+     "level": 2,
+     "a_root_at_frame": null,
+     "light_line_at_frame": 3,
+     "inside_from_frame": 4,
+     "square_of_the_first_inside": -4
+    },
+    {
+     "level": 3,
+     "a_root_at_frame": null,
+     "light_line_at_frame": 2,
+     "inside_from_frame": 3,
+     "square_of_the_first_inside": -6
+    }
+   ]
+  },
+  {
+   "name": "neutron-shaped triple with the electron of copy 1",
+   "E8_part": [
+    2,
+    2,
+    4,
+    6,
+    5,
+    4,
+    0,
+    0
+   ],
+   "half_square": 7,
+   "square_as_a_vector_of_E8": 14,
+   "labels": {
+    "charge": "-1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1",
+    "hypercharge": "0",
+    "copy": [
+     4,
+     0,
+     0
+    ],
+    "hub": 6
+   },
+   "is_a_root_of_E8": false,
+   "pairings_among_its_parts": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "all_parts_on_the_stack": {
+    "vector": "(x, 0, sum of frames)",
+    "square": 14,
+    "kind": "beside"
+   },
+   "with_parts_lifted_to_places": [
+    {
+     "parts_taken_as_places": 1,
+     "vector": "(x, 1, F)",
+     "square": "14 - 2F",
+     "a_root_at_F": "6",
+     "on_the_light_line_at_F": "7",
+     "inside_from_F": 8
+    },
+    {
+     "parts_taken_as_places": 2,
+     "vector": "(x, 2, F)",
+     "square": "14 - 4F",
+     "a_root_at_F": "3",
+     "on_the_light_line_at_F": null,
+     "inside_from_F": 4
+    },
+    {
+     "parts_taken_as_places": 3,
+     "vector": "(x, 3, F)",
+     "square": "14 - 6F",
+     "a_root_at_F": "2",
+     "on_the_light_line_at_F": null,
+     "inside_from_F": 3
+    },
+    {
+     "parts_taken_as_places": 4,
+     "vector": "(x, 4, F)",
+     "square": "14 - 8F",
+     "a_root_at_F": null,
+     "on_the_light_line_at_F": null,
+     "inside_from_F": 2
+    }
+   ],
+   "by_level": [
+    {
+     "level": 1,
+     "a_root_at_frame": 6,
+     "light_line_at_frame": 7,
+     "inside_from_frame": 8,
+     "square_of_the_first_inside": -2
+    },
+    {
+     "level": 2,
+     "a_root_at_frame": 3,
+     "light_line_at_frame": null,
+     "inside_from_frame": 4,
+     "square_of_the_first_inside": -2
+    },
+    {
+     "level": 3,
+     "a_root_at_frame": 2,
+     "light_line_at_frame": null,
+     "inside_from_frame": 3,
+     "square_of_the_first_inside": -4
+    }
+   ]
+  },
+  {
+   "name": "up, up, down taken from copies 1, 2, 3",
+   "E8_part": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    2,
+    1
+   ],
+   "half_square": 1,
+   "square_as_a_vector_of_E8": 2,
+   "labels": {
+    "charge": "1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "1/2",
+    "hypercharge": "1/2",
+    "copy": [
+     3,
+     2,
+     1
+    ],
+    "hub": 3
+   },
+   "is_a_root_of_E8": true,
+   "pairings_among_its_parts": [
+    0,
+    -1,
+    -1
+   ],
+   "all_parts_on_the_stack": {
+    "vector": "(x, 0, sum of frames)",
+    "square": 2,
+    "kind": "beside"
+   },
+   "with_parts_lifted_to_places": [
+    {
+     "parts_taken_as_places": 1,
+     "vector": "(x, 1, F)",
+     "square": "2 - 2F",
+     "a_root_at_F": "0",
+     "on_the_light_line_at_F": "1",
+     "inside_from_F": 2
+    },
+    {
+     "parts_taken_as_places": 2,
+     "vector": "(x, 2, F)",
+     "square": "2 - 4F",
+     "a_root_at_F": "0",
+     "on_the_light_line_at_F": null,
+     "inside_from_F": 1
+    },
+    {
+     "parts_taken_as_places": 3,
+     "vector": "(x, 3, F)",
+     "square": "2 - 6F",
+     "a_root_at_F": "0",
+     "on_the_light_line_at_F": null,
+     "inside_from_F": 1
+    }
+   ],
+   "by_level": [
+    {
+     "level": 1,
+     "a_root_at_frame": 0,
+     "light_line_at_frame": 1,
+     "inside_from_frame": 2,
+     "square_of_the_first_inside": -2
+    },
+    {
+     "level": 2,
+     "a_root_at_frame": 0,
+     "light_line_at_frame": null,
+     "inside_from_frame": 1,
+     "square_of_the_first_inside": -2
+    },
+    {
+     "level": 3,
+     "a_root_at_frame": 0,
+     "light_line_at_frame": null,
+     "inside_from_frame": 1,
+     "square_of_the_first_inside": -4
+    }
+   ]
+  },
+  {
+   "name": "up quark with the opposite of the down quark of the same colour, copy 1",
+   "E8_part": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square": 1,
+   "square_as_a_vector_of_E8": 2,
+   "labels": {
+    "charge": "1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "1",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "is_a_root_of_E8": true,
+   "pairings_among_its_parts": [
+    -1
+   ],
+   "all_parts_on_the_stack": {
+    "vector": "(x, 0, sum of frames)",
+    "square": 2,
+    "kind": "beside"
+   },
+   "with_parts_lifted_to_places": [
+    {
+     "parts_taken_as_places": 1,
+     "vector": "(x, 1, F)",
+     "square": "2 - 2F",
+     "a_root_at_F": "0",
+     "on_the_light_line_at_F": "1",
+     "inside_from_F": 2
+    },
+    {
+     "parts_taken_as_places": 2,
+     "vector": "(x, 2, F)",
+     "square": "2 - 4F",
+     "a_root_at_F": "0",
+     "on_the_light_line_at_F": null,
+     "inside_from_F": 1
+    }
+   ],
+   "by_level": [
+    {
+     "level": 1,
+     "a_root_at_frame": 0,
+     "light_line_at_frame": 1,
+     "inside_from_frame": 2,
+     "square_of_the_first_inside": -2
+    },
+    {
+     "level": 2,
+     "a_root_at_frame": 0,
+     "light_line_at_frame": null,
+     "inside_from_frame": 1,
+     "square_of_the_first_inside": -2
+    },
+    {
+     "level": 3,
+     "a_root_at_frame": 0,
+     "light_line_at_frame": null,
+     "inside_from_frame": 1,
+     "square_of_the_first_inside": -4
+    }
+   ]
+  },
+  {
+   "name": "up quark with the opposite of the down quark of another colour, copy 1",
+   "E8_part": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square": 2,
+   "square_as_a_vector_of_E8": 4,
+   "labels": {
+    "charge": "1",
+    "colour": [
+     2,
+     -1
+    ],
+    "weak": "1",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "is_a_root_of_E8": false,
+   "pairings_among_its_parts": [
+    0
+   ],
+   "all_parts_on_the_stack": {
+    "vector": "(x, 0, sum of frames)",
+    "square": 4,
+    "kind": "beside"
+   },
+   "with_parts_lifted_to_places": [
+    {
+     "parts_taken_as_places": 1,
+     "vector": "(x, 1, F)",
+     "square": "4 - 2F",
+     "a_root_at_F": "1",
+     "on_the_light_line_at_F": "2",
+     "inside_from_F": 3
+    },
+    {
+     "parts_taken_as_places": 2,
+     "vector": "(x, 2, F)",
+     "square": "4 - 4F",
+     "a_root_at_F": null,
+     "on_the_light_line_at_F": "1",
+     "inside_from_F": 2
+    }
+   ],
+   "by_level": [
+    {
+     "level": 1,
+     "a_root_at_frame": 1,
+     "light_line_at_frame": 2,
+     "inside_from_frame": 3,
+     "square_of_the_first_inside": -2
+    },
+    {
+     "level": 2,
+     "a_root_at_frame": null,
+     "light_line_at_frame": 1,
+     "inside_from_frame": 2,
+     "square_of_the_first_inside": -4
+    },
+    {
+     "level": 3,
+     "a_root_at_frame": null,
+     "light_line_at_frame": null,
+     "inside_from_frame": 1,
+     "square_of_the_first_inside": -2
+    }
+   ]
+  },
+  {
+   "name": "a charge-two vector of square 4 (two charge-one roots at right angles)",
+   "E8_part": [
+    -2,
+    -2,
+    -4,
+    -6,
+    -4,
+    -3,
+    -2,
+    -1
+   ],
+   "half_square": 2,
+   "square_as_a_vector_of_E8": 4,
+   "labels": {
+    "charge": "2",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "1",
+    "hypercharge": "1",
+    "copy": [
+     -3,
+     -2,
+     -1
+    ],
+    "hub": -6
+   },
+   "is_a_root_of_E8": false,
+   "by_level": [
+    {
+     "level": 1,
+     "a_root_at_frame": 1,
+     "light_line_at_frame": 2,
+     "inside_from_frame": 3,
+     "square_of_the_first_inside": -2
+    },
+    {
+     "level": 2,
+     "a_root_at_frame": null,
+     "light_line_at_frame": 1,
+     "inside_from_frame": 2,
+     "square_of_the_first_inside": -4
+    },
+    {
+     "level": 3,
+     "a_root_at_frame": null,
+     "light_line_at_frame": null,
+     "inside_from_frame": 1,
+     "square_of_the_first_inside": -2
+    }
+   ]
+  },
+  {
+   "name": "the same root twice (the electron of copy 1, twice)",
+   "E8_part": [
+    2,
+    2,
+    4,
+    6,
+    4,
+    2,
+    0,
+    0
+   ],
+   "half_square": 4,
+   "square_as_a_vector_of_E8": 8,
+   "labels": {
+    "charge": "-2",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1",
+    "hypercharge": "-1",
+    "copy": [
+     2,
+     0,
+     0
+    ],
+    "hub": 6
+   },
+   "is_a_root_of_E8": false,
+   "pairings_among_its_parts": [
+    2
+   ],
+   "all_parts_on_the_stack": {
+    "vector": "(x, 0, sum of frames)",
+    "square": 8,
+    "kind": "beside"
+   },
+   "with_parts_lifted_to_places": [
+    {
+     "parts_taken_as_places": 1,
+     "vector": "(x, 1, F)",
+     "square": "8 - 2F",
+     "a_root_at_F": "3",
+     "on_the_light_line_at_F": "4",
+     "inside_from_F": 5
+    },
+    {
+     "parts_taken_as_places": 2,
+     "vector": "(x, 2, F)",
+     "square": "8 - 4F",
+     "a_root_at_F": null,
+     "on_the_light_line_at_F": "2",
+     "inside_from_F": 3
+    }
+   ],
+   "by_level": [
+    {
+     "level": 1,
+     "a_root_at_frame": 3,
+     "light_line_at_frame": 4,
+     "inside_from_frame": 5,
+     "square_of_the_first_inside": -2
+    },
+    {
+     "level": 2,
+     "a_root_at_frame": null,
+     "light_line_at_frame": 2,
+     "inside_from_frame": 3,
+     "square_of_the_first_inside": -4
+    },
+    {
+     "level": 3,
+     "a_root_at_frame": 1,
+     "light_line_at_frame": null,
+     "inside_from_frame": 2,
+     "square_of_the_first_inside": -4
+    }
+   ]
+  },
+  {
+   "name": "two electrons of copies 1 and 2",
+   "E8_part": [
+    2,
+    2,
+    4,
+    6,
+    4,
+    2,
+    1,
+    0
+   ],
+   "half_square": 3,
+   "square_as_a_vector_of_E8": 6,
+   "labels": {
+    "charge": "-2",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1",
+    "hypercharge": "-1",
+    "copy": [
+     2,
+     1,
+     0
+    ],
+    "hub": 6
+   },
+   "is_a_root_of_E8": false,
+   "pairings_among_its_parts": [
+    1
+   ],
+   "all_parts_on_the_stack": {
+    "vector": "(x, 0, sum of frames)",
+    "square": 6,
+    "kind": "beside"
+   },
+   "with_parts_lifted_to_places": [
+    {
+     "parts_taken_as_places": 1,
+     "vector": "(x, 1, F)",
+     "square": "6 - 2F",
+     "a_root_at_F": "2",
+     "on_the_light_line_at_F": "3",
+     "inside_from_F": 4
+    },
+    {
+     "parts_taken_as_places": 2,
+     "vector": "(x, 2, F)",
+     "square": "6 - 4F",
+     "a_root_at_F": "1",
+     "on_the_light_line_at_F": null,
+     "inside_from_F": 2
+    }
+   ],
+   "by_level": [
+    {
+     "level": 1,
+     "a_root_at_frame": 2,
+     "light_line_at_frame": 3,
+     "inside_from_frame": 4,
+     "square_of_the_first_inside": -2
+    },
+    {
+     "level": 2,
+     "a_root_at_frame": 1,
+     "light_line_at_frame": null,
+     "inside_from_frame": 2,
+     "square_of_the_first_inside": -2
+    },
+    {
+     "level": 3,
+     "a_root_at_frame": null,
+     "light_line_at_frame": 1,
+     "inside_from_frame": 2,
+     "square_of_the_first_inside": -6
+    }
+   ]
+  },
+  {
+   "name": "a root with its opposite",
+   "E8_part": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square": 0,
+   "square_as_a_vector_of_E8": 0,
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "is_a_root_of_E8": false,
+   "pairings_among_its_parts": [
+    -2
+   ],
+   "all_parts_on_the_stack": {
+    "vector": "(x, 0, sum of frames)",
+    "square": 0,
+    "kind": "a pure frame step (light line), or nought"
+   },
+   "with_parts_lifted_to_places": [
+    {
+     "parts_taken_as_places": 1,
+     "vector": "(x, 1, F)",
+     "square": "0 - 2F",
+     "a_root_at_F": "-1",
+     "on_the_light_line_at_F": "0",
+     "inside_from_F": 1
+    },
+    {
+     "parts_taken_as_places": 2,
+     "vector": "(x, 2, F)",
+     "square": "0 - 4F",
+     "a_root_at_F": null,
+     "on_the_light_line_at_F": "0",
+     "inside_from_F": 1
+    }
+   ],
+   "by_level": [
+    {
+     "level": 1,
+     "a_root_at_frame": -1,
+     "light_line_at_frame": 0,
+     "inside_from_frame": 1,
+     "square_of_the_first_inside": -2
+    },
+    {
+     "level": 2,
+     "a_root_at_frame": null,
+     "light_line_at_frame": 0,
+     "inside_from_frame": 1,
+     "square_of_the_first_inside": -4
+    },
+    {
+     "level": 3,
+     "a_root_at_frame": null,
+     "light_line_at_frame": 0,
+     "inside_from_frame": 1,
+     "square_of_the_first_inside": -6
+    }
+   ]
+  }
+ ],
+ "proton_minus_neutron_is": {
+  "vector": [
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "is_root": true,
+  "name": "weak carrier (one of weak's three)"
+ },
+ "three_copies_triple_is": "electron turned over, of the mirror of the copy arriving at slab 8",
+ "proton_inside_forms": [
+  {
+   "vector": "(proton-shaped, 1, 5)",
+   "square": -2,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   }
+  },
+  {
+   "vector": "(proton-shaped, 2, 3)",
+   "square": -4,
+   "pairs_of_roots_by_levels": {
+    "0+2": 112,
+    "1+1": 224
+   }
+  },
+  {
+   "vector": "(proton-shaped, 3, 2)",
+   "square": -4,
+   "pairs_of_roots_by_levels": {
+    "0+3": 84,
+    "1+2": 252
+   }
+  },
+  {
+   "vector": "(proton-shaped, 1, 6)",
+   "square": -4,
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   }
+  },
+  {
+   "vector": "(proton-shaped, 5, 1)",
+   "square": -2,
+   "pairs_of_roots_by_levels": {
+    "-2+7": 8,
+    "-1+6": 28,
+    "0+5": 56,
+    "1+4": 64,
+    "2+3": 84
+   }
+  }
+ ],
+ "P6_nine_keep_square_and_level": true,
+ "P6_day_is_x_plus_level_T": true,
+ "labels_of_T": {
+  "charge": "-4",
+  "colour": [
+   2,
+   -4
+  ],
+  "weak": "-3/2",
+  "hypercharge": "-5/2",
+  "copy": [
+   2,
+   0,
+   1
+  ],
+  "hub": 3
+ },
+ "T_square": 30,
+ "track_electron_1_3": [
+  {
+   "double_half_step": 0,
+   "half_square_of_x": 1,
+   "frame": 3,
+   "frames_above_its_place": 3,
+   "charge_read_on_x": "-1",
+   "x_along_T": 3
+  },
+  {
+   "double_half_step": 5,
+   "half_square_of_x": 2,
+   "frame": 4,
+   "frames_above_its_place": 3,
+   "charge_read_on_x": "-2",
+   "x_along_T": 8
+  },
+  {
+   "double_half_step": 10,
+   "half_square_of_x": 4,
+   "frame": 6,
+   "frames_above_its_place": 3,
+   "charge_read_on_x": "-8/3",
+   "x_along_T": 13
+  },
+  {
+   "double_half_step": 15,
+   "half_square_of_x": 6,
+   "frame": 8,
+   "frames_above_its_place": 3,
+   "charge_read_on_x": "-3",
+   "x_along_T": 18
+  },
+  {
+   "double_half_step": 20,
+   "half_square_of_x": 10,
+   "frame": 12,
+   "frames_above_its_place": 3,
+   "charge_read_on_x": "-4",
+   "x_along_T": 23
+  },
+  {
+   "double_half_step": 25,
+   "half_square_of_x": 14,
+   "frame": 16,
+   "frames_above_its_place": 3,
+   "charge_read_on_x": "-14/3",
+   "x_along_T": 28
+  },
+  {
+   "double_half_step": 30,
+   "half_square_of_x": 19,
+   "frame": 21,
+   "frames_above_its_place": 3,
+   "charge_read_on_x": "-5",
+   "x_along_T": 33
+  }
+ ],
+ "fixed_by_moves": [
+  {
+   "move": "mirror of node 1",
+   "directions_kept": 9,
+   "plus": 8,
+   "nought": 0,
+   "minus": 1,
+   "keeps_some_inside_vector": true,
+   "example": null
+  },
+  {
+   "move": "mirror of node 2",
+   "directions_kept": 9,
+   "plus": 8,
+   "nought": 0,
+   "minus": 1,
+   "keeps_some_inside_vector": true,
+   "example": null
+  },
+  {
+   "move": "mirror of node 3",
+   "directions_kept": 9,
+   "plus": 8,
+   "nought": 0,
+   "minus": 1,
+   "keeps_some_inside_vector": true,
+   "example": null
+  },
+  {
+   "move": "mirror of node 4",
+   "directions_kept": 9,
+   "plus": 8,
+   "nought": 0,
+   "minus": 1,
+   "keeps_some_inside_vector": true,
+   "example": null
+  },
+  {
+   "move": "mirror of node 5",
+   "directions_kept": 9,
+   "plus": 8,
+   "nought": 0,
+   "minus": 1,
+   "keeps_some_inside_vector": true,
+   "example": null
+  },
+  {
+   "move": "mirror of node 6",
+   "directions_kept": 9,
+   "plus": 8,
+   "nought": 0,
+   "minus": 1,
+   "keeps_some_inside_vector": true,
+   "example": null
+  },
+  {
+   "move": "mirror of node 7",
+   "directions_kept": 9,
+   "plus": 8,
+   "nought": 0,
+   "minus": 1,
+   "keeps_some_inside_vector": true,
+   "example": null
+  },
+  {
+   "move": "mirror of node 8",
+   "directions_kept": 9,
+   "plus": 8,
+   "nought": 0,
+   "minus": 1,
+   "keeps_some_inside_vector": true,
+   "example": null
+  },
+  {
+   "move": "mirror of the closing node",
+   "directions_kept": 9,
+   "plus": 8,
+   "nought": 0,
+   "minus": 1,
+   "keeps_some_inside_vector": true,
+   "example": null
+  },
+  {
+   "move": "the tenth mirror",
+   "directions_kept": 9,
+   "plus": 8,
+   "nought": 0,
+   "minus": 1,
+   "keeps_some_inside_vector": true,
+   "example": null
+  },
+  {
+   "move": "half-step F",
+   "directions_kept": 5,
+   "plus": 4,
+   "nought": 0,
+   "minus": 1,
+   "keeps_some_inside_vector": true,
+   "example": null
+  },
+  {
+   "move": "half-step G (nine)",
+   "directions_kept": 6,
+   "plus": 5,
+   "nought": 0,
+   "minus": 1,
+   "keeps_some_inside_vector": true,
+   "example": null
+  },
+  {
+   "move": "double half-step (nine)",
+   "directions_kept": 1,
+   "plus": 0,
+   "nought": 1,
+   "minus": 0,
+   "keeps_some_inside_vector": false,
+   "example": null
+  },
+  {
+   "move": "a day (nine)",
+   "directions_kept": 8,
+   "plus": 7,
+   "nought": 1,
+   "minus": 0,
+   "keeps_some_inside_vector": false,
+   "example": null
+  },
+  {
+   "move": "half-step G with the tenth",
+   "directions_kept": 5,
+   "plus": 4,
+   "nought": 0,
+   "minus": 1,
+   "keeps_some_inside_vector": true,
+   "example": null
+  },
+  {
+   "move": "double half-step, all ten",
+   "directions_kept": 0,
+   "plus": 0,
+   "nought": 0,
+   "minus": 0,
+   "keeps_some_inside_vector": false,
+   "example": null
+  }
+ ],
+ "level_one_kept_by_F": {
+  "E8_parts_of_half_square_up_to_3_kept": 0,
+  "by_half_square": {},
+  "rule_holds": true,
+  "their_places_kept": 0,
+  "frame_does_not_matter": null,
+  "examples": []
+ },
+ "level_one_kept_by_G": {
+  "E8_parts_of_half_square_up_to_3_kept": 65,
+  "by_half_square": {
+   "0": 1,
+   "1": 8,
+   "2": 24,
+   "3": 32
+  }
+ },
+ "smallest_inside": {
+  "ten_numbers": [
+   4,
+   6,
+   8,
+   12,
+   10,
+   8,
+   6,
+   4,
+   2,
+   1
+  ],
+  "is_stack_py_NEGVEC": true,
+  "pairing_with_each_node": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0
+  ],
+  "moved_by_mirrors_of_nodes": [
+   9
+  ]
+ },
+ "node_alone_vectors": [
+  {
+   "node": 1,
+   "E8_part": [
+    -4,
+    -5,
+    -7,
+    -10,
+    -8,
+    -6,
+    -4,
+    -2
+   ],
+   "half_square_of_E8_part": 2,
+   "level": 2,
+   "frame": 2,
+   "square": -4,
+   "kind": "inside",
+   "labels": {
+    "charge": "1/3",
+    "colour": [
+     -1,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "1/3",
+    "copy": [
+     -6,
+     -4,
+     -2
+    ],
+    "hub": -10
+   },
+   "pairs_of_roots_by_levels": {
+    "0+2": 112,
+    "1+1": 224
+   }
+  },
+  {
+   "node": 2,
+   "E8_part": [
+    -5,
+    -8,
+    -10,
+    -15,
+    -12,
+    -9,
+    -6,
+    -3
+   ],
+   "half_square_of_E8_part": 4,
+   "level": 3,
+   "frame": 3,
+   "square": -10,
+   "kind": "inside",
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "-1/2",
+    "hypercharge": "1/2",
+    "copy": [
+     -9,
+     -6,
+     -3
+    ],
+    "hub": -15
+   },
+   "pairs_of_roots_by_levels": {
+    "0+3": 84,
+    "1+2": 756
+   }
+  },
+  {
+   "node": 3,
+   "E8_part": [
+    -7,
+    -10,
+    -14,
+    -20,
+    -16,
+    -12,
+    -8,
+    -4
+   ],
+   "half_square_of_E8_part": 7,
+   "level": 4,
+   "frame": 4,
+   "square": -18,
+   "kind": "inside",
+   "labels": {
+    "charge": "2/3",
+    "colour": [
+     0,
+     -1
+    ],
+    "weak": "0",
+    "hypercharge": "2/3",
+    "copy": [
+     -12,
+     -8,
+     -4
+    ],
+    "hub": -20
+   },
+   "pairs_of_roots_by_levels": "not counted"
+  },
+  {
+   "node": 4,
+   "E8_part": [
+    -10,
+    -15,
+    -20,
+    -30,
+    -24,
+    -18,
+    -12,
+    -6
+   ],
+   "half_square_of_E8_part": 15,
+   "level": 6,
+   "frame": 6,
+   "square": -42,
+   "kind": "inside",
+   "labels": {
+    "charge": "1",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "1",
+    "copy": [
+     -18,
+     -12,
+     -6
+    ],
+    "hub": -30
+   },
+   "pairs_of_roots_by_levels": "not counted"
+  },
+  {
+   "node": 5,
+   "E8_part": [
+    -8,
+    -12,
+    -16,
+    -24,
+    -20,
+    -15,
+    -10,
+    -5
+   ],
+   "half_square_of_E8_part": 10,
+   "level": 5,
+   "frame": 5,
+   "square": -30,
+   "kind": "inside",
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     -15,
+     -10,
+     -5
+    ],
+    "hub": -24
+   },
+   "pairs_of_roots_by_levels": "not counted"
+  },
+  {
+   "node": 6,
+   "E8_part": [
+    -6,
+    -9,
+    -12,
+    -18,
+    -15,
+    -12,
+    -8,
+    -4
+   ],
+   "half_square_of_E8_part": 6,
+   "level": 4,
+   "frame": 4,
+   "square": -20,
+   "kind": "inside",
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     -12,
+     -8,
+     -4
+    ],
+    "hub": -18
+   },
+   "pairs_of_roots_by_levels": "not counted"
+  },
+  {
+   "node": 7,
+   "E8_part": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -8,
+    -6,
+    -3
+   ],
+   "half_square_of_E8_part": 3,
+   "level": 3,
+   "frame": 3,
+   "square": -12,
+   "kind": "inside",
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     -8,
+     -6,
+     -3
+    ],
+    "hub": -12
+   },
+   "pairs_of_roots_by_levels": {
+    "0+3": 78,
+    "1+2": 1032
+   }
+  },
+  {
+   "node": 8,
+   "E8_part": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "half_square_of_E8_part": 1,
+   "level": 2,
+   "frame": 2,
+   "square": -6,
+   "kind": "inside",
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     -4,
+     -3,
+     -2
+    ],
+    "hub": -6
+   },
+   "pairs_of_roots_by_levels": {
+    "0+2": 112,
+    "1+1": 344
+   }
+  },
+  {
+   "node": "closing",
+   "E8_part": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square_of_E8_part": 0,
+   "level": 1,
+   "frame": 1,
+   "square": -2,
+   "kind": "inside",
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   },
+   "pairs_of_roots_by_levels": {
+    "0+1": 240
+   }
+  },
+  {
+   "node": "tenth",
+   "E8_part": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_square_of_E8_part": 0,
+   "level": 0,
+   "frame": 1,
+   "square": 0,
+   "kind": "light line",
+   "labels": {
+    "charge": "0",
+    "colour": [
+     0,
+     0
+    ],
+    "weak": "0",
+    "hypercharge": "0",
+    "copy": [
+     0,
+     0,
+     0
+    ],
+    "hub": 0
+   }
+  }
+ ],
+ "all_ten_tracks": [
+  {
+   "vector": "(0, 1, 1)",
+   "track": [
+    {
+     "double": 0,
+     "level": 1,
+     "frame": 1,
+     "half_square_of_x": 0,
+     "square": -2
+    },
+    {
+     "double": 3,
+     "level": 2,
+     "frame": 2,
+     "half_square_of_x": 3,
+     "square": -2
+    },
+    {
+     "double": 6,
+     "level": 2,
+     "frame": 2,
+     "half_square_of_x": 3,
+     "square": -2
+    },
+    {
+     "double": 9,
+     "level": 4,
+     "frame": 4,
+     "half_square_of_x": 15,
+     "square": -2
+    },
+    {
+     "double": 12,
+     "level": 6,
+     "frame": 5,
+     "half_square_of_x": 29,
+     "square": -2
+    },
+    {
+     "double": 15,
+     "level": 10,
+     "frame": 9,
+     "half_square_of_x": 89,
+     "square": -2
+    },
+    {
+     "double": 18,
+     "level": 16,
+     "frame": 13,
+     "half_square_of_x": 207,
+     "square": -2
+    },
+    {
+     "double": 21,
+     "level": 26,
+     "frame": 22,
+     "half_square_of_x": 571,
+     "square": -2
+    },
+    {
+     "double": 24,
+     "level": 42,
+     "frame": 35,
+     "half_square_of_x": 1469,
+     "square": -2
+    },
+    {
+     "double": 27,
+     "level": 68,
+     "frame": 58,
+     "half_square_of_x": 3943,
+     "square": -2
+    },
+    {
+     "double": 30,
+     "level": 111,
+     "frame": 94,
+     "half_square_of_x": 10433,
+     "square": -2
+    }
+   ],
+   "stays_in_the_quarter_level_and_frame_above_nought": true
+  },
+  {
+   "vector": "(electron, 1, 2)",
+   "track": [
+    {
+     "double": 0,
+     "level": 1,
+     "frame": 2,
+     "half_square_of_x": 1,
+     "square": -2
+    },
+    {
+     "double": 3,
+     "level": 4,
+     "frame": 4,
+     "half_square_of_x": 15,
+     "square": -2
+    },
+    {
+     "double": 6,
+     "level": 4,
+     "frame": 3,
+     "half_square_of_x": 11,
+     "square": -2
+    },
+    {
+     "double": 9,
+     "level": 8,
+     "frame": 8,
+     "half_square_of_x": 63,
+     "square": -2
+    },
+    {
+     "double": 12,
+     "level": 11,
+     "frame": 9,
+     "half_square_of_x": 98,
+     "square": -2
+    },
+    {
+     "double": 15,
+     "level": 20,
+     "frame": 17,
+     "half_square_of_x": 339,
+     "square": -2
+    },
+    {
+     "double": 18,
+     "level": 30,
+     "frame": 25,
+     "half_square_of_x": 749,
+     "square": -2
+    },
+    {
+     "double": 21,
+     "level": 50,
+     "frame": 43,
+     "half_square_of_x": 2149,
+     "square": -2
+    },
+    {
+     "double": 24,
+     "level": 81,
+     "frame": 67,
+     "half_square_of_x": 5426,
+     "square": -2
+    },
+    {
+     "double": 27,
+     "level": 131,
+     "frame": 113,
+     "half_square_of_x": 14802,
+     "square": -2
+    },
+    {
+     "double": 30,
+     "level": 214,
+     "frame": 181,
+     "half_square_of_x": 38733,
+     "square": -2
+    }
+   ],
+   "stays_in_the_quarter_level_and_frame_above_nought": true
+  },
+  {
+   "vector": "(0, 2, 1)",
+   "track": [
+    {
+     "double": 0,
+     "level": 2,
+     "frame": 1,
+     "half_square_of_x": 0,
+     "square": -4
+    },
+    {
+     "double": 3,
+     "level": 3,
+     "frame": 3,
+     "half_square_of_x": 7,
+     "square": -4
+    },
+    {
+     "double": 6,
+     "level": 3,
+     "frame": 3,
+     "half_square_of_x": 7,
+     "square": -4
+    },
+    {
+     "double": 9,
+     "level": 6,
+     "frame": 6,
+     "half_square_of_x": 34,
+     "square": -4
+    },
+    {
+     "double": 12,
+     "level": 9,
+     "frame": 8,
+     "half_square_of_x": 70,
+     "square": -4
+    },
+    {
+     "double": 15,
+     "level": 15,
+     "frame": 14,
+     "half_square_of_x": 208,
+     "square": -4
+    },
+    {
+     "double": 18,
+     "level": 25,
+     "frame": 20,
+     "half_square_of_x": 498,
+     "square": -4
+    },
+    {
+     "double": 21,
+     "level": 40,
+     "frame": 34,
+     "half_square_of_x": 1358,
+     "square": -4
+    },
+    {
+     "double": 24,
+     "level": 65,
+     "frame": 54,
+     "half_square_of_x": 3508,
+     "square": -4
+    },
+    {
+     "double": 27,
+     "level": 105,
+     "frame": 89,
+     "half_square_of_x": 9343,
+     "square": -4
+    },
+    {
+     "double": 30,
+     "level": 171,
+     "frame": 145,
+     "half_square_of_x": 24793,
+     "square": -4
+    }
+   ],
+   "stays_in_the_quarter_level_and_frame_above_nought": true
+  }
+ ],
+ "tenth_swaps_level_and_frame_on_inside": true,
+ "P5_counts_by_listing_agree": true,
+ "growth": {
+  "all_inside_at_product_p_over_p^4": {
+   "5": 42.63,
+   "10": 52.2,
+   "20": 58.16,
+   "40": 61.56,
+   "80": 63.21,
+   "160": 64.08
+  },
+  "textbook_limit": 64.94
+ },
+ "right_angles_note": {
+  "(0,1,1)": 242,
+  "(0,1,2)": 240,
+  "(0,1,3)": 240,
+  "(0,2,1)": 240,
+  "(0,2,2)": 242,
+  "(a root,2,1)": 242,
+  "(0,3,1)": 240,
+  "(0,3,3)": 242
+ },
+ "right_angles_by_level": {
+  "(0,1,1)": {
+   "-1": 1,
+   "0": 240,
+   "1": 1
+  },
+  "(0,1,2)": {
+   "0": 240
+  },
+  "(0,2,1)": {
+   "0": 240
+  },
+  "(a root,2,1)": {
+   "-2": 1,
+   "-1": 56,
+   "0": 128,
+   "1": 56,
+   "2": 1
+  },
+  "(0,2,2)": {
+   "-1": 1,
+   "0": 240,
+   "1": 1
+  }
+ },
+ "same_square_minus_12_three_vectors": {
+  "(0,1,6)": {
+   "pairs_of_roots": {
+    "0+1": 240
+   },
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 240,
+   "roots_pairing_plus_two": 240
+  },
+  "(0,2,3)": {
+   "pairs_of_roots": {
+    "0+2": 240
+   },
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 1,
+   "roots_pairing_plus_two": 240
+  },
+  "(0,3,2)": {
+   "pairs_of_roots": {
+    "0+3": 240
+   },
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 1,
+   "roots_pairing_plus_two": 240
+  },
+  "(0,6,1)": {
+   "pairs_of_roots": {
+    "0+6": 240
+   },
+   "roots_at_right_angles": 240,
+   "roots_pairing_plus_one": 240,
+   "roots_pairing_plus_two": 240
+  }
+ },
+ "inside_kept_by_F_at_level_two": {
+  "E8_parts_of_half_square_up_to_5": 33,
+  "by_half_square": {
+   "1": 1,
+   "2": 6,
+   "3": 12,
+   "4": 8,
+   "5": 6
+  },
+  "examples": [
+   {
+    "E8_part": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -3,
+     -2
+    ],
+    "half_square": 1,
+    "level": 2,
+    "frame": 1,
+    "square": -2,
+    "labels": {
+     "charge": "0",
+     "colour": [
+      0,
+      0
+     ],
+     "weak": "0",
+     "hypercharge": "0",
+     "copy": [
+      -4,
+      -3,
+      -2
+     ],
+     "hub": -6
+    },
+    "kept_by_G_too": false
+   },
+   {
+    "E8_part": [
+     -4,
+     -5,
+     -7,
+     -10,
+     -8,
+     -6,
+     -4,
+     -2
+    ],
+    "half_square": 2,
+    "level": 2,
+    "frame": 2,
+    "square": -4,
+    "labels": {
+     "charge": "1/3",
+     "colour": [
+      -1,
+      0
+     ],
+     "weak": "0",
+     "hypercharge": "1/3",
+     "copy": [
+      -6,
+      -4,
+      -2
+     ],
+     "hub": -10
+    },
+    "kept_by_G_too": false
+   },
+   {
+    "E8_part": [
+     -2,
+     -4,
+     -5,
+     -8,
+     -7,
+     -6,
+     -4,
+     -2
+    ],
+    "half_square": 2,
+    "level": 2,
+    "frame": 2,
+    "square": -4,
+    "labels": {
+     "charge": "-1/3",
+     "colour": [
+      1,
+      0
+     ],
+     "weak": "0",
+     "hypercharge": "-1/3",
+     "copy": [
+      -6,
+      -4,
+      -2
+     ],
+     "hub": -8
+    },
+    "kept_by_G_too": false
+   }
+  ]
+ },
+ "closing_mirror_keeps_minus_top_root_2_1": true,
+ "closing_mirror_moves_0_2_1": true,
+ "inside_kept_by_G": {
+  "(0,1,1)_by_G_nine": true,
+  "(0,1,1)_by_G_with_tenth": true,
+  "(0,1,1)_by_F": false,
+  "(0,2,3)_by_G_nine": true,
+  "(0,2,3)_by_G_with_tenth": false
+ },
+ "overflow": [],
+ "overflow_count": 0,
+ "tables": [
+  {
+   "id": "by_kind",
+   "title": "Each kind of stack root, standing at frame 3, added to the nought place and to the 240 places of roots",
+   "says": "For every kind the 241 sums fall into the same squares in the same numbers: the square does not see the kind.",
+   "columns": [
+    "kind of the stack root",
+    "roots a frame",
+    "labels of the first of the kind",
+    "sums of square -2",
+    "square -4",
+    "square -6",
+    "square 0 (light line)",
+    "square 2 (a root)"
+   ],
+   "rows": [
+    [
+     "colour's six",
+     6,
+     "charge 0, colour (-2,1), weak 0, hypercharge 0, copy (0,0,0)",
+     127,
+     56,
+     1,
+     56,
+     1
+    ],
+    [
+     "the weak pair",
+     2,
+     "charge -1, colour (0,0), weak -1, hypercharge 0, copy (0,0,0)",
+     127,
+     56,
+     1,
+     56,
+     1
+    ],
+    [
+     "leptoquark-shaped twelve (slab 4)",
+     12,
+     "charge 1/3, colour (-1,0), weak -1/2, hypercharge 5/6, copy (0,0,0)",
+     127,
+     56,
+     1,
+     56,
+     1
+    ],
+    [
+     "matter-like twenty (slab 5)",
+     20,
+     "charge 2/3, colour (0,-1), weak 0, hypercharge 2/3, copy (0,0,0)",
+     127,
+     56,
+     1,
+     56,
+     1
+    ],
+    [
+     "the three copies",
+     48,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (1,0,0)",
+     127,
+     56,
+     1,
+     56,
+     1
+    ],
+    [
+     "the fourth copy",
+     16,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (-3,-2,-1)",
+     127,
+     56,
+     1,
+     56,
+     1
+    ],
+    [
+     "mirrors of the three copies",
+     48,
+     "charge 0, colour (0,0), weak -1/2, hypercharge 1/2, copy (-1,0,0)",
+     127,
+     56,
+     1,
+     56,
+     1
+    ],
+    [
+     "mirror of the fourth copy",
+     16,
+     "charge 0, colour (0,0), weak -1/2, hypercharge 1/2, copy (3,2,1)",
+     127,
+     56,
+     1,
+     56,
+     1
+    ],
+    [
+     "Higgs-shaped",
+     24,
+     "charge -1, colour (0,0), weak -1/2, hypercharge -1/2, copy (-2,-1,0)",
+     127,
+     56,
+     1,
+     56,
+     1
+    ],
+    [
+     "triplets of the tens",
+     36,
+     "charge 1/3, colour (-1,0), weak 0, hypercharge 1/3, copy (-2,-1,0)",
+     127,
+     56,
+     1,
+     56,
+     1
+    ],
+    [
+     "carriers between copies",
+     12,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (0,-1,0)",
+     127,
+     56,
+     1,
+     56,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "named_sums",
+   "title": "A named stack root at frame k plus a named place: the sum",
+   "says": "The labels of the sum are the labels of the two added; the square is 4 plus twice the pairing of the two E8 parts less 2k, whatever the names.",
+   "columns": [
+    "stack root",
+    "place",
+    "pairing",
+    "half-square of the sum's E8 part",
+    "labels of the sum",
+    "least frame k of the stack root for the sum to be inside",
+    "square at frame k"
+   ],
+   "rows": [
+    [
+     "up quark, first colour, copy 1",
+     "the nought place",
+     0,
+     1,
+     "charge 2/3, colour (1,0), weak 1/2, hypercharge 1/6, copy (1,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "up quark, first colour, copy 1",
+     "the place of its opposite",
+     -2,
+     0,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (0,0,0)",
+     1,
+     "0 - 2k"
+    ],
+    [
+     "up quark, first colour, copy 1",
+     "its own place",
+     2,
+     4,
+     "charge 4/3, colour (2,0), weak 1, hypercharge 1/3, copy (2,0,0)",
+     5,
+     "8 - 2k"
+    ],
+    [
+     "up quark, first colour, copy 1",
+     "the place of the up quark, second colour, copy 1",
+     1,
+     3,
+     "charge 4/3, colour (0,1), weak 1, hypercharge 1/3, copy (2,0,0)",
+     4,
+     "6 - 2k"
+    ],
+    [
+     "up quark, first colour, copy 1",
+     "the place of the electron, copy 1",
+     0,
+     2,
+     "charge -1/3, colour (1,0), weak 0, hypercharge -1/3, copy (2,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "up quark, first colour, copy 1",
+     "the place of the electron's conjugate, copy 1",
+     1,
+     3,
+     "charge 5/3, colour (1,0), weak 1/2, hypercharge 7/6, copy (2,0,0)",
+     4,
+     "6 - 2k"
+    ],
+    [
+     "down quark, first colour, copy 1",
+     "the nought place",
+     0,
+     1,
+     "charge -1/3, colour (1,0), weak -1/2, hypercharge 1/6, copy (1,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "down quark, first colour, copy 1",
+     "the place of its opposite",
+     -2,
+     0,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (0,0,0)",
+     1,
+     "0 - 2k"
+    ],
+    [
+     "down quark, first colour, copy 1",
+     "its own place",
+     2,
+     4,
+     "charge -2/3, colour (2,0), weak -1, hypercharge 1/3, copy (2,0,0)",
+     5,
+     "8 - 2k"
+    ],
+    [
+     "down quark, first colour, copy 1",
+     "the place of the up quark, second colour, copy 1",
+     0,
+     2,
+     "charge 1/3, colour (0,1), weak 0, hypercharge 1/3, copy (2,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "down quark, first colour, copy 1",
+     "the place of the electron, copy 1",
+     1,
+     3,
+     "charge -4/3, colour (1,0), weak -1, hypercharge -1/3, copy (2,0,0)",
+     4,
+     "6 - 2k"
+    ],
+    [
+     "down quark, first colour, copy 1",
+     "the place of the electron's conjugate, copy 1",
+     1,
+     3,
+     "charge 2/3, colour (1,0), weak -1/2, hypercharge 7/6, copy (2,0,0)",
+     4,
+     "6 - 2k"
+    ],
+    [
+     "electron, copy 1",
+     "the nought place",
+     0,
+     1,
+     "charge -1, colour (0,0), weak -1/2, hypercharge -1/2, copy (1,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "electron, copy 1",
+     "the place of its opposite",
+     -2,
+     0,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (0,0,0)",
+     1,
+     "0 - 2k"
+    ],
+    [
+     "electron, copy 1",
+     "its own place",
+     2,
+     4,
+     "charge -2, colour (0,0), weak -1, hypercharge -1, copy (2,0,0)",
+     5,
+     "8 - 2k"
+    ],
+    [
+     "electron, copy 1",
+     "the place of the up quark, second colour, copy 1",
+     0,
+     2,
+     "charge -1/3, colour (-1,1), weak 0, hypercharge -1/3, copy (2,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "electron, copy 1",
+     "the place of the electron, copy 1",
+     2,
+     4,
+     "charge -2, colour (0,0), weak -1, hypercharge -1, copy (2,0,0)",
+     5,
+     "8 - 2k"
+    ],
+    [
+     "electron, copy 1",
+     "the place of the electron's conjugate, copy 1",
+     0,
+     2,
+     "charge 0, colour (0,0), weak -1/2, hypercharge 1/2, copy (2,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "neutrino, copy 1",
+     "the nought place",
+     0,
+     1,
+     "charge 0, colour (0,0), weak 1/2, hypercharge -1/2, copy (1,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "neutrino, copy 1",
+     "the place of its opposite",
+     -2,
+     0,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (0,0,0)",
+     1,
+     "0 - 2k"
+    ],
+    [
+     "neutrino, copy 1",
+     "its own place",
+     2,
+     4,
+     "charge 0, colour (0,0), weak 1, hypercharge -1, copy (2,0,0)",
+     5,
+     "8 - 2k"
+    ],
+    [
+     "neutrino, copy 1",
+     "the place of the up quark, second colour, copy 1",
+     1,
+     3,
+     "charge 2/3, colour (-1,1), weak 1, hypercharge -1/3, copy (2,0,0)",
+     4,
+     "6 - 2k"
+    ],
+    [
+     "neutrino, copy 1",
+     "the place of the electron, copy 1",
+     1,
+     3,
+     "charge -1, colour (0,0), weak 0, hypercharge -1, copy (2,0,0)",
+     4,
+     "6 - 2k"
+    ],
+    [
+     "neutrino, copy 1",
+     "the place of the electron's conjugate, copy 1",
+     0,
+     2,
+     "charge 1, colour (0,0), weak 1/2, hypercharge 1/2, copy (2,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "electron's conjugate, copy 1",
+     "the nought place",
+     0,
+     1,
+     "charge 1, colour (0,0), weak 0, hypercharge 1, copy (1,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "electron's conjugate, copy 1",
+     "the place of its opposite",
+     -2,
+     0,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (0,0,0)",
+     1,
+     "0 - 2k"
+    ],
+    [
+     "electron's conjugate, copy 1",
+     "its own place",
+     2,
+     4,
+     "charge 2, colour (0,0), weak 0, hypercharge 2, copy (2,0,0)",
+     5,
+     "8 - 2k"
+    ],
+    [
+     "electron's conjugate, copy 1",
+     "the place of the up quark, second colour, copy 1",
+     1,
+     3,
+     "charge 5/3, colour (-1,1), weak 1/2, hypercharge 7/6, copy (2,0,0)",
+     4,
+     "6 - 2k"
+    ],
+    [
+     "electron's conjugate, copy 1",
+     "the place of the electron, copy 1",
+     0,
+     2,
+     "charge 0, colour (0,0), weak -1/2, hypercharge 1/2, copy (2,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "electron's conjugate, copy 1",
+     "the place of the electron's conjugate, copy 1",
+     2,
+     4,
+     "charge 2, colour (0,0), weak 0, hypercharge 2, copy (2,0,0)",
+     5,
+     "8 - 2k"
+    ],
+    [
+     "neutrino's conjugate, copy 1 (node 6)",
+     "the nought place",
+     0,
+     1,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (1,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "neutrino's conjugate, copy 1 (node 6)",
+     "the place of its opposite",
+     -2,
+     0,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (0,0,0)",
+     1,
+     "0 - 2k"
+    ],
+    [
+     "neutrino's conjugate, copy 1 (node 6)",
+     "its own place",
+     2,
+     4,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (2,0,0)",
+     5,
+     "8 - 2k"
+    ],
+    [
+     "neutrino's conjugate, copy 1 (node 6)",
+     "the place of the up quark, second colour, copy 1",
+     1,
+     3,
+     "charge 2/3, colour (-1,1), weak 1/2, hypercharge 1/6, copy (2,0,0)",
+     4,
+     "6 - 2k"
+    ],
+    [
+     "neutrino's conjugate, copy 1 (node 6)",
+     "the place of the electron, copy 1",
+     0,
+     2,
+     "charge -1, colour (0,0), weak -1/2, hypercharge -1/2, copy (2,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "neutrino's conjugate, copy 1 (node 6)",
+     "the place of the electron's conjugate, copy 1",
+     1,
+     3,
+     "charge 1, colour (0,0), weak 0, hypercharge 1, copy (2,0,0)",
+     4,
+     "6 - 2k"
+    ],
+    [
+     "a colour carrier (node 1)",
+     "the nought place",
+     0,
+     1,
+     "charge 0, colour (2,-1), weak 0, hypercharge 0, copy (0,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "a colour carrier (node 1)",
+     "the place of its opposite",
+     -2,
+     0,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (0,0,0)",
+     1,
+     "0 - 2k"
+    ],
+    [
+     "a colour carrier (node 1)",
+     "its own place",
+     2,
+     4,
+     "charge 0, colour (4,-2), weak 0, hypercharge 0, copy (0,0,0)",
+     5,
+     "8 - 2k"
+    ],
+    [
+     "a colour carrier (node 1)",
+     "the place of the up quark, second colour, copy 1",
+     -1,
+     1,
+     "charge 2/3, colour (1,0), weak 1/2, hypercharge 1/6, copy (1,0,0)",
+     2,
+     "2 - 2k"
+    ],
+    [
+     "a colour carrier (node 1)",
+     "the place of the electron, copy 1",
+     0,
+     2,
+     "charge -1, colour (2,-1), weak -1/2, hypercharge -1/2, copy (1,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "a colour carrier (node 1)",
+     "the place of the electron's conjugate, copy 1",
+     0,
+     2,
+     "charge 1, colour (2,-1), weak 0, hypercharge 1, copy (1,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "the weak carrier (node 2)",
+     "the nought place",
+     0,
+     1,
+     "charge 1, colour (0,0), weak 1, hypercharge 0, copy (0,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "the weak carrier (node 2)",
+     "the place of its opposite",
+     -2,
+     0,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (0,0,0)",
+     1,
+     "0 - 2k"
+    ],
+    [
+     "the weak carrier (node 2)",
+     "its own place",
+     2,
+     4,
+     "charge 2, colour (0,0), weak 2, hypercharge 0, copy (0,0,0)",
+     5,
+     "8 - 2k"
+    ],
+    [
+     "the weak carrier (node 2)",
+     "the place of the up quark, second colour, copy 1",
+     1,
+     3,
+     "charge 5/3, colour (-1,1), weak 3/2, hypercharge 1/6, copy (1,0,0)",
+     4,
+     "6 - 2k"
+    ],
+    [
+     "the weak carrier (node 2)",
+     "the place of the electron, copy 1",
+     -1,
+     1,
+     "charge 0, colour (0,0), weak 1/2, hypercharge -1/2, copy (1,0,0)",
+     2,
+     "2 - 2k"
+    ],
+    [
+     "the weak carrier (node 2)",
+     "the place of the electron's conjugate, copy 1",
+     0,
+     2,
+     "charge 2, colour (0,0), weak 1, hypercharge 1, copy (1,0,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "a Higgs-shaped root",
+     "the nought place",
+     0,
+     1,
+     "charge -1, colour (0,0), weak -1/2, hypercharge -1/2, copy (-2,-1,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "a Higgs-shaped root",
+     "the place of its opposite",
+     -2,
+     0,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (0,0,0)",
+     1,
+     "0 - 2k"
+    ],
+    [
+     "a Higgs-shaped root",
+     "its own place",
+     2,
+     4,
+     "charge -2, colour (0,0), weak -1, hypercharge -1, copy (-4,-2,0)",
+     5,
+     "8 - 2k"
+    ],
+    [
+     "a Higgs-shaped root",
+     "the place of the up quark, second colour, copy 1",
+     -1,
+     1,
+     "charge -1/3, colour (-1,1), weak 0, hypercharge -1/3, copy (-1,-1,0)",
+     2,
+     "2 - 2k"
+    ],
+    [
+     "a Higgs-shaped root",
+     "the place of the electron, copy 1",
+     0,
+     2,
+     "charge -2, colour (0,0), weak -1, hypercharge -1, copy (-1,-1,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "a Higgs-shaped root",
+     "the place of the electron's conjugate, copy 1",
+     -1,
+     1,
+     "charge 0, colour (0,0), weak -1/2, hypercharge 1/2, copy (-1,-1,0)",
+     2,
+     "2 - 2k"
+    ],
+    [
+     "a carrier between copies (node 7)",
+     "the nought place",
+     0,
+     1,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (0,1,0)",
+     3,
+     "4 - 2k"
+    ],
+    [
+     "a carrier between copies (node 7)",
+     "the place of its opposite",
+     -2,
+     0,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (0,0,0)",
+     1,
+     "0 - 2k"
+    ],
+    [
+     "a carrier between copies (node 7)",
+     "its own place",
+     2,
+     4,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (0,2,0)",
+     5,
+     "8 - 2k"
+    ],
+    [
+     "a carrier between copies (node 7)",
+     "the place of the up quark, second colour, copy 1",
+     -1,
+     1,
+     "charge 2/3, colour (-1,1), weak 1/2, hypercharge 1/6, copy (1,1,0)",
+     2,
+     "2 - 2k"
+    ],
+    [
+     "a carrier between copies (node 7)",
+     "the place of the electron, copy 1",
+     -1,
+     1,
+     "charge -1, colour (0,0), weak -1/2, hypercharge -1/2, copy (1,1,0)",
+     2,
+     "2 - 2k"
+    ],
+    [
+     "a carrier between copies (node 7)",
+     "the place of the electron's conjugate, copy 1",
+     -1,
+     1,
+     "charge 1, colour (0,0), weak 0, hypercharge 1, copy (1,1,0)",
+     2,
+     "2 - 2k"
+    ]
+   ]
+  },
+  {
+   "id": "labels_by_half_square",
+   "title": "The labels carried by E8 parts of each half-square h",
+   "says": "At level one the inside vector of square -2m with such an E8 part sits at frame h + m, the light-line vector at frame h, the root (the place) at frame h - 1.",
+   "columns": [
+    "half-square h",
+    "vectors",
+    "greatest charge",
+    "colourless",
+    "greatest charge among the colourless",
+    "with no colour, weak or hypercharge",
+    "with no charge",
+    "with no label at all"
+   ],
+   "rows": [
+    [
+     0,
+     1,
+     "0",
+     1,
+     "0",
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     240,
+     "4/3",
+     72,
+     "1",
+     20,
+     46,
+     0
+    ],
+    [
+     2,
+     2160,
+     "2",
+     270,
+     "2",
+     30,
+     330,
+     0
+    ],
+    [
+     3,
+     6720,
+     "8/3",
+     720,
+     "2",
+     60,
+     786,
+     0
+    ],
+    [
+     4,
+     17520,
+     "3",
+     936,
+     "3",
+     60,
+     1886,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "light_cells",
+   "title": "Light-line vectors at each level and frame",
+   "says": "The count is E8's count at half-square level times frame; only on the two edges (level nought or frame nought) is there a light-line vector with no label, and there it is the only one.",
+   "columns": [
+    "level",
+    "frame",
+    "light-line vectors",
+    "of them with no colour, weak or hypercharge",
+    "with no label at all"
+   ],
+   "rows": [
+    [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     3,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     240,
+     20,
+     0
+    ],
+    [
+     1,
+     2,
+     2160,
+     30,
+     0
+    ],
+    [
+     1,
+     3,
+     6720,
+     60,
+     0
+    ],
+    [
+     2,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     1,
+     2160,
+     30,
+     0
+    ],
+    [
+     2,
+     2,
+     17520,
+     60,
+     0
+    ],
+    [
+     2,
+     3,
+     60480,
+     40,
+     0
+    ],
+    [
+     3,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     3,
+     1,
+     6720,
+     60,
+     0
+    ],
+    [
+     3,
+     2,
+     60480,
+     40,
+     0
+    ],
+    [
+     3,
+     3,
+     181680,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "thing_and_opposite",
+   "title": "A thing and its opposite, added (a root of E8 with E8 part a sits only where level times frame is nought)",
+   "says": "The sum has no E8 part and no label: on the stack it is a pure frame step; with one of the two lifted off the stack it is a pure level step, or it is inside.",
+   "columns": [
+    "the two",
+    "sum",
+    "square",
+    "kind"
+   ],
+   "rows": [
+    [
+     "(a, 0, 0) + (-a, 0, 1)",
+     "(0, 0, 1)",
+     0,
+     "light line"
+    ],
+    [
+     "(a, 0, 2) + (-a, 0, -5)",
+     "(0, 0, -3)",
+     0,
+     "light line"
+    ],
+    [
+     "(a, 1, 0) + (-a, 0, 0)",
+     "(0, 1, 0)",
+     0,
+     "light line"
+    ],
+    [
+     "(a, 1, 0) + (-a, 0, 1)",
+     "(0, 1, 1)",
+     -2,
+     "inside"
+    ],
+    [
+     "(a, 1, 0) + (-a, 0, 3)",
+     "(0, 1, 3)",
+     -6,
+     "inside"
+    ],
+    [
+     "(a, 1, 0) + (-a, 1, 0)",
+     "(0, 2, 0)",
+     0,
+     "light line"
+    ],
+    [
+     "(a, 2, 0) + (-a, 0, 1)",
+     "(0, 2, 1)",
+     -4,
+     "inside"
+    ],
+    [
+     "(a, 2, 0) + (-a, 1, 0)",
+     "(0, 3, 0)",
+     0,
+     "light line"
+    ],
+    [
+     "(a, 0, 1) + (-a, 0, 1)",
+     "(0, 0, 2)",
+     0,
+     "light line"
+    ],
+    [
+     "(a, 3, 0) + (-a, 0, 2)",
+     "(0, 3, 2)",
+     -12,
+     "inside"
+    ]
+   ]
+  },
+  {
+   "id": "fixed_by_moves",
+   "title": "What each move leaves where it is",
+   "says": "A move keeps some inside vector exactly when the space it keeps holds the minus direction.",
+   "columns": [
+    "move",
+    "directions kept",
+    "of them minus",
+    "keeps some inside vector",
+    "example (E8 part; level; frame; square)"
+   ],
+   "rows": [
+    [
+     "mirror of node 1",
+     9,
+     1,
+     "yes",
+     "(0, 1, 1) and every (0, L, n)"
+    ],
+    [
+     "mirror of node 2",
+     9,
+     1,
+     "yes",
+     "(0, 1, 1) and every (0, L, n)"
+    ],
+    [
+     "mirror of node 3",
+     9,
+     1,
+     "yes",
+     "(0, 1, 1) and every (0, L, n)"
+    ],
+    [
+     "mirror of node 4",
+     9,
+     1,
+     "yes",
+     "(0, 1, 1) and every (0, L, n)"
+    ],
+    [
+     "mirror of node 5",
+     9,
+     1,
+     "yes",
+     "(0, 1, 1) and every (0, L, n)"
+    ],
+    [
+     "mirror of node 6",
+     9,
+     1,
+     "yes",
+     "(0, 1, 1) and every (0, L, n)"
+    ],
+    [
+     "mirror of node 7",
+     9,
+     1,
+     "yes",
+     "(0, 1, 1) and every (0, L, n)"
+    ],
+    [
+     "mirror of node 8",
+     9,
+     1,
+     "yes",
+     "(0, 1, 1) and every (0, L, n)"
+    ],
+    [
+     "mirror of the closing node",
+     9,
+     1,
+     "yes",
+     "(minus the top root, 2, 1): every (x, L, n) with x paired with the top root = minus L"
+    ],
+    [
+     "the tenth mirror",
+     9,
+     1,
+     "yes",
+     "(0, 1, 1) and every (x, L, L)"
+    ],
+    [
+     "half-step F",
+     5,
+     1,
+     "yes",
+     "(minus the top root, 2, 1), square -2; nothing of an odd level is kept"
+    ],
+    [
+     "half-step G (nine)",
+     6,
+     1,
+     "yes",
+     "(0, 1, 1), square -2; none of level one is kept by F"
+    ],
+    [
+     "double half-step (nine)",
+     1,
+     0,
+     "no",
+     ""
+    ],
+    [
+     "a day (nine)",
+     8,
+     0,
+     "no",
+     ""
+    ],
+    [
+     "half-step G with the tenth",
+     5,
+     1,
+     "yes",
+     "(0, 1, 1), square -2; none of level one is kept by F"
+    ],
+    [
+     "double half-step, all ten",
+     0,
+     0,
+     "no",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "node_alone",
+   "title": "The ten vectors each seen by one node alone (pairing minus one with that node, nought with the other nine)",
+   "says": "Each is kept by nine of the ten mirrors. One is on the light line (the frame step); nine are inside.",
+   "columns": [
+    "node",
+    "level",
+    "frame",
+    "half-square of the E8 part",
+    "square",
+    "kind"
+   ],
+   "rows": [
+    [
+     1,
+     2,
+     2,
+     2,
+     -4,
+     "inside"
+    ],
+    [
+     2,
+     3,
+     3,
+     4,
+     -10,
+     "inside"
+    ],
+    [
+     3,
+     4,
+     4,
+     7,
+     -18,
+     "inside"
+    ],
+    [
+     4,
+     6,
+     6,
+     15,
+     -42,
+     "inside"
+    ],
+    [
+     5,
+     5,
+     5,
+     10,
+     -30,
+     "inside"
+    ],
+    [
+     6,
+     4,
+     4,
+     6,
+     -20,
+     "inside"
+    ],
+    [
+     7,
+     3,
+     3,
+     3,
+     -12,
+     "inside"
+    ],
+    [
+     8,
+     2,
+     2,
+     1,
+     -6,
+     "inside"
+    ],
+    [
+     "closing",
+     1,
+     1,
+     0,
+     -2,
+     "inside"
+    ],
+    [
+     "tenth",
+     0,
+     1,
+     0,
+     0,
+     "light line"
+    ]
+   ]
+  },
+  {
+   "id": "counts",
+   "title": "Inside vectors of each square at levels one and two",
+   "says": "The count at square -2m is E8's count at half-square (level times frame less m); each column is the same list, started later.",
+   "columns": [
+    "level",
+    "frame",
+    "square -2",
+    "-4",
+    "-6",
+    "-8",
+    "-10",
+    "-12",
+    "-14",
+    "-16",
+    "all inside vectors here"
+   ],
+   "rows": [
+    [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     2,
+     240,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     241
+    ],
+    [
+     1,
+     3,
+     2160,
+     240,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2401
+    ],
+    [
+     1,
+     4,
+     6720,
+     2160,
+     240,
+     1,
+     0,
+     0,
+     0,
+     0,
+     9121
+    ],
+    [
+     1,
+     5,
+     17520,
+     6720,
+     2160,
+     240,
+     1,
+     0,
+     0,
+     0,
+     26641
+    ],
+    [
+     1,
+     6,
+     30240,
+     17520,
+     6720,
+     2160,
+     240,
+     1,
+     0,
+     0,
+     56881
+    ],
+    [
+     2,
+     1,
+     240,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     241
+    ],
+    [
+     2,
+     2,
+     6720,
+     2160,
+     240,
+     1,
+     0,
+     0,
+     0,
+     0,
+     9121
+    ],
+    [
+     2,
+     3,
+     30240,
+     17520,
+     6720,
+     2160,
+     240,
+     1,
+     0,
+     0,
+     56881
+    ],
+    [
+     2,
+     4,
+     82560,
+     60480,
+     30240,
+     17520,
+     6720,
+     2160,
+     240,
+     1,
+     199921
+    ],
+    [
+     2,
+     5,
+     181680,
+     140400,
+     82560,
+     60480,
+     30240,
+     17520,
+     6720,
+     2160,
+     522001
+    ],
+    [
+     2,
+     6,
+     319680,
+     272160,
+     181680,
+     140400,
+     82560,
+     60480,
+     30240,
+     17520,
+     1113841
+    ]
+   ]
+  },
+  {
+   "id": "inside_small",
+   "title": "The smallest inside vectors, one row for each kind met",
+   "says": "Each row: where it sits, its square, the pairs of roots that add to it by the levels of the two, and the roots at right angles to it.",
+   "columns": [
+    "level",
+    "frame",
+    "half-square of the E8 part",
+    "E8 parts of that half-square",
+    "square",
+    "whole multiple of a smaller vector",
+    "pairs of roots, by the two levels",
+    "pairs in all",
+    "roots at right angles",
+    "roots pairing to plus one"
+   ],
+   "rows": [
+    [
+     1,
+     1,
+     0,
+     1,
+     -2,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     242,
+     480
+    ],
+    [
+     1,
+     2,
+     0,
+     1,
+     -4,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     240,
+     241
+    ],
+    [
+     1,
+     2,
+     1,
+     240,
+     -2,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     242,
+     480
+    ],
+    [
+     1,
+     3,
+     0,
+     1,
+     -6,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     240,
+     240
+    ],
+    [
+     1,
+     3,
+     1,
+     240,
+     -4,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     240,
+     241
+    ],
+    [
+     1,
+     3,
+     2,
+     2160,
+     -2,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     242,
+     480
+    ],
+    [
+     1,
+     4,
+     0,
+     1,
+     -8,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     240,
+     240
+    ],
+    [
+     1,
+     4,
+     1,
+     240,
+     -6,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     240,
+     240
+    ],
+    [
+     1,
+     4,
+     2,
+     2160,
+     -4,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     240,
+     241
+    ],
+    [
+     1,
+     4,
+     3,
+     6720,
+     -2,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     242,
+     480
+    ],
+    [
+     1,
+     5,
+     0,
+     1,
+     -10,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     240,
+     240
+    ],
+    [
+     1,
+     5,
+     1,
+     240,
+     -8,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     240,
+     240
+    ],
+    [
+     1,
+     5,
+     2,
+     2160,
+     -6,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     240,
+     240
+    ],
+    [
+     1,
+     5,
+     3,
+     6720,
+     -4,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     240,
+     241
+    ],
+    [
+     1,
+     5,
+     4,
+     17520,
+     -2,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     242,
+     null
+    ],
+    [
+     1,
+     6,
+     0,
+     1,
+     -12,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     240,
+     240
+    ],
+    [
+     1,
+     6,
+     1,
+     240,
+     -10,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     240,
+     240
+    ],
+    [
+     1,
+     6,
+     2,
+     2160,
+     -8,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     240,
+     240
+    ],
+    [
+     1,
+     6,
+     3,
+     6720,
+     -6,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     240,
+     240
+    ],
+    [
+     1,
+     6,
+     4,
+     17520,
+     -4,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     240,
+     241
+    ],
+    [
+     1,
+     6,
+     5,
+     30240,
+     -2,
+     1,
+     {
+      "0+1": 240
+     },
+     240,
+     242,
+     null
+    ],
+    [
+     2,
+     1,
+     0,
+     1,
+     -4,
+     1,
+     {
+      "0+2": 240
+     },
+     240,
+     240,
+     241
+    ],
+    [
+     2,
+     1,
+     1,
+     240,
+     -2,
+     1,
+     {
+      "-1+3": 2,
+      "0+2": 112,
+      "1+1": 126
+     },
+     240,
+     242,
+     480
+    ],
+    [
+     2,
+     2,
+     0,
+     1,
+     -8,
+     2,
+     {
+      "0+2": 240,
+      "1+1": 1080
+     },
+     1320,
+     242,
+     0
+    ],
+    [
+     2,
+     2,
+     1,
+     240,
+     -6,
+     1,
+     {
+      "0+2": 112,
+      "1+1": 344
+     },
+     456,
+     132,
+     168
+    ],
+    [
+     2,
+     2,
+     2,
+     2160,
+     -4,
+     1,
+     {
+      "0+2": 112,
+      "1+1": 224
+     },
+     336,
+     144,
+     256
+    ],
+    [
+     2,
+     2,
+     3,
+     6720,
+     -2,
+     1,
+     {
+      "-1+3": 2,
+      "0+2": 112,
+      "1+1": 126
+     },
+     240,
+     242,
+     480
+    ],
+    [
+     2,
+     3,
+     0,
+     1,
+     -12,
+     1,
+     {
+      "0+2": 240
+     },
+     240,
+     240,
+     1
+    ],
+    [
+     2,
+     3,
+     1,
+     240,
+     -10,
+     1,
+     {
+      "0+2": 112,
+      "1+1": 757
+     },
+     869,
+     128,
+     114
+    ],
+    [
+     2,
+     3,
+     2,
+     2160,
+     -8,
+     1,
+     {
+      "0+2": 112,
+      "1+1": 512
+     },
+     624,
+     112,
+     144
+    ],
+    [
+     2,
+     3,
+     3,
+     6720,
+     -6,
+     1,
+     {
+      "0+2": 112,
+      "1+1": 344
+     },
+     456,
+     132,
+     168
+    ],
+    [
+     2,
+     3,
+     4,
+     17520,
+     -4,
+     1,
+     {
+      "0+2": 240
+     },
+     240,
+     240,
+     241
+    ],
+    [
+     2,
+     3,
+     4,
+     17520,
+     -4,
+     1,
+     {
+      "0+2": 112,
+      "1+1": 224
+     },
+     336,
+     144,
+     256
+    ],
+    [
+     2,
+     3,
+     5,
+     30240,
+     -2,
+     1,
+     {
+      "-1+3": 2,
+      "0+2": 112,
+      "1+1": 126
+     },
+     240,
+     242,
+     null
+    ],
+    [
+     3,
+     1,
+     0,
+     1,
+     -6,
+     1,
+     {
+      "0+3": 240
+     },
+     240,
+     240,
+     240
+    ],
+    [
+     3,
+     1,
+     1,
+     240,
+     -4,
+     1,
+     {
+      "-1+4": 1,
+      "0+3": 57,
+      "1+2": 182
+     },
+     240,
+     240,
+     241
+    ],
+    [
+     3,
+     1,
+     2,
+     2160,
+     -2,
+     1,
+     {
+      "-1+4": 14,
+      "0+3": 78,
+      "1+2": 148
+     },
+     240,
+     242,
+     480
+    ],
+    [
+     3,
+     2,
+     0,
+     1,
+     -12,
+     1,
+     {
+      "0+3": 240
+     },
+     240,
+     240,
+     1
+    ],
+    [
+     3,
+     2,
+     1,
+     240,
+     -10,
+     1,
+     {
+      "0+3": 57,
+      "1+2": 812
+     },
+     869,
+     128,
+     114
+    ],
+    [
+     3,
+     2,
+     2,
+     2160,
+     -8,
+     1,
+     {
+      "0+3": 78,
+      "1+2": 546
+     },
+     624,
+     112,
+     144
+    ],
+    [
+     3,
+     2,
+     3,
+     6720,
+     -6,
+     1,
+     {
+      "0+3": 78,
+      "1+2": 378
+     },
+     456,
+     132,
+     168
+    ],
+    [
+     3,
+     2,
+     4,
+     17520,
+     -4,
+     1,
+     {
+      "-1+4": 1,
+      "0+3": 57,
+      "1+2": 182
+     },
+     240,
+     240,
+     241
+    ],
+    [
+     3,
+     2,
+     4,
+     17520,
+     -4,
+     1,
+     {
+      "0+3": 84,
+      "1+2": 252
+     },
+     336,
+     144,
+     256
+    ],
+    [
+     3,
+     2,
+     5,
+     30240,
+     -2,
+     1,
+     {
+      "-1+4": 14,
+      "0+3": 78,
+      "1+2": 148
+     },
+     240,
+     242,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "kinds_by_square",
+   "title": "Kinds of inside vector of one square, told apart by two counts that all ten mirrors keep",
+   "says": "One square can hold several kinds; the kind with a whole frame of 240 at right angles occurs at every square.",
+   "columns": [
+    "square",
+    "pairs of roots adding to it",
+    "roots at right angles",
+    "whole multiple"
+   ],
+   "rows": [
+    [
+     -2,
+     240,
+     242,
+     1
+    ],
+    [
+     -4,
+     240,
+     240,
+     1
+    ],
+    [
+     -4,
+     336,
+     144,
+     1
+    ],
+    [
+     -6,
+     240,
+     240,
+     1
+    ],
+    [
+     -6,
+     456,
+     132,
+     1
+    ],
+    [
+     -8,
+     240,
+     240,
+     1
+    ],
+    [
+     -8,
+     624,
+     112,
+     1
+    ],
+    [
+     -8,
+     1320,
+     242,
+     2
+    ],
+    [
+     -10,
+     240,
+     240,
+     1
+    ],
+    [
+     -10,
+     869,
+     128,
+     1
+    ],
+    [
+     -12,
+     240,
+     240,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "three_places",
+   "title": "Level-three inside vectors as three places",
+   "says": "Finite, because all three levels are above nought; with a stack root among the three the ways are endless.",
+   "columns": [
+    "vector",
+    "square",
+    "ordered triples of places, by the three frames",
+    "ordered triples in all"
+   ],
+   "rows": [
+    [
+     "(0, 3, 1)",
+     -6,
+     {
+      "-1,1,1": 6480,
+      "0,0,1": 90720
+     },
+     97200
+    ],
+    [
+     "(a root, 3, 1)",
+     -4,
+     {
+      "-1,0,2": 336,
+      "-1,1,1": 1728,
+      "0,0,1": 49896
+     },
+     51960
+    ],
+    [
+     "(a square-4 vector, 3, 1)",
+     -2,
+     {
+      "-1,0,2": 504,
+      "-1,1,1": 840,
+      "0,0,1": 25962
+     },
+     27306
+    ],
+    [
+     "(0, 3, 2)",
+     -12,
+     {
+      "0,0,2": 40320,
+      "0,1,1": 414720
+     },
+     455040
+    ]
+   ]
+  },
+  {
+   "id": "composites",
+   "title": "The composites already named on the clean crystal, placed",
+   "says": "Each is a whole vector of E8 of half-square h: on the stack it is beside; at level L it is a root at frame (h - 1)/L, on the light line at h/L, inside above that.",
+   "columns": [
+    "composite",
+    "half-square h",
+    "labels",
+    "level 1: root at frame / light at / inside from",
+    "level 2",
+    "level 3"
+   ],
+   "rows": [
+    [
+     "proton-shaped triple of copy 1 (up, up, down, one of each colour)",
+     4,
+     "charge 1, colour (0,0), weak 1/2, hypercharge 1/2, copy (3,0,0)",
+     "3 / 4 / 5",
+     "None / 2 / 3",
+     "1 / None / 2"
+    ],
+    [
+     "neutron-shaped triple of copy 1 (up, down, down)",
+     4,
+     "charge 0, colour (0,0), weak -1/2, hypercharge 1/2, copy (3,0,0)",
+     "3 / 4 / 5",
+     "None / 2 / 3",
+     "1 / None / 2"
+    ],
+    [
+     "proton-shaped triple with the electron of copy 1",
+     6,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (4,0,0)",
+     "5 / 6 / 7",
+     "None / 3 / 4",
+     "None / 2 / 3"
+    ],
+    [
+     "neutron-shaped triple with the electron of copy 1",
+     7,
+     "charge -1, colour (0,0), weak -1, hypercharge 0, copy (4,0,0)",
+     "6 / 7 / 8",
+     "3 / None / 4",
+     "2 / None / 3"
+    ],
+    [
+     "up, up, down taken from copies 1, 2, 3",
+     1,
+     "charge 1, colour (0,0), weak 1/2, hypercharge 1/2, copy (3,2,1)",
+     "0 / 1 / 2",
+     "0 / None / 1",
+     "0 / None / 1"
+    ],
+    [
+     "up quark with the opposite of the down quark of the same colour, copy 1",
+     1,
+     "charge 1, colour (0,0), weak 1, hypercharge 0, copy (0,0,0)",
+     "0 / 1 / 2",
+     "0 / None / 1",
+     "0 / None / 1"
+    ],
+    [
+     "up quark with the opposite of the down quark of another colour, copy 1",
+     2,
+     "charge 1, colour (2,-1), weak 1, hypercharge 0, copy (0,0,0)",
+     "1 / 2 / 3",
+     "None / 1 / 2",
+     "None / None / 1"
+    ],
+    [
+     "a charge-two vector of square 4 (two charge-one roots at right angles)",
+     2,
+     "charge 2, colour (0,0), weak 1, hypercharge 1, copy (-3,-2,-1)",
+     "1 / 2 / 3",
+     "None / 1 / 2",
+     "None / None / 1"
+    ],
+    [
+     "the same root twice (the electron of copy 1, twice)",
+     4,
+     "charge -2, colour (0,0), weak -1, hypercharge -1, copy (2,0,0)",
+     "3 / 4 / 5",
+     "None / 2 / 3",
+     "1 / None / 2"
+    ],
+    [
+     "two electrons of copies 1 and 2",
+     3,
+     "charge -2, colour (0,0), weak -1, hypercharge -1, copy (2,1,0)",
+     "2 / 3 / 4",
+     "1 / None / 2",
+     "None / 1 / 2"
+    ],
+    [
+     "a root with its opposite",
+     0,
+     "charge 0, colour (0,0), weak 0, hypercharge 0, copy (0,0,0)",
+     "-1 / 0 / 1",
+     "None / 0 / 1",
+     "None / 0 / 1"
+    ]
+   ]
+  },
+  {
+   "id": "track_day",
+   "title": "One level-one inside vector, (electron of copy 1, 1, 3), followed for a day of the nine",
+   "says": "It stays three frames above its place the whole day; the charge read on its E8 part does not stay.",
+   "columns": [
+    "double half-step",
+    "half-square of x",
+    "frame",
+    "frames above its place",
+    "charge read on x",
+    "x along T"
+   ],
+   "rows": [
+    [
+     0,
+     1,
+     3,
+     3,
+     "-1",
+     3
+    ],
+    [
+     5,
+     2,
+     4,
+     3,
+     "-2",
+     8
+    ],
+    [
+     10,
+     4,
+     6,
+     3,
+     "-8/3",
+     13
+    ],
+    [
+     15,
+     6,
+     8,
+     3,
+     "-3",
+     18
+    ],
+    [
+     20,
+     10,
+     12,
+     3,
+     "-4",
+     23
+    ],
+    [
+     25,
+     14,
+     16,
+     3,
+     "-14/3",
+     28
+    ],
+    [
+     30,
+     19,
+     21,
+     3,
+     "-5",
+     33
+    ]
+   ]
+  },
+  {
+   "id": "all_ten",
+   "title": "Three inside vectors under all ten as a step (level, frame) every third double half-step",
+   "says": "The square is kept and both level and frame stay above nought; they grow together.",
+   "columns": [
+    "vector",
+    "double 0",
+    "double 3",
+    "double 6",
+    "double 9",
+    "double 12",
+    "double 15",
+    "double 18",
+    "double 21",
+    "double 24",
+    "double 27",
+    "double 30"
+   ],
+   "rows": [
+    [
+     "(0, 1, 1)",
+     "1, 1",
+     "2, 2",
+     "2, 2",
+     "4, 4",
+     "6, 5",
+     "10, 9",
+     "16, 13",
+     "26, 22",
+     "42, 35",
+     "68, 58",
+     "111, 94"
+    ],
+    [
+     "(electron, 1, 2)",
+     "1, 2",
+     "4, 4",
+     "4, 3",
+     "8, 8",
+     "11, 9",
+     "20, 17",
+     "30, 25",
+     "50, 43",
+     "81, 67",
+     "131, 113",
+     "214, 181"
+    ],
+    [
+     "(0, 2, 1)",
+     "2, 1",
+     "3, 3",
+     "3, 3",
+     "6, 6",
+     "9, 8",
+     "15, 14",
+     "25, 20",
+     "40, 34",
+     "65, 54",
+     "105, 89",
+     "171, 145"
+    ]
+   ]
+  }
+ ],
+ "seconds": 15.4
+}

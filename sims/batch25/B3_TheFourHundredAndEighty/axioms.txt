@@ -1,0 +1,4 @@
+'Physics.Attach.Batch25.TheFourHundredAndEighty.two_design_per_tick_120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheFourHundredAndEighty.four_copies_tick_480' depends on axioms: [propext, Quot.sound]
+'Physics.Attach.Batch25.TheFourHundredAndEighty.single_root_480_loop_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheFourHundredAndEighty.single_root_480_mean_240' depends on axioms: [propext, Classical.choice, Quot.sound]

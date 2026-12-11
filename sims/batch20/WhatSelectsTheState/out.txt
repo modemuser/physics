@@ -1,0 +1,30 @@
+=== S2: WhatSelectsTheState ===
+1. Symmetry / t-invariance under H_full = {N(y), W_loc}/2 (N(-y) = -N(y)):
+
+  [m=0.0, L=300, kappa=0.08]
+    ||[P_B_wedge, H_full]|| / ||H_full|| = 1.313e-15  (EXACT t-invariance!)
+    ||[P_W, H_full]|| / ||H_full||       = 3.283e-04  (broken on lattice by UV/edges)
+    ||[P_W, H_full]_int|| / ||H_int||    = 5.200e-05
+    Low-E Rindler off-diag ratio in |0_W>: 5.432e-02 (time-dep drift in rho_R(t))
+    Low-E Rindler off-diag norm in  |0_B>: 5.638e-16 (identically zero)
+    <W> in |0_W> = -190.6234  vs  <W> in |0_B_wedge> = -190.2286  (|0_W> minimizes W!)
+    <H_full> in |0_W> = 0.0000  vs  <H_full> in |0_B_wedge> = 0.0000
+
+  [m=0.002, L=300, kappa=0.08]
+    ||[P_B_wedge, H_full]|| / ||H_full|| = 1.469e-15  (EXACT t-invariance!)
+    ||[P_W, H_full]|| / ||H_full||       = 3.354e-04  (broken on lattice by UV/edges)
+    ||[P_W, H_full]_int|| / ||H_int||    = 6.442e-05
+    Low-E Rindler off-diag ratio in |0_W>: 6.210e-02 (time-dep drift in rho_R(t))
+    Low-E Rindler off-diag norm in  |0_B>: 5.274e-16 (identically zero)
+    <W> in |0_W> = -190.6262  vs  <W> in |0_B_wedge> = -190.2286  (|0_W> minimizes W!)
+    <H_full> in |0_W> = 0.0000  vs  <H_full> in |0_B_wedge> = 0.0000
+
+2. Continuum analysis across charts:
+  - Flat Minkowski / parallel chart (t_M, x_M): W = -i sigma_z d/dx_M - m sigma_x is EXACTLY translation-invariant.
+  - Tortoise coordinate x* = -t(phi): (-i sigma_z d/dx* - m N(x*) sigma_x) is translation-invariant ONLY at m=0.
+  - Chart height phi: dt/dphi = 8M / (1 - e^{-4phi})^2 breaks translation invariance except as phi -> +inf.
+
+VERDICT: t-translation invariance on both sides + CRY-857 ('one i for all walkers') do NOT uniquely
+select |0_W>: |0_B> is EXACTLY invariant under H_full (even at finite lattice L and m != 0), whereas
+|0_W> is only asymptotically/low-E boost-invariant at m=0. What selects |0_W> is the extra choice:
+'the state is the lowest-frequency (ground) state of the uniform parallel-view generator W, not of H_R'.

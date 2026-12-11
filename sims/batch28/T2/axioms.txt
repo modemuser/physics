@@ -1,0 +1,12 @@
+'Physics.Attach.Batch28.TimeAndThePairings.wVec_eq_timeVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.TimeAndThePairings.pairE_linkComb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.TimeAndThePairings.time_and_pairings_norms_orth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch28.TimeAndThePairings.linkComb_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.TimeAndThePairings.sign_combinations_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch28.TimeAndThePairings.integer_pairings_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

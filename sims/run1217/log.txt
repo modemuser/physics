@@ -1,0 +1,17 @@
+t=  5  Delta at the bodies    +0.0000   Delta in the field    +0.0000   end piece    +0.0000
+t= 10  Delta at the bodies    +0.0000   Delta in the field    +0.0000   end piece    +0.0000
+t= 14  Delta at the bodies    +0.0000   Delta in the field    +0.0000   end piece    +0.0000
+t= 15  Delta at the bodies    +0.0000   Delta in the field    +0.0000   end piece    +0.0000
+t= 16  Delta at the bodies    +0.0000   Delta in the field    +0.0000   end piece    +0.0000
+t= 20  Delta at the bodies    +0.0000   Delta in the field   +40.0000   end piece   +40.0000
+t= 25  Delta at the bodies    +0.0000   Delta in the field  +250.0000   end piece  +250.0000
+t= 30  Delta at the bodies    +0.0000   Delta in the field  +500.0000   end piece  +500.0000
+t= 31  Delta at the bodies    +0.0000   Delta in the field  +550.0000   end piece  +550.0000
+t= 32  Delta at the bodies    -1.0000   Delta in the field  +598.0000   end piece  +599.0000
+t= 35  Delta at the bodies    -6.0000   Delta in the field  +724.0000   end piece  +730.0000
+t= 40  Delta at the bodies   -25.0000   Delta in the field  +810.0000   end piece  +835.0000
+t= 50  Delta at the bodies   -50.0000   Delta in the field  +450.0000   end piece  +500.0000
+t= 60  Delta at the bodies   -50.0000   Delta in the field   -50.0000   end piece    +0.0000
+t= 80  Delta at the bodies   -50.0000   Delta in the field -1050.0000   end piece -1000.0000
+first tick with Delta at the bodies not nothing: 32;  in the field: 17
+largest |in the field - at the bodies - end piece| over all ticks: 0.00e+00

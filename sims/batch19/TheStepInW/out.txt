@@ -1,0 +1,10 @@
+=== U11: TheStepInW ===
+3D radial Laplace in phi: d/dphi(cosh^2(phi) d(tanh phi)/dphi) = 0
+
+Correction factors in phi (dx*/dphi / (8M) = 1/(1 - e^-4phi)^2, mass N = e^-2phi, discrete step Delta x* = 1/N):
+  phi=0.1: (dx*/dphi)/(8M)=9.200574, mass N=e^-2phi=0.818731, discrete step dx*=1.2214
+  phi=0.3: (dx*/dphi)/(8M)=2.047798, mass N=e^-2phi=0.548812, discrete step dx*=1.8221
+  phi=0.7: (dx*/dphi)/(8M)=1.133687, mass N=e^-2phi=0.246597, discrete step dx*=4.0552
+  phi=1.5: (dx*/dphi)/(8M)=1.004976, mass N=e^-2phi=0.049787, discrete step dx*=20.0855
+  phi=3.0: (dx*/dphi)/(8M)=1.000012, mass N=e^-2phi=0.002479, discrete step dx*=403.4288
+  phi=5.0: (dx*/dphi)/(8M)=1.000000, mass N=e^-2phi=0.000045, discrete step dx*=22026.4658

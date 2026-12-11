@@ -1,0 +1,96 @@
+X x 1  round part 1, and back , sign same    | light [0.9127 1.     0.9127] off 9e-15 split 4e-01 | mass: rest 0.3000 [0.8875 0.9698 0.8875] off 1e-12 split 4e-01 | BY AXIS
+X x 1  round part 1, and back , sign changes | light [0.833 1.    0.833] off 2e-14 split 2e-16 | mass: rest 0.3000 [0.8078 0.9698 0.8078] off 2e-13 split 3e-02 | BY AXIS
+X x 1  round part 1, twice    , sign same    | light [0.9698 0.877  0.9698] off 3e-12 split 3e-01 | mass: rest 0.6625 [0.9419 0.8603 0.9419] off 1e-12 split 4e-01 | BY AXIS
+X x 1  round part 1, twice    , sign changes | light [0.833  0.6812 0.833 ] off 1e-15 split 2e-16 | mass: rest 0.2464 [0.8064 0.6766 0.8064] off 1e-12 split 4e-02 | BY AXIS
+X x 1  round part 2, and back , sign same    | light [1. 1. 1.] off 2e-14 split 8e-01 | mass: rest 0.3000 [0.9698 0.9794 0.9698] off 3e-13 split 8e-01 | all alike
+X x 1  round part 2, and back , sign changes | light [1.     0.6812 1.    ] off 1e-14 split 1e-16 | mass: rest 0.3000 [0.9698 0.6606 0.9698] off 2e-13 split 2e-16 | BY AXIS
+X x 1  round part 2, twice    , sign same    | light [0.877 0.877 0.877] off 2e-12 split 2e-16 | mass: rest 0.6625 [0.8492 0.8492 0.8492] off 9e-13 split 2e-16 | all alike
+X x 1  round part 2, twice    , sign changes | light [0.6812 1.     0.6812] off 4e-15 split 1e-16 | mass: rest 0.2464 [0.6476 0.9797 0.6476] off 7e-13 split 2e-16 | BY AXIS
+X x 1  round part 3, and back , sign same    | light [0.9127 1.     0.9127] off 1e-14 split 4e-01 | mass: rest 0.3000 [0.8875 0.9698 0.8875] off 3e-12 split 4e-01 | BY AXIS
+X x 1  round part 3, and back , sign changes | light [0.833 1.    0.833] off 2e-14 split 3e-16 | mass: rest 0.3000 [0.8078 0.9698 0.8078] off 4e-13 split 3e-02 | BY AXIS
+X x 1  round part 3, twice    , sign same    | light [0.9698 0.877  0.9698] off 9e-13 split 3e-01 | mass: rest 0.6625 [0.9419 0.8603 0.9419] off 2e-12 split 4e-01 | BY AXIS
+X x 1  round part 3, twice    , sign changes | light [0.833  0.6812 0.833 ] off 1e-15 split 2e-16 | mass: rest 0.2464 [0.8064 0.6766 0.8064] off 7e-13 split 4e-02 | BY AXIS
+X x sx round part 1, and back , sign same    | light [0.9127 1.     1.0873] off 1e-14 split 4e-01 | mass: rest 0.3000 [0.8875 0.9698 1.0547] off 8e-02 split 4e-01 | BY AXIS
+X x sx round part 1, and back , sign changes | light [0.833  1.     1.0076] off 5e-15 split 1e-01 | mass: rest 0.3000 [0.8078 0.9698 0.97  ] off 1e-13 split 1e-01 | BY AXIS
+X x sx round part 1, twice    , sign same    | light [0.9698 1.     0.9072] off 9e-13 split 1e+00 | mass: rest 0.6625 [0.9419 0.9652 0.8756] off 1e-01 split 1e+00 | BY AXIS
+X x sx round part 1, twice    , sign changes | light [0.833  1.     1.0076] off 2e-15 split 1e-01 | mass: rest 0.2464 [0.8064 0.9507 0.9651] off 8e-13 split 2e-01 | BY AXIS
+X x sx round part 2, and back , sign same    | light [1. 1. 1.] off 2e-15 split 1e-16 | mass: rest 0.3000 [0.9698 0.9698 0.9698] off 4e-13 split 2e-16 | all alike
+X x sx round part 2, and back , sign changes | light [1. 1. 1.] off 2e-15 split 2e-16 | mass: rest 0.3000 [0.9698 0.9698 0.9698] off 4e-13 split 2e-16 | all alike
+X x sx round part 2, twice    , sign same    | light [0.877 1.    1.   ] off 3e-12 split 1e+00 | mass: rest 0.6625 [0.8492 0.9652 0.9652] off 3e-12 split 1e+00 | BY AXIS
+X x sx round part 2, twice    , sign changes | light [0.6812 1.     1.    ] off 1e-14 split 2e-16 | mass: rest 0.2464 [0.6476 0.9507 0.9507] off 4e-13 split 3e-16 | BY AXIS
+X x sx round part 3, and back , sign same    | light [0.9127 1.     1.0873] off 2e-14 split 4e-01 | mass: rest 0.3000 [0.8875 0.9698 1.0547] off 8e-02 split 4e-01 | BY AXIS
+X x sx round part 3, and back , sign changes | light [0.833  1.     1.0076] off 2e-15 split 1e-01 | mass: rest 0.3000 [0.8078 0.9698 0.97  ] off 1e-12 split 1e-01 | BY AXIS
+X x sx round part 3, twice    , sign same    | light [0.9698 1.     0.9072] off 1e-12 split 1e+00 | mass: rest 0.6625 [0.9419 0.9652 0.8756] off 1e-01 split 1e+00 | BY AXIS
+X x sx round part 3, twice    , sign changes | light [0.833  1.     1.0076] off 1e-15 split 1e-01 | mass: rest 0.2464 [0.8064 0.9507 0.9651] off 1e-12 split 2e-01 | BY AXIS
+X x sy round part 1, and back , sign same    | light [1.0873 1.     1.0873] off 2e-14 split 4e-01 | mass: rest 0.3000 [1.0547 0.9698 1.0547] off 8e-02 split 4e-01 | BY AXIS
+X x sy round part 1, and back , sign changes | light [1.0076 1.     1.0076] off 3e-14 split 1e-01 | mass: rest 0.3000 [0.97   0.9698 0.97  ] off 1e-12 split 1e-01 | BY AXIS
+X x sy round part 1, twice    , sign same    | light [0.9072 0.877  0.9072] off 2e-12 split 1e+00 | mass: rest 0.6625 [0.8756 0.8603 0.8756] off 1e-01 split 1e+00 | BY AXIS
+X x sy round part 1, twice    , sign changes | light [1.0076 0.6812 1.0076] off 6e-16 split 1e-01 | mass: rest 0.2464 [0.9651 0.6766 0.9651] off 3e-13 split 2e-01 | BY AXIS
+X x sy round part 2, and back , sign same    | light [1. 1. 1.] off 4e-15 split 2e-16 | mass: rest 0.3000 [0.9698 0.9794 0.9698] off 4e-13 split 3e-16 | all alike
+X x sy round part 2, and back , sign changes | light [1.     0.6812 1.    ] off 1e-14 split 2e-16 | mass: rest 0.3000 [0.9698 0.6606 0.9698] off 2e-13 split 3e-16 | BY AXIS
+X x sy round part 2, twice    , sign same    | light [1.    0.877 1.   ] off 9e-13 split 1e+00 | mass: rest 0.6625 [0.9652 0.8492 0.9652] off 9e-13 split 1e+00 | BY AXIS
+X x sy round part 2, twice    , sign changes | light [1. 1. 1.] off 2e-15 split 2e-16 | mass: rest 0.2464 [0.9507 0.9797 0.9507] off 3e-13 split 2e-16 | all alike
+X x sy round part 3, and back , sign same    | light [1.0873 1.     1.0873] off 2e-14 split 4e-01 | mass: rest 0.3000 [1.0547 0.9698 1.0547] off 8e-02 split 4e-01 | BY AXIS
+X x sy round part 3, and back , sign changes | light [1.0076 1.     1.0076] off 3e-14 split 1e-01 | mass: rest 0.3000 [0.97   0.9698 0.97  ] off 1e-12 split 1e-01 | BY AXIS
+X x sy round part 3, twice    , sign same    | light [0.9072 0.877  0.9072] off 3e-12 split 1e+00 | mass: rest 0.6625 [0.8756 0.8603 0.8756] off 1e-01 split 1e+00 | BY AXIS
+X x sy round part 3, twice    , sign changes | light [1.0076 0.6812 1.0076] off 2e-14 split 1e-01 | mass: rest 0.2464 [0.9651 0.6766 0.9651] off 1e-12 split 2e-01 | BY AXIS
+X x sz round part 1, and back , sign same    | light [1.0873 1.     0.9127] off 1e-14 split 5e-01 | mass: rest 0.3000 [1.0547 0.9698 0.8875] off 8e-02 split 4e-01 | BY AXIS
+X x sz round part 1, and back , sign changes | light [1.0076 1.     0.833 ] off 1e-14 split 1e-01 | mass: rest 0.3000 [0.97   0.9698 0.8078] off 1e-12 split 1e-01 | BY AXIS
+X x sz round part 1, twice    , sign same    | light [0.9072 1.     0.9698] off 9e-13 split 1e+00 | mass: rest 0.6625 [0.8756 0.9652 0.9419] off 1e-01 split 1e+00 | BY AXIS
+X x sz round part 1, twice    , sign changes | light [1.0076 1.     0.833 ] off 1e-14 split 1e-01 | mass: rest 0.2464 [0.9651 0.9507 0.8064] off 7e-13 split 2e-01 | BY AXIS
+X x sz round part 2, and back , sign same    | light [1. 1. 1.] off 2e-15 split 1e-16 | mass: rest 0.3000 [0.9698 0.9698 0.9698] off 4e-13 split 2e-16 | all alike
+X x sz round part 2, and back , sign changes | light [1. 1. 1.] off 2e-15 split 2e-16 | mass: rest 0.3000 [0.9698 0.9698 0.9698] off 4e-13 split 2e-16 | all alike
+X x sz round part 2, twice    , sign same    | light [1.    1.    0.877] off 4e-13 split 1e+00 | mass: rest 0.6625 [0.9652 0.9652 0.8492] off 3e-12 split 1e+00 | BY AXIS
+X x sz round part 2, twice    , sign changes | light [1.     1.     0.6812] off 1e-15 split 2e-16 | mass: rest 0.2464 [0.9507 0.9507 0.6476] off 6e-13 split 2e-16 | BY AXIS
+X x sz round part 3, and back , sign same    | light [1.0873 1.     0.9127] off 1e-14 split 5e-01 | mass: rest 0.3000 [1.0547 0.9698 0.8875] off 8e-02 split 4e-01 | BY AXIS
+X x sz round part 3, and back , sign changes | light [1.0076 1.     0.833 ] off 2e-14 split 1e-01 | mass: rest 0.3000 [0.97   0.9698 0.8078] off 1e-12 split 1e-01 | BY AXIS
+X x sz round part 3, twice    , sign same    | light [0.9072 1.     0.9698] off 9e-13 split 1e+00 | mass: rest 0.6625 [0.8756 0.9652 0.9419] off 1e-01 split 1e+00 | BY AXIS
+X x sz round part 3, twice    , sign changes | light [1.0076 1.     0.833 ] off 2e-14 split 1e-01 | mass: rest 0.2464 [0.9651 0.9507 0.8064] off 8e-13 split 2e-01 | BY AXIS
+Y x 1  round part 1, and back , sign same    | light [0.9127 1.     0.9127] off 3e-14 split 4e-01 | mass: rest 0.3000 [0.9698 0.9698 0.9698] off 2e-12 split 4e-01 | BY AXIS
+Y x 1  round part 1, and back , sign changes | light [0.833 1.    0.833] off 5e-15 split 2e-16 | mass: rest 0.3000 [0.8004 0.9698 0.8004] off 1e-12 split 7e-02 | BY AXIS
+Y x 1  round part 1, twice    , sign same    | light [0.9698 0.877  0.9698] off 9e-13 split 3e-01 | mass: rest 0.9000 [0.9059 0.7142 0.9059] off 3e-12 split 3e-01 | BY AXIS
+Y x 1  round part 1, twice    , sign changes | light [0.833  0.6812 0.833 ] off 9e-16 split 2e-16 | mass: rest 0.3000 [0.8004 0.631  0.8004] off 1e-12 split 4e-02 | BY AXIS
+Y x 1  round part 2, and back , sign same    | light [1. 1. 1.] off 4e-14 split 8e-01 | mass: rest 0.3000 [0.9698 0.9698 0.9698] off 2e-12 split 7e-01 | all alike
+Y x 1  round part 2, and back , sign changes | light [1.     0.6812 1.    ] off 1e-16 split 2e-16 | mass: rest 0.3000 [0.9698 0.631  0.9698] off 5e-13 split 3e-16 | BY AXIS
+Y x 1  round part 2, twice    , sign same    | light [0.877 0.877 0.877] off 4e-13 split 2e-16 | mass: rest 0.9000 [0.9059 0.7142 0.9059] off 2e-12 split 4e-16 | all alike
+Y x 1  round part 2, twice    , sign changes | light [0.6812 1.     0.6812] off 8e-15 split 2e-16 | mass: rest 0.3000 [0.6606 0.9698 0.6606] off 1e-13 split 2e-16 | BY AXIS
+Y x 1  round part 3, and back , sign same    | light [0.9127 1.     0.9127] off 4e-14 split 4e-01 | mass: rest 0.3000 [0.8004 0.9698 0.8004] off 1e-12 split 3e-01 | BY AXIS
+Y x 1  round part 3, and back , sign changes | light [0.833 1.    0.833] off 8e-15 split 2e-16 | mass: rest 0.3000 [0.8004 0.9698 0.8004] off 1e-12 split 7e-02 | BY AXIS
+Y x 1  round part 3, twice    , sign same    | light [0.9698 0.877  0.9698] off 3e-12 split 3e-01 | mass: rest 0.9000 [0.9059 0.7142 0.9059] off 0e+00 split 3e-01 | BY AXIS
+Y x 1  round part 3, twice    , sign changes | light [0.833  0.6812 0.833 ] off 1e-14 split 2e-16 | mass: rest 0.3000 [0.8004 0.631  0.8004] off 2e-13 split 4e-02 | BY AXIS
+Y x sx round part 1, and back , sign same    | light [0.9127 1.     1.0873] off 2e-14 split 4e-01 | mass: rest 0.3000 [0.8851 0.9698 1.0572] off 9e-13 split 4e-01 | BY AXIS
+Y x sx round part 1, and back , sign changes | light [0.833  1.     1.0076] off 6e-15 split 1e-01 | mass: rest 0.3000 [0.8004 0.9698 0.9774] off 1e-12 split 1e-01 | BY AXIS
+Y x sx round part 1, twice    , sign same    | light [0.9698 1.     0.9072] off 2e-12 split 1e+00 | mass: rest 0.6708 [0.9379 0.9698 0.877 ] off 2e-12 split 1e+00 | BY AXIS
+Y x sx round part 1, twice    , sign changes | light [0.833  1.     1.0076] off 5e-16 split 1e-01 | mass: rest 0.3000 [0.8004 0.9698 0.9774] off 3e-13 split 1e-01 | BY AXIS
+Y x sx round part 2, and back , sign same    | light [1. 1. 1.] off 1e-15 split 2e-16 | mass: rest 0.3000 [0.9698 0.9698 0.9698] off 5e-13 split 2e-16 | all alike
+Y x sx round part 2, and back , sign changes | light [1. 1. 1.] off 4e-15 split 2e-16 | mass: rest 0.3000 [0.9698 0.9698 0.9698] off 2e-13 split 4e-16 | all alike
+Y x sx round part 2, twice    , sign same    | light [0.877 1.    1.   ] off 9e-13 split 1e+00 | mass: rest 0.6708 [0.8532 0.9698 0.9698] off 2e-12 split 1e+00 | BY AXIS
+Y x sx round part 2, twice    , sign changes | light [0.6812 1.     1.    ] off 8e-15 split 2e-16 | mass: rest 0.3000 [0.6606 0.9698 0.9698] off 3e-13 split 4e-16 | BY AXIS
+Y x sx round part 3, and back , sign same    | light [0.9127 1.     1.0873] off 1e-14 split 4e-01 | mass: rest 0.3000 [0.8851 0.9698 1.0572] off 7e-13 split 4e-01 | BY AXIS
+Y x sx round part 3, and back , sign changes | light [0.833  1.     1.0076] off 3e-15 split 1e-01 | mass: rest 0.3000 [0.8004 0.9698 0.9774] off 3e-13 split 1e-01 | BY AXIS
+Y x sx round part 3, twice    , sign same    | light [0.9698 1.     0.9072] off 4e-12 split 1e+00 | mass: rest 0.6708 [0.9379 0.9698 0.877 ] off 6e-12 split 1e+00 | BY AXIS
+Y x sx round part 3, twice    , sign changes | light [0.833  1.     1.0076] off 4e-15 split 1e-01 | mass: rest 0.3000 [0.8004 0.9698 0.9774] off 1e-12 split 1e-01 | BY AXIS
+Y x sy round part 1, and back , sign same    | light [1.0873 1.     1.0873] off 4e-15 split 4e-01 | mass: rest 0.3000 [1.0572 0.9698 1.0572] off 5e-13 split 4e-01 | BY AXIS
+Y x sy round part 1, and back , sign changes | light [1.0076 1.     1.0076] off 1e-14 split 1e-01 | mass: rest 0.3000 [0.9774 0.9698 0.9774] off 9e-13 split 1e-01 | BY AXIS
+Y x sy round part 1, twice    , sign same    | light [0.9072 0.877  0.9072] off 3e-12 split 1e+00 | mass: rest 0.6708 [0.877 0.842 0.877] off 3e-12 split 1e+00 | BY AXIS
+Y x sy round part 1, twice    , sign changes | light [1.0076 0.6812 1.0076] off 1e-14 split 1e-01 | mass: rest 0.3000 [0.9774 0.631  0.9774] off 7e-13 split 1e-01 | BY AXIS
+Y x sy round part 2, and back , sign same    | light [1. 1. 1.] off 7e-16 split 2e-16 | mass: rest 0.3000 [0.9698 0.9698 0.9698] off 5e-13 split 2e-16 | all alike
+Y x sy round part 2, and back , sign changes | light [1.     0.6812 1.    ] off 2e-15 split 1e-16 | mass: rest 0.3000 [0.9698 0.631  0.9698] off 2e-13 split 2e-16 | BY AXIS
+Y x sy round part 2, twice    , sign same    | light [1.    0.877 1.   ] off 2e-12 split 1e+00 | mass: rest 0.6708 [0.9698 0.842  0.9698] off 2e-12 split 1e+00 | BY AXIS
+Y x sy round part 2, twice    , sign changes | light [1. 1. 1.] off 3e-15 split 2e-16 | mass: rest 0.3000 [0.9698 0.9698 0.9698] off 4e-13 split 2e-16 | all alike
+Y x sy round part 3, and back , sign same    | light [1.0873 1.     1.0873] off 1e-14 split 4e-01 | mass: rest 0.3000 [1.0572 0.9698 1.0572] off 2e-12 split 4e-01 | BY AXIS
+Y x sy round part 3, and back , sign changes | light [1.0076 1.     1.0076] off 7e-16 split 1e-01 | mass: rest 0.3000 [0.9774 0.9698 0.9774] off 2e-12 split 1e-01 | BY AXIS
+Y x sy round part 3, twice    , sign same    | light [0.9072 0.877  0.9072] off 2e-12 split 1e+00 | mass: rest 0.6708 [0.877 0.842 0.877] off 3e-12 split 1e+00 | BY AXIS
+Y x sy round part 3, twice    , sign changes | light [1.0076 0.6812 1.0076] off 5e-15 split 1e-01 | mass: rest 0.3000 [0.9774 0.631  0.9774] off 8e-13 split 1e-01 | BY AXIS
+Y x sz round part 1, and back , sign same    | light [1.0873 1.     0.9127] off 1e-15 split 5e-01 | mass: rest 0.3000 [1.0572 0.9698 0.8851] off 7e-13 split 5e-01 | BY AXIS
+Y x sz round part 1, and back , sign changes | light [1.0076 1.     0.833 ] off 2e-14 split 1e-01 | mass: rest 0.3000 [0.9774 0.9698 0.8004] off 9e-13 split 1e-01 | BY AXIS
+Y x sz round part 1, twice    , sign same    | light [0.9072 1.     0.9698] off 9e-13 split 1e+00 | mass: rest 0.6708 [0.877  0.9698 0.9379] off 3e-12 split 1e+00 | BY AXIS
+Y x sz round part 1, twice    , sign changes | light [1.0076 1.     0.833 ] off 3e-14 split 1e-01 | mass: rest 0.3000 [0.9774 0.9698 0.8004] off 9e-13 split 1e-01 | BY AXIS
+Y x sz round part 2, and back , sign same    | light [1. 1. 1.] off 1e-15 split 1e-16 | mass: rest 0.3000 [0.9698 0.9698 0.9698] off 2e-13 split 2e-16 | all alike
+Y x sz round part 2, and back , sign changes | light [1. 1. 1.] off 3e-15 split 2e-16 | mass: rest 0.3000 [0.9698 0.9698 0.9698] off 2e-13 split 2e-16 | all alike
+Y x sz round part 2, twice    , sign same    | light [1.    1.    0.877] off 4e-13 split 1e+00 | mass: rest 0.6708 [0.9698 0.9698 0.8532] off 2e-12 split 1e+00 | BY AXIS
+Y x sz round part 2, twice    , sign changes | light [1.     1.     0.6812] off 6e-15 split 1e-16 | mass: rest 0.3000 [0.9698 0.9698 0.6606] off 4e-13 split 2e-16 | BY AXIS
+Y x sz round part 3, and back , sign same    | light [1.0873 1.     0.9127] off 1e-15 split 5e-01 | mass: rest 0.3000 [1.0572 0.9698 0.8851] off 1e-12 split 5e-01 | BY AXIS
+Y x sz round part 3, and back , sign changes | light [1.0076 1.     0.833 ] off 3e-14 split 1e-01 | mass: rest 0.3000 [0.9774 0.9698 0.8004] off 2e-12 split 1e-01 | BY AXIS
+Y x sz round part 3, twice    , sign same    | light [0.9072 1.     0.9698] off 9e-13 split 1e+00 | mass: rest 0.6708 [0.877  0.9698 0.9379] off 2e-12 split 1e+00 | BY AXIS
+Y x sz round part 3, twice    , sign changes | light [1.0076 1.     0.833 ] off 5e-15 split 1e-01 | mass: rest 0.3000 [0.9774 0.9698 0.8004] off 4e-13 split 1e-01 | BY AXIS

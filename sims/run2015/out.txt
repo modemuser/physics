@@ -1,0 +1,203 @@
+Run 2015: Canonical complex structures (J, J_13, E9 Phi_3 / e^{2pi i/3}) on plain 5-2 and older 3x3/4x4
+Exact arithmetic in Q[u]/<u^8 - 7u^6 + 14u^4 - 8u^2 + 1>, Q(phi), Q(lambda_n), SymPy Rationals; 70-dps mpmath for Hermitian SVD & CKM.
+  Salem distance scales prod_{13}^N lambda_n: E13=1.2806382, E18=4.8758426, E25=34.321508, E38=1324.5185
+
+--- Part 0A: Building exact operators & verifying J, J_13, E9 Phi_3 ---
+  Verified J^2 = -I, c8*J = J*c8, C8*J skew-symmetric, J_13^2 = -I on Phi_8, E9 Phi_3 skew-symmetric (10.42s)
+  Skew-symmetry of Im_mat = Q_O * J:
+    I               : std skew=True, bip skew=True
+    K8inv           : std skew=True, bip skew=True
+    ImK8inv         : std skew=True, bip skew=True
+    PiA             : std skew=True, bip skew=True
+    PiB             : std skew=True, bip skew=True
+    Q13             : std skew=None, bip skew=None
+    Q18             : std skew=None, bip skew=None
+    Q25             : std skew=None, bip skew=None
+    Q13_skew        : std skew=True, bip skew=True
+    Q18_skew        : std skew=True, bip skew=True
+    Q25_skew        : std skew=True, bip skew=True
+    13_J13          : std skew=True, bip skew=True
+    9_Phi3          : std skew=True, bip skew=True
+  Verified unique g_8 in W(E8) (det=-1, word=[4, 8, 7]+c8^k): g_8 J_std g_8^-1 == J_bip identically!
+  Does g_8^T Q13_bip g_8 == Q13_std? True
+  Does g_8^T Q18_bip g_8 == Q18_std? True
+  Does g_8^T Q25_bip g_8 == Q25_std? True
+  Does g_8^T Q13_J13_bip g_8 == Q13_J13_std? True
+  Does g_8^T Q9_3_bip g_8 == Q9_3_std? True
+  Does g_8^T Q9_3J_bip g_8 == Q9_3J_std? True
+
+===============================================================================================
+PART 1: Exact Algebraic Proof that <a, O J b> and J_13 = c_13^2 turn on J_CKM != 0
+===============================================================================================
+  P=4X exact colour-trace det(-i[G_U, G_D]) for h_I:
+    nonzero=True, num=3.2740183, exact Q[u] = 20774912*u**7/3796875 - 2485977088*u**5/94921875 + 1770692608*u**3/94921875 - 100114432*u/94921875
+  P=4X exact colour-trace det(-i[G_U, G_D]) for h_K8inv:
+    nonzero=True, num=-2.682108e-08, exact Q[u] = 735393466522066890127963883767119872*u**7/11641130518964190874105132219677306324609375 - 480125735537100788145670288094298112*u**5/1204254881272157676631565402035583412890625 + 20994217897978589663536804583386333184*u**3/34923391556892572622315396659031918973828125 - 2211286905602098186503109953043505152*u/34923391556892572622315396659031918973828125
+  P=4X exact colour-trace det(-i[G_U, G_D]) for h_13_J13:
+    nonzero=True, num=0.6730783, exact Q[u] = 9316270080/13841287201
+
+===============================================================================================
+PART 2: PLAIN 5-2 (ALL 10 PAIRS) — Operators, g_8 Conjugation, e^{2pi i/3}, and Multi-Storey lambda_N
+===============================================================================================
+  Precomputed exact 70-dps pair caches for 23 operators x 2 orders (55.53s)
+
+  Running Plain 5-2 baseline (no multi-storey leg weights) across all 23 operators...
+  [Plain 5-2, Standard Order, no leg weights]:
+    base            : up_r3(c0,all3,tr,om)=(0, 0, 10, 0) | lep=dn(s,w,c)=(10, 0, 10) | J!=0(tr,c0,om)=(0, 0, 0) max|J|(tr,om)=(0.000e+00,0.000e+00) | P=4X CKM_tr=None
+    K8inv_real      : up_r3(c0,all3,tr,om)=(10, 10, 10, 10) | lep=dn(s,w,c)=(0, 0, 0) | J!=0(tr,c0,om)=(0, 0, 10) max|J|(tr,om)=(0.000e+00,9.232e-02) | P=4X CKM_tr=(0.1, 0.2144, 0.6417, 0.0)
+    ImK8inv_real    : up_r3(c0,all3,tr,om)=(10, 10, 10, 10) | lep=dn(s,w,c)=(0, 0, 0) | J!=0(tr,c0,om)=(0, 0, 10) max|J|(tr,om)=(0.000e+00,8.401e-02) | P=4X CKM_tr=(0.4196, 0.3126, 0.6189, 0.0)
+    PiA_real        : up_r3(c0,all3,tr,om)=(4, 0, 10, 7) | lep=dn(s,w,c)=(1, 0, 1) | J!=0(tr,c0,om)=(0, 0, 1) max|J|(tr,om)=(0.000e+00,6.352e-02) | P=4X CKM_tr=None
+    PiB_real        : up_r3(c0,all3,tr,om)=(4, 0, 10, 7) | lep=dn(s,w,c)=(1, 0, 1) | J!=0(tr,c0,om)=(0, 0, 1) max|J|(tr,om)=(0.000e+00,6.352e-02) | P=4X CKM_tr=None
+    Q13_real        : up_r3(c0,all3,tr,om)=(4, 0, 10, 10) | lep=dn(s,w,c)=(1, 0, 0) | J!=0(tr,c0,om)=(0, 0, 10) max|J|(tr,om)=(0.000e+00,7.360e-02) | P=4X CKM_tr=(0.5432, 0.9922, 0.015, 0.0)
+    Q18_real        : up_r3(c0,all3,tr,om)=(7, 6, 10, 10) | lep=dn(s,w,c)=(0, 0, 0) | J!=0(tr,c0,om)=(0, 0, 10) max|J|(tr,om)=(0.000e+00,3.755e-02) | P=4X CKM_tr=(0.3888, 0.766, 0.616, 0.0)
+    Q25_real        : up_r3(c0,all3,tr,om)=(10, 10, 10, 10) | lep=dn(s,w,c)=(0, 0, 0) | J!=0(tr,c0,om)=(0, 0, 10) max|J|(tr,om)=(0.000e+00,2.720e-02) | P=4X CKM_tr=(0.6898, 0.9092, 0.3227, 0.0)
+    I               : up_r3(c0,all3,tr,om)=(10, 10, 10, 10) | lep=dn(s,w,c)=(1, 0, 0) | J!=0(tr,c0,om)=(10, 9, 7) max|J|(tr,om)=(6.593e-02,3.992e-02) | P=4X CKM_tr=(0.4267, 0.3205, 0.583, -0.05816260098223574)
+    K8inv           : up_r3(c0,all3,tr,om)=(10, 10, 10, 10) | lep=dn(s,w,c)=(0, 0, 0) | J!=0(tr,c0,om)=(10, 9, 10) max|J|(tr,om)=(6.843e-02,6.913e-02) | P=4X CKM_tr=(0.2507, 0.2736, 0.717, 0.007781140362980341)
+    ImK8inv         : up_r3(c0,all3,tr,om)=(10, 10, 10, 10) | lep=dn(s,w,c)=(0, 0, 0) | J!=0(tr,c0,om)=(10, 9, 10) max|J|(tr,om)=(6.972e-02,8.759e-02) | P=4X CKM_tr=(0.4695, 0.3725, 0.5626, -0.06971585670914872)
+    PiA             : up_r3(c0,all3,tr,om)=(9, 9, 10, 10) | lep=dn(s,w,c)=(1, 0, 0) | J!=0(tr,c0,om)=(5, 4, 9) max|J|(tr,om)=(4.247e-02,7.688e-02) | P=4X CKM_tr=(0.5241, 0.5797, 0.7808, 0.04247070341424197)
+    PiB             : up_r3(c0,all3,tr,om)=(10, 10, 10, 10) | lep=dn(s,w,c)=(1, 0, 0) | J!=0(tr,c0,om)=(7, 6, 7) max|J|(tr,om)=(8.468e-02,4.376e-02) | P=4X CKM_tr=None
+    Q13             : up_r3(c0,all3,tr,om)=(10, 10, 10, 10) | lep=dn(s,w,c)=(0, 0, 0) | J!=0(tr,c0,om)=(10, 10, 10) max|J|(tr,om)=(1.669e-02,7.671e-02) | P=4X CKM_tr=(0.3802, 0.5095, 0.8565, 0.016403879937325654)
+    Q18             : up_r3(c0,all3,tr,om)=(10, 10, 10, 10) | lep=dn(s,w,c)=(0, 0, 0) | J!=0(tr,c0,om)=(10, 10, 10) max|J|(tr,om)=(3.175e-02,5.679e-02) | P=4X CKM_tr=(0.4852, 0.587, 0.7532, 0.03031237425637364)
+    Q25             : up_r3(c0,all3,tr,om)=(10, 10, 10, 10) | lep=dn(s,w,c)=(0, 0, 0) | J!=0(tr,c0,om)=(10, 10, 10) max|J|(tr,om)=(2.753e-02,4.539e-02) | P=4X CKM_tr=(0.7284, 0.7682, 0.5538, -0.023529237017031416)
+    Q13_skew        : up_r3(c0,all3,tr,om)=(10, 10, 10, 10) | lep=dn(s,w,c)=(0, 0, 0) | J!=0(tr,c0,om)=(10, 10, 10) max|J|(tr,om)=(3.721e-02,6.737e-02) | P=4X CKM_tr=(0.4092, 0.6206, 0.77, 0.033794518981628156)
+    Q18_skew        : up_r3(c0,all3,tr,om)=(10, 10, 10, 10) | lep=dn(s,w,c)=(0, 0, 0) | J!=0(tr,c0,om)=(10, 10, 10) max|J|(tr,om)=(5.011e-02,6.098e-02) | P=4X CKM_tr=(0.3828, 0.6085, 0.6492, 0.03535321507235075)
+    Q25_skew        : up_r3(c0,all3,tr,om)=(10, 10, 10, 10) | lep=dn(s,w,c)=(0, 0, 0) | J!=0(tr,c0,om)=(10, 10, 10) max|J|(tr,om)=(4.246e-02,4.431e-02) | P=4X CKM_tr=(0.7393, 0.8646, 0.2952, -0.03854801854290273)
+    13_J13          : up_r3(c0,all3,tr,om)=(4, 0, 10, 10) | lep=dn(s,w,c)=(0, 0, 0) | J!=0(tr,c0,om)=(9, 3, 10) max|J|(tr,om)=(6.779e-02,4.061e-02) | P=4X CKM_tr=(0.6765, 0.5211, 0.4728, -0.05778030507946485)
+    9_Phi3          : up_r3(c0,all3,tr,om)=(0, 0, 10, 0) | lep=dn(s,w,c)=(0, 0, 0) | J!=0(tr,c0,om)=(0, 0, 0) max|J|(tr,om)=(0.000e+00,0.000e+00) | P=4X CKM_tr=None
+    I_plus_13J13    : up_r3(c0,all3,tr,om)=(10, 10, 10, 10) | lep=dn(s,w,c)=(0, 0, 0) | J!=0(tr,c0,om)=(10, 9, 10) max|J|(tr,om)=(5.742e-02,8.547e-02) | P=4X CKM_tr=(0.5773, 0.4743, 0.4885, 0.0508792647781977)
+    K8inv_plus_13J13: up_r3(c0,all3,tr,om)=(10, 10, 10, 10) | lep=dn(s,w,c)=(0, 0, 0) | J!=0(tr,c0,om)=(10, 9, 10) max|J|(tr,om)=(5.980e-02,5.650e-02) | P=4X CKM_tr=(0.5674, 0.531, 0.4413, -0.029942203195445737)
+
+  [g_8 Conjugation vs Fixed Labels Check on Plain 5-2 (full spectra & CKM across all 10 pairs)]:
+    base            : std==bip_g8: True  | std==bip_g8_eps0: False | std==bip_fixed: True  (std_tr=10, fix_tr=10, std_J=0, fix_J=0)
+    K8inv_real      : std==bip_g8: True  | std==bip_g8_eps0: False | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=0, fix_J=0)
+    ImK8inv_real    : std==bip_g8: True  | std==bip_g8_eps0: False | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=0, fix_J=0)
+    PiA_real        : std==bip_g8: True  | std==bip_g8_eps0: False | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=0, fix_J=0)
+    PiB_real        : std==bip_g8: True  | std==bip_g8_eps0: False | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=0, fix_J=0)
+    Q13_real        : std==bip_g8: True  | std==bip_g8_eps0: False | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=0, fix_J=0)
+    Q18_real        : std==bip_g8: True  | std==bip_g8_eps0: False | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=0, fix_J=0)
+    Q25_real        : std==bip_g8: True  | std==bip_g8_eps0: False | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=0, fix_J=0)
+    I               : std==bip_g8: True  | std==bip_g8_eps0: False | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=10, fix_J=9)
+    K8inv           : std==bip_g8: True  | std==bip_g8_eps0: False | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=10, fix_J=10)
+    ImK8inv         : std==bip_g8: True  | std==bip_g8_eps0: False | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=10, fix_J=10)
+    PiA             : std==bip_g8: True  | std==bip_g8_eps0: False | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=5, fix_J=7)
+    PiB             : std==bip_g8: True  | std==bip_g8_eps0: False | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=7, fix_J=8)
+    Q13             : std==bip_g8: True  | std==bip_g8_eps0: False | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=10, fix_J=10)
+    Q18             : std==bip_g8: True  | std==bip_g8_eps0: None  | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=10, fix_J=10)
+    Q25             : std==bip_g8: True  | std==bip_g8_eps0: None  | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=10, fix_J=10)
+    Q13_skew        : std==bip_g8: True  | std==bip_g8_eps0: None  | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=10, fix_J=10)
+    Q18_skew        : std==bip_g8: True  | std==bip_g8_eps0: None  | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=10, fix_J=10)
+    Q25_skew        : std==bip_g8: True  | std==bip_g8_eps0: None  | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=10, fix_J=10)
+    13_J13          : std==bip_g8: True  | std==bip_g8_eps0: None  | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=9, fix_J=10)
+    9_Phi3          : std==bip_g8: True  | std==bip_g8_eps0: None  | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=0, fix_J=0)
+    I_plus_13J13    : std==bip_g8: True  | std==bip_g8_eps0: None  | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=10, fix_J=10)
+    K8inv_plus_13J13: std==bip_g8: True  | std==bip_g8_eps0: None  | std==bip_fixed: False (std_tr=10, fix_tr=10, std_J=10, fix_J=10)
+
+  Running Plain 5-2 WITH multi-storey growth weights lambda_N (standard & bip_g8)...
+    [std MS] base__dist_prod_ten             : up_r3=(0, 0, 10, 0) | lep=dn=(10, 0, 10) | J!=0=(0, 0, 0) max|J|=0.000e+00 | max_r(U,D,L)=(1.8e+06,1.8e+06,1.8e+06)
+    [std MS] base__dist_prod_root            : up_r3=(0, 0, 10, 10) | lep=dn=(8, 0, 0) | J!=0=(0, 0, 8) max|J|=0.000e+00 | max_r(U,D,L)=(77,39,1.2e+03)
+    [std MS] base__dist_prod_min             : up_r3=(0, 0, 10, 0) | lep=dn=(10, 0, 10) | J!=0=(0, 0, 0) max|J|=0.000e+00 | max_r(U,D,L)=(1.1e+03,1e+03,1e+03)
+    [std MS] base__dist_sqrt_ten             : up_r3=(0, 0, 10, 0) | lep=dn=(10, 0, 10) | J!=0=(0, 0, 0) max|J|=0.000e+00 | max_r(U,D,L)=(1.4e+03,1.3e+03,1.3e+03)
+    [std MS] base__lampow_prod_ten           : up_r3=(0, 0, 10, 0) | lep=dn=(10, 0, 10) | J!=0=(0, 0, 0) max|J|=0.000e+00 | max_r(U,D,L)=(2.3e+06,2.2e+06,2.2e+06)
+    [std MS] I__dist_prod_ten                : up_r3=(10, 10, 10, 10) | lep=dn=(1, 0, 0) | J!=0=(7, 10, 9) max|J|=4.998e-05 | max_r(U,D,L)=(1.7e+06,1.9e+06,2.3e+06)
+    [std MS] I__dist_prod_root               : up_r3=(10, 10, 10, 10) | lep=dn=(1, 0, 0) | J!=0=(10, 10, 10) max|J|=8.719e-02 | max_r(U,D,L)=(52,41,9.4e+02)
+    [std MS] I__dist_prod_min                : up_r3=(10, 10, 10, 10) | lep=dn=(1, 0, 0) | J!=0=(10, 9, 7) max|J|=4.405e-03 | max_r(U,D,L)=(1.5e+02,1e+03,1e+03)
+    [std MS] I__dist_sqrt_ten                : up_r3=(10, 10, 10, 10) | lep=dn=(1, 0, 0) | J!=0=(10, 10, 10) max|J|=1.671e-03 | max_r(U,D,L)=(1.3e+03,1.4e+03,1.7e+03)
+    [std MS] I__lampow_prod_ten              : up_r3=(10, 10, 10, 10) | lep=dn=(1, 0, 0) | J!=0=(7, 10, 9) max|J|=3.883e-05 | max_r(U,D,L)=(2.2e+06,2.4e+06,2.9e+06)
+    [std MS] K8inv__dist_prod_ten            : up_r3=(10, 10, 10, 10) | lep=dn=(0, 0, 0) | J!=0=(7, 10, 9) max|J|=5.430e-06 | max_r(U,D,L)=(2.3e+06,2.2e+06,4.4e+06)
+    [std MS] K8inv__dist_prod_root           : up_r3=(10, 10, 10, 10) | lep=dn=(0, 0, 0) | J!=0=(10, 10, 10) max|J|=6.826e-02 | max_r(U,D,L)=(10,30,7.7e+02)
+    [std MS] K8inv__dist_prod_min            : up_r3=(10, 10, 10, 10) | lep=dn=(0, 0, 0) | J!=0=(10, 9, 10) max|J|=7.618e-04 | max_r(U,D,L)=(70,7.7e+02,1e+03)
+    [std MS] K8inv__dist_sqrt_ten            : up_r3=(10, 10, 10, 10) | lep=dn=(0, 0, 0) | J!=0=(10, 10, 10) max|J|=2.542e-04 | max_r(U,D,L)=(1.7e+03,1.6e+03,3.3e+03)
+    [std MS] K8inv__lampow_prod_ten          : up_r3=(10, 10, 10, 10) | lep=dn=(0, 0, 0) | J!=0=(6, 10, 9) max|J|=4.218e-06 | max_r(U,D,L)=(2.9e+06,2.8e+06,5.6e+06)
+
+===============================================================================================
+PART 3: OLDER 4x4 AND 3x3 COPY SUBTABLES — Operators, e^{2pi i/3} (s1 s3), and lambda_N
+===============================================================================================
+  [Older 4x4 & 3x3, Standard Order, no leg weights]:
+    base            : 4x4 eq(L,U)=(True, True) | 3x3 r3(L,D,U,Uc0)=(0, 0, 0, 0)/4 | lep=dn=0/4 | J!=0(tr,om)=(0, 0) max|J|=0.000e+00
+    K8inv_real      : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(4, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(0, 4) max|J|=0.000e+00
+    ImK8inv_real    : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(4, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(0, 4) max|J|=0.000e+00
+    PiA_real        : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(2, 4, 4, 2)/4 | lep=dn=0/4 | J!=0(tr,om)=(0, 4) max|J|=0.000e+00
+    PiB_real        : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(2, 4, 4, 2)/4 | lep=dn=0/4 | J!=0(tr,om)=(0, 4) max|J|=0.000e+00
+    Q13_real        : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(1, 4, 4, 2)/4 | lep=dn=0/4 | J!=0(tr,om)=(0, 4) max|J|=0.000e+00
+    Q18_real        : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(4, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(0, 4) max|J|=0.000e+00
+    Q25_real        : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(4, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(0, 4) max|J|=0.000e+00
+    I               : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(4, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(4, 4) max|J|=2.278e-02
+    K8inv           : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(4, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(4, 4) max|J|=9.452e-03
+    ImK8inv         : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(4, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(4, 4) max|J|=2.060e-02
+    PiA             : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(4, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(4, 4) max|J|=1.935e-02
+    PiB             : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(4, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(4, 4) max|J|=2.591e-02
+    Q13             : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(1, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(4, 4) max|J|=1.075e-02
+    Q18             : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(4, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(4, 4) max|J|=5.553e-02
+    Q25             : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(4, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(4, 4) max|J|=3.199e-02
+    Q13_skew        : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(4, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(4, 4) max|J|=1.618e-02
+    Q18_skew        : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(4, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(4, 4) max|J|=5.521e-02
+    Q25_skew        : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(4, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(4, 4) max|J|=1.669e-02
+    13_J13          : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(1, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(4, 4) max|J|=4.983e-03
+    9_Phi3          : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(0, 4, 4, 0)/4 | lep=dn=0/4 | J!=0(tr,om)=(0, 2) max|J|=0.000e+00
+    I_plus_13J13    : 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(4, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(4, 4) max|J|=3.282e-03
+    K8inv_plus_13J13: 4x4 eq(L,U)=(False, False) | 3x3 r3(L,D,U,Uc0)=(4, 4, 4, 4)/4 | lep=dn=0/4 | J!=0(tr,om)=(4, 4) max|J|=1.124e-02
+
+===============================================================================================
+PART 4: GUIDE LAST — PDG 2026 & M_Z Comparison (Mass ratios, 9-fermion fits, CKM, J_CKM)
+===============================================================================================
+  Total evaluated records across plain 5-2 and older 3x3: 10862
+
+  [PDG] Mass ratio hits (within <= 1.3x): up=0, down=120, lep=0, simultaneous_ratios=0, full9_pass=0
+    Best up  (1.392x): plain52 std K8inv dist_prod_root 12 c0_strict ratios=(451.2922570447748, 97.41469377579703)
+    Best dn  (1.068x): plain52 bip_fixed K8inv dist_prod_ten 34 trace_wide ratios=(19.46071623363005, 48.127387395602945)
+    Best lep (1.315x): old_3x3 std Q18 lampow_18_25_38 (2, 3, 4) trace ratios=(196.96846798299725, 12.78506970153104)
+    Best simultaneous (U,D,L) within (2.802x): plain52 std K8inv dist_sqrt_ten 13 omega_strict
+      DN HIT (1.068x): plain52 bip_fixed K8inv dist_prod_ten 34 trace_wide r=(19.46071623363005, 48.127387395602945)
+      DN HIT (1.090x): plain52 bip_fixed K8inv dist_prod_ten 24 c0_strict r=(21.546140921902467, 45.555787581225154)
+      DN HIT (1.098x): plain52 bip_fixed I dist_prod_ten 34 trace_wide r=(18.418290774382132, 49.48650860784325)
+
+  [MZ_MEM] Mass ratio hits (within <= 1.3x): up=0, down=129, lep=0, simultaneous_ratios=0, full9_pass=0
+    Best up  (1.438x): plain52 std PiA dist_prod_root 23 c0_strict ratios=(701.0384417631612, 225.16163780876116)
+    Best dn  (1.012x): plain52 bip_fixed I dist_prod_ten 34 omega_wide ratios=(18.73363071198361, 52.96218462019189)
+    Best lep (1.330x): old_3x3 std Q18 lampow_18_25_38 (2, 3, 4) trace ratios=(196.96846798299725, 12.78506970153104)
+    Best simultaneous (U,D,L) within (5.351x): plain52 std Q25 dist_sqrt_ten 13 c0_strict
+      DN HIT (1.012x): plain52 bip_fixed I dist_prod_ten 34 omega_wide r=(18.73363071198361, 52.96218462019189)
+      DN HIT (1.047x): plain52 std base lampow_prod_ten 34 trace_wide r=(18.822921536995445, 55.03921253057235)
+      DN HIT (1.047x): plain52 std 9_Phi3 lampow_prod_ten 34 trace_wide r=(18.822921536995445, 55.03921253057235)
+
+  [CKM & Jarlskog Guide vs PDG 2026] Total valid CKM=9297, J_CKM!=0=8087, hierarchical(|Vub|<|Vcb|<|Vus|, |J| in [1e-6,1e-3])=444
+  Top 15 closest CKM (by max factor on |Vus|, |Vcb|, |Vub|, |J|):
+    maxF=   1.59x | plain52 std       Q18            dist_sqrt_ten   34       trace_wide   | V=(0.1417, 0.0667, 0.00427), J=+3.8422e-05
+    maxF=   1.59x | plain52 bip_g8    Q18            dist_sqrt_ten   34       trace_wide   | V=(0.1417, 0.0667, 0.00427), J=+3.8422e-05
+    maxF=   1.77x | plain52 std       Q25            dist_prod_min   34       trace_wide   | V=(0.3490, 0.0264, 0.00665), J=-2.6027e-05
+    maxF=   1.77x | plain52 bip_g8    Q25            dist_prod_min   34       trace_wide   | V=(0.3490, 0.0264, 0.00665), J=-2.6027e-05
+    maxF=   1.84x | plain52 std       Q18            dist_sqrt_ten   34       trace_strict | V=(0.1574, 0.0584, 0.00693), J=+1.9580e-05
+    maxF=   1.84x | plain52 bip_g8    Q18            dist_sqrt_ten   34       trace_strict | V=(0.1574, 0.0584, 0.00693), J=+1.9580e-05
+    maxF=   1.91x | plain52 std       PiB            lampow_prod_ten 4X       omega_strict | V=(0.3834, 0.0219, 0.00717), J=-5.4616e-05
+    maxF=   1.91x | plain52 bip_g8    PiB            lampow_prod_ten 4X       omega_strict | V=(0.3834, 0.0219, 0.00717), J=-5.4616e-05
+    maxF=   2.20x | plain52 std       PiA            dist_prod_min   34       trace_strict | V=(0.2495, 0.0532, 0.00829), J=-6.4498e-05
+    maxF=   2.20x | plain52 bip_g8    PiA            dist_prod_min   34       trace_strict | V=(0.2495, 0.0532, 0.00829), J=-6.4498e-05
+    maxF=   2.22x | plain52 std       PiB            dist_prod_ten   4X       omega_strict | V=(0.3834, 0.0248, 0.00813), J=-7.0265e-05
+    maxF=   2.22x | plain52 bip_g8    PiB            dist_prod_ten   4X       omega_strict | V=(0.3834, 0.0248, 0.00813), J=-7.0265e-05
+    maxF=   2.26x | old_3x3 std       I              lampow_18_25_38 (1, 2, 4) omega        | V=(0.0997, 0.0940, 0.00317), J=+2.0265e-05
+    maxF=   2.26x | old_3x3 bip_g8    I              lampow_18_25_38 (1, 2, 4) omega        | V=(0.0997, 0.0940, 0.00317), J=+2.0265e-05
+    maxF=   2.44x | old_3x3 std       I              dist_18_25_38   (1, 2, 4) omega        | V=(0.1041, 0.1023, 0.00372), J=+2.5351e-05
+  Top 10 hierarchical CKM (|Vub|<|Vcb|<|Vus|, |J| in [1e-6, 1e-3]):
+    maxF=   1.59x | plain52 std       Q18            dist_sqrt_ten   34       trace_wide   | V=(0.1417, 0.0667, 0.00427), J=+3.8422e-05
+    maxF=   1.59x | plain52 bip_g8    Q18            dist_sqrt_ten   34       trace_wide   | V=(0.1417, 0.0667, 0.00427), J=+3.8422e-05
+    maxF=   1.77x | plain52 std       Q25            dist_prod_min   34       trace_wide   | V=(0.3490, 0.0264, 0.00665), J=-2.6027e-05
+    maxF=   1.77x | plain52 bip_g8    Q25            dist_prod_min   34       trace_wide   | V=(0.3490, 0.0264, 0.00665), J=-2.6027e-05
+    maxF=   1.84x | plain52 std       Q18            dist_sqrt_ten   34       trace_strict | V=(0.1574, 0.0584, 0.00693), J=+1.9580e-05
+    maxF=   1.84x | plain52 bip_g8    Q18            dist_sqrt_ten   34       trace_strict | V=(0.1574, 0.0584, 0.00693), J=+1.9580e-05
+    maxF=   1.91x | plain52 std       PiB            lampow_prod_ten 4X       omega_strict | V=(0.3834, 0.0219, 0.00717), J=-5.4616e-05
+    maxF=   1.91x | plain52 bip_g8    PiB            lampow_prod_ten 4X       omega_strict | V=(0.3834, 0.0219, 0.00717), J=-5.4616e-05
+    maxF=   2.20x | plain52 std       PiA            dist_prod_min   34       trace_strict | V=(0.2495, 0.0532, 0.00829), J=-6.4498e-05
+    maxF=   2.20x | plain52 bip_g8    PiA            dist_prod_min   34       trace_strict | V=(0.2495, 0.0532, 0.00829), J=-6.4498e-05
+
+  Summary of unit-amount Plain 5-2 CKM (trace_strict, standard order):
+    I         : valid=10/10, J!=0=10, |J| range=[1.449e-03, 6.593e-02], |Vus| range=[0.1673, 0.9119]
+    K8inv     : valid=10/10, J!=0=10, |J| range=[4.781e-03, 6.843e-02], |Vus| range=[0.2507, 0.8571]
+    ImK8inv   : valid=10/10, J!=0=10, |J| range=[2.897e-03, 6.972e-02], |Vus| range=[0.2759, 0.9292]
+    PiA       : valid= 5/10, J!=0= 5, |J| range=[2.685e-03, 4.247e-02], |Vus| range=[0.0242, 0.5678]
+    Q13       : valid=10/10, J!=0=10, |J| range=[9.216e-04, 1.669e-02], |Vus| range=[0.0074, 0.7561]
+    Q18       : valid=10/10, J!=0=10, |J| range=[3.312e-04, 3.175e-02], |Vus| range=[0.3298, 0.9316]
+    Q25       : valid=10/10, J!=0=10, |J| range=[7.297e-04, 2.753e-02], |Vus| range=[0.1491, 0.8653]
+    13_J13    : valid= 9/10, J!=0= 9, |J| range=[2.630e-04, 6.779e-02], |Vus| range=[0.0881, 0.6765]
+    9_Phi3    : valid= 0/10, J!=0= 0, |J| range=[0.000e+00, 0.000e+00], |Vus| range=[0.0000, 0.0000]
+
+Done in 93.43s.

@@ -1,0 +1,10 @@
+budget grew by 7.38905609893065 ; wanted ruler against far away [1.         1.00366648 1.01101957 1.02209953]
+R0 paper one, D=0.25: n(far) 0.250000 (start 0.25); ruler against far [1.         1.00367188 1.01103581 1.02213219]; paper one's [1.   1.21 1.69 2.56]
+R1 fixed rate, D=0.25: n(far)/budget^2 0.925926; ruler against far [1.         1.00396012 1.01190398 1.02387884]
+     closed form misfit 5.15e-14; (ruler-1)/(wanted-1) [1.08008593 1.0802573  1.0805132 ]; 1+2h/D = 1.0800
+R0 paper one, D=1.0: n(far) 0.250000 (start 0.25); ruler against far [1.         1.00366783 1.01102363 1.02210768]; paper one's [1.   1.21 1.69 2.56]
+R1 fixed rate, D=1.0: n(far)/budget^2 0.980392; ruler against far [1.         1.00373988 1.01124059 1.02254404]
+     closed form misfit 2.66e-14; (ruler-1)/(wanted-1) [1.02001905 1.02005703 1.02011375]; 1+2h/D = 1.0200
+R2 pairs: ruler against far, misfit 2.220446049250313e-16
+R2 whole numbers N=5: mean pairs against far [1.         1.00381413 1.01080438 1.02082513]; (theta/theta_far)^2 [1.         1.00366648 1.01101957 1.02209953]; exact mean [0.625      0.62729155 0.63188723 0.63881221], drawn [0.624978   0.62736175 0.6317305  0.63799325]
+R2 whole numbers N=40: mean pairs against far [1.         1.00390445 1.01201207 1.02187295]; (theta/theta_far)^2 [1.         1.00366648 1.01101957 1.02209953]; exact mean [12.1875     12.23218525 12.32180107 12.45683806], drawn [12.18501525 12.232591   12.3313825  12.4515375 ]

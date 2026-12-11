@@ -1,0 +1,209 @@
+== 0. the ground ==
+link Gram: [[0, -1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, -1], [-1, -1, -1, 0]]
+links perpendicular to all 8 simple roots of E8: True
+s_10, s_11, s_12 on the links (image index of n_1..n_4): (1, 0, 2, 3) (0, 2, 1, 3) (0, 1, 3, 2) | they fix every E8 root: True
+  => alpha + a n_i is a real root of E12 for every link (alpha - a delta is one of E9; the S_4 of s_10, s_11, s_12 moves the link)
+
+== 1. the object: r1 = alpha + a n_i, r2 = -alpha + b n_j ==
+same link, all 240 alpha, 4 links, a, b in -3..3: exceptions to (|r1|^2, |r2|^2, <r1,r2>, |sum|^2) = (2, 2, -2, 0) and sum = (a+b) n_i: 0
+   ('one link', 2, 2, -2, 0) x 47040
+   ('two links', 'ab=-1', 2, 2, -1, 2) x 5760
+   ('two links', 'ab=-2', 2, 2, 0, 4) x 11520
+   ('two links', 'ab=-3', 2, 2, 1, 6) x 11520
+   ('two links', 'ab=-4', 2, 2, 2, 8) x 5760
+   ('two links', 'ab=-6', 2, 2, 4, 12) x 11520
+   ('two links', 'ab=-9', 2, 2, 7, 18) x 5760
+   ('two links', 'ab=0', 2, 2, -2, 0) x 37440
+   ('two links', 'ab=1', 2, 2, -3, -2) x 5760
+   ('two links', 'ab=2', 2, 2, -4, -4) x 11520
+   ('two links', 'ab=3', 2, 2, -5, -6) x 11520
+   ('two links', 'ab=4', 2, 2, -6, -8) x 5760
+   ('two links', 'ab=6', 2, 2, -8, -12) x 11520
+   ('two links', 'ab=9', 2, 2, -11, -18) x 5760
+two links: <r1, r2> = -2 - a b, |sum|^2 = -2 a b: null only when a b = 0 (one member has no link part).
+null vectors of M with |a_i| <= 2 (zero included): 57 | classes: {(2, 2, 2, 2): 8, (2, 2, 1, 0): 24, (2, 0, 0, 0): 8, (1, 1, 1, 1): 8, (1, 0, 0, 0): 8, (0, 0, 0, 0): 1}
+E8 products over ordered pairs of roots: {-2: 240, -1: 13440, 0: 30240, 1: 13440, 2: 240}
+ordered pairs of roots (alpha + m1, beta + m2) of E12 with a null or zero sum, by (<alpha,beta>, <m1,m2>):
+   <alpha,beta> = -2, <m1,m2> =  0: 240 x 289 = 69360
+   <alpha,beta> = -1, <m1,m2> = -1: 13440 x 240 = 3225600
+   <alpha,beta> =  0, <m1,m2> = -2: 30240 x 288 = 8709120
+   <alpha,beta> =  1, <m1,m2> = -3: 13440 x 112 = 1505280
+   <alpha,beta> =  2, <m1,m2> = -4: 240 x 192 = 46080
+null m1, m2 with <m1,m2> = 0 (what E8 parts +-alpha need): {('parallel, off the links', True): 112, ('one is zero', True): 113, ('parallel, on a link', True): 64}  (True = proportional)
+  example off the links: m = (1,1,1,-1), norm 0 ; (alpha + m) + (-alpha + 2m) = 3m, a null vector on no link
+s_r1 s_r2 for alpha + 2 n_1, -alpha + n_1: (T - 1)^2 = 0: False | (T - 1)^3 = 0: True | (T - 1)^2 = 0 on E8 + the link: True | T = 1: False | T fixes n_1: True  (infinite order, (T-1)x = -<x,r2> s - <x,s> r1 with s the null sum: a shear along the link, CRY-1619's 'product -2 is a translation')
+  the true opposite (a + b = 0): s_r s_(-r) = 1: True
+
+== 2. charges of the sum c n_i ==
+product of each link with the day vector b of each of the 256 orders: all zero: True
+the five chi (day sum 6): 5 | product of each link with each: all zero: True
+  old          charge: linear on the 240 roots: True; direction norm 4/3; product with each link: ['0', '0', '0', '0']
+  old          Y     : linear on the 240 roots: True; direction norm 5/6; product with each link: ['0', '0', '0', '0']
+  old          T3    : linear on the 240 roots: True; direction norm 1/2; product with each link: ['0', '0', '0', '0']
+  tick's frame charge: linear on the 240 roots: True; direction norm 4/3; product with each link: ['0', '0', '0', '0']
+  tick's frame Y     : linear on the 240 roots: True; direction norm 5/6; product with each link: ['0', '0', '0', '0']
+  tick's frame T3    : linear on the 240 roots: True; direction norm 1/2; product with each link: ['0', '0', '0', '0']
+  old colour: simple root a_1: product with each link: [0, 0, 0, 0]
+  old colour: simple root a_3: product with each link: [0, 0, 0, 0]
+  tick's-frame colour and weak directions (the five vectors CS5): product with each link: all zero: True
+  the sum has no E8 part, so alpha is not restricted: all 240 roots, 120 unordered pairs {alpha, -alpha} per link and per (a, b).
+  if a and b are the members' own day sums: a + b = f(alpha) + f(-alpha): {0: 240} => the sum is the ZERO vector for all 240, in all orders: True
+
+== 3. emission, absorption, Compton with k = c n_i ==
+<v - c n_i, v - c n_i> = <v,v> + 2 c p_i,  p_i = -<v, n_i> = T - f_i.  Same body after: p_i = 0.
+(root, link) with p_i = 0: 48 | by sign of <v,v>: {'space-like': 48} | norms: {2: 32, 8: 16} | old kinds: {'d': 4, 'u': 4, 'other_triplet_or_10_6': 16, 'd^c': 4, 'u^c': 4, '-u^c': 4, '-d^c': 4, '-u': 4, '-d': 4}
+time-like frames: 182 | least |p_i| among them: 1
+ordered (alpha, alpha') with v(alpha) - v(alpha') = c n_i, c != 0: 608 | c: {-4: 304, 4: 304} | link: {1: 152, 2: 152, 3: 152, 4: 152}
+   same norm: 64 | same old kind: 32 {'Higgs_10_6': 32} | same tick's-frame kind: 408 {'Q': 92, 'ubar(u)': 12, 'X': 8, 'Qbar': 92, 'd^c': 52, 'dbar': 52, 'Lbar': 32, 'nu^c/singlet': 20, 'L': 32, 'gluon': 4, 'u^c': 12}
+   same old kind AND both time-like: 32 | alpha - alpha' a root: 0
+   with an electron-type root on both sides: 4 (of 24 electron-type roots)
+a pair of bodies, V = v(a) + v(b) -> v(a') + v(b') + c n_i, kinds of a and of b kept (old labels; generations free):
+   e    + -d   : 16 solutions; c: {-8: 8, 8: 8}; both bodies change: 16; charge, T3, Y and colour kept: 0; <V,V> - <V',V'>: {-240: 4, -144: 4, 144: 4, 240: 4}
+   e    + -d^c : 16 solutions; c: {-8: 8, 8: 8}; both bodies change: 16; charge, T3, Y and colour kept: 0; <V,V> - <V',V'>: {-240: 4, -144: 4, 144: 4, 240: 4}
+   e    + -u   : 16 solutions; c: {-8: 8, 8: 8}; both bodies change: 16; charge, T3, Y and colour kept: 0; <V,V> - <V',V'>: {-384: 4, -288: 4, 288: 4, 384: 4}
+   e    + -u^c : 16 solutions; c: {-8: 8, 8: 8}; both bodies change: 16; charge, T3, Y and colour kept: 0; <V,V> - <V',V'>: {-192: 4, -96: 4, 96: 4, 192: 4}
+   e    + d    : 16 solutions; c: {-8: 8, 8: 8}; both bodies change: 16; charge, T3, Y and colour kept: 0; <V,V> - <V',V'>: {-288: 4, -192: 4, 192: 4, 288: 4}
+   e    + d^c  : 16 solutions; c: {-8: 8, 8: 8}; both bodies change: 16; charge, T3, Y and colour kept: 0; <V,V> - <V',V'>: {-288: 4, -192: 4, 192: 4, 288: 4}
+   e    + u    : 16 solutions; c: {-8: 8, 8: 8}; both bodies change: 16; charge, T3, Y and colour kept: 0; <V,V> - <V',V'>: {-144: 4, -48: 4, 48: 4, 144: 4}
+   e    + u^c  : 16 solutions; c: {-8: 8, 8: 8}; both bodies change: 16; charge, T3, Y and colour kept: 0; <V,V> - <V',V'>: {-336: 4, -240: 4, 240: 4, 336: 4}
+   e^c  + -d   : 16 solutions; c: {-8: 8, 8: 8}; both bodies change: 16; charge, T3, Y and colour kept: 0; <V,V> - <V',V'>: {-240: 4, -144: 4, 144: 4, 240: 4}
+   e^c  + -d^c : 16 solutions; c: {-8: 8, 8: 8}; both bodies change: 16; charge, T3, Y and colour kept: 0; <V,V> - <V',V'>: {-240: 4, -144: 4, 144: 4, 240: 4}
+   e^c  + -u   : 16 solutions; c: {-8: 8, 8: 8}; both bodies change: 16; charge, T3, Y and colour kept: 0; <V,V> - <V',V'>: {-96: 4, 0: 8, 96: 4}
+   e^c  + -u^c : 16 solutions; c: {-8: 8, 8: 8}; both bodies change: 16; charge, T3, Y and colour kept: 0; <V,V> - <V',V'>: {-288: 4, -192: 4, 192: 4, 288: 4}
+   e^c  + d    : 16 solutions; c: {-8: 8, 8: 8}; both bodies change: 16; charge, T3, Y and colour kept: 0; <V,V> - <V',V'>: {-192: 4, -96: 4, 96: 4, 192: 4}
+   e^c  + d^c  : 16 solutions; c: {-8: 8, 8: 8}; both bodies change: 16; charge, T3, Y and colour kept: 0; <V,V> - <V',V'>: {-192: 4, -96: 4, 96: 4, 192: 4}
+   e^c  + u    : 16 solutions; c: {-8: 8, 8: 8}; both bodies change: 16; charge, T3, Y and colour kept: 0; <V,V> - <V',V'>: {-336: 4, -240: 4, 240: 4, 336: 4}
+   e^c  + u^c  : 16 solutions; c: {-8: 8, 8: 8}; both bodies change: 16; charge, T3, Y and colour kept: 0; <V,V> - <V',V'>: {-144: 4, -48: 4, 48: 4, 144: 4}
+   total: 256
+   same two roots, the second frame in another of its four cyclic alignments: k on one link: 0 | least <k,k>: 12 (> 0: never light)
+Compton with both on links: v + c n_i = v' + c' n_j, <v',v'> = <v,v>:  c' p_j - c p_i = -c c' <n_i,n_j>... i = j forces c' = c (p_i != 0);
+   i != j: c' = c p_i / (p_j + c): (p_j + c) divides p_i p_j; 1 - cos theta = m^2 / (p_i p_j), the same for every c; 1/w' - 1/w = (1 - cos theta)/m.
+   the observer's own frame w = (1,1,1,1): m^2 = 12 , p = 3: 1 - cos = 4/3 for every pair of links: cos = -1/3, the tetrahedron
+   frame (-6, -6, -6, -6) (other_triplet_or_10_6/e^c; x2): m^2 = 432, p = [-18, -18, -18, -18]: all whole solutions 348, with w, w' > 0: 84; relation fails: 0;
+       1 - cos theta_ij: 1 values: ['4/3'] | cos: ['-1/3']
+       v' a root's frame: 0; of an electron-type root: 0
+       link 1 -> link 2, (c, c') with w, w' > 0: 7: [(-306, -17), (-144, -16), (-90, -15), (-63, -14), (-36, -12), (-18, -9), (-9, -6)] 
+   frame (-6, -5, -4, -3) (u/e^c; x1): m^2 = 238, p = [-12, -13, -14, -15]: all whole solutions 300, with w, w' > 0: 72; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['17/15', '238/195', '17/13', '119/90', '17/12', '119/78'] | cos: ['-2/15', '-43/195', '-4/13', '-29/90', '-5/12', '-41/78']
+       v' a root's frame: 2, e.g. (3, 1, -2, -2, (-4, -5, -6, -3)) -> ['-e']; of an electron-type root: 2, e.g. (3, 1, -2, -2, (-4, -5, -6, -3))
+       link 1 -> link 2, (c, c') with w, w' > 0: 5: [(-143, -11), (-65, -10), (-39, -9), (-26, -8), (-13, -6)] 
+   frame (-6, -4, -2, -4) (other_triplet_or_10_6/e^c; x1): m^2 = 184, p = [-10, -12, -14, -12]: all whole solutions 352, with w, w' > 0: 85; relation fails: 0;
+       1 - cos theta_ij: 4 values: ['23/21', '23/18', '46/35', '23/15'] | cos: ['-2/21', '-5/18', '-11/35', '-8/15']
+       v' a root's frame: 1, e.g. (3, 1, -4, -4, (-2, -4, -6, -4)) -> ['other_triplet_or_10_6']; of an electron-type root: 0
+       link 1 -> link 2, (c, c') with w, w' > 0: 7: [(-108, -9), (-48, -8), (-28, -7), (-18, -6), (-12, -5), (-8, -4), (-3, -2)] 
+   frame (-6, -3, -4, -5) (-e/e^c; x1): m^2 = 238, p = [-12, -15, -14, -13]: all whole solutions 300, with w, w' > 0: 72; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['17/15', '238/195', '17/13', '119/90', '17/12', '119/78'] | cos: ['-2/15', '-43/195', '-4/13', '-29/90', '-5/12', '-41/78']
+       v' a root's frame: 2, e.g. (2, 4, -2, -2, (-6, -5, -4, -3)) -> ['u']; of an electron-type root: 1, e.g. (2, 4, -2, -2, (-6, -5, -4, -3))
+       link 1 -> link 2, (c, c') with w, w' > 0: 8: [(-165, -11), (-75, -10), (-45, -9), (-30, -8), (-21, -7), (-15, -6), (-5, -3), (-3, -2)] 
+   frame (-5, -6, -3, -4) (-e/X; x1): m^2 = 238, p = [-13, -12, -15, -14]: all whole solutions 300, with w, w' > 0: 72; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['17/15', '238/195', '17/13', '119/90', '17/12', '119/78'] | cos: ['-2/15', '-43/195', '-4/13', '-29/90', '-5/12', '-41/78']
+       v' a root's frame: 2, e.g. (3, 1, -2, -2, (-3, -6, -5, -4)) -> ['u']; of an electron-type root: 0
+       link 1 -> link 2, (c, c') with w, w' > 0: 6: [(-144, -12), (-66, -11), (-40, -10), (-27, -9), (-14, -7), (-1, -1)] 
+   frame (-5, -4, -3, -2) (e^c/X; x1): m^2 = 142, p = [-9, -10, -11, -12]: all whole solutions 252, with w, w' > 0: 60; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['71/66', '71/60', '71/55', '71/54', '142/99', '71/45'] | cos: ['-5/66', '-11/60', '-16/55', '-17/54', '-43/99', '-26/45']
+       v' a root's frame: 2, e.g. (3, 1, -2, -2, (-3, -4, -5, -2)) -> ['-u^c']; of an electron-type root: 0
+       link 1 -> link 2, (c, c') with w, w' > 0: 5: [(-80, -8), (-35, -7), (-20, -6), (-8, -4), (-5, -3)] 
+   frame (-4, -5, -6, -3) (-e/ubar(u); x1): m^2 = 238, p = [-14, -13, -12, -15]: all whole solutions 300, with w, w' > 0: 72; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['17/15', '238/195', '17/13', '119/90', '17/12', '119/78'] | cos: ['-2/15', '-43/195', '-4/13', '-29/90', '-5/12', '-41/78']
+       v' a root's frame: 2, e.g. (1, 3, -2, -2, (-6, -5, -4, -3)) -> ['u']; of an electron-type root: 1, e.g. (1, 3, -2, -2, (-6, -5, -4, -3))
+       link 1 -> link 2, (c, c') with w, w' > 0: 4: [(-169, -13), (-78, -12), (-13, -7), (-1, -1)] 
+   frame (-4, -3, -2, -5) (e^c/ubar(u); x1): m^2 = 142, p = [-10, -11, -12, -9]: all whole solutions 252, with w, w' > 0: 60; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['71/66', '71/60', '71/55', '71/54', '142/99', '71/45'] | cos: ['-5/66', '-11/60', '-16/55', '-17/54', '-43/99', '-26/45']
+       v' a root's frame: 2, e.g. (2, 4, -2, -2, (-4, -5, -2, -3)) -> ['-u^c']; of an electron-type root: 0
+       link 1 -> link 2, (c, c') with w, w' > 0: 3: [(-99, -9), (-44, -8), (-11, -5)] 
+   frame (-3, -4, -5, -6) (-e/Lbar; x1): m^2 = 238, p = [-15, -14, -13, -12]: all whole solutions 300, with w, w' > 0: 72; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['17/15', '238/195', '17/13', '119/90', '17/12', '119/78'] | cos: ['-2/15', '-43/195', '-4/13', '-29/90', '-5/12', '-41/78']
+       v' a root's frame: 2, e.g. (1, 3, -2, -2, (-5, -4, -3, -6)) -> ['u']; of an electron-type root: 0
+       link 1 -> link 2, (c, c') with w, w' > 0: 8: [(-196, -14), (-91, -13), (-56, -12), (-28, -10), (-21, -9), (-16, -8), (-7, -5), (-1, -1)] 
+   frame (-3, -2, -5, -4) (e^c/Lbar; x1): m^2 = 142, p = [-11, -12, -9, -10]: all whole solutions 252, with w, w' > 0: 60; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['71/66', '71/60', '71/55', '71/54', '142/99', '71/45'] | cos: ['-5/66', '-11/60', '-16/55', '-17/54', '-43/99', '-26/45']
+       v' a root's frame: 2, e.g. (1, 3, -2, -2, (-5, -2, -3, -4)) -> ['-u^c']; of an electron-type root: 0
+       link 1 -> link 2, (c, c') with w, w' > 0: 5: [(-120, -10), (-54, -9), (-32, -8), (-21, -7), (-10, -5)] 
+   frame (-2, -5, -4, -3) (e^c/d^c; x1): m^2 = 142, p = [-12, -9, -10, -11]: all whole solutions 252, with w, w' > 0: 60; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['71/66', '71/60', '71/55', '71/54', '142/99', '71/45'] | cos: ['-5/66', '-11/60', '-16/55', '-17/54', '-43/99', '-26/45']
+       v' a root's frame: 2, e.g. (1, 3, -2, -2, (-4, -5, -2, -3)) -> ['-u^c']; of an electron-type root: 0
+       link 1 -> link 2, (c, c') with w, w' > 0: 6: [(-99, -11), (-45, -10), (-27, -9), (-18, -8), (-9, -6), (-3, -3)] 
+   frame (2, 5, 4, 3) (-e^c/dbar; x1): m^2 = 142, p = [12, 9, 10, 11]: all whole solutions 252, with w, w' > 0: 60; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['71/66', '71/60', '71/55', '71/54', '142/99', '71/45'] | cos: ['-5/66', '-11/60', '-16/55', '-17/54', '-43/99', '-26/45']
+       v' a root's frame: 2, e.g. (1, 3, 2, 2, (4, 5, 2, 3)) -> ['u^c']; of an electron-type root: 0
+       link 1 -> link 2, (c, c') with w, w' > 0: 6: [(3, 3), (9, 6), (18, 8), (27, 9), (45, 10), (99, 11)] 
+   frame (3, 2, 5, 4) (-e^c/L; x1): m^2 = 142, p = [11, 12, 9, 10]: all whole solutions 252, with w, w' > 0: 60; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['71/66', '71/60', '71/55', '71/54', '142/99', '71/45'] | cos: ['-5/66', '-11/60', '-16/55', '-17/54', '-43/99', '-26/45']
+       v' a root's frame: 2, e.g. (1, 3, 2, 2, (5, 2, 3, 4)) -> ['u^c']; of an electron-type root: 0
+       link 1 -> link 2, (c, c') with w, w' > 0: 5: [(10, 5), (21, 7), (32, 8), (54, 9), (120, 10)] 
+   frame (3, 4, 5, 6) (e/L; x1): m^2 = 238, p = [15, 14, 13, 12]: all whole solutions 300, with w, w' > 0: 72; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['17/15', '238/195', '17/13', '119/90', '17/12', '119/78'] | cos: ['-2/15', '-43/195', '-4/13', '-29/90', '-5/12', '-41/78']
+       v' a root's frame: 2, e.g. (1, 3, 2, 2, (5, 4, 3, 6)) -> ['-u']; of an electron-type root: 0
+       link 1 -> link 2, (c, c') with w, w' > 0: 8: [(1, 1), (7, 5), (16, 8), (21, 9), (28, 10), (56, 12), (91, 13), (196, 14)] 
+   frame (4, 3, 2, 5) (-e^c/u^c; x1): m^2 = 142, p = [10, 11, 12, 9]: all whole solutions 252, with w, w' > 0: 60; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['71/66', '71/60', '71/55', '71/54', '142/99', '71/45'] | cos: ['-5/66', '-11/60', '-16/55', '-17/54', '-43/99', '-26/45']
+       v' a root's frame: 2, e.g. (2, 4, 2, 2, (4, 5, 2, 3)) -> ['u^c']; of an electron-type root: 0
+       link 1 -> link 2, (c, c') with w, w' > 0: 3: [(11, 5), (44, 8), (99, 9)] 
+   frame (4, 5, 6, 3) (e/u^c; x1): m^2 = 238, p = [14, 13, 12, 15]: all whole solutions 300, with w, w' > 0: 72; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['17/15', '238/195', '17/13', '119/90', '17/12', '119/78'] | cos: ['-2/15', '-43/195', '-4/13', '-29/90', '-5/12', '-41/78']
+       v' a root's frame: 2, e.g. (1, 3, 2, 2, (6, 5, 4, 3)) -> ['-u']; of an electron-type root: 1, e.g. (1, 3, 2, 2, (6, 5, 4, 3))
+       link 1 -> link 2, (c, c') with w, w' > 0: 4: [(1, 1), (13, 7), (78, 12), (169, 13)] 
+   frame (5, 4, 3, 2) (-e^c/X; x1): m^2 = 142, p = [9, 10, 11, 12]: all whole solutions 252, with w, w' > 0: 60; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['71/66', '71/60', '71/55', '71/54', '142/99', '71/45'] | cos: ['-5/66', '-11/60', '-16/55', '-17/54', '-43/99', '-26/45']
+       v' a root's frame: 2, e.g. (3, 1, 2, 2, (3, 4, 5, 2)) -> ['u^c']; of an electron-type root: 0
+       link 1 -> link 2, (c, c') with w, w' > 0: 5: [(5, 3), (8, 4), (20, 6), (35, 7), (80, 8)] 
+   frame (5, 6, 3, 4) (e/X; x1): m^2 = 238, p = [13, 12, 15, 14]: all whole solutions 300, with w, w' > 0: 72; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['17/15', '238/195', '17/13', '119/90', '17/12', '119/78'] | cos: ['-2/15', '-43/195', '-4/13', '-29/90', '-5/12', '-41/78']
+       v' a root's frame: 2, e.g. (3, 1, 2, 2, (3, 6, 5, 4)) -> ['-u']; of an electron-type root: 0
+       link 1 -> link 2, (c, c') with w, w' > 0: 6: [(1, 1), (14, 7), (27, 9), (40, 10), (66, 11), (144, 12)] 
+   frame (6, 3, 4, 5) (e/ebar; x1): m^2 = 238, p = [12, 15, 14, 13]: all whole solutions 300, with w, w' > 0: 72; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['17/15', '238/195', '17/13', '119/90', '17/12', '119/78'] | cos: ['-2/15', '-43/195', '-4/13', '-29/90', '-5/12', '-41/78']
+       v' a root's frame: 2, e.g. (2, 4, 2, 2, (6, 5, 4, 3)) -> ['-u']; of an electron-type root: 1, e.g. (2, 4, 2, 2, (6, 5, 4, 3))
+       link 1 -> link 2, (c, c') with w, w' > 0: 8: [(3, 2), (5, 3), (15, 6), (21, 7), (30, 8), (45, 9), (75, 10), (165, 11)] 
+   frame (6, 4, 2, 4) (other_triplet_or_10_6/ebar; x1): m^2 = 184, p = [10, 12, 14, 12]: all whole solutions 352, with w, w' > 0: 85; relation fails: 0;
+       1 - cos theta_ij: 4 values: ['23/21', '23/18', '46/35', '23/15'] | cos: ['-2/21', '-5/18', '-11/35', '-8/15']
+       v' a root's frame: 1, e.g. (3, 1, 4, 4, (2, 4, 6, 4)) -> ['other_triplet_or_10_6']; of an electron-type root: 0
+       link 1 -> link 2, (c, c') with w, w' > 0: 7: [(3, 2), (8, 4), (12, 5), (18, 6), (28, 7), (48, 8), (108, 9)] 
+   frame (6, 5, 4, 3) (-u/ebar; x1): m^2 = 238, p = [12, 13, 14, 15]: all whole solutions 300, with w, w' > 0: 72; relation fails: 0;
+       1 - cos theta_ij: 6 values: ['17/15', '238/195', '17/13', '119/90', '17/12', '119/78'] | cos: ['-2/15', '-43/195', '-4/13', '-29/90', '-5/12', '-41/78']
+       v' a root's frame: 2, e.g. (3, 1, 2, 2, (4, 5, 6, 3)) -> ['e']; of an electron-type root: 2, e.g. (3, 1, 2, 2, (4, 5, 6, 3))
+       link 1 -> link 2, (c, c') with w, w' > 0: 5: [(13, 6), (26, 8), (39, 9), (65, 10), (143, 11)] 
+   frame (6, 6, 6, 6) (leptoquark_3_2/ebar; x2): m^2 = 432, p = [18, 18, 18, 18]: all whole solutions 348, with w, w' > 0: 84; relation fails: 0;
+       1 - cos theta_ij: 1 values: ['4/3'] | cos: ['-1/3']
+       v' a root's frame: 0; of an electron-type root: 0
+       link 1 -> link 2, (c, c') with w, w' > 0: 7: [(9, 6), (18, 9), (36, 12), (63, 14), (90, 15), (144, 16), (306, 17)] 
+
+== 4. the pairs under the stabiliser of the link ==
+E9's translations t_beta = s_(beta+delta) s_beta fix the link and send (alpha + a n_1, -alpha + b n_1) to (alpha + a' n_1, -alpha + b' n_1) with a' + b' = a + b: True | a' - a = <alpha, beta> seen: {-2: 21, -1: 1140, 0: 2610, 1: 1248, 2: 21}
+   every alpha has a beta with <alpha, beta> = 1 (56 of them): so for a fixed link and fixed c = a + b all pairs (alpha, a) are ONE orbit; c is the only invariant.
+   the S_3 of the other three links (s_11, s_12) fixes n_1 and every E8 root: it fixes every pair: True (section 0)
+   the plane across the link (n_1's perpendicular in M, modulo n_1), basis n_2 - n_3, n_3 - n_4, Gram [[2, -1], [-1, 2]] : trace of s_11: 0 , of the turn s_11 s_12: -1 (the two-dimensional piece of S_3; a turn by a third)
+   the pair's two vectors have product nought with that plane: True
+   products among the 240: {2: 1, 1: 56, 0: 126, -1: 56, -2: 1}
+   orbits of the stabiliser of one root (mirrors perpendicular to it) on the 240: [1, 1, 56, 56, 126] => 5 orbits on pairs: the commutant has dimension 5: five pieces, each once
+   eigenvalues of A_1 + 3 A_0 + 7 A_(-1) (float, rounded): [-168, -14, 10, 12, 826] max rounding error 2.8421709430404007e-13
+   exact: product of (M - lambda) over these is the zero matrix: True
+   pieces (eigenvalue: dimension, sign under alpha <-> -alpha): {-168: ('8', '-1'), -14: ('84', '1'), 10: ('35', '1'), 12: ('112', '-1'), 826: ('1', '1')}
+   => 240 = 1 + 8 + 35 + 84 + 112 ; even part (unordered pairs, a = b): 120 ; no piece of dimension 2 or 3
+
+== 5. one member alone: alpha + a n_i ==
+products of alpha + a n_i with the 240 roots at E8 (no link part), any a, i: {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1} the same for all 240 alpha: True => it meets (-1) 56
+with beta + d n_i on its own link: the same table (n_i is null): meets 56 for every d
+with beta + d n_j on another link: product <alpha,beta> - a d; number of beta met, by a d:
+   a d = -4: meets   0; all products: {2: 1, 3: 56, 4: 126, 5: 56, 6: 1}
+   a d = -3: meets   0; all products: {1: 1, 2: 56, 3: 126, 4: 56, 5: 1}
+   a d = -2: meets   0; all products: {0: 1, 1: 56, 2: 126, 3: 56, 4: 1}
+   a d = -1: meets   1; all products: {-1: 1, 0: 56, 1: 126, 2: 56, 3: 1}
+   a d =  0: meets  56; all products: {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+   a d =  1: meets 126; all products: {-3: 1, -2: 56, -1: 126, 0: 56, 1: 1}
+   a d =  2: meets  56; all products: {-4: 1, -3: 56, -2: 126, -1: 56, 0: 1}
+   a d =  3: meets   1; all products: {-5: 1, -4: 56, -3: 126, -2: 56, -1: 1}
+   a d =  4: meets   0; all products: {-6: 1, -5: 56, -4: 126, -3: 56, -2: 1}
+   a d =  5: meets   0; all products: {-7: 1, -6: 56, -5: 126, -4: 56, -3: 1}
+   a d =  6: meets   0; all products: {-8: 1, -7: 56, -6: 126, -5: 56, -4: 1}
+with the null sum c n_i itself: 0 (same link, and everything at E8); with d n_j: -c d; with a body's frame v: -c p_i (never 0 for a time-like v)
+with its partner -alpha + b n_i: -2 (section 1): not a meeting
+
+== 6. added after the first pass (said in the lab notes): the scatterings that land on a root's frame ==
+c = c' = f_j - f_i gives v' = v with its entries i and j exchanged (p_j + c = p_i): the mirror in n_i - n_j, a root of E12 (squared length 2 )
+over all time-like root frames: link-to-link scatterings (w, w' > 0) whose v' is a root's frame: 224 | not an exchange of two entries: 0 | (c, c'): {(-4, -4): 24, (-2, -2): 160, (2, 2): 160, (4, 4): 24} | same old kind: {False: 336, True: 32} | same tick's-frame kind: {False: 184, True: 184}
+the 4 single-link differences between electron-type roots (section 3):
+    (-6, -5, -4, -3) u e^c -> (-2, -5, -4, -3) e^c d^c link 1 c -4 | norms -238 -142
+    (2, 5, 4, 3) -e^c dbar -> (6, 5, 4, 3) -u ebar link 1 c -4 | norms -142 -238
+    (-2, -5, -4, -3) e^c d^c -> (-6, -5, -4, -3) u e^c link 1 c 4 | norms -142 -238
+    (6, 5, 4, 3) -u ebar -> (2, 5, 4, 3) -e^c dbar link 1 c 4 | norms -238 -142

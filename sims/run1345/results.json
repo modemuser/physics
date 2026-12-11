@@ -1,0 +1,6073 @@
+{
+ "run": 1345,
+ "status_of_days": "exploring: a guide, not a result; the machine's step is not known",
+ "asserts": [
+  {
+   "what": "240 roots by closure, each of square 2",
+   "against": "Ground.chain",
+   "kind": "Lean"
+  },
+  {
+   "what": "storeys hold 0, 2, 4, 8, 20, 40, 72, 126, 240",
+   "against": "Ground.chain",
+   "kind": "Lean"
+  },
+  {
+   "what": "slabs 2, 2, 4, 12, 20, 32, 54, 114",
+   "against": "Ground.chain",
+   "kind": "Lean"
+  },
+  {
+   "what": "slabs add to 240; with the rank 248",
+   "against": "Ground.chain",
+   "kind": "Lean"
+  },
+  {
+   "what": "below the roof a ceiling is -1, 0 or 1",
+   "against": "Ground.ceiling_range",
+   "kind": "Lean"
+  },
+  {
+   "what": "at the roof the ceiling reaches 2 only at the top root, -2 only at minus it",
+   "against": "Ground.ceiling_roof",
+   "kind": "Lean"
+  },
+  {
+   "what": "half slabs going up 1, 1, 2, 6, 10, 16, 27, 56",
+   "against": "Ground.slab_up_card",
+   "kind": "Lean"
+  },
+  {
+   "what": "another node's mirror keeps a ceiling",
+   "against": "Ground.ceiling_mirror",
+   "kind": "Lean"
+  },
+  {
+   "what": "slab 2 is the root of node 2 and its negative",
+   "against": "Latch.slab_two",
+   "kind": "Lean"
+  },
+  {
+   "what": "slab 2 pairs to nought with storey 1",
+   "against": "Latch.slab_two_blind",
+   "kind": "Lean"
+  },
+  {
+   "what": "slab 3: node 3, node 1 + node 3, and negatives",
+   "against": "Triangle.slab3",
+   "kind": "Lean"
+  },
+  {
+   "what": "colour's roots are six",
+   "against": "Triangle.colour_card",
+   "kind": "Lean"
+  },
+  {
+   "what": "the triangle's turn has order 3",
+   "against": "Triangle.triangleTurn_cubed",
+   "kind": "Lean"
+  },
+  {
+   "what": "minus the triangle's turn has order 6 on colour's six roots",
+   "against": "Triangle.negTriangle_order",
+   "kind": "Lean"
+  },
+  {
+   "what": "degrees 1, 1, 2, 3, 2, 2, 2, 1: node 4 alone has three neighbours",
+   "against": "Hub.degrees, only_hub_three",
+   "kind": "Lean"
+  },
+  {
+   "what": "storey 4 is the 20 differences of two of five slots",
+   "against": "Hub.mem_storey4_iff",
+   "kind": "Lean"
+  },
+  {
+   "what": "hypercharge on the five is forced up to scale: (-2, -2, -2, 3, 3)",
+   "against": "Hub.hyper_unique",
+   "kind": "Lean"
+  },
+  {
+   "what": "T3 = c1 - c3/2, Y = -(5/6) c3, Q = c1 - (4/3) c3 on every vector (checked on the eight nodes; the forms are linear)",
+   "against": "Hub.charges_as_ceilings",
+   "kind": "Lean"
+  },
+  {
+   "what": "Q = T3 + Y (reading B)",
+   "against": "Hub.photon_mix",
+   "kind": "Lean"
+  },
+  {
+   "what": "squared lengths 1/2, 5/6, 4/3",
+   "against": "Hub.lengths_diagram, slot_len",
+   "kind": "Lean"
+  },
+  {
+   "what": "M5 is five times the inverse of storey 4's matrix",
+   "against": "Hub.cartan_mul_M5",
+   "kind": "Lean"
+  },
+  {
+   "what": "the same lengths in the diagram's form",
+   "against": "Hub.lengths_diagram",
+   "kind": "Lean"
+  },
+  {
+   "what": "5/3 and 3/8",
+   "against": "Hub.five_thirds, three_eighths",
+   "kind": "Lean"
+  },
+  {
+   "what": "pair v hyperY = 5 c3 - 6 c4",
+   "against": "Hub.pair_hyperY",
+   "kind": "Lean"
+  },
+  {
+   "what": "the two hypercharges differ on 208 roots, agree on 32",
+   "against": "Hub.readings_differ",
+   "kind": "Lean"
+  },
+  {
+   "what": "the two hypercharges agree on storey 4",
+   "against": "Hub.readings_agree_storey4",
+   "kind": "Lean"
+  },
+  {
+   "what": "slab 4 going up: Y = -5/6; three at T3 -1/2, Q -4/3; three at T3 1/2, Q -1/3",
+   "against": "Hub.slab4_up_charges",
+   "kind": "Lean"
+  },
+  {
+   "what": "nothing but nought in storey 3's span is blind to nodes 1, 2, 3 (its matrix has an inverse)",
+   "against": "Hub.no_hypercharge_below_E4",
+   "kind": "Lean"
+  },
+  {
+   "what": "storey 5 is the 40 signed pairs of five wires",
+   "against": "Four.wires_bijOn",
+   "kind": "Lean"
+  },
+  {
+   "what": "unwires undoes wires on storey 5",
+   "against": "Four.unwires",
+   "kind": "Lean"
+  },
+  {
+   "what": "ceiling 3 = x0 + x1 + x2; twice ceiling 4 = the sum of the five wires (storey 5)",
+   "against": "Four.ceiling3_eq, ceiling4_eq",
+   "kind": "Lean"
+  },
+  {
+   "what": "storey 5 by ceiling 4: ten, ten, twenty",
+   "against": "Four.slab5_ceilings",
+   "kind": "Lean"
+  },
+  {
+   "what": "nodes 2 to 5: 24 roots, the signed pairs among wires 1 to 4",
+   "against": "Four.firstFour_card, firstFour_pairs",
+   "kind": "Lean"
+  },
+  {
+   "what": "the balanced charge on storey 5: 3, 6, 1 and 6, 8, 6",
+   "against": "Four.bl3_values",
+   "kind": "Lean"
+  },
+  {
+   "what": "mirrors of nodes 1, 3, 4, 2 swap wires (0 1), (1 2), (2 3), (3 4)",
+   "against": "Four.mirrors_swap_wires",
+   "kind": "Lean"
+  },
+  {
+   "what": "node 5's mirror sends (x3, x4) to (-x4, -x3)",
+   "against": "Four.mirrors_swap_wires",
+   "kind": "Lean"
+  },
+  {
+   "what": "storey 5's diagram has exactly 2 relabellings",
+   "against": "Four.D5_automorphisms",
+   "kind": "Lean"
+  },
+  {
+   "what": "the A3 on nodes 1, 3, 4: 6 + 3 + 3 by ceiling 3",
+   "against": "Four.A3_split",
+   "kind": "Lean"
+  },
+  {
+   "what": "roots blind to colour by storey: 0, 2, 2, 2, 4",
+   "against": "Four.colour_blind_counts",
+   "kind": "Lean"
+  },
+  {
+   "what": "no coefficient above one in storey 4; three positive roots with one in storey 5",
+   "against": "Four.coeff_one_below, coeff_two_count",
+   "kind": "Lean"
+  },
+  {
+   "what": "sixteen roots of slab 6 go up, sixteen down; sixteen even choices among five",
+   "against": "Ground.slab_up_card, Sixteen.evens_card",
+   "kind": "Lean"
+  },
+  {
+   "what": "the sixteen are, one to one, the even choices among five signs",
+   "against": "Sixteen.up_bijOn",
+   "kind": "Lean"
+  },
+  {
+   "what": "the charge in thirds is the sum of the slot weights over the choice",
+   "against": "Sixteen.up_even_charge",
+   "kind": "Lean"
+  },
+  {
+   "what": "the half going down is the complements (odd choices)",
+   "against": "Sixteen.down_is_odd",
+   "kind": "Lean"
+  },
+  {
+   "what": "the 23 sums over the sixteen all vanish",
+   "against": "Sixteen.sixteen_sums",
+   "kind": "Lean"
+  },
+  {
+   "what": "the five alone: cubic sums 24, 30, mixed 6, -4",
+   "against": "Sixteen.five_alone",
+   "kind": "Lean"
+  },
+  {
+   "what": "the mass pairing's four roots: in storey 5, orthogonal, square 2",
+   "against": "Sixteen.four_roots_storey5",
+   "kind": "Lean"
+  },
+  {
+   "what": "the mass pairing keeps the sixteen, flips slots 0 to 3, turns the charge round, partner orthogonal",
+   "against": "Sixteen.massPair_on_up",
+   "kind": "Lean"
+  },
+  {
+   "what": "a root of the sixteen plus its partner is not a root",
+   "against": "Sixteen.up_sum_not_root",
+   "kind": "Lean"
+  },
+  {
+   "what": "the mass pairing is a word of 20 mirrors of nodes 1 to 5",
+   "against": "Sixteen.massPair_eq_word",
+   "kind": "Lean"
+  },
+  {
+   "what": "the mass pairing is minus one exactly on 24 roots of storey 5 (nodes 2 and 5 alike)",
+   "against": "Sixteen.massPair_neg_iff, massD4_card",
+   "kind": "Lean"
+  },
+  {
+   "what": "a third of q3 is T3 plus the reading-A hypercharge",
+   "against": "computed (Sixteen.q3, Hub.pair_hyperY)",
+   "kind": "computed"
+  },
+  {
+   "what": "the two electric charges agree on storey 4 and differ on 208 roots (where node 5's coefficient is not nought)",
+   "against": "computed (follows Hub.readings_differ)",
+   "kind": "computed"
+  },
+  {
+   "what": "the closing root hangs on node 8 alone",
+   "against": "Roof.closing_pairs, closing_norm",
+   "kind": "Lean"
+  },
+  {
+   "what": "the top root's marks add to 29 (30 with the closing node)",
+   "against": "Roof.marks_sum",
+   "kind": "Lean"
+  },
+  {
+   "what": "the 15th power of E8's own turn is minus the identity",
+   "against": "Roof.coxeter_fifteen",
+   "kind": "Lean"
+  },
+  {
+   "what": "the blind chain 240, 126, 60, 30, 20, 12, 6, 2, 0",
+   "against": "Roof.blind_card",
+   "kind": "Lean"
+  },
+  {
+   "what": "blind roots by storey: 81 counts",
+   "against": "Roof.blind_by_storey",
+   "kind": "Lean"
+  },
+  {
+   "what": "20 roots untouched by colour, weak and hypercharge (reading A): 0, 2, 6, 20 by storey",
+   "against": "Roof.leftover_card, leftover_by_storey",
+   "kind": "Lean"
+  },
+  {
+   "what": "20 under reading B too, a different set: 0, 2, 6, 12, 20; the two share 12",
+   "against": "Roof.leftoverCeil_card, leftover_readings_differ",
+   "kind": "Lean"
+  },
+  {
+   "what": "determinants of storeys 1 to 5: 2, 4, 6, 5, 4",
+   "against": "Roof.determinants_low",
+   "kind": "Lean"
+  },
+  {
+   "what": "determinants of storeys 6, 7, 8: 3, 2, 1",
+   "against": "Space.det_six, det_seven (up to sign there); storey 8 computed",
+   "kind": "Lean"
+  },
+  {
+   "what": "k^2 det = 4^n has a whole k only at n = 2, 5, 8",
+   "against": "Space.S1 (the determinant step)",
+   "kind": "Lean"
+  },
+  {
+   "what": "a frame of n wires exists at storeys 2, 5 and 8 (explicit frames)",
+   "against": "Space.S1, RoofIsThePlace.uP_isFrame",
+   "kind": "Lean"
+  },
+  {
+   "what": "the second four: 24 roots, none below storey 7, 6 at storey 7, 24 at the roof",
+   "against": "Space.blind_card, blind_in_storey",
+   "kind": "Lean"
+  },
+  {
+   "what": "the two fours are each other's blind set",
+   "against": "Space.blind_blind",
+   "kind": "Lean"
+  },
+  {
+   "what": "E8 times the frame's wires is B",
+   "against": "RoofIsThePlace.frame_matrix",
+   "kind": "Lean"
+  },
+  {
+   "what": "wire i of a root is its pairing with the frame's wire i",
+   "against": "RoofIsThePlace.wire_coord",
+   "kind": "Lean"
+  },
+  {
+   "what": "the wires' dot product is the diagram's form",
+   "against": "RoofIsThePlace.wire_dot",
+   "kind": "Lean"
+  },
+  {
+   "what": "node coordinates to wires and back",
+   "against": "computed",
+   "kind": "computed"
+  },
+  {
+   "what": "the 240 on the wires: 112 with two wires at +-1, 128 with all eight at +-1/2 (even number of minus signs)",
+   "against": "RoofIsThePlace.wire_into, wire_onto",
+   "kind": "Lean"
+  },
+  {
+   "what": "a root lies on the first four of wires exactly when it is of nodes 2 to 5",
+   "against": "RoofIsThePlace.first_four_is_nodes_2_to_5",
+   "kind": "Lean"
+  },
+  {
+   "what": "a root lies on the second four of wires exactly when it is blind to the first four",
+   "against": "RoofIsThePlace.second_four_is_blind",
+   "kind": "Lean"
+  },
+  {
+   "what": "the place rule's root (1,3,3,5,4,3,2,1): a root, every wire +1/2, first at the roof, not the top root",
+   "against": "RoofIsThePlace.rho_root, rho_wires, rho_in_storey_eight",
+   "kind": "Lean"
+  },
+  {
+   "what": "the place rule (a quarter of the sum, less the own wire) is minus the mirror in that root",
+   "against": "RoofIsThePlace.place_rule_is_minus_mirror",
+   "kind": "Lean"
+  },
+  {
+   "what": "135 frames of eight wires at the roof; 3 of them put the first four on four wires",
+   "against": "notes/storeys/roof-is-the-place.json (computed there, not Lean)",
+   "kind": "hand-back"
+  },
+  {
+   "what": "the map's frame is one of the three",
+   "against": "computed",
+   "kind": "computed"
+  }
+ ],
+ "plug_in": {
+  "one_chi_root": [
+   {
+    "node_coordinates": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "is_root": true,
+    "in_root_lattice": true,
+    "in_half_lattice": true,
+    "square": 2,
+    "first_storey": 1,
+    "slab": 1,
+    "storeys": [
+     {
+      "storey": 1,
+      "lit": true,
+      "ceiling_of_step_into_it": 1
+     },
+     {
+      "storey": 2,
+      "lit": true,
+      "ceiling_of_step_into_it": 0
+     },
+     {
+      "storey": 3,
+      "lit": true,
+      "ceiling_of_step_into_it": 0
+     },
+     {
+      "storey": 4,
+      "lit": true,
+      "ceiling_of_step_into_it": 0
+     },
+     {
+      "storey": 5,
+      "lit": true,
+      "ceiling_of_step_into_it": 0
+     },
+     {
+      "storey": 6,
+      "lit": true,
+      "ceiling_of_step_into_it": 0
+     },
+     {
+      "storey": 7,
+      "lit": true,
+      "ceiling_of_step_into_it": 0
+     },
+     {
+      "storey": 8,
+      "lit": true,
+      "ceiling_of_step_into_it": 0
+     }
+    ],
+    "ceilings": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "roof_wires": [
+     "1/2",
+     "-1/2",
+     "-1/2",
+     "-1/2",
+     "-1/2",
+     "-1/2",
+     "-1/2",
+     "1/2"
+    ],
+    "wires_touched": 8,
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "kind_at_roof": "all eight wires at +-1/2",
+    "five_wires": [
+     1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "charges": {
+     "weak": 0,
+     "hyper_A": 0,
+     "hyper_B": 0,
+     "electric": 0,
+     "electric_B": 0,
+     "colour_1": 2,
+     "colour_3": -1,
+     "status": "PUT IN (a reading)"
+    },
+    "index": 1,
+    "sixteen": null
+   },
+   {
+    "node_coordinates": [
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "is_root": true,
+    "in_root_lattice": true,
+    "in_half_lattice": true,
+    "square": 2,
+    "first_storey": 1,
+    "slab": 1,
+    "storeys": [
+     {
+      "storey": 1,
+      "lit": true,
+      "ceiling_of_step_into_it": -1
+     },
+     {
+      "storey": 2,
+      "lit": true,
+      "ceiling_of_step_into_it": 0
+     },
+     {
+      "storey": 3,
+      "lit": true,
+      "ceiling_of_step_into_it": 0
+     },
+     {
+      "storey": 4,
+      "lit": true,
+      "ceiling_of_step_into_it": 0
+     },
+     {
+      "storey": 5,
+      "lit": true,
+      "ceiling_of_step_into_it": 0
+     },
+     {
+      "storey": 6,
+      "lit": true,
+      "ceiling_of_step_into_it": 0
+     },
+     {
+      "storey": 7,
+      "lit": true,
+      "ceiling_of_step_into_it": 0
+     },
+     {
+      "storey": 8,
+      "lit": true,
+      "ceiling_of_step_into_it": 0
+     }
+    ],
+    "ceilings": [
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "roof_wires": [
+     "-1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "-1/2"
+    ],
+    "wires_touched": 8,
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "kind_at_roof": "all eight wires at +-1/2",
+    "five_wires": [
+     -1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "charges": {
+     "weak": 0,
+     "hyper_A": 0,
+     "hyper_B": 0,
+     "electric": 0,
+     "electric_B": 0,
+     "colour_1": -2,
+     "colour_3": 1,
+     "status": "PUT IN (a reading)"
+    },
+    "index": 0,
+    "sixteen": null
+   }
+  ],
+  "half_root": {
+   "node_coordinates": [
+    "1/2",
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "is_root": false,
+   "in_root_lattice": false,
+   "in_half_lattice": true,
+   "square": "1/2",
+   "first_storey": 1,
+   "slab": null,
+   "storeys": [
+    {
+     "storey": 1,
+     "lit": true,
+     "ceiling_of_step_into_it": "1/2"
+    },
+    {
+     "storey": 2,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 3,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 4,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 5,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 6,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 7,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 8,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    }
+   ],
+   "ceilings": [
+    "1/2",
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "roof_wires": [
+    "1/4",
+    "-1/4",
+    "-1/4",
+    "-1/4",
+    "-1/4",
+    "-1/4",
+    "-1/4",
+    "1/4"
+   ],
+   "wires_touched": 8,
+   "fours": {
+    "first": true,
+    "second": true
+   },
+   "kind_at_roof": null,
+   "five_wires": [
+    "1/2",
+    "-1/2",
+    0,
+    0,
+    0
+   ],
+   "charges": {
+    "weak": 0,
+    "hyper_A": 0,
+    "hyper_B": 0,
+    "electric": 0,
+    "electric_B": 0,
+    "colour_1": 1,
+    "colour_3": "-1/2",
+    "status": "PUT IN (a reading)"
+   },
+   "index": null,
+   "sixteen": null
+  },
+  "one_roof_wire_0": {
+   "node_coordinates": [
+    0,
+    "1/2",
+    "-1/2",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "is_root": false,
+   "in_root_lattice": false,
+   "in_half_lattice": true,
+   "square": 1,
+   "first_storey": 3,
+   "slab": null,
+   "storeys": [
+    {
+     "storey": 1,
+     "lit": false,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 2,
+     "lit": false,
+     "ceiling_of_step_into_it": "1/2"
+    },
+    {
+     "storey": 3,
+     "lit": true,
+     "ceiling_of_step_into_it": "-1/2"
+    },
+    {
+     "storey": 4,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 5,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 6,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 7,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 8,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    }
+   ],
+   "ceilings": [
+    0,
+    "1/2",
+    "-1/2",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "roof_wires": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wires_touched": 1,
+   "fours": {
+    "first": true,
+    "second": false
+   },
+   "kind_at_roof": null,
+   "five_wires": [
+    0,
+    "-1/2",
+    "1/2",
+    "1/2",
+    "-1/2"
+   ],
+   "charges": {
+    "weak": "1/2",
+    "hyper_A": 0,
+    "hyper_B": 0,
+    "electric": "1/2",
+    "electric_B": "1/2",
+    "colour_1": "1/2",
+    "colour_3": -1,
+    "status": "PUT IN (a reading)"
+   },
+   "index": null,
+   "sixteen": null
+  },
+  "one_roof_wire_7": {
+   "node_coordinates": [
+    2,
+    "5/2",
+    "7/2",
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "is_root": false,
+   "in_root_lattice": false,
+   "in_half_lattice": true,
+   "square": 1,
+   "first_storey": 8,
+   "slab": null,
+   "storeys": [
+    {
+     "storey": 1,
+     "lit": false,
+     "ceiling_of_step_into_it": 2
+    },
+    {
+     "storey": 2,
+     "lit": false,
+     "ceiling_of_step_into_it": "5/2"
+    },
+    {
+     "storey": 3,
+     "lit": false,
+     "ceiling_of_step_into_it": "7/2"
+    },
+    {
+     "storey": 4,
+     "lit": false,
+     "ceiling_of_step_into_it": 5
+    },
+    {
+     "storey": 5,
+     "lit": false,
+     "ceiling_of_step_into_it": 4
+    },
+    {
+     "storey": 6,
+     "lit": false,
+     "ceiling_of_step_into_it": 3
+    },
+    {
+     "storey": 7,
+     "lit": false,
+     "ceiling_of_step_into_it": 2
+    },
+    {
+     "storey": 8,
+     "lit": true,
+     "ceiling_of_step_into_it": 1
+    }
+   ],
+   "ceilings": [
+    2,
+    "5/2",
+    "7/2",
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "roof_wires": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "wires_touched": 1,
+   "fours": {
+    "first": false,
+    "second": true
+   },
+   "kind_at_roof": null,
+   "five_wires": null,
+   "charges": {
+    "weak": 0,
+    "hyper_A": "-1/6",
+    "hyper_B": "-25/6",
+    "electric": "-1/6",
+    "electric_B": "-25/6",
+    "colour_1": "1/2",
+    "colour_3": 0,
+    "status": "PUT IN (a reading)"
+   },
+   "index": null,
+   "sixteen": null
+  },
+  "one_wire_of_storey_2": {
+   "node_coordinates": [
+    "1/2",
+    "1/2",
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "is_root": false,
+   "in_root_lattice": false,
+   "in_half_lattice": true,
+   "square": 1,
+   "first_storey": 2,
+   "slab": null,
+   "storeys": [
+    {
+     "storey": 1,
+     "lit": false,
+     "ceiling_of_step_into_it": "1/2"
+    },
+    {
+     "storey": 2,
+     "lit": true,
+     "ceiling_of_step_into_it": "1/2"
+    },
+    {
+     "storey": 3,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 4,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 5,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 6,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 7,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 8,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    }
+   ],
+   "ceilings": [
+    "1/2",
+    "1/2",
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "roof_wires": [
+    "3/4",
+    "1/4",
+    "-1/4",
+    "-1/4",
+    "-1/4",
+    "-1/4",
+    "-1/4",
+    "1/4"
+   ],
+   "wires_touched": 8,
+   "fours": {
+    "first": true,
+    "second": true
+   },
+   "kind_at_roof": null,
+   "five_wires": [
+    "1/2",
+    "-1/2",
+    0,
+    "1/2",
+    "-1/2"
+   ],
+   "charges": {
+    "weak": "1/2",
+    "hyper_A": 0,
+    "hyper_B": 0,
+    "electric": "1/2",
+    "electric_B": "1/2",
+    "colour_1": 1,
+    "colour_3": "-1/2",
+    "status": "PUT IN (a reading)"
+   },
+   "index": null,
+   "sixteen": null
+  },
+  "five_wires_on_the_roof": [
+   [
+    0,
+    0,
+    0,
+    0,
+    "-1/2",
+    "-1/2",
+    "-1/2",
+    "1/2"
+   ],
+   [
+    "-1/2",
+    "1/2",
+    "1/2",
+    "1/2",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "1/2",
+    "-1/2",
+    "1/2",
+    "1/2",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "1/2",
+    "1/2",
+    "-1/2",
+    "1/2",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "-1/2",
+    "-1/2",
+    "-1/2",
+    "1/2",
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "five": [
+   {
+    "root": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "plus": [],
+    "name": "nu^c",
+    "q3": 0,
+    "wires": [
+     0,
+     0,
+     0,
+     -1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "five_signs": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "charges": {
+     "weak": 0,
+     "hyper_A": 0,
+     "hyper_B": 0,
+     "electric": 0,
+     "electric_B": 0,
+     "colour_1": 0,
+     "colour_3": 0,
+     "status": "PUT IN (a reading)"
+    },
+    "kind": "two wires at +-1",
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "index": 56
+   },
+   {
+    "root": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "plus": [
+     3,
+     4
+    ],
+    "name": "e^c",
+    "q3": 3,
+    "wires": [
+     0,
+     0,
+     -1,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "five_signs": [
+     -1,
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "charges": {
+     "weak": 0,
+     "hyper_A": 1,
+     "hyper_B": 0,
+     "electric": 1,
+     "electric_B": 0,
+     "colour_1": 0,
+     "colour_3": 0,
+     "status": "PUT IN (a reading)"
+    },
+    "kind": "two wires at +-1",
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "index": 57
+   },
+   {
+    "root": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "plus": [
+     2,
+     4
+    ],
+    "name": "d",
+    "q3": -1,
+    "wires": [
+     0,
+     -1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "five_signs": [
+     -1,
+     -1,
+     1,
+     -1,
+     1
+    ],
+    "charges": {
+     "weak": "-1/2",
+     "hyper_A": "1/6",
+     "hyper_B": "-5/6",
+     "electric": "-1/3",
+     "electric_B": "-4/3",
+     "colour_1": 0,
+     "colour_3": -1,
+     "status": "PUT IN (a reading)"
+    },
+    "kind": "two wires at +-1",
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "index": 58
+   },
+   {
+    "root": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "plus": [
+     1,
+     4
+    ],
+    "name": "d",
+    "q3": -1,
+    "wires": [
+     -1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "five_signs": [
+     -1,
+     1,
+     -1,
+     -1,
+     1
+    ],
+    "charges": {
+     "weak": "-1/2",
+     "hyper_A": "1/6",
+     "hyper_B": "-5/6",
+     "electric": "-1/3",
+     "electric_B": "-4/3",
+     "colour_1": -1,
+     "colour_3": 1,
+     "status": "PUT IN (a reading)"
+    },
+    "kind": "two wires at +-1",
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "index": 59
+   },
+   {
+    "root": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "plus": [
+     2,
+     3
+    ],
+    "name": "u",
+    "q3": 2,
+    "wires": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "five_signs": [
+     -1,
+     -1,
+     1,
+     1,
+     -1
+    ],
+    "charges": {
+     "weak": "1/2",
+     "hyper_A": "1/6",
+     "hyper_B": "-5/6",
+     "electric": "2/3",
+     "electric_B": "-1/3",
+     "colour_1": 0,
+     "colour_3": -1,
+     "status": "PUT IN (a reading)"
+    },
+    "kind": "two wires at +-1",
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "index": 60
+   },
+   {
+    "root": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "plus": [
+     1,
+     3
+    ],
+    "name": "u",
+    "q3": 2,
+    "wires": [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "five_signs": [
+     -1,
+     1,
+     -1,
+     1,
+     -1
+    ],
+    "charges": {
+     "weak": "1/2",
+     "hyper_A": "1/6",
+     "hyper_B": "-5/6",
+     "electric": "2/3",
+     "electric_B": "-1/3",
+     "colour_1": -1,
+     "colour_3": 1,
+     "status": "PUT IN (a reading)"
+    },
+    "kind": "two wires at +-1",
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "index": 61
+   },
+   {
+    "root": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "plus": [
+     1,
+     2
+    ],
+    "name": "u^c",
+    "q3": -2,
+    "wires": [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "five_signs": [
+     -1,
+     1,
+     1,
+     -1,
+     -1
+    ],
+    "charges": {
+     "weak": 0,
+     "hyper_A": "-2/3",
+     "hyper_B": "-5/3",
+     "electric": "-2/3",
+     "electric_B": "-5/3",
+     "colour_1": -1,
+     "colour_3": 0,
+     "status": "PUT IN (a reading)"
+    },
+    "kind": "two wires at +-1",
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "index": 62
+   },
+   {
+    "root": [
+     0,
+     1,
+     1,
+     2,
+     2,
+     1,
+     0,
+     0
+    ],
+    "plus": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "name": "d^c",
+    "q3": 1,
+    "wires": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "five_signs": [
+     -1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "charges": {
+     "weak": 0,
+     "hyper_A": "1/3",
+     "hyper_B": "-5/3",
+     "electric": "1/3",
+     "electric_B": "-5/3",
+     "colour_1": -1,
+     "colour_3": 0,
+     "status": "PUT IN (a reading)"
+    },
+    "kind": "two wires at +-1",
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "index": 63
+   },
+   {
+    "root": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "plus": [
+     0,
+     4
+    ],
+    "name": "d",
+    "q3": -1,
+    "wires": [
+     "-1/2",
+     "-1/2",
+     "-1/2",
+     "-1/2",
+     "1/2",
+     "-1/2",
+     "-1/2",
+     "1/2"
+    ],
+    "five_signs": [
+     1,
+     -1,
+     -1,
+     -1,
+     1
+    ],
+    "charges": {
+     "weak": "-1/2",
+     "hyper_A": "1/6",
+     "hyper_B": "-5/6",
+     "electric": "-1/3",
+     "electric_B": "-4/3",
+     "colour_1": 1,
+     "colour_3": 0,
+     "status": "PUT IN (a reading)"
+    },
+    "kind": "all eight wires at +-1/2",
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "index": 64
+   },
+   {
+    "root": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "plus": [
+     0,
+     3
+    ],
+    "name": "u",
+    "q3": 2,
+    "wires": [
+     "1/2",
+     "1/2",
+     "-1/2",
+     "-1/2",
+     "1/2",
+     "-1/2",
+     "-1/2",
+     "1/2"
+    ],
+    "five_signs": [
+     1,
+     -1,
+     -1,
+     1,
+     -1
+    ],
+    "charges": {
+     "weak": "1/2",
+     "hyper_A": "1/6",
+     "hyper_B": "-5/6",
+     "electric": "2/3",
+     "electric_B": "-1/3",
+     "colour_1": 1,
+     "colour_3": 0,
+     "status": "PUT IN (a reading)"
+    },
+    "kind": "all eight wires at +-1/2",
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "index": 65
+   },
+   {
+    "root": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "plus": [
+     0,
+     2
+    ],
+    "name": "u^c",
+    "q3": -2,
+    "wires": [
+     "1/2",
+     "-1/2",
+     "1/2",
+     "-1/2",
+     "1/2",
+     "-1/2",
+     "-1/2",
+     "1/2"
+    ],
+    "five_signs": [
+     1,
+     -1,
+     1,
+     -1,
+     -1
+    ],
+    "charges": {
+     "weak": 0,
+     "hyper_A": "-2/3",
+     "hyper_B": "-5/3",
+     "electric": "-2/3",
+     "electric_B": "-5/3",
+     "colour_1": 1,
+     "colour_3": -1,
+     "status": "PUT IN (a reading)"
+    },
+    "kind": "all eight wires at +-1/2",
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "index": 66
+   },
+   {
+    "root": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     0,
+     0
+    ],
+    "plus": [
+     0,
+     2,
+     3,
+     4
+    ],
+    "name": "d^c",
+    "q3": 1,
+    "wires": [
+     "1/2",
+     "-1/2",
+     "-1/2",
+     "1/2",
+     "1/2",
+     "-1/2",
+     "-1/2",
+     "1/2"
+    ],
+    "five_signs": [
+     1,
+     -1,
+     1,
+     1,
+     1
+    ],
+    "charges": {
+     "weak": 0,
+     "hyper_A": "1/3",
+     "hyper_B": "-5/3",
+     "electric": "1/3",
+     "electric_B": "-5/3",
+     "colour_1": 1,
+     "colour_3": -1,
+     "status": "PUT IN (a reading)"
+    },
+    "kind": "all eight wires at +-1/2",
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "index": 67
+   },
+   {
+    "root": [
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "plus": [
+     0,
+     1
+    ],
+    "name": "u^c",
+    "q3": -2,
+    "wires": [
+     "-1/2",
+     "1/2",
+     "1/2",
+     "-1/2",
+     "1/2",
+     "-1/2",
+     "-1/2",
+     "1/2"
+    ],
+    "five_signs": [
+     1,
+     1,
+     -1,
+     -1,
+     -1
+    ],
+    "charges": {
+     "weak": 0,
+     "hyper_A": "-2/3",
+     "hyper_B": "-5/3",
+     "electric": "-2/3",
+     "electric_B": "-5/3",
+     "colour_1": 0,
+     "colour_3": 1,
+     "status": "PUT IN (a reading)"
+    },
+    "kind": "all eight wires at +-1/2",
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "index": 68
+   },
+   {
+    "root": [
+     1,
+     1,
+     2,
+     2,
+     2,
+     1,
+     0,
+     0
+    ],
+    "plus": [
+     0,
+     1,
+     3,
+     4
+    ],
+    "name": "d^c",
+    "q3": 1,
+    "wires": [
+     "-1/2",
+     "1/2",
+     "-1/2",
+     "1/2",
+     "1/2",
+     "-1/2",
+     "-1/2",
+     "1/2"
+    ],
+    "five_signs": [
+     1,
+     1,
+     -1,
+     1,
+     1
+    ],
+    "charges": {
+     "weak": 0,
+     "hyper_A": "1/3",
+     "hyper_B": "-5/3",
+     "electric": "1/3",
+     "electric_B": "-5/3",
+     "colour_1": 0,
+     "colour_3": 1,
+     "status": "PUT IN (a reading)"
+    },
+    "kind": "all eight wires at +-1/2",
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "index": 69
+   },
+   {
+    "root": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     0,
+     0
+    ],
+    "plus": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "name": "e",
+    "q3": -3,
+    "wires": [
+     "-1/2",
+     "-1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "-1/2",
+     "-1/2",
+     "1/2"
+    ],
+    "five_signs": [
+     1,
+     1,
+     1,
+     -1,
+     1
+    ],
+    "charges": {
+     "weak": "-1/2",
+     "hyper_A": "-1/2",
+     "hyper_B": "-5/2",
+     "electric": -1,
+     "electric_B": -3,
+     "colour_1": 0,
+     "colour_3": 0,
+     "status": "PUT IN (a reading)"
+    },
+    "kind": "all eight wires at +-1/2",
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "index": 70
+   },
+   {
+    "root": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     1,
+     0,
+     0
+    ],
+    "plus": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "name": "nu",
+    "q3": 0,
+    "wires": [
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "-1/2",
+     "-1/2",
+     "1/2"
+    ],
+    "five_signs": [
+     1,
+     1,
+     1,
+     1,
+     -1
+    ],
+    "charges": {
+     "weak": "1/2",
+     "hyper_A": "-1/2",
+     "hyper_B": "-5/2",
+     "electric": 0,
+     "electric_B": -2,
+     "colour_1": 0,
+     "colour_3": 0,
+     "status": "PUT IN (a reading)"
+    },
+    "kind": "all eight wires at +-1/2",
+    "fours": {
+     "first": true,
+     "second": true
+    },
+    "index": 71
+   }
+  ],
+  "sixteen_kinds_at_roof": {
+   "nu^c": [
+    "two wires at +-1"
+   ],
+   "e^c": [
+    "two wires at +-1"
+   ],
+   "d": [
+    "all eight wires at +-1/2",
+    "two wires at +-1"
+   ],
+   "u": [
+    "all eight wires at +-1/2",
+    "two wires at +-1"
+   ],
+   "u^c": [
+    "all eight wires at +-1/2",
+    "two wires at +-1"
+   ],
+   "d^c": [
+    "all eight wires at +-1/2",
+    "two wires at +-1"
+   ],
+   "e": [
+    "all eight wires at +-1/2"
+   ],
+   "nu": [
+    "all eight wires at +-1/2"
+   ]
+  },
+  "electron": {
+   "node_coordinates": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "is_root": true,
+   "in_root_lattice": true,
+   "in_half_lattice": true,
+   "square": 2,
+   "first_storey": 6,
+   "slab": 6,
+   "storeys": [
+    {
+     "storey": 1,
+     "lit": false,
+     "ceiling_of_step_into_it": 1
+    },
+    {
+     "storey": 2,
+     "lit": false,
+     "ceiling_of_step_into_it": 1
+    },
+    {
+     "storey": 3,
+     "lit": false,
+     "ceiling_of_step_into_it": 2
+    },
+    {
+     "storey": 4,
+     "lit": false,
+     "ceiling_of_step_into_it": 3
+    },
+    {
+     "storey": 5,
+     "lit": false,
+     "ceiling_of_step_into_it": 2
+    },
+    {
+     "storey": 6,
+     "lit": true,
+     "ceiling_of_step_into_it": 1
+    },
+    {
+     "storey": 7,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    },
+    {
+     "storey": 8,
+     "lit": true,
+     "ceiling_of_step_into_it": 0
+    }
+   ],
+   "ceilings": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "roof_wires": [
+    "-1/2",
+    "-1/2",
+    "1/2",
+    "1/2",
+    "1/2",
+    "-1/2",
+    "-1/2",
+    "1/2"
+   ],
+   "wires_touched": 8,
+   "fours": {
+    "first": true,
+    "second": true
+   },
+   "kind_at_roof": "all eight wires at +-1/2",
+   "five_wires": null,
+   "charges": {
+    "weak": "-1/2",
+    "hyper_A": "-1/2",
+    "hyper_B": "-5/2",
+    "electric": -1,
+    "electric_B": -3,
+    "colour_1": 0,
+    "colour_3": 0,
+    "status": "PUT IN (a reading)"
+   },
+   "index": 70,
+   "sixteen": {
+    "plus": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "name": "e",
+    "status": "PUT IN (name)"
+   },
+   "mass_partner": "sixteen: e^c"
+  },
+  "electron_one_root_away_from": [
+   {
+    "from": "d",
+    "from_plus": [
+     2,
+     4
+    ],
+    "root_added": [
+     1,
+     1,
+     2,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "root_is": "root of slab 5",
+    "root_five_wires": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "signs_flipped": [
+     0,
+     1
+    ]
+   },
+   {
+    "from": "d",
+    "from_plus": [
+     1,
+     4
+    ],
+    "root_added": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "root_is": "root of slab 5",
+    "root_five_wires": [
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    "signs_flipped": [
+     0,
+     2
+    ]
+   },
+   {
+    "from": "u^c",
+    "from_plus": [
+     1,
+     2
+    ],
+    "root_added": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "root_is": "root of slab 5",
+    "root_five_wires": [
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "signs_flipped": [
+     0,
+     4
+    ]
+   },
+   {
+    "from": "d^c",
+    "from_plus": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "root_added": [
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "root_is": "root of slab 4",
+    "root_five_wires": [
+     1,
+     0,
+     0,
+     -1,
+     0
+    ],
+    "signs_flipped": [
+     0,
+     3
+    ]
+   },
+   {
+    "from": "d",
+    "from_plus": [
+     0,
+     4
+    ],
+    "root_added": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "root_is": "root of slab 5",
+    "root_five_wires": [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "signs_flipped": [
+     1,
+     2
+    ]
+   },
+   {
+    "from": "u^c",
+    "from_plus": [
+     0,
+     2
+    ],
+    "root_added": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "root_is": "root of slab 5",
+    "root_five_wires": [
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    "signs_flipped": [
+     1,
+     4
+    ]
+   },
+   {
+    "from": "d^c",
+    "from_plus": [
+     0,
+     2,
+     3,
+     4
+    ],
+    "root_added": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "root_is": "root of slab 4",
+    "root_five_wires": [
+     0,
+     1,
+     0,
+     -1,
+     0
+    ],
+    "signs_flipped": [
+     1,
+     3
+    ]
+   },
+   {
+    "from": "u^c",
+    "from_plus": [
+     0,
+     1
+    ],
+    "root_added": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "root_is": "root of slab 5",
+    "root_five_wires": [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "signs_flipped": [
+     2,
+     4
+    ]
+   },
+   {
+    "from": "d^c",
+    "from_plus": [
+     0,
+     1,
+     3,
+     4
+    ],
+    "root_added": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "root_is": "root of slab 4",
+    "root_five_wires": [
+     0,
+     0,
+     1,
+     -1,
+     0
+    ],
+    "signs_flipped": [
+     2,
+     3
+    ]
+   },
+   {
+    "from": "nu",
+    "from_plus": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "root_added": [
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "root_is": "root of slab 2",
+    "root_five_wires": [
+     0,
+     0,
+     0,
+     -1,
+     1
+    ],
+    "signs_flipped": [
+     3,
+     4
+    ]
+   }
+  ],
+  "electron_from_empty_choice": {
+   "signs_flipped": 4,
+   "difference_is_root": false,
+   "difference_square": 4
+  },
+  "electron_from_all_plus": {
+   "all_plus_is": "mirror sixteen: minus nu^c",
+   "signs_flipped": 1,
+   "difference_is_root": false,
+   "difference_square": 4
+  }
+ },
+ "days": [
+  {
+   "candidate": "turn",
+   "what": "E8's own turn: all eight mirrors",
+   "matrix": [
+    [
+     -1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     -1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     -1,
+     1,
+     1,
+     -1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     -1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     -1,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     -1,
+     1,
+     -1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     -1
+    ]
+   ],
+   "shift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "order_of_turning_part": 30,
+   "keeps_the_240": true,
+   "orbits_on_the_240": {
+    "30": 8
+   },
+   "keeps_electric_on_all_240": false,
+   "turns_electric_round_on_all_240": false,
+   "keeps_electric_B_on_all_240": false,
+   "turns_electric_B_round_on_all_240": false,
+   "orbit_of_electron": {
+    "length": 30,
+    "visits": [
+     "sixteen: e",
+     "root of slab 7",
+     "root of slab 8",
+     "sixteen: nu^c",
+     "root of slab 7",
+     "root of slab 8",
+     "mirror sixteen: minus d^c",
+     "root of slab 7",
+     "root of slab 8",
+     "root of slab 8",
+     "root of slab 8",
+     "root of slab 7",
+     "root of slab 8",
+     "root of slab 8",
+     "root of slab 8",
+     "mirror sixteen: minus e",
+     "root of slab 7",
+     "root of slab 8",
+     "mirror sixteen: minus nu^c",
+     "root of slab 7",
+     "root of slab 8",
+     "sixteen: d^c",
+     "root of slab 7",
+     "root of slab 8",
+     "root of slab 8",
+     "root of slab 8",
+     "root of slab 7",
+     "root of slab 8",
+     "root of slab 8",
+     "root of slab 8",
+     "sixteen: e"
+    ],
+    "distinct_kinds_visited": [
+     "mirror sixteen: minus d^c",
+     "mirror sixteen: minus e",
+     "mirror sixteen: minus nu^c",
+     "root of slab 7",
+     "root of slab 8",
+     "sixteen: d^c",
+     "sixteen: e",
+     "sixteen: nu^c"
+    ],
+    "sixteen_members_visited": [
+     "sixteen: d^c",
+     "sixteen: e",
+     "sixteen: nu^c"
+    ],
+    "electric_along": [
+     -1,
+     "-2/3",
+     "-1/3",
+     0,
+     -1,
+     "-2/3",
+     "-1/3",
+     0,
+     0,
+     -1,
+     "1/3",
+     "1/3",
+     "1/3",
+     0,
+     0,
+     1,
+     "2/3",
+     "1/3",
+     0,
+     1,
+     "2/3",
+     "1/3",
+     0,
+     0,
+     1,
+     "-1/3",
+     "-1/3",
+     "-1/3",
+     0,
+     0,
+     -1
+    ],
+    "electric_B_along": [
+     -3,
+     "-5/3",
+     "-4/3",
+     0,
+     0,
+     "1/3",
+     "5/3",
+     2,
+     3,
+     2,
+     "10/3",
+     "10/3",
+     "10/3",
+     3,
+     2,
+     3,
+     "5/3",
+     "4/3",
+     0,
+     0,
+     "-1/3",
+     "-5/3",
+     -2,
+     -3,
+     -2,
+     "-10/3",
+     "-10/3",
+     "-10/3",
+     -3,
+     -2,
+     -3
+    ],
+    "keeps_electric": false,
+    "keeps_electric_B": false,
+    "roof_wires_first_steps": [
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      -1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "-1/2"
+     ]
+    ],
+    "leaves_the_240_at_step": null
+   },
+   "orbit_of_e1_root": {
+    "length": 30,
+    "visits": [
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 5",
+     "root of slab 7",
+     "root of slab 8",
+     "mirror sixteen: minus d^c",
+     "root of slab 7",
+     "root of slab 8",
+     "root of slab 7",
+     "root of slab 8",
+     "mirror sixteen: minus d^c",
+     "root of slab 7",
+     "root of slab 8",
+     "mirror sixteen: minus u",
+     "root of slab 4",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 5",
+     "root of slab 7",
+     "root of slab 8",
+     "sixteen: d^c",
+     "root of slab 7",
+     "root of slab 8",
+     "root of slab 7",
+     "root of slab 8",
+     "sixteen: d^c",
+     "root of slab 7",
+     "root of slab 8",
+     "sixteen: u",
+     "root of slab 4",
+     "root of slab 1"
+    ],
+    "distinct_kinds_visited": [
+     "mirror sixteen: minus d^c",
+     "mirror sixteen: minus u",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 4",
+     "root of slab 5",
+     "root of slab 7",
+     "root of slab 8",
+     "sixteen: d^c",
+     "sixteen: u"
+    ],
+    "sixteen_members_visited": [
+     "sixteen: d^c",
+     "sixteen: u"
+    ],
+    "electric_along": [
+     0,
+     0,
+     "-2/3",
+     "1/3",
+     "-2/3",
+     "-1/3",
+     "2/3",
+     "-1/3",
+     "-1/3",
+     "2/3",
+     "-1/3",
+     "2/3",
+     "1/3",
+     "-2/3",
+     "4/3",
+     0,
+     0,
+     "2/3",
+     "-1/3",
+     "2/3",
+     "1/3",
+     "-2/3",
+     "1/3",
+     "1/3",
+     "-2/3",
+     "1/3",
+     "-2/3",
+     "-1/3",
+     "2/3",
+     "-4/3",
+     0
+    ],
+    "electric_B_along": [
+     0,
+     0,
+     "1/3",
+     "4/3",
+     "1/3",
+     "5/3",
+     "5/3",
+     "5/3",
+     "5/3",
+     "5/3",
+     "5/3",
+     "5/3",
+     "4/3",
+     "1/3",
+     "4/3",
+     0,
+     0,
+     "-1/3",
+     "-4/3",
+     "-1/3",
+     "-5/3",
+     "-5/3",
+     "-5/3",
+     "-5/3",
+     "-5/3",
+     "-5/3",
+     "-5/3",
+     "-4/3",
+     "-1/3",
+     "-4/3",
+     0
+    ],
+    "keeps_electric": false,
+    "keeps_electric_B": false,
+    "roof_wires_first_steps": [
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2"
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2"
+     ],
+     [
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      0,
+      0,
+      0
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "1/2",
+      "-1/2"
+     ]
+    ],
+    "leaves_the_240_at_step": null
+   },
+   "keeps_charge": {
+    "electron_electric": false,
+    "electron_electric_B": false,
+    "all_240_electric": false,
+    "all_240_electric_B": false
+   },
+   "sixteen_by_orbit": {
+    "orbit 7": [
+     "nu^c",
+     "d^c",
+     "e"
+    ],
+    "orbit 3": [
+     "e^c",
+     "d",
+     "u"
+    ],
+    "orbit 6": [
+     "d"
+    ],
+    "orbit 0": [
+     "u",
+     "d^c",
+     "d^c"
+    ],
+    "orbit 5": [
+     "u",
+     "u^c",
+     "nu"
+    ],
+    "orbit 2": [
+     "u^c"
+    ],
+    "orbit 1": [
+     "d"
+    ],
+    "orbit 4": [
+     "u^c"
+    ]
+   }
+  },
+  {
+   "candidate": "place",
+   "what": "the place rule: minus the mirror in the roof-level root",
+   "matrix": [
+    [
+     -2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -3,
+     3,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -5,
+     5,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -4,
+     4,
+     0,
+     0,
+     -1,
+     0,
+     0,
+     0
+    ],
+    [
+     -3,
+     3,
+     0,
+     0,
+     0,
+     -1,
+     0,
+     0
+    ],
+    [
+     -2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     0
+    ],
+    [
+     -1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "shift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "order_of_turning_part": 2,
+   "keeps_the_240": true,
+   "orbits_on_the_240": {
+    "1": 2,
+    "2": 119
+   },
+   "keeps_electric_on_all_240": false,
+   "turns_electric_round_on_all_240": false,
+   "keeps_electric_B_on_all_240": false,
+   "turns_electric_B_round_on_all_240": false,
+   "orbit_of_electron": {
+    "length": 2,
+    "visits": [
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e"
+    ],
+    "distinct_kinds_visited": [
+     "mirror sixteen: minus e",
+     "sixteen: e"
+    ],
+    "sixteen_members_visited": [
+     "sixteen: e"
+    ],
+    "electric_along": [
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1
+    ],
+    "electric_B_along": [
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3
+    ],
+    "keeps_electric": false,
+    "keeps_electric_B": false,
+    "roof_wires_first_steps": [
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "-1/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "-1/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "-1/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ]
+    ],
+    "leaves_the_240_at_step": null
+   },
+   "orbit_of_e1_root": {
+    "length": 2,
+    "visits": [
+     "root of slab 1",
+     "root of slab 8",
+     "root of slab 1",
+     "root of slab 8",
+     "root of slab 1",
+     "root of slab 8",
+     "root of slab 1",
+     "root of slab 8",
+     "root of slab 1",
+     "root of slab 8",
+     "root of slab 1",
+     "root of slab 8",
+     "root of slab 1",
+     "root of slab 8",
+     "root of slab 1",
+     "root of slab 8",
+     "root of slab 1",
+     "root of slab 8",
+     "root of slab 1",
+     "root of slab 8",
+     "root of slab 1",
+     "root of slab 8",
+     "root of slab 1",
+     "root of slab 8",
+     "root of slab 1",
+     "root of slab 8",
+     "root of slab 1",
+     "root of slab 8",
+     "root of slab 1",
+     "root of slab 8",
+     "root of slab 1"
+    ],
+    "distinct_kinds_visited": [
+     "root of slab 1",
+     "root of slab 8"
+    ],
+    "sixteen_members_visited": [],
+    "electric_along": [
+     0,
+     "-1/3",
+     0,
+     "-1/3",
+     0,
+     "-1/3",
+     0,
+     "-1/3",
+     0,
+     "-1/3",
+     0,
+     "-1/3",
+     0,
+     "-1/3",
+     0,
+     "-1/3",
+     0,
+     "-1/3",
+     0,
+     "-1/3",
+     0,
+     "-1/3",
+     0,
+     "-1/3",
+     0,
+     "-1/3",
+     0,
+     "-1/3",
+     0,
+     "-1/3",
+     0
+    ],
+    "electric_B_along": [
+     0,
+     "11/3",
+     0,
+     "11/3",
+     0,
+     "11/3",
+     0,
+     "11/3",
+     0,
+     "11/3",
+     0,
+     "11/3",
+     0,
+     "11/3",
+     0,
+     "11/3",
+     0,
+     "11/3",
+     0,
+     "11/3",
+     0,
+     "11/3",
+     0,
+     "11/3",
+     0,
+     "11/3",
+     0,
+     "11/3",
+     0,
+     "11/3",
+     0
+    ],
+    "keeps_electric": false,
+    "keeps_electric_B": false,
+    "roof_wires_first_steps": [
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ]
+    ],
+    "leaves_the_240_at_step": null
+   },
+   "keeps_charge": {
+    "electron_electric": false,
+    "electron_electric_B": false,
+    "all_240_electric": false,
+    "all_240_electric_B": false
+   },
+   "charge_of_the_rule_root": {
+    "electric": "1/3",
+    "electric_B": "-11/3"
+   },
+   "fixed_roots": 2,
+   "sixteen_under_it": {
+    "nu^c []": "mirror sixteen: minus nu^c",
+    "e^c [3, 4]": "mirror sixteen: minus e^c",
+    "d [2, 4]": "mirror sixteen: minus d",
+    "d [1, 4]": "mirror sixteen: minus d",
+    "u [2, 3]": "root of slab 8",
+    "u [1, 3]": "root of slab 8",
+    "u^c [1, 2]": "root of slab 8",
+    "d^c [1, 2, 3, 4]": "root of slab 8",
+    "d [0, 4]": "root of slab 8",
+    "u [0, 3]": "mirror sixteen: minus u",
+    "u^c [0, 2]": "mirror sixteen: minus u^c",
+    "d^c [0, 2, 3, 4]": "mirror sixteen: minus d^c",
+    "u^c [0, 1]": "mirror sixteen: minus u^c",
+    "d^c [0, 1, 3, 4]": "mirror sixteen: minus d^c",
+    "e [0, 1, 2, 4]": "mirror sixteen: minus e",
+    "nu [0, 1, 2, 3]": "root of slab 8"
+   }
+  },
+  {
+   "candidate": "shift",
+   "what": "a shift by the top root (closing node: frame to frame)",
+   "matrix": [
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "shift": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "order_of_turning_part": 1,
+   "keeps_the_240": false,
+   "keeps_electric_on_all_240": true,
+   "turns_electric_round_on_all_240": false,
+   "keeps_electric_B_on_all_240": false,
+   "turns_electric_B_round_on_all_240": false,
+   "orbit_of_electron": {
+    "length": "does not return in 400 steps",
+    "visits": [
+     "sixteen: e",
+     "not a root (square 4)",
+     "not a root (square 10)",
+     "not a root (square 20)",
+     "not a root (square 34)",
+     "not a root (square 52)",
+     "not a root (square 74)",
+     "not a root (square 100)",
+     "not a root (square 130)",
+     "not a root (square 164)",
+     "not a root (square 202)",
+     "not a root (square 244)",
+     "not a root (square 290)",
+     "not a root (square 340)",
+     "not a root (square 394)",
+     "not a root (square 452)",
+     "not a root (square 514)",
+     "not a root (square 580)",
+     "not a root (square 650)",
+     "not a root (square 724)",
+     "not a root (square 802)",
+     "not a root (square 884)",
+     "not a root (square 970)",
+     "not a root (square 1060)",
+     "not a root (square 1154)",
+     "not a root (square 1252)",
+     "not a root (square 1354)",
+     "not a root (square 1460)",
+     "not a root (square 1570)",
+     "not a root (square 1684)",
+     "not a root (square 1802)"
+    ],
+    "distinct_kinds_visited": [
+     "not a root (square 10)",
+     "not a root (square 100)",
+     "not a root (square 1060)",
+     "not a root (square 1154)",
+     "not a root (square 1252)",
+     "not a root (square 130)",
+     "not a root (square 1354)",
+     "not a root (square 1460)",
+     "not a root (square 1570)",
+     "not a root (square 164)",
+     "not a root (square 1684)",
+     "not a root (square 1802)",
+     "not a root (square 20)",
+     "not a root (square 202)",
+     "not a root (square 244)",
+     "not a root (square 290)",
+     "not a root (square 34)",
+     "not a root (square 340)",
+     "not a root (square 394)",
+     "not a root (square 4)",
+     "not a root (square 452)",
+     "not a root (square 514)",
+     "not a root (square 52)",
+     "not a root (square 580)",
+     "not a root (square 650)",
+     "not a root (square 724)",
+     "not a root (square 74)",
+     "not a root (square 802)",
+     "not a root (square 884)",
+     "not a root (square 970)",
+     "sixteen: e"
+    ],
+    "sixteen_members_visited": [
+     "sixteen: e"
+    ],
+    "electric_along": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "electric_B_along": [
+     -3,
+     -8,
+     -13,
+     -18,
+     -23,
+     -28,
+     -33,
+     -38,
+     -43,
+     -48,
+     -53,
+     -58,
+     -63,
+     -68,
+     -73,
+     -78,
+     -83,
+     -88,
+     -93,
+     -98,
+     -103,
+     -108,
+     -113,
+     -118,
+     -123,
+     -128,
+     -133,
+     -138,
+     -143,
+     -148,
+     -153
+    ],
+    "keeps_electric": true,
+    "keeps_electric_B": false,
+    "roof_wires_first_steps": [
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "1/2",
+      "3/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "3/2",
+      "5/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "5/2",
+      "7/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "7/2",
+      "9/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "9/2",
+      "11/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "11/2",
+      "13/2"
+     ]
+    ],
+    "leaves_the_240_at_step": 1
+   },
+   "orbit_of_e1_root": {
+    "length": "does not return in 400 steps",
+    "visits": [
+     "root of slab 1",
+     "not a root (square 4)",
+     "not a root (square 10)",
+     "not a root (square 20)",
+     "not a root (square 34)",
+     "not a root (square 52)",
+     "not a root (square 74)",
+     "not a root (square 100)",
+     "not a root (square 130)",
+     "not a root (square 164)",
+     "not a root (square 202)",
+     "not a root (square 244)",
+     "not a root (square 290)",
+     "not a root (square 340)",
+     "not a root (square 394)",
+     "not a root (square 452)",
+     "not a root (square 514)",
+     "not a root (square 580)",
+     "not a root (square 650)",
+     "not a root (square 724)",
+     "not a root (square 802)",
+     "not a root (square 884)",
+     "not a root (square 970)",
+     "not a root (square 1060)",
+     "not a root (square 1154)",
+     "not a root (square 1252)",
+     "not a root (square 1354)",
+     "not a root (square 1460)",
+     "not a root (square 1570)",
+     "not a root (square 1684)",
+     "not a root (square 1802)"
+    ],
+    "distinct_kinds_visited": [
+     "not a root (square 10)",
+     "not a root (square 100)",
+     "not a root (square 1060)",
+     "not a root (square 1154)",
+     "not a root (square 1252)",
+     "not a root (square 130)",
+     "not a root (square 1354)",
+     "not a root (square 1460)",
+     "not a root (square 1570)",
+     "not a root (square 164)",
+     "not a root (square 1684)",
+     "not a root (square 1802)",
+     "not a root (square 20)",
+     "not a root (square 202)",
+     "not a root (square 244)",
+     "not a root (square 290)",
+     "not a root (square 34)",
+     "not a root (square 340)",
+     "not a root (square 394)",
+     "not a root (square 4)",
+     "not a root (square 452)",
+     "not a root (square 514)",
+     "not a root (square 52)",
+     "not a root (square 580)",
+     "not a root (square 650)",
+     "not a root (square 724)",
+     "not a root (square 74)",
+     "not a root (square 802)",
+     "not a root (square 884)",
+     "not a root (square 970)",
+     "root of slab 1"
+    ],
+    "sixteen_members_visited": [],
+    "electric_along": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "electric_B_along": [
+     0,
+     -5,
+     -10,
+     -15,
+     -20,
+     -25,
+     -30,
+     -35,
+     -40,
+     -45,
+     -50,
+     -55,
+     -60,
+     -65,
+     -70,
+     -75,
+     -80,
+     -85,
+     -90,
+     -95,
+     -100,
+     -105,
+     -110,
+     -115,
+     -120,
+     -125,
+     -130,
+     -135,
+     -140,
+     -145,
+     -150
+    ],
+    "keeps_electric": true,
+    "keeps_electric_B": false,
+    "roof_wires_first_steps": [
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "3/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "3/2",
+      "5/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "5/2",
+      "7/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "7/2",
+      "9/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "9/2",
+      "11/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "11/2",
+      "13/2"
+     ]
+    ],
+    "leaves_the_240_at_step": 1
+   },
+   "keeps_charge": {
+    "electron_electric": true,
+    "electron_electric_B": false,
+    "all_240_electric": true,
+    "all_240_electric_B": false
+   }
+  },
+  {
+   "candidate": "nine",
+   "what": "all nine mirrors: the eight and the closing node's, one step out",
+   "matrix": [
+    [
+     -1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     -2,
+     2
+    ],
+    [
+     0,
+     0,
+     1,
+     -1,
+     1,
+     0,
+     -3,
+     3
+    ],
+    [
+     -1,
+     1,
+     1,
+     -1,
+     1,
+     0,
+     -4,
+     4
+    ],
+    [
+     0,
+     1,
+     1,
+     -1,
+     1,
+     0,
+     -6,
+     6
+    ],
+    [
+     0,
+     1,
+     1,
+     -1,
+     1,
+     -1,
+     -4,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     -1,
+     -3,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     -1,
+     -2,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     1
+    ]
+   ],
+   "shift": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "order_of_turning_part": 30,
+   "keeps_the_240": false,
+   "keeps_electric_on_all_240": false,
+   "turns_electric_round_on_all_240": false,
+   "keeps_electric_B_on_all_240": false,
+   "turns_electric_B_round_on_all_240": false,
+   "orbit_of_electron": {
+    "length": "does not return in 400 steps",
+    "visits": [
+     "sixteen: e",
+     "not a root (square 4)",
+     "sixteen: d",
+     "not a root (square 4)",
+     "not a root (square 4)",
+     "not a root (square 6)",
+     "not a root (square 4)",
+     "not a root (square 6)",
+     "not a root (square 6)",
+     "not a root (square 8)",
+     "not a root (square 8)",
+     "not a root (square 10)",
+     "not a root (square 8)",
+     "not a root (square 12)",
+     "not a root (square 12)",
+     "not a root (square 14)",
+     "not a root (square 14)",
+     "not a root (square 16)",
+     "not a root (square 16)",
+     "not a root (square 20)",
+     "not a root (square 20)",
+     "not a root (square 22)",
+     "not a root (square 22)",
+     "not a root (square 26)",
+     "not a root (square 26)",
+     "not a root (square 30)",
+     "not a root (square 30)",
+     "not a root (square 32)",
+     "not a root (square 34)",
+     "not a root (square 38)",
+     "not a root (square 38)"
+    ],
+    "distinct_kinds_visited": [
+     "not a root (square 10)",
+     "not a root (square 12)",
+     "not a root (square 14)",
+     "not a root (square 16)",
+     "not a root (square 20)",
+     "not a root (square 22)",
+     "not a root (square 26)",
+     "not a root (square 30)",
+     "not a root (square 32)",
+     "not a root (square 34)",
+     "not a root (square 38)",
+     "not a root (square 4)",
+     "not a root (square 6)",
+     "not a root (square 8)",
+     "sixteen: d",
+     "sixteen: e"
+    ],
+    "sixteen_members_visited": [
+     "sixteen: d",
+     "sixteen: e"
+    ],
+    "electric_along": [
+     -1,
+     "-2/3",
+     "-1/3",
+     -1,
+     "-2/3",
+     "-4/3",
+     "-5/3",
+     -1,
+     "-4/3",
+     "-5/3",
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -3,
+     "-8/3",
+     "-7/3",
+     -3,
+     "-8/3",
+     "-10/3",
+     "-11/3",
+     -3,
+     "-10/3",
+     "-11/3",
+     -4,
+     -4,
+     -4,
+     -4,
+     -4,
+     -5
+    ],
+    "electric_B_along": [
+     -3,
+     "-20/3",
+     "-4/3",
+     -5,
+     "-14/3",
+     "-25/3",
+     "-8/3",
+     -5,
+     "-13/3",
+     "-20/3",
+     -6,
+     -8,
+     -1,
+     -8,
+     -6,
+     -8,
+     "-17/3",
+     "-19/3",
+     -4,
+     "-29/3",
+     "-22/3",
+     "-23/3",
+     -4,
+     "-28/3",
+     "-17/3",
+     -11,
+     -7,
+     -6,
+     -7,
+     -11,
+     -7
+    ],
+    "keeps_electric": false,
+    "keeps_electric_B": false,
+    "roof_wires_first_steps": [
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "3/2"
+     ],
+     [
+      0,
+      -1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      -1,
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      -1,
+      0,
+      0,
+      1,
+      -1,
+      0,
+      1
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "3/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "3/2"
+     ],
+     [
+      "-1/2",
+      "-3/2",
+      "1/2",
+      "-1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ]
+    ],
+    "leaves_the_240_at_step": 1
+   },
+   "orbit_of_e1_root": {
+    "length": "does not return in 400 steps",
+    "visits": [
+     "root of slab 1",
+     "not a root (square 4)",
+     "not a root (square 4)",
+     "not a root (square 4)",
+     "not a root (square 6)",
+     "not a root (square 4)",
+     "not a root (square 4)",
+     "not a root (square 8)",
+     "not a root (square 6)",
+     "not a root (square 8)",
+     "not a root (square 8)",
+     "not a root (square 8)",
+     "not a root (square 10)",
+     "not a root (square 12)",
+     "not a root (square 12)",
+     "not a root (square 12)",
+     "not a root (square 14)",
+     "not a root (square 16)",
+     "not a root (square 16)",
+     "not a root (square 20)",
+     "not a root (square 18)",
+     "not a root (square 20)",
+     "not a root (square 24)",
+     "not a root (square 24)",
+     "not a root (square 26)",
+     "not a root (square 28)",
+     "not a root (square 28)",
+     "not a root (square 32)",
+     "not a root (square 34)",
+     "not a root (square 36)",
+     "not a root (square 36)"
+    ],
+    "distinct_kinds_visited": [
+     "not a root (square 10)",
+     "not a root (square 12)",
+     "not a root (square 14)",
+     "not a root (square 16)",
+     "not a root (square 18)",
+     "not a root (square 20)",
+     "not a root (square 24)",
+     "not a root (square 26)",
+     "not a root (square 28)",
+     "not a root (square 32)",
+     "not a root (square 34)",
+     "not a root (square 36)",
+     "not a root (square 4)",
+     "not a root (square 6)",
+     "not a root (square 8)",
+     "root of slab 1"
+    ],
+    "sixteen_members_visited": [],
+    "electric_along": [
+     0,
+     0,
+     "-2/3",
+     "-2/3",
+     "-4/3",
+     "-2/3",
+     "-4/3",
+     "-2/3",
+     "-4/3",
+     "-8/3",
+     "-2/3",
+     -2,
+     -2,
+     "-4/3",
+     "-10/3",
+     -2,
+     -2,
+     "-8/3",
+     "-8/3",
+     "-10/3",
+     "-8/3",
+     "-10/3",
+     "-8/3",
+     "-10/3",
+     "-14/3",
+     "-8/3",
+     -4,
+     -4,
+     "-10/3",
+     "-16/3",
+     -4
+    ],
+    "electric_B_along": [
+     0,
+     -5,
+     "-14/3",
+     "-11/3",
+     "-28/3",
+     "-5/3",
+     "-4/3",
+     "-29/3",
+     "-10/3",
+     "-23/3",
+     "-14/3",
+     -3,
+     -6,
+     "-25/3",
+     "-22/3",
+     -3,
+     -6,
+     "-23/3",
+     "-14/3",
+     "-37/3",
+     "-8/3",
+     "-13/3",
+     "-32/3",
+     "-19/3",
+     "-26/3",
+     "-23/3",
+     -4,
+     -9,
+     "-28/3",
+     "-31/3",
+     -4
+    ],
+    "keeps_electric": false,
+    "keeps_electric_B": false,
+    "roof_wires_first_steps": [
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "3/2",
+      "1/2"
+     ],
+     [
+      -1,
+      0,
+      0,
+      -1,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      0,
+      -1,
+      0,
+      1
+     ],
+     [
+      "-1/2",
+      "-3/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "3/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "1/2",
+      "-3/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      0,
+      -1,
+      1,
+      0,
+      0,
+      -1,
+      1,
+      0
+     ]
+    ],
+    "leaves_the_240_at_step": 1
+   },
+   "keeps_charge": {
+    "electron_electric": false,
+    "electron_electric_B": false,
+    "all_240_electric": false,
+    "all_240_electric_B": false
+   },
+   "6_steps": {
+    "are_a_pure_shift": false,
+    "image_of_nought": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "square": 2,
+    "roof_wires": [
+     "-1/2",
+     "-1/2",
+     "1/2",
+     "-1/2",
+     "1/2",
+     "-1/2",
+     "1/2",
+     "1/2"
+    ],
+    "electric": -1,
+    "weak": "-1/2",
+    "hyper_A": "-1/2",
+    "colour": [
+     0,
+     0
+    ],
+    "is_fixed_by_turning_part": false
+   },
+   "30_steps": {
+    "are_a_pure_shift": true,
+    "image_of_nought": [
+     1,
+     0,
+     0,
+     3,
+     0,
+     2,
+     0,
+     1
+    ],
+    "square": 30,
+    "roof_wires": [
+     "1/2",
+     "-7/2",
+     "5/2",
+     "-5/2",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "electric": -4,
+    "weak": "-3/2",
+    "hyper_A": "-5/2",
+    "colour": [
+     2,
+     -4
+    ],
+    "is_fixed_by_turning_part": true
+   },
+   "turning_part_fixes_roots": [],
+   "turning_part_fixed_directions": 1
+  },
+  {
+   "candidate": "triangle",
+   "what": "the triangle's turn (colour's two mirrors)",
+   "matrix": [
+    [
+     0,
+     0,
+     -1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     -1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "shift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "order_of_turning_part": 3,
+   "keeps_the_240": true,
+   "orbits_on_the_240": {
+    "1": 72,
+    "3": 56
+   },
+   "keeps_electric_on_all_240": true,
+   "turns_electric_round_on_all_240": false,
+   "keeps_electric_B_on_all_240": true,
+   "turns_electric_B_round_on_all_240": false,
+   "orbit_of_electron": {
+    "length": 1,
+    "visits": [
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e",
+     "sixteen: e"
+    ],
+    "distinct_kinds_visited": [
+     "sixteen: e"
+    ],
+    "sixteen_members_visited": [
+     "sixteen: e"
+    ],
+    "electric_along": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "electric_B_along": [
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3
+    ],
+    "keeps_electric": true,
+    "keeps_electric_B": true,
+    "roof_wires_first_steps": [
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ]
+    ],
+    "leaves_the_240_at_step": null
+   },
+   "orbit_of_e1_root": {
+    "length": 3,
+    "visits": [
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1"
+    ],
+    "distinct_kinds_visited": [
+     "root of slab 1",
+     "root of slab 3"
+    ],
+    "sixteen_members_visited": [],
+    "electric_along": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "electric_B_along": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "keeps_electric": true,
+    "keeps_electric_B": true,
+    "roof_wires_first_steps": [
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      -1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      -1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ]
+    ],
+    "leaves_the_240_at_step": null
+   },
+   "keeps_charge": {
+    "electron_electric": true,
+    "electron_electric_B": true,
+    "all_240_electric": true,
+    "all_240_electric_B": true
+   }
+  },
+  {
+   "candidate": "ring_tick",
+   "what": "minus the triangle's turn: the ring of three's tick",
+   "matrix": [
+    [
+     0,
+     0,
+     1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -1,
+     0,
+     1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     -1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "shift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "order_of_turning_part": 6,
+   "keeps_the_240": true,
+   "orbits_on_the_240": {
+    "2": 36,
+    "6": 28
+   },
+   "keeps_electric_on_all_240": false,
+   "turns_electric_round_on_all_240": true,
+   "keeps_electric_B_on_all_240": false,
+   "turns_electric_B_round_on_all_240": true,
+   "orbit_of_electron": {
+    "length": 2,
+    "visits": [
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e",
+     "mirror sixteen: minus e",
+     "sixteen: e"
+    ],
+    "distinct_kinds_visited": [
+     "mirror sixteen: minus e",
+     "sixteen: e"
+    ],
+    "sixteen_members_visited": [
+     "sixteen: e"
+    ],
+    "electric_along": [
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1
+    ],
+    "electric_B_along": [
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3,
+     3,
+     -3
+    ],
+    "keeps_electric": false,
+    "keeps_electric_B": false,
+    "roof_wires_first_steps": [
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "-1/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "-1/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "-1/2"
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ]
+    ],
+    "leaves_the_240_at_step": null
+   },
+   "orbit_of_e1_root": {
+    "length": 6,
+    "visits": [
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1",
+     "root of slab 3",
+     "root of slab 3",
+     "root of slab 1"
+    ],
+    "distinct_kinds_visited": [
+     "root of slab 1",
+     "root of slab 3"
+    ],
+    "sixteen_members_visited": [],
+    "electric_along": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "electric_B_along": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "keeps_electric": true,
+    "keeps_electric_B": true,
+    "roof_wires_first_steps": [
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      1,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2"
+     ],
+     [
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2"
+     ],
+     [
+      -1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "-1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ]
+    ],
+    "leaves_the_240_at_step": null
+   },
+   "keeps_charge": {
+    "electron_electric": false,
+    "electron_electric_B": false,
+    "all_240_electric": false,
+    "all_240_electric_B": false
+   }
+  },
+  {
+   "candidate": "mass",
+   "what": "the mass pairing: four orthogonal mirrors of storey 5",
+   "matrix": [
+    [
+     -1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     -1,
+     2,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1,
+     0,
+     0,
+     2,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     -1,
+     0,
+     3,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "shift": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "order_of_turning_part": 2,
+   "keeps_the_240": true,
+   "orbits_on_the_240": {
+    "1": 24,
+    "2": 108
+   },
+   "keeps_electric_on_all_240": false,
+   "turns_electric_round_on_all_240": true,
+   "keeps_electric_B_on_all_240": false,
+   "turns_electric_B_round_on_all_240": false,
+   "orbit_of_electron": {
+    "length": 2,
+    "visits": [
+     "sixteen: e",
+     "sixteen: e^c",
+     "sixteen: e",
+     "sixteen: e^c",
+     "sixteen: e",
+     "sixteen: e^c",
+     "sixteen: e",
+     "sixteen: e^c",
+     "sixteen: e",
+     "sixteen: e^c",
+     "sixteen: e",
+     "sixteen: e^c",
+     "sixteen: e",
+     "sixteen: e^c",
+     "sixteen: e",
+     "sixteen: e^c",
+     "sixteen: e",
+     "sixteen: e^c",
+     "sixteen: e",
+     "sixteen: e^c",
+     "sixteen: e",
+     "sixteen: e^c",
+     "sixteen: e",
+     "sixteen: e^c",
+     "sixteen: e",
+     "sixteen: e^c",
+     "sixteen: e",
+     "sixteen: e^c",
+     "sixteen: e",
+     "sixteen: e^c",
+     "sixteen: e"
+    ],
+    "distinct_kinds_visited": [
+     "sixteen: e",
+     "sixteen: e^c"
+    ],
+    "sixteen_members_visited": [
+     "sixteen: e",
+     "sixteen: e^c"
+    ],
+    "electric_along": [
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1
+    ],
+    "electric_B_along": [
+     -3,
+     0,
+     -3,
+     0,
+     -3,
+     0,
+     -3,
+     0,
+     -3,
+     0,
+     -3,
+     0,
+     -3,
+     0,
+     -3,
+     0,
+     -3,
+     0,
+     -3,
+     0,
+     -3,
+     0,
+     -3,
+     0,
+     -3,
+     0,
+     -3,
+     0,
+     -3,
+     0,
+     -3
+    ],
+    "keeps_electric": false,
+    "keeps_electric_B": false,
+    "roof_wires_first_steps": [
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      "-1/2",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ]
+    ],
+    "leaves_the_240_at_step": null
+   },
+   "orbit_of_e1_root": {
+    "length": 2,
+    "visits": [
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1",
+     "root of slab 1"
+    ],
+    "distinct_kinds_visited": [
+     "root of slab 1"
+    ],
+    "sixteen_members_visited": [],
+    "electric_along": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "electric_B_along": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "keeps_electric": true,
+    "keeps_electric_B": true,
+    "roof_wires_first_steps": [
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2"
+     ],
+     [
+      "1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ]
+    ],
+    "leaves_the_240_at_step": null
+   },
+   "keeps_charge": {
+    "electron_electric": false,
+    "electron_electric_B": false,
+    "all_240_electric": false,
+    "all_240_electric_B": false
+   }
+  }
+ ],
+ "charges_of_named_roots": {
+  "top_root": {
+   "weak": 0,
+   "hyper_A": 0,
+   "hyper_B": -5,
+   "electric": 0,
+   "electric_B": -5,
+   "colour_1": 0,
+   "colour_3": 0,
+   "status": "PUT IN (a reading)"
+  },
+  "rule_root": {
+   "weak": "1/2",
+   "hyper_A": "-1/6",
+   "hyper_B": "-25/6",
+   "electric": "1/3",
+   "electric_B": "-11/3",
+   "colour_1": -1,
+   "colour_3": 0,
+   "status": "PUT IN (a reading)"
+  },
+  "nodes": [
+   {
+    "weak": 0,
+    "hyper_A": 0,
+    "hyper_B": 0,
+    "electric": 0,
+    "electric_B": 0,
+    "colour_1": 2,
+    "colour_3": -1,
+    "status": "PUT IN (a reading)"
+   },
+   {
+    "weak": 1,
+    "hyper_A": 0,
+    "hyper_B": 0,
+    "electric": 1,
+    "electric_B": 1,
+    "colour_1": 0,
+    "colour_3": 0,
+    "status": "PUT IN (a reading)"
+   },
+   {
+    "weak": 0,
+    "hyper_A": 0,
+    "hyper_B": 0,
+    "electric": 0,
+    "electric_B": 0,
+    "colour_1": -1,
+    "colour_3": 2,
+    "status": "PUT IN (a reading)"
+   },
+   {
+    "weak": "-1/2",
+    "hyper_A": "-5/6",
+    "hyper_B": "-5/6",
+    "electric": "-4/3",
+    "electric_B": "-4/3",
+    "colour_1": 0,
+    "colour_3": -1,
+    "status": "PUT IN (a reading)"
+   },
+   {
+    "weak": 0,
+    "hyper_A": 1,
+    "hyper_B": 0,
+    "electric": 1,
+    "electric_B": 0,
+    "colour_1": 0,
+    "colour_3": 0,
+    "status": "PUT IN (a reading)"
+   },
+   {
+    "weak": 0,
+    "hyper_A": 0,
+    "hyper_B": 0,
+    "electric": 0,
+    "electric_B": 0,
+    "colour_1": 0,
+    "colour_3": 0,
+    "status": "PUT IN (a reading)"
+   },
+   {
+    "weak": 0,
+    "hyper_A": 0,
+    "hyper_B": 0,
+    "electric": 0,
+    "electric_B": 0,
+    "colour_1": 0,
+    "colour_3": 0,
+    "status": "PUT IN (a reading)"
+   },
+   {
+    "weak": 0,
+    "hyper_A": 0,
+    "hyper_B": 0,
+    "electric": 0,
+    "electric_B": 0,
+    "colour_1": 0,
+    "colour_3": 0,
+    "status": "PUT IN (a reading)"
+   }
+  ]
+ },
+ "flat_picture": {
+  "how": "numerical (numpy eigenvector of the turn's matrix for the thirtieth root of one); for drawing only",
+  "rings": 8,
+  "dots_a_ring": 30,
+  "radii": [
+   0.209057,
+   0.338261,
+   0.415823,
+   0.502754,
+   0.618034,
+   0.672816,
+   0.813473,
+   1.0
+  ],
+  "checked": "the turn moves every one of the 240 dots by a thirtieth of a turn (to 1e-9)",
+  "ring_of_electron": 4,
+  "ring_of_e1_root": 1,
+  "sixteen_by_ring": {
+   "0": [
+    "d",
+    "e^c",
+    "u"
+   ],
+   "1": [
+    "d^c",
+    "d^c",
+    "u"
+   ],
+   "2": [
+    "nu",
+    "u",
+    "u^c"
+   ],
+   "3": [
+    "d"
+   ],
+   "4": [
+    "d^c",
+    "e",
+    "nu^c"
+   ],
+   "5": [
+    "u^c"
+   ],
+   "6": [
+    "d"
+   ],
+   "7": [
+    "u^c"
+   ]
+  }
+ },
+ "frames": {
+  "count": 135,
+  "aligned": 3
+ }
+}

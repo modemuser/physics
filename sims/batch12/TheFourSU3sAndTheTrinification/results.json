@@ -1,0 +1,2651 @@
+{
+  "total_a2": 1120,
+  "total_quads": 11200,
+  "ids": {
+    "C_A": 905,
+    "C_B": 0,
+    "fam": 1091
+  },
+  "C_A_profile": {
+    "roots": [
+      [
+        -1,
+        -1,
+        -2,
+        -2,
+        -1,
+        -1,
+        -1,
+        0
+      ],
+      [
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        -2,
+        -2,
+        -3,
+        -4,
+        -3,
+        -2,
+        -2,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        -2,
+        -2,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        3,
+        4,
+        3,
+        2,
+        2,
+        1
+      ]
+    ],
+    "frame_A_kinds": {
+      "gluon": 6
+    },
+    "frame_B_cls_copy": {
+      "other_triplet_or_10_6_cNone": 2,
+      "matter(d^c[3])_c3": 1,
+      "matter(-d^c[-3])_c-3": 1,
+      "matter(u^c[2])_c2": 1,
+      "matter(-u^c[-2])_c-2": 1
+    }
+  },
+  "C_B_profile": {
+    "roots": [
+      [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        -1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "frame_A_kinds": {
+      "dbar": 2,
+      "d^c": 2,
+      "u^c": 1,
+      "ubar(u)": 1
+    },
+    "frame_B_cls_copy": {
+      "gluon_cNone": 6
+    }
+  },
+  "fam_profile": {
+    "roots": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        -1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    ],
+    "frame_A_kinds": {
+      "Qbar": 2,
+      "Q": 2,
+      "dbar": 1,
+      "d^c": 1
+    },
+    "frame_B_cls_copy": {
+      "room_carrier_cNone": 6
+    }
+  },
+  "C_A_C_B_pairings": {
+    "-1": 12,
+    "0": 12,
+    "1": 12
+  },
+  "quads_with_C_A": 40,
+  "quads_with_C_B": 40,
+  "quads_with_fam": 40,
+  "quads_with_C_A_and_C_B": 0,
+  "quads_with_C_B_and_fam": 1,
+  "q_old": [
+    0,
+    47,
+    468,
+    1091
+  ],
+  "q_old_factors": {
+    "0": {
+      "role": "C_B (old colour {1,3})",
+      "roots": [
+        [
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "frame_A_kinds": {
+        "dbar": 2,
+        "d^c": 2,
+        "u^c": 1,
+        "ubar(u)": 1
+      },
+      "frame_B_cls_copy": {
+        "gluon_cNone": 6
+      }
+    },
+    "47": {
+      "role": "Left-like (contains +-alpha_2)",
+      "roots": [
+        [
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -1,
+          -2,
+          -2,
+          -3,
+          -3,
+          -3,
+          -2,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -2,
+          -3,
+          -3,
+          -3,
+          -2,
+          -1
+        ],
+        [
+          1,
+          1,
+          2,
+          3,
+          3,
+          3,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          2,
+          1
+        ]
+      ],
+      "frame_A_kinds": {
+        "L": 2,
+        "Lbar": 2,
+        "nu^c/singlet": 2
+      },
+      "frame_B_cls_copy": {
+        "W_boson_cNone": 2,
+        "matter(-nu[-4])_c-4": 1,
+        "matter(e[4])_c4": 1,
+        "matter(-e[-4])_c-4": 1,
+        "matter(nu[4])_c4": 1
+      }
+    },
+    "468": {
+      "role": "Right-like (contains copy-4 e^c, nu^c)",
+      "roots": [
+        [
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          -2,
+          -3,
+          -4,
+          -6,
+          -5,
+          -3,
+          -2,
+          -1
+        ],
+        [
+          -2,
+          -3,
+          -4,
+          -6,
+          -4,
+          -3,
+          -2,
+          -1
+        ],
+        [
+          2,
+          3,
+          4,
+          6,
+          4,
+          3,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          4,
+          6,
+          5,
+          3,
+          2,
+          1
+        ]
+      ],
+      "frame_A_kinds": {
+        "ubar(u)": 1,
+        "X": 2,
+        "u^c": 1,
+        "Qbar": 1,
+        "Q": 1
+      },
+      "frame_B_cls_copy": {
+        "matter(nu^c[4])_c4": 1,
+        "matter(e^c[4])_c4": 1,
+        "matter(-e^c[-4])_c-4": 1,
+        "matter(-nu^c[-4])_c-4": 1,
+        "other_triplet_or_10_6_cNone": 2
+      }
+    },
+    "1091": {
+      "role": "Family (copies 1..3 carriers)",
+      "roots": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          -1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "frame_A_kinds": {
+        "Qbar": 2,
+        "Q": 2,
+        "dbar": 1,
+        "d^c": 1
+      },
+      "frame_B_cls_copy": {
+        "room_carrier_cNone": 6
+      }
+    }
+  },
+  "q_old_decomposition": {
+    "adjoint_roots": 24,
+    "adjoint_total_with_cartan": 32,
+    "non_adjoint_classes": 8,
+    "non_adjoint_roots_total": 216,
+    "dim_check": "4*8 + 8*27 = 248",
+    "classes": [
+      {
+        "z3_class": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "rep": [
+          "1",
+          "3",
+          "3",
+          "3"
+        ],
+        "count": 27,
+        "frame_B_cls_copy": {
+          "Higgs_10_6_cNone": 12,
+          "matter(-e[-1])_c-1": 1,
+          "matter(-e[-2])_c-2": 1,
+          "matter(-e[-3])_c-3": 1,
+          "matter(-e^c[-1])_c-1": 1,
+          "matter(-e^c[-2])_c-2": 1,
+          "matter(-e^c[-3])_c-3": 1,
+          "matter(-nu[-1])_c-1": 1,
+          "matter(-nu[-2])_c-2": 1,
+          "matter(-nu[-3])_c-3": 1,
+          "matter(-nu^c[-1])_c-1": 1,
+          "matter(-nu^c[-2])_c-2": 1,
+          "matter(-nu^c[-3])_c-3": 1,
+          "room_carrier_cNone": 3
+        },
+        "frame_A_kinds": {
+          "L": 4,
+          "Lbar": 2,
+          "Q": 4,
+          "Qbar": 3,
+          "W": 1,
+          "X": 1,
+          "d^c": 3,
+          "dbar": 4,
+          "e^c": 1,
+          "nu^c/singlet": 1,
+          "u^c": 2,
+          "ubar(u)": 1
+        }
+      },
+      {
+        "z3_class": [
+          0,
+          2,
+          2,
+          2
+        ],
+        "rep": [
+          "1",
+          "3bar",
+          "3bar",
+          "3bar"
+        ],
+        "count": 27,
+        "frame_B_cls_copy": {
+          "Higgs_10_6_cNone": 12,
+          "matter(e[1])_c1": 1,
+          "matter(e[2])_c2": 1,
+          "matter(e[3])_c3": 1,
+          "matter(e^c[1])_c1": 1,
+          "matter(e^c[2])_c2": 1,
+          "matter(e^c[3])_c3": 1,
+          "matter(nu[1])_c1": 1,
+          "matter(nu[2])_c2": 1,
+          "matter(nu[3])_c3": 1,
+          "matter(nu^c[1])_c1": 1,
+          "matter(nu^c[2])_c2": 1,
+          "matter(nu^c[3])_c3": 1,
+          "room_carrier_cNone": 3
+        },
+        "frame_A_kinds": {
+          "L": 2,
+          "Lbar": 4,
+          "Q": 3,
+          "Qbar": 4,
+          "W": 1,
+          "X": 1,
+          "d^c": 4,
+          "dbar": 3,
+          "ebar": 1,
+          "nu^c/singlet": 1,
+          "u^c": 1,
+          "ubar(u)": 2
+        }
+      },
+      {
+        "z3_class": [
+          1,
+          0,
+          2,
+          1
+        ],
+        "rep": [
+          "3",
+          "1",
+          "3bar",
+          "3"
+        ],
+        "count": 27,
+        "frame_B_cls_copy": {
+          "matter(-d^c[-1])_c-1": 3,
+          "matter(-d^c[-2])_c-2": 3,
+          "matter(-d^c[-3])_c-3": 3,
+          "matter(-u^c[-1])_c-1": 3,
+          "matter(-u^c[-2])_c-2": 3,
+          "matter(-u^c[-3])_c-3": 3,
+          "other_triplet_or_10_6_cNone": 9
+        },
+        "frame_A_kinds": {
+          "L": 1,
+          "Lbar": 3,
+          "Q": 3,
+          "Qbar": 3,
+          "X": 2,
+          "d^c": 3,
+          "dbar": 3,
+          "ebar": 1,
+          "gluon": 3,
+          "nu^c/singlet": 1,
+          "u^c": 2,
+          "ubar(u)": 2
+        }
+      },
+      {
+        "z3_class": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "rep": [
+          "3",
+          "3",
+          "1",
+          "3bar"
+        ],
+        "count": 27,
+        "frame_B_cls_copy": {
+          "matter(d[1])_c1": 3,
+          "matter(d[2])_c2": 3,
+          "matter(d[3])_c3": 3,
+          "matter(u[1])_c1": 3,
+          "matter(u[2])_c2": 3,
+          "matter(u[3])_c3": 3,
+          "other_triplet_or_10_6_cNone": 9
+        },
+        "frame_A_kinds": {
+          "L": 2,
+          "Lbar": 2,
+          "Q": 4,
+          "Qbar": 3,
+          "X": 1,
+          "d^c": 3,
+          "dbar": 4,
+          "nu^c/singlet": 5,
+          "u^c": 2,
+          "ubar(u)": 1
+        }
+      },
+      {
+        "z3_class": [
+          1,
+          2,
+          1,
+          0
+        ],
+        "rep": [
+          "3",
+          "3bar",
+          "3",
+          "1"
+        ],
+        "count": 27,
+        "frame_B_cls_copy": {
+          "leptoquark_3_2_cNone": 6,
+          "matter(-d^c[-4])_c-4": 3,
+          "matter(-u^c[-4])_c-4": 3,
+          "matter(d[4])_c4": 3,
+          "matter(u[4])_c4": 3,
+          "other_triplet_or_10_6_cNone": 9
+        },
+        "frame_A_kinds": {
+          "L": 3,
+          "Lbar": 1,
+          "Q": 3,
+          "Qbar": 4,
+          "X": 1,
+          "d^c": 4,
+          "dbar": 3,
+          "e^c": 2,
+          "ebar": 1,
+          "nu^c/singlet": 2,
+          "u^c": 1,
+          "ubar(u)": 2
+        }
+      },
+      {
+        "z3_class": [
+          2,
+          0,
+          1,
+          2
+        ],
+        "rep": [
+          "3bar",
+          "1",
+          "3",
+          "3bar"
+        ],
+        "count": 27,
+        "frame_B_cls_copy": {
+          "matter(d^c[1])_c1": 3,
+          "matter(d^c[2])_c2": 3,
+          "matter(d^c[3])_c3": 3,
+          "matter(u^c[1])_c1": 3,
+          "matter(u^c[2])_c2": 3,
+          "matter(u^c[3])_c3": 3,
+          "other_triplet_or_10_6_cNone": 9
+        },
+        "frame_A_kinds": {
+          "L": 3,
+          "Lbar": 1,
+          "Q": 3,
+          "Qbar": 3,
+          "X": 2,
+          "d^c": 3,
+          "dbar": 3,
+          "e^c": 1,
+          "gluon": 3,
+          "nu^c/singlet": 1,
+          "u^c": 2,
+          "ubar(u)": 2
+        }
+      },
+      {
+        "z3_class": [
+          2,
+          1,
+          2,
+          0
+        ],
+        "rep": [
+          "3bar",
+          "3",
+          "3bar",
+          "1"
+        ],
+        "count": 27,
+        "frame_B_cls_copy": {
+          "leptoquark_3_2_cNone": 6,
+          "matter(-d[-4])_c-4": 3,
+          "matter(-u[-4])_c-4": 3,
+          "matter(d^c[4])_c4": 3,
+          "matter(u^c[4])_c4": 3,
+          "other_triplet_or_10_6_cNone": 9
+        },
+        "frame_A_kinds": {
+          "L": 1,
+          "Lbar": 3,
+          "Q": 4,
+          "Qbar": 3,
+          "X": 1,
+          "d^c": 3,
+          "dbar": 4,
+          "e^c": 1,
+          "ebar": 2,
+          "nu^c/singlet": 2,
+          "u^c": 2,
+          "ubar(u)": 1
+        }
+      },
+      {
+        "z3_class": [
+          2,
+          2,
+          0,
+          1
+        ],
+        "rep": [
+          "3bar",
+          "3bar",
+          "1",
+          "3"
+        ],
+        "count": 27,
+        "frame_B_cls_copy": {
+          "matter(-d[-1])_c-1": 3,
+          "matter(-d[-2])_c-2": 3,
+          "matter(-d[-3])_c-3": 3,
+          "matter(-u[-1])_c-1": 3,
+          "matter(-u[-2])_c-2": 3,
+          "matter(-u[-3])_c-3": 3,
+          "other_triplet_or_10_6_cNone": 9
+        },
+        "frame_A_kinds": {
+          "L": 2,
+          "Lbar": 2,
+          "Q": 3,
+          "Qbar": 4,
+          "X": 1,
+          "d^c": 4,
+          "dbar": 3,
+          "nu^c/singlet": 5,
+          "u^c": 1,
+          "ubar(u)": 2
+        }
+      }
+    ]
+  },
+  "C_A_quads": {
+    "total": 40,
+    "with_fam": 0,
+    "with_gamma": 10,
+    "with_alpha2": 10,
+    "W_orbit_lengths_on_40": [
+      5,
+      5,
+      10,
+      10,
+      10
+    ],
+    "H_orbit_lengths_on_C_B_40": [
+      5,
+      5,
+      10,
+      10,
+      10
+    ],
+    "sample_with_gamma_decomp": [
+      {
+        "quad": [
+          51,
+          353,
+          528,
+          905
+        ],
+        "factor_profiles": {
+          "51": {
+            "roots": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                -1,
+                -2,
+                -2,
+                -3,
+                -2,
+                -2,
+                -1,
+                -1
+              ],
+              [
+                -1,
+                -1,
+                -2,
+                -3,
+                -2,
+                -2,
+                -1,
+                -1
+              ],
+              [
+                1,
+                1,
+                2,
+                3,
+                2,
+                2,
+                1,
+                1
+              ],
+              [
+                1,
+                2,
+                2,
+                3,
+                2,
+                2,
+                1,
+                1
+              ]
+            ],
+            "frame_A_kinds": {
+              "L": 2,
+              "Lbar": 2,
+              "W": 2
+            },
+            "frame_B_cls_copy": {
+              "W_boson_cNone": 2,
+              "Higgs_10_6_cNone": 4
+            }
+          },
+          "353": {
+            "roots": [
+              [
+                0,
+                -1,
+                -1,
+                -2,
+                -1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                2,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                -1,
+                -2,
+                -2,
+                -4,
+                -3,
+                -2,
+                -1,
+                0
+              ],
+              [
+                -1,
+                -1,
+                -1,
+                -2,
+                -2,
+                -2,
+                -1,
+                0
+              ],
+              [
+                1,
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                2,
+                4,
+                3,
+                2,
+                1,
+                0
+              ]
+            ],
+            "frame_A_kinds": {
+              "ebar": 2,
+              "e^c": 2,
+              "nu^c/singlet": 2
+            },
+            "frame_B_cls_copy": {
+              "other_triplet_or_10_6_cNone": 6
+            }
+          },
+          "528": {
+            "roots": [
+              [
+                -1,
+                -1,
+                -2,
+                -2,
+                -2,
+                -1,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                0,
+                0
+              ],
+              [
+                -1,
+                -2,
+                -3,
+                -4,
+                -4,
+                -3,
+                -2,
+                -1
+              ],
+              [
+                0,
+                -1,
+                -1,
+                -2,
+                -2,
+                -2,
+                -2,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                2,
+                2,
+                2,
+                2,
+                1
+              ],
+              [
+                1,
+                2,
+                3,
+                4,
+                4,
+                3,
+                2,
+                1
+              ]
+            ],
+            "frame_A_kinds": {
+              "nu^c/singlet": 6
+            },
+            "frame_B_cls_copy": {
+              "matter(-u^c[-4])_c-4": 1,
+              "other_triplet_or_10_6_cNone": 2,
+              "matter(d^c[1])_c1": 1,
+              "matter(-d^c[-1])_c-1": 1,
+              "matter(u^c[4])_c4": 1
+            }
+          },
+          "905": {
+            "roots": [
+              [
+                -1,
+                -1,
+                -2,
+                -2,
+                -1,
+                -1,
+                -1,
+                0
+              ],
+              [
+                1,
+                1,
+                2,
+                2,
+                1,
+                1,
+                1,
+                0
+              ],
+              [
+                -2,
+                -2,
+                -3,
+                -4,
+                -3,
+                -2,
+                -2,
+                -1
+              ],
+              [
+                -1,
+                -1,
+                -1,
+                -2,
+                -2,
+                -1,
+                -1,
+                -1
+              ],
+              [
+                1,
+                1,
+                1,
+                2,
+                2,
+                1,
+                1,
+                1
+              ],
+              [
+                2,
+                2,
+                3,
+                4,
+                3,
+                2,
+                2,
+                1
+              ]
+            ],
+            "frame_A_kinds": {
+              "gluon": 6
+            },
+            "frame_B_cls_copy": {
+              "other_triplet_or_10_6_cNone": 2,
+              "matter(d^c[3])_c3": 1,
+              "matter(-d^c[-3])_c-3": 1,
+              "matter(u^c[2])_c2": 1,
+              "matter(-u^c[-2])_c-2": 1
+            }
+          }
+        },
+        "reps": [
+          {
+            "z3_class": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "rep": [
+              "1",
+              "3",
+              "3",
+              "3bar"
+            ],
+            "count": 27
+          },
+          {
+            "z3_class": [
+              0,
+              2,
+              2,
+              1
+            ],
+            "rep": [
+              "1",
+              "3bar",
+              "3bar",
+              "3"
+            ],
+            "count": 27
+          },
+          {
+            "z3_class": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "rep": [
+              "3",
+              "1",
+              "3",
+              "3"
+            ],
+            "count": 27
+          },
+          {
+            "z3_class": [
+              1,
+              1,
+              2,
+              0
+            ],
+            "rep": [
+              "3",
+              "3",
+              "3bar",
+              "1"
+            ],
+            "count": 27
+          },
+          {
+            "z3_class": [
+              1,
+              2,
+              0,
+              2
+            ],
+            "rep": [
+              "3",
+              "3bar",
+              "1",
+              "3bar"
+            ],
+            "count": 27
+          },
+          {
+            "z3_class": [
+              2,
+              0,
+              2,
+              2
+            ],
+            "rep": [
+              "3bar",
+              "1",
+              "3bar",
+              "3bar"
+            ],
+            "count": 27
+          },
+          {
+            "z3_class": [
+              2,
+              1,
+              0,
+              1
+            ],
+            "rep": [
+              "3bar",
+              "3",
+              "1",
+              "3"
+            ],
+            "count": 27
+          },
+          {
+            "z3_class": [
+              2,
+              2,
+              1,
+              0
+            ],
+            "rep": [
+              "3bar",
+              "3bar",
+              "3",
+              "1"
+            ],
+            "count": 27
+          }
+        ]
+      }
+    ],
+    "all_40_summaries": [
+      {
+        "quad": [
+          30,
+          905,
+          913,
+          994
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [
+          30
+        ],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "Lbar": 2,
+            "e^c": 1,
+            "ebar": 1
+          },
+          {
+            "gluon": 6
+          },
+          {
+            "Lbar": 2,
+            "L": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          }
+        ]
+      },
+      {
+        "quad": [
+          32,
+          793,
+          905,
+          1066
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [
+          32
+        ],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "Lbar": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "Lbar": 2,
+            "L": 2,
+            "e^c": 1,
+            "ebar": 1
+          },
+          {
+            "gluon": 6
+          },
+          {
+            "L": 2,
+            "nu^c/singlet": 2,
+            "Lbar": 2
+          }
+        ]
+      },
+      {
+        "quad": [
+          34,
+          905,
+          919,
+          988
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [
+          34
+        ],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "Lbar": 2,
+            "ebar": 1,
+            "e^c": 1
+          },
+          {
+            "gluon": 6
+          },
+          {
+            "Lbar": 2,
+            "nu^c/singlet": 2,
+            "L": 2
+          },
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          }
+        ]
+      },
+      {
+        "quad": [
+          35,
+          801,
+          905,
+          1058
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [
+          35
+        ],
+        "factor_A_kinds": [
+          {
+            "nu^c/singlet": 2,
+            "Lbar": 2,
+            "L": 2
+          },
+          {
+            "e^c": 1,
+            "L": 2,
+            "Lbar": 2,
+            "ebar": 1
+          },
+          {
+            "gluon": 6
+          },
+          {
+            "L": 2,
+            "nu^c/singlet": 2,
+            "Lbar": 2
+          }
+        ]
+      },
+      {
+        "quad": [
+          38,
+          363,
+          582,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [
+          38
+        ],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "Lbar": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "L": 2,
+            "ebar": 1,
+            "Lbar": 2,
+            "e^c": 1
+          },
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          43,
+          369,
+          576,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [
+          43
+        ],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "Lbar": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "ebar": 1,
+            "Lbar": 2,
+            "L": 2,
+            "e^c": 1
+          },
+          {
+            "Lbar": 2,
+            "nu^c/singlet": 2,
+            "L": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          46,
+          532,
+          574,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [
+          46
+        ],
+        "factor_A_kinds": [
+          {
+            "ebar": 1,
+            "L": 2,
+            "Lbar": 2,
+            "e^c": 1
+          },
+          {
+            "L": 2,
+            "nu^c/singlet": 2,
+            "Lbar": 2
+          },
+          {
+            "L": 2,
+            "Lbar": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          47,
+          529,
+          571,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [
+          47
+        ],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "Lbar": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "nu^c/singlet": 2,
+            "Lbar": 2,
+            "L": 2
+          },
+          {
+            "L": 2,
+            "e^c": 1,
+            "Lbar": 2,
+            "ebar": 1
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          51,
+          353,
+          528,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [
+          51
+        ],
+        "alpha2_factor": [
+          51
+        ],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "Lbar": 2,
+            "W": 2
+          },
+          {
+            "ebar": 2,
+            "e^c": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "nu^c/singlet": 6
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          54,
+          356,
+          522,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [
+          54
+        ],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "Lbar": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "L": 2,
+            "ebar": 1,
+            "Lbar": 2,
+            "e^c": 1
+          },
+          {
+            "Lbar": 2,
+            "nu^c/singlet": 2,
+            "L": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          186,
+          805,
+          905,
+          1054
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "ebar": 1,
+            "Lbar": 2,
+            "e^c": 1
+          },
+          {
+            "Lbar": 2,
+            "nu^c/singlet": 2,
+            "L": 2
+          },
+          {
+            "gluon": 6
+          },
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          }
+        ]
+      },
+      {
+        "quad": [
+          188,
+          905,
+          920,
+          987
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          },
+          {
+            "gluon": 6
+          },
+          {
+            "L": 2,
+            "nu^c/singlet": 2,
+            "Lbar": 2
+          },
+          {
+            "ebar": 1,
+            "L": 2,
+            "e^c": 1,
+            "Lbar": 2
+          }
+        ]
+      },
+      {
+        "quad": [
+          189,
+          813,
+          905,
+          1046
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          },
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          },
+          {
+            "gluon": 6
+          },
+          {
+            "ebar": 1,
+            "L": 2,
+            "e^c": 1,
+            "Lbar": 2
+          }
+        ]
+      },
+      {
+        "quad": [
+          192,
+          385,
+          600,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "e^c": 1,
+            "Lbar": 2,
+            "L": 2,
+            "ebar": 1
+          },
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          },
+          {
+            "Lbar": 2,
+            "nu^c/singlet": 2,
+            "L": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          197,
+          391,
+          594,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "Lbar": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "nu^c/singlet": 2,
+            "Lbar": 2,
+            "L": 2
+          },
+          {
+            "Lbar": 2,
+            "ebar": 1,
+            "e^c": 1,
+            "L": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          200,
+          514,
+          592,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          },
+          {
+            "ebar": 1,
+            "e^c": 1,
+            "L": 2,
+            "Lbar": 2
+          },
+          {
+            "Lbar": 2,
+            "L": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          201,
+          511,
+          589,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "Lbar": 2,
+            "L": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "ebar": 1,
+            "e^c": 1,
+            "L": 2,
+            "Lbar": 2
+          },
+          {
+            "Lbar": 2,
+            "nu^c/singlet": 2,
+            "L": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          205,
+          375,
+          510,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [
+          205
+        ],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "Lbar": 2,
+            "W": 2
+          },
+          {
+            "nu^c/singlet": 6
+          },
+          {
+            "ebar": 2,
+            "nu^c/singlet": 2,
+            "e^c": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          208,
+          378,
+          504,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "Lbar": 2,
+            "L": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          },
+          {
+            "Lbar": 2,
+            "ebar": 1,
+            "e^c": 1,
+            "L": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          236,
+          841,
+          905,
+          1030
+        ],
+        "has_fam": false,
+        "gamma_factor": [
+          841
+        ],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "nu^c/singlet": 2,
+            "ebar": 2,
+            "e^c": 2
+          },
+          {
+            "Lbar": 2,
+            "L": 2,
+            "W": 2
+          },
+          {
+            "gluon": 6
+          },
+          {
+            "nu^c/singlet": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          238,
+          905,
+          921,
+          986
+        ],
+        "has_fam": false,
+        "gamma_factor": [
+          986
+        ],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "nu^c/singlet": 2,
+            "ebar": 2,
+            "e^c": 2
+          },
+          {
+            "gluon": 6
+          },
+          {
+            "nu^c/singlet": 6
+          },
+          {
+            "L": 2,
+            "Lbar": 2,
+            "W": 2
+          }
+        ]
+      },
+      {
+        "quad": [
+          239,
+          849,
+          905,
+          1022
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "Lbar": 2,
+            "L": 2,
+            "e^c": 1,
+            "ebar": 1
+          },
+          {
+            "Lbar": 2,
+            "nu^c/singlet": 2,
+            "L": 2
+          },
+          {
+            "gluon": 6
+          },
+          {
+            "L": 2,
+            "nu^c/singlet": 2,
+            "Lbar": 2
+          }
+        ]
+      },
+      {
+        "quad": [
+          242,
+          429,
+          618,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [
+          429
+        ],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "e^c": 2,
+            "nu^c/singlet": 2,
+            "ebar": 2
+          },
+          {
+            "L": 2,
+            "Lbar": 2,
+            "W": 2
+          },
+          {
+            "nu^c/singlet": 6
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          247,
+          435,
+          612,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "Lbar": 2,
+            "e^c": 1,
+            "ebar": 1
+          },
+          {
+            "L": 2,
+            "nu^c/singlet": 2,
+            "Lbar": 2
+          },
+          {
+            "nu^c/singlet": 2,
+            "Lbar": 2,
+            "L": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          250,
+          496,
+          610,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [
+          496
+        ],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "nu^c/singlet": 2,
+            "ebar": 2,
+            "e^c": 2
+          },
+          {
+            "Lbar": 2,
+            "L": 2,
+            "W": 2
+          },
+          {
+            "nu^c/singlet": 6
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          251,
+          493,
+          607,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "e^c": 1,
+            "ebar": 1,
+            "Lbar": 2,
+            "L": 2
+          },
+          {
+            "L": 2,
+            "Lbar": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          255,
+          419,
+          492,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "Lbar": 2,
+            "e^c": 1,
+            "ebar": 1
+          },
+          {
+            "L": 2,
+            "Lbar": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          258,
+          422,
+          486,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "e^c": 1,
+            "Lbar": 2,
+            "ebar": 1,
+            "L": 2
+          },
+          {
+            "L": 2,
+            "nu^c/singlet": 2,
+            "Lbar": 2
+          },
+          {
+            "Lbar": 2,
+            "L": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          348,
+          847,
+          905,
+          1024
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "Lbar": 2,
+            "ebar": 1,
+            "L": 2,
+            "e^c": 1
+          },
+          {
+            "nu^c/singlet": 2,
+            "Lbar": 2,
+            "L": 2
+          },
+          {
+            "gluon": 6
+          },
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          }
+        ]
+      },
+      {
+        "quad": [
+          349,
+          811,
+          905,
+          1048
+        ],
+        "has_fam": false,
+        "gamma_factor": [
+          1048
+        ],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "nu^c/singlet": 2,
+            "ebar": 2,
+            "e^c": 2
+          },
+          {
+            "nu^c/singlet": 6
+          },
+          {
+            "gluon": 6
+          },
+          {
+            "L": 2,
+            "Lbar": 2,
+            "W": 2
+          }
+        ]
+      },
+      {
+        "quad": [
+          360,
+          519,
+          585,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "ebar": 1,
+            "Lbar": 2,
+            "e^c": 1
+          },
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          },
+          {
+            "L": 2,
+            "Lbar": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          361,
+          518,
+          584,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [
+          584
+        ],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "ebar": 2,
+            "e^c": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "nu^c/singlet": 6
+          },
+          {
+            "L": 2,
+            "Lbar": 2,
+            "W": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          370,
+          846,
+          905,
+          1026
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          },
+          {
+            "ebar": 1,
+            "e^c": 1,
+            "Lbar": 2,
+            "L": 2
+          },
+          {
+            "gluon": 6
+          },
+          {
+            "L": 2,
+            "nu^c/singlet": 2,
+            "Lbar": 2
+          }
+        ]
+      },
+      {
+        "quad": [
+          371,
+          799,
+          905,
+          1060
+        ],
+        "has_fam": false,
+        "gamma_factor": [
+          1060
+        ],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "nu^c/singlet": 6
+          },
+          {
+            "ebar": 2,
+            "e^c": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "gluon": 6
+          },
+          {
+            "L": 2,
+            "Lbar": 2,
+            "W": 2
+          }
+        ]
+      },
+      {
+        "quad": [
+          382,
+          501,
+          603,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          },
+          {
+            "L": 2,
+            "Lbar": 2,
+            "ebar": 1,
+            "e^c": 1
+          },
+          {
+            "Lbar": 2,
+            "L": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          383,
+          500,
+          602,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [
+          602
+        ],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "nu^c/singlet": 6
+          },
+          {
+            "ebar": 2,
+            "nu^c/singlet": 2,
+            "e^c": 2
+          },
+          {
+            "Lbar": 2,
+            "L": 2,
+            "W": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          414,
+          810,
+          905,
+          1050
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "ebar": 1,
+            "e^c": 1,
+            "Lbar": 2
+          },
+          {
+            "L": 2,
+            "nu^c/singlet": 2,
+            "Lbar": 2
+          },
+          {
+            "gluon": 6
+          },
+          {
+            "L": 2,
+            "Lbar": 2,
+            "nu^c/singlet": 2
+          }
+        ]
+      },
+      {
+        "quad": [
+          415,
+          798,
+          905,
+          1062
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "Lbar": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "L": 2,
+            "e^c": 1,
+            "Lbar": 2,
+            "ebar": 1
+          },
+          {
+            "gluon": 6
+          },
+          {
+            "L": 2,
+            "Lbar": 2,
+            "nu^c/singlet": 2
+          }
+        ]
+      },
+      {
+        "quad": [
+          426,
+          483,
+          621,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "ebar": 1,
+            "e^c": 1,
+            "Lbar": 2
+          },
+          {
+            "L": 2,
+            "Lbar": 2,
+            "nu^c/singlet": 2
+          },
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      },
+      {
+        "quad": [
+          427,
+          482,
+          620,
+          905
+        ],
+        "has_fam": false,
+        "gamma_factor": [],
+        "alpha2_factor": [],
+        "factor_A_kinds": [
+          {
+            "L": 2,
+            "nu^c/singlet": 2,
+            "Lbar": 2
+          },
+          {
+            "L": 2,
+            "Lbar": 2,
+            "e^c": 1,
+            "ebar": 1
+          },
+          {
+            "nu^c/singlet": 2,
+            "L": 2,
+            "Lbar": 2
+          },
+          {
+            "gluon": 6
+          }
+        ]
+      }
+    ]
+  },
+  "turn_actions": {
+    "fixed_by_W_powers": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "5": 10,
+      "6": 0,
+      "10": 40,
+      "15": 1120,
+      "30": 11200
+    },
+    "fixed_by_H_powers": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "5": 10,
+      "6": 0,
+      "10": 40,
+      "15": 1120,
+      "30": 11200
+    },
+    "W_orbit_of_q_old_size": 30,
+    "H_orbit_of_q_old_size": 5,
+    "W_orbit_of_q_old_contains_C_A_count": 0,
+    "W_orbit_of_q_old_contains_C_B_count": 2,
+    "H_orbit_of_q_old_contains_C_B_count": 5,
+    "H_orbit_of_q_old_contains_fam_count": 1,
+    "all_quads_W_orbits_counts": {
+      "5": 2,
+      "10": 3,
+      "15": 74,
+      "30": 335
+    },
+    "all_quads_H_orbits_counts": {
+      "5": 2,
+      "10": 3,
+      "15": 74,
+      "30": 335
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+ "0 g of CRY-1567 (run 1937 gN_matrix): T3 and Y of old_label(g a) = those of tick_frame_label(a) on 240": {
+  "ok": true,
+  "detail": "240"
+ },
+ "1 the tick keeps one ring of five roots with product +1 and day sum -6: N's places": {
+  "ok": true,
+  "detail": ""
+ },
+ "1 A: the five places are exactly the five roots of kind e^c of the tick's frame (same roots, no image)": {
+  "ok": true,
+  "detail": "[\"e^c            col 1  T3 0    Y 1    Q 1    B-L 1    place ('1', 3, -1) f  -6 EO (-3, -3)\", \"e^c            col 1  T3 0    Y 1    Q 1    B-L 1    place ('1', 4, -1) f  -6 EO (-3, -3)\", \"e^c            col 1  T3 0    Y 1    Q 1    B-L 1    place ('1', 0, -1) f  -6 EO (-3, -3)\", \"e^c            col 1  T3 0    Y 1    Q 1    B-L 1    place ('1', 1, -1) f  -6 EO (-3, -3)\", \"e^c            col 1  T3 0    Y 1    Q 1    B-L 1    place ('1', 2, -1) f  -6 EO (-3, -3)\"]"
+ },
+ "1 A: each place root sits on ONE ring object, a different one each; W moves place a to a+1": {
+  "ok": true,
+  "detail": "{15: 3, 25: 4, 45: 0, 87: 1, 109: 2}"
+ },
+ "2 movers: 20 roots, A: all colourless neutral singlets (T3 = Y = 0), f = 0": {
+  "ok": true,
+  "detail": "{'nu^c/singlet': 20}"
+ },
+ "2 20 nucleon roots, 10 proton roots EO (-9,6), 10 neutron roots EO (6,-9)": {
+  "ok": true,
+  "detail": ""
+ },
+ "2 A: proton roots = the ten anti-doublet members with Q = +1 (Lbar, T3 +1/2, Y 1/2); neutron roots = the ten with Q = 0": {
+  "ok": true,
+  "detail": ""
+ },
+ "2 A: N's electron roots = all ten L with Q = -1; N's neutrino roots = all ten L with Q = 0 (P's neutral lepton-doublet roots)": {
+  "ok": true,
+  "detail": ""
+ },
+ "2 N's slot (the two places with product 0) = the pair of ring objects of P's five-type root": {
+  "ok": true,
+  "detail": "Counter({2: 20})"
+ },
+ "2 changer c = p - n one root; A: a W root; it is the root the tick reverses": {
+  "ok": true,
+  "detail": "W              col 1  T3 1    Y 0    Q 1    B-L -    place None f   0 EO (-15, 15)"
+ },
+ "2 six joiners, f = -5; A: the six X roots (colour triplet, weak doublet, |Y| = 5/6) of one sign of Y": {
+  "ok": true,
+  "detail": "['X              col 3b T3 -1/2 Y 5/6  Q 1/3  B-L -    place None f  -5 EO (5, -10)', 'X              col 3b T3 -1/2 Y 5/6  Q 1/3  B-L -    place None f  -5 EO (5, -10)', 'X              col 3b T3 1/2  Y 5/6  Q 4/3  B-L -    place None f  -5 EO (-10, 5)', 'X              col 3b T3 -1/2 Y 5/6  Q 1/3  B-L -    place None f  -5 EO (5, -10)', 'X              col 3b T3 1/2  Y 5/6  Q 4/3  B-L -    place None f  -5 EO (-10, 5)', 'X              col 3b T3 1/2  Y 5/6  Q 4/3  B-L -    place None f  -5 EO (-10, 5)']"
+ },
+ "2 two sets of eight": {
+  "ok": true,
+  "detail": ""
+ },
+ "2 A: the three added places of an eight are the three colours of ONE weak member (same T3, same Q); the two eights are the two members": {
+  "ok": true,
+  "detail": ""
+ },
+ "2 on the eight with added T3 = -1/2: grade = 3 Y + (-1) T3 on all 240 roots (A)": {
+  "ok": true,
+  "detail": ""
+ },
+ "2 on the eight with added T3 = 1/2: grade = 3 Y + (1) T3 on all 240 roots (A)": {
+  "ok": true,
+  "detail": ""
+ },
+ "3 A: 20 gauge-type roots (6 gluon, 2 W, 12 X), 20 movers, 100 ten-type, 100 five-type": {
+  "ok": true,
+  "detail": "Counter({'T': 100, 'F': 100, 'G': 20, 'M': 20})"
+ },
+ "3 the roots N uses on five places: 72 (places, movers, nucleon roots, opposites, +-c)": {
+  "ok": true,
+  "detail": "{'L(Q=-1)': 10, 'L(Q=0)': 10, 'Lbar(Q=0)': 10, 'Lbar(Q=1)': 10, 'W': 2, 'e^c': 5, 'ebar': 5, 'nu^c/singlet': 20}"
+ },
+ "3 closed threes among them: 240 triples of roots = 120 of chronons": {
+  "ok": true,
+  "detail": ""
+ },
+ "closed threes on the 72 (root triples)": {
+  "MASS triangle (left, right, neutral doublet root): lepton down/lepton-shape TFF": 60,
+  "three movers": 20,
+  "mover vertex: FFM (neutral doublet, its opposite on the moved pair, mover)": 60,
+  "gauge vertex: FFG": 20,
+  "mover vertex: FFM": 60,
+  "mover vertex: MTT": 20
+ },
+ "3 the lepton mass triangle of P IS p + n = h of N: 30 pairs (p, n) of product -1, slots disjoint, h the fifth place; as a closed three: (h_k, electron root, neutrino root)": {
+  "ok": true,
+  "detail": "(30, 60)"
+ },
+ "3 the one closed three two places share (h, -h', h' - h) is a mover vertex (e^c, its opposite at another place, singlet), NOT a mass triangle, for all ten pairs": {
+  "ok": true,
+  "detail": "{\"mover vertex: MTT ('e^c', 'ebar', 'nu^c/singlet')\": 20}"
+ },
+ "3 all closed threes of E8: 2240 triples of roots": {
+  "ok": true,
+  "detail": ""
+ },
+ "closed threes of E8 (root triples)": {
+  "same shape, joining root charged or coloured (FFT)": 360,
+  "gauge vertex: FFG": 200,
+  "same shape, joining root charged or coloured (FTT)": 480,
+  "mover vertex: FFM": 240,
+  "MASS triangle (left, right, neutral doublet root): quark down/lepton-shape TFF": 180,
+  "gauge vertex: GTT": 300,
+  "mover vertex: MTT": 200,
+  "MASS triangle (left, right, neutral doublet root): lepton down/lepton-shape TFF": 60,
+  "MASS triangle (left, right, neutral doublet root): quark up-shape TTF": 120,
+  "gauge vertex: GGG": 20,
+  "three movers": 20,
+  "mover vertex: FFM (neutral doublet, its opposite on the moved pair, mover)": 60
+ },
+ "3 every TFF mass triangle uses all five ring places, each once (CRY-1622 reproduced)": {
+  "ok": true,
+  "detail": ""
+ },
+ "4 30 closed fours; A: two Lbar(Q=1) on one perfect matching of the four places other than k and two Lbar(Q=0) on another, sum 2 e^c_k; 3 x 2 = 6 a place; no closed three inside": {
+  "ok": true,
+  "detail": "{('Lbar(Q=0)', 'Lbar(Q=0)', 'Lbar(Q=1)', 'Lbar(Q=1)'): 30}"
+ },
+ "4 each member of a closed four at k is in exactly one mass triangle at k (its partner is the other kind on the complementary pair, never in the four): 4 a four": {
+  "ok": true,
+  "detail": "{4: 30}"
+ },
+ "4 a closed four = two mass triangles at k with their neutral legs exchanged for the other neutral pair of the same sum: n + n' = n~ + n~' (n~ the mass partners of p, p', on the slots of p', p)": {
+  "ok": true,
+  "detail": ""
+ },
+ "5 A: S_e + S_o = f = -6 Y on all 240 roots": {
+  "ok": true,
+  "detail": ""
+ },
+ "5 A: S_e - S_o = -30 T3 on all 240 roots (N's kind is weak isospin; with Y, the electric charge)": {
+  "ok": true,
+  "detail": "{'-1/2': [15], '0': [0], '-1': [30], '1/2': [-15], '1': [-30]}"
+ },
+ "5 so (S_e, S_o) = (-3Y - 15 T3, -3Y + 15 T3) on all 240": {
+  "ok": true,
+  "detail": ""
+ },
+ "5 the tick flips T3 and keeps Y on all 240 (A)": {
+  "ok": true,
+  "detail": ""
+ },
+ "5 sigma = <a, c> = 2 T3 (A) on all 240": {
+  "ok": true,
+  "detail": ""
+ },
+ "5 B raw: neither kind nor day sum is a function of the older T3, Y": {
+  "ok": true,
+  "detail": ""
+ },
+ "H fives": {
+  "(('-e^c copy -4', '-nu^c copy -4', 'room_carrier', 'room_carrier', 'room_carrier'), 0, 0)": 16,
+  "(('e^c copy 4', 'nu^c copy 4', 'room_carrier', 'room_carrier', 'room_carrier'), 0, 0)": 16
+ },
+ "dictionary_eights": {
+  "eight T3=-1/2 three-fillers": {
+   "('filled (five, added) = (0, 3)', 'W')": 1,
+   "('filled (five, added) = (1, 2)', 'Q')": 15,
+   "('filled (five, added) = (2, 1)', 'd^c')": 30,
+   "('filled (five, added) = (3, 0)', 'Lbar(Q=1)')": 10
+  },
+  "eight T3=-1/2 six-fillers": {
+   "('empty (five, added) = (0, 2)', 'X')": 3,
+   "('empty (five, added) = (1, 1)', 'ubar(u)')": 15,
+   "('empty (five, added) = (2, 0)', 'Lbar(Q=0)')": 10
+  },
+  "eight T3=-1/2 movers": {
+   "('from-to five/added = (0, 1)(0, 1)', 'gluon')": 6,
+   "('from-to five/added = (0, 1)(1, 0)', 'Qbar')": 15,
+   "('from-to five/added = (1, 0)(0, 1)', 'Q')": 15,
+   "('from-to five/added = (1, 0)(1, 0)', 'nu^c/singlet')": 20
+  },
+  "eight T3=-1/2 places": {
+   "X": 3,
+   "e^c": 5
+  },
+  "eight T3=1/2 three-fillers": {
+   "('filled (five, added) = (0, 3)', 'W')": 1,
+   "('filled (five, added) = (1, 2)', 'Q')": 15,
+   "('filled (five, added) = (2, 1)', 'd^c')": 30,
+   "('filled (five, added) = (3, 0)', 'Lbar(Q=0)')": 10
+  },
+  "eight T3=1/2 six-fillers": {
+   "('empty (five, added) = (0, 2)', 'X')": 3,
+   "('empty (five, added) = (1, 1)', 'ubar(u)')": 15,
+   "('empty (five, added) = (2, 0)', 'Lbar(Q=1)')": 10
+  },
+  "eight T3=1/2 movers": {
+   "('from-to five/added = (0, 1)(0, 1)', 'gluon')": 6,
+   "('from-to five/added = (0, 1)(1, 0)', 'Qbar')": 15,
+   "('from-to five/added = (1, 0)(0, 1)', 'Q')": 15,
+   "('from-to five/added = (1, 0)(1, 0)', 'nu^c/singlet')": 20
+  },
+  "eight T3=1/2 places": {
+   "X": 3,
+   "e^c": 5
+  }
+ },
+ "FAILS": []
+}

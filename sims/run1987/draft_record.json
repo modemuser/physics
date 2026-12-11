@@ -1,0 +1,32 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-07",
+ "kind": "result",
+ "rung": "A mass joins left to right",
+ "rests": [],
+ "origin": "ours",
+ "status": "computed",
+ "open_class": "lead",
+ "weight": "major",
+ "runs": [
+  1987
+ ],
+ "lean": [],
+ "see": [
+  "CRY-1626",
+  "CRY-1629",
+  "CRY-1632",
+  "CRY-1704",
+  "CRY-1742",
+  "CRY-1747",
+  "CRY-1622",
+  "CRY-998",
+  "CRY-846",
+  "CRY-1735"
+ ],
+ "title": "What the mass tables on file say for every value of their amounts: lepton = down in each bracket table, an up-type zero or equal pair in all but class C; in class C the down masses are (u1 - u2, uB, sqrt(uB^2 + u1^2 + u2^2 - u1 u2)) with one mixing angle, tan = sqrt(u2/u1); measured, all fail",
+ "statement": "Tick's own labels, standard order, one colour, standard sign of the bracket, lifts and kept sectors of runs 1966 and 1968. Computed exactly (run 1987; sympy; run 1968's code and core/); the comparison with measured values is in floats, from files only (sims/run1926/pdg, notes/literature/pdg-ckm-2026.md), after the structure. NEW relative to CRY-1626, CRY-1629, CRY-1632, CRY-1704, CRY-1742, CRY-1747 (the tables and their polynomials): the relations among the nine charged masses that hold for all amounts, their count, the mixing they imply, and the test of each. STRUCTURE. (0) The up table holds only the field's components on the opposite neutral doublet roots, its conjugate block and the down and lepton tables only those on the roots; the up block on states and opposites is hermitian exactly when phi(h) = -sgm conj phi(-h): one operator ad H gives tied amounts, two operators free ones; both done. (1) Amounts the masses see / relations (tied; free): joining roots alone 2 / 7 (3 / 6): up (0, r, r), down = lepton (v, v, sqrt(v^2 + r^2)), and the up state without mass IS the heaviest down state; one mirror 2 / 10 of 12; two mirrors class A 2 / 7 (4 / 5), class B 3 / 6 (6 / 4; one phase of complex amounts enters), class C 3 / 6 (6 / 3); ring-of-five amounts 2 / 13 of 15. (2) Lepton = down identically in every one of these. Classes A and B: U U^+ and D D^+ commute (no mixing). (3) Class C: with A = u1 - u2, v^2 = 2 u1 u2, B = uB the up mass^2 are uB^2, u1^2, u2^2 and the down mass^2 (u1 - u2)^2, uB^2, uB^2 + u1^2 + u2^2 - u1 u2; one generation is unmixed for all amounts, the other two turn by one angle, tan(theta_u) = sqrt(u2/u1), tan(theta_d) = sqrt2 A/v; with free amounts the quark masses obey only m_d3^2 >= m_d1^2 + m_d2^2. (4) Ring-of-five tables without an amount: pure ratios (smallest 0.25); with amounts the up type has middle/heaviest >= 1/3 (by hand: Fan and Hoffman, Weyl; scans agree, also over 32 sign patterns: >= 0.25); there lepton(v) = down(-v), so lepton = down is no identity. COMPARISON (tolerances fixed beforehand: 1.3 within a kind, 2 across): every table fails: lepton = down by 10.5 and 0.37 in the ratios d/s : e/mu and s/b : mu/tau; the up zero (m_u is 31 errors from 0) or equal pair (closest 136); class C tied by 2.18 to 1840; class C free passes on the six quark masses and fails on the leptons and on mixing (four exact zeros in |V|; its angle 0.087 against |V_cb| = 0.042). A fit, for class C free only: up (B_u, A_u, v_u) = (m_u, m_t - m_c, sqrt(2 m_t m_c)) or its two permutations; down {A, B} = {m_d, m_s}, v = sqrt(2(m_b^2 - m_s^2 - m_d^2)) = 1.41386 m_b. NOT shown: which of tied and free the structure forces; other kept sectors; that any table is the mass operator; running of the quark masses (the files state no scheme); Lean.",
+ "open": "A lead, and a negative result for the tables as they stand. STRUCTURE: the relations and counts above. READING (not claimed): none of the tables on file is the mass operator; class C with two operators is the nearest, and what it lacks is a term that tells a lepton from a down quark and a third amount that mixes the unmixed generation. By hand: kept sectors, mirrors, joining pair; the bounds of class B and of the ring-of-five table. The sum of a bracket table and the ring-of-five table of numbers depends on the signs of the root vectors (bears on CRY-1747). Next: derive what distinguishes lepton from down in the joining term (own time's B - L term, CRY-1735, is the nearest object), and whether one operator or two is forced.",
+ "file": "sims/run1987/run.py"
+}

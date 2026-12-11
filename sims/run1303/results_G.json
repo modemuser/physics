@@ -1,0 +1,331 @@
+{
+ "G": {
+  "floor_rows_of_step_table_depend_only_on_floor_bits_(up_link,5-ring_bridge)": true,
+  "floor_and_bridge_closed_under_the_step_(sampled_every_7th_state)": true,
+  "arrow_runs": [
+   {
+    "bridge": 3,
+    "direction": "up",
+    "tap": 0,
+    "bits": 14,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 3,
+    "direction": "up",
+    "tap": 1,
+    "bits": 14,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 3,
+    "direction": "up",
+    "tap": 2,
+    "bits": 14,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 3,
+    "direction": "down",
+    "tap": 0,
+    "bits": 14,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 3,
+    "direction": "down",
+    "tap": 1,
+    "bits": 14,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 3,
+    "direction": "down",
+    "tap": 2,
+    "bits": 14,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 3,
+    "direction": "none",
+    "tap": 0,
+    "bits": 14,
+    "day_kept_pct": 70.312,
+    "starts_day_kept": 11520,
+    "offset_parity_classes_starts": {
+     "0": 3456,
+     "1": 3456,
+     "01": 4608
+    }
+   },
+   {
+    "bridge": 5,
+    "direction": "up",
+    "tap": 0,
+    "bits": 16,
+    "day_kept_pct": 55.469,
+    "starts_day_kept": 36352,
+    "offset_parity_classes_starts": {
+     "0": 36352
+    }
+   },
+   {
+    "bridge": 5,
+    "direction": "up",
+    "tap": 1,
+    "bits": 16,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 5,
+    "direction": "up",
+    "tap": 2,
+    "bits": 16,
+    "day_kept_pct": 52.734,
+    "starts_day_kept": 34560,
+    "offset_parity_classes_starts": {
+     "0": 34560
+    }
+   },
+   {
+    "bridge": 5,
+    "direction": "up",
+    "tap": 3,
+    "bits": 16,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 5,
+    "direction": "up",
+    "tap": 4,
+    "bits": 16,
+    "day_kept_pct": 47.852,
+    "starts_day_kept": 31360,
+    "offset_parity_classes_starts": {
+     "0": 31360
+    }
+   },
+   {
+    "bridge": 5,
+    "direction": "down",
+    "tap": 0,
+    "bits": 16,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 5,
+    "direction": "down",
+    "tap": 1,
+    "bits": 16,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 5,
+    "direction": "down",
+    "tap": 2,
+    "bits": 16,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 5,
+    "direction": "down",
+    "tap": 3,
+    "bits": 16,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 5,
+    "direction": "down",
+    "tap": 4,
+    "bits": 16,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 5,
+    "direction": "none",
+    "tap": 0,
+    "bits": 16,
+    "day_kept_pct": 70.312,
+    "starts_day_kept": 46080,
+    "offset_parity_classes_starts": {
+     "0": 13824,
+     "1": 13824,
+     "01": 18432
+    }
+   },
+   {
+    "bridge": 7,
+    "direction": "up",
+    "tap": 0,
+    "bits": 18,
+    "day_kept_pct": 53.125,
+    "starts_day_kept": 139264,
+    "offset_parity_classes_starts": {
+     "0": 139264
+    }
+   },
+   {
+    "bridge": 7,
+    "direction": "up",
+    "tap": 1,
+    "bits": 18,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 7,
+    "direction": "up",
+    "tap": 2,
+    "bits": 18,
+    "day_kept_pct": 50.195,
+    "starts_day_kept": 131584,
+    "offset_parity_classes_starts": {
+     "0": 131584
+    }
+   },
+   {
+    "bridge": 7,
+    "direction": "up",
+    "tap": 3,
+    "bits": 18,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 7,
+    "direction": "up",
+    "tap": 4,
+    "bits": 18,
+    "day_kept_pct": 46.191,
+    "starts_day_kept": 121088,
+    "offset_parity_classes_starts": {
+     "0": 121088
+    }
+   },
+   {
+    "bridge": 7,
+    "direction": "up",
+    "tap": 5,
+    "bits": 18,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 7,
+    "direction": "up",
+    "tap": 6,
+    "bits": 18,
+    "day_kept_pct": 40.527,
+    "starts_day_kept": 106240,
+    "offset_parity_classes_starts": {
+     "0": 106240
+    }
+   },
+   {
+    "bridge": 7,
+    "direction": "down",
+    "tap": 0,
+    "bits": 18,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 7,
+    "direction": "down",
+    "tap": 1,
+    "bits": 18,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 7,
+    "direction": "down",
+    "tap": 2,
+    "bits": 18,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 7,
+    "direction": "down",
+    "tap": 3,
+    "bits": 18,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 7,
+    "direction": "down",
+    "tap": 4,
+    "bits": 18,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 7,
+    "direction": "down",
+    "tap": 5,
+    "bits": 18,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 7,
+    "direction": "down",
+    "tap": 6,
+    "bits": 18,
+    "day_kept_pct": 0.0,
+    "starts_day_kept": 0,
+    "offset_parity_classes_starts": {}
+   },
+   {
+    "bridge": 7,
+    "direction": "none",
+    "tap": 0,
+    "bits": 18,
+    "day_kept_pct": 70.312,
+    "starts_day_kept": 184320,
+    "offset_parity_classes_starts": {
+     "0": 55296,
+     "1": 55296,
+     "01": 73728
+    }
+   }
+  ]
+ }
+}

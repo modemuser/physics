@@ -1,0 +1,98 @@
+{
+ "L4_P1": {
+  "flips": 72,
+  "healed": 71,
+  "horizon": 720,
+  "median_heal": 5.0
+ },
+ "L4_P4": {
+  "flips": 72,
+  "healed": 36,
+  "horizon": 720,
+  "median_heal": 12.0
+ },
+ "L4_P12": {
+  "flips": 72,
+  "healed": 25,
+  "horizon": 720,
+  "median_heal": 36.0
+ },
+ "L4_P24": {
+  "flips": 72,
+  "healed": 24,
+  "horizon": 360,
+  "median_heal": 36.0
+ },
+ "L8_P1": {
+  "flips": 144,
+  "healed": 131,
+  "horizon": 1440,
+  "median_heal": 17.0
+ },
+ "L8_P8": {
+  "flips": 144,
+  "healed": 65,
+  "horizon": 1440,
+  "median_heal": 168.0
+ },
+ "L8_P24": {
+  "flips": 144,
+  "healed": 6,
+  "horizon": 1440,
+  "median_heal": 24.0
+ },
+ "L8_P48": {
+  "flips": 144,
+  "healed": 5,
+  "horizon": 720,
+  "median_heal": 288.0
+ },
+ "L16_P1": {
+  "flips": 288,
+  "healed": 288,
+  "horizon": 2880,
+  "median_heal": 82.5
+ },
+ "L16_P16": {
+  "flips": 288,
+  "healed": 4,
+  "horizon": 2880,
+  "median_heal": 24.0
+ },
+ "L16_P48": {
+  "flips": 288,
+  "healed": 2,
+  "horizon": 2880,
+  "median_heal": 48.0
+ },
+ "L16_P96": {
+  "flips": 288,
+  "healed": 0,
+  "horizon": 1440,
+  "median_heal": null
+ },
+ "L32_P1": {
+  "flips": 576,
+  "healed": 576,
+  "horizon": 5760,
+  "median_heal": 161.5
+ },
+ "L32_P32": {
+  "flips": 576,
+  "healed": 4,
+  "horizon": 5760,
+  "median_heal": 96.0
+ },
+ "L32_P96": {
+  "flips": 576,
+  "healed": 1,
+  "horizon": 5760,
+  "median_heal": 96.0
+ },
+ "L32_P192": {
+  "flips": 576,
+  "healed": 0,
+  "horizon": 2880,
+  "median_heal": null
+ }
+}

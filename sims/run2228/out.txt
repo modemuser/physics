@@ -1,0 +1,69 @@
+0_classes_(sigma,f)_and_fibre_sizes: {"(-2, 0)": 1, "(-1, -5)": 3, "(-1, -3)": 10, "(-1, -1)": 15, "(-1, 1)": 15, "(-1, 3)": 10, "(-1, 5)": 3, "(0, -6)": 5, "(0, -4)": 15, "(0, -2)": 30, "(0, 0)": 26, "(0, 2)": 30, "(0, 4)": 15, "(0, 6)": 5, "(1, -5)": 3, "(1, -3)": 10, "(1, -1)": 15, "(1, 1)": 15, "(1, 3)": 10, "(1, 5)": 3, "(2, 0)": 1}
+0_sigma(Wa)=-sigma(a)_and_f(Wa)=f(a): true
+0_ripple_decomposition_exact_all_roots: true
+0_hidden_part_(p3,p5)_tells_the_roots_of_each_fibre_apart: true
+0_comoving_pairs_(equal_day_vectors): 123
+0_meeting_events: {"start": 28680, "later": 17167, "comoving_day": 2412}
+0_latest_later_meeting_tick: 62
+0_pixel_occupancy_at_meetings_(group_size:events): {"start": {"240": 28680}, "later": {"2": 435, "3": 838, "4": 1166, "5": 1062, "6": 847, "7": 136, "8": 398, "9": 166, "10": 2244, "12": 789, "14": 79, "16": 1360, "18": 146, "20": 695, "21": 380, "24": 1594, "30": 426, "32": 1952, "40": 723, "60": 1731}, "comoving_day": {"2": 418, "3": 280, "4": 367, "5": 174, "6": 279, "7": 74, "8": 22, "9": 50, "10": 276, "12": 69, "14": 12, "16": 80, "18": 7, "20": 65, "21": 40, "24": 62, "30": 9, "32": 32, "40": 57, "60": 39}}
+
+=== (1)/(3) The hidden law over the meetings the one start makes, against equal weight
+1_start_tick0_all_pairs: {"ordered_events": 57360, "class_pairs_seen": 439, "class_pairs_with_exactly_uniform_hidden_law": 420, "mean_TV_from_uniform(event-weighted)": 0.003817991631799163, "max_TV": 0.3333333333333333, "fires_observed": 6272, "fires_equal_weight": "244084/39", "fires_equal_weight_float": 6258.5641025641025, "relative_departure": ["131/61021", 0.002146801920650268]}
+1a_tick0_X!=Y_hidden_law_is_the_full_product_uniform: true
+1b_tick0_X=Y_TV=1/n_and_fires=P_eq*n/(n-1)_all_classes: true
+1b_tick0_same_class_rows_(class,n,fires_obs,fires_eq,ratio): [["(-1, -5)", 3, 0, "0", "P_eq = 0"], ["(-1, -3)", 10, 0, "0", "P_eq = 0"], ["(-1, -1)", 15, 0, "0", "P_eq = 0"], ["(-1, 1)", 15, 16, "224/15", "15/14"], ["(-1, 3)", 10, 0, "0", "P_eq = 0"], ["(-1, 5)", 3, 0, "0", "P_eq = 0"], ["(0, -6)", 5, 0, "0", "P_eq = 0"], ["(0, -4)", 15, 16, "224/15", "15/14"], ["(0, -2)", 30, 96, "464/5", "30/29"], ["(0, 0)", 26, 72, "900/13", "26/25"], ["(0, 2)", 30, 96, "464/5", "30/29"], ["(0, 4)", 15, 16, "224/15", "15/14"], ["(0, 6)", 5, 0, "0", "P_eq = 0"], ["(1, -5)", 3, 0, "0", "P_eq = 0"], ["(1, -3)", 10, 0, "0", "P_eq = 0"], ["(1, -1)", 15, 16, "224/15", "15/14"], ["(1, 1)", 15, 0, "0", "P_eq = 0"], ["(1, 3)", 10, 0, "0", "P_eq = 0"], ["(1, 5)", 3, 0, "0", "P_eq = 0"]]
+1b_singleton_fibres_(never_meet_their_own_class): ["(-2, 0)", "(2, 0)"]
+1_later_ticks_1to62_non_comoving: {"ordered_events": 34334, "class_pairs_seen": 351, "class_pairs_with_exactly_uniform_hidden_law": 0, "mean_TV_from_uniform(event-weighted)": 0.5516554336644313, "max_TV": 0.99, "fires_observed": 3574, "fires_equal_weight": "42980186/12675", "fires_equal_weight_float": 3390.9416962524656, "relative_departure": ["1160132/21490093", 0.05398450346399152]}
+1_comoving_123_pairs_one_day: {"ordered_events": 4824, "class_pairs_seen": 23, "class_pairs_with_exactly_uniform_hidden_law": 0, "mean_TV_from_uniform(event-weighted)": 0.7694064086754481, "max_TV": 0.95, "fires_observed": 44, "fires_equal_weight": "15022912/38025", "fires_equal_weight_float": 395.07986850756083, "relative_departure": ["-3337453/3755728", -0.888630113788858]}
+1_later_plus_comoving: {"ordered_events": 39158, "class_pairs_seen": 351, "class_pairs_with_exactly_uniform_hidden_law": 0, "mean_TV_from_uniform(event-weighted)": 0.5457280739849976, "max_TV": 0.99, "fires_observed": 3618, "fires_equal_weight": "28792694/7605", "fires_equal_weight_float": 3786.021564760026, "relative_departure": ["-638902/14396347", -0.04437945264864761]}
+1_everything_one_day_of_history: {"ordered_events": 96518, "class_pairs_seen": 439, "class_pairs_with_exactly_uniform_hidden_law": 88, "mean_TV_from_uniform(event-weighted)": 0.22222101176373557, "max_TV": 0.4205128205128205, "fires_observed": 9890, "fires_equal_weight": "76389074/7605", "fires_equal_weight_float": 10044.585667324129, "relative_departure": ["-587812/38194537", -0.015389949615045733]}
+1_later_plus_comoving_exactly_two_on_the_pixel: {"ordered_events": 1706, "class_pairs_seen": 101, "class_pairs_with_exactly_uniform_hidden_law": 0, "mean_TV_from_uniform(event-weighted)": 0.8733476541394297, "max_TV": 0.9974358974358974, "fires_observed": 256, "fires_equal_weight": "5455648/38025", "fires_equal_weight_float": 143.4752925706772, "relative_departure": ["133711/170489", 0.784279337669879]}
+1c_later_meetings_by_tick_(t:events,fires_obs,fires_eq): {"1": [2010, 130, 187.36], "2": [840, 60, 71.43], "3": [840, 60, 82.34], "4": [840, 16, 76.48], "5": [4018, 327, 385.41], "6": [840, 60, 76.48], "7": [645, 52, 64.68], "8": [488, 28, 46.39], "9": [2277, 226, 219.74], "10": [488, 15, 46.39], "11": [488, 15, 44.97], "12": [370, 33, 34.79], "13": [335, 18, 37.78], "14": [1461, 176, 138.68], "15": [335, 18, 37.78], "16": [299, 24, 31.51], "17": [257, 10, 25.92], "18": [222, 9, 21.36], "19": [222, 21, 22.95], "20": [229, 12, 23.56], "21": [222, 18, 22.95], "22": [175, 19, 19.35], "23": [186, 17, 18.46], "24": [157, 24, 15.22], "25": [186, 80, 18.46], "26": [225, 62, 23.13], "27": [135, 9, 16.01], "28": [123, 0, 10.88], "29": [123, 0, 10.88], "30": [123, 0, 10.88], "32": [91, 58, 10.56], "33": [103, 80, 12.46], "34": [32, 24, 3.99], "35": [18, 16, 2.16], "36": [32, 14, 3.99], "37": [34, 14, 4.2], "38": [4, 4, 0.62], "39": [18, 16, 2.41], "40": [4, 4, 0.62], "41": [4, 0, 0.32], "42": [34, 16, 3.8], "47": [20, 4, 2.36], "52": [2, 2, 0.18], "56": [4, 2, 0.62], "57": [16, 14, 2.0], "62": [4, 2, 0.5]}
+1d_later_meetings_joint_bits_at_the_meeting_tick: {"(-2, -1)": 57, "(-2, 0)": 55, "(-2, 1)": 8, "(-2, 2)": 2, "(-1, -2)": 40, "(-1, -1)": 1271, "(-1, 0)": 2813, "(-1, 1)": 1151, "(-1, 2)": 8, "(0, -2)": 25, "(0, -1)": 2198, "(0, 0)": 4830, "(0, 1)": 2813, "(0, 2)": 55, "(1, -2)": 1, "(1, -1)": 658, "(1, 0)": 2198, "(1, 1)": 1271, "(1, 2)": 57, "(2, -2)": 2, "(2, -1)": 1, "(2, 0)": 25, "(2, 1)": 40}
+
+=== (2) The (0, 0) fibre: its root system and what could join 6 and 20
+2a_fibre_(0,0)_size: 26
+2a_(0,0)_is_a_root_system:_components: [{"roots": 6, "rank": 2, "type": "A2", "pure_period_3_(p5=0)": true, "pure_period_5_(p3=0)": false}, {"roots": 20, "rank": 4, "type": "A4", "pure_period_3_(p5=0)": false, "pure_period_5_(p3=0)": true}]
+2a_(0,0)_=_roots_orthogonal_to_u2_and_d: true
+2b_reading-keeping_subgroup_of_W(E8)_=_W(A4)xW(A2):_order: 720
+2b_every_element_keeps_(sigma,f)_on_every_root: true
+2b_W(A4)xW(A2)_orbits_on_each_fibre_(class,size,orbit_sizes): [["(-2, 0)", 1, [1]], ["(-1, -5)", 3, [3]], ["(-1, -3)", 10, [10]], ["(-1, -1)", 15, [15]], ["(-1, 1)", 15, [15]], ["(-1, 3)", 10, [10]], ["(-1, 5)", 3, [3]], ["(0, -6)", 5, [5]], ["(0, -4)", 15, [15]], ["(0, -2)", 30, [30]], ["(0, 0)", 26, [6, 20]], ["(0, 2)", 30, [30]], ["(0, 4)", 15, [15]], ["(0, 6)", 5, [5]], ["(1, -5)", 3, [3]], ["(1, -3)", 10, [10]], ["(1, -1)", 15, [15]], ["(1, 1)", 15, [15]], ["(1, 3)", 10, [10]], ["(1, 5)", 3, [3]], ["(2, 0)", 1, [1]]]
+2b_commutes_with_the_tick_(elements): 15
+2c_normaliser_order: 480
+2c_normaliser_elements_keeping_(sigma,f)_and_all_inside_W(A4)xW(A2): [120, true]
+2c_every_tick_current_roots_are_all_240_once: true
+2c_normaliser_elements_keeping_(0,0)_as_a_set: 480
+2c_any_of_them_joins_the_6_and_the_20: false
+2d_colour_refinement_classes_of_chronons_(class_size:count): {"2": 20, "4": 6, "8": 22}
+2d_C4_(cyclic_relabel_of_links)_keeps_the_history: true
+2d_-1_keeps_the_history: true
+2d_orbit_sizes_of_<C4,-1>: {"8": 22, "4": 6, "2": 20}
+2d_refinement_classes_equal_<C4,-1>_orbits_(so_Aut_orbits_are_these): true
+2d_normaliser_elements_keeping_the_history_(by_k): {"1": 2}
+2d_C4_keeps_(sigma,f): false
+2d_-1_maps_(sigma,f)_to_(-sigma,-f): true
+2d_<C4,-1>_orbits_meeting_(0,0)_(sizes_inside_the_fibre): [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4]
+2e_start_pairs_touching_(0,0): [5889, 28680, 0.2053347280334728]
+2e_start_fires_touching_(0,0): [636, 3136, 0.20280612244897958]
+2e_later_meetings_touching_(0,0): [4392, 19579]
+2e_(0,0)_roots:_values_of_<r,theta>: {"-1": 6, "0": 14, "1": 6}
+2e_share_of_bit_+1_and_-1_in_each_part_of_(0,0): {"part_6": ["1/3", "1/3"], "part_20": ["1/5", "1/5"]}
+
+=== (4) The joint law of a setting chronon's hidden part and the pair's, over distinct triples of the one start
+4a_I(s;pair)_bits_n=2: {"s_shares_a's_fibre_only": 1.0, "closed_form_log2(n/(n-1))": 1.0, "s,a,b_all_one_fibre": null, "closed_form_log2(n/(n-2))": null, "different_fibres": -0.0}
+4a_I(s;pair)_bits_n=3: {"s_shares_a's_fibre_only": 0.584963, "closed_form_log2(n/(n-1))": 0.584963, "s,a,b_all_one_fibre": 1.584963, "closed_form_log2(n/(n-2))": 1.584963, "different_fibres": -0.0}
+4a_I(s;pair)_bits_n=6: {"s_shares_a's_fibre_only": 0.263034, "closed_form_log2(n/(n-1))": 0.263034, "s,a,b_all_one_fibre": 0.584963, "closed_form_log2(n/(n-2))": 0.584963, "different_fibres": -0.0}
+4a_I(s;pair)_bits_n=20: {"s_shares_a's_fibre_only": 0.074001, "closed_form_log2(n/(n-1))": 0.074001, "s,a,b_all_one_fibre": 0.152003, "closed_form_log2(n/(n-2))": 0.152003, "different_fibres": 0.0}
+4a_I(s;pair)_bits_n=26: {"s_shares_a's_fibre_only": 0.056584, "closed_form_log2(n/(n-1))": 0.056584, "s,a,b_all_one_fibre": 0.115477, "closed_form_log2(n/(n-2))": 0.115477, "different_fibres": -0.0}
+4a_I(s;pair)_bits_n=30: {"s_shares_a's_fibre_only": 0.04891, "closed_form_log2(n/(n-1))": 0.04891, "s,a,b_all_one_fibre": 0.099536, "closed_form_log2(n/(n-2))": 0.099536, "different_fibres": 0.0}
+4b_triples_total_(ordered,distinct): 13651680
+4b_share_of_triples_where_the_setting_shares_a_fibre_with_the_pair: 0.135917
+4b_mean_I(s;pair|classes)_bits_over_all_triples: 0.011492
+4c_one_fibre_n=4:_worst_of_12_balanced_settings_(M,S_best,I(xy;lambda)_bits): [1.0, 4.0, 1.0]
+4c_one_fibre_n=6:_worst_of_12_balanced_settings_(M,S_best,I(xy;lambda)_bits): [0.5, 3.0, 0.271552]
+4c_one_fibre_n=10:_worst_of_12_balanced_settings_(M,S_best,I(xy;lambda)_bits): [0.25, 2.5, 0.052165]
+4c_one_fibre_n=20:_worst_of_12_balanced_settings_(M,S_best,I(xy;lambda)_bits): [0.111111, 2.222222, 0.00945]
+4c_one_fibre_n=26:_worst_of_6_balanced_settings_(M,S_best,I(xy;lambda)_bits): [0.083333, 2.166667, 0.005233]
+4c_one_fibre_n=30:_worst_of_6_balanced_settings_(M,S_best,I(xy;lambda)_bits): [0.071429, 2.142857, 0.00382]
+4d_later_meetings:_s_uniform_on_the_other_238,_mean_exclusion_information_bits_(upper_estimate): 0.011564
+4e_later_meetings:_I(a_hidden;b_hidden|classes)_bits_(event-weighted;_finite-sample_bias_included): 1.2487

@@ -1,0 +1,3 @@
+'Physics.Attach.Batch26.ClockAndRulerStructure.clock_and_ruler_collected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

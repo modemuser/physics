@@ -1,0 +1,98 @@
+{
+  "counts": {
+    "climb": 106,
+    "fall": 106,
+    "stay": 28
+  },
+  "e9_history": [
+    {
+      "d": 0,
+      "share_gt0": 0.0,
+      "share_ge0": 1.0,
+      "mean_abs_level": 0.0
+    },
+    {
+      "d": 1,
+      "share_gt0": 0.44166666666666665,
+      "share_ge0": 0.5583333333333333,
+      "mean_abs_level": 2.25
+    },
+    {
+      "d": 2,
+      "share_gt0": 0.44166666666666665,
+      "share_ge0": 0.5583333333333333,
+      "mean_abs_level": 4.5
+    },
+    {
+      "d": 5,
+      "share_gt0": 0.44166666666666665,
+      "share_ge0": 0.5583333333333333,
+      "mean_abs_level": 11.25
+    },
+    {
+      "d": 10,
+      "share_gt0": 0.44166666666666665,
+      "share_ge0": 0.5583333333333333,
+      "mean_abs_level": 22.5
+    },
+    {
+      "d": 50,
+      "share_gt0": 0.44166666666666665,
+      "share_ge0": 0.5583333333333333,
+      "mean_abs_level": 112.5
+    },
+    {
+      "d": 100,
+      "share_gt0": 0.44166666666666665,
+      "share_ge0": 0.5583333333333333,
+      "mean_abs_level": 225.0
+    }
+  ],
+  "e10_history": [
+    {
+      "t": 0,
+      "share_coord9_pos": 0.0,
+      "mean_abs_coord9": 0.0,
+      "rho_pow_t": 1.0
+    },
+    {
+      "t": 1,
+      "share_coord9_pos": 0.2375,
+      "mean_abs_coord9": 0.48333333333333334,
+      "rho_pow_t": 1.176280818259916
+    },
+    {
+      "t": 5,
+      "share_coord9_pos": 0.2375,
+      "mean_abs_coord9": 0.48333333333333334,
+      "rho_pow_t": 2.251930976720109
+    },
+    {
+      "t": 10,
+      "share_coord9_pos": 0.38333333333333336,
+      "mean_abs_coord9": 1.1333333333333333,
+      "rho_pow_t": 5.071193123911584
+    },
+    {
+      "t": 20,
+      "share_coord9_pos": 0.4875,
+      "mean_abs_coord9": 6.416666666666667,
+      "rho_pow_t": 25.716999700008135
+    },
+    {
+      "t": 30,
+      "share_coord9_pos": 0.5,
+      "mean_abs_coord9": 32.43333333333333,
+      "rho_pow_t": 130.41587204631753
+    },
+    {
+      "t": 40,
+      "share_coord9_pos": 0.5,
+      "mean_abs_coord9": 164.21666666666667,
+      "rho_pow_t": 661.3640735702184
+    }
+  ],
+  "c_plus_pos_count": 120,
+  "c_plus_neg_count": 120,
+  "rho_E10": 1.176280818259916
+}

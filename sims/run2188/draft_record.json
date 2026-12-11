@@ -1,0 +1,22 @@
+[
+ {
+  "title": "A bigger body in more frames: alphas placed up the stack take one frame each by themselves (two in one frame always cost; four or more frames apart they do not meet), and bind at the free chain's slope of -6 a nucleon but above it; still a line, with A = 5 bound and no shell",
+  "statement": "Computed, exact (run 2188; tick's-frame labels; standard order; five places; objects of run 2175). Unit = a closed four with its members in one frame (CRY-1875). Bond = B_same (CRY-1929's (c)), the bit overlap on shared frames, the only pair criterion that sees levels other than by copies. Internal value of a unit: -6, -3 or 0 (12, 4, 14 fours); the free chain of one linked pair has -18 at A = 4. Bond between two units by level offset s (least over 900 pairs): s = 0 +12 (never attractive), s = 1 and 2 -18, s = 3 -3, s >= 4 exactly 0. Chains of n units (n <= 16, every choice of fours): s = 1 settles at -24 a unit; s = 2 alternates -18, -12; s = 3 repeats -9, -9, -6; s = 4 (and the 8-frame window of CRY-774) is -6n exactly. With free placement (one unit a level, any gaps, n <= 12) the least is exactly the s = 1 chain: a body of n alphas takes n frames. Binding per nucleon saturates at -6, the free chain's slope, but the free chain -6(A - 1) is lower at every n by 18 to 24, so the units are not forced. A = 5: a nucleon within three levels of a unit binds (-9). Be-8: -15 beyond its units at s = 1, 0 at s = 4. Over a day a one-frame alpha touches 5 or 6 frames, a nucleon 4 or 5, not 4.",
+  "open": "Pair sums on the stack are one-dimensional in level, so more frames give a line of alphas, not a shell. Not tried: a three-body count (a unit on one frame with a pair on the next, counted where the summed root is a member: CRY-1929's lead); units with members on different frames; two units sharing a frame inside a larger arrangement. At four or more frames apart all alphas sit exactly at threshold: right for Be-8 (measured 0.09 MeV unbound), wrong for C-12 and O-16 (textbook masses, a guide only).",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "see": ["CRY-1929", "CRY-1875", "CRY-1874", "CRY-1520", "CRY-774", "CRY-1934"],
+  "rung": "The nucleus in units of E8"
+ },
+ {
+  "title": "Capacity of k frames: 20 nucleons a frame from the second frame on; one frame holds four closed fours (oxygen-16), two frames ten (calcium-40); no jump past two frames, and none at 28, 82 or 126",
+  "statement": "Computed, exact (run 2188; integer programme and brute force). Exclusion = distinct affine roots (20 nucleon roots a level). In k frames, k = 1..16: distinct roots alone 20k; disjoint closed fours each in one frame 16k (four fours a frame; five never fit, CRY-1874); closed fours across frames (a root at most once a level, CRY-1874's multiplicity read as frames) 16, 40, 60 and 20k from then on, a kind 8, 20, 30, 40, 50, ...; whole day of each member inside the k frames 0, 0, 0, 10, 30, 50, ... (states of ticks 0..29) or 8, 28, 48, ... (0..30), and with closed fours a little less. Jumps: 16, 24, then 20 a frame for good. The 8-frame window: 160 (80 a kind) with fours across frames, 128 with fours in one frame, 88 to 90 with whole days. Magic numbers a kind met only as 8 and 20 at one and two frames, and 50 and 82 as members of sequences climbing by 10 a frame (no jump there).",
+  "open": "Counting frames gives the first two closures (8, 20) and then a straight line: the closures 28, 50, 82, 126 do not come from frames counted this way. Not imposed in the count with whole days: that each four's members lie within four frames.",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "see": ["CRY-1874", "CRY-1883", "CRY-1929", "CRY-774", "CRY-1520"],
+  "rung": "The nucleus in units of E8"
+ }
+]

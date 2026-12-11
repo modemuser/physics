@@ -1,0 +1,19 @@
+built 1728 0.18162298202514648
+eps 0.08 free mean 1.0000
+   SWAP mean 1.0000 max|gate-free| 2.4350 at phi=0.000 (free 7.0513 gate 4.6162); max gate 4.616  max free 7.051
+   sqrtSWAP mean 1.0000 max|gate-free| 2.8508 at phi=0.000 (free 7.0513 gate 4.2005); max gate 4.200  max free 7.051
+   pairS64 mean 1.0000 max|gate-free| 5.5951 at phi=0.000 (free 7.0513 gate 1.4561); max gate 2.075  max free 7.051
+   sym36flat_alt1 mean 1.0000 max|gate-free| 3.1246 at phi=0.000 (free 7.0513 gate 3.9267); max gate 3.927  max free 7.051
+   sign-1 mean 1.0000 max|gate-free| 5.7098 at phi=0.000 (free 7.0513 gate 1.3415); max gate 2.085  max free 7.051
+eps 0.03 free mean 1.0000
+   SWAP mean 1.0000 max|gate-free| 6.6895 at phi=0.000 (free 18.7465 gate 12.0571); max gate 12.057  max free 18.747
+   sqrtSWAP mean 1.0000 max|gate-free| 7.9235 at phi=-3.142 (free 18.5723 gate 10.6488); max gate 10.837  max free 18.747
+   pairS64 mean 1.0000 max|gate-free| 15.6271 at phi=0.000 (free 18.7465 gate 3.1195); max gate 3.167  max free 18.747
+   sym36flat_alt1 mean 1.0000 max|gate-free| 8.8148 at phi=0.000 (free 18.7465 gate 9.9317); max gate 9.932  max free 18.747
+   sign-1 mean 1.0000 max|gate-free| 15.8002 at phi=0.000 (free 18.7465 gate 2.9463); max gate 2.980  max free 18.747
+delta-like phases (phi, d@.08, d@.03) for free : [(-3.142, 6.92, 18.57), (-3.124, 6.64, 14.02), (-0.017, 6.77, 14.2), (0.0, 7.05, 18.75), (0.017, 6.77, 14.2), (3.124, 6.64, 14.02)]
+delta-like phases (phi, d@.08, d@.03) for SWAP : [(-3.142, 4.56, 12.05), (-3.124, 4.38, 9.11), (-0.017, 4.44, 9.16), (0.0, 4.62, 12.06), (0.017, 4.44, 9.16), (3.124, 4.38, 9.11)]
+delta-like phases (phi, d@.08, d@.03) for sqrtSWAP : [(-3.142, 4.07, 10.65), (-3.124, 3.92, 8.05), (-2.548, 2.27, 4.1), (-0.017, 4.04, 8.24), (0.0, 4.2, 10.84), (0.017, 4.04, 8.23), (3.124, 3.91, 8.05)]
+delta-like phases (phi, d@.08, d@.03) for pairS64 : [(-3.142, 1.44, 3.17), (0.0, 1.46, 3.12)]
+delta-like phases (phi, d@.08, d@.03) for sym36flat_alt1 : [(-3.142, 3.82, 9.84), (-3.124, 3.67, 7.51), (-0.017, 3.78, 7.65), (0.0, 3.93, 9.93), (0.017, 3.78, 7.65), (3.124, 3.67, 7.51)]
+delta-like phases (phi, d@.08, d@.03) for sign-1 : [(-3.142, 1.33, 2.98), (0.0, 1.34, 2.95)]

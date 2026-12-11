@@ -1,0 +1,16 @@
+=== K6: TheSkyTurnedInsideOut ===
+1. Inversion CRY-1258 (u -> 1/u, N -> -N, alpha' = -alpha/u, omega' = omega/u):
+   - In K1, empty space at 'now' is u = 0 (alpha = omega = 1/2, N = 1);
+     approaching the far end (heat death) has omega -> 1, alpha -> 0, u -> +1, N -> 0.
+   - The inversion sphere u = 1 is the BLACK-SPHERE / HEAT-DEATH END (alpha = 0), NOT the cold start (alpha = 1, u = -1)!
+   - Under u -> 1/u: the interior u in (0, 1) (N > 0) maps to u' in (1, +inf) (N' < 0, alpha' < 0),
+     while the cold-start half u in (-1, 0) maps to u' in (-inf, -1) (also N' < 0, omega' < 0).
+
+2. Observer Temperature T_obs Table (K1 rate c vs E10..E13 stack boost per turn):
+   System              | Perron rho_n   | kappa_eff = ln(rho) or c | T_obs = kappa/(2*pi) | T_obs_alt = kappa/pi
+   E10 stack per turn  |     1.17628082 |               0.16235761 |           0.02584002 |           0.05168003
+   E11 stack per turn  |     1.23039143 |               0.20733236 |           0.03299797 |           0.06599594
+   E12 stack per turn  |     1.26123096 |               0.23208820 |           0.03693798 |           0.07387597
+   E13 stack per turn  |     1.28063816 |               0.24735851 |           0.03936833 |           0.07873666
+   K1 now (H=c)        | —              | 1.0 * c                  | 0.15915494 * c         | 0.31830989 * c
+   K1 end (H=2c)       | —              | 2.0 * c                  | 0.31830989 * c         | 0.63661977 * c

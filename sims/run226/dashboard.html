@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run 226 live</title>
+<style>
+:root { --bg:#fbfaf7; --fg:#1d1d1b; --mut:#6b6a66; --card:#fff; --line:#e4e1da; --a:#2a6fdb; --b:#d9622b; --ok:#2f8a4c; --bad:#b3312c; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161615; --fg:#ecebe6; --mut:#9a988f; --card:#201f1d; --line:#34322e; --a:#6aa1ff; --b:#ff8f5c; --ok:#5ec27e; --bad:#ff6b63; } }
+body { background:var(--bg); color:var(--fg); font:14px/1.45 -apple-system, system-ui, sans-serif; margin:0; padding:16px; }
+h1 { font-size:20px; margin:0 0 4px; } .mut { color:var(--mut); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:12px; margin-top:12px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; }
+.card h2 { font-size:15px; margin:0 0 6px; }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; } td,th { padding:2px 6px; text-align:right; border-bottom:1px solid var(--line); } th:first-child,td:first-child{text-align:left}
+.bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; } .bar>div { height:100%; background:var(--a); }
+svg { width:100%; height:auto; } .ok{color:var(--ok)} .bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<h1>Run 226 — rotation, two bodies, waves</h1>
+<div class="mut" id="upd">waiting for results/live.json …</div>
+<div class="card" style="margin-top:12px"><h2>Stage status</h2><div id="stages"></div></div>
+<div class="grid" id="runs"></div>
+<div class="grid" id="reports"></div>
+<script>
+const STAGES = [
+ ['226a', 'Rotation (Kerr): frame dragging at O(J)?', 'running'],
+ ['226b', 'Two bodies: superposition + 1PN', 'blocked by gate A'],
+ ['226c', 'Waves: + and × strain at c', 'blocked by gate B'],
+];
+function fmt(x, d=4){ return (x===undefined||x===null||Number.isNaN(x)) ? '–' : (+x).toPrecision(d); }
+function plot(series, opts={}){
+  const W=320,H=170,P=34; let xs=[],ys=[];
+  series.forEach(s=>s.pts.forEach(([x,y])=>{ if(isFinite(x)&&isFinite(y)){xs.push(x);ys.push(y);} }));
+  if(!xs.length) return '';
+  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(0,...ys),y1=Math.max(...ys); if(y1===y0)y1=y0+1;
+  const X=x=>P+(x-x0)/(x1-x0)*(W-P-8), Y=y=>H-20-(y-y0)/(y1-y0)*(H-30);
+  let g=`<svg viewBox="0 0 ${W} ${H}"><line x1="${P}" y1="${Y(0)}" x2="${W-8}" y2="${Y(0)}" stroke="var(--line)"/>`;
+  g+=`<text x="${P-4}" y="${Y(y1)+4}" font-size="9" text-anchor="end" fill="var(--mut)">${fmt(y1,3)}</text><text x="${P-4}" y="${Y(y0)}" font-size="9" text-anchor="end" fill="var(--mut)">${fmt(y0,3)}</text>`;
+  g+=`<text x="${P}" y="${H-6}" font-size="9" fill="var(--mut)">${fmt(x0,3)}</text><text x="${W-8}" y="${H-6}" font-size="9" text-anchor="end" fill="var(--mut)">${opts.xl||''} ${fmt(x1,3)}</text>`;
+  series.forEach(s=>{ const p=s.pts.filter(([x,y])=>isFinite(x)&&isFinite(y)).map(([x,y])=>`${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join(' ');
+    g+= s.dots ? s.pts.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="2.2" fill="${s.c}"/>`).join('') : `<polyline points="${p}" fill="none" stroke="${s.c}" stroke-width="1.6"/>`; });
+  g+= series.map((s,i)=>`<text x="${W-10}" y="${14+12*i}" font-size="10" text-anchor="end" fill="${s.c}">${s.name}</text>`).join('');
+  return g+'</svg>';
+}
+async function tick(){
+  let live; try { live = await (await fetch('results/live.json?'+Date.now())).json(); } catch(e){ return; }
+  document.getElementById('upd').textContent = 'updated ' + live.updated + (live.note ? ' — ' + live.note : '');
+  const st = live.stages || {};
+  document.getElementById('stages').innerHTML = '<table>' + STAGES.map(([k,t,s])=>`<tr><td><b>${k}</b> ${t}</td><td>${st[k]||s}</td></tr>`).join('') + '</table>';
+  const runs = Object.entries(live.runs||{}).filter(([k])=>!k.startsWith('report:'));
+  document.getElementById('runs').innerHTML = runs.map(([k,r])=>{
+    const pct = 100*r.step/r.total;
+    const kind = r.labels ? (r.gamma? `labels, decay γ=${r.gamma}`:'labels') : r.drift ? `drift ${r.drift}` : r.sink ? `rotating sink s=${r.sink}` : 'plain';
+    let s = `<div class="card"><h2>${k}</h2><div class="mut">${kind} · R=${r.R} a=${r.a} · ${r.walkers} walkers · ${fmt(r.ms_per_step,3)} ms/step · ETA ${fmt(r.eta_min,2)} min</div>`;
+    s += `<div class="bar"><div style="width:${pct}%"></div></div><div class="mut">${r.step} / ${r.total} steps</div>`;
+    if (r.U_profile) s += plot([{name:'U(r) shells', c:'var(--a)', pts:r.U_profile.map((y,i)=>[i,y]).filter(([i])=>i>r.a+1&&i<=r.R)}],{xl:'r'});
+    if (r.Wphi_eq) s += plot([{name:'W_φ·r² (equator) — flat ⇒ dipole', c:'var(--b)', dots:true, pts:r.Wphi_eq.map((y,i)=>[i,y*i*i]).filter(([i])=>i>r.a+1&&i<=r.R-1)}],{xl:'ρ'});
+    return s+'</div>'; }).join('');
+  const reps = Object.entries(live.runs||{}).filter(([k])=>k.startsWith('report:'));
+  document.getElementById('reports').innerHTML = reps.map(([k,r])=>{
+    const m=r.mc, e=r.mc_err, x=r.exact;
+    let s = `<div class="card"><h2>${k.slice(7)} — MC vs exact mean</h2><table><tr><th></th><th>MC</th><th>±</th><th>exact</th></tr>`;
+    s += `<tr><td>M (from U)</td><td>${fmt(m.M)}</td><td>${fmt(e.M,2)}</td><td>${fmt(x.M)}</td></tr>`;
+    if (m.J!==undefined) { s += `<tr><td>J (from labels)</td><td>${fmt(m.J)}</td><td>${fmt(e.J,2)}</td><td>${fmt(x.J)}</td></tr>`;
+      s += `<tr><td>J/M vs Ω⟨ρ²⟩ source</td><td>${fmt(m.J_over_M)}</td><td>${fmt(e.J_over_M,2)}</td><td>${fmt(m.J_over_M_source)}</td></tr>`; }
+    s += `<tr><td>U pull rms (cells)</td><td colspan=3>${fmt(r.U_pull.rms,3)} over ${r.U_pull.n}</td></tr>`;
+    if (r.W_pull) s += `<tr><td>W_φ pull rms</td><td colspan=3>${fmt(r.W_pull.rms,3)} over ${r.W_pull.n}</td></tr>`;
+    s += '</table><div class="mut" style="margin-top:6px">loop circulation (z=0, square half-side s): total ● / ticks ●</div>';
+    s += plot([{name:'total', c:'var(--a)', dots:true, pts:m.s_list.map((q,i)=>[q,m.circ_tot[i]])},{name:'ticks', c:'var(--b)', dots:true, pts:m.s_list.map((q,i)=>[q,m.circ_tick[i]])}],{xl:'s'});
+    return s+'</div>'; }).join('');
+}
+tick(); setInterval(tick, 3000);
+</script>
+</body>
+</html>

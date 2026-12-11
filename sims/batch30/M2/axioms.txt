@@ -1,0 +1,93 @@
+Physics/Masses/TheMirrorIsAQuarterTurn.lean:157:5: warning: Variable name `hab` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hab
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Physics/Masses/TheMirrorIsAQuarterTurn.lean:160:5: warning: Variable name `habm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _habm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Physics/Masses/TheMirrorIsAQuarterTurn.lean:188:54: warning: This simp argument is unused:
+  or_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [titsSign, ha, hb, hs, hs_not, true_or, ↓reduceIte, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Physics/Masses/TheMirrorIsAQuarterTurn.lean:202:51: warning: This simp argument is unused:
+  or_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [titsSign, ha, hb, hs, hb0, true_or, ↓reduceIte, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Physics/Masses/TheMirrorIsAQuarterTurn.lean:230:51: warning: This simp argument is unused:
+  or_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [titsSign, ha, hb, hs, ha0, true_or, ↓reduceIte, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Physics/Masses/TheMirrorIsAQuarterTurn.lean:252:42: warning: This simp argument is unused:
+  true_or
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [titsSign, ha, hb, hs, ha0, or_true, ↓reduceIte, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Physics/Masses/TheMirrorIsAQuarterTurn.lean:281:42: warning: This simp argument is unused:
+  true_or
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [titsSign, ha, hb, hs, hb0, or_true, ↓reduceIte, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Physics/Masses/TheMirrorIsAQuarterTurn.lean:293:42: warning: This simp argument is unused:
+  true_or
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [titsSign, ha, hb, hs, hs2, or_true, ↓reduceIte, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Physics/Masses/TheMirrorIsAQuarterTurn.lean:448:27: warning: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [titsSign, hp0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Physics/Masses/TheMirrorIsAQuarterTurn.lean:503:25: warning: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [titsSign, hp0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Physics.Attach.Batch30.TheMirrorIsAQuarterTurn.mirVec_eq_lineOfSix_mir' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheMirrorIsAQuarterTurn.mirVec_involutive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheMirrorIsAQuarterTurn.mirVec_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheMirrorIsAQuarterTurn.titsSign_sq_and_pow4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheMirrorIsAQuarterTurn.tits_preserves_bracket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheMirrorIsAQuarterTurn.quarter_turn_spin_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheMirrorIsAQuarterTurn.quarter_turn_spin_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheMirrorIsAQuarterTurn.mover4X_quarter_turn_on_rl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheMirrorIsAQuarterTurn.witness_quarter_turn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

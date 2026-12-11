@@ -1,0 +1,282 @@
+Run 1999 (Lead A): exact arithmetic in integers, Q(lambda_n), Z[x], Fractions.
+====================================================================================================
+PART 1 (A3): REFLECTION ORDERS AND W(E8) x W(A_{n-9}) CONJUGACY
+----------------------------------------------------------------------------------------------------
+
+Storey E12 (lambda = 1.26123096113714, Salem degree 10, cyclotomic [('x**2 + x + 1', 1)]):
+  order lit         : flips(8/L)=30/  6, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order bip         : flips(8/L)=11/  4, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order rev_all     : flips(8/L)=26/  6, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order c'          : flips(8/L)= 0/  3, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order b           : flips(8/L)= 0/  6, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order rev_std     : flips(8/L)=26/  0, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order mix1        : flips(8/L)= 4/  0, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order mix2        : flips(8/L)=30/  0, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order chain_000   : flips(8/L)= 0/  0, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order chain_001   : flips(8/L)= 0/  1, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order chain_010   : flips(8/L)= 0/  2, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order chain_011   : flips(8/L)= 0/  3, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order chain_100   : flips(8/L)= 0/  3, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order chain_101   : flips(8/L)= 0/  4, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order chain_110   : flips(8/L)= 0/  5, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order chain_111   : flips(8/L)= 0/  6, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order interleave1 : flips(8/L)= 0/  0, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order interleave2 : flips(8/L)= 0/  3, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order interleave_b: flips(8/L)= 0/  6, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+
+Storey E13 (lambda = 1.28063815626776, Salem degree 8, cyclotomic [('x + 1', 1), ('x**4 + 1', 1)]):
+  order lit         : flips(8/L)=30/ 10, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order bip         : flips(8/L)=11/  6, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order rev_all     : flips(8/L)=26/ 10, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order c'          : flips(8/L)= 0/  6, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order b           : flips(8/L)= 0/ 10, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order rev_std     : flips(8/L)=26/  0, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order mix1        : flips(8/L)= 4/  0, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order mix2        : flips(8/L)=30/  0, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order chain_alt   : flips(8/L)= 0/  4, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+
+Storey E14 (lambda = 1.29348595312545, Salem degree 10, cyclotomic [('x**4 + x**3 + x**2 + x + 1', 1)]):
+  order lit         : flips(8/L)=30/ 15, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order bip         : flips(8/L)=11/  9, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order rev_all     : flips(8/L)=26/ 15, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order c'          : flips(8/L)= 0/ 10, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order b           : flips(8/L)= 0/ 15, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order rev_std     : flips(8/L)=26/  0, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order mix1        : flips(8/L)= 4/  0, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order mix2        : flips(8/L)=30/  0, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order chain_alt   : flips(8/L)= 0/  6, g8==I: True , mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+
+Storey E18 (lambda = 1.31591443192595, Salem degree 12, cyclotomic [('x**2 + x + 1', 1), ('x**4 - x**2 + 1', 1)]):
+  order lit         : flips(8/L)=30/ 45, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order bip         : flips(8/L)=11/ 25, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order rev_all     : flips(8/L)=26/ 45, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+
+Storey E25 (lambda = 1.3235762016468, Salem degree 18, cyclotomic [('x + 1', 1), ('x**6 - x**3 + 1', 1)]):
+  order lit         : flips(8/L)=30/136, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order bip         : flips(8/L)=11/ 72, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order rev_all     : flips(8/L)=26/136, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+
+Storey E38 (lambda = 1.32468895106771, Salem degree 30, cyclotomic [('x**8 + x**7 - x**5 - x**4 - x**3 + x + 1', 1)]):
+  order lit         : flips(8/L)=30/435, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order bip         : flips(8/L)=11/225, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+  order rev_all     : flips(8/L)=26/435, g8==I: False, mu2(g8^-1 a) exact: True, k+ ratio exact: True, y_sym exact: True, e^c(g8) turns=['0', '-1', '-2', '-3', '-4'] (1 mu2: True)
+
+All 256 E9 orientations (pure E8 conjugators g_8 from STD, never flipping node 9):
+  Of 256 E9 orientations: g8=I on 1; stabilize D5 (40 roots): 32; preserve copy sets 1..4 exactly: 32; permute copy sets: 32; preserve full older labels: 1
+
+====================================================================================================
+PART 2 (A2): mu^2 vs E12 FRAME m^2 = (3/4)T^2 - |s|^2, AND STOREY SCAN n = 12..38
+----------------------------------------------------------------------------------------------------
+Note on sign conventions: for mu^2 = 2 k+ k- <u+,u->, mu^2 < 0 is time-like (signature (n-1, 1));
+for E12 frame m^2 = T^2 - sum f_i^2 = -<v,v>, m^2 > 0 is time-like.
+
+All 240 roots:
+  mu^2 is a function of m^2_frame               : False (6/22 classes have single mu^2)
+  mu^2 is a function of T (own time)            : False (6/23 classes have single mu^2)
+  mu^2 is a function of (T, |s|^2)              : False (11/39 classes have single mu^2)
+  mu^2 is a function of full frame (f0,f1,f2,f3): False (79/147 classes have single mu^2)
+  m^2_frame  is a function of mu^2      : False (4/32 mu^2 values have single m^2_frame)
+  T          is a function of mu^2      : False (1/32 mu^2 values have single T)
+  Sign confusion (mu^2 vs frame m^2): {('mu2<0(TL)', 'f=0(zero)'): 2, ('mu2<0(TL)', 'm2<0(SL)'): 40, ('mu2<0(TL)', 'm2>0(TL)'): 70, ('mu2>0(SL)', 'm2<0(SL)'): 16, ('mu2>0(SL)', 'm2>0(TL)'): 112}
+
+128 matter roots:
+  mu^2 is a function of m^2_frame               : False (0/5 classes have single mu^2)
+  mu^2 is a function of T (own time)            : False (0/10 classes have single mu^2)
+  mu^2 is a function of (T, |s|^2)              : False (0/10 classes have single mu^2)
+  mu^2 is a function of full frame (f0,f1,f2,f3): False (32/80 classes have single mu^2)
+  m^2_frame  is a function of mu^2      : False (14/29 mu^2 values have single m^2_frame)
+  T          is a function of mu^2      : False (0/29 mu^2 values have single T)
+  Sign confusion (mu^2 vs frame m^2): {('mu2<0(TL)', 'm2<0(SL)'): 24, ('mu2<0(TL)', 'm2>0(TL)'): 38, ('mu2>0(SL)', 'm2<0(SL)'): 8, ('mu2>0(SL)', 'm2>0(TL)'): 58}
+
+Storey scan (order c, n = 12, 13, 14, 18, 25, 38):
+  storey | distinct | TL (mu2<0) | SL (mu2>0) | min mu^2    | max mu^2    | y width (turns)
+  E12    |       32 |        112 |        128 | -1.3773206  | 1.0161852   | 14.0
+  E13    |       33 |        112 |        128 | -1.5271597  | 0.97864155  | 15.0
+  E14    |       35 |        112 |        128 | -1.6165252  | 0.94860971  | 16.0
+  E18    |       36 |        112 |        128 | -1.7265123  | 0.87643187  | 20.0
+  E25    |       36 |        112 |        128 | -1.7232346  | 0.8344143   | 27.0
+  E38    |       36 |        112 |        128 | -1.7122673  | 0.82351056  | 40.0
+
+Roots that flip sign of mu^2 across n in (12,13,14,18,25,38): 0 of 240
+
+Breakdown of mu^2 sign by root storey s = 1..8 (E12 vs E38):
+  root storey 1 (  2 roots): E12 TL/SL = 0/2 ; E38 TL/SL = 0/2
+  root storey 2 (  2 roots): E12 TL/SL = 0/2 ; E38 TL/SL = 0/2
+  root storey 3 (  4 roots): E12 TL/SL = 0/4 ; E38 TL/SL = 0/4
+  root storey 4 ( 12 roots): E12 TL/SL = 0/12 ; E38 TL/SL = 0/12
+  root storey 5 ( 20 roots): E12 TL/SL = 2/18 ; E38 TL/SL = 2/18
+  root storey 6 ( 32 roots): E12 TL/SL = 8/24 ; E38 TL/SL = 8/24
+  root storey 7 ( 54 roots): E12 TL/SL = 24/30 ; E38 TL/SL = 24/30
+  root storey 8 (114 roots): E12 TL/SL = 78/36 ; E38 TL/SL = 78/36
+
+====================================================================================================
+PART 3 (A4): IDENTIFYING THE REVERSAL R IN W(E8)
+----------------------------------------------------------------------------------------------------
+R (s=1, eps=+1): 8x8 integer matrix, R^2 = I, R^T C8 R = C8
+  det(R) = 1, tr(R) = 0, dim(V_+) = 4, dim(V_-) = 4
+  R W R = W^-1 : True
+  R(theta) = (-2, -3, -4, -5, -4, -3, -2, -1) ; W^-1(theta) = (-2, -3, -4, -5, -4, -3, -2, -1) ; R(theta) == W^-1(theta): True ; == -W^-1(theta): False
+  R C4 R == C4 : False ; R C4 R == C4^-1 : False
+  R matrix (columns = R(alpha_1)..R(alpha_8)):
+    [-1, -1, 0, 1, 0, 0, -1, 0]
+    [-1, -1, -1, 2, 0, -1, 0, -1]
+    [-1, -2, -1, 3, -1, 0, -1, -1]
+    [-2, -3, -2, 5, -1, -1, -1, -1]
+    [-1, -2, -2, 4, -1, -1, -1, 0]
+    [-1, -2, -1, 3, -1, -1, 0, 0]
+    [-1, -1, -1, 2, -1, 0, 0, 0]
+    [0, -1, -1, 1, 0, 0, 0, 0]
+  R_plus (R a = a, 8 roots): positive roots [(0, 0, 0, 1, 1, 1, 1, 1), (0, 1, 0, 1, 1, 0, 0, 0), (0, 1, 1, 2, 1, 1, 1, 0), (1, 1, 2, 3, 2, 1, 0, 0)]
+    Gram of positive roots: [[2, 0, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 2]]
+  R_minus (R a = -a, 8 roots): positive roots [(1, 1, 1, 2, 2, 2, 1, 0), (1, 2, 2, 3, 2, 2, 1, 1), (1, 2, 3, 4, 4, 3, 2, 1), (2, 2, 3, 4, 3, 2, 2, 1)]
+    Gram of positive roots: [[2, 0, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 2]]
+  Action on the 5 places (1,2,3,4,X = indices 0..4):
+    single-place roots: 100, pair-place roots: 100
+    exact place permutation(s) of (1,2,3,4,X) induced by R on all 200 placed roots: [('1', 'X', '4', '3', '2')]
+    exact place permutation(s) induced by -R: [('1', 'X', '4', '3', '2')]
+  Action of R  on E12 frames (f0,f1,f2,f3): signed permutations matching all 240 roots: []
+    R : T unchanged on 26/240, negated on 12/240 ; m^2_frame unchanged on 28/240
+  Action of -R on E12 frames (f0,f1,f2,f3): signed permutations matching all 240 roots: []
+    -R: T unchanged on 12/240, negated on 26/240 ; m^2_frame unchanged on 28/240
+
+  Comparing R with g_8 from c_n -> c_n^-1 (rev_all):
+    E12: g8^-1 R == sgn * W^k: [(-1, 0)] ; R g8 == sgn * W^k: [(-1, 0)] ; g_n(u_+) = alpha * u_- with alpha = 2.006244551 (|alpha| = lambda^3.0), max err = 1.74e-69
+      c_0 = k+(Ra)/k-(a) = -0.4984437213 (= sgn * lambda^-3.0); note -(n-9) = -3
+    E13: g8^-1 R == sgn * W^k: [(-1, 0)] ; R g8 == sgn * W^k: [(-1, 0)] ; g_n(u_+) = alpha * u_- with alpha = 2.689711807 (|alpha| = lambda^4.0), max err = 2.75e-69
+      c_0 = k+(Ra)/k-(a) = -0.3717870432 (= sgn * lambda^-4.0); note -(n-9) = -4
+    E14: g8^-1 R == sgn * W^k: [(-1, 0)] ; R g8 == sgn * W^k: [(-1, 0)] ; g_n(u_+) = alpha * u_- with alpha = 3.620833743 (|alpha| = lambda^5.0), max err = 6.95e-69
+      c_0 = k+(Ra)/k-(a) = -0.2761794855 (= sgn * lambda^-5.0); note -(n-9) = -5
+
+====================================================================================================
+PART 4: EXACT ALGEBRA OF THE HALF-TURN LADDER & UNIVERSAL WHOLE/HALF-TURN ROOTS
+----------------------------------------------------------------------------------------------------
+Roots with R a = eps W^m a (pure E8, independent of n): 240 of 240 roots
+  Roots with >1 (eps, m) hit: 180 (if 0, (eps, m) is unique per root)
+  EXACT in Z[x]: B_{Ra}(x) == x^29 B_a(1/x) on all 240 roots: True
+  Z[x] palindromic/anti-palindromic B_a(x) (x^K B_a(1/x) = +-B_a(x)): 96/240 roots
+  zero_gap roots (some R a = +-W^m a has zero wrap across cut): 96/240 (equals pal_info: True)
+  (x^3 - x - 1) | B_a(x): 30 roots ; (x^3 + x^2 - 1) | B_a(x): 30 roots ; overlap: 0
+  E12: exact y_sym in Q(lambda) on 164/240 roots | pal_set (96) <= exact: True (y_sym - (K-29)/2 = ['0']) | extra outside pal_set: 68 (in plastic/rplastic: 60)
+    E12 extras (68): y_sym={'-11/2': 4, '-13/2': 4, '-3': 2, '-4': 4, '-5': 6, '-6': 4, '-7': 2, '-7/2': 4, '-9/2': 4, '11/2': 4, '13/2': 4, '3': 2, '4': 4, '5': 6, '6': 4, '7': 2, '7/2': 4, '9/2': 4}
+    E12 non-plastic extras (8):
+      E12 where B_a(zeta_3) == 0: 0/8
+  E13: exact y_sym in Q(lambda) on 208/240 roots | pal_set (96) <= exact: True (y_sym - (K-29)/2 = ['0']) | extra outside pal_set: 112 (in plastic/rplastic: 60)
+    E13 extras (112): y_sym={'-1': 4, '-11/2': 6, '-13/2': 4, '-15/2': 2, '-2': 4, '-3': 6, '-3/2': 4, '-4': 4, '-5': 6, '-5/2': 2, '-6': 4, '-7': 2, '-7/2': 4, '-9/2': 4, '1': 4, '11/2': 6, '13/2': 4, '15/2': 2, '2': 4, '3': 6, '3/2': 4, '4': 4, '5': 6, '5/2': 2, '6': 4, '7': 2, '7/2': 4, '9/2': 4}
+    E13 non-plastic extras (52):
+      E13 where B_a(-1) == 0: 24/52, B_a(zeta_8) == 0: 0/52
+  E14: exact y_sym in Q(lambda) on 156/240 roots | pal_set (96) <= exact: True (y_sym - (K-29)/2 = ['0']) | extra outside pal_set: 60 (in plastic/rplastic: 60)
+    E14 extras (60): y_sym={'-11/2': 4, '-13/2': 4, '-15/2': 2, '-4': 2, '-5': 4, '-6': 6, '-7': 4, '-8': 2, '-9/2': 2, '11/2': 4, '13/2': 4, '15/2': 2, '4': 2, '5': 4, '6': 6, '7': 4, '8': 2, '9/2': 2}
+  E18: exact y_sym in Q(lambda) on 156/240 roots | pal_set (96) <= exact: True (y_sym - (K-29)/2 = ['0']) | extra outside pal_set: 60 (in plastic/rplastic: 60)
+    E18 extras (60): y_sym={'-10': 2, '-13/2': 2, '-15/2': 4, '-17/2': 4, '-19/2': 2, '-6': 2, '-7': 4, '-8': 6, '-9': 4, '10': 2, '13/2': 2, '15/2': 4, '17/2': 4, '19/2': 2, '6': 2, '7': 4, '8': 6, '9': 4}
+  E25: exact y_sym in Q(lambda) on 156/240 roots | pal_set (96) <= exact: True (y_sym - (K-29)/2 = ['0']) | extra outside pal_set: 60 (in plastic/rplastic: 60)
+    E25 extras (60): y_sym={'-10': 2, '-11': 4, '-12': 4, '-13': 2, '-19/2': 2, '-21/2': 4, '-23/2': 6, '-25/2': 4, '-27/2': 2, '10': 2, '11': 4, '12': 4, '13': 2, '19/2': 2, '21/2': 4, '23/2': 6, '25/2': 4, '27/2': 2}
+  E38: exact y_sym in Q(lambda) on 156/240 roots | pal_set (96) <= exact: True (y_sym - (K-29)/2 = ['0']) | extra outside pal_set: 60 (in plastic/rplastic: 60)
+    E38 extras (60): y_sym={'-16': 2, '-17': 4, '-18': 6, '-19': 4, '-20': 2, '-33/2': 2, '-35/2': 4, '-37/2': 4, '-39/2': 2, '16': 2, '17': 4, '18': 6, '19': 4, '20': 2, '33/2': 2, '35/2': 4, '37/2': 4, '39/2': 2}
+
+Six half-turn ladder states in older labels (copies 1, 2, 3, 4):
+  State d (0, -1) T3=-1/2:
+    copy 1 (sto 6): R-orbit=[(1, 13), (1, 28)], y_sym(E12)=1, bits=+-0+00000+0-+00+-0+00000+0-+00
+      B(x) = x**2*(x + 1)*(x**4 + 1)*(x**2 - x + 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 2 (sto 7): R-orbit=[(1, 9), (1, 19), (1, 29)], y_sym(E12)=1/2, bits=+-00+00-+0+-00+00-+0+-00+00-+0
+      B(x) = x*(x**2 - x + 1)*(x**2 + x + 1)*(x**4 - x**2 + 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 3 (sto 8): R-orbit=[(1, 0), (1, 15)], y_sym(E12)=0, bits=+-000+0-0+000-++-000+0-0+000-+
+      B(x) = (x + 1)*(x**2 - x + 1)*(x**6 - x**3 + 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 4 (sto 8): R-orbit=[(1, 1)], y_sym(E12)=0.905023, bits=0-0000+-00+-+-0+0-+-+00-+0000-
+      B(x) = (x**2 - x + 1)*(x**4 - x**3 + x**2 - x + 1)*(2*x**7 + 3*x**6 + 2*x**5 - x**3 - 2*x**2 - 2*x - 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    B_2(x)/B_1(x) = (x**6 + x**5 - x**3 + x + 1)/(x**6 + x**5 + x**2 + x)  |  rho(x)/rho(1/x) = 1/x
+    B_3(x)/B_2(x) = (x**7 + x**6 - x**4 - x**3 + x + 1)/(x**7 + x**6 - x**4 + x**2 + x)  |  rho(x)/rho(1/x) = 1/x
+    E8 diffs: c2-c1=(0, 0, 0, 0, 0, 0, 1, 0) (s7(c1)==c2: True), c3-c2=(0, 0, 0, 0, 0, 0, 0, 1) (s8(c2)==c3: True), c4-c3=(-2, -3, -4, -6, -5, -4, -3, -2)
+  State e (0, 0) T3=-1/2:
+    copy 1 (sto 6): R-orbit=[(1, 0), (1, 5), (1, 10), (1, 15), (1, 20), (1, 25)], y_sym(E12)=0, bits=00+0000+0000+0000+0000+0000+00
+      B(x) = x**2*(x + 1)*(x**2 - x + 1)*(x**2 + x + 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 2 (sto 7): R-orbit=[(1, 1), (1, 7), (1, 13), (1, 19), (1, 25)], y_sym(E12)=-1/2, bits=00+-+000+-+000+-+000+-+000+-+0
+      B(x) = x*(x**2 - x + 1)*(x**4 - x**3 + x**2 - x + 1)*(x**4 + x**3 + x**2 + x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 3 (sto 8): R-orbit=[(1, 2), (1, 17)], y_sym(E12)=-1, bits=00+-0+00000+0-+00+-0+00000+0-+
+      B(x) = (x + 1)*(x**4 + 1)*(x**2 - x + 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 4 (sto 8): R-orbit=[(1, 3), (1, 13), (1, 23)], y_sym(E12)=2.31135, bits=+0+-00+00-+0+-00+00-+0+-00+00-
+      B(x) = (x**2 - x + 1)*(x**2 + x + 1)*(x**4 - x**3 + x**2 - x + 1)*(x**5 + x**4 + x**3 - x - 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    B_2(x)/B_1(x) = (x**4 + x**3 + x**2 + x + 1)/(x**4 + 2*x**3 + 2*x**2 + x)  |  rho(x)/rho(1/x) = 1/x
+    B_3(x)/B_2(x) = (x**5 + x**4 + x + 1)/(x**5 + x**4 + x**3 + x**2 + x)  |  rho(x)/rho(1/x) = 1/x
+    E8 diffs: c2-c1=(0, 0, 0, 0, 0, 0, 1, 0) (s7(c1)==c2: True), c3-c2=(0, 0, 0, 0, 0, 0, 0, 1) (s8(c2)==c3: True), c4-c3=(-2, -3, -4, -6, -5, -4, -3, -2)
+  State e^c (0, 0) T3=0:
+    copy 1 (sto 6): R-orbit=[(1, 7), (1, 22)], y_sym(E12)=11/2, bits=0-0+0-000+--+000-0+0-000+--+00
+      B(x) = -x**2*(x + 1)*(x**2 - x + 1)*(x**3 + x**2 - 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 2 (sto 7): R-orbit=[(1, 3), (1, 13), (1, 23)], y_sym(E12)=5, bits=0-00+-0-+00-00+-0-+00-00+-0-+0
+      B(x) = -x*(x**2 - x + 1)*(x**2 + x + 1)*(x**3 + x**2 - 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 3 (sto 8): R-orbit=[(1, 9), (1, 24)], y_sym(E12)=9/2, bits=0-00000-0+-00-+0-00000-0+-00-+
+      B(x) = -(x + 1)*(x**2 + 1)*(x**2 - x + 1)*(x**3 + x**2 - 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 4 (sto 8): R-orbit=[(1, 1), (1, 7), (1, 13), (1, 19), (1, 25)], y_sym(E12)=-5, bits=+-000-+-000-+-000-+-000-+-000-
+      B(x) = (x**2 - x + 1)*(x**3 - x - 1)*(x**4 - x**3 + x**2 - x + 1)*(x**4 + x**3 + x**2 + x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    B_2(x)/B_1(x) = (x**2 + x + 1)/(x**2 + x)  |  rho(x)/rho(1/x) = 1/x
+    B_3(x)/B_2(x) = (x**3 + x**2 + x + 1)/(x**3 + x**2 + x)  |  rho(x)/rho(1/x) = 1/x
+    E8 diffs: c2-c1=(0, 0, 0, 0, 0, 0, 1, 0) (s7(c1)==c2: True), c3-c2=(0, 0, 0, 0, 0, 0, 0, 1) (s8(c2)==c3: True), c4-c3=(-2, -3, -4, -6, -5, -4, -3, -2)
+  State nu^c (0, 0) T3=0:
+    copy 1 (sto 6): R-orbit=[(1, 23)], y_sym(E12)=5, bits=00-+00-+-+0-0+-+-00+-0000+0+00
+      B(x) = -x**2*(x**2 - x + 1)*(x**3 + x**2 - 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 2 (sto 7): R-orbit=[(1, 9), (1, 24)], y_sym(E12)=9/2, bits=00-0+0-000+--+000-0+0-000+--+0
+      B(x) = -x*(x + 1)*(x**2 - x + 1)*(x**3 + x**2 - 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 3 (sto 8): R-orbit=[(1, 5), (1, 15), (1, 25)], y_sym(E12)=4, bits=00-00+-0-+00-00+-0-+00-00+-0-+
+      B(x) = -(x**2 - x + 1)*(x**2 + x + 1)*(x**3 + x**2 - 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 4 (sto 8): R-orbit=[(1, 11), (1, 26)], y_sym(E12)=-4.18865, bits=+0-00000-0+-00-+0-00000-0+-00-
+      B(x) = (x + 1)**2*(x**2 - x + 1)*(x**5 - x**2 - 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    B_2(x)/B_1(x) = (x + 1)/x  |  rho(x)/rho(1/x) = 1/x
+    B_3(x)/B_2(x) = (x**2 + x + 1)/(x**2 + x)  |  rho(x)/rho(1/x) = 1/x
+    E8 diffs: c2-c1=(0, 0, 0, 0, 0, 0, 1, 0) (s7(c1)==c2: True), c3-c2=(0, 0, 0, 0, 0, 0, 0, 1) (s8(c2)==c3: True), c4-c3=(-2, -3, -4, -6, -5, -4, -3, -2)
+  State u (1, 0) T3=1/2:
+    copy 1 (sto 6): R-orbit=[(1, 1), (1, 11), (1, 21)], y_sym(E12)=6, bits=-00+-0-+00-00+-0-+00-00+-0-+00
+      B(x) = -x**2*(x**2 - x + 1)*(x**2 + x + 1)*(x**3 + x**2 - 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 2 (sto 7): R-orbit=[(1, 7), (1, 22)], y_sym(E12)=11/2, bits=-00000-0+-00-+0-00000-0+-00-+0
+      B(x) = -x*(x + 1)*(x**2 + 1)*(x**2 - x + 1)*(x**3 + x**2 - 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 3 (sto 8): R-orbit=[(1, 5), (1, 11), (1, 17), (1, 23), (1, 29)], y_sym(E12)=5, bits=-000-+-000-+-000-+-000-+-000-+
+      B(x) = -(x**2 - x + 1)*(x**3 + x**2 - 1)*(x**4 - x**3 + x**2 - x + 1)*(x**4 + x**3 + x**2 + x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 4 (sto 8): R-orbit=[(1, 4), (1, 9), (1, 14), (1, 19), (1, 24), (1, 29)], y_sym(E12)=-2, bits=0000-0000-0000-0000-0000-0000-
+      B(x) = -(x + 1)*(x**2 - x + 1)*(x**2 + x + 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    B_2(x)/B_1(x) = (x**3 + x**2 + x + 1)/(x**3 + x**2 + x)  |  rho(x)/rho(1/x) = 1/x
+    B_3(x)/B_2(x) = (x**4 + x**3 + x**2 + x + 1)/(x**4 + x**3 + x**2 + x)  |  rho(x)/rho(1/x) = 1/x
+    E8 diffs: c2-c1=(0, 0, 0, 0, 0, 0, 1, 0) (s7(c1)==c2: True), c3-c2=(0, 0, 0, 0, 0, 0, 0, 1) (s8(c2)==c3: True), c4-c3=(-2, -3, -4, -6, -5, -4, -3, -2)
+  State u^c (-1, 0) T3=0:
+    copy 1 (sto 6): R-orbit=[(1, 5), (1, 11), (1, 17), (1, 23), (1, 29)], y_sym(E12)=1/2, bits=0+-+000+-+000+-+000+-+000+-+00
+      B(x) = x**2*(x**2 - x + 1)*(x**4 - x**3 + x**2 - x + 1)*(x**4 + x**3 + x**2 + x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 2 (sto 7): R-orbit=[(1, 0), (1, 15)], y_sym(E12)=0, bits=0+-0+00000+0-+00+-0+00000+0-+0
+      B(x) = x*(x + 1)*(x**4 + 1)*(x**2 - x + 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 3 (sto 8): R-orbit=[(1, 1), (1, 11), (1, 21)], y_sym(E12)=-1/2, bits=0+-00+00-+0+-00+00-+0+-00+00-+
+      B(x) = (x**2 - x + 1)*(x**2 + x + 1)*(x**4 - x**2 + 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    copy 4 (sto 8): R-orbit=[(1, 2), (1, 17)], y_sym(E12)=1.4508, bits=++-000+0-0+000-++-000+0-0+000-
+      B(x) = (x + 1)*(x**2 - x + 1)*(x**4 - x**3 + x**2 - x + 1)*(x**6 + 2*x**5 + x**4 - x**2 - x - 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+    B_2(x)/B_1(x) = (x**5 + x**4 + x + 1)/(x**5 + x**4 + x**3 + x**2 + x)  |  rho(x)/rho(1/x) = 1/x
+    B_3(x)/B_2(x) = (x**6 + x**5 - x**3 + x + 1)/(x**6 + x**5 + x**2 + x)  |  rho(x)/rho(1/x) = 1/x
+    E8 diffs: c2-c1=(0, 0, 0, 0, 0, 0, 1, 0) (s7(c1)==c2: True), c3-c2=(0, 0, 0, 0, 0, 0, 0, 1) (s8(c2)==c3: True), c4-c3=(-2, -3, -4, -6, -5, -4, -3, -2)
+
+Action of s_7, s_8, +alpha_7, +alpha_8, and C4 on y (in turns, exact in Q(lambda_n) at E12 & E13):
+  Storey E12:
+    s_7(a)                     (240 roots): exact dy={'-1': 4, '-1/2': 14, '-3/2': 2, '-4': 2, '-5': 2, '-9/2': 2, '0': 128, '1': 4, '1/2': 14, '3/2': 2, '4': 2, '5': 2, '9/2': 2}, non-exact=60
+    s_8(a)                     (240 roots): exact dy={'-1': 2, '-1/2': 16, '-2': 2, '-3/2': 2, '-5': 2, '-9/2': 2, '0': 128, '1': 2, '1/2': 16, '2': 2, '3/2': 2, '5': 2, '9/2': 2}, non-exact=60
+    a + alpha_7 (when root)    ( 56 roots): exact dy={'-1': 2, '-1/2': 7, '-3/2': 1, '-4': 1, '-5': 1, '-9/2': 1, '1': 2, '1/2': 7, '3/2': 1, '4': 1, '5': 1, '9/2': 1}, non-exact=30
+    a + alpha_8 (when root)    ( 56 roots): exact dy={'-1': 1, '-1/2': 8, '-2': 1, '-3/2': 1, '-5': 1, '-9/2': 1, '1': 1, '1/2': 8, '2': 1, '3/2': 1, '5': 1, '9/2': 1}, non-exact=30
+    C4(a)                      (240 roots): exact dy={'-1': 2, '-21/2': 2, '-3/2': 2, '-4': 2, '-5': 2, '-7': 6, '-8': 2, '-9/2': 6, '0': 40, '1': 4, '1/2': 26, '11/2': 2, '12': 2, '19/2': 2, '3/2': 6, '5': 8, '7': 2, '7/2': 2}, non-exact=122
+  Storey E13:
+    s_7(a)                     (240 roots): exact dy={'-1': 6, '-1/2': 18, '-11/2': 2, '-2': 2, '-3': 2, '-3/2': 8, '-5': 2, '-9/2': 2, '0': 128, '1': 6, '1/2': 18, '11/2': 2, '2': 2, '3': 2, '3/2': 8, '5': 2, '9/2': 2}, non-exact=28
+    s_8(a)                     (240 roots): exact dy={'-1': 6, '-1/2': 20, '-11/2': 2, '-3': 2, '-3/2': 8, '-5': 2, '0': 132, '1': 6, '1/2': 20, '11/2': 2, '3': 2, '3/2': 8, '5': 2}, non-exact=28
+    a + alpha_7 (when root)    ( 56 roots): exact dy={'-1': 3, '-1/2': 9, '-11/2': 1, '-2': 1, '-3': 1, '-3/2': 4, '-5': 1, '-9/2': 1, '1': 3, '1/2': 9, '11/2': 1, '2': 1, '3': 1, '3/2': 4, '5': 1, '9/2': 1}, non-exact=14
+    a + alpha_8 (when root)    ( 56 roots): exact dy={'-1': 3, '-1/2': 10, '-11/2': 1, '-3': 1, '-3/2': 4, '-5': 1, '0': 2, '1': 3, '1/2': 10, '11/2': 1, '3': 1, '3/2': 4, '5': 1}, non-exact=14
+    C4(a)                      (240 roots): exact dy={'-1': 12, '-13/2': 2, '-15/2': 6, '-17/2': 2, '-23/2': 2, '-3': 4, '-3/2': 16, '-4': 2, '-5': 8, '-7/2': 4, '-9': 4, '-9/2': 2, '0': 40, '1': 4, '1/2': 30, '11': 2, '11/2': 6, '13/2': 2, '15/2': 2, '2': 2, '21/2': 2, '3': 2, '3/2': 6, '4': 8, '5/2': 2, '6': 4, '7/2': 2, '8': 2, '9/2': 4}, non-exact=56
+
+All 16 older states: how copy 1->2->3 relate by E8 diffs and y steps at E12:
+  d    (-1, 1)   -1/2: s7(1)=2:True  s8(2)=3:True  | dy=(   -5,   9/2, 0.7444) | c1..3 in R-orbit:True
+  d    (0, -1)   -1/2: s7(1)=2:True  s8(2)=3:True  | dy=( -1/2,  -1/2, 0.905) | c1..3 in R-orbit:True
+  d    (1, 0)    -1/2: s7(1)=2:True  s8(2)=3:True  | dy=(1.811, 1.377, -7.189) | c1..3 in R-orbit:True
+  d^c  (-1, 0)   0   : s7(1)=2:True  s8(2)=3:True  | dy=(   -1,  -3/2, 3.756) | c1..3 in R-orbit:True
+  d^c  (0, 1)    0   : s7(1)=2:True  s8(2)=3:True  | dy=(0.9508, 0.7631, -8.714) | c1..3 in R-orbit:True
+  d^c  (1, -1)   0   : s7(1)=2:True  s8(2)=3:True  | dy=(2.189, 1.811, -0.6193) | c1..3 in R-orbit:True
+  e    (0, 0)    -1/2: s7(1)=2:True  s8(2)=3:True  | dy=( -1/2,  -1/2, 3.311) | c1..3 in R-orbit:True
+  e^c  (0, 0)    0   : s7(1)=2:True  s8(2)=3:True  | dy=( -1/2,  -1/2, -19/2) | c1..3 in R-orbit:True
+  nu   (0, 0)    1/2 : s7(1)=2:True  s8(2)=3:True  | dy=(0.3113, 2.139, 1.049) | c1..3 in R-orbit:True
+  nu^c (0, 0)    0   : s7(1)=2:True  s8(2)=3:True  | dy=( -1/2,  -1/2, -8.189) | c1..3 in R-orbit:True
+  u    (-1, 1)   1/2 : s7(1)=2:True  s8(2)=3:True  | dy=(1.377, 1.811,   -12) | c1..3 in R-orbit:True
+  u    (0, -1)   1/2 : s7(1)=2:True  s8(2)=3:True  | dy=(  9/2, 1.811, -3.034) | c1..3 in R-orbit:True
+  u    (1, 0)    1/2 : s7(1)=2:True  s8(2)=3:True  | dy=( -1/2,  -1/2,    -7) | c1..3 in R-orbit:True
+  u^c  (-1, 0)   0   : s7(1)=2:True  s8(2)=3:True  | dy=( -1/2,  -1/2, 1.951) | c1..3 in R-orbit:True
+  u^c  (0, 1)    0   : s7(1)=2:True  s8(2)=3:True  | dy=(1.811, 1.049, -4.361) | c1..3 in R-orbit:True
+  u^c  (1, -1)   0   : s7(1)=2:True  s8(2)=3:True  | dy=( -3/2,    -5,     7) | c1..3 in R-orbit:True
+
+Done in 68.57 s.

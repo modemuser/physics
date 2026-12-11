@@ -1,0 +1,288 @@
+{
+ "meetings": 6720,
+ "triangles": 2240,
+ "hexagons": 1120,
+ "part1": {
+  "M1 move matrix rank mod 1000003": 232,
+  "M1 kept rank = 240 - that": 8,
+  "node coordinates kept by every M1": true,
+  "total change per M1": [
+   -1
+  ],
+  "8 first roots give identity minor of the coordinate functionals (saturated)": true,
+  "move-matrix rank mod p (232 means no p-torsion in N/L)": {
+   "2": 232,
+   "3": 232,
+   "5": 232,
+   "7": 232,
+   "11": 232,
+   "13": 232
+  },
+  "M3a triangle turn: components of 'constant on each triangle' (kept linear rank)": 1,
+  "hexagon cycle order has 60-degree neighbours": true,
+  "M3b hexagon turn: kept linear rank": 1,
+  "M3a changes the moment in this many of 300 random frames+triangles": 282,
+  "M3b changes the moment in this many of 300": 283,
+  "M1+M3a: kept linear rank": 0,
+  "M2 alone and M1+M2: same kept lattice as M1 (reverse moves)": true
+ },
+ "part2": {
+  "single chi: M1 reachable": 1,
+  "root+opposite: M1 reachable": 1,
+  "eight first roots, M1 alone: reachable frames": 128,
+  "eight first roots, M1 alone: roots ever lit": 44,
+  "  all lit roots positive with 0/1 coefficients": true,
+  "  count of roots with 0/1 nonneg coefficients (the possible)": 44,
+  "  reachable frames by total": {
+   "1": 1,
+   "2": 7,
+   "3": 21,
+   "4": 35,
+   "5": 35,
+   "6": 21,
+   "7": 7,
+   "8": 1
+  },
+  "  reachable frames at rest (end states)": 1,
+  "  end states: total counts": {
+   "1": 1
+  },
+  "eight first roots, M1+M2 with total capped at T": {
+   "8": {
+    "states": 100059,
+    "roots ever lit": 240,
+    "truncated at 100000 states": true
+   }
+  },
+  "single chi, M1+M2 capped at T": {
+   "2": {
+    "states": 29,
+    "roots lit": 57,
+    "truncated": false
+   },
+   "3": {
+    "states": 841,
+    "roots lit": 239,
+    "truncated": false
+   },
+   "4": {
+    "states": 24873,
+    "roots lit": 240,
+    "truncated": false
+   },
+   "5": {
+    "states": 100007,
+    "roots lit": 240,
+    "truncated": true
+   }
+  },
+  "frames with moment of one chi, total<=3 (all)": 905,
+  "  of them reached from the one chi by M1+M2 with cap 3": 841,
+  "  reached set inside all?": true,
+  "m8 = moment of the eight first roots": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "smallest frame total that lights root x and has moment m8 (up to 4; None = more than 4): how many roots for each": {
+   "3": 183,
+   "2": 56,
+   "1": 1
+  }
+ },
+ "part3": {
+  "max independent set size (milp over triangle constraints, every meeting lies in one triangle)": 36,
+  "upper bound from triangles: 240/3": 80,
+  "pairings inside the found set": {
+   "1": 364,
+   "0": 266
+  },
+  "closed under opposites": false,
+  "every triangle has exactly one member in the set (exact cover)": false,
+  "height range of the set": [
+   -14,
+   29
+  ],
+  "distinct maximum sets found by successive cuts (stops at 6)": 1,
+  "frame at rest for M1 iff its lit roots pairwise do not meet: shown by definition (M1 needs both inputs lit)": true,
+  "milp status": 1,
+  "milp message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+  "dual bound": -47.0
+ },
+ "part3_set": [
+  14,
+  18,
+  38,
+  42,
+  46,
+  48,
+  50,
+  51,
+  52,
+  54,
+  55,
+  75,
+  81,
+  89,
+  99,
+  111,
+  117,
+  184,
+  187,
+  191,
+  195,
+  197,
+  198,
+  200,
+  201,
+  205,
+  207,
+  209,
+  211,
+  213,
+  218,
+  222,
+  228,
+  231,
+  235,
+  239
+ ],
+ "part4": {
+  "eight first roots": {
+   "distinct end frames over 60 random orders": 35,
+   "fired counts seen": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sorted order vs reversed same": true
+  },
+  "random frame counts 0..3 (seed 1359)": {
+   "distinct end frames over 60 random orders": 60,
+   "fired counts seen": [
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326
+   ],
+   "sorted order vs reversed same": false
+  },
+  "uniform 28": {
+   "distinct end frames over 60 random orders": 20,
+   "fired counts seen": [
+    6427,
+    6428,
+    6439,
+    6441,
+    6442,
+    6444,
+    6446,
+    6449,
+    6455,
+    6456,
+    6458,
+    6460,
+    6462,
+    6464,
+    6465,
+    6468,
+    6469,
+    6473
+   ],
+   "sorted order vs reversed same": false,
+   "fired in sorted order": 4480,
+   "end frame uniform?": "not all lit"
+  },
+  "uniform 55": {
+   "distinct end frames over 60 random orders": 1,
+   "fired counts seen": [
+    6720
+   ],
+   "sorted order vs reversed same": false,
+   "fired in sorted order": 6714,
+   "end frame uniform?": [
+    27,
+    28
+   ]
+  },
+  "uniform 56": {
+   "distinct end frames over 60 random orders": 1,
+   "fired counts seen": [
+    6720
+   ],
+   "sorted order vs reversed same": true,
+   "fired in sorted order": 6720,
+   "end frame uniform?": [
+    28
+   ]
+  },
+  "eight first roots: active meetings (diagram edges)": 7,
+  "eight first roots: whole-number simultaneous sets that cannot grow (maximal)": 6,
+  "  distinct frames after one such tick": 6,
+  "  sizes of maximal sets": [
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    1
+   ]
+  ],
+  "fair share on eight first roots: end counts": {
+   "(1, 0, 0, 0, 0, 0, 0, 0)": "1/2",
+   "(0, 1, 0, 0, 0, 0, 0, 0)": "2/3",
+   "(0, 0, 1, 0, 0, 0, 0, 0)": "1/6",
+   "(1, 0, 1, 0, 0, 0, 0, 0)": "1/2",
+   "(0, 0, 1, 1, 0, 0, 0, 0)": "1/3",
+   "(0, 1, 0, 1, 0, 0, 0, 0)": "1/3",
+   "(0, 0, 0, 0, 1, 0, 0, 0)": "1/6",
+   "(0, 0, 0, 1, 1, 0, 0, 0)": "1/3",
+   "(0, 0, 0, 0, 1, 1, 0, 0)": "1/2",
+   "(0, 0, 0, 0, 0, 1, 1, 0)": "1/2",
+   "(0, 0, 0, 0, 0, 0, 0, 1)": "1/2",
+   "(0, 0, 0, 0, 0, 0, 1, 1)": "1/2"
+  },
+  "  min over counts >= 0": true,
+  "  denominators": [
+   2,
+   3,
+   6
+  ],
+  "  total after (was 8)": "5",
+  "  moment kept": true,
+  "fair share on the random frame: denominators seen": [
+   222138,
+   638001,
+   1645020,
+   1846845,
+   1887270,
+   3247860,
+   7219485,
+   9774072,
+   9901584,
+   12772935,
+   13962960,
+   14774760
+  ],
+  "fair share on uniform 56: all counts equal": [
+   "28"
+  ],
+  "total meetings fired fraction on uniform 56": "6720"
+ }
+}

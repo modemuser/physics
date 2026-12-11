@@ -1,0 +1,28 @@
+{
+ "name": "probe-q18",
+ "R": 12,
+ "a": 4.0,
+ "motion": "q18",
+ "settle": 100,
+ "steps": 200,
+ "k": 0.3,
+ "lam": 2.0,
+ "Omega": 0.075,
+ "rounds": 1,
+ "seed": 1,
+ "blocks": 4,
+ "live_every": 250,
+ "seconds": 2.921141459606588,
+ "ms_per_step": 9.725485357145468,
+ "ms_first50": 8.28030239790678,
+ "nB": [
+  50,
+  50,
+  50,
+  50
+ ],
+ "walkers_end": 28719,
+ "torque_net_sum": 5242.0,
+ "torque_v_sum": 5927.924999999999,
+ "conv_sum": 11484.0
+}

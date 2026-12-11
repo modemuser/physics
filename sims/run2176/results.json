@@ -1,0 +1,3403 @@
+{
+ "0 products by slot: <P_S,P_T> = <N_S,N_T> = 1 (share one place), 0 (disjoint); <P_S,N_T> = +1 (same slot), 0 (share one), -1 (disjoint)": {
+  "ok": true,
+  "detail": ""
+ },
+ "0 every link sums to a place (60 pairs), every exchange pair differs by a mover (same kind) or the changer (same slot): only 32 of the 240 edges (10 + 20 + 2) can close a three with nucleon roots; no gluon (6) and no other root (202) does": {
+  "ok": true,
+  "detail": "{'other': 208, 'place': 10, 'mover': 20, 'changer': 2}"
+ },
+ "0 blocks (all products 0): 259 non-empty; by (protons, neutrons): (1,0) 10, (0,1) 10, (2,0) 15, (0,2) 15, (1,1) 60, (2,1) 60, (1,2) 60, (2,2) 30 closed fours; none larger": {
+  "ok": true,
+  "detail": "260"
+ },
+ "0 under S_5 (the places permuted) the blocks of one composition are one orbit: the first block of each composition is its representative": {
+  "ok": true,
+  "detail": ""
+ },
+ "A1 for every nucleon root b: sum over the four of <b,a> = 2<b,h> is 0 or 2, so a root linked to a member has an exchange pair with another; the fifth root is (L,E,D) = (1,3,0) 4 roots, (1,1,0) 8, (0,2,0) 4, (0,0,1) 4 (the four itself, next pixel)": {
+  "ok": true,
+  "detail": "{(0, 0, 1): 4, (1, 3, 0): 4, (0, 2, 0): 4, (1, 1, 0): 8}"
+ },
+ "A1 pairs one edge can close with the four: 4 for the changer, for the four's own place and for the two movers between its places that are not its slots (the partners are each time the kind-flipped four: its 4 links and 12 exchange pairs with the four lie on these four edges), 2 for every other mover and place  [predicted: only the changer and the own place: FAILED for the two movers]": {
+  "ok": true,
+  "detail": "{'place h1': 2, 'place h2': 2, 'place h3': 2, 'place h4': 2, 'place h5': 4, 'mover h1-h2': 2, 'mover h1-h3': 2, 'mover h1-h4': 4, 'mover h1-h5': 2, 'mover h2-h3': 4, 'mover h2-h4': 2, 'mover h2-h5': 2, 'mover h3-h4': 2, 'mover h3-h5': 2, 'mover h4-h5': 2, 'changer': 4}"
+ },
+ "two_pixel_table": {
+  "(0, 1)": {
+   "sets": 10,
+   "LED": {
+    "(1, 3, 0)": 2,
+    "(0, 0, 1)": 2,
+    "(0, 2, 0)": 2,
+    "(1, 1, 0)": 4
+   },
+   "maxC": 1,
+   "maxC_kinds": [
+    "changer",
+    "mover",
+    "place"
+   ],
+   "best_C_minus_E": 0,
+   "best_kinds": [
+    "changer",
+    "mover",
+    "other",
+    "place"
+   ],
+   "best_C_minus_U": 1,
+   "best2_kinds": [
+    "mover"
+   ],
+   "example": "{N15} edge mover h3-h5: L 1 E 1 D 0 CL 0 CE 1"
+  },
+  "(1, 0)": {
+   "sets": 10,
+   "LED": {
+    "(0, 0, 1)": 2,
+    "(1, 3, 0)": 2,
+    "(0, 2, 0)": 2,
+    "(1, 1, 0)": 4
+   },
+   "maxC": 1,
+   "maxC_kinds": [
+    "changer",
+    "mover",
+    "place"
+   ],
+   "best_C_minus_E": 0,
+   "best_kinds": [
+    "changer",
+    "mover",
+    "other",
+    "place"
+   ],
+   "best_C_minus_U": 1,
+   "best2_kinds": [
+    "mover"
+   ],
+   "example": "{P15} edge mover h2-h5: L 1 E 1 D 0 CL 0 CE 1"
+  },
+  "(0, 2)": {
+   "sets": 15,
+   "LED": {
+    "(2, 6, 0)": 1,
+    "(2, 4, 0)": 4,
+    "(0, 0, 2)": 1,
+    "(1, 1, 1)": 4,
+    "(0, 4, 0)": 1,
+    "(1, 3, 0)": 4
+   },
+   "maxC": 2,
+   "maxC_kinds": [
+    "changer",
+    "mover",
+    "place"
+   ],
+   "best_C_minus_E": 0,
+   "best_kinds": [
+    "changer",
+    "mover",
+    "other",
+    "place"
+   ],
+   "best_C_minus_U": 1,
+   "best2_kinds": [
+    "mover"
+   ],
+   "example": "{N13 N25} edge mover h4-h5: L 1 E 1 D 1 CL 0 CE 1"
+  },
+  "(1, 1)": {
+   "sets": 60,
+   "LED": {
+    "(0, 0, 2)": 4,
+    "(0, 2, 1)": 8,
+    "(1, 1, 1)": 8,
+    "(2, 6, 0)": 4,
+    "(1, 5, 0)": 8,
+    "(2, 4, 0)": 8,
+    "(1, 3, 0)": 8,
+    "(2, 2, 0)": 12
+   },
+   "maxC": 2,
+   "maxC_kinds": [
+    "changer",
+    "mover",
+    "place"
+   ],
+   "best_C_minus_E": 0,
+   "best_kinds": [
+    "changer",
+    "mover",
+    "other",
+    "place"
+   ],
+   "best_C_minus_U": 2,
+   "best2_kinds": [
+    "mover"
+   ],
+   "example": "{P15 N45} edge mover h2-h5: L 2 E 2 D 0 CL 0 CE 2"
+  },
+  "(2, 0)": {
+   "sets": 15,
+   "LED": {
+    "(0, 0, 2)": 1,
+    "(1, 1, 1)": 4,
+    "(2, 6, 0)": 1,
+    "(2, 4, 0)": 4,
+    "(0, 4, 0)": 1,
+    "(1, 3, 0)": 4
+   },
+   "maxC": 2,
+   "maxC_kinds": [
+    "changer",
+    "mover",
+    "place"
+   ],
+   "best_C_minus_E": 0,
+   "best_kinds": [
+    "changer",
+    "mover",
+    "other",
+    "place"
+   ],
+   "best_C_minus_U": 1,
+   "best2_kinds": [
+    "mover"
+   ],
+   "example": "{P12 P35} edge mover h4-h5: L 1 E 1 D 1 CL 0 CE 1"
+  },
+  "(1, 2)": {
+   "sets": 60,
+   "LED": {
+    "(0, 0, 3)": 2,
+    "(1, 1, 2)": 4,
+    "(0, 4, 1)": 2,
+    "(1, 3, 1)": 8,
+    "(3, 9, 0)": 2,
+    "(3, 7, 0)": 4,
+    "(1, 7, 0)": 2,
+    "(2, 6, 0)": 8,
+    "(2, 8, 0)": 2,
+    "(0, 2, 2)": 2,
+    "(3, 5, 0)": 8,
+    "(2, 2, 1)": 8,
+    "(2, 4, 0)": 8
+   },
+   "maxC": 3,
+   "maxC_kinds": [
+    "changer",
+    "mover",
+    "place"
+   ],
+   "best_C_minus_E": 0,
+   "best_kinds": [
+    "changer",
+    "mover",
+    "other",
+    "place"
+   ],
+   "best_C_minus_U": 2,
+   "best2_kinds": [
+    "mover"
+   ],
+   "example": "{P15 N13 N45} edge mover h2-h5: L 2 E 2 D 1 CL 0 CE 2"
+  },
+  "(2, 1)": {
+   "sets": 60,
+   "LED": {
+    "(0, 0, 3)": 2,
+    "(0, 2, 2)": 2,
+    "(1, 1, 2)": 4,
+    "(2, 2, 1)": 8,
+    "(1, 3, 1)": 8,
+    "(3, 9, 0)": 2,
+    "(2, 8, 0)": 2,
+    "(3, 7, 0)": 4,
+    "(3, 5, 0)": 8,
+    "(2, 6, 0)": 8,
+    "(1, 7, 0)": 2,
+    "(0, 4, 1)": 2,
+    "(2, 4, 0)": 8
+   },
+   "maxC": 3,
+   "maxC_kinds": [
+    "changer",
+    "mover",
+    "place"
+   ],
+   "best_C_minus_E": 0,
+   "best_kinds": [
+    "changer",
+    "mover",
+    "other",
+    "place"
+   ],
+   "best_C_minus_U": 2,
+   "best2_kinds": [
+    "mover"
+   ],
+   "example": "{P12 P35 N25} edge mover h4-h5: L 2 E 2 D 1 CL 0 CE 2"
+  },
+  "(2, 2)": {
+   "sets": 30,
+   "LED": {
+    "(0, 0, 4)": 1,
+    "(0, 4, 2)": 2,
+    "(2, 2, 2)": 4,
+    "(2, 4, 1)": 8,
+    "(4, 12, 0)": 1,
+    "(2, 10, 0)": 2,
+    "(4, 8, 0)": 4,
+    "(3, 7, 0)": 8
+   },
+   "maxC": 4,
+   "maxC_kinds": [
+    "changer",
+    "mover",
+    "place"
+   ],
+   "best_C_minus_E": 0,
+   "best_kinds": [
+    "changer",
+    "mover",
+    "other",
+    "place"
+   ],
+   "best_C_minus_U": 2,
+   "best2_kinds": [
+    "mover"
+   ],
+   "example": "{P12 P35 N13 N25} edge mover h4-h5: L 2 E 2 D 2 CL 0 CE 2"
+  }
+ },
+ "edge_tuples": {
+  "2": 17,
+  "3": 169,
+  "4": 1297
+ },
+ "triangle_kinds": {
+  "('mover', 'place', 'place')": 60,
+  "('other', 'other', 'place')": 15,
+  "('mover', 'mover', 'mover')": 60,
+  "('mover', 'other', 'other')": 30,
+  "('changer', 'other', 'other')": 3,
+  "('other', 'other', 'other')": 1
+ },
+ "C the measured table of run 2174 reloaded: 27 nuclides with A <= 8, 13 bound (n, p, d, t, He-3, He-4, He-6, Li-6, Li-7, Be-7, He-8, Li-8, B-8), A = 5 and Be-8 unbound; C-12 and O-16 bound": {
+  "ok": true,
+  "detail": "(27, ['n-1', 'H-1', 'H-2', 'H-3', 'He-3', 'He-4', 'He-6', 'Li-6', 'Li-7', 'Be-7', 'He-8', 'Li-8', 'B-8'])"
+ },
+ "cluster_0_4_four": {
+  "m": 2,
+  "n": 255,
+  "vectors": [
+   0,
+   3,
+   4,
+   50,
+   52,
+   116
+  ],
+  "best": [
+   0,
+   "{N12 N34} | {N12 N34}",
+   [
+    "place h1"
+   ]
+  ],
+  "maxC": [
+   2,
+   "{N12 N34} | {N13 N24}",
+   [
+    "mover h1-h4"
+   ]
+  ],
+  "best2": [
+   1,
+   "{N12 N34} | {N12 N35}",
+   [
+    "mover h4-h5"
+   ]
+  ]
+ },
+ "cluster_0_4_general": {
+  "m": 2,
+  "n": 255,
+  "vectors": [
+   0,
+   3,
+   4,
+   50,
+   52,
+   116
+  ],
+  "best": [
+   0,
+   "{N12 N34} | {N12 N34}",
+   [
+    "place h1"
+   ]
+  ],
+  "maxC": [
+   2,
+   "{N12 N34} | {N13 N24}",
+   [
+    "mover h1-h4"
+   ]
+  ],
+  "best2": [
+   1,
+   "{N12 N34} | {N12 N35}",
+   [
+    "mover h4-h5"
+   ]
+  ]
+ },
+ "cluster_1_3_four": {
+  "m": 2,
+  "n": 425,
+  "vectors": [
+   3,
+   4,
+   52,
+   54,
+   131,
+   182,
+   556,
+   939
+  ],
+  "best": [
+   1,
+   "{P12 N13} | {N13 N45}",
+   [
+    "place h3"
+   ]
+  ],
+  "maxC": [
+   1,
+   "{P12 N13 N24} | {N12}",
+   [
+    "mover h1-h4"
+   ]
+  ],
+  "best2": [
+   1,
+   "{P12 N13 N24} | {N15}",
+   [
+    "mover h3-h5"
+   ]
+  ]
+ },
+ "cluster_1_3_general": {
+  "m": 2,
+  "n": 425,
+  "vectors": [
+   3,
+   4,
+   52,
+   54,
+   131,
+   182,
+   556,
+   939
+  ],
+  "best": [
+   1,
+   "{P12 N13} | {N13 N45}",
+   [
+    "place h3"
+   ]
+  ],
+  "maxC": [
+   1,
+   "{P12 N13 N24} | {N12}",
+   [
+    "mover h1-h4"
+   ]
+  ],
+  "best2": [
+   1,
+   "{P12 N13 N24} | {N15}",
+   [
+    "mover h3-h5"
+   ]
+  ]
+ },
+ "cluster_1_4_four": {
+  "m": 2,
+  "n": 255,
+  "vectors": [
+   0,
+   3,
+   4,
+   50,
+   52,
+   178,
+   552,
+   556
+  ],
+  "best": [
+   0,
+   "{P12 N13 N24} | {N13 N24}",
+   [
+    "place h1"
+   ]
+  ],
+  "maxC": [
+   2,
+   "{P12 N13 N24} | {N12 N34}",
+   [
+    "mover h1-h4"
+   ]
+  ],
+  "best2": [
+   1,
+   "{P12 N13 N24} | {N13 N25}",
+   [
+    "mover h4-h5"
+   ]
+  ]
+ },
+ "cluster_1_4_general": {
+  "m": 2,
+  "n": 255,
+  "vectors": [
+   0,
+   3,
+   4,
+   50,
+   52,
+   178,
+   552,
+   556
+  ],
+  "best": [
+   0,
+   "{P12 N13 N24} | {N13 N24}",
+   [
+    "place h1"
+   ]
+  ],
+  "maxC": [
+   2,
+   "{P12 N13 N24} | {N12 N34}",
+   [
+    "mover h1-h4"
+   ]
+  ],
+  "best2": [
+   1,
+   "{P12 N13 N24} | {N13 N25}",
+   [
+    "mover h4-h5"
+   ]
+  ]
+ },
+ "cluster_2_3_four": {
+  "m": 2,
+  "n": 170,
+  "vectors": [
+   3,
+   4,
+   52,
+   182,
+   556
+  ],
+  "best": [
+   0,
+   "{P12 P34 N13 N24} | {N13}",
+   [
+    "place h1"
+   ]
+  ],
+  "maxC": [
+   1,
+   "{P12 P34 N13 N24} | {N12}",
+   [
+    "place h5"
+   ]
+  ],
+  "best2": [
+   1,
+   "{P12 P34 N13 N24} | {N15}",
+   [
+    "mover h3-h5"
+   ]
+  ]
+ },
+ "cluster_2_3_general": {
+  "m": 2,
+  "n": 1445,
+  "vectors": [
+   0,
+   3,
+   4,
+   44,
+   48,
+   50,
+   52,
+   131,
+   132,
+   172,
+   178,
+   180,
+   182,
+   552,
+   556,
+   939
+  ],
+  "best": [
+   1,
+   "{P12 P34 N13} | {N13 N25}",
+   [
+    "place h1"
+   ]
+  ],
+  "maxC": [
+   2,
+   "{P12 P34 N13} | {N12 N34}",
+   [
+    "place h5"
+   ]
+  ],
+  "best2": [
+   2,
+   "{P12 N13 N24} | {P15 N45}",
+   [
+    "mover h2-h5"
+   ]
+  ]
+ },
+ "cluster_0_6_four": {
+  "m": 3,
+  "n": 38025,
+  "vectors": [
+   0,
+   3,
+   4,
+   16,
+   20,
+   48,
+   50,
+   52,
+   116
+  ],
+  "best": [
+   0,
+   "{N12 N34} | {N12 N34} | {N12 N34}",
+   [
+    "place h1",
+    "place h2",
+    "mover h1-h2"
+   ]
+  ],
+  "maxC": [
+   6,
+   "{N12 N34} | {N13 N24} | {N14 N23}",
+   [
+    "mover h1-h4",
+    "mover h1-h3",
+    "mover h3-h4"
+   ]
+  ],
+  "best2": [
+   3,
+   "{N12 N34} | {N12 N35} | {N12 N45}",
+   [
+    "mover h4-h5",
+    "mover h3-h5",
+    "mover h3-h4"
+   ]
+  ]
+ },
+ "cluster_0_6_general": {
+  "m": 3,
+  "n": 38025,
+  "vectors": [
+   0,
+   3,
+   4,
+   16,
+   20,
+   48,
+   50,
+   52,
+   116
+  ],
+  "best": [
+   0,
+   "{N12 N34} | {N12 N34} | {N12 N34}",
+   [
+    "place h1",
+    "place h2",
+    "mover h1-h2"
+   ]
+  ],
+  "maxC": [
+   6,
+   "{N12 N34} | {N13 N24} | {N14 N23}",
+   [
+    "mover h1-h4",
+    "mover h1-h3",
+    "mover h3-h4"
+   ]
+  ],
+  "best2": [
+   3,
+   "{N12 N34} | {N12 N35} | {N12 N45}",
+   [
+    "mover h4-h5",
+    "mover h3-h5",
+    "mover h3-h4"
+   ]
+  ]
+ },
+ "cluster_1_5_four": {
+  "m": 3,
+  "n": 63375,
+  "vectors": [
+   0,
+   3,
+   4,
+   8,
+   12,
+   16,
+   18,
+   20,
+   24,
+   28,
+   48,
+   52,
+   92,
+   131,
+   144,
+   146,
+   176,
+   178,
+   395,
+   520,
+   524,
+   536,
+   540,
+   568,
+   572,
+   604
+  ],
+  "best": [
+   1,
+   "{P12 N13} | {N13 N45} | {N13 N45}",
+   [
+    "place h1",
+    "place h3",
+    "mover h1-h3"
+   ]
+  ],
+  "maxC": [
+   4,
+   "{P12 N13 N24} | {N12 N34} | {N14}",
+   [
+    "mover h1-h4",
+    "mover h1-h2",
+    "mover h2-h4"
+   ]
+  ],
+  "best2": [
+   3,
+   "{P12 N13 N24} | {N13 N25} | {N45}",
+   [
+    "mover h4-h5",
+    "mover h2-h5",
+    "mover h2-h4"
+   ]
+  ]
+ },
+ "cluster_1_5_general": {
+  "m": 3,
+  "n": 63375,
+  "vectors": [
+   0,
+   3,
+   4,
+   8,
+   12,
+   16,
+   18,
+   20,
+   24,
+   28,
+   48,
+   52,
+   92,
+   131,
+   144,
+   146,
+   176,
+   178,
+   395,
+   520,
+   524,
+   536,
+   540,
+   568,
+   572,
+   604
+  ],
+  "best": [
+   1,
+   "{P12 N13} | {N13 N45} | {N13 N45}",
+   [
+    "place h1",
+    "place h3",
+    "mover h1-h3"
+   ]
+  ],
+  "maxC": [
+   4,
+   "{P12 N13 N24} | {N12 N34} | {N14}",
+   [
+    "mover h1-h4",
+    "mover h1-h2",
+    "mover h2-h4"
+   ]
+  ],
+  "best2": [
+   3,
+   "{P12 N13 N24} | {N13 N25} | {N45}",
+   [
+    "mover h4-h5",
+    "mover h2-h5",
+    "mover h2-h4"
+   ]
+  ]
+ },
+ "cluster_2_4_four": {
+  "m": 2,
+  "n": 255,
+  "vectors": [
+   0,
+   3,
+   4,
+   44,
+   52,
+   178,
+   552,
+   556
+  ],
+  "best": [
+   0,
+   "{P12 P34 N13 N24} | {N13 N24}",
+   [
+    "place h1"
+   ]
+  ],
+  "maxC": [
+   2,
+   "{P12 P34 N13 N24} | {N12 N34}",
+   [
+    "place h5"
+   ]
+  ],
+  "best2": [
+   1,
+   "{P12 P34 N13 N24} | {N13 N25}",
+   [
+    "mover h4-h5"
+   ]
+  ]
+ },
+ "cluster_2_4_general": {
+  "m": 2,
+  "n": 1275,
+  "vectors": [
+   0,
+   3,
+   4,
+   44,
+   48,
+   50,
+   52,
+   116,
+   128,
+   168,
+   178,
+   552,
+   556
+  ],
+  "best": [
+   0,
+   "{P12 P34 N13 N24} | {N13 N24}",
+   [
+    "place h1"
+   ]
+  ],
+  "maxC": [
+   3,
+   "{P12 N13 N24} | {P13 N12 N34}",
+   [
+    "mover h2-h3"
+   ]
+  ],
+  "best2": [
+   2,
+   "{P12 N13 N24} | {P15 N13 N45}",
+   [
+    "mover h2-h5"
+   ]
+  ]
+ },
+ "cluster_3_3_four": {
+  "m": 2,
+  "n": 1020,
+  "vectors": [
+   0,
+   3,
+   4,
+   44,
+   48,
+   52,
+   178,
+   180,
+   182,
+   552,
+   556
+  ],
+  "best": [
+   0,
+   "{P12 P34 N13 N24} | {P12 N13}",
+   [
+    "place h1"
+   ]
+  ],
+  "maxC": [
+   2,
+   "{P12 P34 N13 N24} | {P13 N12}",
+   [
+    "place h5"
+   ]
+  ],
+  "best2": [
+   2,
+   "{P12 P34 N13 N24} | {P15 N45}",
+   [
+    "mover h2-h5"
+   ]
+  ]
+ },
+ "cluster_3_3_general": {
+  "m": 2,
+  "n": 2040,
+  "vectors": [
+   0,
+   3,
+   4,
+   44,
+   48,
+   52,
+   116,
+   131,
+   178,
+   180,
+   182,
+   552,
+   556,
+   620,
+   939
+  ],
+  "best": [
+   1,
+   "{P12 P34 N13} | {P12 N13 N25}",
+   [
+    "place h1"
+   ]
+  ],
+  "maxC": [
+   3,
+   "{P12 P34 N13} | {P13 N12 N34}",
+   [
+    "changer"
+   ]
+  ],
+  "best2": [
+   2,
+   "{P12 P34 N13 N24} | {P15 N45}",
+   [
+    "mover h2-h5"
+   ]
+  ]
+ },
+ "cluster_1_6_four": {
+  "m": 3,
+  "n": 38025,
+  "vectors": [
+   0,
+   3,
+   4,
+   8,
+   12,
+   16,
+   20,
+   24,
+   28,
+   48,
+   52,
+   144,
+   178,
+   520,
+   524,
+   536,
+   540,
+   568,
+   572
+  ],
+  "best": [
+   0,
+   "{P12 N13 N24} | {N13 N24} | {N13 N24}",
+   [
+    "place h1",
+    "place h2",
+    "mover h1-h2"
+   ]
+  ],
+  "maxC": [
+   6,
+   "{P12 N13 N24} | {N12 N34} | {N14 N23}",
+   [
+    "mover h1-h4",
+    "mover h1-h2",
+    "mover h2-h4"
+   ]
+  ],
+  "best2": [
+   3,
+   "{P12 N13 N24} | {N13 N25} | {N13 N45}",
+   [
+    "mover h4-h5",
+    "mover h2-h5",
+    "mover h2-h4"
+   ]
+  ]
+ },
+ "cluster_1_6_general": {
+  "m": 3,
+  "n": 38025,
+  "vectors": [
+   0,
+   3,
+   4,
+   8,
+   12,
+   16,
+   20,
+   24,
+   28,
+   48,
+   52,
+   144,
+   178,
+   520,
+   524,
+   536,
+   540,
+   568,
+   572
+  ],
+  "best": [
+   0,
+   "{P12 N13 N24} | {N13 N24} | {N13 N24}",
+   [
+    "place h1",
+    "place h2",
+    "mover h1-h2"
+   ]
+  ],
+  "maxC": [
+   6,
+   "{P12 N13 N24} | {N12 N34} | {N14 N23}",
+   [
+    "mover h1-h4",
+    "mover h1-h2",
+    "mover h2-h4"
+   ]
+  ],
+  "best2": [
+   3,
+   "{P12 N13 N24} | {N13 N25} | {N13 N45}",
+   [
+    "mover h4-h5",
+    "mover h2-h5",
+    "mover h2-h4"
+   ]
+  ]
+ },
+ "cluster_2_5_four": {
+  "m": 3,
+  "n": 25350,
+  "vectors": [
+   0,
+   3,
+   4,
+   8,
+   12,
+   16,
+   20,
+   24,
+   28,
+   48,
+   52,
+   60,
+   144,
+   146,
+   178,
+   520,
+   524,
+   536,
+   540,
+   568,
+   572
+  ],
+  "best": [
+   0,
+   "{P12 P34 N13 N24} | {N13 N24} | {N13}",
+   [
+    "place h1",
+    "place h2",
+    "mover h1-h2"
+   ]
+  ],
+  "maxC": [
+   4,
+   "{P12 P34 N13 N24} | {N12 N34} | {N14}",
+   [
+    "mover h1-h4",
+    "mover h1-h2",
+    "mover h2-h4"
+   ]
+  ],
+  "best2": [
+   3,
+   "{P12 P34 N13 N24} | {N13 N25} | {N45}",
+   [
+    "mover h4-h5",
+    "mover h2-h5",
+    "mover h2-h4"
+   ]
+  ]
+ },
+ "cluster_2_5_general": {
+  "m": 3,
+  "n": 316875,
+  "vectors": [
+   0,
+   3,
+   4,
+   8,
+   12,
+   16,
+   18,
+   20,
+   24,
+   28,
+   48,
+   52,
+   56,
+   60,
+   116,
+   124,
+   128,
+   131,
+   136,
+   144,
+   146,
+   152,
+   176,
+   178,
+   180,
+   244,
+   395,
+   520,
+   524,
+   536,
+   540,
+   568,
+   572,
+   636,
+   904,
+   952
+  ],
+  "best": [
+   1,
+   "{P12 P34 N13} | {N13 N25} | {N13 N25}",
+   [
+    "place h1",
+    "place h2",
+    "mover h1-h2"
+   ]
+  ],
+  "maxC": [
+   5,
+   "{P12 N13 N24} | {P13 N12 N34} | {N14}",
+   [
+    "mover h2-h3",
+    "mover h1-h2",
+    "mover h1-h3"
+   ]
+  ],
+  "best2": [
+   4,
+   "{P12 N13 N24} | {P15 N13 N45} | {N25}",
+   [
+    "mover h2-h5",
+    "mover h4-h5",
+    "mover h2-h4"
+   ]
+  ]
+ },
+ "cluster_3_4_four": {
+  "m": 2,
+  "n": 1020,
+  "vectors": [
+   0,
+   3,
+   4,
+   40,
+   44,
+   48,
+   52,
+   176,
+   178,
+   552,
+   556
+  ],
+  "best": [
+   0,
+   "{P12 P34 N13 N24} | {P12 N13 N24}",
+   [
+    "place h1"
+   ]
+  ],
+  "maxC": [
+   3,
+   "{P12 P34 N13 N24} | {P13 N12 N34}",
+   [
+    "place h5"
+   ]
+  ],
+  "best2": [
+   2,
+   "{P12 P34 N13 N24} | {P15 N13 N45}",
+   [
+    "mover h2-h5"
+   ]
+  ]
+ },
+ "cluster_3_4_general": {
+  "m": 2,
+  "n": 1020,
+  "vectors": [
+   0,
+   3,
+   4,
+   40,
+   44,
+   48,
+   52,
+   176,
+   178,
+   552,
+   556
+  ],
+  "best": [
+   0,
+   "{P12 P34 N13 N24} | {P12 N13 N24}",
+   [
+    "place h1"
+   ]
+  ],
+  "maxC": [
+   3,
+   "{P12 P34 N13 N24} | {P13 N12 N34}",
+   [
+    "place h5"
+   ]
+  ],
+  "best2": [
+   2,
+   "{P12 P34 N13 N24} | {P15 N13 N45}",
+   [
+    "mover h2-h5"
+   ]
+  ]
+ },
+ "cluster_2_6_four": {
+  "m": 3,
+  "n": 38025,
+  "vectors": [
+   0,
+   3,
+   4,
+   8,
+   12,
+   16,
+   20,
+   24,
+   28,
+   48,
+   52,
+   56,
+   60,
+   144,
+   178,
+   520,
+   524,
+   536,
+   568,
+   572
+  ],
+  "best": [
+   0,
+   "{P12 P34 N13 N24} | {N13 N24} | {N13 N24}",
+   [
+    "place h1",
+    "place h2",
+    "mover h1-h2"
+   ]
+  ],
+  "maxC": [
+   6,
+   "{P12 P34 N13 N24} | {N12 N34} | {N14 N23}",
+   [
+    "mover h1-h4",
+    "mover h1-h2",
+    "mover h2-h4"
+   ]
+  ],
+  "best2": [
+   3,
+   "{P12 P34 N13 N24} | {N13 N25} | {N13 N45}",
+   [
+    "mover h4-h5",
+    "mover h2-h5",
+    "mover h2-h4"
+   ]
+  ]
+ },
+ "cluster_2_6_general": {
+  "m": 3,
+  "n": 190125,
+  "vectors": [
+   0,
+   3,
+   4,
+   8,
+   12,
+   16,
+   18,
+   20,
+   24,
+   28,
+   48,
+   52,
+   56,
+   60,
+   116,
+   128,
+   136,
+   144,
+   176,
+   178,
+   520,
+   524,
+   536,
+   540,
+   568,
+   572
+  ],
+  "best": [
+   0,
+   "{P12 P34 N13 N24} | {N13 N24} | {N13 N24}",
+   [
+    "place h1",
+    "place h2",
+    "mover h1-h2"
+   ]
+  ],
+  "maxC": [
+   7,
+   "{P12 N13 N24} | {P13 N12 N34} | {N14 N23}",
+   [
+    "mover h2-h3",
+    "mover h1-h2",
+    "mover h1-h3"
+   ]
+  ],
+  "best2": [
+   4,
+   "{P12 N13 N24} | {P15 N13 N45} | {N13 N25}",
+   [
+    "mover h2-h5",
+    "mover h4-h5",
+    "mover h2-h4"
+   ]
+  ]
+ },
+ "cluster_3_5_four": {
+  "m": 3,
+  "n": 253500,
+  "vectors": [
+   0,
+   3,
+   4,
+   8,
+   12,
+   16,
+   20,
+   24,
+   28,
+   48,
+   52,
+   56,
+   60,
+   92,
+   128,
+   136,
+   144,
+   146,
+   176,
+   178,
+   180,
+   520,
+   524,
+   536,
+   568,
+   572
+  ],
+  "best": [
+   0,
+   "{P12 P34 N13 N24} | {P12 N13 N24} | {N13}",
+   [
+    "place h1",
+    "place h2",
+    "mover h1-h2"
+   ]
+  ],
+  "maxC": [
+   5,
+   "{P12 P34 N13 N24} | {P13 N12 N34} | {N14}",
+   [
+    "mover h1-h4",
+    "mover h1-h2",
+    "mover h2-h4"
+   ]
+  ],
+  "best2": [
+   4,
+   "{P12 P34 N13 N24} | {P15 N13 N45} | {N25}",
+   [
+    "mover h2-h5",
+    "mover h4-h5",
+    "mover h2-h4"
+   ]
+  ]
+ },
+ "cluster_3_5_general": {
+  "m": 3,
+  "n": 1014000,
+  "vectors": [
+   0,
+   3,
+   4,
+   8,
+   12,
+   16,
+   18,
+   20,
+   24,
+   28,
+   48,
+   52,
+   56,
+   60,
+   92,
+   124,
+   128,
+   131,
+   136,
+   144,
+   146,
+   152,
+   176,
+   178,
+   180,
+   184,
+   244,
+   392,
+   395,
+   520,
+   524,
+   536,
+   540,
+   568,
+   572,
+   952
+  ],
+  "best": [
+   1,
+   "{P12 P34 N13} | {P12 N13 N25} | {N13 N25}",
+   [
+    "place h1",
+    "place h2",
+    "mover h1-h2"
+   ]
+  ],
+  "maxC": [
+   7,
+   "{P12 N13 N24} | {P13 N12 N34} | {P15 N45}",
+   [
+    "mover h2-h3",
+    "place h3",
+    "place h2"
+   ]
+  ],
+  "best2": [
+   4,
+   "{P12 P34 N13 N24} | {P15 N13 N45} | {N25}",
+   [
+    "mover h2-h5",
+    "mover h4-h5",
+    "mover h2-h4"
+   ]
+  ]
+ },
+ "cluster_4_4_four": {
+  "m": 2,
+  "n": 510,
+  "vectors": [
+   0,
+   3,
+   4,
+   40,
+   44,
+   48,
+   52,
+   116,
+   178,
+   552,
+   556,
+   620
+  ],
+  "best": [
+   0,
+   "{P12 P34 N13 N24} | {P12 P34 N13 N24}",
+   [
+    "place h1"
+   ]
+  ],
+  "maxC": [
+   4,
+   "{P12 P34 N13 N24} | {P13 P24 N12 N34}",
+   [
+    "place h5"
+   ]
+  ],
+  "best2": [
+   2,
+   "{P12 P34 N13 N24} | {P12 P35 N13 N25}",
+   [
+    "mover h4-h5"
+   ]
+  ]
+ },
+ "cluster_4_4_general": {
+  "m": 2,
+  "n": 510,
+  "vectors": [
+   0,
+   3,
+   4,
+   40,
+   44,
+   48,
+   52,
+   116,
+   178,
+   552,
+   556,
+   620
+  ],
+  "best": [
+   0,
+   "{P12 P34 N13 N24} | {P12 P34 N13 N24}",
+   [
+    "place h1"
+   ]
+  ],
+  "maxC": [
+   4,
+   "{P12 P34 N13 N24} | {P13 P24 N12 N34}",
+   [
+    "place h5"
+   ]
+  ],
+  "best2": [
+   2,
+   "{P12 P34 N13 N24} | {P12 P35 N13 N25}",
+   [
+    "mover h4-h5"
+   ]
+  ]
+ },
+ "cluster_6_6_four": {
+  "m": 3,
+  "n": 152100,
+  "vectors": [
+   0,
+   3,
+   4,
+   8,
+   12,
+   16,
+   20,
+   24,
+   28,
+   48,
+   52,
+   56,
+   60,
+   144,
+   176,
+   520
+  ],
+  "best": [
+   0,
+   "{P12 P34 N13 N24} | {P12 P34 N13 N24} | {P12 P34 N13 N24}",
+   [
+    "place h1",
+    "place h2",
+    "mover h1-h2"
+   ]
+  ],
+  "maxC": [
+   8,
+   "{P12 P34 N13 N24} | {P12 P34 N14 N23} | {P13 P24 N12 N34}",
+   [
+    "mover h1-h2",
+    "mover h1-h4",
+    "mover h2-h4"
+   ]
+  ],
+  "best2": [
+   2,
+   "{P12 P34 N13 N24} | {P12 P35 N13 N25} | {P12 P45 N14 N25}",
+   [
+    "mover h4-h5",
+    "mover h3-h5",
+    "mover h3-h4"
+   ]
+  ]
+ },
+ "cluster_6_6_general": {
+  "m": 3,
+  "n": 152100,
+  "vectors": [
+   0,
+   3,
+   4,
+   8,
+   12,
+   16,
+   20,
+   24,
+   28,
+   48,
+   52,
+   56,
+   60,
+   144,
+   176,
+   520
+  ],
+  "best": [
+   0,
+   "{P12 P34 N13 N24} | {P12 P34 N13 N24} | {P12 P34 N13 N24}",
+   [
+    "place h1",
+    "place h2",
+    "mover h1-h2"
+   ]
+  ],
+  "maxC": [
+   8,
+   "{P12 P34 N13 N24} | {P12 P34 N14 N23} | {P13 P24 N12 N34}",
+   [
+    "mover h1-h2",
+    "mover h1-h4",
+    "mover h2-h4"
+   ]
+  ],
+  "best2": [
+   2,
+   "{P12 P34 N13 N24} | {P12 P35 N13 N25} | {P12 P45 N14 N25}",
+   [
+    "mover h4-h5",
+    "mover h3-h5",
+    "mover h3-h4"
+   ]
+  ]
+ },
+ "cluster_8_8": {
+  "n": 18093150,
+  "vectors": [
+   0,
+   3,
+   4,
+   8,
+   12,
+   16,
+   20,
+   24,
+   28,
+   48,
+   52,
+   56,
+   60,
+   80,
+   88,
+   112,
+   120,
+   144,
+   152,
+   520
+  ],
+  "best": [
+   0,
+   "{P12 P34 N13 N24} | {P12 P34 N13 N24} | {P12 P34 N13 N24} | {P12 P34 N13 N24}",
+   [
+    "place h1",
+    "place h2",
+    "place h3",
+    "mover h1-h2",
+    "mover h1-h3",
+    "mover h2-h3"
+   ]
+  ],
+  "maxC": [
+   13,
+   "{P12 P34 N13 N24} | {P12 P34 N14 N23} | {P12 P35 N13 N25} | {P13 P24 N12 N34}",
+   [
+    "mover h1-h2",
+    "place h1",
+    "mover h1-h4",
+    "place h2",
+    "mover h2-h4",
+    "place h4"
+   ]
+  ],
+  "best2": [
+   0,
+   "{P12 P34 N13 N24} | {P12 P34 N13 N24} | {P12 P34 N13 N24} | {P12 P34 N13 N24}",
+   [
+    "place h1",
+    "place h2",
+    "place h3",
+    "mover h1-h2",
+    "mover h1-h3",
+    "mover h2-h3"
+   ]
+  ]
+ },
+ "new_12_over_8": [
+  "CL>=1",
+  "D=0, CL>=1",
+  "CE>=1",
+  "D=0, CE>=1",
+  "CL>=1, CE>=1",
+  "D=0, CL>=1, CE>=1",
+  "CL>=1, CE>=1, every pixel pair closed",
+  "D=0, CL>=1, CE>=1, every pixel pair closed",
+  "CE>=1, L>U",
+  "CE>=1, every pixel pair closed, L>U",
+  "CL>=1, all links closed"
+ ],
+ "new_16_over_12": [
+  "CE>=1, every member closed",
+  "CL>=1, CE>=1, every member closed",
+  "CE>=1, every pixel pair closed, every member closed",
+  "CL>=1, CE>=1, every pixel pair closed, every member closed",
+  "CL>=1, CE>=1, L>U"
+ ],
+ "fours_8": {
+  "pairs": 1,
+  "best": 0,
+  "maxC": 4,
+  "best2": 2
+ },
+ "fours_12": {
+  "pairs": 3,
+  "best": 0,
+  "maxC": 8,
+  "best2": 2
+ },
+ "fours_16": {
+  "pairs": 6,
+  "best": 0,
+  "maxC": 13,
+  "best2": 0
+ },
+ "four_vs_fours": {
+  "(0, 0, 4, 0, ())": 1,
+  "(0, 4, 2, 2, ('mover',))": 2,
+  "(2, 2, 2, 2, ('mover', 'place'))": 4,
+  "(2, 4, 1, 1, ('mover', 'place'))": 8,
+  "(4, 12, 0, 4, ('changer', 'mover', 'place'))": 1,
+  "(2, 10, 0, 2, ('changer', 'mover', 'place'))": 2,
+  "(4, 8, 0, 2, ('changer', 'mover', 'place'))": 4,
+  "(3, 7, 0, 1, ('changer', 'mover', 'place'))": 8
+ },
+ "score_R12 baseline (run 2174: one E8, all products 0)": {
+  "h27": 20,
+  "h29": 20,
+  "misses": [
+   "He-6(.)",
+   "Li-6(.)",
+   "Li-7(.)",
+   "Be-7(.)",
+   "He-8(.)",
+   "Li-8(.)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": false,
+  "Be8": false,
+  "Li": [
+   false,
+   false,
+   false
+  ]
+ },
+ "score_all bound": {
+  "h27": 13,
+  "h29": 15,
+  "misses": [
+   "n-4(b)",
+   "H-4(b)",
+   "Li-4(b)",
+   "H-5(b)",
+   "He-5(b)",
+   "Li-5(b)",
+   "n-6(b)",
+   "H-6(b)",
+   "Be-6(b)",
+   "H-7(b)",
+   "He-7(b)",
+   "B-7(b)",
+   "Be-8(b)",
+   "C-8(b)"
+  ],
+  "A5": true,
+  "Be8": true,
+  "Li": [
+   true,
+   true,
+   true
+  ]
+ },
+ "score_all unbound": {
+  "h27": 14,
+  "h29": 14,
+  "misses": [
+   "n-1(.)",
+   "H-1(.)",
+   "H-2(.)",
+   "H-3(.)",
+   "He-3(.)",
+   "He-4(.)",
+   "He-6(.)",
+   "Li-6(.)",
+   "Li-7(.)",
+   "Be-7(.)",
+   "He-8(.)",
+   "Li-8(.)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": false,
+  "Be8": false,
+  "Li": [
+   false,
+   false,
+   false
+  ]
+ },
+ "score_K1 four: E = 0 and a closure (the brief's)": {
+  "h27": 17,
+  "h29": 17,
+  "misses": [
+   "H-4(b)",
+   "Li-4(b)",
+   "H-6(b)",
+   "He-6(.)",
+   "Li-6(.)",
+   "Li-7(.)",
+   "Be-7(.)",
+   "He-8(.)",
+   "Li-8(.)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": false,
+  "Be8": false,
+  "Li": [
+   false,
+   false,
+   false
+  ]
+ },
+ "score_K2 four: every exchange pair on the edge, a closure": {
+  "h27": 13,
+  "h29": 13,
+  "misses": [
+   "n-4(b)",
+   "H-4(b)",
+   "Li-4(b)",
+   "H-5(b)",
+   "He-5(b)",
+   "Li-5(b)",
+   "n-6(b)",
+   "H-6(b)",
+   "Be-6(b)",
+   "H-7(b)",
+   "He-7(b)",
+   "B-7(b)",
+   "Be-8(b)",
+   "C-8(b)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": true,
+  "Be8": true,
+  "Li": [
+   true,
+   true,
+   true
+  ]
+ },
+ "score_K3 four: CL > U": {
+  "h27": 17,
+  "h29": 17,
+  "misses": [
+   "H-4(b)",
+   "Li-4(b)",
+   "H-6(b)",
+   "He-6(.)",
+   "Li-6(.)",
+   "Li-7(.)",
+   "Be-7(.)",
+   "He-8(.)",
+   "Li-8(.)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": false,
+  "Be8": false,
+  "Li": [
+   false,
+   false,
+   false
+  ]
+ },
+ "score_K4 four: U = 0, every pixel pair closed": {
+  "h27": 13,
+  "h29": 13,
+  "misses": [
+   "n-4(b)",
+   "H-4(b)",
+   "Li-4(b)",
+   "H-5(b)",
+   "He-5(b)",
+   "Li-5(b)",
+   "n-6(b)",
+   "H-6(b)",
+   "Be-6(b)",
+   "H-7(b)",
+   "He-7(b)",
+   "B-7(b)",
+   "Be-8(b)",
+   "C-8(b)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": true,
+  "Be8": true,
+  "Li": [
+   true,
+   true,
+   true
+  ]
+ },
+ "score_K5 four: U = 0, every member closed": {
+  "h27": 20,
+  "h29": 20,
+  "misses": [
+   "He-6(.)",
+   "Li-6(.)",
+   "Li-7(.)",
+   "Be-7(.)",
+   "He-8(.)",
+   "Li-8(.)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": false,
+  "Be8": false,
+  "Li": [
+   false,
+   false,
+   false
+  ]
+ },
+ "score_K6 four: L > U": {
+  "h27": 15,
+  "h29": 17,
+  "misses": [
+   "H-4(b)",
+   "Li-4(b)",
+   "H-5(b)",
+   "He-5(b)",
+   "Li-5(b)",
+   "H-6(b)",
+   "Be-6(b)",
+   "H-7(b)",
+   "He-7(b)",
+   "B-7(b)",
+   "Be-8(b)",
+   "C-8(b)"
+  ],
+  "A5": true,
+  "Be8": true,
+  "Li": [
+   true,
+   true,
+   true
+  ]
+ },
+ "score_K7 four: K2, no root twice": {
+  "h27": 17,
+  "h29": 17,
+  "misses": [
+   "H-4(b)",
+   "Li-4(b)",
+   "He-5(b)",
+   "Li-5(b)",
+   "He-6(.)",
+   "Li-7(.)",
+   "Be-7(.)",
+   "He-8(.)",
+   "Li-8(.)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": true,
+  "Be8": false,
+  "Li": [
+   true,
+   false,
+   false
+  ]
+ },
+ "score_K8 four: K5, no root twice": {
+  "h27": 20,
+  "h29": 20,
+  "misses": [
+   "He-6(.)",
+   "Li-6(.)",
+   "Li-7(.)",
+   "Be-7(.)",
+   "He-8(.)",
+   "Li-8(.)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": false,
+  "Be8": false,
+  "Li": [
+   false,
+   false,
+   false
+  ]
+ },
+ "score_K9 four: K1, no root twice": {
+  "h27": 20,
+  "h29": 20,
+  "misses": [
+   "He-6(.)",
+   "Li-6(.)",
+   "Li-7(.)",
+   "Be-7(.)",
+   "He-8(.)",
+   "Li-8(.)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": false,
+  "Be8": false,
+  "Li": [
+   false,
+   false,
+   false
+  ]
+ },
+ "score_K1 general: E = 0 and a closure (the brief's)": {
+  "h27": 16,
+  "h29": 16,
+  "misses": [
+   "H-4(b)",
+   "Li-4(b)",
+   "He-5(b)",
+   "Li-5(b)",
+   "H-6(b)",
+   "He-6(.)",
+   "He-7(b)",
+   "Li-7(.)",
+   "Be-7(.)",
+   "B-7(b)",
+   "He-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": true,
+  "Be8": false,
+  "Li": [
+   true,
+   false,
+   true
+  ]
+ },
+ "score_K2 general: every exchange pair on the edge, a closure": {
+  "h27": 13,
+  "h29": 13,
+  "misses": [
+   "n-4(b)",
+   "H-4(b)",
+   "Li-4(b)",
+   "H-5(b)",
+   "He-5(b)",
+   "Li-5(b)",
+   "n-6(b)",
+   "H-6(b)",
+   "Be-6(b)",
+   "H-7(b)",
+   "He-7(b)",
+   "B-7(b)",
+   "Be-8(b)",
+   "C-8(b)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": true,
+  "Be8": true,
+  "Li": [
+   true,
+   true,
+   true
+  ]
+ },
+ "score_K3 general: CL > U": {
+  "h27": 16,
+  "h29": 16,
+  "misses": [
+   "H-4(b)",
+   "Li-4(b)",
+   "He-5(b)",
+   "Li-5(b)",
+   "H-6(b)",
+   "He-6(.)",
+   "He-7(b)",
+   "Li-7(.)",
+   "Be-7(.)",
+   "B-7(b)",
+   "He-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": true,
+  "Be8": false,
+  "Li": [
+   true,
+   false,
+   true
+  ]
+ },
+ "score_K4 general: U = 0, every pixel pair closed": {
+  "h27": 13,
+  "h29": 13,
+  "misses": [
+   "n-4(b)",
+   "H-4(b)",
+   "Li-4(b)",
+   "H-5(b)",
+   "He-5(b)",
+   "Li-5(b)",
+   "n-6(b)",
+   "H-6(b)",
+   "Be-6(b)",
+   "H-7(b)",
+   "He-7(b)",
+   "B-7(b)",
+   "Be-8(b)",
+   "C-8(b)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": true,
+  "Be8": true,
+  "Li": [
+   true,
+   true,
+   true
+  ]
+ },
+ "score_K5 general: U = 0, every member closed": {
+  "h27": 20,
+  "h29": 20,
+  "misses": [
+   "He-6(.)",
+   "Li-6(.)",
+   "Li-7(.)",
+   "Be-7(.)",
+   "He-8(.)",
+   "Li-8(.)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": false,
+  "Be8": false,
+  "Li": [
+   false,
+   false,
+   false
+  ]
+ },
+ "score_K6 general: L > U": {
+  "h27": 15,
+  "h29": 17,
+  "misses": [
+   "H-4(b)",
+   "Li-4(b)",
+   "H-5(b)",
+   "He-5(b)",
+   "Li-5(b)",
+   "H-6(b)",
+   "Be-6(b)",
+   "H-7(b)",
+   "He-7(b)",
+   "B-7(b)",
+   "Be-8(b)",
+   "C-8(b)"
+  ],
+  "A5": true,
+  "Be8": true,
+  "Li": [
+   true,
+   true,
+   true
+  ]
+ },
+ "score_K7 general: K2, no root twice": {
+  "h27": 17,
+  "h29": 17,
+  "misses": [
+   "H-4(b)",
+   "Li-4(b)",
+   "He-5(b)",
+   "Li-5(b)",
+   "He-6(.)",
+   "Li-7(.)",
+   "Be-7(.)",
+   "He-8(.)",
+   "Li-8(.)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": true,
+  "Be8": false,
+  "Li": [
+   true,
+   false,
+   false
+  ]
+ },
+ "score_K8 general: K5, no root twice": {
+  "h27": 20,
+  "h29": 20,
+  "misses": [
+   "He-6(.)",
+   "Li-6(.)",
+   "Li-7(.)",
+   "Be-7(.)",
+   "He-8(.)",
+   "Li-8(.)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": false,
+  "Be8": false,
+  "Li": [
+   false,
+   false,
+   false
+  ]
+ },
+ "score_K9 general: K1, no root twice": {
+  "h27": 20,
+  "h29": 20,
+  "misses": [
+   "He-6(.)",
+   "Li-6(.)",
+   "Li-7(.)",
+   "Be-7(.)",
+   "He-8(.)",
+   "Li-8(.)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": false,
+  "Be8": false,
+  "Li": [
+   false,
+   false,
+   false
+  ]
+ },
+ "witness_four_False_He-6": [],
+ "witness_four_False_Li-6": [
+  "D=0, CE>=1, every pixel pair closed, L>U"
+ ],
+ "witness_four_False_Li-7": [],
+ "witness_four_False_Be-7": [],
+ "witness_four_False_He-8": [],
+ "witness_four_False_Li-8": [
+  "L>U",
+  "CL>=1, L>U",
+  "D=0, CE>=1, every pixel pair closed, L>U"
+ ],
+ "witness_four_False_B-8": [
+  "L>U",
+  "CL>=1, L>U",
+  "D=0, CE>=1, every pixel pair closed, L>U"
+ ],
+ "witness_four_False_C-12": [],
+ "witness_four_False_O-16": [
+  "CE>=1, every member closed",
+  "CL>=1, CE>=1, every member closed",
+  "CE>=1, every pixel pair closed, every member closed",
+  "CL>=1, CE>=1, every pixel pair closed, every member closed",
+  "CL>=1, CE>=1, L>U"
+ ],
+ "witness_four_True_He-6": [],
+ "witness_four_True_Li-6": [
+  "D=0, CE>=1, every pixel pair closed, L>U"
+ ],
+ "witness_four_True_Li-7": [],
+ "witness_four_True_Be-7": [],
+ "witness_four_True_He-8": [
+  "CL>=1, CE>=1, every pixel pair closed"
+ ],
+ "witness_four_True_Li-8": [
+  "CL>=1, CE>=1, every pixel pair closed",
+  "L>U",
+  "CL>=1, L>U",
+  "D=0, CE>=1, every pixel pair closed, L>U"
+ ],
+ "witness_four_True_B-8": [
+  "CL>=1, CE>=1, every pixel pair closed",
+  "L>U",
+  "CL>=1, L>U",
+  "D=0, CE>=1, every pixel pair closed, L>U"
+ ],
+ "witness_four_True_C-12": [
+  "CL>=1, CE>=1, every pixel pair closed"
+ ],
+ "witness_four_True_O-16": [
+  "CL>=1, CE>=1, every pixel pair closed",
+  "CE>=1, every member closed",
+  "CL>=1, CE>=1, every member closed",
+  "CE>=1, every pixel pair closed, every member closed",
+  "CL>=1, CE>=1, every pixel pair closed, every member closed",
+  "CL>=1, CE>=1, L>U"
+ ],
+ "witness_general_False_He-6": [],
+ "witness_general_False_Li-6": [],
+ "witness_general_False_Li-7": [],
+ "witness_general_False_Be-7": [],
+ "witness_general_False_He-8": [],
+ "witness_general_False_Li-8": [
+  "CL>=1, CE>=1, every pixel pair closed, L>U",
+  "CL>=1, L>U, CL>U"
+ ],
+ "witness_general_False_B-8": [
+  "CL>=1, CE>=1, every pixel pair closed, L>U",
+  "CL>=1, L>U, CL>U"
+ ],
+ "witness_general_False_C-12": [],
+ "witness_general_False_O-16": [
+  "CE>=1, every member closed",
+  "CL>=1, CE>=1, every member closed",
+  "CE>=1, every pixel pair closed, every member closed",
+  "CL>=1, CE>=1, every pixel pair closed, every member closed"
+ ],
+ "witness_general_True_He-6": [
+  "CL>=1, every pixel pair closed, L>U"
+ ],
+ "witness_general_True_Li-6": [],
+ "witness_general_True_Li-7": [],
+ "witness_general_True_Be-7": [],
+ "witness_general_True_He-8": [],
+ "witness_general_True_Li-8": [
+  "CL>=1, CE>=1, every pixel pair closed, L>U",
+  "CL>=1, L>U, CL>U"
+ ],
+ "witness_general_True_B-8": [
+  "CL>=1, CE>=1, every pixel pair closed, L>U",
+  "CL>=1, L>U, CL>U"
+ ],
+ "witness_general_True_C-12": [],
+ "witness_general_True_O-16": [
+  "CE>=1, every member closed",
+  "CL>=1, CE>=1, every member closed",
+  "CE>=1, every pixel pair closed, every member closed",
+  "CL>=1, CE>=1, every pixel pair closed, every member closed"
+ ],
+ "B phi (run 2168) in integers: 9 phi(x) has q-products 81 <x,y> with all 240 (an isometry onto the edges and triangles of the nine links); nucleon roots are triangles: a proton +(the three places of the five outside its slot), a neutron -(origin, the two places of its slot)  [kinds the other way round in the by-hand guess: a slip]": {
+  "ok": true,
+  "detail": ""
+ },
+ "B check against run 2168: each nucleon triangle is at rest in 15 stages with m^2 = 4/27 and is time-like nowhere else": {
+  "ok": true,
+  "detail": ""
+ },
+ "B check against run 2168: a closed four's sum is a doubled edge 2(n_k - n_9), at rest (and time-like) in 0 of 126 stages; its four members rest together in 0 stages: so NO cluster holding a four has all members at rest in one stage, whatever is added": {
+  "ok": true,
+  "detail": ""
+ },
+ "B [both of the five] the mirror r in d_0 carries the 240 edges and triangles onto 240 integer vectors of norm 2 orthogonal to t, levels 44, 84, 70, 28, 14 (E8')": {
+  "ok": true,
+  "detail": ""
+ },
+ "B [one of the five, one added] the mirror r in d_0 carries the 240 edges and triangles onto 240 integer vectors of norm 2 orthogonal to t, levels 44, 84, 70, 28, 14 (E8')": {
+  "ok": true,
+  "detail": ""
+ },
+ "B [one of the five and the origin] the mirror r in d_0 carries the 240 edges and triangles onto 240 integer vectors of norm 2 orthogonal to t, levels 44, 84, 70, 28, 14 (E8')": {
+  "ok": true,
+  "detail": ""
+ },
+ "B [both added] the mirror r in d_0 carries the 240 edges and triangles onto 240 integer vectors of norm 2 orthogonal to t, levels 44, 84, 70, 28, 14 (E8')": {
+  "ok": true,
+  "detail": ""
+ },
+ "B [one added and the origin] the mirror r in d_0 carries the 240 edges and triangles onto 240 integer vectors of norm 2 orthogonal to t, levels 44, 84, 70, 28, 14 (E8')": {
+  "ok": true,
+  "detail": ""
+ },
+ "B <triangle, b> = (sum of b on its three links) - A/3: an integer exactly at levels 0 and +-3": {
+  "ok": true,
+  "detail": ""
+ },
+ "B a triangle plus a root of E8' is never a lattice vector of M_17 unless the root is at level 0 or +-3, and is never a root of E8'; it is a root of E8'' exactly when the root of E8' is a common one (level 0)": {
+  "ok": true,
+  "detail": "{'level 3': 1008, 'level 0': 1848}"
+ },
+ "B": {
+  "both of the five": {
+   "levels": "{('P', -2): 1, ('P', 1): 6, ('P', 4): 3, ('N', -4): 1, ('N', -1): 6, ('N', 2): 3}",
+   "mu_rest": {
+    "('P', -2, 1, '[Fraction(4, 3)]', 118)": 1,
+    "('P', 1, 15, '[Fraction(4, 3)]', 35)": 6,
+    "('P', 4, 15, '[Fraction(12, 1)]', 126)": 3,
+    "('N', -4, 15, '[Fraction(12, 1)]', 126)": 1,
+    "('N', -1, 15, '[Fraction(4, 3)]', 35)": 6,
+    "('N', 2, 1, '[Fraction(4, 3)]', 118)": 3
+   },
+   "mirrored_four": {
+    "(0, '[]', 0)": 18,
+    "(15, '[Fraction(64, 3)]', 126)": 12
+   },
+   "rel": {
+    "('same root', Fraction(2, 3))": 4,
+    "('exchange pair', Fraction(5, 3))": 36,
+    "('perpendicular', Fraction(8, 3))": 12,
+    "('exchange pair', Fraction(-5, 3))": 8,
+    "('perpendicular', Fraction(-2, 3))": 36,
+    "('link', Fraction(1, 3))": 18,
+    "('same root', Fraction(5, 3))": 12,
+    "('exchange pair', Fraction(2, 3))": 36,
+    "('perpendicular', Fraction(-1, 3))": 24,
+    "('exchange pair', Fraction(-1, 3))": 42,
+    "('perpendicular', Fraction(-4, 3))": 12,
+    "('perpendicular', Fraction(4, 3))": 36,
+    "('exchange pair', Fraction(4, 3))": 12,
+    "('perpendicular', Fraction(1, 3))": 36,
+    "('link', Fraction(-2, 3))": 24,
+    "('link', Fraction(-5, 3))": 12,
+    "('same root', Fraction(-10, 3))": 4,
+    "('exchange pair', Fraction(-13, 3))": 6,
+    "('link', Fraction(13, 3))": 6,
+    "('perpendicular', Fraction(-8, 3))": 12,
+    "('perpendicular', Fraction(2, 3))": 12
+   },
+   "clusters": {
+    "(0, 1)": {
+     "n": 300,
+     "with_rest": 282,
+     "max_rest": 15,
+     "dist": {
+      "0": 18,
+      "1": 36,
+      "5": 162,
+      "15": 84
+     },
+     "m2": {
+      "12": 270,
+      "4/3": 1836
+     },
+     "timelike_max": 76,
+     "first_holon_only_with_rest": 300,
+     "first_holon_only_disjoint_with_rest": 240,
+     "first_only_timelike": 300
+    },
+    "(1, 0)": {
+     "n": 300,
+     "with_rest": 270,
+     "max_rest": 5,
+     "dist": {
+      "0": 30,
+      "1": 108,
+      "5": 162
+     },
+     "m2": {
+      "4/3": 612,
+      "12": 306
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 300,
+     "first_holon_only_disjoint_with_rest": 240,
+     "first_only_timelike": 300
+    },
+    "(0, 2)": {
+     "n": 450,
+     "with_rest": 252,
+     "max_rest": 1,
+     "dist": {
+      "0": 198,
+      "1": 252
+     },
+     "m2": {
+      "16/3": 216,
+      "4/3": 36
+     },
+     "timelike_max": 70,
+     "first_holon_only_with_rest": 450,
+     "first_holon_only_disjoint_with_rest": 300,
+     "first_only_timelike": 450
+    },
+    "(1, 1)": {
+     "n": 1800,
+     "with_rest": 1044,
+     "max_rest": 5,
+     "dist": {
+      "0": 756,
+      "1": 792,
+      "5": 252
+     },
+     "m2": {
+      "16/3": 1440,
+      "64/3": 612
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 0,
+     "first_holon_only_disjoint_with_rest": 0,
+     "first_only_timelike": 0
+    },
+    "(2, 0)": {
+     "n": 450,
+     "with_rest": 0,
+     "max_rest": 0,
+     "dist": {
+      "0": 450
+     },
+     "m2": {},
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 90,
+     "first_holon_only_disjoint_with_rest": 60,
+     "first_only_timelike": 90
+    },
+    "(1, 2)": {
+     "n": 1800,
+     "with_rest": 1620,
+     "max_rest": 5,
+     "dist": {
+      "0": 180,
+      "1": 864,
+      "5": 756
+     },
+     "m2": {
+      "12": 900,
+      "4/3": 3744
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 1800,
+     "first_holon_only_disjoint_with_rest": 1020,
+     "first_only_timelike": 1800
+    },
+    "(2, 1)": {
+     "n": 1800,
+     "with_rest": 1548,
+     "max_rest": 5,
+     "dist": {
+      "0": 252,
+      "1": 720,
+      "5": 828
+     },
+     "m2": {
+      "4/3": 2448,
+      "12": 1188,
+      "100/3": 1224
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 1800,
+     "first_holon_only_disjoint_with_rest": 1020,
+     "first_only_timelike": 1800
+    },
+    "(2, 2)": {
+     "n": 900,
+     "with_rest": 360,
+     "max_rest": 15,
+     "dist": {
+      "0": 540,
+      "5": 216,
+      "15": 144
+     },
+     "m2": {
+      "64/3": 3240
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 0,
+     "first_holon_only_disjoint_with_rest": 0,
+     "first_only_timelike": 0
+    }
+   },
+   "one_root": {
+    "0": "(0, 1320, 0, [])",
+    "1": "(2520, 2520, 15, ['4/3'])",
+    "2": "(780, 2100, 5, ['4/3'])",
+    "3": "(840, 840, 35, ['16/3'])",
+    "4": "(420, 420, 15, ['12'])"
+   }
+  },
+  "one of the five, one added": {
+   "levels": "{('P', -2): 4, ('P', 1): 6, ('N', -1): 4, ('N', 2): 6}",
+   "mu_rest": {
+    "('P', -2, 1, '[Fraction(4, 3)]', 118)": 4,
+    "('P', 1, 15, '[Fraction(4, 3)]', 35)": 6,
+    "('N', -1, 15, '[Fraction(4, 3)]', 35)": 4,
+    "('N', 2, 1, '[Fraction(4, 3)]', 118)": 6
+   },
+   "mirrored_four": {
+    "(0, '[]', 0)": 24,
+    "(15, '[Fraction(64, 3)]', 126)": 6
+   },
+   "rel": {
+    "('same root', Fraction(2, 3))": 10,
+    "('exchange pair', Fraction(-1, 3))": 36,
+    "('exchange pair', Fraction(5, 3))": 48,
+    "('perpendicular', Fraction(2, 3))": 48,
+    "('exchange pair', Fraction(1, 3))": 20,
+    "('perpendicular', Fraction(-2, 3))": 72,
+    "('perpendicular', Fraction(4, 3))": 24,
+    "('link', Fraction(1, 3))": 24,
+    "('same root', Fraction(5, 3))": 10,
+    "('exchange pair', Fraction(2, 3))": 36,
+    "('perpendicular', Fraction(-1, 3))": 6,
+    "('perpendicular', Fraction(1, 3))": 24,
+    "('link', Fraction(-2, 3))": 24,
+    "('link', Fraction(-5, 3))": 12,
+    "('perpendicular', Fraction(-4, 3))": 6
+   },
+   "clusters": {
+    "(0, 1)": {
+     "n": 300,
+     "with_rest": 228,
+     "max_rest": 15,
+     "dist": {
+      "0": 72,
+      "1": 72,
+      "5": 132,
+      "15": 24
+     },
+     "m2": {
+      "4/3": 1092
+     },
+     "timelike_max": 76,
+     "first_holon_only_with_rest": 300,
+     "first_holon_only_disjoint_with_rest": 240,
+     "first_only_timelike": 300
+    },
+    "(1, 0)": {
+     "n": 300,
+     "with_rest": 180,
+     "max_rest": 5,
+     "dist": {
+      "0": 120,
+      "1": 108,
+      "5": 72
+     },
+     "m2": {
+      "4/3": 468
+     },
+     "timelike_max": 70,
+     "first_holon_only_with_rest": 300,
+     "first_holon_only_disjoint_with_rest": 240,
+     "first_only_timelike": 300
+    },
+    "(0, 2)": {
+     "n": 450,
+     "with_rest": 162,
+     "max_rest": 1,
+     "dist": {
+      "0": 288,
+      "1": 162
+     },
+     "m2": {
+      "4/3": 144,
+      "12": 18
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 450,
+     "first_holon_only_disjoint_with_rest": 300,
+     "first_only_timelike": 450
+    },
+    "(1, 1)": {
+     "n": 1800,
+     "with_rest": 648,
+     "max_rest": 5,
+     "dist": {
+      "0": 1152,
+      "1": 504,
+      "5": 144
+     },
+     "m2": {
+      "16/3": 1224
+     },
+     "timelike_max": 106,
+     "first_holon_only_with_rest": 0,
+     "first_holon_only_disjoint_with_rest": 0,
+     "first_only_timelike": 0
+    },
+    "(2, 0)": {
+     "n": 450,
+     "with_rest": 162,
+     "max_rest": 1,
+     "dist": {
+      "0": 288,
+      "1": 162
+     },
+     "m2": {
+      "4/3": 162
+     },
+     "timelike_max": 47,
+     "first_holon_only_with_rest": 90,
+     "first_holon_only_disjoint_with_rest": 60,
+     "first_only_timelike": 90
+    },
+    "(1, 2)": {
+     "n": 1800,
+     "with_rest": 1080,
+     "max_rest": 5,
+     "dist": {
+      "0": 720,
+      "1": 792,
+      "5": 288
+     },
+     "m2": {
+      "4/3": 2016,
+      "12": 216
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 1800,
+     "first_holon_only_disjoint_with_rest": 1020,
+     "first_only_timelike": 1800
+    },
+    "(2, 1)": {
+     "n": 1800,
+     "with_rest": 1080,
+     "max_rest": 5,
+     "dist": {
+      "0": 720,
+      "1": 720,
+      "5": 360
+     },
+     "m2": {
+      "4/3": 1872,
+      "12": 648
+     },
+     "timelike_max": 121,
+     "first_holon_only_with_rest": 1800,
+     "first_holon_only_disjoint_with_rest": 1020,
+     "first_only_timelike": 1800
+    },
+    "(2, 2)": {
+     "n": 900,
+     "with_rest": 180,
+     "max_rest": 15,
+     "dist": {
+      "0": 720,
+      "5": 144,
+      "15": 36
+     },
+     "m2": {
+      "64/3": 1260
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 0,
+     "first_holon_only_disjoint_with_rest": 0,
+     "first_only_timelike": 0
+    }
+   },
+   "one_root": {
+    "0": "(0, 1320, 0, [])",
+    "1": "(2520, 2520, 15, ['4/3'])",
+    "2": "(540, 2100, 5, ['4/3'])",
+    "3": "(840, 840, 35, ['16/3'])",
+    "4": "(420, 420, 15, ['12'])"
+   }
+  },
+  "one of the five and the origin": {
+   "levels": "{('P', -2): 4, ('P', 1): 6, ('N', -4): 4, ('N', -1): 6}",
+   "mu_rest": {
+    "('P', -2, 1, '[Fraction(4, 3)]', 118)": 4,
+    "('P', 1, 15, '[Fraction(4, 3)]', 35)": 6,
+    "('N', -4, 15, '[Fraction(12, 1)]', 126)": 4,
+    "('N', -1, 15, '[Fraction(4, 3)]', 35)": 6
+   },
+   "mirrored_four": {
+    "(15, '[Fraction(64, 3)]', 126)": 24,
+    "(0, '[]', 0)": 6
+   },
+   "rel": {
+    "('same root', Fraction(2, 3))": 4,
+    "('exchange pair', Fraction(-1, 3))": 36,
+    "('exchange pair', Fraction(5, 3))": 24,
+    "('perpendicular', Fraction(2, 3))": 24,
+    "('exchange pair', Fraction(-5, 3))": 8,
+    "('perpendicular', Fraction(-8, 3))": 24,
+    "('perpendicular', Fraction(-2, 3))": 24,
+    "('link', Fraction(-5, 3))": 24,
+    "('same root', Fraction(5, 3))": 12,
+    "('exchange pair', Fraction(2, 3))": 48,
+    "('perpendicular', Fraction(-1, 3))": 12,
+    "('perpendicular', Fraction(4, 3))": 24,
+    "('link', Fraction(1, 3))": 24,
+    "('exchange pair', Fraction(4, 3))": 12,
+    "('perpendicular', Fraction(1, 3))": 48,
+    "('link', Fraction(-2, 3))": 12,
+    "('same root', Fraction(-10, 3))": 4,
+    "('exchange pair', Fraction(-13, 3))": 12,
+    "('perpendicular', Fraction(-4, 3))": 24
+   },
+   "clusters": {
+    "(0, 1)": {
+     "n": 300,
+     "with_rest": 300,
+     "max_rest": 15,
+     "dist": {
+      "1": 72,
+      "5": 180,
+      "15": 48
+     },
+     "m2": {
+      "12": 1080,
+      "4/3": 612
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 300,
+     "first_holon_only_disjoint_with_rest": 240,
+     "first_only_timelike": 300
+    },
+    "(1, 0)": {
+     "n": 300,
+     "with_rest": 300,
+     "max_rest": 15,
+     "dist": {
+      "1": 24,
+      "5": 204,
+      "15": 72
+     },
+     "m2": {
+      "4/3": 2124
+     },
+     "timelike_max": 118,
+     "first_holon_only_with_rest": 300,
+     "first_holon_only_disjoint_with_rest": 240,
+     "first_only_timelike": 300
+    },
+    "(0, 2)": {
+     "n": 450,
+     "with_rest": 306,
+     "max_rest": 1,
+     "dist": {
+      "0": 144,
+      "1": 306
+     },
+     "m2": {
+      "64/3": 288,
+      "4/3": 18
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 450,
+     "first_holon_only_disjoint_with_rest": 300,
+     "first_only_timelike": 450
+    },
+    "(1, 1)": {
+     "n": 1800,
+     "with_rest": 1080,
+     "max_rest": 5,
+     "dist": {
+      "0": 720,
+      "1": 288,
+      "5": 792
+     },
+     "m2": {
+      "64/3": 1224,
+      "16/3": 3024
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 0,
+     "first_holon_only_disjoint_with_rest": 0,
+     "first_only_timelike": 0
+    },
+    "(2, 0)": {
+     "n": 450,
+     "with_rest": 90,
+     "max_rest": 1,
+     "dist": {
+      "0": 360,
+      "1": 90
+     },
+     "m2": {
+      "16/3": 72,
+      "4/3": 18
+     },
+     "timelike_max": 35,
+     "first_holon_only_with_rest": 90,
+     "first_holon_only_disjoint_with_rest": 60,
+     "first_only_timelike": 90
+    },
+    "(1, 2)": {
+     "n": 1800,
+     "with_rest": 1800,
+     "max_rest": 5,
+     "dist": {
+      "1": 576,
+      "5": 1224
+     },
+     "m2": {
+      "100/3": 2448,
+      "12": 3024,
+      "4/3": 1224
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 1800,
+     "first_holon_only_disjoint_with_rest": 1020,
+     "first_only_timelike": 1800
+    },
+    "(2, 1)": {
+     "n": 1800,
+     "with_rest": 1656,
+     "max_rest": 5,
+     "dist": {
+      "0": 144,
+      "1": 1008,
+      "5": 648
+     },
+     "m2": {
+      "12": 576,
+      "4/3": 3672
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 1800,
+     "first_holon_only_disjoint_with_rest": 1020,
+     "first_only_timelike": 1800
+    },
+    "(2, 2)": {
+     "n": 900,
+     "with_rest": 720,
+     "max_rest": 15,
+     "dist": {
+      "0": 180,
+      "5": 432,
+      "15": 288
+     },
+     "m2": {
+      "64/3": 6480
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 0,
+     "first_holon_only_disjoint_with_rest": 0,
+     "first_only_timelike": 0
+    }
+   },
+   "one_root": {
+    "0": "(0, 1320, 0, [])",
+    "1": "(2520, 2520, 15, ['4/3'])",
+    "2": "(1620, 2100, 5, ['4/3'])",
+    "3": "(840, 840, 35, ['16/3'])",
+    "4": "(420, 420, 15, ['12'])"
+   }
+  },
+  "both added": {
+   "levels": "{('P', -2): 10, ('N', 2): 10}",
+   "mu_rest": {
+    "('P', -2, 1, '[Fraction(4, 3)]', 118)": 10,
+    "('N', 2, 1, '[Fraction(4, 3)]', 118)": 10
+   },
+   "mirrored_four": {
+    "(0, '[]', 0)": 30
+   },
+   "rel": {
+    "('same root', Fraction(2, 3))": 20,
+    "('exchange pair', Fraction(-1, 3))": 120,
+    "('perpendicular', Fraction(-4, 3))": 60,
+    "('exchange pair', Fraction(7, 3))": 20,
+    "('perpendicular', Fraction(4, 3))": 120,
+    "('link', Fraction(1, 3))": 60
+   },
+   "clusters": {
+    "(0, 1)": {
+     "n": 300,
+     "with_rest": 120,
+     "max_rest": 1,
+     "dist": {
+      "0": 180,
+      "1": 120
+     },
+     "m2": {
+      "4/3": 120
+     },
+     "timelike_max": 55,
+     "first_holon_only_with_rest": 300,
+     "first_holon_only_disjoint_with_rest": 240,
+     "first_only_timelike": 300
+    },
+    "(1, 0)": {
+     "n": 300,
+     "with_rest": 0,
+     "max_rest": 0,
+     "dist": {
+      "0": 300
+     },
+     "m2": {},
+     "timelike_max": 70,
+     "first_holon_only_with_rest": 300,
+     "first_holon_only_disjoint_with_rest": 240,
+     "first_only_timelike": 300
+    },
+    "(0, 2)": {
+     "n": 450,
+     "with_rest": 90,
+     "max_rest": 1,
+     "dist": {
+      "0": 360,
+      "1": 90
+     },
+     "m2": {
+      "12": 90
+     },
+     "timelike_max": 99,
+     "first_holon_only_with_rest": 450,
+     "first_holon_only_disjoint_with_rest": 300,
+     "first_only_timelike": 450
+    },
+    "(1, 1)": {
+     "n": 1800,
+     "with_rest": 0,
+     "max_rest": 0,
+     "dist": {
+      "0": 1800
+     },
+     "m2": {},
+     "timelike_max": 0,
+     "first_holon_only_with_rest": 0,
+     "first_holon_only_disjoint_with_rest": 0,
+     "first_only_timelike": 0
+    },
+    "(2, 0)": {
+     "n": 450,
+     "with_rest": 90,
+     "max_rest": 1,
+     "dist": {
+      "0": 360,
+      "1": 90
+     },
+     "m2": {
+      "12": 90
+     },
+     "timelike_max": 70,
+     "first_holon_only_with_rest": 90,
+     "first_holon_only_disjoint_with_rest": 60,
+     "first_only_timelike": 90
+    },
+    "(1, 2)": {
+     "n": 1800,
+     "with_rest": 0,
+     "max_rest": 0,
+     "dist": {
+      "0": 1800
+     },
+     "m2": {},
+     "timelike_max": 52,
+     "first_holon_only_with_rest": 1800,
+     "first_holon_only_disjoint_with_rest": 1020,
+     "first_only_timelike": 1800
+    },
+    "(2, 1)": {
+     "n": 1800,
+     "with_rest": 720,
+     "max_rest": 1,
+     "dist": {
+      "0": 1080,
+      "1": 720
+     },
+     "m2": {
+      "12": 720
+     },
+     "timelike_max": 70,
+     "first_holon_only_with_rest": 1800,
+     "first_holon_only_disjoint_with_rest": 1020,
+     "first_only_timelike": 1800
+    },
+    "(2, 2)": {
+     "n": 900,
+     "with_rest": 0,
+     "max_rest": 0,
+     "dist": {
+      "0": 900
+     },
+     "m2": {},
+     "timelike_max": 0,
+     "first_holon_only_with_rest": 0,
+     "first_holon_only_disjoint_with_rest": 0,
+     "first_only_timelike": 0
+    }
+   },
+   "one_root": {
+    "0": "(0, 1320, 0, [])",
+    "1": "(2520, 2520, 15, ['4/3'])",
+    "2": "(300, 2100, 1, ['4/3'])",
+    "3": "(840, 840, 5, ['16/3'])",
+    "4": "(420, 420, 5, ['12'])"
+   }
+  },
+  "one added and the origin": {
+   "levels": "{('P', -2): 10, ('N', -1): 10}",
+   "mu_rest": {
+    "('P', -2, 1, '[Fraction(4, 3)]', 118)": 10,
+    "('N', -1, 15, '[Fraction(4, 3)]', 35)": 10
+   },
+   "mirrored_four": {
+    "(15, '[Fraction(64, 3)]', 126)": 30
+   },
+   "rel": {
+    "('same root', Fraction(2, 3))": 10,
+    "('exchange pair', Fraction(-1, 3))": 60,
+    "('perpendicular', Fraction(-4, 3))": 30,
+    "('exchange pair', Fraction(1, 3))": 20,
+    "('perpendicular', Fraction(-2, 3))": 120,
+    "('link', Fraction(-5, 3))": 60,
+    "('same root', Fraction(5, 3))": 10,
+    "('exchange pair', Fraction(2, 3))": 60,
+    "('perpendicular', Fraction(-1, 3))": 30
+   },
+   "clusters": {
+    "(0, 1)": {
+     "n": 300,
+     "with_rest": 300,
+     "max_rest": 5,
+     "dist": {
+      "1": 180,
+      "5": 120
+     },
+     "m2": {
+      "4/3": 780
+     },
+     "timelike_max": 35,
+     "first_holon_only_with_rest": 300,
+     "first_holon_only_disjoint_with_rest": 240,
+     "first_only_timelike": 300
+    },
+    "(1, 0)": {
+     "n": 300,
+     "with_rest": 300,
+     "max_rest": 5,
+     "dist": {
+      "1": 120,
+      "5": 180
+     },
+     "m2": {
+      "4/3": 1020
+     },
+     "timelike_max": 118,
+     "first_holon_only_with_rest": 300,
+     "first_holon_only_disjoint_with_rest": 240,
+     "first_only_timelike": 300
+    },
+    "(0, 2)": {
+     "n": 450,
+     "with_rest": 90,
+     "max_rest": 1,
+     "dist": {
+      "0": 360,
+      "1": 90
+     },
+     "m2": {
+      "4/3": 90
+     },
+     "timelike_max": 56,
+     "first_holon_only_with_rest": 450,
+     "first_holon_only_disjoint_with_rest": 300,
+     "first_only_timelike": 450
+    },
+    "(1, 1)": {
+     "n": 1800,
+     "with_rest": 1800,
+     "max_rest": 5,
+     "dist": {
+      "1": 720,
+      "5": 1080
+     },
+     "m2": {
+      "16/3": 6120
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 0,
+     "first_holon_only_disjoint_with_rest": 0,
+     "first_only_timelike": 0
+    },
+    "(2, 0)": {
+     "n": 450,
+     "with_rest": 90,
+     "max_rest": 1,
+     "dist": {
+      "0": 360,
+      "1": 90
+     },
+     "m2": {
+      "12": 90
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 90,
+     "first_holon_only_disjoint_with_rest": 60,
+     "first_only_timelike": 90
+    },
+    "(1, 2)": {
+     "n": 1800,
+     "with_rest": 1800,
+     "max_rest": 5,
+     "dist": {
+      "1": 720,
+      "5": 1080
+     },
+     "m2": {
+      "12": 6120
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 1800,
+     "first_holon_only_disjoint_with_rest": 1020,
+     "first_only_timelike": 1800
+    },
+    "(2, 1)": {
+     "n": 1800,
+     "with_rest": 1080,
+     "max_rest": 1,
+     "dist": {
+      "0": 720,
+      "1": 1080
+     },
+     "m2": {
+      "12": 1080
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 1800,
+     "first_holon_only_disjoint_with_rest": 1020,
+     "first_only_timelike": 1800
+    },
+    "(2, 2)": {
+     "n": 900,
+     "with_rest": 900,
+     "max_rest": 15,
+     "dist": {
+      "5": 720,
+      "15": 180
+     },
+     "m2": {
+      "64/3": 6300
+     },
+     "timelike_max": 126,
+     "first_holon_only_with_rest": 0,
+     "first_holon_only_disjoint_with_rest": 0,
+     "first_only_timelike": 0
+    }
+   },
+   "one_root": {
+    "0": "(0, 1320, 0, [])",
+    "1": "(2520, 2520, 15, ['4/3'])",
+    "2": "(1500, 2100, 5, ['4/3'])",
+    "3": "(840, 840, 35, ['16/3'])",
+    "4": "(420, 420, 15, ['12'])"
+   }
+  }
+ },
+ "score_KB both of the five": {
+  "h27": 21,
+  "h29": 21,
+  "misses": [
+   "He-5(b)",
+   "Li-5(b)",
+   "He-8(.)",
+   "Li-8(.)",
+   "Be-8(b)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": true,
+  "Be8": true,
+  "Li": [
+   true,
+   true,
+   false
+  ]
+ },
+ "score_KB one of the five, one added": {
+  "h27": 20,
+  "h29": 20,
+  "misses": [
+   "He-5(b)",
+   "Li-5(b)",
+   "Be-6(b)",
+   "He-8(.)",
+   "Li-8(.)",
+   "Be-8(b)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": true,
+  "Be8": true,
+  "Li": [
+   true,
+   true,
+   false
+  ]
+ },
+ "score_KB one of the five and the origin": {
+  "h27": 20,
+  "h29": 20,
+  "misses": [
+   "He-5(b)",
+   "Li-5(b)",
+   "Be-6(b)",
+   "He-8(.)",
+   "Li-8(.)",
+   "Be-8(b)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": true,
+  "Be8": true,
+  "Li": [
+   true,
+   true,
+   false
+  ]
+ },
+ "score_KB both added": {
+  "h27": 20,
+  "h29": 20,
+  "misses": [
+   "He-5(b)",
+   "Li-6(.)",
+   "Be-6(b)",
+   "Li-7(.)",
+   "He-8(.)",
+   "Li-8(.)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": true,
+  "Be8": false,
+  "Li": [
+   false,
+   false,
+   false
+  ]
+ },
+ "score_KB one added and the origin": {
+  "h27": 20,
+  "h29": 20,
+  "misses": [
+   "He-5(b)",
+   "Li-5(b)",
+   "Be-6(b)",
+   "He-8(.)",
+   "Li-8(.)",
+   "Be-8(b)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": true,
+  "Be8": true,
+  "Li": [
+   true,
+   true,
+   false
+  ]
+ },
+ "score_KB any marked pair": {
+  "h27": 20,
+  "h29": 20,
+  "misses": [
+   "He-5(b)",
+   "Li-5(b)",
+   "Be-6(b)",
+   "He-8(.)",
+   "Li-8(.)",
+   "Be-8(b)",
+   "B-8(.)",
+   "C-12(.)",
+   "O-16(.)"
+  ],
+  "A5": true,
+  "Be8": true,
+  "Li": [
+   true,
+   true,
+   false
+  ]
+ }
+}

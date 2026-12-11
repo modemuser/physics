@@ -1,0 +1,854 @@
+{
+ "part1": {
+  "ringQ,W0=1,K=2": {
+   "unknowns": 18,
+   "equations": 26,
+   "dimension": 3,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringQ,W0=1,K=3": {
+   "unknowns": 54,
+   "equations": 176,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringQ,W0=2,K=3": {
+   "unknowns": 222,
+   "equations": 2143,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringQ,W0=1,K=4": {
+   "unknowns": 234,
+   "equations": 1490,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringQ,W0=2,K=4": {
+   "unknowns": 1267,
+   "equations": 29423,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ring6,W0=1,K=2": {
+   "unknowns": 18,
+   "equations": 26,
+   "dimension": 3,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ring6,W0=1,K=3": {
+   "unknowns": 78,
+   "equations": 182,
+   "dimension": 17,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "ring6,W0=2,K=3": {
+   "unknowns": 462,
+   "equations": 2173,
+   "dimension": 145,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "ring6,W0=1,K=4": {
+   "unknowns": 618,
+   "equations": 3842,
+   "dimension": 193,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 5
+  },
+  "ringQrev,W0=1,K=2": {
+   "unknowns": 18,
+   "equations": 26,
+   "dimension": 3,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringQrev,W0=1,K=3": {
+   "unknowns": 54,
+   "equations": 176,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringQrev,W0=2,K=3": {
+   "unknowns": 222,
+   "equations": 2143,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringQrev,W0=1,K=4": {
+   "unknowns": 234,
+   "equations": 1490,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ring6rev,W0=1,K=2": {
+   "unknowns": 18,
+   "equations": 26,
+   "dimension": 3,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ring6rev,W0=1,K=3": {
+   "unknowns": 78,
+   "equations": 182,
+   "dimension": 17,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "ring6rev,W0=2,K=3": {
+   "unknowns": 462,
+   "equations": 2173,
+   "dimension": 145,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "ring6rev,W0=1,K=4": {
+   "unknowns": 618,
+   "equations": 3842,
+   "dimension": 193,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 5
+  },
+  "ringQ_never,W0=1,K=2": {
+   "unknowns": 18,
+   "equations": 26,
+   "dimension": 3,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringQ_never,W0=1,K=3": {
+   "unknowns": 78,
+   "equations": 182,
+   "dimension": 17,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "ringQ_never,W0=2,K=3": {
+   "unknowns": 462,
+   "equations": 2173,
+   "dimension": 145,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "ringQ_never,W0=1,K=4": {
+   "unknowns": 378,
+   "equations": 3812,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "ring6_never,W0=1,K=2": {
+   "unknowns": 18,
+   "equations": 26,
+   "dimension": 3,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ring6_never,W0=1,K=3": {
+   "unknowns": 78,
+   "equations": 182,
+   "dimension": 17,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "ring6_never,W0=2,K=3": {
+   "unknowns": 462,
+   "equations": 2173,
+   "dimension": 145,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "ring6_never,W0=1,K=4": {
+   "unknowns": 618,
+   "equations": 3842,
+   "dimension": 193,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 5
+  },
+  "ringQ_init1,W0=1,K=2": {
+   "unknowns": 14,
+   "equations": 17,
+   "dimension": 2,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 2
+  },
+  "ringQ_init1,W0=1,K=3": {
+   "unknowns": 59,
+   "equations": 107,
+   "dimension": 13,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringQ_init1,W0=2,K=3": {
+   "unknowns": 258,
+   "equations": 691,
+   "dimension": 81,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringQ_init1,W0=1,K=4": {
+   "unknowns": 224,
+   "equations": 2147,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringQ_init2,W0=1,K=2": {
+   "unknowns": 14,
+   "equations": 24,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 2
+  },
+  "ringQ_init2,W0=1,K=3": {
+   "unknowns": 54,
+   "equations": 96,
+   "dimension": 11,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringQ_init2,W0=2,K=3": {
+   "unknowns": 222,
+   "equations": 559,
+   "dimension": 67,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringQ_init2,W0=1,K=4": {
+   "unknowns": 254,
+   "equations": 1716,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringEven,W0=1,K=2": {
+   "unknowns": 18,
+   "equations": 26,
+   "dimension": 3,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringEven,W0=1,K=3": {
+   "unknowns": 54,
+   "equations": 176,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringEven,W0=2,K=3": {
+   "unknowns": 222,
+   "equations": 2143,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringEven,W0=1,K=4": {
+   "unknowns": 378,
+   "equations": 1508,
+   "dimension": 115,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "ringOdd,W0=1,K=2": {
+   "unknowns": 14,
+   "equations": 24,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 2
+  },
+  "ringOdd,W0=1,K=3": {
+   "unknowns": 54,
+   "equations": 96,
+   "dimension": 11,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringOdd,W0=2,K=3": {
+   "unknowns": 222,
+   "equations": 559,
+   "dimension": 67,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringOdd,W0=1,K=4": {
+   "unknowns": 174,
+   "equations": 1706,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringEven_never,W0=1,K=2": {
+   "unknowns": 18,
+   "equations": 26,
+   "dimension": 3,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringEven_never,W0=1,K=3": {
+   "unknowns": 54,
+   "equations": 176,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringEven_never,W0=2,K=3": {
+   "unknowns": 222,
+   "equations": 2143,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "ringEven_never,W0=1,K=4": {
+   "unknowns": 378,
+   "equations": 1508,
+   "dimension": 115,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  }
+ },
+ "part2": {
+  "ringQ,passes=1": {
+   "exact": 6,
+   "axes_turned": 2,
+   "free": 6,
+   "free_axes_turned": 2,
+   "groups_axes_turned": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "ring6,passes=1": {
+   "exact": 6,
+   "axes_turned": 2,
+   "free": 6,
+   "free_axes_turned": 2,
+   "groups_axes_turned": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "ringQrev,passes=1": {
+   "exact": 6,
+   "axes_turned": 2,
+   "free": 6,
+   "free_axes_turned": 2,
+   "groups_axes_turned": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "ring6rev,passes=1": {
+   "exact": 6,
+   "axes_turned": 2,
+   "free": 6,
+   "free_axes_turned": 2,
+   "groups_axes_turned": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "ringQ_never,passes=1": {
+   "exact": 6,
+   "axes_turned": 2,
+   "free": 6,
+   "free_axes_turned": 2,
+   "groups_axes_turned": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "ring6_never,passes=1": {
+   "exact": 6,
+   "axes_turned": 2,
+   "free": 6,
+   "free_axes_turned": 2,
+   "groups_axes_turned": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "ringEven,passes=1": {
+   "exact": 6,
+   "axes_turned": 2,
+   "free": 6,
+   "free_axes_turned": 2,
+   "groups_axes_turned": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "ringOdd,passes=1": {
+   "exact": 6,
+   "axes_turned": 2,
+   "free": 6,
+   "free_axes_turned": 2,
+   "groups_axes_turned": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "ringQ,passes=2": {
+   "exact": 6,
+   "axes_turned": 2,
+   "free": 6,
+   "free_axes_turned": 2,
+   "groups_axes_turned": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "ring6,passes=2": {
+   "exact": 6,
+   "axes_turned": 2,
+   "free": 6,
+   "free_axes_turned": 2,
+   "groups_axes_turned": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "ringQrev,passes=2": {
+   "exact": 6,
+   "axes_turned": 2,
+   "free": 6,
+   "free_axes_turned": 2,
+   "groups_axes_turned": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "ring6rev,passes=2": {
+   "exact": 6,
+   "axes_turned": 2,
+   "free": 6,
+   "free_axes_turned": 2,
+   "groups_axes_turned": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "ringQ_never,passes=2": {
+   "exact": 6,
+   "axes_turned": 2,
+   "free": 6,
+   "free_axes_turned": 2,
+   "groups_axes_turned": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "ring6_never,passes=2": {
+   "exact": 6,
+   "axes_turned": 2,
+   "free": 6,
+   "free_axes_turned": 2,
+   "groups_axes_turned": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "ringEven,passes=2": {
+   "exact": 6,
+   "axes_turned": 2,
+   "free": 6,
+   "free_axes_turned": 2,
+   "groups_axes_turned": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "ringOdd,passes=2": {
+   "exact": 6,
+   "axes_turned": 2,
+   "free": 6,
+   "free_axes_turned": 2,
+   "groups_axes_turned": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "direction ringQ vs ringQrev,passes=1": {
+   "rev(o) = fwd(o') after axis turn, names exact": {
+    "012": [],
+    "021": [],
+    "102": [],
+    "120": [],
+    "201": [],
+    "210": []
+   },
+   "names free": {
+    "012": [
+     "012",
+     "120",
+     "201"
+    ],
+    "021": [
+     "021",
+     "102",
+     "210"
+    ],
+    "102": [
+     "021",
+     "102",
+     "210"
+    ],
+    "120": [
+     "012",
+     "120",
+     "201"
+    ],
+    "201": [
+     "012",
+     "120",
+     "201"
+    ],
+    "210": [
+     "021",
+     "102",
+     "210"
+    ]
+   },
+   "no turn, exact": {
+    "012": [],
+    "021": [],
+    "102": [],
+    "120": [],
+    "201": [],
+    "210": []
+   }
+  },
+  "direction ring6 vs ring6rev,passes=1": {
+   "rev(o) = fwd(o') after axis turn, names exact": {
+    "012": [],
+    "021": [],
+    "102": [],
+    "120": [],
+    "201": [],
+    "210": []
+   },
+   "names free": {
+    "012": [
+     "012",
+     "120",
+     "201"
+    ],
+    "021": [
+     "021",
+     "102",
+     "210"
+    ],
+    "102": [
+     "021",
+     "102",
+     "210"
+    ],
+    "120": [
+     "012",
+     "120",
+     "201"
+    ],
+    "201": [
+     "012",
+     "120",
+     "201"
+    ],
+    "210": [
+     "021",
+     "102",
+     "210"
+    ]
+   },
+   "no turn, exact": {
+    "012": [],
+    "021": [],
+    "102": [],
+    "120": [],
+    "201": [],
+    "210": []
+   }
+  },
+  "direction ringQ vs ringQrev,passes=2": {
+   "rev(o) = fwd(o') after axis turn, names exact": {
+    "012": [],
+    "021": [],
+    "102": [],
+    "120": [],
+    "201": [],
+    "210": []
+   },
+   "names free": {
+    "012": [
+     "012",
+     "120",
+     "201"
+    ],
+    "021": [
+     "021",
+     "102",
+     "210"
+    ],
+    "102": [
+     "021",
+     "102",
+     "210"
+    ],
+    "120": [
+     "012",
+     "120",
+     "201"
+    ],
+    "201": [
+     "012",
+     "120",
+     "201"
+    ],
+    "210": [
+     "021",
+     "102",
+     "210"
+    ]
+   },
+   "no turn, exact": {
+    "012": [],
+    "021": [],
+    "102": [],
+    "120": [],
+    "201": [],
+    "210": []
+   }
+  },
+  "direction ring6 vs ring6rev,passes=2": {
+   "rev(o) = fwd(o') after axis turn, names exact": {
+    "012": [],
+    "021": [],
+    "102": [],
+    "120": [],
+    "201": [],
+    "210": []
+   },
+   "names free": {
+    "012": [
+     "012",
+     "120",
+     "201"
+    ],
+    "021": [
+     "021",
+     "102",
+     "210"
+    ],
+    "102": [
+     "021",
+     "102",
+     "210"
+    ],
+    "120": [
+     "012",
+     "120",
+     "201"
+    ],
+    "201": [
+     "012",
+     "120",
+     "201"
+    ],
+    "210": [
+     "021",
+     "102",
+     "210"
+    ]
+   },
+   "no turn, exact": {
+    "012": [],
+    "021": [],
+    "102": [],
+    "120": [],
+    "201": [],
+    "210": []
+   }
+  }
+ }
+}

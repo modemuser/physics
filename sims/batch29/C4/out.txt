@@ -1,0 +1,46 @@
+=== C4: W^10 AND COLOUR-BLIND ORDER-3 OBJECTS ===
+W_STD charpoly: (lambda - 1)*(lambda + 1)*(lambda**2 + lambda + 1)*(lambda**4 + lambda**3 + lambda**2 + lambda + 1)
+Order of W_STD: [30]
+Order of W10: [3, 6, 9]
+
+1. W10 on the 5 chi / 5 places / BVEC:
+  W_STD(BVEC) == BVEC? True
+  W10(BVEC) == BVEC? True
+  chi_1 -> chi fixed? True
+  chi_2 -> chi fixed? True
+  chi_3 -> chi fixed? True
+  chi_4 -> chi fixed? True
+  chi_X -> chi fixed? True
+
+2. W10 on all 240 roots (orbits & by TL kind):
+  Orbit sizes on 240 roots: {3: 56, 1: 72} (fixed=72, 3-cycles=56)
+  TL e^c           ( 5): preserves_kind=True, preserves_place=True, orbit_sizes={1: 5}
+  TL u^c           (15): preserves_kind=True, preserves_place=True, orbit_sizes={3: 5}
+  TL nu^c/singlet  (20): preserves_kind=True, preserves_place=True, orbit_sizes={1: 20}
+  TL d^c           (30): preserves_kind=True, preserves_place=True, orbit_sizes={3: 10}
+  TL L             (20): preserves_kind=True, preserves_place=True, orbit_sizes={1: 20}
+  TL Q             (30): preserves_kind=True, preserves_place=True, orbit_sizes={3: 10}
+  TL X             (12): preserves_kind=True, preserves_place=True, orbit_sizes={3: 4}
+  TL W             ( 2): preserves_kind=True, preserves_place=True, orbit_sizes={1: 2}
+  TL gluon         ( 6): preserves_kind=True, preserves_place=True, orbit_sizes={3: 2}
+
+3. W10 on the 10 neutral doublet roots L0 (and Lbar0):
+  L0('1', '2'): TL_img=(L, gen=('2', (0, 1), -1)), in_L0=True
+  L0('1', '3'): TL_img=(L, gen=('2', (0, 2), -1)), in_L0=True
+  L0('1', '4'): TL_img=(L, gen=('2', (0, 3), -1)), in_L0=True
+  L0('1', 'X'): TL_img=(L, gen=('2', (0, 4), -1)), in_L0=True
+  L0('2', '3'): TL_img=(L, gen=('2', (1, 2), -1)), in_L0=True
+  L0('2', '4'): TL_img=(L, gen=('2', (1, 3), -1)), in_L0=True
+  L0('2', 'X'): TL_img=(L, gen=('2', (1, 4), -1)), in_L0=True
+  L0('3', '4'): TL_img=(L, gen=('2', (2, 3), -1)), in_L0=True
+  L0('3', 'X'): TL_img=(L, gen=('2', (2, 4), -1)), in_L0=True
+  L0('4', 'X'): TL_img=(L, gen=('2', (3, 4), -1)), in_L0=True
+
+4. W10 on the 4 null links of E12:
+  W_STD lives in GL(8,Z) on E8; lifting trivially to E12 = E8 (+) U4 fixes all 4 null links n_1..n_4.
+  (Wait: on E9/E12, node 9 adds a delta shift? On E8 roots + delta links, W10 on E8 acts as I on the 4 links.)
+
+5. Compare with colour-blind order-3 elements in E8 (P3_tl and W7^4):
+  W10   : 240_orbits={3: 56, 1: 72}, Y_T3_preserved=True, colour_key_preserved=False
+  P3_tl : 240_orbits={1: 72, 3: 56}, Y_T3_preserved=True, colour_key_preserved=True
+  W7^4  : 240_orbits={1: 72, 3: 56}, Y_T3_preserved=True, colour_key_preserved=True

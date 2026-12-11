@@ -1,0 +1,12 @@
+J1  two ticks with angles mu+th, mu-th: is 2(sin^2 mu C^2 + cos^2 th (1-C^2)) among 1 - cos(E2)?  (smallest distance)
+    four links 200 random k, mu, th: 8.9e-16 (sizes of the phases off one by 8.9e-16)
+    six links  200 random k, mu, th: 8.9e-16 (sizes of the phases off one by 8.9e-16)
+J2  light (mu = 0): a packet of the light wave at wave number 0.25 along x; speed over the net's wave speed, against cos th
+    th = 0.3: 0.9478 against 0.9553 (and the law's own slope dE/dk: 0.9207)
+    th = 0.8: 0.6865 against 0.6967 (and the law's own slope dE/dk: 0.6670)
+    th = 1.2: 0.3550 against 0.3624 (and the law's own slope dE/dk: 0.3450)
+J3  a packet at rest, clock N = 1 - U and ruler L = 1 + U sloping together (U = g x); mu = m N, cos th = N/L
+    clock 0.97: speed 0.16059 ; the two-angle law 0.16112 ; small-angle form (N/L)(1/sqrt2)sqrt(1-(N/N0)^2) = 0.16236 ; with light at full speed 0.17138
+    clock 0.95: speed 0.19785 ; the two-angle law 0.19866 ; small-angle form (N/L)(1/sqrt2)sqrt(1-(N/N0)^2) = 0.20030 ; with light at full speed 0.22019
+    clock 0.92: speed 0.23389 ; the two-angle law 0.23536 ; small-angle form (N/L)(1/sqrt2)sqrt(1-(N/N0)^2) = 0.23755 ; with light at full speed 0.27817
+    clock 0.90: speed 0.24831 ; the two-angle law 0.25031 ; small-angle form (N/L)(1/sqrt2)sqrt(1-(N/N0)^2) = 0.25280 ; with light at full speed 0.30786

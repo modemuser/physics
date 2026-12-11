@@ -1,0 +1,8 @@
+=== S3: TheGuideAgain (AS A GUIDE ONLY — NOT A PREDICTION; measured ref from memory) ===
+Discrete BCC S=32, p=2: 125 integer jumps over t in [-250, 250]; continuum (dH/dtau)/H^2 = +0.5000 (never < 0!)
+  Mixture (matter + const vac) a=0.20: Om_m=0.9829, (dH/dtau)/H^2=-1.4744, q=+0.4744
+  Mixture (matter + const vac) a=0.40: Om_m=0.8778, (dH/dtau)/H^2=-1.3167, q=+0.3167
+  Mixture (matter + const vac) a=0.63: Om_m=0.6478, (dH/dtau)/H^2=-0.9717, q=-0.0283
+  Mixture (matter + const vac) a=0.80: Om_m=0.4732, (dH/dtau)/H^2=-0.7098, q=-0.2902
+  Mixture (matter + const vac) a=1.00: Om_m=0.3150, (dH/dtau)/H^2=-0.4725, q=-0.5275
+  Mixture (matter + const vac) a=1.50: Om_m=0.1199, (dH/dtau)/H^2=-0.1799, q=-0.8201

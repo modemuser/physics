@@ -1,0 +1,63 @@
+box1 done 5.476494073867798 deviations [(1, 2, True, True, False), (1, 6, True, True, False), (1, 10, True, True, False), (2, 2, True, True, False), (2, 3, True, True, False), (2, 4, True, True, False), (2, 5, True, True, False), (2, 6, True, True, False), (2, 7, True, True, False), (2, 8, True, True, False), (2, 9, True, True, False), (2, 10, True, True, False), (3, 3, True, True, False), (3, 6, True, True, False), (3, 9, True, True, False), (3, 10, True, True, False), (4, 4, True, True, False), (4, 6, True, True, False), (4, 8, True, True, False), (4, 10, True, True, False), (5, 5, True, True, False), (5, 6, True, True, False), (5, 10, True, True, False), (6, 6, True, True, False), (6, 7, True, True, False), (6, 8, True, True, False), (6, 9, True, True, False), (6, 10, True, True, False), (7, 7, True, True, False), (7, 10, True, True, False), (8, 8, True, True, False), (8, 10, True, True, False), (9, 9, True, True, False), (9, 10, True, True, False), (10, 10, True, True, False)]
+box2 W3 6.253124952316284
+box2 W4 7.115635871887207
+box3 P 6 N 1 0 {6: 12} 0.0
+box3 P 6 N 2 1 {1: 24} 0.0
+box3 P 6 N 3 0 {6: 48} 0.0
+box3 P 6 N 4 1 {1: 96} 0.0
+box3 P 6 N 5 0 {6: 192} 0.0
+box3 P 6 N 6 1/8 {1: 48, 6: 336} 0.0
+box3 P 6 N 7 0 {6: 768} 0.0
+box3 P 6 N 8 1 {1: 1536} 0.0
+box3 P 6 N 9 0 {6: 3072} 0.0
+box3 P 6 N 10 1 {1: 6144} 0.0
+box3 P 6 N 11 0 {6: 12288} 0.0
+box3 P 6 N 12 1/64 {1: 384, 6: 2688, 12: 21504} 0.0
+box3 P 6 N 13 0 {6: 49152} 0.0
+box3 P 6 N 14 1 {1: 98304} 0.0
+box3 P 6 N 15 0 {6: 196608} 0.0
+box3 P 6 N 16 1 {1: 393216} 0.0
+box3 P 6 N 17 0 {6: 786432} 0.1
+box3 P 6 N 18 1/512 {1: 3072, 6: 21504, 18: 1548288} 0.2
+box3 P 6 N 19 0 {6: 3145728} 0.3
+box3 P 6 N 20 1 {1: 6291456} 0.7
+box3 P 12 N 1 0 {12: 24} 0.0
+box3 P 12 N 2 1 {1: 48} 0.0
+box3 P 12 N 3 0 {12: 96} 0.0
+box3 P 12 N 4 1 {1: 192} 0.0
+box3 P 12 N 5 0 {12: 384} 0.0
+box3 P 12 N 6 1 {1: 768} 0.0
+box3 P 12 N 7 0 {12: 1536} 0.0
+box3 P 12 N 8 1 {1: 3072} 0.0
+box3 P 12 N 9 0 {12: 6144} 0.0
+box3 P 12 N 10 1 {1: 12288} 0.0
+box3 P 12 N 11 0 {12: 24576} 0.0
+box3 P 12 N 12 1/64 {1: 768, 12: 48384} 0.0
+box3 P 12 N 13 0 {12: 98304} 0.0
+box3 P 12 N 14 1 {1: 196608} 0.0
+box3 P 12 N 15 0 {12: 393216} 0.0
+box3 P 12 N 16 1 {1: 786432} 0.1
+box3 P 12 N 17 0 {12: 1572864} 0.2
+box3 P 12 N 18 1 {1: 3145728} 0.3
+box3 P 12 N 19 0 {12: 6291456} 0.7
+box3 P 12 N 20 1 {1: 12582912} 1.3
+box3 P 18 N 1 0 {18: 36} 0.0
+box3 P 18 N 2 1 {1: 72} 0.0
+box3 P 18 N 3 0 {18: 144} 0.0
+box3 P 18 N 4 1 {1: 288} 0.0
+box3 P 18 N 5 0 {18: 576} 0.0
+box3 P 18 N 6 1 {1: 1152} 0.0
+box3 P 18 N 7 0 {18: 2304} 0.0
+box3 P 18 N 8 1 {1: 4608} 0.0
+box3 P 18 N 9 0 {18: 9216} 0.0
+box3 P 18 N 10 1 {1: 18432} 0.0
+box3 P 18 N 11 0 {18: 36864} 0.0
+box3 P 18 N 12 1 {1: 73728} 0.0
+box3 P 18 N 13 0 {18: 147456} 0.0
+box3 P 18 N 14 1 {1: 294912} 0.0
+box3 P 18 N 15 0 {18: 589824} 0.1
+box3 P 18 N 16 1 {1: 1179648} 0.1
+box3 P 18 N 17 0 {18: 2359296} 0.3
+box3 P 18 N 18 1/512 {1: 9216, 18: 4709376} 0.9
+box3 P 18 N 19 0 {18: 9437184} 1.0
+box3 P 18 N 20 1 {1: 18874368} 2.2

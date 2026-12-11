@@ -1,0 +1,15 @@
+grp16 6 witnesses indices: [0, 1, 2, 3, 4, 8]
+G6 det = 2727936
+grp16 nullspace (u1, u2): [[3, 2, 6, 4, 0, 0, 0, 0], [-1, 0, -2, 0, 6, 0, 0, 0]]
+prod288 7 witness indices (in we3 x wa3): [(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (2, 0), (6, 0)]
+G7 det = 388800
+
+Storey counts std on 240 roots:
+  n = 1: 37 distinct (p_1..p_n, R_n)
+  n = 2: 91 distinct (p_1..p_n, R_n)
+  n = 3: 164 distinct (p_1..p_n, R_n)
+  n = 4: 198 distinct (p_1..p_n, R_n)
+  n = 5: 224 distinct (p_1..p_n, R_n)
+  n = 6: 238 distinct (p_1..p_n, R_n)
+  n = 7: 240 distinct (p_1..p_n, R_n)
+  n = 8: 240 distinct (p_1..p_n, R_n)

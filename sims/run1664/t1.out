@@ -1,0 +1,37 @@
+R1light [(20.0, np.float64(-0.0), np.float64(0.0)), (40.0, np.float64(-0.0), np.float64(0.0)), (80.0, np.float64(-0.0), np.float64(0.0))]
+R2light [(20.0, np.float64(0.99918), np.float64(1.0003)), (40.0, np.float64(0.99918), np.float64(1.0003)), (80.0, np.float64(0.99918), np.float64(1.0003))]
+R3light [(20.0, np.float64(1.9984), np.float64(2.00119)), (40.0, np.float64(1.9984), np.float64(2.00119)), (80.0, np.float64(1.9984), np.float64(2.00119))]
+GRlight [(20.0, np.float64(1.9984), np.float64(2.00119)), (40.0, np.float64(1.9984), np.float64(2.00119)), (80.0, np.float64(1.9984), np.float64(2.00119))]
+R2light [(0.05, np.float64(1.08633)), (0.025, np.float64(1.04039)), (0.01, np.float64(1.01514)), (0.005, np.float64(1.00707)), (0.0025, np.float64(1.00309)), (0.00125, np.float64(1.00112)), (0.00013, np.float64(0.99936))]
+R3light [(0.05, np.float64(2.38885)), (0.025, np.float64(2.17187)), (0.01, np.float64(2.06348)), (0.005, np.float64(2.03025)), (0.0025, np.float64(2.01413)), (0.00125, np.float64(2.00619)), (0.00013, np.float64(1.99911))]
+GRlight [(0.05, np.float64(2.3585)), (0.025, np.float64(2.15985)), (0.01, np.float64(2.05924)), (0.005, np.float64(2.02821)), (0.0025, np.float64(2.01313)), (0.00125, np.float64(2.00569)), (0.00013, np.float64(1.99906))]
+R2light (1, 0, 0) 0.05 K 0.99918 Shapiro 1.0003 speed/c 1.0
+R2light (1, 0, 0) 0.2 K 0.98664 Shapiro 1.00031 speed/c 1.0
+R2light (1, 0, 0) 0.5 K 0.91526 Shapiro 1.00039 speed/c 1.0
+R2light (1, 0, 0) 1.0 K 0.6421 Shapiro 1.00071 speed/c 1.0
+R2light (1, 1, 0) 0.05 K 1.00106 Shapiro 1.00123 speed/c 0.99969
+R2light (1, 1, 0) 0.2 K 1.01689 Shapiro 1.01559 speed/c 0.99497
+R2light (1, 1, 0) 0.5 K 1.11296 Shapiro 1.10703 speed/c 0.96759
+R2light (1, 1, 0) 1.0 K 1.59681 Shapiro 1.66675 speed/c 0.85589
+R2light (1, 1, 1) 0.05 K 1.00085 Shapiro 1.00155 speed/c 0.99958
+R2light (1, 1, 1) 0.2 K 1.01349 Shapiro 1.02069 speed/c 0.99331
+R2light (1, 1, 1) 0.5 K 1.08925 Shapiro 1.14204 speed/c 0.95748
+R2light (1, 1, 1) 1.0 K 1.44863 Shapiro 1.86541 speed/c 0.8208
+R3light (1, 0, 0) 0.05 K 1.9984 Shapiro 2.00119 speed/c 1.0
+R3light (1, 0, 0) 0.2 K 1.97333 Shapiro 2.00125 speed/c 1.0
+R3light (1, 0, 0) 0.5 K 1.83055 Shapiro 2.00158 speed/c 1.0
+R3light (1, 0, 0) 1.0 K 1.28422 Shapiro 2.00283 speed/c 1.0
+R3light (1, 1, 0) 0.05 K 2.00215 Shapiro 2.00306 speed/c 0.99969
+R3light (1, 1, 0) 0.2 K 2.03383 Shapiro 2.03175 speed/c 0.99497
+R3light (1, 1, 0) 0.5 K 2.22597 Shapiro 2.21446 speed/c 0.96759
+R3light (1, 1, 0) 1.0 K 3.19372 Shapiro 3.33232 speed/c 0.85589
+R3light (1, 1, 1) 0.05 K 2.00174 Shapiro 2.00369 speed/c 0.99958
+R3light (1, 1, 1) 0.2 K 2.02702 Shapiro 2.04196 speed/c 0.99331
+R3light (1, 1, 1) 0.5 K 2.17855 Shapiro 2.28458 speed/c 0.95748
+R3light (1, 1, 1) 1.0 K 2.89735 Shapiro 3.73056 speed/c 0.8208
+R1body [(0.05, np.float64(0.9975), np.float64(0.9975)), (0.1, np.float64(0.99), np.float64(0.99)), (0.3, np.float64(0.9099), np.float64(0.91)), (0.5, np.float64(0.7498), np.float64(0.75)), (0.7, np.float64(0.5098), np.float64(0.51)), (0.9, np.float64(0.1899), np.float64(0.19)), (0.99, np.float64(0.0199), np.float64(0.0199))]
+R2body [(0.05, np.float64(1.0), 1.0), (0.1, np.float64(1.0), 1.0), (0.3, np.float64(1.0001), 1.0), (0.5, np.float64(1.0002), 1.0), (0.7, np.float64(1.0004), 1.0), (0.9, np.float64(1.0006), 1.0), (0.99, np.float64(1.0008), 1.0)]
+R3body [(0.05, np.float64(1.0025), np.float64(1.0025)), (0.1, np.float64(1.01), np.float64(1.01)), (0.3, np.float64(1.0902), np.float64(1.09)), (0.5, np.float64(1.2506), np.float64(1.25)), (0.7, np.float64(1.4913), np.float64(1.49)), (0.9, np.float64(1.8124), np.float64(1.81)), (0.99, np.float64(1.9831), np.float64(1.9801))]
+lattice body nu 0.1 [(0.05, 0.2418, np.float64(0.9378), np.float64(0.9384)), (0.2, 0.7053, np.float64(0.4956), np.float64(0.5008)), (0.5, 0.9267, np.float64(0.1321), np.float64(0.1408))]
+lattice body nu 0.3 [(0.05, 0.0805, np.float64(0.9629), np.float64(0.9635)), (0.2, 0.3071, np.float64(0.8695), np.float64(0.8783)), (0.5, 0.6246, np.float64(0.5551), np.float64(0.5915))]
+lattice body nu 0.5 [(0.05, 0.0457, np.float64(0.9128), np.float64(0.9133)), (0.2, 0.1798, np.float64(0.8768), np.float64(0.8857)), (0.5, 0.4125, np.float64(0.7129), np.float64(0.7595))]

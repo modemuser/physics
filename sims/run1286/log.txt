@@ -1,0 +1,113 @@
+
+== packet at rest at 600: crossings [542, 983, 2124, 2464], turn +171.0 at 760, squares 9.1e-15
+  r1_written_before_crossing_in: 369.77754214277786
+  r1_taken_while_inside: -226.24112918321762
+  r1_after_out_to_T: 815.8919762543937
+  r1_inside_places_while_inside: -238.24993686875513
+  r1_outside_places_while_inside: 12.008807685537498
+  r2_written_before_crossing_in: 344.6021229753482
+  r2_taken_while_inside: -65.68581095408655
+  T1_r1_at_cross_in_turn_cross_out_end: [369.724540749209, 254.8369429821519, 143.51735247106768, 959.4283892139542]
+  T1_r1_min_after_cross_in: 143.48552658063429
+  T1_r1_min_tick: 987
+  T1_r1_ever_below_nothing: False
+  T1_r2_min_after_cross_in: 278.518668332581
+  T1_r2_ever_below_nothing: False
+  mark_a_tick_r1_mean_before_in_and_while_inside: [0.6822463877173023, -0.5130184335220355]
+  entry_for_entry: {'K': 441, 'rel_mismatch_in_vs_minus_out_reversed': 0.5355584393420728, 'sum_in': -226.24112918321762, 'sum_out_last_K': 269.9050335873585, 'corr_in_with_minus_out': 0.17516101835699927}
+  T2_at_cross_in: {'tick': 500, 'min_place_count': -0.024729895140641174, 'place_of_min': 260.0, 'below_nothing_total': -1.865035386061966, 'inside_places_total': -1.864943906371679, 'outside_places_total': 369.93034647540674}
+  T2_at_turn: {'tick': 750, 'min_place_count': -3.400009382121023, 'place_of_min': 161.0, 'below_nothing_total': -116.48438769482156, 'inside_places_total': -116.48367281701974, 'outside_places_total': 379.545754621698}
+  T2_at_cross_out: {'tick': 950, 'min_place_count': -5.48029048062557, 'place_of_min': 156.0, 'below_nothing_total': -237.40146892987445, 'inside_places_total': -237.40146892987443, 'outside_places_total': 383.96775062128813}
+  T2_first_tick_some_place_below_nothing_sampled_50: 300
+  T2_first_below_place: 287.0
+  T2_middle_then: 503.4502506475859
+
+== packet at rest at 900: crossings [1220, 1801], turn +122.2 at 1509, squares 1.8e-14
+  r1_written_before_crossing_in: 889.8683362369125
+  r1_taken_while_inside: -290.69812893126607
+  r1_after_out_to_T: 865.8392498453613
+  r1_inside_places_while_inside: -300.04099475075543
+  r1_outside_places_while_inside: 9.342865819489372
+  r2_written_before_crossing_in: 816.3883169171913
+  r2_taken_while_inside: -46.543624468499644
+  T1_r1_at_cross_in_turn_cross_out_end: [889.8277520832438, 744.0119893672165, 599.1378926811356, 1465.0094571510072]
+  T1_r1_min_after_cross_in: 598.976718052794
+  T1_r1_min_tick: 1812
+  T1_r1_ever_below_nothing: False
+  T1_r2_min_after_cross_in: 769.6739849185767
+  T1_r2_ever_below_nothing: False
+  mark_a_tick_r1_mean_before_in_and_while_inside: [0.7294002756040266, -0.5003410136510603]
+  entry_for_entry: {'K': 581, 'rel_mismatch_in_vs_minus_out_reversed': 0.5741943727606605, 'sum_in': -290.69812893126607, 'sum_out_last_K': 288.4278522861223, 'corr_in_with_minus_out': 0.17983549903003096}
+  T2_at_cross_in: {'tick': 1200, 'min_place_count': -0.03537586302710274, 'place_of_min': 238.0, 'below_nothing_total': -3.891299057365454, 'inside_places_total': -3.8912801666383734, 'outside_places_total': 893.9697849882076}
+  T2_at_turn: {'tick': 1500, 'min_place_count': -5.252634070368871, 'place_of_min': 108.0, 'below_nothing_total': -148.29966698402396, 'inside_places_total': -148.29966698402393, 'outside_places_total': 899.7944172277902}
+  T2_at_cross_out: {'tick': 1800, 'min_place_count': -9.766296972568744, 'place_of_min': 105.0, 'below_nothing_total': -305.8417291600325, 'inside_places_total': -305.8417291600325, 'outside_places_total': 905.0119364656782}
+  T2_first_tick_some_place_below_nothing_sampled_50: 950
+  T2_first_below_place: 281.0
+  T2_middle_then: 543.944726005381
+
+== packet at rest at 450: crossings [257, 559, 1265, 1278], turn +227.5 at 401, squares 3.1e-15
+  r1_written_before_crossing_in: 158.59704194959454
+  r1_taken_while_inside: -134.0890991056479
+  r1_after_out_to_T: 572.6279706731953
+  r1_inside_places_while_inside: -157.00958784667625
+  r1_outside_places_while_inside: 22.920488741028375
+  r2_written_before_crossing_in: 153.962814700275
+  r2_taken_while_inside: -58.04764170715719
+  T1_r1_at_cross_in_turn_cross_out_end: [158.50104143521028, 87.87838595045551, 24.53082822934393, 597.1359135171399]
+  T1_r1_min_after_cross_in: 24.474196424866992
+  T1_r1_min_tick: 555
+  T1_r1_ever_below_nothing: False
+  T1_r2_min_after_cross_in: 94.46384377085684
+  T1_r2_ever_below_nothing: False
+  mark_a_tick_r1_mean_before_in_and_while_inside: [0.6171091126443368, -0.4440036394226752]
+  entry_for_entry: {'K': 257, 'rel_mismatch_in_vs_minus_out_reversed': 0.4438272252779815, 'sum_in': -128.9367805567822, 'sum_out_last_K': 158.5970419495945, 'corr_in_with_minus_out': 0.4947105846272399}
+  T2_at_cross_in: {'tick': 250, 'min_place_count': -0.1930642782850895, 'place_of_min': 245.0, 'below_nothing_total': -7.204463673150001, 'inside_places_total': -7.201128018195825, 'outside_places_total': 166.23260351226307}
+  T2_at_turn: {'tick': 400, 'min_place_count': -2.249419117928471, 'place_of_min': 214.0, 'below_nothing_total': -83.77120025191084, 'inside_places_total': -83.76759073781494, 'outside_places_total': 172.3314044422912}
+  T2_at_cross_out: {'tick': 550, 'min_place_count': -3.192033394186378, 'place_of_min': 207.0, 'below_nothing_total': -163.39263190178536, 'inside_places_total': -163.39263190178536, 'outside_places_total': 187.92747564296482}
+  T2_first_tick_some_place_below_nothing_sampled_50: 50
+  T2_first_below_place: 302.0
+  T2_middle_then: 442.9772553211284
+
+== reversal at n = 400 (middle +429.4, inside share 0.012)
+   middle_at_n 429.37674565141157
+   share_inside_at_n 0.01156812592234854
+   RT1_R_then_minus_thH_retrace_max_err 3.679086352669171e-16
+   RT1_written_per_place_reversed_max_err 7.112366251504909e-17
+   RT1_r1_marks_of_replay_sum -335.59973018265094
+   RT1_r1_marks_of_forward_sum 335.5997301826505
+   RT1_net_r1 -4.547473508864641e-13
+   RT3_C_then_H_retrace_max_err 3.679086352669171e-16
+   RT3_written_reversed_max_err 7.112366251504909e-17
+   RT3_r1_marks_of_replay_sum 335.59973018265094
+   RT2_R_then_H_distance_from_retrace_at_k_10_100_n [0.911017189018754, 0.9576674308509157, 1.4143286773298827]
+   RT2_first_k_distance_over_0.1 0
+
+== reversal at n = 800 (middle +176.4, inside share 0.984)
+   middle_at_n 176.43590429189504
+   share_inside_at_n 0.9839499586531287
+   RT1_R_then_minus_thH_retrace_max_err 5.191462518965411e-16
+   RT1_written_per_place_reversed_max_err 1.1275702593849246e-16
+   RT1_r1_marks_of_replay_sum -223.33011540001257
+   RT1_r1_marks_of_forward_sum 223.3301154000121
+   RT1_net_r1 -4.831690603168681e-13
+   RT3_C_then_H_retrace_max_err 5.191462518965411e-16
+   RT3_written_reversed_max_err 1.1275702593849246e-16
+   RT3_r1_marks_of_replay_sum 223.33011540001257
+   RT2_R_then_H_distance_from_retrace_at_k_10_100_n [1.325071409282041, 1.3380867880476017, 1.5551509997546669]
+   RT2_first_k_distance_over_0.1 0
+
+== reversal at n = 1400 (middle +566.2, inside share 0.001)
+   middle_at_n 566.2321655118432
+   share_inside_at_n 0.0005776625413861529
+   RT1_R_then_minus_thH_retrace_max_err 7.487899271890173e-16
+   RT1_written_per_place_reversed_max_err 2.914335439641036e-16
+   RT1_r1_marks_of_replay_sum -388.0823653642673
+   RT1_r1_marks_of_forward_sum 388.0823653642652
+   RT1_net_r1 -2.1032064978498966e-12
+   RT3_C_then_H_retrace_max_err 7.487899271890173e-16
+   RT3_written_reversed_max_err 2.914335439641036e-16
+   RT3_r1_marks_of_replay_sum 388.0823653642673
+   RT2_R_then_H_distance_from_retrace_at_k_10_100_n [1.3620305196906561, 1.2866091492517822, 1.559832319380996]
+   RT2_first_k_distance_over_0.1 0
+
+== RT2b {'middle_at_n': 176.45083662209493, 'share_inside_at_n': 0.9839021419609025, 'distance_from_retrace_at_k_10_100_200_400_800': [0.013218428114845587, 0.03331427310481209, 0.08637158308258089, 0.5788101075906628, 1.4142080977926146], 'share_of_retrace_outside_at_same_k': [0.011751041443155117, 0.008684376967058656, 0.18153446552098712, 0.988920427308236, 0.9999999999999996], 'first_k_distance_over_0.1': 210}

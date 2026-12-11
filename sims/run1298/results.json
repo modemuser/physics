@@ -1,0 +1,1538 @@
+{
+ "A_777": {
+  "n24_seed52": {
+   "base_beats_per_tick": 0.25555555555555565,
+   "rows(u,beats_rel,sqrt(1-u2),1-u)": [
+    [
+     0.0,
+     0.87,
+     1.0,
+     1.0
+    ],
+    [
+     0.083,
+     0.956,
+     0.997,
+     0.917
+    ],
+    [
+     0.167,
+     0.87,
+     0.986,
+     0.833
+    ],
+    [
+     0.25,
+     1.952,
+     0.968,
+     0.75
+    ],
+    [
+     0.333,
+     1.043,
+     0.943,
+     0.667
+    ],
+    [
+     0.417,
+     0.978,
+     0.909,
+     0.583
+    ],
+    [
+     0.5,
+     1.955,
+     0.866,
+     0.5
+    ],
+    [
+     0.583,
+     0.978,
+     0.812,
+     0.417
+    ],
+    [
+     0.667,
+     0.652,
+     0.745,
+     0.333
+    ],
+    [
+     0.75,
+     0.977,
+     0.661,
+     0.25
+    ],
+    [
+     0.833,
+     0.651,
+     0.553,
+     0.167
+    ],
+    [
+     0.917,
+     0.326,
+     0.4,
+     0.083
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "max_miss_vs_root": 1.0887753208532418,
+   "max_miss_vs_1-u": 1.4548007246376804
+  },
+  "n24_seed7": {
+   "base_beats_per_tick": 0.2888888888888889,
+   "rows(u,beats_rel,sqrt(1-u2),1-u)": [
+    [
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     0.083,
+     0.961,
+     0.997,
+     0.917
+    ],
+    [
+     0.167,
+     0.807,
+     0.986,
+     0.833
+    ],
+    [
+     0.25,
+     1.726,
+     0.968,
+     0.75
+    ],
+    [
+     0.333,
+     0.942,
+     0.943,
+     0.667
+    ],
+    [
+     0.417,
+     0.866,
+     0.909,
+     0.583
+    ],
+    [
+     0.5,
+     1.728,
+     0.866,
+     0.5
+    ],
+    [
+     0.583,
+     0.865,
+     0.812,
+     0.417
+    ],
+    [
+     0.667,
+     0.577,
+     0.745,
+     0.333
+    ],
+    [
+     0.75,
+     0.864,
+     0.661,
+     0.25
+    ],
+    [
+     0.833,
+     0.576,
+     0.553,
+     0.167
+    ],
+    [
+     0.917,
+     0.288,
+     0.4,
+     0.083
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "max_miss_vs_root": 0.8624201090360739,
+   "max_miss_vs_1-u": 1.2284455128205125
+  },
+  "n12_seed52": {
+   "base_beats_per_tick": 0.25555555555555565,
+   "rows(u,beats_rel,sqrt(1-u2),1-u)": [
+    [
+     0.0,
+     0.87,
+     1.0,
+     1.0
+    ],
+    [
+     0.083,
+     0.87,
+     0.997,
+     0.917
+    ],
+    [
+     0.167,
+     0.87,
+     0.986,
+     0.833
+    ],
+    [
+     0.25,
+     1.951,
+     0.968,
+     0.75
+    ],
+    [
+     0.333,
+     1.087,
+     0.943,
+     0.667
+    ],
+    [
+     0.417,
+     0.979,
+     0.909,
+     0.583
+    ],
+    [
+     0.5,
+     1.954,
+     0.866,
+     0.5
+    ],
+    [
+     0.583,
+     0.978,
+     0.812,
+     0.417
+    ],
+    [
+     0.667,
+     0.652,
+     0.745,
+     0.333
+    ],
+    [
+     0.75,
+     0.977,
+     0.661,
+     0.25
+    ],
+    [
+     0.833,
+     0.651,
+     0.553,
+     0.167
+    ],
+    [
+     0.917,
+     0.326,
+     0.4,
+     0.083
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "max_miss_vs_root": 1.0882318425923727,
+   "max_miss_vs_1-u": 1.4542572463768113
+  }
+ },
+ "B_even_walker": [
+  {
+   "r": 0.05,
+   "N": 6,
+   "rule": "Doppler rL=rk,rR=r/k",
+   "k_or_f": 1.5,
+   "v_meas": 0.3845,
+   "v_formula": 0.3846,
+   "rel": 0.923,
+   "rel_formula": 0.9231,
+   "sqrt(1-v2)": 0.9231,
+   "1-v2": 0.8521,
+   "rel/sqrt(1-v2)": 0.9999,
+   "sqrt(rL rR)/r": 1.0
+  },
+  {
+   "r": 0.05,
+   "N": 6,
+   "rule": "Doppler rL=rk,rR=r/k",
+   "k_or_f": 2,
+   "v_meas": 0.6,
+   "v_formula": 0.6,
+   "rel": 0.8,
+   "rel_formula": 0.8,
+   "sqrt(1-v2)": 0.8,
+   "1-v2": 0.64,
+   "rel/sqrt(1-v2)": 1.0,
+   "sqrt(rL rR)/r": 1.0
+  },
+  {
+   "r": 0.05,
+   "N": 6,
+   "rule": "Doppler rL=rk,rR=r/k",
+   "k_or_f": 3,
+   "v_meas": 0.8,
+   "v_formula": 0.8,
+   "rel": 0.6,
+   "rel_formula": 0.6,
+   "sqrt(1-v2)": 0.6,
+   "1-v2": 0.36,
+   "rel/sqrt(1-v2)": 1.0,
+   "sqrt(rL rR)/r": 1.0
+  },
+  {
+   "r": 0.05,
+   "N": 6,
+   "rule": "Doppler rL=rk,rR=r/k",
+   "k_or_f": 4,
+   "v_meas": 0.8823,
+   "v_formula": 0.8824,
+   "rel": 0.4706,
+   "rel_formula": 0.4706,
+   "sqrt(1-v2)": 0.4707,
+   "1-v2": 0.2215,
+   "rel/sqrt(1-v2)": 0.9998,
+   "sqrt(rL rR)/r": 1.0
+  },
+  {
+   "r": 0.05,
+   "N": 6,
+   "rule": "Galilean rL=r(1+f),rR=r(1-f)",
+   "k_or_f": 0.25,
+   "v_meas": 0.2499,
+   "v_formula": 0.25,
+   "rel": 0.9374,
+   "rel_formula": 0.9375,
+   "sqrt(1-v2)": 0.9683,
+   "1-v2": 0.9375,
+   "rel/sqrt(1-v2)": 0.9681,
+   "sqrt(rL rR)/r": 0.9682
+  },
+  {
+   "r": 0.05,
+   "N": 6,
+   "rule": "Galilean rL=r(1+f),rR=r(1-f)",
+   "k_or_f": 0.5,
+   "v_meas": 0.5,
+   "v_formula": 0.5,
+   "rel": 0.75,
+   "rel_formula": 0.75,
+   "sqrt(1-v2)": 0.866,
+   "1-v2": 0.75,
+   "rel/sqrt(1-v2)": 0.866,
+   "sqrt(rL rR)/r": 0.866
+  },
+  {
+   "r": 0.05,
+   "N": 6,
+   "rule": "Galilean rL=r(1+f),rR=r(1-f)",
+   "k_or_f": 0.75,
+   "v_meas": 0.7499,
+   "v_formula": 0.75,
+   "rel": 0.4374,
+   "rel_formula": 0.4375,
+   "sqrt(1-v2)": 0.6615,
+   "1-v2": 0.4376,
+   "rel/sqrt(1-v2)": 0.6612,
+   "sqrt(rL rR)/r": 0.6614
+  },
+  {
+   "r": 0.05,
+   "N": 6,
+   "rule": "wrong product rL=rk,rR=r/k^2",
+   "k_or_f": 1.5,
+   "v_meas": 0.5427,
+   "v_formula": 0.5429,
+   "rel": 0.6858,
+   "rel_formula": 0.6857,
+   "sqrt(1-v2)": 0.8399,
+   "1-v2": 0.7055,
+   "rel/sqrt(1-v2)": 0.8165,
+   "sqrt(rL rR)/r": 0.8165
+  },
+  {
+   "r": 0.05,
+   "N": 6,
+   "rule": "wrong product rL=rk,rR=r/k^2",
+   "k_or_f": 2,
+   "v_meas": 0.7776,
+   "v_formula": 0.7778,
+   "rel": 0.4446,
+   "rel_formula": 0.4444,
+   "sqrt(1-v2)": 0.6288,
+   "1-v2": 0.3953,
+   "rel/sqrt(1-v2)": 0.7071,
+   "sqrt(rL rR)/r": 0.7071
+  },
+  {
+   "r": 0.05,
+   "N": 6,
+   "rule": "wrong product rL=rk,rR=r/k^2",
+   "k_or_f": 3,
+   "v_meas": 0.9285,
+   "v_formula": 0.9286,
+   "rel": 0.2142,
+   "rel_formula": 0.2143,
+   "sqrt(1-v2)": 0.3712,
+   "1-v2": 0.1378,
+   "rel/sqrt(1-v2)": 0.577,
+   "sqrt(rL rR)/r": 0.5774
+  },
+  {
+   "r": 0.02,
+   "N": 6,
+   "rule": "Doppler rL=rk,rR=r/k",
+   "k_or_f": 1.5,
+   "v_meas": 0.3845,
+   "v_formula": 0.3846,
+   "rel": 0.923,
+   "rel_formula": 0.9231,
+   "sqrt(1-v2)": 0.9231,
+   "1-v2": 0.8522,
+   "rel/sqrt(1-v2)": 0.9999,
+   "sqrt(rL rR)/r": 1.0
+  },
+  {
+   "r": 0.02,
+   "N": 6,
+   "rule": "Doppler rL=rk,rR=r/k",
+   "k_or_f": 2,
+   "v_meas": 0.6,
+   "v_formula": 0.6,
+   "rel": 0.8,
+   "rel_formula": 0.8,
+   "sqrt(1-v2)": 0.8,
+   "1-v2": 0.64,
+   "rel/sqrt(1-v2)": 1.0,
+   "sqrt(rL rR)/r": 1.0
+  },
+  {
+   "r": 0.02,
+   "N": 6,
+   "rule": "Doppler rL=rk,rR=r/k",
+   "k_or_f": 3,
+   "v_meas": 0.8,
+   "v_formula": 0.8,
+   "rel": 0.6,
+   "rel_formula": 0.6,
+   "sqrt(1-v2)": 0.6,
+   "1-v2": 0.36,
+   "rel/sqrt(1-v2)": 1.0,
+   "sqrt(rL rR)/r": 1.0
+  },
+  {
+   "r": 0.02,
+   "N": 6,
+   "rule": "Doppler rL=rk,rR=r/k",
+   "k_or_f": 4,
+   "v_meas": 0.8822,
+   "v_formula": 0.8824,
+   "rel": 0.4705,
+   "rel_formula": 0.4706,
+   "sqrt(1-v2)": 0.4708,
+   "1-v2": 0.2216,
+   "rel/sqrt(1-v2)": 0.9994,
+   "sqrt(rL rR)/r": 1.0
+  },
+  {
+   "r": 0.02,
+   "N": 6,
+   "rule": "Galilean rL=r(1+f),rR=r(1-f)",
+   "k_or_f": 0.25,
+   "v_meas": 0.2496,
+   "v_formula": 0.25,
+   "rel": 0.9375,
+   "rel_formula": 0.9375,
+   "sqrt(1-v2)": 0.9683,
+   "1-v2": 0.9377,
+   "rel/sqrt(1-v2)": 0.9681,
+   "sqrt(rL rR)/r": 0.9682
+  },
+  {
+   "r": 0.02,
+   "N": 6,
+   "rule": "Galilean rL=r(1+f),rR=r(1-f)",
+   "k_or_f": 0.5,
+   "v_meas": 0.5,
+   "v_formula": 0.5,
+   "rel": 0.75,
+   "rel_formula": 0.75,
+   "sqrt(1-v2)": 0.866,
+   "1-v2": 0.75,
+   "rel/sqrt(1-v2)": 0.866,
+   "sqrt(rL rR)/r": 0.866
+  },
+  {
+   "r": 0.02,
+   "N": 6,
+   "rule": "Galilean rL=r(1+f),rR=r(1-f)",
+   "k_or_f": 0.75,
+   "v_meas": 0.7497,
+   "v_formula": 0.75,
+   "rel": 0.4375,
+   "rel_formula": 0.4375,
+   "sqrt(1-v2)": 0.6618,
+   "1-v2": 0.4379,
+   "rel/sqrt(1-v2)": 0.6611,
+   "sqrt(rL rR)/r": 0.6614
+  },
+  {
+   "r": 0.02,
+   "N": 6,
+   "rule": "wrong product rL=rk,rR=r/k^2",
+   "k_or_f": 1.5,
+   "v_meas": 0.5427,
+   "v_formula": 0.5429,
+   "rel": 0.6855,
+   "rel_formula": 0.6857,
+   "sqrt(1-v2)": 0.8399,
+   "1-v2": 0.7055,
+   "rel/sqrt(1-v2)": 0.8161,
+   "sqrt(rL rR)/r": 0.8165
+  },
+  {
+   "r": 0.02,
+   "N": 6,
+   "rule": "wrong product rL=rk,rR=r/k^2",
+   "k_or_f": 2,
+   "v_meas": 0.7775,
+   "v_formula": 0.7778,
+   "rel": 0.4445,
+   "rel_formula": 0.4444,
+   "sqrt(1-v2)": 0.6289,
+   "1-v2": 0.3955,
+   "rel/sqrt(1-v2)": 0.7068,
+   "sqrt(rL rR)/r": 0.7071
+  },
+  {
+   "r": 0.02,
+   "N": 6,
+   "rule": "wrong product rL=rk,rR=r/k^2",
+   "k_or_f": 3,
+   "v_meas": 0.9283,
+   "v_formula": 0.9286,
+   "rel": 0.2145,
+   "rel_formula": 0.2143,
+   "sqrt(1-v2)": 0.3717,
+   "1-v2": 0.1382,
+   "rel/sqrt(1-v2)": 0.577,
+   "sqrt(rL rR)/r": 0.5774
+  },
+  {
+   "r": 0.1,
+   "N": 3,
+   "rule": "Doppler rL=rk,rR=r/k",
+   "k_or_f": 1.5,
+   "v_meas": 0.3846,
+   "v_formula": 0.3846,
+   "rel": 0.9231,
+   "rel_formula": 0.9231,
+   "sqrt(1-v2)": 0.9231,
+   "1-v2": 0.8521,
+   "rel/sqrt(1-v2)": 1.0,
+   "sqrt(rL rR)/r": 1.0
+  },
+  {
+   "r": 0.1,
+   "N": 3,
+   "rule": "Doppler rL=rk,rR=r/k",
+   "k_or_f": 2,
+   "v_meas": 0.6,
+   "v_formula": 0.6,
+   "rel": 0.8,
+   "rel_formula": 0.8,
+   "sqrt(1-v2)": 0.8,
+   "1-v2": 0.64,
+   "rel/sqrt(1-v2)": 1.0,
+   "sqrt(rL rR)/r": 1.0
+  },
+  {
+   "r": 0.1,
+   "N": 3,
+   "rule": "Doppler rL=rk,rR=r/k",
+   "k_or_f": 3,
+   "v_meas": 0.8,
+   "v_formula": 0.8,
+   "rel": 0.6,
+   "rel_formula": 0.6,
+   "sqrt(1-v2)": 0.6,
+   "1-v2": 0.36,
+   "rel/sqrt(1-v2)": 1.0,
+   "sqrt(rL rR)/r": 1.0
+  },
+  {
+   "r": 0.1,
+   "N": 3,
+   "rule": "Doppler rL=rk,rR=r/k",
+   "k_or_f": 4,
+   "v_meas": 0.8823,
+   "v_formula": 0.8824,
+   "rel": 0.4706,
+   "rel_formula": 0.4706,
+   "sqrt(1-v2)": 0.4706,
+   "1-v2": 0.2215,
+   "rel/sqrt(1-v2)": 0.9999,
+   "sqrt(rL rR)/r": 1.0
+  },
+  {
+   "r": 0.1,
+   "N": 3,
+   "rule": "Galilean rL=r(1+f),rR=r(1-f)",
+   "k_or_f": 0.25,
+   "v_meas": 0.25,
+   "v_formula": 0.25,
+   "rel": 0.9375,
+   "rel_formula": 0.9375,
+   "sqrt(1-v2)": 0.9682,
+   "1-v2": 0.9375,
+   "rel/sqrt(1-v2)": 0.9682,
+   "sqrt(rL rR)/r": 0.9682
+  },
+  {
+   "r": 0.1,
+   "N": 3,
+   "rule": "Galilean rL=r(1+f),rR=r(1-f)",
+   "k_or_f": 0.5,
+   "v_meas": 0.5,
+   "v_formula": 0.5,
+   "rel": 0.75,
+   "rel_formula": 0.75,
+   "sqrt(1-v2)": 0.866,
+   "1-v2": 0.75,
+   "rel/sqrt(1-v2)": 0.866,
+   "sqrt(rL rR)/r": 0.866
+  },
+  {
+   "r": 0.1,
+   "N": 3,
+   "rule": "Galilean rL=r(1+f),rR=r(1-f)",
+   "k_or_f": 0.75,
+   "v_meas": 0.75,
+   "v_formula": 0.75,
+   "rel": 0.4375,
+   "rel_formula": 0.4375,
+   "sqrt(1-v2)": 0.6614,
+   "1-v2": 0.4375,
+   "rel/sqrt(1-v2)": 0.6614,
+   "sqrt(rL rR)/r": 0.6614
+  },
+  {
+   "r": 0.1,
+   "N": 3,
+   "rule": "wrong product rL=rk,rR=r/k^2",
+   "k_or_f": 1.5,
+   "v_meas": 0.5428,
+   "v_formula": 0.5429,
+   "rel": 0.6857,
+   "rel_formula": 0.6857,
+   "sqrt(1-v2)": 0.8398,
+   "1-v2": 0.7053,
+   "rel/sqrt(1-v2)": 0.8165,
+   "sqrt(rL rR)/r": 0.8165
+  },
+  {
+   "r": 0.1,
+   "N": 3,
+   "rule": "wrong product rL=rk,rR=r/k^2",
+   "k_or_f": 2,
+   "v_meas": 0.7777,
+   "v_formula": 0.7778,
+   "rel": 0.4445,
+   "rel_formula": 0.4444,
+   "sqrt(1-v2)": 0.6286,
+   "1-v2": 0.3951,
+   "rel/sqrt(1-v2)": 0.7071,
+   "sqrt(rL rR)/r": 0.7071
+  },
+  {
+   "r": 0.1,
+   "N": 3,
+   "rule": "wrong product rL=rk,rR=r/k^2",
+   "k_or_f": 3,
+   "v_meas": 0.9286,
+   "v_formula": 0.9286,
+   "rel": 0.2142,
+   "rel_formula": 0.2143,
+   "sqrt(1-v2)": 0.3712,
+   "1-v2": 0.1378,
+   "rel/sqrt(1-v2)": 0.5772,
+   "sqrt(rL rR)/r": 0.5774
+  },
+  {
+   "r": 0.05,
+   "N": 12,
+   "rule": "Doppler rL=rk,rR=r/k",
+   "k_or_f": 1.5,
+   "v_meas": 0.3845,
+   "v_formula": 0.3846,
+   "rel": 0.9228,
+   "rel_formula": 0.9231,
+   "sqrt(1-v2)": 0.9231,
+   "1-v2": 0.8521,
+   "rel/sqrt(1-v2)": 0.9997,
+   "sqrt(rL rR)/r": 1.0
+  },
+  {
+   "r": 0.05,
+   "N": 12,
+   "rule": "Doppler rL=rk,rR=r/k",
+   "k_or_f": 2,
+   "v_meas": 0.6,
+   "v_formula": 0.6,
+   "rel": 0.8,
+   "rel_formula": 0.8,
+   "sqrt(1-v2)": 0.8,
+   "1-v2": 0.64,
+   "rel/sqrt(1-v2)": 1.0,
+   "sqrt(rL rR)/r": 1.0
+  },
+  {
+   "r": 0.05,
+   "N": 12,
+   "rule": "Doppler rL=rk,rR=r/k",
+   "k_or_f": 3,
+   "v_meas": 0.8,
+   "v_formula": 0.8,
+   "rel": 0.6,
+   "rel_formula": 0.6,
+   "sqrt(1-v2)": 0.6,
+   "1-v2": 0.36,
+   "rel/sqrt(1-v2)": 1.0,
+   "sqrt(rL rR)/r": 1.0
+  },
+  {
+   "r": 0.05,
+   "N": 12,
+   "rule": "Doppler rL=rk,rR=r/k",
+   "k_or_f": 4,
+   "v_meas": 0.8822,
+   "v_formula": 0.8824,
+   "rel": 0.4708,
+   "rel_formula": 0.4706,
+   "sqrt(1-v2)": 0.4709,
+   "1-v2": 0.2217,
+   "rel/sqrt(1-v2)": 0.9998,
+   "sqrt(rL rR)/r": 1.0
+  },
+  {
+   "r": 0.05,
+   "N": 12,
+   "rule": "Galilean rL=r(1+f),rR=r(1-f)",
+   "k_or_f": 0.25,
+   "v_meas": 0.2499,
+   "v_formula": 0.25,
+   "rel": 0.9372,
+   "rel_formula": 0.9375,
+   "sqrt(1-v2)": 0.9683,
+   "1-v2": 0.9375,
+   "rel/sqrt(1-v2)": 0.9679,
+   "sqrt(rL rR)/r": 0.9682
+  },
+  {
+   "r": 0.05,
+   "N": 12,
+   "rule": "Galilean rL=r(1+f),rR=r(1-f)",
+   "k_or_f": 0.5,
+   "v_meas": 0.4997,
+   "v_formula": 0.5,
+   "rel": 0.75,
+   "rel_formula": 0.75,
+   "sqrt(1-v2)": 0.8662,
+   "1-v2": 0.7503,
+   "rel/sqrt(1-v2)": 0.8659,
+   "sqrt(rL rR)/r": 0.866
+  },
+  {
+   "r": 0.05,
+   "N": 12,
+   "rule": "Galilean rL=r(1+f),rR=r(1-f)",
+   "k_or_f": 0.75,
+   "v_meas": 0.7499,
+   "v_formula": 0.75,
+   "rel": 0.4372,
+   "rel_formula": 0.4375,
+   "sqrt(1-v2)": 0.6615,
+   "1-v2": 0.4376,
+   "rel/sqrt(1-v2)": 0.6609,
+   "sqrt(rL rR)/r": 0.6614
+  },
+  {
+   "r": 0.05,
+   "N": 12,
+   "rule": "wrong product rL=rk,rR=r/k^2",
+   "k_or_f": 1.5,
+   "v_meas": 0.5426,
+   "v_formula": 0.5429,
+   "rel": 0.6856,
+   "rel_formula": 0.6857,
+   "sqrt(1-v2)": 0.84,
+   "1-v2": 0.7056,
+   "rel/sqrt(1-v2)": 0.8162,
+   "sqrt(rL rR)/r": 0.8165
+  },
+  {
+   "r": 0.05,
+   "N": 12,
+   "rule": "wrong product rL=rk,rR=r/k^2",
+   "k_or_f": 2,
+   "v_meas": 0.7776,
+   "v_formula": 0.7778,
+   "rel": 0.4444,
+   "rel_formula": 0.4444,
+   "sqrt(1-v2)": 0.6288,
+   "1-v2": 0.3953,
+   "rel/sqrt(1-v2)": 0.7068,
+   "sqrt(rL rR)/r": 0.7071
+  },
+  {
+   "r": 0.05,
+   "N": 12,
+   "rule": "wrong product rL=rk,rR=r/k^2",
+   "k_or_f": 3,
+   "v_meas": 0.9285,
+   "v_formula": 0.9286,
+   "rel": 0.214,
+   "rel_formula": 0.2143,
+   "sqrt(1-v2)": 0.3712,
+   "1-v2": 0.1378,
+   "rel/sqrt(1-v2)": 0.5764,
+   "sqrt(rL rR)/r": 0.5774
+  }
+ ],
+ "C_random_walker": [
+  {
+   "label": "781 as in notebook",
+   "r": 0.05,
+   "N": 6,
+   "T": 300000,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "k": 1.25,
+   "v": 0.2162,
+   "rel": 0.9786,
+   "sqrt(1-v2)": 0.9764,
+   "diff": 0.0023,
+   "single-seed max |diff|": 0.0086
+  },
+  {
+   "label": "781 as in notebook",
+   "r": 0.05,
+   "N": 6,
+   "T": 300000,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "k": 1.5,
+   "v": 0.3809,
+   "rel": 0.9274,
+   "sqrt(1-v2)": 0.9246,
+   "diff": 0.0028,
+   "single-seed max |diff|": 0.0104
+  },
+  {
+   "label": "781 as in notebook",
+   "r": 0.05,
+   "N": 6,
+   "T": 300000,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "k": 2,
+   "v": 0.5995,
+   "rel": 0.803,
+   "sqrt(1-v2)": 0.8004,
+   "diff": 0.0026,
+   "single-seed max |diff|": 0.0071
+  },
+  {
+   "label": "781 as in notebook",
+   "r": 0.05,
+   "N": 6,
+   "T": 300000,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "k": 2.5,
+   "v": 0.7242,
+   "rel": 0.6931,
+   "sqrt(1-v2)": 0.6896,
+   "diff": 0.0035,
+   "single-seed max |diff|": 0.0067
+  },
+  {
+   "label": "781 as in notebook",
+   "r": 0.05,
+   "N": 6,
+   "T": 300000,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "k": 3,
+   "v": 0.8001,
+   "rel": 0.6013,
+   "sqrt(1-v2)": 0.5999,
+   "diff": 0.0014,
+   "single-seed max |diff|": 0.0042
+  },
+  {
+   "label": "781 as in notebook",
+   "r": 0.05,
+   "N": 6,
+   "T": 300000,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "k": 4,
+   "v": 0.8807,
+   "rel": 0.4722,
+   "sqrt(1-v2)": 0.4736,
+   "diff": -0.0014,
+   "single-seed max |diff|": 0.0043
+  },
+  {
+   "label": "other seeds 4..11",
+   "r": 0.05,
+   "N": 6,
+   "T": 300000,
+   "seeds": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "k": 2,
+   "v": 0.597,
+   "rel": 0.7997,
+   "sqrt(1-v2)": 0.8022,
+   "diff": -0.0026,
+   "single-seed max |diff|": 0.0092
+  },
+  {
+   "label": "other seeds 4..11",
+   "r": 0.05,
+   "N": 6,
+   "T": 300000,
+   "seeds": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "k": 4,
+   "v": 0.8809,
+   "rel": 0.4718,
+   "sqrt(1-v2)": 0.4733,
+   "diff": -0.0016,
+   "single-seed max |diff|": 0.0075
+  },
+  {
+   "label": "r=0.02",
+   "r": 0.02,
+   "N": 6,
+   "T": 300000,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "k": 2,
+   "v": 0.5988,
+   "rel": 0.7997,
+   "sqrt(1-v2)": 0.8009,
+   "diff": -0.0012,
+   "single-seed max |diff|": 0.0104
+  },
+  {
+   "label": "r=0.02",
+   "r": 0.02,
+   "N": 6,
+   "T": 300000,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "k": 4,
+   "v": 0.8846,
+   "rel": 0.4702,
+   "sqrt(1-v2)": 0.4663,
+   "diff": 0.0039,
+   "single-seed max |diff|": 0.0099
+  },
+  {
+   "label": "r=0.2",
+   "r": 0.2,
+   "N": 6,
+   "T": 300000,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "k": 2,
+   "v": 0.5919,
+   "rel": 0.8029,
+   "sqrt(1-v2)": 0.806,
+   "diff": -0.0031,
+   "single-seed max |diff|": 0.0044
+  },
+  {
+   "label": "r=0.2",
+   "r": 0.2,
+   "N": 6,
+   "T": 300000,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "k": 4,
+   "v": 0.876,
+   "rel": 0.4748,
+   "sqrt(1-v2)": 0.4822,
+   "diff": -0.0074,
+   "single-seed max |diff|": 0.0092
+  },
+  {
+   "label": "N=2",
+   "r": 0.05,
+   "N": 2,
+   "T": 300000,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "k": 2,
+   "v": 0.5954,
+   "rel": 0.8038,
+   "sqrt(1-v2)": 0.8034,
+   "diff": 0.0004,
+   "single-seed max |diff|": 0.0041
+  },
+  {
+   "label": "N=2",
+   "r": 0.05,
+   "N": 2,
+   "T": 300000,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "k": 4,
+   "v": 0.8774,
+   "rel": 0.4742,
+   "sqrt(1-v2)": 0.4797,
+   "diff": -0.0055,
+   "single-seed max |diff|": 0.0083
+  },
+  {
+   "label": "N=24",
+   "r": 0.05,
+   "N": 24,
+   "T": 300000,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "k": 2,
+   "v": 0.6006,
+   "rel": 0.8024,
+   "sqrt(1-v2)": 0.7995,
+   "diff": 0.0029,
+   "single-seed max |diff|": 0.0076
+  },
+  {
+   "label": "N=24",
+   "r": 0.05,
+   "N": 24,
+   "T": 300000,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "k": 4,
+   "v": 0.8818,
+   "rel": 0.4716,
+   "sqrt(1-v2)": 0.4716,
+   "diff": 0.0,
+   "single-seed max |diff|": 0.0026
+  }
+ ],
+ "D_fall": [
+  {
+   "flow power p": 0.5,
+   "sign": 1,
+   "seed": 8,
+   "ticks run": 12000,
+   "end x": 7174.4,
+   "rows (t, walkers' mean x, own flow integrated, Newton from rest at x0)": [
+    [
+     0,
+     3999.0,
+     4000.0,
+     4000.0
+    ],
+    [
+     1157,
+     4341.0,
+     3625.2,
+     3625.2
+    ],
+    [
+     2315,
+     4679.1,
+     3229.6,
+     3229.5
+    ],
+    [
+     3473,
+     5029.5,
+     2808.0,
+     2807.9
+    ],
+    [
+     4631,
+     5331.9,
+     2351.9,
+     2351.8
+    ],
+    [
+     5789,
+     5659.1,
+     1846.1,
+     1846.0
+    ],
+    [
+     6947,
+     5951.7,
+     1257.3,
+     1257.1
+    ],
+    [
+     8105,
+     6233.9,
+     459.5,
+     459.0
+    ]
+   ],
+   "max rel gap to OWN flow": 12.5679,
+   "max rel gap to OWN flow while own x > 10M": 1.781,
+   "max rel gap to Newton's law": 12.5828
+  },
+  {
+   "flow power p": 0.5,
+   "sign": -1,
+   "seed": 8,
+   "ticks run": 8011,
+   "end x": 459.6,
+   "rows (t, walkers' mean x, own flow integrated, Newton from rest at x0)": [
+    [
+     0,
+     3999.0,
+     4000.0,
+     4000.0
+    ],
+    [
+     1144,
+     3591.7,
+     3629.5,
+     3629.5
+    ],
+    [
+     2288,
+     3212.3,
+     3239.1,
+     3239.0
+    ],
+    [
+     3432,
+     2777.1,
+     2823.4,
+     2823.4
+    ],
+    [
+     4577,
+     2356.9,
+     2374.1,
+     2374.0
+    ],
+    [
+     5721,
+     1847.7,
+     1877.6,
+     1877.5
+    ],
+    [
+     6865,
+     1266.7,
+     1303.1,
+     1303.0
+    ],
+    [
+     8010,
+     459.6,
+     544.3,
+     543.8
+    ]
+   ],
+   "max rel gap to OWN flow": 0.1555,
+   "max rel gap to OWN flow while own x > 10M": 0.0193,
+   "max rel gap to Newton's law": 0.1549
+  },
+  {
+   "flow power p": 0.5,
+   "sign": -1,
+   "seed": 9,
+   "ticks run": 7861,
+   "end x": 459.8,
+   "rows (t, walkers' mean x, own flow integrated, Newton from rest at x0)": [
+    [
+     0,
+     3999.0,
+     4000.0,
+     4000.0
+    ],
+    [
+     1122,
+     3597.9,
+     3636.8,
+     3636.8
+    ],
+    [
+     2245,
+     3201.1,
+     3254.2,
+     3254.1
+    ],
+    [
+     3368,
+     2773.1,
+     2847.5,
+     2847.4
+    ],
+    [
+     4491,
+     2328.3,
+     2409.3,
+     2409.2
+    ],
+    [
+     5614,
+     1830.7,
+     1926.7,
+     1926.6
+    ],
+    [
+     6737,
+     1247.0,
+     1373.1,
+     1372.9
+    ],
+    [
+     7860,
+     459.8,
+     666.2,
+     665.9
+    ]
+   ],
+   "max rel gap to OWN flow": 0.3099,
+   "max rel gap to OWN flow while own x > 10M": 0.0458,
+   "max rel gap to Newton's law": 0.3095
+  },
+  {
+   "flow power p": 0.5,
+   "sign": -1,
+   "seed": 10,
+   "ticks run": 7852,
+   "end x": 459.5,
+   "rows (t, walkers' mean x, own flow integrated, Newton from rest at x0)": [
+    [
+     0,
+     3999.0,
+     4000.0,
+     4000.0
+    ],
+    [
+     1121,
+     3601.3,
+     3637.2,
+     3637.2
+    ],
+    [
+     2243,
+     3197.3,
+     3254.9,
+     3254.8
+    ],
+    [
+     3364,
+     2789.4,
+     2849.0,
+     2848.9
+    ],
+    [
+     4486,
+     2331.4,
+     2411.3,
+     2411.2
+    ],
+    [
+     5607,
+     1837.4,
+     1929.8,
+     1929.8
+    ],
+    [
+     6729,
+     1253.1,
+     1377.4,
+     1377.3
+    ],
+    [
+     7851,
+     459.5,
+     673.2,
+     672.8
+    ]
+   ],
+   "max rel gap to OWN flow": 0.3174,
+   "max rel gap to OWN flow while own x > 10M": 0.0514,
+   "max rel gap to Newton's law": 0.317
+  },
+  {
+   "flow power p": 0.75,
+   "sign": -1,
+   "seed": 8,
+   "ticks run": 12000,
+   "end x": 661.9,
+   "rows (t, walkers' mean x, own flow integrated, Newton from rest at x0)": [
+    [
+     0,
+     3999.0,
+     4000.0,
+     4000.0
+    ],
+    [
+     1714,
+     3642.0,
+     3685.9,
+     3437.7
+    ],
+    [
+     3428,
+     3307.3,
+     3350.3,
+     2824.9
+    ],
+    [
+     5142,
+     2965.3,
+     2987.3,
+     2136.0
+    ],
+    [
+     6856,
+     2580.7,
+     2587.6,
+     1307.9
+    ],
+    [
+     8570,
+     2122.6,
+     2134.9,
+     null
+    ],
+    [
+     10284,
+     1565.0,
+     1594.3,
+     null
+    ],
+    [
+     11999,
+     661.9,
+     850.1,
+     null
+    ]
+   ],
+   "max rel gap to OWN flow": 0.2214,
+   "max rel gap to OWN flow while own x > 10M": 0.0151,
+   "max rel gap to Newton's law": 272.2144
+  },
+  {
+   "flow power p": 0.25,
+   "sign": -1,
+   "seed": 8,
+   "ticks run": 5218,
+   "end x": 460.0,
+   "rows (t, walkers' mean x, own flow integrated, Newton from rest at x0)": [
+    [
+     0,
+     3999.0,
+     4000.0,
+     4000.0
+    ],
+    [
+     745,
+     3549.1,
+     3575.3,
+     3760.8
+    ],
+    [
+     1490,
+     3102.7,
+     3137.5,
+     3513.7
+    ],
+    [
+     2235,
+     2635.8,
+     2683.8,
+     3257.6
+    ],
+    [
+     2981,
+     2156.4,
+     2209.3,
+     2990.7
+    ],
+    [
+     3726,
+     1640.7,
+     1708.3,
+     2711.6
+    ],
+    [
+     4471,
+     1098.6,
+     1166.6,
+     2417.3
+    ],
+    [
+     5217,
+     460.0,
+     547.5,
+     2103.5
+    ]
+   ],
+   "max rel gap to OWN flow": 0.1599,
+   "max rel gap to OWN flow while own x > 10M": 0.0293,
+   "max rel gap to Newton's law": 0.7813
+  }
+ ],
+ "E_783": {
+  "truth tables: output value -> number of input tuples": {
+   "1": {
+    "1": 1,
+    "0": 1
+   },
+   "2": {
+    "1": 1,
+    "0": 3
+   },
+   "3": {
+    "1": 1,
+    "0": 7
+   },
+   "4": {
+    "1": 1,
+    "0": 15
+   }
+  },
+  "pieces": {
+   "colour triangle alone": {
+    "nodes": 3,
+    "image size of the one-tick map on all 2^n states": 8,
+    "bits lost from uniform states (n - log2 image)": 0.0,
+    "per-node count at uniform states": 0.0,
+    "map is a permutation": true
+   },
+   "E8 ring alone": {
+    "nodes": 8,
+    "image size of the one-tick map on all 2^n states": 256,
+    "bits lost from uniform states (n - log2 image)": 0.0,
+    "per-node count at uniform states": 0.0,
+    "map is a permutation": true
+   },
+   "latch alone": {
+    "nodes": 2,
+    "image size of the one-tick map on all 2^n states": 4,
+    "bits lost from uniform states (n - log2 image)": 0.0,
+    "per-node count at uniform states": 0.0,
+    "map is a permutation": true
+   },
+   "neutrino": {
+    "nodes": 18,
+    "image size of the one-tick map on all 2^n states": 131072,
+    "bits lost from uniform states (n - log2 image)": 1.0,
+    "per-node count at uniform states": 3.5662,
+    "map is a permutation": false
+   },
+   "electron": {
+    "nodes": 18,
+    "image size of the one-tick map on all 2^n states": 98304,
+    "bits lost from uniform states (n - log2 image)": 1.415,
+    "per-node count at uniform states": 4.8339,
+    "map is a permutation": false
+   }
+  }
+ }
+}

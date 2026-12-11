@@ -1,0 +1,9 @@
+A. wandering through  2: mean time 3.992 +- 0.020; n^2 = 4
+A. wandering through  5: mean time 24.901 +- 0.140; n^2 = 25
+A. wandering through 10: mean time 99.567 +- 0.569; n^2 = 100
+B.    1 things a cell: ruler against far away by stuffing 1.00100000 (slope over 2: 0.5000; m/(m+1) = 0.5000); by meetings none (one thing meets nothing)
+B.    2 things a cell: ruler against far away by stuffing 1.00133367 (slope over 2: 0.6668; m/(m+1) = 0.6667); by meetings 1.00200100 (slope over 2: 1.0005)
+B.    4 things a cell: ruler against far away by stuffing 1.00160060 (slope over 2: 0.8003; m/(m+1) = 0.8000); by meetings 1.00200100 (slope over 2: 1.0005)
+B.   16 things a cell: ruler against far away by stuffing 1.00188324 (slope over 2: 0.9416; m/(m+1) = 0.9412); by meetings 1.00200100 (slope over 2: 1.0005)
+B.   64 things a cell: ruler against far away by stuffing 1.00197020 (slope over 2: 0.9851; m/(m+1) = 0.9846); by meetings 1.00200100 (slope over 2: 1.0005)
+B. 1024 things a cell: ruler against far away by stuffing 1.00199905 (slope over 2: 0.9995; m/(m+1) = 0.9990); by meetings 1.00200100 (slope over 2: 1.0005)

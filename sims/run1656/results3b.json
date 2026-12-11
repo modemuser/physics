@@ -1,0 +1,11 @@
+{
+ "min ||Im Q|| over the 16-parameter gauge family (60 restarts)": 1.0,
+ "min off-pattern norm of Q over gauge, best of 24 monomial patterns x 8 restarts": 1.4142135623730951,
+ "best pattern": [
+  0,
+  2,
+  1,
+  3
+ ],
+ "min entrywise L1 norm of Q over gauge (monomial = 4, Hadamard = 8)": 5.656854275363715
+}

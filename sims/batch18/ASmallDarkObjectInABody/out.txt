@@ -1,0 +1,24 @@
+=== (a) Smallest dark object (G = hbar = c = 1 -> M_Pl = l_P) ===
+  rho_lim = M/2 = 1 place at u->1 (ell/4)        | M/a = 0.43301 | M_min >= 0.99029 M_Pl
+  rho_lim = M/2 = 1 axis step (s = a/2)          | M/a = 1.00000 | M_min >= 2.28698 M_Pl
+  rho_lim = M/2 = 1 BCC link (ell = sqrt3*a/2)   | M/a = 1.73205 | M_min >= 3.96117 M_Pl
+  rho_lim = M/2 = 1 cube side (a)                | M/a = 2.00000 | M_min >= 4.57396 M_Pl
+  Areal R_lim = 2M = 1 BCC link (ell)            | M/a = 0.43301 | M_min >= 0.99029 M_Pl
+  B5(c) E12 equality kappa = ln(lambda_12)       | M/a = 1.07718 | M_min >= 2.46348 M_Pl
+
+=== (b) Small dark object of mass m_bh at centre of Earth (known, from memory constants) ===
+  Earth compactness GM/(R c^2) = 6.9613e-10, central u_earth(0) = 5.2210e-10
+  1. Coherent massive matter (B6 reflection): turns back at u_turn = 1 - 2m/pi before reaching rho_1.
+     For m_e/M_Pl = 4.185e-23 and any m_bh >= 1e3 M_Pl (macroscopic PBH), s_turn >> 1 lattice place -> NO growth from coherent matter.
+  2. Hypothetical maximal geometric capture (A_cap = 16 pi r_g^2 at v=c, r_g = G m_bh/c^2):
+     dm_bh/dt = 16 pi G^2 rho_0 m_bh^2 / c^3  =>  tau_grow = c^3 / (16 pi G^2 rho_0 m_bh)
+    m_bh=1.0e+00 kg | R_areal=1.485e-27 m | tau_grow = 2.183e+40 s (6.916e+32 yr, 4.048e+83 ticks)
+    m_bh=1.0e+06 kg | R_areal=1.485e-21 m | tau_grow = 2.183e+34 s (6.916e+26 yr, 4.048e+77 ticks)
+    m_bh=1.0e+12 kg | R_areal=1.485e-15 m | tau_grow = 2.183e+28 s (6.916e+20 yr, 4.048e+71 ticks)
+    m_bh=1.0e+15 kg | R_areal=1.485e-12 m | tau_grow = 2.183e+25 s (6.916e+17 yr, 4.048e+68 ticks)
+
+=== (c) Self-gravity criticality u(0) = (1/2) integral dm/r ===
+  n=0.0 | xi_1= 2.4495 | rho_c/rho_bar=  1.000 | u(0)/(M/R) = 0.750000 | critical (M/R)_crit = 1.333333
+  n=1.5 | xi_1= 3.6538 | rho_c/rho_bar=  5.991 | u(0)/(M/R) = 1.173121 | critical (M/R)_crit = 0.852427
+  n=3.0 | xi_1= 6.8969 | rho_c/rho_bar= 54.183 | u(0)/(M/R) = 2.208648 | critical (M/R)_crit = 0.452766
+Saved results.json successfully.

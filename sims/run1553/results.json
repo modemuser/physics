@@ -1,0 +1,2646 @@
+{
+  "runtime_seconds": 4.936,
+  "timings": {
+    "part1_seconds": 4.932,
+    "part2_seconds": 0.003,
+    "part3_seconds": 0.001
+  },
+  "part1_exact_commutants": {
+    "v_list_coset_ints_1_to_9": [
+      0,
+      2,
+      4,
+      0,
+      16,
+      0,
+      64,
+      0,
+      0
+    ],
+    "U_k_sq_vs_hatT": [
+      "+hatT",
+      "-hatT",
+      "-hatT",
+      "+hatT",
+      "-hatT",
+      "+hatT",
+      "-hatT",
+      "+hatT",
+      "+hatT"
+    ],
+    "E9_braid_and_comm_checks": {
+      "commute_pairs_count": 28,
+      "commute_signs": {
+        "+1": 28
+      },
+      "braid_pairs": [
+        [
+          1,
+          3,
+          "ABA=-BAB"
+        ],
+        [
+          2,
+          4,
+          "ABA=-BAB"
+        ],
+        [
+          3,
+          4,
+          "ABA=-BAB"
+        ],
+        [
+          4,
+          5,
+          "ABA=-BAB"
+        ],
+        [
+          5,
+          6,
+          "ABA=-BAB"
+        ],
+        [
+          6,
+          7,
+          "ABA=-BAB"
+        ],
+        [
+          7,
+          8,
+          "ABA=-BAB"
+        ],
+        [
+          8,
+          9,
+          "ABA=BAB"
+        ]
+      ],
+      "anomalies": []
+    },
+    "commutants": {
+      "E8_U": {
+        "eq_rank": 255,
+        "dim_Q": 1,
+        "dim_C": 1,
+        "center_dim_Q": 1,
+        "is_commutative": true,
+        "is_semisimple": true,
+        "trace_form_det": "16",
+        "skew_subspace_dim_Q": 0,
+        "sym_subspace_dim_Q": 1,
+        "classification": {
+          "algebra_over_Q": "Q * I_16",
+          "algebra_over_R": "R * I_16",
+          "algebra_over_C": "C * I_16"
+        },
+        "members_in_commutant": []
+      },
+      "E8_hatT": {
+        "eq_rank": 255,
+        "dim_Q": 1,
+        "dim_C": 1,
+        "center_dim_Q": 1,
+        "is_commutative": true,
+        "is_semisimple": true,
+        "trace_form_det": "16",
+        "skew_subspace_dim_Q": 0,
+        "sym_subspace_dim_Q": 1,
+        "classification": {
+          "algebra_over_Q": "Q * I_16",
+          "algebra_over_R": "R * I_16",
+          "algebra_over_C": "C * I_16"
+        },
+        "members_in_commutant": []
+      },
+      "E9_U": {
+        "eq_rank": 255,
+        "dim_Q": 1,
+        "dim_C": 1,
+        "center_dim_Q": 1,
+        "is_commutative": true,
+        "is_semisimple": true,
+        "trace_form_det": "16",
+        "skew_subspace_dim_Q": 0,
+        "sym_subspace_dim_Q": 1,
+        "classification": {
+          "algebra_over_Q": "Q * I_16",
+          "algebra_over_R": "R * I_16",
+          "algebra_over_C": "C * I_16"
+        },
+        "members_in_commutant": []
+      },
+      "E9_hatT": {
+        "eq_rank": 255,
+        "dim_Q": 1,
+        "dim_C": 1,
+        "center_dim_Q": 1,
+        "is_commutative": true,
+        "is_semisimple": true,
+        "trace_form_det": "16",
+        "skew_subspace_dim_Q": 0,
+        "sym_subspace_dim_Q": 1,
+        "classification": {
+          "algebra_over_Q": "Q * I_16",
+          "algebra_over_R": "R * I_16",
+          "algebra_over_C": "C * I_16"
+        },
+        "members_in_commutant": []
+      },
+      "E6_U": {
+        "eq_rank": 252,
+        "dim_Q": 4,
+        "dim_C": 4,
+        "center_dim_Q": 1,
+        "is_commutative": false,
+        "is_semisimple": true,
+        "trace_form_det": "-65536",
+        "skew_subspace_dim_Q": 3,
+        "sym_subspace_dim_Q": 1,
+        "classification": {
+          "algebra_over_Q": "Quaternion algebra H_Q (definite: skew_dim=3, sym_dim=1)",
+          "algebra_over_R": "H (Hamilton quaternions)",
+          "algebra_over_C": "M_2(C)",
+          "skew_basis_squares": [
+            "-1",
+            "-1",
+            "-1"
+          ]
+        },
+        "members_in_commutant": [
+          "S_8",
+          "S_9",
+          "hatT_8",
+          "hatT_9"
+        ]
+      },
+      "E6_hatT": {
+        "eq_rank": 252,
+        "dim_Q": 4,
+        "dim_C": 4,
+        "center_dim_Q": 1,
+        "is_commutative": false,
+        "is_semisimple": true,
+        "trace_form_det": "-65536",
+        "skew_subspace_dim_Q": 3,
+        "sym_subspace_dim_Q": 1,
+        "classification": {
+          "algebra_over_Q": "Quaternion algebra H_Q (definite: skew_dim=3, sym_dim=1)",
+          "algebra_over_R": "H (Hamilton quaternions)",
+          "algebra_over_C": "M_2(C)",
+          "skew_basis_squares": [
+            "-1",
+            "-1",
+            "-1"
+          ]
+        },
+        "members_in_commutant": [
+          "S_8",
+          "S_9",
+          "hatT_8",
+          "hatT_9"
+        ]
+      },
+      "E6_plus_8_U": {
+        "eq_rank": 254,
+        "dim_Q": 2,
+        "dim_C": 2,
+        "center_dim_Q": 2,
+        "is_commutative": true,
+        "is_semisimple": true,
+        "trace_form_det": "-256",
+        "skew_subspace_dim_Q": 1,
+        "sym_subspace_dim_Q": 1,
+        "classification": {
+          "algebra_over_Q": "Q(i) (or Q(sqrt(-d)))",
+          "algebra_over_R": "C",
+          "algebra_over_C": "C x C",
+          "skew_generator_sq_coeff_of_I": "-1"
+        },
+        "members_in_commutant": [
+          "S_8",
+          "hatT_8"
+        ]
+      },
+      "E6_plus_8_hatT": {
+        "eq_rank": 254,
+        "dim_Q": 2,
+        "dim_C": 2,
+        "center_dim_Q": 2,
+        "is_commutative": true,
+        "is_semisimple": true,
+        "trace_form_det": "-256",
+        "skew_subspace_dim_Q": 1,
+        "sym_subspace_dim_Q": 1,
+        "classification": {
+          "algebra_over_Q": "Q(i) (or Q(sqrt(-d)))",
+          "algebra_over_R": "C",
+          "algebra_over_C": "C x C",
+          "skew_generator_sq_coeff_of_I": "-1"
+        },
+        "members_in_commutant": [
+          "S_8",
+          "hatT_8"
+        ]
+      },
+      "E6_plus_8_9_U": {
+        "eq_rank": 255,
+        "dim_Q": 1,
+        "dim_C": 1,
+        "center_dim_Q": 1,
+        "is_commutative": true,
+        "is_semisimple": true,
+        "trace_form_det": "16",
+        "skew_subspace_dim_Q": 0,
+        "sym_subspace_dim_Q": 1,
+        "classification": {
+          "algebra_over_Q": "Q * I_16",
+          "algebra_over_R": "R * I_16",
+          "algebra_over_C": "C * I_16"
+        },
+        "members_in_commutant": []
+      },
+      "D5_U": {
+        "eq_rank": 248,
+        "dim_Q": 8,
+        "dim_C": 8,
+        "center_dim_Q": 2,
+        "is_commutative": false,
+        "is_semisimple": true,
+        "trace_form_det": "16777216",
+        "skew_subspace_dim_Q": 6,
+        "sym_subspace_dim_Q": 2,
+        "classification": {
+          "algebra_over_Q": "8D semisimple with 2D center (skew=6, sym=2)",
+          "algebra_over_R": "M_2(R)xM_2(R) or H x H or M_2(C)",
+          "algebra_over_C": "M_2(C) x M_2(C)"
+        },
+        "members_in_commutant": [
+          "S_7",
+          "S_8",
+          "S_9",
+          "hatT_7",
+          "hatT_8",
+          "hatT_9",
+          "P_F"
+        ]
+      },
+      "D5_hatT": {
+        "eq_rank": 248,
+        "dim_Q": 8,
+        "dim_C": 8,
+        "center_dim_Q": 2,
+        "is_commutative": false,
+        "is_semisimple": true,
+        "trace_form_det": "16777216",
+        "skew_subspace_dim_Q": 6,
+        "sym_subspace_dim_Q": 2,
+        "classification": {
+          "algebra_over_Q": "8D semisimple with 2D center (skew=6, sym=2)",
+          "algebra_over_R": "M_2(R)xM_2(R) or H x H or M_2(C)",
+          "algebra_over_C": "M_2(C) x M_2(C)"
+        },
+        "members_in_commutant": [
+          "S_7",
+          "S_8",
+          "S_9",
+          "hatT_7",
+          "hatT_8",
+          "hatT_9",
+          "P_F"
+        ]
+      },
+      "D5_plus_7_8_U": {
+        "eq_rank": 254,
+        "dim_Q": 2,
+        "dim_C": 2,
+        "center_dim_Q": 2,
+        "is_commutative": true,
+        "is_semisimple": true,
+        "trace_form_det": "64",
+        "skew_subspace_dim_Q": 0,
+        "sym_subspace_dim_Q": 2,
+        "classification": {
+          "algebra_over_Q": "Q[x]/(x^2 - 1/4)",
+          "algebra_over_R": "R x R",
+          "algebra_over_C": "C x C",
+          "tracefree_sq_coeff_of_I": "1/4"
+        },
+        "members_in_commutant": [
+          "P_F"
+        ]
+      },
+      "D5_plus_7_8_hatT": {
+        "eq_rank": 254,
+        "dim_Q": 2,
+        "dim_C": 2,
+        "center_dim_Q": 2,
+        "is_commutative": true,
+        "is_semisimple": true,
+        "trace_form_det": "64",
+        "skew_subspace_dim_Q": 0,
+        "sym_subspace_dim_Q": 2,
+        "classification": {
+          "algebra_over_Q": "Q[x]/(x^2 - 1/4)",
+          "algebra_over_R": "R x R",
+          "algebra_over_C": "C x C",
+          "tracefree_sq_coeff_of_I": "1/4"
+        },
+        "members_in_commutant": [
+          "P_F"
+        ]
+      },
+      "D5_plus_7_8_9_U": {
+        "eq_rank": 254,
+        "dim_Q": 2,
+        "dim_C": 2,
+        "center_dim_Q": 2,
+        "is_commutative": true,
+        "is_semisimple": true,
+        "trace_form_det": "64",
+        "skew_subspace_dim_Q": 0,
+        "sym_subspace_dim_Q": 2,
+        "classification": {
+          "algebra_over_Q": "Q[x]/(x^2 - 1/4)",
+          "algebra_over_R": "R x R",
+          "algebra_over_C": "C x C",
+          "tracefree_sq_coeff_of_I": "1/4"
+        },
+        "members_in_commutant": [
+          "P_F"
+        ]
+      }
+    },
+    "E6_vs_E6_hatT_equal": true,
+    "E6_plus_8_vs_hatT_equal": true,
+    "E6_x_A3_U10_obstruction": {
+      "Comm_E6_U_dim": 4,
+      "Comm_E6_U_equals_Comm_E6_hatT": true,
+      "Comm_E6_plus_8_U_dim": 2,
+      "Comm_E6_plus_8_U_equals_Comm_E6_plus_8_hatT": true,
+      "hatT8_in_Comm_E6_plus_8": true,
+      "quaternion_subalgebra_I_T8_T9_T8T9_inside_Comm_E6": true,
+      "quaternion_trace_gram": [
+        [
+          "16",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "-16",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "-16",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "-16"
+        ]
+      ],
+      "T8_T9_anticommute": true,
+      "U8_U9_cubed_eq_negI": true,
+      "U8_U9_cubed_eq_I": false,
+      "U8T_U9_cubed_eq_I": false,
+      "U8T_U9_cubed_eq_negI": true,
+      "exact_theorem_in_Comm_C_E6_U8": "Comm_{M_{16}(C)}(E_6, U_8) = C*I_{16} + C*hatT_8 (2D commutative, sitting inside H_C = M_2(C) spanned by {I, hatT_8, hatT_9, hatT_8*hatT_9}). For any T_{10} = alpha*I + beta*hatT_8: T_{10}^2 = -I forces (alpha, beta) = (+-i, 0) [commutes with hatT_9] or (0, +-1) [T_{10} = +-hatT_8]. For any unitary U_{10} = alpha*I + beta*hatT_8 with eigenvalues e^{i*t1}, e^{i*t2}: (U_{10} U_9)^3 = c*I (|c|=1) forces |Tr_{M_2}(U_{10} U_9)| = |sqrt(2)*alpha| = 1, so |t1 - t2| = pi/2 and U_{10} = e^{i*phi} * U_8 or e^{i*phi} * U_8^T. Thus NO independent 10th node U_{10} distinct from scalar phases of {U_8, U_8^T} exists in Comm_{M_{16}(C)}(E_6, U_8)."
+    },
+    "D5_analysis": {
+      "D5_U_equals_D5_hatT": true,
+      "D5_plus_7_8_U_equals_hatT": true,
+      "A3_generators_inside_Comm_D5": {
+        "S_7": true,
+        "S_8": true,
+        "S_9": true,
+        "hatT_7": true,
+        "hatT_8": true,
+        "hatT_9": true,
+        "P_F": true
+      },
+      "Comm_D5_plus_7_8_is_span_I_PF": true,
+      "Comm_D5_plus_7_8_9_is_span_I_PF": true,
+      "D5_x_A4_obstruction": "Comm(D_5, U_7, U_8) = span(I_{16}, P_F) has dim 2 and is commutative. Moreover U_9 also commutes with P_F, so EVERY element of Comm_{M_{16}(C)}(D_5, U_7, U_8) commutes with U_9! Hence NO U_{10} commuting with {D_5, U_7, U_8} can fail to commute with U_9, strictly obstructing D_5 x A_4 on 16D."
+    }
+  },
+  "part2_place6_audit": {
+    "crystal_total_records": 314,
+    "place6_names_total_records": 108,
+    "place6_rung_counts": {
+      "names: the floor": 6,
+      "names: Einstein in time": 17,
+      "names: cosmology": 15,
+      "names: gravity at rest": 9,
+      "names: quantum": 29,
+      "names: matter": 16,
+      "names: the horizon": 16
+    },
+    "place6_status_counts": {
+      "open": 108
+    },
+    "id_range_note": {
+      "CRY_056_to_165_count": 106,
+      "CRY_056_to_165_in_names_count": 89,
+      "CRY_056_to_165_non_names": [
+        {
+          "id": "CRY-056",
+          "rung": "E4: the hub",
+          "status": "proven"
+        },
+        {
+          "id": "CRY-057",
+          "rung": "E4: the hub",
+          "status": "proven"
+        },
+        {
+          "id": "CRY-058",
+          "rung": "frames day after day",
+          "status": "proven"
+        },
+        {
+          "id": "CRY-059",
+          "rung": "the reach of a tick",
+          "status": "proven"
+        },
+        {
+          "id": "CRY-061",
+          "rung": "the two fours",
+          "status": "proven"
+        },
+        {
+          "id": "CRY-062",
+          "rung": "the roof",
+          "status": "proven"
+        },
+        {
+          "id": "CRY-063",
+          "rung": "E4: the hub",
+          "status": "proven"
+        },
+        {
+          "id": "CRY-117",
+          "rung": "the chain of storeys",
+          "status": "proven"
+        },
+        {
+          "id": "CRY-120",
+          "rung": "the two fours",
+          "status": "proven"
+        },
+        {
+          "id": "CRY-122",
+          "rung": "E7 and E8: the families",
+          "status": "proven"
+        },
+        {
+          "id": "CRY-123",
+          "rung": "E9: the stack",
+          "status": "proven"
+        },
+        {
+          "id": "CRY-124",
+          "rung": "frames day after day",
+          "status": "proven"
+        },
+        {
+          "id": "CRY-125",
+          "rung": "E6: the sixteen",
+          "status": "proven"
+        },
+        {
+          "id": "CRY-126",
+          "rung": "frames day after day",
+          "status": "computed"
+        },
+        {
+          "id": "CRY-127",
+          "rung": "frames day after day",
+          "status": "computed"
+        },
+        {
+          "id": "CRY-128",
+          "rung": "E9: the stack",
+          "status": "proven"
+        },
+        {
+          "id": "CRY-129",
+          "rung": "frames day after day",
+          "status": "open"
+        }
+      ],
+      "names_after_CRY_165": [
+        {
+          "id": "CRY-166",
+          "rung": "names: quantum",
+          "name": "degeneracy pressure"
+        },
+        {
+          "id": "CRY-167",
+          "rung": "names: quantum",
+          "name": "Planck's law"
+        },
+        {
+          "id": "CRY-168",
+          "rung": "names: quantum",
+          "name": "Lorentz violation on a net"
+        },
+        {
+          "id": "CRY-169",
+          "rung": "names: quantum",
+          "name": "superposition and the double slit"
+        },
+        {
+          "id": "CRY-170",
+          "rung": "names: quantum",
+          "name": "Bell's loopholes: what the model drops"
+        },
+        {
+          "id": "CRY-171",
+          "rung": "names: quantum",
+          "name": "spin from the net (Stern-Gerlach)"
+        },
+        {
+          "id": "CRY-172",
+          "rung": "names: quantum",
+          "name": "the harmonic oscillator"
+        },
+        {
+          "id": "CRY-173",
+          "rung": "names: gravity at rest",
+          "name": "Galileo's inertia"
+        },
+        {
+          "id": "CRY-174",
+          "rung": "names: gravity at rest",
+          "name": "the equivalence principle"
+        },
+        {
+          "id": "CRY-175",
+          "rung": "names: the horizon",
+          "name": "the second law in time"
+        },
+        {
+          "id": "CRY-176",
+          "rung": "names: the horizon",
+          "name": "Hawking evaporation"
+        },
+        {
+          "id": "CRY-177",
+          "rung": "names: the horizon",
+          "name": "Boltzmann's distribution"
+        },
+        {
+          "id": "CRY-178",
+          "rung": "names: the horizon",
+          "name": "the holographic bound"
+        },
+        {
+          "id": "CRY-179",
+          "rung": "names: the horizon",
+          "name": "the information puzzle and the Page curve"
+        },
+        {
+          "id": "CRY-180",
+          "rung": "names: the horizon",
+          "name": "singularities and what replaces them"
+        },
+        {
+          "id": "CRY-181",
+          "rung": "names: the horizon",
+          "name": "the measurement problem"
+        },
+        {
+          "id": "CRY-182",
+          "rung": "names: the horizon",
+          "name": "the Bekenstein bound"
+        },
+        {
+          "id": "CRY-183",
+          "rung": "names: the horizon",
+          "name": "the Margolus-Levitin bound"
+        },
+        {
+          "id": "CRY-188",
+          "rung": "names: gravity at rest",
+          "name": "Schwarzschild"
+        }
+      ]
+    },
+    "group_counts": {
+      "Group_B_concrete_clean_crystal_structure_gap_named": 16,
+      "Group_C_not_yet_touched_by_clean_crystal_263_338": 91,
+      "Group_A_ready_for_Lean_bridge": 1
+    },
+    "blocker_counts": {
+      "C6_waits_place_of_links_and_scattering": 4,
+      "C7_waits_quantum_readings": 4,
+      "B0_withdrawn_wave5_pure_math_proven": 4,
+      "C2_waits_horizon_writing_and_ways": 9,
+      "C4_waits_two_tables_a_place": 7,
+      "C8_waits_the_flow": 4,
+      "C10_custom_multi_support": 3,
+      "C5_waits_rule_at_rest": 7,
+      "C9_waits_the_walk_body_as_turn": 4,
+      "C3_waits_order_of_spin_with_net": 8,
+      "C1_not_reached_on_either_map": 54
+    },
+    "group_b_by_rung": {
+      "names: the floor": 3,
+      "names: quantum": 6,
+      "names: matter": 6,
+      "names: cosmology": 1
+    },
+    "group_a_records": [
+      {
+        "id": "CRY-080",
+        "rung": "names: cosmology",
+        "name": "recurrence and Loschmidt's paradox",
+        "status": "open",
+        "group": "Group_A_ready_for_Lean_bridge",
+        "blocker_class": "B0_withdrawn_wave5_pure_math_proven",
+        "open_summary": "Hostile read 28 Nov 2026, wave five (notes/storeys/second-read-wave-five.md). Loses its standing (withdraws wave four's settling): TopDown/Floor/RecurrenceAndArrow is pigeonhole (a finite one-to-one map returns) and a rising count (it never returns",
+        "detail": {
+          "lean_ready_bridge": "Physics/Stack/Turn.lean (order_thirty, Mt_pow, thirty_is_shift, thirty_m, never_back) and Physics/Tick/TurnIsArms.lean (Eh_order, two_thirties).",
+          "remaining_gap": "Write a small Lean bridge tying Turn.step / Turn.Mt^30 = 1 (finite state return on 240 roots or Z^8 mod p) and Turn.never_back (when pair alpha beta != 0) to the recurrence/arrow theorems (replacing TopDown/Floor/RecurrenceAndArrow's parked TopDown/Floor/GateOfThree import). Note: Loschmidt's paradox itself stays a reading."
+        }
+      }
+    ],
+    "group_b_records": [
+      {
+        "id": "CRY-064",
+        "rung": "names: the floor",
+        "name": "unitarity",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C6_waits_place_of_links_and_scattering",
+        "open_summary": "Waits first for the place of links and its scattering: the roof's frame of eight is the old place for a chosen frame (CRY-024). Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-319 (Weil16.lean)",
+            "CRY-332 (run 1543)"
+          ],
+          "new_structure": "Weil16.lean proves in Lean that all 2^{1+8}_+ and Weil mirror generators U_1..U_9 lie in O(16)/SO(16) (exact 16D norm preservation); run 1543 constructs Hermitian Bloch Hamiltonian H_{A3}(k).",
+          "remaining_gap": "O(16)/unitary evolution acts on the 16D internal Weil spinor and 3D momentum space, not yet on a physical space-place scattering walk (old BOT-009 two-wire square conservation)."
+        }
+      },
+      {
+        "id": "CRY-068",
+        "rung": "names: the floor",
+        "name": "Z2 gauge: loop signs are the complete invariant",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "B0_withdrawn_wave5_pure_math_proven",
+        "open_summary": "Hostile read 28 Nov 2026, wave five (notes/storeys/second-read-wave-five.md). Loses its standing (withdraws wave four's settling): TopDown/Bridge/LoopSign imports Mathlib only and uses no share; it is textbook cohomology of a graph with two values.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-308 (EdgeAxes.lean)",
+            "CRY-319 (Weil16.lean)",
+            "CRY-324",
+            "CRY-334 (LadderKernels.lean)"
+          ],
+          "new_structure": "Lean-proven 256 acyclic edge orientations on E_9, universal Tits Z_2 double-cover cocycle n_r^2(x,e) = (x, e + <r, x> mod 2), and F_2^8 symplectic Pauli kernels.",
+          "remaining_gap": "TopDown/Bridge/LoopSign is abstract graph cohomology; clean crystal still lacks a crystal-forced spatial graph of places and links with local vertex Z_2 gauge flips."
+        }
+      },
+      {
+        "id": "CRY-088",
+        "rung": "names: quantum",
+        "name": "Dirac",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C3_waits_order_of_spin_with_net",
+        "open_summary": "Waits first for the order of spin with a net: not supplied yet (CRY-038: no direction in the room the forces leave alone splits the sixteen). Nothing here is a new result; the mark says it is not reached. Since: a half with a hand is on the",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-319 (Weil16.lean)",
+            "CRY-332 (run 1543)",
+            "CRY-336 (run 1546)",
+            "WeilMatterO8C.lean",
+            "run 1553"
+          ],
+          "new_structure": "16D real orthogonal Weil spinor O(16)/SO(16), 3D A_3 {7,8,9} Bloch/Dirac dispersion D_{A3}(k) with opposite chiral signs on V_+ vs V_-, and 4-fold Kramers/O(8,C) degeneracy on D_{matter}(k)^2.",
+          "remaining_gap": "Dirac operator acts in root/momentum space (A_3 has 1D nodal lines rather than a localized spatial walk with mass and time); missing a physical body/walk in space whose step turns on the spinor; Dirac label stays 'shape, not a result'."
+        }
+      },
+      {
+        "id": "CRY-096",
+        "rung": "names: quantum",
+        "name": "Born's rule",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C7_waits_quantum_readings",
+        "open_summary": "Waits first for the quantum readings (the table of joint possibilities, the race, the record, the meeting): not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-319 (Weil16.lean)",
+            "CRY-332 (run 1543)"
+          ],
+          "new_structure": "16D Euclidean norm preservation by O(16) Weil reflections and 3D Bloch spectral projections with exact squared magnitudes.",
+          "remaining_gap": "Missing all quantum readings on clean crystal (table of joint possibilities, race, record, meeting) and probability/measurement interpretation of squared norms."
+        }
+      },
+      {
+        "id": "CRY-108",
+        "rung": "names: matter",
+        "name": "fermion doubling (Nielsen-Ninomiya)",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C6_waits_place_of_links_and_scattering",
+        "open_summary": "Waits first for the place of links and its scattering: the roof's frame of eight is the old place for a chosen frame (CRY-024). Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-332 (run 1543)",
+            "CRY-336 (run 1546)"
+          ],
+          "new_structure": "Exact 3D A_3 FCC Brillouin zone dispersion D_{A3}(k): unperturbed chiral nodal lines plus A_3-shift Weyl-point splitting with exact chiral Jacobian sum (+4 + -4 = 0).",
+          "remaining_gap": "No Lean proof of the A_3 nodal topology yet; lattice is in root/momentum space on 16D rather than a physical space-place scattering lattice (place of links and scattering); fermion-doubling label stays 'shape, not a result'."
+        }
+      },
+      {
+        "id": "CRY-109",
+        "rung": "names: matter",
+        "name": "anomaly cancellation",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C4_waits_two_tables_a_place",
+        "open_summary": "In part: the sixteen's charges are on the clean crystal (CRY-013); that they add to nought in the ways that cancel is restated there for the put-in charge only. Waits first for two tables a place, with light and meetings: the roof's two fou",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-013",
+            "CRY-310",
+            "CRY-332 (run 1543)",
+            "CRY-334 (LadderKernels.lean)",
+            "CRY-336 (WeilMatterO8C.lean)"
+          ],
+          "new_structure": "Beyond CRY-013's put-in charge sums, the 16D Weil spinor carries exact Z_2 chirality P_F = +-1, F_2^8 symplectic Pauli kernels K_neutral / K_charged, and O(8, C) 64-root matter block cancellation.",
+          "remaining_gap": "No 'two tables a place' with light and meetings on a physical space net; charges remain put-in readings and anomaly cancellation is not yet derived dynamically as gauge-current cancellation on spacetime."
+        }
+      },
+      {
+        "id": "CRY-130",
+        "rung": "names: the floor",
+        "name": "why three directions and one time",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-318",
+            "CRY-328 (PocketLadder.lean)",
+            "CRY-332",
+            "CRY-334 (LadderKernels.lean)",
+            "CRY-335",
+            "run 1553"
+          ],
+          "new_structure": "E_9 has signature (8, 0, 1) (8 Euclidean + 1 shift delta_9), E_{10} is Lorentzian (9, 1), and D_5 x A_3 (3D) + E_6 x A_3 (3D) decompositions sit inside E_9/E_{10}; run 1553 proves 16D Weil floor obstructs both E_{10} (Schur no-go), E_6 x A_3 (10th node), and D_5 x A_4.",
+          "remaining_gap": "Never reached on either map; structural (8+1) or (9+1) with 3D A_3 is shape only, with no dynamical derivation selecting 3 space + 1 time over other root subsystems."
+        }
+      },
+      {
+        "id": "CRY-142",
+        "rung": "names: cosmology",
+        "name": "the arrow of time",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-337 (run 1549)",
+            "CRY-334 (LadderKernels.lean)"
+          ],
+          "new_structure": "E_9 shift-walk invariant 2f = <x, x> (monotone frame drift in Turn.lean/LadderKernels.lean) and E_{10} billiard positive Lyapunov/Kontoyiannis entropy ~0.133 (CRY-337).",
+          "remaining_gap": "Thermodynamic/cosmological arrow of time on physical macrostates is untouched; E_{10} billiard entropy and E_9 shift drift have no physical coarse-graining or initial low-entropy boundary law."
+        }
+      },
+      {
+        "id": "CRY-150",
+        "rung": "names: matter",
+        "name": "antimatter",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-332 (run 1543)",
+            "CRY-336 (run 1546)",
+            "WeilMatterO8C.lean"
+          ],
+          "new_structure": "Exact symmetric +-E spectra of D_{A3}(k) and D_{matter}(k) from real skew-symmetric i * M_real chiral/particle-hole pairing.",
+          "remaining_gap": "No localized spatial particle states, second quantization, or charge conjugation on physical spacetime walks."
+        }
+      },
+      {
+        "id": "CRY-154",
+        "rung": "names: matter",
+        "name": "the weak force",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-310",
+            "CRY-332 (run 1543)",
+            "CRY-334 (LadderKernels.lean)"
+          ],
+          "new_structure": "Half-day weakpair roots and F_2^8 Pauli kernel K_charged (order 1536) and chiral P_F = +-1 block structure in 16D.",
+          "remaining_gap": "Weakpair and SU(2)_L labels remain put-in readings; no dynamical gauge boson exchange, symmetry breaking, or force law on spacetime."
+        }
+      },
+      {
+        "id": "CRY-155",
+        "rung": "names: matter",
+        "name": "the strong force",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-310",
+            "CRY-332 (run 1543)",
+            "CRY-334 (LadderKernels.lean)"
+          ],
+          "new_structure": "F_2^8 Pauli kernel K_neutral (fixing 8 storey-5 roots in Lean) and A_2 colour subdiagram structure inside E_8's 16D representation.",
+          "remaining_gap": "Colour labels remain put-in readings; no dynamical SU(3) gauge field, confinement, or hadron states."
+        }
+      },
+      {
+        "id": "CRY-157",
+        "rung": "names: matter",
+        "name": "generations and mixing",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-299",
+            "CRY-310",
+            "CRY-318",
+            "CRY-321",
+            "CRY-323",
+            "CRY-328 (PocketLadder.lean)",
+            "CRY-334 (LadderKernels.lean)",
+            "WeilMatterO8C.lean"
+          ],
+          "new_structure": "Lean-proven 5-rung Coxeter pocket ladder E_9..E_{38} splits 4 copies 3+1 across 100% of E_{13}'s 4,096 cuts (E_{13}_Phi_8 unique primitive 3+1 invariant) and relates 4 copies to K_neutral / K_charged / O(8,C).",
+          "remaining_gap": "Only squared Euclidean projections in turning pockets and copy-permutation groups exist; no dynamical Yukawa/CKM/PMNS mixing amplitudes or physical particle masses exist, and copy/generation labels remain readings."
+        }
+      },
+      {
+        "id": "CRY-162",
+        "rung": "names: quantum",
+        "name": "Pauli exclusion",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-260",
+            "CRY-319 (Weil16.lean)",
+            "CRY-336 (run 1546)"
+          ],
+          "new_structure": "Wait: CRY-260 already noted one-thing-a-place on the stack; CRY-336 adds 4-fold Kramers/O(8,C) algebraic degeneracy on D_{matter}(k)^2.",
+          "remaining_gap": "Still missing a composite two-particle state and an antisymmetric fermion exchange sign on a spatial net."
+        }
+      },
+      {
+        "id": "CRY-163",
+        "rung": "names: quantum",
+        "name": "spin and statistics",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-319 (Weil16.lean)",
+            "CRY-332 (run 1543)",
+            "CRY-336 (run 1546)"
+          ],
+          "new_structure": "Half-integer / spinor double-cover structure (U_k^4 = -I_16 in SO(16), 2^{1+8}_+ Tits cover) and O(8, C) Kramers pairing.",
+          "remaining_gap": "No spatial multi-particle exchange walk or spin-statistics theorem on a physical lattice."
+        }
+      },
+      {
+        "id": "CRY-168",
+        "rung": "names: quantum",
+        "name": "Lorentz violation on a net",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-332 (run 1543)",
+            "CRY-336 (run 1546)"
+          ],
+          "new_structure": "Exact anisotropic 3D A_3 FCC lattice Bloch dispersion D_{A3}(k) with nodal lines and direction-dependent speeds / discrete point symmetry W(A_3) = S_4.",
+          "remaining_gap": "No physical spacetime Lorentz boost or physical particle propagation on a space net yet; cannot yet compare lattice dispersion anisotropy against physical Lorentz invariance."
+        }
+      },
+      {
+        "id": "CRY-171",
+        "rung": "names: quantum",
+        "name": "spin from the net (Stern-Gerlach)",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-319 (Weil16.lean)",
+            "CRY-332 (run 1543)"
+          ],
+          "new_structure": "Exact two-valued / 4-qubit Pauli spinor blocks (C^2_{A_3} and C^4_{D_5}) and discrete O(16) Weyl action.",
+          "remaining_gap": "No physical space-place net, magnetic field gradient, or Stern-Gerlach trajectory splitting."
+        }
+      }
+    ],
+    "all_108_audit_records": [
+      {
+        "id": "CRY-064",
+        "rung": "names: the floor",
+        "name": "unitarity",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C6_waits_place_of_links_and_scattering",
+        "open_summary": "Waits first for the place of links and its scattering: the roof's frame of eight is the old place for a chosen frame (CRY-024). Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-319 (Weil16.lean)",
+            "CRY-332 (run 1543)"
+          ],
+          "new_structure": "Weil16.lean proves in Lean that all 2^{1+8}_+ and Weil mirror generators U_1..U_9 lie in O(16)/SO(16) (exact 16D norm preservation); run 1543 constructs Hermitian Bloch Hamiltonian H_{A3}(k).",
+          "remaining_gap": "O(16)/unitary evolution acts on the 16D internal Weil spinor and 3D momentum space, not yet on a physical space-place scattering walk (old BOT-009 two-wire square conservation)."
+        }
+      },
+      {
+        "id": "CRY-065",
+        "rung": "names: the floor",
+        "name": "the light cone (Lieb-Robinson)",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C7_waits_quantum_readings",
+        "open_summary": "Waits first for the quantum readings (the table of joint possibilities, the race, the record, the meeting): not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C7_waits_quantum_readings"
+        }
+      },
+      {
+        "id": "CRY-066",
+        "rung": "names: the floor",
+        "name": "Landauer's principle",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "B0_withdrawn_wave5_pure_math_proven",
+        "open_summary": "Hostile read 28 Nov 2026, wave five (notes/storeys/second-read-wave-five.md). Loses its standing (withdraws wave four's settling): the theorem (TopDown/Floor/RingWithWall.correcting_wall_needs_redundancy) is the Hamming bound for one flip, pure cou",
+        "detail": {
+          "blocker_class": "B0_withdrawn_wave5_pure_math_proven"
+        }
+      },
+      {
+        "id": "CRY-067",
+        "rung": "names: the floor",
+        "name": "NOR is functionally complete",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C2_waits_horizon_writing_and_ways",
+        "open_summary": "Waits first for the horizon's writing and its ways: not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C2_waits_horizon_writing_and_ways"
+        }
+      },
+      {
+        "id": "CRY-068",
+        "rung": "names: the floor",
+        "name": "Z2 gauge: loop signs are the complete invariant",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "B0_withdrawn_wave5_pure_math_proven",
+        "open_summary": "Hostile read 28 Nov 2026, wave five (notes/storeys/second-read-wave-five.md). Loses its standing (withdraws wave four's settling): TopDown/Bridge/LoopSign imports Mathlib only and uses no share; it is textbook cohomology of a graph with two values.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-308 (EdgeAxes.lean)",
+            "CRY-319 (Weil16.lean)",
+            "CRY-324",
+            "CRY-334 (LadderKernels.lean)"
+          ],
+          "new_structure": "Lean-proven 256 acyclic edge orientations on E_9, universal Tits Z_2 double-cover cocycle n_r^2(x,e) = (x, e + <r, x> mod 2), and F_2^8 symplectic Pauli kernels.",
+          "remaining_gap": "TopDown/Bridge/LoopSign is abstract graph cohomology; clean crystal still lacks a crystal-forced spatial graph of places and links with local vertex Z_2 gauge flips."
+        }
+      },
+      {
+        "id": "CRY-069",
+        "rung": "names: Einstein in time",
+        "name": "Einstein's equations at rest",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C4_waits_two_tables_a_place",
+        "open_summary": "Waits first for two tables a place, with light and meetings: the roof's two fours are NOT the old two tables (CRY-119): they are at right angles, so their cross meetings have no odd part; what is supplied is the lines' geometry and two budg",
+        "detail": {
+          "blocker_class": "C4_waits_two_tables_a_place"
+        }
+      },
+      {
+        "id": "CRY-070",
+        "rung": "names: Einstein in time",
+        "name": "Einstein's equations, first order",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C8_waits_the_flow",
+        "open_summary": "Waits first for the flow, put in on the old map: not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C8_waits_the_flow"
+        }
+      },
+      {
+        "id": "CRY-071",
+        "rung": "names: Einstein in time",
+        "name": "Einstein-Infeld-Hoffmann",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C4_waits_two_tables_a_place",
+        "open_summary": "Waits first for two tables a place, with light and meetings: the roof's two fours are NOT the old two tables (CRY-119): they are at right angles, so their cross meetings have no odd part; what is supplied is the lines' geometry and two budg",
+        "detail": {
+          "blocker_class": "C4_waits_two_tables_a_place"
+        }
+      },
+      {
+        "id": "CRY-072",
+        "rung": "names: Einstein in time",
+        "name": "Fresnel's drag",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C8_waits_the_flow",
+        "open_summary": "Waits first for the flow, put in on the old map: not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C8_waits_the_flow"
+        }
+      },
+      {
+        "id": "CRY-073",
+        "rung": "names: Einstein in time",
+        "name": "Lense-Thirring",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C8_waits_the_flow",
+        "open_summary": "Waits first for the flow, put in on the old map: not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C8_waits_the_flow"
+        }
+      },
+      {
+        "id": "CRY-074",
+        "rung": "names: Einstein in time",
+        "name": "the quadrupole formula",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C8_waits_the_flow",
+        "open_summary": "Waits first for the flow, put in on the old map: not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C8_waits_the_flow"
+        }
+      },
+      {
+        "id": "CRY-075",
+        "rung": "names: Einstein in time",
+        "name": "Lorentz transformations",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C10_custom_multi_support",
+        "open_summary": "Rests on seven supports. In part on the clean crystal: two counts with budget one (one place only, CRY-045); the place of links (for a chosen frame, CRY-024); the rule at rest (one number at E1, CRY-051; from place to place only through a r",
+        "detail": {
+          "blocker_class": "C10_custom_multi_support"
+        }
+      },
+      {
+        "id": "CRY-076",
+        "rung": "names: Einstein in time",
+        "name": "the geodesic equation",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C5_waits_rule_at_rest",
+        "open_summary": "Waits first for the rule at rest: its one-number half is at E1 (CRY-051); the half from place to place is restated through a copy of the old net placed in E8's lattice (CRY-121), with the net itself (its eight steps and the mean over them),",
+        "detail": {
+          "blocker_class": "C5_waits_rule_at_rest"
+        }
+      },
+      {
+        "id": "CRY-077",
+        "rung": "names: Einstein in time",
+        "name": "gravitational waves",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C4_waits_two_tables_a_place",
+        "open_summary": "Waits first for two tables a place, with light and meetings: the roof's two fours are NOT the old two tables (CRY-119): they are at right angles, so their cross meetings have no odd part; what is supplied is the lines' geometry and two budg",
+        "detail": {
+          "blocker_class": "C4_waits_two_tables_a_place"
+        }
+      },
+      {
+        "id": "CRY-078",
+        "rung": "names: Einstein in time",
+        "name": "proper time as the boost invariant",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C10_custom_multi_support",
+        "open_summary": "P1 is supplied at E0 and E1 (CRY-045, clock_of_run); what is still owed is the reading that a run's two shares are a path's two light-cone counts, and the closure of the old file (axes, lattice, links through RapiditiesAdd), untouched (host",
+        "detail": {
+          "blocker_class": "C10_custom_multi_support"
+        }
+      },
+      {
+        "id": "CRY-079",
+        "rung": "names: cosmology",
+        "name": "Friedmann",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C5_waits_rule_at_rest",
+        "open_summary": "Waits first for the rule at rest: its one-number half is at E1 (CRY-051); the half from place to place is restated through a copy of the old net placed in E8's lattice (CRY-121), with the net itself (its eight steps and the mean over them),",
+        "detail": {
+          "blocker_class": "C5_waits_rule_at_rest"
+        }
+      },
+      {
+        "id": "CRY-080",
+        "rung": "names: cosmology",
+        "name": "recurrence and Loschmidt's paradox",
+        "status": "open",
+        "group": "Group_A_ready_for_Lean_bridge",
+        "blocker_class": "B0_withdrawn_wave5_pure_math_proven",
+        "open_summary": "Hostile read 28 Nov 2026, wave five (notes/storeys/second-read-wave-five.md). Loses its standing (withdraws wave four's settling): TopDown/Floor/RecurrenceAndArrow is pigeonhole (a finite one-to-one map returns) and a rising count (it never returns",
+        "detail": {
+          "lean_ready_bridge": "Physics/Stack/Turn.lean (order_thirty, Mt_pow, thirty_is_shift, thirty_m, never_back) and Physics/Tick/TurnIsArms.lean (Eh_order, two_thirties).",
+          "remaining_gap": "Write a small Lean bridge tying Turn.step / Turn.Mt^30 = 1 (finite state return on 240 roots or Z^8 mod p) and Turn.never_back (when pair alpha beta != 0) to the recurrence/arrow theorems (replacing TopDown/Floor/RecurrenceAndArrow's parked TopDown/Floor/GateOfThree import). Note: Loschmidt's paradox itself stays a reading."
+        }
+      },
+      {
+        "id": "CRY-081",
+        "rung": "names: cosmology",
+        "name": "cosmological redshift",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C5_waits_rule_at_rest",
+        "open_summary": "Waits first for the rule at rest: its one-number half is at E1 (CRY-051); the half from place to place is restated through a copy of the old net placed in E8's lattice (CRY-121), with the net itself (its eight steps and the mean over them),",
+        "detail": {
+          "blocker_class": "C5_waits_rule_at_rest"
+        }
+      },
+      {
+        "id": "CRY-082",
+        "rung": "names: gravity at rest",
+        "name": "Hawking temperature",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C5_waits_rule_at_rest",
+        "open_summary": "Waits first for the rule at rest: its one-number half is at E1 (CRY-051); the half from place to place is restated through a copy of the old net placed in E8's lattice (CRY-121), with the net itself (its eight steps and the mean over them),",
+        "detail": {
+          "blocker_class": "C5_waits_rule_at_rest"
+        }
+      },
+      {
+        "id": "CRY-083",
+        "rung": "names: gravity at rest",
+        "name": "Newton's gravity",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C9_waits_the_walk_body_as_turn",
+        "open_summary": "Waits first for the walk, a body as a turn: no body yet on the clean crystal. Nothing here is a new result; the mark says it is not reached. Ninth hostile read (28 Nov 2026, notes/storeys/second-read-wave-nine.md): CRY-210 gives the potenti",
+        "detail": {
+          "blocker_class": "C9_waits_the_walk_body_as_turn"
+        }
+      },
+      {
+        "id": "CRY-084",
+        "rung": "names: gravity at rest",
+        "name": "gravitational redshift",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C5_waits_rule_at_rest",
+        "open_summary": "In part: redshift at one number is at E1 (CRY-051). Waits first for the rule at rest: its one-number half is at E1 (CRY-051); the half from place to place is restated through a copy of the old net placed in E8's lattice (CRY-121), with the ",
+        "detail": {
+          "blocker_class": "C5_waits_rule_at_rest"
+        }
+      },
+      {
+        "id": "CRY-085",
+        "rung": "names: gravity at rest",
+        "name": "Shapiro delay",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C5_waits_rule_at_rest",
+        "open_summary": "Waits first for the rule at rest: its one-number half is at E1 (CRY-051); the half from place to place is restated through a copy of the old net placed in E8's lattice (CRY-121), with the net itself (its eight steps and the mean over them),",
+        "detail": {
+          "blocker_class": "C5_waits_rule_at_rest"
+        }
+      },
+      {
+        "id": "CRY-086",
+        "rung": "names: gravity at rest",
+        "name": "light bending",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C9_waits_the_walk_body_as_turn",
+        "open_summary": "Waits first for the walk, a body as a turn: no body yet on the clean crystal. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C9_waits_the_walk_body_as_turn"
+        }
+      },
+      {
+        "id": "CRY-087",
+        "rung": "names: gravity at rest",
+        "name": "the post-Newtonian parameters",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C5_waits_rule_at_rest",
+        "open_summary": "Waits first for the rule at rest: its one-number half is at E1 (CRY-051); the half from place to place is restated through a copy of the old net placed in E8's lattice (CRY-121), with the net itself (its eight steps and the mean over them),",
+        "detail": {
+          "blocker_class": "C5_waits_rule_at_rest"
+        }
+      },
+      {
+        "id": "CRY-088",
+        "rung": "names: quantum",
+        "name": "Dirac",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C3_waits_order_of_spin_with_net",
+        "open_summary": "Waits first for the order of spin with a net: not supplied yet (CRY-038: no direction in the room the forces leave alone splits the sixteen). Nothing here is a new result; the mark says it is not reached. Since: a half with a hand is on the",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-319 (Weil16.lean)",
+            "CRY-332 (run 1543)",
+            "CRY-336 (run 1546)",
+            "WeilMatterO8C.lean",
+            "run 1553"
+          ],
+          "new_structure": "16D real orthogonal Weil spinor O(16)/SO(16), 3D A_3 {7,8,9} Bloch/Dirac dispersion D_{A3}(k) with opposite chiral signs on V_+ vs V_-, and 4-fold Kramers/O(8,C) degeneracy on D_{matter}(k)^2.",
+          "remaining_gap": "Dirac operator acts in root/momentum space (A_3 has 1D nodal lines rather than a localized spatial walk with mass and time); missing a physical body/walk in space whose step turns on the spinor; Dirac label stays 'shape, not a result'."
+        }
+      },
+      {
+        "id": "CRY-089",
+        "rung": "names: quantum",
+        "name": "Klein-Gordon",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C3_waits_order_of_spin_with_net",
+        "open_summary": "Waits first for the order of spin with a net: not supplied yet (CRY-038: no direction in the room the forces leave alone splits the sixteen). Nothing here is a new result; the mark says it is not reached. Since: a half with a hand is on the",
+        "detail": {
+          "blocker_class": "C3_waits_order_of_spin_with_net"
+        }
+      },
+      {
+        "id": "CRY-090",
+        "rung": "names: quantum",
+        "name": "Schr\u00f6dinger",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C3_waits_order_of_spin_with_net",
+        "open_summary": "Waits first for the order of spin with a net: not supplied yet (CRY-038: no direction in the room the forces leave alone splits the sixteen). Nothing here is a new result; the mark says it is not reached. Since: a half with a hand is on the",
+        "detail": {
+          "blocker_class": "C3_waits_order_of_spin_with_net"
+        }
+      },
+      {
+        "id": "CRY-091",
+        "rung": "names: quantum",
+        "name": "Heisenberg",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C3_waits_order_of_spin_with_net",
+        "open_summary": "Waits first for the order of spin with a net: not supplied yet (CRY-038: no direction in the room the forces leave alone splits the sixteen). Nothing here is a new result; the mark says it is not reached. Since: a half with a hand is on the",
+        "detail": {
+          "blocker_class": "C3_waits_order_of_spin_with_net"
+        }
+      },
+      {
+        "id": "CRY-092",
+        "rung": "names: quantum",
+        "name": "Ehrenfest",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C3_waits_order_of_spin_with_net",
+        "open_summary": "Waits first for the order of spin with a net: not supplied yet (CRY-038: no direction in the room the forces leave alone splits the sixteen). Nothing here is a new result; the mark says it is not reached. Since: a half with a hand is on the",
+        "detail": {
+          "blocker_class": "C3_waits_order_of_spin_with_net"
+        }
+      },
+      {
+        "id": "CRY-093",
+        "rung": "names: quantum",
+        "name": "Noether",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C3_waits_order_of_spin_with_net",
+        "open_summary": "Waits first for the order of spin with a net: not supplied yet (CRY-038: no direction in the room the forces leave alone splits the sixteen). Nothing here is a new result; the mark says it is not reached. Since: a half with a hand is on the",
+        "detail": {
+          "blocker_class": "C3_waits_order_of_spin_with_net"
+        }
+      },
+      {
+        "id": "CRY-094",
+        "rung": "names: quantum",
+        "name": "special relativity",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C6_waits_place_of_links_and_scattering",
+        "open_summary": "Waits first for the place of links and its scattering: the roof's frame of eight is the old place for a chosen frame (CRY-024). Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C6_waits_place_of_links_and_scattering"
+        }
+      },
+      {
+        "id": "CRY-095",
+        "rung": "names: quantum",
+        "name": "Feynman's sum over paths",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C7_waits_quantum_readings",
+        "open_summary": "Waits first for the quantum readings (the table of joint possibilities, the race, the record, the meeting): not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C7_waits_quantum_readings"
+        }
+      },
+      {
+        "id": "CRY-096",
+        "rung": "names: quantum",
+        "name": "Born's rule",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C7_waits_quantum_readings",
+        "open_summary": "Waits first for the quantum readings (the table of joint possibilities, the race, the record, the meeting): not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-319 (Weil16.lean)",
+            "CRY-332 (run 1543)"
+          ],
+          "new_structure": "16D Euclidean norm preservation by O(16) Weil reflections and 3D Bloch spectral projections with exact squared magnitudes.",
+          "remaining_gap": "Missing all quantum readings on clean crystal (table of joint possibilities, race, record, meeting) and probability/measurement interpretation of squared norms."
+        }
+      },
+      {
+        "id": "CRY-097",
+        "rung": "names: quantum",
+        "name": "Bell's value 2\u221a2",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "B0_withdrawn_wave5_pure_math_proven",
+        "open_summary": "Hostile read 28 Nov 2026, wave five (notes/storeys/second-read-wave-five.md). Loses its standing (withdraws wave four's settling): TopDown/Chi/ChiAlgebra.bell_value is a cosine identity evaluated at four angles, with the grid's four cells written i",
+        "detail": {
+          "blocker_class": "B0_withdrawn_wave5_pure_math_proven"
+        }
+      },
+      {
+        "id": "CRY-098",
+        "rung": "names: quantum",
+        "name": "no signalling",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C4_waits_two_tables_a_place",
+        "open_summary": "Waits first for two tables a place, with light and meetings: the roof's two fours are NOT the old two tables (CRY-119): they are at right angles, so their cross meetings have no odd part; what is supplied is the lines' geometry and two budg",
+        "detail": {
+          "blocker_class": "C4_waits_two_tables_a_place"
+        }
+      },
+      {
+        "id": "CRY-099",
+        "rung": "names: quantum",
+        "name": "gravity entangles two bodies",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C7_waits_quantum_readings",
+        "open_summary": "Waits first for the quantum readings (the table of joint possibilities, the race, the record, the meeting): not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C7_waits_quantum_readings"
+        }
+      },
+      {
+        "id": "CRY-100",
+        "rung": "names: quantum",
+        "name": "Bell's inequality",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C2_waits_horizon_writing_and_ways",
+        "open_summary": "Waits first for the horizon's writing and its ways: not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C2_waits_horizon_writing_and_ways"
+        }
+      },
+      {
+        "id": "CRY-101",
+        "rung": "names: quantum",
+        "name": "Planck's constant",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C3_waits_order_of_spin_with_net",
+        "open_summary": "Waits first for the order of spin with a net: not supplied yet (CRY-038: no direction in the room the forces leave alone splits the sixteen). Nothing here is a new result; the mark says it is not reached. Since: a half with a hand is on the",
+        "detail": {
+          "blocker_class": "C3_waits_order_of_spin_with_net"
+        }
+      },
+      {
+        "id": "CRY-102",
+        "rung": "names: quantum",
+        "name": "no cloning",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C3_waits_order_of_spin_with_net",
+        "open_summary": "Waits first for the order of spin with a net: not supplied yet (CRY-038: no direction in the room the forces leave alone splits the sixteen). Nothing here is a new result; the mark says it is not reached. Since: a half with a hand is on the",
+        "detail": {
+          "blocker_class": "C3_waits_order_of_spin_with_net"
+        }
+      },
+      {
+        "id": "CRY-103",
+        "rung": "names: quantum",
+        "name": "weight against inertia",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C2_waits_horizon_writing_and_ways",
+        "open_summary": "Waits first for the horizon's writing and its ways: not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C2_waits_horizon_writing_and_ways"
+        }
+      },
+      {
+        "id": "CRY-104",
+        "rung": "names: matter",
+        "name": "Reissner-Nordstr\u00f6m",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C4_waits_two_tables_a_place",
+        "open_summary": "Waits first for two tables a place, with light and meetings: the roof's two fours are NOT the old two tables (CRY-119): they are at right angles, so their cross meetings have no odd part; what is supplied is the lines' geometry and two budg",
+        "detail": {
+          "blocker_class": "C4_waits_two_tables_a_place"
+        }
+      },
+      {
+        "id": "CRY-105",
+        "rung": "names: matter",
+        "name": "Coulomb",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C4_waits_two_tables_a_place",
+        "open_summary": "Waits first for two tables a place, with light and meetings: the roof's two fours are NOT the old two tables (CRY-119): they are at right angles, so their cross meetings have no odd part; what is supplied is the lines' geometry and two budg",
+        "detail": {
+          "blocker_class": "C4_waits_two_tables_a_place"
+        }
+      },
+      {
+        "id": "CRY-106",
+        "rung": "names: matter",
+        "name": "Maxwell's equations",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C6_waits_place_of_links_and_scattering",
+        "open_summary": "Waits first for the place of links and its scattering: the roof's frame of eight is the old place for a chosen frame (CRY-024). Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C6_waits_place_of_links_and_scattering"
+        }
+      },
+      {
+        "id": "CRY-107",
+        "rung": "names: matter",
+        "name": "the Lorentz force",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C9_waits_the_walk_body_as_turn",
+        "open_summary": "Waits first for the walk, a body as a turn: no body yet on the clean crystal. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C9_waits_the_walk_body_as_turn"
+        }
+      },
+      {
+        "id": "CRY-108",
+        "rung": "names: matter",
+        "name": "fermion doubling (Nielsen-Ninomiya)",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C6_waits_place_of_links_and_scattering",
+        "open_summary": "Waits first for the place of links and its scattering: the roof's frame of eight is the old place for a chosen frame (CRY-024). Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-332 (run 1543)",
+            "CRY-336 (run 1546)"
+          ],
+          "new_structure": "Exact 3D A_3 FCC Brillouin zone dispersion D_{A3}(k): unperturbed chiral nodal lines plus A_3-shift Weyl-point splitting with exact chiral Jacobian sum (+4 + -4 = 0).",
+          "remaining_gap": "No Lean proof of the A_3 nodal topology yet; lattice is in root/momentum space on 16D rather than a physical space-place scattering lattice (place of links and scattering); fermion-doubling label stays 'shape, not a result'."
+        }
+      },
+      {
+        "id": "CRY-109",
+        "rung": "names: matter",
+        "name": "anomaly cancellation",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C4_waits_two_tables_a_place",
+        "open_summary": "In part: the sixteen's charges are on the clean crystal (CRY-013); that they add to nought in the ways that cancel is restated there for the put-in charge only. Waits first for two tables a place, with light and meetings: the roof's two fou",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-013",
+            "CRY-310",
+            "CRY-332 (run 1543)",
+            "CRY-334 (LadderKernels.lean)",
+            "CRY-336 (WeilMatterO8C.lean)"
+          ],
+          "new_structure": "Beyond CRY-013's put-in charge sums, the 16D Weil spinor carries exact Z_2 chirality P_F = +-1, F_2^8 symplectic Pauli kernels K_neutral / K_charged, and O(8, C) 64-root matter block cancellation.",
+          "remaining_gap": "No 'two tables a place' with light and meetings on a physical space net; charges remain put-in readings and anomaly cancellation is not yet derived dynamically as gauge-current cancellation on spacetime."
+        }
+      },
+      {
+        "id": "CRY-110",
+        "rung": "names: the horizon",
+        "name": "the laws of thermodynamics",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C2_waits_horizon_writing_and_ways",
+        "open_summary": "Waits first for the horizon's writing and its ways: not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C2_waits_horizon_writing_and_ways"
+        }
+      },
+      {
+        "id": "CRY-111",
+        "rung": "names: the horizon",
+        "name": "Tolman's law",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C2_waits_horizon_writing_and_ways",
+        "open_summary": "In part: Tolman at one number is at E1 (CRY-051). Waits first for the horizon's writing and its ways: not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C2_waits_horizon_writing_and_ways"
+        }
+      },
+      {
+        "id": "CRY-112",
+        "rung": "names: the horizon",
+        "name": "the first law of a horizon",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C2_waits_horizon_writing_and_ways",
+        "open_summary": "Waits first for the horizon's writing and its ways: not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C2_waits_horizon_writing_and_ways"
+        }
+      },
+      {
+        "id": "CRY-113",
+        "rung": "names: the horizon",
+        "name": "Unruh",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C9_waits_the_walk_body_as_turn",
+        "open_summary": "Waits first for the walk, a body as a turn: no body yet on the clean crystal. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C9_waits_the_walk_body_as_turn"
+        }
+      },
+      {
+        "id": "CRY-114",
+        "rung": "names: the horizon",
+        "name": "area over four",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C2_waits_horizon_writing_and_ways",
+        "open_summary": "Waits first for the horizon's writing and its ways: not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C2_waits_horizon_writing_and_ways"
+        }
+      },
+      {
+        "id": "CRY-115",
+        "rung": "names: the horizon",
+        "name": "reversible computation (Toffoli, Fredkin, Bennett)",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C2_waits_horizon_writing_and_ways",
+        "open_summary": "Waits first for the horizon's writing and its ways: not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C2_waits_horizon_writing_and_ways"
+        }
+      },
+      {
+        "id": "CRY-116",
+        "rung": "names: the horizon",
+        "name": "Maxwell's demon",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C2_waits_horizon_writing_and_ways",
+        "open_summary": "Waits first for the horizon's writing and its ways: not on the clean crystal yet. Nothing here is a new result; the mark says it is not reached.",
+        "detail": {
+          "blocker_class": "C2_waits_horizon_writing_and_ways"
+        }
+      },
+      {
+        "id": "CRY-130",
+        "rung": "names: the floor",
+        "name": "why three directions and one time",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-318",
+            "CRY-328 (PocketLadder.lean)",
+            "CRY-332",
+            "CRY-334 (LadderKernels.lean)",
+            "CRY-335",
+            "run 1553"
+          ],
+          "new_structure": "E_9 has signature (8, 0, 1) (8 Euclidean + 1 shift delta_9), E_{10} is Lorentzian (9, 1), and D_5 x A_3 (3D) + E_6 x A_3 (3D) decompositions sit inside E_9/E_{10}; run 1553 proves 16D Weil floor obstructs both E_{10} (Schur no-go), E_6 x A_3 (10th node), and D_5 x A_4.",
+          "remaining_gap": "Never reached on either map; structural (8+1) or (9+1) with 3D A_3 is shape only, with no dynamical derivation selecting 3 space + 1 time over other root subsystems."
+        }
+      },
+      {
+        "id": "CRY-131",
+        "rung": "names: cosmology",
+        "name": "the Big Bang",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-132",
+        "rung": "names: cosmology",
+        "name": "heat death",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-133",
+        "rung": "names: cosmology",
+        "name": "the microwave background",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-134",
+        "rung": "names: cosmology",
+        "name": "dark energy",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-135",
+        "rung": "names: cosmology",
+        "name": "dark matter",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-136",
+        "rung": "names: cosmology",
+        "name": "Hubble's law",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-137",
+        "rung": "names: cosmology",
+        "name": "the cosmological principle",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-138",
+        "rung": "names: cosmology",
+        "name": "CP violation and the matter excess",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-139",
+        "rung": "names: cosmology",
+        "name": "structure formation",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-140",
+        "rung": "names: cosmology",
+        "name": "the Chandrasekhar limit",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-141",
+        "rung": "names: cosmology",
+        "name": "inflation",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-142",
+        "rung": "names: cosmology",
+        "name": "the arrow of time",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-337 (run 1549)",
+            "CRY-334 (LadderKernels.lean)"
+          ],
+          "new_structure": "E_9 shift-walk invariant 2f = <x, x> (monotone frame drift in Turn.lean/LadderKernels.lean) and E_{10} billiard positive Lyapunov/Kontoyiannis entropy ~0.133 (CRY-337).",
+          "remaining_gap": "Thermodynamic/cosmological arrow of time on physical macrostates is untouched; E_{10} billiard entropy and E_9 shift drift have no physical coarse-graining or initial low-entropy boundary law."
+        }
+      },
+      {
+        "id": "CRY-143",
+        "rung": "names: Einstein in time",
+        "name": "Einstein's equations in time",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-144",
+        "rung": "names: Einstein in time",
+        "name": "the perihelion advance",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-145",
+        "rung": "names: Einstein in time",
+        "name": "E = mc\u00b2",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-146",
+        "rung": "names: Einstein in time",
+        "name": "Kerr",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-147",
+        "rung": "names: Einstein in time",
+        "name": "the speed of gravity",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-148",
+        "rung": "names: Einstein in time",
+        "name": "Birkhoff's theorem",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-149",
+        "rung": "names: Einstein in time",
+        "name": "time dilation from speed",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-150",
+        "rung": "names: matter",
+        "name": "antimatter",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-332 (run 1543)",
+            "CRY-336 (run 1546)",
+            "WeilMatterO8C.lean"
+          ],
+          "new_structure": "Exact symmetric +-E spectra of D_{A3}(k) and D_{matter}(k) from real skew-symmetric i * M_real chiral/particle-hole pairing.",
+          "remaining_gap": "No localized spatial particle states, second quantization, or charge conjugation on physical spacetime walks."
+        }
+      },
+      {
+        "id": "CRY-151",
+        "rung": "names: matter",
+        "name": "the photon",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-152",
+        "rung": "names: matter",
+        "name": "the fine-structure constant",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-153",
+        "rung": "names: matter",
+        "name": "pair creation",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-154",
+        "rung": "names: matter",
+        "name": "the weak force",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-310",
+            "CRY-332 (run 1543)",
+            "CRY-334 (LadderKernels.lean)"
+          ],
+          "new_structure": "Half-day weakpair roots and F_2^8 Pauli kernel K_charged (order 1536) and chiral P_F = +-1 block structure in 16D.",
+          "remaining_gap": "Weakpair and SU(2)_L labels remain put-in readings; no dynamical gauge boson exchange, symmetry breaking, or force law on spacetime."
+        }
+      },
+      {
+        "id": "CRY-155",
+        "rung": "names: matter",
+        "name": "the strong force",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-310",
+            "CRY-332 (run 1543)",
+            "CRY-334 (LadderKernels.lean)"
+          ],
+          "new_structure": "F_2^8 Pauli kernel K_neutral (fixing 8 storey-5 roots in Lean) and A_2 colour subdiagram structure inside E_8's 16D representation.",
+          "remaining_gap": "Colour labels remain put-in readings; no dynamical SU(3) gauge field, confinement, or hadron states."
+        }
+      },
+      {
+        "id": "CRY-156",
+        "rung": "names: matter",
+        "name": "the Higgs",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-157",
+        "rung": "names: matter",
+        "name": "generations and mixing",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-299",
+            "CRY-310",
+            "CRY-318",
+            "CRY-321",
+            "CRY-323",
+            "CRY-328 (PocketLadder.lean)",
+            "CRY-334 (LadderKernels.lean)",
+            "WeilMatterO8C.lean"
+          ],
+          "new_structure": "Lean-proven 5-rung Coxeter pocket ladder E_9..E_{38} splits 4 copies 3+1 across 100% of E_{13}'s 4,096 cuts (E_{13}_Phi_8 unique primitive 3+1 invariant) and relates 4 copies to K_neutral / K_charged / O(8,C).",
+          "remaining_gap": "Only squared Euclidean projections in turning pockets and copy-permutation groups exist; no dynamical Yukawa/CKM/PMNS mixing amplitudes or physical particle masses exist, and copy/generation labels remain readings."
+        }
+      },
+      {
+        "id": "CRY-158",
+        "rung": "names: matter",
+        "name": "the atomic nucleus",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-159",
+        "rung": "names: matter",
+        "name": "Aharonov-Bohm",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-160",
+        "rung": "names: quantum",
+        "name": "weight equals inertia",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-161",
+        "rung": "names: quantum",
+        "name": "Sorkin's three-slit test",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-162",
+        "rung": "names: quantum",
+        "name": "Pauli exclusion",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-260",
+            "CRY-319 (Weil16.lean)",
+            "CRY-336 (run 1546)"
+          ],
+          "new_structure": "Wait: CRY-260 already noted one-thing-a-place on the stack; CRY-336 adds 4-fold Kramers/O(8,C) algebraic degeneracy on D_{matter}(k)^2.",
+          "remaining_gap": "Still missing a composite two-particle state and an antisymmetric fermion exchange sign on a spatial net."
+        }
+      },
+      {
+        "id": "CRY-163",
+        "rung": "names: quantum",
+        "name": "spin and statistics",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-319 (Weil16.lean)",
+            "CRY-332 (run 1543)",
+            "CRY-336 (run 1546)"
+          ],
+          "new_structure": "Half-integer / spinor double-cover structure (U_k^4 = -I_16 in SO(16), 2^{1+8}_+ Tits cover) and O(8, C) Kramers pairing.",
+          "remaining_gap": "No spatial multi-particle exchange walk or spin-statistics theorem on a physical lattice."
+        }
+      },
+      {
+        "id": "CRY-164",
+        "rung": "names: quantum",
+        "name": "tunnelling",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-165",
+        "rung": "names: quantum",
+        "name": "the hydrogen atom",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-166",
+        "rung": "names: quantum",
+        "name": "degeneracy pressure",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-167",
+        "rung": "names: quantum",
+        "name": "Planck's law",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-168",
+        "rung": "names: quantum",
+        "name": "Lorentz violation on a net",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-332 (run 1543)",
+            "CRY-336 (run 1546)"
+          ],
+          "new_structure": "Exact anisotropic 3D A_3 FCC lattice Bloch dispersion D_{A3}(k) with nodal lines and direction-dependent speeds / discrete point symmetry W(A_3) = S_4.",
+          "remaining_gap": "No physical spacetime Lorentz boost or physical particle propagation on a space net yet; cannot yet compare lattice dispersion anisotropy against physical Lorentz invariance."
+        }
+      },
+      {
+        "id": "CRY-169",
+        "rung": "names: quantum",
+        "name": "superposition and the double slit",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-170",
+        "rung": "names: quantum",
+        "name": "Bell's loopholes: what the model drops",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-171",
+        "rung": "names: quantum",
+        "name": "spin from the net (Stern-Gerlach)",
+        "status": "open",
+        "group": "Group_B_concrete_clean_crystal_structure_gap_named",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "clean_crystal_refs": [
+            "CRY-319 (Weil16.lean)",
+            "CRY-332 (run 1543)"
+          ],
+          "new_structure": "Exact two-valued / 4-qubit Pauli spinor blocks (C^2_{A_3} and C^4_{D_5}) and discrete O(16) Weyl action.",
+          "remaining_gap": "No physical space-place net, magnetic field gradient, or Stern-Gerlach trajectory splitting."
+        }
+      },
+      {
+        "id": "CRY-172",
+        "rung": "names: quantum",
+        "name": "the harmonic oscillator",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-173",
+        "rung": "names: gravity at rest",
+        "name": "Galileo's inertia",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-174",
+        "rung": "names: gravity at rest",
+        "name": "the equivalence principle",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-175",
+        "rung": "names: the horizon",
+        "name": "the second law in time",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-176",
+        "rung": "names: the horizon",
+        "name": "Hawking evaporation",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-177",
+        "rung": "names: the horizon",
+        "name": "Boltzmann's distribution",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-178",
+        "rung": "names: the horizon",
+        "name": "the holographic bound",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-179",
+        "rung": "names: the horizon",
+        "name": "the information puzzle and the Page curve",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-180",
+        "rung": "names: the horizon",
+        "name": "singularities and what replaces them",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-181",
+        "rung": "names: the horizon",
+        "name": "the measurement problem",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-182",
+        "rung": "names: the horizon",
+        "name": "the Bekenstein bound",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-183",
+        "rung": "names: the horizon",
+        "name": "the Margolus-Levitin bound",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C1_not_reached_on_either_map",
+        "open_summary": "Not reached on either map. Nothing here is a new result; the mark says so.",
+        "detail": {
+          "blocker_class": "C1_not_reached_on_either_map"
+        }
+      },
+      {
+        "id": "CRY-188",
+        "rung": "names: gravity at rest",
+        "name": "Schwarzschild",
+        "status": "open",
+        "group": "Group_C_not_yet_touched_by_clean_crystal_263_338",
+        "blocker_class": "C10_custom_multi_support",
+        "open_summary": "Not standing (fifth hostile read, 28 Nov 2026): there is no place and so no distance in CRY-051, and the net with a count on it is still put in. Waits for: a count at a place that the clean crystal supplies; the four that carries the three;",
+        "detail": {
+          "blocker_class": "C10_custom_multi_support"
+        }
+      }
+    ],
+    "recent_crystal_263_to_338": {
+      "total": 76,
+      "proven_ids": [
+        "CRY-292",
+        "CRY-293",
+        "CRY-303",
+        "CRY-308",
+        "CRY-312",
+        "CRY-319",
+        "CRY-324",
+        "CRY-328",
+        "CRY-334"
+      ],
+      "computed_count": 66
+    }
+  },
+  "part3_cry080_lean_check": {
+    "Turn_lean_total_decls": 84,
+    "TurnIsArms_lean_total_decls": 26,
+    "key_Turn_decls": [
+      {
+        "line": 102,
+        "kind": "def",
+        "name": "turn",
+        "sig_head": "(v : Fin 8 \u2192 \u2124) : Fin 8 \u2192 \u2124 :="
+      },
+      {
+        "line": 106,
+        "kind": "def",
+        "name": "turnRev",
+        "sig_head": "(v : Fin 8 \u2192 \u2124) : Fin 8 \u2192 \u2124 :="
+      },
+      {
+        "line": 114,
+        "kind": "def",
+        "name": "Mt",
+        "sig_head": ": Matrix (Fin 8) (Fin 8) \u2124 :="
+      },
+      {
+        "line": 125,
+        "kind": "def",
+        "name": "MtRev",
+        "sig_head": ": Matrix (Fin 8) (Fin 8) \u2124 :="
+      },
+      {
+        "line": 187,
+        "kind": "def",
+        "name": "step",
+        "sig_head": "(v : Fin 8 \u2192 \u2124) : Fin 8 \u2192 \u2124 := Mt *\u1d65 v"
+      },
+      {
+        "line": 205,
+        "kind": "theorem",
+        "name": "turn_eq_mulVec",
+        "sig_head": "(v : Fin 8 \u2192 \u2124) : turn v = Mt *\u1d65 v := by"
+      },
+      {
+        "line": 215,
+        "kind": "theorem",
+        "name": "turn_eq_step",
+        "sig_head": ": turn = step := funext turn_eq_mulVec"
+      },
+      {
+        "line": 217,
+        "kind": "theorem",
+        "name": "turn_isRoot",
+        "sig_head": "{v : Fin 8 \u2192 \u2124} (h : IsRoot E8 v) : IsRoot E8 (turn v) :="
+      },
+      {
+        "line": 228,
+        "kind": "theorem",
+        "name": "iter_eq",
+        "sig_head": "(k : \u2115) (v : Fin 8 \u2192 \u2124) : step^[k] v = (Mt ^ k) *\u1d65 v := iterate_mulVec Mt k v"
+      },
+      {
+        "line": 238,
+        "kind": "theorem",
+        "name": "Mt_pow",
+        "sig_head": ":"
+      },
+      {
+        "line": 247,
+        "kind": "theorem",
+        "name": "order_thirty",
+        "sig_head": ": orderOf Mt = 30 := by"
+      },
+      {
+        "line": 296,
+        "kind": "theorem",
+        "name": "eight_cycles",
+        "sig_head": ":"
+      },
+      {
+        "line": 317,
+        "kind": "theorem",
+        "name": "no_root_fixed",
+        "sig_head": "{v : Fin 8 \u2192 \u2124} (hv : IsRoot E8 v) {k : \u2115} (hk0 : 0 < k) (hk : k < 30) :"
+      },
+      {
+        "line": 406,
+        "kind": "def",
+        "name": "turn9",
+        "sig_head": "(v : Fin 9 \u2192 \u2124) : Fin 9 \u2192 \u2124 :="
+      },
+      {
+        "line": 415,
+        "kind": "def",
+        "name": "M9",
+        "sig_head": ": Matrix (Fin 9) (Fin 9) \u2124 :="
+      },
+      {
+        "line": 445,
+        "kind": "def",
+        "name": "step9",
+        "sig_head": "(v : Fin 9 \u2192 \u2124) : Fin 9 \u2192 \u2124 := M9 *\u1d65 v"
+      },
+      {
+        "line": 467,
+        "kind": "theorem",
+        "name": "M9_pow_thirty",
+        "sig_head": ": M9 ^ 30 = shiftM := by decide +kernel"
+      },
+      {
+        "line": 479,
+        "kind": "theorem",
+        "name": "thirty_is_shift",
+        "sig_head": "(v : Fin 9 \u2192 \u2124) : step9^[30] v = shiftBy beta v := by"
+      },
+      {
+        "line": 483,
+        "kind": "theorem",
+        "name": "thirty_ofPair",
+        "sig_head": "(\u03b1 : Fin 8 \u2192 \u2124) (n : \u2124) :"
+      },
+      {
+        "line": 487,
+        "kind": "theorem",
+        "name": "thirty_on_root",
+        "sig_head": "(\u03b1 : Fin 8 \u2192 \u2124) (n : \u2124) :"
+      },
+      {
+        "line": 493,
+        "kind": "theorem",
+        "name": "thirty_m",
+        "sig_head": "(\u03b1 : Fin 8 \u2192 \u2124) (m : \u2115) :"
+      },
+      {
+        "line": 506,
+        "kind": "theorem",
+        "name": "never_back",
+        "sig_head": "(\u03b1 : Fin 8 \u2192 \u2124) (n : \u2124) (h : pair \u03b1 beta \u2260 0) {m : \u2115} (hm : 0 < m) :"
+      },
+      {
+        "line": 517,
+        "kind": "theorem",
+        "name": "pair_beta_beta",
+        "sig_head": ": pair beta beta = 30 := by decide"
+      },
+      {
+        "line": 521,
+        "kind": "theorem",
+        "name": "shift_counts",
+        "sig_head": ":"
+      },
+      {
+        "line": 614,
+        "kind": "theorem",
+        "name": "nine_cycles",
+        "sig_head": ":"
+      }
+    ],
+    "key_TurnIsArms_decls": [
+      {
+        "line": 87,
+        "kind": "def",
+        "name": "Eh",
+        "sig_head": ": Matrix (Fin 8) (Fin 8) \u2124 :="
+      },
+      {
+        "line": 98,
+        "kind": "theorem",
+        "name": "Eh_part",
+        "sig_head": "(v : Fin 9 \u2192 \u2124) : wOf (Turn.step9 v) = Eh *\u1d65 wOf v := by"
+      },
+      {
+        "line": 104,
+        "kind": "theorem",
+        "name": "Eh_beta",
+        "sig_head": ": Eh *\u1d65 Turn.beta = Turn.beta := by decide +kernel"
+      },
+      {
+        "line": 120,
+        "kind": "def",
+        "name": "Wm",
+        "sig_head": ": Matrix (Fin 8) (Fin 8) \u2124 := wm d70"
+      },
+      {
+        "line": 121,
+        "kind": "def",
+        "name": "Wmi",
+        "sig_head": ": Matrix (Fin 8) (Fin 8) \u2124 := wm d70.reverse"
+      },
+      {
+        "line": 127,
+        "kind": "theorem",
+        "name": "Wm_Wmi",
+        "sig_head": ": Wm * Wmi = 1 := by"
+      },
+      {
+        "line": 131,
+        "kind": "theorem",
+        "name": "Wmi_Wm",
+        "sig_head": ": Wmi * Wm = 1 := by"
+      },
+      {
+        "line": 141,
+        "kind": "theorem",
+        "name": "Eh_conj",
+        "sig_head": ": Eh * Wm = Wm * armsTurn := by"
+      },
+      {
+        "line": 147,
+        "kind": "theorem",
+        "name": "Eh_is_arms",
+        "sig_head": ": Wmi * Eh * Wm = armsTurn := by"
+      },
+      {
+        "line": 178,
+        "kind": "theorem",
+        "name": "armsTurn_fixed",
+        "sig_head": "(v : Fin 8 \u2192 \u2124) :"
+      },
+      {
+        "line": 200,
+        "kind": "theorem",
+        "name": "Eh_fixed",
+        "sig_head": "(v : Fin 8 \u2192 \u2124) : Eh *\u1d65 v = v \u2194 \u2203 t : \u2124, v = t \u2022 Turn.beta := by"
+      },
+      {
+        "line": 253,
+        "kind": "theorem",
+        "name": "Eh_order",
+        "sig_head": ": orderOf Eh = 30 := by"
+      },
+      {
+        "line": 262,
+        "kind": "theorem",
+        "name": "two_thirties",
+        "sig_head": ":"
+      }
+    ],
+    "CRY_080_bridge_specification": {
+      "imports": [
+        "Physics.Storeys.Turn",
+        "Physics.Storeys.TurnIsArms",
+        "Mathlib"
+      ],
+      "finite_return_theorems": [
+        "Turn.order_thirty : orderOf Mt = 30 (and Mt^30 = 1 via Mt_pow)",
+        "Turn.iter_eq : step^[k] v = (Mt ^ k) *\u1d65 v",
+        "Bridge target 1a (vector return): \u2200 v : Fin 8 \u2192 \u2124, step^[30] v = v (and turn^[30] v = v)",
+        "Bridge target 1b (bijective / finite root return): \u2200 r, IsRoot E8 r \u2192 turn^[30] r = r, plus Function.Bijective turn (via turn_turnRev / turnRev_turn)",
+        "Bridge target 1c (nine-turn E8-part return): \u2200 \u03b1 : Fin 8 \u2192 \u2124, \u2200 n : \u2124, wOf (step9^[30] (ofPair \u03b1 n)) = \u03b1, and orderOf Eh = 30 (TurnIsArms.Eh_order)"
+      ],
+      "rising_count_nonreturn_theorems": [
+        "Turn.thirty_on_root : wOf (step9^[30] (ofPair \u03b1 n)) = \u03b1 \u2227 frameOf (step9^[30] (ofPair \u03b1 n)) = n + pair \u03b1 beta",
+        "Turn.thirty_m : \u2200 n : \u2124, step9^[30 * m] (ofPair \u03b1 n) = ofPair \u03b1 (n + m * pair \u03b1 beta)",
+        "Turn.never_back : pair \u03b1 beta \u2260 0 \u2192 0 < m \u2192 step9^[30 * m] (ofPair \u03b1 n) \u2260 ofPair \u03b1 n",
+        "Bridge target 2 (pigeonhole + rising count tie): connect Function.Bijective (step on finite RootSet) -> periodic return (finite_map_returns), and monotone frame-carrying step (frameOf (f x) > frameOf x or strictly monotone drift along 30-step block when pair \u03b1 beta \u2260 0) -> no return (rising_count_never_returns), instantiated on Turn.turn / Turn.step9 with zero parked Gate imports."
+      ],
+      "note_on_212_roots": "From Turn.shift_counts, 28 of the 240 E_8 roots have pair \u03b1 beta = 0 (returning to the same frame after 30 nine-turns), while 212 of the 240 roots have pair \u03b1 beta \u2260 0 and NEVER return under Turn.never_back."
+    }
+  }
+}

@@ -1,0 +1,257 @@
+== 1. g(a) = <W a, theta> = <a, v>, v = W^-1 theta
+v in simple-root coordinates: [-2, -3, -4, -5, -4, -3, -2, -1]  norm <v,v> = 2  height -24  is a root: True
+v in fundamental-weight (= coweight, E8 simply laced) coordinates <v, alpha_i>: [0, -1, -1, 1, 0, 0, 0, 0]
+theta itself: height 29 ; v = -(2,3,4,5,4,3,2,1)? True ; theta - v = [4, 6, 8, 11, 9, 7, 5, 3]  <theta, v> = -1
+  v as a root in the tick's frame (A labels): kind Qbar col 3b wk 2 Q -2/3 T3 -1/2 Y_A -1/6
+  v as a root in the old labels (B labels, same coordinates): cls matter(d[4]) name d Q -1/3 T3 -1/2 Y 1/6
+  B-reading gain vector H^-1 theta_B = g8 v = [0, 0, 0, 1, 0, 0, 0, 0]  old-labels kind of that root:  leptoquark_3_2 None Q -4/3 colour Dynkin (0, -1)
+order of W: 30 ; v = W^-1 theta = W^29 theta;  W-orbit of theta has length 30
+
+== 2. both formulas on all 240 roots
+A (tick's frame): g = -(2/3)C1 -(1/3)C2 - T3 - (Y_A/5 - yp[2]) wrong on 0/240; Q = T3 + Y_A wrong on 0/240
+B (old labels, conjugate tick H, theta_B): g = -(1/3)C1 -(2/3)C2 - T3 - Y_old wrong on 0/240; Q = T3 + Y_old wrong on 0/240
+g_B(g8 a) = g_A(a) (the two readings are one function on relabelled roots), failures: 0
+Y_old(g8 a) = Y_A(a)/5 - yp[2](a) (the marking charge), failures: 0
+Normalisations: C_i = <a, alpha_i^col> = Dynkin label of the colour A2 (pairing with its simple root; triplet (1,0),(-1,1),(0,-1), antitriplet the negatives, gluon roots (1,1),(-1,2),(2,-1) and negatives). Q = T3 + Y in both readings (zero failures above); A uses the tick-frame Y_A = f/6 with f = <a, B_A>, B the old Y_old.
+colour part in e-basis weights (w1+w2+w3=0): A: (2/3)C1+(1/3)C2 = w1 -> True ; B: (1/3)C1+(2/3)C2 = -w3 -> True
+
+== 3. B (old labels): g = -Q_em - c(colour), c = (1/3)C1 + (2/3)C2 = -w3, so -g = Q_em - w3 =: Q_HN
+colourless roots: 72 ; g = -Q_em on all of them: True ; cases failing: 0
+B table: kind | colour | Q_em | g | count   (matter x = x or its antiparticle sign class, copies merged)
+  Higgs_10_6                 -    Q=-1    g=+1  n=6
+  Higgs_10_6                 -    Q=0     g=+0  n=12
+  Higgs_10_6                 -    Q=1     g=-1  n=6
+  W_boson                    -    Q=-1    g=+1  n=1
+  W_boson                    -    Q=1     g=-1  n=1
+  gluon                      g12  Q=0     g=+0  n=1
+  gluon                      g13  Q=0     g=-1  n=1
+  gluon                      g21  Q=0     g=+0  n=1
+  gluon                      g23  Q=0     g=-1  n=1
+  gluon                      g31  Q=0     g=+1  n=1
+  gluon                      g32  Q=0     g=+1  n=1
+  leptoquark_3_2             a1   Q=1/3   g=+0  n=1
+  leptoquark_3_2             a1   Q=4/3   g=-1  n=1
+  leptoquark_3_2             a2   Q=1/3   g=+0  n=1
+  leptoquark_3_2             a2   Q=4/3   g=-1  n=1
+  leptoquark_3_2             a3   Q=1/3   g=-1  n=1
+  leptoquark_3_2             a3   Q=4/3   g=-2  n=1
+  leptoquark_3_2             c1   Q=-1/3  g=+0  n=1
+  leptoquark_3_2             c1   Q=-4/3  g=+1  n=1
+  leptoquark_3_2             c2   Q=-1/3  g=+0  n=1
+  leptoquark_3_2             c2   Q=-4/3  g=+1  n=1
+  leptoquark_3_2             c3   Q=-1/3  g=+1  n=1
+  leptoquark_3_2             c3   Q=-4/3  g=+2  n=1
+  matter d                   a1   Q=1/3   g=+0  n=4
+  matter d                   a2   Q=1/3   g=+0  n=4
+  matter d                   a3   Q=1/3   g=-1  n=4
+  matter d                   c1   Q=-1/3  g=+0  n=4
+  matter d                   c2   Q=-1/3  g=+0  n=4
+  matter d                   c3   Q=-1/3  g=+1  n=4
+  matter d^c                 a1   Q=1/3   g=+0  n=4
+  matter d^c                 a2   Q=1/3   g=+0  n=4
+  matter d^c                 a3   Q=1/3   g=-1  n=4
+  matter d^c                 c1   Q=-1/3  g=+0  n=4
+  matter d^c                 c2   Q=-1/3  g=+0  n=4
+  matter d^c                 c3   Q=-1/3  g=+1  n=4
+  matter e                   -    Q=-1    g=+1  n=4
+  matter e                   -    Q=1     g=-1  n=4
+  matter e^c                 -    Q=-1    g=+1  n=4
+  matter e^c                 -    Q=1     g=-1  n=4
+  matter nu                  -    Q=0     g=+0  n=8
+  matter nu^c                -    Q=0     g=+0  n=8
+  matter u                   a1   Q=-2/3  g=+1  n=4
+  matter u                   a2   Q=-2/3  g=+1  n=4
+  matter u                   a3   Q=-2/3  g=+0  n=4
+  matter u                   c1   Q=2/3   g=-1  n=4
+  matter u                   c2   Q=2/3   g=-1  n=4
+  matter u                   c3   Q=2/3   g=+0  n=4
+  matter u^c                 a1   Q=-2/3  g=+1  n=4
+  matter u^c                 a2   Q=-2/3  g=+1  n=4
+  matter u^c                 a3   Q=-2/3  g=+0  n=4
+  matter u^c                 c1   Q=2/3   g=-1  n=4
+  matter u^c                 c2   Q=2/3   g=-1  n=4
+  matter u^c                 c3   Q=2/3   g=+0  n=4
+  other_triplet_or_10_6      -    Q=-1    g=+1  n=1
+  other_triplet_or_10_6      -    Q=1     g=-1  n=1
+  other_triplet_or_10_6      a1   Q=-2/3  g=+1  n=2
+  other_triplet_or_10_6      a1   Q=1/3   g=+0  n=7
+  other_triplet_or_10_6      a2   Q=-2/3  g=+1  n=2
+  other_triplet_or_10_6      a2   Q=1/3   g=+0  n=7
+  other_triplet_or_10_6      a3   Q=-2/3  g=+0  n=2
+  other_triplet_or_10_6      a3   Q=1/3   g=-1  n=7
+  other_triplet_or_10_6      c1   Q=-1/3  g=+0  n=7
+  other_triplet_or_10_6      c1   Q=2/3   g=-1  n=2
+  other_triplet_or_10_6      c2   Q=-1/3  g=+0  n=7
+  other_triplet_or_10_6      c2   Q=2/3   g=-1  n=2
+  other_triplet_or_10_6      c3   Q=-1/3  g=+1  n=7
+  other_triplet_or_10_6      c3   Q=2/3   g=+0  n=2
+  room_carrier               -    Q=0     g=+0  n=12
+shift s = -g - Q_em = Q_HN - Q_em by colour (B): {'-': ['0'], 'a1': ['-1/3'], 'a2': ['-1/3'], 'a3': ['2/3'], 'c1': ['1/3'], 'c2': ['1/3'], 'c3': ['-2/3'], 'g12': ['0'], 'g13': ['1'], 'g21': ['0'], 'g23': ['1'], 'g31': ['-1'], 'g32': ['-1']}
+Q_HN = -g integer on all 240: True ; histogram {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+triplet roots: (colour, Q_em) -> Q_HN values: {('c1', '-1/3'): [0], ('c1', '-4/3'): [-1], ('c1', '2/3'): [1], ('c2', '-1/3'): [0], ('c2', '-4/3'): [-1], ('c2', '2/3'): [1], ('c3', '-1/3'): [-1], ('c3', '-4/3'): [-2], ('c3', '2/3'): [0]}
+
+== 3'. A (tick's frame): g = -Q_A - w1 + pi,  pi = (4/5) Y_A + yp[2]  (the extra place term)
+identity g = -Q_A - w1 + pi on all 240: True
+colourless roots in A: 72 ; g = -Q_A on them: 40 of 72
+A table: kind | colour | Q_A | g | pi | count
+  L              -    Q=-1    g=+0 pi=-1     n=4
+  L              -    Q=-1    g=+1 pi=0      n=6
+  L              -    Q=0     g=-1 pi=-1     n=4
+  L              -    Q=0     g=+0 pi=0      n=6
+  Lbar           -    Q=0     g=+0 pi=0      n=6
+  Lbar           -    Q=0     g=+1 pi=1      n=4
+  Lbar           -    Q=1     g=-1 pi=0      n=6
+  Lbar           -    Q=1     g=+0 pi=1      n=4
+  Q              c1   Q=-1/3  g=-1 pi=-2/3   n=1
+  Q              c1   Q=-1/3  g=+0 pi=1/3    n=4
+  Q              c1   Q=2/3   g=-2 pi=-2/3   n=1
+  Q              c1   Q=2/3   g=-1 pi=1/3    n=4
+  Q              c2   Q=-1/3  g=+0 pi=-2/3   n=1
+  Q              c2   Q=-1/3  g=+1 pi=1/3    n=4
+  Q              c2   Q=2/3   g=-1 pi=-2/3   n=1
+  Q              c2   Q=2/3   g=+0 pi=1/3    n=4
+  Q              c3   Q=-1/3  g=+0 pi=-2/3   n=1
+  Q              c3   Q=-1/3  g=+1 pi=1/3    n=4
+  Q              c3   Q=2/3   g=-1 pi=-2/3   n=1
+  Q              c3   Q=2/3   g=+0 pi=1/3    n=4
+  Qbar           a1   Q=-2/3  g=+1 pi=-1/3   n=4
+  Qbar           a1   Q=-2/3  g=+2 pi=2/3    n=1
+  Qbar           a1   Q=1/3   g=+0 pi=-1/3   n=4
+  Qbar           a1   Q=1/3   g=+1 pi=2/3    n=1
+  Qbar           a2   Q=-2/3  g=+0 pi=-1/3   n=4
+  Qbar           a2   Q=-2/3  g=+1 pi=2/3    n=1
+  Qbar           a2   Q=1/3   g=-1 pi=-1/3   n=4
+  Qbar           a2   Q=1/3   g=+0 pi=2/3    n=1
+  Qbar           a3   Q=-2/3  g=+0 pi=-1/3   n=4
+  Qbar           a3   Q=-2/3  g=+1 pi=2/3    n=1
+  Qbar           a3   Q=1/3   g=-1 pi=-1/3   n=4
+  Qbar           a3   Q=1/3   g=+0 pi=2/3    n=1
+  W              -    Q=-1    g=+1 pi=0      n=1
+  W              -    Q=1     g=-1 pi=0      n=1
+  X              a1   Q=1/3   g=+1 pi=2/3    n=1
+  X              a1   Q=4/3   g=+0 pi=2/3    n=1
+  X              a2   Q=1/3   g=+0 pi=2/3    n=1
+  X              a2   Q=4/3   g=-1 pi=2/3    n=1
+  X              a3   Q=1/3   g=+0 pi=2/3    n=1
+  X              a3   Q=4/3   g=-1 pi=2/3    n=1
+  X              c1   Q=-1/3  g=-1 pi=-2/3   n=1
+  X              c1   Q=-4/3  g=+0 pi=-2/3   n=1
+  X              c2   Q=-1/3  g=+0 pi=-2/3   n=1
+  X              c2   Q=-4/3  g=+1 pi=-2/3   n=1
+  X              c3   Q=-1/3  g=+0 pi=-2/3   n=1
+  X              c3   Q=-4/3  g=+1 pi=-2/3   n=1
+  d^c            a1   Q=1/3   g=+0 pi=-1/3   n=4
+  d^c            a1   Q=1/3   g=+1 pi=2/3    n=6
+  d^c            a2   Q=1/3   g=-1 pi=-1/3   n=4
+  d^c            a2   Q=1/3   g=+0 pi=2/3    n=6
+  d^c            a3   Q=1/3   g=-1 pi=-1/3   n=4
+  d^c            a3   Q=1/3   g=+0 pi=2/3    n=6
+  dbar           c1   Q=-1/3  g=-1 pi=-2/3   n=6
+  dbar           c1   Q=-1/3  g=+0 pi=1/3    n=4
+  dbar           c2   Q=-1/3  g=+0 pi=-2/3   n=6
+  dbar           c2   Q=-1/3  g=+1 pi=1/3    n=4
+  dbar           c3   Q=-1/3  g=+0 pi=-2/3   n=6
+  dbar           c3   Q=-1/3  g=+1 pi=1/3    n=4
+  e^c            -    Q=1     g=-1 pi=0      n=1
+  e^c            -    Q=1     g=+0 pi=1      n=4
+  ebar           -    Q=-1    g=+0 pi=-1     n=4
+  ebar           -    Q=-1    g=+1 pi=0      n=1
+  gluon          g12  Q=0     g=-1 pi=0      n=1
+  gluon          g13  Q=0     g=-1 pi=0      n=1
+  gluon          g21  Q=0     g=+1 pi=0      n=1
+  gluon          g23  Q=0     g=+0 pi=0      n=1
+  gluon          g31  Q=0     g=+1 pi=0      n=1
+  gluon          g32  Q=0     g=+0 pi=0      n=1
+  nu^c/singlet   -    Q=0     g=-1 pi=-1     n=4
+  nu^c/singlet   -    Q=0     g=+0 pi=0      n=12
+  nu^c/singlet   -    Q=0     g=+1 pi=1      n=4
+  u^c            a1   Q=-2/3  g=+0 pi=-4/3   n=1
+  u^c            a1   Q=-2/3  g=+1 pi=-1/3   n=4
+  u^c            a2   Q=-2/3  g=-1 pi=-4/3   n=1
+  u^c            a2   Q=-2/3  g=+0 pi=-1/3   n=4
+  u^c            a3   Q=-2/3  g=-1 pi=-4/3   n=1
+  u^c            a3   Q=-2/3  g=+0 pi=-1/3   n=4
+  ubar(u)        c1   Q=2/3   g=-1 pi=1/3    n=4
+  ubar(u)        c1   Q=2/3   g=+0 pi=4/3    n=1
+  ubar(u)        c2   Q=2/3   g=+0 pi=1/3    n=4
+  ubar(u)        c2   Q=2/3   g=+1 pi=4/3    n=1
+  ubar(u)        c3   Q=2/3   g=+0 pi=1/3    n=4
+  ubar(u)        c3   Q=2/3   g=+1 pi=4/3    n=1
+shift -g - Q_A by colour (A), place term included: {'-': ['-1', '0', '1'], 'a1': ['-1/3', '-4/3', '2/3'], 'a2': ['-1/3', '2/3', '5/3'], 'a3': ['-1/3', '2/3', '5/3'], 'c1': ['-2/3', '1/3', '4/3'], 'c2': ['-2/3', '-5/3', '1/3'], 'c3': ['-2/3', '-5/3', '1/3'], 'g12': ['1'], 'g13': ['1'], 'g21': ['-1'], 'g23': ['0'], 'g31': ['-1'], 'g32': ['0']}
+A: colour part w1 alone takes (per colour): {'-': ['0'], 'a1': ['-2/3'], 'a2': ['1/3'], 'a3': ['1/3'], 'c1': ['2/3'], 'c2': ['-1/3'], 'c3': ['-1/3'], 'g12': ['1'], 'g13': ['1'], 'g21': ['-1'], 'g23': ['0'], 'g31': ['-1'], 'g32': ['0']}
+pi by kind and place index (tens: place j of the ring of five; fives: pair):
+   ('L', 'pair') {'0': 12, '-1': 8}
+   ('Lbar', 'pair') {'0': 12, '1': 8}
+   ('Q', '0') {'1/3': 6}
+   ('Q', '1') {'1/3': 6}
+   ('Q', '2') {'-2/3': 6}
+   ('Q', '3') {'1/3': 6}
+   ('Q', '4') {'1/3': 6}
+   ('Qbar', '0') {'-1/3': 6}
+   ('Qbar', '1') {'-1/3': 6}
+   ('Qbar', '2') {'2/3': 6}
+   ('Qbar', '3') {'-1/3': 6}
+   ('Qbar', '4') {'-1/3': 6}
+   ('d^c', 'pair') {'2/3': 18, '-1/3': 12}
+   ('dbar', 'pair') {'-2/3': 18, '1/3': 12}
+   ('e^c', '0') {'1': 1}
+   ('e^c', '1') {'1': 1}
+   ('e^c', '2') {'0': 1}
+   ('e^c', '3') {'1': 1}
+   ('e^c', '4') {'1': 1}
+   ('ebar', '0') {'-1': 1}
+   ('ebar', '1') {'-1': 1}
+   ('ebar', '2') {'0': 1}
+   ('ebar', '3') {'-1': 1}
+   ('ebar', '4') {'-1': 1}
+   ('u^c', '0') {'-1/3': 3}
+   ('u^c', '1') {'-1/3': 3}
+   ('u^c', '2') {'-4/3': 3}
+   ('u^c', '3') {'-1/3': 3}
+   ('u^c', '4') {'-1/3': 3}
+   ('ubar(u)', '0') {'1/3': 3}
+   ('ubar(u)', '1') {'1/3': 3}
+   ('ubar(u)', '2') {'4/3': 3}
+   ('ubar(u)', '3') {'1/3': 3}
+   ('ubar(u)', '4') {'1/3': 3}
+Is -g = Q_A + w1 - pi in A an integer-charge assignment with Han-Nambu form? -g integers (all 240): True
+pi on the tens (Q,u^c,e^c): {'-1/3': 12, '1/3': 24, '0': 1, '1': 4, '-2/3': 6, '-4/3': 3} ; on d^c,L,dbar,Lbar (fives and five-bars): {'-2/3': 18, '2/3': 18, '0': 24, '1/3': 12, '-1/3': 12, '1': 8, '-1': 8}
+B: g_B(a) = <a, alpha_4> (hub node 4) on all 240: True ; i.e. Q_HN = -<a, alpha_4>
+pi against (kind, does the label carry place 2): set of (Y_A, pi):
+   ('L', 'no place 2') [('-1/2', '0')]
+   ('L', 'place 2 in label') [('-1/2', '-1')]
+   ('Lbar', 'no place 2') [('1/2', '0')]
+   ('Lbar', 'place 2 in label') [('1/2', '1')]
+   ('Q', 'no place 2') [('1/6', '1/3')]
+   ('Q', 'place 2 in label') [('1/6', '-2/3')]
+   ('Qbar', 'no place 2') [('-1/6', '-1/3')]
+   ('Qbar', 'place 2 in label') [('-1/6', '2/3')]
+   ('d^c', 'no place 2') [('1/3', '2/3')]
+   ('d^c', 'place 2 in label') [('1/3', '-1/3')]
+   ('dbar', 'no place 2') [('-1/3', '-2/3')]
+   ('dbar', 'place 2 in label') [('-1/3', '1/3')]
+   ('e^c', 'no place 2') [('1', '1')]
+   ('e^c', 'place 2 in label') [('1', '0')]
+   ('ebar', 'no place 2') [('-1', '-1')]
+   ('ebar', 'place 2 in label') [('-1', '0')]
+   ('u^c', 'no place 2') [('-2/3', '-1/3')]
+   ('u^c', 'place 2 in label') [('-2/3', '-4/3')]
+   ('ubar(u)', 'no place 2') [('2/3', '1/3')]
+   ('ubar(u)', 'place 2 in label') [('2/3', '4/3')]
+
+== 4. g = +-2 and the zeros
+g = +2: roots [(-2, -3, -4, -5, -4, -3, -2, -1)] equal +-v: [True] ; A kind ['Qbar'] ; B-reading root g8 a: [('leptoquark_3_2', '-4/3', 'c3')]
+g = -2: roots [(2, 3, 4, 5, 4, 3, 2, 1)] equal +-v: [True] ; A kind ['Q'] ; B-reading root g8 a: [('leptoquark_3_2', '4/3', 'a3')]
+g = 0 count: 126 126
+B: zeros are exactly Q_em = w3 (Q_HN = 0): True
+B: the 126 zeros by (colour, Q_em): {('g21', '0'): 1, ('g12', '0'): 1, ('a1', '1/3'): 16, ('a2', '1/3'): 16, ('c2', '-1/3'): 16, ('c1', '-1/3'): 16, ('c3', '2/3'): 10, ('a3', '-2/3'): 10, ('-', '0'): 40}
+B: the 126 zeros by kind (cls with copies merged): {'gluon': 2, 'leptoquark_3_2': 4, 'other_triplet_or_10_6': 32, 'matter(-nu)': 4, 'matter(-u^c)': 4, 'matter(-d^c)': 8, 'matter(-d)': 8, 'matter(-u)': 4, 'matter(-nu^c)': 4, 'matter(nu^c)': 4, 'matter(d)': 8, 'matter(u)': 4, 'matter(d^c)': 8, 'matter(u^c)': 4, 'matter(nu)': 4, 'Higgs_10_6': 12, 'room_carrier': 12}
+A: the 126 zeros by (kind, colour, Q_A): {('dbar', 'c3', '-1/3'): 6, ('d^c', 'a3', '1/3'): 6, ('d^c', 'a1', '1/3'): 4, ('Lbar', '-', '0'): 6, ('ubar(u)', 'c2', '2/3'): 4, ('u^c', 'a2', '-2/3'): 4, ('L', '-', '0'): 6, ('dbar', 'c1', '-1/3'): 4, ('ubar(u)', 'c3', '2/3'): 4, ('Q', 'c3', '2/3'): 4, ('e^c', '-', '1'): 4, ('d^c', 'a2', '1/3'): 6, ('Lbar', '-', '1'): 4, ('Qbar', 'a2', '1/3'): 1, ('Q', 'c2', '-1/3'): 1, ('L', '-', '-1'): 4, ('dbar', 'c2', '-1/3'): 6, ('ebar', '-', '-1'): 4, ('Qbar', 'a3', '-2/3'): 4, ('u^c', 'a3', '-2/3'): 4, ('nu^c/singlet', '-', '0'): 12, ('ubar(u)', 'c1', '2/3'): 1, ('X', 'a3', '1/3'): 1, ('Q', 'c1', '-1/3'): 4, ('Qbar', 'a1', '1/3'): 4, ('X', 'c3', '-1/3'): 1, ('u^c', 'a1', '-2/3'): 1, ('X', 'a1', '4/3'): 1, ('Q', 'c2', '2/3'): 4, ('Qbar', 'a2', '-2/3'): 4, ('X', 'c1', '-4/3'): 1, ('X', 'a2', '1/3'): 1, ('gluon', 'g32', '0'): 1, ('Q', 'c3', '-1/3'): 1, ('Qbar', 'a3', '1/3'): 1, ('gluon', 'g23', '0'): 1, ('X', 'c2', '-1/3'): 1}
+A: zeros with Q_A = 0 and colourless: 24 ; electrically neutral (Q_A=0) among all 240: 46 ; zeros that are electrically charged: 100
+B: neutral under Q_em (Q_em=0) among all 240: 46 ; of the zeros, Q_em != 0: 84 ; Q_em = 0 and g != 0: 4
+sum of 30 gains along the W-orbit = -f(a) (f = <a,B_A>, the day's hypercharge-times-6): True
+
+== 6. the four ticks T_j at E12 (rebuilt as in run1842)
+T_j a = W a + g(a) n_j with g = <a, W^-1 theta>, all j, all 240 roots (rebuilt T_j): True
+conjugate ticks (blockdiag(g8,1)) T_j^B b = H b + g_B(b) n_j with g_B = -Q_HN(b) (old labels), all j, all 240: True
+run1842 results.json gain rows == C8 v (functional on simple-root coords) for all four links: True ; row: [0, -1, -1, 1, 0, 0, 0, 0] ; hist {'-2': 1, '-1': 56, '0': 126, '1': 56, '2': 1}

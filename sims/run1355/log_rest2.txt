@@ -1,0 +1,44 @@
+[   0.0s] part hyper
+[   0.1s] 3a: eight wires +-w_i (cubic Z^8) ball done: exponent 7.489074533910456 B[-1] 4934985233
+[  18.0s] 3a: eight wires +-w_i (cubic Z^8) potential done: orbits 12341 {'loglog_slope': -6.2497502826159685, 'p_with_wall': 6.030000000000001, 'A': 0.08271901452571861, 'wall_c': 1.0917463920292248e-08, 'rel_rms': 0.10563008211950461, 'n_orbits_used': 860, 'range': [3.0, 8.4]}
+[  18.0s] 3b/3c: four wires +-w_i (cubic Z^4) ball done: exponent 3.885114784198775 B[-1] 1797441
+[  39.0s] 3b/3c: four wires +-w_i (cubic Z^4) potential done: orbits 23115 {'loglog_slope': -2.3588746010513897, 'p_with_wall': 2.0100000000000002, 'A': 0.1671198441919285, 'wall_c': 0.0001356642193176842, 'rel_rms': 0.004580747812378884, 'n_orbits_used': 3587, 'range': [3.0, 20.4]}
+[  39.1s] 5: (level, frame) plane, steps (+-1,0),(0,+-1) ball done: exponent 1.9779438457129936 B[-1] 20201
+[  39.2s] 5: (level, frame) plane, steps (+-1,0),(0,+-1) potential done: orbits 5756 {'U_vs_ln_r_slope': -0.15609881832683248, 'rms_resid_ln': 0.00014100107414776914, 'U_vs_r_slope': -0.005248565148141997, 'rms_resid_lin': 0.02550215484072774, 'range': [2.0, 60.0], 'n_orbits_used': 1460}
+[  39.2s] 4: E9 frames along the straight, step +-1 (a line) ball done: exponent 0.9891051271319052 B[-1] 201
+[  39.2s] 4: E9 frames along the straight, step +-1 (a line) potential done: orbits 121 {'U_vs_ln_r_slope': -0.16294795028472017, 'rms_resid_ln': 0.05277524861503039, 'U_vs_r_slope': -0.008264462809917432, 'rms_resid_lin': 2.351632199026509e-15, 'range': [2.0, 60.0], 'n_orbits_used': 59}
+[  39.2s] part sub
+[  39.3s] roots of E8 in the sum-zero space of one four: chain 2-4-3 = A3 (12 roots, face-centred) ball done: exponent 2.925222358488965 B[-1] 221481
+[  39.8s] roots of E8 in the sum-zero space of one four: chain 2-4-3 = A3 (12 roots, face-centred) potential done: orbits 6038 {'loglog_slope': -1.5595983269050109, 'p_with_wall': 1.0000000000000002, 'A': 0.35822881980391663, 'wall_c': 0.008861482348629577, 'rel_rms': 0.0007190439507900221, 'n_orbits_used': 1364, 'range': [3.0, 24.0]}
+[  39.9s] hub's three arms: roots of nodes 2, 3, 5, pairwise orthogonal (6 steps): simple cubic ball done: exponent 2.920684448836785 B[-1] 88641
+[  41.4s] hub's three arms: roots of nodes 2, 3, 5, pairwise orthogonal (6 steps): simple cubic potential done: orbits 12794 {'loglog_slope': -1.5583017903820646, 'p_with_wall': 1.0000000000000002, 'A': 0.4506894634240906, 'wall_c': 0.011162807583051665, 'rel_rms': 0.002749418816714121, 'n_orbits_used': 2882, 'range': [3.0, 24.0]}
+[  41.6s] first four: D4, nodes 2,3,4,5 (24 roots) ball done: exponent 3.8615744600243436 B[-1] 3463321
+[  52.5s] first four: D4, nodes 2,3,4,5 (24 roots) potential done: orbits 13216 {'loglog_slope': -2.3643363664121657, 'p_with_wall': 2.0000000000000004, 'A': 0.1832634628180744, 'wall_c': 0.00019839369057287264, 'rel_rms': 0.00034033578734168565, 'n_orbits_used': 1999, 'range': [3.0, 18.0]}
+[  52.7s] arm of node 5: A4 (20 roots); also the 'room no force touches' (CRY-019, A4) ball done: exponent 3.857527619081833 B[-1] 2526501
+[  74.7s] arm of node 5: A4 (20 roots); also the 'room no force touches' (CRY-019, A4) potential done: orbits 18095 {'loglog_slope': -2.3763693782921615, 'p_with_wall': 2.0000000000000004, 'A': 0.20212723800293053, 'wall_c': 0.00021908693920359463, 'rel_rms': 0.002484138796839293, 'n_orbits_used': 2641, 'range': [3.0, 18.0]}
+[  74.7s] arm of node 3: A2 (6 roots, plane) ball done: exponent 1.9509076554043197 B[-1] 4921
+[  74.8s] arm of node 3: A2 (6 roots, plane) potential done: orbits 501 {'U_vs_ln_r_slope': -0.19316408595534712, 'rms_resid_ln': 8.91525487320427e-05, 'U_vs_r_slope': -0.018389946008016675, 'rms_resid_lin': 0.023551635636273358, 'range': [2.0, 20.0], 'n_orbits_used': 129}
+[  74.8s] arm of node 2: A1 (2 roots, a line) ball done: exponent 0.9756651027707629 B[-1] 81
+[  74.8s] arm of node 2: A1 (2 roots, a line) potential done: orbits 29 {'U_vs_ln_r_slope': -0.21667392372041, 'rms_resid_ln': 0.03325863826459188, 'U_vs_r_slope': -0.024382992454708548, 'rms_resid_lin': 4.176836401752305e-16, 'range': [2.0, 20.0], 'n_orbits_used': 13}
+[  75.0s] roots orthogonal to the top root: E7 (126 roots) ball done: exponent 6.533355508277854 B[-1] 568250433
+[  76.8s] roots orthogonal to the top root: E7 (126 roots) potential done: orbits 3526 {'loglog_slope': -5.085641106071496, 'p_with_wall': 5.000000000000001, 'A': 0.05912361110637094, 'wall_c': 5.063187012671988e-08, 'rel_rms': 0.0033679060374293295, 'n_orbits_used': 322, 'range': [3.0, 9.6]}
+[  76.8s] part mirror
+[  76.9s] E9 mirror graph (9 nodes) from one simple root B 1002 exp-slope -0.040377562957676055 0.1816036042238472 pow-slope -0.7565130005699764 0.3563925451390199
+[  77.0s] E10 mirror graph (10 nodes) from one simple root B 2990 exp-slope -0.10652159516648674 0.2071681983581588 pow-slope -1.6085543996697562 0.5387054634554035
+[  77.0s] part levelone
+[  77.0s] directed (sums of level-one roots only) 1 31
+[  77.0s] directed (sums of level-one roots only) 2 301
+[  77.0s] directed (sums of level-one roots only) 3 1701
+[  77.0s] directed (sums of level-one roots only) 4 6951
+[  77.0s] directed (sums of level-one roots only) 5 22827
+[  77.1s] directed (sums of level-one roots only) 6 63987
+[  77.4s] directed (sums of level-one roots only) 7 159027
+[  78.1s] directed (sums of level-one roots only) 8 359502
+[  79.7s] directed (sums of level-one roots only) 9 752752
+[  79.7s] with opposites (60 steps) 1 61
+[  79.7s] with opposites (60 steps) 2 1041
+[  79.7s] with opposites (60 steps) 3 9061
+[  79.8s] with opposites (60 steps) 4 51725
+[  80.4s] with opposites (60 steps) 5 221017
+[  83.1s] with opposites (60 steps) 6 765141
+[  83.1s] done

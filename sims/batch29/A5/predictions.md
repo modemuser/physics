@@ -1,0 +1,10 @@
+# Predictions for A5: Amplitudes on the ring of five by place
+
+Written BEFORE `run.py` or any execution.
+
+1. **Amplitudes across places:** For every `TL` kind, `a_{5,1}^2` and `a_{5,2}^2` are constant across all 5 places / 10 pairs (`e^c` and `Q` and `u^c`: `(1+√5)/25` and `(√5-1)/25`? Wait: `r_5 = (a_{5,1}^2 + a_{5,2}^2)/2 = 4/25` for `e^c`, so `a_{5,1}^2 + a_{5,2}^2 = 8/25`! Specifically `(4 ± 4/√5)/25`? Let's check exact `a_{5,1}^2, a_{5,2}^2` in `ℚ(√5)`!).
+2. **Phases as a ladder across places:** Since `W` shifts `χ_k → χ_{k+1}`, `g_t(W α) = g_{t+1}(α)`, so the phase `c_{5,k}` shifts by **exactly `2πk/5`** (`72°` for `k=1`, `144°` for `k=2`) per step around the ring of five (`1 → 2 → 3 → 4 → X → 1`). Thus the phases `c_{5,k}` ARE an exact arithmetic ladder mod `2π` across the 5 places!
+3. **Phase differences between joined `(a_L, b_R)` and `cos(Δc)`:**
+   - For a joined pair `(a_L, b_R)` with `a_L + b_R + h = 0`: the phase difference `c_{5,k}(a_L) - c_{5,k}(b_R)` depends ONLY on the relative ring-of-five position of `a_L`'s place(s) and `b_R`'s place(s).
+   - For `h` fixed on `{4, X}`, `e` has `((1,2), 3)`, `((1,3), 2)`, `((2,3), 1)`: places `(1,2)` and `(2,3)` are adjacent (symmetric around `2`), while `(1,3)` is separation 2, so `cos(Δc_{5,k})` will take **at most 2 distinct values** across the 3 generations (`1` and `3` equal, `2` different) — and possibly all 3 equal if `cos(Δc)` cancels! Wait: in `A2`, `⟨P_5 a_L, P_5 b_R⟩` was constant across all 30 triples! Notice `a_{5,1} b_{5,1} cos(Δc_1) + a_{5,2} b_{5,2} cos(Δc_2) = 2 ⟨P_5 a_L, P_5 b_R⟩ / 5`, which is constant! We predict `cos(Δc_{5,1})` and `cos(Δc_{5,2})` are exact elements of `ℚ(√5)` and take at most 2 values (if they even vary at all — wait: for `e`, `(1,2)` and `(2,3)` vs `(1,3)`: in `(1,2)` the midpoint is `1.5`, distance to `3` is `1.5`; in `(1,3)` the midpoint is `2`, distance to `2` is `0`! So `Δc` WILL differ between `((1,2),3)`/`((2,3),1)` and `((1,3),2)`!).
+   - And in `u` (`Q` on `1` place, `u^c` on `1` place), `(4, X)` and `(X, 4)` are adjacent (separation `±1` mod 5), giving 1 value of `cos(Δc)`.

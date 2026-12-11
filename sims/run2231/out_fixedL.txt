@@ -1,0 +1,131 @@
+
+=== L=8 K=2 seed=0 n=480 rho=0.117  meetings/chronon 323, link firings/chronon 128  [1s]
+  pooled             51866 ev    +1.55 +-  1.23 %
+  noncomoving        51668 ev    +1.46 +-  1.23 %
+  comoving             198 ev   +21.59 +- 18.23 %
+  first              32152 ev    +6.89 +-  1.56 %
+  repeat             19516 ev    -7.35 +-  1.99 %
+  repeat_found       19258 ev    -7.45 +-  2.00 %
+  repeat_far           258 ev    +0.02 +- 16.54 %
+  windows (300 ticks): +5.35  -0.60  +0.16  +7.70  -0.38  +2.12  -3.05
+
+=== L=8 K=2 seed=1 n=480 rho=0.117  meetings/chronon 330, link firings/chronon 132  [1s]
+  pooled             52152 ev    -0.05 +-  1.22 %
+  noncomoving        52152 ev    -0.05 +-  1.22 %
+  comoving               0 ev     n/a
+  first              33082 ev    +4.00 +-  1.53 %
+  repeat             19070 ev    -7.09 +-  2.01 %
+  repeat_found       18738 ev    -6.73 +-  2.03 %
+  repeat_far           332 ev   -26.40 +- 14.62 %
+  windows (300 ticks): +7.65  -1.82  -1.26  -3.85  +0.30  +1.85  -3.46
+
+=== L=8 K=4 seed=0 n=960 rho=0.234  meetings/chronon 542, link firings/chronon 229  [2s]
+  pooled            187185 ev    -0.25 +-  0.64 %
+  noncomoving       187055 ev    -0.19 +-  0.64 %
+  comoving             130 ev   -81.78 +- 22.81 %
+  first             126110 ev    +3.00 +-  0.78 %
+  repeat             60945 ev    -6.76 +-  1.13 %
+  repeat_found       50045 ev    -7.41 +-  1.24 %
+  repeat_far         10900 ev    -3.79 +-  2.66 %
+  windows (300 ticks): +3.01  +0.18  +0.71  +1.16  -0.65  -3.17  -2.93
+
+=== L=8 K=4 seed=1 n=960 rho=0.234  meetings/chronon 546, link firings/chronon 232  [3s]
+  pooled            186545 ev    +0.29 +-  0.65 %
+  noncomoving       186529 ev    +0.29 +-  0.65 %
+  comoving              16 ev   -34.20 +- 74.67 %
+  first             124740 ev    +2.51 +-  0.79 %
+  repeat             61789 ev    -4.19 +-  1.12 %
+  repeat_found       50286 ev    -5.89 +-  1.25 %
+  repeat_far         11503 ev    +3.22 +-  2.60 %
+  windows (300 ticks): +1.98  +0.63  +1.75  -2.19  -2.22  +0.38  +1.72
+
+=== L=8 K=8 seed=0 n=1920 rho=0.469  meetings/chronon 856, link firings/chronon 370  [5s]
+  pooled            592313 ev    -0.11 +-  0.36 %
+  noncomoving       592260 ev    -0.11 +-  0.36 %
+  comoving              53 ev    -4.19 +- 29.30 %
+  first             427238 ev    +1.48 +-  0.43 %
+  repeat            165022 ev    -4.26 +-  0.69 %
+  repeat_found      103155 ev    -7.84 +-  0.87 %
+  repeat_far         61867 ev    +1.73 +-  1.13 %
+  windows (300 ticks): -0.39  +0.52  +0.68  -0.78  +0.52  +0.23  -1.57
+
+=== L=8 K=8 seed=1 n=1920 rho=0.469  meetings/chronon 858, link firings/chronon 371  [6s]
+  pooled            591632 ev    -0.16 +-  0.36 %
+  noncomoving       591564 ev    -0.16 +-  0.36 %
+  comoving              68 ev   +29.63 +- 32.98 %
+  first             425946 ev    +1.39 +-  0.43 %
+  repeat            165618 ev    -4.17 +-  0.69 %
+  repeat_found      103295 ev    -8.31 +-  0.87 %
+  repeat_far         62323 ev    +2.69 +-  1.12 %
+  windows (300 ticks): -0.21  +1.49  -0.45  -0.23  -0.91  +0.54  -1.33
+
+=== L=8 K=16 seed=0 n=3840 rho=0.938  meetings/chronon 1072, link firings/chronon 465  [9s]
+  pooled           1482433 ev    +0.23 +-  0.23 %
+  noncomoving      1482290 ev    +0.23 +-  0.23 %
+  comoving             143 ev    -2.03 +- 22.73 %
+  first            1201148 ev    +1.20 +-  0.25 %
+  repeat            281142 ev    -3.90 +-  0.53 %
+  repeat_found      148394 ev    -9.02 +-  0.72 %
+  repeat_far        132748 ev    +1.81 +-  0.76 %
+  windows (300 ticks): -0.30  +0.01  +0.48  +1.54  +0.16  -0.77  +0.48
+
+=== L=8 K=16 seed=1 n=3840 rho=0.938  meetings/chronon 1041, link firings/chronon 452  [12s]
+  pooled           1444955 ev    +0.19 +-  0.23 %
+  noncomoving      1444814 ev    +0.19 +-  0.23 %
+  comoving             141 ev   -31.34 +- 24.17 %
+  first            1168559 ev    +1.19 +-  0.26 %
+  repeat            276255 ev    -4.06 +-  0.53 %
+  repeat_found      146018 ev    -8.83 +-  0.73 %
+  repeat_far        130237 ev    +1.27 +-  0.77 %
+  windows (300 ticks): -0.62  -0.26  +0.87  +0.15  -0.31  +0.13  +1.34
+
+=== L=8 K=32 seed=0 n=7680 rho=1.875  meetings/chronon 836, link firings/chronon 362  [16s]
+  pooled           2301261 ev    +0.17 +-  0.18 %
+  noncomoving      2301025 ev    +0.17 +-  0.18 %
+  comoving             236 ev   -17.87 +- 17.67 %
+  first            2103413 ev    +0.66 +-  0.19 %
+  repeat            197612 ev    -5.05 +-  0.63 %
+  repeat_found      115689 ev    -8.79 +-  0.82 %
+  repeat_far         81923 ev    +0.23 +-  0.97 %
+  windows (300 ticks): +0.20  +1.10  +0.63  -0.57  +0.07  -0.02  -0.23
+
+=== L=8 K=32 seed=1 n=7680 rho=1.875  meetings/chronon 843, link firings/chronon 366  [20s]
+  pooled           2319357 ev    +0.18 +-  0.18 %
+  noncomoving      2319145 ev    +0.18 +-  0.18 %
+  comoving             212 ev    -2.81 +- 18.80 %
+  first            2125629 ev    +0.65 +-  0.19 %
+  repeat            193516 ev    -4.95 +-  0.63 %
+  repeat_found      114507 ev    -8.97 +-  0.83 %
+  repeat_far         79009 ev    +0.88 +-  0.99 %
+  windows (300 ticks): +0.16  +0.12  +0.45  +0.71  +0.43  -0.19  -0.41
+
+=== L=8 K=64 seed=0 n=15360 rho=3.750  meetings/chronon 280, link firings/chronon 121  [26s]
+  pooled           1478166 ev    +0.28 +-  0.23 %
+  noncomoving      1476978 ev    +0.33 +-  0.23 %
+  comoving            1188 ev   -76.86 +-  9.58 %
+  first            1452232 ev    +0.42 +-  0.23 %
+  repeat             24746 ev    -5.07 +-  1.76 %
+  repeat_found       24062 ev    -4.61 +-  1.79 %
+  repeat_far           684 ev   -20.70 +- 10.46 %
+  windows (300 ticks): +0.53  +0.20  +0.59  +0.41  +0.34  +0.48  -0.58
+
+=== L=8 K=64 seed=1 n=15360 rho=3.750  meetings/chronon 282, link firings/chronon 122  [31s]
+  pooled           1488024 ev    -0.15 +-  0.23 %
+  noncomoving      1486759 ev    -0.12 +-  0.23 %
+  comoving            1265 ev   -64.30 +-  9.39 %
+  first            1461526 ev    -0.02 +-  0.23 %
+  repeat             25233 ev    -5.43 +-  1.75 %
+  repeat_found       24519 ev    -5.36 +-  1.77 %
+  repeat_far           714 ev    -7.98 +- 10.58 %
+  windows (300 ticks): +0.83  -0.05  -0.91  +0.07  +0.30  -0.36  -0.98
+
+=== L=8 K=128 seed=0 n=30720 rho=7.500  meetings/chronon 39, link firings/chronon 17  [41s]
+  pooled            363228 ev    +0.21 +-  0.46 %
+  noncomoving       360824 ev    +0.55 +-  0.46 %
+  comoving            2404 ev   -85.48 +-  7.53 %
+  first             358785 ev    +0.61 +-  0.47 %
+  repeat              2039 ev    -8.57 +-  6.20 %
+  repeat_found        2039 ev    -8.57 +-  6.20 %
+  repeat_far             0 ev     n/a
+  windows (300 ticks): -0.31  +0.23  +0.66  +0.42  +0.42  -0.15  +0.27
+done fixedL [41s]

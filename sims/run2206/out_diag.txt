@@ -1,0 +1,13 @@
+diagnostic (added after the fit was seen): correlation of the formula residual (measured - calc) with -dE_shell:
+   all                                   2540  r = +0.159;  mean -dE (walk) -0.0099
+   A>=40                                 2301  r = +0.176;  mean -dE (walk) -0.0101
+   N or Z in 50,82,126                    129  r = +0.161;  mean -dE (walk) +0.0066
+   150<=A<=190 (deformed rare earths)     512  r = +0.449;  mean -dE (walk) -0.0192
+   A>208                                  376  r = -0.288;  mean -dE (walk) -0.0118
+sign of dE: negative (closed) on 460 of 2540 ; dE > +0.01 (strongly open, spherical) on 1184
+
+diagnostic, linear least squares on the residual, outside the no-loss rule (extra fitted numbers counted):
+   c only                     coef 15.1                               mean miss 1.700, rms 2.202
+   c + constant               coef 31.32, 0.3684                      mean miss 1.682, rms 2.184
+   c + constant + A           coef 30.57, 0.4497, -0.0006663          mean miss 1.684, rms 2.184
+   constant + A (no shell)    coef 0.2849, -0.001698                  mean miss 1.691, rms 2.210

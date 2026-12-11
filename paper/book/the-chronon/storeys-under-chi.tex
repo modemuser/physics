@@ -1,0 +1,87 @@
+\section{Roots with mutual inner product $+1$: each takes the orthogonal roots one step down the E-series, and five is the only number the Coxeter element keeps}\label{storeys-under-chi}
+
+We take several chronons at once, and show two things about them: that what is perpendicular to $k$ of them is a root system that goes down the exceptional series one storey for each, and that the tick keeps exactly one number of them, five. The first is the chain of grand unification, walked one root at a time; the second is what makes five special among the numbers from one to eight.
+
+\paragraph{A set of chronons}
+Take roots of E8 that all have the inner product $+1$ with one another, and call each a $\chi$. A root \emph{meets} a $\chi$ when their inner product is not zero, and it meets none of a set when it is perpendicular to every member. For every such set of $k$, the roots that meet none of them are a root system of their own, and it goes down the exceptional series one storey for each $\chi$:
+
+\begin{center}\begin{tabular}{p{0.5\linewidth}llllll}\hline
+number of $\chi$ & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
+roots that meet none & 126 & 72 & 40 & 20 & 8 & 2 \\
+their type & $E_7$ & $E_6$ & $D_5$ & $A_4$ & $A_2 \times A_1$ & $A_1$ \\
+as a group & $E_7$ & $E_6$ & $SO(10)$ & $SU(5)$ & $SU(3) \times SU(2)$ &  \\
+\hline\end{tabular}\end{center}
+
+This is the chain of grand unification, walked one root at a time. At five what is left is exactly $SU(3) \times SU(2)$: in the tick's own labels, the six gluons and the two W. A sixth leaves a single $A_1$. The counts and the types are theorems in Lean for every such set, not for one chain of them \mk{L CRY-1684}.
+
+Five is also the only number the tick keeps. A set that the tick $W$ carries into itself has its sum on the one line the tick leaves fixed, and that forces
+
+\[k(k+1) = 30\,m^2, \qquad\text{which for } k \le 8 \text{ holds only at } k = 5,\ m = \pm 1 .\]
+
+Of all such sets of every size the tick carries exactly one set of five, and its opposite, into itself, in each of the 256 orders of the nine reflections. This too is a theorem in Lean \mk{L CRY-1685}. The five it keeps are the subject of the section `The five $\chi$'.
+
+The structure is the table and the uniqueness of five. The reading is in the names: that the eight roots left at five are the gluons and the W is the dictionary of the tick's own labels, and what it means that a sixth $\chi$ cannot be kept is not settled.
+
+\paragraph{Sets with all products $+1$}
+Let $\chi_1, \dots, \chi_k$ be roots with $\langle\chi_i, \chi_j\rangle = 1$ for $i \ne j$. Their Gram matrix is $I + J$, with $J$ the matrix of ones, and on a combination $\sum_i a_i\chi_i$ the form is
+
+\[\Big\langle \sum_i a_i\chi_i,\ \sum_i a_i\chi_i \Big\rangle = \sum_i a_i^2 + \Big(\sum_i a_i\Big)^2 ,\]
+
+a sum of squares. So the $\chi$ are linearly independent and there are at most eight of them; and their sum has squared length
+
+\[\Big\langle \sum_i \chi_i,\ \sum_i \chi_i \Big\rangle = k(k+1) = 2,\ 6,\ 12,\ 20,\ 30,\ 42,\ 56,\ 72 \qquad (k = 1, \dots, 8).\]
+
+Both statements are proved by algebra for all such families, and such families exist for every $k$ from one to eight \mk{CRY-1684}. Computed exactly, and not in Lean: there are $240$, $6720$, $60\,480$, $241\,920$, $483\,840$, $483\,840$, $207\,360$ and $17\,280$ such sets for $k = 1, \dots, 8$ \mk{C CRY-1675, CRY-1684}.
+
+\paragraph{What meets none of them}
+For a set $S$ of $k$ such roots let $S^\perp$ be the roots with product $0$ with every member. The theorem, for every $S$ \mk{CRY-1684}:
+
+\begin{center}\begin{tabular}{llp{0.5\linewidth}}\hline
+$k$ & roots in $S^\perp$ & a base of $S^\perp$ has the Cartan matrix of \\ \hline
+1 & 126 & $E_7$ \\
+2 & 72 & $E_6$ \\
+3 & 40 & $D_5$ \\
+4 & 20 & $A_4$ \\
+5 & 8 & $A_2 \times A_1$ \\
+6 & 2 & $A_1$ \\
+7 & 0, or 2 & nothing, or $A_1$ \\
+8 & 0 & nothing \\
+\hline\end{tabular}\end{center}
+
+The type is proved, not read off the count: for each $k$ there is a base of $S^\perp$ whose products are the entries of the named Cartan matrix and in which every root of $S^\perp$ is a whole-number combination with coefficients of one sign. The proof classifies the sets first. Every ordered family of up to six such roots is carried by a product of reflections in roots, an element of E8's Weyl group, onto the first members of one fixed family of eight; so one typed case for each $k$ gives all \mk{CRY-1684}.
+
+Two corrections to the first survey \mk{CRY-1675}, which walked one chain and read the types off the counts, come with the theorem.
+
+\emph{The sixth skips a storey.} One to five $\chi$ leave $E_7$, $E_6$, $D_5$, $A_4$ and $A_2 \times A_1$, the storeys seven down to three of the diagram: one storey for each $\chi$. The sixth leaves one $A_1$ with two roots, which is the first storey's count; the second storey is $A_1 + A_1$ with four roots. So `what is perpendicular to $k$ such roots is the storey $8 - k$' is true for $k \le 5$ and false at six \mk{CRY-1684}.
+
+\emph{Sevens are of two kinds.} Every set of seven either leaves no root, and then exactly one root has product $+1$ with all seven, or leaves two roots, an $A_1$, and then no root has product $+1$ with all seven (Lean). Computed exactly: $138\,240$ sets of seven are of the first kind, each inside exactly one set of eight, and $69\,120$ of the second, inside no set of eight; from any six, two of the three candidates for a seventh give the first kind and one the second. These are two orbits of the Weyl group; for every other $k$ the sets are one orbit \mk{CRY-1684, CRY-1675}.
+
+The series $E_7$, $E_6$, $SO(10)$, $SU(5)$ is the textbook chain of unification groups, the last that of Georgi and Glashow \cite{georgi1974}. The section on the roots by storeys climbs it upward a node at a time; here it is walked downward, by perpendicularity to one more root at each step.
+
+\paragraph{At five}
+Take the five of the section `The five $\chi$'. With four of them the roots that meet none are the six gluons, the two W and twelve more, an $A_4$; with all five, the six gluons and the two W and nothing else (computed) \mk{CRY-1675}. In Lean: a root is perpendicular to the five exactly when its kind, in the tick's own labels, is gluon or W \mk{CRY-1684}. A sixth root with product $+1$ to all five can be chosen in six ways, all of kind X, and leaves two of the gluons (computed) \mk{CRY-1675}.
+
+All $483\,840$ sets of five are one orbit of the Weyl group: $696\,729\,600 / 483\,840 = 1440 = 120 \times 12$, the order of the stabiliser, which is the permutations of the five times the Weyl group of the eight roots that meet none \mk{CRY-1675, CRY-1699}. So by the form alone no five is singled out. The tick singles one out.
+
+\paragraph{Only five is kept}
+Let $W$ be the tick, in any of the 256 orders of the nine. For every $k \ge 1$ and every family of $k$ roots with mutual products $+1$ \mk{CRY-1685}:
+
+\begin{itemize}
+\item the tick carries the set into itself if and only if it fixes the sum;
+\item it fixes the sum if and only if $k = 5$ and the set is that order's five or their opposites.
+\end{itemize}
+The chain of the proof is short. The tick is one to one, so a set carried into itself is permuted and its sum is fixed. Every whole-number vector fixed by the tick is a whole multiple of the day vector $b$, with $\langle b, b\rangle = 30$. So $k(k+1) = 30\,m^2$, and with $k \le 8$ only $k = 5$, $m = \pm1$ is left. A five that sums to $\mp b$ is the five of the section `The five $\chi$' or their opposites \mk{CRY-1677}, and those the tick does carry round \mk{CRY-1678}. The statement is for the tick itself and a set as a whole; powers of the tick keep more, and $W^5$ fixes each of the five. Run again by enumeration: of the $1\,501\,680$ sets of sizes one to eight, exactly two are carried into themselves, both of size five, in each of the 256 orders \mk{CRY-1685}.
+
+\paragraph{Fives inside other kinds}
+The five that the tick keeps are five right-handed electrons, one at each of the five places. One root at each place with all ten products $+1$ exists inside other kinds as well: three times among the right-handed up quarks (one for each colour) and six times among the quark doublets (one for each colour and isospin), and as often among their opposites. Each such five has a sum of squared length 30 and eight roots that meet none. The tick fixes none of these sums and carries none of these sets into itself (computed exactly, all $243$ and $7776$ choices) \mk{C CRY-1699}.
+
+\paragraph{Relatives in print}
+The second $SU(5)$ that acts on the five, and E6, E7 and $SO(10)$ as the types of curves and points, are the common ground of F-theory model building at a point of E8 (Heckman, Tavanfar and Vafa, arXiv:0906.0581; Dudas and Palti, arXiv:0912.0853; Baume, Palti and Schwieger, arXiv:1502.03878). A chain of what is perpendicular to one, two and more roots of mutual product $+1$ we have not found in those three papers; the series itself is standard mathematics \mk{CRY-1628}.
+
+\paragraph{What is put in, and what stays open}
+\begin{itemize}
+\item What it means for the model that a sixth, a seventh or an eighth $\chi$ cannot be kept by the tick. That a sixth breaks colour, being of kind X, is a reading \mk{CRY-1675}.
+\item The sign of the day vector, and so which of the two fives, is not decided \mk{CRY-1685}.
+\item A tick moved by an element of the Weyl group would keep one of the other fives, with other labels. This was not looked at \mk{CRY-1699}.
+\item Not in Lean: the numbers of sets; that both kinds of seven occur; that the two roots left by a six which contains the five are gluons \mk{CRY-1684}.
+\end{itemize}

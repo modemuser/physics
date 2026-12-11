@@ -1,0 +1,39 @@
+[
+  {
+    "title": "The 4 pi period of a spin-1/2 interferometer from the event's weights: a chronon turned by theta on one line gives exit weights (1 +- cos(theta/2))/2 for every spin state; a full turn swaps the exits, two restore them",
+    "statement": "Computed exactly (run 2224; sympy, symbolic in theta, every chronon a, real or complex, every axis). With the tower's L_a (ThirdsOnLinks; left multiplication by i, j, k) and q(theta) = cos(theta/2) + sin(theta/2) n.L: Re<a, q a> = cos(theta/2)|a|^2, so event - turn - event weighs w+- = |a|^2 (1 +- cos(theta/2))/2. theta = pi: q = L_a, 1/2 : 1/2; theta = 2 pi: q = -1, exits swapped; 4 pi: restored. The observed spin turns by theta: h(qa) = R(theta) h(a) for the Hopf vector h(a) = a i abar. The fringe does not depend on the spin state (unpolarised beams show it at full visibility). At the machine's angles theta = 2 pi k/n: n = 2: 1/2, 0, 1; n = 3: 3/4, 1/4; n = 5: 1/2 + phi/4, 1/4 + phi/4, 3/4 - phi/4, 1/2 - phi/4; n = 8: 1/2 +- sqrt2/4 at 90 and 270 degrees; n = 24: 1/2 + (sqrt2 + sqrt6)/8 at 30 degrees, 1/2 + sqrt3/4 at 60. The weight at a turn of order m needs the cosine of order 2m and lies in Q(sqrt2, sqrt3, sqrt5) iff m in {1, 2, 3, 4, 5, 6, 12}: the machine's own turns of orders 8, 20, 24 (45, 18, 15 degrees) give spinor weights outside that field (cos 22.5, cos 9, cos 7.5 degrees).",
+    "open": "Rests on: the spin turn by theta is L_q with q = exp(theta n.L/2) (the half turn is L_a), and on CRY-2041's weights as chances (continuum premise). Which plane of an E8 turn the chronon's spin sees is not decided; the field growing to Q(cos 22.5, cos 9, cos 7.5 degrees) for the spinor is a lead, not looked at. Lean draft in sims/run2224/lab_notes.md.",
+    "status": "computed",
+    "kind": "result",
+    "weight": "minor",
+    "see": ["CRY-2041", "CRY-169", "CRY-737", "CRY-785", "CRY-772"],
+    "lean": []
+  },
+  {
+    "title": "Two particles on one event of two: bosons leave together and fermions apart, P_c = (1 -+ |<1|2>|^2)/2; the exchange rule of CRY-772 carried to two places pins only the spin part, forces the spins into the singlet (where fermions bunch), and does not contain the measured same-spin electron pairs",
+    "statement": "Computed exactly (run 2224; sympy, lines x C^d, d = 2, 4). Event U x U on one particle per input, |<u|v>|^2 = c^2: bosons P(2,0) = P(0,2) = (1 + c^2)/4, P(1,1) = (1 - c^2)/2; fermions P(2,0) = P(0,2) = (1 - c^2)/4, P(1,1) = (1 + c^2)/2; distinguishable 1/4, 1/4, 1/2. With X_a = SWAP (L_a x L_a) on line x four numbers (X_x X_y X_z = SWAP still): the one-per-line states with one sign s under all three have dimension 4 for each s and all have the spins in the singlet; with the same second factor (R_z x R_z = -1) s = -1 gives P_c = 0 (singlet fermions bunch) and s = +1 gives P_c = 1. The measured input (same spin, same second factor, product, total swap -1) is not a state of the rule: |(E_x -+ 1) psi| = |(E_y -+ 1) psi| = sqrt2; with Pauli's sign carried to every state its P_c = 1. Spin one (half turns square to +1): internal only s = +1 is forced (dimension 3 against 0); with a line label both signs occur (9 and 3).",
+    "open": "Put in for the antibunching of electrons (H-131): the statistics of two alike walkers is the exchange sign of their internal states carried to the whole state, line included; CRY-772 names what might force it (exchange as a full turn of one frame), not done. Plus CRY-785's same second factor (already counted). Sources from memory: Liu 1998, Bocquillon 2013, Burkard-Loss-Sukhorukov 2000.",
+    "status": "computed",
+    "kind": "result",
+    "weight": "minor",
+    "see": ["CRY-772", "CRY-785", "CRY-766", "CRY-2041"],
+    "lean": []
+  },
+  {
+    "title": "The Hong-Ou-Mandel dip decides what light is when it crosses an event: a lonely spin-1/2 chronon with Pauli's sign gives a peak (V = -1, broken); the spin-one band of CRY-820 gives the dip exactly (V = 1, with the boson sign carried); a bound pair of fermion chronons gives V = -cos(pi sqrt(1 - P)), needing purity P below 0.09 for V above 0.99",
+    "statement": "Computed (run 2224). (A) Light as the S8 = -1 spin-one band of one walker (CRY-820), boson sign carried: P_c = (1 - |<1|2>|^2)/2, P(2,0) = P(0,2) = (1 + |<1|2>|^2)/4, V = 1 exactly. (B) Light as two fermion chronons bound at one place, A^dag = sum sqrt(lambda_k) a^dag_k b^dag_k, P = sum lambda_k^2: an event acting on each chronon splits one photon with chance 1/2; the substitution A_0^dag -> (A_0^dag + A_1^dag)/sqrt2 gives P_c = 0 but norm 1 - P (not unitary); the unitary pair hopping exp(pi K/4), K = A_1^dag A_0 - h.c., gives for equal Schmidt numbers (exact, three-state closure) P_c = cos^2((pi/2) sqrt(1 - P)), V = -cos(pi sqrt(1 - P)) = 1 - pi^2 P^2/8 + O(P^3), matching Fock-space numbers (digits) for d = 2..5; V = 0.9, 0.99, 0.999 need P <= 0.267, 0.088, 0.028; an unentangled pair (P = 1) antibunches fully. (C) Light in flight as a lonely chronon (a walker's four numbers, spin 1/2) with CRY-785's sign: P_c = (1 + |<1|2>|^2)/2 -> 1, a peak where every experiment has a dip; with each chronon's partner at its source P_c = (1 + tr rho1 rho2)/2 (digits, six cases): still a peak; with opposite second factors the photons are distinguishable, P_c = 1/2.",
+    "open": "Reading C is excluded by the measured dip (V above 0.9 routinely, from memory: Hong, Ou, Mandel 1987). Reading A rests on CRY-820 (a reading) and on the carried boson sign (put in). Reading B rests on a model of how an event moves a bound pair (three tried) and on a purity no record gives. Lead, not tested: if what crosses the event is the lonely chronon's square (light-like, even in the chronon), its sign is +1 and the dip holds; that is A's sign said again, not derived. Tied to H-017 (Pryce).",
+    "status": "computed",
+    "kind": "result",
+    "weight": "major",
+    "see": ["CRY-820", "CRY-622", "CRY-785", "CRY-772", "CRY-2041"],
+    "lean": []
+  },
+  {
+    "diamonds": {
+      "H-129": "filled: w = (1 +- cos(theta/2))/2 exact for every spin state; 2 pi swaps, 4 pi restores; rests on q = exp(theta n.L/2) and CRY-2041",
+      "H-130": "not decided: in part with light as CRY-820's spin-one band (V = 1, boson sign carried); broken with light as a lonely spin-1/2 chronon (V = -1); bound fermion pair V = -cos(pi sqrt(1-P)), P not fixed",
+      "H-131": "in part: P_c = (1 + |<1|2>|^2)/2 exact with Pauli's sign carried to all states; CRY-785's own sign covers only spin singlets, which bunch"
+    }
+  }
+]

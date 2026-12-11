@@ -1,0 +1,94 @@
+\section{Spacetime as the complement of E8}\label{space-time}
+
+This section delivers the signature of spacetime. We show that the part of $E_n$ perpendicular to E8 is spanned by null vectors that all pair to $-1$, that its form has exactly one time direction at every storey, and that at E12 it is three directions of space and one of time. What the choice of E12 rests on is one observation, the number of directions of space; the section says what that choice is and how narrow it is, and what in the literature comes nearest.
+
+\subsection*{An old question, turned round}
+
+Where spacetime sits in the exceptional series has been asked for a long time. One proposal placed gravity and the particles together inside E8 \cite{lisi2007}; a theorem then showed that no real form of E8 holds the Lorentz group together with a chiral generation \cite{distler2009}. Others looked above E8: at E10, whose Weyl chamber is the billiard of gravity near a singularity \cite{damour2002,damour2003}, and at E11, proposed as the symmetry of eleven-dimensional supergravity, where spacetime coordinates are taken from a representation of the algebra \cite{west2001,kleinschmidt2004}. In both, spacetime is there from the start or is read from a representation; neither takes it from the lattice. Closest to what follows, Truini, Marrani, Rios and Irwin extended E8 by four nodes to E12 with E8's roots as the particle labels and read the four-dimensional Lorentzian complement as momentum space, before passing to a Borcherds algebra of the same rank; they did not obtain a lattice or a walk \cite{truini2020}. Here the same complement is spanned by four null vectors, and these are read as the links of a lattice.
+
+We turn the question round. E8 is the particles and holds no direction in which anything moves. Spacetime is what the lattice gains \emph{above} E8: the part of each larger lattice that is perpendicular to E8,
+
+\[\text{complement of } E_8 \text{ in } E_n \;=\; U \oplus A_{n-10}, \qquad \text{signature } (n - 9,\ 1) ,\]
+
+a light-cone plane $U$, the lattice spanned by two null vectors $\delta, \delta'$ with $\langle\delta, \delta'\rangle = -1$, and a root lattice beside it. The complement grows by one dimension a storey, has exactly one time direction at every storey, is spanned by $n - 8$ null vectors with all mutual products $-1$, and at E12 is three of space and one of time, with the form $x^2 + y^2 + z^2 - t^2$. These are theorems in Lean \mk{L CRY-1598, CRY-1599, CRY-531}. That twelve is the storey to read is the observed number of directions of space, not derived. We found no earlier statement of this in the literature on E10, E11 and Lorentzian lattices; the pieces are known (E10's lattice is E8 with a hyperbolic plane), and the reading of the complement as spacetime with its null basis is, as far as we can tell, new.
+
+\subsection*{The theorem}
+
+For $n > 8$ let $E_n$ be the diagram $T_{2,3,n-3}$ that continues E8's chain: E12 is a chain of eleven nodes with one more hung on the third. Inside the root lattice of $E_{9+d}$ take the complement of E8, the integer vectors orthogonal to E8's eight simple roots. It contains $d + 1$ vectors $n_1, \dots, n_{d+1}$, the links, with
+
+\[\langle n_i, n_i\rangle = 0, \qquad \langle n_i, n_j\rangle = -1 \ \ (i \ne j), \qquad G = 1 - J ,\]
+
+$J$ the matrix of ones. On a combination $v = \sum_j a_j n_j$ the form is
+
+\[\langle v, v\rangle = \sum_j a_j^2 - \Big(\sum_j a_j\Big)^2 = -2\sum_{i<j} a_i a_j ,\]
+
+and for any number $q$ of such vectors
+
+\[\det(1 - J) = 1 - q, \qquad \text{signature } (q - 1,\ 1):\]
+
+the form is positive on the hyperplane $\sum_j a_j = 0$ and negative along the one direction $w = \sum_j n_j$, with $\langle w, w\rangle = q - q^2$ \mk{L CRY-541}. So there is one time direction, however many null vectors there are, and it is their sum. The table lists the storeys.
+
+\begin{center}\begin{tabular}{llp{0.5\linewidth}l}\hline
+storey & $d$ & complement of E8 & determinant \\ \hline
+E9 & 0 & one null direction $\delta$, the straight of the stack of frames & 0 \\
+E10 & 1 & signature (1,1): one of space, one of time & $-1$ \\
+E11 & 2 & signature (2,1) & $-2$ \\
+\textbf{E12} & \textbf{3} & \textbf{signature (3,1): three of space, one of time} & $-3$ \\
+$E_{9+d}$ & $d$ & signature $(d, 1)$, $d + 1$ null vectors each way & $-d$ \\
+\hline\end{tabular}\end{center}
+
+At E12 the four null vectors have $\det G = -3$, the determinant of E12 itself, and the form on their span is equivalent to
+
+\[x^2 + y^2 + z^2 - t^2 ;\]
+
+every plane in it holds a vector of positive length. These are theorems, proved in Lean with no hypotheses beyond the diagram: the Gram matrix of the four inside the $12 \times 12$ matrix of E12 \mk{L CRY-531}, and the signature and equivalence \mk{L CRY-130, CRY-541}. For every $d$ the $d + 1$ null vectors, their Gram matrix $1 - J$ and its determinant $-d$ are a theorem as well \mk{L CRY-879}; that they are a basis of the complement and its shortest null vectors is computed exactly for $d = 1, \dots, 8$ \mk{C CRY-532}. At E12 the spanning is a theorem: every integer vector orthogonal to E8 is an integer combination of the four \mk{L CRY-871}; that they are the shortest null vectors there is computed exactly. For $d = 3$ the space parts of the links are $\tfrac12(\pm1, \pm1, \pm1)$ with an even number of minus signs, and with the backward four they are the eight nearest-neighbour steps of the body-centred cubic lattice \mk{C CRY-532}.
+
+\subsection*{Node by node}
+
+The same complement can be built one node at a time. Let $\delta$ be the null vector of affine E8, the level, and $a_{10}, \dots, a_n$ the simple roots of the nodes past nine. For $n = 10$ to $16$ the vectors $\delta, a_{10}, \dots, a_n$ are orthogonal to E8, and
+
+\[\delta' = a_{10} + \delta: \qquad \langle\delta, \delta\rangle = \langle\delta', \delta'\rangle = 0, \qquad \langle\delta, \delta'\rangle = -1 .\]
+
+The two span the hyperbolic plane $U$, a light cone with one direction of space. A change of basis of determinant 1 turns the table of products of $\delta, a_{10}, \dots, a_n$ into that of $U$ plus the root lattice $A_{n-10}$, and the signature is $(n - 9, 1)$: a theorem in Lean for these seven storeys \mk{L CRY-1598}, first computed for $n = 9$ to $14$ \mk{C CRY-1511}.
+
+\begin{center}\begin{tabular}{lp{0.5\linewidth}ll}\hline
+storey & added & null links & space + time \\ \hline
+E9 & $\delta$, the level & 1 & 0 + 1 \\
+E10 & $\delta'$, the plane $U$ & 2 & 1 + 1 \\
+E11 & one root ($A_1$) & 3 & 2 + 1 \\
+\textbf{E12} & a second root ($A_2$, a triangle lattice) & \textbf{4} & \textbf{3 + 1} \\
+\hline\end{tabular}\end{center}
+
+The null links are $\delta$, $\delta'$ and $\delta + \delta' + a$ for roots $a$ of the added part; at $E_n$ a set with all mutual products $-1$ has $n - 8$ members \mk{C CRY-1511}, \mk{L CRY-1599}. The reflection in node 10 exchanges $\delta$ and $\delta'$ and fixes the $A$ lattice beside them, so it swaps the two null coordinates of any vector of the complement, while the eight reflections of E8 fix both; a theorem in Lean for every storey from E10 up \mk{L CRY-1600}. A root's two counts are not its two null coordinates there: no such relation was found \mk{CRY-1600}.
+
+The table's first row belongs to the chapters on the frame and on E9: there the complement of E8 is the single null direction $\delta$ along which the frames stack. Each storey above adds one more null direction, and each is the straight of a stack of its own. So the stack of frames and spacetime are one construction: E9 has one null direction and no space, E10 two and one direction of space, E12 four and the three we see. The next section makes this exact at E12: the frame number along a link is, up to sign, the coordinate along that link.
+
+\subsection*{What the theorem says}
+
+Three things come with it, none of them assumed.
+
+\emph{One time.} The signature is $(d, 1)$ at every storey: the climb adds directions of space and never a second time. The time direction is the sum of the null vectors.
+
+\emph{Null directions first.} The complement is not spanned by axes of space and an axis of time but by null vectors, $d + 1$ of them, all alike: any two pair to $-1$. Space and time are what their differences and their sum look like. At E12 the four are the four links of the rest of the paper.
+
+\emph{The coin is a reflection.} The Grover coin on $q$ links, the operator that the section on the Grover coin in $W(E_8)$ finds in E8's Weyl group, is here minus the reflection in the time direction,
+
+\[S = \tfrac{2}{q}\,J - 1 = -s_w, \qquad S^2 = 1, \qquad S^{\mathsf T}(1 - J)\,S = 1 - J ,\]
+
+so it is a symmetry of the form \mk{L CRY-541, CRY-531}.
+
+\subsection*{Why E12, and how narrow the choice is}
+
+Nothing in the construction picks $d = 3$: it works alike at every storey. We take E12 because three is the observed number of directions of space. That is one observation, used once, and it is the only thing in this chapter taken from measurement; with it the lattice of the next section, its two cones and the walks follow. It is counted once \mk{R CRY-540}, and why the series is read at twelve is open. The choice is narrower than it looks, in three ways, each with a section or a record of its own.
+
+\emph{A step.} The walk of the later sections turns a walker about every direction of space as it steps, and on $d + 1$ links that takes $d$ real matrices that square to $-1$ and anticommute in pairs. By the classical theorem of Hurwitz and Radon, proved here in Lean, such a set exists if and only if $d + 1$ is $1$, $2$, $4$ or $8$ \mk{L CRY-877}: a walker with spin can exist only at E9, E10, E12 and E16. The walk on eight links exists, built from the octonions; its step depends on the order of its moves \mk{L CRY-908}, and no order is selected \mk{C CRY-906}, so four is the largest number of links with one step. At E16 the eight null links contain 70 lattices of our kind; against one of them the others share three, two, one or no links (16, 36, 16, 1), and every vertex lies in exactly one copy of each \mk{L CRY-901}; and a walker of the four-link walk has zero amplitude onto links outside its four \mk{C CRY-905}; a set extended along a pairing of the four links with the other four is at rest in 16 of the 70 at once, and none in more \mk{L CRY-920}. The section on storeys that carry a step has the theorem and the table of storeys.
+
+\emph{Four that all meet.} Four vectors of squared length 2 with all mutual products $-1$ and pairwise perpendicular E8 parts exist in $E_n$ exactly from $n = 12$ \mk{L CRY-1691}. This is a condition under which twelve is the first storey, not a derivation of twelve; the section on chronons that all meet states it with what the condition admits.
+
+\emph{Orbits.} The steady count around a body, which the chapter on gravity reads as its field, is harmonic on the lattice and falls as $1/r^{d-2}$ in $d$ directions of space \mk{C CRY-900}: it grows with distance for $d = 1$, is $1/r$ for $d = 3$ and $1/r^5$ for $d = 7$. A circular orbit in a potential $-k/r^n$ has $V''(r_c) = n(2-n)\,k/r_c^{\,n+2}$ and is stable only for $n < 2$ \mk{L CRY-988}. So with one direction of space nothing escapes and nothing orbits, with seven every orbit falls in or flies off, and three is the only one of the three in which a body can circle another; with the clock and the ruler of the chapter on gravity carried to seven directions the same holds for every radius, and at three the last stable orbit is the known one at $6M$ \mk{L CRY-943}. This is Ehrenfest's argument \cite{ehrenfest1917,tegmark1997}, reached here from the count on the lattice. It assumes the walk's step as stated and a steady count falling as $1/r^{d-2}$.
+
+One more property is twelve's alone among E10 to E16: each link is a weight of the chain of nodes 7 to $n$ plus one common vector $\kappa$ with $\langle\kappa, \kappa\rangle = (12 - n)/(n - 5)$, null only at twelve \mk{CRY-1601}; the section on the row of seven has it. None of these derives twelve.
+
+\subsection*{What is put in, and what is open}
+
+Put in: $n = 12$, that is $d = 3$, space-time read from E12, the storey whose perpendicular to E8 has three directions of space \mk{R CRY-540, CRY-130}; and E8 with the order of its nodes \mk{CRY-026}. Open is why $d = 3$ rather than 1 or 7. That the $n - 8$ null vectors span the whole complement over the integers is a theorem at twelve only \mk{L CRY-871}; for the other storeys it is computed \mk{C CRY-532}. The decomposition $U \oplus A_{n-10}$ is in Lean for $n = 10$ to $16$, not above \mk{L CRY-1598}. No dynamics is in this section; it begins in the section on the two walks.

@@ -1,0 +1,621 @@
+=== 0. Reproduction of CRY-1621 ===
+roots by number of links occupied: {0: 2, 2: 12, 3: 80, 4: 146}
+roots with a zero day sum on link i (i = 0..3): [28, 28, 28, 28] ; 4 x 28 = 112 = 80 + 2 x 12 + 4 x 2
+STRUCTURE: link i is empty for alpha iff <alpha, b_i> = 0, b_i = C4^(-i) b: iff the generation C4^i alpha has day sum 0.
+  in the tick's frame Y = -f/6, so the roots with link 0 empty are the 28 of hypercharge zero: {'gluon': 6, 'nu^c/singlet': 20, 'W': 2}
+  old labels of the roots with link 0 empty: {'other_triplet_or_10_6': 8, 'u^c': 2, 'Higgs_10_6': 4, 'nu': 1, '-d^c': 2, '-u^c': 2, '-d': 2, '-u': 1, 'd': 2, 'u': 1, 'd^c': 2, '-nu': 1}
+
+=== 1. The 80 roots on three links (old labels; tick's-frame kind beside) ===
+root | old kind, generation, colour | tick's-frame kind, colour | frame | missing link | day sum f | own time T
+(-1, 0, -1, -1, -1, -1, 0, 0) | -d -1 c1b | nu^c/singlet 1 | (0, 3, 2, 1) | 0 | 0 | 6
+(0, 0, -1, -1, -1, -1, 0, 0) | -d -1 c2b | d^c 3b | (-2, 1, 0, -1) | 2 | -2 | -2
+(-1, 0, -1, -1, -1, -1, -1, 0) | -d -2 c1b | Qbar 3b | (1, 0, 3, 2) | 1 | 1 | 6
+(0, 0, -1, -1, -1, -1, -1, 0) | -d -2 c2b | Q 3 | (-1, -2, 1, 0) | 3 | -1 | -2
+(-1, 0, -1, -1, -1, -1, -1, -1) | -d -3 c1b | dbar 3 | (2, 1, 0, 3) | 2 | 2 | 6
+(0, 0, -1, -1, -1, -1, -1, -1) | -d -3 c2b | nu^c/singlet 1 | (0, -1, -2, 1) | 0 | 0 | -2
+(1, 3, 3, 5, 4, 3, 2, 1) | -d -4 c1b | L 1 | (3, 2, 1, 0) | 3 | 3 | 6
+(2, 3, 3, 5, 4, 3, 2, 1) | -d -4 c2b | Qbar 3b | (1, 0, -1, -2) | 1 | 1 | -2
+(-1, -1, -1, -2, -2, -1, 0, 0) | -d^c -1 c2 | d^c 3b | (-2, 1, 0, -1) | 2 | -2 | -2
+(-1, -1, -2, -2, -2, -1, 0, 0) | -d^c -1 c3 | nu^c/singlet 1 | (0, 3, 2, 1) | 0 | 0 | 6
+(-1, -1, -1, -2, -2, -1, -1, 0) | -d^c -2 c2 | Q 3 | (-1, -2, 1, 0) | 3 | -1 | -2
+(-1, -1, -2, -2, -2, -1, -1, 0) | -d^c -2 c3 | Qbar 3b | (1, 0, 3, 2) | 1 | 1 | 6
+(-1, -1, -1, -2, -2, -1, -1, -1) | -d^c -3 c2 | gluon 8 | (0, -1, -2, 1) | 0 | 0 | -2
+(-1, -1, -2, -2, -2, -1, -1, -1) | -d^c -3 c3 | dbar 3 | (2, 1, 0, 3) | 2 | 2 | 6
+(1, 2, 3, 4, 3, 3, 2, 1) | -d^c -4 c2 | Qbar 3b | (1, 0, -1, -2) | 1 | 1 | -2
+(1, 2, 2, 4, 3, 3, 2, 1) | -d^c -4 c3 | L 1 | (3, 2, 1, 0) | 3 | 3 | 6
+(-1, -2, -2, -3, -2, -1, 0, 0) | -nu -1 0 | Lbar 1 | (-3, 0, -1, -2) | 1 | -3 | -6
+(-1, -2, -2, -3, -2, -1, -1, 0) | -nu -2 0 | d^c 3b | (-2, -3, 0, -1) | 2 | -2 | -6
+(-1, -2, -2, -3, -2, -1, -1, -1) | -nu -3 0 | Q 3 | (-1, -2, -3, 0) | 3 | -1 | -6
+(1, 1, 2, 3, 3, 3, 2, 1) | -nu -4 0 | nu^c/singlet 1 | (0, -1, -2, -3) | 0 | 0 | -6
+(0, -1, 0, -1, -1, -1, 0, 0) | -u -1 c3b | Q 3 | (-1, 2, 1, 0) | 3 | -1 | 2
+(0, -1, 0, -1, -1, -1, -1, 0) | -u -2 c3b | nu^c/singlet 1 | (0, -1, 2, 1) | 0 | 0 | 2
+(0, -1, 0, -1, -1, -1, -1, -1) | -u -3 c3b | Qbar 3b | (1, 0, -1, 2) | 1 | 1 | 2
+(2, 2, 4, 5, 4, 3, 2, 1) | -u -4 c3b | dbar 3 | (2, 1, 0, -1) | 2 | 2 | 2
+(-1, -1, -1, -2, -1, -1, 0, 0) | -u^c -1 c2 | Lbar 1 | (-3, 0, -1, -2) | 1 | -3 | -6
+(-1, -1, -2, -2, -1, -1, 0, 0) | -u^c -1 c3 | Q 3 | (-1, 2, 1, 0) | 3 | -1 | 2
+(-1, -1, -1, -2, -1, -1, -1, 0) | -u^c -2 c2 | d^c 3b | (-2, -3, 0, -1) | 2 | -2 | -6
+(-1, -1, -2, -2, -1, -1, -1, 0) | -u^c -2 c3 | gluon 8 | (0, -1, 2, 1) | 0 | 0 | 2
+(-1, -1, -1, -2, -1, -1, -1, -1) | -u^c -3 c2 | Q 3 | (-1, -2, -3, 0) | 3 | -1 | -6
+(-1, -1, -2, -2, -1, -1, -1, -1) | -u^c -3 c3 | Qbar 3b | (1, 0, -1, 2) | 1 | 1 | 2
+(1, 2, 3, 4, 4, 3, 2, 1) | -u^c -4 c2 | nu^c/singlet 1 | (0, -1, -2, -3) | 0 | 0 | -6
+(1, 2, 2, 4, 4, 3, 2, 1) | -u^c -4 c3 | dbar 3 | (2, 1, 0, -1) | 2 | 2 | 2
+(-1, -2, -2, -3, -3, -2, -2, -1) | Higgs_10_6 None 0 | dbar 3 | (2, 0, 2, 4) | 1 | 2 | 8
+(-1, -2, -2, -3, -3, -2, -1, 0) | Higgs_10_6 None 0 | nu^c/singlet 1 | (0, 2, 4, 2) | 0 | 0 | 8
+(-1, -1, -2, -3, -2, -2, -2, -1) | Higgs_10_6 None 0 | d^c 3b | (-2, -4, -2, 0) | 3 | -2 | -8
+(-1, -1, -2, -3, -2, -2, -1, 0) | Higgs_10_6 None 0 | ubar(u) 3 | (-4, -2, 0, -2) | 2 | -4 | -8
+(1, 1, 2, 3, 2, 2, 1, 0) | Higgs_10_6 None 0 | u^c 3b | (4, 2, 0, 2) | 2 | 4 | 8
+(1, 1, 2, 3, 2, 2, 2, 1) | Higgs_10_6 None 0 | dbar 3 | (2, 4, 2, 0) | 3 | 2 | 8
+(1, 2, 2, 3, 3, 2, 1, 0) | Higgs_10_6 None 0 | nu^c/singlet 1 | (0, -2, -4, -2) | 0 | 0 | -8
+(1, 2, 2, 3, 3, 2, 2, 1) | Higgs_10_6 None 0 | d^c 3b | (-2, 0, -2, -4) | 1 | -2 | -8
+(1, 0, 1, 1, 1, 1, 0, 0) | d 1 c1 | nu^c/singlet 1 | (0, -3, -2, -1) | 0 | 0 | -6
+(0, 0, 1, 1, 1, 1, 0, 0) | d 1 c2 | dbar 3 | (2, -1, 0, 1) | 2 | 2 | 2
+(1, 0, 1, 1, 1, 1, 1, 0) | d 2 c1 | Q 3 | (-1, 0, -3, -2) | 1 | -1 | -6
+(0, 0, 1, 1, 1, 1, 1, 0) | d 2 c2 | Qbar 3b | (1, 2, -1, 0) | 3 | 1 | 2
+(1, 0, 1, 1, 1, 1, 1, 1) | d 3 c1 | d^c 3b | (-2, -1, 0, -3) | 2 | -2 | -6
+(0, 0, 1, 1, 1, 1, 1, 1) | d 3 c2 | nu^c/singlet 1 | (0, 1, 2, -1) | 0 | 0 | 2
+(-1, -3, -3, -5, -4, -3, -2, -1) | d 4 c1 | Lbar 1 | (-3, -2, -1, 0) | 3 | -3 | -6
+(-2, -3, -3, -5, -4, -3, -2, -1) | d 4 c2 | Q 3 | (-1, 0, 1, 2) | 1 | -1 | 2
+(1, 1, 1, 2, 2, 1, 0, 0) | d^c 1 c2b | dbar 3 | (2, -1, 0, 1) | 2 | 2 | 2
+(1, 1, 2, 2, 2, 1, 0, 0) | d^c 1 c3b | nu^c/singlet 1 | (0, -3, -2, -1) | 0 | 0 | -6
+(1, 1, 1, 2, 2, 1, 1, 0) | d^c 2 c2b | Qbar 3b | (1, 2, -1, 0) | 3 | 1 | 2
+(1, 1, 2, 2, 2, 1, 1, 0) | d^c 2 c3b | Q 3 | (-1, 0, -3, -2) | 1 | -1 | -6
+(1, 1, 1, 2, 2, 1, 1, 1) | d^c 3 c2b | gluon 8 | (0, 1, 2, -1) | 0 | 0 | 2
+(1, 1, 2, 2, 2, 1, 1, 1) | d^c 3 c3b | d^c 3b | (-2, -1, 0, -3) | 2 | -2 | -6
+(-1, -2, -3, -4, -3, -3, -2, -1) | d^c 4 c2b | Q 3 | (-1, 0, 1, 2) | 1 | -1 | 2
+(-1, -2, -2, -4, -3, -3, -2, -1) | d^c 4 c3b | Lbar 1 | (-3, -2, -1, 0) | 3 | -3 | -6
+(1, 2, 2, 3, 2, 1, 0, 0) | nu 1 0 | L 1 | (3, 0, 1, 2) | 1 | 3 | 6
+(1, 2, 2, 3, 2, 1, 1, 0) | nu 2 0 | dbar 3 | (2, 3, 0, 1) | 2 | 2 | 6
+(1, 2, 2, 3, 2, 1, 1, 1) | nu 3 0 | Qbar 3b | (1, 2, 3, 0) | 3 | 1 | 6
+(-1, -1, -2, -3, -3, -3, -2, -1) | nu 4 0 | nu^c/singlet 1 | (0, 1, 2, 3) | 0 | 0 | 6
+(-1, -1, -1, -2, -2, -2, -2, -1) | other_triplet_or_10_6 None c2 | dbar 3 | (2, 0, 2, 4) | 1 | 2 | 8
+(-1, -1, -1, -2, -2, -2, -1, 0) | other_triplet_or_10_6 None c2 | nu^c/singlet 1 | (0, 2, 4, 2) | 0 | 0 | 8
+(1, 2, 3, 4, 3, 2, 1, 0) | other_triplet_or_10_6 None c2 | u^c 3b | (4, 2, 0, 2) | 2 | 4 | 8
+(1, 2, 3, 4, 3, 2, 2, 1) | other_triplet_or_10_6 None c2 | dbar 3 | (2, 4, 2, 0) | 3 | 2 | 8
+(-1, -2, -3, -4, -3, -2, -2, -1) | other_triplet_or_10_6 None c2b | d^c 3b | (-2, -4, -2, 0) | 3 | -2 | -8
+(-1, -2, -3, -4, -3, -2, -1, 0) | other_triplet_or_10_6 None c2b | ubar(u) 3 | (-4, -2, 0, -2) | 2 | -4 | -8
+(1, 1, 1, 2, 2, 2, 1, 0) | other_triplet_or_10_6 None c2b | nu^c/singlet 1 | (0, -2, -4, -2) | 0 | 0 | -8
+(1, 1, 1, 2, 2, 2, 2, 1) | other_triplet_or_10_6 None c2b | d^c 3b | (-2, 0, -2, -4) | 1 | -2 | -8
+(0, 1, 0, 1, 1, 1, 0, 0) | u 1 c3 | Qbar 3b | (1, -2, -1, 0) | 3 | 1 | -2
+(0, 1, 0, 1, 1, 1, 1, 0) | u 2 c3 | nu^c/singlet 1 | (0, 1, -2, -1) | 0 | 0 | -2
+(0, 1, 0, 1, 1, 1, 1, 1) | u 3 c3 | Q 3 | (-1, 0, 1, -2) | 1 | -1 | -2
+(-2, -2, -4, -5, -4, -3, -2, -1) | u 4 c3 | d^c 3b | (-2, -1, 0, 1) | 2 | -2 | -2
+(1, 1, 1, 2, 1, 1, 0, 0) | u^c 1 c2b | L 1 | (3, 0, 1, 2) | 1 | 3 | 6
+(1, 1, 2, 2, 1, 1, 0, 0) | u^c 1 c3b | Qbar 3b | (1, -2, -1, 0) | 3 | 1 | -2
+(1, 1, 1, 2, 1, 1, 1, 0) | u^c 2 c2b | dbar 3 | (2, 3, 0, 1) | 2 | 2 | 6
+(1, 1, 2, 2, 1, 1, 1, 0) | u^c 2 c3b | gluon 8 | (0, 1, -2, -1) | 0 | 0 | -2
+(1, 1, 1, 2, 1, 1, 1, 1) | u^c 3 c2b | Qbar 3b | (1, 2, 3, 0) | 3 | 1 | 6
+(1, 1, 2, 2, 1, 1, 1, 1) | u^c 3 c3b | Q 3 | (-1, 0, 1, -2) | 1 | -1 | -2
+(-1, -2, -3, -4, -4, -3, -2, -1) | u^c 4 c2b | nu^c/singlet 1 | (0, 1, 2, 3) | 0 | 0 | 6
+(-1, -2, -2, -4, -4, -3, -2, -1) | u^c 4 c3b | d^c 3b | (-2, -1, 0, 1) | 2 | -2 | -2
+
+=== 2. Missing link x colour x generation x kind (old labels) ===
+kind, colour : {generation: missing link}   (matter roots)
+    ('-d', 'c1b') : {-1: 0, -2: 1, -3: 2, -4: 3}
+    ('-d', 'c2b') : {-1: 2, -2: 3, -3: 0, -4: 1}
+    ('-d^c', 'c2') : {-1: 2, -2: 3, -3: 0, -4: 1}
+    ('-d^c', 'c3') : {-1: 0, -2: 1, -3: 2, -4: 3}
+    ('-nu', '0') : {-1: 1, -2: 2, -3: 3, -4: 0}
+    ('-u', 'c3b') : {-1: 3, -2: 0, -3: 1, -4: 2}
+    ('-u^c', 'c2') : {-1: 1, -2: 2, -3: 3, -4: 0}
+    ('-u^c', 'c3') : {-1: 3, -2: 0, -3: 1, -4: 2}
+    ('d', 'c1') : {1: 0, 2: 1, 3: 2, 4: 3}
+    ('d', 'c2') : {1: 2, 2: 3, 3: 0, 4: 1}
+    ('d^c', 'c2b') : {1: 2, 2: 3, 3: 0, 4: 1}
+    ('d^c', 'c3b') : {1: 0, 2: 1, 3: 2, 4: 3}
+    ('nu', '0') : {1: 1, 2: 2, 3: 3, 4: 0}
+    ('u', 'c3') : {1: 3, 2: 0, 3: 1, 4: 2}
+    ('u^c', 'c2b') : {1: 1, 2: 2, 3: 3, 4: 0}
+    ('u^c', 'c3b') : {1: 3, 2: 0, 3: 1, 4: 2}
+non-matter flat roots: (kind, colour, missing link) : count
+    ('Higgs_10_6', '0', 0) : 2
+    ('Higgs_10_6', '0', 1) : 2
+    ('Higgs_10_6', '0', 2) : 2
+    ('Higgs_10_6', '0', 3) : 2
+    ('other_triplet_or_10_6', 'c2', 0) : 1
+    ('other_triplet_or_10_6', 'c2', 1) : 1
+    ('other_triplet_or_10_6', 'c2', 2) : 1
+    ('other_triplet_or_10_6', 'c2', 3) : 1
+    ('other_triplet_or_10_6', 'c2b', 0) : 1
+    ('other_triplet_or_10_6', 'c2b', 1) : 1
+    ('other_triplet_or_10_6', 'c2b', 2) : 1
+    ('other_triplet_or_10_6', 'c2b', 3) : 1
+matter: (missing link, |generation|) : count
+    (0, 1) : 4
+    (0, 2) : 4
+    (0, 3) : 4
+    (0, 4) : 4
+    (1, 1) : 4
+    (1, 2) : 4
+    (1, 3) : 4
+    (1, 4) : 4
+    (2, 1) : 4
+    (2, 2) : 4
+    (2, 3) : 4
+    (2, 4) : 4
+    (3, 1) : 4
+    (3, 2) : 4
+    (3, 3) : 4
+    (3, 4) : 4
+matter: (missing link, colour) : count
+    (0, '0') : 2
+    (0, 'c1') : 1
+    (0, 'c1b') : 1
+    (0, 'c2') : 3
+    (0, 'c2b') : 3
+    (0, 'c3') : 3
+    (0, 'c3b') : 3
+    (1, '0') : 2
+    (1, 'c1') : 1
+    (1, 'c1b') : 1
+    (1, 'c2') : 3
+    (1, 'c2b') : 3
+    (1, 'c3') : 3
+    (1, 'c3b') : 3
+    (2, '0') : 2
+    (2, 'c1') : 1
+    (2, 'c1b') : 1
+    (2, 'c2') : 3
+    (2, 'c2b') : 3
+    (2, 'c3') : 3
+    (2, 'c3b') : 3
+    (3, '0') : 2
+    (3, 'c1') : 1
+    (3, 'c1b') : 1
+    (3, 'c2') : 3
+    (3, 'c2b') : 3
+    (3, 'c3') : 3
+    (3, 'c3b') : 3
+matter: (|generation| + missing link) mod 4, by sign of generation : count
+    (0, 'opposite') : 8
+    (0, 'particle') : 8
+    (1, 'opposite') : 8
+    (1, 'particle') : 8
+    (2, 'opposite') : 8
+    (2, 'particle') : 8
+    (3, 'opposite') : 8
+    (3, 'particle') : 8
+which colours of each quark kind are flat (old labels; all four generations of a kind-and-colour are flat together,
+since the generations' frames are cyclic shifts of one another):
+    u : colour -> (links, own time T, ladder foot F): {'c1': (4, -18, -6), 'c2': (4, -10, -4), 'c3': (3, -2, -2)}
+    d : colour -> (links, own time T, ladder foot F): {'c1': (3, -6, -3), 'c2': (3, 2, -1), 'c3': (4, 10, 1)}
+    u^c : colour -> (links, own time T, ladder foot F): {'c1b': (4, 14, 2), 'c2b': (3, 6, 0), 'c3b': (3, -2, -2)}
+    d^c : colour -> (links, own time T, ladder foot F): {'c1b': (4, 10, 1), 'c2b': (3, 2, -1), 'c3b': (3, -6, -3)}
+    -u : colour -> (links, own time T, ladder foot F): {'c1b': (4, 18, 3), 'c2b': (4, 10, 1), 'c3b': (3, 2, -1)}
+    -d : colour -> (links, own time T, ladder foot F): {'c1b': (3, 6, 0), 'c2b': (3, -2, -2), 'c3b': (4, -10, -4)}
+    -u^c : colour -> (links, own time T, ladder foot F): {'c1': (4, -14, -5), 'c2': (3, -6, -3), 'c3': (3, 2, -1)}
+    -d^c : colour -> (links, own time T, ladder foot F): {'c1': (4, -10, -4), 'c2': (3, -2, -2), 'c3': (3, 6, 0)}
+leptons, generation 1 or -1: kind -> (links, T, F): {'-nu': (3, -6, -3), '-e': (4, -18, -6), '-e^c': (4, 14, 2), '-nu^c': (4, 10, 1), 'nu^c': (4, -10, -4), 'e^c': (4, -14, -5), 'e': (4, 18, 3), 'nu': (3, 6, 0)}
+tick's-frame labels: (kind, colour, links) : count over all 240
+    ('L', '1', 3) : 4
+    ('L', '1', 4) : 16
+    ('Lbar', '1', 3) : 4
+    ('Lbar', '1', 4) : 16
+    ('Q', '3', 3) : 12
+    ('Q', '3', 4) : 18
+    ('Qbar', '3b', 3) : 12
+    ('Qbar', '3b', 4) : 18
+    ('W', '1', 2) : 2
+    ('X', '3', 4) : 6
+    ('X', '3b', 4) : 6
+    ('d^c', '3b', 2) : 3
+    ('d^c', '3b', 3) : 12
+    ('d^c', '3b', 4) : 15
+    ('dbar', '3', 2) : 3
+    ('dbar', '3', 3) : 12
+    ('dbar', '3', 4) : 15
+    ('e^c', '1', 4) : 5
+    ('ebar', '1', 4) : 5
+    ('gluon', '8', 2) : 2
+    ('gluon', '8', 3) : 4
+    ('nu^c/singlet', '1', 0) : 2
+    ('nu^c/singlet', '1', 2) : 2
+    ('nu^c/singlet', '1', 3) : 16
+    ('u^c', '3b', 3) : 2
+    ('u^c', '3b', 4) : 13
+    ('ubar(u)', '3', 3) : 2
+    ('ubar(u)', '3', 4) : 13
+tick's-frame: flat roots (kind, missing link) : count
+    ('L', 1) : 2
+    ('L', 3) : 2
+    ('Lbar', 1) : 2
+    ('Lbar', 3) : 2
+    ('Q', 1) : 6
+    ('Q', 3) : 6
+    ('Qbar', 1) : 6
+    ('Qbar', 3) : 6
+    ('d^c', 1) : 2
+    ('d^c', 2) : 8
+    ('d^c', 3) : 2
+    ('dbar', 1) : 2
+    ('dbar', 2) : 8
+    ('dbar', 3) : 2
+    ('gluon', 0) : 4
+    ('nu^c/singlet', 0) : 16
+    ('u^c', 2) : 2
+    ('ubar(u)', 2) : 2
+
+=== 3a. All 28680 pairs of different roots ===
+((links of a, links of b), union, sum) : count
+    ((0, 0), 'union', 0, 'sum', 0) : 1
+    ((2, 0), 'union', 2, 'sum', 2) : 24
+    ((2, 2), 'union', 2, 'sum', 0) : 10
+    ((2, 2), 'union', 2, 'sum', 1) : 16
+    ((2, 2), 'union', 2, 'sum', 2) : 4
+    ((2, 2), 'union', 4, 'sum', 4) : 36
+    ((3, 0), 'union', 3, 'sum', 3) : 160
+    ((3, 2), 'union', 3, 'sum', 1) : 16
+    ((3, 2), 'union', 3, 'sum', 2) : 64
+    ((3, 2), 'union', 3, 'sum', 3) : 400
+    ((3, 2), 'union', 4, 'sum', 3) : 192
+    ((3, 2), 'union', 4, 'sum', 4) : 288
+    ((3, 3), 'union', 3, 'sum', 0) : 80
+    ((3, 3), 'union', 3, 'sum', 1) : 96
+    ((3, 3), 'union', 3, 'sum', 2) : 192
+    ((3, 3), 'union', 3, 'sum', 3) : 392
+    ((3, 3), 'union', 4, 'sum', 2) : 112
+    ((3, 3), 'union', 4, 'sum', 3) : 384
+    ((3, 3), 'union', 4, 'sum', 4) : 1904
+    ((4, 0), 'union', 4, 'sum', 4) : 292
+    ((4, 2), 'union', 4, 'sum', 2) : 40
+    ((4, 2), 'union', 4, 'sum', 3) : 280
+    ((4, 2), 'union', 4, 'sum', 4) : 1432
+    ((4, 3), 'union', 4, 'sum', 1) : 64
+    ((4, 3), 'union', 4, 'sum', 2) : 288
+    ((4, 3), 'union', 4, 'sum', 3) : 3120
+    ((4, 3), 'union', 4, 'sum', 4) : 8208
+    ((4, 4), 'union', 4, 'sum', 0) : 151
+    ((4, 4), 'union', 4, 'sum', 1) : 112
+    ((4, 4), 'union', 4, 'sum', 2) : 496
+    ((4, 4), 'union', 4, 'sum', 3) : 2208
+    ((4, 4), 'union', 4, 'sum', 4) : 7618
+all pairs: fills four against colourless : count
+    ('SUM fills four', False, 'no ripple of three', False) : 7046
+    ('SUM fills four', False, 'no ripple of three', True) : 1856
+    ('SUM fills four', False, 'old colourless', False) : 7394
+    ('SUM fills four', False, 'old colourless', True) : 1508
+    ('SUM fills four', True, 'no ripple of three', False) : 16888
+    ('SUM fills four', True, 'no ripple of three', True) : 2890
+    ('SUM fills four', True, 'old colourless', False) : 16540
+    ('SUM fills four', True, 'old colourless', True) : 3238
+    ('UNION fills four', False, 'no ripple of three', False) : 1080
+    ('UNION fills four', False, 'no ripple of three', True) : 375
+    ('UNION fills four', False, 'old colourless', False) : 1236
+    ('UNION fills four', False, 'old colourless', True) : 219
+    ('UNION fills four', True, 'no ripple of three', False) : 22854
+    ('UNION fills four', True, 'no ripple of three', True) : 4371
+    ('UNION fills four', True, 'old colourless', False) : 22698
+    ('UNION fills four', True, 'old colourless', True) : 4527
+pairs whose sum is a root (6720) or zero (120): (relation, (links a, links b), union, sum) : count
+    ('sum a root', (2, 2), 'union', 4, 'sum', 4) : 8
+    ('sum a root', (3, 0), 'union', 3, 'sum', 3) : 48
+    ('sum a root', (3, 2), 'union', 3, 'sum', 3) : 64
+    ('sum a root', (3, 2), 'union', 4, 'sum', 3) : 96
+    ('sum a root', (3, 2), 'union', 4, 'sum', 4) : 64
+    ('sum a root', (3, 3), 'union', 3, 'sum', 0) : 24
+    ('sum a root', (3, 3), 'union', 3, 'sum', 2) : 32
+    ('sum a root', (3, 3), 'union', 3, 'sum', 3) : 96
+    ('sum a root', (3, 3), 'union', 4, 'sum', 2) : 48
+    ('sum a root', (3, 3), 'union', 4, 'sum', 3) : 96
+    ('sum a root', (3, 3), 'union', 4, 'sum', 4) : 472
+    ('sum a root', (4, 0), 'union', 4, 'sum', 4) : 64
+    ('sum a root', (4, 2), 'union', 4, 'sum', 2) : 16
+    ('sum a root', (4, 2), 'union', 4, 'sum', 3) : 64
+    ('sum a root', (4, 2), 'union', 4, 'sum', 4) : 352
+    ('sum a root', (4, 3), 'union', 4, 'sum', 2) : 64
+    ('sum a root', (4, 3), 'union', 4, 'sum', 3) : 944
+    ('sum a root', (4, 3), 'union', 4, 'sum', 4) : 1664
+    ('sum a root', (4, 4), 'union', 4, 'sum', 0) : 32
+    ('sum a root', (4, 4), 'union', 4, 'sum', 2) : 176
+    ('sum a root', (4, 4), 'union', 4, 'sum', 3) : 832
+    ('sum a root', (4, 4), 'union', 4, 'sum', 4) : 1464
+    ('sum zero', (0, 0), 'union', 0, 'sum', 0) : 1
+    ('sum zero', (2, 2), 'union', 2, 'sum', 0) : 6
+    ('sum zero', (3, 3), 'union', 3, 'sum', 0) : 40
+    ('sum zero', (4, 4), 'union', 4, 'sum', 0) : 73
+pairs whose sum is a root or zero: fills four against colourless : count
+    ('sum a root', 'SUM fills four', False, 'no ripple of three', False) : 1792
+    ('sum a root', 'SUM fills four', False, 'no ripple of three', True) : 840
+    ('sum a root', 'SUM fills four', False, 'old colourless', False) : 2072
+    ('sum a root', 'SUM fills four', False, 'old colourless', True) : 560
+    ('sum a root', 'SUM fills four', True, 'no ripple of three', False) : 2912
+    ('sum a root', 'SUM fills four', True, 'no ripple of three', True) : 1176
+    ('sum a root', 'SUM fills four', True, 'old colourless', False) : 2632
+    ('sum a root', 'SUM fills four', True, 'old colourless', True) : 1456
+    ('sum a root', 'UNION fills four', False, 'no ripple of three', False) : 160
+    ('sum a root', 'UNION fills four', False, 'no ripple of three', True) : 104
+    ('sum a root', 'UNION fills four', False, 'old colourless', False) : 216
+    ('sum a root', 'UNION fills four', False, 'old colourless', True) : 48
+    ('sum a root', 'UNION fills four', True, 'no ripple of three', False) : 4544
+    ('sum a root', 'UNION fills four', True, 'no ripple of three', True) : 1912
+    ('sum a root', 'UNION fills four', True, 'old colourless', False) : 4488
+    ('sum a root', 'UNION fills four', True, 'old colourless', True) : 1968
+    ('sum zero', 'SUM fills four', False, 'no ripple of three', True) : 120
+    ('sum zero', 'SUM fills four', False, 'old colourless', True) : 120
+    ('sum zero', 'UNION fills four', False, 'no ripple of three', True) : 47
+    ('sum zero', 'UNION fills four', False, 'old colourless', True) : 47
+    ('sum zero', 'UNION fills four', True, 'no ripple of three', True) : 73
+    ('sum zero', 'UNION fills four', True, 'old colourless', True) : 73
+(when a + b is a root the SUM frame is that root's frame; when a + b = 0 it is empty)
+
+=== 3b / P2, P3. Pairs of quarks, old labels (96 quark roots: 8 kinds x 4 generations x 3 colours) ===
+pairs of quark roots: 4560
+quark pairs: links against old colourless : count
+    ('SUM links', 0, 'old colourless', False) : 32
+    ('SUM links', 0, 'old colourless', True) : 48
+    ('SUM links', 1, 'old colourless', False) : 104
+    ('SUM links', 1, 'old colourless', True) : 24
+    ('SUM links', 2, 'old colourless', False) : 328
+    ('SUM links', 2, 'old colourless', True) : 48
+    ('SUM links', 3, 'old colourless', False) : 384
+    ('SUM links', 3, 'old colourless', True) : 168
+    ('SUM links', 4, 'old colourless', False) : 2944
+    ('SUM links', 4, 'old colourless', True) : 480
+    ('UNION links', 3, 'old colourless', False) : 288
+    ('UNION links', 3, 'old colourless', True) : 76
+    ('UNION links', 4, 'old colourless', False) : 3504
+    ('UNION links', 4, 'old colourless', True) : 692
+colourless quark pairs (meson-like), by relation : count
+    ('b = -a', 'SUM fills four', False, 'UNION fills four', False) : 28
+    ('b = -a', 'SUM fills four', False, 'UNION fills four', True) : 20
+    ('different generation', 'SUM fills four', False, 'UNION fills four', False) : 32
+    ('different generation', 'SUM fills four', False, 'UNION fills four', True) : 160
+    ('different generation', 'SUM fills four', True, 'UNION fills four', True) : 384
+    ('same |generation|', 'SUM fills four', False, 'UNION fills four', False) : 16
+    ('same |generation|', 'SUM fills four', False, 'UNION fills four', True) : 32
+    ('same |generation|', 'SUM fills four', True, 'UNION fills four', True) : 96
+colourless quark pairs, b not -a: (links of the two, SUM links) : count
+    ((3, 3), 'SUM links', 1) : 16
+    ((3, 3), 'SUM links', 2) : 16
+    ((3, 3), 'SUM links', 3) : 48
+    ((3, 3), 'SUM links', 4) : 196
+    ((3, 4), 'SUM links', 2) : 24
+    ((3, 4), 'SUM links', 3) : 96
+    ((3, 4), 'SUM links', 4) : 168
+    ((4, 4), 'SUM links', 1) : 8
+    ((4, 4), 'SUM links', 2) : 8
+    ((4, 4), 'SUM links', 3) : 24
+    ((4, 4), 'SUM links', 4) : 116
+colourless quark pairs, b not -a: (T, SUM links) : count
+    ('own time T of the pair', -12, 'SUM links', 3) : 12
+    ('own time T of the pair', -12, 'SUM links', 4) : 36
+    ('own time T of the pair', -8, 'SUM links', 3) : 48
+    ('own time T of the pair', -8, 'SUM links', 4) : 48
+    ('own time T of the pair', -4, 'SUM links', 1) : 12
+    ('own time T of the pair', -4, 'SUM links', 2) : 24
+    ('own time T of the pair', -4, 'SUM links', 3) : 24
+    ('own time T of the pair', -4, 'SUM links', 4) : 84
+    ('own time T of the pair', 0, 'SUM links', 4) : 144
+    ('own time T of the pair', 4, 'SUM links', 1) : 12
+    ('own time T of the pair', 4, 'SUM links', 2) : 24
+    ('own time T of the pair', 4, 'SUM links', 3) : 24
+    ('own time T of the pair', 4, 'SUM links', 4) : 84
+    ('own time T of the pair', 8, 'SUM links', 3) : 48
+    ('own time T of the pair', 8, 'SUM links', 4) : 48
+    ('own time T of the pair', 12, 'SUM links', 3) : 12
+    ('own time T of the pair', 12, 'SUM links', 4) : 36
+quark pairs filling four, SUM: colourless 480 of 768 = 62.5% ; coloured 2944 of 3792 = 77.6%
+quark pairs filling four, UNION: colourless 692 of 768 = 90.1% ; coloured 3504 of 3792 = 92.4%
+
+=== 3c / P1, P3. Triples of quarks, old labels: all C(96,3) = 142880 ===
+quark triples: links against old colourless : count
+    ('SUM links', 3, 'old colourless', False) : 49744
+    ('SUM links', 3, 'old colourless', True) : 2688
+    ('SUM links', 4, 'old colourless', False) : 84944
+    ('SUM links', 4, 'old colourless', True) : 5504
+    ('UNION links', 3, 'old colourless', False) : 1384
+    ('UNION links', 3, 'old colourless', True) : 72
+    ('UNION links', 4, 'old colourless', False) : 133304
+    ('UNION links', 4, 'old colourless', True) : 8120
+colourless quark triples (baryon-like): (kinds, generations, SUM links, UNION links) : count
+    ('mixed kinds', 'mixed generations', 'SUM links', 3, 'UNION links', 3) : 72
+    ('mixed kinds', 'mixed generations', 'SUM links', 3, 'UNION links', 4) : 2280
+    ('mixed kinds', 'mixed generations', 'SUM links', 4, 'UNION links', 4) : 4848
+    ('mixed kinds', 'one generation', 'SUM links', 3, 'UNION links', 4) : 168
+    ('mixed kinds', 'one generation', 'SUM links', 4, 'UNION links', 4) : 312
+    ('one kind', 'mixed generations', 'SUM links', 3, 'UNION links', 4) : 144
+    ('one kind', 'mixed generations', 'SUM links', 4, 'UNION links', 4) : 336
+    ('one kind', 'one generation', 'SUM links', 3, 'UNION links', 4) : 24
+    ('one kind', 'one generation', 'SUM links', 4, 'UNION links', 4) : 8
+the three colours of one kind in one generation (32 triples): kind, generation: frames of the three colours -> sum
+    u 1 [(1, -2, -1, 0), (-1, -4, -3, -2), (-3, -6, -5, -4)] -> (-3, -12, -9, -6)
+    d 1 [(4, 1, 2, 3), (2, -1, 0, 1), (0, -3, -2, -1)] -> (6, -3, 0, 3)
+    u^c 1 [(5, 2, 3, 4), (3, 0, 1, 2), (1, -2, -1, 0)] -> (9, 0, 3, 6)
+    d^c 1 [(4, 1, 2, 3), (2, -1, 0, 1), (0, -3, -2, -1)] -> (6, -3, 0, 3)
+    -u 1 [(3, 6, 5, 4), (1, 4, 3, 2), (-1, 2, 1, 0)] -> (3, 12, 9, 6)
+    -d 1 [(0, 3, 2, 1), (-2, 1, 0, -1), (-4, -1, -2, -3)] -> (-6, 3, 0, -3)
+    -u^c 1 [(-1, 2, 1, 0), (-3, 0, -1, -2), (-5, -2, -3, -4)] -> (-9, 0, -3, -6)
+    -d^c 1 [(0, 3, 2, 1), (-2, 1, 0, -1), (-4, -1, -2, -3)] -> (-6, 3, 0, -3)
+three colours of one kind, one generation: count over the four generations
+    ('-d', 'SUM links', 3, 'UNION links', 4, 'links of the three', (3, 3, 4), 'T', -6) : 4
+    ('-d^c', 'SUM links', 3, 'UNION links', 4, 'links of the three', (3, 3, 4), 'T', -6) : 4
+    ('-u', 'SUM links', 4, 'UNION links', 4, 'links of the three', (3, 4, 4), 'T', 30) : 4
+    ('-u^c', 'SUM links', 3, 'UNION links', 4, 'links of the three', (3, 3, 4), 'T', -18) : 4
+    ('d', 'SUM links', 3, 'UNION links', 4, 'links of the three', (3, 3, 4), 'T', 6) : 4
+    ('d^c', 'SUM links', 3, 'UNION links', 4, 'links of the three', (3, 3, 4), 'T', 6) : 4
+    ('u', 'SUM links', 4, 'UNION links', 4, 'links of the three', (3, 4, 4), 'T', -30) : 4
+    ('u^c', 'SUM links', 3, 'UNION links', 4, 'links of the three', (3, 3, 4), 'T', 18) : 4
+quark triples filling four, SUM: colourless 5504 of 8192 = 67.2% ; coloured 84944 of 134688 = 63.1%
+quark triples filling four, UNION: colourless 8120 of 8192 = 99.1% ; coloured 133304 of 134688 = 99.0%
+quark triples: (colourless, |own time T| of the sum, SUM fills four) : count
+    ('old colourless', False, '|T|', 2, 'SUM fills four', False) : 21016
+    ('old colourless', False, '|T|', 2, 'SUM fills four', True) : 6776
+    ('old colourless', False, '|T|', 6, 'SUM fills four', False) : 16160
+    ('old colourless', False, '|T|', 6, 'SUM fills four', True) : 9552
+    ('old colourless', False, '|T|', 10, 'SUM fills four', False) : 8384
+    ('old colourless', False, '|T|', 10, 'SUM fills four', True) : 14176
+    ('old colourless', False, '|T|', 14, 'SUM fills four', False) : 3376
+    ('old colourless', False, '|T|', 14, 'SUM fills four', True) : 14832
+    ('old colourless', False, '|T|', 18, 'SUM fills four', False) : 808
+    ('old colourless', False, '|T|', 18, 'SUM fills four', True) : 13392
+    ('old colourless', False, '|T|', 22, 'SUM fills four', True) : 10224
+    ('old colourless', False, '|T|', 26, 'SUM fills four', True) : 7056
+    ('old colourless', False, '|T|', 30, 'SUM fills four', True) : 4376
+    ('old colourless', False, '|T|', 34, 'SUM fills four', True) : 2528
+    ('old colourless', False, '|T|', 38, 'SUM fills four', True) : 1248
+    ('old colourless', False, '|T|', 42, 'SUM fills four', True) : 536
+    ('old colourless', False, '|T|', 46, 'SUM fills four', True) : 192
+    ('old colourless', False, '|T|', 50, 'SUM fills four', True) : 48
+    ('old colourless', False, '|T|', 54, 'SUM fills four', True) : 8
+    ('old colourless', True, '|T|', 2, 'SUM fills four', False) : 864
+    ('old colourless', True, '|T|', 2, 'SUM fills four', True) : 288
+    ('old colourless', True, '|T|', 6, 'SUM fills four', False) : 880
+    ('old colourless', True, '|T|', 6, 'SUM fills four', True) : 528
+    ('old colourless', True, '|T|', 10, 'SUM fills four', False) : 576
+    ('old colourless', True, '|T|', 10, 'SUM fills four', True) : 960
+    ('old colourless', True, '|T|', 14, 'SUM fills four', False) : 288
+    ('old colourless', True, '|T|', 14, 'SUM fills four', True) : 1248
+    ('old colourless', True, '|T|', 18, 'SUM fills four', False) : 80
+    ('old colourless', True, '|T|', 18, 'SUM fills four', True) : 1200
+    ('old colourless', True, '|T|', 22, 'SUM fills four', True) : 768
+    ('old colourless', True, '|T|', 26, 'SUM fills four', True) : 384
+    ('old colourless', True, '|T|', 30, 'SUM fills four', True) : 128
+
+=== 3d. The 2240 closed triples a + b + c = 0 (all roots) ===
+closed triples: 2240 ; SUM frame is zero for all of them (the sum is the zero vector): occupies no link
+closed triples: (links of the three, UNION links) : count
+    ((0, 3, 3), 3) : 24
+    ((0, 4, 4), 4) : 32
+    ((2, 2, 4), 4) : 8
+    ((2, 3, 3), 3) : 32
+    ((2, 3, 3), 4) : 48
+    ((2, 3, 4), 4) : 64
+    ((2, 4, 4), 4) : 176
+    ((3, 3, 3), 3) : 32
+    ((3, 3, 3), 4) : 32
+    ((3, 3, 4), 4) : 472
+    ((3, 4, 4), 4) : 832
+    ((4, 4, 4), 4) : 488
+closed triples: old colourless: 2240  no ripple of three: 2240
+
+=== 3e. The same with the tick's-frame colour (CRY-1561: no ripple of three in the summed bits) ===
+tick's-frame quark roots (triplets and anti-triplets, without X): 150 {4: 92, 3: 52, 2: 6} (links : count)
+tick's-frame quark pairs : count
+    ('pairs', 'no ripple of three', False, 'SUM links', 0) : 56
+    ('pairs', 'no ripple of three', False, 'SUM links', 1) : 144
+    ('pairs', 'no ripple of three', False, 'SUM links', 2) : 510
+    ('pairs', 'no ripple of three', False, 'SUM links', 3) : 2706
+    ('pairs', 'no ripple of three', False, 'SUM links', 4) : 5884
+    ('pairs', 'no ripple of three', False, 'UNION links', 2) : 12
+    ('pairs', 'no ripple of three', False, 'UNION links', 3) : 512
+    ('pairs', 'no ripple of three', False, 'UNION links', 4) : 8776
+    ('pairs', 'no ripple of three', True, 'SUM links', 0) : 111
+    ('pairs', 'no ripple of three', True, 'SUM links', 1) : 24
+    ('pairs', 'no ripple of three', True, 'SUM links', 2) : 126
+    ('pairs', 'no ripple of three', True, 'SUM links', 3) : 606
+    ('pairs', 'no ripple of three', True, 'SUM links', 4) : 1008
+    ('pairs', 'no ripple of three', True, 'UNION links', 2) : 3
+    ('pairs', 'no ripple of three', True, 'UNION links', 3) : 110
+    ('pairs', 'no ripple of three', True, 'UNION links', 4) : 1762
+tick's-frame quark triples : count
+    ('triples', 'no ripple of three', False, 'SUM links', 0) : 974
+    ('triples', 'no ripple of three', False, 'SUM links', 1) : 4130
+    ('triples', 'no ripple of three', False, 'SUM links', 2) : 17298
+    ('triples', 'no ripple of three', False, 'SUM links', 3) : 121248
+    ('triples', 'no ripple of three', False, 'SUM links', 4) : 376400
+    ('triples', 'no ripple of three', False, 'UNION links', 2) : 18
+    ('triples', 'no ripple of three', False, 'UNION links', 3) : 3920
+    ('triples', 'no ripple of three', False, 'UNION links', 4) : 516112
+    ('triples', 'no ripple of three', True, 'SUM links', 0) : 780
+    ('triples', 'no ripple of three', True, 'SUM links', 1) : 576
+    ('triples', 'no ripple of three', True, 'SUM links', 2) : 1802
+    ('triples', 'no ripple of three', True, 'SUM links', 3) : 9476
+    ('triples', 'no ripple of three', True, 'SUM links', 4) : 18616
+    ('triples', 'no ripple of three', True, 'UNION links', 2) : 2
+    ('triples', 'no ripple of three', True, 'UNION links', 3) : 260
+    ('triples', 'no ripple of three', True, 'UNION links', 4) : 30988
+STRUCTURE (CRY-1051): f = <alpha, b> is congruent mod 3 to the tick's-frame triality. Check on link 0:
+   roots with f = triality mod 3: 78 ; with f = -triality mod 3: 240 of 240
+   so a combination with tick's-frame triality not zero always occupies link 0; links 1, 2, 3 are not so protected:
+   single roots: (tick's-frame triality, empty links) : count
+    ('triality', 0, 'links empty', ()) : 42
+    ('triality', 0, 'links empty', (0, 1, 2, 3)) : 2
+    ('triality', 0, 'links empty', (0, 2)) : 6
+    ('triality', 0, 'links empty', (0,)) : 20
+    ('triality', 0, 'links empty', (1,)) : 4
+    ('triality', 0, 'links empty', (3,)) : 4
+    ('triality', 1, 'links empty', ()) : 52
+    ('triality', 1, 'links empty', (1, 3)) : 3
+    ('triality', 1, 'links empty', (1,)) : 8
+    ('triality', 1, 'links empty', (2,)) : 10
+    ('triality', 1, 'links empty', (3,)) : 8
+    ('triality', 2, 'links empty', ()) : 52
+    ('triality', 2, 'links empty', (1, 3)) : 3
+    ('triality', 2, 'links empty', (1,)) : 8
+    ('triality', 2, 'links empty', (2,)) : 10
+    ('triality', 2, 'links empty', (3,)) : 8
+
+=== 4. P4: the neutrinos (old labels: nu and -nu, 8 roots, each on three links) ===
+   -nu generation -3 frame (-1, -2, -3, 0) missing link 3 T -6 | tick's-frame kind Q
+   -nu generation -2 frame (-2, -3, 0, -1) missing link 2 T -6 | tick's-frame kind d^c
+   -nu generation -1 frame (-3, 0, -1, -2) missing link 1 T -6 | tick's-frame kind Lbar
+   nu generation 4 frame (0, 1, 2, 3) missing link 0 T 6 | tick's-frame kind nu^c/singlet
+   -nu generation -4 frame (0, -1, -2, -3) missing link 0 T -6 | tick's-frame kind nu^c/singlet
+   nu generation 1 frame (3, 0, 1, 2) missing link 1 T 6 | tick's-frame kind L
+   nu generation 2 frame (2, 3, 0, 1) missing link 2 T 6 | tick's-frame kind dbar
+   nu generation 3 frame (1, 2, 3, 0) missing link 3 T 6 | tick's-frame kind Qbar
+a neutrino with any other root (8 x 239): (links of the partner, SUM links) : count
+    ('partner links', 0, 'SUM links', 3) : 16
+    ('partner links', 2, 'SUM links', 3) : 72
+    ('partner links', 2, 'SUM links', 4) : 24
+    ('partner links', 3, 'SUM links', 0) : 16
+    ('partner links', 3, 'SUM links', 1) : 16
+    ('partner links', 3, 'SUM links', 2) : 64
+    ('partner links', 3, 'SUM links', 3) : 136
+    ('partner links', 3, 'SUM links', 4) : 400
+    ('partner links', 4, 'SUM links', 1) : 16
+    ('partner links', 4, 'SUM links', 2) : 24
+    ('partner links', 4, 'SUM links', 3) : 296
+    ('partner links', 4, 'SUM links', 4) : 832
+a neutrino with a named partner: (partner kind, generation, sign, relation, SUM links) : count over the 8 neutrinos
+    ('Higgs_10_6', '-', '', 'other', 'SUM links', 3) : 104
+    ('Higgs_10_6', '-', '', 'other', 'SUM links', 4) : 40
+    ('Higgs_10_6', '-', '', 'sum a root', 'SUM links', 4) : 48
+    ('W_boson', '-', '', 'other', 'SUM links', 3) : 8
+    ('W_boson', '-', '', 'sum a root', 'SUM links', 4) : 8
+    ('e', 'other generation', 'opposite sign', 'other', 'SUM links', 3) : 8
+    ('e', 'other generation', 'opposite sign', 'other', 'SUM links', 4) : 16
+    ('e', 'other generation', 'same sign', 'other', 'SUM links', 4) : 24
+    ('e', 'same generation', 'opposite sign', 'sum a root', 'SUM links', 4) : 8
+    ('e', 'same generation', 'same sign', 'other', 'SUM links', 4) : 8
+    ('e^c', 'other generation', 'opposite sign', 'other', 'SUM links', 4) : 24
+    ('e^c', 'other generation', 'same sign', 'sum a root', 'SUM links', 3) : 16
+    ('e^c', 'other generation', 'same sign', 'sum a root', 'SUM links', 4) : 8
+    ('e^c', 'same generation', 'opposite sign', 'other', 'SUM links', 4) : 8
+    ('e^c', 'same generation', 'same sign', 'other', 'SUM links', 4) : 8
+    ('nu', 'other generation', 'opposite sign', 'sum a root', 'SUM links', 4) : 24
+    ('nu', 'other generation', 'same sign', 'other', 'SUM links', 4) : 24
+    ('nu', 'same generation', 'opposite sign', 'sum zero', 'SUM links', 0) : 8
+    ('nu^c', 'other generation', 'opposite sign', 'other', 'SUM links', 4) : 24
+    ('nu^c', 'other generation', 'same sign', 'sum a root', 'SUM links', 2) : 8
+    ('nu^c', 'other generation', 'same sign', 'sum a root', 'SUM links', 4) : 16
+    ('nu^c', 'same generation', 'opposite sign', 'other', 'SUM links', 4) : 8
+    ('nu^c', 'same generation', 'same sign', 'other', 'SUM links', 3) : 8
+STRUCTURE: under SUM the pair occupies the neutrino's empty link iff the partner does (the neutrino adds 0 there);
+  the other three links can cancel. Partners that complete a neutrino to four links, of 239: [(157, 8)]
+  under UNION: partners that occupy the neutrino's empty link: [(212, 8)]
+
+=== 6. Hostile check ===
+(a) the order of the tick: all 256 orders, single roots by links occupied (frame of the turn of four):
+    {links: roots} : number of orders
+    ((0, 2), (2, 12), (3, 80), (4, 146)) : 128
+    ((0, 2), (2, 16), (3, 72), (4, 150)) : 64
+    ((0, 6), (3, 88), (4, 146)) : 64
+    all 256 orders: links of the leptons (old labels), number of flat quark roots : number of orders
+    (('e', (3,)), ('e^c', (4,)), ('nu', (3,)), ('nu^c', (4,)), ('flat quark roots', 48)) : 128
+    (('e', (3,)), ('e^c', (4,)), ('nu', (4,)), ('nu^c', (4,)), ('flat quark roots', 56)) : 64
+    (('e', (4,)), ('e^c', (4,)), ('nu', (3,)), ('nu^c', (4,)), ('flat quark roots', 56)) : 64
+(b) a handful of orders, the old-label tables again (old labels do not depend on the order; the frame does):
+   order (4, 2, 3, 5, 1, 6, 7, 8, 0) : {'links': {0: 2, 2: 12, 3: 80, 4: 146}, 'flat_matter': {'d': 16, 'd^c': 16, 'nu': 8, 'u': 8, 'u^c': 16}, 'leptons': {'e': [4], 'e^c': [4], 'nu': [3], 'nu^c': [4]}, 'quark_pairs_colourless_fills': {(False, False): 848, (False, True): 2944, (True, False): 288, (True, True): 480}, 'quark_triples_colourless_fills': {(False, False): 49744, (False, True): 84944, (True, False): 2688, (True, True): 5504}, 'three_colours_one_kind_fill': 8}
+   order (8, 7, 6, 5, 4, 3, 2, 1, 0) : {'links': {0: 6, 3: 88, 4: 146}, 'flat_matter': {'d': 8, 'd^c': 16, 'e': 8, 'u': 16, 'u^c': 16}, 'leptons': {'e': [3], 'e^c': [4], 'nu': [4], 'nu^c': [4]}, 'quark_pairs_colourless_fills': {(False, False): 1192, (False, True): 2600, (True, False): 384, (True, True): 384}, 'quark_triples_colourless_fills': {(False, False): 45552, (False, True): 89136, (True, False): 2400, (True, True): 5792}, 'three_colours_one_kind_fill': 8}
+   order (0, 1, 2, 3, 4, 5, 6, 7, 8) : {'links': {0: 6, 3: 88, 4: 146}, 'flat_matter': {'d': 8, 'd^c': 16, 'e': 8, 'u': 16, 'u^c': 16}, 'leptons': {'e': [3], 'e^c': [4], 'nu': [4], 'nu^c': [4]}, 'quark_pairs_colourless_fills': {(False, False): 1192, (False, True): 2600, (True, False): 384, (True, True): 384}, 'quark_triples_colourless_fills': {(False, False): 45552, (False, True): 89136, (True, False): 2400, (True, True): 5792}, 'three_colours_one_kind_fill': 8}
+   order (0, 1, 3, 4, 2, 6, 5, 8, 7) : {'links': {0: 2, 2: 12, 3: 80, 4: 146}, 'flat_matter': {'d': 16, 'd^c': 8, 'e': 8, 'nu': 8, 'u': 16, 'u^c': 8}, 'leptons': {'e': [3], 'e^c': [4], 'nu': [3], 'nu^c': [4]}, 'quark_pairs_colourless_fills': {(False, False): 800, (False, True): 2992, (True, False): 168, (True, True): 600}, 'quark_triples_colourless_fills': {(False, False): 42080, (False, True): 92608, (True, False): 3040, (True, True): 5152}, 'three_colours_one_kind_fill': 16}
+   order (0, 3, 1, 4, 2, 6, 5, 8, 7) : {'links': {0: 2, 2: 12, 3: 80, 4: 146}, 'flat_matter': {'d': 16, 'd^c': 8, 'e': 8, 'nu': 8, 'u': 16, 'u^c': 8}, 'leptons': {'e': [3], 'e^c': [4], 'nu': [3], 'nu^c': [4]}, 'quark_pairs_colourless_fills': {(False, False): 800, (False, True): 2992, (True, False): 168, (True, True): 600}, 'quark_triples_colourless_fills': {(False, False): 42080, (False, True): 92608, (True, False): 3040, (True, True): 5152}, 'three_colours_one_kind_fill': 16}
+   order (1, 3, 4, 2, 5, 8, 0, 7, 6) : {'links': {0: 6, 3: 88, 4: 146}, 'flat_matter': {'d': 16, 'd^c': 16, 'nu': 8, 'u': 8, 'u^c': 16}, 'leptons': {'e': [4], 'e^c': [4], 'nu': [3], 'nu^c': [4]}, 'quark_pairs_colourless_fills': {(False, False): 1192, (False, True): 2600, (True, False): 384, (True, True): 384}, 'quark_triples_colourless_fills': {(False, False): 45552, (False, True): 89136, (True, False): 2400, (True, True): 5792}, 'three_colours_one_kind_fill': 8}
+   order (2, 7, 6, 5, 4, 3, 1, 8, 0) : {'links': {0: 2, 2: 12, 3: 80, 4: 146}, 'flat_matter': {'d': 16, 'd^c': 16, 'nu': 8, 'u': 8, 'u^c': 16}, 'leptons': {'e': [4], 'e^c': [4], 'nu': [3], 'nu^c': [4]}, 'quark_pairs_colourless_fills': {(False, False): 848, (False, True): 2944, (True, False): 288, (True, True): 480}, 'quark_triples_colourless_fills': {(False, False): 49744, (False, True): 84944, (True, False): 2688, (True, True): 5504}, 'three_colours_one_kind_fill': 8}
+   order (8, 0, 7, 6, 5, 4, 2, 3, 1) : {'links': {0: 6, 3: 88, 4: 146}, 'flat_matter': {'d': 8, 'd^c': 16, 'e': 8, 'u': 16, 'u^c': 16}, 'leptons': {'e': [3], 'e^c': [4], 'nu': [4], 'nu^c': [4]}, 'quark_pairs_colourless_fills': {(False, False): 1192, (False, True): 2600, (True, False): 384, (True, True): 384}, 'quark_triples_colourless_fills': {(False, False): 45552, (False, True): 89136, (True, False): 2400, (True, True): 5792}, 'three_colours_one_kind_fill': 8}
+(c) the dictionary: sections 3b, 3c (old labels) against 3e (tick's-frame colour read from the bits) above.
+(d) the choice of the four links:
+    permuting the four links or reversing the turn (C4 inverse) permutes the frame's entries: no count changes.
+    another four, the latch's (alpha, s_1 alpha, s_1 s_2 alpha, s_2 alpha), standard order:
+    {'links': {0: 4, 2: 36, 3: 24, 4: 176}, 'flat_matter': {'d': 8, 'u': 8}, 'leptons': {'e': [2, 4], 'e^c': [4], 'nu': [2, 4], 'nu^c': [4]}, 'quark_pairs_colourless_fills': {(False, False): 1116, (False, True): 2676, (True, False): 198, (True, True): 570}, 'quark_triples_colourless_fills': {(False, False): 35946, (False, True): 98742, (True, False): 1160, (True, True): 7032}, 'three_colours_one_kind_fill': 24}
+    and the powers of the turn of three with the identity doubled is not a four; not tried.

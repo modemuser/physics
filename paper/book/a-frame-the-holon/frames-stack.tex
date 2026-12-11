@@ -1,0 +1,139 @@
+\section{The frames stack: E9 is E8's 240 roots at every whole level}\label{frames-stack}
+
+This section builds the stack and shows what a day does on it. E9 is E8 with one node more, and the one thing it adds is a direction of length nought, so that E8's 240 roots appear again at every whole level. One level is a frame. A tick moves a root round a coil and changes its level by the bit it leaves, and thirty ticks are a pure shift of the level by the root's day sum: after a day E8 is as it was, and what stays is on the stack. We then count what a frame can hold, how the day sum reads storey by storey, where the number 120 comes from, and how four chronons fed to the tick in turn make a frame of four independent numbers. The structure is proven; that a frame carries shares, and that one frame is handed on each day, are readings.
+
+Four words fix the vocabulary. A \emph{frame} is the 240 roots $\alpha + n\delta$ at one whole number $n$, the \emph{frame number} or level. The \emph{stack} is all the frames together, the roots of E9. The projection $\alpha + n\delta \mapsto \alpha$ carries a frame one to one onto the roots of E8.
+
+\textbf{Adding a node.} E8 has 240 roots and nothing else: no direction in which anything could go on. Adding one node to its diagram gives E9, and the one thing E9 adds is a direction $\delta$ of length nought, at right angles to everything, itself included. The roots of E9 are
+
+\[\alpha + n\,\delta, \qquad \alpha \text{ one of the 240}, \quad n \in \mathbb{Z}.\]
+
+\textbf{Frames and the stack.} So E9 is E8 over and over, at every whole level $n$. One level is a \textbf{frame}; the projection $\alpha + n\delta \mapsto \alpha$ carries each frame one to one onto E8's 240 roots. All the frames are the \textbf{stack}. The vectors of square two in E9 are in exact bijection with pairs of a root of E8 and a whole number (Lean \mk{CRY-034, CRY-1348}).
+
+\textbf{Loops.} In the loop realisation of affine E8 the root $\alpha + n\delta$ belongs to $e_\alpha \otimes t^n$, so frame $n$ is the $n$-th Fourier mode of a loop in E8 \cite{kac1990}.
+
+\textbf{No frame is special.} The form cannot tell two frames apart: every frame has the same roots with the same inner products, and the distance between two things does not depend on how many frames lie between them \mk{CRY-034, CRY-263, CRY-881}.
+
+\textbf{The day.} A tick moves a root to another root and changes its level by the bit it leaves; thirty ticks bring every root back to itself on E8 and leave on the stack the day sum,
+
+\[W^{30}\alpha = \alpha \ \text{on E8}, \qquad \alpha + n\delta \;\longmapsto\; \alpha + (n - f)\,\delta \ \text{on the stack}, \qquad f = \langle\alpha, b\rangle, \quad \langle b, b\rangle = 30 .\]
+
+\textbf{A frame is a day.} A frame is thirty ticks; one day leaves one frame. The roots of E9, the tick and the day on them, the returns and the frame at each storey are theorems in Lean; that a frame carries shares, and that one frame is handed on each day, are readings.
+
+\paragraph{What a tick does}
+A tick is the nine simple reflections of E9, each once. Only the ninth changes a frame number, and it changes it by the bit:
+
+\[\alpha + n\delta \;\longmapsto\; W\alpha + (n - g)\,\delta ,\]
+
+where $W$ is the tick's projection onto E8, which carries a root to another root, and $g$ is the bit the root leaves on that tick, its product with one fixed root (Lean \mk{CRY-252, CRY-1586}). The sign is that of the standard order of the nine; in the reversed order the level moves by $+g$ \mk{CRY-1436}. Under a tick nothing keeps its name: a root goes to another root, in rings of 2, 3, 5, 6, 10, 15 or 30 \mk{CRY-252}. Projected onto E8, this is the tick of the chapter on the tick, and its counts along the ring of thirty are those computed in CRY-1198 and CRY-1174. So the level is the running sum of the bits: the stack keeps what E8 forgets.
+
+\paragraph{What a day does}
+Thirty ticks project onto the identity of E8: $W^{30} = 1$, every root comes back to its own projection, and only its frame number has changed, by the day sum, a whole number that depends only on the root:
+
+\[\alpha + n\delta \;\longmapsto\; \alpha + \big(n - f(\alpha)\big)\,\delta, \qquad f(\alpha) = \sum_{t} g_t = \langle \alpha, b\rangle, \qquad \langle b, b\rangle = 30 .\]
+
+This is a theorem \mk{CRY-053, CRY-252, CRY-1586}. After a day E8 is as it was; what stays is on the stack. One day leaves one frame. Of the 212 roots with $f \ne 0$, 106 go up and 106 down \mk{CRY-1348}. The day sum $f$ cannot be the same for all roots: a linear map that sends roots to roots sends $-\alpha$ to minus the image of $\alpha$, so if a root climbs $k$ frames its opposite falls $k$. No such map lifts every root one frame (by hand) \mk{CRY-830}. A day therefore does not carry frame $n$ to frame $n + 1$; it spreads its 240 roots over thirteen frames, onto the set $\{\alpha + (n + f(\alpha))\delta\}$, which is again closed under its own reflections (Lean) \mk{CRY-185}.
+
+\paragraph{The number 120}
+E9 has a number of its own beside the thirty, a ratio and a count, not a period. Write $m_i$ for the marks, the coefficients of $\delta$ on the nine simple roots.
+
+\begin{itemize}
+\item $\sum_i m_i^2 = 120 = 4 \times 30$. The eight vectors cut at the edges of the diagram are at right angles, with squares the products of the two marks at each edge, adding to 120; $b$ is half their signed sum, so $\langle b, b\rangle = 120/4 = 30$ in all 256 orientations (a theorem) \mk{CRY-246, CRY-256}.
+\item With $X$ the sum over the nodes of mark times coefficient, a root at frame $n$ has $X = 120\,n + X_8$, $|X_8| \le 119$: one frame is 120 units of the mark-weighted count (a theorem) \mk{CRY-259}.
+\item Among the affine diagrams of types A, D and E, $\sum_i m_i^2 / \sum_i m_i = 4$ for affine E8 alone (computed) \mk{CRY-830}.
+\end{itemize}
+So 120 belongs to E9, as the length of one frame in the mark-weighted count, four times the thirty of a day. It is not the order of any element: one whose projection onto E8 had order 120 would need cyclotomic factors of total degree at least $\varphi(8) + \varphi(3) + \varphi(5) = 10 > 8$ \mk{CRY-830}. Above E9, 120 first appears as a joint period at E13 \mk{C CRY-830}; it is not the period of E13's Coxeter element, which has only the cyclotomic factors $\Phi_2\Phi_8$ and otherwise stretches (largest root $1.2806$), nor of the product without the hub node, which has order 30 \mk{CRY-1170}. On E9 the number 120 stays a count, and E8 has 120 root lines, one for each root with its opposite \mk{CRY-774, CRY-888}; the chapter on spacetime returns to it as a count.
+
+\paragraph{What one frame holds}
+A frame holds 240 roots, those of E8. In one day its members leave it at thirteen different rates:
+
+\begin{center}\begin{tabular}{llp{0.5\linewidth}lllll}\hline
+$f$ & 0 & $\pm 1$ & $\pm 2$ & $\pm 3$ & $\pm 4$ & $\pm 5$ & $\pm 6$ \\ \hline
+roots & 28 & 30 each & 30 each & 20 each & 15 each & 6 each & 5 each \\
+\hline\end{tabular}\end{center}
+
+This is a theorem \mk{CRY-053}. The rates add to nought and $\sum_\alpha f(\alpha)^2 = 1800$. The 28 roots with $f = 0$ never leave their frame; they form $A_1 + A_2 + A_4$, 2, 6 and 20 roots, and go round in rings of 2, 3 and 5 ticks (theorems) \mk{CRY-246, CRY-252}. Every other root goes round a coil: it first returns to itself after $30/\gcd(30, f)$ ticks, and is then $f/\gcd(30, f)$ frames on. This is a theorem \mk{CRY-835}:
+
+\begin{center}\begin{tabular}{p{0.5\linewidth}lllllll}\hline
+$\lvert f\rvert$ & 1 & 2 & 3 & 4 & 5 & 6 & 0 \\ \hline
+ticks to return & 30 & 15 & 10 & 15 & 6 & 5 & 2, 3 or 5 \\
+frames on & 1 & 1 & 1 & 2 & 1 & 1 & 0 \\
+roots & 60 & 60 & 40 & 30 & 12 & 10 & 28 \\
+\hline\end{tabular}\end{center}
+
+So 182 roots come back one frame on, 30 come back two frames on, and 28 stay; the 212 never return to where they were (Lean \mk{CRY-1348}). The thirty with $f = +1$ are exactly one ring of the tick \mk{CRY-830}.
+
+\begin{figure}[ht]\centering \includegraphics[width=0.8\linewidth]{figures/coil.pdf}\caption{A root on its coil. Thirty ticks carry it once round; when it is back at itself it stands one frame further along the straight.}\end{figure}
+What amounts can sit on a frame? Put shares $p(\alpha) \ge 0$ on its roots, adding to one, with mean $\mu = \sum_\alpha p(\alpha)\,\alpha$. The spread in a direction $x$,
+
+\[\sum_\alpha p(\alpha)\,\langle \alpha, x\rangle^2 - \langle \mu, x\rangle^2 \;\ge\; 0 ,\]
+
+is nought in every direction exactly when all the weight sits on one root. With all 240 alike, $\mu = 0$ and the second moment $\sum_\alpha p(\alpha)\langle \alpha, x\rangle\langle \alpha, y\rangle$ is $\tfrac14\langle x, y\rangle$: no direction is preferred. With the two shares of the chapter on the two counts placed on a root $r$ and its opposite, $\omega$ on $r$ and $\alpha$ on $-r$, the mean is $u\,r$ and the spread $4\alpha\omega\,\langle r, x\rangle^2$. These are theorems \mk{CRY-055}. So at the least a frame holds one root, with no spread; at the most it holds all 240 alike, with no direction of its own. That a frame carries shares on its roots at all is a reading \mk{CRY-050}.
+
+Even one root is not a point. One level up, at E10, the places are the roots $(x, 1, \tfrac12 x\cdot x - 1)$, one for each vector $x$ of E8's lattice, and the roots of the stack at right angles to the place $x$ are exactly the 240 at frames $\langle \alpha, x\rangle$ (a theorem) \mk{CRY-241}. Read the other way, the root $\alpha + n\delta$ is the wavefront
+
+\[\{\, x : \langle \alpha, x\rangle = n \,\},\]
+
+with wave vector $\alpha$ and phase $n$ in whole turns. At E12 the frame number along one of the four null directions is minus the number of steps taken along it, a place, and its Fourier partner is the angle $p_j$ of the quantum walk along that direction, its momentum there (computed exactly) \mk{CRY-831, CRY-923, CRY-924}. The coordinate, the wavefront and the shift of the Fourier factor are Lean; that the partner is the walk's momentum is an identification. So a frame holds a wave written by place, and the wave written by momentum is its transform. At E12 the four null links are four of the nine places of the ring of the long arm, the other five being E8's \mk{CRY-1171, CRY-1170}.
+
+\paragraph{A frame at each storey: products and a remainder}
+A day's frame can be read storey by storey. Let $p_k = \langle v, \alpha_k\rangle$ be the products of a vector with the simple roots and $F$ its day sum. Reflecting in node $k$ changes the day sum by a fixed multiple of that product,
+
+\[F(s_k v) = F(v) - c_k\,p_k, \qquad c = (-2, -3, -2, 6, -1, -1, -1, -1) ,\]
+
+and the day sum is itself a combination of the eight products,
+
+\[F = 3p_1 + 6p_2 + 8p_3 + 15p_4 + 10p_5 + 6p_6 + 3p_7 + p_8 ,\]
+
+for every integer vector (Lean \mk{CRY-1530}). So at storey $n$ a root has its products with the first $n$ nodes and a remainder $R_n$, the part of the day sum they do not carry; at E8 the eight products are a basis and the remainder is nought. In all 256 orders of the nine, $|c_1| = 2$, $|c_2| = 3$ and $c_3 \in \{\pm2, \pm4\}$ \mk{CRY-1530}.
+
+\begin{center}\begin{tabular}{lp{0.5\linewidth}l}\hline
+storey & what is proved & distinct values over the 240 roots \\ \hline
+1 & the pair $(F, F(s_1 v))$ has Gram matrix with rows $(30, 26)$, $(26, 30)$, determinant 224, and gives back $(p_1, R_1)$ with $R_1 = F + p_1$ \mk{CRY-1536} & $p_1$: 5; $R_1$: 13; frames: 37 \\
+2 & the four day sums under $1, s_1, s_1s_2, s_2$ are linear in $(p_1, p_2, R_2)$, $R_2 = F + p_1 + \tfrac32 p_2$, and add to $4R_2$: no fourth invariant \mk{CRY-1537} & $(p_1, p_2)$: 13; $2R_2$: 23; frames: 91 \\
+3 & the group of nodes 1, 2, 3 has 12 elements; the variance of the 12 day sums about $R_3$ is $\tfrac83(p_1^2 + p_1p_3 + p_3^2) + \tfrac94 p_2^2$ \mk{CRY-1538} & frames: 164 (by script) \\
+\hline\end{tabular}\end{center}
+
+These are Lean; the counts of distinct frames at storeys 3 to 8, namely 164, 198, 224, 238, 240 and 240, are by script \mk{CRY-1530}. At storey 3 the product $s_1s_3$ has order three, fixes 72 roots and cycles 168 in 56 triples \mk{CRY-1538}. The group of nodes 1 to 3 commutes element by element with the group of the $A_3$ of the section "The turn of four"; together they have 288 elements, and one vector, $(-2, -3, -4, -6, -15, 0, 0, 0)$, is perpendicular to all 288 images of the day vector, so these span at most seven of the eight directions (Lean; exactly seven by script \mk{CRY-1542}).
+
+Which labels $p_1$, $p_2$ and $p_3$ carry is a reading; in the older labels they are colour and weak isospin \mk{CRY-1537, CRY-1538}.
+
+\paragraph{Four days, and the number 120 again}
+With $C_4$ the turn of four of the section of that name, four days with $C_4$ between them make the identity,
+
+\[\big(C_4\,W^{30}\big)^4 = 1 ,\]
+
+and so do four days with the reflections of nodes 1 and 2 between them (Lean \mk{CRY-1528, CRY-1477}). Both are consequences of $W^{30} = 1$ and of the four intervening elements multiplying to one: they say that the day sums are what a frame of four days carries, and nothing more.
+
+The number 120 appears here in four ways that are not one quantity (Lean \mk{CRY-1475, CRY-1528, CRY-1543}):
+
+\begin{itemize}
+\item the four fixed vectors of the four days have squares adding to $4 \times 30 = 120$;
+\item the squared marks add to 120;
+\item at every tick the squared bit, summed over all 240 roots, is 120;
+\item over four days it is $480 = 2 \times 240$.
+\end{itemize}
+The third is the 2-design identity of E8's roots, $\sum_\alpha \langle\alpha, u\rangle^2 = 60\,\langle u, u\rangle = 120$ for any root $u$: it holds for any isometry and any order, and is not a property of the tick. For one root over four days the squared bits add to between 24 and 88, never 120 \mk{CRY-1528}.
+
+\paragraph{Four chronons fed to the tick: the latch and the turn of four}
+No single day holds a position: a day's record, the thirty bits and their sum, is a function of the root alone and linear in it, $f = \langle\alpha, b\rangle$ (Lean \mk{CRY-1481}). Four independent whole numbers a root can have only if four different chronons, or four settings of the tick, are fed to it in turn. Projecting a root under an isometry $g$ of the form with the tick $W$ is projecting it with the conjugate tick $g^{-1}Wg$ and the reading root $g^{-1}\theta$ (Lean \mk{CRY-1482}), and a chronon and its opposite are one calculation read with a minus (Lean \mk{CRY-1478}).
+
+\emph{The latch.} The second storey E2 is two perpendicular roots, and its Weyl group has four elements, a cycle of four sign flips. The tick conjugated by them gives every root four day sums $(A + x,\ A + y,\ A - x,\ A - y)$, of rank 3, 91 distinct frames, with $c_1^2 = 4$ and $c_2^2 = 9$ in all 256 orders of the nine reflections, and the four fixed vectors have squared length 30 each, 120 together (Lean \mk{CRY-1435, CRY-1472}). The Weyl groups of the storeys E1 to E4 have 2, 4, 12 and 120 elements, E4 being $S_5$ (Lean \mk{CRY-1471}). The frame is additive, so every opposite pair and every closed triple of roots sum to $(0, 0, 0, 0)$ over all 2240 triangles (Lean \mk{CRY-1497}); its 91 values lie in a sublattice of index 6 of the hyperplane $f_0 + f_2 = f_1 + f_3$, cut out by $f_1 \equiv f_0 \bmod 2$ and $f_3 \equiv f_0 \bmod 3$ (computed \mk{CRY-1498}). The number of ticks that carry a bit is not a function of $(A, x, y)$: two roots with the same three numbers carry 12 and 20 \mk{CRY-1473}. The four-day sum of the latch's frame is always even, so $120$ times it is never $120$ \mk{CRY-1488}. But its frame has rank 3, where four independent numbers need rank 4 \mk{CRY-1494}.
+
+\emph{Other turns of order four.} Every root has exactly 126 perpendicular roots, and no natural rule picks one partner for all roots \mk{CRY-1476, CRY-1485}. A quaternion triple of integer isometries makes four perpendicular chronons with Gram $30\,I_4$ and trace 120, but it must be chosen, and the tick commutes with none of its three turns (Lean \mk{CRY-1483, CRY-1484}); no real complex structure commutes with the tick, since $W$ has the eigenvalues $+1$ and $-1$ once each \mk{CRY-1491}. Of four elements of order four compared, $C_4 = s_6 s_7 s_\theta$, the turn of four of the section of that name, is a fixed element with no choice per chronon, has frame rank 4, the Gram matrix $(30, 24, 22, 24)$ and 147 distinct frames, and fixes 40 roots \mk{CRY-1492}. So the latch is the construction with least chosen only among the constructions considered; $C_4$ was not among them \mk{CRY-1494}. With nothing turned, four days repeat $(f, f, f, f)$, rank 1 \mk{CRY-1493}. Neither the latch nor $C_4$ uses nodes 3 to 6 of the diagram \mk{CRY-1545}.
+
+\paragraph{On the four links of E12}
+At E12 each of the four null links carries a copy of the stack. With $E_{12} = E_8 \oplus \mathrm{span}(n_1, \dots, n_4)$, frame $k$ on link $k \bmod 4$ at height $\lfloor k/4\rfloor + 1$ is $X = a + c\,n_i$, a real root, and the Clifford product of frames on one link is an $E_8$ versor times $\exp(u \wedge n_i)$, which acts as an element of the affine Weyl group of E8 along $n_i$. Across links the products do not commute. With the generations $C_4^{k \bmod 4}a$ as the four frames, two days of a link close the $E_8$ part and leave the generation root as a translation $\tau_i$, $|\tau_i|^2 = 2$, whose pairing with the day vector is the day sum (computed exactly \mk{CRY-1980}). A chain of nucleons, one a frame, closes the four links in E8 only at $A = 8, 16, 24, \dots$, never in E12, and the saturation of binding follows the rank bound, a sawtooth of period 8 with no gaps at 28, 50, 82, 126 (computed exactly \mk{CRY-1981}).
+
+One frame is one place, and the reach of a chronon in E12 is bounded: one tick moves it at most $\sqrt6$ cube sides, a day at most 4, and every two chronons last met at the start, which is one orbit at one place \mk{CRY-2047}.
+
+\paragraph{Structure and reading}
+The structure: the roots of E9, the tick and the day on them, the returns, the spread of shares on a frame, the wavefront, the products and remainders. The reading: that a frame is one level of the stack, that the stack is the history with one frame handed on each day, and that a frame carries shares on its roots \mk{CRY-020, CRY-050}. What is handed on is not defined by any record.
+
+\paragraph{What stays open}
+\begin{itemize}
+\item Which amounts a frame holds between the two ends, one root or all 240 alike, and whether whole counts or shares.
+\item What one day's frame hands to the next.
+\item Which four make a frame of four days: the reflections of nodes 1 and 2, whose four day sums span three directions, or the turn of four, whose four span four for the turn the tick's own order induces \mk{CRY-1537, CRY-1581}.
+\item The frames at each storey in the other 255 orders; what the one direction missed by the 288 is for the frame \mk{CRY-1542}.
+\end{itemize}

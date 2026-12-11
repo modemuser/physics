@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Schrödinger's equation with a potential on the walk: on the body-centred net the envelope of one tick obeys i(phi(t+1) - phi(t)) = -Delta_net phi/(2M) + V phi + R with M = tan m, for any real potential V, the remainder bounded in the state's own differences; the kinetic term is exactly a function of the net's Laplacian and carries the relativistic -p^4/(8M^3) exactly",
+  "statement": "By hand, checked in sympy and on the atom's states (run 2230, part1_schrodinger.py). The walk cos omega = cos m cx cy cz (CRY-726) on the body-centred net; the net's Laplacian (Delta f)(x) = 1/4 sum over the eight hops (f(x+e) - f(x)) has symbol -2 lam, lam = 1 - cx cy cz. The kinetic phase per tick is T = F(lam), F(l) = arccos(cos m (1 - l)) - m = l cot m - (cot^3 m/2) l^2 + ..., i.e. p^2/(2M) - p^4/(8M^3) + (1/(16M^5) + 1/(48M^3)) p^6 with p^2 = -Delta_net and M = tan m: Lorentz's shell (c = 1) to fourth order, left at p^6 by p^6/(48M^3). Globally 0 <= F <= l cot m and |F - l cot m| <= (cot^3 m/2) l^2 on [0, 2]. With a potential applied as a phase per tick, phi(t+1) = exp(-iV) exp(-iT) phi(t): ||R|| <= ||D^2 phi||(1/(8M^3) + 1/(8M^2)) + sup|V| ||D phi||/(2M) + ||V^2 phi||/2 (strong) and |<chi,R>| <= ||D chi|| ||D phi||(1/(8M^3) + 1/(8M^2)) + ||V chi|| ||D phi||/(2M) + ||V chi|| ||V phi||/2 (weak), D = Delta_net. The atom's kernel K = (-Delta_net)^-1 delta is the same Laplacian's Green's function; K(0) - K(nn) = 1/2 exactly. Measured on hydrogen-shaped states (L = 256): every bound holds with room 3 to 10; the weak relative remainder falls as a_B^-1.65 to a_B^-1.9 (6 -> 8). Clock reading (CRY-1583): V = m(N - 1) = -2mu/(1 + u): weight m, inertia tan m, free fall at m cot m of Newton's (a reading; a dictionary, QUA-079). NEW relative to CRY-090/CRY-741 (free equation, E12 four-link walk), QUA-011 to QUA-014 (old crystal, old dictionary), BOD-026 (tan m at k = 0): the potential, the operator form on the net's Laplacian, the global bound, the exact relativistic p^4 term. Lean draft in sims/run2230/lab_notes.md section 8.",
+  "open": "Proven by hand, not in Lean (draft written). Assumed: the state lies in one band of the two-handed walk; the field enters as a phase per tick (way V); way S and the clock are readings, not theorems. The strong form is slow for cusped states (s, p of a 1/r field: Delta^2 phi set by the net's cut-off); the weak form is what the levels need. The 16-component (Pauli) limit is not done.",
+  "status": "computed",
+  "kind": "result",
+  "weight": "major",
+  "see": ["CRY-090", "CRY-741", "CRY-726", "CRY-1569", "CRY-1583", "CRY-1204", "CRY-168", "QUA-011", "QUA-012", "QUA-013", "QUA-014", "BOD-026", "BOD-053", "QUA-079"],
+  "lean": []
+ },
+ {
+  "title": "The atom built by the machine reaches hydrogen in the continuum limit: E/E_1 -> 1, 1/4, 1/9 (1s 0.9998 +- 0.0011, 2p 0.25000 +- 0.0001, 3p 0.1111, 3d 0.11112), all n^2 states found to n = 4, Lyman alpha / limit 0.7500 +- 0.0003, Balmer alpha / limit 0.5554 +- 0.0002, <2p|z|1s> -> 0.743 +- 0.007 a_B (textbook 0.7449); the graininess falls as 1/a_B^2 with coefficients derived to first order from the walk's p^4, the net's Laplacian and the kernel's contact constant C = 0.607",
+  "statement": "Computed in digits (run 2230; CRY-1569's atom H = [omega(k) - m] - gK unchanged, m = pi/4, g = pi/a_B; solved per parity sector of the net's three mirrors with DCT/DST on the octant, boxes to L = 448, Bohr radii 3 to 32). Levels in units of the continuum ground level: 1s 2.270, 1.501, 1.237, 1.138, 1.065, 1.038, 1.025, 1.0136, 1.0059, 1.0033 at a_B = 3, 4, 5, 6, 8, 10, 12, 16, 24, 32; 2p 0.25670, 0.25372, 0.25237, 0.25161, 0.25089, 0.25055, 0.25037 (3 to 12); 3p 0.11397, 0.11269, 0.11211; 3d (E_g) 0.11199, 0.11161, 0.11144; 3d (T_2g) 0.11221, 0.11172, 0.11150 (3, 4, 5); n = 4: all l > 0 within 1.1 per cent of 1/16, box-limited; counts 1, 4, 9, 16 by sectors. Deviations fall as a_B^-2 (2p 2.02, 3p 2.04, 3d 1.94/2.07, 1s 1.97 at 24 -> 32). First order, no fit: delta_nl a_B^2 = (3/20 + 1/4) * 2 (4n/(l + 1/2) - 3)/n^2 + (2C/n for s), C = lim [4 sum K e^{-r^2/L^2} - 2 L^2] = 0.607: 1s 3.21 (measured 3.4 to 3.5 at 16 to 32, fit 3.0), 2p 0.233 (0.237 to 0.241), 3p 0.222 (0.226 to 0.232), 3d 0.080 (0.082 mean). Lines: Lyman alpha / limit 0.8310, 0.7789, 0.7644, 0.7587, 0.7558 at a_B = 4, 6, 8, 10, 12 -> 0.7500 +- 0.0003; Balmer alpha / limit (3d -> 2p) 0.5637, 0.5601, 0.5585 at 3, 4, 5 -> 0.5554 +- 0.0002. Dipole <2p_z|z|1s> (unit vectors on the sites, as CRY-1706) 0.383, 0.611, 0.677, 0.718 a_B at a_B = 4, 6, 8, 12 -> 0.743 +- 0.007 (128 sqrt2/243 = 0.7449); CRY-1706's 0.412 is the same normalisation on a box too small for the 2p. NEW relative to CRY-1569 and CRY-1706: the continuum limit of the levels, lines and dipole, n = 4, the derived graininess. Failed predictions: Lyman to 0.1 per cent by a_B = 12 (+0.78 per cent); s states converging more slowly than 1/a_B^2 (they converge as 1/a_B^2 with a 14 times larger coefficient).",
+  "open": "Put in: the coupling g (the fine-structure constant), the mass angle, the heavy body as a fixed site. The 1/n^2 law is what any 1/r field with Schrödinger's motion gives; the machine supplies the 1/r, the motion (the record above) and the corrections. n = 4 and the 2s, 3s are box-limited (2s 0.2526 at a_B = 16). No recoil, no proton structure.",
+  "status": "computed",
+  "kind": "result",
+  "weight": "major",
+  "see": ["CRY-1569", "CRY-1706", "CRY-1204", "CRY-1246", "QUA-108", "CRY-1990"],
+  "lean": []
+ },
+ {
+  "title": "The walk's fine structure against Dirac's exact levels: the 2p split goes as alpha^2 of the level with Dirac's order (j = 1/2 below), but is 2.2 times Dirac's at m = pi/4 and about 1.1 sec^2 m times it at three mass angles; with the field in the mass angle the sign flips, as for a scalar potential; 2s_1/2 and 2p_1/2 cross near a_B = 4 instead of being degenerate",
+  "statement": "Re-analysis (run 2230, h134.py) of CRY-1978's ten splittings and run 2187's results files against E_nj = M[1 + (alpha/(n - delta_j))^2]^-1/2 with M = tan m, alpha = 1/(a_B tan m). Way V: walk/Dirac = 2.20, 2.29, 2.20 (m = pi/4, a_B = 2, 3, 4), 1.47 (m = 0.5), 5.68 (m = 1.1); times cos^2 m: 1.10, 1.14, 1.10, 1.13, 1.17. Scaling at fixed m: a_B^-4.16, a_B^-4.25 against Dirac's a_B^-4.25, a_B^-4.11 at the same alphas. Way S: -0.47, -0.69, -0.81 times sec^2 m at a_B = 2, 3, 4. 2s - 2p_1/2 (way V) = +0.894, +0.411, +0.027 of the p split at a_B = 2, 3, 4. At fixed mass angle a_B = 1/(M alpha) links, so the net's graininess and the relativistic corrections are the same order. A lead: sec^2 m = 1 + M^2 (link units) would go to one where the mass is small against a link.",
+  "open": "No new bound-state computation: the n = 3 run (1/n^3) was stopped twice at the memory cap. The factor 1.1 includes run 2187's momentum cut. Which way the field enters (V or S) is not decided by the walk. Dirac's 2s_1/2 = 2p_1/2 needs m -> 0 at fixed alpha, not tested.",
+  "status": "computed",
+  "kind": "lead",
+  "weight": "minor",
+  "see": ["CRY-1978", "CRY-1973", "CRY-947", "CRY-1569"],
+  "lean": []
+ },
+ {
+  "diamonds": {
+   "H-133": "filled: levels 1, 1/4, 1/9 in the limit to 0.1 per cent (1s) and 0.04 per cent (l > 0), n^2 states to n = 4, Lyman 0.7500 +- 0.0003 and Balmer 0.5554 +- 0.0002; put in: g, the mass angle, a fixed heavy site; n = 4 levels box-limited to 1 per cent",
+   "H-134": "different: Dirac's order and alpha^2 scaling held, but the 2p split is 2.2 times Dirac's at m = pi/4 (about 1.1 sec^2 m), 2s_1/2 is not degenerate with 2p_1/2 at fixed mass angle, and 1/n^3 was not tested"
+  }
+ }
+]

@@ -1,0 +1,26 @@
+{
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-06",
+  "kind": "result",
+  "rung": "The stretch above the stack",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "open_class": "lead",
+  "weight": "major",
+  "runs": [
+    2067
+  ],
+  "lean": [],
+  "see": [
+    "CRY-1761",
+    "CRY-1766",
+    "CRY-1632",
+    "CRY-1704",
+    "CRY-1746"
+  ],
+  "title": "Exact standard-order identity T_N(chi_1 - chi_2) = chi_2 - chi_3 explains E_18's 1 + lambda_18 step ratio across all N >= 10, while direct n_{4X} matrix insertion fails and 5 = 3 + 2 requires a shifted scalar phase",
+  "statement": "Run 2067 (exact integer Coxeter matrices T_N in std_ord, fg_ord, rev_ord and exact Tits lift n_{4X} on the 240 roots; float64/least_squares against SIGMA17_PDG and get_sm_3L_Mt(1e16, True) strictly as a guide; not Lean). Both tick_frame_label (P_c = (1,2,3)) and old_label (copies 1,2,3) are checked. STRUCTURE. (1) Across QU, UC, EC, QD (tick-frame) and old_u, old_ec (old labels), generation differences equal -m_{12} = -(chi_1 - chi_2) = (-1,0,-1,-1,-1,-1,0,0) and -m_{23} = -(chi_2 - chi_3) = (0,-1,-1,-1,-1,0,0,0). In std_ord(N) = (4,2,3,5,1,6,7,...,N), s_4 fixes m_{12}, s_2 flips node 2, s_3 and s_5 fix it, s_1 flips node 1, s_6 flips node 6 to give m_{23}, and s_{7..N} fix m_{23}; hence T_N(m_{12}) = m_{23} identically in Z^N for all N >= 6. By T_N^T C_N T_N = C_N and T_N v_p = lambda_N v_p, k_-(m_{12})/k_-(m_{23}) = lambda_N and k_-(m_{13})/k_-(m_{23}) = 1 + lambda_N identically for all N >= 10 (and k_+(m_{13})/k_+(m_{12}) = 1 + lambda_N); this breaks in fg_ord(18) (0.7506) and rev_ord(18) (1.0070). (2) On d^c pairs P_{cp} = [(1,2),(1,3),(2,3)], k_-(E_{18}) is monotonic with step ratio 1 + lambda_{18}^{-1} = 1.75992783. (3) Canonical norms of k_-(E_{18}) and k_+(E_{18}) yield c * (L_2 - L_3) = ln(M_{2,opt}) = 3.052079 and c = 11.2397 at ||k_-||_2 = 1 (39.973 ln lambda_{38}). (4) Exact Tits lift n_{4X} acts as +-1 on {1,2,3} and P_0 = {4,X} and antisymmetric 2x2 rotations (n_{4X}^2 = -1) on {4,X} and {k4,kX} inside U_5, D_5, L_5. GUIDE. exp(-c_d k_-(E_{18})) cannot match non-monotonic s_{d^c} = (c_{25}, 1/B, B) (chi2 >= 102,469). On phases (a_u, a_d, a_l), direct real n_{4X}, +-i sector projections, and matrix exp(a_f J_{4X}) all fail (chi2 = 545,685..6,943,019 vs a=0's 126,618). The 1-angle scalar law (-1, +3/5, +2/5)*Phi_{4X} fails at pi/2 (chi2 = 813.43 fixed, 176.82 3-scale fit), drops to chi2 = 27.12 (2p_1528) / 14.76 (3-scale) at pi/2 + pi/48, and reaches chi2 = 11.817 (4p, max17 = 1.050x) at Phi_{4X} = 0.51838 pi vs 5p_A's 2.714. NOT shown: why N=18 or c is selected, s_{d^c} from E_9..E_{38}, or Lean.",
+  "open": "Lead: derive non-monotonic s_{d^c} = (c_{25}, 1/B, B) from W^{10} colour-breaking operators, why std_ord select N=18 and c, and whether a_l = 2 pi/9 accounts for the Delta chi^2 = 9.10 offset from (-1, 3/5, 2/5)*Phi_{4X}."
+}

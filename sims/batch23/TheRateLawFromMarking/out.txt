@@ -1,0 +1,7 @@
+=== S2: TheRateLawFromMarking ===
+  [local-pair]  B=16, q=0.25: c_fit=0.01182, c_pred=q/B=0.01562, ratio=0.7566, rms=0.0084
+  [local-pair]  B=32, q=0.50: c_fit=0.01362, c_pred=q/B=0.01562, ratio=0.8718, rms=0.0032
+  [local-pair]  B=64, q=0.50: c_fit=0.00733, c_pred=q/B=0.00781, ratio=0.9379, rms=0.0023
+  [1D-walkers]  B=32, w/N=1.0, q=0.40: c_fit=0.01199, c_pred=0.01250, ratio=0.9591, rms=0.0024
+  [1D-walkers]  B=32, w/N=2.0, q=0.40: c_fit=0.02319, c_pred=0.02500, ratio=0.9274, rms=0.0019
+  [1D-walkers]  B=64, w/N=1.0, q=0.50: c_fit=0.00749, c_pred=0.00781, ratio=0.9581, rms=0.0021

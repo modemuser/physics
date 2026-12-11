@@ -1,0 +1,23 @@
+=== A7: Heights instead of counts ===
+
+-- All (E, Q) classes and TL kinds --
+  (E, Q)=( 0, 30) [W]: N = 0, e^(2 phi) = Q/E = +inf, phi = +inf
+  (E, Q)=(10, 20) [gluon]: N = 1/2, e^(2 phi) = 2, phi = +0.34657359 (digits)
+  (E, Q)=(14, 16) [Q, Qbar]: N = 7/8, e^(2 phi) = 8/7, phi = +0.06676570 (digits)
+  (E, Q)=(15, 15) [L, Lbar, X]: N = 1, e^(2 phi) = 1, phi = +0.00000000 (digits)
+  (E, Q)=(16, 14) [d^c, dbar]: N = 8/7, e^(2 phi) = 7/8, phi = -0.06676570 (digits)
+  (E, Q)=(18, 12) [nu^c/singlet, u^c, ubar(u)]: N = 3/2, e^(2 phi) = 2/3, phi = -0.20273255 (digits)
+  (E, Q)=(24,  6) [e^c, ebar]: N = 4, e^(2 phi) = 1/4, phi = -0.69314718 (digits)
+
+-- Left and right heights for e, u, d (and nu) --
+  e : L=(15,15) e^(2phi_L)=1 (phi_L=+0.000000), R=(24,6) e^(2phi_R)=1/4 (phi_R=-0.693147), e^(2(phi_L-phi_R))=4, e^(phi_L-phi_R)=sqrt(4)=2.00000000, phi_L - phi_R = +0.69314718
+  u : L=(14,16) e^(2phi_L)=8/7 (phi_L=+0.066766), R=(18,12) e^(2phi_R)=2/3 (phi_R=-0.202733), e^(2(phi_L-phi_R))=12/7, e^(phi_L-phi_R)=sqrt(12/7)=1.30930734, phi_L - phi_R = +0.26949825
+  d : L=(14,16) e^(2phi_L)=8/7 (phi_L=+0.066766), R=(16,14) e^(2phi_R)=7/8 (phi_R=-0.066766), e^(2(phi_L-phi_R))=64/49, e^(phi_L-phi_R)=sqrt(64/49)=1.14285714, phi_L - phi_R = +0.13353139
+  nu: L=(15,15) e^(2phi_L)=1 (phi_L=+0.000000), R=(18,12) e^(2phi_R)=2/3 (phi_R=-0.202733), e^(2(phi_L-phi_R))=3/2, e^(phi_L-phi_R)=sqrt(3/2)=1.22474487, phi_L - phi_R = +0.20273255
+
+-- Guide comparison (sims/run1926/pdg/, guide, not a result) --
+  e: m2/m1 = 206.768 (ln = 5.3316), m3/m1 = 3477.370 (ln = 8.1540)
+  u: m2/m1 = 589.306 (ln = 6.3789), m3/m1 = 79909.055 (ln = 11.2886)
+  d: m2/m1 = 19.766 (ln = 2.9840), m3/m1 = 890.638 (ln = 6.7919)
+  All 240 roots have |phi| <= ln(2) = 0.693147 (e^(2 phi) in [1/4, 2] for finite phi).
+  Generations would need distinct (E, Q) classes per generation with height differences up to ~8.15 (for m_tau/m_e) or ~11.3 (for m_t/m_u).

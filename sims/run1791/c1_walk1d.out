@@ -1,0 +1,6 @@
+m=0.3 gauge=A: x(T)=58.409723  law(avg)=58.417288  max|x-law|=1.87e-02  2x/T^2=2.920486e-03  qE cot m=3.232728e-03 ratio 0.90341
+m=0.3 gauge=phi: x(T)=58.409723  law(avg)=58.417288  max|x-law|=1.87e-02  2x/T^2=2.920486e-03  qE cot m=3.232728e-03 ratio 0.90341
+m=0.8 gauge=A: x(T)=19.077380  law(avg)=19.077712  max|x-law|=1.15e-03  2x/T^2=9.538690e-04  qE cot m=9.712146e-04 ratio 0.98214
+m=0.8 gauge=phi: x(T)=19.077380  law(avg)=19.077712  max|x-law|=1.15e-03  2x/T^2=9.538690e-04  qE cot m=9.712146e-04 ratio 0.98214
+free control: x(T) -2.184918912462308e-13 law 1.0695256282106341e-09
+moving q0=0.4, m=0.5, qE=2e-3: x(T) 141.55756989826205 law 141.55873248612653 max dev 0.0029186058665686687

@@ -1,0 +1,17 @@
+A H 1 {'and/or/D1t': {}, 'and/nor/D1t': {}, 'andnot/or/D1t': {}, 'andnot/nor/D1t': {}, 'inhibit/or/D1t': {}, 'inhibit/nor/D1t': {}} 0s
+A H 2 {'and/or/D1t': {}, 'and/nor/D1t': {}, 'andnot/or/D1t': {}, 'andnot/nor/D1t': {}, 'inhibit/or/D1t': {}, 'inhibit/nor/D1t': {}} 0s
+A H 3 {'and/or/D1t': {3: 36}, 'and/nor/D1t': {3: 36}, 'andnot/or/D1t': {3: 36}, 'andnot/nor/D1t': {3: 36}, 'inhibit/or/D1t': {9: 36}, 'inhibit/nor/D1t': {6: 36}} 0s
+A H 4 {'and/or/D1t': {2: 144}, 'and/nor/D1t': {2: 144}, 'andnot/or/D1t': {2: 144}, 'andnot/nor/D1t': {2: 144}, 'inhibit/or/D1t': {2: 144}, 'inhibit/nor/D1t': {2: 144}} 0s
+A H 5 {'and/or/D1t': {9: 360}, 'and/nor/D1t': {9: 360}, 'andnot/or/D1t': {9: 360}, 'andnot/nor/D1t': {9: 360}, 'inhibit/or/D1t': {9: 360}, 'inhibit/nor/D1t': {1: 360}} 0s
+A H 6 {'and/or/D1t': {3: 72, 6: 648}, 'and/nor/D1t': {9: 720}, 'andnot/or/D1t': {3: 72, 6: 648}, 'andnot/nor/D1t': {6: 72, 8: 648}, 'inhibit/or/D1t': {3: 72, 6: 648}, 'inhibit/nor/D1t': {6: 72, 8: 648}} 1s
+A H 7 {'and/or/D1t': {9: 1260}, 'and/nor/D1t': {9: 1260}, 'andnot/or/D1t': {9: 1260}, 'andnot/nor/D1t': {9: 1260}, 'inhibit/or/D1t': {9: 1260}, 'inhibit/nor/D1t': {1: 1260}} 2s
+A H 8 {'and/or/D1t': {1: 288, 2: 1728}, 'and/nor/D1t': {1: 288, 2: 1728}, 'andnot/or/D1t': {1: 288, 2: 1728}, 'andnot/nor/D1t': {1: 288, 2: 1728}, 'inhibit/or/D1t': {1: 288, 2: 1728}, 'inhibit/nor/D1t': {1: 288, 2: 1728}} 3s
+A H 9 {'and/or/D1t': {3: 3024}, 'and/nor/D1t': {3: 3024}, 'andnot/or/D1t': {3: 3024}, 'andnot/nor/D1t': {3: 3024}, 'inhibit/or/D1t': {9: 3024}, 'inhibit/nor/D1t': {3: 108, 6: 1944, 9: 972}} 5s
+A H 10 {'and/or/D1t': {1: 720, 2: 3600}, 'and/nor/D1t': {1: 720, 2: 3600}, 'andnot/or/D1t': {1: 720, 2: 3600}, 'andnot/nor/D1t': {1: 720, 2: 3600}, 'inhibit/or/D1t': {1: 720, 2: 3600}, 'inhibit/nor/D1t': {1: 720, 2: 3600}} 14s
+A H 11 {'and/or/D1t': {9: 5940}, 'and/nor/D1t': {9: 5940}, 'andnot/or/D1t': {9: 5940}, 'andnot/nor/D1t': {9: 5940}, 'inhibit/or/D1t': {9: 5940}, 'inhibit/nor/D1t': {1: 5940}} 38s
+A H 12 {'and/or/D1t': {3: 1440, 6: 6480}, 'and/nor/D1t': {6: 2160, 9: 5760}, 'andnot/or/D1t': {3: 1440, 6: 6480}, 'andnot/nor/D1t': {5: 864, 6: 1872, 8: 5184}, 'inhibit/or/D1t': {3: 1440, 6: 6480}, 'inhibit/nor/D1t': {6: 2160, 9: 5760}} 65s
+A H 13 {'and/or/D1t': {9: 10296}, 'and/nor/D1t': {9: 10296}, 'andnot/or/D1t': {9: 10296}, 'andnot/nor/D1t': {9: 10296}, 'inhibit/or/D1t': {9: 10296}, 'inhibit/nor/D1t': {1: 10296}} 218s
+A H 14 {'and/or/D1t': {1: 2520, 2: 10584}, 'and/nor/D1t': {1: 2520, 2: 10584}, 'andnot/or/D1t': {1: 2520, 2: 10584}, 'andnot/nor/D1t': {1: 2520, 2: 10584}, 'inhibit/or/D1t': {1: 2520, 2: 10584}, 'inhibit/nor/D1t': {1: 2520, 2: 10584}} 521s
+A H 15 {'and/or/D1t': {3: 16380}, 'and/nor/D1t': {3: 16380}, 'andnot/or/D1t': {3: 16380}, 'andnot/nor/D1t': {3: 16380}, 'inhibit/or/D1t': {9: 16380}, 'inhibit/nor/D1t': {3: 1080, 6: 10800, 9: 4500}} 911s
+A done 927s
+EXIT 0

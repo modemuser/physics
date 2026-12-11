@@ -1,0 +1,82 @@
+[
+ {
+  "id": "DRAFT",
+  "name": "Kaons: strange mesons, charged and neutral",
+  "tier": 3,
+  "source": "Textbook, from memory, not opened (Rochester and Butler 1947; Gell-Mann, Nishijima: strangeness).",
+  "statement": "Four kaons K+, K0, K0bar, K- exist, a quark and a strange antiquark, carrying strangeness (textbook, from memory)",
+  "test": "Charges and sums of roots in the tick's labels and in the older labels (run 2180).",
+  "state": "part",
+  "records": [],
+  "note": "By charges, with strange = the d-type of another generation: keeping the hand, K0 = the mover between the two generations (a root) and K+ = the pion's root + that mover (two roots, squared length 4); flipping the hand, K+ is a proton root and K0 a neutron or neutrino root. The same in the older labels. Not reached: the mass, K0 - K0bar mixing, the long and short lifetimes, CP violation, spin and parity.",
+  "cost": "a day",
+  "source_status": "memory",
+  "runs": [
+   2180
+  ]
+ },
+ {
+  "id": "DRAFT",
+  "name": "The eightfold way: the baryon octet and decuplet",
+  "tier": 3,
+  "source": "Textbook, from memory, not opened (Gell-Mann 1961; Ne'eman 1961; the Omega- found 1964).",
+  "statement": "The light baryons fall in an octet of spin 1/2 and a decuplet of spin 3/2 of flavour SU(3); the Omega- (sss) was predicted from the decuplet (textbook, from memory)",
+  "test": "Sums of three quark roots of three colours (run 2180).",
+  "state": "hollow",
+  "records": [],
+  "note": "Only the quark contents and charges are on the roots: every colourless root is a sum of three quark roots; in one generation uud, udd, uds, uus, uss are roots on some hands and uuu, ddd, sss, dds, dss on none. That line runs by charge (1, 0 against 2, -1), not by multiplet; Delta+ and the proton are the same vectors. No flavour SU(3), no spin: the octet and the decuplet are not told apart.",
+  "cost": "days",
+  "source_status": "memory",
+  "runs": [
+   2180
+  ]
+ },
+ {
+  "id": "DRAFT",
+  "name": "The Delta resonance, four charge states",
+  "tier": 3,
+  "source": "Textbook, from memory, not opened (Fermi and Anderson 1952).",
+  "statement": "The Delta(1232) has spin 3/2 and four charge states Delta++, Delta+, Delta0, Delta- (uuu, uud, udd, ddd) (textbook, from memory)",
+  "test": "Sums of three quark roots (run 2180).",
+  "state": "hollow",
+  "records": [],
+  "note": "Charges only. Delta++ (Q = 2) is never a root: no root has |Q| above 4/3; its shortest vector is a place + the changer (squared length 4), the same vector as two proton roots on disjoint slots. One-generation ddd is no root either; with three different ring places it is (-changer, an electron root, the opposite of a place). Not reached: spin 3/2, the mass, the width.",
+  "cost": "days",
+  "source_status": "memory",
+  "runs": [
+   2180
+  ]
+ },
+ {
+  "id": "DRAFT",
+  "name": "Hypernuclei exist",
+  "tier": 3,
+  "source": "Textbook, from memory, not opened (Danysz and Pniewski 1953).",
+  "statement": "A Lambda can be bound in a nucleus: hypernuclei exist, the Lambda not excluded by the nucleons' Pauli principle (textbook, from memory)",
+  "test": "Sums of roots (run 2180).",
+  "state": "hollow",
+  "records": [],
+  "note": "Only this: by charges the Lambda (u_R d_L s_R) is the neutron root of the slot {j', k0}, another slot than the neutron's {j, k0}, and Xi0 is the neutron's own root. So in the sums a Lambda is a neutron root on a slot named by the strange generation; whether a set with it is a state, and its binding, are not computed.",
+  "cost": "days",
+  "source_status": "memory",
+  "runs": [
+   2180
+  ]
+ },
+ {
+  "id": "DRAFT",
+  "name": "Even-even nuclei have 0+ ground states",
+  "tier": 1,
+  "source": "registry/data/iaea_ground_states.csv (IAEA ground states, in the repo), column jp, recounted in run 2180.",
+  "statement": "Every even-even nucleus with a measured ground-state spin and parity has 0+: 850 of 850 in the file (849 firm, He-10 in brackets; nine more have no entry)",
+  "test": "Recount of the file; sums of like nucleon roots (run 2180).",
+  "state": "hollow",
+  "records": [],
+  "note": "Structure now: two like nucleon roots on disjoint slots sum to a place +- the changer, the same vector for the three pairings and with the places' charge of one place: a like pair forgets its slots; a p p and an n n pair at one place are the closed four. No spin is in the roots (CRY-1921), so J = 0 is not reached.",
+  "cost": "days",
+  "source_status": "file in the repo",
+  "runs": [
+   2180
+  ]
+ }
+]

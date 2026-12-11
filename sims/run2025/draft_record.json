@@ -1,0 +1,17 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-06",
+ "kind": "result",
+ "status": "computed",
+ "rung": "A mass joins left to right",
+ "rests": [],
+ "origin": "ours",
+ "weight": "major",
+ "runs": [2025],
+ "see": ["CRY-1757", "CRY-299", "CRY-1771", "CRY-1781", "CRY-1782", "CRY-1783"],
+ "title": "Intermediate carrier pockets (E12..E25) inject positively into E38 with 2..72 blind roots, break c8-orbit constancy and g8-conjugacy on Pi38*Pi_n, and give >=14.7x fermion mass miss alone",
+ "statement": "Run 2025 (sims/run2025/run.py, 249 lines, 29.68s). Exact rational projections Pi_38*Pi_n and cascades for E12(Phi3), E13(Phi8), E14(Phi5), E18(Phi12), E25(Phi18) into E38(Phi30), HL-35 shares, KQK_n = C8 K8^-1 C8^-1 Qn K8^-1, and P38P_n tested across tick_frame_label Plain 5-2 (noSS and Pss) and old_label Copy-4 seesaw. STRUCTURE: all five pockets inject positively into V38 (ranks 2,4,4,4,6; blind roots 72,6,20,4,2; cos^2 in (0,1)); induced shares (alpha_n, omega_n) split c8-orbits (4..61 values); Qn/KQK_n are g8-conjugate (std==bip_g8_tits <=1.39e-67) while Pi38*Pi_n and u_n(r) are not. READING: best worst-mass ratios ew=25.67x (noSS unit), 19.71x (Pss unit), 14.72x (Pss 1D KQK_14_real P=3X), 21.16x (old_C4ss 1D KQK_13_herm); best unit CKM dV=0.0551. NOT SHOWN: W(E_N) tail conjugations g_N; fusion with E38 boost Bm_min.",
+ "open": "Whether fusing KQK_13/KQK_14 with E38 boost Bm_min improves on run2023's 2.70x / dV=0.0106; not in Lean.",
+ "open_class": "lead"
+}

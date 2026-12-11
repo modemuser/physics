@@ -1,0 +1,74 @@
+\section{In a field: anisotropic potential, mass-dependent fall, chromatic bending}\label{predictions-conditional}
+
+The statements of the previous section follow from the two walks as they stand. Those of this section need one more step: each follows from computed or proven structure once a stated reading is taken, and each names that reading first. They concern the walk in a field and the world as a whole: a direction-dependent term in Newton's potential, a free fall that depends on the mass angle, bending and delay that depend on wavelength, a black sphere in place of a black hole, a moving source's field at short distance, and a rate of readings with the day's period. As before, the departures are small, and their sizes are set by the lattice spacing $a$ except where said.
+
+\paragraph{A direction-dependent term in Newton's potential}
+Reading: counts hop to their eight neighbours, and a body at rest is a steady additive source. The second half is assumed \mk{CRY-775}. Then the steady count round the body is the lattice Green function of the body-centred cubic lattice, and far away, with $r$ in cube sides and $\hat n$ the direction,
+
+\[u = \frac{M}{2r}\Big[1 - \frac{5}{16}\,\frac{K_4(\hat n)}{r^2} + O(r^{-4})\Big], \qquad K_4 = \sum_i \hat n_i^4 - \tfrac35\]
+
+\mk{CRY-826}. The series is exact and its values are computed to 30 digits. There is no correction at relative order $r^{-1}$; the first is at $r^{-2}$ and has cubic symmetry, with mean nought over directions. The departure from $1/(\pi r)$ in the Green function is $1.2\times10^{-3}$ at ten cube sides, $1.4\times10^{-4}$ at thirty and $1.25\times10^{-5}$ at a hundred, along the axis, the worst direction.
+
+\begin{itemize}
+\item Scales with: $(a/r)^2$ at distance $r$.
+\item Standard theory: the potential is isotropic, $-GM/r$.
+\item What would test it: an anisotropic departure from the inverse square at separations of a few lattice spacings. No experiment is named.
+\end{itemize}
+\paragraph{Free fall that depends on the mass angle}
+Reading: the clock $N$ (the lapse) slows the whole step of the walk at a place, and the momentum is counted per place. Both are assumed \mk{CRY-776}. Along a line this is a theorem: for $0 < m \le \tfrac12$ and $|q| \le \tfrac12$, with $q = p/\psi^2$,
+
+\[\big|\,N \arccos(\cos m \cos q) - N\sqrt{m^2 + q^2}\,\big| \le \frac{4\,N\,m^2 q^2}{\sqrt{m^2 + q^2}} ,\]
+
+the force at rest is the same as the static-metric Hamiltonian's, and the inertia is $\cot m$ in place of $1/m$ \mk{CRY-828}. The fall from rest, computed exactly in the field \mk{CRY-825}, is
+
+\[\frac{a_{\rm walk}}{a_H} = m\cot m = 1 - \frac{m^2}{3} - \frac{m^4}{45} - \dots ,\]
+
+the same function as the scattering walk's mass-dependent limiting speed of the previous section, here of the walk's mass angle $m$. The walk predicts that bodies of different mass angle fall at different rates. The other reading, a clock that slows only the mass angle, would leave light unaffected by the clock and halve the bending of light; that is excluded by the bending \mk{CRY-828}.
+
+\begin{itemize}
+\item Scales with: $m^2/3$, the mass angle squared.
+\item Standard theory: free fall does not depend on the mass or composition of the body.
+\item What would test it: composition-dependent free fall (torsion balances, satellite tests). Our rough estimate, from bounds quoted from memory and with one walker a nucleon, gives $a < 10^{-21}$ m \mk{CRY-646}. It is an order estimate, not a comparison.
+\end{itemize}
+\paragraph{Wavelength-dependent bending and delay}
+Reading: the two working rules of the chapter on gravity, that the clock is $\alpha/\omega$ and the ruler $(2\omega)^2$ \mk{CRY-640}, with places along a link passing a walker straight on, and with the field's profile imposed. Computed on a two-dimensional square lattice, for light only, the bending is multiplied by $1 + \tfrac{5}{24}(ka)^2$ and the Shapiro delay by $1 + (ka)^2/16$; along a cube axis of the three-dimensional lattice the bending factor is $\tfrac{ka}{2}\cot\tfrac{ka}{2}$ \mk{CRY-646}. At leading order the values are Einstein's, $\gamma = \beta = 1$.
+
+\begin{itemize}
+\item Scales with: $(ka)^2$.
+\item Standard theory: the deflection $4M/b$ and the delay do not depend on wavelength.
+\item What would test it: deflection or delay measured at several frequencies. Our rough estimate from the Cassini delay gives $a < 5\times10^{-5}$ m \mk{CRY-646}.
+\end{itemize}
+\paragraph{A black sphere, not a black hole}
+Reading: the shares are ratios of whole counts, and counts are never negative, one of the few things we put in. The lapse $N = (1 - u)/(1 + u)$ vanishes only where $\alpha = 0$, every tick carrying a bit, at $r = M/2$ in the isotropic chart; the zero is a theorem in Lean and that finite counts never reach it is by hand \mk{CRY-739}. For whole counts $u \le 1$, and $u > 1$ would need a negative share; the areal radius $r\psi^2$ is at least $2M$, with equality only at $r = M/2$, and $r \to M^2/4r$ keeps it, so the chart's inside is the outside again (Lean) \mk{CRY-1593}. So there is no inside: we postulate a black sphere, not a black hole. With whole counts the clock is at least $1/(B - 1)$ wherever a tick is empty, and with the model's speed rule as a hypothesis the far time to the sphere diverges (Lean) \mk{CRY-1151}; a body released at rest turns back strictly outside $r = M/2$ (Lean, arithmetic on the walk's turning point) \mk{CRY-1264}. That no place has $Q = B$ is not shown. The surface gravity is $\kappa = 1/4M$ (Lean), and $\kappa/2\pi = 1/8\pi M$ is read as a temperature with no thermal spectrum derived \mk{CRY-791, CRY-739}. The chapter on gravity states this in full.
+
+\begin{itemize}
+\item Scales with: nothing of the lattice; it is a statement about the limit of the shares.
+\item Standard theory: an event horizon at areal radius $2M$, with an inside behind it.
+\item What would test it: a surface that returns infalling matter is not seen. For the sphere to agree with that, energy would have to be shed in the strong zone, and that is not in the model. We compute nothing observable from the difference.
+\end{itemize}
+\paragraph{A moving source's field at short distance}
+Reading: the field's excess spreads as the walk's amounts do, by the wave rule, and not as its counts, which spread as heat. It is one of three inputs that remain put in for the relativity principle of a moving source; the other two are a body as a source of the wave rule's second difference and a covariant tensor source \mk{CRY-2076}. The scattering walk's place total obeys the wave rule exactly, and its long-wavelength limit is the wave equation at the walk's light speed with a quartic, cube-symmetric lattice term \mk{CRY-2073}. Under it a source moving at speed $\beta$ has, in the continuum, its rest field seen boosted, $1/R' = D_{\rm ret}/r_{\rm ret}$, with no term of first order in $\beta$. On the body-centred net in three dimensions the field departs from that by a remainder of order $\beta^2 (a/r)^2$, at most $1.07\times10^{-3}$ at $\beta = 0.3$ and $3.5$ cube sides along a body diagonal, and different along an axis and a diagonal (computed, single places, scalar field) \mk{CRY-2074}. It is the lattice-scale deformation of Lorentz covariance of the published walks on this lattice \cite{bisio2016b}, seen in a field.
+
+\begin{itemize}
+\item Scales with: $\beta^2 (a/r)^2$, relative to the field.
+\item Standard theory: the field of a uniformly moving source is its rest field boosted, exactly.
+\item What would test it: nothing at first post-Newtonian order for $r \gg a$; we name no experiment. Under the count law on file instead, the field trails a wake of first order in $\beta$ and is not the boosted rest field at any order (the section on negative results) \mk{CRY-2075}.
+\end{itemize}
+\paragraph{A rate of readings with the day's period}
+Reading: a source is a meeting at which the bit passes, a firing; each chronon then flies meeting nobody; and a reading is its first meeting at a detector with a fresh partner. This model of a source, a flight and a reading is put in \mk{CRY-2056, CRY-2057}. Then a reading $\ell$ ticks after the firing departs from equal weight by an exact function of $\gcd(\ell, 30)$, that is, of which of the day's carriers 2, 3 and 5 are in phase:
+
+\[\varepsilon(\ell) = +\tfrac{86}{1279},\ -\tfrac{29}{224},\ -\tfrac{109}{1279},\ +\tfrac{1}{64},\ +\tfrac{33}{32} \qquad \text{for } \gcd(\ell, 30) \in \{1, 15\},\ \{2\},\ \{3, 5\},\ \{6, 10\},\ \{30\},\]
+
+with period thirty, no decay and day mean $+16/2623 \approx 0.61$ per cent; it does not scale with the crowd's size or density, with the detector's size or with a counting window (exact on all root pairs, and computed in the crowd) \mk{CRY-2056}. With no condition on the source it is zero for every $\ell$. Nothing the framework prescribes removes it: read over the four links of a frame it shrinks three to five times and stays, and a partner with its own history leaves it or enlarges it \mk{CRY-2060}. Weighting both outcomes of the source's event removes it exactly, and with it the pair's correlation \mk{CRY-2061}. In Bell's test it cannot show: with both outcomes marked by the modem at the detector's meeting, the departure only decides whether a reading happens, so $E = -\,a\cdot b$, the marginals are $\tfrac12$ and $S = 2\sqrt2$ for every flight, with no signalling, and Sorkin's ratio pooled over a day is zero. What it changes is the raw rate of readings, which takes three values, $15/14$, $45/49$ and $15/7$ for $\gcd(\ell, 30)$ in $\{1, 6, 10, 15\}$, $\{2, 3, 5\}$ and $\{30\}$, and $29/28$ over a day \mk{CRY-2058}.
+
+\begin{itemize}
+\item Scales with: the flight time in ticks, modulo thirty; not with $a$.
+\item Standard theory: the rate of detections from a source does not depend on the flight time.
+\item What would test it: a source timed to within a tick would see the rate of readings modulated with the flight time at the day's period, with steps at the carriers 2, 3 and 5 \mk{CRY-2057}. No record gives a tick in seconds, so the prediction has no scale; with flight times uniform over the day each wing carries the day mean.
+\end{itemize}
+What is not shown: that the tick's gain supplies the shares $\alpha$ and $\omega$ of the clock, which are assumed \mk{CRY-1160}; an actual walk in a field whose clock is not a whole number (a walk with whole-number holds fell at 0.2 to 0.65 of the law \mk{CRY-825}); the far field in Lean; the bending corrections outside a square lattice in two dimensions; a moving source's field for a point source, above $\beta = 0.3$ or for a tensor field \mk{CRY-2074}; and, for the rate of readings, which element of $W(E_8)$ a setting is, and the size of a tick \mk{CRY-2058}.
+
+\paragraph{What is put in}
+Two readings are shared by several of the statements above: that the excess of ones around a body at rest is harmonic, $U = M/\rho$ \mk{CRY-775}; and the two working rules, the ruler (a link holds $(2\omega)^2$ places, pairs of bits) and the clock on the hop (a visit takes $\omega/\alpha$ ticks, for light too), with the counts living on the places where links join \mk{CRY-640}.
+
+\paragraph{What stays open.} An actual walk in a field with a lapse that is not a whole number; the far field in Lean; a moving source's field above $\beta = 0.3$ or for a tensor field; for the rate of readings, which element of $W(E_8)$ a setting is and the size of a tick in seconds.

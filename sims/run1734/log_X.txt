@@ -1,0 +1,7 @@
+circ K=circ(8,-1,1,2,1,-1) eigenvalues: {4: 2, 10: 4}
+T_5 == principal 5x5 submatrix of K: True ; also rows 1..5: True
+c30(d) for d=0..6: [8, -1, 1, 2, 1, 4, -2]  (6-periodic only up to |d|<=4: c30(5)=4 vs c30(1)=-1)
+eps=2/675 (found by looking at 135*eps=0.4007: a fit-like scan find): V20=16541.61003, vs guide 0.00000891
+V_20(m)=2025 prod sides with sides (2m+1)/3 x3, (2m+3)/5, (4m+11)/15, 1,1,1 -> at m=2: 5/3, 7/5, 19/15: check 0
+pairings <w10_i, k0_j> under C: [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+pairings under A^-1: [[0, -1/3, 1/3], [1/3, -1/3, 0], [0, 1/3, -1/3]]

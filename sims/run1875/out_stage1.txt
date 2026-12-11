@@ -1,0 +1,60 @@
+== run 1875, stage 1: orders from the graph (no measured number touched)
+tree matrices: up M[p,q] (Q_p u^c_q, p!=q) = link {p,q}, antisymmetric (bracket) or symmetric variant; down/lepton M[p,T] (ten at p, five-bar on pair T) = eps(p,T,Tc) * link on Tc = complement of {p} u T. One colour block.
+lambda = t, mu = t^10 (decoded: exponent a + 10 b -> lambda^a mu^b); singular values; '0' = exactly zero.
+
+-- A. equal strength lambda on all links of S (tree level; 'integrating out' adds nothing: see lab notes)
+S = a {34}: up(antisym) [1.0, 1.0, '0', '0', '0'] | up(sym) [1.0, 1.0, '0', '0', '0'] | down=lepton [1.0, 1.0, 1.0, '0', '0']
+S = b {34}+{23}: up(antisym) [1.0, 1.0, '0', '0', '0'] | up(sym) [1.0, 1.0, '0', '0', '0'] | down=lepton [1.0, 1.0, 1.0, '0', '0']
+S = c {34}+{01}: up(antisym) [1.0, 1.0, 1.0, 1.0, '0'] | up(sym) [1.0, 1.0, 1.0, 1.0, '0'] | down=lepton [1.0, 1.0, 1.0, 1.0, 1.0]
+S = d path 0-1-2-3-4: up(antisym) [1.0, 1.0, 1.0, 1.0, '0'] | up(sym) [1.0, 1.0, 1.0, 1.0, '0'] | down=lepton [1.0, 1.0, 1.0, 1.0, 1.0]
+S = e star at 4: up(antisym) [1.0, 1.0, '0', '0', '0'] | up(sym) [1.0, 1.0, '0', '0', '0'] | down=lepton [1.0, 1.0, 1.0, '0', '0']
+S = f {34}+triangle: up(antisym) [1.0, 1.0, 1.0, 1.0, '0'] | up(sym) [1.0, 1.0, 1.0, 1.0, 1.0] | down=lepton [1.0, 1.0, 1.0, 1.0, 1.0]
+
+-- B. two strengths: {34} at lambda, the extra links at mu (mu << lambda): leading orders lambda^a mu^b, heaviest first
+S = b2 {34}@lam + {23}@mu: up(antisym) ['l^1', 'l^1', '0', '0', '0'] | up(sym) ['l^1', 'l^1', '0', '0', '0'] | down=lepton ['l^1', 'l^1', 'l^1', '0', '0']
+S = c2 {34}@lam + {01}@mu: up(antisym) ['l^1', 'l^1', 'u^1', 'u^1', '0'] | up(sym) ['l^1', 'l^1', 'u^1', 'u^1', '0'] | down=lepton ['l^1', 'l^1', 'l^1', 'u^1', 'u^1']
+S = f2 {34}@lam + triangle@mu: up(antisym) ['l^1', 'l^1', 'u^1', 'u^1', '0'] | up(sym) ['l^1', 'l^1', 'u^1', 'u^1', 'u^1'] | down=lepton ['l^1', 'l^1', 'l^1', 'u^1', 'u^1']
+
+-- C. chained ties: effective link {p,q} = lambda^(graph distance of p, q in S), 0 if not connected (a DEFINITION, a put-in: no intermediate state exists at tree level)
+S = a {34}: dist matrix row0 [0, 99, 99, 99, 99]; up(antisym) [1.0, 1.0, '0', '0', '0'] | up(sym) [1.0, 1.0, '0', '0', '0'] | down=lepton [1.0, 1.0, 1.0, '0', '0']
+S = b {34}+{23}: dist matrix row0 [0, 99, 99, 99, 99]; up(antisym) [1.0, 1.0, '0', '0', '0'] | up(sym) [1.0, 1.0, 2.0, '0', '0'] | down=lepton [1.0, 1.0, 1.0, '0', '0']
+S = c {34}+{01}: dist matrix row0 [0, 1, 99, 99, 99]; up(antisym) [1.0, 1.0, 1.0, 1.0, '0'] | up(sym) [1.0, 1.0, 1.0, 1.0, '0'] | down=lepton [1.0, 1.0, 1.0, 1.0, 1.0]
+S = d path 0-1-2-3-4: dist matrix row0 [0, 1, 2, 3, 4]; up(antisym) [1.0, 1.0, 1.0, 1.0, '0'] | up(sym) [1.0, 1.0, 1.0, 1.0, 2.0] | down=lepton [1.0, 1.0, 1.0, 1.0, 1.0]
+S = e star at 4: dist matrix row0 [0, 2, 2, 2, 1]; up(antisym) [1.0, 1.0, 2.0, 2.0, '0'] | up(sym) [1.0, 1.0, 2.0, 2.0, 2.0] | down=lepton [1.0, 1.0, 1.0, 2.0, 2.0]
+S = f {34}+triangle: dist matrix row0 [0, 1, 1, 99, 99]; up(antisym) [1.0, 1.0, 1.0, 1.0, '0'] | up(sym) [1.0, 1.0, 1.0, 1.0, 1.0] | down=lepton [1.0, 1.0, 1.0, 1.0, 1.0]
+
+== pre-registered candidate rules: 34 listed, 31 live (3 flat excluded), 17 give a finite exponent triple for all kinds, 14 fail by a massless observed state
+  i-a                      ring distance to nearest node of S = a {34} | up [4.0, 2.0, 2.0] down/lepton [3.0, 2.0, 2.0] 
+  i-b                      ring distance to nearest node of S = b {34}+{23} | up [2.0, 2.0, 0.0] down/lepton [1.0, 1.0, 1.0] 
+  i-c                      ring distance to nearest node of S = c {34}+{01} | up [2.0, 0.0, 0.0] down/lepton [1.0, 0.0, 0.0] 
+  i-d                      flat: every place touched by S = d path 0-1-2-3-4: n = 0 | up [0.0, 0.0, 0.0] down/lepton [0.0, 0.0, 0.0] excluded: no hierarchy by construction (not counted live)
+  i-e                      flat: every place touched by S = e star at 4: n = 0 | up [0.0, 0.0, 0.0] down/lepton [0.0, 0.0, 0.0] excluded: no hierarchy by construction (not counted live)
+  i-f                      flat: every place touched by S = f {34}+triangle: n = 0 | up [0.0, 0.0, 0.0] down/lepton [0.0, 0.0, 0.0] excluded: no hierarchy by construction (not counted live)
+  ii-Ca-antisym            chained ties, S = a {34}, up up_antisym | up None down/lepton None 
+  ii-Ca-sym                chained ties, S = a {34}, up up_sym | up None down/lepton None 
+  ii-Cb-antisym            chained ties, S = b {34}+{23}, up up_antisym | up None down/lepton None 
+  ii-Cb-sym                chained ties, S = b {34}+{23}, up up_sym | up None down/lepton None 
+  ii-Cc-antisym            chained ties, S = c {34}+{01}, up up_antisym | up None down/lepton [1.0, 1.0, 1.0] 
+  ii-Cc-sym                chained ties, S = c {34}+{01}, up up_sym | up None down/lepton [1.0, 1.0, 1.0] 
+  ii-Cd-antisym            chained ties, S = d path 0-1-2-3-4, up up_antisym | up None down/lepton [1.0, 1.0, 1.0] 
+  ii-Cd-sym                chained ties, S = d path 0-1-2-3-4, up up_sym | up [2.0, 1.000001, 1.000001] down/lepton [1.0, 1.0, 1.0] 
+  ii-Ce-antisym            chained ties, S = e star at 4, up up_antisym | up None down/lepton [2.0, 2.0, 1.0] 
+  ii-Ce-sym                chained ties, S = e star at 4, up up_sym | up [2.0, 2.0, 2.0] down/lepton [2.0, 2.0, 1.0] 
+  ii-Cf-antisym            chained ties, S = f {34}+triangle, up up_antisym | up None down/lepton [1.0, 1.0, 1.0] 
+  ii-Cf-sym                chained ties, S = f {34}+triangle, up up_sym | up [1.0, 1.0, 1.0] down/lepton [1.0, 1.0, 1.0] 
+  ii-Bb-antisym            two strengths mu = lambda^2, S = b2 {34}@lam + {23}@mu, up up_antisym | up None down/lepton None 
+  ii-Bb-sym                two strengths mu = lambda^2, S = b2 {34}@lam + {23}@mu, up up_sym | up None down/lepton None 
+  ii-Bc-antisym            two strengths mu = lambda^2, S = c2 {34}@lam + {01}@mu, up up_antisym | up None down/lepton [2.0, 2.0, 1.0] 
+  ii-Bc-sym                two strengths mu = lambda^2, S = c2 {34}@lam + {01}@mu, up up_sym | up None down/lepton [2.0, 2.0, 1.0] 
+  ii-Bf-antisym            two strengths mu = lambda^2, S = f2 {34}@lam + triangle@mu, up up_antisym | up None down/lepton [2.0, 2.0, 1.0] 
+  ii-Bf-sym                two strengths mu = lambda^2, S = f2 {34}@lam + triangle@mu, up up_sym | up [2.0, 2.0, 2.0] down/lepton [2.0, 2.0, 1.0] 
+  iii-012-sum-others       n10 = (0, 1, 2) on the triple, n5bar = sum-others; up eps^(2 n10), down/lepton eps^(n10+n5) | up [4.0, 2.0, 0.0] down/lepton [3.0, 3.0, 3.0] 
+  iii-012-const0           n10 = (0, 1, 2) on the triple, n5bar = const0; up eps^(2 n10), down/lepton eps^(n10+n5) | up [4.0, 2.0, 0.0] down/lepton [2.0, 1.0, 0.0] 
+  iii-013-sum-others       n10 = (0, 1, 3) on the triple, n5bar = sum-others; up eps^(2 n10), down/lepton eps^(n10+n5) | up [6.0, 2.0, 0.0] down/lepton [4.0, 4.0, 4.0] 
+  iii-013-const0           n10 = (0, 1, 3) on the triple, n5bar = const0; up eps^(2 n10), down/lepton eps^(n10+n5) | up [6.0, 2.0, 0.0] down/lepton [3.0, 1.0, 0.0] 
+  iii-023-sum-others       n10 = (0, 2, 3) on the triple, n5bar = sum-others; up eps^(2 n10), down/lepton eps^(n10+n5) | up [6.0, 4.0, 0.0] down/lepton [5.0, 5.0, 5.0] 
+  iii-023-const0           n10 = (0, 2, 3) on the triple, n5bar = const0; up eps^(2 n10), down/lepton eps^(n10+n5) | up [6.0, 4.0, 0.0] down/lepton [3.0, 2.0, 0.0] 
+  iii-024-sum-others       n10 = (0, 2, 4) on the triple, n5bar = sum-others; up eps^(2 n10), down/lepton eps^(n10+n5) | up [8.0, 4.0, 0.0] down/lepton [6.0, 6.0, 6.0] 
+  iii-024-const0           n10 = (0, 2, 4) on the triple, n5bar = const0; up eps^(2 n10), down/lepton eps^(n10+n5) | up [8.0, 4.0, 0.0] down/lepton [4.0, 2.0, 0.0] 
+  iii-124-sum-others       n10 = (1, 2, 4) on the triple, n5bar = sum-others; up eps^(2 n10), down/lepton eps^(n10+n5) | up [8.0, 4.0, 2.0] down/lepton [7.0, 7.0, 7.0] 
+  iii-124-const0           n10 = (1, 2, 4) on the triple, n5bar = const0; up eps^(2 n10), down/lepton eps^(n10+n5) | up [8.0, 4.0, 2.0] down/lepton [4.0, 2.0, 1.0] 

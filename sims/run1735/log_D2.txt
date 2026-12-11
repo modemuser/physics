@@ -1,0 +1,12 @@
+orth(colour+weak): A5 30
+S28 subset of orth(colour+weak): True
+S28 vs family A2 pairing profile: {-1: 8, 0: 20, 1: 8}  common roots: 0
+S28 vs commutant of family A2 (E6): E6 ; S28 in it: False
+S28 + family A2 generate rank 4
+fam subset of orth(colour+weak): True
+k=20: S (A5) vs orth(colour+weak) (A5): common roots 12 pairing profile {-2: 12, -1: 210, 0: 456, 1: 210, 2: 12}
+  S20-perp component A2 6 vs colour A2 pairing {-1: 12, 0: 12, 1: 12} vs weak A1 {-1: 4, 0: 4, 1: 4}
+  S20-perp component A1 2 vs colour A2 pairing {-1: 4, 0: 4, 1: 4} vs weak A1 {-1: 2, 1: 2}
+k=11 S vs A4(nodes1-4) pairing {-2: 2, -1: 100, 0: 196, 1: 100, 2: 2}  S-perp vs {-1: 92, 0: 216, 1: 92}
+S11 contains colour roots: 0 weak: 0
+S11perp contains colour roots: 0 weak: 0

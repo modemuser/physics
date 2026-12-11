@@ -1,0 +1,44 @@
+=== 1. Exact symbolic small-K expansions ===
+S_8=-1 band theta(K): theta = (K/2) * (1 + (-1/6) * Q * K^2 + O(K^4))
+CRY-622 pair omega_s(K) = 2 theta(K/2): omega_s = (K/2) * (1 + (-1/24) * Q * K^2 + O(K^4))
+2-comp Weyl walk 2*phi_+(K/2) = K/2 + (nx*ny*nz/8) * K^2 + ((nx**4 - 3*nx**2*ny**2*nz**2 + nx**2*ny**2 - nx**2 + ny**4 - ny**2)/192) * K^3 + O(K^4)
+2-comp rev-order phi_+(K/2) + phi_-(K/2) = K/2 + ((3*nx**4*ny**2 + 2*nx**4 + 3*nx**2*ny**4 - 3*nx**2*ny**2*nz**2 - nx**2*ny**2 - 2*nx**2 + 2*ny**4 - 2*ny**2)/384) * K^3 + O(K^4)
+  Compare O(K^3) terms at n = (1,1,1)/sqrt(3) (Q = 1/3, nx*ny*nz = 1/(3 sqrt 3)):
+    S_8 = -1 band theta(K):       K/2 - (1/36) K^3 = -0.0277778 K^3
+    CRY-622 pair omega_s(K):      K/2 - (1/144) K^3 = -0.00694444 K^3
+    2-comp rev phi_+ + phi_-:     K/2 + (-1/432) K^3 = -0.00231481 K^3
+
+=== 2. Exact spectral & characteristic-polynomial check ===
+At exact rational point u = tan(K/8) = (1/2, 1/3, 1/5):
+  charpoly(V*(K))     = (z - 1)*(z + 1)*(105625*z**2 + 11662*z + 105625)*(11156640625*z**4 + 132754462*z**2 + 11156640625)/1178420166015625
+  charpoly(V*(K/2))   = (z - 1)*(z + 1)*(325*z**2 - 288*z + 325)*(105625*z**4 + 11662*z**2 + 105625)/34328125
+  Quartet factor z^4 - 2 Pi(K) z^2 + 1 = (11156640625*z**4 + 132754462*z**2 + 11156640625)/11156640625
+  Exact Pi(K) = -66377231/11156640625, theta(K) = 0.7883729667
+  Min distance between -exp(+- i theta(K)) and ALL 64 eigenvalues of V_L(K/2)(x)conj(V_R(-K/2)): 0.02464098
+  At K = (pi/2, pi/2, 0): S8=-1 moving eigenvalues = -exp(+- i pi/4),
+    while CRY-622 pair (theta,theta) has phases +- omega_s = +- pi/3;
+    min distance across ALL 64 pair eigenvalues = 0.23681288
+  Min dist to 2-comp Weyl pair (same order) at generic K: 0.56116080
+  Min dist to 2-comp Weyl pair (rev order)  at generic K: 0.15149630
+  Even after stripping (-1)^t carrier (comparing exp(+- i theta(K))):
+    min dist to 64 eigenvalues of CRY-622 pair:      0.02464098
+    min dist to 4 eigenvalues of 2-comp (same):      0.76811438
+    min dist to 4 eigenvalues of 2-comp (rev):       0.36908926
+
+=== 3. Algebraic origin of the S_8 = -1 three-vector in V*(K) ===
+Check phiVec 3x3 block of Vw:
+  Vw[2:5, 2:5] =
+ Matrix([[-cx*cy*cz, -cx*cy*sz, cx*cz*sy], [cx*cy*sz, -cx*cy*cz, -cy*cz*sx], [-cx*cz*sy, cy*cz*sx, -cx*cy*cz]])
+Verified EXACTLY: Vw[2:5, 2:5] = -(cx cy cz I_3 + i (cy cz sx S_x + cx cz sy S_y + cx cy sz S_z))
+Verified EXACTLY: Vw[2:5, 2:5] = -(A(K) + B(K))/2 restricted to Im(H) subset H.
+  (And S_8 = -1 on the whole theta-quartet because 1_+ = e_0 lies in (V^2-1)(W-2C) = 0,
+   orthogonal to all four theta eigenstates.)
+
+=== 4. Pryce's composite-photon obstruction (quantitative) ===
+Trade-off between Bose two-photon norm ||(a_K^dag)^2|0>||^2 = 2(1 - sum |f|^4)
+and Maxwell singlet/longitudinal leak ~ sigma_q / |K| at |K| = 0.1:
+  sigma=0.001: ||(a^dag)^2|0>||^2=0.0001 (Bose=2), rms(|q|)/|K|=0.000, Delta_omega/omega~0.000
+  sigma=0.005: ||(a^dag)^2|0>||^2=1.9551 (Bose=2), rms(|q|)/|K|=0.087, Delta_omega/omega~0.010
+  sigma=0.010: ||(a^dag)^2|0>||^2=1.9944 (Bose=2), rms(|q|)/|K|=0.173, Delta_omega/omega~0.040
+  sigma=0.020: ||(a^dag)^2|0>||^2=1.9993 (Bose=2), rms(|q|)/|K|=0.346, Delta_omega/omega~0.160
+  sigma=0.050: ||(a^dag)^2|0>||^2=2.0000 (Bose=2), rms(|q|)/|K|=0.856, Delta_omega/omega~0.977

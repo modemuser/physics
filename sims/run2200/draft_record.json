@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "result",
+    "status": "computed",
+    "weight": "minor",
+    "rung": "The nucleus in units of E8",
+    "runs": [2200],
+    "see": ["CRY-1993", "CRY-1994", "CRY-1978", "CRY-1999"],
+    "title": "The nuclear well of run 2194 is the modem's share, alpha((r - R)/2a), its spin-orbit surface term alpha omega / a; the scalar and vector are the two phases per tick on the halves of the mass operator, and the magic-number window g_v/g_s = 0.8 to 0.85 is exactly Delta/|Sigma| = 9 to 37/3; five modem candidates for the ratio, at the 2/9 point, give 1/3, 0.354, 2/3, 8/9, 0.943: none lands, so the ratio stays put in",
+    "statement": "Exact (sympy, run 2200): 1/(1 + e^{(r-R)/a}) = alpha(phi) at phi = (r - R)/(2a); d alpha/dr = -(alpha omega)/a, 4 alpha omega = sech^2 phi = cos^2 theta. With U = -g_s f X + g_v f the binding is, on X = +1, Sigma = V + S = -(g_s - g_v) f and, on X = -1, Delta = V - S = (g_s + g_v) f; r_v = g_v/g_s in [0.8, 0.85] iff Delta/|Sigma| in [9, 37/3]. Candidates, stated before computing, values at alpha = 1/3, omega = 2/3 (a guide): K1 |Sigma| : Delta = alpha : omega (scalar = alpha + omega, the One; vector = omega - alpha), r_v = u = 1/3; K2 scalar cos theta, vector sin theta, r_v = tan theta = sqrt2/4; K5 r_v = omega = 2/3; K4 r_v = 4 alpha omega = 8/9; K3 r_v = cos theta = 2 sqrt2/3; K6 one field read by two densities with one coupling gives V/|S| = rho_B/rho_s > 1, no binding (by hand). Computed in digits on the walk's control B (2194's well: R = 24, a = 2.4, D = 0.10, L = 96, cut 0.8), gaps over 1.5 x the mean spacing: r_v = 1/3 and 0.354: 2, 8, 20, 40 (28 at 0.3, 50 at 0.45); 2/3: 2, 8, 20 (82 at 1.45, 50 1.1, 28 0.7); 8/9: 2, 8, 28, 20 at 0.83, 50 the last bound count; 0.943: 2, 14, the 1f7/2 below the 2s (overshoot). NEW relative to CRY-1993 (ratio scanned): the ratio as a ratio of the modem's two phases, and the candidates tested.",
+    "open": "PUT IN still: the ratio (no candidate lands at the 2/9 point). GUIDE only: K1 lands in the window at u = omega - alpha in [0.8, 0.85], alpha in [3/40, 1/10]; its edge u = 4/5 is phi = ln 3, cos theta = 3/5; Delta/|Sigma| = 9 also equals 2/(alpha omega) at the 2/9 point. Nothing here puts the nucleon's binding at phi = ln 3. Control B only (A4 agrees with B within 3e-4 level by level where checked, 2194 and run 2200 batch D).",
+    "open_class": "lead"
+  },
+  {
+    "kind": "result",
+    "status": "computed",
+    "weight": "minor",
+    "rung": "The nucleus in units of E8",
+    "runs": [2200],
+    "see": ["CRY-1993"],
+    "title": "The share's surface is a sharp edge folded with a regular Yukawa tower, G(r) = (1/(2 pi a^2 r)) sum (-1)^(n+1) n^2 e^{-n r/a} (masses n/a, the first of weight 2), not a single folded Yukawa; a fold matched to the share's logistic gives the share's magic numbers on the walk's control, and the hostile read's 'a folded Yukawa at 0.85 clears only 2, 8, 28' is 2194's fold being 30 per cent sharper and 0.4 smaller",
+    "statement": "Exact (sympy, run 2200), planar limit: a step folded with mu^2 e^{-mu r}/(4 pi r) is the Laplace profile (1D kernel (mu/2) e^{-mu|x|}); alpha(x/2a) is a step folded with the 1D kernel alpha omega / a = sech^2(x/2a)/(4a), whose 3D parent is G(r) = -(1/2 pi r) d/dr[alpha omega/a] = q(1 - q)/((1 + q)^3 2 pi a^2 r), q = e^{-r/a}, = (1/(2 pi a^2 r)) sum_n (-1)^(n+1) n^2 e^{-n r/a}, finite at r = 0 (1/(16 pi a^3)). Matching one Yukawa to the share, a mu = 1/2 (slope), ln5/ln9 = 0.7325 (10-90 thickness), sqrt6/pi = 0.7797 (surface width), 0.6974 (least squares, max |difference| 0.025), 1 (tail). Sphere (exact fold profile, checked): 2194's fold (range 2.4, radius 24) has best logistic R_h = 23.62, a = 1.71; the fold with best logistic R_h = 24, a = 2.4 is mu = 0.2989, radius 24.698 (max |difference| 0.035). Computed in digits on B (L = 96, D = 0.10): matched fold against the share, gap/mean at 2, 8, 20, 28, 50: r_v = 0.8: 2.72, 2.64, 1.77, 1.27, 1.86 against 2.67, 2.66, 1.65, 1.29, 1.89; r_v = 0.85: 2.50, 2.27, 1.35, 1.59, 2.06 against 2.47, 2.30, 1.26, 1.61, 2.02; Delta_f/hw 0.380 and 0.528 against 0.387 and 0.534. 2194's fold rerun at 0.85 with more levels binds nothing above 50 (its 1g9/2 below its 2p1/2): 50 is the last bound count, 2.1 mean spacings below threshold, uncounted by the gap convention. NEW relative to CRY-1993's hostile-read note.",
+    "open": "a/R is NOT forced: a reads as the range of the binding's quantum (1/mu_1 of the tower, or 0.70-0.78/mu for one Yukawa), R as the density's; their ratio stays put in. Control B only.",
+    "open_class": "limit"
+  },
+  {
+    "kind": "result",
+    "status": "computed",
+    "weight": "minor",
+    "rung": "The nucleus in units of E8",
+    "runs": [2200],
+    "see": ["CRY-1993", "CRY-1994"],
+    "title": "Each magic number in its own well of size R = r0 (2N)^(1/3): no g_v/g_s clears all of 8, 20, 28, 50, 82 at 1.5 mean spacings, but the smallest closure gap is largest at g_v/g_s = 0.8, where all five gaps are 0.45 to 0.56 of the shell spacing; the window narrows from 0.8-0.85 (one well) to 0.75-0.8",
+    "statement": "Computed in digits (run 2200, control B; share well a = 2.4, D = 0.10, r0 = 24/100^(1/3) so that R_50 = 24; R = 13.0, 17.7, 19.8, 24.0, 28.3; r_v = 0, 0.5, 0.7, 0.75, 0.8, 0.85, 0.9). Gap at N in its own well (gap/mean | gap/hw): N = 8: 2.32|0.95, 2.03|0.85, 1.68|0.72, 1.53|0.67, 1.16|0.54, 0.93|0.41, 0.50|0.19; N = 20: 2.69|0.78, 1.86|0.69, 1.64|0.59, 1.49|0.53, 1.05|0.45, 0.78|0.33, 0.14|0.05; N = 28: 0.17|0.05, 0.56|0.17, 0.95|0.31, 1.11|0.38, 1.35|0.48, 1.43|0.53, last bound; N = 50: 0.20|0.05, 0.68|0.18, 1.19|0.36, 1.46|0.44, 1.89|0.56, 2.02|0.66, last bound; N = 82: 0.22|0.06, 0.76|0.20, 1.48|0.39, 1.77|0.49, 2.04|0.54, 2.13|0.62, last bound. At 1.5 x mean (stated before running) no common window: 8 clears to 0.75, 20 to 0.7, 28 never, 50 at 0.8-0.85, 82 at 0.75-0.85. Read without a threshold (added after the table was seen): min over N of gap/hw = 0.05, 0.17, 0.32, 0.38, 0.45, 0.33, 0.06, largest at r_v = 0.8; the gap at N is among the m largest (m = textbook counts <= N) for all five only at 0.75 and 0.8. The small wells pull the window down (Delta_p/hw = 0.26 at R = 13 against 0.10 at R = 24, r_v = 0.8), 28 and 50 pull it up. The walk A4 (L = 64, cut 0.8) in the wells of 8, 20, 28 at 0.75 to 0.85: within 3e-4 of B level by level, the same trends (gap/hw 0.53, 0.44, 0.45 at 0.8). NEW relative to CRY-1993 (all closures in one fixed well, gap threshold put in).",
+    "open": "PUT IN: r0, a, D, the ratio; A = 2N (both kinds alike) a guide. The threshold-free readings are post hoc. In the R = 13 well only levels to the 1d5/2 are bound at r_v >= 0.8 (the mean spacing is coarse); at r_v = 0.9 the counts 28, 50, 82 are each the last bound level. r_v on a grid of 0.05. No-pair projection, fixed centre, independent particles.",
+    "open_class": "lead"
+  }
+]

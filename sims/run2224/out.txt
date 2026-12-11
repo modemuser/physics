@@ -1,0 +1,196 @@
+==============================================================================
+PART 1  H-129: one chronon, turned by theta on one line between two events
+==============================================================================
+(1a) <a, q a> for q = cos(t/2) + sin(t/2) n.L, general real a, general axis n:
+     <a, q a> - cos(t/2)|a|^2 = 0
+     complex four numbers: Re<a, q a> - cos(t/2)|a|^2 = 0
+     (n.L is real antisymmetric, so <a, n.L a> is imaginary for every a, whatever the axis)
+(1b) exits after event - turn L_x by theta on line 2 - event, any complex chronon a:
+     w+ / |a|^2 = cos(theta/2)/2 + 1/2    w- / |a|^2 = 1/2 - cos(theta/2)/2
+     identity check w+ - |a|^2 (1 + cos(theta/2))/2 = 0
+     theta = 0    : q = +1, w+ = 1, w- = 0
+     theta = pi   : q = L_z, w+ = 1/2, w- = 1/2
+     theta = 2 pi : q = -1, w+ = 0, w- = 1
+     theta = 3 pi : q = -L_z, w+ = 1/2, w- = 1/2
+     theta = 4 pi : q = +1, w+ = 1, w- = 0
+     the half turn (theta = pi) is L_a itself (ThirdsOnLinks: R'_a = -L_a); the full turn L_a^2 = -1 swaps
+     the exits; L_a^4 = +1 restores them.
+(1c) checked: L_x, L_y, L_z are left multiplication by i, j, k on the four numbers (a0, a1, a2, a3).
+     Hopf vector h(a) = a i abar, a -> q a with q = cos(t/2) + sin(t/2) k:
+     h(qa) - R_z(theta) h(a) = (0, 0, 0) (exact, every a)
+     -> the observed spin direction turns by theta while the chronon's weight sees cos(theta/2).
+(1d) the weights at the machine's angles theta = 2 pi k / n (n = 2, 3, 5, 8, 20, 24), w+ = (1 + cos(pi k/n))/2:
+  n = 2:
+     k =  1  theta = 180 deg  w+ = 1/2   (= 0.500000)
+     k =  2  theta = 360 deg  w+ = 0   (= 0.000000)
+     k =  3  theta = 540 deg  w+ = 1/2   (= 0.500000)
+     k =  4  theta = 720 deg  w+ = 1   (= 1.000000)
+  n = 3:
+     k =  1  theta = 120 deg  w+ = 3/4   (= 0.750000)
+     k =  2  theta = 240 deg  w+ = 1/4   (= 0.250000)
+     k =  3  theta = 360 deg  w+ = 0   (= 0.000000)
+     k =  4  theta = 480 deg  w+ = 1/4   (= 0.250000)
+     k =  5  theta = 600 deg  w+ = 3/4   (= 0.750000)
+     k =  6  theta = 720 deg  w+ = 1   (= 1.000000)
+  n = 5:
+     k =  1  theta = 72 deg  w+ = varphi/4 + 1/2   (= 0.904508)
+     k =  2  theta = 144 deg  w+ = varphi/4 + 1/4   (= 0.654508)
+     k =  3  theta = 216 deg  w+ = 3/4 - varphi/4   (= 0.345492)
+     k =  4  theta = 288 deg  w+ = 1/2 - varphi/4   (= 0.095492)
+     k =  5  theta = 360 deg  w+ = 0   (= 0.000000)
+     k =  6  theta = 432 deg  w+ = 1/2 - varphi/4   (= 0.095492)
+     k =  7  theta = 504 deg  w+ = 3/4 - varphi/4   (= 0.345492)
+     k =  8  theta = 576 deg  w+ = varphi/4 + 1/4   (= 0.654508)
+     k =  9  theta = 648 deg  w+ = varphi/4 + 1/2   (= 0.904508)
+     k = 10  theta = 720 deg  w+ = 1   (= 1.000000)
+  n = 8:
+     k =  1  theta = 45 deg  w+ = (1 + cos(45/2 deg))/2, cos of degree 4: NOT in Q(sqrt2,sqrt3,sqrt5)   (= 0.961940)
+     k =  2  theta = 90 deg  w+ = sqrt(2)/4 + 1/2   (= 0.853553)
+     k =  4  theta = 180 deg  w+ = 1/2   (= 0.500000)
+     k =  6  theta = 270 deg  w+ = 1/2 - sqrt(2)/4   (= 0.146447)
+     k =  8  theta = 360 deg  w+ = 0   (= 0.000000)
+     k = 10  theta = 450 deg  w+ = 1/2 - sqrt(2)/4   (= 0.146447)
+     k = 12  theta = 540 deg  w+ = 1/2   (= 0.500000)
+     k = 14  theta = 630 deg  w+ = sqrt(2)/4 + 1/2   (= 0.853553)
+     k = 16  theta = 720 deg  w+ = 1   (= 1.000000)
+     outside the field for k = [3, 5, 7, 9, 11, 13, 15]
+  n = 20:
+     k =  1  theta = 18 deg  w+ = (1 + cos(9 deg))/2, cos of degree 8: NOT in Q(sqrt2,sqrt3,sqrt5)   (= 0.993844)
+     k =  2  theta = 36 deg  w+ = (1 + cos(18 deg))/2, cos of degree 4: NOT in Q(sqrt2,sqrt3,sqrt5)   (= 0.975528)
+     k =  4  theta = 72 deg  w+ = varphi/4 + 1/2   (= 0.904508)
+     k =  5  theta = 90 deg  w+ = sqrt(2)/4 + 1/2   (= 0.853553)
+     k =  8  theta = 144 deg  w+ = varphi/4 + 1/4   (= 0.654508)
+     k = 10  theta = 180 deg  w+ = 1/2   (= 0.500000)
+     k = 12  theta = 216 deg  w+ = 3/4 - varphi/4   (= 0.345492)
+     k = 15  theta = 270 deg  w+ = 1/2 - sqrt(2)/4   (= 0.146447)
+     k = 16  theta = 288 deg  w+ = 1/2 - varphi/4   (= 0.095492)
+     k = 20  theta = 360 deg  w+ = 0   (= 0.000000)
+     k = 24  theta = 432 deg  w+ = 1/2 - varphi/4   (= 0.095492)
+     k = 25  theta = 450 deg  w+ = 1/2 - sqrt(2)/4   (= 0.146447)
+     k = 28  theta = 504 deg  w+ = 3/4 - varphi/4   (= 0.345492)
+     k = 30  theta = 540 deg  w+ = 1/2   (= 0.500000)
+     k = 32  theta = 576 deg  w+ = varphi/4 + 1/4   (= 0.654508)
+     k = 35  theta = 630 deg  w+ = sqrt(2)/4 + 1/2   (= 0.853553)
+     k = 36  theta = 648 deg  w+ = varphi/4 + 1/2   (= 0.904508)
+     k = 40  theta = 720 deg  w+ = 1   (= 1.000000)
+     outside the field for k = [3, 6, 7, 9, 11, 13, 14, 17, 18, 19, 21, 22, 23, 26, 27, 29, 31, 33, 34, 37, 38, 39]
+  n = 24:
+     k =  1  theta = 15 deg  w+ = (1 + cos(15/2 deg))/2, cos of degree 8: NOT in Q(sqrt2,sqrt3,sqrt5)   (= 0.995722)
+     k =  2  theta = 30 deg  w+ = (sqrt(2) + sqrt(6))/8 + 1/2   (= 0.982963)
+     k =  4  theta = 60 deg  w+ = sqrt(3)/4 + 1/2   (= 0.933013)
+     k =  6  theta = 90 deg  w+ = sqrt(2)/4 + 1/2   (= 0.853553)
+     k =  8  theta = 120 deg  w+ = 3/4   (= 0.750000)
+     k = 10  theta = 150 deg  w+ = (-sqrt(2) + sqrt(6))/8 + 1/2   (= 0.629410)
+     k = 12  theta = 180 deg  w+ = 1/2   (= 0.500000)
+     k = 14  theta = 210 deg  w+ = (-sqrt(6) + sqrt(2))/8 + 1/2   (= 0.370590)
+     k = 16  theta = 240 deg  w+ = 1/4   (= 0.250000)
+     k = 18  theta = 270 deg  w+ = 1/2 - sqrt(2)/4   (= 0.146447)
+     k = 20  theta = 300 deg  w+ = 1/2 - sqrt(3)/4   (= 0.066987)
+     k = 22  theta = 330 deg  w+ = (-sqrt(6) - sqrt(2))/8 + 1/2   (= 0.017037)
+     k = 24  theta = 360 deg  w+ = 0   (= 0.000000)
+     k = 26  theta = 390 deg  w+ = (-sqrt(6) - sqrt(2))/8 + 1/2   (= 0.017037)
+     k = 28  theta = 420 deg  w+ = 1/2 - sqrt(3)/4   (= 0.066987)
+     k = 30  theta = 450 deg  w+ = 1/2 - sqrt(2)/4   (= 0.146447)
+     k = 32  theta = 480 deg  w+ = 1/4   (= 0.250000)
+     k = 34  theta = 510 deg  w+ = (-sqrt(6) + sqrt(2))/8 + 1/2   (= 0.370590)
+     k = 36  theta = 540 deg  w+ = 1/2   (= 0.500000)
+     k = 38  theta = 570 deg  w+ = (-sqrt(2) + sqrt(6))/8 + 1/2   (= 0.629410)
+     k = 40  theta = 600 deg  w+ = 3/4   (= 0.750000)
+     k = 42  theta = 630 deg  w+ = sqrt(2)/4 + 1/2   (= 0.853553)
+     k = 44  theta = 660 deg  w+ = sqrt(3)/4 + 1/2   (= 0.933013)
+     k = 46  theta = 690 deg  w+ = (sqrt(2) + sqrt(6))/8 + 1/2   (= 0.982963)
+     k = 48  theta = 720 deg  w+ = 1   (= 1.000000)
+     outside the field for k = [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47]
+  field rule: w+ at theta needs cos(theta/2); theta/2 = pi k/n has order 2n/gcd(k, 2n) as a turn.
+     cos(2 pi/ 1) in Q(sqrt2,sqrt3,sqrt5): True  (degree 1)
+     cos(2 pi/ 2) in Q(sqrt2,sqrt3,sqrt5): True  (degree 1)
+     cos(2 pi/ 3) in Q(sqrt2,sqrt3,sqrt5): True  (degree 1)
+     cos(2 pi/ 4) in Q(sqrt2,sqrt3,sqrt5): True  (degree 1)
+     cos(2 pi/ 5) in Q(sqrt2,sqrt3,sqrt5): True  (degree 2)
+     cos(2 pi/ 6) in Q(sqrt2,sqrt3,sqrt5): True  (degree 1)
+     cos(2 pi/ 8) in Q(sqrt2,sqrt3,sqrt5): True  (degree 2)
+     cos(2 pi/10) in Q(sqrt2,sqrt3,sqrt5): True  (degree 2)
+     cos(2 pi/12) in Q(sqrt2,sqrt3,sqrt5): True  (degree 2)
+     cos(2 pi/16) in Q(sqrt2,sqrt3,sqrt5): False  (degree 4)
+     cos(2 pi/20) in Q(sqrt2,sqrt3,sqrt5): False  (degree 4)
+     cos(2 pi/24) in Q(sqrt2,sqrt3,sqrt5): True  (degree 4)
+     cos(2 pi/40) in Q(sqrt2,sqrt3,sqrt5): False  (degree 8)
+     cos(2 pi/48) in Q(sqrt2,sqrt3,sqrt5): False  (degree 8)
+==============================================================================
+PART 2  two particles, one in each input of one event (U x U)
+==============================================================================
+  internal dimension 2: u = e_1, v = c e^(ip) e_1 + sqrt(1 - c^2) e_2, |<u|v>|^2 = c^2
+     bosons    : P(2,0) = (c**2 + 1)/4,  P(0,2) = (c**2 + 1)/4,  P(1,1) = -(c - 1)*(c + 1)/2
+     fermions  : P(2,0) = -(c - 1)*(c + 1)/4,  P(0,2) = -(c - 1)*(c + 1)/4,  P(1,1) = (c**2 + 1)/2
+     distinguishable: P(2,0) = 1/4,  P(0,2) = 1/4,  P(1,1) = 1/2
+  internal C^4 (one walker's four numbers): u = e_1, v = c e^(ip) e_1 + sqrt(1 - c^2) e_2, |<u|v>|^2 = c^2
+     bosons    : P(2,0) = (c**2 + 1)/4,  P(0,2) = (c**2 + 1)/4,  P(1,1) = -(c - 1)*(c + 1)/2
+     fermions  : P(2,0) = -(c - 1)*(c + 1)/4,  P(0,2) = -(c - 1)*(c + 1)/4,  P(1,1) = (c**2 + 1)/2
+     distinguishable: P(2,0) = 1/4,  P(0,2) = 1/4,  P(1,1) = 1/2
+  visibility V = (P_c(dist) - P_c(identical, c = 1)) / P_c(dist): bosons +1, fermions -1.
+------------------------------------------------------------------------------
+2b  CRY-772's rule (one sign s under the three exchanges E_a = SWAP (L_a x L_a)) with a line label
+  s = +1: common eigenspace in the one-per-line sector has dimension 4
+         every state has (L_a x L_a) psi = psi for a = x, y, z (spins in the singlet): True
+         same second factor, (R_z x R_z) psi = -psi: dimension 2, P_c takes the values [1]
+         (R_z x R_z) psi = +psi: dimension 2, P_c takes the values [0, 1]
+  s = -1: common eigenspace in the one-per-line sector has dimension 4
+         every state has (L_a x L_a) psi = psi for a = x, y, z (spins in the singlet): True
+         same second factor, (R_z x R_z) psi = -psi: dimension 2, P_c takes the values [0]
+         (R_z x R_z) psi = +psi: dimension 2, P_c takes the values [0, 1]
+  the measured kind of input: both walkers in the (L_z = i, R_z = i) line u = [sqrt(2)*I/2, 0, 0, sqrt(2)/2]
+     |(E_x - 1) psi| = sqrt(2),  |(E_x + 1) psi| = sqrt(2)
+     |(E_y - 1) psi| = sqrt(2),  |(E_y + 1) psi| = sqrt(2)
+     |(E_z - 1) psi| = 0,  |(E_z + 1) psi| = 2
+     P_c of this input (total swap -1, Pauli's sign carried to all states) = 1
+------------------------------------------------------------------------------
+2c  spin one (the light band of CRY-820): half turns h_a = rotations by pi, h_a^2 = +1
+  internal only, s = +1: dimension 3
+  internal only, s = -1: dimension 0
+  with a line label, s = +1: dimension 9 (the rule pins the polarisation part only)
+  with a line label, s = -1: dimension 3 (the rule pins the polarisation part only)
+==============================================================================
+PART 3  light as two fermion chronons (species a, b) bound, the event moving the pair whole (digits)
+==============================================================================
+  one photon alone: K A_0^dag|0> = A_1^dag|0> exactly (A_0 A_0^dag|0> = (sum lam)|0>), so one photon splits 1/2 : 1/2
+  lambda = [1.0]  purity P = 1.000000  |in|^2 = 1.000000  P(2,0) = 0.000000  P(0,2) = 0.000000  P(1,1) = 1.000000  broken = 0.0e+00  V = 1 - 2 P(1,1) = -1.000000   P/(2 - P) = 1.000000
+  lambda = [0.5, 0.5]  purity P = 0.500000  |in|^2 = 1.000000  P(2,0) = 0.401425  P(0,2) = 0.401425  P(1,1) = 0.197150  broken = 0.0e+00  V = 1 - 2 P(1,1) = 0.605700   P/(2 - P) = 0.333333
+  lambda = [0.7, 0.3]  purity P = 0.580000  |in|^2 = 1.000000  P(2,0) = 0.349497  P(0,2) = 0.349497  P(1,1) = 0.301005  broken = 0.0e+00  V = 1 - 2 P(1,1) = 0.397990   P/(2 - P) = 0.408451
+  lambda = [0.9, 0.1]  purity P = 0.820000  |in|^2 = 1.000000  P(2,0) = 0.166513  P(0,2) = 0.166513  P(1,1) = 0.666975  broken = 0.0e+00  V = 1 - 2 P(1,1) = -0.333949   P/(2 - P) = 0.694915
+  lambda = [0.3333, 0.3333, 0.3333]  purity P = 0.333333  |in|^2 = 1.000000  P(2,0) = 0.459595  P(0,2) = 0.459595  P(1,1) = 0.080810  broken = 0.0e+00  V = 1 - 2 P(1,1) = 0.838379   P/(2 - P) = 0.200000
+  lambda = [0.5, 0.3, 0.2]  purity P = 0.380000  |in|^2 = 1.000000  P(2,0) = 0.441262  P(0,2) = 0.441262  P(1,1) = 0.117477  broken = 0.0e+00  V = 1 - 2 P(1,1) = 0.765047   P/(2 - P) = 0.234568
+  lambda = [0.25, 0.25, 0.25, 0.25]  purity P = 0.250000  |in|^2 = 1.000000  P(2,0) = 0.478181  P(0,2) = 0.478181  P(1,1) = 0.043638  broken = 0.0e+00  V = 1 - 2 P(1,1) = 0.912724   P/(2 - P) = 0.142857
+  lambda = [0.4, 0.3, 0.2, 0.1]  purity P = 0.300000  |in|^2 = 1.000000  P(2,0) = 0.464837  P(0,2) = 0.464837  P(1,1) = 0.070327  broken = 0.0e+00  V = 1 - 2 P(1,1) = 0.859347   P/(2 - P) = 0.176471
+  lambda = [0.2, 0.2, 0.2, 0.2, 0.2]  purity P = 0.200000  |in|^2 = 1.000000  P(2,0) = 0.486375  P(0,2) = 0.486375  P(1,1) = 0.027250  broken = 0.0e+00  V = 1 - 2 P(1,1) = 0.945501   P/(2 - P) = 0.111111
+  distinguishable (disjoint modes): P(2,0) = 0.250000 P(0,2) = 0.250000 P(1,1) = 0.500000
+  if the event acted on each chronon separately (U x U on a and b): one photon a^dag_0 b^dag_0 ->
+     (a0 + a1)(b0 + b1)/2: the pair leaves split with chance 1/2 exactly; a bound pair cannot pass that way.
+==============================================================================
+PART 4  light as a pair far apart: a travelling chronon t (on the lines) and its partner at the source
+==============================================================================
+  lam = [1.0], mu = [1.0]: P(2,0) = 0.000000 P(0,2) = 0.000000 P(1,1) = 1.000000   (1 + tr rho1 rho2)/2 = 1.000000
+  lam = [1.0, 0.0], mu = [0.0, 1.0]: P(2,0) = 0.250000 P(0,2) = 0.250000 P(1,1) = 0.500000   (1 + tr rho1 rho2)/2 = 0.500000
+  lam = [0.5, 0.5], mu = [0.5, 0.5]: P(2,0) = 0.125000 P(0,2) = 0.125000 P(1,1) = 0.750000   (1 + tr rho1 rho2)/2 = 0.750000
+  lam = [0.7, 0.3], mu = [0.7, 0.3]: P(2,0) = 0.105000 P(0,2) = 0.105000 P(1,1) = 0.790000   (1 + tr rho1 rho2)/2 = 0.790000
+  lam = [0.333, 0.333, 0.333], mu = [0.333, 0.333, 0.333]: P(2,0) = 0.166667 P(0,2) = 0.166667 P(1,1) = 0.666667   (1 + tr rho1 rho2)/2 = 0.666667
+  lam = [0.6, 0.3, 0.1], mu = [0.2, 0.3, 0.5]: P(2,0) = 0.185000 P(0,2) = 0.185000 P(1,1) = 0.630000   (1 + tr rho1 rho2)/2 = 0.630000
+  the partners at two different sources factor out; the travelling chronons interfere as fermions.
+==============================================================================
+PART 5  composite light, maximally entangled pair over d modes (P = 1/d): closed form
+==============================================================================
+  on span{A0'A1'|0>, A0'^2|0>/n, A1'^2|0>/n} (closed when the Schmidt numbers are equal):
+  P(1,1) = cosh(pi*sqrt(P - 1)/2)**2   V = 1 - 2 P(1,1) = -cosh(pi*sqrt(P - 1))
+     d =   1: P(1,1) = 1.000000  V = -1.000000
+     d =   2: P(1,1) = 0.197150  V = 0.605700
+     d =   3: P(1,1) = 0.080810  V = 0.838379
+     d =   4: P(1,1) = 0.043638  V = 0.912724
+     d =   5: P(1,1) = 0.027250  V = 0.945501
+     d =  10: P(1,1) = 0.006484  V = 0.987033
+     d = 100: P(1,1) = 0.000062  V = 0.999876
+  check P(1,1) = cos^2(pi sqrt(1-P)/2): [0, 0, 0]
+  small P: V = -cos(pi sqrt(1-P)) = 1 - pi**2*epsilon**2/8 - pi**2*epsilon**3/16 + O(epsilon**4)
+     V = 0.9: needs P <= 0.2665, i.e. a pair entangled over at least 3.8 modes
+     V = 0.99: needs P <= 0.0881, i.e. a pair entangled over at least 11.4 modes
+     V = 0.999: needs P <= 0.0283, i.e. a pair entangled over at least 35.4 modes
+  the substitution reading (A0' -> (A0' + A1')/sqrt2 put into A0'A1'|0>): output (A0'^2 - A1'^2)|0>/2, P(1,1) = 0
+  exactly (fermion pairs in different lines commute), but its norm^2 is 1 - P: not a unitary event on composites.

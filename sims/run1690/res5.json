@@ -1,0 +1,351 @@
+{
+ "group_speed_rows": [
+  {
+   "dir": "111",
+   "S": 0.33333333333333354,
+   "K": 0.05,
+   "vg_oms_over_c": 0.9998958284004876,
+   "vg_theta_over_c": 0.9995832466292569,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 4.315992008230296e-10,
+   "dev_oms_over_Sk2": -0.1250059194148444,
+   "dev_theta_over_Sk2": -0.5001040448917133,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "111",
+   "S": 0.33333333333333354,
+   "K": 0.2,
+   "vg_oms_over_c": 0.9983319454967553,
+   "vg_theta_over_c": 0.9933111745158428,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 7.147060721024445e-11,
+   "dev_oms_over_Sk2": -0.12510408774335224,
+   "dev_theta_over_Sk2": -0.5016619113117872,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "111",
+   "S": 0.33333333333333354,
+   "K": 0.5,
+   "vg_oms_over_c": 0.9895293239692292,
+   "vg_theta_over_c": 0.9574819769986308,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 1.3183898417423734e-11,
+   "dev_oms_over_Sk2": -0.12564811236924936,
+   "dev_theta_over_Sk2": -0.51021627601643,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "111",
+   "S": 0.33333333333333354,
+   "K": 1.0,
+   "vg_oms_over_c": 0.9574819769764263,
+   "vg_theta_over_c": 0.8207984162289516,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 1.1102230246251565e-11,
+   "dev_oms_over_Sk2": -0.1275540690707209,
+   "dev_theta_over_Sk2": -0.537604751313145,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "111",
+   "S": 0.33333333333333354,
+   "K": 2.0,
+   "vg_oms_over_c": 0.8207984162234004,
+   "vg_theta_over_c": 0.25938943790659863,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 2.7755575615628914e-12,
+   "dev_oms_over_Sk2": -0.1344011878324496,
+   "dev_theta_over_Sk2": -0.5554579215700507,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "123",
+   "S": 0.25000000000000006,
+   "K": 0.05,
+   "vg_oms_over_c": 0.9999218693018673,
+   "vg_theta_over_c": 0.9996874134266669,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 1.101552182802834e-11,
+   "dev_oms_over_Sk2": -0.12500911701227574,
+   "dev_theta_over_Sk2": -0.5001385173329707,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "123",
+   "S": 0.25000000000000006,
+   "K": 0.2,
+   "vg_oms_over_c": 0.9987486141796452,
+   "vg_theta_over_c": 0.9949778070728054,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 7.28583859910259e-11,
+   "dev_oms_over_Sk2": -0.12513858203547773,
+   "dev_theta_over_Sk2": -0.5022192927194633,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "123",
+   "S": 0.25000000000000006,
+   "K": 0.5,
+   "vg_oms_over_c": 0.992133286878416,
+   "vg_theta_over_c": 0.9678788304490203,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 1.1102230246251565e-11,
+   "dev_oms_over_Sk2": -0.1258674099453447,
+   "dev_theta_over_Sk2": -0.5139387128156744,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "123",
+   "S": 0.25000000000000006,
+   "K": 1.0,
+   "vg_oms_over_c": 0.9678788304712248,
+   "vg_theta_over_c": 0.8609536876369449,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 1.1102230246251565e-11,
+   "dev_oms_over_Sk2": -0.12848467811510075,
+   "dev_theta_over_Sk2": -0.5561852494522203,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "123",
+   "S": 0.25000000000000006,
+   "K": 2.0,
+   "vg_oms_over_c": 0.8609536876535983,
+   "vg_theta_over_c": 0.316329059502074,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 8.326672684688674e-12,
+   "dev_oms_over_Sk2": -0.13904631234640172,
+   "dev_theta_over_Sk2": -0.6836709404979259,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "110",
+   "S": 0.2499999999999999,
+   "K": 0.05,
+   "vg_oms_over_c": 0.9999218678669041,
+   "vg_theta_over_c": 0.9996873860093624,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 1.0009354456386177e-10,
+   "dev_oms_over_Sk2": -0.12501141295349075,
+   "dev_theta_over_Sk2": -0.5001823850202315,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "110",
+   "S": 0.2499999999999999,
+   "K": 0.2,
+   "vg_oms_over_c": 0.9987481761480898,
+   "vg_theta_over_c": 0.9949707656012329,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 1.0061396160665481e-10,
+   "dev_oms_over_Sk2": -0.125182385191025,
+   "dev_theta_over_Sk2": -0.5029234398767125,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "110",
+   "S": 0.2499999999999999,
+   "K": 0.5,
+   "vg_oms_over_c": 0.9921160348813628,
+   "vg_theta_over_c": 0.9675946532033962,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 1.1796119636642288e-11,
+   "dev_oms_over_Sk2": -0.12614344189819532,
+   "dev_theta_over_Sk2": -0.5184855487456608,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "110",
+   "S": 0.2499999999999999,
+   "K": 1.0,
+   "vg_oms_over_c": 0.9675946532394785,
+   "vg_theta_over_c": 0.8558915029821533,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 1.8041124150158794e-11,
+   "dev_oms_over_Sk2": -0.1296213870420862,
+   "dev_theta_over_Sk2": -0.5764339880713869,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "110",
+   "S": 0.2499999999999999,
+   "K": 2.0,
+   "vg_oms_over_c": 0.8558915029932556,
+   "vg_theta_over_c": 0.21790406038446616,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 5.551115123125783e-12,
+   "dev_oms_over_Sk2": -0.1441084970067445,
+   "dev_theta_over_Sk2": -0.7820959396155341,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "z",
+   "S": 0.0,
+   "K": 0.05,
+   "vg_oms_over_c": 0.9999999997668123,
+   "vg_theta_over_c": 0.9999999999999591,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 1.1726730697603216e-10,
+   "dev_oms_over_Sk2": null,
+   "dev_theta_over_Sk2": null,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "z",
+   "S": 0.0,
+   "K": 0.2,
+   "vg_oms_over_c": 0.9999999999829589,
+   "vg_theta_over_c": 1.0000000000023879,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 3.365369094510129e-11,
+   "dev_oms_over_Sk2": null,
+   "dev_theta_over_Sk2": null,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "z",
+   "S": 0.0,
+   "K": 0.5,
+   "vg_oms_over_c": 0.9999999999982244,
+   "vg_theta_over_c": 1.0000000000037756,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 4.857281243886291e-12,
+   "dev_oms_over_Sk2": null,
+   "dev_theta_over_Sk2": null,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "z",
+   "S": 0.0,
+   "K": 1.0,
+   "vg_oms_over_c": 1.0000000000232045,
+   "vg_theta_over_c": 1.000000000001,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 9.71445146547012e-12,
+   "dev_oms_over_Sk2": null,
+   "dev_theta_over_Sk2": null,
+   "ratio_pair_to_tensor_phase": 1.0
+  },
+  {
+   "dir": "z",
+   "S": 0.0,
+   "K": 2.0,
+   "vg_oms_over_c": 1.0000000000065512,
+   "vg_theta_over_c": 1.0000000000065512,
+   "id_vg_oms_K_eq_vg_theta_Khalf": 2.7755575615628914e-12,
+   "dev_oms_over_Sk2": null,
+   "dev_theta_over_Sk2": null,
+   "ratio_pair_to_tensor_phase": 1.0
+  }
+ ],
+ "numbers": [
+  {
+   "light": "1 MeV photon",
+   "a_m": 1e-21,
+   "ka": 5.067730717679395e-09,
+   "pair_light_vs_longwave_GW": 1.0700789427879715e-18,
+   "triplet_light_vs_longwave_GW": 4.280315771151886e-18,
+   "triplet_light_vs_tensor_band_same_K": 3.210236828363915e-18,
+   "pair_light_vs_tensor_same_K": 0.0
+  },
+  {
+   "light": "1 MeV photon",
+   "a_m": 1e-18,
+   "ka": 5.067730717679396e-06,
+   "pair_light_vs_longwave_GW": 1.0700789427879718e-12,
+   "triplet_light_vs_longwave_GW": 4.280315771151887e-12,
+   "triplet_light_vs_tensor_band_same_K": 3.210236828363916e-12,
+   "pair_light_vs_tensor_same_K": 0.0
+  },
+  {
+   "light": "1 MeV photon",
+   "a_m": 1e-15,
+   "ka": 0.005067730717679396,
+   "pair_light_vs_longwave_GW": 1.070078942787972e-06,
+   "triplet_light_vs_longwave_GW": 4.280315771151888e-06,
+   "triplet_light_vs_tensor_band_same_K": 3.2102368283639162e-06,
+   "pair_light_vs_tensor_same_K": 0.0
+  },
+  {
+   "light": "100 keV photon",
+   "a_m": 1e-21,
+   "ka": 5.067730717679395e-10,
+   "pair_light_vs_longwave_GW": 1.0700789427879713e-20,
+   "triplet_light_vs_longwave_GW": 4.2803157711518854e-20,
+   "triplet_light_vs_tensor_band_same_K": 3.210236828363914e-20,
+   "pair_light_vs_tensor_same_K": 0.0
+  },
+  {
+   "light": "100 keV photon",
+   "a_m": 1e-18,
+   "ka": 5.067730717679396e-07,
+   "pair_light_vs_longwave_GW": 1.0700789427879718e-14,
+   "triplet_light_vs_longwave_GW": 4.280315771151887e-14,
+   "triplet_light_vs_tensor_band_same_K": 3.2102368283639154e-14,
+   "pair_light_vs_tensor_same_K": 0.0
+  },
+  {
+   "light": "100 keV photon",
+   "a_m": 1e-15,
+   "ka": 0.0005067730717679395,
+   "pair_light_vs_longwave_GW": 1.0700789427879716e-08,
+   "triplet_light_vs_longwave_GW": 4.280315771151886e-08,
+   "triplet_light_vs_tensor_band_same_K": 3.210236828363915e-08,
+   "pair_light_vs_tensor_same_K": 0.0
+  },
+  {
+   "light": "2 eV optical",
+   "a_m": 1e-21,
+   "ka": 1.013546143535879e-14,
+   "pair_light_vs_longwave_GW": 4.280315771151886e-30,
+   "triplet_light_vs_longwave_GW": 1.7121263084607545e-29,
+   "triplet_light_vs_tensor_band_same_K": 1.284094731345566e-29,
+   "pair_light_vs_tensor_same_K": 0.0
+  },
+  {
+   "light": "2 eV optical",
+   "a_m": 1e-18,
+   "ka": 1.0135461435358792e-11,
+   "pair_light_vs_longwave_GW": 4.2803157711518875e-24,
+   "triplet_light_vs_longwave_GW": 1.712126308460755e-23,
+   "triplet_light_vs_tensor_band_same_K": 1.2840947313455663e-23,
+   "pair_light_vs_tensor_same_K": 0.0
+  },
+  {
+   "light": "2 eV optical",
+   "a_m": 1e-15,
+   "ka": 1.0135461435358792e-08,
+   "pair_light_vs_longwave_GW": 4.2803157711518876e-18,
+   "triplet_light_vs_longwave_GW": 1.712126308460755e-17,
+   "triplet_light_vs_tensor_band_same_K": 1.2840947313455664e-17,
+   "pair_light_vs_tensor_same_K": 0.0
+  },
+  {
+   "light": "GW 100 Hz",
+   "a_m": 1e-21,
+   "ka": 2.0958450219516816e-27,
+   "tensor_speed_deficit": 1.8302359816831852e-55
+  },
+  {
+   "light": "GW 100 Hz",
+   "a_m": 1e-15,
+   "ka": 2.0958450219516818e-21,
+   "tensor_speed_deficit": 1.8302359816831857e-43
+  }
+ ],
+ "a_max_for_1e-15": [
+  {
+   "E": "1 MeV",
+   "case": "pair-light vs long-wave GW",
+   "a_max_m": 3.056976435386389e-20
+  },
+  {
+   "E": "1 MeV",
+   "case": "triplet-light vs long-wave GW",
+   "a_max_m": 1.5284882176931946e-20
+  },
+  {
+   "E": "100 keV",
+   "case": "pair-light vs long-wave GW",
+   "a_max_m": 3.0569764353863894e-19
+  },
+  {
+   "E": "100 keV",
+   "case": "triplet-light vs long-wave GW",
+   "a_max_m": 1.5284882176931947e-19
+  },
+  {
+   "E": "2 eV",
+   "case": "pair-light vs long-wave GW",
+   "a_max_m": 1.5284882176931947e-14
+  },
+  {
+   "E": "2 eV",
+   "case": "triplet-light vs long-wave GW",
+   "a_max_m": 7.642441088465973e-15
+  }
+ ]
+}

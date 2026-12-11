@@ -1,0 +1,10 @@
+'Physics.Attach.Batch26.TheNodeSwapsTheRays.s10_swaps_null_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.TheNodeSwapsTheRays.s10_fixes_A_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.TheNodeSwapsTheRays.e8_refls_fix_null_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.TheNodeSwapsTheRays.s10_swaps_U_coords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

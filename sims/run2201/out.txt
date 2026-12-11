@@ -1,0 +1,132 @@
+====================================================================================================
+TEST 1: the two latitudes of one chronon, and the storeys' forms
+====================================================================================================
+h = <q, M_H q>: True   p = Re(q^2) = <q, M_P q>: True
+M_H is conjugation by i: True
+M_P is quaternion conjugation: True
+signature h: (2,2); p: (1,3)  [diagonal forms]
+h - p = 2*q1**2  -> agree exactly on the hyperplane q1 = 0 (on S^3 a great 2-sphere)
+
+Census: forms <q, M q>, M in O(4), M^2 = 1: trace 4, 2, 0, -2, -4 <-> signature (4,0),(3,1),(2,2),(1,3),(0,4).
+  q -> -conj q (3|1)               M^2=1: True, orthogonal: True, trace 2, det -1
+  q -> i q conj i (2|2, Hopf)      M^2=1: True, orthogonal: True, trace 0, det 1
+  q -> i q j (2|2, tilted)         M^2=1: True, orthogonal: True, trace 0, det 1
+  q -> conj q (1|3, plain)         M^2=1: True, orthogonal: True, trace -2, det -1
+
+-- Reading A: (t; x) = (q0; q_vec), orthonormal Minkowski coordinates, E12 space-positive (3,1):
+   E12 form |x|^2 - t^2 = -p(q): True  (a tautology: the plain latitude IS the form)
+
+-- Reading B: the chronon's four numbers as coefficients on the four null links n_1..n_4 of E12:
+   link Gram (core.spacetime.link_gram(12)): [[0, -1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, -1], [-1, -1, -1, 0]]
+   <v,v> = -2*q0*q1 - 2*q0*q2 - 2*q0*q3 - 2*q1*q2 - 2*q1*q3 - 2*q2*q3
+   = |q|^2 - 4<q,e>^2, e = (1+i+j+k)/2: True
+   (identity holds as  <v,v> = -|q|^2 - 2 Re((q conj e)^2)  for every q: True )
+   eigenvalues of 1 - J: {-3: 1, 1: 3}  -> (3,1), time axis e
+   the 24 Hurwitz units (the four's 24 roots, CRY-202) under reading B: {'null': 16, 'time-like': 2, 'space-like': 6}
+   the four links themselves are 1, i, j, k: unit chronons, E12-null, plain latitude about e: [-1/2, -1/2, -1/2, -1/2] (cone at Re((q conj e)^2) = -1/2, 60 deg from e)
+
+-- Storeys' complement signatures (core.spacetime.signature):
+   E10: (1, 1)
+   E11: (2, 1)
+   E12: (3, 1)
+   E13: (4, 1)
+   E14: (5, 1)
+   E9: the complement is Z delta, null: form identically 0 (reads only the total).
+   (2,2) occurs at no storey (they are (n-9,1)); Sylvester: no real linear map carries h to c x (E_n form).
+
+-- The exact relation on one chronon, along its Hopf fibre q -> q e^{i psi}:
+   h along the fibre = omega - alpha (phase-blind): True
+   p(q e^{i psi}) = omega cos 2(psi + phi1) - alpha  (for |q|^2 = omega + alpha): True
+   => h = max_psi p = omega - alpha (at z1 e^{i psi} real); phase average <p> = -alpha = (h - |q|^2)/2;
+      min_psi p = -omega - alpha = -|q|^2 (the plain square is -1 at z1 e^{i psi} imaginary).
+   in the modem's u (omega = (1+u)/2, alpha = (1-u)/2):  p = ((1+u) cos 2psi' - (1-u))/2: True
+   The agreement set h = p is q1 = 0: the gauge slice z1 real. Each fibre meets it at psi' = 0 and pi (q and -q).
+   On that slice Fock's xi_4 = p = u = sin theta, so chi_F = pi/2 - theta: CRY-1989's reading is this slice.
+
+-- The light-cone pair on E10's two null links (a reading of which storey reads Hopf's u):
+   E10 link Gram: [[0, -1], [-1, 0]]
+   v = omega n_1 + alpha n_2: <v,v> = -2*alpha*omega ; T = omega + alpha = 1 the observer's time (frame.py's T = sum f)
+   with u = tanh varphi: sqrt(-2<v,v>)/T = 2 sqrt(alpha omega) = sech varphi = cos theta = 1/gamma: True
+   Hopf's null vector (t; x) = (|q|^2; q i conj q): E12 norm 0, and on its (t, x_i) plane t^2 - x_i^2 = 4 alpha omega:
+     null in E12 (reading A): True   t^2 - x_i^2 = 4|z1|^2|z2|^2: True
+   Fock: (p0; p) in E12 (reading A): norm p0^2 - p^2 over Euclidean p0^2 + p^2 = xi_4; xi_4 = 0 <=> (p0; p) null:
+      True (by definition) -> the modem's equator u = 0 is E12's light cone of (p0; p)
+
+====================================================================================================
+TEST 2: the storey stretch against Fock's ladder
+====================================================================================================
+Coxeter polynomial formula = charpoly of the product of the n reflections (core cartan), n = 5..13: True
+C_n(x)/x^(n/2) = U_n(c) - U_(n-4)(c) - U_(n-6)(c), c = (x^(1/2) + x^(-1/2))/2, n = 4..20: True
+  (U_k(cos chi) = sin((k+1) chi)/sin chi is Fock's s-wave of level k+1 at polar angle chi = z/2; U_k(cosh(eta/2)) its continuation to the hyperboloid.)
+E8: C_8 = Phi_30: True ; divides (x^30 - 1)/(x - 1): True
+  (x^30-1)/(x-1) = prod Phi_d, d | 30, d > 1: degrees {2: 1, 3: 2, 5: 4, 6: 2, 10: 4, 15: 8, 30: 8} sum 29: generic for any order-30 element.
+
+lambda_n = the root > 1 (digits, 30):  n, lambda_n, ln lambda_n;  irrational: monic integer polynomial, root in (1,2).
+  E10: lambda = 1.17628081825992  ln = 0.162357612008   P(1) = -1, P(2) = 1291
+  E11: lambda = 1.23039143440722  ln = 0.207332358112   P(1) = -2, P(2) = 2571
+  E12: lambda = 1.26123096113714  ln = 0.232088197339   P(1) = -3, P(2) = 5131
+  E13: lambda = 1.28063815626776  ln = 0.247358513276   P(1) = -4, P(2) = 10251
+  E14: lambda = 1.29348595312545  ln = 0.257340862999   P(1) = -5, P(2) = 20491
+  E15: lambda = 1.30226880509433  ln = 0.264107978003   P(1) = -6, P(2) = 40971
+  E16: lambda = 1.30840900621326  ln = 0.268811900038   P(1) = -7, P(2) = 81931
+  E17: lambda = 1.31277323952614  ln = 0.272141876313   P(1) = -8, P(2) = 163851
+  E18: lambda = 1.31591443192595  ln = 0.274531809456   P(1) = -9, P(2) = 327691
+  E19: lambda = 1.31819750443169  ln = 0.276265276471   P(1) = -10, P(2) = 655371
+  E20: lambda = 1.31986966188347  ln = 0.277532990726   P(1) = -11, P(2) = 1310731
+  E30: lambda = 1.32444158351337  ln = 0.280990924200   P(1) = -21, P(2) = 1342177291
+  E40: lambda = 1.32470143321222  ln = 0.281187100622   P(1) = -31, P(2) = 1374389534731
+  plastic number lambda_inf = 1.32471795724475  ln = 0.281199574323  < ln 2 = 0.693147180560
+  Fock's ladder phi_n - phi_1 = ln n: 0, 0.6931, 1.0986, 1.3863, 1.6094 (steps ln((n+1)/n) all rational-exponent);
+  a power lambda^k is an algebraic integer, irrational (a rational algebraic integer is an integer, and lambda^k = m would make lambda a root of x^k - m; check the minimal polynomial is not of that form below).
+  E10: factors of C_n: ['x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1']
+  E11: factors of C_n: ['x + 1', 'x**10 - x**7 - x**5 - x**3 + 1']
+  E12: factors of C_n: ['x**2 + x + 1', 'x**10 - x**8 - x**5 - x**2 + 1']
+
+P2.4: storey n against Fock's -1/h^2 with theta = 2 pi/h (smallest Coxeter angle), n = 4..8:
+  E4: h =  5, n - 9 = -5, (n-9)/(n_8 - 9) = 5,  (1/h^2)/(1/30^2) = 36
+  E5: h =  8, n - 9 = -4, (n-9)/(n_8 - 9) = 4,  (1/h^2)/(1/30^2) = 225/16
+  E6: h = 12, n - 9 = -3, (n-9)/(n_8 - 9) = 3,  (1/h^2)/(1/30^2) = 25/4
+  E7: h = 18, n - 9 = -2, (n-9)/(n_8 - 9) = 2,  (1/h^2)/(1/30^2) = 25/9
+  E8: h = 30, n - 9 = -1, (n-9)/(n_8 - 9) = 1,  (1/h^2)/(1/30^2) = 1
+
+====================================================================================================
+TEST 3: SO(4)s on one quaternionic pair (chi1, chi2) in R^8 = H + H
+====================================================================================================
+  S1 point SO(4) on chi1 (the four's)        dim 6, closed True; dim of the part fixing: {'u_H (Hopf, chi1)': 2, 'u_P (plain, chi1)': 3, 'xi_4 = <chi1,chi2> (Fock, C2)': 0, 'u_C3 = pair share': 6}
+  S2 point SO(4) on both alike               dim 6, closed True; dim of the part fixing: {'u_H (Hopf, chi1)': 2, 'u_P (plain, chi1)': 3, 'xi_4 = <chi1,chi2> (Fock, C2)': 6, 'u_C3 = pair share': 6}
+  S3 Fock's: left on each (g chi1, h chi2)   dim 6, closed True; dim of the part fixing: {'u_H (Hopf, chi1)': 4, 'u_P (plain, chi1)': 3, 'xi_4 = <chi1,chi2> (Fock, C2)': 3, 'u_C3 = pair share': 6}
+  S4 right on each (chi1 g, chi2 h)          dim 6, closed True; dim of the part fixing: {'u_H (Hopf, chi1)': 4, 'u_P (plain, chi1)': 3, 'xi_4 = <chi1,chi2> (Fock, C2)': 3, 'u_C3 = pair share': 6}
+  S5 SO(3)xSO(3): rotations of each          dim 6, closed True; dim of the part fixing: {'u_H (Hopf, chi1)': 4, 'u_P (plain, chi1)': 6, 'xi_4 = <chi1,chi2> (Fock, C2)': 3, 'u_C3 = pair share': 6}
+  (6 = the whole SO(4) fixes that latitude.)
+  KS U(2) = SU(2)_L x U(1)_R(i) on chi1: part fixing {'u_H (Hopf, chi1)': 2, 'u_P (plain, chi1)': 1, 'xi_4 = <chi1,chi2> (Fock, C2)': 0, 'u_C3 = pair share': 4} of 4
+  torus U(1)_L(i) x U(1)_R(i) on chi1 fixes u_H: True
+
+-- Sp(2) = Spin(5) acting on H^2 from the left; Fock's SO(4) as the stabiliser of the pair share:
+  dim 10, closed True, in so(8) True, commutes with the common right SU(2) (gauge) True
+  stabiliser of u_C3 inside sp(2): dim 6 (= Fock's S3, which is its diagonal-block part)
+  stabiliser of xi_4 inside sp(2): dim 3
+  Harmonics of degree K on S^4 vs Fock's levels 1..K+1 (dimensions): [(1, 1), (5, 5), (14, 14), (30, 30), (55, 55), (91, 91), (140, 140)]
+
+-- E8 branching: so(4) in so(16) in E8 with 16 = R^8 (the pair) + 8 trivial; plane weights (m_L, m_R):
+  S1 chirality +1: 1(1,0) + 12(1/2,1/2) + 1(0,1) + 32(1/2,0) + 32(0,1/2) + 66(0,0)
+       hydrogen-form (j,j): levels n -> copies {1: 66, 2: 12}
+  S1 chirality -1: 1(1,0) + 12(1/2,1/2) + 1(0,1) + 32(1/2,0) + 32(0,1/2) + 66(0,0)
+       hydrogen-form (j,j): levels n -> copies {1: 66, 2: 12}
+  S2 chirality +1: 1(1,1) + 11(1,0) + 32(1/2,1/2) + 11(0,1) + 45(0,0)
+       hydrogen-form (j,j): levels n -> copies {1: 45, 2: 32, 3: 1}
+  S2 chirality -1: 1(1,1) + 11(1,0) + 32(1/2,1/2) + 11(0,1) + 45(0,0)
+       hydrogen-form (j,j): levels n -> copies {1: 45, 2: 32, 3: 1}
+  S3 chirality +1: 1(1,0) + 12(1/2,1/2) + 1(0,1) + 32(1/2,0) + 32(0,1/2) + 66(0,0)
+       hydrogen-form (j,j): levels n -> copies {1: 66, 2: 12}
+  S3 chirality -1: 1(1,0) + 12(1/2,1/2) + 1(0,1) + 32(1/2,0) + 32(0,1/2) + 66(0,0)
+       hydrogen-form (j,j): levels n -> copies {1: 66, 2: 12}
+  S4 chirality +1: 1(1,0) + 12(1/2,1/2) + 1(0,1) + 32(1/2,0) + 32(0,1/2) + 66(0,0)
+       hydrogen-form (j,j): levels n -> copies {1: 66, 2: 12}
+  S4 chirality -1: 1(1,0) + 12(1/2,1/2) + 1(0,1) + 32(1/2,0) + 32(0,1/2) + 66(0,0)
+       hydrogen-form (j,j): levels n -> copies {1: 66, 2: 12}
+  S5 chirality +1: 1(1,1) + 11(1,0) + 32(1/2,1/2) + 11(0,1) + 45(0,0)
+       hydrogen-form (j,j): levels n -> copies {1: 45, 2: 32, 3: 1}
+  S5 chirality -1: 1(1,1) + 11(1,0) + 32(1/2,1/2) + 11(0,1) + 45(0,0)
+       hydrogen-form (j,j): levels n -> copies {1: 45, 2: 32, 3: 1}
+  S1 and S3 the same branching (both chiralities): True True
+  S1(+) vs S3(-): True   S1(-) vs S3(+): True

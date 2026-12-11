@@ -1,0 +1,169 @@
+Run 2019: Neutral 40x40 Dirac/Majorana block + Higgs=neutrino same-slot constraint (CRY-1627, CRY-1694)
+Exact Q[u]/<MIN_U>, Q(lambda_n), Tits lift g8_tilde; 70-dps Hermitian eigensystems & Schur complements.
+  Salem distance scales prod_{13}^N lambda_n: E13=1.2806382, E18=4.8758426, E25=34.321508, E38=1324.5185
+  Built exact operators in Q[u] & 70-dps mpmath (8.51s)
+  Verified g8 (det=-1) and full Tits lift g8_tilde: exact Lie bracket cocycle + Q_N + J invariance on all 13,440 triangles.
+  Precomputed 70-dps pair caches for 12 operators x 2 orders (32.82s)
+  Verified weak-doublet alignment across all 10 pairs: L^- - L^0 == Q_d - Q_u == (-1, -2, -2, -3, -2, -2, -1, -1) (W^-).
+  Chevalley signs eps(W^-, L^0[p]): {'12': 1, '13': -1, '14': -1, '1X': -1, '23': -1, '24': -1, '2X': -1, '34': 1, '3X': 1, '4X': 1}
+  sgm(EPS0, L0[p]) across 10 pairs: {'12': -1, '13': -1, '14': -1, '1X': -1, '23': -1, '24': -1, '2X': -1, '34': -1, '3X': -1, '4X': -1}
+
+===============================================================================================
+PART 1: Exact Neutral 40x40 Bracket Block (10 L^0 + 10 Lbar^0 + 20 S_20) & Nullspace Lifting
+===============================================================================================
+  Neutral triangle counts: Dirac (L0+Lbar0) x S20 = 120, Majorana S20 x S20 = 120
+
+1A. Exact algebraic rank of 20x20 B (so 40x40 rank = 2*rk(B) when M_SS=0) over Q(i, u)/<MIN_U>:
+  bg=one_4X     -> 40x40 exact rank: base:24, I:24, K8inv:24, Q13:24, Q18:20, Q25:24, 13_J13:24
+  bg=primes_M5  -> 40x40 exact rank: base:36, I:40, K8inv:40, Q13:40, Q18:36, Q25:40, 13_J13:40
+  bg=uniform    -> 40x40 exact rank: base:36, I:40, K8inv:40, Q13:40, Q18:36, Q25:40, 13_J13:40
+
+1B. 40x40 rank & lightest singular values across operators x multi-storey leg weights x bg (M_SS=0 & M_SS=s20_bracket):
+
+  --- Background: uniform ---
+    base      none          : rk(M40,M_SS=0)=36, rk(M_SS)=16, rk(M40,maj)=36 | B svs=[0.000e+00, 1.344e-35, 4.160e-01, 4.160e-01 .. 4.828e+00]
+    base      dist_prod_max : rk(M40,M_SS=0)=36, rk(M_SS)=16, rk(M40,maj)=36 | B svs=[0.000e+00, 0.000e+00, 3.271e+00, 4.571e+01 .. 4.237e+06]
+    I         none          : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[3.178e-01, 5.515e-01, 8.743e-01, 9.791e-01 .. 5.523e+00]
+    I         dist_prod_max : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[2.768e+00, 3.591e+00, 7.086e+01, 8.286e+01 .. 5.421e+06]
+    K8inv     none          : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[4.533e-02, 6.187e-02, 1.291e-01, 1.437e-01 .. 1.011e+00]
+    K8inv     dist_prod_max : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[4.952e-01, 5.010e-01, 1.084e+01, 1.330e+01 .. 1.203e+06]
+    Q13_skew  none          : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[3.187e-02, 2.205e-01, 3.150e-01, 4.074e-01 .. 4.591e+00]
+    Q13_skew  dist_prod_max : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[3.640e-01, 2.308e+00, 1.539e+01, 4.703e+01 .. 3.234e+06]
+    Q18_skew  none          : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[2.769e-02, 7.580e-02, 1.266e-01, 1.693e-01 .. 2.421e+00]
+    Q18_skew  dist_prod_max : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[9.446e-01, 1.426e+00, 6.149e+00, 1.898e+01 .. 2.953e+06]
+    Q25_skew  none          : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[2.889e-02, 7.484e-02, 8.925e-02, 1.352e-01 .. 2.482e+00]
+    Q25_skew  dist_prod_max : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[2.474e-01, 1.797e+00, 1.289e+01, 1.705e+01 .. 2.274e+06]
+    13_J13    none          : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[4.092e-02, 2.283e-01, 2.586e-01, 5.394e-01 .. 4.584e+00]
+    13_J13    dist_prod_max : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[1.917e+00, 2.606e+00, 5.893e+00, 5.192e+01 .. 3.419e+06]
+
+  --- Background: h_mir_max ---
+    base      none          : rk(M40,M_SS=0)=36, rk(M_SS)=16, rk(M40,maj)=36 | B svs=[3.977e-33, 1.242e-32, 1.316e-01, 2.670e+01 .. 3.247e+03]
+    base      dist_prod_max : rk(M40,M_SS=0)=36, rk(M_SS)=16, rk(M40,maj)=36 | B svs=[0.000e+00, 0.000e+00, 7.558e+01, 1.144e+03 .. 1.678e+08]
+    I         none          : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[9.299e+00, 1.759e+01, 3.561e+01, 5.846e+01 .. 4.483e+03]
+    I         dist_prod_max : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[4.603e+01, 1.575e+02, 1.869e+03, 1.932e+03 .. 2.230e+08]
+    K8inv     none          : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[1.122e+00, 1.705e+00, 8.406e+00, 1.141e+01 .. 8.735e+02]
+    K8inv     dist_prod_max : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[5.131e+00, 7.944e+00, 3.393e+02, 5.548e+02 .. 4.492e+07]
+    Q13_skew  none          : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[1.523e+01, 2.226e+01, 3.392e+01, 3.579e+01 .. 4.578e+03]
+    Q13_skew  dist_prod_max : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[1.368e+02, 2.635e+02, 1.203e+03, 1.298e+03 .. 1.441e+08]
+    Q18_skew  none          : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[1.428e+00, 3.779e+00, 1.637e+01, 1.738e+01 .. 2.233e+03]
+    Q18_skew  dist_prod_max : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[8.659e+01, 1.400e+02, 2.093e+02, 3.443e+02 .. 9.372e+07]
+    Q25_skew  none          : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[2.756e+00, 7.041e+00, 1.369e+01, 2.784e+01 .. 2.214e+03]
+    Q25_skew  dist_prod_max : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[2.698e+01, 6.342e+01, 4.987e+02, 1.075e+03 .. 9.302e+07]
+    13_J13    none          : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[9.827e+00, 1.636e+01, 3.631e+01, 3.986e+01 .. 4.534e+03]
+    13_J13    dist_prod_max : rk(M40,M_SS=0)=40, rk(M_SS)=20, rk(M40,maj)=40 | B svs=[8.798e+01, 2.815e+02, 1.006e+03, 2.465e+03 .. 1.431e+08]
+
+  --- Background: h_mir_root ---
+
+  --- Background: primes_M5 ---
+
+  --- Background: one_4X ---
+    base      none          : rk(M40,M_SS=0)=24, rk(M_SS)=16, rk(M40,maj)=28 | B svs=[0.000e+00, 0.000e+00, 0.000e+00, 0.000e+00 .. 1.000e+00]
+    base      dist_prod_max : rk(M40,M_SS=0)=24, rk(M_SS)=16, rk(M40,maj)=28 | B svs=[0.000e+00, 0.000e+00, 0.000e+00, 0.000e+00 .. 4.546e+04]
+    I         none          : rk(M40,M_SS=0)=24, rk(M_SS)=20, rk(M40,maj)=30 | B svs=[0.000e+00, 0.000e+00, 0.000e+00, 0.000e+00 .. 1.915e+00]
+    I         dist_prod_max : rk(M40,M_SS=0)=24, rk(M_SS)=20, rk(M40,maj)=30 | B svs=[0.000e+00, 0.000e+00, 0.000e+00, 0.000e+00 .. 8.708e+04]
+    K8inv     none          : rk(M40,M_SS=0)=24, rk(M_SS)=20, rk(M40,maj)=30 | B svs=[0.000e+00, 0.000e+00, 0.000e+00, 0.000e+00 .. 2.955e-01]
+    K8inv     dist_prod_max : rk(M40,M_SS=0)=24, rk(M_SS)=20, rk(M40,maj)=30 | B svs=[0.000e+00, 0.000e+00, 0.000e+00, 0.000e+00 .. 1.343e+04]
+    Q13_skew  none          : rk(M40,M_SS=0)=24, rk(M_SS)=20, rk(M40,maj)=30 | B svs=[0.000e+00, 0.000e+00, 0.000e+00, 0.000e+00 .. 1.490e+00]
+    Q13_skew  dist_prod_max : rk(M40,M_SS=0)=24, rk(M_SS)=20, rk(M40,maj)=30 | B svs=[0.000e+00, 0.000e+00, 0.000e+00, 0.000e+00 .. 6.772e+04]
+    Q18_skew  none          : rk(M40,M_SS=0)=24, rk(M_SS)=20, rk(M40,maj)=30 | B svs=[0.000e+00, 0.000e+00, 0.000e+00, 0.000e+00 .. 7.191e-01]
+    Q18_skew  dist_prod_max : rk(M40,M_SS=0)=24, rk(M_SS)=20, rk(M40,maj)=30 | B svs=[0.000e+00, 0.000e+00, 0.000e+00, 0.000e+00 .. 3.269e+04]
+    Q25_skew  none          : rk(M40,M_SS=0)=24, rk(M_SS)=20, rk(M40,maj)=30 | B svs=[0.000e+00, 0.000e+00, 0.000e+00, 0.000e+00 .. 9.726e-01]
+    Q25_skew  dist_prod_max : rk(M40,M_SS=0)=24, rk(M_SS)=20, rk(M40,maj)=30 | B svs=[0.000e+00, 0.000e+00, 0.000e+00, 0.000e+00 .. 4.421e+04]
+    13_J13    none          : rk(M40,M_SS=0)=24, rk(M_SS)=20, rk(M40,maj)=30 | B svs=[0.000e+00, 0.000e+00, 0.000e+00, 0.000e+00 .. 1.539e+00]
+    13_J13    dist_prod_max : rk(M40,M_SS=0)=24, rk(M_SS)=20, rk(M40,maj)=30 | B svs=[0.000e+00, 0.000e+00, 0.000e+00, 0.000e+00 .. 6.994e+04]
+
+1C. g_8 Tits-lift invariance check on 40x40 neutral block (bg=h_mir_max, leg=dist_prod_max):
+    base            : std==bip_g8_tits: True  | std==bip_g8_nococy: True  | std==bip_fixed: True 
+    I               : std==bip_g8_tits: True  | std==bip_g8_nococy: True  | std==bip_fixed: False
+    K8inv           : std==bip_g8_tits: True  | std==bip_g8_nococy: True  | std==bip_fixed: False
+    Q13             : std==bip_g8_tits: True  | std==bip_g8_nococy: True  | std==bip_fixed: False
+    Q18             : std==bip_g8_tits: False | std==bip_g8_nococy: True  | std==bip_fixed: False
+    Q25             : std==bip_g8_tits: True  | std==bip_g8_nococy: True  | std==bip_fixed: False
+    Q13_skew        : std==bip_g8_tits: True  | std==bip_g8_nococy: True  | std==bip_fixed: False
+    Q18_skew        : std==bip_g8_tits: True  | std==bip_g8_nococy: True  | std==bip_fixed: False
+    Q25_skew        : std==bip_g8_tits: True  | std==bip_g8_nococy: True  | std==bip_fixed: False
+    13_J13          : std==bip_g8_tits: True  | std==bip_g8_nococy: True  | std==bip_fixed: False
+    I_plus_13J13    : std==bip_g8_tits: True  | std==bip_g8_nococy: True  | std==bip_fixed: False
+    K8inv_plus_13J13: std==bip_g8_tits: True  | std==bip_g8_nococy: True  | std==bip_fixed: False
+
+===============================================================================================
+PART 2: Neutral-Selected v(h) on 10 L^0 Slots, Light Neutrino Ratio, and U_PMNS = U_e^+ U_nu
+===============================================================================================
+  Computing neutral 40x40 -> 3x3 active neutrino Schur complement & U_PMNS = U_e^+ U_nu...
+  Evaluated 6498 valid 3x3 neutrino+PMNS configurations (617.11s)
+
+  [PMNS & Light Neutrino Guide vs PDG 2026 S067: r21/31=0.0301, s2_12=0.307, s2_23=0.533, s2_13=0.0217]:
+    Large theta12 & theta23 (s2_12 in [0.15,0.55], s2_23 in [0.25,0.75]): 468/6498
+    Also small theta13 (s2_13 in [0.005,0.06]): 66/6498
+  Top 10 by PMNS angles (s2_12, s2_23, s2_13):
+    angF= 1.28x | h_mir_max K8inv_plus_13J13 none           mss=s20_bracket lep=bg           P=12 | s2=(.12=0.240, .23=0.632, .13=0.0227), J_P=-1.77e-02, r21/31=0.004159
+    angF= 1.28x | h_mir_max K8inv_plus_13J13 none           mss=s20_bracket lep=Schur10_eig0 P=12 | s2=(.12=0.240, .23=0.632, .13=0.0227), J_P=-1.77e-02, r21/31=0.004159
+    angF= 1.28x | h_mir_max K8inv_plus_13J13 none           mss=s20_bracket lep=G20_eig0     P=12 | s2=(.12=0.240, .23=0.632, .13=0.0227), J_P=-1.77e-02, r21/31=0.004159
+    angF= 1.29x | uniform   Q18_skew         dist_sqrt_max  mss=none        lep=bg           P=24 | s2=(.12=0.289, .23=0.686, .13=0.0193), J_P=+3.59e-03, r21/31=0.02099
+    angF= 1.29x | uniform   Q18_skew         dist_sqrt_max  mss=none        lep=Schur10_eig0 P=24 | s2=(.12=0.289, .23=0.686, .13=0.0193), J_P=+3.59e-03, r21/31=0.02099
+    angF= 1.29x | uniform   Q18_skew         dist_sqrt_max  mss=none        lep=G20_eig0     P=24 | s2=(.12=0.289, .23=0.686, .13=0.0193), J_P=+3.59e-03, r21/31=0.02099
+    angF= 1.33x | uniform   K8inv            dist_sqrt_max  mss=s20_bracket lep=bg           P=4X | s2=(.12=0.282, .23=0.710, .13=0.0174), J_P=-1.11e-02, r21/31=0.04267
+    angF= 1.33x | uniform   K8inv            dist_sqrt_max  mss=s20_bracket lep=Schur10_eig0 P=4X | s2=(.12=0.282, .23=0.710, .13=0.0174), J_P=-1.11e-02, r21/31=0.04267
+    angF= 1.33x | uniform   K8inv            dist_sqrt_max  mss=s20_bracket lep=G20_eig0     P=4X | s2=(.12=0.282, .23=0.710, .13=0.0174), J_P=-1.11e-02, r21/31=0.04267
+    angF= 1.51x | h_mir_root I_plus_13J13     dist_sqrt_root mss=s20_bracket lep=bg           P=24 | s2=(.12=0.395, .23=0.416, .13=0.0144), J_P=+1.42e-02, r21/31=0.03372
+  Top 10 by joint (angles + r21/31):
+    allF= 1.42x | uniform   K8inv            dist_sqrt_max  mss=s20_bracket lep=bg           P=4X | s2=(.12=0.282, .23=0.710, .13=0.0174), J_P=-1.11e-02, r21/31=0.04267
+    allF= 1.42x | uniform   K8inv            dist_sqrt_max  mss=s20_bracket lep=Schur10_eig0 P=4X | s2=(.12=0.282, .23=0.710, .13=0.0174), J_P=-1.11e-02, r21/31=0.04267
+    allF= 1.42x | uniform   K8inv            dist_sqrt_max  mss=s20_bracket lep=G20_eig0     P=4X | s2=(.12=0.282, .23=0.710, .13=0.0174), J_P=-1.11e-02, r21/31=0.04267
+    allF= 1.44x | uniform   Q18_skew         dist_sqrt_max  mss=none        lep=bg           P=24 | s2=(.12=0.289, .23=0.686, .13=0.0193), J_P=+3.59e-03, r21/31=0.02099
+    allF= 1.44x | uniform   Q18_skew         dist_sqrt_max  mss=none        lep=Schur10_eig0 P=24 | s2=(.12=0.289, .23=0.686, .13=0.0193), J_P=+3.59e-03, r21/31=0.02099
+    allF= 1.44x | uniform   Q18_skew         dist_sqrt_max  mss=none        lep=G20_eig0     P=24 | s2=(.12=0.289, .23=0.686, .13=0.0193), J_P=+3.59e-03, r21/31=0.02099
+    allF= 1.51x | h_mir_root I_plus_13J13     dist_sqrt_root mss=s20_bracket lep=bg           P=24 | s2=(.12=0.395, .23=0.416, .13=0.0144), J_P=+1.42e-02, r21/31=0.03372
+    allF= 1.51x | h_mir_root I_plus_13J13     dist_sqrt_root mss=s20_bracket lep=Schur10_eig0 P=24 | s2=(.12=0.395, .23=0.416, .13=0.0144), J_P=+1.42e-02, r21/31=0.03372
+    allF= 1.51x | h_mir_root I_plus_13J13     dist_sqrt_root mss=s20_bracket lep=G20_eig0     P=24 | s2=(.12=0.395, .23=0.416, .13=0.0144), J_P=+1.42e-02, r21/31=0.03372
+    allF= 1.74x | uniform   Q13_skew         none           mss=s20_bracket lep=bg           P=12 | s2=(.12=0.476, .23=0.881, .13=0.0125), J_P=+1.61e-02, r21/31=0.04169
+
+===============================================================================================
+PART 3: Neutral-Selected v(h) Plugged Straight Into Charged-Fermion Plain 5-2 (NO Fitting)
+===============================================================================================
+  Evaluated 72000 neutral-fed charged-fermion plain 5-2 models (941.67s)
+
+  Checking end-to-end g_8 Tits-lift invariance (standard vs bip_g8_tits) for sample (op=Q18_skew, bg=h_mir_max, leg=dist_sqrt_max, mss=s20_bracket):
+    I         : |v10| diff=1.72e-61, nu_ev diff=5.89e-47, PMNS diff=0.00e+00, CKM diff=0.00e+00
+    K8inv     : |v10| diff=4.30e-61, nu_ev diff=1.83e-47, PMNS diff=0.00e+00, CKM diff=0.00e+00
+    Q18_skew  : |v10| diff=7.30e-57, nu_ev diff=5.19e-41, PMNS diff=0.00e+00, CKM diff=0.00e+00
+    13_J13    : |v10| diff=3.53e-59, nu_ev diff=2.72e-44, PMNS diff=9.82e-01, CKM diff=0.00e+00
+
+  [Charged-Fermion Summary over 72000 neutral-fed models]:
+    up rank 3: 72000/72000 | lep != dn: 72000/72000 | valid CKM: 71220, J_CKM!=0: 69863, hierarchical CKM: 1694
+
+  [PDG Mass Ratio Guide] hits <=1.3x: up=0, dn=96, lep=0, simultaneous_all9=0
+    Best up  (4.288x): bg=h_mir_max Q13_skew neu_leg=dist_prod_max mss=none G20_eig0 chg_leg=none_on_charged P=12 omega_wide r=(1434.091321561338, 31.62467398777199)
+    Best dn  (1.018x): bg=uniform 13_J13 neu_leg=dist_prod_root mss=none GLL10_eig0 chg_leg=none_on_charged P=12 trace_wide r=(19.422965520262068, 44.98093548690339)
+    Best lep (1.344x): bg=h_mir_root Q18_skew neu_leg=dist_prod_root mss=none Schur10_invdiag chg_leg=dist_prod_root P=24 trace_wide r=(192.8925848542868, 12.5094435749233)
+    Best simultaneous (26.430x): bg=h_mir_root Q13_skew neu_leg=dist_prod_max mss=none GLL10_eig0 chg_leg=dist_prod_max P=12 omega_wide
+
+  [MZ_MEM Mass Ratio Guide] hits <=1.3x: up=0, dn=79, lep=0, simultaneous_all9=0
+    Best up  (8.767x): bg=h_mir_max Q13_skew neu_leg=dist_prod_max mss=none Schur10_eig0 chg_leg=none_on_charged P=12 omega_wide r=(3419.255464927926, 31.638292489527764)
+    Best dn  (1.016x): bg=h_mir_root 13_J13 neu_leg=dist_prod_root mss=none Schur10_invdiag chg_leg=dist_prod_root P=13 trace_wide r=(18.661177647574693, 52.75784743085698)
+    Best lep (1.359x): bg=h_mir_root Q18_skew neu_leg=dist_prod_root mss=none Schur10_invdiag chg_leg=dist_prod_root P=24 trace_wide r=(192.8925848542868, 12.5094435749233)
+    Best simultaneous (26.984x): bg=h_mir_root Q13_skew neu_leg=dist_prod_max mss=none GLL10_eig0 chg_leg=dist_prod_max P=12 omega_wide
+
+  Top 10 closest neutral-fed CKM vs PDG 2026:
+    maxF=  1.92x | uniform   13_J13         neu=dist_prod_root mss=s20_bracket G20_eig0     chg=dist_prod_root  P=24 trace_strict | V=(0.2933,0.0267,0.00724) J=-5.102e-05
+    maxF=  1.92x | uniform   13_J13         neu=dist_prod_root mss=s20_bracket G20_firstL0  chg=dist_prod_root  P=24 trace_strict | V=(0.2933,0.0267,0.00724) J=-5.102e-05
+    maxF=  1.92x | uniform   13_J13         neu=dist_prod_root mss=s20_bracket G20_eig0     chg=dist_prod_root  P=24 trace_wide   | V=(0.2933,0.0267,0.00724) J=-5.102e-05
+    maxF=  1.92x | uniform   13_J13         neu=dist_prod_root mss=s20_bracket G20_firstL0  chg=dist_prod_root  P=24 trace_wide   | V=(0.2933,0.0267,0.00724) J=-5.102e-05
+    maxF=  2.02x | uniform   13_J13         neu=dist_prod_root mss=s20_bracket Schur10_eig0 chg=dist_prod_root  P=24 trace_strict | V=(0.2953,0.0284,0.00761) J=-5.746e-05
+    maxF=  2.02x | uniform   13_J13         neu=dist_prod_root mss=s20_bracket Schur10_eig0 chg=dist_prod_root  P=24 trace_wide   | V=(0.2953,0.0284,0.00761) J=-5.746e-05
+    maxF=  2.26x | h_mir_max I              neu=dist_prod_max  mss=s20_bracket G20_eig0     chg=dist_prod_max   P=13 trace_strict | V=(0.5098,0.0377,0.00533) J=+4.864e-05
+    maxF=  2.26x | h_mir_max I              neu=dist_prod_max  mss=s20_bracket G20_firstL0  chg=dist_prod_max   P=13 trace_strict | V=(0.5098,0.0377,0.00533) J=+4.864e-05
+    maxF=  2.26x | h_mir_max I              neu=dist_prod_max  mss=s20_bracket G20_eig0     chg=dist_prod_max   P=13 trace_wide   | V=(0.5098,0.0377,0.00533) J=+4.864e-05
+    maxF=  2.26x | h_mir_max I              neu=dist_prod_max  mss=s20_bracket G20_firstL0  chg=dist_prod_max   P=13 trace_wide   | V=(0.5098,0.0377,0.00533) J=+4.864e-05
+
+  Top 8 simultaneous CKM + PMNS (same neutral operator, leg, mss, P):
+    jointF= 3.81x | h_mir_root Q18_skew dist_sqrt_root mss=s20_bracket P=3X | CKM=(0.8578,0.0299,0.00785, J=-1.01e-04) | PMNS s2=(0.851,0.994,0.0568, J=-4.62e-03, r21/31=0.1124)
+    jointF= 3.87x | h_mir_root Q18_skew dist_sqrt_root mss=s20_bracket P=3X | CKM=(0.8714,0.0155,0.00431, J=-2.82e-05) | PMNS s2=(0.851,0.994,0.0568, J=-4.62e-03, r21/31=0.1124)
+    jointF= 4.01x | h_mir_root Q18_skew dist_sqrt_root mss=s20_bracket P=3X | CKM=(0.9022,0.0200,0.00654, J=-5.10e-05) | PMNS s2=(0.851,0.994,0.0568, J=-4.62e-03, r21/31=0.1124)
+    jointF= 4.01x | h_mir_root Q18_skew dist_sqrt_root mss=s20_bracket P=3X | CKM=(0.9022,0.0200,0.00654, J=-5.10e-05) | PMNS s2=(0.851,0.994,0.0568, J=-4.62e-03, r21/31=0.1124)
+    jointF= 4.01x | uniform Q18_skew dist_prod_max mss=s20_bracket P=23 | CKM=(0.2955,0.0262,0.01508, J=+9.19e-06) | PMNS s2=(1.000,1.000,0.0746, J=-1.09e-05, r21/31=0.0173)
+    jointF= 4.01x | uniform Q18_skew dist_prod_max mss=s20_bracket P=23 | CKM=(0.2955,0.0262,0.01508, J=+9.19e-06) | PMNS s2=(1.000,1.000,0.0746, J=-1.09e-05, r21/31=0.0173)
+    jointF= 4.01x | uniform Q18_skew dist_prod_max mss=s20_bracket P=23 | CKM=(0.2954,0.0262,0.01509, J=+9.20e-06) | PMNS s2=(1.000,1.000,0.0746, J=-1.09e-05, r21/31=0.0173)
+    jointF= 4.01x | uniform Q18_skew dist_prod_max mss=s20_bracket P=23 | CKM=(0.2954,0.0262,0.01509, J=+9.20e-06) | PMNS s2=(1.000,1.000,0.0746, J=-1.09e-05, r21/31=0.0173)
+
+Done in 946.63s.

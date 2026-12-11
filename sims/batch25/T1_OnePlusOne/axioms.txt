@@ -1,0 +1,2 @@
+'Physics.Attach.Batch25.OnePlusOne.e1_gram_and_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.OnePlusOne.e1_counts' depends on axioms: [propext]

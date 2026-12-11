@@ -1,0 +1,81 @@
+\section{Chronons that all meet}\label{chi-that-all-meet}
+
+Spacetime needs a direction of time, and a direction of time needs a form that goes negative. This section asks what the smallest set of chronons is whose sum already does. We take the simplest relation between two chronons, that they meet, and ask how many can meet at once and where in the series $E_n$ such a set can live. The answer is a table, their Gram matrix $3I - J$, and the table counts links: one chronon, one link; four chronons that all meet need four, and with their E8 parts perpendicular the first storey that holds them is E12. We show the table, where it can and cannot be realised, and what the realisations leave open.
+
+\subsection*{The table $3I - J$}
+
+Take $k$ vectors $v_1, \dots, v_k$ of squared length 2 with every mutual product $-1$: chronons that all meet. Two vectors meet when their product is $-1$, and their sum is then a vector of squared length 2 again. The table of their products is $G_k = 3I - J$, with $J$ the matrix of ones,
+
+\[G_k = 3I - J, \qquad G_k\,\mathbf{1} = (3 - k)\,\mathbf{1}, \qquad G_k\,v = 3\,v \ \ \text{for}\ \sum_i v_i = 0 ,\]
+
+so the sum $\Sigma = \sum_i v_i$ has
+
+\[\langle\Sigma, \Sigma\rangle = k\,(3 - k) = 2,\ 2,\ 0,\ -4 \qquad (k = 1, 2, 3, 4) .\]
+
+Two that meet add to a root, a line in $1 + 1$. Three add to a vector of no length, flat in $2 + 1$. Four add to a time-like vector, and their table has three positive directions and one negative; for four it is congruent to $\mathrm{diag}(6, 18, 36, -4)$ and for five to $\mathrm{diag}(6, 18, 36, 60, -10)$. All of this is a theorem in Lean for every $k$, about the table alone: no root of E8 is used \mk{L CRY-1659}. The table has one negative direction for every $k \ge 4$, so four is not singled out by the table. We read it as a ladder, $1 + 1$, $2 + 1$, $3 + 1$, and that is a reading of the table.
+
+\subsection*{Where such sets exist}
+
+\emph{Not in E8.} For every four integer vectors of squared length 2 in E8, and for every four in affine E8, the products cannot all be $-1$: the sum would have squared length $-4$, and neither form takes a negative value. This is a theorem in Lean for all vectors, and so for all the infinitely many real roots of affine E8 as well \mk{L CRY-1660}. Three that all meet do exist in E8: there are 2240 such triples and each adds to zero; in affine E8 three add to a multiple of the null vector $\delta$ (computed exactly) \mk{C CRY-1619}.
+
+\emph{At E12.} Take four mutually perpendicular roots $a_1, \dots, a_4$ of E8 and put one on each null link, $\chi_i = a_i + n_i$. The links have $\langle n_i, n_i\rangle = 0$ and $\langle n_i, n_j\rangle = -1$, and they are perpendicular to E8, so
+
+\[\langle\chi_i, \chi_i\rangle = 2, \qquad \langle\chi_i, \chi_j\rangle = -1, \qquad \Big\langle \sum_i\chi_i, \sum_i\chi_i\Big\rangle = 8 - 12 = -4 .\]
+
+For the simple roots of nodes 1, 2, 5 and 7 this is a theorem in Lean, and the sums of one, two, three and four of them, at E9, E10, E11 and E12, have squared length $2, 2, 0, -4$ \mk{L CRY-1660}. E8 has 122,850 sets of four mutually perpendicular lines to choose from (computed exactly) \mk{C CRY-1619}.
+
+\emph{Exactly from twelve.} Every integer vector of $E_n$ splits into its E8 part and a part perpendicular to E8, and the products add. Suppose four vectors of squared length 2 all meet and their E8 parts are pairwise perpendicular. The table of their four perpendicular parts is, modulo 2, $J - 1$, of determinant 1; its determinant is odd and so not zero, and the four parts are independent. The part of $E_n$ perpendicular to E8 has $n - 8$ dimensions, hence $n \ge 12$. With the example above carried to every higher storey,
+
+\[\text{four that all meet, with pairwise perpendicular E8 parts, exist in } E_n \iff n \ge 12 ,\]
+
+a theorem in Lean for every $n \ge 8$ and all integer vectors \mk{L CRY-1691}.
+
+\emph{For $k$ in general.} When the E8 parts are roots, the parts on the links are null with table $1 - J$, of determinant $1 - k$; they are independent, and $k$ such chronons need $k$ links, that is $E_{8+k}$. This is by hand for every $k$ and a theorem for $k = 4$ \mk{H CRY-1691}. One chronon of the kind stands at E9, two at E10, three at E11 and four at E12. In Lean there is more: for every $k \ge 2$, $k$ vectors of squared length 2 in $E_n$ that all meet, whose E8 parts are pairwise perpendicular roots, need $n \ge 8 + k$; they exist at $n = 8 + k$ for $k$ up to 8, with sum of squared length $k(3-k)$; and nine perpendicular roots of E8 do not exist. The reason is that the parts outside E8 have table $1 - J$ on $k$ vectors, which is invertible for every $k \ge 2$ \mk{L CRY-1853}.
+
+\subsection*{What the condition admits}
+
+The condition that the E8 parts be perpendicular is weaker than the picture of four roots of E8 on four links, and the records say by how much.
+
+\begin{itemize}
+\item Without the condition, four that all meet exist at E10: $-\theta$ and $\alpha_8$ in E8, and $\theta - \alpha_8$ carried once along the first null link and three times along the second. All mutual products are $-1$ and the sum has squared length $-4$; a theorem in Lean \mk{L CRY-1661}. At E10 the direction of time is already there. What E12 adds is room for four whose E8 parts are perpendicular.
+\item 'Perpendicular' in the theorem includes E8 parts that are zero: at E12 four vectors of squared length 2 that all meet lie wholly in the part perpendicular to E8 (computed exactly) \mk{C CRY-1691}.
+\item Five that all meet with pairwise perpendicular E8 parts exist at E12 as well, with E8 parts of squared length $6, 0, 0, 0, 0$, and three exist at E10, with parts of squared length $4, 2, 2$. So 'the parts need $k$ links' holds for four as proved, for every even $k$ by the same parity, and for every $k$ when the E8 parts are roots, but not for three or five in the theorem's generality; six were not found at E12 in the box searched (computed exactly) \mk{C CRY-1691, CRY-1660}.
+\item Nothing says why four chronons that all meet should have perpendicular E8 parts. The four generations of a root of matter have mutual products $+1$, never 0: the four frames of a body and four perpendicular chronons are different fours \mk{C CRY-1619, CRY-1660}.
+\end{itemize}
+
+So the theorem is a condition under which twelve is the first storey, not a derivation of twelve. Twelve stays the observed three directions of space.
+
+\subsection*{Three pairings and the sum}
+
+On the four null links of E12 the sum $w = n_1 + n_2 + n_3 + n_4$ has $\langle w, w\rangle = -12$, the three pairings $x = n_1 + n_2 - n_3 - n_4$, $y$ and $z$ have squared length 4, and the four vectors are perpendicular to one another and to E8; a theorem in Lean, stated in full in the section on the lattice of links \mk{L CRY-1692}. The same change of basis brings the table of four that all meet to $\mathrm{diag}(-1, 3, 3, 3)$ (computed exactly) \mk{C CRY-1620}. We read time as the sum of the four and the three directions of space as the three ways to pair four: three alike and a fourth apart is one shape, three pairings and the sum. In that basis the four generations of a root are the four corners of a tetrahedron (computed exactly); the change of basis leaves four states and gives neither three generations nor a hierarchy of masses \mk{C CRY-1620}.
+
+\subsection*{The product of the four mirrors}
+
+The reflections in four vectors that all meet, multiplied in any of the 24 orders, keep the table $3I - J$ and satisfy $x^4 - 7x^3 - 15x^2 - 7x + 1 = 0$, the characteristic polynomial of the product. It has a root $\rho$ with
+
+\[\rho + \frac1\rho = \frac{7 + 3\sqrt{13}}{2}, \qquad 8.7946 < \rho < 8.7947 ,\]
+
+and a vector stretched by $\rho$ has no length: theorems in Lean about the table, which name no lattice \mk{L CRY-1663}. That $\rho$ is the largest root is computed \mk{C CRY-1663}.
+
+\subsection*{Shapes of chronons}
+
+A set of chronons has a shape: the graph in which two are joined when they meet, and have product 0 when they are not joined. Its form is
+
+\[G = 2I - A, \qquad A_{jk} = 1 \ \text{where } \chi_j \text{ and } \chi_k \text{ meet}, \quad 0 \text{ elsewhere} .\]
+
+One sign sorts all connected shapes of up to six chronons (computed exactly) \mk{C CRY-1630}:
+
+\begin{center}\begin{tabular}{p{0.3\linewidth}p{0.22\linewidth}p{0.36\linewidth}}\hline
+shape & form & where it exists \\ \hline
+chains and forks & positive & in E8: they are the Dynkin diagrams themselves \\
+a plain ring & one direction of no length, none negative & in E8, for rings of three to nine; the chronons of every ring checked add to zero \\
+every other shape: a ring with a cross connection, a wheel, four or more that all meet & exactly one negative direction, never two & nowhere in E8; every one tested exists among the roots of E10 \\
+\hline\end{tabular}\end{center}
+
+The ordered rings of nine in E8 number 696,729,600, the order of its Weyl group \mk{C CRY-1630}. For four that all meet both ends of the last row are theorems: none in E8 or affine E8 \mk{L CRY-1660}, one at E10 \mk{L CRY-1661}. The other shapes, and 'never two negative directions up to six', are computed only.
+
+\subsection*{The reading, and what stays open}
+
+The structure is the table, the non-existence below ten nodes and the existence from twelve under the stated condition. The reading is what we say the sets are: two chronons that meet make a chronon; three that all meet, something light-like; four, a body in $3 + 1$ \mk{R CRY-1619}. For the shapes, what is positive is counted and lives in E8; a plain ring closes at the modem, its sum having no length; a cross connection needs the direction of time, so it belongs to what is measured \mk{R CRY-1630}.
+
+Open are why each chronon should be a root of E8 on a link of its own with perpendicular E8 parts, and why four \blank{23}{}; the number twelve stays the observed three directions of space. Open too is whether four exist at E10 with every link coordinate 0 or 1 \mk{CRY-1661}, and the shapes of seven and more chronons, where two negative directions may first appear, and which shapes are the bodies that are measured \blank{75}{}. Not in Lean: the Hadamard forms, and the sorting of shapes other than four that all meet.

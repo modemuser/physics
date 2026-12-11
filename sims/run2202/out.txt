@@ -1,0 +1,77 @@
+==============================================================================
+Run 2202: two chronons in one orbital state; the event of two; the 2 pi sign
+==============================================================================
+PASS i^2 = j^2 = k^2 = ijk = -1
+
+(1) SUM AND DIFFERENCE CHANNELS
+PASS P1 sum channel is symmetric, difference antisymmetric
+PASS P1 entries of sqrt2 D are the 2x2 minors of [psi phi] (zero iff parallel)
+   rank of D for a non-parallel pair: 2  (antisymmetric: rank is 0 or 2)
+PASS P1 like states (phi = psi): difference channel empty
+PASS P2 Lagrange: |det[s1 s2]|^2 + |<s1,s2>|^2 = |s1|^2 |s2|^2
+PASS P2 Hopf image is pure
+PASS P2 |<s1,s2>|^2 = (1 + h1.h2)/2, so |Diff|^2 = 1 - |<s1,s2>|^2 = sin^2(Theta/2)
+PASS P2 spin difference channel = det[s1 s2] * singlet
+PASS P2 same spin (same Hopf point, any phase): det = 0, difference channel empty
+   opposite spin chi2 = chi1 j: spinor [-c1 - I*d1, a1 - I*b1]  det = a1**2 + b1**2 + c1**2 + d1**2
+PASS P2 opposite spin: |det| = |chi1|^2 (full: 1 for unit chronons)
+PASS P2 h(chi1 j) = -h(chi1): right j flips the spin axis
+
+   P3 occupation: dim of the space antisymmetric under every transposition (every pair in its difference channel)
+   d = 2: k = 0.. -> [1, 2, 1, 0];  C(d,k) = [1, 2, 1, 0]
+   d = 4: k = 0.. -> [1, 4, 6, 4, 1];  C(d,k) = [1, 4, 6, 4, 1]
+   d = 6: k = 0.. -> [1, 6, 15, 20, 15];  C(d,k) = [1, 6, 15, 20, 15]
+PASS P3 one orbital, spin two-valued (d = 2): occupations 0,1,2 allowed, 3 forbidden
+PASS P3 sum_{l<n} 2(2l+1) = 2 n^2
+   subshells 2(2l+1): [2, 6, 10, 14, 18]  levels 2n^2: [2, 8, 18, 32, 50]
+
+(2) THE SIGN OF EXCHANGE AND THE 2 PI TURN
+PASS P5 j = 1/2: D(-chi) = (-1)^(2j) D(chi); D(chi^dag) = D(chi)^dag; homomorphism; unitary
+PASS P5 j = 2/2: D(-chi) = (-1)^(2j) D(chi); D(chi^dag) = D(chi)^dag; homomorphism; unitary
+PASS P5 j = 3/2: D(-chi) = (-1)^(2j) D(chi); D(chi^dag) = D(chi)^dag; homomorphism; unitary
+PASS P5 j = 4/2: D(-chi) = (-1)^(2j) D(chi); D(chi^dag) = D(chi)^dag; homomorphism; unitary
+PASS P5 Hopf square: h(-chi) = h(chi) and h(chi e^{i phi}) = h(chi) (spin 1 sees no 2 pi turn)
+PASS P6 xi = chi1 conj(chi2) = n |chi1|^2 for chi2 = -n chi1
+PASS P6 n^2 = -1 for a pure unit n (a half turn squared is the 2 pi turn)
+PASS P6 <chi1, chi2> = 0 (the relative turn is a half turn)
+PASS P6 rigid half turn about xi carries chi1 -> chi2
+PASS P6 ... and chi2 -> -chi1 (chi1 turned through 2 pi)
+PASS P6 Re(chi2 conj chi1) = <chi1, chi2>: a half turn carrying one onto the other exists iff <chi1,chi2> = 0
+PASS P7 on O: label rotation = common turn exp(-n t) of both chronons
+PASS P7 |cos t chi1 + sin t chi2|^2 = 1 + sin 2t <chi1,chi2>: unit throughout iff <chi1,chi2> = 0
+PASS P8 |(chi1 +- chi2)/sqrt2|^2 = (|chi1|^2+|chi2|^2)/2 +- <chi1,chi2>
+PASS P8 on O the event gives exp(-n pi/4) chi1 and exp(+n pi/4) chi1 (two opposite quarter turns of chi1)
+PASS P8 like chronons (chi2 = chi1): difference channel empty
+PASS P8 chi2 = -chi1 (the same chronon turned 2 pi): sum channel empty
+PASS P8 opposite spin (chi2 = chi1 j) lies on O
+   same spin chi2 = chi1 e^{i phi}: <chi1,chi2> = cos(phi)  -> on O only at phi = +-pi/2
+
+   P9: exchange sends xi -> conj(xi) (and eta = conj(chi1) chi2 -> conj(eta)); 2 pi turn of one sends xi -> -xi
+PASS P9 swap: chi2 conj(chi1) = conj(chi1 conj(chi2))
+PASS P9 on O conj(xi) = -xi
+PASS P9 j = 1/2: for a half turn n, D(n)^dag = D(conj n) = (-1)^(2j) D(n)
+PASS P9 j = 2/2: for a half turn n, D(n)^dag = D(conj n) = (-1)^(2j) D(n)
+PASS P9 j = 3/2: for a half turn n, D(n)^dag = D(conj n) = (-1)^(2j) D(n)
+
+   P10/P12: harmonic polynomials of degree N = 2j in eta, split by the swap (e4, ev) -> (e4, -ev)
+   N = 1 (j = 1/2; hydrogen n = 2): span 4 = (N+1)^2 = 4; harmonic: True; swap-even 1 (sum over even l of 2l+1 = 1), swap-odd 3 (3)
+PASS P10 N = 1: every amplitude of the wrong sign (-(-1)^(2j)) vanishes at Re eta = <chi1,chi2> = 0
+   N = 2 (j = 2/2; hydrogen n = 3): span 9 = (N+1)^2 = 9; harmonic: True; swap-even 6 (sum over even l of 2l+1 = 6), swap-odd 3 (3)
+PASS P10 N = 2: every amplitude of the wrong sign (-(-1)^(2j)) vanishes at Re eta = <chi1,chi2> = 0
+   N = 3 (j = 3/2; hydrogen n = 4): span 16 = (N+1)^2 = 16; harmonic: True; swap-even 6 (sum over even l of 2l+1 = 6), swap-odd 10 (10)
+PASS P10 N = 3: every amplitude of the wrong sign (-(-1)^(2j)) vanishes at Re eta = <chi1,chi2> = 0
+   N = 4 (j = 4/2; hydrogen n = 5): span 25 = (N+1)^2 = 25; harmonic: True; swap-even 15 (sum over even l of 2l+1 = 15), swap-odd 10 (10)
+PASS P10 N = 4: every amplitude of the wrong sign (-(-1)^(2j)) vanishes at Re eta = <chi1,chi2> = 0
+   j = 1/2: D(eta) = [[e4 + I*ex, -ey - I*ez], [ey - I*ez, e4 - I*ex]] ; its trace/2 = e4 = <chi1, chi2> (swap-even, zero on O)
+
+   Run-1760 comparison: the common half turn on two spin-1/2 states is U (x) U; (U (x) U)^2 = (+1)
+PASS    (U (x) U)^2 = +1: the two -1s cancel in the common turn (run 1760)
+
+(3) A THIRD CHRONON
+PASS P13 three chronons, one orbital, two-valued spin: common difference channel of (12),(23),(13) is {0}
+PASS P13 antisymmetrised s1 s2 (u s1 + v s2) = 0 identically
+PASS P14 S^2 singlet = 0 (spin zero)
+PASS P14 SWAP singlet = -singlet; antisymmetric subspace of C^2 (x) C^2 has dim 1
+PASS P14 the three exchanges E_a = SWAP (U_a (x) U_a) all give -1 on the singlet (run 1760's (-,-,-))
+
+Done.

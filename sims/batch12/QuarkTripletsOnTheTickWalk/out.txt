@@ -1,0 +1,29 @@
+[  2.76s] (1) Frame A Q-triplet indices=[19, 94, 156], sum root norm^2 = 12, f = [1, 1, 1] (sum=3)
+[  2.76s]     Frame B g8(trip_A) = [178, 177, 170]; old-copy-1 u-triplet = [60, 61, 65]
+[  2.77s]     9x9 pair E8 Casimir eigenvalues (Frame A & B equal, diff=0.0e+00): [0.0, 0.0, 0.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+[  2.77s]     Pair E8 Casimir eigenvalue on colour-neutral singlet (eps_abc): 0.0000; on same-colour (R,R): 2.0000
+[  2.77s] 
+(2) Running 3-walker dynamics on N=10 ring for T=100 ticks (dim 8000 per sector; checked against full 48000):
+[  2.88s]   [g_c=0.00 free          ] d0=1.820, d50=2.425, d100=2.083, <d>_avg=2.212, b<=1(avg)=0.1223, vCoM(50)=0.9283, vCoM(100)=0.9577, norm_err=1.5e-14
+[  3.01s]   [g_c=0.20 singlet       ] d0=1.820, d50=2.425, d100=2.083, <d>_avg=2.212, b<=1(avg)=0.1223, vCoM(50)=0.9283, vCoM(100)=0.9577, norm_err=1.5e-14
+[  3.12s]   [g_c=0.20 same_colour   ] d0=1.820, d50=2.222, d100=2.236, <d>_avg=2.168, b<=1(avg)=0.1641, vCoM(50)=0.9633, vCoM(100)=0.9682, norm_err=1.3e-14
+[  3.24s]   [g_c=0.20 singlet_su3_traceless] d0=1.820, d50=2.280, d100=2.458, <d>_avg=2.277, b<=1(avg)=0.0839, vCoM(50)=0.8374, vCoM(100)=0.8083, norm_err=1.3e-14
+[  3.35s]   [g_c=0.20 samecol_su3_traceless] d0=1.820, d50=2.493, d100=2.158, <d>_avg=2.240, b<=1(avg)=0.1414, vCoM(50)=0.9253, vCoM(100)=0.8965, norm_err=1.3e-14
+[  3.47s]   [g_c=0.50 singlet       ] d0=1.820, d50=2.425, d100=2.083, <d>_avg=2.212, b<=1(avg)=0.1223, vCoM(50)=0.9283, vCoM(100)=0.9577, norm_err=1.5e-14
+[  3.58s]   [g_c=0.50 same_colour   ] d0=1.820, d50=2.312, d100=2.392, <d>_avg=2.261, b<=1(avg)=0.1262, vCoM(50)=0.9577, vCoM(100)=0.9072, norm_err=1.4e-14
+[  3.69s]   [g_c=0.50 singlet_su3_traceless] d0=1.820, d50=2.297, d100=2.355, <d>_avg=2.343, b<=1(avg)=0.0741, vCoM(50)=0.8026, vCoM(100)=0.8899, norm_err=1.4e-14
+[  3.81s]   [g_c=0.50 samecol_su3_traceless] d0=1.820, d50=2.448, d100=2.224, <d>_avg=2.221, b<=1(avg)=0.1546, vCoM(50)=0.8963, vCoM(100)=0.9305, norm_err=1.5e-14
+[  3.92s]   [g_c=1.00 singlet       ] d0=1.820, d50=2.425, d100=2.083, <d>_avg=2.212, b<=1(avg)=0.1223, vCoM(50)=0.9283, vCoM(100)=0.9577, norm_err=1.5e-14
+[  4.03s]   [g_c=1.00 same_colour   ] d0=1.820, d50=2.354, d100=2.347, <d>_avg=2.275, b<=1(avg)=0.1266, vCoM(50)=0.9395, vCoM(100)=0.9583, norm_err=1.4e-14
+[  4.14s]   [g_c=1.00 singlet_su3_traceless] d0=1.820, d50=2.475, d100=2.358, <d>_avg=2.322, b<=1(avg)=0.0911, vCoM(50)=0.9755, vCoM(100)=0.9090, norm_err=1.4e-14
+[  4.25s]   [g_c=1.00 samecol_su3_traceless] d0=1.820, d50=2.159, d100=2.019, <d>_avg=2.170, b<=1(avg)=0.1652, vCoM(50)=0.9669, vCoM(100)=0.9696, norm_err=1.3e-14
+[  4.37s]   [g_c=1.50 singlet       ] d0=1.820, d50=2.425, d100=2.083, <d>_avg=2.212, b<=1(avg)=0.1223, vCoM(50)=0.9283, vCoM(100)=0.9577, norm_err=1.5e-14
+[  4.48s]   [g_c=1.50 same_colour   ] d0=1.820, d50=2.441, d100=2.355, <d>_avg=2.352, b<=1(avg)=0.0916, vCoM(50)=0.9341, vCoM(100)=0.9639, norm_err=1.6e-14
+[  4.59s]   [g_c=1.50 singlet_su3_traceless] d0=1.820, d50=2.383, d100=2.475, <d>_avg=2.317, b<=1(avg)=0.0976, vCoM(50)=0.9631, vCoM(100)=0.9468, norm_err=1.4e-14
+[  4.70s]   [g_c=1.50 samecol_su3_traceless] d0=1.820, d50=2.180, d100=2.285, <d>_avg=2.158, b<=1(avg)=0.1631, vCoM(50)=0.9687, vCoM(100)=0.9711, norm_err=1.3e-14
+[  4.70s] 
+(3) Single lepton doublet reference (m=0.25, N=10):
+[  4.70s]   [lepton q=q0]   v_group=0.9172, v_CoM(50)=0.9283, v_CoM(100)=0.9577
+[  4.70s]   [lepton q=3*q0] v_group=0.9658, v_CoM(50)=0.9576, v_CoM(100)=0.9588
+[  4.83s] 
+(4) Cross-check full 48,000-dim S_3 evolution vs 8,000-dim singlet at t=20, g_c=0.5: diff = 0.00e+00

@@ -1,0 +1,97 @@
+every E8 root has product 0 with each of the four null links: True
+
+== 1. Classes of counts and Mercator angle (240 roots) ==
+(E,Q)    roots  u      theta=arcsin u [rad]  theta [deg]  phi=artanh u   N=E/Q   4 alpha omega  day sums f in the class
+( 0,30)     2       1  +1.570796              +90.000    +inf        0         0      {0: 2}
+(10,20)     6     1/3  +0.339837              +19.471    +0.346574      1/2       8/9      {0: 6}
+(14,16)    60    1/15  +0.066716               +3.823    +0.066766      7/8   224/225      {-1: 30, 1: 30}
+(15,15)    52       0  +0.000000               +0.000    +0.000000        1         1      {-5: 6, -3: 20, 3: 20, 5: 6}
+(16,14)    60   -1/15  -0.066716               -3.823    -0.066766      8/7   224/225      {-2: 30, 2: 30}
+(18,12)    50    -1/5  -0.201358              -11.537    -0.202733      3/2     24/25      {-4: 15, 0: 20, 4: 15}
+(24, 6)    10    -3/5  -0.643501              -36.870    -0.693147        4     16/25      {-6: 5, 6: 5}
+sum of u over the 240 roots: -12   roots with u>0, u=0, u<0: 68 52 120
+
+== 2. Counts against the signed day sum ==
+f = -6: {(24, 6): 5}
+f = -5: {(15, 15): 6}
+f = -4: {(18, 12): 15}
+f = -3: {(15, 15): 20}
+f = -2: {(16, 14): 30}
+f = -1: {(14, 16): 30}
+f = +0: {(10, 20): 6, (18, 12): 20, (0, 30): 2}
+f = +1: {(14, 16): 30}
+f = +2: {(16, 14): 30}
+f = +3: {(15, 15): 20}
+f = +4: {(18, 12): 15}
+f = +5: {(15, 15): 6}
+f = +6: {(24, 6): 5}
+(E,Q) is a function of |f|: False ; for f != 0: True ; at f = 0 there are 3 classes
+u(-a) = u(a) for all roots: True
+omega - (f/30)^2 by (|f|,(E,Q)): {(0, (10, 20)): '2/3', (0, (18, 12)): '2/5', (0, (0, 30)): '1', (1, (14, 16)): '479/900', (2, (16, 14)): '104/225', (3, (15, 15)): '49/100', (4, (18, 12)): '86/225', (5, (15, 15)): '17/36', (6, (24, 6)): '4/25'}
+
+== 3. Frame vector v = sum f_i n_i against the root's own class ==
+frame kinds: {'space-like': 56, 'time-like': 182, 'zero': 2}
+distinct non-zero space parts s: 26   roots with s = 0: 40
+
+(E,Q)   u       #   distinct T                         distinct |s|^2          distinct speed^2 (|s|^2/(3T^2/4))
+( 0,30)     1    2   T: {-4: 1, 4: 1}   |s|^2: {'4': 2}   speed^2: {'1/3': 2}
+(10,20)   1/3    6   T: {-2: 2, 0: 2, 2: 2}   |s|^2: {'8': 2, '5': 4}   speed^2: {'None': 2, '5/3': 4}
+(14,16)  1/15   60   T: {-10: 4, -8: 2, -6: 4, -4: 7, -2: 8, 0: 10, 2: 8, 4: 7, 6: 4, 8: 2, 10: 4}   |s|^2: {'12': 6, '5': 32, '4': 8, '8': 6, '0': 8}   speed^2: {'None': 10, '1/15': 8, '5/3': 16, '1/12': 4, '2/3': 6, '5/27': 8, '0': 8}
+(15,15)     0   52   T: {-20: 1, -18: 4, -16: 2, -14: 4, -12: 3, -10: 4, -8: 2, -6: 4, -4: 1, 0: 2, 4: 1, 6: 4, 8: 2, 10: 4, 12: 3, 14: 4, 16: 2, 18: 4, 20: 1}   |s|^2: {'12': 2, '5': 32, '4': 8, '8': 2, '0': 8}   speed^2: {'None': 2, '5/147': 8, '5/27': 8, '1/12': 4, '1/48': 4, '5/243': 8, '2/3': 2, '1/15': 8, '0': 8}
+(16,14) -1/15   60   T: {-16: 1, -14: 2, -10: 4, -8: 10, -6: 4, -4: 1, -2: 4, 0: 8, 2: 4, 4: 1, 6: 4, 8: 10, 10: 4, 14: 2, 16: 1}   |s|^2: {'16': 4, '5': 28, '8': 14, '4': 2, '0': 12}   speed^2: {'None': 8, '5/3': 8, '5/147': 4, '1/6': 8, '5/27': 8, '1/3': 2, '1/24': 2, '0': 12, '1/15': 8}
+(18,12)  -1/5   50   T: {-18: 2, -16: 5, -14: 2, -10: 4, -8: 4, -6: 4, -2: 2, 0: 4, 2: 2, 6: 4, 8: 4, 10: 4, 14: 2, 16: 5, 18: 2}   |s|^2: {'5': 28, '8': 14, '0': 8}   speed^2: {'1/15': 8, '5/27': 8, '1/6': 8, '1/24': 4, '5/243': 4, '0': 6, 'None': 4, '5/147': 4, '5/3': 4}
+(24, 6)  -3/5   10   T: {-24: 2, -18: 2, -16: 1, 16: 1, 18: 2, 24: 2}   |s|^2: {'5': 4, '8': 2, '0': 4}   speed^2: {'5/243': 4, '1/24': 2, '0': 4}
+
+Is y a function of x over the 240 roots? (yes/no, largest number of y for one x)
+  u -> speed^2          : no (9)
+  speed^2 -> u          : no (5)
+  u -> |T|              : no (10)
+  |T| -> u              : no (5)
+  u -> |s|^2            : no (5)
+  |s|^2 -> u            : no (6)
+  (|T|,|s|^2) -> u      : no (4)
+  sorted frame -> u     : no (4)
+  frame (ordered) -> u  : no (2)
+  |f| -> u              : no (3)
+  u -> |f|              : no (2)
+  space part s -> u     : no (5)
+
+Identities tried on roots with T != 0 and |u| < 1 (count holding exactly / tried):
+  speed^2 = u^2                                   : 8 / 212
+  speed^2 = 1 - u^2 (= 4 alpha omega)             : 0 / 212
+  speed^2 = N = E/Q                               : 0 / 212
+  speed^2 = N^2                                   : 0 / 212
+  speed^2 = omega = Q/30                          : 0 / 212
+  speed^2 = alpha = E/30                          : 0 / 212
+  T/4 = f (own time a day = the root's day sum)   : 54 / 212
+  T/120 = u (frame's mean level rate = u)         : 12 / 212
+  |T|/120 = |u|                                   : 24 / 212
+
+Direction of the space part against theta: for each class, the set of cos(angle(s, t_1)) (first link, the level's)
+( 0,30) theta =  +90.00 deg: 2 with s != 0; cos values: {-0.5774: 1, 0.5774: 1}
+(10,20) theta =  +19.47 deg: 6 with s != 0; cos values: {-0.2582: 2, 0.0: 2, 0.2582: 2}
+(14,16) theta =   +3.82 deg: 52 with s != 0; cos values: {-0.8165: 1, -0.7746: 8, -0.5774: 4, -0.3333: 3, -0.2582: 8, 0.0: 4, 0.2582: 8, 0.3333: 3, 0.5774: 4, 0.7746: 8, 0.8165: 1}
+(15,15) theta =   +0.00 deg: 44 with s != 0; cos values: {-1.0: 1, -0.8165: 1, -0.7746: 8, -0.5774: 4, -0.2582: 8, 0.2582: 8, 0.5774: 4, 0.7746: 8, 0.8165: 1, 1.0: 1}
+(16,14) theta =   -3.82 deg: 48 with s != 0; cos values: {-0.8165: 3, -0.7746: 6, -0.5774: 3, -0.2582: 8, 0.0: 8, 0.2582: 8, 0.5774: 3, 0.7746: 6, 0.8165: 3}
+(18,12) theta =  -11.54 deg: 42 with s != 0; cos values: {-0.8165: 4, -0.7746: 8, -0.2582: 6, 0.0: 6, 0.2582: 6, 0.7746: 8, 0.8165: 4}
+(24, 6) theta =  -36.87 deg: 6 with s != 0; cos values: {-0.8165: 1, -0.7746: 2, 0.7746: 2, 0.8165: 1}
+s(-a) = -s(a) and T(-a) = -T(a) for all roots: True
+
+Pearson correlations (digits; a guide, not a result):
+  u vs cos(s, t_1)      : -0.0000
+  u vs cos(s, t_2)      : -0.0000
+  u vs cos(s, t_3)      : +0.0000
+  u vs cos(s, t_4)      : -0.0000
+  u vs cos(s, x)        : +0.0000
+  u vs cos(s, y)        : +0.0000
+  u vs cos(s, z)        : +0.0000
+  u vs |cos(s, t_1)|    : -0.1464
+  u vs speed            : +0.2939
+  |u| vs speed          : -0.0003
+  u vs |T|              : -0.3951
+  u vs |f|              : -0.5342
+
+== 4. The four copies' own counts: u_i = u(C4^i a) ==
+roots whose four copies have one u: 52 of 240;  distinct (u_0..u_3) tuples: 47
+u_i as a function of |f_i| over all 960 (root, copy) pairs: {0: ['-1/5', '1', '1/3'], 1: ['1/15'], 2: ['-1/15'], 3: ['0'], 4: ['-1/5'], 5: ['0'], 6: ['-3/5']}
+roots where sum_i u_i t_i is parallel to (or zero with) the frame's space part s: 72 of 240

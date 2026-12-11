@@ -1,0 +1,264 @@
+{
+ "E_a=M_aS_a err": 0.0,
+ "L_w^3=-1 err": 0.0,
+ "R_w^3=-1 err": 0.0,
+ "P^3=1 err": 0.0,
+ "P order (smallest m)": 3,
+ "P links permutation": [
+  [
+   1,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0
+  ]
+ ],
+ "P M_a P^-1 = M_{a+1}": 0.0,
+ "P S_a P^-1 = S_{a+1}": 0.0,
+ "P E_a P^-1 = E_{a+1}": 0.0,
+ "W E_a W^dag = M_a": 0.0,
+ "P W_a P^-1 = W_{a+1}": 0.0,
+ "Q^3-1": 0.0,
+ "Q entries moduli": [
+  0.5
+ ],
+ "Q entry values x2": [
+  "(-1+0j)",
+  "-1j",
+  "1j",
+  "(1+0j)"
+ ],
+ "Q eig/(2pi)": [
+  -0.0,
+  -0.3333,
+  0.3333,
+  -0.0
+ ],
+ "table_Q_on_M_S_E (Q X Q^dag)": {
+  "Mx": [
+   "Sz",
+   "(1+0j)"
+  ],
+  "My": [
+   "My*Sy",
+   "(1+0j)"
+  ],
+  "Mz": [
+   "My*Sx",
+   "(1+0j)"
+  ],
+  "Sx": [
+   "Mz*Sz",
+   "(1+0j)"
+  ],
+  "Sy": [
+   "My",
+   "(1+0j)"
+  ],
+  "Sz": [
+   "Mx*Sz",
+   "(1+0j)"
+  ],
+  "Mx*Sx": [
+   "Mz",
+   "(1+0j)"
+  ],
+  "My*Sy": [
+   "Sy",
+   "(1+0j)"
+  ],
+  "Mz*Sz": [
+   "Mz*Sy",
+   "(1+0j)"
+  ]
+ },
+ "table_P_on_M_S_E (P X P^dag)": {
+  "Mx": [
+   "My",
+   "(1+0j)"
+  ],
+  "My": [
+   "Mz",
+   "(1+0j)"
+  ],
+  "Mz": [
+   "Mx",
+   "(1+0j)"
+  ],
+  "Sx": [
+   "Sy",
+   "(1+0j)"
+  ],
+  "Sy": [
+   "Sz",
+   "(1+0j)"
+  ],
+  "Sz": [
+   "Sx",
+   "(1+0j)"
+  ],
+  "Mx*Sx": [
+   "My*Sy",
+   "(1+0j)"
+  ],
+  "My*Sy": [
+   "Mz*Sz",
+   "(1+0j)"
+  ],
+  "Mz*Sz": [
+   "Mx*Sx",
+   "(1+0j)"
+  ]
+ },
+ "table_W_on_M_S_E": {
+  "Mx": [
+   "Mx*Sx",
+   "(1+0j)"
+  ],
+  "My": [
+   "My*Sx",
+   "(1+0j)"
+  ],
+  "Mz": [
+   "Mz",
+   "(1+0j)"
+  ],
+  "Sx": [
+   "Sx",
+   "(1+0j)"
+  ],
+  "Sy": [
+   "Mz*Sy",
+   "(1+0j)"
+  ],
+  "Sz": [
+   "Mz*Sz",
+   "(1+0j)"
+  ],
+  "Mx*Sx": [
+   "Mx",
+   "(1+0j)"
+  ],
+  "My*Sy": [
+   "Mx*Sz",
+   "(1+0j)"
+  ],
+  "Mz*Sz": [
+   "Sz",
+   "(1+0j)"
+  ]
+ },
+ "cycles_P": [
+  [
+   "Sx",
+   "Sy",
+   "Sz"
+  ],
+  [
+   "Mx",
+   "My",
+   "Mz"
+  ],
+  [
+   "Mx*Sx",
+   "My*Sy",
+   "Mz*Sz"
+  ],
+  [
+   "Mx*Sy",
+   "My*Sz",
+   "Mz*Sx"
+  ],
+  [
+   "Mx*Sz",
+   "My*Sx",
+   "Mz*Sy"
+  ]
+ ],
+ "cycles_Q": [
+  [
+   "Sx",
+   "Mz*Sz",
+   "Mz*Sy"
+  ],
+  [
+   "Sy",
+   "My",
+   "My*Sy"
+  ],
+  [
+   "Sz",
+   "Mx*Sz",
+   "Mx"
+  ],
+  [
+   "Mx*Sx",
+   "Mz",
+   "My*Sx"
+  ],
+  [
+   "Mx*Sy",
+   "My*Sz",
+   "Mz*Sx"
+  ]
+ ],
+ "cycle type P": [
+  3,
+  3,
+  3,
+  3,
+  3
+ ],
+ "cycle type Q": [
+  3,
+  3,
+  3,
+  3,
+  3
+ ],
+ "B: M_x->X1, M_z->Z1, S_x->X2, S_z->Z2 err": 2.220446049250313e-16,
+ "B: M_y->Y1, S_y->Y2 err (hand check)": 1.9999999999999998,
+ "M_y=+Y1?": true,
+ "S_y=+Y2?": false,
+ "|Clifford mod phase|": 11520,
+ "|G in Clifford commuting with M_x|": 384,
+ "|h in Clifford commuting with E_x|": 384,
+ "|Clifford W with W E_x W^dag=M_x (mod phase)|": 384,
+ "W (controlled-gate, run 1654 shift 2) in Clifford": true,
+ "distinct Q = W^dag P^-1 W over Clifford W": 128,
+ "nnz histogram of those Q": {
+  "16": 128
+ },
+ "number real Q": 0,
+ "number complex-Hadamard Q (all |entries| = 1/2)": 128,
+ "number monomial Q": 0,
+ "distinct Pauli-permutation tables of Q (mod signs)": 16,
+ "random continuous gauge: max defect of W E W^dag=M and of A_f=prod W_a D_a W_a^dag": 2.2206696110512237e-15,
+ "random gauge Q: |Q^3-1|": 2.998116114569966e-15,
+ "random gauge Q: nnz range": [
+  16,
+  16
+ ],
+ "random gauge Q: distance between two random Q (fro)": 2.298205712968759,
+ "dimension of the continuous family of Q (rank of the gauge map at W)": 6,
+ "gauge parameters": 16,
+ "dim conj orbit of P^-1 in U(4)": 10,
+ "identical thirds A_f = P^2 W (D Q)(D Q) D W^dag, random gauge, max err": 2.1276056357529605e-15
+}

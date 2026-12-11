@@ -1,0 +1,78 @@
+[   0.1s] threes(-1) D e=+1 V0: [(((3,), 3, 'stopped', 0), 8960)] order-dep 0
+[   0.2s] threes(-1) D e=+1 V1: [(((3,), 3, 'stopped', 0), 8960)] order-dep 0
+[   0.5s] threes(-1) D e=+1 V2: [(((3,), 0, 'stopped', 1), 8960)] order-dep 0
+[  66.4s] threes(-1) D e=+1 V3: [(((2, 1), 3, 'meeting', 120), 53760)] order-dep 8960
+[  66.5s] threes(-1) D e=+1 V4: [(((3,), 3, 'stopped', 0), 8960)] order-dep 0
+[  66.6s] threes(-1) D e=-1 V0: [(((3,), 3, 'stopped', 0), 8960)] order-dep 0
+[  66.6s] threes(-1) D e=-1 V1: [(((3,), 3, 'stopped', 0), 8960)] order-dep 0
+[  66.9s] threes(-1) D e=-1 V2: [(((3,), 0, 'stopped', 1), 8960)] order-dep 0
+[ 132.7s] threes(-1) D e=-1 V3: [(((2, 1), 3, 'meeting', 120), 53760)] order-dep 8960
+[ 132.9s] threes(-1) D e=-1 V4: [(((3,), 3, 'stopped', 0), 8960)] order-dep 0
+[ 132.9s] threes(-1) F e=+1 V0: [(((3,), 3, 'stopped', 0), 8960)] order-dep 0
+[ 133.0s] threes(-1) F e=+1 V1: [(((3,), 3, 'stopped', 0), 8960)] order-dep 0
+[ 133.3s] threes(-1) F e=+1 V2: [(((3,), 0, 'stopped', 1), 8960)] order-dep 0
+[ 135.2s] threes(-1) F e=+1 V3: [(((2, 1), 1, 'stopped', 2), 53760)] order-dep 8960
+[ 135.3s] threes(-1) F e=+1 V4: [(((3,), 3, 'stopped', 0), 8960)] order-dep 0
+[ 135.3s] threes(-1) F e=-1 V0: [(((3,), 3, 'stopped', 0), 8960)] order-dep 0
+[ 135.4s] threes(-1) F e=-1 V1: [(((3,), 3, 'stopped', 0), 8960)] order-dep 0
+[ 135.7s] threes(-1) F e=-1 V2: [(((3,), 0, 'stopped', 1), 8960)] order-dep 0
+[ 137.5s] threes(-1) F e=-1 V3: [(((2, 1), 1, 'stopped', 2), 53760)] order-dep 8960
+[ 137.6s] threes(-1) F e=-1 V4: [(((3,), 3, 'stopped', 0), 8960)] order-dep 0
+[ 137.6s] V3 one tick: {'(0, 1, 2)': {'new_roots_in_terms_of_c_images': ['d', 'b', 'a'], 'hops': [-2, -2, 0]}, '(0, 2, 1)': {'new_roots_in_terms_of_c_images': ['a', 'd', 'b'], 'hops': [-2, -2, 0]}, '(1, 0, 2)': {'new_roots_in_terms_of_c_images': ['b', 'a', 'd'], 'hops': [-2, 0, -2]}, '(1, 2, 0)': {'new_roots_in_terms_of_c_images': ['a', 'd', 'b'], 'hops': [-2, -2, 0]}, '(2, 0, 1)': {'new_roots_in_terms_of_c_images': ['b', 'a', 'd'], 'hops': [-2, 0, -2]}, '(2, 1, 0)': {'new_roots_in_terms_of_c_images': ['d', 'b', 'a'], 'hops': [-2, -2, 0]}}
+[ 137.6s] random 3s D V0: [(((3,), 3, 'stopped'), 1500)] held>=3: 0
+[ 137.7s] random 3s D V1: [(((3,), 3, 'stopped'), 1365), (((2, 1), 3, 'stopped'), 119), (((1, 1, 1), 3, 'stopped'), 16)] held>=3: 0
+[ 138.0s] random 3s D V2: [(((1, 1, 1), 3, 'stopped'), 500), (((2, 1), 3, 'stopped'), 305), (((2, 1), 3, 'meeting'), 292), (((3,), 3, 'stopped'), 195), (((2, 1), 0, 'stopped'), 145)] held>=3: 0
+[ 138.9s] random 3s D V3: [(((2, 1), 3, 'meeting'), 646), (((1, 1, 1), 3, 'stopped'), 621), (((3,), 3, 'stopped'), 195), (((2, 1), 3, 'stopped'), 38)] held>=3: 0
+[ 139.2s] random 3s D V4: [(((3,), 3, 'stopped'), 894), (((1, 1, 1), 3, 'stopped'), 314), (((2, 1), 3, 'meeting'), 292)] held>=3: 0
+[ 139.2s] random 3s F V0: [(((3,), 3, 'stopped'), 1500)] held>=3: 0
+[ 139.3s] random 3s F V1: [(((3,), 3, 'stopped'), 1365), (((2, 1), 3, 'stopped'), 119), (((1, 1, 1), 3, 'stopped'), 16)] held>=3: 0
+[ 139.3s] random 3s F V2: [(((1, 1, 1), 3, 'stopped'), 500), (((2, 1), 3, 'stopped'), 305), (((2, 1), 1, 'stopped'), 292), (((3,), 3, 'stopped'), 195), (((2, 1), 0, 'stopped'), 145)] held>=3: 0
+[ 139.3s] random 3s F V3: [(((2, 1), 1, 'stopped'), 646), (((1, 1, 1), 3, 'stopped'), 574), (((3,), 3, 'stopped'), 195), (((1, 1, 1), 2, 'stopped'), 46), (((2, 1), 3, 'stopped'), 38)] held>=3: 0
+[ 139.4s] random 3s F V4: [(((3,), 3, 'stopped'), 894), (((1, 1, 1), 3, 'stopped'), 314), (((2, 1), 1, 'stopped'), 292)] held>=3: 0
+[ 139.4s] random 4s D V0: [(((4,), 4, 'stopped'), 1000)] held>=3: 0
+[ 139.4s] random 4s D V1: [(((4,), 4, 'stopped'), 962), (((2, 2), 4, 'meeting'), 21), (((2, 1, 1), 4, 'stopped'), 8), (((3, 1), 4, 'stopped'), 7), (((1, 1, 1, 1), 4, 'stopped'), 2)] held>=3: 0
+[ 139.7s] random 4s D V2: [(((2, 1, 1), 4, 'stopped'), 237), (((1, 1, 1, 1), 4, 'stopped'), 171), (((2, 2), 4, 'meeting'), 98), (((1, 1, 1, 1), 1, 'stopped'), 92), (((2, 2), 1, 'stopped'), 72)] held>=3: 19
+[ 140.5s] random 4s D V3: [(((2, 2), 4, 'meeting'), 336), (((2, 1, 1), 4, 'stopped'), 225), (((1, 1, 1, 1), 4, 'stopped'), 196), (((2, 1, 1), 4, 'meeting'), 128), (((2, 2), 4, 'stopped'), 64)] held>=3: 27
+[ 140.7s] random 4s D V4: [(((4,), 4, 'stopped'), 815), (((2, 2), 4, 'meeting'), 65), (((2, 1, 1), 4, 'stopped'), 46), (((2, 1, 1), 4, 'meeting'), 38), (((4,), 4, 'meeting'), 19)] held>=3: 19
+[ 140.7s] random 4s F V0: [(((4,), 4, 'stopped'), 1000)] held>=3: 0
+[ 140.7s] random 4s F V1: [(((4,), 4, 'stopped'), 962), (((2, 2), 2, 'stopped'), 21), (((2, 1, 1), 3, 'stopped'), 8), (((3, 1), 4, 'stopped'), 7), (((1, 1, 1, 1), 4, 'stopped'), 2)] held>=3: 0
+[ 140.8s] random 4s F V2: [(((2, 1, 1), 4, 'stopped'), 228), (((1, 1, 1, 1), 4, 'stopped'), 109), (((2, 2), 2, 'stopped'), 98), (((1, 1, 1, 1), 1, 'stopped'), 94), (((2, 1, 1), 1, 'stopped'), 81)] held>=3: 0
+[ 140.8s] random 4s F V3: [(((2, 2), 2, 'stopped'), 297), (((2, 1, 1), 4, 'stopped'), 217), (((1, 1, 1, 1), 4, 'stopped'), 135), (((2, 1, 1), 2, 'stopped'), 127), (((2, 2), 4, 'stopped'), 63)] held>=3: 0
+[ 140.8s] random 4s F V4: [(((4,), 4, 'stopped'), 815), (((2, 2), 2, 'stopped'), 65), (((2, 1, 1), 4, 'stopped'), 46), (((2, 1, 1), 2, 'stopped'), 38), (((4,), 0, 'stopped'), 19)] held>=3: 0
+[ 141.0s] pair meets resting, V0: (-2, 1): [((('ppd',), 3, 'stopped'), 80)]; (-1, -1): [((('ppd',), 3, 'stopped'), 40)]; (-1, 0): [((('ppd',), 3, 'stopped'), 2160)]; (-1, 1): [((('ppd',), 3, 'stopped'), 2160)]; (-1, 2): [((('ppd',), 3, 'stopped'), 80)]; (0, 0): [((('ppd',), 3, 'stopped'), 2880)]; (0, 1): [((('ppd',), 3, 'stopped'), 2160)]; (1, 1): [((('ppd',), 3, 'stopped'), 40)]
+[ 141.2s] pair meets resting, V1: (-2, 1): [((('d', 'p', 'p'), 3, 'stopped'), 80)]; (-1, -1): [((('ppd',), 3, 'stopped'), 40)]; (-1, 0): [((('p', 'pd'), 3, 'stopped'), 2160)]; (-1, 1): [((('ppd',), 3, 'stopped'), 2160)]; (-1, 2): [((('ppd',), 3, 'stopped'), 80)]; (0, 0): [((('ppd',), 3, 'stopped'), 2880)]; (0, 1): [((('ppd',), 3, 'stopped'), 2160)]; (1, 1): [((('ppd',), 3, 'stopped'), 40)]
+[ 142.8s] pair meets resting, V2: (-2, 1): [((('d', 'p', 'p'), 2, 'stopped'), 80)]; (-1, -1): [((('ppd',), 0, 'stopped'), 40)]; (-1, 0): [((('p', 'pd'), 3, 'stopped'), 2160)]; (-1, 1): [((('d', 'pp'), 0, 'stopped'), 2160)]; (-1, 2): [((('p', 'pd'), 2, 'stopped'), 80)]; (0, 0): [((('d', 'pp'), 3, 'meeting'), 2880)]; (0, 1): [((('d', 'p', 'p'), 3, 'stopped'), 2160)]; (1, 1): [((('d', 'pp'), 0, 'stopped'), 40)]
+[ 146.0s] pair meets resting, V3: (-2, 1): [((('d', 'p', 'p'), 3, 'stopped'), 40), ((('d', 'pp'), 3, 'meeting'), 40)]; (-1, -1): [((('d', 'pp'), 3, 'meeting'), 40)]; (-1, 0): [((('d', 'pp'), 3, 'meeting'), 1080), ((('d', 'p', 'p'), 3, 'stopped'), 1080)]; (-1, 1): [((('d', 'pp'), 3, 'meeting'), 2160)]; (-1, 2): [((('d', 'pp'), 3, 'meeting'), 40), ((('d', 'p', 'p'), 3, 'stopped'), 40)]; (0, 0): [((('d', 'pp'), 3, 'meeting'), 2880)]; (0, 1): [((('d', 'p', 'p'), 3, 'stopped'), 1080), ((('d', 'pp'), 3, 'meeting'), 1080)]; (1, 1): [((('d', 'pp'), 3, 'meeting'), 40)]
+[ 147.4s] pair meets resting, V4: (-2, 1): [((('ppd',), 3, 'stopped'), 80)]; (-1, -1): [((('ppd',), 3, 'stopped'), 40)]; (-1, 0): [((('ppd',), 3, 'stopped'), 2160)]; (-1, 1): [((('ppd',), 3, 'stopped'), 2160)]; (-1, 2): [((('ppd',), 3, 'stopped'), 80)]; (0, 0): [((('d', 'pp'), 3, 'meeting'), 2880)]; (0, 1): [((('ppd',), 3, 'stopped'), 2160)]; (1, 1): [((('ppd',), 3, 'stopped'), 40)]
+[ 150.1s] pair beside pair D e=+1: [((((2, 2), 4, 'meeting'), 'offset kept', 120), 1200)]
+[ 152.9s] pair beside pair D e=-1: [((((2, 2), 4, 'meeting'), 'offset kept', 120), 1200)]
+[ 153.0s] pair beside pair F e=+1: [((((2, 2), 0, 'stopped'), 'offset changed', 2), 420), ((((2, 2), 0, 'stopped'), 'offset changed', 3), 256), ((((2, 2), 0, 'stopped'), 'offset changed', 5), 155), ((((2, 2), 0, 'stopped'), 'offset changed', 4), 154)]
+[ 153.0s] pair beside pair F e=-1: [((((2, 2), 0, 'stopped'), 'offset changed', 2), 1054), ((((2, 2), 0, 'stopped'), 'offset changed', 3), 108), ((((2, 2), 0, 'stopped'), 'offset kept', 2), 38)]
+[ 153.1s] two pairs on one pixel D V0: {((4,), 4, 'stopped'): 400} | orthogonal: {((4,), 4, 'stopped'): 47}
+[ 153.1s] two pairs on one pixel D V1: {((4,), 4, 'stopped'): 319, ((2, 2), 4, 'meeting'): 54, ((2, 1, 1), 4, 'stopped'): 21, ((1, 1, 1, 1), 4, 'stopped'): 6} | orthogonal: {((4,), 4, 'stopped'): 51}
+[ 153.4s] two pairs on one pixel D V2: {((2, 2), 1, 'stopped'): 58, ((1, 1, 1, 1), 4, 'stopped'): 54, ((1, 1, 1, 1), 1, 'stopped'): 53, ((1, 1, 1, 1), 0, 'stopped'): 46} | orthogonal: {((4,), 4, 'meeting'): 44}
+[ 154.0s] two pairs on one pixel D V3: {((2, 2), 4, 'meeting'): 248, ((1, 1, 1, 1), 4, 'stopped'): 97, ((4,), 4, 'meeting'): 55} | orthogonal: {((4,), 4, 'meeting'): 44}
+[ 154.2s] two pairs on one pixel D V4: {((4,), 4, 'stopped'): 372, ((4,), 4, 'meeting'): 28} | orthogonal: {((4,), 4, 'meeting'): 28}
+[ 154.2s] order independence D V0 plus1=one: 30 of 300 depend on the order
+[ 154.2s] order independence D V0 plus1=own: 0 of 300 depend on the order
+[ 154.3s] order independence D V1 plus1=one: 40 of 300 depend on the order
+[ 154.3s] order independence D V1 plus1=own: 0 of 300 depend on the order
+[ 154.4s] order independence D V2 plus1=one: 206 of 300 depend on the order
+[ 154.5s] order independence D V2 plus1=own: 0 of 300 depend on the order
+[ 154.6s] order independence D V3 plus1=one: 229 of 300 depend on the order
+[ 154.7s] order independence D V3 plus1=own: 140 of 300 depend on the order
+[ 154.9s] order independence D V4 plus1=one: 59 of 300 depend on the order
+[ 155.0s] order independence D V4 plus1=own: 0 of 300 depend on the order
+[ 155.0s] order independence F V0 plus1=one: 28 of 300 depend on the order
+[ 155.0s] order independence F V0 plus1=own: 0 of 300 depend on the order
+[ 155.1s] order independence F V1 plus1=one: 48 of 300 depend on the order
+[ 155.2s] order independence F V1 plus1=own: 0 of 300 depend on the order
+[ 155.2s] order independence F V2 plus1=one: 221 of 300 depend on the order
+[ 155.3s] order independence F V2 plus1=own: 0 of 300 depend on the order
+[ 155.4s] order independence F V3 plus1=one: 231 of 300 depend on the order
+[ 155.5s] order independence F V3 plus1=own: 173 of 300 depend on the order
+[ 155.6s] order independence F V4 plus1=one: 91 of 300 depend on the order
+[ 155.7s] order independence F V4 plus1=own: 0 of 300 depend on the order
+[ 158.3s] bijection? plus1=one: states 144120, images 137400, pasts {2: 123960, 3: 13440}, no past {((0, 0, 0, 0), 1): 6720}, two pasts {((2, 0, 0, 0), 2): 240, ((1, 0, 0, 0), 2): 240, ((0, 0, 0, 0), 2): 240, ((2, 0, 0, 0), 1): 13440, ((1, 0, 0, 0), 1): 13440, ((2, 0, 0, 0), 0): 30240, ((1, 0, 0, 0), 0): 30240, ((0, 0, 0, 0), 0): 15120, ((2, 0, 0, 0), -1): 13440, ((1, 0, 0, 0), -1): 13440, ((0, 0, 0, 0), -1): 6720, ((2, 0, 0, 0), -2): 240, ((1, 0, 0, 0), -2): 240, ((0, 0, 0, 0), -2): 120}
+[ 160.9s] bijection? plus1=own: states 144120, images 144120, pasts {2: 115200, 1: 28920}, no past {}, two pasts {((2, 0, 0, 0), 2): 240, ((1, 0, 0, 0), 2): 240, ((2, 0, 0, 0), 1): 13440, ((1, 0, 0, 0), 1): 13440, ((2, 0, 0, 0), 0): 30240, ((1, 0, 0, 0), 0): 30240, ((2, 0, 0, 0), -1): 13440, ((1, 0, 0, 0), -1): 13440, ((2, 0, 0, 0), -2): 240, ((1, 0, 0, 0), -2): 240}
+[ 160.9s] sets done

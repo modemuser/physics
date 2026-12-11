@@ -1,0 +1,30 @@
+== spherical limit against run 2206 (Pb-208, Sm-154)
+   Z=82 N=126 n: basis 961; max |level diff| 4.44e-16; dE ours -0.009829 run2206 -0.009829
+   Z=82 N=126 p: basis 934; max |level diff| 5.00e-16; dE ours -0.010224 run2206 -0.010224
+   Z=62 N=92 n: basis 961; max |level diff| 4.44e-16; dE ours +0.013596 run2206 +0.013596
+   Z=62 N=92 p: basis 946; max |level diff| 6.11e-16; dE ours +0.009886 run2206 +0.009886
+   run 2206 shells.npz: Pb-208 dE_n -0.009829 dE_p -0.010224; Sm-154 +0.013596 +0.009886
+
+== symmetry limits at b2 = 0.3, b4 = 0.05, Sm-154 neutrons: all levels below +0.06 (bound and discretised continuum)
+   Delta = 0 (spin symmetry): 6836 levels; with a partner at another Omega (same parity) within 1e-9: 6586; within 1e-6: 6653; median partner gap 1.04e-17
+   Sigma = 0 (pseudospin symmetry): 6611 levels; with a partner at another Omega (same parity) within 1e-9: 5702; within 1e-6: 6485; median partner gap 4.58e-17
+   Sigma = 0, the sign S_kappa S_kappa' removed (control: should break): 6611 levels; with a partner at another Omega (same parity) within 1e-9: 5702; within 1e-6: 6485; median partner gap 4.58e-17
+
+== convergence at b2 = 0.4, b4 = 0.08: dE (walk units) of U-238 by cut and lambda_max
+   cut 0.06, lambda_max 16: dE = +0.008666   (0.7s, basis n 795)
+   cut 0.10, lambda_max 12: dE = +0.009027   (0.8s, basis n 932)
+   cut 0.10, lambda_max 16: dE = +0.009032   (0.9s, basis n 932)
+   cut 0.16, lambda_max 16: dE = +0.009226   (1.2s, basis n 1123)
+   cut 0.10, lambda_max 20: dE = +0.009032   (0.9s, basis n 932)
+
+== liquid drop factors: second order would give Bs = 1 + (2/5) a^2, Bc = 1 - (1/5) a^2, a^2 = 5 b2^2/(4 pi)
+   b2 +0.00 b4 +0.00: Bs 1.000000 (2nd order 1.000000), Bc 1.000000 (2nd order 1.000000)
+   b2 +0.05 b4 +0.00: Bs 1.000396 (2nd order 1.000398), Bc 0.999800 (2nd order 0.999801)
+   b2 +0.10 b4 +0.00: Bs 1.001576 (2nd order 1.001592), Bc 0.999198 (2nd order 0.999204)
+   b2 +0.30 b4 +0.00: Bs 1.013619 (2nd order 1.014324), Bc 0.992849 (2nd order 0.992838)
+   b2 +0.30 b4 +0.10: Bs 1.019687 (2nd order 1.014324), Bc 0.990987 (2nd order 0.992838)
+   b2 -0.30 b4 +0.00: Bs 1.014089 (2nd order 1.014324), Bc 0.993344 (2nd order 0.992838)
+   b2 +0.50 b4 +0.00: Bs 1.035415 (2nd order 1.039789), Bc 0.980936 (2nd order 0.980106)
+   Bc convergence at b2 0.5: L<=20 0.9809332, L<=40 0.9809361, L<=60 0.9809365
+
+(17s)

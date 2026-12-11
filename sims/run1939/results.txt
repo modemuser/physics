@@ -1,0 +1,45 @@
+== 1. candidates, series in u (u = omega - alpha)
+(a) alpha per tick   1/2 - u/2
+(a') 2alpha (a vs far 1/2)   1 - u
+(b) alpha/omega = N   1 - 2*u + 2*u**2 + O(u**3)
+(d) k^2 = (1-u)/(1+u)   1 - 2*u + 2*u**2 + O(u**3)
+(e1) sqrt(N)   1 - u + u**2/2 + O(u**3)
+(e2) sqrt(4 al om)=cos th   1 - u**2/2 + O(u**3)
+(e3) 1-u^2 = N psi^2   1 - u**2
+omega per tick vs far (psi)   u + 1
+identities: alpha - N*omega = 0 ; 2alpha - N*psi = 0 ; N psi^2 - 4 al om = 0 ; N psi - (1-u) = 0
+N/psi^2 = (1 - u)/(u + 1)**3  series 1 - 4*u + 9*u**2 + O(u**3) ; alpha/(4 omega^3) - N/psi^2 = 0
+
+== 2. PPN reading: clock ~ 1 - c u, ruler psi^2 ~ 1 + 2u, gamma = 2/c; light speed rate/psi^2
+clock 2alpha: c = 1, gamma = 2/c = 2; light speed clock/psi^2 ~ 1 - 3*u
+clock N: c = 2, gamma = 2/c = 1; light speed clock/psi^2 ~ 1 - 4*u
+clock sqrt N: c = 1, gamma = 2/c = 2; light speed clock/psi^2 ~ 1 - 3*u
+clock psi (bit rate): c = -1, gamma = 2/c = -2; light speed clock/psi^2 ~ 1 - u
+clock 1: c = 0, gamma = 2/c = inf; light speed clock/psi^2 ~ 1 - 2*u
+light as a bit-driven chi on L=psi^2 places: time per link L/psi = u + 1 -> C = 1/psi ~ 1 - u
+light by CRY-662: L places x (omega/alpha) per place = -(u + 1)**3/(u - 1) = 4 omega^3/alpha; C = (1 - u)/(u + 1)**3
+
+== 3S. static places, dots (exact counts, Sturmian pattern, window T ticks)
+omega=2/3 alpha=1/3: bit-dot rate A/F = 4/3 (psi=2om=4/3), rest-dot rate A/F = 2/3 (2al=2/3), rest-dot/bit-dot at A = 0.5000 (N=0.5000), mean rest run between bit dots = 0.5000
+omega=3/5 alpha=2/5: bit-dot rate A/F = 6/5 (psi=2om=6/5), rest-dot rate A/F = 4/5 (2al=4/5), rest-dot/bit-dot at A = 0.6667 (N=0.6667), mean rest run between bit dots = 0.6667
+omega=4/5 alpha=1/5: bit-dot rate A/F = 8/5 (psi=2om=8/5), rest-dot rate A/F = 2/5 (2al=2/5), rest-dot/bit-dot at A = 0.2500 (N=0.2500), mean rest run between bit dots = 0.2500
+omega=1/3 alpha=2/3: bit-dot rate A/F = 2/3 (psi=2om=2/3), rest-dot rate A/F = 4/3 (2al=4/3), rest-dot/bit-dot at A = 2.0000 (N=2.0000), mean rest run between bit dots = 2.0000
+omega=1/2 alpha=1/2: bit-dot rate A/F = 1 (psi=2om=1), rest-dot rate A/F = 1 (2al=1), rest-dot/bit-dot at A = 1.0000 (N=1.0000), mean rest run between bit dots = 1.0000
+
+== 3D. drift reading: tick = step +1 (share omega) or -1 (share alpha); far F at rest; F pulses every tick, reflect at A; echo rate at F
+omega=2/3: echo rate per tick = 0.4997, N = alpha/omega = 0.5000, 1/N = 2.0000
+omega=3/5: echo rate per tick = 0.6662, N = alpha/omega = 0.6667, 1/N = 1.5000
+omega=4/5: echo rate per tick = 0.2500, N = alpha/omega = 0.2500, 1/N = 4.0000
+omega=1/3: echo rate per tick = 1.0000, N = alpha/omega = 2.0000, 1/N = 0.5000
+omega=1/2: echo rate per tick = 0.9993, N = alpha/omega = 1.0000, 1/N = 1.0000
+
+== 4. classes of counts (E, Q out of 30): alpha, omega, alpha/omega, omega/alpha, 4 omega^3/alpha, 2 alpha, 2 omega
+W (0,30): alpha=0 omega=1 N=a/w=0 w/a=inf 4w^3/a=inf 2a=0 2w=2
+gluons: alpha=1/3 omega=2/3 N=a/w=1/2 w/a=2 4w^3/a=32/9 2a=2/3 2w=4/3
+singlets: alpha=3/5 omega=2/5 N=a/w=3/2 w/a=2/3 4w^3/a=32/75 2a=6/5 2w=4/5
+d^c: alpha=8/15 omega=7/15 N=a/w=8/7 w/a=7/8 4w^3/a=343/450 2a=16/15 2w=14/15
+L: alpha=1/2 omega=1/2 N=a/w=1 w/a=1 4w^3/a=1 2a=1 2w=1
+u^c: alpha=3/5 omega=2/5 N=a/w=3/2 w/a=2/3 4w^3/a=32/75 2a=6/5 2w=4/5
+X: alpha=1/2 omega=1/2 N=a/w=1 w/a=1 4w^3/a=1 2a=1 2w=1
+e^c: alpha=4/5 omega=1/5 N=a/w=4 w/a=1/4 4w^3/a=1/25 2a=8/5 2w=2/5
+quark doublets (14,16): alpha=7/15 omega=8/15 N=a/w=7/8 w/a=8/7 4w^3/a=2048/1575 2a=14/15 2w=16/15

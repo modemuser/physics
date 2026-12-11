@@ -1,0 +1,414 @@
+{
+ "walk_flip": {
+  "motion": "walk",
+  "conv": "flip",
+  "stamp": false,
+  "steps": 2000,
+  "L": 21,
+  "walkers": 37038,
+  "seconds": 22.036185832694173,
+  "P_kin_start": [
+   11098,
+   31,
+   -23
+  ],
+  "P_kin_after_1": [
+   -119.0,
+   37.0,
+   16.0
+  ],
+  "P_kin_end": [
+   38.0,
+   -108.0,
+   8.0
+  ],
+  "walkers_constant": true,
+  "conversions": 8688,
+  "hop_kin_abs_sum": [
+   266676.0,
+   243813.0,
+   250569.0
+  ],
+  "hop_lab_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "conv_kin_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "conv_lab_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "collide_kin_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "collide_lab_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pairs_kin_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pairs_lab_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pairs_walkers_untouched_every_step": true,
+  "splits": 59761946,
+  "merges": 59126347,
+  "kin_plus_matter_drift": [
+   514,
+   376,
+   352
+  ],
+  "lab_plus_matter_drift": [
+   0,
+   0,
+   0
+  ],
+  "P_lab_start": [
+   11043,
+   124,
+   -17
+  ],
+  "P_lab_end": [
+   11043,
+   124,
+   -17
+  ],
+  "P_mat_end": [
+   0,
+   0,
+   0
+  ],
+  "P_lab_mat_end": [
+   0,
+   0,
+   0
+  ],
+  "P_kin_x_lag1_corr": -0.013009503772767179,
+  "P_kin_x_sd": 112.98124028778761,
+  "P_kin_x_sd_expected_iid": 111.11255554616679,
+  "hop_momentum_to_lattice_per_step_rms": 272.81726967205657
+ },
+ "walk_stamp": {
+  "motion": "walk",
+  "conv": "flip",
+  "stamp": true,
+  "steps": 2000,
+  "L": 21,
+  "walkers": 37038,
+  "seconds": 22.186994375661016,
+  "P_kin_start": [
+   11098,
+   31,
+   -23
+  ],
+  "P_kin_after_1": [
+   -119.0,
+   37.0,
+   16.0
+  ],
+  "P_kin_end": [
+   42.0,
+   32.0,
+   136.0
+  ],
+  "walkers_constant": true,
+  "conversions": 8632,
+  "hop_kin_abs_sum": [
+   261968.0,
+   249343.0,
+   253839.0
+  ],
+  "hop_lab_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "conv_kin_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "conv_lab_abs_sum": [
+   2522.0,
+   1721.0,
+   1367.0
+  ],
+  "collide_kin_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "collide_lab_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pairs_kin_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pairs_lab_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pairs_walkers_untouched_every_step": true,
+  "splits": 59665794,
+  "merges": 59031931,
+  "kin_plus_matter_drift": [
+   527,
+   392,
+   492
+  ],
+  "lab_plus_matter_drift": [
+   0,
+   0,
+   0
+  ],
+  "P_lab_start": [
+   11041,
+   126,
+   -15
+  ],
+  "P_lab_end": [
+   10127,
+   935,
+   -26
+  ],
+  "P_mat_end": [
+   0,
+   0,
+   0
+  ],
+  "P_lab_mat_end": [
+   916,
+   -811,
+   9
+  ],
+  "P_kin_x_lag1_corr": -0.006162217282568793,
+  "P_kin_x_sd": 110.72734742750757,
+  "P_kin_x_sd_expected_iid": 111.11255554616679,
+  "hop_momentum_to_lattice_per_step_rms": 273.93088921484014
+ },
+ "gas_flip": {
+  "motion": "gas",
+  "conv": "flip",
+  "stamp": false,
+  "steps": 2000,
+  "L": 21,
+  "walkers": 37038,
+  "seconds": 54.78225937485695,
+  "P_kin_start": [
+   11098,
+   31,
+   -23
+  ],
+  "P_kin_after_1": [
+   11098.0,
+   31.0,
+   -23.0
+  ],
+  "P_kin_end": [
+   11098.0,
+   31.0,
+   -23.0
+  ],
+  "walkers_constant": true,
+  "conversions": 11741,
+  "hop_kin_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hop_lab_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "conv_kin_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "conv_lab_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "collide_kin_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "collide_lab_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pairs_kin_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pairs_lab_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pairs_walkers_untouched_every_step": true,
+  "splits": 70904834,
+  "merges": 69984499,
+  "kin_plus_matter_drift": [
+   0,
+   0,
+   0
+  ],
+  "lab_plus_matter_drift": [
+   0,
+   0,
+   0
+  ],
+  "P_lab_start": [
+   11043,
+   124,
+   -17
+  ],
+  "P_lab_end": [
+   11043,
+   124,
+   -17
+  ],
+  "P_mat_end": [
+   0,
+   0,
+   0
+  ],
+  "P_lab_mat_end": [
+   0,
+   0,
+   0
+  ],
+  "P_kin_x_lag1_corr": NaN,
+  "P_kin_x_sd": 0.0,
+  "P_kin_x_sd_expected_iid": 111.11255554616679,
+  "hop_momentum_to_lattice_per_step_rms": 0.0
+ },
+ "gas_scramble": {
+  "motion": "gas",
+  "conv": "scramble",
+  "stamp": true,
+  "steps": 2000,
+  "L": 21,
+  "walkers": 37038,
+  "seconds": 58.374112834222615,
+  "P_kin_start": [
+   11098,
+   31,
+   -23
+  ],
+  "P_kin_after_1": [
+   11095.0,
+   30.0,
+   -25.0
+  ],
+  "P_kin_end": [
+   11003.0,
+   49.0,
+   -30.0
+  ],
+  "walkers_constant": true,
+  "conversions": 11304,
+  "hop_kin_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hop_lab_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "conv_kin_abs_sum": [
+   2913.0,
+   2912.0,
+   2857.0
+  ],
+  "conv_lab_abs_sum": [
+   3018.0,
+   2171.0,
+   1510.0
+  ],
+  "collide_kin_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "collide_lab_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pairs_kin_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pairs_lab_abs_sum": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pairs_walkers_untouched_every_step": true,
+  "splits": 68891971,
+  "merges": 68013832,
+  "kin_plus_matter_drift": [
+   0,
+   0,
+   0
+  ],
+  "lab_plus_matter_drift": [
+   0,
+   0,
+   0
+  ],
+  "P_lab_start": [
+   11044,
+   124,
+   -14
+  ],
+  "P_lab_end": [
+   9815,
+   1223,
+   7
+  ],
+  "P_mat_end": [
+   95,
+   -18,
+   7
+  ],
+  "P_lab_mat_end": [
+   1228,
+   -1099,
+   -24
+  ],
+  "P_kin_x_lag1_corr": 0.9930410299331932,
+  "P_kin_x_sd": 16.50912479702553,
+  "P_kin_x_sd_expected_iid": 111.11255554616679,
+  "hop_momentum_to_lattice_per_step_rms": 0.0
+ }
+}

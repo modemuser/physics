@@ -1,0 +1,101 @@
+=== Setup E12: delta_j, n_j, M, dual ===
+Gram of n_j: [[0, -1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, -1], [-1, -1, -1, 0]]
+det of basis (e_1..e_8, n_1..n_4) in simple-root coords: 1
+det C12 = -3  det M = -3  Ginv = [[2/3, -1/3, -1/3, -1/3], [-1/3, 2/3, -1/3, -1/3], [-1/3, -1/3, 2/3, -1/3], [-1/3, -1/3, -1/3, 2/3]]
+n_j^* = n_j - w/3 checked; w.w = -12
+checked on 200 vectors: <v,n_j> = c_j - T, T = sum c (pairings with links are c_j - T)
+
+=== Part B/D: thirty turns of the nine on E12 = Eichler(delta_1, b) ===
+(G F)^30 on E12 equals Eichler(delta_1, b) with b = (-1, 0, 0, -3, 0, -2, 0, -1)
+D_j = s D_{j-1} s = Eichler(delta_j, b) for j = 1..4 (same b): checked as 12x12 matrices
+D1 D2 == D2 D1 ? False
+Under D_j on n_k + e (all 4x4x240): only c_j moves, by e.b (k = j) or e.b + 15 (k != j); the E8 part moves by b iff k != j; <v,n_j> unchanged, <v,n_m> (m != j) move by -(change of c_j).
+kinds with odd e.b (link-1 walker moved an odd number of links by D_1): 112 of 240
+D_1 on the 1920 steps +-(n_k+e): to a step: 116 (on link 1: 116 ), fixed: 56
+
+=== Part A: E10, translations, places, waves ===
+E8 lattice vectors of norm <= 4: 2401
+<(a,0,n),(x,1,f)> = a.x - n on 600 places x 2160 stack roots: failures 0
+each place: number of roots a whose wavefront n = a.x lies in the window: {240}
+translations t_u: {'L0_x_fixed': True, 'L0_f_shift_x.u': True, 'L1_x_shift_u': True, 'L1_f_follows': True} ; pairings of stack roots with places invariant: yes
+tenth mirror: (x, L, f) -> (x, f, L) checked
+level = -<v, delta>, frame = -<v, lambda> with lambda = (0,1,0) the null partner (alpha_10 + delta)
+E9 meetings checked (pairing -1 => sum is a root at frame n+m): 22400
+E12 fusions of light roots on two links checked (all coordinates add): 4833
+
+=== Part B: light-front boost and spectral flow, symbolic ===
+light-front boost == day map: identical expressions; invariant kept: True
+spectral flow at level k by b: (weight, k, L0) -> (weight + k b, k, L0 + weight.b + k b^2/2): same map with (x, L, f) = (weight, k, L0); on currents (k = 0) n -> n + alpha.b = the stack day
+
+=== Part C: frames a day as charge (out from the hub, Tvec of DayClosedForm) ===
+f = -3Q + colour rung + room rung on all 240: True ; |Tvec|^2 = 30
+A3 labels of the sixteen 'Up' (SlabAt 6 +1): [(-1, 0, 0)]
+A3-label classes with 16 roots: [(-1, 0, 0), (-1, 1, 0), (0, -1, 1), (0, 0, -1), (0, 0, 1), (0, 1, -1), (1, -1, 0), (1, 0, 0)]
+4-weights present: [True, True, True, True]  4bar-weights: [True, True, True, True]
+the Up sixteen sits in A3 weight (-1, 0, 0) of the 4bar
+rank of named functions on roots: 8
+room rung as combination of (a7, a8, a0, 3Q, 2T3L, B-L, 1): [-3/2, -2, -3/2, 2/3, -1, -5/2, 0] exact: True
+roots at rest: 28
+components sizes: [2, 6, 20]
+ component of 2
+    (-1, -2, -2, -3, -2, -2, -1, -1) Q 0 Y 1/2 T3 -1/2 B-L 0 colour ['-1/5', '-1/5', '-1/5'] weak ['-1/5', '4/5'] room ['2/5', '-3/5', '2/5', '-3/5', '2/5']
+    (1, 2, 2, 3, 2, 2, 1, 1) Q 0 Y -1/2 T3 1/2 B-L 0 colour ['1/5', '1/5', '1/5'] weak ['1/5', '-4/5'] room ['-2/5', '3/5', '-2/5', '3/5', '-2/5']
+ component of 6
+    (-2, -2, -3, -4, -3, -2, -2, -1) Q 1/3 Y 1/3 T3 0 B-L 2/3 colour ['-4/5', '1/5', '1/5'] weak ['1/5', '1/5'] room ['-2/5', '3/5', '-2/5', '-2/5', '3/5']
+    (-1, -1, -2, -2, -1, -1, -1, 0) Q 2/3 Y 2/3 T3 0 B-L 1/3 colour ['-3/5', '-3/5', '2/5'] weak ['2/5', '2/5'] room ['1/5', '1/5', '-4/5', '1/5', '1/5']
+    (-1, -1, -1, -2, -2, -1, -1, -1) Q -1/3 Y -1/3 T3 0 B-L 1/3 colour ['-1/5', '4/5', '-1/5'] weak ['-1/5', '-1/5'] room ['-3/5', '2/5', '2/5', '-3/5', '2/5']
+    (1, 1, 1, 2, 2, 1, 1, 1) Q 1/3 Y 1/3 T3 0 B-L -1/3 colour ['1/5', '-4/5', '1/5'] weak ['1/5', '1/5'] room ['3/5', '-2/5', '-2/5', '3/5', '-2/5']
+    (1, 1, 2, 2, 1, 1, 1, 0) Q -2/3 Y -2/3 T3 0 B-L -1/3 colour ['3/5', '3/5', '-2/5'] weak ['-2/5', '-2/5'] room ['-1/5', '-1/5', '4/5', '-1/5', '-1/5']
+    (2, 2, 3, 4, 3, 2, 2, 1) Q -1/3 Y -1/3 T3 0 B-L -2/3 colour ['4/5', '-1/5', '-1/5'] weak ['-1/5', '-1/5'] room ['2/5', '-3/5', '2/5', '2/5', '-3/5']
+ component of 20
+    (-1, -2, -3, -4, -4, -3, -2, -1) Q -2/3 Y -2/3 T3 0 B-L -1/3 colour ['3/5', '-2/5', '3/5'] weak ['-2/5', '-2/5'] room ['-1/5', '-1/5', '-1/5', '-1/5', '4/5']
+    (-1, -2, -2, -3, -3, -2, -1, 0) Q -1 Y -1/2 T3 -1/2 B-L 0 colour ['1/5', '1/5', '1/5'] weak ['-4/5', '1/5'] room ['-2/5', '-2/5', '-2/5', '3/5', '3/5']
+    (-1, -1, -2, -3, -3, -3, -2, -1) Q 0 Y -1/2 T3 1/2 B-L -1 colour ['1/5', '1/5', '1/5'] weak ['1/5', '-4/5'] room ['3/5', '-2/5', '-2/5', '-2/5', '3/5']
+    (-1, -1, -2, -2, -2, -1, 0, 0) Q -1/3 Y -1/3 T3 0 B-L 1/3 colour ['-1/5', '-1/5', '4/5'] weak ['-1/5', '-1/5'] room ['-3/5', '-3/5', '2/5', '2/5', '2/5']
+    (-1, -1, -1, -2, -2, -2, -1, 0) Q -1/3 Y -1/3 T3 0 B-L -2/3 colour ['-1/5', '4/5', '-1/5'] weak ['-1/5', '-1/5'] room ['2/5', '-3/5', '-3/5', '2/5', '2/5']
+    (-1, 0, -1, -1, -1, -1, 0, 0) Q 1/3 Y -1/6 T3 1/2 B-L -1/3 colour ['-3/5', '2/5', '2/5'] weak ['2/5', '-3/5'] room ['1/5', '-4/5', '1/5', '1/5', '1/5']
+    (0, -1, -1, -2, -2, -2, -2, -1) Q -1/3 Y -1/3 T3 0 B-L -2/3 colour ['4/5', '-1/5', '-1/5'] weak ['-1/5', '-1/5'] room ['2/5', '2/5', '-3/5', '-3/5', '2/5']
+    (0, -1, -1, -1, -1, 0, 0, 0) Q -2/3 Y -1/6 T3 -1/2 B-L 2/3 colour ['2/5', '-3/5', '2/5'] weak ['-3/5', '2/5'] room ['-4/5', '1/5', '1/5', '1/5', '1/5']
+    (0, -1, 0, -1, -1, -1, -1, 0) Q -2/3 Y -1/6 T3 -1/2 B-L -1/3 colour ['2/5', '2/5', '-3/5'] weak ['-3/5', '2/5'] room ['1/5', '1/5', '-4/5', '1/5', '1/5']
+    (0, 0, -1, -1, -1, -1, -1, -1) Q 1/3 Y -1/6 T3 1/2 B-L -1/3 colour ['2/5', '-3/5', '2/5'] weak ['2/5', '-3/5'] room ['1/5', '1/5', '1/5', '-4/5', '1/5']
+    (0, 0, 1, 1, 1, 1, 1, 1) Q -1/3 Y 1/6 T3 -1/2 B-L 1/3 colour ['-2/5', '3/5', '-2/5'] weak ['-2/5', '3/5'] room ['-1/5', '-1/5', '-1/5', '4/5', '-1/5']
+    (0, 1, 0, 1, 1, 1, 1, 0) Q 2/3 Y 1/6 T3 1/2 B-L 1/3 colour ['-2/5', '-2/5', '3/5'] weak ['3/5', '-2/5'] room ['-1/5', '-1/5', '4/5', '-1/5', '-1/5']
+    (0, 1, 1, 1, 1, 0, 0, 0) Q 2/3 Y 1/6 T3 1/2 B-L -2/3 colour ['-2/5', '3/5', '-2/5'] weak ['3/5', '-2/5'] room ['4/5', '-1/5', '-1/5', '-1/5', '-1/5']
+    (0, 1, 1, 2, 2, 2, 2, 1) Q 1/3 Y 1/3 T3 0 B-L 2/3 colour ['-4/5', '1/5', '1/5'] weak ['1/5', '1/5'] room ['-2/5', '-2/5', '3/5', '3/5', '-2/5']
+    (1, 0, 1, 1, 1, 1, 0, 0) Q -1/3 Y 1/6 T3 -1/2 B-L 1/3 colour ['3/5', '-2/5', '-2/5'] weak ['-2/5', '3/5'] room ['-1/5', '4/5', '-1/5', '-1/5', '-1/5']
+    (1, 1, 1, 2, 2, 2, 1, 0) Q 1/3 Y 1/3 T3 0 B-L 2/3 colour ['1/5', '-4/5', '1/5'] weak ['1/5', '1/5'] room ['-2/5', '3/5', '3/5', '-2/5', '-2/5']
+    (1, 1, 2, 2, 2, 1, 0, 0) Q 1/3 Y 1/3 T3 0 B-L -1/3 colour ['1/5', '1/5', '-4/5'] weak ['1/5', '1/5'] room ['3/5', '3/5', '-2/5', '-2/5', '-2/5']
+    (1, 1, 2, 3, 3, 3, 2, 1) Q 0 Y 1/2 T3 -1/2 B-L 1 colour ['-1/5', '-1/5', '-1/5'] weak ['-1/5', '4/5'] room ['-3/5', '2/5', '2/5', '2/5', '-3/5']
+    (1, 2, 2, 3, 3, 2, 1, 0) Q 1 Y 1/2 T3 1/2 B-L 0 colour ['-1/5', '-1/5', '-1/5'] weak ['4/5', '-1/5'] room ['2/5', '2/5', '2/5', '-3/5', '-3/5']
+    (1, 2, 3, 4, 4, 3, 2, 1) Q 2/3 Y 2/3 T3 0 B-L 1/3 colour ['-3/5', '2/5', '-3/5'] weak ['2/5', '2/5'] room ['1/5', '1/5', '1/5', '1/5', '-4/5']
+colour roots: 6 f values [-4, -2, -2, 2, 2, 4]
+weak roots: 2 f values [-3, 3]
+room roots (colour and weak blind): 20 f values [-4, -3, -3, -2, -2, -2, -1, -1, -1, -1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4]
+sum f^2 = 1800 ; share of -3Q part = 12/30, colour 8/30, room 10/30 (Lean parts_sq)
+exact proportional hits (order, sixteen) over 256 x 8 : {'Q': 0, 'Y': 0, 'B-L': 0, 'T3L': 0}
+  best squared cosine with Q = 6/13 = 0.46153846153846156 at order (1, 1, 1, 1, 1, 1, 1, 1) sixteen 0 slope -3
+  best squared cosine with Y = 15/52 = 0.28846153846153844 at order (1, 1, 1, 1, 1, 1, 1, 1) sixteen 0 slope -3
+  best squared cosine with B-L = 6/13 = 0.46153846153846156 at order (1, 1, 1, 1, 1, 1, 1, 1) sixteen 0 slope -3
+  best squared cosine with T3L = 9/52 = 0.17307692307692307 at order (1, 1, 1, 1, 1, 1, 1, 1) sixteen 0 slope -3
+f on the Up sixteen (out from the hub):
+   f -3 Q 2/3 Y 1/6 B-L 1/3 colour ['3/5', '-2/5', '-2/5'] colour_rung -2 room_rung 1
+   f -2 Q 1 Y 1 B-L 1 colour ['-2/5', '-2/5', '-2/5'] colour_rung 0 room_rung 1
+   f -1 Q 0 Y 0 B-L 1 colour ['0', '0', '0'] colour_rung 0 room_rung -1
+   f -1 Q 2/3 Y 1/6 B-L 1/3 colour ['-2/5', '3/5', '-2/5'] colour_rung 0 room_rung 1
+   f 0 Q -1/3 Y 1/6 B-L 1/3 colour ['3/5', '-2/5', '-2/5'] colour_rung -2 room_rung 1
+   f 0 Q 1/3 Y 1/3 B-L -1/3 colour ['1/5', '1/5', '-4/5'] colour_rung -2 room_rung 3
+   f 1 Q 2/3 Y 1/6 B-L 1/3 colour ['-2/5', '-2/5', '3/5'] colour_rung 2 room_rung 1
+   f 1 Q -2/3 Y -2/3 B-L -1/3 colour ['3/5', '3/5', '-2/5'] colour_rung -2 room_rung 1
+   f 2 Q -1/3 Y 1/6 B-L 1/3 colour ['-2/5', '3/5', '-2/5'] colour_rung 0 room_rung 1
+   f 2 Q 1/3 Y 1/3 B-L -1/3 colour ['1/5', '-4/5', '1/5'] colour_rung 0 room_rung 3
+   f 3 Q -2/3 Y -2/3 B-L -1/3 colour ['3/5', '-2/5', '3/5'] colour_rung 0 room_rung 1
+   f 3 Q 0 Y -1/2 B-L -1 colour ['1/5', '1/5', '1/5'] colour_rung 0 room_rung 3
+   f 4 Q -1/3 Y 1/6 B-L 1/3 colour ['-2/5', '-2/5', '3/5'] colour_rung 2 room_rung 1
+   f 4 Q 1/3 Y 1/3 B-L -1/3 colour ['-4/5', '1/5', '1/5'] colour_rung 2 room_rung 3
+   f 5 Q -2/3 Y -2/3 B-L -1/3 colour ['-2/5', '3/5', '3/5'] colour_rung 2 room_rung 1
+   f 6 Q -1 Y -1/2 B-L -1 colour ['1/5', '1/5', '1/5'] colour_rung 0 room_rung 3
+
+=== Part A on E9: the day on amounts over (alpha, n), periodic mod N ===
+day on amounts: shifts the frame index by f(alpha) (a translation of n); Fourier modes in n are eigenvectors with eigenvalue z^{-k f(alpha)}: True
+
+written results.json

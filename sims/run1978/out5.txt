@@ -1,0 +1,23 @@
+older five o_X=a5, o_1=a5+a6, o_2=a5+a6+a7, o_3=a5+..+a8, o_4=o_3-theta; Gram (2 on the diagonal, 1 off): [2, 1, 1, 1, 1]
+<b, o_k> = [-1, -2, -3, -4, -5]   (older day vector b)
+  C4 o_X = (0, 0, 0, 0, 1, 0, 0, 0)  is a root: True  in the five: ['X']  products with the five: [2, 1, 1, 1, 1]
+  C4 o_1 = (-2, -3, -4, -6, -4, -3, -2, -1)  is a root: True  in the five: ['4']  products with the five: [1, 1, 1, 1, 2]
+  C4 o_2 = (0, 0, 0, 0, 1, 1, 0, 0)  is a root: True  in the five: ['1']  products with the five: [1, 2, 1, 1, 1]
+  C4 o_3 = (0, 0, 0, 0, 1, 1, 1, 0)  is a root: True  in the five: ['2']  products with the five: [1, 1, 2, 1, 1]
+  C4 o_4 = (0, 0, 0, 0, 1, 1, 1, 1)  is a root: True  in the five: ['3']  products with the five: [1, 1, 1, 2, 1]
+C4 on the A3 plane of nodes 7, 8, theta: pairings of o_k with a7, a8, -theta: [[0, 0, 0], [-1, 0, 0], [1, -1, 0], [0, 1, -1], [0, 0, 1]]
+projection of b on the A3 plane: coefficients on (a7, a8, -theta) = [-3/2, -2, -3/2] ; vector = ['3', '9/2', '6', '9', '15/2', '6', '3', '1'] ; squared length = 5
+   = |rho(A3)|^2 = 3*4*5/12 = 5 because <b, a7> = <b, a8> = <b, -theta> = -1  (b has day sum -1 on each simple root of the A3: those are the three roots of the product s_7 s_8 s_theta; <b,theta> = +1 is the normalisation of core.tick.day_vector)
+   compare y of run.py (4y/4): ['3', '9/2', '6', '9', '15/2', '6', '3', '1']
+<o_k, a7>, <o_k, a8>, <o_k, theta> for the five: [(0, 0, 0), (-1, 0, 0), (1, -1, 0), (0, 1, 1), (0, 0, -1)]
+tick chi = gN^-1 o_k: sum = (-3, -6, -8, -15, -10, -6, -3, -1) = -b: True
+  C4 (older turn): fixes b False; on the five chi (tick space): images in the five as [None, None, '2', '3', None] ; on c_i (SU(5) five of CS5): [None, None, None, None, None] ; on the ring c'_a: [None, None, None, None, None]
+  C4' = gN^-1 C4 gN: fixes b True; on the five chi (tick space): images in the five as ['X', '4', '1', '2', '3'] ; on c_i (SU(5) five of CS5): [0, 1, 2, 3, 4] ; on the ring c'_a: [3, 0, 1, 2, 4]
+  gN C4 gN^-1: fixes b False; on the five chi (tick space): images in the five as ['X', None, '1', '2', '4'] ; on c_i (SU(5) five of CS5): [None, None, None, None, None] ; on the ring c'_a: [None, None, None, None, None]
+  one of the six: fixed chi among the five: ['X'] ; images of o_1..o_4 are roots in the five: ['X', '4', '1', '2', '3']
+  one of the six: fixed chi among the five: ['X'] ; images of o_1..o_4 are roots in the five: ['X', '3', '1', '4', '2']
+  one of the six: fixed chi among the five: ['X'] ; images of o_1..o_4 are roots in the five: ['X', '2', '4', '1', '3']
+  one of the six: fixed chi among the five: ['X'] ; images of o_1..o_4 are roots in the five: ['X', '2', '3', '4', '1']
+  one of the six: fixed chi among the five: ['X'] ; images of o_1..o_4 are roots in the five: ['X', '4', '3', '1', '2']
+  one of the six: fixed chi among the five: ['X'] ; images of o_1..o_4 are roots in the five: ['X', '3', '4', '2', '1']
+sin^2 = |y|^2 / |b|^2 = 5/30 = 1/6;  cos^2 = 25/30 = 5/6;  tan^2 = 1/5

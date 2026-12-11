@@ -1,0 +1,60 @@
+\section{The W as a root the Coxeter element reverses: a sum of two roots in 28 ways, the bit handed from one to the other}\label{w-hand-over}
+
+One class of counts is a single root and its opposite, the W of the tick's own labels. This section shows that the tick exchanges the two, that the root carries a bit on every tick, and that it is a sum of two roots in 28 ways, in each of which the two members take turns carrying the bit. These are theorems in Lean and exact counts. We then read the structure as a hand-over from one member of a doublet to the other, and count the channels. The reading has no amplitudes behind it, and the section ends with the tension that this leaves.
+
+\textbf{The W.} The W is a root and its opposite that the tick exchanges. It carries a bit on every tick and has no drift, and it is a sum of two roots in 28 ways, in each of which the two take turns carrying the bit:
+
+\[w = a + b \ \text{ in 28 ways}, \qquad g_t(w) = g_t(a) + g_t(b) = \pm(-1)^t .\]
+
+\textbf{The 28 ways.} The 28 ways are 10 pairs of leptons, 15 pairs of quarks and 3 of X. In the lepton and the X pairs exactly one of the two carries its bit on every tick, fifteen ticks each. In the quark pairs it is fourteen and fourteen, with two ticks on which both carry one. That the root is exchanged by the tick, the pairs with their kinds and the counts of ticks are theorems in Lean \mk{CRY-1635, CRY-1648}; the split $10 + 15 + 3$ is computed exactly \mk{CRY-1573}.
+
+\textbf{A hand-over.} That is the structure. We read it as a hand-over: the W is what passes between the two members of a doublet, and a pair $a + b$ is a channel into which it can go.
+
+\textbf{Counting the channels.} Counting the channels as alike, three places with the top quark's channel closed give 11.11 per cent for each lepton and 66.7 per cent for the quarks; the measured values, used as a guide, are 10.86(9) and 67.41(27) per cent (Particle Data Group) \mk{CRY-1573}.
+
+\textbf{What is missing.} No amplitude stands behind the counting, and the W so read has no own time, where the measured W has a width.
+
+\paragraph{The root}
+In simple-root coordinates
+
+\[u_2 = (1, 2, 2, 3, 2, 2, 1, 1), \qquad \langle u_2, u_2\rangle = 2, \qquad W u_2 = -u_2 ,\]
+
+and fifteen ticks are exactly the reflection in it, $W^{15} = s_{u_2}$. The ring of two, the tick's one direction of period two, is the line through $u_2$ (Lean) \mk{CRY-1635}. So the bits of $\pm u_2$ alternate, $g_t = \pm(-1)^t$: a bit on every tick, day sum zero, the class of counts $(E, Q) = (0, 30)$ \mk{CRY-1573}. In the tick's own labels $u_2$ and $-u_2$ are the two roots of kind W (Lean) \mk{CRY-1648}, with $(S_e, S_o) = (-15, 15)$ and charge $-1$ for the one and the opposite for the other (the previous section).
+
+\paragraph{Twenty-eight pairs}
+Each of the two roots is a sum $a + b$ of two roots in exactly 56 ordered ways, 28 unordered. Since the bit is linear, the W's bit on every tick is the sum of the two members' bits. For every such pair count the ticks of a day on which $a$ alone carries a bit, $b$ alone, both, or neither. The theorem \mk{CRY-1648}:
+
+\begin{center}\begin{tabular}{p{0.5\linewidth}llll}\hline
+the two are & $a$ alone & $b$ alone & both & neither \\ \hline
+a lepton doublet and an opposite one, or two X & 15 & 15 & 0 & 0 \\
+a quark doublet and an opposite one & 14 & 14 & 2 & 0 \\
+\hline\end{tabular}\end{center}
+
+No other kinds occur. Computed exactly: the 28 are 10 lepton pairs (a lepton doublet sits on a pair of the five places, and there are ten pairs), 15 quark pairs (five places times three colours) and 3 pairs of X; all charges balance, and no pair joins two different places \mk{CRY-1573}.
+
+'Neither' is nought of necessity: the W's own bit is not zero on any tick, and it is the sum of the two. In a lepton pair the two members' bits fall on complementary ticks, never both. In a quark pair the two shared ticks are the two on which one of the quarks is the reader's root $\theta$ or its opposite (the previous section): there that quark has its bit of size two and the other a bit of size one of the opposite sign, so the W's bit is still $\pm1$ (computed) \mk{CRY-1648}.
+
+The 28 are not special to the W: every root of E8 is a sum of two roots in 28 ways. Sums of roots forbid no decay \mk{CRY-1573}.
+
+\paragraph{The reading, and the shares}
+Taken as given, and not shown: that these two roots are the W; that a pair is a decay channel; that a bit on a tick is the thing carried and handed over; and that channels count alike \mk{CRY-1648}.
+
+With them, the shares of the W's channels are counts. A lepton pair is one channel for each place, a quark pair one for each place and colour. Against the measured 10.86(9) per cent for each lepton and 67.41(27) per cent for hadrons \mk{CRY-1573}:
+
+\begin{center}\begin{tabular}{p{0.5\linewidth}ll}\hline
+places counted & each lepton & quarks \\ \hline
+three, the top quark's channel closed & 11.11 & 66.7 \\
+three & 8.33 & 75 \\
+four & 5.56 & 66.7 \\
+five & 4.00 & 60 \\
+\hline\end{tabular}\end{center}
+
+Three places fit; four or five do not. The measured values are a guide here and not a test passed: the counting has no amplitudes behind it, and that the places are three is taken from the chapter on the masses, where a joining root on two of the five places leaves three.
+
+\paragraph{What is open}
+\begin{itemize}
+\item The amplitudes behind counting channels as alike \mk{CRY-1648}.
+\item The W's own time. Read with 'own time is the empty ticks', a root with a bit on every tick has none, and the structure fits a W exchanged between the members of a doublet. The measured W has a mass of 80.4 GeV and a width of 2.137(54) GeV. The tension stands; a mass for the W from the counts would decide it \mk{CRY-1573}.
+\item No candidate for a lifetime tried (the length of a root's ring, its empty ticks, the first hand-over, the return to the opposite) orders the kinds as lifetimes are ordered, and the generations of a kind are identical in each \mk{CRY-1573}.
+\item Standard order of the nine and the tick's own labels only \mk{CRY-1635}.
+\end{itemize}

@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>run2142: the hop with pixels acting</title>
+<style>body{font:14px system-ui;margin:2em;max-width:1100px}td,th{padding:3px 10px;border-bottom:1px solid #ddd;vertical-align:top;text-align:left}
+.A{color:#06c}.B{color:#a40}</style>
+<h2>run2142: the full hop (arm A) and pixels acting one way (arm B, a put-in)</h2>
+<p>Fed by progress.json (reloads every 2 s; open through a local server, e.g. <code>python -m http.server</code> in this folder,
+or read progress.json directly). Details: lab_notes.md, results.json.</p>
+<table id="t"><tr><th>at</th><th>s</th><th>arm</th><th>stage</th><th>result</th></tr></table>
+<script>
+async function load(){try{const r=await fetch('progress.json?'+Date.now());const p=await r.json();
+const t=document.getElementById('t');t.innerHTML='<tr><th>at</th><th>s</th><th>arm</th><th>stage</th><th>result</th></tr>'+
+p.stages.map(s=>`<tr><td>${s.at}</td><td>${s.secs}</td><td class="${s.arm[0]}">${s.arm}</td><td>${s.stage}</td><td>${s.info}</td></tr>`).join('');}catch(e){}}
+load();setInterval(load,2000);
+</script>

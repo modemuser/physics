@@ -1,0 +1,708 @@
+0. labels.  B-L is a linear form on E8 on the 128 matter roots (exact fit): B-L = [0, 0, 0, -2/3, 0, 1, 0, 0] . c ;  the eight older forms Y, T3, p1, p3, B-L, c6, c7, c8 have rank 8
+
+==============================================================================================================
+E10  (2 links)
+
+-- order: c  tick(std) then s_10..s_n  [4, 2, 3, 5, 1, 6, 7, 8, 0, 10]
+   char poly: cyclotomic part [] ; Salem factor x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1  degree 10
+   lambda_10 = 1.1762808182599175065440703384740350506934158065647   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '1.176280818']  ratios link(j+1)/link(j): ['1.17628081826']
+   u- (n_1 coordinate 1): link part ['1.0', '0.8501371309']
+   <u+,u+> = -4.04e-60, <u-,u-> = 9.33e-61 (null), <u+,u-> = -2.5580418031360077544 ; E8 share of <u+,u->: 0.207824537228949 ; |ell - E8(u-)/<u+,u->| max = 1.75e-60
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.010854427, max |k+| 0.59780017 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 7, (2, '-'): 9, (3, '+'): 5, (3, '-'): 11, (4, '+'): 11, (4, '-'): 5}
+
+   (2a) c(a) = W a + (bit) on one link: E8 part = W a on 240 of 240 and one link coordinate = +-g_1(a): True  (link, sign): count {(2, 1): 114}
+   EXACT in Q(lambda): (lambda^30 - 1) k+(a) = kappa * sum_{t=1..30} lambda^(30-t) g_t(a) on all 240 roots: True  ; kappa = k+(+ n_2) = 0.39092402585996023346
+     i.e.  ell = kappa (lambda W - 1)^(-1) theta : the day's thirty bits read as a polynomial in lambda (the resolvent of the tick at 1/lambda).
+   squared length of ell: 0.259838622924 ; parts on the tick's rings (fixed line, two, three, five): {'1': '0.163928081', '2': '0.01613336135', '3': '0.0286189402', '5': '0.05115824033'} ; shares: {'1': '0.630884', '2': '0.0620899', '3': '0.110141', '5': '0.196885'}
+     (by the resolvent: the fixed line is weighted 1/(lambda-1) = 5.67277, the ring of two 1/(lambda+1) = 0.4595, of three 1/|lambda zeta_3 - 1| = 0.530005, of five 1/|lambda zeta_5^j - 1| = 0.776934, 0.482979)
+
+   (2b) older labels:  k+(a) = (-0.1319293675) Y + (-0.3231112787) T3 + (-0.2091340608) p1 + (-0.220740819) p3 + (-0.1583438643) B-L + (0.04618581035) c6 + (-0.09534972621) c7 + (-0.08106034268) c8
+   label-free: ell = (part in the D5 of one generation, nodes 1..5) + (part in the span of alpha_7, alpha_8, theta): squared lengths 0.2205871759 + 0.039251447 = 0.2598386229 ; generation share 0.15106086
+   k+ on the roots that move the generation: alpha_6: -0.112158053971, alpha_7: -0.0953497262135, alpha_8: -0.0810603426778, theta: -0.263426622599
+   (2c) tick's labels: ell = sum_i m_i c_i + sum_p q_p c'_p with m_i = <ell, c_i> (still five: colour 0,1,2; weak 3,4) = ['-0.1542940153', '-0.02512348021', '-0.2641066834', '0.1319473875', '0.3115767913']
+        and q_p = <ell, c'_p> (the ring of five, places 1,2,3,4,X) = ['-0.01147418112', '0.06468794601', '0.1542759952', '-0.1312673268', '-0.07622243337'] ; sums -7.78e-62, 1.94e-62
+        so k+(a) = sum_i m_i y_i(a) + sum_p q_p y'_p(a);  Y-part (2,2,2,-3,-3)/30 . m = -0.07392069648 per unit of f_A/... ; squared share of the ring-of-five places: 0.19688467
+
+   (3a) older labels, the 16 states on the four seats (copies 1..4): k+ and log_lambda |ratio to seat 1|
+      d     col (-1, 1)  T3 -1/2   k+ = ['0.1213652', '0.02601545', '-0.05504489', '0.2083817']   log_lam|k_j/k_1| = ['-9.4859', '-4.8698', '3.3295']
+      d     col (0, -1)  T3 -1/2   k+ = ['0.3537128', '0.258363', '0.1773027', '0.4407293']   log_lam|k_j/k_1| = ['-1.9347', '-4.2537', '1.3547']
+      d     col (1, 0)   T3 -1/2   k+ = ['-0.07616213', '-0.1715119', '-0.2525722', '0.01085443']   log_lam|k_j/k_1| = ['5.0', '7.3839', '-12.0']
+      d^c   col (-1, 0)  T3 0      k+ = ['0.2641247', '0.168775', '0.08771463', '0.3511413']   log_lam|k_j/k_1| = ['-2.7584', '-6.7895', '1.754']
+      d^c   col (0, 1)   T3 0      k+ = ['-0.1657502', '-0.2610999', '-0.3421602', '-0.07873362']   log_lam|k_j/k_1| = ['2.7989', '4.4642', '-4.585']
+      d^c   col (1, -1)  T3 0      k+ = ['0.0665974', '-0.02875233', '-0.1098127', '0.153614']   log_lam|k_j/k_1| = ['-5.1734', '3.0803', '5.1478']
+      e     col (0, 0)   T3 -1/2   k+ = ['0.43205', '0.3367003', '0.2556399', '0.5190666']   log_lam|k_j/k_1| = ['-1.5358', '-3.2322', '1.1302']
+      e^c   col (0, 0)   T3 0      k+ = ['-0.2440874', '-0.3394371', '-0.4204975', '-0.1570709']   log_lam|k_j/k_1| = ['2.0311', '3.3501', '-2.7152']
+      nu    col (0, 0)   T3 1/2    k+ = ['0.1089387', '0.01358899', '-0.06747135', '0.1959553']   log_lam|k_j/k_1| = ['-12.821', '-2.9508', '3.6161']
+      nu^c  col (0, 0)   T3 0      k+ = ['-0.1121581', '-0.2075078', '-0.2885681', '-0.0251415']   log_lam|k_j/k_1| = ['3.7895', '5.8206', '-9.2105']
+      u     col (-1, 1)  T3 1/2    k+ = ['-0.2017461', '-0.2970958', '-0.3781562', '-0.1147295']   log_lam|k_j/k_1| = ['2.3839', '3.8698', '-3.4765']
+      u     col (0, -1)  T3 1/2    k+ = ['0.03060147', '-0.06474825', '-0.1458086', '0.117618']   log_lam|k_j/k_1| = ['4.6161', '9.6161', '8.2928']
+      u     col (1, 0)   T3 1/2    k+ = ['-0.3992734', '-0.4946231', '-0.5756835', '-0.3122569']   log_lam|k_j/k_1| = ['1.319', '2.2537', '-1.5141']
+      u^c   col (-1, 0)  T3 0      k+ = ['0.3960541', '0.3007043', '0.219644', '0.4830706']   log_lam|k_j/k_1| = ['-1.6964', '-3.6311', '1.2233']
+      u^c   col (0, 1)   T3 0      k+ = ['-0.03382081', '-0.1291705', '-0.2102309', '0.05319574']   log_lam|k_j/k_1| = ['8.2537', '11.254', '2.7895']
+      u^c   col (1, -1)  T3 0      k+ = ['0.1985268', '0.103177', '0.0221167', '0.2855433']   log_lam|k_j/k_1| = ['-4.0311', '-13.517', '2.2387']
+      the three shifts seat j - seat 1 are the same roots for all 16 states: True ; additive constants k+(carrier_j), j = 2,3,4: ['-0.09534972621', '-0.1764100689', '0.08701655371']
+      EXACT test k+(seat j) = +-lambda^r k+(seat i), r = 0..60, all 16 states, all ordered seat pairs: hits: [(('d', (1, 0), '-1/2'), 1, 2, 1, 5), (('d', (1, 0), '-1/2'), 4, 1, -1, 12), (('d', (1, 0), '-1/2'), 4, 2, -1, 17), (('nu^c', (0, 0), '0'), 4, 2, 1, 13), (('u', (0, -1), '1/2'), 2, 3, 1, 5), (('u^c', (0, 1), '0'), 2, 3, 1, 3)]
+      largest ratio between two seats of one state: 23.26905 ; smallest: 0.04297554
+
+   (3b) tick's labels: orbits of W^6 (place -> next place; kind, colour state, T3 kept); k+ on the five places and log_lambda|k(next)/k|
+      orbits of W^6: Counter({5: 44, 1: 20})
+      L            T3 -1/2  col ('0', '0', '0')        from place 14  (E,Q)=(15, 15)  k+ = ['0.454318', '0.323111', '0.168775', '0.378156', '0.233523']  log_lam|next/this| = ['-2.099', '-4.0', '4.969', '-2.969', '4.099']  sum = 6.2e-61
+      L            T3 1/2   col ('0', '0', '0')        from place 14  (E,Q)=(15, 15)  k+ = ['0.274689', '0.143482', '-0.0108544', '0.198527', '0.0538938']  log_lam|next/this| = ['-4.0', '-15.9', '17.9', '-8.031', '10.03']  sum = -2.5e-60
+      Lbar         T3 -1/2  col ('0', '0', '0')        from place 13  (E,Q)=(15, 15)  k+ = ['0.0108544', '-0.198527', '-0.0538938', '-0.274689', '-0.143482']  log_lam|next/this| = ['17.9', '-8.031', '10.03', '-4.0', '-15.9']  sum = -1.2e-60
+      Lbar         T3 1/2   col ('0', '0', '0')        from place 13  (E,Q)=(15, 15)  k+ = ['-0.168775', '-0.378156', '-0.233523', '-0.454318', '-0.323111']  log_lam|next/this| = ['4.969', '-2.969', '4.099', '-2.099', '-4.0']  sum = 3.1e-61
+      Q            T3 -1/2  col ('-2/3', '1/3', '1/3') from place 4   (E,Q)=(14, 16)  k+ = ['0.153614', '0.0985691', '0.0338208', '-0.0423413', '-0.131929']  log_lam|next/this| = ['-2.733', '-6.588', '1.384', '7.0', '0.9373']  sum = -2.3e-61
+      Q            T3 1/2   col ('-2/3', '1/3', '1/3') from place 4   (E,Q)=(14, 16)  k+ = ['-0.0260154', '-0.0810603', '-0.145809', '-0.221971', '-0.311559']  log_lam|next/this| = ['7.0', '3.616', '2.588', '2.088', '-15.29']  sum = 0.0
+      Qbar         T3 -1/2  col ('-1/3', '-1/3', '2/3') from place 3   (E,Q)=(14, 16)  k+ = ['0.201746', '-0.0837972', '-0.0287523', '0.0359959', '0.112158']  log_lam|next/this| = ['-5.412', '-6.588', '1.384', '7.0', '3.616']  sum = 1.2e-60
+      Qbar         T3 1/2   col ('-1/3', '-1/3', '2/3') from place 3   (E,Q)=(14, 16)  k+ = ['0.0221167', '-0.263427', '-0.208382', '-0.143633', '-0.0674713']  log_lam|next/this| = ['15.26', '-1.444', '-2.292', '-4.654', '-6.87']  sum = -6.2e-61
+      d^c          T3 0     col ('-1/3', '-1/3', '2/3') from place 14  (E,Q)=(16, 14)  k+ = ['-0.121365', '-0.252572', '-0.406908', '-0.197527', '-0.34216']  log_lam|next/this| = ['4.514', '2.937', '-4.451', '3.384', '-6.384']  sum = 6.2e-61
+      dbar         T3 0     col ('-2/3', '1/3', '1/3') from place 13  (E,Q)=(16, 14)  k+ = ['0.297096', '0.0877146', '0.232348', '0.0115525', '0.14276']  log_lam|next/this| = ['-7.514', '6.0', '-18.49', '15.49', '4.514']  sum = -2.5e-60
+      e^c          T3 0     col ('0', '0', '0')        from place 4   (E,Q)=(24, 6)  k+ = ['-0.312257', '-0.367302', '-0.43205', '-0.508212', '-0.5978']  log_lam|next/this| = ['1.0', '1.0', '1.0', '1.0', '-4.0']  sum = 0.0
+      ebar         T3 0     col ('0', '0', '0')        from place 3   (E,Q)=(24, 6)  k+ = ['0.5978', '0.312257', '0.367302', '0.43205', '0.508212']  log_lam|next/this| = ['-4.0', '1.0', '1.0', '1.0', '1.0']  sum = -7.8e-62
+      nu^c/singlet T3 0     col ('0', '0', '0')        from place -   (E,Q)=(18, 12)  k+ = ['0.285543', '-0.0550449', '-0.0647483', '-0.0761621', '-0.089588']  log_lam|next/this| = ['-10.14', '1.0', '1.0', '1.0', '7.14']  sum = 6.2e-61
+      u^c          T3 0     col ('-1/3', '-1/3', '2/3') from place 4   (E,Q)=(18, 12)  k+ = ['0.310685', '0.25564', '0.190892', '0.11473', '0.0251415']  log_lam|next/this| = ['-1.201', '-1.799', '-3.136', '-9.35', '15.49']  sum = -1.2e-60
+      ubar(u)      T3 0     col ('-2/3', '1/3', '1/3') from place 3   (E,Q)=(18, 12)  k+ = ['-0.134954', '-0.420497', '-0.365453', '-0.300704', '-0.224542']  log_lam|next/this| = ['7.0', '-0.8642', '-1.201', '-1.799', '-3.136']  sum = 0.0
+      (E10: one orbit per (kind, T3) listed)
+      EXACT test k+(next place) = +-lambda^r k+(this place), r = 0..30, all 220 steps: hits by (sign, r): {(1, 7): 20, (1, 1): 20, (1, 6): 2} ; steps with six empty ticks in a row: {'six empty ticks': 2}
+      spread max|k+|/min|k+| over the five places of one state: min 1.91445, median 5.60469, max 25.717  (lambda^6 = 2.6489032, lambda^24 = 49.233914, lambda^30 = 130.415872)
+      (3c) steps with k+(next) = lambda^(n-3) k+(this) exactly (n - 3 = 7 = the length of E_n's long arm, E_n = T(2,3,n-3)): 20
+          polynomial identity (no lambda put in): B_this(x) (x^3 + x^2 - 1) + B_next(x) x (x^3 - x - 1) = 0, B_a(x) = sum_{t=1..30} g_t(a) x^(30-t): True ; x^3 - x - 1 divides B_this: True ; roots of E8 whose bit polynomial x^3 - x - 1 divides: 30
+      all ordered pairs of places of one state (880 pairs), exact k+(q) = +lambda^r k+(p), r = 0..80: by r: {1: 20, 2: 24, 3: 24, 4: 6, 6: 2, 7: 20, 9: 4, 10: 4, 20: 2}
+      one tick: k+(W a) = lambda k+(a) exactly on 126 of 240 roots (= the roots with g_1 = 0: 126)
+      longest run of empty ticks in a root's day (= longest exact geometric ladder k+, lambda k+, lambda^2 k+, ... along the tick): {0: 2, 1: 6, 2: 30, 3: 52, 4: 70, 5: 50, 6: 30} (run length: roots)
+
+   (4) the mass triangle a + b + h = 0
+      older labels: 12 lepton and 36 down triangles; k+(a) + k+(b) + k+(h) = 0 exactly: True ; lepton and down share h on all: True
+      k+(a_L) - k+(a_D) = -(k+(b_L) - k+(b_D)) exactly: True ; values by the quark's colour (p1,p3): {'(0, -1)': ['0.0783372451087'], '(-1, 1)': ['0.310684822272'], '(1, 0)': ['0.5082121249']}
+      the vector a_L - a_D by colour (one for each colour, the same for every generation pair): {'(0, -1)': [(1, 1, 2, 2, 1, 0, 0, 0)], '(-1, 1)': [(1, 1, 1, 2, 1, 0, 0, 0)], '(1, 0)': [(0, 1, 1, 2, 1, 0, 0, 0)]}
+      k+(h) over the 6 joining roots (older labels): ['-0.27497913', '-0.1796294038', '-0.09856906111', '-0.09261285008', '-0.0115525074', '0.08379721881']
+      what is NOT linear does tell them apart, e.g. the products of the legs k+(a) k+(b) and the boost-plane product k+(a) k-(b) + k-(a) k+(b): lepton/down, first six pairs: [('1.73437', '-0.084474'), ('-9.1296', '-0.410375'), ('-44.1929', '0.0698679'), ('1.5311', '-0.175339'), ('29.4069', '-0.404389'), ('-96.1762', '0.251514')]
+      |lepton/down| of the boost-plane product of the legs over all 36 pairs: min 0.0698679, max 86.8396
+
+-- order: c' tick(std) then s_n..s_10  [4, 2, 3, 5, 1, 6, 7, 8, 0, 10]
+   char poly: cyclotomic part [] ; Salem factor x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1  degree 10
+   lambda_10 = 1.1762808182599175065440703384740350506934158065647   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '1.176280818']  ratios link(j+1)/link(j): ['1.17628081826']
+   u- (n_1 coordinate 1): link part ['1.0', '0.8501371309']
+   <u+,u+> = -4.04e-60, <u-,u-> = 9.33e-61 (null), <u+,u-> = -2.5580418031360077544 ; E8 share of <u+,u->: 0.207824537228949 ; |ell - E8(u-)/<u+,u->| max = 1.75e-60
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.010854427, max |k+| 0.59780017 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 7, (2, '-'): 9, (3, '+'): 5, (3, '-'): 11, (4, '+'): 11, (4, '-'): 5}
+
+-- order: b  s_n..s_10 then tick(std)  [10, 4, 2, 3, 5, 1, 6, 7, 8, 0]
+   char poly: cyclotomic part [] ; Salem factor x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1  degree 10
+   lambda_10 = 1.1762808182599175065440703384740350506934158065647   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '0.8501371309']  ratios link(j+1)/link(j): ['0.850137130927']
+   u- (n_1 coordinate 1): link part ['1.0', '1.176280818']
+   <u+,u+> = -6.22e-60, <u-,u-> = 6.22e-61 (null), <u+,u-> = -2.5580418031360077544 ; E8 share of <u+,u->: 0.207824537228949 ; |ell - E8(u-)/<u+,u->| max = 6.77e-60
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.012767854, max |k+| 0.70318088 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 7, (2, '-'): 9, (3, '+'): 5, (3, '-'): 11, (4, '+'): 11, (4, '-'): 5}
+
+-- order: lit s_n first .. s_1 last  [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+   char poly: cyclotomic part [] ; Salem factor x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1  degree 10
+   lambda_10 = 1.1762808182599175065440703384740350506934158065647   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '0.8501371309']  ratios link(j+1)/link(j): ['0.850137130927']
+   u- (n_1 coordinate 1): link part ['1.0', '1.176280818']
+   <u+,u+> = 0.0, <u-,u-> = 5.6e-60 (null), <u+,u-> = -2.5580418031360077544 ; E8 share of <u+,u->: 0.207824537228949 ; |ell - E8(u-)/<u+,u->| max = 3.11e-61
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.012767854, max |k+| 0.70318088 ; sign by older copy (copy, sign): {(1, '+'): 3, (1, '-'): 13, (2, '+'): 4, (2, '-'): 12, (3, '+'): 5, (3, '-'): 11, (4, '+'): 16}
+
+-- order: bip  [1, 4, 6, 8, 10, 2, 3, 5, 7, 9]
+   char poly: cyclotomic part [] ; Salem factor x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1  degree 10
+   lambda_10 = 1.1762808182599175065440703384740350506934158065647   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '0.8501371309']  ratios link(j+1)/link(j): ['0.850137130927']
+   u- (n_1 coordinate 1): link part ['1.0', '1.176280818']
+   <u+,u+> = 5.6e-60, <u-,u-> = -4.04e-60 (null), <u+,u-> = -2.5580418031360077544 ; E8 share of <u+,u->: 0.207824537228949 ; |ell - E8(u-)/<u+,u->| max = 2.33e-60
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.012767854, max |k+| 0.70318088 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 3, (2, '-'): 13, (3, '+'): 7, (3, '-'): 9, (4, '+'): 14, (4, '-'): 2}
+
+   orders compared at E10: lambda equal for all: True ; E8 share of <u+,u-> by order: {'c': '0.2078245372', "c'": '0.2078245372', 'b': '0.2078245372', 'lit': '0.2078245372', 'bip': '0.2078245372'}
+
+==============================================================================================================
+E11  (3 links)
+
+-- order: c  tick(std) then s_10..s_n  [4, 2, 3, 5, 1, 6, 7, 8, 0, 10, 11]
+   char poly: cyclotomic part [('x + 1', 1)] ; Salem factor x**10 - x**7 - x**5 - x**3 + 1  degree 10
+   lambda_11 = 1.2303914344072247027901779389752790175665744896618   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '1.230391434', '1.513863082']  ratios link(j+1)/link(j): ['1.23039143441', '1.23039143441']
+   u- (n_1 coordinate 1): link part ['1.0', '0.8127494812', '0.6605617192']
+   <u+,u+> = -4.71e-59, <u-,u-> = 0.0 (null), <u+,u-> = -6.4746270424316043221 ; E8 share of <u+,u->: 0.033039804258152 ; |ell - E8(u-)/<u+,u->| max = 1.13e-60
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.0029561875, max |k+| 0.35259437 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 6, (2, '-'): 10, (3, '+'): 5, (3, '-'): 11, (4, '+'): 12, (4, '-'): 4}
+
+   (2a) c(a) = W a + (bit) on one link: E8 part = W a on 240 of 240 and one link coordinate = +-g_1(a): True  (link, sign): count {(3, 1): 114}
+   EXACT in Q(lambda): (lambda^30 - 1) k+(a) = kappa * sum_{t=1..30} lambda^(30-t) g_t(a) on all 240 roots: True  ; kappa = k+(+ n_3) = 0.2799774364346165935
+     i.e.  ell = kappa (lambda W - 1)^(-1) theta : the day's thirty bits read as a polynomial in lambda (the resolvent of the tick at 1/lambda).
+   squared length of ell: 0.0959038290555 ; parts on the tick's rings (fixed line, two, three, five): {'1': '0.04922572864', '2': '0.007878687819', '3': '0.01395691533', '5': '0.02484249726'} ; shares: {'1': '0.513282', '2': '0.082152', '3': '0.14553', '5': '0.259036'}
+     (by the resolvent: the fixed line is weighted 1/(lambda-1) = 4.34044, the ring of two 1/(lambda+1) = 0.448352, of three 1/|lambda zeta_3 - 1| = 0.516794, of five 1/|lambda zeta_5^j - 1| = 0.755187, 0.47116)
+
+   (2b) older labels:  k+(a) = (-0.08155015072) Y + (-0.1945080522) T3 + (-0.1247634014) p1 + (-0.133661524) p3 + (-0.08058054245) B-L + (0.01430069976) c6 + (-0.05386890776) c7 + (-0.04378192683) c8
+   label-free: ell = (part in the D5 of one generation, nodes 1..5) + (part in the span of alpha_7, alpha_8, theta): squared lengths 0.0753886386 + 0.02051519046 = 0.09590382906 ; generation share 0.2139142
+   k+ on the roots that move the generation: alpha_6: -0.0662798426883, alpha_7: -0.0538689077596, alpha_8: -0.043781926835, theta: -0.191967777891
+   (2c) tick's labels: ell = sum_i m_i c_i + sum_p q_p c'_p with m_i = <ell, c_i> (still five: colour 0,1,2; weak 3,4) = ['-0.08675752462', '0.005245259409', '-0.1615327396', '0.05875830952', '0.1842866953']
+        and q_p = <ell, c'_p> (the ring of five, places 1,2,3,4,X) = ['-0.01013466117', '0.04352588699', '0.1095493658', '-0.0891933478', '-0.05374724385'] ; sums 1.94e-62, -9.72e-63
+        so k+(a) = sum_i m_i y_i(a) + sum_p q_p y'_p(a);  Y-part (2,2,2,-3,-3)/30 . m = -0.0405075008 per unit of f_A/... ; squared share of the ring-of-five places: 0.25903551
+
+   (3a) older labels, the 16 states on the four seats (copies 1..4): k+ and log_lambda |ratio to seat 1|
+      d     col (-1, 1)  T3 -1/2   k+ = ['0.06220473', '0.008335823', '-0.0354461', '0.1565217']   log_lam|k_j/k_1| = ['-9.6939', '-2.7126', '4.4506']
+      d     col (0, -1)  T3 -1/2   k+ = ['0.2047644', '0.1508955', '0.1071135', '0.2990813']   log_lam|k_j/k_1| = ['-1.4724', '-3.1253', '1.8273']
+      d     col (1, 0)   T3 -1/2   k+ = ['-0.05366055', '-0.1075295', '-0.1513114', '0.0406564']   log_lam|k_j/k_1| = ['3.3525', '5.0', '-1.3385']
+      d^c   col (-1, 0)  T3 0      k+ = ['0.1387409', '0.08487199', '0.04109006', '0.2330578']   log_lam|k_j/k_1| = ['-2.3704', '-5.869', '2.5017']
+      d^c   col (0, 1)   T3 0      k+ = ['-0.119684', '-0.1735529', '-0.2173349', '-0.02536708']   log_lam|k_j/k_1| = ['1.7924', '2.8774', '-7.4827']
+      d^c   col (1, -1)  T3 0      k+ = ['0.02287562', '-0.03099329', '-0.07477521', '0.1171926']   log_lam|k_j/k_1| = ['1.4648', '5.7126', '7.8798']
+      e     col (0, 0)   T3 -1/2   k+ = ['0.2329103', '0.1790414', '0.1352595', '0.3272273']   log_lam|k_j/k_1| = ['-1.2687', '-2.6212', '1.6399']
+      e^c   col (0, 0)   T3 0      k+ = ['-0.14783', '-0.2016989', '-0.2454808', '-0.05351305']   log_lam|k_j/k_1| = ['1.4986', '2.4461', '-4.901']
+      nu    col (0, 0)   T3 1/2    k+ = ['0.03840229', '-0.01546662', '-0.05924854', '0.1327192']   log_lam|k_j/k_1| = ['-4.3864', '2.0914', '5.9813']
+      nu^c  col (0, 0)   T3 0      k+ = ['-0.06627984', '-0.1201488', '-0.1639307', '0.0280371']   log_lam|k_j/k_1| = ['2.869', '4.3677', '-4.1497']
+      u     col (-1, 1)  T3 1/2    k+ = ['-0.1323033', '-0.1861722', '-0.2299542', '-0.03798638']   log_lam|k_j/k_1| = ['1.6475', '2.6662', '-6.0187']
+      u     col (0, -1)  T3 1/2    k+ = ['0.01025633', '-0.04361258', '-0.08739451', '0.1045733']   log_lam|k_j/k_1| = ['6.9813', '10.334', '11.199']
+      u     col (1, 0)   T3 1/2    k+ = ['-0.2481686', '-0.3020375', '-0.3458194', '-0.1538517']   log_lam|k_j/k_1| = ['0.94748', '1.6004', '-2.3061']
+      u^c   col (-1, 0)  T3 0      k+ = ['0.220291', '0.1664221', '0.1226402', '0.314608']   log_lam|k_j/k_1| = ['-1.3525', '-2.8249', '1.7189']
+      u^c   col (0, 1)   T3 0      k+ = ['-0.03813388', '-0.09200278', '-0.1357847', '0.05618307']   log_lam|k_j/k_1| = ['4.2478', '6.1253', '1.869']
+      u^c   col (1, -1)  T3 0      k+ = ['0.1044258', '0.05055686', '0.006774936', '0.1987427']   log_lam|k_j/k_1| = ['-3.4986', '-13.193', '3.1039']
+      the three shifts seat j - seat 1 are the same roots for all 16 states: True ; additive constants k+(carrier_j), j = 2,3,4: ['-0.05386890776', '-0.09765083459', '0.0943169433']
+      EXACT test k+(seat j) = +-lambda^r k+(seat i), r = 0..60, all 16 states, all ordered seat pairs: hits: [(('d', (1, 0), '-1/2'), 1, 3, 1, 5)]
+      largest ratio between two seats of one state: 29.334996 ; smallest: 0.034088977
+
+   (3b) tick's labels: orbits of W^6 (place -> next place; kind, colour state, T3 kept); k+ on the five places and log_lambda|k(next)/k|
+      orbits of W^6: Counter({5: 44, 1: 20})
+      L            T3 -1/2  col ('0', '0', '0')        from place 14  (E,Q)=(15, 15)  k+ = ['0.283615', '0.194508', '0.084872', '0.229954', '0.128485']  log_lam|next/this| = ['-1.819', '-4.0', '4.807', '-2.807', '3.819']  sum = -6.2e-61
+      L            T3 1/2   col ('0', '0', '0')        from place 14  (E,Q)=(15, 15)  k+ = ['0.158086', '0.0689797', '-0.0406564', '0.104426', '0.00295619']  log_lam|next/this| = ['-4.0', '-2.55', '4.55', '-17.19', '19.19']  sum = 2.5e-60
+      Lbar         T3 -1/2  col ('0', '0', '0')        from place 13  (E,Q)=(15, 15)  k+ = ['0.0406564', '-0.104426', '-0.00295619', '-0.158086', '-0.0689797']  log_lam|next/this| = ['4.55', '-17.19', '19.19', '-4.0', '-2.55']  sum = 1.2e-60
+      Lbar         T3 1/2   col ('0', '0', '0')        from place 13  (E,Q)=(15, 15)  k+ = ['-0.084872', '-0.229954', '-0.128485', '-0.283615', '-0.194508']  log_lam|next/this| = ['4.807', '-2.807', '3.819', '-1.819', '-4.0']  sum = -6.2e-61
+      Q            T3 -1/2  col ('-2/3', '1/3', '1/3') from place 4   (E,Q)=(14, 16)  k+ = ['0.117193', '0.0817465', '0.0381339', '-0.0155267', '-0.0815502']  log_lam|next/this| = ['-1.737', '-3.678', '-4.334', '8.0', '1.749']  sum = 7.8e-61
+      Q            T3 1/2   col ('-2/3', '1/3', '1/3') from place 4   (E,Q)=(14, 16)  k+ = ['-0.00833582', '-0.0437819', '-0.0873945', '-0.141055', '-0.207079']  log_lam|next/this| = ['8.0', '3.334', '2.309', '1.852', '-15.49']  sum = 0.0
+      Qbar         T3 -1/2  col ('-1/3', '-1/3', '2/3') from place 3   (E,Q)=(14, 16)  k+ = ['0.132303', '-0.0664394', '-0.0309933', '0.0126193', '0.0662798']  log_lam|next/this| = ['-3.322', '-3.678', '-4.334', '8.0', '3.334']  sum = 6.2e-61
+      Qbar         T3 1/2   col ('-1/3', '-1/3', '2/3') from place 3   (E,Q)=(14, 16)  k+ = ['0.00677494', '-0.191968', '-0.156522', '-0.112909', '-0.0592485']  log_lam|next/this| = ['16.13', '-0.9846', '-1.575', '-3.11', '-10.46']  sum = 0.0
+      d^c          T3 0     col ('-1/3', '-1/3', '2/3') from place 14  (E,Q)=(16, 14)  k+ = ['-0.0622047', '-0.151311', '-0.260947', '-0.115865', '-0.217335']  log_lam|next/this| = ['4.287', '2.629', '-3.916', '3.034', '-6.034']  sum = 0.0
+      dbar         T3 0     col ('-2/3', '1/3', '1/3') from place 13  (E,Q)=(16, 14)  k+ = ['0.186172', '0.0410901', '0.14256', '-0.0125705', '0.0765362']  log_lam|next/this| = ['-7.287', '6.0', '-11.71', '8.713', '4.287']  sum = 6.2e-61
+      e^c          T3 0     col ('0', '0', '0')        from place 4   (E,Q)=(24, 6)  k+ = ['-0.153852', '-0.189298', '-0.23291', '-0.286571', '-0.352594']  log_lam|next/this| = ['1.0', '1.0', '1.0', '1.0', '-4.0']  sum = -6.2e-61
+      ebar         T3 0     col ('0', '0', '0')        from place 3   (E,Q)=(24, 6)  k+ = ['0.352594', '0.153852', '0.189298', '0.23291', '0.286571']  log_lam|next/this| = ['-4.0', '1.0', '1.0', '1.0', '1.0']  sum = -9.3e-61
+      nu^c/singlet T3 0     col ('0', '0', '0')        from place -   (E,Q)=(18, 12)  k+ = ['0.198743', '-0.0354461', '-0.0436126', '-0.0536605', '-0.0660235']  log_lam|next/this| = ['-8.315', '1.0', '1.0', '1.0', '5.315']  sum = -6.2e-61
+      u^c          T3 0     col ('-1/3', '-1/3', '2/3') from place 4   (E,Q)=(18, 12)  k+ = ['0.170706', '0.13526', '0.0916469', '0.0379864', '-0.0280371']  log_lam|next/this| = ['-1.123', '-1.877', '-4.248', '-1.465', '8.713']  sum = 0.0
+      ubar(u)      T3 0     col ('-2/3', '1/3', '1/3') from place 3   (E,Q)=(18, 12)  k+ = ['-0.0467381', '-0.245481', '-0.210035', '-0.166422', '-0.112762']  log_lam|next/this| = ['8.0', '-0.7522', '-1.123', '-1.877', '-4.248']  sum = -6.2e-61
+      (E11: one orbit per (kind, T3) listed)
+      EXACT test k+(next place) = +-lambda^r k+(this place), r = 0..30, all 220 steps: hits by (sign, r): {(1, 8): 20, (1, 1): 20, (1, 6): 2} ; steps with six empty ticks in a row: {'six empty ticks': 2}
+      spread max|k+|/min|k+| over the five places of one state: min 2.06551, median 7.95121, max 53.4764  (lambda^6 = 3.4694433, lambda^24 = 144.89026, lambda^30 = 502.6885248)
+      (3c) steps with k+(next) = lambda^(n-3) k+(this) exactly (n - 3 = 8 = the length of E_n's long arm, E_n = T(2,3,n-3)): 20
+          polynomial identity (no lambda put in): B_this(x) (x^3 + x^2 - 1) + B_next(x) x (x^3 - x - 1) = 0, B_a(x) = sum_{t=1..30} g_t(a) x^(30-t): True ; x^3 - x - 1 divides B_this: True ; roots of E8 whose bit polynomial x^3 - x - 1 divides: 30
+      all ordered pairs of places of one state (880 pairs), exact k+(q) = +lambda^r k+(p), r = 0..80: by r: {1: 20, 2: 24, 3: 24, 4: 6, 6: 2, 8: 20, 10: 4, 11: 4}
+      one tick: k+(W a) = lambda k+(a) exactly on 126 of 240 roots (= the roots with g_1 = 0: 126)
+      longest run of empty ticks in a root's day (= longest exact geometric ladder k+, lambda k+, lambda^2 k+, ... along the tick): {0: 2, 1: 6, 2: 30, 3: 52, 4: 70, 5: 50, 6: 30} (run length: roots)
+
+   (4) the mass triangle a + b + h = 0
+      older labels: 12 lepton and 36 down triangles; k+(a) + k+(b) + k+(h) = 0 exactly: True ; lepton and down share h on all: True
+      k+(a_L) - k+(a_D) = -(k+(b_L) - k+(b_D)) exactly: True ; values by the quark's colour (p1,p3): {'(0, -1)': ['0.0281459664171'], '(-1, 1)': ['0.170705613009'], '(1, 0)': ['0.286570891819']}
+      the vector a_L - a_D by colour (one for each colour, the same for every generation pair): {'(0, -1)': [(1, 1, 2, 2, 1, 0, 0, 0)], '(-1, 1)': [(1, 1, 1, 2, 1, 0, 0, 0)], '(1, 0)': [(0, 1, 1, 2, 1, 0, 0, 0)]}
+      k+(h) over the 6 joining roots (older labels): ['-0.1793972935', '-0.1255283858', '-0.08174645895', '-0.03121144249', '0.01257048434', '0.0664393921']
+      what is NOT linear does tell them apart, e.g. the products of the legs k+(a) k+(b) and the boost-plane product k+(a) k-(b) + k-(a) k+(b): lepton/down, first six pairs: [('1.35141', '0.168574'), ('-13.5103', '0.583249'), ('-8.57588', '-0.242497'), ('1.27155', '0.165648'), ('13.6054', '0.366277'), ('-19.1276', '-0.49935')]
+      |lepton/down| of the boost-plane product of the legs over all 36 pairs: min 0.138003, max 51.6186
+
+-- order: c' tick(std) then s_n..s_10  [4, 2, 3, 5, 1, 6, 7, 8, 0, 11, 10]
+   char poly: cyclotomic part [('x + 1', 1)] ; Salem factor x**10 - x**7 - x**5 - x**3 + 1  degree 10
+   lambda_11 = 1.2303914344072247027901779389752790175665744896618   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '1.513863082', '1.230391434']  ratios link(j+1)/link(j): ['1.51386308186', '0.81274948121']
+   u- (n_1 coordinate 1): link part ['1.0', '0.6605617192', '0.8127494812']
+   <u+,u+> = -4.78e-59, <u-,u-> = 0.0 (null), <u+,u-> = -6.4746270424316043221 ; E8 share of <u+,u->: 0.033039804258152 ; |ell - E8(u-)/<u+,u->| max = 1.17e-60
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.0029561875, max |k+| 0.35259437 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 6, (2, '-'): 10, (3, '+'): 5, (3, '-'): 11, (4, '+'): 12, (4, '-'): 4}
+
+-- order: b  s_n..s_10 then tick(std)  [11, 10, 4, 2, 3, 5, 1, 6, 7, 8, 0]
+   char poly: cyclotomic part [('x + 1', 1)] ; Salem factor x**10 - x**7 - x**5 - x**3 + 1  degree 10
+   lambda_11 = 1.2303914344072247027901779389752790175665744896618   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '0.8127494812', '0.6605617192']  ratios link(j+1)/link(j): ['0.81274948121', '0.81274948121']
+   u- (n_1 coordinate 1): link part ['1.0', '1.230391434', '1.513863082']
+   <u+,u+> = -6.22e-60, <u-,u-> = 2.64e-60 (null), <u+,u-> = -6.4746270424316043221 ; E8 share of <u+,u->: 0.033039804258152 ; |ell - E8(u-)/<u+,u->| max = 1.63e-60
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.0044752632, max |k+| 0.5337796 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 6, (2, '-'): 10, (3, '+'): 5, (3, '-'): 11, (4, '+'): 12, (4, '-'): 4}
+
+-- order: lit s_n first .. s_1 last  [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+   char poly: cyclotomic part [('x + 1', 1)] ; Salem factor x**10 - x**7 - x**5 - x**3 + 1  degree 10
+   lambda_11 = 1.2303914344072247027901779389752790175665744896618   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '0.8127494812', '0.6605617192']  ratios link(j+1)/link(j): ['0.81274948121', '0.81274948121']
+   u- (n_1 coordinate 1): link part ['1.0', '1.230391434', '1.513863082']
+   <u+,u+> = 2.49e-60, <u-,u-> = -2.97e-59 (null), <u+,u-> = -6.4746270424316043221 ; E8 share of <u+,u->: 0.033039804258152 ; |ell - E8(u-)/<u+,u->| max = 9.33e-61
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.0044752632, max |k+| 0.5337796 ; sign by older copy (copy, sign): {(1, '+'): 3, (1, '-'): 13, (2, '+'): 3, (2, '-'): 13, (3, '+'): 4, (3, '-'): 12, (4, '+'): 16}
+
+-- order: bip  [1, 4, 6, 8, 10, 2, 3, 5, 7, 9, 11]
+   char poly: cyclotomic part [('x + 1', 1)] ; Salem factor x**10 - x**7 - x**5 - x**3 + 1  degree 10
+   lambda_11 = 1.2303914344072247027901779389752790175665744896618   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '0.6605617192', '0.8127494812']  ratios link(j+1)/link(j): ['0.660561719208', '1.23039143441']
+   u- (n_1 coordinate 1): link part ['1.0', '1.513863082', '1.230391434']
+   <u+,u+> = -1.37e-59, <u-,u-> = 1.26e-59 (null), <u+,u-> = -6.4746270424316043221 ; E8 share of <u+,u->: 0.033039804258152 ; |ell - E8(u-)/<u+,u->| max = 4.98e-60
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.0044752632, max |k+| 0.5337796 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 3, (2, '-'): 13, (3, '+'): 6, (3, '-'): 10, (4, '+'): 15, (4, '-'): 1}
+
+   orders compared at E11: lambda equal for all: True ; E8 share of <u+,u-> by order: {'c': '0.03303980426', "c'": '0.03303980426', 'b': '0.03303980426', 'lit': '0.03303980426', 'bip': '0.03303980426'}
+
+==============================================================================================================
+E12  (4 links)
+
+-- order: c  tick(std) then s_10..s_n  [4, 2, 3, 5, 1, 6, 7, 8, 0, 10, 11, 12]
+   char poly: cyclotomic part [('x**2 + x + 1', 1)] ; Salem factor x**10 - x**8 - x**5 - x**2 + 1  degree 10
+   lambda_12 = 1.2612309611371388519466715030744833359065615128239   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '1.261230961', '1.590703537', '2.006244551']  ratios link(j+1)/link(j): ['1.26123096114', '1.26123096114', '1.26123096114']
+   u- (n_1 coordinate 1): link part ['1.0', '0.7928761907', '0.6286526537', '0.4984437213']
+   <u+,u+> = -2.36e-59, <u-,u-> = 2.26e-60 (null), <u+,u-> = -12.200541767531116657 ; E8 share of <u+,u->: -0.0741918153916578 ; |ell - E8(u-)/<u+,u->| max = 1.17e-60
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.002651514, max |k+| 0.22918131 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 6, (2, '-'): 10, (3, '+'): 5, (3, '-'): 11, (4, '+'): 12, (4, '-'): 4}
+
+   (2a) c(a) = W a + (bit) on one link: E8 part = W a on 240 of 240 and one link coordinate = +-g_1(a): True  (link, sign): count {(4, 1): 114}
+   EXACT in Q(lambda): (lambda^30 - 1) k+(a) = kappa * sum_{t=1..30} lambda^(30-t) g_t(a) on all 240 roots: True  ; kappa = k+(+ n_4) = 0.19847715703917912507
+     i.e.  ell = kappa (lambda W - 1)^(-1) theta : the day's thirty bits read as a polynomial in lambda (the resolvent of the tick at 1/lambda).
+   squared length of ell: 0.0420141186906 ; parts on the tick's rings (fixed line, two, three, five): {'1': '0.01924201327', '2': '0.003852132517', '3': '0.00681790442', '5': '0.01210206849'} ; shares: {'1': '0.457989', '2': '0.0916866', '3': '0.162277', '5': '0.288048'}
+     (by the resolvent: the fixed line is weighted 1/(lambda-1) = 3.82803, the ring of two 1/(lambda+1) = 0.442237, of three 1/|lambda zeta_3 - 1| = 0.509519, of five 1/|lambda zeta_5^j - 1| = 0.743044, 0.464668)
+
+   (2b) older labels:  k+(a) = (-0.05417813187) Y + (-0.1278288547) T3 + (-0.08157465198) p1 + (-0.08810894071) p3 + (-0.04801424814) B-L + (0.005057697322) c6 + (-0.03405922637) c7 + (-0.02700474966) c8
+   label-free: ell = (part in the D5 of one generation, nodes 1..5) + (part in the span of alpha_7, alpha_8, theta): squared lengths 0.03161872629 + 0.01039539241 = 0.04201411869 ; generation share 0.24742617
+   k+ on the roots that move the generation: alpha_6: -0.0429565508148, alpha_7: -0.0340592263736, alpha_8: -0.0270047496637, theta: -0.135956389162
+   (2c) tick's labels: ell = sum_i m_i c_i + sum_p q_p c'_p with m_i = <ell, c_i> (still five: colour 0,1,2; weak 3,4) = ['-0.05513855229', '0.009848413516', '-0.1066651702', '0.03209068308', '0.1198646259']
+        and q_p = <ell, c'_p> (the ring of five, places 1,2,3,4,X) = ['-0.007879870219', '0.02975709512', '0.07722600108', '-0.06138190206', '-0.03772132392'] ; sums 9.72e-63, -7.29e-62
+        so k+(a) = sum_i m_i y_i(a) + sum_p q_p y'_p(a);  Y-part (2,2,2,-3,-3)/30 . m = -0.02532588483 per unit of f_A/... ; squared share of the ring-of-five places: 0.28804766
+
+   (3a) older labels, the 16 states on the four seats (copies 1..4): k+ and log_lambda |ratio to seat 1|
+      d     col (-1, 1)  T3 -1/2   k+ = ['0.0374034', '0.003344172', '-0.02366058', '0.1122958']   log_lam|k_j/k_1| = ['-10.404', '-1.9732', '4.7369']
+      d     col (0, -1)  T3 -1/2   k+ = ['0.1320466', '0.0979874', '0.07098265', '0.206939']   log_lam|k_j/k_1| = ['-1.2854', '-2.6745', '1.9358']
+      d     col (1, 0)   T3 -1/2   k+ = ['-0.03763697', '-0.07169619', '-0.09870094', '0.03725545']   log_lam|k_j/k_1| = ['2.7768', '4.1541', '-0.043899']
+      d^c   col (-1, 0)  T3 0      k+ = ['0.08457772', '0.0505185', '0.02351375', '0.1594701']   log_lam|k_j/k_1| = ['-2.2204', '-5.5155', '2.7325']
+      d^c   col (0, 1)   T3 0      k+ = ['-0.08510587', '-0.1191651', '-0.1461698', '-0.01021346']   log_lam|k_j/k_1| = ['1.4504', '2.3305', '-9.1353']
+      d^c   col (1, -1)  T3 0      k+ = ['0.009537358', '-0.02452187', '-0.05152662', '0.08442977']   log_lam|k_j/k_1| = ['4.0689', '7.2683', '9.396']
+      e     col (0, 0)   T3 -1/2   k+ = ['0.1440754', '0.1100162', '0.08301146', '0.2189679']   log_lam|k_j/k_1| = ['-1.1621', '-2.3756', '1.8036']
+      e^c   col (0, 0)   T3 0      k+ = ['-0.09713468', '-0.1311939', '-0.1581987', '-0.02224227']   log_lam|k_j/k_1| = ['1.2951', '2.1016', '-6.3515']
+      nu    col (0, 0)   T3 1/2    k+ = ['0.01624658', '-0.01781264', '-0.04481739', '0.091139']   log_lam|k_j/k_1| = ['0.39651', '4.3721', '7.4304']
+      nu^c  col (0, 0)   T3 0      k+ = ['-0.04295655', '-0.07701578', '-0.1040205', '0.03193586']   log_lam|k_j/k_1| = ['2.5155', '3.8106', '-1.2774']
+      u     col (-1, 1)  T3 1/2    k+ = ['-0.09042546', '-0.1244847', '-0.1514894', '-0.01553304']   log_lam|k_j/k_1| = ['1.3773', '2.2232', '-7.59']
+      u     col (0, -1)  T3 1/2    k+ = ['0.004217773', '-0.02984145', '-0.0568462', '0.07911019']   log_lam|k_j/k_1| = ['8.4304', '11.207', '12.631']
+      u     col (1, 0)   T3 1/2    k+ = ['-0.1654658', '-0.199525', '-0.2265298', '-0.09057341']   log_lam|k_j/k_1| = ['0.80648', '1.3534', '-2.5964']
+      u^c   col (-1, 0)  T3 0      k+ = ['0.1387559', '0.1046966', '0.07769188', '0.2136483']   log_lam|k_j/k_1| = ['-1.2135', '-2.4989', '1.8597']
+      u^c   col (0, 1)   T3 0      k+ = ['-0.03092774', '-0.06498697', '-0.09199172', '0.04396467']   log_lam|k_j/k_1| = ['3.1994', '4.6967', '1.5155']
+      u^c   col (1, -1)  T3 0      k+ = ['0.06371549', '0.02965626', '0.002651514', '0.1386079']   log_lam|k_j/k_1| = ['-3.2951', '-13.699', '3.3488']
+      the three shifts seat j - seat 1 are the same roots for all 16 states: True ; additive constants k+(carrier_j), j = 2,3,4: ['-0.03405922637', '-0.06106397604', '0.07489241312']
+      EXACT test k+(seat j) = +-lambda^r k+(seat i), r = 0..60, all 16 states, all ordered seat pairs: hits: none
+      largest ratio between two seats of one state: 52.275004 ; smallest: 0.019129602
+
+   (3b) tick's labels: orbits of W^6 (place -> next place; kind, colour state, T3 kept); k+ on the five places and log_lambda|k(next)/k|
+      orbits of W^6: Counter({5: 44, 1: 20})
+      L            T3 -1/2  col ('0', '0', '0')        from place 14  (E,Q)=(15, 15)  k+ = ['0.189126', '0.127829', '0.0505185', '0.151489', '0.0803599']  log_lam|next/this| = ['-1.688', '-4.0', '4.732', '-2.732', '3.688']  sum = -1.2e-60
+      L            T3 -1/2  col ('0', '0', '0')        from place 4X  (E,Q)=(15, 15)  k+ = ['0.218968', '0.165466', '0.0979874', '0.0128815', '0.104021']  log_lam|next/this| = ['-1.207', '-2.257', '-8.743', '9.0', '3.207']  sum = 3.1e-61
+      L            T3 1/2   col ('0', '0', '0')        from place 14  (E,Q)=(15, 15)  k+ = ['0.101352', '0.0400549', '-0.0372554', '0.0637155', '-0.00741399']  log_lam|next/this| = ['-4.0', '-0.3122', '2.312', '-9.268', '11.27']  sum = 0.0
+      L            T3 1/2   col ('0', '0', '0')        from place 4X  (E,Q)=(15, 15)  k+ = ['0.131194', '0.0776919', '0.0102135', '-0.0748924', '0.0162466']  log_lam|next/this| = ['-2.257', '-8.743', '8.584', '-6.584', '9.0']  sum = -1.2e-60
+      Lbar         T3 -1/2  col ('0', '0', '0')        from place 13  (E,Q)=(15, 15)  k+ = ['0.0372554', '-0.0637155', '0.00741399', '-0.101352', '-0.0400549']  log_lam|next/this| = ['2.312', '-9.268', '11.27', '-4.0', '-0.3122']  sum = -3.1e-61
+      Lbar         T3 -1/2  col ('0', '0', '0')        from place 23  (E,Q)=(15, 15)  k+ = ['0.0748924', '-0.0162466', '-0.131194', '-0.0776919', '-0.0102135']  log_lam|next/this| = ['-6.584', '9.0', '-2.257', '-8.743', '8.584']  sum = 0.0
+      Lbar         T3 1/2   col ('0', '0', '0')        from place 13  (E,Q)=(15, 15)  k+ = ['-0.0505185', '-0.151489', '-0.0803599', '-0.189126', '-0.127829']  log_lam|next/this| = ['4.732', '-2.732', '3.688', '-1.688', '-4.0']  sum = -1.2e-60
+      Lbar         T3 1/2   col ('0', '0', '0')        from place 23  (E,Q)=(15, 15)  k+ = ['-0.0128815', '-0.104021', '-0.218968', '-0.165466', '-0.0979874']  log_lam|next/this| = ['9.0', '3.207', '-1.207', '-2.257', '-8.743']  sum = 0.0
+      Q            T3 -1/2  col ('-2/3', '1/3', '1/3') from place 4   (E,Q)=(14, 16)  k+ = ['0.0844298', '0.0607692', '0.0309277', '-0.00670923', '-0.0541781']  log_lam|next/this| = ['-1.417', '-2.91', '-6.584', '9.0', '1.912']  sum = 1.6e-61
+      Q            T3 -1/2  col ('1/3', '-2/3', '1/3') from place 4   (E,Q)=(14, 16)  k+ = ['0.0194428', '-0.00421777', '-0.0340592', '-0.0716962', '-0.119165']  log_lam|next/this| = ['-6.584', '9.0', '3.207', '2.189', '-7.812']  sum = -6.2e-61
+      Q            T3 -1/2  col ('1/3', '1/3', '-2/3') from place 4   (E,Q)=(14, 16)  k+ = ['0.135956', '0.112296', '0.0824544', '0.0448174', '-0.00265151']  log_lam|next/this| = ['-0.8238', '-1.331', '-2.627', '-12.18', '16.96']  sum = 0.0
+      Q            T3 1/2   col ('-2/3', '1/3', '1/3') from place 4   (E,Q)=(14, 16)  k+ = ['-0.00334417', '-0.0270047', '-0.0568462', '-0.0944832', '-0.141952']  log_lam|next/this| = ['9.0', '3.207', '2.189', '1.754', '-16.15']  sum = -2.5e-60
+      Q            T3 1/2   col ('1/3', '-2/3', '1/3') from place 4   (E,Q)=(14, 16)  k+ = ['-0.0683311', '-0.0919917', '-0.121833', '-0.15947', '-0.206939']  log_lam|next/this| = ['1.281', '1.211', '1.16', '1.123', '-4.774']  sum = 0.0
+      Q            T3 1/2   col ('1/3', '1/3', '-2/3') from place 4   (E,Q)=(14, 16)  k+ = ['0.0481824', '0.0245219', '-0.00531959', '-0.0429566', '-0.0904255']  log_lam|next/this| = ['-2.91', '-6.584', '9.0', '3.207', '-2.712']  sum = -3.1e-61
+      Qbar         T3 -1/2  col ('-1/3', '-1/3', '2/3') from place 3   (E,Q)=(14, 16)  k+ = ['0.0904255', '-0.0481824', '-0.0245219', '0.00531959', '0.0429566']  log_lam|next/this| = ['-2.712', '-2.91', '-6.584', '9.0', '3.207']  sum = -3.1e-61
+      Qbar         T3 -1/2  col ('-1/3', '2/3', '-1/3') from place 3   (E,Q)=(14, 16)  k+ = ['0.206939', '0.0683311', '0.0919917', '0.121833', '0.15947']  log_lam|next/this| = ['-4.774', '1.281', '1.211', '1.16', '1.123']  sum = -3.1e-61
+      Qbar         T3 -1/2  col ('2/3', '-1/3', '-1/3') from place 3   (E,Q)=(14, 16)  k+ = ['0.141952', '0.00334417', '0.0270047', '0.0568462', '0.0944832']  log_lam|next/this| = ['-16.15', '9.0', '3.207', '2.189', '1.754']  sum = -1.1e-60
+      Qbar         T3 1/2   col ('-1/3', '-1/3', '2/3') from place 3   (E,Q)=(14, 16)  k+ = ['0.00265151', '-0.135956', '-0.112296', '-0.0824544', '-0.0448174']  log_lam|next/this| = ['16.96', '-0.8238', '-1.331', '-2.627', '-12.18']  sum = 0.0
+      Qbar         T3 1/2   col ('-1/3', '2/3', '-1/3') from place 3   (E,Q)=(14, 16)  k+ = ['0.119165', '-0.0194428', '0.00421777', '0.0340592', '0.0716962']  log_lam|next/this| = ['-7.812', '-6.584', '9.0', '3.207', '2.189']  sum = -1.2e-60
+      Qbar         T3 1/2   col ('2/3', '-1/3', '-1/3') from place 3   (E,Q)=(14, 16)  k+ = ['0.0541781', '-0.0844298', '-0.0607692', '-0.0309277', '0.00670923']  log_lam|next/this| = ['1.912', '-1.417', '-2.91', '-6.584', '9.0']  sum = 0.0
+      d^c          T3 0     col ('-1/3', '-1/3', '2/3') from place 14  (E,Q)=(16, 14)  k+ = ['-0.0374034', '-0.0987009', '-0.176011', '-0.0750404', '-0.14617']  log_lam|next/this| = ['4.181', '2.492', '-3.673', '2.873', '-5.873']  sum = -6.2e-61
+      d^c          T3 0     col ('-1/3', '-1/3', '2/3') from place 4X  (E,Q)=(16, 14)  k+ = ['-0.00756194', '-0.061064', '-0.128542', '-0.213648', '-0.122509']  log_lam|next/this| = ['9.0', '3.207', '2.189', '-2.396', '-12.0']  sum = 0.0
+      d^c          T3 0     col ('-1/3', '2/3', '-1/3') from place 14  (E,Q)=(16, 14)  k+ = ['0.0791102', '0.0178126', '-0.0594977', '0.0414732', '-0.0296563']  log_lam|next/this| = ['-6.424', '5.196', '-1.555', '-1.445', '4.228']  sum = 0.0
+      d^c          T3 0     col ('-1/3', '2/3', '-1/3') from place 4X  (E,Q)=(16, 14)  k+ = ['0.108952', '0.0554496', '-0.0120288', '-0.0971347', '-0.00599569']  log_lam|next/this| = ['-2.91', '-6.584', '9.0', '-12.0', '12.49']  sum = 0.0
+      d^c          T3 0     col ('2/3', '-1/3', '-1/3') from place 14  (E,Q)=(16, 14)  k+ = ['0.0141232', '-0.0471743', '-0.124485', '-0.0235137', '-0.0946432']  log_lam|next/this| = ['5.196', '4.181', '-7.181', '6.0', '-8.196']  sum = 1.2e-60
+      d^c          T3 0     col ('2/3', '-1/3', '-1/3') from place 4X  (E,Q)=(16, 14)  k+ = ['0.0439647', '-0.00953736', '-0.0770158', '-0.162122', '-0.0709827']  log_lam|next/this| = ['-6.584', '9.0', '3.207', '-3.559', '-2.064']  sum = 0.0
+      dbar         T3 0     col ('-2/3', '1/3', '1/3') from place 13  (E,Q)=(16, 14)  k+ = ['0.124485', '0.0235137', '0.0946432', '-0.0141232', '0.0471743']  log_lam|next/this| = ['-7.181', '6.0', '-8.196', '5.196', '4.181']  sum = 1.2e-60
+      dbar         T3 0     col ('-2/3', '1/3', '1/3') from place 23  (E,Q)=(16, 14)  k+ = ['0.162122', '0.0709827', '-0.0439647', '0.00953736', '0.0770158']  log_lam|next/this| = ['-3.559', '-2.064', '-6.584', '9.0', '3.207']  sum = -3.1e-61
+      dbar         T3 0     col ('1/3', '-2/3', '1/3') from place 13  (E,Q)=(16, 14)  k+ = ['0.0594977', '-0.0414732', '0.0296563', '-0.0791102', '-0.0178126']  log_lam|next/this| = ['-1.555', '-1.445', '4.228', '-6.424', '5.196']  sum = -6.2e-61
+      dbar         T3 0     col ('1/3', '-2/3', '1/3') from place 23  (E,Q)=(16, 14)  k+ = ['0.0971347', '0.00599569', '-0.108952', '-0.0554496', '0.0120288']  log_lam|next/this| = ['-12.0', '12.49', '-2.91', '-6.584', '9.0']  sum = 0.0
+      dbar         T3 0     col ('1/3', '1/3', '-2/3') from place 13  (E,Q)=(16, 14)  k+ = ['0.176011', '0.0750404', '0.14617', '0.0374034', '0.0987009']  log_lam|next/this| = ['-3.673', '2.873', '-5.873', '4.181', '2.492']  sum = -6.2e-61
+      dbar         T3 0     col ('1/3', '1/3', '-2/3') from place 23  (E,Q)=(16, 14)  k+ = ['0.213648', '0.122509', '0.00756194', '0.061064', '0.128542']  log_lam|next/this| = ['-2.396', '-12.0', '9.0', '3.207', '2.189']  sum = 0.0
+      e^c          T3 0     col ('0', '0', '0')        from place 4   (E,Q)=(24, 6)  k+ = ['-0.0905734', '-0.114234', '-0.144075', '-0.181712', '-0.229181']  log_lam|next/this| = ['1.0', '1.0', '1.0', '1.0', '-4.0']  sum = 0.0
+      ebar         T3 0     col ('0', '0', '0')        from place 3   (E,Q)=(24, 6)  k+ = ['0.229181', '0.0905734', '0.114234', '0.144075', '0.181712']  log_lam|next/this| = ['-4.0', '1.0', '1.0', '1.0', '1.0']  sum = 0.0
+      nu^c/singlet T3 0     col ('0', '0', '0')        from place -   (E,Q)=(18, 12)  k+ = ['0.138608', '-0.0236606', '-0.0298415', '-0.037637', '-0.0474689']  log_lam|next/this| = ['-7.617', '1.0', '1.0', '1.0', '4.617']  sum = 1.2e-60
+      nu^c/singlet T3 0     col ('0', '0', '0')        from place -   (E,Q)=(18, 12)  k+ = ['0.114947', '-0.053502', '-0.0674784', '-0.0851059', '0.091139']  log_lam|next/this| = ['-3.295', '1.0', '1.0', '0.2951', '1.0']  sum = -1.6e-61
+      nu^c/singlet T3 0     col ('0', '0', '0')        from place -   (E,Q)=(18, 12)  k+ = ['0.0851059', '-0.091139', '-0.114947', '0.053502', '0.0674784']  log_lam|next/this| = ['0.2951', '1.0', '-3.295', '1.0', '1.0']  sum = -1.6e-61
+      nu^c/singlet T3 0     col ('0', '0', '0')        from place -   (E,Q)=(18, 12)  k+ = ['0.037637', '0.0474689', '-0.138608', '0.0236606', '0.0298415']  log_lam|next/this| = ['1.0', '4.617', '-7.617', '1.0', '1.0']  sum = 1.2e-60
+      u^c          T3 0     col ('-1/3', '-1/3', '2/3') from place 4   (E,Q)=(18, 12)  k+ = ['0.106672', '0.0830115', '0.05317', '0.015533', '-0.0319359']  log_lam|next/this| = ['-1.081', '-1.919', '-5.302', '3.106', '5.196']  sum = -6.2e-61
+      u^c          T3 0     col ('-1/3', '2/3', '-1/3') from place 4   (E,Q)=(18, 12)  k+ = ['0.223186', '0.199525', '0.169684', '0.132047', '0.0845777']  log_lam|next/this| = ['-0.4829', '-0.698', '-1.081', '-1.919', '4.181']  sum = 0.0
+      u^c          T3 0     col ('2/3', '-1/3', '-1/3') from place 4   (E,Q)=(18, 12)  k+ = ['0.158199', '0.134538', '0.104697', '0.0670597', '0.0195908']  log_lam|next/this| = ['-0.698', '-1.081', '-1.919', '-5.302', '9.0']  sum = 1.2e-60
+      ubar(u)      T3 0     col ('-2/3', '1/3', '1/3') from place 3   (E,Q)=(18, 12)  k+ = ['-0.0195908', '-0.158199', '-0.134538', '-0.104697', '-0.0670597']  log_lam|next/this| = ['9.0', '-0.698', '-1.081', '-1.919', '-5.302']  sum = 0.0
+      ubar(u)      T3 0     col ('1/3', '-2/3', '1/3') from place 3   (E,Q)=(18, 12)  k+ = ['-0.0845777', '-0.223186', '-0.199525', '-0.169684', '-0.132047']  log_lam|next/this| = ['4.181', '-0.4829', '-0.698', '-1.081', '-1.919']  sum = 0.0
+      ubar(u)      T3 0     col ('1/3', '1/3', '-2/3') from place 3   (E,Q)=(18, 12)  k+ = ['0.0319359', '-0.106672', '-0.0830115', '-0.05317', '-0.015533']  log_lam|next/this| = ['5.196', '-1.081', '-1.919', '-5.302', '3.106']  sum = -9.3e-61
+      (E12: all orbits listed)
+      EXACT test k+(next place) = +-lambda^r k+(this place), r = 0..30, all 220 steps: hits by (sign, r): {(1, 9): 20, (1, 1): 20, (1, 6): 2} ; steps with six empty ticks in a row: {'six empty ticks': 2}
+      spread max|k+|/min|k+| over the five places of one state: min 2.14847, median 12.5841, max 51.275  (lambda^6 = 4.0250172, lambda^24 = 262.46474, lambda^30 = 1056.425079)
+      (3c) steps with k+(next) = lambda^(n-3) k+(this) exactly (n - 3 = 9 = the length of E_n's long arm, E_n = T(2,3,n-3)): 20
+          polynomial identity (no lambda put in): B_this(x) (x^3 + x^2 - 1) + B_next(x) x (x^3 - x - 1) = 0, B_a(x) = sum_{t=1..30} g_t(a) x^(30-t): True ; x^3 - x - 1 divides B_this: True ; roots of E8 whose bit polynomial x^3 - x - 1 divides: 30
+          the 20 roots (this): kinds {'d^c': 3, 'Lbar': 2, 'dbar': 3, 'Q': 4, 'ubar(u)': 1, 'L': 2, 'Qbar': 4, 'u^c': 1} ; places {'12': 2, '34': 2, '4X': 2, '2': 2, '3': 2, '1X': 2, '23': 2, '4': 2, '1': 2, 'X': 2} ; closed under a -> -a: True ; rank 4 ; products among them: {-2: 20, -1: 120, 0: 120, 1: 120, 2: 20}
+          (E,Q) classes: {(16, 14): 6, (15, 15): 4, (14, 16): 8, (18, 12): 2} ; older-label kinds: {'other_triplet_or_10_6': 8, '-nu': 1, 'leptoquark_3_2': 2, '-d^c': 1, 'Higgs_10_6': 2, 'd': 1, 'd^c': 1, 'u': 1, '-u': 1, '-d': 1, 'nu': 1} ; day sums f: {-4: 1, -3: 2, -2: 3, -1: 4, 1: 4, 2: 3, 3: 2, 4: 1}
+          example: this = (-1, -1, -2, -2, -1, 0, 0, 0) d^c place 12, bits g_1..g_30 = [1, -1, -1, 1, 0, 0, 0, -1, 0, 1, 0, -1, 0, 0, 0, 1, -1, -1, 1, 0, 0, 0, -1, 0, 1, 0, -1, 0, 0, 0]
+                   B_this = x**3*(x + 1)*(x**2 - x + 1)*(x**3 - x - 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+                   next = (0, 0, 0, 0, 1, 1, 0, 0), bits = [0, -1, 0, 1, 0, -1, 0, 0, 0, 1, -1, -1, 1, 0, 0, 0, -1, 0, 1, 0, -1, 0, 0, 0, 1, -1, -1, 1, 0, 0]
+                   B_next = -x**2*(x + 1)*(x**2 - x + 1)*(x**3 + x**2 - 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+          e^c: bits [0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1] ; B = -(x + 1)*(x**2 - x + 1)*(x**2 + x + 1)*(x**4 - x**3 + x**2 - x + 1)*(x**8 - x**7 + x**5 - x**4 + x**3 - x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)
+      all ordered pairs of places of one state (880 pairs), exact k+(q) = +lambda^r k+(p), r = 0..80: by r: {1: 20, 2: 24, 3: 24, 4: 6, 6: 2, 9: 20, 11: 4, 12: 4}
+      one tick: k+(W a) = lambda k+(a) exactly on 126 of 240 roots (= the roots with g_1 = 0: 126)
+      longest run of empty ticks in a root's day (= longest exact geometric ladder k+, lambda k+, lambda^2 k+, ... along the tick): {0: 2, 1: 6, 2: 30, 3: 52, 4: 70, 5: 50, 6: 30} (run length: roots)
+
+   (4) the mass triangle a + b + h = 0
+      older labels: 12 lepton and 36 down triangles; k+(a) + k+(b) + k+(h) = 0 exactly: True ; lepton and down share h on all: True
+      k+(a_L) - k+(a_D) = -(k+(b_L) - k+(b_D)) exactly: True ; values by the quark's colour (p1,p3): {'(0, -1)': ['0.0120288113831'], '(-1, 1)': ['0.106672040834'], '(1, 0)': ['0.181712404071']}
+      the vector a_L - a_D by colour (one for each colour, the same for every generation pair): {'(0, -1)': [(1, 1, 2, 2, 1, 0, 0, 0)], '(-1, 1)': [(1, 1, 1, 2, 1, 0, 0, 0)], '(1, 0)': [(0, 1, 1, 2, 1, 0, 0, 0)]}
+      k+(h) over the 6 joining roots (older labels): ['-0.1218331692', '-0.0877739428', '-0.06076919314', '-0.01288152967', '0.01412321999', '0.04818244636']
+      what is NOT linear does tell them apart, e.g. the products of the legs k+(a) k+(b) and the boost-plane product k+(a) k-(b) + k-(a) k+(b): lepton/down, first six pairs: [('1.20768', '0.248156'), ('-19.8593', '0.788317'), ('-6.75008', '-0.467388'), ('1.16494', '0.267643'), ('10.4322', '0.585602'), ('-15.2635', '-1.21223')]
+      |lepton/down| of the boost-plane product of the legs over all 36 pairs: min 0.248156, max 125.273
+
+-- order: c' tick(std) then s_n..s_10  [4, 2, 3, 5, 1, 6, 7, 8, 0, 12, 11, 10]
+   char poly: cyclotomic part [('x**2 + x + 1', 1)] ; Salem factor x**10 - x**8 - x**5 - x**2 + 1  degree 10
+   lambda_12 = 1.2612309611371388519466715030744833359065615128239   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '2.006244551', '1.590703537', '1.261230961']  ratios link(j+1)/link(j): ['2.00624455127', '0.792876190653', '0.792876190653']
+   u- (n_1 coordinate 1): link part ['1.0', '0.4984437213', '0.6286526537', '0.7928761907']
+   <u+,u+> = -2.27e-59, <u-,u-> = 2.37e-60 (null), <u+,u-> = -12.200541767531116657 ; E8 share of <u+,u->: -0.0741918153916578 ; |ell - E8(u-)/<u+,u->| max = 1.17e-60
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.002651514, max |k+| 0.22918131 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 6, (2, '-'): 10, (3, '+'): 5, (3, '-'): 11, (4, '+'): 12, (4, '-'): 4}
+
+-- order: b  s_n..s_10 then tick(std)  [12, 11, 10, 4, 2, 3, 5, 1, 6, 7, 8, 0]
+   char poly: cyclotomic part [('x**2 + x + 1', 1)] ; Salem factor x**10 - x**8 - x**5 - x**2 + 1  degree 10
+   lambda_12 = 1.2612309611371388519466715030744833359065615128239   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '0.7928761907', '0.6286526537', '0.4984437213']  ratios link(j+1)/link(j): ['0.792876190653', '0.792876190653', '0.792876190653']
+   u- (n_1 coordinate 1): link part ['1.0', '1.261230961', '1.590703537', '2.006244551']
+   <u+,u+> = 1.76e-59, <u-,u-> = -1.71e-59 (null), <u+,u-> = -12.200541767531116657 ; E8 share of <u+,u->: -0.0741918153916578 ; |ell - E8(u-)/<u+,u->| max = 9.33e-61
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.0053195855, max |k+| 0.45979375 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 6, (2, '-'): 10, (3, '+'): 5, (3, '-'): 11, (4, '+'): 12, (4, '-'): 4}
+
+-- order: lit s_n first .. s_1 last  [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+   char poly: cyclotomic part [('x**2 + x + 1', 1)] ; Salem factor x**10 - x**8 - x**5 - x**2 + 1  degree 10
+   lambda_12 = 1.2612309611371388519466715030744833359065615128239   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '0.7928761907', '0.6286526537', '0.4984437213']  ratios link(j+1)/link(j): ['0.792876190653', '0.792876190653', '0.792876190653']
+   u- (n_1 coordinate 1): link part ['1.0', '1.261230961', '1.590703537', '2.006244551']
+   <u+,u+> = -6.65e-60, <u-,u-> = 1.77e-59 (null), <u+,u-> = -12.200541767531116657 ; E8 share of <u+,u->: -0.0741918153916578 ; |ell - E8(u-)/<u+,u->| max = 1.87e-60
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.0053195855, max |k+| 0.45979375 ; sign by older copy (copy, sign): {(1, '+'): 3, (1, '-'): 13, (2, '+'): 3, (2, '-'): 13, (3, '+'): 3, (3, '-'): 13, (4, '+'): 16}
+
+-- order: bip  [1, 4, 6, 8, 10, 12, 2, 3, 5, 7, 9, 11]
+   char poly: cyclotomic part [('x**2 + x + 1', 1)] ; Salem factor x**10 - x**8 - x**5 - x**2 + 1  degree 10
+   lambda_12 = 1.2612309611371388519466715030744833359065615128239   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '0.4984437213', '0.7928761907', '0.6286526537']  ratios link(j+1)/link(j): ['0.498443721313', '1.59070353733', '0.792876190653']
+   u- (n_1 coordinate 1): link part ['1.0', '2.006244551', '1.261230961', '1.590703537']
+   <u+,u+> = -2.94e-59, <u-,u-> = 1.52e-59 (null), <u+,u-> = -12.200541767531116657 ; E8 share of <u+,u->: -0.0741918153916578 ; |ell - E8(u-)/<u+,u->| max = 6.22e-61
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.0053195855, max |k+| 0.45979375 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 3, (2, '-'): 13, (3, '+'): 6, (3, '-'): 10, (4, '+'): 15, (4, '-'): 1}
+
+   orders compared at E12: lambda equal for all: True ; E8 share of <u+,u-> by order: {'c': '-0.07419181539', "c'": '-0.07419181539', 'b': '-0.07419181539', 'lit': '-0.07419181539', 'bip': '-0.07419181539'}
+
+==============================================================================================================
+E13  (5 links)
+
+-- order: c  tick(std) then s_10..s_n  [4, 2, 3, 5, 1, 6, 7, 8, 0, 10, 11, 12, 13]
+   char poly: cyclotomic part [('x + 1', 1), ('x**4 + 1', 1)] ; Salem factor x**8 - x**5 - x**4 - x**3 + 1  degree 8
+   lambda_13 = 1.2806381562677575967019025327106763015953133178194   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '1.280638156', '1.640034087', '2.10029023', '2.689711807']  ratios link(j+1)/link(j): ['1.28063815627', '1.28063815627', '1.28063815627', '1.28063815627']
+   u- (n_1 coordinate 1): link part ['1.0', '0.7808606944', '0.6097434241', '0.4761246735', '0.3717870432']
+   <u+,u+> = -9.09e-59, <u-,u-> = -1.94e-62 (null), <u+,u-> = -20.332654295533240205 ; E8 share of <u+,u->: -0.14149664164913 ; |ell - E8(u-)/<u+,u->| max = 2.33e-61
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.0011632907, max |k+| 0.15513143 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 6, (2, '-'): 10, (3, '+'): 5, (3, '-'): 11, (4, '+'): 12, (4, '-'): 4}
+
+   (2a) c(a) = W a + (bit) on one link: E8 part = W a on 240 of 240 and one link coordinate = +-g_1(a): True  (link, sign): count {(5, 1): 114}
+   EXACT in Q(lambda): (lambda^30 - 1) k+(a) = kappa * sum_{t=1..30} lambda^(30-t) g_t(a) on all 240 roots: True  ; kappa = k+(+ n_5) = 0.14099137035341183961
+     i.e.  ell = kappa (lambda W - 1)^(-1) theta : the day's thirty bits read as a polynomial in lambda (the resolvent of the tick at 1/lambda).
+   squared length of ell: 0.0196932815335 ; parts on the tick's rings (fixed line, two, three, five): {'1': '0.008413377421', '2': '0.001910919075', '3': '0.00338012893', '5': '0.005988856108'} ; shares: {'1': '0.427221', '2': '0.0970341', '3': '0.171639', '5': '0.304107'}
+     (by the resolvent: the fixed line is weighted 1/(lambda-1) = 3.56331, the ring of two 1/(lambda+1) = 0.438474, of three 1/|lambda zeta_3 - 1| = 0.505033, of five 1/|lambda zeta_5^j - 1| = 0.735502, 0.460671)
+
+   (2b) older labels:  k+(a) = (-0.03712431007) Y + (-0.08711036622) T3 + (-0.05541186462) p1 + (-0.06015200443) p3 + (-0.03073097202) B-L + (0.001742057486) c6 + (-0.02263630394) c7 + (-0.01767580001) c8
+   label-free: ell = (part in the D5 of one generation, nodes 1..5) + (part in the span of alpha_7, alpha_8, theta): squared lengths 0.01443417229 + 0.005259109246 = 0.01969328153 ; generation share 0.26705093
+   k+ on the roots that move the generation: alpha_6: -0.0289889145382, alpha_7: -0.0226363039367, alpha_8: -0.017675800011, theta: -0.09629228189
+   (2c) tick's labels: ell = sum_i m_i c_i + sum_p q_p c'_p with m_i = <ell, c_i> (still five: colour 0,1,2; weak 3,4) = ['-0.03685705031', '0.00919600319', '-0.07281806964', '0.01932904985', '0.08115006691']
+        and q_p = <ell, c'_p> (the ring of five, places 1,2,3,4,X) = ['-0.005888749106', '0.02065691727', '0.05465231052', '-0.0428032621', '-0.02661721659'] ; sums -1.94e-62, -2.43e-62
+        so k+(a) = sum_i m_i y_i(a) + sum_p q_p y'_p(a);  Y-part (2,2,2,-3,-3)/30 . m = -0.01674651946 per unit of f_A/... ; squared share of the ring-of-five places: 0.30410656
+
+   (3a) older labels, the 16 states on the four seats (copies 1..4): k+ and log_lambda |ratio to seat 1|
+      d     col (-1, 1)  T3 -1/2   k+ = ['0.02412606', '0.001489754', '-0.01618605', '0.08010624']   log_lam|k_j/k_1| = ['-11.258', '-1.6136', '4.8515']
+      d     col (0, -1)  T3 -1/2   k+ = ['0.0890182', '0.0663819', '0.0487061', '0.1449984']   log_lam|k_j/k_1| = ['-1.1862', '-2.4379', '1.9724']
+      d     col (1, 0)   T3 -1/2   k+ = ['-0.02654567', '-0.04918197', '-0.06685777', '0.02943451']   log_lam|k_j/k_1| = ['2.493', '3.7343', '0.41762']
+      d^c   col (-1, 0)  T3 0      k+ = ['0.05502281', '0.03238651', '0.01471071', '0.111003']   log_lam|k_j/k_1| = ['-2.1427', '-5.333', '2.8372']
+      d^c   col (0, 1)   T3 0      k+ = ['-0.06054106', '-0.08317736', '-0.1008532', '-0.004560882']   log_lam|k_j/k_1| = ['1.2842', '2.0632', '-10.454']
+      d^c   col (1, -1)  T3 0      k+ = ['0.004351085', '-0.01828522', '-0.03596102', '0.06033126']   log_lam|k_j/k_1| = ['5.804', '8.5383', '10.63']
+      e     col (0, 0)   T3 -1/2   k+ = ['0.09459037', '0.07195406', '0.05427826', '0.1505705']   log_lam|k_j/k_1| = ['-1.1058', '-2.2455', '1.8794']
+      e^c   col (0, 0)   T3 0      k+ = ['-0.06611322', '-0.08874953', '-0.1064253', '-0.01013305']   log_lam|k_j/k_1| = ['1.1904', '1.9246', '-7.5824']
+      nu    col (0, 0)   T3 1/2    k+ = ['0.007480001', '-0.0151563', '-0.0328321', '0.06346018']   log_lam|k_j/k_1| = ['2.8549', '5.9799', '8.6441']
+      nu^c  col (0, 0)   T3 0      k+ = ['-0.02898891', '-0.05162522', '-0.06930102', '0.02699126']   log_lam|k_j/k_1| = ['2.333', '3.5234', '-0.28865']
+      u     col (-1, 1)  T3 1/2    k+ = ['-0.06298431', '-0.08562061', '-0.1032964', '-0.00700413']   log_lam|k_j/k_1| = ['1.2413', '2.0', '-8.8794']
+      u     col (0, -1)  T3 1/2    k+ = ['0.001907836', '-0.02072847', '-0.03840427', '0.05788801']   log_lam|k_j/k_1| = ['9.6441', '12.137', '13.796']
+      u     col (1, 0)   T3 1/2    k+ = ['-0.113656', '-0.1362923', '-0.1539681', '-0.05767585']   log_lam|k_j/k_1| = ['0.73426', '1.2272', '-2.7423']
+      u^c   col (-1, 0)  T3 0      k+ = ['0.09214712', '0.06951082', '0.05183502', '0.1481273']   log_lam|k_j/k_1| = ['-1.1397', '-2.3259', '1.919']
+      u^c   col (0, 1)   T3 0      k+ = ['-0.02341675', '-0.04605305', '-0.06372885', '0.03256343']   log_lam|k_j/k_1| = ['2.7343', '4.0475', '1.333']
+      u^c   col (1, -1)  T3 0      k+ = ['0.04147539', '0.01883909', '0.001163291', '0.09745557']   log_lam|k_j/k_1| = ['-3.1904', '-14.448', '3.4537']
+      the three shifts seat j - seat 1 are the same roots for all 16 states: True ; additive constants k+(carrier_j), j = 2,3,4: ['-0.02263630394', '-0.04031210395', '0.05598017794']
+      EXACT test k+(seat j) = +-lambda^r k+(seat i), r = 0..60, all 16 states, all ordered seat pairs: hits: [(('u', (-1, 1), '1/2'), 1, 3, 1, 2)]
+      largest ratio between two seats of one state: 83.775766 ; smallest: 0.011936626
+
+   (3b) tick's labels: orbits of W^6 (place -> next place; kind, colour state, T3 kept); k+ on the five places and log_lambda|k(next)/k|
+      orbits of W^6: Counter({5: 44, 1: 20})
+      L            T3 -1/2  col ('0', '0', '0')        from place 14  (E,Q)=(15, 15)  k+ = ['0.129842', '0.0871104', '0.0323865', '0.103296', '0.053115']  log_lam|next/this| = ['-1.614', '-4.0', '4.689', '-2.689', '3.614']  sum = 3.1e-61
+      L            T3 1/2   col ('0', '0', '0')        from place 14  (E,Q)=(15, 15)  k+ = ['0.0680211', '0.0252893', '-0.0294345', '0.0414754', '-0.00870604']  log_lam|next/this| = ['-4.0', '0.6136', '1.386', '-6.311', '8.311']  sum = -1.2e-60
+      Lbar         T3 -1/2  col ('0', '0', '0')        from place 13  (E,Q)=(15, 15)  k+ = ['0.0294345', '-0.0414754', '0.00870604', '-0.0680211', '-0.0252893']  log_lam|next/this| = ['1.386', '-6.311', '8.311', '-4.0', '0.6136']  sum = -3.1e-61
+      Lbar         T3 1/2   col ('0', '0', '0')        from place 13  (E,Q)=(15, 15)  k+ = ['-0.0323865', '-0.103296', '-0.053115', '-0.129842', '-0.0871104']  log_lam|next/this| = ['4.689', '-2.689', '3.614', '-1.614', '-4.0']  sum = 0.0
+      Q            T3 -1/2  col ('-2/3', '1/3', '1/3') from place 4   (E,Q)=(14, 16)  k+ = ['0.0603313', '0.0441452', '0.0234167', '-0.00312892', '-0.0371243']  log_lam|next/this| = ['-1.263', '-2.563', '-8.137', '10.0', '1.963']  sum = 0.0
+      Q            T3 1/2   col ('-2/3', '1/3', '1/3') from place 4   (E,Q)=(14, 16)  k+ = ['-0.00148975', '-0.0176758', '-0.0384043', '-0.0649499', '-0.0989453']  log_lam|next/this| = ['10.0', '3.137', '2.124', '1.702', '-16.96']  sum = 2.5e-60
+      Qbar         T3 -1/2  col ('-1/3', '-1/3', '2/3') from place 3   (E,Q)=(14, 16)  k+ = ['0.0629843', '-0.0344713', '-0.0182852', '0.00244325', '0.0289889']  log_lam|next/this| = ['-2.437', '-2.563', '-8.137', '10.0', '3.137']  sum = -9.3e-61
+      Qbar         T3 1/2   col ('-1/3', '-1/3', '2/3') from place 3   (E,Q)=(14, 16)  k+ = ['0.00116329', '-0.0962923', '-0.0801062', '-0.0593778', '-0.0328321']  log_lam|next/this| = ['17.85', '-0.744', '-1.211', '-2.395', '-13.5']  sum = 0.0
+      d^c          T3 0     col ('-1/3', '-1/3', '2/3') from place 14  (E,Q)=(16, 14)  k+ = ['-0.0241261', '-0.0668578', '-0.121582', '-0.0506717', '-0.100853']  log_lam|next/this| = ['4.121', '2.418', '-3.538', '2.783', '-5.783']  sum = 6.2e-61
+      dbar         T3 0     col ('-2/3', '1/3', '1/3') from place 13  (E,Q)=(16, 14)  k+ = ['0.0856206', '0.0147107', '0.0648921', '-0.011835', '0.0308968']  log_lam|next/this| = ['-7.121', '6.0', '-6.879', '3.879', '4.121']  sum = -6.2e-61
+      e^c          T3 0     col ('0', '0', '0')        from place 4   (E,Q)=(24, 6)  k+ = ['-0.0576759', '-0.0738619', '-0.0945904', '-0.121136', '-0.155131']  log_lam|next/this| = ['1.0', '1.0', '1.0', '1.0', '-4.0']  sum = -6.2e-61
+      ebar         T3 0     col ('0', '0', '0')        from place 3   (E,Q)=(24, 6)  k+ = ['0.155131', '0.0576759', '0.0738619', '0.0945904', '0.121136']  log_lam|next/this| = ['-4.0', '1.0', '1.0', '1.0', '1.0']  sum = -6.2e-61
+      nu^c/singlet T3 0     col ('0', '0', '0')        from place -   (E,Q)=(18, 12)  k+ = ['0.0974556', '-0.016186', '-0.0207285', '-0.0265457', '-0.0339954']  log_lam|next/this| = ['-7.258', '1.0', '1.0', '1.0', '4.258']  sum = -6.2e-61
+      u^c          T3 0     col ('-1/3', '-1/3', '2/3') from place 4   (E,Q)=(18, 12)  k+ = ['0.0704643', '0.0542783', '0.0335498', '0.00700413', '-0.0269913']  log_lam|next/this| = ['-1.055', '-1.945', '-6.333', '5.454', '3.879']  sum = 0.0
+      ubar(u)      T3 0     col ('-2/3', '1/3', '1/3') from place 3   (E,Q)=(18, 12)  k+ = ['-0.00896976', '-0.106425', '-0.0902393', '-0.0695108', '-0.0429651']  log_lam|next/this| = ['10.0', '-0.667', '-1.055', '-1.945', '-6.333']  sum = -6.2e-61
+      (E13: one orbit per (kind, T3) listed)
+      EXACT test k+(next place) = +-lambda^r k+(this place), r = 0..30, all 220 steps: hits by (sign, r): {(1, 10): 20, (1, 1): 20, (1, 6): 2} ; steps with six empty ticks in a row: {'six empty ticks': 2}
+      spread max|k+|/min|k+| over the five places of one state: min 2.20156, median 11.8649, max 82.7758  (lambda^6 = 4.411219, lambda^24 = 378.64698, lambda^30 = 1670.294769)
+      (3c) steps with k+(next) = lambda^(n-3) k+(this) exactly (n - 3 = 10 = the length of E_n's long arm, E_n = T(2,3,n-3)): 20
+          polynomial identity (no lambda put in): B_this(x) (x^3 + x^2 - 1) + B_next(x) x (x^3 - x - 1) = 0, B_a(x) = sum_{t=1..30} g_t(a) x^(30-t): True ; x^3 - x - 1 divides B_this: True ; roots of E8 whose bit polynomial x^3 - x - 1 divides: 30
+      all ordered pairs of places of one state (880 pairs), exact k+(q) = +lambda^r k+(p), r = 0..80: by r: {1: 20, 2: 24, 3: 24, 4: 6, 6: 2, 10: 20, 12: 4, 13: 4}
+      one tick: k+(W a) = lambda k+(a) exactly on 126 of 240 roots (= the roots with g_1 = 0: 126)
+      longest run of empty ticks in a root's day (= longest exact geometric ladder k+, lambda k+, lambda^2 k+, ... along the tick): {0: 2, 1: 6, 2: 30, 3: 52, 4: 70, 5: 50, 6: 30} (run length: roots)
+
+   (4) the mass triangle a + b + h = 0
+      older labels: 12 lepton and 36 down triangles; k+(a) + k+(b) + k+(h) = 0 exactly: True ; lepton and down share h on all: True
+      k+(a_L) - k+(a_D) = -(k+(b_L) - k+(b_D)) exactly: True ; values by the quark's colour (p1,p3): {'(0, -1)': ['0.00557216497726'], '(-1, 1)': ['0.0704643092181'], '(1, 0)': ['0.121136034032']}
+      the vector a_L - a_D by colour (one for each colour, the same for every generation pair): {'(0, -1)': [(1, 1, 2, 2, 1, 0, 0, 0)], '(-1, 1)': [(1, 1, 1, 2, 1, 0, 0, 0)], '(1, 0)': [(0, 1, 1, 2, 1, 0, 0, 0)]}
+      k+(h) over the 6 joining roots (older labels): ['-0.08445732099', '-0.06182101705', '-0.04414521704', '-0.005840839112', '0.0118349609', '0.03447126484']
+      what is NOT linear does tell them apart, e.g. the products of the legs k+(a) k+(b) and the boost-plane product k+(a) k-(b) + k-(a) k+(b): lepton/down, first six pairs: [('1.13401', '0.285226'), ('-28.5604', '0.87322'), ('-6.14651', '-0.629059'), ('1.10799', '0.314336'), ('9.12304', '0.684942'), ('-14.018', '-1.85602')]
+      |lepton/down| of the boost-plane product of the legs over all 36 pairs: min 0.285226, max 6.87011e+61
+
+-- order: c' tick(std) then s_n..s_10  [4, 2, 3, 5, 1, 6, 7, 8, 0, 13, 12, 11, 10]
+   char poly: cyclotomic part [('x + 1', 1), ('x**4 + 1', 1)] ; Salem factor x**8 - x**5 - x**4 - x**3 + 1  degree 8
+   lambda_13 = 1.2806381562677575967019025327106763015953133178194   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '2.689711807', '2.10029023', '1.640034087', '1.280638156']  ratios link(j+1)/link(j): ['2.68971180747', '0.780860694417', '0.780860694417', '0.780860694417']
+   u- (n_1 coordinate 1): link part ['1.0', '0.3717870432', '0.4761246735', '0.6097434241', '0.7808606944']
+   <u+,u+> = -9.4e-59, <u-,u-> = 9.33e-61 (null), <u+,u-> = -20.332654295533240205 ; E8 share of <u+,u->: -0.14149664164913 ; |ell - E8(u-)/<u+,u->| max = 2.72e-61
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.0011632907, max |k+| 0.15513143 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 6, (2, '-'): 10, (3, '+'): 5, (3, '-'): 11, (4, '+'): 12, (4, '-'): 4}
+
+-- order: b  s_n..s_10 then tick(std)  [13, 12, 11, 10, 4, 2, 3, 5, 1, 6, 7, 8, 0]
+   char poly: cyclotomic part [('x + 1', 1), ('x**4 + 1', 1)] ; Salem factor x**8 - x**5 - x**4 - x**3 + 1  degree 8
+   lambda_13 = 1.2806381562677575967019025327106763015953133178194   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '0.7808606944', '0.6097434241', '0.4761246735', '0.3717870432']  ratios link(j+1)/link(j): ['0.780860694417', '0.780860694417', '0.780860694417', '0.780860694417']
+   u- (n_1 coordinate 1): link part ['1.0', '1.280638156', '1.640034087', '2.10029023', '2.689711807']
+   <u+,u+> = 6.44e-60, <u-,u-> = -1.74e-59 (null), <u+,u-> = -20.332654295533240205 ; E8 share of <u+,u->: -0.14149664164913 ; |ell - E8(u-)/<u+,u->| max = 7.0e-61
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.0031289168, max |k+| 0.41725883 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 6, (2, '-'): 10, (3, '+'): 5, (3, '-'): 11, (4, '+'): 12, (4, '-'): 4}
+
+-- order: lit s_n first .. s_1 last  [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+   char poly: cyclotomic part [('x + 1', 1), ('x**4 + 1', 1)] ; Salem factor x**8 - x**5 - x**4 - x**3 + 1  degree 8
+   lambda_13 = 1.2806381562677575967019025327106763015953133178194   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '0.7808606944', '0.6097434241', '0.4761246735', '0.3717870432']  ratios link(j+1)/link(j): ['0.780860694417', '0.780860694417', '0.780860694417', '0.780860694417']
+   u- (n_1 coordinate 1): link part ['1.0', '1.280638156', '1.640034087', '2.10029023', '2.689711807']
+   <u+,u+> = 1.46e-60, <u-,u-> = 1.62e-58 (null), <u+,u-> = -20.332654295533240205 ; E8 share of <u+,u->: -0.14149664164913 ; |ell - E8(u-)/<u+,u->| max = 1.09e-60
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.0031289168, max |k+| 0.41725883 ; sign by older copy (copy, sign): {(1, '+'): 3, (1, '-'): 13, (2, '+'): 3, (2, '-'): 13, (3, '+'): 3, (3, '-'): 13, (4, '+'): 16}
+
+-- order: bip  [1, 4, 6, 8, 10, 12, 2, 3, 5, 7, 9, 11, 13]
+   char poly: cyclotomic part [('x + 1', 1), ('x**4 + 1', 1)] ; Salem factor x**8 - x**5 - x**4 - x**3 + 1  degree 8
+   lambda_13 = 1.2806381562677575967019025327106763015953133178194   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '0.3717870432', '0.7808606944', '0.4761246735', '0.6097434241']  ratios link(j+1)/link(j): ['0.371787043215', '2.10029022976', '0.609743424085', '1.28063815627']
+   u- (n_1 coordinate 1): link part ['1.0', '2.689711807', '1.280638156', '2.10029023', '1.640034087']
+   <u+,u+> = -8.71e-60, <u-,u-> = 9.18e-59 (null), <u+,u-> = -20.332654295533240205 ; E8 share of <u+,u->: -0.14149664164913 ; |ell - E8(u-)/<u+,u->| max = 2.49e-60
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.0031289168, max |k+| 0.41725883 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 3, (2, '-'): 13, (3, '+'): 6, (3, '-'): 10, (4, '+'): 15, (4, '-'): 1}
+
+   orders compared at E13: lambda equal for all: True ; E8 share of <u+,u-> by order: {'c': '-0.1414966416', "c'": '-0.1414966416', 'b': '-0.1414966416', 'lit': '-0.1414966416', 'bip': '-0.1414966416'}
+
+==============================================================================================================
+E14  (6 links)
+
+-- order: c  tick(std) then s_10..s_n  [4, 2, 3, 5, 1, 6, 7, 8, 0, 10, 11, 12, 13, 14]
+   char poly: cyclotomic part [('x**4 + x**3 + x**2 + x + 1', 1)] ; Salem factor x**10 - x**8 - x**7 + x**5 - x**3 - x**2 + 1  degree 10
+   lambda_14 = 1.2934859531254541065199098837940953003964966219008   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '1.293485953', '1.673105911', '2.164138994', '2.799283389', '3.620833743']  ratios link(j+1)/link(j): ['1.29348595313', '1.29348595313', '1.29348595313', '1.29348595313']
+   u- (n_1 coordinate 1): link part ['1.0', '0.7731046461', '0.5976907938', '0.4620775296', '0.357234285', '0.2761794855']
+   <u+,u+> = -2.74e-58, <u-,u-> = -1.02e-59 (null), <u+,u-> = -31.661355636101183531 ; E8 share of <u+,u->: -0.184561974950859 ; |ell - E8(u-)/<u+,u->| max = 2.33e-61
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.00054661171, max |k+| 0.10761757 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 6, (2, '-'): 10, (3, '+'): 5, (3, '-'): 11, (4, '+'): 12, (4, '-'): 4}
+
+   (2a) c(a) = W a + (bit) on one link: E8 part = W a on 240 of 240 and one link coordinate = +-g_1(a): True  (link, sign): count {(6, 1): 114}
+   EXACT in Q(lambda): (lambda^30 - 1) k+(a) = kappa * sum_{t=1..30} lambda^(30-t) g_t(a) on all 240 roots: True  ; kappa = k+(+ n_6) = 0.10075712774632975613
+     i.e.  ell = kappa (lambda W - 1)^(-1) theta : the day's thirty bits read as a polynomial in lambda (the resolvent of the tick at 1/lambda).
+   squared length of ell: 0.00961932658299 ; parts on the tick's rings (fixed line, two, three, five): {'1': '0.00392876148', '2': '0.0009650046201', '3': '0.00170625046', '5': '0.003019310022'} ; shares: {'1': '0.408424', '2': '0.100319', '3': '0.177377', '5': '0.31388'}
+     (by the resolvent: the fixed line is weighted 1/(lambda-1) = 3.40732, the ring of two 1/(lambda+1) = 0.436017, of three 1/|lambda zeta_3 - 1| = 0.502101, of five 1/|lambda zeta_5^j - 1| = 0.730552, 0.45806)
+
+   (2b) older labels:  k+(a) = (-0.0259480473) Y + (-0.0606944257) T3 + (-0.03852671098) p1 + (-0.0419598662) p3 + (-0.02053067459) B-L + (0.0004701186706) c6 + (-0.01550890899) c7 + (-0.01199000959) c8
+   label-free: ell = (part in the D5 of one generation, nodes 1..5) + (part in the span of alpha_7, alpha_8, theta): squared lengths 0.006932034693 + 0.00268729189 = 0.009619326583 ; generation share 0.27936383
+   k+ on the roots that move the generation: alpha_6: -0.0200605559224, alpha_7: -0.0155089089865, alpha_8: -0.0119900095931, theta: -0.0686262714634
+   (2c) tick's labels: ell = sum_i m_i c_i + sum_p q_p c'_p with m_i = <ell, c_i> (still five: colour 0,1,2; weak 3,4) = ['-0.02537242718', '0.007483972946', '-0.05077386277', '0.01236522328', '0.05629709372']
+        and q_p = <ell, c'_p> (the ring of five, places 1,2,3,4,X) = ['-0.004340287241', '0.01453732497', '0.03895525119', '-0.03021763198', '-0.01893465695'] ; sums -1.46e-62, -1.22e-62
+        so k+(a) = sum_i m_i y_i(a) + sum_p q_p y'_p(a);  Y-part (2,2,2,-3,-3)/30 . m = -0.0114437195 per unit of f_A/... ; squared share of the ring-of-five places: 0.31387956
+
+   (3a) older labels, the 16 states on the four seats (copies 1..4): k+ and log_lambda |ratio to seat 1|
+      d     col (-1, 1)  T3 -1/2   k+ = ['0.01621594', '0.0007070346', '-0.01128298', '0.0573433']   log_lam|k_j/k_1| = ['-12.173', '-1.4094', '4.9081']
+      d     col (0, -1)  T3 -1/2   k+ = ['0.06160896', '0.04610006', '0.03411005', '0.1027363']   log_lam|k_j/k_1| = ['-1.1269', '-2.2974', '1.9871']
+      d     col (1, 0)   T3 -1/2   k+ = ['-0.01887761', '-0.03438652', '-0.04637653', '0.02224974']   log_lam|k_j/k_1| = ['2.3303', '3.4927', '0.63866']
+      d^c   col (-1, 0)  T3 0      k+ = ['0.03719104', '0.02168213', '0.00969212', '0.07831839']   log_lam|k_j/k_1| = ['-2.0967', '-5.2256', '2.8939']
+      d^c   col (0, 1)   T3 0      k+ = ['-0.04329554', '-0.05880445', '-0.07079446', '-0.002168186']   log_lam|k_j/k_1| = ['1.1897', '1.9108', '-11.635']
+      d^c   col (1, -1)  T3 0      k+ = ['0.002097483', '-0.01341143', '-0.02540144', '0.04322484']   log_lam|k_j/k_1| = ['7.2098', '9.6917', '11.757']
+      e     col (0, 0)   T3 -1/2   k+ = ['0.06432203', '0.04881312', '0.03682311', '0.1054494']   log_lam|k_j/k_1| = ['-1.0721', '-2.1675', '1.9209']
+      e^c   col (0, 0)   T3 0      k+ = ['-0.0460086', '-0.06151751', '-0.07350752', '-0.00488125']   log_lam|k_j/k_1| = ['1.1288', '1.8208', '-8.7177']
+      nu    col (0, 0)   T3 1/2    k+ = ['0.003627604', '-0.0118813', '-0.02387131', '0.04475496']   log_lam|k_j/k_1| = ['4.6102', '7.3214', '9.7638']
+      nu^c  col (0, 0)   T3 0      k+ = ['-0.02006056', '-0.03556946', '-0.04755947', '0.0210668']   log_lam|k_j/k_1| = ['2.2256', '3.3544', '0.19019']
+      u     col (-1, 1)  T3 1/2    k+ = ['-0.04447848', '-0.05998739', '-0.0719774', '-0.003351129']   log_lam|k_j/k_1| = ['1.1624', '1.8705', '-10.048']
+      u     col (0, -1)  T3 1/2    k+ = ['0.0009145393', '-0.01459437', '-0.02658438', '0.04204189']   log_lam|k_j/k_1| = ['10.764', '13.094', '14.875']
+      u     col (1, 0)   T3 1/2    k+ = ['-0.07957204', '-0.09508095', '-0.107071', '-0.03844469']   log_lam|k_j/k_1| = ['0.69195', '1.1534', '-2.8268']
+      u^c   col (-1, 0)  T3 0      k+ = ['0.06313909', '0.04763018', '0.03564017', '0.1042664']   log_lam|k_j/k_1| = ['-1.0953', '-2.2222', '1.9492']
+      u^c   col (0, 1)   T3 0      k+ = ['-0.01734749', '-0.0328564', '-0.04484641', '0.02377986']   log_lam|k_j/k_1| = ['2.4819', '3.6908', '1.2256']
+      u^c   col (1, -1)  T3 0      k+ = ['0.02804553', '0.01253662', '0.0005466117', '0.06917288']   log_lam|k_j/k_1| = ['-3.1288', '-15.302', '3.5081']
+      the three shifts seat j - seat 1 are the same roots for all 16 states: True ; additive constants k+(carrier_j), j = 2,3,4: ['-0.01550890899', '-0.02749891858', '0.04112735288']
+      EXACT test k+(seat j) = +-lambda^r k+(seat i), r = 0..60, all 16 states, all ordered seat pairs: hits: none
+      largest ratio between two seats of one state: 126.54848 ; smallest: 0.0079021096
+
+   (3b) tick's labels: orbits of W^6 (place -> next place; kind, colour state, T3 kept); k+ on the five places and log_lambda|k(next)/k|
+      orbits of W^6: Counter({5: 44, 1: 20})
+      L            T3 -1/2  col ('0', '0', '0')        from place 14  (E,Q)=(15, 15)  k+ = ['0.090855', '0.0606944', '0.0216821', '0.0719774', '0.0362765']  log_lam|next/this| = ['-1.568', '-4.0', '4.663', '-2.663', '3.568']  sum = -3.1e-61
+      L            T3 1/2   col ('0', '0', '0')        from place 14  (E,Q)=(15, 15)  k+ = ['0.0469231', '0.0167626', '-0.0222497', '0.0280455', '-0.00765537']  log_lam|next/this| = ['-4.0', '1.1', '0.8996', '-5.046', '7.046']  sum = 0.0
+      Lbar         T3 -1/2  col ('0', '0', '0')        from place 13  (E,Q)=(15, 15)  k+ = ['0.0222497', '-0.0280455', '0.00765537', '-0.0469231', '-0.0167626']  log_lam|next/this| = ['0.8996', '-5.046', '7.046', '-4.0', '1.1']  sum = 0.0
+      Lbar         T3 1/2   col ('0', '0', '0')        from place 13  (E,Q)=(15, 15)  k+ = ['-0.0216821', '-0.0719774', '-0.0362765', '-0.090855', '-0.0606944']  log_lam|next/this| = ['4.663', '-2.663', '3.568', '-1.568', '-4.0']  sum = -6.2e-61
+      Q            T3 -1/2  col ('-2/3', '1/3', '1/3') from place 4   (E,Q)=(14, 16)  k+ = ['0.0432248', '0.0319419', '0.0173475', '-0.00153012', '-0.025948']  log_lam|next/this| = ['-1.175', '-2.372', '-9.435', '11.0', '1.983']  sum = 1.1e-60
+      Q            T3 1/2   col ('-2/3', '1/3', '1/3') from place 4   (E,Q)=(14, 16)  k+ = ['-0.000707035', '-0.01199', '-0.0265844', '-0.045462', '-0.0698799']  log_lam|next/this| = ['11.0', '3.094', '2.085', '1.671', '-17.85']  sum = 0.0
+      Qbar         T3 -1/2  col ('-1/3', '-1/3', '2/3') from place 3   (E,Q)=(14, 16)  k+ = ['0.0444785', '-0.0246944', '-0.0134114', '0.00118294', '0.0200606']  log_lam|next/this| = ['-2.287', '-2.372', '-9.435', '11.0', '3.094']  sum = 0.0
+      Qbar         T3 1/2   col ('-1/3', '-1/3', '2/3') from place 3   (E,Q)=(14, 16)  k+ = ['0.000546612', '-0.0686263', '-0.0573433', '-0.0427489', '-0.0238713']  log_lam|next/this| = ['18.78', '-0.698', '-1.141', '-2.264', '-14.68']  sum = 1.2e-60
+      d^c          T3 0     col ('-1/3', '-1/3', '2/3') from place 14  (E,Q)=(16, 14)  k+ = ['-0.0162159', '-0.0463765', '-0.0853888', '-0.0350936', '-0.0707945']  log_lam|next/this| = ['4.083', '2.372', '-3.455', '2.727', '-5.727']  sum = 1.2e-60
+      dbar         T3 0     col ('-2/3', '1/3', '1/3') from place 13  (E,Q)=(16, 14)  k+ = ['0.0599874', '0.00969212', '0.045393', '-0.00918549', '0.0209751']  log_lam|next/this| = ['-7.083', '6.0', '-6.209', '3.209', '4.083']  sum = 0.0
+      e^c          T3 0     col ('0', '0', '0')        from place 4   (E,Q)=(24, 6)  k+ = ['-0.0384447', '-0.0497277', '-0.064322', '-0.0831996', '-0.107618']  log_lam|next/this| = ['1.0', '1.0', '1.0', '1.0', '-4.0']  sum = 6.2e-61
+      ebar         T3 0     col ('0', '0', '0')        from place 3   (E,Q)=(24, 6)  k+ = ['0.107618', '0.0384447', '0.0497277', '0.064322', '0.0831996']  log_lam|next/this| = ['-4.0', '1.0', '1.0', '1.0', '1.0']  sum = 6.2e-61
+      nu^c/singlet T3 0     col ('0', '0', '0')        from place -   (E,Q)=(18, 12)  k+ = ['0.0691729', '-0.011283', '-0.0145944', '-0.0188776', '-0.0244179']  log_lam|next/this| = ['-7.046', '1.0', '1.0', '1.0', '4.046']  sum = 6.2e-61
+      u^c          T3 0     col ('-1/3', '-1/3', '2/3') from place 4   (E,Q)=(18, 12)  k+ = ['0.0481061', '0.0368231', '0.0222287', '0.00335113', '-0.0210668']  log_lam|next/this| = ['-1.039', '-1.961', '-7.352', '7.144', '3.209']  sum = 3.1e-61
+      ubar(u)      T3 0     col ('-2/3', '1/3', '1/3') from place 3   (E,Q)=(18, 12)  k+ = ['-0.00433464', '-0.0735075', '-0.0622245', '-0.0476302', '-0.0287526']  log_lam|next/this| = ['11.0', '-0.6475', '-1.039', '-1.961', '-7.352']  sum = 1.2e-60
+      (E14: one orbit per (kind, T3) listed)
+      EXACT test k+(next place) = +-lambda^r k+(this place), r = 0..30, all 220 steps: hits by (sign, r): {(1, 11): 20, (1, 1): 20, (1, 6): 2} ; steps with six empty ticks in a row: {'six empty ticks': 2}
+      spread max|k+|/min|k+| over the five places of one state: min 2.23709, median 16.9582, max 125.548  (lambda^6 = 4.6834976, lambda^24 = 481.15079, lambda^30 = 2253.468559)
+      (3c) steps with k+(next) = lambda^(n-3) k+(this) exactly (n - 3 = 11 = the length of E_n's long arm, E_n = T(2,3,n-3)): 20
+          polynomial identity (no lambda put in): B_this(x) (x^3 + x^2 - 1) + B_next(x) x (x^3 - x - 1) = 0, B_a(x) = sum_{t=1..30} g_t(a) x^(30-t): True ; x^3 - x - 1 divides B_this: True ; roots of E8 whose bit polynomial x^3 - x - 1 divides: 30
+      all ordered pairs of places of one state (880 pairs), exact k+(q) = +lambda^r k+(p), r = 0..80: by r: {1: 20, 2: 24, 3: 24, 4: 6, 6: 2, 11: 20, 13: 4, 14: 4}
+      one tick: k+(W a) = lambda k+(a) exactly on 126 of 240 roots (= the roots with g_1 = 0: 126)
+      longest run of empty ticks in a root's day (= longest exact geometric ladder k+, lambda k+, lambda^2 k+, ... along the tick): {0: 2, 1: 6, 2: 30, 3: 52, 4: 70, 5: 50, 6: 30} (run length: roots)
+
+   (4) the mass triangle a + b + h = 0
+      older labels: 12 lepton and 36 down triangles; k+(a) + k+(b) + k+(h) = 0 exactly: True ; lepton and down share h on all: True
+      k+(a_L) - k+(a_D) = -(k+(b_L) - k+(b_D)) exactly: True ; values by the quark's colour (p1,p3): {'(0, -1)': ['0.00271306478411'], '(-1, 1)': ['0.0481060862095'], '(1, 0)': ['0.0831996419731']}
+      the vector a_L - a_D by colour (one for each colour, the same for every generation pair): {'(0, -1)': [(1, 1, 2, 2, 1, 0, 0, 0)], '(-1, 1)': [(1, 1, 1, 2, 1, 0, 0, 0)], '(1, 0)': [(0, 1, 1, 2, 1, 0, 0, 0)]}
+      k+(h) over the 6 joining roots (older labels): ['-0.05944077943', '-0.04393187044', '-0.03194186085', '-0.002804517555', '0.009185492038', '0.02469440102']
+      what is NOT linear does tell them apart, e.g. the products of the legs k+(a) k+(b) and the boost-plane product k+(a) k-(b) + k-(a) k+(b): lepton/down, first six pairs: [('1.09073', '0.305736'), ('-40.3369', '0.917788'), ('-5.863', '-0.745554'), ('1.07376', '0.339947'), ('8.435', '0.739302'), ('-13.4467', '-2.41312')]
+      |lepton/down| of the boost-plane product of the legs over all 36 pairs: min 0.305736, max 182.009
+
+-- order: c' tick(std) then s_n..s_10  [4, 2, 3, 5, 1, 6, 7, 8, 0, 14, 13, 12, 11, 10]
+   char poly: cyclotomic part [('x**4 + x**3 + x**2 + x + 1', 1)] ; Salem factor x**10 - x**8 - x**7 + x**5 - x**3 - x**2 + 1  degree 10
+   lambda_14 = 1.2934859531254541065199098837940953003964966219008   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '3.620833743', '2.799283389', '2.164138994', '1.673105911', '1.293485953']  ratios link(j+1)/link(j): ['3.62083374275', '0.77310464608', '0.77310464608', '0.77310464608']
+   u- (n_1 coordinate 1): link part ['1.0', '0.2761794855', '0.357234285', '0.4620775296', '0.5976907938', '0.7731046461']
+   <u+,u+> = -2.63e-58, <u-,u-> = -9.8e-60 (null), <u+,u-> = -31.661355636101183531 ; E8 share of <u+,u->: -0.184561974950859 ; |ell - E8(u-)/<u+,u->| max = 2.33e-61
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.00054661171, max |k+| 0.10761757 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 6, (2, '-'): 10, (3, '+'): 5, (3, '-'): 11, (4, '+'): 12, (4, '-'): 4}
+
+-- order: b  s_n..s_10 then tick(std)  [14, 13, 12, 11, 10, 4, 2, 3, 5, 1, 6, 7, 8, 0]
+   char poly: cyclotomic part [('x**4 + x**3 + x**2 + x + 1', 1)] ; Salem factor x**10 - x**8 - x**7 + x**5 - x**3 - x**2 + 1  degree 10
+   lambda_14 = 1.2934859531254541065199098837940953003964966219008   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '0.7731046461', '0.5976907938', '0.4620775296', '0.357234285', '0.2761794855']  ratios link(j+1)/link(j): ['0.77310464608', '0.77310464608', '0.77310464608', '0.77310464608']
+   u- (n_1 coordinate 1): link part ['1.0', '1.293485953', '1.673105911', '2.164138994', '2.799283389', '3.620833743']
+   <u+,u+> = 4.03e-59, <u-,u-> = 1.31e-58 (null), <u+,u-> = -31.661355636101183531 ; E8 share of <u+,u->: -0.184561974950859 ; |ell - E8(u-)/<u+,u->| max = 2.64e-60
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.0019791901, max |k+| 0.38966532 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 6, (2, '-'): 10, (3, '+'): 5, (3, '-'): 11, (4, '+'): 12, (4, '-'): 4}
+
+-- order: lit s_n first .. s_1 last  [14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+   char poly: cyclotomic part [('x**4 + x**3 + x**2 + x + 1', 1)] ; Salem factor x**10 - x**8 - x**7 + x**5 - x**3 - x**2 + 1  degree 10
+   lambda_14 = 1.2934859531254541065199098837940953003964966219008   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '0.7731046461', '0.5976907938', '0.4620775296', '0.357234285', '0.2761794855']  ratios link(j+1)/link(j): ['0.77310464608', '0.77310464608', '0.77310464608', '0.77310464608']
+   u- (n_1 coordinate 1): link part ['1.0', '1.293485953', '1.673105911', '2.164138994', '2.799283389', '3.620833743']
+   <u+,u+> = 1.79e-59, <u-,u-> = -9.25e-58 (null), <u+,u-> = -31.661355636101183531 ; E8 share of <u+,u->: -0.184561974950859 ; |ell - E8(u-)/<u+,u->| max = 3.11e-60
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.0019791901, max |k+| 0.38966532 ; sign by older copy (copy, sign): {(1, '+'): 3, (1, '-'): 13, (2, '+'): 3, (2, '-'): 13, (3, '+'): 3, (3, '-'): 13, (4, '+'): 16}
+
+-- order: bip  [1, 4, 6, 8, 10, 12, 14, 2, 3, 5, 7, 9, 11, 13]
+   char poly: cyclotomic part [('x**4 + x**3 + x**2 + x + 1', 1)] ; Salem factor x**10 - x**8 - x**7 + x**5 - x**3 - x**2 + 1  degree 10
+   lambda_14 = 1.2934859531254541065199098837940953003964966219008   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '0.2761794855', '0.7731046461', '0.357234285', '0.5976907938', '0.4620775296']  ratios link(j+1)/link(j): ['0.276179485458', '2.7992833892', '0.462077529598', '1.67310591093']
+   u- (n_1 coordinate 1): link part ['1.0', '3.620833743', '1.293485953', '2.799283389', '1.673105911', '2.164138994']
+   <u+,u+> = 2.18e-59, <u-,u-> = -1.56e-60 (null), <u+,u-> = -31.661355636101183531 ; E8 share of <u+,u->: -0.184561974950859 ; |ell - E8(u-)/<u+,u->| max = 1.4e-60
+   k+ on the 240 roots: zero for 0 ; min |k+| 0.0019791901, max |k+| 0.38966532 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 3, (2, '-'): 13, (3, '+'): 6, (3, '-'): 10, (4, '+'): 15, (4, '-'): 1}
+
+   orders compared at E14: lambda equal for all: True ; E8 share of <u+,u-> by order: {'c': '-0.184561975', "c'": '-0.184561975', 'b': '-0.184561975', 'lit': '-0.184561975', 'bip': '-0.184561975'}
+
+==============================================================================================================
+E38  (30 links)
+
+-- order: c  tick(std) then s_10..s_n  
+   char poly: cyclotomic part [('x**8 + x**7 - x**5 - x**4 - x**3 + x + 1', 1)] ; Salem factor x**30 - x**24 - x**23 - x**22 - x**21 - 2*x**20 - 2*x**19 - 2*x**18 - 2*x**17 - 2*x**16 - 3*x**15 - 2*x**14 - 2*x**13 - 2*x**12 - 2*x**11 - 2*x**10 - x**9 - x**8 - x**7 - x**6 + 1  degree 30
+   lambda_38 = 1.3246889510677064136771923591811421410147253577669   (exact checks passed: c N = lambda N mod S on all entries, trace N = Cyc(lambda) S'(lambda))
+   u+ (n_1 coordinate 1): link part ['1.0', '1.324688951', '1.754800817', '2.324565254', '3.079325908', '4.079149007']  ratios link(j+1)/link(j): ['1.32468895107', '1.32468895107', '1.32468895107', '1.32468895107']
+   u- (n_1 coordinate 1): link part ['1.0', '0.7548941955', '0.5698652464', '0.4301879667', '0.324746399', '0.2451491717']
+   <u+,u+> = 1.07e-51, <u-,u-> = 1.85e-59 (null), <u+,u-> = -45635.37163840205362 ; E8 share of <u+,u->: -0.267304397757669 ; |ell - E8(u-)/<u+,u->| max = 4.2e-63
+   k+ on the 240 roots: zero for 0 ; min |k+| 3.7859854e-10, max |k+| 8.938093e-5 ; sign by older copy (copy, sign): {(1, '+'): 9, (1, '-'): 7, (2, '+'): 6, (2, '-'): 10, (3, '+'): 5, (3, '-'): 11, (4, '+'): 12, (4, '-'): 4}
+
+   (2a) c(a) = W a + (bit) on one link: E8 part = W a on 240 of 240 and one link coordinate = +-g_1(a): True  (link, sign): count {(30, 1): 114}
+   EXACT in Q(lambda): (lambda^30 - 1) k+(a) = kappa * sum_{t=1..30} lambda^(30-t) g_t(a) on all 240 roots: True  ; kappa = k+(+ n_30) = 0.00008937579496652149869
+     i.e.  ell = kappa (lambda W - 1)^(-1) theta : the day's thirty bits read as a polynomial in lambda (the resolvent of the tick at 1/lambda).
+   squared length of ell: 6.87282989856e-9 ; parts on the tick's rings (fixed line, two, three, five): {'1': '2.525710446e-9', '2': '7.390607473e-10', '3': '1.305397354e-9', '5': '2.302661351e-9'} ; shares: {'1': '0.367492', '2': '0.107534', '3': '0.189936', '5': '0.335038'}
+     (by the resolvent: the fixed line is weighted 1/(lambda-1) = 3.07987, the ring of two 1/(lambda+1) = 0.430165, of three 1/|lambda zeta_3 - 1| = 0.495105, of five 1/|lambda zeta_5^j - 1| = 0.718681, 0.451837)
+
+   (2b) older labels:  k+(a) = (-2.190895051e-5) Y + (-5.093237527e-5) T3 + (-3.216493654e-5) p1 + (-3.530616258e-5) p3 + (-1.552668111e-5) B-L + (-1.012258463e-6) c6 + (-1.248514948e-5) c7 + (-9.424966875e-6) c8
+   label-free: ell = (part in the D5 of one generation, nodes 1..5) + (part in the span of alpha_7, alpha_8, theta): squared lengths 4.763032232e-9 + 2.109797667e-9 = 6.872829899e-9 ; generation share 0.30697656
+   k+ on the roots that move the generation: alpha_6: -1.65389395729e-5, alpha_7: -1.24851494833e-5, alpha_8: -9.42496687484e-6, theta: -6.03544160516e-5
+   (2c) tick's labels: ell = sum_i m_i c_i + sum_p q_p c'_p with m_i = <ell, c_i> (still five: colour 0,1,2; weak 3,4) = ['-2.07222168e-5', '8.299826354e-6', '-4.263078871e-5', '8.303416748e-6', '4.674976241e-5']
+        and q_p = <ell, c'_p> (the ring of five, places 1,2,3,4,X) = ['-4.118093618e-6', '1.241996588e-5', '3.432775056e-5', '-2.602704409e-5', '-1.660257874e-5'] ; sums 4.75e-66, -7.12e-66
+        so k+(a) = sum_i m_i y_i(a) + sum_p q_p y'_p(a);  Y-part (2,2,2,-3,-3)/30 . m = -9.175529859e-6 per unit of f_A/... ; squared share of the ring-of-five places: 0.33503832
+
+   (3a) older labels, the 16 states on the four seats (copies 1..4): k+ and log_lambda |ratio to seat 1|
+      d     col (-1, 1)  T3 -1/2   k+ = ['1.248565e-5', '5.015253e-10', '-9.424465e-6', '5.092995e-5']   log_lam|k_j/k_1| = ['-36.0', '-1.0003', '4.9999']
+      d     col (0, -1)  T3 -1/2   k+ = ['5.093304e-5', '3.844789e-5', '2.902292e-5', '8.937734e-5']   log_lam|k_j/k_1| = ['-1.0001', '-2.0003', '2.0']
+      d     col (1, 0)   T3 -1/2   k+ = ['-1.653806e-5', '-2.902321e-5', '-3.844818e-5', '2.190624e-5']   log_lam|k_j/k_1| = ['2.0003', '3.0004', '0.99975']
+      d^c   col (-1, 0)  T3 0      k+ = ['2.902525e-5', '1.654011e-5', '7.115139e-6', '6.746955e-5']   log_lam|k_j/k_1| = ['-2.0001', '-5.0002', '2.9999']
+      d^c   col (0, 1)   T3 0      k+ = ['-3.844584e-5', '-5.093099e-5', '-6.035596e-5', '-1.544489e-9']   log_lam|k_j/k_1| = ['1.0002', '1.604', '-36.0']
+      d^c   col (1, -1)  T3 0      k+ = ['1.544442e-9', '-1.248361e-5', '-2.190857e-5', '3.844584e-5']   log_lam|k_j/k_1| = ['31.999', '34.0', '36.0']
+      e     col (0, 0)   T3 -1/2   k+ = ['5.093509e-5', '3.844994e-5', '2.902497e-5', '8.937939e-5']   log_lam|k_j/k_1| = ['-1.0001', '-2.0001', '1.9999']
+      e^c   col (0, 0)   T3 0      k+ = ['-3.844789e-5', '-5.093304e-5', '-6.035801e-5', '-3.590394e-9']   log_lam|k_j/k_1| = ['1.0001', '1.6039', '-33.0']
+      nu    col (0, 0)   T3 1/2    k+ = ['2.71027e-9', '-1.248244e-5', '-2.190741e-5', '3.844701e-5']   log_lam|k_j/k_1| = ['29.999', '31.999', '34.0']
+      nu^c  col (0, 0)   T3 0      k+ = ['-1.653894e-5', '-2.902409e-5', '-3.844906e-5', '2.190536e-5']   log_lam|k_j/k_1| = ['2.0002', '3.0003', '0.99942']
+      u     col (-1, 1)  T3 1/2    k+ = ['-3.844672e-5', '-5.093187e-5', '-6.035684e-5', '-2.424566e-9']   log_lam|k_j/k_1| = ['1.0001', '1.604', '-34.396']
+      u     col (0, -1)  T3 1/2    k+ = ['6.64365e-10', '-1.248449e-5', '-2.190945e-5', '3.844496e-5']   log_lam|k_j/k_1| = ['35.0', '37.0', '39.0']
+      u     col (1, 0)   T3 1/2    k+ = ['-6.747043e-5', '-7.995558e-5', '-8.938055e-5', '-2.902614e-5']   log_lam|k_j/k_1| = ['0.60382', '1.0001', '-2.9999']
+      u^c   col (-1, 0)  T3 0      k+ = ['5.093421e-5', '3.844906e-5', '2.902409e-5', '8.937851e-5']   log_lam|k_j/k_1| = ['-1.0001', '-2.0002', '2.0']
+      u^c   col (0, 1)   T3 0      k+ = ['-1.653689e-5', '-2.902204e-5', '-3.844701e-5', '2.190741e-5']   log_lam|k_j/k_1| = ['2.0004', '3.0005', '1.0002']
+      u^c   col (1, -1)  T3 0      k+ = ['2.191049e-5', '9.425345e-6', '3.785985e-10', '6.035479e-5']   log_lam|k_j/k_1| = ['-3.0001', '-39.0', '3.6037']
+      the three shifts seat j - seat 1 are the same roots for all 16 states: True ; additive constants k+(carrier_j), j = 2,3,4: ['-1.248514948e-5', '-2.191011636e-5', '3.844429969e-5']
+      EXACT test k+(seat j) = +-lambda^r k+(seat i), r = 0..60, all 16 states, all ordered seat pairs: hits: none
+      largest ratio between two seats of one state: 159416.34 ; smallest: 6.2728825e-6
+
+   (3b) tick's labels: orbits of W^6 (place -> next place; kind, colour state, T3 kept); k+ on the five places and log_lambda|k(next)/k|
+      orbits of W^6: Counter({5: 44, 1: 20})
+      L            T3 -1/2  col ('0', '0', '0')        from place 14  (E,Q)=(15, 15)  k+ = ['7.68949e-5', '5.09324e-5', '1.65401e-5', '6.03568e-5', '2.90246e-5']  log_lam|next/this| = ['-1.465', '-4.0', '4.604', '-2.604', '3.465']  sum = -6.2e-61
+      L            T3 1/2   col ('0', '0', '0')        from place 14  (E,Q)=(15, 15)  k+ = ['3.84486e-5', '1.2486e-5', '-2.19062e-5', '2.19105e-5', '-9.42176e-6']  log_lam|next/this| = ['-4.0', '1.999', '0.0006907', '-3.001', '5.001']  sum = 0.0
+      Lbar         T3 -1/2  col ('0', '0', '0')        from place 13  (E,Q)=(15, 15)  k+ = ['2.19062e-5', '-2.19105e-5', '9.42176e-6', '-3.84486e-5', '-1.2486e-5']  log_lam|next/this| = ['0.0006907', '-3.001', '5.001', '-4.0', '1.999']  sum = -1.6e-61
+      Lbar         T3 1/2   col ('0', '0', '0')        from place 13  (E,Q)=(15, 15)  k+ = ['-1.65401e-5', '-6.03568e-5', '-2.90246e-5', '-7.68949e-5', '-5.09324e-5']  log_lam|next/this| = ['4.604', '-2.604', '3.465', '-1.465', '-4.0']  sum = -6.2e-61
+      Q            T3 -1/2  col ('-2/3', '1/3', '1/3') from place 4   (E,Q)=(14, 16)  k+ = ['3.84458e-5', '2.90214e-5', '1.65369e-5', '-1.16583e-9', '-2.1909e-5']  log_lam|next/this| = ['-1.0', '-2.0', '-34.0', '35.0', '2.0']  sum = 7.8e-61
+      Q            T3 1/2   col ('-2/3', '1/3', '1/3') from place 4   (E,Q)=(14, 16)  k+ = ['-5.01525e-10', '-9.42497e-6', '-2.19095e-5', '-3.84475e-5', '-6.03553e-5']  log_lam|next/this| = ['35.0', '3.0', '2.0', '1.604', '-41.6']  sum = 5.0e-60
+      Qbar         T3 -1/2  col ('-1/3', '-1/3', '2/3') from place 3   (E,Q)=(14, 16)  k+ = ['3.84467e-5', '-2.19081e-5', '-1.24836e-5', '8.80077e-10', '1.65389e-5']  log_lam|next/this| = ['-2.0', '-2.0', '-34.0', '35.0', '3.0']  sum = 5.0e-60
+      Qbar         T3 1/2   col ('-1/3', '-1/3', '2/3') from place 3   (E,Q)=(14, 16)  k+ = ['3.78599e-10', '-6.03544e-5', '-5.093e-5', '-3.84455e-5', '-2.19074e-5']  log_lam|next/this| = ['42.6', '-0.6038', '-1.0', '-2.0', '-39.0']  sum = 0.0
+      d^c          T3 0     col ('-1/3', '-1/3', '2/3') from place 14  (E,Q)=(16, 14)  k+ = ['-1.24857e-5', '-3.84482e-5', '-7.28404e-5', '-2.90237e-5', '-6.0356e-5']  log_lam|next/this| = ['4.0', '2.272', '-3.273', '2.604', '-5.604']  sum = 6.2e-61
+      dbar         T3 0     col ('-2/3', '1/3', '1/3') from place 13  (E,Q)=(16, 14)  k+ = ['5.09319e-5', '7.11514e-6', '3.84474e-5', '-9.42292e-6', '1.65396e-5']  log_lam|next/this| = ['-7.0', '6.0', '-5.001', '2.001', '4.0']  sum = -6.2e-61
+      e^c          T3 0     col ('0', '0', '0')        from place 4   (E,Q)=(24, 6)  k+ = ['-2.90261e-5', '-3.84506e-5', '-5.09351e-5', '-6.74731e-5', '-8.93809e-5']  log_lam|next/this| = ['1.0', '1.0', '1.0', '1.0', '-4.0']  sum = 6.2e-61
+      ebar         T3 0     col ('0', '0', '0')        from place 3   (E,Q)=(24, 6)  k+ = ['8.93809e-5', '2.90261e-5', '3.84506e-5', '5.09351e-5', '6.74731e-5']  log_lam|next/this| = ['-4.0', '1.0', '1.0', '1.0', '1.0']  sum = 4.7e-61
+      nu^c/singlet T3 0     col ('0', '0', '0')        from place -   (E,Q)=(18, 12)  k+ = ['6.03548e-5', '-9.42447e-6', '-1.24845e-5', '-1.65381e-5', '-2.19078e-5']  log_lam|next/this| = ['-6.604', '1.0', '1.0', '1.0', '3.604']  sum = 9.3e-61
+      u^c          T3 0     col ('-1/3', '-1/3', '2/3') from place 4   (E,Q)=(18, 12)  k+ = ['3.84494e-5', '2.9025e-5', '1.65405e-5', '2.42457e-9', '-2.19054e-5']  log_lam|next/this| = ['-1.0', '-2.0', '-31.4', '32.4', '2.001']  sum = -1.9e-60
+      ubar(u)      T3 0     col ('-2/3', '1/3', '1/3') from place 3   (E,Q)=(18, 12)  k+ = ['-3.2118e-9', '-6.0358e-5', '-5.09335e-5', '-3.84491e-5', '-2.1911e-5']  log_lam|next/this| = ['35.0', '-0.6038', '-1.0', '-2.0', '-31.4']  sum = -2.5e-60
+      (E38: one orbit per (kind, T3) listed)
+      EXACT test k+(next place) = +-lambda^r k+(this place), r = 0..30, all 220 steps: hits by (sign, r): {(1, 1): 20, (1, 6): 2} ; steps with six empty ticks in a row: {'six empty ticks': 2}
+      spread max|k+|/min|k+| over the five places of one state: min 2.32464, median 18792.6, max 159415.0  (lambda^6 = 5.4036036, lambda^24 = 852.57763, lambda^30 = 4606.991588)
+      (3c) steps with k+(next) = lambda^(n-3) k+(this) exactly (n - 3 = 35 = the length of E_n's long arm, E_n = T(2,3,n-3)): 20
+          polynomial identity (no lambda put in): B_this(x) (x^3 + x^2 - 1) + B_next(x) x (x^3 - x - 1) = 0, B_a(x) = sum_{t=1..30} g_t(a) x^(30-t): True ; x^3 - x - 1 divides B_this: True ; roots of E8 whose bit polynomial x^3 - x - 1 divides: 30
+      all ordered pairs of places of one state (880 pairs), exact k+(q) = +lambda^r k+(p), r = 0..80: by r: {1: 20, 2: 24, 3: 24, 4: 6, 6: 2, 35: 20, 37: 4, 38: 4}
+      one tick: k+(W a) = lambda k+(a) exactly on 126 of 240 roots (= the roots with g_1 = 0: 126)
+      longest run of empty ticks in a root's day (= longest exact geometric ladder k+, lambda k+, lambda^2 k+, ... along the tick): {0: 2, 1: 6, 2: 30, 3: 52, 4: 70, 5: 50, 6: 30} (run length: roots)
+
+   (4) the mass triangle a + b + h = 0
+      older labels: 12 lepton and 36 down triangles; k+(a) + k+(b) + k+(h) = 0 exactly: True ; lepton and down share h on all: True
+      k+(a_L) - k+(a_D) = -(k+(b_L) - k+(b_D)) exactly: True ; values by the quark's colour (p1,p3): {'(0, -1)': ['2.04590527819e-9'], '(-1, 1)': ['3.84494345296e-5'], '(1, 0)': ['6.74731450341e-5']}
+      the vector a_L - a_D by colour (one for each colour, the same for every generation pair): {'(0, -1)': [(1, 1, 2, 2, 1, 0, 0, 0)], '(-1, 1)': [(1, 1, 1, 2, 1, 0, 0, 0)], '(1, 0)': [(0, 1, 1, 2, 1, 0, 0, 0)]}
+      k+(h) over the 6 joining roots (older labels): ['-5.093149514e-5', '-3.844634566e-5', '-2.902137879e-5', '-2.045967316e-9', '9.422920908e-6', '2.190807039e-5']
+      what is NOT linear does tell them apart, e.g. the products of the legs k+(a) k+(b) and the boost-plane product k+(a) k-(b) + k-(a) k+(b): lepton/down, first six pairs: [('1.00008', '0.345444'), ('-43688.3', '0.999937'), ('-5.40463', '-1.06361'), ('1.00006', '0.389091'), ('7.16018', '0.843773'), ('-12.5641', '-4.55764')]
+      |lepton/down| of the boost-plane product of the legs over all 36 pairs: min 0.345444, max 40467.4
+
+==============================================================================================================
+5. GUIDE ONLY (not a result, nothing fitted): measured spreads as numbers of turns, log(ratio)/log(lambda_n).  Read after sections 1 to 4 were written.
+   u   2.16 +- 0.07 MeV   sims/run1926/pdg/Q002.json "u-QUARK MASS"
+   c   1272.9 +- 4.5 MeV   sims/run1926/pdg/Q004.json "c-QUARK MASS"
+   t   172603.56 +- 273 MeV   sims/run1926/pdg/Q007.json "t-Quark Mass (Direct Measurements)"
+   d   4.7 +- 0.07 MeV   sims/run1926/pdg/Q001.json "d-QUARK MASS"
+   s   92.9 +- 0.7 MeV   sims/run1926/pdg/Q003.json "s-QUARK MASS"
+   b   4186 +- 6 MeV   sims/run1926/pdg/Q005.json "b-QUARK MASS"
+   e   0.51099895 +- 1.6e-10 MeV   sims/run1926/pdg/S003.json "e MASS"
+   mu  105.65838 +- 2.3e-06 MeV   sims/run1926/pdg/S004.json "mu MASS"
+   tau 1776.9325 +- 0.0876 MeV   sims/run1926/pdg/S035.json "tau MASS"
+   (the quark masses are the PDG running masses at their own scales, u, d, s at 2 GeV, c and b at their own mass, t direct: the ratios are not at one scale.)
+   turns = ln(m_heavy/m_light)/ln(lambda); error from the two masses' errors (quadrature); * marks |turns - nearest whole| < 2 errors, + the same for halves
+   pair    E10                   E11                   E12                   E13                   E14                   E38                   plastic               
+   c/u     39.2895 +- 0.2 *      30.7668 +- 0.16 *     27.485 +- 0.14 +      25.7883 +- 0.13 *     24.7879 +- 0.13 *     22.6865 +- 0.12 +     22.6848 +- 0.12 +     
+   t/c     30.24 +- 0.024        23.6803 +- 0.019      21.1545 +- 0.017      19.8485 +- 0.016      19.0786 +- 0.015      17.4612 +- 0.014      17.4598 +- 0.014      
+   t/u     69.5295 +- 0.2 +      54.4471 +- 0.16 +     48.6395 +- 0.14 +     45.6368 +- 0.13 +     43.8665 +- 0.13 *     40.1477 +- 0.12 *     40.1446 +- 0.12 *     
+   s/d     18.3789 +- 0.1 +      14.3922 +- 0.081 +    12.857 +- 0.072 *     12.0633 +- 0.067 *    11.5954 +- 0.065 +    10.6124 +- 0.059 +    10.6115 +- 0.059 +    
+   b/s     23.4543 +- 0.047 +    18.3665 +- 0.037      16.4075 +- 0.033      15.3946 +- 0.031      14.7974 +- 0.03       13.543 +- 0.027 +     13.5419 +- 0.027 +    
+   b/d     41.8332 +- 0.092 *    32.7587 +- 0.072      29.2645 +- 0.064      27.4579 +- 0.06 +     26.3928 +- 0.058 +    24.1553 +- 0.053      24.1534 +- 0.053      
+   mu/e    32.8386 +- 1.3e-7     25.7152 +- 1.1e-7     22.9723 +- 9.4e-8     21.5541 +- 8.8e-8     20.718 +- 8.5e-8      18.9617 +- 7.7e-8     18.9602 +- 7.7e-8     
+   tau/mu  17.384 +- 0.0003      13.6131 +- 0.00024    12.161 +- 0.00021     11.4103 +- 0.0002     10.9677 +- 0.00019    10.0379 +- 0.00018    10.0371 +- 0.00018    
+   tau/e   50.2227 +- 0.0003     39.3283 +- 0.00024    35.1333 +- 0.00021    32.9644 +- 0.0002     31.6857 +- 0.00019    28.9996 +- 0.00018    28.9973 +- 0.00018    
+   whole-number hits (within 2 errors) by storey: {'E10': 2, 'E11': 1, 'E12': 1, 'E13': 2, 'E14': 2, 'E38': 1, 'plastic': 1} of 9 each.  NOTE: where the error in turns is of order 1/4 or more a hit says nothing (chance of a hit ~ 4 errors).
+   the same in mass squared doubles every entry.
+   one line, a guide, not built on: log10(plastic) = 0.12212342, so 122 orders of ten = 998.98935 turns at the plastic number.

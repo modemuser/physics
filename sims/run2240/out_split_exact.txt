@@ -1,0 +1,52 @@
+== A1: the time|space split of eta = the sum|difference split of the pair (eta, conj eta)
+  (chi1 + chi2)/2 = (e0, 0, 0, 0)   (chi1 - chi2)/2 = (0, e1, e2, e3)
+  xi = chi1 conj(chi2) - eta^2 = [0, 0, 0, 0]
+  omega_ts - alpha_ts - <chi1,chi2> = 0
+  for ANY pair: |chi1 + chi2|^2/4 - |chi1 - chi2|^2/4 - Re(chi1 conj chi2) = 0
+  Re((chi1 k) conj(chi2 k)) - |k|^2 Re(chi1 conj chi2) = 0  (u gauge invariant under the common right turn)
+== A1b: after a Fock turn (g chi1, h chi2) the right gauge k = sqrt(b a) conj(a), a = g eta, b = eta conj(h), returns the pair to chi2 = conj chi1
+  200 random (eta, g, h): max deviation from chi2' = conj chi1', xi' = g xi conj h, xi'_4 = time^2 - space^2 of chi1': 8.9e-16
+== A2: the z1|z2 split of Fock's point xi (z1 = xi4 + i xiz, z2 = xix + i xiy)
+  Hopf latitude u_H = |z1|^2 - |z2|^2: L_z u_H = 0  K_z u_H = 0  L_x u_H = 4*xi2*xi3  K_x u_H = -4*xi1*xi4
+  time|space latitude xi4: L_i xi4 = 0 for all i: [0, 0, 0]  K_z xi4 = -xi3
+  n = 2, z1: L_z f / f = 0, K_z f / f = I
+  n = 2, conj z1: L_z f / f = 0, K_z f / f = -I
+  n = 2, z2: L_z f / f = I, K_z f / f = 0
+  n = 2, conj z2: L_z f / f = -I, K_z f / f = 0
+  n = 3: the nine entries of D^1(xi) (products of z1, z2 and conjugates, trace removed) are harmonic and joint eigenfunctions of L_z and K_z: True
+  -> the z1|z2 split diagonalises the torus (L_z, K_z): hydrogen's parabolic (Stark) basis, m = L_z charge, K_z = n2 - n1 charge
+== A2b: Kustaanheimo-Stiefel in position space (CRY-1990's map)
+  |z1|^2 - (r + x_i)/2 = 0   |z2|^2 - (r - x_i)/2 = 0   (parabolic coordinates xi_par = r + x_i = 2|z1|^2, eta_par = r - x_i = 2|z2|^2)
+  right i (fibre)  acting on 2s(x(q)): value +0.000000, after the fibre phase q -> q i: +0.000000
+  right i (fibre)  acting on 2p_i(x(q)): value +0.000000, after the fibre phase q -> q i: +0.000000
+  right j          acting on 2s(x(q)): value +0.000000, after the fibre phase q -> q i: +0.000000
+  right j          acting on 2p_i(x(q)): value +0.560805, after the fibre phase q -> q i: -0.560805
+  right k          acting on 2s(x(q)): value +0.000000, after the fibre phase q -> q i: +0.000000
+  right k          acting on 2p_i(x(q)): value -1.048462, after the fibre phase q -> q i: +1.048462
+  left i           acting on 2s(x(q)): value +0.000000, after the fibre phase q -> q i: +0.000000
+  left i           acting on 2p_i(x(q)): value +0.000000, after the fibre phase q -> q i: +0.000000
+  left j           acting on 2s(x(q)): value +0.000000, after the fibre phase q -> q i: +0.000000
+  left j           acting on 2p_i(x(q)): value -1.145993, after the fibre phase q -> q i: -1.145993
+  (2s depends on r = |q|^2 only, fixed by every point turn; on 2p_i: right j, k flip sign under q -> q i: fibre charge +-2, so their fibre average, the overlap with every state of the atom, is 0; left turns are the rotations of x, i.e. L, and leave 2s fixed; the fibre itself gives 0. No point turn of one chronon is Runge-Lenz.)
+== C: the measure on the modem (p/p0 = e^-phi, u = tanh phi, psi = 1 + u, N = (1 - u)/(1 + u))
+  xi4 - u = 0
+  1 + xi4 - psi = 0   (psi = 2 omega by CRY-1583)
+  N - e^{-2 phi} = 0   N - p^2/p0^2 = 0
+  (p0^2 + p^2)/(2 p0) - p0/psi = 0
+  dchi/dphi = -1/cosh(varphi)  = -sech phi: True
+  d^3p / (p0^3 psi^-3 dOmega_3) - 1 = 0
+  d^3p / (p0^3 N^{3/2} dphi dOmega_2) - 1 = 0
+  cos^2 theta = 1 - u^2 = N psi^2: True ; dOmega_3 = (N psi^2)^{3/2} dphi dOmega_2
+  |phi/Yhat|^2 d^3p / (psi dOmega_3) = 1  (exactly psi |Yhat|^2 dOmega_3 with CRY-1996's normalisation phi = 4 p0^{5/2} (p0^2+p^2)^-2 Yhat)
+== D: the level on the modem and the virial theorem
+  at p = p0: phi = 0, u = tanh 0 = 0, alpha = omega = 1/2, N = psi = 1, theta = 0 (the equator xi4 = 0)
+  1s    : <N> = <p^2>/p0^2 = 1, <u> = 1/4
+  2s    : <N> = <p^2>/p0^2 = 1, <u> = 1/2
+  2p_z  : <N> = <p^2>/p0^2 = 1, <u> = 1/6
+  3s    : <N> = <p^2>/p0^2 = 1, <u> = 1/2
+  3p_z  : <N> = <p^2>/p0^2 = 1, <u> = 3/8
+  3d_z2 : <N> = <p^2>/p0^2 = 1, <u> = 1/8
+  4s    : <N> = <p^2>/p0^2 = 1, <u> = 1/2
+  4p_z  : <N> = <p^2>/p0^2 = 1, <u> = 13/30
+  4f_z3 : <N> = <p^2>/p0^2 = 1, <u> = 1/10
+  (<N> = flat mean of (1 - u)|Y|^2 over flat mean of (1 + u)|Y|^2 = 1 whenever |Y|^2 is even in u: the virial theorem <p^2> = p0^2 = -2ME reads: the mean clock of the atom is one, the modem's balance)

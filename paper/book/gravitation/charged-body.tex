@@ -1,0 +1,51 @@
+\section{A charged body: charge as a source of turns}\label{charged-body}
+Mass entered this chapter as a steady source of counts. Charge can be treated the same way, as a steady source of turns of phase, and this section reports how far that goes.
+
+This is a lead: the coupling and one rule are assumed, and what follows from them is proved or computed.
+
+Gauss's law comes out as the balance of counts and Coulomb's law with the lattice's own corrections. With gravity, the Reissner–Nordström metric is checked, not obtained: its three formulas are given by hand.
+
+\paragraph{What is assumed}
+A walker of charge $q$ reads a potential additively in its phase per step, $w \mapsto w + q\varphi$, where the clock acts multiplicatively, $w \mapsto N w$. A link carries a phase $e^{iqa}$, odd under reversal. A charged body is a steady source of such turns, with a field on the links that has one stiffness $\kappa$ on all eight: a link from $x$ to $y$ carries $\kappa\,(\varphi(x) - \varphi(y))$. The charge is the one of the chapter on the day, $q = \langle\alpha, w_Q\rangle$ \mk{CRY-859}. The walk's own bit on a root is $-Q + w_{\text{col}}$ (the electric charge plus a colour term, in the older labels) \mk{CRY-1139}, so a coloured quark would couple in a colour-dependent way; $q = \langle\alpha, w_Q\rangle$ is the coupling after averaging over the three sub-ticks of the tick (the older labels), which is given by hand here.
+
+\paragraph{Gauss's law is the balance of counts}
+With that field, the flux out of a place equals the charge there if and only if the potential satisfies the lattice's balance with a source,
+
+\[\sum_{y \sim x} \kappa\,\big(\varphi(x) - \varphi(y)\big) = q(x) \quad\Longleftrightarrow\quad \varphi(x) - \tfrac18\sum_{y\sim x}\varphi(y) = \frac{q(x)}{8\kappa} ,\]
+
+the same equation that the steady counts around a body satisfy in the section on the bridges. The flux through any closed set of places is the charge inside, and the solution for a point charge is the lattice's Green function, the same function as a body's steady counts, falling along an axis as
+
+\[\varphi(\rho) \to \frac{Q}{8\pi\kappa\,\rho} .\]
+
+These are theorems \mk{CRY-872}. Off the axes the function is computed: Coulomb's law with the same cubic term as Newton's,
+
+\[\varphi = \frac{Q}{8\pi\kappa\,\rho}\Big(1 - \tfrac{5}{16}\,\frac{K_4}{\rho^2} + \dots\Big),\]
+
+so the ratio of electric to gravitational force between two bodies has no cubic anisotropy at this order \mk{CRY-859}.
+
+\emph{The sign.} A count lowers a walker's rate through the clock, so like counts attract; a turn adds to its phase, so like charges repel. In the weights a count enters as $e^{s\varphi}$ and a turn as $e^{iq\varphi}$, and the cross terms have opposite signs because $i^2 = -1$. This is an argument by hand about the weights, not a derivation from the walk. Computed in flat space: the flux of Maxwell's stress through every plane between two charges is $Q_1Q_2/d^2$, coefficient one (a theorem, from an exact antiderivative) \mk{CRY-910}.
+
+\paragraph{With gravity}
+One rule extends the two counts to a charged body: with $u = M/(2\rho)$ and $\tau = Q/(2\rho)$,
+
+\[\psi^2 = (1 + u)^2 - \tau^2, \qquad N\psi^2 = 1 - u^2 + \tau^2, \qquad A_t = \frac{2\tau}{\psi^2} .\]
+
+Then all sixteen of Einstein's equations with Maxwell's stress hold, Maxwell's equations hold, the scalar curvature vanishes, and in the areal radius $R = \rho\,\psi^2$
+
+\[N^2 = 1 - \frac{2M}{R} + \frac{Q^2}{R^2}, \qquad A_t = \frac{Q}{R} ,\]
+
+the Reissner–Nordström solution; $Q = 0$ gives back the metric of the two counts. This is a theorem about the three formulas \mk{CRY-873}. The formulas themselves are assumed: they are not derived from counts and turns.
+
+For two bodies at rest the same rule, with $u$ and $\tau$ the sums over the bodies, solves every equation exactly when $Q_i = \pm M_i$ (the standard solutions of Majumdar and Papapetrou) and when the two have one common $Q/M$. For unequal ratios the momentum constraint and the space part of Maxwell's equations still hold, and the energy constraint and Gauss's law fail at third order in $(u, \tau)$, in proportion to $\tau\nabla u - u\nabla\tau$ (computed in symbols; in Lean for any harmonic pair of counts) \mk{CRY-865, CRY-927}. The ansatz holds the bodies static, with no dynamics for bodies in motion: bodies of unequal ratio are not in balance at rest, so a failure there is expected, but whether its size is the right one is not checked.
+
+\paragraph{On the chart}
+The charged body has its own place on the chart of the section on the map at the modem. With $u_\pm = (M \pm Q)/(2\rho)$ and $|Q| < M$, put $\tanh\varphi_* = \sqrt{u_+u_-} = \rho_H/\rho$ with $\rho_H = \sqrt{M^2 - Q^2}/2$. The inversion $\rho \to \rho_H^2/\rho$ sends the clock to its negative, as $\rho \to M^2/4\rho$ does for $Q = 0$ (the identity in Lean) \mk{CRY-1288}. Continued in $\varphi_*$, the far time shifts by $2\pi i/\kappa_+$ under $\varphi_* \to \varphi_* + i\pi$, with
+
+\[\kappa_+ = \frac{\sqrt{M^2 - Q^2}}{R_+^2}, \qquad R_+ = M + \sqrt{M^2 - Q^2} ,\]
+
+the outer surface gravity of the Reissner–Nordström solution; as $|Q| \to M$, $\kappa_+ \to 0$ and the period grows without bound (computed; for $M = 2.5$, $Q = 1.5$, $\kappa_+/2\pi = 0.015719$) \mk{CRY-1294}. That the period is a temperature is not shown, with the same caveats as for one body in the section on the limit; the inner surface is reached only by continuation.
+
+\paragraph{In a uniform field}
+On the line a packet in a uniform electric field follows the law averaged over its momenta; at rest its acceleration is $qE\cot m$, the inertia being $\tan m$ as in the fall in gravity, so the ratio of electric to gravitational acceleration is exactly $q/m$ (numeric) \mk{CRY-859}. The inertia $\tan m$ is that of the walk's packet on the line; the continuum Hamiltonian of the section on the equivalence principle has inertia $m$, and the two agree only at small $m$. In a magnetic field the walk in a plane has Landau levels near $\sqrt{2n\beta}$ for flux $\beta$, and the band count at rational flux is that of the published magnetic walks \mk{CRY-895}. Two things came out that were not predicted. The bands of spin one, light among them, respond to the field under this coupling, with a ladder at half-integers; that light is charged is a defect of the coupling as assumed. And the lowest level is split, by an amount that depends on the order in which the step makes its two moves; under a symmetric order the split is gone \mk{CRY-865}. Both orders pass every other test in this paper, the reversal law, the boosts to fourth order and Maxwell's equations among them, so the order is free and the split is not a prediction \mk{CRY-915}.
+
+Notation: $\rho$ is the coordinate radius of the isotropic form, written $r$ in the neighbouring sections; $R$ is the areal radius. Not shown: the coupling and the rule for $\psi^2$ from the construction; why the stiffness is the same on all links; the size of the charge's unit; radiation; anything about light's charge beyond the remark above.

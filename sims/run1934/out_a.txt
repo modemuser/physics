@@ -1,0 +1,123 @@
+A1. one day: Q = 15 + k, E = 15 - k, u = k/15; shares are multiples of 1/30 (alpha = E/30, omega = Q/30)
+  k   E  Q   u        theta(deg)  phi=1/2 ln(Q/E)   N=E/Q      4 a w = EQ/225   sqrt(alpha) sqrt(omega)   ruler (2w)^2   realised (roots, kinds in the tick frame)
+  -15 30  0      -1   -90.0000        -inf      inf          0   (1.0000, 0.0000)          0   
+  -14 29  1  -14/15   -68.9605    -1.68365     29/1     29/225   (0.9832, 0.1826)      1/225   
+  -13 28  2  -13/15   -60.0736    -1.31953     28/2     56/225   (0.9661, 0.2582)      4/225   
+  -12 27  3    -4/5   -53.1301    -1.09861     27/3       9/25   (0.9487, 0.3162)       1/25   
+  -11 26  4  -11/15   -47.1666    -0.93590     26/4    104/225   (0.9309, 0.3651)     16/225   
+  -10 25  5    -2/3   -41.8103    -0.80472     25/5        5/9   (0.9129, 0.4082)        1/9   
+   -9 24  6    -3/5   -36.8699    -0.69315     24/6      16/25   (0.8944, 0.4472)       4/25   YES 10 roots {'e^c': 5, 'ebar': 5}
+   -8 23  7   -8/15   -32.2310    -0.59479     23/7    161/225   (0.8756, 0.4830)     49/225   
+   -7 22  8   -7/15   -27.8181    -0.50580     22/8    176/225   (0.8563, 0.5164)     64/225   
+   -6 21  9    -2/5   -23.5782    -0.42365     21/9      21/25   (0.8367, 0.5477)       9/25   
+   -5 20 10    -1/3   -19.4712    -0.34657    20/10        8/9   (0.8165, 0.5774)        4/9   
+   -4 19 11   -4/15   -15.4660    -0.27327    19/11    209/225   (0.7958, 0.6055)    121/225   
+   -3 18 12    -1/5   -11.5370    -0.20273    18/12      24/25   (0.7746, 0.6325)      16/25   YES 50 roots {'ubar(u)': 15, 'nu^c/singlet': 20, 'u^c': 15}
+   -2 17 13   -2/15    -7.6623    -0.13413    17/13    221/225   (0.7528, 0.6583)    169/225   
+   -1 16 14   -1/15    -3.8226    -0.06677    16/14    224/225   (0.7303, 0.6831)    196/225   YES 60 roots {'d^c': 30, 'dbar': 30}
+    0 15 15       0     0.0000     0.00000    15/15          1   (0.7071, 0.7071)          1   YES 52 roots {'Lbar': 20, 'X': 12, 'L': 20}
+    1 14 16    1/15     3.8226     0.06677    14/16    224/225   (0.6831, 0.7303)    256/225   YES 60 roots {'Q': 30, 'Qbar': 30}
+    2 13 17    2/15     7.6623     0.13413    13/17    221/225   (0.6583, 0.7528)    289/225   
+    3 12 18     1/5    11.5370     0.20273    12/18      24/25   (0.6325, 0.7746)      36/25   
+    4 11 19    4/15    15.4660     0.27327    11/19    209/225   (0.6055, 0.7958)    361/225   
+    5 10 20     1/3    19.4712     0.34657    10/20        8/9   (0.5774, 0.8165)       16/9   YES 6 roots {'gluon': 6}
+    6  9 21     2/5    23.5782     0.42365     9/21      21/25   (0.5477, 0.8367)      49/25   
+    7  8 22    7/15    27.8181     0.50580     8/22    176/225   (0.5164, 0.8563)    484/225   
+    8  7 23    8/15    32.2310     0.59479     7/23    161/225   (0.4830, 0.8756)    529/225   
+    9  6 24     3/5    36.8699     0.69315     6/24      16/25   (0.4472, 0.8944)      64/25   
+   10  5 25     2/3    41.8103     0.80472     5/25        5/9   (0.4082, 0.9129)       25/9   
+   11  4 26   11/15    47.1666     0.93590     4/26    104/225   (0.3651, 0.9309)    676/225   
+   12  3 27     4/5    53.1301     1.09861     3/27       9/25   (0.3162, 0.9487)      81/25   
+   13  2 28   13/15    60.0736     1.31953     2/28     56/225   (0.2582, 0.9661)    784/225   
+   14  1 29   14/15    68.9605     1.68365     1/29     29/225   (0.1826, 0.9832)    841/225   
+   15  0 30       1    90.0000         inf     0/30          0   (0.0000, 1.0000)          4   YES 2 roots {'W': 2}
+  realised: k = [15, 5, 1, 0, -1, -3, -9] -> u = ['1', '1/3', '1/15', '0', '-1/15', '-1/5', '-3/5'] ; 7 of 31; never: 24
+  never realised k: [-15, -14, -13, -12, -11, -10, -8, -7, -6, -5, -4, -2, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  smallest steps: du = 1/15 per dot (k -> k+1). d theta, d phi per step:
+    k=-15->-14:  d theta = 0.36721 rad   d phi = inf
+    k=-14->-13:  d theta = 0.15511 rad   d phi = 0.36412
+    k= -9-> -8:  d theta = 0.08096 rad   d phi = 0.09836
+    k= -3-> -2:  d theta = 0.06763 rad   d phi = 0.06860
+    k= -1->  0:  d theta = 0.06672 rad   d phi = 0.06677
+    k=  0->  1:  d theta = 0.06672 rad   d phi = 0.06677
+    k=  1->  2:  d theta = 0.06702 rad   d phi = 0.06737
+    k=  5->  6:  d theta = 0.07168 rad   d phi = 0.07708
+    k= 13-> 14:  d theta = 0.15511 rad   d phi = 0.36412
+    k= 14-> 15:  d theta = 0.36721 rad   d phi = inf
+  at equal shares: d theta = asin(1/15) = 0.066716,  d phi = atanh(1/15) = 1/2 ln(8/7) = 0.066766,  ratio 1.000743 (cubic: 1 + 1.5/225...)
+  at the ends: phi(k)=1/2 ln((15+k)/(15-k)): phi(14/15)=1/2 ln 29 = 1.68365 ; last step 14->15 is infinite in phi (omega = 1 has no clock), theta step 0.36721
+  amplitudes: (sqrt alpha, sqrt omega) = (cos lam, sin lam), tan lam = e^phi; lam in multiples of nothing: sin^2 lam = Q/30.
+
+A2. one dot in thirty (omega = 1/30) and one in a frame of four days (1/120)
+  day, one dot: E=29, Q=1, alpha=29/30, omega=1/30, u=-14/15 = -0.933333, theta=-68.9605 deg, phi=-1.68365, N=E/Q=29, 4aw=29/225 = 0.128889, ruler (2w)^2=1/225 = 4.444e-03, sqrt(omega)=0.18257
+  frame, one dot: E=119, Q=1, alpha=119/120, omega=1/120, u=-59/60 = -0.983333, theta=-79.5247 deg, phi=-2.38956, N=E/Q=119, 4aw=119/3600 = 0.033056, ruler (2w)^2=1/3600 = 2.778e-04, sqrt(omega)=0.09129
+  day, one empty tick: E=1, Q=29, alpha=1/30, omega=29/30, u=14/15 = 0.933333, theta=68.9605 deg, phi=1.68365, N=E/Q=1/29, 4aw=29/225 = 0.128889, ruler (2w)^2=841/225 = 3.738e+00, sqrt(omega)=0.98319
+  frame, one empty tick: E=1, Q=119, alpha=1/120, omega=119/120, u=59/60 = 0.983333, theta=79.5247 deg, phi=2.38956, N=E/Q=1/119, 4aw=119/3600 = 0.033056, ruler (2w)^2=14161/3600 = 3.934e+00, sqrt(omega)=0.99582
+  frame grid: shares k/120, u = (Q-E)/120 = (Q-60)/60 in steps of 1/60; N = E/Q; one dot has u = -59/60.
+  one dot in thirty is the second step of the k/15 grid from the end (k = -14): phi = -1/2 ln 29; it is not the first step near the middle.
+
+  frame (the four turns of C4 summed, 120 ticks): Q_frame -> roots ; u = (2Q-120)/120
+    Q= 24 E= 96  u=-3/5  4 roots  {'e^c': 2, 'ebar': 2}
+    Q= 44 E= 76  u=-4/15  8 roots  {'ubar(u)': 2, 'e^c': 1, 'u^c': 2, 'dbar': 1, 'd^c': 1, 'ebar': 1}
+    Q= 48 E= 72  u=-1/5  24 roots  {'e^c': 2, 'L': 2, 'ubar(u)': 5, 'X': 4, 'u^c': 5, 'nu^c/singlet': 2, 'Lbar': 2, 'ebar': 2}
+    Q= 52 E= 68  u=-2/15  16 roots  {'d^c': 4, 'ubar(u)': 2, 'dbar': 4, 'nu^c/singlet': 4, 'u^c': 2}
+    Q= 56 E= 64  u=-1/15  32 roots  {'d^c': 10, 'X': 4, 'dbar': 10, 'Lbar': 2, 'ubar(u)': 2, 'u^c': 2, 'L': 2}
+    Q= 57 E= 63  u=-1/20  64 roots  {'ubar(u)': 4, 'Qbar': 8, 'Lbar': 8, 'nu^c/singlet': 8, 'Q': 8, 'd^c': 8, 'dbar': 8, 'L': 8, 'u^c': 4}
+    Q= 58 E= 62  u=-1/30  16 roots  {'Q': 4, 'd^c': 2, 'Qbar': 4, 'nu^c/singlet': 4, 'dbar': 2}
+    Q= 60 E= 60  u=0  20 roots  {'gluon': 2, 'd^c': 2, 'X': 4, 'L': 4, 'nu^c/singlet': 2, 'Lbar': 4, 'dbar': 2}
+    Q= 62 E= 58  u=1/30  8 roots  {'Lbar': 2, 'Qbar': 2, 'Q': 2, 'L': 2}
+    Q= 63 E= 57  u=1/20  16 roots  {'Q': 6, 'Lbar': 2, 'Qbar': 6, 'L': 2}
+    Q= 64 E= 56  u=1/15  12 roots  {'Q': 6, 'Qbar': 6}
+    Q= 66 E= 54  u=1/10  16 roots  {'Q': 4, 'd^c': 2, 'Qbar': 4, 'gluon': 4, 'dbar': 2}
+    Q= 88 E= 32  u=7/15  4 roots  {'W': 2, 'd^c': 1, 'dbar': 1}
+  13 frame classes (the four generations of matter, and the orbits of length 2, 1 of the others)
+
+A3. the waves. Lines at multiples of 1/30 of a tick; rings of 2, 3, 5 (frequencies 1/2, 1/3, 1/5; beats 1/6, 1/10, 1/15, 1/30).
+  the bit sequence of a root has only periods 1, 2, 3, 5 (run 1930, exact): the beats 1/6, 1/10, 1/15, 1/30 occur in no root's bit sequence.
+  Product N(t) = prod over rings of exp(-2 kappa rho_ring(t mod d)): line m = 15a + 10b + 6c + 12d (units 1/30) by Jacobi-Anger; the order in kappa of line m is the least |a|+|b|+|c|+|d| with that sum = m mod 30 and with each ring present only where the root has it.
+  type (E,Q,|f|)=(14, 16, 1) Qbar           rings ['2', '3', '51', '52']  lowest line m=1/30 at order 3; line 1/30: order 3; set of present lines (mod 30): [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  type (E,Q,|f|)=(16, 14, 2) dbar           rings ['3', '51', '52']  lowest line m=2/30 at order 2; line 1/30: absent; set of present lines (mod 30): [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28]
+  type (E,Q,|f|)=(10, 20, 0) gluon          rings ['3']  lowest line m=10/30 at order 1; line 1/30: absent; set of present lines (mod 30): [0, 10, 20]
+  type (E,Q,|f|)=(18, 12, 0) nu^c/singlet   rings ['51', '52']  lowest line m=6/30 at order 1; line 1/30: absent; set of present lines (mod 30): [0, 6, 12, 18, 24]
+  type (E,Q,|f|)=(15, 15, 3) L              rings ['2', '51', '52']  lowest line m=3/30 at order 2; line 1/30: absent; set of present lines (mod 30): [0, 3, 6, 9, 12, 15, 18, 21, 24, 27]
+  type (E,Q,|f|)=(0, 30, 0) W              rings ['2']  lowest line m=15/30 at order 1; line 1/30: absent; set of present lines (mod 30): [0, 15]
+  type (E,Q,|f|)=(18, 12, 4) u^c            rings ['3', '51', '52']  lowest line m=2/30 at order 2; line 1/30: absent; set of present lines (mod 30): [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28]
+  type (E,Q,|f|)=(15, 15, 5) X              rings ['2', '3']  lowest line m=5/30 at order 2; line 1/30: absent; set of present lines (mod 30): [0, 5, 10, 15, 20, 25]
+  type (E,Q,|f|)=(24, 6, 6) ebar           rings ['51', '52']  lowest line m=6/30 at order 1; line 1/30: absent; set of present lines (mod 30): [0, 6, 12, 18, 24]
+
+  weight w_m(kappa) = |DFT_m| / DFT_0 of the periodic part P(t) = exp(-2 kappa r(t)), r the zero-mean ripple of the level (drift f/30 removed; the drift is a growth, not a line); t=0..29
+  type (14, 16, 1) Qbar:  k=0.0812: w1=3.50e-05 w2=5.33e-04 w6=2.76e-02 w10=3.12e-02 w15=4.06e-02; k=0.16236: w1=2.79e-04 w2=2.13e-03 w6=5.52e-02 w10=6.24e-02 w15=8.10e-02; k=1.0: w1=5.47e-02 w2=7.56e-02 w6=3.24e-01 w10=3.65e-01 w15=4.62e-01
+  type (16, 14, 2) dbar:  k=0.0812: w1=2.39e-17 w2=3.33e-04 w6=4.47e-02 w10=3.12e-02 w15=3.69e-18; k=0.16236: w1=3.65e-17 w2=1.37e-03 w6=8.91e-02 w10=6.24e-02 w15=1.30e-32; k=1.0: w1=1.73e-16 w2=8.64e-02 w6=4.97e-01 w10=3.65e-01 w15=2.42e-16
+  type (10, 20, 0) gluon:  k=0.0812: w1=3.18e-17 w2=5.84e-17 w6=3.60e-17 w10=5.26e-02 w15=2.95e-17; k=0.16236: w1=5.38e-17 w2=5.67e-17 w6=4.02e-17 w10=1.02e-01 w15=5.85e-17; k=1.0: w1=3.88e-16 w2=5.06e-16 w6=4.04e-16 w10=4.05e-01 w15=4.97e-16
+  type (18, 12, 0) nu^c/singlet:  k=0.0812: w1=1.72e-17 w2=0.00e+00 w6=3.09e-02 w10=0.00e+00 w15=7.39e-18; k=0.16236: w1=1.61e-17 w2=0.00e+00 w6=5.87e-02 w10=0.00e+00 w15=7.34e-18; k=1.0: w1=5.43e-17 w2=5.73e-17 w6=2.09e-01 w10=1.36e-16 w15=9.00e-17
+  type (15, 15, 3) L:  k=0.0812: w1=1.49e-17 w2=1.95e-17 w6=4.47e-02 w10=1.95e-17 w15=4.06e-02; k=0.16236: w1=8.08e-18 w2=1.32e-17 w6=8.91e-02 w10=4.57e-17 w15=8.10e-02; k=1.0: w1=1.23e-16 w2=8.01e-17 w6=4.97e-01 w10=2.78e-16 w15=4.62e-01
+  type (0, 30, 0) W:  k=0.0812: w1=2.31e-19 w2=0.00e+00 w6=3.39e-18 w10=0.00e+00 w15=8.10e-02; k=0.16236: w1=9.13e-19 w2=0.00e+00 w6=1.04e-17 w10=0.00e+00 w15=1.61e-01; k=1.0: w1=5.36e-18 w2=0.00e+00 w6=1.53e-17 w10=0.00e+00 w15=7.62e-01
+  type (18, 12, 4) u^c:  k=0.0812: w1=1.17e-17 w2=5.33e-04 w6=2.76e-02 w10=3.12e-02 w15=1.11e-17; k=0.16236: w1=4.03e-17 w2=2.13e-03 w6=5.52e-02 w10=6.24e-02 w15=1.10e-17; k=1.0: w1=3.70e-16 w2=7.56e-02 w6=3.24e-01 w10=3.65e-01 w15=2.47e-17
+  type (15, 15, 5) X:  k=0.0812: w1=1.37e-17 w2=3.45e-17 w6=7.02e-17 w10=3.12e-02 w15=4.06e-02; k=0.16236: w1=4.07e-17 w2=5.24e-17 w6=2.83e-17 w10=6.24e-02 w15=8.10e-02; k=1.0: w1=2.12e-16 w2=1.67e-16 w6=2.93e-16 w10=3.65e-01 w15=4.62e-01
+  type (24, 6, 6) ebar:  k=0.0812: w1=1.23e-17 w2=2.52e-17 w6=2.76e-02 w10=3.89e-17 w15=3.70e-18; k=0.16236: w1=1.86e-17 w2=1.47e-17 w6=5.52e-02 w10=1.47e-17 w15=1.23e-33; k=1.0: w1=5.46e-17 w2=1.08e-16 w6=3.24e-01 w10=4.79e-17 w15=4.44e-17
+
+  exponent of w_1 in kappa for the quark type (log-log slope between kappa = 0.002 and 0.004; predicted 3):
+    slope = 3.000   (w1 at 0.002 = 5.239e-10, at 0.004 = 4.191e-09)
+    w1 / kappa^3 -> 0.0655 (kappa -> 0); exact order-3 coefficient is a sum of products of B_2 B_3 B_5 with phases
+  who can show a 1/30 line: only the 60 roots with all three rings (the quarks Q, Qbar of CRY-1509); u^c, d^c have no ring of 2 (lowest line 1/15); L has no ring of 3; e^c, singlets, X, W, gluons are lower.
+  the 1/30 line is a product of one factor from each ring (a CRT necessity: Z_30 = Z_2 x Z_3 x Z_5): nothing else makes it; it is the fundamental of the day only through the product.
+  steady part f/30: roots with f != 0 have a drift (exp(2 kappa f t/30)), the line at m = 0 mod 30 here is the drift, not a ripple. The 1/30 is NOT in any bit sequence (period 30 beats absent: run 1930).
+
+A4. coupling-like pure numbers offered without choosing (a count each):
+  P(tick carries a dot), mean over all 240 roots = 19/40                 = 19/40 = 0.475000   [count: the share omega averaged over the 240 roots; Q_total/7200]
+  P(empty tick) over the 240 = 21/40                                     = 21/40 = 0.525000   [count: alpha averaged]
+  P(dot), the 128 matter roots (old labels)                              = 19/40 = 0.475000   [count: omega averaged over matter]
+  P(dot), one generation (old labels copy 1, 16 roots)                   = 11/24 = 0.458333   [count: omega averaged over one sixteen]
+  P(dot), the matter kinds in the tick frame (Q,u^c,d^c,L,e^c +opposites) = 47/100 = 0.470000   [count: omega averaged]
+  mean square of the dot (bit^2), 240 roots x 30 ticks                   = 1/2 = 0.500000   [count: g^2 averaged; 4/rank]
+  1/30                                                                   = 1/30 = 0.033333   [one dot in a day]
+  1/120                                                                  = 1/120 = 0.008333   [one dot in a frame of four days (= 1/(4 x 30); the 120 of the marks)]
+  1/h, h = 30 (Coxeter number of E8)                                     = 1/30 = 0.033333   [the same number as 1/30; the day is the Coxeter number (Coxeter element has another order-30 turn)]
+  2/9                                                                    = 2/9 = 0.222222   [alpha omega of the six gluon roots (1/3 x 2/3)]
+  3/8                                                                    = 3/8 = 0.375000   [sin^2 theta_W at full symmetry: det E4/det E3 = 5/6 -> 3/8 (CRY-010)]
+  (3/8)(1/30) = 1/80                                                     = 1/80 = 0.012500   [electric share of one dot in a day]
+  (3/8)(1/120) = 1/320                                                   = 1/320 = 0.003125   [electric share of one dot in a frame]
+  1/15                                                                   = 1/15 = 0.066667   [step of u per dot: u = k/15]
+  5/8 x 3/8 = 15/64                                                      = 15/64 = 0.234375   [alpha omega at the hinge position of sin^2 theta = 3/8]
+  checks: Q_total = 3420 (sum over roots of dots), E_total = 3780; Q_total/7200 = 19/40
+  1/alpha candidates if the count is alpha: 30, 60, 120, 15, 80/ (electric: 80, 160, 320, 40); if the count is g^2 = 4 pi alpha: 1/alpha = 4 pi x 30 = 376.99, 4 pi x 60, 4 pi x 120; for 2/9: 56.55; 19/40: 26.46

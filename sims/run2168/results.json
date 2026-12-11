@@ -1,0 +1,531 @@
+{
+ "1a t = (-5,-5,3^7): <t,t> = -8, <N,N> = -72, <t,N> = -88, <t,n_i> = -16 (i = 1,2), -8 (else): t.M_17 = 8Z": {
+  "ok": true,
+  "detail": ""
+ },
+ "1b E8' = roots of M_17 orthogonal to t = {a : 2(a_1+a_2) + a_3+..+a_9 = 0, norm 2}: 240 with E8's products; by level A: 44, 42, 35, 14, 7 (A = 0, +-1, .., +-4)": {
+  "ok": true,
+  "detail": "[(-4, 7), (-3, 14), (-2, 35), (-1, 42), (0, 44), (1, 42), (2, 35), (3, 14), (4, 7)]"
+ },
+ "1b examples of E8' roots by level": {
+  "note": "{0: (-1, 1, 0, 0, 0, 0, 0, 0, 0), 1: (-1, 0, 0, 0, 0, 0, 0, 1, 1), 2: (-1, -1, 0, 0, 0, 1, 1, 1, 1), 3: (-2, -1, 0, 1, 1, 1, 1, 1, 1), 4: (-2, -2, 1, 1, 1, 1, 1, 1, 2)}"
+ },
+ "1c E8'' = 72 steps n_i - n_j and 168 vectors +-(n_i+n_j+n_k - N/3): 240 of norm 2, E8's products, all orthogonal to N; coordinates in Z/3 only (denominators 1 and 3); lattice members exactly the 72 steps (A8, index 3)": {
+  "ok": true,
+  "detail": ""
+ },
+ "1d E8' and E8'' share exactly 44 roots, an A6 + A1 (steps among links 3..9 and +-(n_1 - n_2)); no triple is orthogonal to t": {
+  "ok": true,
+  "detail": "A1 + A6"
+ },
+ "1e N = 8 nu_0 + 11 t with nu_0 = (7,7,-4^7) in E8', norm 14;  t = (8/3) tau_0 + (11/9) N with tau_0 = (-7/3,-7/3,(2/3)^7) in E8'', norm 14; both orthogonal to the common A6 + A1": {
+  "ok": true,
+  "detail": ""
+ },
+ "1e so each of E8', E8'' is A6 + A1 + <14> glued (det 7 x 2 x 14 = 14^2, index 14); the common lattice is A6 + A1 = the orthogonal complement of nu_0 in E8' and of tau_0 in E8'' (by hand: a root lattice of the same rank and determinant 14 inside it)": {
+  "note": ""
+ },
+ "1f the two time axes: cosh^2(eta) = <t,N>^2 / (<t,t><N,N>) = 121/9: cosh eta = 11/3, sinh eta = 4 sqrt7/3, tanh eta = 4 sqrt7/11, sech eta = 3/11, tanh^2(eta/2) = 4/7 (not rational: no clean u)": {
+  "ok": true,
+  "detail": "121/9"
+ },
+ "1g the reflection r in d = N/3 - t ~ (-2,-2,1^7) (norm 6): r(N/3) = t, r(tau_0) = nu_0, and r carries the 240 vectors of E8'' ONTO the 240 roots of E8'": {
+  "ok": true,
+  "detail": ""
+ },
+ "1g edges and triangles of the nine links -> E8' roots by |level|: (kind, fixed or moved, |A|): count": {
+  "note": "[(('edge', 'fixed', 0), 44), (('edge', 'moved', 3), 28), (('triangle', 'moved', 1), 84), (('triangle', 'moved', 2), 70), (('triangle', 'moved', 4), 14)]"
+ },
+ "1g the other isometry of the (t, N) plane with N/3 -> t (the boost of rapidity eta, tau_0 -> -nu_0) does NOT carry E8'' to E8'": {
+  "ok": true,
+  "detail": "roots landing in E8': 44 of 240"
+ },
+ "1g r is not an isometry of M_17: <n_i, d> = -5, -2 are not multiples of 3 (r x = x - (<x,d>/3) d)": {
+  "note": "[-5, -5, -2, -2, -2, -2, -2, -2, -2]"
+ },
+ "1h L = E8' + E8'' (Z-span of the 480 vectors): rank 9, L = M_17 + Z (n_1+n_2+n_3 - N/3), index 3 over M_17 (det L = -8/9); t and N/3 are in L, t/3 and N/9 are not; L is not an integral lattice (<n_i, triple> is in Z/3), so it does not split as E8'' + a line": {
+  "ok": true,
+  "detail": "index [L : M_17] = 3"
+ },
+ "1h M_17 = E8' + Z t (CRY-1902) is inside L; E8'' cut M_17 = A8 (index 3 in E8''); E8' cut E8'' = A6 + A1 (index 14 x ... in each: det 14)": {
+  "note": ""
+ },
+ "1h the 36 images of t under the permutations of the links give 36 lattices E8'_(ij); E8'' is the same for all (it is fixed by S9)": {
+  "note": ""
+ },
+ "2a characteristic polynomial of c_17, factors (degree, multiplicity)": {
+  "note": "[(1, 1, 'x + 1'), (16, 1, 'deg 16')]"
+ },
+ "2a c_17 has the factor x + 1 once, no other cyclotomic factor, value at 1 equal to 9 - 17 = -8 up to sign; the rest is one Salem factor of degree 16 (digits: lambda_17 below, 14 roots on the circle)": {
+  "ok": true,
+  "detail": "lambda_17 = 1.312773239526"
+ },
+ "2b links -> first E8 in one turn: c(n_j) has first-E8 part c_j theta, a multiple of the highest root only": {
+  "ok": true,
+  "detail": "c_j = [0, 1, 1, 1, 1, 1, 1, 1, 1]"
+ },
+ "2b link part of c(n_j), j = 1..9 (columns as coefficient lists on n_1..n_9)": {
+  "note": "[[0, 0, 0, 0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 0, 0, 0, 1], [0, 1, 0, 0, 0, 0, 0, 0, 1], [0, 0, 1, 0, 0, 0, 0, 0, 1], [0, 0, 0, 1, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1, 0, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0, 1], [0, 0, 0, 0, 0, 0, 0, 1, 1]]"
+ },
+ "2b first E8 -> links in one turn: c(a) = W a + g(a) n_k with one link n_k and g(a) = <a, phi> for one root phi of E8 (CRY-1760 at E17)": {
+  "ok": true,
+  "detail": "phi = [-2, -3, -4, -5, -4, -3, -2, -1]; link k = [9]; g on the simple roots = [0, -1, -1, 1, 0, 0, 0, 0]; <theta, a_i> = [0, 0, 0, 0, 0, 0, 0, 1]"
+ },
+ "2c c(N) = (first-E8 part, link part)": {
+  "note": "('8 theta', (1, 1, 1, 1, 1, 1, 1, 1, 9))"
+ },
+ "2c c(t) = (first-E8 part, link part)": {
+  "note": "('16 theta', (-5, 3, 3, 3, 3, 3, 3, 3, 11))"
+ },
+ "2c the turn keeps neither time axis: c(N) != +-N, c(t) != +-t; <c N, N>, <c t, t>, <c t, N> below": {
+  "ok": true,
+  "detail": "(-136, -200, -216)"
+ },
+ "2d a Z-basis of E8' (kernel of 2(a_1+a_2)+a_3+..+a_9): Gram even, determinant 1": {
+  "ok": true,
+  "detail": ""
+ },
+ "2d c(E8'): rank of its first-E8 part; rank of the conditions 'c x in E8'' on x in E8'; dimension of {x in E8' : c x in E8'}": {
+  "note": "(1, 2, 6)"
+ },
+ "2d the turn keeps no subspace of E8' (x) Q, none of M_17 (x) Q, none of the first E8 (x) Q (largest c-invariant subspace inside each: dimension 0): it mixes both E8s with the line t": {
+  "ok": true,
+  "detail": "(0, 0, 0)"
+ },
+ "2d the one vector with c v = -v (primitive): first-E8 part, link part, norm, <v,t>, <v,N>": {
+  "note": "([2, 4, 4, 6, 4, 4, 2, 2], [1, -1, 1, -1, 1, -1, 1, -1, 1], 16, -8, -8)"
+ },
+ "2e compression of the turn to E8' (project c x back on E8'): integral matrix?  isometry?  determinant": {
+  "note": "(True, False, -7)"
+ },
+ "2e no power c^k, k = 1..60, carries E8' to itself": {
+  "ok": true,
+  "detail": "[]"
+ },
+ "2f s_10..s_17 alone is a 9-cycle of the links, fixes the first E8 and N; on E8'' it permutes the 240 vectors, order 9, polynomial (x^2+x+1)(x^6+x^3+1) = Phi_3 Phi_9: A8's Coxeter element, not the tick (Phi_1 Phi_2 Phi_3 Phi_5) and not E8's Coxeter element (Phi_30); it does not keep E8'": {
+  "ok": true,
+  "detail": "cycle [8, 0, 1, 2, 3, 4, 5, 6, 7]; (x**2 + x + 1)*(x**6 + x**3 + 1)"
+ },
+ "2f permutations of the nine links that keep t (hence E8'): 2! 7! = 10080 of 9!; they are the Weyl group of the common A6 + A1": {
+  "note": "True"
+ },
+ "2g of the 240 roots of E8' only the 44 common ones (level 0, the A6 + A1 of steps) are real roots of E17 (descent to a simple root; test passed on six images of a simple root under the turn); the other 196 are lattice vectors of norm 2 that are not roots of the diagram: W(E8') is NOT inside W(E17)": {
+  "ok": true,
+  "detail": "44"
+ },
+ "2g norm-2 vectors of M_17 by level A = 0..4: (how many, how many are real roots of E17)": {
+  "note": "{0: (72, 72), 1: (252, 0), 2: (1764, 0), 3: (9828, 0), 4: (43092, 0)}"
+ },
+ "2g so the reflections in E8' 's roots are isometries of the lattice E17 but not elements of its Weyl group; the turn c_17 induces no element on E8' (2d, 2e)": {
+  "note": ""
+ },
+ "3a 126 stages; against one: 1, 20, 60, 40, 5 share 4, 3, 2, 1, 0 links; <N_S - N_S', N_S - N_S'> = 2(4 - k); each stage has Gram 1 - J (det -3) and its twelve steps are an A3": {
+  "ok": true,
+  "detail": ""
+ },
+ "3a a step lies in C(7,2) = 21 stages (nets), a sheet (three links) in 6, a line in 21, a link in 56; pairs of stages by links shared (3, 2, 1, 0)": {
+  "note": "(1260, 3780, 2520, 315)"
+ },
+ "3b projection formula f_j = a_j + B/3 (B = sum of the coefficients outside the stage): the remainder is orthogonal to the stage's four links (sample)": {
+  "ok": true,
+  "detail": ""
+ },
+ "3b a link: null in the 56 stages that hold it, at rest with m^2 = 4/3 in the other 70 (the unit of mass below)": {
+  "ok": true,
+  "detail": "{('null', '0', False): 56, ('time-like', '4/3', True): 70}"
+ },
+ "3c E8''": {
+  "step (edge)": {
+   "per vector": {
+    "space-like m^2=-2/3 ": "70",
+    "nothing m^2=0 ": "35",
+    "space-like m^2=-2 ": "21"
+   },
+   "at rest": {
+    "0": 72
+   },
+   "moving": {
+    "0": 72
+   }
+  },
+  "triple (triangle)": {
+   "per vector": {
+    "space-like m^2=-20/27 ": "60",
+    "space-like m^2=-26/27 ": "45",
+    "time-like m^2=4/27 at rest": "15",
+    "space-like m^2=-14/27 ": "6"
+   },
+   "at rest": {
+    "15": 168
+   },
+   "moving": {
+    "0": 168
+   }
+  }
+ },
+ "3c E8'': a step is never time-like (space-like m^2 = -2 in 21 stages, -2/3 in 70, nothing in 35); a triple is at rest in exactly the 15 stages disjoint from it, m^2 = 4/27 = (1/9)(4/3), space-like in the other 111; no vector of E8'' is a moving body in any stage": {
+  "ok": true,
+  "detail": ""
+ },
+ "3d E8'": {
+  "level |A| = 0": {
+   "per vector": {
+    "space-like m^2=-2/3 ": "70",
+    "nothing m^2=0 ": "35",
+    "space-like m^2=-2 ": "21"
+   },
+   "at rest": {
+    "0": 44
+   },
+   "moving": {
+    "0": 44
+   }
+  },
+  "level |A| = 1": {
+   "per vector": {
+    "space-like m^2=-2/3 ": "45",
+    "null m^2=0 ": "40",
+    "time-like m^2=4/3 moving v^2=9/25": "20",
+    "time-like m^2=4/3 at rest": "15",
+    "space-like m^2=-2 ": "6"
+   },
+   "at rest": {
+    "15": 84
+   },
+   "moving": {
+    "20": 84
+   }
+  },
+  "level |A| = 2": {
+   "per vector": {
+    "time-like m^2=4/3 moving v^2=33/49": "36",
+    "time-like m^2=10/3 moving v^2=3/8": "24",
+    "time-like m^2=2 moving v^2=1/3": "18",
+    "time-like m^2=4 moving v^2=11/27": "12",
+    "time-like m^2=4/3 moving v^2=9/25": "12",
+    "null m^2=0 ": "8",
+    "time-like m^2=4/3 moving v^2=3/4": "6",
+    "time-like m^2=10/3 moving v^2=9/49": "4",
+    "time-like m^2=22/3 moving v^2=3/25": "3",
+    "time-like m^2=6 moving v^2=1/9": "2",
+    "time-like m^2=4/3 at rest": "1"
+   },
+   "at rest": {
+    "1": 70
+   },
+   "moving": {
+    "117": 70
+   }
+  },
+  "level |A| = 3": {
+   "per vector": {
+    "time-like m^2=16/3 moving v^2=9/25": "20",
+    "time-like m^2=10/3 moving v^2=81/121": "20",
+    "time-like m^2=6 moving v^2=1/9": "20",
+    "time-like m^2=22/3 moving v^2=81/169": "15",
+    "time-like m^2=22/3 moving v^2=3/11": "15",
+    "time-like m^2=6 moving v^2=1/2": "15",
+    "time-like m^2=16/3 at rest": "15",
+    "time-like m^2=34/3 moving v^2=15/49": "6"
+   },
+   "at rest": {
+    "15": 28
+   },
+   "moving": {
+    "111": 28
+   }
+  },
+  "level |A| = 4": {
+   "per vector": {
+    "time-like m^2=12 moving v^2=9/25": "40",
+    "time-like m^2=22/3 moving v^2=27/49": "30",
+    "time-like m^2=28/3 moving v^2=9/121": "20",
+    "time-like m^2=18 moving v^2=1/3": "15",
+    "time-like m^2=12 at rest": "15",
+    "time-like m^2=34/3 moving v^2=9/17": "6"
+   },
+   "at rest": {
+    "15": 14
+   },
+   "moving": {
+    "111": 14
+   }
+  }
+ },
+ "3d E8': the time-like appearances by level": {
+  "note": "{'level |A| = 4': ['m^2=12 at rest', 'm^2=12 moving v^2=9/25', 'm^2=18 moving v^2=1/3', 'm^2=22/3 moving v^2=27/49', 'm^2=28/3 moving v^2=9/121', 'm^2=34/3 moving v^2=9/17'], 'level |A| = 3': ['m^2=10/3 moving v^2=81/121', 'm^2=16/3 at rest', 'm^2=16/3 moving v^2=9/25', 'm^2=22/3 moving v^2=3/11', 'm^2=22/3 moving v^2=81/169', 'm^2=34/3 moving v^2=15/49', 'm^2=6 moving v^2=1/2', 'm^2=6 moving v^2=1/9'], 'level |A| = 2': ['m^2=10/3 moving v^2=3/8', 'm^2=10/3 moving v^2=9/49', 'm^2=2 moving v^2=1/3', 'm^2=22/3 moving v^2=3/25', 'm^2=4 moving v^2=11/27', 'm^2=4/3 at rest', 'm^2=4/3 moving v^2=3/4', 'm^2=4/3 moving v^2=33/49', 'm^2=4/3 moving v^2=9/25', 'm^2=6 moving v^2=1/9'], 'level |A| = 1': ['m^2=4/3 at rest', 'm^2=4/3 moving v^2=9/25'], 'level |A| = 0': []}"
+ },
+ "3d roots of the second holon E8' DO appear as bodies: level +-1 at rest in 15 stages with m^2 = 4/3 (a link's mass), level +-2 at rest in 1 (4/3), level +-3 in 15 (16/3 = 4 x), level +-4 in 15 (12 = 9 x); and some are MOVING bodies in some stages (none was at E16)": {
+  "ok": true,
+  "detail": ""
+ },
+ "3d E8' totals over 240 x 126: appearances at rest, moving; per stage by (number of links 1, 2 it holds, roots of E8' at rest in it): stages": {
+  "note": "(1960, 14532, [((0, 32), 35), ((1, 12), 70), ((2, 0), 21)])"
+ },
+ "3d per stage (number of links 1, 2 it holds, roots of E8' moving in it): stages": {
+  "note": "[((0, 92), 35), ((1, 116), 70), ((2, 152), 21)]"
+ },
+ "3e the isometry of CRY-1902 made explicit: phi(x) = sum_j (<x,p_j> - <x,s>/9) n_j carries the 240 roots of the first E8 onto the 240 vectors of E8'' and keeps all products (pixels: origin -> link 9, places h_i -> links 1..8)": {
+  "ok": true,
+  "detail": ""
+ },
+ "3e a closed four p + p' + n + n' = 2 h_k of the first holon goes to the doubled step 2(n_k - n_9): at rest in NO stage (space-like m^2 = -8 in 21, -8/3 in 70, nothing in 35), against 35 of 70 under run 2166's pairing at E16; its four members are triangles, each at rest in 15 stages with m^2 = 4/27": {
+  "ok": true,
+  "detail": "({('space-like', '-8/3'): 2100, ('space-like', '-8'): 630, ('nothing', '0'): 1050}, {'triangle': 20})"
+ },
+ "3e per closed four: stages in which both protons rest, both neutrons rest, a proton and a neutron rest, all four rest": {
+  "note": "{(1, 1, 1, 0): 30}"
+ },
+ "4a level 1 (n = 17): the complement of E8' in M_n is Z t + sum_j Z (n_j - nu_0), j >= 10, with nu_0 = (7,7,-4^7) the vector of E8' that represents n_j; <t,t> = -8, <t,l> = -11, <l,l> = -14, <l,l'> = -15; shifted by t: null vectors l - t with mutual product -1 and <t, l - t> = -3": {
+  "ok": true,
+  "detail": ""
+ },
+ "4b level 2 (n = 25): in the complement of the 2 E8s (rank 9, Gram a = -8, b = -11, c = -14, det -16) the vector s = 3 tau + [9, 9, 9, -7, -7, -7, -7, -7] lambda has <s,s> = -16 and s.R in 16 Z; its orthogonal complement is even, unimodular, positive, with 240 roots of E8's products, orthogonal to all earlier E8s: E_25 = E8^3 + <-16>": {
+  "ok": true,
+  "detail": "dual coordinates z = (4, 6, 6, 6, 5, 5, 5, 5, 5)"
+ },
+ "4b level 3 (n = 33): in the complement of the 3 E8s (rank 9, Gram a = -16, b = -7, c = -2, det -24) the vector s = 13 tau + [-5, -5, -5, -5, -5, -5, -5, -5] lambda has <s,s> = -24 and s.R in 24 Z; its orthogonal complement is even, unimodular, positive, with 240 roots of E8's products, orthogonal to all earlier E8s: E_33 = E8^4 + <-24>": {
+  "ok": true,
+  "detail": "dual coordinates z = (3, 1, 1, 1, 1, 1, 1, 1, 1)"
+ },
+ "4b complement after m E8s (beyond the first): Z tau + lambda_j with (first n, <tau,tau>, <tau,lambda>, <lambda,lambda>; <lambda,lambda'> one less)": {
+  "note": "[(17, -8, -11, -14), (25, -16, -7, -2), (33, -24, -5, 0)]"
+ },
+ "4c for every n = 9..40 the rest lattice (links not used, with the last time-like vector) has determinant 9 - n, so E_n = E8^m + rest exactly, m = floor((n-1)/8): 1 (n = 9..16), 2 (17..24), 3 (25..32), 4 (33..40); m is the largest possible (the form has n - 1 positive directions)": {
+  "ok": true,
+  "detail": ""
+ },
+ "ladder": [
+  [
+   "9",
+   "1",
+   "M_n itself (the links), rank 1",
+   "0",
+   ""
+  ],
+  [
+   "10",
+   "1",
+   "M_n itself (the links), rank 2",
+   "-1",
+   ""
+  ],
+  [
+   "11",
+   "1",
+   "M_n itself (the links), rank 3",
+   "-2",
+   ""
+  ],
+  [
+   "12",
+   "1",
+   "M_n itself (the links), rank 4",
+   "-3",
+   ""
+  ],
+  [
+   "13",
+   "1",
+   "M_n itself (the links), rank 5",
+   "-4",
+   ""
+  ],
+  [
+   "14",
+   "1",
+   "M_n itself (the links), rank 6",
+   "-5",
+   ""
+  ],
+  [
+   "15",
+   "1",
+   "M_n itself (the links), rank 7",
+   "-6",
+   ""
+  ],
+  [
+   "16",
+   "1",
+   "M_n itself (the links), rank 8",
+   "-7",
+   ""
+  ],
+  [
+   "17",
+   "2",
+   "rank 1: <-8>",
+   "-8",
+   ""
+  ],
+  [
+   "18",
+   "2",
+   "rank 2",
+   "-9",
+   "; has a null vector"
+  ],
+  [
+   "19",
+   "2",
+   "rank 3",
+   "-10",
+   ""
+  ],
+  [
+   "20",
+   "2",
+   "rank 4",
+   "-11",
+   ""
+  ],
+  [
+   "21",
+   "2",
+   "rank 5",
+   "-12",
+   ""
+  ],
+  [
+   "22",
+   "2",
+   "rank 6",
+   "-13",
+   ""
+  ],
+  [
+   "23",
+   "2",
+   "rank 7",
+   "-14",
+   ""
+  ],
+  [
+   "24",
+   "2",
+   "rank 8",
+   "-15",
+   ""
+  ],
+  [
+   "25",
+   "3",
+   "rank 1: <-16>",
+   "-16",
+   ""
+  ],
+  [
+   "26",
+   "3",
+   "rank 2",
+   "-17",
+   "; no null vector (17 not a square)"
+  ],
+  [
+   "27",
+   "3",
+   "rank 3",
+   "-18",
+   ""
+  ],
+  [
+   "28",
+   "3",
+   "rank 4",
+   "-19",
+   ""
+  ],
+  [
+   "29",
+   "3",
+   "rank 5",
+   "-20",
+   ""
+  ],
+  [
+   "30",
+   "3",
+   "rank 6",
+   "-21",
+   ""
+  ],
+  [
+   "31",
+   "3",
+   "rank 7",
+   "-22",
+   ""
+  ],
+  [
+   "32",
+   "3",
+   "rank 8",
+   "-23",
+   ""
+  ],
+  [
+   "33",
+   "4",
+   "rank 1: <-24>",
+   "-24",
+   ""
+  ],
+  [
+   "34",
+   "4",
+   "rank 2",
+   "-25",
+   "; has a null vector"
+  ],
+  [
+   "35",
+   "4",
+   "rank 3",
+   "-26",
+   ""
+  ],
+  [
+   "36",
+   "4",
+   "rank 4",
+   "-27",
+   ""
+  ],
+  [
+   "37",
+   "4",
+   "rank 5",
+   "-28",
+   ""
+  ],
+  [
+   "38",
+   "4",
+   "rank 6",
+   "-29",
+   ""
+  ],
+  [
+   "39",
+   "4",
+   "rank 7",
+   "-30",
+   ""
+  ],
+  [
+   "40",
+   "4",
+   "rank 8",
+   "-31",
+   ""
+  ]
+ ],
+ "4d at E25 another time axis t' = (9^6,-7^10,-23) (norm -16, t'.M in 16 Z): its orthogonal complement in M_25 is even unimodular of rank 16 with 480 roots; type below (E8 + E8 or D16: both lattices can occur, by hand from the genus)": {
+  "ok": true,
+  "detail": "D16 (0 s)"
+ },
+ "4e comparison (not a result): a new orthogonal E8 appears at n = 17, 25, 33 (and 41, by signature not before); the returns of the turn are n = 9, 13, 18, 25, 38 (CRY-1759, CRY-291): only 25 is on both lists; at 18 and at 34 the rank-2 rest has a null vector (9 and 25 are squares), at 26 not": {
+  "note": ""
+ }
+}

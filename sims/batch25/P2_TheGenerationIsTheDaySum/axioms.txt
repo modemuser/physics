@@ -1,0 +1,3 @@
+'Physics.Attach.Batch25.TheGenerationIsTheDaySum.a3Roots_p1_to_p5_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheGenerationIsTheDaySum.weylA3_copy_diff_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheGenerationIsTheDaySum.all256_b_regular_on_A3' depends on axioms: [propext, Classical.choice, Quot.sound]

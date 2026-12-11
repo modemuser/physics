@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run 969 big clumps</title>
+<style>
+:root { --bg:#fbfaf7; --fg:#1d1d1b; --mut:#6b6a66; --line:#dedbd3; --card:#ffffff;
+        --c1:#2f6db5; --c2:#c8553d; --c3:#3a9a6a; --c4:#8a5bb5; --ok:#2e7d4f; --bad:#b23b3b; --mid:#a07a18; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161614; --fg:#ecebe6; --mut:#a3a29c; --line:#34332f; --card:#1f1f1c;
+        --c1:#6fa3e0; --c2:#e58a74; --c3:#6cc79a; --c4:#b896e0; --ok:#6cc79a; --bad:#e58a74; --mid:#d8b45a; } }
+body { background:var(--bg); color:var(--fg); font:14px/1.45 -apple-system, system-ui, sans-serif; margin:0; padding:16px; }
+h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:15px; margin:18px 0 8px; }
+.mut { color:var(--mut); } .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; margin:10px 0; overflow-x:auto; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(330px, 1fr)); gap:10px; }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:12.5px; } td, th { padding:3px 6px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+th:first-child, td:first-child { text-align:left; }
+.ok { color:var(--ok); font-weight:600; } .bad { color:var(--bad); font-weight:600; } .mid { color:var(--mid); font-weight:600; }
+svg text { fill:var(--mut); font-size:10px; } .card svg { max-width:520px; display:block; }
+</style>
+</head>
+<body>
+<h1>Run 969 — big clumps of matter: near-horizon objects at scale</h1>
+<div class="mut" id="upd">loading…</div>
+<div class="card" id="verdicts"></div>
+<h2>Balls — fits per heat fraction k (R ≥ 16)</h2>
+<div class="card"><table id="ftab"></table></div>
+<div class="grid" id="plots"></div>
+<h2>Balls — all sizes</h2>
+<div class="card"><table id="btab"></table></div>
+<h2>Non-spherical clumps (κ from face links; conductor = πM²/(4A); textbook cube limit 0.2286)</h2>
+<div class="card"><table id="xtab"></table></div>
+<h2>Exterior: largest |U/(M/r) − 1| vs distance from the skin (largest ball)</h2>
+<div class="card"><table id="dtab"></table></div>
+<script>
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = i => css(['--c1','--c2','--c3','--c4'][i%4]);
+function plot(title, series, opt={}) {
+  const W=330, H=210, P={l:48,r:8,t:18,b:26};
+  const tx = v => opt.logx ? Math.log10(v) : v, ty = v => opt.logy ? Math.log10(Math.abs(v)) : v;
+  let xs=[], ys=[]; series.forEach(s=>s.pts.forEach(p=>{ const a=tx(p[0]), b=ty(p[1]); if(isFinite(a)&&isFinite(b)){xs.push(a);ys.push(b);} }));
+  if(!xs.length) return '';
+  let x0=Math.min(...xs), x1=Math.max(...xs), y0=opt.y0??Math.min(...ys), y1=opt.y1??Math.max(...ys); if(y1===y0) y1+=1; if(x1===x0) x1+=1;
+  const X=v=>P.l+(tx(v)-x0)/(x1-x0)*(W-P.l-P.r), Y=v=>H-P.b-(ty(v)-y0)/(y1-y0)*(H-P.t-P.b);
+  const f=v=>{ const a=Math.abs(v); return a>=1000||(a<0.01&&a>0)?v.toExponential(1):a>=10?v.toFixed(1):v.toFixed(3); };
+  const lab=(v,lg)=> lg? '1e'+v.toFixed(0) : f(v);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%"><text x="${P.l}" y="12" style="font-weight:600;fill:${css('--fg')}">${title}</text>`;
+  s+=`<line x1="${P.l}" y1="${H-P.b}" x2="${W-P.r}" y2="${H-P.b}" stroke="${css('--line')}"/><line x1="${P.l}" y1="${P.t}" x2="${P.l}" y2="${H-P.b}" stroke="${css('--line')}"/>`;
+  s+=`<text x="${P.l-4}" y="${P.t+8}" text-anchor="end">${lab(y1,opt.logy)}</text><text x="${P.l-4}" y="${H-P.b}" text-anchor="end">${lab(y0,opt.logy)}</text>`;
+  s+=`<text x="${P.l}" y="${H-8}">${opt.logx?f(10**x0):f(x0)}</text><text x="${W-P.r}" y="${H-8}" text-anchor="end">${opt.logx?f(10**x1):f(x1)} ${opt.xl||''}</text>`;
+  series.forEach((ser,i)=>{
+    const c=ser.color||C(i); const pts=ser.pts.filter(p=>isFinite(tx(p[0]))&&isFinite(ty(p[1])));
+    if(ser.dots) pts.forEach(p=>{ s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="2.6" fill="${c}"/>`; });
+    else s+=`<polyline fill="none" stroke="${c}" stroke-width="1.6" ${ser.dash?'stroke-dasharray="4 3"':''} points="${pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;
+    s+=`<text x="${W-P.r-4}" y="${P.t+12+12*i}" text-anchor="end" style="fill:${c}">${ser.name}</text>`;
+  });
+  return `<div class="card">${s}</svg></div>`;
+}
+const e = (v,d=3)=> v==null||!isFinite(v)?'–':v.toExponential(d), x=(v,d=4)=> v==null||!isFinite(v)?'–':v.toFixed(d);
+async function load(){
+  let d; try { d=await (await fetch('results/live.json?'+Date.now())).json(); } catch(err){ return; }
+  document.getElementById('upd').textContent=`updated ${d.updated} · ${d.n_runs} configs finished`;
+  const ks=Object.keys(d.fits);
+  let h='<tr><th>k</th><th>gap rate</th><th>μ diag (post hoc)</th><th>μ axis (pre-reg)</th><th>2−M/(R+½) ∝ R^−b</th><th>skin ∝ M^a</th><th>heat/skin cell ∝ M^a</th><th>1/4−κM (fit) ∝ R^−b</th><th>1/4−κM (monopole) ∝ R^−b</th><th>fit deficit ÷ δ²/8</th></tr>';
+  ks.forEach(k=>{ const f=d.fits[k]; h+=`<tr><td>${k}</td><td>${x(f.gap_rate_last,3)}</td><td>${x(f.mu_diag,3)}</td><td>${x(f.mu_axis,3)}</td><td>${x(f.MR_def_exp,3)} (×${x(f.MR_def_coef,2)})</td><td>${x(f.skin_exp,3)} ± ${x(f.skin_se,3)}</td><td>${x(f.hps_exp,3)} ± ${x(f.hps_se,3)}</td><td>${x(f.kdef_exp,2)} ± ${x(f.kdef_se,2)}</td><td>${x(f.kdef_mono_exp,3)} ± ${x(f.kdef_mono_se,3)}</td><td>${x(f.kdef_over_delta2_8_last,2)}</td></tr>`; });
+  document.getElementById('ftab').innerHTML=h;
+  const by=k=>d.balls.filter(b=>String(b.k)===k);
+  let p='';
+  p+=plot('2 − U_max vs R (log)', ks.map(k=>({name:'k='+k, dots:true, pts:by(k).filter(b=>b.gap>0).map(b=>[b.R,b.gap])})), {logy:true, xl:'R'});
+  p+=plot('M/(R+½) vs R  (→ 2)', ks.map(k=>({name:'k='+k, dots:true, pts:by(k).map(b=>[b.R,b.MR])})).concat([{name:'2', dash:true, color:css('--mut'), pts:[[4,2],[Math.max(...d.balls.map(b=>b.R)),2]]}]), {xl:'R', y1:2.02});
+  p+=plot('skin cells vs M (log-log)', ks.map(k=>({name:'k='+k, dots:true, pts:by(k).map(b=>[b.M,b.n_skin])})), {logx:true, logy:true, xl:'M'});
+  p+=plot('heat per skin cell vs M (log-log)', ks.map(k=>({name:'k='+k, dots:true, pts:by(k).map(b=>[b.M,b.hps])})), {logx:true, logy:true, xl:'M'});
+  p+=plot('1/4 − κM vs R (log-log; fit at r_s = R+½)', ks.map(k=>({name:'k='+k, dots:true, pts:by(k).filter(b=>b.kM<0.25).map(b=>[b.R,0.25-b.kM])})), {logx:true, logy:true, xl:'R'});
+  const k0=ks[ks.length-1], pr=d.prof[k0];
+  if(pr&&pr.r) p+=plot(`log10 w = log10(2−U) vs radius, R=${pr.R}`, ks.filter(k=>d.prof[k]&&d.prof[k].r).map(k=>({name:'k='+k+' R='+d.prof[k].R, pts:d.prof[k].r.map((r,i)=>[r/d.prof[k].R, d.prof[k].logw[i]])})), {xl:'r/R'});
+  ks.forEach(k=>{ const dv=d.dev[k]; if(!dv) return; p+=plot(`|U/(M/r) − 1| vs r − r_s, k=${k}, R=${dv.R}`, dv.rays.map((ry,i)=>({name:ry.d.join(''), pts:ry.dr.map((a,j)=>[a,ry.rel[j]]).filter(q=>q[0]>0.2)})), {logx:true, logy:true, xl:'r − r_s'}); });
+  document.getElementById('plots').innerHTML=p;
+  let b='<tr><th>R</th><th>k</th><th>cells</th><th>M</th><th>M/(R+½)</th><th>2−U_max</th><th>skin share</th><th>skin cells</th><th>heat/skin cell</th><th>κM fit</th><th>κM mono</th><th>κM links</th><th>A/M (1/16)</th><th>CG its</th><th>time</th></tr>';
+  d.balls.forEach(r=>{ b+=`<tr><td>${r.R}</td><td>${r.k}</td><td>${r.n}</td><td>${x(r.M,3)}</td><td>${x(r.MR,5)}</td><td>${e(r.gap,3)}</td><td>${x(r.skin_share,4)}</td><td>${r.n_skin}</td><td>${e(r.hps,3)}</td><td>${x(r.kM,6)}</td><td>${x(r.kM_mono,6)}</td><td>${x(r.kM_link,4)}</td><td>${x(r.A_over_M,4)}</td><td>${r.cg}</td><td>${x(r.t,0)} s</td></tr>`; });
+  document.getElementById('btab').innerHTML=b;
+  let t='<tr><th>dims</th><th>k</th><th>M</th><th>M/a</th><th>κ̄M links</th><th>κ̄M conductor</th><th>face centre</th><th>end face</th><th>mid-edge</th><th>corner</th><th>2−U_max</th></tr>';
+  d.boxes.forEach(r=>{ t+=`<tr><td>${r.dims.join('×')}</td><td>${r.k}</td><td>${x(r.M,3)}</td><td>${x(r.M_over_L,4)}</td><td>${x(r.kM_link,4)}</td><td>${x(r.kM_cond,4)}</td><td>${x(r.face,4)}</td><td>${x(r.end,4)}</td><td>${x(r.edge,4)}</td><td>${x(r.corner,4)}</td><td>${e(r.gap,2)}</td></tr>`; });
+  document.getElementById('xtab').innerHTML=t;
+  let dt='<tr><th>k</th><th>R</th><th>r − r_s</th><th>points</th><th>max |U/(M/r) − 1|</th><th>after lattice cubic term</th></tr>';
+  ks.forEach(k=>{ const dv=d.dev[k]; if(!dv) return; dv.rows.forEach(r=>{ dt+=`<tr><td>${k}</td><td>${dv.R}</td><td>[${r.lo}, ${r.hi})</td><td>${r.n}</td><td>${e(r.max_rel,2)}</td><td>${e(r.max_rel_cub,2)}</td></tr>`; }); });
+  document.getElementById('dtab').innerHTML=dt;
+  const v=[]; ks.forEach(k=>{ const f=d.fits[k]; if(f.skin_exp!=null) v.push(`k=${k}: skin cells ∝ M^${x(f.skin_exp,3)}, heat/skin cell ∝ M^${x(f.hps_exp,3)}, gap rate ${x(f.gap_rate_last,3)} (diag ${x(f.mu_diag,3)}), 1/4 − κM ∝ R^−${x(f.kdef_exp,2)}`); });
+  document.getElementById('verdicts').innerHTML='<b>Running verdicts</b><br>'+v.join('<br>');
+}
+load(); setInterval(load, 15000);
+</script>
+</body>
+</html>

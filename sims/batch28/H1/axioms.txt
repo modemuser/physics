@@ -1,0 +1,5 @@
+'Physics.Attach.Batch28.LeftAndRightHaveDifferentCounts.chiral_counts_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.LeftAndRightHaveDifferentCounts.left_and_right_disjoint_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.LeftAndRightHaveDifferentCounts.no_map_exchanges_hands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.LeftAndRightHaveDifferentCounts.no_bit_preserving_map_exchanges_hands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.LeftAndRightHaveDifferentCounts.neg_preserves_counts' depends on axioms: [propext, Classical.choice, Quot.sound]

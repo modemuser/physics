@@ -1,0 +1,3 @@
+'Physics.Attach.Batch29.OneMoverPairsTheLeftOvers.one_mover_pairs_leftovers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

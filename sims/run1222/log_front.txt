@@ -1,0 +1,40 @@
+lattice, lump of width 2.0:   tick   r50(amounts) r90(amounts)   r50(field) r90(field)   sum of field squared
+                            0       2.83        4.36          2.00      4.00          7.835
+                            4       6.32        8.25          4.36      7.68          5.476
+                            8       9.95       12.12          7.68     11.83          5.568
+                           12      13.38       16.09         11.49     15.84          5.568
+                           16      15.84       19.90         15.33     19.87          5.568
+                           20      19.47       23.90         19.08     23.73          5.568
+                           24      23.22       27.86         23.04     27.77          5.568
+      r90 grows as ticks to the power: amounts 0.79, field 0.81
+
+liquid, lump of width 2.0:   tick   r50(amounts) r90(amounts)   r50(field) r90(field)   sum of field squared
+                            0       2.24        3.77          2.12      3.62         40.340
+                            4       4.06        5.80          4.31      6.04         12.142
+                            8       5.53        7.66          3.66      7.54         20.225
+                           12       6.64        9.52          4.38      9.25         23.189
+                           16       7.03       11.42          6.42     11.23         21.701
+                           20       8.30       13.30          7.86     13.17         21.433
+                           24       9.75       15.21          9.50     15.02         22.402
+      r90 grows as ticks to the power: amounts 0.68, field 0.70
+
+lattice, lump of width 4.0:   tick   r50(amounts) r90(amounts)   r50(field) r90(field)   sum of field squared
+                            0       4.47        7.48          4.47      7.21         81.239
+                            4       8.25       11.45          9.11     11.83         24.503
+                            8      11.83       15.33         10.39     15.07         42.025
+                           12      15.62       19.26         11.79     18.97         44.529
+                           16      19.29       23.15         15.75     23.04         44.547
+                           20      23.15       27.20         19.60     27.04         44.568
+                           24      27.04       31.16         24.72     31.16         45.869
+      r90 grows as ticks to the power: amounts 0.69, field 0.72
+
+liquid, lump of width 4.0:   tick   r50(amounts) r90(amounts)   r50(field) r90(field)   sum of field squared
+                            0       4.56        7.29          4.43      7.20        331.466
+                            4       6.02        9.07          5.65      8.73        196.458
+                            8       7.79       10.97          8.56     11.53         94.581
+                           12       9.49       12.90          9.75     13.20        117.104
+                           16      11.26       14.87          9.74     14.70        156.883
+                           20      13.01       16.79          8.83     16.59        165.683
+                           24      14.79       18.71         10.59     18.51        165.592
+      r90 grows as ticks to the power: amounts 0.54, field 0.49
+

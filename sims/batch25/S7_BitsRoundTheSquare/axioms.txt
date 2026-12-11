@@ -1,0 +1,6 @@
+'Physics.Attach.Batch25.BitsRoundTheSquare.b8_shift_b7' depends on axioms: [propext]
+'Physics.Attach.Batch25.BitsRoundTheSquare.b0_shift_b8' depends on axioms: [propext]
+'Physics.Attach.Batch25.BitsRoundTheSquare.b_simple_sums' depends on axioms: [propext]
+'Physics.Attach.Batch25.BitsRoundTheSquare.diff_copy_only_on_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.BitsRoundTheSquare.const_4sum_iff_a3Roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.BitsRoundTheSquare.a3Roots_4sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

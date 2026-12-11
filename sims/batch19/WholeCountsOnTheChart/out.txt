@@ -1,0 +1,16 @@
+=== U3: WholeCountsOnTheChart (B=100, M=10.0, feed lambda=1.0) ===
+k (empty), alpha_k, theta_k, pi/2 - theta_k, phi_k, N_k, t_k/M, Delta_mark_ticks=(B-k)/(lam*k), Delta_theta_to_prev:
+  k= 1: th=1.37046 (gap=0.20033, dth=0.20033), phi=2.29756, N=0.01010, t/M= 16.380, dt_mark= 99.00
+  k= 2: th=1.28700 (gap=0.28379, dth=0.08346), phi=1.94591, N=0.02041, t/M= 13.566, dt_mark= 49.00
+  k= 3: th=1.22263 (gap=0.34817, dth=0.06437), phi=1.73805, N=0.03093, t/M= 11.901, dt_mark= 32.33
+  k= 4: th=1.16808 (gap=0.40272, dth=0.05455), phi=1.58903, N=0.04167, t/M= 10.705, dt_mark= 24.00
+  k= 5: th=1.11977 (gap=0.45103, dth=0.04831), phi=1.47222, N=0.05263, t/M=  9.767, dt_mark= 19.00
+  k=10: th=0.92730 (gap=0.64350, dth=0.03412), phi=1.09861, N=0.11111, t/M=  6.739, dt_mark=  9.00
+  k=20: th=0.64350 (gap=0.92730, dth=0.02524), phi=0.69315, N=0.25000, t/M=  3.283, dt_mark=  4.00
+  k=30: th=0.41152 (gap=1.15928, dth=0.02193), phi=0.42365, N=0.42857, t/M=  0.533, dt_mark=  2.33
+  k=45: th=0.10017 (gap=1.47063, dth=0.02012), phi=0.10034, N=0.81818, t/M= -7.461, dt_mark=  1.22
+  k=49: th=0.02000 (gap=1.55079, dth=0.02001), phi=0.02000, N=0.96078, t/M=-30.981, dt_mark=  1.04
+
+Last step k=1 -> k=0: on sphere dtheta = 0.200335 rad (approx 2/sqrt(B) = 0.200000);
+  on chart phi_1 = 2.29756 -> phi_0 = +inf; mean ticks for last mark dt_1 = 99.00 ticks (FINITE).
+Total mean ticks from k=B/2 to k=0: exact=399.921, (B/lam)(ln(B/2)+gamma-1/2)=398.924

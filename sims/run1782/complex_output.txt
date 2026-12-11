@@ -1,0 +1,41 @@
+(1) complex amounts, 12 real unknowns (2 a rephasing): solutions of all 8 targets from 300 random starts: 220
+    at the raw solutions: spread of moduli up median 0.107, down 0.200; relative phase spread median 0.059 rad
+(2) minimised non-uniformity U from 120 solutions: converged 119; the five lowest U:
+   U = 0.0137: moduli spread up 0.045, down 0.048, relative phase spread 0.069 rad; |z_u| on (12),(13),(23) [0.9139 0.9024 0.8488], |z_d| [0.8303 0.8401 0.8963]; fluxes arg(z0z1z2) up -0.2298, down -0.4927; J sign +1
+      m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.2250 0.0410 0.00370 J +3.000e-05; g' up 0.9969, down 0.9966 (positive-branch electron needs g'_d >= cos(2/3) = 0.7859)
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = 0.3850; electron Q 0.66666667, ratio errors [ 0. -0.], lowest eigenvalue 0.0403; PMNS sin^2 0.0113 0.0002 0.00057
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = 0.3850; electron Q 0.66666667, ratio errors [ 0. -0.], lowest eigenvalue 0.0403; PMNS sin^2 0.9969 0.0000 0.00205
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = -0.0565; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.9997 0.0011 0.00001
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = -0.0565; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.0044 0.0027 0.00031
+   U = 0.0137: moduli spread up 0.045, down 0.048, relative phase spread 0.069 rad; |z_u| on (12),(13),(23) [0.9139 0.9024 0.8488], |z_d| [0.8303 0.8401 0.8963]; fluxes arg(z0z1z2) up 0.2298, down 0.4927; J sign -1
+      m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.2250 0.0410 0.00370 J -3.000e-05; g' up 0.9969, down 0.9966 (positive-branch electron needs g'_d >= cos(2/3) = 0.7859)
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = 0.0565; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.0044 0.0027 0.00031
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = 0.0565; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.9997 0.0011 0.00001
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = -0.3850; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.9969 0.0000 0.00205
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = -0.3850; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.0113 0.0002 0.00057
+   U = 0.0137: moduli spread up 0.045, down 0.048, relative phase spread 0.069 rad; |z_u| on (12),(13),(23) [0.8488 0.9139 0.9024], |z_d| [0.8963 0.8303 0.8401]; fluxes arg(z0z1z2) up 0.2298, down 0.4927; J sign -1
+      m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.2250 0.0410 0.00370 J -3.000e-05; g' up 0.9969, down 0.9966 (positive-branch electron needs g'_d >= cos(2/3) = 0.7859)
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = 0.0565; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.0044 0.0027 0.00031
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = 0.0565; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.9997 0.0011 0.00001
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = -0.3850; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.9969 0.0000 0.00205
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = -0.3850; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.0113 0.0002 0.00057
+   U = 0.0137: moduli spread up 0.045, down 0.048, relative phase spread 0.069 rad; |z_u| on (12),(13),(23) [0.9024 0.8488 0.9139], |z_d| [0.8401 0.8963 0.8303]; fluxes arg(z0z1z2) up -0.2298, down -0.4927; J sign +1
+      m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.2250 0.0410 0.00370 J +3.000e-05; g' up 0.9969, down 0.9966 (positive-branch electron needs g'_d >= cos(2/3) = 0.7859)
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = 0.3850; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.0113 0.0002 0.00057
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = 0.3850; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.9969 0.0000 0.00205
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = -0.0565; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.9997 0.0011 0.00001
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = -0.0565; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.0044 0.0027 0.00031
+   U = 0.0137: moduli spread up 0.045, down 0.048, relative phase spread 0.069 rad; |z_u| on (12),(13),(23) [0.9139 0.9024 0.8488], |z_d| [0.8303 0.8401 0.8963]; fluxes arg(z0z1z2) up 0.2298, down 0.4927; J sign -1
+      m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.2250 0.0410 0.00370 J -3.000e-05; g' up 0.9969, down 0.9966 (positive-branch electron needs g'_d >= cos(2/3) = 0.7859)
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = 0.0565; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.0044 0.0027 0.00031
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = 0.0565; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.9997 0.0011 0.00001
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = -0.3850; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.9969 0.0000 0.00205
+      leptons: s_d = s_e/r = 0.8561, psi = delta_d - delta_e = -0.3850; electron Q 0.66666667, ratio errors [0. 0.], lowest eigenvalue 0.0403; PMNS sin^2 0.0113 0.0002 0.00057
+   (real solution for comparison) U = 0.0993, spreads [0.105 0.23  0.   ]
+   (real solution for comparison) U = 0.0882, spreads [0.089 0.222 0.   ]
+   (real solution for comparison) U = 0.1255, spreads [0.117 0.257 0.   ]
+   (real solution for comparison) U = 0.0970, spreads [0.099 0.23  0.   ]
+   (real solution for comparison) U = 0.1186, spreads [0.11  0.252 0.   ]
+   (real solution for comparison) U = 0.1130, spreads [0.107 0.247 0.   ]
+   (real solution for comparison) U = 0.0909, spreads [0.095 0.223 0.   ]
+   (real solution for comparison) U = 0.1308, spreads [0.119 0.262 0.   ]

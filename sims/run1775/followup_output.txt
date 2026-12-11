@@ -1,0 +1,24 @@
+=== Setup E12: delta_j, n_j, M, dual ===
+Gram of n_j: [[0, -1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, -1], [-1, -1, -1, 0]]
+det of basis (e_1..e_8, n_1..n_4) in simple-root coords: 1
+det C12 = -3  det M = -3  Ginv = [[2/3, -1/3, -1/3, -1/3], [-1/3, 2/3, -1/3, -1/3], [-1/3, -1/3, 2/3, -1/3], [-1/3, -1/3, -1/3, 2/3]]
+n_j^* = n_j - w/3 checked; w.w = -12
+checked on 200 vectors: <v,n_j> = c_j - T, T = sum c (pairings with links are c_j - T)
+s_10 n_1 == n_2: True  s_10 n_3: True
+<alpha - n n_1, n_2 + e> = alpha.e + n : failures 0
+so the link-2 light root n_2 + e is at right angles to exactly the 240 roots alpha at frame n = -alpha.e of link 1's stack
+rank 8
+f = (-3/2)*2T3L + (-1/2)*2T3R + (-1)*3(B-L) + (-2)*col<a1> + (-2)*col<a3> + (-3/2)*A3<a7> + (-2)*A3<a8> + (-3/2)*A3<a0>
+exact: True
+D5 roots 40  A3 roots (orthogonal to nodes 1..5) 12
+f on A3 roots: [-3, -2, -2, -1, -1, -1, 1, 1, 1, 2, 2, 3]
+f on D5 roots: values [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]
+|b_D5|^2 = 25  |b_A3|^2 = 5  sum = 30
+A3 weight (-1, 0, 0) f values [-3, -2, -1, -1, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 6] mean 3/2
+A3 weight (-1, 1, 0) f values [-5, -4, -3, -3, -2, -2, -1, -1, 0, 0, 1, 1, 2, 2, 3, 4] mean -1/2
+A3 weight (0, -1, 1) f values [-4, -3, -2, -2, -1, -1, 0, 0, 1, 1, 2, 2, 3, 3, 4, 5] mean 1/2
+A3 weight (0, 0, -1) f values [-3, -2, -1, -1, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 6] mean 3/2
+A3 weight (0, 0, 1) f values [-6, -5, -4, -4, -3, -3, -2, -2, -1, -1, 0, 0, 1, 1, 2, 3] mean -3/2
+A3 weight (0, 1, -1) f values [-5, -4, -3, -3, -2, -2, -1, -1, 0, 0, 1, 1, 2, 2, 3, 4] mean -1/2
+A3 weight (1, -1, 0) f values [-4, -3, -2, -2, -1, -1, 0, 0, 1, 1, 2, 2, 3, 3, 4, 5] mean 1/2
+A3 weight (1, 0, 0) f values [-6, -5, -4, -4, -3, -3, -2, -2, -1, -1, 0, 0, 1, 1, 2, 3] mean -3/2

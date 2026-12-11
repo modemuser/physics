@@ -1,0 +1,618 @@
+{
+ "orbit_of_Bl_equals_list": true,
+ "split": {
+  "first_four": 24,
+  "second_four": 24,
+  "across": 192,
+  "across_pairs": 64,
+  "across_halves": 128,
+  "pairs_total": 112
+ },
+ "first_four_reflection_closed": true,
+ "second_four_reflection_closed": true,
+ "first_four_rank": 4,
+ "first_four_is_all_D4_pairs": true,
+ "hurwitz_times_(1+i)_equals_D4_roots_first_four": true,
+ "hurwitz_units_count": 24,
+ "same_for_second_four": true,
+ "storeys": {
+  "0": {
+   "first": 0,
+   "second": 0,
+   "across": 0,
+   "total": 0
+  },
+  "1": {
+   "first": 0,
+   "second": 0,
+   "across": 2,
+   "total": 2
+  },
+  "2": {
+   "first": 2,
+   "second": 0,
+   "across": 2,
+   "total": 4
+  },
+  "3": {
+   "first": 4,
+   "second": 0,
+   "across": 4,
+   "total": 8
+  },
+  "4": {
+   "first": 12,
+   "second": 0,
+   "across": 8,
+   "total": 20
+  },
+  "5": {
+   "first": 24,
+   "second": 0,
+   "across": 16,
+   "total": 40
+  },
+  "6": {
+   "first": 24,
+   "second": 0,
+   "across": 48,
+   "total": 72
+  },
+  "7": {
+   "first": 24,
+   "second": 6,
+   "across": 96,
+   "total": 126
+  },
+  "8": {
+   "first": 24,
+   "second": 24,
+   "across": 192,
+   "total": 240
+  }
+ },
+ "simple_roots_where": [
+  [
+   1,
+   "across",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  ],
+  [
+   2,
+   "first",
+   [
+    0,
+    1
+   ]
+  ],
+  [
+   3,
+   "first",
+   [
+    0,
+    1
+   ]
+  ],
+  [
+   4,
+   "first",
+   [
+    1,
+    2
+   ]
+  ],
+  [
+   5,
+   "first",
+   [
+    2,
+    3
+   ]
+  ],
+  [
+   6,
+   "across",
+   [
+    3,
+    4
+   ]
+  ],
+  [
+   7,
+   "second",
+   [
+    4,
+    5
+   ]
+  ],
+  [
+   8,
+   "second",
+   [
+    5,
+    6
+   ]
+  ]
+ ],
+ "n_orthogonal_frames_of_8_root_pairs": 2025,
+ "n_fano_planes": 30,
+ "valid_signings_per_fano_plane": [
+  16
+ ],
+ "n_hamming_codes": 30,
+ "closed_codes_out_of_30_per_table_(plane,3 signings)": {
+  "0": [
+   7,
+   7,
+   7
+  ],
+  "1": [
+   7,
+   7,
+   7
+  ],
+  "2": [
+   7,
+   7,
+   7
+  ],
+  "3": [
+   7,
+   7,
+   7
+  ],
+  "4": [
+   7,
+   7,
+   7
+  ],
+  "5": [
+   7,
+   7,
+   7
+  ],
+  "6": [
+   7,
+   7,
+   7
+  ],
+  "7": [
+   7,
+   7,
+   7
+  ],
+  "8": [
+   7,
+   7,
+   7
+  ],
+  "9": [
+   7,
+   7,
+   7
+  ],
+  "10": [
+   7,
+   7,
+   7
+  ],
+  "11": [
+   7,
+   7,
+   7
+  ],
+  "12": [
+   7,
+   7,
+   7
+  ],
+  "13": [
+   7,
+   7,
+   7
+  ],
+  "14": [
+   7,
+   7,
+   7
+  ],
+  "15": [
+   7,
+   7,
+   7
+  ],
+  "16": [
+   7,
+   7,
+   7
+  ],
+  "17": [
+   7,
+   7,
+   7
+  ],
+  "18": [
+   7,
+   7,
+   7
+  ],
+  "19": [
+   7,
+   7,
+   7
+  ],
+  "20": [
+   7,
+   7,
+   7
+  ],
+  "21": [
+   7,
+   7,
+   7
+  ],
+  "22": [
+   7,
+   7,
+   7
+  ],
+  "23": [
+   7,
+   7,
+   7
+  ],
+  "24": [
+   7,
+   7,
+   7
+  ],
+  "25": [
+   7,
+   7,
+   7
+  ],
+  "26": [
+   7,
+   7,
+   7
+  ],
+  "27": [
+   7,
+   7,
+   7
+  ],
+  "28": [
+   7,
+   7,
+   7
+  ],
+  "29": [
+   7,
+   7,
+   7
+  ]
+ },
+ "T0_closed_codes": 7,
+ "naive_code_(0+line, complement) closed": false,
+ "plane0_all16_signings_same_K": true,
+ "naive_code_in_K": false,
+ "T0_lines": [
+  [
+   1,
+   2,
+   3
+  ],
+  [
+   1,
+   4,
+   5
+  ],
+  [
+   1,
+   6,
+   7
+  ],
+  [
+   2,
+   4,
+   6
+  ],
+  [
+   2,
+   5,
+   7
+  ],
+  [
+   3,
+   4,
+   7
+  ],
+  [
+   3,
+   5,
+   6
+  ]
+ ],
+ "K_example_octads_containing_0": [
+  [
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   [
+    0,
+    1,
+    4,
+    5
+   ],
+   [
+    0,
+    1,
+    6,
+    7
+   ],
+   [
+    0,
+    2,
+    4,
+    7
+   ],
+   [
+    0,
+    2,
+    5,
+    6
+   ],
+   [
+    0,
+    3,
+    4,
+    6
+   ],
+   [
+    0,
+    3,
+    5,
+    7
+   ]
+  ],
+  [
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   [
+    0,
+    1,
+    4,
+    6
+   ],
+   [
+    0,
+    1,
+    5,
+    7
+   ],
+   [
+    0,
+    2,
+    4,
+    5
+   ],
+   [
+    0,
+    2,
+    6,
+    7
+   ],
+   [
+    0,
+    3,
+    4,
+    7
+   ],
+   [
+    0,
+    3,
+    5,
+    6
+   ]
+  ]
+ ],
+ "frames_closed_after_relabelling": 2025,
+ "frames_total": 2025,
+ "frames_respecting_fours": 9,
+ "respecting_frames_labellings_with_halves=quaternion_subalgebras": [
+  2016,
+  2016,
+  2016,
+  2016,
+  2016,
+  2016,
+  2016,
+  2016,
+  2016
+ ],
+ "natural_pairing_frame_index": 0,
+ "natural_frame_labellings_with_halves=quaternion_subalgebras": 2016,
+ "natural_frame_units_(doubled wire coords)": [
+  [
+   -2,
+   -2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   -2,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   -2,
+   -2,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   -2,
+   2,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   -2,
+   -2,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   -2,
+   2,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -2,
+   -2
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -2,
+   2
+  ]
+ ],
+ "natural_frame_perm_frame_index->octonion_index": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  7,
+  6
+ ],
+ "exact_fraction_closure_failures_over_57600_products_natural_frame": 0,
+ "natural_frame_table_T0_signing": [
+  1,
+  1,
+  1,
+  1,
+  -1,
+  -1,
+  -1
+ ],
+ "V1_roots_images_have_support_in_quaternion_subalgebra": true,
+ "V1_octonion_indices": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "V1_images_are_8_units_plus_16_halves": [
+  8,
+  16
+ ],
+ "L_keeps_240_counts_(a=4 first sign, 2, 1)_of_16 each": {
+  "4": 16,
+  "2": 16,
+  "1": 16
+ },
+ "classes_of_4096": {
+  "ccc": 128,
+  "cnn": 1536,
+  "acc": 384,
+  "aac": 384,
+  "ann": 1536,
+  "aaa": 128
+ },
+ "all_three_L_keep_240_by_class": {
+  "ccc": 128,
+  "cnn": 1536,
+  "acc": 384,
+  "aac": 384,
+  "ann": 1536,
+  "aaa": 128
+ },
+ "all_three_pair_products_(1+La)(1+Lb)/2_keep_240_by_class": {
+  "ccc": 64,
+  "cnn": 0,
+  "acc": 192,
+  "aac": 192,
+  "ann": 0,
+  "aaa": 64
+ },
+ "both_by_class": {
+  "ccc": 64,
+  "cnn": 0,
+  "acc": 192,
+  "aac": 192,
+  "ann": 0,
+  "aaa": 64
+ },
+ "lean_pattern_L_keep_240": [
+  true,
+  true,
+  true
+ ],
+ "lean_pattern_pair_products_keep": [
+  true,
+  true,
+  true
+ ],
+ "lean_pattern_relations": [
+  "a",
+  "a",
+  "a"
+ ],
+ "L1_swaps_the_two_fours": true,
+ "L2_L3_stay_inside_each_four": true
+}

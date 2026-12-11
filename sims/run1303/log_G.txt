@@ -1,0 +1,33 @@
+G {'bridge': 3, 'direction': 'up', 'tap': 0, 'bits': 14, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 3, 'direction': 'up', 'tap': 1, 'bits': 14, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 3, 'direction': 'up', 'tap': 2, 'bits': 14, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 3, 'direction': 'down', 'tap': 0, 'bits': 14, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 3, 'direction': 'down', 'tap': 1, 'bits': 14, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 3, 'direction': 'down', 'tap': 2, 'bits': 14, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 3, 'direction': 'none', 'tap': 0, 'bits': 14, 'day_kept_pct': 70.312, 'starts_day_kept': 11520, 'offset_parity_classes_starts': {'0': 3456, '1': 3456, '01': 4608}}
+G {'bridge': 5, 'direction': 'up', 'tap': 0, 'bits': 16, 'day_kept_pct': 55.469, 'starts_day_kept': 36352, 'offset_parity_classes_starts': {'0': 36352}}
+G {'bridge': 5, 'direction': 'up', 'tap': 1, 'bits': 16, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 5, 'direction': 'up', 'tap': 2, 'bits': 16, 'day_kept_pct': 52.734, 'starts_day_kept': 34560, 'offset_parity_classes_starts': {'0': 34560}}
+G {'bridge': 5, 'direction': 'up', 'tap': 3, 'bits': 16, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 5, 'direction': 'up', 'tap': 4, 'bits': 16, 'day_kept_pct': 47.852, 'starts_day_kept': 31360, 'offset_parity_classes_starts': {'0': 31360}}
+G {'bridge': 5, 'direction': 'down', 'tap': 0, 'bits': 16, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 5, 'direction': 'down', 'tap': 1, 'bits': 16, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 5, 'direction': 'down', 'tap': 2, 'bits': 16, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 5, 'direction': 'down', 'tap': 3, 'bits': 16, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 5, 'direction': 'down', 'tap': 4, 'bits': 16, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 5, 'direction': 'none', 'tap': 0, 'bits': 16, 'day_kept_pct': 70.312, 'starts_day_kept': 46080, 'offset_parity_classes_starts': {'0': 13824, '1': 13824, '01': 18432}}
+G {'bridge': 7, 'direction': 'up', 'tap': 0, 'bits': 18, 'day_kept_pct': 53.125, 'starts_day_kept': 139264, 'offset_parity_classes_starts': {'0': 139264}}
+G {'bridge': 7, 'direction': 'up', 'tap': 1, 'bits': 18, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 7, 'direction': 'up', 'tap': 2, 'bits': 18, 'day_kept_pct': 50.195, 'starts_day_kept': 131584, 'offset_parity_classes_starts': {'0': 131584}}
+G {'bridge': 7, 'direction': 'up', 'tap': 3, 'bits': 18, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 7, 'direction': 'up', 'tap': 4, 'bits': 18, 'day_kept_pct': 46.191, 'starts_day_kept': 121088, 'offset_parity_classes_starts': {'0': 121088}}
+G {'bridge': 7, 'direction': 'up', 'tap': 5, 'bits': 18, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 7, 'direction': 'up', 'tap': 6, 'bits': 18, 'day_kept_pct': 40.527, 'starts_day_kept': 106240, 'offset_parity_classes_starts': {'0': 106240}}
+G {'bridge': 7, 'direction': 'down', 'tap': 0, 'bits': 18, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 7, 'direction': 'down', 'tap': 1, 'bits': 18, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 7, 'direction': 'down', 'tap': 2, 'bits': 18, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 7, 'direction': 'down', 'tap': 3, 'bits': 18, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 7, 'direction': 'down', 'tap': 4, 'bits': 18, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 7, 'direction': 'down', 'tap': 5, 'bits': 18, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 7, 'direction': 'down', 'tap': 6, 'bits': 18, 'day_kept_pct': 0.0, 'starts_day_kept': 0, 'offset_parity_classes_starts': {}}
+G {'bridge': 7, 'direction': 'none', 'tap': 0, 'bits': 18, 'day_kept_pct': 70.312, 'starts_day_kept': 184320, 'offset_parity_classes_starts': {'0': 55296, '1': 55296, '01': 73728}}

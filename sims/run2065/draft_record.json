@@ -1,0 +1,17 @@
+{
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-06",
+  "kind": "result",
+  "rung": "Mixing between generations",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "open_class": "lead",
+  "weight": "minor",
+  "runs": [2065],
+  "see": ["CRY-1171", "CRY-1230", "CRY-1782", "CRY-654"],
+  "title": "Run 2065 phase-law audit at 5p_A: t/c (92.8%), tau/mu (98.8%), and V_us+sum-zero fix (a_u, a_d, a_l); all 31 single-phase Part 1-2 generators fail (chi2 >= 31,720); Q_L(pole)=2/3 sits at 0.2177pi; 0/20 null hits",
+  "statement": "Run 2065 (pure float64 across 7 parallel workers, tick_frame_label with STANDARD_ORDER vs LITERAL_ORDER trace/day-sum verification and old_label copy/day-sum audit). NEW relative to run2060, run2061, and CRY-1171. STRUCTURE: (1) Exact 17x3 phase Jacobian at 5p_A gives Fisher shares: a_u (-0.52075 +- 0.00170 pi) is 92.81% t/c, a_l (+0.21774 +- 0.00353 pi) is 98.80% tau/mu, and a_d (+0.30300 +- 0.00278 pi) is 65.04% V_us; relaxing a_u+a_d+a_l=0 (6p_A, chi2=1.978 vs 2.714) gives sum (-0.0130 +- 0.0154)pi (-0.84 sigma) while inflating sigma(a_d) by 5.25x. (2) Any separable leg phase and n_heavy(h)=2-n_heavy(a)-n_heavy(b) cancel identically in M_33 - M_sch; all 31 single-phase Part 1-2 generators (complex c25, rotated J / Re+e^{i theta} i Im, hypercharge/day-sum/tick phases on h and legs) leave arg tr(M_33^H M_sch) within ~0.1pi of the real-Schur baseline (+0.85, -0.98, +0.98)pi and fail at chi2_4p >= 31,720.38 (best: Re+e^{i theta} i Im on all 4 sectors). READING (against 3L+Mt 2L SM 1e16 target and SIGMA17_PDG): (3) Including the SM QED shift (+0.001264), Q_L(pole)=2/3 crosses at a_l=0.21767pi (chi2=2.725), sitting between 2/3 rad (0.21221pi) and 2pi/9 (0.22222pi) rather than selecting 2pi/9, while Q_L(Mt)=2/3 breaks tau/mu (-25.1 sigma, chi2=4099). (4) In 20 random +-15% universes, 0/20 reach chi2_5p<=2.714 (min 145.02), 0/20 reach chi2_3p(2pi/9, 3pi/10)<=4.330 (min 186.53), and 0/20 reach chi2_0p<=5.081 (min 3565.86). NOT shown: derivation of (-0.521, +0.303, +0.218)pi from Part 3 heavy propagators; mpmath 70-dps check; Lean.",
+  "open": "Lead: Part 1-2 single-phase complexifications cannot supply the (-94, +55, +39) deg relative Schur phases; next test complexified Part 3 heavy propagators (M_H + i Delta or complex heavy scales between light 3x3 and {4,X})."
+}

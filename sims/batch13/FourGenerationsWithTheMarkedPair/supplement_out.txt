@@ -1,0 +1,89 @@
+=== 1. Full SU(5) subset matter (10 on p in S + 5-bar on {q,r} <= S): ALL 31 subsets ===
+  [Reading A (W ring)] Summary by generation/place count k = 1..5 (count free / total):
+    k=1 ( 10 roots,  5 subsets): free_counts={'Y_A': 0, 'Y_A/5-cT_1': 0, 'Y_A/5-cT_2': 0, 'Y_A/5-(cT_1+cT_2)/2': 0, 'cT_1': 0, 'Y_old_pullback': 0}
+      sample sub=(0,) Y_A               : free=False anom={'su3_3': '1', 'su3_2_u1': '1/3', 'su2_2_u1': '-1/2', 'u1_3': '-5/36', 'grav': '0', 'witten_odd': '1'}
+      sample sub=(0,) Y_A/5-cT_1        : free=False anom={'su3_3': '1', 'su3_2_u1': '2/3', 'su2_2_u1': '1/2', 'u1_3': '5/36', 'grav': '2', 'witten_odd': '1'}
+      sample sub=(0,) Y_A/5-cT_2        : free=False anom={'su3_3': '1', 'su3_2_u1': '2/3', 'su2_2_u1': '1/2', 'u1_3': '5/36', 'grav': '2', 'witten_odd': '1'}
+      sample sub=(0,) Y_A/5-(cT_1+cT_2)/2: free=False anom={'su3_3': '1', 'su3_2_u1': '2/3', 'su2_2_u1': '1/2', 'u1_3': '5/36', 'grav': '2', 'witten_odd': '1'}
+      sample sub=(0,) cT_1              : free=False anom={'su3_3': '1', 'su3_2_u1': '-3/5', 'su2_2_u1': '-3/5', 'u1_3': '-2/25', 'grav': '-2', 'witten_odd': '1'}
+      sample sub=(0,) Y_old_pullback    : free=False anom={'su3_3': '1', 'su3_2_u1': '2/3', 'su2_2_u1': '1/2', 'u1_3': '5/36', 'grav': '2', 'witten_odd': '1'}
+    k=2 ( 25 roots, 10 subsets): free_counts={'Y_A': 0, 'Y_A/5-cT_1': 0, 'Y_A/5-cT_2': 0, 'Y_A/5-(cT_1+cT_2)/2': 0, 'cT_1': 0, 'Y_old_pullback': 0}
+      sample sub=(0, 1) Y_A               : free=False anom={'su3_3': '1', 'su3_2_u1': '1/3', 'su2_2_u1': '-1/2', 'u1_3': '-5/36', 'grav': '0', 'witten_odd': '1'}
+      sample sub=(0, 1) Y_A/5-cT_1        : free=False anom={'su3_3': '1', 'su3_2_u1': '-7/3', 'su2_2_u1': '-5/2', 'u1_3': '-229/36', 'grav': '-9', 'witten_odd': '1'}
+      sample sub=(0, 1) Y_A/5-cT_2        : free=False anom={'su3_3': '1', 'su3_2_u1': '5/3', 'su2_2_u1': '3/2', 'u1_3': '23/36', 'grav': '6', 'witten_odd': '1'}
+      sample sub=(0, 1) Y_A/5-(cT_1+cT_2)/2: free=False anom={'su3_3': '1', 'su3_2_u1': '-1/3', 'su2_2_u1': '-1/2', 'u1_3': '-17/72', 'grav': '-3/2', 'witten_odd': '1'}
+      sample sub=(0, 1) cT_1              : free=False anom={'su3_3': '1', 'su3_2_u1': '12/5', 'su2_2_u1': '12/5', 'u1_3': '153/25', 'grav': '9', 'witten_odd': '1'}
+      sample sub=(0, 1) Y_old_pullback    : free=False anom={'su3_3': '1', 'su3_2_u1': '5/3', 'su2_2_u1': '3/2', 'u1_3': '23/36', 'grav': '6', 'witten_odd': '1'}
+    k=3 ( 45 roots, 10 subsets): free_counts={'Y_A': 10, 'Y_A/5-cT_1': 0, 'Y_A/5-cT_2': 0, 'Y_A/5-(cT_1+cT_2)/2': 0, 'cT_1': 0, 'Y_old_pullback': 0}
+      sample sub=(0, 1, 2) Y_A               : free=True anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '0', 'grav': '0', 'witten_odd': '0'}
+      sample sub=(0, 1, 2) Y_A/5-cT_1        : free=False anom={'su3_3': '0', 'su3_2_u1': '-2', 'su2_2_u1': '-2', 'u1_3': '-7', 'grav': '-8', 'witten_odd': '0'}
+      sample sub=(0, 1, 2) Y_A/5-cT_2        : free=False anom={'su3_3': '0', 'su3_2_u1': '-2', 'su2_2_u1': '-2', 'u1_3': '-7', 'grav': '-8', 'witten_odd': '0'}
+      sample sub=(0, 1, 2) Y_A/5-(cT_1+cT_2)/2: free=False anom={'su3_3': '0', 'su3_2_u1': '-2', 'su2_2_u1': '-2', 'u1_3': '-7/4', 'grav': '-8', 'witten_odd': '0'}
+      sample sub=(0, 1, 2) cT_1              : free=False anom={'su3_3': '0', 'su3_2_u1': '2', 'su2_2_u1': '2', 'u1_3': '34/5', 'grav': '8', 'witten_odd': '0'}
+      sample sub=(0, 1, 2) Y_old_pullback    : free=False anom={'su3_3': '0', 'su3_2_u1': '-2', 'su2_2_u1': '-2', 'u1_3': '-7', 'grav': '-8', 'witten_odd': '0'}
+    k=4 ( 70 roots,  5 subsets): free_counts={'Y_A': 0, 'Y_A/5-cT_1': 0, 'Y_A/5-cT_2': 0, 'Y_A/5-(cT_1+cT_2)/2': 0, 'cT_1': 0, 'Y_old_pullback': 0}
+      sample sub=(0, 1, 2, 3) Y_A               : free=False anom={'su3_3': '-2', 'su3_2_u1': '-2/3', 'su2_2_u1': '1', 'u1_3': '5/18', 'grav': '0', 'witten_odd': '0'}
+      sample sub=(0, 1, 2, 3) Y_A/5-cT_1        : free=False anom={'su3_3': '-2', 'su3_2_u1': '-4/3', 'su2_2_u1': '-1', 'u1_3': '-131/18', 'grav': '-5', 'witten_odd': '0'}
+      sample sub=(0, 1, 2, 3) Y_A/5-cT_2        : free=False anom={'su3_3': '-2', 'su3_2_u1': '-4/3', 'su2_2_u1': '-1', 'u1_3': '-131/18', 'grav': '-5', 'witten_odd': '0'}
+      sample sub=(0, 1, 2, 3) Y_A/5-(cT_1+cT_2)/2: free=False anom={'su3_3': '-2', 'su3_2_u1': '-4/3', 'su2_2_u1': '-1', 'u1_3': '-23/18', 'grav': '-5', 'witten_odd': '0'}
+      sample sub=(0, 1, 2, 3) cT_1              : free=False anom={'su3_3': '-2', 'su3_2_u1': '6/5', 'su2_2_u1': '6/5', 'u1_3': '179/25', 'grav': '5', 'witten_odd': '0'}
+      sample sub=(0, 1, 2, 3) Y_old_pullback    : free=False anom={'su3_3': '-2', 'su3_2_u1': '-4/3', 'su2_2_u1': '-1', 'u1_3': '-131/18', 'grav': '-5', 'witten_odd': '0'}
+    k=5 (100 roots,  1 subsets): free_counts={'Y_A': 0, 'Y_A/5-cT_1': 0, 'Y_A/5-cT_2': 0, 'Y_A/5-(cT_1+cT_2)/2': 0, 'cT_1': 0, 'Y_old_pullback': 0}
+      sample sub=(0, 1, 2, 3, 4) Y_A               : free=False anom={'su3_3': '-5', 'su3_2_u1': '-5/3', 'su2_2_u1': '5/2', 'u1_3': '25/36', 'grav': '0', 'witten_odd': '1'}
+      sample sub=(0, 1, 2, 3, 4) Y_A/5-cT_1        : free=False anom={'su3_3': '-5', 'su3_2_u1': '-1/3', 'su2_2_u1': '1/2', 'u1_3': '-259/36', 'grav': '0', 'witten_odd': '1'}
+      sample sub=(0, 1, 2, 3, 4) Y_A/5-cT_2        : free=False anom={'su3_3': '-5', 'su3_2_u1': '-1/3', 'su2_2_u1': '1/2', 'u1_3': '-259/36', 'grav': '0', 'witten_odd': '1'}
+      sample sub=(0, 1, 2, 3, 4) Y_A/5-(cT_1+cT_2)/2: free=False anom={'su3_3': '-5', 'su3_2_u1': '-1/3', 'su2_2_u1': '1/2', 'u1_3': '-4/9', 'grav': '0', 'witten_odd': '1'}
+      sample sub=(0, 1, 2, 3, 4) cT_1              : free=False anom={'su3_3': '-5', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '36/5', 'grav': '0', 'witten_odd': '1'}
+      sample sub=(0, 1, 2, 3, 4) Y_old_pullback    : free=False anom={'su3_3': '-5', 'su3_2_u1': '-1/3', 'su2_2_u1': '1/2', 'u1_3': '-259/36', 'grav': '0', 'witten_odd': '1'}
+  [Reading B (H ring via g0)] Summary by generation/place count k = 1..5 (count free / total):
+    k=1 ( 10 roots,  5 subsets): free_counts={'Y_H=g(Y_A)': 0, 'Y_H/5-cT_B1': 0, 'Y_H/5-cT_B2': 0, 'Y_old': 0}
+      sample sub=(0,) Y_H=g(Y_A)        : free=False anom={'su3_3': '-1', 'su3_2_u1': '1/3', 'su2_2_u1': '-1/2', 'u1_3': '-5/36', 'grav': '0', 'witten_odd': '1'}
+      sample sub=(0,) Y_H/5-cT_B1       : free=False anom={'su3_3': '-1', 'su3_2_u1': '2/3', 'su2_2_u1': '1/2', 'u1_3': '5/36', 'grav': '2', 'witten_odd': '1'}
+      sample sub=(0,) Y_H/5-cT_B2       : free=False anom={'su3_3': '-1', 'su3_2_u1': '2/3', 'su2_2_u1': '1/2', 'u1_3': '5/36', 'grav': '2', 'witten_odd': '1'}
+      sample sub=(0,) Y_old             : free=False anom={'su3_3': '-1', 'su3_2_u1': '2/3', 'su2_2_u1': '1/2', 'u1_3': '5/36', 'grav': '2', 'witten_odd': '1'}
+    k=2 ( 25 roots, 10 subsets): free_counts={'Y_H=g(Y_A)': 0, 'Y_H/5-cT_B1': 0, 'Y_H/5-cT_B2': 0, 'Y_old': 0}
+      sample sub=(0, 1) Y_H=g(Y_A)        : free=False anom={'su3_3': '-1', 'su3_2_u1': '1/3', 'su2_2_u1': '-1/2', 'u1_3': '-5/36', 'grav': '0', 'witten_odd': '1'}
+      sample sub=(0, 1) Y_H/5-cT_B1       : free=False anom={'su3_3': '-1', 'su3_2_u1': '-7/3', 'su2_2_u1': '-5/2', 'u1_3': '-229/36', 'grav': '-9', 'witten_odd': '1'}
+      sample sub=(0, 1) Y_H/5-cT_B2       : free=False anom={'su3_3': '-1', 'su3_2_u1': '5/3', 'su2_2_u1': '3/2', 'u1_3': '23/36', 'grav': '6', 'witten_odd': '1'}
+      sample sub=(0, 1) Y_old             : free=False anom={'su3_3': '-1', 'su3_2_u1': '5/3', 'su2_2_u1': '3/2', 'u1_3': '23/36', 'grav': '6', 'witten_odd': '1'}
+    k=3 ( 45 roots, 10 subsets): free_counts={'Y_H=g(Y_A)': 10, 'Y_H/5-cT_B1': 0, 'Y_H/5-cT_B2': 0, 'Y_old': 0}
+      sample sub=(0, 1, 2) Y_H=g(Y_A)        : free=True anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '0', 'grav': '0', 'witten_odd': '0'}
+      sample sub=(0, 1, 2) Y_H/5-cT_B1       : free=False anom={'su3_3': '0', 'su3_2_u1': '-2', 'su2_2_u1': '-2', 'u1_3': '-7', 'grav': '-8', 'witten_odd': '0'}
+      sample sub=(0, 1, 2) Y_H/5-cT_B2       : free=False anom={'su3_3': '0', 'su3_2_u1': '-2', 'su2_2_u1': '-2', 'u1_3': '-7', 'grav': '-8', 'witten_odd': '0'}
+      sample sub=(0, 1, 2) Y_old             : free=False anom={'su3_3': '0', 'su3_2_u1': '-2', 'su2_2_u1': '-2', 'u1_3': '-7', 'grav': '-8', 'witten_odd': '0'}
+    k=4 ( 70 roots,  5 subsets): free_counts={'Y_H=g(Y_A)': 0, 'Y_H/5-cT_B1': 0, 'Y_H/5-cT_B2': 0, 'Y_old': 0}
+      sample sub=(0, 1, 2, 3) Y_H=g(Y_A)        : free=False anom={'su3_3': '2', 'su3_2_u1': '-2/3', 'su2_2_u1': '1', 'u1_3': '5/18', 'grav': '0', 'witten_odd': '0'}
+      sample sub=(0, 1, 2, 3) Y_H/5-cT_B1       : free=False anom={'su3_3': '2', 'su3_2_u1': '-4/3', 'su2_2_u1': '-1', 'u1_3': '-131/18', 'grav': '-5', 'witten_odd': '0'}
+      sample sub=(0, 1, 2, 3) Y_H/5-cT_B2       : free=False anom={'su3_3': '2', 'su3_2_u1': '-4/3', 'su2_2_u1': '-1', 'u1_3': '-131/18', 'grav': '-5', 'witten_odd': '0'}
+      sample sub=(0, 1, 2, 3) Y_old             : free=False anom={'su3_3': '2', 'su3_2_u1': '-4/3', 'su2_2_u1': '-1', 'u1_3': '-131/18', 'grav': '-5', 'witten_odd': '0'}
+    k=5 (100 roots,  1 subsets): free_counts={'Y_H=g(Y_A)': 0, 'Y_H/5-cT_B1': 0, 'Y_H/5-cT_B2': 0, 'Y_old': 0}
+      sample sub=(0, 1, 2, 3, 4) Y_H=g(Y_A)        : free=False anom={'su3_3': '5', 'su3_2_u1': '-5/3', 'su2_2_u1': '5/2', 'u1_3': '25/36', 'grav': '0', 'witten_odd': '1'}
+      sample sub=(0, 1, 2, 3, 4) Y_H/5-cT_B1       : free=False anom={'su3_3': '5', 'su3_2_u1': '-1/3', 'su2_2_u1': '1/2', 'u1_3': '-259/36', 'grav': '0', 'witten_odd': '1'}
+      sample sub=(0, 1, 2, 3, 4) Y_H/5-cT_B2       : free=False anom={'su3_3': '5', 'su3_2_u1': '-1/3', 'su2_2_u1': '1/2', 'u1_3': '-259/36', 'grav': '0', 'witten_odd': '1'}
+      sample sub=(0, 1, 2, 3, 4) Y_old             : free=False anom={'su3_3': '5', 'su3_2_u1': '-1/3', 'su2_2_u1': '1/2', 'u1_3': '-259/36', 'grav': '0', 'witten_odd': '1'}
+
+=== 2. Subsets of the 4 copies {1,2,3,4} (15 non-empty subsets) under Y_A, Y_old, marking U(1) ===
+  copies=[1]          | A: Y_A=False Ym1=True Ym2=True cT1=False | B: Y_old=True YHm1=True
+  copies=[2]          | A: Y_A=False Ym1=True Ym2=True cT1=False | B: Y_old=True YHm1=True
+  copies=[1, 2]       | A: Y_A=False Ym1=True Ym2=True cT1=False | B: Y_old=True YHm1=True
+  copies=[3]          | A: Y_A=False Ym1=True Ym2=True cT1=False | B: Y_old=True YHm1=True
+  copies=[1, 3]       | A: Y_A=False Ym1=True Ym2=True cT1=False | B: Y_old=True YHm1=True
+  copies=[2, 3]       | A: Y_A=False Ym1=True Ym2=True cT1=False | B: Y_old=True YHm1=True
+  copies=[1, 2, 3]    | A: Y_A=False Ym1=True Ym2=True cT1=False | B: Y_old=True YHm1=True
+  copies=[4]          | A: Y_A=False Ym1=True Ym2=True cT1=False | B: Y_old=True YHm1=True
+  copies=[1, 4]       | A: Y_A=False Ym1=True Ym2=True cT1=False | B: Y_old=True YHm1=True
+  copies=[2, 4]       | A: Y_A=False Ym1=True Ym2=True cT1=False | B: Y_old=True YHm1=True
+  copies=[1, 2, 4]    | A: Y_A=False Ym1=True Ym2=True cT1=False | B: Y_old=True YHm1=True
+  copies=[3, 4]       | A: Y_A=False Ym1=True Ym2=True cT1=False | B: Y_old=True YHm1=True
+  copies=[1, 3, 4]    | A: Y_A=False Ym1=True Ym2=True cT1=False | B: Y_old=True YHm1=True
+  copies=[2, 3, 4]    | A: Y_A=False Ym1=True Ym2=True cT1=False | B: Y_old=True YHm1=True
+  copies=[1, 2, 3, 4] | A: Y_A=False Ym1=True Ym2=True cT1=False | B: Y_old=True YHm1=True
+
+=== 3. Marking charges cT_{0..4} on copies 1..4 in A and B (2 marked vs 3 unmarked test) ===
+  Copy 1: sum cT_A[0..4]=['56/5', '-4/5', '-4/5', '-24/5', '-24/5'] | sum cT_B[0..4]=['56/5', '-4/5', '-4/5', '-24/5', '-24/5'] (identical!)
+  Copy 2: sum cT_A[0..4]=['-24/5', '-4/5', '-4/5', '-24/5', '56/5'] | sum cT_B[0..4]=['-24/5', '-4/5', '-4/5', '-24/5', '56/5'] (identical!)
+  Copy 3: sum cT_A[0..4]=['-24/5', '-4/5', '-4/5', '56/5', '-24/5'] | sum cT_B[0..4]=['-24/5', '-4/5', '-4/5', '56/5', '-24/5'] (identical!)
+  Copy 4: sum cT_A[0..4]=['-8/5', '12/5', '12/5', '-8/5', '-8/5'] | sum cT_B[0..4]=['-8/5', '12/5', '12/5', '-8/5', '-8/5'] (identical!)
+  E7 W_7^4 on cT_A[0..4]: [-1, -1, -1, -1, -1]
+  H^10 on cT_B[0..4]: [0, 1, 2, 3, 4]
+  s_7 s_8 on cT_B[0..4]: [4, 1, 2, 0, 3]

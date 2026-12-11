@@ -1,0 +1,24 @@
+# Run 2010 Predictions — Multi-Storey Class C Up-Type Masses, E9 Place-3 Norms, Reflection Orders & CKM Mixing
+
+Written BEFORE writing or running `sims/run2010/run.py`.
+
+## Prior Searches Checked
+- `.venv/bin/python scripts/registry.py find multi-storey Class C CKM up-type` and `pocket norm kappa mixing quark mass`: found `CRY-1751` (run 1987: Class C exact relations, $1 \oplus (2 \times 2)$ block, 1 generation unmixed, 4 exact zeros in $|V|$), `CRY-1767` (run 2003: colour trace $\sum_c M_c M_c^+$, $\Delta \ge 0$, single-storey Class C passes), `CRY-1770` (run 2009: multi-storey Class C `(3,2,1,X,4) -> (1/E12, E13, E18, E25, E38)`, 0/12210 broken patterns, 3 order-`c` literal-trace passes at PDG and 3 at $M_Z$), `CRY-1772` (run 2008: order non-invariance under fixed labels, bilinear pocket pairings), `CRY-1759` / `CRY-1766` (E9 E3/E4 pockets, $\kappa_{E9,E4} \in \{\varphi+2, 3-\varphi\}$).
+- `.venv/bin/python scripts/seen.py` with the same two queries: found `CRY-681`, `CRY-683`.
+- Read `sims/run2009/run.py`, `sims/run2009/lab_notes.md`, `sims/run1987/run.py`, `sims/run1926/pdg/*.json`, `notes/literature/pdg-ckm-2026.md`, `sims/run1875/run.py` (`MZ_MEM`), `notes/batch30/X3.md`.
+
+## Numbered Predictions
+
+### 1. Up-type quark mass ratios (tied vs free U weights/amounts), E9 place-3 norm, and reflection orders
+- **P1a (Exact 1+2 block structure in Up):** Across all 60 Class C placements and all multi-storey weights (including `E9` place-3 weights), $G_U = \sum_c U_c U_c^\dagger$ preserves the exact $1 \oplus (2 \times 2)$ zero pattern (`0` broken cases), with solo eigenvalue $b^2 S_{33}^U$ and $2 \times 2$ trace/det governed by $S_{11}^U, S_{22}^U, S_{44}^U, \Delta_U = S_{11}^U S_{44}^U - |S_{14}^U|^2 \ge 0$.
+- **P1b (Tied up=down weights & amounts):** Using the same weight rule $W_U = W_D$ and the exact down-quark amounts $(a, b, v)$ (both PDG and $M_Z$), both named order-`c` passes (`p3=1 sym kp(right) frame 14,23 J=4X` and `dist ten_mirror kp_L*km_R+km_L*kp_R frame 14,23 J=2X, 3X`) and all multi-storey cases (`0` passes) will **FAIL** to reproduce `(m_u, m_c, m_t)` and its step ratios `(m_c/m_u, m_t/m_c, m_t/m_u)` within `run1987` tolerances (`<= 2.0x` abs, `<= 1.3x` within-kind), because `u^c` vs `d^c` root weights differ by $O(1\text{--}10)$ rather than $O(10^2\text{--}10^4)$.
+- **P1c (Free U amounts & free U weights):**
+  - With free $(a_u, b_u, v_u)$ and tied $W_U = W_D$, exact solutions for `(m_u, m_c, m_t)` will exist for generic rank-3 weights (though we do NOT know beforehand whether every weight avoids a $\Delta_U$ determinant bound on $m_c/m_t$ or real-root obstruction).
+  - With free $W_U \neq W_D$ from the multi-storey Class C bank and tied amounts $(a, b, v)$ from down quarks, we predict **0** passes within `run1987` tolerances (we do not know if `dist` vs `n1` cross-pairings can come close on `t/u` while keeping `c/u` and `t/c` within `1.3x`).
+- **P1d (`E9` exact `E3/E4` pocket norm for place 3):**
+  - In tick's labels, $n_{E9,E4}(r)$ is constant by kind (`L 6/5, Q 4/5, u^c 4/5, d^c 6/5, e^c 4/5`) and $n_{E9,E3}(r)$ vanishes on `e^c` (`0`), so `p3 = E9_E3` will kill `e^c` place-3 entries and fail or drop rank on leptons, while `p3 = E9_E4` (or $\mathbb{Q}(\varphi)$ $\kappa = \varphi+2, 3-\varphi$ weighted) keeps rank 3; we do NOT know beforehand whether `p3 = E9_E4` preserves the order-`c` PDG literal-trace pass of `sym kp(right) frame 14,23 J=4X` (we guess it stays near the `1.3x` boundary).
+- **P1e (Reflection orders `c, bip, lit, asc`):** Under fixed tick labels, we predict **0** order-`c` passes (`p3=1 sym kp(right) frame 14,23 J=4X` at PDG; `dist ten_mirror kp_L*km_R+km_L*kp_R frame 14,23 J=2X, 3X` at $M_Z$) survive in **`bip`** or **`asc`**, while rank-3 up/down hierarchy is preserved across all 4 orders for most non-zero-cancelling weights.
+
+### 2. Exact CKM mixing matrix $V = U_L^\dagger D_L$
+- **P2a (1 generation unmixed, $J_{\text{CKM}} = 0$):** Because both $G_U$ and $G_D$ are $1 \oplus (2 \times 2)$ block-diagonal on the **same** kept-$Q$ row partition (the solo row in both up and down is the $Q$ state sitting on the mirror pair $P_b$ disjoint from $J$), multi-storey weights will **NOT** turn on 3-generation mixing: **1 generation remains unmixed**, $|V|$ has **4 exact zeros and 1 exact 1**, and the Jarlskog invariant **$J_{\text{CKM}} = 0$ identically** across all multi-storey Class C pairs, all weights, and all 4 reflection orders.
+- **P2b (CKM magnitudes vs PDG):** Because 1 generation is unmixed, at least two of $\{|V_{us}|, |V_{cb}|, |V_{ub}|\}$ (or two entries of one row/col) are exact 0, and $|V|$ fails PDG CKM (`notes/literature/pdg-ckm-2026.md`). We do NOT know beforehand whether the $2 \times 2$ off-diagonal elements $B_U = G_U[u_A, u_B]$ and $B_D = G_D[r_A, r_B]$ acquire a relative phase $\alpha_d - \alpha_u \notin \{0, \pi\}$ from multi-storey colour-trace weights.

@@ -1,0 +1,18 @@
+z [0, 0, 0, 0, 1, 0, 0, 0]
+gram of frame (non-orthogonal within colour plane (e1,e3) and A3 (e7,e8,theta)):
+Matrix([[2, -1, 0, 0, 0, 0, 0, 0], [-1, 2, 0, 0, 0, 0, 0, 0], [0, 0, 2, 0, 0, 0, 0, 0], [0, 0, 0, 4/3, 0, 0, 0, 0], [0, 0, 0, 0, 2, 0, 0, 0], [0, 0, 0, 0, 0, 2, -1, 0], [0, 0, 0, 0, 0, -1, 2, 1], [0, 0, 0, 0, 0, 0, 1, 2]])
+9 gap -1/5 sc 8/15 sw 5/6 2/3(sc-sw) -1/5 ok True | weak 3/5 z 0 A3 1/2 D5 1/2
+   copy means ['21/20', '21/20', '19/20', '19/20'] formula ok [True, True, True, True] cross D5xA3 zero False
+   tSt ['17/40', '17/40', '13/40', '13/40']
+13 gap 4/21 sc 11/21 sw 5/21 2/3(sc-sw) 4/21 ok True | weak 3/14 z 3/14 A3 2/3 D5 12/35
+   copy means ['5/7', '5/7', '5/7', '11/7'] formula ok [True, True, True, True] cross D5xA3 zero False
+   tSt ['2/7', '2/7', '2/7', '8/7']
+18 gap -1/26 sc 1/6 sw 35/156 2/3(sc-sw) -1/26 ok True | weak 5/13 z 3/26 A3 61/156 D5 11/52
+   copy means ['41/104', '41/104', '51/104', '99/104'] formula ok [True, True, True, True] cross D5xA3 zero False
+   tSt ['27/208', '27/208', '47/208', '11/16']
+25 gap 6/73 sc 83/219 sw 56/219 2/3(sc-sw) 6/73 ok True | weak 56/219 z 26/219 A3 178/657 D5 304/1095
+   copy means ['211/438', '211/438', '211/438', '331/438'] formula ok [True, True, True, True] cross D5xA3 zero False
+   tSt ['59/438', '59/438', '59/438', '179/438']
+38 gap 72/1711 sc 1229/5133 sw 905/5133 2/3(sc-sw) 72/1711 ok True | weak 349/1711 z 297/1711 A3 821/5133 D5 1767/8555
+   copy means ['679/1711', '679/1711', '716/1711', '514/1711'] formula ok [True, True, True, True] cross D5xA3 zero False
+   tSt ['949/6844', '949/6844', '1097/6844', '289/6844']

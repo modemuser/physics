@@ -1,0 +1,48 @@
+{
+  "order_W5": 5,
+  "w5_orbit_len_counts": {
+    "1": 20,
+    "5": 44
+  },
+  "p5_pure_roots": 20,
+  "E9_det": 0,
+  "max_proj_diff": 0,
+  "closed_loops": 28,
+  "open_coils": 212,
+  "step_sizes": {
+    "1": 182,
+    "2": 30
+  },
+  "order_W7": 12,
+  "order_c7": 18,
+  "w7_e7_orbits": {
+    "4": 7,
+    "3": 4,
+    "12": 6,
+    "6": 2,
+    "2": 1
+  },
+  "w7_all_orbits": {
+    "2": 5,
+    "4": 15,
+    "3": 4,
+    "12": 10,
+    "6": 6,
+    "1": 2
+  },
+  "readingA_block_sizes": [
+    3,
+    3,
+    3,
+    3,
+    16,
+    16,
+    30,
+    30,
+    40,
+    48,
+    48
+  ],
+  "comm_W7_W5_max": 6,
+  "null_WE7_ord12_frac": 0.046
+}

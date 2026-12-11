@@ -1,0 +1,6 @@
+H1/H2. handshake hop, matter that marks the ticks that were there: budget grew 7.389 times; eta^2 - tau^2 departs by at most 5.9e-14 of its largest; at the end over the start: near 1.0000, at 9 to 12 cells 1.0000; clock off the formula by 6.0e-15
+H1/H2. handshake hop, matter that marks every tick that arrives: budget grew 7.389 times; eta^2 - tau^2 departs by at most 3.5e+01 of its largest; at the end over the start: near 6.8190, at 9 to 12 cells 2.0862; clock off the formula by 5.8e-01
+H3. bumpy budget on B0 = 1: factor a step 0.860239; 1 - (1 - c_q)/B0^2 = 0.860239; decay rates' ratio 1.0000
+H3. bumpy budget on B0 = 3: factor a step 0.984471; 1 - (1 - c_q)/B0^2 = 0.984471; decay rates' ratio 1.0000
+H4. node by node: departure of the counts from paper one's steady state, over the field, at steps 0, 1000, ..., 4000: ['2.0e-01', '1.6e-06', '5.0e-09', '1.6e-11', '4.9e-14']
+    next to the matter: what sits over the count 1.3230; (2 eta)^2 there 1.3230

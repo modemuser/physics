@@ -1,0 +1,23 @@
+orbit forward [(1, 0, 0), (1, 0, 1), (0, 0, 1), (0, 1, 1), (0, 1, 0), (1, 1, 0), (1, 0, 0), (1, 0, 1)] period 6: True odd one [0, 1, 2, 0, 1, 2]
+orbit reversed [(1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 1, 1), (0, 0, 1), (1, 0, 1), (1, 0, 0)] odd one [0, 2, 1, 0, 2, 1]
+level sizes of ringQ equal those of the rotor (1334) for K=3,4
+P2 ringQ 1 {'exact': 6, 'axes_turned': 2, 'free': 6, 'free_axes_turned': 2, 'groups_axes_turned': [['012', '120', '201'], ['021', '102', '210']]}
+P2 ring6 1 {'exact': 6, 'axes_turned': 2, 'free': 6, 'free_axes_turned': 2, 'groups_axes_turned': [['012', '120', '201'], ['021', '102', '210']]}
+P2 ringQrev 1 {'exact': 6, 'axes_turned': 2, 'free': 6, 'free_axes_turned': 2, 'groups_axes_turned': [['012', '120', '201'], ['021', '102', '210']]}
+P2 ring6rev 1 {'exact': 6, 'axes_turned': 2, 'free': 6, 'free_axes_turned': 2, 'groups_axes_turned': [['012', '120', '201'], ['021', '102', '210']]}
+P2 ringQ_never 1 {'exact': 6, 'axes_turned': 2, 'free': 6, 'free_axes_turned': 2, 'groups_axes_turned': [['012', '120', '201'], ['021', '102', '210']]}
+P2 ring6_never 1 {'exact': 6, 'axes_turned': 2, 'free': 6, 'free_axes_turned': 2, 'groups_axes_turned': [['012', '120', '201'], ['021', '102', '210']]}
+P2 ringEven 1 {'exact': 6, 'axes_turned': 2, 'free': 6, 'free_axes_turned': 2, 'groups_axes_turned': [['012', '120', '201'], ['021', '102', '210']]}
+P2 ringOdd 1 {'exact': 6, 'axes_turned': 2, 'free': 6, 'free_axes_turned': 2, 'groups_axes_turned': [['012', '120', '201'], ['021', '102', '210']]}
+P2 ringQ 2 {'exact': 6, 'axes_turned': 2, 'free': 6, 'free_axes_turned': 2, 'groups_axes_turned': [['012', '120', '201'], ['021', '102', '210']]}
+P2 ring6 2 {'exact': 6, 'axes_turned': 2, 'free': 6, 'free_axes_turned': 2, 'groups_axes_turned': [['012', '120', '201'], ['021', '102', '210']]}
+P2 ringQrev 2 {'exact': 6, 'axes_turned': 2, 'free': 6, 'free_axes_turned': 2, 'groups_axes_turned': [['012', '120', '201'], ['021', '102', '210']]}
+P2 ring6rev 2 {'exact': 6, 'axes_turned': 2, 'free': 6, 'free_axes_turned': 2, 'groups_axes_turned': [['012', '120', '201'], ['021', '102', '210']]}
+P2 ringQ_never 2 {'exact': 6, 'axes_turned': 2, 'free': 6, 'free_axes_turned': 2, 'groups_axes_turned': [['012', '120', '201'], ['021', '102', '210']]}
+P2 ring6_never 2 {'exact': 6, 'axes_turned': 2, 'free': 6, 'free_axes_turned': 2, 'groups_axes_turned': [['012', '120', '201'], ['021', '102', '210']]}
+P2 ringEven 2 {'exact': 6, 'axes_turned': 2, 'free': 6, 'free_axes_turned': 2, 'groups_axes_turned': [['012', '120', '201'], ['021', '102', '210']]}
+P2 ringOdd 2 {'exact': 6, 'axes_turned': 2, 'free': 6, 'free_axes_turned': 2, 'groups_axes_turned': [['012', '120', '201'], ['021', '102', '210']]}
+DIR ringQ ringQrev 1 exact: {'012': [], '021': [], '102': [], '120': [], '201': [], '210': []} free: {'012': ['012', '120', '201'], '021': ['021', '102', '210'], '102': ['021', '102', '210'], '120': ['012', '120', '201'], '201': ['012', '120', '201'], '210': ['021', '102', '210']} noturn: {'012': [], '021': [], '102': [], '120': [], '201': [], '210': []}
+DIR ring6 ring6rev 1 exact: {'012': [], '021': [], '102': [], '120': [], '201': [], '210': []} free: {'012': ['012', '120', '201'], '021': ['021', '102', '210'], '102': ['021', '102', '210'], '120': ['012', '120', '201'], '201': ['012', '120', '201'], '210': ['021', '102', '210']} noturn: {'012': [], '021': [], '102': [], '120': [], '201': [], '210': []}
+DIR ringQ ringQrev 2 exact: {'012': [], '021': [], '102': [], '120': [], '201': [], '210': []} free: {'012': ['012', '120', '201'], '021': ['021', '102', '210'], '102': ['021', '102', '210'], '120': ['012', '120', '201'], '201': ['012', '120', '201'], '210': ['021', '102', '210']} noturn: {'012': [], '021': [], '102': [], '120': [], '201': [], '210': []}
+DIR ring6 ring6rev 2 exact: {'012': [], '021': [], '102': [], '120': [], '201': [], '210': []} free: {'012': ['012', '120', '201'], '021': ['021', '102', '210'], '102': ['021', '102', '210'], '120': ['012', '120', '201'], '201': ['012', '120', '201'], '210': ['021', '102', '210']} noturn: {'012': [], '021': [], '102': [], '120': [], '201': [], '210': []}

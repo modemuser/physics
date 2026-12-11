@@ -1,0 +1,51 @@
+theta = (2, 3, 4, 6, 5, 4, 3, 2), kind = Qbar, counts = (14, 16)
+<theta, chi_k> = [0, 1, 0, 0, 0]
+
+=== 1. V_5 + (A_2 x A_1)^perp DECOMPOSITION OF W^{-t} theta (t = 0..29) ===
+t= 0: c(chi) = ['-1/6', '5/6', '-1/6', '-1/6', '-1/6']  (<pi5,pi5>=5/6, <perp,perp>=7/6)
+t= 1: c(chi) = ['5/6', '-1/6', '-1/6', '-1/6', '-1/6']  (<pi5,pi5>=5/6, <perp,perp>=7/6)
+t= 2: c(chi) = ['-1/6', '-1/6', '-1/6', '-1/6', '5/6']  (<pi5,pi5>=5/6, <perp,perp>=7/6)
+t= 3: c(chi) = ['-1/6', '-1/6', '-1/6', '5/6', '-1/6']  (<pi5,pi5>=5/6, <perp,perp>=7/6)
+t= 4: c(chi) = ['-1/6', '-1/6', '5/6', '-1/6', '-1/6']  (<pi5,pi5>=5/6, <perp,perp>=7/6)
+t= 5: c(chi) = ['-1/6', '5/6', '-1/6', '-1/6', '-1/6']  (<pi5,pi5>=5/6, <perp,perp>=7/6)
+t= 6: c(chi) = ['5/6', '-1/6', '-1/6', '-1/6', '-1/6']  (<pi5,pi5>=5/6, <perp,perp>=7/6)
+t= 7: c(chi) = ['-1/6', '-1/6', '-1/6', '-1/6', '5/6']  (<pi5,pi5>=5/6, <perp,perp>=7/6)
+t= 8: c(chi) = ['-1/6', '-1/6', '-1/6', '5/6', '-1/6']  (<pi5,pi5>=5/6, <perp,perp>=7/6)
+t= 9: c(chi) = ['-1/6', '-1/6', '5/6', '-1/6', '-1/6']  (<pi5,pi5>=5/6, <perp,perp>=7/6)
+ALL 30 steps t=0..29 obey: pi_5(W^{-t} theta) = 1 chi_{(1-t) mod 5} - (1/6) b_day
+Norms: <pi_5, pi_5> = {Fraction(5, 6)}, <perp, perp> = {Fraction(7, 6)}
+
+Exact period of orthogonal component (W^{-t} theta)^perp = 6
+Sum of perp over period 6: (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+Sums t, t+2, t+4: [(Fraction(3, 2), Fraction(3, 1), Fraction(3, 1), Fraction(9, 2), Fraction(3, 1), Fraction(3, 1), Fraction(3, 2), Fraction(3, 2)), (Fraction(-3, 2), Fraction(-3, 1), Fraction(-3, 1), Fraction(-9, 2), Fraction(-3, 1), Fraction(-3, 1), Fraction(-3, 2), Fraction(-3, 2))]
+
+=== 2. ORTHOGONAL PART (W^{-t} theta)^perp vs GLUONS (A_2) AND W (A_1) ===
+  t=0: <perp, gluons> = ['-1', '0', '-1', '1', '0', '1'], <perp, W> = ['-1', '1']
+  t=1: <perp, gluons> = ['1', '1', '0', '0', '-1', '-1'], <perp, W> = ['1', '-1']
+  t=2: <perp, gluons> = ['0', '-1', '1', '-1', '1', '0'], <perp, W> = ['-1', '1']
+  t=3: <perp, gluons> = ['-1', '0', '-1', '1', '0', '1'], <perp, W> = ['1', '-1']
+  t=4: <perp, gluons> = ['1', '1', '0', '0', '-1', '-1'], <perp, W> = ['-1', '1']
+  t=5: <perp, gluons> = ['0', '-1', '1', '-1', '1', '0'], <perp, W> = ['1', '-1']
+
+=== 3. ROOT-BY-ROOT TEST: WHEN DOES g_t(alpha) MATCH A MEETING WITH chi? ===
+By tickKind: (ticks where g_t != 1*<alpha, chi_{k0-t}>, ticks where g_t != pi5_part, perp==0 always): count
+  L           : {(15, 30, False): 20}
+  Lbar        : {(15, 30, False): 20}
+  Q           : {(15, 30, False): 30}
+  Qbar        : {(15, 30, False): 30}
+  W           : {(30, 30, False): 2}
+  X           : {(20, 30, False): 12}
+  d^c         : {(10, 30, False): 30}
+  dbar        : {(10, 30, False): 30}
+  e^c         : {(30, 0, True): 5}
+  ebar        : {(30, 0, True): 5}
+  gluon       : {(20, 20, False): 6}
+  nu^c/singlet: {(0, 0, True): 20}
+  u^c         : {(20, 30, False): 15}
+  ubar(u)     : {(20, 30, False): 15}
+
+=== 4. 5-TICK SUMS AND 6-TICK AVERAGES OF g_t(alpha) OVER 30 TICKS ===
+EXACT IDENTITY VERIFIED across all 240 roots and all t=0..5:
+  sum_{a=0}^4 g_{(t + 6a) mod 30}(alpha) = (1/6) f(alpha) + 5 <alpha, perp_t>
+EXACT IDENTITY VERIFIED across all 240 roots and all t=0..4:
+  sum_{b=0}^5 g_{(t + 5b) mod 30}(alpha) = sum_{k=0}^4 1*<alpha, chi_{(k0 - t) mod 5} - chi_k>  [A PURE SUM OF FOUR MOVERS!!]

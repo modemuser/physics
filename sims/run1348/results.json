@@ -1,0 +1,565 @@
+{
+ "orbits": [
+  {
+   "choice": "g",
+   "object": "the chi: the root of node 1",
+   "orbit_size": 240,
+   "stabiliser_order": 2903040,
+   "method": "breadth-first search under the eight node mirrors; stabiliser = |W| / orbit"
+  },
+  {
+   "choice": "g_line",
+   "object": "the chi as a line (root and opposite)",
+   "orbit_size": 120,
+   "stabiliser_order": 5806080,
+   "method": "breadth-first search under the eight node mirrors; stabiliser = |W| / orbit"
+  },
+  {
+   "choice": "f",
+   "object": "the day: the shift by the top root",
+   "orbit_size": 240,
+   "stabiliser_order": 2903040,
+   "method": "breadth-first search under the eight node mirrors; stabiliser = |W| / orbit"
+  },
+  {
+   "choice": "c",
+   "object": "the frame of eight wires at the roof",
+   "orbit_size": 135,
+   "stabiliser_order": 5160960,
+   "method": "breadth-first search under the eight node mirrors; stabiliser = |W| / orbit"
+  },
+  {
+   "choice": "a",
+   "object": "which nodes are colour and weak (A2 of nodes 1,3 with A1 of node 2)",
+   "orbit_size": 40320,
+   "stabiliser_order": 17280,
+   "method": "breadth-first search under the eight node mirrors; stabiliser = |W| / orbit"
+  },
+  {
+   "choice": "d",
+   "object": "the sixteen: upper half of slab 6",
+   "orbit_size": 60480,
+   "stabiliser_order": 11520,
+   "method": "breadth-first search under the eight node mirrors; stabiliser = |W| / orbit"
+  },
+  {
+   "choice": "b_D5",
+   "object": "the D5 of storey 5 alone (no cut)",
+   "orbit_size": 7560,
+   "stabiliser_order": 92160,
+   "method": "breadth-first search under the eight node mirrors; stabiliser = |W| / orbit"
+  },
+  {
+   "choice": "eB",
+   "object": "hypercharge reading B (the ceiling of node 4)",
+   "orbit_size": 483840,
+   "stabiliser_order": 1440,
+   "method": "breadth-first search under the eight node mirrors; stabiliser = |W| / orbit"
+  },
+  {
+   "choice": "eA",
+   "object": "hypercharge reading A (a vector), tower's",
+   "orbit_size": 483840,
+   "stabiliser_order": 1440,
+   "method": "breadth-first search under the eight node mirrors; stabiliser = |W| / orbit"
+  },
+  {
+   "choice": "b",
+   "object": "five wires of storey 5 cut into colour three, one, one (ordered 3|1|1)",
+   "orbit_size": 151200,
+   "stabiliser_order": 4608,
+   "method": "breadth-first search under the eight node mirrors; stabiliser = |W| / orbit"
+  },
+  {
+   "choice": "chain",
+   "object": "the flag S1<...<S7<S8=E8 of storeys as sets of roots",
+   "orbit_size": 43545600,
+   "stabiliser_order": 16,
+   "method": "Schreier chain of stabilisers (S7 first), orders checked exactly with sympy; |W| / stabiliser",
+   "steps": [
+    [
+     7,
+     120,
+     5806080
+    ],
+    [
+     6,
+     28,
+     207360
+    ],
+    [
+     5,
+     27,
+     7680
+    ],
+    [
+     4,
+     16,
+     480
+    ],
+    [
+     3,
+     10,
+     48
+    ],
+    [
+     2,
+     3,
+     16
+    ],
+    [
+     1,
+     1,
+     16
+    ]
+   ]
+  },
+  {
+   "choice": "ordered base (the order of nodes with the nodes)",
+   "object": "the eight simple roots in order",
+   "orbit_size": 696729600,
+   "stabiliser_order": 1,
+   "method": "W acts faithfully on the span, so fixing eight independent vectors fixes the element: orbit = |W|"
+  }
+ ],
+ "after_chain": [
+  {
+   "choice": "a",
+   "left": 1,
+   "object": "which nodes are colour and weak (A2 of nodes 1,3 with A1 of node 2)"
+  },
+  {
+   "choice": "b_D5",
+   "left": 1,
+   "object": "the D5 of storey 5 alone (no cut)"
+  },
+  {
+   "choice": "b",
+   "left": 2,
+   "object": "five wires of storey 5 cut into colour three, one, one (ordered 3|1|1)"
+  },
+  {
+   "choice": "c",
+   "left": 2,
+   "object": "the frame of eight wires at the roof"
+  },
+  {
+   "choice": "d",
+   "left": 2,
+   "object": "the sixteen: upper half of slab 6"
+  },
+  {
+   "choice": "eA",
+   "left": 2,
+   "object": "hypercharge reading A (a vector), tower's"
+  },
+  {
+   "choice": "eB",
+   "left": 4,
+   "object": "hypercharge reading B (the ceiling of node 4)"
+  },
+  {
+   "choice": "f",
+   "left": 2,
+   "object": "the day: the shift by the top root"
+  },
+  {
+   "choice": "g",
+   "left": 2,
+   "object": "the chi: the root of node 1"
+  },
+  {
+   "choice": "g_line",
+   "left": 1,
+   "object": "the chi as a line (root and opposite)"
+  }
+ ],
+ "pairs": [
+  {
+   "fix": "chain+a",
+   "stabiliser_order": 16,
+   "left": {
+    "b": 2,
+    "c": 2,
+    "d": 2,
+    "eA": 2,
+    "eB": 4,
+    "f": 2,
+    "g": 2
+   }
+  },
+  {
+   "fix": "chain+b",
+   "stabiliser_order": 8,
+   "left": {
+    "a": 1,
+    "c": 2,
+    "d": 2,
+    "eA": 2,
+    "eB": 4,
+    "f": 2,
+    "g": 2
+   }
+  },
+  {
+   "fix": "chain+c",
+   "stabiliser_order": 8,
+   "left": {
+    "a": 1,
+    "b": 2,
+    "d": 2,
+    "eA": 2,
+    "eB": 4,
+    "f": 2,
+    "g": 2
+   }
+  },
+  {
+   "fix": "chain+d",
+   "stabiliser_order": 8,
+   "left": {
+    "a": 1,
+    "b": 2,
+    "c": 2,
+    "eA": 1,
+    "eB": 2,
+    "f": 2,
+    "g": 2
+   }
+  },
+  {
+   "fix": "chain+eA",
+   "stabiliser_order": 8,
+   "left": {
+    "a": 1,
+    "b": 2,
+    "c": 2,
+    "d": 1,
+    "eB": 2,
+    "f": 2,
+    "g": 2
+   }
+  },
+  {
+   "fix": "chain+eB",
+   "stabiliser_order": 4,
+   "left": {
+    "a": 1,
+    "b": 2,
+    "c": 2,
+    "d": 1,
+    "eA": 1,
+    "f": 1,
+    "g": 2
+   }
+  },
+  {
+   "fix": "chain+f",
+   "stabiliser_order": 8,
+   "left": {
+    "a": 1,
+    "b": 2,
+    "c": 2,
+    "d": 2,
+    "eA": 2,
+    "eB": 2,
+    "g": 2
+   }
+  },
+  {
+   "fix": "chain+g",
+   "stabiliser_order": 8,
+   "left": {
+    "a": 1,
+    "b": 2,
+    "c": 2,
+    "d": 2,
+    "eA": 2,
+    "eB": 4,
+    "f": 2
+   }
+  },
+  {
+   "fix": "c",
+   "stabiliser_order": 5160960,
+   "left": {
+    "d": 4480,
+    "g": 128,
+    "f": 112,
+    "a": 896,
+    "eA": 10752,
+    "eB": 10752,
+    "b": 6720
+   }
+  },
+  {
+   "fix": "d",
+   "stabiliser_order": 11520,
+   "left": {
+    "c": 10,
+    "g": 40,
+    "f": 6,
+    "a": 80,
+    "eA": 160,
+    "eB": 240,
+    "b": 20
+   }
+  },
+  {
+   "fix": "g",
+   "stabiliser_order": 2903040,
+   "left": {
+    "c": 72,
+    "d": 10080,
+    "f": 126,
+    "a": 1008,
+    "eA": 12096,
+    "eB": 12096,
+    "b": 7560
+   }
+  },
+  {
+   "fix": "f",
+   "stabiliser_order": 2903040,
+   "left": {
+    "c": 63,
+    "d": 1512,
+    "g": 126,
+    "a": 5040,
+    "eA": 40320,
+    "eB": 10080,
+    "b": 7560
+   }
+  },
+  {
+   "fix": "a",
+   "stabiliser_order": 17280,
+   "left": {
+    "c": 3,
+    "d": 120,
+    "g": 6,
+    "f": 30,
+    "eA": 12,
+    "eB": 12,
+    "b": 30
+   }
+  },
+  {
+   "fix": "eA",
+   "stabiliser_order": 1440,
+   "left": {
+    "c": 3,
+    "d": 20,
+    "g": 6,
+    "f": 20,
+    "a": 1,
+    "eB": 5,
+    "b": 10
+   }
+  },
+  {
+   "fix": "eB",
+   "stabiliser_order": 1440,
+   "left": {
+    "c": 3,
+    "d": 30,
+    "g": 6,
+    "f": 5,
+    "a": 1,
+    "eA": 5,
+    "b": 20
+   }
+  },
+  {
+   "fix": "b",
+   "stabiliser_order": 4608,
+   "left": {
+    "c": 6,
+    "d": 8,
+    "g": 12,
+    "f": 12,
+    "a": 8,
+    "eA": 32,
+    "eB": 64
+   }
+  }
+ ],
+ "log": [
+  "W order confirmed by exact permutation-group count: 696729600",
+  "orbit under W: g 240 (0s)",
+  "orbit under W: g_line 120 (0s)",
+  "orbit under W: f 240 (0s)",
+  "orbit under W: c 135 (0s)",
+  "orbit under W: a 40320 (0s)",
+  "orbit under W: d 60480 (1s)",
+  "orbit under W: b_D5 7560 (0s)",
+  "orbit under W: eB 483840 (8s)",
+  "orbit under W: eA 483840 (8s)",
+  "orbit under W: b 151200 (10s)",
+  "chain: S7 has 120 images under the group kept so far; stabiliser order now 5806080",
+  "chain: S6 has 28 images under the group kept so far; stabiliser order now 207360",
+  "chain: S5 has 27 images under the group kept so far; stabiliser order now 7680",
+  "chain: S4 has 16 images under the group kept so far; stabiliser order now 480",
+  "chain: S3 has 10 images under the group kept so far; stabiliser order now 48",
+  "chain: S2 has 3 images under the group kept so far; stabiliser order now 16",
+  "chain: S1 has 1 images under the group kept so far; stabiliser order now 16",
+  "chain stabiliser order 16 orbit of the chain 43545600 (0s)",
+  "node orders with the tower's sequence of component sizes: 304 of 40320",
+  "after the chain: a alike choices left: 1",
+  "after the chain: b_D5 alike choices left: 1",
+  "after the chain: b alike choices left: 2",
+  "after the chain: c alike choices left: 2",
+  "after the chain: d alike choices left: 2",
+  "after the chain: eA alike choices left: 2",
+  "after the chain: eB alike choices left: 4",
+  "after the chain: f alike choices left: 2",
+  "after the chain: g alike choices left: 2",
+  "after the chain: g_line alike choices left: 1",
+  "classes after the chain: {\"c: the 135 frames, orbit sizes under the chain's stabiliser\": [8, 8, 8, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], \"c: the 3 aligned frames, orbit of the tower's under the chain's stabiliser\": {\"orbit_size\": 2, \"equals_the_aligned_three\": false}, \"f/g: the 240 roots, orbit sizes under the chain's stabiliser\": [16, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], \"d: the sixtee",
+  "pair chain+a stabiliser 16 {'b': 2, 'c': 2, 'd': 2, 'eA': 2, 'eB': 4, 'f': 2, 'g': 2} (0s)",
+  "pair chain+b stabiliser 8 {'a': 1, 'c': 2, 'd': 2, 'eA': 2, 'eB': 4, 'f': 2, 'g': 2} (0s)",
+  "pair chain+c stabiliser 8 {'a': 1, 'b': 2, 'd': 2, 'eA': 2, 'eB': 4, 'f': 2, 'g': 2} (0s)",
+  "pair chain+d stabiliser 8 {'a': 1, 'b': 2, 'c': 2, 'eA': 1, 'eB': 2, 'f': 2, 'g': 2} (0s)",
+  "pair chain+eA stabiliser 8 {'a': 1, 'b': 2, 'c': 2, 'd': 1, 'eB': 2, 'f': 2, 'g': 2} (0s)",
+  "pair chain+eB stabiliser 4 {'a': 1, 'b': 2, 'c': 2, 'd': 1, 'eA': 1, 'f': 1, 'g': 2} (0s)",
+  "pair chain+f stabiliser 8 {'a': 1, 'b': 2, 'c': 2, 'd': 2, 'eA': 2, 'eB': 2, 'g': 2} (0s)",
+  "pair chain+g stabiliser 8 {'a': 1, 'b': 2, 'c': 2, 'd': 2, 'eA': 2, 'eB': 4, 'f': 2} (0s)",
+  "pair c stabiliser 5160960 {'d': 4480, 'g': 128, 'f': 112, 'a': 896, 'eA': 10752, 'eB': 10752, 'b': 6720} (1s)",
+  "pair d stabiliser 11520 {'c': 10, 'g': 40, 'f': 6, 'a': 80, 'eA': 160, 'eB': 240, 'b': 20} (2s)",
+  "pair g stabiliser 2903040 {'c': 72, 'd': 10080, 'f': 126, 'a': 1008, 'eA': 12096, 'eB': 12096, 'b': 7560} (1s)",
+  "pair f stabiliser 2903040 {'c': 63, 'd': 1512, 'g': 126, 'a': 5040, 'eA': 40320, 'eB': 10080, 'b': 7560} (1s)",
+  "pair a stabiliser 17280 {'c': 3, 'd': 120, 'g': 6, 'f': 30, 'eA': 12, 'eB': 12, 'b': 30} (1s)",
+  "pair eA stabiliser 1440 {'c': 3, 'd': 20, 'g': 6, 'f': 20, 'a': 1, 'eB': 5, 'b': 10} (11s)",
+  "pair eB stabiliser 1440 {'c': 3, 'd': 30, 'g': 6, 'f': 5, 'a': 1, 'eA': 5, 'b': 20} (12s)",
+  "pair b stabiliser 4608 {'c': 6, 'd': 8, 'g': 12, 'f': 12, 'a': 8, 'eA': 32, 'eB': 64} (15s)"
+ ],
+ "orderings_same_type_sequence": {
+  "of": 40320,
+  "same_component_sizes_at_every_storey": 304,
+  "note": "an upper count of alike node orders for one base: component sizes of each prefix equal the tower's; whether each is also conjugate to the tower's chain is not tested"
+ },
+ "classes_after_chain": {
+  "c: the 135 frames, orbit sizes under the chain's stabiliser": [
+   8,
+   8,
+   8,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "c: the 3 aligned frames, orbit of the tower's under the chain's stabiliser": {
+   "orbit_size": 2,
+   "equals_the_aligned_three": false
+  },
+  "f/g: the 240 roots, orbit sizes under the chain's stabiliser": [
+   16,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "d: the sixteen-sets of the W-orbit lying inside slab 6, orbit sizes under the chain's stabiliser": {
+   "number_inside_slab_6": 2,
+   "classes": [
+    2
+   ]
+  }
+ },
+ "done": true
+}

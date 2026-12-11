@@ -1,0 +1,69 @@
+=== T4: WhatTheObserverSees (lattice modes and vacua) ===
+
+--- local_rindler_L600_k0.08_m0.002 (L=600, kappa=0.08, m=0.002, T_exact=0.012732) ---
+  wedge decoupling ||H_RL||/||H_R|| = 0.000e+00
+  low-E occupation off-diag ratio   = 4.732e-02
+  Part (b) near-limit modes (E, amp_slope [pred -1.0], |phase_slope|, pred E/kappa):
+    E=0.01146: amp_slope=-1.069, |phase_slope|=0.073 (pred 0.143)
+    E=0.02098: amp_slope=-2.178, |phase_slope|=0.073 (pred 0.262)
+    E=0.04719: amp_slope=-2.088, |phase_slope|=0.919 (pred 0.590)
+    E=0.05301: amp_slope=-0.694, |phase_slope|=1.012 (pred 0.663)
+    E=0.08591: amp_slope=-0.799, |phase_slope|=1.093 (pred 1.074)
+  Part (c) Fermi-Dirac fit (3 modes): T_fit = 0.013399 (rel err vs kappa/(2pi): +5.237%)
+  Sample E, E/T, n_W(E), n_FD(E), diff:
+    E=0.01146 (E/T= 0.90): n_W=0.306740, n_FD=0.289089, diff=+1.77e-02
+    E=0.02098 (E/T= 1.65): n_W=0.150274, n_FD=0.161365, diff=-1.11e-02
+    E=0.04719 (E/T= 3.71): n_W=0.028265, n_FD=0.023985, diff=+4.28e-03
+    E=0.05301 (E/T= 4.16): n_W=0.015008, n_FD=0.015312, diff=-3.03e-04
+  Low-E KMS check (|E|<=8T) at y0=10.5 (tau/beta, G_W>, G_W<, rel_W | G_B>, G_B<, rel_B):
+    tau/beta=0.2: G_W>=4.050408e-02, G_W<=4.370345e-02 (rel=7.90e-02) | G_B>=3.695e-02, G_B<=9.669e-03 (rel=7.38e-01)
+    tau/beta=0.4: G_W>=2.971825e-02, G_W<=3.050103e-02 (rel=2.63e-02) | G_B>=2.133e-02, G_B<=1.375e-02 (rel=3.56e-01)
+    tau/beta=0.5: G_W>=2.881672e-02, G_W<=2.881672e-02 (rel=2.34e-14) | G_B>=1.691e-02, G_B<=1.691e-02 (rel=3.69e-15)
+    tau/beta=0.6: G_W>=3.050103e-02, G_W<=2.971825e-02 (rel=2.57e-02) | G_B>=1.375e-02, G_B<=2.133e-02 (rel=5.52e-01)
+    tau/beta=0.8: G_W>=4.370345e-02, G_W<=4.050408e-02 (rel=7.32e-02) | G_B>=9.669e-03, G_B<=3.695e-02 (rel=2.82e+00)
+
+--- local_curved_two_rules_L600_k0.02_m0.002 (L=600, kappa=0.02, m=0.002, T_exact=0.003183) ---
+  wedge decoupling ||H_RL||/||H_R|| = 0.000e+00
+  low-E occupation off-diag ratio   = 3.775e-01
+  Part (b) near-limit modes (E, amp_slope [pred -1.0], |phase_slope|, pred E/kappa):
+    E=0.00216: amp_slope=-0.878, |phase_slope|=0.073 (pred 0.108)
+    E=0.00327: amp_slope=-0.858, |phase_slope|=0.073 (pred 0.163)
+    E=0.00772: amp_slope=+0.216, |phase_slope|=0.292 (pred 0.386)
+    E=0.00791: amp_slope=+0.268, |phase_slope|=0.292 (pred 0.396)
+    E=0.01326: amp_slope=-0.573, |phase_slope|=1.012 (pred 0.663)
+  Part (c) Fermi-Dirac fit (4 modes): T_fit = 0.002730 (rel err vs kappa/(2pi): -14.223%)
+  Sample E, E/T, n_W(E), n_FD(E), diff:
+    E=0.00216 (E/T= 0.68): n_W=0.300204, n_FD=0.336273, diff=-3.61e-02
+    E=0.00327 (E/T= 1.03): n_W=0.116294, n_FD=0.263772, diff=-1.47e-01
+    E=0.00772 (E/T= 2.43): n_W=0.046132, n_FD=0.081222, diff=-3.51e-02
+    E=0.00791 (E/T= 2.49): n_W=0.032196, n_FD=0.076814, diff=-4.46e-02
+    E=0.01326 (E/T= 4.17): n_W=0.008670, n_FD=0.015274, diff=-6.60e-03
+    E=0.01330 (E/T= 4.18): n_W=0.007240, n_FD=0.015072, diff=-7.83e-03
+    E=0.01903 (E/T= 5.98): n_W=0.001594, n_FD=0.002524, diff=-9.30e-04
+    E=0.01903 (E/T= 5.98): n_W=0.001572, n_FD=0.002523, diff=-9.50e-04
+  Low-E KMS check (|E|<=8T) at y0=10.5 (tau/beta, G_W>, G_W<, rel_W | G_B>, G_B<, rel_B):
+    tau/beta=0.2: G_W>=4.182888e-02, G_W<=3.100537e-02 (rel=2.59e-01) | G_B>=3.967e-02, G_B<=1.277e-02 (rel=6.78e-01)
+    tau/beta=0.4: G_W>=2.899040e-02, G_W<=2.607985e-02 (rel=1.00e-01) | G_B>=2.409e-02, G_B<=1.675e-02 (rel=3.05e-01)
+    tau/beta=0.5: G_W>=2.659278e-02, G_W<=2.659278e-02 (rel=5.09e-15) | G_B>=1.980e-02, G_B<=1.980e-02 (rel=8.76e-15)
+    tau/beta=0.6: G_W>=2.607985e-02, G_W<=2.899040e-02 (rel=1.12e-01) | G_B>=1.675e-02, G_B<=2.409e-02 (rel=4.38e-01)
+    tau/beta=0.8: G_W>=3.100537e-02, G_W<=4.182888e-02 (rel=3.49e-01) | G_B>=1.277e-02, G_B<=3.967e-02 (rel=2.11e+00)
+
+--- run1889W_rindler_L600_k0.08_m0.002 (L=600, kappa=0.08, m=0.002, T_exact=0.012732) ---
+  wedge decoupling ||H_RL||/||H_R|| = 1.678e-02
+  low-E occupation off-diag ratio   = 2.369e-01
+  Part (b) near-limit modes (E, amp_slope [pred -1.0], |phase_slope|, pred E/kappa):
+    E=0.00944: amp_slope=-0.993, |phase_slope|=0.155 (pred 0.118)
+    E=0.05040: amp_slope=-1.045, |phase_slope|=0.617 (pred 0.630)
+    E=0.07920: amp_slope=-0.952, |phase_slope|=0.979 (pred 0.990)
+    E=0.12398: amp_slope=-1.010, |phase_slope|=1.561 (pred 1.550)
+    E=0.15710: amp_slope=-1.019, |phase_slope|=1.953 (pred 1.964)
+  Part (c) Fermi-Dirac fit (1 modes): T_fit = nan (rel err vs kappa/(2pi): +nan%)
+  Sample E, E/T, n_W(E), n_FD(E), diff:
+    E=0.00944 (E/T= 0.74): n_W=0.492588, n_FD=0.322617, diff=+1.70e-01
+    E=0.05040 (E/T= 3.96): n_W=0.149221, n_FD=0.018741, diff=+1.30e-01
+  Low-E KMS check (|E|<=8T) at y0=10.5 (tau/beta, G_W>, G_W<, rel_W | G_B>, G_B<, rel_B):
+    tau/beta=0.2: G_W>=2.701669e-02, G_W<=1.697068e-01 (rel=5.28e+00) | G_B>=1.961e-02, G_B<=7.012e-03 (rel=6.43e-01)
+    tau/beta=0.4: G_W>=3.360255e-02, G_W<=6.606371e-02 (rel=9.66e-01) | G_B>=1.231e-02, G_B<=8.904e-03 (rel=2.77e-01)
+    tau/beta=0.5: G_W>=4.505144e-02, G_W<=4.505144e-02 (rel=2.16e-15) | G_B>=1.032e-02, G_B<=1.032e-02 (rel=1.34e-15)
+    tau/beta=0.6: G_W>=6.606371e-02, G_W<=3.360255e-02 (rel=4.91e-01) | G_B>=8.904e-03, G_B<=1.231e-02 (rel=3.82e-01)
+    tau/beta=0.8: G_W>=1.697068e-01, G_W<=2.701669e-02 (rel=8.41e-01) | G_B>=7.012e-03, G_B<=1.961e-02 (rel=1.80e+00)

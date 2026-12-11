@@ -1,0 +1,8 @@
+{
+  "T1_obs": 0.012732395447351628,
+  "E_in": 0.06,
+  "computed_ratio_T1_ln2_over_Ein": 0.14709040010176777,
+  "dS_bits_over_dQ": 11.552453009332423,
+  "from_T1_over_Tc": false,
+  "explanation": "Batch 21 T7's 0.14709 is exactly (T_1 * ln 2)/E_in from zero-temperature ancilla bit writing, NOT T_1/T_c."
+}

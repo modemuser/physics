@@ -1,0 +1,65 @@
+\section{From the walk and lattice densities to the metric}\label{bridges-to-gravity}
+The sections so far read three things into the structure: that the ratio $\alpha/\omega$ and the square $(2\omega)^2$ of the modem's step are a clock and a ruler, that the excess round a body at rest is harmonic, $u = M/(2\rho)$, and that a body moves by the static-metric Hamiltonian \mk{CRY-640, CRY-775, CRY-776}.
+
+This section reports how far each has been brought down to the walk and to events on a link. None is removed; each is narrowed to a plainer statement:
+
+\begin{itemize}
+\item the clock and the ruler are one process: one event of two per link per tick, dealt to one of the link's places (computed exactly) \mk{CRY-660, CRY-662};
+\item the Hamiltonian is the walk's own law at leading order, $H_{\rm walk} = N\arccos(\cos m\cos q)$, once the clock slows the whole step and momentum is counted per proper length (Lean for the bound) \mk{CRY-828};
+\item the harmonic excess is the far field of counts that hop to their neighbours, once a body at rest is a steady source: the section 'The steady count is unique' \mk{CRY-1701}.
+\end{itemize}
+\paragraph{The clock and the ruler as one process}
+The section on the map at the modem gave the clock and the ruler as one rule, the ratio of the step's two null components and the square of one. As a process on a link it reads as follows. A link has one event of two a tick: both slots carry a bit with chance $\omega^2$, one of them with $2\alpha\omega$, neither with $\alpha^2$. Relative to empty space, where $\alpha = \omega = \tfrac12$, these are
+
+\[\text{two bits: } 4\omega^2 = \psi^2, \qquad \text{a bit and an empty tick: } 4\alpha\omega, \qquad \text{two empty ticks: } 4\alpha^2 .\]
+
+Two bits make a place, so a link holds $\psi^2 = (2\omega)^2$ places: the ruler. An event with one bit advances a walker, and it is dealt to one of the link's places, so the rate at a place is
+
+\[\frac{4\alpha\omega}{4\omega^2} = \frac{\alpha}{\omega} = N ,\]
+
+the clock, exactly. Light crosses all the places of a link, in the time $\psi^2\,\omega/\alpha = 4\omega^3/\alpha$, so its speed is $N/\psi^2$; a body at rest is at one place and crosses none, so its own time runs at $N$. From these, $\beta = \gamma = 1$ (computed exactly, with simulations of the dealing; in mean field, on one link, not in Lean) \mk{CRY-662, CRY-660}.
+
+The dealing is the one assumption. If every place saw every advancing event, the rate at a place would be $1 - u^2$: no redshift at first order, and light's speed would be $N$, without the ruler \mk{CRY-662}. Of the 36 quotients of one kind of event by another, exactly three give $\alpha/\omega$ \mk{CRY-660}. The ladder with two ticks as a step gives $\beta = \tfrac34$ and is set aside by the perihelion, a measured value used as the judge \mk{CRY-649}. The ruler alone follows from two bits making a place if the places die at a rate that does not depend on the shares \mk{CRY-662}. The algebra of the three kinds of event is in Lean; the dealing as a process is not \mk{CRY-912}.
+
+One test went against it. Fed the tick's own bits on the 23 rings of the tick, the process gives $\alpha/\omega$ and $4\omega^3/\alpha$ only if the two slots of an event are drawn at independent phases of the ring; with consecutive ticks four rings of length five give no place at all \mk{CRY-1250}. So the process is not yet derived from the tick.
+
+\paragraph{From the walk to the Hamiltonian}
+Along one line, the walk's mass shell is $\cos w = \cos m \cos q$, with $m$ the mass angle (the phase per step of a walker at rest), $q$ the momentum and $w$ the phase per step. Two readings carry it into a field. First, the clock slows the whole step at a place, the mass term and the hop alike, so the observed phase per step is $N w$. Second, momentum is counted per unit of proper length, $q = p/\psi^2$. The second makes the ruler a change of coordinate: with $dy = \psi^2 dx$ one has $p\,dx = q\,dy$, and in $(y, q)$ no ruler is left \mk{CRY-825}. The walk's Hamiltonian in the field is then
+
+\[H_{\rm walk} = N \arccos\big(\cos m \cos q\big) = N\sqrt{m^2 + q^2}\,\Big(1 - \frac{m^2 q^2}{6\,(m^2 + q^2)} + \dots\Big) ,\]
+
+and since $N\sqrt{m^2 + q^2} = N\sqrt{m^2 + p^2/\psi^4}$, this is the static-metric Hamiltonian at leading order, exact in the field (the series is computed exactly) \mk{CRY-825}. In Lean, for $0 < m \le 1/2$ and $|q| \le 1/2$,
+
+\[\big|\,H_{\rm walk} - N\sqrt{m^2 + q^2}\,\big| \le \frac{4\,N\,m^2 q^2}{\sqrt{m^2 + q^2}} ,\]
+
+a bound with constant 4 where the series has $1/6$ \mk{CRY-828}.
+
+The difference that matters is at rest. There $H_{\rm walk} = N m$ exactly, so the force is the Hamiltonian's force. But the second derivative in $p$ is $N\cot m/\psi^4$ against $N/(m\,\psi^4)$, so the walk's inertia differs by the factor
+
+\[m \cot m = 1 - \frac{m^2}{3} - \frac{m^4}{45} - \dots ,\]
+
+and a walker falls from rest at $m \cot m$ times the rate of the previous sections \mk{CRY-828, CRY-825}. Light, at $m = 0$, has speed $N/\psi^2$, the coordinate speed of the metric. The other reading, a clock that slows only the mass term, gives $\arccos(\cos(mN)\cos q)$; at $m = 0$ that does not depend on $N$, so light would not feel the clock and would bend by half of $4M/b$ \mk{CRY-828}. It is set aside for that reason.
+
+Numerically, the fall from rest follows the law to $10^{-12}$, and a packet driven by the symmetrised step follows Hamilton's motion, averaged over its momenta, to between $3 \times 10^{-7}$ and $3 \times 10^{-5}$ for $m$ from 0.1 to 1 \mk{CRY-825}. An actual unitary walk, built by holding the walker a whole number of steps at each place, failed: unless $1/N$ was a whole number it fell at only 0.2 to 0.65 of the law, the error following the fractional part of $1/N$ \mk{CRY-825}.
+
+\paragraph{From counts to the excess}
+A count that does not change in time round a body at rest reduces exactly to the balance on the body-centred cubic lattice,
+
+\[f(n) = \frac18\sum_{\sigma} f(n + \sigma) + S(n) ,\]
+
+which the walk's visit count solves with a unit source (Lean; the far field and uniqueness are not in that statement) \mk{CRY-829}; far away it is $M/(2\rho)$ with the first correction $-(5/16)\,K_4/\rho^2$, where $K_4 = \sum_i u_i^4 - \tfrac35$ is the cubic harmonic, and its value at the source is $\Gamma(1/4)^4/(4\pi^3)$, Watson's integral; along the axis, the worst direction, $1/(\pi\rho)$ holds to $1.25\times10^{-5}$ at $100$ cube sides (values computed to 30 digits, the reduction and the series exact by hand) \mk{CRY-826}; on the axes the fall-off is a theorem \mk{CRY-834}; and the steady count is unique, so bodies at rest add \mk{CRY-1701}. The statements, with their formulas, are the section 'The steady count is unique', and the chain from the shares to the metric is the section 'From shares to the metric'.
+
+\paragraph{Gravity as a carry}
+A field read from whole counts arrives in whole fires, not as a smooth slope. Let each link carry a remainder, add the slope of the field to it each tick and fire one whole count when it fills, keeping what is left: the carry, a first-order sigma-delta quantiser in textbook words. With $K = 64$ levels and the level of the field, $N$, $\psi$ and the first post-Newtonian factor read from the smooth field, a test body on an orbit of eccentricity $0.3$ keeps the smooth orbit: the summed error of its kicks is bounded and falls as $1/(KT)$ with $T$ the ticks per unit time, the perihelion against the smooth reading is off by $-2.9\times10^{-2}$ at $T = 10^4$ and by $-6\times10^{-7}$ at $5\times10^6$, and no constant offset is left by the remainders (computed) \mk{CRY-1808}. Reading both the level and the slope from one tick's counts never converges: it rectifies, and the bias does not fall with $T$. Momentum counted as whole numbers, a fire on one body's link adding to it and a chronon in flight carrying the opposite until it arrives at the other, is kept exactly in all 84 runs, an identity of the bookkeeping.
+
+So the carry digitises the Newtonian slope and nothing more: the level comes from the smooth field, and where it comes from if not from one tick's counts is open. That gravity is weak because it is a carry over many ticks is a lead, not a result.
+
+\paragraph{Which side a statement is on}
+An audit lists where a clock, a wait, a slowed step or a coin that depends on the place enters a step. The metric read off the shares is a reading on the measured side: nothing is stepped. A clock inside the step, as in $H_{\rm walk}$ above or in the dealing to one place, is a quantity that depends on the place brought into the counted side, and those records are mixed; so, by the same logic, is a mass angle lowered by $N$ (by hand) \mk{CRY-1504}.
+
+\paragraph{What is still read in}
+The clock and the ruler are one process given the dealing to one place and independent slots; that a measured clock counts events is the reading under it \mk{CRY-640}. The Hamiltonian is the walk's own law, given that the clock slows the whole step and that momentum is counted per proper length; that an actual walk in a field moves so is not shown, and a working walk with a clock that is not the inverse of a whole number is not built \mk{CRY-776}. The excess $u = M/(2\rho)$ is the far field of counts that hop to their neighbours, given that a body at rest is a steady source that adds; why it is one remains open \mk{CRY-775}. The metric of the sections before uses the isotropic excess; the cubic term $K_4/\rho^2$ of the lattice's far field is not carried into it, and its effect on the metric is not bounded. A Lean file meant to state the premises of earlier results for the model's own objects did not: it bundled the hypotheses of five earlier theorems under new names, one of them with a field that says nothing, and adds no theorem (a failed attempt, kept on file) \mk{CRY-1866}. The Hamiltonian above is for one line; with the walk's own spinor structure in three directions and the lagged step, which is anisotropic at second order in the momentum at finite mass \mk{CRY-1133}, the limit is not established.
+
+
+\paragraph{What is put in}
+The excess round a body at rest is harmonic, $U = M/\rho$ \mk{CRY-775}. A body moves by Hamilton's motion with $H = N\sqrt{m^2 + p^2/\psi^4}$, and light follows the ray of index $1/C$ \mk{CRY-776}. The two working rules are the ruler, by which a link holds $(2\omega)^2$ places (pairs of bits), and the clock on the hop, by which a visit takes $\omega/\alpha$ ticks, for light too; the counts live on the places where links join \mk{CRY-640}. Open: a working walk with a lapse that is not the inverse of a whole number; why a body is a steady additive source; the far field in Lean.

@@ -1,0 +1,25 @@
+n values 113 triples C(113,3)= 234136 k>=9: 227920
+w=0.001: 0 triples (k from 8)
+w=0.005: 0 triples (k from 8)
+   with k1>=9: 0
+w=0.01: 1 triples (k from 8)
+    (11, 20, 28) mid +0.00505 end +0.00012
+   with k1>=9: 1
+(11,20,28): 0.005050179770559993 0.00011503508570109844
+null w=0.001: mean 0.01 median 0.0 max 1 frac>0 0.011; actual at guide 0; frac of null >= actual 1.000
+null w=0.005: mean 0.21 median 0.0 max 2 frac>0 0.200; actual at guide 0; frac of null >= actual 1.000
+null w=0.01: mean 0.98 median 1.0 max 5 frac>0 0.603; actual at guide 1; frac of null >= actual 0.603
+residue family count 84
+   (11, 20, 28) mid +0.00505 end +0.00012
+   (26, 50, 73) mid -0.01645 end +0.23304
+   (41, 80, 118) mid +0.05012 end +0.41068
+   (41, 80, 103) mid +0.05012 end -0.52513
+   (41, 65, 103) mid -0.80178 end -0.52513
+   (41, 65, 118) mid -0.80178 end +0.41068
+   (26, 50, 58) mid -0.01645 end -0.80532
+   (41, 65, 88) mid -0.80178 end -0.86543
+   (41, 80, 88) mid +0.05012 end -0.86543
+   (56, 95, 118) mid -0.66313 end -0.88596
+   (56, 110, 118) mid +0.09080 end -0.88596
+   (56, 80, 118) mid -0.91510 end -0.88596
+one day on: [((11, 20, 28), 0.0051, 0.0001), ((26, 35, 43), -0.9451, -0.9825), ((11, 20, 43), 0.0051, 31.2654), ((11, 35, 43), 100.029, 31.2654)]

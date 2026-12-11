@@ -1,0 +1,11 @@
+=== H1: OnePlacePerTick (NO WAITS, NO QUEUES) ===
+
+--- (a) Light (m=0): Speed 1/psi^2 and Static Redshift ---
+  x0= 50.0: c_meas_norm=0.74891, 1/psi^2=0.75058, ratio=0.99777
+  x0= 90.0: c_meas_norm=0.84221, 1/psi^2=0.84648, ratio=0.99496
+  x0=150.0: c_meas_norm=0.90812, 1/psi^2=0.90266, ratio=1.00604
+  Static emit/receive (x_em=45.0 -> x_rec=159.9): w_em=0.2500, w_rec=0.2513, 1+z=0.99472
+
+--- (b) Single Massive Walker (m=0.25, x0=80, 2400 ticks, 1 place/tick) ---
+  [every_place] dx=+0.02933, dj=+0.0022, a_coord=+9.78762e-09, norm_err=1.13e-13
+  [joins_only ] dx=-11.82746, dj=-130.3794, a_coord=-2.31194e-06, norm_err=1.05e-14

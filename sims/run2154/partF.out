@@ -1,0 +1,25 @@
+[   0.0s] {'n': 60, 'multiple': 1, 'primitive_norm': 208, 'primitive_is_root': False, 'absf': 1}
+[   0.0s] {'n': 30, 'multiple': 2, 'primitive_norm': 42, 'primitive_is_root': False, 'absf': 2}
+[   0.0s] {'n': 20, 'multiple': 3, 'primitive_norm': 24, 'primitive_is_root': False, 'absf': 3}
+[   0.0s] {'n': 30, 'multiple': 2, 'primitive_norm': 26, 'primitive_is_root': False, 'absf': 4}
+[   0.0s] {'n': 12, 'multiple': 5, 'primitive_norm': 8, 'primitive_is_root': False, 'absf': 5}
+[   0.0s] {'n': 30, 'multiple': 2, 'primitive_norm': 42, 'primitive_is_root': False, 'absf': 2}
+[   0.0s] {'n': 6, 'multiple': 10, 'primitive_norm': 6, 'primitive_is_root': False, 'absf': 0}
+[   0.0s] {'n': 20, 'multiple': 3, 'primitive_norm': 24, 'primitive_is_root': False, 'absf': 3}
+[   0.0s] {'n': 10, 'multiple': 6, 'primitive_norm': 2, 'primitive_is_root': True, 'absf': 6}
+[   0.0s] {'n': 10, 'multiple': 6, 'primitive_norm': 6, 'primitive_is_root': False, 'absf': 0}
+[   0.0s] {'n': 10, 'multiple': 6, 'primitive_norm': 6, 'primitive_is_root': False, 'absf': 0}
+[   0.0s] {'n': 2, 'multiple': 30, 'primitive_norm': 2, 'primitive_is_root': True, 'absf': 0}
+[   0.3s] pairs with equal D: 3672 of 28680
+[   0.3s] by kind, ticks together a day: {('opposite ring', 1): 550, ('same ring', 1): 550, ('opposite', 30): 120, ('opposite ring', 2): 448, ('same ring', 2): 448, ('same ring', 3): 198, ('opposite ring', 3): 198, ('same ring', 5): 30, ('opposite ring', 5): 30, ('same ring', 18): 36, ('same ring', 4): 216, ('opposite ring', 4): 216, ('opposite ring', 18): 36, ('opposite ring', 10): 30, ('same ring', 10): 30, ('same ring', 16): 32, ('opposite ring', 16): 32, ('same ring', 24): 8, ('same ring', 12): 24, ('same ring', 6): 98, ('opposite ring', 6): 98, ('opposite ring', 12): 24, ('opposite ring', 24): 8, ('same ring', 15): 26, ('opposite ring', 9): 12, ('same ring', 9): 12, ('opposite ring', 15): 26, ('same ring', 14): 28, ('opposite ring', 14): 28, ('same ring', 8): 40, ('opposite ring', 8): 40}
+[   0.3s] largest squared distance: {('opposite ring', 8): 236, ('same ring', 10): 176, ('opposite ring', 12): 184, ('same ring', 8): 236, ('same ring', 14): 230, ('opposite ring', 10): 176, ('opposite ring', 14): 230, ('same ring', 20): 42, ('same ring', 18): 48, ('opposite ring', 18): 48, ('same ring', 12): 184, ('opposite ring', 20): 42, ('opposite ring', 6): 262, ('same ring', 6): 262, ('opposite', 0): 120, ('opposite ring', 4): 262, ('same ring', 4): 262, ('opposite ring', 16): 116, ('same ring', 16): 116, ('same ring', 22): 32, ('opposite ring', 22): 32, ('same ring', 2): 180, ('opposite ring', 2): 180, ('opposite ring', 26): 6, ('same ring', 26): 6, ('opposite ring', 24): 2, ('same ring', 24): 2}
+[   1.0s] unequal D, ticks together in day one: {0: 18012, 1: 4732, 2: 1584, 3: 524, 4: 136, 5: 20}
+[   1.0s] triangles {'n': 2, 'equal_D': [True, True], 'largest_sq_distance': [2, 2], 'ticks_all_three_together': [[3, 6, 9, 12, 15, 18, 21, 24, 27, 30], [3, 6, 9, 12, 15, 18, 21, 24, 27, 30]]}
+[   1.0s] closed threes of movers {'n': 112, 'with_equal_D': 2, 'by_where': {'(0, 1)': 1, '(1, 2)': 15, '(2, 2)': 30, '(3, 2)': 10}}
+[   1.0s] closed fours {'n': 30, 'sum_is_twice_a_place': 30, 'distinct_D_in_a_four': {'2': 30}, 'largest_sq_distance_in_a_day': {'144': 9, '146': 15, '148': 6}, 'ticks_all_four_together': {'0': 30}}
+[   3.1s] one pixel, own : {"(-1, 'meets once, then parts')": 6720, "(-2, 'never meets')": 120, "(0, 'never meets')": 15120, "(1, 'meets more than once, then parts')": 148, "(1, 'meets once, then parts')": 6572}
+[   5.1s] one pixel, mirror : {"(-1, 'meets every tick (bound)')": 6720, "(-2, 'never meets')": 120, "(0, 'never meets')": 15120, "(1, 'meets once, then parts')": 6720}
+[   5.2s]   bound: {'n': 6720, 'back_on_pixel_after_15': 6720, 'back_after_30': 6720, 'roots_back_after_15': 0, 'roots_exchanged_after_15': 6720, 'roots_back_after_30': 6720}
+[  21.6s] apart by one root, own : {'sample': 300000, 'ever_meet': 976, 'meeting_at_the_end_and_30_or_more_meetings': 0, 'meetings_histogram': {'0': 299024, '1': 965, '2': 11}, 'ever_on_one_pixel': 1701}
+[  38.3s] apart by one root, mirror : {'sample': 300000, 'ever_meet': 976, 'meeting_at_the_end_and_30_or_more_meetings': 486, 'meetings_histogram': {'0': 299024, '1': 490, '5': 486}, 'ever_on_one_pixel': 1701}
+[  38.4s] done

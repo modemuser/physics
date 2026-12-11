@@ -1,0 +1,7 @@
+# C8 Predictions — Generations as bodies of different size
+
+Before running `C8/run.py`:
+1. Measured PDG guide (from `sims/run1926/pdg/*.json`, guide, not a result):
+   `e (0.511 MeV) < μ (105.66 MeV) < τ (1776.93 MeV)`, `u (2.16 MeV) < c (1272.9 MeV) < t (172603.56 MeV)`, `d (4.70 MeV) < s (92.9 MeV) < b (4186 MeV)`, plus cross-isospin inequalities `u < d`, `c > s`, `t > b` (`9` inequalities total).
+2. Using `B9` link counts `(2, 3, 4)` links (`m^2` scales as `1 : 3 : 6`, i.e., `f^2` × `2, 6, 12`) and `A8` `k`-subset sizes (`1..5`), if generations `1, 2, 3` use the SAME body type across `e, u, d`, then ALL `9` inequalities CANNOT hold simultaneously: any single `B1`/`B9` kind-scale keeps a fixed ratio `m_u / m_d` across all 3 generations, so `u < d` forces `c < s` and `t < b` (maximum `7/9` inequalities!). Even if `e, u, d` independently pick `L` vs `R` chiral reps, fixed `k`-assignment (`gen k` uses `k`-body uniformly across quarks/leptons) will fail at least the cross-isospin flip (`u < d` vs `c > s, t > b`), unless `u` uses `Q` (smaller `|f|` = `1`) while `c, t` use `u^c` (larger `|f|` = `4`) or vice versa — which violates "uniform body size `k` per generation".
+3. Exhaustive search over body-type assignments (`B9` `(2,3,4)` links, `A8` `k`-subsets, `TL` kinds `Q, u^c, d^c, L, e^c`, `L+R` `B4`) will confirm the exact ceiling out of 9 inequalities for uniform vs per-sector assignments.

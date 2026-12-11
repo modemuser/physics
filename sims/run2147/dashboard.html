@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>run2147: the full hop on W_12's eigenvectors</title>
+<style>body{font:14px/1.45 -apple-system,Helvetica,sans-serif;margin:24px;max-width:1100px;color:#222}h1{font-size:18px}h2{font-size:15px;margin-top:22px}
+table{border-collapse:collapse;margin:6px 0}td,th{border:1px solid #ccc;padding:3px 8px;text-align:right}th{background:#f3f3f3}td.l,th.l{text-align:left}
+.s{color:#666;font-size:12px}pre{background:#f7f7f7;padding:8px;overflow:auto}</style>
+<h1>run2147: the full hop decomposed on W<sub>12</sub>'s eigenvectors (Q3 the pure tones, Q5 the stretch)</h1>
+<p class="s">Local page. Serve the folder (python -m http.server) and open; reads progress.json and results.json. Refreshes every 3 s.</p>
+<h2>Progress</h2><table id="prog"></table>
+<h2>Eigen-decomposition</h2><div id="eig"></div>
+<h2>Q3: classes of roots at x = 0</h2><table id="grp"></table>
+<h2>Q3: pairs that never part (separation in the plane of the third of a turn)</h2><table id="pairs"></table>
+<h2>Q5: separations (same root, pixel offset k)</h2><table id="sep"></table>
+<h2>Q5: a ball of 625 sources, rms axes in space by tick</h2><table id="ball"></table>
+<script>
+const r=(v,n=4)=>typeof v==='number'?(Math.abs(v)>1e5?v.toExponential(3):+v.toFixed(n)):v;
+async function load(){
+ try{const P=await (await fetch('progress.json?'+Date.now())).json();
+  prog.innerHTML='<tr><th>s</th><th class=l>arm</th><th class=l>stage</th><th class=l>info</th></tr>'+P.stages.map(s=>`<tr><td>${s.secs}</td><td class=l>${s.arm}</td><td class=l>${s.stage}</td><td class=l>${s.info}</td></tr>`).join('');}catch(e){}
+ try{const R=await (await fetch('results.json?'+Date.now())).json();const e=R.eigen;
+  eig.innerHTML=`<pre>charpoly ${R.setup.charpoly}
+rho = ${e.rho}   ln rho = ${r(e.ln_rho,6)}   rho^4 = ${r(e.growth.per_4_ticks,6)}   rho^30 = ${r(e.growth.per_day_30,3)}   doubling ${r(e.growth.doubling_ticks,4)} ticks
+v+ links ${e.v_plus_link_part.map(v=>r(v,5))}   q = ${r(e.v_plus_q_of_link_part,5)} (time-like for M)   <v+,v+> = 0 (null for E12)
+T = ${r(e.growing_line_T,5)}  space = ${e.growing_line_space_xyz.map(v=>r(v,5))}  speed |s|/T = ${r(e.speed_space_over_T,6)}
+unit circle: angles (turns) ${e.unit_circle_angles_in_turns}</pre>`;
+  const g=R.Q3_x0.groups;grp.innerHTML='<tr><th class=l>class</th><th>n</th><th>min |c+|</th><th>mean |c+|</th><th>max |c+|</th><th>forward</th><th>last tick a root (mean)</th><th>A2 norm</th></tr>'+Object.keys(g).map(k=>`<tr><td class=l>${k}</td><td>${g[k].n}</td><td>${r(g[k].abs_c_plus_min)}</td><td>${r(g[k].abs_c_plus_mean)}</td><td>${r(g[k].abs_c_plus_max)}</td><td>${g[k].forward_c_plus_positive}</td><td>${r(g[k].last_root_mean,2)}</td><td>${g[k].A2_plane_norm_values}</td></tr>`).join('');
+  const p=R.extra.pairs_that_never_part;pairs.innerHTML='<tr><th class=l>root A</th><th class=l>root B</th><th>pixel offset</th><th>q</th><th>period fixed / turning</th></tr>'+p.map(x=>`<tr><td class=l>${x.root_A}</td><td class=l>${x.root_B}</td><td>${x.pixel_offset_B_minus_A}</td><td>${x.q}</td><td>${x.period_fixed_frame} / ${x.period_turning_frame}</td></tr>`).join('');
+  const s=R.Q5.a_separation.separations;sep.innerHTML='<tr><th class=l>separation</th><th>k</th><th>q</th><th>T</th><th>c+</th><th>c-</th><th>bounded norm</th><th>growth a tick</th></tr>'+Object.keys(s).map(k=>`<tr><td class=l>${k}</td><td>${s[k].k}</td><td>${s[k].q}</td><td>${s[k].T}</td><td>${r(s[k].c_plus,5)}</td><td>${r(s[k].c_minus,5)}</td><td>${r(s[k].bounded_part_norm,3)}</td><td>${r(s[k].growth_per_tick_160_240,8)}</td></tr>`).join('');
+  const b=R.Q5.c_ball.shape_by_tick;ball.innerHTML='<tr><th>tick</th><th>space axes</th><th>plate axes</th><th>T rms</th></tr>'+Object.keys(b).map(t=>`<tr><td>${t}</td><td>${b[t].space_axes_rms.map(v=>r(v,3))}</td><td>${b[t].plate_axes_rms.map(v=>r(v,3))}</td><td>${r(b[t].T_rms,3)}</td></tr>`).join('');
+ }catch(e){}
+}
+load();setInterval(load,3000);
+</script>

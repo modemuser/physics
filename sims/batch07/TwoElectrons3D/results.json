@@ -1,0 +1,245 @@
+{
+  "N": 20,
+  "sigma": 2.0,
+  "m_e": 0.25,
+  "T_ticks": 14,
+  "q0_mag": 0.14796100812908652,
+  "E8_pairings_ee": {
+    "photon": 0.75,
+    "Z": 0.05,
+    "colour": 0.0,
+    "room": 1.2,
+    "total": 2.0
+  },
+  "E8_pairings_enu": {
+    "photon": 0.0,
+    "Z": -0.2,
+    "colour": 0.0,
+    "room": 1.2,
+    "total": 1.0
+  },
+  "memory_budget": [
+    {
+      "N": 8,
+      "F3_full_2048_GB": 8.5899,
+      "F3_reduced_8_GB": 0.0336,
+      "F2_full_256_MB": 2.0972
+    },
+    {
+      "N": 12,
+      "F3_full_2048_GB": 97.8447,
+      "F3_reduced_8_GB": 0.3822,
+      "F2_full_256_MB": 7.0779
+    },
+    {
+      "N": 16,
+      "F3_full_2048_GB": 549.7558,
+      "F3_reduced_8_GB": 2.1475,
+      "F2_full_256_MB": 16.7772
+    },
+    {
+      "N": 20,
+      "F3_full_2048_GB": 2097.152,
+      "F3_reduced_8_GB": 8.192,
+      "F2_full_256_MB": 32.768
+    },
+    {
+      "N": 24,
+      "F3_full_2048_GB": 6262.0623,
+      "F3_reduced_8_GB": 24.4612,
+      "F2_full_256_MB": 56.6231
+    },
+    {
+      "N": 32,
+      "F3_full_2048_GB": 35184.3721,
+      "F3_reduced_8_GB": 137.439,
+      "F2_full_256_MB": 134.2177
+    }
+  ],
+  "step_unitarity_err": 6.661338147750939e-16,
+  "f2_contact_cases": [
+    {
+      "b": 0.0,
+      "label": "e1+e1_all8_g+0.5",
+      "pauli_antisym": false,
+      "contact_angle": 1.0,
+      "peak_r0_free_density": 0.00044698936684078546,
+      "norm_dev": 5.662137425588298e-15,
+      "delta_T": -0.002961710485026426,
+      "abs_ov": 0.9984714600585839,
+      "scattered_norm_sq": 0.003065838197492788,
+      "delta_k_perp_sq": 0.020429218473522942,
+      "wide_angle_scattered_frac": 0.9557469047741795
+    },
+    {
+      "b": 0.0,
+      "label": "e1+e1_all8_g-0.5",
+      "pauli_antisym": false,
+      "contact_angle": -1.0,
+      "peak_r0_free_density": 0.00044698936684078546,
+      "norm_dev": 5.773159728050814e-15,
+      "delta_T": 0.0037414816206205606,
+      "abs_ov": 0.9980836410595063,
+      "scattered_norm_sq": 0.0038466897229024657,
+      "delta_k_perp_sq": 0.0251668818035313,
+      "wide_angle_scattered_frac": 0.9441496973191807
+    },
+    {
+      "b": 0.0,
+      "label": "e1+e1_photon_g+0.5",
+      "pauli_antisym": false,
+      "contact_angle": 0.375,
+      "peak_r0_free_density": 0.00044698936684078546,
+      "norm_dev": 5.662137425588298e-15,
+      "delta_T": -0.0013354835483409904,
+      "abs_ov": 0.9997933156396911,
+      "scattered_norm_sq": 0.00041515186804217015,
+      "delta_k_perp_sq": 0.0028678173659123785,
+      "wide_angle_scattered_frac": 0.9552095396116034
+    },
+    {
+      "b": 0.0,
+      "label": "e1+nu1_photon_g+0.5",
+      "pauli_antisym": false,
+      "contact_angle": 0.0,
+      "peak_r0_free_density": 0.00044698936684078546,
+      "norm_dev": 5.773159728050814e-15,
+      "delta_T": 0.0,
+      "abs_ov": 1.0000000000000053,
+      "scattered_norm_sq": 0.0,
+      "delta_k_perp_sq": 0.0,
+      "wide_angle_scattered_frac": 0.0
+    },
+    {
+      "b": 0.0,
+      "label": "e1+e1_pauli_opphel_all8_g+0.5",
+      "pauli_antisym": true,
+      "contact_angle": 1.0,
+      "peak_r0_free_density": 0.00038467882295564835,
+      "norm_dev": 5.662137425588298e-15,
+      "delta_T": -0.0022935473197242032,
+      "abs_ov": 0.999011804533864,
+      "scattered_norm_sq": 0.001981646091016647,
+      "delta_k_perp_sq": 0.012958135908675512,
+      "wide_angle_scattered_frac": 0.9719085629230544
+    },
+    {
+      "b": 5.0,
+      "label": "e1+e1_all8_g+0.5",
+      "pauli_antisym": false,
+      "contact_angle": 1.0,
+      "peak_r0_free_density": 0.00020261413641023044,
+      "norm_dev": 5.551115123125783e-15,
+      "delta_T": -0.001471628033791077,
+      "abs_ov": 0.9991806134444735,
+      "scattered_norm_sq": 0.0016409370252098896,
+      "delta_k_perp_sq": 0.010737344789026104,
+      "wide_angle_scattered_frac": 0.9666549569696932
+    },
+    {
+      "b": 5.0,
+      "label": "e1+e1_all8_g-0.5",
+      "pauli_antisym": false,
+      "contact_angle": -1.0,
+      "peak_r0_free_density": 0.00020261413641023044,
+      "norm_dev": 5.662137425588298e-15,
+      "delta_T": 0.0016483612276527123,
+      "abs_ov": 0.9992000044760936,
+      "scattered_norm_sq": 0.0016027059682872213,
+      "delta_k_perp_sq": 0.010472865764414974,
+      "wide_angle_scattered_frac": 0.9529899753259602
+    },
+    {
+      "b": 5.0,
+      "label": "e1+e1_photon_g+0.5",
+      "pauli_antisym": false,
+      "contact_angle": 0.375,
+      "peak_r0_free_density": 0.00020261413641023044,
+      "norm_dev": 5.773159728050814e-15,
+      "delta_T": -0.0006461337088851238,
+      "abs_ov": 0.999892069444319,
+      "scattered_norm_sq": 0.00021627855506375942,
+      "delta_k_perp_sq": 0.0014484642691470206,
+      "wide_angle_scattered_frac": 0.9660869595236788
+    },
+    {
+      "b": 5.0,
+      "label": "e1+nu1_photon_g+0.5",
+      "pauli_antisym": false,
+      "contact_angle": 0.0,
+      "peak_r0_free_density": 0.00020261413641023044,
+      "norm_dev": 5.773159728050814e-15,
+      "delta_T": 0.0,
+      "abs_ov": 1.0000000000000053,
+      "scattered_norm_sq": 0.0,
+      "delta_k_perp_sq": 0.0,
+      "wide_angle_scattered_frac": 0.0
+    },
+    {
+      "b": 8.0,
+      "label": "e1+e1_all8_g+0.5",
+      "pauli_antisym": false,
+      "contact_angle": 1.0,
+      "peak_r0_free_density": 0.00016012249065786065,
+      "norm_dev": 5.773159728050814e-15,
+      "delta_T": -0.0012215166782258687,
+      "abs_ov": 0.9993426284534723,
+      "scattered_norm_sq": 0.0013162342150010763,
+      "delta_k_perp_sq": 0.008588819138321477,
+      "wide_angle_scattered_frac": 0.9606543417755662
+    },
+    {
+      "b": 8.0,
+      "label": "e1+e1_all8_g-0.5",
+      "pauli_antisym": false,
+      "contact_angle": -1.0,
+      "peak_r0_free_density": 0.00016012249065786065,
+      "norm_dev": 5.662137425588298e-15,
+      "delta_T": 0.0015172035382343494,
+      "abs_ov": 0.9992495362745175,
+      "scattered_norm_sq": 0.0015032276296086454,
+      "delta_k_perp_sq": 0.009918571245883356,
+      "wide_angle_scattered_frac": 0.9470240671890328
+    },
+    {
+      "b": 8.0,
+      "label": "e1+e1_photon_g+0.5",
+      "pauli_antisym": false,
+      "contact_angle": 0.375,
+      "peak_r0_free_density": 0.00016012249065786065,
+      "norm_dev": 5.551115123125783e-15,
+      "delta_T": -0.0005553477885706434,
+      "abs_ov": 0.9999105997980562,
+      "scattered_norm_sq": 0.00017910878747401198,
+      "delta_k_perp_sq": 0.0011696754975928786,
+      "wide_angle_scattered_frac": 0.9597739782623791
+    },
+    {
+      "b": 8.0,
+      "label": "e1+nu1_photon_g+0.5",
+      "pauli_antisym": false,
+      "contact_angle": 0.0,
+      "peak_r0_free_density": 0.00016012249065786065,
+      "norm_dev": 5.773159728050814e-15,
+      "delta_T": 0.0,
+      "abs_ov": 1.0000000000000047,
+      "scattered_norm_sq": 0.0,
+      "delta_k_perp_sq": 0.0,
+      "wide_angle_scattered_frac": 0.0
+    },
+    {
+      "b": 8.0,
+      "label": "e1+e1_pauli_opphel_all8_g+0.5",
+      "pauli_antisym": true,
+      "contact_angle": 1.0,
+      "peak_r0_free_density": 0.00013049353821806316,
+      "norm_dev": 5.662137425588298e-15,
+      "delta_T": -0.0010643539962839211,
+      "abs_ov": 0.9995581062956899,
+      "scattered_norm_sq": 0.0008849197573220523,
+      "delta_k_perp_sq": 0.005642826390498165,
+      "wide_angle_scattered_frac": 0.9725575686720761
+    }
+  ],
+  "runtime_sec": 18.55
+}

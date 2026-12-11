@@ -1,0 +1,825 @@
+=== 1. b = m + y under C4 (older labels)  b = (np.int64(3), np.int64(6), np.int64(8), np.int64(15), np.int64(10), np.int64(6), np.int64(3), np.int64(1))  <b,b> = 30
+4m = (np.int64(0), np.int64(6), np.int64(8), np.int64(24), np.int64(10), np.int64(0), np.int64(0), np.int64(0))  m = ['0', '3/2', '2', '6', '5/2', '0', '0', '0']  |m|^2 = 25
+4y = (np.int64(12), np.int64(18), np.int64(24), np.int64(36), np.int64(30), np.int64(24), np.int64(12), np.int64(4))  y = ['3', '9/2', '6', '9', '15/2', '6', '3', '1']  |y|^2 = 5  <m,y> = 0
+T(a) = <a, 4m> on all 240 roots: True
+s_i(a) = f(C^i a) - T/4 = <a, C^-i y> on all 240 roots: True
+Gram <y, C^-i y>, i=0..3: [Fraction(5, 1), Fraction(-1, 1), Fraction(-3, 1), Fraction(-1, 1)]  (sum over i = 0)
+|s|^2 on 128 matter roots: Counter({Fraction(5, 1): 128})
+|s|^2 on the other 112 roots (value: multiplicity): [(Fraction(0, 1), 40), (Fraction(4, 1), 20), (Fraction(8, 1), 40), (Fraction(12, 1), 8), (Fraction(16, 1), 4)]
+roots with f(C^i a) all equal: 40  (these are the roots C4 fixes?) True
+|s|^2 as form on all 240: [(Fraction(5, 1), 128), (Fraction(8, 1), 40), (Fraction(0, 1), 40), (Fraction(4, 1), 20), (Fraction(12, 1), 8), (Fraction(16, 1), 4)]
+|s|^2 = sum_i <a, C^-i y>^2 = (1/16) a^T Cartan [sum_i (C^-i 4y)(C^-i 4y)^T] Cartan a; the matrix sum_i (4y_i)(4y_i)^T =
+ [[ 320  480  640  960  800  640  448  192]
+ [ 480  720  960 1440 1200  960  672  288]
+ [ 640  960 1280 1920 1600 1280  896  384]
+ [ 960 1440 1920 2880 2400 1920 1344  576]
+ [ 800 1200 1600 2400 2000 1600 1120  480]
+ [ 640  960 1280 1920 1600 1280  896  384]
+ [ 448  672  896 1344 1120  896  704  320]
+ [ 192  288  384  576  480  384  320  192]]
+
+=== 2. turns of four
+group of nodes 7, 8, theta: 24  orders: {1: 1, 2: 9, 3: 8, 4: 6}
+   {'m2': '25', 'y2': '5', 'fixes_b': False, 'ladder': 128, 'time': 182, 'space': 56, 'null': 0, 'zero': 2, 'name': 'six[0] =C4'}
+   {'m2': '25', 'y2': '5', 'fixes_b': False, 'ladder': 128, 'time': 182, 'space': 52, 'null': 0, 'zero': 6, 'name': 'six[1]'}
+   {'m2': '25', 'y2': '5', 'fixes_b': False, 'ladder': 128, 'time': 182, 'space': 52, 'null': 0, 'zero': 6, 'name': 'six[2]'}
+   {'m2': '25', 'y2': '5', 'fixes_b': False, 'ladder': 128, 'time': 182, 'space': 56, 'null': 0, 'zero': 2, 'name': 'six[3] =C4^-1'}
+   {'m2': '25', 'y2': '5', 'fixes_b': False, 'ladder': 128, 'time': 178, 'space': 60, 'null': 0, 'zero': 2, 'name': 'six[4]'}
+   {'m2': '25', 'y2': '5', 'fixes_b': False, 'ladder': 128, 'time': 178, 'space': 60, 'null': 0, 'zero': 2, 'name': 'six[5]'}
+   {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28, 'name': "gN^-1 C4 gN (C4')"}
+   {'m2': '117/4', 'y2': '3/4', 'fixes_b': False, 'ladder': 0, 'time': 208, 'space': 12, 'null': 16, 'zero': 4, 'name': 'gN C4 gN^-1'}
+   {'m2': '25', 'y2': '5', 'fixes_b': False, 'ladder': 128, 'time': 182, 'space': 56, 'null': 0, 'zero': 2, 'name': 'W^1 C4 W^-1'}
+   {'m2': '25', 'y2': '5', 'fixes_b': False, 'ladder': 128, 'time': 182, 'space': 56, 'null': 0, 'zero': 2, 'name': 'W^2 C4 W^-2'}
+   {'m2': '25', 'y2': '5', 'fixes_b': False, 'ladder': 128, 'time': 182, 'space': 56, 'null': 0, 'zero': 2, 'name': 'W^5 C4 W^-5'}
+   {'m2': '25', 'y2': '5', 'fixes_b': False, 'ladder': 128, 'time': 182, 'space': 56, 'null': 0, 'zero': 2, 'name': 'W^10 C4 W^-10'}
+   {'m2': '25', 'y2': '5', 'fixes_b': False, 'ladder': 128, 'time': 182, 'space': 56, 'null': 0, 'zero': 2, 'name': 'W^15 C4 W^-15'}
+256 orders, induced turn with the order's own b: (m2,y2,fixes b,ladder,time,space,null,zero): count
+   ('25', '5', False, 128, 182, 56, 0, 2) 256
+256 orders, fixed C4 with the order's own b:
+   ('25', '5', False, 128, 178, 60, 0, 2) 64
+   ('25', '5', False, 128, 182, 52, 0, 6) 64
+   ('25', '5', False, 128, 182, 56, 0, 2) 128
+grouped (m2, y2) among the named turns of the older b: Counter({('25', '5'): 11, ('30', '0'): 1, ('117/4', '3/4'): 1})
+fixed space of each of the six = orthogonal complement of the A3 plane (the same for all six): True
+
+=== 3a. elements g of W(E8) with g W g^-1 = W^k
+cyclic vector a1 = (np.int64(-2), np.int64(-3), np.int64(-4), np.int64(-6), np.int64(-5), np.int64(-4), np.int64(-3), np.int64(-2)) ; det of its W-orbit matrix = -1
+  k = 1 : number of g with g W = W^k g: 60  orders: {1: 1, 30: 24, 5: 4, 3: 2, 15: 8, 2: 3, 10: 12, 6: 6}
+  k = 7 : number of g with g W = W^k g: 60  orders: {4: 20, 12: 40}
+  k = 11 : number of g with g W = W^k g: 60  orders: {2: 12, 10: 48}
+  k = 13 : number of g with g W = W^k g: 60  orders: {4: 20, 12: 40}
+  k = 17 : number of g with g W = W^k g: 60  orders: {4: 60}
+  k = 19 : number of g with g W = W^k g: 60  orders: {2: 20, 6: 40}
+  k = 23 : number of g with g W = W^k g: 60  orders: {4: 60}
+  k = 29 : number of g with g W = W^k g: 60  orders: {2: 60}
+normaliser-of-<W> part with g W g^-1 = W^k, k coprime to 30: total 480 ; elements of order 4: 160
+centraliser of W: size 60  contains -1: True  W^15 = -1: False  element orders {1: 1, 30: 24, 5: 4, 3: 2, 15: 8, 2: 3, 10: 12, 6: 6}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '30', 'y2': '0', 'fixes_b': True, 'ladder': 0, 'time': 212, 'space': 0, 'null': 0, 'zero': 28}
+   order-4 element of the normaliser: {'m2': '0', 'y2': '30', 'fixes_b': False, 'ladder': 0, 'time': 0, 'space': 212, 'null': 0, 'zero': 28}
+
+=== 3b. products of three reflections in a chain of three roots (A3), all orders of the factors, order 4 kept
+distinct elements of order 4 that are a product of three reflections of a chain A3: 45360
+|y|^2 over those elements (value: count): [('0', 30), ('3/4', 420), ('1', 630), ('2', 1080), ('11/4', 2880), ('3', 600), ('4', 810), ('19/4', 2160), ('5', 2160), ('6', 1620), ('27/4', 2520), ('8', 1350), ('35/4', 4320), ('9', 1800), ('10', 1080), ('43/4', 1080), ('11', 1620), ('12', 210), ('51/4', 2160), ('13', 540), ('14', 1440), ('59/4', 3060), ('16', 180), ('67/4', 360), ('17', 1080), ('18', 630), ('75/4', 2172), ('19', 900), ('20', 1080), ('83/4', 1620), ('21', 1080), ('22', 270), ('91/4', 720), ('24', 540), ('99/4', 720), ('25', 18), ('26', 180), ('27', 240)]
+   y2 = 0  ladder counts: {0: 30}  (time,space,null,zero): {(212, 0, 0, 28): 30}
+   y2 = 3/4  ladder counts: {0: 420}  (time,space,null,zero): {(208, 12, 16, 4): 360, (216, 12, 0, 12): 60}
+   y2 = 1  ladder counts: {0: 630}  (time,space,null,zero): {(222, 12, 0, 6): 240, (222, 8, 0, 10): 120, (220, 12, 0, 8): 120, (220, 8, 0, 12): 60, (216, 8, 0, 16): 30, (216, 12, 0, 12): 60}
+   y2 = 2  ladder counts: {0: 1080}  (time,space,null,zero): {(210, 20, 0, 10): 360, (210, 24, 0, 6): 720}
+   y2 = 11/4  ladder counts: {40: 1920, 0: 960}  (time,space,null,zero): {(202, 36, 0, 2): 1440, (198, 36, 0, 6): 480, (202, 32, 0, 6): 240, (206, 32, 0, 2): 720}
+   y2 = 3  ladder counts: {0: 600}  (time,space,null,zero): {(198, 36, 0, 6): 180, (184, 12, 40, 4): 360, (194, 36, 0, 10): 60}
+   y2 = 4  ladder counts: {0: 810}  (time,space,null,zero): {(208, 28, 0, 4): 360, (200, 32, 0, 8): 180, (180, 52, 0, 8): 180, (180, 44, 0, 16): 90}
+   y2 = 19/4  ladder counts: {0: 720, 40: 1440}  (time,space,null,zero): {(200, 36, 0, 4): 720, (192, 44, 0, 4): 1440}
+   y2 = 5  ladder counts: {128: 2160}  (time,space,null,zero): {(182, 56, 0, 2): 720, (182, 52, 0, 6): 720, (178, 60, 0, 2): 720}
+   y2 = 6  ladder counts: {0: 1620}  (time,space,null,zero): {(208, 28, 0, 4): 720, (200, 36, 0, 4): 360, (166, 68, 0, 6): 540}
+   y2 = 27/4  ladder counts: {0: 2520}  (time,space,null,zero): {(178, 36, 24, 2): 1440, (182, 32, 24, 2): 720, (178, 48, 8, 6): 240, (196, 36, 0, 8): 120}
+   y2 = 8  ladder counts: {0: 1350}  (time,space,null,zero): {(182, 52, 0, 6): 360, (190, 48, 0, 2): 720, (198, 28, 0, 14): 90, (198, 36, 0, 6): 180}
+   y2 = 35/4  ladder counts: {0: 2880, 40: 1440}  (time,space,null,zero): {(162, 76, 0, 2): 2880, (170, 68, 0, 2): 1440}
+   y2 = 9  ladder counts: {0: 1800}  (time,space,null,zero): {(160, 76, 0, 4): 360, (164, 72, 0, 4): 720, (148, 84, 0, 8): 240, (160, 72, 0, 8): 240, (162, 68, 0, 10): 120, (162, 60, 0, 18): 60, (160, 68, 0, 12): 60}
+   y2 = 10  ladder counts: {0: 1080}  (time,space,null,zero): {(164, 72, 0, 4): 360, (164, 68, 0, 8): 360, (172, 64, 0, 4): 360}
+   y2 = 43/4  ladder counts: {0: 1080}  (time,space,null,zero): {(130, 104, 0, 6): 720, (164, 68, 0, 8): 360}
+   y2 = 11  ladder counts: {0: 1620}  (time,space,null,zero): {(168, 68, 0, 4): 720, (126, 108, 0, 6): 360, (130, 104, 0, 6): 180, (176, 60, 0, 4): 360}
+   y2 = 12  ladder counts: {0: 210}  (time,space,null,zero): {(142, 60, 32, 6): 180, (114, 112, 0, 14): 30}
+   y2 = 51/4  ladder counts: {0: 2160}  (time,space,null,zero): {(176, 60, 0, 4): 1080, (168, 68, 0, 4): 720, (172, 64, 0, 4): 360}
+   y2 = 13  ladder counts: {0: 540}  (time,space,null,zero): {(166, 68, 0, 6): 360, (166, 60, 0, 14): 180}
+   y2 = 14  ladder counts: {0: 1440}  (time,space,null,zero): {(122, 112, 0, 6): 480, (134, 100, 0, 6): 480, (146, 88, 0, 6): 480}
+   y2 = 59/4  ladder counts: {0: 2340, 40: 720}  (time,space,null,zero): {(152, 84, 0, 4): 1440, (154, 80, 0, 6): 720, (184, 44, 0, 12): 180, (148, 88, 0, 4): 720}
+   y2 = 16  ladder counts: {0: 180}  (time,space,null,zero): {(132, 100, 0, 8): 120, (128, 100, 0, 12): 60}
+   y2 = 67/4  ladder counts: {0: 360}  (time,space,null,zero): {(120, 112, 0, 8): 360}
+   y2 = 17  ladder counts: {0: 1080}  (time,space,null,zero): {(154, 80, 0, 6): 240, (154, 76, 0, 10): 240, (116, 112, 0, 12): 180, (128, 100, 0, 12): 180, (146, 88, 0, 6): 240}
+   y2 = 18  ladder counts: {0: 630}  (time,space,null,zero): {(98, 132, 0, 10): 180, (86, 144, 0, 10): 60, (110, 124, 0, 6): 240, (122, 108, 0, 10): 120, (98, 124, 0, 18): 30}
+   y2 = 75/4  ladder counts: {0: 2172}  (time,space,null,zero): {(120, 84, 32, 4): 720, (112, 92, 32, 4): 1440, (128, 92, 0, 20): 12}
+   y2 = 19  ladder counts: {0: 900}  (time,space,null,zero): {(142, 92, 0, 6): 360, (150, 84, 0, 6): 180, (140, 92, 0, 8): 120, (128, 104, 0, 8): 240}
+   y2 = 20  ladder counts: {0: 1080}  (time,space,null,zero): {(108, 128, 0, 4): 360, (116, 120, 0, 4): 360, (116, 116, 0, 8): 360}
+   y2 = 83/4  ladder counts: {0: 1620}  (time,space,null,zero): {(106, 128, 0, 6): 960, (110, 124, 0, 6): 480, (96, 132, 0, 12): 120, (116, 112, 0, 12): 60}
+   y2 = 21  ladder counts: {0: 1080}  (time,space,null,zero): {(122, 112, 0, 6): 720, (126, 108, 0, 6): 360}
+   y2 = 22  ladder counts: {0: 270}  (time,space,null,zero): {(80, 148, 0, 12): 180, (114, 112, 0, 14): 90}
+   y2 = 91/4  ladder counts: {0: 480, 40: 240}  (time,space,null,zero): {(76, 156, 0, 8): 240, (84, 148, 0, 8): 240, (88, 144, 0, 8): 240}
+   y2 = 24  ladder counts: {0: 540}  (time,space,null,zero): {(78, 156, 0, 6): 360, (74, 160, 0, 6): 180}
+   y2 = 99/4  ladder counts: {0: 720}  (time,space,null,zero): {(72, 160, 0, 8): 480, (80, 152, 0, 8): 240}
+   y2 = 25  ladder counts: {0: 18}  (time,space,null,zero): {(108, 108, 0, 24): 6, (88, 132, 0, 20): 12}
+   y2 = 26  ladder counts: {0: 180}  (time,space,null,zero): {(60, 168, 0, 12): 60, (60, 164, 0, 16): 60, (76, 152, 0, 12): 60}
+   y2 = 27  ladder counts: {0: 240}  (time,space,null,zero): {(42, 156, 32, 10): 120, (54, 144, 32, 10): 60, (30, 168, 32, 10): 60}
+
+=== 4. the orbit of b under W(E8)
+orbit size 483840  (|W|/|W(A1 A2 A4)| = 696729600/1440 = 483840 )
+classes of elements of order 4 found (charpoly + cycle type on the 240 roots): 14
+
+class 0: cycle type on roots ((1, 14), (2, 23), (4, 45)), eigenvalue multiplicities (1, -1, i, -i) = (4,2,1,1); has a rotation i, -1: True
+   |y|^2 over the orbit of b (value: number of orbit points, share): [('0', 64), ('1', 1248), ('1/2', 96), ('10', 6144), ('101/4', 8064), ('107/4', 6912), ('109/4', 2688), ('11', 8832), ('11/2', 5376), ('11/4', 2688), ('115/4', 1152), ('117/4', 576), ('12', 3712), ('13', 6624), ('13/2', 3456), ('13/4', 6912), ('14', 6144), ('15', 2304), ('15/2', 768), ('16', 6144), ('17', 6624), ('17/2', 6048), ('18', 3712), ('19', 8832), ('19/2', 6624), ('19/4', 8064), ('2', 1728), ('20', 6144), ('21', 3936), ('21/2', 3456), ('21/4', 5120), ('22', 6816), ('23', 6912), ('23/2', 4608), ('24', 3456), ('25', 1632), ('25/2', 4320), ('26', 3744), ('27', 2368), ('27/2', 2112), ('27/4', 6400), ('28', 1728), ('29', 1248), ('29/2', 5760), ('29/4', 12672), ('3', 2368), ('3/2', 576), ('3/4', 576), ('30', 64), ('31/2', 5760), ('33/2', 2112), ('35/2', 4320), ('35/4', 9216), ('37/2', 4608), ('37/4', 16704), ('39/2', 3456), ('4', 3744), ('41/2', 6624), ('43/2', 6048), ('43/4', 17280), ('45/2', 768), ('45/4', 6336), ('47/2', 3456), ('49/2', 5376), ('5', 1632), ('5/2', 1536), ('5/4', 1152), ('51/2', 1728), ('51/4', 5760), ('53/2', 1920), ('53/4', 16128), ('55/2', 1536), ('57/2', 576), ('59/2', 96), ('59/4', 14016), ('6', 3456), ('61/4', 14016), ('67/4', 16128), ('69/4', 5760), ('7', 6912), ('7/2', 1920), ('75/4', 6336), ('77/4', 17280), ('8', 6816), ('83/4', 16704), ('85/4', 9216), ('9', 3936), ('9/2', 1728), ('91/4', 12672), ('93/4', 6400), ('99/4', 5120)]
+   y2 = 0  ladder counts (number of ladder roots: orbit points): [(0, 64)] 
+   y2 = 1/2  ladder counts (number of ladder roots: orbit points): [(0, 96)] 
+   y2 = 3/4  ladder counts (number of ladder roots: orbit points): [(0, 576)] 
+   y2 = 1  ladder counts (number of ladder roots: orbit points): [(0, 1248)] 
+   y2 = 5/4  ladder counts (number of ladder roots: orbit points): [(0, 1152)] 
+   y2 = 3/2  ladder counts (number of ladder roots: orbit points): [(0, 576)] 
+   y2 = 2  ladder counts (number of ladder roots: orbit points): [(0, 1728)] 
+   y2 = 5/2  ladder counts (number of ladder roots: orbit points): [(16, 512), (32, 1024)] 
+   y2 = 11/4  ladder counts (number of ladder roots: orbit points): [(0, 768), (16, 384), (40, 1536)] 
+   y2 = 3  ladder counts (number of ladder roots: orbit points): [(0, 1344), (64, 1024)] 
+   y2 = 13/4  ladder counts (number of ladder roots: orbit points): [(0, 2304), (24, 4608)] 
+   y2 = 7/2  ladder counts (number of ladder roots: orbit points): [(16, 1920)] 
+   y2 = 4  ladder counts (number of ladder roots: orbit points): [(0, 3744)] 
+   y2 = 9/2  ladder counts (number of ladder roots: orbit points): [(0, 576), (64, 1152)] 
+   y2 = 19/4  ladder counts (number of ladder roots: orbit points): [(0, 768), (16, 1920), (24, 3840), (40, 1536)] 
+   y2 = 5  ladder counts (number of ladder roots: orbit points): [(0, 480), (128, 1152)] 
+   y2 = 21/4  ladder counts (number of ladder roots: orbit points): [(0, 2048), (24, 3072)] 
+   y2 = 11/2  ladder counts (number of ladder roots: orbit points): [(0, 768), (64, 4608)] 
+   y2 = 6  ladder counts (number of ladder roots: orbit points): [(0, 3456)] 
+   y2 = 13/2  ladder counts (number of ladder roots: orbit points): [(0, 384), (16, 768), (32, 2304)] 
+   y2 = 27/4  ladder counts (number of ladder roots: orbit points): [(0, 3328), (24, 3072)] 
+   y2 = 7  ladder counts (number of ladder roots: orbit points): [(64, 4608), (96, 2304)] 
+   y2 = 29/4  ladder counts (number of ladder roots: orbit points): [(0, 8832), (24, 3840)] 
+   y2 = 15/2  ladder counts (number of ladder roots: orbit points): [(0, 768)] 
+   y2 = 8  ladder counts (number of ladder roots: orbit points): [(0, 6816)] 
+   y2 = 17/2  ladder counts (number of ladder roots: orbit points): [(0, 3552), (32, 2496)] 
+   y2 = 35/4  ladder counts (number of ladder roots: orbit points): [(0, 6528), (16, 1920), (40, 768)] 
+   y2 = 9  ladder counts (number of ladder roots: orbit points): [(0, 3936)] 
+   y2 = 37/4  ladder counts (number of ladder roots: orbit points): [(0, 9408), (24, 7296)] 
+   y2 = 19/2  ladder counts (number of ladder roots: orbit points): [(0, 3168), (64, 3456)] 
+   y2 = 10  ladder counts (number of ladder roots: orbit points): [(0, 6144)] 
+   y2 = 21/2  ladder counts (number of ladder roots: orbit points): [(0, 2688), (32, 768)] 
+   y2 = 43/4  ladder counts (number of ladder roots: orbit points): [(0, 10880), (24, 6400)] 
+   y2 = 11  ladder counts (number of ladder roots: orbit points): [(0, 5760), (32, 3072)] 
+   y2 = 45/4  ladder counts (number of ladder roots: orbit points): [(0, 6336)] 
+   y2 = 23/2  ladder counts (number of ladder roots: orbit points): [(0, 3072), (16, 1536)] 
+   y2 = 12  ladder counts (number of ladder roots: orbit points): [(0, 3712)] 
+   y2 = 25/2  ladder counts (number of ladder roots: orbit points): [(0, 2016), (32, 2304)] 
+   y2 = 51/4  ladder counts (number of ladder roots: orbit points): [(0, 4224), (24, 1536)] 
+   y2 = 13  ladder counts (number of ladder roots: orbit points): [(0, 3168), (64, 2304), (96, 1152)] 
+   y2 = 53/4  ladder counts (number of ladder roots: orbit points): [(0, 13056), (24, 3072)] 
+   y2 = 27/2  ladder counts (number of ladder roots: orbit points): [(0, 2112)] 
+   y2 = 14  ladder counts (number of ladder roots: orbit points): [(0, 6144)] 
+   y2 = 29/2  ladder counts (number of ladder roots: orbit points): [(0, 5760)] 
+   y2 = 59/4  ladder counts (number of ladder roots: orbit points): [(0, 12480), (16, 768), (40, 768)] 
+   y2 = 15  ladder counts (number of ladder roots: orbit points): [(0, 1536), (32, 768)] 
+   y2 = 61/4  ladder counts (number of ladder roots: orbit points): [(0, 10304), (24, 3712)] 
+   y2 = 31/2  ladder counts (number of ladder roots: orbit points): [(0, 5760)] 
+   y2 = 16  ladder counts (number of ladder roots: orbit points): [(0, 6144)] 
+   y2 = 33/2  ladder counts (number of ladder roots: orbit points): [(0, 2112)] 
+   y2 = 67/4  ladder counts (number of ladder roots: orbit points): [(0, 11520), (24, 4608)] 
+   y2 = 17  ladder counts (number of ladder roots: orbit points): [(0, 6624)] 
+   y2 = 69/4  ladder counts (number of ladder roots: orbit points): [(0, 4608), (24, 1152)] 
+   y2 = 35/2  ladder counts (number of ladder roots: orbit points): [(0, 3168), (64, 1152)] 
+   y2 = 18  ladder counts (number of ladder roots: orbit points): [(0, 3712)] 
+   y2 = 37/2  ladder counts (number of ladder roots: orbit points): [(0, 3840), (32, 768)] 
+   y2 = 75/4  ladder counts (number of ladder roots: orbit points): [(0, 6336)] 
+   y2 = 19  ladder counts (number of ladder roots: orbit points): [(0, 8064), (32, 768)] 
+   y2 = 77/4  ladder counts (number of ladder roots: orbit points): [(0, 15744), (24, 1536)] 
+   y2 = 39/2  ladder counts (number of ladder roots: orbit points): [(0, 3456)] 
+   y2 = 20  ladder counts (number of ladder roots: orbit points): [(0, 6144)] 
+   y2 = 41/2  ladder counts (number of ladder roots: orbit points): [(0, 6624)] 
+   y2 = 83/4  ladder counts (number of ladder roots: orbit points): [(0, 14400), (24, 2304)] 
+   y2 = 21  ladder counts (number of ladder roots: orbit points): [(0, 3840), (32, 96)] 
+   y2 = 85/4  ladder counts (number of ladder roots: orbit points): [(0, 8448), (24, 768)] 
+   y2 = 43/2  ladder counts (number of ladder roots: orbit points): [(0, 6048)] 
+   y2 = 22  ladder counts (number of ladder roots: orbit points): [(0, 6816)] 
+   y2 = 45/2  ladder counts (number of ladder roots: orbit points): [(0, 768)] 
+   y2 = 91/4  ladder counts (number of ladder roots: orbit points): [(0, 9728), (16, 128), (24, 2304), (40, 512)] 
+   y2 = 23  ladder counts (number of ladder roots: orbit points): [(0, 4608), (64, 2304)] 
+   y2 = 93/4  ladder counts (number of ladder roots: orbit points): [(0, 5504), (24, 896)] 
+   y2 = 47/2  ladder counts (number of ladder roots: orbit points): [(0, 3456)] 
+   y2 = 24  ladder counts (number of ladder roots: orbit points): [(0, 3456)] 
+   y2 = 49/2  ladder counts (number of ladder roots: orbit points): [(0, 4608), (32, 768)] 
+   y2 = 99/4  ladder counts (number of ladder roots: orbit points): [(0, 4352), (24, 768)] 
+   y2 = 25  ladder counts (number of ladder roots: orbit points): [(0, 1632)] 
+   y2 = 101/4  ladder counts (number of ladder roots: orbit points): [(0, 8064)] 
+   y2 = 51/2  ladder counts (number of ladder roots: orbit points): [(0, 1728)] 
+   y2 = 26  ladder counts (number of ladder roots: orbit points): [(0, 3744)] 
+   y2 = 53/2  ladder counts (number of ladder roots: orbit points): [(0, 1920)] 
+   y2 = 107/4  ladder counts (number of ladder roots: orbit points): [(0, 6144), (24, 768)] 
+   y2 = 27  ladder counts (number of ladder roots: orbit points): [(0, 2368)] 
+   y2 = 109/4  ladder counts (number of ladder roots: orbit points): [(0, 1920), (24, 768)] 
+   y2 = 55/2  ladder counts (number of ladder roots: orbit points): [(0, 1152), (16, 384)] 
+   y2 = 28  ladder counts (number of ladder roots: orbit points): [(0, 1728)] 
+   y2 = 57/2  ladder counts (number of ladder roots: orbit points): [(0, 576)] 
+   y2 = 115/4  ladder counts (number of ladder roots: orbit points): [(0, 1152)] 
+   y2 = 29  ladder counts (number of ladder roots: orbit points): [(0, 1056), (32, 192)] 
+   y2 = 117/4  ladder counts (number of ladder roots: orbit points): [(0, 576)] 
+   y2 = 59/2  ladder counts (number of ladder roots: orbit points): [(0, 96)] 
+   y2 = 30  ladder counts (number of ladder roots: orbit points): [(0, 64)] 
+      row y2 = 5 fixes b False ladder 128 time 178 space 60 null 0 zero 2 : orbit points 384
+      row y2 = 5 fixes b False ladder 128 time 182 space 52 null 0 zero 6 : orbit points 384
+      row y2 = 5 fixes b False ladder 128 time 182 space 56 null 0 zero 2 : orbit points 384
+
+class 1: cycle type on roots ((1, 6), (2, 9), (4, 54)), eigenvalue multiplicities (1, -1, i, -i) = (3,1,2,2); has a rotation i, -1: True
+   |y|^2 over the orbit of b (value: number of orbit points, share): [('10', 4608), ('11', 17664), ('11/2', 4608), ('12', 7296), ('13', 9600), ('14', 3072), ('15', 12288), ('15/2', 6144), ('17', 28032), ('17/2', 1152), ('18', 7488), ('19', 11520), ('19/2', 21120), ('2', 1152), ('20', 10752), ('21', 18816), ('22', 3072), ('23', 36864), ('23/2', 6144), ('24', 6912), ('25', 13056), ('25/2', 5376), ('26', 6912), ('27', 21504), ('27/2', 14592), ('28', 4608), ('29', 9984), ('3', 1536), ('30', 1152), ('31/2', 24576), ('33/2', 3840), ('35/2', 8832), ('39/2', 21504), ('4', 1536), ('41/2', 5760), ('43/2', 30336), ('47/2', 9216), ('49/2', 10752), ('5', 3072), ('51/2', 24576), ('55/2', 15360), ('57/2', 4608), ('59/2', 3456), ('6', 768), ('7', 6144), ('7/2', 3072), ('8', 5184), ('9', 3456), ('9/2', 768)]
+   y2 = 2  ladder counts (number of ladder roots: orbit points): [(0, 1152)] 
+   y2 = 3  ladder counts (number of ladder roots: orbit points): [(64, 1536)] 
+   y2 = 7/2  ladder counts (number of ladder roots: orbit points): [(48, 3072)] 
+   y2 = 4  ladder counts (number of ladder roots: orbit points): [(0, 1536)] 
+   y2 = 9/2  ladder counts (number of ladder roots: orbit points): [(64, 768)] 
+   y2 = 5  ladder counts (number of ladder roots: orbit points): [(64, 2304), (128, 768)] 
+   y2 = 11/2  ladder counts (number of ladder roots: orbit points): [(32, 3072), (64, 1536)] 
+   y2 = 6  ladder counts (number of ladder roots: orbit points): [(0, 768)] 
+   y2 = 7  ladder counts (number of ladder roots: orbit points): [(32, 1536), (48, 3072), (64, 1536)] 
+   y2 = 15/2  ladder counts (number of ladder roots: orbit points): [(32, 6144)] 
+   y2 = 8  ladder counts (number of ladder roots: orbit points): [(0, 5184)] 
+   y2 = 17/2  ladder counts (number of ladder roots: orbit points): [(0, 1152)] 
+   y2 = 9  ladder counts (number of ladder roots: orbit points): [(0, 384), (32, 3072)] 
+   y2 = 19/2  ladder counts (number of ladder roots: orbit points): [(0, 384), (16, 9216), (32, 9216), (64, 2304)] 
+   y2 = 10  ladder counts (number of ladder roots: orbit points): [(0, 4608)] 
+   y2 = 11  ladder counts (number of ladder roots: orbit points): [(32, 16896), (64, 768)] 
+   y2 = 23/2  ladder counts (number of ladder roots: orbit points): [(16, 4608), (48, 1536)] 
+   y2 = 12  ladder counts (number of ladder roots: orbit points): [(0, 7296)] 
+   y2 = 25/2  ladder counts (number of ladder roots: orbit points): [(0, 2304), (32, 3072)] 
+   y2 = 13  ladder counts (number of ladder roots: orbit points): [(0, 2688), (16, 3072), (32, 3072), (64, 768)] 
+   y2 = 27/2  ladder counts (number of ladder roots: orbit points): [(0, 5376), (16, 6144), (32, 3072)] 
+   y2 = 14  ladder counts (number of ladder roots: orbit points): [(0, 3072)] 
+   y2 = 15  ladder counts (number of ladder roots: orbit points): [(0, 3072), (16, 6144), (32, 1536), (64, 1536)] 
+   y2 = 31/2  ladder counts (number of ladder roots: orbit points): [(0, 4608), (16, 6144), (32, 13824)] 
+   y2 = 33/2  ladder counts (number of ladder roots: orbit points): [(0, 3840)] 
+   y2 = 17  ladder counts (number of ladder roots: orbit points): [(0, 2688), (16, 15360), (32, 9216), (64, 768)] 
+   y2 = 35/2  ladder counts (number of ladder roots: orbit points): [(0, 5376), (16, 768), (32, 1920), (64, 768)] 
+   y2 = 18  ladder counts (number of ladder roots: orbit points): [(0, 7488)] 
+   y2 = 19  ladder counts (number of ladder roots: orbit points): [(0, 2304), (16, 6144), (32, 3072)] 
+   y2 = 39/2  ladder counts (number of ladder roots: orbit points): [(0, 12288), (16, 6144), (32, 3072)] 
+   y2 = 20  ladder counts (number of ladder roots: orbit points): [(0, 10752)] 
+   y2 = 41/2  ladder counts (number of ladder roots: orbit points): [(0, 2688), (16, 3072)] 
+   y2 = 21  ladder counts (number of ladder roots: orbit points): [(0, 8832), (16, 4608), (32, 5376)] 
+   y2 = 43/2  ladder counts (number of ladder roots: orbit points): [(0, 8832), (16, 18432), (32, 3072)] 
+   y2 = 22  ladder counts (number of ladder roots: orbit points): [(0, 3072)] 
+   y2 = 23  ladder counts (number of ladder roots: orbit points): [(0, 10752), (16, 15360), (32, 9216), (64, 1536)] 
+   y2 = 47/2  ladder counts (number of ladder roots: orbit points): [(0, 6144), (16, 3072)] 
+   y2 = 24  ladder counts (number of ladder roots: orbit points): [(0, 6912)] 
+   y2 = 49/2  ladder counts (number of ladder roots: orbit points): [(0, 10752)] 
+   y2 = 25  ladder counts (number of ladder roots: orbit points): [(0, 3840), (16, 6144), (32, 3072)] 
+   y2 = 51/2  ladder counts (number of ladder roots: orbit points): [(0, 10752), (16, 13824)] 
+   y2 = 26  ladder counts (number of ladder roots: orbit points): [(0, 6912)] 
+   y2 = 27  ladder counts (number of ladder roots: orbit points): [(0, 10752), (16, 9216), (32, 1536)] 
+   y2 = 55/2  ladder counts (number of ladder roots: orbit points): [(0, 7680), (16, 6144), (32, 1536)] 
+   y2 = 28  ladder counts (number of ladder roots: orbit points): [(0, 4608)] 
+   y2 = 57/2  ladder counts (number of ladder roots: orbit points): [(0, 1536), (16, 3072)] 
+   y2 = 29  ladder counts (number of ladder roots: orbit points): [(0, 4608), (16, 4608), (32, 768)] 
+   y2 = 59/2  ladder counts (number of ladder roots: orbit points): [(0, 768), (16, 2304), (32, 384)] 
+   y2 = 30  ladder counts (number of ladder roots: orbit points): [(0, 1152)] 
+      row y2 = 5 fixes b False ladder 128 time 182 space 52 null 0 zero 6 : orbit points 768
+
+class 2: cycle type on roots ((1, 40), (2, 10), (4, 45)), eigenvalue multiplicities (1, -1, i, -i) = (5,1,1,1); has a rotation i, -1: True
+   |y|^2 over the orbit of b (value: number of orbit points, share): [('0', 320), ('1', 6720), ('10', 11520), ('11', 17280), ('11/4', 30720), ('12', 2240), ('13', 5760), ('14', 15360), ('16', 1920), ('17', 11520), ('18', 6720), ('19', 9600), ('19/4', 23040), ('2', 11520), ('20', 11520), ('21', 11520), ('22', 2880), ('24', 5760), ('25', 192), ('26', 1920), ('27', 2560), ('27/4', 26880), ('3', 6400), ('3/4', 4480), ('35/4', 46080), ('4', 8640), ('43/4', 11520), ('5', 23040), ('51/4', 23040), ('59/4', 32640), ('6', 17280), ('67/4', 3840), ('75/4', 23168), ('8', 14400), ('83/4', 17280), ('9', 19200), ('91/4', 7680), ('99/4', 7680)]
+   y2 = 0  ladder counts (number of ladder roots: orbit points): [(0, 320)] 
+   y2 = 3/4  ladder counts (number of ladder roots: orbit points): [(0, 4480)] 
+   y2 = 1  ladder counts (number of ladder roots: orbit points): [(0, 6720)] 
+   y2 = 2  ladder counts (number of ladder roots: orbit points): [(0, 11520)] 
+   y2 = 11/4  ladder counts (number of ladder roots: orbit points): [(0, 10240), (40, 20480)] 
+   y2 = 3  ladder counts (number of ladder roots: orbit points): [(0, 6400)] 
+   y2 = 4  ladder counts (number of ladder roots: orbit points): [(0, 8640)] 
+   y2 = 19/4  ladder counts (number of ladder roots: orbit points): [(0, 7680), (40, 15360)] 
+   y2 = 5  ladder counts (number of ladder roots: orbit points): [(128, 23040)] 
+   y2 = 6  ladder counts (number of ladder roots: orbit points): [(0, 17280)] 
+   y2 = 27/4  ladder counts (number of ladder roots: orbit points): [(0, 26880)] 
+   y2 = 8  ladder counts (number of ladder roots: orbit points): [(0, 14400)] 
+   y2 = 35/4  ladder counts (number of ladder roots: orbit points): [(0, 30720), (40, 15360)] 
+   y2 = 9  ladder counts (number of ladder roots: orbit points): [(0, 19200)] 
+   y2 = 10  ladder counts (number of ladder roots: orbit points): [(0, 11520)] 
+   y2 = 43/4  ladder counts (number of ladder roots: orbit points): [(0, 11520)] 
+   y2 = 11  ladder counts (number of ladder roots: orbit points): [(0, 17280)] 
+   y2 = 12  ladder counts (number of ladder roots: orbit points): [(0, 2240)] 
+   y2 = 51/4  ladder counts (number of ladder roots: orbit points): [(0, 23040)] 
+   y2 = 13  ladder counts (number of ladder roots: orbit points): [(0, 5760)] 
+   y2 = 14  ladder counts (number of ladder roots: orbit points): [(0, 15360)] 
+   y2 = 59/4  ladder counts (number of ladder roots: orbit points): [(0, 24960), (40, 7680)] 
+   y2 = 16  ladder counts (number of ladder roots: orbit points): [(0, 1920)] 
+   y2 = 67/4  ladder counts (number of ladder roots: orbit points): [(0, 3840)] 
+   y2 = 17  ladder counts (number of ladder roots: orbit points): [(0, 11520)] 
+   y2 = 18  ladder counts (number of ladder roots: orbit points): [(0, 6720)] 
+   y2 = 75/4  ladder counts (number of ladder roots: orbit points): [(0, 23168)] 
+   y2 = 19  ladder counts (number of ladder roots: orbit points): [(0, 9600)] 
+   y2 = 20  ladder counts (number of ladder roots: orbit points): [(0, 11520)] 
+   y2 = 83/4  ladder counts (number of ladder roots: orbit points): [(0, 17280)] 
+   y2 = 21  ladder counts (number of ladder roots: orbit points): [(0, 11520)] 
+   y2 = 22  ladder counts (number of ladder roots: orbit points): [(0, 2880)] 
+   y2 = 91/4  ladder counts (number of ladder roots: orbit points): [(0, 5120), (40, 2560)] 
+   y2 = 24  ladder counts (number of ladder roots: orbit points): [(0, 5760)] 
+   y2 = 99/4  ladder counts (number of ladder roots: orbit points): [(0, 7680)] 
+   y2 = 25  ladder counts (number of ladder roots: orbit points): [(0, 192)] 
+   y2 = 26  ladder counts (number of ladder roots: orbit points): [(0, 1920)] 
+   y2 = 27  ladder counts (number of ladder roots: orbit points): [(0, 2560)] 
+      row y2 = 5 fixes b False ladder 128 time 178 space 60 null 0 zero 2 : orbit points 7680
+      row y2 = 5 fixes b False ladder 128 time 182 space 52 null 0 zero 6 : orbit points 7680
+      row y2 = 5 fixes b False ladder 128 time 182 space 56 null 0 zero 2 : orbit points 7680
+
+class 3: cycle type on roots ((1, 24), (4, 54)), eigenvalue multiplicities (1, -1, i, -i) = (4,0,2,2); has a rotation i, -1: False
+   |y|^2 over the orbit of b (value: number of orbit points, share): [('10', 13824), ('11', 27648), ('12', 11520), ('13', 23040), ('15', 55296), ('17', 23040), ('18', 11520), ('19', 27648), ('2', 4608), ('20', 13824), ('21', 56832), ('22', 6912), ('23', 18432), ('24', 9216), ('25', 27648), ('26', 2304), ('27', 12288), ('28', 4608), ('3', 12288), ('4', 2304), ('5', 27648), ('6', 9216), ('7', 18432), ('8', 6912), ('9', 56832)]
+   y2 = 2  ladder counts (number of ladder roots: orbit points): [(0, 4608)] 
+   y2 = 3  ladder counts (number of ladder roots: orbit points): [(64, 12288)] 
+   y2 = 4  ladder counts (number of ladder roots: orbit points): [(0, 2304)] 
+   y2 = 5  ladder counts (number of ladder roots: orbit points): [(64, 18432), (128, 9216)] 
+   y2 = 6  ladder counts (number of ladder roots: orbit points): [(0, 9216)] 
+   y2 = 7  ladder counts (number of ladder roots: orbit points): [(32, 18432)] 
+   y2 = 8  ladder counts (number of ladder roots: orbit points): [(0, 6912)] 
+   y2 = 9  ladder counts (number of ladder roots: orbit points): [(0, 1536), (32, 36864), (64, 18432)] 
+   y2 = 10  ladder counts (number of ladder roots: orbit points): [(0, 13824)] 
+   y2 = 11  ladder counts (number of ladder roots: orbit points): [(32, 18432), (64, 9216)] 
+   y2 = 12  ladder counts (number of ladder roots: orbit points): [(0, 11520)] 
+   y2 = 13  ladder counts (number of ladder roots: orbit points): [(0, 23040)] 
+   y2 = 15  ladder counts (number of ladder roots: orbit points): [(0, 18432), (32, 18432), (64, 18432)] 
+   y2 = 17  ladder counts (number of ladder roots: orbit points): [(0, 9216), (32, 9216), (64, 4608)] 
+   y2 = 18  ladder counts (number of ladder roots: orbit points): [(0, 11520)] 
+   y2 = 19  ladder counts (number of ladder roots: orbit points): [(0, 27648)] 
+   y2 = 20  ladder counts (number of ladder roots: orbit points): [(0, 13824)] 
+   y2 = 21  ladder counts (number of ladder roots: orbit points): [(0, 19968), (32, 36864)] 
+   y2 = 22  ladder counts (number of ladder roots: orbit points): [(0, 6912)] 
+   y2 = 23  ladder counts (number of ladder roots: orbit points): [(0, 6144), (32, 12288)] 
+   y2 = 24  ladder counts (number of ladder roots: orbit points): [(0, 9216)] 
+   y2 = 25  ladder counts (number of ladder roots: orbit points): [(0, 9216), (32, 18432)] 
+   y2 = 26  ladder counts (number of ladder roots: orbit points): [(0, 2304)] 
+   y2 = 27  ladder counts (number of ladder roots: orbit points): [(0, 12288)] 
+   y2 = 28  ladder counts (number of ladder roots: orbit points): [(0, 4608)] 
+      row y2 = 5 fixes b False ladder 128 time 182 space 52 null 0 zero 6 : orbit points 9216
+
+class 4: cycle type on roots ((1, 12), (2, 24), (4, 45)), eigenvalue multiplicities (1, -1, i, -i) = (3,3,1,1); has a rotation i, -1: True
+   |y|^2 over the orbit of b (value: number of orbit points, share): [('10', 11520), ('101/4', 23040), ('109/4', 30720), ('11', 9600), ('117/4', 4480), ('12', 6720), ('13', 11520), ('14', 1920), ('16', 15360), ('17', 5760), ('18', 2240), ('19', 17280), ('20', 11520), ('21', 19200), ('21/4', 7680), ('22', 14400), ('24', 17280), ('25', 23040), ('26', 8640), ('27', 6400), ('28', 11520), ('29', 6720), ('29/4', 7680), ('3', 2560), ('30', 320), ('37/4', 17280), ('4', 1920), ('45/4', 23168), ('5', 192), ('53/4', 3840), ('6', 5760), ('61/4', 32640), ('69/4', 23040), ('77/4', 11520), ('8', 2880), ('85/4', 46080), ('9', 11520), ('93/4', 26880)]
+   y2 = 3  ladder counts (number of ladder roots: orbit points): [(0, 1024), (64, 1536)] 
+   y2 = 4  ladder counts (number of ladder roots: orbit points): [(0, 1920)] 
+   y2 = 5  ladder counts (number of ladder roots: orbit points): [(0, 192)] 
+   y2 = 21/4  ladder counts (number of ladder roots: orbit points): [(0, 3072), (24, 4608)] 
+   y2 = 6  ladder counts (number of ladder roots: orbit points): [(0, 5760)] 
+   y2 = 29/4  ladder counts (number of ladder roots: orbit points): [(0, 3072), (24, 4608)] 
+   y2 = 8  ladder counts (number of ladder roots: orbit points): [(0, 2880)] 
+   y2 = 9  ladder counts (number of ladder roots: orbit points): [(0, 6912), (64, 4608)] 
+   y2 = 37/4  ladder counts (number of ladder roots: orbit points): [(0, 11904), (24, 5376)] 
+   y2 = 10  ladder counts (number of ladder roots: orbit points): [(0, 11520)] 
+   y2 = 11  ladder counts (number of ladder roots: orbit points): [(0, 4992), (32, 2304), (64, 2304)] 
+   y2 = 45/4  ladder counts (number of ladder roots: orbit points): [(0, 13952), (24, 9216)] 
+   y2 = 12  ladder counts (number of ladder roots: orbit points): [(0, 6720)] 
+   y2 = 13  ladder counts (number of ladder roots: orbit points): [(0, 6144), (64, 4608), (96, 768)] 
+   y2 = 53/4  ladder counts (number of ladder roots: orbit points): [(0, 3840)] 
+   y2 = 14  ladder counts (number of ladder roots: orbit points): [(0, 1920)] 
+   y2 = 61/4  ladder counts (number of ladder roots: orbit points): [(0, 25728), (24, 6912)] 
+   y2 = 16  ladder counts (number of ladder roots: orbit points): [(0, 15360)] 
+   y2 = 17  ladder counts (number of ladder roots: orbit points): [(0, 3456), (64, 2304)] 
+   y2 = 69/4  ladder counts (number of ladder roots: orbit points): [(0, 16128), (24, 6912)] 
+   y2 = 18  ladder counts (number of ladder roots: orbit points): [(0, 2240)] 
+   y2 = 19  ladder counts (number of ladder roots: orbit points): [(0, 12672), (32, 4608)] 
+   y2 = 77/4  ladder counts (number of ladder roots: orbit points): [(0, 11520)] 
+   y2 = 20  ladder counts (number of ladder roots: orbit points): [(0, 11520)] 
+   y2 = 21  ladder counts (number of ladder roots: orbit points): [(0, 16320), (32, 576), (64, 2304)] 
+   y2 = 85/4  ladder counts (number of ladder roots: orbit points): [(0, 36864), (24, 9216)] 
+   y2 = 22  ladder counts (number of ladder roots: orbit points): [(0, 14400)] 
+   y2 = 93/4  ladder counts (number of ladder roots: orbit points): [(0, 21504), (24, 5376)] 
+   y2 = 24  ladder counts (number of ladder roots: orbit points): [(0, 17280)] 
+   y2 = 25  ladder counts (number of ladder roots: orbit points): [(0, 18432), (32, 4608)] 
+   y2 = 101/4  ladder counts (number of ladder roots: orbit points): [(0, 18432), (24, 4608)] 
+   y2 = 26  ladder counts (number of ladder roots: orbit points): [(0, 8640)] 
+   y2 = 27  ladder counts (number of ladder roots: orbit points): [(0, 6400)] 
+   y2 = 109/4  ladder counts (number of ladder roots: orbit points): [(0, 26112), (24, 4608)] 
+   y2 = 28  ladder counts (number of ladder roots: orbit points): [(0, 11520)] 
+   y2 = 29  ladder counts (number of ladder roots: orbit points): [(0, 5568), (32, 1152)] 
+   y2 = 117/4  ladder counts (number of ladder roots: orbit points): [(0, 4480)] 
+   y2 = 30  ladder counts (number of ladder roots: orbit points): [(0, 320)] 
+
+class 5: cycle type on roots ((1, 4), (2, 28), (4, 45)), eigenvalue multiplicities (1, -1, i, -i) = (3,3,1,1); has a rotation i, -1: True
+   |y|^2 over the orbit of b (value: number of orbit points, share): [('0', 16), ('1', 176), ('1/2', 32), ('10', 3648), ('101/4', 10112), ('103/4', 7808), ('107/4', 4480), ('109/4', 14720), ('11', 2912), ('11/2', 1408), ('11/4', 128), ('111/4', 4064), ('115/4', 6144), ('117/4', 3648), ('119/4', 864), ('12', 3184), ('13', 6400), ('13/2', 1920), ('13/4', 1024), ('14', 1120), ('15/2', 4480), ('15/4', 1536), ('16', 7648), ('17', 3424), ('17/2', 3296), ('18', 1936), ('19', 7136), ('19/2', 1056), ('19/4', 1536), ('20', 4800), ('21', 8256), ('21/2', 3072), ('21/4', 3328), ('22', 5552), ('23/2', 7808), ('23/4', 896), ('24', 6432), ('25', 9168), ('25/2', 2336), ('26', 3376), ('27', 3520), ('27/2', 5376), ('27/4', 832), ('28', 4800), ('29', 2672), ('29/2', 6528), ('29/4', 2944), ('3', 768), ('3/2', 192), ('3/4', 96), ('30', 656), ('31/2', 1664), ('31/4', 5248), ('33/2', 7552), ('35/2', 8352), ('35/4', 1280), ('37/2', 4224), ('37/4', 8128), ('39/2', 6144), ('39/4', 5344), ('4', 1552), ('41/2', 8224), ('43/2', 5472), ('43/4', 3520), ('45/2', 6528), ('45/4', 9408), ('47/2', 13696), ('47/4', 2432), ('49/2', 2432), ('5', 720), ('5/2', 768), ('5/4', 128), ('51/2', 4480), ('51/4', 5376), ('53/2', 9216), ('53/4', 3072), ('55/2', 5120), ('55/4', 7552), ('57/2', 4416), ('59/2', 2336), ('59/4', 3808), ('6', 1632), ('61/4', 18240), ('63/4', 3456), ('67/4', 5568), ('69/4', 13056), ('7/2', 512), ('7/4', 384), ('71/4', 4288), ('75/4', 7968), ('77/4', 6784), ('79/4', 12032), ('8', 1136), ('83/4', 2784), ('85/4', 21248), ('87/4', 4224), ('9', 4128), ('9/2', 384), ('91/4', 12416), ('93/4', 13184), ('95/4', 4384), ('99/4', 8576)]
+   y2 = 0  ladder counts (number of ladder roots: orbit points): [(0, 16)] 
+   y2 = 1/2  ladder counts (number of ladder roots: orbit points): [(0, 32)] 
+   y2 = 3/4  ladder counts (number of ladder roots: orbit points): [(0, 96)] 
+   y2 = 1  ladder counts (number of ladder roots: orbit points): [(0, 176)] 
+   y2 = 5/4  ladder counts (number of ladder roots: orbit points): [(0, 128)] 
+   y2 = 3/2  ladder counts (number of ladder roots: orbit points): [(0, 192)] 
+   y2 = 7/4  ladder counts (number of ladder roots: orbit points): [(0, 384)] 
+   y2 = 5/2  ladder counts (number of ladder roots: orbit points): [(16, 256), (32, 512)] 
+   y2 = 11/4  ladder counts (number of ladder roots: orbit points): [(16, 128)] 
+   y2 = 3  ladder counts (number of ladder roots: orbit points): [(0, 384), (64, 384)] 
+   y2 = 13/4  ladder counts (number of ladder roots: orbit points): [(0, 256), (16, 256), (24, 512)] 
+   y2 = 7/2  ladder counts (number of ladder roots: orbit points): [(0, 128), (16, 128), (32, 256)] 
+   y2 = 15/4  ladder counts (number of ladder roots: orbit points): [(0, 512), (8, 1024)] 
+   y2 = 4  ladder counts (number of ladder roots: orbit points): [(0, 912), (32, 640)] 
+   y2 = 9/2  ladder counts (number of ladder roots: orbit points): [(16, 128), (32, 256)] 
+   y2 = 19/4  ladder counts (number of ladder roots: orbit points): [(0, 128), (16, 384), (24, 768), (40, 256)] 
+   y2 = 5  ladder counts (number of ladder roots: orbit points): [(0, 368), (64, 352)] 
+   y2 = 21/4  ladder counts (number of ladder roots: orbit points): [(0, 512), (8, 1536), (16, 768), (24, 512)] 
+   y2 = 11/2  ladder counts (number of ladder roots: orbit points): [(0, 384), (16, 256), (64, 768)] 
+   y2 = 23/4  ladder counts (number of ladder roots: orbit points): [(0, 384), (8, 512)] 
+   y2 = 6  ladder counts (number of ladder roots: orbit points): [(0, 1632)] 
+   y2 = 13/2  ladder counts (number of ladder roots: orbit points): [(0, 384), (16, 256), (32, 768), (48, 512)] 
+   y2 = 27/4  ladder counts (number of ladder roots: orbit points): [(0, 64), (8, 512), (32, 256)] 
+   y2 = 29/4  ladder counts (number of ladder roots: orbit points): [(0, 1408), (8, 1024), (24, 512)] 
+   y2 = 15/2  ladder counts (number of ladder roots: orbit points): [(0, 384), (32, 2816), (48, 1280)] 
+   y2 = 31/4  ladder counts (number of ladder roots: orbit points): [(0, 2944), (8, 2304)] 
+   y2 = 8  ladder counts (number of ladder roots: orbit points): [(0, 880), (16, 256)] 
+   y2 = 17/2  ladder counts (number of ladder roots: orbit points): [(0, 736), (16, 640), (24, 1792), (32, 128)] 
+   y2 = 35/4  ladder counts (number of ladder roots: orbit points): [(0, 640), (8, 512), (16, 128)] 
+   y2 = 9  ladder counts (number of ladder roots: orbit points): [(0, 1312), (32, 1280), (48, 512), (56, 512), (80, 512)] 
+   y2 = 37/4  ladder counts (number of ladder roots: orbit points): [(0, 4032), (8, 1280), (16, 1664), (24, 1152)] 
+   y2 = 19/2  ladder counts (number of ladder roots: orbit points): [(0, 672), (64, 384)] 
+   y2 = 39/4  ladder counts (number of ladder roots: orbit points): [(0, 2912), (8, 2432)] 
+   y2 = 10  ladder counts (number of ladder roots: orbit points): [(0, 3648)] 
+   y2 = 21/2  ladder counts (number of ladder roots: orbit points): [(0, 1280), (16, 512), (24, 512), (32, 768)] 
+   y2 = 43/4  ladder counts (number of ladder roots: orbit points): [(0, 1984), (16, 256), (24, 768), (32, 512)] 
+   y2 = 11  ladder counts (number of ladder roots: orbit points): [(0, 1760), (32, 640), (48, 512)] 
+   y2 = 45/4  ladder counts (number of ladder roots: orbit points): [(0, 5568), (8, 3840)] 
+   y2 = 23/2  ladder counts (number of ladder roots: orbit points): [(0, 1664), (16, 2304), (32, 2560), (48, 1280)] 
+   y2 = 47/4  ladder counts (number of ladder roots: orbit points): [(0, 2176), (8, 256)] 
+   y2 = 12  ladder counts (number of ladder roots: orbit points): [(0, 2800), (32, 384)] 
+   y2 = 25/2  ladder counts (number of ladder roots: orbit points): [(0, 1312), (8, 512), (24, 512)] 
+   y2 = 51/4  ladder counts (number of ladder roots: orbit points): [(0, 3072), (8, 1536), (16, 256), (24, 512)] 
+   y2 = 13  ladder counts (number of ladder roots: orbit points): [(0, 3584), (32, 2048), (64, 512), (96, 256)] 
+   y2 = 53/4  ladder counts (number of ladder roots: orbit points): [(0, 2176), (8, 512), (16, 384)] 
+   y2 = 27/2  ladder counts (number of ladder roots: orbit points): [(0, 2688), (16, 384), (32, 1536), (48, 768)] 
+   y2 = 55/4  ladder counts (number of ladder roots: orbit points): [(0, 5248), (8, 2304)] 
+   y2 = 14  ladder counts (number of ladder roots: orbit points): [(0, 1120)] 
+   y2 = 29/2  ladder counts (number of ladder roots: orbit points): [(0, 3456), (16, 1536), (24, 1536)] 
+   y2 = 59/4  ladder counts (number of ladder roots: orbit points): [(0, 2400), (8, 1024), (16, 256), (40, 128)] 
+   y2 = 61/4  ladder counts (number of ladder roots: orbit points): [(0, 13120), (8, 3328), (16, 640), (24, 1152)] 
+   y2 = 31/2  ladder counts (number of ladder roots: orbit points): [(0, 896), (16, 768)] 
+   y2 = 63/4  ladder counts (number of ladder roots: orbit points): [(0, 2944), (8, 512)] 
+   y2 = 16  ladder counts (number of ladder roots: orbit points): [(0, 5600), (16, 2048)] 
+   y2 = 33/2  ladder counts (number of ladder roots: orbit points): [(0, 4736), (8, 1280), (16, 1024), (24, 512)] 
+   y2 = 67/4  ladder counts (number of ladder roots: orbit points): [(0, 4544), (16, 512), (24, 512)] 
+   y2 = 17  ladder counts (number of ladder roots: orbit points): [(0, 2272), (32, 896), (40, 256)] 
+   y2 = 69/4  ladder counts (number of ladder roots: orbit points): [(0, 8064), (8, 4096), (16, 512), (24, 384)] 
+   y2 = 35/2  ladder counts (number of ladder roots: orbit points): [(0, 6048), (32, 1280), (48, 640), (64, 384)] 
+   y2 = 71/4  ladder counts (number of ladder roots: orbit points): [(0, 3136), (8, 1152)] 
+   y2 = 18  ladder counts (number of ladder roots: orbit points): [(0, 1936)] 
+   y2 = 37/2  ladder counts (number of ladder roots: orbit points): [(0, 2944), (8, 512), (24, 512), (32, 256)] 
+   y2 = 75/4  ladder counts (number of ladder roots: orbit points): [(0, 5664), (8, 2304)] 
+   y2 = 19  ladder counts (number of ladder roots: orbit points): [(0, 5088), (24, 1792), (32, 256)] 
+   y2 = 77/4  ladder counts (number of ladder roots: orbit points): [(0, 6144), (8, 512), (16, 128)] 
+   y2 = 39/2  ladder counts (number of ladder roots: orbit points): [(0, 3328), (16, 1280), (32, 1024), (48, 512)] 
+   y2 = 79/4  ladder counts (number of ladder roots: orbit points): [(0, 9984), (8, 2048)] 
+   y2 = 20  ladder counts (number of ladder roots: orbit points): [(0, 4800)] 
+   y2 = 41/2  ladder counts (number of ladder roots: orbit points): [(0, 5792), (16, 1920), (24, 512)] 
+   y2 = 83/4  ladder counts (number of ladder roots: orbit points): [(0, 2528), (24, 256)] 
+   y2 = 21  ladder counts (number of ladder roots: orbit points): [(0, 6336), (16, 768), (32, 384), (48, 512), (80, 256)] 
+   y2 = 85/4  ladder counts (number of ladder roots: orbit points): [(0, 16896), (8, 3584), (16, 512), (24, 256)] 
+   y2 = 43/2  ladder counts (number of ladder roots: orbit points): [(0, 5088), (16, 384)] 
+   y2 = 87/4  ladder counts (number of ladder roots: orbit points): [(0, 3456), (8, 768)] 
+   y2 = 22  ladder counts (number of ladder roots: orbit points): [(0, 5552)] 
+   y2 = 45/2  ladder counts (number of ladder roots: orbit points): [(0, 4224), (8, 2048), (32, 256)] 
+   y2 = 91/4  ladder counts (number of ladder roots: orbit points): [(0, 8576), (8, 1536), (16, 1408), (24, 768), (40, 128)] 
+   y2 = 93/4  ladder counts (number of ladder roots: orbit points): [(0, 10752), (8, 2048), (24, 384)] 
+   y2 = 47/2  ladder counts (number of ladder roots: orbit points): [(0, 10368), (16, 1024), (32, 2304)] 
+   y2 = 95/4  ladder counts (number of ladder roots: orbit points): [(0, 3872), (8, 512)] 
+   y2 = 24  ladder counts (number of ladder roots: orbit points): [(0, 6176), (16, 256)] 
+   y2 = 49/2  ladder counts (number of ladder roots: orbit points): [(0, 1664), (16, 512), (24, 256)] 
+   y2 = 99/4  ladder counts (number of ladder roots: orbit points): [(0, 6272), (8, 2048), (24, 256)] 
+   y2 = 25  ladder counts (number of ladder roots: orbit points): [(0, 5840), (8, 512), (16, 1280), (32, 512), (40, 512), (48, 512)] 
+   y2 = 101/4  ladder counts (number of ladder roots: orbit points): [(0, 8576), (8, 1536)] 
+   y2 = 51/2  ladder counts (number of ladder roots: orbit points): [(0, 3968), (16, 128), (32, 256), (48, 128)] 
+   y2 = 103/4  ladder counts (number of ladder roots: orbit points): [(0, 7296), (8, 512)] 
+   y2 = 26  ladder counts (number of ladder roots: orbit points): [(0, 3376)] 
+   y2 = 53/2  ladder counts (number of ladder roots: orbit points): [(0, 7168), (8, 512), (16, 1024), (24, 512)] 
+   y2 = 107/4  ladder counts (number of ladder roots: orbit points): [(0, 3712), (8, 256), (16, 256), (24, 256)] 
+   y2 = 27  ladder counts (number of ladder roots: orbit points): [(0, 3008), (16, 256), (32, 256)] 
+   y2 = 109/4  ladder counts (number of ladder roots: orbit points): [(0, 12416), (8, 1792), (16, 256), (24, 256)] 
+   y2 = 55/2  ladder counts (number of ladder roots: orbit points): [(0, 3968), (16, 384), (32, 768)] 
+   y2 = 111/4  ladder counts (number of ladder roots: orbit points): [(0, 3040), (8, 1024)] 
+   y2 = 28  ladder counts (number of ladder roots: orbit points): [(0, 4544), (32, 256)] 
+   y2 = 57/2  ladder counts (number of ladder roots: orbit points): [(0, 3392), (8, 512), (16, 256), (24, 256)] 
+   y2 = 115/4  ladder counts (number of ladder roots: orbit points): [(0, 5120), (8, 1024)] 
+   y2 = 29  ladder counts (number of ladder roots: orbit points): [(0, 2288), (16, 128), (32, 256)] 
+   y2 = 117/4  ladder counts (number of ladder roots: orbit points): [(0, 3136), (8, 512)] 
+   y2 = 59/2  ladder counts (number of ladder roots: orbit points): [(0, 1824), (16, 512)] 
+   y2 = 119/4  ladder counts (number of ladder roots: orbit points): [(0, 864)] 
+   y2 = 30  ladder counts (number of ladder roots: orbit points): [(0, 656)] 
+
+class 6: cycle type on roots ((1, 4), (2, 10), (4, 54)), eigenvalue multiplicities (1, -1, i, -i) = (2,2,2,2); has a rotation i, -1: True
+   |y|^2 over the orbit of b (value: number of orbit points, share): [('10', 11520), ('12', 6400), ('13', 7680), ('14', 7680), ('15/2', 5120), ('17', 11520), ('19/2', 3840), ('20', 26880), ('21', 11520), ('22', 15360), ('23/2', 15360), ('25', 38400), ('26', 28800), ('28', 23040), ('29', 26880), ('30', 7424), ('31/2', 15360), ('35/2', 31488), ('4', 1920), ('43/2', 34560), ('47/2', 46080), ('5', 768), ('51/2', 17920), ('55/2', 61440), ('59/2', 26880)]
+   y2 = 4  ladder counts (number of ladder roots: orbit points): [(0, 1920)] 
+   y2 = 5  ladder counts (number of ladder roots: orbit points): [(64, 768)] 
+   y2 = 15/2  ladder counts (number of ladder roots: orbit points): [(0, 1024), (32, 3072), (48, 1024)] 
+   y2 = 19/2  ladder counts (number of ladder roots: orbit points): [(0, 256), (32, 1024), (48, 2048), (64, 512)] 
+   y2 = 10  ladder counts (number of ladder roots: orbit points): [(0, 11520)] 
+   y2 = 23/2  ladder counts (number of ladder roots: orbit points): [(0, 3072), (16, 5120), (32, 5120), (48, 2048)] 
+   y2 = 12  ladder counts (number of ladder roots: orbit points): [(0, 6400)] 
+   y2 = 13  ladder counts (number of ladder roots: orbit points): [(0, 3072), (32, 3072), (64, 1536)] 
+   y2 = 14  ladder counts (number of ladder roots: orbit points): [(0, 7680)] 
+   y2 = 31/2  ladder counts (number of ladder roots: orbit points): [(0, 5120), (16, 5120), (32, 5120)] 
+   y2 = 17  ladder counts (number of ladder roots: orbit points): [(0, 1536), (16, 6144), (32, 3072), (64, 768)] 
+   y2 = 35/2  ladder counts (number of ladder roots: orbit points): [(0, 9984), (16, 16384), (32, 4608), (64, 512)] 
+   y2 = 20  ladder counts (number of ladder roots: orbit points): [(0, 26880)] 
+   y2 = 21  ladder counts (number of ladder roots: orbit points): [(0, 9472), (16, 1024), (32, 1024)] 
+   y2 = 43/2  ladder counts (number of ladder roots: orbit points): [(0, 18176), (16, 14336), (32, 2048)] 
+   y2 = 22  ladder counts (number of ladder roots: orbit points): [(0, 15360)] 
+   y2 = 47/2  ladder counts (number of ladder roots: orbit points): [(0, 21504), (16, 18432), (32, 6144)] 
+   y2 = 25  ladder counts (number of ladder roots: orbit points): [(0, 24064), (16, 13312), (32, 1024)] 
+   y2 = 51/2  ladder counts (number of ladder roots: orbit points): [(0, 9728), (16, 7168), (32, 1024)] 
+   y2 = 26  ladder counts (number of ladder roots: orbit points): [(0, 28800)] 
+   y2 = 55/2  ladder counts (number of ladder roots: orbit points): [(0, 36864), (16, 21504), (32, 3072)] 
+   y2 = 28  ladder counts (number of ladder roots: orbit points): [(0, 23040)] 
+   y2 = 29  ladder counts (number of ladder roots: orbit points): [(0, 17152), (16, 7168), (32, 2560)] 
+   y2 = 59/2  ladder counts (number of ladder roots: orbit points): [(0, 14080), (16, 11264), (32, 1536)] 
+   y2 = 30  ladder counts (number of ladder roots: orbit points): [(0, 7424)] 
+
+class 7: cycle type on roots ((2, 4), (4, 58)), eigenvalue multiplicities (1, -1, i, -i) = (2,2,2,2); has a rotation i, -1: True
+   |y|^2 over the orbit of b (value: number of orbit points, share): [('1', 48), ('10', 2880), ('103/4', 23616), ('107/4', 24000), ('11/2', 576), ('11/4', 384), ('111/4', 14048), ('115/4', 29760), ('119/4', 17952), ('12', 1344), ('13', 4704), ('14', 3264), ('15/2', 1408), ('17', 7488), ('19/2', 2688), ('19/4', 1152), ('20', 10368), ('21', 5664), ('22', 7008), ('23/2', 4992), ('23/4', 960), ('25', 17040), ('26', 10368), ('28', 9216), ('29', 12240), ('3/4', 32), ('30', 3360), ('31/2', 8832), ('31/4', 2496), ('35/2', 18048), ('35/4', 4992), ('39/4', 1376), ('4', 576), ('43/2', 18048), ('47/2', 20736), ('47/4', 5184), ('5', 1200), ('51/2', 10112), ('55/2', 27648), ('55/4', 14784), ('59/2', 15552), ('59/4', 7776), ('67/4', 9984), ('7/2', 384), ('7/4', 192), ('71/4', 6528), ('75/4', 11040), ('79/4', 15744), ('83/4', 14112), ('91/4', 18624), ('95/4', 33312)]
+   y2 = 3/4  ladder counts (number of ladder roots: orbit points): [(0, 32)] 
+   y2 = 1  ladder counts (number of ladder roots: orbit points): [(0, 48)] 
+   y2 = 7/4  ladder counts (number of ladder roots: orbit points): [(0, 192)] 
+   y2 = 11/4  ladder counts (number of ladder roots: orbit points): [(16, 384)] 
+   y2 = 7/2  ladder counts (number of ladder roots: orbit points): [(16, 128), (24, 256)] 
+   y2 = 4  ladder counts (number of ladder roots: orbit points): [(32, 192), (48, 384)] 
+   y2 = 19/4  ladder counts (number of ladder roots: orbit points): [(16, 640), (24, 512)] 
+   y2 = 5  ladder counts (number of ladder roots: orbit points): [(0, 48), (32, 256), (48, 704), (64, 192)] 
+   y2 = 11/2  ladder counts (number of ladder roots: orbit points): [(0, 64), (16, 128), (24, 256), (32, 128)] 
+   y2 = 23/4  ladder counts (number of ladder roots: orbit points): [(0, 320), (8, 640)] 
+   y2 = 15/2  ladder counts (number of ladder roots: orbit points): [(0, 384), (16, 768), (24, 256)] 
+   y2 = 31/4  ladder counts (number of ladder roots: orbit points): [(0, 192), (16, 768), (24, 1536)] 
+   y2 = 35/4  ladder counts (number of ladder roots: orbit points): [(0, 128), (8, 1792), (16, 2560), (24, 512)] 
+   y2 = 19/2  ladder counts (number of ladder roots: orbit points): [(0, 256), (8, 512), (16, 896), (24, 768), (32, 256)] 
+   y2 = 39/4  ladder counts (number of ladder roots: orbit points): [(0, 224), (16, 384), (24, 768)] 
+   y2 = 10  ladder counts (number of ladder roots: orbit points): [(0, 2880)] 
+   y2 = 23/2  ladder counts (number of ladder roots: orbit points): [(0, 896), (8, 1792), (16, 1792), (24, 512)] 
+   y2 = 47/4  ladder counts (number of ladder roots: orbit points): [(0, 1344), (8, 1536), (16, 2304)] 
+   y2 = 12  ladder counts (number of ladder roots: orbit points): [(0, 512), (16, 256), (24, 512), (32, 64)] 
+   y2 = 13  ladder counts (number of ladder roots: orbit points): [(0, 736), (16, 1152), (24, 256), (32, 1536), (40, 768), (72, 256)] 
+   y2 = 55/4  ladder counts (number of ladder roots: orbit points): [(0, 2880), (8, 2688), (16, 6144), (24, 3072)] 
+   y2 = 14  ladder counts (number of ladder roots: orbit points): [(0, 3264)] 
+   y2 = 59/4  ladder counts (number of ladder roots: orbit points): [(0, 2656), (8, 3840), (16, 1024), (24, 256)] 
+   y2 = 31/2  ladder counts (number of ladder roots: orbit points): [(0, 2816), (8, 2816), (16, 3200)] 
+   y2 = 67/4  ladder counts (number of ladder roots: orbit points): [(0, 3200), (8, 5632), (16, 1152)] 
+   y2 = 17  ladder counts (number of ladder roots: orbit points): [(0, 1088), (8, 2048), (16, 3712), (32, 512), (40, 128)] 
+   y2 = 35/2  ladder counts (number of ladder roots: orbit points): [(0, 5120), (8, 8960), (16, 3584), (32, 384)] 
+   y2 = 71/4  ladder counts (number of ladder roots: orbit points): [(0, 3840), (8, 1536), (16, 1152)] 
+   y2 = 75/4  ladder counts (number of ladder roots: orbit points): [(0, 3872), (8, 4736), (16, 2176), (24, 256)] 
+   y2 = 79/4  ladder counts (number of ladder roots: orbit points): [(0, 8832), (8, 2304), (16, 3072), (24, 1536)] 
+   y2 = 20  ladder counts (number of ladder roots: orbit points): [(0, 3840), (8, 3584), (16, 2688), (24, 256)] 
+   y2 = 83/4  ladder counts (number of ladder roots: orbit points): [(0, 9248), (8, 4096), (16, 768)] 
+   y2 = 21  ladder counts (number of ladder roots: orbit points): [(0, 4128), (8, 896), (16, 640)] 
+   y2 = 43/2  ladder counts (number of ladder roots: orbit points): [(0, 8832), (8, 7680), (16, 1536)] 
+   y2 = 22  ladder counts (number of ladder roots: orbit points): [(0, 7008)] 
+   y2 = 91/4  ladder counts (number of ladder roots: orbit points): [(0, 9152), (8, 7680), (16, 1792)] 
+   y2 = 47/2  ladder counts (number of ladder roots: orbit points): [(0, 9728), (8, 8704), (16, 2304)] 
+   y2 = 95/4  ladder counts (number of ladder roots: orbit points): [(0, 18720), (8, 7680), (16, 6912)] 
+   y2 = 25  ladder counts (number of ladder roots: orbit points): [(0, 6800), (8, 3328), (16, 3328), (24, 1536), (32, 1792), (48, 256)] 
+   y2 = 51/2  ladder counts (number of ladder roots: orbit points): [(0, 6016), (8, 3584), (16, 512)] 
+   y2 = 103/4  ladder counts (number of ladder roots: orbit points): [(0, 13376), (8, 5632), (16, 4608)] 
+   y2 = 26  ladder counts (number of ladder roots: orbit points): [(0, 10368)] 
+   y2 = 107/4  ladder counts (number of ladder roots: orbit points): [(0, 16192), (8, 6784), (16, 1024)] 
+   y2 = 55/2  ladder counts (number of ladder roots: orbit points): [(0, 14464), (8, 11776), (16, 1408)] 
+   y2 = 111/4  ladder counts (number of ladder roots: orbit points): [(0, 10208), (8, 1536), (16, 1536), (24, 768)] 
+   y2 = 28  ladder counts (number of ladder roots: orbit points): [(0, 4480), (8, 2304), (16, 2304), (32, 128)] 
+   y2 = 115/4  ladder counts (number of ladder roots: orbit points): [(0, 15936), (8, 12032), (16, 1792)] 
+   y2 = 29  ladder counts (number of ladder roots: orbit points): [(0, 4368), (8, 2560), (16, 3968), (24, 1280), (32, 64)] 
+   y2 = 59/2  ladder counts (number of ladder roots: orbit points): [(0, 7616), (8, 6912), (16, 896), (32, 128)] 
+   y2 = 119/4  ladder counts (number of ladder roots: orbit points): [(0, 13088), (8, 2560), (16, 2304)] 
+   y2 = 30  ladder counts (number of ladder roots: orbit points): [(0, 3360)] 
+
+class 8: cycle type on roots ((2, 2), (4, 59)), eigenvalue multiplicities (1, -1, i, -i) = (1,1,3,3); has a rotation i, -1: True
+   |y|^2 over the orbit of b (value: number of orbit points, share): [('111/4', 76160), ('119/4', 94080), ('14', 13440), ('21', 31360), ('26', 60480), ('29', 73920), ('30', 45248), ('39/4', 4480), ('5', 1344), ('71/4', 26880), ('95/4', 56448)]
+   y2 = 5  ladder counts (number of ladder roots: orbit points): [(32, 768), (48, 384), (64, 192)] 
+   y2 = 39/4  ladder counts (number of ladder roots: orbit points): [(0, 384), (8, 1536), (16, 1536), (24, 1024)] 
+   y2 = 14  ladder counts (number of ladder roots: orbit points): [(0, 13440)] 
+   y2 = 71/4  ladder counts (number of ladder roots: orbit points): [(0, 8448), (8, 13824), (16, 4608)] 
+   y2 = 21  ladder counts (number of ladder roots: orbit points): [(0, 11776), (8, 6912), (16, 8448), (24, 3072), (32, 1152)] 
+   y2 = 95/4  ladder counts (number of ladder roots: orbit points): [(0, 19584), (8, 27648), (16, 9216)] 
+   y2 = 26  ladder counts (number of ladder roots: orbit points): [(0, 60480)] 
+   y2 = 111/4  ladder counts (number of ladder roots: orbit points): [(0, 38272), (8, 30720), (16, 6144), (24, 1024)] 
+   y2 = 29  ladder counts (number of ladder roots: orbit points): [(0, 37056), (8, 13824), (16, 17664), (24, 1536), (32, 3840)] 
+   y2 = 119/4  ladder counts (number of ladder roots: orbit points): [(0, 41856), (8, 43008), (16, 9216)] 
+   y2 = 30  ladder counts (number of ladder roots: orbit points): [(0, 45248)] 
+
+class 9: cycle type on roots ((4, 60),), eigenvalue multiplicities (1, -1, i, -i) = (0,0,4,4); has a rotation i, -1: False
+   |y|^2 over the orbit of b (value: number of orbit points, share): [('30', 483840)]
+   y2 = 30  ladder counts (number of ladder roots: orbit points): [(0, 483840)] 
+
+class 10: cycle type on roots ((1, 2), (2, 29), (4, 45)), eigenvalue multiplicities (1, -1, i, -i) = (2,4,1,1); has a rotation i, -1: True
+   |y|^2 over the orbit of b (value: number of orbit points, share): [('101/4', 16640), ('103/4', 16640), ('109/4', 19200), ('11', 4160), ('111/4', 30400), ('117/4', 24000), ('119/4', 8000), ('12', 7200), ('13', 3840), ('14', 1920), ('17/2', 960), ('18', 7520), ('19', 8000), ('19/2', 1920), ('21', 16640), ('21/4', 1280), ('22', 5920), ('23/4', 1280), ('24', 16960), ('26', 7360), ('27', 18560), ('27/2', 7680), ('28', 11520), ('29', 9600), ('3', 640), ('30', 5440), ('31/4', 1280), ('33/2', 9600), ('35/2', 2368), ('37/4', 1600), ('39/4', 7360), ('41/2', 7360), ('43/2', 8960), ('45/4', 2624), ('47/4', 5120), ('49/2', 10240), ('5', 384), ('51/2', 21760), ('53/4', 4480), ('57/2', 16000), ('59/2', 9280), ('6', 960), ('61/4', 4160), ('63/4', 14720), ('69/4', 14720), ('71/4', 3200), ('77/4', 9600), ('79/4', 8960), ('8', 2400), ('87/4', 26240), ('9/2', 640), ('93/4', 30720), ('95/4', 5824)]
+   y2 = 3  ladder counts (number of ladder roots: orbit points): [(0, 256), (64, 384)] 
+   y2 = 9/2  ladder counts (number of ladder roots: orbit points): [(16, 384), (32, 256)] 
+   y2 = 5  ladder counts (number of ladder roots: orbit points): [(0, 192), (64, 192)] 
+   y2 = 21/4  ladder counts (number of ladder roots: orbit points): [(0, 512), (24, 768)] 
+   y2 = 23/4  ladder counts (number of ladder roots: orbit points): [(0, 512), (8, 768)] 
+   y2 = 6  ladder counts (number of ladder roots: orbit points): [(0, 960)] 
+   y2 = 31/4  ladder counts (number of ladder roots: orbit points): [(0, 512), (8, 768)] 
+   y2 = 8  ladder counts (number of ladder roots: orbit points): [(0, 2400)] 
+   y2 = 17/2  ladder counts (number of ladder roots: orbit points): [(0, 128), (16, 384), (24, 256), (32, 192)] 
+   y2 = 37/4  ladder counts (number of ladder roots: orbit points): [(0, 576), (8, 768), (16, 128), (24, 128)] 
+   y2 = 19/2  ladder counts (number of ladder roots: orbit points): [(0, 1152), (32, 768)] 
+   y2 = 39/4  ladder counts (number of ladder roots: orbit points): [(0, 4544), (8, 2816)] 
+   y2 = 11  ladder counts (number of ladder roots: orbit points): [(0, 1472), (32, 768), (48, 768), (64, 1152)] 
+   y2 = 45/4  ladder counts (number of ladder roots: orbit points): [(0, 1088), (8, 768), (16, 768)] 
+   y2 = 47/4  ladder counts (number of ladder roots: orbit points): [(0, 2816), (8, 2304)] 
+   y2 = 12  ladder counts (number of ladder roots: orbit points): [(0, 7200)] 
+   y2 = 13  ladder counts (number of ladder roots: orbit points): [(0, 2304), (32, 768), (48, 768)] 
+   y2 = 53/4  ladder counts (number of ladder roots: orbit points): [(0, 2560), (8, 1536), (16, 384)] 
+   y2 = 27/2  ladder counts (number of ladder roots: orbit points): [(0, 3968), (16, 384), (32, 3072), (48, 256)] 
+   y2 = 14  ladder counts (number of ladder roots: orbit points): [(0, 1920)] 
+   y2 = 61/4  ladder counts (number of ladder roots: orbit points): [(0, 2624), (8, 768), (16, 384), (24, 384)] 
+   y2 = 63/4  ladder counts (number of ladder roots: orbit points): [(0, 10112), (8, 4608)] 
+   y2 = 33/2  ladder counts (number of ladder roots: orbit points): [(0, 4736), (8, 1792), (16, 3072)] 
+   y2 = 69/4  ladder counts (number of ladder roots: orbit points): [(0, 10240), (8, 2560), (16, 768), (24, 1152)] 
+   y2 = 35/2  ladder counts (number of ladder roots: orbit points): [(0, 1088), (32, 1152), (48, 128)] 
+   y2 = 71/4  ladder counts (number of ladder roots: orbit points): [(0, 2432), (8, 768)] 
+   y2 = 18  ladder counts (number of ladder roots: orbit points): [(0, 7520)] 
+   y2 = 19  ladder counts (number of ladder roots: orbit points): [(0, 4928), (24, 768), (32, 768), (48, 1536)] 
+   y2 = 77/4  ladder counts (number of ladder roots: orbit points): [(0, 6144), (8, 3072), (16, 384)] 
+   y2 = 79/4  ladder counts (number of ladder roots: orbit points): [(0, 7424), (8, 1536)] 
+   y2 = 41/2  ladder counts (number of ladder roots: orbit points): [(0, 5440), (16, 1920)] 
+   y2 = 21  ladder counts (number of ladder roots: orbit points): [(0, 10720), (24, 2304), (32, 1440), (48, 1536), (64, 384), (80, 256)] 
+   y2 = 43/2  ladder counts (number of ladder roots: orbit points): [(0, 6272), (16, 384), (32, 2304)] 
+   y2 = 87/4  ladder counts (number of ladder roots: orbit points): [(0, 19840), (8, 6400)] 
+   y2 = 22  ladder counts (number of ladder roots: orbit points): [(0, 5920)] 
+   y2 = 93/4  ladder counts (number of ladder roots: orbit points): [(0, 21888), (8, 6144), (16, 1536), (24, 1152)] 
+   y2 = 95/4  ladder counts (number of ladder roots: orbit points): [(0, 5056), (8, 768)] 
+   y2 = 24  ladder counts (number of ladder roots: orbit points): [(0, 16960)] 
+   y2 = 49/2  ladder counts (number of ladder roots: orbit points): [(0, 7168), (16, 2304), (24, 768)] 
+   y2 = 101/4  ladder counts (number of ladder roots: orbit points): [(0, 12800), (8, 3072), (24, 768)] 
+   y2 = 51/2  ladder counts (number of ladder roots: orbit points): [(0, 17408), (16, 2688), (32, 1536), (48, 128)] 
+   y2 = 103/4  ladder counts (number of ladder roots: orbit points): [(0, 13568), (8, 3072)] 
+   y2 = 26  ladder counts (number of ladder roots: orbit points): [(0, 7360)] 
+   y2 = 27  ladder counts (number of ladder roots: orbit points): [(0, 11648), (16, 2304), (24, 1536), (32, 3072)] 
+   y2 = 109/4  ladder counts (number of ladder roots: orbit points): [(0, 15360), (8, 2304), (16, 768), (24, 768)] 
+   y2 = 111/4  ladder counts (number of ladder roots: orbit points): [(0, 25024), (8, 5376)] 
+   y2 = 28  ladder counts (number of ladder roots: orbit points): [(0, 11520)] 
+   y2 = 57/2  ladder counts (number of ladder roots: orbit points): [(0, 11904), (8, 1536), (16, 2304), (24, 256)] 
+   y2 = 29  ladder counts (number of ladder roots: orbit points): [(0, 6720), (16, 1152), (32, 960), (48, 384), (64, 384)] 
+   y2 = 117/4  ladder counts (number of ladder roots: orbit points): [(0, 19392), (8, 4608)] 
+   y2 = 59/2  ladder counts (number of ladder roots: orbit points): [(0, 6848), (16, 2048), (32, 384)] 
+   y2 = 119/4  ladder counts (number of ladder roots: orbit points): [(0, 6464), (8, 1536)] 
+   y2 = 30  ladder counts (number of ladder roots: orbit points): [(0, 5440)] 
+
+class 11: cycle type on roots ((1, 2), (2, 11), (4, 54)), eigenvalue multiplicities (1, -1, i, -i) = (1,3,2,2); has a rotation i, -1: True
+   |y|^2 over the orbit of b (value: number of orbit points, share): [('12', 20160), ('22', 60480), ('28', 120960), ('30', 56448), ('35/2', 24192), ('51/2', 80640), ('59/2', 120960)]
+   y2 = 12  ladder counts (number of ladder roots: orbit points): [(0, 20160)] 
+   y2 = 35/2  ladder counts (number of ladder roots: orbit points): [(0, 6912), (16, 6912), (32, 10368)] 
+   y2 = 22  ladder counts (number of ladder roots: orbit points): [(0, 60480)] 
+   y2 = 51/2  ladder counts (number of ladder roots: orbit points): [(0, 56064), (16, 21504), (32, 3072)] 
+   y2 = 28  ladder counts (number of ladder roots: orbit points): [(0, 120960)] 
+   y2 = 59/2  ladder counts (number of ladder roots: orbit points): [(0, 86784), (16, 31488), (32, 2688)] 
+   y2 = 30  ladder counts (number of ladder roots: orbit points): [(0, 56448)] 
+
+class 12: cycle type on roots ((2, 30), (4, 45)), eigenvalue multiplicities (1, -1, i, -i) = (1,5,1,1); has a rotation i, -1: True
+   |y|^2 over the orbit of b (value: number of orbit points, share): [('111/4', 76160), ('119/4', 94080), ('14', 13440), ('21', 31360), ('26', 60480), ('29', 73920), ('30', 45248), ('39/4', 4480), ('5', 1344), ('71/4', 26880), ('95/4', 56448)]
+   y2 = 5  ladder counts (number of ladder roots: orbit points): [(0, 704), (64, 640)] 
+   y2 = 39/4  ladder counts (number of ladder roots: orbit points): [(0, 1920), (8, 2560)] 
+   y2 = 14  ladder counts (number of ladder roots: orbit points): [(0, 13440)] 
+   y2 = 71/4  ladder counts (number of ladder roots: orbit points): [(0, 19200), (8, 7680)] 
+   y2 = 21  ladder counts (number of ladder roots: orbit points): [(0, 20480), (24, 5120), (32, 5760)] 
+   y2 = 95/4  ladder counts (number of ladder roots: orbit points): [(0, 41088), (8, 15360)] 
+   y2 = 26  ladder counts (number of ladder roots: orbit points): [(0, 60480)] 
+   y2 = 111/4  ladder counts (number of ladder roots: orbit points): [(0, 60800), (8, 15360)] 
+   y2 = 29  ladder counts (number of ladder roots: orbit points): [(0, 47040), (16, 10240), (32, 11520), (48, 2560), (64, 2560)] 
+   y2 = 119/4  ladder counts (number of ladder roots: orbit points): [(0, 73600), (8, 20480)] 
+   y2 = 30  ladder counts (number of ladder roots: orbit points): [(0, 45248)] 
+
+class 13: cycle type on roots ((2, 12), (4, 54)), eigenvalue multiplicities (1, -1, i, -i) = (0,4,2,2); has a rotation i, -1: True
+   |y|^2 over the orbit of b (value: number of orbit points, share): [('30', 483840)]
+   y2 = 30  ladder counts (number of ladder roots: orbit points): [(0, 483840)] 
+
+=== 5. the five chi and the turn of four
+older five (alpha_5, +alpha_6, +alpha_7, +alpha_8, - theta): Gram [[2, 1, 1, 1, 1], [1, 2, 1, 1, 1], [1, 1, 2, 1, 1], [1, 1, 1, 2, 1], [1, 1, 1, 1, 2]]
+C4 on the older five: [('X', True), ('1', False), ('2', False), ('3', False), ('4', False)]
+sum of the older five = (np.int64(-2), np.int64(-3), np.int64(-4), np.int64(-6), np.int64(0), np.int64(0), np.int64(0), np.int64(0))  -gN b = (np.int64(-2), np.int64(-3), np.int64(-4), np.int64(-6), np.int64(0), np.int64(0), np.int64(0), np.int64(0))  b = (np.int64(3), np.int64(6), np.int64(8), np.int64(15), np.int64(10), np.int64(6), np.int64(3), np.int64(1))
+<b, older chi_k> = [-1, -2, -3, -4, -5]  <gN b, older chi_k> = [-6, -6, -6, -6, -6]
+coefficients x_k with m = sum x_k chi_k: [3/2, 1/2, -1/2, -3/2, -5/2]  |m|^2 = 35/2  m = 4m/4: ['0', '3/2', '2', '6', '5/2', '0', '0', '0']  check: [5, 15/2, 10, 15, 10, 6, 3, 1]
+so b = m + y, m in the span of the five (C4 fixes it), y orthogonal to all five
+A3 simple roots alpha_7, alpha_8, -theta: Gram [[2, -1, 0], [-1, 2, -1], [0, -1, 2]]  <b, simple root> = [-1, -1, -1]
+projection of b on the A3 plane = sum c_j alpha_j with c = [-3/2, -2, -3/2]  squared length f^T Cartan(A3)^-1 f = 5  = |rho(A3)|^2 = 5 when f = -(1,1,1)

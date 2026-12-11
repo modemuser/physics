@@ -1,0 +1,19 @@
+(a) four lines that go forward in space too
+   along an axis: |k|=0.05: the sum's phase a tick +3.47e-18 (over |k|: +0.0000); the other three, phase less a half turn, over |k|: -1.000 +0.000 +1.000
+      |k|=0.1: the sum's phase a tick +6.94e-18 (over |k|: +0.0000); the other three, phase less a half turn, over |k|: -1.000 -0.000 +1.000
+   face diagonal: |k|=0.05: the sum's phase a tick +1.39e-17 (over |k|: +0.0000); the other three, phase less a half turn, over |k|: -1.000 +0.000 +1.000
+      |k|=0.1: the sum's phase a tick -4.16e-17 (over |k|: -0.0000); the other three, phase less a half turn, over |k|: -1.000 -0.000 +1.000
+   body diagonal: |k|=0.05: the sum's phase a tick -1.20e-05 (over |k|: -0.0002); the other three, phase less a half turn, over |k|: -1.154 +0.577 +0.577
+      |k|=0.1: the sum's phase a tick -9.63e-05 (over |k|: -0.0010); the other three, phase less a half turn, over |k|: -1.154 +0.577 +0.577
+   a lump after 12 ticks: roundness 0.489 (round: 0.600); mean distance over ticks 0.391
+
+four links: 21952 places, the tick as events of two (run 1229's graph);  eight links: 43904 places, the plain rule
+(b) two bodies at rest, 16 apart, field at a body's middle 0.05
+   four links : gap 16.00 to 11.40; A moved +2.298, B -2.304; gap closed over a0 t^2, every 10 ticks: 0.956 1.022 1.062 1.101 1.145 1.193
+   eight links: gap 16.00 to 11.39; A moved +2.300, B -2.306; gap closed over a0 t^2, every 10 ticks: 0.956 1.022 1.062 1.102 1.145 1.193
+   four links : a lone body with its own field moved 0.00018 in 60 ticks
+   eight links: a lone body with its own field moved 0.00018 in 60 ticks
+(c) two bodies passing: 20 apart along x, 6 apart across, pushed towards each other (k = 0.224)
+   four links : along x A went +11.068, B -11.106; bent towards each other, every 10 ticks: 0.0109 0.0557 0.1630 0.3774 0.7674 1.3769;  pull at the start a0 = 2.20e-04
+   eight links: along x A went +11.099, B -11.137; bent towards each other, every 10 ticks: 0.0110 0.0562 0.1645 0.3815 0.7773 1.3958;  pull at the start a0 = 2.22e-04
+done

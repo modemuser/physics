@@ -1,0 +1,22 @@
+|b|^2 = 30 ; sum over 240 of f^2 = 1800 ; mean 15/2 ; mean f^2/|b|^2 = 1/4 ; rms(f)/|b| = 0.5
+24 Higgs-shaped: f = [Fraction(-4, 1), Fraction(-3, 1), Fraction(-3, 1), Fraction(-2, 1), Fraction(-2, 1), Fraction(-2, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(2, 1), Fraction(2, 1), Fraction(2, 1), Fraction(3, 1), Fraction(3, 1), Fraction(4, 1)]; mean 0; variance 25/6; sum f^2 100
+12 neutral: f = [Fraction(-3, 1), Fraction(-2, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(2, 1), Fraction(3, 1)]; mean 0; variance 8/3; sum f^2 32
+6 joining (up+down): f = [Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1), Fraction(2, 1), Fraction(3, 1)]; mean 1; variance 5/3; sum f^2 16
+up sides F = (1,0,-1): variance 2/3; down (3,2,1): variance 2/3; uniform on {0,..,N-1}: (N^2-1)/12 -> N = 3 gives 2/3 (the triangle's own)
+rho (simple-root coords) = ['46', '68', '91', '135', '110', '84', '57', '29'] ; |rho|^2 = 620 ; strange formula h dim/12 = 30*248/12 = 620 ; |rho|^2/(h dim) = 1/12 ; |rho|/(h sqrt8) = 0.29344694769431684 = sqrt((h+1)/(12h)) = 0.29344694769431684
+<b, rho> = 52 (height of b); |b|^2 |rho|^2 = 18600 ; cos(b, rho) = 0.38128249905551853
+b - 2 rho/h: norm 25.822222222222223
+b as a weight (Dynkin labels <b, alpha_i>): [Fraction(-2, 1), Fraction(-3, 1), Fraction(-2, 1), Fraction(6, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1)]
+hub order of the nine mirrors: [0, 1, 2, 8, 7, 6, 5, 4, 3]
+W (E8 part of the nine-turn): eigenvalues as thirtieths of a turn: [-12.0, -10.0, -6.0, 0.0, 6.0, 10.0, 12.0, 15.0] ; |ev|: [np.float64(1.0)]
+order of W: 30
+E8 Coxeter element (s1...s8): eigenvalues as thirtieths: [-13.0, -11.0, -7.0, -1.0, 1.0, 7.0, 11.0, 13.0]
+W's fixed direction (simple-root coords, scaled): [ 3.  6.  8. 15. 10.  6.  3.  1.] ; Tvec: (Fraction(3, 1), Fraction(6, 1), Fraction(8, 1), Fraction(15, 1), Fraction(10, 1), Fraction(6, 1), Fraction(3, 1), Fraction(1, 1))
+W orthogonal in the form's basis: True
+amplitudes |<v_m, r>|^2 / |r|^2 of the joining roots in W's eigenvectors (m = thirtieths):
+   u12 (f = 1): {-12.0: np.float64(0.1), -10.0: np.float64(0.166667), -6.0: np.float64(0.1), 0.0: np.float64(0.016667), 6.0: np.float64(0.1), 10.0: np.float64(0.166667), 12.0: np.float64(0.1), 15.0: np.float64(0.25)}
+   u13 (f = 0): {-12.0: np.float64(0.0), -10.0: np.float64(0.0), -6.0: np.float64(0.0), 0.0: np.float64(0.0), 6.0: np.float64(0.0), 10.0: np.float64(0.0), 12.0: np.float64(0.0), 15.0: np.float64(1.0)}
+   u23 (f = -1): {-12.0: np.float64(0.1), -10.0: np.float64(0.166667), -6.0: np.float64(0.1), 0.0: np.float64(0.016667), 6.0: np.float64(0.1), 10.0: np.float64(0.166667), 12.0: np.float64(0.1), 15.0: np.float64(0.25)}
+   d12 (f = 3): {-12.0: np.float64(0.038197), -10.0: np.float64(0.0), -6.0: np.float64(0.261803), 0.0: np.float64(0.15), 6.0: np.float64(0.261803), 10.0: np.float64(0.0), 12.0: np.float64(0.038197), 15.0: np.float64(0.25)}
+   d13 (f = 2): {-12.0: np.float64(0.261803), -10.0: np.float64(0.166667), -6.0: np.float64(0.038197), 0.0: np.float64(0.066667), 6.0: np.float64(0.038197), 10.0: np.float64(0.166667), 12.0: np.float64(0.261803), 15.0: np.float64(0.0)}
+   d23 (f = 1): {-12.0: np.float64(0.1), -10.0: np.float64(0.166667), -6.0: np.float64(0.1), 0.0: np.float64(0.016667), 6.0: np.float64(0.1), 10.0: np.float64(0.166667), 12.0: np.float64(0.1), 15.0: np.float64(0.25)}

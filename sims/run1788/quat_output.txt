@@ -1,0 +1,86 @@
+
+===== identification (as given): 1 -> u, t_j -> ['(0,1/2,1/2,1/2)', '(0,1/2,-1/2,-1/2)', '(0,-1/2,1/2,-1/2)', '(0,-1/2,-1/2,1/2)']; isometry: True
+F1 tau_j as quaternions: ['(1/2,1/2,1/2,1/2)', '(1/2,1/2,-1/2,-1/2)', '(1/2,-1/2,1/2,-1/2)', '(1/2,-1/2,-1/2,1/2)'] ; Q(tau_j) = tau_j: [True, True, True, True]
+   tau_1: real part 1/2, |q|^2 = 1, as a turn x -> q x q^-1: 120.000000 degrees about (1/2,1/2,1/2) (a third of a turn)
+   tau_2: real part 1/2, |q|^2 = 1, as a turn x -> q x q^-1: 120.000000 degrees about (1/2,-1/2,-1/2) (a third of a turn)
+   tau_3: real part 1/2, |q|^2 = 1, as a turn x -> q x q^-1: 120.000000 degrees about (-1/2,1/2,-1/2) (a third of a turn)
+   tau_4: real part 1/2, |q|^2 = 1, as a turn x -> q x q^-1: 120.000000 degrees about (-1/2,-1/2,1/2) (a third of a turn)
+F2 tau_j + tau_k (quaternion, root?, neutral Higgs?):
+   12: (1,1,0,0) root: True; = r+: True
+   13: (1,0,1,0) root: True; = r+: True
+   14: (1,0,0,1) root: True; = r+: True
+   23: (1,0,0,-1) root: True; = r+: True
+   24: (1,0,-1,0) root: True; = r+: True
+   34: (1,-1,0,0) root: True; = r+: True
+   tau_j - tau_k:
+   tau_1 - tau_2 = (0,0,1,1): root True; a carrier: True; carries copy 2 onto copy 1: True
+   tau_1 - tau_3 = (0,1,0,1): root True; a carrier: True; carries copy 3 onto copy 1: True
+   tau_1 - tau_4 = (0,1,1,0): root True; a carrier: True; carries copy 4 onto copy 1: True
+   tau_2 - tau_1 = (0,0,-1,-1): root True; a carrier: True; carries copy 1 onto copy 2: True
+   tau_2 - tau_3 = (0,1,-1,0): root True; a carrier: True; carries copy 3 onto copy 2: True
+   tau_2 - tau_4 = (0,1,0,-1): root True; a carrier: True; carries copy 4 onto copy 2: True
+   tau_3 - tau_1 = (0,-1,0,-1): root True; a carrier: True; carries copy 1 onto copy 3: True
+   tau_3 - tau_2 = (0,-1,1,0): root True; a carrier: True; carries copy 2 onto copy 3: True
+   tau_3 - tau_4 = (0,0,1,-1): root True; a carrier: True; carries copy 4 onto copy 3: True
+   tau_4 - tau_1 = (0,-1,-1,0): root True; a carrier: True; carries copy 1 onto copy 4: True
+   tau_4 - tau_2 = (0,-1,0,1): root True; a carrier: True; carries copy 2 onto copy 4: True
+   tau_4 - tau_3 = (0,0,-1,1): root True; a carrier: True; carries copy 3 onto copy 4: True
+   twelve differences, all carriers: True ; |CARRIERS| = 12
+F2 roots of E8 inside span(tau): 24 ; as quaternions: ['(-1,-1,0,0)', '(-1,0,-1,0)', '(-1,0,0,-1)', '(-1,0,0,1)', '(-1,0,1,0)', '(-1,1,0,0)', '(0,-1,-1,0)', '(0,-1,0,-1)', '(0,-1,0,1)', '(0,-1,1,0)', '(0,0,-1,-1)', '(0,0,-1,1)', '(0,0,1,-1)', '(0,0,1,1)', '(0,1,-1,0)', '(0,1,0,-1)', '(0,1,0,1)', '(0,1,1,0)', '(1,-1,0,0)', '(1,0,-1,0)', '(1,0,0,-1)', '(1,0,0,1)', '(1,0,1,0)', '(1,1,0,0)']
+F3 Hurwitz units in E8's lattice: 0 of 24; labels: {'(1,0,0,0)': 'u', '(-1,0,0,0)': '-u', '(0,1,0,0)': 'e1 (=i)', '(0,-1,0,0)': '-e1', '(0,0,1,0)': 'e2 (=j)', '(0,0,-1,0)': '-e2', '(0,0,0,1)': 'e3 (=k)', '(0,0,0,-1)': '-e3', '(1/2,1/2,1/2,1/2)': 'tau_1', '(1/2,1/2,1/2,-1/2)': 'u-tau_4', '(1/2,1/2,-1/2,1/2)': 'u-tau_3', '(1/2,1/2,-1/2,-1/2)': 'tau_2', '(1/2,-1/2,1/2,1/2)': 'u-tau_2', '(1/2,-1/2,1/2,-1/2)': 'tau_3', '(1/2,-1/2,-1/2,1/2)': 'tau_4', '(1/2,-1/2,-1/2,-1/2)': 'u-tau_1', '(-1/2,1/2,1/2,1/2)': '-(u-tau_1)', '(-1/2,1/2,1/2,-1/2)': '-tau_4', '(-1/2,1/2,-1/2,1/2)': '-tau_3', '(-1/2,1/2,-1/2,-1/2)': '-(u-tau_2)', '(-1/2,-1/2,1/2,1/2)': '-tau_2', '(-1/2,-1/2,1/2,-1/2)': '-(u-tau_3)', '(-1/2,-1/2,-1/2,1/2)': '-(u-tau_4)', '(-1/2,-1/2,-1/2,-1/2)': '-tau_1'}
+   coset reps of D4*/D4 integral? [False, False, False]
+   odd half-units (1/2)(1 ...): {'(1/2,1/2,1/2,-1/2)': 'u-tau_4', '(1/2,1/2,-1/2,1/2)': 'u-tau_3', '(1/2,-1/2,1/2,1/2)': 'u-tau_2', '(1/2,-1/2,-1/2,-1/2)': 'u-tau_1'}
+F4 (left mult, right mult, conjugation) by each unit, identity on the complement, maps the 240 roots to roots: {'u': (True, True, True), '-u': (True, True, True), 'e1 (=i)': (True, True, True), '-e1': (True, True, True), 'e2 (=j)': (True, True, True), '-e2': (True, True, True), 'e3 (=k)': (True, True, True), '-e3': (True, True, True), 'tau_1': (False, False, True), 'u-tau_4': (False, False, True), 'u-tau_3': (False, False, True), 'tau_2': (False, False, True), 'u-tau_2': (False, False, True), 'tau_3': (False, False, True), 'tau_4': (False, False, True), 'u-tau_1': (False, False, True), '-(u-tau_1)': (False, False, True), '-tau_4': (False, False, True), '-tau_3': (False, False, True), '-(u-tau_2)': (False, False, True), '-tau_2': (False, False, True), '-(u-tau_3)': (False, False, True), '-(u-tau_4)': (False, False, True), '-tau_1': (False, False, True)}
+   conj by tau_1 == s7 s8: False; == s8 s7: False; conj by tau_1^-1 == s7 s8: False; == s8 s7: False
+   conj by tau_2 == s7 s8: False; == s8 s7: False; conj by tau_2^-1 == s7 s8: False; == s8 s7: False
+   conj by tau_3 == s7 s8: False; == s8 s7: False; conj by tau_3^-1 == s7 s8: False; == s8 s7: False
+   conj by tau_4 == s7 s8: False; == s8 s7: True; conj by tau_4^-1 == s7 s8: True; == s8 s7: False
+   s7 s8 on the tau's: [2, 3, 1, 4]
+F4 tau_j^2, tau_j^3: [('-(u-tau_1)', '-u'), ('-(u-tau_2)', '-u'), ('-(u-tau_3)', '-u'), ('-(u-tau_4)', '-u')]
+   tau_j tau_k (row j, col k): [['-(u-tau_1)', 'u-tau_4', 'u-tau_2', 'u-tau_3'], ['u-tau_3', '-(u-tau_2)', 'u-tau_4', 'u-tau_1'], ['u-tau_4', 'u-tau_1', '-(u-tau_3)', 'u-tau_2'], ['u-tau_2', 'u-tau_3', 'u-tau_1', '-(u-tau_4)']]
+F5 <b, 1, i, j, k> = [Fraction(-1, 1), Fraction(2, 1), Fraction(1, 1), Fraction(0, 1)] ; <b, tau_j> = [Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-2, 1)]
+   day on the eighth-turn elements 1 ± e_c (= tau_j + tau_k): {'(1,1,0,0)': Fraction(1, 1), '(1,-1,0,0)': Fraction(-3, 1), '(1,0,1,0)': Fraction(0, 1), '(1,0,-1,0)': Fraction(-2, 1), '(1,0,0,1)': Fraction(-1, 1), '(1,0,0,-1)': Fraction(-1, 1), '(-1,1,0,0)': Fraction(3, 1), '(-1,-1,0,0)': Fraction(-1, 1), '(-1,0,1,0)': Fraction(2, 1), '(-1,0,-1,0)': Fraction(0, 1), '(-1,0,0,1)': Fraction(1, 1), '(-1,0,0,-1)': Fraction(1, 1)}
+   projection of b onto the copies' space as a quaternion: (-1,2,1,0) ; norm 6 ; angle with 1: arccos(-1/sqrt6) = 114.0948425521107 degrees
+
+===== identification (reflected): 1 -> u, t_j -> ['(0,1/2,1/2,1/2)', '(0,1/2,-1/2,-1/2)', '(0,-1/2,-1/2,1/2)', '(0,-1/2,1/2,-1/2)']; isometry: True
+F1 tau_j as quaternions: ['(1/2,1/2,1/2,1/2)', '(1/2,1/2,-1/2,-1/2)', '(1/2,-1/2,-1/2,1/2)', '(1/2,-1/2,1/2,-1/2)'] ; Q(tau_j) = tau_j: [True, True, True, True]
+   tau_1: real part 1/2, |q|^2 = 1, as a turn x -> q x q^-1: 120.000000 degrees about (1/2,1/2,1/2) (a third of a turn)
+   tau_2: real part 1/2, |q|^2 = 1, as a turn x -> q x q^-1: 120.000000 degrees about (1/2,-1/2,-1/2) (a third of a turn)
+   tau_3: real part 1/2, |q|^2 = 1, as a turn x -> q x q^-1: 120.000000 degrees about (-1/2,-1/2,1/2) (a third of a turn)
+   tau_4: real part 1/2, |q|^2 = 1, as a turn x -> q x q^-1: 120.000000 degrees about (-1/2,1/2,-1/2) (a third of a turn)
+F2 tau_j + tau_k (quaternion, root?, neutral Higgs?):
+   12: (1,1,0,0) root: True; = r+: True
+   13: (1,0,0,1) root: True; = r+: True
+   14: (1,0,1,0) root: True; = r+: True
+   23: (1,0,-1,0) root: True; = r+: True
+   24: (1,0,0,-1) root: True; = r+: True
+   34: (1,-1,0,0) root: True; = r+: True
+   tau_j - tau_k:
+   tau_1 - tau_2 = (0,0,1,1): root True; a carrier: True; carries copy 2 onto copy 1: True
+   tau_1 - tau_3 = (0,1,1,0): root True; a carrier: True; carries copy 3 onto copy 1: True
+   tau_1 - tau_4 = (0,1,0,1): root True; a carrier: True; carries copy 4 onto copy 1: True
+   tau_2 - tau_1 = (0,0,-1,-1): root True; a carrier: True; carries copy 1 onto copy 2: True
+   tau_2 - tau_3 = (0,1,0,-1): root True; a carrier: True; carries copy 3 onto copy 2: True
+   tau_2 - tau_4 = (0,1,-1,0): root True; a carrier: True; carries copy 4 onto copy 2: True
+   tau_3 - tau_1 = (0,-1,-1,0): root True; a carrier: True; carries copy 1 onto copy 3: True
+   tau_3 - tau_2 = (0,-1,0,1): root True; a carrier: True; carries copy 2 onto copy 3: True
+   tau_3 - tau_4 = (0,0,-1,1): root True; a carrier: True; carries copy 4 onto copy 3: True
+   tau_4 - tau_1 = (0,-1,0,-1): root True; a carrier: True; carries copy 1 onto copy 4: True
+   tau_4 - tau_2 = (0,-1,1,0): root True; a carrier: True; carries copy 2 onto copy 4: True
+   tau_4 - tau_3 = (0,0,1,-1): root True; a carrier: True; carries copy 3 onto copy 4: True
+   twelve differences, all carriers: True ; |CARRIERS| = 12
+F2 roots of E8 inside span(tau): 24 ; as quaternions: ['(-1,-1,0,0)', '(-1,0,-1,0)', '(-1,0,0,-1)', '(-1,0,0,1)', '(-1,0,1,0)', '(-1,1,0,0)', '(0,-1,-1,0)', '(0,-1,0,-1)', '(0,-1,0,1)', '(0,-1,1,0)', '(0,0,-1,-1)', '(0,0,-1,1)', '(0,0,1,-1)', '(0,0,1,1)', '(0,1,-1,0)', '(0,1,0,-1)', '(0,1,0,1)', '(0,1,1,0)', '(1,-1,0,0)', '(1,0,-1,0)', '(1,0,0,-1)', '(1,0,0,1)', '(1,0,1,0)', '(1,1,0,0)']
+F3 Hurwitz units in E8's lattice: 0 of 24; labels: {'(1,0,0,0)': 'u', '(-1,0,0,0)': '-u', '(0,1,0,0)': 'e1 (=i)', '(0,-1,0,0)': '-e1', '(0,0,1,0)': 'e2 (=j)', '(0,0,-1,0)': '-e2', '(0,0,0,1)': 'e3 (=k)', '(0,0,0,-1)': '-e3', '(1/2,1/2,1/2,1/2)': 'tau_1', '(1/2,1/2,1/2,-1/2)': 'u-tau_3', '(1/2,1/2,-1/2,1/2)': 'u-tau_4', '(1/2,1/2,-1/2,-1/2)': 'tau_2', '(1/2,-1/2,1/2,1/2)': 'u-tau_2', '(1/2,-1/2,1/2,-1/2)': 'tau_4', '(1/2,-1/2,-1/2,1/2)': 'tau_3', '(1/2,-1/2,-1/2,-1/2)': 'u-tau_1', '(-1/2,1/2,1/2,1/2)': '-(u-tau_1)', '(-1/2,1/2,1/2,-1/2)': '-tau_3', '(-1/2,1/2,-1/2,1/2)': '-tau_4', '(-1/2,1/2,-1/2,-1/2)': '-(u-tau_2)', '(-1/2,-1/2,1/2,1/2)': '-tau_2', '(-1/2,-1/2,1/2,-1/2)': '-(u-tau_4)', '(-1/2,-1/2,-1/2,1/2)': '-(u-tau_3)', '(-1/2,-1/2,-1/2,-1/2)': '-tau_1'}
+   coset reps of D4*/D4 integral? [False, False, False]
+   odd half-units (1/2)(1 ...): {'(1/2,1/2,1/2,-1/2)': 'u-tau_3', '(1/2,1/2,-1/2,1/2)': 'u-tau_4', '(1/2,-1/2,1/2,1/2)': 'u-tau_2', '(1/2,-1/2,-1/2,-1/2)': 'u-tau_1'}
+F4 (left mult, right mult, conjugation) by each unit, identity on the complement, maps the 240 roots to roots: {'u': (True, True, True), '-u': (True, True, True), 'e1 (=i)': (True, True, True), '-e1': (True, True, True), 'e2 (=j)': (True, True, True), '-e2': (True, True, True), 'e3 (=k)': (True, True, True), '-e3': (True, True, True), 'tau_1': (False, False, True), 'u-tau_3': (False, False, True), 'u-tau_4': (False, False, True), 'tau_2': (False, False, True), 'u-tau_2': (False, False, True), 'tau_4': (False, False, True), 'tau_3': (False, False, True), 'u-tau_1': (False, False, True), '-(u-tau_1)': (False, False, True), '-tau_3': (False, False, True), '-tau_4': (False, False, True), '-(u-tau_2)': (False, False, True), '-tau_2': (False, False, True), '-(u-tau_4)': (False, False, True), '-(u-tau_3)': (False, False, True), '-tau_1': (False, False, True)}
+   conj by tau_1 == s7 s8: False; == s8 s7: False; conj by tau_1^-1 == s7 s8: False; == s8 s7: False
+   conj by tau_2 == s7 s8: False; == s8 s7: False; conj by tau_2^-1 == s7 s8: False; == s8 s7: False
+   conj by tau_3 == s7 s8: False; == s8 s7: False; conj by tau_3^-1 == s7 s8: False; == s8 s7: False
+   conj by tau_4 == s7 s8: True; == s8 s7: False; conj by tau_4^-1 == s7 s8: False; == s8 s7: True
+   s7 s8 on the tau's: [2, 3, 1, 4]
+F4 tau_j^2, tau_j^3: [('-(u-tau_1)', '-u'), ('-(u-tau_2)', '-u'), ('-(u-tau_3)', '-u'), ('-(u-tau_4)', '-u')]
+   tau_j tau_k (row j, col k): [['-(u-tau_1)', 'u-tau_3', 'u-tau_4', 'u-tau_2'], ['u-tau_4', '-(u-tau_2)', 'u-tau_1', 'u-tau_3'], ['u-tau_2', 'u-tau_4', '-(u-tau_3)', 'u-tau_1'], ['u-tau_3', 'u-tau_1', 'u-tau_2', '-(u-tau_4)']]
+F5 <b, 1, i, j, k> = [Fraction(-1, 1), Fraction(2, 1), Fraction(0, 1), Fraction(1, 1)] ; <b, tau_j> = [Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-2, 1)]
+   day on the eighth-turn elements 1 ± e_c (= tau_j + tau_k): {'(1,1,0,0)': Fraction(1, 1), '(1,-1,0,0)': Fraction(-3, 1), '(1,0,1,0)': Fraction(-1, 1), '(1,0,-1,0)': Fraction(-1, 1), '(1,0,0,1)': Fraction(0, 1), '(1,0,0,-1)': Fraction(-2, 1), '(-1,1,0,0)': Fraction(3, 1), '(-1,-1,0,0)': Fraction(-1, 1), '(-1,0,1,0)': Fraction(1, 1), '(-1,0,-1,0)': Fraction(1, 1), '(-1,0,0,1)': Fraction(2, 1), '(-1,0,0,-1)': Fraction(0, 1)}
+   projection of b onto the copies' space as a quaternion: (-1,2,0,1) ; norm 6 ; angle with 1: arccos(-1/sqrt6) = 114.0948425521107 degrees

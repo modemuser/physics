@@ -1,0 +1,72 @@
+== A. pair-event growth (own code, rule from the run 960 prompt)
+ start torus 24x24: ball exponent 1.61
+ merge=node,theta=0.5: N end [11, 11, 11, 11, 11]  stopped at step [46, 78, 125, 61, 103]  ball exp [None, None, None, None, None]  deg max [5, 4, 4, 3, 4]  mean deg [1.82, 1.82, 1.82, 1.82, 1.82]  comps [1, 1, 1, 1, 1]
+ merge=node,theta=0.25: N end [11, 11, 11, 10, 11]  stopped at step [13, 13, 15, 14, 16]  ball exp [None, None, None, None, None]  deg max [5, 7, 7, 6, 8]  mean deg [2.73, 3.09, 2.55, 3.2, 2.18]  comps [1, 1, 1, 1, 1]
+ merge=link,theta=0.5: N end [986, 3353, 4459, 1352, 4484]  stopped at step [1199, 1199, 1199, 1199, 1199]  ball exp [1.6, 2.45, 2.53, 2.05, 2.52]  deg max [12, 20, 17, 8, 13]  mean deg [2.0, 2.12, 2.13, 2.02, 2.12]  comps [1, 1, 1, 1, 1]
+ merge=link,theta=0.25: N end [104, 138, 163, 136, 149]  stopped at step [1199, 1199, 1199, 1199, 1199]  ball exp [1.35, 1.33, 1.35, 1.36, 1.28]  deg max [8, 7, 8, 8, 7]  mean deg [1.98, 1.99, 1.99, 1.99, 1.99]  comps [1, 1, 1, 1, 1]
+ (5s)
+ control split only: N end [5700, 6036, 6504] stopped [599, 599, 599] ball exp [1.81, 1.74, 1.89]
+ control merge node only: N end [6, 4, 5] stopped [4, 4, 4] ball exp [None, None, None]
+ control merge link only: N end [2, 2, 6] stopped [12, 12, 11] ball exp [None, None, None]
+== A3. one more setting each: walker density for the node-merge reading; theta and run length for the link-merge reading
+ merge=node, walkers per node 0.1: N end [11, 11, 11] stopped [138, 164, 164] ball exp [None, None, None] deg max [4, 4, 4]
+ merge=node, walkers per node 0.25: N end [11, 9, 10] stopped [64, 81, 54] ball exp [None, None, None] deg max [4, 4, 5]
+ merge=node, walkers per node 0.5: N end [11, 11, 11] stopped [35, 40, 41] ball exp [None, None, None] deg max [5, 9, 3]
+ merge=link, theta 0.25, 4000 steps: N end [103, 142, 166] stopped [3999, 3999, 3999] ball exp [1.17, 1.43, 1.3] deg max [7, 10, 7] N every 800 steps (seed 1): [561, 107, 81, 106, 100, 103]
+ merge=link, theta 0.3, 4000 steps: N end [148, 192, 247] stopped [3999, 3999, 3999] ball exp [1.3, 1.29, 1.35] deg max [5, 7, 6] N every 800 steps (seed 1): [566, 142, 164, 165, 158, 148]
+ merge=link, theta 0.35, 4000 steps: N end [237, 318, 393] stopped [3999, 3999, 3999] ball exp [1.5, 1.47, 1.58] deg max [12, 7, 6] N every 800 steps (seed 1): [574, 231, 247, 250, 230, 237]
+ merge=link, theta 0.5, 4000 steps: N end [895, 1494, 7238] stopped [3999, 3999, 3999] ball exp [1.53, 1.47, 2.41] deg max [14, 8, 26] N every 800 steps (seed 1): [598, 1062, 970, 918, 1029, 895]
+== A4. does the settled node count follow the number of walkers (put in at the start) rather than the region? link merge, theta 0.3, walkers 1 per start node
+ L 12 (walkers 144): N end [53, 73, 62]  N per walker [0.368, 0.507, 0.431]  ball exp [1.05, 1.24, 0.99]
+ L 24 (walkers 576): N end [150, 186, 246]  N per walker [0.26, 0.323, 0.427]  ball exp [1.41, 1.37, 1.44]
+ L 36 (walkers 1296): N end [471, 459, 448]  N per walker [0.363, 0.354, 0.346]  ball exp [1.61, 1.68, 1.49]
+== F. COS-024: a bubble (the past cone of one late gate) in a grown layered gate graph; and how evenly the first NOR's descendants reach a layer
+ k=3 out, far pairing, 20 layers, 8090 gates, last layer sizes [799, 1199, 1798, 2697]: share of the layer j back inside one late gate's past cone: {1: 0.001, 2: 0.003, 4: 0.03, 8: 0.895, 12: 1.0, 20: 1.0}; paths from the first NOR to the last wires: spread (std/mean) 0.01, max/min 2.0
+ k=3 out, local pairing, 20 layers, 8090 gates, last layer sizes [799, 1199, 1798, 2697]: share of the layer j back inside one late gate's past cone: {1: 0.001, 2: 0.001, 4: 0.004, 8: 0.018, 12: 0.083, 20: 1.0}; paths from the first NOR to the last wires: spread (std/mean) 0.17, max/min 36.0
+ k=4 out, far pairing, 13 layers, 16383 gates, last layer sizes [1024, 2048, 4096, 8192]: share of the layer j back inside one late gate's past cone: {1: 0.0, 2: 0.002, 4: 0.031, 8: 0.996, 12: 1.0, 13: 1.0}; paths from the first NOR to the last wires: spread (std/mean) 0.00, max/min 1.0
+ k=4 out, local pairing, 13 layers, 16383 gates, last layer sizes [1024, 2048, 4096, 8192]: share of the layer j back inside one late gate's past cone: {1: 0.0, 2: 0.0, 4: 0.002, 8: 0.031, 12: 0.5, 13: 1.0}; paths from the first NOR to the last wires: spread (std/mean) 0.00, max/min 1.0
+== A2. the older per-cell recursion e' = (1 - beta P) e + H/3, walkers independent Poisson per cell each step (stationary lazy walk, idealised)
+ lam 1.5 theta 0.5 beta 0.02: e* by seed [4.174, 4.16, 4.159]  theta^2/(3 beta) = 4.167  (cells with beta P > 1: 4)
+ lam 3.0 theta 0.5 beta 0.01: e* by seed [8.339, 8.343, 8.33]  theta^2/(3 beta) = 8.333  (cells with beta P > 1: 4)
+ lam 1.5 theta 0.25 beta 0.02: e* by seed [1.045, 1.041, 1.032]  theta^2/(3 beta) = 1.042  (cells with beta P > 1: 4)
+ lam 1.5 theta 0.5 beta 0.04: e* by seed [2.087, 2.079, 2.079]  theta^2/(3 beta) = 2.083  (cells with beta P > 1: 1267)
+== B. COS-019: runs 343 to 345
+ r_s / R at critical density (symbolic, G c H0 free): 1
+ seed 5 Omega 0.5: K +0.2972 W -0.6028 K+W -0.3056 | partition sum - whole: shells +0.0e+00 octants +5.6e-17 cells +0.0e+00 | 20 cells range -0.057..-0.000 | own-energy mean -0.306
+ seed 5 Omega 1.0: K +0.5943 W -0.6028 K+W -0.0084 | partition sum - whole: shells -1.6e-17 octants -1.7e-18 cells -1.7e-18 | 20 cells range -0.039..+0.014 | own-energy mean -0.009
+ seed 5 Omega 2.0: K +1.1887 W -0.6028 K+W +0.5859 | partition sum - whole: shells +0.0e+00 octants +0.0e+00 cells +0.0e+00 | 20 cells range -0.010..+0.059 | own-energy mean +0.585
+ seed 6 Omega 0.5: K +0.3024 W -0.5974 K+W -0.2950 | partition sum - whole: shells +0.0e+00 octants +0.0e+00 cells +0.0e+00 | 20 cells range -0.040..-0.003 | own-energy mean -0.296
+ seed 6 Omega 1.0: K +0.6048 W -0.5974 K+W +0.0074 | partition sum - whole: shells +1.7e-17 octants -1.7e-18 cells -3.5e-18 | 20 cells range -0.017..+0.010 | own-energy mean +0.007
+ seed 6 Omega 2.0: K +1.2097 W -0.5974 K+W +0.6123 | partition sum - whole: shells +0.0e+00 octants -1.1e-16 cells -1.1e-16 | 20 cells range -0.007..+0.068 | own-energy mean +0.612
+ seed 7 Omega 0.5: K +0.3014 W -0.5980 K+W -0.2966 | partition sum - whole: shells +0.0e+00 octants -5.6e-17 cells +0.0e+00 | 20 cells range -0.050..-0.002 | own-energy mean -0.297
+ seed 7 Omega 1.0: K +0.6028 W -0.5980 K+W +0.0049 | partition sum - whole: shells -1.6e-17 octants +8.7e-19 cells -8.7e-19 | 20 cells range -0.034..+0.011 | own-energy mean +0.004
+ seed 7 Omega 2.0: K +1.2057 W -0.5980 K+W +0.6077 | partition sum - whole: shells +0.0e+00 octants +0.0e+00 cells +0.0e+00 | 20 cells range -0.028..+0.051 | own-energy mean +0.607
+ run 345 redone: Omega 0.5: mean U 0.301  mean alpha 0.849  range 0.81..0.88
+ run 345 redone: Omega 1.0: mean U 0.603  mean alpha 0.699  range 0.62..0.76
+ run 345 redone: Omega 2.0: mean U 1.206  mean alpha 0.397  range 0.23..0.51
+ run 345 redone: Omega 3.33: mean U 2.007  mean alpha -0.004  range -0.28..0.19
+ exhaustive: 4140 set partitions of 8 places (Bell 8 = 4140), integer deviations [5, 8, 5, 5, 7, 9, -3, -4]: partitions whose parts do not sum to the whole: 0
+== C. COS-016
+  {'inputs': (0, 0), 'nor': 1, 'ones_minus_zeros_in': -2, 'ones_minus_zeros_out': 1, 'record_ones_minus_zeros': -1}
+  {'inputs': (0, 1), 'nor': 0, 'ones_minus_zeros_in': 0, 'ones_minus_zeros_out': -1, 'record_ones_minus_zeros': -1}
+  {'inputs': (1, 0), 'nor': 0, 'ones_minus_zeros_in': 0, 'ones_minus_zeros_out': -1, 'record_ones_minus_zeros': -1}
+  {'inputs': (1, 1), 'nor': 0, 'ones_minus_zeros_in': 2, 'ones_minus_zeros_out': -1, 'record_ones_minus_zeros': 1}
+ NOR of an empty list of inputs: 1
+ plain NOR layers from the first NOR's 1, every later gate reads copies of one wire: [1, 0, 1, 0, 1, 0, 1]
+== D. COS-025
+ quantum (amplitudes put in) seed 21: readable L-R difference at layers 0, 10, 40: +2.000 -0.080 +0.007; backward fidelity 1.0000000000
+ quantum (amplitudes put in) seed 22: readable L-R difference at layers 0, 10, 40: +2.000 +0.015 -0.017; backward fidelity 1.0000000000
+ quantum (amplitudes put in) seed 23: readable L-R difference at layers 0, 10, 40: +2.000 -0.032 +0.001; backward fidelity 1.0000000000
+ whole bits, 400 random reversible wirings, layer 0: mean gradient +2.000, rms 2.000, share of single nets with |gradient|<0.1 0.00, entropy of one site across wirings 0.000 bits
+ whole bits, 400 random reversible wirings, layer 2: mean gradient -0.055, rms 0.571, share of single nets with |gradient|<0.1 0.25, entropy of one site across wirings 0.998 bits
+ whole bits, 400 random reversible wirings, layer 5: mean gradient +0.021, rms 0.577, share of single nets with |gradient|<0.1 0.24, entropy of one site across wirings 0.998 bits
+ whole bits, 400 random reversible wirings, layer 10: mean gradient -0.022, rms 0.611, share of single nets with |gradient|<0.1 0.23, entropy of one site across wirings 0.999 bits
+ whole bits, 400 random reversible wirings, layer 20: mean gradient +0.000, rms 0.549, share of single nets with |gradient|<0.1 0.22, entropy of one site across wirings 0.998 bits
+ whole bits, 400 random reversible wirings, layer 40: mean gradient +0.023, rms 0.583, share of single nets with |gradient|<0.1 0.20, entropy of one site across wirings 0.997 bits
+ run backwards: 400 of 400 nets return exactly to the start
+== E. BOT-181 numbers (cited from COS-021/022) and BOT-182
+ r = 0.8113  h = 1.1887  ln(2/h) = 0.5203  clock r/h = 0.6825  heat share h/2 = 0.5944
+ wires entering day d for two in, 2 out, from 2 wires (COS-039 with no fed ticks): [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+ wires entering day d for two in, 3 out, from 2 wires (COS-039 with no fed ticks): [2.0, 3.0, 4.5, 6.75, 10.12, 15.19, 22.78, 34.17, 51.26]
+ wires entering day d for two in, 4 out, from 2 wires (COS-039 with no fed ticks): [2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0, 256.0, 512.0]
+done in 37s

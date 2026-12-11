@@ -1,0 +1,10 @@
+N1. R_00 - (1/2)[2 d_t div f - lap a - 3 b_tt] = 0
+    R_01 - (1/2)[-2 d_1 d_t b + d_1 div f - lap f_1] = 0
+N2. paper III's labelling: R_00 = 0; R_0i = [0, 0, 0]
+    its clock contains the acceleration: True
+N3. after the relabelling of time: clock - 2U = 0 ; contains the acceleration: False
+    flow + (7/2) V + (1/2) W = [0, 0, 0]
+    div f' - 3 dU/dt = 0 ; paper III: div f - 4 dU/dt = 0
+    count-down's labelling: R_00 = 0; R_0i = [0, 0, 0]
+N4. mixed: the count-down's clock with paper III's flow: R_00 = M*(3*(z - zeta(t))**2*Derivative(zeta(t), t)**2 + ((z - zeta(t))*Derivative(zeta(t), (t, 2)) - Derivative(zeta(t), t)**2)*(x**2 + y**2 + (z - zeta(t))**2))/(x**2 + y**2 + (z - zeta(t))**2)**(5/2); R_0i = [0, 0, 0]
+    that R_00 - d_t^2 U = 0

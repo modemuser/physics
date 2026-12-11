@@ -1,0 +1,8731 @@
+{
+ "measured_from_memory": {
+  "alpha1_inv": "59.0192406",
+  "alpha2_inv": "29.584599",
+  "alpha3_inv": "8.47457627118644067796610169492",
+  "Lambda0_GeV": "10709561403508771929.8245614035",
+  "L_Z0": "39.304749682536647132500873799"
+ },
+ "A_census": {
+  "SM_carriers": {
+   "roots": 8,
+   "T_all": [
+    "0",
+    "2",
+    "3"
+   ],
+   "sumQ2": "2"
+  },
+  "LQ": {
+   "roots": 12,
+   "T_all": [
+    "5",
+    "3",
+    "2"
+   ],
+   "sumQ2": "34/3",
+   "Y_values": [
+    "-5/6",
+    "5/6"
+   ]
+  },
+  "slab5": {
+   "roots": 20,
+   "T_all": [
+    "3",
+    "3",
+    "3"
+   ],
+   "sumQ2": "8",
+   "Y_values": [
+    "-1",
+    "-1/6",
+    "-2/3",
+    "1",
+    "1/6",
+    "2/3"
+   ]
+  },
+  "ten_six": {
+   "roots": 60,
+   "T_all": [
+    "6",
+    "6",
+    "6"
+   ],
+   "sumQ2": "16"
+  },
+  "ten_six_doublets": {
+   "roots": 24,
+   "T_all": [
+    "18/5",
+    "6",
+    "0"
+   ],
+   "sumQ2": "12",
+   "Y_values": [
+    "-1/2",
+    "1/2"
+   ]
+  },
+  "ten_six_triplets": {
+   "roots": 36,
+   "T_all": [
+    "12/5",
+    "0",
+    "6"
+   ],
+   "sumQ2": "4",
+   "Y_values": [
+    "-1/3",
+    "1/3"
+   ]
+  },
+  "su4_15": {
+   "roots": 12,
+   "T_all": [
+    "0",
+    "0",
+    "0"
+   ],
+   "sumQ2": "0",
+   "Y_values": [
+    "0"
+   ]
+  },
+  "spinor128": {
+   "roots": 128,
+   "T_all": [
+    "16",
+    "16",
+    "16"
+   ],
+   "sumQ2": "128/3"
+  },
+  "total_states": 248,
+  "T_all_total": [
+   "30",
+   "30",
+   "30"
+  ]
+ },
+ "A_coefficients": {
+  "pair|SM_carriers|V": {
+   "b": [
+    "0",
+    "-22/3",
+    "-11"
+   ],
+   "b_EM": "-22/3"
+  },
+  "pair|SM_carriers|F": {
+   "b": [
+    "0",
+    "2/3",
+    "1"
+   ],
+   "b_EM": "2/3"
+  },
+  "pair|SM_carriers|S": {
+   "b": [
+    "0",
+    "1/3",
+    "1/2"
+   ],
+   "b_EM": "1/3"
+  },
+  "pair|LQ|V": {
+   "b": [
+    "-55/3",
+    "-11",
+    "-22/3"
+   ],
+   "b_EM": "-374/9"
+  },
+  "pair|LQ|F": {
+   "b": [
+    "5/3",
+    "1",
+    "2/3"
+   ],
+   "b_EM": "34/9"
+  },
+  "pair|LQ|S": {
+   "b": [
+    "5/6",
+    "1/2",
+    "1/3"
+   ],
+   "b_EM": "17/9"
+  },
+  "pair|slab5|V": {
+   "b": [
+    "-11",
+    "-11",
+    "-11"
+   ],
+   "b_EM": "-88/3"
+  },
+  "pair|slab5|F": {
+   "b": [
+    "1",
+    "1",
+    "1"
+   ],
+   "b_EM": "8/3"
+  },
+  "pair|slab5|S": {
+   "b": [
+    "1/2",
+    "1/2",
+    "1/2"
+   ],
+   "b_EM": "4/3"
+  },
+  "pair|ten_six|V": {
+   "b": [
+    "-22",
+    "-22",
+    "-22"
+   ],
+   "b_EM": "-176/3"
+  },
+  "pair|ten_six|F": {
+   "b": [
+    "2",
+    "2",
+    "2"
+   ],
+   "b_EM": "16/3"
+  },
+  "pair|ten_six|S": {
+   "b": [
+    "1",
+    "1",
+    "1"
+   ],
+   "b_EM": "8/3"
+  },
+  "pair|spinor128|V": {
+   "b": [
+    "-176/3",
+    "-176/3",
+    "-176/3"
+   ],
+   "b_EM": "-1408/9"
+  },
+  "pair|spinor128|F": {
+   "b": [
+    "16/3",
+    "16/3",
+    "16/3"
+   ],
+   "b_EM": "128/9"
+  },
+  "pair|spinor128|S": {
+   "b": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_EM": "64/9"
+  },
+  "double|SM_carriers|V": {
+   "b": [
+    "0",
+    "-22/3",
+    "-11"
+   ],
+   "b_EM": "-22/3"
+  },
+  "double|SM_carriers|F": {
+   "b": [
+    "0",
+    "4/3",
+    "2"
+   ],
+   "b_EM": "4/3"
+  },
+  "double|SM_carriers|S": {
+   "b": [
+    "0",
+    "2/3",
+    "1"
+   ],
+   "b_EM": "2/3"
+  },
+  "double|LQ|V": {
+   "b": [
+    "-55/3",
+    "-11",
+    "-22/3"
+   ],
+   "b_EM": "-374/9"
+  },
+  "double|LQ|F": {
+   "b": [
+    "10/3",
+    "2",
+    "4/3"
+   ],
+   "b_EM": "68/9"
+  },
+  "double|LQ|S": {
+   "b": [
+    "5/3",
+    "1",
+    "2/3"
+   ],
+   "b_EM": "34/9"
+  },
+  "double|slab5|V": {
+   "b": [
+    "-11",
+    "-11",
+    "-11"
+   ],
+   "b_EM": "-88/3"
+  },
+  "double|slab5|F": {
+   "b": [
+    "2",
+    "2",
+    "2"
+   ],
+   "b_EM": "16/3"
+  },
+  "double|slab5|S": {
+   "b": [
+    "1",
+    "1",
+    "1"
+   ],
+   "b_EM": "8/3"
+  },
+  "double|ten_six|V": {
+   "b": [
+    "-22",
+    "-22",
+    "-22"
+   ],
+   "b_EM": "-176/3"
+  },
+  "double|ten_six|F": {
+   "b": [
+    "4",
+    "4",
+    "4"
+   ],
+   "b_EM": "32/3"
+  },
+  "double|ten_six|S": {
+   "b": [
+    "2",
+    "2",
+    "2"
+   ],
+   "b_EM": "16/3"
+  },
+  "double|spinor128|V": {
+   "b": [
+    "-176/3",
+    "-176/3",
+    "-176/3"
+   ],
+   "b_EM": "-1408/9"
+  },
+  "double|spinor128|F": {
+   "b": [
+    "32/3",
+    "32/3",
+    "32/3"
+   ],
+   "b_EM": "256/9"
+  },
+  "double|spinor128|S": {
+   "b": [
+    "16/3",
+    "16/3",
+    "16/3"
+   ],
+   "b_EM": "128/9"
+  }
+ },
+ "coordinator_check": {
+  "L_Planck_to_MZ": "39.43577794494305122528639568",
+  "SM_fermions_only_bEM": "32/3",
+  "per_efold": "1.69765272631355024820142680931",
+  "SM_fermions_only_alphaEMinv": "66.9482559425283467900183367383",
+  "SM_full_with_W_and_H_bEM": "11/3",
+  "SM_full_alphaEMinv": "23.0134629802441192090688032538",
+  "four_copies_fermions_only": "89.2643412567044623866911156511",
+  "ten_six_F_pair_bEM": "16/3",
+  "ten_six_F_double_bEM": "32/3",
+  "sumQ2_ten_six_all_60_roots": "16",
+  "sumQ2_3gen_Weyl": "16 (3 x 16/3, see below)"
+ },
+ "B_variants": {
+  "pair|gauge|LQ=V|slab5=V|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "-136.996",
+    "-136.579",
+    "-137.622"
+   ],
+   "reachable": [
+    false,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "-21.9",
+    "-21.8333",
+    "-22.0"
+   ],
+   "inducible_sign": [
+    true,
+    false,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "13.0678",
+     "log10_M4": "-171.487",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.6162"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "16.8942",
+     "log10_M4": "-114.091",
+     "pred_alpha_inv": [
+      "69.3024",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "89.1804",
+    "log10_MX": "13.7056",
+    "log10_M4": "-1310.64",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "-82/3",
+    "-20",
+    "-49/3"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|gauge|LQ=V|slab5=V|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "-143.878",
+    "-143.878",
+    "-143.878"
+   ],
+   "reachable": [
+    false,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "-23.0",
+    "-23.0",
+    "-23.0"
+   ],
+   "inducible_sign": [
+    true,
+    false,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "13.0131",
+     "log10_M4": "-177.572",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "14.0572"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "16.9871",
+     "log10_M4": "-114.486",
+     "pred_alpha_inv": [
+      "69.6019",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "-7.72278e+30",
+    "log10_MX": "13.0",
+    "log10_M4": "1.33218e+32",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "-853/30",
+    "-127/6",
+    "-52/3"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|gauge|LQ=V|slab5=F|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "-61.9299",
+    "-61.5129",
+    "-62.5555"
+   ],
+   "reachable": [
+    false,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "-9.9",
+    "-9.83333",
+    "-10.0"
+   ],
+   "inducible_sign": [
+    true,
+    false,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "13.0678",
+     "log10_M4": "-117.83",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.6162"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "16.8942",
+     "log10_M4": "-94.8712",
+     "pred_alpha_inv": [
+      "69.3024",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "89.1804",
+    "log10_MX": "13.7056",
+    "log10_M4": "-631.364",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "-46/3",
+    "-8",
+    "-13/3"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|gauge|LQ=V|slab5=F|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "-68.811",
+    "-68.811",
+    "-68.811"
+   ],
+   "reachable": [
+    false,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "-11.0",
+    "-11.0",
+    "-11.0"
+   ],
+   "inducible_sign": [
+    true,
+    false,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "13.0131",
+     "log10_M4": "-123.422",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "14.0572"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "16.9871",
+     "log10_M4": "-96.1014",
+     "pred_alpha_inv": [
+      "69.6019",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "1.24163e+31",
+    "log10_MX": "16.0",
+    "log10_M4": "-1.02435e+32",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "-493/30",
+    "-55/6",
+    "-16/3"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|gauge|LQ=V|slab5=S|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "-65.0577",
+    "-64.6406",
+    "-65.6832"
+   ],
+   "reachable": [
+    false,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "-10.4",
+    "-10.3333",
+    "-10.5"
+   ],
+   "inducible_sign": [
+    true,
+    false,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "13.0678",
+     "log10_M4": "-120.065",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.6162"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "16.8942",
+     "log10_M4": "-95.672",
+     "pred_alpha_inv": [
+      "69.3024",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "89.1804",
+    "log10_MX": "13.7056",
+    "log10_M4": "-659.667",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "-95/6",
+    "-17/2",
+    "-29/6"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|gauge|LQ=V|slab5=S|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "-71.9388",
+    "-71.9388",
+    "-71.9388"
+   ],
+   "reachable": [
+    false,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "-11.5",
+    "-11.5",
+    "-11.5"
+   ],
+   "inducible_sign": [
+    true,
+    false,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "13.0131",
+     "log10_M4": "-125.679",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "14.0572"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "16.9871",
+     "log10_M4": "-96.8674",
+     "pred_alpha_inv": [
+      "69.6019",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "1.24163e+31",
+    "log10_MX": "16.0",
+    "log10_M4": "-1.07091e+32",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "-254/15",
+    "-29/3",
+    "-35/6"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|gauge|LQ=F|slab5=V|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "-11.8855",
+    "-61.5129",
+    "-87.5776"
+   ],
+   "reachable": [
+    false,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "-1.9",
+    "-9.83333",
+    "-14.0"
+   ],
+   "inducible_sign": [
+    true,
+    false,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "84.6112",
+     "log10_M4": "311.431",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.6162"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "42.5208",
+     "log10_M4": "58.8882",
+     "pred_alpha_inv": [
+      "69.3024",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "89.1804",
+    "log10_MX": "919.404",
+    "log10_M4": "4802.83",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "-22/3",
+    "-8",
+    "-25/3"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|gauge|LQ=F|slab5=V|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "-18.7666",
+    "-68.811",
+    "-93.8332"
+   ],
+   "reachable": [
+    false,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "-3.0",
+    "-11.0",
+    "-15.0"
+   ],
+   "inducible_sign": [
+    true,
+    false,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "78.6492",
+     "log10_M4": "327.826",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "9.24645"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "66.0118",
+     "log10_M4": "240.944",
+     "pred_alpha_inv": [
+      "62.4155",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "19.9951",
+    "log10_MX": "89.1804",
+    "log10_M4": "392.264",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "-253/30",
+    "-55/6",
+    "-28/3"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|gauge|LQ=F|slab5=F|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "63.181",
+    "13.5537",
+    "-12.5111"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "10.1",
+    "2.16667",
+    "-2.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "84.6112",
+     "log10_M4": "-278.802",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.6162"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "42.5208",
+     "log10_M4": "-152.531",
+     "pred_alpha_inv": [
+      "69.3024",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "89.1804",
+    "log10_MX": "919.404",
+    "log10_M4": "-2669.19",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "14/3",
+    "4",
+    "11/3"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|gauge|LQ=F|slab5=F|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "56.2999",
+    "6.25555",
+    "-18.7666"
+   ],
+   "reachable": [
+    false,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "9.0",
+    "1.0",
+    "-3.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "78.6492",
+     "log10_M4": "-208.749",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "9.24645"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "66.0118",
+     "log10_M4": "-181.895",
+     "pred_alpha_inv": [
+      "62.4155",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "19.9951",
+    "log10_MX": "89.1804",
+    "log10_M4": "-230.404",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "107/30",
+    "17/6",
+    "8/3"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|gauge|LQ=F|slab5=S|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "60.0532",
+    "10.4259",
+    "-15.6389"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "9.6",
+    "1.66667",
+    "-2.5"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "84.6112",
+     "log10_M4": "-254.209",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.6162"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "42.5208",
+     "log10_M4": "-143.722",
+     "pred_alpha_inv": [
+      "69.3024",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "89.1804",
+    "log10_MX": "919.404",
+    "log10_M4": "-2357.85",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "25/6",
+    "7/2",
+    "19/6"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|gauge|LQ=F|slab5=S|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "53.1721",
+    "3.12777",
+    "-21.8944"
+   ],
+   "reachable": [
+    false,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "8.5",
+    "0.5",
+    "-3.5"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "78.6492",
+     "log10_M4": "-186.392",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "9.24645"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "66.0118",
+     "log10_M4": "-164.276",
+     "pred_alpha_inv": [
+      "62.4155",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "19.9951",
+    "log10_MX": "89.1804",
+    "log10_M4": "-204.46",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "46/15",
+    "7/3",
+    "13/6"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|gauge|LQ=S|slab5=V|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "-17.0985",
+    "-64.6406",
+    "-89.6628"
+   ],
+   "reachable": [
+    false,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "-2.73333",
+    "-10.3333",
+    "-14.3333"
+   ],
+   "inducible_sign": [
+    true,
+    false,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "150.193",
+     "log10_M4": "754.105",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.6162"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "66.0118",
+     "log10_M4": "217.453",
+     "pred_alpha_inv": [
+      "69.3024",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "89.1804",
+    "log10_MX": "1749.63",
+    "log10_M4": "10406.8",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "-49/6",
+    "-17/2",
+    "-26/3"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|gauge|LQ=S|slab5=V|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "-23.9796",
+    "-71.9388",
+    "-95.9184"
+   ],
+   "reachable": [
+    false,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "-3.83333",
+    "-11.5",
+    "-15.3333"
+   ],
+   "inducible_sign": [
+    true,
+    false,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "128.332",
+     "log10_M4": "710.384",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "5.60501"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": {
+    "log10_Lambda": "16.9871",
+    "log10_MX": "89.1804",
+    "log10_M4": "444.153",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "-139/15",
+    "-29/3",
+    "-29/3"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|gauge|LQ=S|slab5=F|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "57.9681",
+    "10.4259",
+    "-14.5963"
+   ],
+   "reachable": [
+    false,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "9.26667",
+    "1.66667",
+    "-2.33333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "150.193",
+     "log10_M4": "-426.36",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.6162"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "66.0118",
+     "log10_M4": "-205.386",
+     "pred_alpha_inv": [
+      "69.3024",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "89.1804",
+    "log10_MX": "1749.63",
+    "log10_M4": "-4537.19",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "23/6",
+    "7/2",
+    "10/3"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|gauge|LQ=S|slab5=F|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "51.087",
+    "3.12777",
+    "-20.8518"
+   ],
+   "reachable": [
+    false,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "8.16667",
+    "0.5",
+    "-3.33333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "128.332",
+     "log10_M4": "-273.337",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "5.60501"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": {
+    "log10_Lambda": "16.9871",
+    "log10_MX": "89.1804",
+    "log10_M4": "-205.588",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "41/15",
+    "7/3",
+    "7/3"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|gauge|LQ=S|slab5=S|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "54.8403",
+    "7.29814",
+    "-17.724"
+   ],
+   "reachable": [
+    false,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "8.76667",
+    "1.16667",
+    "-2.83333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "150.193",
+     "log10_M4": "-377.174",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.6162"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "66.0118",
+     "log10_M4": "-187.767",
+     "pred_alpha_inv": [
+      "69.3024",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "89.1804",
+    "log10_MX": "1749.63",
+    "log10_M4": "-3914.52",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "10/3",
+    "3",
+    "17/6"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|gauge|LQ=S|slab5=S|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "47.9592",
+    "0.0",
+    "-23.9796"
+   ],
+   "reachable": [
+    false,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "7.66667",
+    "0.0",
+    "-3.83333"
+   ],
+   "inducible_sign": [
+    true,
+    false,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "128.332",
+     "log10_M4": "-232.349",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "5.60501"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": {
+    "log10_Lambda": "16.9871",
+    "log10_MX": "89.1804",
+    "log10_M4": "-178.515",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "67/30",
+    "11/6",
+    "11/6"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|gauge|LQ=F|slab5=F|(10,6)=F|carrier-roots walkers": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "-19.8092",
+    "-43.7888"
+   ],
+   "alpha_inv_all_light": [
+    "63.181",
+    "17.724",
+    "-6.25555"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "10.1",
+    "2.83333",
+    "-1.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": "difference independent of M_X",
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": "singular",
+   "b_SM_light": [
+    "41/10",
+    "-19/6",
+    "-7"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "14/3",
+    "14/3",
+    "14/3"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|matter|LQ=V|slab5=V|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "46.4996",
+    "46.9166",
+    "45.874"
+   ],
+   "reachable": [
+    false,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "7.43333",
+    "7.5",
+    "7.33333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": "difference independent of M_X",
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": "singular",
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "2",
+    "2",
+    "2"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|matter|LQ=V|slab5=V|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "39.6185",
+    "39.6185",
+    "39.6185"
+   ],
+   "reachable": [
+    false,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "6.33333",
+    "6.33333",
+    "6.33333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-1202.84",
+     "log10_M4": "775.494",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "103.171"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "347.584",
+     "log10_M4": "-193.52",
+     "pred_alpha_inv": [
+      "21.1406",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "8.73544e+32",
+    "log10_MX": "-1152.0",
+    "log10_M4": "4.14933e+33",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "9/10",
+    "5/6",
+    "1"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|matter|LQ=V|slab5=F|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "52.7551",
+    "53.1721",
+    "52.1295"
+   ],
+   "reachable": [
+    false,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "8.43333",
+    "8.5",
+    "8.33333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": "difference independent of M_X",
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": "singular",
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "3",
+    "3",
+    "3"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|matter|LQ=V|slab5=F|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "45.874",
+    "45.874",
+    "45.874"
+   ],
+   "reachable": [
+    false,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "7.33333",
+    "7.33333",
+    "7.33333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-1202.84",
+     "log10_M4": "1691.89",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "103.171"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "347.584",
+     "log10_M4": "-439.936",
+     "pred_alpha_inv": [
+      "21.1406",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "3.7437e+32",
+    "log10_MX": "-64.0",
+    "log10_M4": "2.05904e+33",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "19/10",
+    "11/6",
+    "2"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|matter|LQ=V|slab5=S|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "49.6273",
+    "50.0444",
+    "49.0018"
+   ],
+   "reachable": [
+    false,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "7.93333",
+    "8.0",
+    "7.83333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": "difference independent of M_X",
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": "singular",
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "5/2",
+    "5/2",
+    "5/2"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|matter|LQ=V|slab5=S|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "42.7462",
+    "42.7462",
+    "42.7462"
+   ],
+   "reachable": [
+    false,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "6.83333",
+    "6.83333",
+    "6.83333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-1202.84",
+     "log10_M4": "1233.69",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "103.171"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "347.584",
+     "log10_M4": "-316.728",
+     "pred_alpha_inv": [
+      "21.1406",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "3.7437e+32",
+    "log10_MX": "-64.0",
+    "log10_M4": "1.91865e+33",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "7/5",
+    "4/3",
+    "3/2"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|matter|LQ=F|slab5=V|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "56.9255",
+    "53.1721",
+    "50.0444"
+   ],
+   "reachable": [
+    false,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "9.1",
+    "8.5",
+    "8.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-103.157",
+     "log10_M4": "286.746",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.6162"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-145.247",
+     "log10_M4": "381.45",
+     "pred_alpha_inv": [
+      "69.3024",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "89.1804",
+    "log10_MX": "-40.0214",
+    "log10_M4": "591.902",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "11/3",
+    "3",
+    "8/3"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|matter|LQ=F|slab5=V|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "50.0444",
+    "45.874",
+    "43.7888"
+   ],
+   "reachable": [
+    false,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "8.0",
+    "7.33333",
+    "7.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-92.0491",
+     "log10_M4": "164.56",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "21.7575"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-309.525",
+     "log10_M4": "463.588",
+     "pred_alpha_inv": [
+      "117.464",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "218.382",
+    "log10_MX": "89.1804",
+    "log10_M4": "1011.81",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "77/30",
+    "11/6",
+    "5/3"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|matter|LQ=F|slab5=F|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "63.181",
+    "59.4277",
+    "56.2999"
+   ],
+   "reachable": [
+    true,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "10.1",
+    "9.5",
+    "9.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-103.157",
+     "log10_M4": "378.387",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.6162"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-145.247",
+     "log10_M4": "504.658",
+     "pred_alpha_inv": [
+      "69.3024",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "89.1804",
+    "log10_MX": "-40.0214",
+    "log10_M4": "688.803",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "14/3",
+    "4",
+    "11/3"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|matter|LQ=F|slab5=F|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "56.2999",
+    "52.1295",
+    "50.0444"
+   ],
+   "reachable": [
+    false,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "9.0",
+    "8.33333",
+    "8.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-92.0491",
+     "log10_M4": "247.869",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "21.7575"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-309.525",
+     "log10_M4": "710.004",
+     "pred_alpha_inv": [
+      "117.464",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "218.382",
+    "log10_MX": "89.1804",
+    "log10_M4": "1108.71",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "107/30",
+    "17/6",
+    "8/3"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|matter|LQ=F|slab5=S|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "60.0532",
+    "56.2999",
+    "53.1721"
+   ],
+   "reachable": [
+    true,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "9.6",
+    "9.0",
+    "8.5"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-103.157",
+     "log10_M4": "332.566",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.6162"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-145.247",
+     "log10_M4": "443.054",
+     "pred_alpha_inv": [
+      "69.3024",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "89.1804",
+    "log10_MX": "-40.0214",
+    "log10_M4": "640.353",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "25/6",
+    "7/2",
+    "19/6"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|matter|LQ=F|slab5=S|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "53.1721",
+    "49.0018",
+    "46.9166"
+   ],
+   "reachable": [
+    false,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "8.5",
+    "7.83333",
+    "7.5"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-92.0491",
+     "log10_M4": "206.214",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "21.7575"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-309.525",
+     "log10_M4": "586.796",
+     "pred_alpha_inv": [
+      "117.464",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "218.382",
+    "log10_MX": "89.1804",
+    "log10_M4": "1060.26",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "46/15",
+    "7/3",
+    "13/6"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|matter|LQ=S|slab5=V|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "51.7125",
+    "50.0444",
+    "47.9592"
+   ],
+   "reachable": [
+    false,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "8.26667",
+    "8.0",
+    "7.66667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-225.344",
+     "log10_M4": "470.027",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.6162"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-309.525",
+     "log10_M4": "627.866",
+     "pred_alpha_inv": [
+      "69.3024",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "89.1804",
+    "log10_MX": "-169.223",
+    "log10_M4": "785.705",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "17/6",
+    "5/2",
+    "7/3"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|matter|LQ=S|slab5=V|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "44.8314",
+    "42.7462",
+    "41.7036"
+   ],
+   "reachable": [
+    false,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "7.16667",
+    "6.83333",
+    "6.66667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-184.615",
+     "log10_M4": "215.471",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "28.542"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": {
+    "log10_Lambda": "347.584",
+    "log10_MX": "89.1804",
+    "log10_M4": "1625.52",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "26/15",
+    "4/3",
+    "4/3"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|matter|LQ=S|slab5=F|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "57.9681",
+    "56.2999",
+    "54.2147"
+   ],
+   "reachable": [
+    false,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "9.26667",
+    "9.0",
+    "8.66667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-225.344",
+     "log10_M4": "653.307",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.6162"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-309.525",
+     "log10_M4": "874.281",
+     "pred_alpha_inv": [
+      "69.3024",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "89.1804",
+    "log10_MX": "-169.223",
+    "log10_M4": "979.507",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "23/6",
+    "7/2",
+    "10/3"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|matter|LQ=S|slab5=F|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "51.087",
+    "49.0018",
+    "47.9592"
+   ],
+   "reachable": [
+    false,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "8.16667",
+    "7.83333",
+    "7.66667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-184.615",
+     "log10_M4": "368.204",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "28.542"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": {
+    "log10_Lambda": "347.584",
+    "log10_MX": "89.1804",
+    "log10_M4": "1819.32",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "41/15",
+    "7/3",
+    "7/3"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|matter|LQ=S|slab5=S|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "54.8403",
+    "53.1721",
+    "51.087"
+   ],
+   "reachable": [
+    false,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "8.76667",
+    "8.5",
+    "8.16667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-225.344",
+     "log10_M4": "561.667",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.6162"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-309.525",
+     "log10_M4": "751.074",
+     "pred_alpha_inv": [
+      "69.3024",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "89.1804",
+    "log10_MX": "-169.223",
+    "log10_M4": "882.606",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "10/3",
+    "3",
+    "17/6"
+   ],
+   "higgs_put_in": true
+  },
+  "pair|matter|LQ=S|slab5=S|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "47.9592",
+    "45.874",
+    "44.8314"
+   ],
+   "reachable": [
+    false,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "7.66667",
+    "7.33333",
+    "7.16667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-184.615",
+     "log10_M4": "291.838",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "28.542"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": {
+    "log10_Lambda": "347.584",
+    "log10_MX": "89.1804",
+    "log10_M4": "1722.42",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "67/30",
+    "11/6",
+    "11/6"
+   ],
+   "higgs_put_in": false
+  },
+  "pair|matter|LQ=F|slab5=F|(10,6)=F|carrier-roots walkers": {
+   "alpha_inv_SM_only": [
+    "25.6477",
+    "26.0648",
+    "25.0222"
+   ],
+   "alpha_inv_all_light": [
+    "63.181",
+    "63.598",
+    "62.5555"
+   ],
+   "reachable": [
+    true,
+    true,
+    false
+   ],
+   "b_top_all_light": [
+    "10.1",
+    "10.1667",
+    "10.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": "difference independent of M_X",
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": "singular",
+   "b_SM_light": [
+    "41/10",
+    "25/6",
+    "4"
+   ],
+   "b_copy4": [
+    "4/3",
+    "4/3",
+    "4/3"
+   ],
+   "b_rest_X": [
+    "14/3",
+    "14/3",
+    "14/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|gauge|LQ=V|slab5=V|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "-90.4969",
+    "-89.6628",
+    "-91.748"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "-14.4667",
+    "-14.3333",
+    "-14.6667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "13.223",
+     "log10_M4": "-44.0381",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "12.3651"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "16.1183",
+     "log10_M4": "-24.4947",
+     "pred_alpha_inv": [
+      "66.8002",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "45.5702",
+    "log10_MX": "13.7056",
+    "log10_M4": "-183.436",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "-76/3",
+    "-18",
+    "-43/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|gauge|LQ=V|slab5=V|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "-104.259",
+    "-104.259",
+    "-104.259"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "-16.6667",
+    "-16.6667",
+    "-16.6667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "13.1155",
+     "log10_M4": "-49.939",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.232"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "16.3609",
+     "log10_M4": "-25.1922",
+     "pred_alpha_inv": [
+      "67.5826",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": "singular",
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "-413/15",
+    "-61/3",
+    "-49/3"
+   ],
+   "higgs_put_in": false
+  },
+  "double|gauge|LQ=V|slab5=F|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "-9.1748",
+    "-8.34073",
+    "-10.4259"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "-1.46667",
+    "-1.33333",
+    "-1.66667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "13.223",
+     "log10_M4": "-15.7301",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "12.3651"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "16.1183",
+     "log10_M4": "-10.3014",
+     "pred_alpha_inv": [
+      "66.8002",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "45.5702",
+    "log10_MX": "13.7056",
+    "log10_M4": "-28.0955",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "-37/3",
+    "-5",
+    "-4/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|gauge|LQ=V|slab5=F|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "-22.937",
+    "-22.937",
+    "-22.937"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "-3.66667",
+    "-3.66667",
+    "-3.66667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "13.1155",
+     "log10_M4": "-21.1068",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.232"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "16.3609",
+     "log10_M4": "-12.1817",
+     "pred_alpha_inv": [
+      "67.5826",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "-2.9564e+32",
+    "log10_MX": "64.0",
+    "log10_M4": "4.06504e+32",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "-218/15",
+    "-22/3",
+    "-10/3"
+   ],
+   "higgs_put_in": false
+  },
+  "double|gauge|LQ=V|slab5=S|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "-15.4303",
+    "-14.5963",
+    "-16.6815"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "-2.46667",
+    "-2.33333",
+    "-2.66667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "13.223",
+     "log10_M4": "-17.9077",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "12.3651"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "16.1183",
+     "log10_M4": "-11.3932",
+     "pred_alpha_inv": [
+      "66.8002",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "45.5702",
+    "log10_MX": "13.7056",
+    "log10_M4": "-40.0448",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "-40/3",
+    "-6",
+    "-7/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|gauge|LQ=V|slab5=S|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "-29.1925",
+    "-29.1925",
+    "-29.1925"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "-4.66667",
+    "-4.66667",
+    "-4.66667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "13.1155",
+     "log10_M4": "-23.3246",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "13.232"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "16.3609",
+     "log10_M4": "-13.1825",
+     "pred_alpha_inv": [
+      "67.5826",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "-7.79438e+30",
+    "log10_MX": "15.0",
+    "log10_M4": "1.36402e+31",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "-233/15",
+    "-25/3",
+    "-13/3"
+   ],
+   "higgs_put_in": false
+  },
+  "double|gauge|LQ=F|slab5=V|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "45.0399",
+    "-8.34073",
+    "-37.5333"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "7.2",
+    "-1.33333",
+    "-6.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "50.967",
+     "log10_M4": "55.0399",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "12.3651"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "35.0427",
+     "log10_M4": "25.1819",
+     "pred_alpha_inv": [
+      "66.8002",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "45.5702",
+    "log10_MX": "220.826",
+    "log10_M4": "360.255",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "-11/3",
+    "-5",
+    "-17/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|gauge|LQ=F|slab5=V|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "31.2777",
+    "-22.937",
+    "-50.0444"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "5.0",
+    "-3.66667",
+    "-8.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "48.0636",
+     "log10_M4": "75.0006",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "8.10907"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "51.0557",
+     "log10_M4": "83.2289",
+     "pred_alpha_inv": [
+      "57.411",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "18.6078",
+    "log10_MX": "45.5702",
+    "log10_M4": "68.7239",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "-88/15",
+    "-22/3",
+    "-23/3"
+   ],
+   "higgs_put_in": false
+  },
+  "double|gauge|LQ=F|slab5=F|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "126.362",
+    "72.9814",
+    "43.7888"
+   ],
+   "reachable": [
+    true,
+    true,
+    true
+   ],
+   "b_top_all_light": [
+    "20.2",
+    "11.6667",
+    "7.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "50.967",
+     "log10_M4": "-100.654",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "12.3651"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "35.0427",
+     "log10_M4": "-52.8813",
+     "pred_alpha_inv": [
+      "66.8002",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "45.5702",
+    "log10_MX": "220.826",
+    "log10_M4": "-494.116",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "28/3",
+    "8",
+    "22/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|gauge|LQ=F|slab5=F|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "112.6",
+    "58.3851",
+    "31.2777"
+   ],
+   "reachable": [
+    true,
+    true,
+    true
+   ],
+   "b_top_all_light": [
+    "18.0",
+    "9.33333",
+    "5.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "48.0636",
+     "log10_M4": "-66.5393",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "8.10907"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "51.0557",
+     "log10_M4": "-72.8975",
+     "pred_alpha_inv": [
+      "57.411",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "18.6078",
+    "log10_MX": "45.5702",
+    "log10_M4": "-62.7177",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "107/15",
+    "17/3",
+    "16/3"
+   ],
+   "higgs_put_in": false
+  },
+  "double|gauge|LQ=F|slab5=S|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "120.106",
+    "66.7258",
+    "37.5333"
+   ],
+   "reachable": [
+    true,
+    true,
+    true
+   ],
+   "b_top_all_light": [
+    "19.2",
+    "10.6667",
+    "6.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "50.967",
+     "log10_M4": "-88.6776",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "12.3651"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "35.0427",
+     "log10_M4": "-46.8765",
+     "pred_alpha_inv": [
+      "66.8002",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "45.5702",
+    "log10_MX": "220.826",
+    "log10_M4": "-428.395",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "25/3",
+    "7",
+    "19/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|gauge|LQ=F|slab5=S|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "106.344",
+    "52.1295",
+    "25.0222"
+   ],
+   "reachable": [
+    true,
+    true,
+    true
+   ],
+   "b_top_all_light": [
+    "17.0",
+    "8.33333",
+    "4.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "48.0636",
+     "log10_M4": "-55.6516",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "8.10907"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "51.0557",
+     "log10_M4": "-60.8878",
+     "pred_alpha_inv": [
+      "57.411",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "18.6078",
+    "log10_MX": "45.5702",
+    "log10_M4": "-52.6068",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "92/15",
+    "14/3",
+    "13/3"
+   ],
+   "higgs_put_in": false
+  },
+  "double|gauge|LQ=S|slab5=V|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "34.614",
+    "-14.5963",
+    "-41.7036"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "5.53333",
+    "-2.33333",
+    "-6.66667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "82.9042",
+     "log10_M4": "138.875",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "12.3651"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "51.0557",
+     "log10_M4": "67.2159",
+     "pred_alpha_inv": [
+      "66.8002",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "45.5702",
+    "log10_MX": "396.081",
+    "log10_M4": "820.3",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "-16/3",
+    "-6",
+    "-19/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|gauge|LQ=S|slab5=V|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "20.8518",
+    "-29.1925",
+    "-54.2147"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "3.33333",
+    "-4.66667",
+    "-8.66667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    false
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "72.2585",
+     "log10_M4": "161.497",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "4.56242"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": {
+    "log10_Lambda": "16.3609",
+    "log10_MX": "45.5702",
+    "log10_M4": "82.7668",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "-113/15",
+    "-25/3",
+    "-25/3"
+   ],
+   "higgs_put_in": false
+  },
+  "double|gauge|LQ=S|slab5=F|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "115.936",
+    "66.7258",
+    "39.6185"
+   ],
+   "reachable": [
+    true,
+    true,
+    true
+   ],
+   "b_top_all_light": [
+    "18.5333",
+    "10.6667",
+    "6.33333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "82.9042",
+     "log10_M4": "-172.513",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "12.3651"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "51.0557",
+     "log10_M4": "-88.9105",
+     "pred_alpha_inv": [
+      "66.8002",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "45.5702",
+    "log10_MX": "396.081",
+    "log10_M4": "-888.441",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "23/3",
+    "7",
+    "20/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|gauge|LQ=S|slab5=F|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "102.174",
+    "52.1295",
+    "27.1074"
+   ],
+   "reachable": [
+    true,
+    true,
+    true
+   ],
+   "b_top_all_light": [
+    "16.3333",
+    "8.33333",
+    "4.33333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "72.2585",
+     "log10_M4": "-97.9927",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "4.56242"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": {
+    "log10_Lambda": "16.3609",
+    "log10_MX": "45.5702",
+    "log10_M4": "-59.6283",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "82/15",
+    "14/3",
+    "14/3"
+   ],
+   "higgs_put_in": false
+  },
+  "double|gauge|LQ=S|slab5=S|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "109.681",
+    "60.4703",
+    "33.3629"
+   ],
+   "reachable": [
+    true,
+    true,
+    true
+   ],
+   "b_top_all_light": [
+    "17.5333",
+    "9.66667",
+    "5.33333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "82.9042",
+     "log10_M4": "-148.56",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "12.3651"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "51.0557",
+     "log10_M4": "-76.9008",
+     "pred_alpha_inv": [
+      "66.8002",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "45.5702",
+    "log10_MX": "396.081",
+    "log10_M4": "-756.999",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "20/3",
+    "6",
+    "17/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|gauge|LQ=S|slab5=S|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "95.9184",
+    "45.874",
+    "20.8518"
+   ],
+   "reachable": [
+    true,
+    true,
+    true
+   ],
+   "b_top_all_light": [
+    "15.3333",
+    "7.33333",
+    "3.33333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "72.2585",
+     "log10_M4": "-78.0319",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "4.56242"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": {
+    "log10_Lambda": "16.3609",
+    "log10_MX": "45.5702",
+    "log10_M4": "-48.6748",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "67/15",
+    "11/3",
+    "11/3"
+   ],
+   "higgs_put_in": false
+  },
+  "double|gauge|LQ=F|slab5=F|(10,6)=F|carrier-roots walkers": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "6.25555",
+    "-18.7666"
+   ],
+   "alpha_inv_all_light": [
+    "126.362",
+    "81.3221",
+    "56.2999"
+   ],
+   "reachable": [
+    true,
+    true,
+    true
+   ],
+   "b_top_all_light": [
+    "20.2",
+    "13.0",
+    "9.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": "difference independent of M_X",
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": "singular",
+   "b_SM_light": [
+    "41/5",
+    "1",
+    "-3"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "28/3",
+    "28/3",
+    "28/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|matter|LQ=V|slab5=V|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "92.9991",
+    "93.8332",
+    "91.748"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "14.8667",
+    "15.0",
+    "14.6667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": "difference independent of M_X",
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": "singular",
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "4",
+    "4",
+    "4"
+   ],
+   "higgs_put_in": true
+  },
+  "double|matter|LQ=V|slab5=V|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "79.2369",
+    "79.2369",
+    "79.2369"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "12.6667",
+    "12.6667",
+    "12.6667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-600.439",
+     "log10_M4": "429.268",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "103.171"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "174.772",
+     "log10_M4": "-55.2393",
+     "pred_alpha_inv": [
+      "21.1406",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "4.36772e+32",
+    "log10_MX": "-576.0",
+    "log10_M4": "2.07467e+33",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "9/5",
+    "5/3",
+    "2"
+   ],
+   "higgs_put_in": false
+  },
+  "double|matter|LQ=V|slab5=F|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "105.51",
+    "106.344",
+    "104.259"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "16.8667",
+    "17.0",
+    "16.6667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": "difference independent of M_X",
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": "singular",
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "6",
+    "6",
+    "6"
+   ],
+   "higgs_put_in": true
+  },
+  "double|matter|LQ=V|slab5=F|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "91.748",
+    "91.748",
+    "91.748"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "14.6667",
+    "14.6667",
+    "14.6667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-600.439",
+     "log10_M4": "893.869",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "103.171"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "174.772",
+     "log10_M4": "-172.046",
+     "pred_alpha_inv": [
+      "21.1406",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "1.87185e+32",
+    "log10_MX": "-32.0",
+    "log10_M4": "1.02952e+33",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "19/5",
+    "11/3",
+    "4"
+   ],
+   "higgs_put_in": false
+  },
+  "double|matter|LQ=V|slab5=S|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "99.2547",
+    "100.089",
+    "98.0035"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "15.8667",
+    "16.0",
+    "15.6667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": "difference independent of M_X",
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": "singular",
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "5",
+    "5",
+    "5"
+   ],
+   "higgs_put_in": true
+  },
+  "double|matter|LQ=V|slab5=S|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "85.4925",
+    "85.4925",
+    "85.4925"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "13.6667",
+    "13.6667",
+    "13.6667"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-600.439",
+     "log10_M4": "661.568",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "103.171"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "174.772",
+     "log10_M4": "-113.643",
+     "pred_alpha_inv": [
+      "21.1406",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "1.87185e+32",
+    "log10_MX": "-32.0",
+    "log10_M4": "9.59324e+32",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "14/5",
+    "8/3",
+    "3"
+   ],
+   "higgs_put_in": false
+  },
+  "double|matter|LQ=F|slab5=V|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "113.851",
+    "106.344",
+    "100.089"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "18.2",
+    "17.0",
+    "16.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-42.9171",
+     "log10_M4": "181.48",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "12.3651"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-58.8414",
+     "log10_M4": "217.31",
+     "pred_alpha_inv": [
+      "66.8002",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "45.5702",
+    "log10_MX": "-19.0307",
+    "log10_M4": "296.931",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "22/3",
+    "6",
+    "16/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|matter|LQ=F|slab5=V|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "100.089",
+    "91.748",
+    "87.5776"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "16.0",
+    "14.6667",
+    "14.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-37.2856",
+     "log10_M4": "119.533",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "20.6202"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-136.712",
+     "log10_M4": "256.245",
+     "pred_alpha_inv": [
+      "112.46",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "110.171",
+    "log10_MX": "45.5702",
+    "log10_M4": "506.884",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "77/15",
+    "11/3",
+    "10/3"
+   ],
+   "higgs_put_in": false
+  },
+  "double|matter|LQ=F|slab5=F|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "126.362",
+    "118.855",
+    "112.6"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "20.2",
+    "19.0",
+    "18.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-42.9171",
+     "log10_M4": "227.94",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "12.3651"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-58.8414",
+     "log10_M4": "275.713",
+     "pred_alpha_inv": [
+      "66.8002",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "45.5702",
+    "log10_MX": "-19.0307",
+    "log10_M4": "345.382",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "28/3",
+    "8",
+    "22/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|matter|LQ=F|slab5=F|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "112.6",
+    "104.259",
+    "100.089"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "18.0",
+    "16.6667",
+    "16.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-37.2856",
+     "log10_M4": "161.77",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "20.6202"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-136.712",
+     "log10_M4": "373.052",
+     "pred_alpha_inv": [
+      "112.46",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "110.171",
+    "log10_MX": "45.5702",
+    "log10_M4": "555.335",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "107/15",
+    "17/3",
+    "16/3"
+   ],
+   "higgs_put_in": false
+  },
+  "double|matter|LQ=F|slab5=S|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "120.106",
+    "112.6",
+    "106.344"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "19.2",
+    "18.0",
+    "17.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-42.9171",
+     "log10_M4": "204.71",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "12.3651"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-58.8414",
+     "log10_M4": "246.511",
+     "pred_alpha_inv": [
+      "66.8002",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "45.5702",
+    "log10_MX": "-19.0307",
+    "log10_M4": "321.156",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "25/3",
+    "7",
+    "19/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|matter|LQ=F|slab5=S|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "106.344",
+    "98.0035",
+    "93.8332"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "17.0",
+    "15.6667",
+    "15.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-37.2856",
+     "log10_M4": "140.651",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "20.6202"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-136.712",
+     "log10_M4": "314.649",
+     "pred_alpha_inv": [
+      "112.46",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "110.171",
+    "log10_MX": "45.5702",
+    "log10_M4": "531.109",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "92/15",
+    "14/3",
+    "13/3"
+   ],
+   "higgs_put_in": false
+  },
+  "double|matter|LQ=S|slab5=V|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "103.425",
+    "100.089",
+    "95.9184"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "16.5333",
+    "16.0",
+    "15.3333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-104.864",
+     "log10_M4": "274.4",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "12.3651"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-136.712",
+     "log10_M4": "334.116",
+     "pred_alpha_inv": [
+      "66.8002",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "45.5702",
+    "log10_MX": "-83.6316",
+    "log10_M4": "393.832",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "17/3",
+    "5",
+    "14/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|matter|LQ=S|slab5=V|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "89.6628",
+    "85.4925",
+    "83.4073"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "14.3333",
+    "13.6667",
+    "13.3333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-84.215",
+     "log10_M4": "145.344",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "27.4994"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": {
+    "log10_Lambda": "174.772",
+    "log10_MX": "45.5702",
+    "log10_M4": "813.738",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "52/15",
+    "8/3",
+    "8/3"
+   ],
+   "higgs_put_in": false
+  },
+  "double|matter|LQ=S|slab5=F|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "115.936",
+    "112.6",
+    "108.429"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "18.5333",
+    "18.0",
+    "17.3333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-104.864",
+     "log10_M4": "367.321",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "12.3651"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-136.712",
+     "log10_M4": "450.923",
+     "pred_alpha_inv": [
+      "66.8002",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "45.5702",
+    "log10_MX": "-83.6316",
+    "log10_M4": "490.734",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "23/3",
+    "7",
+    "20/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|matter|LQ=S|slab5=F|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "102.174",
+    "98.0035",
+    "95.9184"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "16.3333",
+    "15.6667",
+    "15.3333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-84.215",
+     "log10_M4": "222.778",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "27.4994"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": {
+    "log10_Lambda": "174.772",
+    "log10_MX": "45.5702",
+    "log10_M4": "910.64",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "82/15",
+    "14/3",
+    "14/3"
+   ],
+   "higgs_put_in": false
+  },
+  "double|matter|LQ=S|slab5=S|(10,6)=F": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "109.681",
+    "106.344",
+    "102.174"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "17.5333",
+    "17.0",
+    "16.3333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-104.864",
+     "log10_M4": "320.861",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "12.3651"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": {
+     "log10_MX": "-136.712",
+     "log10_M4": "392.52",
+     "pred_alpha_inv": [
+      "66.8002",
+      "29.5846",
+      "8.47458"
+     ],
+     "in_box": false
+    }
+   },
+   "Lambda_free": {
+    "log10_Lambda": "45.5702",
+    "log10_MX": "-83.6316",
+    "log10_M4": "442.283",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "20/3",
+    "6",
+    "17/3"
+   ],
+   "higgs_put_in": true
+  },
+  "double|matter|LQ=S|slab5=S|(10,6)=S": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "95.9184",
+    "91.748",
+    "89.6628"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "15.3333",
+    "14.6667",
+    "14.3333"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": {
+     "log10_MX": "-84.215",
+     "log10_M4": "184.061",
+     "pred_alpha_inv": [
+      "59.0192",
+      "29.5846",
+      "27.4994"
+     ],
+     "in_box": false
+    },
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": {
+    "log10_Lambda": "174.772",
+    "log10_MX": "45.5702",
+    "log10_M4": "862.189",
+    "sensible": false
+   },
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "67/15",
+    "11/3",
+    "11/3"
+   ],
+   "higgs_put_in": false
+  },
+  "double|matter|LQ=F|slab5=F|(10,6)=F|carrier-roots walkers": {
+   "alpha_inv_SM_only": [
+    "51.2955",
+    "52.1295",
+    "50.0444"
+   ],
+   "alpha_inv_all_light": [
+    "126.362",
+    "127.196",
+    "125.111"
+   ],
+   "reachable": [
+    true,
+    false,
+    false
+   ],
+   "b_top_all_light": [
+    "20.2",
+    "20.3333",
+    "20.0"
+   ],
+   "inducible_sign": [
+    true,
+    true,
+    true
+   ],
+   "Lambda_fixed": {
+    "LX_from_12": "difference independent of M_X",
+    "LX_from_23": "difference independent of M_X"
+   },
+   "Lambda_free": "singular",
+   "b_SM_light": [
+    "41/5",
+    "25/3",
+    "8"
+   ],
+   "b_copy4": [
+    "8/3",
+    "8/3",
+    "8/3"
+   ],
+   "b_rest_X": [
+    "28/3",
+    "28/3",
+    "28/3"
+   ],
+   "higgs_put_in": true
+  }
+ },
+ "B_count": 76,
+ "B_split_DT": {
+  "pair|gauge|LQ=V|slab5=V|(10,6)=F": "singular",
+  "pair|gauge|LQ=V|slab5=V|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|gauge|LQ=V|slab5=F|(10,6)=F": "singular",
+  "pair|gauge|LQ=V|slab5=F|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|gauge|LQ=V|slab5=S|(10,6)=F": "singular",
+  "pair|gauge|LQ=V|slab5=S|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|gauge|LQ=F|slab5=V|(10,6)=F": "singular",
+  "pair|gauge|LQ=F|slab5=V|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|gauge|LQ=F|slab5=F|(10,6)=F": "singular",
+  "pair|gauge|LQ=F|slab5=F|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|gauge|LQ=F|slab5=S|(10,6)=F": "singular",
+  "pair|gauge|LQ=F|slab5=S|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|gauge|LQ=S|slab5=V|(10,6)=F": "singular",
+  "pair|gauge|LQ=S|slab5=V|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|gauge|LQ=S|slab5=F|(10,6)=F": "singular",
+  "pair|gauge|LQ=S|slab5=F|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|gauge|LQ=S|slab5=S|(10,6)=F": "singular",
+  "pair|gauge|LQ=S|slab5=S|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|matter|LQ=V|slab5=V|(10,6)=F": "singular",
+  "pair|matter|LQ=V|slab5=V|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|matter|LQ=V|slab5=F|(10,6)=F": "singular",
+  "pair|matter|LQ=V|slab5=F|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|matter|LQ=V|slab5=S|(10,6)=F": "singular",
+  "pair|matter|LQ=V|slab5=S|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|matter|LQ=F|slab5=V|(10,6)=F": "singular",
+  "pair|matter|LQ=F|slab5=V|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|matter|LQ=F|slab5=F|(10,6)=F": "singular",
+  "pair|matter|LQ=F|slab5=F|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|matter|LQ=F|slab5=S|(10,6)=F": "singular",
+  "pair|matter|LQ=F|slab5=S|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|matter|LQ=S|slab5=V|(10,6)=F": "singular",
+  "pair|matter|LQ=S|slab5=V|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|matter|LQ=S|slab5=F|(10,6)=F": "singular",
+  "pair|matter|LQ=S|slab5=F|(10,6)=S": {
+   "feasible": false
+  },
+  "pair|matter|LQ=S|slab5=S|(10,6)=F": "singular",
+  "pair|matter|LQ=S|slab5=S|(10,6)=S": {
+   "feasible": false
+  },
+  "double|gauge|LQ=V|slab5=V|(10,6)=F": "singular",
+  "double|gauge|LQ=V|slab5=V|(10,6)=S": {
+   "feasible": false
+  },
+  "double|gauge|LQ=V|slab5=F|(10,6)=F": "singular",
+  "double|gauge|LQ=V|slab5=F|(10,6)=S": {
+   "feasible": false
+  },
+  "double|gauge|LQ=V|slab5=S|(10,6)=F": "singular",
+  "double|gauge|LQ=V|slab5=S|(10,6)=S": {
+   "feasible": false
+  },
+  "double|gauge|LQ=F|slab5=V|(10,6)=F": "singular",
+  "double|gauge|LQ=F|slab5=V|(10,6)=S": {
+   "feasible": false
+  },
+  "double|gauge|LQ=F|slab5=F|(10,6)=F": "singular",
+  "double|gauge|LQ=F|slab5=F|(10,6)=S": {
+   "feasible": false
+  },
+  "double|gauge|LQ=F|slab5=S|(10,6)=F": "singular",
+  "double|gauge|LQ=F|slab5=S|(10,6)=S": {
+   "feasible": false
+  },
+  "double|gauge|LQ=S|slab5=V|(10,6)=F": "singular",
+  "double|gauge|LQ=S|slab5=V|(10,6)=S": {
+   "feasible": false
+  },
+  "double|gauge|LQ=S|slab5=F|(10,6)=F": "singular",
+  "double|gauge|LQ=S|slab5=F|(10,6)=S": {
+   "feasible": false
+  },
+  "double|gauge|LQ=S|slab5=S|(10,6)=F": "singular",
+  "double|gauge|LQ=S|slab5=S|(10,6)=S": {
+   "feasible": false
+  },
+  "double|matter|LQ=V|slab5=V|(10,6)=F": "singular",
+  "double|matter|LQ=V|slab5=V|(10,6)=S": {
+   "feasible": false
+  },
+  "double|matter|LQ=V|slab5=F|(10,6)=F": "singular",
+  "double|matter|LQ=V|slab5=F|(10,6)=S": {
+   "feasible": false
+  },
+  "double|matter|LQ=V|slab5=S|(10,6)=F": "singular",
+  "double|matter|LQ=V|slab5=S|(10,6)=S": {
+   "feasible": false
+  },
+  "double|matter|LQ=F|slab5=V|(10,6)=F": "singular",
+  "double|matter|LQ=F|slab5=V|(10,6)=S": {
+   "feasible": false
+  },
+  "double|matter|LQ=F|slab5=F|(10,6)=F": "singular",
+  "double|matter|LQ=F|slab5=F|(10,6)=S": {
+   "feasible": false
+  },
+  "double|matter|LQ=F|slab5=S|(10,6)=F": "singular",
+  "double|matter|LQ=F|slab5=S|(10,6)=S": {
+   "feasible": false
+  },
+  "double|matter|LQ=S|slab5=V|(10,6)=F": "singular",
+  "double|matter|LQ=S|slab5=V|(10,6)=S": {
+   "feasible": false
+  },
+  "double|matter|LQ=S|slab5=F|(10,6)=F": "singular",
+  "double|matter|LQ=S|slab5=F|(10,6)=S": {
+   "feasible": false
+  },
+  "double|matter|LQ=S|slab5=S|(10,6)=F": "singular",
+  "double|matter|LQ=S|slab5=S|(10,6)=S": {
+   "feasible": false
+  }
+ },
+ "C_needed": {
+  "C01_SM": {
+   "ln_Lambda_over_MU": "9.66573",
+   "b_needed": "26.977"
+  },
+  "C15_nH6": {
+   "ln_Lambda_over_MU": "11.7242",
+   "b_needed": "21.0078"
+  },
+  "T28": {
+   "ln_Lambda_over_MU": "12.2584",
+   "b_needed": "19.7899"
+  }
+ },
+ "C_groups": {
+  "E8 all gauge|pair|gauge": {
+   "b_G": "-110",
+   "alphaU_inv_at_MU_C01_SM": "-169.218",
+   "alphaU_inv_at_MU_C15_nH6": "-205.257",
+   "alphaU_inv_at_MU_T28": "-214.609"
+  },
+  "E8 turns + root walkers|pair|gauge": {
+   "b_G": "-100",
+   "alphaU_inv_at_MU_C01_SM": "-153.835",
+   "alphaU_inv_at_MU_C15_nH6": "-186.597",
+   "alphaU_inv_at_MU_T28": "-195.099"
+  },
+  "SO(10)|(10,6)=F|pair|gauge": {
+   "b_G": "-22",
+   "alphaU_inv_at_MU_C01_SM": "-33.8437",
+   "alphaU_inv_at_MU_C15_nH6": "-41.0513",
+   "alphaU_inv_at_MU_T28": "-42.9218"
+  },
+  "SU(4)|(10,6)=F|pair|gauge": {
+   "b_G": "-6",
+   "alphaU_inv_at_MU_C01_SM": "-9.23009",
+   "alphaU_inv_at_MU_C15_nH6": "-11.1958",
+   "alphaU_inv_at_MU_T28": "-11.7059"
+  },
+  "SU(5)|slab5=F|(10,6)=F|pair|gauge": {
+   "b_G": "-10",
+   "alphaU_inv_at_MU_C01_SM": "-15.3835",
+   "alphaU_inv_at_MU_C15_nH6": "-18.6597",
+   "alphaU_inv_at_MU_T28": "-19.5099"
+  },
+  "SU(5)|slab5=S|(10,6)=F|pair|gauge": {
+   "b_G": "-21/2",
+   "alphaU_inv_at_MU_C01_SM": "-16.1527",
+   "alphaU_inv_at_MU_C15_nH6": "-19.5927",
+   "alphaU_inv_at_MU_T28": "-20.4854"
+  },
+  "SO(10)|(10,6)=S|pair|gauge": {
+   "b_G": "-23",
+   "alphaU_inv_at_MU_C01_SM": "-35.382",
+   "alphaU_inv_at_MU_C15_nH6": "-42.9173",
+   "alphaU_inv_at_MU_T28": "-44.8728"
+  },
+  "SU(4)|(10,6)=S|pair|gauge": {
+   "b_G": "-23/3",
+   "alphaU_inv_at_MU_C01_SM": "-11.794",
+   "alphaU_inv_at_MU_C15_nH6": "-14.3058",
+   "alphaU_inv_at_MU_T28": "-14.9576"
+  },
+  "SU(5)|slab5=F|(10,6)=S|pair|gauge": {
+   "b_G": "-11",
+   "alphaU_inv_at_MU_C01_SM": "-16.9218",
+   "alphaU_inv_at_MU_C15_nH6": "-20.5257",
+   "alphaU_inv_at_MU_T28": "-21.4609"
+  },
+  "SU(5)|slab5=S|(10,6)=S|pair|gauge": {
+   "b_G": "-23/2",
+   "alphaU_inv_at_MU_C01_SM": "-17.691",
+   "alphaU_inv_at_MU_C15_nH6": "-21.4587",
+   "alphaU_inv_at_MU_T28": "-22.4364"
+  },
+  "E8 all gauge|pair|matter": {
+   "b_G": "0",
+   "alphaU_inv_at_MU_C01_SM": "0.0",
+   "alphaU_inv_at_MU_C15_nH6": "0.0",
+   "alphaU_inv_at_MU_T28": "0.0"
+  },
+  "E8 turns + root walkers|pair|matter": {
+   "b_G": "10",
+   "alphaU_inv_at_MU_C01_SM": "15.3835",
+   "alphaU_inv_at_MU_C15_nH6": "18.6597",
+   "alphaU_inv_at_MU_T28": "19.5099"
+  },
+  "SO(10)|(10,6)=F|pair|matter": {
+   "b_G": "22/3",
+   "alphaU_inv_at_MU_C01_SM": "11.2812",
+   "alphaU_inv_at_MU_C15_nH6": "13.6838",
+   "alphaU_inv_at_MU_T28": "14.3073"
+  },
+  "SU(4)|(10,6)=F|pair|matter": {
+   "b_G": "26/3",
+   "alphaU_inv_at_MU_C01_SM": "13.3324",
+   "alphaU_inv_at_MU_C15_nH6": "16.1717",
+   "alphaU_inv_at_MU_T28": "16.9086"
+  },
+  "SU(5)|slab5=F|(10,6)=F|pair|matter": {
+   "b_G": "25/3",
+   "alphaU_inv_at_MU_C01_SM": "12.8196",
+   "alphaU_inv_at_MU_C15_nH6": "15.5498",
+   "alphaU_inv_at_MU_T28": "16.2583"
+  },
+  "SU(5)|slab5=S|(10,6)=F|pair|matter": {
+   "b_G": "47/6",
+   "alphaU_inv_at_MU_C01_SM": "12.0504",
+   "alphaU_inv_at_MU_C15_nH6": "14.6168",
+   "alphaU_inv_at_MU_T28": "15.2828"
+  },
+  "SO(10)|(10,6)=S|pair|matter": {
+   "b_G": "19/3",
+   "alphaU_inv_at_MU_C01_SM": "9.74287",
+   "alphaU_inv_at_MU_C15_nH6": "11.8178",
+   "alphaU_inv_at_MU_T28": "12.3563"
+  },
+  "SU(4)|(10,6)=S|pair|matter": {
+   "b_G": "7",
+   "alphaU_inv_at_MU_C01_SM": "10.7684",
+   "alphaU_inv_at_MU_C15_nH6": "13.0618",
+   "alphaU_inv_at_MU_T28": "13.6569"
+  },
+  "SU(5)|slab5=F|(10,6)=S|pair|matter": {
+   "b_G": "22/3",
+   "alphaU_inv_at_MU_C01_SM": "11.2812",
+   "alphaU_inv_at_MU_C15_nH6": "13.6838",
+   "alphaU_inv_at_MU_T28": "14.3073"
+  },
+  "SU(5)|slab5=S|(10,6)=S|pair|matter": {
+   "b_G": "41/6",
+   "alphaU_inv_at_MU_C01_SM": "10.512",
+   "alphaU_inv_at_MU_C15_nH6": "12.7508",
+   "alphaU_inv_at_MU_T28": "13.3318"
+  },
+  "E8 all gauge|double|gauge": {
+   "b_G": "-110",
+   "alphaU_inv_at_MU_C01_SM": "-169.218",
+   "alphaU_inv_at_MU_C15_nH6": "-205.257",
+   "alphaU_inv_at_MU_T28": "-214.609"
+  },
+  "E8 turns + root walkers|double|gauge": {
+   "b_G": "-90",
+   "alphaU_inv_at_MU_C01_SM": "-138.451",
+   "alphaU_inv_at_MU_C15_nH6": "-167.937",
+   "alphaU_inv_at_MU_T28": "-175.589"
+  },
+  "SO(10)|(10,6)=F|double|gauge": {
+   "b_G": "-44/3",
+   "alphaU_inv_at_MU_C01_SM": "-22.5624",
+   "alphaU_inv_at_MU_C15_nH6": "-27.3676",
+   "alphaU_inv_at_MU_T28": "-28.6145"
+  },
+  "SU(4)|(10,6)=F|double|gauge": {
+   "b_G": "8/3",
+   "alphaU_inv_at_MU_C01_SM": "4.10226",
+   "alphaU_inv_at_MU_C15_nH6": "4.97592",
+   "alphaU_inv_at_MU_T28": "5.20264"
+  },
+  "SU(5)|slab5=F|(10,6)=F|double|gauge": {
+   "b_G": "-5/3",
+   "alphaU_inv_at_MU_C01_SM": "-2.56391",
+   "alphaU_inv_at_MU_C15_nH6": "-3.10995",
+   "alphaU_inv_at_MU_T28": "-3.25165"
+  },
+  "SU(5)|slab5=S|(10,6)=F|double|gauge": {
+   "b_G": "-8/3",
+   "alphaU_inv_at_MU_C01_SM": "-4.10226",
+   "alphaU_inv_at_MU_C15_nH6": "-4.97592",
+   "alphaU_inv_at_MU_T28": "-5.20264"
+  },
+  "SO(10)|(10,6)=S|double|gauge": {
+   "b_G": "-50/3",
+   "alphaU_inv_at_MU_C01_SM": "-25.6391",
+   "alphaU_inv_at_MU_C15_nH6": "-31.0995",
+   "alphaU_inv_at_MU_T28": "-32.5165"
+  },
+  "SU(4)|(10,6)=S|double|gauge": {
+   "b_G": "-2/3",
+   "alphaU_inv_at_MU_C01_SM": "-1.02557",
+   "alphaU_inv_at_MU_C15_nH6": "-1.24398",
+   "alphaU_inv_at_MU_T28": "-1.30066"
+  },
+  "SU(5)|slab5=F|(10,6)=S|double|gauge": {
+   "b_G": "-11/3",
+   "alphaU_inv_at_MU_C01_SM": "-5.64061",
+   "alphaU_inv_at_MU_C15_nH6": "-6.84189",
+   "alphaU_inv_at_MU_T28": "-7.15363"
+  },
+  "SU(5)|slab5=S|(10,6)=S|double|gauge": {
+   "b_G": "-14/3",
+   "alphaU_inv_at_MU_C01_SM": "-7.17896",
+   "alphaU_inv_at_MU_C15_nH6": "-8.70786",
+   "alphaU_inv_at_MU_T28": "-9.10462"
+  },
+  "E8 all gauge|double|matter": {
+   "b_G": "0",
+   "alphaU_inv_at_MU_C01_SM": "0.0",
+   "alphaU_inv_at_MU_C15_nH6": "0.0",
+   "alphaU_inv_at_MU_T28": "0.0"
+  },
+  "E8 turns + root walkers|double|matter": {
+   "b_G": "20",
+   "alphaU_inv_at_MU_C01_SM": "30.767",
+   "alphaU_inv_at_MU_C15_nH6": "37.3194",
+   "alphaU_inv_at_MU_T28": "39.0198"
+  },
+  "SO(10)|(10,6)=F|double|matter": {
+   "b_G": "44/3",
+   "alphaU_inv_at_MU_C01_SM": "22.5624",
+   "alphaU_inv_at_MU_C15_nH6": "27.3676",
+   "alphaU_inv_at_MU_T28": "28.6145"
+  },
+  "SU(4)|(10,6)=F|double|matter": {
+   "b_G": "52/3",
+   "alphaU_inv_at_MU_C01_SM": "26.6647",
+   "alphaU_inv_at_MU_C15_nH6": "32.3435",
+   "alphaU_inv_at_MU_T28": "33.8172"
+  },
+  "SU(5)|slab5=F|(10,6)=F|double|matter": {
+   "b_G": "50/3",
+   "alphaU_inv_at_MU_C01_SM": "25.6391",
+   "alphaU_inv_at_MU_C15_nH6": "31.0995",
+   "alphaU_inv_at_MU_T28": "32.5165"
+  },
+  "SU(5)|slab5=S|(10,6)=F|double|matter": {
+   "b_G": "47/3",
+   "alphaU_inv_at_MU_C01_SM": "24.1008",
+   "alphaU_inv_at_MU_C15_nH6": "29.2335",
+   "alphaU_inv_at_MU_T28": "30.5655"
+  },
+  "SO(10)|(10,6)=S|double|matter": {
+   "b_G": "38/3",
+   "alphaU_inv_at_MU_C01_SM": "19.4857",
+   "alphaU_inv_at_MU_C15_nH6": "23.6356",
+   "alphaU_inv_at_MU_T28": "24.7126"
+  },
+  "SU(4)|(10,6)=S|double|matter": {
+   "b_G": "14",
+   "alphaU_inv_at_MU_C01_SM": "21.5369",
+   "alphaU_inv_at_MU_C15_nH6": "26.1236",
+   "alphaU_inv_at_MU_T28": "27.3139"
+  },
+  "SU(5)|slab5=F|(10,6)=S|double|matter": {
+   "b_G": "44/3",
+   "alphaU_inv_at_MU_C01_SM": "22.5624",
+   "alphaU_inv_at_MU_C15_nH6": "27.3676",
+   "alphaU_inv_at_MU_T28": "28.6145"
+  },
+  "SU(5)|slab5=S|(10,6)=S|double|matter": {
+   "b_G": "41/3",
+   "alphaU_inv_at_MU_C01_SM": "21.0241",
+   "alphaU_inv_at_MU_C15_nH6": "25.5016",
+   "alphaU_inv_at_MU_T28": "26.6635"
+  }
+ },
+ "C_count": 40,
+ "D_errors": {
+  "shift_per_unit_b_Lambda_x_1/(2pi)": "-0.292507",
+  "shift_per_unit_b_Lambda_x_1/2": "-0.110318",
+  "shift_per_unit_b_Lambda_x_2": "0.110318",
+  "shift_per_unit_b_Lambda_x_pi": "0.182189",
+  "shift_per_unit_b_Lambda_x_2pi": "0.292507",
+  "Lambda_bound_note": "step >= 1.1435 l_P (CRY-604) means Lambda <= Lambda0; a larger step lowers Lambda",
+  "two_loop_landau_log10GeV_pair_allF_gauge": {
+   "1loop": [
+    17.905372675867458,
+    null,
+    null
+   ],
+   "2loop": [
+    17.47731477185873,
+    null,
+    null
+   ]
+  },
+  "two_loop_landau_log10GeV_pair_allF_matter": {
+   "1loop": [
+    17.905372675867458,
+    10.457731009395893,
+    4.529382779555065
+   ],
+   "2loop": [
+    17.42134569297145,
+    9.9672233927195,
+    4.203589101241898
+   ]
+  },
+  "log10_Lambda0": 19.02977168521689
+ },
+ "B_best_fit": {
+  "pair|gauge|LQ=V|slab5=V|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 43.923,
+    "pred": [
+     33.988,
+     -11.468,
+     -35.448
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 31.412,
+    "pred": [
+     44.811,
+     -1.772,
+     -22.937
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03,
+     "LD": 5.801,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=V|slab5=V|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 43.923,
+    "pred": [
+     33.988,
+     -11.468,
+     -35.448
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 37.667,
+    "pred": [
+     38.524,
+     -8.08,
+     -29.193
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03,
+     "LD": 7.934,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=V|slab5=F|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 43.923,
+    "pred": [
+     33.988,
+     -11.468,
+     -35.448
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 31.412,
+    "pred": [
+     44.811,
+     -1.772,
+     -22.937
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03,
+     "LD": 5.801,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=V|slab5=F|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 43.923,
+    "pred": [
+     33.988,
+     -11.468,
+     -35.448
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 37.667,
+    "pred": [
+     38.524,
+     -8.08,
+     -29.193
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03,
+     "LD": 7.934,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=V|slab5=S|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 43.923,
+    "pred": [
+     33.988,
+     -11.468,
+     -35.448
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 31.412,
+    "pred": [
+     44.811,
+     -1.772,
+     -22.937
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03,
+     "LD": 5.801,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=V|slab5=S|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 43.923,
+    "pred": [
+     33.988,
+     -11.468,
+     -35.448
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 37.667,
+    "pred": [
+     38.524,
+     -8.08,
+     -29.193
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03,
+     "LD": 7.934,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=F|slab5=V|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 43.923,
+    "pred": [
+     33.988,
+     -11.468,
+     -35.448
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 31.412,
+    "pred": [
+     44.811,
+     -1.772,
+     -22.937
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03,
+     "LD": 5.801,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=F|slab5=V|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 43.923,
+    "pred": [
+     33.988,
+     -11.468,
+     -35.448
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 37.667,
+    "pred": [
+     38.524,
+     -8.08,
+     -29.193
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03,
+     "LD": 7.934,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=F|slab5=F|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 20.986,
+    "pred": [
+     63.181,
+     13.554,
+     -12.511
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 1.96
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 20.986,
+    "pred": [
+     60.366,
+     8.862,
+     -12.511
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 1.96,
+     "LD": 8.361,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=F|slab5=F|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 27.241,
+    "pred": [
+     56.3,
+     6.256,
+     -18.767
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 1.96
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 27.241,
+    "pred": [
+     53.954,
+     2.346,
+     -18.767
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 1.96,
+     "LD": 14.762,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=F|slab5=S|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 24.113,
+    "pred": [
+     60.053,
+     10.426,
+     -15.639
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 1.96
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 24.113,
+    "pred": [
+     57.238,
+     5.734,
+     -15.639
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 1.96,
+     "LD": 8.361,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=F|slab5=S|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 30.369,
+    "pred": [
+     53.172,
+     3.128,
+     -21.894
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 1.96
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 30.369,
+    "pred": [
+     50.826,
+     -0.782,
+     -21.894
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 1.96,
+     "LD": 14.762,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=S|slab5=V|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 43.923,
+    "pred": [
+     33.988,
+     -11.468,
+     -35.448
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 31.412,
+    "pred": [
+     44.811,
+     -1.772,
+     -22.937
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03,
+     "LD": 5.801,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=S|slab5=V|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 43.923,
+    "pred": [
+     33.988,
+     -11.468,
+     -35.448
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 37.667,
+    "pred": [
+     38.524,
+     -8.08,
+     -29.193
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03,
+     "LD": 7.934,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=S|slab5=F|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 23.071,
+    "pred": [
+     57.968,
+     10.426,
+     -14.596
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 1.96
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 23.071,
+    "pred": [
+     55.716,
+     6.673,
+     -14.596
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 1.96,
+     "LD": 7.081,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=S|slab5=F|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 29.326,
+    "pred": [
+     51.087,
+     3.128,
+     -20.852
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 1.96
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 29.326,
+    "pred": [
+     49.367,
+     0.261,
+     -20.852
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 1.96,
+     "LD": 11.348,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=S|slab5=S|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 26.199,
+    "pred": [
+     54.84,
+     7.298,
+     -17.724
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 1.96
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 26.199,
+    "pred": [
+     52.588,
+     3.545,
+     -17.724
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 1.96,
+     "LD": 7.081,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|gauge|LQ=S|slab5=S|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 32.454,
+    "pred": [
+     47.959,
+     0.0,
+     -23.98
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 1.96
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 32.454,
+    "pred": [
+     46.239,
+     -2.867,
+     -23.98
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 1.96,
+     "LD": 11.348,
+     "LT": 1.96
+    }
+   }
+  },
+  "pair|matter|LQ=V|slab5=V|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 24.961,
+    "pred": [
+     34.061,
+     34.478,
+     33.436
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 7.55
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 21.277,
+    "pred": [
+     37.742,
+     43.163,
+     29.61
+    ],
+    "log10_masses": {
+     "L4": 9.641,
+     "LX": 19.03,
+     "LD": 1.96,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=V|slab5=V|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 24.967,
+    "pred": [
+     34.059,
+     34.471,
+     33.441
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 18.816
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 23.429,
+    "pred": [
+     35.657,
+     38.159,
+     31.903
+    ],
+    "log10_masses": {
+     "L4": 4.947,
+     "LX": 19.03,
+     "LD": 1.96,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=V|slab5=F|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 24.961,
+    "pred": [
+     34.061,
+     34.478,
+     33.436
+    ],
+    "log10_masses": {
+     "L4": 18.902,
+     "LX": 11.434
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 21.225,
+    "pred": [
+     37.794,
+     43.215,
+     29.662
+    ],
+    "log10_masses": {
+     "L4": 11.775,
+     "LX": 16.043,
+     "LD": 1.96,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=V|slab5=F|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 24.962,
+    "pred": [
+     34.057,
+     34.471,
+     33.436
+    ],
+    "log10_masses": {
+     "L4": 2.003,
+     "LX": 18.902
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 23.415,
+    "pred": [
+     35.604,
+     38.107,
+     31.851
+    ],
+    "log10_masses": {
+     "L4": 11.775,
+     "LX": 10.068,
+     "LD": 1.96,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=V|slab5=S|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 24.96,
+    "pred": [
+     34.059,
+     34.476,
+     33.433
+    ],
+    "log10_masses": {
+     "L4": 18.859,
+     "LX": 9.94
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 21.213,
+    "pred": [
+     37.82,
+     43.241,
+     29.688
+    ],
+    "log10_masses": {
+     "L4": 14.762,
+     "LX": 4.947,
+     "LD": 1.96,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=V|slab5=S|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 24.964,
+    "pred": [
+     34.056,
+     34.468,
+     33.438
+    ],
+    "log10_masses": {
+     "L4": 2.045,
+     "LX": 18.816
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 23.403,
+    "pred": [
+     35.631,
+     38.133,
+     31.877
+    ],
+    "log10_masses": {
+     "L4": 10.922,
+     "LX": 3.24,
+     "LD": 1.96,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=F|slab5=V|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 23.637,
+    "pred": [
+     35.396,
+     34.041,
+     32.112
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 11.775
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 19.258,
+    "pred": [
+     39.931,
+     42.642,
+     27.733
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 7.934,
+     "LD": 1.96,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=F|slab5=V|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 23.176,
+    "pred": [
+     35.843,
+     33.347,
+     31.643
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 8.19
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 20.509,
+    "pred": [
+     38.524,
+     36.96,
+     28.984
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 2.813,
+     "LD": 2.813,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=F|slab5=F|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 23.957,
+    "pred": [
+     35.062,
+     34.134,
+     32.419
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 13.525
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 20.197,
+    "pred": [
+     38.993,
+     42.955,
+     28.671
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 13.055,
+     "LD": 1.96,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=F|slab5=F|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 23.757,
+    "pred": [
+     35.263,
+     33.707,
+     32.216
+    ],
+    "log10_masses": {
+     "L4": 18.987,
+     "LX": 11.69
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 21.903,
+    "pred": [
+     37.116,
+     37.533,
+     30.235
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 10.495,
+     "LD": 1.96,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=F|slab5=S|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 23.82,
+    "pred": [
+     35.203,
+     34.098,
+     32.294
+    ],
+    "log10_masses": {
+     "L4": 18.944,
+     "LX": 12.799
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 19.832,
+    "pred": [
+     39.254,
+     42.798,
+     28.306
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 11.348,
+     "LD": 1.96,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=F|slab5=S|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 23.519,
+    "pred": [
+     35.5,
+     33.566,
+     31.989
+    ],
+    "log10_masses": {
+     "L4": 18.987,
+     "LX": 10.281
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 21.434,
+    "pred": [
+     37.585,
+     37.377,
+     29.766
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 7.934,
+     "LD": 1.96,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=S|slab5=V|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 24.155,
+    "pred": [
+     34.864,
+     34.197,
+     32.612
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 10.153
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 19.675,
+    "pred": [
+     39.41,
+     42.746,
+     28.15
+    ],
+    "log10_masses": {
+     "L4": 16.896,
+     "LX": 1.96,
+     "LD": 1.96,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=S|slab5=V|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 23.867,
+    "pred": [
+     35.162,
+     33.384,
+     32.341
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 4.051
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 21.903,
+    "pred": [
+     37.116,
+     37.533,
+     30.235
+    ],
+    "log10_masses": {
+     "L4": 12.629,
+     "LX": 1.96,
+     "LD": 1.96,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=S|slab5=F|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 24.377,
+    "pred": [
+     34.643,
+     34.283,
+     32.852
+    ],
+    "log10_masses": {
+     "L4": 18.902,
+     "LX": 12.671
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 20.509,
+    "pred": [
+     38.602,
+     43.033,
+     28.984
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 10.922,
+     "LD": 1.96,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=S|slab5=F|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 24.304,
+    "pred": [
+     34.731,
+     33.822,
+     32.779
+    ],
+    "log10_masses": {
+     "L4": 18.987,
+     "LX": 9.983
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 22.386,
+    "pred": [
+     36.647,
+     37.585,
+     30.861
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 7.081,
+     "LD": 2.813,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=S|slab5=S|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 24.28,
+    "pred": [
+     34.739,
+     34.249,
+     32.753
+    ],
+    "log10_masses": {
+     "L4": 18.987,
+     "LX": 11.604
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 20.197,
+    "pred": [
+     38.993,
+     42.955,
+     28.671
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 7.081,
+     "LD": 1.96,
+     "LT": 19.03
+    }
+   }
+  },
+  "pair|matter|LQ=S|slab5=S|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 24.138,
+    "pred": [
+     34.889,
+     33.655,
+     32.612
+    ],
+    "log10_masses": {
+     "L4": 18.987,
+     "LX": 7.764
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 21.903,
+    "pred": [
+     37.116,
+     37.533,
+     30.235
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 1.96,
+     "LD": 1.96,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|gauge|LQ=V|slab5=V|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 10.56,
+    "pred": [
+     67.977,
+     22.937,
+     -2.085
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 4.562,
+    "pred": [
+     63.431,
+     25.022,
+     4.066
+    ],
+    "log10_masses": {
+     "L4": 3.667,
+     "LX": 16.469,
+     "LD": 2.387,
+     "LT": 1.96
+    }
+   }
+  },
+  "double|gauge|LQ=V|slab5=V|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 10.56,
+    "pred": [
+     67.977,
+     22.937,
+     -2.085
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 6.65,
+    "pred": [
+     65.475,
+     23.041,
+     1.825
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 17.75,
+     "LD": 1.96,
+     "LT": 1.96
+    }
+   }
+  },
+  "double|gauge|LQ=V|slab5=F|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 10.56,
+    "pred": [
+     67.977,
+     22.937,
+     -2.085
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 0.408,
+    "pred": [
+     59.428,
+     29.401,
+     8.132
+    ],
+    "log10_masses": {
+     "L4": 3.667,
+     "LX": 13.909,
+     "LD": 1.96,
+     "LT": 4.094
+    }
+   }
+  },
+  "double|gauge|LQ=V|slab5=F|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 10.56,
+    "pred": [
+     67.977,
+     22.937,
+     -2.085
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 4.667,
+    "pred": [
+     63.285,
+     24.918,
+     3.858
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 16.469,
+     "LD": 1.96,
+     "LT": 4.094
+    }
+   }
+  },
+  "double|gauge|LQ=V|slab5=S|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 10.56,
+    "pred": [
+     67.977,
+     22.937,
+     -2.085
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 0.45,
+    "pred": [
+     59.469,
+     29.193,
+     8.549
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 13.909,
+     "LD": 1.96,
+     "LT": 3.667
+    }
+   }
+  },
+  "double|gauge|LQ=V|slab5=S|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 10.56,
+    "pred": [
+     67.977,
+     22.937,
+     -2.085
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 5.173,
+    "pred": [
+     64.192,
+     24.449,
+     3.388
+    ],
+    "log10_masses": {
+     "L4": 2.813,
+     "LX": 16.896,
+     "LD": 2.387,
+     "LT": 3.667
+    }
+   }
+  },
+  "double|gauge|LQ=F|slab5=V|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 10.56,
+    "pred": [
+     67.977,
+     22.937,
+     -2.085
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 8.683,
+    "pred": [
+     67.602,
+     21.06,
+     -0.209
+    ],
+    "log10_masses": {
+     "L4": 18.603,
+     "LX": 19.03,
+     "LD": 9.215,
+     "LT": 6.654
+    }
+   }
+  },
+  "double|gauge|LQ=F|slab5=V|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 10.56,
+    "pred": [
+     67.977,
+     22.937,
+     -2.085
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 8.593,
+    "pred": [
+     67.612,
+     21.008,
+     -0.104
+    ],
+    "log10_masses": {
+     "L4": 7.934,
+     "LX": 19.03,
+     "LD": 12.629,
+     "LT": 8.361
+    }
+   }
+  },
+  "double|gauge|LQ=F|slab5=F|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 9.872,
+    "pred": [
+     68.853,
+     23.688,
+     -1.397
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 18.774
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 8.683,
+    "pred": [
+     67.602,
+     21.06,
+     -0.209
+    ],
+    "log10_masses": {
+     "L4": 18.603,
+     "LX": 19.03,
+     "LD": 9.215,
+     "LT": 6.654
+    }
+   }
+  },
+  "double|gauge|LQ=F|slab5=F|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 9.892,
+    "pred": [
+     68.869,
+     23.646,
+     -1.418
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 18.688
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 8.593,
+    "pred": [
+     67.612,
+     21.008,
+     -0.104
+    ],
+    "log10_masses": {
+     "L4": 7.934,
+     "LX": 19.03,
+     "LD": 12.629,
+     "LT": 8.361
+    }
+   }
+  },
+  "double|gauge|LQ=F|slab5=S|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 9.87,
+    "pred": [
+     68.889,
+     23.703,
+     -1.392
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 18.731
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 8.683,
+    "pred": [
+     67.602,
+     21.06,
+     -0.209
+    ],
+    "log10_masses": {
+     "L4": 18.603,
+     "LX": 19.03,
+     "LD": 9.215,
+     "LT": 6.654
+    }
+   }
+  },
+  "double|gauge|LQ=F|slab5=S|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 9.917,
+    "pred": [
+     68.936,
+     23.667,
+     -1.407
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 18.603
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 8.593,
+    "pred": [
+     67.612,
+     21.008,
+     -0.104
+    ],
+    "log10_masses": {
+     "L4": 7.934,
+     "LX": 19.03,
+     "LD": 12.629,
+     "LT": 8.361
+    }
+   }
+  },
+  "double|gauge|LQ=S|slab5=V|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 10.56,
+    "pred": [
+     67.977,
+     22.937,
+     -2.085
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 8.683,
+    "pred": [
+     67.602,
+     21.06,
+     -0.209
+    ],
+    "log10_masses": {
+     "L4": 18.603,
+     "LX": 19.03,
+     "LD": 9.215,
+     "LT": 6.654
+    }
+   }
+  },
+  "double|gauge|LQ=S|slab5=V|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 10.56,
+    "pred": [
+     67.977,
+     22.937,
+     -2.085
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 8.593,
+    "pred": [
+     67.612,
+     21.008,
+     -0.104
+    ],
+    "log10_masses": {
+     "L4": 7.934,
+     "LX": 19.03,
+     "LD": 12.629,
+     "LT": 8.361
+    }
+   }
+  },
+  "double|gauge|LQ=S|slab5=F|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 9.83,
+    "pred": [
+     68.816,
+     23.703,
+     -1.355
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 18.731
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 8.683,
+    "pred": [
+     67.602,
+     21.06,
+     -0.209
+    ],
+    "log10_masses": {
+     "L4": 18.603,
+     "LX": 19.03,
+     "LD": 9.215,
+     "LT": 6.654
+    }
+   }
+  },
+  "double|gauge|LQ=S|slab5=F|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 9.83,
+    "pred": [
+     68.832,
+     23.667,
+     -1.355
+    ],
+    "log10_masses": {
+     "L4": 1.96,
+     "LX": 18.603
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 8.593,
+    "pred": [
+     67.612,
+     21.008,
+     -0.104
+    ],
+    "log10_masses": {
+     "L4": 7.934,
+     "LX": 19.03,
+     "LD": 12.629,
+     "LT": 8.361
+    }
+   }
+  },
+  "double|gauge|LQ=S|slab5=S|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 9.84,
+    "pred": [
+     68.853,
+     23.709,
+     -1.366
+    ],
+    "log10_masses": {
+     "L4": 2.131,
+     "LX": 18.603
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 8.683,
+    "pred": [
+     67.602,
+     21.06,
+     -0.209
+    ],
+    "log10_masses": {
+     "L4": 18.603,
+     "LX": 19.03,
+     "LD": 9.215,
+     "LT": 6.654
+    }
+   }
+  },
+  "double|gauge|LQ=S|slab5=S|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 9.852,
+    "pred": [
+     68.871,
+     23.656,
+     -1.366
+    ],
+    "log10_masses": {
+     "L4": 2.045,
+     "LX": 18.432
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 8.593,
+    "pred": [
+     67.612,
+     21.008,
+     -0.104
+    ],
+    "log10_masses": {
+     "L4": 7.934,
+     "LX": 19.03,
+     "LD": 12.629,
+     "LT": 8.361
+    }
+   }
+  },
+  "double|matter|LQ=V|slab5=V|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=V|slab5=V|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=V|slab5=F|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=V|slab5=F|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=V|slab5=S|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=V|slab5=S|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=F|slab5=V|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=F|slab5=V|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=F|slab5=F|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=F|slab5=F|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=F|slab5=S|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=F|slab5=S|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=S|slab5=V|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=S|slab5=V|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=S|slab5=F|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=S|slab5=F|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=S|slab5=S|(10,6)=F": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  },
+  "double|matter|LQ=S|slab5=S|(10,6)=S": {
+   "two_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03
+    }
+   },
+   "four_thresholds": {
+    "min_max_miss": 41.57,
+    "pred": [
+     51.295,
+     52.13,
+     50.044
+    ],
+    "log10_masses": {
+     "L4": 19.03,
+     "LX": 19.03,
+     "LD": 19.03,
+     "LT": 19.03
+    }
+   }
+  }
+ },
+ "B_solution_sets": {
+  "pair|gauge|LQ=V|slab5=V|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=V|slab5=V|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=V|slab5=F|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=V|slab5=F|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=V|slab5=S|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=V|slab5=S|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=F|slab5=V|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=F|slab5=V|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=F|slab5=F|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=F|slab5=F|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=F|slab5=S|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=F|slab5=S|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=S|slab5=V|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=S|slab5=V|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=S|slab5=F|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=S|slab5=F|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=S|slab5=S|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|gauge|LQ=S|slab5=S|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|matter|LQ=V|slab5=V|(10,6)=F": {
+   "rank": 2,
+   "consistency_residual_alpha_inv": 24.920165,
+   "solvable": false
+  },
+  "pair|matter|LQ=V|slab5=V|(10,6)=S": {
+   "rank": 2,
+   "consistency_residual_alpha_inv": 24.920165,
+   "solvable": false
+  },
+  "pair|matter|LQ=V|slab5=F|(10,6)=F": {
+   "rank": 2,
+   "consistency_residual_alpha_inv": 24.920165,
+   "solvable": false
+  },
+  "pair|matter|LQ=V|slab5=F|(10,6)=S": {
+   "rank": 2,
+   "consistency_residual_alpha_inv": 24.920165,
+   "solvable": false
+  },
+  "pair|matter|LQ=V|slab5=S|(10,6)=F": {
+   "rank": 2,
+   "consistency_residual_alpha_inv": 24.920165,
+   "solvable": false
+  },
+  "pair|matter|LQ=V|slab5=S|(10,6)=S": {
+   "rank": 2,
+   "consistency_residual_alpha_inv": 24.920165,
+   "solvable": false
+  },
+  "pair|matter|LQ=F|slab5=V|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|matter|LQ=F|slab5=V|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|matter|LQ=F|slab5=F|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|matter|LQ=F|slab5=F|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|matter|LQ=F|slab5=S|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|matter|LQ=F|slab5=S|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|matter|LQ=S|slab5=V|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|matter|LQ=S|slab5=V|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|matter|LQ=S|slab5=F|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|matter|LQ=S|slab5=F|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|matter|LQ=S|slab5=S|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "pair|matter|LQ=S|slab5=S|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=V|slab5=V|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=V|slab5=V|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=V|slab5=F|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": true,
+   "log10_masses_at_ends": [
+    {
+     "M4": 1.96,
+     "MX": 13.706,
+     "MD": 2.515,
+     "MT": 4.727
+    },
+    {
+     "M4": 2.793,
+     "MX": 13.706,
+     "MD": 1.96,
+     "MT": 4.172
+    }
+   ],
+   "points_with_M4_ge_1TeV_and_all_ge_100GeV": 0
+  },
+  "double|gauge|LQ=V|slab5=F|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=V|slab5=S|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=V|slab5=S|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=F|slab5=V|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=F|slab5=V|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=F|slab5=F|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=F|slab5=F|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=F|slab5=S|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=F|slab5=S|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=S|slab5=V|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=S|slab5=V|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=S|slab5=F|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=S|slab5=F|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=S|slab5=S|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|gauge|LQ=S|slab5=S|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|matter|LQ=V|slab5=V|(10,6)=F": {
+   "rank": 2,
+   "consistency_residual_alpha_inv": 24.920165,
+   "solvable": false
+  },
+  "double|matter|LQ=V|slab5=V|(10,6)=S": {
+   "rank": 2,
+   "consistency_residual_alpha_inv": 24.920165,
+   "solvable": false
+  },
+  "double|matter|LQ=V|slab5=F|(10,6)=F": {
+   "rank": 2,
+   "consistency_residual_alpha_inv": 24.920165,
+   "solvable": false
+  },
+  "double|matter|LQ=V|slab5=F|(10,6)=S": {
+   "rank": 2,
+   "consistency_residual_alpha_inv": 24.920165,
+   "solvable": false
+  },
+  "double|matter|LQ=V|slab5=S|(10,6)=F": {
+   "rank": 2,
+   "consistency_residual_alpha_inv": 24.920165,
+   "solvable": false
+  },
+  "double|matter|LQ=V|slab5=S|(10,6)=S": {
+   "rank": 2,
+   "consistency_residual_alpha_inv": 24.920165,
+   "solvable": false
+  },
+  "double|matter|LQ=F|slab5=V|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|matter|LQ=F|slab5=V|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|matter|LQ=F|slab5=F|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|matter|LQ=F|slab5=F|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|matter|LQ=F|slab5=S|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|matter|LQ=F|slab5=S|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|matter|LQ=S|slab5=V|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|matter|LQ=S|slab5=V|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|matter|LQ=S|slab5=F|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|matter|LQ=S|slab5=F|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|matter|LQ=S|slab5=S|(10,6)=F": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  },
+  "double|matter|LQ=S|slab5=S|(10,6)=S": {
+   "rank": 3,
+   "consistency_residual_alpha_inv": 0.0,
+   "solvable": false,
+   "note": "solution line misses the box"
+  }
+ },
+ "B_lambda_scan_with_positivity": {
+  "pair|gauge|LQ=V|slab5=V|(10,6)=F": {},
+  "pair|gauge|LQ=V|slab5=V|(10,6)=S": {},
+  "pair|gauge|LQ=V|slab5=F|(10,6)=F": {},
+  "pair|gauge|LQ=V|slab5=F|(10,6)=S": {},
+  "pair|gauge|LQ=V|slab5=S|(10,6)=F": {},
+  "pair|gauge|LQ=V|slab5=S|(10,6)=S": {},
+  "pair|gauge|LQ=F|slab5=V|(10,6)=F": {},
+  "pair|gauge|LQ=F|slab5=V|(10,6)=S": {},
+  "pair|gauge|LQ=F|slab5=F|(10,6)=F": {},
+  "pair|gauge|LQ=F|slab5=F|(10,6)=S": {},
+  "pair|gauge|LQ=F|slab5=S|(10,6)=F": {},
+  "pair|gauge|LQ=F|slab5=S|(10,6)=S": {},
+  "pair|gauge|LQ=S|slab5=V|(10,6)=F": {},
+  "pair|gauge|LQ=S|slab5=V|(10,6)=S": {},
+  "pair|gauge|LQ=S|slab5=F|(10,6)=F": {},
+  "pair|gauge|LQ=S|slab5=F|(10,6)=S": {},
+  "pair|gauge|LQ=S|slab5=S|(10,6)=F": {},
+  "pair|gauge|LQ=S|slab5=S|(10,6)=S": {},
+  "pair|matter|LQ=V|slab5=V|(10,6)=F": {},
+  "pair|matter|LQ=V|slab5=V|(10,6)=S": {},
+  "pair|matter|LQ=V|slab5=F|(10,6)=F": {},
+  "pair|matter|LQ=V|slab5=F|(10,6)=S": {},
+  "pair|matter|LQ=V|slab5=S|(10,6)=F": {},
+  "pair|matter|LQ=V|slab5=S|(10,6)=S": {},
+  "pair|matter|LQ=F|slab5=V|(10,6)=F": {},
+  "pair|matter|LQ=F|slab5=V|(10,6)=S": {},
+  "pair|matter|LQ=F|slab5=F|(10,6)=F": {},
+  "pair|matter|LQ=F|slab5=F|(10,6)=S": {},
+  "pair|matter|LQ=F|slab5=S|(10,6)=F": {},
+  "pair|matter|LQ=F|slab5=S|(10,6)=S": {},
+  "pair|matter|LQ=S|slab5=V|(10,6)=F": {},
+  "pair|matter|LQ=S|slab5=V|(10,6)=S": {},
+  "pair|matter|LQ=S|slab5=F|(10,6)=F": {},
+  "pair|matter|LQ=S|slab5=F|(10,6)=S": {},
+  "pair|matter|LQ=S|slab5=S|(10,6)=F": {},
+  "pair|matter|LQ=S|slab5=S|(10,6)=S": {},
+  "double|gauge|LQ=V|slab5=V|(10,6)=F": {},
+  "double|gauge|LQ=V|slab5=V|(10,6)=S": {},
+  "double|gauge|LQ=V|slab5=F|(10,6)=F": {},
+  "double|gauge|LQ=V|slab5=F|(10,6)=S": {},
+  "double|gauge|LQ=V|slab5=S|(10,6)=F": {},
+  "double|gauge|LQ=V|slab5=S|(10,6)=S": {},
+  "double|gauge|LQ=F|slab5=V|(10,6)=F": {},
+  "double|gauge|LQ=F|slab5=V|(10,6)=S": {},
+  "double|gauge|LQ=F|slab5=F|(10,6)=F": {
+   "12.016": {
+    "n": 572,
+    "M4": [
+     3.652,
+     12.008
+    ],
+    "MX": [
+     2.723,
+     2.723
+    ],
+    "MD": [
+     3.646,
+     9.217
+    ],
+    "MT": [
+     6.442,
+     12.013
+    ]
+   },
+   "12.517": {
+    "n": 643,
+    "M4": [
+     1.972,
+     11.835
+    ],
+    "MX": [
+     5.98,
+     5.98
+    ],
+    "MD": [
+     1.966,
+     8.541
+    ],
+    "MT": [
+     4.72,
+     11.296
+    ]
+   },
+   "13.018": {
+    "n": 447,
+    "M4": [
+     1.968,
+     9.145
+    ],
+    "MX": [
+     9.236,
+     9.236
+    ],
+    "MD": [
+     1.964,
+     6.748
+    ],
+    "MT": [
+     4.676,
+     9.461
+    ]
+   },
+   "13.519": {
+    "n": 267,
+    "M4": [
+     1.97,
+     6.445
+    ],
+    "MX": [
+     12.493,
+     12.493
+    ],
+    "MD": [
+     1.969,
+     4.952
+    ],
+    "MT": [
+     4.64,
+     7.623
+    ]
+   }
+  },
+  "double|gauge|LQ=F|slab5=F|(10,6)=S": {
+   "12.016": {
+    "n": 241,
+    "M4": [
+     3.647,
+     5.736
+    ],
+    "MX": [
+     2.723,
+     2.723
+    ],
+    "MD": [
+     1.962,
+     5.305
+    ],
+    "MT": [
+     9.23,
+     12.016
+    ]
+   },
+   "12.517": {
+    "n": 70,
+    "M4": [
+     1.967,
+     2.597
+    ],
+    "MX": [
+     5.98,
+     5.98
+    ],
+    "MD": [
+     1.974,
+     2.983
+    ],
+    "MT": [
+     9.24,
+     10.081
+    ]
+   }
+  },
+  "double|gauge|LQ=F|slab5=S|(10,6)=F": {
+   "12.016": {
+    "n": 621,
+    "M4": [
+     1.968,
+     11.041
+    ],
+    "MX": [
+     2.723,
+     2.723
+    ],
+    "MD": [
+     1.967,
+     8.016
+    ],
+    "MT": [
+     4.763,
+     10.812
+    ]
+   },
+   "12.517": {
+    "n": 484,
+    "M4": [
+     1.97,
+     9.391
+    ],
+    "MX": [
+     5.98,
+     5.98
+    ],
+    "MD": [
+     1.961,
+     6.908
+    ],
+    "MT": [
+     4.716,
+     9.662
+    ]
+   },
+   "13.018": {
+    "n": 359,
+    "M4": [
+     1.961,
+     7.722
+    ],
+    "MX": [
+     9.236,
+     9.236
+    ],
+    "MD": [
+     1.967,
+     5.808
+    ],
+    "MT": [
+     4.68,
+     8.521
+    ]
+   },
+   "13.519": {
+    "n": 244,
+    "M4": [
+     1.974,
+     6.062
+    ],
+    "MX": [
+     12.493,
+     12.493
+    ],
+    "MD": [
+     1.968,
+     4.693
+    ],
+    "MT": [
+     4.639,
+     7.364
+    ]
+   }
+  },
+  "double|gauge|LQ=F|slab5=S|(10,6)=S": {
+   "12.016": {
+    "n": 34,
+    "M4": [
+     1.964,
+     2.252
+    ],
+    "MX": [
+     2.723,
+     2.723
+    ],
+    "MD": [
+     1.962,
+     2.422
+    ],
+    "MT": [
+     9.23,
+     9.613
+    ]
+   }
+  },
+  "double|gauge|LQ=S|slab5=V|(10,6)=F": {},
+  "double|gauge|LQ=S|slab5=V|(10,6)=S": {},
+  "double|gauge|LQ=S|slab5=F|(10,6)=F": {
+   "13.018": {
+    "n": 623,
+    "M4": [
+     1.967,
+     11.976
+    ],
+    "MX": [
+     5.455,
+     5.455
+    ],
+    "MD": [
+     1.967,
+     8.64
+    ],
+    "MT": [
+     4.68,
+     11.352
+    ]
+   },
+   "13.519": {
+    "n": 314,
+    "M4": [
+     1.962,
+     7.227
+    ],
+    "MX": [
+     11.467,
+     11.467
+    ],
+    "MD": [
+     1.96,
+     5.47
+    ],
+    "MT": [
+     4.631,
+     8.141
+    ]
+   }
+  },
+  "double|gauge|LQ=S|slab5=F|(10,6)=S": {
+   "13.018": {
+    "n": 37,
+    "M4": [
+     1.961,
+     2.305
+    ],
+    "MX": [
+     5.455,
+     5.455
+    ],
+    "MD": [
+     1.969,
+     2.521
+    ],
+    "MT": [
+     9.236,
+     9.696
+    ]
+   }
+  },
+  "double|gauge|LQ=S|slab5=S|(10,6)=F": {
+   "13.018": {
+    "n": 447,
+    "M4": [
+     1.968,
+     9.145
+    ],
+    "MX": [
+     5.455,
+     5.455
+    ],
+    "MD": [
+     1.964,
+     6.748
+    ],
+    "MT": [
+     4.676,
+     9.461
+    ]
+   },
+   "13.519": {
+    "n": 267,
+    "M4": [
+     1.97,
+     6.445
+    ],
+    "MX": [
+     11.467,
+     11.467
+    ],
+    "MD": [
+     1.969,
+     4.952
+    ],
+    "MT": [
+     4.64,
+     7.623
+    ]
+   }
+  },
+  "double|gauge|LQ=S|slab5=S|(10,6)=S": {},
+  "double|matter|LQ=V|slab5=V|(10,6)=F": {},
+  "double|matter|LQ=V|slab5=V|(10,6)=S": {},
+  "double|matter|LQ=V|slab5=F|(10,6)=F": {},
+  "double|matter|LQ=V|slab5=F|(10,6)=S": {},
+  "double|matter|LQ=V|slab5=S|(10,6)=F": {},
+  "double|matter|LQ=V|slab5=S|(10,6)=S": {},
+  "double|matter|LQ=F|slab5=V|(10,6)=F": {},
+  "double|matter|LQ=F|slab5=V|(10,6)=S": {},
+  "double|matter|LQ=F|slab5=F|(10,6)=F": {},
+  "double|matter|LQ=F|slab5=F|(10,6)=S": {},
+  "double|matter|LQ=F|slab5=S|(10,6)=F": {},
+  "double|matter|LQ=F|slab5=S|(10,6)=S": {},
+  "double|matter|LQ=S|slab5=V|(10,6)=F": {},
+  "double|matter|LQ=S|slab5=V|(10,6)=S": {},
+  "double|matter|LQ=S|slab5=F|(10,6)=F": {},
+  "double|matter|LQ=S|slab5=F|(10,6)=S": {},
+  "double|matter|LQ=S|slab5=S|(10,6)=F": {},
+  "double|matter|LQ=S|slab5=S|(10,6)=S": {}
+ },
+ "B_lambda_grid_log10": [
+  4.0,
+  4.501,
+  5.002,
+  5.503,
+  6.004,
+  6.505,
+  7.006,
+  7.507,
+  8.008,
+  8.509,
+  9.01,
+  9.511,
+  10.012,
+  10.513,
+  11.014,
+  11.515,
+  12.016,
+  12.517,
+  13.018,
+  13.519,
+  14.02,
+  14.521,
+  15.022,
+  15.523,
+  16.024,
+  16.525,
+  17.026,
+  17.527,
+  18.028,
+  18.529,
+  19.03
+ ]
+}

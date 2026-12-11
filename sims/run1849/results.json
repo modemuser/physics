@@ -1,0 +1,315 @@
+{
+ "moving_E7": {
+  "empty_eq_Winv_E7": true,
+  "theta_orbit": 30
+ },
+ "A7_count": 36,
+ "A7_random_found": 36,
+ "A7_random_inside": true,
+ "A7_structure_ok": true,
+ "index4_cyclic": true,
+ "std_A7_chain": [
+  [
+   -2,
+   -2,
+   -3,
+   -4,
+   -3,
+   -2,
+   -1,
+   0
+  ],
+  [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0
+  ]
+ ],
+ "A7_preserved_by_W": {},
+ "A7_orbits_c7": [
+  9,
+  9,
+  9,
+  9
+ ],
+ "b_multisets": [
+  {
+   "count": 12,
+   "values": [
+    "-9/4",
+    "-9/4",
+    "-5/4",
+    "-1/4",
+    "-1/4",
+    "3/4",
+    "7/4",
+    "15/4"
+   ]
+  },
+  {
+   "count": 6,
+   "values": [
+    "-11/4",
+    "-11/4",
+    "-3/4",
+    "1/4",
+    "1/4",
+    "5/4",
+    "5/4",
+    "13/4"
+   ]
+  },
+  {
+   "count": 8,
+   "values": [
+    "-11/4",
+    "-7/4",
+    "-3/4",
+    "-3/4",
+    "-3/4",
+    "5/4",
+    "9/4",
+    "13/4"
+   ]
+  },
+  {
+   "count": 4,
+   "values": [
+    "-11/4",
+    "-7/4",
+    "-7/4",
+    "1/4",
+    "1/4",
+    "1/4",
+    "9/4",
+    "13/4"
+   ]
+  },
+  {
+   "count": 4,
+   "values": [
+    "-7/4",
+    "-7/4",
+    "-7/4",
+    "-3/4",
+    "1/4",
+    "1/4",
+    "5/4",
+    "17/4"
+   ]
+  },
+  {
+   "count": 1,
+   "values": [
+    "-5/4",
+    "-5/4",
+    "-5/4",
+    "-5/4",
+    "-1/4",
+    "-1/4",
+    "3/4",
+    "19/4"
+   ]
+  },
+  {
+   "count": 1,
+   "values": [
+    "-9/4",
+    "-5/4",
+    "-5/4",
+    "-5/4",
+    "-5/4",
+    "7/4",
+    "11/4",
+    "11/4"
+   ]
+  }
+ ],
+ "old_matter_56_70": {
+  "(24, 40)": 16,
+  "(32, 32)": 20
+ },
+ "E6_orbits_A7": [
+  36
+ ],
+ "carriers_in_E7L": [
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   1
+  ]
+ ],
+ "carrier_objects_used": {
+  "3": 16
+ },
+ "E7_S": {
+  "n": 126,
+  "closed": true,
+  "det": 2,
+  "arms": [
+   1,
+   2,
+   3
+  ],
+  "pairings": [
+   "-1",
+   "-2",
+   "0",
+   "1",
+   "2"
+  ]
+ },
+ "phi_isometry_all36": true,
+ "theta_N8": {
+  "theta2": 2,
+  "N8_2": -56,
+  "ratio": -28
+ },
+ "Phi_index": {
+  "signs": {
+   "R = 1": 8,
+   "R = s_N (N -> -N, theta fixed)": 8,
+   "R = s_theta (theta -> -theta, N fixed)": 8,
+   "R = -1": 8
+  },
+  "best_boost": [
+   4,
+   "-1/6",
+   1
+  ],
+  "isometry": true
+ },
+ "Phi_no_lattice_map": "E7 lattice det 2 vs A7 lattice det 8; 70 fours go to h_S not in E16",
+ "T_blocks": {
+  "T1": {
+   "E7_L<-E7_L": 28,
+   "E7_L<-theta": 7,
+   "E7_L<-E7_S": 0,
+   "E7_L<-N8": 0,
+   "theta<-E7_L": 3,
+   "theta<-theta": 1,
+   "theta<-E7_S": 1,
+   "theta<-N8": 1,
+   "E7_S<-E7_L": 21,
+   "E7_S<-theta": 7,
+   "E7_S<-E7_S": 13,
+   "E7_S<-N8": 7,
+   "N8<-E7_L": 3,
+   "N8<-theta": 1,
+   "N8<-E7_S": 1,
+   "N8<-N8": 1
+  },
+  "PhiT1Phi": {
+   "E7_L<-E7_L": 13,
+   "E7_L<-theta": 7,
+   "E7_L<-E7_S": 21,
+   "E7_L<-N8": 7,
+   "theta<-E7_L": 1,
+   "theta<-theta": 1,
+   "theta<-E7_S": 3,
+   "theta<-N8": 1,
+   "E7_S<-E7_L": 0,
+   "E7_S<-theta": 7,
+   "E7_S<-E7_S": 28,
+   "E7_S<-N8": 0,
+   "N8<-E7_L": 1,
+   "N8<-theta": 1,
+   "N8<-E7_S": 3,
+   "N8<-N8": 1
+  }
+ },
+ "c7_rings_36": {
+  "((6, 12), (6, 12), (6, 12), (8, 10), (8, 10), (8, 10), (14, 4))": 9,
+  "((4, 14), (6, 12), (6, 12), (8, 10), (10, 8), (10, 8), (12, 6))": 27
+ },
+ "world_block_A7_12": {
+  "kind": "matter",
+  "copy": -1,
+  "tick": [
+   "3b",
+   "2",
+   "-5/6"
+  ],
+  "b": -5,
+  "anti_kind": "matter",
+  "anti_copy": 1
+ },
+ "world_block_A7_25": {
+  "kind": "matter",
+  "copy": -1,
+  "tick": [
+   "3b",
+   "2",
+   "-5/6"
+  ],
+  "b": -5,
+  "anti_kind": "matter",
+  "anti_copy": 1
+ },
+ "freedom": {
+  "WE7": 2903040,
+  "A7": 36,
+  "orientations": 2,
+  "bijections": 40320,
+  "pairs_A7_four": 2520
+ },
+ "g_vs_phi": "g and phi agree on tau_1-tau_2 only; g(theta) = n_2 - n_1 vs phi(theta) -> time"
+}

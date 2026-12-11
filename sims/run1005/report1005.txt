@@ -1,0 +1,126 @@
+P1  matter at rest: Q per site, last ticks; proven one site 2/(1+G0) = 0.835700, adjacent pair 1/G0 = 0.717770
+  rest_even  sheet A, last 4 ticks: 0.000000 0.835700 0.000000 0.835700   sheet B: 0.835700 0.000000 0.835700 0.000000   B deviation from uniform 5.8e-01
+  rest_odd   sheet A, last 4 ticks: 0.835700 0.000000 0.835700 0.000000   sheet B: 0.000000 0.835700 0.000000 0.835700   B deviation from uniform 5.8e-01
+  rest_pair  sheet A, last 4 ticks: 0.717770 0.717770 0.717770 0.717770   sheet B: 0.717770 0.717770 0.717770 0.717770   B deviation from uniform 6.4e-01
+  zigzag_0   sheet A, last 4 ticks: 0.717770 0.717770 0.717770 0.717770   sheet B: 0.000000 0.000000 0.000000 0.000000   B deviation from uniform 0.0e+00
+
+P2  smooth blob on all sites
+  blob_13: v = 0.333, 1/sqrt(1-v^2) = 1.0607; Q on A over the last 30 ticks: mean 0.89168, swing 0.0%; on B: mean 0.89168; B deviation 1.6e-01; A in [0.843, 1.000]
+     sheet A: fitted shift of the centre +0.334 sites (nominal centre minus line centre -0.000)
+        D= 16  r U ahead  1.13805  behind  1.13784  side  1.19953   ahead/behind  1.0002   side/mean  1.0541
+        D= 24  r U ahead  1.13637  behind  1.13634  side  1.20195   ahead/behind  1.0000   side/mean  1.0577
+        D= 32  r U ahead  1.13587  behind  1.13587  side  1.20289   ahead/behind  1.0000   side/mean  1.0590
+        D= 48  r U ahead  1.13555  behind  1.13556  side  1.20360   ahead/behind  1.0000   side/mean  1.0599
+        D= 64  r U ahead  1.13544  behind  1.13546  side  1.20386   ahead/behind  1.0000   side/mean  1.0602
+     sheet B: fitted shift of the centre -0.000 sites (nominal centre minus line centre -0.333)
+        D= 16  r U ahead  1.13794  behind  1.13794  side  1.19981   ahead/behind  1.0000   side/mean  1.0544
+        D= 24  r U ahead  1.13635  behind  1.13635  side  1.20208   ahead/behind  1.0000   side/mean  1.0578
+        D= 32  r U ahead  1.13588  behind  1.13588  side  1.20297   ahead/behind  1.0000   side/mean  1.0591
+        D= 48  r U ahead  1.13556  behind  1.13556  side  1.20363   ahead/behind  1.0000   side/mean  1.0599
+        D= 64  r U ahead  1.13546  behind  1.13546  side  1.20387   ahead/behind  1.0000   side/mean  1.0603
+  blob_35: v = 0.600, 1/sqrt(1-v^2) = 1.2500; Q on A over the last 30 ticks: mean 0.88105, swing 0.0%; on B: mean 0.88105; B deviation 1.7e-01; A in [0.828, 1.000]
+     sheet A: fitted shift of the centre +0.603 sites (nominal centre minus line centre -0.000)
+        D= 16  r U ahead  1.13507  behind  1.13355  side  1.38551   ahead/behind  1.0013   side/mean  1.2215
+        D= 24  r U ahead  1.12724  behind  1.12701  side  1.39438   ahead/behind  1.0002   side/mean  1.2371
+        D= 32  r U ahead  1.12474  behind  1.12476  side  1.39772   ahead/behind  1.0000   side/mean  1.2427
+        D= 48  r U ahead  1.12304  behind  1.12314  side  1.40020   ahead/behind  0.9999   side/mean  1.2467
+        D= 64  r U ahead  1.11610  behind  1.12256  side  1.40108   ahead/behind  0.9942   side/mean  1.2517
+     sheet B: fitted shift of the centre -0.000 sites (nominal centre minus line centre -0.600)
+        D= 16  r U ahead  1.13426  behind  1.13426  side  1.38690   ahead/behind  1.0000   side/mean  1.2227
+        D= 24  r U ahead  1.12712  behind  1.12711  side  1.39503   ahead/behind  1.0000   side/mean  1.2377
+        D= 32  r U ahead  1.12475  behind  1.12475  side  1.39809   ahead/behind  1.0000   side/mean  1.2430
+        D= 48  r U ahead  1.12309  behind  1.12309  side  1.40037   ahead/behind  1.0000   side/mean  1.2469
+        D= 64  r U ahead  1.11040  behind  1.12252  side  1.40118   ahead/behind  0.9892   side/mean  1.2550
+
+P3  point matter in motion
+  jump_13: v = 0.333, 1/sqrt(1-v^2) = 1.0607; Q on A over the last 30 ticks: mean 0.42377, swing 214.8%; on B: mean 0.41235; B deviation 3.3e-01; A in [-0.125, 1.870]
+     sheet A: fitted shift of the centre -16.046 sites (nominal centre minus line centre -0.000)
+        D= 16  r U ahead -18.19481  behind  0.05522  side -2.37122   ahead/behind -329.4924   side/mean  0.2614
+        D= 24  r U ahead -17.77856  behind -8.31764  side  3.21903   ahead/behind  2.1375   side/mean -0.2467
+        D= 32  r U ahead -17.18839  behind -14.80215  side -1.51968   ahead/behind  1.1612   side/mean  0.0950
+        D= 48  r U ahead -15.41741  behind -23.40423  side -0.29525   ahead/behind  0.6587   side/mean  0.0152
+        D= 64  r U ahead -12.97810  behind -25.73556  side  0.48793   ahead/behind  0.5043   side/mean -0.0252
+     sheet B: fitted shift of the centre -10.470 sites (nominal centre minus line centre -0.333)
+        D= 16  r U ahead -4.02384  behind -1.11467  side -0.13374   ahead/behind  3.6099   side/mean  0.0521
+        D= 24  r U ahead -4.93085  behind -2.14401  side  1.20985   ahead/behind  2.2998   side/mean -0.3420
+        D= 32  r U ahead -5.74871  behind -5.13974  side -0.04094   ahead/behind  1.1185   side/mean  0.0075
+        D= 48  r U ahead -7.17614  behind -11.98064  side  0.56738   ahead/behind  0.5990   side/mean -0.0592
+        D= 64  r U ahead -8.37768  behind -13.90430  side  1.04120   ahead/behind  0.6025   side/mean -0.0935
+  zigzag_13: v = 0.333, 1/sqrt(1-v^2) = 1.0607; Q on A over the last 30 ticks: mean 0.71704, swing 12.1%; on B: mean 0.00000; B deviation 0.0e+00; A in [0.080, 1.556]
+     sheet A: fitted shift of the centre -30.212 sites (nominal centre minus line centre -0.000)
+        D= 16  r U ahead -6.10999  behind 13.76409  side -0.31438   ahead/behind -0.4439   side/mean -0.0821
+        D= 24  r U ahead -5.02035  behind  5.51387  side  1.62772   ahead/behind -0.9105   side/mean  6.5964
+        D= 32  r U ahead -4.05125  behind -1.46183  side  1.01082   ahead/behind  2.7713   side/mean -0.3667
+        D= 48  r U ahead -2.41149  behind -12.26826  side  1.84047   ahead/behind  0.1966   side/mean -0.2507
+        D= 64  r U ahead -1.10874  behind -18.50102  side  1.97431   ahead/behind  0.0599   side/mean -0.2014
+     sheet B: untouched
+  zigzag_35: v = 0.600, 1/sqrt(1-v^2) = 1.2500; Q on A over the last 30 ticks: mean 0.68885, swing 10.5%; on B: mean 0.00000; B deviation 0.0e+00; A in [0.501, 1.194]
+     sheet A: fitted shift of the centre -28.558 sites (nominal centre minus line centre +0.800)
+        D= 16  r U ahead  4.18864  behind -6.00584  side  0.39776   ahead/behind -0.6974   side/mean -0.4378
+        D= 24  r U ahead  3.10620  behind -1.87725  side  0.59540   ahead/behind -1.6547   side/mean  0.9689
+        D= 32  r U ahead  2.48116  behind  1.30613  side  1.18409   ahead/behind  1.8996   side/mean  0.6253
+        D= 48  r U ahead  1.74985  behind  6.58794  side  1.48996   ahead/behind  0.2656   side/mean  0.3574
+        D= 64  r U ahead  1.36718  behind 11.24566  side  0.99130   ahead/behind  0.1216   side/mean  0.1572
+     sheet B: untouched
+
+for scale: zigzag at rest
+  zigzag_0: v = 0.000, 1/sqrt(1-v^2) = 1.0000; Q on A over the last 30 ticks: mean 0.71777, swing 0.0%; on B: mean 0.00000; B deviation 0.0e+00; A in [0.359, 1.000]
+     sheet A: fitted shift of the centre +0.495 sites (nominal centre minus line centre +0.500)
+        D= 16  r U ahead  0.91122  behind  0.91130  side  0.94029   ahead/behind  0.9999   side/mean  1.0319
+        D= 24  r U ahead  0.91278  behind  0.91266  side  0.93199   ahead/behind  1.0001   side/mean  1.0211
+        D= 32  r U ahead  0.91327  behind  0.91320  side  0.92761   ahead/behind  1.0001   side/mean  1.0157
+        D= 48  r U ahead  0.91355  behind  0.91366  side  0.92306   ahead/behind  0.9999   side/mean  1.0104
+        D= 64  r U ahead  0.91358  behind  0.91389  side  0.92070   ahead/behind  0.9997   side/mean  1.0076
+     sheet B: untouched
+
+The same, with the field smoothed over 3 sites (Gaussian) before reading
+  blob_13: v = 0.333, 1/sqrt(1-v^2) = 1.0607; Q on A over the last 30 ticks: mean 0.89168, swing 0.0%; on B: mean 0.89168; B deviation 1.6e-01; A in [0.843, 1.000]
+     sheet A: fitted shift of the centre +0.334 sites (nominal centre minus line centre -0.000)
+        D= 16  r U ahead  1.14306  behind  1.14261  side  1.19738   ahead/behind  1.0004   side/mean  1.0477
+        D= 24  r U ahead  1.13848  behind  1.13841  side  1.20091   ahead/behind  1.0001   side/mean  1.0549
+        D= 32  r U ahead  1.13702  behind  1.13702  side  1.20228   ahead/behind  1.0000   side/mean  1.0574
+        D= 48  r U ahead  1.13604  behind  1.13607  side  1.20332   ahead/behind  1.0000   side/mean  1.0592
+        D= 64  r U ahead  1.13572  behind  1.13575  side  1.20369   ahead/behind  1.0000   side/mean  1.0598
+     sheet B: fitted shift of the centre -0.000 sites (nominal centre minus line centre -0.333)
+        D= 16  r U ahead  1.14283  behind  1.14283  side  1.19765   ahead/behind  1.0000   side/mean  1.0480
+        D= 24  r U ahead  1.13844  behind  1.13844  side  1.20104   ahead/behind  1.0000   side/mean  1.0550
+        D= 32  r U ahead  1.13702  behind  1.13702  side  1.20235   ahead/behind  1.0000   side/mean  1.0575
+        D= 48  r U ahead  1.13606  behind  1.13606  side  1.20335   ahead/behind  1.0000   side/mean  1.0592
+        D= 64  r U ahead  1.13573  behind  1.13573  side  1.20371   ahead/behind  1.0000   side/mean  1.0599
+  jump_13: v = 0.333, 1/sqrt(1-v^2) = 1.0607; Q on A over the last 30 ticks: mean 0.42377, swing 214.8%; on B: mean 0.41235; B deviation 3.3e-01; A in [-0.125, 1.870]
+     sheet A: fitted shift of the centre -0.381 sites (nominal centre minus line centre -0.000)
+        D= 16  r U ahead  0.56600  behind  0.53988  side  0.56983   ahead/behind  1.0484   side/mean  1.0306
+        D= 24  r U ahead  0.55648  behind  0.54688  side  0.57087   ahead/behind  1.0176   side/mean  1.0348
+        D= 32  r U ahead  0.55199  behind  0.55029  side  0.57170   ahead/behind  1.0031   side/mean  1.0373
+        D= 48  r U ahead  0.54762  behind  0.55354  side  0.57197   ahead/behind  0.9893   side/mean  1.0388
+        D= 64  r U ahead  0.54543  behind  0.55508  side  0.57204   ahead/behind  0.9826   side/mean  1.0396
+     sheet B: fitted shift of the centre -2.465 sites (nominal centre minus line centre -0.333)
+        D= 16  r U ahead  0.58730  behind  0.52319  side  0.57520   ahead/behind  1.1225   side/mean  1.0359
+        D= 24  r U ahead  0.55935  behind  0.42732  side  0.54856   ahead/behind  1.3090   side/mean  1.1119
+        D= 32  r U ahead  0.54572  behind  0.57316  side  0.54715   ahead/behind  0.9521   side/mean  0.9780
+        D= 48  r U ahead  0.53227  behind  0.58968  side  0.56267   ahead/behind  0.9026   side/mean  1.0030
+        D= 64  r U ahead  0.52559  behind  0.59786  side  0.56643   ahead/behind  0.8791   side/mean  1.0084
+  zigzag_13: v = 0.333, 1/sqrt(1-v^2) = 1.0607; Q on A over the last 30 ticks: mean 0.71704, swing 12.1%; on B: mean 0.00000; B deviation 0.0e+00; A in [0.080, 1.556]
+     sheet A: fitted shift of the centre +0.333 sites (nominal centre minus line centre -0.000)
+        D= 16  r U ahead  0.91422  behind  0.91479  side  0.99435   ahead/behind  0.9994   side/mean  1.0873
+        D= 24  r U ahead  0.91332  behind  0.91351  side  0.98689   ahead/behind  0.9998   side/mean  1.0804
+        D= 32  r U ahead  0.91309  behind  0.91311  side  0.98238   ahead/behind  1.0000   side/mean  1.0759
+        D= 48  r U ahead  0.91296  behind  0.91286  side  0.97794   ahead/behind  1.0001   side/mean  1.0712
+        D= 64  r U ahead  0.91292  behind  0.91278  side  0.97562   ahead/behind  1.0001   side/mean  1.0688
+     sheet B: untouched
+  zigzag_35: v = 0.600, 1/sqrt(1-v^2) = 1.2500; Q on A over the last 30 ticks: mean 0.68885, swing 10.5%; on B: mean 0.00000; B deviation 0.0e+00; A in [0.501, 1.194]
+     sheet A: fitted shift of the centre +1.023 sites (nominal centre minus line centre +0.800)
+        D= 16  r U ahead  0.91231  behind  0.88482  side  1.11121   ahead/behind  1.0311   side/mean  1.2366
+        D= 24  r U ahead  0.89687  behind  0.88929  side  1.11022   ahead/behind  1.0085   side/mean  1.2431
+        D= 32  r U ahead  0.89076  behind  0.88882  side  1.10818   ahead/behind  1.0022   side/mean  1.2454
+        D= 48  r U ahead  0.88551  behind  0.89056  side  1.10543   ahead/behind  0.9943   side/mean  1.2448
+        D= 64  r U ahead  0.88056  behind  0.89146  side  1.10373   ahead/behind  0.9878   side/mean  1.2457
+     sheet B: untouched
+  zigzag_0: v = 0.000, 1/sqrt(1-v^2) = 1.0000; Q on A over the last 30 ticks: mean 0.71777, swing 0.0%; on B: mean 0.00000; B deviation 0.0e+00; A in [0.359, 1.000]
+     sheet A: fitted shift of the centre +0.499 sites (nominal centre minus line centre +0.500)
+        D= 16  r U ahead  0.91147  behind  0.91185  side  0.94078   ahead/behind  0.9996   side/mean  1.0319
+        D= 24  r U ahead  0.91276  behind  0.91283  side  0.93212   ahead/behind  0.9999   side/mean  1.0212
+        D= 32  r U ahead  0.91326  behind  0.91325  side  0.92771   ahead/behind  1.0000   side/mean  1.0158
+        D= 48  r U ahead  0.91362  behind  0.91359  side  0.92321   ahead/behind  1.0000   side/mean  1.0105
+        D= 64  r U ahead  0.91374  behind  0.91371  side  0.92092   ahead/behind  1.0000   side/mean  1.0079
+     sheet B: untouched

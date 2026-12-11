@@ -1,0 +1,151 @@
+{
+ "R1_pairs_of_positions": 120,
+ "R1_couples_weight_nought": 8,
+ "R1_other_pairs": 112,
+ "R1_other_pairs_are_the_112_each_once": true,
+ "R1_choices": 256,
+ "R1_even_choices": 128,
+ "R1_ordered_pairs_of_positions": 256,
+ "R1_ordered_split": {
+  "self": 16,
+  "wire_with_own_NOT_both_orders": 16,
+  "different_wires_both_orders": 224
+ },
+ "R2_grading_holds": true,
+ "R2_counts_kindA_kindB_kindSum": {
+  "(0, 0, 0)": 2688,
+  "(0, 1, 1)": 3584,
+  "(1, 0, 1)": 3584,
+  "(1, 1, 0)": 3584
+ },
+ "R3_different_grids": 128,
+ "R3_each_grid_from_pattern_and_opposite": true,
+ "R3_parity_is_product_of_four_pair_products": true,
+ "R3_renders": 16,
+ "R3_renders_all_even_or_all_odd": true,
+ "R3_even_renders": 8,
+ "R3_sum_of_squares_identity": true,
+ "R4_minus_signs_per_row": {
+  "one_round": [
+   0,
+   1
+  ],
+  "two_rounds": [
+   0,
+   2
+  ],
+  "three_rounds": [
+   0,
+   4
+  ]
+ },
+ "R4_rows_of_three_rounds_and_opposites_among_E8_patterns": 16,
+ "R5_turns": {
+  "0/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "x + 1",
+   "algebraic_integer": true
+  },
+  "1/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "256*x**8 + 1024*x**7 + 1792*x**6 + 1792*x**5 + 1104*x**4 + 416*x**3 + 88*x**2 + 8*x + 1",
+   "algebraic_integer": false
+  },
+  "2/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "16*x**4 + 32*x**3 + 20*x**2 + 4*x + 1",
+   "algebraic_integer": false
+  },
+  "3/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "8*x**4 + 16*x**3 + 12*x**2 + 4*x + 1",
+   "algebraic_integer": false
+  },
+  "4/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "4*x**2 + 6*x + 3",
+   "algebraic_integer": false
+  },
+  "5/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "256*x**8 + 1024*x**7 + 1792*x**6 + 1792*x**5 + 1104*x**4 + 416*x**3 + 88*x**2 + 8*x + 1",
+   "algebraic_integer": false
+  },
+  "6/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "2*x**2 + 2*x + 1",
+   "algebraic_integer": false
+  },
+  "7/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "256*x**8 + 1024*x**7 + 1792*x**6 + 1792*x**5 + 1104*x**4 + 416*x**3 + 88*x**2 + 8*x + 1",
+   "algebraic_integer": false
+  },
+  "8/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "4*x**2 + 2*x + 1",
+   "algebraic_integer": false
+  },
+  "9/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "8*x**4 + 16*x**3 + 12*x**2 + 4*x + 1",
+   "algebraic_integer": false
+  },
+  "10/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "16*x**4 + 32*x**3 + 20*x**2 + 4*x + 1",
+   "algebraic_integer": false
+  },
+  "11/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "256*x**8 + 1024*x**7 + 1792*x**6 + 1792*x**5 + 1104*x**4 + 416*x**3 + 88*x**2 + 8*x + 1",
+   "algebraic_integer": false
+  },
+  "12/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "x",
+   "algebraic_integer": true
+  },
+  "13/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "256*x**8 + 1024*x**7 + 1792*x**6 + 1792*x**5 + 1104*x**4 + 416*x**3 + 88*x**2 + 8*x + 1",
+   "algebraic_integer": false
+  },
+  "14/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "16*x**4 + 32*x**3 + 20*x**2 + 4*x + 1",
+   "algebraic_integer": false
+  },
+  "15/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "8*x**4 + 16*x**3 + 12*x**2 + 4*x + 1",
+   "algebraic_integer": false
+  },
+  "16/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "4*x**2 + 2*x + 1",
+   "algebraic_integer": false
+  },
+  "17/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "256*x**8 + 1024*x**7 + 1792*x**6 + 1792*x**5 + 1104*x**4 + 416*x**3 + 88*x**2 + 8*x + 1",
+   "algebraic_integer": false
+  },
+  "18/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "2*x**2 + 2*x + 1",
+   "algebraic_integer": false
+  },
+  "19/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "256*x**8 + 1024*x**7 + 1792*x**6 + 1792*x**5 + 1104*x**4 + 416*x**3 + 88*x**2 + 8*x + 1",
+   "algebraic_integer": false
+  },
+  "20/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "4*x**2 + 6*x + 3",
+   "algebraic_integer": false
+  },
+  "21/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "8*x**4 + 16*x**3 + 12*x**2 + 4*x + 1",
+   "algebraic_integer": false
+  },
+  "22/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "16*x**4 + 32*x**3 + 20*x**2 + 4*x + 1",
+   "algebraic_integer": false
+  },
+  "23/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "256*x**8 + 1024*x**7 + 1792*x**6 + 1792*x**5 + 1104*x**4 + 416*x**3 + 88*x**2 + 8*x + 1",
+   "algebraic_integer": false
+  },
+  "24/24 of pi": {
+   "minimal_polynomial_of_(lambda-1)/2": "x + 1",
+   "algebraic_integer": true
+  }
+ },
+ "R5_turns_that_can_close": [
+  "0/24 of pi",
+  "12/24 of pi",
+  "24/24 of pi"
+ ],
+ "R5_trace_check_theta_pi_over_3": "1/2 - (-1)**(1/3)/2 + (-1)**(2/3)/2"
+}

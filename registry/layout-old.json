@@ -1,0 +1,396 @@
+{
+ "_about": "Where every rung hangs on the map. Ids and records say nothing about place: to move, merge or split a rope, edit this file only. The map hangs on a spine of five places (26 Nov): 1 the distinction, 2 the stream, 3 the horizon from both sides, 4 the angle, 5 back to the bits at a horizon. 'places' names them, in order; every rope says its 'place' (a rope with no place, papers and tooling, hangs outside the spine). The spine slab is place 1; each later place is one or more rows. A rope is either a list of rungs (file, rung name), in order, or 'file': every rung of that registry file not claimed elsewhere, in the file's order. 'moves' places single records by id. See registry/README.md. 'rest' says where a rung of a file hangs if it is listed nowhere (used for the map through time, where old rung names occur; for today's records an unlisted rung is a problem that `check` reports).",
+ "places": [
+  {
+   "key": "distinction",
+   "short": "The distinction",
+   "name": "1. The distinction: a one, so a zero; the gate where two meet; what a gate must keep to lose nothing; only ones and zeros"
+  },
+  {
+   "key": "stream",
+   "short": "The stream",
+   "name": "2. The stream: whole ticks; fractions as means of tickings; a finite start and a growing graph; no growth, no reals"
+  },
+  {
+   "key": "sides",
+   "short": "The horizon, from both sides",
+   "name": "3. The horizon, from both sides: bits on one side, waves on the other"
+  },
+  {
+   "key": "angle",
+   "short": "The angle",
+   "name": "4. The angle: the view from inside"
+  },
+  {
+   "key": "bits",
+   "short": "Back to the bits",
+   "name": "5. Back to the bits at a horizon: the angle stops moving, the bare bits and ticks show"
+  }
+ ],
+ "spine": {
+  "key": "distinction",
+  "place": "distinction",
+  "short": "The distinction",
+  "name": "The distinction: the one and the zero, the gate, what a gate keeps",
+  "rungs": [
+   [
+    "bottom",
+    "What is presupposed"
+   ],
+   [
+    "bottom",
+    "the one, the zero and the gate"
+   ],
+   [
+    "wall",
+    "what a gate keeps"
+   ],
+   [
+    "bottom",
+    "the floor (NOR)"
+   ],
+   [
+    "bottom",
+    "the tower: the gate, loops and memory"
+   ]
+  ]
+ },
+ "rows": [
+  [
+   {
+    "key": "stream",
+    "place": "stream",
+    "short": "The stream",
+    "name": "The stream: whole ticks, fractions as means, the finite start and the growing graph, streams of ones and zeros",
+    "rungs": [
+     [
+      "bottom",
+      "bits and ticks"
+     ],
+     [
+      "bottom",
+      "fractions from whole ticks; no growth, no reals"
+     ],
+     [
+      "bottom",
+      "the finite start and the growing graph"
+     ],
+     [
+      "wall",
+      "streams of ones and zeros"
+     ],
+     [
+      "bottom",
+      "the tower: clocks, days and growth"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "both",
+    "place": "sides",
+    "short": "The horizon from both sides",
+    "name": "The horizon from both sides: waves in, bits out; the observer's angle a tick; the event of two; counts only add",
+    "rungs": [
+     [
+      "wall",
+      "The horizon from both sides"
+     ],
+     [
+      "bottom",
+      "the observer's angle a tick"
+     ]
+    ]
+   },
+   {
+    "key": "structure",
+    "place": "sides",
+    "short": "The structure of the horizon",
+    "name": "The structure of the horizon: marks, the tape, one horizon with two sides",
+    "rungs": [
+     [
+      "wall",
+      "Words and the horizon"
+     ]
+    ]
+   },
+   {
+    "key": "inside",
+    "place": "sides",
+    "short": "Sitting inside the horizon",
+    "name": "Sitting inside the horizon: heat, entropy and ways; what the inside hides; the floor that forgets",
+    "rungs": [
+     [
+      "wall",
+      "Heat, entropy and ways in the shares"
+     ],
+     [
+      "wall",
+      "The inside of a horizon"
+     ],
+     [
+      "bottom",
+      "the floor behind the horizon (NOR)"
+     ],
+     [
+      "wall",
+      "Where two sources disagree"
+     ],
+     [
+      "wall",
+      "the tower: the box and the seam"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "owed",
+    "place": "angle",
+    "short": "Owed by the angle: P2",
+    "name": "Owed by the angle: amounts on links, one link a tick (P2, no longer presupposed), and the words light and body",
+    "rungs": [
+     [
+      "bottom",
+      "owed by the angle"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "rule",
+    "place": "angle",
+    "short": "The rule",
+    "name": "The rule: the event of two, the rule at a place and in time",
+    "rungs": [
+     [
+      "bottom",
+      "the event of two"
+     ],
+     [
+      "bottom",
+      "the rule at a place"
+     ],
+     [
+      "bottom",
+      "the rule in time"
+     ]
+    ]
+   },
+   {
+    "key": "net",
+    "place": "angle",
+    "short": "The net",
+    "name": "The net: the net, the tick as rounds",
+    "rungs": [
+     [
+      "bottom",
+      "the net"
+     ],
+     [
+      "bottom",
+      "the tick as rounds"
+     ]
+    ]
+   },
+   {
+    "key": "chi",
+    "place": "angle",
+    "short": "χ",
+    "name": "χ: the χ of a place, one to five χ",
+    "rungs": [
+     [
+      "bottom",
+      "the χ of a cell"
+     ],
+     [
+      "bottom",
+      "the rungs (one to five χ)"
+     ]
+    ]
+   },
+   {
+    "key": "body",
+    "place": "angle",
+    "short": "The body",
+    "name": "The body: two amounts, the turn, inertia, what a body writes",
+    "rungs": [
+     [
+      "bottom",
+      "a body is two amounts"
+     ],
+     [
+      "bottom",
+      "the turn from a bounce"
+     ],
+     [
+      "bottom",
+      "the turn follows the clock"
+     ],
+     [
+      "bottom",
+      "inertia and coasting"
+     ],
+     [
+      "bottom",
+      "what a body writes and how fast it ticks"
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "key": "statics",
+    "place": "angle",
+    "short": "Gravity at rest",
+    "name": "Gravity at rest",
+    "file": "statics"
+   },
+   {
+    "key": "einstein",
+    "place": "angle",
+    "short": "Einstein in time",
+    "name": "Einstein in time",
+    "file": "einstein"
+   },
+   {
+    "key": "quantum",
+    "place": "angle",
+    "short": "Quantum",
+    "name": "Quantum",
+    "file": "quantum"
+   },
+   {
+    "key": "matter",
+    "place": "angle",
+    "short": "Matter",
+    "name": "Matter, charge, the tower",
+    "file": "matter"
+   },
+   {
+    "key": "cosmology",
+    "place": "angle",
+    "short": "Cosmology",
+    "name": "Cosmology: the world as a whole (no comparison with measurements yet)",
+    "file": "cosmology"
+   }
+  ],
+  [
+   {
+    "key": "horizon",
+    "place": "bits",
+    "short": "The horizon",
+    "name": "The horizon: one body's horizon and what is behind it, its weight, its entropy, area over four, the smallest horizon",
+    "rungs": [
+     [
+      "wall",
+      "The horizon of one body"
+     ],
+     [
+      "wall",
+      "Behind a horizon: the mirrored rule"
+     ],
+     [
+      "wall",
+      "The horizon's weight"
+     ],
+     [
+      "wall",
+      "The horizon's entropy"
+     ],
+     [
+      "wall",
+      "Area over four from ways"
+     ],
+     [
+      "wall",
+      "The smallest horizon and the scale"
+     ],
+     [
+      "wall",
+      "What could be seen"
+     ]
+    ]
+   },
+   {
+    "key": "ends",
+    "place": "bits",
+    "short": "Beginning and end",
+    "name": "The beginning and the end: no tick marked, every tick marked",
+    "rungs": []
+   }
+  ],
+  [
+   {
+    "key": "project",
+    "short": "Papers, tooling",
+    "name": "Papers, cleanup, tooling (outside the spine)",
+    "file": "project"
+   }
+  ],
+  [
+   {
+    "key": "rebase",
+    "short": "Bridges (archived)",
+    "name": "Bridges from the clean crystal to the old one, tried 27 to 28 Nov and archived (outside the spine)",
+    "file": "rebase"
+   }
+  ]
+ ],
+ "moves": {
+  "BOT-001": "distinction",
+  "BOT-061": "distinction",
+  "BOT-085": "distinction",
+  "BOT-093": "stream",
+  "BOT-090": "both",
+  "BOT-091": "both",
+  "BOT-089": "owed",
+  "BOT-002": "owed",
+  "BOT-092": "owed",
+  "BOT-081": "rule",
+  "BOT-082": "rule",
+  "BOT-083": "net",
+  "BOT-084": "chi",
+  "BOD-064": "body",
+  "BOD-065": "body",
+  "BOD-066": "body",
+  "WAL-061": "quantum",
+  "WAL-145": "quantum",
+  "WAL-148": "quantum",
+  "WAL-149": "quantum",
+  "WAL-150": "quantum",
+  "WAL-151": "quantum",
+  "COS-003": "ends",
+  "COS-004": "ends",
+  "WAL-091": "einstein",
+  "WAL-092": "einstein",
+  "WAL-093": "einstein",
+  "WAL-094": "einstein",
+  "WAL-095": "einstein",
+  "WAL-096": "einstein",
+  "WAL-097": "einstein",
+  "WAL-098": "einstein",
+  "WAL-099": "einstein",
+  "WAL-100": "einstein",
+  "WAL-101": "einstein",
+  "WAL-102": "einstein",
+  "WAL-103": "einstein",
+  "WAL-104": "einstein",
+  "WAL-105": "einstein",
+  "WAL-106": "einstein",
+  "WAL-107": "einstein",
+  "WAL-108": "einstein",
+  "WAL-109": "einstein",
+  "WAL-110": "einstein",
+  "WAL-111": "einstein",
+  "WAL-112": "einstein",
+  "WAL-113": "einstein",
+  "WAL-137": "einstein"
+ },
+ "rest": {
+  "bottom": "rule",
+  "wall": "structure"
+ }
+}

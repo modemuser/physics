@@ -1,0 +1,71 @@
+targets 16541.44 16543.259796634356
+B1 sets at k=20: 452
+closest to T1 (rel dist): [('skip2', (1, 5), 16500, -0.00251), ('skip2', (1, 20), 16500, -0.00251), ('skip2', (5, 16), 16500, -0.00251), ('skip2', (16, 20), 16500, -0.00251), ('repl', (0, 25), 16500, -0.00251), ('repl', (1, 21), 16500, -0.00251), ('repl', (3, 28), 16500, -0.00251), ('repl', (4, 24), 16500, -0.00251)]
+number within 1e-3: 0 within 1e-2: 46
+range of values 7840 16625
+k=11 sets 90 k=28 sets 464
+11-sets values range 0 80 28-sets range 241920 278208
+triples (a,b,c) from the modified sets within 1% of all three guides: 5 of 1512 combos
+detW 2927521 detS 1/2927521 1711^2 2927521
+B2 values within 1e-2 of T1/T2: []
+B2 all values (form,k,factor,value) near anything? sample: [('C', 1, 2.0), ('C', 2, 3.0), ('C', 3, 4.0), ('C', 4, 5.0), ('C', 5, 6.0), ('C', 6, 7.0), ('C', 7, 4.0), ('W', 1, 30.0), ('W', 2, 275.0), ('W', 3, 2380.0), ('W', 4, 20541.0), ('W', 5, 177266.0), ('W', 6, 1423695.0), ('W', 7, 3107176.0), ('S', 1, 0.2162478082992402), ('S', 2, 0.046664396258814196), ('S', 3, 0.009836308603764072), ('S', 4, 0.0019145891694713718), ('S', 5, 0.0003531998574903476), ('S', 6, 4.611410131643804e-05), ('S', 7, 5.4653749708371005e-06)]
+9 detWN/Vp 2927521 detSN/Vp 1/2927521
+20 detWN/Vp 2927521 detSN/Vp 1/2927521
+28 detWN/Vp 2927521 detSN/Vp 1/2927521
+B3 [19, 20, 21] [17333.33, 16457.59, 15618.08] rel to T1: [0.0479, -0.0051, -0.0558]
+B3 [18, 19, 20, 21, 22] [18949.0, 16293.56, 13966.2] rel to T1: [0.1455, -0.015, -0.1557]
+B3 [17, 18, 19, 20, 21, 22, 23] [21549.86, 16098.59, 11906.42] rel to T1: [0.3028, -0.0268, -0.2802]
+B3 geo-interp 19.5 13523.128336298521 -0.18246970419150188 20.5 20130.43404897172 0.2169698677365286
+B4 Vp_min(k,15) at 20, 28: 2025 2025 ratio to Vp_11 25.3125
+GF(F first) [2, 3, 5, 7, 1, 4, 6, 8] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+FG(G first) [1, 4, 6, 8, 2, 3, 5, 7] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand0 [7, 2, 1, 6, 3, 5, 4, 8] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand1 [4, 8, 5, 1, 3, 6, 2, 7] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand2 [5, 4, 8, 6, 7, 2, 3, 1] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand3 [3, 5, 4, 6, 1, 8, 7, 2] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand4 [2, 5, 8, 7, 4, 1, 3, 6] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand5 [1, 6, 4, 5, 2, 7, 8, 3] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand6 [7, 5, 4, 8, 3, 6, 1, 2] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand7 [7, 1, 6, 8, 2, 4, 3, 5] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand8 [1, 8, 7, 4, 6, 2, 5, 3] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand9 [7, 1, 3, 2, 4, 8, 6, 5] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand10 [2, 4, 8, 6, 5, 1, 7, 3] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand11 [2, 5, 1, 7, 8, 6, 3, 4] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand12 [2, 7, 6, 3, 4, 1, 8, 5] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand13 [7, 5, 4, 8, 1, 6, 2, 3] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand14 [6, 2, 3, 4, 8, 7, 1, 5] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand15 [7, 3, 5, 8, 1, 4, 2, 6] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand16 [2, 7, 3, 8, 1, 4, 6, 5] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand17 [4, 2, 8, 7, 1, 3, 6, 5] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand18 [6, 1, 2, 5, 8, 7, 3, 4] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand19 [5, 4, 8, 2, 7, 1, 3, 6] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand20 [1, 7, 6, 2, 5, 4, 8, 3] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand21 [8, 1, 5, 6, 2, 7, 3, 4] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand22 [8, 4, 7, 2, 5, 1, 3, 6] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand23 [7, 5, 4, 6, 1, 3, 2, 8] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand24 [2, 7, 6, 8, 1, 5, 4, 3] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand25 [5, 6, 4, 1, 3, 7, 8, 2] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand26 [2, 7, 3, 1, 5, 8, 6, 4] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand27 [8, 4, 2, 7, 6, 3, 1, 5] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand28 [3, 1, 8, 5, 6, 4, 7, 2] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand29 [5, 4, 7, 6, 3, 8, 2, 1] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand30 [3, 7, 1, 6, 2, 4, 5, 8] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand31 [5, 1, 2, 7, 6, 3, 8, 4] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand32 [1, 3, 8, 7, 5, 2, 6, 4] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand33 [4, 3, 6, 5, 2, 1, 8, 7] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand34 [8, 4, 5, 1, 3, 7, 6, 2] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand35 [5, 2, 8, 7, 6, 3, 1, 4] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand36 [7, 8, 1, 6, 3, 5, 4, 2] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand37 [8, 3, 6, 4, 7, 5, 1, 2] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand38 [3, 6, 8, 4, 7, 1, 5, 2] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+rand39 [4, 1, 3, 7, 5, 8, 6, 2] Vp_k k>=9 equal to hub: True k<=8: [2, 3, 4, 5, 6, 7, 4, 1]
+B5: sequences 42 same for k>=9: 42
+B5 values within 1e-3 of targets: []
+P s7 s8 links mapped into the day: 22
+  k 11 C: 80 W: 80 S*1711^2: 80
+  k 20 C: 16625 W: 16625 S*1711^2: 16625
+  k 28 C: 278208 W: 278208 S*1711^2: 278208
+P s8 s7 links mapped into the day: 22
+  k 11 C: 80 W: 80 S*1711^2: 80
+  k 20 C: 16625 W: 16625 S*1711^2: 16625
+  k 28 C: 278208 W: 278208 S*1711^2: 278208

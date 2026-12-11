@@ -1,0 +1,16 @@
+{
+  "max_phase_err_outer": 3.350731553472371e-16,
+  "max_lin_err_xy_negx_negy": 0.0,
+  "max_quad_err_A_pm_xy": 8.881784197001252e-16,
+  "max_table_overlap_err": 3.608224830031759e-16,
+  "free_DOFs_unrecovered_unit_v": 1,
+  "recovered_from_Axy": [
+    "normSq_v (= A - normSq_r)",
+    "Re <r, v> (= x/2)",
+    "Im <r, v> (= y/2)",
+    "|<r, v>|^2 = (1 + b_r . b_v)/2"
+  ],
+  "unrecovered_from_Axy": [
+    "arg <r_perp, v> (1 angle on Bloch circle around b_r, plus any overall phase if only chiTable is kept)"
+  ]
+}

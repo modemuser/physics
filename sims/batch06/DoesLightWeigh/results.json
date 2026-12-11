@@ -1,0 +1,102 @@
+{
+  "bbn_scattering": [
+    {
+      "T_MeV": 1.0,
+      "Gamma_over_H": 7.15554416779723e+17,
+      "duty_cycle_Gamma_tau": 0.00021106623063187356,
+      "R1_linear_Gamma_ratio_to_01MeV": 58.94623913620919
+    },
+    {
+      "T_MeV": 0.5,
+      "Gamma_over_H": 1.809517587578759e+17,
+      "duty_cycle_Gamma_tau": 1.9946891492072108e-05,
+      "R1_linear_Gamma_ratio_to_01MeV": 14.906519188103834
+    },
+    {
+      "T_MeV": 0.2,
+      "Gamma_over_H": 1.1048262027943392e+17,
+      "duty_cycle_Gamma_tau": 1.5491066437796318e-06,
+      "R1_linear_Gamma_ratio_to_01MeV": 9.101383210931017
+    },
+    {
+      "T_MeV": 0.1,
+      "Gamma_over_H": 1.2139102125349604e+16,
+      "duty_cycle_Gamma_tau": 4.9515704943163494e-08,
+      "R1_linear_Gamma_ratio_to_01MeV": 1.0
+    },
+    {
+      "T_MeV": 0.07,
+      "Gamma_over_H": 1623800404192280.8,
+      "duty_cycle_Gamma_tau": 3.4131095213166663e-09,
+      "R1_linear_Gamma_ratio_to_01MeV": 0.133766104562327
+    }
+  ],
+  "neutrino_time_dilation": [
+    {
+      "epoch": "BBN (1 MeV)",
+      "T_nu_eV": 1000000.0,
+      "mean_E_over_m_nu_gamma": 63020000.0,
+      "rest_meeting_rate_suppressed_by_1_over_gamma": 1.5867978419549348e-08,
+      "mismatch_factor_gamma_sq": 3971520400000000.0
+    },
+    {
+      "epoch": "BBN (0.1 MeV)",
+      "T_nu_eV": 71376.58555036082,
+      "mean_E_over_m_nu_gamma": 4498152.4213837385,
+      "rest_meeting_rate_suppressed_by_1_over_gamma": 2.2231349814784094e-07,
+      "mismatch_factor_gamma_sq": 20233375206000.39
+    },
+    {
+      "epoch": "CMB (z=1090)",
+      "T_nu_eV": 0.1834378248644273,
+      "mean_E_over_m_nu_gamma": 11.560251722956206,
+      "rest_meeting_rate_suppressed_by_1_over_gamma": 0.08650330667231167,
+      "mismatch_factor_gamma_sq": 133.63941989811192
+    }
+  ],
+  "cmb_recombination": {
+    "z_rec_mem": 1090.0,
+    "z_eq_mem": 3400.0,
+    "N_eff_mem": 3.046,
+    "f_gamma_in_radiation": 0.5911050744833771,
+    "rho_rad_over_rho_tot_at_zrec": 0.24287622439893142,
+    "rho_gamma_over_rho_tot_at_zrec": 0.14356536871357178,
+    "H_drop_percent_at_zrec": -7.456246494621355,
+    "z_profile": [
+      {
+        "z": 3400,
+        "rho_rad_frac": 0.5,
+        "rho_gamma_frac": 0.29555253724168856,
+        "H_drop_if_photons_weightless": -0.1606863144459567
+      },
+      {
+        "z": 1090,
+        "rho_rad_frac": 0.24287622439893142,
+        "rho_gamma_frac": 0.14356536871357178,
+        "H_drop_if_photons_weightless": -0.07456246494621355
+      },
+      {
+        "z": 500,
+        "rho_rad_frac": 0.128395694515633,
+        "rho_gamma_frac": 0.07589534657000818,
+        "H_drop_if_photons_weightless": -0.0386963781250006
+      },
+      {
+        "z": 100,
+        "rho_rad_frac": 0.02884066247858367,
+        "rho_gamma_frac": 0.01704786194255314,
+        "H_drop_if_photons_weightless": -0.008560572673525946
+      },
+      {
+        "z": 0,
+        "rho_rad_frac": 9.2e-05,
+        "rho_gamma_frac": 5.43816668524707e-05,
+        "H_drop_if_photons_weightless": -2.7191203107013173e-05
+      }
+    ]
+  },
+  "mirror_box_Gamma_over_nu": {
+    "example_L_1m_Gamma_Hz": 300000000.0,
+    "note": "In a 1 m cavity, wall collision rate Gamma = c/L = 3e8 Hz > 0; R2 gives full E/c^2, R3 gives ~0 unless wall holds energy during bounce."
+  }
+}

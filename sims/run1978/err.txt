@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<local-path>", line 270, in <module>
+    yA3 = sum(coef[j] * sp.Matrix([int(x) for x in A3[j]]) for j in range(3)); P("y from the A3 plane =", [str(v) for v in yA3], " vs y =", [str(Fr(int(v), 4)) for v in y4])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported operand type(s) for +: 'int' and 'MutableDenseMatrix'

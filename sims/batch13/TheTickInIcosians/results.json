@@ -1,0 +1,608 @@
+{
+  "D5_order": 120,
+  "D5_orbits_on_240": [
+    120,
+    120
+  ],
+  "icosian_base_O0": {
+    "r0_idx": 0,
+    "r0_vec": [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "det_ev": 16,
+    "Z_closed": true,
+    "denoms": [
+      1
+    ],
+    "tr_norm_eq_E8": true,
+    "norms_o0": {
+      "(1, 0)": 120
+    },
+    "norms_o1": {
+      "(1, 1)": 120
+    },
+    "coord_denoms_o0": [
+      1,
+      2
+    ],
+    "coord_denoms_o1": [
+      1,
+      2
+    ],
+    "operators": {
+      "a5=W^6": {
+        "id": {
+          "type": "id",
+          "Qphi_tensor_rank": 1,
+          "l": [
+            [
+              "0",
+              "1/2"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "-1/2",
+              "1/2"
+            ],
+            [
+              "1/2",
+              "0"
+            ]
+          ],
+          "r": [
+            [
+              "0",
+              "1/2"
+            ],
+            [
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "-1/2"
+            ]
+          ],
+          "norm_l": [
+            "1",
+            "0"
+          ],
+          "norm_r": [
+            "1",
+            "0"
+          ]
+        },
+        "conj": {
+          "type": "conj",
+          "Qphi_tensor_rank": 4
+        }
+      },
+      "b5=H^6": {
+        "id": {
+          "type": "id",
+          "Qphi_tensor_rank": 1,
+          "l": [
+            [
+              "0",
+              "1/2"
+            ],
+            [
+              "-1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "-1/2",
+              "1/2"
+            ]
+          ],
+          "r": [
+            [
+              "0",
+              "1/2"
+            ],
+            [
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "-1/2"
+            ]
+          ],
+          "norm_l": [
+            "1",
+            "0"
+          ],
+          "norm_r": [
+            "1",
+            "0"
+          ]
+        },
+        "conj": {
+          "type": "conj",
+          "Qphi_tensor_rank": 4
+        }
+      },
+      "z5": {
+        "id": {
+          "type": "id",
+          "Qphi_tensor_rank": 1,
+          "l": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "r": [
+            [
+              "-1/2",
+              "1/2"
+            ],
+            [
+              "0",
+              "1/2"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "-1/2",
+              "0"
+            ]
+          ],
+          "norm_l": [
+            "1",
+            "0"
+          ],
+          "norm_r": [
+            "1",
+            "0"
+          ]
+        },
+        "conj": {
+          "type": "conj",
+          "Qphi_tensor_rank": 4
+        }
+      },
+      "a3=W^10": {
+        "mixed_64": {
+          "det": 1,
+          "commutes_with_phi": false,
+          "anticommutes_with_S5": false,
+          "rank_id_gal": [
+            4,
+            4
+          ],
+          "rank_conj_galconj": [
+            4,
+            4
+          ],
+          "O0_goes_to_(O0,O1)": [
+            84,
+            36
+          ]
+        }
+      },
+      "b3=H^10": {
+        "mixed_64": {
+          "det": 1,
+          "commutes_with_phi": false,
+          "anticommutes_with_S5": false,
+          "rank_id_gal": [
+            4,
+            4
+          ],
+          "rank_conj_galconj": [
+            4,
+            4
+          ],
+          "O0_goes_to_(O0,O1)": [
+            84,
+            36
+          ]
+        }
+      },
+      "a2=s_gamma": {
+        "mixed_64": {
+          "det": -1,
+          "commutes_with_phi": false,
+          "anticommutes_with_S5": false,
+          "rank_id_gal": [
+            4,
+            4
+          ],
+          "rank_conj_galconj": [
+            4,
+            4
+          ],
+          "O0_goes_to_(O0,O1)": [
+            96,
+            24
+          ]
+        }
+      },
+      "b2=s_alpha2": {
+        "mixed_64": {
+          "det": -1,
+          "commutes_with_phi": false,
+          "anticommutes_with_S5": false,
+          "rank_id_gal": [
+            4,
+            4
+          ],
+          "rank_conj_galconj": [
+            4,
+            4
+          ],
+          "O0_goes_to_(O0,O1)": [
+            96,
+            24
+          ]
+        }
+      },
+      "W": {
+        "mixed_64": {
+          "det": -1,
+          "commutes_with_phi": false,
+          "anticommutes_with_S5": false,
+          "rank_id_gal": [
+            4,
+            4
+          ],
+          "rank_conj_galconj": [
+            4,
+            4
+          ],
+          "O0_goes_to_(O0,O1)": [
+            96,
+            24
+          ]
+        }
+      },
+      "H": {
+        "mixed_64": {
+          "det": -1,
+          "commutes_with_phi": false,
+          "anticommutes_with_S5": false,
+          "rank_id_gal": [
+            4,
+            4
+          ],
+          "rank_conj_galconj": [
+            4,
+            4
+          ],
+          "O0_goes_to_(O0,O1)": [
+            96,
+            24
+          ]
+        }
+      },
+      "g": {
+        "id": {
+          "type": "id",
+          "Qphi_tensor_rank": 1,
+          "l": [
+            [
+              "1/2",
+              "0"
+            ],
+            [
+              "1/2",
+              "0"
+            ],
+            [
+              "-1/2",
+              "0"
+            ],
+            [
+              "-1/2",
+              "0"
+            ]
+          ],
+          "r": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "norm_l": [
+            "1",
+            "0"
+          ],
+          "norm_r": [
+            "1",
+            "0"
+          ]
+        },
+        "conj": {
+          "type": "conj",
+          "Qphi_tensor_rank": 4
+        }
+      },
+      "-1": {
+        "id": {
+          "type": "id",
+          "Qphi_tensor_rank": 1,
+          "l": [
+            [
+              "-1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "r": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "norm_l": [
+            "1",
+            "0"
+          ],
+          "norm_r": [
+            "1",
+            "0"
+          ]
+        },
+        "conj": {
+          "type": "conj",
+          "Qphi_tensor_rank": 4
+        }
+      }
+    },
+    "vectors": {
+      "bW": [
+        [
+          "-1",
+          "-1/2"
+        ],
+        [
+          "-1/2",
+          "-3/2"
+        ],
+        [
+          "-1/2",
+          "1"
+        ],
+        [
+          "1",
+          "3"
+        ]
+      ],
+      "bH": [
+        [
+          "0",
+          "5/2"
+        ],
+        [
+          "-3/2",
+          "-2"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/2",
+          "3/2"
+        ]
+      ],
+      "gamma": [
+        [
+          "0",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "-1/2"
+        ],
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "alpha2": [
+        [
+          "0",
+          "-1/2"
+        ],
+        [
+          "-1/2",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1/2",
+          "1/2"
+        ]
+      ]
+    }
+  },
+  "icosian_base_O0_alt": {
+    "r0_idx": 10,
+    "det_ev": 16,
+    "W_op": {
+      "mixed_64": {
+        "det": -1,
+        "commutes_with_phi": false,
+        "anticommutes_with_S5": false,
+        "rank_id_gal": [
+          4,
+          4
+        ],
+        "rank_conj_galconj": [
+          4,
+          4
+        ],
+        "O0_goes_to_(O0,O1)": [
+          96,
+          24
+        ]
+      }
+    }
+  },
+  "icosian_base_O1": {
+    "r0_idx": 4,
+    "det_ev": 16,
+    "Z_closed": true,
+    "norms_o0": {
+      "(2, -1)": 120
+    },
+    "norms_o1": {
+      "(1, 0)": 120
+    },
+    "W_op": {
+      "mixed_64": {
+        "det": -1,
+        "commutes_with_phi": false,
+        "anticommutes_with_S5": false,
+        "rank_id_gal": [
+          4,
+          4
+        ],
+        "rank_conj_galconj": [
+          4,
+          4
+        ],
+        "O0_goes_to_(O0,O1)": [
+          96,
+          24
+        ]
+      }
+    }
+  },
+  "p3_hurwitz": {
+    "n_fixed_D4": 24,
+    "n_U_roots": 24,
+    "G4_order": 24,
+    "Q8_order": 8,
+    "a3_U_hurwitz": {
+      "l": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "r": [
+        "1/2",
+        "-1/2",
+        "-1/2",
+        "1/2"
+      ],
+      "norm_l": "1",
+      "norm_r": "1"
+    },
+    "b3_U_hurwitz": {
+      "l": [
+        "1/2",
+        "-1/2",
+        "-1/2",
+        "1/2"
+      ],
+      "r": [
+        "1/2",
+        "-1/2",
+        "-1/2",
+        "1/2"
+      ],
+      "norm_l": "1",
+      "norm_r": "1"
+    }
+  },
+  "cry869_overlap": {
+    "neg_alpha7": [
+      "1",
+      "1",
+      "2"
+    ],
+    "neg_alpha8": [
+      "1",
+      "1",
+      "2"
+    ],
+    "theta": [
+      "1",
+      "1",
+      "2"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+'Physics.Attach.Batch26.UpAndDown.up_from_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.UpAndDown.down_formulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.UpAndDown.hinge_injective_coords' depends on axioms: [propext, Classical.choice, Quot.sound]

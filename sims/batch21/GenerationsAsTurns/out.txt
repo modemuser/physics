@@ -1,0 +1,22 @@
+=== G4: GenerationsAsTurns ===
+--- 1. Tick's clock of 5 (W^6, order 5) on 240 E8 roots ---
+  Order(W^6) = 5, W^6 orbits partition 240 roots as: {1: 20, 5: 44}
+  Roots purely in im P_5 (5-planes) = 20 (4 pure 5-cycles); total W^6 orbits: 20 fixed + 44 5-cycles (220 moving roots)
+  Reading A Z_5 ring of 5: C(5,3)=10 three-place subsets fall into 2 Z_5 orbits of size 5 (0 Z_5-invariant subsets)
+
+--- 2. E9 affine coil projection E9 -> E8 (modulo null radical delta) ---
+  det(E9) = 0, exact null radical delta = [1, 2, 3, 4, 6, 5, 4, 3, 2], max|<v(r,k), v(s,m)>_E9 - <r,s>_E8| = 0
+  Conclusion: pi(v(r, k)) = r IDENTIFIES all coil levels k -> k' modulo delta!
+  Before projection: closed loops (f=0) = 28; open coils (f!=0) = 212 with |step| distribution {1: 182, 2: 30} (100% coprime to 3: 212/212)
+
+--- 3. E7 turn W7 (order 12) vs E7 Coxeter turn c7 (order 18) ---
+  Order(W7) = 12, eigenvalues exp(2 pi i * k / 12) with k = [0, 0, 3, 4, 6, 6, 8, 9]
+  Order(c7 Coxeter E7) = 18, E7 root subsystem (v_7=0) count = 126
+  W7 preserves v_7; orbits on 126 E7 roots (v_7=0): {2: 1, 3: 4, 4: 7, 6: 2, 12: 6}
+  W7 orbits across all 240 E8 roots: {1: 2, 2: 5, 3: 4, 4: 15, 6: 6, 12: 10}
+  <W7, cA1, cA2, gamma> block sizes (CRY-1217 check): [3, 3, 3, 3, 16, 16, 30, 30, 40, 48, 48] (11 blocks)
+  max|W7 W^6 - W^6 W7| = 6 (non-zero: W7 does NOT commute with tick clock of 5)
+
+--- 4. Random W(E7) word null (n=2000 words of length 5..15) ---
+  Order-12 fraction in W(E7): 92/2000 (4.60%)
+  Top orders seen: {6: 633, 2: 438, 4: 342, 3: 142, 10: 111, 5: 105, 12: 92, 8: 70, 7: 20, 18: 17}

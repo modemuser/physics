@@ -1,0 +1,50 @@
+\section{The charges of the storeys: the dangling U(1) of each node, and the turn's gain as the last}\label{storey-charges}
+
+We list the charge that each storey adds, the dangling $U(1)$ of its newest node, and show that the tick's gain is the last of them. The first eight are the charges of the particle table; above E8 they become coordinates.
+
+Each time a node is added to the diagram a new direction appears that the earlier storeys do not see: the dangling $U(1)$ of the storey. Going up the storeys these are the charges of the particle table, and above E8 they are the coordinates of spacetime. All are computed exactly, in the node order of the section 'Roots by meetings' \mk{CRY-1048}; the first eight, their orthogonality and norms, the histograms of their charges on the roots of $E_n$ and their periods under the tick are Lean theorems for the outward order \mk{CRY-1079}.
+
+\paragraph{Eight charges inside E8}
+Let $\kappa_n$ be the coweight of node $n$ inside $E_n$ (the symbol $\kappa$ keeps it apart from the coefficient $r_m$ of a root on node $m$, used in the section 'Three and a fourth'). Inside $E_n$ it gives each root its coefficient on node $n$; on the roots of E8 outside $E_n$ it also picks up the nodes above $n$, and only for $n = 8$ is it the coefficient on node $8$ exactly. Its squared length is the quotient of the determinants of the two successive Cartan matrices, $\det E_{n-1}/\det E_n$:
+
+\begin{center}\begin{tabular}{lllp{0.5\linewidth}}\hline
+storey & $E_n$ & $\langle \kappa_n, \kappa_n\rangle$ & what it counts \\ \hline
+E1 & $A_1$ & $1/2$ & colour, first direction ($\kappa_1 = \alpha_1/2$) \\
+E2 & $A_1 + A_1$ & $1/2$ & weak isospin $T_3$ ($\kappa_2 = \alpha_2/2$) \\
+E3 & $A_2 + A_1$ & $2/3$ & colour, second direction \\
+E4 & $A_4$ & $6/5$ & hypercharge, $Y = -\tfrac56 \kappa_4$ \\
+E5 & $D_5$ & $5/4$ & the $SO(10)$ charge, $-\tfrac14\big(5(B-L) - 4Y\big)$ \\
+E6 & $E_6$ & $4/3$ & first generation number \\
+E7 & $E_7$ & $3/2$ & second generation number \\
+E8 & $E_8$ & $2$ & third generation number, $\kappa_8 = \theta$ \\
+\hline\end{tabular}\end{center}
+
+The eight are mutually orthogonal: colour twice, weak isospin once, hypercharge, one more charge of $SO(10)$, and three generation numbers. The generation numbers are traceless on the four generations of the sixteen and constant on each: $(1, -\tfrac13, -\tfrac13, -\tfrac13)$, $(0, 1, -\tfrac12, -\tfrac12)$ and $(0, 0, 1, -1)$ for $\kappa_6$, $\kappa_7$, $\kappa_8$. So the generations are told apart by the last three storeys, and the last of them is the highest root. $B - L$ is not the charge of any one storey \mk{CRY-1048}. Hypercharge $Y = -\tfrac56\kappa_4$ agrees on all $240$ roots with $-\tfrac56 r_4 + r_5$, the form that the section 'Three and a fourth' uses, because $\langle\kappa_4, \alpha\rangle = r_4 - \tfrac65 r_5$ there; this identity, and $B - L = -\tfrac23\kappa_4 - \tfrac45\kappa_5$, are Lean theorems for the older labels, together with $6\langle r, Y_{\rm old}\rangle = -5r_4 + 6r_5$, $3\langle r, B-L\rangle = -2r_4 + 3r_6$ and $6\langle r, Y_H - Y_{\rm old}\rangle = 4r_4 - 6r_5$ \mk{CRY-1081, CRY-1048, CRY-1054}; the symbol $c_4$ of the record CRY-1054 is the coordinate $r_4$, so the two records agree. The lists of generations are taken from the older labels, transcribed and put in \mk{CRY-213}. The relations among the charges and the labels are exact; that $\kappa_1$ and $\kappa_3$ are colour, $\kappa_2$ is weak isospin and $\kappa_4$ is hypercharge is the assignment of the older labels, a reading \mk{CRY-027}.
+
+\paragraph{The tick's gain is the last storey's charge}
+The signed bit by which a tick moves a root along a link, the gain of the section 'Hub is the charge', is the charge of the top storey read after the tick:
+
+\[g(\alpha) = \langle W\alpha, \theta\rangle = \langle \alpha, W^{-1}\theta\rangle = \langle W\alpha, \kappa_8\rangle\]
+
+on all $240$ roots \mk{CRY-1048, CRY-1027}. It takes the values $-2, -1, 0, +1, +2$ on $1, 56, 126, 56, 1$ roots. It is not minus $\langle\alpha, \theta\rangle$: the tick is applied first. The tick's gain is thus a charge in the same list as the others, the one at the roof.
+
+\paragraph{Above E8}
+E9 has no charge of its own: the null root $\delta$ pairs to nought with every root of E9, and the number of the frame becomes a vector only from E10 on. In $E_{8+k}$ the coweight of node $9$ is $N_k/(k-1)$ with $N_k = n_1 + \dots + n_k$, time-like of norm $-k/(k-1)$ (it is $n_1 + n_2$ at E10). The coweight of node $10$ in E10 is $-\delta$, null. From E11 to E16 the coweight of the new node is minus the dual vector of the newest link: space-like, of norms
+
+\[\tfrac12,\ \tfrac23,\ \tfrac34,\ \tfrac45,\ \tfrac56,\ \tfrac67,\]
+
+that is $(k-2)/(k-1)$ at $E_{8+k}$, and zero on the labels of E8 \mk{CRY-1048}. So up the diagram the first eight charges count what a particle is, and above them the charges are where a walker is: coordinates of the links, one new one at each storey, with one time-like sum.
+
+\paragraph{The tick's own chain}
+The three clocks of the tick, $A_1 \times A_2 \times A_4$, leave one direction dangling: $b$, of norm $30$, the day vector. It is a combination of the storey charges,
+
+\[b = \sum_n x_n \kappa_n, \qquad x = \big(2, 3, 3, -\tfrac52, -2, -\tfrac32, -1, -\tfrac12\big),\]
+
+with $b$ taken in the sign of the node-order computation, $b = (-3, -6, -8, -15, -10, -6, -3, -1)$ in simple-root coordinates, which is minus the vector $(3, 6, 8, 15, 10, 6, 3, 1)$ of the section 'The turn above E8' (with that one every $x_n$ changes sign); and no $\kappa_n$ is fixed by the tick (the periods under it are $15, 10, 15$ and then $30$), and none pairs to nought with $b$ \mk{CRY-1048}. Hypercharge is $-\tfrac56\kappa_4$ in the older labels and $b/6$ in the tick's own labels, and neither $b$ nor any storey charge is a label of that frame. These are computed exactly.
+
+Not expected and not found: a time-like $U(1)$ above E10 (only sums of links are time-like); $B - L$ from $\kappa_5$ and $\kappa_6$; anything special at E12 or E16 in the norms. Open: what the storey charges of E11 to E16 are beyond the newest link's coordinate; the dual vectors of the links taken alike; why the generation numbers are the storeys $6, 7, 8$.
+
+\paragraph{How this stands}
+All the claims are computed exactly. The coweights, their norms, histograms and periods \mk{CRY-1079} and the hypercharge identities \mk{CRY-1081} are also Lean theorems for the outward order, and so is $\kappa_8 = \theta$ with the gain \mk{CRY-1079, CRY-1057}; the generation numbers, the decomposition of $b$ and the tail above E8 are computed. The names of the lower charges are the assignment of the older labels. The one finding that carries beyond the list is that the tick's gain is the top storey's charge.
+
+Not shown: that the storey charges of E11 to E16 mean anything beyond coordinates; why the climb stops where it does.

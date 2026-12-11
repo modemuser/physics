@@ -1,0 +1,17 @@
+(1) max |a_rule - a_EIH| / (M/a^2) along a Newtonian orbit (q=0.25, e=0.3), and the split into static and velocity parts
+  eps=0.01     D2: 1.513e-03 (/eps^1 0.151, /eps^2 15.133)  B0: 2.454e-02 (/eps^1 2.454, /eps^2 245.408)  static: 8.798e-03 (/eps^1 0.880, /eps^2 87.983)
+  eps=0.005    D2: 3.825e-04 (/eps^1 0.077, /eps^2 15.302)  B0: 1.197e-02 (/eps^1 2.394, /eps^2 478.751)  static: 4.392e-03 (/eps^1 0.878, /eps^2 175.680)
+  eps=0.0025   D2: 9.617e-05 (/eps^1 0.038, /eps^2 15.387)  B0: 5.908e-03 (/eps^1 2.363, /eps^2 945.277)  static: 2.194e-03 (/eps^1 0.878, /eps^2 351.074)
+
+(2) EIH, q=0.25 e=0.3 eps=0.01, 2 orbits, 12000 steps/orbit
+  P: range |P-P(0)| max = 1.778e-05  (/(mu vN) = 1.111e-03; eps=0.01)
+  PN: range |PN-PN(0)| max = 3.010e-05  (/(mu vN) = 1.882e-03; eps=0.01)
+  E: max |E-E0| / (m1 m2/2a) = 4.301e-03
+  max |dG/dt - P| / (mu vN) = 1.679e-04;  same with Newtonian G_N vs P_N: 7.019e-10
+  timing: 24000 steps K=1 EIH 4.02s
+  timing D2 K=1: 0.573 ms/step
+  timing D2 K=12: 0.714 ms/step
+  timing B0 K=1: 0.573 ms/step
+  timing B0 K=12: 0.684 ms/step
+  timing static K=1: 0.194 ms/step
+  timing static K=12: 0.214 ms/step

@@ -1,0 +1,24 @@
+=== C10: THE FOURTH, THE FIFTH, AND EXACT Z-COUPLING ===
+<z, z> = 5/16 (expected 5/16), <z, q> = 0 (expected 0)
+Z-couplings: L0 (10) = {Fraction(1, 2): 10}, Lbar0 (10) = {Fraction(-1, 2): 10}, movers (20) = {Fraction(0, 1): 10}
+PDG guide N_nu file keys: ['status_code', 'status_message', 'request_timestamp', 'request_url', 'edition', 'about', 'pdgid', 'description', 'summaries']
+Confirmed N_nu = 2.9963 +- 0.0074 in sims/run1950/pdg_S007.json (guide only).
+
+Audit of non-three states and Z-seen neutral doublets per C1-C8 candidate:
+  C1 (off-{4,X} places {1,2,3}, mover 4>X):
+    inside 3: 3 pairs [('1', '2'), ('1', '3'), ('2', '3')] -> L0 z={Fraction(1, 2)}
+    leftover pair {4,X}: 1 -> L0 z={Fraction(1, 2)} (plus 20 tens at 4,X & 2 movers 4<>X)
+    cross pairs {1,2,3}x{4,X}: 6 pairs -> L0 z={Fraction(1, 2)}
+    Total Z-coupled neutral doublets in TL: 10 (all 10 L0 pair with Z at +1/2!)
+  C2 (OLD copies 1..3 + 4th + 6 Higgs):
+    copies 1..3 nu: 3 (z=+1/2, places ('1','X'),('2','X'),('3','X'))
+    4th copy nu_4 : 1 (z=+1/2, place ('4','X'))
+    OLD Higgs_10_6 neutral L: 6 (z=+1/2, all 6 pairs inside {1,2,3,4})
+    Total Z-coupled neutral doublets: 3 + 1 + 6 = 10 (or 4 among copy-labelled neutrinos + 6 Higgs)
+  C3 (D4 triality cosets): mixes TL kinds across the three 64-cosets; all 10 L0 + 10 Lbar0 still couple at +-1/2 (L0 split across cosets? check!).
+    L0 distribution across D4xD4 blocks: {(1, 0, 1): 4, 'hub_D4': 1, (0, 1, 1): 2, 'perp_D4': 1, (1, 1, 0): 2}
+  C4 (W^10): fixes all 10 L0 pointwise -> still 10 Z-coupled doublets.
+  C5 (3 pairings / row of 7): puts 4 copies on links + 6 Higgs on {1..4} pairs -> still 10 Z-coupled doublets.
+  C6 (2 eights / 6 +1-extensions): adds 2x3 roots of u^c/X/other? No change to L0 count (10).
+  C7 (e^c +1-triangles, e.g. {1,2,3}): selects 3 places -> identical L0 breakdown to C1 (3+1+6 = 10).
+  C8 (body sizes 2,3,4 links): assigns link lengths, does not alter the 10 L0 root states -> still 10.

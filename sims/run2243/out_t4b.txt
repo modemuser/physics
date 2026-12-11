@@ -1,0 +1,5 @@
+best min(corner)/origin over 15 seam pairs x 150 angle pairs: (1.0000000000000382, (3, 4, np.float64(-0.1999), np.float64(0.1976), [0.0022, 0.0022, 0.1101, 0.1101, 0.0022, 0.0022, 0.1101, 0.1101]))
+cases with every corner class at least twice the origin mass (origin > 1e-3): 0 of 2250
+seams 0,2 mu = pi/4, nu = -pi/4: [0.     0.     0.3349 0.3349 0.     0.     0.3349 0.3349]
+seams 0,3 mu = pi/4, nu = -pi/4: [0.     0.     0.3349 0.3349 0.     0.     0.3349 0.3349]
+seams 2,3 mu = pi/4, nu = -pi/4: [0. 0. 0. 0. 0. 0. 0. 0.]

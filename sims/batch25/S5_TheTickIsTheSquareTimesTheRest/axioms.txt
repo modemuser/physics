@@ -1,0 +1,7 @@
+'Physics.Attach.Batch25.TheTickIsTheSquareTimesTheRest.c6_eq_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheTickIsTheSquareTimesTheRest.W_eq_C4_mul_c6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheTickIsTheSquareTimesTheRest.c6_pow_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheTickIsTheSquareTimesTheRest.C4_c6_not_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheTickIsTheSquareTimesTheRest.WOfOrd_eq_evalOrd8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheTickIsTheSquareTimesTheRest.all256_factor_c3_c6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheTickIsTheSquareTimesTheRest.all256_factor_counts' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,298 @@
+CensusOfExactPureNumbers: 74 exact pure-number entries recomputed from first principles
+====================================================================================================
+[01] E8_storey_counts | KIND: count | REC: CRY-040
+     EXACT: [0, 2, 4, 8, 20, 40, 72, 126, 240]
+     VALUE: [0, 2, 4, 8, 20, 40, 72, 126, 240]
+     ORIGIN: Number of roots in subdiagrams E_0..E_8 closed under inner-product -1 addition
+[02] E8_slab_counts | KIND: count | REC: MAT-046, CRY-040
+     EXACT: [2, 2, 4, 12, 20, 32, 54, 114]
+     VALUE: [2, 2, 4, 12, 20, 32, 54, 114]
+     ORIGIN: New roots added at each storey E_n \ E_{n-1} for n=1..8 (sum 240, +8 = 248)
+[03] E8_root_lines | KIND: count | REC: CRY-062, CRY-635
+     EXACT: 120
+     VALUE: 120
+     ORIGIN: Antipodal root pairs {r, -r} in E_8
+[04] E8_combining_lines | KIND: count | REC: CRY-062
+     EXACT: 56
+     VALUE: 56
+     ORIGIN: Number of E_8 root lines pairing to +-1 with any fixed root line
+[05] E8_orthogonal_8frames | KIND: count | REC: CRY-635, CRY-716
+     EXACT: 2025
+     VALUE: 2025
+     ORIGIN: Maximal orthogonal 8-cliques among E_8's 120 root lines
+[06] Weyl_E8_order | KIND: count | REC: BOT-334, HL-10
+     EXACT: 696729600
+     VALUE: 696729600
+     ORIGIN: Order of W(E_8) from invariant degrees 2,8,12,14,18,20,24,30
+[07] Weyl_D8_order | KIND: count | REC: BOT-334, HL-10
+     EXACT: 5160960
+     VALUE: 5160960
+     ORIGIN: Order of W(D_8) (index 135 in W(E_8))
+[08] En_Cartan_det | KIND: count | REC: CRY-010, CRY-341
+     EXACT: [2, 4, 6, 5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5]
+     VALUE: [2, 4, 6, 5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5]
+     ORIGIN: Determinants of Cartan matrices C(E_1)..C(E_14) (= 9-n for n >= 9)
+[09] E8_hub_arm_orders | KIND: count | REC: CRY-063
+     EXACT: [2, 3, 5]
+     VALUE: [2, 3, 5]
+     ORIGIN: Coxeter orders of the three arms A_1, A_2, A_4 obtained by deleting hub node 4
+[10] E8_Coxeter_h | KIND: count | REC: CRY-053, CRY-063
+     EXACT: 30
+     VALUE: 30
+     ORIGIN: lcm(2, 3, 5) = Coxeter number h(E_8) = order of E_8 Coxeter element
+[11] E8_exponents | KIND: count | REC: CRY-053
+     EXACT: [1, 7, 11, 13, 17, 19, 23, 29]
+     VALUE: [1, 7, 11, 13, 17, 19, 23, 29]
+     ORIGIN: Exponents of E_8 (coprimes to 30; Coxeter angles m/30 turns/tick)
+[12] E9_marks_sum | KIND: count | REC: CRY-246, CRY-568
+     EXACT: 30
+     VALUE: 30
+     ORIGIN: Sum of affine E_9 null-root marks (1; 2,3,4,6,5,4,3,2)
+[13] E9_marks_sum_sq | KIND: count | REC: CRY-246, CRY-830
+     EXACT: 120
+     VALUE: 120
+     ORIGIN: Sum of squared E_9 null-root marks (equals sum of 8 orthogonal join-vector squares)
+[14] day_vector_sq | KIND: ratio of lengths | REC: CRY-246, CRY-830
+     EXACT: 30
+     VALUE: 30
+     ORIGIN: Squared Cartan norm |b|^2 = 120/4 of the 30-tick affine Eichler shift vector
+[15] charge_5slot_unique | KIND: ratio of charges | REC: MAT-055, CRY-013
+     EXACT: (-1/3, -1/3, -1/3, 1, 0)
+     VALUE: ['-1/3', '-1/3', '-1/3', '1', '0']
+     ORIGIN: Unique traceless 5-slot charge equal on 3 slots, 0 on 5th, 1 on 4th
+[16] hypercharge_sq_len | KIND: ratio of lengths | REC: CRY-010, CRY-624
+     EXACT: 5/6
+     VALUE: 0.8333333333333334
+     ORIGIN: det(C(E_4))/det(C(E_3)) = squared length of hypercharge in inverse Cartan form
+[17] hypercharge_norm_kY | KIND: ratio of charges | REC: CRY-010, CRY-436
+     EXACT: 5/3
+     VALUE: 1.6666666666666667
+     ORIGIN: 2|Y|^2 = Tr(Y^2)/Tr(T_3L^2) across 16 and all 240 E_8 roots
+[18] sin2_thetaW_tree | KIND: angle | REC: CRY-010, CRY-624, CRY-436
+     EXACT: 3/8
+     VALUE: 0.375
+     ORIGIN: Tree weak mixing sin^2(theta_W) = 1/(1 + k_Y) = Tr(T_3L^2)/Tr(Q^2)
+[19] cos2_thetaW_tree | KIND: angle | REC: CRY-352, CRY-435
+     EXACT: 5/8
+     VALUE: 0.625
+     ORIGIN: Tree cos^2(theta_W) = m_W^2/m_Z^2 = 1 - 3/8
+[20] node6_abs_sort | KIND: count | REC: CRY-231
+     EXACT: [46, 96, 60, 32, 6]
+     VALUE: [46, 96, 60, 32, 6]
+     ORIGIN: Counts of E_8 roots with |c_6| = 0, 1, 2, 3, 4
+[21] E8_SM_multiplets | KIND: count | REC: CRY-213
+     EXACT: 99 (3 + 48 + 48)
+     VALUE: 99
+     ORIGIN: 248 states under SU(3)_c x SU(2)_L x U(1)_Y: 3 gauge + 48 (8x16) + 48 further
+[22] QCD_beta0_3gen | KIND: ratio of charges | REC: CRY-155, CRY-435
+     EXACT: 7
+     VALUE: 7
+     ORIGIN: 1-loop SU(3)_c beta b_0 = 11 - 4*N_gen/3 at N_gen = 3
+[23] SM_1loop_betas | KIND: ratio of charges | REC: CRY-457
+     EXACT: (41/10, -19/6, -7)
+     VALUE: ['41/10', '-19/6', '-7']
+     ORIGIN: Direct E_8 root-summed 1-loop gauge beta coefficients (n_H = 1, N_gen = 3)
+[24] sin2_thetaW_QCD_pole | KIND: angle | REC: CRY-344, CRY-457
+     EXACT: 23/134
+     VALUE: 0.17164179104477612
+     ORIGIN: Universal 1-loop QCD-pole invariant 3B/(5+8B) with B=(b2-b3)/(b1-b2)
+[25] PQ_anomaly_E_over_N | KIND: ratio of charges | REC: CRY-435, CRY-436
+     EXACT: 8/3
+     VALUE: 2.6666666666666665
+     ORIGIN: Peccei-Quinn anomaly ratio Tr(Q_EM^2)/Tr(T_3c^2) on one 16
+[26] Higgs_tree_mH2_mW2 | KIND: ratio of eigenvalues | REC: CRY-352, CRY-457
+     EXACT: 4 (m_H^2/m_Z^2 = 5/2)
+     VALUE: 4
+     ORIGIN: E_8 1-plane YM Higgs quartic lambda=g^2/2 tree ratio (8/5 and 1 under 4/5 Cartan share)
+[27] Higgs_8D_Cartan_split | KIND: ratio of lengths | REC: CRY-457
+     EXACT: 4/5 + 6/5 = 2
+     VALUE: ['4/5', '6/5']
+     ORIGIN: Orthogonal split of |r|^2=2 for (10,6) Higgs root: (1/2 + 3/10) SM + (1/5 + 1) hidden
+[28] Koide_hop_share | KIND: ratio of lengths | REC: CRY-725, CRY-731
+     EXACT: 1/2
+     VALUE: 0.5
+     ORIGIN: Hop share p = sin^2(theta_B) forcing Q = (1+2p)/3 = 2/3 in 3-event triangle
+[29] Koide_Q | KIND: ratio of eigenvalues | REC: CRY-664, CRY-731
+     EXACT: 2/3
+     VALUE: 0.6666666666666666
+     ORIGIN: sum(lambda_n^2) / (sum lambda_n)^2 for balanced 2x2 mixings round a triangle
+[30] Koide_amplitude | KIND: ratio of eigenvalues | REC: CRY-664
+     EXACT: sqrt(2)
+     VALUE: 1.41421356237309504880168872421
+     ORIGIN: Amplitude 2*sqrt(p) at p = 1/2 in eigenvalues 1 + sqrt(2)*cos(delta + 2*pi*n/3)
+[31] family_step_shares | KIND: ratio of lengths | REC: CRY-708
+     EXACT: (2/3, 1/3)
+     VALUE: ['2/3', '1/3']
+     ORIGIN: Squared-length shares of highest root theta along (4/3) and across (2/3) omega_6
+[32] family_share_product | KIND: ratio of lengths | REC: CRY-708
+     EXACT: 2/9
+     VALUE: 0.2222222222222222
+     ORIGIN: Product (2/3)*(1/3) of theta's squared-length shares along/across omega_6
+[33] E9_frames_per_day_dist | KIND: count | REC: CRY-830, CRY-042
+     EXACT: [5, 6, 15, 20, 30, 30, 28, 30, 30, 20, 15, 6, 5]
+     VALUE: [5, 6, 15, 20, 30, 30, 28, 30, 30, 20, 15, 6, 5]
+     ORIGIN: Counts of 240 E_8 roots by frame shift f = <alpha, b> in {-6..6}
+[34] E9_frames_sum_sq_and_mean | KIND: count | REC: CRY-830
+     EXACT: sum f^2 = 1800, mean |f| = 9/4
+     VALUE: [1800, '9/4']
+     ORIGIN: Second moment and mean absolute frame shift over the 240 E_8 roots
+[35] E9_ring_lengths | KIND: count | REC: CRY-830
+     EXACT: {2:2, 3:6, 5:30, 6:12, 10:40, 15:90, 30:60}
+     VALUE: {2: 2, 3: 6, 5: 30, 6: 12, 10: 40, 15: 90, 30: 60}
+     ORIGIN: Orbit lengths of the 240 roots under one affine tick's E_8 part
+[36] E9_first_return_offsets | KIND: count | REC: CRY-830
+     EXACT: {-2:15, -1:91, 0:28, 1:91, 2:15}
+     VALUE: {-2: 15, -1: 91, 0: 28, 1: 91, 2: 15}
+     ORIGIN: Net frame offset at first return to the same E_8 root
+[37] E9_one_tick_frame_moves | KIND: count | REC: CRY-830, CRY-571
+     EXACT: {-2:1, -1:56, 0:126, 1:56, 2:1}
+     VALUE: {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+     ORIGIN: Frame change <-theta, alpha> per single affine tick across the 240 roots
+[38] orbit_Vp11 | KIND: count | REC: CRY-710, CRY-716
+     EXACT: 80
+     VALUE: 80
+     ORIGIN: det(C_8 sum_{j<11} rho_j rho_j^T) = 8-element bases in first 11 orbit vectors
+[39] orbit_Vp20 | KIND: count | REC: CRY-710, CRY-716
+     EXACT: 16625
+     VALUE: 16625
+     ORIGIN: det(C_8 sum_{j<20} rho_j rho_j^T) = 8-element bases in first 20 orbit vectors
+[40] orbit_Vp28 | KIND: count | REC: CRY-710, CRY-716
+     EXACT: 278208
+     VALUE: 278208
+     ORIGIN: det(C_8 sum_{j<28} rho_j rho_j^T) = 8-element bases in first 28 orbit vectors
+[41] orbit_Vp30 | KIND: count | REC: CRY-716, CRY-568
+     EXACT: 518400 (720^2)
+     VALUE: 518400
+     ORIGIN: det(C_8 sum_{j<30} rho_j rho_j^T) = 8-element bases in full 30-step orbit
+[42] orbit_det_G15 | KIND: count | REC: CRY-713, CRY-716
+     EXACT: 2025 (45^2)
+     VALUE: 2025
+     ORIGIN: det(C_8 sum_{j<15} rho_j rho_j^T) = 8-element bases in half-orbit
+[43] orbit_ratio_28_11 | KIND: ratio of eigenvalues | REC: CRY-710
+     EXACT: 17388/5 (= 3477.6)
+     VALUE: 3477.6
+     ORIGIN: Ratio Vp_28 / Vp_11 = 278208 / 80 along highest-root Coxeter orbit
+[44] Zamolodchikov_M2_trace_det | KIND: count | REC: CRY-568
+     EXACT: tr = 60, det = 720^2 = 518400
+     VALUE: [60, 518400]
+     ORIGIN: Trace and determinant of M^2 = 30 - sum n_i s_{alpha_i} on E_8
+[45] Zamolodchikov_8_ratios | KIND: ratio of eigenvalues | REC: CRY-568, CRY-563
+     EXACT: sqrt(roots of (y^4-30y^3+240y^2-720y+720)(y^4-30y^3+300y^2-1080y+720) / lambda_1) = PF(C_8)
+     VALUE: ['1.0', '1.61803398874989484820458683437', '1.98904379073654667384538388996', '2.40486717237206534804886845877', '2.95629520146761127585713349574', '3.21834045852366576355684043945', '3.89115682332685381807826255672', '4.78338611675281306686138863971']
+     ORIGIN: Square-root eigenvalue ratios of M^2 = 30 - sum n_i s_{alpha_i} (and C_8 PF vector)
+[46] E38_island_1711 | KIND: count | REC: CRY-685, CRY-689
+     EXACT: 1711 = 29 * 59 = p_1(-1)
+     VALUE: 1711
+     ORIGIN: Denominator of (I + M)^(-1) and sqrt(det(Gram(E_38, Phi_30))) = 1711^2
+[47] five_island_pocket_dets | KIND: count | REC: CRY-685, CRY-299
+     EXACT: {E9: 5^3, E13: 14^2, E18: 26^2, E25: 3*73^2, E38: 1711^2}
+     VALUE: {'E9_Phi5': 125, 'E13_Phi8': 196, 'E18_Phi12': 676, 'E25_Phi18': 15987, 'E38_Phi30': 2927521}
+     ORIGIN: Lattice Gram determinants of the 5 finite-order turning pockets ker(Phi_k(T_N))
+[48] E10_Lehmer_stretch | KIND: growth rate per step | REC: CRY-265, CRY-774, CRY-781
+     EXACT: largest real root of x^10+x^9-x^7-x^6-x^5-x^4-x^3+x+1
+     VALUE: 1.17628081825991750654407033847
+     ORIGIN: Spectral radius (boost stretch per Coxeter step) of E_10 Coxeter element
+[49] E11_Coxeter_stretch | KIND: growth rate per step | REC: CRY-774, CRY-781
+     EXACT: largest real root of P_11(x)
+     VALUE: 1.23039143440722470279017793898
+     ORIGIN: Spectral radius of E_11 Coxeter element
+[50] E12_Coxeter_stretch | KIND: growth rate per step | REC: CRY-774, CRY-781
+     EXACT: largest real root of P_12(x)
+     VALUE: 1.26123096113713885194667150307
+     ORIGIN: Spectral radius of E_12 Coxeter element
+[51] E13_Coxeter_stretch | KIND: growth rate per step | REC: CRY-774, CRY-781
+     EXACT: largest real root of P_13(x)
+     VALUE: 1.28063815626775759670190253271
+     ORIGIN: Spectral radius of E_13 Coxeter element
+[52] Einf_plastic_limit | KIND: growth rate per step | REC: CRY-774, CRY-781
+     EXACT: plastic number rho, real root of x^3 - x - 1 = 0
+     VALUE: 1.32471795724474602596090885448
+     ORIGIN: Large-n limit of E_n Coxeter spectral radius
+[53] E10_tilt_beta | KIND: ratio of lengths | REC: CRY-782
+     EXACT: sqrt((2 tanh(a_10/2) coth(a_10) - 1))
+     VALUE: 0.0810009520742207548388376860523
+     ORIGIN: Complement boost tilt |s|/t at E_10 (a_10 = log lambda_10)
+[54] E11_tilt_beta | KIND: ratio of lengths | REC: CRY-782
+     EXACT: sqrt((3 tanh(a_11/2) coth(3 a_11/2) - 1)/2)
+     VALUE: 0.119064871477008507821055080815
+     ORIGIN: Complement boost tilt |s|/t at E_11
+[55] E12_tilt_beta | KIND: ratio of lengths | REC: CRY-781, CRY-782
+     EXACT: sqrt((4 tanh(a_12/2) coth(2 a_12) - 1)/3)
+     VALUE: 0.148355623990515110006464138508
+     ORIGIN: Complement boost tilt |s|/t at E_12 (sqrt(3)*beta in walk units)
+[56] E13_tilt_beta | KIND: ratio of lengths | REC: CRY-782
+     EXACT: sqrt((5 tanh(a_13/2) coth(5 a_13/2) - 1)/4)
+     VALUE: 0.172219027550946177536272561142
+     ORIGIN: Complement boost tilt |s|/t at E_13
+[57] Einf_tilt_limit | KIND: ratio of lengths | REC: CRY-782
+     EXACT: rho^(-7/2) = sqrt((rho - 1)/(rho + 1))
+     VALUE: 0.3737386546720937344777427388
+     ORIGIN: Large-n limit of complement boost tilt as lambda_n -> rho
+[58] BCC_light_speed | KIND: growth rate per step | REC: CRY-820, CRY-805
+     EXACT: 1/2
+     VALUE: 0.5
+     ORIGIN: Small-k speed on BCC walk in cube sides per tick
+[59] Maxwell_band_disp_coeff | KIND: dispersion coefficient | REC: CRY-820
+     EXACT: 1/6
+     VALUE: 0.16666666666666666
+     ORIGIN: Cubic dispersion coeff in theta = (K/2)*(1 - (1/6)*Q*K^2 + ...)
+[60] scalar_vector_band_disp_coeff | KIND: dispersion coefficient | REC: CRY-820
+     EXACT: 1/24
+     VALUE: 0.041666666666666664
+     ORIGIN: Cubic dispersion coeff in omega = (K/2)*(1 - (1/24)*Q*K^2 + ...)
+[61] massive_walk_Delta4_coeff | KIND: dispersion coefficient | REC: CRY-748, CRY-168
+     EXACT: 1/3 (and chiral 2abc*nu)
+     VALUE: 0.3333333333333333
+     ORIGIN: Quartic Lorentz-departure coeff in Delta_4 of 3D massive walk
+[62] walk_inertia_m_cot_m | KIND: ratio of eigenvalues | REC: CRY-825, CRY-828, CRY-566
+     EXACT: m cot m (leading coeff -1/3)
+     VALUE: m*cot(m) = 1 - m^2/3 - m^4/45 - ...
+     ORIGIN: Walk rest-acceleration ratio a_walk / a_H in static field
+[63] BCC_Watson_G0 | KIND: Green-function / lattice constant | REC: CRY-582, CRY-826
+     EXACT: Gamma(1/4)^4 / (4*pi^3) = 3F2(1/2,1/2,1/2;1,1;1)
+     VALUE: 1.39320392968567685918424626033
+     ORIGIN: BCC lattice Green function at the origin (visit count at body)
+[64] BCC_far_field_leading | KIND: Green-function / lattice constant | REC: CRY-826
+     EXACT: 1/pi (cube-side units)
+     VALUE: 0.318309886183790671537767526745
+     ORIGIN: Leading 1/rho coefficient of BCC lattice Green function
+[65] BCC_first_anisotropy | KIND: anisotropy coefficient | REC: CRY-826
+     EXACT: -5/16
+     VALUE: -0.3125
+     ORIGIN: First cubic-harmonic correction -(5/16)*K_4/rho^2 in BCC Green function
+[66] lattice_G_maximal_body | KIND: Green-function / lattice constant | REC: CRY-582
+     EXACT: 24 / (pi^2 * (3*G_0 - 1))
+     VALUE: 0.764781542131994712390860754578
+     ORIGIN: Newton's constant in axis-steps^2 (maximal body + third law reading)
+[67] lattice_lP | KIND: ratio of lengths | REC: CRY-582
+     EXACT: sqrt(24 / (pi^2 * (3*G_0 - 1)))
+     VALUE: 0.874517891258946578443303353808
+     ORIGIN: Planck length in axis-steps (1/l_P = 1.14348718304711950879479158324)
+[68] maximal_body_alphaG | KIND: Green-function / lattice constant | REC: CRY-582
+     EXACT: 6 / (3*G_0 - 1)
+     VALUE: 1.88702281852446043965914891761
+     ORIGIN: Gravitational coupling G*nu_max^2 at maximal mass angle pi/2
+[69] CHSH_Tsirelson | KIND: ratio of eigenvalues | REC: CRY-097, CRY-735
+     EXACT: 2*sqrt(2)
+     VALUE: 2.82842712474619009760337744842
+     ORIGIN: Maximal CHSH correlation on 8-link helicity pair
+[70] Heisenberg_ring_limit | KIND: ratio of lengths | REC: CRY-821
+     EXACT: 1/2
+     VALUE: 0.5
+     ORIGIN: Continuum limit of finite-ring sigma_x * sigma_p bound
+[71] PPN_gamma_beta | KIND: ratio of lengths | REC: CRY-651, CRY-087
+     EXACT: (1, 1)
+     VALUE: [1, 1]
+     ORIGIN: Isotropic Schwarzschild PPN parameters from N=alpha/omega, psi=2*omega
+[72] light_deflection_coeff | KIND: angle | REC: CRY-086, CRY-815, CRY-637
+     EXACT: 4 (vs 8/3 volume reading)
+     VALUE: 4
+     ORIGIN: First-order light bending coefficient Dphi/(M/b) = 2 (lapse) + 2 (ruler)
+[73] perihelion_coeff | KIND: angle | REC: CRY-144, CRY-753
+     EXACT: 6*pi
+     VALUE: 18.8495559215387594307758602997
+     ORIGIN: Orbital perihelion advance per period in units of M/p
+[74] Schwarzschild_radii_and_kappa | KIND: ratio of lengths | REC: CRY-791, CRY-823
+     EXACT: R_ph/M = 3, R_ISCO/M = 6, b_c/M = 3*sqrt(3), kappa*M = 1/4
+     VALUE: ['3', '6', '5.19615242270663188058233902452', '1/4']
+     ORIGIN: Circular photon orbit, ISCO, critical impact parameter, surface gravity

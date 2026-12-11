@@ -1,0 +1,28 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-07",
+ "kind": "result",
+ "rung": "A mass joins left to right",
+ "rests": [],
+ "origin": "ours",
+ "status": "computed",
+ "open_class": "lead",
+ "weight": "major",
+ "see": [
+  "CRY-1583",
+  "CRY-1509",
+  "CRY-1690",
+  "CRY-1652",
+  "CRY-726",
+  "CRY-1611",
+  "CRY-1744",
+  "CRY-1704",
+  "CRY-1742",
+  "CRY-1626"
+ ],
+ "title": "The three masses are not one number through the modem: the walk's angle read as the counts' half angle (sin^2 m = Q/30) gives pi/4 for the lepton doublets, the frame's rapidity obeys none of the modem's identities, and equal amounts give spectra fixed only up to signs, with no hierarchy",
+ "statement": "Mixed sides; tick's own labels for kinds, older labels where said; standard order, the turn of four; computed exactly (run 1988; core/; run 1968's bracket code), digits only for quoted misses and for spectra over sign choices. READING (1): m := lambda, sin^2 m = Q/30: (15,15) gives m = pi/4 (40 lepton-doublet roots, 12 X, all ten joining roots; the value runs 1933/1964 put in), (14,16) 8/15, (16,14) 7/15, (18,12) 2/5, (24,6) 1/5, (10,20) 2/3, (0,30) pi/2; then the walk's inertia is tan m = e^phi = N^(-1/2). STRUCTURE: only Q gives a unit coin (alpha + mean square = 11/10 on the 60); a coin with two angles is unitary only for m_L = m_R, and left and right are in different classes, so the pair's m is not given; for the down type alone the classes are complementary (lambda_Q + lambda_dc = pi/2, N_Q N_dc = 1 = N of the joining root); lepton N_a N_b = 4, up 21/16. (2) T = P - M + 2(P2 - M2), Q_4 = P + M + P2 + M2; |T| = Q_4 on 4 of 240 roots; on the 128 matter roots |T| = 18, 14, 10, 6, 2 have Q_4 = 48, 56, 57, 57, 58 or 66; Q_4 = (T^2 - m_f^2)/30 + ripple - 3 n_2, the frame's part being 1/5 to 43/15 ticks. tanh eta is irrational on matter, u rational; tanh^2 eta = |u| = 1/15 only on the 16 roots with |T| = 10, |f| <= 2. (3) No identity of the modem holds between m, eta, lambda on a time-like root except 0 = 0 on 8 roots. (4) No frame is a point of the walk's shell in 128 assignments (best worst miss 0.32); own time per tick is below sin m. (5) Equal amounts v on the ten joining roots: without mirrors up (tan 72, tan 72, tan 36, tan 36, 0) v or (sqrt7, sqrt7, sqrt3, sqrt3, 0) v over the 512 relative signs, down = lepton the same and sqrt10; with mirrors 1~2, 3~4 up (3, 1, 0), down = lepton 2.63, 1.71, 0.45 (x^3 - 10x^2 + 22x - 4), ten spectra over signs; with 1~4, 2~3 up (sqrt3 + 1, sqrt3 - 1, 0), down (sqrt5, sqrt3, 0). (6) The class is blind to the tick's places and not to the older copies; the frame the reverse. NOT shown: that a tick with a bit flips the hand; a rule for the pair's m; that no assignment exists beyond those tried; signs or phases of amounts; movers with mirrors; Lean.",
+ "open": "A lead and a clean negative. STRUCTURE: the unit coin, one angle per pair, the down type's complementary classes, the drift identity, the two sign classes of the equal-amount table. READING: m = lambda. Fails: frame = map of the four-day counts; the frame on the walk's shell. Next: the pair's coin from the triple a + b + h (does the joining root's lambda = pi/4 act as the coin between two hands of different classes), and what fixes the signs of ten equal amounts.",
+ "file": "sims/run1988/run.py"
+}

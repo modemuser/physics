@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the framework: the Lean crystal</title>
+<style>
+:root {
+  --bg:#12151b; --panel:#1b2029; --pan-a:rgba(27,32,41,.92); --ink:#e7eaf0; --muted:#9aa3b2; --line:#2e3542; --named:#4fdc78; --focus:#ffd84a;
+  --down:#ffb347; --up:#5fd0ff; --dim:0.12; --edge:rgba(160,175,200,.10); --edge2:rgba(180,195,220,.55);
+  --display:'Space Grotesk','Inter',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --lum:62%; --bar:36px; color-scheme:dark;
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg:#f6f7f9; --panel:#ffffff; --pan-a:rgba(255,255,255,.93); --ink:#1b2029; --muted:#5b6575; --line:#d5d9e0; --named:#12994a; --focus:#c28a00;
+    --down:#d9730d; --up:#0a84c6; --edge:rgba(60,70,90,.10); --edge2:rgba(40,50,70,.5); --lum:42%; color-scheme:light; }
+}
+* { box-sizing:border-box; }
+html,body { margin:0; height:100%; overflow:hidden; }
+body { background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.45; }
+canvas { position:fixed; left:0; top:0; width:100vw; height:100vh; height:100dvh; display:block; cursor:grab; touch-action:none; }
+canvas.drag { cursor:grabbing; }
+#topbar { position:fixed; left:0; right:0; top:0; height:var(--bar); display:flex; align-items:center; gap:8px; padding:0 max(10px,env(safe-area-inset-left,0px)); background:var(--pan-a); border-bottom:1px solid var(--line); z-index:20; overflow-x:auto; white-space:nowrap; }
+#topbar h1 { font-family:var(--display); font-weight:600; font-size:15px; margin:0 4px 0 0; letter-spacing:-.01em; flex:none; }
+#topbar input[type=search] { background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:3px 8px; width:200px; min-width:100px; font:inherit; font-size:13px; }
+#topbar button, .fp button { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:2px 9px; font:inherit; font-size:13px; cursor:pointer; }
+#topbar button:hover, .fp button:hover, #topbar button.on { border-color:var(--focus); }
+#topbar label { font-size:13px; flex:none; }
+#topbar select, .fp select { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:2px 5px; font:inherit; font-size:13px; }
+#mini { margin-left:auto; color:var(--muted); font-size:12px; flex:none; } #mini b { color:var(--ink); font-weight:600; }
+#showbar { position:fixed; right:8px; top:8px; z-index:20; display:none; opacity:.55; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:1px 8px; font:inherit; font-size:12px; cursor:pointer; }
+#showbar:hover { opacity:1; }
+body.clean #topbar, body.clean .fp { display:none !important; } body.clean #showbar { display:block; }
+.fp { position:fixed; left:10px; top:calc(var(--bar) + 6px); width:380px; max-width:calc(100vw - 20px); max-height:calc(100vh - var(--bar) - 20px); max-height:calc(100dvh - var(--bar) - 20px); overflow:auto; background:var(--pan-a); border:1px solid var(--line); border-radius:8px; padding:10px 12px; z-index:15; display:none; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+.fp.open { display:block; }
+.fp.wide { width:520px; }
+.fp .x { position:absolute; right:6px; top:6px; padding:0 7px !important; line-height:1.3; }
+.fp h4 { font-family:var(--display); margin:0 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+.fp label { cursor:pointer; user-select:none; }
+.row { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; margin:0 0 8px; }
+.fp input[type=range] { vertical-align:middle; width:110px; }
+.fp p { margin:0 0 8px; color:var(--muted); font-size:13px; }
+.hint { color:var(--muted); font-size:12px; }
+.folders { display:flex; flex-direction:column; gap:3px; font-size:13px; }
+.folders label i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; vertical-align:-1px; }
+#tip { position:fixed; pointer-events:none; background:var(--panel); border:1px solid var(--line); border-radius:5px; padding:3px 7px; font-family:var(--mono); font-size:12px; display:none; white-space:nowrap; z-index:12; }
+#legend { font-size:12px; color:var(--muted); } #legend div { margin:3px 0; } #legend b { color:var(--ink); font-weight:500; }
+.dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+.ring { border:2px solid var(--named); background:transparent; }
+#readout { font-size:13px; } #readout div { margin:2px 0; } #readout b { font-weight:600; }
+.kd { display:inline-block; width:9px; height:9px; transform:rotate(45deg); margin:0 4px 0 2px; vertical-align:0; }
+aside { position:fixed; right:10px; top:calc(var(--bar) + 6px); bottom:10px; width:340px; max-width:calc(100vw - 20px); background:var(--pan-a); border:1px solid var(--line); border-radius:8px; z-index:14; display:none; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+aside.open { display:block; }
+body.clean aside { top:10px; }
+aside .x { position:absolute; right:6px; top:6px; z-index:2; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:0 7px; cursor:pointer; font:inherit; }
+#side { height:100%; overflow:auto; padding:12px 14px; }
+aside h2 { font-family:var(--display); font-size:16px; margin:0 26px 2px 0; word-break:break-all; }
+aside h3 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:14px 0 4px; font-weight:600; }
+aside .sub { color:var(--muted); font-size:12px; }
+aside ul { list-style:none; margin:0; padding:0; }
+aside li { padding:1px 0; font-family:var(--mono); font-size:12px; word-break:break-all; }
+aside li.link { cursor:pointer; } aside li.link:hover { color:var(--focus); }
+aside .rec { font-family:var(--body); } aside .rec b { font-family:var(--mono); font-weight:500; }
+.tag { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:0 5px; margin:0 3px 3px 0; font-family:var(--mono); font-size:11px; }
+.st { font-size:11px; color:var(--muted); }
+
+/* the crystal's history (registry/crystal-history.json): the two crystallisations growing towards each other */
+nav.pages { font-size:12px; color:var(--muted); flex:none; white-space:nowrap; } nav.pages b { color:var(--ink); font-weight:600; } nav.pages a { color:var(--up); text-decoration:none; } nav.pages a:hover { text-decoration:underline; }
+#hist { position:fixed; left:0; right:0; top:var(--bar); bottom:0; background:var(--bg); z-index:15; display:none; flex-direction:column; }
+body.hist #hist { display:flex; } body.clean #hist { top:0; }
+#hhead { flex:none; padding:5px 12px 3px; border-bottom:1px solid var(--line); display:flex; flex-direction:column; gap:2px; }
+#hrow1 { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+#hrow1 button { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:1px 8px; font:inherit; font-size:13px; cursor:pointer; } #hrow1 button:hover { border-color:var(--focus); }
+#hdate { font-family:var(--display); font-weight:600; font-size:20px; min-width:7.5em; font-variant-numeric:tabular-nums; }
+#hslider { flex:1 1 300px; min-width:200px; position:relative; } #hat { width:100%; margin:0; accent-color:var(--up); }
+#hruler { position:relative; height:15px; font-size:10px; color:var(--muted); }
+#hruler span { position:absolute; top:0; transform:translateX(-50%); white-space:nowrap; } #hruler i { position:absolute; top:-3px; width:1px; height:5px; background:var(--line); }
+#hruler span.re { color:var(--focus); font-weight:600; } #hruler i.re { background:var(--focus); height:9px; top:-6px; width:2px; }
+#hchart { position:static; width:240px; height:46px; flex:none; cursor:pointer; border:1px solid var(--line); border-radius:6px; background:var(--panel); }
+#hcounts { font-size:12px; color:var(--muted); display:flex; flex-wrap:wrap; gap:0 14px; } #hcounts b { color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
+#hevent { font-size:12px; color:var(--ink); background:color-mix(in srgb, var(--focus) 16%, transparent); border-left:3px solid var(--focus); padding:2px 8px; display:none; }
+#hlegend { font-size:11.5px; color:var(--muted); display:flex; flex-wrap:wrap; gap:0 14px; align-items:center; } #hlegend label { cursor:pointer; }
+#hlegend .sw { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; vertical-align:-1px; }
+#hstage { flex:1 1 auto; position:relative; min-height:200px; }
+#hcv { position:absolute; left:0; top:0; width:100%; height:100%; cursor:default; }
+#hinfo { position:absolute; right:10px; top:8px; max-width:360px; background:var(--pan-a); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:12px; display:none; }
+#hinfo b { font-family:var(--mono); font-weight:500; word-break:break-all; } #hinfo .sub { color:var(--muted); }
+#tip { z-index:30; }
+@media (max-width:760px){
+  #topbar h1 { display:none; } #topbar input[type=search] { width:120px; } #mini { display:none; }
+  aside { left:0; right:0; bottom:0; top:auto; width:auto; max-width:none; height:45vh; height:45dvh; border-radius:10px 10px 0 0; }
+  body.clean aside { top:auto; }
+}
+</style></head><body>
+<canvas id="cv"></canvas><div id="tip"></div>
+<div id="topbar">
+<h1>the framework: the Lean crystal</h1>
+<nav class="pages" aria-label="Pages"><a href="one-map.html" title="The map of the results, through time">the map</a> · <b>the Lean crystal</b></nav>
+<button id="histbtn" title="the crystal day by day: the bottom-up and the top-down crystallisation growing towards each other (h)">history</button>
+<input type="search" id="q" placeholder="file, theorem or record id">
+<label>base: <select id="basemode"><option value="files" selected>files</option><option value="premises">premises</option></select></label>
+<button data-p="controls">controls</button><button data-p="folders">folders</button><button data-p="legend">legend</button><button data-p="about">about</button>
+<button id="hidebar" title="hide this bar (f)">hide bar</button>
+<span id="mini"></span>
+</div>
+<button id="showbar" title="show the bar (f)">show bar</button>
+<div id="hist" aria-label="The crystal day by day">
+<div id="hhead">
+ <div id="hrow1"><span id="hdate">…</span><button id="hplay" title="play (space)">Play</button><button id="hprev" title="a day back (left arrow)">◂</button><button id="hnext" title="a day on (right arrow)">▸</button>
+  <div id="hslider"><input id="hat" type="range" min="0" value="0" aria-label="The days"><div id="hruler"></div></div>
+  <canvas id="hchart" width="240" height="46" title="The two fronts over the days: top-down from above, bottom-up from below; the green line counts the bridges. Click to go there."></canvas>
+  <button id="hclose" title="back to the crystal as it stands (h)">close</button></div>
+ <div id="hcounts"></div>
+ <div id="hevent"></div>
+ <div id="hlegend"><span><i class="sw" style="background:var(--up)"></i>bottom-up (Physics), grows from the floor</span><span><i class="sw" style="background:var(--down)"></i>top-down (TopDown), hangs from the ceiling; ◆ a named law stated as a target</span><span><i class="sw" style="background:var(--named)"></i>a bridge (Reached): where the two meet</span><span><i class="sw" style="border:1.5px solid var(--muted)"></i>mixed: imports both, not a meeting</span><label><input type="checkbox" id="hmixed" checked> mixed</label><label><input type="checkbox" id="hedges" checked> imports</label><span>height: the longest chain of imports on its own side</span></div>
+</div>
+<div id="hstage"><canvas id="hcv"></canvas><div id="hinfo"></div></div>
+</div>
+<div class="fp" id="p-controls"><button class="x" data-close>x</button><h4>Controls</h4>
+<div class="row"><label><input type="checkbox" id="follow" checked> follow (show what a file rests on and what rests on it)</label></div>
+<div class="row"><label><input type="checkbox" id="spin" checked> turn slowly</label>
+<label><input type="checkbox" id="showall"> show all rests-on lines</label>
+<label><input type="checkbox" id="names"> names</label></div>
+<div class="row"><label>spread <input type="range" id="spread" min="0.5" max="2.5" step="0.05" value="1"></label>
+<label>layer gap <input type="range" id="gap" min="10" max="50" step="1" value="24"></label></div>
+<div class="row"><button id="settle">settle again</button><button id="topv" title="t">top view</button><button id="sidev" title="s">side view</button></div>
+<div class="hint">drag to turn, right-drag or shift-drag to pan, wheel to zoom. Drag a dot to pin it, double-click to unpin. Keys: t top, s side, f hide the bar, Escape closes.</div>
+</div>
+<div class="fp" id="p-folders"><button class="x" data-close>x</button><h4>Folders</h4><div class="folders" id="folders"></div></div>
+<div class="fp" id="p-legend"><button class="x" data-close>x</button><h4>Legend</h4>
+<div id="legend">
+<div><b>Dot</b>: one Lean file; size grows with its theorems.</div>
+<div><span class="dot ring"></span><b>Green ring</b>: a named result of the map cites it.</div>
+<div><b>Coloured line</b>: the deepest import of a file, its trunk. Its other imports show when a file is selected or "show all" is ticked.</div>
+<div><b>Fading</b>: far dots and lines are paler. A dot with a dark core is pinned.</div>
+<div><b>Height</b>: the longest chain of imports below the file, roots at the bottom.</div>
+<div><span class="dot" style="background:var(--down)"></span>what the selected file rests on &nbsp;<span class="dot" style="background:var(--up)"></span>what rests on it</div>
+<div>Click a dot to follow its footing; the rest dims.</div>
+<div id="legP"><b>Diamond</b> (base: premises): one premise tag, at the very bottom, sized by the files that rest on it directly or through imports. <span id="kinds"></span> Presupposed ones sit in the centre. A file that imports nothing hangs on its tags (strong line to its most specific tag, faint lines to the rest); other files show their tags when selected. Click a diamond to light everything that rests on it.</div>
+</div></div>
+<div class="fp wide" id="p-about"><button class="x" data-close>x</button><h4>About</h4>
+<p>Every dot is a Lean file. A line says "rests on": the file at the lower end is imported by the file at the upper end. The bottom-up crystal grows from the floor: a file's height is the longest chain of imports below it, so its roots sit at the bottom. The top-down crystal (the laws put in and the named laws as targets) hangs from the ceiling the same way, its roots at the top. In the gap between them sit the files where the two meet: the named laws reached from the bottom-up side, and the files that state bottom-up objects against top-down targets, each drawn toward what it imports. Each file hangs above the deepest file it imports, branches fan out sideways, and a small force layout keeps the branches apart. Under the files sit the premises (diamonds), which is where the files really stand: the files carry them as tags, not as imports. The control "base" switches between that and the bare files. Click a file to follow what it stands on and what stands on it. Generated from the files on <span id="date"></span>; local only, nothing is published.</p>
+<div id="readout"><div id="r1"></div><div id="r2"></div></div>
+</div>
+<aside id="sidewrap"><button class="x" id="sideclose" title="close (Escape)">x</button><div id="side"></div></aside>
+<script>
+const DATA = /*DATA*/;
+const HIST = /*HIST*/;
+let histOn = false;
+const N = DATA.nodes, F = DATA.folders, NN = N.length;
+// one column: bottom-up from the floor, the meeting files in the gap, top-down hanging from the ceiling
+const LD = DATA.libdepth || {}, DUP = Math.max(LD.Physics || 0, LD.Contrib || 0), DMEET = Math.max(LD.Reached || 0, LD.Mixed || 0), DDOWN = Math.max(LD.TopDown || 0, LD.Laws || 0);
+const MEET0 = DUP + 2, CEIL = MEET0 + DMEET + 2 + DDOWN;
+const MAXD = Math.max(1, (LD.TopDown || LD.Reached || LD.Mixed) ? CEIL : (DATA.maxdepth || 1));
+function level(n){ const l = n.lib;
+  if (l === 'TopDown' || l === 'Laws') return CEIL - n.depth;      // hangs from the ceiling: its roots at the top
+  if (l === 'Reached' || l === 'Mixed') return MEET0 + n.depth;    // in the gap, where the two meet
+  return n.depth; }                                                 // grows from the floor
+document.getElementById('date').textContent = DATA.date;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), tip = document.getElementById('tip');
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let C = {};
+function theme(){ C = {bg:css('--bg'), ink:css('--ink'), edge:css('--edge'), edge2:css('--edge2'), named:css('--named'), focus:css('--focus'), down:css('--down'), up:css('--up'), lum:css('--lum')}; folderCol(); }
+let fcol = [];
+function folderCol(){ fcol = F.map((f,i)=>'hsl('+((i*137.508+20)%360).toFixed(0)+',65%,'+C.lum+')'); document.querySelectorAll('.folders i').forEach((e,i)=>e.style.background=fcol[i]); }
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{theme();});
+const $ = id => document.getElementById(id);
+const follow=$('follow'), spin=$('spin'), showall=$('showall'), names=$('names'), spreadEl=$('spread'), gapEl=$('gap');
+
+//PHYS-START
+// Force layout. Height is fixed by depth; x and z are found by physics.
+let spread = 1, gap = Math.max(10, Math.min(24, Math.round(24 * 36 / MAXD))), alpha = 0, kcOn = 0;   // a taller column gets a smaller layer gap
+const X = new Float64Array(NN), Z = new Float64Array(NN), VX = new Float64Array(NN), VZ = new Float64Array(NN);
+const Y = new Float64Array(NN), FX = new Float64Array(NN), FZ = new Float64Array(NN), pin = new Uint8Array(NN);
+const RW = N.map(n => 1.0 + 0.5*Math.sqrt(n.nthm));
+const mxRested = Math.max(1, ...N.map(n => n.rested));
+const AX = N.map(n => 0.3*(0.0015 + 0.01*Math.pow(Math.log(1+n.rested)/Math.log(1+mxRested), 2)));
+const fmembers = F.map(() => []); N.forEach((n,i) => fmembers[n.fi].push(i));
+const X0 = N.map(n => n.p[0]), Z0 = N.map(n => n.p[2]);
+N.forEach((n,i) => { X[i] = X0[i]; Z[i] = Z0[i]; });
+function setY(){ for (let i=0;i<NN;i++) Y[i] = (level(N[i]) - MAXD/2) * gap; }
+setY();
+let seed = 12345; function rnd(){ seed = (seed*1664525 + 1013904223) >>> 0; return seed/4294967296 - 0.5; }
+function step(a){
+  const S = spread, cut = 70*S, Kr = 260*S*S, L = 8*S, Kt = 0.15, Kf = 0.0005, Kc = 0.004*kcOn, Ka = 0.08;
+  FX.fill(0); FZ.fill(0);
+  for (let i=0;i<NN;i++){
+    const xi = X[i], zi = Z[i], yi = Y[i], ri = RW[i];
+    for (let j=i+1;j<NN;j++){
+      const dy = yi - Y[j]; if (dy > cut || dy < -cut) continue;
+      let dx = xi - X[j], dz = zi - Z[j];
+      let dh2 = dx*dx + dz*dz; if (dh2 > cut*cut) continue;
+      if (dh2 < 1e-8){ dx = rnd()*0.1; dz = rnd()*0.1; dh2 = dx*dx + dz*dz; }
+      const d2 = dh2 + dy*dy, d = Math.sqrt(d2), dh = Math.sqrt(dh2);
+      let f = Kr / (d2 + 4);               // repulsion, horizontal part
+      const m = ri + RW[j] + 1.5*S;
+      if (d < m) f += (m - d) * 0.6;       // collision by size
+      const fh = f / (d + 1e-6);           // times horizontal components of the unit vector
+      FX[i] += fh*dx; FZ[i] += fh*dz; FX[j] -= fh*dx; FZ[j] -= fh*dz;
+    }
+  }
+  for (let i=0;i<NN;i++){
+    const n = N[i], t = n.tree;
+    if (t >= 0){                           // tree edge: spring to the parent
+      const dx = X[t]-X[i], dz = Z[t]-Z[i], dh = Math.hypot(dx,dz);
+      if (dh > 1e-6){ const f = Kt*(dh-L)/dh; FX[i] += f*dx; FZ[i] += f*dz; FX[t] -= 0.4*f*dx; FZ[t] -= 0.4*f*dz; }
+    }
+    for (const j of n.imps){                // other imports: weak pull
+      if (j === t) continue;
+      const dx = X[j]-X[i], dz = Z[j]-Z[i];
+      FX[i] += Kf*dx; FZ[i] += Kf*dz; FX[j] -= Kf*dx; FZ[j] -= Kf*dz;
+    }
+    FX[i] -= AX[i]*X[i]; FZ[i] -= AX[i]*Z[i]; // keeps a trunk, most rested-on files nearest the axis
+    FX[i] += Ka*(X0[i]*S - X[i]); FZ[i] += Ka*(Z0[i]*S - Z[i]); // soft pull to the wedge of the radial tree (keeps branches apart)
+  }
+  for (let k=0;k<fmembers.length;k++){      // folders stay clumps
+    const m = fmembers[k]; if (!m.length) continue;
+    let cx = 0, cz = 0; for (const i of m){ cx += X[i]; cz += Z[i]; } cx /= m.length; cz /= m.length;
+    for (const i of m){ FX[i] += Kc*(cx - X[i]); FZ[i] += Kc*(cz - Z[i]); }
+  }
+  for (let i=0;i<NN;i++){
+    if (pin[i]){ VX[i] = VZ[i] = 0; continue; }
+    let vx = (VX[i] + FX[i]*a) * 0.72, vz = (VZ[i] + FZ[i]*a) * 0.72;
+    if (vx > 3) vx = 3; else if (vx < -3) vx = -3;
+    if (vz > 3) vz = 3; else if (vz < -3) vz = -3;
+    VX[i] = vx; VZ[i] = vz; X[i] += vx; Z[i] += vz;
+  }
+}
+function settle(steps, a0){
+  let a = a0;
+  for (let s=0; s<steps; s++){ step(a); a *= Math.pow(0.012/a0, 1/steps); }
+}
+//PHYS-END
+// ---- the premises: one node per tag, at the very bottom (below depth 0)
+const PR = DATA.prem, NP = PR.length, KO = ['presupposed','adopted','put in','borrowed','net','tower'];
+const KNAME = {presupposed:'presupposed (P1 to P4)', adopted:'adopted', 'put in':'put in', borrowed:'borrowed: textbook mathematics', net:"the net's own", tower:"the tower's and old work"};
+const KHUE = {presupposed:[350,85], adopted:[265,70], 'put in':[170,60], borrowed:[325,70], net:[215,25], tower:[110,40]};
+const tagIx = {}; PR.forEach((p,k)=>{ tagIx[p.name]=k; });
+const fileTags = N.map(n => n.tags.filter(t=>t in tagIx).map(t=>tagIx[t]));
+const directS = PR.map(()=>new Set()); fileTags.forEach((l,i)=>l.forEach(k=>directS[k].add(i)));
+function closureS(s,adj){ const seen=new Set(), st=[s]; while(st.length){ const x=st.pop(); for(const y of N[x][adj]) if(!seen.has(y)){seen.add(y);st.push(y);} } return seen; }
+const upAll = N.map((n,i)=>closureS(i,'users'));
+const restS = PR.map((p,k)=>{ const s=new Set(directS[k]); for(const i of directS[k]) for(const j of upAll[i]) s.add(j); return s; });
+const mathK = tagIx['MATH'];
+const strongTag = fileTags.map(l=>{ if(!l.length) return -1; const o=l.filter(k=>k!==mathK); const c=o.length?o:l; return c.reduce((a,b)=>directS[b].size<directS[a].size?b:a); });
+const isRoot = N.map(n=>n.imps.length===0);
+const mathOnly = N.reduce((a,n,i)=>a+((fileTags[i].length&&fileTags[i].every(k=>k===mathK))?1:0),0);
+const kcount = {}; KO.forEach(k=>kcount[k]=PR.filter(p=>p.kind===k).length);
+$('r1').innerHTML = '<b>the base: '+NP+' premises</b> ('+kcount.presupposed+' presupposed, '+kcount.adopted+' adopted, '+kcount['put in']+' put in, '+kcount.borrowed+' borrowed, '+kcount.net+" the net's"+(kcount.tower?', '+kcount.tower+" the tower's or old":'')+')';
+$('r2').innerHTML = 'files resting on nothing but mathematics: <b>'+mathOnly+'</b>';
+$('mini').innerHTML = '<b>'+NP+'</b> premises · <b>'+mathOnly+'</b> files on maths only'; $('mini').title = 'the base: '+NP+' premises; files resting on nothing but mathematics: '+mathOnly;
+const PX0 = new Float64Array(NP), PZ0 = new Float64Array(NP), PRW = new Float64Array(NP);
+const O0X = X0.slice(), O0Z = Z0.slice();
+const rootOf = N.map((n,i)=>{ let r=i, g=0; while(N[r].tree>=0 && g++<1000) r=N[r].tree; return r; });
+const baseEl = $('basemode'); let premMode = baseEl.value==='premises';
+function pY(){ return (-1.3 - MAXD/2)*gap; }
+function layoutBase(){
+  kcOn = premMode ? 0 : 1;
+  if (!premMode){ for(let i=0;i<NN;i++){ X0[i]=O0X[i]; Z0[i]=O0Z[i]; } return; }
+  const RP = 78;
+  let pc = 0; PR.forEach((p,k)=>{ if(p.kind==='presupposed') pc++; });
+  let a = 0; PR.forEach((p,k)=>{ if(p.kind!=='presupposed') return; const th = a*6.2832/pc + 0.4; a++; PX0[k]=24*Math.cos(th); PZ0[k]=24*Math.sin(th); });
+  const others = KO.filter(k=>k!=='presupposed'&&kcount[k]); const tw = others.reduce((s,k)=>s+kcount[k]+0.6,0);
+  let a0 = 0.3;
+  for (const kd of others){
+    const w = 6.2832*(kcount[kd]+0.6)/tw, ks = PR.map((p,k)=>k).filter(k=>PR[k].kind===kd);
+    ks.forEach((k,j)=>{ const th = a0 + w*(j+0.5)/ks.length, r = RP*(1 + 0.18*((j%2)?1:-1)*(ks.length>1?1:0)); PX0[k]=r*Math.cos(th); PZ0[k]=r*Math.sin(th); });
+    a0 += w;
+  }
+  PR.forEach((p,k)=>{ PRW[k] = 2.2 + 0.55*Math.sqrt(restS[k].size); });
+  // roots hang above their strong tag (spiral round it); their branches keep their shape and fan out from the middle
+  const per = PR.map(()=>0), NR = new Float64Array(NN), NZ = new Float64Array(NN), has = new Uint8Array(NN);
+  const roots = [...Array(NN).keys()].filter(i=>isRoot[i]).sort((a,b)=>(N[a].key<N[b].key?-1:1));
+  for (const i of roots){
+    const k = strongTag[i]; let bx, bz;
+    if (k>=0){ const j = per[k]++, r = 5.5*Math.sqrt(j), th = j*2.39996; bx = PX0[k]+r*Math.cos(th); bz = PZ0[k]+r*Math.sin(th); }
+    else { bx = O0X[i]*0.8; bz = O0Z[i]*0.8; }
+    NR[i]=bx; NZ[i]=bz; has[i]=1;
+  }
+  for (let i=0;i<NN;i++){
+    const r = rootOf[i]; if(!has[r]){ X0[i]=O0X[i]; Z0[i]=O0Z[i]; continue; }
+    const d = Math.atan2(NZ[r],NR[r]) - Math.atan2(O0Z[r],O0X[r]), c = Math.cos(d), s = Math.sin(d), rx = O0X[i]-O0X[r], rz = O0Z[i]-O0Z[r];
+    X0[i] = NR[r] + rx*c - rz*s; Z0[i] = NZ[r] + rx*s + rz*c;
+  }
+}
+function extent(){ let e = 1; for (let i=0;i<NN;i++) e = Math.max(e, Math.hypot(X[i], Z[i]), Math.abs(Y[i])*1.08);
+  if (premMode) for (let k=0;k<NP;k++) e = Math.max(e, Math.hypot(PX0[k],PZ0[k])*spread, Math.abs(pY())*1.08); return e; }
+let ext = 1;
+layoutBase(); for (let i=0;i<NN;i++){ X[i]=X0[i]; Z[i]=Z0[i]; }
+{ // fill a landscape screen: widen the floor plan to the screen's shape before the first settle
+  let eV = 1, eH = 1; for (let i=0;i<NN;i++){ eV = Math.max(eV, Math.abs(Y[i])); eH = Math.max(eH, Math.hypot(X0[i], Z0[i])); }
+  const asp = innerWidth / Math.max(1, innerHeight - 40);
+  spread = Math.max(1, Math.min(5, Math.round(20 * 1.1 * asp * eV / eH) / 20));
+  for (let i=0;i<NN;i++){ X[i] = X0[i]*spread; Z[i] = Z0[i]*spread; }
+  spreadEl.max = 5; spreadEl.value = spread; }
+settle(300, 0.7); ext = extent();
+
+// state
+let yaw = 0.6, pitch = -0.3, zoom = 1, panX = 0, panY = 0, sel = -1, hover = -1, moved = 0, spinning = true;
+let mode = '', dragNode = -1, viewT = null, selP = -1, tagsDown = new Set(), litP = null;
+const visF = new Set(F);
+let downS = new Set(), upS = new Set(), match = null;
+const top12 = new Set([...Array(NN).keys()].sort((a,b)=>N[b].rested-N[a].rested).slice(0,12));
+const fbox = $('folders');
+F.forEach((f,i)=>{ const l=document.createElement('label'); l.innerHTML='<input type="checkbox" checked><i></i>'+f; l.firstChild.onchange=e=>{e.target.checked?visF.add(f):visF.delete(f);}; fbox.appendChild(l); });
+theme();
+let W=0,H=0,dpr=1;
+let TOP = 36;
+function topH(){ return document.body.classList.contains('clean') ? 0 : $('topbar').offsetHeight; }
+function resize(){ dpr=devicePixelRatio||1; W=innerWidth; H=(window.visualViewport?visualViewport.height:innerHeight); const r=cv.getBoundingClientRect(); if (r.height>0) H=r.height; W=r.width||W;
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); TOP=topH(); }
+// fit: the tree's vertical extent uses most of the height below the bar (side view); top view fits the horizontal extent
+function fitView(){
+  TOP=topH(); camera(); let eV=1, eH=1;
+  for (let i=0;i<NN;i++){ eV=Math.max(eV,Math.abs(Y[i])); eH=Math.max(eH,Math.hypot(X[i],Z[i])); }
+  if (premMode){ eV=Math.max(eV,Math.abs(pY())); for (let k=0;k<NP;k++) eH=Math.max(eH,Math.hypot(PX0[k],PZ0[k])*spread); }
+  const b1 = Math.min(W,H-TOP)/(2.4*ext), top = viewT!==null ? viewT < -0.7 : pitch < -0.7;
+  const e = top ? eH : eV;
+  const want = (top ? Math.min(W,H-TOP) : (H-TOP)) / (2.35*e*1.08);
+  const wantH = W / (2.35*eH*1.05);
+  zoom = Math.max(.3, Math.min(12, Math.min(want, top ? want : wantH) / b1)); panX = 0; panY = 0;
+}
+addEventListener('resize', ()=>{ resize(); fitView(); }); resize();
+let P = new Array(NN), PP = new Array(NP), zmin = -1, zmax = 1, base = 1, d0 = 1, ROT = {};
+function camera(){
+  ROT = {cy:Math.cos(yaw), sy:Math.sin(yaw), cp:Math.cos(pitch), sp:Math.sin(pitch)};
+  base = Math.min(W,H-TOP) / (2.4*ext) * zoom; d0 = 3.2*ext;
+}
+function project(){
+  camera(); const {cy,sy,cp,sp} = ROT;
+  zmin = 1e9; zmax = -1e9;
+  for (let i=0;i<NN;i++){
+    const x=X[i]*cy+Z[i]*sy, z=-X[i]*sy+Z[i]*cy, y=Y[i];
+    const y2=y*cp - z*sp, z2=y*sp + z*cp, k = d0/(d0+z2);
+    P[i] = {x:W/2+panX + x*base*k, y:TOP+(H-TOP)/2+panY - y2*base*k, z:z2, k:k};
+    if (z2<zmin) zmin=z2; if (z2>zmax) zmax=z2;
+  }
+  if (premMode) for (let k=0;k<NP;k++){
+    const px=PX0[k]*spread, pz=PZ0[k]*spread, x=px*cy+pz*sy, z=-px*sy+pz*cy, y=pY();
+    const y2=y*cp - z*sp, z2=y*sp + z*cp, kk = d0/(d0+z2);
+    PP[k] = {x:W/2+panX + x*base*kk, y:TOP+(H-TOP)/2+panY - y2*base*kk, z:z2, k:kk};
+    if (z2<zmin) zmin=z2; if (z2>zmax) zmax=z2;
+  }
+}
+function rpP(k){ return Math.max(3, PRW[k]*base*PP[k].k*0.8); }
+function pcol(k){ const h = KHUE[PR[k].kind]; return 'hsl('+h[0]+','+h[1]+'%,'+C.lum+')'; }
+function alphaP(k){
+  if (match) return match.has(NN+k)?1:0.12;
+  if (selP>=0) return k===selP?1:0.2;
+  if (sel>=0 && follow.checked) return tagsDown.has(k)?1:0.15;
+  return 0.95;
+}
+const cue = z => 1 - 0.7*Math.min(1, Math.max(0, (z-zmin)/(zmax-zmin+1e-6)));
+function visible(i){ return visF.has(N[i].folder); }
+function rpx(i){ return Math.max(1.5, RW[i]*base*P[i].k*0.8); }
+const inSet = i => i===sel||downS.has(i)||upS.has(i);
+function alphaOf(i){
+  if (selP>=0 && !match) return (litP && litP.has(i)) ? 1 : 0.12;
+  if (match) return match.has(i) ? 1 : 0.12;
+  if (sel>=0 && follow.checked) return inSet(i) ? 1 : 0.12;
+  return 0.92;
+}
+function colorOf(i){
+  if (selP>=0){ if (litP && litP.has(i)) return directS[selP].has(i) ? C.focus : C.up; return fcol[N[i].fi]; }
+  if (sel>=0 && follow.checked){ if(i===sel) return C.focus; if(downS.has(i)) return C.down; if(upS.has(i)) return C.up; }
+  return fcol[N[i].fi];
+}
+function line(a,b){ ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+const placed = [];
+function label(i, force){ labelAt(P[i], rpx(i), N[i].name, force); }
+function labelAt(p, rr, txt, force){
+  ctx.font = (force?'12px ':'11px ')+'ui-monospace,Menlo,monospace';
+  const w = ctx.measureText(txt).width, x = p.x + rr + 4, y = p.y + 4;
+  if (!force){ for (const r of placed) if (x < r[2] && x+w > r[0] && y-11 < r[3] && y+3 > r[1]) return; }
+  placed.push([x, y-11, x+w, y+3]);
+  ctx.globalAlpha = force ? 1 : Math.max(0.4, cue(p.z)); ctx.lineWidth = 3; ctx.strokeStyle = C.bg; ctx.strokeText(txt, x, y);
+  ctx.fillStyle = C.ink; ctx.fillText(txt, x, y);
+}
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H); ctx.fillStyle=C.bg; ctx.fillRect(0,0,W,H);
+  project();
+  const fol = sel>=0 && follow.checked;
+  // other imports: only when asked
+  if (showall.checked){
+    ctx.lineWidth=0.7; ctx.strokeStyle=C.edge; ctx.globalAlpha = fol ? 0.5 : 1; ctx.beginPath();
+    for (const n of N){ if(!visible(n.id)) continue; for (const j of n.imps){ if(j===n.tree||!visible(j)) continue;
+      if (fol && inSet(n.id) && inSet(j)) continue; const a=P[n.id], b=P[j]; ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); } }
+    ctx.stroke(); ctx.globalAlpha=1;
+  }
+  // Reached & Mixed bridges: faint links connecting trees; plus faint hover links
+  ctx.lineWidth=0.75; ctx.strokeStyle=C.edge2; ctx.globalAlpha=0.22; ctx.beginPath();
+  for (const n of N){ if((n.lib!=='Reached'&&n.lib!=='Mixed')||!visible(n.id)) continue; for (const j of n.imps){ if(N[j].lib===n.lib||!visible(j)) continue;
+    const a=P[n.id], b=P[j]; ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); } }
+  ctx.stroke(); ctx.globalAlpha=1;
+  if (hover>=0 && hover<NN && hover!==sel){
+    for (const j of N[hover].imps){ if(!visible(j)) continue; ctx.strokeStyle=C.down; ctx.globalAlpha=0.28; ctx.lineWidth=1.0; line(P[hover],P[j]); }
+    for (const j of N[hover].users){ if(!visible(j)) continue; ctx.strokeStyle=C.up; ctx.globalAlpha=0.28; ctx.lineWidth=1.0; line(P[hover],P[j]); }
+    ctx.globalAlpha=1;
+  }
+  if (sel>=0){
+    if (fol){                                 // the whole footing, strongly
+      for (const n of N){ if(!visible(n.id)||!inSet(n.id)) continue; for (const j of n.imps){ if(!visible(j)||!inSet(j)) continue;
+        const a=P[n.id], b=P[j]; ctx.strokeStyle = (n.id===sel||downS.has(n.id)) ? C.down : C.up;
+        ctx.globalAlpha=(j===n.tree?0.95:0.5)*cue((a.z+b.z)/2); ctx.lineWidth=(j===n.tree?2.2:1.0)*a.k; line(a,b); } }
+    } else {                                  // direct imports and importers of the selected file
+      for (const j of N[sel].imps){ if(!visible(j)) continue; ctx.strokeStyle=C.down; ctx.globalAlpha=0.85; ctx.lineWidth=1.6; line(P[sel],P[j]); }
+      for (const j of N[sel].users){ if(!visible(j)) continue; ctx.strokeStyle=C.up; ctx.globalAlpha=0.85; ctx.lineWidth=1.6; line(P[sel],P[j]); }
+    }
+    ctx.globalAlpha=1;
+  }
+  // premises: the lines from files down to their tags
+  if (premMode){
+    ctx.lineWidth=0.8; ctx.strokeStyle=C.edge2; ctx.beginPath();           // faint: a root file's other tags
+    for (const n of N){ if(!isRoot[n.id]||!visible(n.id)) continue; const a=P[n.id];
+      for (const k of fileTags[n.id]){ if(k===strongTag[n.id]) continue; const b=PP[k]; ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); } }
+    ctx.globalAlpha = (sel>=0||selP>=0||match) ? 0.03 : 0.08; ctx.stroke(); ctx.globalAlpha=1;
+    if (selP>=0){ ctx.strokeStyle=C.focus; ctx.lineWidth=1.1; ctx.globalAlpha=0.7; ctx.beginPath();
+      for (const i of directS[selP]){ if(!visible(i)) continue; const a=P[i], b=PP[selP]; ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); } ctx.stroke(); ctx.globalAlpha=1; }
+    // Reached & Mixed bridges: faint links connecting trees; plus faint hover links
+  ctx.lineWidth=0.75; ctx.strokeStyle=C.edge2; ctx.globalAlpha=0.22; ctx.beginPath();
+  for (const n of N){ if((n.lib!=='Reached'&&n.lib!=='Mixed')||!visible(n.id)) continue; for (const j of n.imps){ if(N[j].lib===n.lib||!visible(j)) continue;
+    const a=P[n.id], b=P[j]; ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); } }
+  ctx.stroke(); ctx.globalAlpha=1;
+  if (hover>=0 && hover<NN && hover!==sel){
+    for (const j of N[hover].imps){ if(!visible(j)) continue; ctx.strokeStyle=C.down; ctx.globalAlpha=0.28; ctx.lineWidth=1.0; line(P[hover],P[j]); }
+    for (const j of N[hover].users){ if(!visible(j)) continue; ctx.strokeStyle=C.up; ctx.globalAlpha=0.28; ctx.lineWidth=1.0; line(P[hover],P[j]); }
+    ctx.globalAlpha=1;
+  }
+  if (sel>=0){                                                            // the selected file's tags, and the tags of its footing
+      const own = fol ? [sel, ...downS] : [sel];
+      for (const i of own){ if(!visible(i)) continue; for (const k of fileTags[i]){ const a=P[i], b=PP[k];
+        ctx.strokeStyle = C.down; ctx.globalAlpha = (i===sel?0.9:0.35)*cue((a.z+b.z)/2); ctx.lineWidth = (i===sel?1.8:0.9)*a.k; line(a,b); } }
+      ctx.globalAlpha=1;
+    }
+  }
+  // depth-sorted items: tree edges and nodes
+  const items=[];
+  if (premMode){
+    for (let k=0;k<NP;k++) items.push([PP[k].z, 2, k]);
+    for (const n of N){ if(!isRoot[n.id]||!visible(n.id)||strongTag[n.id]<0) continue; items.push([(P[n.id].z+PP[strongTag[n.id]].z)/2, 3, n.id]); }
+  }
+  for (const n of N){ if(!visible(n.id)) continue; items.push([P[n.id].z, 1, n.id]); const t=n.tree; if(t>=0&&visible(t)) items.push([(P[n.id].z+P[t].z)/2, 0, n.id]); }
+  items.sort((a,b)=>b[0]-a[0]);
+  for (const [z,kind,i] of items){
+    if (kind===2){
+      const k=i, p=PP[k], r=rpP(k); ctx.globalAlpha=alphaP(k)*Math.max(0.5,cue(z)); ctx.fillStyle=pcol(k);
+      ctx.beginPath(); ctx.moveTo(p.x,p.y-r*1.25); ctx.lineTo(p.x+r,p.y); ctx.lineTo(p.x,p.y+r*1.25); ctx.lineTo(p.x-r,p.y); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle=C.bg; ctx.lineWidth=1; ctx.stroke();
+      if (k===selP || (hover===NN+k)){ ctx.globalAlpha=1; ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(p.x,p.y-r*1.25-4); ctx.lineTo(p.x+r+4,p.y); ctx.lineTo(p.x,p.y+r*1.25+4); ctx.lineTo(p.x-r-4,p.y); ctx.closePath(); ctx.stroke(); }
+      continue;
+    }
+    if (kind===3){
+      const a=P[i], b=PP[strongTag[i]]; if (selP>=0 && !directS[selP].has(i)) { ctx.globalAlpha=0.03; } else ctx.globalAlpha=Math.min(alphaOf(i),alphaP(strongTag[i]))*0.55*cue(z);
+      ctx.strokeStyle=pcol(strongTag[i]); ctx.lineWidth=1.3*a.k; line(a,b); continue;
+    }
+    const n=N[i];
+    if (kind===0){
+      if (fol && inSet(i) && inSet(n.tree)) continue;
+      const a=P[i], b=P[n.tree]; const al=Math.min(alphaOf(i),alphaOf(n.tree));
+      ctx.globalAlpha = al*0.8*cue(z); ctx.strokeStyle = fcol[n.fi]; ctx.lineWidth=1.5*a.k; line(a,b);
+    } else {
+      const p=P[i], r=rpx(i); ctx.globalAlpha=alphaOf(i)*Math.max(0.3,cue(z));
+      ctx.fillStyle=colorOf(i); ctx.beginPath(); ctx.arc(p.x,p.y,r,0,6.2832); ctx.fill();
+      if (pin[i]){ ctx.fillStyle=C.bg; ctx.beginPath(); ctx.arc(p.x,p.y,Math.max(0.8,r*0.4),0,6.2832); ctx.fill(); }
+      if (n.named){ ctx.strokeStyle=C.named; ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(p.x,p.y,r+1.8,0,6.2832); ctx.stroke(); }
+      if (i===sel||i===hover){ ctx.globalAlpha=1; ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(p.x,p.y,r+4,0,6.2832); ctx.stroke(); }
+    }
+  }
+  ctx.globalAlpha=1;
+  // names: selected, neighbours, most rested on; all when asked
+  placed.length = 0;
+  if (premMode){ for (let k=0;k<NP;k++){ if (match && !match.has(NN+k)) continue; if (sel>=0&&follow.checked&&!tagsDown.has(k)) continue; if (selP>=0&&k!==selP) continue;
+    ctx.globalAlpha=1; labelAt(PP[k], rpP(k), (PR[k].label?PR[k].label+' ':'')+PR[k].name+' '+restS[k].size, k===selP); } }
+  if (sel>=0) label(sel, true);
+  if (hover>=0 && hover<NN && hover!==sel) label(hover, true);
+  // Reached & Mixed bridges: faint links connecting trees; plus faint hover links
+  ctx.lineWidth=0.75; ctx.strokeStyle=C.edge2; ctx.globalAlpha=0.22; ctx.beginPath();
+  for (const n of N){ if((n.lib!=='Reached'&&n.lib!=='Mixed')||!visible(n.id)) continue; for (const j of n.imps){ if(N[j].lib===n.lib||!visible(j)) continue;
+    const a=P[n.id], b=P[j]; ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); } }
+  ctx.stroke(); ctx.globalAlpha=1;
+  if (hover>=0 && hover<NN && hover!==sel){
+    for (const j of N[hover].imps){ if(!visible(j)) continue; ctx.strokeStyle=C.down; ctx.globalAlpha=0.28; ctx.lineWidth=1.0; line(P[hover],P[j]); }
+    for (const j of N[hover].users){ if(!visible(j)) continue; ctx.strokeStyle=C.up; ctx.globalAlpha=0.28; ctx.lineWidth=1.0; line(P[hover],P[j]); }
+    ctx.globalAlpha=1;
+  }
+  if (sel>=0){ for (const j of N[sel].imps) if (visible(j)) label(j, false); for (const j of N[sel].users) if (visible(j)) label(j, false); }
+  if (match && match.size<=25){ for (const j of match) if (j<NN && visible(j)) label(j, false); }
+  if (names.checked){
+    const order=[...Array(NN).keys()].filter(i=>visible(i)&&(!match||match.has(i))&&(!fol||inSet(i))).sort((a,b)=>P[a].z-P[b].z);
+    for (const j of order) label(j, false);
+  } else { for (const j of top12) if (visible(j) && (!fol||inSet(j))) label(j, false); }
+  ctx.globalAlpha=1;
+}
+let last=0, frameN=0;
+function frame(t){
+  if (histOn){ last=t; requestAnimationFrame(frame); return; }
+  const dt = Math.min(50, t-last); last=t;
+  if (spinning && !mode && spin.checked){ yaw += dt*0.00008; }
+  if (viewT !== null){ pitch += (viewT-pitch)*0.18; if (Math.abs(viewT-pitch)<0.003){ pitch=viewT; viewT=null; } }
+  if (alpha > 0.012){ step(alpha); alpha *= 0.99; if (++frameN % 20 === 0) ext += (extent()-ext)*0.5; }
+  draw(); requestAnimationFrame(frame);
+}
+function reheat(a){ alpha = Math.max(alpha, a); }
+// pick
+function pick(mx,my){
+  let best=-1, bd=1e9;
+  for (let i=0;i<NN;i++){ if(!visible(i)) continue; if(match&&!match.has(i)) continue; const p=P[i]; const r=rpx(i)+4; const d=Math.hypot(p.x-mx,p.y-my); if(d<r && d-1e-3*p.z<bd){bd=d-1e-3*p.z;best=i;} }
+  if (premMode) for (let k=0;k<NP;k++){ if(match&&!match.has(NN+k)) continue; const p=PP[k]; const r=rpP(k)+5; const d=Math.hypot(p.x-mx,p.y-my); if(d<r && d-1e-3*p.z<bd){bd=d-1e-3*p.z;best=NN+k;} }
+  return best;
+}
+// move a dot on its own horizontal plane (its height stays)
+function dragTo(i, mx, my){
+  const {cy,sy,cp,sp} = ROT, sxn=(mx-W/2-panX)/base, syn=-(my-TOP-(H-TOP)/2-panY)/base;
+  let s = (d0 + P[i].z)/d0;                    // same depth as now (works from any angle)
+  if (Math.abs(sp) > 0.4){                     // seen from above: stay on the dot's own height plane
+    const den = syn*cp + d0*sp, s2 = (Y[i] + d0*sp)/den;
+    if (s2 > 0.5 && s2 < 2) s = s2;
+  }
+  const xc = sxn*s, y2 = syn*s, z2 = d0*s - d0;
+  const z = -y2*sp + z2*cp;
+  X[i] = xc*cy - z*sy; Z[i] = xc*sy + z*cy; pin[i] = 1; VX[i] = VZ[i] = 0;
+}
+let lx=0,ly=0;
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('pointerdown',e=>{
+  cv.setPointerCapture(e.pointerId); moved=0; lx=e.clientX; ly=e.clientY; cv.classList.add('drag'); spinning=false; viewT=null;
+  const r=cv.getBoundingClientRect(), i=pick(e.clientX-r.left,e.clientY-r.top);
+  if (e.button===2 || e.shiftKey) mode='pan';
+  else if (i>=0){ mode='node'; dragNode=i; }
+  else mode='rot';
+});
+cv.addEventListener('pointermove',e=>{
+  const r=cv.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
+  if (mode){
+    const dx=e.clientX-lx, dy=e.clientY-ly; moved+=Math.abs(dx)+Math.abs(dy); lx=e.clientX; ly=e.clientY;
+    if (mode==='rot'){ yaw+=dx*0.006; pitch=Math.max(-1.5708,Math.min(1.5708,pitch+dy*0.006)); }
+    else if (mode==='pan'){ panX+=dx; panY+=dy; }
+    else if (mode==='node' && dragNode<NN && moved>=5){ dragTo(dragNode,mx,my); reheat(0.3); }
+  }
+  hover=mode==='node'?dragNode:pick(mx,my);
+  if (hover>=0){ tip.style.display='block'; tip.textContent=hover>=NN?(PR[hover-NN].name+' ('+KNAME[PR[hover-NN].kind]+', '+restS[hover-NN].size+' files)'):N[hover].key; tip.style.left=Math.min(mx+12,W-200)+'px'; tip.style.top=(my+12)+'px'; } else tip.style.display='none';
+});
+cv.addEventListener('pointerup',e=>{
+  const m=mode; mode=''; cv.classList.remove('drag');
+  if (moved<5 && m!=='pan'){ const r=cv.getBoundingClientRect(); select(pick(e.clientX-r.left,e.clientY-r.top)); }
+});
+cv.addEventListener('dblclick',e=>{ const r=cv.getBoundingClientRect(), i=pick(e.clientX-r.left,e.clientY-r.top); if(i>=0&&i<NN){ pin[i]=0; reheat(0.3); } });
+cv.addEventListener('pointerleave',()=>{hover=-1;tip.style.display='none';});
+cv.addEventListener('wheel',e=>{ e.preventDefault(); zoom=Math.max(.3,Math.min(12,zoom*Math.exp(-e.deltaY*0.001))); },{passive:false});
+// controls
+spreadEl.addEventListener('input',()=>{ spread=+spreadEl.value; reheat(0.6); });
+gapEl.value = gap; gapEl.addEventListener('input',()=>{ gap=+gapEl.value; setY(); reheat(0.3); });
+$('settle').onclick=()=>{ pin.fill(0); for(let i=0;i<NN;i++){ X[i]+=rnd()*2; Z[i]+=rnd()*2; } settle(200, 0.7); ext=extent(); alpha=0; };
+function viewTop(){ viewT=-1.5708; spinning=false; fitView(); }
+function viewSide(){ viewT=0; spinning=false; fitView(); }
+$('topv').onclick=viewTop; $('sidev').onclick=viewSide;
+baseEl.addEventListener('change',()=>{
+  premMode = baseEl.value==='premises'; layoutBase(); selP=-1; litP=null; tagsDown=new Set(); if(sel>=0) select(sel); else select(-1);
+  for(let i=0;i<NN;i++){ if(!pin[i]){ X[i]=X0[i]*spread; Z[i]=Z0[i]*spread; VX[i]=VZ[i]=0; } }
+  settle(250,0.7); ext=extent(); alpha=0; $('legP').style.display = premMode?'':'none';
+});
+$('legP').style.display = premMode?'':'none';
+$('kinds').innerHTML = KO.filter(k=>kcount[k]).map(k=>'<span class="kd" style="background:hsl('+KHUE[k][0]+','+KHUE[k][1]+'%,55%)"></span>'+KNAME[k]).join('; ')+'.';
+// follow sets
+function closure(s,adj){ const seen=new Set(), st=[s]; while(st.length){ const x=st.pop(); for(const y of N[x][adj]) if(!seen.has(y)){seen.add(y);st.push(y);} } return seen; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+const side=$('side'), sidewrap=$('sidewrap');
+function list(ids){ return ids.length? '<ul>'+ids.map(j=>'<li class="link" data-i="'+j+'">'+esc(N[j].key)+'</li>').join('')+'</ul>' : '<div class="sub">none</div>'; }
+function metaTags(ks){ return ks.length? ks.map(k=>'<li class="rec"><span class="kd" style="background:'+pcol(k)+'"></span><b>'+esc(PR[k].name)+'</b> <span class="st">'+esc(KNAME[PR[k].kind])+(PR[k].label?' '+PR[k].label:'')+'</span><br>'+esc(PR[k].text)+'</li>').join('') : '<div class="sub">none listed</div>'; }
+function selectP(k){
+  sel=-1; selP=k; downS=new Set(); upS=new Set(); tagsDown=new Set(); litP=restS[k];
+  const p=PR[k], d=[...directS[k]].sort((a,b)=>N[a].key<N[b].key?-1:1), ind=[...restS[k]].filter(i=>!directS[k].has(i)).sort((a,b)=>N[a].key<N[b].key?-1:1);
+  let h='<h2>'+esc(p.name)+'</h2><div class="sub">'+esc(KNAME[p.kind])+(p.label?' · '+p.label:'')+'<br>'+restS[k].size+' files rest on it: '+d.length+' by tag, '+ind.length+' more through imports</div>';
+  h+='<h3>Meaning</h3><div>'+esc(p.text)+'</div>';
+  h+='<h3>Tagged with it ('+d.length+')</h3>'+list(d)+'<h3>Through imports ('+ind.length+')</h3>'+list(ind);
+  side.innerHTML=h; side.scrollTop=0; sidewrap.classList.add('open');
+}
+function select(i){
+  if (i>=NN){ selectP(i-NN); return; }
+  sel=i; selP=-1; litP=null;
+  if(i<0){ downS=new Set(); upS=new Set(); tagsDown=new Set(); side.innerHTML=''; sidewrap.classList.remove('open'); return; }
+  downS=closure(i,'imps'); upS=closure(i,'users');
+  const n=N[i];
+  let h='<h2>'+esc(n.key)+'</h2><div class="sub">folder '+esc(n.folder)+' · height '+n.depth+' · '+n.nthm+' theorems · '+n.lines+' lines<br>rests on '+downS.size+' files (all the way down) · '+upS.size+' files rest on it</div>';
+  const own=fileTags[i], foot=new Set(own); for(const j of downS) for(const k of fileTags[j]) foot.add(k); tagsDown=foot;
+  h+='<h3>Premise tags ('+own.length+')</h3><ul>'+metaTags(own)+'</ul>';
+  const more=[...foot].filter(k=>!own.includes(k)).sort((a,b)=>KO.indexOf(PR[a].kind)-KO.indexOf(PR[b].kind)||restS[b].size-restS[a].size);
+  h+='<h3>Premises it stands on, through its footing ('+foot.size+')</h3><div class="sub">'+(follow.checked?'The chain: this file, the files it imports all the way down, and the tags each of them carries.':'Tick follow to light the chain in the picture.')+'</div><div>'+[...foot].sort((a,b)=>KO.indexOf(PR[a].kind)-KO.indexOf(PR[b].kind)).map(k=>'<span class="tag" style="border-color:'+pcol(k)+'">'+esc(PR[k].name)+(own.includes(k)?'':' <span class="st">via imports</span>')+'</span>').join('')+'</div>'+(more.length?'<h3>Of those, carried only by files below it ('+more.length+')</h3><ul>'+metaTags(more)+'</ul>':'');
+  h+='<h3>Records that cite it</h3>'+(n.recs.length? '<ul>'+n.recs.map(r=>'<li class="rec"><b>'+esc(r.id)+'</b> '+esc(r.title)+' <span class="st">'+esc(r.status)+(r.named?' · named':'')+'</span></li>').join('')+'</ul>':'<div class="sub">none</div>');
+  h+='<h3>Imports ('+n.imps.length+')</h3>'+list(n.imps);
+  h+='<h3>Imported by ('+n.users.length+')</h3>'+list(n.users);
+  h+='<h3>Theorems ('+n.thms.length+')</h3>'+(n.thms.length? '<ul>'+n.thms.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<div class="sub">none</div>');
+  side.innerHTML=h; side.scrollTop=0; sidewrap.classList.add('open');
+}
+side.addEventListener('click',e=>{ const li=e.target.closest('li.link'); if(li) select(+li.dataset.i); });
+// search
+$('q').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  if(!q){ match=null; return; }
+  match=new Set();
+  PR.forEach((p,k)=>{ if(p.name.toLowerCase().includes(q) || (q.length>3 && p.text.toLowerCase().includes(q))) match.add(NN+k); });
+  N.forEach((n,i)=>{ if(n.key.toLowerCase().includes(q)|| n.thms.some(t=>t.toLowerCase().includes(q)) || n.recs.some(r=>r.id.toLowerCase().includes(q))) match.add(i); });
+});
+// floating panels: one open at a time
+const fps=[...document.querySelectorAll('.fp')], pbtn=[...document.querySelectorAll('#topbar button[data-p]')];
+function openP(name){ fps.forEach(p=>p.classList.toggle('open', name!=null && p.id==='p-'+name)); pbtn.forEach(b=>b.classList.toggle('on', b.dataset.p===name)); }
+pbtn.forEach(b=>b.onclick=()=>{ openP(b.classList.contains('on')?null:b.dataset.p); });
+document.querySelectorAll('.fp [data-close]').forEach(b=>b.onclick=()=>openP(null));
+$('sideclose').onclick=()=>select(-1);
+function setClean(on){ document.body.classList.toggle('clean', on); if(on) openP(null); TOP=topH(); }
+$('hidebar').onclick=()=>setClean(true); $('showbar').onclick=()=>setClean(false);
+addEventListener('keydown',e=>{
+  if (e.ctrlKey||e.metaKey||e.altKey) return;
+  const typing = e.target && (e.target.tagName==='INPUT' && e.target.type!=='checkbox' || e.target.tagName==='SELECT');
+  if (e.key==='Escape'){ openP(null); select(-1); if (typing) e.target.blur(); return; }
+  if (typing) return;
+  if (e.key==='f') setClean(!document.body.classList.contains('clean'));
+  else if (e.key==='t') viewTop(); else if (e.key==='s') viewSide();
+});
+select(-1); resize(); fitView();
+requestAnimationFrame(frame);
+
+// ---- the crystal's history: the bottom-up and the top-down crystallisation, day by day (registry/crystal-history.json) ----
+(function(){
+  const hb = $('histbtn');
+  if (!HIST){ hb.style.display = 'none'; return; }
+  const HN = HIST.nodes, HF = HIST.frames, NF = HF.length, EV = HIST.event, NH = HN.length;
+  const SIDE = 1, SUB = 2, GRP = 3, FATE = 4, HOW = 5, BORN = 6, LAST = 7;
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const dname = d => +d.slice(8,10) + ' ' + MON[+d.slice(5,7)-1];
+  // the states of each day, rebuilt from the deltas
+  const ST = []; { const pres = new Set(), es = new Set(), K = 1 << 16;
+    for (const f of HF){
+      f.add.forEach(i => pres.add(i)); f.del.forEach(i => pres.delete(i));
+      for (let k = 0; k < f.ea.length; k += 2) es.add(f.ea[k]*K + f.ea[k+1]);
+      for (let k = 0; k < f.ed.length; k += 2) es.delete(f.ed[k]*K + f.ed[k+1]);
+      const edges = [...es].map(x => [Math.floor(x/K), x % K]);
+      ST.push({ pres: [...pres], edges, add: new Set(f.add), pass: f.pass || [], pe: f.pe || [], n: f.n, d: f.d, re: f.re });
+    } }
+  let MU = 1, MD = 1; HF.forEach(f => { MU = Math.max(MU, f.n.depth_up); MD = Math.max(MD, f.n.depth_down); });
+  // columns: the bottom-up chapters along the floor, the top-down folders along the ceiling
+  const UPORDER = ['E8','Counts','Particles','Tick','Stack','Billiard','SpaceTime','Nucleus','Matter','Masses','Gravity','Thermo','World','Util','earlier'];
+  const groups = { up: new Map(), down: new Map() };
+  HN.forEach((n, i) => { const s = n[SIDE] === 'up' ? 'up' : n[SIDE] === 'down' ? 'down' : null; if (!s) return;
+    if (!groups[s].has(n[GRP])) groups[s].set(n[GRP], []); groups[s].get(n[GRP]).push(i); });
+  const order = { up: [...groups.up.keys()].sort((a, b) => ((UPORDER.indexOf(a)+1 || 99) - (UPORDER.indexOf(b)+1 || 99)) || a.localeCompare(b)),
+                  down: [...groups.down.keys()].sort((a, b) => (a === 'Targets' ? -1 : b === 'Targets' ? 1 : groups.down.get(b).length - groups.down.get(a).length || a.localeCompare(b))) };
+  const COLS = { up: [], down: [] }, U = new Float64Array(NH).fill(NaN);   // U: the x of a file, 0..1
+  for (const s of ['up', 'down']){
+    const tot = order[s].reduce((t, g) => t + Math.sqrt(groups[s].get(g).length) + 1.2, 0); let x = 0.01;
+    for (const g of order[s]){
+      const mem = groups[s].get(g).slice().sort((a, b) => (HN[a][BORN] - HN[b][BORN]) || HN[a][0].localeCompare(HN[b][0]));
+      const w = 0.98 * (Math.sqrt(mem.length) + 1.2) / tot, pad = w * 0.08;
+      mem.forEach((i, r) => { U[i] = x + pad + (w - 2*pad) * (r + 0.5) / mem.length; });
+      COLS[s].push({ g, x0: x, x1: x + w, n: mem.length }); x += w;
+    }
+  }
+  const cvh = $('hcv'), hx = cvh.getContext('2d'), chart = $('hchart'), cx2 = chart.getContext('2d'), at = $('hat');
+  at.max = NF - 1;
+  let W2 = 0, H2 = 0, dpr2 = 1, cur = NF - 2 >= 0 ? NF - 2 : 0, sel = -1, hov = -1;
+  let PX = new Float64Array(NH).fill(NaN), PY = new Float64Array(NH).fill(NaN), QX = PX, QY = PY, tw = 1, tw0 = 0;
+  const TOPM = 34, BOTM = 30, MIDGAP = 54;
+  function geom(){ const k = (H2 - TOPM - BOTM - MIDGAP) / (MU + MD + 1); return { ceil: TOPM, floor: H2 - BOTM, k }; }
+  function depthsOf(st){
+    const adj = new Map();
+    for (const [a, b] of st.edges){ const s = HN[a][SIDE]; if (s === HN[b][SIDE] && (s === 'up' || s === 'down')){ if (!adj.has(a)) adj.set(a, []); adj.get(a).push(b); } }
+    const D = new Map(), on = new Set();
+    const dp = i => { if (D.has(i)) return D.get(i); if (on.has(i)) return 0; on.add(i); let v = 0; for (const j of adj.get(i) || []) v = Math.max(v, 1 + dp(j)); on.delete(i); D.set(i, v); return v; };
+    st.pres.forEach(dp); return D;
+  }
+  function layout(fi){
+    const st = ST[fi], D = depthsOf(st), g = geom(), X = new Float64Array(NH).fill(NaN), Y = new Float64Array(NH).fill(NaN);
+    for (const i of st.pres){ const s = HN[i][SIDE], d = D.get(i) || 0;
+      if (s === 'up'){ X[i] = U[i] * W2; Y[i] = g.floor - (d + 0.5) * g.k; }
+      else if (s === 'down'){ X[i] = U[i] * W2; Y[i] = g.ceil + (d + 0.5) * g.k; } }
+    const fu = g.floor - (st.n.depth_up + 0.5) * g.k, fd = g.ceil + (st.n.depth_down + 0.5) * g.k;
+    const imp = new Map(); for (const [a, b] of st.edges){ if (!imp.has(a)) imp.set(a, []); imp.get(a).push(b); }
+    for (const pass of [0, 1]) for (const i of st.pres){ const s = HN[i][SIDE]; if (s !== 'bridge' && s !== 'mixed') continue;
+      const im = imp.get(i) || []; let sx = 0, nx = 0, yu = null, yd = null;
+      for (const j of im){ if (isNaN(X[j])) continue; sx += X[j]; nx++; const sj = HN[j][SIDE];
+        if (sj === 'up') yu = yu === null ? Y[j] : Math.min(yu, Y[j]); else if (sj === 'down') yd = yd === null ? Y[j] : Math.max(yd, Y[j]); }
+      const h = (i * 2654435761 % 1000) / 1000;
+      X[i] = nx ? sx / nx + (h - 0.5) * 14 : W2 * (0.2 + 0.6 * h);
+      if (s === 'bridge'){ Y[i] = (fu + fd) / 2 + (h - 0.5) * Math.max(4, (fu - fd) * 0.6); continue; }   // a bridge: in the gap, where the two meet
+      const a = yu === null ? fu : yu, b = yd === null ? fd : yd;
+      Y[i] = (a + b) / 2 + (h - 0.5) * Math.max(6, Math.abs(a - b) * 0.5); }
+    return { X, Y, fu, fd };
+  }
+  let L = null;
+  function go(fi, animate){
+    fi = Math.max(0, Math.min(NF - 1, fi)); const nl = layout(fi);
+    if (animate && L){ QX = PX; QY = PY; tw0 = performance.now(); tw = 0; } else tw = 1;
+    cur = fi; L = nl; at.value = fi; info(); drawChart(); requestAnimationFrame(tick);
+  }
+  function pos(i){ const t = tw >= 1 ? 1 : 1 - Math.pow(1 - tw, 3);
+    const x1 = L.X[i], y1 = L.Y[i]; if (isNaN(x1)) return null;
+    const x0 = QX[i], y0 = QY[i]; if (t >= 1 || isNaN(x0)) return [x1, y1];
+    return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t]; }
+  function tick(t){ if (!histOn) return; if (tw < 1){ tw = Math.min(1, (performance.now() - tw0) / 450); }
+    draw2(); if (tw < 1) requestAnimationFrame(tick); else { PX = L.X; PY = L.Y; } }
+  function colOf(i){ const s = HN[i][SIDE]; return s === 'up' ? C.up : s === 'down' ? C.down : s === 'bridge' ? C.named : css('--muted'); }
+  function draw2(){
+    const st = ST[cur], g = geom(), showM = $('hmixed').checked, showE = $('hedges').checked;
+    hx.setTransform(dpr2, 0, 0, dpr2, 0, 0); hx.clearRect(0, 0, W2, H2);
+    const muted = css('--muted'), line = css('--line');
+    // floor, ceiling, columns
+    hx.strokeStyle = line; hx.lineWidth = 1; hx.beginPath(); hx.moveTo(0, g.floor + 0.5); hx.lineTo(W2, g.floor + 0.5); hx.moveTo(0, g.ceil - 0.5); hx.lineTo(W2, g.ceil - 0.5); hx.stroke();
+    hx.font = '10.5px Inter, system-ui, sans-serif'; hx.textAlign = 'center'; hx.textBaseline = 'middle';
+    for (const c of COLS.up){ const w = (c.x1 - c.x0) * W2; if (w > 26){ hx.fillStyle = C.up; hx.globalAlpha = .8; hx.fillText(c.g, (c.x0 + c.x1) / 2 * W2, g.floor + 10, w - 2); } }
+    for (const c of COLS.down){ const w = (c.x1 - c.x0) * W2; if (w > 26){ hx.fillStyle = C.down; hx.globalAlpha = .8; hx.fillText(c.g, (c.x0 + c.x1) / 2 * W2, g.ceil - 10, w - 2); } }
+    hx.globalAlpha = 1; hx.textAlign = 'left'; hx.fillStyle = muted;
+    hx.fillText('bottom-up: from E8, its chapters along the floor', 8, H2 - 9);
+    hx.fillText('top-down: the laws put in, and the named laws as targets, along the ceiling', 8, 11);
+    // the two fronts and the gap
+    const t1 = tw >= 1 ? 1 : 1 - Math.pow(1 - tw, 3);
+    hx.setLineDash([5, 4]); hx.lineWidth = 1.2;
+    hx.strokeStyle = C.up; hx.beginPath(); hx.moveTo(0, L.fu); hx.lineTo(W2, L.fu); hx.stroke();
+    hx.strokeStyle = C.down; hx.beginPath(); hx.moveTo(0, L.fd); hx.lineTo(W2, L.fd); hx.stroke(); hx.setLineDash([]);
+    hx.fillStyle = muted; hx.textAlign = 'right';
+    hx.fillText('bottom-up front: ' + st.n.depth_up + ' imports deep', W2 - 8, L.fu - 8);
+    hx.fillText('top-down front: ' + st.n.depth_down + ' imports deep', W2 - 8, L.fd + 9);
+    hx.textAlign = 'left';
+    // edges
+    const P = new Map(); for (const i of st.pres){ const p = pos(i); if (p) P.set(i, p); }
+    const fol = sel >= 0 && P.has(sel);
+    if (showE){
+      hx.lineWidth = 0.6;
+      for (const [a, b] of st.edges){ const pa = P.get(a), pb = P.get(b); if (!pa || !pb) continue;
+        const sa = HN[a][SIDE], sb = HN[b][SIDE];
+        if (sa === 'mixed' && !showM) continue;
+        if (sa === 'bridge'){ hx.globalAlpha = fol ? .25 : .75; hx.lineWidth = 1.1; hx.strokeStyle = sb === 'down' ? C.down : sb === 'up' ? C.up : C.named; }
+        else if (sa === 'mixed'){ hx.globalAlpha = fol ? .04 : .12; hx.lineWidth = .6; hx.strokeStyle = muted; }
+        else { hx.globalAlpha = fol ? .03 : .085; hx.lineWidth = .6; hx.strokeStyle = sa === 'up' ? C.up : C.down; }
+        hx.beginPath(); hx.moveTo(pa[0], pa[1]); hx.lineTo(pb[0], pb[1]); hx.stroke(); }
+    }
+    if (fol){ hx.globalAlpha = .9; hx.lineWidth = 1.3; hx.strokeStyle = C.focus;
+      for (const [a, b] of st.edges){ if (a !== sel && b !== sel) continue; const pa = P.get(a), pb = P.get(b); if (!pa || !pb) continue;
+        hx.beginPath(); hx.moveTo(pa[0], pa[1]); hx.lineTo(pb[0], pb[1]); hx.stroke(); } }
+    hx.globalAlpha = 1;
+    // files
+    for (const [i, p] of P){ const n = HN[i], s = n[SIDE];
+      if (s === 'mixed'){ if (!showM) continue; hx.strokeStyle = muted; hx.lineWidth = 1; hx.globalAlpha = .7; hx.beginPath(); hx.arc(p[0], p[1], 2.6, 0, 6.2832); hx.stroke(); hx.globalAlpha = 1; continue; }
+      hx.fillStyle = colOf(i);
+      if (s === 'bridge'){ hx.beginPath(); hx.arc(p[0], p[1], 5, 0, 6.2832); hx.fill(); hx.strokeStyle = C.bg; hx.lineWidth = 1.2; hx.stroke(); }
+      else if (n[SUB] === 'target'){ hx.beginPath(); hx.moveTo(p[0], p[1] - 4); hx.lineTo(p[0] + 4, p[1]); hx.lineTo(p[0], p[1] + 4); hx.lineTo(p[0] - 4, p[1]); hx.closePath(); hx.fill(); }
+      else { hx.beginPath(); hx.arc(p[0], p[1], 2.1, 0, 6.2832); hx.fill(); }
+      if (st.add.has(i) && cur > 0){ hx.strokeStyle = C.focus; hx.globalAlpha = .55 * (1 - 0.5 * t1); hx.lineWidth = 1; hx.beginPath(); hx.arc(p[0], p[1], s === 'bridge' ? 8 : 4.5, 0, 6.2832); hx.stroke(); hx.globalAlpha = 1; }
+    }
+    // files that lived within this day only: a cross at their side's edge
+    hx.strokeStyle = muted; hx.lineWidth = 1;
+    for (const i of st.pass){ const s = HN[i][SIDE]; const x = (isNaN(U[i]) ? 0.5 : U[i]) * W2, y = s === 'up' ? g.floor - g.k * 0.5 : g.ceil + g.k * 0.5;
+      hx.beginPath(); hx.moveTo(x - 3, y - 3); hx.lineTo(x + 3, y + 3); hx.moveTo(x + 3, y - 3); hx.lineTo(x - 3, y + 3); hx.stroke(); }
+    if (sel >= 0 && P.has(sel)){ const p = P.get(sel); hx.strokeStyle = C.focus; hx.lineWidth = 2; hx.beginPath(); hx.arc(p[0], p[1], 7, 0, 6.2832); hx.stroke(); }
+  }
+  function pct(a, b){ return b ? Math.round(100 * a / b) + '%' : '–'; }
+  function info(){
+    const st = ST[cur], n = st.n;
+    $('hdate').textContent = dname(st.d) + (st.re ? ' · recrystallised' : '');
+    $('hcounts').innerHTML = '<span><b>' + n.files + '</b> files</span><span><b>' + n.up + '</b> bottom-up</span><span><b>' + n.down + '</b> top-down</span>'
+      + '<span><b>' + n.bridges + '</b> bridges</span><span><b>' + n.mixed + '</b> mixed</span><span><b>' + n.edges + '</b> imports</span><span><b>' + n.theorems + '</b> theorems</span>'
+      + '<span>named laws as targets: <b>' + n.targets + '</b>, imported by a bridge <b>' + n.targets_bridged + '</b> (' + pct(n.targets_bridged, n.targets) + '), under a bridge through imports <b>' + n.targets_under_a_bridge + '</b> (' + pct(n.targets_under_a_bridge, n.targets) + ')</span>'
+      + '<span>fronts: bottom-up <b>' + n.depth_up + '</b>, top-down <b>' + n.depth_down + '</b> imports deep</span>'
+      + (n.passing ? '<span><b>' + n.passing + '</b> files lived within this day only (×)</span>' : '');
+    const ev = $('hevent');
+    if (st.re){ const bl = EV.by_library || {}, why = EV.dropped_by_reason || {};
+      ev.style.display = 'block';
+      ev.innerHTML = '<b>The recrystallisation</b> (' + dname(EV.date) + '): ' + esc(EV.what) + ' Of ' + EV.scanned + ' files, ' + EV.kept + ' kept and ' + EV.dropped + ' dropped ('
+        + Object.entries(why).map(([k, v]) => v + ' ' + esc(k)).join(', ') + '); kept by library: ' + Object.entries(bl).map(([k, v]) => esc(k) + ' ' + v).join(', ') + '.';
+    } else ev.style.display = 'none';
+  }
+  function drawChart(){
+    const w = chart.width, h = chart.height, tot = MU + MD + 2; cx2.clearRect(0, 0, w, h);
+    const xs = i => 3 + (w - 6) * i / Math.max(1, NF - 1);
+    cx2.globalAlpha = .55; cx2.fillStyle = C.up; cx2.beginPath(); cx2.moveTo(xs(0), h);
+    HF.forEach((f, i) => cx2.lineTo(xs(i), h - h * f.n.depth_up / tot)); cx2.lineTo(xs(NF - 1), h); cx2.closePath(); cx2.fill();
+    cx2.fillStyle = C.down; cx2.beginPath(); cx2.moveTo(xs(0), 0);
+    HF.forEach((f, i) => cx2.lineTo(xs(i), h * f.n.depth_down / tot)); cx2.lineTo(xs(NF - 1), 0); cx2.closePath(); cx2.fill();
+    cx2.globalAlpha = 1; const mb = Math.max(1, ...HF.map(f => f.n.bridges)); cx2.strokeStyle = C.named; cx2.lineWidth = 1.5; cx2.beginPath();
+    HF.forEach((f, i) => { const y = h - 2 - (h - 4) * f.n.bridges / mb; i ? cx2.lineTo(xs(i), y) : cx2.moveTo(xs(i), y); }); cx2.stroke();
+    HF.forEach((f, i) => { if (f.re){ cx2.fillStyle = C.focus; cx2.fillRect(xs(i) - 1, 0, 2, h); } });
+    cx2.strokeStyle = C.ink; cx2.lineWidth = 1; cx2.beginPath(); cx2.moveTo(xs(cur) + .5, 0); cx2.lineTo(xs(cur) + .5, h); cx2.stroke();
+  }
+  function ruler(){
+    const r = $('hruler'); let h = '', lastx = -99;
+    HF.forEach((f, i) => { const x = 100 * i / Math.max(1, NF - 1);
+      if (f.re){ h += '<i class="re" style="left:' + x + '%"></i><span class="re" style="left:' + x + '%;transform:translateX(-100%)">recrystallised</span>'; return; }
+      h += '<i style="left:' + x + '%"></i>';
+      if (x - lastx > 7 && x < 86){ h += '<span style="left:' + x + '%">' + dname(f.d) + '</span>'; lastx = x; } });
+    r.innerHTML = h;
+  }
+  function resize2(){ const r = $('hstage').getBoundingClientRect(); dpr2 = devicePixelRatio || 1; W2 = Math.max(200, r.width); H2 = Math.max(200, r.height);
+    cvh.width = W2 * dpr2; cvh.height = H2 * dpr2; if (histOn){ L = null; go(cur, false); } }
+  function nearest(mx, my){ if (!L) return -1; let b = -1, bd = 64; const st = ST[cur], showM = $('hmixed').checked;
+    for (const i of st.pres){ if (!showM && HN[i][SIDE] === 'mixed') continue; const p = pos(i); if (!p) continue; const d = (p[0] - mx) ** 2 + (p[1] - my) ** 2; if (d < bd){ bd = d; b = i; } } return b; }
+  function describe(i){ const n = HN[i], sideName = { up: 'bottom-up', down: 'top-down', bridge: 'a bridge', mixed: 'mixed', none: 'not classified' }[n[SIDE]];
+    return '<b>' + esc(n[0]) + '</b><div class="sub">' + sideName + (n[SUB] ? ' (' + esc(n[SUB]) + ')' : '') + ' · ' + esc(n[GRP]) + ' · ' + esc(n[FATE])
+      + '<br>first seen ' + dname(HF[n[BORN]].d) + (n[LAST] < NF - 1 ? ', last seen ' + dname(HF[n[LAST]].d) + (HF[n[LAST]].re ? ' (recrystallised)' : '') : ', in the public libraries')
+      + '<br>placed by: ' + esc(n[HOW]) + '</div>'; }
+  cvh.addEventListener('pointermove', e => { const r = cvh.getBoundingClientRect(), i = nearest(e.clientX - r.left, e.clientY - r.top);
+    if (i >= 0){ tip.style.display = 'block'; tip.textContent = HN[i][0]; tip.style.left = Math.min(e.clientX + 12, innerWidth - 260) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; } else tip.style.display = 'none'; hov = i; });
+  cvh.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+  cvh.addEventListener('click', e => { const r = cvh.getBoundingClientRect(); sel = nearest(e.clientX - r.left, e.clientY - r.top);
+    const hi = $('hinfo'); if (sel >= 0){ hi.innerHTML = describe(sel); hi.style.display = 'block'; } else hi.style.display = 'none'; draw2(); });
+  chart.addEventListener('click', e => { const r = chart.getBoundingClientRect(); stop(); go(Math.round((e.clientX - r.left - 3) / (r.width - 6) * (NF - 1)), true); });
+  at.addEventListener('input', () => { stop(); go(+at.value, true); });
+  let timer = null;
+  function stop(){ if (timer){ clearInterval(timer); timer = null; $('hplay').textContent = 'Play'; } }
+  function play(){ if (timer){ stop(); return; } if (cur >= NF - 1) go(0, false); $('hplay').textContent = 'Pause';
+    timer = setInterval(() => { if (cur >= NF - 1){ stop(); return; } go(cur + 1, true); }, 900); }
+  $('hplay').onclick = play; $('hprev').onclick = () => { stop(); go(cur - 1, true); }; $('hnext').onclick = () => { stop(); go(cur + 1, true); };
+  $('hmixed').onchange = draw2; $('hedges').onchange = draw2;
+  function openHist(on){ histOn = on; document.body.classList.toggle('hist', on); hb.classList.toggle('on', on); tip.style.display = 'none';
+    if (on){ openP(null); requestAnimationFrame(() => { resize2(); if (!location.hash.startsWith('#history')) history.replaceState(null, '', '#history'); }); }
+    else { stop(); if (location.hash.startsWith('#history')) history.replaceState(null, '', location.pathname + location.search); } }
+  hb.onclick = () => openHist(!histOn); $('hclose').onclick = () => openHist(false);
+  addEventListener('resize', () => { if (histOn) resize2(); });
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const typing = e.target && (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && e.target.type !== 'range' || e.target.tagName === 'SELECT');
+    if (typing) return;
+    if (e.key === 'h'){ openHist(!histOn); e.stopImmediatePropagation(); return; }
+    if (!histOn) return;
+    if (e.key === 'ArrowLeft'){ stop(); go(cur - 1, true); e.preventDefault(); }
+    else if (e.key === 'ArrowRight'){ stop(); go(cur + 1, true); e.preventDefault(); }
+    else if (e.key === ' '){ play(); e.preventDefault(); }
+    else if (e.key === 'Escape'){ openHist(false); }
+    e.stopImmediatePropagation();
+  }, true);
+  ruler(); cur = NF - 1;
+  // #history opens the history at the recrystallisation; #history@2026-11-28 at that day (the last frame of the day)
+  const hm = location.hash.match(/^#history(?:@(\d{4}-\d\d-\d\d))?$/);
+  if (hm){ if (hm[1]){ let k = -1; HF.forEach((f, i) => { if (f.d <= hm[1] && !f.re) k = i; }); if (k >= 0) cur = k; } openHist(true); }
+})();
+</script></body></html>

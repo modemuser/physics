@@ -1,0 +1,384 @@
+Run 1986. J = (lifted C4)^2, C4 = Tits lifts of s_theta s_8 s_7 (s_7 first), run 1982's convention. Exact.
+
+=== 1. J ===
+  matter (C4^4 = -1): 128 roots; equal to the 128 matter roots of the older labels (raw old_label): True ; via gN (run 1982's OLD): False
+  J automorphism: True ; order 4 ; order on roots 2 ; J^2 signs on matter {-1: 128} , on the 112 {1: 112}
+  roots fixed by C4^2: 60 (matter: 0 ); J signs on the fixed roots {1: 60} ; J signs on matter {-1: 64, 1: 64} , on the moved roots of the 112 {1: 20, -1: 32}
+  eigenspaces of J: matter {'-I': 64, 'I': 64} ; the 112 {'-1': 26, '1': 86}
+  on the Cartan part (8): C4^2 eigenvalues {'1': 6, '-1': 2} ; C4: {'-1': 1, '-I': 1, 'I': 1, '1': 5}
+  OLDER labels (raw): J moves (kind, generation) -> (kind, generation): kinds kept: True ; generation map on matter: {(4, 2): 16, (-3, -1): 16, (-2, -4): 16, (-1, -3): 16, (1, 3): 16, (2, 4): 16, (3, 1): 16, (-4, -2): 16}
+     C4 generation map: {(4, 3): 16, (-3, -2): 16, (-2, -1): 16, (-1, -4): 16, (1, 4): 16, (2, 1): 16, (3, 2): 16, (-4, -3): 16}
+     by kind (older labels; ~ = the conjugate kind, generation < 0): eigenspaces of J:
+       -d^c~      12 roots, closed True: J {'-I': 6, 'I': 6}
+       -d~        12 roots, closed True: J {'-I': 6, 'I': 6}
+       -e^c~      4 roots, closed True: J {'-I': 2, 'I': 2}
+       -e~        4 roots, closed True: J {'-I': 2, 'I': 2}
+       -nu^c~     4 roots, closed True: J {'-I': 2, 'I': 2}
+       -nu~       4 roots, closed True: J {'-I': 2, 'I': 2}
+       -u^c~      12 roots, closed True: J {'-I': 6, 'I': 6}
+       -u~        12 roots, closed True: J {'-I': 6, 'I': 6}
+       d          12 roots, closed True: J {'-I': 6, 'I': 6}
+       d^c        12 roots, closed True: J {'-I': 6, 'I': 6}
+       e          4 roots, closed True: J {'-I': 2, 'I': 2}
+       e^c        4 roots, closed True: J {'-I': 2, 'I': 2}
+       nu         4 roots, closed True: J {'-I': 2, 'I': 2}
+       nu^c       4 roots, closed True: J {'-I': 2, 'I': 2}
+       u          12 roots, closed True: J {'-I': 6, 'I': 6}
+       u^c        12 roots, closed True: J {'-I': 6, 'I': 6}
+       Higgs_10_6             24 roots, closed True: J {'-1': 8, '1': 16}
+       W_boson                2 roots, closed True: J {'1': 2}
+       gluon                  6 roots, closed True: J {'1': 6}
+       leptoquark_3_2         12 roots, closed True: J {'1': 12}
+       other_triplet_or_10_6  56 roots, closed True: J {'-1': 12, '1': 44}
+       room_carrier           12 roots, closed True: J {'-1': 6, '1': 6}
+  TICK labels: J moves kind -> kind (counts over all 240):
+       L              -> L              6
+       L              -> Q              2
+       L              -> Qbar           8
+       L              -> X              4
+       Lbar           -> Lbar           6
+       Lbar           -> Q              8
+       Lbar           -> Qbar           2
+       Lbar           -> X              4
+       Q              -> L              2
+       Q              -> Lbar           8
+       Q              -> Q              12
+       Q              -> Qbar           8
+       Qbar           -> L              8
+       Qbar           -> Lbar           2
+       Qbar           -> Q              8
+       Qbar           -> Qbar           12
+       W              -> W              2
+       X              -> L              4
+       X              -> Lbar           4
+       X              -> X              4
+       d^c            -> d^c            11
+       d^c            -> dbar           4
+       d^c            -> e^c            1
+       d^c            -> gluon          2
+       d^c            -> nu^c/singlet   6
+       d^c            -> ubar(u)        6
+       dbar           -> d^c            4
+       dbar           -> dbar           11
+       dbar           -> ebar           1
+       dbar           -> gluon          2
+       dbar           -> nu^c/singlet   6
+       dbar           -> u^c            6
+       e^c            -> d^c            1
+       e^c            -> e^c            2
+       e^c            -> ubar(u)        2
+       ebar           -> dbar           1
+       ebar           -> ebar           2
+       ebar           -> u^c            2
+       gluon          -> d^c            2
+       gluon          -> dbar           2
+       gluon          -> nu^c/singlet   2
+       nu^c/singlet   -> d^c            6
+       nu^c/singlet   -> dbar           6
+       nu^c/singlet   -> gluon          2
+       nu^c/singlet   -> nu^c/singlet   2
+       nu^c/singlet   -> u^c            2
+       nu^c/singlet   -> ubar(u)        2
+       u^c            -> dbar           6
+       u^c            -> ebar           2
+       u^c            -> nu^c/singlet   2
+       u^c            -> u^c            5
+       ubar(u)        -> d^c            6
+       ubar(u)        -> e^c            2
+       ubar(u)        -> nu^c/singlet   2
+       ubar(u)        -> ubar(u)        5
+     matter roots by tick kind: {'ubar(u)': 8, 'X': 8, 'Qbar': 16, 'Q': 16, 'd^c': 14, 'dbar': 14, 'Lbar': 12, 'e^c': 2, 'nu^c/singlet': 12, 'L': 12, 'gluon': 4, 'u^c': 8, 'ebar': 2} ; the 112: {'Q': 14, 'd^c': 16, 'Lbar': 8, 'gluon': 2, 'ubar(u)': 7, 'X': 4, 'e^c': 3, 'dbar': 16, 'Qbar': 14, 'nu^c/singlet': 8, 'W': 2, 'u^c': 7, 'L': 8, 'ebar': 3}
+     J-closed unions of tick kinds:
+       ['L', 'Lbar', 'Q', 'Qbar', 'X']: 112 roots (64 matter); J {'-1': 8, '-I': 32, '1': 40, 'I': 32}
+       ['W']: 2 roots (0 matter); J {'1': 2}
+       ['d^c', 'dbar', 'e^c', 'ebar', 'gluon', 'nu^c/singlet', 'u^c', 'ubar(u)']: 126 roots (64 matter); J {'-1': 18, '-I': 32, '1': 44, 'I': 32}
+  commutation (as lifts / on roots) of J with:
+     lifted tick                        False / False;  g J g^-1 = a different element
+     W^6                                False / False;  g J g^-1 = a different element
+     W^15 (half day, lifted tick^15)    False / True;  g J g^-1 = J^-1
+     h2 (Tits lift of the half day)     True / True;  g J g^-1 = J
+     n14                                False / False;  g J g^-1 = a different element
+     n23                                True / True;  g J g^-1 = J
+     R = n14 n23                        False / False;  g J g^-1 = a different element
+     turn of three                      False / False;  g J g^-1 = a different element
+     C4                                 True / True;  g J g^-1 = J
+  sign elements (256): commute with J: 64; carry J to J^-1 (= -J on matter, J on the 112): 64; (t J t^-1)/J on matter, counts of sign patterns: {((1, 128),): 64, ((-1.0, 128),): 64, ((-1.0, 64), (1.0, 64)): 128}
+     (12)^2: t J t^-1 = other: ratio on matter {1: 64, -1: 64}
+     (13)^2: t J t^-1 = other: ratio on matter {1: 64, -1: 64}
+     (14)^2: t J t^-1 = J^-1
+     (1X)^2: t J t^-1 = other: ratio on matter {-1: 64, 1: 64}
+     (23)^2: t J t^-1 = J
+     (24)^2: t J t^-1 = other: ratio on matter {-1: 64, 1: 64}
+     (2X)^2: t J t^-1 = J^-1
+     (34)^2: t J t^-1 = other: ratio on matter {-1: 64, 1: 64}
+     (3X)^2: t J t^-1 = J^-1
+     (4X)^2: t J t^-1 = other: ratio on matter {1: 64, -1: 64}
+  the 2^3 choices of lifting the three reflections (each Tits lift or its inverse):
+     signs (theta, 8, 7) = (1, 1, 1): order of C4' 8; J' = J: True; J' = J^-1: False; J'/J signs on matter {1: 128}, on the 112 {1: 112}; J'^2 on matter {-1: 128}; conjugate to J by a sign element: True; conjugate to J^-1: True
+     signs (theta, 8, 7) = (1, 1, -1): order of C4' 8; J' = J: False; J' = J^-1: False; J'/J signs on matter {1: 64, -1: 64}, on the 112 {-1: 48, 1: 64}; J'^2 on matter {-1: 128}; conjugate to J by a sign element: True; conjugate to J^-1: True
+     signs (theta, 8, 7) = (1, -1, 1): order of C4' 8; J' = J: False; J' = J^-1: True; J'/J signs on matter {-1: 128}, on the 112 {1: 112}; J'^2 on matter {-1: 128}; conjugate to J by a sign element: True; conjugate to J^-1: True
+     signs (theta, 8, 7) = (1, -1, -1): order of C4' 8; J' = J: False; J' = J^-1: False; J'/J signs on matter {-1: 64, 1: 64}, on the 112 {-1: 48, 1: 64}; J'^2 on matter {-1: 128}; conjugate to J by a sign element: True; conjugate to J^-1: True
+     signs (theta, 8, 7) = (-1, 1, 1): order of C4' 8; J' = J: False; J' = J^-1: False; J'/J signs on matter {-1: 64, 1: 64}, on the 112 {-1: 48, 1: 64}; J'^2 on matter {-1: 128}; conjugate to J by a sign element: True; conjugate to J^-1: True
+     signs (theta, 8, 7) = (-1, 1, -1): order of C4' 8; J' = J: False; J' = J^-1: True; J'/J signs on matter {-1: 128}, on the 112 {1: 112}; J'^2 on matter {-1: 128}; conjugate to J by a sign element: True; conjugate to J^-1: True
+     signs (theta, 8, 7) = (-1, -1, 1): order of C4' 8; J' = J: False; J' = J^-1: False; J'/J signs on matter {1: 64, -1: 64}, on the 112 {-1: 48, 1: 64}; J'^2 on matter {-1: 128}; conjugate to J by a sign element: True; conjugate to J^-1: True
+     signs (theta, 8, 7) = (-1, -1, -1): order of C4' 8; J' = J: True; J' = J^-1: False; J'/J signs on matter {1: 128}, on the 112 {1: 112}; J'^2 on matter {-1: 128}; conjugate to J by a sign element: True; conjugate to J^-1: True
+  distinct J' among the eight: 4
+     other word s_7 s_8 s_theta (theta first): its square moves roots as C4^2: True; equals J: False; J^-1: True; squares to -1 on matter: {-1: 128}
+     other word s_8 s_theta s_7: its square moves roots as C4^2: False; equals J: False; J^-1: False; squares to -1 on matter: {-1: 128}
+     other word s_theta s_7 s_8: its square moves roots as C4^2: False; equals J: False; J^-1: False; squares to -1 on matter: {-1: 128}
+  [1 s]
+
+=== 2a. J on the states of the tables (tick labels, one colour) ===
+  QU: in matter [True, False, False, True, False]
+      Q1 -> +QbX[1/3]; Q2 -> +Q2[2/3]; Q3 -> +Q3[2/3]; Q4 -> +QbX[1/3]; QX -> +L023[0]
+  UC: in matter [True, False, False, True, False]
+      uc1 -> +db23[-1/3]; uc2 -> +N3>X[0]; uc3 -> -N2>X[0]; uc4 -> +db23[-1/3]; ucX -> +ucX[-2/3]
+  QD: in matter [True, False, False, True, False]
+      Q1 -> -QbX[-2/3]; Q2 -> +Q2[-1/3]; Q3 -> +Q3[-1/3]; Q4 -> +QbX[-2/3]; QX -> -L-23[-1]
+  DC: in matter [True, True, False, True, False, True, False, True, False, True]
+      dc12 -> +ub3[2/3]; dc13 -> -ub2[2/3]; dc14 -> +dc14[1/3]; dc1X -> -gluon[0]; dc23 -> -eX[1]; dc24 -> +ub3[2/3]; dc2X -> +dc2X[1/3]; dc34 -> +ub2[2/3]; dc3X -> +dc3X[1/3]; dc4X -> -gluon[0]
+  EC: in matter [True, False, False, True, False]
+      e1 -> -ubX[2/3]; e2 -> +e2[1]; e3 -> +e3[1]; e4 -> +ubX[2/3]; eX -> -dc23[1/3]
+  LM: in matter [True, True, False, True, False, True, False, True, False, True]
+      L-12 -> +Qb3[-2/3]; L-13 -> -Qb2[-2/3]; L-14 -> +L-14[-1]; L-1X -> -X[-4/3]; L-23 -> -QX[-1/3]; L-24 -> +Qb3[-2/3]; L-2X -> +L-2X[-1]; L-34 -> +Qb2[-2/3]; L-3X -> +L-3X[-1]; L-4X -> -X[-4/3]
+  joining roots L0[p] (neutral doublet roots):
+      L0[12] in matter True: -> +Qb3[1/3] ;  under C4: -> db3X
+      L0[13] in matter True: -> -Qb2[1/3] ;  under C4: -> db2X
+      L0[14] in matter False: -> +L014[0] (fixed);  under C4: -> L014
+      L0[1X] in matter True: -> +X[-1/3] ;  under C4: -> uc1
+      L0[23] in matter False: -> +QX[2/3] ;  under C4: -> Q4
+      L0[24] in matter True: -> -Qb3[1/3] ;  under C4: -> N3>4
+      L0[2X] in matter False: -> +L02X[0] (fixed);  under C4: -> Qb3
+      L0[34] in matter True: -> -Qb2[1/3] ;  under C4: -> N2>4
+      L0[3X] in matter False: -> +L03X[0] (fixed);  under C4: -> Qb2
+      L0[4X] in matter True: -> -X[-1/3] ;  under C4: -> db23
+  movers of the mirrors: b14 ->  gluon -1 ; b23 -> N2>3 1 ; in matter: False False
+
+=== 2b. Extra, thought of after the predictions were closed: Jt = (C4t)^2, C4t the lifted turn of four of the tick's frame (reflections in gN^-1 theta, gN^-1 alpha_8, gN^-1 alpha_7, as run 1966's turn of three) ===
+  C4t order 8 ; Jt^2 = -1 on 128 roots; these are the roots with a generation in OLD = old_label(gN .): True ; tick kinds of them: {'Q': 24, 'd^c': 12, 'ubar(u)': 12, 'Qbar': 24, 'e^c': 4, 'Lbar': 8, 'L': 8, 'nu^c/singlet': 8, 'u^c': 12, 'dbar': 12, 'ebar': 4}
+  Jt keeps the tick kind: True ; kind moves: {}
+  QU: Jt^2 = -1 on [True, True, True, True, False]: Q1 -> +Q3[2/3]; Q2 -> -Q4[2/3]; Q3 -> -Q1[2/3]; Q4 -> +Q2[2/3]; QX -> +QX[2/3]
+  UC: Jt^2 = -1 on [True, True, True, True, False]: uc1 -> +uc3[-2/3]; uc2 -> -uc4[-2/3]; uc3 -> -uc1[-2/3]; uc4 -> +uc2[-2/3]; ucX -> +ucX[-2/3]
+  QD: Jt^2 = -1 on [True, True, True, True, False]: Q1 -> -Q3[-1/3]; Q2 -> +Q4[-1/3]; Q3 -> +Q1[-1/3]; Q4 -> -Q2[-1/3]; QX -> +QX[-1/3]
+  DC: Jt^2 = -1 on [False, False, False, True, False, False, True, False, True, True]: dc12 -> -dc34[1/3]; dc13 -> +dc13[1/3]; dc14 -> +dc23[1/3]; dc1X -> +dc3X[1/3]; dc23 -> +dc14[1/3]; dc24 -> +dc24[1/3]; dc2X -> -dc4X[1/3]; dc34 -> -dc12[1/3]; dc3X -> -dc1X[1/3]; dc4X -> +dc2X[1/3]
+  EC: Jt^2 = -1 on [True, True, True, True, False]: e1 -> +e3[1]; e2 -> +e4[1]; e3 -> -e1[1]; e4 -> -e2[1]; eX -> +eX[1]
+  LM: Jt^2 = -1 on [False, False, False, True, False, False, True, False, True, True]: L-12 -> +L-34[-1]; L-13 -> +L-13[-1]; L-14 -> -L-23[-1]; L-1X -> -L-3X[-1]; L-23 -> -L-14[-1]; L-24 -> +L-24[-1]; L-2X -> -L-4X[-1]; L-34 -> +L-12[-1]; L-3X -> +L-1X[-1]; L-4X -> +L-2X[-1]
+  Jt on the joining roots: L0[12] -> +L034; L0[13] -> +L013; L0[14] -> -L023; L0[1X] -> +L03X; L0[23] -> -L014; L0[24] -> +L024; L0[2X] -> +L04X; L0[34] -> +L012; L0[3X] -> -L01X; L0[4X] -> -L02X
+     Jt with n14           : commute False; g Jt g^-1 = other
+     Jt with n23           : commute False; g Jt g^-1 = other
+     Jt with J             : commute False; g Jt g^-1 = other
+     Jt with C4            : commute False; g Jt g^-1 = other
+     Jt with lifted tick   : commute False; g Jt g^-1 = other
+     Jt with W^15          : commute True; g Jt g^-1 = Jt
+     Jt with h2            : commute True; g Jt g^-1 = Jt
+     Jt with turn of three : commute False; g Jt g^-1 = other
+  [1 s]
+
+=== 2c. The mirrors against the half turn of the tick's frame: three lifted pairings of the places 1..4 ===
+  n14         : places {'1': '4', '2': '2', '3': '3', '4': '1', 'X': 'X'}; order 4; square on the table states (by list): QU:[-1, 1, 1, -1, 1], UC:[-1, 1, 1, -1, 1], EC:[-1, 1, 1, -1, 1]
+  n23         : places {'1': '1', '2': '3', '3': '2', '4': '4', 'X': 'X'}; order 4; square on the table states (by list): QU:[1, -1, -1, 1, 1], UC:[1, -1, -1, 1, 1], EC:[1, -1, -1, 1, 1]
+  R = n14 n23 : places {'1': '4', '2': '3', '3': '2', '4': '1', 'X': 'X'}; order 4; square on the table states (by list): QU:[-1, -1, -1, -1, 1], UC:[-1, -1, -1, -1, 1], EC:[-1, -1, -1, -1, 1]
+  Jt          : places {'1': '3', '2': '4', '3': '1', '4': '2', 'X': 'X'}; order 4; square on the table states (by list): QU:[-1, -1, -1, -1, 1], UC:[-1, -1, -1, -1, 1], EC:[-1, -1, -1, -1, 1]
+  K3 = Jt R   : places {'1': '2', '2': '1', '3': '4', '4': '3', 'X': 'X'}; order 4; square on the table states (by list): QU:[-1, -1, -1, -1, 1], UC:[-1, -1, -1, -1, 1], EC:[-1, -1, -1, -1, 1]
+  R Jt        : places {'1': '2', '2': '1', '3': '4', '4': '3', 'X': 'X'}; order 4; square on the table states (by list): QU:[-1, -1, -1, -1, 1], UC:[-1, -1, -1, -1, 1], EC:[-1, -1, -1, -1, 1]
+  raw J       : places {'1': 'ubar(u)', '2': '2', '3': '3', '4': 'ubar(u)', 'X': 'd^c'}; order 4; square on the table states (by list): QU:[-1, 1, 1, -1, 1], UC:[-1, 1, 1, -1, 1], EC:[-1, 1, 1, -1, 1]
+  R on the split states equals n14 on places 1,4 and n23 on places 2,3: True
+  as lifts on all 240:  Jt n14 Jt^-1 against n23: the inverse ;  Jt n23 Jt^-1 against n14: the inverse ;  Jt R Jt^-1 against R: the inverse ;  R Jt R^-1 against Jt: the inverse
+     on QU: Jt n14 Jt^-1 vs n23: the inverse; Jt n23 Jt^-1 vs n14: the inverse; Jt R Jt^-1 vs R: the inverse; R Jt R^-1 vs Jt: the inverse; K3^2 signs {-1: 4, 1: 1}
+     on UC: Jt n14 Jt^-1 vs n23: the inverse; Jt n23 Jt^-1 vs n14: the inverse; Jt R Jt^-1 vs R: the inverse; R Jt R^-1 vs Jt: the inverse; K3^2 signs {-1: 4, 1: 1}
+     on QD: Jt n14 Jt^-1 vs n23: the inverse; Jt n23 Jt^-1 vs n14: the inverse; Jt R Jt^-1 vs R: the inverse; R Jt R^-1 vs Jt: the inverse; K3^2 signs {-1: 4, 1: 1}
+     on DC: Jt n14 Jt^-1 vs n23: the inverse; Jt n23 Jt^-1 vs n14: the inverse; Jt R Jt^-1 vs R: the inverse; R Jt R^-1 vs Jt: the inverse; K3^2 signs {1: 6, -1: 4}
+     on EC: Jt n14 Jt^-1 vs n23: the inverse; Jt n23 Jt^-1 vs n14: the inverse; Jt R Jt^-1 vs R: the inverse; R Jt R^-1 vs Jt: the inverse; K3^2 signs {-1: 4, 1: 1}
+     on LM: Jt n14 Jt^-1 vs n23: the inverse; Jt n23 Jt^-1 vs n14: the inverse; Jt R Jt^-1 vs R: the inverse; R Jt R^-1 vs Jt: the inverse; K3^2 signs {1: 6, -1: 4}
+  group generated by R and Jt on the 240 root vectors: order 8 ; on the roots only: 4
+     restricted to the four states Q1..Q4 (one colour, charge 2/3): 8 signed permutations; element orders there: {1: 1, 4: 6, 2: 1}
+     R Jt = -Jt R on Q1..Q4: True ; on u^c 1..4: True ; on e^c 1..4: True
+     on matter of the tick frame (128): R^2 {-1: 128}, Jt^2 {-1: 128}, K3^2 {-1: 128}, (R Jt)/(Jt R) {-1: 128}
+     on the other 112: R^2 {1: 112}, Jt^2 {1: 112}, K3^2 {1: 112}, (R Jt)/(Jt R) {1: 112}
+  sectors on QU: (n14, n23) labels and R labels of the same vectors:
+     QU: ((n14, n23) sector, R eigenvalue): count  {(('i', '1'), 'i'): 1, (('-i', '1'), '-i'): 1, (('1', 'i'), 'i'): 1, (('1', '-i'), '-i'): 1, (('1', '1'), '1'): 1}
+          Jt sectors: {'i': 2, '-i': 2, '1': 1}; e.g. [('i', 'Q1+Q3'), ('-i', 'Q1+Q3'), ('i', 'Q2+Q4'), ('-i', 'Q2+Q4'), ('1', 'QX')]
+     UC: ((n14, n23) sector, R eigenvalue): count  {(('i', '1'), 'i'): 1, (('-i', '1'), '-i'): 1, (('1', 'i'), 'i'): 1, (('1', '-i'), '-i'): 1, (('1', '1'), '1'): 1}
+          Jt sectors: {'i': 2, '-i': 2, '1': 1}; e.g. [('i', 'uc1+uc3'), ('-i', 'uc1+uc3'), ('i', 'uc2+uc4'), ('-i', 'uc2+uc4'), ('1', 'ucX')]
+     QD: ((n14, n23) sector, R eigenvalue): count  {(('i', '1'), 'i'): 1, (('-i', '1'), '-i'): 1, (('1', 'i'), 'i'): 1, (('1', '-i'), '-i'): 1, (('1', '1'), '1'): 1}
+          Jt sectors: {'i': 2, '-i': 2, '1': 1}; e.g. [('i', 'Q1+Q3'), ('-i', 'Q1+Q3'), ('i', 'Q2+Q4'), ('-i', 'Q2+Q4'), ('1', 'QX')]
+     DC: ((n14, n23) sector, R eigenvalue): count  {(('i', 'i'), '-1'): 1, (('i', '-i'), '1'): 1, (('-i', 'i'), '1'): 1, (('-i', '-i'), '-1'): 1, (('1', '1'), '1'): 2, (('i', '1'), 'i'): 1, (('-i', '1'), '-i'): 1, (('1', 'i'), 'i'): 1, (('1', '-i'), '-i'): 1}
+          Jt sectors: {'1': 4, '-1': 2, 'i': 2, '-i': 2}; e.g. [('1', 'dc12+dc34'), ('-1', 'dc12+dc34'), ('1', 'dc13'), ('1', 'dc14+dc23'), ('-1', 'dc14+dc23')]
+     EC: ((n14, n23) sector, R eigenvalue): count  {(('i', '1'), 'i'): 1, (('-i', '1'), '-i'): 1, (('1', 'i'), 'i'): 1, (('1', '-i'), '-i'): 1, (('1', '1'), '1'): 1}
+          Jt sectors: {'i': 2, '-i': 2, '1': 1}; e.g. [('i', 'e1+e3'), ('-i', 'e1+e3'), ('i', 'e2+e4'), ('-i', 'e2+e4'), ('1', 'eX')]
+     LM: ((n14, n23) sector, R eigenvalue): count  {(('i', 'i'), '-1'): 1, (('i', '-i'), '1'): 1, (('-i', 'i'), '1'): 1, (('-i', '-i'), '-1'): 1, (('1', '1'), '1'): 2, (('i', '1'), 'i'): 1, (('-i', '1'), '-i'): 1, (('1', 'i'), 'i'): 1, (('1', '-i'), '-i'): 1}
+          Jt sectors: {'1': 4, '-1': 2, 'i': 2, '-i': 2}; e.g. [('1', 'L-12+L-34'), ('-1', 'L-12+L-34'), ('1', 'L-13'), ('1', 'L-14+L-23'), ('-1', 'L-14+L-23')]
+  [1 s]
+
+=== 2d. The tables keeping one sector of one complex structure (kept: eigenvalue s or 1 for the left states, -s or 1 for the right ones; tick labels, one colour) ===
+  F1: a on {1,4}, b on {2,3} (run 1979's); v on 1X:
+     nothing kept: up rank 4, mass^2 x*(-b**2 + x)**2*(-a**2 - v**2 + x)**2
+     keep R opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (3, 3, 3); up mass^2 (-b**2 + x)*(-4*a**2*x + v**4 - 4*v**2*x + 4*x**2)/4; down (-b**2 + x)*(-2*a**2 - v**2 + 2*x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/4; lepton = down: True
+     keep R equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+     keep Jt opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3); up mass^2 x*(-a**2 + 2*a*b - b**2 - 2*v**2 + 4*x)**2/16; down (-a**2 + 2*a*b - b**2 + 4*x)*(-a**2 + 2*a*b - b**2 - 2*v**2 + 4*x)*(-a**2 + 2*a*b - b**2 - v**2 + 2*x)/32; lepton = down: True
+     keep Jt equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+     keep K3 opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3); up mass^2 x*(-a**2 + 2*a*b - b**2 - 2*v**2 + 4*x)**2/16; down (-a**2 + 2*a*b - b**2 + 4*x)*(-a**2 + 2*a*b - b**2 - 2*v**2 + 4*x)*(-a**2 + 2*a*b - b**2 - v**2 + 2*x)/32; lepton = down: True
+     keep K3 equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+  [3 s]
+  F1: a on {1,4}, b on {2,3} (run 1979's); v on 2X:
+     nothing kept: up rank 4, mass^2 x*(-a**2 + x)**2*(-b**2 - v**2 + x)**2
+     keep R opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (3, 3, 3); up mass^2 (-a**2 + x)*(-4*b**2*x + v**4 - 4*v**2*x + 4*x**2)/4; down (-a**2 + x)*(-2*b**2 - v**2 + 2*x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/4; lepton = down: True
+     keep R equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+     keep Jt opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3); up mass^2 x*(-a**2 + 2*a*b - b**2 - 2*v**2 + 4*x)**2/16; down (-a**2 + 2*a*b - b**2 + 4*x)*(-a**2 + 2*a*b - b**2 - 2*v**2 + 4*x)*(-a**2 + 2*a*b - b**2 - v**2 + 2*x)/32; lepton = down: True
+     keep Jt equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+     keep K3 opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3); up mass^2 x*(-a**2 + 2*a*b - b**2 - 2*v**2 + 4*x)**2/16; down (-a**2 + 2*a*b - b**2 + 4*x)*(-a**2 + 2*a*b - b**2 - 2*v**2 + 4*x)*(-a**2 + 2*a*b - b**2 - v**2 + 2*x)/32; lepton = down: True
+     keep K3 equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+  [5 s]
+  F2: a on {1,3}, b on {2,4} (the pairs Jt fixes); v on 1X:
+     nothing kept: up rank 4, mass^2 x*(-b**2 + x)**2*(-a**2 - v**2 + x)**2
+     keep R opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3); up mass^2 x*(-a**2 + 2*a*b - b**2 - 2*v**2 + 4*x)**2/16; down (-a**2 + 2*a*b - b**2 + 4*x)*(-a**2 + 2*a*b - b**2 - 2*v**2 + 4*x)*(-a**2 + 2*a*b - b**2 - v**2 + 2*x)/32; lepton = down: True
+     keep R equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+     keep Jt opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (3, 3, 3); up mass^2 (-b**2 + x)*(-4*a**2*x + v**4 - 4*v**2*x + 4*x**2)/4; down (-b**2 + x)*(-2*a**2 - v**2 + 2*x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/4; lepton = down: True
+     keep Jt equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+     keep K3 opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3); up mass^2 x*(-a**2 + 2*a*b - b**2 - 2*v**2 + 4*x)**2/16; down (-a**2 + 2*a*b - b**2 + 4*x)*(-a**2 + 2*a*b - b**2 - 2*v**2 + 4*x)*(-a**2 + 2*a*b - b**2 - v**2 + 2*x)/32; lepton = down: True
+     keep K3 equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+  [7 s]
+  F2: a on {1,3}, b on {2,4} (the pairs Jt fixes); v on 2X:
+     nothing kept: up rank 4, mass^2 x*(-a**2 + x)**2*(-b**2 - v**2 + x)**2
+     keep R opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3); up mass^2 x*(-a**2 + 2*a*b - b**2 - 2*v**2 + 4*x)**2/16; down (-a**2 + 2*a*b - b**2 + 4*x)*(-a**2 + 2*a*b - b**2 - 2*v**2 + 4*x)*(-a**2 + 2*a*b - b**2 - v**2 + 2*x)/32; lepton = down: True
+     keep R equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+     keep Jt opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (3, 3, 3); up mass^2 (-a**2 + x)*(-4*b**2*x + v**4 - 4*v**2*x + 4*x**2)/4; down (-a**2 + x)*(-2*b**2 - v**2 + 2*x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/4; lepton = down: True
+     keep Jt equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+     keep K3 opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3); up mass^2 x*(-a**2 + 2*a*b - b**2 - 2*v**2 + 4*x)**2/16; down (-a**2 + 2*a*b - b**2 + 4*x)*(-a**2 + 2*a*b - b**2 - 2*v**2 + 4*x)*(-a**2 + 2*a*b - b**2 - v**2 + 2*x)/32; lepton = down: True
+     keep K3 equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+  [9 s]
+  F3: a on {1,2}, b on {3,4}; v on 1X:
+     nothing kept: up rank 4, mass^2 x*(-b**2 + x)**2*(-a**2 - v**2 + x)**2
+     keep R opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3); up mass^2 x*(-a**2 - 2*a*b - b**2 - 2*v**2 + 4*x)**2/16; down (-a**2 - 2*a*b - b**2 + 4*x)*(-a**2 - 2*a*b - b**2 - 2*v**2 + 4*x)*(-a**2 - 2*a*b - b**2 - v**2 + 2*x)/32; lepton = down: True
+     keep R equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+     keep Jt opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3); up mass^2 x*(-a**2 - 2*a*b - b**2 - 2*v**2 + 4*x)**2/16; down (-a**2 - 2*a*b - b**2 + 4*x)*(-a**2 - 2*a*b - b**2 - 2*v**2 + 4*x)*(-a**2 - 2*a*b - b**2 - v**2 + 2*x)/32; lepton = down: True
+     keep Jt equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+     keep K3 opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (3, 3, 3); up mass^2 (-b**2 + x)*(-4*a**2*x + v**4 - 4*v**2*x + 4*x**2)/4; down (-b**2 + x)*(-2*a**2 - v**2 + 2*x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/4; lepton = down: True
+     keep K3 equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+  [11 s]
+  F3: a on {1,2}, b on {3,4}; v on 2X:
+     nothing kept: up rank 4, mass^2 x*(-b**2 + x)**2*(-a**2 - v**2 + x)**2
+     keep R opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3); up mass^2 x*(-a**2 - 2*a*b - b**2 - 2*v**2 + 4*x)**2/16; down (-a**2 - 2*a*b - b**2 + 4*x)*(-a**2 - 2*a*b - b**2 - 2*v**2 + 4*x)*(-a**2 - 2*a*b - b**2 - v**2 + 2*x)/32; lepton = down: True
+     keep R equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+     keep Jt opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3); up mass^2 x*(-a**2 - 2*a*b - b**2 - 2*v**2 + 4*x)**2/16; down (-a**2 - 2*a*b - b**2 + 4*x)*(-a**2 - 2*a*b - b**2 - 2*v**2 + 4*x)*(-a**2 - 2*a*b - b**2 - v**2 + 2*x)/32; lepton = down: True
+     keep Jt equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+     keep K3 opposite: shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (3, 3, 3); up mass^2 (-b**2 + x)*(-4*a**2*x + v**4 - 4*v**2*x + 4*x**2)/4; down (-b**2 + x)*(-2*a**2 - v**2 + 2*x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/4; lepton = down: True
+     keep K3 equal   : shapes (3, 3), (3, 6), (3, 6); ranks (up, down, lepton) (2, 3, 3)
+  [13 s]
+  on file (run 1979/1982: mirrors, Q (i,i), u^c (-i,-i), F1, v on 1X): up (-b**2 + x)*(-4*a**2*x + v**4 - 4*v**2*x + 4*x**2)/4; down (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+
+=== 3. The selection rule ===
+  J, Jt, R, K3 are automorphisms of the bracket on all 240 x 56 pairs (so the trilinear form K([x, y], z) is invariant on ALL triples): True True True True
+  Jt: joining roots fixed (pair, sign): [('13', 1), ('24', 1)]; moved: [('12', '+34'), ('14', '-23'), ('1X', '+3X'), ('23', '-14'), ('2X', '+4X'), ('34', '+12'), ('3X', '-1X'), ('4X', '-2X')]
+      field {'12': '1', '34': '1'} (eigenvalue eta = 1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 4}
+      field {'12': '1', '34': '-1'} (eigenvalue eta = -1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 4}
+      field {'13': '1'} (eigenvalue eta = 1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+      field {'14': '1', '23': '-1'} (eigenvalue eta = 1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 4}
+      field {'14': '1', '23': '1'} (eigenvalue eta = -1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 4}
+      field {'1X': '1', '3X': '-I'} (eigenvalue eta = I): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+      field {'1X': '1', '3X': 'I'} (eigenvalue eta = -I): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+      field {'24': '1'} (eigenvalue eta = 1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+      field {'2X': '1', '4X': '-I'} (eigenvalue eta = I): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+      field {'2X': '1', '4X': 'I'} (eigenvalue eta = -I): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+  R: joining roots fixed (pair, sign): [('14', 1), ('23', 1)]; moved: [('12', '+34'), ('13', '-24'), ('1X', '-4X'), ('24', '-13'), ('2X', '+3X'), ('34', '+12'), ('3X', '-2X'), ('4X', '+1X')]
+      field {'12': '1', '34': '1'} (eigenvalue eta = 1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 4}
+      field {'12': '1', '34': '-1'} (eigenvalue eta = -1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 4}
+      field {'13': '1', '24': '-1'} (eigenvalue eta = 1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 4}
+      field {'13': '1', '24': '1'} (eigenvalue eta = -1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 4}
+      field {'14': '1'} (eigenvalue eta = 1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+      field {'1X': '1', '4X': 'I'} (eigenvalue eta = I): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+      field {'1X': '1', '4X': '-I'} (eigenvalue eta = -I): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+      field {'23': '1'} (eigenvalue eta = 1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+      field {'2X': '1', '3X': '-I'} (eigenvalue eta = I): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+      field {'2X': '1', '3X': 'I'} (eigenvalue eta = -I): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+  K3: joining roots fixed (pair, sign): [('12', 1), ('34', 1)]; moved: [('13', '-24'), ('14', '-23'), ('1X', '+2X'), ('23', '-14'), ('24', '-13'), ('2X', '-1X'), ('3X', '-4X'), ('4X', '+3X')]
+      field {'12': '1'} (eigenvalue eta = 1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+      field {'13': '1', '24': '-1'} (eigenvalue eta = 1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 4}
+      field {'13': '1', '24': '1'} (eigenvalue eta = -1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 4}
+      field {'14': '1', '23': '-1'} (eigenvalue eta = 1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 4}
+      field {'14': '1', '23': '1'} (eigenvalue eta = -1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 4}
+      field {'1X': '1', '2X': '-I'} (eigenvalue eta = I): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+      field {'1X': '1', '2X': 'I'} (eigenvalue eta = -I): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+      field {'34': '1'} (eigenvalue eta = 1): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+      field {'3X': '1', '4X': 'I'} (eigenvalue eta = I): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+      field {'3X': '1', '4X': '-I'} (eigenvalue eta = -I): products lambda mu eta over the coupled (Q, u^c) sector pairs: {'1': 2}
+  raw J, older labels: ordered triples a + b + h = 0 with a, b among the 128: {('h in the 112', 'moved'): 1664, ('h in the 112', 'fixed, sign +1'): 1920}
+  [14 s]
+
+=== 4. The hand ===
+  (C4^-1)^2 = J^-1: True ; J^-1 = -J on matter: True , = J on the 112: True ; same for Jt: True True True
+  frames with the turn reversed: f'(a) = (f0, f3, f2, f1) for all 240 roots: True
+     turn of four C4: f -> (f1, f2, f3, f0): on (X, Y, Z) = (f0+f1-f2-f3, f0-f1+f2-f3, f0-f1-f2+f3): [[0, 0, -1], [0, -1, 0], [1, 0, 0]], determinant -1, own time kept True
+     half turn C4^2: (f2, f3, f0, f1): on (X, Y, Z) = (f0+f1-f2-f3, f0-f1+f2-f3, f0-f1-f2+f3): [[-1, 0, 0], [0, 1, 0], [0, 0, -1]], determinant 1, own time kept True
+     reversal of the order: (f0, f3, f2, f1): on (X, Y, Z) = (f0+f1-f2-f3, f0-f1+f2-f3, f0-f1-f2+f3): [[0, 0, 1], [0, 1, 0], [1, 0, 0]], determinant -1, own time kept True
+     pairing (01)(23): (f1, f0, f3, f2): on (X, Y, Z) = (f0+f1-f2-f3, f0-f1+f2-f3, f0-f1-f2+f3): [[1, 0, 0], [0, -1, 0], [0, 0, -1]], determinant 1, own time kept True
+     pairing (03)(12): (f3, f2, f1, f0): on (X, Y, Z) = (f0+f1-f2-f3, f0-f1+f2-f3, f0-f1-f2+f3): [[-1, 0, 0], [0, -1, 0], [0, 0, 1]], determinant 1, own time kept True
+     example matter root: frame (-4, -3, -2, -1) reversed turn (-4, -1, -2, -3) ; (X,Y,Z) (-4, -2, 0) -> (0, -2, -4)
+  the opposite root as a linear map, E_a -> E_(-a): automorphism: True ; commutes with J: True , with Jt: True , with R: True , with C4: True
+     so E_a + x E_(Ja) in the sector lambda goes to E_(-a) + x E_(-Ja) in the SAME sector; complex conjugation (antilinear) takes the sector lambda to its conjugate.
+  content of J = +i, older labels, complex dimensions: kinds (generation > 0): {'d': 6, 'd^c': 6, 'e': 2, 'e^c': 2, 'nu': 2, 'nu^c': 2, 'u': 6, 'u^c': 6} sum 32
+                                                     conjugate kinds (generation < 0): {'-d^c~': 6, '-d~': 6, '-e^c~': 2, '-e~': 2, '-nu^c~': 2, '-nu~': 2, '-u^c~': 6, '-u~': 6} sum 32
+  content of Jt = +i, tick labels (the 128 roots where Jt^2 = -1), complex dimensions by kind: {'L': 4, 'Lbar': 4, 'Q': 12, 'Qbar': 12, 'd^c': 6, 'dbar': 6, 'e^c': 2, 'ebar': 2, 'nu^c/singlet': 4, 'u^c': 6, 'ubar(u)': 6} ; of Jt = -i: {'L': 4, 'Lbar': 4, 'Q': 12, 'Qbar': 12, 'd^c': 6, 'dbar': 6, 'e^c': 2, 'ebar': 2, 'nu^c/singlet': 4, 'u^c': 6, 'ubar(u)': 6}
+  which generations J = +i mixes (older labels, kind e^c):  [(4, 1, 2), (1, -1, 3), (2, -1, 4), (3, 1, 1)] ; conjugate kind: [(-3, 1, -1), (-2, -1, -4), (-1, -1, -3), (-4, 1, -2)]
+
+=== 5. Spin: eigenvalues exp(i pi k/4) of the lifted turn of four ===
+  raw C4 on the 128 matter roots: k: multiplicity {-3: 32, -1: 32, 1: 32, 3: 32} ; on the 112: {-2: 13, 0: 63, 2: 13, 4: 23} ; orbit lengths on matter {4: 32}
+     by kind (older labels): {'-d^c~': {-3: 3, -1: 3, 1: 3, 3: 3}, '-d~': {-3: 3, -1: 3, 1: 3, 3: 3}, '-e^c~': {-3: 1, -1: 1, 1: 1, 3: 1}, '-e~': {-3: 1, -1: 1, 1: 1, 3: 1}, '-nu^c~': {-3: 1, -1: 1, 1: 1, 3: 1}, '-nu~': {-3: 1, -1: 1, 1: 1, 3: 1}, '-u^c~': {-3: 3, -1: 3, 1: 3, 3: 3}, '-u~': {-3: 3, -1: 3, 1: 3, 3: 3}, 'd': {-3: 3, -1: 3, 1: 3, 3: 3}, 'd^c': {-3: 3, -1: 3, 1: 3, 3: 3}, 'e': {-3: 1, -1: 1, 1: 1, 3: 1}, 'e^c': {-3: 1, -1: 1, 1: 1, 3: 1}, 'nu': {-3: 1, -1: 1, 1: 1, 3: 1}, 'nu^c': {-3: 1, -1: 1, 1: 1, 3: 1}, 'u': {-3: 3, -1: 3, 1: 3, 3: 3}, 'u^c': {-3: 3, -1: 3, 1: 3, 3: 3}}
+  C4t on its 128: {-3: 32, -1: 32, 1: 32, 3: 32} ; by tick kind: {'L': {-3: 2, -1: 2, 1: 2, 3: 2}, 'Lbar': {-3: 2, -1: 2, 1: 2, 3: 2}, 'Q': {-3: 6, -1: 6, 1: 6, 3: 6}, 'Qbar': {-3: 6, -1: 6, 1: 6, 3: 6}, 'd^c': {-3: 3, -1: 3, 1: 3, 3: 3}, 'dbar': {-3: 3, -1: 3, 1: 3, 3: 3}, 'e^c': {-3: 1, -1: 1, 1: 1, 3: 1}, 'ebar': {-3: 1, -1: 1, 1: 1, 3: 1}, 'nu^c/singlet': {-3: 2, -1: 2, 1: 2, 3: 2}, 'u^c': {-3: 3, -1: 3, 1: 3, 3: 3}, 'ubar(u)': {-3: 3, -1: 3, 1: 3, 3: 3}}
+     on the table states: QU {-3: 1, -1: 1, 0: 1, 1: 1, 3: 1} UC {-3: 1, -1: 1, 0: 1, 1: 1, 3: 1} EC {-3: 1, -1: 1, 0: 1, 1: 1, 3: 1} QD {-3: 1, -1: 1, 0: 1, 1: 1, 3: 1} DC {-3: 1, -2: 1, -1: 1, 0: 2, 1: 1, 2: 1, 3: 1, 4: 2} LM {-3: 1, -2: 1, -1: 1, 0: 2, 1: 1, 2: 1, 3: 1, 4: 2}
+  J = C4^2 has eigenvalue exp(i pi k/2): k = 1, -3 -> +i; k = -1, 3 -> -i.  Read as a quarter turn, m = k/2: +1/2 with -3/2 in J = +i, -1/2 with +3/2 in J = -i.
+  the turn of four on space is improper (determinant -1 above): a quarter turn about Y with a reflection; only its square is a rotation (the half turn about Y).
+
+=== 6. The three pairings ===
+  frames f(C4t^i a) of the tick frame's own turn of four, on its 128: sorted steps {(0, 0, 0): 128}
+  OLDER labels (raw C4, the frame of core.frame): generations and links (link permutation p means f(g a) = (f_p0, f_p1, f_p2, f_p3)):
+     C4                         generations {(1, 4): 16, (2, 1): 16, (3, 2): 16, (4, 3): 16}; link permutation on all 240: [(1, 2, 3, 0)]; square on matter {-1: 64, 1: 64}; order 8
+     J = C4^2                   generations {(1, 3): 16, (2, 4): 16, (3, 1): 16, (4, 2): 16}; link permutation on all 240: [(2, 3, 0, 1)]; square on matter {-1: 128}; order 4
+     Ka = lift of s_7 s_theta   generations {(1, 2): 16, (2, 1): 16, (3, 4): 16, (4, 3): 16}; link permutation on all 240: []; square on matter {-1: 128}; order 4
+     Kb = C4 Ka C4^-1           generations {(1, 4): 16, (2, 3): 16, (3, 2): 16, (4, 1): 16}; link permutation on all 240: []; square on matter {-1: 128}; order 4
+     J Ka                       generations {(1, 4): 16, (2, 3): 16, (3, 2): 16, (4, 1): 16}; link permutation on all 240: []; square on matter {1: 128}; order 2
+     Ka J Ka^-1 against J: equal ; on matter: equal ; J Ka = -Ka J on matter: False ; Kb against J Ka on matter: same roots, signs differ on 64 of 128 ; group generated by J, Ka: order 8 , restricted to matter: 8
+  the tick frame's own turn C4t fixes the day vector (f(C4t^i a) is the same for i = 0..3, above), so it makes no frame of its own; the frame is core.frame's (raw C4).
+  TICK places (tick labels) and the frame f(C4^i a) of core.frame:
+     n14          places {'1': '4', '2': '2', '3': '3', '4': '1', 'X': 'X'}; link permutations p with f(g a) = f(a) o p on all roots: []; change of own time T over the 240 roots: {0: 240}
+     n23          places {'1': '1', '2': '3', '3': '2', '4': '4', 'X': 'X'}; link permutations p with f(g a) = f(a) o p on all roots: [(0, 1, 2, 3)]; change of own time T over the 240 roots: {0: 240}
+     R = n14 n23  places {'1': '4', '2': '3', '3': '2', '4': '1', 'X': 'X'}; link permutations p with f(g a) = f(a) o p on all roots: []; change of own time T over the 240 roots: {0: 240}
+     Jt           places {'1': '3', '2': '4', '3': '1', '4': '2', 'X': 'X'}; link permutations p with f(g a) = f(a) o p on all roots: []; change of own time T over the 240 roots: {-12: 14, -6: 64, 0: 84, 6: 64, 12: 14}
+     K3 = Jt R    places {'1': '2', '2': '1', '3': '4', '4': '3', 'X': 'X'}; link permutations p with f(g a) = f(a) o p on all roots: []; change of own time T over the 240 roots: {-12: 14, -6: 64, 0: 84, 6: 64, 12: 14}
+     Jt against the Tits product n13 n24 on all roots: equal ; K3 against n12 n34: same roots, signs differ on 112 of 240
+     frames of the ten movers p>q (the shift a mirror makes: v(s_b a) = v(a) - <a, b> v(b)); raw frame, (T; X, Y, Z), and the tick frame's own:
+        12: raw f = (0, -3, -2, -1), T = -6, (X, Y, Z) = (0, 2, 4);   own f = (0, 0, 0, 0), T = 0, (X, Y, Z) = (0, 0, 0)
+        13: raw f = (0, -3, -2, -1), T = -6, (X, Y, Z) = (0, 2, 4);   own f = (0, 0, 0, 0), T = 0, (X, Y, Z) = (0, 0, 0)
+        14: raw f = (0, -2, 0, 2), T = 0, (X, Y, Z) = (-4, 0, 4);   own f = (0, 0, 0, 0), T = 0, (X, Y, Z) = (0, 0, 0)
+        1X: raw f = (0, -1, 2, 1), T = 2, (X, Y, Z) = (-4, 2, 0);   own f = (0, 0, 0, 0), T = 0, (X, Y, Z) = (0, 0, 0)
+        23: raw f = (0, 0, 0, 0), T = 0, (X, Y, Z) = (0, 0, 0);   own f = (0, 0, 0, 0), T = 0, (X, Y, Z) = (0, 0, 0)
+        24: raw f = (0, 1, 2, 3), T = 6, (X, Y, Z) = (-4, -2, 0);   own f = (0, 0, 0, 0), T = 0, (X, Y, Z) = (0, 0, 0)
+        2X: raw f = (0, 2, 4, 2), T = 8, (X, Y, Z) = (-4, 0, -4);   own f = (0, 0, 0, 0), T = 0, (X, Y, Z) = (0, 0, 0)
+        34: raw f = (0, 1, 2, 3), T = 6, (X, Y, Z) = (-4, -2, 0);   own f = (0, 0, 0, 0), T = 0, (X, Y, Z) = (0, 0, 0)
+        3X: raw f = (0, 2, 4, 2), T = 8, (X, Y, Z) = (-4, 0, -4);   own f = (0, 0, 0, 0), T = 0, (X, Y, Z) = (0, 0, 0)
+        4X: raw f = (0, 1, 2, -1), T = 2, (X, Y, Z) = (0, 2, -4);   own f = (0, 0, 0, 0), T = 0, (X, Y, Z) = (0, 0, 0)
+  products: n14 n23 J (raw J): order 8 ; square signs on matter(raw) moves roots ; fixes 14 roots; places {'1': 'ubar(u)', '2': '3', '3': '2', '4': 'ubar(u)', 'X': 'd^c'}
+            n14 n23 Jt = R Jt: order 4 ; places {'1': '2', '2': '1', '3': '4', '4': '3', 'X': 'X'} ; (R Jt)^2 on QU [-1, -1, -1, -1, 1] ; R Jt against (Jt R)^-1 on all roots: equal
+            centre: R^2, Jt^2, K3^2 as sign elements equal on the 240: True True ; R^2 = -1 on 128 , Jt^2 = -1 on 128 , both -1 on 128
+  [15 s]
+
+=== 6b. Does the quaternion relation depend on the signs of the lift? ===
+     lift signs (theta, 8, 7) = (1, 1, 1): Jt' = Jt True, = Jt^-1 False; on the tick frame's 128: with R = n14 n23: anticommute; with R' = n14 n23^-1: commute; with n13 n24 (Tits): equal
+     lift signs (theta, 8, 7) = (1, 1, -1): Jt' = Jt False, = Jt^-1 False; on the tick frame's 128: with R = n14 n23: commute; with R' = n14 n23^-1: anticommute; with n13 n24 (Tits): same roots, signs differ on 64 of 128
+     lift signs (theta, 8, 7) = (1, -1, 1): Jt' = Jt False, = Jt^-1 True; on the tick frame's 128: with R = n14 n23: anticommute; with R' = n14 n23^-1: commute; with n13 n24 (Tits): the inverse
+     lift signs (theta, 8, 7) = (1, -1, -1): Jt' = Jt False, = Jt^-1 False; on the tick frame's 128: with R = n14 n23: commute; with R' = n14 n23^-1: anticommute; with n13 n24 (Tits): same roots, signs differ on 64 of 128
+     lift signs (theta, 8, 7) = (-1, 1, 1): Jt' = Jt False, = Jt^-1 False; on the tick frame's 128: with R = n14 n23: commute; with R' = n14 n23^-1: anticommute; with n13 n24 (Tits): same roots, signs differ on 64 of 128
+     lift signs (theta, 8, 7) = (-1, 1, -1): Jt' = Jt False, = Jt^-1 True; on the tick frame's 128: with R = n14 n23: anticommute; with R' = n14 n23^-1: commute; with n13 n24 (Tits): the inverse
+     lift signs (theta, 8, 7) = (-1, -1, 1): Jt' = Jt False, = Jt^-1 False; on the tick frame's 128: with R = n14 n23: commute; with R' = n14 n23^-1: anticommute; with n13 n24 (Tits): same roots, signs differ on 64 of 128
+     lift signs (theta, 8, 7) = (-1, -1, -1): Jt' = Jt True, = Jt^-1 False; on the tick frame's 128: with R = n14 n23: anticommute; with R' = n14 n23^-1: commute; with n13 n24 (Tits): equal
+  R' = n14 n23^-1 (the mirrors' sectors (i, -i) and (-i, i)): square on the 128 {-1: 128} ; with Jt: commute on all 240; Jt R' Jt^-1 against R': equal
+  joint sectors (R', Jt) where they commute:
+     QU: {('i', 'i'): 1, ('i', '-i'): 1, ('-i', 'i'): 1, ('-i', '-i'): 1, ('1', '1'): 1};  ('i', 'i'): Q1+Q2+Q3+Q4; ('i', '-i'): Q1+Q2+Q3+Q4; ('-i', 'i'): Q1+Q2+Q3+Q4; ('-i', '-i'): Q1+Q2+Q3+Q4
+     UC: {('i', 'i'): 1, ('i', '-i'): 1, ('-i', 'i'): 1, ('-i', '-i'): 1, ('1', '1'): 1};  ('i', 'i'): uc1+uc2+uc3+uc4; ('i', '-i'): uc1+uc2+uc3+uc4; ('-i', 'i'): uc1+uc2+uc3+uc4; ('-i', '-i'): uc1+uc2+uc3+uc4
+     QD: {('i', 'i'): 1, ('i', '-i'): 1, ('-i', 'i'): 1, ('-i', '-i'): 1, ('1', '1'): 1};  ('i', 'i'): Q1+Q2+Q3+Q4; ('i', '-i'): Q1+Q2+Q3+Q4; ('-i', 'i'): Q1+Q2+Q3+Q4; ('-i', '-i'): Q1+Q2+Q3+Q4
+     EC: {('i', 'i'): 1, ('i', '-i'): 1, ('-i', 'i'): 1, ('-i', '-i'): 1, ('1', '1'): 1};  ('i', 'i'): e1+e2+e3+e4; ('i', '-i'): e1+e2+e3+e4; ('-i', 'i'): e1+e2+e3+e4; ('-i', '-i'): e1+e2+e3+e4
+     DC: {('1', '-1'): 2, ('-1', '1'): 2, ('1', '1'): 2, ('i', 'i'): 1, ('i', '-i'): 1, ('-i', 'i'): 1, ('-i', '-i'): 1};  ('i', 'i'): dc1X+dc2X+dc3X+dc4X; ('i', '-i'): dc1X+dc2X+dc3X+dc4X; ('-i', 'i'): dc1X+dc2X+dc3X+dc4X; ('-i', '-i'): dc1X+dc2X+dc3X+dc4X
+     LM: {('1', '-1'): 2, ('-1', '1'): 2, ('1', '1'): 2, ('i', 'i'): 1, ('i', '-i'): 1, ('-i', 'i'): 1, ('-i', '-i'): 1};  ('i', 'i'): L-1X+L-2X+L-3X+L-4X; ('i', '-i'): L-1X+L-2X+L-3X+L-4X; ('-i', 'i'): L-1X+L-2X+L-3X+L-4X; ('-i', '-i'): L-1X+L-2X+L-3X+L-4X
+  the mirrors' kept states of the choice (n14, n23) = (i, -i) under Jt: eigenvalue of Jt on the span {Q14 sector i, Q23 sector -i}: Jt maps the n14 = i vector to a multiple of the n23 = -i vector:
+      n14 = i vector: {'Q1': 'sqrt(2)/2', 'Q4': '-sqrt(2)*I/2'}  ->  {'Q3': 'sqrt(2)/2', 'Q2': '-sqrt(2)*I/2'} ; its (n14, n23) eigenvalues: ['1', '-i']
+  [15 s]

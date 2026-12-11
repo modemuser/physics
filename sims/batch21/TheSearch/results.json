@@ -1,0 +1,135 @@
+{
+  "m": 0.08,
+  "p_val": 0.02,
+  "sequential_counts": [
+    {
+      "stage": "0. Total O_h-commuting W4 words enumerated",
+      "count": 41544,
+      "examples": [
+        "weyl4d(fixed,conjugate,+I)",
+        "weyl4d(fixed,conjugate,-I)",
+        "weyl4d(fixed,conjugate,+X)",
+        "weyl4d(fixed,conjugate,-X)",
+        "weyl4d(fixed,conjugate,+Z)",
+        "weyl4d(fixed,conjugate,-Z)",
+        "weyl4d(fixed,conjugate,H)",
+        "weyl4d(fixed,conjugate,Cm)",
+        "weyl4d(fixed,conjugate,Cpm)",
+        "weyl4d(fixed,conjugate,Zm)",
+        "weyl4d(fixed,conjugate,Ym)",
+        "weyl4d(fixed,conjugate,P0_nonunitary)"
+      ]
+    },
+    {
+      "stage": "1. One link a step",
+      "count": 41496,
+      "examples": [
+        "weyl4d(fixed,conjugate,+I)",
+        "weyl4d(fixed,conjugate,-I)",
+        "weyl4d(fixed,conjugate,+X)",
+        "weyl4d(fixed,conjugate,-X)",
+        "weyl4d(fixed,conjugate,+Z)",
+        "weyl4d(fixed,conjugate,-Z)",
+        "weyl4d(fixed,conjugate,H)",
+        "weyl4d(fixed,conjugate,Cm)",
+        "weyl4d(fixed,conjugate,Cpm)",
+        "weyl4d(fixed,conjugate,Zm)",
+        "weyl4d(fixed,conjugate,Ym)",
+        "weyl4d(fixed,conjugate,P0_nonunitary)"
+      ]
+    },
+    {
+      "stage": "2. Unitary",
+      "count": 29304,
+      "examples": [
+        "weyl4d(fixed,conjugate,+I)",
+        "weyl4d(fixed,conjugate,-I)",
+        "weyl4d(fixed,conjugate,+X)",
+        "weyl4d(fixed,conjugate,-X)",
+        "weyl4d(fixed,conjugate,+Z)",
+        "weyl4d(fixed,conjugate,-Z)",
+        "weyl4d(fixed,conjugate,H)",
+        "weyl4d(fixed,conjugate,Cm)",
+        "weyl4d(fixed,conjugate,Cpm)",
+        "weyl4d(fixed,conjugate,Zm)",
+        "weyl4d(fixed,conjugate,Ym)",
+        "weyl4d(fixed,same,+I)"
+      ]
+    },
+    {
+      "stage": "3. Mass shell cos w = cos m cos phi",
+      "count": 8,
+      "examples": [
+        "weyl4d(fixed,conjugate,Cm)",
+        "weyl4d(fixed,conjugate,Cpm)",
+        "weyl4d(fixed,conjugate,Ym)",
+        "link16(conjugate,('Cm', 'Cm', 'Cm', 'Cm'))",
+        "link16(conjugate,('Cpm', 'Cpm', 'Cpm', 'Cpm'))",
+        "link16(conjugate,('Ym', 'Ym', 'Ym', 'Ym'))",
+        "link16(same,('Cm', 'Cpm', 'Cm', 'Cpm'))",
+        "link16(same,('Cpm', 'Cm', 'Cpm', 'Cm'))"
+      ]
+    },
+    {
+      "stage": "4. O(p^2) massive isotropy",
+      "count": 0,
+      "examples": []
+    },
+    {
+      "stage": "5. Forward block = published Weyl walk",
+      "count": 0,
+      "examples": []
+    },
+    {
+      "stage": "6. One closed set of wires (C_1)",
+      "count": 0,
+      "examples": []
+    }
+  ],
+  "single_drop_analysis": {
+    "F1: One link a step": {
+      "survivor_count": 0,
+      "survivors": []
+    },
+    "F2: Unitary": {
+      "survivor_count": 0,
+      "survivors": []
+    },
+    "F3: Mass shell cos w = cos m cos phi": {
+      "survivor_count": 0,
+      "survivors": []
+    },
+    "F4: O(p^2) massive isotropy": {
+      "survivor_count": 0,
+      "survivors": []
+    },
+    "F5: Forward block = published Weyl walk": {
+      "survivor_count": 0,
+      "survivors": []
+    },
+    "F6: One closed set of wires": {
+      "survivor_count": 0,
+      "survivors": []
+    }
+  },
+  "notes_extra": {
+    "drop_F5_F6_count": 0,
+    "drop_F5_F6_examples": [],
+    "drop_F1_F6_count": 0,
+    "drop_F1_F5_F6_count": 6,
+    "drop_F1_F5_F6_examples": [
+      "weyl4d(strang,conjugate,Cm)",
+      "weyl4d(strang,conjugate,Cpm)",
+      "weyl4d(strang,conjugate,Ym)",
+      "weyl4d(sim,conjugate,Cm)",
+      "weyl4d(sim,conjugate,Cpm)",
+      "weyl4d(sim,conjugate,Ym)"
+    ],
+    "allow_strang_weyl_Op2_drop_F6": [
+      "weyl4d(strang,conjugate,Cm)",
+      "weyl4d(strang,conjugate,Cpm)",
+      "weyl4d(strang,conjugate,Ym)"
+    ]
+  },
+  "elapsed_s": 0.4858357906341553
+}

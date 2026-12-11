@@ -1,0 +1,29 @@
+{
+ "rope": "crystal",
+ "date": "2026-12-06",
+ "kind": "result",
+ "rung": "A body and light",
+ "rests": [],
+ "origin": "ours",
+ "id": "DRAFT",
+ "status": "computed",
+ "open_class": "lead",
+ "weight": "minor",
+ "runs": [
+  1969
+ ],
+ "lean": [],
+ "see": [
+  "CRY-1631",
+  "CRY-1697",
+  "CRY-1613",
+  "CRY-1611",
+  "CRY-876",
+  "CRY-1654",
+  "CRY-1655",
+  "CRY-1619"
+ ],
+ "title": "A chi and its opposite on one null link of E12 are two real roots with product -2 for every a, b: they never meet, their sum (a+b) n_i is null and label-free for all 240 roots, and is zero if a, b are their day sums; link-to-link Compton has fixed angles, 1 - cos = m^2/(p_i p_j)",
+ "statement": "Mixed sides: roots and day sums are machine side, the links above the stack; emission is addition of vectors only. Computed (run 1969: exact integers and Fractions on core/; predictions written first). NEW relative to CRY-1697 (2 n_i null and label-free, set aside) and CRY-1631 (free body, Compton with k' anywhere): the members as roots, the classification, both k and k' on links, the stabiliser, what one member meets. (1) r_1 = alpha + a n_i and r_2 = -alpha + b n_i are real roots of E12 for all whole a, b (alpha - a delta is a root of E9; s_10, s_11, s_12 permute the links), with <r_1, r_2> = -2 always and r_1 + r_2 = (a + b) n_i: a root and its opposite shifted along the link, never a meeting (-1). s_r1 s_r2 is a shear of infinite order, (T - 1)^3 = 0 (the identity when a + b = 0). In general |r + r'|^2 = 4 + 2<r, r'>: two roots have a null sum iff their product is -2; with E8 parts +-alpha the link parts are proportional null vectors (one link, or a null ray such as (1,1,1,-1)); on two different links <r_1, r_2> = -2 - ab and |sum|^2 = -2ab, null only when one member is bare. (2) Each link is perpendicular to all of E8: the sum has product 0 with the day vector of all 256 orders, the five chi, and the charge, hypercharge, isospin and colour directions of both dictionaries; all 240 alpha are allowed. If a and b are the members' day sums, a + b = f(alpha) + f(-alpha) = 0: the sum vanishes; a non-zero c is not given by the day sums. (3) <v - c n_i, v - c n_i> = <v, v> + 2c p_i with p_i = T - f_i: the same body after needs p_i = 0, which holds for 48 (root, link), all space-like; least |p_i| among the 182 time-like frames is 1. To another root's frame: 608 ordered pairs, always c = +-4, never electron to electron in one dictionary. Two bodies with both kinds kept (old labels; e or e^c with each quark kind): 16 solutions each, c = +-8, both bodies change, the summed charge, T_3, Y and colour never all kept. Compton with k = c n_i, k' = c' n_j: c' = c p_i/(p_j + c) (finitely many: p_j + c divides p_i p_j), 1 - cos theta_ij = m^2/(p_i p_j) for every c, and 1/w' - 1/w = (1 - cos theta)/m on every solution; six angles per ladder frame (m^2 = 238: cos = -2/15, -43/195, -4/13, -29/90, -5/12, -41/78), one (-1/3, the tetrahedron) for the observer's own time; no small angles. The 224 scatterings whose v' is again a root's frame all have c = c' = f_j - f_i and exchange two of the body's day sums (the mirror in n_i - n_j). (4) The link's stabiliser contains W(E9) and the S_3 of the other links: translations send (a, b) to (a + <alpha, beta>, b - <alpha, beta>), so c is the only invariant and for fixed c the pairs are one orbit; S_3 fixes every pair. Under W(E8) the 240 pairs split 1 + 35 + 84 (even under alpha <-> -alpha) + 8 + 112 (odd): no piece of dimension 2 or 3. (5) One member alone meets 56 roots at E8 and 56 on its own link for every alpha and a; against beta + d n_j on another link 1, 56, 126, 56, 1 for ad = -1, 0, 1, 2, 3 and none otherwise. Failed prediction: 'v' is never a root's frame' (the 224 exchanges). Slip, corrected: (T - 1)^2 = 0 holds only on E8 plus the link.",
+ "open": "READING: light, polarisation, helicity. The object is neutral and null in every labelling, but: its two members do not meet (product -2), so 'they meet where it is sent out and taken in' is not a meeting of the kind of CRY-1619; one member alone meets 56 roots at its own place, so 'along the way it meets nothing' holds only against other links far along; nothing in the machine supplies c (the day sums give 0); no rule sends it out or takes it in; a time-like body cannot give it off and stay the same, and two bodies that do change their labels; it has no component in the plane across the link, so no two polarisations (CRY-876's triplet is the walk's, not compared). Limits: 'real root' by the E9 and S_4 argument only; the general table of null sums counted in a box; the stabiliser beyond W(E9) x S_3 not worked out; old labels and the standard order unless said. Next: what gives a + b != 0; the exchange scattering as a rule; a pair with a part in the plane across the link."
+}

@@ -1,0 +1,271 @@
+fast classifier agrees with run 1805's on 20 samples
+
+=== 1. one set of roots, 35 descriptions
+box: lambda in {0} U 240 roots, link places |c_j|<=2 on one axis (lambda root) or the 12 steps (lambda=0): 4092 vectors; all real roots (Weyl reduction): True
+S=(1, 2, 3, 4) (k=1): (our category -> S category) counts over the box:
+     ours axis m=1   -> S axis m=1                     230
+     ours axis m=1   -> S heavy label norm 12          300
+     ours axis m=1   -> S heavy label norm 14          80
+     ours axis m=1   -> S heavy label norm 18          180
+     ours axis m=1   -> S heavy label norm 20          96
+     ours axis m=1   -> S heavy label norm 26          96
+     ours axis m=1   -> S heavy label norm 28          60
+     ours axis m=1   -> S heavy label norm 34          18
+     ours axis m=1   -> S heavy label norm 38          32
+     ours axis m=1   -> S heavy label norm 4           348
+     ours axis m=1   -> S heavy label norm 48          6
+     ours axis m=1   -> S heavy label norm 6           36
+     ours axis m=1   -> S heavy label norm 8           336
+     ours axis m=1   -> S origin                       96
+     ours axis m=1   -> S step                         6
+     ours axis m=2   -> S heavy label norm 108         6
+     ours axis m=2   -> S heavy label norm 12          186
+     ours axis m=2   -> S heavy label norm 18          288
+     ours axis m=2   -> S heavy label norm 20          32
+     ours axis m=2   -> S heavy label norm 24          36
+     ours axis m=2   -> S heavy label norm 26          240
+     ours axis m=2   -> S heavy label norm 28          60
+     ours axis m=2   -> S heavy label norm 34          288
+     ours axis m=2   -> S heavy label norm 38          96
+     ours axis m=2   -> S heavy label norm 4           18
+     ours axis m=2   -> S heavy label norm 44          180
+     ours axis m=2   -> S heavy label norm 48          12
+     ours axis m=2   -> S heavy label norm 50          80
+     ours axis m=2   -> S heavy label norm 56          96
+     ours axis m=2   -> S heavy label norm 62          96
+     ours axis m=2   -> S heavy label norm 68          18
+     ours axis m=2   -> S heavy label norm 76          60
+     ours axis m=2   -> S heavy label norm 8           96
+     ours axis m=2   -> S heavy label norm 92          32
+     ours origin     -> S axis m=1                     96
+     ours origin     -> S heavy label norm 12          6
+     ours origin     -> S heavy label norm 4           60
+     ours origin     -> S heavy label norm 8           32
+     ours origin     -> S origin                       40
+     ours origin     -> S step                         6
+     ours step       -> S axis m=1                     6
+     ours step       -> S origin                       6
+S=(1, 2, 4, 5) (k=2): (our category -> S category) counts over the box:
+     ours axis m=1   -> S axis m=1                     332
+     ours axis m=1   -> S axis m=2                     8
+     ours axis m=1   -> S heavy label norm 10          108
+     ours axis m=1   -> S heavy label norm 12          216
+     ours axis m=1   -> S heavy label norm 14          8
+     ours axis m=1   -> S heavy label norm 18          108
+     ours axis m=1   -> S heavy label norm 24          8
+     ours axis m=1   -> S heavy label norm 4           504
+     ours axis m=1   -> S heavy label norm 6           224
+     ours axis m=1   -> S heavy label norm 8           288
+     ours axis m=1   -> S origin                       108
+     ours axis m=1   -> S step                         8
+     ours axis m=2   -> S axis m=1                     8
+     ours axis m=2   -> S heavy label norm 10          288
+     ours axis m=2   -> S heavy label norm 12          108
+     ours axis m=2   -> S heavy label norm 14          216
+     ours axis m=2   -> S heavy label norm 18          216
+     ours axis m=2   -> S heavy label norm 20          108
+     ours axis m=2   -> S heavy label norm 24          8
+     ours axis m=2   -> S heavy label norm 26          296
+     ours axis m=2   -> S heavy label norm 34          216
+     ours axis m=2   -> S heavy label norm 4           108
+     ours axis m=2   -> S heavy label norm 44          108
+     ours axis m=2   -> S heavy label norm 54          8
+     ours axis m=2   -> S heavy label norm 6           224
+     ours axis m=2   -> S heavy label norm 8           8
+     ours origin     -> S axis m=1                     108
+     ours origin     -> S heavy label norm 4           54
+     ours origin     -> S heavy label norm 6           4
+     ours origin     -> S origin                       72
+     ours origin     -> S step                         2
+     ours step       -> S axis m=1                     8
+     ours step       -> S origin                       2
+     ours step       -> S step                         2
+S=(1, 4, 5, 6) (k=3): (our category -> S category) counts over the box:
+     ours axis m=1   -> S axis m=1                     590
+     ours axis m=1   -> S axis m=2                     112
+     ours axis m=1   -> S axis m=3                     2
+     ours axis m=1   -> S heavy label norm 4           756
+     ours axis m=1   -> S heavy label norm 6           336
+     ours axis m=1   -> S heavy label norm 8           6
+     ours axis m=1   -> S origin                       112
+     ours axis m=1   -> S step                         6
+     ours axis m=2   -> S axis m=1                     112
+     ours axis m=2   -> S axis m=2                     258
+     ours axis m=2   -> S axis m=3                     112
+     ours axis m=2   -> S axis m=4                     2
+     ours axis m=2   -> S heavy label norm 10          756
+     ours axis m=2   -> S heavy label norm 14          336
+     ours axis m=2   -> S heavy label norm 18          6
+     ours axis m=2   -> S heavy label norm 6           336
+     ours axis m=2   -> S origin                       2
+     ours origin     -> S axis m=1                     112
+     ours origin     -> S axis m=2                     2
+     ours origin     -> S origin                       126
+     ours step       -> S axis m=1                     6
+     ours step       -> S step                         6
+
+   our 240 roots at x=0 seen by every S: category counts, by class k (identical within a class: checked)
+   k=1: 1 distinct count-table(s) among 4 S:
+       axis m=1: 96; heavy label norm 12: 6; heavy label norm 4: 60; heavy label norm 8: 32; origin: 40; step: 6
+   k=2: 1 distinct count-table(s) among 18 S:
+       axis m=1: 108; heavy label norm 4: 54; heavy label norm 6: 4; origin: 72; step: 2
+   k=3: 1 distinct count-table(s) among 12 S:
+       axis m=1: 112; axis m=2: 2; origin: 126
+   k=4: 1 distinct count-table(s) among 1 S:
+       origin: 240
+
+   (found 2 W-type roots, 6 gluon-type roots (colour, no charges) among 240)
+  OBJECT electron e_L of copy 1: class real, our category: origin
+      S=(1, 2, 3, 4) k=1: axis m=1 S-name +e4; c=[-1, 0, 0, 0]
+      S=(1, 2, 4, 5) k=2: axis m=1 S-name +e4; c=[-1, 0, 0, 0]
+      S=(1, 4, 5, 6) k=3: axis m=1 S-name +e4; c=[-1, 0, 0, 0]
+  OBJECT electron e_L of copy 2: class real, our category: origin
+      S=(1, 2, 3, 4) k=1: axis m=1 S-name +e4; c=[0, -1, 0, 0]
+      S=(1, 2, 4, 5) k=2: axis m=1 S-name +e4; c=[0, -1, 0, 0]
+      S=(1, 4, 5, 6) k=3: origin S-name +e1; c=[0, 0, 0, 0]
+  OBJECT electron e_L of copy 3: class real, our category: origin
+      S=(1, 2, 3, 4) k=1: axis m=1 S-name +e4; c=[0, 0, -1, 0]
+      S=(1, 2, 4, 5) k=2: origin S-name +e1; c=[0, 0, 0, 0]
+      S=(1, 4, 5, 6) k=3: origin S-name +e2; c=[0, 0, 0, 0]
+  OBJECT electron e_L of copy 4: class real, our category: origin
+      S=(1, 2, 3, 4) k=1: heavy label norm 8; c=[1, 1, 1, 0]
+      S=(1, 2, 4, 5) k=2: heavy label norm 4; c=[1, 1, 0, 0]
+      S=(1, 4, 5, 6) k=3: axis m=1 S-name +e3; c=[1, 0, 0, 0]
+  OBJECT electron positron -e_L (copy 1): class real, our category: origin
+      S=(1, 2, 3, 4) k=1: axis m=1 S-name +matter-; c=[1, 0, 0, 0]
+      S=(1, 2, 4, 5) k=2: axis m=1 S-name +matter-; c=[1, 0, 0, 0]
+      S=(1, 4, 5, 6) k=3: axis m=1 S-name +matter-; c=[1, 0, 0, 0]
+  OBJECT step n_1 - n_2: class real, our category: step
+      S=(1, 2, 3, 4) k=1: axis m=1 S-name +carrier; c=[0, 0, 0, 1]
+      S=(1, 2, 4, 5) k=2: step; c=[0, 0, 1, -1]
+      S=(1, 4, 5, 6) k=3: step; c=[0, 1, -1, 0]
+  OBJECT carrier tau_1 - tau_2 (copies 1,2): class real, our category: origin
+      S=(1, 2, 3, 4) k=1: step; c=[-1, 1, 0, 0]
+      S=(1, 2, 4, 5) k=2: step; c=[-1, 1, 0, 0]
+      S=(1, 4, 5, 6) k=3: axis m=1 S-name +carrier; c=[-1, 0, 0, 0]
+  OBJECT carrier tau_1 - tau_4 (copies 1,4): class real, our category: origin
+      S=(1, 2, 3, 4) k=1: heavy label norm 12; c=[-2, -1, -1, 0]
+      S=(1, 2, 4, 5) k=2: heavy label norm 6; c=[-2, -1, 0, 0]
+      S=(1, 4, 5, 6) k=3: axis m=2 S-name +carrier; c=[-2, 0, 0, 0]
+  OBJECT Higgs-shaped tau_1 + tau_2: class real, our category: origin
+      S=(1, 2, 3, 4) k=1: heavy label norm 4; c=[-1, -1, 0, 0]
+      S=(1, 2, 4, 5) k=2: heavy label norm 4; c=[-1, -1, 0, 0]
+      S=(1, 4, 5, 6) k=3: axis m=1 S-name +higgs0; c=[-1, 0, 0, 0]
+  OBJECT Higgs-shaped tau_3 + tau_4: class real, our category: origin
+      S=(1, 2, 3, 4) k=1: heavy label norm 4; c=[1, 1, 0, 0]
+      S=(1, 2, 4, 5) k=2: heavy label norm 4; c=[1, 1, 0, 0]
+      S=(1, 4, 5, 6) k=3: axis m=1 S-name +higgs0; c=[1, 0, 0, 0]
+  OBJECT W root (T3=+1): class real, our category: origin
+      S=(1, 2, 3, 4) k=1: origin S-name +W_L; c=[0, 0, 0, 0]
+      S=(1, 2, 4, 5) k=2: origin S-name +W_L; c=[0, 0, 0, 0]
+      S=(1, 4, 5, 6) k=3: origin S-name +W_L; c=[0, 0, 0, 0]
+  OBJECT gluon root: class real, our category: origin
+      S=(1, 2, 3, 4) k=1: origin S-name +gluon; c=[0, 0, 0, 0]
+      S=(1, 2, 4, 5) k=2: origin S-name +gluon; c=[0, 0, 0, 0]
+      S=(1, 4, 5, 6) k=3: origin S-name +gluon; c=[0, 0, 0, 0]
+
+  electron e_L (copy 1..4) at our places m n_j, m=+-1,+-2: S-category (per S rep), all 4 links
+   copy 1 electron, S=(1, 2, 3, 4): heavy label norm 12: 3; heavy label norm 18: 3; heavy label norm 20: 1; heavy label norm 34: 3; heavy label norm 38: 1; heavy label norm 4: 3; heavy label norm 62: 1; heavy label norm 8: 1
+   copy 1 electron, S=(1, 2, 4, 5): axis m=1: 2; heavy label norm 12: 2; heavy label norm 14: 2; heavy label norm 18: 2; heavy label norm 34: 2; heavy label norm 4: 2; heavy label norm 6: 4
+   copy 1 electron, S=(1, 4, 5, 6): axis m=1: 4; axis m=2: 1; axis m=3: 1; heavy label norm 14: 3; heavy label norm 6: 6; origin: 1
+   copy 2 electron, S=(1, 2, 3, 4): heavy label norm 12: 3; heavy label norm 18: 3; heavy label norm 20: 1; heavy label norm 34: 3; heavy label norm 38: 1; heavy label norm 4: 3; heavy label norm 62: 1; heavy label norm 8: 1
+   copy 2 electron, S=(1, 2, 4, 5): axis m=1: 2; heavy label norm 12: 2; heavy label norm 14: 2; heavy label norm 18: 2; heavy label norm 34: 2; heavy label norm 4: 2; heavy label norm 6: 4
+   copy 2 electron, S=(1, 4, 5, 6): axis m=1: 2; axis m=2: 2; heavy label norm 10: 6; heavy label norm 4: 6
+   copy 3 electron, S=(1, 2, 3, 4): heavy label norm 12: 3; heavy label norm 18: 3; heavy label norm 20: 1; heavy label norm 34: 3; heavy label norm 38: 1; heavy label norm 4: 3; heavy label norm 62: 1; heavy label norm 8: 1
+   copy 3 electron, S=(1, 2, 4, 5): heavy label norm 10: 4; heavy label norm 26: 4; heavy label norm 4: 4; heavy label norm 8: 4
+   copy 3 electron, S=(1, 4, 5, 6): axis m=1: 2; axis m=2: 2; heavy label norm 10: 6; heavy label norm 4: 6
+   copy 4 electron, S=(1, 2, 3, 4): axis m=1: 1; heavy label norm 20: 1; heavy label norm 26: 3; heavy label norm 38: 1; heavy label norm 56: 3; heavy label norm 8: 3; heavy label norm 92: 1; origin: 3
+   copy 4 electron, S=(1, 2, 4, 5): axis m=1: 2; heavy label norm 10: 2; heavy label norm 12: 2; heavy label norm 18: 2; heavy label norm 20: 2; heavy label norm 4: 2; heavy label norm 44: 2; origin: 2
+   copy 4 electron, S=(1, 4, 5, 6): axis m=1: 4; axis m=2: 1; axis m=3: 1; heavy label norm 14: 3; heavy label norm 6: 6; origin: 1
+
+=== 2. time
+  S=(1, 2, 3, 4) (k=1): <w,w_S> = -39; gamma = -<w,w_S>/12 = 13/4; w_S = a w + s + lambda with a = 13/4, link space part s: c-a = ['-9/4', '3/4', '3/4', '3/4'], |s|^2 = 27/4, E8 part |lambda|^2 = 108; total -12 (= -12)
+       as a pure boost gamma would give v/c = 0.9515; the part inside our time+space has v/c = sqrt(|s|^2/(12 a^2)) = 0.2308; E8 admixture norm 108 vs 12 a^2 = 126.75
+  S=(1, 2, 4, 5) (k=2): <w,w_S> = -30; gamma = -<w,w_S>/12 = 5/2; w_S = a w + s + lambda with a = 5/2, link space part s: c-a = ['-3/2', '-3/2', '3/2', '3/2'], |s|^2 = 9, E8 part |lambda|^2 = 54; total -12 (= -12)
+       as a pure boost gamma would give v/c = 0.9165; the part inside our time+space has v/c = sqrt(|s|^2/(12 a^2)) = 0.3464; E8 admixture norm 54 vs 12 a^2 = 75.0
+  S=(1, 4, 5, 6) (k=3): <w,w_S> = -21; gamma = -<w,w_S>/12 = 7/4; w_S = a w + s + lambda with a = 7/4, link space part s: c-a = ['-3/4', '-3/4', '-3/4', '9/4'], |s|^2 = 27/4, E8 part |lambda|^2 = 18; total -12 (= -12)
+       as a pure boost gamma would give v/c = 0.8207; the part inside our time+space has v/c = sqrt(|s|^2/(12 a^2)) = 0.4286; E8 admixture norm 18 vs 12 a^2 = 36.75
+  S=(4, 5, 6, 7) (k=4): <w,w_S> = -12; gamma = -<w,w_S>/12 = 1; w_S = a w + s + lambda with a = 1, link space part s: c-a = ['0', '0', '0', '0'], |s|^2 = 0, E8 part |lambda|^2 = 0; total -12 (= -12)
+       as a pure boost gamma would give v/c = 0.0000; the part inside our time+space has v/c = sqrt(|s|^2/(12 a^2)) = 0.0000; E8 admixture norm 0 vs 12 a^2 = 12.0
+  w_S = 4 rho + 3 sum_{b in S} E_b for all 35: True
+  <w_S,w_S'> by |S cap S'|: {1: [-39], 2: [-30], 3: [-21], 4: [-12]} ; formula -48+9|S cap S'|: True
+  <rho, w_S> =  [-12] ; <rho,rho> = -3 ; rho in our terms: ['1', '1', '1', '1'] link coeff, E8 part = -3 tau_4: True
+  vectors fixed by all 35 sigma_S: dimension 6 ; rho and u in it: True True
+  Gram of (rho, u): [['-3', '-1.5'], ['-1.5', '1.0']] det -21/4 (1,1) Lorentzian; a rho + b u time-like iff -3a^2 - 3ab + b^2 < 0
+  rho = w - 3 tau_4: time part w (norm -12) + E8 part -3 tau_4 (norm 9):  True
+
+=== 3. places: n_{S,a} = (our label) + (our link vector)
+  S=(1, 2, 3, 4) n_S,1 = label + links: link coeffs ['0', '1', '1', '1'] (|link part|^2 = -6), label |.|^2 = 6, label = sum d_j tau_j with d = [0, 1, 1, -2]; total 0
+  S=(1, 2, 3, 4) n_S,2 = label + links: link coeffs ['0', '1', '1', '1'] (|link part|^2 = -6), label |.|^2 = 6, label = sum d_j tau_j with d = [1, 0, 1, -2]; total 0
+  S=(1, 2, 3, 4) n_S,3 = label + links: link coeffs ['0', '1', '1', '1'] (|link part|^2 = -6), label |.|^2 = 6, label = sum d_j tau_j with d = [1, 1, 0, -2]; total 0
+  S=(1, 2, 3, 4) n_S,4 = label + links: link coeffs ['1', '1', '1', '1'] (|link part|^2 = -12), label |.|^2 = 12, label = sum d_j tau_j with d = [1, 1, 1, -3]; total 0
+  S=(1, 2, 4, 5) n_S,1 = label + links: link coeffs ['0', '0', '1', '1'] (|link part|^2 = -2), label |.|^2 = 2, label = sum d_j tau_j with d = [0, 1, 0, -1]; total 0
+  S=(1, 2, 4, 5) n_S,2 = label + links: link coeffs ['0', '0', '1', '1'] (|link part|^2 = -2), label |.|^2 = 2, label = sum d_j tau_j with d = [1, 0, 0, -1]; total 0
+  S=(1, 2, 4, 5) n_S,3 = label + links: link coeffs ['1', '0', '1', '1'] (|link part|^2 = -6), label |.|^2 = 6, label = sum d_j tau_j with d = [1, 1, 0, -2]; total 0
+  S=(1, 2, 4, 5) n_S,4 = label + links: link coeffs ['0', '1', '1', '1'] (|link part|^2 = -6), label |.|^2 = 6, label = sum d_j tau_j with d = [1, 1, 0, -2]; total 0
+  S=(1, 4, 5, 6) n_S,1 = label + links: link coeffs ['0', '0', '0', '1'] (|link part|^2 = 0), label |.|^2 = 0, label = sum d_j tau_j with d = [0, 0, 0, 0]; total 0
+  S=(1, 4, 5, 6) n_S,2 = label + links: link coeffs ['1', '0', '0', '1'] (|link part|^2 = -2), label |.|^2 = 2, label = sum d_j tau_j with d = [1, 0, 0, -1]; total 0
+  S=(1, 4, 5, 6) n_S,3 = label + links: link coeffs ['0', '1', '0', '1'] (|link part|^2 = -2), label |.|^2 = 2, label = sum d_j tau_j with d = [1, 0, 0, -1]; total 0
+  S=(1, 4, 5, 6) n_S,4 = label + links: link coeffs ['0', '0', '1', '1'] (|link part|^2 = -2), label |.|^2 = 2, label = sum d_j tau_j with d = [1, 0, 0, -1]; total 0
+  all 140 labels in Q-span(tau): True ; (k, label norm, link norm): count {(1, 6, '-6'): 12, (1, 12, '-12'): 4, (2, 2, '-2'): 36, (2, 6, '-6'): 36, (3, 0, '0'): 12, (3, 2, '-2'): 36, (4, 0, '0'): 4}
+  For S={1,2,3,4} n_{S,a} = w + sum_{b in S, b != a}(E_b - tau_4) by hand (run 1805, checked below): True True
+
+=== 4. do descriptions meet? sum of our E8 root a and an S-particle b (not ours), x=0 both
+  ours x ours (240x240 ordered pairs, sums by class): {'no': 43920, 'real': 13440, 'zero': 240} ; real per a: 56.0 (the 56 partners with <a,b>=-1)
+  S=(1, 2, 3, 4) (k=1): 200 S-particles not ours (40 shared); times 1s. sums a+b over our 240 a, by the category of b seen by us:
+       b = axis                  : pairs  23040: imag: 96, no: 17568, real: 5376
+       b = heavy label           : pairs  23520: imag: 2286, no: 15314, real: 5920
+       b = step                  : pairs   1440: no: 1440
+     all (ours x S-not-ours): {'real': 11296, 'no': 34322, 'imag': 2382}; real partners per b: 56.48 (ours x ours: 56)
+     by <a,b>: {-2: {'imag': 2012}, -1: {'real': 11296}, 0: {'no': 20644}} (real sums only occur at the listed values: [-1] )
+  S=(1, 2, 4, 5) (k=2): 168 S-particles not ours (72 shared); times 0s. sums a+b over our 240 a, by the category of b seen by us:
+       b = axis                  : pairs  25920: imag: 108, no: 19764, real: 6048
+       b = heavy label           : pairs  13920: imag: 872, no: 9376, real: 3672
+       b = step                  : pairs    480: no: 480
+     all (ours x S-not-ours): {'no': 29620, 'real': 9720, 'imag': 980}; real partners per b: 57.86 (ours x ours: 56)
+     by <a,b>: {-2: {'imag': 972}, -1: {'real': 9720}, 0: {'no': 18920}} (real sums only occur at the listed values: [-1] )
+  S=(1, 4, 5, 6) (k=3): 114 S-particles not ours (126 shared); times 0s. sums a+b over our 240 a, by the category of b seen by us:
+       b = axis                  : pairs  27360: imag: 114, no: 20862, real: 6384
+     all (ours x S-not-ours): {'real': 6384, 'imag': 114, 'no': 20862}; real partners per b: 56.00 (ours x ours: 56)
+     by <a,b>: {-2: {'imag': 114}, -1: {'real': 6384}, 0: {'no': 14364}} (real sums only occur at the listed values: [-1] )
+
+=== 5. what singles ours out
+  (a) S=(4, 5, 6, 7): simple roots of E12 lying in sigma_S(E8): nodes [1, 2, 3, 4, 5, 6, 7, 8]
+  (a) S=(1, 2, 3, 4): simple roots of E12 lying in sigma_S(E8): nodes [1, 2, 3, 4, 5, 11, 12]
+  (a) S=(1, 2, 4, 5): simple roots of E12 lying in sigma_S(E8): nodes [1, 2, 3, 4, 5, 12]
+  (a) S=(1, 4, 5, 6): simple roots of E12 lying in sigma_S(E8): nodes [1, 2, 3, 4, 5, 8]
+      number of simple roots of E12 in sigma_S(E8), all 35: histogram {7: 12, 6: 18, 5: 4, 8: 1} ; which S have 8: [(4, 5, 6, 7)]
+  (b) sigma_S(tau_4) equal to one of our tau_j: {(4, 5, 6, 7): [4]} ; sigma_S(tau_j) in our tau list, count of (S,j) pairs: 46
+      sigma_S(tau_4) for S=(1,2,3,4): ['0', '1', '1', '1'] links
+
+      S=(1, 2, 3, 4): sigma_S(tau_4) = (links ['0', '1', '1', '1']) + label ['1', '1', '1', '-2'] in tau_j
+
+      S=(1, 2, 4, 5): sigma_S(tau_4) = (links ['0', '0', '1', '1']) + label ['1', '1', '0', '-1'] in tau_j
+
+      S=(1, 4, 5, 6): sigma_S(tau_4) = (links ['0', '0', '0', '1']) + label ['1', '0', '0', '0'] in tau_j
+
+  (c) E8 roots orthogonal to tau_1..4: 24 ; fixed by every sigma_S: True
+      span rank: 4 ; 24 roots rank 4 -> D4 (the only rank-4 simply-laced system with 24 roots)
+      classes by (T2,Q3,Y6,colour): {'other-with-colour(T=0,Q3=2,Y6=4)': 3, 'other-with-colour(T=-1,Q3=-2,Y6=-1)': 3, 'other-with-colour(T=1,Q3=4,Y6=5)': 3, 'colour(gluon-type)': 6, 'other-with-colour(T=-1,Q3=-4,Y6=-5)': 3, 'other-with-colour(T=1,Q3=2,Y6=1)': 3, 'other-with-colour(T=0,Q3=-2,Y6=-4)': 3}
+  (d) sigma_S(u) = u for all S: True ; u orthogonal to all 140 links: True ; u in our E8 tensor Q (E8 part of 2u, links 0): True
+      S=(1, 2, 3, 4): of the 6 positive Higgs-shaped roots sigma_S(tau_j+tau_k), 0 are among our 12 (+-tau_j+-tau_k same sign); their E8-part/link types: ['heavy label norm 4', 'heavy label norm 4', 'heavy label norm 4', 'heavy label norm 4', 'heavy label norm 4', 'heavy label norm 4']
+      S=(1, 2, 4, 5): of the 6 positive Higgs-shaped roots sigma_S(tau_j+tau_k), 0 are among our 12 (+-tau_j+-tau_k same sign); their E8-part/link types: ['axis m=1', 'axis m=1', 'heavy label norm 4', 'heavy label norm 4', 'axis m=1', 'axis m=1']
+      S=(1, 4, 5, 6): of the 6 positive Higgs-shaped roots sigma_S(tau_j+tau_k), 2 are among our 12 (+-tau_j+-tau_k same sign); their E8-part/link types: ['origin', 'axis m=1', 'axis m=1', 'axis m=1', 'axis m=1', 'origin']
+      pairing <r,u> over our 240 roots (counts): {0.0: 84, 0.5: 64, -0.5: 64, -1.0: 14, 1.0: 14}
+
+=== summary of section 1 (box of 4092 real roots; ours -> S)
+  S=(1, 2, 3, 4) (k=1): of 4092 real roots of our box, S sees 474 as S-particles (E8_S root at S-origin or on one S-link), 12 as S-steps, 3606 as heavier labels
+  S=(1, 2, 4, 5) (k=2): of 4092 real roots of our box, S sees 646 as S-particles (E8_S root at S-origin or on one S-link), 12 as S-steps, 3434 as heavier labels
+  S=(1, 4, 5, 6) (k=3): of 4092 real roots of our box, S sees 1548 as S-particles (E8_S root at S-origin or on one S-link), 12 as S-steps, 2532 as heavier labels
+  electron copy 1, S k=1: 0 of its 16 places (m=+-1,+-2, 4 links) are S-particle places, 16 are heavier labels
+  electron copy 1, S k=2: 2 of its 16 places (m=+-1,+-2, 4 links) are S-particle places, 14 are heavier labels
+  electron copy 1, S k=3: 7 of its 16 places (m=+-1,+-2, 4 links) are S-particle places, 9 are heavier labels
+  electron copy 2, S k=1: 0 of its 16 places (m=+-1,+-2, 4 links) are S-particle places, 16 are heavier labels
+  electron copy 2, S k=2: 2 of its 16 places (m=+-1,+-2, 4 links) are S-particle places, 14 are heavier labels
+  electron copy 2, S k=3: 4 of its 16 places (m=+-1,+-2, 4 links) are S-particle places, 12 are heavier labels
+  electron copy 3, S k=1: 0 of its 16 places (m=+-1,+-2, 4 links) are S-particle places, 16 are heavier labels
+  electron copy 3, S k=2: 0 of its 16 places (m=+-1,+-2, 4 links) are S-particle places, 16 are heavier labels
+  electron copy 3, S k=3: 4 of its 16 places (m=+-1,+-2, 4 links) are S-particle places, 12 are heavier labels
+  electron copy 4, S k=1: 4 of its 16 places (m=+-1,+-2, 4 links) are S-particle places, 12 are heavier labels
+  electron copy 4, S k=2: 4 of its 16 places (m=+-1,+-2, 4 links) are S-particle places, 12 are heavier labels
+  electron copy 4, S k=3: 7 of its 16 places (m=+-1,+-2, 4 links) are S-particle places, 9 are heavier labels

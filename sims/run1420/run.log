@@ -1,0 +1,1033 @@
+{
+ "A_two_layers": {
+  "a1": {
+   "sizes": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "layer_law_2T1_plus_sum_k_s_eq_2D": true,
+   "every_wire_read_k_times_and_link_is_D_plus_1_minus_k_half_T": true,
+   "reads_per_wire": 4,
+   "next_link_is_a_function_of_this_link": false,
+   "most_next_links_for_one_link": 4,
+   "T2_is_a_function_of_T0_T1": false,
+   "most_T2_for_one_pair": 2,
+   "first_order_coefficients_by_size_and_depth": {
+    "2": {
+     "1": [
+      "-2"
+     ],
+     "2": [
+      "4"
+     ],
+     "3": [
+      "-8"
+     ]
+    },
+    "3": {
+     "1": [
+      "-2"
+     ],
+     "2": [
+      "9/2"
+     ],
+     "3": [
+      "-17/2"
+     ]
+    },
+    "4": {
+     "1": [
+      "-2"
+     ],
+     "2": [
+      "9/2"
+     ],
+     "3": [
+      "-17/2"
+     ]
+    },
+    "5": {
+     "1": [
+      "-2"
+     ],
+     "2": [
+      "9/2"
+     ],
+     "3": [
+      "-17/2"
+     ]
+    },
+    "6": {
+     "1": [
+      "-2"
+     ],
+     "2": [
+      "9/2"
+     ],
+     "3": [
+      "-17/2"
+     ]
+    }
+   }
+  },
+  "a2": {
+   "sizes": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "layer_law_2T1_plus_sum_k_s_eq_2D": true,
+   "every_wire_read_k_times_and_link_is_D_plus_1_minus_k_half_T": true,
+   "reads_per_wire": 4,
+   "next_link_is_a_function_of_this_link": false,
+   "most_next_links_for_one_link": 4,
+   "T2_is_a_function_of_T0_T1": false,
+   "most_T2_for_one_pair": 2,
+   "first_order_coefficients_by_size_and_depth": {
+    "2": {
+     "1": [
+      "-2"
+     ],
+     "2": [
+      "4"
+     ],
+     "3": [
+      "-8"
+     ]
+    },
+    "3": {
+     "1": [
+      "-2"
+     ],
+     "2": [
+      "9/2"
+     ],
+     "3": [
+      "-17/2"
+     ]
+    },
+    "4": {
+     "1": [
+      "-2"
+     ],
+     "2": [
+      "9/2"
+     ],
+     "3": [
+      "-17/2"
+     ]
+    },
+    "5": {
+     "1": [
+      "-2"
+     ],
+     "2": [
+      "9/2"
+     ],
+     "3": [
+      "-17/2"
+     ]
+    },
+    "6": {
+     "1": [
+      "-2"
+     ],
+     "2": [
+      "9/2"
+     ],
+     "3": [
+      "-17/2"
+     ]
+    }
+   }
+  },
+  "a4": {
+   "sizes": [
+    2,
+    4,
+    8
+   ],
+   "layer_law_2T1_plus_sum_k_s_eq_2D": true,
+   "every_wire_read_k_times_and_link_is_D_plus_1_minus_k_half_T": true,
+   "reads_per_wire": 4,
+   "next_link_is_a_function_of_this_link": false,
+   "most_next_links_for_one_link": 6,
+   "T2_is_a_function_of_T0_T1": false,
+   "most_T2_for_one_pair": 4,
+   "first_order_coefficients_by_size_and_depth": {
+    "2": {
+     "1": [
+      "-2"
+     ],
+     "2": [
+      "4"
+     ],
+     "3": [
+      "-8"
+     ]
+    },
+    "4": {
+     "1": [
+      "-2"
+     ],
+     "2": [
+      "5"
+     ],
+     "3": [
+      "-9"
+     ]
+    },
+    "8": {
+     "1": [
+      "-2"
+     ],
+     "2": [
+      "11/2"
+     ],
+     "3": [
+      "-81/8"
+     ]
+    }
+   }
+  },
+  "tree-far": {
+   "sizes": [
+    2,
+    4,
+    6
+   ],
+   "layer_law_2T1_plus_sum_k_s_eq_2D": true,
+   "every_wire_read_k_times_and_link_is_D_plus_1_minus_k_half_T": true,
+   "reads_per_wire": 4,
+   "next_link_is_a_function_of_this_link": false,
+   "most_next_links_for_one_link": 2,
+   "T2_is_a_function_of_T0_T1": true,
+   "most_T2_for_one_pair": 1,
+   "first_order_coefficients_by_size_and_depth": {
+    "2": {
+     "1": [
+      "-2"
+     ],
+     "2": [
+      "4"
+     ],
+     "3": [
+      "-8"
+     ]
+    },
+    "4": {
+     "1": [
+      "-2"
+     ],
+     "2": [
+      "4"
+     ],
+     "3": [
+      "-8"
+     ]
+    },
+    "6": {
+     "1": [
+      "-2"
+     ],
+     "2": [
+      "4"
+     ],
+     "3": [
+      "-8"
+     ]
+    }
+   }
+  },
+  "self-pred": {
+   "sizes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "layer_law_2T1_plus_sum_k_s_eq_2D": true,
+   "every_wire_read_k_times_and_link_is_D_plus_1_minus_k_half_T": true,
+   "reads_per_wire": 2,
+   "next_link_is_a_function_of_this_link": false,
+   "most_next_links_for_one_link": 4,
+   "T2_is_a_function_of_T0_T1": false,
+   "most_T2_for_one_pair": 3,
+   "first_order_coefficients_by_size_and_depth": {
+    "3": {
+     "1": [
+      "-1"
+     ],
+     "2": [
+      "5/4"
+     ],
+     "3": [
+      "-1"
+     ]
+    },
+    "4": {
+     "1": [
+      "-1"
+     ],
+     "2": [
+      "5/4"
+     ],
+     "3": [
+      "-1"
+     ]
+    },
+    "5": {
+     "1": [
+      "-1"
+     ],
+     "2": [
+      "5/4"
+     ],
+     "3": [
+      "-1"
+     ]
+    },
+    "6": {
+     "1": [
+      "-1"
+     ],
+     "2": [
+      "5/4"
+     ],
+     "3": [
+      "-1"
+     ]
+    },
+    "7": {
+     "1": [
+      "-1"
+     ],
+     "2": [
+      "5/4"
+     ],
+     "3": [
+      "-1"
+     ]
+    },
+    "8": {
+     "1": [
+      "-1"
+     ],
+     "2": [
+      "5/4"
+     ],
+     "3": [
+      "-1"
+     ]
+    }
+   }
+  },
+  "both": {
+   "sizes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "layer_law_2T1_plus_sum_k_s_eq_2D": true,
+   "every_wire_read_k_times_and_link_is_D_plus_1_minus_k_half_T": true,
+   "reads_per_wire": 2,
+   "next_link_is_a_function_of_this_link": false,
+   "most_next_links_for_one_link": 4,
+   "T2_is_a_function_of_T0_T1": false,
+   "most_T2_for_one_pair": 3,
+   "first_order_coefficients_by_size_and_depth": {
+    "3": {
+     "1": [
+      "-1"
+     ],
+     "2": [
+      "5/4"
+     ],
+     "3": [
+      "-1"
+     ]
+    },
+    "4": {
+     "1": [
+      "-1"
+     ],
+     "2": [
+      "1"
+     ],
+     "3": [
+      "-1"
+     ]
+    },
+    "5": {
+     "1": [
+      "-1"
+     ],
+     "2": [
+      "5/4"
+     ],
+     "3": [
+      "-1"
+     ]
+    },
+    "6": {
+     "1": [
+      "-1"
+     ],
+     "2": [
+      "5/4"
+     ],
+     "3": [
+      "-1"
+     ]
+    },
+    "7": {
+     "1": [
+      "-1"
+     ],
+     "2": [
+      "5/4"
+     ],
+     "3": [
+      "-1"
+     ]
+    },
+    "8": {
+     "1": [
+      "-1"
+     ],
+     "2": [
+      "5/4"
+     ],
+     "3": [
+      "-1"
+     ]
+    }
+   }
+  },
+  "self-pred place over two ticks is 2*[own tick and heard bit]": true,
+  "self-pred sum over places is D": true,
+  "screw": {
+   "cases": [
+    {
+     "box": [
+      1,
+      1,
+      1
+     ],
+     "axis": 0,
+     "new_box": [
+      2,
+      1,
+      1
+     ],
+     "fed": 2,
+     "reads_per_wire": [
+      2
+     ]
+    },
+    {
+     "box": [
+      2,
+      1,
+      1
+     ],
+     "axis": 1,
+     "new_box": [
+      2,
+      2,
+      1
+     ],
+     "fed": 4,
+     "reads_per_wire": [
+      2
+     ]
+    },
+    {
+     "box": [
+      2,
+      2,
+      1
+     ],
+     "axis": 2,
+     "new_box": [
+      2,
+      2,
+      2
+     ],
+     "fed": 8,
+     "reads_per_wire": [
+      2
+     ]
+    },
+    {
+     "box": [
+      2,
+      2,
+      2
+     ],
+     "axis": 0,
+     "new_box": [
+      3,
+      2,
+      2
+     ],
+     "fed": 8,
+     "reads_per_wire": [
+      2
+     ]
+    },
+    {
+     "box": [
+      3,
+      2,
+      2
+     ],
+     "axis": 1,
+     "new_box": [
+      3,
+      3,
+      2
+     ],
+     "fed": 12,
+     "reads_per_wire": [
+      2
+     ]
+    }
+   ],
+   "law_2T1_plus_2T_plus_F_eq_2D": true
+  },
+  "floor gate": {
+   "consecutive": {
+    "law_2T1_eq_T_plus_leftover_plus_2D": true,
+    "first_order_by_width_and_depth": {
+     "2": {
+      "1": [
+       "1/2",
+       "1/2"
+      ],
+      "2": [
+       "0",
+       "0"
+      ],
+      "3": [
+       "0",
+       "0"
+      ]
+     },
+     "4": {
+      "1": [
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2"
+      ],
+      "2": [
+       "1/4",
+       "1/4",
+       "1/4",
+       "0"
+      ],
+      "3": [
+       "0",
+       "0",
+       "1/2",
+       "-1/2"
+      ]
+     },
+     "6": {
+      "1": [
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2"
+      ],
+      "2": [
+       "1/4",
+       "1/4",
+       "1/4",
+       "0",
+       "0",
+       "0"
+      ],
+      "3": [
+       "0",
+       "0",
+       "1/4",
+       "-1/4",
+       "-1/4",
+       "-1/2"
+      ]
+     },
+     "8": {
+      "1": [
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2"
+      ],
+      "2": [
+       "1/4",
+       "1/4",
+       "1/4",
+       "0",
+       "1/4",
+       "1/4",
+       "1/4",
+       "0"
+      ],
+      "3": [
+       "0",
+       "0",
+       "1/4",
+       "-1/4",
+       "1/8",
+       "-1/8",
+       "-1/8",
+       "3/8"
+      ]
+     }
+    }
+   },
+   "halves": {
+    "law_2T1_eq_T_plus_leftover_plus_2D": true,
+    "first_order_by_width_and_depth": {
+     "2": {
+      "1": [
+       "1/2",
+       "1/2"
+      ],
+      "2": [
+       "0",
+       "0"
+      ],
+      "3": [
+       "0",
+       "0"
+      ]
+     },
+     "4": {
+      "1": [
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2"
+      ],
+      "2": [
+       "3/8",
+       "3/8",
+       "3/8",
+       "3/8"
+      ],
+      "3": [
+       "5/8",
+       "1/8",
+       "1/8",
+       "3/8"
+      ]
+     },
+     "6": {
+      "1": [
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2"
+      ],
+      "2": [
+       "1/4",
+       "1/4",
+       "-1/4",
+       "0",
+       "1/4",
+       "0"
+      ],
+      "3": [
+       "-1/8",
+       "1/8",
+       "-1/8",
+       "1/2",
+       "1/4",
+       "-3/8"
+      ]
+     },
+     "8": {
+      "1": [
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2"
+      ],
+      "2": [
+       "3/8",
+       "3/8",
+       "3/8",
+       "3/8",
+       "3/8",
+       "3/8",
+       "3/8",
+       "3/8"
+      ],
+      "3": [
+       "59/128",
+       "59/128",
+       "59/128",
+       "59/128",
+       "59/128",
+       "59/128",
+       "59/128",
+       "59/128"
+      ]
+     }
+    }
+   },
+   "fold": {
+    "law_2T1_eq_T_plus_leftover_plus_2D": true,
+    "first_order_by_width_and_depth": {
+     "2": {
+      "1": [
+       "1/2",
+       "1/2"
+      ],
+      "2": [
+       "0",
+       "1"
+      ],
+      "3": [
+       "1/2",
+       "1/2"
+      ]
+     },
+     "4": {
+      "1": [
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2"
+      ],
+      "2": [
+       "0",
+       "0",
+       "1/4",
+       "1/4"
+      ],
+      "3": [
+       "1/8",
+       "-3/8",
+       "9/8",
+       "-3/8"
+      ]
+     },
+     "6": {
+      "1": [
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2"
+      ],
+      "2": [
+       "0",
+       "0",
+       "0",
+       "1/4",
+       "1",
+       "1/4"
+      ],
+      "3": [
+       "-1/16",
+       "3/16",
+       "-3/16",
+       "1/16",
+       "7/16",
+       "-1/8"
+      ]
+     },
+     "8": {
+      "1": [
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2",
+       "1/2"
+      ],
+      "2": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "1/4",
+       "1/4",
+       "1/4",
+       "1/4"
+      ],
+      "3": [
+       "1/8",
+       "1/8",
+       "-5/16",
+       "-5/16",
+       "1/16",
+       "1/16",
+       "-1/16",
+       "-1/16"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "B_entry_ticks": {
+  "lag 0": [
+   {
+    "layer": 0,
+    "functions": 4,
+    "sum": true,
+    "minus_sum": false,
+    "difference": false,
+    "minus_difference": false
+   },
+   {
+    "layer": 1,
+    "functions": 5,
+    "sum": false,
+    "minus_sum": true,
+    "difference": false,
+    "minus_difference": false
+   },
+   {
+    "layer": 2,
+    "functions": 6,
+    "sum": true,
+    "minus_sum": false,
+    "difference": false,
+    "minus_difference": false
+   },
+   {
+    "layer": 3,
+    "functions": 6,
+    "sum": false,
+    "minus_sum": true,
+    "difference": false,
+    "minus_difference": false
+   },
+   {
+    "layer": 4,
+    "functions": 6,
+    "sum": true,
+    "minus_sum": false,
+    "difference": false,
+    "minus_difference": false
+   }
+  ],
+  "lag 1": [
+   {
+    "layer": 0,
+    "functions": 3,
+    "sum": false,
+    "minus_sum": false,
+    "difference": false,
+    "minus_difference": false
+   },
+   {
+    "layer": 1,
+    "functions": 4,
+    "sum": false,
+    "minus_sum": false,
+    "difference": false,
+    "minus_difference": true
+   },
+   {
+    "layer": 2,
+    "functions": 5,
+    "sum": false,
+    "minus_sum": false,
+    "difference": true,
+    "minus_difference": false
+   },
+   {
+    "layer": 3,
+    "functions": 6,
+    "sum": false,
+    "minus_sum": false,
+    "difference": false,
+    "minus_difference": true
+   },
+   {
+    "layer": 4,
+    "functions": 6,
+    "sum": false,
+    "minus_sum": false,
+    "difference": true,
+    "minus_difference": false
+   }
+  ],
+  "lag 2": [
+   {
+    "layer": 0,
+    "functions": 3,
+    "sum": false,
+    "minus_sum": false,
+    "difference": false,
+    "minus_difference": false
+   },
+   {
+    "layer": 1,
+    "functions": 3,
+    "sum": false,
+    "minus_sum": false,
+    "difference": false,
+    "minus_difference": false
+   },
+   {
+    "layer": 2,
+    "functions": 4,
+    "sum": true,
+    "minus_sum": false,
+    "difference": false,
+    "minus_difference": false
+   },
+   {
+    "layer": 3,
+    "functions": 5,
+    "sum": false,
+    "minus_sum": true,
+    "difference": false,
+    "minus_difference": false
+   },
+   {
+    "layer": 4,
+    "functions": 6,
+    "sum": true,
+    "minus_sum": false,
+    "difference": false,
+    "minus_difference": false
+   }
+  ]
+ },
+ "C_gate_of_three": {
+  "gates_of_two_inputs_with_sign_a_sum_of_multiples_of_input_signs": [
+   "0000",
+   "0011",
+   "0101",
+   "1010",
+   "1100",
+   "1111"
+  ],
+  "row_of_gates_of_three": {
+   "gates": "1 to 6, every pattern",
+   "first_inputs_with_answers_is_2n01": true,
+   "second_inputs_with_answers_is_2n10": true,
+   "inputs_together_is_2(n00-n11)": true,
+   "difference_is_2(n01-n10)": true,
+   "answers_alone_leave_the_difference_open": true
+  },
+  "lossless_keeps_of_two_bits": 96,
+  "first_order_of_the_three_wires_together_(coef x, coef y) -> how many keeps": {
+   "('-1', '-1')": 4,
+   "('-1', '-2')": 4,
+   "('-1', '0')": 24,
+   "('-1', '1')": 4,
+   "('-1/2', '-1/2')": 4,
+   "('-1/2', '-3/2')": 16,
+   "('-1/2', '1/2')": 16,
+   "('-2', '0')": 4,
+   "('-3/2', '-3/2')": 2,
+   "('-3/2', '1/2')": 8,
+   "('0', '0')": 4,
+   "('0', '1')": 4,
+   "('1/2', '1/2')": 2
+  },
+  "example_keep_wires_(tables over 00,01,10,11)": {
+   "('-1', '-1')": [
+    "0010",
+    "1100"
+   ],
+   "('-1', '-2')": [
+    "1010",
+    "1110"
+   ],
+   "('-1', '0')": [
+    "0010",
+    "0110"
+   ],
+   "('-1', '1')": [
+    "0010",
+    "0011"
+   ],
+   "('-1/2', '-1/2')": [
+    "0010",
+    "0100"
+   ],
+   "('-1/2', '-3/2')": [
+    "0010",
+    "1110"
+   ],
+   "('-1/2', '1/2')": [
+    "0001",
+    "0010"
+   ],
+   "('-2', '0')": [
+    "1010",
+    "1011"
+   ],
+   "('-3/2', '-3/2')": [
+    "1010",
+    "1100"
+   ],
+   "('-3/2', '1/2')": [
+    "0010",
+    "1011"
+   ],
+   "('0', '0')": [
+    "0011",
+    "1101"
+   ],
+   "('0', '1')": [
+    "0001",
+    "0011"
+   ],
+   "('1/2', '1/2')": [
+    "0011",
+    "0101"
+   ]
+  },
+  "mixed_sign_keeps": 28
+ },
+ "D_rings": {
+  "sizes": "2 to 9, every start",
+  "all_gates_at_one_tick_is_TE_plus_TO": true,
+  "one_gate_one_lap_even_ring_is_TE_minus_TO": true,
+  "even_ring_two_laps_is_twice_one_lap": true,
+  "odd_ring_two_laps_is_nought": true,
+  "odd_ring_one_lap_is_alternating_sum_with_a_seam": true,
+  "fed_line_layer2_is_TA_minus_TB_layer3_its_minus": true
+ }
+}

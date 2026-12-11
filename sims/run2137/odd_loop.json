@@ -1,0 +1,8 @@
+{
+ "loop3_ok": {
+  "equal": 26880,
+  "opposite": 26880
+ },
+ "loop3_fail": 0,
+ "max_cliques_of_8_classes": 8640
+}

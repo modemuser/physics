@@ -1,0 +1,27 @@
+eight links, box 56, 43904 places; a body of turn m = 1
+at rest, by width:
+   width 2                                        written over the squares +0.6678;  taken back, as a share of what is written 1.57e-04;  where: mean distance   9.2
+   width 4                                        written over the squares +0.9091;  taken back, as a share of what is written 1.92e-15;  where: mean distance  32.8
+   width 8                                        written over the squares +0.9769;  taken back, as a share of what is written -0.00e+00;  where: mean distance   0.0
+pushed along x (width 4), by wave number:
+   k = 0.224                                      written over the squares +0.8164;  taken back, as a share of what is written 2.20e-14;  where: mean distance  31.6
+   k = 0.8                                        written over the squares -0.0580;  taken back, as a share of what is written 1.00e+00;  where: mean distance   7.6
+   k = 1.2                                        written over the squares -0.7234;  taken back, as a share of what is written 1.00e+00;  where: mean distance   6.5
+   k = 1.5                                        written over the squares -0.9608;  taken back, as a share of what is written 1.00e+00;  where: mean distance   6.5
+width 4 at rest, left to itself for 30 ticks (turn 1 everywhere):
+   tick 0                                         written over the squares +0.9091;  taken back, as a share of what is written 1.92e-15;  where: mean distance  32.8
+   tick 1                                         written over the squares +0.9017;  taken back, as a share of what is written 8.74e-12;  where: mean distance  28.9
+   tick 2                                         written over the squares +0.9991;  taken back, as a share of what is written 4.99e-14;  where: mean distance  31.9
+   tick 3                                         written over the squares +0.9173;  taken back, as a share of what is written 9.50e-18;  where: mean distance  36.1
+   tick 10                                        written over the squares +0.8866;  taken back, as a share of what is written 2.96e-14;  where: mean distance  33.4
+   tick 30                                        written over the squares +0.9752;  taken back, as a share of what is written 5.02e-17;  where: mean distance  40.0
+   written over the squares, tick by tick (first 8): +0.9091 +0.9017 +0.9991 +0.9173 +0.8953 +0.9966 +0.9259 +0.8902
+one amount on one link only (nothing like a body at rest):
+   a single amount                                written over the squares -0.7500;  taken back, as a share of what is written 1.00e+00;  where: mean distance  46.8
+   a single amount                                written over the squares -0.7500;  taken back, as a share of what is written 1.00e+00;  where: mean distance  46.8
+along an axis, the two branches of a body of turn 1: phase a tick E, and what is written over the squares
+   k = 0.000:  E = -1.000: -1.0000   |   E = +1.000: +1.0000   (my packet: cos 2k = +1.0000)
+   k = 0.224:  E = -1.016: -0.9652   |   E = +1.016: +0.9652   (my packet: cos 2k = +0.9013)
+   k = 0.800:  E = -1.185: -0.6328   |   E = +1.185: +0.6328   (my packet: cos 2k = -0.0292)
+   k = 1.200:  E = -1.374: -0.3109   |   E = +1.374: +0.3109   (my packet: cos 2k = -0.7374)
+   k = 1.500:  E = -1.533: -0.0596   |   E = +1.533: +0.0596   (my packet: cos 2k = -0.9900)

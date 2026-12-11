@@ -1,0 +1,2 @@
+  fall3d a=20 axis m=2.0 w=4: lambda_ray = 0.9822 ± 0.0007 [match]; vs GR rays 0.9442; g/gN 0.895 (rays 0.910); edge 0.0e+00; 858+3s
+  fall2d a=20 axis m=2.0 w=4: lambda_ray = 0.9982 ± 0.0009 [match]; vs GR rays 0.9554; g/gN 0.959 (rays 0.957); edge 0.0e+00; 4+1s

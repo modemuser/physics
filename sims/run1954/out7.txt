@@ -1,0 +1,124 @@
+==============================================================================================================
+ITEM 7 (a): k vectors with every mutual product -1 (plain linear algebra, exact)
+==============================================================================================================
+  k | roots (norm 2): Gram 3 I - J: eigenvalues; signature (+, -, 0); norm of the sum || null vectors (norm 0): Gram I - J: eigenvalues; signature; norm of the sum
+  1 | {2: 1}; (1, 0, 0); sum of norm 2 = k(3-k) || {0: 1}; (0, 0, 1); sum of norm 0 = -k(k-1)
+  2 | {3: 1, 1: 1}; (2, 0, 0); sum of norm 2 = k(3-k) || {-1: 1, 1: 1}; (1, 1, 0); sum of norm -2 = -k(k-1)
+  3 | {3: 2, 0: 1}; (2, 0, 1); sum of norm 0 = k(3-k) || {-2: 1, 1: 2}; (2, 1, 0); sum of norm -6 = -k(k-1)
+  4 | {-1: 1, 3: 3}; (3, 1, 0); sum of norm -4 = k(3-k) || {-3: 1, 1: 3}; (3, 1, 0); sum of norm -12 = -k(k-1)
+  5 | {-2: 1, 3: 4}; (4, 1, 0); sum of norm -10 = k(3-k) || {-4: 1, 1: 4}; (4, 1, 0); sum of norm -20 = -k(k-1)
+  6 | {-3: 1, 3: 5}; (5, 1, 0); sum of norm -18 = k(3-k) || {-5: 1, 1: 5}; (5, 1, 0); sum of norm -30 = -k(k-1)
+  So: two roots that meet span a positive plane and their sum is a root; three: one direction of no length (their sum, norm 0);
+  four: signature (3, 1), the sum time-like of norm -4; five: (4, 1), -10. Null vectors with products -1: two already give (1, 1); four give (3, 1), sum -12.
+
+==============================================================================================================
+ITEM 7 (b): existence. E8; the stack; four perpendicular chi on the four links at E12
+==============================================================================================================
+  E8: pairs with product -1: 6720; sets of three pairwise -1: 2240 (every one a closed triple, sum zero);
+      each pair lies in exactly one; sets of four pairwise -1: 0 (by hand: the sum would have norm -4 in a positive form).
+  the stack (E9): a root is (a, m) = a + m delta, products are E8's: three pairwise -1 are (a, m_1), (b, m_2), (c, m_3) with a + b + c = 0, any levels:
+      their sum is (m_1 + m_2 + m_3) delta: EVERY integer m occurs (m = 0: a closed triple; m not 0: an affine triangle). Four: none (the form is
+      positive semi-definite; 3 I - J at k = 4 has a negative direction).
+
+  E8: lines (a root with its opposite): 120; each perpendicular to 63 others; sets of four mutually perpendicular lines: 122850;
+      as sets of four roots (a sign for each): 1965600; frames of eight mutually perpendicular lines: 2025 (each line in 135:
+      the coordinator's 135 is this last number). The quaternion fours chi, I chi, J chi, K chi on file (CRY-1434; Lean CRY-1483) are perpendicular fours.
+      number of frames of eight containing a perpendicular four (first 3000 fours; core.lattice's line numbering): {0: 2989, 1: 10, 3: 1}
+
+  E12: four mutually perpendicular roots [(0, 0, 0, 0, 0, 0, 0, 1), (0, 0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 1, 0, 0, 0, 0), (1, 2, 2, 4, 4, 3, 2, 1)] one on each link: Gram [[2, -1, -1, -1], [-1, 2, -1, -1], [-1, -1, 2, -1], [-1, -1, -1, 2]]; signature (3, 1, 0); sum = (a_1+..+a_4, w): norm -4 = 8 + (-12)
+      checked on 53136 more fours with signs: always norm 2, products -1. Such foursomes (four perpendicular roots dealt to the four links): 1965600 x 24 = 47174400.
+
+  kinds (tick's frame; a line named by its root and its opposite) among the 122850 perpendicular fours: 181 multisets; lines by kind: {'Q/Qbar': 30, 'd^c/dbar': 30, 'L/Lbar': 20, 'u^c/ubar(u)': 15, 'e^c/ebar': 5, 'X': 6, 'nu^c/singlet': 10, 'gluon': 3, 'W': 1}
+        5760 x ('L/Lbar', 'Q/Qbar', 'd^c/dbar', 'u^c/ubar(u)')
+        5040 x ('L/Lbar', 'Q/Qbar', 'd^c/dbar', 'd^c/dbar')
+        4680 x ('L/Lbar', 'Q/Qbar', 'Q/Qbar', 'd^c/dbar')
+        2880 x ('L/Lbar', 'Q/Qbar', 'Q/Qbar', 'u^c/ubar(u)')
+        2880 x ('L/Lbar', 'Q/Qbar', 'X', 'd^c/dbar')
+        2700 x ('Q/Qbar', 'Q/Qbar', 'd^c/dbar', 'e^c/ebar')
+        2520 x ('Q/Qbar', 'Q/Qbar', 'd^c/dbar', 'u^c/ubar(u)')
+        2520 x ('L/Lbar', 'L/Lbar', 'Q/Qbar', 'd^c/dbar')
+        2250 x ('Q/Qbar', 'Q/Qbar', 'd^c/dbar', 'd^c/dbar')
+        2160 x ('Q/Qbar', 'X', 'd^c/dbar', 'nu^c/singlet')
+        2160 x ('Q/Qbar', 'd^c/dbar', 'd^c/dbar', 'e^c/ebar')
+        2160 x ('Q/Qbar', 'd^c/dbar', 'd^c/dbar', 'u^c/ubar(u)')
+      four of one kind: {('Q/Qbar', 'Q/Qbar', 'Q/Qbar', 'Q/Qbar'): 60, ('d^c/dbar', 'd^c/dbar', 'd^c/dbar', 'd^c/dbar'): 450, ('L/Lbar', 'L/Lbar', 'L/Lbar', 'L/Lbar'): 30}
+      number of perpendicular fours containing each kind: {'d^c/dbar': 85545, 'Q/Qbar': 86520, 'e^c/ebar': 20475, 'u^c/ubar(u)': 50505, 'nu^c/singlet': 38025, 'L/Lbar': 65880, 'X': 23400, 'gluon': 12285, 'W': 4095}
+
+  (e) the turn of four C4 = s_theta s_8 s_7 on the 240 roots: (orbit length, the mutual products inside the orbit): number of orbits
+      length 1, products (): 40 orbits
+      length 2, products (0,): 10 orbits
+      length 4, products (-2, -2, 0, 0, 0, 0): 1 orbits
+      length 4, products (-1, -1, -1, -1, 0, 0): 2 orbits
+      length 4, products (0, 0, 1, 1, 1, 1): 10 orbits
+      length 4, products (1, 1, 1, 1, 1, 1): 32 orbits
+      orbits of four that are mutually perpendicular: 0
+      for the matter roots (old labels; 128 roots): mutual products of the four generations C4^i alpha: {(1, 1, 1, 1, 1, 1): 128}
+
+==============================================================================================================
+ITEM 7 (c): which storey first holds k roots that all meet
+==============================================================================================================
+  E10, E8 parts NOT perpendicular: (a,0), (b,0), (c,n_1), (c,3 n_2) with a + b + c = 0: Gram [[2, -1, -1, -1], [-1, 2, -1, -1], [-1, -1, 2, -1], [-1, -1, -1, 2]]; signature (3, 1, 0); norm of the sum -4
+     So four roots that pairwise meet exist ALREADY AT E10 (predicted against the coordinator's hint): 'four that all meet' alone does not force E12.
+     each of the four is a real root of E10 (reduced to a simple root by node reflections): [True, True, True, True]
+     more at E10 (greedy, among 63412 real roots near the simple ones): a set of 8 roots pairwise -1 was reached; Gram signature (7, 1, 0)
+
+  k chi that pass each other in E8 (mutually perpendicular roots) and meet only through the pixel parts: each (a_i, x_i) is a root, so x_i is null,
+  and <x_i, x_j> = -1: k null vectors with Gram I - J, independent, of signature (k - 1, 1): they need a complement of rank at least k: E_(8+k).
+    storey | links | k | construction (a_i perpendicular, one on each link) | Gram 3I - J | signature | norm of the sum | complement
+    E10 | 2 | 2 | (a_i, n_i), i = 1..2 | True | (2, 0, 0) | 2 | signature (1, 1); k + 1 perpendicular chi on links: impossible (only 2 links' worth of rank)
+    E11 | 3 | 3 | (a_i, n_i), i = 1..3 | True | (2, 0, 1) | 0 | signature (2, 1); k + 1 perpendicular chi on links: impossible (only 3 links' worth of rank)
+    E12 | 4 | 4 | (a_i, n_i), i = 1..4 | True | (3, 1, 0) | -4 | signature (3, 1); k + 1 perpendicular chi on links: impossible (only 4 links' worth of rank)
+    E13 | 5 | 5 | (a_i, n_i), i = 1..5 | True | (4, 1, 0) | -10 | signature (4, 1); k + 1 perpendicular chi on links: impossible (only 5 links' worth of rank)
+  So: two chi each on its own link all meet: a line, 1 + 1, E10, their sum a root (norm 2); three: 2 + 1, E11, the sum light-like (norm 0);
+  four: a tetrahedron, 3 + 1, E12, the sum time-like (norm -4); five would be 4 + 1 at E13 (norm -10). Exact, by construction and by rank.
+
+==============================================================================================================
+ITEM 7 (d): the step of k chi that all meet: the product of their reflections
+==============================================================================================================
+  k = 2: char. polynomial on the span: {'x**2 + x + 1': 2}; order 3; largest eigenvalue modulus 1.0000000000; 2 orders give 2 distinct steps;
+         classes under source-to-sink moves (rotations of the word): 1; classes equal to their own reverse: 1
+  k = 3: char. polynomial on the span: {'(x - 1)**2*(x + 1)': 6}; order infinite; largest eigenvalue modulus 1.0000000000; 6 orders give 6 distinct steps;
+         classes under source-to-sink moves (rotations of the word): 2; classes equal to their own reverse: 0
+  k = 4: char. polynomial on the span: {'x**4 - 7*x**3 - 15*x**2 - 7*x + 1': 24}; order infinite; largest eigenvalue modulus 8.7946210475; 24 orders give 24 distinct steps;
+         classes under source-to-sink moves (rotations of the word): 6; classes equal to their own reverse: 0
+         k = 4: x**4 - 7*x**3 - 15*x**2 - 7*x + 1; real roots [0.113705865734, 8.79462104746]
+         the reversed order is the inverse: True; it is the first order carried by the relabelling 1234 -> 4321 (a symmetry of the tetrahedron, not one of its mirrors): True
+  k = 5: char. polynomial on the span: {'(x + 1)*(x**4 - 22*x**3 - 39*x**2 - 22*x + 1)': 120}; order infinite; largest eigenvalue modulus 23.6857024987; 120 orders give 120 distinct steps;
+         classes under source-to-sink moves (rotations of the word): 24; classes equal to their own reverse: 0
+  Classical (stated from memory, not checked at source: no network in this run): for a forest all Coxeter elements are conjugate (Coxeter;
+  Bourbaki, Lie V.6.1; Steinberg 1959); in general two Coxeter elements are conjugate exactly when their acyclic orientations are joined by
+  source-to-sink moves (Shi 1997-2001 for some families; Eriksson and Eriksson 2009 in general; also Speyer 2009, Macauley and Mortveit 2008).
+  With it: k = 2: one class (order 3; the two orders are inverse and conjugate by a mirror); k = 3: two classes, mirror images of each other: a hand;
+  k = 4: six classes = the cyclic orders of four = three necklaces (which two of the four are 'opposite') times a hand.
+  All orders have the same characteristic polynomial (any relabelling of the k chi is a symmetry of the Gram).
+  at E12 with (a_i, n_i): the product of the four reflections: char. polynomial (x - 1)**8*(x**4 - 7*x**3 - 15*x**2 - 7*x + 1)
+         growing eigenvalue 8.7946210475; its direction has norm 1.11e-15 (null: a light-like direction of the span);
+         on the four roots its coefficients are proportional to [-0.195811, -0.337203, -0.580692, -1.0]
+  three (the affine triangle; third root c + m delta, i.e. the pixel part -m n_1): the square of s_a s_b s_c:
+      m = +1: (s_a s_b s_c)^2 (v, level) = (v, level + m <v, a - c>) on all 240 roots: True  (a translation by m (a - c): the difference of the outer two mirrors)
+      m = +2: (s_a s_b s_c)^2 (v, level) = (v, level + m <v, a - c>) on all 240 roots: True  (a translation by m (a - c): the difference of the outer two mirrors)
+      m = -1: (s_a s_b s_c)^2 (v, level) = (v, level + m <v, a - c>) on all 240 roots: True  (a translation by m (a - c): the difference of the outer two mirrors)
+
+==============================================================================================================
+ADDENDUM to item 2: which classes the ten-mirror steps W s_b are
+==============================================================================================================
+  the nine with ONE NODE LEFT OUT (the Coxeter element of what is left of E9's diagram), against W s_b for b with |f(b)| = that node's mark:
+     node 0 left out (mark 1; E8): order 30, cyclotomics 30; same order, char. polynomial and rings on the roots as some W s_b with |f(b)| = 1: True
+     node 1 left out (mark 2; D8): order 14, cyclotomics 2.2.14; same order, char. polynomial and rings on the roots as some W s_b with |f(b)| = 2: True
+     node 2 left out (mark 3; A8): order 9, cyclotomics 3.9; same order, char. polynomial and rings on the roots as some W s_b with |f(b)| = 3: True
+     node 3 left out (mark 4; A7 + A1): order 8, cyclotomics 2.2.4.8; same order, char. polynomial and rings on the roots as some W s_b with |f(b)| = 4: True
+     node 4 left out (mark 6; A5 + A2 + A1): order 6, cyclotomics 2.2.3.3.6; same order, char. polynomial and rings on the roots as some W s_b with |f(b)| = 6: True
+     node 5 left out (mark 5; A4 + A4): order 5, cyclotomics 5.5; same order, char. polynomial and rings on the roots as some W s_b with |f(b)| = 5: True
+     node 6 left out (mark 4; D5 + A3): order 8, cyclotomics 2.2.4.8; same order, char. polynomial and rings on the roots as some W s_b with |f(b)| = 4: True
+     node 7 left out (mark 3; E6 + A2): order 12, cyclotomics 3.3.12; same order, char. polynomial and rings on the roots as some W s_b with |f(b)| = 3: True
+     node 8 left out (mark 2; E7 + A1): order 18, cyclotomics 2.2.18; same order, char. polynomial and rings on the roots as some W s_b with |f(b)| = 2: True
+     |f| = 1: classes of W s_b: 1; all of them among the node-left-out classes of that mark: True; orders [30]
+     |f| = 2: classes of W s_b: 2; all of them among the node-left-out classes of that mark: True; orders [14, 18]
+     |f| = 3: classes of W s_b: 2; all of them among the node-left-out classes of that mark: True; orders [9, 12]
+     |f| = 4: classes of W s_b: 1; all of them among the node-left-out classes of that mark: True; orders [8]
+     |f| = 5: classes of W s_b: 1; all of them among the node-left-out classes of that mark: True; orders [5]
+     |f| = 6: classes of W s_b: 1; all of them among the node-left-out classes of that mark: True; orders [6]
+     f = 0: classes of W s_b: [(6, '1.1.2.2.3.3'), (10, '1.1.2.2.5'), (12, '1.1.2.2.3.4'), (15, '1.1.3.5')]
+            the hub and one more node left out: [(6, '1.2.2.2.3.6'), (6, '1.2.3.3.3'), (6, '1.2.3.3.6'), (12, '1.2.2.2.3.4'), (30, '1.2.3.5')]; every f = 0 class among them: False
+
+written: out7.txt, results7.json

@@ -1,0 +1,5 @@
+=== Q2: IsTheClockBack (Zero D[j] array; live bit-crowd gating) ===
+2A_det_free      | norm_drift=6.6e-14 | dx=  -0.721 | sig_x=10.0->18.3 | v2_walk=0.000162 | v2(N_eff)=0.001605 | v2(alpha/omega)=0.002749
+2A_rnd_free      | norm_drift=4.4e-15 | dx=  +0.124 | sig_x=10.0->13.0 | v2_walk=0.000000 | v2(N_eff)=-0.000375 | v2(alpha/omega)=-0.000644
+2B_det_quotient  | norm_drift=3.0e-14 | dx=  -0.000 | sig_x=10.0->10.6 | v2_walk=0.000037 | v2(N_eff)=-0.000118 | v2(alpha/omega)=-0.000118
+2B_rnd_quotient  | norm_drift=1.5e-14 | dx=  +0.037 | sig_x=10.0->11.4 | v2_walk=0.000000 | v2(N_eff)=-0.000196 | v2(alpha/omega)=-0.000196

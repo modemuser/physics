@@ -1,0 +1,31 @@
+T1 real? 0.0 T1 orth 0.0
+K^2+1 0.0 K orth 0.0 K antisym 0.0 X^2-1 0.0
+U_orth                       max over k 8.88e-16
+XUX-U^T                      max over k 3.33e-16
+KUK^-1-U^T                   max over k 3.33e-16
+[K,U]                        max over k 1.52e+00
+WR_orth_0.3                  max over k 1.22e-15
+WC_unit_0.3                  max over k 9.99e-16
+cosLaw_real_0.3              max over k 8.88e-16
+cosLaw_cplx_0.3              max over k 1.33e-15
+spec_real_vs_cplx_0.3        max over k 1.78e-15
+sinh_orth_defect_0.3         max over k 4.77e-01
+WR_orth_0.9                  max over k 6.66e-16
+WC_unit_0.9                  max over k 6.66e-16
+cosLaw_real_0.9              max over k 8.88e-16
+cosLaw_cplx_0.9              max over k 2.00e-15
+spec_real_vs_cplx_0.9        max over k 2.00e-15
+sinh_orth_defect_0.9         max over k 2.21e+00
+single hand intertwiners K V = V^T K, dim: 0
+two-hand intertwiners dim: 2
+X in span 3.096374393840833e-15 K in span 3.096374393840833e-15 block-diagonal elements:  [np.False_, np.False_]
+rank of antisym parts 1 rank of sym parts 1
+antisym parts are intertwiners (resid): [np.float64(1.3877787807814457e-16), np.float64(2.220446049250313e-16)]
+candidate R_0                            G^2+1=0.0e+00  inverts U? resid 1.57  commutes with U? resid 1.36
+candidate R_1                            G^2+1=0.0e+00  inverts U? resid 1.47  commutes with U? resid 1.25
+candidate R_2                            G^2+1=0.0e+00  inverts U? resid 1.58  commutes with U? resid 1.35
+candidate Reps (fwd/bwd rot in hand)     G^2+1=0.0e+00  inverts U? resid 1.53  commutes with U? resid 1.38
+candidate L_0                            G^2+1=0.0e+00  inverts U? resid 1.58  commutes with U? resid 1.50
+candidate L_1                            G^2+1=0.0e+00  inverts U? resid 1.28  commutes with U? resid 1.22
+candidate L_2                            G^2+1=0.0e+00  inverts U? resid 1.42  commutes with U? resid 1.36
+rank of J_L,J_R, |K J K^-1 + J|, |K P K^-1 - P| : [(np.int64(6), np.int64(6), np.float64(6.800116025829084e-16), np.float64(9.992007221626409e-16)), (np.int64(6), np.int64(6), np.float64(8.881784197001252e-16), np.float64(1.9984014443252818e-15)), (np.int64(6), np.int64(6), np.float64(6.106226635438361e-16), np.float64(4.510281037539698e-16)), (np.int64(6), np.int64(6), np.float64(7.216449660063518e-16), np.float64(8.326672684688674e-16)), (np.int64(6), np.int64(6), np.float64(5.551115123125783e-16), np.float64(7.771561172376096e-16)), (np.int64(6), np.int64(6), np.float64(6.106226635438361e-16), np.float64(6.106226635438361e-16))]

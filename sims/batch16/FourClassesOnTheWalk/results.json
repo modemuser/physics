@@ -1,0 +1,230 @@
+{
+ "doublet_rings": {
+  "RA_all": [
+   2,
+   3,
+   6,
+   7,
+   13,
+   14,
+   16,
+   18,
+   22
+  ],
+  "RA_quark": [
+   6,
+   7,
+   13,
+   14
+  ],
+  "RA_lepton": [
+   2,
+   3,
+   16,
+   18,
+   22
+  ],
+  "RB_quark": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ]
+ },
+ "classes_labels": {
+  "('-b', 'even')": {
+   "RA": {
+    "flip_Q": 15,
+    "keep_Q": 0,
+    "flip_T3": 15,
+    "keep_T3": 0,
+    "flip_Y": 15,
+    "keep_Y": 0,
+    "flip_C": 15,
+    "keep_C": 0
+   },
+   "RB": {
+    "flip_Q": 0,
+    "keep_Q": 0,
+    "flip_T3": 3,
+    "keep_T3": 0,
+    "flip_Y": 0,
+    "keep_Y": 0,
+    "flip_C": 0,
+    "keep_C": 0
+   }
+  },
+  "('-b', 'odd')": {
+   "RA": {
+    "flip_Q": 0,
+    "keep_Q": 0,
+    "flip_T3": 0,
+    "keep_T3": 15,
+    "flip_Y": 15,
+    "keep_Y": 0,
+    "flip_C": 15,
+    "keep_C": 0
+   },
+   "RB": {
+    "flip_Q": 0,
+    "keep_Q": 0,
+    "flip_T3": 0,
+    "keep_T3": 0,
+    "flip_Y": 0,
+    "keep_Y": 0,
+    "flip_C": 0,
+    "keep_C": 0
+   }
+  },
+  "('+b', 'odd')": {
+   "RA": {
+    "flip_Q": 0,
+    "keep_Q": 0,
+    "flip_T3": 15,
+    "keep_T3": 0,
+    "flip_Y": 0,
+    "keep_Y": 15,
+    "flip_C": 0,
+    "keep_C": 15
+   },
+   "RB": {
+    "flip_Q": 0,
+    "keep_Q": 0,
+    "flip_T3": 0,
+    "keep_T3": 0,
+    "flip_Y": 0,
+    "keep_Y": 0,
+    "flip_C": 0,
+    "keep_C": 0
+   }
+  },
+  "('+b', 'even')": {
+   "RA": {
+    "flip_Q": 0,
+    "keep_Q": 15,
+    "flip_T3": 0,
+    "keep_T3": 15,
+    "flip_Y": 0,
+    "keep_Y": 15,
+    "flip_C": 0,
+    "keep_C": 15
+   },
+   "RB": {
+    "flip_Q": 0,
+    "keep_Q": 0,
+    "flip_T3": 0,
+    "keep_T3": 3,
+    "flip_Y": 0,
+    "keep_Y": 0,
+    "flip_C": 0,
+    "keep_C": 0
+   }
+  }
+ },
+ "walk_class_tests": {
+  "('-b', 'even')": {
+   "cls": "('-b', 'even')",
+   "tick": {
+    "I_inv_q": 0,
+    "X_inv_q": 0,
+    "KZT_T": 0,
+    "KZT_PT": 0,
+    "KX16_T": 0,
+    "KZCPT_T": 0,
+    "KZCPT_CPT": 0
+   },
+   "day23": {
+    "spec_I16_q": 15,
+    "spec_I16_mq": 15,
+    "KZT_rev_sh_q": 0,
+    "KZT_rev_sh_mq": 15,
+    "KZT_nosh_q": 0,
+    "quark6_spec_q": 15
+   },
+   "global_shift_neg": 15,
+   "global_shift_pos": 0
+  },
+  "('-b', 'odd')": {
+   "cls": "('-b', 'odd')",
+   "tick": {
+    "I_inv_q": 0,
+    "X_inv_q": 0,
+    "KZT_T": 0,
+    "KZT_PT": 1,
+    "KX16_T": 0,
+    "KZCPT_T": 0,
+    "KZCPT_CPT": 1
+   },
+   "day23": {
+    "spec_I16_q": 15,
+    "spec_I16_mq": 15,
+    "KZT_rev_sh_q": 0,
+    "KZT_rev_sh_mq": 15,
+    "KZT_nosh_q": 0,
+    "quark6_spec_q": 15
+   },
+   "global_shift_neg": 15,
+   "global_shift_pos": 0
+  },
+  "('+b', 'odd')": {
+   "cls": "('+b', 'odd')",
+   "tick": {
+    "I_inv_q": 0,
+    "X_inv_q": 0,
+    "KZT_T": 1,
+    "KZT_PT": 0,
+    "KX16_T": 0,
+    "KZCPT_T": 1,
+    "KZCPT_CPT": 0
+   },
+   "day23": {
+    "spec_I16_q": 15,
+    "spec_I16_mq": 15,
+    "KZT_rev_sh_q": 15,
+    "KZT_rev_sh_mq": 0,
+    "KZT_nosh_q": 1,
+    "quark6_spec_q": 15
+   },
+   "global_shift_neg": 0,
+   "global_shift_pos": 15
+  },
+  "('+b', 'even')": {
+   "cls": "('+b', 'even')",
+   "tick": {
+    "I_inv_q": 0,
+    "X_inv_q": 0,
+    "KZT_T": 0,
+    "KZT_PT": 0,
+    "KX16_T": 0,
+    "KZCPT_T": 0,
+    "KZCPT_CPT": 0
+   },
+   "day23": {
+    "spec_I16_q": 15,
+    "spec_I16_mq": 15,
+    "KZT_rev_sh_q": 15,
+    "KZT_rev_sh_mq": 0,
+    "KZT_nosh_q": 0,
+    "quark6_spec_q": 15
+   },
+   "global_shift_neg": 0,
+   "global_shift_pos": 15
+  }
+ }
+}

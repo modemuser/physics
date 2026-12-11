@@ -1,0 +1,23 @@
+B3 TheBooksOfAMerger (3D BCC L=32, B=30, M1=M2=3.8, R_src=3.5, M1+M2=7.60)
+====================================================================================
+  mode      sep     M_far    dM/M_sum    n_full   n_shell_pl   links_cross   core_bits(B*n)
+  pass_on  12.0    7.612   +0.0016        88         76           160           2640
+  pass_on   8.0    7.614   +0.0019       285        186           328           8550
+  pass_on   5.0    7.617   +0.0022       543        250           424          16290
+  pass_on   3.0    7.617   +0.0022       565        258           336          16950
+  pass_on   0.0    7.616   +0.0021       561        254           176          16830
+  clip     12.0    7.603   +0.0005        86         74           152           2580
+  clip      8.0    7.563   -0.0049       194        146           232           5820
+  clip      5.0    7.439   -0.0212       261        150           320           7830
+  clip      3.0    7.325   -0.0362       247        142           240           7410
+  clip      0.0    7.220   -0.0500       259        146           168           7770
+  refuse   12.0    7.737   +0.0181       258        178           344           7740
+  refuse    8.0    7.655   +0.0073       373        226           496          11190
+  refuse    5.0    7.593   -0.0010       499        246           248          14970
+  refuse    3.0    7.538   -0.0081       469        218           400          14070
+  refuse    0.0    7.518   -0.0108       459        224           512          13770
+
+Continuum three-book check under radiative mass loss f_rad = 0.046 (M_f = 0.954 * (M1+M2)):
+  1) Surface places / Area (S ~ M^2): A_f / (A1 + A2) = 1.8202 (> 1.0 -> GROWS, zero un-writing needed)
+  2) Interior bits (B_int ~ M^3):     V_f / (V1 + V2) = 3.4730 (> 1.0 -> GROWS, zero un-writing needed)
+  3) Marks fed / mass (M_marks ~ M):  M_f / (M1 + M2) = 0.9540 (< 1.0 -> shrinks by 4.6%; MUST un-write or radiate 4.6% of marks)

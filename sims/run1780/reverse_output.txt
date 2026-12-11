@@ -1,0 +1,23 @@
+[quark fits, real side amounts, hop weighting] 5 solutions
+  1200 comparisons (solutions x 5 candidates x 48 patterns); best cosines (1 = same pattern up to scale):
+    (0.9475095809109216, 'ring r', (1, -1, -2), (3, 1, 0), [0.079, 0.118, -0.197, -0.04, 0.25, -0.211])
+    (0.9475095809109216, 'ring r', (-1, 1, 2), (-3, -1, 0), [0.079, 0.118, -0.197, -0.04, 0.25, -0.211])
+    (0.901327770056952, 'ring r', (1, 3, 0), (-1, 1, -2), [0.264, 0.024, -0.288, 0.126, 0.131, -0.257])
+    (0.901327770056952, 'ring r', (-1, -3, 0), (1, -1, 2), [0.264, 0.024, -0.288, 0.126, 0.131, -0.257])
+    (0.8669481536971436, '1/r', (2, 4, 1), (-2, 0, -3), [0.079, 0.118, -0.197, -0.04, 0.25, -0.211])
+    (0.8669481536971436, '1/r', (-2, -4, -1), (2, 0, 3), [0.079, 0.118, -0.197, -0.04, 0.25, -0.211])
+  share with cosine > 0.9: 4 ; > 0.95: 0
+[quark fits, real side amounts, whole event weighting] 0 solutions
+  0 comparisons (solutions x 5 candidates x 48 patterns); best cosines (1 = same pattern up to scale):
+  share with cosine > 0.9: 0 ; > 0.95: 0
+[Koide both, complex side amounts on down (hop weighting)] 0 solutions
+  0 comparisons (solutions x 5 candidates x 48 patterns); best cosines (1 = same pattern up to scale):
+  share with cosine > 0.9: 0 ; > 0.95: 0
+chance that a random direction in the 4-dim space of mean-free (eta_u, eta_d) has cosine > 0.9 with a fixed one: 0.0191
+
+(ii) leptons with the same side amounts (e on d's roots, nu on u's): base e Koide (sqrt2, 2/9), nu dossier fit (sqrt2, 0.4783)
+  [hop] sin^2: 12 0.04546, 23 0.002899, 13 0.0002594 (guide 0.31, 0.55, 0.022); electron Koide Q 0.6624037 (unperturbed 0.6666667); m_e/m_tau 5.907e-5 (was 0.0002876)
+  [hop] sin^2: 12 0.04546, 23 0.002899, 13 0.0002594 (guide 0.31, 0.55, 0.022); electron Koide Q 0.6624037 (unperturbed 0.6666667); m_e/m_tau 5.907e-5 (was 0.0002876)
+  [hop] sin^2: 12 0.02522, 23 0.008204, 13 5.892e-5 (guide 0.31, 0.55, 0.022); electron Koide Q 0.6637047 (unperturbed 0.6666667); m_e/m_tau 4.302e-5 (was 0.0002876)
+  [hop] sin^2: 12 0.03775, 23 0.006148, 13 1.768e-5 (guide 0.31, 0.55, 0.022); electron Koide Q 0.6572135 (unperturbed 0.6666667); m_e/m_tau 0.0001153 (was 0.0002876)
+  [hop] sin^2: 12 0.02522, 23 0.008204, 13 5.892e-5 (guide 0.31, 0.55, 0.022); electron Koide Q 0.6637047 (unperturbed 0.6666667); m_e/m_tau 4.302e-5 (was 0.0002876)

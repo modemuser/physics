@@ -1,0 +1,12 @@
+K^2=-1                                   0.00e+00
+K^T=-K                                   0.00e+00
+X^2=1                                    0.00e+00
+K=XZ                                     0.00e+00
+XK+KX                                    0.00e+00
+U orth                                   4.44e-16
+KU=U^T K                                 4.44e-16
+XU=U^T X                                 4.44e-16
+W orth                                   6.66e-16
+W+W^T=c(U+U^T)                           2.22e-16
+(aX+bK)^2                                1.78e-15
+sorted cos omega vs cos m cos phi        9.99e-16

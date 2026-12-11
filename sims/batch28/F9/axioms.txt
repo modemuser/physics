@@ -1,0 +1,4 @@
+'Physics.Attach.Batch28.EachChiTakesAStorey.each_chi_takes_a_storey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.EachChiTakesAStorey.orbit_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.EachChiTakesAStorey.no_more_than_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.EachChiTakesAStorey.sum_sq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

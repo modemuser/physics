@@ -1,0 +1,3 @@
+'Physics.Attach.Batch26.ThirtyTwo.thirty_two_spacelike_and_labels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,33 @@
+{
+  "light": {
+    "m": 0.0,
+    "n_ticks": 12000,
+    "norm_drift": 3.774758283725532e-15,
+    "j0": 240,
+    "N0": 0.6,
+    "j_min_reached": 39.99999999999988,
+    "N_min_reached": 0.0,
+    "t_at_min": 8500,
+    "j_final": 39.99999999999988,
+    "p_in_horizon_queue_final": 0.999999999999997,
+    "p_R_final": 0.0,
+    "turned_back": false
+  },
+  "massive": {
+    "m": 0.7,
+    "n_ticks": 22000,
+    "norm_drift": 1.5143442055887135e-13,
+    "j0": 240,
+    "N0": 0.6,
+    "j_min_reached": 170.345423024229,
+    "N_min_reached": 0.3910363503549211,
+    "t_at_min": 3750,
+    "j_final": 194.8340943363073,
+    "p_in_horizon_queue_final": 0.00011545493661351329,
+    "p_R_final": 0.45862075390842755,
+    "turned_back": true
+  },
+  "N_turn_pred": 0.172018866202963,
+  "j_turn_pred": 97.33962206765433,
+  "elapsed_s": 6.2194530963897705
+}

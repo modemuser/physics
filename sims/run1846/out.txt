@@ -1,0 +1,64 @@
+== 1. u_k = (k-1) theta + 2 N_k, k = 1..6
+k=1 (E9): norm u = 0 (= -2(k^2-1) = 0); gcd of coordinates 2 -> primitive norm 0; generator of (E7 + tail A_k)-perp: True; <alpha,u> over the 240 roots {0: 240} (= (k-1)<alpha,theta>); <n_j,u> = [0]; <beta_j,u> = [0]; <n_i-n_j,u> all 0: True; complement of tail A_k: rank 8, det 0; [M : E7 + Z u_prim] = 1
+k=2 (E10): norm u = -6 (= -2(k^2-1) = -6); gcd of coordinates 1 -> primitive norm -6; generator of (E7 + tail A_k)-perp: True; <alpha,u> over the 240 roots {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1} (= (k-1)<alpha,theta>); <n_j,u> = [-2, -2]; <beta_j,u> = [0, 0]; <n_i-n_j,u> all 0: True; complement of tail A_k: rank 8, det -3; [M : E7 + Z u_prim] = 2
+k=3 (E11): norm u = -16 (= -2(k^2-1) = -16); gcd of coordinates 2 -> primitive norm -4; generator of (E7 + tail A_k)-perp: True; <alpha,u> over the 240 roots {-4: 1, -2: 56, 0: 126, 2: 56, 4: 1} (= (k-1)<alpha,theta>); <n_j,u> = [-4, -4, -4]; <beta_j,u> = [0, 0, 0]; <n_i-n_j,u> all 0: True; complement of tail A_k: rank 8, det -8; [M : E7 + Z u_prim] = 1
+k=4 (E12): norm u = -30 (= -2(k^2-1) = -30); gcd of coordinates 1 -> primitive norm -30; generator of (E7 + tail A_k)-perp: True; <alpha,u> over the 240 roots {-6: 1, -3: 56, 0: 126, 3: 56, 6: 1} (= (k-1)<alpha,theta>); <n_j,u> = [-6, -6, -6, -6]; <beta_j,u> = [0, 0, 0, 0]; <n_i-n_j,u> all 0: True; complement of tail A_k: rank 8, det -15; [M : E7 + Z u_prim] = 2
+k=5 (E13): norm u = -48 (= -2(k^2-1) = -48); gcd of coordinates 2 -> primitive norm -12; generator of (E7 + tail A_k)-perp: True; <alpha,u> over the 240 roots {-8: 1, -4: 56, 0: 126, 4: 56, 8: 1} (= (k-1)<alpha,theta>); <n_j,u> = [-8, -8, -8, -8, -8]; <beta_j,u> = [0, 0, 0, 0, 0]; <n_i-n_j,u> all 0: True; complement of tail A_k: rank 8, det -24; [M : E7 + Z u_prim] = 1
+k=6 (E14): norm u = -70 (= -2(k^2-1) = -70); gcd of coordinates 1 -> primitive norm -70; generator of (E7 + tail A_k)-perp: True; <alpha,u> over the 240 roots {-10: 1, -5: 56, 0: 126, 5: 56, 10: 1} (= (k-1)<alpha,theta>); <n_j,u> = [-10, -10, -10, -10, -10, -10]; <beta_j,u> = [0, 0, 0, 0, 0, 0]; <n_i-n_j,u> all 0: True; complement of tail A_k: rank 8, det -35; [M : E7 + Z u_prim] = 2
+
+== 2. the tick's gain and W, b (k = 4)
+W (label turn of the tick): order 30 ; char poly (x - 1)*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)
+fixed space of W in E8: dim 1 ; basis [[3, 6, 8, 15, 10, 6, 3, 1]]
+b = [3, 6, 8, 15, 10, 6, 3, 1] ; <b,b> = 30 ; W b = b: True
+T_1 alpha = W alpha + g(alpha) n_1 on all 240 roots: True ; g multiplicities {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+g(alpha) = <alpha, v>, v (root coordinates) = [-2, -3, -4, -5, -4, -3, -2, -1] ; <v,v> = 2 ; linear fit exact on 240: True
+v = sgn W^m theta for (sgn, m) = [(1, 29)] (g = <alpha, v>);  theta = [2, 3, 4, 6, 5, 4, 3, 2] ; Wtheta = [0, 0, 0, 0, 0, 0, 0, -1] = -alpha_8: True
+(sgn, a, c) with g(alpha) = sgn <W^a alpha, W^c theta> on all 240: [(1, 0, 29), (1, 1, 0), (1, 2, 1), (1, 3, 2), (1, 4, 3), (1, 5, 4), (1, 6, 5), (1, 7, 6), (1, 8, 7), (1, 9, 8), (1, 10, 9), (1, 11, 10)] ... total 30
+g + <alpha,theta> takes values [-2, -1, 0, 1, 2] (not identically 0: g is not -<alpha,theta>)
+<v, theta> = -1 ; <v, b> = 1 ; v - (-theta)... v + theta = [0, 0, 0, 1, 1, 1, 1, 1] norm 2
+f(theta) = <theta, b> at the project's order = 1 ; f(alpha) = <alpha, b> distribution over roots: {-6: 5, -5: 6, -4: 15, -3: 20, -2: 30, -1: 30, 0: 28, 1: 30, 2: 30, 3: 20, 4: 15, 5: 6, 6: 5}
+
+== 3. f(theta) for the 256 orders of the tick (run 1828 rows: b coordinates)
+<theta, b> over 256 orders: {-1: 128, 1: 128}
+orders with f(theta) = 0: 0 ; the project's all-outward 11111111 has f(theta) = [1]
+k=4: <u,b> = 3 = 3 f(theta); norms: u+b 6 u-b -6 (= -+ 6 f(theta) when 30-30 cancel: 6 f = 6 )
+  f(theta) = -1: Gram of (b,u) = [[30, -3], [-3, -30]], det -909; primitive null (x,y) with x b + y u null, |x|,|y| <= 60: []
+  f(theta) = 1: Gram of (b,u) = [[30, 3], [3, -30]], det -909; primitive null (x,y) with x b + y u null, |x|,|y| <= 60: []
+span{b, u}: gcd of 2x2 minors (saturation index) = 1 ; Gram det of (b,u) = -909
+null vectors x b + y theta + z N (primitive triples, |.| <= 30) at the project's order, f(theta) = 1 : 0 ; first []
+   fixed by the S_4 of links: all of them (b, theta, N are fixed); fixed by W (W b = b, W theta = -alpha_8, W N = N): only y = 0: [] ; with y = 0 null: 30x^2 = 12 z^2 i.e. 5x^2 = 2 z^2: no rational solution: True
+
+== 4. span{b, N_k}: 30 x^2 = k(k-1) y^2
+k with 30 k (k-1) a perfect square, k <= 399: [1, 6, 121]
+Pell x^2 - 120 y^2 = 1, x = 2k - 1: (k, y) = [(6, 1), (121, 22), (2646, 483), (58081, 10604)]
+   corrected recursion (x, y) -> (11 x + 120 y, x + 11 y): (k, y) = [(6, 1), (121, 22), (2646, 483), (58081, 10604), (1275126, 232805)]
+k=6 (E14): <N,N> = -30 ; <b+N,b+N> = 0 ; primitive (gcd of coordinates): 1 ; <b+N, E8 roots> = f(alpha): nonzero (the null vector has a label part b)
+   W (x) 1 and the S_6 of links (reflections n_i - n_j) are isometries: True ; fix b+N: True
+   E(b+N, n_1-n_2): isometry True ; T* = (W (x) 1) E: on the 240 roots the E8 part of T* alpha is W alpha: False ; link part of T* alpha = f(alpha) (n_1 - n_2): False ; commutes with W (x) 1: True ; commutes with the S_6 reflections s_(n_i-n_i+1): [False, False, True, True, True] (only those fixing n_1 - n_2: S_2 x S_4)
+   roots of E8 with <alpha,b> = 0: 28 (these are not moved by the shear part)
+   E(b+N, v) with v = a root of E8 orthogonal to b: E8-part of image has norm != 2 for 214 of 240 roots (the label leaves E8 roots: not 'label part W')
+   pure shear T alpha = W alpha + g(alpha)(b + N) on E8: isometry conditions g_i f_j + g_j f_i = 0 (all i <= j) with f_i = [-2, -3, -2, 6, -1, -1, -1, -1] -> solutions: [{g1: 0, g2: 0, g3: 0, g4: 0, g5: 0, g6: 0, g7: 0, g8: 0}] (only g = 0)
+
+== 5. the four ticks and W acting on u (k = 4), split coordinates
+T_j isometries: True
+T_j u - u (j=1..4): [[6, 9, 12, 18, 15, 12, 9, 3, 3, 0, 0, 0], [6, 9, 12, 18, 15, 12, 9, 3, 0, 3, 0, 0], [6, 9, 12, 18, 15, 12, 9, 3, 0, 0, 3, 0], [6, 9, 12, 18, 15, 12, 9, 3, 0, 0, 0, 3]]
+<T_j u, u>: [-39, -39, -39, -39] ; norms of T_j u: [-30, -30, -30, -30]
+T_i T_j^-1 u = u for all 12: True ; T_i T_j^-1 fix N? False ; fix theta? [False, False, False]
+T_j^30 u - u: [[18, 36, 48, 90, 60, 36, 18, 6, 93, 0, 0, 0], [18, 36, 48, 90, 60, 36, 18, 6, 0, 93, 0, 0], [18, 36, 48, 90, 60, 36, 18, 6, 0, 0, 93, 0], [18, 36, 48, 90, 60, 36, 18, 6, 0, 0, 0, 93]]
+T_1^30 = E(n_1, -b) exactly: True ; E(n_1,-b) u = u + <u,n_1>(-b) - <u,-b> n_1 - 15 <u,n_1> n_1: [18, 36, 48, 90, 60, 36, 18, 6, 93, 0, 0, 0] with <u,n_1> = -6
+(W (x) 1) u - u = [-6, -9, -12, -18, -15, -12, -9, -9, 0, 0, 0, 0] ; <W u, u> = -57 ; norm W u = -30
+sum of the 30 images W^m u = [9, 18, 24, 45, 30, 18, 9, 3, 60, 60, 60, 60] = 60 N + 3 * (sum W^m theta) ; norm -42930 ; = 30 * (2 N + 3 P theta) with P theta = projection of theta on b: (f(theta)/30) b =  1/30 b
+   check 60 N + 90 (f/30) b = ['9', '18', '24', '45', '30', '18', '9', '3', '60', '60', '60', '60']
+fixed space of T_1^30 = E(n_1, -b): dim 10; basis [[-3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [-1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [3, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [-1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0], [-1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0], [-1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0], [-1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 1]]
+fixed space of T_1 (one tick): dim 3 ; basis [[0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 1]]
+
+== 6. mechanism candidates for -30 = -<b,b>
+k: norm u_k = -2 dim SU(k) = {1: 0, 2: -6, 3: -16, 4: -30, 5: -48, 6: -70, 7: -96, 8: -126, 9: -160, 10: -198, 11: -240, 12: -286} ; equals -h(E8) = -30 only at k = 4: [4]
+  k=1: det Gram(L_k) = 0 (= -(k-1) = 0); det A_k = 2; |det A_k det L_k| = 0 = k^2-1 = 0; det complement from item 1 = 0
+  k=2: det Gram(L_k) = -1 (= -(k-1) = -1); det A_k = 3; |det A_k det L_k| = 3 = k^2-1 = 3; det complement from item 1 = -3
+  k=3: det Gram(L_k) = -2 (= -(k-1) = -2); det A_k = 4; |det A_k det L_k| = 8 = k^2-1 = 8; det complement from item 1 = -8
+  k=4: det Gram(L_k) = -3 (= -(k-1) = -3); det A_k = 5; |det A_k det L_k| = 15 = k^2-1 = 15; det complement from item 1 = -15
+  k=5: det Gram(L_k) = -4 (= -(k-1) = -4); det A_k = 6; |det A_k det L_k| = 24 = k^2-1 = 24; det complement from item 1 = -24
+  k=6: det Gram(L_k) = -5 (= -(k-1) = -5); det A_k = 7; |det A_k det L_k| = 35 = k^2-1 = 35; det complement from item 1 = -35
+A4 vectors (q^p, (-p)^q), p + q = 5: norms pq(p+q): {'(1,4)': 20, '(2,3)': 30, '(3,2)': 30, '(4,1)': 20} ; (3,2) -> 30 (the tick's b = (2,2,2,-3,-3)); (4,1) -> 20 (the links' split inside the tail A4); u has no such form: u is orthogonal to the tail A4 (item 1)
+W^15 = s_gamma for gamma = [(-1, -2, -2, -3, -2, -2, -1, -1), (1, 2, 2, 3, 2, 2, 1, 1)] ; <gamma, theta> = [-1, 1] ; <gamma, b> = [0, 0]

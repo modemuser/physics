@@ -1,0 +1,9 @@
+{
+ "total_classical": 3.9474383667373854,
+ "total_dephased": 3.9474383667373867,
+ "total_coherent": 3.9474383667373862,
+ "max_rel_dev_dephased_vs_classical": 0.014384669316100555,
+ "median_z": 0.7926549921153281,
+ "frac_z_gt_3": 0.02242152466367713,
+ "max_rel_dev_coherent_vs_classical": 9.856311890487772
+}

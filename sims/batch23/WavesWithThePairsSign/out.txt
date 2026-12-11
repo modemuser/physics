@@ -1,0 +1,14 @@
+=== B3: WavesWithThePairsSign ===
+  T-mirror (-E, p)  : Tr(eta H) = -2*px**2 - 2*py**2 - 2*pz**2, H:H = 2*px**4 + 4*px**2*py**2 + 4*px**2*pz**2 + 2*py**4 + 4*py**2*pz**2 + 2*pz**4, 2 H:H - c (Tr H)^2 = -4*c*(px**2 + py**2 + pz**2)**2 + 4*px**4 + 8*px**2*py**2 + 8*px**2*pz**2 + 4*py**4 + 8*py**2*pz**2 + 4*pz**4 | Tr(H_bar) = 2*px**2 + 2*py**2 + 2*pz**2
+  P-mirror (E, -p)  : Tr(eta H) = 2*px**2 + 2*py**2 + 2*pz**2, H:H = 2*px**4 + 4*px**2*py**2 + 4*px**2*pz**2 + 2*py**4 + 4*py**2*pz**2 + 2*pz**4, 2 H:H - c (Tr H)^2 = -4*c*(px**2 + py**2 + pz**2)**2 + 4*px**4 + 8*px**2*py**2 + 8*px**2*pz**2 + 4*py**4 + 8*py**2*pz**2 + 4*pz**4 | Tr(H_bar) = -2*px**2 - 2*py**2 - 2*pz**2
+  PT-mirror (-E, -p): Tr(eta H) = 0, H:H = 0, 2 H:H - c (Tr H)^2 = 0 | Tr(H_bar) = 0
+
+Verdict on Batch 22 P2:
+  1. For BOTH chi_T = (-E, p) and chi_P = (E, -p), Tr(eta H) = +-2 (p^2) != 0 and H:H = 2 (p^2)^2.
+     Wait: in Q_c = 2 (H:H) - c (Tr H)^2 = (1 - c) * (chi . chi')^2, Q_1 = 0 vanishes for c = 1 ONLY
+     IF one ALREADY imposes the sign-flipped metric trace quadratic 2 H:H - c (Tr H)^2 and asks Q_c = 0 on single null pairs.
+  2. The time-reversed mirror chi_T = (-E, p) flips the sign of (chi . chi_T) (-2 E^2 vs +2 E^2 for chi_P),
+     which enters linearly in chi . chi' AND leaves (chi . chi')^2 IDENTICAL (both positive 4 E^4).
+  3. Crucially: the symmetric product H = (chi o chi_T + chi_T o chi)/2 does NOT automatically equal the
+     trace-reversed tensor H - (1/2) eta Tr(H), and does NOT derive the Einstein-Hilbert/Fierz-Pauli
+     relative coefficient -1 (in 2 Tr - (Tr)^2) or -1/2 (in H - (1/2) eta Tr H) without imposing Q(null pair) = 0 as an extra postulate.

@@ -1,0 +1,75 @@
+# Run 1525 Lab Notes: Zero-Partition Lockout Sequence, `a_1 >= 2` Descent Obstruction, `E10` Census to `M^2 = 60`, and `K_11` / `K_12` Orbits
+
+Date: 28 Nov 2026.
+Clean crystal only (`tower/e8.py`, `tower/stack.py`, plus prior clean records `CRY-281`, `CRY-293` / `Physics/Billiard/MirrorLadder.lean`, `CRY-297`, `CRY-302` / `sims/run1520`, `sims/run1521`, `sims/run1524`).
+Pure Python 3.9 stdlib (`python3`, exact integers and `Fraction`; no `.venv`, no `numpy`, no `sympy`).
+
+## Searched first
+
+Carried from coordinator pre-run searches:
+1. `"sigma4 partition cutoff involution Clifford"` -> 0 records.
+2. `"stabilizer Siegel Weyl pocket triality"` -> 0 records.
+3. Prior clean-crystal records: `CRY-281`, `CRY-293` (`MirrorLadder.lean`), `CRY-297` (`run 1515`), `CRY-302` (`run 1520`), `run 1521` (Partition Cutoff Theorem and `M^2 = 2..42` lockout classification, finding `m_web in {1, 4, 7, 13, 19}` locked by zero partitions and 4 exceptional `a_1 >= 2` locked orbits `2*w_1`, `2*w_1 + w_10`, `2*w_1 + w_9`, `3*w_1`), and `run 1524` (`Omega(m) / Omega(1) = sigma_4(m)` for `m = 1..21`, `M^2 = 2..42`).
+
+## What is put in
+
+- `E8` diagram in Bourbaki order (`tower/e8.py`), `E9` (closing node, the ninth mirror where the flat stack meets `E8`), `E10` (`stack.C10`, `det = -1`), and long-arm extensions `E_(10+m)` (`m >= 1`) appending nodes `11..10+m` in a chain (`(10, 11), ..., (9+m, 10+m)`).
+- Orthogonal split `E_(10+m) = E10 + A_m`: `y_10 = pr_10(c) = c[:10] + k_1 * DELTA10` and `k = c[10:]`, giving `pair_N(c, c) = pair_10(y_10, y_10) + qA_m(k)`, where `qA_m(k) = k_1^2 + (k_1 - k_2)^2 + ... + k_m^2`.
+- `A_m` Partition Cutoff Theorem (`run 1521`): `y_0 in K_10` (`M^2 = 2*m_web > 0`) lifts to a real root at some rung `E_(10+m)` iff `(y_0, k(d))` is a positive real root of `E_(10+s)` for some integer partition `d = (d_1 >= ... >= d_s >= 1)` satisfying `(sum d_j)^2 + sum d_j^2 = 2*m_web + 2` (`k_j = sum_{i >= j} d_i`).
+- Fundamental chamber `K_N = {y in Z^N : a_i = -pair_N(y, alpha_i) >= 0 for i = 1..N}` with `W_N = -C_N^(-1)` (`det(C_10) = -1`, `det(C_11) = -2`, `det(C_12) = -3`), stabilizer `Stab_{W(E_N)}(y) = W_J` (`J = {i : a_i = 0}`, **textbook** Tits cone theorem).
+- Physics comparisons ("mass shell", "Siegel-Minkowski weight") are marked **shape, not a result**.
+
+## Predictions (written before executing `run.py`)
+
+### P1: Complete zero-partition lockout sequence (`m_web = 1..500`, checked to `2000`) and constructive covering theorem
+- **P1a (Finite lockout set):** Because `n^2 + n <= (sum d_j)^2 + sum d_j^2` and partitions of `n` cover all even values in `[n^2 + n, n^2 + 3n]` once `n` is large enough, there is a FINITE largest zero-partition shell `m_max`.
+- **P1b (Gauss Eureka upper bound `m_max <= 34`, by hand before running):** Writing `d = (x_1 + 1, x_2 + 1, x_3 + 1, 1, ..., 1)` with `sum d_j = n` gives `qA(d) = n^2 + n + 2*(T(x_1) + T(x_2) + T(x_3))`, where `T(x) = x*(x+1)/2`. By Gauss's three-triangular-number theorem (**textbook**), every `N in 0..n` is `T(x_1) + T(x_2) + T(x_3)`, and by Cauchy-Schwarz `2*N >= (sum x_i)^2 / 3 + sum x_i`. For every `n >= 8`, `(n - 2)^2 + 3*(n - 2) = n^2 - n - 2 > 6*n`, forcing `x_1 + x_2 + x_3 <= n - 3`, so `d` is always a valid partition of `n`. Since `n = 8` starts at `qA = 72 = 2*35 + 2`, EVERY `m_web >= 35` admits at least one valid partition, so **`m_max <= 34`** (zero additional locked `m_web` exist in `35..2000`).
+- We will also record `s_min(m_web)` and partition multiplicity for `m_web = 1..50`.
+
+### P2: Extending `E10` census & `sigma_4(m)` to `M^2 = 44..60` (`m = 22..30`), and exact obstruction for `a_1 >= 2` locked orbits
+- **P2a (`sigma_4(m)` extension):** Extending `K_10` enumeration to `M^2 = 2..60` (`m = 1..30`), raw orbit counts will show further drops at odd `m` (such as `m = 23, 25, 29`), while `Omega(m)` will be strictly increasing and `Omega(m) / Omega(1) == sigma_4(m)` will hold identically as exact `Fraction` values for ALL `m = 1..30`.
+- **P2b (`M^2 = 44..60` real-root classification and `a_1 >= 2` obstruction):** Applying the Partition Cutoff Theorem across `M^2 = 2..60` will reveal additional exceptional `a_1 >= 2` (and possibly higher `a_1` or boundary) orbits that pass both the partition existence test and `L >= min k_1` yet fail during Weyl descent.
+- **P2c (Comparison of `2*w_1` vs `2*w_8`):** In `m_web = 8` (`k = [3]`), `2*w_1` has `L = 4`, so `s_11` fires with `pair_11 = 2*3 - 4 = 2`, projecting `y' = pr_10(s_11(c)) = 2*w_1 - 2*DELTA10` directly onto the null cone `nrm(y') = -16 + 2*2*4 = 0`, and subsequent `s_10..s_1` descent overshoots `c_11` to `-1` because `2*w_1` retains a non-zero `E8` coweight part `-2*w_1^(E8)`. By contrast, `2*w_8` (`M24_6`, `k = [4, 1]`) also hits `nrm(y') = -24 + 2*3*4 = 0` after `s_11`, yet `y' = 3*DELTA10 + 2*e_9 + 4*e_10` has **zero `E8` part**, allowing clean reduction to a simple root. We will trace every step on `2*w_1`, `2*w_1 + w_10`, `2*w_1 + w_9`, `3*w_1`, any new `M^2 = 44..60` exceptions, and `2*w_8` to verify the exact algebraic rule.
+
+### P3: `K_11` (`E11`, `det = -2`) and `K_12` (`E12`, `det = -3`) body-orbit counts and stabilizer weights
+- **P3a (Non-compactness of unrestricted `K_11` and `K_12`, proved by hand before running):** Because `w_11` in `E11` is spacelike (`w_11 = (1, 3/2, 2, 3, 5/2, 2, 3/2, 1, 1/2, 0, -1/2)`, `pair_11(w_11, w_11) = +1/2`, `M^2(w_11) = -1/2 < 0`), unrestricted `K_11 intersect Z^{11}` with `M^2 = 2*m` (`m >= 1`) is **INFINITE**! Explicitly, for every integer `t >= 0`, `y(t) = ((t^2 + t + m + 1)*DELTA10 + e_10, -t)` lies in `K_11 intersect Z^{11}` (`a = (0..0, 1, t^2 + m - 1, 2*t + 1)`), has `M^2 = 2*m`, and has finite stabilizer `W(E8)` (`696,729,600`), so unrestricted `Omega_{E11}(m)` diverges to `+infinity` (and likewise in `E12` via `(..., -t, -t)`).
+- **P3b (Finiteness of `k >= 0` and `y >= 0` crystal cones, and absence of infinite stabilizers at `M^2 > 0`):** Restricting to the forward-tail cone `k >= 0` (`y[10:] >= 0`) or the positive crystal cone `y in K_N intersect Z_{>=0}^N` gives FINITE orbit counts for every `m >= 1`: specifically, in `E11` with `k_1 >= 0`, `M^2_{E10}(y_10) >= L(y_10)^2` and `2*k_1 <= L(y_10)` force `M^2_{E10}(y_10) <= 4*m` and `0 <= k_1 <= isqrt(m)`; in `E12` with `k_1, k_2 >= 0`, `M^2_{E10}(y_10) <= 6*m`. Furthermore, checking all `2^11` subsets of `E11` and `2^12` subsets of `E12` will confirm that deleting any node in `1..9` leaves a finite ADE diagram, so EVERY `M^2 > 0` orbit in `K_11` and `K_12` has a **finite ADE stabilizer** (infinite stabilizers occur only at `M^2 <= 0`).
+- **P3c (No simple `sigma_k(m)` law on `k >= 0` or `y >= 0` slices):** Because `W(E11)` has infinite index in `O^+(L_11)` and `k_1 >= 0` / `y >= 0` is a non-Weyl-invariant truncation, we predict `Omega_{E11}^{k>=0}(m)` and `Omega_{E11}^{y>=0}(m)` (`m = 1..8`) will NOT satisfy a single pure `sigma_k(m)` law (though we will test exact ratios against `sigma_k(m)` and check for any clean arithmetic pattern).
+
+---
+
+## Results (from `python3 sims/run1525/run.py`, `15.889s`, exit code `0`)
+
+### Part 1 (P1): Complete zero-partition lockout sequence (`m_web = 1..2000`, `computed`, `by hand`)
+- **P1a HELD (`0.039s`):** Across `m_web = 1..500` and all the way through `m_web = 1..2000` (`M^2 = 2..4000`), there are **exactly `6` zero-partition shells**:
+  **`m_web in {1, 4, 7, 13, 19, 25}`** (`M^2 in {2, 8, 14, 26, 38, 50}`), with **`m_max = 25`**.
+- **P1b HELD AND SHARPENED:** The Gauss Eureka constructive theorem (`d = (x_1+1, x_2+1, x_3+1, 1, ..., 1)` with `sum d_j = n >= 8` and `T(x_1)+T(x_2)+T(x_3) = (2*m_web+2-n^2-n)/2 <= n`, verified explicitly for every `m_web = 35..2000`) proves **every `m_web >= 35` admits a partition**. Checking `m_web = 26..34` directly shows all `9` have `1` to `2` partitions (`s_min` between `2` and `6`), closing **all `m_web >= 26` to infinity**!
+- **Multiplicity and `s_min` for `m_web = 1..50`:** Cross-checked DP counts and `s_min` against explicit recursive enumeration (`0` mismatches). `s_min = 1` occurs at `m_web = a^2 - 1` (`3, 8, 15, 24, 35, 48`); `s_min` climbs as high as `6` at `m_web = 28` (`d = [2,1,1,1,1,1]`); partition multiplicity reaches `4` at `m_web = 48` (`qA = 98`) and `m_web = 50` (`qA = 102`).
+
+### Part 2 (P2): `E10` census + `sigma_4(m)` (`M^2 = 2..60`) and exact descent obstruction (`computed`, `by hand`)
+- **P2a HELD IDENTICALLY:** Across all `242` orbits in `K_10` for `M^2 = 2..60` (`m = 1..30`), raw orbit counts drop `10` times (`m = 7, 9, 13, 15, 17, 19, 21, 25, 27, 29`; e.g., `m = 24 -> 25` drops `15 -> 10`, `26 -> 27` drops `14 -> 13`, `28 -> 29` drops `15 -> 14`), yet both `Omega(m)` and `Omega_prim(m)` are **strictly increasing**, and **`Omega(m) / Omega(1) == sigma_4(m)` holds identically as exact `Fraction` values for ALL `m = 1..30`** (`m = 22..30`: `248914, 279842, 358258, 391251, 485554, 538084, 655746, 707282, 872644`).
+- **P2b HELD WITH SURPRISES:** Across all `242` orbits (`M^2 = 2..60`), **`46` enter** real roots (`22` new entries in `M^2 = 44..60`, including `gcd = 2` at `M48_13 = 2*w_7` and `gcd = 3` at `M54_10 = 3*w_8`), **`29` fail partition existence** (`m_web in {1, 4, 7, 13, 19, 25}`), **`160` fail `L < min k_1`**, and **`7` are exceptional descent-failures**:
+  - `M16_6 = 2*w_1`, `M24_8 = 2*w_1 + w_10`, `M34_8 = 2*w_1 + w_9`, `M36_10 = 3*w_1`, `M48_15 = 3*w_1 + w_10`, **`M60_11 = 2*w_7 + w_10` (`a_1 = 0`!)**, and `M60_14 = 3*w_1 + 2*w_10`.
+  - **Surprises:** (1) `a_1 >= 2` is NOT sufficient for lockout (`M46_11 = 2*w_1 + w_8` enters `E13`, `M54_13 = 2*w_1 + w_2` enters `E17`, `M60_16 = 2*w_1 + w_7` enters `E14`); (2) `a_1 >= 2` is NOT necessary (`M60_11 = 2*w_7 + w_10` has `a_1 = 0`!).
+- **P2c Exact Algebraic Mechanism (`computed`, `by hand`):**
+  - Comparing `2*w_1` (`M16_6`, locked) vs `2*w_8` (`M24_6`, enters `E12` with `k = [4, 1]`): BOTH hit `nrm(y') = 0` immediately at step 1 (`s_11`):
+    - On `2*w_1` (`L=4, k=[3]`): `p11 = 2`, so `y' = 2*w_1 - 2*DELTA10 = 2*(w_1 - DELTA10)` has **`gcd(y') = 2`**! Reducing `y'` in `K_10` gives `2*DELTA10` with `k' = [1]`, so `c` becomes `(DELTA10, 1)` (`c_10 = 0`), and `s_11` overshoots `c_11` to `-1`!
+    - On `2*w_8` (`L=4, k=[4, 1]`): `p11 = 3` (ODD!), so `y' = 2*w_8 - 3*DELTA10 = 3*DELTA10 + 2*e_9 + 4*e_10` has **`gcd(y') = 1`**! Reducing `y'` in `K_10` gives `1*DELTA10` with `k' = [1, 1]`, so `c[:10]` cancels to **`0`** (`(0..0, 1, 1)`), which reduces cleanly via `s_11` to `alpha_12`!
+  - Across ALL `7` exceptional orbits and ALL their valid tails (`12` tail traces total): every single failure either (a) hits `nrm(y') = 0` with **`gcd(y') >= 2`** (`2` or `3`), reducing to `g*DELTA10` (`g >= 2`) and leaving `((g-1)*DELTA10, 0..0, 1)` which `s_{10+j}` pushes to `-1`, OR (b) drops via `s_11` (`nrm' = -2*m_web + 2*p11*L < 0`) onto a **smaller locked `K_10` orbit** (e.g. `M34_8 -> M4_1` (`L'=1`); `M36_10 -> M12_3` (`L'=2`) -> `M4_2` with `[1, 2]`; `M48_15 -> M12_3`; `M60_11 -> M12_4` with `[3, 4, 3, 2, 1] -> M6_2 -> 2*DELTA10`; `M60_14 -> M12_3 / M24_3`). Meanwhile, `2*w_1 + w_8`, `2*w_1 + w_2`, and `2*w_1 + w_7` have large enough `M^2` that `y'` lands on entering orbits (`M22_5`, `M40_12`, `M32_9`).
+
+### Part 3 (P3): `K_11` (`E11`, `det = -2`) and `K_12` (`E12`, `det = -3`) orbits & stabilizer weights (`computed`, `by hand`)
+- **P3a HELD:** Verified `det(C_11) = -2`, `2*W_11` integral, `w_11 = (1, 3/2, 2, 3, 5/2, 2, 3/2, 1, 1/2, 0, -1/2)` with `M^2(w_11) = -1/2 < 0`; `det(C_12) = -3`, `3*W_12` integral. Verified the explicit infinite family `y(t) = ((t^2 + t + m + 1)*DELTA10 + e_10, -t)` in `K_11 intersect Z^{11}` (and `(..., -t, -t)` in `K_12 intersect Z^{12}`) at `M^2 = 2*m` with finite stabilizer `W(E8)` (`696,729,600`), confirming unrestricted `K_11` and `K_12` mass shells are infinite.
+- **P3b HELD (and `k >= 0` == `y >= 0` proved!):**
+  - Checking all `2^11 - 1 = 2047` non-empty subsets of `E11` and `2^12 - 1 = 4095` subsets of `E12` confirms `W_J` is infinite (`det <= 0`) if and only if `{1..9} subset J` (`12` subsets in `E11`? Wait: `2^{11-9} = 4` subsets in `E11` and `2^{12-9} = 8` subsets in `E12`!), which forces `M^2 <= 0`. Thus **ALL `M^2 > 0` orbits in `K_11` and `K_12` have finite ADE stabilizers** (`0` infinite-stabilizer orbits at `M^2 > 0`).
+  - Furthermore, because `u_min(w_i) >= L(w_i)` for every coweight `w_1..w_10` of `E10`, `u_min(y_10) >= L(y_10)` holds for all `y_10 in K_10`, so the `k >= 0` (`y[10:] >= 0`) slice and the non-negative crystal slice `y in K_N intersect Z_{>=0}^N` are **identical** (`51` orbits in `E11` for `M^2 = 2..16`; `28` orbits in `E12` for `M^2 = 2..10`).
+- **P3c HELD:**
+  - `E11` (`k_1 >= 0` / `y >= 0`, `M^2 = 2..16`, `m = 1..8`): raw orbit counts are `2, 3, 4, 6, 7, 7, 9, 13` (non-decreasing, no `m = 7` drop), primitive counts `2, 3, 4, 4, 7, 7, 9, 10`, `Omega_{E11}(1) = 1/796262400` (`7/4 * Omega_{E10}(1)`), and exact ratios `Omega_{E11}(m) / Omega_{E11}(1)` are **`1, 148/7, 2608/21, 3111/7, 8296/7, 18728/7, 36612/7, 67220/7`** (non-integer rational fractions with denominators `7, 21`, growing as `~ m^{4.5}`, sitting between `sigma_4(m)` and `sigma_5(m)`).
+  - `E12` (`k_1, k_2 >= 0` / `y >= 0`, `M^2 = 2..10`, `m = 1..5`): raw orbit counts `2, 4, 5, 7, 10`, `Omega_{E12}(1) = 1/1114767360`, and exact ratios `Omega_{E12}(m) / Omega_{E12}(1)` are **`1, 1382/55, 2564/15, 657, 9714/5`**.
+
+## Failed predictions, surprises, slips, and limits
+
+1. **P2 surprise / partial failure of naive `a_1 >= 2` characterization:** Contrary to the naive expectation from `run 1521` that `a_1 >= 2` was the defining signature of exceptional locked orbits, `2*w_1 + w_8` (`M46_11`), `2*w_1 + w_2` (`M54_13`), and `2*w_1 + w_7` (`M60_16`) ALL **enter** real roots, whereas `M60_11 = 2*w_7 + w_10` (`a_1 = 0`!) is **locked**! The true mechanism is `gcd(y') >= 2` at `nrm(y') = 0` or `s_11` descent onto a smaller locked `K_10` orbit.
+2. **P1 sharpening:** `m_max = 25` is strictly smaller than the by-hand Gauss Eureka upper bound `34` (`m_web = 26..34` all admit partitions), and the full zero-partition list `1, 4, 7, 13, 19, 25` stops cleanly at `25` (`1 (mod 3)` progression skipping `10, 16, 22` and terminating at `25`).
+3. **P3 structural finding:** The `K_11` and `K_12` non-compactness (`W(E11)` infinite covolume in `H^{10}`) means unrestricted `Omega_{E11}(m)` diverges (`+infinity`), while the natural positive crystal slice `y >= 0` (identical to `k >= 0`) is finite and gives fractional `Omega(m) / Omega(1)` ratios with no single `sigma_k(m)` law.
+4. **Slips:** None in the script (`exit 0`, `15.889s`); note in `lab_notes` initial draft, we verified `inf_J_11` has `4` subsets (`2^{11-9}`) and `inf_J_12` has `8` subsets (`2^{12-9}`).
+5. **Limits:** `E10` census and `sigma_4(m)` checked up to `M^2 = 60` (`m = 30`); `E11` and `E12` restricted slices checked up to `M^2 = 16` (`m = 8`) and `M^2 = 10` (`m = 5`); Gauss Eureka covering theorem is verified computationally through `m_web = 2000` and proved by hand for all `m_web >= 35` using textbook Gauss's three-triangular-number theorem (not yet formalized in Lean).

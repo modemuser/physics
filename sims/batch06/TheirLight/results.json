@@ -1,0 +1,27 @@
+{
+  "W": 5.4,
+  "ciarcelluti_1copy_x_bound": 0.64,
+  "ciarcelluti_implied_dNeff_bound": 1.0306004114285716,
+  "modern_dNeff_bound_mem": 0.3,
+  "before_epm_1MeV": {
+    "dNeff_1copy_T1": 6.142857142857143,
+    "dNeff_W54_full_SM": 33.17142857142858,
+    "dNeff_W54_photons_only": 6.171428571428572,
+    "excess_vs_ciarc_full": 32.18650817871094,
+    "excess_vs_ciarc_photons": 5.9881875681322665,
+    "excess_vs_modern_full": 110.5714285714286
+  },
+  "after_epm_sub100keV_CMB": {
+    "g_1nu_effective": 0.45421463532047796,
+    "g_star_after": 3.362643905961434,
+    "dNeff_W54_full_rad": 39.97730517727572,
+    "dNeff_W54_photons_only": 23.777305177275714,
+    "excess_vs_ciarc_photons": 23.07131349221634,
+    "excess_vs_modern_photons": 79.25768392425239
+  },
+  "required_T_prime_over_T_for_W54": {
+    "vs_ciarc_full": 0.4198377965366252,
+    "vs_modern_full": 0.3083821768945842,
+    "vs_modern_photons_after": 0.33515033335884664
+  }
+}

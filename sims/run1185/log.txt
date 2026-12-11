@@ -1,0 +1,3 @@
+dt 0.1 r 2.395..7.000 turn/deg ['37.18', '38.60', '39.97', '41.84', '43.82', '45.98'] clock*cosh spread 4.3e-03
+dt 0.01 r 2.879..7.000 turn/deg ['35.99', '36.12', '36.24', '36.35', '36.51'] clock*cosh spread 2.6e-04
+circle at 60: one turn 8331.6 ticks, Kepler 8333.5, ratio 0.9998; r end 59.986

@@ -1,0 +1,24 @@
+{
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-06",
+  "kind": "result",
+  "rung": "Coxeter element above E8",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "open_class": "lead",
+  "weight": "major",
+  "runs": [
+    2013
+  ],
+  "see": [
+    "CRY-1000",
+    "CRY-1753",
+    "CRY-1769",
+    "CRY-1773"
+  ],
+  "title": "Mirror overlaps repeat strictly every 360 storeys (E9 to E368), peaking at four clocks (E69 and E349) while E8(30) never meets any other clock and E9 never merges with E38",
+  "statement": "Machine side and above. Computed exactly (run 2013; sympy integers and QQ[x] polynomial division; Coxeter-order invariant on the tree T_{2,3,n-3}; not Lean). Objects: the seven finite mirror clocks of E_1..E_8 with periods (2, 3, 5, 8, 12, 18, 30), Coxeter polynomials P_N(x) via (x-1)P_N(x) = x^(N-2)(x^3-x-1) + x^3+x^2-1, all cyclotomics Phi_d for 1 <= d <= 240, and one full 360-storey super-cycle N = 9..368. STRUCTURE. (1) Across all 1 <= d <= 240 and all N >= 3, ONLY the 8 cyclotomic polynomials Phi_1 (N=9 double root; P_N(1) = 9-N), Phi_2 (1 mod 2), Phi_3 (0 mod 3), Phi_5 (4 mod 5), Phi_8 (5 mod 8), Phi_12 (6 mod 12), Phi_18 (7 mod 18), and Phi_30 (8 mod 30) ever divide P_N(x). (2) Since lcm(2,3,5,8,12,18,30) = 360, all finite mirror overlaps repeat verbatim every 360 storeys after E_368 (verified directly on P_N(x) up to N = 369). (3) Across the 21 pairs of the 7 finite clocks, 11 meet and 10 never meet: E8(30) never meets any of the other 6 clocks (so E9 and E38 remain strictly neighbours, never merged, at every N); E6(12) meets only 3 and 5; E7(18) meets only 2, 5, 8; and E4(5) is the sole clock compatible with every other clock except E8(30). (4) Over [9..368], 14 multi-clock subsets occur, capped at 4 simultaneous clocks with 8 maximal (>=3-clock) patches at first storeys E9/E39 (2,3,5), E21 (2,3,8), E29 (2,5,8), E54 (3,5,12, maximal for E6), E61 (2,8,18), E69 (2,3,5,8, also 189, 309; maximal colour patch), E79 (2,5,18), and E349 (2,5,8,18, once per 360, final brand-new patch before E368). READING: The tower closes at four ceilings — E8 (finite), E9 (count), E38 (first complete octave of all 7 clocks), and E368 with last new patch E349 (complete overlap atlas). NOT shown: Lean proof; cyclotomic divisor scan above d = 240; internal pocket intersections inside multi-clock storeys.",
+  "open": "Lead: check geometrically how coexisting mirror pockets at E21, E29, E54, E61, E69, E79, and E349 sit inside E_N relative to one another, if needed as bridges. Not Lean."
+}

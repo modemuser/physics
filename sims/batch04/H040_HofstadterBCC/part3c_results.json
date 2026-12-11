@@ -1,0 +1,417 @@
+{
+  "local_touchings": {
+    "1/3_at_0_0_17pi_12": {
+      "eigs": [
+        1.308997,
+        2.455762,
+        2.455762,
+        4.874621,
+        4.874621,
+        6.021386
+      ],
+      "min_diff": 0.0
+    },
+    "1/3_nk24": 0.0,
+    "1/5_nk20": 0.0
+  },
+  "scat_flat_protection": {
+    "2": {
+      "T_herm_err": 2.7755575615628914e-16,
+      "T_sq_err": 5.23691153334427e-16,
+      "abs_tr_T": 9.437542421722125e-18,
+      "flat_0": 6,
+      "flat_pi": 6
+    },
+    "3": {
+      "T_herm_err": 7.108895957933346e-16,
+      "T_sq_err": 6.661338147750939e-16,
+      "abs_tr_T": 3.127317220692751e-17,
+      "flat_0": 9,
+      "flat_pi": 9
+    },
+    "4": {
+      "T_herm_err": 9.820925191391734e-16,
+      "T_sq_err": 9.930136612989092e-16,
+      "abs_tr_T": 5.535167997435317e-17,
+      "flat_0": 12,
+      "flat_pi": 12
+    },
+    "5": {
+      "T_herm_err": 4.308824046522781e-16,
+      "T_sq_err": 7.108895957933346e-16,
+      "abs_tr_T": 2.168404344971009e-18,
+      "flat_0": 15,
+      "flat_pi": 15
+    },
+    "6": {
+      "T_herm_err": 4.996003610813204e-16,
+      "T_sq_err": 4.965068306494546e-16,
+      "abs_tr_T": 7.885907068299545e-17,
+      "flat_0": 18,
+      "flat_pi": 18
+    },
+    "8": {
+      "T_herm_err": 8.95090418262362e-16,
+      "T_sq_err": 9.43689570931383e-16,
+      "abs_tr_T": 6.218445317332137e-17,
+      "flat_0": 24,
+      "flat_pi": 24
+    }
+  },
+  "dense_3d": {
+    "1/2": {
+      "weyl3d": {
+        "dim": 4,
+        "grid": [
+          6,
+          6,
+          720
+        ],
+        "gap_tol": 0.015,
+        "n_gapped_bands_3d": 1,
+        "largest_5_spacings": [
+          0.006171,
+          0.006171,
+          0.006171,
+          0.006171,
+          0.006171
+        ],
+        "real_global_gaps": []
+      },
+      "dirac4_3d": {
+        "dim": 8,
+        "grid": [
+          6,
+          6,
+          720
+        ],
+        "gap_tol": 0.015,
+        "n_gapped_bands_3d": 2,
+        "largest_5_spacings": [
+          0.7,
+          0.7,
+          0.005518,
+          0.005518,
+          0.005518
+        ],
+        "real_global_gaps": [
+          0.7,
+          0.7
+        ]
+      },
+      "Vstar_3d": {
+        "dim": 16,
+        "grid": [
+          8,
+          8,
+          360
+        ],
+        "gap_tol": 0.02618,
+        "n_gapped_bands_3d": 1,
+        "largest_5_spacings": [
+          0.002595,
+          0.002595,
+          0.002595,
+          0.002595,
+          0.002595
+        ],
+        "real_global_gaps": []
+      }
+    },
+    "1/3": {
+      "weyl3d": {
+        "dim": 6,
+        "grid": [
+          6,
+          6,
+          720
+        ],
+        "gap_tol": 0.015,
+        "n_gapped_bands_3d": 1,
+        "largest_5_spacings": [
+          0.007219,
+          0.007219,
+          0.007219,
+          0.007219,
+          0.007212
+        ],
+        "real_global_gaps": []
+      },
+      "dirac4_3d": {
+        "dim": 12,
+        "grid": [
+          6,
+          6,
+          720
+        ],
+        "gap_tol": 0.015,
+        "n_gapped_bands_3d": 2,
+        "largest_5_spacings": [
+          0.7,
+          0.7,
+          0.006255,
+          0.006255,
+          0.006255
+        ],
+        "real_global_gaps": [
+          0.7,
+          0.7
+        ]
+      },
+      "Vstar_3d": {
+        "dim": 24,
+        "grid": [
+          8,
+          8,
+          360
+        ],
+        "gap_tol": 0.02618,
+        "n_gapped_bands_3d": 1,
+        "largest_5_spacings": [
+          0.000809,
+          0.000809,
+          0.000809,
+          0.000809,
+          0.000723
+        ],
+        "real_global_gaps": []
+      }
+    },
+    "1/4": {
+      "weyl3d": {
+        "dim": 8,
+        "grid": [
+          8,
+          8,
+          720
+        ],
+        "gap_tol": 0.015,
+        "n_gapped_bands_3d": 1,
+        "largest_5_spacings": [
+          0.00698,
+          0.00698,
+          0.00698,
+          0.00698,
+          0.006979
+        ],
+        "real_global_gaps": []
+      },
+      "dirac4_3d": {
+        "dim": 16,
+        "grid": [
+          8,
+          8,
+          720
+        ],
+        "gap_tol": 0.015,
+        "n_gapped_bands_3d": 2,
+        "largest_5_spacings": [
+          0.7,
+          0.7,
+          0.005904,
+          0.005904,
+          0.005904
+        ],
+        "real_global_gaps": [
+          0.7,
+          0.7
+        ]
+      },
+      "Vstar_3d": {
+        "dim": 32,
+        "grid": [
+          8,
+          8,
+          360
+        ],
+        "gap_tol": 0.02618,
+        "n_gapped_bands_3d": 1,
+        "largest_5_spacings": [
+          0.001279,
+          0.001279,
+          0.001279,
+          0.001279,
+          0.000933
+        ],
+        "real_global_gaps": []
+      }
+    },
+    "1/5": {
+      "weyl3d": {
+        "dim": 10,
+        "grid": [
+          6,
+          6,
+          720
+        ],
+        "gap_tol": 0.015,
+        "n_gapped_bands_3d": 1,
+        "largest_5_spacings": [
+          0.006729,
+          0.006729,
+          0.006729,
+          0.006729,
+          0.006706
+        ],
+        "real_global_gaps": []
+      },
+      "dirac4_3d": {
+        "dim": 20,
+        "grid": [
+          6,
+          6,
+          720
+        ],
+        "gap_tol": 0.015,
+        "n_gapped_bands_3d": 2,
+        "largest_5_spacings": [
+          0.7,
+          0.7,
+          0.005661,
+          0.005661,
+          0.005661
+        ],
+        "real_global_gaps": [
+          0.7,
+          0.7
+        ]
+      },
+      "Vstar_3d": {
+        "dim": 40,
+        "grid": [
+          8,
+          8,
+          360
+        ],
+        "gap_tol": 0.02618,
+        "n_gapped_bands_3d": 1,
+        "largest_5_spacings": [
+          0.000292,
+          0.000292,
+          0.000292,
+          0.000292,
+          0.000286
+        ],
+        "real_global_gaps": []
+      }
+    },
+    "1/6": {
+      "weyl3d": {
+        "dim": 12,
+        "grid": [
+          6,
+          6,
+          720
+        ],
+        "gap_tol": 0.015,
+        "n_gapped_bands_3d": 1,
+        "largest_5_spacings": [
+          0.006926,
+          0.006926,
+          0.006896,
+          0.006896,
+          0.006872
+        ],
+        "real_global_gaps": []
+      },
+      "dirac4_3d": {
+        "dim": 24,
+        "grid": [
+          6,
+          6,
+          720
+        ],
+        "gap_tol": 0.015,
+        "n_gapped_bands_3d": 2,
+        "largest_5_spacings": [
+          0.7,
+          0.7,
+          0.005555,
+          0.005555,
+          0.005555
+        ],
+        "real_global_gaps": [
+          0.7,
+          0.7
+        ]
+      },
+      "Vstar_3d": {
+        "dim": 48,
+        "grid": [
+          8,
+          8,
+          360
+        ],
+        "gap_tol": 0.02618,
+        "n_gapped_bands_3d": 1,
+        "largest_5_spacings": [
+          0.000869,
+          0.000869,
+          0.000869,
+          0.000869,
+          0.000825
+        ],
+        "real_global_gaps": []
+      }
+    },
+    "1/8": {
+      "weyl3d": {
+        "dim": 16,
+        "grid": [
+          8,
+          8,
+          720
+        ],
+        "gap_tol": 0.015,
+        "n_gapped_bands_3d": 1,
+        "largest_5_spacings": [
+          0.007576,
+          0.007576,
+          0.007576,
+          0.007576,
+          0.007576
+        ],
+        "real_global_gaps": []
+      },
+      "dirac4_3d": {
+        "dim": 32,
+        "grid": [
+          8,
+          8,
+          720
+        ],
+        "gap_tol": 0.015,
+        "n_gapped_bands_3d": 2,
+        "largest_5_spacings": [
+          0.700039,
+          0.700039,
+          0.005292,
+          0.005292,
+          0.005292
+        ],
+        "real_global_gaps": [
+          0.70004,
+          0.70004
+        ]
+      },
+      "Vstar_3d": {
+        "dim": 64,
+        "grid": [
+          8,
+          8,
+          360
+        ],
+        "gap_tol": 0.02618,
+        "n_gapped_bands_3d": 1,
+        "largest_5_spacings": [
+          0.001542,
+          0.001542,
+          0.001326,
+          0.001326,
+          0.001244
+        ],
+        "real_global_gaps": []
+      }
+    }
+  }
+}

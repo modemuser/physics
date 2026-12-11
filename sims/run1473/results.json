@@ -1,0 +1,176 @@
+{
+ "q=(0.3,0.2)": {
+  "unitary_error": 4.127956920438775e-17,
+  "branch_dims": [
+   80,
+   80
+  ],
+  "S_body up T=20": 0.8053906303701188,
+  "S_mirror up T=20": 0.8053906303701188,
+  "S_body up T=60": 0.5445957420758726,
+  "S_mirror up T=60": 0.5445957420758727,
+  "body minus mirror up T=60": -1.1102230246251565e-16,
+  "S_body down T=20": 0.8053906303701186,
+  "S_mirror down T=20": 0.805390630370119,
+  "S_body down T=60": 0.5445957420758726,
+  "S_mirror down T=60": 0.5445957420758728,
+  "body minus mirror down T=60": -2.220446049250313e-16,
+  "S_body both T=20": 0.668029227773445,
+  "S_mirror both T=20": 0.6680292277734451,
+  "S_body both T=60": 0.20920752598964665,
+  "S_mirror both T=60": 0.2092075259896467,
+  "body minus mirror both T=60": -5.551115123125783e-17,
+  "spec(down) vs conj spec(up)": 1.1209073054798854e-08,
+  "spec(up) vs conj spec(up)": 0.02601167023796714,
+  "spec(both) vs conj spec(both)": 9.64041883925955e-15,
+  "top |lambda| up, phase<0 (body) / phase>0 (mirror)": [
+   0.9998915293515294,
+   0.9998915293515381
+  ]
+ },
+ "q=(-0.3,0.2)": {
+  "unitary_error": 4.127956920438775e-17,
+  "branch_dims": [
+   80,
+   80
+  ],
+  "S_body up T=20": 0.805390630370119,
+  "S_mirror up T=20": 0.8053906303701189,
+  "S_body up T=60": 0.5445957420758726,
+  "S_mirror up T=60": 0.5445957420758727,
+  "body minus mirror up T=60": -1.1102230246251565e-16,
+  "S_body down T=20": 0.8053906303701188,
+  "S_mirror down T=20": 0.8053906303701189,
+  "S_body down T=60": 0.5445957420758727,
+  "S_mirror down T=60": 0.5445957420758727,
+  "body minus mirror down T=60": 0.0,
+  "S_body both T=20": 0.668029227773445,
+  "S_mirror both T=20": 0.6680292277734451,
+  "S_body both T=60": 0.20920752598964665,
+  "S_mirror both T=60": 0.20920752598964665,
+  "body minus mirror both T=60": 0.0,
+  "spec(down) vs conj spec(up)": 1.233498700347153e-08,
+  "spec(up) vs conj spec(up)": 0.026011670237968847,
+  "spec(both) vs conj spec(both)": 1.0358000028865063e-14,
+  "top |lambda| up, phase<0 (body) / phase>0 (mirror)": [
+   0.9998915293515328,
+   0.9998915293515355
+  ]
+ },
+ "q=(0.3,-0.2)": {
+  "unitary_error": 4.127956920438775e-17,
+  "branch_dims": [
+   80,
+   80
+  ],
+  "S_body up T=20": 0.8053906303701193,
+  "S_mirror up T=20": 0.805390630370119,
+  "S_body up T=60": 0.544595742075873,
+  "S_mirror up T=60": 0.5445957420758731,
+  "body minus mirror up T=60": -1.1102230246251565e-16,
+  "S_body down T=20": 0.805390630370119,
+  "S_mirror down T=20": 0.805390630370119,
+  "S_body down T=60": 0.5445957420758727,
+  "S_mirror down T=60": 0.5445957420758727,
+  "body minus mirror down T=60": 0.0,
+  "S_body both T=20": 0.6680292277734451,
+  "S_mirror both T=20": 0.6680292277734452,
+  "S_body both T=60": 0.2092075259896468,
+  "S_mirror both T=60": 0.20920752598964673,
+  "body minus mirror both T=60": 5.551115123125783e-17,
+  "spec(down) vs conj spec(up)": 2.0047655675895973e-08,
+  "spec(up) vs conj spec(up)": 0.02601167023796828,
+  "spec(both) vs conj spec(both)": 1.2474579732659881e-14,
+  "top |lambda| up, phase<0 (body) / phase>0 (mirror)": [
+   0.9998915293515321,
+   0.9998915293515288
+  ]
+ },
+ "q=(0.3,0)": {
+  "unitary_error": 2.220446049250313e-16,
+  "branch_dims": [
+   80,
+   80
+  ],
+  "S_body up T=20": 0.7988578632801214,
+  "S_mirror up T=20": 0.7988578632801216,
+  "S_body up T=60": 0.5446992218147898,
+  "S_mirror up T=60": 0.5446992218147898,
+  "body minus mirror up T=60": 0.0,
+  "S_body down T=20": 0.7988578632801214,
+  "S_mirror down T=20": 0.7988578632801216,
+  "S_body down T=60": 0.5446992218147898,
+  "S_mirror down T=60": 0.5446992218147898,
+  "body minus mirror down T=60": 0.0,
+  "S_body both T=20": 0.6524118356970641,
+  "S_mirror both T=20": 0.6524118356970641,
+  "S_body both T=60": 0.1867877934302194,
+  "S_mirror both T=60": 0.18678779343021942,
+  "body minus mirror both T=60": -2.7755575615628914e-17,
+  "spec(down) vs conj spec(up)": 2.7649689107028882e-08,
+  "spec(up) vs conj spec(up)": 2.1278111617256837e-08,
+  "spec(both) vs conj spec(both)": 1.0141995191767421e-14,
+  "top |lambda| up, phase<0 (body) / phase>0 (mirror)": [
+   1.000000000000008,
+   1.0000000000000067
+  ]
+ },
+ "q=(0,0)": {
+  "unitary_error": 3.3306690738754696e-16,
+  "branch_dims": [
+   80,
+   80
+  ],
+  "S_body up T=20": 0.7787568507042892,
+  "S_mirror up T=20": 0.7787568507042893,
+  "S_body up T=60": 0.5243500807818308,
+  "S_mirror up T=60": 0.5243500807818308,
+  "body minus mirror up T=60": 0.0,
+  "S_body down T=20": 0.7787568507042893,
+  "S_mirror down T=20": 0.7787568507042895,
+  "S_body down T=60": 0.5243500807818308,
+  "S_mirror down T=60": 0.5243500807818309,
+  "body minus mirror down T=60": -1.1102230246251565e-16,
+  "S_body both T=20": 0.6028276896800134,
+  "S_mirror both T=20": 0.6028276896800135,
+  "S_body both T=60": 0.12165227412555116,
+  "S_mirror both T=60": 0.12165227412555116,
+  "body minus mirror both T=60": 0.0,
+  "spec(down) vs conj spec(up)": 1.2974910810502391e-08,
+  "spec(up) vs conj spec(up)": 5.292991006676393e-09,
+  "spec(both) vs conj spec(both)": 1.115829373357531e-14,
+  "top |lambda| up, phase<0 (body) / phase>0 (mirror)": [
+   1.0000000000000058,
+   1.0000000000000075
+  ]
+ },
+ "doubler image of (0.3,0.2)": {
+  "unitary_error": 2.220446049250313e-16,
+  "branch_dims": [
+   80,
+   80
+  ],
+  "S_body up T=20": 0.8053906303701173,
+  "S_mirror up T=20": 0.8053906303701175,
+  "S_body up T=60": 0.5445957420758691,
+  "S_mirror up T=60": 0.5445957420758692,
+  "body minus mirror up T=60": -1.1102230246251565e-16,
+  "S_body down T=20": 0.8053906303701173,
+  "S_mirror down T=20": 0.8053906303701175,
+  "S_body down T=60": 0.5445957420758691,
+  "S_mirror down T=60": 0.5445957420758691,
+  "body minus mirror down T=60": 0.0,
+  "S_body both T=20": 0.6680292277734436,
+  "S_mirror both T=20": 0.6680292277734436,
+  "S_body both T=60": 0.20920752598964523,
+  "S_mirror both T=60": 0.20920752598964523,
+  "body minus mirror both T=60": 0.0,
+  "spec(down) vs conj spec(up)": 2.7701154672787752e-08,
+  "spec(up) vs conj spec(up)": 0.02601167023796925,
+  "spec(both) vs conj spec(both)": 1.2168469792883274e-14,
+  "top |lambda| up, phase<0 (body) / phase>0 (mirror)": [
+   0.999891529351531,
+   0.9998915293515305
+  ]
+ }
+}

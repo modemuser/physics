@@ -1,0 +1,374 @@
+##### out_check.txt
+== vectorised levels against run 2209's levels()
+   Z=92 N=146 n b2=0.3 b4=0.04: 14336 levels; max |diff| 8.67e-16
+   Z=62 N=92 p b2=0.25 b4=0.08: 14336 levels; max |diff| 9.71e-16
+   Z=8 N=8 n b2=-0.2 b4=0.0: 14336 levels; max |diff| 6.25e-16
+   Z=3 N=4 p b2=0.4 b4=0.0: 14336 levels; max |diff| 4.86e-16
+
+== uniform spectrum: twofold levels spaced 1/rho around the Fermi level; delta P = P - P~ (MeV at c_hw), constant G
+   A= 20 Delta~=2.68 MeV rho=0.5/MeV (rho Delta~ 1.3) Nq=40: P -1.623, P~ -1.788, dP +0.164 MeV (const gap +0.166); n_w 8
+   A= 20 Delta~=2.68 MeV rho=0.5/MeV (rho Delta~ 1.3) Nq=41: P -0.108, P~ -1.788, dP +1.680 MeV (const gap +1.008); n_w 8
+   A= 20 Delta~=2.68 MeV rho=1.0/MeV (rho Delta~ 2.7) Nq=40: P -3.490, P~ -3.572, dP +0.082 MeV (const gap +0.083); n_w 15
+   A= 20 Delta~=2.68 MeV rho=1.0/MeV (rho Delta~ 2.7) Nq=41: P -1.481, P~ -3.572, dP +2.090 MeV (const gap +1.173); n_w 15
+   A= 20 Delta~=2.68 MeV rho=2.5/MeV (rho Delta~ 6.7) Nq=40: P -8.898, P~ -8.931, dP +0.033 MeV (const gap +0.033); n_w 38
+   A= 20 Delta~=2.68 MeV rho=2.5/MeV (rho Delta~ 6.7) Nq=41: P -6.620, P~ -8.931, dP +2.311 MeV (const gap +1.273); n_w 38
+   A= 20 Delta~=2.68 MeV rho=5.0/MeV (rho Delta~ 13.4) Nq=40: P -17.456, P~ -17.472, dP +0.016 MeV (const gap +0.017); n_w 38
+   A= 20 Delta~=2.68 MeV rho=5.0/MeV (rho Delta~ 13.4) Nq=41: P -15.304, P~ -17.472, dP +2.168 MeV (const gap +1.295); n_w 38
+   A= 60 Delta~=1.55 MeV rho=0.5/MeV (rho Delta~ 0.8) Nq=40: P -0.436, P~ -0.596, dP +0.160 MeV (const gap +0.152); n_w 5
+   A= 60 Delta~=1.55 MeV rho=0.5/MeV (rho Delta~ 0.8) Nq=41: P +0.000, P~ -0.596, dP +0.596 MeV (const gap +0.456); n_w 5
+   A= 60 Delta~=1.55 MeV rho=1.0/MeV (rho Delta~ 1.5) Nq=40: P -1.111, P~ -1.193, dP +0.082 MeV (const gap +0.083); n_w 10
+   A= 60 Delta~=1.55 MeV rho=1.0/MeV (rho Delta~ 1.5) Nq=41: P -0.149, P~ -1.193, dP +1.044 MeV (const gap +0.607); n_w 10
+   A= 60 Delta~=1.55 MeV rho=2.5/MeV (rho Delta~ 3.9) Nq=40: P -2.951, P~ -2.984, dP +0.033 MeV (const gap +0.033); n_w 26
+   A= 60 Delta~=1.55 MeV rho=2.5/MeV (rho Delta~ 3.9) Nq=41: P -1.693, P~ -2.984, dP +1.290 MeV (const gap +0.707); n_w 26
+   A= 60 Delta~=1.55 MeV rho=5.0/MeV (rho Delta~ 7.7) Nq=40: P -5.923, P~ -5.939, dP +0.016 MeV (const gap +0.017); n_w 38
+   A= 60 Delta~=1.55 MeV rho=5.0/MeV (rho Delta~ 7.7) Nq=41: P -4.612, P~ -5.939, dP +1.326 MeV (const gap +0.740); n_w 38
+   A=120 Delta~=1.10 MeV rho=0.5/MeV (rho Delta~ 0.5) Nq=40: P -0.151, P~ -0.299, dP +0.148 MeV (const gap +0.126); n_w 4
+   A=120 Delta~=1.10 MeV rho=0.5/MeV (rho Delta~ 0.5) Nq=41: P +0.000, P~ -0.299, dP +0.299 MeV (const gap +0.257); n_w 4
+   A=120 Delta~=1.10 MeV rho=1.0/MeV (rho Delta~ 1.1) Nq=40: P -0.515, P~ -0.597, dP +0.082 MeV (const gap +0.082); n_w 8
+   A=120 Delta~=1.10 MeV rho=1.0/MeV (rho Delta~ 1.1) Nq=41: P -0.001, P~ -0.597, dP +0.596 MeV (const gap +0.382); n_w 8
+   A=120 Delta~=1.10 MeV rho=2.5/MeV (rho Delta~ 2.7) Nq=40: P -1.461, P~ -1.494, dP +0.033 MeV (const gap +0.033); n_w 21
+   A=120 Delta~=1.10 MeV rho=2.5/MeV (rho Delta~ 2.7) Nq=41: P -0.619, P~ -1.494, dP +0.874 MeV (const gap +0.481); n_w 21
+   A=120 Delta~=1.10 MeV rho=5.0/MeV (rho Delta~ 5.5) Nq=40: P -2.968, P~ -2.985, dP +0.016 MeV (const gap +0.017); n_w 38
+   A=120 Delta~=1.10 MeV rho=5.0/MeV (rho Delta~ 5.5) Nq=41: P -2.039, P~ -2.985, dP +0.945 MeV (const gap +0.514); n_w 38
+   A=208 Delta~=0.83 MeV rho=0.5/MeV (rho Delta~ 0.4) Nq=40: P -0.045, P~ -0.172, dP +0.127 MeV (const gap +0.098); n_w 3
+   A=208 Delta~=0.83 MeV rho=0.5/MeV (rho Delta~ 0.4) Nq=41: P +0.000, P~ -0.172, dP +0.172 MeV (const gap +0.157); n_w 3
+   A=208 Delta~=0.83 MeV rho=1.0/MeV (rho Delta~ 0.8) Nq=40: P -0.264, P~ -0.345, dP +0.081 MeV (const gap +0.078); n_w 7
+   A=208 Delta~=0.83 MeV rho=1.0/MeV (rho Delta~ 0.8) Nq=41: P +0.000, P~ -0.345, dP +0.345 MeV (const gap +0.255); n_w 7
+   A=208 Delta~=0.83 MeV rho=2.5/MeV (rho Delta~ 2.1) Nq=40: P -0.829, P~ -0.862, dP +0.033 MeV (const gap +0.033); n_w 17
+   A=208 Delta~=0.83 MeV rho=2.5/MeV (rho Delta~ 2.1) Nq=41: P -0.235, P~ -0.862, dP +0.627 MeV (const gap +0.349); n_w 17
+   A=208 Delta~=0.83 MeV rho=5.0/MeV (rho Delta~ 4.2) Nq=40: P -1.708, P~ -1.725, dP +0.017 MeV (const gap +0.017); n_w 35
+   A=208 Delta~=0.83 MeV rho=5.0/MeV (rho Delta~ 4.2) Nq=41: P -1.016, P~ -1.725, dP +0.708 MeV (const gap +0.383); n_w 35
+   A=250 Delta~=0.76 MeV rho=0.5/MeV (rho Delta~ 0.4) Nq=40: P -0.025, P~ -0.143, dP +0.118 MeV (const gap +0.088); n_w 3
+   A=250 Delta~=0.76 MeV rho=0.5/MeV (rho Delta~ 0.4) Nq=41: P +0.000, P~ -0.143, dP +0.143 MeV (const gap +0.133); n_w 3
+   A=250 Delta~=0.76 MeV rho=1.0/MeV (rho Delta~ 0.8) Nq=40: P -0.207, P~ -0.287, dP +0.080 MeV (const gap +0.075); n_w 7
+   A=250 Delta~=0.76 MeV rho=1.0/MeV (rho Delta~ 0.8) Nq=41: P +0.000, P~ -0.287, dP +0.287 MeV (const gap +0.221); n_w 7
+   A=250 Delta~=0.76 MeV rho=2.5/MeV (rho Delta~ 1.9) Nq=40: P -0.684, P~ -0.717, dP +0.033 MeV (const gap +0.033); n_w 16
+   A=250 Delta~=0.76 MeV rho=2.5/MeV (rho Delta~ 1.9) Nq=41: P -0.160, P~ -0.717, dP +0.558 MeV (const gap +0.313); n_w 16
+   A=250 Delta~=0.76 MeV rho=5.0/MeV (rho Delta~ 3.8) Nq=40: P -1.419, P~ -1.435, dP +0.017 MeV (const gap +0.017); n_w 33
+   A=250 Delta~=0.76 MeV rho=5.0/MeV (rho Delta~ 3.8) Nq=41: P -0.795, P~ -1.435, dP +0.640 MeV (const gap +0.346); n_w 33
+
+##### out_set.txt
+== the 25-nucleus set: ground states on run 2209's grid (beta2 -0.3..0.5 step 0.05, parabolic refinement; beta4 step 0.04)
+   E = c (dE_shell + dP) + E_LD,def, c = 490.7 MeV per walk unit; per mode: beta2, beta4, gain = E(0,0) - E(min) MeV, and dP(0) = the pairing correction at the sphere (MeV)
+   modes: None: no pairing; G: BCS const G; Gb: const G, bound; D: const gap; Db: const gap, bound  ('bound': levels >= 0, the pseudo-continuum, left out of BCS; post hoc)
+   nucleus  |  None: b2    b4  gain  dP(0) |     G: b2    b4  gain  dP(0) |    Gb: b2    b4  gain  dP(0) |     D: b2    b4  gain  dP(0) |    Db: b2    b4  gain  dP(0) | text b2
+   O-16     | -0.000 +0.00  0.00  +0.00 | -0.000 +0.00  0.00  +2.91 | -0.000 +0.00  0.00  +3.15 | -0.000 +0.00  0.00  +2.09 | -0.000 +0.00  0.00  +2.27 | 0.0
+   Ca-40    | -0.000 +0.00  0.00  +0.00 | -0.000 +0.00  0.00  +2.18 | -0.000 +0.00  0.00  +2.73 | -0.001 +0.00  0.00  +1.78 | -0.000 +0.00  0.00  +1.94 | 0.0
+   Sn-132   | -0.001 +0.00  0.00  +0.00 | -0.001 +0.00  0.00  -3.70 | -0.001 +0.00  0.00  +1.35 | -0.000 +0.00  0.00  +1.06 | -0.001 +0.00  0.00  +1.25 | 0.0
+   Pb-208   | -0.000 +0.00  0.00  +0.00 | -0.001 +0.00  0.00  -0.36 | +0.002 +0.00  0.00  +1.37 | -0.002 +0.00  0.00  +1.28 | -0.000 +0.00  0.00  +1.23 | 0.0
+   Gd-156   | +0.269 +0.08  9.81  +0.00 | +0.249 +0.04  3.12  -7.80 | +0.260 +0.04  5.38  -3.52 | +0.255 +0.04  7.40  -1.93 | +0.259 +0.04  7.71  -1.49 | 0.27
+   Gd-158   | +0.278 +0.04 11.27  +0.00 | +0.261 +0.04  4.02  -9.08 | +0.275 +0.04  6.50  -3.96 | +0.271 +0.04  8.51  -2.41 | +0.274 +0.04  8.80  -1.94 | 0.28
+   Dy-162   | +0.271 +0.04 12.63  +0.00 | +0.266 +0.04  5.08  -9.58 | +0.281 +0.04  6.21  -6.35 | +0.280 +0.04  9.83  -3.16 | +0.283 +0.04 10.00  -2.92 | 0.28
+   Dy-164   | +0.299 +0.04 13.59  +0.00 | +0.274 +0.04  5.53 -10.18 | +0.289 +0.04  6.87  -6.21 | +0.290 +0.04 10.72  -2.96 | +0.293 +0.04 10.85  -2.63 | 0.29
+   Er-166   | +0.295 +0.00 13.80  +0.00 | +0.266 +0.00  5.18  -9.79 | +0.282 +0.00  5.83  -7.28 | +0.290 +0.04 10.22  -3.28 | +0.288 +0.00 10.27  -3.11 | 0.28
+   Er-168   | +0.299 +0.00 13.63  +0.00 | +0.271 +0.00  5.61  -9.85 | +0.286 +0.00  6.28  -6.91 | +0.292 +0.00 10.98  -2.63 | +0.292 +0.00 11.07  -2.40 | 0.28
+   Yb-172   | +0.292 -0.04 15.00  +0.00 | +0.257 +0.00  5.27 -11.46 | +0.278 -0.04  6.20  -8.26 | +0.281 +0.00 10.85  -3.99 | +0.286 -0.04 11.05  -3.75 | 0.28
+   Yb-174   | +0.295 -0.04 17.09  +0.00 | +0.265 -0.04  5.35 -13.26 | +0.280 -0.04  6.54  -9.48 | +0.286 -0.04 11.69  -4.85 | +0.285 -0.04 11.96  -4.54 | 0.28
+   Yb-176   | +0.286 -0.04 17.95  +0.00 | +0.264 -0.04  5.05 -14.80 | +0.275 -0.04  6.61 -10.09 | +0.283 -0.04 12.16  -5.32 | +0.280 -0.04 12.28  -4.95 | 0.27
+   Th-232   | +0.219 +0.08  4.40  +0.00 | +0.009 +0.00  0.00 -12.60 | +0.212 +0.08  2.89  -1.91 | +0.189 +0.08  1.33  -4.09 | +0.205 +0.08  2.84  -1.91 | 0.21
+   U-234    | +0.210 +0.12  4.34  +0.00 | +0.000 +0.00  0.00  -8.98 | +0.216 +0.08  3.80  -0.31 | +0.208 +0.08  2.61  -2.07 | +0.213 +0.08  3.75  -0.52 | 0.22
+   U-236    | +0.220 +0.08  4.67  +0.00 | +0.205 +0.08  0.37 -10.71 | +0.223 +0.08  4.60  -0.29 | +0.214 +0.08  3.22  -2.57 | +0.220 +0.08  4.44  -0.63 | 0.22
+   U-238    | +0.231 +0.08  4.96  +0.00 | +0.208 +0.08  0.82 -11.58 | +0.237 +0.04  5.59  +0.19 | +0.219 +0.08  3.72  -2.67 | +0.227 +0.08  5.01  -0.45 | 0.23
+   Pu-240   | +0.219 +0.08  9.63  +0.00 | +0.217 +0.08  2.32 -12.26 | +0.232 +0.08  4.76  -4.58 | +0.224 +0.08  6.14  -4.00 | +0.231 +0.08  7.03  -2.76 | 0.23
+   Pu-242   | +0.230 +0.08  9.83  +0.00 | +0.221 +0.04  2.42 -13.50 | +0.239 +0.04  5.01  -4.53 | +0.228 +0.08  6.58  -3.87 | +0.241 +0.04  7.31  -2.47 | 0.24
+   Pu-244   | +0.243 +0.04 10.61  +0.00 | +0.223 +0.04  2.52 -15.76 | +0.240 +0.04  4.87  -5.39 | +0.239 +0.04  6.89  -4.67 | +0.242 +0.04  7.48  -3.13 | 0.24
+   Cm-244   | +0.238 +0.08 13.87  +0.00 | +0.228 +0.04  4.19 -13.19 | +0.238 +0.04  6.77  -5.86 | +0.234 +0.08  9.24  -4.20 | +0.239 +0.04  9.77  -3.28 | 0.23
+   Cm-246   | +0.242 +0.04 14.40  +0.00 | +0.230 +0.04  3.97 -14.99 | +0.239 +0.04  6.70  -6.61 | +0.239 +0.04  9.55  -4.84 | +0.240 +0.04  9.90  -3.87 | 0.24
+   Cm-248   | +0.239 +0.04 14.30  +0.00 | +0.230 +0.04  4.02 -16.63 | +0.237 +0.04  6.18  -7.15 | +0.240 +0.04  9.69  -5.28 | +0.238 +0.04  9.56  -4.29 | 0.24
+   Sm-154   | +0.262 +0.08  9.10  +0.00 | +0.238 +0.04  1.90  -9.31 | +0.261 +0.08  4.45  -3.98 | +0.254 +0.08  6.13  -2.91 | +0.260 +0.08  6.67  -2.17 | 0.27
+   Fm-254   | +0.235 +0.00 16.84  +0.00 | +0.227 +0.04  5.58 -15.50 | +0.235 +0.00  7.54  -8.76 | +0.238 +0.00 11.90  -5.17 | +0.237 +0.00 11.78  -4.86 | 0.25
+   rare earths Gd-Yb  no pairing      : beta2 mean 0.287 (0.269 to 0.299); gain mean 13.86 MeV (9.81 to 17.95)
+   rare earths Gd-Yb  BCS const G     : beta2 mean 0.264 (0.249 to 0.274); gain mean 4.91 MeV (3.12 to 5.61)
+   rare earths Gd-Yb  const G, bound  : beta2 mean 0.279 (0.260 to 0.289); gain mean 6.27 MeV (5.38 to 6.87)
+   rare earths Gd-Yb  const gap       : beta2 mean 0.281 (0.255 to 0.292); gain mean 10.26 MeV (7.40 to 12.16)
+   rare earths Gd-Yb  const gap, bound: beta2 mean 0.282 (0.259 to 0.293); gain mean 10.44 MeV (7.71 to 12.28)
+   actinides Th-Cm    no pairing      : beta2 mean 0.229 (0.210 to 0.243); gain mean 9.10 MeV (4.34 to 14.40)
+   actinides Th-Cm    BCS const G     : beta2 mean 0.177 (0.000 to 0.230); gain mean 2.06 MeV (0.00 to 4.19)
+   actinides Th-Cm    const G, bound  : beta2 mean 0.231 (0.212 to 0.240); gain mean 5.12 MeV (2.89 to 6.77)
+   actinides Th-Cm    const gap       : beta2 mean 0.223 (0.189 to 0.240); gain mean 5.90 MeV (1.33 to 9.69)
+   actinides Th-Cm    const gap, bound: beta2 mean 0.230 (0.205 to 0.242); gain mean 6.71 MeV (2.84 to 9.90)
+
+##### compute.log
+compute: measured 2540, with neighbours 3242; already done 0; jobs 3267; set queued
+  set written (1141s)
+  chart 100/3242 (1612s; last Z=102 N=150 10.3s)
+  chart 200/3242 (2123s; last Z=99 N=141 10.1s)
+  chart 300/3242 (2639s; last Z=89 N=141 10.4s)
+  chart 400/3242 (3151s; last Z=85 N=136 10.2s)
+  chart 500/3242 (3665s; last Z=83 N=130 10.3s)
+  chart 600/3242 (4178s; last Z=78 N=127 10.4s)
+  chart 700/3242 (4691s; last Z=87 N=111 10.0s)
+  chart 800/3242 (5274s; last Z=76 N=114 12.9s)
+  chart 900/3242 (23234s; last Z=74 N=109 10.5s)
+  chart 1000/3242 (23757s; last Z=71 N=105 10.8s)
+  chart 1100/3242 (24286s; last Z=65 N=104 10.3s)
+  chart 1200/3242 (24814s; last Z=65 N=98 10.8s)
+  chart 1300/3242 (25369s; last Z=61 N=96 11.3s)
+  chart 1400/3242 (25915s; last Z=62 N=89 11.2s)
+  chart 1500/3242 (26456s; last Z=60 N=85 10.6s)
+  chart 1600/3242 (26997s; last Z=61 N=78 10.4s)
+  chart 1700/3242 (27545s; last Z=53 N=79 11.1s)
+  chart 1800/3242 (28086s; last Z=48 N=77 11.1s)
+  chart 1900/3242 (28638s; last Z=51 N=67 10.8s)
+  chart 2000/3242 (29177s; last Z=44 N=67 10.7s)
+  chart 2100/3242 (29708s; last Z=46 N=59 10.5s)
+  chart 2200/3242 (30222s; last Z=47 N=52 10.4s)
+  chart 2300/3242 (30738s; last Z=42 N=50 10.2s)
+  chart 2400/3242 (31247s; last Z=43 N=42 10.6s)
+  chart 2500/3242 (31771s; last Z=35 N=42 10.3s)
+  chart 2600/3242 (32284s; last Z=36 N=33 10.3s)
+  chart 2700/3242 (32805s; last Z=30 N=30 10.6s)
+  chart 2800/3242 (33320s; last Z=19 N=32 9.9s)
+  chart 2900/3242 (33816s; last Z=18 N=24 9.9s)
+  chart 3000/3242 (34313s; last Z=17 N=16 9.9s)
+  chart 3100/3242 (34865s; last Z=13 N=10 11.5s)
+  chart 3200/3242 (35452s; last Z=3 N=9 12.4s)
+chart written: 3242 nuclei (35688s)
+
+##### out_fit.txt
+measured nuclei 2540 (Z, N >= 2); the chart's fit set 2457 (A >= 16, Z, N >= 8)
+   E_micro computed, pairing None: 3233 nuclei (0s)
+   E_micro computed, pairing G: 3233 nuclei (273s)
+   E_micro computed, pairing Gb: 3233 nuclei (257s)
+   E_micro computed, pairing D: 3233 nuclei (4s)
+   E_micro computed, pairing Db: 3233 nuclei (5s)
+   measured nuclei without E_micro (no Strutinsky crossing at any shape): 0 []
+
+== shapes over the chart (beta4 = 0; grid -0.20 -0.10 -0.05 +0.00 +0.05 +0.10 +0.15 +0.20 +0.25 +0.30 +0.35 +0.40)
+   no pairing       even-even Z,N>=8  n=642: abs(b2) >= 0.1: 82%, >= 0.15: 64%; oblate 22%; gain mean 4.28, max 18.33 MeV
+   no pairing       all measured      n=2540: abs(b2) >= 0.1: 83%, >= 0.15: 64%; oblate 23%; gain mean 4.06, max 18.33 MeV
+      rare earths 150-190 e-e  n=139: mean b2 +0.199; deformed 99%; gain mean 7.67
+      A > 220 e-e              n= 73: mean b2 +0.234; deformed 88%; gain mean 7.62
+      N or Z magic e-e         n=107: mean b2 +0.007; deformed 41%; gain mean 0.59
+   BCS const G      even-even Z,N>=8  n=642: abs(b2) >= 0.1: 45%, >= 0.15: 35%; oblate 11%; gain mean 0.82, max 6.20 MeV
+   BCS const G      all measured      n=2540: abs(b2) >= 0.1: 52%, >= 0.15: 39%; oblate 20%; gain mean 0.93, max 7.33 MeV
+      rare earths 150-190 e-e  n=139: mean b2 +0.191; deformed 92%; gain mean 2.47
+      A > 220 e-e              n= 73: mean b2 +0.127; deformed 55%; gain mean 1.79
+      N or Z magic e-e         n=107: mean b2 +0.015; deformed 10%; gain mean 0.11
+   const G, bound   even-even Z,N>=8  n=642: abs(b2) >= 0.1: 52%, >= 0.15: 42%; oblate 12%; gain mean 1.27, max 9.20 MeV
+   const G, bound   all measured      n=2540: abs(b2) >= 0.1: 56%, >= 0.15: 45%; oblate 18%; gain mean 1.38, max 10.24 MeV
+      rare earths 150-190 e-e  n=139: mean b2 +0.160; deformed 89%; gain mean 2.84
+      A > 220 e-e              n= 73: mean b2 +0.190; deformed 88%; gain mean 3.61
+      N or Z magic e-e         n=107: mean b2 -0.002; deformed 2%; gain mean 0.01
+   const gap        even-even Z,N>=8  n=642: abs(b2) >= 0.1: 62%, >= 0.15: 51%; oblate 15%; gain mean 2.11, max 12.96 MeV
+   const gap        all measured      n=2540: abs(b2) >= 0.1: 67%, >= 0.15: 52%; oblate 20%; gain mean 2.09, max 12.98 MeV
+      rare earths 150-190 e-e  n=139: mean b2 +0.211; deformed 99%; gain mean 5.54
+      A > 220 e-e              n= 73: mean b2 +0.199; deformed 78%; gain mean 4.54
+      N or Z magic e-e         n=107: mean b2 +0.014; deformed 14%; gain mean 0.16
+   const gap, bound even-even Z,N>=8  n=642: abs(b2) >= 0.1: 65%, >= 0.15: 52%; oblate 16%; gain mean 2.22, max 13.03 MeV
+   const gap, bound all measured      n=2540: abs(b2) >= 0.1: 69%, >= 0.15: 54%; oblate 21%; gain mean 2.19, max 13.10 MeV
+      rare earths 150-190 e-e  n=139: mean b2 +0.171; deformed 95%; gain mean 5.13
+      A > 220 e-e              n= 73: mean b2 +0.223; deformed 85%; gain mean 5.02
+      N or Z magic e-e         n=107: mean b2 -0.000; deformed 7%; gain mean 0.02
+   O-16   : b2 None +0.00, G +0.00, Gb +0.00, D +0.00, Db +0.00;  gain None 0.00, G 0.00, Gb 0.00, D 0.00, Db 0.00;  E_micro None -5.94, G -3.02, Gb -2.79, D -3.85, Db -3.67
+   Ca-40  : b2 None +0.00, G +0.00, Gb +0.00, D +0.00, Db +0.00;  gain None 0.00, G 0.00, Gb 0.00, D 0.00, Db 0.00;  E_micro None -5.87, G -3.69, Gb -3.14, D -4.09, Db -3.93
+   Ni-56  : b2 None +0.00, G +0.00, Gb +0.00, D +0.00, Db +0.00;  gain None 0.00, G 0.00, Gb 0.00, D 0.00, Db 0.00;  E_micro None -5.87, G -5.11, Gb -3.92, D -4.39, Db -4.28
+   Sn-132 : b2 None +0.00, G +0.00, Gb +0.00, D +0.00, Db +0.00;  gain None 0.00, G 0.00, Gb 0.00, D 0.00, Db 0.00;  E_micro None -9.57, G -13.27, Gb -8.22, D -8.50, Db -8.32
+   Pb-208 : b2 None +0.00, G +0.00, Gb +0.00, D +0.00, Db +0.00;  gain None 0.00, G 0.00, Gb 0.00, D 0.00, Db 0.00;  E_micro None -9.84, G -10.20, Gb -8.47, D -8.56, Db -8.61
+   Sm-148 : b2 None +0.20, G +0.00, Gb +0.05, D -0.10, Db +0.15;  gain None 3.85, G 0.00, Gb 0.18, D 0.30, Db 0.72;  E_micro None +2.39, G -0.04, Gb +2.41, D +2.25, Db +2.65
+   Sm-154 : b2 None +0.25, G +0.25, Gb +0.25, D +0.25, Db +0.25;  gain None 7.21, G 1.25, Gb 3.62, D 4.72, Db 5.22;  E_micro None +4.32, G +0.96, Gb +3.92, D +3.89, Db +4.14
+   Er-166 : b2 None +0.30, G +0.25, Gb +0.30, D +0.30, Db +0.30;  gain None 13.80, G 5.18, Gb 5.83, D 10.18, Db 10.27;  E_micro None +2.13, G +0.96, Gb +2.81, D +2.47, Db +2.54
+   Er-167 : b2 None +0.30, G +0.25, Gb +0.30, D +0.30, Db +0.30;  gain None 13.71, G 5.59, Gb 6.58, D 10.64, Db 10.80;  E_micro None +2.30, G +1.87, Gb +3.48, D +2.88, Db +2.96
+   Yb-174 : b2 None +0.30, G +0.25, Gb +0.25, D +0.30, Db +0.30;  gain None 16.06, G 5.34, Gb 6.20, D 11.29, Db 11.40;  E_micro None +2.29, G -0.25, Gb +2.66, D +2.21, Db +2.41
+   Pt-196 : b2 None +0.10, G -0.10, Gb -0.10, D -0.10, Db -0.10;  gain None 2.69, G 0.31, Gb 0.18, D 1.37, Db 1.36;  E_micro None -0.26, G -3.92, Gb -1.04, D -0.61, Db -0.73
+   Ra-226 : b2 None +0.40, G +0.00, Gb +0.10, D +0.10, Db +0.10;  gain None 2.67, G 0.00, Gb 1.22, D 0.81, Db 1.68;  E_micro None +3.09, G -5.73, Gb +3.81, D +1.42, Db +3.42
+   U-238  : b2 None +0.30, G +0.00, Gb +0.25, D +0.20, Db +0.30;  gain None 2.57, G 0.00, Gb 4.04, D 0.81, Db 2.65;  E_micro None +5.19, G -3.82, Gb +3.91, D +4.28, Db +4.66
+   U-235  : b2 None +0.20, G +0.00, Gb +0.20, D +0.40, Db +0.35;  gain None 0.86, G 0.00, Gb 1.97, D 0.25, Db 1.04;  E_micro None +6.22, G -1.49, Gb +5.30, D +4.92, Db +5.76
+   Kr-76  : b2 None +0.05, G -0.20, Gb +0.00, D -0.20, Db -0.20;  gain None 0.22, G 0.18, Gb 0.00, D 0.24, Db 0.05;  E_micro None +1.97, G +0.41, Gb +2.07, D +1.63, Db +1.94
+   Zr-100 : b2 None +0.35, G -0.20, Gb +0.30, D +0.30, Db +0.35;  gain None 5.27, G 0.36, Gb 1.08, D 2.80, Db 2.82;  E_micro None +5.66, G +1.43, Gb +5.62, D +5.41, Db +5.78
+
+== odd-neutron staggering of E_micro, E(odd) - mean of the even neighbours (MeV; the textbook odd-even mass difference is about +12/sqrt(A))
+   no pairing      : A 40-100 +0.32 (n=293), 100-150 +0.19 (n=311), 150-208 +0.13 (n=338), >208 +0.09 (n=179);  12/sqrt(A) at 70, 125, 180, 230: 1.43, 1.07, 0.89, 0.79
+   BCS const G     : A 40-100 +1.61 (n=293), 100-150 +1.38 (n=311), 150-208 +1.05 (n=338), >208 +1.15 (n=179);  12/sqrt(A) at 70, 125, 180, 230: 1.43, 1.07, 0.89, 0.79
+   const G, bound  : A 40-100 +1.19 (n=293), 100-150 +0.90 (n=311), 150-208 +0.78 (n=338), >208 +0.44 (n=179);  12/sqrt(A) at 70, 125, 180, 230: 1.43, 1.07, 0.89, 0.79
+   const gap       : A 40-100 +0.93 (n=293), 100-150 +0.71 (n=311), 150-208 +0.50 (n=338), >208 +0.51 (n=179);  12/sqrt(A) at 70, 125, 180, 230: 1.43, 1.07, 0.89, 0.79
+   const gap, bound: A 40-100 +0.89 (n=293), 100-150 +0.56 (n=311), 150-208 +0.48 (n=338), >208 +0.28 (n=179);  12/sqrt(A) at 70, 125, 180, 230: 1.43, 1.07, 0.89, 0.79
+
+== binding on all measured nuclei (MeV, measured less calculated): mean |miss| / rms / mean signed, by region
+   region counts: all 2540, N or Z = 50 55, N or Z = 82 62, N = 126 14, A > 208 376, rare earths 150-190 512, light 16-60 371, A < 16 56, even-even 663, odd A 1271, odd-odd 606
+   chart as it is (src/python/physics/nucleus.py, CRY-1869)
+      all: 1.69/2.21/+0.06; N or Z = 50: 2.70/3.27/+2.70; N or Z = 82: 2.35/2.92/+1.92; N = 126: 1.13/1.25/-1.07; A > 208: 2.23/2.65/-1.90; rare earths 150-190: 1.11/1.43/+0.85; light 16-60: 2.10/2.73/+0.09; A < 16: 1.64/1.98/-0.55; even-even: 1.76/2.32/+0.09; odd A: 1.66/2.19/-0.04; odd-odd: 1.66/2.14/+0.23
+   T: textbook five (control); fitted 5: a_v = 15.2899, a_s = 16.4696, a_c = 0.6870, a_a = 22.1964, a_p = 12.5896
+      all: 2.51/3.54/-0.03; N or Z = 50: 4.05/5.61/+4.01; N or Z = 82: 4.43/5.49/+4.43; N = 126: 5.33/6.13/+5.33; A > 208: 3.51/3.99/-1.94; rare earths 150-190: 0.81/1.22/+0.22; light 16-60: 3.34/4.37/-1.29; A < 16: 5.41/8.63/+4.55; even-even: 2.65/3.76/+0.06; odd A: 2.50/3.48/-0.13; odd-odd: 2.37/3.39/+0.09
+   a: five + s E_micro (BCS const G); fitted 6: a_v = 15.6026, a_s = 17.4536, a_c = 0.7099, a_a = 22.9376, a_p = 4.6278, s = 0.5820
+      all: 1.92/2.74/+0.05; N or Z = 50: 1.74/2.36/+1.57; N or Z = 82: 3.28/3.81/+1.86; N = 126: 3.81/4.34/+3.61; A > 208: 2.73/3.74/-1.33; rare earths 150-190: 1.34/1.68/+0.33; light 16-60: 2.20/3.08/-0.40; A < 16: 5.80/7.71/+5.80; even-even: 1.98/2.91/+0.07; odd A: 1.91/2.69/-0.03; odd-odd: 1.89/2.67/+0.20
+   a-Gb: five + s E_micro (const G, bound); fitted 6: a_v = 15.2568, a_s = 16.2349, a_c = 0.6894, a_a = 21.8910, a_p = 5.1890, s = 0.9224
+      all: 1.71/2.44/+0.01; N or Z = 50: 1.35/1.56/-0.31; N or Z = 82: 1.06/1.35/+0.72; N = 126: 0.97/1.18/-0.33; A > 208: 1.93/2.53/-1.64; rare earths 150-190: 1.41/1.54/+1.40; light 16-60: 2.90/3.82/-1.10; A < 16: 5.90/7.68/+5.83; even-even: 1.82/2.78/+0.01; odd A: 1.69/2.38/-0.07; odd-odd: 1.62/2.13/+0.20
+   a'-Gb: four (no delta) + s E_micro (const G, bound); fitted 5: a_v = 15.2497, a_s = 16.2082, a_c = 0.6891, a_a = 21.8675, s = 0.9553
+      all: 1.73/2.47/+0.02; N or Z = 50: 1.29/1.49/-0.23; N or Z = 82: 1.11/1.38/+0.76; N = 126: 0.94/1.18/-0.37; A > 208: 1.95/2.54/-1.63; rare earths 150-190: 1.47/1.61/+1.45; light 16-60: 2.92/3.84/-1.10; A < 16: 6.02/7.94/+5.95; even-even: 1.91/2.89/+0.50; odd A: 1.70/2.38/-0.08; odd-odd: 1.59/2.12/-0.31
+   a-D: five + s E_micro (const gap); fitted 6: a_v = 15.4010, a_s = 16.7339, a_c = 0.6986, a_a = 22.2354, a_p = 5.8234, s = 0.8194
+      all: 1.82/2.60/+0.02; N or Z = 50: 1.33/1.80/+0.85; N or Z = 82: 2.26/2.59/+1.30; N = 126: 1.39/1.66/+0.89; A > 208: 2.32/3.08/-1.75; rare earths 150-190: 1.23/1.38/+1.05; light 16-60: 2.97/3.84/-1.03; A < 16: 6.12/7.96/+6.08; even-even: 1.90/2.75/+0.09; odd A: 1.80/2.55/-0.06; odd-odd: 1.75/2.53/+0.12
+   a-Db: five + s E_micro (const gap, bound); fitted 6: a_v = 15.2470, a_s = 16.2225, a_c = 0.6885, a_a = 21.8462, a_p = 6.7204, s = 0.8646
+      all: 1.84/2.66/+0.01; N or Z = 50: 1.17/1.48/+0.35; N or Z = 82: 1.79/1.98/+1.47; N = 126: 1.05/1.23/-0.10; A > 208: 2.15/2.73/-1.87; rare earths 150-190: 1.33/1.46/+1.33; light 16-60: 3.34/4.25/-1.34; A < 16: 6.47/8.57/+6.32; even-even: 1.95/2.88/+0.07; odd A: 1.83/2.61/-0.08; odd-odd: 1.75/2.49/+0.12
+   a'-Db: four (no delta) + s E_micro (const gap, bound); fitted 5: a_v = 15.2374, a_s = 16.1875, a_c = 0.6881, a_a = 21.8141, s = 0.9033
+      all: 1.89/2.71/+0.01; N or Z = 50: 1.17/1.50/+0.51; N or Z = 82: 1.90/2.11/+1.58; N = 126: 1.02/1.21/-0.14; A > 208: 2.19/2.76/-1.88; rare earths 150-190: 1.40/1.58/+1.39; light 16-60: 3.37/4.28/-1.36; A < 16: 6.63/8.82/+6.50; even-even: 2.09/3.04/+0.72; odd A: 1.84/2.62/-0.09; odd-odd: 1.75/2.50/-0.55
+   a-none: five + s E_micro (no pairing); fitted 6: a_v = 15.2797, a_s = 16.3565, a_c = 0.6902, a_a = 21.8881, a_p = 9.5769, s = 0.8184
+      all: 1.91/2.74/-0.01; N or Z = 50: 1.38/1.65/+0.43; N or Z = 82: 1.83/2.01/+1.44; N = 126: 1.12/1.34/-0.29; A > 208: 2.22/2.79/-1.94; rare earths 150-190: 1.26/1.42/+1.25; light 16-60: 3.61/4.47/-1.44; A < 16: 6.16/8.57/+5.77; even-even: 1.99/2.88/+0.09; odd A: 1.90/2.70/-0.10; odd-odd: 1.83/2.66/+0.08
+   chart (refit check); fitted 2: PAIR = 5.2799, UNIT = 1.0309
+      all: 1.69/2.21/+0.05; N or Z = 50: 2.69/3.26/+2.69; N or Z = 82: 2.34/2.91/+1.90; N = 126: 1.15/1.27/-1.10; A > 208: 2.25/2.66/-1.93; rare earths 150-190: 1.10/1.42/+0.83; light 16-60: 2.10/2.73/+0.08; A < 16: 1.64/1.98/-0.55; even-even: 1.76/2.32/+0.08; odd A: 1.66/2.19/-0.05; odd-odd: 1.66/2.14/+0.22
+   A0: chart without hand shells; fitted 2: PAIR = 5.1916, UNIT = 1.0205
+      all: 2.43/3.20/-0.51; N or Z = 50: 3.65/5.45/+3.35; N or Z = 82: 4.32/5.62/+3.84; N = 126: 5.33/6.38/+5.33; A > 208: 2.40/2.91/-0.59; rare earths 150-190: 1.02/1.25/-0.42; light 16-60: 3.06/3.58/-2.05; A < 16: 1.92/2.28/-1.27; even-even: 2.45/3.22/-0.43; odd A: 2.45/3.22/-0.61; odd-odd: 2.35/3.13/-0.40
+   b: A0 + s E_micro (BCS const G); fitted 3: PAIR = 5.1930, UNIT = 1.0232, s = 0.4051
+      all: 2.13/2.78/-0.58; N or Z = 50: 1.93/3.00/+1.41; N or Z = 82: 3.59/4.35/+2.03; N = 126: 4.29/5.04/+3.95; A > 208: 2.22/2.89/-0.52; rare earths 150-190: 1.18/1.57/+0.01; light 16-60: 2.92/3.52/-2.50; A < 16: 2.00/2.38/-1.32; even-even: 2.24/2.91/-1.10; odd A: 2.13/2.77/-0.65; odd-odd: 2.01/2.65/+0.13
+   b-Gb: A0 + s E_micro; fitted 3: PAIR = 5.2519, UNIT = 1.0362, s = 0.8580
+      all: 1.66/2.19/-0.31; N or Z = 50: 2.22/2.48/-1.00; N or Z = 82: 1.30/1.66/+0.10; N = 126: 1.39/1.64/-0.20; A > 208: 1.19/1.46/-0.17; rare earths 150-190: 1.03/1.30/+0.57; light 16-60: 2.73/3.35/-1.03; A < 16: 2.38/2.89/+1.56; even-even: 1.79/2.41/-1.03; odd A: 1.60/2.11/-0.38; odd-odd: 1.64/2.08/+0.62
+   b-D: A0 + s E_micro; fitted 3: PAIR = 5.2372, UNIT = 1.0335, s = 0.7401
+      all: 1.84/2.40/-0.47; N or Z = 50: 1.86/2.32/+0.12; N or Z = 82: 2.11/2.59/+0.83; N = 126: 1.94/2.36/+1.16; A > 208: 1.71/2.11/-0.35; rare earths 150-190: 1.05/1.33/+0.39; light 16-60: 3.03/3.60/-1.91; A < 16: 2.03/2.41/+0.42; even-even: 1.94/2.57/-1.02; odd A: 1.83/2.38/-0.54; odd-odd: 1.76/2.25/+0.25
+   b-Db: A0 + s E_micro; fitted 3: PAIR = 5.2509, UNIT = 1.0362, s = 0.8466
+      all: 1.71/2.28/-0.37; N or Z = 50: 2.00/2.27/-0.58; N or Z = 82: 1.13/1.56/+0.68; N = 126: 1.41/1.66/-0.16; A > 208: 1.28/1.54/-0.25; rare earths 150-190: 0.89/1.15/+0.51; light 16-60: 3.06/3.66/-1.36; A < 16: 2.45/2.94/+1.43; even-even: 1.80/2.45/-0.88; odd A: 1.70/2.25/-0.44; odd-odd: 1.65/2.15/+0.35
+   b-None: A0 + s E_micro; fitted 3: PAIR = 5.2438, UNIT = 1.0347, s = 0.7937
+      all: 1.82/2.41/-0.48; N or Z = 50: 2.12/2.43/-0.46; N or Z = 82: 1.23/1.66/+0.76; N = 126: 1.61/1.85/-0.14; A > 208: 1.23/1.48/-0.18; rare earths 150-190: 0.88/1.12/+0.38; light 16-60: 3.43/3.93/-1.79; A < 16: 2.31/2.88/+0.30; even-even: 1.84/2.47/-0.67; odd A: 1.84/2.43/-0.56; odd-odd: 1.77/2.30/-0.10
+   b'-Gb: A0 without odd() + s E_micro; fitted 3: PAIR = 5.2290, UNIT = 1.0314, s = 0.9682
+      all: 1.88/2.44/-0.59; N or Z = 50: 2.30/2.58/-1.18; N or Z = 82: 1.31/1.65/+0.14; N = 126: 1.51/1.74/-0.22; A > 208: 1.15/1.44/+0.24; rare earths 150-190: 1.26/1.54/+0.69; light 16-60: 3.30/3.85/-2.24; A < 16: 1.79/2.22/+0.15; even-even: 1.82/2.36/-0.17; odd A: 1.88/2.45/-0.67; odd-odd: 1.93/2.49/-0.87
+   b'-Db: A0 without odd() + s E_micro; fitted 3: PAIR = 5.2258, UNIT = 1.0309, s = 0.9279
+      all: 2.02/2.64/-0.64; N or Z = 50: 2.12/2.43/-0.57; N or Z = 82: 1.29/1.72/+0.89; N = 126: 1.61/1.83/-0.01; A > 208: 1.27/1.57/+0.14; rare earths 150-190: 1.15/1.42/+0.59; light 16-60: 3.82/4.37/-2.55; A < 16: 2.07/2.56/+0.04; even-even: 1.92/2.49/+0.02; odd A: 2.01/2.64/-0.73; odd-odd: 2.14/2.79/-1.18
+   c: chart + s E_micro (BCS const G); fitted 3: PAIR = 5.2805, UNIT = 1.0324, s = 0.2610
+      all: 1.56/2.00/+0.01; N or Z = 50: 1.45/1.70/+1.44; N or Z = 82: 1.83/2.29/+0.77; N = 126: 1.98/2.01/-1.98; A > 208: 2.53/3.04/-1.89; rare earths 150-190: 1.22/1.43/+1.12; light 16-60: 1.92/2.42/-0.18; A < 16: 1.58/1.89/-0.56; even-even: 1.55/2.04/-0.33; odd A: 1.53/1.96/-0.07; odd-odd: 1.65/2.02/+0.57
+   c-Gb: chart + s E_micro; fitted 3: PAIR = 5.3027, UNIT = 1.0367, s = 0.3320
+      all: 1.58/2.04/+0.14; N or Z = 50: 1.13/1.41/+1.02; N or Z = 82: 2.04/2.44/+0.46; N = 126: 3.29/3.31/-3.29; A > 208: 2.30/2.65/-1.79; rare earths 150-190: 1.32/1.58/+1.23; light 16-60: 2.15/2.85/+0.49; A < 16: 1.65/2.06/+0.54; even-even: 1.62/2.12/-0.14; odd A: 1.54/2.00/+0.05; odd-odd: 1.63/2.04/+0.62
+   c-D: chart + s E_micro; fitted 3: PAIR = 5.2989, UNIT = 1.0362, s = 0.3156
+      all: 1.59/2.05/+0.07; N or Z = 50: 1.37/1.63/+1.32; N or Z = 82: 2.13/2.57/+0.65; N = 126: 2.93/2.95/-2.93; A > 208: 2.48/2.92/-1.84; rare earths 150-190: 1.25/1.47/+1.19; light 16-60: 2.15/2.78/+0.16; A < 16: 1.62/2.00/+0.16; even-even: 1.59/2.12/-0.15; odd A: 1.56/2.02/-0.01; odd-odd: 1.64/2.04/+0.50
+   c-Db: chart + s E_micro; fitted 3: PAIR = 5.3009, UNIT = 1.0363, s = 0.3067
+      all: 1.61/2.08/+0.11; N or Z = 50: 1.34/1.63/+1.28; N or Z = 82: 2.17/2.55/+0.76; N = 126: 3.14/3.16/-3.14; A > 208: 2.32/2.68/-1.82; rare earths 150-190: 1.28/1.55/+1.18; light 16-60: 2.20/2.90/+0.35; A < 16: 1.66/2.08/+0.43; even-even: 1.65/2.17/-0.08; odd A: 1.58/2.04/+0.02; odd-odd: 1.63/2.04/+0.50
+   c-None: chart + s E_micro; fitted 3: PAIR = 5.2989, UNIT = 1.0359, s = 0.2949
+      all: 1.61/2.09/+0.07; N or Z = 50: 1.40/1.68/+1.29; N or Z = 82: 2.13/2.53/+0.76; N = 126: 3.18/3.19/-3.18; A > 208: 2.30/2.65/-1.79; rare earths 150-190: 1.23/1.52/+1.14; light 16-60: 2.24/2.94/+0.19; A < 16: 1.72/2.17/+0.05; even-even: 1.67/2.18/-0.00; odd A: 1.59/2.06/-0.03; odd-odd: 1.60/2.02/+0.33
+   E_micro set to 0 at 14101 nuclei the formulas reached that were not computed (outside the measured table and its neighbours)
+   b: A0 + s E_micro (BCS const G): measured nuclei held from an uncomputed nucleus: 0
+   b-Gb: A0 + s E_micro: measured nuclei held from an uncomputed nucleus: 0
+   c-Gb: chart + s E_micro: measured nuclei held from an uncomputed nucleus: 0
+
+== HALF-LIVES (make_nuclear_chart.lifetimes() and half_life_numbers(), imported unchanged; the three clock numbers refitted)
+half-lives, BEFORE: the chart, src/python/physics/nucleus.py:
+   clock: a = 5.41 on 1784 beta decays, b = 0.96, c = -31.4 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.830 on 1861 (0.805 on the 1743 given a finite time and held; mean miss there 1.34 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.859 on 2282 (0.829 on the 2055 given a finite time and held; mean miss there 1.58 powers of ten)
+   direction of beta decay right: 1838 of 1863
+   measured stable called stable: 158 of 241;  unstable called stable: 49 of 2299;  measured nuclei called not held: 170
+half-lives, T: textbook five (control):
+   clock: a = 5.34 on 1785 beta decays, b = 0.53, c = -17.6 on 348 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.797 on 1861 (0.769 on the 1758 given a finite time and held; mean miss there 1.43 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.778 on 2282 (0.737 on the 2090 given a finite time and held; mean miss there 1.86 powers of ten)
+   direction of beta decay right: 1831 of 1863
+   measured stable called stable: 148 of 241;  unstable called stable: 48 of 2299;  measured nuclei called not held: 150
+half-lives, a: five + s E_micro (BCS const G):
+   clock: a = 5.21 on 1778 beta decays, b = 0.83, c = -28.0 on 351 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.784 on 1861 (0.765 on the 1793 given a finite time and held; mean miss there 1.42 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.791 on 2282 (0.766 on the 2168 given a finite time and held; mean miss there 1.82 powers of ten)
+   direction of beta decay right: 1808 of 1863
+   measured stable called stable: 152 of 241;  unstable called stable: 37 of 2299;  measured nuclei called not held: 67
+half-lives, a-Gb: five + s E_micro (const G, bound):
+   clock: a = 5.33 on 1788 beta decays, b = 1.19, c = -38.9 on 351 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.798 on 1861 (0.779 on the 1788 given a finite time and held; mean miss there 1.48 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.825 on 2282 (0.805 on the 2156 given a finite time and held; mean miss there 1.69 powers of ten)
+   direction of beta decay right: 1833 of 1863
+   measured stable called stable: 169 of 241;  unstable called stable: 41 of 2299;  measured nuclei called not held: 76
+half-lives, a'-Gb: four (no delta) + s E_micro (const G, bound):
+   clock: a = 5.34 on 1811 beta decays, b = 1.16, c = -37.8 on 351 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.829 on 1861 (0.818 on the 1814 given a finite time and held; mean miss there 1.37 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.843 on 2282 (0.831 on the 2184 given a finite time and held; mean miss there 1.68 powers of ten)
+   direction of beta decay right: 1834 of 1863
+   measured stable called stable: 159 of 241;  unstable called stable: 23 of 2299;  measured nuclei called not held: 69
+half-lives, a-D: five + s E_micro (const gap):
+   clock: a = 5.32 on 1790 beta decays, b = 0.90, c = -29.7 on 351 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.806 on 1861 (0.789 on the 1796 given a finite time and held; mean miss there 1.33 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.815 on 2282 (0.795 on the 2175 given a finite time and held; mean miss there 1.70 powers of ten)
+   direction of beta decay right: 1826 of 1863
+   measured stable called stable: 158 of 241;  unstable called stable: 33 of 2299;  measured nuclei called not held: 70
+half-lives, a-Db: five + s E_micro (const gap, bound):
+   clock: a = 5.36 on 1791 beta decays, b = 1.12, c = -36.8 on 351 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.817 on 1861 (0.797 on the 1781 given a finite time and held; mean miss there 1.39 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.839 on 2282 (0.819 on the 2151 given a finite time and held; mean miss there 1.66 powers of ten)
+   direction of beta decay right: 1831 of 1863
+   measured stable called stable: 163 of 241;  unstable called stable: 36 of 2299;  measured nuclei called not held: 87
+half-lives, a'-Db: four (no delta) + s E_micro (const gap, bound):
+   clock: a = 5.32 on 1812 beta decays, b = 1.09, c = -35.7 on 351 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.843 on 1861 (0.834 on the 1818 given a finite time and held; mean miss there 1.31 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.854 on 2282 (0.842 on the 2186 given a finite time and held; mean miss there 1.66 powers of ten)
+   direction of beta decay right: 1831 of 1863
+   measured stable called stable: 142 of 241;  unstable called stable: 22 of 2299;  measured nuclei called not held: 74
+half-lives, a-none: five + s E_micro (no pairing):
+   clock: a = 5.40 on 1796 beta decays, b = 0.95, c = -31.1 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.821 on 1861 (0.800 on the 1771 given a finite time and held; mean miss there 1.38 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.838 on 2282 (0.812 on the 2113 given a finite time and held; mean miss there 1.67 powers of ten)
+   direction of beta decay right: 1833 of 1863
+   measured stable called stable: 161 of 241;  unstable called stable: 34 of 2299;  measured nuclei called not held: 132
+half-lives, A0: chart without hand shells:
+   clock: a = 5.39 on 1777 beta decays, b = 0.51, c = -17.1 on 349 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.791 on 1861 (0.761 on the 1760 given a finite time and held; mean miss there 1.42 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.764 on 2282 (0.721 on the 2090 given a finite time and held; mean miss there 1.88 powers of ten)
+   direction of beta decay right: 1836 of 1863
+   measured stable called stable: 150 of 241;  unstable called stable: 49 of 2299;  measured nuclei called not held: 148
+half-lives, b: A0 + s E_micro (BCS const G):
+   clock: a = 5.25 on 1728 beta decays, b = 0.94, c = -32.3 on 351 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.725 on 1861 (0.681 on the 1728 given a finite time and held; mean miss there 1.57 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.738 on 2282 (0.687 on the 2078 given a finite time and held; mean miss there 1.94 powers of ten)
+   direction of beta decay right: 1826 of 1863
+   measured stable called stable: 162 of 241;  unstable called stable: 74 of 2299;  measured nuclei called not held: 119
+half-lives, b-Gb: A0 + s E_micro:
+   clock: a = 5.45 on 1723 beta decays, b = 1.02, c = -33.1 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.726 on 1861 (0.683 on the 1693 given a finite time and held; mean miss there 1.67 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.776 on 2282 (0.732 on the 2021 given a finite time and held; mean miss there 1.84 powers of ten)
+   direction of beta decay right: 1842 of 1863
+   measured stable called stable: 169 of 241;  unstable called stable: 85 of 2299;  measured nuclei called not held: 168
+half-lives, b-D: A0 + s E_micro:
+   clock: a = 5.37 on 1736 beta decays, b = 0.97, c = -32.5 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.749 on 1861 (0.712 on the 1729 given a finite time and held; mean miss there 1.49 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.779 on 2282 (0.736 on the 2070 given a finite time and held; mean miss there 1.76 powers of ten)
+   direction of beta decay right: 1835 of 1863
+   measured stable called stable: 163 of 241;  unstable called stable: 72 of 2299;  measured nuclei called not held: 130
+half-lives, b-Db: A0 + s E_micro:
+   clock: a = 5.42 on 1745 beta decays, b = 0.93, c = -30.2 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.766 on 1861 (0.725 on the 1715 given a finite time and held; mean miss there 1.55 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.804 on 2282 (0.759 on the 2034 given a finite time and held; mean miss there 1.76 powers of ten)
+   direction of beta decay right: 1843 of 1863
+   measured stable called stable: 162 of 241;  unstable called stable: 71 of 2299;  measured nuclei called not held: 173
+half-lives, b-None: A0 + s E_micro:
+   clock: a = 5.43 on 1774 beta decays, b = 0.97, c = -31.7 on 351 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.805 on 1861 (0.776 on the 1738 given a finite time and held; mean miss there 1.45 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.825 on 2282 (0.790 on the 2064 given a finite time and held; mean miss there 1.72 powers of ten)
+   direction of beta decay right: 1838 of 1863
+   measured stable called stable: 165 of 241;  unstable called stable: 45 of 2299;  measured nuclei called not held: 173
+half-lives, b'-Gb: A0 without odd() + s E_micro:
+   clock: a = 5.39 on 1813 beta decays, b = 0.99, c = -32.2 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.838 on 1861 (0.825 on the 1807 given a finite time and held; mean miss there 1.32 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.847 on 2282 (0.831 on the 2175 given a finite time and held; mean miss there 1.66 powers of ten)
+   direction of beta decay right: 1844 of 1863
+   measured stable called stable: 151 of 241;  unstable called stable: 22 of 2299;  measured nuclei called not held: 76
+half-lives, b'-Db: A0 without odd() + s E_micro:
+   clock: a = 5.37 on 1817 beta decays, b = 0.89, c = -29.1 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.857 on 1861 (0.846 on the 1810 given a finite time and held; mean miss there 1.23 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.862 on 2282 (0.847 on the 2172 given a finite time and held; mean miss there 1.60 powers of ten)
+   direction of beta decay right: 1843 of 1863
+   measured stable called stable: 130 of 241;  unstable called stable: 21 of 2299;  measured nuclei called not held: 86
+half-lives, c: chart + s E_micro (BCS const G):
+   clock: a = 5.30 on 1760 beta decays, b = 1.03, c = -33.8 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.772 on 1861 (0.740 on the 1731 given a finite time and held; mean miss there 1.46 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.819 on 2282 (0.782 on the 2055 given a finite time and held; mean miss there 1.63 powers of ten)
+   direction of beta decay right: 1835 of 1863
+   measured stable called stable: 169 of 241;  unstable called stable: 67 of 2299;  measured nuclei called not held: 152
+half-lives, c-Gb: chart + s E_micro:
+   clock: a = 5.42 on 1769 beta decays, b = 0.84, c = -26.9 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.799 on 1861 (0.769 on the 1727 given a finite time and held; mean miss there 1.41 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.840 on 2282 (0.805 on the 2031 given a finite time and held; mean miss there 1.59 powers of ten)
+   direction of beta decay right: 1844 of 1863
+   measured stable called stable: 175 of 241;  unstable called stable: 61 of 2299;  measured nuclei called not held: 188
+half-lives, c-D: chart + s E_micro:
+   clock: a = 5.38 on 1771 beta decays, b = 0.87, c = -27.9 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.801 on 1861 (0.771 on the 1740 given a finite time and held; mean miss there 1.39 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.837 on 2282 (0.801 on the 2057 given a finite time and held; mean miss there 1.59 powers of ten)
+   direction of beta decay right: 1842 of 1863
+   measured stable called stable: 171 of 241;  unstable called stable: 59 of 2299;  measured nuclei called not held: 162
+half-lives, c-Db: chart + s E_micro:
+   clock: a = 5.40 on 1777 beta decays, b = 0.83, c = -26.6 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.811 on 1861 (0.782 on the 1734 given a finite time and held; mean miss there 1.36 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.847 on 2282 (0.812 on the 2038 given a finite time and held; mean miss there 1.56 powers of ten)
+   direction of beta decay right: 1841 of 1863
+   measured stable called stable: 172 of 241;  unstable called stable: 58 of 2299;  measured nuclei called not held: 184
+half-lives, c-None: chart + s E_micro:
+   clock: a = 5.42 on 1784 beta decays, b = 0.90, c = -28.8 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.825 on 1861 (0.799 on the 1737 given a finite time and held; mean miss there 1.34 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.857 on 2282 (0.826 on the 2046 given a finite time and held; mean miss there 1.55 powers of ten)
+   direction of beta decay right: 1842 of 1863
+   measured stable called stable: 169 of 241;  unstable called stable: 50 of 2299;  measured nuclei called not held: 184
+
+wrote sims/run2217/nuclear_chart_candidate.svg: the chart's five panels, (b), (c), (e) from 'b-Gb: A0 + s E_micro'

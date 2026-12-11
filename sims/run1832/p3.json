@@ -1,0 +1,14 @@
+{
+ "lepton (L Q=-1 -> ebar): <x,t>": {
+  "('contains', 0)": 20,
+  "('not_contains', 1)": 30
+ },
+ "down (Q Q=-1/3 -> dbar)": {
+  "('contains', 0)": 20,
+  "('not_contains', 1)": 30
+ },
+ "up (Q Q=2/3 -> ubar)": {
+  "('diag', 0)": 5,
+  "('offdiag', 1)": 20
+ }
+}

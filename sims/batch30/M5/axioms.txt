@@ -1,0 +1,15 @@
+'Physics.Attach.Batch30.TheNeutralTable.neutral40_in_rl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheNeutralTable.neutralBracket40_one4X_eq_batch29' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheNeutralTable.rank_one_4X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheNeutralTable.rank_tri_12_13_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheNeutralTable.rank_tri_12_13_23_plus_4X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheNeutralTable.rank_two_disj_12_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheNeutralTable.rank_all_ten_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheNeutralTable.all_ten_two_massless_doublets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheNeutralTable.witness_neutral_table' depends on axioms: [propext, Classical.choice, Quot.sound]

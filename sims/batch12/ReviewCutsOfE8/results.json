@@ -1,0 +1,120 @@
+{
+  "marks_sum": 30,
+  "cuts_table": [
+    {
+      "deleted_node": "alpha_8",
+      "mark": 2,
+      "root_count": 128,
+      "component_sizes": [
+        126,
+        2
+      ],
+      "copies_in_E8": 120,
+      "kept_by_W": 1,
+      "kept_by_H": 1
+    },
+    {
+      "deleted_node": "alpha_1",
+      "mark": 2,
+      "root_count": 112,
+      "component_sizes": [
+        112
+      ],
+      "copies_in_E8": 135,
+      "kept_by_W": 0,
+      "kept_by_H": 0
+    },
+    {
+      "deleted_node": "alpha_7",
+      "mark": 3,
+      "root_count": 78,
+      "component_sizes": [
+        72,
+        6
+      ],
+      "copies_in_E8": 1120,
+      "kept_by_W": 1,
+      "kept_by_H": 1
+    },
+    {
+      "deleted_node": "alpha_2",
+      "mark": 3,
+      "root_count": 72,
+      "component_sizes": [
+        72
+      ],
+      "copies_in_E8": 960,
+      "kept_by_W": 0,
+      "kept_by_H": 0
+    },
+    {
+      "deleted_node": "alpha_6",
+      "mark": 4,
+      "root_count": 52,
+      "component_sizes": [
+        40,
+        12
+      ],
+      "copies_in_E8": 7560,
+      "kept_by_W": 0,
+      "kept_by_H": 0
+    },
+    {
+      "deleted_node": "alpha_3",
+      "mark": 4,
+      "root_count": 58,
+      "component_sizes": [
+        56,
+        2
+      ],
+      "copies_in_E8": 4320,
+      "kept_by_W": 1,
+      "kept_by_H": 1
+    },
+    {
+      "deleted_node": "alpha_5",
+      "mark": 5,
+      "root_count": 40,
+      "component_sizes": [
+        20,
+        20
+      ],
+      "copies_in_E8": 12096,
+      "kept_by_W": 1,
+      "kept_by_H": 1
+    },
+    {
+      "deleted_node": "alpha_4",
+      "mark": 6,
+      "root_count": 38,
+      "component_sizes": [
+        30,
+        6,
+        2
+      ],
+      "copies_in_E8": 40320,
+      "kept_by_W": 1,
+      "kept_by_H": 1
+    }
+  ],
+  "a5a2a1_factors": {
+    "A5_size": 30,
+    "A2_size": 6,
+    "A1_size": 2,
+    "A5_contains_turning_A4": true,
+    "A2_is_clock3": true,
+    "A1_is_gamma": true
+  },
+  "odd_roots_count": 112,
+  "gamma_dot_theta": -1,
+  "d8_total": 135,
+  "d8_matter_unique": 1,
+  "d8_112_classes": {
+    "Higgs_10_6": 24,
+    "W_boson": 2,
+    "gluon": 6,
+    "leptoquark_3_2": 12,
+    "other_triplet_or_10_6": 56,
+    "room_carrier": 12
+  }
+}

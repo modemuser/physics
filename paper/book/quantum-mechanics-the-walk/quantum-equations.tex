@@ -1,0 +1,152 @@
+\section{Free quantum equations, spin, conservation and superposition from the two walks}\label{quantum-equations}
+
+This section reads off what the two walks of the last section say of quantum mechanics. Two operators carry the results. The plain scattering walk obeys the second-order rule in time, and from it come Klein-Gordon's shell, Schr\"odinger's free equation, superposition, conservation and uncertainty. The combined step, with its two hands coupled, gives Dirac's algebra, spin one half and Schr\"odinger's equation with a potential. Below both lies the event of two, which gives Born's rule, given the continuum and with its premises counted once in our ledger (the subsections on Born's rule below). Each result says which operator it concerns. Two numbers play the part of a mass: the frequency $\nu$ of a wave of the rule in time along the lattice time, and the frequency $m$ at rest, per step, of the walk with its two hands coupled (the chapter on matter defines the coupling); we read both as a mass, and they stay two independent numbers \mk{CRY-617}.
+
+\paragraph{The rule in time}
+The scattering walk's amplitudes, summed at a vertex, obey the rule in time; on a periodic box this is a theorem about the scattering walk \mk{CRY-575}. It is the discrete wave equation.
+
+\paragraph{The dispersion}
+Write $(a, b, c) = \vec k/2$ for the half components of the momentum and $\nu$ for the mass parameter. With $\vec s_j = \tfrac12(\pm1,\pm1,\pm1)$ the four links' space parts of the chapter on spacetime (an even number of minus signs), in cube sides,
+
+\[p_j = \vec k\cdot\vec s_j - \nu, \qquad F = \tfrac14\sum_j \cos p_j = \cos a\cos b\cos c\cos\nu - \sin a\sin b\sin c\sin\nu .\]
+
+The $p_j$ are the angles conjugate to the frame numbers of the section 'The lattice of links'.
+
+\paragraph{Klein-Gordon and Schrödinger}
+A wave $\cos(\omega t)\cos(\vec k\cdot\vec x - \nu T + \varphi)$ obeys the rule in time if and only if $\cos\omega = F$. At rest $\omega = \nu$ exactly. If every $|p_j| \le \varepsilon \le 1$ and $0 \le \omega \le 1$, then
+
+\[\big|\,\omega^2 - (\nu^2 + |\vec k|^2/4)\,\big| \le \tfrac25\,\varepsilon^4 ,\]
+
+Klein-Gordon's shell with light's speed $1/2$ \mk{CRY-089, CRY-145, CRY-574}. These are theorems for plane waves \mk{CRY-565, CRY-585}: the rule in time is shown on a periodic box and the dispersion on the infinite lattice, and the piece joining them is owed. That $\nu$ is the mass and $t$ the observer's time are readings, counted among the assumptions \mk{CRY-780}.
+
+For slow waves the envelope obeys Schrödinger's free equation. A superposition of the scattering walk's own plane waves obeys the rule in time, and its envelope $\psi$ satisfies
+
+\[i\big(\psi(t+1) - \psi(t)\big) = -\frac{1}{8\nu}\,\Delta\psi + R ,\]
+
+with $R$ bounded explicitly by fourth- and sixth-order terms in the momenta \mk{CRY-090}. The mass $4\nu$ is $\nu/c^2$ at $c = 1/2$. This equation is free.
+
+The walk carries a potential. On the body-centred net let $(\Delta_{\rm net} f)(x) = \tfrac14\sum_e \big(f(x + e) - f(x)\big)$, the sum over the eight hops, and apply a real potential $V$ as a phase per tick, $\varphi(t+1) = e^{-iV}e^{-iT}\varphi(t)$. The kinetic phase of the walk $\cos\omega = \cos m\,c_xc_yc_z$ is exactly a function of the net's Laplacian, $\lambda = 1 - c_xc_yc_z$,
+
+\[T = \arccos\big(\cos m\,(1 - \lambda)\big) - m = \frac{p^2}{2M} - \frac{p^4}{8M^3} + \dots, \qquad p^2 = -\Delta_{\rm net}, \qquad M = \tan m ,\]
+
+Lorentz's shell to fourth order, with $0 \le T \le \lambda\cot m$ globally. The envelope then obeys
+
+\[i\big(\varphi(t+1) - \varphi(t)\big) = -\frac{\Delta_{\rm net}\varphi}{2M} + V\varphi + R, \qquad \|R\| \le \|\Delta_{\rm net}^2\varphi\|\Big(\frac1{8M^3} + \frac1{8M^2}\Big) + \sup|V|\,\frac{\|\Delta_{\rm net}\varphi\|}{2M} + \frac{\|V^2\varphi\|}2 ,\]
+
+for any real $V$, with a weak form of the same kind that is what the levels of an atom need (by hand, checked symbolically and on hydrogen-shaped states, where every bound holds with room 3 to 10) \mk{CRY-2070}. The atom's kernel $(-\Delta_{\rm net})^{-1}\delta$ is the same Laplacian's Green's function \mk{CRY-2070}. Assumed: the state lies in one band of the walk with its two hands coupled, and the field enters as a phase per tick; the sixteen-component limit, Pauli's, is not done \mk{CRY-2070}.
+
+On one axis de Broglie's relation holds exactly in lattice variables. For $0 < \nu, a < \pi/2$ and $\cos\omega = F(a, 0, 0, \nu)$, the group velocity $v = d\omega/da$, in units of light's speed, satisfies
+
+\[\frac{\tan\nu \; v}{\sqrt{1 - v^2}} = \sin a :\]
+
+momentum $\gamma M v$ with lattice momentum $\sin a$ and lattice mass $M = \tan\nu$ \mk{CRY-743}.
+
+\paragraph{Superposition and paths}
+Write $K$ for the kernel of the scattering walk's step, $(Wf)_l = \sum_j K(l, j)\,f_j$. A screen is made by hand: at one step the state $g$ is cut to a set $S$ of links, every other amplitude set to nought, and the scattering walk runs on for $m$ more steps. Behind the screen the amplitude on link $l$ is $A_S(l) = \sum_{j \in S} (K^m)(l, j)\,g_j$, and $(K^m)(l, j)$ is the sum over all chains of links from $j$ to $l$ of the products of the kernel's entries along the chain. For two disjoint slits
+
+\[A_{12} = A_1 + A_2, \qquad A_{12}^2 = A_1^2 + A_2^2 + 2A_1A_2 ,\]
+
+the cross term a double sum over pairs of chains, one from each slit; these are theorems \mk{CRY-169, CRY-817}. The amplitudes are real, and the cross term can have either sign. On a periodic box of side 4, with a unit amplitude on one link, the screen after one step and two single links as slits, two steps on one link has $A_1 = -\tfrac{3}{64}$, $A_2 = \tfrac{1}{64}$, so $A_{12}^2 = \tfrac{4}{4096} < A_1^2 + A_2^2 = \tfrac{10}{4096}$, and another has $A_1 = A_2 = \tfrac{1}{64}$, so $A_{12}^2 = \tfrac{4}{4096} > \tfrac{2}{4096}$: one place darker and one brighter than the two slits apart, exactly \mk{CRY-817}. Reading the square as an intensity is Born's rule, which the next subsections derive from the event of two, given the premises they list. This is the superposition principle; it holds for any linear step, and a fringe spacing is not derived.
+
+\paragraph{Born's rule: squares from the event of two}
+The event of two takes two lines $a$, $b$ to $(a + b)/\sqrt2$ and $(a - b)/\sqrt2$. Its two outcomes weigh
+
+\[w_\pm = \tfrac12\big(|a|^2 + |b|^2\big) \pm \operatorname{Re}\langle a, b\rangle ,\]
+
+of degree two in the amplitudes; for quaternions the cross term is $\operatorname{Re}(q_a\bar q_b)$, never $\operatorname{Re}(q_aq_b)$. Of the sums $\sum|z|^p$ the event keeps only $p = 2$: on one line sent through it they change by the factor $2^{1 - p/2}$ \mk{CRY-2041}. The $\sqrt2$ is the premise that an event done twice gives back what went in.
+
+On one chronon, two lines, the event maps the two-line simplex into itself and forces nothing beyond $g(x) + g(1 - x) = 1$: $g(x) = x + c\,x(1 - x)(1 - 2x)$ with $|c| \le 1$ passes, and so does $x + c\sin 2\pi x$, as Gleason's theorem fails in two dimensions \mk{CRY-2041} \cite{gleason1957}. On a pair of chronons, four lines with one normalisation, every point of the simplex is an output of the event: $s = \sqrt2\,(\sqrt{x_1}, \sqrt{x_2})$ and $d = i\sqrt2\,(\sqrt{x_3}, \sqrt{x_4})$ come from two unit chronons. With the same $g$ on every line and the shares of the four half-outcomes adding to one, $\sum_{i=1}^4 g(x_i) = 1$, so $g(0) = 0$ and
+
+\[g(x) + g(y) = g(x + y),\]
+
+Cauchy's equation; positivity makes $g$ monotone, and $g(x) = x$ \mk{CRY-2041}. This is computed exactly, with the Cauchy step by hand and the continuum used. A chance is the square of a size. On the 38,572 pair states the event reaches (depth 6) the rule $g(x) = x + c\,x(1-x)(1-2x)$ fails on 38,257, and what survives is exactly one family, $g = t\,x + (1 - t)\,\sigma(x)$ with $t \in [0, 1]$ and $\sigma$ the Galois twist $\sqrt2 \to -\sqrt2$: the continuum picks $t = 1$ (computed exactly \mk{CRY-2041, CRY-2030}). Plain squares would not do: the quarter turn on one line flips $\operatorname{Re} z^2$ and keeps $|z|^2$, and plain squares go below nothing, $-\tfrac14$ at $z = i/2$, and add to nought on $(1, i)/\sqrt2$, which counts never do; so shares are sizes squared \mk{CRY-2041}.
+
+\paragraph{Zurek's premises on the machine}
+Born's rule by envariance (Zurek, 2003~\cite{zurek2003}) rests on five premises: Z0, the chance is a function of the joint state and the chances add to one; Z1, labels carry their chances; Z2, a turn at the far place changes nothing; Z3, additivity over fine outcomes; Z4, monotonicity \mk{CRY-2026}. Each was tested on the machine.
+
+\begin{itemize}
+\item \textbf{The swap.} The difference channel of the event of two is the singlet $S = (|01\rangle - |10\rangle)/\sqrt2$, and $(U \otimes U)\,S = \det(U)\,S = S$ for every unit quaternion $U$. The swap of the two outcomes is the chronon's half turn $m$, undone by the same turn of the partner, $(m \otimes m)\,S = S$; with Z0 to Z2 this gives $p = \tfrac12$. Fine-graining then gives $p = m/M = |z|^2$ by additivity, and a turn of the partner undoes every phase, so $p$ depends on $(\alpha, \omega)$ only (computed exactly for $m < M \le 6$ \mk{CRY-2026}).
+\item \textbf{What the event reaches.} Every rational weight that the event, the permutations of lines, the quarter and eighth turns and E8's icosians reach is dyadic; $\tfrac13$ is never reached, and irrational weights are, $\tfrac38 \pm \tfrac{\sqrt2}{4}$ from three events, and from the icosians $\varphi^{\pm2}/4$, $(2 + \varphi)/4$ and $(3 - \varphi)/4$. Envariance gives Born exactly on the dyadic weights \mk{CRY-2027}.
+\item \textbf{Z3 from counting.} If a chance is the share of marked meetings over whole periods, additivity over fine outcomes is the count of a disjoint union (649,740 checks). On the tick's tape, $W^{30} = 1$, the shares over $N$ days are one day's, with no limit. A periodic tape has rational shares only, so the irrational weights are the share of no periodic tape \mk{CRY-2028}. Equal counts of the fine labels are envariance, Z0 to Z2, and are not supplied by counting \mk{CRY-2028}.
+\item \textbf{Z1 from counting and equivariance.} Names carry no chance, a theorem of counting; a turn that keeps the reader's split and normalises the rule carries the run to its image. The relabellings the derivation uses are the chronon's half turns, $(\mathbb{Z}_2)^k$ on $2^k$ fine outcomes, which keep the event's counts. As a general premise Z1 is false on the tick's tape: the count-keeping relabellings are exactly the normaliser of the tick, 480 elements, of orders 1, 2, 3, 4, 5, 6, 10, 12, 15 and 30 \mk{CRY-2031}.
+\item \textbf{Z2 merges with Z0.} A far turn leaves the near reduced state unchanged for every unitary, with or without the one i, and on pure states Z2 is the same premise as Z0L, that the chance of a reading of A is a function of A's reduced state: two premises become one \mk{CRY-2029}. Z0L itself follows. The machine's far turns alone join the states with one reduced state on all product states and on 85 per cent of the rank-two groups of two-chronon states, and leave 4,329 groups split, by odd primes and not by the Galois twist \mk{CRY-2034}; one meeting of the far chronon with a fresh chronon, read and repeated until it succeeds, joins all of them, for example the turn $\mathrm{diag}\big((-1 + 2\sqrt2\,i)/3,\ 1\big)$ with chance $9/64$ a meeting. The reading writes nothing of the pair: each branch leaves the near reduced state as it was, and the chance of success is the same for every state of the pair. So $p_A(\psi) = (1 - p)\,p_A(\psi) + p\,p_A(\phi)$ gives $p_A(\phi) = p_A(\psi)$ whenever $p > 0$, with no continuum and no branch discarded (computed exactly \mk{CRY-2035}).
+\item \textbf{Z4 is the continuum.} On all states monotonicity follows from counting by a dyadic sandwich. On the states the events reach no premise can supply it: the twist $\sqrt2 \to -\sqrt2$ (or $\sqrt5 \to -\sqrt5$) gives a chance that meets every other premise and is not Born's, $p_\tau(\tfrac38 + \tfrac{\sqrt2}4) = \tfrac38 - \tfrac{\sqrt2}4 = 0.0214$ while $p_\tau(\tfrac12) = \tfrac12$ (checked on 59,461 reached states and the 120 icosians). Continuity at one point removes it. This is where the reals come in \mk{CRY-2030}.
+\end{itemize}
+A lead beside this: the far turns between two-chronon states need only the primes 2 and $p \not\equiv 7 \pmod 8$, each a turn by an angle that is no rational part of a turn, the first the tetrahedral angle $\arccos(-\tfrac13)$; the day's primes 2, 3 and 5 are all among them, and 7, the first one not needed, is also absent from the tick's normaliser. No mechanism joins the two sevens; it is kept as an open lead \mk{CRY-2036}.
+
+\paragraph{The real place and the sense of time}
+The quantum chain lives in $\mathbb{Q}(i, \sqrt2, \sqrt5)$, whose Galois group is $(\mathbb{Z}_2)^3$. For the machine the three swaps $i \to -i$, $\sqrt2 \to -\sqrt2$, $\sqrt5 \to -\sqrt5$ are independent and each carries the whole chain to itself: unitarity, the Hopf equivariance, the Bloch table and the forms of E8, E9, E10 and E12 are kept, and only angles move, the eighth turn from $45^\circ$ to $135^\circ$, the icosian turn from $72^\circ$ to $144^\circ$ (computed exactly \mk{CRY-2039, CRY-2040}). So nothing in the modem or in $E_8$ to $E_{13}$ fixes where $\mathbb{Q}(\sqrt2, \sqrt5)$ sits in the reals: every equation of the chain is equivariant under the twist, and every positivity it makes is a norm. The twist keeps the matrices of the Weyl group, which are rational; every representation of a Weyl group can be written over the rationals, as Benard first showed~\cite{benard1971} and Springer showed again by geometry~\cite{springer1978}. The same conjugation $\sqrt2 \to -\sqrt2$ is a tool of the synthesis of Clifford and T circuits, exact~\cite{kliuchnikov2013} and approximate~\cite{ross2016}. Under the twist $S = 2\sqrt2$ goes to $-2\sqrt2$, and at a generic reached setting $S = 1 + \sqrt2$ goes to $1 - \sqrt2$, so violating Bell's bound depends on the place \mk{CRY-2039}. The Coxeter elements of $E_{10}$ to $E_{13}$ have Salem eigenvalues whose fields do not contain $\sqrt2$, $\sqrt5$ or $\sqrt{10}$, so E12's own real place is disjoint from this one \mk{CRY-2039}. The place is fixed by the observer's angles, $\cos 45^\circ > 0$ and $\cos 72^\circ > 0$, and the premise lives in the dictionary $\chi = (\sqrt\alpha\,e^{ia}, \sqrt\omega\,e^{ib})$, that shares are sizes squared, under which the modem's identity $\omega - \alpha = \sin\theta$ holds; the modem's geometry itself is derived (Lean \mk{CRY-1281, CRY-1312, CRY-1313, CRY-1324}), so Born's continuum sits in the dictionary, not in the modem \mk{CRY-2039}.
+
+On the observer's side the signs collapse to one rule. For a turn $w$ with $w^{n/2} = -1$, its frequency relative to its own quarter turn is a cosine, $-w^{n/4}(w - w^{-1})/2 = (w^{n/4 - 1} + w^{-(n/4 - 1)})/2$; so one rule, that every turn runs forward relative to its own quarter turn, read on turns of order 8, 20 and 24 in E8's Weyl group, fixes $\sqrt2$ by $\cos 45^\circ$, $\sqrt5$ by the clock of five at $72^\circ$, and $\sqrt6$ by $\cos 75^\circ$, and leaves only the global $i \to -i$, which no prediction of the chain sees (computed exactly \mk{CRY-2040}). That rule is a reading of the observer's sense of time, not derived \mk{CRY-2040}. Two facts of the machine beside it: no element of $W(E_8)$ has eigenvalues of orders 8 and 5 together, and the three thirds of the tick taken in reverse order give exactly the inverse tick, so the order of the thirds is the sign of the tick's $i$ \mk{CRY-2040}.
+
+\paragraph{A chance is blind to the phase}
+A phase on one line of the system is the same phase on the partner's matching line, $(D \otimes 1)\Psi = (1 \otimes D)\Psi$ for every diagonal $D$ on a Schmidt state. Turns alone make only roots of unity: every group inside $W(E_8)$ is finite, the tick's normaliser and the half turns give $\pm1$, and the eighth turns give the eighth roots of unity. But one meeting of the far chronon with a fresh one, and a reading that writes nothing of the pair, makes every phase of size one in $\mathbb{Q}(\zeta_8)$, dense in the circle; each is $u = z/\bar z$ with $z = 1 + u$, and the first is the tetrahedral angle,
+
+\[u = \frac{-1 + 2\sqrt2\,i}{3}, \qquad \cos\arg u = -\tfrac13, \qquad \text{chance } \tfrac{9}{64} \text{ a meeting}\]
+
+(computed exactly \mk{CRY-2062}). So between any two states the machine reaches, a chance cannot depend on the phase, with no continuum; beyond them it follows from the continuum already counted, and the Galois twist is itself blind to the phase \mk{CRY-2062}. A share's blindness to the phase in each half, a put-in until now \mk{CRY-2041}, is not put in. The step uses the reading rules: a reading writes the line's label into the meeting's partner \mk{CRY-2062}. A lead: a turn of order 24 about the chronon's body diagonal $(i + j + k)/\sqrt3$, with the eighth turn, gives the phase $(-1 - 2\sqrt2\,i)/3$ by turns alone; whether the machine has such a turn is a reading, since it is not an element of $W(E_8)$ \mk{CRY-2063}.
+
+\paragraph{The dictionary is forced}
+Ask that every turn of the chronon, its phase included, turn the modem's sphere as a direction. Equivariance under $SU(2)$ alone leaves a sphere of Hopf maps $q \mapsto q\,v\,\bar q$; a phase that turns the sphere by one rotation commutes with all of $SO(3)$ and so turns it by none, which leaves a multiple of Hopf's map, $x = a_0\,h(\chi)$. Shares adding to one leave an affine family in the sizes squared, non-negativity bounds $|a_0| \le 1$, and a zero size giving a zero share sets $|a_0| = 1$: the shares are the sizes squared, the sign of $a_0$ only naming which share is which. The degree is set not by the turns but by the event of two: keeping the count gives Jensen's equation
+
+\[T(x) + T(y) = 2\,T\big(\tfrac{x + y}2\big),\]
+
+and non-negative counts leave $T = cx$, degree two, with no continuity and no homogeneity used \mk{CRY-2064}. These steps are by hand, each checked symbolically. So the dictionary is not a separate put-in. It is the reading of the chronon as a direction, the same reading by which an $E_{12}$ direction is the Hopf image of the reading chronon in the section on Bell \mk{CRY-2037}; the premise that a share is blind to the phase is replaced by "the phase is a turn of the sphere", equivalent to it given $SU(2)$ equivariance \mk{CRY-2064}. The real place stays the observer's: $|z|^2$ is a norm and $\sin\theta$ is not \mk{CRY-2064}. Read at a place, the shares are its chronons' shares pooled, so the clock and Born's rule read one pair of numbers at two grains (the section "The map at the modem" \mk{CRY-2065}); the clock reads the pool only when an event's two slots are independent visitors.
+
+\paragraph{What is put in for Born's rule}
+Born's rule at a reading stood as a put-in \mk{CRY-777}. What stands in its place, counted once in our ledger:
+
+\begin{itemize}
+\item the observer's place of $\mathbb{Q}(\sqrt2, \sqrt5)$ in the reals, equivalently the continuum of amplitudes or continuity of the chance at one point (the dictionary itself is forced, given the next three) \mk{CRY-2030, CRY-2039};
+\item that a chance is a function of the state (Z0), with a zero weight giving a zero count, and the same rule on every line, the four half-outcomes' shares adding to one \mk{CRY-2026, CRY-2028, CRY-2041};
+\item the rules of a reading: the far places only turn, the one reading is where two meet \mk{QUA-089, QUA-096}, read as covering a reading at the far place that writes nothing of the pair, with a fresh chronon there and the normalised branch as the state after it, and one meeting making one mark with one finest label \mk{CRY-2028, CRY-2035, CRY-2062};
+\item an $E_{12}$ direction as the Hopf image of the reading chronon, the same at both ends, and both outcomes marked at one meeting by the singlet's law (the section on Bell) \mk{CRY-2037, CRY-2058};
+\item the one i \mk{CRY-857}.
+\end{itemize}
+The sense of time on turns of order 8, 20 and 24 is a reading \mk{CRY-2040}. What is derived is the event's squares, the Cauchy step on the pair, the reductions among Zurek's premises, the phase-blindness and the dictionary; the premises listed carry much of Born's content, as Zurek's and Gleason's do. Under the reading lie hidden ripples; whether they weigh the outcomes, and what Z0's equal weight is then about, is taken up in the section on Bell. No record of this chain is in Lean.
+
+\paragraph{Dirac}
+Let $V_L = V^*$, the walk, and let $V_R$ be the same step with right multiplications $R_a$ in place of $L_a$: the two hands. A real orthogonal $T_1$ carries one to the inverse of the other, $T_1 V_L(\vec k)\,T_1^{-1} = V_R(\vec k)^{-1}$; put $K = \begin{pmatrix} 0 & -T_1^{\mathsf T} \\ T_1 & 0\end{pmatrix}$, and let $\Gamma_a$ be built from the left multiplications $L_a$ on one hand and $R_a$ on the other. Then $K^2 = \Gamma_a^2 = -1$ and the $\Gamma_a$ anticommute; on the eight-dimensional space of spin one half, with projector $Q$, $K$ anticommutes with every $\Gamma_a$, and with $\gamma^0 = iK$, $\gamma^a = -K\Gamma_a$,
+
+\[Q\,\{\gamma^\mu, \gamma^\nu\} = 2\,\eta^{\mu\nu}\,Q, \qquad \eta = \mathrm{diag}(1, -1, -1, -1):\]
+
+the Clifford algebra $Cl(1,3)$ \mk{CRY-088, CRY-734}. The step expands as $U_0\,(c_xc_yc_z + s_xc_yc_z\Gamma_x + c_xs_yc_z\Gamma_y + c_xc_ys_z\Gamma_z)$ plus terms with at least two sines, exactly so along a cube axis, and with $G = -mK + \sum_a (k_a/2)\,\Gamma_a$,
+
+\[Q\,G^2 = -\big(m^2 + |\vec k|^2/4\big)\,Q .\]
+
+The mass angle $m$ is free, as Dirac's mass is; the pair of hands and $T_1$ are assumed. The chapter on matter returns to the coupling of the hands.
+
+\paragraph{Spin one half}
+The three left multiplications on the links, made hermitian as $M_a = i L_a$, square to one and anticommute. The walk's hop along an axis adds angles and rotates $L_y$ and $L_z$ by twice its angle, so $\alpha = \pi$ is one full rotation; it is not the identity, and two are:
+
+\[F_x(\alpha) = \cos\alpha - \sin\alpha\,L_x, \qquad F_x(\alpha)F_x(\beta) = F_x(\alpha + \beta), \qquad F_x(\pi) = -1, \qquad F_x(2\pi) = 1 .\]
+
+That is spin one half with its double cover \mk{CRY-171}. The angle of a projector is not derived from the step's angle, and probabilities from the projectors use Born's rule, with the put-ins listed above.
+
+The double cover is measured in neutron interferometers. Send a chronon $a$ through an event, turn it by $\theta$ on one line with $q(\theta) = \cos\tfrac\theta2 + \sin\tfrac\theta2\,n\cdot L$, and through a second event: since $\operatorname{Re}\langle a, q\,a\rangle = \cos\tfrac\theta2\,|a|^2$, the exits weigh
+
+\[w_\pm = |a|^2\,\frac{1 \pm \cos\tfrac\theta2}{2}\]
+
+for every spin state, so unpolarised beams show the fringe at full visibility; a full turn swaps the exits and two restore them, the $4\pi$ of neutron interferometry, while the Hopf image of the spin turns by $\theta$ (computed exactly \mk{CRY-2042}). At the machine's angles the weights are $\tfrac34, \tfrac14$ for a turn of order 3 and $\tfrac12 \pm \tfrac{\sqrt2}4$ for order 8 at $90^\circ$ and $270^\circ$; for order 5 they are $\tfrac12 + \tfrac\varphi4$, $\tfrac14 + \tfrac\varphi4$, $\tfrac34 - \tfrac\varphi4$, $\tfrac12 - \tfrac\varphi4$. A weight at a turn of order $m$ needs the cosine of order $2m$, and lies in $\mathbb{Q}(\sqrt2, \sqrt3, \sqrt5)$ exactly for $m \in \{1, 2, 3, 4, 5, 6, 12\}$: the machine's turns of orders 8, 20 and 24 give spinor weights outside that field \mk{CRY-2042}. Put in: that a spin turn by $\theta$ is the left multiplication $L_q$; the weights as chances rest on Born's rule above \mk{CRY-2042}.
+
+\paragraph{What is kept, and how fast}
+The scattering walk's step $W$, coin and move with no rotations, is orthogonal and commutes with the shifts of the lattice, so for every linear $Q$ with $QW = WQ$,
+
+\[\langle W^t f,\; Q\,W^t f\rangle = \langle f, Q f\rangle\]
+
+\mk{CRY-093}. This is the general lemma for a unitary and what commutes with it, true in any finite dimension; it is not Noether's theorem from a Lagrangian, of which a lattice form for internal symmetries of discrete-time walks is published \cite{arnault2022}, and there is no energy in it \mk{CRY-547}. The sum of squares is kept vertex by vertex: what leaves a vertex after a step is what arrived before,
+
+\[\sum_{e \text{ out of } v} (Wf)_e^2 = \sum_{e \text{ into } v} f_e^2\]
+
+\mk{CRY-796}. And no plane wave of the rule in time outruns light: $|\nabla_{a,b,c} F|^2 \le 1 - F^2$, so the group velocity is at most half a cube side a step, strictly less for $0 < \nu < \pi/2$, equal only without mass along an axis \mk{CRY-744}. This bounds the plane-wave group velocity, at which a packet's centre moves; it is not a theorem about packets.
+
+\paragraph{Uncertainty and inertia}
+Put a state $f$ on the whole numbers, nought outside $[-R, R]$, on a ring of $n > 2R + 1$ places, and let $s = |\langle S\rangle|^2$ for the shift $S$. In the limit of large rings the ring's finite uncertainty bound becomes
+
+\[\sigma_x^2\,(1 - s) \ge \tfrac14\,s, \qquad \sigma_x\,\sigma_p \ge \tfrac12 \quad\text{with}\quad \sigma_p^2 = \frac{1 - s}{s} ,\]
+
+the place spread the ordinary one and the momentum spread the one round the circle \mk{CRY-821}. That this momentum spread is the ordinary variance for a state narrow in momentum is a step by hand. Checked in digits on rings of 5 to 30 places, the ring's bounds hold, the state of least uncertainty is a localised packet ($0.527$ at 30 places, against the bound $0.5018$), and 10,000 random states never go below \mk{CRY-1380}. Discrete uncertainty relations are published \cite{donoho1989,massar2008}; whether this form is among them was not checked. Finally, a free plane wave of the rule in time keeps its momentum, and its group velocity does not change from step to step \mk{CRY-601}.
+
+We read $\nu$ as the mass, the tick count as the observer's time and the lattice's own time as proper time \mk{CRY-780}, and read the complex $\ell^2$ norm as probability, discrete steps as time evolution and $\pm E$ conjugation as antimatter \mk{CRY-419}.
+
+Not shown, and open: Born's rule without the put-ins listed above, and any of its chain in Lean; Galileo's boost, and inertia for packets and bodies, neither in Lean \mk{CRY-173}; the sixteen-component limit of the equation with a potential; the uncertainty bound along space on the four-link net; a fringe spacing, a pattern over many places, and a screen made by the walk itself instead of by hand; a Dirac equation in position space or in continuous time, and the shell $\omega^2 = m^2 + |\vec k|^2/4$ in $\omega$ itself \mk{CRY-734}; and which of the two operators is the model's walk.

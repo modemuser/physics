@@ -1,0 +1,1674 @@
+{
+  "run": 1565,
+  "wave": "19A",
+  "total_timing_sec": 42.954,
+  "part1_arf_bott_E8_to_E40": [
+    {
+      "N": 8,
+      "parity": "even",
+      "k": 4,
+      "det_C": 1,
+      "rad_dim": 0,
+      "arf": 0,
+      "extraspecial": "2^{1+8}_+",
+      "FS": 1,
+      "min_complex_dim": 16,
+      "min_real_dim": 16,
+      "group": "O^+(8, 2)",
+      "brute_q_counts": {
+        "q0": 136,
+        "q1": 120
+      },
+      "direct_orbits": {
+        "zero": 1,
+        "q0_nz": 135,
+        "q1": 120
+      }
+    },
+    {
+      "N": 9,
+      "parity": "odd",
+      "k": 4,
+      "det_C": 0,
+      "rad_dim": 1,
+      "r_N_nodes_1based": [
+        2,
+        5,
+        7,
+        9
+      ],
+      "q_rN": 0,
+      "q_2k_of_eN_proj": 1,
+      "quotient_group": "O^+(8, 2)",
+      "direct_quot_orbits": {
+        "zero": 1,
+        "q0_nz": 135,
+        "q1": 120
+      }
+    },
+    {
+      "N": 10,
+      "parity": "even",
+      "k": 5,
+      "det_C": -1,
+      "rad_dim": 0,
+      "arf": 0,
+      "extraspecial": "2^{1+10}_+",
+      "FS": 1,
+      "min_complex_dim": 32,
+      "min_real_dim": 32,
+      "group": "O^+(10, 2)",
+      "brute_q_counts": {
+        "q0": 528,
+        "q1": 496
+      },
+      "direct_orbits": {
+        "zero": 1,
+        "q0_nz": 527,
+        "q1": 496
+      }
+    },
+    {
+      "N": 11,
+      "parity": "odd",
+      "k": 5,
+      "det_C": -2,
+      "rad_dim": 1,
+      "r_N_nodes_1based": [
+        2,
+        5,
+        7,
+        9,
+        11
+      ],
+      "q_rN": 1,
+      "q_2k_of_eN_proj": 0,
+      "quotient_group": "Sp(10, 2) (widening O^+(10, 2))",
+      "direct_quot_orbits": {
+        "zero": 1,
+        "nonzero": 1023
+      }
+    },
+    {
+      "N": 12,
+      "parity": "even",
+      "k": 6,
+      "det_C": -3,
+      "rad_dim": 0,
+      "arf": 1,
+      "extraspecial": "2^{1+12}_-",
+      "FS": -1,
+      "min_complex_dim": 64,
+      "min_real_dim": 128,
+      "group": "O^-(12, 2)",
+      "brute_q_counts": {
+        "q0": 2016,
+        "q1": 2080
+      },
+      "direct_orbits": {
+        "zero": 1,
+        "q0_nz": 2015,
+        "q1": 2080
+      }
+    },
+    {
+      "N": 13,
+      "parity": "odd",
+      "k": 6,
+      "det_C": -4,
+      "rad_dim": 1,
+      "r_N_nodes_1based": [
+        2,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "q_rN": 0,
+      "q_2k_of_eN_proj": 1,
+      "quotient_group": "O^-(12, 2)",
+      "direct_quot_orbits": {
+        "zero": 1,
+        "q0_nz": 2015,
+        "q1": 2080
+      }
+    },
+    {
+      "N": 14,
+      "parity": "even",
+      "k": 7,
+      "det_C": -5,
+      "rad_dim": 0,
+      "arf": 1,
+      "extraspecial": "2^{1+14}_-",
+      "FS": -1,
+      "min_complex_dim": 128,
+      "min_real_dim": 256,
+      "group": "O^-(14, 2)",
+      "brute_q_counts": {
+        "q0": 8128,
+        "q1": 8256
+      },
+      "direct_orbits": {
+        "zero": 1,
+        "q0_nz": 8127,
+        "q1": 8256
+      }
+    },
+    {
+      "N": 15,
+      "parity": "odd",
+      "k": 7,
+      "det_C": -6,
+      "rad_dim": 1,
+      "r_N_nodes_1based": [
+        2,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "q_rN": 1,
+      "q_2k_of_eN_proj": 0,
+      "quotient_group": "Sp(14, 2) (widening O^-(14, 2))",
+      "direct_quot_orbits": {
+        "zero": 1,
+        "nonzero": 16383
+      }
+    },
+    {
+      "N": 16,
+      "parity": "even",
+      "k": 8,
+      "det_C": -7,
+      "rad_dim": 0,
+      "arf": 0,
+      "extraspecial": "2^{1+16}_+",
+      "FS": 1,
+      "min_complex_dim": 256,
+      "min_real_dim": 256,
+      "group": "O^+(16, 2)",
+      "brute_q_counts": {
+        "q0": 32896,
+        "q1": 32640
+      },
+      "direct_orbits": {
+        "zero": 1,
+        "q0_nz": 32895,
+        "q1": 32640
+      }
+    },
+    {
+      "N": 17,
+      "parity": "odd",
+      "k": 8,
+      "det_C": -8,
+      "rad_dim": 1,
+      "r_N_nodes_1based": [
+        2,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17
+      ],
+      "q_rN": 0,
+      "q_2k_of_eN_proj": 1,
+      "quotient_group": "O^+(16, 2)",
+      "direct_quot_orbits": {
+        "zero": 1,
+        "q0_nz": 32895,
+        "q1": 32640
+      }
+    },
+    {
+      "N": 18,
+      "parity": "even",
+      "k": 9,
+      "det_C": -9,
+      "rad_dim": 0,
+      "arf": 0,
+      "extraspecial": "2^{1+18}_+",
+      "FS": 1,
+      "min_complex_dim": 512,
+      "min_real_dim": 512,
+      "group": "O^+(18, 2)",
+      "brute_q_counts": null,
+      "direct_orbits": null
+    },
+    {
+      "N": 19,
+      "parity": "odd",
+      "k": 9,
+      "det_C": -10,
+      "rad_dim": 1,
+      "r_N_nodes_1based": [
+        2,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19
+      ],
+      "q_rN": 1,
+      "q_2k_of_eN_proj": 0,
+      "quotient_group": "Sp(18, 2) (widening O^+(18, 2))",
+      "direct_quot_orbits": null
+    },
+    {
+      "N": 20,
+      "parity": "even",
+      "k": 10,
+      "det_C": -11,
+      "rad_dim": 0,
+      "arf": 1,
+      "extraspecial": "2^{1+20}_-",
+      "FS": -1,
+      "min_complex_dim": 1024,
+      "min_real_dim": 2048,
+      "group": "O^-(20, 2)",
+      "brute_q_counts": null,
+      "direct_orbits": null
+    },
+    {
+      "N": 21,
+      "parity": "odd",
+      "k": 10,
+      "det_C": -12,
+      "rad_dim": 1,
+      "r_N_nodes_1based": [
+        2,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21
+      ],
+      "q_rN": 0,
+      "q_2k_of_eN_proj": 1,
+      "quotient_group": "O^-(20, 2)",
+      "direct_quot_orbits": null
+    },
+    {
+      "N": 22,
+      "parity": "even",
+      "k": 11,
+      "det_C": -13,
+      "rad_dim": 0,
+      "arf": 1,
+      "extraspecial": "2^{1+22}_-",
+      "FS": -1,
+      "min_complex_dim": 2048,
+      "min_real_dim": 4096,
+      "group": "O^-(22, 2)",
+      "brute_q_counts": null,
+      "direct_orbits": null
+    },
+    {
+      "N": 23,
+      "parity": "odd",
+      "k": 11,
+      "det_C": -14,
+      "rad_dim": 1,
+      "r_N_nodes_1based": [
+        2,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23
+      ],
+      "q_rN": 1,
+      "q_2k_of_eN_proj": 0,
+      "quotient_group": "Sp(22, 2) (widening O^-(22, 2))",
+      "direct_quot_orbits": null
+    },
+    {
+      "N": 24,
+      "parity": "even",
+      "k": 12,
+      "det_C": -15,
+      "rad_dim": 0,
+      "arf": 0,
+      "extraspecial": "2^{1+24}_+",
+      "FS": 1,
+      "min_complex_dim": 4096,
+      "min_real_dim": 4096,
+      "group": "O^+(24, 2)",
+      "brute_q_counts": null,
+      "direct_orbits": null
+    },
+    {
+      "N": 25,
+      "parity": "odd",
+      "k": 12,
+      "det_C": -16,
+      "rad_dim": 1,
+      "r_N_nodes_1based": [
+        2,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25
+      ],
+      "q_rN": 0,
+      "q_2k_of_eN_proj": 1,
+      "quotient_group": "O^+(24, 2)",
+      "direct_quot_orbits": null
+    },
+    {
+      "N": 26,
+      "parity": "even",
+      "k": 13,
+      "det_C": -17,
+      "rad_dim": 0,
+      "arf": 0,
+      "extraspecial": "2^{1+26}_+",
+      "FS": 1,
+      "min_complex_dim": 8192,
+      "min_real_dim": 8192,
+      "group": "O^+(26, 2)",
+      "brute_q_counts": null,
+      "direct_orbits": null
+    },
+    {
+      "N": 27,
+      "parity": "odd",
+      "k": 13,
+      "det_C": -18,
+      "rad_dim": 1,
+      "r_N_nodes_1based": [
+        2,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27
+      ],
+      "q_rN": 1,
+      "q_2k_of_eN_proj": 0,
+      "quotient_group": "Sp(26, 2) (widening O^+(26, 2))",
+      "direct_quot_orbits": null
+    },
+    {
+      "N": 28,
+      "parity": "even",
+      "k": 14,
+      "det_C": -19,
+      "rad_dim": 0,
+      "arf": 1,
+      "extraspecial": "2^{1+28}_-",
+      "FS": -1,
+      "min_complex_dim": 16384,
+      "min_real_dim": 32768,
+      "group": "O^-(28, 2)",
+      "brute_q_counts": null,
+      "direct_orbits": null
+    },
+    {
+      "N": 29,
+      "parity": "odd",
+      "k": 14,
+      "det_C": -20,
+      "rad_dim": 1,
+      "r_N_nodes_1based": [
+        2,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "q_rN": 0,
+      "q_2k_of_eN_proj": 1,
+      "quotient_group": "O^-(28, 2)",
+      "direct_quot_orbits": null
+    },
+    {
+      "N": 30,
+      "parity": "even",
+      "k": 15,
+      "det_C": -21,
+      "rad_dim": 0,
+      "arf": 1,
+      "extraspecial": "2^{1+30}_-",
+      "FS": -1,
+      "min_complex_dim": 32768,
+      "min_real_dim": 65536,
+      "group": "O^-(30, 2)",
+      "brute_q_counts": null,
+      "direct_orbits": null
+    },
+    {
+      "N": 31,
+      "parity": "odd",
+      "k": 15,
+      "det_C": -22,
+      "rad_dim": 1,
+      "r_N_nodes_1based": [
+        2,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31
+      ],
+      "q_rN": 1,
+      "q_2k_of_eN_proj": 0,
+      "quotient_group": "Sp(30, 2) (widening O^-(30, 2))",
+      "direct_quot_orbits": null
+    },
+    {
+      "N": 32,
+      "parity": "even",
+      "k": 16,
+      "det_C": -23,
+      "rad_dim": 0,
+      "arf": 0,
+      "extraspecial": "2^{1+32}_+",
+      "FS": 1,
+      "min_complex_dim": 65536,
+      "min_real_dim": 65536,
+      "group": "O^+(32, 2)",
+      "brute_q_counts": null,
+      "direct_orbits": null
+    },
+    {
+      "N": 33,
+      "parity": "odd",
+      "k": 16,
+      "det_C": -24,
+      "rad_dim": 1,
+      "r_N_nodes_1based": [
+        2,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33
+      ],
+      "q_rN": 0,
+      "q_2k_of_eN_proj": 1,
+      "quotient_group": "O^+(32, 2)",
+      "direct_quot_orbits": null
+    },
+    {
+      "N": 34,
+      "parity": "even",
+      "k": 17,
+      "det_C": -25,
+      "rad_dim": 0,
+      "arf": 0,
+      "extraspecial": "2^{1+34}_+",
+      "FS": 1,
+      "min_complex_dim": 131072,
+      "min_real_dim": 131072,
+      "group": "O^+(34, 2)",
+      "brute_q_counts": null,
+      "direct_orbits": null
+    },
+    {
+      "N": 35,
+      "parity": "odd",
+      "k": 17,
+      "det_C": -26,
+      "rad_dim": 1,
+      "r_N_nodes_1based": [
+        2,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35
+      ],
+      "q_rN": 1,
+      "q_2k_of_eN_proj": 0,
+      "quotient_group": "Sp(34, 2) (widening O^+(34, 2))",
+      "direct_quot_orbits": null
+    },
+    {
+      "N": 36,
+      "parity": "even",
+      "k": 18,
+      "det_C": -27,
+      "rad_dim": 0,
+      "arf": 1,
+      "extraspecial": "2^{1+36}_-",
+      "FS": -1,
+      "min_complex_dim": 262144,
+      "min_real_dim": 524288,
+      "group": "O^-(36, 2)",
+      "brute_q_counts": null,
+      "direct_orbits": null
+    },
+    {
+      "N": 37,
+      "parity": "odd",
+      "k": 18,
+      "det_C": -28,
+      "rad_dim": 1,
+      "r_N_nodes_1based": [
+        2,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37
+      ],
+      "q_rN": 0,
+      "q_2k_of_eN_proj": 1,
+      "quotient_group": "O^-(36, 2)",
+      "direct_quot_orbits": null
+    },
+    {
+      "N": 38,
+      "parity": "even",
+      "k": 19,
+      "det_C": -29,
+      "rad_dim": 0,
+      "arf": 1,
+      "extraspecial": "2^{1+38}_-",
+      "FS": -1,
+      "min_complex_dim": 524288,
+      "min_real_dim": 1048576,
+      "group": "O^-(38, 2)",
+      "brute_q_counts": null,
+      "direct_orbits": null
+    },
+    {
+      "N": 39,
+      "parity": "odd",
+      "k": 19,
+      "det_C": -30,
+      "rad_dim": 1,
+      "r_N_nodes_1based": [
+        2,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39
+      ],
+      "q_rN": 1,
+      "q_2k_of_eN_proj": 0,
+      "quotient_group": "Sp(38, 2) (widening O^-(38, 2))",
+      "direct_quot_orbits": null
+    },
+    {
+      "N": 40,
+      "parity": "even",
+      "k": 20,
+      "det_C": -31,
+      "rad_dim": 0,
+      "arf": 0,
+      "extraspecial": "2^{1+40}_+",
+      "FS": 1,
+      "min_complex_dim": 1048576,
+      "min_real_dim": 1048576,
+      "group": "O^+(40, 2)",
+      "brute_q_counts": null,
+      "direct_orbits": null
+    }
+  ],
+  "part2_f2_coxeter_orders_E8_to_E24": [
+    {
+      "N": 8,
+      "ord_full_F2N": 15,
+      "prime_factors_ord_full": {
+        "3": 1,
+        "5": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 4,
+          "mult": 1,
+          "poly": "x^4 + x + 1",
+          "self_recip": false,
+          "irred_ord": 15
+        },
+        {
+          "deg": 4,
+          "mult": 1,
+          "poly": "x^4 + x^3 + 1",
+          "self_recip": false,
+          "irred_ord": 15
+        }
+      ],
+      "mersenne_fermat_exact": [
+        "== 2^4-1"
+      ],
+      "quotient": null
+    },
+    {
+      "N": 9,
+      "ord_full_F2N": 60,
+      "prime_factors_ord_full": {
+        "2": 2,
+        "3": 1,
+        "5": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 1,
+          "mult": 3,
+          "poly": "x + 1",
+          "self_recip": true,
+          "irred_ord": 1
+        },
+        {
+          "deg": 2,
+          "mult": 1,
+          "poly": "x^2 + x + 1",
+          "self_recip": true,
+          "irred_ord": 3
+        },
+        {
+          "deg": 4,
+          "mult": 1,
+          "poly": "x^4 + x^3 + x^2 + x + 1",
+          "self_recip": true,
+          "irred_ord": 5
+        }
+      ],
+      "mersenne_fermat_exact": [],
+      "quotient": {
+        "quot_dim": 8,
+        "ord_quot": 30,
+        "ord_ratio_full_over_quot": 2,
+        "cp_quot_hex": "0x129",
+        "factors_quot": [
+          {
+            "deg": 1,
+            "mult": 2,
+            "poly": "x + 1",
+            "self_recip": true,
+            "irred_ord": 1
+          },
+          {
+            "deg": 2,
+            "mult": 1,
+            "poly": "x^2 + x + 1",
+            "self_recip": true,
+            "irred_ord": 3
+          },
+          {
+            "deg": 4,
+            "mult": 1,
+            "poly": "x^4 + x^3 + x^2 + x + 1",
+            "self_recip": true,
+            "irred_ord": 5
+          }
+        ]
+      }
+    },
+    {
+      "N": 10,
+      "ord_full_F2N": 31,
+      "prime_factors_ord_full": {
+        "31": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 5,
+          "mult": 1,
+          "poly": "x^5 + x^3 + x^2 + x + 1",
+          "self_recip": false,
+          "irred_ord": 31
+        },
+        {
+          "deg": 5,
+          "mult": 1,
+          "poly": "x^5 + x^4 + x^3 + x^2 + 1",
+          "self_recip": false,
+          "irred_ord": 31
+        }
+      ],
+      "mersenne_fermat_exact": [
+        "== 2^5-1"
+      ],
+      "quotient": null
+    },
+    {
+      "N": 11,
+      "ord_full_F2N": 33,
+      "prime_factors_ord_full": {
+        "3": 1,
+        "11": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 1,
+          "mult": 1,
+          "poly": "x + 1",
+          "self_recip": true,
+          "irred_ord": 1
+        },
+        {
+          "deg": 10,
+          "mult": 1,
+          "poly": "x^10 + x^7 + x^5 + x^3 + 1",
+          "self_recip": true,
+          "irred_ord": 33
+        }
+      ],
+      "mersenne_fermat_exact": [
+        "== 2^5+1"
+      ],
+      "quotient": {
+        "quot_dim": 10,
+        "ord_quot": 33,
+        "ord_ratio_full_over_quot": 1,
+        "cp_quot_hex": "0x4a9",
+        "factors_quot": [
+          {
+            "deg": 10,
+            "mult": 1,
+            "poly": "x^10 + x^7 + x^5 + x^3 + 1",
+            "self_recip": true,
+            "irred_ord": 33
+          }
+        ]
+      }
+    },
+    {
+      "N": 12,
+      "ord_full_F2N": 102,
+      "prime_factors_ord_full": {
+        "2": 1,
+        "3": 1,
+        "17": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 2,
+          "mult": 2,
+          "poly": "x^2 + x + 1",
+          "self_recip": true,
+          "irred_ord": 3
+        },
+        {
+          "deg": 8,
+          "mult": 1,
+          "poly": "x^8 + x^7 + x^6 + x^4 + x^2 + x + 1",
+          "self_recip": true,
+          "irred_ord": 17
+        }
+      ],
+      "mersenne_fermat_exact": [],
+      "quotient": null
+    },
+    {
+      "N": 13,
+      "ord_full_F2N": 136,
+      "prime_factors_ord_full": {
+        "2": 3,
+        "17": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 1,
+          "mult": 5,
+          "poly": "x + 1",
+          "self_recip": true,
+          "irred_ord": 1
+        },
+        {
+          "deg": 8,
+          "mult": 1,
+          "poly": "x^8 + x^5 + x^4 + x^3 + 1",
+          "self_recip": true,
+          "irred_ord": 17
+        }
+      ],
+      "mersenne_fermat_exact": [],
+      "quotient": {
+        "quot_dim": 12,
+        "ord_quot": 68,
+        "ord_ratio_full_over_quot": 2,
+        "cp_quot_hex": "0x12a9",
+        "factors_quot": [
+          {
+            "deg": 1,
+            "mult": 4,
+            "poly": "x + 1",
+            "self_recip": true,
+            "irred_ord": 1
+          },
+          {
+            "deg": 8,
+            "mult": 1,
+            "poly": "x^8 + x^5 + x^4 + x^3 + 1",
+            "self_recip": true,
+            "irred_ord": 17
+          }
+        ]
+      }
+    },
+    {
+      "N": 14,
+      "ord_full_F2N": 155,
+      "prime_factors_ord_full": {
+        "5": 1,
+        "31": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 4,
+          "mult": 1,
+          "poly": "x^4 + x^3 + x^2 + x + 1",
+          "self_recip": true,
+          "irred_ord": 5
+        },
+        {
+          "deg": 5,
+          "mult": 1,
+          "poly": "x^5 + x^2 + 1",
+          "self_recip": false,
+          "irred_ord": 31
+        },
+        {
+          "deg": 5,
+          "mult": 1,
+          "poly": "x^5 + x^3 + 1",
+          "self_recip": false,
+          "irred_ord": 31
+        }
+      ],
+      "mersenne_fermat_exact": [],
+      "quotient": null
+    },
+    {
+      "N": 15,
+      "ord_full_F2N": 63,
+      "prime_factors_ord_full": {
+        "3": 2,
+        "7": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 1,
+          "mult": 1,
+          "poly": "x + 1",
+          "self_recip": true,
+          "irred_ord": 1
+        },
+        {
+          "deg": 2,
+          "mult": 1,
+          "poly": "x^2 + x + 1",
+          "self_recip": true,
+          "irred_ord": 3
+        },
+        {
+          "deg": 6,
+          "mult": 1,
+          "poly": "x^6 + x + 1",
+          "self_recip": false,
+          "irred_ord": 63
+        },
+        {
+          "deg": 6,
+          "mult": 1,
+          "poly": "x^6 + x^5 + 1",
+          "self_recip": false,
+          "irred_ord": 63
+        }
+      ],
+      "mersenne_fermat_exact": [
+        "== 2^6-1"
+      ],
+      "quotient": {
+        "quot_dim": 14,
+        "ord_quot": 63,
+        "ord_ratio_full_over_quot": 1,
+        "cp_quot_hex": "0x4aa9",
+        "factors_quot": [
+          {
+            "deg": 2,
+            "mult": 1,
+            "poly": "x^2 + x + 1",
+            "self_recip": true,
+            "irred_ord": 3
+          },
+          {
+            "deg": 6,
+            "mult": 1,
+            "poly": "x^6 + x + 1",
+            "self_recip": false,
+            "irred_ord": 63
+          },
+          {
+            "deg": 6,
+            "mult": 1,
+            "poly": "x^6 + x^5 + 1",
+            "self_recip": false,
+            "irred_ord": 63
+          }
+        ]
+      }
+    },
+    {
+      "N": 16,
+      "ord_full_F2N": 99,
+      "prime_factors_ord_full": {
+        "3": 2,
+        "11": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 6,
+          "mult": 1,
+          "poly": "x^6 + x^3 + 1",
+          "self_recip": true,
+          "irred_ord": 9
+        },
+        {
+          "deg": 10,
+          "mult": 1,
+          "poly": "x^10 + x^9 + x^5 + x + 1",
+          "self_recip": true,
+          "irred_ord": 33
+        }
+      ],
+      "mersenne_fermat_exact": [],
+      "quotient": null
+    },
+    {
+      "N": 17,
+      "ord_full_F2N": 508,
+      "prime_factors_ord_full": {
+        "2": 2,
+        "127": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 1,
+          "mult": 3,
+          "poly": "x + 1",
+          "self_recip": true,
+          "irred_ord": 1
+        },
+        {
+          "deg": 7,
+          "mult": 1,
+          "poly": "x^7 + x^6 + x^5 + x^3 + x^2 + x + 1",
+          "self_recip": false,
+          "irred_ord": 127
+        },
+        {
+          "deg": 7,
+          "mult": 1,
+          "poly": "x^7 + x^6 + x^5 + x^4 + x^2 + x + 1",
+          "self_recip": false,
+          "irred_ord": 127
+        }
+      ],
+      "mersenne_fermat_exact": [],
+      "quotient": {
+        "quot_dim": 16,
+        "ord_quot": 254,
+        "ord_ratio_full_over_quot": 2,
+        "cp_quot_hex": "0x12aa9",
+        "factors_quot": [
+          {
+            "deg": 1,
+            "mult": 2,
+            "poly": "x + 1",
+            "self_recip": true,
+            "irred_ord": 1
+          },
+          {
+            "deg": 7,
+            "mult": 1,
+            "poly": "x^7 + x^6 + x^5 + x^3 + x^2 + x + 1",
+            "self_recip": false,
+            "irred_ord": 127
+          },
+          {
+            "deg": 7,
+            "mult": 1,
+            "poly": "x^7 + x^6 + x^5 + x^4 + x^2 + x + 1",
+            "self_recip": false,
+            "irred_ord": 127
+          }
+        ]
+      }
+    },
+    {
+      "N": 18,
+      "ord_full_F2N": 780,
+      "prime_factors_ord_full": {
+        "2": 2,
+        "3": 1,
+        "5": 1,
+        "13": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 2,
+          "mult": 3,
+          "poly": "x^2 + x + 1",
+          "self_recip": true,
+          "irred_ord": 3
+        },
+        {
+          "deg": 12,
+          "mult": 1,
+          "poly": "x^12 + x^8 + x^7 + x^6 + x^5 + x^4 + 1",
+          "self_recip": true,
+          "irred_ord": 65
+        }
+      ],
+      "mersenne_fermat_exact": [],
+      "quotient": null
+    },
+    {
+      "N": 19,
+      "ord_full_F2N": 635,
+      "prime_factors_ord_full": {
+        "5": 1,
+        "127": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 1,
+          "mult": 1,
+          "poly": "x + 1",
+          "self_recip": true,
+          "irred_ord": 1
+        },
+        {
+          "deg": 4,
+          "mult": 1,
+          "poly": "x^4 + x^3 + x^2 + x + 1",
+          "self_recip": true,
+          "irred_ord": 5
+        },
+        {
+          "deg": 7,
+          "mult": 1,
+          "poly": "x^7 + x^5 + x^2 + x + 1",
+          "self_recip": false,
+          "irred_ord": 127
+        },
+        {
+          "deg": 7,
+          "mult": 1,
+          "poly": "x^7 + x^6 + x^5 + x^2 + 1",
+          "self_recip": false,
+          "irred_ord": 127
+        }
+      ],
+      "mersenne_fermat_exact": [],
+      "quotient": {
+        "quot_dim": 18,
+        "ord_quot": 635,
+        "ord_ratio_full_over_quot": 1,
+        "cp_quot_hex": "0x4aaa9",
+        "factors_quot": [
+          {
+            "deg": 4,
+            "mult": 1,
+            "poly": "x^4 + x^3 + x^2 + x + 1",
+            "self_recip": true,
+            "irred_ord": 5
+          },
+          {
+            "deg": 7,
+            "mult": 1,
+            "poly": "x^7 + x^5 + x^2 + x + 1",
+            "self_recip": false,
+            "irred_ord": 127
+          },
+          {
+            "deg": 7,
+            "mult": 1,
+            "poly": "x^7 + x^6 + x^5 + x^2 + 1",
+            "self_recip": false,
+            "irred_ord": 127
+          }
+        ]
+      }
+    },
+    {
+      "N": 20,
+      "ord_full_F2N": 1025,
+      "prime_factors_ord_full": {
+        "5": 2,
+        "41": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 20,
+          "mult": 1,
+          "poly": "x^20 + x^19 + x^17 + x^16 + x^15 + x^14 + x^13 + x^12 + x^11 + x^10 + x^9 + x^8 + x^7 + x^6 + x^5 + x^4 + x^3 + x + 1",
+          "self_recip": true,
+          "irred_ord": 1025
+        }
+      ],
+      "mersenne_fermat_exact": [
+        "== 2^10+1"
+      ],
+      "quotient": null
+    },
+    {
+      "N": 21,
+      "ord_full_F2N": 1032,
+      "prime_factors_ord_full": {
+        "2": 3,
+        "3": 1,
+        "43": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 1,
+          "mult": 5,
+          "poly": "x + 1",
+          "self_recip": true,
+          "irred_ord": 1
+        },
+        {
+          "deg": 2,
+          "mult": 1,
+          "poly": "x^2 + x + 1",
+          "self_recip": true,
+          "irred_ord": 3
+        },
+        {
+          "deg": 14,
+          "mult": 1,
+          "poly": "x^14 + x^13 + x^10 + x^8 + x^7 + x^6 + x^4 + x + 1",
+          "self_recip": true,
+          "irred_ord": 129
+        }
+      ],
+      "mersenne_fermat_exact": [],
+      "quotient": {
+        "quot_dim": 20,
+        "ord_quot": 516,
+        "ord_ratio_full_over_quot": 2,
+        "cp_quot_hex": "0x12aaa9",
+        "factors_quot": [
+          {
+            "deg": 1,
+            "mult": 4,
+            "poly": "x + 1",
+            "self_recip": true,
+            "irred_ord": 1
+          },
+          {
+            "deg": 2,
+            "mult": 1,
+            "poly": "x^2 + x + 1",
+            "self_recip": true,
+            "irred_ord": 3
+          },
+          {
+            "deg": 14,
+            "mult": 1,
+            "poly": "x^14 + x^13 + x^10 + x^8 + x^7 + x^6 + x^4 + x + 1",
+            "self_recip": true,
+            "irred_ord": 129
+          }
+        ]
+      }
+    },
+    {
+      "N": 22,
+      "ord_full_F2N": 2015,
+      "prime_factors_ord_full": {
+        "5": 1,
+        "13": 1,
+        "31": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 5,
+          "mult": 1,
+          "poly": "x^5 + x^4 + x^2 + x + 1",
+          "self_recip": false,
+          "irred_ord": 31
+        },
+        {
+          "deg": 5,
+          "mult": 1,
+          "poly": "x^5 + x^4 + x^3 + x + 1",
+          "self_recip": false,
+          "irred_ord": 31
+        },
+        {
+          "deg": 12,
+          "mult": 1,
+          "poly": "x^12 + x^11 + x^9 + x^7 + x^6 + x^5 + x^3 + x + 1",
+          "self_recip": true,
+          "irred_ord": 65
+        }
+      ],
+      "mersenne_fermat_exact": [],
+      "quotient": null
+    },
+    {
+      "N": 23,
+      "ord_full_F2N": 645,
+      "prime_factors_ord_full": {
+        "3": 1,
+        "5": 1,
+        "43": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 1,
+          "mult": 1,
+          "poly": "x + 1",
+          "self_recip": true,
+          "irred_ord": 1
+        },
+        {
+          "deg": 4,
+          "mult": 1,
+          "poly": "x^4 + x + 1",
+          "self_recip": false,
+          "irred_ord": 15
+        },
+        {
+          "deg": 4,
+          "mult": 1,
+          "poly": "x^4 + x^3 + 1",
+          "self_recip": false,
+          "irred_ord": 15
+        },
+        {
+          "deg": 14,
+          "mult": 1,
+          "poly": "x^14 + x^13 + x^12 + x^11 + x^10 + x^9 + x^7 + x^5 + x^4 + x^3 + x^2 + x + 1",
+          "self_recip": true,
+          "irred_ord": 129
+        }
+      ],
+      "mersenne_fermat_exact": [],
+      "quotient": {
+        "quot_dim": 22,
+        "ord_quot": 645,
+        "ord_ratio_full_over_quot": 1,
+        "cp_quot_hex": "0x4aaaa9",
+        "factors_quot": [
+          {
+            "deg": 4,
+            "mult": 1,
+            "poly": "x^4 + x + 1",
+            "self_recip": false,
+            "irred_ord": 15
+          },
+          {
+            "deg": 4,
+            "mult": 1,
+            "poly": "x^4 + x^3 + 1",
+            "self_recip": false,
+            "irred_ord": 15
+          },
+          {
+            "deg": 14,
+            "mult": 1,
+            "poly": "x^14 + x^13 + x^12 + x^11 + x^10 + x^9 + x^7 + x^5 + x^4 + x^3 + x^2 + x + 1",
+            "self_recip": true,
+            "irred_ord": 129
+          }
+        ]
+      }
+    },
+    {
+      "N": 24,
+      "ord_full_F2N": 7710,
+      "prime_factors_ord_full": {
+        "2": 1,
+        "3": 1,
+        "5": 1,
+        "257": 1
+      },
+      "cp_full_is_self_recip": true,
+      "factors_full": [
+        {
+          "deg": 2,
+          "mult": 2,
+          "poly": "x^2 + x + 1",
+          "self_recip": true,
+          "irred_ord": 3
+        },
+        {
+          "deg": 4,
+          "mult": 1,
+          "poly": "x^4 + x^3 + x^2 + x + 1",
+          "self_recip": true,
+          "irred_ord": 5
+        },
+        {
+          "deg": 16,
+          "mult": 1,
+          "poly": "x^16 + x^13 + x^12 + x^10 + x^8 + x^6 + x^4 + x^3 + 1",
+          "self_recip": true,
+          "irred_ord": 257
+        }
+      ],
+      "mersenne_fermat_exact": [],
+      "quotient": null
+    }
+  ],
+  "part3a_128D_SO128_realification_E12_E13": {
+    "timing_sec": 3.725,
+    "E12_E13_12_edges_verified": 12,
+    "E12_E13_66_nonedges_verified": 66,
+    "U_W12_SO128": {
+      "sequential": {
+        "tag": "UW12_SO128_seq",
+        "seq_1based": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "exact_ord_SO128": 102
+      },
+      "bipartite": {
+        "tag": "UW12_SO128_bip",
+        "seq_1based": [
+          3,
+          2,
+          5,
+          7,
+          9,
+          11,
+          1,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "exact_ord_SO128": 102
+      }
+    },
+    "U_W13_SO128": {
+      "sequential": {
+        "tag": "UW13_SO128_seq",
+        "seq_1based": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "exact_ord_SO128": 68
+      },
+      "bipartite": {
+        "tag": "UW13_SO128_bip",
+        "seq_1based": [
+          3,
+          2,
+          5,
+          7,
+          9,
+          11,
+          13,
+          1,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "exact_ord_SO128": 68
+      }
+    }
+  },
+  "part3b_128D_E14_obstruction_and_E14_E15_SU128": {
+    "timing_sec": 34.605,
+    "H14_plus_R128": {
+      "order": 32768,
+      "cosets": 16384,
+      "q_plus_0": 8256,
+      "q_plus_1_skew_spanning_so128": 8128,
+      "FS": 1,
+      "E12_E13_embed": true,
+      "E14_completions_all_q_plus_0": true
+    },
+    "H14_minus_SU128": {
+      "order": 32768,
+      "cosets": 16384,
+      "q_minus_0": 8128,
+      "q_minus_1": 8256,
+      "FS": -1,
+      "realizable_in_GL128R_or_SO128": false
+    },
+    "E14_and_E15_SU128": {
+      "E15_14_edges_verified": 14,
+      "E15_91_nonedges_verified": 91,
+      "T15_projects_to_a7_with_q_minus_0": true,
+      "E14_group_on_F2_14": "O^-(14, 2)",
+      "E15_group_on_F2_14": "Sp(14, 2)",
+      "U_W14_SU128": {
+        "sequential": {
+          "tag": "UW14_SU128_seq",
+          "seq_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "ord_F2_quot": 155,
+          "U_pow_d": "scalar (-1 + 0*i) / 2^(0/2)",
+          "m_Ud": 2,
+          "exact_ord_SU128": 310
+        },
+        "bipartite": {
+          "tag": "UW14_SU128_bip",
+          "seq_1based": [
+            1,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            2,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13
+          ],
+          "ord_F2_quot": 155,
+          "U_pow_d": "scalar (-1 + 0*i) / 2^(0/2)",
+          "m_Ud": 2,
+          "exact_ord_SU128": 310
+        }
+      },
+      "U_W15_SU128": {
+        "sequential": {
+          "tag": "UW15_SU128_seq",
+          "seq_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "ord_F2_quot": 63,
+          "U_pow_d": "scalar (-1 + 1*i) / 2^(1/2)",
+          "m_Ud": 8,
+          "exact_ord_SU128": 504
+        },
+        "bipartite": {
+          "tag": "UW15_SU128_bip",
+          "seq_1based": [
+            1,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            2,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ],
+          "ord_F2_quot": 63,
+          "U_pow_d": "scalar (-1 + 1*i) / 2^(1/2)",
+          "m_Ud": 8,
+          "exact_ord_SU128": 504
+        }
+      }
+    }
+  }
+}

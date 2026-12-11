@@ -1,0 +1,31 @@
+=== T1: TemperatureWithNothingPutIn ===
+
+--- 1A: Static detector on flat walk U_e in |0_flat> ---
+Stationary lower band |0_flat> has strictly w_k >= m > 0: static detector W_up(E>0) = 0 -> T_obs = 0.
+
+--- 1B: Static free-tick detector on Q1 queue chain U_queue starting from |0_flat> ---
+1B s_12.5 (N=0.188, D=21): mean W_up/W_dn = 8.3168e-01, max = 9.8451e-01, thermal = True
+1B s_25.5 (N=0.383, D=10): mean W_up/W_dn = 4.1996e-01, max = 8.6612e-01, thermal = False
+1B s_45.5 (N=0.682, D=6): mean W_up/W_dn = 4.0000e-01, max = 8.8631e-01, thermal = False
+
+--- 1C (setup_1c_udw_boosted, use_spinor_boost=True) across L = 800, 1600, 3200 ---
+L= 800 s_5  (N=0.40, T_loc_ex=0.03183): T_uncal/T_ex=1.49944 | Ctrl/T_ex=1.32994 | ContRind/T_ex=1.47366 | Walk/ContRind=1.01749 | T_far_uncal=0.01909 (ex=0.01273)
+L= 800 s_10 (N=0.80, T_loc_ex=0.01592): T_uncal/T_ex=1.57510 | Ctrl/T_ex=1.35367 | ContRind/T_ex=1.58689 | Walk/ContRind=0.99257 | T_far_uncal=0.02005 (ex=0.01273)
+L= 800 s_20 (N=1.60, T_loc_ex=0.00796): T_uncal/T_ex=1.68532 | Ctrl/T_ex=1.42093 | ContRind/T_ex=1.74103 | Walk/ContRind=0.96800 | T_far_uncal=0.02146 (ex=0.01273)
+L=1600 s_5  (N=0.40, T_loc_ex=0.03183): T_uncal/T_ex=1.48329 | Ctrl/T_ex=1.32970 | ContRind/T_ex=1.48614 | Walk/ContRind=0.99808 | T_far_uncal=0.01889 (ex=0.01273)
+L=1600 s_10 (N=0.80, T_loc_ex=0.01592): T_uncal/T_ex=1.72907 | Ctrl/T_ex=1.33033 | ContRind/T_ex=1.75894 | Walk/ContRind=0.98302 | T_far_uncal=0.02202 (ex=0.01273)
+L=1600 s_20 (N=1.60, T_loc_ex=0.00796): T_uncal/T_ex=1.95759 | Ctrl/T_ex=1.35451 | ContRind/T_ex=2.00835 | Walk/ContRind=0.97473 | T_far_uncal=0.02492 (ex=0.01273)
+L=3200 s_5  (N=0.40, T_loc_ex=0.03183): T_uncal/T_ex=1.47634 | Ctrl/T_ex=1.32970 | ContRind/T_ex=1.48598 | Walk/ContRind=0.99351 | T_far_uncal=0.01880 (ex=0.01273)
+L=3200 s_10 (N=0.80, T_loc_ex=0.01592): T_uncal/T_ex=1.72579 | Ctrl/T_ex=1.33008 | ContRind/T_ex=1.76843 | Walk/ContRind=0.97589 | T_far_uncal=0.02197 (ex=0.01273)
+L=3200 s_20 (N=1.60, T_loc_ex=0.00796): T_uncal/T_ex=2.25063 | Ctrl/T_ex=1.33124 | ContRind/T_ex=2.24955 | Walk/ContRind=1.00048 | T_far_uncal=0.02866 (ex=0.01273)
+
+--- 1C (setup_1c_udw_bare, use_spinor_boost=False) across L = 800, 1600, 3200 ---
+L= 800 s_5  (N=0.40, T_loc_ex=0.03183): T_uncal/T_ex=1.47250 | Ctrl/T_ex=1.32994 | ContRind/T_ex=1.45164 | Walk/ContRind=1.01437 | T_far_uncal=0.01875 (ex=0.01273)
+L= 800 s_10 (N=0.80, T_loc_ex=0.01592): T_uncal/T_ex=1.84413 | Ctrl/T_ex=1.35367 | ContRind/T_ex=1.80462 | Walk/ContRind=1.02189 | T_far_uncal=0.02348 (ex=0.01273)
+L= 800 s_20 (N=1.60, T_loc_ex=0.00796): T_uncal/T_ex=2.34147 | Ctrl/T_ex=1.42093 | ContRind/T_ex=2.23305 | Walk/ContRind=1.04855 | T_far_uncal=0.02981 (ex=0.01273)
+L=1600 s_5  (N=0.40, T_loc_ex=0.03183): T_uncal/T_ex=1.46354 | Ctrl/T_ex=1.32970 | ContRind/T_ex=1.44272 | Walk/ContRind=1.01443 | T_far_uncal=0.01863 (ex=0.01273)
+L=1600 s_10 (N=0.80, T_loc_ex=0.01592): T_uncal/T_ex=1.54920 | Ctrl/T_ex=1.33033 | ContRind/T_ex=1.51491 | Walk/ContRind=1.02264 | T_far_uncal=0.01973 (ex=0.01273)
+L=1600 s_20 (N=1.60, T_loc_ex=0.00796): T_uncal/T_ex=1.94489 | Ctrl/T_ex=1.35451 | ContRind/T_ex=1.87414 | Walk/ContRind=1.03775 | T_far_uncal=0.02476 (ex=0.01273)
+L=3200 s_5  (N=0.40, T_loc_ex=0.03183): T_uncal/T_ex=1.46355 | Ctrl/T_ex=1.32970 | ContRind/T_ex=1.44273 | Walk/ContRind=1.01443 | T_far_uncal=0.01863 (ex=0.01273)
+L=3200 s_10 (N=0.80, T_loc_ex=0.01592): T_uncal/T_ex=1.53892 | Ctrl/T_ex=1.33008 | ContRind/T_ex=1.50460 | Walk/ContRind=1.02281 | T_far_uncal=0.01959 (ex=0.01273)
+L=3200 s_20 (N=1.60, T_loc_ex=0.00796): T_uncal/T_ex=1.64171 | Ctrl/T_ex=1.33124 | ContRind/T_ex=1.58299 | Walk/ContRind=1.03710 | T_far_uncal=0.02090 (ex=0.01273)

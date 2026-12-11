@@ -1,0 +1,211 @@
+run 1865 head loaded: |S4| = 24 , stabiliser 92160 ; turns {'W6': 6, 'H6': 6, 'W7': 12, 'H7': 12, 'W8': 30, 'H8': 30}
+
+== 1. g_t = <W^t a, theta>: clock components of each ring of W (exact; period 30; k = 0 fixed, 15 two, 10 three, 6 and 12 five)
+W rings: 23 [2, 3, 3, 5, 5, 5, 5, 5, 5, 6, 6, 10, 10, 10, 10, 15, 15, 15, 15, 15, 15, 30, 30]
+ring L= 2 g=[1, -1]  clocks present ['c15']  c0=0 c15=1  A6^2=0 A10^2=0 A12^2=0  phases(6,10,12)=(0.0000,0.0000,0.0000)  Parseval residual 0  recon err 0.0e+00
+ring L= 3 g=[1, -1, 0]  clocks present [10]  c0=0 c15=0  A6^2=0 A10^2=4/3 A12^2=0  phases(6,10,12)=(0.0000,0.5236,0.0000)  Parseval residual 0  recon err 4.8e-15
+ring L= 3 g=[-1, 1, 0]  clocks present [10]  c0=0 c15=0  A6^2=0 A10^2=4/3 A12^2=0  phases(6,10,12)=(0.0000,-2.6180,0.0000)  Parseval residual 0  recon err 8.8e-15
+ring L= 5 g=[-1, 0, 0, 0, 0]  clocks present ['c0', 6, 12]  c0=-1/5 c15=0  A6^2=4/25 A10^2=0 A12^2=4/25  phases(6,10,12)=(-3.1416,0.0000,-3.1416)  Parseval residual 0  recon err 2.0e-15
+ring L= 5 g=[1, 0, 0, 0, 0]  clocks present ['c0', 6, 12]  c0=1/5 c15=0  A6^2=4/25 A10^2=0 A12^2=4/25  phases(6,10,12)=(-0.0000,0.0000,-0.0000)  Parseval residual 0  recon err 1.2e-15
+ring L= 5 g=[1, -1, 0, 0, 0]  clocks present [6, 12]  c0=0 c15=0  A6^2=2/5 - 2*sqrt(5)/25 A10^2=0 A12^2=2*sqrt(5)/25 + 2/5  phases(6,10,12)=(0.9425,0.0000,0.3142)  Parseval residual 0  recon err 2.7e-15
+ring L= 5 g=[-1, 1, 0, 0, 0]  clocks present [6, 12]  c0=0 c15=0  A6^2=2/5 - 2*sqrt(5)/25 A10^2=0 A12^2=2*sqrt(5)/25 + 2/5  phases(6,10,12)=(-2.1991,0.0000,-2.8274)  Parseval residual 0  recon err 4.9e-15
+ring L= 5 g=[1, 0, -1, 0, 0]  clocks present [6, 12]  c0=0 c15=0  A6^2=2*sqrt(5)/25 + 2/5 A10^2=0 A12^2=2/5 - 2*sqrt(5)/25  phases(6,10,12)=(0.3142,0.0000,-0.9425)  Parseval residual 0  recon err 3.3e-15
+ring L= 5 g=[-1, 0, 1, 0, 0]  clocks present [6, 12]  c0=0 c15=0  A6^2=2*sqrt(5)/25 + 2/5 A10^2=0 A12^2=2/5 - 2*sqrt(5)/25  phases(6,10,12)=(-2.8274,0.0000,2.1991)  Parseval residual 0  recon err 4.3e-15
+ring L= 6 g=[-1, 1, -1, 0, 0, 0]  clocks present ['c0', 'c15', 10]  c0=-1/6 c15=-1/2  A6^2=0 A10^2=4/9 A12^2=0  phases(6,10,12)=(0.0000,-2.0944,0.0000)  Parseval residual 0  recon err 3.8e-15
+ring L= 6 g=[1, -1, 1, 0, 0, 0]  clocks present ['c0', 'c15', 10]  c0=1/6 c15=1/2  A6^2=0 A10^2=4/9 A12^2=0  phases(6,10,12)=(0.0000,1.0472,0.0000)  Parseval residual 0  recon err 5.8e-15
+ring L=10 g=[1, -1, 1, -1, 1, 0, 0, 0, 0, 0]  clocks present ['c0', 'c15', 6, 12]  c0=1/10 c15=1/2  A6^2=6/25 - 2*sqrt(5)/25 A10^2=0 A12^2=2*sqrt(5)/25 + 6/25  phases(6,10,12)=(0.6283,0.0000,1.2566)  Parseval residual 0  recon err 6.9e-15
+ring L=10 g=[-1, 1, -1, 1, -1, 0, 0, 0, 0, 0]  clocks present ['c0', 'c15', 6, 12]  c0=-1/10 c15=-1/2  A6^2=6/25 - 2*sqrt(5)/25 A10^2=0 A12^2=2*sqrt(5)/25 + 6/25  phases(6,10,12)=(-2.5133,0.0000,-1.8850)  Parseval residual 0  recon err 8.4e-15
+ring L=10 g=[1, -1, 0, -1, 1, 0, 0, -1, 0, 0]  clocks present ['c0', 'c15', 6, 12]  c0=-1/10 c15=1/2  A6^2=2*sqrt(5)/25 + 6/25 A10^2=0 A12^2=6/25 - 2*sqrt(5)/25  phases(6,10,12)=(0.6283,0.0000,1.2566)  Parseval residual 0  recon err 4.2e-15
+ring L=10 g=[1, 0, 0, -1, 1, 0, 1, -1, 0, 0]  clocks present ['c0', 'c15', 6, 12]  c0=1/10 c15=1/2  A6^2=2*sqrt(5)/25 + 6/25 A10^2=0 A12^2=6/25 - 2*sqrt(5)/25  phases(6,10,12)=(-0.0000,0.0000,-3.1416)  Parseval residual 0  recon err 2.0e-15
+ring L=15 g=[0, 1, -1, 0, 1, -1, 1, 0, -1, 1, 0, 0, 0, 0, 0]  clocks present ['c0', 6, 10, 12]  c0=1/15 c15=0  A6^2=6/25 - 2*sqrt(5)/25 A10^2=4/9 A12^2=2*sqrt(5)/25 + 6/25  phases(6,10,12)=(-0.0000,-1.0472,-3.1416)  Parseval residual 0  recon err 3.8e-15
+ring L=15 g=[0, -1, 1, 0, -1, 1, -1, 0, 1, -1, 0, 0, 0, 0, 0]  clocks present ['c0', 6, 10, 12]  c0=-1/15 c15=0  A6^2=6/25 - 2*sqrt(5)/25 A10^2=4/9 A12^2=2*sqrt(5)/25 + 6/25  phases(6,10,12)=(-3.1416,2.0944,-0.0000)  Parseval residual 0  recon err 6.0e-15
+ring L=15 g=[1, 0, -1, 1, 0, 0, 1, -1, 0, 1, 0, 0, 0, 0, 0]  clocks present ['c0', 6, 10, 12]  c0=2/15 c15=0  A6^2=4/25 A10^2=4/9 A12^2=4/25  phases(6,10,12)=(0.6283,-0.0000,-1.8850)  Parseval residual 0  recon err 5.5e-15
+ring L=15 g=[-1, 0, 1, -1, 0, 0, -1, 1, 0, -1, 0, 0, 0, 0, 0]  clocks present ['c0', 6, 10, 12]  c0=-2/15 c15=0  A6^2=4/25 A10^2=4/9 A12^2=4/25  phases(6,10,12)=(-2.5133,-3.1416,1.2566)  Parseval residual 0  recon err 6.5e-15
+ring L=15 g=[1, -1, -1, 1, 0, 0, 0, -1, 0, 1, 0, -1, 0, 0, 0]  clocks present ['c0', 6, 10, 12]  c0=-1/15 c15=0  A6^2=2*sqrt(5)/25 + 6/25 A10^2=4/9 A12^2=6/25 - 2*sqrt(5)/25  phases(6,10,12)=(1.2566,-0.0000,-0.6283)  Parseval residual 0  recon err 4.0e-15
+ring L=15 g=[1, 0, -1, 0, 1, 0, 0, 0, -1, 1, 1, -1, 0, 0, 0]  clocks present ['c0', 6, 10, 12]  c0=1/15 c15=0  A6^2=2*sqrt(5)/25 + 6/25 A10^2=4/9 A12^2=6/25 - 2*sqrt(5)/25  phases(6,10,12)=(0.6283,-1.0472,1.2566)  Parseval residual 0  recon err 6.0e-15
+ring L=30 g=[1, -1, 0, 0, 1, -1, 1, -1, 0, 1, 0, -1, 1, -1, 1, 0, 0, -1, 1, 0, 0, 0, 0, -1, 2, -1, 0, 0, 0, 0]  clocks present ['c0', 'c15', 6, 10, 12]  c0=1/30 c15=1/2  A6^2=4/25 A10^2=4/9 A12^2=4/25  phases(6,10,12)=(1.2566,-0.0000,2.5133)  Parseval residual 0  recon err 4.8e-15
+ring L=30 g=[1, -2, 1, 0, 0, 0, 0, -1, 1, 0, 0, -1, 1, -1, 1, 0, -1, 0, 1, -1, 1, -1, 0, 0, 1, -1, 0, 0, 0, 0]  clocks present ['c0', 'c15', 6, 10, 12]  c0=-1/30 c15=1/2  A6^2=4/25 A10^2=4/9 A12^2=4/25  phases(6,10,12)=(1.8850,1.0472,0.6283)  Parseval residual 0  recon err 7.5e-15
+pure rings (one clock only, counting the fixed line and the two as clocks): 3 [(2, ['c15']), (3, [10]), (3, [10])] ; mixed: 20
+number of rings per set of clocks present: {('c15',): 1, (10,): 2, ('c0', 6, 12): 2, (6, 12): 4, ('c0', 'c15', 10): 2, ('c0', 'c15', 6, 12): 4, ('c0', 6, 10, 12): 6, ('c0', 'c15', 6, 10, 12): 2}
+projectors onto W's eigenspaces (1, -1, three, five): sum = identity: True ; each idempotent: True ; ranks {'1': 1, '-1': 1, '3': 2, '5': 4}
+squared length of theta on each eigenspace (norm 2 in all): {'1': '1/30', '-1': '1/2', '3': '2/3', '5': '4/5'} ; sum: 2
+
+== 2. the 4-cycles of the copies
+4-cycles of the copies in S4 = <s7,s8,s_theta>: 6 [(4, 1, 2, 3), (3, 1, 4, 2), (2, 4, 1, 3), (2, 3, 4, 1), (4, 3, 1, 2), (3, 4, 2, 1)]
+g^-1 K g on E8 (run 1843) equals one of the six 4-cycles of S4: [3]
+C_4 := g^-1 K g: copies 1->2, 2->3, 3->4, 4->1
+cycle of the copies: [1, 2, 3, 4] ; opposite pairs: [[2, 4], [1, 3]]
+cycle type of C_4 on the 240: {1: 40, 2: 10, 4: 45} ; on the 128 matter roots: {4: 32} ; fixed roots 40
+
+labels (old labels, RB): kind name, Y, T3, Q, B-L, colour weights.
+C_4 on the 128 matter roots: roots with all labels kept: 128 of 128; per label: {'name': 128, 'Y': 128, 'T3': 128, 'Q': 128, 'BL': 128, 'col_w': 128}
+C_4 on the 112 non-matter roots: roots with all labels kept: 112 of 112
+C_4 moves copy j to copy PI(j) with the sign kept on 128 of 128
+F = s7 s8 on the 128: all labels kept: 128 ; per label {'name': 128, 'Y': 128, 'T3': 128, 'Q': 128, 'BL': 128, 'col_w': 128}
+generators of S4 (labels kept on matter of 128, on non-matter of 112): [('s7', 128, 112), ('s8', 128, 112), ('s_theta', 128, 112)]
+all 24 elements of S4: labels kept on matter, distribution: {128: 24}
+kind -> kind under C_4 where the labels change (first 12): {} ; count 0
+matter rings of C_4: 32 lengths Counter({4: 32})
+matter rings with the same labels all round: 32 ; passing through all four copies: 32
+W^15 = s_gamma, gamma = [(-1, -2, -2, -3, -2, -2, -1, -1), (1, 2, 2, 3, 2, 2, 1, 1)]
+
+bit patterns <C_4^t r, v> of the 32 matter rings of four, per closing vector v (canonical rotation: pattern:count; shares alpha = empty, omega = bit)
+  v = theta                              (-1,1,0,0):16; (-1,0,0,1):16  shares (1/2,1/2),(1/2,1/2)
+  v = gamma                              (0,1,0,1):16; (-1,0,-1,0):16  shares (1/2,1/2),(1/2,1/2)
+  v = alpha_1                            (0,0,0,0):16; (-1,-1,-1,-1):8; (1,1,1,1):8  shares (1,0),(0,1),(0,1)
+  v = alpha_2                            (0,0,0,0):16; (-1,-1,-1,-1):8; (1,1,1,1):8  shares (0,1),(0,1),(1,0)
+  v = alpha_3                            (0,0,0,0):16; (-1,-1,-1,-1):8; (1,1,1,1):8  shares (1,0),(0,1),(0,1)
+  v = alpha_4                            (0,0,0,0):16; (-1,-1,-1,-1):8; (1,1,1,1):8  shares (1,0),(0,1),(0,1)
+  v = alpha_5                            (0,0,0,0):16; (-1,-1,-1,-1):8; (1,1,1,1):8  shares (1,0),(0,1),(0,1)
+  v = alpha_6                            (-1,0,0,0):10; (0,0,0,1):10; (0,1,1,1):5; (-1,-1,-1,0):5; (-2,-1,-1,-1):1; (1,1,1,2):1  shares (1/4,3/4),(3/4,1/4),(0,1)
+  v = alpha_7                            (-1,0,0,1):16; (-1,1,0,0):16  shares (1/2,1/2),(1/2,1/2)
+  v = alpha_8                            (-1,0,0,1):16; (-1,1,0,0):16  shares (1/2,1/2),(1/2,1/2)
+  v = carrier tau1-tau2 (adj)            (-1,1,0,0):16; (-1,0,0,1):16  shares (1/2,1/2),(1/2,1/2)
+  v = Higgs tau1+tau2 (adj)              (-1,-1,0,0):16; (0,0,1,1):16  shares (1/2,1/2),(1/2,1/2)
+  v = carrier tau1-tau3 (opp)            (-1,0,1,0):32  shares (1/2,1/2)
+  v = Higgs tau1+tau3 (opp)              (-1,0,-1,0):16; (0,1,0,1):16  shares (1/2,1/2),(1/2,1/2)
+  v = carrier tau1-tau4 (adj)            (-1,0,0,1):16; (-1,1,0,0):16  shares (1/2,1/2),(1/2,1/2)
+  v = Higgs tau1+tau4 (adj)              (-1,-1,0,0):16; (0,0,1,1):16  shares (1/2,1/2),(1/2,1/2)
+  v = carrier tau2-tau3 (adj)            (-1,1,0,0):16; (-1,0,0,1):16  shares (1/2,1/2),(1/2,1/2)
+  v = Higgs tau2+tau3 (adj)              (-1,-1,0,0):16; (0,0,1,1):16  shares (1/2,1/2),(1/2,1/2)
+  v = carrier tau2-tau4 (opp)            (-1,0,1,0):32  shares (1/2,1/2)
+  v = Higgs tau2+tau4 (opp)              (-1,0,-1,0):16; (0,1,0,1):16  shares (1/2,1/2),(1/2,1/2)
+  v = carrier tau3-tau4 (adj)            (-1,1,0,0):16; (-1,0,0,1):16  shares (1/2,1/2),(1/2,1/2)
+  v = Higgs tau3+tau4 (adj)              (-1,-1,0,0):16; (0,0,1,1):16  shares (1/2,1/2),(1/2,1/2)
+  v = tau1                               (-1,0,0,0):8; (-1/2,1/2,1/2,1/2):8; (0,0,0,1):8; (-1/2,-1/2,-1/2,1/2):8  shares (3/4,1/4),(0,1),(3/4,1/4)
+  v = tau2                               (-1,0,0,0):8; (-1/2,1/2,1/2,1/2):8; (0,0,0,1):8; (-1/2,-1/2,-1/2,1/2):8  shares (3/4,1/4),(0,1),(3/4,1/4)
+  v = tau3                               (-1,0,0,0):8; (-1/2,1/2,1/2,1/2):8; (0,0,0,1):8; (-1/2,-1/2,-1/2,1/2):8  shares (3/4,1/4),(0,1),(3/4,1/4)
+  v = tau4                               (-1,0,0,0):8; (-1/2,1/2,1/2,1/2):8; (0,0,0,1):8; (-1/2,-1/2,-1/2,1/2):8  shares (3/4,1/4),(0,1),(3/4,1/4)
+  v = u = sum tau/2                      (-1/2,-1/2,-1/2,-1/2):16; (1/2,1/2,1/2,1/2):16  shares (0,1),(0,1)
+v for which ALL matter rings read (x,0,-x,0) (one pattern): ['carrier tau1-tau3 (opp)', 'carrier tau2-tau4 (opp)']
+v for which every matter ring reads some (x,0,-x,0) (several x allowed): ['carrier tau1-tau3 (opp)', 'carrier tau2-tau4 (opp)']
+roots v (of 240) for which every matter ring of C_4 reads (x,0,-x,0): 4 ; which of them are +-carriers: 4 ; rest as copy-pairs: 4
+
+the family cycle F: matter rings and patterns (lengths: Counter({3: 32, 1: 32}) )
+  v = theta                              (-1,0,0):16; (0,0,1):16; (-1):16; (1):16
+  v = gamma                              (0):16; (0,1,1):8; (-1,0,0):8; (-1,-1,0):8; (0,0,1):8
+  v = alpha_2                            (0,0,0):16; (0):16; (-1,-1,-1):8; (1,1,1):8; (-1):8
+  v = alpha_7                            (0):32; (-1,0,1):16; (-1,1,0):16
+  v = alpha_8                            (0):32; (-1,0,1):16; (-1,1,0):16
+  v = tau4                               (0,0,0):16; (1/2,1/2,1/2):8; (-1/2,-1/2,-1/2):8; (1):8; (1/2):8
+  v = u = sum tau/2                      (-1/2,-1/2,-1/2):16; (1/2,1/2,1/2):16; (1/2):16; (-1/2):16
+  v = carrier tau1-tau2 (adj)            (0):32; (-1,1,0):16; (-1,0,1):16
+  v = carrier tau1-tau4 (adj)            (-1,0,0):16; (0,0,1):16; (-1):16; (1):16
+  carrier tau1-tau3 (opp): pattern ['(-1,0,1,0)']; shares (alpha, omega) = (1/2, 1/2); alpha*omega = 1/4; net sum per ring 0
+  carrier tau2-tau4 (opp): pattern ['(-1,0,1,0)']; shares (alpha, omega) = (1/2, 1/2); alpha*omega = 1/4; net sum per ring 0
+
+== 3. commutation of C_4
+elements among the powers of W8, H8, W7, H7, W6, H6 and s_theta, s_gamma, -1, s_alpha_k that commute with C_4: ['H8^5', 'H8^10', 'H8^15', 'H8^20', 'H8^25', 'H7^4', 'H7^8', 'W6^3', 'H6^3', '-1', 's_alpha1', 's_alpha2']
+  [C_4, W8^1] = 1 : False
+  [C_4, H8^1] = 1 : False
+  [C_4, W8^15] = 1 : False
+  [C_4, W8^10] = 1 : False
+  [C_4, W8^6] = 1 : False
+  [C_4, H8^15] = 1 : True
+  [C_4, H8^10] = 1 : True
+  [C_4, H8^6] = 1 : False
+  [C_4, s_theta] = 1 : False
+  [C_4, s_gamma(=W^15)] = 1 : False
+  [C_4, -1] = 1 : True
+C_4^2: order 2 ; rank(C_4^2 - 1) = 2 ; roots sent to minus themselves: 4 ; cycle type {1: 60, 2: 90}
+C_4^2 = s_c1 s_c2 with carriers tau_i - tau_j: ((1, 3), (2, 4)) ; <gamma, c1>, <gamma, c2> = [0, 0] ; commutes with s_gamma: True ; commutes with -1 (trivially) and equals s_gamma: False ; equals -1: False ; equals s_alpha2: False
+C_4^2 equals +-W8^k or +-H8^k for some k: []
+
+== 4. three and one from four
+<a_j, a_k> (Gram of the copies' axes a_j = centroid/16): {(1, 1): '3/4', (1, 2): '-1/4', (1, 3): '-1/4', (1, 4): '-1/4', (2, 2): '3/4', (2, 3): '-1/4', (2, 4): '-1/4', (3, 3): '3/4', (3, 4): '-1/4', (4, 4): '3/4'}
+C_4 a_j = a_(PI j) exactly: True ; C_4 u = u: True
+C_4 tau_j = tau_k for the spine's tau_j: {1: [2], 2: [3], 3: [4], 4: [1]}
+eigenvectors of C_4 on span(a_1..a_4), with cycle (c0 c1 c2 c3) = [1, 2, 3, 4] : v_k = sum_m i^(-k m) a_(c_m), eigenvalue i^k:
+  k=0 (1):  a_c0 + a_c1 + a_c2 + a_c3 (the sum of the copies, with u: C_4-invariant)
+  k=2 (-1): a_c0 - a_c1 + a_c2 - a_c3 (the alternating vector, apart from the sum)
+  k=1,3 (+-i): plane spanned by a_c0 - a_c2 and a_c1 - a_c3, which C_4 turns by a quarter; as carriers tau_c0 - tau_c2 and tau_c1 - tau_c3 (opposite carriers)
+  norms^2 of the three real vectors: sum 0 ; alternating 4 ; a_c0 - a_c2 2
+  the family cycle F: eigenvalues 1, 1, w, w^2; apart vector tau_4 (copy 4 fixed). C_4 singles out no copy; the 'apart' vector is the alternating one.
+centraliser of C_4 in the stabiliser of the copies (order 92160): 15360
+element orders in the centraliser: {1: 1, 2: 623, 3: 80, 4: 4624, 5: 384, 6: 1840, 8: 1920, 10: 1152, 12: 3200, 20: 1536}
+E7's turn W7: cycle type [(1, 2), (2, 5), (3, 4), (4, 15), (6, 6), (12, 10)] ; charpoly on R^8: (x - 1)**2*(x + 1)**2*(x**2 + 1)*(x**2 + x + 1)
+order-12 elements of the centraliser: cycle types (classes by cycle type): {'[(1, 4), (2, 4), (3, 12), (4, 15), (6, 2), (12, 10)]': 640, '[(1, 2), (2, 5), (3, 4), (4, 15), (6, 6), (12, 10)]': 320, '[(2, 6), (4, 15), (6, 8), (12, 10)]': 640, '[(1, 12), (4, 15), (6, 8), (12, 10)]': 320, '[(2, 6), (3, 4), (4, 15), (6, 6), (12, 10)]': 320, '[(1, 2), (2, 5), (4, 15), (6, 8), (12, 10)]': 320, '[(4, 18), (6, 4), (12, 12)]': 320, '[(3, 8), (4, 18), (12, 12)]': 320}
+any with the cycle type of W7: True
+charpolys of one representative per class: {'[(1, 4), (2, 4), (3, 12), (4, 15), (6, 2), (12, 10)]': '(x - 1)**3*(x + 1)*(x**2 + 1)*(x**2 + x + 1)', '[(1, 2), (2, 5), (3, 4), (4, 15), (6, 6), (12, 10)]': '(x - 1)**2*(x + 1)**2*(x**2 + 1)*(x**2 + x + 1)', '[(2, 6), (4, 15), (6, 8), (12, 10)]': '(x - 1)*(x + 1)**3*(x**2 + 1)*(x**2 - x + 1)', '[(1, 12), (4, 15), (6, 8), (12, 10)]': '(x - 1)**3*(x + 1)*(x**2 + 1)*(x**2 - x + 1)', '[(2, 6), (3, 4), (4, 15), (6, 6), (12, 10)]': '(x - 1)*(x + 1)**3*(x**2 + 1)*(x**2 + x + 1)', '[(1, 2), (2, 5), (4, 15), (6, 8), (12, 10)]': '(x - 1)**2*(x + 1)**2*(x**2 + 1)*(x**2 - x + 1)', '[(4, 18), (6, 4), (12, 12)]': '(x + 1)**2*(x**2 + 1)**2*(x**2 - x + 1)', '[(3, 8), (4, 18), (12, 12)]': '(x - 1)**2*(x**2 + 1)**2*(x**2 + x + 1)'}
+  equal to W7's charpoly: ['[(1, 2), (2, 5), (3, 4), (4, 15), (6, 6), (12, 10)]']
+the 3-part (x^4) cycle type and 4-part (x^9) cycle type of order-12 elements (sampled): {('[(1, 72), (3, 56)]', '[(1, 40), (2, 10), (4, 45)]', 4): 200, ('[(1, 72), (3, 56)]', '[(1, 14), (2, 23), (4, 45)]', 4): 200, ('[(1, 72), (3, 56)]', '[(2, 30), (4, 45)]', 4): 200, ('[(1, 72), (3, 56)]', '[(1, 12), (2, 24), (4, 45)]', 4): 400, ('[(1, 72), (3, 56)]', '[(1, 2), (2, 29), (4, 45)]', 4): 200, ('[(1, 72), (3, 56)]', '[(2, 12), (4, 54)]', 4): 200, ('[(1, 72), (3, 56)]', '[(1, 24), (4, 54)]', 4): 200}
+family cycle F cycle type: [(1, 72), (3, 56)] ; W^10: [(1, 72), (3, 56)] ; W7^4: [(1, 72), (3, 56)] ; H7^4: [(1, 72), (3, 56)]
+group generated by C_4 and the commuting turn powers/reflections ['H8^5', 'H8^10', 'H8^15', 'H8^20', 'H8^25', 'H7^4', 'H7^8', 'W6^3', 'H6^3', '-1', 's_alpha1', 's_alpha2'] : order 480
+
+== 5. the links: X = (g^-1 K g) K on E12
+K = s12 s11 s10 fixes E8's simple roots: True ; K cycles the n_j: [4, 1, 2, 3]
+Kc = g^-1 K g fixes every n_j: True 
+Kc = product of three carrier reflections s_(tau_i - tau_j) in E12: ((1, 2), (2, 3), (3, 4))
+X = Kc K: order 4 ; isometry of E12: True ; charpoly (x - 1)**6*(x + 1)**2*(x**2 + 1)**2 ; det 1
+  X is a product of six reflections of E12 (three carriers, then s12 s11 s10), so X is in W(E12): True ; X acts on E8 as C_4 and on the links as K, each fixing the other part (commuting factors): True
+T_1 order None ; X T_j X^-1 is some T_k: [[], [], [], []] ; K T_j K^-1: [[4], [1], [2], [3]] ; Kc T_j Kc^-1: [[], [], [], []]
+[C_4, C8o]: C8o = outward Coxeter word on E8's nodes; Kc8 commutes with C8o's E8 part: False ; with W: False
+K T_1: order None ; (K T_1)^4 == T_1 T_2 T_3 T_4: False ; (K T_1)^4 == T_4 T_3 T_2 T_1: True
+X T_1: order None ; (X T_1)^4 == T1T2T3T4: False ; charpoly K T_1: (x**2 + x + 1)*(x**10 - x**8 - x**5 - x**2 + 1) ; charpoly X T_1: (x - 1)*(x + 1)*(x**2 + x + 1)*(x**8 - 3*x**7 + x**6 + x**4 + x**2 - 3*x + 1)
+Kc T_1 (C_4 on E8 times the tick, links untouched): order None ; its 4th power vs T1T2T3T4: False
+tick T_1 sends root a to (E8 part) + g(a) n_1 with g = <W a, theta> and nothing on n_2..n_4: on 240 of 240 roots (checked in the basis E8 + links)
+g(C_4 a) == g(a) on 126 of 240 roots; the sum over a ring of C_4 of g(a), g(C_4 a)... mean |g| unchanged: True ; multiset of g equal under C_4: True
+K on links: {1: 4, 2: 1, 3: 2, 4: 3} ; C_4 on copies: {1: 2, 2: 3, 3: 4, 4: 1} ; consistent through j -> 5-j: True
+  X T_1 a == T_4 X a (link j -> K j) on 40 of 240 roots
+  X T_2 a == T_1 X a (link j -> K j) on 40 of 240 roots
+  X T_3 a == T_2 X a (link j -> K j) on 40 of 240 roots
+  X T_4 a == T_3 X a (link j -> K j) on 40 of 240 roots
+g(u): <g(u), g(u)> = 1 (u has norm 1); <g(u), N> = -6 ; <g(u), theta> = 2 ; N: norm -12 , <N, theta> = 0 , <u, theta> = 0
+g(u) is not in span(N, theta) over Q
+g^-1(N) = ['-26', '-39', '-52', '-78', '-65', '-64', '-48', '-32', '-16', '-12', '-8', '-4'] ; N-fixed by K, so g^-1(N) is fixed by Kc; equals u (E8 part)? False ; <g^-1 N, u> = -6
+  g^-1(N) in E8 (first 8) and the links (last 4): ['-26', '-39', '-52', '-78', '-65', '-64', '-48', '-32'] ['-16', '-12', '-8', '-4']
+
+-- C_4 against E7's clock of four, and the closing vector's parts on C_4's eigenspaces
+C_4: cycle type [(1, 40), (2, 10), (4, 45)] ; charpoly on R^8: (x - 1)**5*(x + 1)*(x**2 + 1)
+  W7^3: cycle type [(1, 14), (2, 23), (4, 45)] ; charpoly (x - 1)**4*(x + 1)**2*(x**2 + 1)
+  H7^3: cycle type [(1, 14), (2, 23), (4, 45)] ; charpoly (x - 1)**4*(x + 1)**2*(x**2 + 1)
+  W7^9: cycle type [(1, 14), (2, 23), (4, 45)] ; charpoly (x - 1)**4*(x + 1)**2*(x**2 + 1)
+  H7^9: cycle type [(1, 14), (2, 23), (4, 45)] ; charpoly (x - 1)**4*(x + 1)**2*(x**2 + 1)
+projectors of C_4: ranks fixed (1), alternating (-1), quarter-turn (+-i): 5 1 2 ; sum = 1: True
+  |v|^2 on (fixed, -1, quarter-turn) for v = theta                             : ('0', '1', '1')
+  |v|^2 on (fixed, -1, quarter-turn) for v = gamma                             : ('1', '1', '0')
+  |v|^2 on (fixed, -1, quarter-turn) for v = alpha_2                           : ('2', '0', '0')
+  |v|^2 on (fixed, -1, quarter-turn) for v = alpha_6                           : ('5/4', '1/4', '1/2')
+  |v|^2 on (fixed, -1, quarter-turn) for v = alpha_7                           : ('0', '1', '1')
+  |v|^2 on (fixed, -1, quarter-turn) for v = alpha_8                           : ('0', '1', '1')
+  |v|^2 on (fixed, -1, quarter-turn) for v = carrier tau1-tau2 (adj)           : ('0', '1', '1')
+  |v|^2 on (fixed, -1, quarter-turn) for v = Higgs tau1+tau2 (adj)             : ('1', '0', '1')
+  |v|^2 on (fixed, -1, quarter-turn) for v = carrier tau1-tau3 (opp)           : ('0', '0', '2')
+  |v|^2 on (fixed, -1, quarter-turn) for v = Higgs tau1+tau3 (opp)             : ('1', '1', '0')
+  |v|^2 on (fixed, -1, quarter-turn) for v = carrier tau1-tau4 (adj)           : ('0', '1', '1')
+  |v|^2 on (fixed, -1, quarter-turn) for v = Higgs tau1+tau4 (adj)             : ('1', '0', '1')
+  |v|^2 on (fixed, -1, quarter-turn) for v = carrier tau2-tau3 (adj)           : ('0', '1', '1')
+  |v|^2 on (fixed, -1, quarter-turn) for v = Higgs tau2+tau3 (adj)             : ('1', '0', '1')
+  |v|^2 on (fixed, -1, quarter-turn) for v = carrier tau2-tau4 (opp)           : ('0', '0', '2')
+  |v|^2 on (fixed, -1, quarter-turn) for v = Higgs tau2+tau4 (opp)             : ('1', '1', '0')
+  |v|^2 on (fixed, -1, quarter-turn) for v = carrier tau3-tau4 (adj)           : ('0', '1', '1')
+  |v|^2 on (fixed, -1, quarter-turn) for v = Higgs tau3+tau4 (adj)             : ('1', '0', '1')
+  |v|^2 on (fixed, -1, quarter-turn) for v = tau1                              : ('1/4', '1/4', '1/2')
+  |v|^2 on (fixed, -1, quarter-turn) for v = tau2                              : ('1/4', '1/4', '1/2')
+  |v|^2 on (fixed, -1, quarter-turn) for v = tau3                              : ('1/4', '1/4', '1/2')
+  |v|^2 on (fixed, -1, quarter-turn) for v = tau4                              : ('1/4', '1/4', '1/2')
+  |v|^2 on (fixed, -1, quarter-turn) for v = u = sum tau/2                     : ('1', '0', '0')
+  so the bit under v reads (x, 0, -x, 0) on every ring exactly when v lies in the quarter-turn space (parts (0, 0, |v|^2)); A_1^2 = ((g0-g2)^2 + (g1-g3)^2)/4 = 1 there.
+g(u) in the split basis (E8 simple roots, n_1..n_4): ['3', '4', '6', '9', '8', '6', '4', '2', '1/2', '1/2', '1/2', '1/2'] = (E8 part e; link part c_j n_j)
+
+== 6. braiding of C_4 with its conjugates
+distinct conjugates tried: 118
+conjugates b with C_4 b C_4 = b C_4 b (b != C_4): 12 ['W8^6', 'W8^7', 'W8^8', 'W8^9', 'W8^21', 'W8^22', 'W8^23', 'W8^24', 's_theta', 's_theta (C4 inverse)', 's_alpha8', 's_alpha8 (C4 inverse)']
+orders of <C_4, b>: [('W8^6', 96), ('W8^7', 96), ('W8^8', 96), ('W8^9', 96), ('W8^21', 96), ('W8^22', 96), ('W8^23', 96), ('W8^24', 96), ('s_theta', 24), ('s_theta (C4 inverse)', 24), ('s_alpha8', 24), ('s_alpha8 (C4 inverse)', 24)]
+orders of <C_4, b> for the first 400 conjugates: {4: 1, 8: 4, 20: 8, 24: 4, 32: 4, 96: 16, 120: 26, 320: 8, 1920: 16, 3840: 2, 5040: 8, 23040: 2, 51840: 18}
+
+== 7. mass guide (not a result): circulant on a ring of four, M = 1 + (1/sqrt2)(u P + conj(u) P^-1), u = e^(i d)
+sigma_n = 1 + sqrt2 cos(d + pi n/2), n=0..3: sum = 4 ; sum sigma^2 = 8 ; Q = sum sigma^2/(sum sigma)^2 = 1/2 (signed eigenvalues, every d)
+   n = 3: Q = 2/3  (= 2/n)
+   n = 4: Q = 1/2  (= 2/n)
+   n = 5: Q = 2/5  (= 2/n)
+   n = 6: Q = 1/3  (= 2/n)
+with mixing probability p (A = 2 sqrt p): Q_4 = p/2 + 1/4 (= (1+2p)/4; the triangle has (1+2p)/3)
+signs of sigma at p = 1/2: sigma_2 = 1 - sqrt2 cos d < 0 for |d| < pi/4; all four >= 0 only at d = pi/4 (mod pi/2) where sigma = (2, 0, 0, 2)
+masses as squares of |sigma|: for 0 < d < pi/4 only sigma_2 < 0, sum|sigma| = 2 + 2 sqrt2 cos d, so Q_abs = 2/(1 + sqrt2 cos d)^2; d = 0: 6 - 4 sqrt2 = 0.3431457505076198 ; d = pi/4: 1/2; numeric check at d = 0.3: 0.36183146578663417 vs 0.36183146578663417
+three and one: triangle (sum 3, sum sq 6) plus a spectator with eigenvalue c:  Q = (6 + c^2)/(3 + c)^2; c = 1 (identity on the fourth copy): Q = 7/16 ; c = 0: 2/3 (Koide); the balanced ring of four needs c^2 - 6c + 3 = 0, c = 3 +- sqrt6 to equal 1/2
+numeric check of 7/16 and 1/2 via eigenvalues of the 4x4 matrices at d = 0.2:
+   d=0.2: ring of four: eigenvalues [-0.38602  0.71904  1.28096  2.38602], Q = 0.500000; three and one: Q = 0.437500
+   d=0.7: ring of four: eigenvalues [-0.08165  0.08894  1.91106  2.08165], Q = 0.500000; three and one: Q = 0.437500
+
+elapsed 5.0 s

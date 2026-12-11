@@ -1,0 +1,33 @@
+[
+ {
+  "title": "Z0L of the Born derivation tested on the machine's own states and far turns: far-turn invariance (QUA-089) plus purification gives it where the machine's far turns are transitive (B trivial, product states, 85% of rank-2 two-chronon groups) and fails on 4,329 groups split by odd primes, not by the Galois twist; with continuity of the chance in psi the dense far group closes it, so Z0L reduces to Z0 + QUA-089 + continuity",
+  "statement": "Computed exactly (run 2218; integer arithmetic in Z[zeta8, 1/2], Fractions in Q(zeta8) and Q(sqrt5, i), integer E8 matrices from core/); the general steps by hand. Argument: (1) Z0, (2) QUA-089: p_A((1 x V) psi) = p_A(psi) for every far turn V the machine does, (3) purification: two pure states with one rho_A are related by a far unitary (on the continuum, any dimensions). Test: group reached states by exact rho_A; is each group one orbit of the machine's far turns? T0: the 59,461 states of runs 2212/2216 are single-system (2 and 3 lines), so B is trivial: 27,789 projector groups, all one orbit of the scalars zeta8^j (proven for all depths: a modulus-1 unit of R is zeta^j); the 120 icosian states: 30 groups, one orbit of +-1, +-i each. T1: A, B chronons on 4 joint lines, run 2212's gates (H on any two lines, swaps, i, with/without zeta8) BFS depth 7, capped (120,001 and 250,006 states); far turns 1 x V, V in <H, X, S, T, zeta> (the half turns m inside), decided exactly: for rank 2 V^T = Psi0^-1 Phi is unique and a machine turn iff its entries are in Z[zeta8, 1/2]; 2,545 joining V reduced to gate words in H, T, zeta, 0 failures. Rank 1: all 51/52 groups one orbit (proven: Gauss lemma over the PID, totally positive units are squares). Rank 2: 1,776 of 17,342 (no eighth turn) and 4,329 of 29,330 (with it) groups split into 2 to 4 orbits; the transition V is unitary over Q(zeta8) with odd denominators: 52 primes from 3 to 105,913, all p not 7 mod 8 (the primes that split into a conjugate pair over Q(sqrt2), giving modulus-1 non-roots of unity like (1 + i sqrt2)/(1 - i sqrt2)); example psi = ((1 - i sqrt2)/2)|00> + (1/2)|11> against its conjugate needs V = diag((-1 + 2 i sqrt2)/3, 1). With the no-eighth-turn gates' own far group (Clifford, finite) 781 of 3,000 sampled groups split. The Galois twist does not see the split: the twisted reduced states of all orbits coincide in 4,329 of 4,329 groups, and always by hand (rho_A(tau psi) = tau(rho_A(psi))); complex conjugation exchanges orbits in all 245 split groups with real rho_A; far turns plus the global Galois maps fixing rho_A join 353 of 4,329. T2: chronon with an E8 register, psi = (|0>|r> + |1>|s>)/2: orbits on ordered root pairs by <r,s> = -2..2: <W> 23, 712, 1444, 712, 23; C(W) 12, 356, 722, 356, 12; N(<W>) (480) 9, 109, 198, 109, 9; W(E8) 1 each: the count-keeping turns leave Z0L underived there, W(E8) joins but changes counts. By hand: <H, T> is dense in U(2) mod phase (HT has normalised trace squared 1 - 1/sqrt2, minimal polynomial 2x^2 - 4x + 1, so infinite order), so a chance continuous in psi is invariant under every far unitary and (3) gives Z0L; a far ancilla does not join a split; dim B >= dim A is needed only for existence of a purification; mixed global states are not covered. Step (1) is not supplied by the day: W^30 = 1 and 30 = 2 x 3 x 5 give equal weight to the hidden clock phases, not to the hidden shapes of CRY-1829, so the day's share is a function of the configuration modulo the tick, finer than psi. Verdict: Z0L is derived on B-trivial and product states and on 85% of rank-2 groups, not on the reached states as a whole; the leftover is arithmetic (odd split primes), not sigma, and it is closed by continuity of the chance in psi (the full form of CRY-2030's continuum premise). Born's chain: Z0 (put in), QUA-089 (adopted), continuity in psi (put in; carries Z4), counting (CRY-2028). NEW relative to CRY-2029 (its continuum step tested on the machine; Z0L no longer a separate put-in given continuity in full), CRY-2030 (the leftover is not its twist; continuity at one point is not enough here), CRY-2031 (N as far turns on an E8 register leaves groups split), CRY-2026/2027 (the 1/sqrt3 far turn of run 2212 is the same phenomenon), CRY-2028 (what the day average supplies for step 1), QUA-089 (gives invariance, not transitivity).",
+  "open": "Put in: Z0 (the chance is a function of psi; the day average supplies equal weight over hidden phases only) and continuity of the chance in psi (needed at the split states, more than CRY-2030's 'continuous at one point'). Not tested: B larger than one chronon (2 x 3 and up, V not unique for rank 2); BFS capped at depth 7; synthesis checked on the first 2,545 joining V; Clifford count a sample of 3,000 groups; T2's states built, not reached. Mixed global states not covered (only by purification with an unread register, a reading). By hand: T0 and rank-1 proofs, density of <H, T>, the ancilla argument. No Lean: Mathlib has no purification, Schmidt theorem or partial trace (it has Matrix.gram and LinearIsometry.extend); a draft (purification_unique, Z0L_of_far, Z0L_of_dense_far, split_example) is in sims/run2218/lab_notes.md. References from memory: Hughston-Jozsa-Wootters 1993, Kliuchnikov-Maslov-Mosca 2013, Boykin et al. 1999.",
+  "open_class": "assumption",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "see": [
+   "CRY-2026",
+   "CRY-2027",
+   "CRY-2028",
+   "CRY-2029",
+   "CRY-2030",
+   "CRY-2031",
+   "QUA-089",
+   "QUA-096",
+   "CRY-1829",
+   "CRY-2007"
+  ],
+  "rung": "Quantum equations",
+  "runs": [
+   2218
+  ],
+  "rope": "crystal",
+  "date": "2026-12-10",
+  "origin": "ours",
+  "rests": [
+   "MATH"
+  ]
+ }
+]

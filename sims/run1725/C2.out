@@ -1,0 +1,27 @@
+z qm x qm (same helicity, w = th1+th2) | A1 0.0000 E 0.5000 T2 0.5000 | hel(-2..2) [0.0, 0.0, 0.0, 0.0, 1.0] | antisym 0.000
+z qp x qp (other sign) | A1 0.0000 E 0.5000 T2 0.5000 | hel(-2..2) [1.0, 0.0, 0.0, 0.0, 0.0] | antisym 0.000
+z qm x qp (opposite helicity, w = th1-th2) | A1 0.6667 E 0.3333 T2 0.0000 | hel(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0] | antisym 1.000
+z qm x conj(qm) (stress e_a e_b^*, w = th1-th2) | A1 0.6667 E 0.3333 T2 0.0000 | hel(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0] | antisym 1.000
+z single-quantum helicity qm 1.0000 qp -1.0000
+110 qm x qm (same helicity, w = th1+th2) | A1 0.0000 E 0.3750 T2 0.6250 | hel(-2..2) [0.0, 0.0, 0.0, 0.0, 1.0] | antisym 0.000
+110 qp x qp (other sign) | A1 0.0000 E 0.3750 T2 0.6250 | hel(-2..2) [1.0, 0.0, 0.0, 0.0, 0.0] | antisym 0.000
+110 qm x qp (opposite helicity, w = th1-th2) | A1 0.6667 E 0.0833 T2 0.2500 | hel(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0] | antisym 1.000
+110 qm x conj(qm) (stress e_a e_b^*, w = th1-th2) | A1 0.6667 E 0.0833 T2 0.2500 | hel(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0] | antisym 1.000
+110 single-quantum helicity qm 1.0000 qp -1.0000
+111 qm x qm (same helicity, w = th1+th2) | A1 0.0000 E 0.3333 T2 0.6667 | hel(-2..2) [0.0, 0.0, 0.0, 0.0, 1.0] | antisym 0.000
+111 qp x qp (other sign) | A1 0.0000 E 0.3333 T2 0.6667 | hel(-2..2) [1.0, 0.0, 0.0, 0.0, 0.0] | antisym 0.000
+111 qm x qp (opposite helicity, w = th1-th2) | A1 0.6667 E 0.0000 T2 0.3333 | hel(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0] | antisym 1.000
+111 qm x conj(qm) (stress e_a e_b^*, w = th1-th2) | A1 0.6667 E 0.0000 T2 0.3333 | hel(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0] | antisym 1.000
+111 single-quantum helicity qm 1.0000 qp -1.0000
+123 qm x qm (same helicity, w = th1+th2) | A1 0.0000 E 0.3751 T2 0.6249 | hel(-2..2) [0.0, 0.0, 0.0, 0.0, 1.0] | antisym 0.000
+123 qp x qp (other sign) | A1 0.0000 E 0.3751 T2 0.6249 | hel(-2..2) [1.0, 0.0, 0.0, 0.0, 0.0] | antisym 0.000
+123 qm x qp (opposite helicity, w = th1-th2) | A1 0.6667 E 0.0836 T2 0.2497 | hel(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0] | antisym 1.000
+123 qm x conj(qm) (stress e_a e_b^*, w = th1-th2) | A1 0.6667 E 0.0836 T2 0.2497 | hel(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0] | antisym 1.000
+123 single-quantum helicity qm 1.0000 qp -1.0000
+five traceless components: helicity weights of the whole E (2-dim) and T2 (3-dim) subspaces (sum over basis / dim):
+   z E summed weights |m|=0,1,2: 1.0 0.0 1.0
+   z T2 summed weights |m|=0,1,2: 0.0 2.0 1.0
+   110 E summed weights |m|=0,1,2: 0.25 1.0 0.75
+   110 T2 summed weights |m|=0,1,2: 0.75 1.0 1.25
+   111 E summed weights |m|=0,1,2: 0.0 1.3333 0.6667
+   111 T2 summed weights |m|=0,1,2: 1.0 0.6667 1.3333

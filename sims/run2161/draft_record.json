@@ -1,0 +1,82 @@
+[
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "lean": [],
+  "rung": "The nucleus in units of E8",
+  "weight": "major",
+  "runs": [
+   2161
+  ],
+  "title": "Nine mutually adjacent pixels of E8's lattice carry all 240 roots: 72 directed edges and 84 triples with a sign, +-(p_i + p_j + p_k - s/3); the nine are alike, the grade is the choice of one pixel, and the oscillator and spin-orbit numbers are the roots of n + 1 pixels without and with one singled out",
+  "statement": "Computed, exact (run 2161, one script, 70 assertions; raster = E8's root lattice, pixels adjacent when they differ by a root, CRY-1835). STRUCTURE. On a set of eight places (CRY-1834) the pixels p_0 = 0, p_i = h_i are nine, mutually adjacent, and no tenth is adjacent to all; s = their sum, s/3 a lattice vector, the centre s/9 at squared distance 8/9 and not a pixel. Every root is one of the 72 directed edges p_j - p_i or one of the 84 triples with a sign +-(p_i + p_j + p_k - s/3); the opposite of a triple is (sum of the other six) - 2s/3. x -> s_h(x) + h swaps the origin pixel with h and fixes the other seven: the nine are alike under S9 = W(A8) acting about the centre; the Weyl group proper keeps the origin (S8). The grade of CRY-1867 is the choice of one pixel o: +-3 edges at o, 0 edges not at o (movers), +-1 triples without o, -+2 triples with o. E8 has 960 such A8, 18 simplices each at a pixel: 17,280; one Weyl orbit. For any n + 1 of the nine pixels: directed edges plus signed triangles number (n+1)n + 2C(n+1,3) = 2C(n+2,3) = 2, 8, .., 240 (CRY-1883's oscillator numbers), and with edges kept only at one chosen pixel n(n^2+5)/3 (CRY-1868's series), for every choice. The 120 chronons are C(9,2) + C(9,3) = C(10,3), triples of ten points, S9-equivariantly; not so for roots (a swap of i, j reverses the edge and keeps the triple); no S10 in the Weyl group (by hand: no element of order 21). m mutually adjacent pixels containing a given pixel: 240, 6720, 60,480, 241,920, 483,840, 483,840, 207,360, 17,280 for m = 2..9 (on an edge 1, 56, 756, 4032, 10,080, 12,096, 6048, 576); of the eights 138,240 lie in one nine and 69,120 in none. PUBLISHED, not ours: E8 over A8 with index 3 and e8 = sl(9) + three-forms + dual three-forms (sources of run 2157: Riccioni and West; Godazgar, Godazgar and Perry; Vinberg and Elashvili by a later abstract). New here: the origin as the ninth corner on the raster, the rule in pixels, the two series as one count with and without a singled-out pixel, the counts of adjacent sets. NOT shown: that a closure is such a set; any energy; other orders of the reflections; nothing in Lean.",
+  "open": "240 = 2 C(10,3): the tenth point is found only for chronons; the centre and S10 give nothing; the affine direction of E9 as tenth index not tried. Lead, not excluded.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1834",
+   "CRY-1835",
+   "CRY-1867",
+   "CRY-1868",
+   "CRY-1883",
+   "CRY-1872"
+  ]
+ },
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "lean": [],
+  "rung": "The nucleus in units of E8",
+  "weight": "major",
+  "runs": [
+   2161
+  ],
+  "title": "The bracket of E8 as the connection of the raster: pixels close into a triangle exactly where the bracket is not zero, its sign is closed on every tetrahedron of pixels (Jacobi), the two re-pairings of a closed four add on the symmetric pair; the tick moves the origin pixel by one root",
+  "statement": "Computed, exact (run 2161; eight sign conventions: Frenkel-Kac in four orders, Chevalley's normalisation, three arbitrary rephasings). STRUCTURE. x~y by a and y~z by b: x~z iff <a,b> = -1; the 2240 closed threes are the 2240 triangles per pixel. With corners in a fixed order, f(x<y<z) = N(y-x, z-y), the product of the four face signs is +1 on all 60,480 tetrahedra at a pixel in all eight conventions: Jacobi's identity N_ab N_(a+b,c) = N_bc N_(a,b+c) for four roots round a tetrahedron. With [e_a, e_-a] normalised alike N(a,b) is the same from each corner and N_ab N_cd + N_bc N_ad = 0; in Chevalley's normalisation the sign does not depend on the triangle's orientation (a Z/2 cocycle), in Frenkel-Kac's it reverses. Octahedra (6000 sampled): product +1. A closed four (CRY-1873) is four pixels adjacent to both ends of one edge and two apart from each other, a regular tetrahedron of side 2 about the edge's midpoint; 630 about any edge. Its neutral legs n, -n~, n', -n~' (CRY-1886) go round a tetrahedron of adjacent pixels: [[e_n, e_-n~], e_n'] = [e_n, [e_-n~, e_n']] and, under sum_x e_x (x) e_-x / K(e_x, e_-x), e_n (x) e_n' -> A e_n~ (x) e_n~' + B e_n~' (x) e_n~ with A = B, 30 of 30 in all conventions: the two re-pairings add on the symmetric pair and cancel on the antisymmetric one; the product of the two mass-triangle signs alone depends on the convention. The tick: W fixes the origin pixel, carries the simplex S_a to S_b (six pixels shared), a place pixel by a mover (to an adjacent pixel), an added pixel by a vector of norm 4; of 17,280 simplices at a pixel none is fixed, orbits {2: 2, 3: 4, 5: 48, 6: 4, 10: 62, 15: 252, 30: 420}. Affine tick (CRY-1835): the origin hops by one root W^t theta a tick; consecutive images of the simplex share no pixel, any two of a day at most one; A^30 S = S + b. FAILED prediction: the boundary form of the sign is not free of the convention (it needs the normalisation). NOT shown: that the bracket is what neighbouring pixels do to each other in a tick (the hop is one root only for the origin and the five); amounts; other orders; nothing in Lean.",
+  "open": "Whether a coupling of pixels exists whose tick is the bracket along edges (the affine tick is not one for a whole simplex). The octahedra were sampled, not exhausted.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1886",
+   "CRY-1873",
+   "CRY-1835",
+   "CRY-1812",
+   "CRY-1809",
+   "CRY-1626",
+   "CRY-1834"
+  ]
+ },
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "lean": [],
+  "rung": "The nucleus in units of E8",
+  "weight": "minor",
+  "runs": [
+   2161
+  ],
+  "title": "A charge of a root is a difference between two pixels: from the centre of the tick's simplex the nine pixels carry Q = -2/3, +1/3 five times, -1/3 three times (sum zero); 'a nucleon is a pixel' gets no proton-neutron distinction from the lattice, since every split of the nine by a parity can be had",
+  "statement": "Computed, exact (run 2161; tick's-frame labels). STRUCTURE. Y(x) = <x, sum of the five places>/6 and T3(x) = <x, c>/2 (c the changer, CRY-1873, CRY-1885) are linear on the lattice, so a root's charge is the difference of two pixels and a pixel has a charge only against a reference. From the origin pixel the tick's simplex has (Y, T3, Q) = (0, 0, 0), (1, 0, 1) five times, (5/6, -1/2, 1/3) three times (Q = 4/3 on the other eight); from the centre s/9, Q = -2/3, +1/3 (five), -1/3 (three), and -1, 0, +1/3 on the other; the sums are zero. By the parity of <p, c> the nine split 6 + 3. Every one of the 256 parity patterns on the eight places is <., v> mod 2 for a lattice vector v (index 3 is odd); with v a root the odd pixels number 2, 3, 6 or 7. READING, not forced: a nucleus of A nucleons as A mutually adjacent pixels fits one simplex for A <= 9, and all sub-simplices of a size are alike, so nothing separates A = 5 or 8 from the others, and nothing names a pixel proton or neutron. NOT shown: any link between this picture and the one of CRY-1885, where a nucleon is a root; that the centre charges are quark charges (a match of numbers, kept as a lead).",
+  "open": "A reading that gives nothing so far; the centre charges are a lead.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1885",
+   "CRY-1873",
+   "CRY-1834",
+   "CRY-1835"
+  ]
+ }
+]

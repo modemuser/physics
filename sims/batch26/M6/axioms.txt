@@ -1,0 +1,5 @@
+'Physics.Attach.Batch26.ClassesInTheTicksFrame.c5Tick_eq_CS5' depends on axioms: [propext]
+'Physics.Attach.Batch26.ClassesInTheTicksFrame.five_daySum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.ClassesInTheTicksFrame.classes_are_whole_multiplets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

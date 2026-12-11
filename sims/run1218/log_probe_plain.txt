@@ -1,0 +1,9 @@
+k=0.0125  budget-1 +4.454e-06   (budget-1)/k^2 +2.8507e-02   purity 0.998388
+k=0.0250  budget-1 +1.780e-05   (budget-1)/k^2 +2.8477e-02   purity 0.993580
+k=0.0500  budget-1 +7.093e-05   (budget-1)/k^2 +2.8373e-02   purity 0.974739
+k=0.1000  budget-1 +2.817e-04   (budget-1)/k^2 +2.8166e-02   purity 0.905136
+k=0.2000  budget-1 +1.171e-03   (budget-1)/k^2 +2.9279e-02   purity 0.699288
+n=3  budget-1 +0.000e+00
+n=5  budget-1 +1.425e-05
+n=7  budget-1 +4.200e-05
+n=9  budget-1 +7.093e-05

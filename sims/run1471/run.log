@@ -1,0 +1,21 @@
+T1 {'Gam U Gam U = 1 (turn field, link phases)': 1.3414875847488983e-15, 'same, reversed order': 1.7764110486817194e-15, 'with potential V, against the walk with -V': 1.897149936107019e-15, 'with potential V, against the walk with +V (control)': 5.68087147789882, 'plain swap X U X U = 1 (control: the swap without the flip)': 4.553311047158187}
+T2 {'link phases +carried, potential +V': 7.24776483544568, 'link phases +carried, potential -V': 5.665605522754891, 'link phases -carried, potential +V': 6.139843541276323, 'link phases -carried, potential -V': 0.0, 'other order instead (control)': 5.399525274446876}
+T3 1 -> ['same order']
+T3 Pi -> ['other order (pair turned a quarter)']
+T3 Gam -> ['same order, undone']
+T3 Kj -> ['other order (pair turned a quarter)']
+T3 Pi Gam -> ['other order, undone (pair turned a quarter)']
+T3 Pi Kj -> ['same order']
+T3 Gam Kj -> ['other order, undone (pair turned a quarter)']
+T3 Pi Gam Kj -> ['same order, undone']
+T4 1 [1.0, 1.0, 1.0, 1.0]
+T4 Pi [1.0, 1.0, 1.0, 1.0]
+T4 Gam [-1.0, -1.0, -1.0, -1.0]
+T4 Kj [-1.0, -1.0, -1.0, -1.0]
+T4 Pi Gam [-1.0, -1.0, -1.0, -1.0]
+T4 Pi Kj [-1.0, -1.0, -1.0, -1.0]
+T4 Gam Kj [1.0, 1.0, 1.0, 1.0]
+T4 Pi Gam Kj [1.0, 1.0, 1.0, 1.0]
+T4 check: places formula against tau_y [1.0, 1.0, 1.0, 1.0]
+T4 formula error 6.106226635438361e-16 fd 5.367262777555837e-07
+T5 0.5196454998040185 4.440892098500626e-16

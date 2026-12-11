@@ -1,0 +1,43 @@
+== A. Outcome weights of P3's event
+|s|^2 - (|a|^2+|b|^2)/2 - Re(a conj b) = 0
+|d|^2 - (|a|^2+|b|^2)/2 + Re(a conj b) = 0
+parallelogram |s|^2+|d|^2-|a|^2-|b|^2 = 0
+|s|^2 = a1**2/2 + a1*b1 + a2**2/2 + a2*b2 + b1**2/2 + b2**2/2 ; total degree in the real coordinates: 2
+quaternion: |q_s|^2 = (|qa|^2+|qb|^2)/2 + Re(qa conj qb): residual 0 (QUA-099's cross term)
+            with the plain Re(qa qb) instead: residual nonzero: True
+the event keeps sum of plain squares Re(q^2) too: residual 0
+  and sum of sizes squared: residual 0
+single-wire quarter turn z -> i z: Re(z^2) -> -x**2 + y**2 ; |z|^2 -> x**2 + y**2
+real quadratic forms on one line kept by the quarter turn: [{p: r, q: 0}] -> only p(x^2+y^2), the size squared
+plain square x^2 - y^2 at z = i/2 + 0: -1/4 (below nothing: P4 excludes)
+plain squares of a unit chi (1/sqrt2, i/sqrt2) sum to 0 (not one)
+
+== B. Powers kept by the event (two lines, (1,0) -> (1,1)/sqrt2)
+sum |out|^p = 2^(1-p/2); equals sum |in|^p = 1 iff p in [2]
+
+== C. One chi, two lines: P3's event maps the two-line simplex to itself; g(x)+g(1-x)=1 is all
+g_c = x + c x(1-x)(1-2x): g(x)+g(1-x)-1 = 0 ; g(0) = 0
+g = x + c sin 2 pi x:     g(x)+g(1-x)-1 = 0
+after the event (phase phi between halves): g_c(x')+g_c(1-x')-1 = 0
+g_c in [0,1] on a grid of 201 points for c in {-1,-1/2,1/2,1}: True ; at c = -1.01 g'(0) = -0.0100000000000000
+two lines, polynomial g of degree <= 8: solution space has 4 free coefficients: [c1, c3, c5, c7]
+
+== D. The pair: two chi, four lines, one normalisation
+sizes [1/2, 1/4, 1/4, 0]: |a|^2 = 1, |b|^2 = 1, output line sizes [1/2, 1/4, 1/4, 0]; |s|^2 = 3/2 (in general not 1: the outputs share one normalisation)
+    sum g_c over the four lines - 1 = 3*c/16 ; sum (x + c sin 2 pi x) - 1 = 2*c
+sizes [1/3, 1/3, 1/6, 1/6]: |a|^2 = 1, |b|^2 = 1, output line sizes [1/3, 1/3, 1/6, 1/6]; |s|^2 = 4/3 (in general not 1: the outputs share one normalisation)
+    sum g_c over the four lines - 1 = c/3 ; sum (x + c sin 2 pi x) - 1 = 2*sqrt(3)*c
+sizes [1/10, 2/5, 3/10, 1/5]: |a|^2 = 1, |b|^2 = 1, output line sizes [1/10, 2/5, 3/10, 1/5]; |s|^2 = 1 (in general not 1: the outputs share one normalisation)
+    sum g_c over the four lines - 1 = 3*c/10 ; sum (x + c sin 2 pi x) - 1 = sqrt(2)*c*(sqrt(5 - sqrt(5)) + sqrt(sqrt(5) + 5))/2
+four lines, polynomial g of degree <= 8 (<= 16 in chi): [{c0: 1/4 - c1/4, c2: 0, c3: 0, c4: 0, c5: 0, c6: 0, c7: 0, c8: 0}] -> g = c1 x + (1 - c1)/4: every non-linear term killed, the constant fixed below
+four lines with the same g as on one chi (g(x)+g(1-x)=1), or with g(0)=0: [{c0: 0, c1: 1, c2: 0, c3: 0, c4: 0, c5: 0, c6: 0, c7: 0, c8: 0}] -> g = x
+three lines suffice too (non-linear terms): [{c0: 1/3 - c1/3, c2: 0, c3: 0, c4: 0, c5: 0, c6: 0, c7: 0, c8: 0}]
+by hand: (1,0,0,0),(1/2,1/2,0,0) and g(x)+g(1-x)=1 give g(0)=0; (x,y,1-x-y,0) vs (x+y,1-x-y,0,0) give g(x)+g(y)=g(x+y)
+
+== E. The reached field Z[zeta8, 1/2]: amplitudes as 4 rationals over 1, z, z^2, z^3 (z^4 = -1)
+reached pair states (H on any two of four lines, eighth turn on any line, depth 6): 38572
+Born sum = 1 and twisted sum = 1 on every state: failures 0; sigma(w) >= 0: failures 0; states with an irrational weight (twist differs from Born): 25468
+g_c (c = 1/2) summed over the four lines differs from 1 on 38257 of 38572 reached states
+additive g(a + b sqrt2) = a + k b, nonnegative on all reached weights: k in [ -1.4166666666666667 , 1.4166666666666667 ] (id: k = sqrt2 = 1.41421, sigma: k = -sqrt2)
+i.e. g = t x + (1-t) sigma(x), t = (1 + k/sqrt2)/2; t in [0,1] up to the reached set's extent
+largest gap on a reached weight: w = 33/64 + 5/16 sqrt2 = 0.957567; sigma(w) = 0.073683

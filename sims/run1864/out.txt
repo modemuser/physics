@@ -1,0 +1,210 @@
+W rings: 23 [2, 3, 3, 5, 5, 5, 5, 5, 5, 6, 6, 10, 10, 10, 10, 15, 15, 15, 15, 15, 15, 30, 30] | H0 rings: 23 [2, 3, 3, 5, 5, 5, 5, 5, 5, 6, 6, 10, 10, 10, 10, 15, 15, 15, 15, 15, 15, 30, 30]
+gain theta multiplicities {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+gain gamma' multiplicities {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+gain H0/alpha_2 multiplicities {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+gH(g8 a) == g_gamma'(a) on all 240: True
+
+=== 1. per ring, the E8 bit g = <W a, theta> ===
+ring  L    f     (A,B)           n(-2..2)  alpha  omega    w+    w-    net |f|/30    a/w  (2w)^2  ln a/w     a*w      u
+  22  2    0 (-15, 15)    [0, 1, 0, 1, 0]      0      1   1/2   1/2      0      0      0       4     inf       0      1
+  20  3    0    (0, 0)    [0, 1, 1, 1, 0]    1/3    2/3   1/3   1/3      0      0    1/2    16/9 -0.6931     2/9    1/3
+  21  3    0    (0, 0)    [0, 1, 1, 1, 0]    1/3    2/3   1/3   1/3      0      0    1/2    16/9 -0.6931     2/9    1/3
+   9  5   -6    (3, 3)    [0, 0, 4, 1, 0]    4/5    1/5   1/5     0    1/5    1/5      4    4/25  1.3863    4/25   -3/5
+  12  5    0    (0, 0)    [0, 1, 3, 1, 0]    3/5    2/5   1/5   1/5      0      0    3/2   16/25  0.4055    6/25   -1/5
+  15  5    0    (0, 0)    [0, 1, 3, 1, 0]    3/5    2/5   1/5   1/5      0      0    3/2   16/25  0.4055    6/25   -1/5
+  17  5    0    (0, 0)    [0, 1, 3, 1, 0]    3/5    2/5   1/5   1/5      0      0    3/2   16/25  0.4055    6/25   -1/5
+  19  5    0    (0, 0)    [0, 1, 3, 1, 0]    3/5    2/5   1/5   1/5      0      0    3/2   16/25  0.4055    6/25   -1/5
+   8  5    6  (-3, -3)    [0, 1, 4, 0, 0]    4/5    1/5     0   1/5   -1/5    1/5      4    4/25  1.3863    4/25   -3/5
+  14  6   -5  (-5, 10)    [0, 1, 3, 2, 0]    1/2    1/2   1/3   1/6    1/6    1/6      1       1  0.0000     1/4      0
+  13  6    5  (5, -10)    [0, 2, 3, 1, 0]    1/2    1/2   1/6   1/3   -1/6    1/6      1       1  0.0000     1/4      0
+   2 10   -3   (-6, 9)    [0, 2, 5, 3, 0]    1/2    1/2  3/10   1/5   1/10   1/10      1       1  0.0000     1/4      0
+  18 10   -3   (-6, 9)    [0, 2, 5, 3, 0]    1/2    1/2  3/10   1/5   1/10   1/10      1       1  0.0000     1/4      0
+   3 10    3   (6, -9)    [0, 3, 5, 2, 0]    1/2    1/2   1/5  3/10  -1/10   1/10      1       1  0.0000     1/4      0
+  16 10    3   (-9, 6)    [0, 3, 5, 2, 0]    1/2    1/2   1/5  3/10  -1/10   1/10      1       1  0.0000     1/4      0
+   4 15   -4    (2, 2)    [0, 2, 9, 4, 0]    3/5    2/5  4/15  2/15   2/15   2/15    3/2   16/25  0.4055    6/25   -1/5
+   0 15   -2    (1, 1)    [0, 3, 8, 4, 0]   8/15   7/15  4/15   1/5   1/15   1/15    8/7 196/225  0.1335  56/225  -1/15
+  11 15   -2    (1, 1)    [0, 3, 8, 4, 0]   8/15   7/15  4/15   1/5   1/15   1/15    8/7 196/225  0.1335  56/225  -1/15
+   1 15    2  (-1, -1)    [0, 4, 8, 3, 0]   8/15   7/15   1/5  4/15  -1/15   1/15    8/7 196/225  0.1335  56/225  -1/15
+  10 15    2  (-1, -1)    [0, 4, 8, 3, 0]   8/15   7/15   1/5  4/15  -1/15   1/15    8/7 196/225  0.1335  56/225  -1/15
+   5 15    4  (-2, -2)    [0, 4, 9, 2, 0]    3/5    2/5  2/15  4/15  -2/15   2/15    3/2   16/25  0.4055    6/25   -1/5
+   6 30   -1   (-7, 8)   [0, 8, 14, 7, 1]   7/15   8/15  4/15  4/15   1/30   1/30    7/8 256/225 -0.1335  56/225   1/15
+   7 30    1   (-8, 7)   [1, 7, 14, 8, 0]   7/15   8/15  4/15  4/15  -1/30   1/30    7/8 256/225 -0.1335  56/225   1/15
+kinds (A reading | B reading) per ring:
+  ring 22 L= 2 f=  0: A {'W': 2} | B {'Higgs_10_6': 2}
+  ring 20 L= 3 f=  0: A {'gluon': 3} | B {'matter': 2, 'other_triplet_or_10_6': 1}
+  ring 21 L= 3 f=  0: A {'gluon': 3} | B {'matter': 2, 'other_triplet_or_10_6': 1}
+  ring  9 L= 5 f= -6: A {'ebar': 5} | B {'leptoquark_3_2': 1, 'matter': 2, 'other_triplet_or_10_6': 2}
+  ring 12 L= 5 f=  0: A {'nu^c/singlet': 5} | B {'other_triplet_or_10_6': 1, 'matter': 4}
+  ring 15 L= 5 f=  0: A {'nu^c/singlet': 5} | B {'other_triplet_or_10_6': 1, 'matter': 4}
+  ring 17 L= 5 f=  0: A {'nu^c/singlet': 5} | B {'matter': 2, 'Higgs_10_6': 1, 'other_triplet_or_10_6': 2}
+  ring 19 L= 5 f=  0: A {'nu^c/singlet': 5} | B {'matter': 2, 'Higgs_10_6': 1, 'other_triplet_or_10_6': 2}
+  ring  8 L= 5 f=  6: A {'e^c': 5} | B {'leptoquark_3_2': 1, 'matter': 2, 'other_triplet_or_10_6': 2}
+  ring 14 L= 6 f= -5: A {'X': 6} | B {'other_triplet_or_10_6': 2, 'matter': 4}
+  ring 13 L= 6 f=  5: A {'X': 6} | B {'other_triplet_or_10_6': 2, 'matter': 4}
+  ring  2 L=10 f= -3: A {'L': 10} | B {'W_boson': 1, 'matter': 4, 'other_triplet_or_10_6': 3, 'Higgs_10_6': 1, 'leptoquark_3_2': 1}
+  ring 18 L=10 f= -3: A {'L': 10} | B {'matter': 8, 'Higgs_10_6': 1, 'room_carrier': 1}
+  ring  3 L=10 f=  3: A {'Lbar': 10} | B {'W_boson': 1, 'matter': 4, 'other_triplet_or_10_6': 3, 'Higgs_10_6': 1, 'leptoquark_3_2': 1}
+  ring 16 L=10 f=  3: A {'Lbar': 10} | B {'matter': 8, 'room_carrier': 1, 'Higgs_10_6': 1}
+  ring  4 L=15 f= -4: A {'u^c': 15} | B {'gluon': 1, 'matter': 8, 'other_triplet_or_10_6': 4, 'Higgs_10_6': 1, 'leptoquark_3_2': 1}
+  ring  0 L=15 f= -2: A {'dbar': 15} | B {'gluon': 2, 'matter': 8, 'other_triplet_or_10_6': 2, 'Higgs_10_6': 2, 'leptoquark_3_2': 1}
+  ring 11 L=15 f= -2: A {'dbar': 15} | B {'other_triplet_or_10_6': 6, 'matter': 6, 'Higgs_10_6': 1, 'room_carrier': 2}
+  ring  1 L=15 f=  2: A {'d^c': 15} | B {'gluon': 2, 'matter': 8, 'other_triplet_or_10_6': 2, 'Higgs_10_6': 2, 'leptoquark_3_2': 1}
+  ring 10 L=15 f=  2: A {'d^c': 15} | B {'other_triplet_or_10_6': 6, 'matter': 6, 'room_carrier': 2, 'Higgs_10_6': 1}
+  ring  5 L=15 f=  4: A {'ubar(u)': 15} | B {'gluon': 1, 'matter': 8, 'other_triplet_or_10_6': 4, 'Higgs_10_6': 1, 'leptoquark_3_2': 1}
+  ring  6 L=30 f= -1: A {'Qbar': 30} | B {'leptoquark_3_2': 2, 'matter': 16, 'other_triplet_or_10_6': 5, 'Higgs_10_6': 4, 'room_carrier': 3}
+  ring  7 L=30 f=  1: A {'Q': 30} | B {'leptoquark_3_2': 2, 'matter': 16, 'room_carrier': 3, 'other_triplet_or_10_6': 5, 'Higgs_10_6': 4}
+
+overall over 240 roots, E8 bit: empty 126 carrying 114  sum|g| = 116  sum g^2 = 120  sum g = 0
+roots orthogonal to theta (E7): 126 ; roots of E8 with node-8 coefficient 0: 126
+
+weightings: bit side vs empty side (even iff equal)
+   plain, Cartan     none: bit  114  empty  126  diff 12
+   plain, Cartan    8 bit: bit  122  empty  126  diff 4
+   plain, Cartan  8 empty: bit  114  empty  134  diff 20
+   plain, Cartan      4+4: bit  118  empty  130  diff 12
+     |g|, Cartan     none: bit  116  empty  126  diff 10
+     |g|, Cartan    8 bit: bit  124  empty  126  diff 2
+     |g|, Cartan  8 empty: bit  116  empty  134  diff 18
+     |g|, Cartan      4+4: bit  120  empty  130  diff 10
+     g^2, Cartan     none: bit  120  empty  126  diff 6
+     g^2, Cartan    8 bit: bit  128  empty  126  diff -2
+     g^2, Cartan  8 empty: bit  120  empty  134  diff 14
+     g^2, Cartan      4+4: bit  124  empty  130  diff 6
+mean g^2 per root: 1/2   mean |g|: 29/60   mean of ring shares (unweighted over 23 rings): omega = 166/345  by ring length: 19/40
+identity sum_a <a,v>^2 = 60<v,v> for v = theta: 120 = 120 ; for v = b_A: 1800 = 1800 ; marks of affine E8 squared: 120
+
+=== 2. relations ===
+net signed bit per tick (sum g / L) = -f/30 on every ring: True
+rings where plain omega_+ - omega_- != net (a +-2 root is there): [6, 7]  their L: [30, 30]
+A - B vs f: [(22, -30, 0), (14, -15, -5), (13, 15, 5), (2, -15, -3), (18, -15, -3), (3, 15, 3), (16, -15, 3), (6, -15, -1)] ... rings with A != B: 9
+speed |f| as a function of (alpha, omega): classes with more than one |f|: {'(Fraction(3, 5), Fraction(2, 5))': [0, 4], '(Fraction(1, 2), Fraction(1, 2))': [3, 5]}
+omega as a function of |f|: |f| with several omega: {0: ['1', '2/3', '2/5']}
+speed as a function of (omega_+, omega_-): classes with several |f|: {}
+exact coincidences with known numbers (leads: matches of numbers, no mechanism unless stated):
+  ring 22 (L=2, f=0): |wp| = 1/2
+  ring 22 (L=2, f=0): |wm| = 1/2
+  ring 20 (L=3, f=0): |alpha| = 1/3
+  ring 20 (L=3, f=0): |omega| = 2/3
+  ring 20 (L=3, f=0): |wp| = 1/3
+  ring 20 (L=3, f=0): |wm| = 1/3
+  ring 20 (L=3, f=0): |aw| = 2/9
+  ring 20 (L=3, f=0): |u| = 1/3
+  ring 20 (L=3, f=0): |a_over_w| = 1/2
+  ring 21 (L=3, f=0): |alpha| = 1/3
+  ring 21 (L=3, f=0): |omega| = 2/3
+  ring 21 (L=3, f=0): |wp| = 1/3
+  ring 21 (L=3, f=0): |wm| = 1/3
+  ring 21 (L=3, f=0): |aw| = 2/9
+  ring 21 (L=3, f=0): |u| = 1/3
+  ring 21 (L=3, f=0): |a_over_w| = 1/2
+  ring 14 (L=6, f=-5): |alpha| = 1/2
+  ring 14 (L=6, f=-5): |omega| = 1/2
+  ring 14 (L=6, f=-5): |wp| = 1/3
+  ring 13 (L=6, f=5): |alpha| = 1/2
+  ring 13 (L=6, f=5): |omega| = 1/2
+  ring 13 (L=6, f=5): |wm| = 1/3
+  ring 2 (L=10, f=-3): |alpha| = 1/2
+  ring 2 (L=10, f=-3): |omega| = 1/2
+  ring 18 (L=10, f=-3): |alpha| = 1/2
+  ring 18 (L=10, f=-3): |omega| = 1/2
+  ring 3 (L=10, f=3): |alpha| = 1/2
+  ring 3 (L=10, f=3): |omega| = 1/2
+  ring 16 (L=10, f=3): |alpha| = 1/2
+  ring 16 (L=10, f=3): |omega| = 1/2
+rings with omega = 1/3: []  omega = 2/3: [20, 21]  omega = 1/2: [14, 13, 2, 18, 3, 16]  alpha*omega = 2/9: [20, 21]
+omega > 1/2 (excess): [(22, '1'), (20, '2/3'), (21, '2/3'), (6, '8/15'), (7, '8/15')]
+omega < 1/2 (deficit): [(9, '1/5'), (12, '2/5'), (15, '2/5'), (17, '2/5'), (19, '2/5'), (8, '1/5'), (4, '2/5'), (0, '7/15'), (11, '7/15'), (1, '7/15'), (10, '7/15'), (5, '2/5')]
+omega = 0 (all empty): []
+
+=== 3. other bits ===
+E12's four ticks: gain is the same g for every j (CRY-1057), so each link's share is the table above; each tick carries its bit to its own link: per day a link receives |sum| = |f|, the other three links get 0 from that tick.
+
+-- gamma' (E16 closing root, turn W): overall empty 126, carrying 114, sum|g| 116, sum g^2 120
+   L= 2 alpha=0     omega=1     net/tick=0      n={-2: 1, 2: 1}
+   L= 3 alpha=1     omega=0     net/tick=0      n={0: 3}
+   L= 3 alpha=1     omega=0     net/tick=0      n={0: 3}
+   L= 5 alpha=1     omega=0     net/tick=0      n={0: 5}
+   L= 5 alpha=1     omega=0     net/tick=0      n={0: 5}
+   L= 5 alpha=1     omega=0     net/tick=0      n={0: 5}
+   L= 5 alpha=1     omega=0     net/tick=0      n={0: 5}
+   L= 5 alpha=1     omega=0     net/tick=0      n={0: 5}
+   L= 5 alpha=1     omega=0     net/tick=0      n={0: 5}
+   L= 6 alpha=0     omega=1     net/tick=0      n={-1: 3, 1: 3}
+   L= 6 alpha=0     omega=1     net/tick=0      n={-1: 3, 1: 3}
+   L=10 alpha=0     omega=1     net/tick=0      n={-1: 5, 1: 5}
+   L=10 alpha=0     omega=1     net/tick=0      n={-1: 5, 1: 5}
+   L=10 alpha=0     omega=1     net/tick=0      n={-1: 5, 1: 5}
+   L=10 alpha=0     omega=1     net/tick=0      n={-1: 5, 1: 5}
+   L=15 alpha=1     omega=0     net/tick=0      n={0: 15}
+   L=15 alpha=1     omega=0     net/tick=0      n={0: 15}
+   L=15 alpha=1     omega=0     net/tick=0      n={0: 15}
+   L=15 alpha=1     omega=0     net/tick=0      n={0: 15}
+   L=15 alpha=1     omega=0     net/tick=0      n={0: 15}
+   L=15 alpha=1     omega=0     net/tick=0      n={0: 15}
+   L=30 alpha=0     omega=1     net/tick=0      n={-1: 15, 1: 15}
+   L=30 alpha=0     omega=1     net/tick=0      n={-1: 15, 1: 15}
+   rings with omega 1/3: 0  omega 2/3: 0  omega 1/2: 0
+   <W a,gamma'> == -2 T3 (RA labels) on 240 of 240 roots
+
+-- H0 with alpha_2 (hub-less turn): overall empty 126, carrying 114, sum|g| 116, sum g^2 120
+   L= 2 alpha=0     omega=1     net/tick=0      n={-2: 1, 2: 1}
+   L= 3 alpha=1     omega=0     net/tick=0      n={0: 3}
+   L= 3 alpha=1     omega=0     net/tick=0      n={0: 3}
+   L= 5 alpha=1     omega=0     net/tick=0      n={0: 5}
+   L= 5 alpha=1     omega=0     net/tick=0      n={0: 5}
+   L= 5 alpha=1     omega=0     net/tick=0      n={0: 5}
+   L= 5 alpha=1     omega=0     net/tick=0      n={0: 5}
+   L= 5 alpha=1     omega=0     net/tick=0      n={0: 5}
+   L= 5 alpha=1     omega=0     net/tick=0      n={0: 5}
+   L= 6 alpha=0     omega=1     net/tick=0      n={-1: 3, 1: 3}
+   L= 6 alpha=0     omega=1     net/tick=0      n={-1: 3, 1: 3}
+   L=10 alpha=0     omega=1     net/tick=0      n={-1: 5, 1: 5}
+   L=10 alpha=0     omega=1     net/tick=0      n={-1: 5, 1: 5}
+   L=10 alpha=0     omega=1     net/tick=0      n={-1: 5, 1: 5}
+   L=10 alpha=0     omega=1     net/tick=0      n={-1: 5, 1: 5}
+   L=15 alpha=1     omega=0     net/tick=0      n={0: 15}
+   L=15 alpha=1     omega=0     net/tick=0      n={0: 15}
+   L=15 alpha=1     omega=0     net/tick=0      n={0: 15}
+   L=15 alpha=1     omega=0     net/tick=0      n={0: 15}
+   L=15 alpha=1     omega=0     net/tick=0      n={0: 15}
+   L=15 alpha=1     omega=0     net/tick=0      n={0: 15}
+   L=30 alpha=0     omega=1     net/tick=0      n={-1: 15, 1: 15}
+   L=30 alpha=0     omega=1     net/tick=0      n={-1: 15, 1: 15}
+   rings with omega 1/3: 0  omega 2/3: 0  omega 1/2: 0
+
+multiset of (L, omega) the same for theta/W and gamma'/W: False ; theta/W and H0/alpha_2: False ; gamma'/W and H0/alpha_2: True
+
+=== 4. excess u = 2 omega - 1 on matter ===
+Reading A: 20 sixteens (k, j): sum of ring excess: ['-6/5'] ; sum of own-tick excess (+1 carrying, -1 empty): [-4, 0, 6] ; sum |g|: [6, 8, 12] ; sum g: [-10, -2, 4]
+Reading A: all matter ( 120 roots ) ring-excess -10  own-tick excess -10  sum g 0
+Reading B copy -4: n=16 ring-excess -4/3 own-tick excess 6 sum g -12 sum|g| 12
+Reading B copy -3: n=16 ring-excess -4/15 own-tick excess -4 sum g 4 sum|g| 6
+Reading B copy -2: n=16 ring-excess -4/15 own-tick excess -4 sum g 4 sum|g| 6
+Reading B copy -1: n=16 ring-excess -4/3 own-tick excess -4 sum g 4 sum|g| 6
+Reading B copy  1: n=16 ring-excess -4/3 own-tick excess -4 sum g -4 sum|g| 6
+Reading B copy  2: n=16 ring-excess -4/15 own-tick excess -4 sum g -4 sum|g| 6
+Reading B copy  3: n=16 ring-excess -4/15 own-tick excess -4 sum g -4 sum|g| 6
+Reading B copy  4: n=16 ring-excess -4/3 own-tick excess 6 sum g 12 sum|g| 12
+Reading B: all matter ( 128 ) ring-excess -32/5  own-tick excess -12
+whole E8: ring-excess -12  own-tick excess -12
+Reading A, by kind: roots, mean own-tick bit share, mean ring omega, mean Y^2
+               L: n=20 bit share 1/2  ring omega 1/2  mean Y^2 1/4
+            Lbar: n=20 bit share 1/2  ring omega 1/2  mean Y^2 1/4
+               Q: n=30 bit share 8/15  ring omega 8/15  mean Y^2 1/36
+            Qbar: n=30 bit share 8/15  ring omega 8/15  mean Y^2 1/36
+               W: n= 2 bit share 1  ring omega 1  mean Y^2 0
+               X: n=12 bit share 1/2  ring omega 1/2  mean Y^2 25/36
+             d^c: n=30 bit share 7/15  ring omega 7/15  mean Y^2 1/9
+            dbar: n=30 bit share 7/15  ring omega 7/15  mean Y^2 1/9
+             e^c: n= 5 bit share 1/5  ring omega 1/5  mean Y^2 1
+            ebar: n= 5 bit share 1/5  ring omega 1/5  mean Y^2 1
+           gluon: n= 6 bit share 2/3  ring omega 2/3  mean Y^2 0
+    nu^c/singlet: n=20 bit share 2/5  ring omega 2/5  mean Y^2 0
+             u^c: n=15 bit share 2/5  ring omega 2/5  mean Y^2 4/9
+         ubar(u): n=15 bit share 2/5  ring omega 2/5  mean Y^2 4/9
+correlation of ring excess u with f^2 over 23 rings: -0.5409 ; with |f|: -0.5161 ; with L: -0.0558
+
+=== 5. temperature 1/T = ln(alpha/omega) ===
+rings at omega=1/3 (e^{-1/T}=1/2): []
+1/T > 0 (omega<alpha): 12  1/T < 0 (omega>alpha): 4  1/T = 0: 6  undefined (alpha or omega = 0): 1
+whole E8: alpha/omega = 21/19  ln = 0.10008  omega = 19/40  1/T = ln(21/19); omega at 1/3 would be 80 of 240

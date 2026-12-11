@@ -1,0 +1,3 @@
+B. ball r <= 3 at rest: whole heat 2.52823; front half 1.23993, back half 1.28830
+   moved at 0.100 of a cell a tick: front 1.53408, back 1.13273 (front over back 1.3543); whole heat over rest 1.0609; field 7 ahead 0.13688, 7 behind 0.33754; least heat in any cell at the end 0.0e+00
+   moved at 0.050 of a cell a tick: front 1.38846, back 1.16613 (front over back 1.1907); whole heat over rest 1.0133; field 7 ahead 0.15345, 7 behind 0.29032; least heat in any cell at the end 0.0e+00

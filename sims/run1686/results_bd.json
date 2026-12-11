@@ -1,0 +1,42 @@
+{
+ "U=0.3 const (fixed lifetime/day, any share-independent hazard)": {
+  "sim_relative": 1.317958586206157,
+  "predicted": 1.3224999999999998,
+  "needed_4w2": 1.3224999999999998
+ },
+ "U=0.3 TT-driven": {
+  "sim_relative": 1.8564311137800629,
+  "predicted": 1.830449826989619,
+  "needed_4w2": 1.3224999999999998
+ },
+ "U=0.3 TB-driven": {
+  "sim_relative": 1.349414873010167,
+  "predicted": 1.352941176470588,
+  "needed_4w2": 1.3224999999999998
+ },
+ "U=0.3 tick-arrival-driven": {
+  "sim_relative": 1.5492190873715406,
+  "predicted": 1.5558823529411763,
+  "needed_4w2": 1.3224999999999998
+ },
+ "U=1.0 const (fixed lifetime/day, any share-independent hazard)": {
+  "sim_relative": 2.250612507775254,
+  "predicted": 2.25,
+  "needed_4w2": 2.25
+ },
+ "U=1.0 TT-driven": {
+  "sim_relative": 9.02070047839726,
+  "predicted": 9.0,
+  "needed_4w2": 2.25
+ },
+ "U=1.0 TB-driven": {
+  "sim_relative": 2.9886623693749774,
+  "predicted": 3.0,
+  "needed_4w2": 2.25
+ },
+ "U=1.0 tick-arrival-driven": {
+  "sim_relative": 4.516420653041014,
+  "predicted": 4.5,
+  "needed_4w2": 2.25
+ }
+}

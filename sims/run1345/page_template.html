@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tower in use</title>
+<style>
+:root{
+  --bg:#f6f5f0; --panel:#ffffff; --ink:#1d1d1b; --soft:#5f5f59; --line:#d9d7cf;
+  --dot:#a9a8a0; --six:#b77900; --pick:#c8324a; --lit:#1f6f5c; --litbg:#e3f1ec; --tag:#7a5a00; --tagbg:#f6ecd0;
+  --bar:#3b6ea5; --barneg:#b0562f;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141513; --panel:#1d1f1c; --ink:#e9e7df; --soft:#a3a299; --line:#34362f;
+    --dot:#5b5d56; --six:#e3ae3f; --pick:#ff6b81; --lit:#7fd1b9; --litbg:#1c2f2a; --tag:#e9c96a; --tagbg:#33290f;
+    --bar:#7fb0e6; --barneg:#e69a72;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141513; --panel:#1d1f1c; --ink:#e9e7df; --soft:#a3a299; --line:#34362f;
+  --dot:#5b5d56; --six:#e3ae3f; --pick:#ff6b81; --lit:#7fd1b9; --litbg:#1c2f2a; --tag:#e9c96a; --tagbg:#33290f;
+  --bar:#7fb0e6; --barneg:#e69a72;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;padding:16px}
+main{max-width:1080px;margin:0 auto}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-0.01em}
+h2{font-size:16px;margin:0 0 10px}
+p{margin:0 0 10px}
+.soft{color:var(--soft)}
+.small{font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;font-size:11px;line-height:1.5;padding:0 6px;border-radius:9px;background:var(--tagbg);color:var(--tag);vertical-align:1px}
+.tag.ok{background:var(--litbg);color:var(--lit)}
+button,select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 9px}
+button{cursor:pointer}
+select{max-width:100%}
+button:hover{border-color:var(--soft)}
+button.on{border-color:var(--pick);box-shadow:inset 0 0 0 1px var(--pick)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+/* tower */
+.storey{display:grid;grid-template-columns:36px 84px minmax(0,1fr) 34px;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:7px;margin-bottom:4px}
+.storey.lit{background:var(--litbg);border-color:var(--lit)}
+.storey .e{font-weight:600}
+.storey .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.storey .c{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.storey .r{font-size:12.5px;color:var(--soft);min-width:0}
+/* roof */
+svg{display:block;width:100%;height:auto}
+.ring{fill:none;stroke:var(--line);stroke-width:0.004}
+.d{fill:var(--dot);cursor:pointer}
+.d.up{fill:var(--six)}
+.d.down{fill:none;stroke:var(--six);stroke-width:0.008}
+.trail{fill:none;stroke:var(--pick);stroke-width:0.006;opacity:.45}
+.pick{fill:var(--pick)}
+.halo{fill:none;stroke:var(--pick);stroke-width:0.01}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--soft);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+/* info */
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+td{padding:3px 6px 3px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+td:first-child{color:var(--soft);white-space:nowrap;width:1%}
+.num{font-variant-numeric:tabular-nums}
+.bars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:6px 0 2px}
+.barbox{position:relative;height:64px;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.barbox .mid{position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--line)}
+.barbox .fill{position:absolute;left:18%;right:18%;background:var(--bar)}
+.barbox .fill.neg{background:var(--barneg)}
+.barlab{font-size:11.5px;text-align:center;font-variant-numeric:tabular-nums}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:11.5px;color:var(--soft);text-align:center}
+.four span{border-top:2px solid var(--line);padding-top:2px}
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+@media (max-width:600px){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.frame{border:1px solid var(--line);border-radius:7px;padding:4px;min-width:0}
+.frame.now{border-color:var(--pick)}
+.frame .cap{font-size:11px;line-height:1.3;color:var(--soft);text-align:center;overflow-wrap:anywhere}
+.frame .cap b{color:var(--ink);font-weight:600}
+.six{display:flex;flex-wrap:wrap;gap:5px}
+.six button{font-size:12.5px;padding:3px 7px}
+.signs{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--soft)}
+ul{margin:0 0 6px 18px;padding:0}
+li{margin:0 0 4px}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <div>
+    <h1>The tower in use</h1>
+    <p class="soft">Put something in at a storey and look at what it is on the roof. Then try a day.</p>
+  </div>
+  <button id="theme" class="small" type="button">light / dark</button>
+</div>
+
+<div class="panel small">
+  <b>How to read this page.</b> The counts, the storeys, the wires and the mirrors are E8's own and are checked against the Lean files
+  (<span id="nass"></span> asserts in <code>tower/checks.py</code>). Everything marked <span class="tag">put in</span> is a reading: which nodes are colour or weak,
+  which combination is the electric charge, the names, the choice of frame. E8 itself and the order of its nodes are put in too.
+  <b>The machine's step is not known.</b> The days below are candidates to look at: a guide, not a result. Nothing here comes from bits and ticks.
+</div>
+
+<div class="grid">
+  <div>
+    <div class="panel">
+      <h2>The tower: eight storeys</h2>
+      <div id="tower"></div>
+      <p class="small soft" style="margin-top:8px">A storey is lit when the dot is made of its nodes only. The number at the right is the dot's ceiling for the step into that storey (its coefficient on the new node).</p>
+    </div>
+    <div class="panel">
+      <h2>Put in</h2>
+      <p class="small soft">(a) One χ in at E1, read as E1's own root.</p>
+      <div class="row" id="pa"></div>
+      <p class="small soft">(b) One χ in at E1, read as something smaller than a root. <span class="tag">a reading</span></p>
+      <div class="row" id="pb"></div>
+      <p class="small soft">(c) Five in: the five wires of storey 5, their even choices of sign: the sixteen. Names <span class="tag">put in</span></p>
+      <div class="six" id="pc"></div>
+      <p class="small soft" style="margin-top:10px">Or any one of the 240: click a dot on the roof, or give its number.</p>
+      <div class="row"><input id="num" type="number" min="0" max="239" value="0" style="width:84px" aria-label="number of the root, 0 to 239"><button id="go" type="button">show</button></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel">
+      <h2>The roof: the 240 as dots</h2>
+      <svg id="roof" viewBox="-1.12 -1.12 2.24 2.24" role="img" aria-label="The 240 roots of E8 in the flat picture: eight rings of thirty"></svg>
+      <div class="legend">
+        <span><i style="background:var(--pick)"></i>the dot</span>
+        <span><i style="background:var(--six)"></i>the sixteen</span>
+        <span><i style="border:2px solid var(--six)"></i>its mirror sixteen</span>
+        <span><i style="background:var(--dot)"></i>other roots</span>
+      </div>
+      <p class="small soft" style="margin-top:6px">The flat picture is the plane in which E8's own turn is a rotation by a thirtieth: eight rings of 30. The plane was found numerically from the turn's matrix and is used for drawing only.</p>
+    </div>
+    <div class="panel">
+      <h2 id="what">The dot</h2>
+      <table id="info"></table>
+      <div class="small soft" style="margin-top:10px">Its eight wire values on the roof (frame <span class="tag">put in</span>)</div>
+      <div class="bars" id="bars"></div>
+      <div class="bars" id="barlabs" style="margin-top:0"></div>
+      <div class="four"><span>first four of wires</span><span>second four of wires</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>A day <span class="tag">candidates: a guide, not a result</span></h2>
+  <div class="row">
+    <select id="step" aria-label="candidate step"></select>
+    <button id="play" type="button">play</button>
+    <button id="one" type="button">one day</button>
+    <button id="reset" type="button">back to day 0</button>
+  </div>
+  <p id="count" class="num"></p>
+  <p id="stepnote" class="small soft"></p>
+  <div class="strip" id="strip"></div>
+  <p class="small soft" style="margin-top:8px">The strip keeps the last eight frames side by side: the stack of frames is the straight, the turn within a frame is the coil.</p>
+</div>
+
+<div class="panel small">
+  <h2>What this cannot do yet</h2>
+  <ul>
+    <li>It has no rule for a day. Each candidate is a piece of E8 that the Lean files already hold; none is derived.</li>
+    <li>It has no space and no time of its own. The eight wires are a frame at the roof; that a frame is a place is the map's reading.</li>
+    <li>The names (electron, neutrino, quarks) are a table put in on the sixteen. They carry structure only: which of five signs are plus.</li>
+    <li>Where a day moves the dot off the 240, the dot is still a point of the lattice the roots span, but no longer a root.</li>
+  </ul>
+  <p class="soft">Run 1345. Package <code>tower/</code>, run <code>sims/run1345/run.py</code>. Local page: nothing is loaded from anywhere.</p>
+</div>
+</main>
+
+<script id="data" type="application/json">/*DATA*/null</script>
+<script>
+(function(){
+"use strict";
+var D = JSON.parse(document.getElementById("data").textContent);
+var NS = "http://www.w3.org/2000/svg";
+function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; }
+function sv(tag, attrs){ var e = document.createElementNS(NS, tag); for(var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a||1; }
+function frac(n,d){ if(n===0) return "0"; var g=gcd(n,d); n/=g; d/=g; if(d<0){n=-n;d=-d;} return d===1 ? String(n) : n+"/"+d; }
+
+// state: doubled node coordinates (whole numbers), so that halves can be put in
+var idx = {};
+D.roots.forEach(function(r,i){ idx[r.map(function(x){return 2*x;}).join(",")] = i; });
+function dbl(r){ return r.map(function(x){return 2*x;}); }
+function rootIndex(v){ var i = idx[v.join(",")]; return i === undefined ? -1 : i; }
+function proj(v){ var x=0,y=0; for(var i=0;i<8;i++){ x += v[i]/2*D.g[i][0]; y += v[i]/2*D.g[i][1]; } return [x,-y]; }
+function wires4(v){ var w=[]; for(var k=0;k<8;k++){ var s=0; for(var i=0;i<8;i++) s += v[i]*D.B[i][k]; w.push(s); } return w; } // four times the wire value
+function square4(v){ var s=0; for(var i=0;i<8;i++) for(var j=0;j<8;j++) s += v[i]*D.cartan[i][j]*v[j]; return s; } // four times the square
+function top(v){ var t=0; for(var j=0;j<8;j++) if(v[j]!==0) t=j+1; return t; }
+function applyStep(S, v){ var o=[]; for(var i=0;i<8;i++){ var s=2*S.t[i]; for(var k=0;k<8;k++) s += S.M[i][k]*v[k]; o.push(s);} return o; }
+function same(a,b){ for(var i=0;i<8;i++) if(a[i]!==b[i]) return false; return true; }
+function shortLabel(v){
+  var i = rootIndex(v);
+  if(i < 0) return "off the 240";
+  if(D.up[i]) return D.up[i].name;
+  if(D.down[i]) return "minus " + D.down[i];
+  return "slab " + top(v);
+}
+function longLabel(v){
+  var i = rootIndex(v);
+  if(i < 0){
+    var whole = v.every(function(x){return x%2===0;});
+    return "Not one of the 240 (square " + frac(square4(v),4) + "); " + (whole ? "a point of the lattice the roots span" : "not in the lattice the roots span; twice it is");
+  }
+  if(D.up[i]) return "Root " + i + ": one of the sixteen, " + D.long[D.up[i].name] + " (" + D.up[i].name + ")";
+  if(D.down[i]) return "Root " + i + ": the mirror sixteen, minus the " + D.long[D.down[i]];
+  return "Root " + i + ": a root of slab " + top(v);
+}
+
+var READ = [
+ null,
+ ["E1", "node 1: two roots, a line.", "colour's first node"],
+ ["E2", "node 2 stands apart from node 1.", "weak"],
+ ["E3", "node 3 joins node 1: the triangle, six roots.", "colour"],
+ ["E4", "node 4, the hub: the only node with three neighbours; five slots.", "hypercharge is the hub's ceiling"],
+ ["E5", "a frame of five wires fits: signed pairs of five.", "three wires colour, two weak"],
+ ["E6", "slab 6 is the sixteen and its mirror.", "one generation, names"],
+ ["E7", "six roots of the second four appear.", null],
+ ["E8", "the roof: a frame of eight wires fits; the closing node hangs here.", "the frame is a place"]
+];
+
+var start = dbl(D.roots[D.electron]), cur = start.slice(), day = 0, hist = [], timer = null, stepId = 0, period = null;
+
+// ---- tower
+var towerBox = document.getElementById("tower"), rows = [];
+for(var n=8;n>=1;n--){
+  var r = el("div","storey");
+  r.appendChild(el("div","e",READ[n][0]));
+  r.appendChild(el("div","n num",D.storeys[n] + " (+" + D.slabs[n] + ")"));
+  var rd = el("div","r"); rd.appendChild(document.createTextNode(READ[n][1] + " "));
+  if(READ[n][2]){ rd.appendChild(el("span","tag","put in: " + READ[n][2])); }
+  r.appendChild(rd);
+  r.appendChild(el("div","c",""));
+  towerBox.appendChild(r); rows[n] = r;
+}
+
+// ---- roof
+var roof = document.getElementById("roof");
+var world = sv("g",{}); roof.appendChild(world);
+var radii = {};
+D.roots.forEach(function(r,i){ var p = proj(dbl(r)); radii[D.ring[i]] = Math.hypot(p[0],p[1]); });
+Object.keys(radii).forEach(function(k){ world.appendChild(sv("circle",{cx:0,cy:0,r:radii[k],"class":"ring"})); });
+var trail = sv("polyline",{"class":"trail",points:""}); world.appendChild(trail);
+D.roots.forEach(function(r,i){
+  var p = proj(dbl(r));
+  var c = sv("circle",{cx:p[0].toFixed(5),cy:p[1].toFixed(5),r:(D.up[i]||D.down[i])?0.024:0.014,"class":"d"+(D.up[i]?" up":"")+(D.down[i]?" down":"")});
+  var t = sv("title",{}); t.textContent = "root " + i + ": " + shortLabel(dbl(r)); c.appendChild(t);
+  c.addEventListener("click", function(){ pick(dbl(r)); });
+  world.appendChild(c);
+});
+var halo = sv("circle",{r:0.052,"class":"halo"}), dot = sv("circle",{r:0.03,"class":"pick"});
+world.appendChild(halo); world.appendChild(dot);
+
+// ---- pickers
+function addBtn(box, label, v, sub){
+  var b = el("button", "", label); b.type = "button";
+  if(sub){ b.appendChild(document.createTextNode(" ")); b.appendChild(el("span","signs",sub)); }
+  b.addEventListener("click", function(){ pick(v); });
+  box.appendChild(b); return b;
+}
+addBtn(document.getElementById("pa"), "the root of node 1", dbl(D.roots[D.e1]));
+addBtn(document.getElementById("pa"), "its negative", dbl(D.roots[D.e1neg]));
+addBtn(document.getElementById("pb"), "half the root of node 1", [1,0,0,0,0,0,0,0]);
+addBtn(document.getElementById("pb"), "one wire of storey 2's own frame", [1,1,0,0,0,0,0,0]);
+addBtn(document.getElementById("pb"), "one wire of the roof's frame (wire 1)", D.uP[0]);
+addBtn(document.getElementById("pb"), "the roof's last wire (wire 8)", D.uP[7]);
+Object.keys(D.up).map(Number).sort(function(a,b){ return D.up[a].plus.length - D.up[b].plus.length || a-b; }).forEach(function(i){
+  var s = ""; for(var k=0;k<5;k++) s += (D.up[i].plus.indexOf(k)>=0 ? "+" : "−");
+  addBtn(document.getElementById("pc"), D.up[i].name, dbl(D.roots[i]), s);
+});
+document.getElementById("go").addEventListener("click", function(){
+  var i = Math.max(0, Math.min(239, parseInt(document.getElementById("num").value,10) || 0)); pick(dbl(D.roots[i]));
+});
+
+// ---- day
+var sel = document.getElementById("step");
+D.steps.forEach(function(S,i){ var o = el("option","",S.label); o.value = i; sel.appendChild(o); });
+var NOTE = {
+ turn:"Proven of it: its 15th power is minus the identity (Roof file). Every root comes back after 30 days.",
+ place:"Proven of it: it is the map's place rule on the eight wires (the bridge file). Two days bring any dot back.",
+ shift:"Adds the top root each day. The dot leaves the 240 and does not come back: the straight line with no coil.",
+ nine:"The eight mirrors, then the closing node's mirror placed one step out. An addition of this run. The dot drifts: a turn and a shift together.",
+ triangle:"The mirrors of nodes 3 and 1. Three days bring any dot back; a dot blind to colour does not move.",
+ ring_tick:"Proven of it: on colour's six roots it is one tick of the ring of three (Triangle file). Six days.",
+ mass:"Proven of it: it pairs the sixteen with charge nought (Sixteen file). Two days."
+};
+function findPeriod(){
+  var S = D.steps[stepId], v = start.slice();
+  for(var n=1;n<=120;n++){ v = applyStep(S, v); if(same(v,start)) return n; }
+  return null;
+}
+function resetDay(){ stop(); cur = start.slice(); day = 0; hist = [{v:cur.slice(), day:0}]; period = findPeriod(); render(); }
+function pick(v){ start = v.slice(); resetDay(); }
+function advance(){ cur = applyStep(D.steps[stepId], cur); day++; hist.push({v:cur.slice(), day:day}); if(hist.length > 40) hist.shift(); render(); }
+function stop(){ if(timer){ clearInterval(timer); timer = null; } document.getElementById("play").textContent = "play"; }
+document.getElementById("play").addEventListener("click", function(){
+  if(timer){ stop(); return; }
+  timer = setInterval(advance, 650); this.textContent = "pause";
+});
+document.getElementById("one").addEventListener("click", function(){ stop(); advance(); });
+document.getElementById("reset").addEventListener("click", resetDay);
+sel.addEventListener("change", function(){ stepId = +sel.value; resetDay(); });
+document.getElementById("theme").addEventListener("click", function(){
+  var r = document.documentElement, darkNow = r.getAttribute("data-theme") ? r.getAttribute("data-theme")==="dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  r.setAttribute("data-theme", darkNow ? "light" : "dark");
+});
+
+function rowTd(table, a, b, tag){
+  var tr = el("tr"); tr.appendChild(el("td","",a)); var td = el("td","num",b);
+  if(tag){ td.appendChild(document.createTextNode(" ")); td.appendChild(el("span","tag",tag)); }
+  tr.appendChild(td); table.appendChild(tr);
+}
+function render(){
+  var v = cur, i = rootIndex(v), t = top(v);
+  // tower
+  for(var n=1;n<=8;n++){
+    rows[n].className = "storey" + (t <= n ? " lit" : "");
+    rows[n].lastChild.textContent = frac(v[n-1],2);
+  }
+  // roof
+  var p = proj(v), rad = Math.hypot(p[0],p[1]), far = rad;
+  hist.forEach(function(h){ var q = proj(h.v); far = Math.max(far, Math.hypot(q[0],q[1])); });
+  var sc = far > 1.02 ? 1.02/far : 1;
+  world.setAttribute("transform","scale(" + sc.toFixed(5) + ")");
+  dot.setAttribute("cx",p[0]); dot.setAttribute("cy",p[1]); halo.setAttribute("cx",p[0]); halo.setAttribute("cy",p[1]);
+  trail.setAttribute("points", hist.map(function(h){ var q = proj(h.v); return q[0].toFixed(5)+","+q[1].toFixed(5); }).join(" "));
+  // info
+  document.getElementById("what").textContent = longLabel(v);
+  var T = document.getElementById("info"); T.textContent = "";
+  rowTd(T, "on the eight nodes", "(" + v.map(function(x){return frac(x,2);}).join(", ") + ")");
+  rowTd(T, "first storey that holds it", t ? "E" + t + (i>=0 ? " (slab " + t + ")" : "") : "none");
+  var w = wires4(v), touched = w.filter(function(x){return x!==0;}).length;
+  var f1 = w.slice(0,4).some(function(x){return x!==0;}), f2 = w.slice(4).some(function(x){return x!==0;});
+  rowTd(T, "wires touched", touched + " of 8" + (f1&&f2 ? ": both fours" : f1 ? ": the first four only" : f2 ? ": the second four only" : ""));
+  if(i>=0 && D.up[i]){ var s=""; for(var k=0;k<5;k++) s += (D.up[i].plus.indexOf(k)>=0?"+":"−") + " "; rowTd(T, "five signs (slots 0 to 4)", s.trim()); }
+  rowTd(T, "electric charge", frac(3*v[1]-4*v[3]+3*v[4],6), "put in");
+  rowTd(T, "weak (T3)", frac(2*v[1]-v[3],4), "put in");
+  rowTd(T, "hypercharge, reading A", frac(6*v[4]-5*v[3],12), "put in");
+  rowTd(T, "hypercharge, reading B", frac(-5*v[3],12), "put in");
+  rowTd(T, "colour (pairings with nodes 1, 3)", frac(2*v[0]-v[2],2) + ", " + frac(2*v[2]-v[0]-v[3],2), "put in");
+  // bars
+  var B = document.getElementById("bars"), L = document.getElementById("barlabs"); B.textContent = ""; L.textContent = "";
+  w.forEach(function(x){
+    var box = el("div","barbox"); box.appendChild(el("div","mid"));
+    var val = Math.max(-1, Math.min(1, x/4)), f = el("div","fill" + (val<0?" neg":""));
+    if(val >= 0){ f.style.bottom = "50%"; f.style.height = (val*46) + "%"; } else { f.style.top = "50%"; f.style.height = (-val*46) + "%"; }
+    box.appendChild(f); B.appendChild(box); L.appendChild(el("div","barlab",frac(x,4)));
+  });
+  // day
+  var S = D.steps[stepId];
+  var c = "Day " + day + ". ";
+  if(period) c += "This dot comes back after " + period + (period===1 ? " day (it does not move)." : " days: place " + (day % period) + " of " + period + " in the turn.");
+  else c += "This dot does not come back (looked 120 days ahead).";
+  document.getElementById("count").textContent = c;
+  document.getElementById("stepnote").textContent = NOTE[S.id] || "";
+  var strip = document.getElementById("strip"); strip.textContent = "";
+  hist.slice(-8).forEach(function(h, k, arr){
+    var fr = el("div","frame" + (k===arr.length-1 ? " now" : ""));
+    var q = proj(h.v), r = Math.hypot(q[0],q[1]), s = r > 1.02 ? 1.02/r : 1;
+    var m = sv("svg",{viewBox:"-1.12 -1.12 2.24 2.24"}), g = sv("g",{transform:"scale(" + s.toFixed(5) + ")"});
+    Object.keys(radii).forEach(function(key){ g.appendChild(sv("circle",{cx:0,cy:0,r:radii[key],"class":"ring","style":"stroke-width:0.012"})); });
+    g.appendChild(sv("circle",{cx:q[0],cy:q[1],r:0.085/s,"class":"pick"}));
+    m.appendChild(g); fr.appendChild(m);
+    var cap = el("div","cap"); cap.appendChild(el("b","","day " + h.day)); cap.appendChild(el("br")); cap.appendChild(document.createTextNode(shortLabel(h.v)));
+    fr.appendChild(cap); strip.appendChild(fr);
+  });
+  if(i>=0) document.getElementById("num").value = i;
+}
+document.getElementById("nass").textContent = D.asserts;
+window.TOWER = {D:D, applyStep:applyStep, shortLabel:shortLabel, rootIndex:rootIndex, dbl:dbl, wires4:wires4, proj:proj};
+resetDay();
+})();
+</script>
+</body>
+</html>

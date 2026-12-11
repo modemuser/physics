@@ -1,0 +1,29 @@
+=== X3: WavesFromThePair3D (Box Psi_{mu nu} = 4 pi T_{mu nu}, 19-pt isotropic + Sommerfeld) ===
+Binary parameters: m=0.25, R0=2.0, mu=0.125, d=4.0, sigma=1.6, (32/5) mu^2 d^4 = 25.600000
+
+--- 1. Five-frequency scan (N=57, r_ext = 16, 20, 24) ---
+Omega    omega_gw   P_GR         P_FP +- rad_std             P_FP/P_GR   P_raw/P_FP  P_tr4/P_FP  P_no00/P_FP
+ 0.060    0.120     1.1944e-06   6.7300e-07 +- 1.33e-07     0.5635      1.4746      1.2373      0.5070
+ 0.075    0.150     4.5562e-06   3.8047e-06 +- 1.61e-07     0.8351      1.2985      1.1493      0.6833
+ 0.090    0.180     1.3605e-05   1.1817e-05 +- 3.12e-07     0.8686      1.2350      1.1175      0.7441
+ 0.105    0.210     3.4306e-05   2.6407e-05 +- 2.55e-07     0.7697      1.2156      1.1078      0.7582
+ 0.120    0.240     7.6441e-05   5.6817e-05 +- 2.90e-06     0.7433      1.2093      1.1047      0.7569
+
+Power-law fit P_FP ~ 42.22839 * Omega^6.3246  (theory: 25.60000 * Omega^6.0000)
+
+Polarisations at Omega=0.09 (r_det=24.0):
+  Face-on +z: |h_x|/|h_+| = 0.9951 (theory 1.0000), cos(phase) = +0.0038 (theory 0.0000)
+  Edge-on +x: |h_+(x)|/|h_+(z)| = 0.4879 (theory 0.5000), |h_x(x)|/|h_+(z)| = 0.0000 (theory 0.0000)
+
+--- 2. Box-size convergence at Omega=0.105 ---
+  N=33 (L=16): P_FP=1.6014e-05 +- 3.78e-06, P_FP/P_GR=0.4668
+  N=45 (L=22): P_FP=3.0324e-05 +- 1.02e-06, P_FP/P_GR=0.8839
+  N=57 (L=28): P_FP=2.6407e-05 +- 2.55e-07, P_FP/P_GR=0.7697
+
+--- 3. Conserved breathing sphere (A_{ij} = (T/3) delta_{ij}: monopole cancellation check) ---
+  P_raw=1.7429e-02, P_tr4=8.1011e-03, P_FP=-1.2270e-03, |P_FP|/P_raw=7.0398e-02
+
+--- 4. Null control: static binary (Omega = 0, N = 45) ---
+  Static binary P_FP=4.0158e-09, P_raw=8.0315e-09
+
+Elapsed: 103.50s

@@ -1,0 +1,173 @@
+{
+  "2x2_walks": {
+    "P5_split": {
+      "cos_omega": "cos(k)*cos(m)",
+      "v_vec": [
+        "sin(m)",
+        "0",
+        "-sin(k)*cos(m)"
+      ],
+      "amp_sq_k": "sin(m)**2*cos(k)**2*cos(m)**2/(4*(cos(k)*cos(m) - 1)**2*(cos(k)*cos(m) + 1)**2)",
+      "amp_0": "Abs(cos(m))/(2*sin(m))",
+      "amp_pi2": "0"
+    },
+    "sym_minus_k": {
+      "cos_omega": "cos(k - m)/2 + cos(k + m)/2",
+      "v_vec": [
+        "sin(m)",
+        "0",
+        "sin(k - m)/2 + sin(k + m)/2"
+      ],
+      "amp_sq_k": "sin(m)**2*cos(k)**2*cos(m)**2/(4*(cos(k)*cos(m) - 1)**2*(cos(k)*cos(m) + 1)**2)",
+      "amp_0": "Abs(cos(m))/(2*sin(m))",
+      "amp_pi2": "0"
+    },
+    "CS": {
+      "cos_omega": "cos(k)*cos(m)",
+      "v_vec": [
+        "sin(m)*cos(k)",
+        "-sin(k)*sin(m)",
+        "sin(k)*cos(m)"
+      ],
+      "amp_sq_k": "sin(m)**2/(4*(cos(k)*cos(m) - 1)**2*(cos(k)*cos(m) + 1)**2)",
+      "amp_0": "1/(2*sin(m))",
+      "amp_pi2": "sin(m)/2"
+    },
+    "SC": {
+      "cos_omega": "cos(k)*cos(m)",
+      "v_vec": [
+        "sin(m)*cos(k)",
+        "sin(k)*sin(m)",
+        "sin(k)*cos(m)"
+      ],
+      "amp_sq_k": "sin(m)**2/(4*(cos(k)*cos(m) - 1)**2*(cos(k)*cos(m) + 1)**2)",
+      "amp_0": "1/(2*sin(m))",
+      "amp_pi2": "sin(m)/2"
+    },
+    "CSC": {
+      "cos_omega": "cos(k - m)/2 + cos(k + m)/2",
+      "v_vec": [
+        "-sin(k - m)/2 + sin(k + m)/2",
+        "0",
+        "sin(k)"
+      ],
+      "amp_sq_k": "(2*cos(2*k)**2*cos(2*m) - 4*cos(2*k)*cos(2*m) - cos(4*k)*cos(2*m) - 9*cos(2*m) + 2*cos(2*k - 2*m) + 2*cos(2*k + 2*m) + 8)/(64*(cos(k)*cos(m) - 1)**2*(cos(k)*cos(m) + 1)**2)",
+      "amp_0": "1/(2*Abs(sin(m)))",
+      "amp_pi2": "Abs(sin(m))/2"
+    }
+  },
+  "tower_axis_variants": {
+    "CS (tower M_m U0)": {
+      "amp_sq": "sin(m)**2/(4*(-cos(k_x/2)**2*cos(m)**2 + 1)**2)",
+      "amp_0": "1/(2*sin(m))",
+      "amp_pi": "sin(m)/2"
+    },
+    "SC (U0 M_m)": {
+      "amp_sq": "sin(m)**2/(4*(-cos(k_x/2)**2*cos(m)**2 + 1)**2)",
+      "amp_0": "1/(2*sin(m))",
+      "amp_pi": "sin(m)/2"
+    },
+    "CSC (M_{m/2} U0 M_{m/2})": {
+      "amp_sq": "sin(m)**2/(4*(-cos(k_x/2)**2*cos(m)**2 + 1)**2)",
+      "amp_0": "1/(2*Abs(sin(m)))",
+      "amp_pi": "Abs(sin(m))/2"
+    },
+    "WR (real (cos m - sin m K) U0)": {
+      "amp_sq": "sin(m)**2/(4*(-cos(k_x/2)**2*cos(m)**2 + 1)**2)",
+      "amp_0": "1/(2*sin(m))",
+      "amp_pi": "sin(m)/2"
+    },
+    "SCS_axis (U0^{1/2} M_m U0^{1/2})": {
+      "amp_sq": "sin(m)**2*cos(k_x/2)**2*cos(m)**2/(4*(-cos(k_x/2)**2*cos(m)**2 + 1)**2)",
+      "amp_0": "Abs(cos(m))/(2*sin(m))",
+      "amp_pi": "0"
+    }
+  },
+  "AB_avg_coeffs": {
+    "c0": "c_x*c_y*c_z",
+    "cLx": "-c_y*c_z*s_x",
+    "cLy": "-c_x*c_z*s_y",
+    "cLz": "-c_x*c_y*s_z",
+    "norm_sq": "-2*c_x**2*c_y**2*c_z**2 + c_x**2*c_y**2 + c_x**2*c_z**2 + c_y**2*c_z**2",
+    "rem_outside_L": "NONZERO"
+  },
+  "1mQ_flat_trip_tr_Z_sq": "1/4",
+  "series": {
+    "1_over_2sinm": "1/(2*m) + m/12 + 7*m**3/720 + 31*m**5/30240 + O(m**6)",
+    "cosm_over_2sinm": "1/(2*m) - m/6 - m**3/90 - m**5/945 + O(m**6)"
+  },
+  "comparison_table": [
+    {
+      "m": 0.01,
+      "tower_1_2sinm": 50.00083334305566,
+      "p5_cosm_2sinm": 49.998333322222116,
+      "cont_1_2m": 50.0,
+      "ratio_tower_over_p5": 1.000050002083418,
+      "diff": 0.00250002083354417,
+      "bound_p5": 20200.670013372437
+    },
+    {
+      "m": 0.05,
+      "tower_1_2sinm": 10.00416788226488,
+      "p5_cosm_2sinm": 9.991665277447007,
+      "cont_1_2m": 10.0,
+      "ratio_tower_over_p5": 1.0012513034084611,
+      "diff": 0.012502604817873575,
+      "bound_p5": 840.6836716613809
+    },
+    {
+      "m": 0.1,
+      "tower_1_2sinm": 5.008343065817388,
+      "p5_cosm_2sinm": 4.983322211629619,
+      "cont_1_2m": 5.0,
+      "ratio_tower_over_p5": 1.0050209184004553,
+      "diff": 0.025020854187769004,
+      "bound_p5": 220.70137438263845
+    },
+    {
+      "m": 0.2,
+      "tower_1_2sinm": 2.516744773836172,
+      "p5_cosm_2sinm": 2.466577437793447,
+      "cont_1_2m": 2.5,
+      "ratio_tower_over_p5": 1.0203388449411928,
+      "diff": 0.050167336042725275,
+      "bound_p5": 60.73901314839817
+    },
+    {
+      "m": 0.3,
+      "tower_1_2sinm": 1.6919316809120615,
+      "p5_cosm_2sinm": 1.6163640718829138,
+      "cont_1_2m": 1.6666666666666667,
+      "ratio_tower_over_p5": 1.0467516015380856,
+      "diff": 0.07556760902914772,
+      "bound_p5": 29.668789226639554
+    },
+    {
+      "m": 0.5,
+      "tower_1_2sinm": 1.042914821466744,
+      "p5_cosm_2sinm": 0.915243860856226,
+      "cont_1_2m": 1.0,
+      "ratio_tower_over_p5": 1.139493927324549,
+      "diff": 0.12767096061051808,
+      "bound_p5": 12.873029884547062
+    },
+    {
+      "m": 0.8,
+      "tower_1_2sinm": 0.697003909694318,
+      "p5_cosm_2sinm": 0.4856073003252372,
+      "cont_1_2m": 0.625,
+      "ratio_tower_over_p5": 1.43532419967224,
+      "diff": 0.21139660936908083,
+      "bound_p5": 6.674531239810593
+    },
+    {
+      "m": 1.0,
+      "tower_1_2sinm": 0.5941975528890606,
+      "p5_cosm_2sinm": 0.3210463079671654,
+      "cont_1_2m": 0.5,
+      "ratio_tower_over_p5": 1.8508157176809255,
+      "diff": 0.27315124492189524,
+      "bound_p5": 5.2013560664310265
+    }
+  ]
+}

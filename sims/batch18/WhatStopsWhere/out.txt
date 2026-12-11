@@ -1,0 +1,26 @@
+=== (a) Turn-back depth and proper distance s_turn(M, m) ===
+  m= 1.2e+00 | u_turn=0.236056 | s_turn/M=3.443796e+00 (approx 4m/pi=1.527887e+00) | 1-place threshold M/a=2.515e-01
+  m= 1.0e+00 | u_turn=0.363380 | s_turn/M=2.206585e+00 (approx 4m/pi=1.273240e+00) | 1-place threshold M/a=3.925e-01
+  m= 6.0e-01 | u_turn=0.618028 | s_turn/M=9.812319e-01 (approx 4m/pi=7.639437e-01) | 1-place threshold M/a=8.826e-01
+  m= 3.0e-01 | u_turn=0.809014 | s_turn/M=4.254682e-01 (approx 4m/pi=3.819719e-01) | 1-place threshold M/a=2.035e+00
+  m= 1.0e-01 | u_turn=0.936338 | s_turn/M=1.316049e-01 (approx 4m/pi=1.273240e-01) | 1-place threshold M/a=6.580e+00
+  m= 1.0e-03 | u_turn=0.999363 | s_turn/M=1.273645e-03 (approx 4m/pi=1.273240e-03) | 1-place threshold M/a=6.800e+02
+  m= 1.0e-06 | u_turn=0.999999 | s_turn/M=1.273240e-06 (approx 4m/pi=1.273240e-06) | 1-place threshold M/a=6.802e+05
+  Electron m_e/M_Pl = 4.1855e-23: at M/a=1e38, s_turn = 6.154e+15 places (threshold m* = 6.802e-39)
+
+=== (b) Full round-trip bounce of 1D massive packet ===
+  m=0.8: y0=541.1 -> y_min=177.6 (y_turn=173.3) at t=1980 -> y_ret=534.5 at t=3960 (recov=98.17%, norm=1.000000000001)
+  m=1.0: y0=541.1 -> y_min=223.9 (y_turn=220.0) at t=2000 -> y_ret=534.4 at t=4000 (recov=97.89%, norm=1.000000000001)
+
+=== (c) Light (m = 0) packet infall & echo at rho_1 ===
+  Analytic light infall t_in(rho0=120.0 -> rho1=32.14) = 806.32 (2*t_in = 1612.64)
+  Smooth N->0 (no wall): y_start=225.68 -> y_end=741.52, reflected=0.000e+00, norm=1.000000000000 (stalls near y1=8.28!)
+  Hard mirror at rho_1:  y_min=53.90 at t=560 -> y_end=513.19 (recov=267.99%), reflected=1.000000, norm=1.000000000000
+
+=== (d) Echo delay Delta t_echo / M from photon sphere R = 3M to rho_1 ===
+  B=30 (fixed)                     | B= 3.000e+01 | Delta t_echo / M =   26.156 (8 ln B =   27.210)
+  B=120 (fixed)                    | B= 1.200e+02 | Delta t_echo / M =   37.460 (8 ln B =   38.300)
+  B=beta*M/a, M/a=1e4              | B= 4.619e+04 | Delta t_echo / M =   85.151 (8 ln B =   85.924)
+  B=beta*M/a, M/a=1e20             | B= 4.619e+20 | Delta t_echo / M =  379.882 (8 ln B =  380.655)
+  B=beta*M/a, M/a=1e38 (astro)     | B= 4.619e+38 | Delta t_echo / M =  711.454 (8 ln B =  712.227)
+Saved results.json successfully.

@@ -1,0 +1,138 @@
+==========================================================================
+PART 1. v_+ and v_- of the full turn C_n (outward order), n = 10..13; parts in E8 and in the links
+tick W = s_theta c8 on E8: order 30; charpoly x**8 + 2*x**7 + 2*x**6 + x**5 - x**3 - 2*x**2 - 2*x - 1 = [('x - 1', 1), ('x + 1', 1), ('x**2 + x + 1', 1), ('x**4 + x**3 + x**2 + x + 1', 1)]; dims of the pieces ker Phi_m(W): {1: 1, 2: 1, 3: 2, 5: 4}
+-- E10: rho = 1.17628081825991750654407; 1/rho check 7.78e-62; residuals |Mv - lam v|: v+ 1.56e-60, v- 1.32e-60
+   <v+,v+> = -7.58e-61, <v-,v-> = -8.03e-59, <v+,v-> (v- normalised) = -1.0; raw sign of <v+,v-> with both link-time positive: -1
+   exactness of the link run: max |a_(j+1) - rho a_j| over j = 1..1 for v+ with a_1 = 1: 4.51e-60
+   v+ in basis (E8 | links): E8 part^2 = 0.0828113504413, link SPACE part^2 = 0.000546926512015, link TIME part^2 = -0.0833582769533; sum -4.28e-61
+   E8 part^2 / |link part^2 in the form| = 1.0   (1 = equal and opposite)
+   shares of the POSITIVE norm (E8 + link space = |link time|): E8 0.993439, link space 0.00656115; of which on tau_1..4: 0.688243, rest of E8: 0.305195; tau share of the E8 part alone: 0.692789
+   link coordinates of v+ (normalised to sum 1): ['0.45949952', '0.54050048']; successive ratios ['1.1762808']
+   pairings of the E8 part e (cos; share of |e|^2 on that direction): b 0.79428 (0.6309); theta 0.61137 (0.3738); omega4 0.91986 (0.8461); weyl 0.86333 (0.7453); tau_1 0.25304 (0.06403); tau_2 0.18242 (0.03328); tau_3 0.099356 (0.009872); tau_4 -0.76525 (0.5856)
+   shares of |e|^2 on the tick's pieces ker Phi_m(W): Phi1: 0.63088, Phi2: 0.06209, Phi3: 0.11014, Phi5: 0.19688 (sum 1.0)
+   v-: E8^2 7.381673801, space^2 0.0487521708474, time^2 -7.43042597185; E8 share of positive 0.993439, space share 0.00656115
+-- E11: rho = 1.230391434407224702790178; 1/rho check 1.56e-61; residuals |Mv - lam v|: v+ 1.87e-60, v- 1.13e-60
+   <v+,v+> = -4.99e-61, <v-,v-> = -7.8e-59, <v+,v-> (v- normalised) = -1.0; raw sign of <v+,v-> with both link-time positive: -1
+   exactness of the link run: max |a_(j+1) - rho a_j| over j = 1..2 for v+ with a_1 = 1: 1.87e-60
+   v+ in basis (E8 | links): E8 part^2 = 0.215062281293, link SPACE part^2 = 0.00309266124325, link TIME part^2 = -0.218154942536; sum 9.72e-63
+   E8 part^2 / |link part^2 in the form| = 1.0   (1 = equal and opposite)
+   shares of the POSITIVE norm (E8 + link space = |link time|): E8 0.985824, link space 0.0141764; of which on tau_1..4: 0.771913, rest of E8: 0.213911; tau share of the E8 part alone: 0.783013
+   link coordinates of v+ (normalised to sum 1): ['0.26707586', '0.32860785', '0.40431629']; successive ratios ['1.2303914', '1.2303914']
+   pairings of the E8 part e (cos; share of |e|^2 on that direction): b 0.71644 (0.5133); theta 0.6829 (0.4664); omega4 0.95756 (0.9169); weyl 0.91641 (0.8398); tau_1 0.24812 (0.06156); tau_2 0.20737 (0.043); tau_3 0.15723 (0.02472); tau_4 -0.80854 (0.6537)
+   shares of |e|^2 on the tick's pieces ker Phi_m(W): Phi1: 0.51328, Phi2: 0.082152, Phi3: 0.14553, Phi5: 0.25904 (sum 1.0)
+   v-: E8^2 4.10875604324, space^2 0.0590851659181, time^2 -4.16784120916; E8 share of positive 0.985824, space share 0.0141764
+-- E12: rho = 1.261230961137138851946672; 1/rho check 1.24e-60; residuals |Mv - lam v|: v+ 2.1e-60, v- 6.22e-61
+   <v+,v+> = -3.09e-61, <v-,v-> = 5.06e-59, <v+,v-> (v- normalised) = -1.0; raw sign of <v+,v-> with both link-time positive: -1
+   exactness of the link run: max |a_(j+1) - rho a_j| over j = 1..3 for v+ with a_1 = 1: 3.03e-60
+   v+ in basis (E8 | links): E8 part^2 = 0.349496754195, link SPACE part^2 = 0.00786532171796, link TIME part^2 = -0.357362075913; sum -5.74e-61
+   E8 part^2 / |link part^2 in the form| = 1.0   (1 = equal and opposite)
+   shares of the POSITIVE norm (E8 + link space = |link time|): E8 0.977991, link space 0.0220094; of which on tau_1..4: 0.802974, rest of E8: 0.175016; tau share of the E8 part alone: 0.821045
+   link coordinates of v+ (normalised to sum 1): ['0.17070151', '0.21529403', '0.27153549', '0.34246897']; successive ratios ['1.261231', '1.261231', '1.261231']
+   E12 space part: |cos| with the 4 body diagonals ['0.712688', '0.311917', '0.193548', '0.831057']; with the 3 cube axes ['0.887334', '0.449588', '0.10251']
+   pairings of the E8 part e (cos; share of |e|^2 on that direction): b 0.67675 (0.458); theta 0.71389 (0.5096); omega4 0.97024 (0.9414); weyl 0.93652 (0.8771); tau_1 0.24345 (0.05927); tau_2 0.2175 (0.04731); tau_3 0.18477 (0.03414); tau_4 -0.82482 (0.6803)
+   shares of |e|^2 on the tick's pieces ker Phi_m(W): Phi1: 0.45799, Phi2: 0.091687, Phi3: 0.16228, Phi5: 0.28805 (sum 1.0)
+   v-: E8^2 3.02603078393, space^2 0.0680999332851, time^2 -3.09413071721; E8 share of positive 0.977991, space share 0.0220094
+-- E13: rho = 1.280638156267757596701903; 1/rho check 3.11e-61; residuals |Mv - lam v|: v+ 1.56e-60, v- 4.76e-61
+   <v+,v+> = -1.22e-61, <v-,v-> = -1.26e-59, <v+,v-> (v- normalised) = -1.0; raw sign of <v+,v-> with both link-time positive: -1
+   exactness of the link run: max |a_(j+1) - rho a_j| over j = 1..4 for v+ with a_1 = 1: 1.94e-60
+   v+ in basis (E8 | links): E8 part^2 = 0.466254943023, link SPACE part^2 = 0.0142515305554, link TIME part^2 = -0.480506473579; sum 1.72e-60
+   E8 part^2 / |link part^2 in the form| = 1.0   (1 = equal and opposite)
+   shares of the POSITIVE norm (E8 + link space = |link time|): E8 0.970341, link space 0.0296594; of which on tau_1..4: 0.81609, rest of E8: 0.15425; tau share of the E8 part alone: 0.841035
+   link coordinates of v+ (normalised to sum 1): ['0.11480168', '0.14701941', '0.18827866', '0.24111684', '0.30878342']; successive ratios ['1.2806382', '1.2806382', '1.2806382', '1.2806382']
+   pairings of the E8 part e (cos; share of |e|^2 on that direction): b 0.65362 (0.4272); theta 0.73062 (0.5338); omega4 0.97594 (0.9525); weyl 0.94645 (0.8958); tau_1 0.24012 (0.05766); tau_2 0.22271 (0.0496); tau_3 0.20041 (0.04017); tau_4 -0.83283 (0.6936)
+   shares of |e|^2 on the tick's pieces ker Phi_m(W): Phi1: 0.42722, Phi2: 0.097034, Phi3: 0.17164, Phi5: 0.30411 (sum 1.0)
+   v-: E8^2 2.48778235037, space^2 0.0760414591031, time^2 -2.56382380947; E8 share of positive 0.970341, space share 0.0296594
+-- order dependence at E12 and E10 (every order of the 12 / 10 reflections is conjugate in the tree): the invariant shares and the changing ones
+   E10 outward    rho 1.17628081826 | E8/link equal-opposite 1.0 | E8 share of pos 0.993439 | tau share of pos 0.688243 | tau share of E8 0.692789
+   E10 inward     rho 1.17628081826 | E8/link equal-opposite 1.0 | E8 share of pos 0.993439 | tau share of pos 0.185006 | tau share of E8 0.186227
+   E10 bipartite  rho 1.17628081826 | E8/link equal-opposite 1.0 | E8 share of pos 0.993439 | tau share of pos 0.571159 | tau share of E8 0.574931
+   E10 random0    rho 1.17628081826 | E8/link equal-opposite 1.0 | E8 share of pos 0.993439 | tau share of pos 0.571159 | tau share of E8 0.574931
+   E10 random1    rho 1.17628081826 | E8/link equal-opposite 1.0 | E8 share of pos 0.993439 | tau share of pos 0.571159 | tau share of E8 0.574931
+   E10 random2    rho 1.17628081826 | E8/link equal-opposite 1.0 | E8 share of pos 0.993439 | tau share of pos 0.185006 | tau share of E8 0.186227
+   E10 random3    rho 1.17628081826 | E8/link equal-opposite 1.0 | E8 share of pos 0.993439 | tau share of pos 0.571159 | tau share of E8 0.574931
+   E10 random4    rho 1.17628081826 | E8/link equal-opposite 1.0 | E8 share of pos 0.993439 | tau share of pos 0.826723 | tau share of E8 0.832183
+   E10 random5    rho 1.17628081826 | E8/link equal-opposite 1.0 | E8 share of pos 0.993439 | tau share of pos 0.409157 | tau share of E8 0.41186
+   E10 random6    rho 1.17628081826 | E8/link equal-opposite 1.0 | E8 share of pos 0.993439 | tau share of pos 0.409157 | tau share of E8 0.41186
+   E10 random7    rho 1.17628081826 | E8/link equal-opposite 1.0 | E8 share of pos 0.993439 | tau share of pos 0.571159 | tau share of E8 0.574931
+   E10 random8    rho 1.17628081826 | E8/link equal-opposite 1.0 | E8 share of pos 0.993439 | tau share of pos 0.571159 | tau share of E8 0.574931
+   E12 outward    rho 1.26123096114 | E8/link equal-opposite 1.0 | E8 share of pos 0.977991 | tau share of pos 0.802974 | tau share of E8 0.821045 | |cos| axes ['0.8873', '0.4496', '0.1025'] diag ['0.7127', '0.3119', '0.1935', '0.8311']
+   E12 inward     rho 1.26123096114 | E8/link equal-opposite 1.0 | E8 share of pos 0.977991 | tau share of pos 0.273547 | tau share of E8 0.279704 | |cos| axes ['0.8873', '0.4496', '0.1025'] diag ['0.8311', '0.1935', '0.3119', '0.7127']
+   E12 bipartite  rho 1.26123096114 | E8/link equal-opposite 1.0 | E8 share of pos 0.977991 | tau share of pos 0.699592 | tau share of E8 0.715336 | |cos| axes ['0.1025', '0.8873', '0.4496'] diag ['0.8311', '0.7127', '0.1935', '0.3119']
+   E12 random0    rho 1.26123096114 | E8/link equal-opposite 1.0 | E8 share of pos 0.977991 | tau share of pos 0.535141 | tau share of E8 0.547184 | |cos| axes ['0.1025', '0.4496', '0.8873'] diag ['0.7127', '0.8311', '0.1935', '0.3119']
+   E12 random1    rho 1.26123096114 | E8/link equal-opposite 1.0 | E8 share of pos 0.977991 | tau share of pos 0.794696 | tau share of E8 0.812581 | |cos| axes ['0.8873', '0.1025', '0.4496'] diag ['0.8311', '0.1935', '0.7127', '0.3119']
+   E12 random2    rho 1.26123096114 | E8/link equal-opposite 1.0 | E8 share of pos 0.977991 | tau share of pos 0.862762 | tau share of E8 0.882178 | |cos| axes ['0.1025', '0.8873', '0.4496'] diag ['0.7127', '0.8311', '0.3119', '0.1935']
+   E12 random3    rho 1.26123096114 | E8/link equal-opposite 1.0 | E8 share of pos 0.977991 | tau share of pos 0.699592 | tau share of E8 0.715336 | |cos| axes ['0.1025', '0.8873', '0.4496'] diag ['0.7127', '0.8311', '0.3119', '0.1935']
+   E12 random4    rho 1.26123096114 | E8/link equal-opposite 1.0 | E8 share of pos 0.977991 | tau share of pos 0.862762 | tau share of E8 0.882178 | |cos| axes ['0.1025', '0.8873', '0.4496'] diag ['0.7127', '0.8311', '0.3119', '0.1935']
+   E12 random5    rho 1.26123096114 | E8/link equal-opposite 1.0 | E8 share of pos 0.977991 | tau share of pos 0.699592 | tau share of E8 0.715336 | |cos| axes ['0.1025', '0.4496', '0.8873'] diag ['0.7127', '0.8311', '0.1935', '0.3119']
+   E12 random6    rho 1.26123096114 | E8/link equal-opposite 1.0 | E8 share of pos 0.977991 | tau share of pos 0.794696 | tau share of E8 0.812581 | |cos| axes ['0.1025', '0.4496', '0.8873'] diag ['0.8311', '0.7127', '0.3119', '0.1935']
+   E12 random7    rho 1.26123096114 | E8/link equal-opposite 1.0 | E8 share of pos 0.977991 | tau share of pos 0.699592 | tau share of E8 0.715336 | |cos| axes ['0.1025', '0.8873', '0.4496'] diag ['0.8311', '0.7127', '0.1935', '0.3119']
+   E12 random8    rho 1.26123096114 | E8/link equal-opposite 1.0 | E8 share of pos 0.977991 | tau share of pos 0.704552 | tau share of E8 0.720407 | |cos| axes ['0.1025', '0.8873', '0.4496'] diag ['0.8311', '0.7127', '0.1935', '0.3119']
+==========================================================================
+PART 4. Lehmer's polynomial against the exact characteristic polynomial of E10's full turn (computation by sympy; not a Lean proof)
+Lehmer's polynomial (from memory): x^10 + x^9 - x^7 - x^6 - x^5 - x^4 - x^3 + x + 1; coefficients [1, 1, 0, -1, -1, -1, -1, -1, 0, 1, 1]
+   outward: charpoly coefficients [1, 1, 0, -1, -1, -1, -1, -1, 0, 1, 1]; equals Lehmer's coefficient by coefficient: True; difference [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   inward: charpoly coefficients [1, 1, 0, -1, -1, -1, -1, -1, 0, 1, 1]; equals Lehmer's coefficient by coefficient: True; difference [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bipartite A then B: charpoly coefficients [1, 1, 0, -1, -1, -1, -1, -1, 0, 1, 1]; equals Lehmer's coefficient by coefficient: True; difference [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bipartite B then A: charpoly coefficients [1, 1, 0, -1, -1, -1, -1, -1, 0, 1, 1]; equals Lehmer's coefficient by coefficient: True; difference [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   random [9, 4, 2, 5, 8, 1, 10, 7, 3, 6]: charpoly coefficients [1, 1, 0, -1, -1, -1, -1, -1, 0, 1, 1]; equals Lehmer's coefficient by coefficient: True; difference [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   random [2, 3, 5, 7, 6, 10, 8, 1, 4, 9]: charpoly coefficients [1, 1, 0, -1, -1, -1, -1, -1, 0, 1, 1]; equals Lehmer's coefficient by coefficient: True; difference [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   random [4, 6, 3, 2, 8, 5, 10, 1, 7, 9]: charpoly coefficients [1, 1, 0, -1, -1, -1, -1, -1, 0, 1, 1]; equals Lehmer's coefficient by coefficient: True; difference [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   random [6, 3, 4, 9, 5, 8, 2, 1, 7, 10]: charpoly coefficients [1, 1, 0, -1, -1, -1, -1, -1, 0, 1, 1]; equals Lehmer's coefficient by coefficient: True; difference [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   factorisation over Z: (1, [(x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1, 1)])
+   irreducible over Q: True; real roots: 2 in all; roots outside the unit circle:  ['1.1762808182599175065'] ; cyclotomic factor check (any Phi_m, m <= 400 dividing): False
+   closed form (x-1)P_n = x^(n-2)(x^3 - x - 1) + (x^3 + x^2 - 1) holds for n = 10..13: {10: True, 11: True, 12: True, 13: True}
+==========================================================================
+PART 2. The stretch as a boost; the five rotations; the link coordinate of a root
+-- E10: charpoly factors: [('x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1', 1)]
+   rapidity ln rho = 0.16235761200773813943; velocity tanh(ln rho) = (rho^2-1)/(rho^2+1) = 0.16094591318821008371 (check 1.94e-62); Lorentz factor cosh = 1.01320897459; doubling of v+ in 4.269262 turns
+   rotation pairs on the unit circle (angle as a fraction of a turn; exact if cyclotomic): 0.174485970136462 [irrational: Salem factor], 0.297215613947261 [irrational: Salem factor], 0.381277082136409 [irrational: Salem factor], 0.446150494113813 [irrational: Salem factor]
+   unit-circle eigenvalues that are real: []; P_n(1) = -1 (an eigenvalue 1 exists iff 0); fixed vectors: none unless that is 0
+   E10: link part after ONE turn over the 240 roots of E8: {(0, -2): 1, (0, -1): 56, (0, 0): 126, (0, 1): 56, (0, 2): 1}
+   E10: link part after the nine-reflection tick T_1 alone (the bit g on n_1): {(-2, 0): 1, (-1, 0): 56, (0, 0): 126, (1, 0): 56, (2, 0): 1}
+   E10: |c_+| = |<r,v_->/<v_+,v_->| over the 240 roots: min 0.057853876, max 3.1862629; roots with c_+ = 0 (< 1e-30): 0
+   E10: link part at t = 60 vs c_+ rho^60 (link part of v_+): max relative error 0.002115; growth rate of the max link coordinate t = 50..60: min 0.1613776314, max 0.162924054; ln rho = 0.162357612
+-- E11: charpoly factors: [('x + 1', 1), ('x**10 - x**7 - x**5 - x**3 + 1', 1)]
+   rapidity ln rho = 0.2073323581123904844; velocity tanh(ln rho) = (rho^2-1)/(rho^2+1) = 0.20441172216981553712 (check 0.0); Lorentz factor cosh = 1.02157045781; doubling of v+ in 3.3431693 turns
+   rotation pairs on the unit circle (angle as a fraction of a turn; exact if cyclotomic): 0.15442581942225 [irrational: Salem factor], 0.265936817345509 [irrational: Salem factor], 0.360205811955503 [irrational: Salem factor], 0.411171000754704 [irrational: Salem factor]
+   unit-circle eigenvalues that are real: ['-1.0']; P_n(1) = -2 (an eigenvalue 1 exists iff 0); fixed vectors: none unless that is 0
+-- E12: charpoly factors: [('x**2 + x + 1', 1), ('x**10 - x**8 - x**5 - x**2 + 1', 1)]
+   rapidity ln rho = 0.23208819733855727452; velocity tanh(ln rho) = (rho^2-1)/(rho^2+1) = 0.22800892839305232263 (check 1.94e-62); Lorentz factor cosh = 1.0270535759; doubling of v+ in 2.986568 turns
+   rotation pairs on the unit circle (angle as a fraction of a turn; exact if cyclotomic): 0.138272339157378 [irrational: Salem factor], 0.239925554342543 [irrational: Salem factor], 0.333333333333333 [1/3], 0.391191416783699 [irrational: Salem factor], 0.455288583851193 [irrational: Salem factor]
+   unit-circle eigenvalues that are real: []; P_n(1) = -3 (an eigenvalue 1 exists iff 0); fixed vectors: none unless that is 0
+   E12: link part after ONE turn over the 240 roots of E8: {(0, 0, 0, -2): 1, (0, 0, 0, -1): 56, (0, 0, 0, 0): 126, (0, 0, 0, 1): 56, (0, 0, 0, 2): 1}
+   E12: link part after the nine-reflection tick T_1 alone (the bit g on n_1): {(-2, 0, 0, 0): 1, (-1, 0, 0, 0): 56, (0, 0, 0, 0): 126, (1, 0, 0, 0): 56, (2, 0, 0, 0): 1}
+   E12: |c_+| = |<r,v_->/<v_+,v_->| over the 240 roots: min 0.022502614, max 1.9449939; roots with c_+ = 0 (< 1e-30): 0
+   E12: link part at t = 60 vs c_+ rho^60 (link part of v_+): max relative error 0.0001382; growth rate of the max link coordinate t = 50..60: min 0.2319997272, max 0.232131366; ln rho = 0.2320881973
+-- E13: charpoly factors: [('x + 1', 1), ('x**4 + 1', 1), ('x**8 - x**5 - x**4 - x**3 + 1', 1)]
+   rapidity ln rho = 0.24735851327617408819; velocity tanh(ln rho) = (rho^2-1)/(rho^2+1) = 0.2424340240038903767 (check 0.0); Lorentz factor cosh = 1.03074942534; doubling of v+ in 2.8021966 turns
+   rotation pairs on the unit circle (angle as a fraction of a turn; exact if cyclotomic): 0.125 [1/8], 0.218250213773601 [irrational: Salem factor], 0.306384744396509 [irrational: Salem factor], 0.375 [3/8], 0.42190410759417 [irrational: Salem factor]
+   unit-circle eigenvalues that are real: ['-1.0']; P_n(1) = -4 (an eigenvalue 1 exists iff 0); fixed vectors: none unless that is 0
+==========================================================================
+PART 3. Growth of the orbit (max |coordinate|) under C_n and C_n^-1; the Lehmer comparison; the billiard's number
+-- E10: ln rho = 0.162357612; fitted growth of max|coord| t = 30..60 over the 240 roots: C: min 0.16040615 max 0.16397232; C^-1: min 0.16199375 max 0.16278411; all 61 orbit points distinct: True, True
+-- E11: ln rho = 0.2073323581; fitted growth of max|coord| t = 30..60 over the 240 roots: C: min 0.20640527 max 0.20785482; C^-1: min 0.20721604 max 0.20785482; all 61 orbit points distinct: True, True
+-- E12: ln rho = 0.2320881973; fitted growth of max|coord| t = 30..60 over the 240 roots: C: min 0.23177090 max 0.23257604; C^-1: min 0.23197830 max 0.23213309; all 61 orbit points distinct: True, True
+-- E13: ln rho = 0.2473585133; fitted growth of max|coord| t = 30..60 over the 240 roots: C: min 0.24711316 max 0.24744862; C^-1: min 0.24724874 max 0.24747487; all 61 orbit points distinct: True, True
+E10: ln rho_10 = 0.162357612 per turn of ten reflections = 0.016235761 per reflection; CRY-341: lambda_billiard 0.016082 per bounce (8 transverse Klein-chart exponents, longitudinal 2x), exact W^-1000 Jacobian [2 ln mu/10, ln mu/10 x8], ratio 0.016082/0.0162358 = 0.990529
+   reading (by hand, from CRY-341 and CRY-361): what was measured there is a per-bounce Lyapunov exponent (growth of the transverse separation of nearby rays in the Klein chart), 8 of them; the Pesin/entropy rate per bounce is their sum 8 x 0.01598 = 0.1277; so ln rho_10/10 is the rapidity of ONE of those exponents, and the entropy per bounce is eight times it (against ln gamma_E10 = 0.12934). Like with like only for one exponent, not for an entropy.
+E10 positive real roots by height (all roots with height <= h, h = 1..11): {1: 10, 2: 19, 3: 28, 4: 37, 5: 46, 6: 55, 7: 65, 8: 75, 9: 85, 10: 95, 11: 106}; successive ratios [1.9, 1.474, 1.321, 1.243, 1.196, 1.182, 1.154, 1.133, 1.118, 1.116]
+==========================================================================
+PART 5. The four ticks T_j, the link cycle K, and averages over the links' symmetry (E12)
+T_1 equals the nine-reflection tick (outward 4,2,3,5,1,6,7,8,9): True ; K T_1 equals the outward twelve-turn: True
+(K T_1)^4 = T_1 T_2 T_3 T_4: False ; T_4 T_3 T_2 T_1 equal too: True
+spectral radius, #eigenvalues off the circle outside / inside: C = K T_1: (1.261230961137138, 1, 1); C^4: (2.5303377436770766, 1, 1); rho^4 = 2.53033774
+   A_1 = K T_1: (1.261230961137138, 1, 1); same charpoly as C: True
+   A_2 = K T_2: (1.2612309611371368, 1, 1); same charpoly as C: True
+   A_3 = K T_3: (1.2612309611371395, 1, 1); same charpoly as C: True
+   A_4 = K T_4: (1.2612309611371388, 1, 1); same charpoly as C: True
+   A_4 A_3 A_2 A_1: spectral radius 1.914450, #outside 1, #inside 1
+   A_1 A_2 A_3 A_4: spectral radius 1.000004, #outside 1, #inside 2
+   T_1 T_2 T_3 T_4: spectral radius 2.530338, #outside 1, #inside 1
+   T_1 T_3 T_2 T_4: spectral radius 2.530338, #outside 1, #inside 1
+   (by hand: every isometry of a form of signature (11,1) has at most one eigenvalue outside the unit circle, so ONE expanding direction for any product of the ticks' turns; the count above confirms)
+   mean of the 24 link-permuted copies of C (a linear average, not an isometry): spectral radius 1.235638 (rho = 1.261231); eigenvalues outside the unit circle: 1; the three largest |eig|: [np.float64(1.2356383198592655), np.float64(0.9122666370524323), np.float64(0.9122666370524323)]
+   mean of A_1..A_4 (A_j = K T_j): spectral radius 1.235638; outside the circle: 1
+   sum over the 24 copies sigma v_+ : space part (coordinates a_j - S/4) ['0.0', '0.0', '0.0', '0.0']; time part S = -16.566655 (24 S_0 = -16.566655); E8 part unchanged by construction: ['1.56e-61', '1.56e-61', '0.0'] ...
+   charpoly of A_1 A_2 A_3 A_4: (1, [(x - 1, 6), (x**2 + x + 1, 1), (x**4 + x**3 + x**2 + x + 1, 1)]); max |entry| of its k-th power at k = 1, 100, 1000: {1: 4, 100: 15880, 1000: 1598800} (bounded: elliptic; ~k or k^2: parabolic; exponential: hyperbolic)
+   product of the four K-conjugates K^m C K^-m (m = 0..3, in order): spectral radius 1.000000, #outside 0; C^4 radius 2.530338
+   charpoly of the K-conjugates' product: (1, [(x - 1, 6), (x**2 + x + 1, 1), (x**4 + x**3 + x**2 + x + 1, 1)]); max |entry| of its k-th power at k = 1, 100, 1000: {1: 4, 100: 15800, 1000: 1598000}

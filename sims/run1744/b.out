@@ -1,0 +1,22 @@
+amplitudes s_j = 1+sqrt2 cos(delta+2 pi j/3), delta=2/9: [2.37943817 0.04034991 0.58021192]  sum 2.9999999999999996  sum squares 6.0
+counts q_j = s_j^2/6 : [9.43621002e-01 2.71352516e-04 5.61076454e-02]  sum 1.0
+sorted q (e,mu,tau): [2.71352516e-04 5.61076454e-02 9.43621002e-01]  ratios mu/e 206.770 tau/mu 16.818 tau/e 3477.47
+Koide Q=sum m/(sum sqrt m)^2 = 0.666666666666667
+m_j=(pi/2) q_j (rad per tick): [4.26239535e-04 8.81336833e-02 1.48223640e+00]   rest phase vs inertia: tan(m_j)/m_j = [1.00000006 1.00259725 7.59814965]
+if tick = Planck time and m=(pi/2) q: needed q_e,mu,tau = [2.66454828e-23 5.50944073e-21 9.26524264e-20]
+-> total family count q0 = sum q_j  (q_tau = q0 * s_tau^2/6):  q0 = 9.819e-20 per tick, 1/q0=1.018e+19
+hbar/tick in GeV if m_tau = 0.9436*(pi/2)*hbar/tick (tick set by the family split, no Planck): 1.199 GeV
+share  q   (pi/2)q   pi q   tan((pi/2)q)
+1/2      0.50000 0.78540 1.57080 1.0000
+1/3      0.33333 0.52360 1.04720 0.5774
+2/3      0.66667 1.04720 2.09440 1.7321
+1/4      0.25000 0.39270 0.78540 0.4142
+2/9      0.22222 0.34907 0.69813 0.3640
+4/9      0.44444 0.69813 1.39626 0.8391
+8/9      0.88889 1.39626 2.79253 5.6713
+1/9      0.11111 0.17453 0.34907 0.1763
+1/15     0.06667 0.10472 0.20944 0.1051
+1/30     0.03333 0.05236 0.10472 0.0524
+1/sqrt2  0.70711 1.11072 2.22144 2.0180
+max ratio among available shares 26.7 (leptons need 206.8 and 3477)
+two-share power products within 0.1% of lepton ratios: 0 hits:

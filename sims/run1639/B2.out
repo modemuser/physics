@@ -1,0 +1,12 @@
+2 3 1.0 55 m 0.16425992779783408 InB 0.16425992779783408 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {} t=0
+2 3 0.25 55 m 0.08272727272727283 InB 0.3309090909090913 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {} t=0
+2 6 1.0 199 m 0.1337901496678468 InB 0.1337901496678468 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'slope_per_lnr_over_m': 1.101585882421235} t=0
+2 6 0.25 199 m 0.07421485240377655 InB 0.2968594096151062 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'slope_per_lnr_over_m': 1.101585882421225} t=0
+2 12 1.0 769 m 0.11181979520327656 InB 0.11181979520327656 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'slope_per_lnr_over_m': 1.1026155052230893} t=0
+2 12 0.25 769 m 0.06692114370207031 InB 0.26768457480828123 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'slope_per_lnr_over_m': 1.102615505223066} t=0
+2 24 1.0 3115 m 0.09547713269359603 InB 0.09547713269359603 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'slope_per_lnr_over_m': 1.1026392729926913} t=0
+2 24 0.25 3115 m 0.060702772630010775 InB 0.2428110905200431 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'slope_per_lnr_over_m': 1.1026392729926302} t=0
+2 48 1.0 12511 m 0.08332811428477364 InB 0.08332811428477364 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'slope_per_lnr_over_m': 1.1026518384617316} t=1
+2 48 0.25 12511 m 0.05555323592999954 InB 0.22221294371999817 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'slope_per_lnr_over_m': 1.1026518384615194} t=1
+2 80 1.0 34819 m 0.07617981975829785 InB 0.07617981975829785 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'slope_per_lnr_over_m': 1.1026554772501964} t=3
+2 80 0.25 34819 m 0.05228256259046146 InB 0.20913025036184585 flux [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)] {'slope_per_lnr_over_m': 1.1026554772496449} t=3

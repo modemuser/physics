@@ -1,0 +1,8 @@
+# C7 Predictions — Shapes of three & Koide rings
+
+Before running `C7/run.py`:
+1. Among single `TL` matter kinds:
+   - `e^c` (`5` roots, all mutual `+1`): `10` `+1`-triangles, `0` `-1`-triangles, `0` chains. None sums to a root (`|sum|^2 = 12`) or zero; `W` moves all `10` in two 5-cycles; `P3_tl` fixes `1` triangle (`{1,2,3}`); `W^{10}` fixes all `10`.
+   - `u^c`, `d^c`, `Q`, `L`: since all roots of a single `TL` matter kind have non-zero hypercharge `Y` of the same sign, NO triple within one matter kind can sum to zero (`-1`-triangle / `A_2` negative triple requires `Σ Y = 0`). Chains (`<a,b>=+1, <b,c>=+1, <a,c>=0`) and `+1`-triangles will occur inside `u^c` (`15`), `d^c` (`30`), `Q` (`30`), `L` (`20`), with colour triplets having pairwise inner products `0` or `+1`? Check: two roots in the same `u^c` place have `<u^c_R, u^c_G> = ?` (`0` or `+1`: in `SU(5)` `10`, `u^c_R + u^c_G -> d^c`? No, two roots of `10` at one place have `|a+b|^2 = 4 + 2*0` or `+2`? Wait: `<u^c_R, u^c_G> = 0` or `+1`! Specifically we will enumerate exact pairwise Gram matrices within each kind!).
+   - `-1`-triangles (roots `a+b+c = 0`, all mutual `-1`) occur ONLY across mixed kinds (e.g. `10 + 5bar + 5bar` or `mover` triangles inside `A_4`, or `gluon` `A_2` triples).
+2. Koide-type 3-rings (`CRY-664`): three roots joined by three difference roots `a - b` (mutual `+1` -> triangle of `+1`) or sum roots with edge share `1/2` (`f = 0`, `(E, Q) = (15, 15)`). All 10 `e^c` triangles have edges `χ_i - χ_j` with `f = (-6) - (-6) = 0` and equal day sums `(-6, -6, -6)`! We will enumerate EVERY `+1`-triangle across all 240 roots whose 3 difference edges have `f = 0` (plus every `-1`-triangle whose sum/edge shares equal `1/2`) and check if any have non-equal day sums `(f_1, f_2, f_3)`.

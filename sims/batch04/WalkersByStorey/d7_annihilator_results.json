@@ -1,0 +1,27 @@
+{
+  "zero_quads_equal_fano_complements": true,
+  "num_zero_quads": 7,
+  "num_nonzero_quads_pm_half": 28,
+  "max_annihilator_err_30_checks": 2.3706292241967504e-15,
+  "fano_triple_L1L2L3_eigs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "nonfano_triple_L1L2L4_eigs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "diff_LR_quads_out_of_35": 28
+}

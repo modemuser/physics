@@ -1,0 +1,61 @@
+{
+ "axes_gram": [
+  [
+   2,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   2,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   2,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   2
+  ]
+ ],
+ "rOne_plus_step_is_twice_a_hop_neighbour": true,
+ "step_is_two_root_shifts": true,
+ "hop_is_a_meeting": true,
+ "even_four_at_right_angles": true,
+ "two_h_plus_arms": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "frame_sum_hop_is_28v": true,
+ "four_sum_hop_is_4v": true,
+ "counts_frame": [
+  27,
+  1
+ ],
+ "mirror_in_next_frame_hops_and_steps_a_day": true,
+ "four_alike_hops_lead_to_minus_h": true,
+ "in_the_stack_to_minus_h_four_days_on": true,
+ "two_mirrors_are_a_shift": true,
+ "chi_net": {
+  "places": 12,
+  "links_each": [
+   8
+  ],
+  "not_linked_each": [
+   3
+  ]
+ }
+}

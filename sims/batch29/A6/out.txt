@@ -1,0 +1,28 @@
+=== A6: A mass from the level ===
+
+--- Channel e (30 triples) ---
+  Exact (fL, fR, fh, df, dv, t_1, t_h, beat_period): [(3, -6, 3, 9, Fraction(3, 10), Fraction(10, 3), Fraction(10, 1), 10)]
+  Distinct discrete (t1_exact, th_exact) across all 30 place configs: [(1, 6), (1, 8), (1, 9), (1, 10), (2, 7), (2, 8), (2, 9), (2, 10), (3, 8), (3, 10), (4, 9), (5, 10)]
+    h={4,X} L=('1', '2') R=('3',): t1_exact=2, th_exact=7, rip_diff_range=[-7/5, 7/10]
+    h={4,X} L=('1', '3') R=('2',): t1_exact=3, th_exact=8, rip_diff_range=[-3/5, 11/10]
+    h={4,X} L=('2', '3') R=('1',): t1_exact=3, th_exact=10, rip_diff_range=[-1/5, 19/10]
+
+--- Channel d (90 triples) ---
+  Exact (fL, fR, fh, df, dv, t_1, t_h, beat_period): [(-1, -2, 3, 1, Fraction(1, 30), Fraction(30, 1), Fraction(90, 1), 30)]
+  Distinct discrete (t1_exact, th_exact) across all 30 place configs: [(1, 22), (1, 28), (1, 34), (1, 46), (1, 58), (1, 64), (1, 70), (2, 34), (2, 58), (2, 64), (2, 70), (3, 28), (3, 52), (4, 34), (5, 52)]
+    h={4,X} L=('1',) R=('2', '3'): t1_exact=3, th_exact=28, rip_diff_range=[-31/15, 41/30]
+    h={4,X} L=('2',) R=('1', '3'): t1_exact=3, th_exact=52, rip_diff_range=[-19/15, 53/30]
+    h={4,X} L=('3',) R=('1', '2'): t1_exact=2, th_exact=64, rip_diff_range=[-13/15, 77/30]
+
+--- Channel u (60 triples) ---
+  Exact (fL, fR, fh, df, dv, t_1, t_h, beat_period): [(-1, 4, -3, -5, Fraction(-1, 6), Fraction(6, 1), Fraction(18, 1), 30)]
+  Distinct discrete (t1_exact, th_exact) across all 20 place configs: [(1, 8), (1, 12), (1, 14), (1, 17), (1, 20), (2, 8), (2, 11)]
+    h={4,X} L=('4',) R=('X',): t1_exact=2, th_exact=8, rip_diff_range=[-7/6, 5/3]
+    h={4,X} L=('X',) R=('4',): t1_exact=1, th_exact=20, rip_diff_range=[-13/6, 2/3]
+
+-- Pattern vs PDG guide (guide, not a result) --
+  Drift rates |f_L - f_R|/30: d=1/30 < u=5/30 < e=9/30 (opposite to 3rd gen, matches neither 1st nor 3rd gen mass order; zero gen hierarchy)
+  Inverse drift time 30/|f_L - f_R|: e=10/3 < u=6 < d=30 (matches 1st gen e < u < d, but fails 2nd/3rd gen and gives 0 gen splitting)
+  Guide PDG 1st gen (MeV): 0.51099895069 2.16 4.7
+  Guide PDG 2nd gen (MeV): 105.6583755 1272.8999999999999 92.9
+  Guide PDG 3rd gen (MeV): 1776.93246513409 172603.5595874743 4186.0

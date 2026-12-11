@@ -1,0 +1,117 @@
+{
+ "disp_001": {
+  "omega/(k/2)-1": {
+   "0.1": -1.454392162258955e-14,
+   "0.2": -5.551115123125783e-15,
+   "0.4": 0.0,
+   "0.8": -1.1102230246251565e-16
+  },
+  "vg(k=0.4)": 0.5000000000088267,
+  "vp": 0.5
+ },
+ "disp_110": {
+  "omega/(k/2)-1": {
+   "0.1": -0.00010418945547696623,
+   "0.2": -0.00041703140175097797,
+   "0.4": -0.0016725096816965213,
+   "0.8": -0.006760611557685148
+  },
+  "vg(k=0.4)": 0.4974853828179637,
+  "vp": 0.49916374515915174
+ },
+ "disp_111": {
+  "omega/(k/2)-1": {
+   "0.1": -0.00013890624790369177,
+   "0.2": -0.0005558331933185334,
+   "0.4": -0.002226657628033757,
+   "0.8": -0.008959401656664867
+  },
+  "vg(k=0.4)": 0.49665558727457476,
+  "vp": 0.4988866711859831
+ },
+ "omega2_series_a_b_c(half k)": "-t**2*(a**2*b**2*t**2 + a**2*c**2*t**2 - 3*a**2 + b**2*c**2*t**2 - 3*b**2 - 3*c**2)/3",
+ "packet_001": {
+  "plus": {
+   "centroid_shift": [
+    -0.0035920474061619245,
+    -0.0035920474061619245,
+    18.71593246250515
+   ],
+   "speed_along_k": 0.4678983115626288,
+   "speed_perp": 0.0001269980539620323,
+   "non_TT_fraction_end": 1.1414996030220543e-08,
+   "lattice_spectral_speed_along_k": 0.46793912107810626,
+   "continuum_spectral_speed_along_k": 0.46876848716324737,
+   "realspace_minus_lattice_spectral": -4.080951547746903e-05
+  },
+  "cross": {
+   "centroid_shift": [
+    0.18258320123370275,
+    0.18258320123370275,
+    23.693081926292198
+   ],
+   "speed_along_k": 0.592327048157305,
+   "speed_perp": 0.006455290986154961,
+   "non_TT_fraction_end": 5.332148723001453e-10,
+   "lattice_spectral_speed_along_k": 0.5923298498023233,
+   "continuum_spectral_speed_along_k": 0.5928673769145308,
+   "realspace_minus_lattice_spectral": -2.801645018313259e-06
+  }
+ },
+ "packet_110": {
+  "plus": {
+   "centroid_shift": [
+    13.15016738897694,
+    13.15016738897694,
+    -0.0035569106237094417
+   ],
+   "speed_along_k": 0.46492862672418944,
+   "speed_perp": 8.892276559273604e-05,
+   "non_TT_fraction_end": 3.790961367868003e-07,
+   "lattice_spectral_speed_along_k": 0.46493538531746814,
+   "continuum_spectral_speed_along_k": 0.46712235783247547,
+   "realspace_minus_lattice_spectral": -6.758593278699543e-06
+  },
+  "cross": {
+   "centroid_shift": [
+    16.376734856858903,
+    16.3767348568589,
+    0.27288083263953666
+   ],
+   "speed_along_k": 0.5790050135489515,
+   "speed_perp": 0.006822020815988416,
+   "non_TT_fraction_end": 2.9325958201583724e-09,
+   "lattice_spectral_speed_along_k": 0.5790016605808912,
+   "continuum_spectral_speed_along_k": 0.5901979954823674,
+   "realspace_minus_lattice_spectral": 3.3529680603106016e-06
+  }
+ },
+ "packet_111": {
+  "plus": {
+   "centroid_shift": [
+    10.686882363799135,
+    10.678086887144008,
+    10.678086887144008
+   ],
+   "speed_along_k": 0.4625016771745728,
+   "speed_perp": 0.00017953691541352135,
+   "non_TT_fraction_end": 1.6290480159689518e-07,
+   "lattice_spectral_speed_along_k": 0.46250128412968927,
+   "continuum_spectral_speed_along_k": 0.46629137812716015,
+   "realspace_minus_lattice_spectral": 3.930448835287592e-07
+  },
+  "cross": {
+   "centroid_shift": [
+    -9.034010507653964,
+    -8.195226412576668,
+    -8.195226412576668
+   ],
+   "speed_along_k": -0.36697051872995157,
+   "speed_perp": 0.017121608644179217,
+   "non_TT_fraction_end": 1.5794182203153598e-09,
+   "lattice_spectral_speed_along_k": -0.36697064216841424,
+   "continuum_spectral_speed_along_k": -0.3761816278324326,
+   "realspace_minus_lattice_spectral": 1.2343846267359737e-07
+  }
+ }
+}

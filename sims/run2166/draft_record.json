@@ -1,0 +1,87 @@
+[
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "origin": "ours",
+  "rung": "Eight links",
+  "status": "computed",
+  "weight": "major",
+  "runs": [
+   2166
+  ],
+  "title": "The eight places of the raster against E16's eight links: Gram 1 + J against 1 - J on one common A7 with the same glue of index 8; the 70 stages are 70 pixels (sums of four places) with squared distance 2(4 - k), sharing a sheet = adjacent; the 30 Fano planes of stages are 30 rasters scaled by sqrt2",
+  "statement": "Computed, exact (run 2166, a subagent's run, 38 assertions; raster = E8's root lattice, CRY-1835; places h_i of CRY-1834, CRY-1887; links of core/spacetime; observer's side, no tick above the stack). STRUCTURE. (1) Two different eights: the places' movers are the A7 with no orthogonal root (inside A8, orthogonal line w of norm 8); CRY-1077's objects are the weights of the tick-stable A7 orthogonal to gamma (inside A7 + A1): two Weyl classes, no Weyl element between them. Exactly three A7 hold the five's A4 and the three's A2: the two sets of places and CRY-1077's; they share those 26 roots. e_i = h_i + b/4 on the five, e_a = -h_a - b/4 + gamma/2 on the three (objects 5 + 3, places 5 + 3-bar). The five places are five of CRY-1077's fours, h_k = e_({k} + three). Cross table: steps 56 = 26 movers + 30 triples with the origin; fours 70 = 5 + 5 places and opposites + 30 + 30 triples without the origin; odd 112 = 30 movers + 6 + 50 + 26; +-gamma a three-filler. The 70 fours of CRY-1077 are roots; the 70 four-subsets of places are classes of the 135: different seventies. A closed four sums to 2 h_k = 2 e_({k} + three); its frame class p + p' is the four-subset of the other four places of the five. (2) n_i <-> h_i is a group isomorphism of the links' lattice onto the A8 lattice of the places (index 3 in E8), an isometry on the sum-zero part (56 steps <-> 56 movers), with <sum a_i n_i, same> = |sum a_i h_i|^2 - 2 g^2/9 (g the grade): 0 on places, 2 on movers, 16/9 and 10/9 on triples. E8 = A7 glued along w (norm 8), M_16 = A7 glued along N (norm -56), index 8 both. (3) H_S = sum of four places: |H_S - H_S'|^2 = <N_S - N_S', same> = 2(4 - k) = 2, 4, 6, 8 for k = 3, 2, 1, 0 shared links: sharing a sheet = adjacent pixels; the graph is J(8,4). Mod 2 (class = subset, <T,U> = |T & U| + |T||U|): <S,S'> = k mod 2; sheet and point add to a chronon class, line and complement to a class of the 135 (CRY-1894's rule). 420 + 35 lines of three. The 30 sets {0, all eight, 14 fours} closed under addition (CRY-899's Fano planes) are totally singular and each has as preimage a sublattice of index 16 with 240 vectors of norm 4 and E8's products doubled: a raster scaled by sqrt2; none is CRY-1893's Q or Q'. (4) Each stage's twelve steps are the twelve movers among its four places: CRY-1896's 70 A3. NOT shown: that anything in E16 realises the pairing (E16 = E8 + M_16 with no glue); that the pairing is the one the tick uses (the tick keeps CRY-1077's A7, not the places'); unimodularity of the sqrt2 copies is by hand; nothing in Lean.",
+  "open": "The pairing is put in by the common A7; it is not an isometry and not CRY-1047's phi. Whether stages-as-pixels is more than a dictionary needs a rule that moves something from H_S to H_S'. Predictions failed: the sign of the three (e_a = -h_a + ..), h_k = e_(five without k) (it is the opposite four). Lead.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1077",
+   "CRY-1049",
+   "CRY-1047",
+   "CRY-901",
+   "CRY-1609",
+   "CRY-899",
+   "CRY-1887",
+   "CRY-1894",
+   "CRY-1893",
+   "CRY-1896",
+   "CRY-1834",
+   "CRY-1064"
+  ]
+ },
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "origin": "ours",
+  "rung": "Eight links",
+  "status": "computed",
+  "weight": "major",
+  "runs": [
+   2166
+  ],
+  "title": "Where a second E8 lives: E_n = E8 + M_n with no glue at every storey; orthogonal to t = 3N - (k-1)(n_1 + n_2) the complement holds A2 + A1, A4, D5, E6, E7, E8 at E12 to E17: E17 = E8 + E8' + Z t, <t,t> = -8, is the first with two orthogonal E8s; there the nine links are the nine pixels isometrically",
+  "statement": "Computed, exact (run 2166; M_n = the complement of E8 in E_n = Z-span of the k = n - 8 null links, Gram 1 - J, checked from core for n = 9..20; observer's side). STRUCTURE. det(1 - J_k) = 9 - n = det E_n, so E_n = E8 + M_n, a direct sum, for every n (core/spacetime has M_n = U + A_(n-10)). Roots (norm 2) of M_n: none at n = 9, two at n = 10, infinitely many from n = 11 (by hand: (1, -1, c) on three links for every c); at E16 by level A = sum of coefficients: 56, 168, 756, 3472 for A = 0..3. Orthogonal to the observer's time N: exactly A_(n-9), the steps. Orthogonal to t = 3N - (k-1)(n_1 + n_2), <t,t> = (k-1)(k-10) (roots enumerated with a proven bound on A): A2 + A1 (8) at n = 12, A4 (20), D5 (40), E6 (72), E7 (126), E8 (240) at n = 17, with index of (roots + Zt) in M_n 2, 5, 4, 1, 2, 1; at n = 18 t is null and the roots orthogonal to it are 240 modulo t (an affine E8); at n = 19 <t,t> = +10 = gcd(t.M), so M_19 = (even unimodular of signature (9,1)) + <10>. E17 = E8 + E8' + Z t with t = (-5,-5,3,3,3,3,3,3,3) on the nine links, <t,t> = -8, t.M_17 = 8Z: no glue between the two E8s; the links are (a vector of E8') + c t, c = 2, 2, 1, .., 1. A positive lattice of rank 8 needs n >= 17, so no E8 and no nine mutually adjacent points at E16; there the complement holds the A7 of the steps (index 8 with N) and an E7 of 126 lattice roots (t = (-4,-4,3,..,3), norm -14, index 2; 32 roots, A5 + A1, in common with the steps), not CRY-1089's half-integral E7. At E17 also: <n_i - N/9, n_j - N/9> = delta_ij - 1/9, the Gram of the nine pixels about their centre (CRY-1887), and the 72 steps with the 168 vectors +-(n_i + n_j + n_k - N/3) are 240 vectors of norm 2 orthogonal to N with E8's products (|n_i + n_j + n_k - (3/k)N|^2 = (3k - 9)/k = 2 only at k = 9); the triples have thirds, so this E8 is rational, a different one from E8'. NOT shown: other time axes; how E8' sits against the rational E8; a classification of the roots of M_n; anything physical for E17 (it is not one of the storeys that carry a step, CRY-1516); nothing in Lean.",
+  "open": "E16 has no room for a second holon; E17 has, joined to the first by nothing but one time-like line. Next: the 126 four-link stages at E17 and the 240 vectors in each; whether the second E8's roots are the first's edges and triangles seen from the other time axis. The last item (nine links = nine pixels) was added after the first pass, not predicted. Lead.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1064",
+   "CRY-1609",
+   "CRY-1089",
+   "CRY-1887",
+   "CRY-1516",
+   "CRY-955",
+   "CRY-1025",
+   "CRY-1029"
+  ]
+ },
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "origin": "ours",
+  "rung": "The nucleus in units of E8",
+  "status": "computed",
+  "weight": "minor",
+  "runs": [
+   2166
+  ],
+  "title": "A root in the 70 stages, by the pairing of places with links: a place is null in 35 stages and at rest in 35 (m^2 = 4/3); a three-filler rests in 5 stages (16/27), a six-filler in 15 (4/27), a closed four's sum in 35 (16/3); a mover is never time-like; no root is a moving body in any stage",
+  "statement": "Computed, exact (run 2166; a READING of the pairing n_i <-> h_i of the companion record: x = sum a_i h_i is read as sum a_i n_i and projected orthogonally on the four links of a stage S; m^2 = T^2 - sum f_i^2 on its coefficients, the papers' form; proton and neutron roots are the tick's-frame names of CRY-1873, CRY-1885). REPRODUCED: CRY-1518's numbers for a body at rest in a stage sharing k links with ours: (M/m)^2 = 10/9, 23/18, 3/2, 16/9; v = 3/13, sqrt3/7, 1/5, 0; E/m = (16 - k)/12. NEW, per root over the 70 stages: +-place: null in the 35 stages that hold its link, at rest with m^2 = 4/3 in the other 35; mover: space-like 2 in 15, 2/3 in 40, nothing in 15; three-filler (the ten proton roots among them): at rest with m^2 = 16/27 in the 5 stages made of four of the five links it does not fill, space-like in 65; six-filler (the ten neutron roots among them): at rest with m^2 = 4/27 in 15, space-like in 55; a closed four's sum 2h_k: null in 35, at rest with m^2 = 16/3 in 35, among them the stage of the other four of the five places, which is the four's own frame class p + p' mod 2. Every time-like projection of a root is at rest (240 x 70): no root is a moving body in any stage; the five stages where a three-filler rests share sheets two by two and in their other neighbours it is space-like. With CRY-1047's map phi instead: a four e_S rests in 2 stages (m^2 = 1/3). NOT shown: that the pairing or the projection is what an observer reads; any tie of these m^2 to measured masses (none looked for); proton and neutron differ here only because one set of eight places was chosen (the tick exchanges the two sets).",
+  "open": "The brief's expectation 'at rest in one space-time and moving in the neighbours' failed for single roots. Crossing with speed is CRY-1518's statement about bodies (sums of links). Whether the 5 against 15 stages of the two nucleon roots means anything is open; with the other set of eight the two swap. Lead.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1518",
+   "CRY-918",
+   "CRY-1047",
+   "CRY-1873",
+   "CRY-1885",
+   "CRY-1887",
+   "CRY-1897",
+   "CRY-1611"
+  ]
+ }
+]

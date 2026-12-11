@@ -1,0 +1,612 @@
+{
+  "walsh_matrix_verified": true,
+  "charpoly_verified": true,
+  "charpoly_factors": "(lam - 1)*(lam + 1)*(lam^2 - 2*C*lam + 1)*(lam^4 - 2*Pi*lam^2 + 1)",
+  "vp_walsh_cs": [
+    "-4*cx**2*cy**2*cz**2 + 2*cx**2*cy**2 + 2*cx**2*cz**2 - cx**2 + 2*cy**2*cz**2 - cy**2 - cz**2 + 1",
+    "sx*sy*sz",
+    "-sx*(2*cx*cy**2*cz**2 - cx*cy**2 - cx*cz**2 + cx - cy*cz)",
+    "-sy*(cx**2*cy - cx*cz + cy*cz**2 - cy)",
+    "-sz*(2*cx**2*cy**2*cz - cx**2*cz - cx*cy - cy**2*cz + cz)",
+    "-cx*sx*(2*cy**2*cz**2 - cy**2 - cz**2)",
+    "cy*sy*(cx - cz)*(cx + cz)",
+    "cz*sz*(2*cx**2*cy**2 - cx**2 - cy**2)"
+  ],
+  "vm_walsh_cs": [
+    "-4*cx**2*cy**2*cz**2 + 2*cx**2*cy**2 + 2*cx**2*cz**2 - cx**2 + 2*cy**2*cz**2 - cy**2 - cz**2 + 1",
+    "-sx*sy*sz",
+    "-sx*(2*cx*cy**2*cz**2 - cx*cy**2 - cx*cz**2 + cx + cy*cz)",
+    "-sy*(cx**2*cy + cx*cz + cy*cz**2 - cy)",
+    "-sz*(2*cx**2*cy**2*cz - cx**2*cz + cx*cy - cy**2*cz + cz)",
+    "-cx*sx*(2*cy**2*cz**2 - cy**2 - cz**2)",
+    "cy*sy*(cx - cz)*(cx + cz)",
+    "cz*sz*(2*cx**2*cy**2 - cx**2 - cy**2)"
+  ],
+  "vp_link_cs_times_sqrt8": [
+    "-4*cx**2*cy**2*cz**2 + 2*cx**2*cy**2 + 2*cx**2*cz**2 - cx**2 - 4*cx*cy**2*cz**2*sx + 2*cx*cy**2*sx + cx*cy*sz + 2*cx*cz**2*sx + cx*cz*sy - cx*sx + 2*cy**2*cz**2 - cy**2 - 2*cy*cz**2*sy + cy*cz*sx + cy*sy - cz**2 - cz*sz + sx*sy*sz + 1",
+    "-4*cx**2*cy**2*cz**2 + 2*cx**2*cy**2 + 2*cx**2*cz**2 - cx**2 + 4*cx*cy**2*cz**2*sx - 2*cx*cy**2*sx + cx*cy*sz - 2*cx*cz**2*sx - cx*cz*sy + cx*sx + 2*cy**2*cz**2 - cy**2 + 2*cy*cz**2*sy - cy*cz*sx - cy*sy - cz**2 - cz*sz + sx*sy*sz + 1",
+    "-4*cx**2*cy**2*cz**2 + 2*cx**2*cy**2 + 2*cx**2*cz**2 - cx**2 - 4*cx*cy**2*cz**2*sx + 2*cx*cy**2*sx - cx*cy*sz + 2*cx*cz**2*sx - cx*cz*sy - cx*sx + 2*cy**2*cz**2 - cy**2 + 2*cy*cz**2*sy + cy*cz*sx - cy*sy - cz**2 + cz*sz + sx*sy*sz + 1",
+    "-4*cx**2*cy**2*cz**2 + 2*cx**2*cy**2 + 2*cx**2*cz**2 - cx**2 + 4*cx*cy**2*cz**2*sx - 2*cx*cy**2*sx - cx*cy*sz - 2*cx*cz**2*sx + cx*cz*sy + cx*sx + 2*cy**2*cz**2 - cy**2 - 2*cy*cz**2*sy - cy*cz*sx + cy*sy - cz**2 + cz*sz + sx*sy*sz + 1",
+    "-4*cx**2*cy**2*cz**2 - 4*cx**2*cy**2*cz*sz + 2*cx**2*cy**2 - 2*cx**2*cy*sy + 2*cx**2*cz**2 + 2*cx**2*cz*sz - cx**2 + cx*cy*sz + cx*cz*sy - cx*sx + 2*cy**2*cz**2 + 2*cy**2*cz*sz - cy**2 + cy*cz*sx + cy*sy - cz**2 - cz*sz - sx*sy*sz + 1",
+    "-4*cx**2*cy**2*cz**2 - 4*cx**2*cy**2*cz*sz + 2*cx**2*cy**2 + 2*cx**2*cy*sy + 2*cx**2*cz**2 + 2*cx**2*cz*sz - cx**2 + cx*cy*sz - cx*cz*sy + cx*sx + 2*cy**2*cz**2 + 2*cy**2*cz*sz - cy**2 - cy*cz*sx - cy*sy - cz**2 - cz*sz - sx*sy*sz + 1",
+    "-4*cx**2*cy**2*cz**2 + 4*cx**2*cy**2*cz*sz + 2*cx**2*cy**2 + 2*cx**2*cy*sy + 2*cx**2*cz**2 - 2*cx**2*cz*sz - cx**2 - cx*cy*sz - cx*cz*sy - cx*sx + 2*cy**2*cz**2 - 2*cy**2*cz*sz - cy**2 + cy*cz*sx - cy*sy - cz**2 + cz*sz - sx*sy*sz + 1",
+    "-4*cx**2*cy**2*cz**2 + 4*cx**2*cy**2*cz*sz + 2*cx**2*cy**2 - 2*cx**2*cy*sy + 2*cx**2*cz**2 - 2*cx**2*cz*sz - cx**2 - cx*cy*sz + cx*cz*sy + cx*sx + 2*cy**2*cz**2 - 2*cy**2*cz*sz - cy**2 - cy*cz*sx + cy*sy - cz**2 + cz*sz - sx*sy*sz + 1"
+  ],
+  "vm_link_cs_times_sqrt8": [
+    "-4*cx**2*cy**2*cz**2 + 2*cx**2*cy**2 + 2*cx**2*cz**2 - cx**2 - 4*cx*cy**2*cz**2*sx + 2*cx*cy**2*sx - cx*cy*sz + 2*cx*cz**2*sx - cx*cz*sy - cx*sx + 2*cy**2*cz**2 - cy**2 - 2*cy*cz**2*sy - cy*cz*sx + cy*sy - cz**2 - cz*sz - sx*sy*sz + 1",
+    "-4*cx**2*cy**2*cz**2 + 2*cx**2*cy**2 + 2*cx**2*cz**2 - cx**2 + 4*cx*cy**2*cz**2*sx - 2*cx*cy**2*sx - cx*cy*sz - 2*cx*cz**2*sx + cx*cz*sy + cx*sx + 2*cy**2*cz**2 - cy**2 + 2*cy*cz**2*sy + cy*cz*sx - cy*sy - cz**2 - cz*sz - sx*sy*sz + 1",
+    "-4*cx**2*cy**2*cz**2 + 2*cx**2*cy**2 + 2*cx**2*cz**2 - cx**2 - 4*cx*cy**2*cz**2*sx + 2*cx*cy**2*sx + cx*cy*sz + 2*cx*cz**2*sx + cx*cz*sy - cx*sx + 2*cy**2*cz**2 - cy**2 + 2*cy*cz**2*sy - cy*cz*sx - cy*sy - cz**2 + cz*sz - sx*sy*sz + 1",
+    "-4*cx**2*cy**2*cz**2 + 2*cx**2*cy**2 + 2*cx**2*cz**2 - cx**2 + 4*cx*cy**2*cz**2*sx - 2*cx*cy**2*sx + cx*cy*sz - 2*cx*cz**2*sx - cx*cz*sy + cx*sx + 2*cy**2*cz**2 - cy**2 - 2*cy*cz**2*sy + cy*cz*sx + cy*sy - cz**2 + cz*sz - sx*sy*sz + 1",
+    "-4*cx**2*cy**2*cz**2 - 4*cx**2*cy**2*cz*sz + 2*cx**2*cy**2 - 2*cx**2*cy*sy + 2*cx**2*cz**2 + 2*cx**2*cz*sz - cx**2 - cx*cy*sz - cx*cz*sy - cx*sx + 2*cy**2*cz**2 + 2*cy**2*cz*sz - cy**2 - cy*cz*sx + cy*sy - cz**2 - cz*sz + sx*sy*sz + 1",
+    "-4*cx**2*cy**2*cz**2 - 4*cx**2*cy**2*cz*sz + 2*cx**2*cy**2 + 2*cx**2*cy*sy + 2*cx**2*cz**2 + 2*cx**2*cz*sz - cx**2 - cx*cy*sz + cx*cz*sy + cx*sx + 2*cy**2*cz**2 + 2*cy**2*cz*sz - cy**2 + cy*cz*sx - cy*sy - cz**2 - cz*sz + sx*sy*sz + 1",
+    "-4*cx**2*cy**2*cz**2 + 4*cx**2*cy**2*cz*sz + 2*cx**2*cy**2 + 2*cx**2*cy*sy + 2*cx**2*cz**2 - 2*cx**2*cz*sz - cx**2 + cx*cy*sz + cx*cz*sy - cx*sx + 2*cy**2*cz**2 - 2*cy**2*cz*sz - cy**2 - cy*cz*sx - cy*sy - cz**2 + cz*sz + sx*sy*sz + 1",
+    "-4*cx**2*cy**2*cz**2 + 4*cx**2*cy**2*cz*sz + 2*cx**2*cy**2 - 2*cx**2*cy*sy + 2*cx**2*cz**2 - 2*cx**2*cz*sz - cx**2 + cx*cy*sz - cx*cz*sy + cx*sx + 2*cy**2*cz**2 - 2*cy**2*cz*sz - cy**2 + cy*cz*sx + cy*sy - cz**2 + cz*sz + sx*sy*sz + 1"
+  ],
+  "vp_norm_sq": "(1 - C)*(1 - Pi)",
+  "vm_norm_sq": "(1 + C)*(1 - Pi)",
+  "vp_x_axis_walsh": [
+    "-(cx - 1)*(cx + 1)/sx",
+    "0",
+    "1 - cx",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "vm_x_axis_walsh": [
+    "-(cx - 1)*(cx + 1)/sx",
+    "0",
+    "-cx - 1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "vp_face_diag_walsh": [
+    "-2*c**2*(c - 1)*(c + 1)",
+    "0",
+    "-c*s*(c - 1)*(c + 1)",
+    "-c*s*(c - 1)*(c + 1)",
+    "0",
+    "-c*s*(c - 1)*(c + 1)",
+    "c*s*(c - 1)*(c + 1)",
+    "0"
+  ],
+  "vm_face_diag_walsh": [
+    "-2*c**2*(c - 1)*(c + 1)",
+    "0",
+    "-c*s*(c**2 + 1)",
+    "-c*s*(c**2 + 1)",
+    "0",
+    "-c*s*(c - 1)*(c + 1)",
+    "c*s*(c - 1)*(c + 1)",
+    "0"
+  ],
+  "vp_body_diag_walsh": [
+    "-(c - 1)*(c + 1)*(4*c**4 - 2*c**2 + 1)",
+    "-s*(c - 1)*(c + 1)",
+    "-c*s*(c - 1)*(2*c**3 + 2*c**2 - 1)",
+    "-c*s*(c - 1)*(2*c + 1)",
+    "-c*s*(c - 1)*(2*c**3 + 2*c**2 - 1)",
+    "-2*c**3*s*(c - 1)*(c + 1)",
+    "0",
+    "2*c**3*s*(c - 1)*(c + 1)"
+  ],
+  "vm_body_diag_walsh": [
+    "-(c - 1)*(c + 1)*(4*c**4 - 2*c**2 + 1)",
+    "s*(c - 1)*(c + 1)",
+    "-c*s*(c + 1)*(2*c**3 - 2*c**2 + 1)",
+    "-c*s*(c + 1)*(2*c - 1)",
+    "-c*s*(c + 1)*(2*c**3 - 2*c**2 + 1)",
+    "-2*c**3*s*(c - 1)*(c + 1)",
+    "0",
+    "2*c**3*s*(c - 1)*(c + 1)"
+  ],
+  "high_symmetry_bases_walsh": {
+    "origin_(0,0,0)": {
+      "dim_plus1": 5,
+      "dim_minus1": 3,
+      "basis_plus1_walsh": [
+        [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "basis_minus1_walsh": [
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    "(2pi,0,0)": {
+      "dim_plus1": 3,
+      "dim_minus1": 5,
+      "basis_plus1_walsh": [
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "basis_minus1_walsh": [
+        [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      ]
+    },
+    "(pi,pi,0)": {
+      "dim_plus1": 3,
+      "dim_minus1": 3,
+      "basis_plus1_walsh": [
+        [
+          "0",
+          "-1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "-1",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ]
+      ],
+      "basis_minus1_walsh": [
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "-1",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ]
+      ]
+    },
+    "(pi,0,0)": {
+      "dim_plus1": 1,
+      "dim_minus1": 1,
+      "basis_plus1_walsh": [
+        [
+          "1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "basis_minus1_walsh": [
+        [
+          "-1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    "(pi,pi,pi)": {
+      "dim_plus1": 1,
+      "dim_minus1": 1,
+      "basis_plus1_walsh": [
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "basis_minus1_walsh": [
+        [
+          "-1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ]
+    }
+  },
+  "q_weight_numerator_both_bands": "-(2*cx**2*cy**2*cz**2 - cx**2*cy**2 - cx**2*cz**2 - cy**2*cz**2 + 1)*(4*cx**2*cy**2*cz**2 - 2*cx**2*cy**2 - 2*cx**2*cz**2 + cx**2 - 2*cy**2*cz**2 + cy**2 + cz**2 - 1)",
+  "special_momenta_dims": {
+    "generic_(0.3,0.5,0.7)": {
+      "C": 0.89995,
+      "Pi": 0.641233,
+      "dim_plus1": 1,
+      "dim_minus1": 1
+    },
+    "axis_(1.0,0,0)": {
+      "C": 0.877583,
+      "Pi": 0.540302,
+      "dim_plus1": 1,
+      "dim_minus1": 1
+    },
+    "face_diag_(1.0,1.0,0)": {
+      "C": 0.770151,
+      "Pi": 0.291927,
+      "dim_plus1": 1,
+      "dim_minus1": 1
+    },
+    "body_diag_(1.0,1.0,1.0)": {
+      "C": 0.675871,
+      "Pi": 0.157729,
+      "dim_plus1": 1,
+      "dim_minus1": 1
+    },
+    "origin_(0,0,0)": {
+      "C": 1.0,
+      "Pi": 1.0,
+      "dim_plus1": 5,
+      "dim_minus1": 3
+    },
+    "C_-1_(2pi,0,0)": {
+      "C": -1.0,
+      "Pi": 1.0,
+      "dim_plus1": 3,
+      "dim_minus1": 5
+    },
+    "C_+1_(2pi,2pi,0)": {
+      "C": 1.0,
+      "Pi": 1.0,
+      "dim_plus1": 5,
+      "dim_minus1": 3
+    },
+    "C_-1_(2pi,2pi,2pi)": {
+      "C": -1.0,
+      "Pi": 1.0,
+      "dim_plus1": 3,
+      "dim_minus1": 5
+    },
+    "Pi_+1_C_0_(pi,pi,0)": {
+      "C": 0.0,
+      "Pi": 1.0,
+      "dim_plus1": 3,
+      "dim_minus1": 3
+    },
+    "Pi_-1_C_0_(pi,0,0)": {
+      "C": 0.0,
+      "Pi": -1.0,
+      "dim_plus1": 1,
+      "dim_minus1": 1
+    },
+    "Pi_-1_C_0_(pi,pi,pi)": {
+      "C": 0.0,
+      "Pi": -1.0,
+      "dim_plus1": 1,
+      "dim_minus1": 1
+    }
+  },
+  "bloch_current_p_max": 8.126244725716197e-17,
+  "bloch_current_m_max": 1.0396234226822743e-16,
+  "bloch_current_pm_offdiag_max": 0.49216747540784866,
+  "link_pair_imbalance_p_max": 0.4977445206951337,
+  "link_pair_imbalance_m_max": 0.4936052248585047,
+  "walsh_sector_weights": {
+    "axis_(1,0,0)": {
+      "plus1": {
+        "w_1plus": 0.938791,
+        "w_1minus": 0.0,
+        "w_phi": 0.061209,
+        "w_phi_minus": 0.0
+      },
+      "minus1": {
+        "w_1plus": 0.061209,
+        "w_1minus": 0.0,
+        "w_phi": 0.938791,
+        "w_phi_minus": 0.0
+      }
+    },
+    "face_(1,1,0)": {
+      "plus1": {
+        "w_1plus": 0.770151,
+        "w_1minus": 0.0,
+        "w_phi": 0.114924,
+        "w_phi_minus": 0.114924
+      },
+      "minus1": {
+        "w_1plus": 0.100002,
+        "w_1minus": 0.0,
+        "w_phi": 0.885076,
+        "w_phi_minus": 0.014923
+      }
+    },
+    "body_(1,1,1)": {
+      "plus1": {
+        "w_1plus": 0.649643,
+        "w_1minus": 0.044479,
+        "w_phi": 0.143333,
+        "w_phi_minus": 0.162546
+      },
+      "minus1": {
+        "w_1plus": 0.125647,
+        "w_1minus": 0.008603,
+        "w_phi": 0.834313,
+        "w_phi_minus": 0.031438
+      }
+    },
+    "generic_(0.3,0.5,0.7)": {
+      "plus1": {
+        "w_1plus": 0.896465,
+        "w_1minus": 0.004477,
+        "w_phi": 0.049222,
+        "w_phi_minus": 0.049835
+      },
+      "minus1": {
+        "w_1plus": 0.047207,
+        "w_1minus": 0.000236,
+        "w_phi": 0.949933,
+        "w_phi_minus": 0.002624
+      }
+    }
+  },
+  "cls_real_space_vstar": {
+    "plus1": {
+      "eigenvalue_residual_max": 1.1278938727534592e-16,
+      "active_half_step_sites": 29,
+      "active_link_amplitudes": 160,
+      "bounding_box_half_steps": [
+        5,
+        5,
+        5
+      ],
+      "max_imag_part": 0.5
+    },
+    "minus1": {
+      "eigenvalue_residual_max": 1.1796119636642288e-16,
+      "active_half_step_sites": 29,
+      "active_link_amplitudes": 160,
+      "bounding_box_half_steps": [
+        5,
+        5,
+        5
+      ],
+      "max_imag_part": 0.5
+    }
+  },
+  "maxwell_witness_overlap_plus1": 8.441528768080324e-17,
+  "maxwell_witness_overlap_minus1": 5.790547498447947e-16,
+  "dirac_octet_q_frozen_overlap": {
+    "k_0": {
+      "dim_plus1": 5,
+      "dim_minus1": 3,
+      "tr_q_Pplus": 4.000000000000001,
+      "tr_q_Pminus": 0.0,
+      "frac_of_q_frozen": 1.0000000000000002
+    },
+    "axis_(1,0,0)": {
+      "dim_plus1": 1,
+      "dim_minus1": 1,
+      "tr_q_Pplus": 0.0,
+      "tr_q_Pminus": -1.3877787807814457e-17,
+      "frac_of_q_frozen": -3.469446951953614e-18
+    },
+    "face_(1,1,0)": {
+      "dim_plus1": 1,
+      "dim_minus1": 1,
+      "tr_q_Pplus": 0.1149244235329649,
+      "tr_q_Pminus": 0.014922593590374886,
+      "frac_of_q_frozen": 0.03246175428083495
+    },
+    "body_(1,1,1)": {
+      "dim_plus1": 1,
+      "dim_minus1": 1,
+      "tr_q_Pplus": 0.2070248477646796,
+      "tr_q_Pminus": 0.04004049361403751,
+      "frac_of_q_frozen": 0.06176633534467928
+    },
+    "generic_(0.3,0.5,0.7)": {
+      "dim_plus1": 1,
+      "dim_minus1": 1,
+      "tr_q_Pplus": 0.05431295563867738,
+      "tr_q_Pminus": 0.002860091297100627,
+      "frac_of_q_frozen": 0.0142932617339445
+    },
+    "(pi,pi,0)": {
+      "dim_plus1": 3,
+      "dim_minus1": 3,
+      "tr_q_Pplus": 1.5,
+      "tr_q_Pminus": 1.5,
+      "frac_of_q_frozen": 0.75
+    }
+  },
+  "elapsed_seconds": 8.931
+}

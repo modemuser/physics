@@ -1,0 +1,151 @@
+=== ITEM 1: definitions and the radiation temperature under each reading
+T_c: 1/T_c = ln(alpha/omega) = ln N (CRY-1382, Lean; counted side)
+N = alpha/omega = exp(-2 phi) (CRY-1312); psi = 2 omega, ruler psi^2 (CRY-640, CRY-1510)
+clock ratio N1/N2 = exp(2(phi2 - phi1)) (CRY-1356, Lean); E := m N per tick, local frequency E/N (CRY-1356)
+example omega_then = 1/1101, omega_now = 1/2: N_then = 1100  N_now = 1
+  records' static rule nu_obs/nu_em = N_em/N_obs = 1100 > 1: a BLUEshift (1 + z = N_obs/N_em = 1/1100 )
+  the proposal's 1 + z = N_then/N_now = 1100 : the same number with the opposite meaning
+photon of comoving wave number k: phase per tick k N/psi^2; wavelength 2 pi psi^2/k places
+  clock ticks                       : local frequency = -k*(omega - 1)/(4*omega**3);  frequency x wavelength/(2 pi) = -(omega - 1)/omega
+  clock own time per tick (alpha)   : local frequency = k/(4*omega**3);  frequency x wavelength/(2 pi) = 1/omega
+  clock event time (N)              : local frequency = k/(4*omega**2);  frequency x wavelength/(2 pi) = 1
+  clock events counted (omega)      : local frequency = -k*(omega - 1)/(4*omega**4);  frequency x wavelength/(2 pi) = -(omega - 1)/omega**2
+T_rad up to a constant, at omega -> 0, 1/1101, 1/2, and as a function of N:
+  T ~ N (the proposal)                              omega->0: oo;  at 1/1101: 1100;  at 1/2: 1;  = N
+  T ~ 1/N (records' static rule, E per tick kept)   omega->0: 0;  at 1/1101: 1/1100;  at 1/2: 1;  = 1/N
+  T ~ N psi = 2 alpha                               omega->0: 2;  at 1/1101: 2200/1101;  at 1/2: 1;  = 2*N/(N + 1)
+  T ~ 1/psi                                         omega->0: oo;  at 1/1101: 1101/2;  at 1/2: 1;  = N/2 + 1/2
+  T ~ 1/psi^2 (ruler; CRY-1398, CRY-1405)           omega->0: oo;  at 1/1101: 1212201/4;  at 1/2: 1;  = (N + 1)**2/4
+map between the two temperatures on the ruler reading: T_rad/T_0 = ((1 + N)/(1 + N_0))^2, N = exp(1/T_c)
+
+=== ITEM 2: the history in the observer's own time
+law in ticks: d omega/dt = c alpha omega.  With d tau = alpha^r omega^s dt: d omega/d tau = c alpha^A omega^B, A = 1 - r, B = 1 - s
+  ticks t                                   : omega(tau) = 1/(1 + exp(-c*tau))   [checked: solves the law, omega(0) = 1/2]
+  (i) own time per tick, d tau = alpha dt   : omega(tau) = exp(c*tau)/2   [checked: solves the law, omega(0) = 1/2]
+  (ii) event time, d tau = N dt             : omega(tau) = 1/(-c*tau + 2)   [checked: solves the law, omega(0) = 1/2]
+  (iii) events counted, dn = omega dt       : omega(tau) = 1 - exp(-c*tau)/2   [checked: solves the law, omega(0) = 1/2]
+
+table: D = (dH/dtau)/H^2;  deceleration means D < -1;  measured (from memory): -2 radiation era, -3/2 matter era, about -0.47 today
+  ticks t                                    a = psi      : H = -c*(omega - 1)               D = omega/(omega - 1)        | 0: 0    1/2: -1    1: -oo  crosses -1 at omega = [1/2]
+  ticks t                                    a = psi^2    : H = -2*c*(omega - 1)             D = omega/(2*(omega - 1))    | 0: 0    1/2: -1/2  1: -oo  crosses -1 at omega = [2/3]
+  ticks t                                    a = 1/N      : H = c                            D = 0                        | 0: 0    1/2: 0     1: 0    crosses -1 at omega = []
+  ticks t                                    a = 1/(N psi): H = c*omega                      D = (1 - omega)/omega        | 0: oo   1/2: 1     1: 0    crosses -1 at omega = []
+  (i) own time per tick, d tau = alpha dt    a = psi      : H = c                            D = 0                        | 0: 0    1/2: 0     1: 0    crosses -1 at omega = []
+  (i) own time per tick, d tau = alpha dt    a = psi^2    : H = 2*c                          D = 0                        | 0: 0    1/2: 0     1: 0    crosses -1 at omega = []
+  (i) own time per tick, d tau = alpha dt    a = 1/N      : H = -c/(omega - 1)               D = omega                    | 0: 0    1/2: 1/2   1: 1    crosses -1 at omega = []
+  (i) own time per tick, d tau = alpha dt    a = 1/(N psi): H = -c*omega/(omega - 1)         D = 1/omega                  | 0: oo   1/2: 2     1: 1    crosses -1 at omega = []
+  (ii) event time, d tau = N dt              a = psi      : H = c*omega                      D = 1                        | 0: 1    1/2: 1     1: 1    crosses -1 at omega = []
+  (ii) event time, d tau = N dt              a = psi^2    : H = 2*c*omega                    D = 1/2                      | 0: 1/2  1/2: 1/2   1: 1/2  crosses -1 at omega = []
+  (ii) event time, d tau = N dt              a = 1/N      : H = -c*omega/(omega - 1)         D = 1                        | 0: 1    1/2: 1     1: 1    crosses -1 at omega = []
+  (ii) event time, d tau = N dt              a = 1/(N psi): H = -c*omega**2/(omega - 1)      D = (2 - omega)/omega        | 0: oo   1/2: 3     1: 1    crosses -1 at omega = []
+  (iii) events counted, dn = omega dt        a = psi      : H = -c*(omega - 1)/omega         D = 1/(omega - 1)            | 0: -1   1/2: -2    1: -oo  crosses -1 at omega = []
+  (iii) events counted, dn = omega dt        a = psi^2    : H = -2*c*(omega - 1)/omega       D = 1/(2*(omega - 1))        | 0: -1/2 1/2: -1    1: -oo  crosses -1 at omega = [1/2]
+  (iii) events counted, dn = omega dt        a = 1/N      : H = c/omega                      D = omega - 1                | 0: -1   1/2: -1/2  1: 0    crosses -1 at omega = []
+  (iii) events counted, dn = omega dt        a = 1/(N psi): H = c                            D = 0                        | 0: 0    1/2: 0     1: 0    crosses -1 at omega = []
+CRY-1410's +1/2 reproduced: H = 2 c omega, D = 1/2 for [('(ii) event time, d tau = N dt', 'psi^2')]
+general formula checked at five points (numerically; sympy did not simplify the symbolic powers): D = [-(A-1)/alpha + (B-1)/omega + (q-p)/(p alpha + q omega)] alpha omega/(p alpha + q omega)
+nearest cell: events counted, a = 1/N: alpha = e^(-cn)/2, a = 2 e^(cn) - 1, H = c/omega = c (1 + 1/a), D = -alpha, q = -omega
+
+=== SCAN (a guide, not a result): d tau = alpha^r omega^s dt, r, s in -2..2, four lengths
+  D(0) = -2 and -1 < D(1/2) < 0:  d tau = alpha^1 omega^2 dt, a = 1/N: D = 3*omega - 2, at 1/2: -1/2, crosses -1 at omega = ['1/3']
+  members found: 1 of 100
+
+=== ITEM 3: epochs as shares, and H ~ T^k
+T_0 = 2.3487e-10 MeV (from memory); 1 MeV / T_0 = 4.258e+09; 1 MeV / Planck energy = 8.19e-23
+  a = psi       recombination (z = 1100, from memory) : omega = 0.00045413, N = 2201.0, T_c = 0.1299
+  a = psi       equality (z = 3400, from memory)      : omega = 0.00014702, N = 6801.0, T_c = 0.1133
+  a = psi       nucleosynthesis T = 1 MeV             : omega = 1.1743e-10, N = 8.5155e+9, T_c = 0.04373
+  a = psi       nucleosynthesis T = 0.07 MeV          : omega = 1.6776e-9, N = 5.9609e+8, T_c = 0.04949
+  a = psi^2     recombination (z = 1100, from memory) : omega = 0.015069, N = 65.363, T_c = 0.2392
+  a = psi^2     equality (z = 3400, from memory)      : omega = 0.0085737, N = 115.64, T_c = 0.2105
+  a = psi^2     nucleosynthesis T = 1 MeV             : omega = 7.6627e-6, N = 1.305e+5, T_c = 0.0849
+  a = psi^2     nucleosynthesis T = 0.07 MeV          : omega = 2.8962e-5, N = 34527.0, T_c = 0.0957
+  a = 1/N       recombination (z = 1100, from memory) : omega = 0.00090744, N = 1101.0, T_c = 0.1428
+  a = 1/N       equality (z = 3400, from memory)      : omega = 0.00029394, N = 3401.0, T_c = 0.123
+  a = 1/N       nucleosynthesis T = 1 MeV             : omega = 2.3487e-10, N = 4.2578e+9, T_c = 0.0451
+  a = 1/N       nucleosynthesis T = 0.07 MeV          : omega = 3.3552e-9, N = 2.9804e+8, T_c = 0.05125
+  a = 1/(N psi) recombination (z = 1100, from memory) : not reached (a >= 1/2 always: T_rad <= 2 T_0)
+  a = 1/(N psi) equality (z = 3400, from memory)      : not reached (a >= 1/2 always: T_rad <= 2 T_0)
+  a = 1/(N psi) nucleosynthesis T = 1 MeV             : not reached (a >= 1/2 always: T_rad <= 2 T_0)
+  a = 1/(N psi) nucleosynthesis T = 0.07 MeV          : not reached (a >= 1/2 always: T_rad <= 2 T_0)
+powers k in H ~ T^k at omega -> 0 with T ~ 1/a (k = -D(0); needed: 2):
+  ticks t                                    a = psi      : k = 0
+  ticks t                                    a = psi^2    : k = 0
+  ticks t                                    a = 1/N      : k = 0
+  ticks t                                    a = 1/(N psi): k = none (a does not go to 0)
+  (i) own time per tick, d tau = alpha dt    a = psi      : k = 0
+  (i) own time per tick, d tau = alpha dt    a = psi^2    : k = 0
+  (i) own time per tick, d tau = alpha dt    a = 1/N      : k = 0
+  (i) own time per tick, d tau = alpha dt    a = 1/(N psi): k = none (a does not go to 0)
+  (ii) event time, d tau = N dt              a = psi      : k = -1
+  (ii) event time, d tau = N dt              a = psi^2    : k = -1/2
+  (ii) event time, d tau = N dt              a = 1/N      : k = -1
+  (ii) event time, d tau = N dt              a = 1/(N psi): k = none (a does not go to 0)
+  (iii) events counted, dn = omega dt        a = psi      : k = 1
+  (iii) events counted, dn = omega dt        a = psi^2    : k = 1/2
+  (iii) events counted, dn = omega dt        a = 1/N      : k = 1
+  (iii) events counted, dn = omega dt        a = 1/(N psi): k = none (a does not go to 0)
+
+=== ITEM 4: the helium fraction by the standard freeze-out estimate (crude)
+standard H(1 MeV) = 0.6773 /s; H_0 (from memory) = 2.184e-18 /s
+calibration: weak rate Gamma = G0 T^5 with G0 = 1.8229 /s/MeV^5 so that the standard history gives Y = 0.245 (T_f = 0.7189 MeV)
+  ticks t                                    a = psi      : H(1 MeV) = 4.37e-18 /s (standard/this = 1.55e+17); T_f = 2.992e-04 MeV < 0.07 MeV: still in weak equilibrium when nuclei can form: n/p = e^(-Q/0.07) = 9.46e-09, Y = 1.89e-08
+  ticks t                                    a = psi^2    : H(1 MeV) = 4.37e-18 /s (standard/this = 1.55e+17); T_f = 2.991e-04 MeV < 0.07 MeV: still in weak equilibrium when nuclei can form: n/p = e^(-Q/0.07) = 9.46e-09, Y = 1.89e-08
+  ticks t                                    a = 1/N      : H(1 MeV) = 2.18e-18 /s (standard/this = 3.1e+17); T_f = 2.604e-04 MeV < 0.07 MeV: still in weak equilibrium when nuclei can form: n/p = e^(-Q/0.07) = 9.46e-09, Y = 1.89e-08
+  ticks t                                    a = 1/(N psi): T_rad never exceeds 2 T_0: no nucleosynthesis at all
+  (i) own time per tick, d tau = alpha dt    a = psi      : H(1 MeV) = 2.18e-18 /s (standard/this = 3.1e+17); T_f = 2.604e-04 MeV < 0.07 MeV: still in weak equilibrium when nuclei can form: n/p = e^(-Q/0.07) = 9.46e-09, Y = 1.89e-08
+  (i) own time per tick, d tau = alpha dt    a = psi^2    : H(1 MeV) = 2.18e-18 /s (standard/this = 3.1e+17); T_f = 2.604e-04 MeV < 0.07 MeV: still in weak equilibrium when nuclei can form: n/p = e^(-Q/0.07) = 9.46e-09, Y = 1.89e-08
+  (i) own time per tick, d tau = alpha dt    a = 1/N      : H(1 MeV) = 1.09e-18 /s (standard/this = 6.2e+17); T_f = 2.267e-04 MeV < 0.07 MeV: still in weak equilibrium when nuclei can form: n/p = e^(-Q/0.07) = 9.46e-09, Y = 1.89e-08
+  (i) own time per tick, d tau = alpha dt    a = 1/(N psi): T_rad never exceeds 2 T_0: no nucleosynthesis at all
+  (ii) event time, d tau = N dt              a = psi      : H(1 MeV) = 5.13e-28 /s (standard/this = 1.32e+27); T_f = 2.560e-05 MeV < 0.07 MeV: still in weak equilibrium when nuclei can form: n/p = e^(-Q/0.07) = 9.46e-09, Y = 1.89e-08
+  (ii) event time, d tau = N dt              a = psi^2    : H(1 MeV) = 3.35e-23 /s (standard/this = 2.02e+22); T_f = 7.348e-05 MeV < 0.07 MeV: still in weak equilibrium when nuclei can form: n/p = e^(-Q/0.07) = 9.46e-09, Y = 1.89e-08
+  (ii) event time, d tau = N dt              a = 1/N      : H(1 MeV) = 5.13e-28 /s (standard/this = 1.32e+27); T_f = 2.560e-05 MeV < 0.07 MeV: still in weak equilibrium when nuclei can form: n/p = e^(-Q/0.07) = 9.46e-09, Y = 1.89e-08
+  (ii) event time, d tau = N dt              a = 1/(N psi): T_rad never exceeds 2 T_0: no nucleosynthesis at all
+  (iii) events counted, dn = omega dt        a = psi      : H(1 MeV) = 1.86e-8 /s (standard/this = 3.64e+7); T_f = 1.005e-02 MeV < 0.07 MeV: still in weak equilibrium when nuclei can form: n/p = e^(-Q/0.07) = 9.46e-09, Y = 1.89e-08
+  (iii) events counted, dn = omega dt        a = psi^2    : H(1 MeV) = 2.85e-13 /s (standard/this = 2.38e+12); T_f = 1.426e-03 MeV < 0.07 MeV: still in weak equilibrium when nuclei can form: n/p = e^(-Q/0.07) = 9.46e-09, Y = 1.89e-08
+  (iii) events counted, dn = omega dt        a = 1/N      : H(1 MeV) = 4.65e-9 /s (standard/this = 1.46e+8); T_f = 7.107e-03 MeV < 0.07 MeV: still in weak equilibrium when nuclei can form: n/p = e^(-Q/0.07) = 9.46e-09, Y = 1.89e-08
+  (iii) events counted, dn = omega dt        a = 1/(N psi): T_rad never exceeds 2 T_0: no nucleosynthesis at all
+guide: the nearest cell has H_0 t_0 = 2 ln 2 = 1.3863 with now at omega = 1/2; measured about 0.95 (from memory: 13.8 Gyr, 67.4 km/s/Mpc)
+       and H n' = -ln(alpha)/omega >= 1 for every omega (n' counted from the start)
+
+=== ITEM 5: observer time from omega = 0 to 1/2, the particle horizon, the first dots
+  ticks t                                   : elapsed from omega = 0 to 1/2: infinite
+      a = psi      : integral of d tau / a from the start: infinite
+      a = psi^2    : integral of d tau / a from the start: infinite
+      a = 1/N      : integral of d tau / a from the start: infinite
+      a = 1/(N psi): integral of d tau / a from the start: infinite
+  (i) own time per tick, d tau = alpha dt   : elapsed from omega = 0 to 1/2: infinite
+      a = psi      : integral of d tau / a from the start: infinite
+      a = psi^2    : integral of d tau / a from the start: infinite
+      a = 1/N      : integral of d tau / a from the start: infinite
+      a = 1/(N psi): integral of d tau / a from the start: infinite
+  (ii) event time, d tau = N dt             : elapsed from omega = 0 to 1/2: infinite
+      a = psi      : integral of d tau / a from the start: infinite
+      a = psi^2    : integral of d tau / a from the start: infinite
+      a = 1/N      : integral of d tau / a from the start: infinite
+      a = 1/(N psi): integral of d tau / a from the start: infinite
+  (iii) events counted, dn = omega dt       : elapsed from omega = 0 to 1/2: (log(2))/c
+      a = psi      : integral of d tau / a from the start: infinite
+      a = psi^2    : integral of d tau / a from the start: infinite
+      a = 1/N      : integral of d tau / a from the start: infinite
+      a = 1/(N psi): integral of d tau / a from the start: (1/2)/c
+  counted side, standard order: tick (0..29) of the first dot of each root, by class (E, Q):
+     (0, 30): {0: 2}
+     (10, 20): {0: 4, 1: 2}
+     (14, 16): {0: 32, 1: 12, 2: 8, 3: 4, 4: 4}
+     (15, 15): {0: 26, 1: 10, 2: 8, 3: 4, 4: 2, 5: 2}
+     (16, 14): {0: 28, 1: 14, 2: 6, 3: 6, 4: 2, 5: 2, 6: 2}
+     (18, 12): {0: 20, 1: 14, 2: 8, 3: 4, 4: 2, 5: 2}
+     (24, 6): {0: 2, 1: 2, 2: 2, 3: 2, 4: 2}
+     all 240: {0: 114, 1: 54, 2: 32, 3: 20, 4: 12, 5: 6, 6: 2}; latest first dot at tick 6
+     roots that have had a dot by tick: 0:114 1:168 2:200 3:220 4:232 5:238 6:240
+  counted side, literal order: tick (0..29) of the first dot of each root, by class (E, Q):
+     (0, 30): {0: 2}
+     (10, 20): {0: 4, 1: 2}
+     (14, 16): {0: 32, 1: 12, 2: 8, 3: 4, 4: 4}
+     (15, 15): {0: 26, 1: 10, 2: 8, 3: 4, 4: 2, 5: 2}
+     (16, 14): {0: 28, 1: 14, 2: 6, 3: 6, 4: 2, 5: 2, 6: 2}
+     (18, 12): {0: 20, 1: 14, 2: 8, 3: 4, 4: 2, 5: 2}
+     (24, 6): {0: 2, 1: 2, 2: 2, 3: 2, 4: 2}
+     all 240: {0: 114, 1: 54, 2: 32, 3: 20, 4: 12, 5: 6, 6: 2}; latest first dot at tick 6
+     roots that have had a dot by tick: 0:114 1:168 2:200 3:220 4:232 5:238 6:240

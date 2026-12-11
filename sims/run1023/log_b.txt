@@ -1,0 +1,4 @@
+reading the arriving field: ripple 2.80e-06 -> 3.46e-06, rate -0.0062 per step; field at the centre at the end 2.226e-03; written per step before the ripple 3.9400 (between 3.8191 and 4.0308), after it between 3.8188 and 4.0348
+reading the field at the site: ripple 2.77e-06 -> 3.69e-06, rate -0.0048 per step; field at the centre at the end 2.229e-03; written per step before the ripple 3.9398 (between 3.8176 and 4.0311), after it between 3.8170 and 4.0357
+reading no field of its own: ripple 2.97e-07 -> 2.37e-07, rate -0.0073 per step; field at the centre at the end 2.998e-04; written per step before the ripple 3.9868 (between 3.9868 and 3.9868), after it between 3.9868 and 3.9868
+lone body: writes 0.37849 per step (between 0.37826 and 0.37879; largest change from step to step 1.4e-03 of it); over the forced amount of the law at the field read 1.2145; over m / ruler 1.2879; field read at the centre at the end 0.0207; least amount at any site and step -1.17e-04

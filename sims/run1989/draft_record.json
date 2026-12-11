@@ -1,0 +1,18 @@
+{
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-07",
+  "kind": "result",
+  "rung": "The turn above E8",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "open_class": "lead",
+  "weight": "major",
+  "runs": [1989],
+  "see": ["CRY-1633", "CRY-1634", "CRY-1599", "CRY-1058", "CRY-1059", "CRY-1346", "CRY-1170", "CRY-877", "CRY-1512", "CRY-1049"],
+  "title": "Which ring of the tick the links see, storey by storey: links ticked in turn collect the rings whose period divides the number of links, and E_n's Coxeter element keeps a ring whole exactly when its period divides n - 9; E12 keeps the ring of three; the pattern 1, 1, 2, 4 does not hold row by row",
+  "statement": "Mixed sides: the tick and its rings are machine side; the Coxeter elements of E_n iterate a turn above the stack (a probe). Computed exactly (run 1989; core/; standard order; n = 9..16 and 18; not Lean). STRUCTURE. (1) In E_n = E8 + links, s_10..s_n are the transpositions of neighbouring links and fix E8; s_9 alone couples: (e, c) -> (s_theta e + sigma theta, c_1 - <e, theta> + sigma, c_2, .., c_k), sigma = c_2 + .. + c_k. (2) The tick alone feeds only link 1, over a day by -f (the fixed line) at every storey. (3) Each link its own stack, ticked in turn: link j collects sum of g_t over t = j mod k = <alpha, B_(k,j)>, and the B_(k,j) span the fixed line plus exactly the rings whose period divides k (k = 1..10, 12, 15, 30): E10 two, E11 three, E12 two, E13 five, E14 two and three, E16 two, all at 30 links. (4) The Coxeter element of E_n (tick then s_10..s_n) keeps a ring of period d as an invariant positive subspace with E8 part in that ring exactly when d divides n - 9 (E11 two, E12 three, E13 two, E14 five, E15 two and three, E10 and E16 none); by hand: the other k - 1 links carry powers of the eigenvalue that add to nought. Its exact E8-to-links block over a day mixes all rings. (5) Its link block has characteristic polynomial x^k - x^(k-1) - .. - 1, with no factor x + 1, x^2 + x + 1 or Phi_5. (6) At E12 the frame built from the forms of the fixed line, the ring of two and the ring of three is the same for all places in each of the 22 classes (kind, colour, T3) of the tick's labels, and shares only the day vector with the project's frame, whose span projects on the rings with ranks 1, 1, 2, 3. (7) W on E8 is the permutation (5)(3)(2) of ten objects modulo two fixed lines over Q but not over Z (index 5 both ways). READING: a frame by rings carries hypercharge, weak and colour and no generation. NOT shown: the rule (4) for all n (computed n <= 18, reason by hand); that links are ticked in turn; anything for E16 as a meeting place of the rings (none found: what was tried is these elements only).",
+  "open": "A lead. Why the ring of three is the one E12's Coxeter element keeps (three directions of space), and what its plane (link parts (0,-1,1,0), (1,-1,0,1)) is against colour and the three directions, is the next computation. Other Coxeter orders conjugate the planes; not computed. Not in Lean.",
+  "file": "sims/run1989/lab_notes.md"
+}

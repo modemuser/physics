@@ -1,0 +1,79 @@
+=== S2: Tick W vs E8 Coxeter element c ===
+Preserves CARTAN (M^T C M == C):
+  W_std: preserves_C=True, det=-1, order=30, M^15==-I: False, ker(M-I)=1
+    charpoly = x**8 + 2*x**7 + 2*x**6 + x**5 - x**3 - 2*x**2 - 2*x - 1
+    factored = (x - 1)*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)
+  W_lit: preserves_C=True, det=-1, order=30, M^15==-I: False, ker(M-I)=1
+    charpoly = x**8 + 2*x**7 + 2*x**6 + x**5 - x**3 - 2*x**2 - 2*x - 1
+    factored = (x - 1)*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)
+  c_std: preserves_C=True, det=1, order=30, M^15==-I: True, ker(M-I)=0
+    charpoly = x**8 + x**7 - x**5 - x**4 - x**3 + x + 1
+    factored = x**8 + x**7 - x**5 - x**4 - x**3 + x + 1
+  c_rev: preserves_C=True, det=1, order=30, M^15==-I: True, ker(M-I)=0
+    charpoly = x**8 + x**7 - x**5 - x**4 - x**3 + x + 1
+    factored = x**8 + x**7 - x**5 - x**4 - x**3 + x + 1
+
+Phi_30(x) = x**8 + x**7 - x**5 - x**4 - x**3 + x + 1
+
+Conjugacy checks:
+  det(W_std) = -1, det(c_std) = 1
+  Since det(W) = -1 != +1 = det(c) (and W has eigenvalue +1 while c does not),
+  W is NOT in SO(CARTAN) and CANNOT be conjugate to c in O(CARTAN) or W(E8),
+  nor in GL_8(R)!
+
+Day vector b = (3, 6, 8, 15, 10, 6, 3, 1), <b, b> = 30
+W_std @ b == b: True
+ker(W_std - I) basis = [Matrix([
+[ 3],
+[ 6],
+[ 8],
+[15],
+[10],
+[ 6],
+[ 3],
+[ 1]])]
+ker(c_std - I) = []
+Affine stack shifts W_std^30(a_i, 0) level = -<a_i, b>: [2, 3, 2, -6, 1, 1, 1, 1]
+charpoly(W_std) / (x - 1) factored = (x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)
+
+Root orbits on the 240 E8 roots:
+  W_std: 23 orbits, length histogram = [(2, 1), (3, 2), (5, 6), (6, 2), (10, 4), (15, 6), (30, 2)]
+  c_std: 8 orbits, length histogram = [(30, 8)]
+
+7 (E, Q) count classes (7 distinct pairs):
+  (0, 30): 2 roots
+  (10, 20): 6 roots
+  (14, 16): 60 roots
+  (15, 15): 52 roots
+  (16, 14): 60 roots
+  (18, 12): 50 roots
+  (24, 6): 10 roots
+
+Does W_std preserve (E, Q) on all 240 roots? True
+Does c_std preserve (E, Q) on all 240 roots? False
+
+W_std orbits grouped by (E, Q) and orbit length:
+  (E, Q) = (0, 30): orbit lengths = [2]
+  (E, Q) = (10, 20): orbit lengths = [3, 3]
+  (E, Q) = (14, 16): orbit lengths = [30, 30]
+  (E, Q) = (15, 15): orbit lengths = [6, 6, 10, 10, 10, 10]
+  (E, Q) = (16, 14): orbit lengths = [15, 15, 15, 15]
+  (E, Q) = (18, 12): orbit lengths = [5, 5, 5, 5, 15, 15]
+  (E, Q) = (24, 6): orbit lengths = [5, 5]
+
+c_std orbits grouped by how many (E, Q) classes each orbit hits:
+  c-orbit 0 (len 30): 5 distinct (E,Q) classes -> [((14, 16), 6), ((15, 15), 6), ((16, 14), 10), ((18, 12), 6), ((24, 6), 2)]
+  c-orbit 1 (len 30): 4 distinct (E,Q) classes -> [((14, 16), 10), ((15, 15), 6), ((16, 14), 6), ((18, 12), 8)]
+  c-orbit 2 (len 30): 6 distinct (E,Q) classes -> [((10, 20), 2), ((14, 16), 6), ((15, 15), 2), ((16, 14), 8), ((18, 12), 10), ((24, 6), 2)]
+  c-orbit 3 (len 30): 6 distinct (E,Q) classes -> [((10, 20), 2), ((14, 16), 4), ((15, 15), 12), ((16, 14), 6), ((18, 12), 4), ((24, 6), 2)]
+  c-orbit 4 (len 30): 5 distinct (E,Q) classes -> [((0, 30), 2), ((14, 16), 10), ((15, 15), 10), ((16, 14), 4), ((18, 12), 4)]
+  c-orbit 5 (len 30): 5 distinct (E,Q) classes -> [((14, 16), 4), ((15, 15), 4), ((16, 14), 10), ((18, 12), 10), ((24, 6), 2)]
+  c-orbit 6 (len 30): 5 distinct (E,Q) classes -> [((10, 20), 2), ((14, 16), 6), ((15, 15), 6), ((16, 14), 12), ((18, 12), 4)]
+  c-orbit 7 (len 30): 5 distinct (E,Q) classes -> [((14, 16), 14), ((15, 15), 6), ((16, 14), 4), ((18, 12), 4), ((24, 6), 2)]
+
+If replacing W by c_std in bit definition g_t = <c^t r, theta>: 5 classes:
+  (8, 22): 30 roots
+  (10, 20): 30 roots
+  (14, 16): 60 roots
+  (18, 12): 60 roots
+  (22, 8): 60 roots

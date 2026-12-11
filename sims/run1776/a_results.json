@@ -1,0 +1,157 @@
+{
+ "E12_edges": [
+  [
+   1,
+   3
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   11,
+   12
+  ]
+ ],
+ "det_E12_Cartan": -3,
+ "light_roots": {
+  "total": 1920,
+  "positive": 960,
+  "negative": 960,
+  "mixed": 0
+ },
+ "coefficient_formula_n_j_plus_e": true,
+ "E8_parts_on_links_(all_four_links)": {
+  "forward": {
+   "A3": 48,
+   "M+": 256,
+   "(10,6)": 240,
+   "M-": 256,
+   "D5": 160
+  },
+  "backward": {
+   "A3": 48,
+   "M-": 256,
+   "(10,6)": 240,
+   "M+": 256,
+   "D5": 160
+  }
+ },
+ "current_same_for_opposite_root": true,
+ "distinct_currents": 960,
+ "edges_per_link_with_forward_label": {
+  "M+": 64,
+  "M-": 64,
+  "D5": 40,
+  "A3": 12,
+  "(10,6)": 60
+ },
+ "minus_one_in_W(E8)_as_8_orthogonal_reflections": true,
+ "E8_root_reflections_fix_n_j": true,
+ "M_gram": [
+  [
+   0,
+   -1,
+   -1,
+   -1
+  ],
+  [
+   -1,
+   0,
+   -1,
+   -1
+  ],
+  [
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  [
+   -1,
+   -1,
+   -1,
+   0
+  ]
+ ],
+ "M_det": -3,
+ "M_gram_eigenvalues": {
+  "-3": 1,
+  "1": 3
+ },
+ "boost": {
+  "matrix": [
+   [
+    -2,
+    -13,
+    -8,
+    -18
+   ],
+   [
+    -2,
+    -10,
+    -7,
+    -16
+   ],
+   [
+    0,
+    2,
+    2,
+    3
+   ],
+   [
+    1,
+    4,
+    2,
+    6
+   ]
+  ],
+  "integral": true,
+  "preserves_form": true,
+  "charpoly": "(lambda - 1)*(lambda + 1)*(lambda**2 + 4*lambda + 1)",
+  "eigenvalues": [
+   "1",
+   "-1",
+   "-2 - sqrt(3)",
+   "-2 + sqrt(3)"
+  ]
+ },
+ "boost_on_w": [
+  -41,
+  -35,
+  7,
+  13
+ ]
+}

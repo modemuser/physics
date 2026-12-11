@@ -1,0 +1,268 @@
+Run 1982. What is still by hand in the masses: the kept sector of a lifted mirror, and the joining pair holding X. Exact; tick's-frame labels; one colour; standard bracket sign.
+
+=== 1. The lifts and their orders (on the 240 root vectors; the Weyl part on the Cartan is a function of the root permutation, so this is the order on the 248) ===
+  n14: automorphism True; order 4; order on the roots 2; fixes 126 roots
+  n23: automorphism True; order 4; order on the roots 2; fixes 126 roots
+  h2: automorphism True; order 4; order on the roots 2; fixes 126 roots
+  C4: automorphism True; order 8; order on the roots 4; fixes 40 roots
+  tick: automorphism True; order 30; order on the roots 30; fixes 0 roots
+  W^6: automorphism True; order 5; order on the roots 5; fixes 20 roots
+  W^15: automorphism True; order 2; order on the roots 2; fixes 126 roots
+  turn3: automorphism True; order 3; order on the roots 3; fixes 72 roots
+  R=n14n23: automorphism True; order 4; order on the roots 2; fixes 60 roots
+  W^15 on the roots is the reflection in u2: True ; h2 == lifted W^15 as lifts: False ; same on the roots: True ; sign ratios h2/W15: {-1: 128, 1: 112}
+  C4^4 signs: {1: 112, -1: 128} ; (lifted tick)^30 signs: {1: 240} ; h2^2 signs: {-1: 112, 1: 128} ; n14^2 signs: {-1: 112, 1: 128}
+  pairs: commute as lifts / commute on the roots:
+     n14       n23       True / True
+     n14       h2        True / True
+     n14       C4        False / False
+     n14       tick      False / False
+     n14       W^6       False / False
+     n14       W^15      True / True
+     n14       turn3     False / False
+     n14       R=n14n23  True / True
+     n23       h2        True / True
+     n23       C4        True / True
+     n23       tick      False / False
+     n23       W^6       False / False
+     n23       W^15      True / True
+     n23       turn3     False / False
+     n23       R=n14n23  True / True
+     h2        C4        False / False
+     h2        tick      False / True
+     h2        W^6       True / True
+     h2        W^15      False / True
+     h2        turn3     True / True
+     h2        R=n14n23  True / True
+     C4        tick      False / False
+     C4        W^6       False / False
+     C4        W^15      False / False
+     C4        turn3     False / False
+     C4        R=n14n23  False / False
+     tick      W^6       True / True
+     tick      W^15      True / True
+     tick      turn3     False / False
+     tick      R=n14n23  False / False
+     W^6       W^15      True / True
+     W^6       turn3     False / False
+     W^6       R=n14n23  False / False
+     W^15      turn3     True / True
+     W^15      R=n14n23  True / True
+     turn3     R=n14n23  False / False
+  [1 s]
+
+=== 2. Does a named element carry a mirror to its inverse? g n g^-1 against n, n^-1 (as lifts) and against n^k on the roots ===
+  h2 (Tits lift of u2)      g n14 g^-1 = n                             g n23 g^-1 = n
+  W^15 (lifted tick^15)     g n14 g^-1 = n                             g n23 g^-1 = n
+  C4 (lifted)               g n14 g^-1 = neither (conjugate is a different element; moves 168 roots differently)  g n23 g^-1 = n
+  C4^-1                     g n14 g^-1 = neither (conjugate is a different element; moves 168 roots differently)  g n23 g^-1 = n
+  C4^2                      g n14 g^-1 = neither (conjugate is a different element; moves 180 roots differently)  g n23 g^-1 = n
+  tick (lifted)             g n14 g^-1 = neither (conjugate is a different element; moves 180 roots differently)  g n23 g^-1 = neither (conjugate is a different element; moves 168 roots differently)
+  W^6                       g n14 g^-1 = neither (conjugate is a different element; moves 180 roots differently)  g n23 g^-1 = neither (conjugate is a different element; moves 168 roots differently)
+  turn3                     g n14 g^-1 = neither (conjugate is a different element; moves 168 roots differently)  g n23 g^-1 = neither (conjugate is a different element; moves 168 roots differently)
+  R=n14n23                  g n14 g^-1 = n                             g n23 g^-1 = n
+  [1 s]
+
+  where the image of a kept Q state (sector i of its mirror) goes under g: (eigenvalues of n14, n23 of the image; kind and places of the image)
+   Q(2/3) state ('i', '1') = Q1[2/3]+Q4[2/3]
+        under h2 (Tits lift of u2)     -> eigenvalues ('i', '1')  support: Q1[-1/3]+Q4[-1/3]
+        under W^15 (lifted tick^15)    -> eigenvalues ('i', '1')  support: Q1[-1/3]+Q4[-1/3]
+        under C4 (lifted)              -> eigenvalues (None, '1')  support: NX>1+dc14
+        under C4^-1                    -> eigenvalues (None, '1')  support: NX>4+dc14
+        under C4^2                     -> eigenvalues ('1', '1')  support: QbX[1/3]+QbX[1/3]
+        under tick (lifted)            -> eigenvalues ('1', None)  support: Q2[-1/3]+QX[-1/3]
+        under W^6                      -> eigenvalues ('1', None)  support: Q2[2/3]+QX[2/3]
+        under turn3                    -> eigenvalues (None, None)  support: Q2[2/3]+Q4[2/3]
+        under R=n14n23                 -> eigenvalues ('i', '1')  support: Q1[2/3]+Q4[2/3]
+   Q(2/3) state ('1', 'i') = Q2[2/3]+Q3[2/3]
+        under h2 (Tits lift of u2)     -> eigenvalues ('1', 'i')  support: Q2[-1/3]+Q3[-1/3]
+        under W^15 (lifted tick^15)    -> eigenvalues ('1', 'i')  support: Q2[-1/3]+Q3[-1/3]
+        under C4 (lifted)              -> eigenvalues ('1', 'i')  support: Lb02X[0]+Lb03X[0]
+        under C4^-1                    -> eigenvalues ('1', 'i')  support: Lb02X[0]+Lb03X[0]
+        under C4^2                     -> eigenvalues ('1', 'i')  support: Q2[2/3]+Q3[2/3]
+        under tick (lifted)            -> eigenvalues (None, None)  support: Q3[-1/3]+Q4[-1/3]
+        under W^6                      -> eigenvalues (None, None)  support: Q3[2/3]+Q4[2/3]
+        under turn3                    -> eigenvalues (None, None)  support: Q1[2/3]+Q3[2/3]
+        under R=n14n23                 -> eigenvalues ('1', 'i')  support: Q2[2/3]+Q3[2/3]
+   Q(-1/3) state ('i', '1') = Q1[-1/3]+Q4[-1/3]
+        under h2 (Tits lift of u2)     -> eigenvalues ('i', '1')  support: Q1[2/3]+Q4[2/3]
+        under W^15 (lifted tick^15)    -> eigenvalues ('i', '1')  support: Q1[2/3]+Q4[2/3]
+        under C4 (lifted)              -> eigenvalues (None, '1')  support: db4X[-1/3]+gluon
+        under C4^-1                    -> eigenvalues (None, '1')  support: db1X[-1/3]+gluon
+        under C4^2                     -> eigenvalues ('1', '1')  support: QbX[-2/3]+QbX[-2/3]
+        under tick (lifted)            -> eigenvalues ('1', None)  support: Q2[2/3]+QX[2/3]
+        under W^6                      -> eigenvalues ('1', None)  support: Q2[-1/3]+QX[-1/3]
+        under turn3                    -> eigenvalues (None, None)  support: Q2[-1/3]+Q4[-1/3]
+        under R=n14n23                 -> eigenvalues ('i', '1')  support: Q1[-1/3]+Q4[-1/3]
+   Q(-1/3) state ('1', 'i') = Q2[-1/3]+Q3[-1/3]
+        under h2 (Tits lift of u2)     -> eigenvalues ('1', 'i')  support: Q2[2/3]+Q3[2/3]
+        under W^15 (lifted tick^15)    -> eigenvalues ('1', 'i')  support: Q2[2/3]+Q3[2/3]
+        under C4 (lifted)              -> eigenvalues ('1', 'i')  support: Q2[-1/3]+Q3[-1/3]
+        under C4^-1                    -> eigenvalues ('1', 'i')  support: Q2[-1/3]+Q3[-1/3]
+        under C4^2                     -> eigenvalues ('1', 'i')  support: Q2[-1/3]+Q3[-1/3]
+        under tick (lifted)            -> eigenvalues (None, None)  support: Q3[2/3]+Q4[2/3]
+        under W^6                      -> eigenvalues (None, None)  support: Q3[-1/3]+Q4[-1/3]
+        under turn3                    -> eigenvalues (None, None)  support: Q1[-1/3]+Q3[-1/3]
+        under R=n14n23                 -> eigenvalues ('1', 'i')  support: Q2[-1/3]+Q3[-1/3]
+  and a kept u^c state (sector -i) under the same:
+   u^c state ('-i', '1') = uc1+uc4
+        under h2 (Tits lift of u2)     -> eigenvalues ('-i', '1')  support: uc1+uc4
+        under W^15 (lifted tick^15)    -> eigenvalues ('-i', '1')  support: uc1+uc4
+        under C4 (lifted)              -> eigenvalues (None, '1')  support: L04X[0]+X
+        under C4^-1                    -> eigenvalues (None, '1')  support: L01X[0]+X
+        under C4^2                     -> eigenvalues ('1', '1')  support: db23[-1/3]+db23[-1/3]
+        under tick (lifted)            -> eigenvalues ('1', None)  support: uc2+ucX
+        under W^6                      -> eigenvalues ('1', None)  support: uc2+ucX
+        under turn3                    -> eigenvalues (None, None)  support: uc2+uc4
+        under R=n14n23                 -> eigenvalues ('-i', '1')  support: uc1+uc4
+   u^c state ('1', '-i') = uc2+uc3
+        under h2 (Tits lift of u2)     -> eigenvalues ('1', '-i')  support: uc2+uc3
+        under W^15 (lifted tick^15)    -> eigenvalues ('1', '-i')  support: uc2+uc3
+        under C4 (lifted)              -> eigenvalues (None, '-i')  support: db12[-1/3]+db13[-1/3]
+        under C4^-1                    -> eigenvalues (None, '-i')  support: db24[-1/3]+db34[-1/3]
+        under C4^2                     -> eigenvalues ('1', '-i')  support: N2>X+N3>X
+        under tick (lifted)            -> eigenvalues (None, None)  support: uc3+uc4
+        under W^6                      -> eigenvalues (None, None)  support: uc3+uc4
+        under turn3                    -> eigenvalues (None, None)  support: uc1+uc3
+        under R=n14n23                 -> eigenvalues ('1', '-i')  support: uc2+uc3
+  [1 s]
+
+=== 3. The group generated by n14, n23, h2, the lifted C4, the lifted W^6 (signed permutations of the 240 root vectors) ===
+  order of the group on the 480 signed points (= on the 248 modulo the Cartan part, which is a function of the root permutation): 178362777600
+  order of the same group acting on the 240 roots only (the Weyl group part): 696729600
+  with W^15 lift: order 178362777600; roots only: 696729600
+  with the lifted tick: order 178362777600; roots only: 696729600
+  with turn3: order 178362777600; roots only: 696729600
+  [3 s]
+
+  Remark (computed on the nose below): a signed permutation g of the root vectors is a matrix of integers, so each eigenspace for a REAL eigenvalue (1, -1) is closed under complex conjugation.
+  The sector vectors of a mirror are E_r +- i c E_w: complex conjugates of each other. So a fixed space (eigenvalue 1) of any element of the group contains the sector +i of a split pair only together with the sector -i.
+  Only an eigenvalue i or -i of some element can pick one sector; the element n itself does that, and by construction.
+
+  Sign elements (squares of lifted mirrors, torus elements of order 2) and what they do to n14 and n23:
+   (12)^2: sign -1 on 112 roots;  t n14 t^-1 = n^-1;  t n23 t^-1 = n^-1
+   (13)^2: sign -1 on 112 roots;  t n14 t^-1 = n^-1;  t n23 t^-1 = n^-1
+   (14)^2: sign -1 on 112 roots;  t n14 t^-1 = n;  t n23 t^-1 = n
+   (1X)^2: sign -1 on 112 roots;  t n14 t^-1 = n^-1;  t n23 t^-1 = n
+   (23)^2: sign -1 on 112 roots;  t n14 t^-1 = n;  t n23 t^-1 = n
+   (24)^2: sign -1 on 112 roots;  t n14 t^-1 = n^-1;  t n23 t^-1 = n^-1
+   (2X)^2: sign -1 on 112 roots;  t n14 t^-1 = n;  t n23 t^-1 = n^-1
+   (34)^2: sign -1 on 112 roots;  t n14 t^-1 = n^-1;  t n23 t^-1 = n^-1
+   (3X)^2: sign -1 on 112 roots;  t n14 t^-1 = n;  t n23 t^-1 = n^-1
+   (4X)^2: sign -1 on 112 roots;  t n14 t^-1 = n^-1;  t n23 t^-1 = n
+   C4^4: sign -1 on 128 roots; g n14 g^-1 = n; g n23 g^-1 = n
+   h2^2: sign -1 on 112 roots; g n14 g^-1 = n; g n23 g^-1 = n
+   (lifted tick)^15 squared: sign -1 on 0 roots; g n14 g^-1 = n; g n23 g^-1 = n
+  squares of mirrors that carry BOTH n14 and n23 to their inverses: ['12', '13', '24', '34']
+  take t = (12)^2. Where it sends the kept sectors:
+     QU: (sector -> sector of the image) counts {(('i', '1'), ('-i', '1')): 1, (('-i', '1'), ('i', '1')): 1, (('1', 'i'), ('1', '-i')): 1, (('1', '-i'), ('1', 'i')): 1, (('1', '1'), ('1', '1')): 1}
+     UC: (sector -> sector of the image) counts {(('i', '1'), ('-i', '1')): 1, (('-i', '1'), ('i', '1')): 1, (('1', 'i'), ('1', '-i')): 1, (('1', '-i'), ('1', 'i')): 1, (('1', '1'), ('1', '1')): 1}
+     QD: (sector -> sector of the image) counts {(('i', '1'), ('-i', '1')): 1, (('-i', '1'), ('i', '1')): 1, (('1', 'i'), ('1', '-i')): 1, (('1', '-i'), ('1', 'i')): 1, (('1', '1'), ('1', '1')): 1}
+     DC: (sector -> sector of the image) counts {(('i', 'i'), ('-i', '-i')): 1, (('i', '-i'), ('-i', 'i')): 1, (('-i', 'i'), ('i', '-i')): 1, (('-i', '-i'), ('i', 'i')): 1, (('1', '1'), ('1', '1')): 2, (('i', '1'), ('-i', '1')): 1, (('-i', '1'), ('i', '1')): 1, (('1', 'i'), ('1', '-i')): 1, (('1', '-i'), ('1', 'i')): 1}
+     EC: (sector -> sector of the image) counts {(('i', '1'), ('-i', '1')): 1, (('-i', '1'), ('i', '1')): 1, (('1', 'i'), ('1', '-i')): 1, (('1', '-i'), ('1', 'i')): 1, (('1', '1'), ('1', '1')): 1}
+     LM: (sector -> sector of the image) counts {(('i', 'i'), ('-i', '-i')): 1, (('i', '-i'), ('-i', 'i')): 1, (('-i', 'i'), ('i', '-i')): 1, (('-i', '-i'), ('i', 'i')): 1, (('1', '1'), ('1', '1')): 2, (('i', '1'), ('-i', '1')): 1, (('-i', '1'), ('i', '1')): 1, (('1', 'i'), ('1', '-i')): 1, (('1', '-i'), ('1', 'i')): 1}
+     so t takes (Q: +i, u^c: -i) to (Q: -i, u^c: +i), kind by kind and place by place; it is an automorphism of the bracket, so it carries the table of one choice to the table of the other.
+  [3 s]
+
+  Search: g = t w, w a word of length <= 3 in {n14, n23, h2, C4, W^6} and inverses (10 letters, 1111 words), t one of the 256 sign elements (-1)^<., lambda>.
+  1111 words, 484 distinct elements
+  elements tested (those that keep the supports of at least four of the ten sector vectors): 13312
+  elements with a common eigenvalue mu on exactly {q14^s, q23^s, u14^-s, u23^-s} among the split-pair vectors (X vectors ignored):
+     mu = -i, vectors ('q14+', 'q23+', 'u14-', 'u23-'): 32 elements; shortest words: [('n14 n23', '11100000'), ('n14 n23', '00110011'), ('n14 n23', '01001111')]
+     mu = -i, vectors ('q14-', 'q23-', 'u14+', 'u23+'): 32 elements; shortest words: [('n14 n23', '10011110'), ('n14 n23', '11001011'), ('n14 n23', '00110001')]
+     mu = i, vectors ('q14+', 'q23+', 'u14-', 'u23-'): 32 elements; shortest words: [('n14 n23', '10011110'), ('n14 n23', '11001011'), ('n14 n23', '00110001')]
+     mu = i, vectors ('q14-', 'q23-', 'u14+', 'u23+'): 32 elements; shortest words: [('n14 n23', '11100000'), ('n14 n23', '00110011'), ('n14 n23', '01001111')]
+  [4 s]
+  distinct permutation parts among those hits (words): ['n14 n23', 'n14 n23^-1', 'n14^-1 n23', 'n14^-1 n23^-1']
+
+=== 3c. The up-type table in the FULL sector basis (all five Q and all five u^c vectors): which (Q sector, u^c sector) pairs are coupled; is the amount fixed by the mirrors ===
+  J = 14: field fixed by both lifted mirrors: True; full 5 x 5 table rank 4; coupled (Q sector ; u^c sector): {('-i,1', 'i,1'): 1, ('1,-i', '1,i'): 1, ('1,i', '1,-i'): 1, ('i,1', '-i,1'): 1}
+  J = 23: field fixed by both lifted mirrors: True; full 5 x 5 table rank 4; coupled (Q sector ; u^c sector): {('-i,1', 'i,1'): 1, ('1,-i', '1,i'): 1, ('1,i', '1,-i'): 1, ('i,1', '-i,1'): 1}
+  J = 1X: field fixed by both lifted mirrors: False; full 5 x 5 table rank 4; coupled (Q sector ; u^c sector): {('-i,1', '1,1'): 1, ('-i,1', 'i,1'): 1, ('1,-i', '1,i'): 1, ('1,1', '-i,1'): 1, ('1,1', 'i,1'): 1, ('1,i', '1,-i'): 1, ('i,1', '-i,1'): 1, ('i,1', '1,1'): 1}
+  J = 4X: field fixed by both lifted mirrors: False; full 5 x 5 table rank 4; coupled (Q sector ; u^c sector): {('-i,1', '1,1'): 1, ('-i,1', 'i,1'): 1, ('1,-i', '1,i'): 1, ('1,1', '-i,1'): 1, ('1,1', 'i,1'): 1, ('1,i', '1,-i'): 1, ('i,1', '-i,1'): 1, ('i,1', '1,1'): 1}
+  J = 2X: field fixed by both lifted mirrors: False; full 5 x 5 table rank 4; coupled (Q sector ; u^c sector): {('-i,1', 'i,1'): 1, ('1,-i', '1,1'): 1, ('1,-i', '1,i'): 1, ('1,1', '1,-i'): 1, ('1,1', '1,i'): 1, ('1,i', '1,-i'): 1, ('1,i', '1,1'): 1, ('i,1', '-i,1'): 1}
+  J = 3X: field fixed by both lifted mirrors: False; full 5 x 5 table rank 4; coupled (Q sector ; u^c sector): {('-i,1', 'i,1'): 1, ('1,-i', '1,1'): 1, ('1,-i', '1,i'): 1, ('1,1', '1,-i'): 1, ('1,1', '1,i'): 1, ('1,i', '1,-i'): 1, ('1,i', '1,1'): 1, ('i,1', '-i,1'): 1}
+  J = 12: field fixed by both lifted mirrors: False; full 5 x 5 table rank 4; coupled (Q sector ; u^c sector): {('-i,1', '1,-i'): 1, ('-i,1', '1,i'): 1, ('-i,1', 'i,1'): 1, ('1,-i', '-i,1'): 1, ('1,-i', '1,i'): 1, ('1,-i', 'i,1'): 1, ('1,i', '-i,1'): 1, ('1,i', '1,-i'): 1, ('1,i', 'i,1'): 1, ('i,1', '-i,1'): 1, ('i,1', '1,-i'): 1, ('i,1', '1,i'): 1}
+  J = 13: field fixed by both lifted mirrors: False; full 5 x 5 table rank 4; coupled (Q sector ; u^c sector): {('-i,1', '1,-i'): 1, ('-i,1', '1,i'): 1, ('-i,1', 'i,1'): 1, ('1,-i', '-i,1'): 1, ('1,-i', '1,i'): 1, ('1,-i', 'i,1'): 1, ('1,i', '-i,1'): 1, ('1,i', '1,-i'): 1, ('1,i', 'i,1'): 1, ('i,1', '-i,1'): 1, ('i,1', '1,-i'): 1, ('i,1', '1,i'): 1}
+  J = 24: field fixed by both lifted mirrors: False; full 5 x 5 table rank 4; coupled (Q sector ; u^c sector): {('-i,1', '1,-i'): 1, ('-i,1', '1,i'): 1, ('-i,1', 'i,1'): 1, ('1,-i', '-i,1'): 1, ('1,-i', '1,i'): 1, ('1,-i', 'i,1'): 1, ('1,i', '-i,1'): 1, ('1,i', '1,-i'): 1, ('1,i', 'i,1'): 1, ('i,1', '-i,1'): 1, ('i,1', '1,-i'): 1, ('i,1', '1,i'): 1}
+  J = 34: field fixed by both lifted mirrors: False; full 5 x 5 table rank 4; coupled (Q sector ; u^c sector): {('-i,1', '1,-i'): 1, ('-i,1', '1,i'): 1, ('-i,1', 'i,1'): 1, ('1,-i', '-i,1'): 1, ('1,-i', '1,i'): 1, ('1,-i', 'i,1'): 1, ('1,i', '-i,1'): 1, ('1,i', '1,-i'): 1, ('1,i', 'i,1'): 1, ('i,1', '-i,1'): 1, ('i,1', '1,-i'): 1, ('i,1', '1,i'): 1}
+  [4 s]
+
+=== 3d. All 16 sign choices (Q: s14, s23; u^c: t14, t23 each +-i; the kept states are (s14,1), (1,s23), (1,1)): rank of the 3 x 3 up table, generic amounts a=2, b=3, v=5, joining root on each of the ten pairs ===
+  Q:( i, i) u^c:( i, i): ranks over J = [('14', 0), ('23', 0), ('1X', 2), ('4X', 2), ('2X', 2), ('3X', 2), ('12', 2), ('13', 2), ('24', 2), ('34', 2)]
+  Q:( i, i) u^c:( i,-i): ranks over J = [('14', 1), ('23', 1), ('1X', 3), ('4X', 3), ('2X', 2), ('3X', 2), ('12', 2), ('13', 2), ('24', 2), ('34', 2)]
+  Q:( i, i) u^c:(-i, i): ranks over J = [('14', 1), ('23', 1), ('1X', 2), ('4X', 2), ('2X', 3), ('3X', 3), ('12', 2), ('13', 2), ('24', 2), ('34', 2)]
+  Q:( i, i) u^c:(-i,-i): ranks over J = [('14', 2), ('23', 2), ('1X', 3), ('4X', 3), ('2X', 3), ('3X', 3), ('12', 2), ('13', 2), ('24', 2), ('34', 2)]
+  Q:( i,-i) u^c:( i, i): ranks over J = [('14', 1), ('23', 1), ('1X', 3), ('4X', 3), ('2X', 2), ('3X', 2), ('12', 2), ('13', 2), ('24', 2), ('34', 2)]
+  Q:( i,-i) u^c:( i,-i): ranks over J = [('14', 0), ('23', 0), ('1X', 2), ('4X', 2), ('2X', 2), ('3X', 2), ('12', 2), ('13', 2), ('24', 2), ('34', 2)]
+  Q:( i,-i) u^c:(-i, i): ranks over J = [('14', 2), ('23', 2), ('1X', 3), ('4X', 3), ('2X', 3), ('3X', 3), ('12', 2), ('13', 2), ('24', 2), ('34', 2)]
+  Q:( i,-i) u^c:(-i,-i): ranks over J = [('14', 1), ('23', 1), ('1X', 2), ('4X', 2), ('2X', 3), ('3X', 3), ('12', 2), ('13', 2), ('24', 2), ('34', 2)]
+  Q:(-i, i) u^c:( i, i): ranks over J = [('14', 1), ('23', 1), ('1X', 2), ('4X', 2), ('2X', 3), ('3X', 3), ('12', 2), ('13', 2), ('24', 2), ('34', 2)]
+  Q:(-i, i) u^c:( i,-i): ranks over J = [('14', 2), ('23', 2), ('1X', 3), ('4X', 3), ('2X', 3), ('3X', 3), ('12', 2), ('13', 2), ('24', 2), ('34', 2)]
+  Q:(-i, i) u^c:(-i, i): ranks over J = [('14', 0), ('23', 0), ('1X', 2), ('4X', 2), ('2X', 2), ('3X', 2), ('12', 2), ('13', 2), ('24', 2), ('34', 2)]
+  Q:(-i, i) u^c:(-i,-i): ranks over J = [('14', 1), ('23', 1), ('1X', 3), ('4X', 3), ('2X', 2), ('3X', 2), ('12', 2), ('13', 2), ('24', 2), ('34', 2)]
+  Q:(-i,-i) u^c:( i, i): ranks over J = [('14', 2), ('23', 2), ('1X', 3), ('4X', 3), ('2X', 3), ('3X', 3), ('12', 2), ('13', 2), ('24', 2), ('34', 2)]
+  Q:(-i,-i) u^c:( i,-i): ranks over J = [('14', 1), ('23', 1), ('1X', 2), ('4X', 2), ('2X', 3), ('3X', 3), ('12', 2), ('13', 2), ('24', 2), ('34', 2)]
+  Q:(-i,-i) u^c:(-i, i): ranks over J = [('14', 1), ('23', 1), ('1X', 3), ('4X', 3), ('2X', 2), ('3X', 2), ('12', 2), ('13', 2), ('24', 2), ('34', 2)]
+  Q:(-i,-i) u^c:(-i,-i): ranks over J = [('14', 0), ('23', 0), ('1X', 2), ('4X', 2), ('2X', 2), ('3X', 2), ('12', 2), ('13', 2), ('24', 2), ('34', 2)]
+  choices giving rank 3 at J = 1X, 4X, 2X, 3X: [('i', 'i', '-i', '-i'), ('i', '-i', '-i', 'i'), ('-i', 'i', 'i', '-i'), ('-i', '-i', 'i', 'i')]
+  choices giving rank 3 at J = 1X only/any J: {('i', 'i', 'i', '-i'): ['1X', '4X'], ('i', 'i', '-i', 'i'): ['2X', '3X'], ('i', 'i', '-i', '-i'): ['1X', '4X', '2X', '3X'], ('i', '-i', 'i', 'i'): ['1X', '4X'], ('i', '-i', '-i', 'i'): ['1X', '4X', '2X', '3X'], ('i', '-i', '-i', '-i'): ['2X', '3X'], ('-i', 'i', 'i', 'i'): ['2X', '3X'], ('-i', 'i', 'i', '-i'): ['1X', '4X', '2X', '3X'], ('-i', 'i', '-i', '-i'): ['1X', '4X'], ('-i', '-i', 'i', 'i'): ['1X', '4X', '2X', '3X'], ('-i', '-i', 'i', '-i'): ['2X', '3X'], ('-i', '-i', '-i', 'i'): ['1X', '4X']}
+  [4 s]
+
+=== 3e. The up-type table with no sector kept (all five Q, all five u^c, in the sector basis) against the kept 3 x 3 block; symbolic a, b, v ===
+  J = 1X: 5 x 5 rank 4; mass^2 polynomial of the 5 x 5: x*(-b**2 + x)**2*(-a**2 - v**2 + x)**2
+       kept 3 x 3 (Q:i, u^c:-i): (-b**2 + x)*(-4*a**2*x + v**4 - 4*v**2*x + 4*x**2)/4   and its conjugate (Q:-i, u^c:i): (-b**2 + x)*(-4*a**2*x + v**4 - 4*v**2*x + 4*x**2)/4
+  J = 2X: 5 x 5 rank 4; mass^2 polynomial of the 5 x 5: x*(-a**2 + x)**2*(-b**2 - v**2 + x)**2
+       kept 3 x 3 (Q:i, u^c:-i): (-a**2 + x)*(-4*b**2*x + v**4 - 4*v**2*x + 4*x**2)/4   and its conjugate (Q:-i, u^c:i): (-a**2 + x)*(-4*b**2*x + v**4 - 4*v**2*x + 4*x**2)/4
+  [5 s]
+
+=== 4. Which joining pair: the ten joining roots (neutral doublet roots L0 on the ten pairs of places) under named elements ===
+  C4                         fixes joining roots on ['14']; images: {'12': "dbar-1/3('3', 'X')", '13': "dbar-1/3('2', 'X')", '14': '14', '1X': "u^c-2/3('1',)", '23': "Q-1/3('4',)", '24': "nu^c/singlet0('3', '4')", '2X': "Qbar-2/3('3',)", '34': "nu^c/singlet0('2', '4')", '3X': "Qbar-2/3('2',)", '4X': "dbar-1/3('2', '3')"}
+  C4^-1                      fixes joining roots on ['14']; images: {'12': "nu^c/singlet0('3', '1')", '13': "nu^c/singlet0('2', '1')", '14': '14', '1X': "dbar-1/3('2', '3')", '23': "Q-1/3('1',)", '24': "dbar-1/3('3', 'X')", '2X': "Qbar-2/3('3',)", '34': "dbar-1/3('2', 'X')", '3X': "Qbar-2/3('2',)", '4X': "u^c-2/3('4',)"}
+  C4^2                       fixes joining roots on ['14', '2X', '3X']; images: {'12': "Qbar1/3('3',)", '13': "Qbar1/3('2',)", '14': '14', '1X': 'X-1/3()', '23': "Q2/3('X',)", '24': "Qbar1/3('3',)", '2X': '2X', '34': "Qbar1/3('2',)", '3X': '3X', '4X': 'X-1/3()'}
+  tick W                     fixes joining roots on []; images: {'12': "L-1('2', '3')", '13': "L-1('2', '4')", '14': "L-1('2', 'X')", '1X': "L-1('1', '2')", '23': "L-1('3', '4')", '24': "L-1('3', 'X')", '2X': "L-1('1', '3')", '34': "L-1('4', 'X')", '3X': "L-1('1', '4')", '4X': "L-1('1', 'X')"}
+  W^2                        fixes joining roots on []; images: {'12': '34', '13': '3X', '14': '13', '1X': '23', '23': '4X', '24': '14', '2X': '24', '34': '1X', '3X': '2X', '4X': '12'}
+  W^3                        fixes joining roots on []; images: {'12': "L-1('4', 'X')", '13': "L-1('1', '4')", '14': "L-1('2', '4')", '1X': "L-1('3', '4')", '23': "L-1('1', 'X')", '24': "L-1('2', 'X')", '2X': "L-1('3', 'X')", '34': "L-1('1', '2')", '3X': "L-1('1', '3')", '4X': "L-1('2', '3')"}
+  W^5                        fixes joining roots on []; images: {'12': "L-1('1', '2')", '13': "L-1('1', '3')", '14': "L-1('1', '4')", '1X': "L-1('1', 'X')", '23': "L-1('2', '3')", '24': "L-1('2', '4')", '2X': "L-1('2', 'X')", '34': "L-1('3', '4')", '3X': "L-1('3', 'X')", '4X': "L-1('4', 'X')"}
+  W^6                        fixes joining roots on []; images: {'12': '23', '13': '24', '14': '2X', '1X': '12', '23': '34', '24': '3X', '2X': '13', '34': '4X', '3X': '14', '4X': '1X'}
+  W^10                       fixes joining roots on ['12', '13', '14', '1X', '23', '24', '2X', '34', '3X', '4X']; images: {'12': '12', '13': '13', '14': '14', '1X': '1X', '23': '23', '24': '24', '2X': '2X', '34': '34', '3X': '3X', '4X': '4X'}
+  W^15 (half day)            fixes joining roots on []; images: {'12': "L-1('1', '2')", '13': "L-1('1', '3')", '14': "L-1('1', '4')", '1X': "L-1('1', 'X')", '23': "L-1('2', '3')", '24': "L-1('2', '4')", '2X': "L-1('2', 'X')", '34': "L-1('3', '4')", '3X': "L-1('3', 'X')", '4X': "L-1('4', 'X')"}
+  turn of three (run 1966)   fixes joining roots on ['4X']; images: {'12': '23', '13': '12', '14': '24', '1X': '2X', '23': '13', '24': '34', '2X': '3X', '34': '14', '3X': '1X', '4X': '4X'}
+  R = s14 s23                fixes joining roots on ['14', '23']; images: {'12': '34', '13': '24', '14': '14', '1X': '4X', '23': '23', '24': '13', '2X': '3X', '34': '12', '3X': '2X', '4X': '1X'}
+  turn of three (run 1966): the five chi go to {'1': '2', '2': '3', '3': '1', '4': '4', 'X': 'X'}
+  W^6: the five chi go to {'1': '2', '2': '3', '3': '4', '4': 'X', 'X': '1'}
+  R = s14 s23: the five chi go to {'1': '4', '2': '3', '3': '2', '4': '1', 'X': 'X'}
+  orbits of the ten joining roots under W^6: [['12', '23', '34', '4X', '1X'], ['13', '24', '3X', '14', '2X']] ; under the turn of three: [['12', '23', '13'], ['14', '24', '34'], ['1X', '2X', '3X'], ['4X']] ; under R: [['12', '34'], ['13', '24'], ['14'], ['1X', '4X'], ['23'], ['2X', '3X']]
+  C4 conjugated by the tick's powers W^k (g = W^k C4 W^-k): fixed joining roots
+     k =  0: fixed ['14']; order 4
+     k =  6: fixed ['2X']; order 4
+     k = 12: fixed ['13']; order 4
+     k = 18: fixed ['24']; order 4
+     k = 24: fixed ['3X']; order 4
+     k = 15: fixed ['2X', '3X']; order 4
+     k =  3: fixed ['13', '3X']; order 4
+     k =  1: fixed ['13', '14']; order 4
+     k =  5: fixed ['2X', '3X']; order 4
+  words of length <= 3 over C4^+-1, W^+-1, W^15, P3^+-1, R and the ten mirror reflections: 6175 words, 1383 distinct elements; 59 distinct fixed sets
+     fixed set exactly ('14',): 83 elements; shortest words ['C4', 'C4^-1', 'C4 R', 'C4 s14']
+     fixed set exactly ('1X',): 8 elements; shortest words ['s23 s24', 's23 s34', 'W W^15 s2X', 'W^-1 W^15 s14']
+     fixed set exactly ('4X',): 10 elements; shortest words ['P3', 'P3^-1', 'P3 s4X', 'P3^-1 s4X']
+     fixed set exactly ('2X',): 14 elements; shortest words ['P3 R', 'R P3^-1', 'C4 C4 s13', 'C4 C4 s34']
+     fixed set exactly ('3X',): 14 elements; shortest words ['P3^-1 R', 'R P3', 'C4 C4 s12', 'C4 C4 s24']
+     fixed set exactly ('2X', '3X'): 6 elements; shortest words ['C4 s1X C4', 'C4 s4X C4', 'C4^-1 s1X C4^-1', 'C4^-1 s4X C4^-1']
+     fixed set exactly ('1X', '4X'): 0 elements; shortest words []
+  [5 s]
+  lifted elements on the joining roots (sign with which the root is fixed): C4 on L0[14]: 1 True ; C4^2 on L0[14], L0[2X], L0[3X]: [(1, True), (1, True), (1, True)] ; turn of three (lift) on L0[4X]: (1, True)
+  C4^2 fixes how many roots; which kinds of the ten places it fixes (all neutral doublet roots fixed by C4^2): ['14', '2X', '3X'] ;  C4^2 as a permutation of the five chi: {'1': 'ubar(u)', '2': '2', '3': '3', '4': 'ubar(u)', 'X': 'd^c'}
+
+=== 5. The two classes: joining root on {1,X} (class {1X,4X}) against {2,X} (class {2X,3X}); kept sectors Q:i, u^c:-i (and the other three sign choices give the same spectra by 3d / run 1979) ===
+  J = 1X: ranks (up, down, lepton) (3, 3, 3)
+      up mass^2: (-b**2 + x)*(-4*a**2*x + v**4 - 4*v**2*x + 4*x**2)/4
+      down: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2      lepton == down: True
+      neutral: table 6 x 4, rank 3; kept neutral members ['14', '(1X~4X)', '23', '(2X~3X)']; with no term at all: ['23']; without a mass: 1
+  J = 2X: ranks (up, down, lepton) (3, 3, 3)
+      up mass^2: (-a**2 + x)*(-4*b**2*x + v**4 - 4*v**2*x + 4*x**2)/4
+      down: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2      lepton == down: True
+      neutral: table 6 x 4, rank 3; kept neutral members ['14', '(1X~4X)', '23', '(2X~3X)']; with no term at all: ['14']; without a mass: 1
+  the four opposite-sector choices (s14, s23, t14, t23) give the same up-type mass^2 polynomials at J = 1X and 2X: True
+  [6 s]

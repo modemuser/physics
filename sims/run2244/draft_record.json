@@ -1,0 +1,34 @@
+[
+ {
+  "rope": "crystal",
+  "rung": "what is put in",
+  "kind": "result",
+  "status": "computed",
+  "weight": "major",
+  "date": "2026-12-10",
+  "runs": [
+   2244
+  ],
+  "origin": "ours",
+  "rests": [
+   "MATH"
+  ],
+  "see": [
+   "CRY-857",
+   "CRY-854",
+   "CRY-866",
+   "CRY-860",
+   "CRY-875",
+   "CRY-1071",
+   "CRY-724",
+   "CRY-2029",
+   "CRY-2037",
+   "CRY-2062",
+   "CRY-2034"
+  ],
+  "title": "Taking out the one i (CRY-857): every reading the records offer (one i per pair, one per chronon, none at all with quaternionic chronons) combines independent sources over the reals, so Renou's test is capped at 7.6605 (the framework's own see-saw reaches 4 sqrt3 = 6.928) against 8.09(1) measured by Chen et al. (43 sd); the one i is fixed by observation. Inside one pair CHSH 2 sqrt2, Born's phase blindness for C-linear readings and Dirac's dispersion survive; -a.b on all three axes needs one i, or one sector, per pair",
+  "statement": "Computed (run 2244; sympy exact for A, B, D, E, F; see-saw in digits for C). (A) Two chronons over R: R^4 (x) R^4 = agree sector (I x 1 = 1 x I, = C^2 (x)_C C^2, rank 8) + conjugate sector (rank 8), I = L_i. (B) P3's difference has weight 1 in each: agree E = -a.b, conjugate -a1b1 + a2b2 - a3b3, both (no i shared in the pair) -a1b1 - a3b3; CHSH maximum 2 sqrt2 in all three. (C) Renou's functional: one i 6 sqrt2; rebits 4 + 2 sqrt2; one i per pair with sources combined over R, C-linear readings, Bob any real measurement: 4 sqrt3 = 6.928 (30 starts); no identification at all: 4 sqrt3. Each is a real model, so T <= 7.6605 (Renou et al. Theorem 3, checked at source). Chen et al. measured 8.09(1), 43 sd above 7.66 (checked at source); Li et al. exceed the real bound by over 4.5 sd (abstract). (D) Born, CRY-2062's envariance step: in a definite sector a phase diag(u, 1) at A is undone at B by diag(u, 1) (agree) or diag(conj u, 1) (conjugate; conj u is in U_1(Q(zeta8)), made by the same meeting); on a superposition of sectors (P3's real difference is one) no far real map undoes it and the real rho_A sees it, but its C-linear part, all a C-linear reading sees, stays blind (CRY-2034's pair, the singlet). (E) One walker with a real K (K^2 = -1, K U K^-1 = U^-1): W = (cos m - sin m K) U is orthogonal with W + W^-1 = 2 cos m cos k: Dirac's dispersion needs no shared i. (F) No chosen i: a lone quaternionic chronon has no reading but real multiples of 1; the pair's algebra is M_4(R) (dimension 16, a rank-4 symmetric idempotent): the composite is real; T <= 6 with scalar readings (by hand), <= 7.6605 in any case.",
+  "open": "See-saw values are lower bounds (Bob equal-rank projective, dimension 4 per chronon); 7.6605 is cited, not re-derived; Li et al.'s measured value not retrieved; Born checked on two states and their sector mixtures; the real Fock space's exchange sign (CRY-1186) and the light band (CRY-875) not recomputed; a composition rule other than the real tensor product (Hoffreumon and Woods 2026, H-012) is not one the records offer and is not treated; the experiments' locality and source-independence loopholes not reviewed. NEW relative to CRY-854/866 (same 4 sqrt3 per-walker value, now for one i per pair as well, and the measured 8.09(1) checked at source), CRY-2037 (H) (CHSH maxima added; the conjugate sector named as a mirror), CRY-2062 (the sector condition for its envariance step), CRY-724 (dispersion restated exactly in real form), and the quaternionic composite M_4(R).",
+  "ledger_line": "Without it: independent pairs combine over the reals and the framework is real quantum theory across sources, capped at T <= 7.6605 in Renou's test, while Chen et al. (2022) measured 8.09(1); so the one i is fixed by observation, and inside one pair Bell's 2 sqrt2, Born and Dirac survive without it."
+ }
+]

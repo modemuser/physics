@@ -1,0 +1,28 @@
+=== D1: PressureAndTheGasLaw ===
+1. Exact 4 tetrahedral null links (m=0): P / rho = <v_x^2> = 0.333333333333 (1/3 exact!)
+2. 3D Strang BCC Dirac walk P/rho = <k.v_g> / (3 <w>):
+   m=0.00, kmax=0.40 | P/rho = 0.330440
+   m=0.00, kmax=0.70 | P/rho = 0.325667
+   m=0.00, kmax=1.00 | P/rho = 0.314432
+   m=0.05, kmax=0.40 | P/rho = 0.322949
+   m=0.05, kmax=0.70 | P/rho = 0.322484
+   m=0.05, kmax=1.00 | P/rho = 0.312887
+   m=0.20, kmax=0.40 | P/rho = 0.241058
+   m=0.20, kmax=0.70 | P/rho = 0.281657
+   m=0.20, kmax=1.00 | P/rho = 0.291550
+   m=0.60, kmax=0.40 | P/rho = 0.070758
+   m=0.60, kmax=0.70 | P/rho = 0.130331
+   m=0.60, kmax=1.00 | P/rho = 0.179328
+   -> P = rho/3 is exact on tetrahedral null links & continuum k->0 limit; at finite k (~0.25..1.0) and m>0, P/rho < 1/3.
+
+3. Gas Law P V / (N T_obs) on 24^3 periodic BCC box (m = 0.25, g = 2):
+   fill  | T_obs | P_gp V/(N T_obs) | P_hops(unfolded)/(n T_obs) | Crowd T_c (empty space alpha=1/2 -> +inf!)
+   0.005 |  0.02 |         3.608950 |                   4.097993 | gives P V / (N T_c) = 0!
+   0.005 |  0.08 |         1.389896 |                   1.389981 | gives P V / (N T_c) = 0!
+   0.005 |  0.30 |         1.014117 |                   0.769089 | gives P V / (N T_c) = 0!
+   0.005 |  1.00 |         1.002918 |                   0.270440 | gives P V / (N T_c) = 0!
+   0.100 |  0.02 |        12.162642 |                  12.116504 | gives P V / (N T_c) = 0!
+   0.100 |  0.08 |         3.081767 |                   3.076212 | gives P V / (N T_c) = 0!
+   0.100 |  0.30 |         1.192793 |                   0.858591 | gives P V / (N T_c) = 0!
+   0.100 |  1.00 |         1.061385 |                   0.272115 | gives P V / (N T_c) = 0!
+   -> Boltzmann dilute limit converges P V -> N T_obs (~1.0005), degenerate regime > 1 (Pauli push). Uses T_obs, NEVER T_c!

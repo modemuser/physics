@@ -1,0 +1,205 @@
+run 1911. W order 30 ; b = [3, 6, 8, 15, 10, 6, 3, 1] <b,b> = 30 ; W b = b: True
+c_1..c_8 = [-2, -3, -2, 6, -1, -1, -1, -1]
+lib W equals mine: True ; lib b = mine: True
+B colour pair = (p_1,p_3): True ; B T3 = p_2/2: True ; B Q = -(p1/3+2p3/3+p4): True
+
+2. table of kinds, reading B (old labels): the set of (p_1,p_2,p_3) over each kind's roots; |.|^2 = (2/3)(p1^2+p3^2+p1p3)+p2^2/2 (the length of the part of the root inside E3)
+  matter d: 12 roots, 3 points [(-1, -1, 1), (0, -1, -1), (1, -1, 0)]; |.|^2 ['7/6']; generations {'4': 3, '1': 3, '2': 3, '3': 3}
+  matter d (anti): 12 roots, 3 points [(-1, 1, 0), (0, 1, 1), (1, 1, -1)]; |.|^2 ['7/6']; generations {'-3': 3, '-2': 3, '-1': 3, '-4': 3}
+  matter d^c: 12 roots, 3 points [(-1, 0, 0), (0, 0, 1), (1, 0, -1)]; |.|^2 ['2/3']; generations {'4': 3, '1': 3, '2': 3, '3': 3}
+  matter d^c (anti): 12 roots, 3 points [(-1, 0, 1), (0, 0, -1), (1, 0, 0)]; |.|^2 ['2/3']; generations {'-3': 3, '-2': 3, '-1': 3, '-4': 3}
+  matter e: 4 roots, 1 points [(0, -1, 0)]; |.|^2 ['1/2']; generations {'4': 1, '1': 1, '2': 1, '3': 1}
+  matter e (anti): 4 roots, 1 points [(0, 1, 0)]; |.|^2 ['1/2']; generations {'-3': 1, '-2': 1, '-1': 1, '-4': 1}
+  matter e^c: 4 roots, 1 points [(0, 0, 0)]; |.|^2 ['0']; generations {'4': 1, '1': 1, '2': 1, '3': 1}
+  matter e^c (anti): 4 roots, 1 points [(0, 0, 0)]; |.|^2 ['0']; generations {'-3': 1, '-2': 1, '-1': 1, '-4': 1}
+  matter nu: 4 roots, 1 points [(0, 1, 0)]; |.|^2 ['1/2']; generations {'4': 1, '1': 1, '2': 1, '3': 1}
+  matter nu (anti): 4 roots, 1 points [(0, -1, 0)]; |.|^2 ['1/2']; generations {'-3': 1, '-2': 1, '-1': 1, '-4': 1}
+  matter nu^c: 4 roots, 1 points [(0, 0, 0)]; |.|^2 ['0']; generations {'4': 1, '1': 1, '2': 1, '3': 1}
+  matter nu^c (anti): 4 roots, 1 points [(0, 0, 0)]; |.|^2 ['0']; generations {'-3': 1, '-2': 1, '-1': 1, '-4': 1}
+  matter u: 12 roots, 3 points [(-1, 1, 1), (0, 1, -1), (1, 1, 0)]; |.|^2 ['7/6']; generations {'4': 3, '1': 3, '2': 3, '3': 3}
+  matter u (anti): 12 roots, 3 points [(-1, -1, 0), (0, -1, 1), (1, -1, -1)]; |.|^2 ['7/6']; generations {'-3': 3, '-2': 3, '-1': 3, '-4': 3}
+  matter u^c: 12 roots, 3 points [(-1, 0, 0), (0, 0, 1), (1, 0, -1)]; |.|^2 ['2/3']; generations {'4': 3, '1': 3, '2': 3, '3': 3}
+  matter u^c (anti): 12 roots, 3 points [(-1, 0, 1), (0, 0, -1), (1, 0, 0)]; |.|^2 ['2/3']; generations {'-3': 3, '-2': 3, '-1': 3, '-4': 3}
+  Higgs_10_6 | Q=-1 | T3=-1/2: 6 roots, 1 points [(0, -1, 0)]; |.|^2 ['1/2']
+  Higgs_10_6 | Q=0 | T3=-1/2: 6 roots, 1 points [(0, -1, 0)]; |.|^2 ['1/2']
+  Higgs_10_6 | Q=0 | T3=1/2: 6 roots, 1 points [(0, 1, 0)]; |.|^2 ['1/2']
+  Higgs_10_6 | Q=1 | T3=1/2: 6 roots, 1 points [(0, 1, 0)]; |.|^2 ['1/2']
+  W_boson | Q=-1 | T3=-1: 1 roots, 1 points [(0, -2, 0)]; |.|^2 ['2']
+  W_boson | Q=1 | T3=1: 1 roots, 1 points [(0, 2, 0)]; |.|^2 ['2']
+  gluon | Q=0 | T3=0: 6 roots, 6 points [(-2, 0, 1), (-1, 0, -1), (-1, 0, 2), (1, 0, -2), (1, 0, 1), (2, 0, -1)]; |.|^2 ['2']
+  leptoquark_3_2 | Q=-1/3 | T3=1/2: 3 roots, 3 points [(-1, 1, 1), (0, 1, -1), (1, 1, 0)]; |.|^2 ['7/6']
+  leptoquark_3_2 | Q=-4/3 | T3=-1/2: 3 roots, 3 points [(-1, -1, 1), (0, -1, -1), (1, -1, 0)]; |.|^2 ['7/6']
+  leptoquark_3_2 | Q=1/3 | T3=-1/2: 3 roots, 3 points [(-1, -1, 0), (0, -1, 1), (1, -1, -1)]; |.|^2 ['7/6']
+  leptoquark_3_2 | Q=4/3 | T3=1/2: 3 roots, 3 points [(-1, 1, 0), (0, 1, 1), (1, 1, -1)]; |.|^2 ['7/6']
+  other_triplet_or_10_6 | Q=-1 | T3=0: 1 roots, 1 points [(0, 0, 0)]; |.|^2 ['0']
+  other_triplet_or_10_6 | Q=-1/3 | T3=-1/2: 3 roots, 3 points [(-1, -1, 1), (0, -1, -1), (1, -1, 0)]; |.|^2 ['7/6']
+  other_triplet_or_10_6 | Q=-1/3 | T3=0: 18 roots, 3 points [(-1, 0, 1), (0, 0, -1), (1, 0, 0)]; |.|^2 ['2/3']
+  other_triplet_or_10_6 | Q=-2/3 | T3=-1/2: 3 roots, 3 points [(-1, -1, 0), (0, -1, 1), (1, -1, -1)]; |.|^2 ['7/6']
+  other_triplet_or_10_6 | Q=-2/3 | T3=0: 3 roots, 3 points [(-1, 0, 0), (0, 0, 1), (1, 0, -1)]; |.|^2 ['2/3']
+  other_triplet_or_10_6 | Q=1 | T3=0: 1 roots, 1 points [(0, 0, 0)]; |.|^2 ['0']
+  other_triplet_or_10_6 | Q=1/3 | T3=0: 18 roots, 3 points [(-1, 0, 0), (0, 0, 1), (1, 0, -1)]; |.|^2 ['2/3']
+  other_triplet_or_10_6 | Q=1/3 | T3=1/2: 3 roots, 3 points [(-1, 1, 0), (0, 1, 1), (1, 1, -1)]; |.|^2 ['7/6']
+  other_triplet_or_10_6 | Q=2/3 | T3=0: 3 roots, 3 points [(-1, 0, 1), (0, 0, -1), (1, 0, 0)]; |.|^2 ['2/3']
+  other_triplet_or_10_6 | Q=2/3 | T3=1/2: 3 roots, 3 points [(-1, 1, 1), (0, 1, -1), (1, 1, 0)]; |.|^2 ['7/6']
+  room_carrier | Q=0 | T3=0: 12 roots, 1 points [(0, 0, 0)]; |.|^2 ['0']
+  roots with (p1,p2,p3) = (0,0,0): 30 kinds: {'room_carrier | Q=0 | T3=0': 12, 'matter nu^c': 4, 'matter e^c': 4, 'matter e^c (anti)': 4, 'other_triplet_or_10_6 | Q=-1 | T3=0': 1, 'matter nu^c (anti)': 4, 'other_triplet_or_10_6 | Q=1 | T3=0': 1}
+  of these, matter roots by name (any generation): {'matter nu^c': 4, 'matter e^c': 4, 'matter e^c (anti)': 4, 'matter nu^c (anti)': 4}
+  colourless (p1=p3=0): 72 ; of them T3 = 0: 30 ; T3 = +-1/2 (p2=+-1): 40 ; |p2| = 2: 2
+  colourless and T3 != 0 by kind: {'matter e': 4, 'Higgs_10_6 | Q=-1 | T3=-1/2': 6, 'Higgs_10_6 | Q=0 | T3=-1/2': 6, 'matter nu (anti)': 4, 'matter nu': 4, 'Higgs_10_6 | Q=0 | T3=1/2': 6, 'Higgs_10_6 | Q=1 | T3=1/2': 6, 'matter e (anti)': 4, 'W_boson | Q=-1 | T3=-1': 1, 'W_boson | Q=1 | T3=1': 1}
+  coloured with p2 = 0 (colour but T3 = 0): 96 ; coloured with p2 != 0: 72
+
+3. the picture: (p_1,p_3) plane with measure (2/3)(p1^2+p3^2+p1 p3); form B(u,v) = (2/3)(u1 v1 + u3 v3) + (1/3)(u1 v3 + u3 v1)
+  all quark triplets (every name, generation, antiparticle): equilateral triangle about the origin (equal |.|^2, pairwise B = -|.|^2/2, sum 0): True ; number of triplets checked: 32
+  example u[1]: points [(-1, 1), (0, -1), (1, 0)] norm^2 ['2/3'] pairwise B ['-1/3']
+  example anti -u[-1]: points [(-1, 0), (0, 1), (1, -1)] = negatives of u[1]'s: True
+  distinct triangles among the particle (non-anti) quark triplets: {'((-1, 1), (0, -1), (1, 0))': 8, '((-1, 0), (0, 1), (1, -1))': 8}
+  distinct triangles among the antiparticle triplets: {'((-1, 0), (0, 1), (1, -1))': 8, '((-1, 1), (0, -1), (1, 0))': 8}
+  gluons: points [(-2, 1), (-1, -1), (-1, 2), (1, -2), (1, 1), (2, -1)] |.|^2 {'2'} ; B(g0, g)/|g0|^2 over the six (cosines): ['-1', '-1/2', '-1/2', '1/2', '1/2', '1'] -> regular hexagon (cosines 1, 1/2, 1/2, -1/2, -1/2, -1): True ; roots of colour weight (0,0) among gluon class: 0
+  gluons' p_2: Counter({0: 6})
+  triangle vertex |.|^2 =  ['2/3'] ; hexagon vertex |.|^2 = ['2'] ; ratio hexagon/triangle: ['3']
+  W bosons: (p1,p2,p3) = [(0, -2, 0), (0, 2, 0)] |.|^2 = ['2', '2']
+  leptons (any generation): points {'nu^c': [(0, 0, 0)], 'e^c': [(0, 0, 0)], 'e': [(0, -1, 0)], '-nu': [(0, -1, 0)], 'nu': [(0, 1, 0)], '-e': [(0, 1, 0)], '-e^c': [(0, 0, 0)], '-nu^c': [(0, 0, 0)]}
+  quark u: p_2 values [1]
+  quark d: p_2 values [-1]
+  quark u^c: p_2 values [0]
+  quark d^c: p_2 values [0]
+  distinct (p1,p2,p3) cells occupied by each broad group (p_2 line for colourless; plane for coloured): total cells 29
+
+4. colour-neutral combinations sit at the origin of the (p_1,p_3) plane
+  roots per colour point (p_1,p_3): {(-2, 1): 1, (-1, -1): 1, (-1, 0): 27, (-1, 1): 27, (-1, 2): 1, (0, -1): 27, (0, 0): 72, (0, 1): 27, (1, -2): 1, (1, -1): 27, (1, 0): 27, (1, 1): 1, (2, -1): 1}
+  unordered pairs of distinct roots with colour sum zero: 4746 ; of which both members coloured: 2190 ; opposite pairs (r,-r): 120 ; coloured pairs that are not opposites: 2106
+  unordered triples of distinct roots with colour sum zero: 261062 ; of which all three coloured: 43742
+  three colours of one quark (same name and generation): colour sum zero for all 32 triplets: True ; but their (p_2) and p_4.. differ? p-vectors sum over the three colours: p_4 sum = Counter({-2: 1})
+  ordered (matter coloured, matter with opposite colour) pairs: 1536
+  triples of roots summing to zero in E8 (closed): 2240 ; all eight products vanish for them (linear): true by construction
+  a single coloured root has (p_1,p_3) != (0,0) in B by the definition colour = (p_1,p_3); the origin of the plane holds only 72 roots, all colourless: True
+
+5. the remainder R_3 = <alpha_perp, b> against all products
+  F = <alpha,b> = sum_k lam_k p_k with lam = C^-1 c = ['3', '6', '8', '15', '10', '6', '3', '1'] ; first-three part uses mu = C3^-1 c3 = ['-2', '-3/2', '-2']
+  R_3 = sum_k rho_k p_k, rho = ['5', '15/2', '10', '15', '10', '6', '3', '1']
+  matches run 1910's R_3 = F - (alpha_par, b): True ; values of R_3: [-5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0]
+  p_k with non-zero rho_k: [1, 2, 3, 4, 5, 6, 7, 8] ; involves p_1..p_3: True
+  R_3 given p_4..p_8: (3, 93) (max values per tuple, tuples); given p_4: (19, 5) ; given p_1..p_3: (10, 29)
+  R_3 in (colour p_1,p_3, T3-line p_2, Q, B-L) alone: fits: False (residual max 3.0 )
+  plus p_6: False
+  per kind: R_3 values and p_4 values:
+    matter d: R_3 [-2.5, -1.5, -0.5, 0.5]; p_4 [0, 1]; Q ['-1/3']
+    matter d (anti): R_3 [-0.5, 0.5, 1.5, 2.5]; p_4 [-1, 0]; Q ['1/3']
+    matter d^c: R_3 [-1.0, 0.0, 1.0, 2.0]; p_4 [-1, 0]; Q ['1/3']
+    matter d^c (anti): R_3 [-2.0, -1.0, 0.0, 1.0]; p_4 [0, 1]; Q ['-1/3']
+    matter e: R_3 [1.5, 2.5, 3.5, 4.5]; p_4 [1]; Q ['-1']
+    matter e (anti): R_3 [-4.5, -3.5, -2.5, -1.5]; p_4 [-1]; Q ['1']
+    matter e^c: R_3 [-5.0, -4.0, -3.0, -2.0]; p_4 [-1]; Q ['1']
+    matter e^c (anti): R_3 [2.0, 3.0, 4.0, 5.0]; p_4 [1]; Q ['-1']
+    matter nu: R_3 [1.5, 2.5, 3.5, 4.5]; p_4 [0]; Q ['0']
+    matter nu (anti): R_3 [-4.5, -3.5, -2.5, -1.5]; p_4 [0]; Q ['0']
+    matter nu^c: R_3 [-4.0, -3.0, -2.0, -1.0]; p_4 [0]; Q ['0']
+    matter nu^c (anti): R_3 [1.0, 2.0, 3.0, 4.0]; p_4 [0]; Q ['0']
+    matter u: R_3 [-2.5, -1.5, -0.5, 0.5]; p_4 [-1, 0]; Q ['2/3']
+    matter u (anti): R_3 [-0.5, 0.5, 1.5, 2.5]; p_4 [0, 1]; Q ['-2/3']
+    matter u^c: R_3 [0.0, 1.0, 2.0, 3.0]; p_4 [0, 1]; Q ['-2/3']
+    matter u^c (anti): R_3 [-3.0, -2.0, -1.0, 0.0]; p_4 [-1, 0]; Q ['2/3']
+    Higgs_10_6 | Q=-1 | T3=-1/2: R_3 [-1.5, -0.5, 0.5, 1.5, 2.5]; p_4 [1]; Q ['-1']
+    Higgs_10_6 | Q=0 | T3=-1/2: R_3 [-2.5, -1.5, -0.5, 0.5, 1.5]; p_4 [0]; Q ['0']
+    Higgs_10_6 | Q=0 | T3=1/2: R_3 [-1.5, -0.5, 0.5, 1.5, 2.5]; p_4 [0]; Q ['0']
+    Higgs_10_6 | Q=1 | T3=1/2: R_3 [-2.5, -1.5, -0.5, 0.5, 1.5]; p_4 [-1]; Q ['1']
+    W_boson | Q=-1 | T3=-1: R_3 [0.0]; p_4 [1]; Q ['-1']
+    W_boson | Q=1 | T3=1: R_3 [0.0]; p_4 [-1]; Q ['1']
+    gluon | Q=0 | T3=0: R_3 [0.0]; p_4 [-1, 0, 1]; Q ['0']
+    leptoquark_3_2 | Q=-1/3 | T3=1/2: R_3 [2.5]; p_4 [0, 1]; Q ['-1/3']
+    leptoquark_3_2 | Q=-4/3 | T3=-1/2: R_3 [2.5]; p_4 [1, 2]; Q ['-4/3']
+    leptoquark_3_2 | Q=1/3 | T3=-1/2: R_3 [-2.5]; p_4 [-1, 0]; Q ['1/3']
+    leptoquark_3_2 | Q=4/3 | T3=1/2: R_3 [-2.5]; p_4 [-2, -1]; Q ['4/3']
+    other_triplet_or_10_6 | Q=-1 | T3=0: R_3 [1.0]; p_4 [1]; Q ['-1']
+    other_triplet_or_10_6 | Q=-1/3 | T3=-1/2: R_3 [1.5]; p_4 [0, 1]; Q ['-1/3']
+    other_triplet_or_10_6 | Q=-1/3 | T3=0: R_3 [0.0, 1.0, 2.0, 3.0, 4.0]; p_4 [0, 1]; Q ['-1/3']
+    other_triplet_or_10_6 | Q=-2/3 | T3=-1/2: R_3 [-1.5]; p_4 [0, 1]; Q ['-2/3']
+    other_triplet_or_10_6 | Q=-2/3 | T3=0: R_3 [4.0]; p_4 [0, 1]; Q ['-2/3']
+    other_triplet_or_10_6 | Q=1 | T3=0: R_3 [-1.0]; p_4 [-1]; Q ['1']
+    other_triplet_or_10_6 | Q=1/3 | T3=0: R_3 [-4.0, -3.0, -2.0, -1.0, 0.0]; p_4 [-1, 0]; Q ['1/3']
+    other_triplet_or_10_6 | Q=1/3 | T3=1/2: R_3 [-1.5]; p_4 [-1, 0]; Q ['1/3']
+    other_triplet_or_10_6 | Q=2/3 | T3=0: R_3 [-4.0]; p_4 [-1, 0]; Q ['2/3']
+    other_triplet_or_10_6 | Q=2/3 | T3=1/2: R_3 [1.5]; p_4 [-1, 0]; Q ['2/3']
+    room_carrier | Q=0 | T3=0: R_3 [-3.0, -2.0, -1.0, 1.0, 2.0, 3.0]; p_4 [0]; Q ['0']
+
+6. products along a ring of thirty (the tick W; and the hub-less turn H0)
+  W (the tick): ring lengths {2: 2, 3: 6, 5: 30, 6: 12, 10: 40, 15: 90, 30: 60}; roots whose colour (p_1,p_3) is constant on the ring: 2; p_2 constant: 6; all three constant: 0; Q constant: 2; T3 constant: 6; distinct cells met per ring: {2: 2, 3: 6, 5: 30, 6: 12, 7: 20, 10: 50, 11: 30, 14: 30, 19: 60}
+  H0 (hub-less turn): ring lengths {2: 2, 3: 6, 5: 30, 6: 12, 10: 40, 15: 90, 30: 60}; roots whose colour (p_1,p_3) is constant on the ring: 72; p_2 constant: 126; all three constant: 30; Q constant: 6; T3 constant: 126; distinct cells met per ring: {1: 30, 2: 42, 3: 96, 6: 72}
+  ring of W through root 144 (B class matter(u[1])), length 30: t: (p1,p2,p3) Q class
+    t= 0 (0, 1, -1) Q=+0.667 T3=+0.5 matter(u[1])
+    t= 1 (1, -1, 0) Q=-0.333 T3=-0.5 other_triplet_or_10_6
+    t= 2 (-1, 1, 1) Q=-0.333 T3=+0.5 leptoquark_3_2
+    t= 3 (0, -1, -1) Q=-0.333 T3=-0.5 matter(d[4])
+    t= 4 (0, 0, 0) Q=+0.000 T3=-0.0 room_carrier
+    t= 5 (0, 0, 0) Q=-0.000 T3=+0.0 room_carrier
+    t= 6 (0, 0, 0) Q=+0.000 T3=-0.0 room_carrier
+    t= 7 (0, 0, 0) Q=+0.000 T3=+0.0 matter(-nu^c[-1])
+    t= 8 (0, 0, 0) Q=-1.000 T3=-0.0 other_triplet_or_10_6
+    t= 9 (-1, -1, 0) Q=+0.333 T3=-0.5 leptoquark_3_2
+    t=10 (1, 1, -1) Q=+0.333 T3=+0.5 matter(-d[-4])
+    t=11 (0, -1, 1) Q=-0.667 T3=-0.5 matter(-u[-3])
+    t=12 (-1, 1, 0) Q=+0.333 T3=+0.5 matter(-d[-2])
+    t=13 (1, -1, -1) Q=-0.667 T3=-0.5 matter(-u[-1])
+    t=14 (-1, 0, 1) Q=-0.333 T3=-0.0 matter(-d^c[-4])
+    t=15 (0, 0, -1) Q=+0.667 T3=+0.0 matter(-u^c[-3])
+    t=16 (1, 0, 0) Q=-0.333 T3=-0.0 other_triplet_or_10_6
+    t=17 (-1, 0, 1) Q=-0.333 T3=+0.0 other_triplet_or_10_6
+    t=18 (0, 0, -1) Q=-0.333 T3=-0.0 matter(-d^c[-2])
+    t=19 (0, -1, 0) Q=+0.000 T3=-0.5 Higgs_10_6
+    t=20 (0, 1, 0) Q=-0.000 T3=+0.5 Higgs_10_6
+    t=21 (0, -1, 0) Q=+0.000 T3=-0.5 Higgs_10_6
+    t=22 (0, 1, 0) Q=+0.000 T3=+0.5 matter(nu[3])
+    t=23 (0, -1, 0) Q=-1.000 T3=-0.5 Higgs_10_6
+    t=24 (-1, 0, 0) Q=+0.333 T3=-0.0 other_triplet_or_10_6
+    t=25 (1, 0, -1) Q=+0.333 T3=+0.0 matter(d^c[2])
+    t=26 (0, 0, 1) Q=-0.667 T3=-0.0 matter(u^c[1])
+    t=27 (-1, 0, 0) Q=+0.333 T3=+0.0 matter(d^c[4])
+    t=28 (1, 0, -1) Q=-0.667 T3=-0.0 matter(u^c[3])
+    t=29 (-1, -1, 1) Q=-0.333 T3=-0.5 matter(d[2])
+    closed loop: last returns to first: True ; cells visited: 19 ; moves per tick (change in p1,p2,p3) max abs step: 2
+  ring of W through root 194 (B class matter(e[1])), length 5: t: (p1,p2,p3) Q class
+    t= 0 (0, -1, 0) Q=-1.000 T3=-0.5 matter(e[1])
+    t= 1 (-1, 0, 0) Q=-0.667 T3=+0.0 other_triplet_or_10_6
+    t= 2 (0, -1, -1) Q=-1.333 T3=-0.5 leptoquark_3_2
+    t= 3 (-1, -1, 0) Q=-0.667 T3=-0.5 matter(-u[-4])
+    t= 4 (0, 0, -1) Q=-0.333 T3=+0.0 other_triplet_or_10_6
+    closed loop: last returns to first: True ; cells visited: 5 ; moves per tick (change in p1,p2,p3) max abs step: 1
+  ring of H0 through root 144 (B class matter(u[1])), length 30: t: (p1,p2,p3) Q class
+    t= 0 (0, 1, -1) Q=+0.667 T3=+0.5 matter(u[1])
+    t= 1 (1, -1, 0) Q=-0.333 T3=-0.5 other_triplet_or_10_6
+    t= 2 (-1, 1, 1) Q=-0.333 T3=+0.5 leptoquark_3_2
+    t= 3 (0, -1, -1) Q=-0.333 T3=-0.5 matter(d[3])
+    t= 4 (1, 1, 0) Q=+0.667 T3=+0.5 matter(u[2])
+    t= 5 (-1, -1, 1) Q=-0.333 T3=-0.5 matter(d[1])
+    t= 6 (0, 1, -1) Q=+0.667 T3=+0.5 other_triplet_or_10_6
+    t= 7 (1, -1, 0) Q=-1.333 T3=-0.5 leptoquark_3_2
+    t= 8 (-1, 1, 1) Q=+0.667 T3=+0.5 matter(u[3])
+    t= 9 (0, -1, -1) Q=-0.333 T3=-0.5 matter(d[2])
+    t=10 (1, 1, 0) Q=+0.667 T3=+0.5 matter(u[1])
+    t=11 (-1, -1, 1) Q=-0.333 T3=-0.5 other_triplet_or_10_6
+    t=12 (0, 1, -1) Q=-0.333 T3=+0.5 leptoquark_3_2
+    t=13 (1, -1, 0) Q=-0.333 T3=-0.5 matter(d[3])
+    t=14 (-1, 1, 1) Q=+0.667 T3=+0.5 matter(u[2])
+    t=15 (0, -1, -1) Q=-0.333 T3=-0.5 matter(d[1])
+    t=16 (1, 1, 0) Q=+0.667 T3=+0.5 other_triplet_or_10_6
+    t=17 (-1, -1, 1) Q=-1.333 T3=-0.5 leptoquark_3_2
+    t=18 (0, 1, -1) Q=+0.667 T3=+0.5 matter(u[3])
+    t=19 (1, -1, 0) Q=-0.333 T3=-0.5 matter(d[2])
+    t=20 (-1, 1, 1) Q=+0.667 T3=+0.5 matter(u[1])
+    t=21 (0, -1, -1) Q=-0.333 T3=-0.5 other_triplet_or_10_6
+    t=22 (1, 1, 0) Q=-0.333 T3=+0.5 leptoquark_3_2
+    t=23 (-1, -1, 1) Q=-0.333 T3=-0.5 matter(d[3])
+    t=24 (0, 1, -1) Q=+0.667 T3=+0.5 matter(u[2])
+    t=25 (1, -1, 0) Q=-0.333 T3=-0.5 matter(d[1])
+    t=26 (-1, 1, 1) Q=+0.667 T3=+0.5 other_triplet_or_10_6
+    t=27 (0, -1, -1) Q=-1.333 T3=-0.5 leptoquark_3_2
+    t=28 (1, 1, 0) Q=+0.667 T3=+0.5 matter(u[3])
+    t=29 (-1, -1, 1) Q=-0.333 T3=-0.5 matter(d[2])
+    closed loop: last returns to first: True ; cells visited: 6 ; moves per tick (change in p1,p2,p3) max abs step: 2
+  number of distinct B kinds (generation dropped) met on a W ring, over the roots: {1: 2, 3: 6, 4: 30, 5: 12, 8: 20, 9: 30, 10: 20, 11: 60, 14: 60}
+  tick step in the cells: max |change| of (p_1,p_2,p_3) per tick, counted over all roots and ticks: {0: 400, 1: 1208, 2: 2056, 3: 130}
+
+5b. matter roots: R_3 given (kind, generation): max values per class 1 over 64 classes; given (kind, colour point): 4 over 32 ; given (kind, generation, colour): 1 over 128
+   R_3 of u by generation: {('', 'u', '4'): [-2.5], ('', 'u', '1'): [0.5], ('', 'u', '2'): [-0.5], ('', 'u', '3'): [-1.5]}
+   R_3 of e by generation: {('', 'e', '4'): [1.5], ('', 'e', '1'): [4.5], ('', 'e', '2'): [3.5], ('', 'e', '3'): [2.5]}
+done

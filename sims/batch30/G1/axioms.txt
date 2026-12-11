@@ -1,0 +1,28 @@
+'Physics.Attach.Batch30.TheTwoCrystalsMeet.rule_implies_schwarzschild' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheTwoCrystalsMeet.rule_implies_newton_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheTwoCrystalsMeet.witness_rule_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheTwoCrystalsMeet.counts_implies_bell_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheTwoCrystalsMeet.witness_counts_single_place' depends on axioms: [propext]
+'Physics.Attach.Batch30.TheTwoCrystalsMeet.lattice_implies_mass_shell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheTwoCrystalsMeet.witness_lattice_and_bcc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheTwoCrystalsMeet.axes_implies_heisenberg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheTwoCrystalsMeet.witness_axes_shift_algebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheTwoCrystalsMeet.parity_implies_klein_gordon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

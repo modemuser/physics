@@ -1,0 +1,1717 @@
+{
+ "T1": {
+  "i": {
+   "kernel": [
+    {
+     "links": "n1+n3",
+     "T": 2,
+     "xyz": [
+      "0",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "links": "n2+n4",
+     "T": 2,
+     "xyz": [
+      "0",
+      "-1",
+      "0"
+     ]
+    }
+   ],
+   "drops": "lattice time T and the space direction y",
+   "dropped_axis": "y",
+   "plate_from_kept": "p = (2x, 2z) @ [[0.5, 0.5], [0.5, -0.5]] (so p1, p2 are sums and differences of the kept axes)",
+   "a_plate_states_identical_all_ticks_all_roots": true,
+   "b_M_position_function_of_current_root_and_t": "240 of 240 roots",
+   "b_function_of_current_root_alone": "0 of 240",
+   "b_function_of_current_root_and_t_mod_60": "26 of 240 (the roots with D_60 = 0: 26)",
+   "c_T_function_of_root_and_level": "240 of 240",
+   "c_tick_t_function_of_root_and_level": "0 of 240; fails only where f = 0: False; roots with f = 0: 28",
+   "c_depth_function_of_root_alone": "0 of 240",
+   "c_depth_function_of_root_and_plate_pixel": "10 of 240",
+   "c_depth_function_of_root_and_level": "0 of 240; the failing roots all have f = 0: False",
+   "c_depth_function_of_root_level_and_pixel": "74 of 240",
+   "c_T_function_of_root_and_plate_pixel": "28 of 240",
+   "c_whole_M_position_function_of_root_and_level": "0 of 240"
+  },
+  "ii": {
+   "kernel": [
+    {
+     "links": "n1+n2",
+     "T": 2,
+     "xyz": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "links": "n3+n4",
+     "T": 2,
+     "xyz": [
+      "-1",
+      "0",
+      "0"
+     ]
+    }
+   ],
+   "drops": "lattice time T and the space direction x",
+   "dropped_axis": "x",
+   "plate_from_kept": "p = (2y, 2z) @ [[0.5, 0.5], [0.5, -0.5]] (so p1, p2 are sums and differences of the kept axes)",
+   "a_plate_states_identical_all_ticks_all_roots": true,
+   "b_M_position_function_of_current_root_and_t": "240 of 240 roots",
+   "b_function_of_current_root_alone": "0 of 240",
+   "b_function_of_current_root_and_t_mod_60": "26 of 240 (the roots with D_60 = 0: 26)",
+   "c_T_function_of_root_and_level": "240 of 240",
+   "c_tick_t_function_of_root_and_level": "0 of 240; fails only where f = 0: False; roots with f = 0: 28",
+   "c_depth_function_of_root_alone": "0 of 240",
+   "c_depth_function_of_root_and_plate_pixel": "44 of 240",
+   "c_depth_function_of_root_and_level": "0 of 240; the failing roots all have f = 0: False",
+   "c_depth_function_of_root_level_and_pixel": "52 of 240",
+   "c_T_function_of_root_and_plate_pixel": "140 of 240",
+   "c_whole_M_position_function_of_root_and_level": "0 of 240"
+  },
+  "iii": {
+   "kernel": [
+    {
+     "links": "n1+n4",
+     "T": 2,
+     "xyz": [
+      "0",
+      "0",
+      "1"
+     ]
+    },
+    {
+     "links": "n2+n3",
+     "T": 2,
+     "xyz": [
+      "0",
+      "0",
+      "-1"
+     ]
+    }
+   ],
+   "drops": "lattice time T and the space direction z",
+   "dropped_axis": "z",
+   "plate_from_kept": "p = (2x, 2y) @ [[0.5, 0.5], [0.5, -0.5]] (so p1, p2 are sums and differences of the kept axes)",
+   "a_plate_states_identical_all_ticks_all_roots": true,
+   "b_M_position_function_of_current_root_and_t": "240 of 240 roots",
+   "b_function_of_current_root_alone": "0 of 240",
+   "b_function_of_current_root_and_t_mod_60": "26 of 240 (the roots with D_60 = 0: 26)",
+   "c_T_function_of_root_and_level": "240 of 240",
+   "c_tick_t_function_of_root_and_level": "0 of 240; fails only where f = 0: False; roots with f = 0: 28",
+   "c_depth_function_of_root_alone": "0 of 240",
+   "c_depth_function_of_root_and_plate_pixel": "48 of 240",
+   "c_depth_function_of_root_and_level": "0 of 240; the failing roots all have f = 0: False",
+   "c_depth_function_of_root_level_and_pixel": "48 of 240",
+   "c_T_function_of_root_and_plate_pixel": "140 of 240",
+   "c_whole_M_position_function_of_root_and_level": "0 of 240"
+  },
+  "level": {
+   "level_equals_minus_T_core_stack_level": true,
+   "level_step_is_minus_hop_every_tick": true,
+   "y_is_half_alternating_sum": "y(t) = (1/2) sum_(s<t) (-1)^s g_(s+1): True"
+  }
+ },
+ "T2": {
+  "i": {
+   "perspective: p = -Z (in-plane)/(normal) | current root": {
+    "overall_explained": 0.0,
+    "per_tick_max": 0.0,
+    "per_tick_median": 0.0,
+    "tick_of_max": 1,
+    "chronons_used": 156,
+    "control": {
+     "plain shuffle": {
+      "mean": 0.0031886290040912865,
+      "sd": 0.0019327008721840195,
+      "max": 0.009456518266481365,
+      "z": -1.6498305816398915,
+      "shuffles_at_or_above": 200
+     },
+     "shuffle keeping opposite roots opposite": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "max": 0.0,
+      "z": NaN,
+      "shuffles_at_or_above": 200
+     }
+    },
+    "Z_at_60_120_180_240": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "perspective: p = -Z (in-plane)/(normal) | starting root": {
+    "overall_explained": 0.0,
+    "per_tick_max": 0.0,
+    "per_tick_median": 0.0,
+    "tick_of_max": 1,
+    "chronons_used": 156,
+    "control": {
+     "plain shuffle": {
+      "mean": 0.00348345392154362,
+      "sd": 0.0030679147308766727,
+      "max": 0.017101706120498647,
+      "z": -1.1354467862111033,
+      "shuffles_at_or_above": 200
+     },
+     "shuffle keeping opposite roots opposite": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "max": 0.0,
+      "z": NaN,
+      "shuffles_at_or_above": 200
+     }
+    },
+    "Z_at_60_120_180_240": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "simple: p = Z (in-plane) | current root": {
+    "overall_explained": 0.16875,
+    "per_tick_max": 0.765625,
+    "per_tick_median": 0.0818452380952381,
+    "tick_of_max": 4,
+    "chronons_used": 240,
+    "control": {
+     "plain shuffle": {
+      "mean": 0.0020227763310185186,
+      "sd": 0.0016767867118755542,
+      "max": 0.009065248842592593,
+      "z": 99.43257689732661,
+      "shuffles_at_or_above": 0
+     },
+     "shuffle keeping opposite roots opposite": {
+      "mean": 0.0045239612268518515,
+      "sd": 0.003300528586560444,
+      "max": 0.022742476851851854,
+      "z": 49.75749625131768,
+      "shuffles_at_or_above": 0
+     }
+    },
+    "Z_at_60_120_180_240": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "simple: p = Z (in-plane) | starting root": {
+    "overall_explained": 0.23125,
+    "per_tick_max": 0.765625,
+    "per_tick_median": 0.15476190476190477,
+    "tick_of_max": 56,
+    "chronons_used": 240,
+    "control": {
+     "plain shuffle": {
+      "mean": 0.0021709772858796296,
+      "sd": 0.0020259330485050387,
+      "max": 0.013644965277777778,
+      "z": 113.07334311129416,
+      "shuffles_at_or_above": 0
+     },
+     "shuffle keeping opposite roots opposite": {
+      "mean": 0.003927427662037036,
+      "sd": 0.0035784274182143003,
+      "max": 0.028016782407407407,
+      "z": 63.525830140045436,
+      "shuffles_at_or_above": 0
+     }
+    },
+    "Z_at_60_120_180_240": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "ii": {
+   "perspective: p = -Z (in-plane)/(normal) | current root": {
+    "overall_explained": 0.0,
+    "per_tick_max": 0.0,
+    "per_tick_median": 0.0,
+    "tick_of_max": 1,
+    "chronons_used": 114,
+    "control": {
+     "plain shuffle": {
+      "mean": 0.0032642771275505997,
+      "sd": 0.00473360493012884,
+      "max": 0.026878535603955596,
+      "z": -0.6895964440914489,
+      "shuffles_at_or_above": 200
+     },
+     "shuffle keeping opposite roots opposite": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "max": 0.0,
+      "z": NaN,
+      "shuffles_at_or_above": 200
+     }
+    },
+    "Z_at_60_120_180_240": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "perspective: p = -Z (in-plane)/(normal) | starting root": {
+    "overall_explained": 0.0,
+    "per_tick_max": 0.0,
+    "per_tick_median": 0.0,
+    "tick_of_max": 1,
+    "chronons_used": 114,
+    "control": {
+     "plain shuffle": {
+      "mean": 0.0028464203842390556,
+      "sd": 0.003770640207972914,
+      "max": 0.019816064319501284,
+      "z": -0.7548904767472586,
+      "shuffles_at_or_above": 200
+     },
+     "shuffle keeping opposite roots opposite": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "max": 0.0,
+      "z": NaN,
+      "shuffles_at_or_above": 200
+     }
+    },
+    "Z_at_60_120_180_240": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "simple: p = Z (in-plane) | current root": {
+    "overall_explained": 0.1697384291966778,
+    "per_tick_max": 0.78125,
+    "per_tick_median": 0.16988357271254662,
+    "tick_of_max": 4,
+    "chronons_used": 240,
+    "control": {
+     "plain shuffle": {
+      "mean": 0.001240084221063259,
+      "sd": 0.001513996223470343,
+      "max": 0.008644798180249382,
+      "z": 111.29376834863366,
+      "shuffles_at_or_above": 0
+     },
+     "shuffle keeping opposite roots opposite": {
+      "mean": 0.00302560264161877,
+      "sd": 0.004113494832395175,
+      "max": 0.022383849378206134,
+      "z": 40.528269354355004,
+      "shuffles_at_or_above": 0
+     }
+    },
+    "Z_at_60_120_180_240": [
+     -2.5,
+     -5.0,
+     -7.5,
+     -10.0
+    ]
+   },
+   "simple: p = Z (in-plane) | starting root": {
+    "overall_explained": 0.15523199044238434,
+    "per_tick_max": 0.16666666666666666,
+    "per_tick_median": 0.15122234608842594,
+    "tick_of_max": 60,
+    "chronons_used": 240,
+    "control": {
+     "plain shuffle": {
+      "mean": 0.0013322937767005038,
+      "sd": 0.0019597102391978776,
+      "max": 0.010908957185379198,
+      "z": 78.5318633272417,
+      "shuffles_at_or_above": 0
+     },
+     "shuffle keeping opposite roots opposite": {
+      "mean": 0.002678229026662531,
+      "sd": 0.0036764027038810594,
+      "max": 0.022857424574866076,
+      "z": 41.49538929853243,
+      "shuffles_at_or_above": 0
+     }
+    },
+    "Z_at_60_120_180_240": [
+     -2.5,
+     -5.0,
+     -7.5,
+     -10.0
+    ]
+   }
+  },
+  "iii": {
+   "perspective: p = -Z (in-plane)/(normal) | current root": {
+    "overall_explained": 0.0,
+    "per_tick_max": 0.0,
+    "per_tick_median": 0.0,
+    "tick_of_max": 1,
+    "chronons_used": 114,
+    "control": {
+     "plain shuffle": {
+      "mean": 0.0026497031646130946,
+      "sd": 0.003816330716083389,
+      "max": 0.029380544113309016,
+      "z": -0.6943064848772915,
+      "shuffles_at_or_above": 200
+     },
+     "shuffle keeping opposite roots opposite": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "max": 0.0,
+      "z": NaN,
+      "shuffles_at_or_above": 200
+     }
+    },
+    "Z_at_60_120_180_240": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "perspective: p = -Z (in-plane)/(normal) | starting root": {
+    "overall_explained": 0.0,
+    "per_tick_max": 0.0,
+    "per_tick_median": 0.0,
+    "tick_of_max": 1,
+    "chronons_used": 114,
+    "control": {
+     "plain shuffle": {
+      "mean": 0.00326854923138002,
+      "sd": 0.004048025272630221,
+      "max": 0.02143938194663839,
+      "z": -0.8074428915944656,
+      "shuffles_at_or_above": 200
+     },
+     "shuffle keeping opposite roots opposite": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "max": 0.0,
+      "z": NaN,
+      "shuffles_at_or_above": 200
+     }
+    },
+    "Z_at_60_120_180_240": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "simple: p = Z (in-plane) | current root": {
+    "overall_explained": 0.16966636796029502,
+    "per_tick_max": 0.7041666666666667,
+    "per_tick_median": 0.17052019470839053,
+    "tick_of_max": 4,
+    "chronons_used": 240,
+    "control": {
+     "plain shuffle": {
+      "mean": 0.0015781699754939505,
+      "sd": 0.0021249369853839515,
+      "max": 0.011877529589802113,
+      "z": 79.1026741691493,
+      "shuffles_at_or_above": 0
+     },
+     "shuffle keeping opposite roots opposite": {
+      "mean": 0.0021219442864747287,
+      "sd": 0.002869525897989022,
+      "max": 0.0204624156537457,
+      "z": 58.38749313649208,
+      "shuffles_at_or_above": 0
+     }
+    },
+    "Z_at_60_120_180_240": [
+     -2.5,
+     -5.0,
+     -7.5,
+     -10.0
+    ]
+   },
+   "simple: p = Z (in-plane) | starting root": {
+    "overall_explained": 0.15917717883320695,
+    "per_tick_max": 0.1875,
+    "per_tick_median": 0.15666782986455052,
+    "tick_of_max": 1,
+    "chronons_used": 240,
+    "control": {
+     "plain shuffle": {
+      "mean": 0.0014811326795621015,
+      "sd": 0.002396034279192653,
+      "max": 0.016966157541442314,
+      "z": 65.81543825273683,
+      "shuffles_at_or_above": 0
+     },
+     "shuffle keeping opposite roots opposite": {
+      "mean": 0.002414481474779736,
+      "sd": 0.003141402964446854,
+      "max": 0.01859185220927828,
+      "z": 49.9021294410825,
+      "shuffles_at_or_above": 0
+     }
+    },
+    "Z_at_60_120_180_240": [
+     -2.5,
+     -5.0,
+     -7.5,
+     -10.0
+    ]
+   }
+  }
+ },
+ "T3": {
+  "i": {
+   "60": {
+    "model_A_top_share": 0.5950939114432445,
+    "model_A_spectrum_shares_top6": [
+     0.5950939114432445,
+     0.1276983068408168,
+     0.09674449887195176,
+     0.07775105849101828,
+     0.027497500520892306,
+     0.01666666666666667
+    ],
+    "model_A_rank": 14,
+    "model_B_top_share": 0.35474074428515,
+    "model_B_spectrum_shares_top6": [
+     0.35474074428515,
+     0.3433665640786479,
+     0.10054525879987636,
+     0.0989783470560729,
+     0.03641053557821283,
+     0.026567728235887877
+    ],
+    "model_B_ALS_4_starts": 0.35467676620136823,
+    "cos_tauA_with_u2_times_diagonal": 0.21541384764363894,
+    "cos_ZA_with_t": 0.7815267932786107,
+    "share_explained_by_minus_t_over_4_times_u2_product_times_diagonal": -36.567708333333336
+   },
+   "240": {
+    "model_A_top_share": 0.5950939114432442,
+    "model_A_spectrum_shares_top6": [
+     0.5950939114432442,
+     0.12769830684081704,
+     0.09674449887195186,
+     0.07775105849101836,
+     0.027497500520892323,
+     0.016666666666666653
+    ],
+    "model_A_rank": 14,
+    "model_B_top_share": 0.3547407442851498,
+    "model_B_spectrum_shares_top6": [
+     0.3547407442851498,
+     0.343366564078648,
+     0.10054525879987637,
+     0.09897834705607288,
+     0.036410535578212846,
+     0.026567728235887902
+    ],
+    "model_B_ALS_4_starts": 0.3547406320455563,
+    "cos_tauA_with_u2_times_diagonal": 0.21541384764363927,
+    "cos_ZA_with_t": 0.7888245278157993,
+    "share_explained_by_minus_t_over_4_times_u2_product_times_diagonal": -596.2552083333334
+   },
+   "960": {
+    "model_A_top_share": 0.5950939114432443,
+    "model_A_spectrum_shares_top6": [
+     0.5950939114432443,
+     0.12769830684081673,
+     0.09674449887195186,
+     0.07775105849101825,
+     0.02749750052089235,
+     0.016666666666666715
+    ],
+    "model_A_rank": 14,
+    "model_B_top_share": 0.35474074428515,
+    "model_B_spectrum_shares_top6": [
+     0.35474074428515,
+     0.343366564078648,
+     0.1005452587998763,
+     0.09897834705607284,
+     0.036410535578212846,
+     0.02656772823588787
+    ],
+    "model_B_ALS_4_starts": "not run (the singular values give the optimum)",
+    "cos_tauA_with_u2_times_diagonal": 0.215413847643639,
+    "cos_ZA_with_t": 0.7906714925195975,
+    "share_explained_by_minus_t_over_4_times_u2_product_times_diagonal": -9585.005208333334
+   }
+  },
+  "ii": {
+   "60": {
+    "model_A_top_share": 0.9879710339180999,
+    "model_A_spectrum_shares_top6": [
+     0.9879710339180999,
+     0.0038543094931955896,
+     0.0015868296226447165,
+     0.0014251665745475255,
+     0.0010408835215974896,
+     0.0009104914076790596
+    ],
+    "model_A_rank": 16,
+    "model_B_top_share": 0.9832535481447966,
+    "model_B_spectrum_shares_top6": [
+     0.9832535481447966,
+     0.004916140600358465,
+     0.004111808940129638,
+     0.001968333799238979,
+     0.0018455159401477125,
+     0.001627857494138574
+    ],
+    "model_B_ALS_4_starts": 0.9832535481447967,
+    "cos_tauA_with_u2_times_diagonal": 0.9961842105199005,
+    "cos_ZA_with_t": 0.9999860978863075,
+    "share_explained_by_minus_t_over_4_times_u2_product_times_diagonal": 0.9804729011689692
+   },
+   "240": {
+    "model_A_top_share": 0.9992250109842219,
+    "model_A_spectrum_shares_top6": [
+     0.9992250109842219,
+     0.00023631978083325455,
+     0.0001078426176045092,
+     9.340768010251991e-05,
+     6.883702753170053e-05,
+     5.906537628785914e-05
+    ],
+    "model_A_rank": 16,
+    "model_B_top_share": 0.9989165596869247,
+    "model_B_spectrum_shares_top6": [
+     0.9989165596869247,
+     0.000318852943068562,
+     0.00026668469258790044,
+     0.00012612147647429435,
+     0.0001183857896343379,
+     0.00010493178556063331
+    ],
+    "model_B_ALS_4_starts": 0.9989165596869245,
+    "cos_tauA_with_u2_times_diagonal": 0.9997539676156301,
+    "cos_ZA_with_t": 0.9999999434254405,
+    "share_explained_by_minus_t_over_4_times_u2_product_times_diagonal": 0.9987335010511079
+   },
+   "960": {
+    "model_A_top_share": 0.9999514076094937,
+    "model_A_spectrum_shares_top6": [
+     0.9999514076094937,
+     1.4693666622178371e-05,
+     6.8048900362625765e-06,
+     5.873067523584657e-06,
+     4.332808707140473e-06,
+     3.7129708996830853e-06
+    ],
+    "model_A_rank": 16,
+    "model_B_top_share": 0.999931937966483,
+    "model_B_spectrum_shares_top6": [
+     0.999931937966483,
+     2.0045519735795883e-05,
+     1.6765832954573587e-05,
+     7.923935002884358e-06,
+     7.412497465793195e-06,
+     6.5864221887589176e-06
+    ],
+    "model_B_ALS_4_starts": "not run (the singular values give the optimum)",
+    "cos_tauA_with_u2_times_diagonal": 0.9999844841978031,
+    "cos_ZA_with_t": 0.9999999997777752,
+    "share_explained_by_minus_t_over_4_times_u2_product_times_diagonal": 0.9999203781981424
+   }
+  },
+  "iii": {
+   "60": {
+    "model_A_top_share": 0.988375307799673,
+    "model_A_spectrum_shares_top6": [
+     0.988375307799673,
+     0.0036964357711053125,
+     0.0015844298128872532,
+     0.001215059041647923,
+     0.0010419138648840854,
+     0.0009411993353022481
+    ],
+    "model_A_rank": 16,
+    "model_B_top_share": 0.9842357869035426,
+    "model_B_spectrum_shares_top6": [
+     0.9842357869035426,
+     0.004827829738818876,
+     0.004800036165943004,
+     0.0016171238379552423,
+     0.0015958037018589802,
+     0.001094272722201761
+    ],
+    "model_B_ALS_4_starts": 0.9842357869035426,
+    "cos_tauA_with_u2_times_diagonal": 0.9967779243077297,
+    "cos_ZA_with_t": 0.9999888041032906,
+    "share_explained_by_minus_t_over_4_times_u2_product_times_diagonal": 0.9820383182543906
+   },
+   "240": {
+    "model_A_top_share": 0.9992512424026131,
+    "model_A_spectrum_shares_top6": [
+     0.9992512424026131,
+     0.00022741937551522774,
+     0.00010785885142952787,
+     7.860746961868562e-05,
+     6.883739047377607e-05,
+     6.106475921612921e-05
+    ],
+    "model_A_rank": 16,
+    "model_B_top_share": 0.9989812981263806,
+    "model_B_spectrum_shares_top6": [
+     0.9989812981263806,
+     0.0003126591327953538,
+     0.0003108497312302928,
+     0.00010398419202301672,
+     0.0001014917990011139,
+     7.063888339002968e-05
+    ],
+    "model_B_ALS_4_starts": 0.9989812981263805,
+    "cos_tauA_with_u2_times_diagonal": 0.9997925405273976,
+    "cos_ZA_with_t": 0.9999999542876853,
+    "share_explained_by_minus_t_over_4_times_u2_product_times_diagonal": 0.9988367684566072
+   },
+   "960": {
+    "model_A_top_share": 0.9999530397669861,
+    "model_A_spectrum_shares_top6": [
+     0.9999530397669861,
+     1.4156902110827844e-05,
+     6.8049610427037675e-06,
+     4.9390224704406e-06,
+     4.332808898007481e-06,
+     3.838307526452131e-06
+    ],
+    "model_A_rank": 16,
+    "model_B_top_share": 0.9999360036333618,
+    "model_B_spectrum_shares_top6": [
+     0.9999360036333618,
+     1.9654237811620306e-05,
+     1.9540320105915854e-05,
+     6.5358792445405096e-06,
+     6.3435644921339905e-06,
+     4.437543583666727e-06
+    ],
+    "model_B_ALS_4_starts": "not run (the singular values give the optimum)",
+    "cos_tauA_with_u2_times_diagonal": 0.9999869179677554,
+    "cos_ZA_with_t": 0.9999999998202402,
+    "share_explained_by_minus_t_over_4_times_u2_product_times_diagonal": 0.9999268774617921
+   }
+  },
+  "exact_form_on_M": {
+   "y": "y(a, t) = -(t/4) <a,u2> + c_y(a, t mod 60), exactly: True",
+   "max_abs_c_y": "3/2",
+   "x_and_z_are_60_periodic": true,
+   "max_abs_x": "2",
+   "max_abs_z": "5/2",
+   "y_speed_links": "|<a,u2>|/4 per tick in y: 0 (126 roots), 1/4 (112), 1/2 (2); one link has y part 1/2; lattice time rate dT/dt = f/30, |f| <= 6",
+   "u2_itself": "for a = +-u2: y = -+t/2 exactly at every tick: True",
+   "views": {
+    "-1": 56,
+    "0": 126,
+    "-2": 1,
+    "1": 56,
+    "2": 1
+   }
+  },
+  "two_sources": {
+   "ii": [
+    {
+     "sources": [
+      {
+       "pixel": [
+        0,
+        0
+       ],
+       "emitted": 0,
+       "age": 300
+      },
+      {
+       "pixel": [
+        40,
+        -25
+       ],
+       "emitted": 100,
+       "age": 200
+      }
+     ],
+     "viewed_at": 300,
+     "largest_offset_of_a_class_centroid_from_x0_minus_v_age_over_4_d": {
+      "sigma": "0",
+      "current": "0",
+      "start": "0"
+     },
+     "points_in_view_plus2": [
+      [
+       -150,
+       -150
+      ],
+      [
+       -60,
+       -125
+      ]
+     ],
+     "points_in_view_minus2": [
+      [
+       150,
+       150
+      ],
+      [
+       140,
+       75
+      ]
+     ],
+     "candidate_single_sources_from_the_two_outer_views": 2,
+     "scenes_of_two_reproducing_all_five_pictures": 1,
+     "recovered_exactly": true,
+     "shift_between_outer_views_L1": {
+      "age 300": 600,
+      "age 200": 400
+     },
+     "shift_between_views_plus1_minus1_L1": {
+      "age 300": "300",
+      "age 200": "200"
+     }
+    },
+    {
+     "sources": [
+      {
+       "pixel": [
+        3,
+        7
+       ],
+       "emitted": 17,
+       "age": 384
+      },
+      {
+       "pixel": [
+        -60,
+        11
+       ],
+       "emitted": 222,
+       "age": 179
+      }
+     ],
+     "viewed_at": 401,
+     "largest_offset_of_a_class_centroid_from_x0_minus_v_age_over_4_d": {
+      "sigma": "1/2",
+      "current": "384",
+      "start": "384"
+     },
+     "points_in_view_plus2": [
+      [
+       -189,
+       -185
+      ],
+      [
+       -149,
+       -79
+      ]
+     ],
+     "points_in_view_minus2": [
+      [
+       195,
+       199
+      ],
+      [
+       29,
+       101
+      ]
+     ],
+     "candidate_single_sources_from_the_two_outer_views": 2,
+     "scenes_of_two_reproducing_all_five_pictures": 1,
+     "recovered_exactly": true,
+     "shift_between_outer_views_L1": {
+      "age 384": 768,
+      "age 179": 358
+     },
+     "shift_between_views_plus1_minus1_L1": {
+      "age 384": "384",
+      "age 179": "179"
+     }
+    },
+    {
+     "sources": [
+      {
+       "pixel": [
+        0,
+        0
+       ],
+       "emitted": 0,
+       "age": 180
+      },
+      {
+       "pixel": [
+        10,
+        10
+       ],
+       "emitted": 60,
+       "age": 120
+      }
+     ],
+     "viewed_at": 180,
+     "largest_offset_of_a_class_centroid_from_x0_minus_v_age_over_4_d": {
+      "sigma": "0",
+      "current": "0",
+      "start": "0"
+     },
+     "points_in_view_plus2": [
+      [
+       -90,
+       -90
+      ],
+      [
+       -50,
+       -50
+      ]
+     ],
+     "points_in_view_minus2": [
+      [
+       90,
+       90
+      ],
+      [
+       70,
+       70
+      ]
+     ],
+     "candidate_single_sources_from_the_two_outer_views": 4,
+     "scenes_of_two_reproducing_all_five_pictures": 1,
+     "recovered_exactly": true,
+     "shift_between_outer_views_L1": {
+      "age 180": 360,
+      "age 120": 240
+     },
+     "shift_between_views_plus1_minus1_L1": {
+      "age 180": "180",
+      "age 120": "120"
+     }
+    },
+    {
+     "sources": [
+      {
+       "pixel": [
+        5,
+        5
+       ],
+       "emitted": 1,
+       "age": 499
+      },
+      {
+       "pixel": [
+        5,
+        5
+       ],
+       "emitted": 131,
+       "age": 369
+      }
+     ],
+     "viewed_at": 500,
+     "largest_offset_of_a_class_centroid_from_x0_minus_v_age_over_4_d": {
+      "sigma": "1/2",
+      "current": "1/2",
+      "start": "999/2"
+     },
+     "points_in_view_plus2": [
+      [
+       -244,
+       -245
+      ],
+      [
+       -179,
+       -180
+      ]
+     ],
+     "points_in_view_minus2": [
+      [
+       254,
+       255
+      ],
+      [
+       189,
+       190
+      ]
+     ],
+     "candidate_single_sources_from_the_two_outer_views": 2,
+     "scenes_of_two_reproducing_all_five_pictures": 1,
+     "recovered_exactly": true,
+     "shift_between_outer_views_L1": {
+      "age 499": 998,
+      "age 369": 738
+     },
+     "shift_between_views_plus1_minus1_L1": {
+      "age 499": "499",
+      "age 369": "369"
+     }
+    }
+   ],
+   "iii": [
+    {
+     "sources": [
+      {
+       "pixel": [
+        0,
+        0
+       ],
+       "emitted": 0,
+       "age": 300
+      },
+      {
+       "pixel": [
+        40,
+        -25
+       ],
+       "emitted": 100,
+       "age": 200
+      }
+     ],
+     "viewed_at": 300,
+     "largest_offset_of_a_class_centroid_from_x0_minus_v_age_over_4_d": {
+      "sigma": "0",
+      "current": "0",
+      "start": "0"
+     },
+     "points_in_view_plus2": [
+      [
+       -150,
+       150
+      ],
+      [
+       -60,
+       75
+      ]
+     ],
+     "points_in_view_minus2": [
+      [
+       150,
+       -150
+      ],
+      [
+       140,
+       -125
+      ]
+     ],
+     "candidate_single_sources_from_the_two_outer_views": 2,
+     "scenes_of_two_reproducing_all_five_pictures": 1,
+     "recovered_exactly": true,
+     "shift_between_outer_views_L1": {
+      "age 300": 600,
+      "age 200": 400
+     },
+     "shift_between_views_plus1_minus1_L1": {
+      "age 300": "300",
+      "age 200": "200"
+     }
+    },
+    {
+     "sources": [
+      {
+       "pixel": [
+        3,
+        7
+       ],
+       "emitted": 17,
+       "age": 384
+      },
+      {
+       "pixel": [
+        -60,
+        11
+       ],
+       "emitted": 222,
+       "age": 179
+      }
+     ],
+     "viewed_at": 401,
+     "largest_offset_of_a_class_centroid_from_x0_minus_v_age_over_4_d": {
+      "sigma": "1/2",
+      "current": "384",
+      "start": "384"
+     },
+     "points_in_view_plus2": [
+      [
+       -189,
+       199
+      ],
+      [
+       -150,
+       100
+      ]
+     ],
+     "points_in_view_minus2": [
+      [
+       195,
+       -185
+      ],
+      [
+       30,
+       -78
+      ]
+     ],
+     "candidate_single_sources_from_the_two_outer_views": 2,
+     "scenes_of_two_reproducing_all_five_pictures": 1,
+     "recovered_exactly": true,
+     "shift_between_outer_views_L1": {
+      "age 384": 768,
+      "age 179": 358
+     },
+     "shift_between_views_plus1_minus1_L1": {
+      "age 384": "384",
+      "age 179": "179"
+     }
+    },
+    {
+     "sources": [
+      {
+       "pixel": [
+        0,
+        0
+       ],
+       "emitted": 0,
+       "age": 180
+      },
+      {
+       "pixel": [
+        10,
+        10
+       ],
+       "emitted": 60,
+       "age": 120
+      }
+     ],
+     "viewed_at": 180,
+     "largest_offset_of_a_class_centroid_from_x0_minus_v_age_over_4_d": {
+      "sigma": "0",
+      "current": "0",
+      "start": "0"
+     },
+     "points_in_view_plus2": [
+      [
+       -90,
+       90
+      ],
+      [
+       -50,
+       70
+      ]
+     ],
+     "points_in_view_minus2": [
+      [
+       90,
+       -90
+      ],
+      [
+       70,
+       -50
+      ]
+     ],
+     "candidate_single_sources_from_the_two_outer_views": 2,
+     "scenes_of_two_reproducing_all_five_pictures": 1,
+     "recovered_exactly": true,
+     "shift_between_outer_views_L1": {
+      "age 180": 360,
+      "age 120": 240
+     },
+     "shift_between_views_plus1_minus1_L1": {
+      "age 180": "180",
+      "age 120": "120"
+     }
+    },
+    {
+     "sources": [
+      {
+       "pixel": [
+        5,
+        5
+       ],
+       "emitted": 1,
+       "age": 499
+      },
+      {
+       "pixel": [
+        5,
+        5
+       ],
+       "emitted": 131,
+       "age": 369
+      }
+     ],
+     "viewed_at": 500,
+     "largest_offset_of_a_class_centroid_from_x0_minus_v_age_over_4_d": {
+      "sigma": "1/2",
+      "current": "1/2",
+      "start": "999/2"
+     },
+     "points_in_view_plus2": [
+      [
+       -244,
+       255
+      ],
+      [
+       -180,
+       189
+      ]
+     ],
+     "points_in_view_minus2": [
+      [
+       254,
+       -245
+      ],
+      [
+       190,
+       -179
+      ]
+     ],
+     "candidate_single_sources_from_the_two_outer_views": 4,
+     "scenes_of_two_reproducing_all_five_pictures": 1,
+     "recovered_exactly": true,
+     "shift_between_outer_views_L1": {
+      "age 499": 998,
+      "age 369": 738
+     },
+     "shift_between_views_plus1_minus1_L1": {
+      "age 499": "499",
+      "age 369": "369"
+     }
+    }
+   ],
+   "i": [
+    {
+     "sources": [
+      {
+       "pixel": [
+        0,
+        0
+       ],
+       "emitted": 0,
+       "age": 300
+      },
+      {
+       "pixel": [
+        40,
+        -25
+       ],
+       "emitted": 100,
+       "age": 200
+      }
+     ],
+     "viewed_at": 300,
+     "largest_offset_of_a_class_centroid_from_x0_minus_v_age_over_4_d": {
+      "sigma": "150",
+      "current": "150",
+      "start": "150"
+     },
+     "points_in_view_plus2": [
+      [
+       0,
+       0
+      ],
+      [
+       40,
+       -25
+      ]
+     ],
+     "points_in_view_minus2": [
+      [
+       0,
+       0
+      ],
+      [
+       40,
+       -25
+      ]
+     ],
+     "candidate_single_sources_from_the_two_outer_views": 482,
+     "scenes_of_two_reproducing_all_five_pictures": 544,
+     "recovered_exactly": false,
+     "shift_between_outer_views_L1": {
+      "age 300": 0,
+      "age 200": 0
+     },
+     "shift_between_views_plus1_minus1_L1": {
+      "age 300": "0",
+      "age 200": "0"
+     }
+    },
+    {
+     "sources": [
+      {
+       "pixel": [
+        3,
+        7
+       ],
+       "emitted": 17,
+       "age": 384
+      },
+      {
+       "pixel": [
+        -60,
+        11
+       ],
+       "emitted": 222,
+       "age": 179
+      }
+     ],
+     "viewed_at": 401,
+     "largest_offset_of_a_class_centroid_from_x0_minus_v_age_over_4_d": {
+      "sigma": "192",
+      "current": "192",
+      "start": "192"
+     },
+     "points_in_view_plus2": [
+      [
+       3,
+       7
+      ],
+      [
+       -60,
+       10
+      ]
+     ],
+     "points_in_view_minus2": [
+      [
+       3,
+       7
+      ],
+      [
+       -60,
+       12
+      ]
+     ],
+     "candidate_single_sources_from_the_two_outer_views": 481,
+     "scenes_of_two_reproducing_all_five_pictures": 512,
+     "recovered_exactly": false,
+     "shift_between_outer_views_L1": {
+      "age 384": 0,
+      "age 179": 2
+     },
+     "shift_between_views_plus1_minus1_L1": {
+      "age 384": "0",
+      "age 179": "1"
+     }
+    },
+    {
+     "sources": [
+      {
+       "pixel": [
+        0,
+        0
+       ],
+       "emitted": 0,
+       "age": 180
+      },
+      {
+       "pixel": [
+        10,
+        10
+       ],
+       "emitted": 60,
+       "age": 120
+      }
+     ],
+     "viewed_at": 180,
+     "largest_offset_of_a_class_centroid_from_x0_minus_v_age_over_4_d": {
+      "sigma": "90",
+      "current": "90",
+      "start": "90"
+     },
+     "points_in_view_plus2": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       10
+      ]
+     ],
+     "points_in_view_minus2": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       10
+      ]
+     ],
+     "candidate_single_sources_from_the_two_outer_views": 482,
+     "scenes_of_two_reproducing_all_five_pictures": 289,
+     "recovered_exactly": false,
+     "shift_between_outer_views_L1": {
+      "age 180": 0,
+      "age 120": 0
+     },
+     "shift_between_views_plus1_minus1_L1": {
+      "age 180": "0",
+      "age 120": "0"
+     }
+    },
+    {
+     "sources": [
+      {
+       "pixel": [
+        5,
+        5
+       ],
+       "emitted": 1,
+       "age": 499
+      },
+      {
+       "pixel": [
+        5,
+        5
+       ],
+       "emitted": 131,
+       "age": 369
+      }
+     ],
+     "viewed_at": 500,
+     "largest_offset_of_a_class_centroid_from_x0_minus_v_age_over_4_d": {
+      "sigma": "501/2",
+      "current": "501/2",
+      "start": "499/2"
+     },
+     "points_in_view_plus2": [
+      [
+       6,
+       5
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "points_in_view_minus2": [
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "candidate_single_sources_from_the_two_outer_views": 480,
+     "scenes_of_two_reproducing_all_five_pictures": 1024,
+     "recovered_exactly": false,
+     "shift_between_outer_views_L1": {
+      "age 499": 2,
+      "age 369": 2
+     },
+     "shift_between_views_plus1_minus1_L1": {
+      "age 499": "1",
+      "age 369": "1"
+     }
+    }
+   ]
+  }
+ },
+ "T4": {
+  "i": {
+   "largest_abs_class_sum_of_displacements_any_class_any_tick_both_conventions": 0,
+   "mean_square_displacement_by_class": {
+    "-3/5": 0.9989594172736732,
+    "-1/5": 2.0778355879292403,
+    "-1/15": 2.3309053069719043,
+    "0": 1.5752821580084848,
+    "1/15": 2.097814776274714,
+    "1/3": 2.663891779396462,
+    "1": 0.9989594172736732
+   }
+  },
+  "ii": {
+   "largest_abs_class_sum_of_displacements_any_class_any_tick_both_conventions": 0,
+   "mean_square_displacement_by_class": {
+    "-3/5": 0.6992715920915713,
+    "-1/5": 1.5583766909469303,
+    "-1/15": 1.798126951092612,
+    "0": 38421.157448170976,
+    "1/15": 38421.6441207076,
+    "1/3": 2.3309053069719043,
+    "1": 153680.74921956295
+   }
+  },
+  "iii": {
+   "largest_abs_class_sum_of_displacements_any_class_any_tick_both_conventions": 0,
+   "mean_square_displacement_by_class": {
+    "-3/5": 0.7991675338189386,
+    "-1/5": 1.5583766909469303,
+    "-1/15": 1.6982310093652446,
+    "0": 38421.08060513888,
+    "1/15": 38421.377731529654,
+    "1/3": 1.6649323621227887,
+    "1": 153680.2497398543
+   }
+  },
+  "classes_u": [
+   "-3/5",
+   "-1/5",
+   "-1/15",
+   "0",
+   "1/15",
+   "1/3",
+   "1"
+  ],
+  "class_closed_under_minus": true
+ },
+ "runtime_seconds": 129.3,
+ "after_the_fact": {
+  "T2_linear_control": {
+   "(i) simple rule, current root": {
+    "explained": 0.16875,
+    "weyl_turned_mean": 0.0652265625,
+    "weyl_turned_sd": 0.037318352645490355,
+    "weyl_turned_max": 0.18697916666666667,
+    "z": 2.7740623623832454,
+    "turned_at_or_above": 5
+   },
+   "(i) simple rule, starting root": {
+    "explained": 0.23125,
+    "weyl_turned_mean": 0.0619921875,
+    "weyl_turned_sd": 0.0478643690345901,
+    "weyl_turned_max": 0.23802083333333332,
+    "z": 3.5361964633375327,
+    "turned_at_or_above": 5
+   },
+   "(ii) simple rule, current root": {
+    "explained": 0.1697384291966778,
+    "weyl_turned_mean": 0.043143110073405246,
+    "weyl_turned_sd": 0.05564187568968184,
+    "weyl_turned_max": 0.1697384291966778,
+    "z": 2.2751806540329884,
+    "turned_at_or_above": 4
+   },
+   "(ii) simple rule, starting root": {
+    "explained": 0.15523199044238434,
+    "weyl_turned_mean": 0.04221016272070395,
+    "weyl_turned_sd": 0.054246928643711785,
+    "weyl_turned_max": 0.17494830616535134,
+    "z": 2.083469618418327,
+    "turned_at_or_above": 30
+   },
+   "(iii) simple rule, current root": {
+    "explained": 0.16966636796029502,
+    "weyl_turned_mean": 0.04315259156499161,
+    "weyl_turned_sd": 0.055645399238902944,
+    "weyl_turned_max": 0.16966636796029502,
+    "z": 2.2735711869392934,
+    "turned_at_or_above": 5
+   },
+   "(iii) simple rule, starting root": {
+    "explained": 0.15917717883320695,
+    "weyl_turned_mean": 0.042345142287631254,
+    "weyl_turned_sd": 0.05446230107574221,
+    "weyl_turned_max": 0.17373107235587418,
+    "z": 2.145190971330686,
+    "turned_at_or_above": 30
+   },
+   "(i) in-plane frame as <a, w_k>": {
+    "max_error_of_linearity": 2.8255175976710234e-14,
+    "w_k_squared": [
+     15.999999999999941,
+     16.000000000000018
+    ],
+    "w_k_dot_u2": [
+     -2.220446049250313e-14,
+     1.1546319456101628e-14
+    ],
+    "cos2_with_u2": [
+     1.5407439555097943e-29,
+     4.166171655698464e-30
+    ]
+   },
+   "(ii) in-plane frame as <a, w_k>": {
+    "max_error_of_linearity": 1.9539925233402755e-14,
+    "w_k_squared": [
+     11.999999999999975,
+     11.99999999999998
+    ],
+    "w_k_dot_u2": [
+     1.999999999999993,
+     1.9999999999999982
+    ],
+    "cos2_with_u2": [
+     0.16666666666666582,
+     0.16666666666666663
+    ]
+   },
+   "(iii) in-plane frame as <a, w_k>": {
+    "max_error_of_linearity": 2.3092638912203256e-14,
+    "w_k_squared": [
+     12.00000000000002,
+     12.000000000000018
+    ],
+    "w_k_dot_u2": [
+     1.999999999999993,
+     -1.9999999999999982
+    ],
+    "cos2_with_u2": [
+     0.16666666666666521,
+     0.16666666666666613
+    ]
+   }
+  },
+  "T3_layout_i_top_pair": {
+   "share": 0.5950939114432444,
+   "Z_of_t_1_to_60": [
+    0.0264,
+    0.0551,
+    0.0852,
+    0.116,
+    0.1467,
+    0.1765,
+    0.1795,
+    0.1808,
+    0.1807,
+    0.1794,
+    0.152,
+    0.1243,
+    0.122,
+    0.12,
+    0.118,
+    0.116,
+    0.114,
+    0.1117,
+    0.0839,
+    0.0565,
+    0.0552,
+    0.0551,
+    0.0564,
+    0.0594,
+    0.0892,
+    0.12,
+    0.1507,
+    0.1808,
+    0.2095,
+    0.2359,
+    0.2095,
+    0.1808,
+    0.1507,
+    0.12,
+    0.0892,
+    0.0594,
+    0.0564,
+    0.0551,
+    0.0552,
+    0.0565,
+    0.0839,
+    0.1117,
+    0.114,
+    0.116,
+    0.118,
+    0.12,
+    0.122,
+    0.1243,
+    0.152,
+    0.1794,
+    0.1807,
+    0.1808,
+    0.1795,
+    0.1765,
+    0.1467,
+    0.116,
+    0.0852,
+    0.0551,
+    0.0264,
+    -0.0
+   ],
+   "Z_one_sign": true,
+   "Z_at_60": -0.0,
+   "cos_Z_with_sin_pi_t_over_60": 0.8381695199015337,
+   "tau_linear_in_root_share": 1.0,
+   "shares_cumulative_top4": [
+    0.5950939114432444,
+    0.7227922182840614,
+    0.8195367171560131,
+    0.8972877756470313
+   ]
+  },
+  "W_eigen_exponents_of_30": [
+   0,
+   6,
+   10,
+   12,
+   15,
+   18,
+   20,
+   24
+  ],
+  "views_by_Mercator_class": {
+   "-2": {
+    "1": 1
+   },
+   "-1": {
+    "0": 26,
+    "1/15": 30
+   },
+   "0": {
+    "-3/5": 10,
+    "-1/5": 50,
+    "-1/15": 60,
+    "1/3": 6
+   },
+   "1": {
+    "0": 26,
+    "1/15": 30
+   },
+   "2": {
+    "1": 1
+   }
+  },
+  "day_sum_by_view": {
+   "-2": {
+    "0": 1
+   },
+   "-1": {
+    "-5": 3,
+    "-3": 10,
+    "-1": 15,
+    "1": 15,
+    "3": 10,
+    "5": 3
+   },
+   "0": {
+    "-6": 5,
+    "-4": 15,
+    "-2": 30,
+    "0": 26,
+    "2": 30,
+    "4": 15,
+    "6": 5
+   },
+   "1": {
+    "-5": 3,
+    "-3": 10,
+    "-1": 15,
+    "1": 15,
+    "3": 10,
+    "5": 3
+   },
+   "2": {
+    "0": 1
+   }
+  },
+  "level_pins_tick_to_within": {
+   "note": "largest spread of ticks t <= 960 sharing one (current root, level), flat start",
+   "roots_f_nonzero_max_spread": 59,
+   "roots_f_zero_min_spread": 960,
+   "by_abs_f": {
+    "0": 960,
+    "1": 59,
+    "2": 28,
+    "3": 17,
+    "4": 11,
+    "5": 7,
+    "6": 4
+   }
+  }
+ }
+}

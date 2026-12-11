@@ -1,0 +1,21 @@
+=== U1: TheEntropyThatFollows (working backwards from S = 4 pi M^2) ===
+CRY-582 cube-side bound: a >= 2.287 l_P
+
+1. Places (P_1 = 4 c * 4 pi M^2 / a^2 = c A / a^2) and empty ticks (k=1):
+  1-place shell, longitudinal BCC, one side   : c=0.433013, a_eq=1.316074 l_P, passes_2.287=False
+  Crossing links, 1 place/link                : c=0.216506, a_eq=0.930605 l_P, passes_2.287=False
+  1-place shell, longitudinal, both sides     : c=0.866025, a_eq=1.861210 l_P, passes_2.287=False
+  1-place shell, transverse psi^2 (c*4)       : c=1.732051, a_eq=2.632148 l_P, passes_2.287=True
+  1-place shell, transverse psi^4 (c*16)      : c=6.928203, a_eq=5.264296 l_P, passes_2.287=True
+  1-cube shell (B = 4M/a), one side           : c=0.500000, a_eq=1.414214 l_P, passes_2.287=False
+  1-cube shell (B = 4M/a), both sides         : c=1.000000, a_eq=2.000000 l_P, passes_2.287=False
+  1-cube shell + transverse psi^2 (c*4)       : c=2.000000, a_eq=2.828427 l_P, passes_2.287=True
+
+2. Keeping longitudinal BCC (c_1 = sqrt(3)/4) AND a >= 2.287 l_P:
+   required thickness n_places = a^2/sqrt(3) >= 3.0198 places (not 1 place thick)
+   required B/M <= 8 l_P / a^3 = 0.6688 / l_P (at a = 2.287, B/M = 0.6688)
+
+3. Working backwards for bits, arrangements, marks at a = 2.287 l_P:
+   bits present (Q P_1): requires B(M) = a^2/sqrt(3) = 3.0198 (CONSTANT, fails 1-place shell B ~ M/a)
+   arrangements (P_1 ln B): requires B(M) = exp(a^2/sqrt(3)) = 20.4863 (CONSTANT, fails 1-place shell B ~ M/a)
+   marks fed (M / mu): requires mark energy mu(M) = 1/(4 pi M) (not a fixed local unit)

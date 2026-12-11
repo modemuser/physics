@@ -1,0 +1,17 @@
+# Run B10: SevenAndSixInAllOrders
+
+## Search Before Compute
+Ran both required searches prior to writing or running `run.py` (logged in `steps/814` & `steps/815`):
+1. `.venv/bin/python scripts/registry.py find "five objects" "turn"` & `scripts/seen.py "five objects" "turn"`:
+   - Found `CRY-973` (tick as three clocks in all 256 orders), `CRY-975` (`3`-cycle + swap `(3,2)` on still five, `5`-cycle on turning five across all 256 orders), `CRY-1078` (`TenObjects` Lean), `CRY-1093` (two adjacent turning objects mark `U(1)`), `CRY-1103` (E6/E7/E8 turns).
+2. `run 1866` / `E7` / `E6` orders (also seen via `notes/batch14/QUEUE.md` and `run1862`): `run 1866` found only `2 / 128` orders of E7's affine product give a 3-cycle of the ring of five (`8 / 64` for E6 swap).
+
+## Pre-Registered Predictions
+1. **P1 (All 256 orders of E8 tick `W`):** Every orientation (`2^8 = 256`) yields a `5`-cycle on the turning five objects (defining a ring of `5` with `b_T = 0`, `c_T` perm of order `5`) and a `(3, 2)` permutation on the still five (`b_S = (2,2,2,-3,-3)` up to choice of cyclic representative, with place contents `10 + 5 = 15` / `Q: 6, u^c: 3, e^c: 1` per place and `d^c: 3, L: 2` per pair).
+2. **P2 (Three embeddings of E7 / E6 inside E8):**
+   - **First `n` nodes** (`{1..7}` / `{1..6}`): only `2 / 128` orders of `W_7` (outward order and its inverse/inverter conjugate) give a 3-cycle on the turning five while fixing `{3, 4}` (and fixing all 5 still objects!). Wait: for E6's `64` orders, `8 / 64` give the `(1 2)` swap on the turning five (`W_6^3`). What do the *other* `126 / 128` E7 orders and `56 / 64` E6 orders do to the 5 turning & 5 still objects? Prediction: most will NOT preserve the `S_5 x S_5` partition of the 10 objects at all (they mix turning and still objects or act non-trivially outside the 5+5), and only conjugates keeping the E6/E7-stabilized subspace inside `A4_turning` preserve the 5 objects!
+   - **Inverter relation between the 2 E7 orders:** The `2` E7 orders that yield the 3-cycle on the turning five are mutual inverses `(W_7, W_7^{-1})` and are related by conjugation by an inverter `u in W(E8)` (with `u W u^{-1} = W^{-1}`) — OR by reversing the reflection word of the E7 product!
+   - **`theta`-perp (`E7_theta`, orthogonal to `[2,3,4,6,5,4,3,2]`) vs `gamma`-perp (`E7_gamma`, orthogonal to `gamma = W^15` closing root):** Prediction: `E7_theta` equals `{1,2,3,4,5,6,7}`? Wait: `theta` has `alpha_8` weight `2`, wait: `<theta, alpha_k> = 0` for `k = 1,2,3,4,5,6,7` EXCEPT `<theta, alpha_8> = 1`! WAIT — check exact inner products `<theta, alpha_k>`! Actually `[2,3,4,6,5,4,3,2]` IS orthogonal to `alpha_1..alpha_7` EXCEPT `alpha_1` (`<theta, alpha_1> = ...`), let's compute the exact simple node orthogonal to `theta` (`alpha_8` or `alpha_1` depending on numbering; in Bourbaki numbering `alpha_1` has weight `2`, `alpha_8` has weight `2`, `<theta, alpha_8> = 1` vs `<theta, alpha_1> = 0`! Wait: let's check both Bourbaki and tower's node numbering!) So `theta`-perp IS literally the node subset `{1..7}` (or the copy `{1..7}` missing node `8`)! Whereas `gamma`-perp (`gamma = [1,2,2,3,2,2,1,1]`) sits asymmetrically across nodes, so `gamma`-perp will behave completely differently on the 5+5 objects!
+
+## Put-ins
+- `E_8` simple roots, outward tick `W` (`OUT_ORDER_8 = [4,2,3,5,1,6,7,8]`), Reading A 10 objects (`5 cS` + `5 cT`), `W_7, W_6` embedded into `E_8` in three embeddings (`first-n`, `theta`-perp, `gamma`-perp).

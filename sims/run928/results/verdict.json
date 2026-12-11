@@ -1,0 +1,7 @@
+[
+ "<b>Not the same coins.</b> P(heat) = 3/4 matches everywhere, and the floors are explained by conserved quantities in both (the law of total covariance works for the box, E8 and so(16)). The tails differ: the box falls as 1/t (α = 1.04 ± 0.03 at L = 128), the E8 roof falls faster than any power (local slope steepens 2.3 → 4.5).",
+ "S1 (P and equal-time pairs): P = 0.7499–0.7501 in all systems. Disjoint walls at equal time: box 0, roof sign 0 (both exact), roof share −0.0292/(D−1) (E8 −1.18e-4 ± 0.02e-4). So S1 holds for the sign readout and fails for the share readout.",
+ "S2 (tail power): fails for E8 and so(16). At t/t½ = 8 the box (L = 128) still has 9.7% of its peak, E8 has 0.13% (sign) to 0.22% (share). so(8) (D = 28) has a slow tail with slope 1–1.8 that stays sticky to t = 2048 (post hoc).",
+ "S3 (floor from conserved values): box ±(1/(4n) + 1/(8n(n−1))) holds (χ² 16 for 10 floors). E8 share 1.18e-4 ± 0.10e-4 vs 1.21e-4 predicted from the energy alone; E8 Casimirs add nothing (E8 has no quartic Casimir). E8 and so(16) sign: 0 within 1σ, as the sign automorphisms force. so(8) fails (sign 2.6e-4 vs 0, share 1.60e-3 vs 1.37e-3): it does not mix within its shells by t = 2048.",
+ "The floors also differ in form. Box: alternating sign, ±1/(4n), from the conserved particle count. Roof share: one sign, ≈ 0.029/D, from the energy. Roof sign: exactly 0, so the roof read through sign walls forgets completely and the box never does."
+]

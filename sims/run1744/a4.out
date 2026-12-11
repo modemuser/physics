@@ -1,0 +1,11 @@
+Spectrum of the dealt phase sequence a(t)=exp(i m floor(t q + rho)), irrational q: main line at m q and its weight vs sinc^2(m/2)
+ q=0.70711 m=0.3000: weight at +m q 0.9917, at -m q 0.0000, predicted sinc^2(m/2)=0.9925 (two lines at m=pi: each 4/pi^2=0.4053)
+ q=0.70711 m=1.5708: weight at +m q 0.8102, at -m q 0.0000, predicted sinc^2(m/2)=0.8106 (two lines at m=pi: each 4/pi^2=0.4053)
+ q=0.70711 m=3.1416: weight at +m q 0.4049, at -m q 0.4049, predicted sinc^2(m/2)=0.4053 (two lines at m=pi: each 4/pi^2=0.4053)
+ q=0.22222 m=0.3000: weight at +m q 0.9918, at -m q 0.0000, predicted sinc^2(m/2)=0.9925 (two lines at m=pi: each 4/pi^2=0.4053)
+ q=0.22222 m=1.5708: weight at +m q 0.8126, at -m q 0.0062, predicted sinc^2(m/2)=0.8106 (two lines at m=pi: each 4/pi^2=0.4053)
+ q=0.22222 m=3.1416: weight at +m q 0.4094, at -m q 0.4094, predicted sinc^2(m/2)=0.4053 (two lines at m=pi: each 4/pi^2=0.4053)
+ q=0.38197 m=0.3000: weight at +m q 0.9921, at -m q 0.0000, predicted sinc^2(m/2)=0.9925 (two lines at m=pi: each 4/pi^2=0.4053)
+ q=0.38197 m=1.5708: weight at +m q 0.8105, at -m q 0.0001, predicted sinc^2(m/2)=0.8106 (two lines at m=pi: each 4/pi^2=0.4053)
+ q=0.38197 m=3.1416: weight at +m q 0.4051, at -m q 0.4051, predicted sinc^2(m/2)=0.4053 (two lines at m=pi: each 4/pi^2=0.4053)
+m=pi: M - (-1)^count U^r = 4.3021142204224816e-16

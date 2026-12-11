@@ -1,0 +1,232 @@
+tilt dir {'dir': [0.10272737492339973, 0.887190965247543, 0.44982138413428063], 'magnitude': 0.14837376228071233, 'nnn': 0.04099618067656782, 'q': 0.1697043750226686}
+
+(1) S_A = m_obs/nu - 1  (m_obs = sqrt(omega^2-|p|^2)), exact; closed = nu^2[-b^2 g^2/6 + b^3 g^3 nnn - b^4 g^4 q/6]
+nu= 0.01 beta= 0.001 axis (1,0,0)           SA=-1.666791e-11 SB= 1.666735e-11 closed=-1.666668e-11 ratio= 1.00007
+nu= 0.01 beta= 0.001 face (1,1,0)           SA=-1.666791e-11 SB= 1.666736e-11 closed=-1.666669e-11 ratio= 1.00007
+nu= 0.01 beta= 0.001 body (1,1,1)           SA=-1.664866e-11 SB= 1.662887e-11 closed=-1.664744e-11 ratio= 1.00007
+nu= 0.01 beta= 0.001 body mirror (-1,1,1)   SA=-1.668716e-11 SB= 1.670586e-11 closed=-1.668593e-11 ratio= 1.00007
+nu= 0.01 beta= 0.001 tilt                   SA=-1.666381e-11 SB= 1.665916e-11 closed=-1.666259e-11 ratio= 1.00007
+nu= 0.01 beta= 0.001 tilt mirror            SA=-1.667201e-11 SB= 1.667556e-11 closed=-1.667079e-11 ratio= 1.00007
+nu= 0.01 beta=  0.01 axis (1,0,0)           SA=-1.666956e-09 SB= 1.666900e-09 closed=-1.666833e-09 ratio= 1.00007
+nu= 0.01 beta=  0.01 face (1,1,0)           SA=-1.666997e-09 SB= 1.667025e-09 closed=-1.666875e-09 ratio= 1.00007
+nu= 0.01 beta=  0.01 body (1,1,1)           SA=-1.647759e-09 SB= 1.628567e-09 closed=-1.647641e-09 ratio= 1.00007
+nu= 0.01 beta=  0.01 body mirror (-1,1,1)   SA=-1.686263e-09 SB= 1.705566e-09 closed=-1.686137e-09 ratio= 1.00007
+nu= 0.01 beta=  0.01 tilt                   SA=-1.662883e-09 SB= 1.658784e-09 closed=-1.662761e-09 ratio= 1.00007
+nu= 0.01 beta=  0.01 tilt mirror            SA=-1.671085e-09 SB= 1.675186e-09 closed=-1.670962e-09 ratio= 1.00007
+nu= 0.01 beta=  0.05 axis (1,0,0)           SA=-4.177416e-08 SB= 4.177277e-08 closed=-4.177109e-08 ratio= 1.00007
+nu= 0.01 beta=  0.05 face (1,1,0)           SA=-4.180036e-08 SB= 4.185132e-08 closed=-4.179727e-08 ratio= 1.00007
+nu= 0.01 beta=  0.05 body (1,1,1)           SA=-3.939393e-08 SB= 3.704767e-08 closed=-3.939132e-08 ratio= 1.00007
+nu= 0.01 beta=  0.05 body mirror (-1,1,1)   SA=-4.422425e-08 SB= 4.670734e-08 closed=-4.422067e-08 ratio= 1.00008
+nu= 0.01 beta=  0.05 tilt                   SA=-4.127746e-08 SB= 4.079723e-08 closed=-4.127448e-08 ratio= 1.00007
+nu= 0.01 beta=  0.05 tilt mirror            SA=-4.230643e-08 SB= 4.285495e-08 closed=-4.230324e-08 ratio= 1.00008
+nu= 0.01 beta= 0.148 axis (1,0,0)           SA=-3.732699e-07 SB= 3.732575e-07 closed=-3.732422e-07 ratio= 1.00007
+nu= 0.01 beta= 0.148 face (1,1,0)           SA=-3.753613e-07 SB= 3.795289e-07 closed=-3.753318e-07 ratio= 1.00008
+nu= 0.01 beta= 0.148 body (1,1,1)           SA=-3.115495e-07 SB= 2.526145e-07 closed=-3.115326e-07 ratio= 1.00005
+nu= 0.01 beta= 0.148 body mirror (-1,1,1)   SA=-4.405675e-07 SB= 5.106244e-07 closed=-4.405241e-07 ratio= 1.00010
+nu= 0.01 beta= 0.148 tilt                   SA=-3.609478e-07 SB= 3.500337e-07 closed=-3.609216e-07 ratio= 1.00007
+nu= 0.01 beta= 0.148 tilt mirror            SA=-3.884315e-07 SB= 4.049956e-07 closed=-3.883997e-07 ratio= 1.00008
+nu= 0.01 beta=   0.3 axis (1,0,0)           SA=-1.648480e-06 SB= 1.648425e-06 closed=-1.648352e-06 ratio= 1.00008
+nu= 0.01 beta=   0.3 face (1,1,0)           SA=-1.689271e-06 SB= 1.770744e-06 closed=-1.689108e-06 ratio= 1.00010
+nu= 0.01 beta=   0.3 body (1,1,1)           SA=-1.104158e-06 SB= 6.142223e-07 closed=-1.104116e-06 ratio= 1.00004
+nu= 0.01 beta=   0.3 body mirror (-1,1,1)   SA=-2.301584e-06 SB= 3.008818e-06 closed=-2.301270e-06 ratio= 1.00014
+nu= 0.01 beta=   0.3 tilt                   SA=-1.548631e-06 SB= 1.476406e-06 closed=-1.548507e-06 ratio= 1.00008
+nu= 0.01 beta=   0.3 tilt mirror            SA=-1.803709e-06 SB= 1.986508e-06 closed=-1.803528e-06 ratio= 1.00010
+nu= 0.05 beta= 0.001 axis (1,0,0)           SA=-4.174321e-10 SB= 4.170842e-10 closed=-4.166671e-10 ratio= 1.00184
+nu= 0.05 beta= 0.001 face (1,1,0)           SA=-4.174322e-10 SB= 4.170845e-10 closed=-4.166672e-10 ratio= 1.00184
+nu= 0.05 beta= 0.001 body (1,1,1)           SA=-4.169487e-10 SB= 4.161199e-10 closed=-4.161861e-10 ratio= 1.00183
+nu= 0.05 beta= 0.001 body mirror (-1,1,1)   SA=-4.179158e-10 SB= 4.180493e-10 closed=-4.171483e-10 ratio= 1.00184
+nu= 0.05 beta= 0.001 tilt                   SA=-4.173292e-10 SB= 4.168789e-10 closed=-4.165647e-10 ratio= 1.00184
+nu= 0.05 beta= 0.001 tilt mirror            SA=-4.175352e-10 SB= 4.172899e-10 closed=-4.167696e-10 ratio= 1.00184
+nu= 0.05 beta=  0.01 axis (1,0,0)           SA=-4.174735e-08 SB= 4.171255e-08 closed=-4.167083e-08 ratio= 1.00184
+nu= 0.05 beta=  0.01 face (1,1,0)           SA=-4.174841e-08 SB= 4.171571e-08 closed=-4.167188e-08 ratio= 1.00184
+nu= 0.05 beta=  0.01 body (1,1,1)           SA=-4.126516e-08 SB= 4.075196e-08 closed=-4.119103e-08 ratio= 1.00180
+nu= 0.05 beta=  0.01 body mirror (-1,1,1)   SA=-4.223238e-08 SB= 4.268157e-08 closed=-4.215342e-08 ratio= 1.00187
+nu= 0.05 beta=  0.01 tilt                   SA=-4.164505e-08 SB= 4.150917e-08 closed=-4.156904e-08 ratio= 1.00183
+nu= 0.05 beta=  0.01 tilt mirror            SA=-4.185109e-08 SB= 4.192022e-08 closed=-4.177405e-08 ratio= 1.00184
+nu= 0.05 beta=  0.05 axis (1,0,0)           SA=-1.046198e-06 SB= 1.045326e-06 closed=-1.044277e-06 ratio= 1.00184
+nu= 0.05 beta=  0.05 face (1,1,0)           SA=-1.046866e-06 SB= 1.047308e-06 closed=-1.044932e-06 ratio= 1.00185
+nu= 0.05 beta=  0.05 body (1,1,1)           SA=-9.864180e-07 SB= 9.269315e-07 closed=-9.847829e-07 ratio= 1.00166
+nu= 0.05 beta=  0.05 body mirror (-1,1,1)   SA=-1.107759e-06 SB= 1.169007e-06 closed=-1.105517e-06 ratio= 1.00203
+nu= 0.05 beta=  0.05 tilt                   SA=-1.033727e-06 SB= 1.020888e-06 closed=-1.031862e-06 ratio= 1.00181
+nu= 0.05 beta=  0.05 tilt mirror            SA=-1.059575e-06 SB= 1.072455e-06 closed=-1.057581e-06 ratio= 1.00189
+nu= 0.05 beta= 0.148 axis (1,0,0)           SA=-9.348439e-06 SB= 9.340630e-06 closed=-9.331054e-06 ratio= 1.00186
+nu= 0.05 beta= 0.148 face (1,1,0)           SA=-9.401782e-06 SB= 9.498940e-06 closed=-9.383295e-06 ratio= 1.00197
+nu= 0.05 beta= 0.148 body (1,1,1)           SA=-7.798859e-06 SB= 6.318506e-06 closed=-7.788315e-06 ratio= 1.00135
+nu= 0.05 beta= 0.148 body mirror (-1,1,1)   SA=-1.104030e-05 SB= 1.278497e-05 closed=-1.101310e-05 ratio= 1.00247
+nu= 0.05 beta= 0.148 tilt                   SA=-9.039400e-06 SB= 8.759345e-06 closed=-9.023040e-06 ratio= 1.00181
+nu= 0.05 beta= 0.148 tilt mirror            SA=-9.729900e-06 SB= 1.013685e-05 closed=-9.709992e-06 ratio= 1.00205
+nu= 0.05 beta=   0.3 axis (1,0,0)           SA=-4.128939e-05 SB= 4.125464e-05 closed=-4.120879e-05 ratio= 1.00196
+nu= 0.05 beta=   0.3 face (1,1,0)           SA=-4.233031e-05 SB= 4.434320e-05 closed=-4.222769e-05 ratio= 1.00243
+nu= 0.05 beta=   0.3 body (1,1,1)           SA=-2.762904e-05 SB= 1.535566e-05 closed=-2.760291e-05 ratio= 1.00095
+nu= 0.05 beta=   0.3 body mirror (-1,1,1)   SA=-5.772859e-05 SB= 7.539455e-05 closed=-5.753174e-05 ratio= 1.00342
+nu= 0.05 beta=   0.3 tilt                   SA=-3.879015e-05 SB= 3.695657e-05 closed=-3.871268e-05 ratio= 1.00200
+nu= 0.05 beta=   0.3 tilt mirror            SA=-4.520195e-05 SB= 4.974604e-05 closed=-4.508819e-05 ratio= 1.00252
+nu=  0.2 beta= 0.001 axis (1,0,0)           SA=-6.866899e-09 SB= 6.775096e-09 closed=-6.666673e-09 ratio= 1.03003
+nu=  0.2 beta= 0.001 face (1,1,0)           SA=-6.866902e-09 SB= 6.775102e-09 closed=-6.666675e-09 ratio= 1.03003
+nu=  0.2 beta= 0.001 body (1,1,1)           SA=-6.858561e-09 SB= 6.759073e-09 closed=-6.658978e-09 ratio= 1.02997
+nu=  0.2 beta= 0.001 body mirror (-1,1,1)   SA=-6.875243e-09 SB= 6.791134e-09 closed=-6.674374e-09 ratio= 1.03010
+nu=  0.2 beta= 0.001 tilt                   SA=-6.865124e-09 SB= 6.771685e-09 closed=-6.665035e-09 ratio= 1.03002
+nu=  0.2 beta= 0.001 tilt mirror            SA=-6.868678e-09 SB= 6.778514e-09 closed=-6.668314e-09 ratio= 1.03005
+nu=  0.2 beta=  0.01 axis (1,0,0)           SA=-6.867593e-07 SB= 6.775779e-07 closed=-6.667333e-07 ratio= 1.03004
+nu=  0.2 beta=  0.01 face (1,1,0)           SA=-6.867820e-07 SB= 6.776364e-07 closed=-6.667500e-07 ratio= 1.03004
+nu=  0.2 beta=  0.01 body (1,1,1)           SA=-6.784472e-07 SB= 6.616229e-07 closed=-6.590564e-07 ratio= 1.02942
+nu=  0.2 beta=  0.01 body mirror (-1,1,1)   SA=-6.951319e-07 SB= 6.936888e-07 closed=-6.744547e-07 ratio= 1.03066
+nu=  0.2 beta=  0.01 tilt                   SA=-6.849976e-07 SB= 6.742022e-07 closed=-6.651046e-07 ratio= 1.02991
+nu=  0.2 beta=  0.01 tilt mirror            SA=-6.885518e-07 SB= 6.810330e-07 closed=-6.683847e-07 ratio= 1.03017
+nu=  0.2 beta=  0.05 axis (1,0,0)           SA=-1.721111e-05 SB= 1.698096e-05 closed=-1.670844e-05 ratio= 1.03009
+nu=  0.2 beta=  0.05 face (1,1,0)           SA=-1.722539e-05 SB= 1.701769e-05 closed=-1.671891e-05 ratio= 1.03029
+nu=  0.2 beta=  0.05 body (1,1,1)           SA=-1.618330e-05 SB= 1.501818e-05 closed=-1.575653e-05 ratio= 1.02709
+nu=  0.2 beta=  0.05 body mirror (-1,1,1)   SA=-1.827700e-05 SB= 1.904172e-05 closed=-1.768827e-05 ratio= 1.03328
+nu=  0.2 beta=  0.05 tilt                   SA=-1.699780e-05 SB= 1.657734e-05 closed=-1.650979e-05 ratio= 1.02956
+nu=  0.2 beta=  0.05 tilt mirror            SA=-1.744380e-05 SB= 1.743445e-05 closed=-1.692130e-05 ratio= 1.03088
+nu=  0.2 beta= 0.148 axis (1,0,0)           SA=-1.538492e-04 SB= 1.517875e-04 closed=-1.492969e-04 ratio= 1.03049
+nu=  0.2 beta= 0.148 face (1,1,0)           SA=-1.549912e-04 SB= 1.547247e-04 closed=-1.501327e-04 ratio= 1.03236
+nu=  0.2 beta= 0.148 body (1,1,1)           SA=-1.273520e-04 SB= 1.018847e-04 closed=-1.246130e-04 ratio= 1.02198
+nu=  0.2 beta= 0.148 body mirror (-1,1,1)   SA=-1.834026e-04 SB= 2.095386e-04 closed=-1.762096e-04 ratio= 1.04082
+nu=  0.2 beta= 0.148 tilt                   SA=-1.486547e-04 SB= 1.423154e-04 closed=-1.443686e-04 ratio= 1.02969
+nu=  0.2 beta= 0.148 tilt mirror            SA=-1.605946e-04 SB= 1.652479e-04 closed=-1.553599e-04 ratio= 1.03369
+nu=  0.2 beta=   0.3 axis (1,0,0)           SA=-6.804794e-04 SB= 6.712864e-04 closed=-6.593407e-04 ratio= 1.03206
+nu=  0.2 beta=   0.3 face (1,1,0)           SA=-7.029417e-04 SB= 7.288760e-04 closed=-6.756430e-04 ratio= 1.04040
+nu=  0.2 beta=   0.3 body (1,1,1)           SA=-4.483973e-04 SB= 2.456966e-04 closed=-4.416465e-04 ratio= 1.01529
+nu=  0.2 beta=   0.3 body mirror (-1,1,1)   SA=-9.734057e-04 SB= 1.251854e-03 closed=-9.205078e-04 ratio= 1.05747
+nu=  0.2 beta=   0.3 tilt                   SA=-6.398422e-04 SB= 6.032665e-04 closed=-6.194029e-04 ratio= 1.03300
+nu=  0.2 beta=   0.3 tilt mirror            SA=-7.516525e-04 SB= 8.175501e-04 closed=-7.214111e-04 ratio= 1.04192
+
+(ii) anisotropy over the six directions and hand (S(body)-S(body mirror))/2, tilt hand
+nu= 0.01 beta= 0.001 aniso=3.8498e-14 hand_body=1.9249e-14 (closed 1.9245e-14) hand_tilt=4.1004e-15 face-axis=-4.1701e-18 (closed -4.1667e-18) iso(axis)=-1.6668e-11
+nu= 0.01 beta=  0.01 aniso=3.8503e-11 hand_body=1.9252e-11 (closed 1.9248e-11) hand_tilt=4.1011e-12 face-axis=-4.1710e-14 (closed -4.1675e-14) iso(axis)=-1.6670e-09
+nu= 0.01 beta=  0.05 aniso=4.8303e-09 hand_body=2.4152e-09 (closed 2.4147e-09) hand_tilt=5.1448e-10 face-axis=-2.6194e-11 (closed -2.6172e-11) iso(axis)=-4.1774e-08
+nu= 0.01 beta= 0.148 aniso=1.2902e-07 hand_body=6.4509e-08 (closed 6.4496e-08) hand_tilt=1.3742e-08 face-axis=-2.0914e-09 (closed -2.0896e-09) iso(axis)=-3.7327e-07
+nu= 0.01 beta=   0.3 aniso=1.1974e-06 hand_body=5.9871e-07 (closed 5.9858e-07) hand_tilt=1.2754e-07 face-axis=-4.0791e-08 (closed -4.0756e-08) iso(axis)=-1.6485e-06
+nu= 0.05 beta= 0.001 aniso=9.6708e-13 hand_body=4.8354e-13 (closed 4.8113e-13) hand_tilt=1.0300e-13 face-axis=-1.0635e-16 (closed -1.0417e-16) iso(axis)=-4.1743e-10
+nu= 0.05 beta=  0.01 aniso=9.6722e-10 hand_body=4.8361e-10 (closed 4.8120e-10) hand_tilt=1.0302e-10 face-axis=-1.0637e-12 (closed -1.0419e-12) iso(axis)=-4.1747e-08
+nu= 0.05 beta=  0.05 aniso=1.2134e-07 hand_body=6.0671e-08 (closed 6.0367e-08) hand_tilt=1.2924e-08 face-axis=-6.6802e-10 (closed -6.5431e-10) iso(axis)=-1.0462e-06
+nu= 0.05 beta= 0.148 aniso=3.2414e-06 hand_body=1.6207e-06 (closed 1.6124e-06) hand_tilt=3.4525e-07 face-axis=-5.3343e-08 (closed -5.2241e-08) iso(axis)=-9.3484e-06
+nu= 0.05 beta=   0.3 aniso=3.0100e-05 hand_body=1.5050e-05 (closed 1.4964e-05) hand_tilt=3.2059e-06 face-axis=-1.0409e-06 (closed -1.0189e-06) iso(axis)=-4.1289e-05
+nu=  0.2 beta= 0.001 aniso=1.6682e-11 hand_body=8.3410e-12 (closed 7.6980e-12) hand_tilt=1.7768e-12 face-axis=-2.2717e-15 (closed -1.6667e-15) iso(axis)=-6.8669e-09
+nu=  0.2 beta=  0.01 aniso=1.6685e-08 hand_body=8.3424e-09 (closed 7.6992e-09) hand_tilt=1.7771e-09 face-axis=-2.2722e-11 (closed -1.6670e-11) iso(axis)=-6.8676e-07
+nu=  0.2 beta=  0.05 aniso=2.0937e-06 hand_body=1.0468e-06 (closed 9.6587e-07) hand_tilt=2.2300e-07 face-axis=-1.4273e-08 (closed -1.0469e-08) iso(axis)=-1.7211e-05
+nu=  0.2 beta= 0.148 aniso=5.6051e-05 hand_body=2.8025e-05 (closed 2.5798e-05) hand_tilt=5.9699e-06 face-axis=-1.1420e-06 (closed -8.3586e-07) iso(axis)=-1.5385e-04
+nu=  0.2 beta=   0.3 aniso=5.2501e-04 hand_body=2.6250e-04 (closed 2.3943e-04) hand_tilt=5.5905e-05 face-axis=-2.2462e-05 (closed -1.6302e-05) iso(axis)=-6.8048e-04
+
+(iii) fitted exponents
+iso_beta nu=0.01 2.0006
+hand_beta nu=0.01 3.0009
+quartic_beta nu=0.01 4.0362
+iso_beta nu=0.05 2.0006
+hand_beta nu=0.05 3.0009
+quartic_beta nu=0.05 4.0363
+iso_beta nu=0.2 2.0006
+hand_beta nu=0.2 3.0010
+quartic_beta nu=0.2 4.0382
+iso_nu beta=0.001 2.0096
+hand_nu beta=0.001 2.0261
+iso_nu beta=0.01 2.0096
+hand_nu beta=0.01 2.0261
+iso_nu beta=0.05 2.0096
+hand_nu beta=0.05 2.0262
+iso_nu beta=0.148 2.0098
+hand_nu beta=0.148 2.0269
+iso_nu beta=0.3 2.0103
+hand_nu beta=0.3 2.0299
+
+sigma_j (delta=2/9): {0: 2.3794381716332555, 1: 0.04034990821920737, 2: 0.5802119201475372}
+ratio mu/e sigma, sigma^2: 14.379510282785342 206.77031597272938  tau/e: 58.97010121328094 3477.4728371045985
+masses ~ sigma^2: mu/e, tau/e = 206.77031597272938 3477.4728371045985
+d ln r / d delta: [56.143882745270396, 51.226793578098636]
+nu_tau=0.2 beta=0.00123 axis (1,0,0)           dln(mu/e)=-3.5662e-11 dln(tau/e)=-1.0389e-08 ddelta(mu/e)=-6.3519e-13 ddelta(tau/e)=-2.0280e-10
+nu_tau=0.2 beta=0.00123 body (1,1,1)           dln(mu/e)=-3.5611e-11 dln(tau/e)=-1.0373e-08 ddelta(mu/e)=-6.3428e-13 ddelta(tau/e)=-2.0250e-10
+nu_tau=0.2 beta=0.00123 body mirror (-1,1,1)   dln(mu/e)=-3.5712e-11 dln(tau/e)=-1.0404e-08 ddelta(mu/e)=-6.3609e-13 ddelta(tau/e)=-2.0311e-10
+nu_tau=0.2 beta=0.00123 tilt                   dln(mu/e)=-3.5651e-11 dln(tau/e)=-1.0386e-08 ddelta(mu/e)=-6.3499e-13 ddelta(tau/e)=-2.0274e-10
+nu_tau=0.2 beta=   0.01 axis (1,0,0)           dln(mu/e)=-2.3574e-09 dln(tau/e)=-6.8676e-07 ddelta(mu/e)=-4.1989e-11 ddelta(tau/e)=-1.3406e-08
+nu_tau=0.2 beta=   0.01 body (1,1,1)           dln(mu/e)=-2.3303e-09 dln(tau/e)=-6.7845e-07 ddelta(mu/e)=-4.1505e-11 ddelta(tau/e)=-1.3244e-08
+nu_tau=0.2 beta=   0.01 body mirror (-1,1,1)   dln(mu/e)=-2.3847e-09 dln(tau/e)=-6.9513e-07 ddelta(mu/e)=-4.2475e-11 ddelta(tau/e)=-1.3570e-08
+nu_tau=0.2 beta=   0.01 tilt                   dln(mu/e)=-2.3517e-09 dln(tau/e)=-6.8500e-07 ddelta(mu/e)=-4.1886e-11 ddelta(tau/e)=-1.3372e-08
+nu_tau=0.2 beta=   0.05 axis (1,0,0)           dln(mu/e)=-5.9077e-08 dln(tau/e)=-1.7211e-05 ddelta(mu/e)=-1.0522e-09 ddelta(tau/e)=-3.3598e-07
+nu_tau=0.2 beta=   0.05 body (1,1,1)           dln(mu/e)=-5.5711e-08 dln(tau/e)=-1.6183e-05 ddelta(mu/e)=-9.9229e-10 ddelta(tau/e)=-3.1592e-07
+nu_tau=0.2 beta=   0.05 body mirror (-1,1,1)   dln(mu/e)=-6.2542e-08 dln(tau/e)=-1.8277e-05 ddelta(mu/e)=-1.1140e-09 ddelta(tau/e)=-3.5679e-07
+nu_tau=0.2 beta=   0.05 tilt                   dln(mu/e)=-5.8375e-08 dln(tau/e)=-1.6998e-05 ddelta(mu/e)=-1.0397e-09 ddelta(tau/e)=-3.3182e-07
+nu_tau=0.2 beta=  0.148 axis (1,0,0)           dln(mu/e)=-5.2788e-07 dln(tau/e)=-1.5386e-04 ddelta(mu/e)=-9.4023e-09 ddelta(tau/e)=-3.0036e-06
+nu_tau=0.2 beta=  0.148 body (1,1,1)           dln(mu/e)=-4.4059e-07 dln(tau/e)=-1.2736e-04 ddelta(mu/e)=-7.8475e-09 ddelta(tau/e)=-2.4863e-06
+nu_tau=0.2 beta=  0.148 body mirror (-1,1,1)   dln(mu/e)=-6.2306e-07 dln(tau/e)=-1.8342e-04 ddelta(mu/e)=-1.1098e-08 ddelta(tau/e)=-3.5807e-06
+nu_tau=0.2 beta=  0.148 tilt                   dln(mu/e)=-5.1045e-07 dln(tau/e)=-1.4867e-04 ddelta(mu/e)=-9.0919e-09 ddelta(tau/e)=-2.9022e-06
+nu_tau=0.2 beta=    0.3 axis (1,0,0)           dln(mu/e)=-2.3313e-06 dln(tau/e)=-6.8071e-04 ddelta(mu/e)=-4.1524e-08 ddelta(tau/e)=-1.3290e-05
+nu_tau=0.2 beta=    0.3 body (1,1,1)           dln(mu/e)=-1.5615e-06 dln(tau/e)=-4.4850e-04 ddelta(mu/e)=-2.7812e-08 ddelta(tau/e)=-8.7561e-06
+nu_tau=0.2 beta=    0.3 body mirror (-1,1,1)   dln(mu/e)=-3.2550e-06 dln(tau/e)=-9.7388e-04 ddelta(mu/e)=-5.7976e-08 ddelta(tau/e)=-1.9016e-05
+nu_tau=0.2 beta=    0.3 tilt                   dln(mu/e)=-2.1901e-06 dln(tau/e)=-6.4005e-04 ddelta(mu/e)=-3.9009e-08 ddelta(tau/e)=-1.2496e-05
+nu_tau=0.05 beta=0.00123 axis (1,0,0)           dln(mu/e)=-2.2286e-12 dln(tau/e)=-6.3153e-10 ddelta(mu/e)=-3.9695e-14 ddelta(tau/e)=-1.2328e-11
+nu_tau=0.05 beta=0.00123 body (1,1,1)           dln(mu/e)=-2.2255e-12 dln(tau/e)=-6.3063e-10 ddelta(mu/e)=-3.9639e-14 ddelta(tau/e)=-1.2311e-11
+nu_tau=0.05 beta=0.00123 body mirror (-1,1,1)   dln(mu/e)=-2.2318e-12 dln(tau/e)=-6.3243e-10 ddelta(mu/e)=-3.9752e-14 ddelta(tau/e)=-1.2346e-11
+nu_tau=0.05 beta=0.00123 tilt                   dln(mu/e)=-2.2280e-12 dln(tau/e)=-6.3134e-10 ddelta(mu/e)=-3.9683e-14 ddelta(tau/e)=-1.2324e-11
+nu_tau=0.05 beta=   0.01 axis (1,0,0)           dln(mu/e)=-1.4732e-10 dln(tau/e)=-4.1747e-08 ddelta(mu/e)=-2.6240e-12 ddelta(tau/e)=-8.1495e-10
+nu_tau=0.05 beta=   0.01 body (1,1,1)           dln(mu/e)=-1.4563e-10 dln(tau/e)=-4.1265e-08 ddelta(mu/e)=-2.5938e-12 ddelta(tau/e)=-8.0554e-10
+nu_tau=0.05 beta=   0.01 body mirror (-1,1,1)   dln(mu/e)=-1.4903e-10 dln(tau/e)=-4.2232e-08 ddelta(mu/e)=-2.6544e-12 ddelta(tau/e)=-8.2442e-10
+nu_tau=0.05 beta=   0.01 tilt                   dln(mu/e)=-1.4696e-10 dln(tau/e)=-4.1645e-08 ddelta(mu/e)=-2.6176e-12 ddelta(tau/e)=-8.1295e-10
+nu_tau=0.05 beta=   0.05 axis (1,0,0)           dln(mu/e)=-3.6920e-09 dln(tau/e)=-1.0462e-06 ddelta(mu/e)=-6.5759e-11 ddelta(tau/e)=-2.0423e-08
+nu_tau=0.05 beta=   0.05 body (1,1,1)           dln(mu/e)=-3.4816e-09 dln(tau/e)=-9.8642e-07 ddelta(mu/e)=-6.2013e-11 ddelta(tau/e)=-1.9256e-08
+nu_tau=0.05 beta=   0.05 body mirror (-1,1,1)   dln(mu/e)=-3.9085e-09 dln(tau/e)=-1.1078e-06 ddelta(mu/e)=-6.9615e-11 ddelta(tau/e)=-2.1625e-08
+nu_tau=0.05 beta=   0.05 tilt                   dln(mu/e)=-3.6481e-09 dln(tau/e)=-1.0337e-06 ddelta(mu/e)=-6.4977e-11 ddelta(tau/e)=-2.0179e-08
+nu_tau=0.05 beta=  0.148 axis (1,0,0)           dln(mu/e)=-3.2989e-08 dln(tau/e)=-9.3485e-06 ddelta(mu/e)=-5.8758e-10 ddelta(tau/e)=-1.8249e-07
+nu_tau=0.05 beta=  0.148 body (1,1,1)           dln(mu/e)=-2.7535e-08 dln(tau/e)=-7.7989e-06 ddelta(mu/e)=-4.9044e-10 ddelta(tau/e)=-1.5224e-07
+nu_tau=0.05 beta=  0.148 body mirror (-1,1,1)   dln(mu/e)=-3.8936e-08 dln(tau/e)=-1.1040e-05 ddelta(mu/e)=-6.9351e-10 ddelta(tau/e)=-2.1552e-07
+nu_tau=0.05 beta=  0.148 tilt                   dln(mu/e)=-3.1900e-08 dln(tau/e)=-9.0394e-06 ddelta(mu/e)=-5.6819e-10 ddelta(tau/e)=-1.7646e-07
+nu_tau=0.05 beta=    0.3 axis (1,0,0)           dln(mu/e)=-1.4569e-07 dln(tau/e)=-4.1290e-05 ddelta(mu/e)=-2.5950e-09 ddelta(tau/e)=-8.0604e-07
+nu_tau=0.05 beta=    0.3 body (1,1,1)           dln(mu/e)=-9.7588e-08 dln(tau/e)=-2.7629e-05 ddelta(mu/e)=-1.7382e-09 ddelta(tau/e)=-5.3936e-07
+nu_tau=0.05 beta=    0.3 body mirror (-1,1,1)   dln(mu/e)=-2.0340e-07 dln(tau/e)=-5.7730e-05 ddelta(mu/e)=-3.6228e-09 ddelta(tau/e)=-1.1270e-06
+nu_tau=0.05 beta=    0.3 tilt                   dln(mu/e)=-1.3687e-07 dln(tau/e)=-3.8791e-05 ddelta(mu/e)=-2.4378e-09 ddelta(tau/e)=-7.5725e-07
+nu_tau=0.01 beta=0.00123 axis (1,0,0)           dln(mu/e)=-8.9145e-14 dln(tau/e)=-2.5217e-11 ddelta(mu/e)=-1.5878e-15 ddelta(tau/e)=-4.9226e-13
+nu_tau=0.01 beta=0.00123 body (1,1,1)           dln(mu/e)=-8.9019e-14 dln(tau/e)=-2.5181e-11 ddelta(mu/e)=-1.5855e-15 ddelta(tau/e)=-4.9156e-13
+nu_tau=0.01 beta=0.00123 body mirror (-1,1,1)   dln(mu/e)=-8.9272e-14 dln(tau/e)=-2.5253e-11 ddelta(mu/e)=-1.5901e-15 ddelta(tau/e)=-4.9296e-13
+nu_tau=0.01 beta=0.00123 tilt                   dln(mu/e)=-8.9118e-14 dln(tau/e)=-2.5209e-11 ddelta(mu/e)=-1.5873e-15 ddelta(tau/e)=-4.9211e-13
+nu_tau=0.01 beta=   0.01 axis (1,0,0)           dln(mu/e)=-5.8929e-12 dln(tau/e)=-1.6670e-09 ddelta(mu/e)=-1.0496e-13 ddelta(tau/e)=-3.2541e-11
+nu_tau=0.01 beta=   0.01 body (1,1,1)           dln(mu/e)=-5.8251e-12 dln(tau/e)=-1.6478e-09 ddelta(mu/e)=-1.0375e-13 ddelta(tau/e)=-3.2166e-11
+nu_tau=0.01 beta=   0.01 body mirror (-1,1,1)   dln(mu/e)=-5.9612e-12 dln(tau/e)=-1.6863e-09 ddelta(mu/e)=-1.0618e-13 ddelta(tau/e)=-3.2918e-11
+nu_tau=0.01 beta=   0.01 tilt                   dln(mu/e)=-5.8785e-12 dln(tau/e)=-1.6629e-09 ddelta(mu/e)=-1.0470e-13 ddelta(tau/e)=-3.2461e-11
+nu_tau=0.01 beta=   0.05 axis (1,0,0)           dln(mu/e)=-1.4768e-10 dln(tau/e)=-4.1774e-08 ddelta(mu/e)=-2.6303e-12 ddelta(tau/e)=-8.1547e-10
+nu_tau=0.01 beta=   0.05 body (1,1,1)           dln(mu/e)=-1.3926e-10 dln(tau/e)=-3.9394e-08 ddelta(mu/e)=-2.4805e-12 ddelta(tau/e)=-7.6901e-10
+nu_tau=0.01 beta=   0.05 body mirror (-1,1,1)   dln(mu/e)=-1.5634e-10 dln(tau/e)=-4.4224e-08 ddelta(mu/e)=-2.7846e-12 ddelta(tau/e)=-8.6330e-10
+nu_tau=0.01 beta=   0.05 tilt                   dln(mu/e)=-1.4592e-10 dln(tau/e)=-4.1277e-08 ddelta(mu/e)=-2.5991e-12 ddelta(tau/e)=-8.0578e-10
+nu_tau=0.01 beta=  0.148 axis (1,0,0)           dln(mu/e)=-1.3196e-09 dln(tau/e)=-3.7327e-07 ddelta(mu/e)=-2.3503e-11 ddelta(tau/e)=-7.2866e-09
+nu_tau=0.01 beta=  0.148 body (1,1,1)           dln(mu/e)=-1.1014e-09 dln(tau/e)=-3.1155e-07 ddelta(mu/e)=-1.9617e-11 ddelta(tau/e)=-6.0818e-09
+nu_tau=0.01 beta=  0.148 body mirror (-1,1,1)   dln(mu/e)=-1.5574e-09 dln(tau/e)=-4.4057e-07 ddelta(mu/e)=-2.7740e-11 ddelta(tau/e)=-8.6003e-09
+nu_tau=0.01 beta=  0.148 tilt                   dln(mu/e)=-1.2760e-09 dln(tau/e)=-3.6095e-07 ddelta(mu/e)=-2.2727e-11 ddelta(tau/e)=-7.0461e-09
+nu_tau=0.01 beta=    0.3 axis (1,0,0)           dln(mu/e)=-5.8276e-09 dln(tau/e)=-1.6485e-06 ddelta(mu/e)=-1.0380e-10 ddelta(tau/e)=-3.2180e-08
+nu_tau=0.01 beta=    0.3 body (1,1,1)           dln(mu/e)=-3.9035e-09 dln(tau/e)=-1.1042e-06 ddelta(mu/e)=-6.9527e-11 ddelta(tau/e)=-2.1554e-08
+nu_tau=0.01 beta=    0.3 body mirror (-1,1,1)   dln(mu/e)=-8.1359e-09 dln(tau/e)=-2.3016e-06 ddelta(mu/e)=-1.4491e-10 ddelta(tau/e)=-4.4929e-08
+nu_tau=0.01 beta=    0.3 tilt                   dln(mu/e)=-5.4746e-09 dln(tau/e)=-1.5486e-06 ddelta(mu/e)=-9.7510e-11 ddelta(tau/e)=-3.0231e-08
+slope in beta of dln(mu/e), axis, nu_tau 0.2 2.0006443475254136
+slope in beta of dln(mu/e), axis, nu_tau 0.05 2.000644299053708
+hand part of dln(mu/e), (body - mirror)/2:
+  nu_tau=0.2 beta=0.00123: hand  5.0659e-14, sum/2 -3.5662e-11
+  nu_tau=0.2 beta=0.01: hand  2.7227e-11, sum/2 -2.3575e-09
+  nu_tau=0.2 beta=0.05: hand  3.4157e-09, sum/2 -5.9127e-08
+  nu_tau=0.2 beta=0.148: hand  9.1234e-08, sum/2 -5.3182e-07
+  nu_tau=0.2 beta=0.3: hand  8.4676e-07, sum/2 -2.4082e-06
+  nu_tau=0.05 beta=0.00123: hand  3.1653e-15, sum/2 -2.2286e-12
+  nu_tau=0.05 beta=0.01: hand  1.7013e-12, sum/2 -1.4733e-10
+  nu_tau=0.05 beta=0.05: hand  2.1342e-10, sum/2 -3.6950e-09
+  nu_tau=0.05 beta=0.148: hand  5.7006e-09, sum/2 -3.3236e-08
+  nu_tau=0.05 beta=0.3: hand  5.2906e-08, sum/2 -1.5049e-07
+  nu_tau=0.01 beta=0.00123: hand  1.2661e-16, sum/2 -8.9145e-14
+  nu_tau=0.01 beta=0.01: hand  6.8049e-14, sum/2 -5.8931e-12
+  nu_tau=0.01 beta=0.05: hand  8.5369e-12, sum/2 -1.4780e-10
+  nu_tau=0.01 beta=0.148: hand  2.2802e-10, sum/2 -1.3294e-09
+  nu_tau=0.01 beta=0.3: hand  2.1162e-09, sum/2 -6.0197e-09
+
+yearly swing guide (axis direction, exact): beta = 0.00123 +- 0.0001
+nu_tau=0.2: half-range of ln(m_mu/m_e) over beta 0.00113..0.00133 = -5.7987e-12; formula -(2 b db/6)(nu_mu^2-nu_e^2) = -5.7981e-12
+nu_tau=0.05: half-range of ln(m_mu/m_e) over beta 0.00113..0.00133 = -3.6238e-13; formula -(2 b db/6)(nu_mu^2-nu_e^2) = -3.6238e-13
+nu_tau=0.01: half-range of ln(m_mu/m_e) over beta 0.00113..0.00133 = -1.4495e-14; formula -(2 b db/6)(nu_mu^2-nu_e^2) = -1.4495e-14
+nu_mu needed for a 1.5e-6 swing with the Sun's annual harmonic of beta^2 (2.41e-7): 6.1155756848760205 (nu must stay below pi)
+tick 1e-30 s: nu_e=7.763e-10, nu_mu=1.605e-07; yearly swing amplitude (guide) 1.033e-21; mass anisotropy at beta=0.148 for electron 7.522e-22
+tick 5.39e-44 s: nu_e=4.184e-23, nu_mu=8.652e-21; yearly swing amplitude (guide) 3.002e-48; mass anisotropy at beta=0.148 for electron 2.185e-48
+
+(3a) nu=0.05 beta=0.148: S over 66 directions, max-min = 3.2414e-06; / nu^2 = 1.2966e-03; predicted 2 beta^3 g^3 *(1/(3 sqrt3)) = 1.2899e-03
+
+light (nu=0): |v|/c at lattice momentum |p| along axis, face, body (exact), compare 1 - q p^2/2
+  p=0.01 axis: |v|/c = 1.000000000000, 1 - q p^2/2 = 1.000000000000, 1-|v|/c = -5.9175e-48
+  p=0.01 face: |v|/c = 0.999987499818, 1 - q p^2/2 = 0.999987500000, 1-|v|/c = 1.2500e-05
+  p=0.01 body: |v|/c = 0.999983333194, 1 - q p^2/2 = 0.999983333333, 1-|v|/c = 1.6667e-05
+  p=0.1 axis: |v|/c = 1.000000000000, 1 - q p^2/2 = 1.000000000000, 1-|v|/c = -3.4746e-50
+  p=0.1 face: |v|/c = 0.998748176021, 1 - q p^2/2 = 0.998750000000, 1-|v|/c = 1.2518e-03
+  p=0.1 body: |v|/c = 0.998331945425, 1 - q p^2/2 = 0.998333333333, 1-|v|/c = 1.6681e-03

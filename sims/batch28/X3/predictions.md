@@ -1,0 +1,12 @@
+# X3 Predictions (written before running `sims/batch28/X3/run.py`)
+
+Question (`QUEUE.md` `X3`): *"Run 1966 kept $Q$'s sector $i$ and $u^c$'s sector $-i$ by hand. Does anything in the structure pick them: the hand (left/right) of the two kinds, the tick's parity, the hypercharge phase $\exp(i\pi\cdot 6Y)$ of M5? Report plainly."*
+
+Predictions before running:
+1. **Why opposite sectors (`(+i, -i)` or `(-i, +i)`) rather than same sector (`(+i, +i)` or `(-i, -i)`):**
+   - For a mover $m = i > j$ and lifted mirror $n = \exp(e_m)\exp(-f_m)\exp(e_m)$, `n(h) = +h` on the neutral doublet root $h$ on $\{i, j\}$ (`CRY-1632`).
+   - Bracket equivariance $[n Q_\lambda, n u^c_\mu] = n([Q_\lambda, u^c_\mu]) = +[Q_\lambda, u^c_\mu]$ on $h$-valued Yukawa brackets forces $\lambda \mu = +1$. Since $\lambda, \mu \in \{+i, -i\}$, ONLY **opposite eigenspaces** `(+i, -i)` and `(-i, +i)` can couple through `h`.
+2. **Does anything distinguish `(+i, -i)` from `(-i, +i)` (why `Q: +i, u^c: -i` vs `Q: -i, u^c: +i`)?**
+   - **Hypercharge phase $\exp(i\pi\cdot 6Y)$:** on all $240$ roots, $6Y \equiv 1 \pmod 2$ on weak doublets (`Q`: $6Y = +1$, `L`: $6Y = -3$, so $\exp(i\pi\cdot 6Y) = -1$) and $6Y \equiv 0 \pmod 2$ on singlets (`u^c`: $-4$, `d^c`: $+2$, `e^c`: $+6$, so $\exp(i\pi\cdot 6Y) = +1$). Thus $\exp(i\pi\cdot 6Y)$ distinguishes left-handed doublets from right-handed singlets (`-1` vs `+1`), **NOT** `+i` from `-i` inside `Q` or `u^c` (since `n` commutes with `Y`, $\exp(i\pi\cdot 6Y)$ acts as the SAME scalar on both `+i` and `-i` eigenspaces!).
+   - **Hand (left/right):** similarly distinguishes `Q` from `u^c`, not `+i` from `-i` under $n \leftrightarrow n^{-1} = -n$ on $\pm i$ modes.
+   - **Tick (`W`) and lifted tick (`M5`):** test explicitly in `run.py` whether ANY sign choice of the Chevalley lift $\tilde W$ / order `30` vs `60` / parity $W^{15}$ prefers `+i` vs `-i` on `Q` and `u^c`. Expected: because replacing $n$ by $n^{-1}$ (conjugating the lift or reversing $m = i > j \leftrightarrow j > i$) swaps $+i \leftrightarrow -i$ while preserving $h$ and every real structure constant, **nothing in the Lie-algebraic structure picks `(+i, -i)` over `(-i, +i)`** (`n` vs `n^{-1}` / complex conjugation symmetry)! Wait — check carefully whether $W$ breaks $n \leftrightarrow n^{-1}$ at places `(1, 2)` and `(3, 4)` (e.g. `1 -> 2` vs `2 -> 1` in the cyclic order `W`: `χ_0 -> χ_1 -> χ_2 -> χ_3 -> χ_4 -> χ_0`)! We will compute `W` and $\tilde W$ conjugation/commutation on $Q_{\pm i}$ and $u^c_{\pm i}$ directly!

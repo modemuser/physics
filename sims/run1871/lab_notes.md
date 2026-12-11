@@ -1,0 +1,51 @@
+# Run 1871: the graph of mass terms on the ring of five places (triples a + b + h = 0, link graphs, invariant link sets)
+
+Date: 4 Dec 2026. Folder sims/run1871/ (run.py, out.txt, results.json, lab_notes.md). Exact (integers, Fractions, sympy char. polys; singular values in floats beside). No Lean, no git, no registry. Exploration: leads, not results. Reading A (the tick's frame).
+Imports (read only): sims/batch9/lib_batch9.py (roots, labels RA), sims/batch7/lib_hinge.py. Run 1866's code was copied in small parts, not exec'd. Nothing outside sims/run1871 written.
+
+## Searched first (4 Dec)
+registry.py find and seen.py with "Yukawa triple roots", "three roots sum to zero Higgs", "mass graph pentagon", "cross link diagonal", "triangle square pentagon": 0 records, 0 lines each. Reused: CRY-1109 (Gen_q, places), CRY-1111, CRY-1049 (dictionary of kinds), CRY-853/841 (which root joins two copies: up on {a,b}, down on the other two: the old-labels cousin of this rule), CRY-664.
+Spine already has: lepton-masses.md: the family triangle M = 1 + (uP + conj(u) P^-1)/sqrt2, eigenvalues 1 + sqrt2 cos(delta + 2 pi n/3), Koide Q = 2/3 for every delta, CRY-853: for up/neutrino copies a, b are joined through the root on {a,b} itself, down/charged through the other two copies; uneven amounts on three sides. what-a-mass-keeps.md: the 16's pairing pi, the twelve neutral colourless Higgs roots as three orthogonal pairs, quaternion units. NOT there: the rule on the five places of the ring, graphs of links, antisymmetry of the bracket, invariant link sets.
+
+## Predictions (the brief's, made before running; guides)
+P1 up triples: ten at p, ten at q, Higgs on {p,q}.  P2 one link {3,4} leaves exactly three massless up places {0,1,2}.  P3 E7's clock of three keeps {3,4} and the triangle's three links as a set.  P4 pentagon spectrum 2, 0.618, 1.618 in absolute value.
+My own additions were NOT written down before the first run (slip). Stated afterwards as what I expected without noticing: that the bracket's signs would only decorate the unsigned adjacency results.
+
+## Method
+Structure constants: Frenkel-Kac cocycle on simple-root coordinates, [e_a, e_b] = eps(a,b) e_(a+b), eps bimultiplicative with eps(a_i,a_i) = -1, eps(a_i,a_j) = (-1)^C_ij for i<j, 1 for i>j (checked: eps(a,b)eps(b,a) = (-1)^<a,b>; Jacobi on 4000 random triples a+b+c = root: 0 failures). Signs are basis dependent; only invariants under rephasing rows, columns and links are physical. Coupling of a triple a + b + h = 0 = eps(a,b). Matter = Q, u^c, e^c (on a place), d^c, L (on a pair), kinds and places from run 1826 labels (Y' = 5 yp: |4| one place, |3| a pair). A link {s,t} = the neutral Higgs-type roots on that pair (L^0 for down and lepton, its opposite Lbar^0 for up and neutrino), one vev per link. Mass matrices at member level, one colour block (3 colour blocks identical in shape).
+
+## Results (all in out.txt)
+1. Higgs-type roots (colourless, weak doublet, Y = +-1/2): 40, kinds L (20) and Lbar (20). Each pair of the 10 pairs of places carries four: L^-, L^0, Lbar^0, Lbar^+. Adjacent (5 pairs) and non-adjacent (5) alike. Other colourless: e^c, singlet steps, the two W roots; gamma (W gamma = -gamma) is the W-pair here (colourless triplet, no place), not Higgs-type in the tick's frame. Gluons, X, W carry no place.
+2. Triples with a, b matter and h Higgs-type, exact count: (Q, u^c, Lbar) 120; (Q, d^c, L) 180; (e^c, L, L) 60; no others. Rule in places (every one of the 360):
+   up: ten at p, ten at q, Higgs on the pair {p,q}, p != q (60 of 60 Q(2/3) u^c triples; 0 exceptions).
+   down: ten at p, five-bar on {q,r}, Higgs on {s,t}, p,q,r,s,t all different (epsilon of the turning five).
+   charged lepton: e^c at p, L on {q,r}, Higgs on {s,t}, all different.
+   neutrino: L on {q,r} + step + Lbar on a pair: a step moves the pair; no Dirac mass without the step.
+   Agrees with 10 10 5_H and 10 5bar 5bar_H with epsilon tensors of the turning five (marked: from memory).
+3. Mass graphs, equal strength (unsigned = all entries 1; signed = bracket signs, all vev sign choices tried; sv in units of the link):
+   one edge {3,4}: up rank 2 (sv 1,1), massless Q, u^c at {0,1,2}: P2 holds. Down and charged lepton rank 3 (sv 1,1,1): the tens at 0,1,2 get mass with the five-bars on {1,2},{0,2},{0,1}, which is exactly Gen_q of CRY-1109 (ten at q with the pair T minus q). Massless there: tens at 3,4 and 7 five-bar pairs. So the up-type massless set {0,1,2} and the down/lepton massless set {3,4} are complementary, not one set of three generations. Neutrino: rank 6; L^0 on {0,1},{0,2},{1,2},{3,4} stay massless.
+   one diagonal {0,2}: ranks (2,3,3,6) and spectra as for one edge, but the massless up places are {1,3,4} (the places other than the pair).
+   path of two edges: up 2 (sqrt2 x2), down 3. disjoint edges: up 4 (1 x4), down 5 (sqrt2,1,1,1,1).
+   triangle {0,1,2}: unsigned up sv 2,1,1 (rank 3; places 3,4 massless): PREDICTED, holds. With the bracket signs: up sv sqrt3, sqrt3, 0 (rank 2), charpoly x^3 (x-3)^2; down and lepton sv sqrt3 x3 (rank 3).
+   square 0123: up unsigned 2,2 (rank 2); signed two classes of spectra depending on vev signs: (2,2) or (sqrt2 x4); down (2,2,2) or (2,sqrt2 x4).
+   pentagon and pentagram (same spectra): up unsigned (x-4)(x^2-3x+1)^2: 2, phi, phi, 1/phi, 1/phi (phi = 1.618; prediction P4 holds in the unsigned reading); signed: x(x^2-5x+5)^2: sv sqrt((5+sqrt5)/2) = 1.902 (x2), sqrt((5-sqrt5)/2) = 1.176 (x2), 0; their ratio is phi. Down and lepton (signed = unsigned in rank 5): sqrt5, 1.902 x2, 1.176 x2. Neutrino: ten values 2.288 ... 0.874.
+   complete graph: up unsigned 4,1,1,1,1; signed (all +): x(x^2-10x+5)^2.
+   Over all 136 classes of link sets (D5): ranks (up, down, lept, nu), unsigned, listed in out.txt section 3c. Rank 2 for up only for stars and a few square-like sets (14 classes listed). Down and lepton always have the same ranks and spectra (same support and signs up to gauge: checked for the named graphs).
+   Phases: complex vevs of unit size on any link change no spectrum for up, down, lepton (random sets, 6 each): they are rephasings. Unequal sizes on the up triangle: sv (r, r, 0), r^2 = sum of squares (1,2,3 gives sqrt14).
+   THE ANTISYMMETRY. The bracket's signs for up give the cycle invariant M_pq M_qr M_rp / (M_pr M_rq M_qp) = -1 on all 10 triples of places (invariant under row, column and link sign changes): the up matrix is, up to rephasing, ANTISYMMETRIC in the places. So its rank is at most 4 for every link set: at least one up generation of five is always massless, singular values come in equal pairs. This is the lepton section's circulant uP + conj(u)P^-1 at u = i (delta = pi/2), not at a free delta, and the phase cannot be moved. For a symmetric (Yukawa) coupling, the unsigned reading, one would need the symmetric tensor, not the bracket: noted, not resolved. The group-theory expectation from memory (10 10 5_H symmetric in the two tens) disagrees with the bracket here: the turning epsilon on {p,q} is antisymmetric; I did not settle how the fermion exchange sign enters.
+4. Invariant link sets (permutation of places; checked that each of the turns permutes the four Higgs roots of a pair onto those of the image pair):
+   tick W and W^6: shift by one: links in two orbits, the 5 adjacent (pentagon) and the 5 non-adjacent (pentagram); invariant sets: pentagon, pentagram, all ten. W^5: places and links fixed (every set invariant).
+   E7's clock of three (0 1 2): orbits {01,02,12}, {03,13,23}, {04,14,24}, {34}. P3 holds: {3,4} fixed, triangle's three links an orbit. Invariant unions listed (out.txt): {34} up 2 / down 3; triangle up 3 (unsigned) down 3; triangle + {34}: ranks (5,5,5), up 2,1,1,1,1 -> (2,1,1,1,1) unsigned; the star sets 03,13,23 up rank 2.
+   E6's clock of two (1 2): orbits {01,02}, {03}, {04}, {12}, {13,23}, {14,24}, {34}. E7's other clock (1 4) not scanned beyond the group. Pentagon reflection a -> -a: acts on places; every link set maps to its image by the rule of section 2 (labels commute with the turning S5), so D5-invariant sets are unions of the two D5 orbits (adjacent, non-adjacent).
+   Time average of a link along W: the whole pentagon or the whole pentagram (not one link). Spectrum then: 2, phi, phi, 1/phi, 1/phi unsigned (up), five generations all massive, no massless three. The structure alone (W) therefore gives five massive generations with the golden ratio in the up spectrum; three massless needs a stabilised subset (E7's clock of three fixes {34} and the triangle).
+5. Hierarchy patterns, guide only: two heavy three light: one link {3,4}: up (1,1,0,0,0) two massive; star at a place: (sqrt(k) x2); one heavy, rest light: triangle + far link, complete graph unsigned (4,1,1,1,1); pentagon unsigned (2, phi, phi, 1/phi, 1/phi).
+
+## Slips and failures
+- My additional predictions were not recorded before running; the sign antisymmetry was not foreseen (it falsifies my default that signs decorate the adjacency).
+- P2 holds for up only. The hoped identification of the massless remainder with CRY-1109's three anomaly-free generations does NOT follow: the same link massifies those generations in the down and charged-lepton sectors, and leaves the neutrinos of Gen_q massless (no step). Scope: one neutral link per pair, equal strength, one colour block, member-level roots, reading A.
+- First draft of the table counted zero rows as massless modes; replaced by exact null spaces (nullities in out.txt).
+- Hand formula for the triangle with a phase (eigenvalues 2 cos((phi + 2 pi n)/3)) is for the symmetric class, a model, not from the bracket; the bracket gives no phase dependence.
+- Section 3c heading said 78-ish; the number of classes is 136.
+
+## Limits
+Signs depend on the cocycle; only invariants (cycle ratios, spectra over all vev signs) are quoted. Fermion exchange symmetry (symmetric against antisymmetric Yukawa) not settled. Only neutral Higgs roots as links; charged Higgs roots and the W and gluon directions not used. Not Lean. Group-theory statements marked from memory: E8 contains SU(5)_still x SU(5)_turning with 248 = (24,1)+(1,24)+(10,5)+(10bar,5bar)+(5bar,10)+(5,10bar); epsilon contractions. Pairs of vevs of up and down links taken independently of each other.

@@ -1,0 +1,7327 @@
+{
+ "A": {
+  "reference_unlinked": {
+   "kind": "none",
+   "joint_cycles": 140,
+   "cycles_by_length": {
+    "2": 4,
+    "4": 6,
+    "6": 4,
+    "8": 60,
+    "12": 6,
+    "24": 60
+   },
+   "day": 1440,
+   "starts": 2048,
+   "slaved": {
+    "max_targets_per_source_state": 256,
+    "source_states": 8,
+    "pairs": 2048
+   }
+  },
+  "cases": [
+   {
+    "kind": "erase",
+    "up": true,
+    "down": false,
+    "k": 0,
+    "bits": 11,
+    "nor_count": 11,
+    "starts": 2048,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 1536,
+    "roof_clock_kept": 384,
+    "only_floor": 1536,
+    "only_roof": 384,
+    "floor_frozen": 0,
+    "roof_frozen": 1568,
+    "floor_periods": {
+     "2": 512,
+     "6": 1536
+    },
+    "roof_periods": {
+     "1": 1568,
+     "2": 32,
+     "4": 64,
+     "8": 384
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 38,
+     "overwritten": 2010
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": false,
+    "k": 1,
+    "bits": 12,
+    "nor_count": 12,
+    "starts": 4096,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 3072,
+    "roof_clock_kept": 768,
+    "only_floor": 3072,
+    "only_roof": 768,
+    "floor_frozen": 0,
+    "roof_frozen": 3152,
+    "floor_periods": {
+     "2": 1024,
+     "6": 3072
+    },
+    "roof_periods": {
+     "1": 3152,
+     "2": 48,
+     "4": 128,
+     "8": 768
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 68,
+     "overwritten": 4028
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": false,
+    "k": 2,
+    "bits": 13,
+    "nor_count": 13,
+    "starts": 8192,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6144,
+    "roof_clock_kept": 1536,
+    "only_floor": 6144,
+    "only_roof": 1536,
+    "floor_frozen": 0,
+    "roof_frozen": 6336,
+    "floor_periods": {
+     "2": 2048,
+     "6": 6144
+    },
+    "roof_periods": {
+     "1": 6336,
+     "2": 64,
+     "4": 256,
+     "8": 1536
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 120,
+     "overwritten": 8072
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": false,
+    "k": 3,
+    "bits": 14,
+    "nor_count": 14,
+    "starts": 16384,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 12288,
+    "roof_clock_kept": 3072,
+    "only_floor": 12288,
+    "only_roof": 3072,
+    "floor_frozen": 0,
+    "roof_frozen": 12768,
+    "floor_periods": {
+     "2": 4096,
+     "6": 12288
+    },
+    "roof_periods": {
+     "1": 12768,
+     "2": 96,
+     "4": 448,
+     "8": 3072
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 216,
+     "overwritten": 16168
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": false,
+    "k": 4,
+    "bits": 15,
+    "nor_count": 15,
+    "starts": 32768,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 24576,
+    "roof_clock_kept": 6144,
+    "only_floor": 24576,
+    "only_roof": 6144,
+    "floor_frozen": 0,
+    "roof_frozen": 25728,
+    "floor_periods": {
+     "2": 8192,
+     "6": 24576
+    },
+    "roof_periods": {
+     "1": 25728,
+     "2": 128,
+     "4": 768,
+     "8": 6144
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 384,
+     "overwritten": 32384
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": false,
+    "k": 5,
+    "bits": 16,
+    "nor_count": 16,
+    "starts": 65536,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 49152,
+    "roof_clock_kept": 11776,
+    "only_floor": 49152,
+    "only_roof": 11776,
+    "floor_frozen": 0,
+    "roof_frozen": 52032,
+    "floor_periods": {
+     "2": 16384,
+     "6": 49152
+    },
+    "roof_periods": {
+     "1": 52032,
+     "2": 192,
+     "4": 1536,
+     "8": 11776
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 696,
+     "overwritten": 64840
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": false,
+    "k": 6,
+    "bits": 17,
+    "nor_count": 17,
+    "starts": 131072,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 98304,
+    "roof_clock_kept": 22528,
+    "only_floor": 98304,
+    "only_roof": 22528,
+    "floor_frozen": 0,
+    "roof_frozen": 105216,
+    "floor_periods": {
+     "2": 32768,
+     "6": 98304
+    },
+    "roof_periods": {
+     "1": 105216,
+     "2": 256,
+     "4": 3072,
+     "8": 22528
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 1248,
+     "overwritten": 129824
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": false,
+    "k": 7,
+    "bits": 18,
+    "nor_count": 18,
+    "starts": 262144,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 196608,
+    "roof_clock_kept": 42496,
+    "only_floor": 196608,
+    "only_roof": 42496,
+    "floor_frozen": 0,
+    "roof_frozen": 213888,
+    "floor_periods": {
+     "2": 65536,
+     "6": 196608
+    },
+    "roof_periods": {
+     "1": 213888,
+     "2": 384,
+     "4": 5376,
+     "8": 42496
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 2280,
+     "overwritten": 259864
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.3
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": false,
+    "k": 8,
+    "bits": 19,
+    "nor_count": 19,
+    "starts": 524288,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 393216,
+    "roof_clock_kept": 79872,
+    "only_floor": 393216,
+    "only_roof": 79872,
+    "floor_frozen": 0,
+    "roof_frozen": 434688,
+    "floor_periods": {
+     "2": 131072,
+     "6": 393216
+    },
+    "roof_periods": {
+     "1": 434688,
+     "2": 512,
+     "4": 9216,
+     "8": 79872
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 4128,
+     "overwritten": 520160
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.7
+   },
+   {
+    "kind": "erase",
+    "up": false,
+    "down": true,
+    "k": 0,
+    "bits": 11,
+    "nor_count": 11,
+    "starts": 2048,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6,
+    "roof_clock_kept": 1920,
+    "only_floor": 6,
+    "only_roof": 1920,
+    "floor_frozen": 8,
+    "roof_frozen": 16,
+    "floor_periods": {
+     "1": 8,
+     "2": 242,
+     "4": 128,
+     "6": 6,
+     "8": 1664
+    },
+    "roof_periods": {
+     "1": 16,
+     "2": 16,
+     "4": 96,
+     "8": 1920
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 38,
+     "overwritten": 1980,
+     "phase moved, pattern kept": 30
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "erase",
+    "up": false,
+    "down": true,
+    "k": 1,
+    "bits": 12,
+    "nor_count": 12,
+    "starts": 4096,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 12,
+    "roof_clock_kept": 3840,
+    "only_floor": 12,
+    "only_roof": 3840,
+    "floor_frozen": 16,
+    "roof_frozen": 32,
+    "floor_periods": {
+     "1": 16,
+     "2": 484,
+     "4": 256,
+     "6": 12,
+     "8": 3328
+    },
+    "roof_periods": {
+     "1": 32,
+     "2": 32,
+     "4": 192,
+     "8": 3840
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 72,
+     "overwritten": 3962,
+     "phase moved, pattern kept": 62
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "erase",
+    "up": false,
+    "down": true,
+    "k": 2,
+    "bits": 13,
+    "nor_count": 13,
+    "starts": 8192,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 26,
+    "roof_clock_kept": 7680,
+    "only_floor": 26,
+    "only_roof": 7680,
+    "floor_frozen": 32,
+    "roof_frozen": 64,
+    "floor_periods": {
+     "1": 32,
+     "2": 966,
+     "4": 512,
+     "6": 26,
+     "8": 6656
+    },
+    "roof_periods": {
+     "1": 64,
+     "2": 64,
+     "4": 384,
+     "8": 7680
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 138,
+     "overwritten": 7926,
+     "phase moved, pattern kept": 128
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "erase",
+    "up": false,
+    "down": true,
+    "k": 3,
+    "bits": 14,
+    "nor_count": 14,
+    "starts": 16384,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 52,
+    "roof_clock_kept": 15360,
+    "only_floor": 52,
+    "only_roof": 15360,
+    "floor_frozen": 64,
+    "roof_frozen": 128,
+    "floor_periods": {
+     "1": 64,
+     "2": 1932,
+     "4": 1024,
+     "6": 52,
+     "8": 13312
+    },
+    "roof_periods": {
+     "1": 128,
+     "2": 128,
+     "4": 768,
+     "8": 15360
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 267,
+     "overwritten": 15856,
+     "phase moved, pattern kept": 261
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "erase",
+    "up": false,
+    "down": true,
+    "k": 4,
+    "bits": 15,
+    "nor_count": 15,
+    "starts": 32768,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 104,
+    "roof_clock_kept": 30720,
+    "only_floor": 104,
+    "only_roof": 30720,
+    "floor_frozen": 128,
+    "roof_frozen": 256,
+    "floor_periods": {
+     "1": 128,
+     "2": 3864,
+     "4": 2048,
+     "6": 104,
+     "8": 26624
+    },
+    "roof_periods": {
+     "1": 256,
+     "2": 256,
+     "4": 1536,
+     "8": 30720
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 525,
+     "overwritten": 31716,
+     "phase moved, pattern kept": 527
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "erase",
+    "up": false,
+    "down": true,
+    "k": 5,
+    "bits": 16,
+    "nor_count": 16,
+    "starts": 65536,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 196,
+    "roof_clock_kept": 61440,
+    "only_floor": 196,
+    "only_roof": 61440,
+    "floor_frozen": 256,
+    "roof_frozen": 512,
+    "floor_periods": {
+     "1": 256,
+     "2": 7740,
+     "4": 4096,
+     "6": 196,
+     "8": 53248
+    },
+    "roof_periods": {
+     "1": 512,
+     "2": 512,
+     "4": 3072,
+     "8": 61440
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 1035,
+     "overwritten": 63444,
+     "phase moved, pattern kept": 1057
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "erase",
+    "up": false,
+    "down": true,
+    "k": 6,
+    "bits": 17,
+    "nor_count": 17,
+    "starts": 131072,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 392,
+    "roof_clock_kept": 122880,
+    "only_floor": 392,
+    "only_roof": 122880,
+    "floor_frozen": 512,
+    "roof_frozen": 1024,
+    "floor_periods": {
+     "1": 512,
+     "2": 15480,
+     "4": 8192,
+     "6": 392,
+     "8": 106496
+    },
+    "roof_periods": {
+     "1": 1024,
+     "2": 1024,
+     "4": 6144,
+     "8": 122880
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 2045,
+     "overwritten": 126896,
+     "phase moved, pattern kept": 2131
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "erase",
+    "up": false,
+    "down": true,
+    "k": 7,
+    "bits": 18,
+    "nor_count": 18,
+    "starts": 262144,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 784,
+    "roof_clock_kept": 245760,
+    "only_floor": 784,
+    "only_roof": 245760,
+    "floor_frozen": 1024,
+    "roof_frozen": 2048,
+    "floor_periods": {
+     "1": 1024,
+     "2": 30960,
+     "4": 16384,
+     "6": 784,
+     "8": 212992
+    },
+    "roof_periods": {
+     "1": 2048,
+     "2": 2048,
+     "4": 12288,
+     "8": 245760
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 4065,
+     "overwritten": 253800,
+     "phase moved, pattern kept": 4279
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.2
+   },
+   {
+    "kind": "erase",
+    "up": false,
+    "down": true,
+    "k": 8,
+    "bits": 19,
+    "nor_count": 19,
+    "starts": 524288,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 1608,
+    "roof_clock_kept": 491520,
+    "only_floor": 1608,
+    "only_roof": 491520,
+    "floor_frozen": 2048,
+    "roof_frozen": 4096,
+    "floor_periods": {
+     "1": 2048,
+     "2": 61880,
+     "4": 32768,
+     "6": 1608,
+     "8": 425984
+    },
+    "roof_periods": {
+     "1": 4096,
+     "2": 4096,
+     "4": 24576,
+     "8": 491520
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 8085,
+     "overwritten": 507592,
+     "phase moved, pattern kept": 8611
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.5
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": true,
+    "k": 0,
+    "bits": 11,
+    "nor_count": 11,
+    "starts": 2048,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 1775,
+    "only_floor": 0,
+    "only_roof": 1775,
+    "floor_frozen": 27,
+    "roof_frozen": 27,
+    "floor_periods": {
+     "1": 27,
+     "2": 60,
+     "4": 186,
+     "8": 1775
+    },
+    "roof_periods": {
+     "1": 27,
+     "2": 60,
+     "4": 186,
+     "8": 1775
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 5
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": true,
+    "k": 1,
+    "bits": 13,
+    "nor_count": 13,
+    "starts": 8192,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 2232,
+    "roof_clock_kept": 5460,
+    "only_floor": 2232,
+    "only_roof": 5460,
+    "floor_frozen": 0,
+    "roof_frozen": 2349,
+    "floor_periods": {
+     "2": 5072,
+     "6": 2232,
+     "8": 888
+    },
+    "roof_periods": {
+     "1": 2349,
+     "2": 5,
+     "4": 378,
+     "8": 5460
+    },
+    "joint_cycles": 9,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 5
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": true,
+    "k": 2,
+    "bits": 15,
+    "nor_count": 15,
+    "starts": 32768,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 27248,
+    "only_floor": 0,
+    "only_roof": 27248,
+    "floor_frozen": 3252,
+    "roof_frozen": 3252,
+    "floor_periods": {
+     "1": 3252,
+     "2": 360,
+     "4": 1908,
+     "8": 27248
+    },
+    "roof_periods": {
+     "1": 3252,
+     "2": 360,
+     "4": 1908,
+     "8": 27248
+    },
+    "joint_cycles": 11,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 8
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": true,
+    "k": 3,
+    "bits": 17,
+    "nor_count": 17,
+    "starts": 131072,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 65620,
+    "roof_clock_kept": 19984,
+    "only_floor": 65620,
+    "only_roof": 19984,
+    "floor_frozen": 0,
+    "roof_frozen": 108268,
+    "floor_periods": {
+     "2": 65452,
+     "6": 65620
+    },
+    "roof_periods": {
+     "1": 108268,
+     "2": 20,
+     "4": 2800,
+     "8": 19984
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": true,
+    "k": 4,
+    "bits": 19,
+    "nor_count": 19,
+    "starts": 524288,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 372936,
+    "only_floor": 0,
+    "only_roof": 372936,
+    "floor_frozen": 126516,
+    "roof_frozen": 126516,
+    "floor_periods": {
+     "1": 126516,
+     "2": 2160,
+     "4": 22676,
+     "8": 372936
+    },
+    "roof_periods": {
+     "1": 126516,
+     "2": 2160,
+     "4": 22676,
+     "8": 372936
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 5
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": true,
+    "k": 5,
+    "bits": 21,
+    "nor_count": 21,
+    "starts": 2097152,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 999120,
+    "roof_clock_kept": 768880,
+    "only_floor": 999120,
+    "only_roof": 768880,
+    "floor_frozen": 0,
+    "roof_frozen": 1310272,
+    "floor_periods": {
+     "2": 1052832,
+     "6": 999120,
+     "8": 45200
+    },
+    "roof_periods": {
+     "1": 1310272,
+     "2": 80,
+     "4": 17920,
+     "8": 768880
+    },
+    "joint_cycles": 9,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 5
+    },
+    "secs": 0.3
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": true,
+    "k": 6,
+    "bits": 23,
+    "nor_count": 23,
+    "starts": 2048,
+    "restricted": "chain gates start at 0 (2048 starts of the rings and latches)",
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 24,
+    "roof_clock_kept": 1464,
+    "only_floor": 0,
+    "only_roof": 1440,
+    "floor_frozen": 488,
+    "roof_frozen": 472,
+    "floor_periods": {
+     "1": 488,
+     "2": 32,
+     "4": 80,
+     "6": 24,
+     "8": 1424
+    },
+    "roof_periods": {
+     "1": 472,
+     "2": 32,
+     "4": 80,
+     "8": 1464
+    },
+    "joint_cycles": 10,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 7
+    },
+    "secs": 0.4
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": true,
+    "k": 7,
+    "bits": 25,
+    "nor_count": 25,
+    "starts": 2048,
+    "restricted": "chain gates start at 0 (2048 starts of the rings and latches)",
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 472,
+    "roof_clock_kept": 508,
+    "only_floor": 472,
+    "only_roof": 508,
+    "floor_frozen": 0,
+    "roof_frozen": 1469,
+    "floor_periods": {
+     "2": 1576,
+     "6": 472
+    },
+    "roof_periods": {
+     "1": 1469,
+     "2": 1,
+     "4": 70,
+     "8": 508
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "secs": 0.5
+   },
+   {
+    "kind": "erase",
+    "up": true,
+    "down": true,
+    "k": 8,
+    "bits": 27,
+    "nor_count": 27,
+    "starts": 2048,
+    "restricted": "chain gates start at 0 (2048 starts of the rings and latches)",
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 1440,
+    "only_floor": 0,
+    "only_roof": 1440,
+    "floor_frozen": 480,
+    "roof_frozen": 480,
+    "floor_periods": {
+     "1": 480,
+     "2": 32,
+     "4": 96,
+     "8": 1440
+    },
+    "roof_periods": {
+     "1": 480,
+     "2": 32,
+     "4": 96,
+     "8": 1440
+    },
+    "joint_cycles": 6,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 3
+    },
+    "secs": 0.5
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": false,
+    "k": 0,
+    "bits": 11,
+    "nor_count": 14,
+    "starts": 2048,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 1536,
+    "roof_clock_kept": 384,
+    "only_floor": 1536,
+    "only_roof": 384,
+    "floor_frozen": 0,
+    "roof_frozen": 1568,
+    "floor_periods": {
+     "2": 512,
+     "6": 1536
+    },
+    "roof_periods": {
+     "1": 1568,
+     "2": 32,
+     "4": 64,
+     "8": 384
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 38,
+     "overwritten": 2010
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": false,
+    "k": 1,
+    "bits": 12,
+    "nor_count": 15,
+    "starts": 4096,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 3072,
+    "roof_clock_kept": 768,
+    "only_floor": 3072,
+    "only_roof": 768,
+    "floor_frozen": 0,
+    "roof_frozen": 3152,
+    "floor_periods": {
+     "2": 1024,
+     "6": 3072
+    },
+    "roof_periods": {
+     "1": 3152,
+     "2": 48,
+     "4": 128,
+     "8": 768
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 68,
+     "overwritten": 4028
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": false,
+    "k": 2,
+    "bits": 13,
+    "nor_count": 16,
+    "starts": 8192,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6144,
+    "roof_clock_kept": 1536,
+    "only_floor": 6144,
+    "only_roof": 1536,
+    "floor_frozen": 0,
+    "roof_frozen": 6336,
+    "floor_periods": {
+     "2": 2048,
+     "6": 6144
+    },
+    "roof_periods": {
+     "1": 6336,
+     "2": 64,
+     "4": 256,
+     "8": 1536
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 120,
+     "overwritten": 8072
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": false,
+    "k": 3,
+    "bits": 14,
+    "nor_count": 17,
+    "starts": 16384,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 12288,
+    "roof_clock_kept": 3072,
+    "only_floor": 12288,
+    "only_roof": 3072,
+    "floor_frozen": 0,
+    "roof_frozen": 12768,
+    "floor_periods": {
+     "2": 4096,
+     "6": 12288
+    },
+    "roof_periods": {
+     "1": 12768,
+     "2": 96,
+     "4": 448,
+     "8": 3072
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 216,
+     "overwritten": 16168
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": false,
+    "k": 4,
+    "bits": 15,
+    "nor_count": 18,
+    "starts": 32768,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 24576,
+    "roof_clock_kept": 6144,
+    "only_floor": 24576,
+    "only_roof": 6144,
+    "floor_frozen": 0,
+    "roof_frozen": 25728,
+    "floor_periods": {
+     "2": 8192,
+     "6": 24576
+    },
+    "roof_periods": {
+     "1": 25728,
+     "2": 128,
+     "4": 768,
+     "8": 6144
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 384,
+     "overwritten": 32384
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": false,
+    "k": 5,
+    "bits": 16,
+    "nor_count": 19,
+    "starts": 65536,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 49152,
+    "roof_clock_kept": 11776,
+    "only_floor": 49152,
+    "only_roof": 11776,
+    "floor_frozen": 0,
+    "roof_frozen": 52032,
+    "floor_periods": {
+     "2": 16384,
+     "6": 49152
+    },
+    "roof_periods": {
+     "1": 52032,
+     "2": 192,
+     "4": 1536,
+     "8": 11776
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 696,
+     "overwritten": 64840
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": false,
+    "k": 6,
+    "bits": 17,
+    "nor_count": 20,
+    "starts": 131072,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 98304,
+    "roof_clock_kept": 22528,
+    "only_floor": 98304,
+    "only_roof": 22528,
+    "floor_frozen": 0,
+    "roof_frozen": 105216,
+    "floor_periods": {
+     "2": 32768,
+     "6": 98304
+    },
+    "roof_periods": {
+     "1": 105216,
+     "2": 256,
+     "4": 3072,
+     "8": 22528
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 1248,
+     "overwritten": 129824
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": false,
+    "k": 7,
+    "bits": 18,
+    "nor_count": 21,
+    "starts": 262144,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 196608,
+    "roof_clock_kept": 42496,
+    "only_floor": 196608,
+    "only_roof": 42496,
+    "floor_frozen": 0,
+    "roof_frozen": 213888,
+    "floor_periods": {
+     "2": 65536,
+     "6": 196608
+    },
+    "roof_periods": {
+     "1": 213888,
+     "2": 384,
+     "4": 5376,
+     "8": 42496
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 2280,
+     "overwritten": 259864
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.3
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": false,
+    "k": 8,
+    "bits": 19,
+    "nor_count": 22,
+    "starts": 524288,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 393216,
+    "roof_clock_kept": 79872,
+    "only_floor": 393216,
+    "only_roof": 79872,
+    "floor_frozen": 0,
+    "roof_frozen": 434688,
+    "floor_periods": {
+     "2": 131072,
+     "6": 393216
+    },
+    "roof_periods": {
+     "1": 434688,
+     "2": 512,
+     "4": 9216,
+     "8": 79872
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 4128,
+     "overwritten": 520160
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.7
+   },
+   {
+    "kind": "nand",
+    "up": false,
+    "down": true,
+    "k": 0,
+    "bits": 11,
+    "nor_count": 14,
+    "starts": 2048,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6,
+    "roof_clock_kept": 1920,
+    "only_floor": 6,
+    "only_roof": 1920,
+    "floor_frozen": 8,
+    "roof_frozen": 16,
+    "floor_periods": {
+     "1": 8,
+     "2": 242,
+     "4": 128,
+     "6": 6,
+     "8": 1664
+    },
+    "roof_periods": {
+     "1": 16,
+     "2": 16,
+     "4": 96,
+     "8": 1920
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 38,
+     "overwritten": 1980,
+     "phase moved, pattern kept": 30
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "nand",
+    "up": false,
+    "down": true,
+    "k": 1,
+    "bits": 12,
+    "nor_count": 15,
+    "starts": 4096,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 12,
+    "roof_clock_kept": 3840,
+    "only_floor": 12,
+    "only_roof": 3840,
+    "floor_frozen": 16,
+    "roof_frozen": 32,
+    "floor_periods": {
+     "1": 16,
+     "2": 484,
+     "4": 256,
+     "6": 12,
+     "8": 3328
+    },
+    "roof_periods": {
+     "1": 32,
+     "2": 32,
+     "4": 192,
+     "8": 3840
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 72,
+     "overwritten": 3962,
+     "phase moved, pattern kept": 62
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "nand",
+    "up": false,
+    "down": true,
+    "k": 2,
+    "bits": 13,
+    "nor_count": 16,
+    "starts": 8192,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 26,
+    "roof_clock_kept": 7680,
+    "only_floor": 26,
+    "only_roof": 7680,
+    "floor_frozen": 32,
+    "roof_frozen": 64,
+    "floor_periods": {
+     "1": 32,
+     "2": 966,
+     "4": 512,
+     "6": 26,
+     "8": 6656
+    },
+    "roof_periods": {
+     "1": 64,
+     "2": 64,
+     "4": 384,
+     "8": 7680
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 138,
+     "overwritten": 7926,
+     "phase moved, pattern kept": 128
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "nand",
+    "up": false,
+    "down": true,
+    "k": 3,
+    "bits": 14,
+    "nor_count": 17,
+    "starts": 16384,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 52,
+    "roof_clock_kept": 15360,
+    "only_floor": 52,
+    "only_roof": 15360,
+    "floor_frozen": 64,
+    "roof_frozen": 128,
+    "floor_periods": {
+     "1": 64,
+     "2": 1932,
+     "4": 1024,
+     "6": 52,
+     "8": 13312
+    },
+    "roof_periods": {
+     "1": 128,
+     "2": 128,
+     "4": 768,
+     "8": 15360
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 267,
+     "overwritten": 15856,
+     "phase moved, pattern kept": 261
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "nand",
+    "up": false,
+    "down": true,
+    "k": 4,
+    "bits": 15,
+    "nor_count": 18,
+    "starts": 32768,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 104,
+    "roof_clock_kept": 30720,
+    "only_floor": 104,
+    "only_roof": 30720,
+    "floor_frozen": 128,
+    "roof_frozen": 256,
+    "floor_periods": {
+     "1": 128,
+     "2": 3864,
+     "4": 2048,
+     "6": 104,
+     "8": 26624
+    },
+    "roof_periods": {
+     "1": 256,
+     "2": 256,
+     "4": 1536,
+     "8": 30720
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 525,
+     "overwritten": 31716,
+     "phase moved, pattern kept": 527
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "nand",
+    "up": false,
+    "down": true,
+    "k": 5,
+    "bits": 16,
+    "nor_count": 19,
+    "starts": 65536,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 196,
+    "roof_clock_kept": 61440,
+    "only_floor": 196,
+    "only_roof": 61440,
+    "floor_frozen": 256,
+    "roof_frozen": 512,
+    "floor_periods": {
+     "1": 256,
+     "2": 7740,
+     "4": 4096,
+     "6": 196,
+     "8": 53248
+    },
+    "roof_periods": {
+     "1": 512,
+     "2": 512,
+     "4": 3072,
+     "8": 61440
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 1035,
+     "overwritten": 63444,
+     "phase moved, pattern kept": 1057
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "nand",
+    "up": false,
+    "down": true,
+    "k": 6,
+    "bits": 17,
+    "nor_count": 20,
+    "starts": 131072,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 392,
+    "roof_clock_kept": 122880,
+    "only_floor": 392,
+    "only_roof": 122880,
+    "floor_frozen": 512,
+    "roof_frozen": 1024,
+    "floor_periods": {
+     "1": 512,
+     "2": 15480,
+     "4": 8192,
+     "6": 392,
+     "8": 106496
+    },
+    "roof_periods": {
+     "1": 1024,
+     "2": 1024,
+     "4": 6144,
+     "8": 122880
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 2045,
+     "overwritten": 126896,
+     "phase moved, pattern kept": 2131
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "nand",
+    "up": false,
+    "down": true,
+    "k": 7,
+    "bits": 18,
+    "nor_count": 21,
+    "starts": 262144,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 784,
+    "roof_clock_kept": 245760,
+    "only_floor": 784,
+    "only_roof": 245760,
+    "floor_frozen": 1024,
+    "roof_frozen": 2048,
+    "floor_periods": {
+     "1": 1024,
+     "2": 30960,
+     "4": 16384,
+     "6": 784,
+     "8": 212992
+    },
+    "roof_periods": {
+     "1": 2048,
+     "2": 2048,
+     "4": 12288,
+     "8": 245760
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 4065,
+     "overwritten": 253800,
+     "phase moved, pattern kept": 4279
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.2
+   },
+   {
+    "kind": "nand",
+    "up": false,
+    "down": true,
+    "k": 8,
+    "bits": 19,
+    "nor_count": 22,
+    "starts": 524288,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 1608,
+    "roof_clock_kept": 491520,
+    "only_floor": 1608,
+    "only_roof": 491520,
+    "floor_frozen": 2048,
+    "roof_frozen": 4096,
+    "floor_periods": {
+     "1": 2048,
+     "2": 61880,
+     "4": 32768,
+     "6": 1608,
+     "8": 425984
+    },
+    "roof_periods": {
+     "1": 4096,
+     "2": 4096,
+     "4": 24576,
+     "8": 491520
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "untouched": 8085,
+     "overwritten": 507592,
+     "phase moved, pattern kept": 8611
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.5
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": true,
+    "k": 0,
+    "bits": 11,
+    "nor_count": 17,
+    "starts": 2048,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 1775,
+    "only_floor": 0,
+    "only_roof": 1775,
+    "floor_frozen": 27,
+    "roof_frozen": 27,
+    "floor_periods": {
+     "1": 27,
+     "2": 60,
+     "4": 186,
+     "8": 1775
+    },
+    "roof_periods": {
+     "1": 27,
+     "2": 60,
+     "4": 186,
+     "8": 1775
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 5
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": true,
+    "k": 1,
+    "bits": 13,
+    "nor_count": 19,
+    "starts": 8192,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 2232,
+    "roof_clock_kept": 5460,
+    "only_floor": 2232,
+    "only_roof": 5460,
+    "floor_frozen": 0,
+    "roof_frozen": 2349,
+    "floor_periods": {
+     "2": 5072,
+     "6": 2232,
+     "8": 888
+    },
+    "roof_periods": {
+     "1": 2349,
+     "2": 5,
+     "4": 378,
+     "8": 5460
+    },
+    "joint_cycles": 9,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 5
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": true,
+    "k": 2,
+    "bits": 15,
+    "nor_count": 21,
+    "starts": 32768,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 27248,
+    "only_floor": 0,
+    "only_roof": 27248,
+    "floor_frozen": 3252,
+    "roof_frozen": 3252,
+    "floor_periods": {
+     "1": 3252,
+     "2": 360,
+     "4": 1908,
+     "8": 27248
+    },
+    "roof_periods": {
+     "1": 3252,
+     "2": 360,
+     "4": 1908,
+     "8": 27248
+    },
+    "joint_cycles": 11,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 8
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": true,
+    "k": 3,
+    "bits": 17,
+    "nor_count": 23,
+    "starts": 131072,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 65620,
+    "roof_clock_kept": 19984,
+    "only_floor": 65620,
+    "only_roof": 19984,
+    "floor_frozen": 0,
+    "roof_frozen": 108268,
+    "floor_periods": {
+     "2": 65452,
+     "6": 65620
+    },
+    "roof_periods": {
+     "1": 108268,
+     "2": 20,
+     "4": 2800,
+     "8": 19984
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": true,
+    "k": 4,
+    "bits": 19,
+    "nor_count": 25,
+    "starts": 524288,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 372936,
+    "only_floor": 0,
+    "only_roof": 372936,
+    "floor_frozen": 126516,
+    "roof_frozen": 126516,
+    "floor_periods": {
+     "1": 126516,
+     "2": 2160,
+     "4": 22676,
+     "8": 372936
+    },
+    "roof_periods": {
+     "1": 126516,
+     "2": 2160,
+     "4": 22676,
+     "8": 372936
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 5
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": true,
+    "k": 5,
+    "bits": 21,
+    "nor_count": 27,
+    "starts": 2097152,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 999120,
+    "roof_clock_kept": 768880,
+    "only_floor": 999120,
+    "only_roof": 768880,
+    "floor_frozen": 0,
+    "roof_frozen": 1310272,
+    "floor_periods": {
+     "2": 1052832,
+     "6": 999120,
+     "8": 45200
+    },
+    "roof_periods": {
+     "1": 1310272,
+     "2": 80,
+     "4": 17920,
+     "8": 768880
+    },
+    "joint_cycles": 9,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 5
+    },
+    "secs": 0.4
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": true,
+    "k": 6,
+    "bits": 23,
+    "nor_count": 29,
+    "starts": 2048,
+    "restricted": "chain gates start at 0 (2048 starts of the rings and latches)",
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 1472,
+    "only_floor": 0,
+    "only_roof": 1472,
+    "floor_frozen": 384,
+    "roof_frozen": 384,
+    "floor_periods": {
+     "1": 384,
+     "2": 64,
+     "4": 128,
+     "8": 1472
+    },
+    "roof_periods": {
+     "1": 384,
+     "2": 64,
+     "4": 128,
+     "8": 1472
+    },
+    "joint_cycles": 6,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 3
+    },
+    "secs": 0.4
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": true,
+    "k": 7,
+    "bits": 25,
+    "nor_count": 31,
+    "starts": 2048,
+    "restricted": "chain gates start at 0 (2048 starts of the rings and latches)",
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 344,
+    "roof_clock_kept": 580,
+    "only_floor": 344,
+    "only_roof": 580,
+    "floor_frozen": 0,
+    "roof_frozen": 1397,
+    "floor_periods": {
+     "2": 1704,
+     "6": 344
+    },
+    "roof_periods": {
+     "1": 1397,
+     "2": 1,
+     "4": 70,
+     "8": 580
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "secs": 0.5
+   },
+   {
+    "kind": "nand",
+    "up": true,
+    "down": true,
+    "k": 8,
+    "bits": 27,
+    "nor_count": 33,
+    "starts": 2048,
+    "restricted": "chain gates start at 0 (2048 starts of the rings and latches)",
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 1536,
+    "only_floor": 0,
+    "only_roof": 1536,
+    "floor_frozen": 288,
+    "roof_frozen": 288,
+    "floor_periods": {
+     "1": 288,
+     "2": 64,
+     "4": 160,
+     "8": 1536
+    },
+    "roof_periods": {
+     "1": 288,
+     "2": 64,
+     "4": 160,
+     "8": 1536
+    },
+    "joint_cycles": 6,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 3
+    },
+    "secs": 0.5
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": false,
+    "k": 0,
+    "bits": 11,
+    "nor_count": 12,
+    "starts": 2048,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 1536,
+    "roof_clock_kept": 384,
+    "only_floor": 1536,
+    "only_roof": 384,
+    "floor_frozen": 0,
+    "roof_frozen": 1568,
+    "floor_periods": {
+     "2": 512,
+     "6": 1536
+    },
+    "roof_periods": {
+     "1": 1568,
+     "2": 32,
+     "4": 64,
+     "8": 384
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "overwritten": 2010,
+     "untouched": 38
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": false,
+    "k": 1,
+    "bits": 12,
+    "nor_count": 13,
+    "starts": 4096,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 3072,
+    "roof_clock_kept": 768,
+    "only_floor": 3072,
+    "only_roof": 768,
+    "floor_frozen": 0,
+    "roof_frozen": 3152,
+    "floor_periods": {
+     "2": 1024,
+     "6": 3072
+    },
+    "roof_periods": {
+     "1": 3152,
+     "2": 48,
+     "4": 128,
+     "8": 768
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "overwritten": 4028,
+     "untouched": 68
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": false,
+    "k": 2,
+    "bits": 13,
+    "nor_count": 14,
+    "starts": 8192,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6144,
+    "roof_clock_kept": 1536,
+    "only_floor": 6144,
+    "only_roof": 1536,
+    "floor_frozen": 0,
+    "roof_frozen": 6336,
+    "floor_periods": {
+     "2": 2048,
+     "6": 6144
+    },
+    "roof_periods": {
+     "1": 6336,
+     "2": 64,
+     "4": 256,
+     "8": 1536
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "overwritten": 8072,
+     "untouched": 120
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": false,
+    "k": 3,
+    "bits": 14,
+    "nor_count": 15,
+    "starts": 16384,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 12288,
+    "roof_clock_kept": 3072,
+    "only_floor": 12288,
+    "only_roof": 3072,
+    "floor_frozen": 0,
+    "roof_frozen": 12768,
+    "floor_periods": {
+     "2": 4096,
+     "6": 12288
+    },
+    "roof_periods": {
+     "1": 12768,
+     "2": 96,
+     "4": 448,
+     "8": 3072
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "overwritten": 16168,
+     "untouched": 216
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": false,
+    "k": 4,
+    "bits": 15,
+    "nor_count": 16,
+    "starts": 32768,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 24576,
+    "roof_clock_kept": 6144,
+    "only_floor": 24576,
+    "only_roof": 6144,
+    "floor_frozen": 0,
+    "roof_frozen": 25728,
+    "floor_periods": {
+     "2": 8192,
+     "6": 24576
+    },
+    "roof_periods": {
+     "1": 25728,
+     "2": 128,
+     "4": 768,
+     "8": 6144
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "overwritten": 32384,
+     "untouched": 384
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": false,
+    "k": 5,
+    "bits": 16,
+    "nor_count": 17,
+    "starts": 65536,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 49152,
+    "roof_clock_kept": 11776,
+    "only_floor": 49152,
+    "only_roof": 11776,
+    "floor_frozen": 0,
+    "roof_frozen": 52032,
+    "floor_periods": {
+     "2": 16384,
+     "6": 49152
+    },
+    "roof_periods": {
+     "1": 52032,
+     "2": 192,
+     "4": 1536,
+     "8": 11776
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "overwritten": 64840,
+     "untouched": 696
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": false,
+    "k": 6,
+    "bits": 17,
+    "nor_count": 18,
+    "starts": 131072,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 98304,
+    "roof_clock_kept": 22528,
+    "only_floor": 98304,
+    "only_roof": 22528,
+    "floor_frozen": 0,
+    "roof_frozen": 105216,
+    "floor_periods": {
+     "2": 32768,
+     "6": 98304
+    },
+    "roof_periods": {
+     "1": 105216,
+     "2": 256,
+     "4": 3072,
+     "8": 22528
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "overwritten": 129824,
+     "untouched": 1248
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.2
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": false,
+    "k": 7,
+    "bits": 18,
+    "nor_count": 19,
+    "starts": 262144,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 196608,
+    "roof_clock_kept": 42496,
+    "only_floor": 196608,
+    "only_roof": 42496,
+    "floor_frozen": 0,
+    "roof_frozen": 213888,
+    "floor_periods": {
+     "2": 65536,
+     "6": 196608
+    },
+    "roof_periods": {
+     "1": 213888,
+     "2": 384,
+     "4": 5376,
+     "8": 42496
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "overwritten": 259864,
+     "untouched": 2280
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.3
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": false,
+    "k": 8,
+    "bits": 19,
+    "nor_count": 20,
+    "starts": 524288,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 393216,
+    "roof_clock_kept": 79872,
+    "only_floor": 393216,
+    "only_roof": 79872,
+    "floor_frozen": 0,
+    "roof_frozen": 434688,
+    "floor_periods": {
+     "2": 131072,
+     "6": 393216
+    },
+    "roof_periods": {
+     "1": 434688,
+     "2": 512,
+     "4": 9216,
+     "8": 79872
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "overwritten": 520160,
+     "untouched": 4128
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.8
+   },
+   {
+    "kind": "or",
+    "up": false,
+    "down": true,
+    "k": 0,
+    "bits": 11,
+    "nor_count": 12,
+    "starts": 2048,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6,
+    "roof_clock_kept": 1920,
+    "only_floor": 6,
+    "only_roof": 1920,
+    "floor_frozen": 8,
+    "roof_frozen": 16,
+    "floor_periods": {
+     "1": 8,
+     "2": 242,
+     "4": 128,
+     "6": 6,
+     "8": 1664
+    },
+    "roof_periods": {
+     "1": 16,
+     "2": 16,
+     "4": 96,
+     "8": 1920
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "phase moved, pattern kept": 30,
+     "overwritten": 1980,
+     "untouched": 38
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "or",
+    "up": false,
+    "down": true,
+    "k": 1,
+    "bits": 12,
+    "nor_count": 13,
+    "starts": 4096,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 12,
+    "roof_clock_kept": 3840,
+    "only_floor": 12,
+    "only_roof": 3840,
+    "floor_frozen": 16,
+    "roof_frozen": 32,
+    "floor_periods": {
+     "1": 16,
+     "2": 484,
+     "4": 256,
+     "6": 12,
+     "8": 3328
+    },
+    "roof_periods": {
+     "1": 32,
+     "2": 32,
+     "4": 192,
+     "8": 3840
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "phase moved, pattern kept": 62,
+     "overwritten": 3962,
+     "untouched": 72
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "or",
+    "up": false,
+    "down": true,
+    "k": 2,
+    "bits": 13,
+    "nor_count": 14,
+    "starts": 8192,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 26,
+    "roof_clock_kept": 7680,
+    "only_floor": 26,
+    "only_roof": 7680,
+    "floor_frozen": 32,
+    "roof_frozen": 64,
+    "floor_periods": {
+     "1": 32,
+     "2": 966,
+     "4": 512,
+     "6": 26,
+     "8": 6656
+    },
+    "roof_periods": {
+     "1": 64,
+     "2": 64,
+     "4": 384,
+     "8": 7680
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "phase moved, pattern kept": 128,
+     "overwritten": 7926,
+     "untouched": 138
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "or",
+    "up": false,
+    "down": true,
+    "k": 3,
+    "bits": 14,
+    "nor_count": 15,
+    "starts": 16384,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 52,
+    "roof_clock_kept": 15360,
+    "only_floor": 52,
+    "only_roof": 15360,
+    "floor_frozen": 64,
+    "roof_frozen": 128,
+    "floor_periods": {
+     "1": 64,
+     "2": 1932,
+     "4": 1024,
+     "6": 52,
+     "8": 13312
+    },
+    "roof_periods": {
+     "1": 128,
+     "2": 128,
+     "4": 768,
+     "8": 15360
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "phase moved, pattern kept": 261,
+     "overwritten": 15856,
+     "untouched": 267
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "or",
+    "up": false,
+    "down": true,
+    "k": 4,
+    "bits": 15,
+    "nor_count": 16,
+    "starts": 32768,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 104,
+    "roof_clock_kept": 30720,
+    "only_floor": 104,
+    "only_roof": 30720,
+    "floor_frozen": 128,
+    "roof_frozen": 256,
+    "floor_periods": {
+     "1": 128,
+     "2": 3864,
+     "4": 2048,
+     "6": 104,
+     "8": 26624
+    },
+    "roof_periods": {
+     "1": 256,
+     "2": 256,
+     "4": 1536,
+     "8": 30720
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "phase moved, pattern kept": 527,
+     "overwritten": 31716,
+     "untouched": 525
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "or",
+    "up": false,
+    "down": true,
+    "k": 5,
+    "bits": 16,
+    "nor_count": 17,
+    "starts": 65536,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 196,
+    "roof_clock_kept": 61440,
+    "only_floor": 196,
+    "only_roof": 61440,
+    "floor_frozen": 256,
+    "roof_frozen": 512,
+    "floor_periods": {
+     "1": 256,
+     "2": 7740,
+     "4": 4096,
+     "6": 196,
+     "8": 53248
+    },
+    "roof_periods": {
+     "1": 512,
+     "2": 512,
+     "4": 3072,
+     "8": 61440
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "phase moved, pattern kept": 1057,
+     "overwritten": 63444,
+     "untouched": 1035
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "or",
+    "up": false,
+    "down": true,
+    "k": 6,
+    "bits": 17,
+    "nor_count": 18,
+    "starts": 131072,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 392,
+    "roof_clock_kept": 122880,
+    "only_floor": 392,
+    "only_roof": 122880,
+    "floor_frozen": 512,
+    "roof_frozen": 1024,
+    "floor_periods": {
+     "1": 512,
+     "2": 15480,
+     "4": 8192,
+     "6": 392,
+     "8": 106496
+    },
+    "roof_periods": {
+     "1": 1024,
+     "2": 1024,
+     "4": 6144,
+     "8": 122880
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "phase moved, pattern kept": 2131,
+     "overwritten": 126896,
+     "untouched": 2045
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "or",
+    "up": false,
+    "down": true,
+    "k": 7,
+    "bits": 18,
+    "nor_count": 19,
+    "starts": 262144,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 784,
+    "roof_clock_kept": 245760,
+    "only_floor": 784,
+    "only_roof": 245760,
+    "floor_frozen": 1024,
+    "roof_frozen": 2048,
+    "floor_periods": {
+     "1": 1024,
+     "2": 30960,
+     "4": 16384,
+     "6": 784,
+     "8": 212992
+    },
+    "roof_periods": {
+     "1": 2048,
+     "2": 2048,
+     "4": 12288,
+     "8": 245760
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "phase moved, pattern kept": 4279,
+     "overwritten": 253800,
+     "untouched": 4065
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.2
+   },
+   {
+    "kind": "or",
+    "up": false,
+    "down": true,
+    "k": 8,
+    "bits": 19,
+    "nor_count": 20,
+    "starts": 524288,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 1608,
+    "roof_clock_kept": 491520,
+    "only_floor": 1608,
+    "only_roof": 491520,
+    "floor_frozen": 2048,
+    "roof_frozen": 4096,
+    "floor_periods": {
+     "1": 2048,
+     "2": 61880,
+     "4": 32768,
+     "6": 1608,
+     "8": 425984
+    },
+    "roof_periods": {
+     "1": 4096,
+     "2": 4096,
+     "4": 24576,
+     "8": 491520
+    },
+    "joint_cycles": 37,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30
+    },
+    "target_fate": {
+     "phase moved, pattern kept": 8611,
+     "overwritten": 507592,
+     "untouched": 8085
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 263
+    },
+    "secs": 0.4
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": true,
+    "k": 0,
+    "bits": 11,
+    "nor_count": 13,
+    "starts": 2048,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 924,
+    "roof_clock_kept": 432,
+    "only_floor": 924,
+    "only_roof": 432,
+    "floor_frozen": 0,
+    "roof_frozen": 1584,
+    "floor_periods": {
+     "2": 1124,
+     "6": 924
+    },
+    "roof_periods": {
+     "1": 1584,
+     "2": 2,
+     "4": 30,
+     "8": 432
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": true,
+    "k": 1,
+    "bits": 13,
+    "nor_count": 15,
+    "starts": 8192,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 7146,
+    "only_floor": 0,
+    "only_roof": 7146,
+    "floor_frozen": 376,
+    "roof_frozen": 376,
+    "floor_periods": {
+     "1": 376,
+     "2": 144,
+     "4": 662,
+     "8": 7010
+    },
+    "roof_periods": {
+     "1": 376,
+     "2": 144,
+     "4": 526,
+     "8": 7146
+    },
+    "joint_cycles": 19,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 1,
+     "4": 2,
+     "8": 15
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": true,
+    "k": 2,
+    "bits": 15,
+    "nor_count": 17,
+    "starts": 32768,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 19626,
+    "roof_clock_kept": 11054,
+    "only_floor": 19626,
+    "only_roof": 11054,
+    "floor_frozen": 0,
+    "roof_frozen": 21569,
+    "floor_periods": {
+     "2": 13142,
+     "6": 19626
+    },
+    "roof_periods": {
+     "1": 21569,
+     "2": 8,
+     "4": 137,
+     "8": 11054
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": true,
+    "k": 3,
+    "bits": 17,
+    "nor_count": 19,
+    "starts": 131072,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 97560,
+    "only_floor": 0,
+    "only_roof": 97560,
+    "floor_frozen": 19850,
+    "roof_frozen": 19850,
+    "floor_periods": {
+     "1": 19850,
+     "2": 864,
+     "4": 13846,
+     "8": 96512
+    },
+    "roof_periods": {
+     "1": 19850,
+     "2": 864,
+     "4": 12798,
+     "8": 97560
+    },
+    "joint_cycles": 11,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 1,
+     "4": 2,
+     "8": 7
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": true,
+    "k": 4,
+    "bits": 19,
+    "nor_count": 21,
+    "starts": 524288,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 240888,
+    "roof_clock_kept": 63770,
+    "only_floor": 240888,
+    "only_roof": 63770,
+    "floor_frozen": 0,
+    "roof_frozen": 458582,
+    "floor_periods": {
+     "2": 283400,
+     "6": 240888
+    },
+    "roof_periods": {
+     "1": 458582,
+     "2": 32,
+     "4": 1904,
+     "8": 63770
+    },
+    "joint_cycles": 7,
+    "cycles_by_length": {
+     "2": 2,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": true,
+    "k": 5,
+    "bits": 21,
+    "nor_count": 23,
+    "starts": 2097152,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 1467848,
+    "only_floor": 0,
+    "only_roof": 1467848,
+    "floor_frozen": 529024,
+    "roof_frozen": 529024,
+    "floor_periods": {
+     "1": 529024,
+     "2": 5184,
+     "4": 104842,
+     "8": 1458102
+    },
+    "roof_periods": {
+     "1": 529024,
+     "2": 5184,
+     "4": 95096,
+     "8": 1467848
+    },
+    "joint_cycles": 19,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 1,
+     "4": 2,
+     "8": 15
+    },
+    "secs": 0.4
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": true,
+    "k": 6,
+    "bits": 23,
+    "nor_count": 25,
+    "starts": 2048,
+    "restricted": "chain gates start at 0 (2048 starts of the rings and latches)",
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 968,
+    "roof_clock_kept": 128,
+    "only_floor": 968,
+    "only_roof": 128,
+    "floor_frozen": 0,
+    "roof_frozen": 1920,
+    "floor_periods": {
+     "2": 1080,
+     "6": 968
+    },
+    "roof_periods": {
+     "1": 1920,
+     "8": 128
+    },
+    "joint_cycles": 3,
+    "cycles_by_length": {
+     "2": 1,
+     "6": 1,
+     "8": 1
+    },
+    "secs": 0.4
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": true,
+    "k": 7,
+    "bits": 25,
+    "nor_count": 27,
+    "starts": 2048,
+    "restricted": "chain gates start at 0 (2048 starts of the rings and latches)",
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 704,
+    "only_floor": 0,
+    "only_roof": 704,
+    "floor_frozen": 1408,
+    "roof_frozen": 1344,
+    "floor_periods": {
+     "1": 1408,
+     "8": 640
+    },
+    "roof_periods": {
+     "1": 1344,
+     "8": 704
+    },
+    "joint_cycles": 4,
+    "cycles_by_length": {
+     "1": 1,
+     "8": 3
+    },
+    "secs": 0.5
+   },
+   {
+    "kind": "or",
+    "up": true,
+    "down": true,
+    "k": 8,
+    "bits": 27,
+    "nor_count": 29,
+    "starts": 2048,
+    "restricted": "chain gates start at 0 (2048 starts of the rings and latches)",
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 736,
+    "roof_clock_kept": 0,
+    "only_floor": 736,
+    "only_roof": 0,
+    "floor_frozen": 0,
+    "roof_frozen": 2048,
+    "floor_periods": {
+     "2": 1312,
+     "6": 736
+    },
+    "roof_periods": {
+     "1": 2048
+    },
+    "joint_cycles": 2,
+    "cycles_by_length": {
+     "2": 1,
+     "6": 1
+    },
+    "secs": 0.5
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": false,
+    "k": 0,
+    "bits": 11,
+    "nor_count": 14,
+    "starts": 2048,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 1536,
+    "roof_clock_kept": 0,
+    "only_floor": 1536,
+    "only_roof": 0,
+    "floor_frozen": 0,
+    "roof_frozen": 0,
+    "floor_periods": {
+     "2": 512,
+     "6": 1536
+    },
+    "roof_periods": {
+     "16": 512,
+     "48": 1536
+    },
+    "joint_cycles": 64,
+    "cycles_by_length": {
+     "16": 32,
+     "48": 32
+    },
+    "target_fate": {
+     "overwritten": 2048
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": false,
+    "k": 1,
+    "bits": 12,
+    "nor_count": 15,
+    "starts": 4096,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 3072,
+    "roof_clock_kept": 0,
+    "only_floor": 3072,
+    "only_roof": 0,
+    "floor_frozen": 0,
+    "roof_frozen": 0,
+    "floor_periods": {
+     "2": 1024,
+     "6": 3072
+    },
+    "roof_periods": {
+     "16": 1024,
+     "48": 3072
+    },
+    "joint_cycles": 64,
+    "cycles_by_length": {
+     "16": 32,
+     "48": 32
+    },
+    "target_fate": {
+     "overwritten": 4096
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": false,
+    "k": 2,
+    "bits": 13,
+    "nor_count": 16,
+    "starts": 8192,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6144,
+    "roof_clock_kept": 0,
+    "only_floor": 6144,
+    "only_roof": 0,
+    "floor_frozen": 0,
+    "roof_frozen": 0,
+    "floor_periods": {
+     "2": 2048,
+     "6": 6144
+    },
+    "roof_periods": {
+     "16": 2048,
+     "48": 6144
+    },
+    "joint_cycles": 64,
+    "cycles_by_length": {
+     "16": 32,
+     "48": 32
+    },
+    "target_fate": {
+     "overwritten": 8192
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": false,
+    "k": 3,
+    "bits": 14,
+    "nor_count": 17,
+    "starts": 16384,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 12288,
+    "roof_clock_kept": 0,
+    "only_floor": 12288,
+    "only_roof": 0,
+    "floor_frozen": 0,
+    "roof_frozen": 0,
+    "floor_periods": {
+     "2": 4096,
+     "6": 12288
+    },
+    "roof_periods": {
+     "16": 4096,
+     "48": 12288
+    },
+    "joint_cycles": 64,
+    "cycles_by_length": {
+     "16": 32,
+     "48": 32
+    },
+    "target_fate": {
+     "overwritten": 16384
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": false,
+    "k": 4,
+    "bits": 15,
+    "nor_count": 18,
+    "starts": 32768,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 24576,
+    "roof_clock_kept": 0,
+    "only_floor": 24576,
+    "only_roof": 0,
+    "floor_frozen": 0,
+    "roof_frozen": 0,
+    "floor_periods": {
+     "2": 8192,
+     "6": 24576
+    },
+    "roof_periods": {
+     "16": 8192,
+     "48": 24576
+    },
+    "joint_cycles": 64,
+    "cycles_by_length": {
+     "16": 32,
+     "48": 32
+    },
+    "target_fate": {
+     "overwritten": 32768
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": false,
+    "k": 5,
+    "bits": 16,
+    "nor_count": 19,
+    "starts": 65536,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 49152,
+    "roof_clock_kept": 0,
+    "only_floor": 49152,
+    "only_roof": 0,
+    "floor_frozen": 0,
+    "roof_frozen": 0,
+    "floor_periods": {
+     "2": 16384,
+     "6": 49152
+    },
+    "roof_periods": {
+     "16": 16384,
+     "48": 49152
+    },
+    "joint_cycles": 64,
+    "cycles_by_length": {
+     "16": 32,
+     "48": 32
+    },
+    "target_fate": {
+     "overwritten": 65536
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": false,
+    "k": 6,
+    "bits": 17,
+    "nor_count": 20,
+    "starts": 131072,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 98304,
+    "roof_clock_kept": 0,
+    "only_floor": 98304,
+    "only_roof": 0,
+    "floor_frozen": 0,
+    "roof_frozen": 0,
+    "floor_periods": {
+     "2": 32768,
+     "6": 98304
+    },
+    "roof_periods": {
+     "16": 32768,
+     "48": 98304
+    },
+    "joint_cycles": 64,
+    "cycles_by_length": {
+     "16": 32,
+     "48": 32
+    },
+    "target_fate": {
+     "overwritten": 131072
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 0.2
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": false,
+    "k": 7,
+    "bits": 18,
+    "nor_count": 21,
+    "starts": 262144,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 196608,
+    "roof_clock_kept": 0,
+    "only_floor": 196608,
+    "only_roof": 0,
+    "floor_frozen": 0,
+    "roof_frozen": 0,
+    "floor_periods": {
+     "2": 65536,
+     "6": 196608
+    },
+    "roof_periods": {
+     "16": 65536,
+     "48": 196608
+    },
+    "joint_cycles": 64,
+    "cycles_by_length": {
+     "16": 32,
+     "48": 32
+    },
+    "target_fate": {
+     "overwritten": 262144
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 0.4
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": false,
+    "k": 8,
+    "bits": 19,
+    "nor_count": 22,
+    "starts": 524288,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 393216,
+    "roof_clock_kept": 0,
+    "only_floor": 393216,
+    "only_roof": 0,
+    "floor_frozen": 0,
+    "roof_frozen": 0,
+    "floor_periods": {
+     "2": 131072,
+     "6": 393216
+    },
+    "roof_periods": {
+     "16": 131072,
+     "48": 393216
+    },
+    "joint_cycles": 64,
+    "cycles_by_length": {
+     "16": 32,
+     "48": 32
+    },
+    "target_fate": {
+     "overwritten": 524288
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 0.8
+   },
+   {
+    "kind": "xor",
+    "up": false,
+    "down": true,
+    "k": 0,
+    "bits": 11,
+    "nor_count": 14,
+    "starts": 2048,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6,
+    "roof_clock_kept": 1920,
+    "only_floor": 6,
+    "only_roof": 1920,
+    "floor_frozen": 2,
+    "roof_frozen": 16,
+    "floor_periods": {
+     "1": 2,
+     "2": 2,
+     "3": 6,
+     "4": 12,
+     "6": 6,
+     "8": 240,
+     "12": 36,
+     "16": 256,
+     "24": 720,
+     "48": 768
+    },
+    "roof_periods": {
+     "1": 16,
+     "2": 16,
+     "4": 96,
+     "8": 1920
+    },
+    "joint_cycles": 104,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 1,
+     "3": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30,
+     "12": 3,
+     "16": 16,
+     "24": 30,
+     "48": 16
+    },
+    "target_fate": {
+     "overwritten": 2040,
+     "untouched": 8
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "xor",
+    "up": false,
+    "down": true,
+    "k": 1,
+    "bits": 12,
+    "nor_count": 15,
+    "starts": 4096,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 12,
+    "roof_clock_kept": 3840,
+    "only_floor": 12,
+    "only_roof": 3840,
+    "floor_frozen": 4,
+    "roof_frozen": 32,
+    "floor_periods": {
+     "1": 4,
+     "2": 4,
+     "3": 12,
+     "4": 24,
+     "6": 12,
+     "8": 480,
+     "12": 72,
+     "16": 512,
+     "24": 1440,
+     "48": 1536
+    },
+    "roof_periods": {
+     "1": 32,
+     "2": 32,
+     "4": 192,
+     "8": 3840
+    },
+    "joint_cycles": 104,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 1,
+     "3": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30,
+     "12": 3,
+     "16": 16,
+     "24": 30,
+     "48": 16
+    },
+    "target_fate": {
+     "overwritten": 4084,
+     "untouched": 8,
+     "phase moved, pattern kept": 4
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "xor",
+    "up": false,
+    "down": true,
+    "k": 2,
+    "bits": 13,
+    "nor_count": 16,
+    "starts": 8192,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 24,
+    "roof_clock_kept": 7680,
+    "only_floor": 24,
+    "only_roof": 7680,
+    "floor_frozen": 8,
+    "roof_frozen": 64,
+    "floor_periods": {
+     "1": 8,
+     "2": 8,
+     "3": 24,
+     "4": 48,
+     "6": 24,
+     "8": 960,
+     "12": 144,
+     "16": 1024,
+     "24": 2880,
+     "48": 3072
+    },
+    "roof_periods": {
+     "1": 64,
+     "2": 64,
+     "4": 384,
+     "8": 7680
+    },
+    "joint_cycles": 104,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 1,
+     "3": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30,
+     "12": 3,
+     "16": 16,
+     "24": 30,
+     "48": 16
+    },
+    "target_fate": {
+     "overwritten": 8172,
+     "phase moved, pattern kept": 12,
+     "untouched": 8
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "xor",
+    "up": false,
+    "down": true,
+    "k": 3,
+    "bits": 14,
+    "nor_count": 17,
+    "starts": 16384,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 48,
+    "roof_clock_kept": 15360,
+    "only_floor": 48,
+    "only_roof": 15360,
+    "floor_frozen": 16,
+    "roof_frozen": 128,
+    "floor_periods": {
+     "1": 16,
+     "2": 16,
+     "3": 48,
+     "4": 96,
+     "6": 48,
+     "8": 1920,
+     "12": 288,
+     "16": 2048,
+     "24": 5760,
+     "48": 6144
+    },
+    "roof_periods": {
+     "1": 128,
+     "2": 128,
+     "4": 768,
+     "8": 15360
+    },
+    "joint_cycles": 104,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 1,
+     "3": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30,
+     "12": 3,
+     "16": 16,
+     "24": 30,
+     "48": 16
+    },
+    "target_fate": {
+     "overwritten": 16344,
+     "phase moved, pattern kept": 32,
+     "untouched": 8
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "xor",
+    "up": false,
+    "down": true,
+    "k": 4,
+    "bits": 15,
+    "nor_count": 18,
+    "starts": 32768,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 96,
+    "roof_clock_kept": 30720,
+    "only_floor": 96,
+    "only_roof": 30720,
+    "floor_frozen": 32,
+    "roof_frozen": 256,
+    "floor_periods": {
+     "1": 32,
+     "2": 32,
+     "3": 96,
+     "4": 192,
+     "6": 96,
+     "8": 3840,
+     "12": 576,
+     "16": 4096,
+     "24": 11520,
+     "48": 12288
+    },
+    "roof_periods": {
+     "1": 256,
+     "2": 256,
+     "4": 1536,
+     "8": 30720
+    },
+    "joint_cycles": 104,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 1,
+     "3": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30,
+     "12": 3,
+     "16": 16,
+     "24": 30,
+     "48": 16
+    },
+    "target_fate": {
+     "overwritten": 32688,
+     "phase moved, pattern kept": 64,
+     "untouched": 16
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "xor",
+    "up": false,
+    "down": true,
+    "k": 5,
+    "bits": 16,
+    "nor_count": 19,
+    "starts": 65536,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 192,
+    "roof_clock_kept": 61440,
+    "only_floor": 192,
+    "only_roof": 61440,
+    "floor_frozen": 64,
+    "roof_frozen": 512,
+    "floor_periods": {
+     "1": 64,
+     "2": 64,
+     "3": 192,
+     "4": 384,
+     "6": 192,
+     "8": 7680,
+     "12": 1152,
+     "16": 8192,
+     "24": 23040,
+     "48": 24576
+    },
+    "roof_periods": {
+     "1": 512,
+     "2": 512,
+     "4": 3072,
+     "8": 61440
+    },
+    "joint_cycles": 104,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 1,
+     "3": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30,
+     "12": 3,
+     "16": 16,
+     "24": 30,
+     "48": 16
+    },
+    "target_fate": {
+     "overwritten": 65376,
+     "phase moved, pattern kept": 128,
+     "untouched": 32
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "xor",
+    "up": false,
+    "down": true,
+    "k": 6,
+    "bits": 17,
+    "nor_count": 20,
+    "starts": 131072,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 384,
+    "roof_clock_kept": 122880,
+    "only_floor": 384,
+    "only_roof": 122880,
+    "floor_frozen": 128,
+    "roof_frozen": 1024,
+    "floor_periods": {
+     "1": 128,
+     "2": 128,
+     "3": 384,
+     "4": 768,
+     "6": 384,
+     "8": 15360,
+     "12": 2304,
+     "16": 16384,
+     "24": 46080,
+     "48": 49152
+    },
+    "roof_periods": {
+     "1": 1024,
+     "2": 1024,
+     "4": 6144,
+     "8": 122880
+    },
+    "joint_cycles": 104,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 1,
+     "3": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30,
+     "12": 3,
+     "16": 16,
+     "24": 30,
+     "48": 16
+    },
+    "target_fate": {
+     "overwritten": 130752,
+     "phase moved, pattern kept": 256,
+     "untouched": 64
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "xor",
+    "up": false,
+    "down": true,
+    "k": 7,
+    "bits": 18,
+    "nor_count": 21,
+    "starts": 262144,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 768,
+    "roof_clock_kept": 245760,
+    "only_floor": 768,
+    "only_roof": 245760,
+    "floor_frozen": 256,
+    "roof_frozen": 2048,
+    "floor_periods": {
+     "1": 256,
+     "2": 256,
+     "3": 768,
+     "4": 1536,
+     "6": 768,
+     "8": 30720,
+     "12": 4608,
+     "16": 32768,
+     "24": 92160,
+     "48": 98304
+    },
+    "roof_periods": {
+     "1": 2048,
+     "2": 2048,
+     "4": 12288,
+     "8": 245760
+    },
+    "joint_cycles": 104,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 1,
+     "3": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30,
+     "12": 3,
+     "16": 16,
+     "24": 30,
+     "48": 16
+    },
+    "target_fate": {
+     "overwritten": 261504,
+     "phase moved, pattern kept": 512,
+     "untouched": 128
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 0.3
+   },
+   {
+    "kind": "xor",
+    "up": false,
+    "down": true,
+    "k": 8,
+    "bits": 19,
+    "nor_count": 22,
+    "starts": 524288,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 1536,
+    "roof_clock_kept": 491520,
+    "only_floor": 1536,
+    "only_roof": 491520,
+    "floor_frozen": 512,
+    "roof_frozen": 4096,
+    "floor_periods": {
+     "1": 512,
+     "2": 512,
+     "3": 1536,
+     "4": 3072,
+     "6": 1536,
+     "8": 61440,
+     "12": 9216,
+     "16": 65536,
+     "24": 184320,
+     "48": 196608
+    },
+    "roof_periods": {
+     "1": 4096,
+     "2": 4096,
+     "4": 24576,
+     "8": 491520
+    },
+    "joint_cycles": 104,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 1,
+     "3": 2,
+     "4": 3,
+     "6": 1,
+     "8": 30,
+     "12": 3,
+     "16": 16,
+     "24": 30,
+     "48": 16
+    },
+    "target_fate": {
+     "overwritten": 523008,
+     "phase moved, pattern kept": 1024,
+     "untouched": 256
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 0.5
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": true,
+    "k": 0,
+    "bits": 11,
+    "nor_count": 17,
+    "starts": 2048,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 0,
+    "only_floor": 0,
+    "only_roof": 0,
+    "floor_frozen": 8,
+    "roof_frozen": 8,
+    "floor_periods": {
+     "1": 8,
+     "7": 56,
+     "31": 248,
+     "217": 1736
+    },
+    "roof_periods": {
+     "1": 8,
+     "7": 56,
+     "31": 248,
+     "217": 1736
+    },
+    "joint_cycles": 4,
+    "cycles_by_length": {
+     "1": 1,
+     "7": 1,
+     "31": 1,
+     "217": 1
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": true,
+    "k": 1,
+    "bits": 13,
+    "nor_count": 19,
+    "starts": 8192,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 0,
+    "only_floor": 0,
+    "only_roof": 0,
+    "floor_frozen": 1,
+    "roof_frozen": 1,
+    "floor_periods": {
+     "1": 1,
+     "8191": 8191
+    },
+    "roof_periods": {
+     "1": 1,
+     "8191": 8191
+    },
+    "joint_cycles": 2,
+    "cycles_by_length": {
+     "1": 1,
+     "8191": 1
+    },
+    "secs": 1.1
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": true,
+    "k": 2,
+    "bits": 15,
+    "nor_count": 21,
+    "starts": 32768,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 0,
+    "only_floor": 0,
+    "only_roof": 0,
+    "floor_frozen": 1,
+    "roof_frozen": 1,
+    "floor_periods": {
+     "1": 1,
+     "32767": 32767
+    },
+    "roof_periods": {
+     "1": 1,
+     "32767": 32767
+    },
+    "joint_cycles": 2,
+    "cycles_by_length": {
+     "1": 1,
+     "32767": 1
+    },
+    "secs": 16.2
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": true,
+    "k": 3,
+    "not_run": "a bijection with long cycles; k > 2 not run"
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": true,
+    "k": 4,
+    "not_run": "a bijection with long cycles; k > 2 not run"
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": true,
+    "k": 5,
+    "not_run": "a bijection with long cycles; k > 2 not run"
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": true,
+    "k": 6,
+    "not_run": "a bijection with long cycles; k > 2 not run"
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": true,
+    "k": 7,
+    "not_run": "a bijection with long cycles; k > 2 not run"
+   },
+   {
+    "kind": "xor",
+    "up": true,
+    "down": true,
+    "k": 8,
+    "not_run": "a bijection with long cycles; k > 2 not run"
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": false,
+    "k": 0,
+    "bits": 13,
+    "nor_count": 16,
+    "starts": 8192,
+    "restricted": null,
+    "day": 5696,
+    "day_share": 0.6953,
+    "floor_clock_kept": 6144,
+    "roof_clock_kept": 7424,
+    "only_floor": 448,
+    "only_roof": 1728,
+    "floor_frozen": 0,
+    "roof_frozen": 240,
+    "floor_periods": {
+     "2": 2048,
+     "6": 6144
+    },
+    "roof_periods": {
+     "1": 240,
+     "2": 96,
+     "4": 432,
+     "8": 7424
+    },
+    "joint_cycles": 146,
+    "cycles_by_length": {
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 3640,
+     "overwritten": 4552
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": false,
+    "k": 1,
+    "bits": 14,
+    "nor_count": 17,
+    "starts": 16384,
+    "restricted": null,
+    "day": 11280,
+    "day_share": 0.6885,
+    "floor_clock_kept": 12288,
+    "roof_clock_kept": 14832,
+    "only_floor": 1008,
+    "only_roof": 3552,
+    "floor_frozen": 0,
+    "roof_frozen": 528,
+    "floor_periods": {
+     "2": 4096,
+     "6": 12288
+    },
+    "roof_periods": {
+     "1": 528,
+     "2": 192,
+     "4": 832,
+     "8": 14832
+    },
+    "joint_cycles": 146,
+    "cycles_by_length": {
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 7304,
+     "overwritten": 9080
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": false,
+    "k": 2,
+    "bits": 15,
+    "nor_count": 18,
+    "starts": 32768,
+    "restricted": null,
+    "day": 22336,
+    "day_share": 0.6816,
+    "floor_clock_kept": 24576,
+    "roof_clock_kept": 29632,
+    "only_floor": 2240,
+    "only_roof": 7296,
+    "floor_frozen": 0,
+    "roof_frozen": 1120,
+    "floor_periods": {
+     "2": 8192,
+     "6": 24576
+    },
+    "roof_periods": {
+     "1": 1120,
+     "2": 384,
+     "4": 1632,
+     "8": 29632
+    },
+    "joint_cycles": 146,
+    "cycles_by_length": {
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 14618,
+     "overwritten": 18150
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": false,
+    "k": 3,
+    "bits": 16,
+    "nor_count": 19,
+    "starts": 65536,
+    "restricted": null,
+    "day": 44464,
+    "day_share": 0.6785,
+    "floor_clock_kept": 49152,
+    "roof_clock_kept": 59136,
+    "only_floor": 4688,
+    "only_roof": 14672,
+    "floor_frozen": 0,
+    "roof_frozen": 2368,
+    "floor_periods": {
+     "2": 16384,
+     "6": 49152
+    },
+    "roof_periods": {
+     "1": 2368,
+     "2": 768,
+     "4": 3264,
+     "8": 59136
+    },
+    "joint_cycles": 146,
+    "cycles_by_length": {
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 29241,
+     "overwritten": 36295
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": false,
+    "k": 4,
+    "bits": 17,
+    "nor_count": 20,
+    "starts": 131072,
+    "restricted": null,
+    "day": 88672,
+    "day_share": 0.6765,
+    "floor_clock_kept": 98304,
+    "roof_clock_kept": 118272,
+    "only_floor": 9632,
+    "only_roof": 29600,
+    "floor_frozen": 0,
+    "roof_frozen": 4736,
+    "floor_periods": {
+     "2": 32768,
+     "6": 98304
+    },
+    "roof_periods": {
+     "1": 4736,
+     "2": 1536,
+     "4": 6528,
+     "8": 118272
+    },
+    "joint_cycles": 146,
+    "cycles_by_length": {
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 58482,
+     "overwritten": 72590
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 0.2
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": false,
+    "k": 5,
+    "bits": 18,
+    "nor_count": 21,
+    "starts": 262144,
+    "restricted": null,
+    "day": 177408,
+    "day_share": 0.6768,
+    "floor_clock_kept": 196608,
+    "roof_clock_kept": 236544,
+    "only_floor": 19200,
+    "only_roof": 59136,
+    "floor_frozen": 0,
+    "roof_frozen": 9472,
+    "floor_periods": {
+     "2": 65536,
+     "6": 196608
+    },
+    "roof_periods": {
+     "1": 9472,
+     "2": 3072,
+     "4": 13056,
+     "8": 236544
+    },
+    "joint_cycles": 146,
+    "cycles_by_length": {
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 116964,
+     "overwritten": 145180
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 0.4
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": false,
+    "k": 6,
+    "bits": 19,
+    "nor_count": 22,
+    "starts": 524288,
+    "restricted": null,
+    "day": 354816,
+    "day_share": 0.6768,
+    "floor_clock_kept": 393216,
+    "roof_clock_kept": 473088,
+    "only_floor": 38400,
+    "only_roof": 118272,
+    "floor_frozen": 0,
+    "roof_frozen": 18944,
+    "floor_periods": {
+     "2": 131072,
+     "6": 393216
+    },
+    "roof_periods": {
+     "1": 18944,
+     "2": 6144,
+     "4": 26112,
+     "8": 473088
+    },
+    "joint_cycles": 146,
+    "cycles_by_length": {
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 233928,
+     "overwritten": 290360
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 0.8
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": false,
+    "k": 7,
+    "bits": 20,
+    "nor_count": 23,
+    "starts": 1048576,
+    "restricted": null,
+    "day": 709632,
+    "day_share": 0.6768,
+    "floor_clock_kept": 786432,
+    "roof_clock_kept": 946176,
+    "only_floor": 76800,
+    "only_roof": 236544,
+    "floor_frozen": 0,
+    "roof_frozen": 37888,
+    "floor_periods": {
+     "2": 262144,
+     "6": 786432
+    },
+    "roof_periods": {
+     "1": 37888,
+     "2": 12288,
+     "4": 52224,
+     "8": 946176
+    },
+    "joint_cycles": 146,
+    "cycles_by_length": {
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 467856,
+     "overwritten": 580720
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 1.5
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": false,
+    "k": 8,
+    "bits": 21,
+    "nor_count": 24,
+    "starts": 2097152,
+    "restricted": null,
+    "day": 1419264,
+    "day_share": 0.6768,
+    "floor_clock_kept": 1572864,
+    "roof_clock_kept": 1892352,
+    "only_floor": 153600,
+    "only_roof": 473088,
+    "floor_frozen": 0,
+    "roof_frozen": 75776,
+    "floor_periods": {
+     "2": 524288,
+     "6": 1572864
+    },
+    "roof_periods": {
+     "1": 75776,
+     "2": 24576,
+     "4": 104448,
+     "8": 1892352
+    },
+    "joint_cycles": 146,
+    "cycles_by_length": {
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 935712,
+     "overwritten": 1161440
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "secs": 3.3
+   },
+   {
+    "kind": "valve_nand",
+    "up": false,
+    "down": true,
+    "k": 0,
+    "bits": 13,
+    "nor_count": 16,
+    "starts": 8192,
+    "restricted": null,
+    "day": 4440,
+    "day_share": 0.542,
+    "floor_clock_kept": 4728,
+    "roof_clock_kept": 7680,
+    "only_floor": 288,
+    "only_roof": 3240,
+    "floor_frozen": 8,
+    "roof_frozen": 64,
+    "floor_periods": {
+     "1": 8,
+     "2": 3456,
+     "6": 4728
+    },
+    "roof_periods": {
+     "1": 64,
+     "2": 64,
+     "4": 384,
+     "8": 7680
+    },
+    "joint_cycles": 147,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 3807,
+     "overwritten": 2758,
+     "phase moved, pattern kept": 1627
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "valve_nand",
+    "up": false,
+    "down": true,
+    "k": 1,
+    "bits": 14,
+    "nor_count": 17,
+    "starts": 16384,
+    "restricted": null,
+    "day": 8880,
+    "day_share": 0.542,
+    "floor_clock_kept": 9464,
+    "roof_clock_kept": 15360,
+    "only_floor": 584,
+    "only_roof": 6480,
+    "floor_frozen": 8,
+    "roof_frozen": 128,
+    "floor_periods": {
+     "1": 8,
+     "2": 6912,
+     "6": 9464
+    },
+    "roof_periods": {
+     "1": 128,
+     "2": 128,
+     "4": 768,
+     "8": 15360
+    },
+    "joint_cycles": 147,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 7615,
+     "overwritten": 5510,
+     "phase moved, pattern kept": 3259
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "valve_nand",
+    "up": false,
+    "down": true,
+    "k": 2,
+    "bits": 15,
+    "nor_count": 18,
+    "starts": 32768,
+    "restricted": null,
+    "day": 17760,
+    "day_share": 0.542,
+    "floor_clock_kept": 18936,
+    "roof_clock_kept": 30720,
+    "only_floor": 1176,
+    "only_roof": 12960,
+    "floor_frozen": 8,
+    "roof_frozen": 256,
+    "floor_periods": {
+     "1": 8,
+     "2": 13824,
+     "6": 18936
+    },
+    "roof_periods": {
+     "1": 256,
+     "2": 256,
+     "4": 1536,
+     "8": 30720
+    },
+    "joint_cycles": 147,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 15231,
+     "overwritten": 11014,
+     "phase moved, pattern kept": 6523
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "valve_nand",
+    "up": false,
+    "down": true,
+    "k": 3,
+    "bits": 16,
+    "nor_count": 19,
+    "starts": 65536,
+    "restricted": null,
+    "day": 35520,
+    "day_share": 0.542,
+    "floor_clock_kept": 37880,
+    "roof_clock_kept": 61440,
+    "only_floor": 2360,
+    "only_roof": 25920,
+    "floor_frozen": 8,
+    "roof_frozen": 512,
+    "floor_periods": {
+     "1": 8,
+     "2": 27648,
+     "6": 37880
+    },
+    "roof_periods": {
+     "1": 512,
+     "2": 512,
+     "4": 3072,
+     "8": 61440
+    },
+    "joint_cycles": 147,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 30463,
+     "overwritten": 22022,
+     "phase moved, pattern kept": 13051
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "valve_nand",
+    "up": false,
+    "down": true,
+    "k": 4,
+    "bits": 17,
+    "nor_count": 20,
+    "starts": 131072,
+    "restricted": null,
+    "day": 71040,
+    "day_share": 0.542,
+    "floor_clock_kept": 75768,
+    "roof_clock_kept": 122880,
+    "only_floor": 4728,
+    "only_roof": 51840,
+    "floor_frozen": 8,
+    "roof_frozen": 1024,
+    "floor_periods": {
+     "1": 8,
+     "2": 55296,
+     "6": 75768
+    },
+    "roof_periods": {
+     "1": 1024,
+     "2": 1024,
+     "4": 6144,
+     "8": 122880
+    },
+    "joint_cycles": 147,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 60927,
+     "overwritten": 44038,
+     "phase moved, pattern kept": 26107
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "valve_nand",
+    "up": false,
+    "down": true,
+    "k": 5,
+    "bits": 18,
+    "nor_count": 21,
+    "starts": 262144,
+    "restricted": null,
+    "day": 142080,
+    "day_share": 0.542,
+    "floor_clock_kept": 151544,
+    "roof_clock_kept": 245760,
+    "only_floor": 9464,
+    "only_roof": 103680,
+    "floor_frozen": 8,
+    "roof_frozen": 2048,
+    "floor_periods": {
+     "1": 8,
+     "2": 110592,
+     "6": 151544
+    },
+    "roof_periods": {
+     "1": 2048,
+     "2": 2048,
+     "4": 12288,
+     "8": 245760
+    },
+    "joint_cycles": 147,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 121855,
+     "overwritten": 88070,
+     "phase moved, pattern kept": 52219
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 0.2
+   },
+   {
+    "kind": "valve_nand",
+    "up": false,
+    "down": true,
+    "k": 6,
+    "bits": 19,
+    "nor_count": 22,
+    "starts": 524288,
+    "restricted": null,
+    "day": 284160,
+    "day_share": 0.542,
+    "floor_clock_kept": 303096,
+    "roof_clock_kept": 491520,
+    "only_floor": 18936,
+    "only_roof": 207360,
+    "floor_frozen": 8,
+    "roof_frozen": 4096,
+    "floor_periods": {
+     "1": 8,
+     "2": 221184,
+     "6": 303096
+    },
+    "roof_periods": {
+     "1": 4096,
+     "2": 4096,
+     "4": 24576,
+     "8": 491520
+    },
+    "joint_cycles": 147,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 243711,
+     "overwritten": 176134,
+     "phase moved, pattern kept": 104443
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 0.5
+   },
+   {
+    "kind": "valve_nand",
+    "up": false,
+    "down": true,
+    "k": 7,
+    "bits": 20,
+    "nor_count": 23,
+    "starts": 1048576,
+    "restricted": null,
+    "day": 568320,
+    "day_share": 0.542,
+    "floor_clock_kept": 606200,
+    "roof_clock_kept": 983040,
+    "only_floor": 37880,
+    "only_roof": 414720,
+    "floor_frozen": 8,
+    "roof_frozen": 8192,
+    "floor_periods": {
+     "1": 8,
+     "2": 442368,
+     "6": 606200
+    },
+    "roof_periods": {
+     "1": 8192,
+     "2": 8192,
+     "4": 49152,
+     "8": 983040
+    },
+    "joint_cycles": 147,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 487423,
+     "overwritten": 352262,
+     "phase moved, pattern kept": 208891
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 1.0
+   },
+   {
+    "kind": "valve_nand",
+    "up": false,
+    "down": true,
+    "k": 8,
+    "bits": 21,
+    "nor_count": 24,
+    "starts": 2097152,
+    "restricted": null,
+    "day": 1136640,
+    "day_share": 0.542,
+    "floor_clock_kept": 1212408,
+    "roof_clock_kept": 1966080,
+    "only_floor": 75768,
+    "only_roof": 829440,
+    "floor_frozen": 8,
+    "roof_frozen": 16384,
+    "floor_periods": {
+     "1": 8,
+     "2": 884736,
+     "6": 1212408
+    },
+    "roof_periods": {
+     "1": 16384,
+     "2": 16384,
+     "4": 98304,
+     "8": 1966080
+    },
+    "joint_cycles": 147,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 974847,
+     "overwritten": 704518,
+     "phase moved, pattern kept": 417787
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "secs": 2.3
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": true,
+    "k": 0,
+    "bits": 15,
+    "nor_count": 21,
+    "starts": 32768,
+    "restricted": null,
+    "day": 17560,
+    "day_share": 0.5359,
+    "floor_clock_kept": 18912,
+    "roof_clock_kept": 30080,
+    "only_floor": 1352,
+    "only_roof": 12520,
+    "floor_frozen": 32,
+    "roof_frozen": 816,
+    "floor_periods": {
+     "1": 32,
+     "2": 13824,
+     "6": 18912
+    },
+    "roof_periods": {
+     "1": 816,
+     "2": 336,
+     "4": 1536,
+     "8": 30080
+    },
+    "joint_cycles": 159,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 10,
+     "4": 9,
+     "6": 4,
+     "8": 69,
+     "12": 6,
+     "24": 60
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": true,
+    "k": 1,
+    "bits": 17,
+    "nor_count": 23,
+    "starts": 131072,
+    "restricted": null,
+    "day": 68737,
+    "day_share": 0.5244,
+    "floor_clock_kept": 75760,
+    "roof_clock_kept": 117248,
+    "only_floor": 7023,
+    "only_roof": 48511,
+    "floor_frozen": 16,
+    "roof_frozen": 5184,
+    "floor_periods": {
+     "1": 16,
+     "2": 55296,
+     "6": 75760
+    },
+    "roof_periods": {
+     "1": 5184,
+     "2": 1664,
+     "4": 6976,
+     "8": 117248
+    },
+    "joint_cycles": 154,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 9,
+     "4": 8,
+     "6": 4,
+     "8": 66,
+     "12": 6,
+     "24": 60
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": true,
+    "k": 2,
+    "bits": 19,
+    "nor_count": 25,
+    "starts": 524288,
+    "restricted": null,
+    "day": 275085,
+    "day_share": 0.5247,
+    "floor_clock_kept": 302976,
+    "roof_clock_kept": 476160,
+    "only_floor": 27891,
+    "only_roof": 201075,
+    "floor_frozen": 128,
+    "roof_frozen": 16896,
+    "floor_periods": {
+     "1": 128,
+     "2": 221184,
+     "6": 302976
+    },
+    "roof_periods": {
+     "1": 16896,
+     "2": 5888,
+     "4": 25344,
+     "8": 476160
+    },
+    "joint_cycles": 159,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 10,
+     "4": 9,
+     "6": 4,
+     "8": 69,
+     "12": 6,
+     "24": 60
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": true,
+    "k": 3,
+    "bits": 21,
+    "nor_count": 27,
+    "starts": 2097152,
+    "restricted": null,
+    "day": 1099058,
+    "day_share": 0.5241,
+    "floor_clock_kept": 1212352,
+    "roof_clock_kept": 1892352,
+    "only_floor": 113294,
+    "only_roof": 793294,
+    "floor_frozen": 64,
+    "roof_frozen": 75776,
+    "floor_periods": {
+     "1": 64,
+     "2": 884736,
+     "6": 1212352
+    },
+    "roof_periods": {
+     "1": 75776,
+     "2": 24576,
+     "4": 104448,
+     "8": 1892352
+    },
+    "joint_cycles": 154,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 9,
+     "4": 8,
+     "6": 4,
+     "8": 66,
+     "12": 6,
+     "24": 60
+    },
+    "secs": 0.4
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": true,
+    "k": 4,
+    "bits": 23,
+    "nor_count": 29,
+    "starts": 32768,
+    "restricted": "chain gates start at 0 (32768 starts of the rings and latches)",
+    "day": 10688,
+    "day_share": 0.3262,
+    "floor_clock_kept": 12288,
+    "roof_clock_kept": 28672,
+    "only_floor": 1600,
+    "only_roof": 17984,
+    "floor_frozen": 0,
+    "roof_frozen": 1280,
+    "floor_periods": {
+     "2": 20480,
+     "6": 12288
+    },
+    "roof_periods": {
+     "1": 1280,
+     "2": 512,
+     "4": 2304,
+     "8": 28672
+    },
+    "joint_cycles": 158,
+    "cycles_by_length": {
+     "2": 10,
+     "4": 9,
+     "6": 4,
+     "8": 69,
+     "12": 6,
+     "24": 60
+    },
+    "secs": 7.0
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": true,
+    "k": 5,
+    "bits": 25,
+    "nor_count": 31,
+    "starts": 32768,
+    "restricted": "chain gates start at 0 (32768 starts of the rings and latches)",
+    "day": 10752,
+    "day_share": 0.3281,
+    "floor_clock_kept": 12288,
+    "roof_clock_kept": 28672,
+    "only_floor": 1536,
+    "only_roof": 17920,
+    "floor_frozen": 0,
+    "roof_frozen": 1280,
+    "floor_periods": {
+     "2": 20480,
+     "6": 12288
+    },
+    "roof_periods": {
+     "1": 1280,
+     "2": 512,
+     "4": 2304,
+     "8": 28672
+    },
+    "joint_cycles": 153,
+    "cycles_by_length": {
+     "2": 9,
+     "4": 8,
+     "6": 4,
+     "8": 66,
+     "12": 6,
+     "24": 60
+    },
+    "secs": 7.2
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": true,
+    "k": 6,
+    "bits": 27,
+    "nor_count": 33,
+    "starts": 32768,
+    "restricted": "chain gates start at 0 (32768 starts of the rings and latches)",
+    "day": 10368,
+    "day_share": 0.3164,
+    "floor_clock_kept": 12288,
+    "roof_clock_kept": 27648,
+    "only_floor": 1920,
+    "only_roof": 17280,
+    "floor_frozen": 0,
+    "roof_frozen": 1664,
+    "floor_periods": {
+     "2": 20480,
+     "6": 12288
+    },
+    "roof_periods": {
+     "1": 1664,
+     "2": 640,
+     "4": 2816,
+     "8": 27648
+    },
+    "joint_cycles": 158,
+    "cycles_by_length": {
+     "2": 10,
+     "4": 9,
+     "6": 4,
+     "8": 69,
+     "12": 6,
+     "24": 60
+    },
+    "secs": 9.2
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": true,
+    "k": 7,
+    "bits": 29,
+    "nor_count": 35,
+    "starts": 32768,
+    "restricted": "chain gates start at 0 (32768 starts of the rings and latches)",
+    "day": 10368,
+    "day_share": 0.3164,
+    "floor_clock_kept": 12288,
+    "roof_clock_kept": 27648,
+    "only_floor": 1920,
+    "only_roof": 17280,
+    "floor_frozen": 0,
+    "roof_frozen": 1664,
+    "floor_periods": {
+     "2": 20480,
+     "6": 12288
+    },
+    "roof_periods": {
+     "1": 1664,
+     "2": 640,
+     "4": 2816,
+     "8": 27648
+    },
+    "joint_cycles": 153,
+    "cycles_by_length": {
+     "2": 9,
+     "4": 8,
+     "6": 4,
+     "8": 66,
+     "12": 6,
+     "24": 60
+    },
+    "secs": 8.1
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": true,
+    "k": 8,
+    "bits": 31,
+    "nor_count": 37,
+    "starts": 32768,
+    "restricted": "chain gates start at 0 (32768 starts of the rings and latches)",
+    "day": 10368,
+    "day_share": 0.3164,
+    "floor_clock_kept": 12288,
+    "roof_clock_kept": 27648,
+    "only_floor": 1920,
+    "only_roof": 17280,
+    "floor_frozen": 0,
+    "roof_frozen": 1664,
+    "floor_periods": {
+     "2": 20480,
+     "6": 12288
+    },
+    "roof_periods": {
+     "1": 1664,
+     "2": 640,
+     "4": 2816,
+     "8": 27648
+    },
+    "joint_cycles": 158,
+    "cycles_by_length": {
+     "2": 10,
+     "4": 9,
+     "6": 4,
+     "8": 69,
+     "12": 6,
+     "24": 60
+    },
+    "secs": 7.8
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": false,
+    "k": 0,
+    "bits": 13,
+    "nor_count": 13,
+    "starts": 8192,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6144,
+    "roof_clock_kept": 768,
+    "only_floor": 6144,
+    "only_roof": 768,
+    "floor_frozen": 0,
+    "roof_frozen": 7232,
+    "floor_periods": {
+     "2": 2048,
+     "6": 6144
+    },
+    "roof_periods": {
+     "1": 7232,
+     "2": 64,
+     "4": 128,
+     "8": 768
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "2": 3,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 92,
+     "overwritten": 8100
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": false,
+    "k": 1,
+    "bits": 14,
+    "nor_count": 14,
+    "starts": 16384,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 12288,
+    "roof_clock_kept": 1152,
+    "only_floor": 12288,
+    "only_roof": 1152,
+    "floor_frozen": 0,
+    "roof_frozen": 14944,
+    "floor_periods": {
+     "2": 4096,
+     "6": 12288
+    },
+    "roof_periods": {
+     "1": 14944,
+     "2": 96,
+     "4": 192,
+     "8": 1152
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "2": 3,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 154,
+     "overwritten": 16230
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": false,
+    "k": 2,
+    "bits": 15,
+    "nor_count": 15,
+    "starts": 32768,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 24576,
+    "roof_clock_kept": 1536,
+    "only_floor": 24576,
+    "only_roof": 1536,
+    "floor_frozen": 0,
+    "roof_frozen": 30848,
+    "floor_periods": {
+     "2": 8192,
+     "6": 24576
+    },
+    "roof_periods": {
+     "1": 30848,
+     "2": 128,
+     "4": 256,
+     "8": 1536
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "2": 3,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 248,
+     "overwritten": 32520
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": false,
+    "k": 3,
+    "bits": 16,
+    "nor_count": 16,
+    "starts": 65536,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 49152,
+    "roof_clock_kept": 2304,
+    "only_floor": 49152,
+    "only_roof": 2304,
+    "floor_frozen": 0,
+    "roof_frozen": 62656,
+    "floor_periods": {
+     "2": 16384,
+     "6": 49152
+    },
+    "roof_periods": {
+     "1": 62656,
+     "2": 192,
+     "4": 384,
+     "8": 2304
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "2": 3,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 436,
+     "overwritten": 65100
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": false,
+    "k": 4,
+    "bits": 17,
+    "nor_count": 17,
+    "starts": 131072,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 98304,
+    "roof_clock_kept": 3072,
+    "only_floor": 98304,
+    "only_roof": 3072,
+    "floor_frozen": 0,
+    "roof_frozen": 127232,
+    "floor_periods": {
+     "2": 32768,
+     "6": 98304
+    },
+    "roof_periods": {
+     "1": 127232,
+     "2": 256,
+     "4": 512,
+     "8": 3072
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "2": 3,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 752,
+     "overwritten": 130320
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.2
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": false,
+    "k": 5,
+    "bits": 18,
+    "nor_count": 18,
+    "starts": 262144,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 196608,
+    "roof_clock_kept": 4608,
+    "only_floor": 196608,
+    "only_roof": 4608,
+    "floor_frozen": 0,
+    "roof_frozen": 256384,
+    "floor_periods": {
+     "2": 65536,
+     "6": 196608
+    },
+    "roof_periods": {
+     "1": 256384,
+     "2": 384,
+     "4": 768,
+     "8": 4608
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "2": 3,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 1384,
+     "overwritten": 260760
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.3
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": false,
+    "k": 6,
+    "bits": 19,
+    "nor_count": 19,
+    "starts": 524288,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 393216,
+    "roof_clock_kept": 6144,
+    "only_floor": 393216,
+    "only_roof": 6144,
+    "floor_frozen": 0,
+    "roof_frozen": 516608,
+    "floor_periods": {
+     "2": 131072,
+     "6": 393216
+    },
+    "roof_periods": {
+     "1": 516608,
+     "2": 512,
+     "4": 1024,
+     "8": 6144
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "2": 3,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 2528,
+     "overwritten": 521760
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 0.7
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": false,
+    "k": 7,
+    "bits": 20,
+    "nor_count": 20,
+    "starts": 1048576,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 786432,
+    "roof_clock_kept": 9216,
+    "only_floor": 786432,
+    "only_roof": 9216,
+    "floor_frozen": 0,
+    "roof_frozen": 1037056,
+    "floor_periods": {
+     "2": 262144,
+     "6": 786432
+    },
+    "roof_periods": {
+     "1": 1037056,
+     "2": 768,
+     "4": 1536,
+     "8": 9216
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "2": 3,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 4816,
+     "overwritten": 1043760
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 1.3
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": false,
+    "k": 8,
+    "bits": 21,
+    "nor_count": 21,
+    "starts": 2097152,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 1572864,
+    "roof_clock_kept": 12288,
+    "only_floor": 1572864,
+    "only_roof": 12288,
+    "floor_frozen": 0,
+    "roof_frozen": 2081792,
+    "floor_periods": {
+     "2": 524288,
+     "6": 1572864
+    },
+    "roof_periods": {
+     "1": 2081792,
+     "2": 1024,
+     "4": 2048,
+     "8": 12288
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "2": 3,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 9152,
+     "overwritten": 2088000
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "secs": 3.0
+   },
+   {
+    "kind": "valve_nor",
+    "up": false,
+    "down": true,
+    "k": 0,
+    "bits": 13,
+    "nor_count": 13,
+    "starts": 8192,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6,
+    "roof_clock_kept": 7680,
+    "only_floor": 6,
+    "only_roof": 7680,
+    "floor_frozen": 7688,
+    "roof_frozen": 64,
+    "floor_periods": {
+     "1": 7688,
+     "2": 498,
+     "6": 6
+    },
+    "roof_periods": {
+     "1": 64,
+     "2": 64,
+     "4": 384,
+     "8": 7680
+    },
+    "joint_cycles": 44,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 4,
+     "4": 4,
+     "6": 1,
+     "8": 33
+    },
+    "target_fate": {
+     "untouched": 70,
+     "overwritten": 8060,
+     "phase moved, pattern kept": 62
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 293
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "valve_nor",
+    "up": false,
+    "down": true,
+    "k": 1,
+    "bits": 14,
+    "nor_count": 14,
+    "starts": 16384,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6,
+    "roof_clock_kept": 15360,
+    "only_floor": 6,
+    "only_roof": 15360,
+    "floor_frozen": 15624,
+    "roof_frozen": 128,
+    "floor_periods": {
+     "1": 15624,
+     "2": 754,
+     "6": 6
+    },
+    "roof_periods": {
+     "1": 128,
+     "2": 128,
+     "4": 768,
+     "8": 15360
+    },
+    "joint_cycles": 44,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 4,
+     "4": 4,
+     "6": 1,
+     "8": 33
+    },
+    "target_fate": {
+     "untouched": 102,
+     "overwritten": 16188,
+     "phase moved, pattern kept": 94
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 293
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "valve_nor",
+    "up": false,
+    "down": true,
+    "k": 2,
+    "bits": 15,
+    "nor_count": 15,
+    "starts": 32768,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6,
+    "roof_clock_kept": 30720,
+    "only_floor": 6,
+    "only_roof": 30720,
+    "floor_frozen": 31752,
+    "roof_frozen": 256,
+    "floor_periods": {
+     "1": 31752,
+     "2": 1010,
+     "6": 6
+    },
+    "roof_periods": {
+     "1": 256,
+     "2": 256,
+     "4": 1536,
+     "8": 30720
+    },
+    "joint_cycles": 44,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 4,
+     "4": 4,
+     "6": 1,
+     "8": 33
+    },
+    "target_fate": {
+     "untouched": 134,
+     "overwritten": 32508,
+     "phase moved, pattern kept": 126
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 293
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "valve_nor",
+    "up": false,
+    "down": true,
+    "k": 3,
+    "bits": 16,
+    "nor_count": 16,
+    "starts": 65536,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6,
+    "roof_clock_kept": 61440,
+    "only_floor": 6,
+    "only_roof": 61440,
+    "floor_frozen": 64008,
+    "roof_frozen": 512,
+    "floor_periods": {
+     "1": 64008,
+     "2": 1522,
+     "6": 6
+    },
+    "roof_periods": {
+     "1": 512,
+     "2": 512,
+     "4": 3072,
+     "8": 61440
+    },
+    "joint_cycles": 44,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 4,
+     "4": 4,
+     "6": 1,
+     "8": 33
+    },
+    "target_fate": {
+     "untouched": 198,
+     "overwritten": 65148,
+     "phase moved, pattern kept": 190
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 293
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "valve_nor",
+    "up": false,
+    "down": true,
+    "k": 4,
+    "bits": 17,
+    "nor_count": 17,
+    "starts": 131072,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6,
+    "roof_clock_kept": 122880,
+    "only_floor": 6,
+    "only_roof": 122880,
+    "floor_frozen": 129032,
+    "roof_frozen": 1024,
+    "floor_periods": {
+     "1": 129032,
+     "2": 2034,
+     "6": 6
+    },
+    "roof_periods": {
+     "1": 1024,
+     "2": 1024,
+     "4": 6144,
+     "8": 122880
+    },
+    "joint_cycles": 44,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 4,
+     "4": 4,
+     "6": 1,
+     "8": 33
+    },
+    "target_fate": {
+     "untouched": 262,
+     "overwritten": 130556,
+     "phase moved, pattern kept": 254
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 293
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "valve_nor",
+    "up": false,
+    "down": true,
+    "k": 5,
+    "bits": 18,
+    "nor_count": 18,
+    "starts": 262144,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6,
+    "roof_clock_kept": 245760,
+    "only_floor": 6,
+    "only_roof": 245760,
+    "floor_frozen": 259080,
+    "roof_frozen": 2048,
+    "floor_periods": {
+     "1": 259080,
+     "2": 3058,
+     "6": 6
+    },
+    "roof_periods": {
+     "1": 2048,
+     "2": 2048,
+     "4": 12288,
+     "8": 245760
+    },
+    "joint_cycles": 44,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 4,
+     "4": 4,
+     "6": 1,
+     "8": 33
+    },
+    "target_fate": {
+     "untouched": 390,
+     "overwritten": 261372,
+     "phase moved, pattern kept": 382
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 293
+    },
+    "secs": 0.2
+   },
+   {
+    "kind": "valve_nor",
+    "up": false,
+    "down": true,
+    "k": 6,
+    "bits": 19,
+    "nor_count": 19,
+    "starts": 524288,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6,
+    "roof_clock_kept": 491520,
+    "only_floor": 6,
+    "only_roof": 491520,
+    "floor_frozen": 520200,
+    "roof_frozen": 4096,
+    "floor_periods": {
+     "1": 520200,
+     "2": 4082,
+     "6": 6
+    },
+    "roof_periods": {
+     "1": 4096,
+     "2": 4096,
+     "4": 24576,
+     "8": 491520
+    },
+    "joint_cycles": 44,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 4,
+     "4": 4,
+     "6": 1,
+     "8": 33
+    },
+    "target_fate": {
+     "untouched": 518,
+     "overwritten": 523260,
+     "phase moved, pattern kept": 510
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 293
+    },
+    "secs": 0.5
+   },
+   {
+    "kind": "valve_nor",
+    "up": false,
+    "down": true,
+    "k": 7,
+    "bits": 20,
+    "nor_count": 20,
+    "starts": 1048576,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6,
+    "roof_clock_kept": 983040,
+    "only_floor": 6,
+    "only_roof": 983040,
+    "floor_frozen": 1042440,
+    "roof_frozen": 8192,
+    "floor_periods": {
+     "1": 1042440,
+     "2": 6130,
+     "6": 6
+    },
+    "roof_periods": {
+     "1": 8192,
+     "2": 8192,
+     "4": 49152,
+     "8": 983040
+    },
+    "joint_cycles": 44,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 4,
+     "4": 4,
+     "6": 1,
+     "8": 33
+    },
+    "target_fate": {
+     "untouched": 774,
+     "overwritten": 1047036,
+     "phase moved, pattern kept": 766
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 293
+    },
+    "secs": 1.0
+   },
+   {
+    "kind": "valve_nor",
+    "up": false,
+    "down": true,
+    "k": 8,
+    "bits": 21,
+    "nor_count": 21,
+    "starts": 2097152,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6,
+    "roof_clock_kept": 1966080,
+    "only_floor": 6,
+    "only_roof": 1966080,
+    "floor_frozen": 2088968,
+    "roof_frozen": 16384,
+    "floor_periods": {
+     "1": 2088968,
+     "2": 8178,
+     "6": 6
+    },
+    "roof_periods": {
+     "1": 16384,
+     "2": 16384,
+     "4": 98304,
+     "8": 1966080
+    },
+    "joint_cycles": 44,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 4,
+     "4": 4,
+     "6": 1,
+     "8": 33
+    },
+    "target_fate": {
+     "untouched": 1030,
+     "overwritten": 2095100,
+     "phase moved, pattern kept": 1022
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 293
+    },
+    "secs": 2.0
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": true,
+    "k": 0,
+    "bits": 15,
+    "nor_count": 15,
+    "starts": 32768,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 5999,
+    "only_floor": 0,
+    "only_roof": 5999,
+    "floor_frozen": 32496,
+    "roof_frozen": 25309,
+    "floor_periods": {
+     "1": 32496,
+     "2": 272
+    },
+    "roof_periods": {
+     "1": 25309,
+     "2": 490,
+     "4": 970,
+     "8": 5999
+    },
+    "joint_cycles": 44,
+    "cycles_by_length": {
+     "1": 3,
+     "2": 4,
+     "4": 4,
+     "8": 33
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": true,
+    "k": 1,
+    "bits": 17,
+    "nor_count": 17,
+    "starts": 131072,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 48,
+    "roof_clock_kept": 240,
+    "only_floor": 48,
+    "only_roof": 240,
+    "floor_frozen": 124992,
+    "roof_frozen": 130772,
+    "floor_periods": {
+     "1": 124992,
+     "2": 6032,
+     "6": 48
+    },
+    "roof_periods": {
+     "1": 130772,
+     "2": 20,
+     "4": 40,
+     "8": 240
+    },
+    "joint_cycles": 11,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 5,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "secs": 0.0
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": true,
+    "k": 2,
+    "bits": 19,
+    "nor_count": 19,
+    "starts": 524288,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 48573,
+    "only_floor": 0,
+    "only_roof": 48573,
+    "floor_frozen": 523200,
+    "roof_frozen": 463743,
+    "floor_periods": {
+     "1": 523200,
+     "2": 1088
+    },
+    "roof_periods": {
+     "1": 463743,
+     "2": 3992,
+     "4": 7980,
+     "8": 48573
+    },
+    "joint_cycles": 44,
+    "cycles_by_length": {
+     "1": 3,
+     "2": 4,
+     "4": 4,
+     "8": 33
+    },
+    "secs": 0.1
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": true,
+    "k": 3,
+    "bits": 21,
+    "nor_count": 21,
+    "starts": 2097152,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 192,
+    "roof_clock_kept": 960,
+    "only_floor": 192,
+    "only_roof": 960,
+    "floor_frozen": 2048256,
+    "roof_frozen": 2095952,
+    "floor_periods": {
+     "1": 2048256,
+     "2": 48704,
+     "6": 192
+    },
+    "roof_periods": {
+     "1": 2095952,
+     "2": 80,
+     "4": 160,
+     "8": 960
+    },
+    "joint_cycles": 11,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 5,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "secs": 0.4
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": true,
+    "k": 4,
+    "bits": 23,
+    "nor_count": 23,
+    "starts": 32768,
+    "restricted": "chain gates start at 0 (32768 starts of the rings and latches)",
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 2304,
+    "only_floor": 0,
+    "only_roof": 2304,
+    "floor_frozen": 32672,
+    "roof_frozen": 29888,
+    "floor_periods": {
+     "1": 32672,
+     "2": 96
+    },
+    "roof_periods": {
+     "1": 29888,
+     "2": 192,
+     "4": 384,
+     "8": 2304
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 3,
+     "4": 1,
+     "8": 3
+    },
+    "secs": 6.3
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": true,
+    "k": 5,
+    "bits": 25,
+    "nor_count": 25,
+    "starts": 32768,
+    "restricted": "chain gates start at 0 (32768 starts of the rings and latches)",
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 48,
+    "only_floor": 0,
+    "only_roof": 48,
+    "floor_frozen": 31744,
+    "roof_frozen": 32708,
+    "floor_periods": {
+     "1": 31744,
+     "2": 1024
+    },
+    "roof_periods": {
+     "1": 32708,
+     "2": 4,
+     "4": 8,
+     "8": 48
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 3,
+     "4": 1,
+     "8": 3
+    },
+    "secs": 8.0
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": true,
+    "k": 6,
+    "bits": 27,
+    "nor_count": 27,
+    "starts": 32768,
+    "restricted": "chain gates start at 0 (32768 starts of the rings and latches)",
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 2304,
+    "only_floor": 0,
+    "only_roof": 2304,
+    "floor_frozen": 32672,
+    "roof_frozen": 29888,
+    "floor_periods": {
+     "1": 32672,
+     "2": 96
+    },
+    "roof_periods": {
+     "1": 29888,
+     "2": 192,
+     "4": 384,
+     "8": 2304
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 3,
+     "4": 1,
+     "8": 3
+    },
+    "secs": 7.5
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": true,
+    "k": 7,
+    "bits": 29,
+    "nor_count": 29,
+    "starts": 32768,
+    "restricted": "chain gates start at 0 (32768 starts of the rings and latches)",
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 48,
+    "only_floor": 0,
+    "only_roof": 48,
+    "floor_frozen": 31744,
+    "roof_frozen": 32708,
+    "floor_periods": {
+     "1": 31744,
+     "2": 1024
+    },
+    "roof_periods": {
+     "1": 32708,
+     "2": 4,
+     "4": 8,
+     "8": 48
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 3,
+     "4": 1,
+     "8": 3
+    },
+    "secs": 7.4
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": true,
+    "k": 8,
+    "bits": 31,
+    "nor_count": 31,
+    "starts": 32768,
+    "restricted": "chain gates start at 0 (32768 starts of the rings and latches)",
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 2304,
+    "only_floor": 0,
+    "only_roof": 2304,
+    "floor_frozen": 32672,
+    "roof_frozen": 29888,
+    "floor_periods": {
+     "1": 32672,
+     "2": 96
+    },
+    "roof_periods": {
+     "1": 29888,
+     "2": 192,
+     "4": 384,
+     "8": 2304
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 3,
+     "4": 1,
+     "8": 3
+    },
+    "secs": 7.9
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": false,
+    "k": 0,
+    "bits": 13,
+    "nor_count": 19,
+    "starts": 8192,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6144,
+    "roof_clock_kept": 768,
+    "only_floor": 6144,
+    "only_roof": 768,
+    "floor_frozen": 0,
+    "roof_frozen": 7232,
+    "floor_periods": {
+     "2": 2048,
+     "6": 6144
+    },
+    "roof_periods": {
+     "1": 7232,
+     "2": 64,
+     "4": 128,
+     "8": 768
+    },
+    "joint_cycles": 8,
+    "cycles_by_length": {
+     "2": 3,
+     "4": 1,
+     "6": 1,
+     "8": 3
+    },
+    "target_fate": {
+     "untouched": 92,
+     "overwritten": 8100
+    },
+    "slaved": {
+     "max_targets_per_source_state": 16,
+     "source_states": 8,
+     "pairs": 38
+    },
+    "valve_entry": "nand"
+   },
+   {
+    "kind": "valve_nand",
+    "up": false,
+    "down": true,
+    "k": 0,
+    "bits": 13,
+    "nor_count": 19,
+    "starts": 8192,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 6,
+    "roof_clock_kept": 7680,
+    "only_floor": 6,
+    "only_roof": 7680,
+    "floor_frozen": 7688,
+    "roof_frozen": 64,
+    "floor_periods": {
+     "1": 7688,
+     "2": 498,
+     "6": 6
+    },
+    "roof_periods": {
+     "1": 64,
+     "2": 64,
+     "4": 384,
+     "8": 7680
+    },
+    "joint_cycles": 44,
+    "cycles_by_length": {
+     "1": 2,
+     "2": 4,
+     "4": 4,
+     "6": 1,
+     "8": 33
+    },
+    "target_fate": {
+     "untouched": 70,
+     "overwritten": 8060,
+     "phase moved, pattern kept": 62
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 293
+    },
+    "valve_entry": "nand"
+   },
+   {
+    "kind": "valve_nand",
+    "up": true,
+    "down": true,
+    "k": 0,
+    "bits": 15,
+    "nor_count": 27,
+    "starts": 32768,
+    "restricted": null,
+    "day": 0,
+    "day_share": 0.0,
+    "floor_clock_kept": 0,
+    "roof_clock_kept": 5999,
+    "only_floor": 0,
+    "only_roof": 5999,
+    "floor_frozen": 32496,
+    "roof_frozen": 25309,
+    "floor_periods": {
+     "1": 32496,
+     "2": 272
+    },
+    "roof_periods": {
+     "1": 25309,
+     "2": 490,
+     "4": 970,
+     "8": 5999
+    },
+    "joint_cycles": 44,
+    "cycles_by_length": {
+     "1": 3,
+     "2": 4,
+     "4": 4,
+     "8": 33
+    },
+    "valve_entry": "nand"
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": false,
+    "k": 0,
+    "bits": 13,
+    "nor_count": 16,
+    "starts": 8192,
+    "restricted": null,
+    "day": 5696,
+    "day_share": 0.6953,
+    "floor_clock_kept": 6144,
+    "roof_clock_kept": 7424,
+    "only_floor": 448,
+    "only_roof": 1728,
+    "floor_frozen": 0,
+    "roof_frozen": 240,
+    "floor_periods": {
+     "2": 2048,
+     "6": 6144
+    },
+    "roof_periods": {
+     "1": 240,
+     "2": 96,
+     "4": 432,
+     "8": 7424
+    },
+    "joint_cycles": 146,
+    "cycles_by_length": {
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 3640,
+     "overwritten": 4552
+    },
+    "slaved": {
+     "max_targets_per_source_state": 256,
+     "source_states": 8,
+     "pairs": 2048
+    },
+    "valve_entry": "nand"
+   },
+   {
+    "kind": "valve_nor",
+    "up": false,
+    "down": true,
+    "k": 0,
+    "bits": 13,
+    "nor_count": 16,
+    "starts": 8192,
+    "restricted": null,
+    "day": 4440,
+    "day_share": 0.542,
+    "floor_clock_kept": 4728,
+    "roof_clock_kept": 7680,
+    "only_floor": 288,
+    "only_roof": 3240,
+    "floor_frozen": 8,
+    "roof_frozen": 64,
+    "floor_periods": {
+     "1": 8,
+     "2": 3456,
+     "6": 4728
+    },
+    "roof_periods": {
+     "1": 64,
+     "2": 64,
+     "4": 384,
+     "8": 7680
+    },
+    "joint_cycles": 147,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 6,
+     "4": 7,
+     "6": 4,
+     "8": 63,
+     "12": 6,
+     "24": 60
+    },
+    "target_fate": {
+     "untouched": 3807,
+     "overwritten": 2758,
+     "phase moved, pattern kept": 1627
+    },
+    "slaved": {
+     "max_targets_per_source_state": 8,
+     "source_states": 256,
+     "pairs": 2048
+    },
+    "valve_entry": "nand"
+   },
+   {
+    "kind": "valve_nor",
+    "up": true,
+    "down": true,
+    "k": 0,
+    "bits": 15,
+    "nor_count": 21,
+    "starts": 32768,
+    "restricted": null,
+    "day": 17560,
+    "day_share": 0.5359,
+    "floor_clock_kept": 18912,
+    "roof_clock_kept": 30080,
+    "only_floor": 1352,
+    "only_roof": 12520,
+    "floor_frozen": 32,
+    "roof_frozen": 816,
+    "floor_periods": {
+     "1": 32,
+     "2": 13824,
+     "6": 18912
+    },
+    "roof_periods": {
+     "1": 816,
+     "2": 336,
+     "4": 1536,
+     "8": 30080
+    },
+    "joint_cycles": 159,
+    "cycles_by_length": {
+     "1": 1,
+     "2": 10,
+     "4": 9,
+     "6": 4,
+     "8": 69,
+     "12": 6,
+     "24": 60
+    },
+    "valve_entry": "nand"
+   }
+  ],
+  "entry_kinds": {
+   "erase": "target gate <- NOR(pred, link); rest link 0, active link 1 writes 0; 1 NOR; one tick",
+   "nand": "target gate <- NAND(pred, link); rest link 1, active link 0 writes 1; 4 NORs read within the tick (clocked: NOT NOR(NOT pred, NOT link), which in a ring of NOT gates is an erase entry one gate earlier fed NOT link, one extra NOR and one extra tick on the link)",
+   "or": "target gate <- OR(NOT pred, link); rest link 0, active link 1 writes 1; 2 NORs (NOR then NOT); clocked, NOT pred is the ring gate before, so this IS an erase entry at that gate followed by a plain ring gate",
+   "xor": "target gate <- NOT(pred XOR link) = (NOT pred) XOR link; rest link 0, active link 1 flips; 4 NORs read within the tick; no layered NOR circuit computes it from inputs of one age (each layer of NORs flips monotone/antimonotone), so clocked it mixes ticks"
+  },
+  "valve": "l0 = valve(l1, src) (NAND or NOR as one gate), l1 = NOT l0, target gate 0 <- NOR(pred, l1) (NandLoop); valve_entry nand: target gate 0 <- NAND(pred, l1)"
+ },
+ "variables_used": {
+  "FLOOR_RING": 3,
+  "ROOF_RING": 8,
+  "FLOOR_CLOCK": 6,
+  "ROOF_CLOCK": 8,
+  "DAY": 24,
+  "RING_WIRING": "W1",
+  "LINK_ENTRY": "NOR second input",
+  "VALVE_NAND": true,
+  "HUB_RING": 5,
+  "GEN_RING": 3,
+  "RETURN_LENGTHS_KEPT": [
+   3,
+   5,
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   15,
+   17,
+   18
+  ],
+  "BRIDGE_LENGTHS_DAY": [
+   3,
+   4,
+   8
+  ],
+  "ONE_WAY_BRIDGES": [
+   5,
+   7
+  ],
+  "TOUCH_DISTANCES": [
+   0,
+   2,
+   4
+  ],
+  "NEUTRINO_ONE_WAY": true,
+  "_file": "registry/variables.json"
+ },
+ "secs": 129.7
+}

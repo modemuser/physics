@@ -1,0 +1,9 @@
+A. C1 empty cells (1965): largest |change over two steps - lap(omega)| = 0.0e+00
+   C2 Gauss: lap(omega) summed over the set: 1.07e-14 (matter's part -2.226698e-01, empty cells' part 2.226698e-01)
+   C3 energy equation's left side in empty cells: from -1.314650e-04 to -1.128781e-04; 12 Gamma^2 - Gamma alpha/(2 omega^5): from -1.314650e-04 to -1.128781e-04; ratio (mean) 1.0000; first-order term over second-order: 228
+   C4 rate the energy equation would need: 3.2734e-03; Gamma 2.1703e-04; ratio 15.1  (alpha, omega far away: 0.2611, 0.7389)
+B. C1 empty cells (1829): largest |change over two steps - lap(omega)| = 0.0e+00
+   C2 Gauss: lap(omega) summed over the set: -1.11e-15 (matter's part -8.080636e-02, empty cells' part 8.080636e-02)
+   C3 energy equation's left side in empty cells: from 8.827743e-07 to 2.550158e-06; 12 Gamma^2 - Gamma alpha/(2 omega^5): from 8.827743e-07 to 2.550158e-06; ratio (mean) 1.0000; first-order term over second-order: 1
+   C4 rate the energy equation would need: 1.0112e-03; Gamma 1.0603e-03; ratio 1.0  (alpha, omega far away: 0.0208, 0.9792)
+C4 ratio A over ratio B: 15.82; sqrt(Gamma_B/Gamma_A) = 2.21

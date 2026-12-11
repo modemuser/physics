@@ -1,0 +1,52 @@
+{
+ "conj V_L(k,nu) - V_L(k,-nu)": 0.0,
+ "conj V_R(k,nu) - V_R(k,-nu)": 0.0,
+ "Phi = mirror of node 8: involution (kR=+k,pitch -1)": 1.319485001705613e-15,
+ "Phi = mirror of node 8: involution (kR=+k,pitch +1)": 1.056924956811776,
+ "Phi = mirror of node 8: |Phi F_L Phi^T - F_R^-1| (stack)": 0.0,
+ "mirror of node 8 equals the orbit reflection fixing copy 1 on all 64 labels": true,
+ "number of e in M+ with e + s8(e) a Higgs-shaped root (of 64)": 0,
+ "number of e in M+ with e + s8(e) a root (any) (of 64)": 0,
+ "K sv, Phi=s8, stack hands": [
+  0.001628,
+  0.336646,
+  4.458062,
+  5.661726
+ ],
+ "M_R - Phi M_L Phi^T (should be 0 when the involution holds)": 0.0,
+ "K sv, Phi=1, stack hands": [
+  0.00552,
+  0.105615,
+  4.458062,
+  5.32292
+ ],
+ "d omega / dk along (1,1,1)/sqrt3 at k=0, nu=2/3, by branch, by m": {
+  "0.035": {
+   "0": 6.103395566725567e-08,
+   "1": -0.00023706922924748852,
+   "2": 0.0036374928930049677
+  },
+  "0.07": {
+   "0": 2.4505175666433843e-07,
+   "1": -0.0009478915458105419,
+   "2": 0.013201759935799195
+  },
+  "0.14": {
+   "0": 9.811262913217433e-07,
+   "1": -0.003785432236003139,
+   "2": 0.04022837905515164
+  },
+  "0.5": {
+   "0": 1.251795889167795e-05,
+   "1": -0.047103961439143305,
+   "2": 0.07754472566068316
+  }
+ },
+ "dsigma_0/dkappa at kappa=-2/3 (sigma_n=0.00163)": 0.02794321962303579,
+ "dsigma_1/dkappa at kappa=-2/3 (sigma_n=0.33665)": -0.5223737805398754,
+ "dsigma_2/dkappa at kappa=-2/3 (sigma_n=5.66173)": 0.4944305608933774,
+ "k.s_1 for khat = fl_1/sqrt3": 0.8660254037844388,
+ "k.s_2 for khat = fl_2/sqrt3": -0.2886751345948129,
+ "k.s_3 for khat = fl_3/sqrt3": -0.2886751345948129,
+ "k.s_4 for khat = fl_4/sqrt3": -0.2886751345948129
+}

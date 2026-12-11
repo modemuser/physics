@@ -1,0 +1,18 @@
+15:59:15 tick granularity: eps scan and ticked gates
+  fall eps=0.025 a=48 axis m=1.0 w=4: lambda_ray = 0.9985 ± 0.0001 [match]; vs GR rays 0.9661; g/gN 0.977 (rays 0.956); edge 0.0e+00; 168+7s
+  fall eps=0.025 a=48 axis m=2.0 w=4: lambda_ray = 0.9969 ± 0.0001 [match]; vs GR rays 0.9604; g/gN 0.971 (rays 0.964); edge 0.0e+00; 59+8s
+  fall eps=0.05 a=48 axis m=1.0 w=4: lambda_ray = 0.9980 ± 0.0001 [match]; vs GR rays 0.9656; g/gN 0.977 (rays 0.956); edge 0.0e+00; 101+7s
+  fall eps=0.05 a=48 axis m=2.0 w=4: lambda_ray = 0.9945 ± 0.0001 [match]; vs GR rays 0.9581; g/gN 0.971 (rays 0.964); edge 0.0e+00; 41+8s
+  fall eps=0.1 a=48 axis m=1.0 w=4: lambda_ray = 0.9949 ± 0.0001 [match]; vs GR rays 0.9626; g/gN 0.975 (rays 0.956); edge 0.0e+00; 51+7s
+  fall eps=0.1 a=48 axis m=2.0 w=4: lambda_ray = 0.9839 ± 0.0001 [match]; vs GR rays 0.9479; g/gN 0.961 (rays 0.964); edge 0.0e+00; 19+8s
+  fall eps=0.15 a=48 axis m=1.0 w=4: lambda_ray = 0.9900 ± 0.0001 [match]; vs GR rays 0.9578; g/gN 0.971 (rays 0.956); edge 0.0e+00; 43+9s
+  fall eps=0.15 a=48 axis m=2.0 w=4: lambda_ray = 0.9661 ± 0.0001 [fails]; vs GR rays 0.9307; g/gN 0.943 (rays 0.964); edge 0.0e+00; 18+8s
+  fall eps=0.2 a=48 axis m=1.0 w=4: lambda_ray = 0.9829 ± 0.0001 [match]; vs GR rays 0.9509; g/gN 0.962 (rays 0.956); edge 0.0e+00; 32+7s
+  fall eps=0.2 a=48 axis m=2.0 w=4: lambda_ray = 0.9414 ± 0.0001 [fails]; vs GR rays 0.9070; g/gN 0.916 (rays 0.964); edge 0.0e+00; 13+7s
+  fall eps=0.3 a=48 axis m=1.0 w=4: lambda_ray = 0.9631 ± 0.0001 [fails]; vs GR rays 0.9318; g/gN 0.944 (rays 0.956); edge 0.0e+00; 25+9s
+  fall eps=0.3 a=48 axis m=2.0 w=4: lambda_ray = 0.8695 ± 0.0001 [fails]; vs GR rays 0.8377; g/gN 0.847 (rays 0.964); edge 0.0e+00; 11+7s
+  fall TICKED(random) eps=0.05 a=48 axis m=2.0 w=4: lambda_ray = 0.8073 ± 0.0011 [fails]; vs GR rays 0.7776; g/gN 0.726 (rays 0.964); edge 0.0e+00; 49+7s
+  fall TICKED(random) eps=0.1 a=48 axis m=2.0 w=4: lambda_ray = 0.7633 ± 0.0008 [fails]; vs GR rays 0.7353; g/gN 0.657 (rays 0.964); edge 0.0e+00; 26+8s
+  fall TICKED(zero) eps=0.05 a=48 axis m=2.0 w=4: lambda_ray = 0.9166 ± 0.0007 [fails]; vs GR rays 0.8830; g/gN 0.801 (rays 0.964); edge 0.0e+00; 42+7s
+  fall TICKED(zero) eps=0.1 a=48 axis m=2.0 w=4: lambda_ray = 0.7583 ± 0.0004 [fails]; vs GR rays 0.7305; g/gN 0.607 (rays 0.964); edge 0.0e+00; 23+9s
+16:13:21 full ticks done in 846s

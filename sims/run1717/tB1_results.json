@@ -1,0 +1,57 @@
+{
+ "I xyz": {
+  "dim": 1
+ },
+ "I zyx": {
+  "dim": 1
+ },
+ "V1 n=x": {
+  "dim": 2,
+  "generic elt eigenvalue multiset (rounded)": null,
+  "min max|J^2+1| in commutant (40 starts)": 6.661338147750939e-16,
+  "closed under product (rank of span incl products)": 2,
+  "centre dim": 2
+ },
+ "II xyz d0": {
+  "dim": 8,
+  "generic elt eigenvalue multiset (rounded)": null,
+  "min max|J^2+1| in commutant (40 starts)": 9.717966902406157e-16,
+  "closed under product (rank of span incl products)": 8,
+  "centre dim": 2
+ },
+ "II xyz d1": {
+  "dim": 16,
+  "generic elt eigenvalue multiset (rounded)": null,
+  "min max|J^2+1| in commutant (40 starts)": 8.881784197001252e-16,
+  "closed under product (rank of span incl products)": 16,
+  "centre dim": 1
+ },
+ "II xyz d2": {
+  "dim": 8,
+  "generic elt eigenvalue multiset (rounded)": null,
+  "min max|J^2+1| in commutant (40 starts)": 8.187894806610529e-16,
+  "closed under product (rank of span incl products)": 8,
+  "centre dim": 2
+ },
+ "II zyx d0": {
+  "dim": 16,
+  "generic elt eigenvalue multiset (rounded)": null,
+  "min max|J^2+1| in commutant (40 starts)": 1.1102230246251565e-15,
+  "closed under product (rank of span incl products)": 16,
+  "centre dim": 1
+ },
+ "II zyx d1": {
+  "dim": 8,
+  "generic elt eigenvalue multiset (rounded)": null,
+  "min max|J^2+1| in commutant (40 starts)": 1.0547118733938987e-15,
+  "closed under product (rank of span incl products)": 8,
+  "centre dim": 2
+ },
+ "II zyx d2": {
+  "dim": 8,
+  "generic elt eigenvalue multiset (rounded)": null,
+  "min max|J^2+1| in commutant (40 starts)": 8.881784197001252e-16,
+  "closed under product (rank of span incl products)": 8,
+  "centre dim": 2
+ }
+}

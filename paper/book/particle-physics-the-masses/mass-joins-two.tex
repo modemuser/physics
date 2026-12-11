@@ -1,0 +1,89 @@
+\section{A mass joins a left-handed root to a right-handed one}\label{mass-joins-two}
+
+We now ask what a mass is in the model, and what the counts can say about it. A mass joins a left-handed half to a right-handed half. In E8 these are two different roots, and they never have the same counts: in the tick's own labels no weak doublet shares its class of counts with a right-handed singlet. So no number read from one root's own bits can be the mass of the walk. Where the two meet, their sum is the opposite of a root with the Higgs's charges, the joining root $h$, and we read the mass as
+
+\[a_L + b_R + h = 0, \qquad m = (\text{the amount on } h)\times(\text{how often left meets right}).\]
+
+The amount on $h$ is a number carried by $h$, the coefficient of its root vector in a mass term; nothing in this chapter fixes it. How often left meets right is counted from the meeting $M_t = \langle W^t a, b\rangle$ of the two roots at tick $t$ of the day, $W$ being the tick.
+
+The first statement is structure: the disjoint counts are a theorem in Lean, and the root $h$ is computed exactly. The second is a reading. Of its two factors the counts give only the second, and it is the same for every generation: over a day each charged kind has one histogram of meetings, whatever its places and colours (Lean). So the generations and their ladder would have to sit in the first factor, the amount on the joining root, and that is not obtained. Whole bits counted over one day do not make the masses, and four amounts counted over many days give no ladder either. This section says what is fixed; the four that follow say what amounts on roots can and cannot give.
+
+\paragraph{Left and right never share their counts}
+Over a day of thirty ticks a root has $E$ empty ticks and $Q$ ticks that carry a bit (the section on the classes of counts). In the tick's own labels:
+
+\begin{center}\begin{tabular}{p{0.5\linewidth}ll}\hline
+kind & hand & $(E, Q)$ \\ \hline
+quark doublet $Q$ & left & $(14, 16)$ \\
+lepton doublet $L$ & left & $(15, 15)$ \\
+$d^c$ & right & $(16, 14)$ \\
+$u^c$ & right & $(18, 12)$ \\
+$e^c$ & right & $(24, 6)$ \\
+\hline\end{tabular}\end{center}
+
+A left root and a right root never have the same pair $(E, Q)$, nor the same list of thirty bits; a root and its opposite have equal counts and opposite day sums. These are theorems in Lean \mk{CRY-1690}. 'Left' here means weak doublet; why the doublets are the left hand is not touched by this.
+
+It follows that every candidate that reads a mass from one root's own count gives the left and the right partner of one particle different values, and none of those tried depends on the generation (computed exactly) \mk{CRY-1575}.
+
+\paragraph{How often left meets right}
+For a left root $a$ and its right partner $b$ let $M_t = \langle W^t a, b\rangle$, $t = 0, \dots, 29$. Every value is $-1$, $0$ or $+1$, and the number of ticks at each value is
+
+\begin{center}\begin{tabular}{p{0.5\linewidth}llll}\hline
+pair & ticks at $-1$ & at $0$ & at $+1$ & pairs of roots \\ \hline
+$L$ with $e^c$ (electron) & 18 & 12 & 0 & 50 \\
+$Q$ with $d^c$ (down type) & 6 & 16 & 8 & 450 \\
+$Q$ with $u^c$ (up type) & 8 & 18 & 4 & 225 \\
+\hline\end{tabular}\end{center}
+
+on every pair of roots of the two kinds, over all five places and all colours. This is a theorem in Lean; the signed sums $-18$, $+2$, $-4$ are the products of the two day sums \mk{CRY-1666}. What is proved is the histogram, not the sequence; the neutrino pair, which has two histograms by relative place, is computed only \mk{CRY-1575}.
+
+Where $M_t = -1$ the sum $a + b$ is a root, colourless, a weak doublet with the Higgs's charges (computed exactly) \mk{CRY-1575}.
+
+\paragraph{The joining roots}
+In the tick's own labels the roots with the Higgs's charges are the lepton-doublet roots: no property beyond the lepton doublet's charges enters their definition. There are 40, four on each of the ten pairs of the five places; 20 are neutral, two on each pair; all 40 have counts $(15, 15)$, day sum $\pm3$, and return to themselves after ten ticks and not before (Lean) \mk{CRY-1664}.
+
+Which generations a neutral one joins depends on how the generations are named. With the generations named through the older labels, a neutral lepton-doublet root $h$ joins a left to a right partner, $a + b + h = 0$, for every pair of different generations and never one generation with itself; $h$ sits on the two other places for the charged leptons and the down type, and on the pair itself for the up type and the neutrinos (Lean, four generations) \mk{CRY-1665}. With the generations named as the three places off the joining root's pair (the next section), the same lepton and down-type joins are diagonal. The statement free of naming is the next section's: a join exists when the five places appear once each \mk{CRY-1665, CRY-1578}.
+
+\paragraph{Counts do not make the ladder}
+Measured mass ratios are used here as a guide only, from the values on file in the records.
+
+Over one day, six definitions of 'the joining root has a bit while left meets right' were written down before computing. Five are blind to the generation: the table over generations is $c\,(J - 1)$, $J$ the matrix of ones, with $c = 9$ for the charged leptons, $7$ for the down type, $6$ for the up type. The sixth, a signed sum, sees the places and reaches ratios of $34.6$ (leptons) and $13.4$ (down type), against $3477$, $891$ and $79909$ measured between the heaviest and the lightest; and it changes with which place is called the fifth (computed exactly) \mk{CRY-1578}.
+
+Over many days, four named amounts on a joining root were computed for the joins of four generations \mk{CRY-1673}:
+
+\begin{itemize}
+\item the root's level after $n$ days: the same on every pair, blind;
+\item clock factors along its path, read as $e^{aC}$ with a free constant: tick by tick the sum of levels gives $C = \tfrac{33}{2} - 6(i + j)$ for the charged leptons and the down type and $\tfrac{39}{2} - 6(i + j)$ for the up type and the neutrinos, $i, j$ the two generations counted from nought. $C$ is additive in $i$ and $j$, and the two largest singular values of the table stay within a factor of three for every $a$, against $16.8$ between the $\tau$ and the muon;
+\item ticks on which levels coincide: for the charged kinds bounded (on the joining root $7, 6, 4, 4, 2, 1$ on the six pairs, unchanged between one day and ten);
+\item the sum over the four frames of the turn of four: $-6$ or $+6$ on every pair, blind.
+\end{itemize}
+So: blind, or bounded, or an exponential whose two largest values stay close (the counts exact, the singular values in digits). All predictions written before the run were of failure, and held \mk{CRY-1673}.
+
+No number of one root that the tick keeps can tell three places apart: the tick carries $Q$, $u^c$ and $e^c$ round all five places in one orbit, and $d^c$ and $L$ in two (neighbouring pairs and the others). With one joining root, undirected numbers of a mass term see two of its three generations; the tick's direction sees three: $\langle a, Wb\rangle - \langle b, Wa\rangle = -1, 0, +1$, and the phase on the ring of five $\pm 3\pi/5$, $0$, for each of the ten pairs (computed \mk{CRY-1716}). A label with an order and no sizes.
+
+On the links the frames of left, right and joining root add to nought: the body of left and right is minus the joining root's frame (computed \mk{CRY-1722}).
+
+\paragraph{What else was tried for the ladder}
+Many probes followed, almost all negative, each kept as a computed record with measured values used as a guide only. What they say:
+
+\begin{itemize}
+\item No number of one root, and no undirected number of a joined pair, tells three generations apart or gives a hierarchy; for one root kept by the tick this is forced (nine candidates) \mk{CRY-1720}. A mass term as a closed triangle of frames, $v(h) = -(v(a) + v(b))$, gives in the older labels $m^2 = \tfrac34 T^2 - |s_i + s_j|^2 = 4$ or $8$ for every kind, with no amount \mk{CRY-1736}. In the tick's own labels the ten neutral joining roots have $m^2$ a function of the class of their two places under the reversal $(1\,4)(2\,3)$; one is space-like (the pair $\{2,3\}$), one pure time ($\{1,4\}$), and the three generations left by any pair always differ in own time \mk{CRY-1739}. The 128 matter roots as moving bodies have rapidities of order $0.15$ to $0.5$ ($\tanh^2 = 5/243, 5/147, 5/75, 5/27$); a mass term is a flat $1+1$ triangle whose rapidities add, and no spread of orders of magnitude arises \mk{CRY-1744}.
+\item A joining amount and mover amounts as one operator: a heavy state's wave falls by $\epsilon_s/v$ per step round the pentagon and the light masses do not; the left-right term is antisymmetric, $(r, r, 0)$ at $\epsilon^2/v$; with the mirrors one up-type mass comes as $2\epsilon_s\epsilon_d/v$ \mk{CRY-1749}. The three masses are not one number through the modem: the walk's angle read as the counts' half angle ($\sin^2 m = Q/30$) gives $\pi/4$ for the lepton doublets, and equal amounts give spectra fixed only up to signs \mk{CRY-1750}.
+\item For every value of the amounts on file, lepton and down are equal in each bracket table, and the up type has a zero or an equal pair in all but class C; in class C the down masses are $(u_1 - u_2,\ u_B,\ \sqrt{u_B^2 + u_1^2 + u_2^2 - u_1u_2})$ with one mixing angle $\tan = \sqrt{u_2/u_1}$; measured, all fail \mk{CRY-1751}. A charged lepton and a down quark have the same joining root and the same sum of legs; they differ only in how that sum is split into left and right \mk{CRY-1755}. Class C read leg by leg: 38 ways to multiply an entry by a quantity of one leg all break lepton = down, and none passes the measured values \mk{CRY-1758}.
+\item Growth weights on the lepton-down split carry no order-free rapidity law, and the colour trace brings the scale to order one with 8 of 3330 passing \mk{CRY-1767}. Over several storeys the class C structure is preserved (0 of 12,210 broken) and the CKM matrix of the form $1 + (2\times2)$ has $J = 0$ for all 60 placements and 39,960 cases \mk{CRY-1770, CRY-1774}. Bilinear pairings in a pocket of E38 lift the plain five-minus-two to rank 3 without mirrors and break lepton = down, and fixed-label spectra depend on the Coxeter order and fail unit-amount fits (0 of 56,828) \mk{CRY-1772}. The Copy-4 Schur decoupling splits lepton = down and the CKM matrix but gives at most one large gap (0 of 280 double-hierarchical) \mk{CRY-1777}. Later fitted scans reach deviations of $1.18\times$ on nine masses alone and $2.93\times$ with the CKM matrix (the mass-CKM wall), $2.04\times$ to $3.09\times$ in other variants, and $2.64\times$ to $4.06\times$ with the modem; these are fits with chosen operators and do not amount to a derivation \mk{CRY-1779, CRY-1780, CRY-1781, CRY-1782, CRY-1786, CRY-1787}.
+\item Exact and in Lean, apart from the fits: the split of the 240 roots of E8 into two shells of 120 whose projected squared norms are in the ratio $\varphi^{2}$, the covariance of the colour gluon transport, and the separation of the five-place vertices \mk{CRY-1790}.
+\end{itemize}
+\paragraph{The reading}
+We read a mass as the amount on the joining root times how often left meets right. The walk's two chiralities are then the doublet and the singlet, and the swap between them is the joining root \mk{CRY-1575}. This is a reading, not a theorem: the records hold no walk in which the swap acts on exactly the joining ticks.
+
+\paragraph{What is open}
+\begin{itemize}
+\item The amount on the joining root. Nothing here fixes it, and the hierarchy of the generations is not obtained.
+\item A lead, kept: the tick-by-tick sum of levels is the first count on a joining root that differs from pair to pair and grows with the days. It is additive in the two places, and any amounts on roots give equal pairs of masses in any case (the section on the Higgs and the neutrinos), so no amount of this form reaches the ladder \mk{CRY-1673}.
+\item One candidate orders the kinds but not the generations: $\sin m = |f f'|/30$ with $f, f'$ the two day sums gives the neutrino nought, the down type $1/15$, the up type $2/15$ and the electron $3/5$: the neutrino without mass, but the electron above the quarks, the same for every generation \mk{CRY-1575}.
+\item All of this is in the standard order of the nine reflections and the tick's own labels; other orders were not run.
+\end{itemize}
+
+\paragraph{What is shown, and what is not}
+Proved in Lean: no doublet shares its counts or its thirty bits with a right-handed singlet \mk{L CRY-1690}; the histogram of meetings of a left with a right partner for each charged kind, whatever the places and colours \mk{L CRY-1666}; the 40 lepton-doublet roots of the tick's own labels, four on each of the ten pairs of places, 20 of them neutral, all with counts $(15, 15)$, day sum $\pm3$ and ring length 10 \mk{L CRY-1664}; and that, with generations read through the carrier of the labels, a neutral lepton-doublet root joins every pair of different generations and never one generation with itself \mk{L CRY-1665}. Computed exactly: that where left meets right the sum is a root with the Higgs's charges, and that five of six definitions of whole bits over a day are blind to the generation while the sixth reaches ratios of about 35, against the thousands measured \mk{C CRY-1575, CRY-1578}. Computed in digits: that four named amounts over many days give no ladder \mk{D CRY-1673}. A reading: that a mass is the amount on the joining root times how often left meets right \mk{R CRY-1575}.
+
+What stays open is the amount on the joining root; the hierarchy of the generations is not obtained (blank 66).

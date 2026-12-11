@@ -1,0 +1,48 @@
+1. Exact E12 checks on time wire w = n_1 + n_2 + n_3 + n_4:
+   <lambda, w> across all 240 E8 roots: ['0']
+   <n_j, w> for j=1..4: ['-3', '-3', '-3', '-3']
+   SM electric charges Q: {'e_L': '-1', '-e_L (e+)': '1', 'nu_L': '0', 'u_L': '2/3'}
+   <e_L + n_1, e_L + n_2> = 1 (single link neighbours pair positively +1)
+   <e_L + n_1, e_L + n_2+n_3+n_4> = -1; <e_L + n_1, e_L + 2 n_2 + n_3> = -1 (run 1818 negative pairing -1)
+
+2. Static 2nd-order & exact eigenenergy shifts (N=16, m_c=0.25, g=0.03, NO sign typed in):
+   [Reference: positive-norm photon eta=+1 (Batch 7 sign)]
+     r   dE(e-e-)     dE(e-e+)     cross(e-e-)    diff(e-e- - e-e+)/2
+     0  -0.0039575   +0.0000000   -0.0019933   -0.0019788
+     1  -0.0028489   -0.0011181   -0.0008743   -0.0008654
+     2  -0.0025169   -0.0014526   -0.0005386   -0.0005321
+     3  -0.0023456   -0.0016250   -0.0003653   -0.0003603
+     4  -0.0022440   -0.0017272   -0.0002624   -0.0002584
+     5  -0.0021810   -0.0017904   -0.0001986   -0.0001953
+
+   [Candidate A: negative-norm constraint eta=-1 coupled to electric charge Q (PUT IN)]
+     (Interaction dE_int(r) = dE(q1,q2;r) - 2*dE(q1,0;r) subtracts single-particle self-energy):
+     r   dE(e-e-)     dE(e-e+)     dE_int(e-e-)   dE_int(e-e+)   dE_int(e-nu)   max|Im(E)|
+     0  +0.0040167   +0.0000000   +0.0020197     -0.0019970     +0.0000000     4.1e-28
+     1  +0.0028869   +0.0011198   +0.0008899     -0.0008771     +0.0000000     2.0e-16
+     2  +0.0025474   +0.0014567   +0.0005504     -0.0005403     +0.0000000     2.1e-16
+     3  +0.0023719   +0.0016310   +0.0003749     -0.0003660     +0.0000000     2.4e-16
+     4  +0.0022676   +0.0017347   +0.0002706     -0.0002623     +0.0000000     2.1e-16
+     5  +0.0022029   +0.0017991   +0.0002059     -0.0001979     +0.0000000     2.2e-16
+
+   [Candidate B: negative-norm constraint eta=-1 coupled to E12 time wire w = -3T (NOT put in)]
+     (B1) Walk reading (both walkers move forward in time, T=+1 for e-, e+, nu):
+       r=0: dE(e-e-)=+0.0387868, dE(e-e+)=+0.0387868, dE(e-nu)=+0.0387868, diff(e-e- - e-e+)=+0.00e+00
+       r=1: dE(e-e-)=+0.0276058, dE(e-e+)=+0.0276058, dE(e-nu)=+0.0276058, diff(e-e- - e-e+)=+0.00e+00
+       r=2: dE(e-e-)=+0.0242095, dE(e-e+)=+0.0242095, dE(e-nu)=+0.0242095, diff(e-e- - e-e+)=+0.00e+00
+       r=3: dE(e-e-)=+0.0224406, dE(e-e+)=+0.0224406, dE(e-nu)=+0.0224406, diff(e-e- - e-e+)=+0.00e+00
+     (B2) Momentum anti-root reading (T(e-)=+1, T(e+)=-1, T(nu)=+1):
+       r=0: dE(e-e-)=+0.0387868, dE(e-e+)=+0.0000000, dE(e-nu)=+0.0387868, dE(e-e-)-dE(e-nu)=+0.00e+00
+       r=1: dE(e-e-)=+0.0276058, dE(e-e+)=+0.0101429, dE(e-nu)=+0.0276058, dE(e-e-)-dE(e-nu)=+0.00e+00
+       r=2: dE(e-e-)=+0.0242095, dE(e-e+)=+0.0132599, dE(e-nu)=+0.0242095, dE(e-e-)-dE(e-nu)=+0.00e+00
+       r=3: dE(e-e-)=+0.0224406, dE(e-e+)=+0.0149045, dE(e-nu)=+0.0224406, dE(e-e-)-dE(e-nu)=+0.00e+00
+
+3. Full discrete-time Krein-unitary Fock walk (fock1d F_2 + F_3, N=10, m_f=1.25, m_c=0.55, g=0.03):
+   Unperturbed baseline (g=0) mean_E - 2m_f = +0.083792, min_dE = +0.000000
+   Hermitian ref (eta=+1) e-e-             : |eig|-1 max=2.7e-14, shift(mean)=-0.001255, split(r=0 - r=N/2)=-0.000658
+   Hermitian ref (eta=+1) e-e+             : |eig|-1 max=2.6e-14, shift(mean)=-0.000620, split(r=0 - r=N/2)=+0.000662
+   Candidate A (Q, eta=-1) e-e-            : |eig|-1 max=3.2e-14, shift(mean)=+0.001263, split(r=0 - r=N/2)=+0.000668
+   Candidate A (Q, eta=-1) e-e+            : |eig|-1 max=3.8e-14, shift(mean)=+0.000623, split(r=0 - r=N/2)=-0.000664
+   Candidate A (Q, eta=-1) e-nu            : |eig|-1 max=2.8e-14, shift(mean)=+0.000471, split(r=0 - r=N/2)=+0.000000
+   Candidate B (w=-3T) fwd e-e-/e-e+/e-nu  : |eig|-1 max=3.1e-14, shift(mean)=+0.011673, split(r=0 - r=N/2)=+0.006371
+   Candidate B (w=-3T) opp-T e-e+          : |eig|-1 max=4.2e-14, shift(mean)=+0.005705, split(r=0 - r=N/2)=-0.006054

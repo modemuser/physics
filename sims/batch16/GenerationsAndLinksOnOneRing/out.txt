@@ -1,0 +1,151 @@
+=== (a) eps_5 - theta as an E8 weight (E12 and E13) ===
+E12 (ring 9): eps_5 - theta E8-part simple coords = ['-10/9', '-5/3', '-20/9', '-10/3', '-8/3', '-2', '-4/3', '-2/3']
+  link part = ['1/9', '1/9', '1/9', '1/9']; E8 norm^2 = 10/27; full norm^2 = 2/9
+  fundamental weight coords <alpha_i, eps_5 - theta> = ['0', '0', '0', '-1/9', '0', '0', '0', '0']
+  distinct pairings with 240 E8 roots (13): ['-2/3', '-5/9', '-4/9', '-1/3', '-2/9', '-1/9', '0', '1/9', '2/9', '1/3', '4/9', '5/9', '2/3']
+  integer pairings: 28 of 240 roots
+  Reading A kinds/places with ALL integer pairings (0 groups): {}
+  Reading A sample fractional groups (first 8 of 83): {'L@(0, 1)': {'-1/9': 1, '-4/9': 1}, 'L@(0, 2)': {'-2/9': 1, '-5/9': 1}, 'L@(0, 3)': {'-1/9': 1, '2/9': 1}, 'L@(0, 4)': {'1/9': 1, '-2/9': 1}, 'L@(1, 2)': {'-1/3': 1, '-2/3': 1}, 'L@(1, 3)': {'-2/9': 1, '1/9': 1}, 'L@(1, 4)': {'0': 1, '-1/3': 1}, 'L@(2, 3)': {'-1/3': 1, '0': 1}}
+  Reading B name[copy] with ALL integer pairings (14 groups): {'-e^c[-3]': {'0': 1}, '-e^c[-2]': {'0': 1}, '-e^c[-1]': {'0': 1}, '-nu^c[-3]': {'0': 1}, '-nu^c[-2]': {'0': 1}, '-nu^c[-1]': {'0': 1}, 'W_boson[None]': {'0': 2}, 'e^c[1]': {'0': 1}, 'e^c[2]': {'0': 1}, 'e^c[3]': {'0': 1}, 'gluon[None]': {'0': 6}, 'nu^c[1]': {'0': 1}, 'nu^c[2]': {'0': 1}, 'nu^c[3]': {'0': 1}}
+E13 (ring 10): eps_5 - theta E8-part simple coords = ['-1', '-3/2', '-2', '-3', '-12/5', '-9/5', '-6/5', '-3/5']
+  link part = ['1/10', '1/10', '1/10', '1/10', '1/10']; E8 norm^2 = 3/10; full norm^2 = 1/10
+  fundamental weight coords <alpha_i, eps_5 - theta> = ['0', '0', '0', '-1/10', '0', '0', '0', '0']
+  distinct pairings with 240 E8 roots (13): ['-3/5', '-1/2', '-2/5', '-3/10', '-1/5', '-1/10', '0', '1/10', '1/5', '3/10', '2/5', '1/2', '3/5']
+  integer pairings: 28 of 240 roots
+  Reading A kinds/places with ALL integer pairings (0 groups): {}
+  Reading A sample fractional groups (first 8 of 83): {'L@(0, 1)': {'-1/10': 1, '-2/5': 1}, 'L@(0, 2)': {'-1/5': 1, '-1/2': 1}, 'L@(0, 3)': {'-1/10': 1, '1/5': 1}, 'L@(0, 4)': {'1/10': 1, '-1/5': 1}, 'L@(1, 2)': {'-3/10': 1, '-3/5': 1}, 'L@(1, 3)': {'-1/5': 1, '1/10': 1}, 'L@(1, 4)': {'0': 1, '-3/10': 1}, 'L@(2, 3)': {'-3/10': 1, '0': 1}}
+  Reading B name[copy] with ALL integer pairings (14 groups): {'-e^c[-3]': {'0': 1}, '-e^c[-2]': {'0': 1}, '-e^c[-1]': {'0': 1}, '-nu^c[-3]': {'0': 1}, '-nu^c[-2]': {'0': 1}, '-nu^c[-1]': {'0': 1}, 'W_boson[None]': {'0': 2}, 'e^c[1]': {'0': 1}, 'e^c[2]': {'0': 1}, 'e^c[3]': {'0': 1}, 'gluon[None]': {'0': 6}, 'nu^c[1]': {'0': 1}, 'nu^c[2]': {'0': 1}, 'nu^c[3]': {'0': 1}}
+  Note: eps_1..eps_5 differ by E8 roots, so <r, eps_a - theta> mod 1 is identical for all a = 1..5!
+
+=== (b) H_12 action on E8 roots (126 staying vs 114 leaving) ===
+H_12: stay = 126, leave = 114
+  Leaving roots whose E8-part in split basis is a root of E8: 114 / 114; E8=0: 0
+  Distinct link parts n_1..n_4 on leaving roots: {(0, 0, 0, 1): 56, (0, 0, 0, -1): 56, (0, 0, 0, 2): 1, (0, 0, 0, -2): 1}
+  Reading A matter roots touching place 4 (57 roots):
+    r=  2 L@(1, 4)(Q=-1)         -> STAY  | E8: Lbar@(1, 4)(Q=1)       | links: [0, 0, 0, 0]
+    r=  3 Lbar@(1, 4)(Q=1)       -> STAY  | E8: L@(1, 4)(Q=-1)         | links: [0, 0, 0, 0]
+    r=  5 dbar@(2, 4)(Q=-1/3)    -> STAY  | E8: ubar(u)@(0,)(Q=2/3)    | links: [0, 0, 0, 0]
+    r=  6 d^c@(2, 4)(Q=1/3)      -> STAY  | E8: u^c@(0,)(Q=-2/3)       | links: [0, 0, 0, 0]
+    r= 15 u^c@(4,)(Q=-2/3)       -> LEAVE | E8: d^c@(0, 3)(Q=1/3)      | links: [0, 0, 0, -1]
+    r= 26 d^c@(1, 4)(Q=1/3)      -> STAY  | E8: d^c@(0, 2)(Q=1/3)      | links: [0, 0, 0, 0]
+    r= 27 Lbar@(2, 4)(Q=1)       -> STAY  | E8: Lbar@(0, 3)(Q=0)       | links: [0, 0, 0, 0]
+    r= 32 L@(2, 4)(Q=-1)         -> STAY  | E8: L@(0, 3)(Q=0)          | links: [0, 0, 0, 0]
+    r= 33 dbar@(1, 4)(Q=-1/3)    -> STAY  | E8: dbar@(0, 2)(Q=-1/3)    | links: [0, 0, 0, 0]
+    r= 44 d^c@(0, 4)(Q=1/3)      -> STAY  | E8: d^c@(0, 1)(Q=1/3)      | links: [0, 0, 0, 0]
+    r= 46 L@(0, 4)(Q=-1)         -> STAY  | E8: Lbar@(2, 4)(Q=1)       | links: [0, 0, 0, 0]
+    r= 51 Q@(4,)(Q=-1/3)         -> STAY  | E8: Q@(0,)(Q=2/3)          | links: [0, 0, 0, 0]
+    r= 60 Qbar@(4,)(Q=1/3)       -> STAY  | E8: Qbar@(0,)(Q=-2/3)      | links: [0, 0, 0, 0]
+    r= 65 Lbar@(0, 4)(Q=1)       -> STAY  | E8: L@(2, 4)(Q=-1)         | links: [0, 0, 0, 0]
+    r= 67 dbar@(0, 4)(Q=-1/3)    -> STAY  | E8: dbar@(0, 1)(Q=-1/3)    | links: [0, 0, 0, 0]
+    r= 72 d^c@(0, 4)(Q=1/3)      -> LEAVE | E8: d^c@(0, 1)(Q=1/3)      | links: [0, 0, 0, 1]
+    r= 74 e^c@(4,)(Q=1)          -> LEAVE | E8: nu^c/singlet@(0, 3)(Q=0) | links: [0, 0, 0, 1]
+    r= 76 Q@(4,)(Q=-1/3)         -> LEAVE | E8: Q@(0,)(Q=2/3)          | links: [0, 0, 0, 1]
+    r= 77 d^c@(1, 4)(Q=1/3)      -> LEAVE | E8: d^c@(0, 2)(Q=1/3)      | links: [0, 0, 0, 1]
+    r= 85 Q@(4,)(Q=2/3)          -> STAY  | E8: Q@(0,)(Q=-1/3)         | links: [0, 0, 0, 0]
+    r= 86 d^c@(2, 4)(Q=1/3)      -> LEAVE | E8: u^c@(0,)(Q=-2/3)       | links: [0, 0, 0, 1]
+    r= 87 u^c@(4,)(Q=-2/3)       -> STAY  | E8: d^c@(0, 3)(Q=1/3)      | links: [0, 0, 0, 0]
+    r= 89 d^c@(3, 4)(Q=1/3)      -> STAY  | E8: d^c@(0, 4)(Q=1/3)      | links: [0, 0, 0, 0]
+    r= 96 L@(3, 4)(Q=0)          -> LEAVE | E8: Lbar@(1, 2)(Q=0)       | links: [0, 0, 0, -1]
+    ... (57 total; summary of stay/leave on place 4: Counter({'STAY': 31, 'LEAVE': 26}))
+  Top Reading A transitions on leaving roots (kind@place -> kind'@place', link):
+      3x  X@() -> Qbar@(3,)  + links (0, 0, 0, 1)
+      3x  X@() -> Q@(3,)  + links (0, 0, 0, -1)
+      2x  Q@(1,) -> Q@(2,)  + links (0, 0, 0, 1)
+      2x  ubar(u)@(4,) -> dbar@(0, 3)  + links (0, 0, 0, 1)
+      2x  u^c@(4,) -> d^c@(0, 3)  + links (0, 0, 0, -1)
+      2x  Qbar@(1,) -> Qbar@(2,)  + links (0, 0, 0, -1)
+      2x  ubar(u)@(3,) -> dbar@(3, 4)  + links (0, 0, 0, 1)
+      2x  Qbar@(2,) -> X@()  + links (0, 0, 0, -1)
+      2x  Q@(2,) -> X@()  + links (0, 0, 0, 1)
+      2x  u^c@(3,) -> d^c@(3, 4)  + links (0, 0, 0, -1)
+      2x  Q@(0,) -> Q@(1,)  + links (0, 0, 0, 1)
+      2x  Qbar@(0,) -> Qbar@(1,)  + links (0, 0, 0, -1)
+      2x  ubar(u)@(2,) -> ubar(u)@(3,)  + links (0, 0, 0, 1)
+      2x  Q@(4,) -> Q@(0,)  + links (0, 0, 0, 1)
+      2x  ubar(u)@(1,) -> dbar@(2, 3)  + links (0, 0, 0, 1)
+      2x  gluon@() -> gluon@()  + links (0, 0, 0, 1)
+      2x  ubar(u)@(0,) -> dbar@(1, 3)  + links (0, 0, 0, 1)
+      2x  u^c@(0,) -> d^c@(1, 3)  + links (0, 0, 0, -1)
+      2x  gluon@() -> gluon@()  + links (0, 0, 0, -1)
+      2x  u^c@(1,) -> d^c@(2, 3)  + links (0, 0, 0, -1)
+  Top Reading B transitions on leaving roots (name[cp] -> name'[cp'], link):
+      6x  other_triplet_or_10_6[None] -> other_triplet_or_10_6[None]  + links (0, 0, 0, 1)
+      6x  other_triplet_or_10_6[None] -> other_triplet_or_10_6[None]  + links (0, 0, 0, -1)
+      4x  Higgs_10_6[None] -> Higgs_10_6[None]  + links (0, 0, 0, 1)
+      4x  Higgs_10_6[None] -> Higgs_10_6[None]  + links (0, 0, 0, -1)
+      3x  leptoquark_3_2[None] -> -d[-4]  + links (0, 0, 0, 1)
+      3x  leptoquark_3_2[None] -> -u[-4]  + links (0, 0, 0, 1)
+      3x  leptoquark_3_2[None] -> u[4]  + links (0, 0, 0, -1)
+      3x  leptoquark_3_2[None] -> d[4]  + links (0, 0, 0, -1)
+      3x  other_triplet_or_10_6[None] -> -u^c[-4]  + links (0, 0, 0, 1)
+      3x  other_triplet_or_10_6[None] -> u^c[4]  + links (0, 0, 0, -1)
+      3x  -u^c[-1] -> -d^c[-4]  + links (0, 0, 0, 1)
+      3x  u^c[1] -> d^c[4]  + links (0, 0, 0, -1)
+      3x  -u^c[-2] -> other_triplet_or_10_6[None]  + links (0, 0, 0, 1)
+      3x  u^c[2] -> other_triplet_or_10_6[None]  + links (0, 0, 0, -1)
+      3x  d[4] -> u[3]  + links (0, 0, 0, 1)
+      3x  u[4] -> d[3]  + links (0, 0, 0, 1)
+      3x  d^c[4] -> u^c[3]  + links (0, 0, 0, 1)
+      3x  other_triplet_or_10_6[None] -> d^c[3]  + links (0, 0, 0, 1)
+      3x  -u^c[-3] -> other_triplet_or_10_6[None]  + links (0, 0, 0, 1)
+      3x  u^c[3] -> other_triplet_or_10_6[None]  + links (0, 0, 0, -1)
+
+=== (c) Exact comparison of H_n's 126/114 with CRY-1106's bit g ===
+  H_10: |stay|=126, same as H_12=True, same as g_W==0: False, g_H8==0: True, <r,alpha_4>==0: False
+    exact orthogonal E8 root(s) defining stay set: [[-2, -3, -4, -6, -4, -3, -2, -1], [2, 3, 4, 6, 4, 3, 2, 1]]
+    Reading A label of orth root: X@()(Q=1/3); Reading B: e^c[cp=4,Q=1]
+    Overlap with g_W == 0 (72/126), with g_a4 == 0 (72/126)
+  H_11: |stay|=126, same as H_12=True, same as g_W==0: False, g_H8==0: True, <r,alpha_4>==0: False
+    exact orthogonal E8 root(s) defining stay set: [[-2, -3, -4, -6, -4, -3, -2, -1], [2, 3, 4, 6, 4, 3, 2, 1]]
+    Reading A label of orth root: X@()(Q=1/3); Reading B: e^c[cp=4,Q=1]
+    Overlap with g_W == 0 (72/126), with g_a4 == 0 (72/126)
+  H_12: |stay|=126, same as H_12=True, same as g_W==0: False, g_H8==0: True, <r,alpha_4>==0: False
+    exact orthogonal E8 root(s) defining stay set: [[-2, -3, -4, -6, -4, -3, -2, -1], [2, 3, 4, 6, 4, 3, 2, 1]]
+    Reading A label of orth root: X@()(Q=1/3); Reading B: e^c[cp=4,Q=1]
+    Overlap with g_W == 0 (72/126), with g_a4 == 0 (72/126)
+  H_13: |stay|=126, same as H_12=True, same as g_W==0: False, g_H8==0: True, <r,alpha_4>==0: False
+    exact orthogonal E8 root(s) defining stay set: [[-2, -3, -4, -6, -4, -3, -2, -1], [2, 3, 4, 6, 4, 3, 2, 1]]
+    Reading A label of orth root: X@()(Q=1/3); Reading B: e^c[cp=4,Q=1]
+    Overlap with g_W == 0 (72/126), with g_a4 == 0 (72/126)
+
+=== (d) E_13: H_13^5 action on 240 E8 roots and 5 links n_1..n_5 ===
+  H_13^5 order: (H_13^5)^2 == I_13? False; (H_13^5)^6 == I_13? True
+  H_13^5 on the 5 null links n_1..n_5:
+    H_13^5(n_1): E8=[8, 12, 16, 24, 20, 15, 10, 5] (not root), links=[1, 1, 1, 1, 1] | H_13^10(n_1): E8=[0, 0, 0, 0, 0, 0, 0, 0], links=[1, 0, 0, 0, 0]
+    H_13^5(n_2): E8=[8, 12, 16, 24, 19, 15, 10, 5] (not root), links=[1, 1, 1, 1, 1] | H_13^10(n_2): E8=[0, 0, 0, 0, 0, 0, 0, 0], links=[0, 1, 0, 0, 0]
+    H_13^5(n_3): E8=[8, 12, 16, 24, 19, 14, 10, 5] (not root), links=[1, 1, 1, 1, 1] | H_13^10(n_3): E8=[0, 0, 0, 0, 0, 0, 0, 0], links=[0, 0, 1, 0, 0]
+    H_13^5(n_4): E8=[8, 12, 16, 24, 19, 14, 9, 5] (not root), links=[1, 1, 1, 1, 1] | H_13^10(n_4): E8=[0, 0, 0, 0, 0, 0, 0, 0], links=[0, 0, 0, 1, 0]
+    H_13^5(n_5): E8=[8, 12, 16, 24, 19, 14, 9, 4] (not root), links=[1, 1, 1, 1, 1] | H_13^10(n_5): E8=[0, 0, 0, 0, 0, 0, 0, 0], links=[0, 0, 0, 0, 1]
+  H_13^5 on 240 E8 roots: stay in E8 = 8, E8-part=0 (pure link!) = 20, E8-part=root + link = 60
+  All 8 staying roots under H_13^5:
+    r=  0 dbar@(1, 3)(Q=-1/3)    / gluon[cp=None,Q=0]   -> r=  7 ubar(u)@(0,)(Q=2/3)    / gluon[cp=None,Q=0]  
+    r=  1 d^c@(1, 3)(Q=1/3)      / gluon[cp=None,Q=0]   -> r=  4 u^c@(0,)(Q=-2/3)       / gluon[cp=None,Q=0]  
+    r=  2 L@(1, 4)(Q=-1)         / W_boson[cp=None,Q=-1] -> r=  3 Lbar@(1, 4)(Q=1)       / W_boson[cp=None,Q=1]
+    r=  3 Lbar@(1, 4)(Q=1)       / W_boson[cp=None,Q=1] -> r=  2 L@(1, 4)(Q=-1)         / W_boson[cp=None,Q=-1]
+    r=  4 u^c@(0,)(Q=-2/3)       / gluon[cp=None,Q=0]   -> r=  6 d^c@(2, 4)(Q=1/3)      / gluon[cp=None,Q=0]  
+    r=  5 dbar@(2, 4)(Q=-1/3)    / gluon[cp=None,Q=0]   -> r=  0 dbar@(1, 3)(Q=-1/3)    / gluon[cp=None,Q=0]  
+    r=  6 d^c@(2, 4)(Q=1/3)      / gluon[cp=None,Q=0]   -> r=  1 d^c@(1, 3)(Q=1/3)      / gluon[cp=None,Q=0]  
+    r=  7 ubar(u)@(0,)(Q=2/3)    / gluon[cp=None,Q=0]   -> r=  5 dbar@(2, 4)(Q=-1/3)    / gluon[cp=None,Q=0]  
+  All pure-link images (E8-part=0) under H_13^5 (20):
+    r= 29 Qbar@(2,)(Q=1/3)       / other_triplet_or_10_6[cp=None,Q=-1] -> links [-1, 1, 0, 0, 0]
+    r= 30 Q@(2,)(Q=-1/3)         / other_triplet_or_10_6[cp=None,Q=1] -> links [1, -1, 0, 0, 0]
+    r= 54 dbar@(1, 2)(Q=-1/3)    / -e^c[cp=-1,Q=-1]     -> links [-1, 0, 1, 0, 0]
+    r= 55 Qbar@(1,)(Q=-2/3)      / -nu^c[cp=-1,Q=0]     -> links [0, -1, 1, 0, 0]
+    r= 56 Q@(1,)(Q=2/3)          / nu^c[cp=1,Q=0]       -> links [0, 1, -1, 0, 0]
+    r= 57 d^c@(1, 2)(Q=1/3)      / e^c[cp=1,Q=1]        -> links [1, 0, -1, 0, 0]
+    r= 96 L@(3, 4)(Q=0)          / -e^c[cp=-2,Q=-1]     -> links [-1, 0, 0, 1, 0]
+    r= 97 dbar@(0, 1)(Q=-1/3)    / -nu^c[cp=-2,Q=0]     -> links [0, -1, 0, 1, 0]
+    r= 98 Qbar@(0,)(Q=1/3)       / room_carrier[cp=None,Q=0] -> links [0, 0, -1, 1, 0]
+    r= 99 Q@(0,)(Q=-1/3)         / room_carrier[cp=None,Q=0] -> links [0, 0, 1, -1, 0]
+    r=100 d^c@(0, 1)(Q=1/3)      / nu^c[cp=2,Q=0]       -> links [0, 1, 0, -1, 0]
+    r=101 Lbar@(3, 4)(Q=0)       / e^c[cp=2,Q=1]        -> links [1, 0, 0, -1, 0]
+    r=179 u^c@(3,)(Q=-2/3)       / -e^c[cp=-3,Q=-1]     -> links [-1, 0, 0, 0, 1]
+    r=180 L@(2, 3)(Q=-1)         / -nu^c[cp=-3,Q=0]     -> links [0, -1, 0, 0, 1]
+    r=181 dbar@(0, 4)(Q=-1/3)    / room_carrier[cp=None,Q=0] -> links [0, 0, -1, 0, 1]
+    r=182 Qbar@(4,)(Q=-2/3)      / room_carrier[cp=None,Q=0] -> links [0, 0, 0, -1, 1]
+    r=183 Q@(4,)(Q=2/3)          / room_carrier[cp=None,Q=0] -> links [0, 0, 0, 1, -1]
+    r=184 d^c@(0, 4)(Q=1/3)      / room_carrier[cp=None,Q=0] -> links [0, 0, 1, 0, -1]
+    r=185 Lbar@(2, 3)(Q=1)       / nu^c[cp=3,Q=0]       -> links [0, 1, 0, 0, -1]
+    r=186 ubar(u)@(3,)(Q=2/3)    / e^c[cp=3,Q=1]        -> links [1, 0, 0, 0, -1]
+  Distinct link-part vectors in H_13^5(R8) (top 12): [((0, 0, 0, 0, 0), 8), ((1, 0, 0, 0, 0), 6), ((-1, 0, 0, 0, 0), 6), ((0, 1, 0, 0, 0), 6), ((0, -1, 0, 0, 0), 6), ((0, 0, 1, 0, 0), 6), ((0, 0, -1, 0, 0), 6), ((0, 0, 0, 1, 0), 6), ((0, 0, 0, -1, 0), 6), ((1, 1, 1, 1, 1), 6), ((0, 0, 0, 0, 1), 6), ((0, 0, 0, 0, -1), 6)]
+  H_13^10 on 240 E8 roots: stays in E8 = 240, fixed = 72

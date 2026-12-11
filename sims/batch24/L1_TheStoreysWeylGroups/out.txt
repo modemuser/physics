@@ -1,0 +1,6 @@
+Storey root counts (n=0..8): {0: 0, 1: 2, 2: 4, 3: 8, 4: 20, 5: 40, 6: 72, 7: 126, 8: 240}
+Exact group orders (E1..E5): {1: 2, 2: 4, 3: 12, 4: 120, 5: 1920}
+E2 commutes: True, E3 (s0*s2)^3=1: True
+Orbit sizes: E5(a6)=16, E6(a7)=27, E7(a8)=56, E8(theta)=240
+Stab_{W(E5)}(alpha_6) == W(E4): True (size 120)
+Implied orders E5..E8: {5: 1920, 6: 51840, 7: 2903040, 8: 696729600}

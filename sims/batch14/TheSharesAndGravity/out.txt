@@ -1,0 +1,46 @@
+=== 1. Root & Ring Shares (alpha, omega, u, N) vs |f|/30 & Lagged Dispersion ===
+Uniform 240 roots: alpha = 126/240 = 0.525000, omega = 114/240 = 0.475000, u = -0.050000, N = 1.105263
+  ring  0 (L=15, kinds=['dbar']        ): f= -2 |f|/30=0.0667 alpha=0.5333 omega=0.4667 u=-0.0667 N=1.1429 lag_c2=0.12570
+  ring  1 (L=15, kinds=['d^c']         ): f=  2 |f|/30=0.0667 alpha=0.5333 omega=0.4667 u=-0.0667 N=1.1429 lag_c2=0.12570
+  ring  2 (L=10, kinds=['L']           ): f= -3 |f|/30=0.1000 alpha=0.5000 omega=0.5000 u=+0.0000 N=1.0    lag_c2=0.03743
+  ring  3 (L=10, kinds=['Lbar']        ): f=  3 |f|/30=0.1000 alpha=0.5000 omega=0.5000 u=+0.0000 N=1.0    lag_c2=0.03743
+  ring  4 (L=15, kinds=['u^c']         ): f= -4 |f|/30=0.1333 alpha=0.6000 omega=0.4000 u=-0.2000 N=1.5    lag_c2=0.06274
+  ring  5 (L=15, kinds=['ubar(u)']     ): f=  4 |f|/30=0.1333 alpha=0.6000 omega=0.4000 u=-0.2000 N=1.5    lag_c2=0.06274
+  ring  6 (L=30, kinds=['Qbar']        ): f= -1 |f|/30=0.0333 alpha=0.4667 omega=0.5333 u=+0.0667 N=0.875  lag_c2=0.02662
+  ring  7 (L=30, kinds=['Q']           ): f=  1 |f|/30=0.0333 alpha=0.4667 omega=0.5333 u=+0.0667 N=0.875  lag_c2=0.02662
+  ring  8 (L= 5, kinds=['e^c']         ): f=  6 |f|/30=0.2000 alpha=0.8000 omega=0.2000 u=-0.6000 N=4.0    lag_c2=0.07140
+  ring  9 (L= 5, kinds=['ebar']        ): f= -6 |f|/30=0.2000 alpha=0.8000 omega=0.2000 u=-0.6000 N=4.0    lag_c2=0.07140
+  ring 10 (L=15, kinds=['d^c']         ): f=  2 |f|/30=0.0667 alpha=0.5333 omega=0.4667 u=-0.0667 N=1.1429 lag_c2=0.04155
+  ring 11 (L=15, kinds=['dbar']        ): f= -2 |f|/30=0.0667 alpha=0.5333 omega=0.4667 u=-0.0667 N=1.1429 lag_c2=0.04155
+  ring 12 (L= 5, kinds=['nu^c/singlet']): f=  0 |f|/30=0.0000 alpha=0.6000 omega=0.4000 u=-0.2000 N=1.5    lag_c2=0.24532
+  ring 13 (L= 6, kinds=['X']           ): f=  5 |f|/30=0.1667 alpha=0.5000 omega=0.5000 u=+0.0000 N=1.0    lag_c2=0.08601
+  ring 14 (L= 6, kinds=['X']           ): f= -5 |f|/30=0.1667 alpha=0.5000 omega=0.5000 u=+0.0000 N=1.0    lag_c2=0.08601
+  ring 15 (L= 5, kinds=['nu^c/singlet']): f=  0 |f|/30=0.0000 alpha=0.6000 omega=0.4000 u=-0.2000 N=1.5    lag_c2=0.24532
+  ring 16 (L=10, kinds=['Lbar']        ): f=  3 |f|/30=0.1000 alpha=0.5000 omega=0.5000 u=+0.0000 N=1.0    lag_c2=0.05073
+  ring 17 (L= 5, kinds=['nu^c/singlet']): f=  0 |f|/30=0.0000 alpha=0.6000 omega=0.4000 u=-0.2000 N=1.5    lag_c2=0.10556
+  ring 18 (L=10, kinds=['L']           ): f= -3 |f|/30=0.1000 alpha=0.5000 omega=0.5000 u=+0.0000 N=1.0    lag_c2=0.05073
+  ring 19 (L= 5, kinds=['nu^c/singlet']): f=  0 |f|/30=0.0000 alpha=0.6000 omega=0.4000 u=-0.2000 N=1.5    lag_c2=0.10556
+  ring 20 (L= 3, kinds=['gluon']       ): f=  0 |f|/30=0.0000 alpha=0.3333 omega=0.6667 u=+0.3333 N=0.5    lag_c2=0.07212
+  ring 21 (L= 3, kinds=['gluon']       ): f=  0 |f|/30=0.0000 alpha=0.3333 omega=0.6667 u=+0.3333 N=0.5    lag_c2=0.07212
+  ring 22 (L= 2, kinds=['W']           ): f=  0 |f|/30=0.0000 alpha=0.0000 omega=1.0000 u=+1.0000 N=0.0    lag_c2=0.23470
+
+Rings with exact alpha = omega = 1/2 (u = 0, N = 1): 6 rings, total roots = 52 / 240: [['L'], ['Lbar'], ['X'], ['X'], ['Lbar'], ['L']]
+Pearson r(N_R, |f|/30) = +0.5906; Pearson r(N_R, lag_c2) = -0.0650 -> N_R is NOT monotone with speed or lagged curvature.
+
+=== 2. Dynamical E12 Tick-Walk: Per-Vertex (alpha, omega, u) & Localized Mass Profile ===
+1D spatial walk unitarity error: 2.22e-16
+Per-vertex radial profile sample across mass defect (x = 0 is mass peak, |x| = 12 is far background):
+  |x|= 0 m=0.700: hand(L,R)=(0.500,0.500) | dir(fwd,bwd)=(0.650,0.350) | mass-flip(cos^2,sin^2)=(0.585,0.415) N_flip=1.41
+  |x|= 2 m=0.500: hand(L,R)=(0.500,0.500) | dir(fwd,bwd)=(0.603,0.397) | mass-flip(cos^2,sin^2)=(0.770,0.230) N_flip=3.35
+  |x|= 4 m=0.284: hand(L,R)=(0.500,0.500) | dir(fwd,bwd)=(0.582,0.418) | mass-flip(cos^2,sin^2)=(0.921,0.079) N_flip=11.74
+  |x|= 8 m=0.130: hand(L,R)=(0.500,0.500) | dir(fwd,bwd)=(0.396,0.604) | mass-flip(cos^2,sin^2)=(0.983,0.017) N_flip=58.38
+  |x|=12 m=0.088: hand(L,R)=(0.500,0.500) | dir(fwd,bwd)=(0.566,0.434) | mass-flip(cos^2,sin^2)=(0.992,0.008) N_flip=127.78
+Ensembles giving exact (1/2, 1/2):
+  1) Ring root ensembles: X (L=6), L (L=5,15), Lbar (L=5,15) [6 rings, 52/240 roots] have alpha_R = omega_R = 1/2.
+  2) Walk wire-direction share at rest (q = 0 uniform/eigenvector): fwd = bwd = 1/2 -> u = 0, N = 1.
+  3) Walk mass-flip share (cos^2 m, sin^2 m): equals (1/2, 1/2) ONLY at m = pi/4 (whereas far background m -> 0 has alpha -> 1, N -> inf, NOT 1!).
+
+=== 3. Order-4 Elements & Closing Directions ===
+S_4 order-4 cycles on closing directions (beta_1..beta_4): count = 6 ([(1, 2, 3, 0), (1, 3, 0, 2), (2, 0, 3, 1)]...); they permute E12 closing links rigidly and fix W_E8 and all 240 (alpha_R, omega_R).
+|G8 = <W_7^3, H_7^3>| = 96, order-4 elements: 32
+Of 32 order-4 elements in G8: fix theta=32, bA->-bA=0, preserve gBit=0 (they alter root rings/shares!).

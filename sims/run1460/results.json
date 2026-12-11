@@ -1,0 +1,225 @@
+{
+ "A": {
+  "split": {
+   "pairs_within_1to5": 40,
+   "pairs_within_6to8": 12,
+   "pairs_mixed": 60,
+   "patterns_even_last3 (16,4)": 64,
+   "patterns_odd_last3 (16bar,4bar)": 64
+  },
+  "each_block_size": [
+   16
+  ],
+  "D5_parity_equals_last3_parity_on_all_128": true,
+  "turn_keeps_240": true,
+  "turn_cubed_identity": true,
+  "blocks_fixed_by_turn": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    -1,
+    -1,
+    -1
+   ]
+  ],
+  "orbits_of_even_blocks": [
+   [
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   [
+    [
+     1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     1
+    ]
+   ]
+  ]
+ },
+ "B": {
+  "at_0 (t^2, t^3 coefficients of 1-r^2)": [
+   "q1**2 + q2**2 + q3**2",
+   "-2*q1*q2*q3"
+  ],
+  "at_doubler_(pi/2)^3": [
+   "q1**2 + q2**2 + q3**2",
+   "2*q1*q2*q3"
+  ]
+ },
+ "C": {
+  "masks_giving_colourless_lightless_pairs_on_all_16": [
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "pairing": [
+   {
+    "kind": "[] Q=0 Y=0 T3=0",
+    "partner": "[0, 1, 2, 3] Q=0 Y=-1/2 T3=1/2",
+    "pair_T3": "1/2",
+    "pair_Y": "-1/2",
+    "one_doublet_one_singlet": true,
+    "fifth_slot": false
+   },
+   {
+    "kind": "[0, 1] Q=-2/3 Y=-2/3 T3=0",
+    "partner": "[2, 3] Q=2/3 Y=1/6 T3=1/2",
+    "pair_T3": "1/2",
+    "pair_Y": "-1/2",
+    "one_doublet_one_singlet": true,
+    "fifth_slot": false
+   },
+   {
+    "kind": "[0, 2] Q=-2/3 Y=-2/3 T3=0",
+    "partner": "[1, 3] Q=2/3 Y=1/6 T3=1/2",
+    "pair_T3": "1/2",
+    "pair_Y": "-1/2",
+    "one_doublet_one_singlet": true,
+    "fifth_slot": false
+   },
+   {
+    "kind": "[0, 3] Q=2/3 Y=1/6 T3=1/2",
+    "partner": "[1, 2] Q=-2/3 Y=-2/3 T3=0",
+    "pair_T3": "1/2",
+    "pair_Y": "-1/2",
+    "one_doublet_one_singlet": true,
+    "fifth_slot": false
+   },
+   {
+    "kind": "[0, 4] Q=-1/3 Y=1/6 T3=-1/2",
+    "partner": "[1, 2, 3, 4] Q=1/3 Y=1/3 T3=0",
+    "pair_T3": "-1/2",
+    "pair_Y": "1/2",
+    "one_doublet_one_singlet": true,
+    "fifth_slot": true
+   },
+   {
+    "kind": "[1, 4] Q=-1/3 Y=1/6 T3=-1/2",
+    "partner": "[0, 2, 3, 4] Q=1/3 Y=1/3 T3=0",
+    "pair_T3": "-1/2",
+    "pair_Y": "1/2",
+    "one_doublet_one_singlet": true,
+    "fifth_slot": true
+   },
+   {
+    "kind": "[2, 4] Q=-1/3 Y=1/6 T3=-1/2",
+    "partner": "[0, 1, 3, 4] Q=1/3 Y=1/3 T3=0",
+    "pair_T3": "-1/2",
+    "pair_Y": "1/2",
+    "one_doublet_one_singlet": true,
+    "fifth_slot": true
+   },
+   {
+    "kind": "[3, 4] Q=1 Y=1 T3=0",
+    "partner": "[0, 1, 2, 4] Q=-1 Y=-1/2 T3=-1/2",
+    "pair_T3": "-1/2",
+    "pair_Y": "1/2",
+    "one_doublet_one_singlet": true,
+    "fifth_slot": true
+   }
+  ]
+ },
+ "D": {
+  "moves_not_touching_fifth": 6,
+  "of_moves": 8,
+  "diag_H3_H8_weight_on_fifth": [
+   0,
+   0
+  ],
+  "T2,Y6 weight on fifth": [
+   -1,
+   3
+  ],
+  "the one combination of T3 and Y blind to the fifth (3*T2+Y6 = 6Q?)": [
+   -2,
+   -2,
+   -2,
+   6,
+   0
+  ],
+  "equals_6Q": true,
+  "unbroken_count": 9,
+  "broken_count": 3
+ },
+ "E": {
+  "one_tick_pairs_to_pairs": true,
+  "one_tick_even_patterns_to_odd": true,
+  "two_ticks_equal_turn_twice": true,
+  "two_ticks_keep_240": true,
+  "six_ticks_identity": true,
+  "three_ticks_identity": false,
+  "family_blocks_path_from_(+,-,-)": [
+   [
+    1,
+    -1,
+    -1
+   ],
+   [
+    1,
+    -1,
+    1
+   ],
+   [
+    -1,
+    -1,
+    1
+   ],
+   [
+    -1,
+    1,
+    1
+   ],
+   [
+    -1,
+    1,
+    -1
+   ],
+   [
+    1,
+    1,
+    -1
+   ],
+   [
+    1,
+    -1,
+    -1
+   ]
+  ],
+  "family_blocks_path_from_(+,+,+)": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    -1,
+    -1,
+    -1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ]
+ }
+}

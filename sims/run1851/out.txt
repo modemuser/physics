@@ -1,0 +1,252 @@
+== 1. the nine cuts of the affine E8 diagram
+remove node 0 (mark 1): E8             roots 240, det   1, index sqrt(det) = 1  [index = mark: True]
+remove node 1 (mark 2): D8             roots 112, det   4, index sqrt(det) = 2  [index = mark: True]
+remove node 2 (mark 3): A8             roots  72, det   9, index sqrt(det) = 3  [index = mark: True]
+remove node 3 (mark 4): A7+A1          roots  58, det  16, index sqrt(det) = 4  [index = mark: True]
+remove node 4 (mark 6): A5+A2+A1       roots  38, det  36, index sqrt(det) = 6  [index = mark: True]
+remove node 5 (mark 5): A4+A4          roots  40, det  25, index sqrt(det) = 5  [index = mark: True]
+remove node 6 (mark 4): D5+A3          roots  52, det  16, index sqrt(det) = 4  [index = mark: True]
+remove node 7 (mark 3): E6+A2          roots  78, det   9, index sqrt(det) = 3  [index = mark: True]
+remove node 8 (mark 2): E7+A1          roots 128, det   4, index sqrt(det) = 2  [index = mark: True]
+(the generated subsystem is a reflection closure inside the 240 roots; for each cut all roots counted)
+  number of D8 subsystems in E8 (W(E8)-orbit, BFS): 135  (0 s)
+  number of A8 subsystems in E8 (W(E8)-orbit, BFS): 960  (0 s)
+  number of A7+A1 subsystems in E8 (W(E8)-orbit, BFS): 4320  (0 s)
+  number of A5+A2+A1 subsystems in E8 (W(E8)-orbit, BFS): 40320  (2 s)
+  number of A4+A4 subsystems in E8 (W(E8)-orbit, BFS): 12096  (0 s)
+  number of D5+A3 subsystems in E8 (W(E8)-orbit, BFS): 7560  (0 s)
+  number of E6+A2 subsystems in E8 (W(E8)-orbit, BFS): 1120  (0 s)
+  number of E7+A1 subsystems in E8 (W(E8)-orbit, BFS): 120  (0 s)
+
+== 2. which sub-root-systems of each cut type are the tick's own (stable under W)
+W: char poly (x-1)(x+1)(x^2+x+1)(x^4+x^3+x^2+x+1): (lambda - 1)*(lambda + 1)*(lambda**2 + lambda + 1)*(lambda**4 + lambda**3 + lambda**2 + lambda + 1)
+roots in V_2 (clock of two): 2 = +-gamma: True ; roots in V_3 (clock of three, A2): 6 ; roots in V_5 (clock of five, A4): 20 ; b fixed: True
+still roots (W^6 r = r): 20 ; turning roots orthogonal to still: True ; A2 and gamma inside the still A4: True
+E7+A1    :   120 in E8; stable under W:   1; under W^6 (turning clock):    10; W^10 (three):    36; W^15 (day's half, s_gamma):    64
+A4+A4    : 12096 in E8; stable under W:   1; under W^6 (turning clock):     1; W^10 (three):   216; W^15 (day's half, s_gamma):  2016
+E6+A2    :  1120 in E8; stable under W:   1; under W^6 (turning clock):    10; W^10 (three):   121; W^15 (day's half, s_gamma):   364
+A7+A1    :  4320 in E8; stable under W:   1; under W^6 (turning clock):    10; W^10 (three):   216; W^15 (day's half, s_gamma):  1044
+D8       :   135 in E8; stable under W:   0; under W^6 (turning clock):     5; W^10 (three):    27; W^15 (day's half, s_gamma):    63
+A8       :   960 in E8; stable under W:   0; under W^6 (turning clock):     5; W^10 (three):    72; W^15 (day's half, s_gamma):   288
+D5+A3    :  7560 in E8; stable under W:   0; under W^6 (turning clock):     5; W^10 (three):   297; W^15 (day's half, s_gamma):  1638
+A5+A2+A1 : 40320 in E8; stable under W:   1; under W^6 (turning clock):    10; W^10 (three):   756; W^15 (day's half, s_gamma):  6384
+
+== 2a/2b. the tick's own cuts identified
+E7xA1 stable under W: components of [2, 126] roots; its A1 = {+-gamma}: True ; the E7 = roots orthogonal to gamma: True
+A4xA4 stable under W: components [20, 20] = still A4 and turning A4: True
+E6xA2 stable under W: components [6, 72] ; its A2 = the clock of three's A2: True ; its E6 = roots orthogonal to that A2: True
+A7xA1 stable under W: components [2, 56] ; its A1 = {+-gamma}: True
+A5xA2xA1 stable under W: components [2, 6, 30] ; A2 = clock of three: True ; A1 = gamma: True
+the stable A5 (30 roots) contains the turning A4: True
+
+tick-frame kinds over the 240 (run 1826's convention rebuilt: colour = the three objects with <b,c> = 2, weak = the two with -3, Y' = <alpha,b>/6; matter half by Q = (3,2,1/6)): {'L': 20, 'Lbar': 20, 'Q': 30, 'Qbar': 30, 'W': 2, 'X': 12, 'd^c': 30, 'dbar': 30, 'e^c': 5, 'ebar': 5, 'gluon': 6, 'nu^c': 20, 'u^c': 15, 'ubar': 15}
+   colourless weak-singlet Y'=0 roots: 20 of which the turning A4: 20
+still objects 25<c_i,c_j> = 25 delta... check <c_i,c_j> = delta_ij - 1/5: True ; turning: True
+W on the still objects: image indices [2, 3, 0, 4, 1] cycle type [3, 2] ; b-values of the cycled three: ['2', '2', '2'] ; on the turning objects: [4, 0, 1, 2, 3] [5]
+
+== 2c. E6 x SU(3) of the clock of three (tick W)
+[tick W, tick-frame labels] E6 = roots orthogonal to the A2: 72; A2: 6; the rest 162 split into 6 classes by the A2 weight (Dynkin labels): sizes {(0, -1): 27, (0, 1): 27, (-1, 0): 27, (-1, 1): 27, (1, -1): 27, (1, 0): 27}
+   turn acts on the classes as {(-1, 0): (0, 1), (-1, 1): (1, 0), (0, -1): (-1, 1), (0, 1): (1, -1), (1, -1): (-1, 0), (1, 0): (0, -1)} ; 3-cycle on the 3 and on the 3bar: True
+   inside a class, the pairings with one member: (self 2, 1 x 16, 0 x 10) = {((0, 10), (1, 16), (2, 1)): 6} i.e. 27 = 1 + 16 + 10 under the D5 of that weight
+   the turn's fixed-vector reading f over each class:  {(-1, 1): {2: 27}, (0, -1): {2: 27}, (1, 0): {2: 27}} (mod 3)
+   f over the classes (sorted values): {(-1, 1): [(-4, 5), (-1, 10), (2, 10), (5, 2)], (0, -1): [(-4, 5), (-1, 10), (2, 10), (5, 2)], (1, 0): [(-4, 5), (-1, 10), (2, 10), (5, 2)]}
+   order of the turn on the E6 roots: 10 ; on the A2 roots: 3
+   cycle lengths of the turn on the 72 roots of E6: {10: 4, 5: 6, 2: 1}
+   W^3 acts on one 27 (the class (-1, 1) ) with cycle lengths {5: 3, 10: 1, 2: 1} (W^3 has the order of W on E6)
+   kinds per class:
+      class (-1, 0) (3bar) {'Q': 10, 'X': 2, 'dbar': 10, 'ubar': 5}
+      class (-1, 1) (3) {'Qbar': 10, 'X': 2, 'd^c': 10, 'u^c': 5}
+      class (0, -1) (3) {'Qbar': 10, 'X': 2, 'd^c': 10, 'u^c': 5}
+      class (0, 1) (3bar) {'Q': 10, 'X': 2, 'dbar': 10, 'ubar': 5}
+      class (1, -1) (3bar) {'Q': 10, 'X': 2, 'dbar': 10, 'ubar': 5}
+      class (1, 0) (3) {'Qbar': 10, 'X': 2, 'd^c': 10, 'u^c': 5}
+      E6 (colour-neutral): {'L': 20, 'Lbar': 20, 'W': 2, 'e^c': 5, 'ebar': 5, 'nu^c': 20} ; A2: {'gluon': 6}
+reading A: sixteens (k,j) = roots whose SU(4)_k weight is the object j (k left out, j != k): 20 of them, sizes [16] ; kinds inside one: {'Lbar': 2, 'Qbar': 6, 'dbar': 3, 'ebar': 1, 'nu^c': 1, 'ubar': 3} ; its conjugate: {'L': 2, 'Q': 6, 'd^c': 3, 'e^c': 1, 'nu^c': 1, 'u^c': 3}
+each of the 20 sixteens (matter half: the one holding Q) against the E6 x SU(3) classes: histogram of (class: count) patterns over the 20:
+     20 sixteens: (('E6', 4), ((-1, 0), 2), ((-1, 1), 2), ((0, -1), 2), ((0, 1), 2), ((1, -1), 2), ((1, 0), 2))
+   (a sixteen is spread over all three colour states: it is not a 27; the 27s are colour states)
+
+== 2e (first part). reading B: the hub-less turn H (nodes 2,3,5,1,6,7,8; run 1829), old labels (CRY-213)
+order of H: 30 ; char poly: (lambda - 1)*(lambda + 1)*(lambda**2 + lambda + 1)*(lambda**4 + lambda**3 + lambda**2 + lambda + 1) ; fixed vector: [10, 15, 20, 30, 24, 18, 12, 6] (omega_4 = (10,15,20,30,24,18,12,6) up to sign: True )
+H clocks: roots in V_2: 2 [[0, -1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0]] (alpha_2); V_3: 6 (A2 of nodes 1,3: True ); V_5: 20 (A4 of nodes 5..8: True )
+   E7+A1     stable under H: 1
+   A4+A4     stable under H: 1
+   E6+A2     stable under H: 1
+   A7+A1     stable under H: 1
+   D8        stable under H: 0
+   A8        stable under H: 0
+   D5+A3     stable under H: 0
+   A5+A2+A1  stable under H: 1
+H: E7xA1 A1 = {+-alpha_2}: True ; A4xA4 components still/turning with turning = nodes 5..8's A4: True ; E6xA2 A2 = old colour (nodes 1,3): True ; A7xA1 A1 = alpha_2: True
+[H, old labels] E6 = roots orthogonal to the A2: 72; A2: 6; the rest 162 split into 6 classes by the A2 weight (Dynkin labels): sizes {(-1, 0): 27, (1, -1): 27, (0, 1): 27, (0, -1): 27, (-1, 1): 27, (1, 0): 27}
+   turn acts on the classes as {(-1, 0): (1, -1), (-1, 1): (0, -1), (0, -1): (1, 0), (0, 1): (-1, 0), (1, -1): (0, 1), (1, 0): (-1, 1)} ; 3-cycle on the 3 and on the 3bar: True
+   inside a class, the pairings with one member: (self 2, 1 x 16, 0 x 10) = {((0, 10), (1, 16), (2, 1)): 6} i.e. 27 = 1 + 16 + 10 under the D5 of that weight
+   the turn's fixed-vector reading f over each class:  {(-1, 1): {1: 27}, (0, -1): {1: 27}, (1, 0): {1: 27}} (mod 3)
+   f over the classes (sorted values): {(-1, 1): [(-5, 2), (-2, 10), (1, 10), (4, 5)], (0, -1): [(-5, 2), (-2, 10), (1, 10), (4, 5)], (1, 0): [(-5, 2), (-2, 10), (1, 10), (4, 5)]}
+   order of the turn on the E6 roots: 10 ; on the A2 roots: 3
+   cycle lengths of the turn on the 72 roots of E6: {2: 1, 5: 6, 10: 4}
+   W^3 acts on one 27 (the class (-1, 1) ) with cycle lengths {10: 1, 5: 3, 2: 1} (W^3 has the order of W on E6)
+   kinds per class:
+      class (-1, 0) (3bar) {'leptoquark_3_2': 2, 'matter': 8, 'mirror': 8, 'other_triplet_or_10_6': 9}
+      class (-1, 1) (3) {'leptoquark_3_2': 2, 'matter': 8, 'mirror': 8, 'other_triplet_or_10_6': 9}
+      class (0, -1) (3) {'leptoquark_3_2': 2, 'matter': 8, 'mirror': 8, 'other_triplet_or_10_6': 9}
+      class (0, 1) (3bar) {'leptoquark_3_2': 2, 'matter': 8, 'mirror': 8, 'other_triplet_or_10_6': 9}
+      class (1, -1) (3bar) {'leptoquark_3_2': 2, 'matter': 8, 'mirror': 8, 'other_triplet_or_10_6': 9}
+      class (1, 0) (3) {'leptoquark_3_2': 2, 'matter': 8, 'mirror': 8, 'other_triplet_or_10_6': 9}
+      E6 (colour-neutral): {'Higgs_10_6': 24, 'W_boson': 2, 'matter': 16, 'mirror': 16, 'other_triplet_or_10_6': 2, 'room_carrier': 12} ; A2: {'gluon': 6}
+   old copies (CRY-213: copy 1..4, 16 roots each, mirrors -1..-4) against the E6 x SU(3) classes (A2 = old colour):
+      copy +1: 16 roots; {'(-1, 0)': 2, '(-1, 1)': 2, '(0, -1)': 2, '(0, 1)': 2, '(1, -1)': 2, '(1, 0)': 2, 'E6': 4}
+      copy -1: 16 roots; {'(-1, 0)': 2, '(-1, 1)': 2, '(0, -1)': 2, '(0, 1)': 2, '(1, -1)': 2, '(1, 0)': 2, 'E6': 4}
+      copy +2: 16 roots; {'(-1, 0)': 2, '(-1, 1)': 2, '(0, -1)': 2, '(0, 1)': 2, '(1, -1)': 2, '(1, 0)': 2, 'E6': 4}
+      copy -2: 16 roots; {'(-1, 0)': 2, '(-1, 1)': 2, '(0, -1)': 2, '(0, 1)': 2, '(1, -1)': 2, '(1, 0)': 2, 'E6': 4}
+      copy +3: 16 roots; {'(-1, 0)': 2, '(-1, 1)': 2, '(0, -1)': 2, '(0, 1)': 2, '(1, -1)': 2, '(1, 0)': 2, 'E6': 4}
+      copy -3: 16 roots; {'(-1, 0)': 2, '(-1, 1)': 2, '(0, -1)': 2, '(0, 1)': 2, '(1, -1)': 2, '(1, 0)': 2, 'E6': 4}
+      copy +4: 16 roots; {'(-1, 0)': 2, '(-1, 1)': 2, '(0, -1)': 2, '(0, 1)': 2, '(1, -1)': 2, '(1, 0)': 2, 'E6': 4}
+      copy -4: 16 roots; {'(-1, 0)': 2, '(-1, 1)': 2, '(0, -1)': 2, '(0, 1)': 2, '(1, -1)': 2, '(1, 0)': 2, 'E6': 4}
+[tick W] the A7: 56 roots, eight objects e_i with <e_i,e_j> = delta - 1/8: True ; M permutes them (signs all +): True ; permutation [6, 0, 7, 1, 3, 2, 4, 5] ; cycle type [5, 3]
+   <f,e_i> on the five-cycle: ['3/2'] ; on the three-cycle: ['-5/2'] ; sum of squares (= <f,f> = 30): 30 ; <gamma,e_i> all 0: True
+   f = 4 N_5 (N_5 = sum of the five objects of the 5-cycle) in simple-root coordinates: True ; N_5 has norm 15/8 (16 x 15/8 = 30: True )
+   steps e_i - e_j inside the five objects: 20 ; inside the three: 6
+   dictionary (type, key, level <alpha,gamma>) -> kinds:   [tick-frame kinds]
+      four   S has 1 of five, 3 of three        level +0:   5  {'ebar': 5}
+      four   S has 2 of five, 2 of three        level +0:  30  {'dbar': 30}
+      four   S has 3 of five, 1 of three        level +0:  30  {'d^c': 30}
+      four   S has 4 of five, 0 of three        level +0:   5  {'e^c': 5}
+      gamma                                     level -2:   1  {'W': 1}
+      gamma                                     level +2:   1  {'W': 1}
+      odd    pair five-five sign +1             level -1:  10  {'Lbar': 10}
+      odd    pair five-five sign +1             level +1:  10  {'Lbar': 10}
+      odd    pair five-five sign -1             level -1:  10  {'L': 10}
+      odd    pair five-five sign -1             level +1:  10  {'L': 10}
+      odd    pair five-three sign +1            level -1:  15  {'Qbar': 15}
+      odd    pair five-three sign +1            level +1:  15  {'Qbar': 15}
+      odd    pair five-three sign -1            level -1:  15  {'Q': 15}
+      odd    pair five-three sign -1            level +1:  15  {'Q': 15}
+      odd    pair three-three sign +1           level -1:   3  {'X': 3}
+      odd    pair three-three sign +1           level +1:   3  {'X': 3}
+      odd    pair three-three sign -1           level -1:   3  {'X': 3}
+      odd    pair three-three sign -1           level +1:   3  {'X': 3}
+      step   F->F                               level +0:  20  {'nu^c': 20}
+      step   F->T                               level +0:  15  {'ubar': 15}
+      step   T->F                               level +0:  15  {'u^c': 15}
+      step   T->T                               level +0:   6  {'gluon': 6}
+      total: 240
+
+== 2e. reading B: the H-invariant A7 and the dictionary in the old labels
+[hub-less H] the A7: 56 roots, eight objects e_i with <e_i,e_j> = delta - 1/8: True ; M permutes them (signs all +): True ; permutation [1, 2, 0, 4, 5, 6, 7, 3] ; cycle type [5, 3]
+   <f,e_i> on the five-cycle: ['3/2'] ; on the three-cycle: ['-5/2'] ; sum of squares (= <f,f> = 30): 30 ; <gamma,e_i> all 0: True
+   f = 4 N_5 (N_5 = sum of the five objects of the 5-cycle) in simple-root coordinates: True ; N_5 has norm 15/8 (16 x 15/8 = 30: True )
+   steps e_i - e_j inside the five objects: 20 ; inside the three: 6
+   dictionary (type, key, level <alpha,gamma>) -> kinds:   [old labels: matter names without copy; others by class]
+      four   S has 1 of five, 3 of three        level +0:   5  {'e^c': 1, 'nu^c': 1, 'room_carrier': 3}
+      four   S has 2 of five, 2 of three        level +0:  30  {'-d^c': 9, '-u^c': 9, 'other_triplet_or_10_6': 12}
+      four   S has 3 of five, 1 of three        level +0:  30  {'d^c': 9, 'other_triplet_or_10_6': 12, 'u^c': 9}
+      four   S has 4 of five, 0 of three        level +0:   5  {'-e^c': 1, '-nu^c': 1, 'room_carrier': 3}
+      gamma                                     level -2:   1  {'W_boson': 1}
+      gamma                                     level +2:   1  {'W_boson': 1}
+      odd    pair five-five sign +1             level -1:  10  {'-e': 1, 'Higgs_10_6': 6, 'nu': 3}
+      odd    pair five-five sign +1             level +1:  10  {'-nu': 1, 'Higgs_10_6': 6, 'e': 3}
+      odd    pair five-five sign -1             level -1:  10  {'-e': 3, 'Higgs_10_6': 6, 'nu': 1}
+      odd    pair five-five sign -1             level +1:  10  {'-nu': 3, 'Higgs_10_6': 6, 'e': 1}
+      odd    pair five-three sign +1            level -1:  15  {'-d': 9, 'leptoquark_3_2': 3, 'other_triplet_or_10_6': 3}
+      odd    pair five-three sign +1            level +1:  15  {'-u': 9, 'leptoquark_3_2': 3, 'other_triplet_or_10_6': 3}
+      odd    pair five-three sign -1            level -1:  15  {'leptoquark_3_2': 3, 'other_triplet_or_10_6': 3, 'u': 9}
+      odd    pair five-three sign -1            level +1:  15  {'d': 9, 'leptoquark_3_2': 3, 'other_triplet_or_10_6': 3}
+      odd    pair three-three sign +1           level -1:   3  {'u': 3}
+      odd    pair three-three sign +1           level +1:   3  {'d': 3}
+      odd    pair three-three sign -1           level -1:   3  {'-d': 3}
+      odd    pair three-three sign -1           level +1:   3  {'-u': 3}
+      step   F->F                               level +0:  20  {'-e^c': 3, '-nu^c': 3, 'e^c': 3, 'nu^c': 3, 'other_triplet_or_10_6': 2, 'room_carrier': 6}
+      step   F->T                               level +0:  15  {'-d^c': 3, '-u^c': 3, 'other_triplet_or_10_6': 9}
+      step   T->F                               level +0:  15  {'d^c': 3, 'other_triplet_or_10_6': 9, 'u^c': 3}
+      step   T->T                               level +0:   6  {'gluon': 6}
+      total: 240
+[hub-less H (copy index)] the A7: 56 roots, eight objects e_i with <e_i,e_j> = delta - 1/8: True ; M permutes them (signs all +): True ; permutation [1, 2, 0, 4, 5, 6, 7, 3] ; cycle type [5, 3]
+   <f,e_i> on the five-cycle: ['3/2'] ; on the three-cycle: ['-5/2'] ; sum of squares (= <f,f> = 30): 30 ; <gamma,e_i> all 0: True
+   f = 4 N_5 (N_5 = sum of the five objects of the 5-cycle) in simple-root coordinates: True ; N_5 has norm 15/8 (16 x 15/8 = 30: True )
+   steps e_i - e_j inside the five objects: 20 ; inside the three: 6
+   same table by copy (0 = not a matter root):
+      four   S has 1 of five, 3 of three        level +0: {'copy+4': 2, 'nocopy': 3}
+      four   S has 2 of five, 2 of three        level +0: {'copy-1': 6, 'copy-2': 6, 'copy-3': 6, 'nocopy': 12}
+      four   S has 3 of five, 1 of three        level +0: {'copy+1': 6, 'copy+2': 6, 'copy+3': 6, 'nocopy': 12}
+      four   S has 4 of five, 0 of three        level +0: {'copy-4': 2, 'nocopy': 3}
+      gamma                                     level -2: {'nocopy': 1}
+      gamma                                     level +2: {'nocopy': 1}
+      odd    pair five-five sign +1             level -1: {'copy+1': 1, 'copy+2': 1, 'copy+3': 1, 'copy-4': 1, 'nocopy': 6}
+      odd    pair five-five sign +1             level +1: {'copy+1': 1, 'copy+2': 1, 'copy+3': 1, 'copy-4': 1, 'nocopy': 6}
+      odd    pair five-five sign -1             level -1: {'copy+4': 1, 'copy-1': 1, 'copy-2': 1, 'copy-3': 1, 'nocopy': 6}
+      odd    pair five-five sign -1             level +1: {'copy+4': 1, 'copy-1': 1, 'copy-2': 1, 'copy-3': 1, 'nocopy': 6}
+      odd    pair five-three sign +1            level -1: {'copy-1': 3, 'copy-2': 3, 'copy-3': 3, 'nocopy': 6}
+      odd    pair five-three sign +1            level +1: {'copy-1': 3, 'copy-2': 3, 'copy-3': 3, 'nocopy': 6}
+      odd    pair five-three sign -1            level -1: {'copy+1': 3, 'copy+2': 3, 'copy+3': 3, 'nocopy': 6}
+      odd    pair five-three sign -1            level +1: {'copy+1': 3, 'copy+2': 3, 'copy+3': 3, 'nocopy': 6}
+      odd    pair three-three sign +1           level -1: {'copy+4': 3}
+      odd    pair three-three sign +1           level +1: {'copy+4': 3}
+      odd    pair three-three sign -1           level -1: {'copy-4': 3}
+      odd    pair three-three sign -1           level +1: {'copy-4': 3}
+      step   F->F                               level +0: {'copy+1': 2, 'copy+2': 2, 'copy+3': 2, 'copy-1': 2, 'copy-2': 2, 'copy-3': 2, 'nocopy': 8}
+      step   F->T                               level +0: {'copy-4': 6, 'nocopy': 9}
+      step   T->F                               level +0: {'copy+4': 6, 'nocopy': 9}
+      step   T->T                               level +0: {'nocopy': 6}
+
+== 3. the tick's eight objects as the eight links of E16: W acts on them as the permutation [[6, 0, 7, 1, 3, 2, 4, 5]] of cycle type [5, 3]
+orbits of W on the 70 fours (3+1 cuts) of the eight links: [(5, (1, 3)), (5, (4, 0)), (15, (2, 2)), (15, (2, 2)), (15, (3, 1)), (15, (3, 1))] ; total 70 ; W-invariant fours: 0
+   fours fixed by W^5: 10 (those with all three or none of the three objects: 10); by W^3: 0 ; by W^15 = s_gamma (trivial on the links): 70
+permutation matrix on the eight links: char poly (lambda - 1)**2*(lambda**2 + lambda + 1)*(lambda**4 + lambda**3 + lambda**2 + lambda + 1) ; on the seven space directions (N_8-perp) remove one factor (x - 1): (x-1)(x^2+x+1)(x^4+x^3+x^2+x+1): eigenvalues cube roots (2), fifth roots (4), 1 (1)
+the fixed amplitude vector phi(b) = sum_i <b,e_i> n_i has amplitudes ['3/2', '3/2', '-5/2', '3/2', '3/2', '-5/2', '3/2', '-5/2'] (five links against three); norm (plain sum of squares on N_8-perp) 30 = <b,b> = 30 ; sum 0 (0: a space vector)
+
+== 4. ten objects: five turning, three cycled, two exchanged; all 240 roots as (A-part, B-part); the tick as the permutation (5)(3)(2)
+W acts on every root's ten readings (y_i = <alpha,c_i> on the still five, y'_a = <alpha,c'_a> on the turning five) as the permutation [2, 3, 0, 4, 1] of the still objects (cycle type [3, 2] ) and [4, 0, 1, 2, 3] of the turning ones ( [5] ): exact on all 240 roots: True
+roots by (still-five type, turning-five type): (A,B) -> count  [obj = one object, pair = two objects, root = c_i - c_j, 0 = none; c3 = cycled, c2 = exchanged]
+       ('0', 'root:c2c2') 20
+       ('obj:c2', 'pair:c2c2') 40
+       ('obj:c3', 'pair:c2c2') 60
+       ('pair:c2c2', 'obj:c2') 10
+       ('pair:c3c2', 'obj:c2') 60
+       ('pair:c3c3', 'obj:c2') 30
+       ('root:c2c2', '0') 2
+       ('root:c3c2', '0') 12
+       ('root:c3c3', '0') 6
+   totals: still A4 roots (A=root, B=0): 20 ; turning A4 roots: 20 ; the 200 = obj x pair + pair x obj (+ conjugates): 200
+A7 dictionary key -> (still type, turning type) counts:
+    ('four', '1 five, 3 three', 0) {('pair+:c2c2', 'obj+:c2'): 5}
+    ('four', '2 five, 2 three', 0) {('obj-:c3', 'pair+:c2c2'): 30}
+    ('four', '3 five, 1 three', 0) {('obj+:c3', 'pair-:c2c2'): 30}
+    ('four', '4 five, 0 three', 0) {('pair-:c2c2', 'obj-:c2'): 5}
+    ('gamma', '', -2) {('root:c2c2', '0'): 1}
+    ('gamma', '', 2) {('root:c2c2', '0'): 1}
+    ('odd', 'pair FF s=+1', -1) {('obj-:c2', 'pair+:c2c2'): 10}
+    ('odd', 'pair FF s=+1', 1) {('obj-:c2', 'pair+:c2c2'): 10}
+    ('odd', 'pair FF s=-1', -1) {('obj+:c2', 'pair-:c2c2'): 10}
+    ('odd', 'pair FF s=-1', 1) {('obj+:c2', 'pair-:c2c2'): 10}
+    ('odd', 'pair FT s=+1', -1) {('pair+:c3c2', 'obj+:c2'): 15}
+    ('odd', 'pair FT s=+1', 1) {('pair+:c3c2', 'obj+:c2'): 15}
+    ('odd', 'pair FT s=-1', -1) {('pair-:c3c2', 'obj-:c2'): 15}
+    ('odd', 'pair FT s=-1', 1) {('pair-:c3c2', 'obj-:c2'): 15}
+    ('odd', 'pair TT s=+1', -1) {('root:c3c2', '0'): 3}
+    ('odd', 'pair TT s=+1', 1) {('root:c3c2', '0'): 3}
+    ('odd', 'pair TT s=-1', -1) {('root:c3c2', '0'): 3}
+    ('odd', 'pair TT s=-1', 1) {('root:c3c2', '0'): 3}
+    ('step', 'F->F', 0) {('0:', 'root:c2c2'): 20}
+    ('step', 'F->T', 0) {('pair+:c3c3', 'obj+:c2'): 15}
+    ('step', 'T->F', 0) {('pair-:c3c3', 'obj-:c2'): 15}
+    ('step', 'T->T', 0) {('root:c3c3', '0'): 6}
+
+== 4b. the ten objects written in the A7's eight objects (exact)
+turning objects: c'_a = e_f - N_5/5 for the matching f (objects of the five-cycle): True ; so the clock of five's A4 = steps within the five objects
+cycled still objects: c_i = e_t - (3/5) N_3 (N_3 = sum of the three objects of the 3-cycle): True ; so the clock of three's A2 = steps within the three objects (6 roots)
+exchanged still objects: c_4 - c_5 = +-gamma: True
+   c_j = +-gamma/2 + (2/5) N_3: [True, True]
+   so the ten objects: the five turning (A7: five objects, shifted by -N_5/5), the three cycled (A7: three objects, shifted by -(3/5)N_3), the two exchanged = +-gamma/2 + (2/5) N_3 (the A1 of the cut, not objects of the A7); the A7's eight objects = 5 + 3, gamma's A1 = the 2
+equivariance: <W alpha, e_sigma(i)> = <alpha, e_i> for all 240 roots and 8 objects (so phi(alpha) = sum <alpha,e_i> n_i satisfies phi(W alpha) = sigma phi(alpha)): True
+A7s inside E7_gamma: 36 ; W permutes them with cycle lengths [1, 5, 15, 15] => W-invariant A7s: 1
+order of W on the roots of E7_gamma: 15 (W^15 = s_gamma is trivial there; W^16 in W(E7) of order 15)
+
+== 4c. a kind is a choice of objects from the three rings (counts of distinct choices; exact):
+   Q: (one turning object, one cycled object, one exchanged object): 30 distinct triples for Q (5 x 3 x 2 = 30); Qbar: 30
+   L: (a pair of turning objects, one exchanged object): 20 (10 x 2 = 20); Lbar 20
+   d^c: (a pair of turning objects, one cycled object): 30 (10 x 3 = 30); dbar 30
+   u^c: (one turning object, a pair of cycled objects = the complement of one cycled object): 15 (5 x 3 = 15); ubar 15
+   X: ordered (cycled, exchanged) root pairs of the still five: 12 (6 x 2 = 12);  e^c: 5 (one turning object); nu^c: 20 (ordered pair of turning objects = roots of the turning A4); gluon: 6 (ordered pair of cycled = roots of A2); W: 2 (the exchanged pair, +-gamma)
+
+time: 5 s

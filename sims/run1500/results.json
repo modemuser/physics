@@ -1,0 +1,4627 @@
+{
+  "part1_holonomy": {
+    "pairs": [
+      {
+        "d": 2,
+        "h": 1,
+        "x": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pairing": 1,
+        "classification": {
+          "kind": "finite_order_3",
+          "det": 1,
+          "trace": 7,
+          "charpoly": [
+            1,
+            -7,
+            21,
+            -36,
+            42,
+            -42,
+            42,
+            -36,
+            21,
+            -7,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            1,
+            1
+          ],
+          "reduced_poly_str": "t^2 + t + 1",
+          "order": 3,
+          "nilpotency_degree": null,
+          "stretch_approx": null
+        },
+        "probe_root_node1_out": [
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          0,
+          1
+        ],
+        "probe_obs_1": [
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          1,
+          2
+        ],
+        "probe_obs_2": [
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          2,
+          1
+        ]
+      },
+      {
+        "d": 4,
+        "h": 2,
+        "x": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "pairing": 0,
+        "classification": {
+          "kind": "finite_order_2",
+          "det": 1,
+          "trace": 6,
+          "charpoly": [
+            1,
+            -6,
+            13,
+            -8,
+            -14,
+            28,
+            -14,
+            -8,
+            13,
+            -6,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 2,
+          "reduced_poly": [
+            1
+          ],
+          "reduced_poly_str": "1",
+          "order": 2,
+          "nilpotency_degree": null,
+          "stretch_approx": null
+        },
+        "probe_root_node1_out": [
+          [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          1,
+          1
+        ],
+        "probe_obs_1": [
+          [
+            0,
+            0,
+            2,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          3,
+          3
+        ],
+        "probe_obs_2": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          1,
+          1
+        ]
+      },
+      {
+        "d": 6,
+        "h": 3,
+        "x": [
+          1,
+          1,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        "pairing": -1,
+        "classification": {
+          "kind": "finite_order_3",
+          "det": 1,
+          "trace": 7,
+          "charpoly": [
+            1,
+            -7,
+            21,
+            -36,
+            42,
+            -42,
+            42,
+            -36,
+            21,
+            -7,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            1,
+            1
+          ],
+          "reduced_poly_str": "t^2 + t + 1",
+          "order": 3,
+          "nilpotency_degree": null,
+          "stretch_approx": null
+        },
+        "probe_root_node1_out": [
+          [
+            2,
+            1,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          2,
+          1
+        ],
+        "probe_obs_1": [
+          [
+            3,
+            3,
+            9,
+            6,
+            3,
+            0,
+            0,
+            0
+          ],
+          7,
+          4
+        ],
+        "probe_obs_2": [
+          [
+            3,
+            3,
+            9,
+            6,
+            3,
+            0,
+            0,
+            0
+          ],
+          4,
+          7
+        ]
+      },
+      {
+        "d": 8,
+        "h": 4,
+        "x": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pairing": -2,
+        "classification": {
+          "kind": "parabolic_shift_nilp_3",
+          "det": 1,
+          "trace": 10,
+          "charpoly": [
+            1,
+            -10,
+            45,
+            -120,
+            210,
+            -252,
+            210,
+            -120,
+            45,
+            -10,
+            1
+          ],
+          "mult_plus1": 10,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1
+          ],
+          "reduced_poly_str": "1",
+          "order": null,
+          "nilpotency_degree": 3,
+          "stretch_approx": null
+        },
+        "probe_root_node1_out": [
+          [
+            1,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          6,
+          2
+        ],
+        "probe_obs_1": [
+          [
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          13,
+          5
+        ],
+        "probe_obs_2": [
+          [
+            0,
+            0,
+            32,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          41,
+          25
+        ]
+      },
+      {
+        "d": 10,
+        "h": 5,
+        "x": [
+          0,
+          0,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "pairing": -3,
+        "classification": {
+          "kind": "hyperbolic_boost",
+          "det": 1,
+          "trace": 15,
+          "charpoly": [
+            1,
+            -15,
+            85,
+            -260,
+            490,
+            -602,
+            490,
+            -260,
+            85,
+            -15,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            -7,
+            1
+          ],
+          "reduced_poly_str": "t^2 - 7*t + 1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": 6.85410197
+        },
+        "probe_root_node1_out": [
+          [
+            1,
+            0,
+            4,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          8,
+          2
+        ],
+        "probe_obs_1": [
+          [
+            0,
+            0,
+            10,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          21,
+          6
+        ],
+        "probe_obs_2": [
+          [
+            0,
+            0,
+            90,
+            0,
+            45,
+            0,
+            0,
+            0
+          ],
+          166,
+          61
+        ]
+      },
+      {
+        "d": 12,
+        "h": 6,
+        "x": [
+          0,
+          0,
+          2,
+          0,
+          -1,
+          -2,
+          -1,
+          0
+        ],
+        "pairing": -4,
+        "classification": {
+          "kind": "hyperbolic_boost",
+          "det": 1,
+          "trace": 22,
+          "charpoly": [
+            1,
+            -22,
+            141,
+            -456,
+            882,
+            -1092,
+            882,
+            -456,
+            141,
+            -22,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            -14,
+            1
+          ],
+          "reduced_poly_str": "t^2 - 14*t + 1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": 13.92820323
+        },
+        "probe_root_node1_out": [
+          [
+            1,
+            0,
+            4,
+            0,
+            -2,
+            -4,
+            -2,
+            0
+          ],
+          10,
+          2
+        ],
+        "probe_obs_1": [
+          [
+            0,
+            0,
+            12,
+            0,
+            -6,
+            -12,
+            -6,
+            0
+          ],
+          31,
+          7
+        ],
+        "probe_obs_2": [
+          [
+            0,
+            0,
+            192,
+            0,
+            -96,
+            -192,
+            -96,
+            0
+          ],
+          457,
+          121
+        ]
+      }
+    ],
+    "triangles": [
+      {
+        "pair_u_v": 1,
+        "d_uv": 2,
+        "gram_det_3": 4,
+        "L_tri": {
+          "kind": "finite_order_4",
+          "det": -1,
+          "trace": 6,
+          "charpoly": [
+            1,
+            -6,
+            15,
+            -20,
+            14,
+            0,
+            -14,
+            20,
+            -15,
+            6,
+            -1
+          ],
+          "mult_plus1": 7,
+          "mult_minus1": 1,
+          "reduced_poly": [
+            1,
+            0,
+            1
+          ],
+          "reduced_poly_str": "t^2 + 1",
+          "order": 4,
+          "nilpotency_degree": null,
+          "stretch_approx": null
+        },
+        "L_tri_squared": {
+          "kind": "finite_order_2",
+          "det": 1,
+          "trace": 6,
+          "charpoly": [
+            1,
+            -6,
+            13,
+            -8,
+            -14,
+            28,
+            -14,
+            -8,
+            13,
+            -6,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 2,
+          "reduced_poly": [
+            1
+          ],
+          "reduced_poly_str": "1",
+          "order": 2,
+          "nilpotency_degree": null,
+          "stretch_approx": null
+        },
+        "six_mirror_pair_loop_is_identity": true
+      },
+      {
+        "pair_u_v": 0,
+        "d_uv": 4,
+        "gram_det_3": 4,
+        "L_tri": {
+          "kind": "finite_order_4",
+          "det": -1,
+          "trace": 6,
+          "charpoly": [
+            1,
+            -6,
+            15,
+            -20,
+            14,
+            0,
+            -14,
+            20,
+            -15,
+            6,
+            -1
+          ],
+          "mult_plus1": 7,
+          "mult_minus1": 1,
+          "reduced_poly": [
+            1,
+            0,
+            1
+          ],
+          "reduced_poly_str": "t^2 + 1",
+          "order": 4,
+          "nilpotency_degree": null,
+          "stretch_approx": null
+        },
+        "L_tri_squared": {
+          "kind": "finite_order_2",
+          "det": 1,
+          "trace": 6,
+          "charpoly": [
+            1,
+            -6,
+            13,
+            -8,
+            -14,
+            28,
+            -14,
+            -8,
+            13,
+            -6,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 2,
+          "reduced_poly": [
+            1
+          ],
+          "reduced_poly_str": "1",
+          "order": 2,
+          "nilpotency_degree": null,
+          "stretch_approx": null
+        },
+        "six_mirror_pair_loop_is_identity": true
+      },
+      {
+        "pair_u_v": -1,
+        "d_uv": 6,
+        "gram_det_3": 0,
+        "L_tri": {
+          "kind": "parabolic_glide_sq_nilp_3",
+          "det": -1,
+          "trace": 8,
+          "charpoly": [
+            1,
+            -8,
+            27,
+            -48,
+            42,
+            0,
+            -42,
+            48,
+            -27,
+            8,
+            -1
+          ],
+          "mult_plus1": 9,
+          "mult_minus1": 1,
+          "reduced_poly": [
+            1
+          ],
+          "reduced_poly_str": "1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": null
+        },
+        "L_tri_squared": {
+          "kind": "parabolic_shift_nilp_3",
+          "det": 1,
+          "trace": 10,
+          "charpoly": [
+            1,
+            -10,
+            45,
+            -120,
+            210,
+            -252,
+            210,
+            -120,
+            45,
+            -10,
+            1
+          ],
+          "mult_plus1": 10,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1
+          ],
+          "reduced_poly_str": "1",
+          "order": null,
+          "nilpotency_degree": 3,
+          "stretch_approx": null
+        },
+        "six_mirror_pair_loop_is_identity": true
+      }
+    ],
+    "parallelograms": [
+      {
+        "pair_u_w": 1,
+        "n": 1,
+        "edge_d": 2,
+        "diag_0_uw_d": 6,
+        "gram_det_4": -3,
+        "pair_loop_is_identity": true,
+        "L_sq": {
+          "kind": "hyperbolic_boost",
+          "det": 1,
+          "trace": 9,
+          "charpoly": [
+            1,
+            -9,
+            34,
+            -74,
+            109,
+            -122,
+            109,
+            -74,
+            34,
+            -9,
+            1
+          ],
+          "mult_plus1": 6,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            -3,
+            1,
+            -3,
+            1
+          ],
+          "reduced_poly_str": "t^4 - 3*t^3 + t^2 - 3*t + 1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": 2.96557263
+        },
+        "probes": {
+          "root_u": {
+            "step1": [
+              [
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -4,
+              -2
+            ],
+            "step2": [
+              [
+                -3,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -12,
+              -3
+            ],
+            "step3": [
+              [
+                -4,
+                0,
+                10,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -31,
+              -5
+            ]
+          },
+          "root_orth": {
+            "step1": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step2": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step3": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ]
+          },
+          "obs_0_1_1": {
+            "step1": [
+              [
+                0,
+                0,
+                -3,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              5,
+              2
+            ],
+            "step2": [
+              [
+                3,
+                0,
+                -6,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              16,
+              4
+            ],
+            "step3": [
+              [
+                6,
+                0,
+                -15,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              44,
+              8
+            ]
+          }
+        }
+      },
+      {
+        "pair_u_w": 1,
+        "n": 2,
+        "edge_d": 8,
+        "diag_0_uw_d": 24,
+        "gram_det_4": -768,
+        "pair_loop_is_identity": null,
+        "L_sq": {
+          "kind": "hyperbolic_boost",
+          "det": 1,
+          "trace": 234,
+          "charpoly": [
+            1,
+            -234,
+            1069,
+            -1784,
+            1234,
+            -572,
+            1234,
+            -1784,
+            1069,
+            -234,
+            1
+          ],
+          "mult_plus1": 6,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            -228,
+            -314,
+            -228,
+            1
+          ],
+          "reduced_poly_str": "t^4 - 228*t^3 - 314*t^2 - 228*t + 1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": 229.37328111
+        },
+        "probes": {
+          "root_u": {
+            "step1": [
+              [
+                -75,
+                0,
+                24,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -200,
+              -40
+            ],
+            "step2": [
+              [
+                -16839,
+                0,
+                5680,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -45840,
+              -8976
+            ],
+            "step3": [
+              [
+                -3862579,
+                0,
+                1302472,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -10514264,
+              -2058808
+            ]
+          },
+          "root_orth": {
+            "step1": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step2": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step3": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ]
+          },
+          "obs_0_1_1": {
+            "step1": [
+              [
+                144,
+                0,
+                -48,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              389,
+              77
+            ],
+            "step2": [
+              [
+                32736,
+                0,
+                -11040,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              89113,
+              17449
+            ],
+            "step3": [
+              [
+                7508976,
+                0,
+                -2532048,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              20440061,
+              4002389
+            ]
+          }
+        }
+      },
+      {
+        "pair_u_w": 1,
+        "n": 3,
+        "edge_d": 18,
+        "diag_0_uw_d": 54,
+        "gram_det_4": -19683,
+        "pair_loop_is_identity": null,
+        "L_sq": {
+          "kind": "hyperbolic_boost",
+          "det": 1,
+          "trace": 6409,
+          "charpoly": [
+            1,
+            -6409,
+            31554,
+            -61194,
+            63309,
+            -54522,
+            63309,
+            -61194,
+            31554,
+            -6409,
+            1
+          ],
+          "mult_plus1": 6,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            -6403,
+            -6879,
+            -6403,
+            1
+          ],
+          "reduced_poly_str": "t^4 - 6403*t^3 - 6879*t^2 - 6403*t + 1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": 6404.07431605
+        },
+        "probes": {
+          "root_u": {
+            "step1": [
+              [
+                -800,
+                0,
+                99,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -2700,
+              -270
+            ],
+            "step2": [
+              [
+                -5115779,
+                0,
+                640260,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -17292420,
+              -1726569
+            ],
+            "step3": [
+              [
+                -32761829564,
+                0,
+                4100264442,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -110741938101,
+              -11057074047
+            ]
+          },
+          "root_orth": {
+            "step1": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step2": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step3": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ]
+          },
+          "obs_0_1_1": {
+            "step1": [
+              [
+                2376,
+                0,
+                -297,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              8029,
+              802
+            ],
+            "step2": [
+              [
+                15211449,
+                0,
+                -1903770,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              51417928,
+              5133844
+            ],
+            "step3": [
+              [
+                97415252154,
+                0,
+                -12191879997,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              329284230076,
+              32877518464
+            ]
+          }
+        }
+      },
+      {
+        "pair_u_w": 0,
+        "n": 1,
+        "edge_d": 2,
+        "diag_0_uw_d": 4,
+        "gram_det_4": 0,
+        "pair_loop_is_identity": true,
+        "L_sq": {
+          "kind": "finite_order_3",
+          "det": 1,
+          "trace": 7,
+          "charpoly": [
+            1,
+            -7,
+            21,
+            -36,
+            42,
+            -42,
+            42,
+            -36,
+            21,
+            -7,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            1,
+            1
+          ],
+          "reduced_poly_str": "t^2 + t + 1",
+          "order": 3,
+          "nilpotency_degree": null,
+          "stretch_approx": null
+        },
+        "probes": {
+          "root_u": {
+            "step1": [
+              [
+                -1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -2,
+              -2
+            ],
+            "step2": [
+              [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -2,
+              0
+            ],
+            "step3": [
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ]
+          },
+          "root_orth": {
+            "step1": [
+              [
+                -1,
+                -1,
+                -2,
+                -2,
+                -1,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step2": [
+              [
+                -1,
+                -1,
+                -2,
+                -2,
+                -1,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step3": [
+              [
+                -1,
+                -1,
+                -2,
+                -2,
+                -1,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ]
+          },
+          "obs_0_1_1": {
+            "step1": [
+              [
+                1,
+                -2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ],
+            "step2": [
+              [
+                2,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              3,
+              2
+            ],
+            "step3": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              1,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "pair_u_w": 0,
+        "n": 2,
+        "edge_d": 8,
+        "diag_0_uw_d": 16,
+        "gram_det_4": 0,
+        "pair_loop_is_identity": null,
+        "L_sq": {
+          "kind": "hyperbolic_boost",
+          "det": 1,
+          "trace": 202,
+          "charpoly": [
+            1,
+            -202,
+            1581,
+            -5496,
+            10962,
+            -13692,
+            10962,
+            -5496,
+            1581,
+            -202,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            -194,
+            1
+          ],
+          "reduced_poly_str": "t^2 - 194*t + 1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": 193.99484522
+        },
+        "probes": {
+          "root_u": {
+            "step1": [
+              [
+                -31,
+                8,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -64,
+              -16
+            ],
+            "step2": [
+              [
+                -6271,
+                1680,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -12544,
+              -3360
+            ],
+            "step3": [
+              [
+                -1216799,
+                326040,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -2433600,
+              -652080
+            ]
+          },
+          "root_orth": {
+            "step1": [
+              [
+                -1,
+                -1,
+                -2,
+                -2,
+                -1,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step2": [
+              [
+                -1,
+                -1,
+                -2,
+                -2,
+                -1,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step3": [
+              [
+                -1,
+                -1,
+                -2,
+                -2,
+                -1,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ]
+          },
+          "obs_0_1_1": {
+            "step1": [
+              [
+                152,
+                -40,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              305,
+              81
+            ],
+            "step2": [
+              [
+                29680,
+                -7952,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              59361,
+              15905
+            ],
+            "step3": [
+              [
+                5757960,
+                -1542840,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              11515921,
+              3085681
+            ]
+          }
+        }
+      },
+      {
+        "pair_u_w": 0,
+        "n": 3,
+        "edge_d": 18,
+        "diag_0_uw_d": 36,
+        "gram_det_4": 0,
+        "pair_loop_is_identity": null,
+        "L_sq": {
+          "kind": "hyperbolic_boost",
+          "det": 1,
+          "trace": 6247,
+          "charpoly": [
+            1,
+            -6247,
+            49941,
+            -174756,
+            349482,
+            -436842,
+            349482,
+            -174756,
+            49941,
+            -6247,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            -6239,
+            1
+          ],
+          "reduced_poly_str": "t^2 - 6239*t + 1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": 6238.99983972
+        },
+        "probes": {
+          "root_u": {
+            "step1": [
+              [
+                -161,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -486,
+              -54
+            ],
+            "step2": [
+              [
+                -1011041,
+                113760,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -3033126,
+              -341280
+            ],
+            "step3": [
+              [
+                -6307891199,
+                709750080,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              -18923673600,
+              -2129250240
+            ]
+          },
+          "root_orth": {
+            "step1": [
+              [
+                -1,
+                -1,
+                -2,
+                -2,
+                -1,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step2": [
+              [
+                -1,
+                -1,
+                -2,
+                -2,
+                -1,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step3": [
+              [
+                -1,
+                -1,
+                -2,
+                -2,
+                -1,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ]
+          },
+          "obs_0_1_1": {
+            "step1": [
+              [
+                2403,
+                -270,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              7210,
+              811
+            ],
+            "step2": [
+              [
+                14994990,
+                -1687203,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              44984971,
+              5061610
+            ],
+            "step3": [
+              [
+                93553742880,
+                -10526461920,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              280661228641,
+              31579385761
+            ]
+          }
+        }
+      },
+      {
+        "pair_u_w": -1,
+        "n": 1,
+        "edge_d": 2,
+        "diag_0_uw_d": 2,
+        "gram_det_4": -3,
+        "pair_loop_is_identity": true,
+        "L_sq": {
+          "kind": "hyperbolic_boost",
+          "det": 1,
+          "trace": 9,
+          "charpoly": [
+            1,
+            -9,
+            34,
+            -74,
+            109,
+            -122,
+            109,
+            -74,
+            34,
+            -9,
+            1
+          ],
+          "mult_plus1": 6,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            -3,
+            1,
+            -3,
+            1
+          ],
+          "reduced_poly_str": "t^4 - 3*t^3 + t^2 - 3*t + 1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": 2.96557263
+        },
+        "probes": {
+          "root_u": {
+            "step1": [
+              [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step2": [
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              3
+            ],
+            "step3": [
+              [
+                4,
+                0,
+                -2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              3,
+              9
+            ]
+          },
+          "root_orth": {
+            "step1": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step2": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step3": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ]
+          },
+          "obs_0_1_1": {
+            "step1": [
+              [
+                1,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              1,
+              4
+            ],
+            "step2": [
+              [
+                5,
+                0,
+                -2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              4,
+              10
+            ],
+            "step3": [
+              [
+                15,
+                0,
+                -3,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              10,
+              28
+            ]
+          }
+        }
+      },
+      {
+        "pair_u_w": -1,
+        "n": 2,
+        "edge_d": 8,
+        "diag_0_uw_d": 8,
+        "gram_det_4": -768,
+        "pair_loop_is_identity": null,
+        "L_sq": {
+          "kind": "hyperbolic_boost",
+          "det": 1,
+          "trace": 234,
+          "charpoly": [
+            1,
+            -234,
+            1069,
+            -1784,
+            1234,
+            -572,
+            1234,
+            -1784,
+            1069,
+            -234,
+            1
+          ],
+          "mult_plus1": 6,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            -228,
+            -314,
+            -228,
+            1
+          ],
+          "reduced_poly_str": "t^4 - 228*t^3 - 314*t^2 - 228*t + 1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": 229.37328111
+        },
+        "probes": {
+          "root_u": {
+            "step1": [
+              [
+                37,
+                0,
+                -8,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              72,
+              24
+            ],
+            "step2": [
+              [
+                8473,
+                0,
+                -2064,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              16656,
+              5616
+            ],
+            "step3": [
+              [
+                1943581,
+                0,
+                -473240,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              3820248,
+              1288200
+            ]
+          },
+          "root_orth": {
+            "step1": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step2": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step3": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ]
+          },
+          "obs_0_1_1": {
+            "step1": [
+              [
+                128,
+                0,
+                -32,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              253,
+              85
+            ],
+            "step2": [
+              [
+                29440,
+                0,
+                -7168,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              57865,
+              19513
+            ],
+            "step3": [
+              [
+                6752640,
+                0,
+                -1644192,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              13272805,
+              4475629
+            ]
+          }
+        }
+      },
+      {
+        "pair_u_w": -1,
+        "n": 3,
+        "edge_d": 18,
+        "diag_0_uw_d": 18,
+        "gram_det_4": -19683,
+        "pair_loop_is_identity": null,
+        "L_sq": {
+          "kind": "hyperbolic_boost",
+          "det": 1,
+          "trace": 6409,
+          "charpoly": [
+            1,
+            -6409,
+            31554,
+            -61194,
+            63309,
+            -54522,
+            63309,
+            -61194,
+            31554,
+            -6409,
+            1
+          ],
+          "mult_plus1": 6,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            -6403,
+            -6879,
+            -6403,
+            1
+          ],
+          "reduced_poly_str": "t^4 - 6403*t^3 - 6879*t^2 - 6403*t + 1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": 6404.07431605
+        },
+        "probes": {
+          "root_u": {
+            "step1": [
+              [
+                577,
+                0,
+                -63,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              1728,
+              216
+            ],
+            "step2": [
+              [
+                3694753,
+                0,
+                -409824,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              11068704,
+              1385289
+            ],
+            "step3": [
+              [
+                23661477676,
+                0,
+                -2624537970,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              70884799137,
+              8871495435
+            ]
+          },
+          "root_orth": {
+            "step1": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step2": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ],
+            "step3": [
+              [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              0,
+              0
+            ]
+          },
+          "obs_0_1_1": {
+            "step1": [
+              [
+                2187,
+                0,
+                -243,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              6553,
+              820
+            ],
+            "step2": [
+              [
+                14007735,
+                0,
+                -1553742,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              41964220,
+              5251978
+            ],
+            "step3": [
+              [
+                89706573765,
+                0,
+                -9950279193,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              268741984330,
+              33634055764
+            ]
+          }
+        }
+      }
+    ],
+    "commutators": [
+      {
+        "pair_u_w": 1,
+        "n": 1,
+        "gram_det_3": 4,
+        "commutator": {
+          "kind": "finite_order_2",
+          "det": 1,
+          "trace": 6,
+          "charpoly": [
+            1,
+            -6,
+            13,
+            -8,
+            -14,
+            28,
+            -14,
+            -8,
+            13,
+            -6,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 2,
+          "reduced_poly": [
+            1
+          ],
+          "reduced_poly_str": "1",
+          "order": 2,
+          "nilpotency_degree": null,
+          "stretch_approx": null
+        },
+        "obs_step1": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          1,
+          1
+        ],
+        "obs_step2": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          1,
+          1
+        ]
+      },
+      {
+        "pair_u_w": 1,
+        "n": 2,
+        "gram_det_3": -32,
+        "commutator": {
+          "kind": "hyperbolic_boost",
+          "det": 1,
+          "trace": 330,
+          "charpoly": [
+            1,
+            -330,
+            2605,
+            -9080,
+            18130,
+            -22652,
+            18130,
+            -9080,
+            2605,
+            -330,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            -322,
+            1
+          ],
+          "reduced_poly_str": "t^2 - 322*t + 1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": 321.99689438
+        },
+        "obs_step1": [
+          [
+            1008,
+            0,
+            -144,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          1537,
+          769
+        ],
+        "obs_step2": [
+          [
+            325728,
+            0,
+            -47520,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          497665,
+          248833
+        ]
+      },
+      {
+        "pair_u_w": 1,
+        "n": 3,
+        "gram_det_3": -972,
+        "commutator": {
+          "kind": "hyperbolic_boost",
+          "det": 1,
+          "trace": 238150,
+          "charpoly": [
+            1,
+            -238150,
+            1905165,
+            -6668040,
+            13336050,
+            -16670052,
+            13336050,
+            -6668040,
+            1905165,
+            -238150,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            -238142,
+            1
+          ],
+          "reduced_poly_str": "t^2 - 238142*t + 1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": 238141.9999958
+        },
+        "obs_step1": [
+          [
+            749952,
+            0,
+            -12096,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          2000377,
+          285769
+        ],
+        "obs_step2": [
+          [
+            178595831232,
+            0,
+            -2881327680,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          476377542145,
+          68053934593
+        ]
+      },
+      {
+        "pair_u_w": 0,
+        "n": 1,
+        "gram_det_3": 4,
+        "commutator": {
+          "kind": "finite_order_2",
+          "det": 1,
+          "trace": 6,
+          "charpoly": [
+            1,
+            -6,
+            13,
+            -8,
+            -14,
+            28,
+            -14,
+            -8,
+            13,
+            -6,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 2,
+          "reduced_poly": [
+            1
+          ],
+          "reduced_poly_str": "1",
+          "order": 2,
+          "nilpotency_degree": null,
+          "stretch_approx": null
+        },
+        "obs_step1": [
+          [
+            1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          3,
+          1
+        ],
+        "obs_step2": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          1,
+          1
+        ]
+      },
+      {
+        "pair_u_w": 0,
+        "n": 2,
+        "gram_det_3": -128,
+        "commutator": {
+          "kind": "hyperbolic_boost",
+          "det": 1,
+          "trace": 4362,
+          "charpoly": [
+            1,
+            -4362,
+            34861,
+            -121976,
+            243922,
+            -304892,
+            243922,
+            -121976,
+            34861,
+            -4362,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            -4354,
+            1
+          ],
+          "reduced_poly_str": "t^2 - 4354*t + 1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": 4353.99977033
+        },
+        "obs_step1": [
+          [
+            5840,
+            -560,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          8961,
+          3841
+        ],
+        "obs_step2": [
+          [
+            25433760,
+            -2444640,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          39029761,
+          16727041
+        ]
+      },
+      {
+        "pair_u_w": 0,
+        "n": 3,
+        "gram_det_3": -2268,
+        "commutator": {
+          "kind": "hyperbolic_boost",
+          "det": 1,
+          "trace": 1290502,
+          "charpoly": [
+            1,
+            -1290502,
+            10323981,
+            -36133896,
+            72267762,
+            -90334692,
+            72267762,
+            -36133896,
+            10323981,
+            -1290502,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            -1290494,
+            1
+          ],
+          "reduced_poly_str": "t^2 - 1290494*t + 1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": 1290493.99999923
+        },
+        "obs_step1": [
+          [
+            2023515,
+            -29835,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          5401891,
+          758161
+        ],
+        "obs_step2": [
+          [
+            2611336019760,
+            -38503941840,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          6971117437441,
+          978402447361
+        ]
+      },
+      {
+        "pair_u_w": -1,
+        "n": 1,
+        "gram_det_3": 0,
+        "commutator": {
+          "kind": "parabolic_shift_nilp_3",
+          "det": 1,
+          "trace": 10,
+          "charpoly": [
+            1,
+            -10,
+            45,
+            -120,
+            210,
+            -252,
+            210,
+            -120,
+            45,
+            -10,
+            1
+          ],
+          "mult_plus1": 10,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1
+          ],
+          "reduced_poly_str": "1",
+          "order": null,
+          "nilpotency_degree": 3,
+          "stretch_approx": null
+        },
+        "obs_step1": [
+          [
+            4,
+            0,
+            -4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          7,
+          7
+        ],
+        "obs_step2": [
+          [
+            8,
+            0,
+            -20,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          25,
+          25
+        ]
+      },
+      {
+        "pair_u_w": -1,
+        "n": 2,
+        "gram_det_3": -288,
+        "commutator": {
+          "kind": "hyperbolic_boost",
+          "det": 1,
+          "trace": 21322,
+          "charpoly": [
+            1,
+            -21322,
+            170541,
+            -596856,
+            1193682,
+            -1492092,
+            1193682,
+            -596856,
+            170541,
+            -21322,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            -21314,
+            1
+          ],
+          "reduced_poly_str": "t^2 - 21314*t + 1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": 21313.99995308
+        },
+        "obs_step1": [
+          [
+            16352,
+            0,
+            -1232,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          26881,
+          10753
+        ],
+        "obs_step2": [
+          [
+            348526528,
+            0,
+            -26277664,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          572974081,
+          229189633
+        ]
+      },
+      {
+        "pair_u_w": -1,
+        "n": 3,
+        "gram_det_3": -3888,
+        "commutator": {
+          "kind": "hyperbolic_boost",
+          "det": 1,
+          "trace": 3786922,
+          "charpoly": [
+            1,
+            -3786922,
+            30295341,
+            -106033656,
+            212067282,
+            -265084092,
+            212067282,
+            -106033656,
+            30295341,
+            -3786922,
+            1
+          ],
+          "mult_plus1": 8,
+          "mult_minus1": 0,
+          "reduced_poly": [
+            1,
+            -3786914,
+            1
+          ],
+          "reduced_poly_str": "t^2 - 3786914*t + 1",
+          "order": null,
+          "nilpotency_degree": null,
+          "stretch_approx": 3786913.99999974
+        },
+        "obs_step1": [
+          [
+            3888108,
+            0,
+            -51948,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          10519471,
+          1456543
+        ],
+        "obs_step2": [
+          [
+            14723930618712,
+            0,
+            -196726600476,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          39836349254521,
+          5515802204473
+        ]
+      }
+    ],
+    "stack_shift_loop_identity": true
+  },
+  "part2_body_probes": {
+    "B_body_matrix": {
+      "kind": "hyperbolic_boost",
+      "det": 1,
+      "trace": 15,
+      "charpoly": [
+        1,
+        -15,
+        85,
+        -260,
+        490,
+        -602,
+        490,
+        -260,
+        85,
+        -15,
+        1
+      ],
+      "mult_plus1": 8,
+      "mult_minus1": 0,
+      "reduced_poly": [
+        1,
+        -7,
+        1
+      ],
+      "reduced_poly_str": "t^2 - 7*t + 1",
+      "order": null,
+      "nilpotency_degree": null,
+      "stretch_approx": 6.85410197
+    },
+    "b11_is_real_root": true,
+    "b11_nodes": [
+      5,
+      6,
+      8,
+      12,
+      10,
+      8,
+      6,
+      4,
+      2,
+      2,
+      2
+    ],
+    "op_a_tenth_mirror": [
+      {
+        "d": 2,
+        "r_approx": 1.414214,
+        "L_out": 0,
+        "f_out": 1,
+        "x_out_equals_x": true,
+        "tilt_norm_sq": null,
+        "tilt_norm_approx": null,
+        "two_over_r_approx": 1.414214,
+        "f_over_L": null,
+        "L_plus_f": 1
+      },
+      {
+        "d": 4,
+        "r_approx": 2.0,
+        "L_out": 1,
+        "f_out": 1,
+        "x_out_equals_x": true,
+        "tilt_norm_sq": "4",
+        "tilt_norm_approx": 2.0,
+        "two_over_r_approx": 1.0,
+        "f_over_L": "1",
+        "L_plus_f": 2
+      },
+      {
+        "d": 6,
+        "r_approx": 2.44949,
+        "L_out": 2,
+        "f_out": 1,
+        "x_out_equals_x": true,
+        "tilt_norm_sq": "3/2",
+        "tilt_norm_approx": 1.224745,
+        "two_over_r_approx": 0.816497,
+        "f_over_L": "1/2",
+        "L_plus_f": 3
+      },
+      {
+        "d": 8,
+        "r_approx": 2.828427,
+        "L_out": 3,
+        "f_out": 1,
+        "x_out_equals_x": true,
+        "tilt_norm_sq": "8/9",
+        "tilt_norm_approx": 0.942809,
+        "two_over_r_approx": 0.707107,
+        "f_over_L": "1/3",
+        "L_plus_f": 4
+      },
+      {
+        "d": 10,
+        "r_approx": 3.162278,
+        "L_out": 4,
+        "f_out": 1,
+        "x_out_equals_x": true,
+        "tilt_norm_sq": "5/8",
+        "tilt_norm_approx": 0.790569,
+        "two_over_r_approx": 0.632456,
+        "f_over_L": "1/4",
+        "L_plus_f": 5
+      },
+      {
+        "d": 12,
+        "r_approx": 3.464102,
+        "L_out": 5,
+        "f_out": 1,
+        "x_out_equals_x": true,
+        "tilt_norm_sq": "12/25",
+        "tilt_norm_approx": 0.69282,
+        "two_over_r_approx": 0.57735,
+        "f_over_L": "1/5",
+        "L_plus_f": 6
+      },
+      {
+        "d": 14,
+        "r_approx": 3.741657,
+        "L_out": 6,
+        "f_out": 1,
+        "x_out_equals_x": true,
+        "tilt_norm_sq": "7/18",
+        "tilt_norm_approx": 0.62361,
+        "two_over_r_approx": 0.534522,
+        "f_over_L": "1/6",
+        "L_plus_f": 7
+      },
+      {
+        "d": 16,
+        "r_approx": 4.0,
+        "L_out": 7,
+        "f_out": 1,
+        "x_out_equals_x": true,
+        "tilt_norm_sq": "16/49",
+        "tilt_norm_approx": 0.571429,
+        "two_over_r_approx": 0.5,
+        "f_over_L": "1/7",
+        "L_plus_f": 8
+      },
+      {
+        "d": 20,
+        "r_approx": 4.472136,
+        "L_out": 9,
+        "f_out": 1,
+        "x_out_equals_x": true,
+        "tilt_norm_sq": "20/81",
+        "tilt_norm_approx": 0.496904,
+        "two_over_r_approx": 0.447214,
+        "f_over_L": "1/9",
+        "L_plus_f": 10
+      },
+      {
+        "d": 24,
+        "r_approx": 4.898979,
+        "L_out": 11,
+        "f_out": 1,
+        "x_out_equals_x": true,
+        "tilt_norm_sq": "24/121",
+        "tilt_norm_approx": 0.445362,
+        "two_over_r_approx": 0.408248,
+        "f_over_L": "1/11",
+        "L_plus_f": 12
+      }
+    ],
+    "op_b_web_body": [
+      {
+        "d": 2,
+        "g": -2,
+        "L_out": -1,
+        "f_out": -3,
+        "coeff_of_r0_in_x_out": -1,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "8",
+        "tilt_norm_approx": 2.828427,
+        "dev_from_2r_norm_sq": "0",
+        "dev_from_2r_norm_approx": 0.0,
+        "f_over_L": "3",
+        "f_over_L_approx": 3.0
+      },
+      {
+        "d": 2,
+        "g": 0,
+        "L_out": 1,
+        "f_out": 1,
+        "coeff_of_r0_in_x_out": 1,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "4",
+        "tilt_norm_approx": 2.0,
+        "dev_from_2r_norm_sq": "4",
+        "dev_from_2r_norm_approx": 2.0,
+        "f_over_L": "1",
+        "f_over_L_approx": 1.0
+      },
+      {
+        "d": 2,
+        "g": 2,
+        "L_out": 3,
+        "f_out": 5,
+        "coeff_of_r0_in_x_out": 3,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "32/9",
+        "tilt_norm_approx": 1.885618,
+        "dev_from_2r_norm_sq": "8/9",
+        "dev_from_2r_norm_approx": 0.942809,
+        "f_over_L": "5/3",
+        "f_over_L_approx": 1.666667
+      },
+      {
+        "d": 4,
+        "g": -2,
+        "L_out": 0,
+        "f_out": 1,
+        "coeff_of_r0_in_x_out": 1,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": null,
+        "tilt_norm_approx": null,
+        "dev_from_2r_norm_sq": null,
+        "dev_from_2r_norm_approx": null,
+        "f_over_L": null,
+        "f_over_L_approx": null
+      },
+      {
+        "d": 4,
+        "g": 0,
+        "L_out": 2,
+        "f_out": 5,
+        "coeff_of_r0_in_x_out": 3,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "11/2",
+        "tilt_norm_approx": 2.345208,
+        "dev_from_2r_norm_sq": "3/2",
+        "dev_from_2r_norm_approx": 1.224745,
+        "f_over_L": "5/2",
+        "f_over_L_approx": 2.5
+      },
+      {
+        "d": 4,
+        "g": 2,
+        "L_out": 4,
+        "f_out": 9,
+        "coeff_of_r0_in_x_out": 5,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "37/8",
+        "tilt_norm_approx": 2.150581,
+        "dev_from_2r_norm_sq": "5/8",
+        "dev_from_2r_norm_approx": 0.790569,
+        "f_over_L": "9/4",
+        "f_over_L_approx": 2.25
+      },
+      {
+        "d": 6,
+        "g": -3,
+        "L_out": 0,
+        "f_out": 3,
+        "coeff_of_r0_in_x_out": 2,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": null,
+        "tilt_norm_approx": null,
+        "dev_from_2r_norm_sq": null,
+        "dev_from_2r_norm_approx": null,
+        "f_over_L": null,
+        "f_over_L_approx": null
+      },
+      {
+        "d": 6,
+        "g": 0,
+        "L_out": 3,
+        "f_out": 9,
+        "coeff_of_r0_in_x_out": 5,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "56/9",
+        "tilt_norm_approx": 2.494438,
+        "dev_from_2r_norm_sq": "8/9",
+        "dev_from_2r_norm_approx": 0.942809,
+        "f_over_L": "3",
+        "f_over_L_approx": 3.0
+      },
+      {
+        "d": 6,
+        "g": 3,
+        "L_out": 6,
+        "f_out": 15,
+        "coeff_of_r0_in_x_out": 8,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "91/18",
+        "tilt_norm_approx": 2.248456,
+        "dev_from_2r_norm_sq": "7/18",
+        "dev_from_2r_norm_approx": 0.62361,
+        "f_over_L": "5/2",
+        "f_over_L_approx": 2.5
+      },
+      {
+        "d": 8,
+        "g": -4,
+        "L_out": 0,
+        "f_out": 5,
+        "coeff_of_r0_in_x_out": 3,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": null,
+        "tilt_norm_approx": null,
+        "dev_from_2r_norm_sq": null,
+        "dev_from_2r_norm_approx": null,
+        "f_over_L": null,
+        "f_over_L_approx": null
+      },
+      {
+        "d": 8,
+        "g": 0,
+        "L_out": 4,
+        "f_out": 13,
+        "coeff_of_r0_in_x_out": 7,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "53/8",
+        "tilt_norm_approx": 2.573908,
+        "dev_from_2r_norm_sq": "5/8",
+        "dev_from_2r_norm_approx": 0.790569,
+        "f_over_L": "13/4",
+        "f_over_L_approx": 3.25
+      },
+      {
+        "d": 8,
+        "g": 4,
+        "L_out": 8,
+        "f_out": 21,
+        "coeff_of_r0_in_x_out": 11,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "169/32",
+        "tilt_norm_approx": 2.298097,
+        "dev_from_2r_norm_sq": "9/32",
+        "dev_from_2r_norm_approx": 0.53033,
+        "f_over_L": "21/8",
+        "f_over_L_approx": 2.625
+      },
+      {
+        "d": 10,
+        "g": -4,
+        "L_out": 1,
+        "f_out": 9,
+        "coeff_of_r0_in_x_out": 5,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "20",
+        "tilt_norm_approx": 4.472136,
+        "dev_from_2r_norm_sq": "4",
+        "dev_from_2r_norm_approx": 2.0,
+        "f_over_L": "9",
+        "f_over_L_approx": 9.0
+      },
+      {
+        "d": 10,
+        "g": 0,
+        "L_out": 5,
+        "f_out": 17,
+        "coeff_of_r0_in_x_out": 9,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "172/25",
+        "tilt_norm_approx": 2.622975,
+        "dev_from_2r_norm_sq": "12/25",
+        "dev_from_2r_norm_approx": 0.69282,
+        "f_over_L": "17/5",
+        "f_over_L_approx": 3.4
+      },
+      {
+        "d": 10,
+        "g": 4,
+        "L_out": 9,
+        "f_out": 25,
+        "coeff_of_r0_in_x_out": 13,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "452/81",
+        "tilt_norm_approx": 2.362255,
+        "dev_from_2r_norm_sq": "20/81",
+        "dev_from_2r_norm_approx": 0.496904,
+        "f_over_L": "25/9",
+        "f_over_L_approx": 2.777778
+      },
+      {
+        "d": 12,
+        "g": -4,
+        "L_out": 2,
+        "f_out": 13,
+        "coeff_of_r0_in_x_out": 7,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "27/2",
+        "tilt_norm_approx": 3.674235,
+        "dev_from_2r_norm_sq": "3/2",
+        "dev_from_2r_norm_approx": 1.224745,
+        "f_over_L": "13/2",
+        "f_over_L_approx": 6.5
+      },
+      {
+        "d": 12,
+        "g": 0,
+        "L_out": 6,
+        "f_out": 21,
+        "coeff_of_r0_in_x_out": 11,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "127/18",
+        "tilt_norm_approx": 2.65623,
+        "dev_from_2r_norm_sq": "7/18",
+        "dev_from_2r_norm_approx": 0.62361,
+        "f_over_L": "7/2",
+        "f_over_L_approx": 3.5
+      },
+      {
+        "d": 12,
+        "g": 4,
+        "L_out": 10,
+        "f_out": 29,
+        "coeff_of_r0_in_x_out": 15,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "291/50",
+        "tilt_norm_approx": 2.412468,
+        "dev_from_2r_norm_sq": "11/50",
+        "dev_from_2r_norm_approx": 0.469042,
+        "f_over_L": "29/10",
+        "f_over_L_approx": 2.9
+      },
+      {
+        "d": 14,
+        "g": -5,
+        "L_out": 2,
+        "f_out": 15,
+        "coeff_of_r0_in_x_out": 8,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "31/2",
+        "tilt_norm_approx": 3.937004,
+        "dev_from_2r_norm_sq": "3/2",
+        "dev_from_2r_norm_approx": 1.224745,
+        "f_over_L": "15/2",
+        "f_over_L_approx": 7.5
+      },
+      {
+        "d": 14,
+        "g": 0,
+        "L_out": 7,
+        "f_out": 25,
+        "coeff_of_r0_in_x_out": 13,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "352/49",
+        "tilt_norm_approx": 2.680238,
+        "dev_from_2r_norm_sq": "16/49",
+        "dev_from_2r_norm_approx": 0.571429,
+        "f_over_L": "25/7",
+        "f_over_L_approx": 3.571429
+      },
+      {
+        "d": 14,
+        "g": 5,
+        "L_out": 12,
+        "f_out": 35,
+        "coeff_of_r0_in_x_out": 18,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "421/72",
+        "tilt_norm_approx": 2.418103,
+        "dev_from_2r_norm_sq": "13/72",
+        "dev_from_2r_norm_approx": 0.424918,
+        "f_over_L": "35/12",
+        "f_over_L_approx": 2.916667
+      },
+      {
+        "d": 16,
+        "g": -5,
+        "L_out": 3,
+        "f_out": 19,
+        "coeff_of_r0_in_x_out": 10,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "116/9",
+        "tilt_norm_approx": 3.59011,
+        "dev_from_2r_norm_sq": "8/9",
+        "dev_from_2r_norm_approx": 0.942809,
+        "f_over_L": "19/3",
+        "f_over_L_approx": 6.333333
+      },
+      {
+        "d": 16,
+        "g": 0,
+        "L_out": 8,
+        "f_out": 29,
+        "coeff_of_r0_in_x_out": 15,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "233/32",
+        "tilt_norm_approx": 2.698379,
+        "dev_from_2r_norm_sq": "9/32",
+        "dev_from_2r_norm_approx": 0.53033,
+        "f_over_L": "29/8",
+        "f_over_L_approx": 3.625
+      },
+      {
+        "d": 16,
+        "g": 4,
+        "L_out": 12,
+        "f_out": 37,
+        "coeff_of_r0_in_x_out": 19,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "445/72",
+        "tilt_norm_approx": 2.486072,
+        "dev_from_2r_norm_sq": "13/72",
+        "dev_from_2r_norm_approx": 0.424918,
+        "f_over_L": "37/12",
+        "f_over_L_approx": 3.083333
+      },
+      {
+        "d": 20,
+        "g": -6,
+        "L_out": 4,
+        "f_out": 25,
+        "coeff_of_r0_in_x_out": 13,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "101/8",
+        "tilt_norm_approx": 3.553168,
+        "dev_from_2r_norm_sq": "5/8",
+        "dev_from_2r_norm_approx": 0.790569,
+        "f_over_L": "25/4",
+        "f_over_L_approx": 6.25
+      },
+      {
+        "d": 20,
+        "g": 0,
+        "L_out": 10,
+        "f_out": 37,
+        "coeff_of_r0_in_x_out": 19,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "371/50",
+        "tilt_norm_approx": 2.723968,
+        "dev_from_2r_norm_sq": "11/50",
+        "dev_from_2r_norm_approx": 0.469042,
+        "f_over_L": "37/10",
+        "f_over_L_approx": 3.7
+      },
+      {
+        "d": 20,
+        "g": 6,
+        "L_out": 16,
+        "f_out": 49,
+        "coeff_of_r0_in_x_out": 25,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "785/128",
+        "tilt_norm_approx": 2.476452,
+        "dev_from_2r_norm_sq": "17/128",
+        "dev_from_2r_norm_approx": 0.364434,
+        "f_over_L": "49/16",
+        "f_over_L_approx": 3.0625
+      },
+      {
+        "d": 24,
+        "g": -6,
+        "L_out": 6,
+        "f_out": 33,
+        "coeff_of_r0_in_x_out": 17,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "199/18",
+        "tilt_norm_approx": 3.32499,
+        "dev_from_2r_norm_sq": "7/18",
+        "dev_from_2r_norm_approx": 0.62361,
+        "f_over_L": "11/2",
+        "f_over_L_approx": 5.5
+      },
+      {
+        "d": 24,
+        "g": 0,
+        "L_out": 12,
+        "f_out": 45,
+        "coeff_of_r0_in_x_out": 23,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "541/72",
+        "tilt_norm_approx": 2.741147,
+        "dev_from_2r_norm_sq": "13/72",
+        "dev_from_2r_norm_approx": 0.424918,
+        "f_over_L": "15/4",
+        "f_over_L_approx": 3.75
+      }
+    ],
+    "op_c_e11_body": [
+      {
+        "d": 2,
+        "g": -2,
+        "L_out": 9,
+        "f_out": 8,
+        "k_out": 8,
+        "m_out": 63,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "2/9",
+        "tilt_norm_approx": 0.471405,
+        "dev_from_half_r_norm_sq": "1/18",
+        "dev_from_half_r_norm_approx": 0.235702,
+        "f_over_L": "8/9",
+        "f_over_L_approx": 0.888889,
+        "k_over_L": "8/9",
+        "k_over_L_approx": 0.888889
+      },
+      {
+        "d": 2,
+        "g": 0,
+        "L_out": 5,
+        "f_out": 4,
+        "k_out": 4,
+        "m_out": 15,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "2/5",
+        "tilt_norm_approx": 0.632456,
+        "dev_from_half_r_norm_sq": "1/10",
+        "dev_from_half_r_norm_approx": 0.316228,
+        "f_over_L": "4/5",
+        "f_over_L_approx": 0.8,
+        "k_over_L": "4/5",
+        "k_over_L_approx": 0.8
+      },
+      {
+        "d": 2,
+        "g": 2,
+        "L_out": 1,
+        "f_out": 0,
+        "k_out": 0,
+        "m_out": -1,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "2",
+        "tilt_norm_approx": 1.414214,
+        "dev_from_half_r_norm_sq": "1/2",
+        "dev_from_half_r_norm_approx": 0.707107,
+        "f_over_L": "0",
+        "f_over_L_approx": 0.0,
+        "k_over_L": "0",
+        "k_over_L_approx": 0.0
+      },
+      {
+        "d": 4,
+        "g": -2,
+        "L_out": 13,
+        "f_out": 13,
+        "k_out": 12,
+        "m_out": 143,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "4/13",
+        "tilt_norm_approx": 0.5547,
+        "dev_from_half_r_norm_sq": "1/26",
+        "dev_from_half_r_norm_approx": 0.196116,
+        "f_over_L": "1",
+        "f_over_L_approx": 1.0,
+        "k_over_L": "12/13",
+        "k_over_L_approx": 0.923077
+      },
+      {
+        "d": 4,
+        "g": 0,
+        "L_out": 9,
+        "f_out": 9,
+        "k_out": 8,
+        "m_out": 63,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "4/9",
+        "tilt_norm_approx": 0.666667,
+        "dev_from_half_r_norm_sq": "1/18",
+        "dev_from_half_r_norm_approx": 0.235702,
+        "f_over_L": "1",
+        "f_over_L_approx": 1.0,
+        "k_over_L": "8/9",
+        "k_over_L_approx": 0.888889
+      },
+      {
+        "d": 4,
+        "g": 2,
+        "L_out": 5,
+        "f_out": 5,
+        "k_out": 4,
+        "m_out": 15,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "4/5",
+        "tilt_norm_approx": 0.894427,
+        "dev_from_half_r_norm_sq": "1/10",
+        "dev_from_half_r_norm_approx": 0.316228,
+        "f_over_L": "1",
+        "f_over_L_approx": 1.0,
+        "k_over_L": "4/5",
+        "k_over_L_approx": 0.8
+      },
+      {
+        "d": 6,
+        "g": -3,
+        "L_out": 19,
+        "f_out": 20,
+        "k_out": 18,
+        "m_out": 323,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "6/19",
+        "tilt_norm_approx": 0.561951,
+        "dev_from_half_r_norm_sq": "1/38",
+        "dev_from_half_r_norm_approx": 0.162221,
+        "f_over_L": "20/19",
+        "f_over_L_approx": 1.052632,
+        "k_over_L": "18/19",
+        "k_over_L_approx": 0.947368
+      },
+      {
+        "d": 6,
+        "g": 0,
+        "L_out": 13,
+        "f_out": 14,
+        "k_out": 12,
+        "m_out": 143,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "6/13",
+        "tilt_norm_approx": 0.679366,
+        "dev_from_half_r_norm_sq": "1/26",
+        "dev_from_half_r_norm_approx": 0.196116,
+        "f_over_L": "14/13",
+        "f_over_L_approx": 1.076923,
+        "k_over_L": "12/13",
+        "k_over_L_approx": 0.923077
+      },
+      {
+        "d": 6,
+        "g": 3,
+        "L_out": 7,
+        "f_out": 8,
+        "k_out": 6,
+        "m_out": 35,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "6/7",
+        "tilt_norm_approx": 0.92582,
+        "dev_from_half_r_norm_sq": "1/14",
+        "dev_from_half_r_norm_approx": 0.267261,
+        "f_over_L": "8/7",
+        "f_over_L_approx": 1.142857,
+        "k_over_L": "6/7",
+        "k_over_L_approx": 0.857143
+      },
+      {
+        "d": 8,
+        "g": -4,
+        "L_out": 25,
+        "f_out": 27,
+        "k_out": 24,
+        "m_out": 575,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "8/25",
+        "tilt_norm_approx": 0.565685,
+        "dev_from_half_r_norm_sq": "1/50",
+        "dev_from_half_r_norm_approx": 0.141421,
+        "f_over_L": "27/25",
+        "f_over_L_approx": 1.08,
+        "k_over_L": "24/25",
+        "k_over_L_approx": 0.96
+      },
+      {
+        "d": 8,
+        "g": 0,
+        "L_out": 17,
+        "f_out": 19,
+        "k_out": 16,
+        "m_out": 255,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "8/17",
+        "tilt_norm_approx": 0.685994,
+        "dev_from_half_r_norm_sq": "1/34",
+        "dev_from_half_r_norm_approx": 0.171499,
+        "f_over_L": "19/17",
+        "f_over_L_approx": 1.117647,
+        "k_over_L": "16/17",
+        "k_over_L_approx": 0.941176
+      },
+      {
+        "d": 8,
+        "g": 4,
+        "L_out": 9,
+        "f_out": 11,
+        "k_out": 8,
+        "m_out": 63,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "8/9",
+        "tilt_norm_approx": 0.942809,
+        "dev_from_half_r_norm_sq": "1/18",
+        "dev_from_half_r_norm_approx": 0.235702,
+        "f_over_L": "11/9",
+        "f_over_L_approx": 1.222222,
+        "k_over_L": "8/9",
+        "k_over_L_approx": 0.888889
+      },
+      {
+        "d": 10,
+        "g": -4,
+        "L_out": 29,
+        "f_out": 32,
+        "k_out": 28,
+        "m_out": 783,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "10/29",
+        "tilt_norm_approx": 0.58722,
+        "dev_from_half_r_norm_sq": "1/58",
+        "dev_from_half_r_norm_approx": 0.131306,
+        "f_over_L": "32/29",
+        "f_over_L_approx": 1.103448,
+        "k_over_L": "28/29",
+        "k_over_L_approx": 0.965517
+      },
+      {
+        "d": 10,
+        "g": 0,
+        "L_out": 21,
+        "f_out": 24,
+        "k_out": 20,
+        "m_out": 399,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "10/21",
+        "tilt_norm_approx": 0.690066,
+        "dev_from_half_r_norm_sq": "1/42",
+        "dev_from_half_r_norm_approx": 0.154303,
+        "f_over_L": "8/7",
+        "f_over_L_approx": 1.142857,
+        "k_over_L": "20/21",
+        "k_over_L_approx": 0.952381
+      },
+      {
+        "d": 10,
+        "g": 4,
+        "L_out": 13,
+        "f_out": 16,
+        "k_out": 12,
+        "m_out": 143,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "10/13",
+        "tilt_norm_approx": 0.877058,
+        "dev_from_half_r_norm_sq": "1/26",
+        "dev_from_half_r_norm_approx": 0.196116,
+        "f_over_L": "16/13",
+        "f_over_L_approx": 1.230769,
+        "k_over_L": "12/13",
+        "k_over_L_approx": 0.923077
+      },
+      {
+        "d": 12,
+        "g": -4,
+        "L_out": 33,
+        "f_out": 37,
+        "k_out": 32,
+        "m_out": 1023,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "4/11",
+        "tilt_norm_approx": 0.603023,
+        "dev_from_half_r_norm_sq": "1/66",
+        "dev_from_half_r_norm_approx": 0.123091,
+        "f_over_L": "37/33",
+        "f_over_L_approx": 1.121212,
+        "k_over_L": "32/33",
+        "k_over_L_approx": 0.969697
+      },
+      {
+        "d": 12,
+        "g": 0,
+        "L_out": 25,
+        "f_out": 29,
+        "k_out": 24,
+        "m_out": 575,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "12/25",
+        "tilt_norm_approx": 0.69282,
+        "dev_from_half_r_norm_sq": "1/50",
+        "dev_from_half_r_norm_approx": 0.141421,
+        "f_over_L": "29/25",
+        "f_over_L_approx": 1.16,
+        "k_over_L": "24/25",
+        "k_over_L_approx": 0.96
+      },
+      {
+        "d": 12,
+        "g": 4,
+        "L_out": 17,
+        "f_out": 21,
+        "k_out": 16,
+        "m_out": 255,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "12/17",
+        "tilt_norm_approx": 0.840168,
+        "dev_from_half_r_norm_sq": "1/34",
+        "dev_from_half_r_norm_approx": 0.171499,
+        "f_over_L": "21/17",
+        "f_over_L_approx": 1.235294,
+        "k_over_L": "16/17",
+        "k_over_L_approx": 0.941176
+      },
+      {
+        "d": 14,
+        "g": -5,
+        "L_out": 39,
+        "f_out": 44,
+        "k_out": 38,
+        "m_out": 1443,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "14/39",
+        "tilt_norm_approx": 0.599145,
+        "dev_from_half_r_norm_sq": "1/78",
+        "dev_from_half_r_norm_approx": 0.113228,
+        "f_over_L": "44/39",
+        "f_over_L_approx": 1.128205,
+        "k_over_L": "38/39",
+        "k_over_L_approx": 0.974359
+      },
+      {
+        "d": 14,
+        "g": 0,
+        "L_out": 29,
+        "f_out": 34,
+        "k_out": 28,
+        "m_out": 783,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "14/29",
+        "tilt_norm_approx": 0.694808,
+        "dev_from_half_r_norm_sq": "1/58",
+        "dev_from_half_r_norm_approx": 0.131306,
+        "f_over_L": "34/29",
+        "f_over_L_approx": 1.172414,
+        "k_over_L": "28/29",
+        "k_over_L_approx": 0.965517
+      },
+      {
+        "d": 14,
+        "g": 5,
+        "L_out": 19,
+        "f_out": 24,
+        "k_out": 18,
+        "m_out": 323,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "14/19",
+        "tilt_norm_approx": 0.858395,
+        "dev_from_half_r_norm_sq": "1/38",
+        "dev_from_half_r_norm_approx": 0.162221,
+        "f_over_L": "24/19",
+        "f_over_L_approx": 1.263158,
+        "k_over_L": "18/19",
+        "k_over_L_approx": 0.947368
+      },
+      {
+        "d": 16,
+        "g": -5,
+        "L_out": 43,
+        "f_out": 49,
+        "k_out": 42,
+        "m_out": 1763,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "16/43",
+        "tilt_norm_approx": 0.609994,
+        "dev_from_half_r_norm_sq": "1/86",
+        "dev_from_half_r_norm_approx": 0.107833,
+        "f_over_L": "49/43",
+        "f_over_L_approx": 1.139535,
+        "k_over_L": "42/43",
+        "k_over_L_approx": 0.976744
+      },
+      {
+        "d": 16,
+        "g": 0,
+        "L_out": 33,
+        "f_out": 39,
+        "k_out": 32,
+        "m_out": 1023,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "16/33",
+        "tilt_norm_approx": 0.696311,
+        "dev_from_half_r_norm_sq": "1/66",
+        "dev_from_half_r_norm_approx": 0.123091,
+        "f_over_L": "13/11",
+        "f_over_L_approx": 1.181818,
+        "k_over_L": "32/33",
+        "k_over_L_approx": 0.969697
+      },
+      {
+        "d": 16,
+        "g": 4,
+        "L_out": 25,
+        "f_out": 31,
+        "k_out": 24,
+        "m_out": 575,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "16/25",
+        "tilt_norm_approx": 0.8,
+        "dev_from_half_r_norm_sq": "1/50",
+        "dev_from_half_r_norm_approx": 0.141421,
+        "f_over_L": "31/25",
+        "f_over_L_approx": 1.24,
+        "k_over_L": "24/25",
+        "k_over_L_approx": 0.96
+      },
+      {
+        "d": 20,
+        "g": -6,
+        "L_out": 53,
+        "f_out": 61,
+        "k_out": 52,
+        "m_out": 2703,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "20/53",
+        "tilt_norm_approx": 0.614295,
+        "dev_from_half_r_norm_sq": "1/106",
+        "dev_from_half_r_norm_approx": 0.097129,
+        "f_over_L": "61/53",
+        "f_over_L_approx": 1.150943,
+        "k_over_L": "52/53",
+        "k_over_L_approx": 0.981132
+      },
+      {
+        "d": 20,
+        "g": 0,
+        "L_out": 41,
+        "f_out": 49,
+        "k_out": 40,
+        "m_out": 1599,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "20/41",
+        "tilt_norm_approx": 0.69843,
+        "dev_from_half_r_norm_sq": "1/82",
+        "dev_from_half_r_norm_approx": 0.110432,
+        "f_over_L": "49/41",
+        "f_over_L_approx": 1.195122,
+        "k_over_L": "40/41",
+        "k_over_L_approx": 0.97561
+      },
+      {
+        "d": 20,
+        "g": 6,
+        "L_out": 29,
+        "f_out": 37,
+        "k_out": 28,
+        "m_out": 783,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "20/29",
+        "tilt_norm_approx": 0.830455,
+        "dev_from_half_r_norm_sq": "1/58",
+        "dev_from_half_r_norm_approx": 0.131306,
+        "f_over_L": "37/29",
+        "f_over_L_approx": 1.275862,
+        "k_over_L": "28/29",
+        "k_over_L_approx": 0.965517
+      },
+      {
+        "d": 24,
+        "g": -6,
+        "L_out": 61,
+        "f_out": 71,
+        "k_out": 60,
+        "m_out": 3599,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "24/61",
+        "tilt_norm_approx": 0.62725,
+        "dev_from_half_r_norm_sq": "1/122",
+        "dev_from_half_r_norm_approx": 0.090536,
+        "f_over_L": "71/61",
+        "f_over_L_approx": 1.163934,
+        "k_over_L": "60/61",
+        "k_over_L_approx": 0.983607
+      },
+      {
+        "d": 24,
+        "g": 0,
+        "L_out": 49,
+        "f_out": 59,
+        "k_out": 48,
+        "m_out": 2303,
+        "x_out_matches_formula": true,
+        "tilt_norm_sq": "24/49",
+        "tilt_norm_approx": 0.699854,
+        "dev_from_half_r_norm_sq": "1/98",
+        "dev_from_half_r_norm_approx": 0.101015,
+        "f_over_L": "59/49",
+        "f_over_L_approx": 1.204082,
+        "k_over_L": "48/49",
+        "k_over_L_approx": 0.979592
+      }
+    ],
+    "d2_avg_check": {
+      "g_dist_240": {
+        "-2": 1,
+        "-1": 56,
+        "0": 126,
+        "1": 56,
+        "2": 1
+      },
+      "b_avg_L": "1",
+      "b_avg_f": "1",
+      "c_avg_L": "5",
+      "c_avg_k": "4"
+    }
+  },
+  "part3_word_distance": {
+    "h1_via_s9_then_e8": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 2,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 3,
+      "12": 3,
+      "13": 4,
+      "14": 4,
+      "15": 4,
+      "16": 4,
+      "17": 5,
+      "18": 5,
+      "19": 6,
+      "20": 6,
+      "21": 6,
+      "22": 6,
+      "23": 7,
+      "24": 7,
+      "25": 7,
+      "26": 7,
+      "27": 7,
+      "28": 7,
+      "29": 8,
+      "30": 8,
+      "31": 7,
+      "32": 7,
+      "33": 7,
+      "34": 7,
+      "35": 7,
+      "36": 7,
+      "37": 6,
+      "38": 6,
+      "39": 6,
+      "40": 6,
+      "41": 5,
+      "42": 5,
+      "43": 4,
+      "44": 4,
+      "45": 4,
+      "46": 4,
+      "47": 3,
+      "48": 3,
+      "49": 2,
+      "50": 2,
+      "51": 2,
+      "52": 2,
+      "53": 1,
+      "54": 1,
+      "55": 1,
+      "56": 1,
+      "57": 1,
+      "58": 1
+    },
+    "e10_bfs_nodes": 53197,
+    "e10_bfs_max_depth": 74,
+    "e10_places_by_h": {
+      "1": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 2,
+        "8": 2,
+        "9": 2,
+        "10": 2,
+        "11": 3,
+        "12": 3,
+        "13": 4,
+        "14": 4,
+        "15": 4,
+        "16": 4,
+        "17": 5,
+        "18": 5,
+        "19": 6,
+        "20": 6,
+        "21": 6,
+        "22": 6,
+        "23": 7,
+        "24": 7,
+        "25": 7,
+        "26": 7,
+        "27": 7,
+        "28": 7,
+        "29": 8,
+        "30": 8,
+        "31": 7,
+        "32": 7,
+        "33": 7,
+        "34": 7,
+        "35": 7,
+        "36": 7,
+        "37": 6,
+        "38": 6,
+        "39": 6,
+        "40": 6,
+        "41": 5,
+        "42": 5,
+        "43": 4,
+        "44": 4,
+        "45": 4,
+        "46": 4,
+        "47": 3,
+        "48": 3,
+        "49": 2,
+        "50": 2,
+        "51": 2,
+        "52": 2,
+        "53": 1,
+        "54": 1,
+        "55": 1,
+        "56": 1,
+        "57": 1,
+        "58": 1
+      },
+      "2": {
+        "14": 1,
+        "15": 1,
+        "16": 1,
+        "17": 1,
+        "18": 2,
+        "19": 2,
+        "20": 3,
+        "21": 4,
+        "22": 5,
+        "23": 5,
+        "24": 7,
+        "25": 8,
+        "26": 10,
+        "27": 11,
+        "28": 13,
+        "29": 14,
+        "30": 17,
+        "31": 19,
+        "32": 21,
+        "33": 23,
+        "34": 26,
+        "35": 28,
+        "36": 31,
+        "37": 34,
+        "38": 36,
+        "39": 38,
+        "40": 41,
+        "41": 44,
+        "42": 46,
+        "43": 49,
+        "44": 50,
+        "45": 52,
+        "46": 54,
+        "47": 57,
+        "48": 57,
+        "49": 59,
+        "50": 59,
+        "51": 60,
+        "52": 60,
+        "53": 62,
+        "54": 60,
+        "55": 60,
+        "56": 59,
+        "57": 59,
+        "58": 57,
+        "59": 57,
+        "60": 54,
+        "61": 52,
+        "62": 50,
+        "63": 49,
+        "64": 46,
+        "65": 44,
+        "66": 41,
+        "67": 38,
+        "68": 36,
+        "69": 34,
+        "70": 31,
+        "71": 28,
+        "72": 26,
+        "73": 23,
+        "74": 21
+      },
+      "3": {
+        "31": 1,
+        "32": 1,
+        "33": 2,
+        "34": 2,
+        "35": 3,
+        "36": 4,
+        "37": 6,
+        "38": 7,
+        "39": 9,
+        "40": 11,
+        "41": 14,
+        "42": 17,
+        "43": 21,
+        "44": 24,
+        "45": 28,
+        "46": 33,
+        "47": 38,
+        "48": 44,
+        "49": 50,
+        "50": 56,
+        "51": 62,
+        "52": 70,
+        "53": 77,
+        "54": 85,
+        "55": 92,
+        "56": 100,
+        "57": 107,
+        "58": 117,
+        "59": 124,
+        "60": 132,
+        "61": 138,
+        "62": 146,
+        "63": 152,
+        "64": 160,
+        "65": 165,
+        "66": 170,
+        "67": 174,
+        "68": 179,
+        "69": 182,
+        "70": 185,
+        "71": 186,
+        "72": 186,
+        "73": 186,
+        "74": 186
+      },
+      "4": {
+        "44": 1,
+        "45": 1,
+        "46": 1,
+        "47": 2,
+        "48": 3,
+        "49": 4,
+        "50": 6,
+        "51": 8,
+        "52": 10,
+        "53": 13,
+        "54": 17,
+        "55": 21,
+        "56": 26,
+        "57": 32,
+        "58": 38,
+        "59": 47,
+        "60": 56,
+        "61": 65,
+        "62": 75,
+        "63": 87,
+        "64": 99,
+        "65": 114,
+        "66": 129,
+        "67": 144,
+        "68": 159,
+        "69": 178,
+        "70": 196,
+        "71": 215,
+        "72": 234,
+        "73": 253,
+        "74": 271
+      }
+    },
+    "h1_shorter_than_e8": 0,
+    "e9_bfs_nodes": 8890,
+    "e9_bfs_max_depth": 74,
+    "e9_places_by_h": {
+      "1": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 2,
+        "8": 2,
+        "9": 2,
+        "10": 2,
+        "11": 3,
+        "12": 3,
+        "13": 4,
+        "14": 4,
+        "15": 4,
+        "16": 4,
+        "17": 5,
+        "18": 5,
+        "19": 6,
+        "20": 6,
+        "21": 6,
+        "22": 6,
+        "23": 7,
+        "24": 7,
+        "25": 7,
+        "26": 7,
+        "27": 7,
+        "28": 7,
+        "29": 8,
+        "30": 8,
+        "31": 7,
+        "32": 7,
+        "33": 7,
+        "34": 7,
+        "35": 7,
+        "36": 7,
+        "37": 6,
+        "38": 6,
+        "39": 6,
+        "40": 6,
+        "41": 5,
+        "42": 5,
+        "43": 4,
+        "44": 4,
+        "45": 4,
+        "46": 4,
+        "47": 3,
+        "48": 3,
+        "49": 2,
+        "50": 2,
+        "51": 2,
+        "52": 2,
+        "53": 1,
+        "54": 1,
+        "55": 1,
+        "56": 1,
+        "57": 1,
+        "58": 1
+      },
+      "2": {
+        "14": 1,
+        "15": 1,
+        "16": 1,
+        "17": 1,
+        "18": 2,
+        "19": 2,
+        "20": 3,
+        "21": 4,
+        "22": 5,
+        "23": 5,
+        "24": 7,
+        "25": 8,
+        "26": 10,
+        "27": 11,
+        "28": 13,
+        "29": 14,
+        "30": 17,
+        "31": 19,
+        "32": 21,
+        "33": 23,
+        "34": 26,
+        "35": 28,
+        "36": 31,
+        "37": 34,
+        "38": 36,
+        "39": 38,
+        "40": 41,
+        "41": 44,
+        "42": 46,
+        "43": 49,
+        "44": 50,
+        "45": 52,
+        "46": 54,
+        "47": 57,
+        "48": 57,
+        "49": 59,
+        "50": 59,
+        "51": 60,
+        "52": 60,
+        "53": 62,
+        "54": 60,
+        "55": 60,
+        "56": 59,
+        "57": 59,
+        "58": 57,
+        "59": 57,
+        "60": 54,
+        "61": 52,
+        "62": 50,
+        "63": 49,
+        "64": 46,
+        "65": 44,
+        "66": 41,
+        "67": 38,
+        "68": 36,
+        "69": 34,
+        "70": 31,
+        "71": 28,
+        "72": 26,
+        "73": 23,
+        "74": 21
+      },
+      "3": {
+        "31": 1,
+        "32": 1,
+        "33": 2,
+        "34": 2,
+        "35": 3,
+        "36": 4,
+        "37": 6,
+        "38": 7,
+        "39": 9,
+        "40": 11,
+        "41": 14,
+        "42": 17,
+        "43": 21,
+        "44": 24,
+        "45": 28,
+        "46": 33,
+        "47": 38,
+        "48": 44,
+        "49": 50,
+        "50": 56,
+        "51": 62,
+        "52": 70,
+        "53": 77,
+        "54": 85,
+        "55": 92,
+        "56": 100,
+        "57": 107,
+        "58": 117,
+        "59": 124,
+        "60": 132,
+        "61": 138,
+        "62": 146,
+        "63": 152,
+        "64": 160,
+        "65": 165,
+        "66": 170,
+        "67": 174,
+        "68": 179,
+        "69": 182,
+        "70": 185,
+        "71": 186,
+        "72": 186,
+        "73": 186,
+        "74": 186
+      },
+      "4": {
+        "44": 1,
+        "45": 1,
+        "46": 1,
+        "47": 2,
+        "48": 3,
+        "49": 4,
+        "50": 6,
+        "51": 8,
+        "52": 10,
+        "53": 13,
+        "54": 17,
+        "55": 21,
+        "56": 26,
+        "57": 32,
+        "58": 38,
+        "59": 47,
+        "60": 56,
+        "61": 65,
+        "62": 75,
+        "63": 87,
+        "64": 99,
+        "65": 114,
+        "66": 129,
+        "67": 144,
+        "68": 159,
+        "69": 178,
+        "70": 196,
+        "71": 215,
+        "72": 234,
+        "73": 253,
+        "74": 271
+      }
+    },
+    "sample_heights": [
+      {
+        "h": 1,
+        "d": 2,
+        "label": "min_height",
+        "x": [
+          -2,
+          -3,
+          -4,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2
+        ],
+        "e10_height": 2,
+        "descent_to_simple": {
+          "9": 1,
+          "10": 1
+        },
+        "upper_bound_via_simple": 1,
+        "exact_bfs_if_found": 1
+      },
+      {
+        "h": 1,
+        "d": 2,
+        "label": "max_height",
+        "x": [
+          2,
+          3,
+          4,
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "e10_height": 60,
+        "descent_to_simple": {
+          "1": 58,
+          "2": 58,
+          "3": 58,
+          "4": 58,
+          "5": 58,
+          "6": 58,
+          "7": 58,
+          "8": 58,
+          "9": 58,
+          "10": 58
+        },
+        "upper_bound_via_simple": 58,
+        "exact_bfs_if_found": 58
+      },
+      {
+        "h": 2,
+        "d": 4,
+        "label": "min_height",
+        "x": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "e10_height": 63,
+        "descent_to_simple": {
+          "1": 54,
+          "2": 54,
+          "3": 54,
+          "4": 54,
+          "5": 54,
+          "6": 54,
+          "7": 54,
+          "8": 54,
+          "9": 54,
+          "10": 54
+        },
+        "upper_bound_via_simple": 54,
+        "exact_bfs_if_found": 54
+      },
+      {
+        "h": 2,
+        "d": 4,
+        "label": "max_height",
+        "x": [
+          2,
+          2,
+          4,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "e10_height": 79,
+        "descent_to_simple": {
+          "1": 66,
+          "2": 66,
+          "3": 66,
+          "4": 66,
+          "5": 66,
+          "6": 66,
+          "7": 66,
+          "8": 66,
+          "9": 66,
+          "10": 66
+        },
+        "upper_bound_via_simple": 66,
+        "exact_bfs_if_found": 66
+      },
+      {
+        "h": 3,
+        "d": 6,
+        "label": "min_height",
+        "x": [
+          -1,
+          -1,
+          0,
+          -2,
+          -2,
+          -2,
+          -1,
+          0
+        ],
+        "e10_height": 82,
+        "descent_to_simple": {
+          "1": 66,
+          "2": 66,
+          "3": 66,
+          "4": 66,
+          "5": 66,
+          "6": 66,
+          "7": 66,
+          "8": 66,
+          "9": 66,
+          "10": 66
+        },
+        "upper_bound_via_simple": 66,
+        "exact_bfs_if_found": 66
+      },
+      {
+        "h": 3,
+        "d": 6,
+        "label": "max_height",
+        "x": [
+          3,
+          2,
+          4,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "e10_height": 110,
+        "descent_to_simple": {
+          "1": 82,
+          "2": 82,
+          "3": 82,
+          "4": 82,
+          "5": 82,
+          "6": 82,
+          "7": 82,
+          "8": 82,
+          "9": 82,
+          "10": 82
+        },
+        "upper_bound_via_simple": 82,
+        "exact_bfs_if_found": null
+      },
+      {
+        "h": 4,
+        "d": 8,
+        "label": "min_height",
+        "x": [
+          -2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "e10_height": 119,
+        "descent_to_simple": {
+          "1": 87,
+          "2": 87,
+          "3": 87,
+          "4": 87,
+          "5": 87,
+          "6": 87,
+          "7": 87,
+          "8": 87,
+          "9": 87,
+          "10": 87
+        },
+        "upper_bound_via_simple": 87,
+        "exact_bfs_if_found": null
+      },
+      {
+        "h": 4,
+        "d": 8,
+        "label": "max_height",
+        "x": [
+          2,
+          2,
+          4,
+          4,
+          2,
+          0,
+          0,
+          0
+        ],
+        "e10_height": 135,
+        "descent_to_simple": {
+          "1": 94,
+          "2": 94,
+          "3": 94,
+          "4": 94,
+          "5": 94,
+          "6": 94,
+          "7": 94,
+          "8": 94,
+          "9": 94,
+          "10": 94
+        },
+        "upper_bound_via_simple": 94,
+        "exact_bfs_if_found": null
+      }
+    ],
+    "two_place_mirrors_from_p0": {
+      "y_h=1": {
+        "count_L1": 1,
+        "h_values": [
+          0
+        ]
+      },
+      "y_h=2": {
+        "count_L1": 0,
+        "h_values": []
+      },
+      "y_h=3": {
+        "count_L1": 27,
+        "h_values": [
+          2
+        ]
+      },
+      "y_h=4": {
+        "count_L1": 0,
+        "h_values": []
+      }
+    }
+  },
+  "elapsed_seconds": 1.901
+}

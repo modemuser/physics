@@ -1,0 +1,72 @@
+\section{Storeys that carry a step: E9, E10, E12 and E16}\label{storeys-with-a-step}
+
+The last sections gave E12 four null links. We now ask what the walks of the later chapters need of them, and find that it is a great deal. A walker that turns about every direction of space as it steps needs a set of real matrices of a special kind, and by a classical theorem such a set exists for 1, 2, 4 and 8 links only: time alone at E9, $1 + 1$ at E10 with the complex numbers, $3 + 1$ at E12 with the quaternions, and $7 + 1$ at E16 with the octonions. With eight links the step depends on the order of its moves, so four is the largest number of links for which the step is one step, and what we observe is $3 + 1$. At E16 the eight links also hold 70 stages of our kind; read as dark matter they fail, and no rule of counting tried gives the measured ratio of dark to ordinary matter. That the largest number with one step is the one that is seen remains a reading.
+
+\subsection*{Links and steps}
+
+At $E_n$ the part perpendicular to E8 is spanned by $k = n - 8$ null links. A step along every direction is a step built from $k - 1$ real $k \times k$ matrices that square to $-1$ and anticommute in pairs, one for each direction of space:
+
+\[J_a^2 = -1, \qquad J_a J_b = -J_b J_a \ \ (a \ne b), \qquad a, b = 1, \dots, k - 1 \qquad\Longleftrightarrow\qquad k = 1,\ 2,\ 4,\ 8 .\]
+
+This is the classical theorem of Hurwitz and Radon, proved here in Lean for every $k$, with the complex numbers, the quaternions and the octonions as explicit matrices \mk{L CRY-877, CRY-1608}. A walker on $k$ links has $k$ amplitudes and $k - 1$ directions of space, and the step asks for one real matrix for each direction. The proof in Lean has four parts: explicit integer matrices for 1, 2, 4 and 8; no real matrix of square $-1$ in an odd number of dimensions; for $k \ge 3$ the dimension is a multiple of four; and for $k \ge 9$ the count $2^{k-1} \le k^2$ fails \mk{L CRY-877}.
+
+For up to eight links there is a second, elementary route, also in Lean \mk{L CRY-1608}:
+
+\begin{itemize}
+\item \emph{Odd $k$.} The determinant of $M^2$ is a square and that of $-1$ is $-1$: in an odd number of dimensions no real matrix has square $-1$ \mk{L CRY-1606}.
+\item \emph{Six.} Two anticommuting real matrices of square $-1$ force the dimension to be a multiple of four, so six dimensions have no two; one orthogonal matrix of square $-1$ exists there \mk{L CRY-1607}.
+\item \emph{One, two, four, eight.} The explicit complex, quaternion and octonion matrices.
+\end{itemize}
+
+Neither negative statement assumes that the matrices are orthogonal \mk{L CRY-1607}. The elementary route adds no new fact; it is a second proof of the cases up to eight. The table lists what follows for each storey.
+
+\begin{center}\begin{tabular}{lllp{0.5\linewidth}}\hline
+storey & links & space + time & a step? \\ \hline
+E9 & 1 & 0 + 1 & time alone \\
+E10 & 2 & 1 + 1 & yes, with the complex numbers \\
+E11 & 3 & 2 + 1 & no \\
+E12 & 4 & 3 + 1 & yes, with the quaternions \\
+E13 to E15 & 5, 6, 7 & 4 + 1 to 6 + 1 & no \\
+E16 & 8 & 7 + 1 & yes, with the octonions; it depends on the order of its moves \\
+above E16 & 9 and more & 8 + 1 and more & no \\
+\hline\end{tabular}\end{center}
+
+Beside the theorem stands a search, computed exactly: among all signed permutation matrices for $k = 2, \dots, 8$ the largest sets of anticommuting matrices of square $-1$ have $1, 0, 3, 0, 1, 0, 7$ members, against the $k - 1$ needed; equality holds only at 2, 4 and 8 \mk{C CRY-1516}. Between the stages, at five, six and seven links, a step exists on four of the amplitudes with the others standing still; it is isotropic in three directions (computed in digits) \mk{D CRY-1516}.
+
+At four links the choice of the turns is forced by the form. In Lean: the 24 permutations of the four links and their products with the reflection in the sum keep the form $1 - J$, and none of these 48 squares to $-1$; the three turns $L_x, L_y, L_z$ are signed lifts of the three pairings of the links, square to $-1$, anticommute, keep the plain sum of squares, and do not keep $1 - J$ \mk{L CRY-1858}. The 48 are not the whole group of the form, which has infinitely many whole-number automorphisms; the stronger statement, that a map keeping a form and squaring to $-1$ forces even numbers of plus and minus directions so that none exists for signature $(3,1)$, is by hand \mk{H CRY-1858}. Why the walk uses the plain sum of squares in place of $1 - J$ is open.
+
+\subsection*{The walks with two and with eight links}
+
+The steps at E10 and at E16 exist, and are theorems in Lean \mk{L CRY-908}. Built from the complex and from the octonion matrices on the simplex of links, the step $V$ is orthogonal and obeys the reversal law
+
+\[S\,V(-s)\,S\,V(s) = (c^2 + s^2)\,\mathbf{1} ,\]
+
+and at small momentum it is a Weyl cone with speed $\tfrac12$; for eight links the generator has $H_7^2 = -\tfrac14|k|^2$ \mk{L CRY-908}.
+
+For eight links one more thing is proved. The trace of the step depends on the order in which its seven moves are taken, from fourth order in the momentum on, while the trace of three moves does not depend on their order, because the octonions do not associate \mk{L CRY-908}. Computed beside it: the orders give 2520 distinct walks, and nothing found selects one \mk{C CRY-898}. With two and with four links there is no such dependence: E16's step is ordered where E12's is not \mk{C CRY-898}. Four is therefore the largest number of links for which the step is one step, and we observe $3 + 1$, which is E12.
+
+\subsection*{The 70 stages at E16}
+
+A stage is a set of four null links with the table $1 - J$ of E12's four, a lattice of three directions of space and one of time. At E16 the eight null links have the table $1 - J$, of determinant $-7$. Any four of them have the table of E12's four links, of determinant $-3$, so the eight links hold
+
+\[\binom84 = 70\]
+
+stages of our kind, one for each choice of four links. Against one chosen set the 70 share $4, 3, 2, 1, 0$ links in $1, 16, 36, 16, 1$ cases. These are theorems in Lean \mk{L CRY-901, CRY-1609}. A stage that shares three links with ours meets it in a lattice of $2 + 1$, one that shares two in a lattice of $1 + 1$, one that shares one in a null line, and the one that shares none in a point \mk{L CRY-901}. The section on eight links says what the coin and the tick are at E16.
+
+What of the other 69 reaches ours was computed exactly \mk{C CRY-1518}. On a slice of our time the shared points form a sheet, a line or a point, drifting at $\tfrac13$, $\tfrac{1}{\sqrt3}$ and 1 of light's speed for three, two and one shared links. A body of mass $m$ at rest in a stage that shares $k$ links with ours, projected orthogonally onto our $3 + 1$, is always time-like, with
+
+\begin{center}\begin{tabular}{p{0.5\linewidth}llll}\hline
+shared links $k$ & 3 & 2 & 1 & 0 \\ \hline
+invariant mass, in units of $m$ & $\sqrt{10}/3$ & $\sqrt{23/18}$ & $\sqrt{3/2}$ & $4/3$ \\
+seen velocity, in units of light's & $3/13$ & $\sqrt3/7$ & $1/5$ & 0 \\
+\hline\end{tabular}\end{center}
+
+and energy $(16 - k)\,m/12$. So anything of another stage seen here is heavier and fast, a fifth of light's speed or more, at rest only for the one stage that shares no link. Read as dark matter this fails: haloes are not fast, and no rule of counting tried gives the measured ratio of dark to ordinary matter. The orthogonal projection as what an observer reads is an assumption of that calculation.
+
+\subsection*{The structure and the reading}
+
+The structure is the list 1, 2, 4, 8 for a step of this form, the dependence on the order at eight, and the 70 stages inside the eight links. The reading is that spacetime as we see it is the storey with four links, the last on which the step is one step. The three directions of space are observed; the list narrows what the observation chooses among, to one, three and seven directions, and the order-dependence at seven leaves three as the largest with one step.
+
+\subsection*{What is open}
+
+Why the largest number of links with one step is the one that is seen \blank{23}{}; nothing here derives it. The step is of one form only, $k - 1$ anticommuting matrices of square $-1$: another kind of step on three or five links is not excluded \mk{CRY-1516}. Not shown: the classification of the 2520 orders at all momenta, and the split of the eight-link bands into a spinor and a vector \mk{CRY-908}; that the eight links span the whole of what is perpendicular to E8 at E16 \mk{CRY-1609}; why the search finds eight moving bands at five to seven links, where six were predicted \mk{CRY-1516}.

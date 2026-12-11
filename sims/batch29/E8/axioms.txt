@@ -1,0 +1,12 @@
+'Physics.Attach.Batch29.TheRingOfFiveSelects.mode_selection_rule' depends on axioms: [propext, Quot.sound]
+'Physics.Attach.Batch29.TheRingOfFiveSelects.sumSq10_hC5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch29.TheRingOfFiveSelects.matU5_zeroMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch29.TheRingOfFiveSelects.ring_of_five_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch29.TheRingOfFiveSelects.ring_of_five_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch29.TheRingOfFiveSelects.witness_pure_a_golden' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

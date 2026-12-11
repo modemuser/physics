@@ -1,0 +1,99 @@
+signed_triples : 2240
+lines : 1120
+addresses_add_to_nought_on_every_line : True
+n_shapes_up_to_S5xS5 : 8
+n_shapes_forces_only : 8
+n_shapes_room_only : 8
+forces_only_table_equals_room_only_table_literally : True
+forces_only_table_equals_room_only_table_negated(sets_to_complements) : True
+joint_table_invariant_under_swap_of_the_two_components : {'forces:=+1*room, room:=+1*forces': False, 'forces:=-1*room, room:=+1*forces': True, 'forces:=+1*room, room:=-1*forces': True, 'forces:=-1*room, room:=-1*forces': False}
+300 ['(5bar,10)', '(5bar,10)', '(10,5)'] [4, 4, 2] [2, 2, 1] {'Higgs-shaped + matter + matter': 96, 'matter + matter + triplet': 144, 'Higgs-shaped + carrier-or-storey<=5 + triplet': 36, 'carrier-or-storey<=5 + triplet + triplet': 18, 'Higgs-shaped + Higgs-shaped + carrier-or-storey<=5': 6}
+300 ['(5bar,10)', '(10bar,5bar)', '(10bar,5bar)'] [4, 3, 3] [2, 4, 4] {'carrier-or-storey<=5 + matter + matter': 120, 'matter + matter + triplet': 108, 'Higgs-shaped + matter + matter': 72}
+150 ['(24,1)', '(10bar,5bar)', '(10,5)'] [0, 3, 2] [0, 4, 1] {'carrier-or-storey<=5 + matter + matter': 120, 'carrier-or-storey<=5 + carrier-or-storey<=5 + carrier-or-storey<=5': 30}
+150 ['(5bar,10)', '(1,24)', '(5,10bar)'] [4, 0, 1] [2, 0, 3] {'copy-to-copy carrier + matter + matter': 30, 'copy-to-copy carrier + triplet + triplet': 36, 'Higgs-shaped + Higgs-shaped + copy-to-copy carrier': 24, 'matter + matter + triplet': 36, 'Higgs-shaped + matter + matter': 24}
+100 ['(24,1)', '(5bar,10)', '(5,10bar)'] [0, 4, 1] [0, 2, 3] {'carrier-or-storey<=5 + matter + matter': 40, 'carrier-or-storey<=5 + triplet + triplet': 18, 'Higgs-shaped + carrier-or-storey<=5 + triplet': 36, 'Higgs-shaped + Higgs-shaped + carrier-or-storey<=5': 6}
+100 ['(10bar,5bar)', '(1,24)', '(10,5)'] [3, 0, 2] [4, 0, 1] {'copy-to-copy carrier + matter + matter': 60, 'carrier-or-storey<=5 + matter + matter': 40}
+10 ['(24,1)', '(24,1)', '(24,1)'] [0, 0, 0] [0, 0, 0] {'carrier-or-storey<=5 + carrier-or-storey<=5 + carrier-or-storey<=5': 10}
+10 ['(1,24)', '(1,24)', '(1,24)'] [0, 0, 0] [0, 0, 0] {'copy-to-copy carrier + copy-to-copy carrier + copy-to-copy carrier': 4, 'copy-to-copy carrier + matter + matter': 6}
+coarse_kinds_equal_run1370's_table : True
+swap_forces_:=_-room__room_:=_forces__shape_to_shape : {7: {6: 10}, 5: {4: 100}, 3: {2: 150}, 2: {3: 150}, 1: {0: 300}, 0: {1: 300}, 4: {5: 100}, 6: {7: 10}}
+swap_forces_:=_room__room_:=_-forces__shape_to_shape : {7: {6: 10}, 5: {4: 100}, 3: {2: 150}, 2: {3: 150}, 1: {0: 300}, 0: {1: 300}, 4: {5: 100}, 6: {7: 10}}
+address_exchanges_found(roots permuted by trading the two addresses, with signed permutations) : 28800
+of_them_linear_on_a_test_sample : 28800
+exchanges_matching_the_atlas_class_map_both_ways : 72
+class_matching_exchange_is_an_isometry_and_maps_lines_to_lines(first_one) : True
+class_matching_exchanges_sign_patterns : {(1, -1): 36, (-1, 1): 36}
+all_28800_sign_patterns : {(1, -1): 14400, (-1, 1): 14400}
+refined_shapes_named_classes : 144
+refined_table_invariant_under_class_exchange(colour<->places 1,2,3; slot3<->place4; slot4<->place0) : {"complement forces'=False, room'=False": False, "complement forces'=False, room'=True": True, "complement forces'=True, room'=False": True, "complement forces'=True, room'=True": False}
+set_sizes : {"slab 4's twelve (colour/weak slot to slot, leptoquark-shaped)": 12, "slab 5's twenty": 20, 'the 36 colour-triplet roots between copies': 36, 'the 24 Higgs-shaped roots': 24, 'the 12 copy-to-copy carriers': 12, 'the 8 neutrino conjugates (nu^c of the 4 copies and their 4 mirrors)': 8}
+storeys_of_sets : {"slab 4's twelve (colour/weak slot to slot, leptoquark-shaped)": {4: 12}, "slab 5's twenty": {5: 20}, 'the 36 colour-triplet roots between copies': {7: 12, 8: 24}, 'the 24 Higgs-shaped roots': {7: 8, 8: 16}, 'the 12 copy-to-copy carriers': {7: 2, 8: 10}, 'the 8 neutrino conjugates (nu^c of the 4 copies and their 4 mirrors)': {6: 2, 7: 2, 8: 4}}
+cells_of_sets : {"slab 4's twelve (colour/weak slot to slot, leptoquark-shaped)": {'(24,1)': 12}, "slab 5's twenty": {'(10bar,5bar)': 10, '(10,5)': 10}, 'the 36 colour-triplet roots between copies': {'(5bar,10)': 18, '(5,10bar)': 18}, 'the 24 Higgs-shaped roots': {'(5bar,10)': 12, '(5,10bar)': 12}, 'the 12 copy-to-copy carriers': {'(1,24)': 12}, 'the 8 neutrino conjugates (nu^c of the 4 copies and their 4 mirrors ...
+own_places_of_sets : {"slab 4's twelve (colour/weak slot to slot, leptoquark-shaped)": {(): 12}, "slab 5's twenty": {(0,): 20}, 'the 36 colour-triplet roots between copies': {(3, 4): 6, (1, 2): 6, (1, 4): 6, (2, 4): 6, (2, 3): 6, (1, 3): 6}, 'the 24 Higgs-shaped roots': {(3, 4): 4, (1, 2): 4, (1, 4): 4, (2, 4): 4, (2, 3): 4, (1, 3): 4}, 'the 12 copy-to-copy carriers': {(1, 2): 2, (3, 4): 2, (2, 4): 2, (1, 4): 2, (1, 3 ...
+lines_through_a_root_min_max : (28, 28)
+slab 4's twelve (colour/weak slot to slot, leptoquark-shaped) 168 96 {'matter + matter': 96, 'Higgs-shaped + triplet': 36, 'carrier-or-storey<=5 + carrier-or-storey<=5': 36}
+slab 5's twenty 280 168 {'matter + matter': 160, 'carrier-or-storey<=5 + carrier-or-storey<=5': 60, 'Higgs-shaped + triplet': 36, 'triplet + triplet': 18, 'Higgs-shaped + Higgs-shaped': 6}
+the 36 colour-triplet roots between copies 504 186 {'matter + matter': 288, 'copy-to-copy carrier + triplet': 72, 'carrier-or-storey<=5 + triplet': 72, 'Higgs-shaped + carrier-or-storey<=5': 72}
+the 24 Higgs-shaped roots 336 152 {'matter + matter': 192, 'carrier-or-storey<=5 + triplet': 72, 'Higgs-shaped + copy-to-copy carrier': 48, 'Higgs-shaped + carrier-or-storey<=5': 24}
+the 12 copy-to-copy carriers 168 62 {'matter + matter': 96, 'triplet + triplet': 36, 'Higgs-shaped + Higgs-shaped': 24, 'copy-to-copy carrier + copy-to-copy carrier': 12}
+the 8 neutrino conjugates (nu^c of the 4 copies and their 4 mirrors) 112 46 {'carrier-or-storey<=5 + matter': 40, 'matter + triplet': 36, 'Higgs-shaped + matter': 24, 'copy-to-copy carrier + matter': 12}
+second_forty_size(colourless, charge nought) : 40
+storey5_size : 40
+second_forty_and_storey5_share : 0
+lines_wholly_inside_the_second_forty : 40
+lines_wholly_inside_storey5 : 40
+roots_of_each_forty_met_inside(each root lies on how many inside lines) : {'second': {6: 40}, 'storey5': {6: 40}}
+lines_by_number_of_roots_in_the_second_forty(0,1,2,3) : {0: 640, 1: 440, 2: 0, 3: 40}
+lines_by_number_of_roots_in_storey5(0,1,2,3) : {0: 640, 1: 440, 2: 0, 3: 40}
+class_matching_exchanges_carrying_storey5_onto_the_second_forty : 72
+of : 72
+roots_of_second_forty_by_kind : {'nu~': 4, 'nu^c~': 4, 'nu^c': 4, 'nu': 4, 'Higgs-shaped': 12, 'copy-to-copy carrier': 12}
+second_forty_inner_lines_by_kind : {'Higgs0 + Higgs0 + carrier': 12, 'Higgs0 + nu + nu^c': 12, 'carrier + nu^c + nu^c~': 6, 'carrier + nu + nu~': 6, 'carrier + carrier + carrier': 4}
+storey5_inner_lines_by_forces_label_and_cell : {'c1-c2((24,1)) + {c0,c2}((10,5)) + {c2,w3,w4}((10bar,5bar))': 1, 'c1-w3((24,1)) + {c0,w3}((10,5)) + {c2,w3,w4}((10bar,5bar))': 1, 'c0-w4((24,1)) + {c1,w4}((10,5)) + {c2,w3,w4}((10bar,5bar))': 1, 'c1-w4((24,1)) + {c0,w4}((10,5)) + {c2,w3,w4}((10bar,5bar))': 1, 'c0-w3((24,1)) + {c1,w3}((10,5)) + {c2,w3,w4}((10bar,5bar))': 1, 'c0-c2((24,1)) + {c1,c2}((10,5)) + {c2,w3,w4}((10bar,5bar))': 1, 'c2-w3((2 ...
+second_forty_roots_all_lines_by_kind_of_root_and_the_other_two : {'nu~': {('in40', 'in40'): 24, ('Higgs-shaped', 'matter'): 12, ('matter', 'triplet'): 36, ('carrier-or-storey<=5', 'matter'): 40}, 'nu^c~': {('in40', 'in40'): 24, ('matter', 'triplet'): 36, ('Higgs-shaped', 'matter'): 12, ('carrier-or-storey<=5', 'matter'): 40}, 'nu^c': {('in40', 'in40'): 24, ('matter', 'triplet'): 36, ('Higgs-shaped', 'matter'): 12, ('carrier-or-storey<=5', 'matter'): 40}, 'nu':  ...
+storey_turn_orders_(nodes 1..n, node 1 first) : [2, 2, 6, 5, 8, 12, 18, 30]
+order_of_the_turn_of_24 : 24
+slab_where_the_copy_at_place_p_arrives : {1: 6, 2: 7, 3: 8, 4: 8}
+higgs_pairs_vs_storey_clocks : {'1,2': {'copy_j_arrives_at_slab': 6, 'copy_k_arrives_at_slab': 7, 'storey_where_both_present': 7, 'the_pairs_four_roots_sit_at_slabs': [7, 7, 7, 7], 'all_at_the_storey_where_both_present': True, "clock_of_copy_j(order of that storey's turn)": 12, 'clock_of_copy_k': 18, 'clock_of_the_pairs_storey': [18, 18, 18, 18], 'lcm_of_the_two_copies_clocks': 36}, '1,3': {'copy_j_arrives_at_slab': 6, 'copy_k_ ...
+cycle_lengths_of_the_turn_of_24_on_the_240 : {8: 72, 24: 144, 6: 12, 3: 12}
+cycle_lengths_on_the_Higgs_shaped_24 : {6: 12, 24: 12}
+day_frames_of_the_Higgs_shaped_24 : {-4: 1, -3: 2, -2: 3, -1: 4, 0: 4, 1: 4, 2: 3, 3: 2, 4: 1}
+day_frames_of_the_members_by_name_and_place(list per colour) : {'d@1': [-1, 1, 3], 'd^c@1': [-4, -2, 0], 'e@1': [-3], 'e^c@1': [2], 'nu@1': [-6], 'nu^c@1': [1], 'u@1': [-4, -2, 0], 'u^c@1': [-5, -3, -1], 'd@2': [0, 2, 4], 'd^c@2': [-3, -1, 1], 'e@2': [-2], 'e^c@2': [3], 'nu@2': [-5], 'nu^c@2': [2], 'u@2': [-3, -1, 1], 'u^c@2': [-4, -2, 0], 'd@3': [1, 3, 5], 'd^c@3': [-2, 0, 2], 'e@3': [-1], 'e^c@3': [4], 'nu@3': [-4], 'nu^c@3': [3], 'u@3': [-2, 0, 2], 'u^c@3' ...
+lines_through_the_12_pairs_of_opposite_Higgs_shaped_roots : 336
+day_frame_difference_(b minus c)_across_lines_through_Higgs_shaped_roots_by_class : {'Higgs+carrier/other': {-10: 1, -9: 2, -8: 2, -7: 3, -6: 6, -5: 9, -4: 7, -3: 5, -2: 9, -1: 13, 0: 13, 1: 9, 2: 12, 3: 17, 4: 10, 5: 5, 6: 6, 7: 5, 8: 3, 9: 2, 10: 2, 11: 2, 12: 1}, 'matter+matter': {-11: 2, -10: 6, -9: 10, -8: 8, -7: 8, -6: 16, -5: 16, -4: 8, -3: 8, -2: 16, -1: 16, 0: 8, 1: 8, 2: 16, 3: 16, 4: 8, 5: 6, 6: 10, 7: 6}}
+matter_matter_lines_through_H : 192
+abs_frame_difference_across_matter_matter_lines : {0: 8, 1: 24, 2: 32, 3: 24, 4: 16, 5: 22, 6: 26, 7: 14, 8: 8, 9: 10, 10: 6, 11: 2}
+same_number_of_frames_(difference 0)_count : 8
+frame_sum_of_the_two_members_(equals_minus_the_Higgs_root's_own_frame) : {-4: 8, -3: 16, -2: 24, -1: 32, 0: 32, 1: 32, 2: 24, 3: 16, 4: 8}
+matter_matter_lines_through_H_by_member_names_(copy j member, copy k member)_and_signed_frame_difference : {'d | d^c': {-4: 1, -3: 2, -2: 3, 0: 1, 1: 2, 2: 3, 4: 1, 5: 2, 6: 3}, 'd | u^c': {-3: 1, -2: 2, -1: 3, 1: 1, 2: 2, 3: 3, 5: 1, 6: 2, 7: 3}, 'd^c | d': {-10: 1, -9: 2, -8: 3, -6: 1, -5: 2, -4: 3, -2: 1, -1: 2, 0: 3}, 'd^c | u': {-7: 1, -6: 2, -5: 3, -3: 1, -2: 2, -1: 3, 1: 1, 2: 2, 3: 3}, 'e | e^c': {-8: 1, -7: 2, -6: 3}, 'e | nu^c': {-7: 1, -6: 2, -5: 3}, 'e^c | e': {2: 1, 3: 2, 4: 3}, 'e^c | nu' ...
+by_pair_of_places_the_frame_differences : {'pair (1, 2) members at copies 1,2': {-9: 1, -8: 1, -6: 1, -5: 2, -4: 1, -2: 1, -1: 2, 0: 1, 2: 1, 3: 2, 4: 1, 6: 1, 7: 1}, 'pair (1, 2) members at copies 3,4': {-9: 1, -8: 1, -6: 1, -5: 2, -4: 1, -2: 1, -1: 2, 0: 1, 2: 1, 3: 2, 4: 1, 6: 1, 7: 1}, 'pair (1, 3) members at copies 1,3': {-10: 1, -9: 1, -7: 1, -6: 2, -5: 1, -3: 1, -2: 2, -1: 1, 1: 1, 2: 2, 3: 1, 5: 1, 6: 1}, 'pair (1, 3) members at c ...
+difference_fixed_by_(pair of places, names)? : False
+difference_set_per_pair_of_places : {'(1, 2)': [-9, -8, -6, -5, -4, -2, -1, 0, 2, 3, 4, 6, 7], '(1, 3)': [-10, -9, -7, -6, -5, -3, -2, -1, 1, 2, 3, 5, 6], '(1, 4)': [-11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7], '(2, 3)': [-11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7], '(2, 4)': [-10, -9, -7, -6, -5, -3, -2, -1, 1, 2, 3, 5, 6], '(3, 4)': [-9, -8, -6, -5, -4, -2, -1, 0, 2, 3, 4, 6, 7]} ...
+day_frames_of_the_four_roots_of_each_Higgs_pair : {'1,2': [-4, -1, 1, 4], '1,3': [-3, 0, 0, 3], '1,4': [-2, -1, 1, 2], '2,3': [-2, -1, 1, 2], '2,4': [-2, -1, 1, 2], '3,4': [-3, 0, 0, 3]}
+cycle_lengths_(pair of places, member in copy j, member in copy k, the Higgs root) : {'((1, 2), 24, 8, 6)': 8, '((1, 2), 24, 8, 24)': 8, '((1, 2), 24, 24, 6)': 8, '((1, 2), 24, 24, 24)': 8, '((1, 3), 24, 8, 6)': 8, '((1, 3), 24, 8, 24)': 8, '((1, 3), 24, 24, 6)': 8, '((1, 3), 24, 24, 24)': 8, '((1, 4), 24, 8, 6)': 8, '((1, 4), 24, 8, 24)': 8, '((1, 4), 24, 24, 6)': 8, '((1, 4), 24, 24, 24)': 8, '((2, 3), 24, 8, 6)': 8, '((2, 3), 24, 8, 24)': 8, '((2, 3), 24, 24, 6)': 8, '((2, 3),  ...
+after_8_steps_of_the_turn_of_24:_pair_and_members'_copies : {"((1, 2), '->', (2, 3), 'members copy 1->2, 2->3')": 16, "((1, 2), '->', (2, 3), 'members copy 3->1, 4->4')": 16, "((1, 3), '->', (1, 2), 'members copy 1->2, 3->1')": 16, "((1, 3), '->', (1, 2), 'members copy 2->3, 4->4')": 16, "((1, 4), '->', (2, 4), 'members copy 1->2, 4->4')": 16, "((1, 4), '->', (2, 4), 'members copy 2->3, 3->1')": 16, "((2, 3), '->', (1, 3), 'members copy 1->2, 4->4')": 16,  ...
+after_3_steps_names_of_the_two_members : {}
+after_3_steps_the_names_of_the_two_members : {'d,d^c -> d^c,u^c': 12, 'd,d^c -> nu,d': 6, 'd,u^c -> d^c,u': 12, 'd,u^c -> nu,e^c': 6, 'd^c,d -> d,nu': 6, 'd^c,d -> u^c,d^c': 12, 'd^c,u -> d,u^c': 6, 'd^c,u -> u^c,d': 12, 'e,e^c -> u,e': 6, 'e,nu^c -> u,d^c': 6, 'e^c,e -> e,u': 6, 'e^c,nu -> e,nu^c': 6, 'nu,e^c -> nu^c,e': 6, 'nu,nu^c -> nu^c,d^c': 6, 'nu^c,e -> d^c,u': 6, 'nu^c,nu -> d^c,nu^c': 6, 'u,d^c -> d,u^c': 12, 'u,d^c -> u^c,d': 6, ' ...
+frame_difference_kept_after_8_steps_of_the_turn_(counts_of_True/False) : {True: 32, False: 160}
+day_minus_place_is_the_same_in_all_four_copies_for_each_(name,colour) : True
+base_values_(name,colour)->day minus place : {'d (-1, 1)': 0, 'd (0, -1)': 2, 'd (1, 0)': -2, 'd^c (-1, 0)': -1, 'd^c (0, 1)': -5, 'd^c (1, -1)': -3, 'e (0, 0)': -4, 'e^c (0, 0)': 1, 'nu (0, 0)': -7, 'nu^c (0, 0)': 0, 'u (-1, 1)': -3, 'u (0, -1)': -1, 'u (1, 0)': -5, 'u^c (-1, 0)': -2, 'u^c (0, 1)': -6, 'u^c (1, -1)': -4}
+residual_(frame difference minus (place j minus place k))_by_names : {'d | d^c': {-1: 6, 3: 6, 7: 6}, 'd | u^c': {0: 6, 4: 6, 8: 6}, 'd^c | d': {-7: 6, -3: 6, 1: 6}, 'd^c | u': {-4: 6, 0: 6, 4: 6}, 'e | e^c': {-5: 6}, 'e | nu^c': {-4: 6}, 'e^c | e': {5: 6}, 'e^c | nu': {8: 6}, 'nu | e^c': {-8: 6}, 'nu | nu^c': {-7: 6}, 'nu^c | e': {4: 6}, 'nu^c | nu': {7: 6}, 'u | d^c': {-4: 6, 0: 6, 4: 6}, 'u | u^c': {-3: 6, 1: 6, 5: 6}, 'u^c | d': {-8: 6, -4: 6, 0: 6}, 'u^c | u': ...
+residual_fixed_by_names_and_colours_(unmirrored_lines) : True
+n_mirrored_matter_lines_through_H : 0
+distribution_of_the_residual_over_all_192_lines : {-8: 12, -7: 12, -5: 12, -4: 24, -3: 12, -1: 12, 0: 24, 1: 12, 3: 12, 4: 24, 5: 12, 7: 12, 8: 12}
+e_minus_nu_frames_per_copy : {1: 3, 2: 3, 3: 3, 4: 3}
+matter_matter_lines_by_(Higgs pair of places, copies of the two members) : {'pair (1, 2) joins copies (1, 2)': 16, 'pair (1, 2) joins copies (3, 4)': 16, 'pair (1, 3) joins copies (1, 3)': 16, 'pair (1, 3) joins copies (2, 4)': 16, 'pair (1, 4) joins copies (1, 4)': 16, 'pair (1, 4) joins copies (2, 3)': 16, 'pair (2, 3) joins copies (1, 4)': 16, 'pair (2, 3) joins copies (2, 3)': 16, 'pair (2, 4) joins copies (1, 3)': 16, 'pair (2, 4) joins copies (2, 4)': 16, 'pair (3, ...
+lines_joining_exactly_the_Higgs_pair's_own_two_copies : 96
+lines_joining_the_complementary_two_copies : 96
+other : 0
+lepton_lines_through_H:_(member j, member k, copy j, copy k)->frame difference(count) : {"('e', 'e^c', 1, 2)": {-6: 1}, "('e', 'e^c', 1, 3)": {-7: 1}, "('e', 'e^c', 1, 4)": {-8: 1}, "('e', 'e^c', 2, 3)": {-6: 1}, "('e', 'e^c', 2, 4)": {-7: 1}, "('e', 'e^c', 3, 4)": {-6: 1}, "('e', 'nu^c', 1, 2)": {-5: 1}, "('e', 'nu^c', 1, 3)": {-6: 1}, "('e', 'nu^c', 1, 4)": {-7: 1}, "('e', 'nu^c', 2, 3)": {-5: 1}, "('e', 'nu^c', 2, 4)": {-6: 1}, "('e', 'nu^c', 3, 4)": {-5: 1}, "('e^c', 'e', 1, 2)": ...
+day_frame_of_each_of_the_24_Higgs_roots_by_(pair, weak2, Y) : {"((1, 2), -1, '-1/2')": -1, "((1, 2), -1, '1/2')": 4, "((1, 2), 1, '-1/2')": -4, "((1, 2), 1, '1/2')": 1, "((1, 3), -1, '-1/2')": 0, "((1, 3), -1, '1/2')": 3, "((1, 3), 1, '-1/2')": -3, "((1, 3), 1, '1/2')": 0, "((1, 4), -1, '-1/2')": 1, "((1, 4), -1, '1/2')": 2, "((1, 4), 1, '-1/2')": -2, "((1, 4), 1, '1/2')": -1, "((2, 3), -1, '-1/2')": 1, "((2, 3), -1, '1/2')": 2, "((2, 3), 1, '-1/2')": -2, "( ...
+day_of_Higgs_root_minus_(j+k)_by_(weak2,Y) : {"(-1, '-1/2')": [-4], "(-1, '1/2')": [-7, -5, -3, -1, 1], "(1, '-1/2')": [-7], "(1, '1/2')": [-10, -8, -6, -4, -2]}
+frame_difference_over_the_96_lines_joining_the_pairs_own_copies : {-11: 1, -10: 3, -9: 5, -8: 4, -7: 4, -6: 8, -5: 8, -4: 4, -3: 4, -2: 8, -1: 8, 0: 4, 1: 4, 2: 8, 3: 8, 4: 4, 5: 3, 6: 5, 7: 3}
+frame_difference_over_the_96_lines_joining_the_complementary_copies : {-11: 1, -10: 3, -9: 5, -8: 4, -7: 4, -6: 8, -5: 8, -4: 4, -3: 4, -2: 8, -1: 8, 0: 4, 1: 4, 2: 8, 3: 8, 4: 4, 5: 3, 6: 5, 7: 3}
+own_copies_lines:_difference_minus_(j-k)_by_names : {'d | u^c': {0: 6, 4: 6, 8: 6}, 'e | nu^c': {-4: 6}, 'nu | nu^c': {-7: 6}, 'nu^c | e': {4: 6}, 'nu^c | nu': {7: 6}, 'u | u^c': {-3: 6, 1: 6, 5: 6}, 'u^c | d': {-8: 6, -4: 6, 0: 6}, 'u^c | u': {-5: 6, -1: 6, 3: 6}}
+own_copies_lines_with_difference_0 : 4
+complementary_lines_with_difference_0 : 4
+turn_of_24_period_of_the_two_members_equal_or_different_(own/complementary_copies) : {'equal complementary': 48, 'equal own': 48, 'differ complementary': 48, 'differ own': 48}
+8_steps_of_the_turn_of_24_carry_the_Higgs_pair_of_places : {'((1, 2), (2, 3))': 32, '((1, 3), (1, 2))': 32, '((1, 4), (2, 4))': 32, '((2, 3), (1, 3))': 32, '((2, 4), (3, 4))': 32, '((3, 4), (1, 4))': 32}
+change_of_the_frame_difference_after_8_steps_of_the_turn : {-2: 32, 0: 32, 1: 64, 3: 64}

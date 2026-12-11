@@ -1,0 +1,934 @@
+{
+ "table": [
+  {
+   "n": 0,
+   "det": 1,
+   "nine_minus_n": 9,
+   "plus": 0,
+   "nought": 0,
+   "minus": 0,
+   "roots": 0,
+   "classes_size": 1,
+   "classes_snf": [],
+   "cyclic": true
+  },
+  {
+   "n": 1,
+   "det": 2,
+   "nine_minus_n": 8,
+   "plus": 1,
+   "nought": 0,
+   "minus": 0,
+   "roots": 2,
+   "classes_size": 2,
+   "classes_snf": [
+    2
+   ],
+   "cyclic": true
+  },
+  {
+   "n": 2,
+   "det": 4,
+   "nine_minus_n": 7,
+   "plus": 2,
+   "nought": 0,
+   "minus": 0,
+   "roots": 4,
+   "classes_size": 4,
+   "classes_snf": [
+    2,
+    2
+   ],
+   "cyclic": false
+  },
+  {
+   "n": 3,
+   "det": 6,
+   "nine_minus_n": 6,
+   "plus": 3,
+   "nought": 0,
+   "minus": 0,
+   "roots": 8,
+   "classes_size": 6,
+   "classes_snf": [
+    6
+   ],
+   "cyclic": true
+  },
+  {
+   "n": 4,
+   "det": 5,
+   "nine_minus_n": 5,
+   "plus": 4,
+   "nought": 0,
+   "minus": 0,
+   "roots": 20,
+   "classes_size": 5,
+   "classes_snf": [
+    5
+   ],
+   "cyclic": true
+  },
+  {
+   "n": 5,
+   "det": 4,
+   "nine_minus_n": 4,
+   "plus": 5,
+   "nought": 0,
+   "minus": 0,
+   "roots": 40,
+   "classes_size": 4,
+   "classes_snf": [
+    4
+   ],
+   "cyclic": true
+  },
+  {
+   "n": 6,
+   "det": 3,
+   "nine_minus_n": 3,
+   "plus": 6,
+   "nought": 0,
+   "minus": 0,
+   "roots": 72,
+   "classes_size": 3,
+   "classes_snf": [
+    3
+   ],
+   "cyclic": true
+  },
+  {
+   "n": 7,
+   "det": 2,
+   "nine_minus_n": 2,
+   "plus": 7,
+   "nought": 0,
+   "minus": 0,
+   "roots": 126,
+   "classes_size": 2,
+   "classes_snf": [
+    2
+   ],
+   "cyclic": true
+  },
+  {
+   "n": 8,
+   "det": 1,
+   "nine_minus_n": 1,
+   "plus": 8,
+   "nought": 0,
+   "minus": 0,
+   "roots": 240,
+   "classes_size": 1,
+   "classes_snf": [],
+   "cyclic": true
+  },
+  {
+   "n": 9,
+   "det": 0,
+   "nine_minus_n": 0,
+   "plus": 8,
+   "nought": 1,
+   "minus": 0,
+   "roots": null,
+   "classes_size": 0,
+   "classes_snf": null,
+   "cyclic": null
+  },
+  {
+   "n": 10,
+   "det": -1,
+   "nine_minus_n": -1,
+   "plus": 9,
+   "nought": 0,
+   "minus": 1,
+   "roots": null,
+   "classes_size": 1,
+   "classes_snf": [],
+   "cyclic": true
+  },
+  {
+   "n": 11,
+   "det": -2,
+   "nine_minus_n": -2,
+   "plus": 10,
+   "nought": 0,
+   "minus": 1,
+   "roots": null,
+   "classes_size": 2,
+   "classes_snf": [
+    2
+   ],
+   "cyclic": true
+  },
+  {
+   "n": 12,
+   "det": -3,
+   "nine_minus_n": -3,
+   "plus": 11,
+   "nought": 0,
+   "minus": 1,
+   "roots": null,
+   "classes_size": 3,
+   "classes_snf": [
+    3
+   ],
+   "cyclic": true
+  },
+  {
+   "n": 13,
+   "det": -4,
+   "nine_minus_n": -4,
+   "plus": 12,
+   "nought": 0,
+   "minus": 1,
+   "roots": null,
+   "classes_size": 4,
+   "classes_snf": [
+    4
+   ],
+   "cyclic": true
+  },
+  {
+   "n": 14,
+   "det": -5,
+   "nine_minus_n": -5,
+   "plus": 13,
+   "nought": 0,
+   "minus": 1,
+   "roots": null,
+   "classes_size": 5,
+   "classes_snf": [
+    5
+   ],
+   "cyclic": true
+  },
+  {
+   "n": 15,
+   "det": -6,
+   "nine_minus_n": -6,
+   "plus": 14,
+   "nought": 0,
+   "minus": 1,
+   "roots": null,
+   "classes_size": 6,
+   "classes_snf": [
+    6
+   ],
+   "cyclic": true
+  },
+  {
+   "n": 16,
+   "det": -7,
+   "nine_minus_n": -7,
+   "plus": 15,
+   "nought": 0,
+   "minus": 1,
+   "roots": null,
+   "classes_size": 7,
+   "classes_snf": [
+    7
+   ],
+   "cyclic": true
+  },
+  {
+   "n": 17,
+   "det": -8,
+   "nine_minus_n": -8,
+   "plus": 16,
+   "nought": 0,
+   "minus": 1,
+   "roots": null,
+   "classes_size": 8,
+   "classes_snf": [
+    8
+   ],
+   "cyclic": true
+  },
+  {
+   "n": 18,
+   "det": -9,
+   "nine_minus_n": -9,
+   "plus": 17,
+   "nought": 0,
+   "minus": 1,
+   "roots": null,
+   "classes_size": 9,
+   "classes_snf": [
+    9
+   ],
+   "cyclic": true
+  }
+ ],
+ "textbook": {
+  "0": {
+   "gram": [],
+   "det": 1
+  },
+  "1": {
+   "gram": [
+    [
+     8
+    ]
+   ],
+   "det": 8
+  },
+  "2": {
+   "gram": [
+    [
+     8,
+     3
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "det": 7
+  },
+  "3": {
+   "gram": [
+    [
+     8,
+     3,
+     3
+    ],
+    [
+     3,
+     2,
+     1
+    ],
+    [
+     3,
+     1,
+     2
+    ]
+   ],
+   "det": 6
+  }
+ },
+ "mirror": [
+  {
+   "n": 0,
+   "m": 18,
+   "det_n": 1,
+   "det_m": -9,
+   "opposite_plain": false,
+   "det_n_textbook": 1,
+   "opposite_textbook": false
+  },
+  {
+   "n": 1,
+   "m": 17,
+   "det_n": 2,
+   "det_m": -8,
+   "opposite_plain": false,
+   "det_n_textbook": 8,
+   "opposite_textbook": true
+  },
+  {
+   "n": 2,
+   "m": 16,
+   "det_n": 4,
+   "det_m": -7,
+   "opposite_plain": false,
+   "det_n_textbook": 7,
+   "opposite_textbook": true
+  },
+  {
+   "n": 3,
+   "m": 15,
+   "det_n": 6,
+   "det_m": -6,
+   "opposite_plain": true,
+   "det_n_textbook": 6,
+   "opposite_textbook": true
+  },
+  {
+   "n": 4,
+   "m": 14,
+   "det_n": 5,
+   "det_m": -5,
+   "opposite_plain": true,
+   "det_n_textbook": 5,
+   "opposite_textbook": true
+  },
+  {
+   "n": 5,
+   "m": 13,
+   "det_n": 4,
+   "det_m": -4,
+   "opposite_plain": true,
+   "det_n_textbook": 4,
+   "opposite_textbook": true
+  },
+  {
+   "n": 6,
+   "m": 12,
+   "det_n": 3,
+   "det_m": -3,
+   "opposite_plain": true,
+   "det_n_textbook": 3,
+   "opposite_textbook": true
+  },
+  {
+   "n": 7,
+   "m": 11,
+   "det_n": 2,
+   "det_m": -2,
+   "opposite_plain": true,
+   "det_n_textbook": 2,
+   "opposite_textbook": true
+  },
+  {
+   "n": 8,
+   "m": 10,
+   "det_n": 1,
+   "det_m": -1,
+   "opposite_plain": true,
+   "det_n_textbook": 1,
+   "opposite_textbook": true
+  },
+  {
+   "n": 9,
+   "m": 9,
+   "det_n": 0,
+   "det_m": 0,
+   "opposite_plain": true,
+   "det_n_textbook": 0,
+   "opposite_textbook": true
+  }
+ ],
+ "pieces": [
+  {
+   "m": 1,
+   "gram": [
+    [
+     2
+    ]
+   ],
+   "det": 2,
+   "classes": [
+    2
+   ],
+   "roots": 2,
+   "root_system": "A1",
+   "rank_of_simples": 1,
+   "disc_values_piece": [
+    "0",
+    "1/2"
+   ],
+   "disc_values_storey": [
+    "0",
+    "3/2"
+   ],
+   "forms_are_negatives": true
+  },
+  {
+   "m": 2,
+   "gram": [
+    [
+     2,
+     -1
+    ],
+    [
+     -1,
+     2
+    ]
+   ],
+   "det": 3,
+   "classes": [
+    3
+   ],
+   "roots": 6,
+   "root_system": "A2",
+   "rank_of_simples": 2,
+   "disc_values_piece": [
+    "0",
+    "2/3"
+   ],
+   "disc_values_storey": [
+    "0",
+    "4/3"
+   ],
+   "forms_are_negatives": true
+  },
+  {
+   "m": 3,
+   "gram": [
+    [
+     2,
+     -1,
+     0
+    ],
+    [
+     -1,
+     2,
+     -1
+    ],
+    [
+     0,
+     -1,
+     2
+    ]
+   ],
+   "det": 4,
+   "classes": [
+    4
+   ],
+   "roots": 12,
+   "root_system": "A3",
+   "rank_of_simples": 3,
+   "disc_values_piece": [
+    "0",
+    "1",
+    "3/4"
+   ],
+   "disc_values_storey": [
+    "0",
+    "1",
+    "5/4"
+   ],
+   "forms_are_negatives": true
+  },
+  {
+   "m": 4,
+   "gram": [
+    [
+     2,
+     -1,
+     0,
+     0
+    ],
+    [
+     -1,
+     2,
+     -1,
+     0
+    ],
+    [
+     0,
+     -1,
+     2,
+     -1
+    ],
+    [
+     0,
+     0,
+     -1,
+     2
+    ]
+   ],
+   "det": 5,
+   "classes": [
+    5
+   ],
+   "roots": 20,
+   "root_system": "A4",
+   "rank_of_simples": 4,
+   "disc_values_piece": [
+    "0",
+    "4/5",
+    "6/5"
+   ],
+   "disc_values_storey": [
+    "0",
+    "4/5",
+    "6/5"
+   ],
+   "forms_are_negatives": true
+  },
+  {
+   "m": 5,
+   "gram": [
+    [
+     2,
+     -1,
+     0,
+     0,
+     0
+    ],
+    [
+     -1,
+     2,
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     2,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1,
+     2,
+     -1
+    ],
+    [
+     0,
+     0,
+     0,
+     -1,
+     2
+    ]
+   ],
+   "det": 6,
+   "classes": [
+    6
+   ],
+   "roots": 30,
+   "root_system": "A5",
+   "rank_of_simples": 5,
+   "disc_values_piece": [
+    "0",
+    "3/2",
+    "4/3",
+    "5/6"
+   ],
+   "disc_values_storey": [
+    "0",
+    "1/2",
+    "2/3",
+    "7/6"
+   ],
+   "forms_are_negatives": true
+  },
+  {
+   "m": 6,
+   "gram": [
+    [
+     2,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -1,
+     2,
+     -1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     2,
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1,
+     2,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     -1,
+     2,
+     -1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     -1,
+     2
+    ]
+   ],
+   "det": 7,
+   "classes": [
+    7
+   ],
+   "roots": 42,
+   "root_system": "A6",
+   "rank_of_simples": 6,
+   "disc_values_piece": [
+    "0",
+    "10/7",
+    "12/7",
+    "6/7"
+   ],
+   "disc_values_storey": null,
+   "forms_are_negatives": null
+  },
+  {
+   "m": 7,
+   "gram": [
+    [
+     2,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -1,
+     2,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     2,
+     -1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1,
+     2,
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     -1,
+     2,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     -1,
+     2,
+     -1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     2
+    ]
+   ],
+   "det": 8,
+   "classes": [
+    8
+   ],
+   "roots": 56,
+   "root_system": "A7",
+   "rank_of_simples": 7,
+   "disc_values_piece": [
+    "0",
+    "15/8",
+    "3/2",
+    "7/8"
+   ],
+   "disc_values_storey": [
+    "0",
+    "1/2"
+   ],
+   "forms_are_negatives": false
+  },
+  {
+   "m": 8,
+   "gram": [
+    [
+     2,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -1,
+     2,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     2,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1,
+     2,
+     -1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     -1,
+     2,
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     -1,
+     2,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     2,
+     -1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     2
+    ]
+   ],
+   "det": 9,
+   "classes": [
+    9
+   ],
+   "roots": 72,
+   "root_system": "A8",
+   "rank_of_simples": 8,
+   "disc_values_piece": [
+    "0",
+    "14/9",
+    "2/9",
+    "8/9"
+   ],
+   "disc_values_storey": null,
+   "forms_are_negatives": null
+  }
+ ],
+ "complement_in_E8": [
+  {
+   "n": 1,
+   "roots": 126,
+   "rank": 7,
+   "det": 2,
+   "chain": false,
+   "name": "branched, rank 7"
+  },
+  {
+   "n": 2,
+   "roots": 60,
+   "rank": 6,
+   "det": 4,
+   "chain": false,
+   "name": "branched, rank 6"
+  },
+  {
+   "n": 3,
+   "roots": 30,
+   "rank": 5,
+   "det": 6,
+   "chain": true,
+   "name": "A5"
+  },
+  {
+   "n": 4,
+   "roots": 20,
+   "rank": 4,
+   "det": 5,
+   "chain": true,
+   "name": "A4"
+  },
+  {
+   "n": 5,
+   "roots": 12,
+   "rank": 3,
+   "det": 4,
+   "chain": true,
+   "name": "A3"
+  },
+  {
+   "n": 6,
+   "roots": 6,
+   "rank": 2,
+   "det": 3,
+   "chain": true,
+   "name": "A2"
+  },
+  {
+   "n": 7,
+   "roots": 2,
+   "rank": 1,
+   "det": 2,
+   "chain": true,
+   "name": "A1"
+  }
+ ],
+ "textbook_vs_pieces": {
+  "1": {
+   "textbook_classes": [
+    8
+   ],
+   "piece_classes": [
+    8
+   ],
+   "forms_are_negatives": true
+  },
+  "2": {
+   "textbook_classes": [
+    7
+   ],
+   "piece_classes": [
+    7
+   ],
+   "forms_are_negatives": true
+  }
+ }
+}

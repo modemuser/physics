@@ -1,0 +1,21 @@
+ten neutral doublet roots, pairs: ['12', '13', '14', '1X', '23', '24', '2X', '34', '3X', '4X']
+all one kind of root: day sums Counter({3: 10}) counts Counter({(15, 15): 10}) gauge weights equal: True
+(1) ordered pairs (a as Higgs-type, b as lepton) with a charged-lepton join: 30  all on disjoint pairs: True  every disjoint pair joins: True  symmetric: True
+    each root is Higgs-type for Counter({3: 10}) leptons, and a lepton for Counter({3: 10}) Higgs-type roots
+    the place of the e^c is the fifth place: True
+(2) unordered pairs sharing a place: 30  difference is a mover: True  disjoint: 15  products: sharing Counter({1: 30})  disjoint Counter({0: 15})
+(3) joins made by the root on ('4', 'X') : e^c + L: 3  Q + d^c: 9  Q + u^c with its opposite: 6  nu^c/mover + L with its opposite: 6
+(4) each of the ten has a charged partner by a W root: True  products with the two W roots: Counter({(-1, 1): 10})
+(5) products with the five chi (by place 1,2,3,4,X): {'12': [0, 0, -1, -1, -1], '13': [0, -1, 0, -1, -1], '14': [0, -1, -1, 0, -1], '1X': [0, -1, -1, -1, 0], '23': [-1, 0, 0, -1, -1], '24': [-1, 0, -1, 0, -1], '2X': [-1, 0, -1, -1, 0], '34': [-1, -1, 0, 0, -1], '3X': [-1, -1, 0, -1, 0], '4X': [-1, -1, -1, 0, 0]}
+(6) bits of each as a shift of the root on {4,X} (ticks): {'12': [2, 12, 22], '13': [], '14': [], '1X': [6, 16, 26], '23': [8, 18, 28], '24': [], '2X': [], '34': [4, 14, 24], '3X': [], '4X': [0, 10, 20]}
+      12 +..-+.+-..+..-+.+-..+..-+.+-..
+      13 +-+-+.....+-+-+.....+-+-+.....
+      14 ..+-+-+.....+-+-+.....+-+-+...
+      1X +.+-..+..-+.+-..+..-+.+-..+..-
+      23 +-..+..-+.+-..+..-+.+-..+..-+.
+      24 ....+-+-+.....+-+-+.....+-+-+.
+      2X +.....+-+-+.....+-+-+.....+-+-
+      34 .-+.+-..+..-+.+-..+..-+.+-..+.
+      3X +-+.....+-+-+.....+-+-+.....+-
+      4X ..+..-+.+-..+..-+.+-..+..-+.+-
+(7) mirrors in the movers 1-4 and 2-X carry the root on {4,X} to ('1', '2') L  keep every gauge root: True  keep the kind of every root: True  commute with the tick: False

@@ -1,0 +1,14 @@
+{
+ "t_ab in terms of Re rho_ij (rho_ij = psi_i psi_j*, links 0..3 = quaternion components 1,e_x,e_y,e_z)": {
+  "txx": "2*r00 + 2*r11 + -2*r22 + -2*r33",
+  "txy": "-4*r03 + 4*r12",
+  "txz": "4*r02 + 4*r13",
+  "tyx": "4*r03 + 4*r12",
+  "tyy": "2*r00 + -2*r11 + 2*r22 + -2*r33",
+  "tyz": "-4*r01 + 4*r23",
+  "tzx": "-4*r02 + 4*r13",
+  "tzy": "4*r01 + 4*r23",
+  "tzz": "2*r00 + -2*r11 + -2*r22 + 2*r33"
+ },
+ "n": "sum |psi_i|^2 = r00+r11+r22+r33 (tr chi = 2n)"
+}

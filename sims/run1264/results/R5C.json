@@ -1,0 +1,194 @@
+{
+ "N=3 (1, 2, 0) (-1, 1, -1)": {
+  "1": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  },
+  "2": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  },
+  "3": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  },
+  "4": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  },
+  "6": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  },
+  "12": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  }
+ },
+ "N=3 (1, 2, 0) (0, -1, 0)": {
+  "1": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  },
+  "2": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  },
+  "3": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  },
+  "4": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  },
+  "6": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  },
+  "12": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  }
+ },
+ "N=3 (2, 0, 1) (-1, 1, 1)": {
+  "1": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  },
+  "2": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  },
+  "3": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  },
+  "4": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  },
+  "6": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  },
+  "12": {
+   "solutions": 1,
+   "trivial": 1,
+   "beyond_trivial": 0
+  }
+ },
+ "N=4 (1, 2, 0) (-1, 1, -1)": {
+  "1": {
+   "solutions": 2,
+   "trivial": 2,
+   "beyond_trivial": 0
+  },
+  "2": {
+   "solutions": 3,
+   "trivial": 3,
+   "beyond_trivial": 0
+  },
+  "3": {
+   "solutions": 4,
+   "trivial": 4,
+   "beyond_trivial": 0
+  },
+  "4": {
+   "solutions": 5,
+   "trivial": 5,
+   "beyond_trivial": 0
+  },
+  "6": {
+   "solutions": 7,
+   "trivial": 7,
+   "beyond_trivial": 0
+  },
+  "12": {
+   "solutions": 13,
+   "trivial": 13,
+   "beyond_trivial": 0
+  }
+ },
+ "N=4 (1, 2, 0) (0, -1, 0)": {
+  "1": {
+   "solutions": 2,
+   "trivial": 2,
+   "beyond_trivial": 0
+  },
+  "2": {
+   "solutions": 3,
+   "trivial": 3,
+   "beyond_trivial": 0
+  },
+  "3": {
+   "solutions": 4,
+   "trivial": 4,
+   "beyond_trivial": 0
+  },
+  "4": {
+   "solutions": 5,
+   "trivial": 5,
+   "beyond_trivial": 0
+  },
+  "6": {
+   "solutions": 7,
+   "trivial": 7,
+   "beyond_trivial": 0
+  },
+  "12": {
+   "solutions": 13,
+   "trivial": 13,
+   "beyond_trivial": 0
+  }
+ },
+ "N=4 (2, 0, 1) (-1, 1, 1)": {
+  "1": {
+   "solutions": 2,
+   "trivial": 2,
+   "beyond_trivial": 0
+  },
+  "2": {
+   "solutions": 3,
+   "trivial": 3,
+   "beyond_trivial": 0
+  },
+  "3": {
+   "solutions": 4,
+   "trivial": 4,
+   "beyond_trivial": 0
+  },
+  "4": {
+   "solutions": 5,
+   "trivial": 5,
+   "beyond_trivial": 0
+  },
+  "6": {
+   "solutions": 7,
+   "trivial": 7,
+   "beyond_trivial": 0
+  },
+  "12": {
+   "solutions": 13,
+   "trivial": 13,
+   "beyond_trivial": 0
+  }
+ }
+}

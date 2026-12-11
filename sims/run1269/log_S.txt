@@ -1,0 +1,21 @@
+chords_rendering_like_the_empty_chord 16
+those_are_the_kernel True
+others 240
+others_by_slots_on {1: 8, 2: 24, 3: 56, 4: 64, 5: 56, 6: 24, 7: 8}
+others_by_parity {'even': 112, 'odd': 128}
+others_by_keys_on {1: 64, 2: 96, 3: 64, 4: 16}
+all_nonzero_by_pair_form_q {'q1': 120, 'q0': 135}
+others_by_q {'q1': 112, 'q0': 128}
+outputs_are_translates_of_the_empty_chords True
+translation_by_class {'0000': ['00000000', '11011010', '11011101', '00000111'], '0001': ['00110100', '11101110', '11101001', '00110011'], '0010': ['00000000', '11011010', '11011101', '00000111'], '0011': ['00110100', '11101110', '11101001', '00110011'], '0100': ['10111100', '01100110', '01100001', '10111011'], '0101': ['10001000', '01010010', '01010101', '10001111'], '0110': ['10111100', '01100110', '01100001', '10111011'], '0111': ['10001000', '01010010', '01010101', '10001111'], '1000': ['01110000', '10101010', '10101101', '01110111'], '1001': ['01000100', '10011110', '10011001', '01000011'], '1010': ['01110000', '10101010', '10101101', '01110111'], '1011': ['01000100', '10011110', '10011001', '01000011'], '1100': ['11001100', '00010110', '00010001', '11001011'], '1101': ['11111000', '00100010', '00100101', '11111111'], '1110': ['11001100', '00010110', '00010001', '11001011'], '1111': ['11111000', '00100010', '00100101', '11111111']}
+translation_linear_in_keybits True
+translation_in_kernel True
+does_a_render_property_separate_even_from_odd {'out_parities': {'even_values': ['(0, 0, 1, 1)'], 'odd_values': ['(0, 0, 1, 1)'], 'separates': False}, 'out_weights': {'even_values': ['(0, 3, 5, 6)', '(2, 3, 4, 5)', '(3, 4, 5, 6)'], 'odd_values': ['(0, 3, 5, 6)', '(2, 3, 4, 5)', '(2, 3, 5, 8)', '(3, 4, 5, 6)'], 'separates': False}}
+states_in_a_class_equal_up_to_a_phase False
+states_in_a_class_equal_up_to_a_phase_on_each_output True
+phase_powers_of_z24_seen {"('diag', (0, 12))": 128, '0': 72, '12': 56}
+even_n_where_even_others_equal_Dn_roots [8]
+even_n_where_others_equal_2n(n-1)+2^(n-1) [8]
+C4 {'map_kinds': 16, 'coordinate_matches': 120, 'linear_matches': 20160, 'charge_kept_by_weak_key': {0: {'coord_matches_keeping_charge': 6, 'linear_matches_keeping_charge': 6}, 1: {'coord_matches_keeping_charge': 6, 'linear_matches_keeping_charge': 6}, 2: {'coord_matches_keeping_charge': 6, 'linear_matches_keeping_charge': 6}, 3: {'coord_matches_keeping_charge': 6, 'linear_matches_keeping_charge': 6}}, 'all_bijections_keeping_charge': 'product of factorials of the charge multiplicities', 'map_charge_multiplicities': {'-1': 1, '-1/3': 3, '-2/3': 3, '0': 2, '1': 1, '1/3': 3, '2/3': 3}}
+E_class_orbits_under_symmetries_fixing_latch [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2]
+E_class_orbits_under_whole_ring [1, 1, 2, 4, 4, 4]

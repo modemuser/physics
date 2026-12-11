@@ -1,0 +1,26 @@
+{
+  "id": "DRAFT",
+  "rope": "crystal",
+  "kind": "result",
+  "status": "computed",
+  "date": "2026-12-06",
+  "rung": "A mass joins left to right",
+  "open_class": "lead",
+  "weight": "major",
+  "origin": "ours",
+  "rests": [],
+  "runs": [2020],
+  "see": [
+    "CRY-1777",
+    "CRY-1778",
+    "CRY-1772",
+    "CRY-1771",
+    "CRY-647",
+    "CRY-1007",
+    "CRY-1760"
+  ],
+  "title": "Unified old_label (E18, E25, E38, E38) weights, h_O + J_13, and Copy-4 seesaw: 100% tilde{g}_8-invariant, 509/3,432 double-hierarchical, 1.18x on 9 masses alone, 2.93x wall with CKM",
+  "statement": "Run 2020, exact in sympy Rationals, Q[u]/<u^8 - 7u^6 + 14u^4 - 8u^2 + 1>, Q(phi) (phi^2 - phi - 1 = 0), Salem factors of E_{18,25,38}, and integer matrices, with 70-dps mpmath for complex Hermitian eigensystems, CKM, J_CKM, and verification of numpy/scipy deductive inversions. Computed strictly in old_label (Copies 1..4 natively at storeys 6,7,8,8 -> mirrors E18,E25,E38,E38; zero place choices; SU(5) reps u=(10 x 10), d=(10 x 5bar), e=(5bar x 10); weak alignment u_i - d_i = alpha_2), combining 26 symmetric and 10-vs-5bar native tower weight profiles (dist_prod, lambda_N^m, kappa_m, n_{E_N}(r)), 11 Hermitian pairings h_O(a,b) = <a, O b> + i<a, O J b> (O in {I, K_8^-1, I-K_8^-1, Q_18, Q_25} + J_13 = c_13^2), and Copy-4 Schur seesaw M_eff = M_{3x3} - M_{31} M_{44}^-1 M_{13} (3,432 forward models in standard and 1,144 checked in bipartite_g8_tits). STRUCTURE. (1) Under full Aut(E_8) Tits lift tilde{g}_8, all 1,144/1,144 checked models match 100% identically between standard and bipartite_g8_tits (0/33 without eta(h)). (2) Native (E18, E25, E38) weights + h_O + Copy-4 seesaw lift the CRY-1777 flat-copy obstruction (0/280 -> 509/3,432 = 14.8% simultaneous double-hierarchical m_2/m_1 >= 10 & m_3/m_2 >= 10 across u,d,e; 145 also give hierarchical CKM with 1e-6 <= |J_CKM| <= 1e-3). In only4_E12sgn, large Lambda_4 >= 1711 collapses double hierarchy to 0/286, whereas TH_3p1_E12 preserves 77/286. (3) Schur 3x3 vs 4x4 agrees to O(1/Lambda_4^2) per colour (1.25e-8 on U_c0, 2.48e-7 on L at lambda_38^29) yet differs at O(1) on colour traces sum_c M_c M_c^H whenever b_c/Lambda_{4,c} varies across colours (0.123..0.255 on U_tr). (4) Because u_L and d_L share the 10-plet left leg prefactor D_10 = diag(S_1^10, S_2^10, S_3^10), G_u and G_d share the same left scaling, locking m_c/m_u against |V_us| ~ O(S_1^10/S_2^10). GUIDE (PDG 2026 & MZ_MEM, no fitting in forward sweep). Forward sweep scores 0/3,276 within 1.3x (best 6-ratios 5.37x PDG, 9-masses 7.60x, 9+CKM 8.78x/2.23x). Deductive inversion: shared weights fail at 31.37x PDG / 45.20x MZ_MEM (b/t = 0.761); 10-vs-5bar hits all 9 fermion masses alone within 1.176x PDG / 1.586x MZ_MEM (Q18_skew TH_3p1_E12, 10-span 28.18..29.35 ln(lambda_38), base 1.039x with J=0), but hits a 2.927x PDG / 2.948x MZ_MEM wall once CKM is included. Failed predictions: forward double-hierarchy fraction 14.8% vs >= 25%, O(1) colour-trace Schur vs 4x4 gap vs O(1/Lambda_4^2), and 2.93x full-12 wall vs <= 2x. NOT SHOWN: whether tick_frame_label 5-2 Class C antisymmetry or non-diagonal mixing breaks the D_10 trade-off, or all 256 E_9 reflection orders.",
+  "open": "Why colour-traced quarks give an O(1) difference between per-colour Copy-4 decoupling and 4x4 colour tracing; whether combining tick_frame_label 5-2 Class C antisymmetry (lifting m_c/m_u independently of D_10) with E18, E25, E38 tower weights and h_O breaks the 2.93x mass-vs-CKM wall; full 256-order check; not in Lean.",
+  "not_shown": "Does not prove a derivation of tower leg exponents from E8 dynamics, does not test tick_frame_label 5-2 Class C in combination with E18/E25/E38 weights, and is not formalized in Lean."
+}

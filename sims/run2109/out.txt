@@ -1,0 +1,62 @@
+=== PRE-RUN PREDICTIONS ===
+P1: 2p (B, Phi) under rho fits near (10/cos(d), pi/2+d) within <1s; chi2_2p ~ 7.2-7.5.
+P2: 1p delta fits within <0.5s of (g2^2+g3^2)/8; g3^2/4 and g2^2/4 pulled >2s.
+P3: Tilt 10/cos(d) beats cosh(d), exp(d^2/2), and B=10 (B=10 disfavored by >15 chi2).
+P4: 1D r_M = M1/M2^2 fits within <0.5s of phi^2 = 2.618034.
+P5: Coxeter poly P_n(x)==Q_n(x) exact for n=10..25; (rho-lam_n)*rho^n -> rho^2(rho^3+rho^2-1)/(3*rho^2-1) != (rho^3+rho^2-1)/[rho^2(3*rho^2-1)].
+
+=== TEST 1A: 2p (B, Phi) FIT UNDER RHO ===
+RHO = 1.3247179572447461, RHO^6 = 5.404313580736
+B_opt   = 10.026643 +- 0.002573 | B0 = 10.024081 (pull -0.996s)
+Phi_opt = 93.8857 +- 0.1341 deg | Phi0 = 93.9723 deg (pull +0.646s)
+chi2_2p = 5.6072, max17 = 1.0172x, corr(B,Phi) = -0.0975, joint Dchi2(2p->0p) = 1.2951
+
+=== TEST 1B: 1p DELTA FIT UNDER RHO ===
+delta_opt = 0.069392 +- 0.001888 rad (3.9759 +- 0.1082 deg), chi2_1p = 6.9131, max17 = 1.0176x
+  (g2^2+g3^2)/8  = 0.069330 (3.9723 deg): pull=-0.033s, chi2=6.9142, max17=1.0177x
+  g3^2/4=pi*a3   = 0.069781 (3.9981 deg): pull=+0.206s, chi2=6.9555, max17=1.0176x
+  g2^2/4=pi*a2   = 0.068879 (3.9465 deg): pull=-0.271s, chi2=6.9862, max17=1.0177x
+
+=== TEST 1C: TILT-LAW DISCRIMINATOR AT delta=(g2^2+g3^2)/8 ===
+  Circular 10/cos(d)     : B=10.024081, chi2=  6.9142, Dchi2_2p=+1.3069, max17=1.0177x
+  Hyperbolic 10*cosh(d)  : B=10.024043, chi2=  6.9428, Dchi2_2p=+1.3356, max17=1.0177x
+  Exp 10*exp(d^2/2)      : B=10.024062, chi2=  6.9284, Dchi2_2p=+1.3212, max17=1.0177x
+  Exact B=10, Phi=pi/2+d : B=10.000000, chi2=113.6482, Dchi2_2p=+108.0410, max17=1.0224x
+  Exact B=10, Phi=pi/2   : B=10.000000, chi2=956.9860, Dchi2_2p=+951.3788, max17=1.2053x
+  QFT 1L c=0.5           : B=10.017577, chi2= 18.1836, Dchi2_2p=+12.5764, max17=1.0189x
+  QFT 1L c=0.75          : B=10.026377, chi2=  6.0313, Dchi2_2p=+0.4241, max17=1.0172x
+  QFT 1L c=1.0           : B=10.035185, chi2= 17.5964, Dchi2_2p=+11.9891, max17=1.0155x
+  QFT 1L c=2.0           : B=10.070493, chi2=300.9940, Dchi2_2p=+295.3868, max17=1.0239x
+  QFT 1L c=4.0           : B=10.141483, chi2=2005.6734, Dchi2_2p=+2000.0661, max17=1.0580x
+
+=== TEST 1D: 1D FIT OF r_M = M1/M2^2 UNDER RHO ===
+r_M_opt = 2.619707 +- 0.001290 | phi^2 = 2.618034 (pull -1.297s), chi2=5.2353, max17=1.0171x
+
+=== TEST 2: EXACT COXETER POLYNOMIAL P_n(x) == Q_n(x) ===
+  n=10: max|P_raw-Z|=1.29e-14, P_n==Q_n: True, lam_n=1.176280818260
+  n=12: max|P_raw-Z|=1.20e-14, P_n==Q_n: True, lam_n=1.261230961137
+  n=13: max|P_raw-Z|=2.64e-14, P_n==Q_n: True, lam_n=1.280638156268
+  n=14: max|P_raw-Z|=3.00e-14, P_n==Q_n: True, lam_n=1.293485953125
+  n=16: max|P_raw-Z|=7.92e-14, P_n==Q_n: True, lam_n=1.308409006213
+  n=18: max|P_raw-Z|=2.71e-13, P_n==Q_n: True, lam_n=1.315914431926
+  n=20: max|P_raw-Z|=1.39e-12, P_n==Q_n: True, lam_n=1.319869661883
+  n=25: max|P_raw-Z|=3.18e-11, P_n==Q_n: True, lam_n=1.323576201647
+ALL n=10..25 exact match: True, max round err=3.18e-11; n=38 Q_38 vs _salem(38) diff=0.00e+00
+
+Asymptotic (rho-lam_n)*rho^n: Newton C = 1.267240013932 vs inverted C_inv = 0.411495588663
+  n=18: lam_n=1.315914431925947, (rho-lam_n)*rho^n=1.3895629934, ratio/C=1.09652708
+  n=25: lam_n=1.323576201646802, (rho-lam_n)*rho^n=1.2902050447, ratio/C=1.01812208
+  n=30: lam_n=1.324441583513374, (rho-lam_n)*rho^n=1.2740881173, ratio/C=1.00540395
+  n=34: lam_n=1.324628516131426, (rho-lam_n)*rho^n=1.2697949440, ratio/C=1.00201614
+  n=38: lam_n=1.324688951067706, (rho-lam_n)*rho^n=1.2681790783, ratio/C=1.00074103
+  n=42: lam_n=1.324708542861960, (rho-lam_n)*rho^n=1.2675807558, ratio/C=1.00026888
+  n=50: lam_n=1.324716964808501, (rho-lam_n)*rho^n=1.2672835249, ratio/C=1.00003434
+  n=60: lam_n=1.324717897616153, (rho-lam_n)*rho^n=1.2672432004, ratio/C=1.00000251
+
+=== TEST 3: ALGEBRAIC MINIMAL-PISOT PAIR (rho, phi) ===
+rho^3-rho-1=2.22e-16 (disc=-23, Mahler=rho); phi^2-phi-1=0.00e+00 (disc=+5, Mahler=phi)
+rho^6=5.404313580736, (rho+1)^2=5.404313580736 (diff=8.88e-16); rho-lam38=0.00002901
+Derived: E_n->E_inf lam_n->rho & rate; phi^2=M1/M2^2, Gauge-1.389, matrix xi_u, B=10/cos(d), Phi=pi/2+d.
+Empirical/assumed: base B0=10, exact 1-Higgs SM 3L+Mt RGE boundary, and E38 vs E_inf finite-n gap.
+
+DONE in 0.13s.

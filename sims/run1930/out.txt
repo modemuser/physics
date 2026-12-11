@@ -1,0 +1,260 @@
+
+######## runa.py
+A1. exact decomposition (residual identically 0) on all 240 roots: True
+   Parseval residual exactly 0 on all: True
+   a_{5,2}^2 is the Galois conjugate of a_{5,1}^2 on all: True
+   CRY-1235 form f^2/900+|P2a|^2/2+|P3a|^2/3+|P5a|^2/5 == mean g^2 root by root: True
+   a_2^2 == |P2 a|^2/2: True | a_3^2/2 == |P3 a|^2/3: True | (a51^2+a52^2)/2 == |P5 a|^2/5: True
+A1b. support (steady, ring2, ring3, ring5) -> number of roots
+    (True, True, True, True) 60
+    (True, True, True, False) 12
+    (True, True, False, True) 40
+    (True, False, True, True) 90
+    (True, False, False, True) 10
+    (False, True, False, False) 2
+    (False, False, True, False) 6
+    (False, False, False, True) 20
+A1c. table by class of counts: distinct (f, a2^2, a3^2, a51^2, a52^2) and multiplicity; kinds in tick's frame
+  class (E,Q)=(0,30), 2 roots, kinds(tick frame)={'W': 2}
+      f=  0 a2^2=1 a3^2=0 a51^2=0 a52^2=0  x2
+  class (E,Q)=(10,20), 6 roots, kinds(tick frame)={'gluon': 6}
+      f=  0 a2^2=0 a3^2=4/3 a51^2=0 a52^2=0  x6
+  class (E,Q)=(14,16), 60 roots, kinds(tick frame)={'Q': 30, 'Qbar': 30}
+      f= -1 a2^2=1/4 a3^2=4/9 a51^2=4/25 a52^2=4/25  x30
+      f=  1 a2^2=1/4 a3^2=4/9 a51^2=4/25 a52^2=4/25  x30
+  class (E,Q)=(15,15), 52 roots, kinds(tick frame)={'Lbar': 20, 'X': 12, 'L': 20}
+      f= -5 a2^2=1/4 a3^2=4/9 a51^2=0 a52^2=0  x6
+      f= -3 a2^2=1/4 a3^2=0 a51^2=2*sqrt(5)/25 + 6/25 a52^2=6/25 - 2*sqrt(5)/25  x10
+      f= -3 a2^2=1/4 a3^2=0 a51^2=6/25 - 2*sqrt(5)/25 a52^2=2*sqrt(5)/25 + 6/25  x10
+      f=  3 a2^2=1/4 a3^2=0 a51^2=2*sqrt(5)/25 + 6/25 a52^2=6/25 - 2*sqrt(5)/25  x10
+      f=  3 a2^2=1/4 a3^2=0 a51^2=6/25 - 2*sqrt(5)/25 a52^2=2*sqrt(5)/25 + 6/25  x10
+      f=  5 a2^2=1/4 a3^2=4/9 a51^2=0 a52^2=0  x6
+  class (E,Q)=(16,14), 60 roots, kinds(tick frame)={'d^c': 30, 'dbar': 30}
+      f= -2 a2^2=0 a3^2=4/9 a51^2=2*sqrt(5)/25 + 6/25 a52^2=6/25 - 2*sqrt(5)/25  x15
+      f= -2 a2^2=0 a3^2=4/9 a51^2=6/25 - 2*sqrt(5)/25 a52^2=2*sqrt(5)/25 + 6/25  x15
+      f=  2 a2^2=0 a3^2=4/9 a51^2=2*sqrt(5)/25 + 6/25 a52^2=6/25 - 2*sqrt(5)/25  x15
+      f=  2 a2^2=0 a3^2=4/9 a51^2=6/25 - 2*sqrt(5)/25 a52^2=2*sqrt(5)/25 + 6/25  x15
+  class (E,Q)=(18,12), 50 roots, kinds(tick frame)={'ubar(u)': 15, 'nu^c/singlet': 20, 'u^c': 15}
+      f= -4 a2^2=0 a3^2=4/9 a51^2=4/25 a52^2=4/25  x15
+      f=  0 a2^2=0 a3^2=0 a51^2=2*sqrt(5)/25 + 2/5 a52^2=2/5 - 2*sqrt(5)/25  x10
+      f=  0 a2^2=0 a3^2=0 a51^2=2/5 - 2*sqrt(5)/25 a52^2=2*sqrt(5)/25 + 2/5  x10
+      f=  4 a2^2=0 a3^2=4/9 a51^2=4/25 a52^2=4/25  x15
+  class (E,Q)=(24,6), 10 roots, kinds(tick frame)={'e^c': 5, 'ebar': 5}
+      f= -6 a2^2=0 a3^2=0 a51^2=4/25 a52^2=4/25  x5
+      f=  6 a2^2=0 a3^2=0 a51^2=4/25 a52^2=4/25  x5
+A1d. by kind (tick's frame): (f, ring support) summary
+   L 20 f in [3] supports {(True, True, False, True): 20}
+   Lbar 20 f in [-3] supports {(True, True, False, True): 20}
+   Q 30 f in [-1] supports {(True, True, True, True): 30}
+   Qbar 30 f in [1] supports {(True, True, True, True): 30}
+   W 2 f in [0] supports {(False, True, False, False): 2}
+   X 12 f in [-5, 5] supports {(True, True, True, False): 12}
+   d^c 30 f in [-2] supports {(True, False, True, True): 30}
+   dbar 30 f in [2] supports {(True, False, True, True): 30}
+   e^c 5 f in [-6] supports {(True, False, False, True): 5}
+   ebar 5 f in [6] supports {(True, False, False, True): 5}
+   gluon 6 f in [0] supports {(False, False, True, False): 6}
+   nu^c/singlet 20 f in [0] supports {(False, False, False, True): 20}
+   u^c 15 f in [4] supports {(True, False, True, True): 15}
+   ubar(u) 15 f in [-4] supports {(True, False, True, True): 15}
+A1e. examples with phases (radians): root class, f, a2, a3, c3, a51, c51, a52, c52
+   class (14, 16) |f|=1 root (-2, -3, -4, -6, -5, -4, -3, -2) f=-1 a2=-1/2 a3=0.666667 c3=-3.141593 a51=0.400000 c51=3.141593 a52=0.400000 c52=-3.141593
+   class (16, 14) |f|=2 root (-2, -3, -4, -6, -5, -4, -3, -1) f=-2 a2=0 a3=0.666667 c3=-2.094395 a51=0.647214 c51=-2.513274 a52=0.247214 c52=-1.884956
+   class (15, 15) |f|=3 root (-2, -3, -4, -6, -5, -4, -2, -1) f=-3 a2=-1/2 a3=0.000000 c3=-0.000000 a51=0.647214 c51=-1.884956 a52=0.247214 c52=2.513274
+   class (18, 12) |f|=4 root (-2, -3, -4, -6, -5, -3, -2, -1) f=-4 a2=0 a3=0.666667 c3=-3.141593 a51=0.400000 c51=-1.256637 a52=0.400000 c52=-2.513274
+   class (15, 15) |f|=5 root (-2, -3, -4, -6, -4, -3, -2, -1) f=-5 a2=-1/2 a3=0.666667 c3=-2.094395 a51=0.000000 c51=0.000000 a52=0.000000 c52=0.000000
+   class (10, 20) |f|=0 root (-2, -2, -3, -4, -3, -2, -2, -1) f=0 a2=0 a3=1.154701 c3=-2.617994 a51=0.000000 c51=0.000000 a52=0.000000 c52=0.000000
+   class (24, 6) |f|=6 root (-1, -2, -3, -5, -4, -3, -2, -1) f=-6 a2=0 a3=0.000000 c3=-0.000000 a51=0.400000 c51=3.141593 a52=0.400000 c52=-3.141593
+   class (18, 12) |f|=0 root (-1, -2, -3, -4, -4, -3, -2, -1) f=0 a2=0 a3=0.000000 c3=-0.000000 a51=0.470228 c51=-2.199115 a52=0.760845 c52=-2.827433
+   class (0, 30) |f|=0 root (-1, -2, -2, -3, -2, -2, -1, -1) f=0 a2=-1 a3=0.000000 c3=-0.000000 a51=0.000000 c51=0.000000 a52=0.000000 c52=0.000000
+   exact: a3^2, a51^2 for those:
+      (14, 16, 1) a2^2= 1/4 a3^2= 4/9 a51^2= 4/25 a52^2= 4/25 Re z51= -2/5 ms= 19/30
+      (16, 14, 2) a2^2= 0 a3^2= 4/9 a51^2= 2*sqrt(5)/25 + 6/25 a52^2= 6/25 - 2*sqrt(5)/25 Re z51= -3/10 - sqrt(5)/10 ms= 7/15
+      (15, 15, 3) a2^2= 1/4 a3^2= 0 a51^2= 2*sqrt(5)/25 + 6/25 a52^2= 6/25 - 2*sqrt(5)/25 Re z51= -1/5 ms= 1/2
+      (18, 12, 4) a2^2= 0 a3^2= 4/9 a51^2= 4/25 a52^2= 4/25 Re z51= -1/10 + sqrt(5)/10 ms= 2/5
+      (15, 15, 5) a2^2= 1/4 a3^2= 4/9 a51^2= 0 a52^2= 0 Re z51= 0 ms= 1/2
+      (10, 20, 0) a2^2= 0 a3^2= 4/3 a51^2= 0 a52^2= 0 Re z51= 0 ms= 2/3
+      (24, 6, 6) a2^2= 0 a3^2= 0 a51^2= 4/25 a52^2= 4/25 Re z51= -2/5 ms= 1/5
+      (18, 12, 0) a2^2= 0 a3^2= 0 a51^2= 2/5 - 2*sqrt(5)/25 a52^2= 2*sqrt(5)/25 + 2/5 Re z51= -1/2 + sqrt(5)/10 ms= 2/5
+      (0, 30, 0) a2^2= 1 a3^2= 0 a51^2= 0 a52^2= 0 Re z51= 0 ms= 1
+   mean over 240 roots of ms = 1/2
+   per-root-weighted energies: steady, 2, 3, 5 (sum over 240 roots of mean-square parts): 2 30 40 48  sum/240 = 1/2
+   shares of the energy: 0.0167 0.2500 0.3333 0.4000
+
+######## runb1.py
+A2. analytic level -(f/30)t + nbar + sum B_j cos(w_j t + psi_j) vs level_after, all 240 roots, 91 ticks: max error 2.61e-14
+   B_2 = a_2/2, B_3 = a_3/sqrt3, B_5k = a_5k/(2 sin(pi k/5)): B_51^2 = a_51^2 (5+sqrt5)/10, B_52^2 = a_52^2 (5-sqrt5)/10
+   exact squared ripple amplitudes of the level, per type (steady slope -f/30):
+     type (E,Q,|f|)=(14, 16, 1)  slope=-1/30  B2^2=1/16 B3^2=4/27 B51^2=2*sqrt(5)/125 + 2/25 B52^2=2/25 - 2*sqrt(5)/125   mean sq of ripple=4003/21600
+     type (E,Q,|f|)=(16, 14, 2)  slope=-1/15  B2^2=0 B3^2=4/27 B51^2=8*sqrt(5)/125 + 4/25 B52^2=4/25 - 8*sqrt(5)/125   mean sq of ripple=158/675
+     type (E,Q,|f|)=(15, 15, 3)  slope=-1/10  B2^2=1/16 B3^2=0 B51^2=8*sqrt(5)/125 + 4/25 B52^2=4/25 - 8*sqrt(5)/125   mean sq of ripple=153/800
+     type (E,Q,|f|)=(18, 12, 4)  slope=-2/15  B2^2=0 B3^2=4/27 B51^2=2*sqrt(5)/125 + 2/25 B52^2=2/25 - 2*sqrt(5)/125   mean sq of ripple=104/675
+     type (E,Q,|f|)=(15, 15, 5)  slope=-1/6  B2^2=1/16 B3^2=4/27 B51^2=0 B52^2=0   mean sq of ripple=91/864
+     type (E,Q,|f|)=(10, 20, 0)  slope=0  B2^2=0 B3^2=4/9 B51^2=0 B52^2=0   mean sq of ripple=2/9
+     type (E,Q,|f|)=(24, 6, 6)  slope=-1/5  B2^2=0 B3^2=0 B51^2=2*sqrt(5)/125 + 2/25 B52^2=2/25 - 2*sqrt(5)/125   mean sq of ripple=2/25
+     type (E,Q,|f|)=(18, 12, 0)  slope=0  B2^2=0 B3^2=0 B51^2=4/25 B52^2=4/25   mean sq of ripple=4/25
+     type (E,Q,|f|)=(0, 30, 0)  slope=0  B2^2=1/4 B3^2=0 B51^2=0 B52^2=0   mean sq of ripple=1/8
+   level n(t) over t=0..29, f = 0 roots: the set of values by class
+     class (10, 20) levels [-1, 0, 1]
+     class (18, 12) levels [-1, 0, 1]
+     class (0, 30) levels [-1, 0, 1]
+
+######## runb2.py
+Lehmer's number 1.17628081826  ln = 0.162357612
+
+B3. Height reading phi(t) = kappa n(t).
+   symbolic: Einstein sum of four velocities u_i=(1-N_i)/(1+N_i) minus (1-N1N2N3N4)/(1+N1N2N3N4) simplifies to 0
+   exact Fractions, 2000 random rational four-velocity sets: composition == (1-prod N)/(1+prod N): True
+   on the 9 representative roots, 30 ticks: |Einstein sum of (steady, ring2, ring3, ring5) - tanh(kappa n(t))| max = 6.34e-16
+   steady part alone: omega_s(t) = 1/(1+exp(-c t - 2 kappa nbar)), c = -2 kappa f/30; d omega/dt = c alpha omega (checked numerically):
+     type (14, 16, 1) f=1 c=-0.010824  d omega/dt=-0.0027021201  c alpha omega=-0.0027021201
+     type (16, 14, 2) f=2 c=-0.021648  d omega/dt=-0.0053810494  c alpha omega=-0.0053810494
+     type (10, 20, 0) f=0 c=-0.000000  d omega/dt=0.0000000000  c alpha omega=-0.0000000000
+
+   Jacobi-Anger comb of N(t) (steady factor removed): sum over (n2,n3,n51,n52) of prod I_n(-2 kappa B_j) e^{i n psi_j}, line m = 15 n2 + 10 n3 + 6 n51 + 12 n52 (units of 1/30 per tick)
+   kappa=0.08120: max |folded Bessel comb - direct DFT| over 9 types and 30 lines = 2.49e-15
+   kappa=0.16236: max |folded Bessel comb - direct DFT| over 9 types and 30 lines = 2.64e-15
+   kappa=0.50000: max |folded Bessel comb - direct DFT| over 9 types and 30 lines = 3.41e-15
+   first twenty unfolded lines |C(m)|, m=0..19 (weights; m>=30 alias onto m-30):
+   kappa = 0.16236
+     type (14, 16, 1)  0.994 0.000139 0.00212 0.00138 0.00342 0.00251 0.0548 8.6e-05 0.000183 0.00222 0.062 0.000139 0.0339 8.59e-05 0.000143 0.0403 0.00342 8.6e-05 0.00187 0.000139
+     type (16, 14, 2)  0.969 0 0.0013 0 0.00539 0 0.0863 0 0.000153 0 0.0605 0 0.0208 0 0.000182 0 0.00538 0 0.00182 0
+     type (10, 20, 0)  0.908 0 0 0 0 0 0 0 0 0 0.0977 0 0 0 0 0 0 0 0 0
+     type (18, 12, 0)  0.945 0 0 0 0 0 0.0573 0 0 0 0 0 0.0593 0 0 0 0 0 0.0038 0
+     type (15, 15, 3)  0.931 0 0 0.000831 0 0 0.0829 0 0 0.00337 0 0 0.02 0 0 0.0378 0 0 0.00176 0
+     type (0, 30, 0)   0.856 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.0692 0 0 0 0
+     type (18, 12, 4)  0.885 0 0.00188 0 0.00305 0 0.0489 0 4.52e-05 0 0.0552 0 0.0302 0 6.3e-05 0 0.00305 0 0.00167 0
+     type (15, 15, 5)  0.832 0 0 0 0 0.00211 0 0 0 0 0.0519 0 0 0 0 0.0337 0 0 0 0
+     type (24, 6, 6)   1.07 0 0 0 0 0 0.0591 0 0 0 0 0 0.0366 0 0 0 0 0 0.00202 0
+   kappa = 0.5
+     type (14, 16, 1)  1.04 0.00413 0.0211 0.0136 0.0333 0.0246 0.176 0.00261 0.00542 0.0217 0.197 0.00416 0.11 0.0026 0.00428 0.129 0.0332 0.00263 0.0183 0.00411
+     type (16, 14, 2)  0.982 0 0.014 0 0.0494 0 0.261 0 0.00435 0 0.186 0 0.0728 0 0.00511 0 0.0493 0 0.0172 0
+     type (10, 20, 0)  0.798 0 0 0 0 0 0 0 0 0 0.252 0 0 0 0 0 0 0 0 0
+     type (18, 12, 0)  0.879 0 0 0 0 0 0.14 0 0 0 0 0 0.156 0 0 0 0 0 0.0296 0
+     type (15, 15, 3)  0.856 0 0 0.00913 0 0 0.228 0 0 0.0285 0 0 0.0635 0 0 0.106 0 0 0.0152 0
+     type (0, 30, 0)   0.645 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.156 0 0 0 0
+     type (18, 12, 4)  0.724 0 0.0142 0 0.023 0 0.122 0 0.00104 0 0.137 0 0.0763 0 0.00145 0 0.0231 0 0.0126 0
+     type (15, 15, 5)  0.588 0 0 0 0 0.0138 0 0 0 0 0.111 0 0 0 0 0.0729 0 0 0 0
+     type (24, 6, 6)   1.27 0 0 0 0 0 0.214 0 0 0 0 0 0.134 0 0 0 0 0 0.0223 0
+   CRT factorisation: sampled line D(m) = F2(m mod 2) F3(m mod 3) F5(m mod 5) (t = 15a+10b+6c mod 30):
+   max error of the CRT product against the DFT (kappa=0.16236, 9 types):  2.92e-15
+
+######## runb3.py
+B4. Angle reading psi(t) = exp(i kappa' n(t)) = carrier exp(-i kappa' f t/30) x exp(i kappa' nbar) x prod_j exp(i kappa' B_j cos(w_j t + psi_j)).
+   Jacobi-Anger: exp(i z cos x) = sum_n i^n J_n(z) e^{i n x}; lines m = 15 n2 + 10 n3 + 6 n51 + 12 n52 about the carrier.
+   kappa'=0.20944: max |folded J-comb - direct DFT| (9 types, 30 lines) = 2.45e-15
+   kappa'=0.69813: max |folded J-comb - direct DFT| (9 types, 30 lines) = 2.56e-15
+   kappa'=0.50000: max |folded J-comb - direct DFT| (9 types, 30 lines) = 2.54e-15
+   kappa'=1.00000: max |folded J-comb - direct DFT| (9 types, 30 lines) = 3.18e-15
+   sideband strengths |S(m)|, m=-8..8 about the carrier (folded, aliasing of m and m+-30 not separated), kappa' = 2 pi/30 and 1.0
+   kappa' = 0.20944
+     type (14, 16, 1)  4.85e-05 2.25e-05 0.0347 0.00107 0.00146 0.000578 0.00091 3.57e-05 0.996 3.94e-05 0.000859 0.000571 0.0014 0.00103 0.0363 2.38e-05 5.03e-05
+     type (16, 14, 2)  4.23e-05 0 0.0567 0 0.00235 0 0.000613 0 0.995 0 0.000479 0 0.00229 0 0.0582 0 4.28e-05
+     type (10, 20, 0)  0 0 0 0 0 0 0 0 0.995 0 0 0 0 0 0 0 0
+     type (18, 12, 0)  0 0 0.0418 0 0 0 0 0 0.996 0 0 0 0 0 0.0418 0 0
+     type (15, 15, 3)  0 0 0.0583 0 0 0.000418 0 0 0.996 0 0 0.00029 0 0 0.0567 0 0
+     type (0, 30, 0)   0 0 0 0 0 0 0 0 0.997 0 0 0 0 0 0 0 0
+     type (18, 12, 4)  1.33e-05 0 0.0363 0 0.0014 0 0.000861 0 0.997 0 0.000912 0 0.00147 0 0.0348 0 1.42e-05
+     type (15, 15, 5)  0 0 0 0.00103 0 0 0 0 0.998 0 0 0 0 0.00108 0 0 0
+     type (24, 6, 6)   0 0 0.0348 0 0 0 0 0 0.998 0 0 0 0 0 0.0364 0 0
+   kappa' = 1.0
+     type (14, 16, 1)  0.00468 0.00204 0.141 0.0247 0.034 0.0125 0.0212 0.00305 0.911 0.00488 0.0159 0.0117 0.0275 0.0203 0.174 0.00265 0.00554
+     type (16, 14, 2)  0.00421 0 0.237 0 0.053 0 0.018 0 0.888 0 0.00401 0 0.0466 0 0.271 0 0.00448
+     type (10, 20, 0)  0 0 0 0 0 0 0 0 0.892 0 0 0 0 0 0 0 0
+     type (18, 12, 0)  0 0 0.192 0 0 0 0 0 0.922 0 0 0 0 0 0.192 0 0
+     type (15, 15, 3)  0 0 0.277 0 0 0.0138 0 0 0.907 0 0 0.000388 0 0 0.243 0 0
+     type (0, 30, 0)   0 0 0 0 0 0 0 0 0.938 0 0 0 0 0 0 0 0
+     type (18, 12, 4)  0.00122 0 0.177 0 0.0281 0 0.0168 0 0.925 0 0.0222 0 0.0348 0 0.143 0 0.00169
+     type (15, 15, 5)  0 0 0 0.0212 0 0 0 0 0.948 0 0 0 0 0.0257 0 0 0
+     type (24, 6, 6)   0 0 0.148 0 0 0 0 0 0.961 0 0 0 0 0 0.183 0 0
+
+   Exactly periodic cases: psi(t) = exp(2 pi i n(t)/M0) with n(t) an integer: a root of unity of order M0 each tick.
+   The day multiplies psi by exp(-2 pi i f/M0): psi is periodic after D = M0/gcd(f,M0) days (T = 30 D ticks); spectrum = DFT over Z_T, each line a sum of roots of unity of order L = lcm(M0, T): EXACT.
+   kappa' = 2 pi/30:
+     type (14, 16, 1)  f=1  period D=30 days, T=900 ticks, L=900: nonzero lines 30 of 900 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9953
+     type (16, 14, 2)  f=2  period D=15 days, T=450 ticks, L=450: nonzero lines 15 of 450 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9949
+     type (10, 20, 0)  f=0  period D=1 days, T=30 ticks, L=30: nonzero lines 3 of 30 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9951
+     type (18, 12, 0)  f=0  period D=1 days, T=30 ticks, L=30: nonzero lines 5 of 30 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9965
+     type (15, 15, 3)  f=3  period D=10 days, T=300 ticks, L=300: nonzero lines 10 of 300 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9951
+     type (0, 30, 0)   f=0  period D=1 days, T=30 ticks, L=30: nonzero lines 2 of 30 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9945
+     type (18, 12, 4)  f=4  period D=15 days, T=450 ticks, L=450: nonzero lines 15 of 450 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9966
+     type (15, 15, 5)  f=5  period D=6 days, T=180 ticks, L=180: nonzero lines 6 of 180 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9970
+     type (24, 6, 6)   f=6  period D=5 days, T=150 ticks, L=150: nonzero lines 5 of 150 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9982
+   kappa' = 2 pi/60:
+     type (14, 16, 1)  f=1  period D=60 days, T=1800 ticks, L=1800: nonzero lines 30 of 1800 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9988
+     type (16, 14, 2)  f=2  period D=30 days, T=900 ticks, L=900: nonzero lines 15 of 900 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9987
+     type (10, 20, 0)  f=0  period D=1 days, T=30 ticks, L=60: nonzero lines 3 of 30 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9988
+     type (18, 12, 0)  f=0  period D=1 days, T=30 ticks, L=60: nonzero lines 5 of 30 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9991
+     type (15, 15, 3)  f=3  period D=20 days, T=600 ticks, L=600: nonzero lines 10 of 600 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9988
+     type (0, 30, 0)   f=0  period D=1 days, T=30 ticks, L=60: nonzero lines 2 of 30 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9986
+     type (18, 12, 4)  f=4  period D=15 days, T=450 ticks, L=900: nonzero lines 15 of 450 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9992
+     type (15, 15, 5)  f=5  period D=12 days, T=360 ticks, L=360: nonzero lines 6 of 360 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9993
+     type (24, 6, 6)   f=6  period D=10 days, T=300 ticks, L=300: nonzero lines 5 of 300 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9996
+   kappa' = 2 pi/9:
+     type (14, 16, 1)  f=1  period D=9 days, T=270 ticks, L=270: nonzero lines 30 of 270 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9484
+     type (16, 14, 2)  f=2  period D=9 days, T=270 ticks, L=270: nonzero lines 15 of 270 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9442
+     type (10, 20, 0)  f=0  period D=1 days, T=30 ticks, L=90: nonzero lines 3 of 30 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9466
+     type (18, 12, 0)  f=0  period D=1 days, T=30 ticks, L=90: nonzero lines 5 of 30 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9618
+     type (15, 15, 3)  f=3  period D=3 days, T=90 ticks, L=90: nonzero lines 10 of 90 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9469
+     type (0, 30, 0)   f=0  period D=1 days, T=30 ticks, L=90: nonzero lines 2 of 30 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9397
+     type (18, 12, 4)  f=4  period D=9 days, T=270 ticks, L=270: nonzero lines 15 of 270 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9630
+     type (15, 15, 5)  f=5  period D=9 days, T=270 ticks, L=270: nonzero lines 6 of 270 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9671
+     type (24, 6, 6)   f=6  period D=3 days, T=90 ticks, L=90: nonzero lines 5 of 90 (numerically-zero lines checked exactly zero mod Phi_L: True); sum|c|^2=1.000000000000, max|c|=0.9806
+
+######## runb4.py
+B5. Is any constant singled out?
+(a) day average of the running share omega(t) = (1+tanh(kappa n(t)))/2, t=0..29, against Q/30.
+   a root and its opposite: n -> -n exactly: True ; same counts (E,Q): True ; so mean omega(r) + mean omega(-r) = 1 for every kappa, while Q/30 is the same for both: only classes with Q/30 = 1/2 can match, for every kappa and every origin n(0)=0.
+   best single kappa over all 240 roots: kappa=0.000, rms misfit 0.0957 (kappa=0 gives 0.0957: omega = 1/2 for all; rms of Q/30 - 1/2 is 0.0957)
+   per type: best kappa, misfit there (|omega_bar - Q/30|); misfit at kappa = ln Lehmer:
+     type (E,Q,|f|)=(0, 30, 0)  Q/30=1.0000  [f>0 half: 2 roots; whole type (both signs) gives exactly 0.5000 at every kappa]  best kappa=-0.88 misfit 0.5000 ; at +ln L: omega_bar=0.5000 ; at -ln L: 0.5000
+     type (E,Q,|f|)=(10, 20, 0)  Q/30=0.6667  [f>0 half: 6 roots; whole type (both signs) gives exactly 0.5000 at every kappa]  best kappa=-3.82 misfit 0.1667 ; at +ln L: omega_bar=0.5000 ; at -ln L: 0.5000
+     type (E,Q,|f|)=(14, 16, 1)  Q/30=0.5333  [f>0 half: 30 roots; whole type (both signs) gives exactly 0.5000 at every kappa]  best kappa=-0.14 misfit 0.0001 ; at +ln L: omega_bar=0.4614 ; at -ln L: 0.5386
+     type (E,Q,|f|)=(15, 15, 3)  Q/30=0.5000  [f>0 half: 20 roots; whole type (both signs) gives exactly 0.5000 at every kappa]  best kappa=+0.00 misfit 0.0000 ; at +ln L: omega_bar=0.3875 ; at -ln L: 0.6125
+     type (E,Q,|f|)=(15, 15, 5)  Q/30=0.5000  [f>0 half: 6 roots; whole type (both signs) gives exactly 0.5000 at every kappa]  best kappa=+0.00 misfit 0.0000 ; at +ln L: omega_bar=0.3227 ; at -ln L: 0.6773
+     type (E,Q,|f|)=(16, 14, 2)  Q/30=0.4667  [f>0 half: 30 roots; whole type (both signs) gives exactly 0.5000 at every kappa]  best kappa=+0.06 misfit 0.0044 ; at +ln L: omega_bar=0.4236 ; at -ln L: 0.5764
+     type (E,Q,|f|)=(18, 12, 0)  Q/30=0.4000  [f>0 half: 20 roots; whole type (both signs) gives exactly 0.5000 at every kappa]  best kappa=-3.46 misfit 0.1000 ; at +ln L: omega_bar=0.5000 ; at -ln L: 0.5000
+     type (E,Q,|f|)=(18, 12, 4)  Q/30=0.4000  [f>0 half: 15 roots; whole type (both signs) gives exactly 0.5000 at every kappa]  best kappa=+0.10 misfit 0.0060 ; at +ln L: omega_bar=0.3537 ; at -ln L: 0.6463
+     type (E,Q,|f|)=(24, 6, 6)  Q/30=0.2000  [f>0 half: 5 roots; whole type (both signs) gives exactly 0.5000 at every kappa]  best kappa=+0.30 misfit 0.0052 ; at +ln L: omega_bar=0.2943 ; at -ln L: 0.7057
+(b) class u = (Q-E)/30 against tanh(kappa |f|) and tanh(kappa |f|/30) (u is even in f, tanh odd: |f| is used):
+   |f| :  u_class    1:+0.0667  2:-0.0667  3:+0.0000  4:-0.2000  5:+0.0000  6:-0.6000
+   tanh(kappa|f|)     best kappa=0.000, root-weighted rms misfit 0.1586 (rms of u itself 0.1586)
+   tanh(kappa|f|/30)  best kappa=0.000, root-weighted rms misfit 0.1586 (rms of u itself 0.1586)
+   u over the three f=0 classes: {(10, 20, 0): 0.3333333333333333, (18, 12, 0): -0.2, (0, 30, 0): 1.0}  vs tanh(0) = 0
+(c) kappa = ln(Lehmer) = 0.162358 and half:
+   kappa=0.162358: |f|=1: tanh(k f)=0.1609 vs +0.0667  |f|=2: tanh(k f)=0.3138 vs -0.0667  |f|=3: tanh(k f)=0.4519 vs +0.0000  |f|=4: tanh(k f)=0.5713 vs -0.2000  |f|=5: tanh(k f)=0.6706 vs +0.0000  |f|=6: tanh(k f)=0.7505 vs -0.6000
+      tanh(kappa f/30): 1: 0.00541  2: 0.01082  3: 0.01623  4: 0.02164  5: 0.02705  6: 0.03246
+      N over one day = exp(2 kappa f): 1: 1.384  2: 1.914  3: 2.649  4: 3.665  5: 5.071  6: 7.017  class N=alpha/omega: 1: 0.875  2: 1.143  3: 1.000  4: 1.500  5: 1.000  6: 4.000
+   kappa=0.081179: |f|=1: tanh(k f)=0.0810 vs +0.0667  |f|=2: tanh(k f)=0.1609 vs -0.0667  |f|=3: tanh(k f)=0.2388 vs +0.0000  |f|=4: tanh(k f)=0.3138 vs -0.2000  |f|=5: tanh(k f)=0.3850 vs +0.0000  |f|=6: tanh(k f)=0.4519 vs -0.6000
+      tanh(kappa f/30): 1: 0.00271  2: 0.00541  3: 0.00812  4: 0.01082  5: 0.01353  6: 0.01623
+      N over one day = exp(2 kappa f): 1: 1.176  2: 1.384  3: 1.628  4: 1.914  5: 2.252  6: 2.649  class N=alpha/omega: 1: 0.875  2: 1.143  3: 1.000  4: 1.500  5: 1.000  6: 4.000
+(d) kappa' = 2 pi/30: the day advances the phase by 2 pi f/30 (= f/30 of a turn); full turns after D = 30/gcd(f,30) days:
+     |f|=1: advance 1/30 turn per day -> returns after D=30 days
+     |f|=2: advance 2/30 turn per day -> returns after D=15 days
+     |f|=3: advance 3/30 turn per day -> returns after D=10 days
+     |f|=4: advance 4/30 turn per day -> returns after D=15 days
+     |f|=5: advance 5/30 turn per day -> returns after D=6 days
+     |f|=6: advance 6/30 turn per day -> returns after D=5 days
+   kappa' = 2 pi (one full turn per unit of day sum): psi = exp(2 pi i n) = 1 exactly, because n is an integer: no content. (a slip in the brief's wording; kept as a remark)
+   the class numbers e.g. alpha*omega = E Q/900 and 30 alpha omega (CRY-1301) are not whole turns; the phase 2 pi f/30 is a 30th root of unity, a different quantity.
+
+B6. Mercator between the readings: sin(theta) = tanh(phi) with theta = kappa' n, phi = kappa n.
+   n=1 and n=2 together: sin k' = tanh k and sin 2k' = tanh 2k  =>  tanh^2 k = (sqrt5-1)/2 = 0.618034; then k=1.06128, k'=0.90456
+   at that point n=3: sin(3k')=0.4150 vs tanh(3k)=0.9966: fails. So for any level path reaching |n| = 3, no (kappa, kappa') holds for all t.
+   min over kappa' of max_{n<=N} |sin(kappa' n) - tanh(kappa n)|, for N levels reached (N=1: always 0; N=2: 0 only at the golden kappa; N=3 never):
+      kappa=0.08120  N=1: 2.42e-06  N=2: 1.80e-04  N=3: 5.24e-04  N=5: 2.48e-03
+      kappa=0.16236  N=1: 8.20e-08  N=2: 1.35e-03  N=3: 3.86e-03  N=5: 1.58e-02
+      kappa=0.50000  N=1: 2.39e-07  N=2: 2.49e-02  N=3: 5.06e-02  N=5: 7.41e-02
+      kappa=1.06128  N=1: 8.95e-07  N=2: 5.26e-06  N=3: 1.39e-01  N=5: 3.24e-01
+      kappa=2.00000  N=1: 3.82e-07  N=2: 1.10e-01  N=3: 2.66e-01  N=5: 4.70e-01
+   f = 0 roots visit only n in {-1,0,1} (see A2): there sin(theta)=tanh(phi) holds at every tick exactly with k' = arcsin tanh k = gd(k), a one-parameter family; for f != 0 the level drifts out of {-1,0,1} within a few days:
+      type (14, 16, 1) f=1: levels in day 0: [-1, 0, 1]; first tick with |n|>=2: 32
+      type (16, 14, 2) f=2: levels in day 0: [-2, -1, 0, 1]; first tick with |n|>=2: 18
+      type (10, 20, 0) f=0: levels in day 0: [0, 1]; first tick with |n|>=2: None
+      type (18, 12, 0) f=0: levels in day 0: [0, 1]; first tick with |n|>=2: None
+      type (15, 15, 3) f=3: levels in day 0: [-3, -2, -1, 0, 1]; first tick with |n|>=2: 14
+      type (0, 30, 0) f=0: levels in day 0: [0, 1]; first tick with |n|>=2: None
+      type (18, 12, 4) f=4: levels in day 0: [-4, -3, -2, -1, 0, 1]; first tick with |n|>=2: 14
+      type (15, 15, 5) f=5: levels in day 0: [-5, -4, -3, -2, -1, 0, 1]; first tick with |n|>=2: 12
+      type (24, 6, 6) f=6: levels in day 0: [-6, -5, -4, -3, -2, -1, 0]; first tick with |n|>=2: 7
+   first order: small levels theta ~ phi, k' = k. max |sin(k n) - tanh(k n)| over t=0..29 at k=k'=ln L =0.1624:  {(14, 16, 1): 0.0007, (16, 14, 2): 0.0053, (10, 20, 0): 0.0007, (18, 12, 0): 0.0007, (15, 15, 3): 0.0162, (0, 30, 0): 0.0007, (18, 12, 4): 0.0334, (15, 15, 5): 0.0334, (24, 6, 6): 0.0767}

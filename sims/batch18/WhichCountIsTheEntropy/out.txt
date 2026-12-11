@@ -1,0 +1,41 @@
+Exact Pk(M, a, B, k) = 4*pi*B*M**3*(-B**2*(B - 2*k)**3 - B**2*(-B + 2*k + 2)**3 + 3*B*(B - 2*k)**3*(-B + 2*k + 2) - 3*B*(B - 2*k)*(-B + 2*k + 2)**3 - 3*(B - 2*k)**3*(-B + 2*k + 2)**2 - 3*(B - 2*k)**2*(-B + 2*k + 2)**3)/(3*a**3*(B - 2*k)**3*(-B + 2*k + 2)**3)
+Asymptotic Pk(B = beta*M/a) = 32*pi*M**2/(a**2*beta) -> for beta=8/sqrt(3): 4*sqrt(3)*pi*M**2/a**2
+
+=== Shell k=0 (B = (8/sqrt(3)) M/a, a=1) ===
+  places        : M=100 ->   2.1908e+05 | M=1e4 ->   2.1767e+09 | exp=1.9986 (high=1.9997)
+  bits          : M=100 ->   1.0119e+08 | M=1e4 ->   1.0054e+14 | exp=2.9986 (high=2.9997)
+  empties       : 0 identically
+  arrangements  : 0 identically
+  marks_fed     : M=100 ->   1.0000e+02 | M=1e4 ->   1.0000e+04 | exp=1.0000 (high=1.0000)
+
+=== Shell k=1 (B = (8/sqrt(3)) M/a, a=1) ===
+  places        : M=100 ->   2.2196e+05 | M=1e4 ->   2.1770e+09 | exp=1.9958 (high=1.9992)
+  bits          : M=100 ->   1.0230e+08 | M=1e4 ->   1.0055e+14 | exp=2.9963 (high=2.9993)
+  empties       : M=100 ->   2.2196e+05 | M=1e4 ->   2.1770e+09 | exp=1.9958 (high=1.9992)
+  arrangements  : M=100 ->   1.3618e+06 | M=1e4 ->   2.3382e+10 | exp=2.1174 (high=2.1040)
+  marks_fed     : M=100 ->   1.0000e+02 | M=1e4 ->   1.0000e+04 | exp=1.0000 (high=1.0000)
+
+=== Shell k=2 (B = (8/sqrt(3)) M/a, a=1) ===
+  places        : M=100 ->   2.2489e+05 | M=1e4 ->   2.1773e+09 | exp=1.9930 (high=1.9987)
+  bits          : M=100 ->   1.0342e+08 | M=1e4 ->   1.0056e+14 | exp=2.9939 (high=2.9989)
+  empties       : M=100 ->   4.4978e+05 | M=1e4 ->   4.3545e+09 | exp=1.9930 (high=1.9987)
+  arrangements  : M=100 ->   2.6032e+06 | M=1e4 ->   4.5261e+10 | exp=2.1201 (high=2.1075)
+  marks_fed     : M=100 ->   1.0000e+02 | M=1e4 ->   1.0000e+04 | exp=1.0000 (high=1.0000)
+
+=== Mass bookkeeping sum E_inf = N * E_loc on shell k=1 (a=1) ===
+  M=  100.0 | sum_places(N*1)/M = 4.815944 (exact 3pi/2=4.712389) | sum_bits(N*1) = 2.2196e+05 (~M^2) | sum_bits(N*(1/B))/M = 4.805517
+  M= 1000.0 | sum_places(N*1)/M = 4.722607 (exact 3pi/2=4.712389) | sum_bits(N*1) = 2.1808e+07 (~M^2) | sum_bits(N*(1/B))/M = 4.721584
+  M=10000.0 | sum_places(N*1)/M = 4.713409 (exact 3pi/2=4.712389) | sum_bits(N*1) = 2.1770e+09 (~M^2) | sum_bits(N*(1/B))/M = 4.713307
+
+=== Legendre pair on shells k=1, 2, 3 (M=1000, B=4618.802) ===
+  k=1 | N=2.166e-04 | B*H=9.437782 | QlnN - Blna=9.437782 (err=4.48e-12) | ln C(B,k)=8.437891
+  k=2 | N=4.332e-04 | B*H=17.489054 | QlnN - Blna=17.489054 (err=3.81e-12) | ln C(B,k)=16.182418
+  k=3 | N=6.499e-04 | B*H=25.016861 | QlnN - Blna=25.016861 (err=6.54e-13) | ln C(B,k)=23.521263
+
+=== Two Boltzmann weights & Tolman vs dM/dS (W(1) = 0.567143) ===
+  M=    10.0 | T_crowd/T_places=2.5279 (~1/lnM) | T_crowd/T_arr=10.9526 (const -> 9.4248) | T_crowd/T_H=1.4595
+  M=   100.0 | T_crowd/T_places=1.5400 (~1/lnM) | T_crowd/T_arr=10.2186 (const -> 9.4248) | T_crowd/T_H=0.8891
+  M=  1000.0 | T_crowd/T_places=1.1172 (~1/lnM) | T_crowd/T_arr=9.9857 (const -> 9.4248) | T_crowd/T_H=0.6450
+  M= 10000.0 | T_crowd/T_places=0.8775 (~1/lnM) | T_crowd/T_arr=9.8638 (const -> 9.4248) | T_crowd/T_H=0.5066
+  M=1000000.0 | T_crowd/T_places=0.6142 (~1/lnM) | T_crowd/T_arr=9.7319 (const -> 9.4248) | T_crowd/T_H=0.3546
+Saved results.json successfully.

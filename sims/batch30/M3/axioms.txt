@@ -1,0 +1,100 @@
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:144:32: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.det_fin_three]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:147:32: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.det_fin_three]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:133:67: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:141:67: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:133:6: warning: Unused tactic linter: `norm_num` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:133:63: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:133:67: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:141:6: warning: Unused tactic linter: `norm_num` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:141:63: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:141:67: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:145:4: warning: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:148:4: warning: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:151:4: warning: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:154:4: warning: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:190:32: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.det_fin_three]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:193:32: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.det_fin_three]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:187:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:179:6: warning: Unused tactic linter: `norm_num` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:187:6: warning: Unused tactic linter: `norm_num` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:187:73: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:191:4: warning: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:194:4: warning: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:197:4: warning: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Physics/Masses/TwoMirrorsAndAJoiningRoot.lean:200:4: warning: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Physics.Attach.Batch30.TwoMirrorsAndAJoiningRoot.classA_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TwoMirrorsAndAJoiningRoot.classB_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TwoMirrorsAndAJoiningRoot.classC_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TwoMirrorsAndAJoiningRoot.witness_classes_ABC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

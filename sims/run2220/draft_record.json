@@ -1,0 +1,78 @@
+[
+ {
+  "rope": "crystal",
+  "rung": "Quantum equations",
+  "kind": "result",
+  "status": "computed",
+  "weight": "major",
+  "date": "2026-12-10",
+  "runs": [
+   2220
+  ],
+  "origin": "ours",
+  "rests": [
+   "MATH"
+  ],
+  "title": "The Bell chain from P3 to E12: the difference channel's singlet, read through the modem's Hopf square along E12 directions, gives P(x,y|a,b) = (1 - xy a.b)/4 and E = -a.b; marginals 1/2 for every far turn; CHSH at most 2 sqrt2 by CRY-097's Lean lemma and reached; CRY-100's cos 2(a-b) is the same chain on the x-z great circle, the doubled angle being the Hopf square's",
+  "statement": "Computed exactly (run 2220, sympy polynomial identities; by hand where said). (A) P3's difference channel on chi1 (x) chi2 is det[chi1 chi2] S, S the singlet. (B) The modem's projection: |<chi_A, chi>|^2 = (|chi_A|^2|chi|^2 + h(chi_A).h(chi))/2 and chi chi^+ = (|chi|^2 + h.sigma)/2 (the Bloch table of CRY-1317), h the Hopf square, h_3 = omega - alpha = u = sin theta: the half angle cos^2(Theta/2) is the Hopf square. (C) h(U chi) = R(U) h(chi), R in SO(3), two to one; a sphere turn by g is a chronon turn by g/2. (D) |<chi_A (x) chi_B, S>|^2 = (|chi_A|^2|chi_B|^2 - h(chi_A).h(chi_B))/4 identically, so a reading along a (the chronon with Hopf image a, and its Wigner flip) gives P(x, y | a, b) = (1 - xy a.b)/4, E(a, b) = -a.b = -cos Theta_ab; identical to far turns U_a, U_b followed by the fixed z1|z2 reading (a = R(U_a)^T z). (E) Mercator: after A's mark the partner's shares along b are omega = (1 - a.b)/2, so E(a, b) = u = sin theta = tanh phi of the partner and cos^2 theta = 4 alpha omega = 1 - (a.b)^2; marginals sit on the modem's equator; at the CHSH point theta = pi/4 (an eighth turn), phi = ln(1 + sqrt2), N = 3 - 2 sqrt2, omega = cos^2(pi/8). (F) CRY-100's Rebit with n = 2, J = m (the half turn of CRY-2007), Z = sigma_z is this chain's x-z great circle: obs(a) reads along (sin 2a, 0, cos 2a), its psi = Phi+ = (m (x) 1) S, R(a) = exp(-i (2a) sigma_y/2); a is the chronon's angle, 2a the sphere's. For a turn of E12 by g about the beam, helicity h turns the sphere by 2hg: spin 1/2 gives -cos(g_a - g_b), light gives cos 2(g_a - g_b) (CRY-100's form): QUA-094's 'its angle or twice its angle' is chronon angle against sphere angle, spin against light. Phi+ is not rotation invariant; only S gives -a.b on all directions. (G) P3's own event at the meeting on the turned pair (QUA-094's one bit) has P(difference) = cos^2(g/2), g the relative turn; it equals the law of the parity of the two marks for turns about an axis perpendicular to the reading axis, not about it; the two marks are that parity plus one fair bit (QUA-092). (H) Without the one i (two quaternion chronons on R^4 (x) R^4, readings -L_i R_n, CRY-2029 B), P3's real difference 1 (x) j - j (x) 1 has E = -a1 b1 - a3 b3: the y direction is dead (CRY-854's missing Y); its half with (I (x) 1)D = (1 (x) I)D (the one i, CRY-857) gives E = -a.b exactly, the other half -a1b1 + a2b2 - a3b3. (I) |S| <= |b + b'| + |b - b'| <= 2 sqrt2 by hand; realification C^4 -> R^8 keeps symmetric involutions and expectations (exact), so Reached/CheapRebases.tsirelson_vec (CRY-097/CRY-740, no commutation) bounds every setting and every +-1 reading on this chain as it stands. (N) No signalling: with each chronon met by a detector chronon and the far detector unread, the near detector's reduced state is 1/2 for all 64 rational setting pairs and the joint law (1 - xy a.b)/4 (256 exact checks; by hand for all via CRY-2029 A). NEW relative to CRY-097/CRY-740 (the same Lean bound applies to a second object, the complex singlet over E12's sphere), CRY-100 (identified with the great circle; the doubled angle explained), CRY-170 (its items 1-2 now have a chain from P3 with put-ins listed), CRY-854/857 (the one i is what makes P3's difference rotation invariant), QUA-092/094 (angle and one-bit-two-marks answered as computations). Diamonds: H-010 and H-011 move within part (see the record beside); information causality not touched.",
+  "open": "Put in: (1) that an E12 direction is the Hopf image of the reading chronon, through an SO(3)-equivariant isometry Im H -> span(x, y, z), the same at both ends (a mirror at one end gives -a1b1 + a2b2 - a3b3); (2) the one i (CRY-857), for -a.b on all three directions; (3) the detector meeting as a controlled flip (section N only); (4) the Born chain's put-ins (CRY-2026..2035), the weights (2 +- sqrt2)/8 being irrational, so CRY-2030's continuum is used even at the machine's settings. Rests on QUA-089 (settings are far turns; with it the marks are made at the meeting and Bell's local bound, QUA-122, is not what is tested; with local detector meetings instead the numbers are the same) and QUA-096 (every reading is a meeting). Where QUA-089's meeting sits in E12, and how it fits spacelike-separated records (H-010), is a reading: the meeting below the modem, its two marks projected to two places. Pure states, one pair; no loopholes, superdeterminism or information causality. No new Lean: the bound is CRY-097's lemma; statements for the chain are drafted in sims/run2220/lab_notes.md.",
+  "open_class": "assumption",
+  "see": [
+   "CRY-097",
+   "CRY-100",
+   "CRY-740",
+   "CRY-098",
+   "CRY-170",
+   "CRY-854",
+   "CRY-857",
+   "CRY-2006",
+   "CRY-2007",
+   "CRY-2026",
+   "CRY-2028",
+   "CRY-2029",
+   "CRY-2030",
+   "CRY-2035",
+   "CRY-2036",
+   "CRY-1317",
+   "CRY-1312",
+   "CRY-1314",
+   "CRY-1990",
+   "QUA-089",
+   "QUA-092",
+   "QUA-094",
+   "QUA-096",
+   "QUA-122"
+  ]
+ },
+ {
+  "rope": "crystal",
+  "rung": "Quantum equations",
+  "kind": "result",
+  "status": "computed",
+  "weight": "minor",
+  "date": "2026-12-10",
+  "runs": [
+   2220
+  ],
+  "origin": "ours",
+  "rests": [
+   "MATH"
+  ],
+  "title": "Bell at E12's own directions: settings on the axes and the A3 roots reach CHSH = 2 sqrt2 exactly (48 quadruples, all correlations in Z[sqrt2, 1/2], all reading chronons words in H, S, T over Z[zeta8, 1/2]); light's four null directions alone give at most 2, their mutual correlation is 1/3 and no turn over Q(zeta8) reaches them; CRY-097's optimum is the eighth turn up to zeta16",
+  "statement": "Computed exactly (run 2220). From E12's four null vectors n_i (Gram 0 on the diagonal, -1 off): x, y, z perpendicular of norm 4, w^2 = -12; 26 directions: 6 axes, 12 A3 roots n_i - n_j (purely spatial, face diagonals), 8 null directions +-n_i (body diagonals, time part +-1/4). With E = -a.b (record beside): among axes and A3 roots E is in {0, +-1/2, +-1/sqrt2, +-1}, all in Z[sqrt2, 1/2]; every pair with a null direction has +-1/sqrt3, +-sqrt(2/3) or +-1/3; two different null directions have E = 1/3, P(x, y) = 1/3, 1/6 (non-dyadic; the tetrahedral angle of CRY-2036). Max |CHSH| over all quadruples: axes 2 (168 quadruples), A3 roots 5/2 (192), null directions 2 (512), axes + A3 roots 2 sqrt2 (48), all 26: 2 sqrt2 (48, none uses a null direction); e.g. a = n1 - n2, a' = n3 - n4, b = -y, b' = -z. Words in H, S, T (T the eighth turn) acting on the sphere reach 109 directions from z by depth 10, all 6 axes and all 12 A3 roots, no null direction (R(U) has entries in Q(sqrt2) for U over Q(zeta8), also with the odd primes of CRY-2035; 1/sqrt3 is not in Q(sqrt2)). Reading chronons H|0>, SH|0>, TH|0>, THSH|0> for x, y, (x + y)/sqrt2, (x - y)/sqrt2 give joint laws (2 -+ sqrt2)/8 and S = -2 sqrt2 exactly. CRY-097's optimum (0, pi/4, pi/8, -pi/8) in chronon angle is (0, pi/2, pi/4, -pi/4) on the sphere; R(pi/8) is not over Q(zeta8) (cos(pi/8): 8t^4 - 8t^2 + 1), but zeta16 R(pi/8) = HSHTHS exactly: the eighth turn up to a phase no reading sees. General angles: E = -cos Theta for every Theta. NEW relative to CRY-097 (its optimum located at the machine's eighth turn), CRY-2027 (the machine's Bell weights (2 +- sqrt2)/8 are in its irrational reach; the null directions' are not), CRY-2036 (the 1/3 of two light directions is its prime 3; a lead, no mechanism).",
+  "open": "Put in: the alignment of the chronon's Pauli frame with E12's x, y, z (the reach of the axes and A3 roots holds for it; the null directions need sqrt3 for any alignment that sends axes to axes). That light's own directions give no violation and the A3 roots alone only 5/2 is a fact of these 26 directions, with no reading yet of why. The 109 reached directions by depth 10 are a sample of an infinite set. Diamonds: H-010 and H-011 stay part (reached: CHSH 2 sqrt2 and Tsirelson at E12's own directions on a chain from P3; missing: loopholes, freedom of choice, superdeterminism, spacelike records against QUA-089's single meeting, information causality).",
+  "open_class": "limit",
+  "see": [
+   "CRY-097",
+   "CRY-100",
+   "CRY-2027",
+   "CRY-2030",
+   "CRY-2035",
+   "CRY-2036",
+   "CRY-1598",
+   "CRY-1692",
+   "CRY-1914",
+   "CRY-531"
+  ]
+ }
+]

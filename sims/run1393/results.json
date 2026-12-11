@@ -1,0 +1,3132 @@
+{
+ "1_same_in_all_256": {
+  "square of T": {
+   "30": 256
+  },
+  "first number of turns that is a pure shift": {
+   "30": 256
+  },
+  "thirty turns bring every root back and move it by + its pairing with T": {
+   "True": 256
+  },
+  "T is the sum of the thirty roots of the hop root ring (ring of thirty different roots)": {
+   "True": 256
+  },
+  "frames a day of the hop root": {
+   "1": 256
+  },
+  "the turn keeps every root frames a day": {
+   "True": 256
+  },
+  "the mirrors that move a frame number (0 is the closing node)": {
+   "(0,)": 256
+  },
+  "the hop root seen from the start of a turn": {
+   "carrier from copy 4 to copy 3": 128,
+   "carrier from copy 4 to copy 2": 64,
+   "carrier from copy 4 to copy 1": 32,
+   "mirror of nu^c copy 4": 16,
+   "mirror of e^c copy 4": 8,
+   "mirror of d(third anticolour) copy 4": 2,
+   "mirror of u(third anticolour) copy 4": 2,
+   "mirror of d(first anticolour) copy 4": 1,
+   "mirror of u(first anticolour) copy 4": 1,
+   "mirror of d(second anticolour) copy 4": 1,
+   "mirror of u(second anticolour) copy 4": 1
+  },
+  "the hop root is the top root less the node roots": {
+   "()": 128,
+   "(8,)": 64,
+   "(7, 8)": 32,
+   "(6, 7, 8)": 16,
+   "(5, 6, 7, 8)": 8,
+   "(4, 5, 6, 7, 8)": 2,
+   "(2, 4, 5, 6, 7, 8)": 2,
+   "(1, 3, 4, 5, 6, 7, 8)": 1,
+   "(1, 2, 3, 4, 5, 6, 7, 8)": 1,
+   "(3, 4, 5, 6, 7, 8)": 1,
+   "(2, 3, 4, 5, 6, 7, 8)": 1
+  },
+  "frame step at the start of a turn, by copy (copies 1 to 4; the set of steps of the sixteen)": {
+   "[[0], [0], [1], [-1]]": 128,
+   "[[0], [1], [0], [-1]]": 64,
+   "[[-1, 0, 1], [-1, 0, 1], [-1, 0, 1], [-2, -1, 0]]": 32,
+   "[[1], [0], [0], [-1]]": 32
+  },
+  "roots that step at the start of a turn: (+1, -1, +2, -2)": {
+   "(56, 56, 1, 1)": 256
+  },
+  "rings: (length, how many)": {
+   "((2, 1), (3, 2), (5, 6), (6, 2), (10, 4), (15, 6), (30, 2))": 256
+  },
+  "ring length is 30 over the common part of 30 and the frames a day; at rest 2, 3 or 5": {
+   "True": 256
+  },
+  "how many roots at each frames a day, -6 to 6": {
+   "(5, 6, 15, 20, 30, 30, 28, 30, 30, 20, 15, 6, 5)": 256
+  },
+  "roots fixed by 15, 10, 6 turns": {
+   "(126, 72, 20)": 256
+  },
+  "roots at rest and their pieces": {
+   "(28, (2, 6, 20))": 256
+  },
+  "the rest by kind": {
+   "(('Higgs-shaped', 4), ('copy 1', 2), ('copy 2', 2), ('copy 3', 2), ('copy 4', 2), ('mirror copy 1', 2), ('mirror copy 2', 2), ('mirror copy 3', 2), ('mirror copy 4', 2), ('slab 5', 2), ('triplet of a ten', 6))": 128,
+   "(('Higgs-shaped', 2), ('copy 1', 2), ('copy 2', 2), ('copy 3', 2), ('copy 4', 2), ('mirror copy 1', 2), ('mirror copy 2', 2), ('mirror copy 3', 2), ('mirror copy 4', 2), ('slab 5', 2), ('triplet of a ten', 8))": 128
+  },
+  "the first part of the day (the hub joins to nodes 2 and 5)": {
+   "plus the put-in charge direction": 64,
+   "minus the other charge-shaped direction (blind to slot 3)": 64,
+   "plus the other charge-shaped direction (blind to slot 3)": 64,
+   "minus the put-in charge direction": 64
+  },
+  "squares of the three parts (charge-shaped, colour, room)": {
+   "(12, 8, 10)": 256
+  },
+  "the colour part on the three colour slots": {
+   "(-2, 0, 2)": 64,
+   "(0, 2, -2)": 64,
+   "(0, -2, 2)": 64,
+   "(2, 0, -2)": 64
+  },
+  "the room part on the five places": {
+   "(-2, -1, 0, 2, 1)": 16,
+   "(-2, -1, 0, 1, 2)": 16,
+   "(-2, -1, 2, 1, 0)": 16,
+   "(-2, -1, 2, 0, 1)": 16,
+   "(-2, 2, -1, 1, 0)": 16,
+   "(-2, 2, -1, 0, 1)": 16,
+   "(-2, 2, 1, 0, -1)": 16,
+   "(-2, 2, 1, -1, 0)": 16,
+   "(2, -2, -1, 1, 0)": 16,
+   "(2, -2, -1, 0, 1)": 16,
+   "(2, -2, 1, 0, -1)": 16,
+   "(2, -2, 1, -1, 0)": 16,
+   "(2, 1, -2, 0, -1)": 16,
+   "(2, 1, -2, -1, 0)": 16,
+   "(2, 1, 0, -1, -2)": 16,
+   "(2, 1, 0, -2, -1)": 16
+  },
+  "the weak pair reads": {
+   "(Fraction(0, 1), Fraction(3, 1))": 256
+  },
+  "the two end copies of the ladder": {
+   "(1, 2)": 128,
+   "(1, 3)": 64,
+   "(1, 4)": 64
+  },
+  "hub coefficient of T (pairing with the hub direction)": {
+   "-3": 80,
+   "3": 80,
+   "-9": 40,
+   "9": 40,
+   "-15": 8,
+   "15": 8
+  },
+  "mean hub level over a day is half the frames a day (hub coefficient 15)": {
+   "False": 248,
+   "True": 8
+  },
+  "top root frames a day": {
+   "1": 128,
+   "-1": 128
+  },
+  "pairs of copies whose frames a day are minus one another as lists": {
+   "((1, 2), (3, 4))": 128,
+   "((1, 3), (2, 4))": 64,
+   "((1, 4), (2, 3))": 64
+  },
+  "members at rest in each copy": {
+   "(2, 2, 2, 2)": 256
+  },
+  "after one turn the ten two-slot members of copies 1, 2, 3, 4 stand in": {
+   "('split', 'split', 'split', 'split')": 128,
+   "('split', 'copy 1', 'copy 4', 'copy 2')": 16,
+   "('split', 'copy 1', 'copy 2', 'copy 3')": 16,
+   "('split', 'copy 3', 'copy 4', 'copy 1')": 16,
+   "('split', 'copy 4', 'copy 1', 'copy 3')": 16,
+   "('copy 3', 'split', 'copy 4', 'copy 2')": 16,
+   "('copy 4', 'split', 'copy 2', 'copy 3')": 16,
+   "('copy 2', 'copy 3', 'copy 4', 'split')": 16,
+   "('copy 2', 'copy 4', 'split', 'copy 3')": 16
+  },
+  "one turn keeps every member name": {
+   "False": 256
+  }
+ },
+ "1_hop_roots": {
+  "carrier from copy 4 to copy 3": {
+   "root": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "top root less nodes": []
+  },
+  "mirror of d(first anticolour) copy 4": {
+   "root": [
+    1,
+    3,
+    3,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "top root less nodes": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "carrier from copy 4 to copy 2": {
+   "root": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    1
+   ],
+   "top root less nodes": [
+    8
+   ]
+  },
+  "carrier from copy 4 to copy 1": {
+   "root": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    2,
+    1
+   ],
+   "top root less nodes": [
+    7,
+    8
+   ]
+  },
+  "mirror of nu^c copy 4": {
+   "root": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    3,
+    2,
+    1
+   ],
+   "top root less nodes": [
+    6,
+    7,
+    8
+   ]
+  },
+  "mirror of e^c copy 4": {
+   "root": [
+    2,
+    3,
+    4,
+    6,
+    4,
+    3,
+    2,
+    1
+   ],
+   "top root less nodes": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "mirror of u(first anticolour) copy 4": {
+   "root": [
+    1,
+    2,
+    3,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "top root less nodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "mirror of d(third anticolour) copy 4": {
+   "root": [
+    2,
+    3,
+    4,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "top root less nodes": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "mirror of u(third anticolour) copy 4": {
+   "root": [
+    2,
+    2,
+    4,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "top root less nodes": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "mirror of d(second anticolour) copy 4": {
+   "root": [
+    2,
+    3,
+    3,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "top root less nodes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "mirror of u(second anticolour) copy 4": {
+   "root": [
+    2,
+    2,
+    3,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "top root less nodes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  }
+ },
+ "1_at_rest_over_the_256": {
+  "total (root, orientation) pairs at rest": 7168,
+  "roots never at rest": 58,
+  "roots at rest in all 256": 0,
+  "by kind: (roots, least, most, total orientations at rest)": {
+   "Higgs-shaped": [
+    24,
+    16,
+    40,
+    768
+   ],
+   "carrier between copies": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "colour's six": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "copy 1": [
+    16,
+    0,
+    96,
+    512
+   ],
+   "copy 2": [
+    16,
+    0,
+    48,
+    512
+   ],
+   "copy 3": [
+    16,
+    0,
+    48,
+    512
+   ],
+   "copy 4": [
+    16,
+    0,
+    48,
+    512
+   ],
+   "mirror copy 1": [
+    16,
+    0,
+    96,
+    512
+   ],
+   "mirror copy 2": [
+    16,
+    0,
+    48,
+    512
+   ],
+   "mirror copy 3": [
+    16,
+    0,
+    48,
+    512
+   ],
+   "mirror copy 4": [
+    16,
+    0,
+    48,
+    512
+   ],
+   "slab 4": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "slab 5": [
+    20,
+    0,
+    64,
+    512
+   ],
+   "the weak pair": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "triplet of a ten": [
+    36,
+    32,
+    80,
+    1792
+   ]
+  },
+  "how many roots are at rest in n orientations: n -> roots": {
+   "0": 58,
+   "16": 16,
+   "24": 8,
+   "32": 50,
+   "40": 80,
+   "48": 8,
+   "64": 8,
+   "80": 8,
+   "96": 4
+  },
+  "members of copies: orientations at rest": {
+   "d(first colour) copy 1": 40,
+   "d(second colour) copy 1": 40,
+   "d(third colour) copy 1": 16,
+   "d^c(first anticolour) copy 1": 16,
+   "d^c(second anticolour) copy 1": 16,
+   "d^c(third anticolour) copy 1": 32,
+   "e copy 1": 96,
+   "e^c copy 1": 0,
+   "nu copy 1": 96,
+   "nu^c copy 1": 0,
+   "u(first colour) copy 1": 40,
+   "u(second colour) copy 1": 40,
+   "u(third colour) copy 1": 16,
+   "u^c(first anticolour) copy 1": 32,
+   "u^c(second anticolour) copy 1": 32,
+   "u^c(third anticolour) copy 1": 0,
+   "d(first colour) copy 2": 40,
+   "d(second colour) copy 2": 40,
+   "d(third colour) copy 2": 32,
+   "d^c(first anticolour) copy 2": 32,
+   "d^c(second anticolour) copy 2": 32,
+   "d^c(third anticolour) copy 2": 32,
+   "e copy 2": 48,
+   "e^c copy 2": 0,
+   "nu copy 2": 48,
+   "nu^c copy 2": 0,
+   "u(first colour) copy 2": 40,
+   "u(second colour) copy 2": 40,
+   "u(third colour) copy 2": 32,
+   "u^c(first anticolour) copy 2": 32,
+   "u^c(second anticolour) copy 2": 32,
+   "u^c(third anticolour) copy 2": 32,
+   "d(first colour) copy 3": 40,
+   "d(second colour) copy 3": 40,
+   "d(third colour) copy 3": 40,
+   "d^c(first anticolour) copy 3": 40,
+   "d^c(second anticolour) copy 3": 40,
+   "d^c(third anticolour) copy 3": 32,
+   "e copy 3": 24,
+   "e^c copy 3": 0,
+   "nu copy 3": 24,
+   "nu^c copy 3": 0,
+   "u(first colour) copy 3": 40,
+   "u(second colour) copy 3": 40,
+   "u(third colour) copy 3": 40,
+   "u^c(first anticolour) copy 3": 32,
+   "u^c(second anticolour) copy 3": 32,
+   "u^c(third anticolour) copy 3": 48,
+   "d(first colour) copy 4": 40,
+   "d(second colour) copy 4": 40,
+   "d(third colour) copy 4": 40,
+   "d^c(first anticolour) copy 4": 40,
+   "d^c(second anticolour) copy 4": 40,
+   "d^c(third anticolour) copy 4": 32,
+   "e copy 4": 24,
+   "e^c copy 4": 0,
+   "nu copy 4": 24,
+   "nu^c copy 4": 0,
+   "u(first colour) copy 4": 40,
+   "u(second colour) copy 4": 40,
+   "u(third colour) copy 4": 40,
+   "u^c(first anticolour) copy 4": 32,
+   "u^c(second anticolour) copy 4": 32,
+   "u^c(third anticolour) copy 4": 48
+  }
+ },
+ "1b_one_turn": {
+  "moves tested (an orientation with a node first or last among its neighbours)": 1472,
+  "the new turn is the old one conjugated by that node mirror (as maps of the stack)": 1472,
+  "the new day vector is the old one mirrored by that node (E8 part)": 1472,
+  "orientations reached from out from the hub by such moves": 256,
+  "most moves needed": 14,
+  "orientations by moves needed": {
+   "0": 1,
+   "1": 4,
+   "2": 10,
+   "3": 20,
+   "4": 32,
+   "5": 36,
+   "6": 37,
+   "7": 34,
+   "8": 26,
+   "9": 22,
+   "10": 15,
+   "11": 9,
+   "12": 6,
+   "13": 3,
+   "14": 1
+  }
+ },
+ "2_the_256_as_one_thing": {
+  "different days": 256,
+  "all of square 30": true,
+  "sum of the 256 days": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sum of T times T over the 256 equals 64 times the sum of J times J over the eight joins": true,
+  "squares of the eight join vectors": {
+   "join 1-3": 8,
+   "join 3-4": 24,
+   "join 4-2": 18,
+   "join 4-5": 30,
+   "join 5-6": 20,
+   "join 6-7": 12,
+   "join 7-8": 6,
+   "join closing-8": 2
+  },
+  "half-lengths squared of the box (a quarter of those)": {
+   "join 1-3": 2,
+   "join 3-4": 6,
+   "join 4-2": "9/2",
+   "join 4-5": "15/2",
+   "join 5-6": 5,
+   "join 6-7": 3,
+   "join 7-8": "3/2",
+   "join closing-8": "1/2"
+  },
+  "join vectors on the forces five": {
+   "join 1-3": [
+    2,
+    -2,
+    0,
+    0,
+    0
+   ],
+   "join 3-4": [
+    2,
+    2,
+    -4,
+    0,
+    0
+   ],
+   "join 4-2": [
+    0,
+    0,
+    0,
+    -3,
+    3
+   ],
+   "join 4-5": [
+    2,
+    2,
+    2,
+    -3,
+    -3
+   ],
+   "join 5-6": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "join 6-7": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "join 7-8": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "join closing-8": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "join vectors on the room five": {
+   "join 1-3": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "join 3-4": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "join 4-2": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "join 4-5": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "join 5-6": [
+    4,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "join 6-7": [
+    0,
+    3,
+    -1,
+    -1,
+    -1
+   ],
+   "join 7-8": [
+    0,
+    0,
+    2,
+    -1,
+    -1
+   ],
+   "join closing-8": [
+    0,
+    0,
+    0,
+    -1,
+    1
+   ]
+  },
+  "lattice spanned by the 256 days: (rank, index in the root lattice)": [
+   8,
+   8640
+  ],
+  "lattice spanned by the eight join vectors: (rank, index)": [
+   8,
+   17280
+  ],
+  "product of the nine marks": 17280,
+  "every day has whole coefficients": true,
+  "mean square of frames a day over the 256, summed over the 240 roots": 1800,
+  "mean square, values over the roots: value -> roots": {
+   "1": 2,
+   "5/2": 4,
+   "4": 2,
+   "9/2": 4,
+   "5": 2,
+   "11/2": 32,
+   "6": 24,
+   "13/2": 4,
+   "7": 36,
+   "15/2": 42,
+   "8": 16,
+   "17/2": 16,
+   "9": 14,
+   "19/2": 4,
+   "10": 12,
+   "21/2": 16,
+   "23/2": 2,
+   "12": 2,
+   "25/2": 4,
+   "13": 2
+  },
+  "by kind: (mean square of frames a day, largest frames a day over the 256) -> roots": {
+   "Higgs-shaped": {
+    "('15/2', 6)": 8,
+    "(7, 6)": 16
+   },
+   "carrier between copies": {
+    "('5/2', 2)": 4,
+    "('9/2', 3)": 4,
+    "(1, 1)": 2,
+    "(5, 3)": 2
+   },
+   "colour's six": {
+    "(10, 4)": 4,
+    "(4, 2)": 2
+   },
+   "copy 1 d": {
+    "(7, 6)": 2,
+    "(9, 6)": 1
+   },
+   "copy 1 d^c": {
+    "('15/2', 6)": 2,
+    "('19/2', 6)": 1
+   },
+   "copy 1 e": {
+    "(9, 6)": 1
+   },
+   "copy 1 e^c": {
+    "('23/2', 5)": 1
+   },
+   "copy 1 nu": {
+    "(9, 6)": 1
+   },
+   "copy 1 nu^c": {
+    "('17/2', 4)": 1
+   },
+   "copy 1 u": {
+    "(7, 6)": 2,
+    "(9, 6)": 1
+   },
+   "copy 1 u^c": {
+    "('17/2', 6)": 2,
+    "('21/2', 6)": 1
+   },
+   "copy 2 d": {
+    "(6, 6)": 2,
+    "(8, 6)": 1
+   },
+   "copy 2 d^c": {
+    "('13/2', 6)": 2,
+    "('17/2', 6)": 1
+   },
+   "copy 2 e": {
+    "(8, 6)": 1
+   },
+   "copy 2 e^c": {
+    "('21/2', 5)": 1
+   },
+   "copy 2 nu": {
+    "(8, 6)": 1
+   },
+   "copy 2 nu^c": {
+    "('15/2', 4)": 1
+   },
+   "copy 2 u": {
+    "(6, 6)": 2,
+    "(8, 6)": 1
+   },
+   "copy 2 u^c": {
+    "('15/2', 6)": 2,
+    "('19/2', 6)": 1
+   },
+   "copy 3 d": {
+    "('11/2', 6)": 2,
+    "('15/2', 6)": 1
+   },
+   "copy 3 d^c": {
+    "(6, 6)": 2,
+    "(8, 6)": 1
+   },
+   "copy 3 e": {
+    "('15/2', 6)": 1
+   },
+   "copy 3 e^c": {
+    "(10, 5)": 1
+   },
+   "copy 3 nu": {
+    "('15/2', 6)": 1
+   },
+   "copy 3 nu^c": {
+    "(7, 4)": 1
+   },
+   "copy 3 u": {
+    "('11/2', 6)": 2,
+    "('15/2', 6)": 1
+   },
+   "copy 3 u^c": {
+    "(7, 6)": 2,
+    "(9, 6)": 1
+   },
+   "copy 4 d": {
+    "('11/2', 6)": 2,
+    "('15/2', 6)": 1
+   },
+   "copy 4 d^c": {
+    "(6, 6)": 2,
+    "(8, 6)": 1
+   },
+   "copy 4 e": {
+    "('15/2', 6)": 1
+   },
+   "copy 4 e^c": {
+    "(10, 5)": 1
+   },
+   "copy 4 nu": {
+    "('15/2', 6)": 1
+   },
+   "copy 4 nu^c": {
+    "(7, 4)": 1
+   },
+   "copy 4 u": {
+    "('11/2', 6)": 2,
+    "('15/2', 6)": 1
+   },
+   "copy 4 u^c": {
+    "(7, 6)": 2,
+    "(9, 6)": 1
+   },
+   "mirror copy 1 d": {
+    "(7, 6)": 2,
+    "(9, 6)": 1
+   },
+   "mirror copy 1 d^c": {
+    "('15/2', 6)": 2,
+    "('19/2', 6)": 1
+   },
+   "mirror copy 1 e": {
+    "(9, 6)": 1
+   },
+   "mirror copy 1 e^c": {
+    "('23/2', 5)": 1
+   },
+   "mirror copy 1 nu": {
+    "(9, 6)": 1
+   },
+   "mirror copy 1 nu^c": {
+    "('17/2', 4)": 1
+   },
+   "mirror copy 1 u": {
+    "(7, 6)": 2,
+    "(9, 6)": 1
+   },
+   "mirror copy 1 u^c": {
+    "('17/2', 6)": 2,
+    "('21/2', 6)": 1
+   },
+   "mirror copy 2 d": {
+    "(6, 6)": 2,
+    "(8, 6)": 1
+   },
+   "mirror copy 2 d^c": {
+    "('13/2', 6)": 2,
+    "('17/2', 6)": 1
+   },
+   "mirror copy 2 e": {
+    "(8, 6)": 1
+   },
+   "mirror copy 2 e^c": {
+    "('21/2', 5)": 1
+   },
+   "mirror copy 2 nu": {
+    "(8, 6)": 1
+   },
+   "mirror copy 2 nu^c": {
+    "('15/2', 4)": 1
+   },
+   "mirror copy 2 u": {
+    "(6, 6)": 2,
+    "(8, 6)": 1
+   },
+   "mirror copy 2 u^c": {
+    "('15/2', 6)": 2,
+    "('19/2', 6)": 1
+   },
+   "mirror copy 3 d": {
+    "('11/2', 6)": 2,
+    "('15/2', 6)": 1
+   },
+   "mirror copy 3 d^c": {
+    "(6, 6)": 2,
+    "(8, 6)": 1
+   },
+   "mirror copy 3 e": {
+    "('15/2', 6)": 1
+   },
+   "mirror copy 3 e^c": {
+    "(10, 5)": 1
+   },
+   "mirror copy 3 nu": {
+    "('15/2', 6)": 1
+   },
+   "mirror copy 3 nu^c": {
+    "(7, 4)": 1
+   },
+   "mirror copy 3 u": {
+    "('11/2', 6)": 2,
+    "('15/2', 6)": 1
+   },
+   "mirror copy 3 u^c": {
+    "(7, 6)": 2,
+    "(9, 6)": 1
+   },
+   "mirror copy 4 d": {
+    "('11/2', 6)": 2,
+    "('15/2', 6)": 1
+   },
+   "mirror copy 4 d^c": {
+    "(6, 6)": 2,
+    "(8, 6)": 1
+   },
+   "mirror copy 4 e": {
+    "('15/2', 6)": 1
+   },
+   "mirror copy 4 e^c": {
+    "(10, 5)": 1
+   },
+   "mirror copy 4 nu": {
+    "('15/2', 6)": 1
+   },
+   "mirror copy 4 nu^c": {
+    "(7, 4)": 1
+   },
+   "mirror copy 4 u": {
+    "('11/2', 6)": 2,
+    "('15/2', 6)": 1
+   },
+   "mirror copy 4 u^c": {
+    "(7, 6)": 2,
+    "(9, 6)": 1
+   },
+   "slab 4": {
+    "('21/2', 6)": 8,
+    "('25/2', 6)": 4
+   },
+   "slab 5": {
+    "('17/2', 6)": 8,
+    "('21/2', 6)": 4,
+    "(10, 6)": 4,
+    "(12, 6)": 2,
+    "(13, 5)": 2
+   },
+   "the weak pair": {
+    "(9, 3)": 2
+   },
+   "triplet of a ten": {
+    "('11/2', 6)": 16,
+    "('15/2', 6)": 8,
+    "(6, 6)": 8,
+    "(8, 6)": 4
+   }
+  },
+  "mean square for the hub direction, the charge direction (3Q), the top root": [
+   45,
+   "153/2",
+   1
+  ],
+  "pairings of the top root with the eight join vectors": {
+   "join 1-3": 0,
+   "join 3-4": 0,
+   "join 4-2": 0,
+   "join 4-5": 0,
+   "join 5-6": 0,
+   "join 6-7": 0,
+   "join 7-8": 0,
+   "join closing-8": -2
+  },
+  "pairings of the hub direction with the eight join vectors": {
+   "join 1-3": 0,
+   "join 3-4": 0,
+   "join 4-2": 0,
+   "join 4-5": 6,
+   "join 5-6": 6,
+   "join 6-7": 6,
+   "join 7-8": 6,
+   "join closing-8": -6
+  },
+  "frames a day over the 256, value -> orientations": {
+   "the weak root (node 2)": {
+    "-3": 128,
+    "3": 128
+   },
+   "colour: node 1 root": {
+    "-2": 128,
+    "2": 128
+   },
+   "colour: node 3 root": {
+    "-4": 64,
+    "-2": 64,
+    "2": 64,
+    "4": 64
+   },
+   "the top root": {
+    "-1": 128,
+    "1": 128
+   },
+   "carrier 1->2 (node 7)": {
+    "-3": 64,
+    "-1": 64,
+    "1": 64,
+    "3": 64
+   },
+   "carrier 2->3 (node 8)": {
+    "-2": 64,
+    "-1": 64,
+    "1": 64,
+    "2": 64
+   },
+   "nu^c copy 1 (node 6)": {
+    "-4": 64,
+    "-1": 64,
+    "1": 64,
+    "4": 64
+   },
+   "node 5 root": {
+    "-5": 64,
+    "-1": 64,
+    "1": 64,
+    "5": 64
+   },
+   "the hub root (node 4)": {
+    "-6": 32,
+    "-3": 32,
+    "-2": 32,
+    "-1": 32,
+    "1": 32,
+    "2": 32,
+    "3": 32,
+    "6": 32
+   },
+   "e copy 1": {
+    "-6": 16,
+    "-3": 64,
+    "0": 96,
+    "3": 64,
+    "6": 16
+   },
+   "nu copy 1": {
+    "-6": 16,
+    "-3": 64,
+    "0": 96,
+    "3": 64,
+    "6": 16
+   },
+   "nu copy 4": {
+    "-6": 4,
+    "-5": 12,
+    "-4": 12,
+    "-3": 16,
+    "-2": 36,
+    "-1": 36,
+    "0": 24,
+    "1": 36,
+    "2": 36,
+    "3": 16,
+    "4": 12,
+    "5": 12,
+    "6": 4
+   },
+   "e^c copy 1": {
+    "-5": 32,
+    "-4": 32,
+    "-2": 32,
+    "-1": 32,
+    "1": 32,
+    "2": 32,
+    "4": 32,
+    "5": 32
+   }
+  },
+  "pairings with the eight join vectors": {
+   "the weak root (node 2)": {
+    "join 4-2": -6
+   },
+   "colour: node 1 root": {
+    "join 1-3": 4
+   },
+   "colour: node 3 root": {
+    "join 1-3": -2,
+    "join 3-4": 6
+   },
+   "the top root": {
+    "join closing-8": -2
+   },
+   "carrier 1->2 (node 7)": {
+    "join 6-7": -4,
+    "join 7-8": 2
+   },
+   "carrier 2->3 (node 8)": {
+    "join 7-8": -3,
+    "join closing-8": -1
+   },
+   "nu^c copy 1 (node 6)": {
+    "join 5-6": -5,
+    "join 6-7": 3
+   },
+   "node 5 root": {
+    "join 4-5": -6,
+    "join 5-6": 4
+   },
+   "the hub root (node 4)": {
+    "join 3-4": -4,
+    "join 4-2": 3,
+    "join 4-5": 5
+   },
+   "e copy 1": {
+    "join 4-2": 3,
+    "join 4-5": 3,
+    "join 5-6": 3,
+    "join 6-7": 3
+   },
+   "nu copy 1": {
+    "join 4-2": -3,
+    "join 4-5": 3,
+    "join 5-6": 3,
+    "join 6-7": 3
+   },
+   "nu copy 4": {
+    "join 4-2": -3,
+    "join 4-5": 3,
+    "join 5-6": 3,
+    "join 6-7": -1,
+    "join 7-8": -1,
+    "join closing-8": 1
+   },
+   "e^c copy 1": {
+    "join 4-5": -6,
+    "join 5-6": -1,
+    "join 6-7": 3
+   }
+  },
+  "sign changes of the eight join vectors that carry roots to roots": 16,
+  "those sign changes, as the joins turned over": [
+   [],
+   [
+    "join closing-8"
+   ],
+   [
+    "join 4-2"
+   ],
+   [
+    "join 4-2",
+    "join closing-8"
+   ],
+   [
+    "join 3-4",
+    "join 4-5",
+    "join 5-6",
+    "join 6-7",
+    "join 7-8"
+   ],
+   [
+    "join 3-4",
+    "join 4-5",
+    "join 5-6",
+    "join 6-7",
+    "join 7-8",
+    "join closing-8"
+   ],
+   [
+    "join 3-4",
+    "join 4-2",
+    "join 4-5",
+    "join 5-6",
+    "join 6-7",
+    "join 7-8"
+   ],
+   [
+    "join 3-4",
+    "join 4-2",
+    "join 4-5",
+    "join 5-6",
+    "join 6-7",
+    "join 7-8",
+    "join closing-8"
+   ],
+   [
+    "join 1-3"
+   ],
+   [
+    "join 1-3",
+    "join closing-8"
+   ],
+   [
+    "join 1-3",
+    "join 4-2"
+   ],
+   [
+    "join 1-3",
+    "join 4-2",
+    "join closing-8"
+   ],
+   [
+    "join 1-3",
+    "join 3-4",
+    "join 4-5",
+    "join 5-6",
+    "join 6-7",
+    "join 7-8"
+   ],
+   [
+    "join 1-3",
+    "join 3-4",
+    "join 4-5",
+    "join 5-6",
+    "join 6-7",
+    "join 7-8",
+    "join closing-8"
+   ],
+   [
+    "join 1-3",
+    "join 3-4",
+    "join 4-2",
+    "join 4-5",
+    "join 5-6",
+    "join 6-7",
+    "join 7-8"
+   ],
+   [
+    "join 1-3",
+    "join 3-4",
+    "join 4-2",
+    "join 4-5",
+    "join 5-6",
+    "join 6-7",
+    "join 7-8",
+    "join closing-8"
+   ]
+  ],
+  "they are exactly the sixteen made of node 1 mirror, node 2 mirror, top root mirror, minus one (the chain sixteen generators)": true,
+  "single joins whose turning over is a mirror of E8": [
+   "join closing-8",
+   "join 4-2",
+   "join 1-3"
+  ],
+  "classes of the 256 days under those symmetries": 16
+ },
+ "3_one_join_turned_over": {
+  "join 1-3: the turned-over turn is the old one conjugated by the turn of one side (either side)": {
+   "True": 256
+  },
+  "join 1-3: orders of the two sides own turns (first-named side, other side), as maps of the stack": {
+   "(2, 14)": 256
+  },
+  "join 1-3: new day = old day less (sign) the join vector": {
+   "True": 256
+  },
+  "join 1-3: new day = old day mirrored in the join vector": {
+   "True": 256
+  },
+  "join 1-3: new day = old day carried by the side turn (E8 part)": {
+   "True": 256
+  },
+  "join 1-3: new turn after the old one undone is a pure shift": {
+   "False": 256
+  },
+  "join 1-3: order of (new turn after the old one undone), E8 part": {
+   "3": 256
+  },
+  "join 1-3: order of (new turn after the old one undone), in the stack (None: never comes round within 400)": {
+   "3": 256
+  },
+  "join 1-3: vectors kept by its E8 part (dimension)": {
+   "6": 256
+  },
+  "join 3-4: the turned-over turn is the old one conjugated by the turn of one side (either side)": {
+   "True": 256
+  },
+  "join 3-4: orders of the two sides own turns (first-named side, other side), as maps of the stack": {
+   "(3, 8)": 256
+  },
+  "join 3-4: new day = old day less (sign) the join vector": {
+   "True": 256
+  },
+  "join 3-4: new day = old day mirrored in the join vector": {
+   "True": 256
+  },
+  "join 3-4: new day = old day carried by the side turn (E8 part)": {
+   "True": 256
+  },
+  "join 3-4: new turn after the old one undone is a pure shift": {
+   "False": 256
+  },
+  "join 3-4: order of (new turn after the old one undone), E8 part": {
+   "3": 256
+  },
+  "join 3-4: order of (new turn after the old one undone), in the stack (None: never comes round within 400)": {
+   "3": 256
+  },
+  "join 3-4: vectors kept by its E8 part (dimension)": {
+   "6": 256
+  },
+  "join 4-2: the turned-over turn is the old one conjugated by the turn of one side (either side)": {
+   "True": 256
+  },
+  "join 4-2: orders of the two sides own turns (first-named side, other side), as maps of the stack": {
+   "(9, 2)": 256
+  },
+  "join 4-2: new day = old day less (sign) the join vector": {
+   "True": 256
+  },
+  "join 4-2: new day = old day mirrored in the join vector": {
+   "True": 256
+  },
+  "join 4-2: new day = old day carried by the side turn (E8 part)": {
+   "True": 256
+  },
+  "join 4-2: new turn after the old one undone is a pure shift": {
+   "False": 256
+  },
+  "join 4-2: order of (new turn after the old one undone), E8 part": {
+   "3": 256
+  },
+  "join 4-2: order of (new turn after the old one undone), in the stack (None: never comes round within 400)": {
+   "3": 256
+  },
+  "join 4-2: vectors kept by its E8 part (dimension)": {
+   "6": 256
+  },
+  "join 4-5: the turned-over turn is the old one conjugated by the turn of one side (either side)": {
+   "True": 256
+  },
+  "join 4-5: orders of the two sides own turns (first-named side, other side), as maps of the stack": {
+   "(5, 6)": 256
+  },
+  "join 4-5: new day = old day less (sign) the join vector": {
+   "True": 256
+  },
+  "join 4-5: new day = old day mirrored in the join vector": {
+   "True": 256
+  },
+  "join 4-5: new day = old day carried by the side turn (E8 part)": {
+   "True": 256
+  },
+  "join 4-5: new turn after the old one undone is a pure shift": {
+   "False": 256
+  },
+  "join 4-5: order of (new turn after the old one undone), E8 part": {
+   "3": 256
+  },
+  "join 4-5: order of (new turn after the old one undone), in the stack (None: never comes round within 400)": {
+   "3": 256
+  },
+  "join 4-5: vectors kept by its E8 part (dimension)": {
+   "6": 256
+  },
+  "join 5-6: the turned-over turn is the old one conjugated by the turn of one side (either side)": {
+   "True": 256
+  },
+  "join 5-6: orders of the two sides own turns (first-named side, other side), as maps of the stack": {
+   "(8, 5)": 256
+  },
+  "join 5-6: new day = old day less (sign) the join vector": {
+   "True": 256
+  },
+  "join 5-6: new day = old day mirrored in the join vector": {
+   "True": 256
+  },
+  "join 5-6: new day = old day carried by the side turn (E8 part)": {
+   "True": 256
+  },
+  "join 5-6: new turn after the old one undone is a pure shift": {
+   "False": 256
+  },
+  "join 5-6: order of (new turn after the old one undone), E8 part": {
+   "3": 256
+  },
+  "join 5-6: order of (new turn after the old one undone), in the stack (None: never comes round within 400)": {
+   "3": 256
+  },
+  "join 5-6: vectors kept by its E8 part (dimension)": {
+   "6": 256
+  },
+  "join 6-7: the turned-over turn is the old one conjugated by the turn of one side (either side)": {
+   "True": 256
+  },
+  "join 6-7: orders of the two sides own turns (first-named side, other side), as maps of the stack": {
+   "(12, 4)": 256
+  },
+  "join 6-7: new day = old day less (sign) the join vector": {
+   "True": 256
+  },
+  "join 6-7: new day = old day mirrored in the join vector": {
+   "True": 256
+  },
+  "join 6-7: new day = old day carried by the side turn (E8 part)": {
+   "True": 256
+  },
+  "join 6-7: new turn after the old one undone is a pure shift": {
+   "False": 256
+  },
+  "join 6-7: order of (new turn after the old one undone), E8 part": {
+   "3": 256
+  },
+  "join 6-7: order of (new turn after the old one undone), in the stack (None: never comes round within 400)": {
+   "3": 256
+  },
+  "join 6-7: vectors kept by its E8 part (dimension)": {
+   "6": 256
+  },
+  "join 7-8: the turned-over turn is the old one conjugated by the turn of one side (either side)": {
+   "True": 256
+  },
+  "join 7-8: orders of the two sides own turns (first-named side, other side), as maps of the stack": {
+   "(18, 3)": 256
+  },
+  "join 7-8: new day = old day less (sign) the join vector": {
+   "True": 256
+  },
+  "join 7-8: new day = old day mirrored in the join vector": {
+   "True": 256
+  },
+  "join 7-8: new day = old day carried by the side turn (E8 part)": {
+   "True": 256
+  },
+  "join 7-8: new turn after the old one undone is a pure shift": {
+   "False": 256
+  },
+  "join 7-8: order of (new turn after the old one undone), E8 part": {
+   "3": 256
+  },
+  "join 7-8: order of (new turn after the old one undone), in the stack (None: never comes round within 400)": {
+   "3": 256
+  },
+  "join 7-8: vectors kept by its E8 part (dimension)": {
+   "6": 256
+  },
+  "join closing-8: the turned-over turn is the old one conjugated by the turn of one side (either side)": {
+   "True": 256
+  },
+  "join closing-8: orders of the two sides own turns (first-named side, other side), as maps of the stack": {
+   "(2, 30)": 256
+  },
+  "join closing-8: new day = old day less (sign) the join vector": {
+   "True": 256
+  },
+  "join closing-8: new day = old day mirrored in the join vector": {
+   "True": 256
+  },
+  "join closing-8: new day = old day carried by the side turn (E8 part)": {
+   "True": 256
+  },
+  "join closing-8: new turn after the old one undone is a pure shift": {
+   "False": 256
+  },
+  "join closing-8: order of (new turn after the old one undone), E8 part": {
+   "3": 256
+  },
+  "join closing-8: order of (new turn after the old one undone), in the stack (None: never comes round within 400)": {
+   "3": 256
+  },
+  "join closing-8: vectors kept by its E8 part (dimension)": {
+   "6": 256
+  }
+ },
+ "3_sides": {
+  "join 1-3": {
+   "first-named side nodes": [
+    1
+   ],
+   "order": 2,
+   "other side nodes": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "order of other": 14,
+   "join vector": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "join vector is a whole shift of the stack": true
+  },
+  "join 3-4": {
+   "first-named side nodes": [
+    1,
+    3
+   ],
+   "order": 3,
+   "other side nodes": [
+    0,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "order of other": 8,
+   "join vector": [
+    2,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "join vector is a whole shift of the stack": true
+  },
+  "join 4-2": {
+   "first-named side nodes": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "order": 9,
+   "other side nodes": [
+    2
+   ],
+   "order of other": 2,
+   "join vector": [
+    0,
+    -3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "join vector is a whole shift of the stack": true
+  },
+  "join 4-5": {
+   "first-named side nodes": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "order": 5,
+   "other side nodes": [
+    0,
+    5,
+    6,
+    7,
+    8
+   ],
+   "order of other": 6,
+   "join vector": [
+    2,
+    3,
+    4,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "join vector is a whole shift of the stack": true
+  },
+  "join 5-6": {
+   "first-named side nodes": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 8,
+   "other side nodes": [
+    0,
+    6,
+    7,
+    8
+   ],
+   "order of other": 5,
+   "join vector": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    0,
+    0,
+    0
+   ],
+   "join vector is a whole shift of the stack": true
+  },
+  "join 6-7": {
+   "first-named side nodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "order": 12,
+   "other side nodes": [
+    0,
+    7,
+    8
+   ],
+   "order of other": 4,
+   "join vector": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    0,
+    0
+   ],
+   "join vector is a whole shift of the stack": true
+  },
+  "join 7-8": {
+   "first-named side nodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "order": 18,
+   "other side nodes": [
+    0,
+    8
+   ],
+   "order of other": 3,
+   "join vector": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    0
+   ],
+   "join vector is a whole shift of the stack": true
+  },
+  "join closing-8": {
+   "first-named side nodes": [
+    0
+   ],
+   "order": 2,
+   "other side nodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "order of other": 30,
+   "join vector": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "join vector is a whole shift of the stack": true
+  }
+ },
+ "3_long_arm": {
+  "storey side orders along the long arm (joins 4-5, 5-6, 6-7, 7-8, closing-8)": [
+   5,
+   8,
+   12,
+   18,
+   30
+  ],
+  "the other sides (the places above)": [
+   6,
+   5,
+   4,
+   3,
+   2
+  ],
+  "least common multiple of the storey sides": 360,
+  "least common multiple of the other sides": 60,
+  "least common multiple of all sixteen side orders": 2520
+ },
+ "4_out_from_each_node": {
+  "out from the closing node": {
+   "order": [
+    0,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "T": [
+    -7,
+    -9,
+    -12,
+    -15,
+    -10,
+    -6,
+    -3,
+    -1
+   ],
+   "forces five": [
+    -3,
+    -1,
+    1,
+    0,
+    3
+   ],
+   "room five": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "first part": "plus the other charge-shaped direction (blind to slot 3)",
+   "weak slot read as nought": 3,
+   "room places in order of arrival": true,
+   "copies 1 to 4 in order of arrival on the ladder": true,
+   "end copies of the ladder": [
+    1,
+    4
+   ],
+   "copy furthest from place 0": 4,
+   "hub coefficient": -15,
+   "top root frames a day": -1,
+   "hop root from the start of a turn": "mirror of u(first anticolour) copy 4",
+   "heights (closing, nodes 1 to 8)": [
+    0,
+    7,
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "height range": 7,
+   "in to this node gives minus this day": true
+  },
+  "out from node 1 (the floor, storey 1)": {
+   "order": [
+    1,
+    3,
+    4,
+    2,
+    5,
+    6,
+    7,
+    8,
+    0
+   ],
+   "T": [
+    7,
+    6,
+    12,
+    15,
+    10,
+    6,
+    3,
+    1
+   ],
+   "forces five": [
+    3,
+    1,
+    -1,
+    -3,
+    0
+   ],
+   "room five": [
+    2,
+    1,
+    0,
+    -1,
+    -2
+   ],
+   "first part": "minus the put-in charge direction",
+   "weak slot read as nought": 4,
+   "room places in order of arrival": true,
+   "copies 1 to 4 in order of arrival on the ladder": true,
+   "end copies of the ladder": [
+    1,
+    4
+   ],
+   "copy furthest from place 0": 4,
+   "hub coefficient": 15,
+   "top root frames a day": 1,
+   "hop root from the start of a turn": "carrier from copy 4 to copy 3",
+   "heights (closing, nodes 1 to 8)": [
+    0,
+    -7,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1
+   ],
+   "height range": 7,
+   "in to this node gives minus this day": true
+  },
+  "out from node 2 (storey 2)": {
+   "order": [
+    2,
+    4,
+    3,
+    5,
+    1,
+    6,
+    7,
+    8,
+    0
+   ],
+   "T": [
+    3,
+    9,
+    8,
+    15,
+    10,
+    6,
+    3,
+    1
+   ],
+   "forces five": [
+    -1,
+    1,
+    3,
+    0,
+    -3
+   ],
+   "room five": [
+    2,
+    1,
+    0,
+    -1,
+    -2
+   ],
+   "first part": "minus the other charge-shaped direction (blind to slot 3)",
+   "weak slot read as nought": 3,
+   "room places in order of arrival": true,
+   "copies 1 to 4 in order of arrival on the ladder": true,
+   "end copies of the ladder": [
+    1,
+    4
+   ],
+   "copy furthest from place 0": 4,
+   "hub coefficient": 15,
+   "top root frames a day": 1,
+   "hop root from the start of a turn": "carrier from copy 4 to copy 3",
+   "heights (closing, nodes 1 to 8)": [
+    0,
+    -3,
+    -6,
+    -4,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1
+   ],
+   "height range": 6,
+   "in to this node gives minus this day": true
+  },
+  "out from node 3 (storey 3)": {
+   "order": [
+    3,
+    1,
+    4,
+    2,
+    5,
+    6,
+    7,
+    8,
+    0
+   ],
+   "T": [
+    5,
+    6,
+    12,
+    15,
+    10,
+    6,
+    3,
+    1
+   ],
+   "forces five": [
+    1,
+    3,
+    -1,
+    -3,
+    0
+   ],
+   "room five": [
+    2,
+    1,
+    0,
+    -1,
+    -2
+   ],
+   "first part": "minus the put-in charge direction",
+   "weak slot read as nought": 4,
+   "room places in order of arrival": true,
+   "copies 1 to 4 in order of arrival on the ladder": true,
+   "end copies of the ladder": [
+    1,
+    4
+   ],
+   "copy furthest from place 0": 4,
+   "hub coefficient": 15,
+   "top root frames a day": 1,
+   "hop root from the start of a turn": "carrier from copy 4 to copy 3",
+   "heights (closing, nodes 1 to 8)": [
+    0,
+    -5,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1
+   ],
+   "height range": 6,
+   "in to this node gives minus this day": true
+  },
+  "out from node 4 (the hub, storey 4)": {
+   "order": [
+    4,
+    3,
+    2,
+    5,
+    1,
+    6,
+    7,
+    8,
+    0
+   ],
+   "T": [
+    3,
+    6,
+    8,
+    15,
+    10,
+    6,
+    3,
+    1
+   ],
+   "forces five": [
+    -1,
+    1,
+    3,
+    -3,
+    0
+   ],
+   "room five": [
+    2,
+    1,
+    0,
+    -1,
+    -2
+   ],
+   "first part": "minus the put-in charge direction",
+   "weak slot read as nought": 4,
+   "room places in order of arrival": true,
+   "copies 1 to 4 in order of arrival on the ladder": true,
+   "end copies of the ladder": [
+    1,
+    4
+   ],
+   "copy furthest from place 0": 4,
+   "hub coefficient": 15,
+   "top root frames a day": 1,
+   "hop root from the start of a turn": "carrier from copy 4 to copy 3",
+   "heights (closing, nodes 1 to 8)": [
+    0,
+    -3,
+    -4,
+    -4,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1
+   ],
+   "height range": 5,
+   "in to this node gives minus this day": true
+  },
+  "out from node 5 (storey 5)": {
+   "order": [
+    5,
+    4,
+    6,
+    3,
+    2,
+    7,
+    1,
+    8,
+    0
+   ],
+   "T": [
+    1,
+    3,
+    4,
+    9,
+    10,
+    6,
+    3,
+    1
+   ],
+   "forces five": [
+    -3,
+    -1,
+    1,
+    0,
+    3
+   ],
+   "room five": [
+    2,
+    1,
+    0,
+    -1,
+    -2
+   ],
+   "first part": "plus the other charge-shaped direction (blind to slot 3)",
+   "weak slot read as nought": 3,
+   "room places in order of arrival": true,
+   "copies 1 to 4 in order of arrival on the ladder": true,
+   "end copies of the ladder": [
+    1,
+    4
+   ],
+   "copy furthest from place 0": 4,
+   "hub coefficient": 9,
+   "top root frames a day": 1,
+   "hop root from the start of a turn": "carrier from copy 4 to copy 3",
+   "heights (closing, nodes 1 to 8)": [
+    0,
+    -1,
+    -2,
+    -2,
+    -3,
+    -4,
+    -3,
+    -2,
+    -1
+   ],
+   "height range": 4,
+   "in to this node gives minus this day": true
+  },
+  "out from node 6 (storey 6)": {
+   "order": [
+    6,
+    5,
+    7,
+    4,
+    8,
+    3,
+    2,
+    0,
+    1
+   ],
+   "T": [
+    -1,
+    0,
+    0,
+    3,
+    5,
+    6,
+    3,
+    1
+   ],
+   "forces five": [
+    -3,
+    -1,
+    1,
+    0,
+    3
+   ],
+   "room five": [
+    -2,
+    2,
+    1,
+    0,
+    -1
+   ],
+   "first part": "plus the other charge-shaped direction (blind to slot 3)",
+   "weak slot read as nought": 3,
+   "room places in order of arrival": false,
+   "copies 1 to 4 in order of arrival on the ladder": true,
+   "end copies of the ladder": [
+    1,
+    4
+   ],
+   "copy furthest from place 0": 1,
+   "hub coefficient": 3,
+   "top root frames a day": 1,
+   "hop root from the start of a turn": "carrier from copy 4 to copy 3",
+   "heights (closing, nodes 1 to 8)": [
+    0,
+    1,
+    0,
+    0,
+    -1,
+    -2,
+    -3,
+    -2,
+    -1
+   ],
+   "height range": 4,
+   "in to this node gives minus this day": true
+  },
+  "out from node 7 (storey 7)": {
+   "order": [
+    7,
+    6,
+    8,
+    5,
+    0,
+    4,
+    3,
+    2,
+    1
+   ],
+   "T": [
+    -3,
+    -3,
+    -4,
+    -3,
+    0,
+    2,
+    3,
+    1
+   ],
+   "forces five": [
+    -3,
+    -1,
+    1,
+    0,
+    3
+   ],
+   "room five": [
+    -2,
+    -1,
+    2,
+    1,
+    0
+   ],
+   "first part": "plus the other charge-shaped direction (blind to slot 3)",
+   "weak slot read as nought": 3,
+   "room places in order of arrival": false,
+   "copies 1 to 4 in order of arrival on the ladder": false,
+   "end copies of the ladder": [
+    1,
+    2
+   ],
+   "copy furthest from place 0": 2,
+   "hub coefficient": -3,
+   "top root frames a day": 1,
+   "hop root from the start of a turn": "carrier from copy 4 to copy 3",
+   "heights (closing, nodes 1 to 8)": [
+    0,
+    3,
+    2,
+    2,
+    1,
+    0,
+    -1,
+    -2,
+    -1
+   ],
+   "height range": 5,
+   "in to this node gives minus this day": true
+  },
+  "out from node 8 (the roof, storey 8)": {
+   "order": [
+    8,
+    7,
+    0,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "T": [
+    -5,
+    -6,
+    -8,
+    -9,
+    -5,
+    -2,
+    0,
+    1
+   ],
+   "forces five": [
+    -3,
+    -1,
+    1,
+    0,
+    3
+   ],
+   "room five": [
+    -2,
+    -1,
+    0,
+    2,
+    1
+   ],
+   "first part": "plus the other charge-shaped direction (blind to slot 3)",
+   "weak slot read as nought": 3,
+   "room places in order of arrival": false,
+   "copies 1 to 4 in order of arrival on the ladder": false,
+   "end copies of the ladder": [
+    1,
+    3
+   ],
+   "copy furthest from place 0": 3,
+   "hub coefficient": -9,
+   "top root frames a day": 1,
+   "hop root from the start of a turn": "carrier from copy 4 to copy 3",
+   "heights (closing, nodes 1 to 8)": [
+    0,
+    5,
+    4,
+    4,
+    3,
+    2,
+    1,
+    0,
+    -1
+   ],
+   "height range": 6,
+   "in to this node gives minus this day": true
+  }
+ },
+ "4_out_from_node_k_day_is_minus_half_of_mark_times_distance (of 9)": 9,
+ "4_other_named_orders": {
+  "the class of five first (closing, 7, 5, 2, 3), then the class of four (8, 6, the hub, 1)": {
+   "order": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    1,
+    4,
+    6,
+    8
+   ],
+   "T": [
+    -1,
+    0,
+    0,
+    -3,
+    0,
+    -2,
+    0,
+    -1
+   ],
+   "forces five": [
+    -1,
+    1,
+    -3,
+    3,
+    0
+   ],
+   "room five": [
+    2,
+    -2,
+    1,
+    -1,
+    0
+   ],
+   "first part": "plus the put-in charge direction",
+   "weak slot read as nought": 4,
+   "room places in order of arrival": false,
+   "copies 1 to 4 in order of arrival on the ladder": false,
+   "end copies of the ladder": [
+    1,
+    2
+   ],
+   "copy furthest from place 0": 1,
+   "hub coefficient": -3,
+   "top root frames a day": -1,
+   "hop root from the start of a turn": "carrier from copy 4 to copy 2",
+   "heights (closing, nodes 1 to 8)": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "height range": 1
+  },
+  "the class of four first (the hub class), then the class of five": {
+   "order": [
+    1,
+    4,
+    6,
+    8,
+    3,
+    2,
+    5,
+    7,
+    0
+   ],
+   "T": [
+    1,
+    0,
+    0,
+    3,
+    0,
+    2,
+    0,
+    1
+   ],
+   "forces five": [
+    1,
+    -1,
+    3,
+    -3,
+    0
+   ],
+   "room five": [
+    -2,
+    2,
+    -1,
+    1,
+    0
+   ],
+   "first part": "minus the put-in charge direction",
+   "weak slot read as nought": 4,
+   "room places in order of arrival": false,
+   "copies 1 to 4 in order of arrival on the ladder": false,
+   "end copies of the ladder": [
+    1,
+    2
+   ],
+   "copy furthest from place 0": 1,
+   "hub coefficient": 3,
+   "top root frames a day": 1,
+   "hop root from the start of a turn": "carrier from copy 4 to copy 3",
+   "heights (closing, nodes 1 to 8)": [
+    0,
+    -1,
+    0,
+    0,
+    -1,
+    0,
+    -1,
+    0,
+    -1
+   ],
+   "height range": 1
+  },
+  "the tower numbering 1 to 8, then the closing node": {
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    0
+   ],
+   "T": [
+    7,
+    9,
+    12,
+    15,
+    10,
+    6,
+    3,
+    1
+   ],
+   "forces five": [
+    3,
+    1,
+    -1,
+    0,
+    -3
+   ],
+   "room five": [
+    2,
+    1,
+    0,
+    -1,
+    -2
+   ],
+   "first part": "minus the other charge-shaped direction (blind to slot 3)",
+   "weak slot read as nought": 3,
+   "room places in order of arrival": true,
+   "copies 1 to 4 in order of arrival on the ladder": true,
+   "end copies of the ladder": [
+    1,
+    4
+   ],
+   "copy furthest from place 0": 4,
+   "hub coefficient": 15,
+   "top root frames a day": 1,
+   "hop root from the start of a turn": "carrier from copy 4 to copy 3",
+   "heights (closing, nodes 1 to 8)": [
+    0,
+    -7,
+    -6,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1
+   ],
+   "height range": 7
+  },
+  "out from the hub": {
+   "order": [
+    4,
+    3,
+    2,
+    5,
+    1,
+    6,
+    7,
+    8,
+    0
+   ],
+   "T": [
+    3,
+    6,
+    8,
+    15,
+    10,
+    6,
+    3,
+    1
+   ],
+   "forces five": [
+    -1,
+    1,
+    3,
+    -3,
+    0
+   ],
+   "room five": [
+    2,
+    1,
+    0,
+    -1,
+    -2
+   ],
+   "first part": "minus the put-in charge direction",
+   "weak slot read as nought": 4,
+   "room places in order of arrival": true,
+   "copies 1 to 4 in order of arrival on the ladder": true,
+   "end copies of the ladder": [
+    1,
+    4
+   ],
+   "copy furthest from place 0": 4,
+   "hub coefficient": 15,
+   "top root frames a day": 1,
+   "hop root from the start of a turn": "carrier from copy 4 to copy 3",
+   "heights (closing, nodes 1 to 8)": [
+    0,
+    -3,
+    -4,
+    -4,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1
+   ],
+   "height range": 5
+  }
+ },
+ "4_two_classes": {
+  "no join inside a class": true,
+  "the five together are their own inverse (as a map of the stack)": true,
+  "the four together are their own inverse": true,
+  "five then four is the turn of that orientation": true,
+  "four then five is the turn of the other": true,
+  "day of five-then-four": [
+   -1,
+   0,
+   0,
+   -3,
+   0,
+   -2,
+   0,
+   -1
+  ],
+  "day of four-then-five": [
+   1,
+   0,
+   0,
+   3,
+   0,
+   2,
+   0,
+   1
+  ],
+  "half the marks on the class of four, read in E8": [
+   1,
+   0,
+   0,
+   3,
+   0,
+   2,
+   0,
+   1
+  ],
+  "the five alone: vectors kept (dimension of E8 part)": 3,
+  "the four alone: vectors kept": 4,
+  "the five alone moves a frame number (it holds the closing mirror)": true
+ },
+ "4_height_range_over_256": {
+  "1": 2,
+  "2": 44,
+  "3": 94,
+  "4": 68,
+  "5": 32,
+  "6": 12,
+  "7": 4
+ },
+ "4_first_part_by_height_range": {
+  "1": {
+   "plus the put-in charge direction": 1,
+   "minus the put-in charge direction": 1
+  },
+  "2": {
+   "minus the put-in charge direction": 14,
+   "plus the put-in charge direction": 14,
+   "minus the other charge-shaped direction (blind to slot 3)": 8,
+   "plus the other charge-shaped direction (blind to slot 3)": 8
+  },
+  "3": {
+   "plus the put-in charge direction": 24,
+   "minus the other charge-shaped direction (blind to slot 3)": 23,
+   "plus the other charge-shaped direction (blind to slot 3)": 23,
+   "minus the put-in charge direction": 24
+  },
+  "4": {
+   "plus the put-in charge direction": 14,
+   "minus the other charge-shaped direction (blind to slot 3)": 20,
+   "plus the other charge-shaped direction (blind to slot 3)": 20,
+   "minus the put-in charge direction": 14
+  },
+  "5": {
+   "plus the put-in charge direction": 8,
+   "minus the other charge-shaped direction (blind to slot 3)": 8,
+   "plus the other charge-shaped direction (blind to slot 3)": 8,
+   "minus the put-in charge direction": 8
+  },
+  "6": {
+   "plus the put-in charge direction": 2,
+   "minus the other charge-shaped direction (blind to slot 3)": 4,
+   "plus the other charge-shaped direction (blind to slot 3)": 4,
+   "minus the put-in charge direction": 2
+  },
+  "7": {
+   "plus the put-in charge direction": 1,
+   "plus the other charge-shaped direction (blind to slot 3)": 1,
+   "minus the other charge-shaped direction (blind to slot 3)": 1,
+   "minus the put-in charge direction": 1
+  }
+ },
+ "4_charge_and_arrival": {
+  "('other charge-shaped direction (blind to slot 3)', 'room in order of arrival')": 16,
+  "('other charge-shaped direction (blind to slot 3)', 'room not in order')": 112,
+  "('put-in charge direction', 'room in order of arrival')": 16,
+  "('put-in charge direction', 'room not in order')": 112
+ },
+ "4_orientations_by_(nodes first among neighbours, nodes last among neighbours)": {
+  "(1, 2)": 3,
+  "(1, 3)": 6,
+  "(2, 1)": 3,
+  "(2, 2)": 20,
+  "(2, 3)": 35,
+  "(2, 4)": 16,
+  "(3, 1)": 6,
+  "(3, 2)": 35,
+  "(3, 3)": 48,
+  "(3, 4)": 25,
+  "(3, 5)": 2,
+  "(4, 2)": 16,
+  "(4, 3)": 25,
+  "(4, 4)": 12,
+  "(4, 5)": 1,
+  "(5, 3)": 2,
+  "(5, 4)": 1
+ },
+ "5_appended": {
+  "the day is minus half of (mark times height), read in E8 (of 256)": 256,
+  "the turn of order three between two neighbouring orientations: (dimension of what it moves, roots in that plane, they are one triangle) -> cases of 2048": {
+   "(2, 6, True)": 2048
+  },
+  "out from the hub: the six roots of that plane, for each join turned over": {
+   "join 1-3": [
+    "carrier: colour carrier [] #0",
+    "carrier: colour carrier [] #1",
+    "carrier: colour carrier [] #4",
+    "carrier: colour carrier [] #5",
+    "carrier: colour carrier [] #6",
+    "carrier: colour carrier [] #7"
+   ],
+   "join 3-4": [
+    "carrier: colour carrier [] #4",
+    "carrier: colour carrier [] #7",
+    "mirror of u(first anticolour) copy 4",
+    "mirror of u(third anticolour) copy 4",
+    "u(first colour) copy 4",
+    "u(third colour) copy 4"
+   ],
+   "join 4-2": [
+    "carrier: weak carrier [] #2",
+    "carrier: weak carrier [] #3",
+    "d(first colour) copy 4",
+    "mirror of d(first anticolour) copy 4",
+    "mirror of u(first anticolour) copy 4",
+    "u(first colour) copy 4"
+   ],
+   "join 4-5": [
+    "e^c copy 4",
+    "leptoquark: one of the twelve that would turn a quark into a lepton #19",
+    "leptoquark: one of the twelve that would turn a quark into a lepton #8",
+    "mirror of e^c copy 4",
+    "mirror of u(first anticolour) copy 4",
+    "u(first colour) copy 4"
+   ],
+   "join 5-6": [
+    "e^c copy 4",
+    "mirror of e^c copy 4",
+    "mirror of nu^c copy 4",
+    "nu^c copy 4",
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (1,1)_{-1} #29",
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (1,1)_{1} #30"
+   ],
+   "join 6-7": [
+    "mirror of nu^c copy 1",
+    "mirror of nu^c copy 4",
+    "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 0, 0)) #237",
+    "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (-3, -2, -1)) #128",
+    "nu^c copy 1",
+    "nu^c copy 4"
+   ],
+   "join 7-8": [
+    "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 0, 0)) #237",
+    "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 1, 0)) #238",
+    "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (-3, -2, -1)) #128",
+    "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (1, 1, 0)) #99",
+    "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (-3, -2, -1)) #127",
+    "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (1, 0, 0)) #98"
+   ],
+   "join closing-8": [
+    "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 1, 0)) #238",
+    "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 1, 1)) #239",
+    "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (-3, -2, -1)) #127",
+    "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (1, 1, 1)) #183",
+    "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 1) onto (-3, -2, -1)) #126",
+    "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 1) onto (1, 1, 0)) #182"
+   ]
+  }
+ },
+ "6_appended_classes": {
+  "classes by the five inner joins (3-4, 4-5, 5-6, 6-7, 7-8) up to turning all five over": 16,
+  "each class is one day carried by the sixteen symmetries (node 1, node 2, top root mirrors, minus one)": true,
+  "by class": {
+   "(0, 0, 0, 0, 0)": {
+    "orientations": 16,
+    "named orders in it": [
+     "out from node 1 (the floor, storey 1)",
+     "out from node 3 (storey 3)",
+     "out from node 8 (the roof, storey 8)",
+     "out from the closing node",
+     "the tower numbering"
+    ],
+    "first part of the day": {
+     "plus the put-in charge direction": 4,
+     "plus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the put-in charge direction": 4
+    },
+    "height ranges": {
+     "6": 8,
+     "7": 4,
+     "5": 4
+    },
+    "end copies of the ladder": {
+     "(1, 3)": 8,
+     "(1, 4)": 8
+    },
+    "hub coefficient (size)": [
+     9,
+     15
+    ],
+    "room in order of arrival": 8
+   },
+   "(0, 0, 0, 0, 1)": {
+    "orientations": 16,
+    "named orders in it": [
+     "out from node 7 (storey 7)"
+    ],
+    "first part of the day": {
+     "plus the put-in charge direction": 4,
+     "plus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the put-in charge direction": 4
+    },
+    "height ranges": {
+     "5": 8,
+     "4": 8
+    },
+    "end copies of the ladder": {
+     "(1, 2)": 16
+    },
+    "hub coefficient (size)": [
+     3,
+     9
+    ],
+    "room in order of arrival": 0
+   },
+   "(0, 0, 0, 1, 0)": {
+    "orientations": 16,
+    "named orders in it": [],
+    "first part of the day": {
+     "plus the put-in charge direction": 4,
+     "plus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the put-in charge direction": 4
+    },
+    "height ranges": {
+     "4": 8,
+     "5": 4,
+     "3": 4
+    },
+    "end copies of the ladder": {
+     "(1, 2)": 16
+    },
+    "hub coefficient (size)": [
+     3,
+     9
+    ],
+    "room in order of arrival": 0
+   },
+   "(0, 0, 0, 1, 1)": {
+    "orientations": 16,
+    "named orders in it": [
+     "out from node 6 (storey 6)"
+    ],
+    "first part of the day": {
+     "plus the put-in charge direction": 4,
+     "plus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the put-in charge direction": 4
+    },
+    "height ranges": {
+     "4": 8,
+     "3": 8
+    },
+    "end copies of the ladder": {
+     "(1, 4)": 8,
+     "(1, 3)": 8
+    },
+    "hub coefficient (size)": [
+     3
+    ],
+    "room in order of arrival": 0
+   },
+   "(0, 0, 1, 0, 0)": {
+    "orientations": 16,
+    "named orders in it": [],
+    "first part of the day": {
+     "plus the put-in charge direction": 4,
+     "plus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the put-in charge direction": 4
+    },
+    "height ranges": {
+     "4": 8,
+     "5": 4,
+     "3": 4
+    },
+    "end copies of the ladder": {
+     "(1, 3)": 8,
+     "(1, 4)": 8
+    },
+    "hub coefficient (size)": [
+     3,
+     9
+    ],
+    "room in order of arrival": 0
+   },
+   "(0, 0, 1, 0, 1)": {
+    "orientations": 16,
+    "named orders in it": [],
+    "first part of the day": {
+     "plus the put-in charge direction": 4,
+     "plus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the put-in charge direction": 4
+    },
+    "height ranges": {
+     "3": 8,
+     "2": 8
+    },
+    "end copies of the ladder": {
+     "(1, 2)": 16
+    },
+    "hub coefficient (size)": [
+     3
+    ],
+    "room in order of arrival": 0
+   },
+   "(0, 0, 1, 1, 0)": {
+    "orientations": 16,
+    "named orders in it": [],
+    "first part of the day": {
+     "plus the put-in charge direction": 4,
+     "plus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the put-in charge direction": 4
+    },
+    "height ranges": {
+     "3": 8,
+     "2": 8
+    },
+    "end copies of the ladder": {
+     "(1, 2)": 16
+    },
+    "hub coefficient (size)": [
+     3
+    ],
+    "room in order of arrival": 0
+   },
+   "(0, 0, 1, 1, 1)": {
+    "orientations": 16,
+    "named orders in it": [
+     "out from node 5 (storey 5)"
+    ],
+    "first part of the day": {
+     "plus the put-in charge direction": 4,
+     "plus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the put-in charge direction": 4
+    },
+    "height ranges": {
+     "4": 8,
+     "3": 8
+    },
+    "end copies of the ladder": {
+     "(1, 4)": 8,
+     "(1, 3)": 8
+    },
+    "hub coefficient (size)": [
+     3,
+     9
+    ],
+    "room in order of arrival": 8
+   },
+   "(0, 1, 0, 0, 0)": {
+    "orientations": 16,
+    "named orders in it": [],
+    "first part of the day": {
+     "minus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the put-in charge direction": 4,
+     "plus the put-in charge direction": 4,
+     "plus the other charge-shaped direction (blind to slot 3)": 4
+    },
+    "height ranges": {
+     "4": 8,
+     "5": 4,
+     "3": 4
+    },
+    "end copies of the ladder": {
+     "(1, 3)": 8,
+     "(1, 4)": 8
+    },
+    "hub coefficient (size)": [
+     3,
+     9
+    ],
+    "room in order of arrival": 8
+   },
+   "(0, 1, 0, 0, 1)": {
+    "orientations": 16,
+    "named orders in it": [],
+    "first part of the day": {
+     "minus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the put-in charge direction": 4,
+     "plus the put-in charge direction": 4,
+     "plus the other charge-shaped direction (blind to slot 3)": 4
+    },
+    "height ranges": {
+     "3": 8,
+     "2": 8
+    },
+    "end copies of the ladder": {
+     "(1, 2)": 16
+    },
+    "hub coefficient (size)": [
+     3
+    ],
+    "room in order of arrival": 0
+   },
+   "(0, 1, 0, 1, 0)": {
+    "orientations": 16,
+    "named orders in it": [
+     "the class of five first",
+     "the class of four first"
+    ],
+    "first part of the day": {
+     "minus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the put-in charge direction": 4,
+     "plus the put-in charge direction": 4,
+     "plus the other charge-shaped direction (blind to slot 3)": 4
+    },
+    "height ranges": {
+     "3": 6,
+     "2": 8,
+     "1": 2
+    },
+    "end copies of the ladder": {
+     "(1, 2)": 16
+    },
+    "hub coefficient (size)": [
+     3
+    ],
+    "room in order of arrival": 0
+   },
+   "(0, 1, 0, 1, 1)": {
+    "orientations": 16,
+    "named orders in it": [],
+    "first part of the day": {
+     "minus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the put-in charge direction": 4,
+     "plus the put-in charge direction": 4,
+     "plus the other charge-shaped direction (blind to slot 3)": 4
+    },
+    "height ranges": {
+     "4": 4,
+     "3": 8,
+     "2": 4
+    },
+    "end copies of the ladder": {
+     "(1, 4)": 8,
+     "(1, 3)": 8
+    },
+    "hub coefficient (size)": [
+     3,
+     9
+    ],
+    "room in order of arrival": 0
+   },
+   "(0, 1, 1, 0, 0)": {
+    "orientations": 16,
+    "named orders in it": [],
+    "first part of the day": {
+     "minus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the put-in charge direction": 4,
+     "plus the put-in charge direction": 4,
+     "plus the other charge-shaped direction (blind to slot 3)": 4
+    },
+    "height ranges": {
+     "3": 12,
+     "2": 4
+    },
+    "end copies of the ladder": {
+     "(1, 3)": 8,
+     "(1, 4)": 8
+    },
+    "hub coefficient (size)": [
+     3
+    ],
+    "room in order of arrival": 0
+   },
+   "(0, 1, 1, 0, 1)": {
+    "orientations": 16,
+    "named orders in it": [],
+    "first part of the day": {
+     "minus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the put-in charge direction": 4,
+     "plus the put-in charge direction": 4,
+     "plus the other charge-shaped direction (blind to slot 3)": 4
+    },
+    "height ranges": {
+     "4": 4,
+     "3": 8,
+     "2": 4
+    },
+    "end copies of the ladder": {
+     "(1, 2)": 16
+    },
+    "hub coefficient (size)": [
+     3,
+     9
+    ],
+    "room in order of arrival": 0
+   },
+   "(0, 1, 1, 1, 0)": {
+    "orientations": 16,
+    "named orders in it": [],
+    "first part of the day": {
+     "minus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the put-in charge direction": 4,
+     "plus the put-in charge direction": 4,
+     "plus the other charge-shaped direction (blind to slot 3)": 4
+    },
+    "height ranges": {
+     "4": 8,
+     "3": 8
+    },
+    "end copies of the ladder": {
+     "(1, 2)": 16
+    },
+    "hub coefficient (size)": [
+     3,
+     9
+    ],
+    "room in order of arrival": 0
+   },
+   "(0, 1, 1, 1, 1)": {
+    "orientations": 16,
+    "named orders in it": [
+     "out from node 2 (storey 2)",
+     "out from node 4 (the hub, storey 4)"
+    ],
+    "first part of the day": {
+     "minus the other charge-shaped direction (blind to slot 3)": 4,
+     "minus the put-in charge direction": 4,
+     "plus the put-in charge direction": 4,
+     "plus the other charge-shaped direction (blind to slot 3)": 4
+    },
+    "height ranges": {
+     "6": 4,
+     "5": 8,
+     "4": 4
+    },
+    "end copies of the ladder": {
+     "(1, 4)": 8,
+     "(1, 3)": 8
+    },
+    "hub coefficient (size)": [
+     9,
+     15
+    ],
+    "room in order of arrival": 8
+   }
+  }
+ }
+}

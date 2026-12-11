@@ -1,0 +1,36 @@
+{
+ "started": 1796657208.8429282,
+ "parts": {
+  "test1_n3": {
+   "done": 1200,
+   "of": 1200,
+   "secs": 0.1,
+   "stage": "done"
+  },
+  "test1_n4_random": {
+   "stage": "done",
+   "secs": 21.7
+  },
+  "test23": {
+   "stage": "done",
+   "secs": 0.1
+  },
+  "test1_n4_structured": {
+   "stage": "done",
+   "secs": 47.4
+  },
+  "test1_n5_random": {
+   "stage": "done",
+   "secs": 106.8
+  },
+  "test1_n5_structured": {
+   "stage": "done",
+   "secs": 162.3
+  },
+  "all": {
+   "stage": "done",
+   "secs": 240
+  }
+ },
+ "now": 1796657688.6705248
+}

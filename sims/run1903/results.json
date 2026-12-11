@@ -1,0 +1,161 @@
+{
+ "order_W_theta": 30,
+ "theta_day": {
+  "b": [
+   3,
+   6,
+   8,
+   15,
+   10,
+   6,
+   3,
+   1
+  ],
+  "bb": 30
+ },
+ "a_net_hist": {
+  "-6": 5,
+  "-5": 6,
+  "-4": 15,
+  "-3": 20,
+  "-2": 30,
+  "-1": 30,
+  "0": 28,
+  "1": 30,
+  "2": 30,
+  "3": 20,
+  "4": 15,
+  "5": 6,
+  "6": 5
+ },
+ "b_orders": {
+  "8": 30,
+  "12": 60,
+  "14": 30,
+  "18": 30,
+  "20": 30,
+  "24": 30,
+  "30": 30
+ },
+ "b_norms": {
+  "30": 30,
+  "46": 30,
+  "68": 30,
+  "78": 30,
+  "118": 30,
+  "162": 30,
+  "244": 30,
+  "472": 30
+ },
+ "distinct_rows_F": 240,
+ "rank_F": 8,
+ "orient": {
+  "orders": {
+   "30": 256
+  },
+  "distinct_b": 256
+ },
+ "fours_p-1": 0,
+ "fours_p1": 241920,
+ "fours_p0": 1965600,
+ "frames": 2025,
+ "frame_fours": 122850,
+ "ortho_span_classes": {
+  "8": 113400,
+  "24": 9450
+ },
+ "orient_fours_p-30": 0,
+ "orient_fours_p-29": 0,
+ "orient_fours_p-27": 0,
+ "orient_fours_p-26": 0,
+ "orient_fours_p-25": 0,
+ "orient_fours_p-24": 0,
+ "orient_fours_p-23": 0,
+ "orient_fours_p-22": 0,
+ "orient_fours_p-21": 0,
+ "orient_fours_p-20": 0,
+ "orient_fours_p-19": 0,
+ "orient_fours_p-18": 0,
+ "orient_fours_p-17": 0,
+ "orient_fours_p-16": 0,
+ "orient_fours_p-15": 0,
+ "orient_fours_p-14": 0,
+ "orient_fours_p-13": 0,
+ "orient_fours_p-12": 0,
+ "orient_fours_p-11": 0,
+ "orient_fours_p-10": 0,
+ "orient_fours_p-9": 0,
+ "orient_fours_p-8": 64,
+ "orient_fours_p-7": 0,
+ "orient_fours_p-6": 0,
+ "orient_fours_p-5": 0,
+ "orient_fours_p-4": 0,
+ "orient_fours_p-3": 0,
+ "orient_fours_p-2": 128,
+ "orient_fours_p-1": 0,
+ "orient_fours_p0": 512,
+ "orient_fours_p1": 0,
+ "orient_fours_p2": 0,
+ "orient_fours_p3": 0,
+ "orient_fours_p4": 64,
+ "orient_fours_p5": 0,
+ "orient_fours_p6": 0,
+ "orient_fours_p7": 0,
+ "orient_fours_p8": 0,
+ "orient_fours_p9": 0,
+ "orient_fours_p10": 64,
+ "orient_fours_p11": 0,
+ "orient_fours_p12": 0,
+ "orient_fours_p13": 0,
+ "orient_fours_p14": 0,
+ "orient_fours_p15": 0,
+ "orient_fours_p16": 0,
+ "orient_fours_p17": 0,
+ "orient_fours_p18": 0,
+ "orient_fours_p19": 0,
+ "orient_fours_p20": 0,
+ "orient_fours_p21": 0,
+ "orient_fours_p22": 0,
+ "orient_fours_p23": 0,
+ "orient_fours_p24": 0,
+ "orient_fours_p25": 0,
+ "orient_fours_p26": 0,
+ "orient_fours_p27": 0,
+ "orient_fours_p29": 0,
+ "best_p=1": {
+  "n240": 1175,
+  "n": 4000,
+  "rank4": 4000
+ },
+ "best_p=0": {
+  "n240": 2102,
+  "n": 4000,
+  "rank4": 4000
+ },
+ "best_p=0 in frames": {
+  "n240": 2149,
+  "n": 4000,
+  "rank4": 4000
+ },
+ "reading_p=1": {
+  "rest": 6,
+  "light": 0,
+  "time": 148,
+  "space": 92,
+  "distinct": 240
+ },
+ "reading_p=0": {
+  "rest": 4,
+  "light": 2,
+  "time": 200,
+  "space": 38,
+  "distinct": 240
+ },
+ "reading_p=0 in frames": {
+  "rest": 6,
+  "light": 2,
+  "time": 168,
+  "space": 70,
+  "distinct": 240
+ }
+}

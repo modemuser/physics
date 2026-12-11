@@ -1,0 +1,24 @@
+tau_j (root coordinates): {1: ('1/2', '1', '1', '3/2', '1', '1', '0', '0'), 2: ('1/2', '1', '1', '3/2', '1', '1', '1', '0'), 3: ('1/2', '1', '1', '3/2', '1', '1', '1', '1'), 4: ('-3/2', '-2', '-3', '-9/2', '-4', '-3', '-2', '-1')}
+Gram <tau_i, tau_j>: [[Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)]]
+r+_{jk} = tau_j + tau_k for all six pairs: True
+u = (1/2) sum tau: ('0', '1/2', '0', '0', '-1/2', '0', '0', '0')  <u,u> = 1 ; <tau_j, u> = [Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)]
+t_j = tau_j - u/2: Gram [[Fraction(3, 4), Fraction(-1, 4), Fraction(-1, 4), Fraction(-1, 4)], [Fraction(-1, 4), Fraction(3, 4), Fraction(-1, 4), Fraction(-1, 4)], [Fraction(-1, 4), Fraction(-1, 4), Fraction(3, 4), Fraction(-1, 4)], [Fraction(-1, 4), Fraction(-1, 4), Fraction(-1, 4), Fraction(3, 4)]] ; sum t = ('0', '0', '0', '0', '0', '0', '0', '0')
+pair sums t_j + t_k (the octahedron): Gram over the six: [[Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(-1, 1)], [Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)], [Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)]]
+tau_j in the E8 lattice (integer root coordinates): {1: False, 2: False, 3: False, 4: False} ; pairings of tau_1 with the 240 roots, values: [Fraction(-1, 1), Fraction(-1, 2), Fraction(0, 1), Fraction(1, 2), Fraction(1, 1)]
+u in the lattice: False ; pairings of u with roots: [Fraction(-1, 1), Fraction(-1, 2), Fraction(0, 1), Fraction(1, 2), Fraction(1, 1)]
+the day on the copies: <b, tau_j> = [Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-2, 1)] ; <b, u> = -1 ; <b, t_j> = [Fraction(3, 2), Fraction(1, 2), Fraction(-1, 2), Fraction(-3, 2)]
+|P b|^2 on span(tau) = 6 ; |b|^2 = 30 ; ratio 1/5
+check f(r+_jk) = <b,tau_j> + <b,tau_k>: {'12': (Fraction(1, 1), Fraction(1, 1)), '13': (Fraction(0, 1), Fraction(0, 1)), '14': (Fraction(-1, 1), Fraction(-1, 1)), '23': (Fraction(-1, 1), Fraction(-1, 1)), '24': (Fraction(-2, 1), Fraction(-2, 1)), '34': (Fraction(-3, 1), Fraction(-3, 1))}
+  <tau_1, members of copy c> (sets): {1: [Fraction(1, 2), Fraction(1, 1)], 2: [Fraction(-1, 2), Fraction(0, 1)], 3: [Fraction(-1, 2), Fraction(0, 1)], 4: [Fraction(-1, 2), Fraction(0, 1)]}
+  <tau_2, members of copy c> (sets): {1: [Fraction(-1, 2), Fraction(0, 1)], 2: [Fraction(1, 2), Fraction(1, 1)], 3: [Fraction(-1, 2), Fraction(0, 1)], 4: [Fraction(-1, 2), Fraction(0, 1)]}
+  <tau_3, members of copy c> (sets): {1: [Fraction(-1, 2), Fraction(0, 1)], 2: [Fraction(-1, 2), Fraction(0, 1)], 3: [Fraction(1, 2), Fraction(1, 1)], 4: [Fraction(-1, 2), Fraction(0, 1)]}
+  <tau_4, members of copy c> (sets): {1: [Fraction(-1, 2), Fraction(0, 1)], 2: [Fraction(-1, 2), Fraction(0, 1)], 3: [Fraction(-1, 2), Fraction(0, 1)], 4: [Fraction(1, 2), Fraction(1, 1)]}
+  <tau_j, carrier roots>: [Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1)]
+
+sum_alpha f^2 = 1800 = 2 h |b|^2 with h = 30: 1800 ; rms(f)/|b| = sqrt(2/rank) = 1/2
+(10,6) roots: 60 (counted as 'triplet' + Higgs-shaped)
+
+E12 links: w.w = -12 = sum_{i != j} n_i.n_j over 12 ordered pairs; <n_j, w> = [-3, -3, -3, -3]
+time part of each link alpha = -<n_j, w>/sqrt12 = sqrt(3)/2 ; spatial |s_j|^2 = alpha^2 = 3/4 ; s_i.s_j = n_i.n_j + alpha^2 = -1/4
+E8 copies: axis part of tau_j along u = 1/2 (Euclidean), spatial t_j: |t|^2 = 3/4, t_i.t_j = -1/4: the SAME tetrahedron as E12's s_j
+pair sums: E8 tau_j + tau_k = r+_jk, norm +2 (u part 1, space part norm 1); E12 n_j + n_k, norm -2 (time part sqrt3, space part norm 1)

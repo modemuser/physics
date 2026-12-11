@@ -1,0 +1,79 @@
+\section{A bit is an inner product of two roots: over a day the products add to the product of the two day sums}\label{bit-is-a-meeting}
+
+The last section gave each root a clock. This one looks at what the clock reads: the bit a root leaves on a tick is an inner product of two roots, so it is a meeting, and over a day the meetings of two roots add to the product of their day sums. The statements are about E8 alone, and most are theorems in Lean. The one sentence we read into them, that a bit is a meeting of two $\chi$, is stated at the end of the section, together with what stays open.
+
+\textbf{The bit.} On each tick a root of E8 leaves a whole number, its inner product with the highest root $\theta$ after $t$ ticks:
+
+\[g_t(\alpha) = \langle W^t\alpha,\ \theta\rangle \in \{0, \pm1, \pm2\}, \qquad W^{30} = 1 .\]
+
+\textbf{The bit is a meeting.} The root $\theta$ that reads the bit is itself one of the 240 roots, so the bit is one case of a product of two roots, the meeting $M_t(a, c) = \langle W^t a, c\rangle$. For all $240 \times 240$ pairs and all thirty ticks it lies between $-2$ and $2$.
+
+\textbf{A day of meetings.} The thirty powers of the tick add to a table of rank one, and so the meetings of a day add to a product:
+
+\[\sum_{t=0}^{29} W^t = b\,(G b)^{\mathsf T}, \qquad \sum_{t=0}^{29} M_t(a, c) = f(a)\,f(c),\]
+
+with $G$ the Gram matrix of the simple roots and $b$ the day vector. The second equation holds for every pair of vectors of the lattice, not only for roots. Both are theorems in Lean \mk{CRY-1644}.
+
+\textbf{Three more statements.} Three more statements stand beside it, each in Lean. Every root has a nonzero product with exactly 114 of the 240 roots, the share $19/40$ \mk{CRY-1645}. Over a day only the day sum stays: the sums of every component on the three rings of the tick vanish \mk{CRY-1646}. And the 256 orders in which the nine reflections can be taken give one tick up to an element that fixes $\theta$, so a bit in any order is the standard bit of a carried vector \mk{CRY-1643}.
+
+\textbf{What we read into it.} What we read into this is one sentence: a bit is a meeting of two $\chi$, of which the reader's root is one.
+
+\paragraph{The structure: a bit and a meeting}
+The tick on E8 is the linear part $W$ of the product of the nine simple reflections of affine E8 (section 'Thirty from three arms'). A day is thirty ticks, and $W^{30} = 1$ \mk{CRY-053}. The bit is defined above; on the stack of frames a tick moves a root's level by minus its bit (section 'Seven classes of counts'). The Lean files index the bit one tick later than the formula above; the statements are the same \mk{CRY-1586}.
+
+Stepping a vector by the tick shifts its sequence of bits by one, $g_t(W\alpha) = g_{t+1}(\alpha)$, and the 240 sequences of thirty bits are pairwise different. Both are theorems \mk{CRY-1480}.
+
+For two roots $a$ and $c$ the meeting $M_t(a, c)$ takes the values $-2, \dots, 2$ on all $1{,}728{,}000$ triples (a theorem); a recount gives 7,200 triples at each of $\pm2$, 403,200 at each of $\pm1$ and 907,200 at $0$ \mk{CRY-1644}.
+
+\paragraph{Over a day}
+The tick has one fixed line, that of $b$, and thirty times the projection on it is $\sum_t W^t$. Hence for any two lattice vectors
+
+\[\sum_{t=0}^{29} \langle W^t a, c\rangle = \langle a, b\rangle\,\langle b, c\rangle = f(a)\,f(c) \qquad \text{(Lean) [CRY-1644]} .\]
+
+With $c = \theta$ this is the day sum of the bits, since $f(\theta) = 1$. With $c = a$ it says a root's meetings with itself add to $f(a)^2$. Computed exactly, and not in Lean: the squares of the meetings of a day add to a sum of four terms, one for the steady part and one for each of the rings of two, three and five, so the phases of two roots on the rings fix when in the day they meet, not how often \mk{CRY-1562}.
+
+That nothing else is steady is a theorem too. The day vector is perpendicular to the images of the three ring projections, so for every vector $r$ and every $v$
+
+\[\sum_{t=0}^{29} \langle W^t r,\ P_p v\rangle = 0 \qquad (p = 2, 3, 5),\]
+
+and with the labels of the tick's own frame the day's sums of weak isospin and of each colour weight vanish. Only the day sum, which those labels call hypercharge ($Y = -f/6$), stays (Lean) \mk{CRY-1646}.
+
+\paragraph{Every root meets 114}
+For every root $a$ the products $\langle a, c\rangle$ over the 240 roots $c$ are
+
+\begin{center}\begin{tabular}{p{0.5\linewidth}lllll}\hline
+product & $2$ & $1$ & $0$ & $-1$ & $-2$ \\ \hline
+number of roots & 1 & 56 & 126 & 56 & 1 \\
+\hline\end{tabular}\end{center}
+
+so $a$ has a nonzero product with $114$ roots, the share $114/240 = 19/40$ (Lean) \mk{CRY-1645}. This is a textbook property of the root system: the 126 are the roots of the $E_7$ perpendicular to $a$. On a given tick the bits of the 240 roots are their products with one root, which gives the count of 126 empty to 114 carrying over all roots on every tick \mk{CRY-1106}. As a share of ticks for one pair of roots through the day the statement needs one more step, that the tick permutes the roots, and is not written as a theorem \mk{CRY-1645}.
+
+\paragraph{Who meets whom}
+With the names of the tick's own labels (section 'Seven classes of counts'), computed exactly on all pairs and ticks \mk{CRY-1562}:
+
+\begin{itemize}
+\item a quark meets the six gluon roots on two ticks in three; a lepton never meets a gluon;
+\item a doublet meets the two W roots on every tick; a right-handed singlet never;
+\item a root returns to itself after 2 ticks (the W), 3 (the gluons), 5 (the right-handed electrons and the twenty neutral roots), 6 (the X), 10 (the lepton doublets), 15 (the right-handed quarks) or 30 (the quark doublets);
+\item only the two W roots are carried to their own opposites, after one tick.
+\end{itemize}
+These shares are counts of ticks. Nothing here turns one into the strength of a coupling.
+
+\paragraph{The 256 orders}
+The nine reflections can be multiplied in different orders. Two orders that agree at every join of the diagram, on which of the two neighbours comes first, give the same element (a theorem by induction) \mk{CRY-258}, which leaves $2^8 = 256$ orders, one for each orientation of the eight joins. In each of them the linear part has order 30 (computed exactly) \mk{CRY-246}.
+
+For each of the 256 an explicit product $G$ of at most 23 letters, taken from the reflections of nodes 1 to 7 and minus the reflection in $\theta$, keeps the form, fixes $\theta$ and carries that order's tick $W_o$ to the standard one:
+
+\[G^{-1} W_o\, G = W, \qquad \langle W_o^{\,t}\, r,\ \theta\rangle = \langle W^t\, G^{-1} r,\ \theta\rangle \quad \text{for every } r \text{ and } t \qquad \text{(Lean) [CRY-1643]} .\]
+
+So the 240 sequences of bits are the same collection in every order. Every fact that names no root holds in all 256 orders: the characteristic polynomial, the lengths of the rings, the seven classes of counts with their sizes, the four waves. Which roots sit in which class is carried by $G$; 128 different partitions occur, an order and its reverse sharing one (computed exactly) \mk{CRY-1560}. The names of the kinds are defined in the standard order.
+
+\paragraph{The reading}
+The structure is a product of two roots, summed over a day. We read each root as a $\chi$ and the product as their meeting: a bit is a meeting of two $\chi$, and the root that reads it is one of them \mk{CRY-1562}. With $b$ minus the sum of five roots (section 'The five $\chi$'), the day's product $f(a) f(c)$ is then the number of the five that $a$ meets times the number that $c$ meets.
+
+\paragraph{What is open}
+\begin{itemize}
+\item What is counted at a meeting. The shares of meetings are shares of ticks; no statement turns one into a coupling's strength.
+\item Not in Lean: that the conjugating elements lie in the Weyl group (128 of the 256 words use minus the reflection in $\theta$); the label-free facts as statements about every order; the meeting shares by kind, the return times and the sum of squared meetings.
+\item The share $19/40$ as a share of ticks for one pair of roots through the day.
+\end{itemize}

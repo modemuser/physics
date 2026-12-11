@@ -1,0 +1,13 @@
+g = 0.58180; cell = 1.3110 Planck lengths = 2.119e-35 m; tick = 7.068e-44 s; heaviest one-site body = 1.1981 Planck masses = 2.608e-08 kg
+smallest body: far mass 0.9139 cells = 1.1981 Planck lengths (G m/c^2 of 1.1981 Planck masses: the same body)
+electron: mass angle 5.487e-23 a tick; drawn 2.863e+22 times larger than the smallest body = 6.066e-13 m (a quarter of its Compton wavelength 6.066e-13 m); unequal fall 1.5e-45; limiting speed below light's by 5.0e-46
+proton: mass angle 1.008e-19 a tick; drawn 1.559e+19 times larger than the smallest body = 3.304e-16 m (a quarter of its Compton wavelength 3.304e-16 m); unequal fall 5.1e-39; limiting speed below light's by 1.7e-39
+old step, electron of 1e+12 eV along a body diagonal: odd part of the speed 4.1e-17; the mass's own part m^2/2p^2 = 1.3e-13
+old step, electron of 1e+13 eV along a body diagonal: odd part of the speed 4.1e-16; the mass's own part m^2/2p^2 = 1.3e-15
+old step, electron of 1e+15 eV along a body diagonal: odd part of the speed 4.1e-14; the mass's own part m^2/2p^2 = 1.3e-19
+   the two are equal at 1.47e+13 eV
+field's waves, a gravitational wave of 100 Hz: slower along a body diagonal by 1.1e-82
+field's waves, light of 500 nm: slower along a body diagonal by 3.9e-57
+field's waves, a gamma ray of 1e15 eV: slower along a body diagonal by 6.4e-28
+swelling today: H = 1.6e-61 a tick, so h = 7.8e-62: each tick is marked with that chance a tick
+the Sun: 6.969e+37 cells of mass; heat pi M/8 = 2.737e+37 bits a tick = 3.872e+80 bits a second; times pi G0 = 1.695e+81 of phase a second (m c^2/hbar = 1.695e+81)

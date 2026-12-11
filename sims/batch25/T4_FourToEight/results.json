@@ -1,0 +1,37 @@
+{
+  "storey_res": {
+    "1": {
+      "distinct_240": 5,
+      "distinct_64_matter": 3
+    },
+    "2": {
+      "distinct_240": 13,
+      "distinct_64_matter": 9
+    },
+    "3": {
+      "distinct_240": 29,
+      "distinct_64_matter": 12
+    },
+    "4": {
+      "distinct_240": 51,
+      "distinct_64_matter": 16
+    },
+    "5": {
+      "distinct_240": 83,
+      "distinct_64_matter": 16
+    },
+    "6": {
+      "distinct_240": 127,
+      "distinct_64_matter": 32
+    },
+    "7": {
+      "distinct_240": 183,
+      "distinct_64_matter": 48
+    },
+    "8": {
+      "distinct_240": 240,
+      "distinct_64_matter": 64
+    }
+  },
+  "ra_mixed_p15": 43
+}

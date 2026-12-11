@@ -1,0 +1,40 @@
+\section{The roots of each storey built by meetings}\label{roots-by-meetings}
+
+We build the roots of E8 from the form alone. Two vectors of inner product $-1$ combine to their sum, and the smallest set that holds the first $n$ simple roots and their negatives and is closed under this product is exactly the root system of the storey $E_n$. The section also counts the root lines and ends with two results on mixing in twos, which exclude a three-way mixing but do not select two.
+
+\paragraph{Nodes and storeys}
+Number the nodes of E8 in Bourbaki's order: nodes 1, 3, 4, 5, 6, 7, 8 form a chain and node 2 hangs on node 4, the one node with three neighbours. Write $\alpha_1, \dots, \alpha_8$ for the simple roots, $\langle\cdot,\cdot\rangle$ for the form given by the Cartan matrix, so that $\langle \alpha_i, \alpha_i\rangle = 2$ and $\langle \alpha_i, \alpha_j\rangle = -1$ when nodes $i$ and $j$ are joined, and $c_i(\beta)$ for the coefficient of a root $\beta = \sum_i c_i(\beta)\,\alpha_i$ on node $i$.
+
+The \textbf{storey} $E_n$, for $0 \le n \le 8$, is the sub-diagram on the first $n$ nodes together with its root system $\Phi(E_n)$; $E_0$ is empty. Climbing from $E_1$ to $E_8$ passes through the types
+
+\[A_1,\quad A_1 + A_1,\quad A_2 + A_1,\quad A_4,\quad D_5,\quad E_6,\quad E_7,\quad E_8 ,\]
+
+with $0, 2, 4, 8, 20, 40, 72, 126, 240$ roots for $n = 0, \dots, 8$. The roots that are new at each step number
+
+\[2,\ 2,\ 4,\ 12,\ 20,\ 32,\ 54,\ 114;\]
+
+they add to 240, and with the rank the dimension is $240 + 8 = 248$, proved on an earlier formalisation as facts of E8 alone \mk{L MAT-046}. All of this is E8's own and textbook. The diagram and the order of its nodes are taken as given \mk{CRY-026}.
+
+\paragraph{The roots from the form alone}
+Define a product using nothing but the form: two vectors \textbf{meet} when they pair to $-1$, and the meeting gives their sum. No list of roots and no test for being a root enters the definition. The theorem is that this product, started from the simple roots of a storey and their negatives, builds that storey's roots and nothing more:
+
+\[\Big\langle \pm\alpha_1, \dots, \pm\alpha_n \Big\rangle_{\text{meet}} \;=\; \Phi(E_n), \qquad n = 1, \dots, 8 ,\]
+
+where the left side is the smallest set holding the seed and closed under meeting \mk{L CRY-040}. The proof is short in idea: the sum of two vectors of length two that pair to $-1$ has length $2 + 2 - 2 = 2$, so the closure stays among the roots; and every root is a simple root or a lower root plus or minus a simple root, a step that is always a meeting. Three small facts make the word fit. A meeting never changes length. A vector never meets itself or its negative. If $a$ meets $b$ and gives $c$, then $c$ meets $-a$ and gives back $b$. On roots, pairing to $-1$ is the same as having a root for a sum, so the closure agrees with the one that asks for the sum to be a root, which would have assumed the 240; an earlier wording of the product by membership in E8's roots was circular, and the form-only definition replaces it \mk{CRY-040, CRY-037}. This is the textbook construction of a root system from its simple roots, written with the form alone.
+
+\paragraph{The first storey and the root lines}
+The first storey is a single root line, $\{\alpha_1, -\alpha_1\}$. Every root of E8 is the image of $\alpha_1$ under a product of the eight simple reflections, so the 240 roots are one Weyl orbit, and the 120 root lines are all images of the first \mk{L CRY-036}. The chapter on the chronon reads a $\chi$ as such a pair; that is a naming, and nothing below depends on it. Seen from any one root, the 240 pair with it as
+
+\[\langle \beta, \gamma \rangle = 2, 1, 0, -1, -2 \quad\text{for}\quad 1, 56, 126, 56, 1 \text{ roots } \gamma .\]
+
+On root lines the product becomes a partial product. Two lines meet, for some choice of signs, exactly when their roots pair to $\pm 1$; then of the four sums $\pm\beta \pm \gamma$ exactly two are roots, a root and its negative, so a meeting of two lines gives exactly one line, and it meets both and gives each back from the other \mk{L CRY-062}. Each line meets 56 others and is orthogonal to 63; there are 3360 meetings, and the lines fall into 1120 triples, each the product of any two of its members, 28 through every line. These triples are E8's 1120 subsystems of type $A_2$, a textbook fact. Storey by storey the lines number $0, 1, 2, 4, 10, 20, 36, 63, 120$ and the triples $0, 0, 0, 1, 10, 40, 120, 336, 1120$: the first triple appears in $E_3$, the first storey with an $A_2$ \mk{CRY-062}.
+
+\paragraph{Mixing in twos}
+A second question at the bottom of the climb is how many channels one step may mix. We take a mixing of $n$ channels in whole numbers to be an integer matrix with
+
+\[M^{\mathsf T} M = n\,\mathbb 1 ;\]
+
+this class of matrices is assumed. Then $n = 2$ has exactly the sum and the difference, $\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$, up to signs and order; $n = 3$ has none; an odd $n$ has none unless it is a square; and with entries $\pm 1$ only, $n \ge 3$ needs $4 \mid n$ \mk{L BOT-397}. Such matrices exist at every power of two and at 12. Separately, products of the two-by-two Hadamard step $\tfrac{1}{\sqrt 2}\begin{pmatrix} 1 & 1 \\ 1 & -1\end{pmatrix}$, at angle $\pi/4$ and itself assumed, permutations and sign changes give the Grover diffusion $(2/n)J - \mathbb 1$ on $n$ channels, with $J$ the matrix of ones, only when $n$ is a power of two \mk{L BOT-351}. Both results were proved on an earlier formalisation. They exclude a three-way mixing; they do not single out two over four, eight or twelve.
+
+\paragraph{What stays open}
+What in the model selects mixing in twos is open. So is anything about which meetings happen, when, or in what order: the theorems here are statements about the set of roots, not about a process.

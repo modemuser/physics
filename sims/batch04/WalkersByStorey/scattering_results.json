@@ -1,0 +1,158 @@
+{
+  "obstruction": {
+    "1": {
+      "n_forward_links": 2,
+      "radon_hurwitz_max_anticommuting": 1,
+      "possible_d_units_on_Rn": true,
+      "obstruction": "none (division algebra)"
+    },
+    "2": {
+      "n_forward_links": 3,
+      "radon_hurwitz_max_anticommuting": 0,
+      "possible_d_units_on_Rn": false,
+      "obstruction": "n = d+1 is odd: det(L^2) = -1 != det(L)^2 >= 0"
+    },
+    "3": {
+      "n_forward_links": 4,
+      "radon_hurwitz_max_anticommuting": 3,
+      "possible_d_units_on_Rn": true,
+      "obstruction": "none (division algebra)"
+    },
+    "4": {
+      "n_forward_links": 5,
+      "radon_hurwitz_max_anticommuting": 0,
+      "possible_d_units_on_Rn": false,
+      "obstruction": "n = d+1 is odd: det(L^2) = -1 != det(L)^2 >= 0"
+    },
+    "5": {
+      "n_forward_links": 6,
+      "radon_hurwitz_max_anticommuting": 1,
+      "possible_d_units_on_Rn": false,
+      "obstruction": "n = 6: P = L_1..L_5 commutes with L_a and P^2 = -I_6, making L_1, L_2 anticommuting C-linear on C^3 (odd dim 3)"
+    },
+    "6": {
+      "n_forward_links": 7,
+      "radon_hurwitz_max_anticommuting": 0,
+      "possible_d_units_on_Rn": false,
+      "obstruction": "n = d+1 is odd: det(L^2) = -1 != det(L)^2 >= 0"
+    },
+    "7": {
+      "n_forward_links": 8,
+      "radon_hurwitz_max_anticommuting": 7,
+      "possible_d_units_on_Rn": true,
+      "obstruction": "none (division algebra)"
+    },
+    "8": {
+      "n_forward_links": 9,
+      "radon_hurwitz_max_anticommuting": 0,
+      "possible_d_units_on_Rn": false,
+      "obstruction": "n = d+1 is odd: det(L^2) = -1 != det(L)^2 >= 0"
+    }
+  },
+  "scattering_walks": {
+    "1": {
+      "d": 1,
+      "q_forward_links": 2,
+      "total_links": 4,
+      "exact_charpoly": "(lam - 1)^1 * (lam + 1)^1 * (lam^2 - 2*F_1(p)*lam + 1)",
+      "F_expr": "(1/2) * sum_{j=0}^1 cos(p_j)",
+      "flat_bands_0": 1,
+      "flat_bands_pi": 1,
+      "moving_scalar_bands": 2,
+      "simplex_speed_exact": "1/sqrt(2)",
+      "simplex_speed_numeric": 0.7071067811865475,
+      "max_isotropy_speed_err_eps_1e4": 9.132694600566538e-13
+    },
+    "2": {
+      "d": 2,
+      "q_forward_links": 3,
+      "total_links": 6,
+      "exact_charpoly": "(lam - 1)^2 * (lam + 1)^2 * (lam^2 - 2*F_2(p)*lam + 1)",
+      "F_expr": "(1/3) * sum_{j=0}^2 cos(p_j)",
+      "flat_bands_0": 2,
+      "flat_bands_pi": 2,
+      "moving_scalar_bands": 2,
+      "simplex_speed_exact": "1/sqrt(3)",
+      "simplex_speed_numeric": 0.5773502691896258,
+      "max_isotropy_speed_err_eps_1e4": 4.110600748674642e-11
+    },
+    "3": {
+      "d": 3,
+      "q_forward_links": 4,
+      "total_links": 8,
+      "exact_charpoly": "(lam - 1)^3 * (lam + 1)^3 * (lam^2 - 2*F_3(p)*lam + 1)",
+      "F_expr": "(1/4) * sum_{j=0}^3 cos(p_j)",
+      "flat_bands_0": 3,
+      "flat_bands_pi": 3,
+      "moving_scalar_bands": 2,
+      "simplex_speed_exact": "1/sqrt(4)",
+      "simplex_speed_numeric": 0.5,
+      "max_isotropy_speed_err_eps_1e4": 5.5955073907654196e-11
+    },
+    "4": {
+      "d": 4,
+      "q_forward_links": 5,
+      "total_links": 10,
+      "exact_charpoly": "(lam - 1)^4 * (lam + 1)^4 * (lam^2 - 2*F_4(p)*lam + 1)",
+      "F_expr": "(1/5) * sum_{j=0}^4 cos(p_j)",
+      "flat_bands_0": 4,
+      "flat_bands_pi": 4,
+      "moving_scalar_bands": 2,
+      "simplex_speed_exact": "1/sqrt(5)",
+      "simplex_speed_numeric": 0.4472135954999579,
+      "max_isotropy_speed_err_eps_1e4": 5.5258242426248216e-11
+    },
+    "5": {
+      "d": 5,
+      "q_forward_links": 6,
+      "total_links": 12,
+      "exact_charpoly": "(lam - 1)^5 * (lam + 1)^5 * (lam^2 - 2*F_5(p)*lam + 1)",
+      "F_expr": "(1/6) * sum_{j=0}^5 cos(p_j)",
+      "flat_bands_0": 5,
+      "flat_bands_pi": 5,
+      "moving_scalar_bands": 2,
+      "simplex_speed_exact": "1/sqrt(6)",
+      "simplex_speed_numeric": 0.4082482904638631,
+      "max_isotropy_speed_err_eps_1e4": 2.8287372444424363e-11
+    },
+    "6": {
+      "d": 6,
+      "q_forward_links": 7,
+      "total_links": 14,
+      "exact_charpoly": "(lam - 1)^6 * (lam + 1)^6 * (lam^2 - 2*F_6(p)*lam + 1)",
+      "F_expr": "(1/7) * sum_{j=0}^6 cos(p_j)",
+      "flat_bands_0": 6,
+      "flat_bands_pi": 6,
+      "moving_scalar_bands": 2,
+      "simplex_speed_exact": "1/sqrt(7)",
+      "simplex_speed_numeric": 0.3779644730092272,
+      "max_isotropy_speed_err_eps_1e4": 4.5154047167983435e-11
+    },
+    "7": {
+      "d": 7,
+      "q_forward_links": 8,
+      "total_links": 16,
+      "exact_charpoly": "(lam - 1)^7 * (lam + 1)^7 * (lam^2 - 2*F_7(p)*lam + 1)",
+      "F_expr": "(1/8) * sum_{j=0}^7 cos(p_j)",
+      "flat_bands_0": 7,
+      "flat_bands_pi": 7,
+      "moving_scalar_bands": 2,
+      "simplex_speed_exact": "1/sqrt(8)",
+      "simplex_speed_numeric": 0.35355339059327373,
+      "max_isotropy_speed_err_eps_1e4": 5.146488790686021e-11
+    },
+    "8": {
+      "d": 8,
+      "q_forward_links": 9,
+      "total_links": 18,
+      "exact_charpoly": "(lam - 1)^8 * (lam + 1)^8 * (lam^2 - 2*F_8(p)*lam + 1)",
+      "F_expr": "(1/9) * sum_{j=0}^8 cos(p_j)",
+      "flat_bands_0": 8,
+      "flat_bands_pi": 8,
+      "moving_scalar_bands": 2,
+      "simplex_speed_exact": "1/sqrt(9)",
+      "simplex_speed_numeric": 0.3333333333333333,
+      "max_isotropy_speed_err_eps_1e4": 4.6817327792325614e-11
+    }
+  }
+}

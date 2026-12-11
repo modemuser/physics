@@ -1,0 +1,66 @@
+{
+  "candidate_i": {
+    "O_cas_herm_err": 0.0,
+    "O_cas_2x2_diag_vals": [
+      2.0,
+      1.0,
+      2.0
+    ],
+    "O_cas_W_swap_amp": 1.0,
+    "O_phot_vals": [
+      0.75,
+      0.0,
+      0.0
+    ],
+    "unitarity_err_fixedP_N8": 4.440892098500626e-16,
+    "unitarity_err_real_N8": 4.440892098500626e-16,
+    "fixedP_vs_real_12steps_err": 1.4304896245381993e-16,
+    "charge_commutator_err": 0.0
+  },
+  "candidate_ii": {
+    "H_v_herm_err": 0.0,
+    "U_walk_unit_err": 2.220446049250313e-16,
+    "U_full_unit_err": 4.440892098500626e-16,
+    "fixedP_vs_real_8steps_err": 1.4488835837920476e-16,
+    "f3_excited_weight_after_8steps": 0.9576758972219043,
+    "charge_commutator_err": 0.0,
+    "state_space_sizes": [
+      {
+        "N": 16,
+        "cand_i_fixedP_active": 64,
+        "cand_i_full_active": 1024,
+        "cand_i_full_all16x248": 4030726144,
+        "cand_ii_fixedP_F123_active": 2114,
+        "cand_ii_full_F123_active": 33824,
+        "cand_ii_full_F3_all16x248": 255902741430272
+      },
+      {
+        "N": 32,
+        "cand_i_fixedP_active": 128,
+        "cand_i_full_active": 4096,
+        "cand_i_full_all16x248": 16122904576,
+        "cand_ii_fixedP_F123_active": 8322,
+        "cand_ii_full_F123_active": 266304,
+        "cand_ii_full_F3_all16x248": 2047221931442176
+      },
+      {
+        "N": 48,
+        "cand_i_fixedP_active": 192,
+        "cand_i_full_active": 9216,
+        "cand_i_full_all16x248": 36276535296,
+        "cand_ii_fixedP_F123_active": 18626,
+        "cand_ii_full_F123_active": 894048,
+        "cand_ii_full_F3_all16x248": 6909374018617344
+      },
+      {
+        "N": 64,
+        "cand_i_fixedP_active": 256,
+        "cand_i_full_active": 16384,
+        "cand_i_full_all16x248": 64491618304,
+        "cand_ii_fixedP_F123_active": 33026,
+        "cand_ii_full_F123_active": 2113664,
+        "cand_ii_full_F3_all16x248": 16377775451537408
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+Widened screen <=2.15x: 6 total, 6 distinct (0.96s)
+
+=== TEST 1: Observer's Angle Pull (1.44s) ===
+  cont=2.3167x | intPDG=2.3160x MZ=3.2966x | K8inv P=4X Schur10_eig0 mod=N | worst=tau/b(2.32x) | ex=[-24, -14, -18, -5, -21, -26, 3]
+  cont=2.4302x | intPDG=2.3986x MZ=2.7927x | K8inv P=4X Schur10_eig0 mod=e38_psi | worst=t/c(2.40x) | ex=[-24, -14, -19, -2, -22, -25, 4]
+  cont=2.5156x | intPDG=2.4302x MZ=2.9675x | K8inv P=4X Schur10_eig0 mod=none | worst=|J_CKM|(2.43x) | ex=[-23, -14, -17, -2, -23, -25, 3]
+  cont=2.7051x | intPDG=2.5935x MZ=3.6916x | K8inv P=4X Schur10_eig0 mod=e9_cos | worst=tau/b(2.59x) | ex=[-23, -14, -17, -3, -21, -26, 3]
+  cont=2.7111x | intPDG=2.8820x MZ=2.8510x | I+13J13 P=4X bg mod=e38_step | worst=tau/mu(2.88x) | ex=[-24, -13, -19, -9, -18, -32, -1]
+  cont=2.7279x | intPDG=2.9724x MZ=2.9405x | I+13J13 P=4X bg mod=e38_sqrtN | worst=tau/mu(2.97x) | ex=[-24, -13, -22, -9, -15, -32, 0]
+
+=== TEST 2: Readout Power sigma^p & Sector/Observer Angle Pull ===
+  K8inv(N)               | sigma^2: cont=7.4420x int=5.8120x [-15, -9, 4, 6, 8, -32, 4] | free p=1.259-> 2.7385x | sec_pull (d/u=0.695, e/u=1.608)-> 2.2306x
+  K8inv(sech2)           | sigma^2: cont=45.0503x int=30.2072x [-17, -12, -3, 8, -31, -20, 3] | free p=0.898-> 2.4128x | sec_pull (d/u=0.587, e/u=1.215)-> 5.0828x
+  I+13J13(none)          | sigma^2: cont=13.3084x int=13.3084x [-14, -5, -13, -7, 12, -22, 4] | free p=1.215-> 30.9810x | sec_pull (d/u=0.193, e/u=0.130)-> 3.2343x
+  K8inv+0.5*25_J25(N)    | sigma^2: cont=4.1151x int=4.1687x [-14, -12, 1, 5, 4, -32, 2] | free p=1.419-> 2.7870x | sec_pull (d/u=0.610, e/u=0.708)-> 1.8836x
+
+=== TEST 3: Fine Multi-Storey Blend K8inv + c*op2 (3.07s) ===
+  cont=1.8116x | intPDG=1.9810x MZ=2.6391x | K8inv+-1.5*18_J18    mod=N     | worst=tau/mu(1.98x) | ex=[-22, -13, -15, -6, -33, -29, -2]
+  cont=1.8125x | intPDG=1.8377x MZ=2.1598x | K8inv+0.25*25_J25    mod=N     | worst=s2_23(1.84x) | ex=[-24, -15, -17, -4, -32, -27, 2]
+  cont=1.8126x | intPDG=1.8493x MZ=2.1089x | K8inv+0.1*Q18_skew   mod=N     | worst=t/c(1.85x) | ex=[-24, -15, -18, -4, -31, -28, 3]
+  cont=1.8784x | intPDG=1.8377x MZ=2.2611x | K8inv+0.333*25_J25   mod=N     | worst=s2_23(1.84x) | ex=[-24, -15, -17, -4, -28, -27, 2]
+  cont=1.8893x | intPDG=1.9448x MZ=1.9239x | K8inv+0.5*25_J25     mod=N     | worst=tau/mu(1.94x) | ex=[-24, -15, -21, -5, -26, -28, 3]
+  cont=1.9316x | intPDG=1.8515x MZ=2.7847x | K8inv+-1*Q18_skew    mod=N     | worst=Vus(1.85x) | ex=[-23, -14, -19, -4, -16, -29, -4]
+  #1 Blend 16-obs detail (int): {'c/u': '562.4(1.05x)', 't/c': '105.1(1.29x)', 's/d': '12.66(1.56x)', 'b/s': '27.48(1.64x)', 'mu/e': '156.9(1.32x)', 'tau/mu': '33.32(1.98x)', 'b/t': '0.02246(1.08x)', 'tau/b': '0.5082(1.20x)', 'Vus': '0.1227(1.84x)', 'Vcb': '0.07262(1.73x)', 'Vub': '0.003214(1.17x)', '|J_CKM|': '2.833e-05(1.12x)', 's2_12': '0.2822(1.09x)', 's2_23': '0.71(1.33x)', 's2_13': '0.01742(1.25x)', 'r21/31': '0.04267(1.42x)'}
+
+Elapsed: 3.07s

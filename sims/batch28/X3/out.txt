@@ -1,0 +1,62 @@
+=== Batch 28 X3: What makes the projection (Q: +i, u^c: -i)? ===
+mover convention in core.labels: chi_j - chi_i
+len(QU)= 15 len(UC)= 15 len(MOV)= 20
+Standard cocycle eps0 Jacobi check: True (ok)
+Standard lifted tick LW: order=30, perm=W on all 240: True, is_auto: True
+
+=== 1. Handedness & bracket test (why opposite sectors +i and -i) ===
+  pair ('1', '2'): dim(Q_sectors)={'1': 9, '-1': 0, 'i': 3, '-i': 3}, dim(u^c_sectors)={'1': 9, '-1': 0, 'i': 3, '-i': 3}
+     n(e_{-h}) = +1 e_{-h}; nonzero Yukawa pairings to e_{-h}: {('i', '-i'): [2*I, 2*I, -2*I], ('-i', 'i'): [-2*I, -2*I, 2*I]}
+  pair ('3', '4'): dim(Q_sectors)={'1': 9, '-1': 0, 'i': 3, '-i': 3}, dim(u^c_sectors)={'1': 9, '-1': 0, 'i': 3, '-i': 3}
+     n(e_{-h}) = +1 e_{-h}; nonzero Yukawa pairings to e_{-h}: {('i', '-i'): [2*I, 2*I, -2*I], ('-i', 'i'): [-2*I, -2*I, 2*I]}
+  pair ('4', 'X'): dim(Q_sectors)={'1': 9, '-1': 0, 'i': 3, '-i': 3}, dim(u^c_sectors)={'1': 9, '-1': 0, 'i': 3, '-i': 3}
+     n(e_{-h}) = +1 e_{-h}; nonzero Yukawa pairings to e_{-h}: {('i', '-i'): [-2*I, -2*I, 2*I], ('-i', 'i'): [2*I, 2*I, -2*I]}
+
+=== 2. Does W, W^15, or any of the 512 lifted ticks break (+i, -i) <-> (-i, +i)? ===
+  LW              : keeps QU? False, keeps UC? True; commutes with n12 on roots? False; G(m12)=-1 ('2', '3') (nu^c/singlet); G(m34)=-1 ('4', 'X') (nu^c/singlet)
+  LW^6            : keeps QU? True, keeps UC? True; commutes with n12 on roots? False; G(m12)=-1 ('2', '3') (nu^c/singlet); G(m34)=-1 ('4', 'X') (nu^c/singlet)
+  LW^15 (parity)  : keeps QU? False, keeps UC? True; commutes with n12 on roots? True; G(m12)=+1 ('1', '2') (nu^c/singlet); G(m34)=+1 ('3', '4') (nu^c/singlet)
+  LW^30           : keeps QU? True, keeps UC? True; commutes with n12 on roots? True; G(m12)=+1 ('1', '2') (nu^c/singlet); G(m34)=+1 ('3', '4') (nu^c/singlet)
+  W^15 on root vectors: perm == -Id on all 240 roots? False
+  Wait: W^15 sends Q (charge +2/3) to Qbar (charge -2/3), NOT back to Q! So W^15 does NOT act inside Q or u^c.
+  Powers t in 1..30 of LW leaving QU invariant as a set: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]
+     LW^10: m12 -> ('1', '2'), Lt * n12 * Lt^-1 = same (+n12), Lt|_QU == +/-I? False, diag=[0, 0, 0, 0, 0], Lt|_UC diag=[0, 0, 0, 0, 0]
+     LW^20: m12 -> ('1', '2'), Lt * n12 * Lt^-1 = same (+n12), Lt|_QU == +/-I? False, diag=[0, 0, 0, 0, 0], Lt|_UC diag=[0, 0, 0, 0, 0]
+     LW^30: m12 -> ('1', '2'), Lt * n12 * Lt^-1 = same (+n12), Lt|_QU == +/-I? False, diag=[1, 1, 1, 1, 1], Lt|_UC diag=[1, 1, 1, 1, 1]
+
+=== 3. All 512 lifted ticks (order 30 vs 60) and hypercharge phase exp(i pi * 6Y) ===
+  6Y and exp(i pi * 6Y) = (-1)^(6Y) by kind: {'Q': ([1], [-1]), 'u^c': ([-4], [1.0]), 'd^c': ([2], [1]), 'e^c': ([6], [1]), 'L': ([-3], [-1.0]), 'nu^c/singlet': ([0], [1])}
+  All 512 lifts partition (order, L^30 on Q, L^30 on u^c, L^30 on L):
+     (30, 1, 1, 1): 256 lifts
+     (60, -1, 1, -1): 256 lifts
+  rep_60 * rep_30^-1 fixes all 240 roots in place: True
+  exp(i pi * 6Y) is a Lie algebra automorphism: True
+  exp(i pi * 6Y) commutes with n_12 and n_34: True
+  Therefore exp(i pi * 6Y) acts as scalar (-1) on BOTH Q_+i and Q_-i, and (+1) on BOTH u^c_+i and u^c_-i!
+  It distinguishes Q from u^c (left doublet vs right singlet), NOT +i from -i inside Q or u^c.
+
+=== 4. Exact symmetry n <-> n^-1 (and cocycle variation across all 4 run-1966 classes) ===
+  n(m12)^-1 == n(-m12)? False ; n(m12) == -id_on_+-i? (no, n^3 = n^-1)
+  n(1>2): Q_+i support=['1', '1', '1', '2', '2', '2'], Q_-i=['1', '1', '1', '2', '2', '2']
+     [n(1>2)] 3x3 bracket (Q_i, u^c_-i) -> e_{-h12}: rank=3, M=[[0, 0, 2*I], [0, 2*I, 0], [-2*I, 0, 0]]
+     [n(1>2)] 3x3 bracket (Q_-i, u^c_i) -> e_{-h12}: rank=3, M=[[0, 0, -2*I], [0, -2*I, 0], [2*I, 0, 0]]
+     [n(1>2)] 3x3 bracket (Q_i, u^c_i) -> e_{-h12}: rank=0, M=[[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+     [n(1>2)] 3x3 bracket (Q_-i, u^c_-i) -> e_{-h12}: rank=0, M=[[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+  n^-1: Q_+i support=['1', '1', '1', '2', '2', '2'], Q_-i=['1', '1', '1', '2', '2', '2']
+     [n^-1] 3x3 bracket (Q_i, u^c_-i) -> e_{-h12}: rank=3, M=[[0, 0, -2*I], [0, -2*I, 0], [2*I, 0, 0]]
+     [n^-1] 3x3 bracket (Q_-i, u^c_i) -> e_{-h12}: rank=3, M=[[0, 0, 2*I], [0, 2*I, 0], [-2*I, 0, 0]]
+     [n^-1] 3x3 bracket (Q_i, u^c_i) -> e_{-h12}: rank=0, M=[[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+     [n^-1] 3x3 bracket (Q_-i, u^c_-i) -> e_{-h12}: rank=0, M=[[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+  Across ALL 4 cocycle classes and ALL 10 pairs: rank(Q_+i,u^c_-i) == rank(Q_-i,u^c_+i) == 3 with IDENTICAL M*M^H charpoly, same-sector rank == 0: True
+
+=== 5. Check whether the cyclic order of W^6 on places 1->2->3->4->X->1 prefers 1>2 over 2>1 ===
+  Crucial structural fact: n_ij acts with REAL entries (+-1, 0) on the root vectors e_r!
+  Therefore complex conjugation of scalars (i <-> -i) commutes with n_ij, fixes every real root e_r and h_ij,
+  and maps the pair (Q_+i, u^c_-i) bijectively onto (Q_-i, u^c_+i) with IDENTICAL brackets and spectra.
+  Equivalently, reversing mover 1>2 to 2>1 replaces n by n^-1, swapping (+i, -i) <-> (-i, +i) identically.
+
+CONCLUSION:
+  1. Opposite sectors (+i with -i) ARE forced by n(h) = +h (since n[Q_lam, u^c_mu] = (lam*mu)[Q_lam, u^c_mu] must equal +[Q_lam, u^c_mu]).
+  2. Picking (Q: +i, u^c: -i) over (Q: -i, u^c: +i) is NOT forced by handedness, tick W, W^15, lifted tick LW^{30} (512 lifts),
+     or exp(i pi * 6Y): all commute with or act identically on +i and -i inside Q and u^c, and complex conjugation / m -> -m swaps them.
+     Note however: once ONE mover direction n(1>2) AND ONE imaginary unit i in C are chosen, the choice Q:+i vs Q:-i selects one chirality of the 4-rep.

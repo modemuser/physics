@@ -1,0 +1,58 @@
+=== 1. 23 W-Rings & Quark-Doublet Identification (Reading A vs Reading B) ===
+  ring  0 (L=15, gsum= 1): RA col=['3'] T3=[0.0] Q=[-0.3333] (nt3=0) | RB col=[(-2, 1), (-1, 0), (-1, 1), (0, -1), (0, 0), (0, 1), (1, -2), (1, -1), (1, 0)] (nt3=9)
+  ring  1 (L=15, gsum=-1): RA col=['3b'] T3=[0.0] Q=[0.3333] (nt3=0) | RB col=[(-1, 0), (-1, 1), (-1, 2), (0, -1), (0, 0), (0, 1), (1, -1), (1, 0), (2, -1)] (nt3=9)
+  ring  2 (L=10, gsum= 1): RA col=['1'] T3=[-0.5, 0.5] Q=[-1.0, 0.0] (nt3=10) | RB col=[(-1, 0), (-1, 1), (0, -1), (0, 0), (1, -1)] (nt3=6)
+  ring  3 (L=10, gsum=-1): RA col=['1'] T3=[-0.5, 0.5] Q=[0.0, 1.0] (nt3=10) | RB col=[(-1, 1), (0, 0), (0, 1), (1, -1), (1, 0)] (nt3=6)
+  ring  4 (L=15, gsum= 2): RA col=['3b'] T3=[0.0] Q=[-0.6667] (nt3=0) | RB col=[(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 0), (1, -1)] (nt3=6)
+  ring  5 (L=15, gsum=-2): RA col=['3'] T3=[0.0] Q=[0.6667] (nt3=0) | RB col=[(-1, 1), (0, 0), (0, 1), (1, -1), (1, 0), (1, 1)] (nt3=6)
+  ring  6 (L=30, gsum= 1): RA col=['3b'] T3=[-0.5, 0.5] Q=[-0.6667, 0.3333] (nt3=30) | RB col=[(-1, 0), (-1, 1), (0, -1), (0, 0), (0, 1), (1, -1), (1, 0)] (nt3=15)
+  ring  7 (L=30, gsum=-1): RA col=['3'] T3=[-0.5, 0.5] Q=[-0.3333, 0.6667] (nt3=30) | RB col=[(-1, 0), (-1, 1), (0, -1), (0, 0), (0, 1), (1, -1), (1, 0)] (nt3=15)
+  ring  8 (L= 5, gsum=-1): RA col=['1'] T3=[0.0] Q=[1.0] (nt3=0) | RB col=[(0, 0), (0, 1), (1, 0)] (nt3=3)
+  ring  9 (L= 5, gsum= 1): RA col=['1'] T3=[0.0] Q=[-1.0] (nt3=0) | RB col=[(-1, 0), (0, -1), (0, 0)] (nt3=3)
+  ring 10 (L=15, gsum=-1): RA col=['3b'] T3=[0.0] Q=[0.3333] (nt3=0) | RB col=[(-1, 0), (-1, 1), (0, -1), (0, 0), (0, 1), (1, -1), (1, 0)] (nt3=3)
+  ring 11 (L=15, gsum= 1): RA col=['3'] T3=[0.0] Q=[-0.3333] (nt3=0) | RB col=[(-1, 0), (-1, 1), (0, -1), (0, 0), (0, 1), (1, -1), (1, 0)] (nt3=3)
+  ring 12 (L= 5, gsum= 0): RA col=['1'] T3=[0.0] Q=[0.0] (nt3=0) | RB col=[(-1, 0), (-1, 1), (0, 1), (1, -1)] (nt3=4)
+  ring 13 (L= 6, gsum=-1): RA col=['3b'] T3=[-0.5, 0.5] Q=[0.3333, 1.3333] (nt3=6) | RB col=[(0, 0), (0, 1), (1, 0)] (nt3=3)
+  ring 14 (L= 6, gsum= 1): RA col=['3'] T3=[-0.5, 0.5] Q=[-1.3333, -0.3333] (nt3=6) | RB col=[(-1, 0), (0, -1), (0, 0)] (nt3=3)
+  ring 15 (L= 5, gsum= 0): RA col=['1'] T3=[0.0] Q=[0.0] (nt3=0) | RB col=[(-1, 1), (0, -1), (1, -1), (1, 0)] (nt3=4)
+  ring 16 (L=10, gsum=-1): RA col=['1'] T3=[-0.5, 0.5] Q=[0.0, 1.0] (nt3=10) | RB col=[(0, 0), (0, 1), (1, 0)] (nt3=5)
+  ring 17 (L= 5, gsum= 0): RA col=['1'] T3=[0.0] Q=[0.0] (nt3=0) | RB col=[(-1, 1), (0, -1), (0, 0), (1, 0)] (nt3=2)
+  ring 18 (L=10, gsum= 1): RA col=['1'] T3=[-0.5, 0.5] Q=[-1.0, 0.0] (nt3=10) | RB col=[(-1, 0), (0, -1), (0, 0)] (nt3=5)
+  ring 19 (L= 5, gsum= 0): RA col=['1'] T3=[0.0] Q=[0.0] (nt3=0) | RB col=[(-1, 0), (0, 0), (0, 1), (1, -1)] (nt3=2)
+  ring 22 (L= 2, gsum= 0): RA col=['1'] T3=[-1.0, 1.0] Q=[-1.0, 1.0] (nt3=2) | RB col=[(0, 0)] (nt3=2)
+RA doublet rings (2T3!=0): 9 rings [2, 3, 6, 7, 13, 14, 16, 18, 22] -> colored(quark)=[6, 7, 13, 14], colorless=[2, 3, 16, 18, 22]
+RB colored doublet rings: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+
+=== 2. 4x15 Classes Action on Reading A vs Reading B ===
+  ('-b', 'even') (n=15): RA={'flip_Q': 15, 'keep_Q': 0, 'flip_T3': 15, 'keep_T3': 0, 'flip_Y': 15, 'keep_Y': 0, 'flip_C': 15, 'keep_C': 0}
+                       RB={'flip_Q': 0, 'keep_Q': 0, 'flip_T3': 3, 'keep_T3': 0, 'flip_Y': 0, 'keep_Y': 0, 'flip_C': 0, 'keep_C': 0}
+  ('-b', 'odd') (n=15): RA={'flip_Q': 0, 'keep_Q': 0, 'flip_T3': 0, 'keep_T3': 15, 'flip_Y': 15, 'keep_Y': 0, 'flip_C': 15, 'keep_C': 0}
+                       RB={'flip_Q': 0, 'keep_Q': 0, 'flip_T3': 0, 'keep_T3': 0, 'flip_Y': 0, 'keep_Y': 0, 'flip_C': 0, 'keep_C': 0}
+  ('+b', 'odd') (n=15): RA={'flip_Q': 0, 'keep_Q': 0, 'flip_T3': 15, 'keep_T3': 0, 'flip_Y': 0, 'keep_Y': 15, 'flip_C': 0, 'keep_C': 15}
+                       RB={'flip_Q': 0, 'keep_Q': 0, 'flip_T3': 0, 'keep_T3': 0, 'flip_Y': 0, 'keep_Y': 0, 'flip_C': 0, 'keep_C': 0}
+  ('+b', 'even') (n=15): RA={'flip_Q': 0, 'keep_Q': 15, 'flip_T3': 0, 'keep_T3': 15, 'flip_Y': 0, 'keep_Y': 15, 'flip_C': 0, 'keep_C': 15}
+                       RB={'flip_Q': 0, 'keep_Q': 0, 'flip_T3': 0, 'keep_T3': 3, 'flip_Y': 0, 'keep_Y': 0, 'flip_C': 0, 'keep_C': 0}
+  ('-b', 'even'): quark doublet ring transitions (ri -> r_dest): [(6, 7), (7, 6), (13, 14), (14, 13)]
+  ('-b', 'odd'): quark doublet ring transitions (ri -> r_dest): [(6, 7), (7, 6), (13, 14), (14, 13)]
+  ('+b', 'odd'): quark doublet ring transitions (ri -> r_dest): [(6, 6), (7, 7), (13, 13), (14, 14)]
+  ('+b', 'even'): quark doublet ring transitions (ri -> r_dest): [(6, 6), (7, 7), (13, 13), (14, 14)]
+
+=== 3. Wire Intertwiners: dim(Z: Wlag->Wlag^-1)=1, dim(Z: Wlag(q)->Wlag(-q)^-1)=1 ===
+
+=== 4. All 60 Inverters x {I_16, X_16, link_inv q->-q, K*ZT, K*ZCPT} on Tick & 30-Tick Day ===
+  ('-b', 'even') | tick: KZT_T= 0 KZT_PT= 0 KX16_T= 0 KZCPT_CPT= 0 I/X=0/0
+                 | day(23): spec_q=15 spec_mq=15 KZT_rev_sh_q= 0 KZT_rev_sh_mq=15 q6_q=15 | g_sh(-/+)=15/0
+  ('-b', 'odd')  | tick: KZT_T= 0 KZT_PT= 1 KX16_T= 0 KZCPT_CPT= 1 I/X=0/0
+                 | day(23): spec_q=15 spec_mq=15 KZT_rev_sh_q= 0 KZT_rev_sh_mq=15 q6_q=15 | g_sh(-/+)=15/0
+  ('+b', 'odd')  | tick: KZT_T= 1 KZT_PT= 0 KX16_T= 0 KZCPT_CPT= 0 I/X=0/0
+                 | day(23): spec_q=15 spec_mq=15 KZT_rev_sh_q=15 KZT_rev_sh_mq= 0 q6_q=15 | g_sh(-/+)=0/15
+  ('+b', 'even') | tick: KZT_T= 0 KZT_PT= 0 KX16_T= 0 KZCPT_CPT= 0 I/X=0/0
+                 | day(23): spec_q=15 spec_mq=15 KZT_rev_sh_q=15 KZT_rev_sh_mq= 0 q6_q=15 | g_sh(-/+)=0/15
+
+=== 5. Detailed Check on the 6 Quark-Doublet Rings (Reading A vs Reading B) ===
+  RA_quark6 max |spec(q) - spec(-q)| per ring: {6: 0.0, 7: 0.0, 13: 0.0, 14: 0.0}
+  RB_quark6 max |spec(q) - spec(-q)| per ring: {0: 0.0, 1: 0.0, 2: 0.0, 3: 0.0, 4: 0.0, 5: 0.0, 6: 0.0, 7: 0.0, 8: 0.0, 9: 0.0, 10: 0.0, 11: 0.0, 12: 0.0, 13: 0.0, 14: 0.0, 15: 0.0, 16: 0.0, 17: 0.0, 18: 0.0, 19: 0.0}
+  ('-b', 'even') quark6: RA(flipQ=True,keepQ=False,flipT3=True) RB(flipQ=False,keepQ=False,flipT3=False) | diff(I,X,link_inv)=(1.44e-15,1.33e-15,1.78e-15)
+  ('-b', 'odd')  quark6: RA(flipQ=False,keepQ=False,flipT3=False) RB(flipQ=False,keepQ=False,flipT3=False) | diff(I,X,link_inv)=(2.11e-15,1.33e-15,2.00e-15)
+  ('+b', 'odd')  quark6: RA(flipQ=False,keepQ=False,flipT3=True) RB(flipQ=False,keepQ=False,flipT3=False) | diff(I,X,link_inv)=(2.00e-15,2.33e-15,2.11e-15)
+  ('+b', 'even') quark6: RA(flipQ=False,keepQ=True,flipT3=False) RB(flipQ=False,keepQ=False,flipT3=False) | diff(I,X,link_inv)=(1.78e-15,1.78e-15,1.44e-15)

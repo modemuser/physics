@@ -1,0 +1,862 @@
+{
+  "ringA_31_subsets_sample": {
+    "1": {
+      "sub": [
+        0
+      ],
+      "n_roots": 10,
+      "charges": {
+        "Y_A": {
+          "free": false,
+          "anom": {
+            "su3_3": "1",
+            "su3_2_u1": "1/3",
+            "su2_2_u1": "-1/2",
+            "u1_3": "-5/36",
+            "grav": "0",
+            "witten_odd": "1"
+          }
+        },
+        "Y_A/5-cT_1": {
+          "free": false,
+          "anom": {
+            "su3_3": "1",
+            "su3_2_u1": "2/3",
+            "su2_2_u1": "1/2",
+            "u1_3": "5/36",
+            "grav": "2",
+            "witten_odd": "1"
+          }
+        },
+        "Y_A/5-cT_2": {
+          "free": false,
+          "anom": {
+            "su3_3": "1",
+            "su3_2_u1": "2/3",
+            "su2_2_u1": "1/2",
+            "u1_3": "5/36",
+            "grav": "2",
+            "witten_odd": "1"
+          }
+        },
+        "Y_A/5-(cT_1+cT_2)/2": {
+          "free": false,
+          "anom": {
+            "su3_3": "1",
+            "su3_2_u1": "2/3",
+            "su2_2_u1": "1/2",
+            "u1_3": "5/36",
+            "grav": "2",
+            "witten_odd": "1"
+          }
+        },
+        "cT_1": {
+          "free": false,
+          "anom": {
+            "su3_3": "1",
+            "su3_2_u1": "-3/5",
+            "su2_2_u1": "-3/5",
+            "u1_3": "-2/25",
+            "grav": "-2",
+            "witten_odd": "1"
+          }
+        },
+        "Y_old_pullback": {
+          "free": false,
+          "anom": {
+            "su3_3": "1",
+            "su3_2_u1": "2/3",
+            "su2_2_u1": "1/2",
+            "u1_3": "5/36",
+            "grav": "2",
+            "witten_odd": "1"
+          }
+        }
+      }
+    },
+    "2": {
+      "sub": [
+        0,
+        1
+      ],
+      "n_roots": 25,
+      "charges": {
+        "Y_A": {
+          "free": false,
+          "anom": {
+            "su3_3": "1",
+            "su3_2_u1": "1/3",
+            "su2_2_u1": "-1/2",
+            "u1_3": "-5/36",
+            "grav": "0",
+            "witten_odd": "1"
+          }
+        },
+        "Y_A/5-cT_1": {
+          "free": false,
+          "anom": {
+            "su3_3": "1",
+            "su3_2_u1": "-7/3",
+            "su2_2_u1": "-5/2",
+            "u1_3": "-229/36",
+            "grav": "-9",
+            "witten_odd": "1"
+          }
+        },
+        "Y_A/5-cT_2": {
+          "free": false,
+          "anom": {
+            "su3_3": "1",
+            "su3_2_u1": "5/3",
+            "su2_2_u1": "3/2",
+            "u1_3": "23/36",
+            "grav": "6",
+            "witten_odd": "1"
+          }
+        },
+        "Y_A/5-(cT_1+cT_2)/2": {
+          "free": false,
+          "anom": {
+            "su3_3": "1",
+            "su3_2_u1": "-1/3",
+            "su2_2_u1": "-1/2",
+            "u1_3": "-17/72",
+            "grav": "-3/2",
+            "witten_odd": "1"
+          }
+        },
+        "cT_1": {
+          "free": false,
+          "anom": {
+            "su3_3": "1",
+            "su3_2_u1": "12/5",
+            "su2_2_u1": "12/5",
+            "u1_3": "153/25",
+            "grav": "9",
+            "witten_odd": "1"
+          }
+        },
+        "Y_old_pullback": {
+          "free": false,
+          "anom": {
+            "su3_3": "1",
+            "su3_2_u1": "5/3",
+            "su2_2_u1": "3/2",
+            "u1_3": "23/36",
+            "grav": "6",
+            "witten_odd": "1"
+          }
+        }
+      }
+    },
+    "3": {
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "n_roots": 45,
+      "charges": {
+        "Y_A": {
+          "free": true,
+          "anom": {
+            "su3_3": "0",
+            "su3_2_u1": "0",
+            "su2_2_u1": "0",
+            "u1_3": "0",
+            "grav": "0",
+            "witten_odd": "0"
+          }
+        },
+        "Y_A/5-cT_1": {
+          "free": false,
+          "anom": {
+            "su3_3": "0",
+            "su3_2_u1": "-2",
+            "su2_2_u1": "-2",
+            "u1_3": "-7",
+            "grav": "-8",
+            "witten_odd": "0"
+          }
+        },
+        "Y_A/5-cT_2": {
+          "free": false,
+          "anom": {
+            "su3_3": "0",
+            "su3_2_u1": "-2",
+            "su2_2_u1": "-2",
+            "u1_3": "-7",
+            "grav": "-8",
+            "witten_odd": "0"
+          }
+        },
+        "Y_A/5-(cT_1+cT_2)/2": {
+          "free": false,
+          "anom": {
+            "su3_3": "0",
+            "su3_2_u1": "-2",
+            "su2_2_u1": "-2",
+            "u1_3": "-7/4",
+            "grav": "-8",
+            "witten_odd": "0"
+          }
+        },
+        "cT_1": {
+          "free": false,
+          "anom": {
+            "su3_3": "0",
+            "su3_2_u1": "2",
+            "su2_2_u1": "2",
+            "u1_3": "34/5",
+            "grav": "8",
+            "witten_odd": "0"
+          }
+        },
+        "Y_old_pullback": {
+          "free": false,
+          "anom": {
+            "su3_3": "0",
+            "su3_2_u1": "-2",
+            "su2_2_u1": "-2",
+            "u1_3": "-7",
+            "grav": "-8",
+            "witten_odd": "0"
+          }
+        }
+      }
+    },
+    "4": {
+      "sub": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "n_roots": 70,
+      "charges": {
+        "Y_A": {
+          "free": false,
+          "anom": {
+            "su3_3": "-2",
+            "su3_2_u1": "-2/3",
+            "su2_2_u1": "1",
+            "u1_3": "5/18",
+            "grav": "0",
+            "witten_odd": "0"
+          }
+        },
+        "Y_A/5-cT_1": {
+          "free": false,
+          "anom": {
+            "su3_3": "-2",
+            "su3_2_u1": "-4/3",
+            "su2_2_u1": "-1",
+            "u1_3": "-131/18",
+            "grav": "-5",
+            "witten_odd": "0"
+          }
+        },
+        "Y_A/5-cT_2": {
+          "free": false,
+          "anom": {
+            "su3_3": "-2",
+            "su3_2_u1": "-4/3",
+            "su2_2_u1": "-1",
+            "u1_3": "-131/18",
+            "grav": "-5",
+            "witten_odd": "0"
+          }
+        },
+        "Y_A/5-(cT_1+cT_2)/2": {
+          "free": false,
+          "anom": {
+            "su3_3": "-2",
+            "su3_2_u1": "-4/3",
+            "su2_2_u1": "-1",
+            "u1_3": "-23/18",
+            "grav": "-5",
+            "witten_odd": "0"
+          }
+        },
+        "cT_1": {
+          "free": false,
+          "anom": {
+            "su3_3": "-2",
+            "su3_2_u1": "6/5",
+            "su2_2_u1": "6/5",
+            "u1_3": "179/25",
+            "grav": "5",
+            "witten_odd": "0"
+          }
+        },
+        "Y_old_pullback": {
+          "free": false,
+          "anom": {
+            "su3_3": "-2",
+            "su3_2_u1": "-4/3",
+            "su2_2_u1": "-1",
+            "u1_3": "-131/18",
+            "grav": "-5",
+            "witten_odd": "0"
+          }
+        }
+      }
+    },
+    "5": {
+      "sub": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "n_roots": 100,
+      "charges": {
+        "Y_A": {
+          "free": false,
+          "anom": {
+            "su3_3": "-5",
+            "su3_2_u1": "-5/3",
+            "su2_2_u1": "5/2",
+            "u1_3": "25/36",
+            "grav": "0",
+            "witten_odd": "1"
+          }
+        },
+        "Y_A/5-cT_1": {
+          "free": false,
+          "anom": {
+            "su3_3": "-5",
+            "su3_2_u1": "-1/3",
+            "su2_2_u1": "1/2",
+            "u1_3": "-259/36",
+            "grav": "0",
+            "witten_odd": "1"
+          }
+        },
+        "Y_A/5-cT_2": {
+          "free": false,
+          "anom": {
+            "su3_3": "-5",
+            "su3_2_u1": "-1/3",
+            "su2_2_u1": "1/2",
+            "u1_3": "-259/36",
+            "grav": "0",
+            "witten_odd": "1"
+          }
+        },
+        "Y_A/5-(cT_1+cT_2)/2": {
+          "free": false,
+          "anom": {
+            "su3_3": "-5",
+            "su3_2_u1": "-1/3",
+            "su2_2_u1": "1/2",
+            "u1_3": "-4/9",
+            "grav": "0",
+            "witten_odd": "1"
+          }
+        },
+        "cT_1": {
+          "free": false,
+          "anom": {
+            "su3_3": "-5",
+            "su3_2_u1": "0",
+            "su2_2_u1": "0",
+            "u1_3": "36/5",
+            "grav": "0",
+            "witten_odd": "1"
+          }
+        },
+        "Y_old_pullback": {
+          "free": false,
+          "anom": {
+            "su3_3": "-5",
+            "su3_2_u1": "-1/3",
+            "su2_2_u1": "1/2",
+            "u1_3": "-259/36",
+            "grav": "0",
+            "witten_odd": "1"
+          }
+        }
+      }
+    }
+  },
+  "ringB_31_subsets_sample": {
+    "1": {
+      "sub": [
+        0
+      ],
+      "n_roots": 10,
+      "charges": {
+        "Y_H=g(Y_A)": {
+          "free": false,
+          "anom": {
+            "su3_3": "-1",
+            "su3_2_u1": "1/3",
+            "su2_2_u1": "-1/2",
+            "u1_3": "-5/36",
+            "grav": "0",
+            "witten_odd": "1"
+          }
+        },
+        "Y_H/5-cT_B1": {
+          "free": false,
+          "anom": {
+            "su3_3": "-1",
+            "su3_2_u1": "2/3",
+            "su2_2_u1": "1/2",
+            "u1_3": "5/36",
+            "grav": "2",
+            "witten_odd": "1"
+          }
+        },
+        "Y_H/5-cT_B2": {
+          "free": false,
+          "anom": {
+            "su3_3": "-1",
+            "su3_2_u1": "2/3",
+            "su2_2_u1": "1/2",
+            "u1_3": "5/36",
+            "grav": "2",
+            "witten_odd": "1"
+          }
+        },
+        "Y_old": {
+          "free": false,
+          "anom": {
+            "su3_3": "-1",
+            "su3_2_u1": "2/3",
+            "su2_2_u1": "1/2",
+            "u1_3": "5/36",
+            "grav": "2",
+            "witten_odd": "1"
+          }
+        }
+      }
+    },
+    "2": {
+      "sub": [
+        0,
+        1
+      ],
+      "n_roots": 25,
+      "charges": {
+        "Y_H=g(Y_A)": {
+          "free": false,
+          "anom": {
+            "su3_3": "-1",
+            "su3_2_u1": "1/3",
+            "su2_2_u1": "-1/2",
+            "u1_3": "-5/36",
+            "grav": "0",
+            "witten_odd": "1"
+          }
+        },
+        "Y_H/5-cT_B1": {
+          "free": false,
+          "anom": {
+            "su3_3": "-1",
+            "su3_2_u1": "-7/3",
+            "su2_2_u1": "-5/2",
+            "u1_3": "-229/36",
+            "grav": "-9",
+            "witten_odd": "1"
+          }
+        },
+        "Y_H/5-cT_B2": {
+          "free": false,
+          "anom": {
+            "su3_3": "-1",
+            "su3_2_u1": "5/3",
+            "su2_2_u1": "3/2",
+            "u1_3": "23/36",
+            "grav": "6",
+            "witten_odd": "1"
+          }
+        },
+        "Y_old": {
+          "free": false,
+          "anom": {
+            "su3_3": "-1",
+            "su3_2_u1": "5/3",
+            "su2_2_u1": "3/2",
+            "u1_3": "23/36",
+            "grav": "6",
+            "witten_odd": "1"
+          }
+        }
+      }
+    },
+    "3": {
+      "sub": [
+        0,
+        1,
+        2
+      ],
+      "n_roots": 45,
+      "charges": {
+        "Y_H=g(Y_A)": {
+          "free": true,
+          "anom": {
+            "su3_3": "0",
+            "su3_2_u1": "0",
+            "su2_2_u1": "0",
+            "u1_3": "0",
+            "grav": "0",
+            "witten_odd": "0"
+          }
+        },
+        "Y_H/5-cT_B1": {
+          "free": false,
+          "anom": {
+            "su3_3": "0",
+            "su3_2_u1": "-2",
+            "su2_2_u1": "-2",
+            "u1_3": "-7",
+            "grav": "-8",
+            "witten_odd": "0"
+          }
+        },
+        "Y_H/5-cT_B2": {
+          "free": false,
+          "anom": {
+            "su3_3": "0",
+            "su3_2_u1": "-2",
+            "su2_2_u1": "-2",
+            "u1_3": "-7",
+            "grav": "-8",
+            "witten_odd": "0"
+          }
+        },
+        "Y_old": {
+          "free": false,
+          "anom": {
+            "su3_3": "0",
+            "su3_2_u1": "-2",
+            "su2_2_u1": "-2",
+            "u1_3": "-7",
+            "grav": "-8",
+            "witten_odd": "0"
+          }
+        }
+      }
+    },
+    "4": {
+      "sub": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "n_roots": 70,
+      "charges": {
+        "Y_H=g(Y_A)": {
+          "free": false,
+          "anom": {
+            "su3_3": "2",
+            "su3_2_u1": "-2/3",
+            "su2_2_u1": "1",
+            "u1_3": "5/18",
+            "grav": "0",
+            "witten_odd": "0"
+          }
+        },
+        "Y_H/5-cT_B1": {
+          "free": false,
+          "anom": {
+            "su3_3": "2",
+            "su3_2_u1": "-4/3",
+            "su2_2_u1": "-1",
+            "u1_3": "-131/18",
+            "grav": "-5",
+            "witten_odd": "0"
+          }
+        },
+        "Y_H/5-cT_B2": {
+          "free": false,
+          "anom": {
+            "su3_3": "2",
+            "su3_2_u1": "-4/3",
+            "su2_2_u1": "-1",
+            "u1_3": "-131/18",
+            "grav": "-5",
+            "witten_odd": "0"
+          }
+        },
+        "Y_old": {
+          "free": false,
+          "anom": {
+            "su3_3": "2",
+            "su3_2_u1": "-4/3",
+            "su2_2_u1": "-1",
+            "u1_3": "-131/18",
+            "grav": "-5",
+            "witten_odd": "0"
+          }
+        }
+      }
+    },
+    "5": {
+      "sub": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "n_roots": 100,
+      "charges": {
+        "Y_H=g(Y_A)": {
+          "free": false,
+          "anom": {
+            "su3_3": "5",
+            "su3_2_u1": "-5/3",
+            "su2_2_u1": "5/2",
+            "u1_3": "25/36",
+            "grav": "0",
+            "witten_odd": "1"
+          }
+        },
+        "Y_H/5-cT_B1": {
+          "free": false,
+          "anom": {
+            "su3_3": "5",
+            "su3_2_u1": "-1/3",
+            "su2_2_u1": "1/2",
+            "u1_3": "-259/36",
+            "grav": "0",
+            "witten_odd": "1"
+          }
+        },
+        "Y_H/5-cT_B2": {
+          "free": false,
+          "anom": {
+            "su3_3": "5",
+            "su3_2_u1": "-1/3",
+            "su2_2_u1": "1/2",
+            "u1_3": "-259/36",
+            "grav": "0",
+            "witten_odd": "1"
+          }
+        },
+        "Y_old": {
+          "free": false,
+          "anom": {
+            "su3_3": "5",
+            "su3_2_u1": "-1/3",
+            "su2_2_u1": "1/2",
+            "u1_3": "-259/36",
+            "grav": "0",
+            "witten_odd": "1"
+          }
+        }
+      }
+    }
+  },
+  "copy_15_subsets": [
+    {
+      "copies": [
+        1
+      ],
+      "n_roots": 16,
+      "A_Y_A_free": false,
+      "A_Ym1_free": true,
+      "A_Ym2_free": true,
+      "A_cT1_free": false,
+      "B_Yold_free": true,
+      "B_YHm1_free": true
+    },
+    {
+      "copies": [
+        2
+      ],
+      "n_roots": 16,
+      "A_Y_A_free": false,
+      "A_Ym1_free": true,
+      "A_Ym2_free": true,
+      "A_cT1_free": false,
+      "B_Yold_free": true,
+      "B_YHm1_free": true
+    },
+    {
+      "copies": [
+        1,
+        2
+      ],
+      "n_roots": 32,
+      "A_Y_A_free": false,
+      "A_Ym1_free": true,
+      "A_Ym2_free": true,
+      "A_cT1_free": false,
+      "B_Yold_free": true,
+      "B_YHm1_free": true
+    },
+    {
+      "copies": [
+        3
+      ],
+      "n_roots": 16,
+      "A_Y_A_free": false,
+      "A_Ym1_free": true,
+      "A_Ym2_free": true,
+      "A_cT1_free": false,
+      "B_Yold_free": true,
+      "B_YHm1_free": true
+    },
+    {
+      "copies": [
+        1,
+        3
+      ],
+      "n_roots": 32,
+      "A_Y_A_free": false,
+      "A_Ym1_free": true,
+      "A_Ym2_free": true,
+      "A_cT1_free": false,
+      "B_Yold_free": true,
+      "B_YHm1_free": true
+    },
+    {
+      "copies": [
+        2,
+        3
+      ],
+      "n_roots": 32,
+      "A_Y_A_free": false,
+      "A_Ym1_free": true,
+      "A_Ym2_free": true,
+      "A_cT1_free": false,
+      "B_Yold_free": true,
+      "B_YHm1_free": true
+    },
+    {
+      "copies": [
+        1,
+        2,
+        3
+      ],
+      "n_roots": 48,
+      "A_Y_A_free": false,
+      "A_Ym1_free": true,
+      "A_Ym2_free": true,
+      "A_cT1_free": false,
+      "B_Yold_free": true,
+      "B_YHm1_free": true
+    },
+    {
+      "copies": [
+        4
+      ],
+      "n_roots": 16,
+      "A_Y_A_free": false,
+      "A_Ym1_free": true,
+      "A_Ym2_free": true,
+      "A_cT1_free": false,
+      "B_Yold_free": true,
+      "B_YHm1_free": true
+    },
+    {
+      "copies": [
+        1,
+        4
+      ],
+      "n_roots": 32,
+      "A_Y_A_free": false,
+      "A_Ym1_free": true,
+      "A_Ym2_free": true,
+      "A_cT1_free": false,
+      "B_Yold_free": true,
+      "B_YHm1_free": true
+    },
+    {
+      "copies": [
+        2,
+        4
+      ],
+      "n_roots": 32,
+      "A_Y_A_free": false,
+      "A_Ym1_free": true,
+      "A_Ym2_free": true,
+      "A_cT1_free": false,
+      "B_Yold_free": true,
+      "B_YHm1_free": true
+    },
+    {
+      "copies": [
+        1,
+        2,
+        4
+      ],
+      "n_roots": 48,
+      "A_Y_A_free": false,
+      "A_Ym1_free": true,
+      "A_Ym2_free": true,
+      "A_cT1_free": false,
+      "B_Yold_free": true,
+      "B_YHm1_free": true
+    },
+    {
+      "copies": [
+        3,
+        4
+      ],
+      "n_roots": 32,
+      "A_Y_A_free": false,
+      "A_Ym1_free": true,
+      "A_Ym2_free": true,
+      "A_cT1_free": false,
+      "B_Yold_free": true,
+      "B_YHm1_free": true
+    },
+    {
+      "copies": [
+        1,
+        3,
+        4
+      ],
+      "n_roots": 48,
+      "A_Y_A_free": false,
+      "A_Ym1_free": true,
+      "A_Ym2_free": true,
+      "A_cT1_free": false,
+      "B_Yold_free": true,
+      "B_YHm1_free": true
+    },
+    {
+      "copies": [
+        2,
+        3,
+        4
+      ],
+      "n_roots": 48,
+      "A_Y_A_free": false,
+      "A_Ym1_free": true,
+      "A_Ym2_free": true,
+      "A_cT1_free": false,
+      "B_Yold_free": true,
+      "B_YHm1_free": true
+    },
+    {
+      "copies": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "n_roots": 64,
+      "A_Y_A_free": false,
+      "A_Ym1_free": true,
+      "A_Ym2_free": true,
+      "A_cT1_free": false,
+      "B_Yold_free": true,
+      "B_YHm1_free": true
+    }
+  ],
+  "w74_on_cTA": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+  ]
+}

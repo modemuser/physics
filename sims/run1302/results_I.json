@@ -1,0 +1,48 @@
+{
+ "9 slots, W+ only": {
+  "unitary": true,
+  "empty-W states with 0 of the first 8 slots on: refocused (Uf^3 a phase on the state) / total": [
+   1,
+   1
+  ],
+  "empty-W states with 1 of the first 8 slots on: refocused (Uf^3 a phase on the state) / total": [
+   8,
+   8
+  ],
+  "empty-W states with 2 of the first 8 slots on: refocused (Uf^3 a phase on the state) / total": [
+   10,
+   28
+  ],
+  "empty-W states with 3 of the first 8 slots on: refocused (Uf^3 a phase on the state) / total": [
+   28,
+   56
+  ],
+  "empty-W states with 4 of the first 8 slots on: refocused (Uf^3 a phase on the state) / total": [
+   19,
+   70
+  ]
+ },
+ "10 slots, W+ and W-": {
+  "unitary": true,
+  "empty-W states with 0 of the first 8 slots on: refocused (Uf^3 a phase on the state) / total": [
+   1,
+   1
+  ],
+  "empty-W states with 1 of the first 8 slots on: refocused (Uf^3 a phase on the state) / total": [
+   0,
+   8
+  ],
+  "empty-W states with 2 of the first 8 slots on: refocused (Uf^3 a phase on the state) / total": [
+   16,
+   28
+  ],
+  "empty-W states with 3 of the first 8 slots on: refocused (Uf^3 a phase on the state) / total": [
+   0,
+   56
+  ],
+  "empty-W states with 4 of the first 8 slots on: refocused (Uf^3 a phase on the state) / total": [
+   30,
+   70
+  ]
+ }
+}

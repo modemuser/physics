@@ -1,0 +1,5 @@
+# run 1905: a chi and its opposite; the quaternion four (E8 only; e2 is the observer's reading)
+
+Searched first: registry find icosian (CRY-1102, 1118, 1127, 1176), seen icosian; runs 1903, 1904 notes. No earlier run feeds chi, I chi, J chi, K chi to the tick. Copied from run 1903: E8 roots, day(), W_chi = s_chi c_8.
+Predictions: opposite adds no number (HELD); two pairs rank 2 (HELD: 840/900, 57120/57600; rank 1 only when chi2 = +-chi1); quaternion triple exists (HELD: left multiplication by 1,i,j,k on two quaternion coordinates, integral, roots to roots); 30 fours (HELD); fours keep day 30 (FAILED: none; each four has at most 1 chi of order 30 and 60 random conjugates give at most 2).
+Results: out.txt, results.json. Slips: none. Limits: centraliser (1920, index 9! = 362880 triples in this conjugacy class) counts one class only; other classes of Q8 triples in W(E8) not counted. Module generators span index 4 (not a basis), centraliser still determined. Not tested: whether W normalises another Q8.

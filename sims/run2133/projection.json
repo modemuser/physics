@@ -1,0 +1,62 @@
+{
+ "a": {
+  "lean_links_gram": [
+   [
+    0,
+    -1,
+    -1,
+    -1
+   ],
+   [
+    -1,
+    0,
+    -1,
+    -1
+   ],
+   [
+    -1,
+    -1,
+    0,
+    -1
+   ],
+   [
+    -1,
+    -1,
+    -1,
+    0
+   ]
+  ],
+  "lean_links_orth_E8": true,
+  "lean_embedding_isometry": true,
+  "max_abs_projection_lean_convention": "0",
+  "core_links_orth_E8": true,
+  "max_abs_pairing_root_with_link_core": "0"
+ },
+ "E3_induced_form_ok": true,
+ "map_F": {
+  "zero": 40,
+  "n_dirs": 26,
+  "rank": 3,
+  "cube_corners_in_image": 8
+ },
+ "map_E3": {
+  "zero": 30,
+  "n_dirs": 26,
+  "rank": 3,
+  "cube_corners_in_image": 0
+ },
+ "map_L": {
+  "zero": 4,
+  "n_dirs": 78,
+  "rank": 3,
+  "cube_corners_in_image": 8
+ },
+ "map_Lk": {
+  "zero": 60,
+  "n_dirs": 8,
+  "rank": 2,
+  "cube_corners_in_image": 0
+ },
+ "F_changes_with_phase_share": 0.8974137931034483,
+ "W_isometry_checked": true
+}

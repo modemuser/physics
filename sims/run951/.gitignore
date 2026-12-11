@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+results/.live.lock
+results/*.tmp*
+.DS_Store

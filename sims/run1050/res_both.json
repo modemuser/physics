@@ -1,0 +1,14 @@
+{
+ "P1": {
+  "(0,j) x (0,k)": -1.0000000000000002
+ },
+ "P2": 14,
+ "P3": 4,
+ "with multiplying by i from the left": 8,
+ "with the mass flip (0,1)": 8,
+ "with the dwell flip (0,i)": 8,
+ "with mass and dwell flips": 3,
+ "with the move's i, j, k": 3,
+ "with J and the mass flip": 1,
+ "with J, mass and dwell": 1
+}

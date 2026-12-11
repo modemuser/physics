@@ -1,0 +1,64 @@
+{
+  "wordG_len": 40,
+  "auto_g_hat": 0.0,
+  "auto_h_hat": 0.0,
+  "D_torus_cartan_is_I8": true,
+  "D_torus_is_diag": true,
+  "mu_simple": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "coweight_in_Q_mod2": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0
+  ],
+  "odd_B_torus_signs": {
+    "1": 48,
+    "-1": 64
+  },
+  "even_B_torus_signs": {
+    "-1": 64,
+    "1": 64
+  },
+  "w30_eq_fA_mismatch": 0,
+  "h30_eq_a2_mismatch": 0,
+  "w30conj_eq_h30_mismatch": 0,
+  "w30conj_eq_a2_mismatch": 0,
+  "rank_wordG_flips": 7,
+  "wordG_flip_can_cancel_Dtorus": true,
+  "rank_h_flips": 7,
+  "h_flip_can_cancel_Dtorus": true,
+  "g12_fixes_L_pointwise": true,
+  "g8_theta": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "g8_bPos": [
+    10,
+    15,
+    20,
+    30,
+    24,
+    18,
+    12,
+    6
+  ]
+}

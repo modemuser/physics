@@ -1,0 +1,21 @@
+Vst slice 0 160 1
+Vst slice 8 160 12
+Vst slice 16 160 23
+Vst slice 24 160 35
+Vst slice 32 160 46
+Vst slice 40 160 58
+Vst slice 48 160 69
+Vst slice 56 160 81
+Vst slice 64 160 93
+Vst slice 72 160 103
+Vst slice 80 160 114
+Vst slice 88 160 126
+Vst slice 96 160 137
+Vst slice 104 160 148
+Vst slice 112 160 158
+Vst slice 120 160 169
+Vst slice 128 160 178
+Vst slice 136 160 186
+Vst slice 144 160 194
+Vst slice 152 160 203
+done Vst 210.26506090164185

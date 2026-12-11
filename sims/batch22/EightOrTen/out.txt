@@ -1,0 +1,11 @@
+=== P1: EightOrTen ===
+1. SymPy exact invariants of h_{mu nu} = (a_mu b_nu + b_mu a_nu)/2:
+   det(h) == 0, all 16 3x3 minors == 0 (rank <= 2 everywhere, 3rd algebraic invariant vanishes).
+2. Manifold dimension / independent parameters in Sym10 (10):
+   - Unconstrained 2 four-vectors (8 numbers) mod rescaling (lam a, b/lam): rank = {7} (7 free numbers, codimension 3 in Sym10).
+   - Null-constrained pair (a^2 = b^2 = 0 -> 3 + 3 = 6 numbers) mod rescaling: rank = {5} (5 free numbers, codimension 5 in Sym10).
+   - Parallel null limit (b || a): matrix rank = 1, null cone dim = 3.
+3. Reconciliation:
+   - The model's 2 chi (8 numbers) do NOT span all 10 unconstrained entries of Sym10; their symmetric product spans ONLY the
+     7D rank-<=2 variety (or 5D variety when both chi are light-like: eta^{mu nu} h_{mu nu} = 2 a.b, plus det h = 0, plus all 3x3 minors = 0).
+   - Linear superpositions h_1 + h_2 (or complex null combinations) restore all 10 of Sym10, OR a single pair lives strictly on this 5D/7D subset.

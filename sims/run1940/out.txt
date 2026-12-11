@@ -1,0 +1,118 @@
+charpoly W = (x - 1)*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)
+projections exact, idempotent, C-symmetric, commute with W, ranks 1,1,2,4, orthogonal, sum 1: True
+b = [3, 6, 8, 15, 10, 6, 3, 1]  <b,b> = 30  W b = b: True
+C b = day sums of the simple roots f(a_k) = <a_k,b> = [-2, -3, -2, 6, -1, -1, -1, -1]
+b / <b,a_4>: [1/2, 1, 4/3, 5/2, 5/3, 1, 1/2, 1/6]  b not proportional to a_4: True
+
+== 1. node x ring table: squared length of simple root a_k in each eigenspace (fixed, ring2, ring3, ring5); rows sum to 2
+node  fixed   ring2   ring3   ring5   | which arm
+   1    2/15       0     2/3     6/5   | A2 (3,1)
+   2    3/10     1/2       0     6/5   | A1 (2)
+   3    2/15       0     2/3     6/5   | A2 (3,1)
+   4     6/5       0       0     4/5   | hub
+   5    1/30     1/2     2/3     4/5   | A4 (5..8)
+   6    1/30     1/2     2/3     4/5   | A4
+   7    1/30     1/2     2/3     4/5   | A4
+   8    1/30     1/2     2/3     4/5   | A4
+own-ring share of each arm (sum of own-ring entries / (2 * nodes)), and tr(P_p Q_arm) with Q_arm the orthogonal projection on the arm span:
+ arm of 2: nodes [2]: own-ring mass 1/2 of 2; tr(P_2 Q_arm) = 1/4 of 1; charpoly of P Q: x**7*(4*x - 1)/4
+ arm of 3: nodes [3, 1]: own-ring mass 4/3 of 4; tr(P_3 Q_arm) = 2/3 of 2; charpoly of P Q: x**6*(3*x - 1)**2/9
+ arm of 5: nodes [5, 6, 7, 8]: own-ring mass 16/5 of 8; tr(P_5 Q_arm) = 2 of 4; charpoly of P Q: x**4*(5*x**2 - 5*x + 1)**2/25
+ alpha_4 (hub) content: ['6/5', '0', '0', '4/5']
+ C V_1 inside V_1 (ring space an invariant space of the Cartan matrix in coordinates): False
+ C V_2 inside V_2 (ring space an invariant space of the Cartan matrix in coordinates): False
+ C V_3 inside V_3 (ring space an invariant space of the Cartan matrix in coordinates): False
+ C V_5 inside V_5 (ring space an invariant space of the Cartan matrix in coordinates): False
+
+== 2. the ring of two and the classical fact
+u2 (spans ring of 2) = [1, 2, 2, 3, 2, 2, 1, 1]  <u2,u2> = 2  is a root: True
+W^15 = reflection in u2: True  trace W^15 = 6
+support of u2 (nodes): [1, 2, 3, 4, 5, 6, 7, 8]  in span(a_2,a_4): False
+<u2, a_k> (labels): [0, 1, 0, 0, -1, 1, -1, 1]  day sum f(u2) = <u2,b> = 0
+affine Coxeter element on the 9-dim affine root lattice: charpoly = (x - 1)**2*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)
+ classical (x^2-1)(x^3-1)(x^5-1)/(x-1) = (x - 1)**2*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)  equal: True
+ the linear part on E8 drops one factor (x-1): det(x-W)*(x-1) = affine charpoly: True
+ charpoly of c_A1 on E8: (x - 1)**7*(x + 1)  order 2
+ charpoly of c_A2 on E8: (x - 1)**6*(x**2 + x + 1)  order 3
+ charpoly of c_A4 on E8: (x - 1)**4*(x**4 + x**3 + x**2 + x + 1)  order 5
+ charpoly of c_A5 (nodes 5,6,7,8,0) on E8: (x - 1)**3*(x + 1)*(x**2 - x + 1)*(x**2 + x + 1)  order 6
+
+== 3. the beam: W as arms and hub
+W == s_0 (c_A4 c_A2 c_A1) s_4  (hub first, the three arms, s_0 last; standard order): True
+arms commute pairwise: True
+W == c_A1 c_A2 c_A5 s_4 (A5 = 5,6,7,8,0, order 6): True  ; also s_4 last: W conjugate? char poly equal: True
+ orders: c_A1 2 c_A2 3 c_A4 5 c_A5 6
+arms-first word s_0 s_4 (c_A4 c_A2 c_A1): equals W: False  charpoly same: True  order 30
+ arms-first: projections ok: True
+ arms-first table (fixed, ring2, ring3, ring5):
+   1    2/15       0     2/3     6/5
+   2    3/10     1/2       0     6/5
+   3    8/15       0     2/3     4/5
+   4     6/5       0       0     4/5
+   5     5/6     1/2     2/3       0
+   6    1/30     1/2     2/3     4/5
+   7    1/30     1/2     2/3     4/5
+   8    1/30     1/2     2/3     4/5
+
+how s_k acts on the rings: commutes with P_j? and the mixing matrix m_ij = tr(P_i s_k P_j s_k) (rows i,j in order fixed,2,3,5; row sums = dims 1,1,2,4)
+ s_0: preserves ring (fixed,2,3,5): [False, False, False, False];  m = [['841/900', '1/60', '1/45', '2/75'], ['1/60', '1/4', '1/3', '2/5'], ['1/45', '1/3', '10/9', '8/15'], ['2/75', '2/5', '8/15', '76/25']]
+ s_1: preserves ring (fixed,2,3,5): [False, True, False, False];  m = [['169/225', '0', '4/45', '4/25'], ['0', '1', '0', '0'], ['4/45', '0', '10/9', '4/5'], ['4/25', '0', '4/5', '76/25']]
+ s_2: preserves ring (fixed,2,3,5): [False, False, True, False];  m = [['49/100', '3/20', '0', '9/25'], ['3/20', '1/4', '0', '3/5'], ['0', '0', '2', '0'], ['9/25', '3/5', '0', '76/25']]
+ s_3: preserves ring (fixed,2,3,5): [False, True, False, False];  m = [['169/225', '0', '4/45', '4/25'], ['0', '1', '0', '0'], ['4/45', '0', '10/9', '4/5'], ['4/25', '0', '4/5', '76/25']]
+ s_4: preserves ring (fixed,2,3,5): [False, True, True, False];  m = [['1/25', '0', '0', '24/25'], ['0', '1', '0', '0'], ['0', '0', '2', '0'], ['24/25', '0', '0', '76/25']]
+ s_5: preserves ring (fixed,2,3,5): [False, False, False, False];  m = [['841/900', '1/60', '1/45', '2/75'], ['1/60', '1/4', '1/3', '2/5'], ['1/45', '1/3', '10/9', '8/15'], ['2/75', '2/5', '8/15', '76/25']]
+ s_6: preserves ring (fixed,2,3,5): [False, False, False, False];  m = [['841/900', '1/60', '1/45', '2/75'], ['1/60', '1/4', '1/3', '2/5'], ['1/45', '1/3', '10/9', '8/15'], ['2/75', '2/5', '8/15', '76/25']]
+ s_7: preserves ring (fixed,2,3,5): [False, False, False, False];  m = [['841/900', '1/60', '1/45', '2/75'], ['1/60', '1/4', '1/3', '2/5'], ['1/45', '1/3', '10/9', '8/15'], ['2/75', '2/5', '8/15', '76/25']]
+ s_8: preserves ring (fixed,2,3,5): [False, False, False, False];  m = [['841/900', '1/60', '1/45', '2/75'], ['1/60', '1/4', '1/3', '2/5'], ['1/45', '1/3', '10/9', '8/15'], ['2/75', '2/5', '8/15', '76/25']]
+
+the nine in application order 4,2,3,5,1,6,7,8,0: after each partial product W_t, the leakage of ring j = tr(P_j) - tr(P_j W_t P_j W_t^-1 ...) not needed; instead: distance of image of ring space
+
+all 256 orders: 128 distinct node x ring tables (13s); own-ring mass of the arms (max possible 14): values [127/30, 139/30, 151/30, 163/30, 35/6]
+ standard order own mass: 151/30  best: 35/6 at [(0, 1, 2, 3, 4, 5, 7, 6, 8), (0, 1, 2, 3, 7, 6, 5, 4, 8), (0, 1, 2, 4, 3, 5, 7, 6, 8), (0, 1, 2, 7, 6, 5, 4, 3, 8)] count 32
+
+== 4. the root as f, s, ring-3 and ring-5 phases and amplitudes
+ ring-5 plane a: idempotent over Q(sqrt5): True  T = W+W^-1 acts as (-1 +- sqrt5)/2: 
+ ring-5 plane b: idempotent over Q(sqrt5): True  T = W+W^-1 acts as (-1 +- sqrt5)/2: 
+ feature f: 13 distinct values over the 240 roots
+ feature s: 5 distinct values over the 240 roots
+ feature a3: 3 distinct values over the 240 roots
+ feature p3: 13 distinct values over the 240 roots
+ feature a5a: 6 distinct values over the 240 roots
+ feature p5a: 21 distinct values over the 240 roots
+ feature a5b: 6 distinct values over the 240 roots
+ feature p5b: 21 distinct values over the 240 roots
+ all eight together: distinct roots 240 of 240 (injective: True )
+ f values (count): [(-6, 5), (-5, 6), (-4, 15), (-3, 20), (-2, 30), (-1, 30), (0, 28), (1, 30), (2, 30), (3, 20), (4, 15), (5, 6), (6, 5)]
+ s values (count): [('-1', 1), ('-1/2', 56), ('0', 126), ('1', 1), ('1/2', 56)]
+ a3 values (count): [('0', 72), ('2', 6), ('2/3', 162)]
+ a5a values (count): [('0', 20), ('1+-1/5r5', 10), ('1+1/5r5', 10), ('2/5', 100), ('3/5+-1/5r5', 50), ('3/5+1/5r5', 50)]
+ a5b values (count): [('0', 20), ('1+-1/5r5', 10), ('1+1/5r5', 10), ('2/5', 100), ('3/5+-1/5r5', 50), ('3/5+1/5r5', 50)]
+ ring-3 phases (degrees, relative to the projection of e_1), distinct values: 12 [(0.0, 27), (30.0, 1), (60.0, 27), (90.0, 1), (120.0, 27), (150.0, 1), (180.0, 27), (210.0, 1), (240.0, 27), (270.0, 1), (300.0, 27), (330.0, 1)]
+ ring-5 plane a: W rotates it by 72.000 degrees (72 or 144); phases distinct 21 : [(0.0, 12), (18.0, 2), (36.0, 20), (54.0, 2), (72.0, 20), (90.0, 2), (108.0, 20), (126.0, 2), (144.0, 20), (162.0, 2), (180.0, 20), (198.0, 2), (216.0, 20), (234.0, 2), (252.0, 20), (270.0, 2), (288.0, 20), (306.0, 2), (324.0, 20), (342.0, 2), (360.0, 8)]
+ ring-5 plane b: W rotates it by 144.000 degrees (72 or 144); phases distinct 21 : [(0.0, 14), (18.0, 2), (36.0, 20), (54.0, 2), (72.0, 20), (90.0, 2), (108.0, 20), (126.0, 2), (144.0, 20), (162.0, 2), (180.0, 20), (198.0, 2), (216.0, 20), (234.0, 2), (252.0, 20), (270.0, 2), (288.0, 20), (306.0, 2), (324.0, 20), (342.0, 2), (360.0, 6)]
+
+ minimal separating subsets of the eight numbers (f, s, a3, p3, a5a, p5a, a5b, p5b):
+  size 4: 4 subsets separate all 240; e.g. [['s', 'p3', 'a5a', 'p5a'], ['s', 'p3', 'a5a', 'p5b'], ['s', 'p3', 'p5a', 'a5b'], ['s', 'p3', 'a5b', 'p5b']]
+  size 5: 13 subsets separate all 240; e.g. [['f', 's', 'p3', 'a5a', 'p5a'], ['f', 's', 'p3', 'a5a', 'p5b'], ['f', 's', 'p3', 'p5a', 'a5b'], ['f', 's', 'p3', 'p5a', 'p5b'], ['f', 's', 'p3', 'a5b', 'p5b'], ['s', 'a3', 'p3', 'a5a', 'p5a']]
+ without amplitudes, smallest size 5: [['f', 's', 'p3', 'p5a', 'p5b']]
+
+== 5. centraliser and normaliser of W in W(E8) (exact)
+cyclic root r0 = [-2, -3, -4, -6, -5, -4, -3, -2]
+centraliser of W in W(E8): order 60
+ element orders (order:count): [(1, 1), (2, 3), (3, 2), (5, 4), (6, 6), (10, 12), (15, 8), (30, 24)]
+ contains -1: True  W^15 == -1: False  abelian: True
+ <W> (order 30) inside it: True ; centraliser / <W> has order 2
+ dimension of the commutant of W over Q: 8  (1 + 1 + [Q(sqrt-3): 2] + [Q(zeta5): 4] = 8)
+ normaliser: g W g^-1 = W^k, counting g in W(E8) for each k coprime to 30:
+   k = 1: 60 elements
+   k = 7: 60 elements
+   k = 11: 60 elements
+   k = 13: 60 elements
+   k = 17: 60 elements
+   k = 19: 60 elements
+   k = 23: 60 elements
+   k = 29: 60 elements
+ -W conjugate to W? charpoly(-W) = (x - 1)*(x + 1)*(x**2 - x + 1)*(x**4 - x**3 + x**2 - x + 1) (different spectrum: no g with gWg^-1 = -W)
+ W on span(b, u2): diag(1, -1) in the basis (b, u2): a reflection of that plane, with <b,u2> = 0
+ dims: fixed 1, ring2 1, ring3 2, ring5 4; cumulative [1, 2, 4, 8]  = 1 + sum over arms of (p-1) with arms of 1,2,4 nodes: rank 1 + 1 + 2 + 4 = 8
+done

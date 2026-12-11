@@ -1,0 +1,3 @@
+'Physics.Attach.Batch25.KindAndCopy.p15_card_83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.KindAndCopy.p15_separates_weylA3_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.KindAndCopy.weylA3_orbit_size_counts' depends on axioms: [propext]

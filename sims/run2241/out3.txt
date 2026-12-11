@@ -1,0 +1,1 @@
+{'n_orbits': 2, 'sizes': [81, 81], 'the_two_are_opposites': True, 'copies_1_2_3_in_one_orbit': True}

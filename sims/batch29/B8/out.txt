@@ -1,0 +1,47 @@
+=== B8: Mass as what bends the count (CRY-1700 flux vs B1 m^2) ===
+
+-- 1. Flux per root: Q - E (= 2*pi*M_count in CRY-1700 count units) vs B1 m^2 --
+[TL kinds: single root Q-E, and 4-frame body under gN^-1 C4 gN]
+  TL W             : (Q-E)_root=  30  M_4=sum(Q-E)= 120  B1_m2(gN^-1 C4 gN)=   0
+  TL gluon         : (Q-E)_root=  10  M_4=sum(Q-E)=  40  B1_m2(gN^-1 C4 gN)=   0
+  TL Q             : (Q-E)_root=   2  M_4=sum(Q-E)=   8  B1_m2(gN^-1 C4 gN)=  12
+  TL L             : (Q-E)_root=   0  M_4=sum(Q-E)=   0  B1_m2(gN^-1 C4 gN)= 108
+  TL X             : (Q-E)_root=   0  M_4=sum(Q-E)=   0  B1_m2(gN^-1 C4 gN)= 300
+  TL d^c           : (Q-E)_root=  -2  M_4=sum(Q-E)=  -8  B1_m2(gN^-1 C4 gN)=  48
+  TL u^c           : (Q-E)_root=  -6  M_4=sum(Q-E)= -24  B1_m2(gN^-1 C4 gN)= 192
+  TL nu^c/singlet  : (Q-E)_root=  -6  M_4=sum(Q-E)= -24  B1_m2(gN^-1 C4 gN)=   0
+  TL e^c           : (Q-E)_root= -18  M_4=sum(Q-E)= -72  B1_m2(gN^-1 C4 gN)= 432
+
+[Raw OL kinds: 4-frame body under standard C4]
+  OL e    col=(0, 0)  : per_copy_QE=[-18, 0, -6, 0]  M_4= -24  B1_m2= 238  ratio M_4/sqrt(|m2|)=-1.5557
+  OL e^c  col=(0, 0)  : per_copy_QE=[-2, 0, -6, 0]  M_4=  -8  B1_m2= 142  ratio M_4/sqrt(|m2|)=-0.6713
+  OL nu   col=(0, 0)  : per_copy_QE=[0, -6, 2, -2]  M_4=  -6  B1_m2=  22  ratio M_4/sqrt(|m2|)=-1.2792
+  OL nu^c col=(0, 0)  : per_copy_QE=[2, -6, 0, -2]  M_4=  -6  B1_m2=  70  ratio M_4/sqrt(|m2|)=-0.7171
+  OL u    col=(0, -1) : per_copy_QE=[2, -2, 2, -6]  M_4=  -4  B1_m2=  -2  ratio M_4/sqrt(|m2|)=-2.8284
+  OL u    col=(-1, 1) : per_copy_QE=[2, -6, 0, -2]  M_4=  -6  B1_m2=  70  ratio M_4/sqrt(|m2|)=-0.7171
+  OL u    col=(1, 0)  : per_copy_QE=[0, -18, 0, -6]  M_4= -24  B1_m2= 238  ratio M_4/sqrt(|m2|)=-1.5557
+  OL u^c  col=(-1, 0) : per_copy_QE=[0, -2, 0, -6]  M_4=  -8  B1_m2= 142  ratio M_4/sqrt(|m2|)=-0.6713
+  OL u^c  col=(1, -1) : per_copy_QE=[0, -6, 2, -2]  M_4=  -6  B1_m2=  22  ratio M_4/sqrt(|m2|)=-1.2792
+  OL u^c  col=(0, 1)  : per_copy_QE=[2, -2, 2, 10]  M_4=  12  B1_m2=  -2  ratio M_4/sqrt(|m2|)=8.4853
+  OL d    col=(0, -1) : per_copy_QE=[-6, 2, -2, 0]  M_4=  -6  B1_m2=  70  ratio M_4/sqrt(|m2|)=-0.7171
+  OL d    col=(-1, 1) : per_copy_QE=[-2, 2, -6, 2]  M_4=  -4  B1_m2=  -2  ratio M_4/sqrt(|m2|)=-2.8284
+  OL d    col=(1, 0)  : per_copy_QE=[-6, 0, -2, 2]  M_4=  -6  B1_m2=  22  ratio M_4/sqrt(|m2|)=-1.2792
+  OL d^c  col=(-1, 0) : per_copy_QE=[-6, 2, -2, 0]  M_4=  -6  B1_m2=  70  ratio M_4/sqrt(|m2|)=-0.7171
+  OL d^c  col=(1, -1) : per_copy_QE=[-2, 2, 10, 2]  M_4=  12  B1_m2=  -2  ratio M_4/sqrt(|m2|)=8.4853
+  OL d^c  col=(0, 1)  : per_copy_QE=[-6, 0, -2, 2]  M_4=  -6  B1_m2=  22  ratio M_4/sqrt(|m2|)=-1.2792
+
+-- 2. Generation's 16: M_16 = sum(Q-E) --
+  OL copy 1: sum(Q - E) = -40
+  OL copy 2: sum(Q - E) = -8
+  OL copy 3: sum(Q - E) = -8
+  OL copy 4: sum(Q - E) = -40
+  OLD (gN) copy 1: sum(Q - E) = -36
+  OLD (gN) copy 2: sum(Q - E) = -36
+  OLD (gN) copy 3: sum(Q - E) = -36
+  OLD (gN) copy 4: sum(Q - E) = -36
+  TL gen 1 (15 roots): sum(Q - E) = -30 (with mover +N1>4: -36)
+  TL gen 2 (15 roots): sum(Q - E) = -30 (with mover +N2>4: -36)
+  TL gen 3 (15 roots): sum(Q - E) = -30 (with mover +N3>4: -36)
+
+-- Equivalence verdict --
+  Inertial m^2 (B1) and gravitational flux M_count = sum(Q - E) are UNRELATED (opposite signs on e^c, u^c, d^c; L has M_count = 0 while m^2 = 108 or 238; W has M_count = +120 while m^2 = 0).

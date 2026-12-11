@@ -1,0 +1,3589 @@
+{
+ "sets: sizes": [
+  8,
+  8,
+  8
+ ],
+ "the 8 halves of h are (h +- rI +- rJ +- rK)/2 for the three orthogonal root pairs, all 24 h": true,
+ "hops (directed)": 192,
+ "in-degree = out-degree = 8": true,
+ "holonomy per gauge (frame carried by the mirror of the hop, loops from place 0)": {
+  "tree": {
+   "hops with identity transport": 72,
+   "of": 192,
+   "holonomy group size at place 0": 8,
+   "permutation parts (axis perms) present": 1,
+   "sign-only elements (perm = id)": 8,
+   "holonomy group is all 48 signed permutations": false
+  },
+  "tree_rev": {
+   "hops with identity transport": 72,
+   "of": 192,
+   "holonomy group size at place 0": 8,
+   "permutation parts (axis perms) present": 1,
+   "sign-only elements (perm = id)": 8,
+   "holonomy group is all 48 signed permutations": false
+  },
+  "anti": {
+   "hops with identity transport": 80,
+   "of": 192,
+   "holonomy group size at place 0": 8,
+   "permutation parts (axis perms) present": 1,
+   "sign-only elements (perm = id)": 8,
+   "holonomy group is all 48 signed permutations": false
+  }
+ },
+ "1 periods and lead-ins, frame fixed by a gauge at each place; all 24 starts, pointers all at 0": {
+  "tree | a splits, a split after the other": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    11,
+    60
+   ],
+   "capped": 0
+  },
+  "tree | b split halves four apart": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    21,
+    40
+   ],
+   "capped": 0
+  },
+  "tree | c counter, fastest axis order (0, 1, 2)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    16,
+    55
+   ],
+   "capped": 0
+  },
+  "tree | c counter, fastest axis order (0, 2, 1)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    16,
+    55
+   ],
+   "capped": 0
+  },
+  "tree | c counter, fastest axis order (1, 0, 2)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    8,
+    65
+   ],
+   "capped": 0
+  },
+  "tree | c counter, fastest axis order (1, 2, 0)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    9,
+    36
+   ],
+   "capped": 0
+  },
+  "tree | c counter, fastest axis order (2, 0, 1)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    8,
+    65
+   ],
+   "capped": 0
+  },
+  "tree | c counter, fastest axis order (2, 1, 0)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    9,
+    36
+   ],
+   "capped": 0
+  },
+  "tree | c Gray code": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    15,
+    36
+   ],
+   "capped": 0
+  },
+  "tree | d random fixed order seed-step 0": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    5,
+    39
+   ],
+   "capped": 0
+  },
+  "tree | d random fixed order seed-step 1": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    35,
+    83
+   ],
+   "capped": 0
+  },
+  "tree | d random fixed order seed-step 2": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    11,
+    37
+   ],
+   "capped": 0
+  },
+  "tree | d random fixed order seed-step 3": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    9,
+    22
+   ],
+   "capped": 0
+  },
+  "tree | d random fixed order seed-step 4": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    19,
+    65
+   ],
+   "capped": 0
+  },
+  "tree | e per-place random orders seed 0": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    1,
+    22
+   ],
+   "capped": 0
+  },
+  "tree | e per-place random orders seed 1": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    12,
+    29
+   ],
+   "capped": 0
+  },
+  "tree | e per-place random orders seed 2": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    1,
+    11
+   ],
+   "capped": 0
+  },
+  "tree | e per-place random orders seed 3": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    9,
+    23
+   ],
+   "capped": 0
+  },
+  "tree_rev | a splits, a split after the other": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    9,
+    68
+   ],
+   "capped": 0
+  },
+  "tree_rev | b split halves four apart": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    21,
+    35
+   ],
+   "capped": 0
+  },
+  "tree_rev | c counter, fastest axis order (0, 1, 2)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    6,
+    56
+   ],
+   "capped": 0
+  },
+  "tree_rev | c counter, fastest axis order (0, 2, 1)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    6,
+    37
+   ],
+   "capped": 0
+  },
+  "tree_rev | c counter, fastest axis order (1, 0, 2)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    6,
+    56
+   ],
+   "capped": 0
+  },
+  "tree_rev | c counter, fastest axis order (1, 2, 0)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    6,
+    37
+   ],
+   "capped": 0
+  },
+  "tree_rev | c counter, fastest axis order (2, 0, 1)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    7,
+    41
+   ],
+   "capped": 0
+  },
+  "tree_rev | c counter, fastest axis order (2, 1, 0)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    7,
+    41
+   ],
+   "capped": 0
+  },
+  "tree_rev | c Gray code": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    12,
+    33
+   ],
+   "capped": 0
+  },
+  "tree_rev | d random fixed order seed-step 0": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    5,
+    32
+   ],
+   "capped": 0
+  },
+  "tree_rev | d random fixed order seed-step 1": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    62,
+    83
+   ],
+   "capped": 0
+  },
+  "tree_rev | d random fixed order seed-step 2": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    10,
+    83
+   ],
+   "capped": 0
+  },
+  "tree_rev | d random fixed order seed-step 3": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    23,
+    87
+   ],
+   "capped": 0
+  },
+  "tree_rev | d random fixed order seed-step 4": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    15,
+    61
+   ],
+   "capped": 0
+  },
+  "tree_rev | e per-place random orders seed 0": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    0,
+    15
+   ],
+   "capped": 0
+  },
+  "tree_rev | e per-place random orders seed 1": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    1,
+    13
+   ],
+   "capped": 0
+  },
+  "tree_rev | e per-place random orders seed 2": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    0,
+    7
+   ],
+   "capped": 0
+  },
+  "tree_rev | e per-place random orders seed 3": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    2,
+    23
+   ],
+   "capped": 0
+  },
+  "anti | a splits, a split after the other": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    19,
+    34
+   ],
+   "capped": 0
+  },
+  "anti | b split halves four apart": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    25,
+    40
+   ],
+   "capped": 0
+  },
+  "anti | c counter, fastest axis order (0, 1, 2)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    14,
+    35
+   ],
+   "capped": 0
+  },
+  "anti | c counter, fastest axis order (0, 2, 1)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    14,
+    35
+   ],
+   "capped": 0
+  },
+  "anti | c counter, fastest axis order (1, 0, 2)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    14,
+    35
+   ],
+   "capped": 0
+  },
+  "anti | c counter, fastest axis order (1, 2, 0)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    14,
+    35
+   ],
+   "capped": 0
+  },
+  "anti | c counter, fastest axis order (2, 0, 1)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    14,
+    35
+   ],
+   "capped": 0
+  },
+  "anti | c counter, fastest axis order (2, 1, 0)": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    14,
+    35
+   ],
+   "capped": 0
+  },
+  "anti | c Gray code": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    23,
+    44
+   ],
+   "capped": 0
+  },
+  "anti | d random fixed order seed-step 0": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    5,
+    20
+   ],
+   "capped": 0
+  },
+  "anti | d random fixed order seed-step 1": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    37,
+    62
+   ],
+   "capped": 0
+  },
+  "anti | d random fixed order seed-step 2": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    17,
+    30
+   ],
+   "capped": 0
+  },
+  "anti | d random fixed order seed-step 3": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    5,
+    10
+   ],
+   "capped": 0
+  },
+  "anti | d random fixed order seed-step 4": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    21,
+    40
+   ],
+   "capped": 0
+  },
+  "anti | e per-place random orders seed 0": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    10,
+    47
+   ],
+   "capped": 0
+  },
+  "anti | e per-place random orders seed 1": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    0,
+    16
+   ],
+   "capped": 0
+  },
+  "anti | e per-place random orders seed 2": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    5,
+    30
+   ],
+   "capped": 0
+  },
+  "anti | e per-place random orders seed 3": {
+   "periods (set over 24 starts)": [
+    192
+   ],
+   "lead-in min/max": [
+    0,
+    17
+   ],
+   "capped": 0
+  }
+ },
+ "1 frame-free orders (by the roots' index in the tower's list; nothing carried)": {
+  "a' splits by root index, a split after the other": {
+   "periods": [
+    192
+   ],
+   "lead-in min/max": [
+    10,
+    84
+   ]
+  },
+  "b' splits by root index, halves four apart": {
+   "periods": [
+    192
+   ],
+   "lead-in min/max": [
+    6,
+    133
+   ]
+  }
+ },
+ "1c carried frame: the frame goes with the walker, pointer positions read in the frame it carries, start frame = the gauge's": {
+  "tree | a splits, a split after the other": {
+   "periods": [],
+   "lead-in min/max": null,
+   "capped (> 20000 steps), starts 0,5,11 only": 3
+  },
+  "tree | b split halves four apart": {
+   "periods": [],
+   "lead-in min/max": null,
+   "capped (> 20000 steps), starts 0,5,11 only": 3
+  },
+  "tree | c counter, fastest axis order (0, 1, 2)": {
+   "periods": [],
+   "lead-in min/max": null,
+   "capped (> 20000 steps), starts 0,5,11 only": 3
+  },
+  "tree | c counter, fastest axis order (2, 1, 0)": {
+   "periods": [],
+   "lead-in min/max": null,
+   "capped (> 20000 steps), starts 0,5,11 only": 3
+  },
+  "tree | c Gray code": {
+   "periods": [],
+   "lead-in min/max": null,
+   "capped (> 20000 steps), starts 0,5,11 only": 3
+  },
+  "tree | d random fixed order seed-step 0": {
+   "periods": [],
+   "lead-in min/max": null,
+   "capped (> 20000 steps), starts 0,5,11 only": 3
+  },
+  "tree | d random fixed order seed-step 1": {
+   "periods": [],
+   "lead-in min/max": null,
+   "capped (> 20000 steps), starts 0,5,11 only": 3
+  },
+  "anti | a splits, a split after the other": {
+   "periods": [],
+   "lead-in min/max": null,
+   "capped (> 20000 steps), starts 0,5,11 only": 3
+  },
+  "anti | b split halves four apart": {
+   "periods": [],
+   "lead-in min/max": null,
+   "capped (> 20000 steps), starts 0,5,11 only": 3
+  },
+  "anti | c counter, fastest axis order (0, 1, 2)": {
+   "periods": [],
+   "lead-in min/max": null,
+   "capped (> 20000 steps), starts 0,5,11 only": 3
+  },
+  "anti | c counter, fastest axis order (2, 1, 0)": {
+   "periods": [],
+   "lead-in min/max": null,
+   "capped (> 20000 steps), starts 0,5,11 only": 3
+  },
+  "anti | c Gray code": {
+   "periods": [],
+   "lead-in min/max": null,
+   "capped (> 20000 steps), starts 0,5,11 only": 3
+  },
+  "anti | d random fixed order seed-step 0": {
+   "periods": [],
+   "lead-in min/max": null,
+   "capped (> 20000 steps), starts 0,5,11 only": 3
+  },
+  "anti | d random fixed order seed-step 1": {
+   "periods": [],
+   "lead-in min/max": null,
+   "capped (> 20000 steps), starts 0,5,11 only": 3
+  }
+ },
+ "2 visits over one limit cycle (starts 0 and 5 for the gauge walks; start 0 for others)": {
+  "tree | a splits, a split after the other | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | a splits, a split after the other | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | b split halves four apart | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | b split halves four apart | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | c counter, fastest axis order (0, 1, 2) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | c counter, fastest axis order (0, 1, 2) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | c counter, fastest axis order (0, 2, 1) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | c counter, fastest axis order (0, 2, 1) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | c counter, fastest axis order (1, 0, 2) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | c counter, fastest axis order (1, 0, 2) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | c counter, fastest axis order (1, 2, 0) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | c counter, fastest axis order (1, 2, 0) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | c counter, fastest axis order (2, 0, 1) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | c counter, fastest axis order (2, 0, 1) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | c counter, fastest axis order (2, 1, 0) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | c counter, fastest axis order (2, 1, 0) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | c Gray code | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | c Gray code | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | d random fixed order seed-step 0 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | d random fixed order seed-step 0 | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | d random fixed order seed-step 1 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | d random fixed order seed-step 1 | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | d random fixed order seed-step 2 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | d random fixed order seed-step 2 | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | d random fixed order seed-step 3 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | d random fixed order seed-step 3 | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | d random fixed order seed-step 4 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | d random fixed order seed-step 4 | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | e0 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | e1 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | e2 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | e3 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | a splits, a split after the other | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | a splits, a split after the other | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | b split halves four apart | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | b split halves four apart | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | c counter, fastest axis order (0, 1, 2) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | c counter, fastest axis order (0, 1, 2) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | c counter, fastest axis order (0, 2, 1) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | c counter, fastest axis order (0, 2, 1) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | c counter, fastest axis order (1, 0, 2) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | c counter, fastest axis order (1, 0, 2) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | c counter, fastest axis order (1, 2, 0) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | c counter, fastest axis order (1, 2, 0) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | c counter, fastest axis order (2, 0, 1) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | c counter, fastest axis order (2, 0, 1) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | c counter, fastest axis order (2, 1, 0) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | c counter, fastest axis order (2, 1, 0) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | c Gray code | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | c Gray code | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | d random fixed order seed-step 0 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | d random fixed order seed-step 0 | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | d random fixed order seed-step 1 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | d random fixed order seed-step 1 | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | d random fixed order seed-step 2 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | d random fixed order seed-step 2 | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | d random fixed order seed-step 3 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | d random fixed order seed-step 3 | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | d random fixed order seed-step 4 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | d random fixed order seed-step 4 | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | e0 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | e1 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | e2 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree_rev | e3 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | a splits, a split after the other | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | a splits, a split after the other | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | b split halves four apart | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | b split halves four apart | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | c counter, fastest axis order (0, 1, 2) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | c counter, fastest axis order (0, 1, 2) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | c counter, fastest axis order (0, 2, 1) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | c counter, fastest axis order (0, 2, 1) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | c counter, fastest axis order (1, 0, 2) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | c counter, fastest axis order (1, 0, 2) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | c counter, fastest axis order (1, 2, 0) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | c counter, fastest axis order (1, 2, 0) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | c counter, fastest axis order (2, 0, 1) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | c counter, fastest axis order (2, 0, 1) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | c counter, fastest axis order (2, 1, 0) | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | c counter, fastest axis order (2, 1, 0) | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | c Gray code | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | c Gray code | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | d random fixed order seed-step 0 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | d random fixed order seed-step 0 | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | d random fixed order seed-step 1 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | d random fixed order seed-step 1 | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | d random fixed order seed-step 2 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | d random fixed order seed-step 2 | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | d random fixed order seed-step 3 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | d random fixed order seed-step 3 | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | d random fixed order seed-step 4 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | d random fixed order seed-step 4 | start 5": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | e0 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | e1 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | e2 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "anti | e3 | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | a' splits by root index, a split after the other | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  },
+  "tree | b' splits by root index, halves four apart | start 0": {
+   "period": 192,
+   "places visited": 24,
+   "visit counts (set)": [
+    8
+   ],
+   "distinct directed hops used": 192,
+   "hop use counts (set)": [
+    1
+   ],
+   "one circuit of all 192 hops": true
+  }
+ },
+ "3 sets of four chi: set order along the limit cycle": {
+  "tree | a splits, a split after the other | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 94,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1
+   ]
+  },
+  "tree | a splits, a split after the other | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 96,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    2,
+    0,
+    2,
+    1,
+    0,
+    1,
+    2,
+    0,
+    2,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    2
+   ]
+  },
+  "tree | b split halves four apart | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 100,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    1,
+    2,
+    1,
+    2,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  "tree | b split halves four apart | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 98,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    1,
+    2,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    1
+   ]
+  },
+  "tree | c counter, fastest axis order (0, 1, 2) | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 92,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0
+   ]
+  },
+  "tree | c counter, fastest axis order (0, 1, 2) | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 96,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  "tree | c counter, fastest axis order (0, 2, 1) | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 92,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0
+   ]
+  },
+  "tree | c counter, fastest axis order (0, 2, 1) | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 92,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "tree | c counter, fastest axis order (1, 0, 2) | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 98,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0
+   ]
+  },
+  "tree | c counter, fastest axis order (1, 0, 2) | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 88,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0
+   ]
+  },
+  "tree | c counter, fastest axis order (1, 2, 0) | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 94,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0
+   ]
+  },
+  "tree | c counter, fastest axis order (1, 2, 0) | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 82,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0
+   ]
+  },
+  "tree | c counter, fastest axis order (2, 0, 1) | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 98,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0
+   ]
+  },
+  "tree | c counter, fastest axis order (2, 0, 1) | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 94,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0,
+    2,
+    1,
+    0,
+    1
+   ]
+  },
+  "tree | c counter, fastest axis order (2, 1, 0) | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 94,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0
+   ]
+  },
+  "tree | c counter, fastest axis order (2, 1, 0) | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 94,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  "tree | c Gray code | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 112,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    2,
+    0,
+    1,
+    2,
+    1,
+    0,
+    1,
+    2,
+    0,
+    2,
+    1,
+    0,
+    1
+   ]
+  },
+  "tree | c Gray code | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 112,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    2,
+    0,
+    1,
+    2,
+    1,
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1
+   ]
+  },
+  "tree | d random fixed order seed-step 0 | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 88,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    1,
+    0,
+    1,
+    2,
+    1,
+    0,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    1
+   ]
+  },
+  "tree | d random fixed order seed-step 0 | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 80,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    1,
+    0,
+    2,
+    1,
+    2,
+    0,
+    2,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    0,
+    1,
+    0,
+    2
+   ]
+  },
+  "tree | d random fixed order seed-step 1 | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 84,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  "tree | d random fixed order seed-step 1 | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 80,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    1,
+    0
+   ]
+  },
+  "tree | d random fixed order seed-step 2 | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 96,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    2,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "tree | d random fixed order seed-step 2 | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 98,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    1,
+    2,
+    1
+   ]
+  },
+  "tree | d random fixed order seed-step 3 | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 108,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0
+   ]
+  },
+  "tree | d random fixed order seed-step 3 | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 102,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    2,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0
+   ]
+  },
+  "tree | d random fixed order seed-step 4 | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 86,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    1,
+    0,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    1,
+    0,
+    2,
+    0
+   ]
+  },
+  "tree | d random fixed order seed-step 4 | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 80,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    1,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0,
+    2,
+    0,
+    2,
+    1
+   ]
+  },
+  "tree | e0 | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 106,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    1,
+    0,
+    2,
+    0,
+    2,
+    1,
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  "tree | e1 | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 100,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    0,
+    2,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    0
+   ]
+  },
+  "tree | e2 | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 104,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    1,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    2,
+    1
+   ]
+  },
+  "tree | e3 | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 88,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    1,
+    0,
+    1,
+    2,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    2,
+    1
+   ]
+  },
+  "tree_rev | a splits, a split after the other | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 92,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    2,
+    0,
+    2,
+    1,
+    0,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2
+   ]
+  },
+  "tree_rev | a splits, a split after the other | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 94,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    2,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "tree_rev | b split halves four apart | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 92,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    1,
+    0,
+    1,
+    2,
+    0,
+    2,
+    1,
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    1
+   ]
+  },
+  "tree_rev | b split halves four apart | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 88,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    1,
+    2,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  "tree_rev | c counter, fastest axis order (0, 1, 2) | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 84,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0
+   ]
+  },
+  "tree_rev | c counter, fastest axis order (0, 1, 2) | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 88,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0,
+    2,
+    0
+   ]
+  },
+  "tree_rev | c counter, fastest axis order (0, 2, 1) | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 92,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    2,
+    0,
+    1,
+    2,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1
+   ]
+  },
+  "tree_rev | c counter, fastest axis order (0, 2, 1) | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 90,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2
+   ]
+  },
+  "tree_rev | c counter, fastest axis order (1, 0, 2) | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 92,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  "tree_rev | c counter, fastest axis order (1, 0, 2) | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 102,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    1
+   ]
+  },
+  "tree_rev | c counter, fastest axis order (1, 2, 0) | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 88,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0,
+    2,
+    1,
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  "tree_rev | c counter, fastest axis order (1, 2, 0) | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 94,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    2,
+    0,
+    1,
+    2,
+    1
+   ]
+  },
+  "tree_rev | c counter, fastest axis order (2, 0, 1) | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 86,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  "tree_rev | c counter, fastest axis order (2, 0, 1) | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 94,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1,
+    2,
+    1,
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    2
+   ]
+  },
+  "tree_rev | c counter, fastest axis order (2, 1, 0) | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 86,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0,
+    2,
+    1,
+    0,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0
+   ]
+  },
+  "tree_rev | c counter, fastest axis order (2, 1, 0) | start 5": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 90,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    0,
+    2,
+    1,
+    2
+   ]
+  },
+  "tree_rev | c Gray code | start 0": {
+   "hops that change set": 192,
+   "of": 192,
+   "steps +1 / +2(=-1) mod 3": [
+    96,
+    96
+   ],
+   "direction repeats at next step": 120,
+   "all steps same way round": false,
+   "first 24 sets visited": [
+    2,
+    0,
+    

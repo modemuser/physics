@@ -1,0 +1,613 @@
+
+##############################################################################################################
+# ORDER: standard (4, 2, 3, 5, 1, 6, 7, 8, 0)
+##############################################################################################################
+OK   [standard] 0 W permutes the 240 roots, W^30 = 1, and no smaller power is 1
+OK   [standard] 0 labels: five places, 10 proton and 10 neutron roots, one changer (CRY-1885) | Counter({(6, -9): 10, (-9, 6): 10})
+
+== 1. the tick's orbits (W = finite part of the tick, order 30)
+   all 240 roots: orbit lengths {2: 1, 3: 2, 5: 6, 6: 2, 10: 4, 15: 6, 30: 2}
+   nucleon orbit: n34 -> p04 -> n01 -> p12 -> n23 -> p34 -> n04 -> p01 -> n12 -> p23
+   nucleon orbit: n24 -> p03 -> n14 -> p02 -> n13 -> p24 -> n03 -> p14 -> n02 -> p13
+   places: h0 -> h1 -> h2 -> h3 -> h4 | movers: orbit lengths {5: 20} in 4 orbits | changer: W c = -c: True
+OK   [standard] 1 nucleon roots: two orbits of 10, kinds alternate every tick, W^5 = the slot twin (kind changed, slot kept); places one orbit of 5; movers 4 orbits of 5; W c = -c
+OK   [standard] 1 per tick: kind exchanged and the slot carried by the places' 5-cycle (slot(W a) = W slot(a)) | {0: 1, 1: 2, 2: 3, 3: 4, 4: 0}
+OK   [standard] 1 autocorrelation, all 240 roots, m = 0..29, exact:  <W^m a, a> = |a_1|^2 + (-1)^m |a_2|^2 + cos(2 pi m/3) |a_3|^2 + cos(2 pi m/5) |a_5+|^2 + cos(4 pi m/5) |a_5-|^2
+   squared parts (|a_1|^2, |a_2|^2, |a_3|^2, |a_5+|^2, |a_5-|^2) and the autocorrelation m = 0..9 (10..29 repeat unless a colour part):
+   nucleon orbit 1  ('3/10', '1/2', '0', '3/5+1/5 sqrt5', '3/5-1/5 sqrt5') | [2, 0, 0, -1, 1, 1, 1, -1, 0, 0]
+   nucleon orbit 2  ('3/10', '1/2', '0', '3/5-1/5 sqrt5', '3/5+1/5 sqrt5') | [2, -1, 1, 0, 0, 1, 0, 0, 1, -1]
+   place            ('6/5', '0', '0', '2/5', '2/5') | [2, 1, 1, 1, 1, 2, 1, 1, 1, 1]
+   changer          ('0', '2', '0', '0', '0') | [2, -2, 2, -2, 2, -2, 2, -2, 2, -2]
+   mover            ('0', '0', '0', '1-1/5 sqrt5', '1+1/5 sqrt5') | [2, -1, 0, 0, -1, 2, -1, 0, 0, -1]
+OK   [standard] 1 nucleon roots: parts 3/10, 1/2, 0, 3/5 +- 1/sqrt5; autocorrelations (2,-1,1,0,0,1,0,0,1,-1) on one orbit and (2,0,0,-1,1,1,1,-1,0,0) on the other; period 10; no colour part | [(2, -1, 1, 0, 0, 1, 0, 0, 1, -1), (2, 0, 0, -1, 1, 1, 1, -1, 0, 0)]
+OK   [standard] 1 on orbit B consecutive members are a linked deuteron at a place: a + W a = h; on orbit A members three ticks apart are: a + W^3 a = h | B: h1 h2 h3 h4 h0 h1 h2 h3 h4 h0 | A: h0 h1 h2 h3 h4 h0 h1 h2 h3 h4
+   parts of all 240 roots: {(|a_1|^2, |a_2|^2, |a_3|^2, |a_5|^2 total): roots} {('0', '0', '0', '2'): 20, ('0', '0', '2', '0'): 6, ('0', '2', '0', '0'): 2, ('1/30', '1/2', '2/3', '4/5'): 60, ('2/15', '0', '2/3', '6/5'): 60, ('3/10', '1/2', '0', '6/5'): 40, ('5/6', '1/2', '2/3', '0'): 12, ('6/5', '0', '0', '4/5'): 10, ('8/15', '0', '2/3', '4/5'): 30}
+   roots with a colour part (period 3 present): 168; with all three clocks: 60
+   linked deuterons {p, n}, p + n = h (30): (orbits of p and n, period of the set D_m, places h_m - h_0 for m = 0..4, overlap, cover): count
+       ('A+A', 10, (0, 1, 2, 3, 4), 'D_1 shares 0 with D_0', 'orbit covers 10 roots') 10
+       ('A+B', 10, (0, 1, 2, 3, 4), 'D_1 shares 0 with D_0', 'orbit covers 20 roots') 10
+       ('B+B', 10, (0, 1, 2, 3, 4), 'D_1 shares 1 with D_0', 'orbit covers 10 roots') 10
+
+== 3. from an addition to a multiplication: m -> (m mod 2, m mod 3, m mod 5)
+OK   [standard] 3 all 240 x 240 pairs: <W^m a, W^m' b> depends on d = m - m' only and is a SUM of one function of d mod 2, one of d mod 3, one of d mod 5 (additively separable on Z/2 x Z/3 x Z/5)
+OK   [standard] 3 closed form, all 240 roots, k = 0..30, exact:  |sum_{m<k} W^m a|^2 = k^2 |a_1|^2 + [k odd] |a_2|^2 + D_3(k) |a_3|^2 + D_5,1(k) |a_5+|^2 + D_5,2(k) |a_5-|^2,  D_p,j(k) = sin^2(pi j k/p)/sin^2(pi j/p)
+   orbit B  k^2 x 3/10 + [k odd] x 1/2 + O_5(k mod 5) = ['0', '6/5', '4/5', '4/5', '6/5'] ;  |S_k|^2, k = 1..10: [2, 2, 4, 6, 8, 12, 16, 20, 26, 30]
+   orbit A  k^2 x 3/10 + [k odd] x 1/2 + O_5(k mod 5) = ['0', '6/5', '14/5', '14/5', '6/5'] ;  |S_k|^2, k = 1..10: [2, 4, 6, 6, 8, 12, 18, 22, 26, 30]
+   place    k^2 x 6/5 + [k odd] x 0 + O_5(k mod 5) = ['0', '4/5', '6/5', '6/5', '4/5'] ;  |S_k|^2, k = 1..10: [2, 6, 12, 20, 30, 44, 60, 78, 98, 120]
+OK   [standard] 3 nucleon roots: |S_k|^2 = (3/10) k^2 + (1/2)[k odd] + O_5(k), O_5 = 0, 6/5, 4/5, 4/5, 6/5 on orbit B and 0, 6/5, 14/5, 14/5, 6/5 on orbit A: rational, period 10, no period-3 term
+   EX - LK = (|S_k|^2 - 2k)/2 = (3/20) k^2 - k + (1/4)[k odd] + O_5(k)/2, k = 1..10:  orbit B ['0', '-1', '-1', '-1', '-1', '0', '1', '2', '4', '5'] | orbit A ['0', '0', '0', '-1', '-1', '0', '2', '3', '4', '5']
+   steps W^j on orbit B (sequence of |S_k|^2 to the closure): j=1: [2, 2, 4, 6, 8, 12, 16, 20, 26, 30] ; j=2: [2, 6, 10, 14, 20] ; j=3: [2, 4, 6, 6, 8, 12, 18, 22, 26, 30] ; j=5: [2, 6] ; j=6: [2, 4, 8, 14, 20] ; j=10: [2] ; j=15: [2, 6]
+   steps W^j on orbit A: j=1: [2, 4, 6, 6, 8, 12, 18, 22, 26, 30] ; j=2: [2, 4, 8, 14, 20] ; j=3: [2, 2, 4, 6, 8, 12, 16, 20, 26, 30] ; j=5: [2, 6] ; j=6: [2, 6, 10, 14, 20] ; j=10: [2] ; j=15: [2, 6]
+   k <= 30 where the oscillating part of |S_k|^2 is zero (the chain is the fixed part alone, S_k = k a_1): {'nucleon root': [10, 20, 30], 'place': [5, 10, 15, 20, 25, 30], 'mover': [5, 10, 15, 20, 25, 30], 'changer': [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30], 'a root with all three clocks': [30]}
+   zeros of each kernel: clock 2 at even k; clock 3 at k = 3, 6, ..; clock 5 at k = 5, 10, ..; all three at 30; nucleon root (clocks 2 and 5 only) at k = 10, 20, 30
+
+== 2. wound chains as clusters of nucleon roots (sets of finite roots; a chain stops when the next image meets it)
+   units: nucleon roots 20, linked deuterons 30, tritons and helium-3 with two links (then one exchange pair, |S|^2 = 4) 60, closed fours (2 + 2, all products 0, sum 2h) 30
+   closed fours by tick orbit (members on orbit A, on orbit B): {(2, 2): 10, (3, 1): 10, (1, 3): 10} | W carries closed fours to closed fours: True | orbits of closed fours under W, lengths: [(10, 30)]
+OK   [standard] 2 no closed four lies on one tick orbit: every closed four has members on both orbits | {(2, 2): 10, (3, 1): 10, (1, 3): 10}
+   -- unit: root
+      step W^1  x5  units | capacity 10 units, A = 10, then closed | (Z,N) [(0, 1), (1, 1), (1, 2), (2, 2), (2, 3), (3, 3), (3, 4), (4, 4), (4, 5), (5, 5)] | |S|^2 [2, 2, 4, 6, 8, 12, 16, 20, 26, 30] | LK [0, 1, 2, 3, 4, 5, 6, 7, 8, 10] | EX [0, 0, 1, 2, 3, 5, 7, 9, 12, 15] | EX-LK [0, -1, -1, -1, -1, 0, 1, 2, 4, 5] | increments [0, -1, 0, 0, 0, 1, 1, 1, 2, 1] | fours [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | one block [1, 0, 0, 0, 0, 0, 0, 0, 0, 0] | G^2 [15, 6, 15, 12, 15, 18, 27, 24, 39, 30]
+      step W^1  x5  units | capacity 10 units, A = 10, then closed | (Z,N) [(0, 1), (1, 1), (1, 2), (2, 2), (2, 3), (3, 3), (3, 4), (4, 4), (4, 5), (5, 5)] | |S|^2 [2, 4, 6, 6, 8, 12, 18, 22, 26, 30] | LK [0, 0, 0, 1, 2, 3, 4, 6, 8, 10] | EX [0, 0, 0, 0, 1, 3, 6, 9, 12, 15] | EX-LK [0, 0, 0, -1, -1, 0, 2, 3, 4, 5] | increments [0, 0, 0, -1, 0, 1, 2, 1, 1, 1] | fours [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | one block [1, 1, 1, 0, 0, 0, 0, 0, 0, 0] | G^2 [15, 18, 27, 12, 15, 18, 39, 36, 39, 30]
+      step W^1  x5  units | capacity 10 units, A = 10, then closed | (Z,N) [(1, 0), (1, 1), (2, 1), (2, 2), (3, 2), (3, 3), (4, 3), (4, 4), (5, 4), (5, 5)] | |S|^2 [2, 2, 4, 6, 8, 12, 16, 20, 26, 30] | LK [0, 1, 2, 3, 4, 5, 6, 7, 8, 10] | EX [0, 0, 1, 2, 3, 5, 7, 9, 12, 15] | EX-LK [0, -1, -1, -1, -1, 0, 1, 2, 4, 5] | increments [0, -1, 0, 0, 0, 1, 1, 1, 2, 1] | fours [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | one block [1, 0, 0, 0, 0, 0, 0, 0, 0, 0] | G^2 [15, 6, 15, 12, 15, 18, 27, 24, 39, 30]
+      step W^1  x5  units | capacity 10 units, A = 10, then closed | (Z,N) [(1, 0), (1, 1), (2, 1), (2, 2), (3, 2), (3, 3), (4, 3), (4, 4), (5, 4), (5, 5)] | |S|^2 [2, 4, 6, 6, 8, 12, 18, 22, 26, 30] | LK [0, 0, 0, 1, 2, 3, 4, 6, 8, 10] | EX [0, 0, 0, 0, 1, 3, 6, 9, 12, 15] | EX-LK [0, 0, 0, -1, -1, 0, 2, 3, 4, 5] | increments [0, 0, 0, -1, 0, 1, 2, 1, 1, 1] | fours [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | one block [1, 1, 1, 0, 0, 0, 0, 0, 0, 0] | G^2 [15, 18, 27, 12, 15, 18, 39, 36, 39, 30]
+      step W^2  x5  units | capacity 5 units, A = 5, then closed | (Z,N) [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5)] | |S|^2 [2, 4, 8, 14, 20] | LK [0, 0, 0, 0, 0] | EX [0, 0, 1, 3, 5] | EX-LK [0, 0, 1, 3, 5] | increments [0, 0, 1, 2, 2] | fours [0, 0, 0, 0, 0] | one block [1, 1, 0, 0, 0] | G^2 [15, 36, 75, 132, 195]
+      step W^2  x5  units | capacity 5 units, A = 5, then closed | (Z,N) [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5)] | |S|^2 [2, 6, 10, 14, 20] | LK [0, 0, 0, 0, 0] | EX [0, 1, 2, 3, 5] | EX-LK [0, 1, 2, 3, 5] | increments [0, 1, 1, 1, 2] | fours [0, 0, 0, 0, 0] | one block [1, 0, 0, 0, 0] | G^2 [15, 48, 87, 132, 195]
+      step W^2  x5  units | capacity 5 units, A = 5, then closed | (Z,N) [(1, 0), (2, 0), (3, 0), (4, 0), (5, 0)] | |S|^2 [2, 4, 8, 14, 20] | LK [0, 0, 0, 0, 0] | EX [0, 0, 1, 3, 5] | EX-LK [0, 0, 1, 3, 5] | increments [0, 0, 1, 2, 2] | fours [0, 0, 0, 0, 0] | one block [1, 1, 0, 0, 0] | G^2 [15, 36, 75, 132, 195]
+      step W^2  x5  units | capacity 5 units, A = 5, then closed | (Z,N) [(1, 0), (2, 0), (3, 0), (4, 0), (5, 0)] | |S|^2 [2, 6, 10, 14, 20] | LK [0, 0, 0, 0, 0] | EX [0, 1, 2, 3, 5] | EX-LK [0, 1, 2, 3, 5] | increments [0, 1, 1, 1, 2] | fours [0, 0, 0, 0, 0] | one block [1, 0, 0, 0, 0] | G^2 [15, 48, 87, 132, 195]
+      step W^3  x5  units | capacity 10 units, A = 10, then closed | (Z,N) [(0, 1), (1, 1), (1, 2), (2, 2), (2, 3), (3, 3), (3, 4), (4, 4), (4, 5), (5, 5)] | |S|^2 [2, 2, 4, 6, 8, 12, 16, 20, 26, 30] | LK [0, 1, 2, 3, 4, 5, 6, 7, 8, 10] | EX [0, 0, 1, 2, 3, 5, 7, 9, 12, 15] | EX-LK [0, -1, -1, -1, -1, 0, 1, 2, 4, 5] | increments [0, -1, 0, 0, 0, 1, 1, 1, 2, 1] | fours [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | one block [1, 0, 0, 0, 0, 0, 0, 0, 0, 0] | G^2 [15, 6, 15, 12, 15, 18, 27, 24, 39, 30]
+      step W^3  x5  units | capacity 10 units, A = 10, then closed | (Z,N) [(0, 1), (1, 1), (1, 2), (2, 2), (2, 3), (3, 3), (3, 4), (4, 4), (4, 5), (5, 5)] | |S|^2 [2, 4, 6, 6, 8, 12, 18, 22, 26, 30] | LK [0, 0, 0, 1, 2, 3, 4, 6, 8, 10] | EX [0, 0, 0, 0, 1, 3, 6, 9, 12, 15] | EX-LK [0, 0, 0, -1, -1, 0, 2, 3, 4, 5] | increments [0, 0, 0, -1, 0, 1, 2, 1, 1, 1] | fours [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | one block [1, 1, 1, 0, 0, 0, 0, 0, 0, 0] | G^2 [15, 18, 27, 12, 15, 18, 39, 36, 39, 30]
+      step W^3  x5  units | capacity 10 units, A = 10, then closed | (Z,N) [(1, 0), (1, 1), (2, 1), (2, 2), (3, 2), (3, 3), (4, 3), (4, 4), (5, 4), (5, 5)] | |S|^2 [2, 2, 4, 6, 8, 12, 16, 20, 26, 30] | LK [0, 1, 2, 3, 4, 5, 6, 7, 8, 10] | EX [0, 0, 1, 2, 3, 5, 7, 9, 12, 15] | EX-LK [0, -1, -1, -1, -1, 0, 1, 2, 4, 5] | increments [0, -1, 0, 0, 0, 1, 1, 1, 2, 1] | fours [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | one block [1, 0, 0, 0, 0, 0, 0, 0, 0, 0] | G^2 [15, 6, 15, 12, 15, 18, 27, 24, 39, 30]
+      step W^3  x5  units | capacity 10 units, A = 10, then closed | (Z,N) [(1, 0), (1, 1), (2, 1), (2, 2), (3, 2), (3, 3), (4, 3), (4, 4), (5, 4), (5, 5)] | |S|^2 [2, 4, 6, 6, 8, 12, 18, 22, 26, 30] | LK [0, 0, 0, 1, 2, 3, 4, 6, 8, 10] | EX [0, 0, 0, 0, 1, 3, 6, 9, 12, 15] | EX-LK [0, 0, 0, -1, -1, 0, 2, 3, 4, 5] | increments [0, 0, 0, -1, 0, 1, 2, 1, 1, 1] | fours [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | one block [1, 1, 1, 0, 0, 0, 0, 0, 0, 0] | G^2 [15, 18, 27, 12, 15, 18, 39, 36, 39, 30]
+      step W^5  x10 units | capacity 2 units, A = 2, then closed | (Z,N) [(0, 1), (1, 1)] | |S|^2 [2, 6] | LK [0, 0] | EX [0, 1] | EX-LK [0, 1] | increments [0, 1] | fours [0, 0] | one block [1, 0] | G^2 [15, 30]
+      step W^5  x10 units | capacity 2 units, A = 2, then closed | (Z,N) [(1, 0), (1, 1)] | |S|^2 [2, 6] | LK [0, 0] | EX [0, 1] | EX-LK [0, 1] | increments [0, 1] | fours [0, 0] | one block [1, 0] | G^2 [15, 30]
+      step W^6  x5  units | capacity 5 units, A = 5, then closed | (Z,N) [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5)] | |S|^2 [2, 4, 8, 14, 20] | LK [0, 0, 0, 0, 0] | EX [0, 0, 1, 3, 5] | EX-LK [0, 0, 1, 3, 5] | increments [0, 0, 1, 2, 2] | fours [0, 0, 0, 0, 0] | one block [1, 1, 0, 0, 0] | G^2 [15, 36, 75, 132, 195]
+      step W^6  x5  units | capacity 5 units, A = 5, then closed | (Z,N) [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5)] | |S|^2 [2, 6, 10, 14, 20] | LK [0, 0, 0, 0, 0] | EX [0, 1, 2, 3, 5] | EX-LK [0, 1, 2, 3, 5] | increments [0, 1, 1, 1, 2] | fours [0, 0, 0, 0, 0] | one block [1, 0, 0, 0, 0] | G^2 [15, 48, 87, 132, 195]
+      step W^6  x5  units | capacity 5 units, A = 5, then closed | (Z,N) [(1, 0), (2, 0), (3, 0), (4, 0), (5, 0)] | |S|^2 [2, 4, 8, 14, 20] | LK [0, 0, 0, 0, 0] | EX [0, 0, 1, 3, 5] | EX-LK [0, 0, 1, 3, 5] | increments [0, 0, 1, 2, 2] | fours [0, 0, 0, 0, 0] | one block [1, 1, 0, 0, 0] | G^2 [15, 36, 75, 132, 195]
+      step W^6  x5  units | capacity 5 units, A = 5, then closed | (Z,N) [(1, 0), (2, 0), (3, 0), (4, 0), (5, 0)] | |S|^2 [2, 6, 10, 14, 20] | LK [0, 0, 0, 0, 0] | EX [0, 1, 2, 3, 5] | EX-LK [0, 1, 2, 3, 5] | increments [0, 1, 1, 1, 2] | fours [0, 0, 0, 0, 0] | one block [1, 0, 0, 0, 0] | G^2 [15, 48, 87, 132, 195]
+      step W^10 x10 units | capacity 1 units, A = 1, then closed | (Z,N) [(0, 1)] | |S|^2 [2] | LK [0] | EX [0] | EX-LK [0] | increments [0] | fours [0] | one block [1] | G^2 [15]
+      step W^10 x10 units | capacity 1 units, A = 1, then closed | (Z,N) [(1, 0)] | |S|^2 [2] | LK [0] | EX [0] | EX-LK [0] | increments [0] | fours [0] | one block [1] | G^2 [15]
+      step W^15 x10 units | capacity 2 units, A = 2, then closed | (Z,N) [(0, 1), (1, 1)] | |S|^2 [2, 6] | LK [0, 0] | EX [0, 1] | EX-LK [0, 1] | increments [0, 1] | fours [0, 0] | one block [1, 0] | G^2 [15, 30]
+      step W^15 x10 units | capacity 2 units, A = 2, then closed | (Z,N) [(1, 0), (1, 1)] | |S|^2 [2, 6] | LK [0, 0] | EX [0, 1] | EX-LK [0, 1] | increments [0, 1] | fours [0, 0] | one block [1, 0] | G^2 [15, 30]
+      alternating steps (j1, j2): (units, A at the end, least EX-LK along the chain, EX-LK at the end): number of (winding, unit) | example winding
+         (1, 1, 0, 0) 120 | (10, 1)
+         (2, 2, -1, -1) 20 | (1, 10)
+         (2, 2, 0, 0) 40 | (1, 10)
+         (2, 2, 0, 1) 100 | (2, 10)
+         (3, 3, 0, 1) 10 | (2, 6)
+         (3, 3, 0, 2) 10 | (2, 6)
+         (4, 4, -1, 0) 10 | (3, 2)
+         (4, 4, 0, 0) 10 | (2, 3)
+         (4, 4, 0, 3) 20 | (6, 2)
+         (4, 4, 0, 4) 20 | (2, 3)
+         (5, 5, -1, -1) 20 | (6, 1)
+         (6, 6, -1, 0) 20 | (1, 6)
+         (7, 7, -1, 1) 20 | (1, 2)
+         (7, 7, -1, 2) 20 | (1, 2)
+         (8, 8, -1, 2) 20 | (2, 1)
+         (8, 8, 0, 3) 20 | (2, 1)
+         (9, 9, -1, 4) 40 | (2, 5)
+         (9, 9, 0, 4) 40 | (2, 5)
+         (10, 10, -1, 5) 70 | (1, 3)
+         (10, 10, 0, 5) 210 | (1, 3)
+   -- unit: deuteron
+      step W^1  x10 units | capacity 1 units, A = 2, then meets (1 of 2) | (Z,N) [(1, 1)] | |S|^2 [2] | LK [1] | EX [0] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [6]
+      step W^1  x10 units | capacity 3 units, A = 6, then meets (1 of 2) | (Z,N) [(1, 1), (2, 2), (3, 3)] | |S|^2 [2, 6, 12] | LK [1, 2, 3] | EX [0, 1, 3] | EX-LK [-1, -1, 0] | increments [-1, 0, 1] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [6, 12, 18]
+      step W^1  x10 units | capacity 10 units, A = 20, then closed | (Z,N) [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10)] | |S|^2 [2, 6, 12, 20, 30, 44, 60, 78, 98, 120] | LK [1, 3, 5, 8, 11, 14, 17, 21, 25, 30] | EX [0, 2, 5, 10, 16, 24, 33, 44, 56, 70] | EX-LK [-1, -1, 0, 2, 5, 10, 16, 23, 31, 40] | increments [-1, 0, 1, 2, 3, 5, 6, 7, 8, 9] | fours [0, 0, 0, 0, 0, 0, 3, 8, 18, 30] | one block [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | G^2 [6, 12, 18, 24, 30, 48, 66, 84, 102, 120]
+      step W^2  x10 units | capacity 5 units, A = 10, then closed | (Z,N) [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)] | |S|^2 [2, 6, 12, 20, 30] | LK [1, 2, 3, 4, 5] | EX [0, 1, 3, 6, 10] | EX-LK [-1, -1, 0, 2, 5] | increments [-1, 0, 1, 2, 3] | fours [0, 0, 0, 1, 5] | one block [0, 0, 0, 0, 0] | G^2 [6, 12, 18, 24, 30]
+      step W^2  x10 units | capacity 5 units, A = 10, then closed | (Z,N) [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)] | |S|^2 [2, 6, 12, 20, 30] | LK [1, 2, 4, 7, 10] | EX [0, 1, 4, 9, 15] | EX-LK [-1, -1, 0, 2, 5] | increments [-1, 0, 1, 2, 3] | fours [0, 0, 0, 0, 0] | one block [0, 0, 0, 0, 0] | G^2 [6, 12, 18, 24, 30]
+      step W^2  x10 units | capacity 5 units, A = 10, then closed | (Z,N) [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)] | |S|^2 [2, 6, 12, 20, 30] | LK [1, 3, 5, 7, 10] | EX [0, 2, 5, 9, 15] | EX-LK [-1, -1, 0, 2, 5] | increments [-1, 0, 1, 2, 3] | fours [0, 0, 0, 0, 0] | one block [0, 0, 0, 0, 0] | G^2 [6, 12, 18, 24, 30]
+      step W^3  x10 units | capacity 1 units, A = 2, then meets (1 of 2) | (Z,N) [(1, 1)] | |S|^2 [2] | LK [1] | EX [0] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [6]
+      step W^3  x10 units | capacity 3 units, A = 6, then meets (1 of 2) | (Z,N) [(1, 1), (2, 2), (3, 3)] | |S|^2 [2, 6, 12] | LK [1, 2, 3] | EX [0, 1, 3] | EX-LK [-1, -1, 0] | increments [-1, 0, 1] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [6, 12, 18]
+      step W^3  x10 units | capacity 10 units, A = 20, then closed | (Z,N) [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10)] | |S|^2 [2, 6, 12, 20, 30, 44, 60, 78, 98, 120] | LK [1, 3, 5, 8, 11, 14, 17, 21, 25, 30] | EX [0, 2, 5, 10, 16, 24, 33, 44, 56, 70] | EX-LK [-1, -1, 0, 2, 5, 10, 16, 23, 31, 40] | increments [-1, 0, 1, 2, 3, 5, 6, 7, 8, 9] | fours [0, 0, 0, 0, 0, 0, 3, 8, 18, 30] | one block [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | G^2 [6, 12, 18, 24, 30, 48, 66, 84, 102, 120]
+      step W^5  x30 units | capacity 2 units, A = 4, then closed | (Z,N) [(1, 1), (2, 2)] | |S|^2 [2, 8] | LK [1, 2] | EX [0, 2] | EX-LK [-1, 0] | increments [-1, 1] | fours [0, 0] | one block [0, 0] | G^2 [6, 24]
+      step W^6  x10 units | capacity 5 units, A = 10, then closed | (Z,N) [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)] | |S|^2 [2, 6, 12, 20, 30] | LK [1, 2, 3, 4, 5] | EX [0, 1, 3, 6, 10] | EX-LK [-1, -1, 0, 2, 5] | increments [-1, 0, 1, 2, 3] | fours [0, 0, 0, 1, 5] | one block [0, 0, 0, 0, 0] | G^2 [6, 12, 18, 24, 30]
+      step W^6  x10 units | capacity 5 units, A = 10, then closed | (Z,N) [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)] | |S|^2 [2, 6, 12, 20, 30] | LK [1, 2, 4, 7, 10] | EX [0, 1, 4, 9, 15] | EX-LK [-1, -1, 0, 2, 5] | increments [-1, 0, 1, 2, 3] | fours [0, 0, 0, 0, 0] | one block [0, 0, 0, 0, 0] | G^2 [6, 12, 18, 24, 30]
+      step W^6  x10 units | capacity 5 units, A = 10, then closed | (Z,N) [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)] | |S|^2 [2, 6, 12, 20, 30] | LK [1, 3, 5, 7, 10] | EX [0, 2, 5, 9, 15] | EX-LK [-1, -1, 0, 2, 5] | increments [-1, 0, 1, 2, 3] | fours [0, 0, 0, 0, 0] | one block [0, 0, 0, 0, 0] | G^2 [6, 12, 18, 24, 30]
+      step W^10 x30 units | capacity 1 units, A = 2, then closed | (Z,N) [(1, 1)] | |S|^2 [2] | LK [1] | EX [0] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [6]
+      step W^15 x30 units | capacity 2 units, A = 4, then closed | (Z,N) [(1, 1), (2, 2)] | |S|^2 [2, 8] | LK [1, 2] | EX [0, 2] | EX-LK [-1, 0] | increments [-1, 1] | fours [0, 0] | one block [0, 0] | G^2 [6, 24]
+      alternating steps (j1, j2): (units, A at the end, least EX-LK along the chain, EX-LK at the end): number of (winding, unit) | example winding
+         (1, 2, -1, -1) 300 | (1, 2)
+         (2, 4, -1, -1) 260 | (1, 2)
+         (2, 4, -1, 0) 200 | (5, 1)
+         (3, 6, -1, 0) 30 | (2, 6)
+         (3, 6, -1, 1) 80 | (1, 5)
+         (4, 8, -1, 2) 30 | (6, 2)
+         (4, 8, -1, 4) 120 | (2, 3)
+         (5, 10, -1, 5) 10 | (6, 1)
+         (6, 12, -1, 10) 10 | (1, 6)
+         (7, 14, -1, 16) 20 | (1, 2)
+         (8, 16, -1, 23) 20 | (2, 1)
+         (9, 18, -1, 31) 40 | (2, 5)
+         (10, 20, -1, 40) 140 | (1, 3)
+   -- unit: triton/He-3
+      step W^1  x10 units | capacity 1 units, A = 3, then meets (1 of 3) | (Z,N) [(1, 2)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^1  x5  units | capacity 1 units, A = 3, then meets (2 of 3) | (Z,N) [(1, 2)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^1  x10 units | capacity 1 units, A = 3, then meets (1 of 3) | (Z,N) [(2, 1)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^1  x5  units | capacity 1 units, A = 3, then meets (2 of 3) | (Z,N) [(2, 1)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^1  x10 units | capacity 3 units, A = 9, then meets (1 of 3) | (Z,N) [(1, 2), (3, 3), (4, 5)] | |S|^2 [4, 12, 26] | LK [2, 5, 8] | EX [1, 5, 12] | EX-LK [-1, 0, 4] | increments [-1, 1, 4] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [15, 18, 39]
+      step W^1  x5  units | capacity 3 units, A = 9, then meets (2 of 3) | (Z,N) [(1, 2), (3, 3), (4, 5)] | |S|^2 [4, 12, 26] | LK [2, 5, 8] | EX [1, 5, 12] | EX-LK [-1, 0, 4] | increments [-1, 1, 4] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [15, 18, 39]
+      step W^1  x10 units | capacity 3 units, A = 9, then meets (1 of 3) | (Z,N) [(2, 1), (3, 3), (5, 4)] | |S|^2 [4, 12, 26] | LK [2, 5, 8] | EX [1, 5, 12] | EX-LK [-1, 0, 4] | increments [-1, 1, 4] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [15, 18, 39]
+      step W^1  x5  units | capacity 3 units, A = 9, then meets (2 of 3) | (Z,N) [(2, 1), (3, 3), (5, 4)] | |S|^2 [4, 12, 26] | LK [2, 5, 8] | EX [1, 5, 12] | EX-LK [-1, 0, 4] | increments [-1, 1, 4] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [15, 18, 39]
+      step W^2  x5  units | capacity 1 units, A = 3, then meets (1 of 3) | (Z,N) [(1, 2)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^2  x5  units | capacity 1 units, A = 3, then meets (1 of 3) | (Z,N) [(2, 1)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^2  x5  units | capacity 2 units, A = 6, then meets (1 of 3) | (Z,N) [(1, 2), (2, 4)] | |S|^2 [4, 14] | LK [2, 4] | EX [1, 5] | EX-LK [-1, 1] | increments [-1, 2] | fours [0, 0] | one block [0, 0] | G^2 [15, 48]
+      step W^2  x5  units | capacity 2 units, A = 6, then meets (1 of 3) | (Z,N) [(2, 1), (4, 2)] | |S|^2 [4, 14] | LK [2, 4] | EX [1, 5] | EX-LK [-1, 1] | increments [-1, 2] | fours [0, 0] | one block [0, 0] | G^2 [15, 48]
+      step W^2  x10 units | capacity 5 units, A = 15, then closed | (Z,N) [(1, 2), (2, 4), (3, 6), (4, 8), (5, 10)] | |S|^2 [4, 14, 30, 52, 80] | LK [2, 4, 7, 11, 15] | EX [1, 5, 13, 25, 40] | EX-LK [-1, 1, 6, 14, 25] | increments [-1, 2, 5, 8, 11] | fours [0, 0, 0, 2, 10] | one block [0, 0, 0, 0, 0] | G^2 [15, 48, 99, 168, 255]
+      step W^2  x10 units | capacity 5 units, A = 15, then closed | (Z,N) [(1, 2), (2, 4), (3, 6), (4, 8), (5, 10)] | |S|^2 [4, 14, 30, 52, 80] | LK [2, 5, 8, 11, 15] | EX [1, 6, 14, 25, 40] | EX-LK [-1, 1, 6, 14, 25] | increments [-1, 2, 5, 8, 11] | fours [0, 0, 0, 2, 10] | one block [0, 0, 0, 0, 0] | G^2 [15, 48, 99, 168, 255]
+      step W^2  x10 units | capacity 5 units, A = 15, then closed | (Z,N) [(2, 1), (4, 2), (6, 3), (8, 4), (10, 5)] | |S|^2 [4, 14, 30, 52, 80] | LK [2, 4, 7, 11, 15] | EX [1, 5, 13, 25, 40] | EX-LK [-1, 1, 6, 14, 25] | increments [-1, 2, 5, 8, 11] | fours [0, 0, 0, 2, 10] | one block [0, 0, 0, 0, 0] | G^2 [15, 48, 99, 168, 255]
+      step W^2  x10 units | capacity 5 units, A = 15, then closed | (Z,N) [(2, 1), (4, 2), (6, 3), (8, 4), (10, 5)] | |S|^2 [4, 14, 30, 52, 80] | LK [2, 5, 8, 11, 15] | EX [1, 6, 14, 25, 40] | EX-LK [-1, 1, 6, 14, 25] | increments [-1, 2, 5, 8, 11] | fours [0, 0, 0, 2, 10] | one block [0, 0, 0, 0, 0] | G^2 [15, 48, 99, 168, 255]
+      step W^3  x10 units | capacity 1 units, A = 3, then meets (1 of 3) | (Z,N) [(1, 2)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^3  x5  units | capacity 1 units, A = 3, then meets (2 of 3) | (Z,N) [(1, 2)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^3  x10 units | capacity 1 units, A = 3, then meets (1 of 3) | (Z,N) [(2, 1)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^3  x5  units | capacity 1 units, A = 3, then meets (2 of 3) | (Z,N) [(2, 1)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^3  x10 units | capacity 3 units, A = 9, then meets (1 of 3) | (Z,N) [(1, 2), (3, 3), (4, 5)] | |S|^2 [4, 12, 26] | LK [2, 5, 8] | EX [1, 5, 12] | EX-LK [-1, 0, 4] | increments [-1, 1, 4] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [15, 18, 39]
+      step W^3  x5  units | capacity 3 units, A = 9, then meets (2 of 3) | (Z,N) [(1, 2), (3, 3), (4, 5)] | |S|^2 [4, 12, 26] | LK [2, 5, 8] | EX [1, 5, 12] | EX-LK [-1, 0, 4] | increments [-1, 1, 4] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [15, 18, 39]
+      step W^3  x10 units | capacity 3 units, A = 9, then meets (1 of 3) | (Z,N) [(2, 1), (3, 3), (5, 4)] | |S|^2 [4, 12, 26] | LK [2, 5, 8] | EX [1, 5, 12] | EX-LK [-1, 0, 4] | increments [-1, 1, 4] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [15, 18, 39]
+      step W^3  x5  units | capacity 3 units, A = 9, then meets (2 of 3) | (Z,N) [(2, 1), (3, 3), (5, 4)] | |S|^2 [4, 12, 26] | LK [2, 5, 8] | EX [1, 5, 12] | EX-LK [-1, 0, 4] | increments [-1, 1, 4] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [15, 18, 39]
+      step W^5  x30 units | capacity 2 units, A = 6, then closed | (Z,N) [(1, 2), (3, 3)] | |S|^2 [4, 14] | LK [2, 4] | EX [1, 5] | EX-LK [-1, 1] | increments [-1, 2] | fours [0, 0] | one block [0, 0] | G^2 [15, 30]
+      step W^5  x30 units | capacity 2 units, A = 6, then closed | (Z,N) [(2, 1), (3, 3)] | |S|^2 [4, 14] | LK [2, 4] | EX [1, 5] | EX-LK [-1, 1] | increments [-1, 2] | fours [0, 0] | one block [0, 0] | G^2 [15, 30]
+      step W^6  x5  units | capacity 1 units, A = 3, then meets (1 of 3) | (Z,N) [(1, 2)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^6  x5  units | capacity 1 units, A = 3, then meets (1 of 3) | (Z,N) [(2, 1)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^6  x5  units | capacity 2 units, A = 6, then meets (1 of 3) | (Z,N) [(1, 2), (2, 4)] | |S|^2 [4, 14] | LK [2, 4] | EX [1, 5] | EX-LK [-1, 1] | increments [-1, 2] | fours [0, 0] | one block [0, 0] | G^2 [15, 48]
+      step W^6  x5  units | capacity 2 units, A = 6, then meets (1 of 3) | (Z,N) [(2, 1), (4, 2)] | |S|^2 [4, 14] | LK [2, 4] | EX [1, 5] | EX-LK [-1, 1] | increments [-1, 2] | fours [0, 0] | one block [0, 0] | G^2 [15, 48]
+      step W^6  x10 units | capacity 5 units, A = 15, then closed | (Z,N) [(1, 2), (2, 4), (3, 6), (4, 8), (5, 10)] | |S|^2 [4, 14, 30, 52, 80] | LK [2, 4, 7, 11, 15] | EX [1, 5, 13, 25, 40] | EX-LK [-1, 1, 6, 14, 25] | increments [-1, 2, 5, 8, 11] | fours [0, 0, 0, 2, 10] | one block [0, 0, 0, 0, 0] | G^2 [15, 48, 99, 168, 255]
+      step W^6  x10 units | capacity 5 units, A = 15, then closed | (Z,N) [(1, 2), (2, 4), (3, 6), (4, 8), (5, 10)] | |S|^2 [4, 14, 30, 52, 80] | LK [2, 5, 8, 11, 15] | EX [1, 6, 14, 25, 40] | EX-LK [-1, 1, 6, 14, 25] | increments [-1, 2, 5, 8, 11] | fours [0, 0, 0, 2, 10] | one block [0, 0, 0, 0, 0] | G^2 [15, 48, 99, 168, 255]
+      step W^6  x10 units | capacity 5 units, A = 15, then closed | (Z,N) [(2, 1), (4, 2), (6, 3), (8, 4), (10, 5)] | |S|^2 [4, 14, 30, 52, 80] | LK [2, 4, 7, 11, 15] | EX [1, 5, 13, 25, 40] | EX-LK [-1, 1, 6, 14, 25] | increments [-1, 2, 5, 8, 11] | fours [0, 0, 0, 2, 10] | one block [0, 0, 0, 0, 0] | G^2 [15, 48, 99, 168, 255]
+      step W^6  x10 units | capacity 5 units, A = 15, then closed | (Z,N) [(2, 1), (4, 2), (6, 3), (8, 4), (10, 5)] | |S|^2 [4, 14, 30, 52, 80] | LK [2, 5, 8, 11, 15] | EX [1, 6, 14, 25, 40] | EX-LK [-1, 1, 6, 14, 25] | increments [-1, 2, 5, 8, 11] | fours [0, 0, 0, 2, 10] | one block [0, 0, 0, 0, 0] | G^2 [15, 48, 99, 168, 255]
+      step W^10 x30 units | capacity 1 units, A = 3, then closed | (Z,N) [(1, 2)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^10 x30 units | capacity 1 units, A = 3, then closed | (Z,N) [(2, 1)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^15 x30 units | capacity 2 units, A = 6, then closed | (Z,N) [(1, 2), (3, 3)] | |S|^2 [4, 14] | LK [2, 4] | EX [1, 5] | EX-LK [-1, 1] | increments [-1, 2] | fours [0, 0] | one block [0, 0] | G^2 [15, 30]
+      step W^15 x30 units | capacity 2 units, A = 6, then closed | (Z,N) [(2, 1), (3, 3)] | |S|^2 [4, 14] | LK [2, 4] | EX [1, 5] | EX-LK [-1, 1] | increments [-1, 2] | fours [0, 0] | one block [0, 0] | G^2 [15, 30]
+      alternating steps (j1, j2): (units, A at the end, least EX-LK along the chain, EX-LK at the end): number of (winding, unit) | example winding
+         (1, 3, -1, -1) 840 | (1, 2)
+         (2, 6, -1, 0) 260 | (1, 2)
+         (2, 6, -1, 1) 980 | (2, 1)
+         (3, 9, -1, 5) 160 | (1, 5)
+         (3, 9, -1, 6) 40 | (2, 6)
+         (4, 12, -1, 12) 200 | (2, 3)
+         (4, 12, -1, 14) 40 | (6, 2)
+   -- unit: four
+      step W^1  x10 units | capacity 1 units, A = 4, then meets (2 of 4) | (Z,N) [(2, 2)] | |S|^2 [8] | LK [0] | EX [0] | EX-LK [0] | increments [0] | fours [1] | one block [1] | G^2 [24]
+      step W^1  x10 units | capacity 2 units, A = 8, then meets (1 of 4) | (Z,N) [(2, 2), (4, 4)] | |S|^2 [8, 24] | LK [0, 3] | EX [0, 7] | EX-LK [0, 4] | increments [0, 4] | fours [1, 2] | one block [1, 0] | G^2 [24, 48]
+      step W^1  x10 units | capacity 3 units, A = 12, then meets (2 of 4) | (Z,N) [(2, 2), (4, 4), (6, 6)] | |S|^2 [8, 24, 48] | LK [0, 3, 10] | EX [0, 7, 22] | EX-LK [0, 4, 12] | increments [0, 4, 8] | fours [1, 2, 5] | one block [1, 0, 0] | G^2 [24, 48, 72]
+      step W^2  x20 units | capacity 1 units, A = 4, then meets (1 of 4) | (Z,N) [(2, 2)] | |S|^2 [8] | LK [0] | EX [0] | EX-LK [0] | increments [0] | fours [1] | one block [1] | G^2 [24]
+      step W^2  x10 units | capacity 2 units, A = 8, then meets (1 of 4) | (Z,N) [(2, 2), (4, 4)] | |S|^2 [8, 24] | LK [0, 4] | EX [0, 8] | EX-LK [0, 4] | increments [0, 4] | fours [1, 3] | one block [1, 0] | G^2 [24, 48]
+      step W^3  x10 units | capacity 1 units, A = 4, then meets (2 of 4) | (Z,N) [(2, 2)] | |S|^2 [8] | LK [0] | EX [0] | EX-LK [0] | increments [0] | fours [1] | one block [1] | G^2 [24]
+      step W^3  x10 units | capacity 2 units, A = 8, then meets (1 of 4) | (Z,N) [(2, 2), (4, 4)] | |S|^2 [8, 24] | LK [0, 3] | EX [0, 7] | EX-LK [0, 4] | increments [0, 4] | fours [1, 2] | one block [1, 0] | G^2 [24, 48]
+      step W^3  x10 units | capacity 3 units, A = 12, then meets (2 of 4) | (Z,N) [(2, 2), (4, 4), (6, 6)] | |S|^2 [8, 24, 48] | LK [0, 3, 10] | EX [0, 7, 22] | EX-LK [0, 4, 12] | increments [0, 4, 8] | fours [1, 2, 5] | one block [1, 0, 0] | G^2 [24, 48, 72]
+      step W^5  x30 units | capacity 2 units, A = 8, then closed | (Z,N) [(2, 2), (4, 4)] | |S|^2 [8, 32] | LK [0, 4] | EX [0, 12] | EX-LK [0, 8] | increments [0, 8] | fours [1, 2] | one block [1, 0] | G^2 [24, 96]
+      step W^6  x20 units | capacity 1 units, A = 4, then meets (1 of 4) | (Z,N) [(2, 2)] | |S|^2 [8] | LK [0] | EX [0] | EX-LK [0] | increments [0] | fours [1] | one block [1] | G^2 [24]
+      step W^6  x10 units | capacity 2 units, A = 8, then meets (1 of 4) | (Z,N) [(2, 2), (4, 4)] | |S|^2 [8, 24] | LK [0, 4] | EX [0, 8] | EX-LK [0, 4] | increments [0, 4] | fours [1, 3] | one block [1, 0] | G^2 [24, 48]
+      step W^10 x30 units | capacity 1 units, A = 4, then closed | (Z,N) [(2, 2)] | |S|^2 [8] | LK [0] | EX [0] | EX-LK [0] | increments [0] | fours [1] | one block [1] | G^2 [24]
+      step W^15 x30 units | capacity 2 units, A = 8, then closed | (Z,N) [(2, 2), (4, 4)] | |S|^2 [8, 32] | LK [0, 4] | EX [0, 12] | EX-LK [0, 8] | increments [0, 8] | fours [1, 2] | one block [1, 0] | G^2 [24, 96]
+      alternating steps (j1, j2): (units, A at the end, least EX-LK along the chain, EX-LK at the end): number of (winding, unit) | example winding
+         (1, 4, 0, 0) 540 | (1, 2)
+         (2, 8, 0, 4) 360 | (1, 2)
+         (2, 8, 0, 8) 360 | (5, 1)
+   family all                    clusters  2268 | by A: {1: 20, 2: 100, 3: 280, 4: 215, 5: 244, 6: 440, 7: 160, 8: 195, 9: 220, 10: 124, 12: 150, 14: 80, 15: 4, 16: 25, 18: 10, 20: 1} | least EX-LK by A: {1: 0, 2: -1, 3: -1, 4: -1, 5: -1, 6: 0, 7: 1, 8: 2, 9: 4, 10: 5, 12: 10, 14: 16, 15: 25, 16: 23, 18: 31, 20: 40}
+   family deuteron all           clusters   775 | by A: {2: 30, 4: 115, 6: 220, 8: 100, 10: 124, 12: 70, 14: 80, 16: 25, 18: 10, 20: 1} | least EX-LK by A: {2: -1, 4: -1, 6: 0, 8: 2, 10: 5, 12: 10, 14: 16, 16: 23, 18: 31, 20: 40}
+   family deuteron clocks        clusters   390 | by A: {2: 30, 4: 115, 6: 100, 8: 50, 10: 24, 12: 20, 14: 20, 16: 20, 18: 10, 20: 1} | least EX-LK by A: {2: -1, 4: -1, 6: 0, 8: 2, 10: 5, 12: 10, 14: 16, 16: 23, 18: 31, 20: 40}
+   family deuteron step 1        clusters   131 | by A: {2: 30, 4: 20, 6: 20, 8: 10, 10: 10, 12: 10, 14: 10, 16: 10, 18: 10, 20: 1} | least EX-LK by A: {2: -1, 4: -1, 6: 0, 8: 2, 10: 5, 12: 10, 14: 16, 16: 23, 18: 31, 20: 40}
+   family four all               clusters   125 | by A: {4: 30, 8: 75, 12: 20} | least EX-LK by A: {4: 0, 8: 4, 12: 12}
+   family four clocks            clusters   125 | by A: {4: 30, 8: 75, 12: 20} | least EX-LK by A: {4: 0, 8: 4, 12: 12}
+   family four step 1            clusters    60 | by A: {4: 30, 8: 20, 12: 10} | least EX-LK by A: {4: 0, 8: 4, 12: 12}
+   family root all               clusters  1106 | by A: {1: 20, 2: 90, 3: 240, 4: 140, 5: 244, 6: 140, 7: 160, 8: 50, 9: 20, 10: 2} | least EX-LK by A: {1: 0, 2: -1, 3: -1, 4: -1, 5: -1, 6: 0, 7: 1, 8: 2, 9: 4, 10: 5}
+   family root clocks            clusters   436 | by A: {1: 20, 2: 90, 3: 80, 4: 60, 5: 44, 6: 40, 7: 40, 8: 40, 9: 20, 10: 2} | least EX-LK by A: {1: 0, 2: -1, 3: -1, 4: -1, 5: -1, 6: 0, 7: 1, 8: 2, 9: 4, 10: 5}
+   family root step 1            clusters   182 | by A: {1: 20, 2: 20, 3: 20, 4: 20, 5: 20, 6: 20, 7: 20, 8: 20, 9: 20, 10: 2} | least EX-LK by A: {1: 0, 2: -1, 3: -1, 4: -1, 5: -1, 6: 0, 7: 1, 8: 2, 9: 4, 10: 5}
+   family single steps           clusters  1029 | by A: {1: 20, 2: 40, 3: 70, 4: 155, 5: 20, 6: 270, 7: 20, 8: 135, 9: 140, 10: 24, 12: 80, 14: 20, 15: 4, 16: 20, 18: 10, 20: 1} | least EX-LK by A: {1: 0, 2: -1, 3: -1, 4: -1, 5: -1, 6: 0, 7: 1, 8: 2, 9: 4, 10: 5, 12: 10, 14: 16, 15: 25, 16: 23, 18: 31, 20: 40}
+   family triton/He-3 all        clusters   534 | by A: {3: 60, 6: 190, 9: 220, 12: 60, 15: 4} | least EX-LK by A: {3: -1, 6: 0, 9: 4, 12: 12, 15: 25}
+   family triton/He-3 clocks     clusters   434 | by A: {3: 60, 6: 190, 9: 140, 12: 40, 15: 4} | least EX-LK by A: {3: -1, 6: 0, 9: 4, 12: 14, 15: 25}
+   family triton/He-3 step 1     clusters   120 | by A: {3: 60, 6: 30, 9: 30} | least EX-LK by A: {3: -1, 6: 0, 9: 4}
+OK   [standard] 2 a chain of single nucleon roots by W closes on itself at k = 10: Z = N = 5, |S|^2 = 30, EX - LK = +5, S = 10 a_1: the fixed part alone | {'four_step1': {(2, 'meets (1 of 4)'): 10, (1, 'meets (2 of 4)'): 10, (3, 'meets (2 of 4)'): 10}, 'four_step2': {(1, 'meets (1 of 4)'): 20, (2, 'meets (1 of 4)'): 10}}
+
+   -- increments along the best single winding (orbit B, step W: every neighbouring pair linked), A = 1..10, then (i) the same orbit again on higher levels (copies: null pairs),
+      (ii) the other orbit wound after it (best start).  Measured (GUIDE): the nuclide of C_k (first member a proton / a neutron), step = B(C_k) - B(C_k-1) in MeV, bound = a state below every break-up (run 2174)
+      A= 1  EX-LK   0  D  +0 | overlap X     0  D   +0 | copies: null 0: D     0, null 2: D     0 | H-1    step     0.00 bound 1    | n-1    step     0.00 bound 1
+      A= 2  EX-LK  -1  D  -1 | overlap X   -24  D  -24 | copies: null 0: D    -1, null 2: D    -1 | H-2    step     2.22 bound 1    | H-2    step     2.22 bound 1
+      A= 3  EX-LK  -1  D  +0 | overlap X   -30  D   -6 | copies: null 0: D     0, null 2: D     0 | He-3   step     5.49 bound 1    | H-3    step     6.26 bound 1
+      A= 4  EX-LK  -1  D  +0 | overlap X   -48  D  -18 | copies: null 0: D     0, null 2: D     0 | He-4   step    20.58 bound 1    | He-4   step    19.81 bound 1
+      A= 5  EX-LK  -1  D  +0 | overlap X   -60  D  -12 | copies: null 0: D     0, null 2: D     0 | Li-5   step    -1.96 bound 0    | He-5   step    -0.73 bound 0
+      A= 6  EX-LK   0  D  +1 | overlap X   -72  D  -12 | copies: null 0: D     1, null 2: D     1 | Li-6   step     5.66 bound 1    | Li-6   step     4.43 bound 1
+      A= 7  EX-LK   1  D  +1 | overlap X   -78  D   -6 | copies: null 0: D     1, null 2: D     1 | Be-7   step     5.61 bound 2    | Li-7   step     7.25 bound 2
+      A= 8  EX-LK   2  D  +1 | overlap X   -96  D  -18 | copies: null 0: D     1, null 2: D     1 | Be-8   step    18.90 bound 0    | Be-8   step    17.25 bound 0
+      A= 9  EX-LK   4  D  +2 | overlap X   -96  D   +0 | copies: null 0: D     2, null 2: D     2 | B-9    step    -0.19 bound 0    | Be-9   step     1.66 bound 1
+      A=10  EX-LK   5  D  +1 | overlap X  -120  D  -24 | copies: null 0: D     1, null 2: D     1 | B-10   step     8.44 bound 5    | B-10   step     6.59 bound 5
+      A=11  EX-LK   8  D  +3 | overlap X  -114  D   +6 | copies: null 0: D     1, null 2: D     3 | C-11   step     8.69 bound 9    | B-11   step    11.45 bound 9
+      A=12  EX-LK  11  D  +3 | overlap X  -120  D   -6 | copies: null 0: D     0, null 2: D     2 | C-12   step    18.72 bound 2    | C-12   step    15.96 bound 2
+      A=13  EX-LK  14  D  +3 | overlap X  -120  D   +0 | copies: null 0: D     1, null 2: D     3 | N-13   step     1.94 bound 1    | C-13   step     4.95 bound 4
+      A=14  EX-LK  16  D  +2 | overlap X  -144  D  -24 | copies: null 0: D     1, null 2: D     3 | N-14   step    10.55 bound 10   | N-14   step     7.55 bound 10
+      A=15  EX-LK  19  D  +3 | overlap X  -150  D   -6 | copies: null 0: D     1, null 2: D     3 | O-15   step     7.30 bound 7    | N-15   step    10.83 bound 17
+      A=16  EX-LK  23  D  +4 | overlap X  -156  D   -6 | copies: null 0: D     2, null 2: D     4 | O-16   step    15.66 bound 5    | O-16   step    12.13 bound 5
+      A=17  EX-LK  28  D  +5 | overlap X  -144  D  +12 | copies: null 0: D     2, null 2: D     4 | F-17   step     0.60 bound 2    | O-17   step     4.14 bound 4
+      A=18  EX-LK  32  D  +4 | overlap X  -156  D  -12 | copies: null 0: D     2, null 2: D     4 | F-18   step     9.15 bound 18   | F-18   step     5.61 bound 18
+      A=19  EX-LK  36  D  +4 | overlap X  -162  D   -6 | copies: null 0: D     3, null 2: D     5 | Ne-19  step     6.41 bound 7    | F-19   step    10.43 bound 9
+      A=20  EX-LK  40  D  +4 | overlap X  -180  D  -18 | copies: null 0: D     2, null 2: D     4 | Ne-20  step    16.87 bound 3    | Ne-20  step    12.84 bound 3
+      (second orbit: 1 distinct sequences over the 10 starts; shown the least; start 0)
+      GUIDE D(EX-LK), second orbit       A = 2..10: step negative iff nuclide bound: 4 of 9 | iff measured step > 0: 3 of 9 | rank correlation of -D with the measured step: -0.12
+      GUIDE D(EX-LK), second orbit       A = 2..20: step negative iff nuclide bound: 4 of 19 | iff measured step > 0: 3 of 19 | rank correlation of -D with the measured step: -0.16
+      GUIDE D(overlap X), second orbit   A = 2..10: step negative iff nuclide bound: 7 of 9 | iff measured step > 0: 8 of 9 | rank correlation of -D with the measured step: 0.45
+      GUIDE D(overlap X), second orbit   A = 2..20: step negative iff nuclide bound: 14 of 19 | iff measured step > 0: 15 of 19 | rank correlation of -D with the measured step: 0.41
+      GUIDE D(EX-LK), copies null 0      A = 2..10: step negative iff nuclide bound: 4 of 9 | iff measured step > 0: 3 of 9 | rank correlation of -D with the measured step: -0.12
+      GUIDE D(EX-LK), copies null 0      A = 2..20: step negative iff nuclide bound: 4 of 19 | iff measured step > 0: 3 of 19 | rank correlation of -D with the measured step: -0.02
+      GUIDE D(EX-LK), copies null 2      A = 2..10: step negative iff nuclide bound: 4 of 9 | iff measured step > 0: 3 of 9 | rank correlation of -D with the measured step: -0.12
+      GUIDE D(EX-LK), copies null 2      A = 2..20: step negative iff nuclide bound: 4 of 19 | iff measured step > 0: 3 of 19 | rank correlation of -D with the measured step: -0.17
+      baselines on the same rows: "every step bound": nuclide bound 16 of 19, measured step > 0: 17 of 19
+   chain of fours by W^1: (EX-LK by units, how it ends): units {((0, 4), 'meets (1 of 4)'): 10, ((0,), 'meets (2 of 4)'): 10, ((0, 4, 12), 'meets (2 of 4)'): 10}
+   chain of fours by W^2: (EX-LK by units, how it ends): units {((0,), 'meets (1 of 4)'): 20, ((0, 4), 'meets (1 of 4)'): 10}
+   chain of deuterons by W^1: (EX-LK by units, how it ends): units {((-1, -1, 0), 'meets (1 of 2)'): 10, ((-1, -1, 0, 2, 5, 10, 16, 23, 31, 40), 'closed'): 10, ((-1,), 'meets (1 of 2)'): 10}
+   chain of deuterons by W^2: (EX-LK by units, how it ends): units {((-1, -1, 0, 2, 5), 'closed'): 30}
+
+== 5. scores (GUIDE): states = distinct values of a family's clusters below the least sum over two fragments (fragments: the family's own least values, free nucleons 0)
+   -- A<=8 (27)
+   root step 1, EX-LK                             class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   root step 1, overlap X                         class 16/27 | count 16/27 | bound ones  4/13 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   root clocks, EX-LK                             class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   root clocks, overlap X                         class 16/27 | count 16/27 | bound ones  4/13 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   single steps, EX-LK                            class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   single steps, overlap X                        class 16/27 | count 16/27 | bound ones  4/13 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   root all, EX-LK                                class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   root all, overlap X                            class 16/27 | count 16/27 | bound ones  4/13 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   deuteron all, EX-LK                            class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   deuteron all, overlap X                        class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   four all, EX-LK                                class 16/27 | count 16/27 | bound ones  2/13 | misses (predicted/measured): H-2 0/1; H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   four all, overlap X                            class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-2 0/1; H-3 0/1; He-3 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   all, EX-LK                                     class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   all, overlap X                                 class 16/27 | count 16/27 | bound ones  4/13 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   baseline: exactly one state                    class 10/27 | count 10/27 | bound ones 10/13 | misses (predicted/measured): n-4 1/0; H-4 1/0; Li-4 1/0; H-5 1/0; He-5 1/0; Li-5 1/0; n-6 1/0; H-6 1/0; Be-6 1/0; H-7 1/0; He-7 1/0; Li-7 1/2; Be-7 1/2; B-7 1/0; Li-8 1/2; Be-8 1/0; C-8 1/0
+   baseline: nothing bound                        class 16/27 | count 16/27 | bound ones  2/13 | misses (predicted/measured): H-2 0/1; H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   -- A<=16 (73)
+   root step 1, EX-LK                             class 33/73 | count 33/73 | bound ones  3/43 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   root step 1, overlap X                         class 32/73 | count 32/73 | bound ones  4/43 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   root clocks, EX-LK                             class 33/73 | count 33/73 | bound ones  3/43 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   root clocks, overlap X                         class 32/73 | count 32/73 | bound ones  4/43 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   single steps, EX-LK                            class 33/73 | count 33/73 | bound ones  3/43 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   single steps, overlap X                        class 32/73 | count 32/73 | bound ones  4/43 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   root all, EX-LK                                class 33/73 | count 33/73 | bound ones  3/43 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   root all, overlap X                            class 32/73 | count 32/73 | bound ones  4/43 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   deuteron all, EX-LK                            class 33/73 | count 33/73 | bound ones  3/43 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   deuteron all, overlap X                        class 33/73 | count 33/73 | bound ones  3/43 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   four all, EX-LK                                class 32/73 | count 32/73 | bound ones  2/43 | misses (predicted/measured): H-2 0/1; H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   four all, overlap X                            class 33/73 | count 33/73 | bound ones  3/43 | misses (predicted/measured): H-2 0/1; H-3 0/1; He-3 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   all, EX-LK                                     class 33/73 | count 33/73 | bound ones  3/43 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   all, overlap X                                 class 32/73 | count 32/73 | bound ones  4/43 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   baseline: exactly one state                    class 19/73 | count 19/73 | bound ones 19/43 | misses (predicted/measured): n-4 1/0; H-4 1/0; Li-4 1/0; H-5 1/0; He-5 1/0; Li-5 1/0; n-6 1/0; H-6 1/0; Be-6 1/0; H-7 1/0; He-7 1/0; Li-7 1/2; Be-7 1/2; B-7 1/0; Li-8 1/2; Be-8 1/0; C-8 1/0; He-9 1/0; Li-9 1/2; B-9 1/0; He-10 1/0; Li-10 1/0; Be-10 1/6; B-10 1/5; C-10 1/2; N-10 1/0; Be-11 1/2; B-11 1/9; C-11 1/9; N-11 1/0; O-11 1/0; Li-12 1/0; Be-12 1/4; B-12 1/5; C-12 1/2; O-12 1/0; Be-13 1/0; B-13 1/7; C-13 1/4; F-13 1/0; B-14 1/2; C-14 1/7; N-14 1/10; F-14 1/0; C-15 1/2; N-15 1/17; O-15 1/7; F-15 1/0; Ne-15 1/0; C-16 1/6; N-16 1/4; O-16 1/5; F-16 1/0; Ne-16 1/0
+   baseline: nothing bound                        class 32/73 | count 32/73 | bound ones  2/43 | misses (predicted/measured): H-2 0/1; H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   root step 1    bound by EX-LK (A: nuclides): {2: ['H-2']}
+   single steps   bound by EX-LK (A: nuclides): {2: ['H-2']}
+   all            bound by EX-LK (A: nuclides): {2: ['H-2']}
+
+== 4. the fold seen at E12: frames f_i = f(C4^i a) of the members; position x_i = f_i - T/4 (Euclidean on the plane sum x_i = 0); printed 4x = 4f - T
+   orbit B n24:T=-6,4x=(-6, -2, 2, 6) p03:T=-10,4x=(-2, 2, 6, -6) n14:T=-8,4x=(-4, 4, -4, 4) p02:T=-16,4x=(4, -4, 4, -4) n13:T=-8,4x=(-4, 4, -4, 4) p24:T=-10,4x=(-2, -6, 6, 2) n03:T=-6,4x=(-6, 6, 2, -2) p14:T=-12,4x=(0, 0, 0, 0) n02:T=-12,4x=(0, 0, 0, 0) p13:T=-12,4x=(0, 0, 0, 0)
+            |x - centre|^2: ['84/25', '104/25', '89/25', '129/25', '89/25', '104/25', '84/25', '9/25', '9/25', '9/25'] | step^2 between neighbours: ['12', '13', '16', '16', '13', '12', '5', '0', '0', '5'] | pair distances^2: {'0': 4, '4': 11, '5': 18, '8': 2, '12': 2, '13': 6, '16': 2} | dimension spanned: 3
+   orbit A n34:T=0,4x=(-12, 4, 4, 4) p04:T=-10,4x=(-2, 2, 6, -6) n01:T=-14,4x=(2, 6, -6, -2) p12:T=-18,4x=(6, -6, -2, 2) n23:T=-6,4x=(-6, -2, 2, 6) p34:T=-4,4x=(-8, 0, 8, 0) n04:T=-6,4x=(-6, 6, 2, -2) p01:T=-18,4x=(6, 2, -2, -6) n12:T=-14,4x=(2, -2, -6, 6) p23:T=-10,4x=(-2, -6, 6, 2)
+            |x - centre|^2: ['209/25', '104/25', '164/25', '184/25', '84/25', '129/25', '84/25', '184/25', '164/25', '104/25'] | step^2 between neighbours: ['13', '12', '12', '12', '5', '5', '12', '12', '12', '13'] | pair distances^2: {'4': 5, '5': 6, '8': 8, '12': 8, '13': 2, '16': 4, '20': 4, '21': 6, '29': 2} | dimension spanned: 3
+   places  h0:T=-18,4x=(-6, -2, 2, 6) h1:T=-16,4x=(-8, 0, 8, 0) h2:T=-18,4x=(-6, 6, 2, -2) h3:T=-24,4x=(0, 0, 0, 0) h4:T=-24,4x=(0, 0, 0, 0)
+            |x - centre|^2: ['61/25', '76/25', '61/25', '36/25', '36/25'] | step^2 between neighbours: ['5', '5', '5', '0', '5'] | pair distances^2: {'0': 1, '5': 6, '8': 3} | dimension spanned: 3
+   rms radius^2 of C_k (about its own centre), k = 1..10, over the 10 starts: least, mean, greatest; measured charge radius (fm) of the nuclide (GUIDE)
+      k= 1  B:    0.000    0.000    0.000 | A:    0.000    0.000    0.000 | measured r: H-1 0.8783, n-1 -0.1149
+      k= 2  B:    0.000    2.300    4.000 | A:    1.250    2.700    3.250 | measured r: H-2 2.1421, H-2 2.1421
+      k= 3  B:    0.000    2.489    3.778 | A:    2.000    4.222    5.111 | measured r: He-3 1.9661, H-3 1.7591
+      k= 4  B:    0.938    2.725    4.000 | A:    4.438    5.350    6.438 | measured r: He-4 1.6755, He-4 1.6755
+      k= 5  B:    1.520    2.800    4.080 | A:    5.120    5.600    6.080 | measured r: Li-5 None, He-5 None
+      k= 6  B:    1.917    2.789    3.917 | A:    4.917    5.511    6.028 | measured r: Li-6 2.589, Li-6 2.589
+      k= 7  B:    2.122    2.776    3.837 | A:    5.102    5.380    6.000 | measured r: Be-7 2.646, Li-7 2.444
+      k= 8  B:    2.438    2.806    3.438 | A:    5.062    5.456    5.797 | measured r: Be-8 None, Be-8 None
+      k= 9  B:    2.519    2.805    3.111 | A:    5.235    5.570    5.852 | measured r: B-9 None, Be-9 2.519
+      k=10  B:    2.840    2.840    2.840 | A:    5.640    5.640    5.640 | measured r: B-10 2.4277, B-10 2.4277
+   k = 4: number of distinct pair distances among the four members (1 = a regular tetrahedron): chains {4: 8, 3: 2, 2: 4, 5: 6} | closed fours {4: 20, 3: 6, 2: 4}
+   GUIDE: log-log slope of the mean rms radius against k (k = 2..10, orbit B): 0.060 (A^(1/3) would be 0.333); rank correlation with measured radii, A = 4..10 (5 nuclides): 0.00
+
+##############################################################################################################
+# ORDER: literal (8, 7, 6, 5, 4, 3, 2, 1, 0)
+##############################################################################################################
+OK   [literal] 0 W permutes the 240 roots, W^30 = 1, and no smaller power is 1
+OK   [literal] 0 labels: five places, 10 proton and 10 neutron roots, one changer (CRY-1885) | Counter({(6, -9): 10, (-9, 6): 10})
+
+== 1. the tick's orbits (W = finite part of the tick, order 30)
+   all 240 roots: orbit lengths {2: 1, 3: 2, 5: 6, 6: 2, 10: 4, 15: 6, 30: 2}
+   nucleon orbit: n34 -> p04 -> n01 -> p12 -> n23 -> p34 -> n04 -> p01 -> n12 -> p23
+   nucleon orbit: n24 -> p03 -> n14 -> p02 -> n13 -> p24 -> n03 -> p14 -> n02 -> p13
+   places: h0 -> h1 -> h2 -> h3 -> h4 | movers: orbit lengths {5: 20} in 4 orbits | changer: W c = -c: True
+OK   [literal] 1 nucleon roots: two orbits of 10, kinds alternate every tick, W^5 = the slot twin (kind changed, slot kept); places one orbit of 5; movers 4 orbits of 5; W c = -c
+OK   [literal] 1 per tick: kind exchanged and the slot carried by the places' 5-cycle (slot(W a) = W slot(a)) | {0: 1, 1: 2, 2: 3, 3: 4, 4: 0}
+OK   [literal] 1 autocorrelation, all 240 roots, m = 0..29, exact:  <W^m a, a> = |a_1|^2 + (-1)^m |a_2|^2 + cos(2 pi m/3) |a_3|^2 + cos(2 pi m/5) |a_5+|^2 + cos(4 pi m/5) |a_5-|^2
+   squared parts (|a_1|^2, |a_2|^2, |a_3|^2, |a_5+|^2, |a_5-|^2) and the autocorrelation m = 0..9 (10..29 repeat unless a colour part):
+   nucleon orbit 1  ('3/10', '1/2', '0', '3/5+1/5 sqrt5', '3/5-1/5 sqrt5') | [2, 0, 0, -1, 1, 1, 1, -1, 0, 0]
+   nucleon orbit 2  ('3/10', '1/2', '0', '3/5-1/5 sqrt5', '3/5+1/5 sqrt5') | [2, -1, 1, 0, 0, 1, 0, 0, 1, -1]
+   place            ('6/5', '0', '0', '2/5', '2/5') | [2, 1, 1, 1, 1, 2, 1, 1, 1, 1]
+   changer          ('0', '2', '0', '0', '0') | [2, -2, 2, -2, 2, -2, 2, -2, 2, -2]
+   mover            ('0', '0', '0', '1-1/5 sqrt5', '1+1/5 sqrt5') | [2, -1, 0, 0, -1, 2, -1, 0, 0, -1]
+OK   [literal] 1 nucleon roots: parts 3/10, 1/2, 0, 3/5 +- 1/sqrt5; autocorrelations (2,-1,1,0,0,1,0,0,1,-1) on one orbit and (2,0,0,-1,1,1,1,-1,0,0) on the other; period 10; no colour part | [(2, -1, 1, 0, 0, 1, 0, 0, 1, -1), (2, 0, 0, -1, 1, 1, 1, -1, 0, 0)]
+OK   [literal] 1 on orbit B consecutive members are a linked deuteron at a place: a + W a = h; on orbit A members three ticks apart are: a + W^3 a = h | B: h1 h2 h3 h4 h0 h1 h2 h3 h4 h0 | A: h0 h1 h2 h3 h4 h0 h1 h2 h3 h4
+   parts of all 240 roots: {(|a_1|^2, |a_2|^2, |a_3|^2, |a_5|^2 total): roots} {('0', '0', '0', '2'): 20, ('0', '0', '2', '0'): 6, ('0', '2', '0', '0'): 2, ('1/30', '1/2', '2/3', '4/5'): 60, ('2/15', '0', '2/3', '6/5'): 60, ('3/10', '1/2', '0', '6/5'): 40, ('5/6', '1/2', '2/3', '0'): 12, ('6/5', '0', '0', '4/5'): 10, ('8/15', '0', '2/3', '4/5'): 30}
+   roots with a colour part (period 3 present): 168; with all three clocks: 60
+   linked deuterons {p, n}, p + n = h (30): (orbits of p and n, period of the set D_m, places h_m - h_0 for m = 0..4, overlap, cover): count
+       ('A+A', 10, (0, 1, 2, 3, 4), 'D_1 shares 0 with D_0', 'orbit covers 10 roots') 10
+       ('A+B', 10, (0, 1, 2, 3, 4), 'D_1 shares 0 with D_0', 'orbit covers 20 roots') 10
+       ('B+B', 10, (0, 1, 2, 3, 4), 'D_1 shares 1 with D_0', 'orbit covers 10 roots') 10
+
+== 3. from an addition to a multiplication: m -> (m mod 2, m mod 3, m mod 5)
+OK   [literal] 3 all 240 x 240 pairs: <W^m a, W^m' b> depends on d = m - m' only and is a SUM of one function of d mod 2, one of d mod 3, one of d mod 5 (additively separable on Z/2 x Z/3 x Z/5)
+OK   [literal] 3 closed form, all 240 roots, k = 0..30, exact:  |sum_{m<k} W^m a|^2 = k^2 |a_1|^2 + [k odd] |a_2|^2 + D_3(k) |a_3|^2 + D_5,1(k) |a_5+|^2 + D_5,2(k) |a_5-|^2,  D_p,j(k) = sin^2(pi j k/p)/sin^2(pi j/p)
+   orbit B  k^2 x 3/10 + [k odd] x 1/2 + O_5(k mod 5) = ['0', '6/5', '4/5', '4/5', '6/5'] ;  |S_k|^2, k = 1..10: [2, 2, 4, 6, 8, 12, 16, 20, 26, 30]
+   orbit A  k^2 x 3/10 + [k odd] x 1/2 + O_5(k mod 5) = ['0', '6/5', '14/5', '14/5', '6/5'] ;  |S_k|^2, k = 1..10: [2, 4, 6, 6, 8, 12, 18, 22, 26, 30]
+   place    k^2 x 6/5 + [k odd] x 0 + O_5(k mod 5) = ['0', '4/5', '6/5', '6/5', '4/5'] ;  |S_k|^2, k = 1..10: [2, 6, 12, 20, 30, 44, 60, 78, 98, 120]
+OK   [literal] 3 nucleon roots: |S_k|^2 = (3/10) k^2 + (1/2)[k odd] + O_5(k), O_5 = 0, 6/5, 4/5, 4/5, 6/5 on orbit B and 0, 6/5, 14/5, 14/5, 6/5 on orbit A: rational, period 10, no period-3 term
+   EX - LK = (|S_k|^2 - 2k)/2 = (3/20) k^2 - k + (1/4)[k odd] + O_5(k)/2, k = 1..10:  orbit B ['0', '-1', '-1', '-1', '-1', '0', '1', '2', '4', '5'] | orbit A ['0', '0', '0', '-1', '-1', '0', '2', '3', '4', '5']
+   steps W^j on orbit B (sequence of |S_k|^2 to the closure): j=1: [2, 2, 4, 6, 8, 12, 16, 20, 26, 30] ; j=2: [2, 6, 10, 14, 20] ; j=3: [2, 4, 6, 6, 8, 12, 18, 22, 26, 30] ; j=5: [2, 6] ; j=6: [2, 4, 8, 14, 20] ; j=10: [2] ; j=15: [2, 6]
+   steps W^j on orbit A: j=1: [2, 4, 6, 6, 8, 12, 18, 22, 26, 30] ; j=2: [2, 4, 8, 14, 20] ; j=3: [2, 2, 4, 6, 8, 12, 16, 20, 26, 30] ; j=5: [2, 6] ; j=6: [2, 6, 10, 14, 20] ; j=10: [2] ; j=15: [2, 6]
+   k <= 30 where the oscillating part of |S_k|^2 is zero (the chain is the fixed part alone, S_k = k a_1): {'nucleon root': [10, 20, 30], 'place': [5, 10, 15, 20, 25, 30], 'mover': [5, 10, 15, 20, 25, 30], 'changer': [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30], 'a root with all three clocks': [30]}
+   zeros of each kernel: clock 2 at even k; clock 3 at k = 3, 6, ..; clock 5 at k = 5, 10, ..; all three at 30; nucleon root (clocks 2 and 5 only) at k = 10, 20, 30
+
+== 2. wound chains as clusters of nucleon roots (sets of finite roots; a chain stops when the next image meets it)
+   units: nucleon roots 20, linked deuterons 30, tritons and helium-3 with two links (then one exchange pair, |S|^2 = 4) 60, closed fours (2 + 2, all products 0, sum 2h) 30
+   closed fours by tick orbit (members on orbit A, on orbit B): {(2, 2): 10, (3, 1): 10, (1, 3): 10} | W carries closed fours to closed fours: True | orbits of closed fours under W, lengths: [(10, 30)]
+OK   [literal] 2 no closed four lies on one tick orbit: every closed four has members on both orbits | {(2, 2): 10, (3, 1): 10, (1, 3): 10}
+   -- unit: root
+      step W^1  x5  units | capacity 10 units, A = 10, then closed | (Z,N) [(0, 1), (1, 1), (1, 2), (2, 2), (2, 3), (3, 3), (3, 4), (4, 4), (4, 5), (5, 5)] | |S|^2 [2, 2, 4, 6, 8, 12, 16, 20, 26, 30] | LK [0, 1, 2, 3, 4, 5, 6, 7, 8, 10] | EX [0, 0, 1, 2, 3, 5, 7, 9, 12, 15] | EX-LK [0, -1, -1, -1, -1, 0, 1, 2, 4, 5] | increments [0, -1, 0, 0, 0, 1, 1, 1, 2, 1] | fours [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | one block [1, 0, 0, 0, 0, 0, 0, 0, 0, 0] | G^2 [15, 6, 15, 12, 15, 18, 27, 24, 39, 30]
+      step W^1  x5  units | capacity 10 units, A = 10, then closed | (Z,N) [(0, 1), (1, 1), (1, 2), (2, 2), (2, 3), (3, 3), (3, 4), (4, 4), (4, 5), (5, 5)] | |S|^2 [2, 4, 6, 6, 8, 12, 18, 22, 26, 30] | LK [0, 0, 0, 1, 2, 3, 4, 6, 8, 10] | EX [0, 0, 0, 0, 1, 3, 6, 9, 12, 15] | EX-LK [0, 0, 0, -1, -1, 0, 2, 3, 4, 5] | increments [0, 0, 0, -1, 0, 1, 2, 1, 1, 1] | fours [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | one block [1, 1, 1, 0, 0, 0, 0, 0, 0, 0] | G^2 [15, 18, 27, 12, 15, 18, 39, 36, 39, 30]
+      step W^1  x5  units | capacity 10 units, A = 10, then closed | (Z,N) [(1, 0), (1, 1), (2, 1), (2, 2), (3, 2), (3, 3), (4, 3), (4, 4), (5, 4), (5, 5)] | |S|^2 [2, 2, 4, 6, 8, 12, 16, 20, 26, 30] | LK [0, 1, 2, 3, 4, 5, 6, 7, 8, 10] | EX [0, 0, 1, 2, 3, 5, 7, 9, 12, 15] | EX-LK [0, -1, -1, -1, -1, 0, 1, 2, 4, 5] | increments [0, -1, 0, 0, 0, 1, 1, 1, 2, 1] | fours [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | one block [1, 0, 0, 0, 0, 0, 0, 0, 0, 0] | G^2 [15, 6, 15, 12, 15, 18, 27, 24, 39, 30]
+      step W^1  x5  units | capacity 10 units, A = 10, then closed | (Z,N) [(1, 0), (1, 1), (2, 1), (2, 2), (3, 2), (3, 3), (4, 3), (4, 4), (5, 4), (5, 5)] | |S|^2 [2, 4, 6, 6, 8, 12, 18, 22, 26, 30] | LK [0, 0, 0, 1, 2, 3, 4, 6, 8, 10] | EX [0, 0, 0, 0, 1, 3, 6, 9, 12, 15] | EX-LK [0, 0, 0, -1, -1, 0, 2, 3, 4, 5] | increments [0, 0, 0, -1, 0, 1, 2, 1, 1, 1] | fours [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | one block [1, 1, 1, 0, 0, 0, 0, 0, 0, 0] | G^2 [15, 18, 27, 12, 15, 18, 39, 36, 39, 30]
+      step W^2  x5  units | capacity 5 units, A = 5, then closed | (Z,N) [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5)] | |S|^2 [2, 4, 8, 14, 20] | LK [0, 0, 0, 0, 0] | EX [0, 0, 1, 3, 5] | EX-LK [0, 0, 1, 3, 5] | increments [0, 0, 1, 2, 2] | fours [0, 0, 0, 0, 0] | one block [1, 1, 0, 0, 0] | G^2 [15, 36, 75, 132, 195]
+      step W^2  x5  units | capacity 5 units, A = 5, then closed | (Z,N) [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5)] | |S|^2 [2, 6, 10, 14, 20] | LK [0, 0, 0, 0, 0] | EX [0, 1, 2, 3, 5] | EX-LK [0, 1, 2, 3, 5] | increments [0, 1, 1, 1, 2] | fours [0, 0, 0, 0, 0] | one block [1, 0, 0, 0, 0] | G^2 [15, 48, 87, 132, 195]
+      step W^2  x5  units | capacity 5 units, A = 5, then closed | (Z,N) [(1, 0), (2, 0), (3, 0), (4, 0), (5, 0)] | |S|^2 [2, 4, 8, 14, 20] | LK [0, 0, 0, 0, 0] | EX [0, 0, 1, 3, 5] | EX-LK [0, 0, 1, 3, 5] | increments [0, 0, 1, 2, 2] | fours [0, 0, 0, 0, 0] | one block [1, 1, 0, 0, 0] | G^2 [15, 36, 75, 132, 195]
+      step W^2  x5  units | capacity 5 units, A = 5, then closed | (Z,N) [(1, 0), (2, 0), (3, 0), (4, 0), (5, 0)] | |S|^2 [2, 6, 10, 14, 20] | LK [0, 0, 0, 0, 0] | EX [0, 1, 2, 3, 5] | EX-LK [0, 1, 2, 3, 5] | increments [0, 1, 1, 1, 2] | fours [0, 0, 0, 0, 0] | one block [1, 0, 0, 0, 0] | G^2 [15, 48, 87, 132, 195]
+      step W^3  x5  units | capacity 10 units, A = 10, then closed | (Z,N) [(0, 1), (1, 1), (1, 2), (2, 2), (2, 3), (3, 3), (3, 4), (4, 4), (4, 5), (5, 5)] | |S|^2 [2, 2, 4, 6, 8, 12, 16, 20, 26, 30] | LK [0, 1, 2, 3, 4, 5, 6, 7, 8, 10] | EX [0, 0, 1, 2, 3, 5, 7, 9, 12, 15] | EX-LK [0, -1, -1, -1, -1, 0, 1, 2, 4, 5] | increments [0, -1, 0, 0, 0, 1, 1, 1, 2, 1] | fours [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | one block [1, 0, 0, 0, 0, 0, 0, 0, 0, 0] | G^2 [15, 6, 15, 12, 15, 18, 27, 24, 39, 30]
+      step W^3  x5  units | capacity 10 units, A = 10, then closed | (Z,N) [(0, 1), (1, 1), (1, 2), (2, 2), (2, 3), (3, 3), (3, 4), (4, 4), (4, 5), (5, 5)] | |S|^2 [2, 4, 6, 6, 8, 12, 18, 22, 26, 30] | LK [0, 0, 0, 1, 2, 3, 4, 6, 8, 10] | EX [0, 0, 0, 0, 1, 3, 6, 9, 12, 15] | EX-LK [0, 0, 0, -1, -1, 0, 2, 3, 4, 5] | increments [0, 0, 0, -1, 0, 1, 2, 1, 1, 1] | fours [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | one block [1, 1, 1, 0, 0, 0, 0, 0, 0, 0] | G^2 [15, 18, 27, 12, 15, 18, 39, 36, 39, 30]
+      step W^3  x5  units | capacity 10 units, A = 10, then closed | (Z,N) [(1, 0), (1, 1), (2, 1), (2, 2), (3, 2), (3, 3), (4, 3), (4, 4), (5, 4), (5, 5)] | |S|^2 [2, 2, 4, 6, 8, 12, 16, 20, 26, 30] | LK [0, 1, 2, 3, 4, 5, 6, 7, 8, 10] | EX [0, 0, 1, 2, 3, 5, 7, 9, 12, 15] | EX-LK [0, -1, -1, -1, -1, 0, 1, 2, 4, 5] | increments [0, -1, 0, 0, 0, 1, 1, 1, 2, 1] | fours [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | one block [1, 0, 0, 0, 0, 0, 0, 0, 0, 0] | G^2 [15, 6, 15, 12, 15, 18, 27, 24, 39, 30]
+      step W^3  x5  units | capacity 10 units, A = 10, then closed | (Z,N) [(1, 0), (1, 1), (2, 1), (2, 2), (3, 2), (3, 3), (4, 3), (4, 4), (5, 4), (5, 5)] | |S|^2 [2, 4, 6, 6, 8, 12, 18, 22, 26, 30] | LK [0, 0, 0, 1, 2, 3, 4, 6, 8, 10] | EX [0, 0, 0, 0, 1, 3, 6, 9, 12, 15] | EX-LK [0, 0, 0, -1, -1, 0, 2, 3, 4, 5] | increments [0, 0, 0, -1, 0, 1, 2, 1, 1, 1] | fours [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | one block [1, 1, 1, 0, 0, 0, 0, 0, 0, 0] | G^2 [15, 18, 27, 12, 15, 18, 39, 36, 39, 30]
+      step W^5  x10 units | capacity 2 units, A = 2, then closed | (Z,N) [(0, 1), (1, 1)] | |S|^2 [2, 6] | LK [0, 0] | EX [0, 1] | EX-LK [0, 1] | increments [0, 1] | fours [0, 0] | one block [1, 0] | G^2 [15, 30]
+      step W^5  x10 units | capacity 2 units, A = 2, then closed | (Z,N) [(1, 0), (1, 1)] | |S|^2 [2, 6] | LK [0, 0] | EX [0, 1] | EX-LK [0, 1] | increments [0, 1] | fours [0, 0] | one block [1, 0] | G^2 [15, 30]
+      step W^6  x5  units | capacity 5 units, A = 5, then closed | (Z,N) [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5)] | |S|^2 [2, 4, 8, 14, 20] | LK [0, 0, 0, 0, 0] | EX [0, 0, 1, 3, 5] | EX-LK [0, 0, 1, 3, 5] | increments [0, 0, 1, 2, 2] | fours [0, 0, 0, 0, 0] | one block [1, 1, 0, 0, 0] | G^2 [15, 36, 75, 132, 195]
+      step W^6  x5  units | capacity 5 units, A = 5, then closed | (Z,N) [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5)] | |S|^2 [2, 6, 10, 14, 20] | LK [0, 0, 0, 0, 0] | EX [0, 1, 2, 3, 5] | EX-LK [0, 1, 2, 3, 5] | increments [0, 1, 1, 1, 2] | fours [0, 0, 0, 0, 0] | one block [1, 0, 0, 0, 0] | G^2 [15, 48, 87, 132, 195]
+      step W^6  x5  units | capacity 5 units, A = 5, then closed | (Z,N) [(1, 0), (2, 0), (3, 0), (4, 0), (5, 0)] | |S|^2 [2, 4, 8, 14, 20] | LK [0, 0, 0, 0, 0] | EX [0, 0, 1, 3, 5] | EX-LK [0, 0, 1, 3, 5] | increments [0, 0, 1, 2, 2] | fours [0, 0, 0, 0, 0] | one block [1, 1, 0, 0, 0] | G^2 [15, 36, 75, 132, 195]
+      step W^6  x5  units | capacity 5 units, A = 5, then closed | (Z,N) [(1, 0), (2, 0), (3, 0), (4, 0), (5, 0)] | |S|^2 [2, 6, 10, 14, 20] | LK [0, 0, 0, 0, 0] | EX [0, 1, 2, 3, 5] | EX-LK [0, 1, 2, 3, 5] | increments [0, 1, 1, 1, 2] | fours [0, 0, 0, 0, 0] | one block [1, 0, 0, 0, 0] | G^2 [15, 48, 87, 132, 195]
+      step W^10 x10 units | capacity 1 units, A = 1, then closed | (Z,N) [(0, 1)] | |S|^2 [2] | LK [0] | EX [0] | EX-LK [0] | increments [0] | fours [0] | one block [1] | G^2 [15]
+      step W^10 x10 units | capacity 1 units, A = 1, then closed | (Z,N) [(1, 0)] | |S|^2 [2] | LK [0] | EX [0] | EX-LK [0] | increments [0] | fours [0] | one block [1] | G^2 [15]
+      step W^15 x10 units | capacity 2 units, A = 2, then closed | (Z,N) [(0, 1), (1, 1)] | |S|^2 [2, 6] | LK [0, 0] | EX [0, 1] | EX-LK [0, 1] | increments [0, 1] | fours [0, 0] | one block [1, 0] | G^2 [15, 30]
+      step W^15 x10 units | capacity 2 units, A = 2, then closed | (Z,N) [(1, 0), (1, 1)] | |S|^2 [2, 6] | LK [0, 0] | EX [0, 1] | EX-LK [0, 1] | increments [0, 1] | fours [0, 0] | one block [1, 0] | G^2 [15, 30]
+      alternating steps (j1, j2): (units, A at the end, least EX-LK along the chain, EX-LK at the end): number of (winding, unit) | example winding
+         (1, 1, 0, 0) 120 | (10, 1)
+         (2, 2, -1, -1) 20 | (1, 10)
+         (2, 2, 0, 0) 40 | (1, 10)
+         (2, 2, 0, 1) 100 | (2, 10)
+         (3, 3, 0, 1) 10 | (2, 6)
+         (3, 3, 0, 2) 10 | (2, 6)
+         (4, 4, -1, 0) 10 | (3, 2)
+         (4, 4, 0, 0) 10 | (2, 3)
+         (4, 4, 0, 3) 20 | (6, 2)
+         (4, 4, 0, 4) 20 | (2, 3)
+         (5, 5, -1, -1) 20 | (6, 1)
+         (6, 6, -1, 0) 20 | (1, 6)
+         (7, 7, -1, 1) 20 | (1, 2)
+         (7, 7, -1, 2) 20 | (1, 2)
+         (8, 8, -1, 2) 20 | (2, 1)
+         (8, 8, 0, 3) 20 | (2, 1)
+         (9, 9, -1, 4) 40 | (2, 5)
+         (9, 9, 0, 4) 40 | (2, 5)
+         (10, 10, -1, 5) 70 | (1, 3)
+         (10, 10, 0, 5) 210 | (1, 3)
+   -- unit: deuteron
+      step W^1  x10 units | capacity 1 units, A = 2, then meets (1 of 2) | (Z,N) [(1, 1)] | |S|^2 [2] | LK [1] | EX [0] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [6]
+      step W^1  x10 units | capacity 3 units, A = 6, then meets (1 of 2) | (Z,N) [(1, 1), (2, 2), (3, 3)] | |S|^2 [2, 6, 12] | LK [1, 2, 3] | EX [0, 1, 3] | EX-LK [-1, -1, 0] | increments [-1, 0, 1] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [6, 12, 18]
+      step W^1  x10 units | capacity 10 units, A = 20, then closed | (Z,N) [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10)] | |S|^2 [2, 6, 12, 20, 30, 44, 60, 78, 98, 120] | LK [1, 3, 5, 8, 11, 14, 17, 21, 25, 30] | EX [0, 2, 5, 10, 16, 24, 33, 44, 56, 70] | EX-LK [-1, -1, 0, 2, 5, 10, 16, 23, 31, 40] | increments [-1, 0, 1, 2, 3, 5, 6, 7, 8, 9] | fours [0, 0, 0, 0, 0, 0, 3, 8, 18, 30] | one block [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | G^2 [6, 12, 18, 24, 30, 48, 66, 84, 102, 120]
+      step W^2  x10 units | capacity 5 units, A = 10, then closed | (Z,N) [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)] | |S|^2 [2, 6, 12, 20, 30] | LK [1, 2, 3, 4, 5] | EX [0, 1, 3, 6, 10] | EX-LK [-1, -1, 0, 2, 5] | increments [-1, 0, 1, 2, 3] | fours [0, 0, 0, 1, 5] | one block [0, 0, 0, 0, 0] | G^2 [6, 12, 18, 24, 30]
+      step W^2  x10 units | capacity 5 units, A = 10, then closed | (Z,N) [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)] | |S|^2 [2, 6, 12, 20, 30] | LK [1, 2, 4, 7, 10] | EX [0, 1, 4, 9, 15] | EX-LK [-1, -1, 0, 2, 5] | increments [-1, 0, 1, 2, 3] | fours [0, 0, 0, 0, 0] | one block [0, 0, 0, 0, 0] | G^2 [6, 12, 18, 24, 30]
+      step W^2  x10 units | capacity 5 units, A = 10, then closed | (Z,N) [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)] | |S|^2 [2, 6, 12, 20, 30] | LK [1, 3, 5, 7, 10] | EX [0, 2, 5, 9, 15] | EX-LK [-1, -1, 0, 2, 5] | increments [-1, 0, 1, 2, 3] | fours [0, 0, 0, 0, 0] | one block [0, 0, 0, 0, 0] | G^2 [6, 12, 18, 24, 30]
+      step W^3  x10 units | capacity 1 units, A = 2, then meets (1 of 2) | (Z,N) [(1, 1)] | |S|^2 [2] | LK [1] | EX [0] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [6]
+      step W^3  x10 units | capacity 3 units, A = 6, then meets (1 of 2) | (Z,N) [(1, 1), (2, 2), (3, 3)] | |S|^2 [2, 6, 12] | LK [1, 2, 3] | EX [0, 1, 3] | EX-LK [-1, -1, 0] | increments [-1, 0, 1] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [6, 12, 18]
+      step W^3  x10 units | capacity 10 units, A = 20, then closed | (Z,N) [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10)] | |S|^2 [2, 6, 12, 20, 30, 44, 60, 78, 98, 120] | LK [1, 3, 5, 8, 11, 14, 17, 21, 25, 30] | EX [0, 2, 5, 10, 16, 24, 33, 44, 56, 70] | EX-LK [-1, -1, 0, 2, 5, 10, 16, 23, 31, 40] | increments [-1, 0, 1, 2, 3, 5, 6, 7, 8, 9] | fours [0, 0, 0, 0, 0, 0, 3, 8, 18, 30] | one block [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | G^2 [6, 12, 18, 24, 30, 48, 66, 84, 102, 120]
+      step W^5  x30 units | capacity 2 units, A = 4, then closed | (Z,N) [(1, 1), (2, 2)] | |S|^2 [2, 8] | LK [1, 2] | EX [0, 2] | EX-LK [-1, 0] | increments [-1, 1] | fours [0, 0] | one block [0, 0] | G^2 [6, 24]
+      step W^6  x10 units | capacity 5 units, A = 10, then closed | (Z,N) [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)] | |S|^2 [2, 6, 12, 20, 30] | LK [1, 2, 3, 4, 5] | EX [0, 1, 3, 6, 10] | EX-LK [-1, -1, 0, 2, 5] | increments [-1, 0, 1, 2, 3] | fours [0, 0, 0, 1, 5] | one block [0, 0, 0, 0, 0] | G^2 [6, 12, 18, 24, 30]
+      step W^6  x10 units | capacity 5 units, A = 10, then closed | (Z,N) [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)] | |S|^2 [2, 6, 12, 20, 30] | LK [1, 2, 4, 7, 10] | EX [0, 1, 4, 9, 15] | EX-LK [-1, -1, 0, 2, 5] | increments [-1, 0, 1, 2, 3] | fours [0, 0, 0, 0, 0] | one block [0, 0, 0, 0, 0] | G^2 [6, 12, 18, 24, 30]
+      step W^6  x10 units | capacity 5 units, A = 10, then closed | (Z,N) [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)] | |S|^2 [2, 6, 12, 20, 30] | LK [1, 3, 5, 7, 10] | EX [0, 2, 5, 9, 15] | EX-LK [-1, -1, 0, 2, 5] | increments [-1, 0, 1, 2, 3] | fours [0, 0, 0, 0, 0] | one block [0, 0, 0, 0, 0] | G^2 [6, 12, 18, 24, 30]
+      step W^10 x30 units | capacity 1 units, A = 2, then closed | (Z,N) [(1, 1)] | |S|^2 [2] | LK [1] | EX [0] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [6]
+      step W^15 x30 units | capacity 2 units, A = 4, then closed | (Z,N) [(1, 1), (2, 2)] | |S|^2 [2, 8] | LK [1, 2] | EX [0, 2] | EX-LK [-1, 0] | increments [-1, 1] | fours [0, 0] | one block [0, 0] | G^2 [6, 24]
+      alternating steps (j1, j2): (units, A at the end, least EX-LK along the chain, EX-LK at the end): number of (winding, unit) | example winding
+         (1, 2, -1, -1) 300 | (1, 2)
+         (2, 4, -1, -1) 260 | (1, 2)
+         (2, 4, -1, 0) 200 | (5, 1)
+         (3, 6, -1, 0) 30 | (2, 6)
+         (3, 6, -1, 1) 80 | (1, 5)
+         (4, 8, -1, 2) 30 | (6, 2)
+         (4, 8, -1, 4) 120 | (2, 3)
+         (5, 10, -1, 5) 10 | (6, 1)
+         (6, 12, -1, 10) 10 | (1, 6)
+         (7, 14, -1, 16) 20 | (1, 2)
+         (8, 16, -1, 23) 20 | (2, 1)
+         (9, 18, -1, 31) 40 | (2, 5)
+         (10, 20, -1, 40) 140 | (1, 3)
+   -- unit: triton/He-3
+      step W^1  x10 units | capacity 1 units, A = 3, then meets (1 of 3) | (Z,N) [(1, 2)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^1  x5  units | capacity 1 units, A = 3, then meets (2 of 3) | (Z,N) [(1, 2)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^1  x10 units | capacity 1 units, A = 3, then meets (1 of 3) | (Z,N) [(2, 1)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^1  x5  units | capacity 1 units, A = 3, then meets (2 of 3) | (Z,N) [(2, 1)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^1  x10 units | capacity 3 units, A = 9, then meets (1 of 3) | (Z,N) [(1, 2), (3, 3), (4, 5)] | |S|^2 [4, 12, 26] | LK [2, 5, 8] | EX [1, 5, 12] | EX-LK [-1, 0, 4] | increments [-1, 1, 4] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [15, 18, 39]
+      step W^1  x5  units | capacity 3 units, A = 9, then meets (2 of 3) | (Z,N) [(1, 2), (3, 3), (4, 5)] | |S|^2 [4, 12, 26] | LK [2, 5, 8] | EX [1, 5, 12] | EX-LK [-1, 0, 4] | increments [-1, 1, 4] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [15, 18, 39]
+      step W^1  x10 units | capacity 3 units, A = 9, then meets (1 of 3) | (Z,N) [(2, 1), (3, 3), (5, 4)] | |S|^2 [4, 12, 26] | LK [2, 5, 8] | EX [1, 5, 12] | EX-LK [-1, 0, 4] | increments [-1, 1, 4] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [15, 18, 39]
+      step W^1  x5  units | capacity 3 units, A = 9, then meets (2 of 3) | (Z,N) [(2, 1), (3, 3), (5, 4)] | |S|^2 [4, 12, 26] | LK [2, 5, 8] | EX [1, 5, 12] | EX-LK [-1, 0, 4] | increments [-1, 1, 4] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [15, 18, 39]
+      step W^2  x5  units | capacity 1 units, A = 3, then meets (1 of 3) | (Z,N) [(1, 2)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^2  x5  units | capacity 1 units, A = 3, then meets (1 of 3) | (Z,N) [(2, 1)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^2  x5  units | capacity 2 units, A = 6, then meets (1 of 3) | (Z,N) [(1, 2), (2, 4)] | |S|^2 [4, 14] | LK [2, 4] | EX [1, 5] | EX-LK [-1, 1] | increments [-1, 2] | fours [0, 0] | one block [0, 0] | G^2 [15, 48]
+      step W^2  x5  units | capacity 2 units, A = 6, then meets (1 of 3) | (Z,N) [(2, 1), (4, 2)] | |S|^2 [4, 14] | LK [2, 4] | EX [1, 5] | EX-LK [-1, 1] | increments [-1, 2] | fours [0, 0] | one block [0, 0] | G^2 [15, 48]
+      step W^2  x10 units | capacity 5 units, A = 15, then closed | (Z,N) [(1, 2), (2, 4), (3, 6), (4, 8), (5, 10)] | |S|^2 [4, 14, 30, 52, 80] | LK [2, 4, 7, 11, 15] | EX [1, 5, 13, 25, 40] | EX-LK [-1, 1, 6, 14, 25] | increments [-1, 2, 5, 8, 11] | fours [0, 0, 0, 2, 10] | one block [0, 0, 0, 0, 0] | G^2 [15, 48, 99, 168, 255]
+      step W^2  x10 units | capacity 5 units, A = 15, then closed | (Z,N) [(1, 2), (2, 4), (3, 6), (4, 8), (5, 10)] | |S|^2 [4, 14, 30, 52, 80] | LK [2, 5, 8, 11, 15] | EX [1, 6, 14, 25, 40] | EX-LK [-1, 1, 6, 14, 25] | increments [-1, 2, 5, 8, 11] | fours [0, 0, 0, 2, 10] | one block [0, 0, 0, 0, 0] | G^2 [15, 48, 99, 168, 255]
+      step W^2  x10 units | capacity 5 units, A = 15, then closed | (Z,N) [(2, 1), (4, 2), (6, 3), (8, 4), (10, 5)] | |S|^2 [4, 14, 30, 52, 80] | LK [2, 4, 7, 11, 15] | EX [1, 5, 13, 25, 40] | EX-LK [-1, 1, 6, 14, 25] | increments [-1, 2, 5, 8, 11] | fours [0, 0, 0, 2, 10] | one block [0, 0, 0, 0, 0] | G^2 [15, 48, 99, 168, 255]
+      step W^2  x10 units | capacity 5 units, A = 15, then closed | (Z,N) [(2, 1), (4, 2), (6, 3), (8, 4), (10, 5)] | |S|^2 [4, 14, 30, 52, 80] | LK [2, 5, 8, 11, 15] | EX [1, 6, 14, 25, 40] | EX-LK [-1, 1, 6, 14, 25] | increments [-1, 2, 5, 8, 11] | fours [0, 0, 0, 2, 10] | one block [0, 0, 0, 0, 0] | G^2 [15, 48, 99, 168, 255]
+      step W^3  x10 units | capacity 1 units, A = 3, then meets (1 of 3) | (Z,N) [(1, 2)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^3  x5  units | capacity 1 units, A = 3, then meets (2 of 3) | (Z,N) [(1, 2)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^3  x10 units | capacity 1 units, A = 3, then meets (1 of 3) | (Z,N) [(2, 1)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^3  x5  units | capacity 1 units, A = 3, then meets (2 of 3) | (Z,N) [(2, 1)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^3  x10 units | capacity 3 units, A = 9, then meets (1 of 3) | (Z,N) [(1, 2), (3, 3), (4, 5)] | |S|^2 [4, 12, 26] | LK [2, 5, 8] | EX [1, 5, 12] | EX-LK [-1, 0, 4] | increments [-1, 1, 4] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [15, 18, 39]
+      step W^3  x5  units | capacity 3 units, A = 9, then meets (2 of 3) | (Z,N) [(1, 2), (3, 3), (4, 5)] | |S|^2 [4, 12, 26] | LK [2, 5, 8] | EX [1, 5, 12] | EX-LK [-1, 0, 4] | increments [-1, 1, 4] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [15, 18, 39]
+      step W^3  x10 units | capacity 3 units, A = 9, then meets (1 of 3) | (Z,N) [(2, 1), (3, 3), (5, 4)] | |S|^2 [4, 12, 26] | LK [2, 5, 8] | EX [1, 5, 12] | EX-LK [-1, 0, 4] | increments [-1, 1, 4] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [15, 18, 39]
+      step W^3  x5  units | capacity 3 units, A = 9, then meets (2 of 3) | (Z,N) [(2, 1), (3, 3), (5, 4)] | |S|^2 [4, 12, 26] | LK [2, 5, 8] | EX [1, 5, 12] | EX-LK [-1, 0, 4] | increments [-1, 1, 4] | fours [0, 0, 0] | one block [0, 0, 0] | G^2 [15, 18, 39]
+      step W^5  x30 units | capacity 2 units, A = 6, then closed | (Z,N) [(1, 2), (3, 3)] | |S|^2 [4, 14] | LK [2, 4] | EX [1, 5] | EX-LK [-1, 1] | increments [-1, 2] | fours [0, 0] | one block [0, 0] | G^2 [15, 30]
+      step W^5  x30 units | capacity 2 units, A = 6, then closed | (Z,N) [(2, 1), (3, 3)] | |S|^2 [4, 14] | LK [2, 4] | EX [1, 5] | EX-LK [-1, 1] | increments [-1, 2] | fours [0, 0] | one block [0, 0] | G^2 [15, 30]
+      step W^6  x5  units | capacity 1 units, A = 3, then meets (1 of 3) | (Z,N) [(1, 2)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^6  x5  units | capacity 1 units, A = 3, then meets (1 of 3) | (Z,N) [(2, 1)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^6  x5  units | capacity 2 units, A = 6, then meets (1 of 3) | (Z,N) [(1, 2), (2, 4)] | |S|^2 [4, 14] | LK [2, 4] | EX [1, 5] | EX-LK [-1, 1] | increments [-1, 2] | fours [0, 0] | one block [0, 0] | G^2 [15, 48]
+      step W^6  x5  units | capacity 2 units, A = 6, then meets (1 of 3) | (Z,N) [(2, 1), (4, 2)] | |S|^2 [4, 14] | LK [2, 4] | EX [1, 5] | EX-LK [-1, 1] | increments [-1, 2] | fours [0, 0] | one block [0, 0] | G^2 [15, 48]
+      step W^6  x10 units | capacity 5 units, A = 15, then closed | (Z,N) [(1, 2), (2, 4), (3, 6), (4, 8), (5, 10)] | |S|^2 [4, 14, 30, 52, 80] | LK [2, 4, 7, 11, 15] | EX [1, 5, 13, 25, 40] | EX-LK [-1, 1, 6, 14, 25] | increments [-1, 2, 5, 8, 11] | fours [0, 0, 0, 2, 10] | one block [0, 0, 0, 0, 0] | G^2 [15, 48, 99, 168, 255]
+      step W^6  x10 units | capacity 5 units, A = 15, then closed | (Z,N) [(1, 2), (2, 4), (3, 6), (4, 8), (5, 10)] | |S|^2 [4, 14, 30, 52, 80] | LK [2, 5, 8, 11, 15] | EX [1, 6, 14, 25, 40] | EX-LK [-1, 1, 6, 14, 25] | increments [-1, 2, 5, 8, 11] | fours [0, 0, 0, 2, 10] | one block [0, 0, 0, 0, 0] | G^2 [15, 48, 99, 168, 255]
+      step W^6  x10 units | capacity 5 units, A = 15, then closed | (Z,N) [(2, 1), (4, 2), (6, 3), (8, 4), (10, 5)] | |S|^2 [4, 14, 30, 52, 80] | LK [2, 4, 7, 11, 15] | EX [1, 5, 13, 25, 40] | EX-LK [-1, 1, 6, 14, 25] | increments [-1, 2, 5, 8, 11] | fours [0, 0, 0, 2, 10] | one block [0, 0, 0, 0, 0] | G^2 [15, 48, 99, 168, 255]
+      step W^6  x10 units | capacity 5 units, A = 15, then closed | (Z,N) [(2, 1), (4, 2), (6, 3), (8, 4), (10, 5)] | |S|^2 [4, 14, 30, 52, 80] | LK [2, 5, 8, 11, 15] | EX [1, 6, 14, 25, 40] | EX-LK [-1, 1, 6, 14, 25] | increments [-1, 2, 5, 8, 11] | fours [0, 0, 0, 2, 10] | one block [0, 0, 0, 0, 0] | G^2 [15, 48, 99, 168, 255]
+      step W^10 x30 units | capacity 1 units, A = 3, then closed | (Z,N) [(1, 2)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^10 x30 units | capacity 1 units, A = 3, then closed | (Z,N) [(2, 1)] | |S|^2 [4] | LK [2] | EX [1] | EX-LK [-1] | increments [-1] | fours [0] | one block [0] | G^2 [15]
+      step W^15 x30 units | capacity 2 units, A = 6, then closed | (Z,N) [(1, 2), (3, 3)] | |S|^2 [4, 14] | LK [2, 4] | EX [1, 5] | EX-LK [-1, 1] | increments [-1, 2] | fours [0, 0] | one block [0, 0] | G^2 [15, 30]
+      step W^15 x30 units | capacity 2 units, A = 6, then closed | (Z,N) [(2, 1), (3, 3)] | |S|^2 [4, 14] | LK [2, 4] | EX [1, 5] | EX-LK [-1, 1] | increments [-1, 2] | fours [0, 0] | one block [0, 0] | G^2 [15, 30]
+      alternating steps (j1, j2): (units, A at the end, least EX-LK along the chain, EX-LK at the end): number of (winding, unit) | example winding
+         (1, 3, -1, -1) 840 | (1, 2)
+         (2, 6, -1, 0) 260 | (1, 2)
+         (2, 6, -1, 1) 980 | (2, 1)
+         (3, 9, -1, 5) 160 | (1, 5)
+         (3, 9, -1, 6) 40 | (2, 6)
+         (4, 12, -1, 12) 200 | (2, 3)
+         (4, 12, -1, 14) 40 | (6, 2)
+   -- unit: four
+      step W^1  x10 units | capacity 1 units, A = 4, then meets (2 of 4) | (Z,N) [(2, 2)] | |S|^2 [8] | LK [0] | EX [0] | EX-LK [0] | increments [0] | fours [1] | one block [1] | G^2 [24]
+      step W^1  x10 units | capacity 2 units, A = 8, then meets (1 of 4) | (Z,N) [(2, 2), (4, 4)] | |S|^2 [8, 24] | LK [0, 3] | EX [0, 7] | EX-LK [0, 4] | increments [0, 4] | fours [1, 2] | one block [1, 0] | G^2 [24, 48]
+      step W^1  x10 units | capacity 3 units, A = 12, then meets (2 of 4) | (Z,N) [(2, 2), (4, 4), (6, 6)] | |S|^2 [8, 24, 48] | LK [0, 3, 10] | EX [0, 7, 22] | EX-LK [0, 4, 12] | increments [0, 4, 8] | fours [1, 2, 5] | one block [1, 0, 0] | G^2 [24, 48, 72]
+      step W^2  x20 units | capacity 1 units, A = 4, then meets (1 of 4) | (Z,N) [(2, 2)] | |S|^2 [8] | LK [0] | EX [0] | EX-LK [0] | increments [0] | fours [1] | one block [1] | G^2 [24]
+      step W^2  x10 units | capacity 2 units, A = 8, then meets (1 of 4) | (Z,N) [(2, 2), (4, 4)] | |S|^2 [8, 24] | LK [0, 4] | EX [0, 8] | EX-LK [0, 4] | increments [0, 4] | fours [1, 3] | one block [1, 0] | G^2 [24, 48]
+      step W^3  x10 units | capacity 1 units, A = 4, then meets (2 of 4) | (Z,N) [(2, 2)] | |S|^2 [8] | LK [0] | EX [0] | EX-LK [0] | increments [0] | fours [1] | one block [1] | G^2 [24]
+      step W^3  x10 units | capacity 2 units, A = 8, then meets (1 of 4) | (Z,N) [(2, 2), (4, 4)] | |S|^2 [8, 24] | LK [0, 3] | EX [0, 7] | EX-LK [0, 4] | increments [0, 4] | fours [1, 2] | one block [1, 0] | G^2 [24, 48]
+      step W^3  x10 units | capacity 3 units, A = 12, then meets (2 of 4) | (Z,N) [(2, 2), (4, 4), (6, 6)] | |S|^2 [8, 24, 48] | LK [0, 3, 10] | EX [0, 7, 22] | EX-LK [0, 4, 12] | increments [0, 4, 8] | fours [1, 2, 5] | one block [1, 0, 0] | G^2 [24, 48, 72]
+      step W^5  x30 units | capacity 2 units, A = 8, then closed | (Z,N) [(2, 2), (4, 4)] | |S|^2 [8, 32] | LK [0, 4] | EX [0, 12] | EX-LK [0, 8] | increments [0, 8] | fours [1, 2] | one block [1, 0] | G^2 [24, 96]
+      step W^6  x20 units | capacity 1 units, A = 4, then meets (1 of 4) | (Z,N) [(2, 2)] | |S|^2 [8] | LK [0] | EX [0] | EX-LK [0] | increments [0] | fours [1] | one block [1] | G^2 [24]
+      step W^6  x10 units | capacity 2 units, A = 8, then meets (1 of 4) | (Z,N) [(2, 2), (4, 4)] | |S|^2 [8, 24] | LK [0, 4] | EX [0, 8] | EX-LK [0, 4] | increments [0, 4] | fours [1, 3] | one block [1, 0] | G^2 [24, 48]
+      step W^10 x30 units | capacity 1 units, A = 4, then closed | (Z,N) [(2, 2)] | |S|^2 [8] | LK [0] | EX [0] | EX-LK [0] | increments [0] | fours [1] | one block [1] | G^2 [24]
+      step W^15 x30 units | capacity 2 units, A = 8, then closed | (Z,N) [(2, 2), (4, 4)] | |S|^2 [8, 32] | LK [0, 4] | EX [0, 12] | EX-LK [0, 8] | increments [0, 8] | fours [1, 2] | one block [1, 0] | G^2 [24, 96]
+      alternating steps (j1, j2): (units, A at the end, least EX-LK along the chain, EX-LK at the end): number of (winding, unit) | example winding
+         (1, 4, 0, 0) 540 | (1, 2)
+         (2, 8, 0, 4) 360 | (1, 2)
+         (2, 8, 0, 8) 360 | (5, 1)
+   family all                    clusters  2268 | by A: {1: 20, 2: 100, 3: 280, 4: 215, 5: 244, 6: 440, 7: 160, 8: 195, 9: 220, 10: 124, 12: 150, 14: 80, 15: 4, 16: 25, 18: 10, 20: 1} | least EX-LK by A: {1: 0, 2: -1, 3: -1, 4: -1, 5: -1, 6: 0, 7: 1, 8: 2, 9: 4, 10: 5, 12: 10, 14: 16, 15: 25, 16: 23, 18: 31, 20: 40}
+   family deuteron all           clusters   775 | by A: {2: 30, 4: 115, 6: 220, 8: 100, 10: 124, 12: 70, 14: 80, 16: 25, 18: 10, 20: 1} | least EX-LK by A: {2: -1, 4: -1, 6: 0, 8: 2, 10: 5, 12: 10, 14: 16, 16: 23, 18: 31, 20: 40}
+   family deuteron clocks        clusters   390 | by A: {2: 30, 4: 115, 6: 100, 8: 50, 10: 24, 12: 20, 14: 20, 16: 20, 18: 10, 20: 1} | least EX-LK by A: {2: -1, 4: -1, 6: 0, 8: 2, 10: 5, 12: 10, 14: 16, 16: 23, 18: 31, 20: 40}
+   family deuteron step 1        clusters   131 | by A: {2: 30, 4: 20, 6: 20, 8: 10, 10: 10, 12: 10, 14: 10, 16: 10, 18: 10, 20: 1} | least EX-LK by A: {2: -1, 4: -1, 6: 0, 8: 2, 10: 5, 12: 10, 14: 16, 16: 23, 18: 31, 20: 40}
+   family four all               clusters   125 | by A: {4: 30, 8: 75, 12: 20} | least EX-LK by A: {4: 0, 8: 4, 12: 12}
+   family four clocks            clusters   125 | by A: {4: 30, 8: 75, 12: 20} | least EX-LK by A: {4: 0, 8: 4, 12: 12}
+   family four step 1            clusters    60 | by A: {4: 30, 8: 20, 12: 10} | least EX-LK by A: {4: 0, 8: 4, 12: 12}
+   family root all               clusters  1106 | by A: {1: 20, 2: 90, 3: 240, 4: 140, 5: 244, 6: 140, 7: 160, 8: 50, 9: 20, 10: 2} | least EX-LK by A: {1: 0, 2: -1, 3: -1, 4: -1, 5: -1, 6: 0, 7: 1, 8: 2, 9: 4, 10: 5}
+   family root clocks            clusters   436 | by A: {1: 20, 2: 90, 3: 80, 4: 60, 5: 44, 6: 40, 7: 40, 8: 40, 9: 20, 10: 2} | least EX-LK by A: {1: 0, 2: -1, 3: -1, 4: -1, 5: -1, 6: 0, 7: 1, 8: 2, 9: 4, 10: 5}
+   family root step 1            clusters   182 | by A: {1: 20, 2: 20, 3: 20, 4: 20, 5: 20, 6: 20, 7: 20, 8: 20, 9: 20, 10: 2} | least EX-LK by A: {1: 0, 2: -1, 3: -1, 4: -1, 5: -1, 6: 0, 7: 1, 8: 2, 9: 4, 10: 5}
+   family single steps           clusters  1029 | by A: {1: 20, 2: 40, 3: 70, 4: 155, 5: 20, 6: 270, 7: 20, 8: 135, 9: 140, 10: 24, 12: 80, 14: 20, 15: 4, 16: 20, 18: 10, 20: 1} | least EX-LK by A: {1: 0, 2: -1, 3: -1, 4: -1, 5: -1, 6: 0, 7: 1, 8: 2, 9: 4, 10: 5, 12: 10, 14: 16, 15: 25, 16: 23, 18: 31, 20: 40}
+   family triton/He-3 all        clusters   534 | by A: {3: 60, 6: 190, 9: 220, 12: 60, 15: 4} | least EX-LK by A: {3: -1, 6: 0, 9: 4, 12: 12, 15: 25}
+   family triton/He-3 clocks     clusters   434 | by A: {3: 60, 6: 190, 9: 140, 12: 40, 15: 4} | least EX-LK by A: {3: -1, 6: 0, 9: 4, 12: 14, 15: 25}
+   family triton/He-3 step 1     clusters   120 | by A: {3: 60, 6: 30, 9: 30} | least EX-LK by A: {3: -1, 6: 0, 9: 4}
+OK   [literal] 2 a chain of single nucleon roots by W closes on itself at k = 10: Z = N = 5, |S|^2 = 30, EX - LK = +5, S = 10 a_1: the fixed part alone | {'four_step1': {(2, 'meets (1 of 4)'): 10, (1, 'meets (2 of 4)'): 10, (3, 'meets (2 of 4)'): 10}, 'four_step2': {(1, 'meets (1 of 4)'): 20, (2, 'meets (1 of 4)'): 10}}
+
+   -- increments along the best single winding (orbit B, step W: every neighbouring pair linked), A = 1..10, then (i) the same orbit again on higher levels (copies: null pairs),
+      (ii) the other orbit wound after it (best start).  Measured (GUIDE): the nuclide of C_k (first member a proton / a neutron), step = B(C_k) - B(C_k-1) in MeV, bound = a state below every break-up (run 2174)
+      A= 1  EX-LK   0  D  +0 | overlap X     0  D   +0 | copies: null 0: D     0, null 2: D     0 | H-1    step     0.00 bound 1    | n-1    step     0.00 bound 1
+      A= 2  EX-LK  -1  D  -1 | overlap X   -24  D  -24 | copies: null 0: D    -1, null 2: D    -1 | H-2    step     2.22 bound 1    | H-2    step     2.22 bound 1
+      A= 3  EX-LK  -1  D  +0 | overlap X   -30  D   -6 | copies: null 0: D     0, null 2: D     0 | He-3   step     5.49 bound 1    | H-3    step     6.26 bound 1
+      A= 4  EX-LK  -1  D  +0 | overlap X   -48  D  -18 | copies: null 0: D     0, null 2: D     0 | He-4   step    20.58 bound 1    | He-4   step    19.81 bound 1
+      A= 5  EX-LK  -1  D  +0 | overlap X   -60  D  -12 | copies: null 0: D     0, null 2: D     0 | Li-5   step    -1.96 bound 0    | He-5   step    -0.73 bound 0
+      A= 6  EX-LK   0  D  +1 | overlap X   -72  D  -12 | copies: null 0: D     1, null 2: D     1 | Li-6   step     5.66 bound 1    | Li-6   step     4.43 bound 1
+      A= 7  EX-LK   1  D  +1 | overlap X   -78  D   -6 | copies: null 0: D     1, null 2: D     1 | Be-7   step     5.61 bound 2    | Li-7   step     7.25 bound 2
+      A= 8  EX-LK   2  D  +1 | overlap X   -96  D  -18 | copies: null 0: D     1, null 2: D     1 | Be-8   step    18.90 bound 0    | Be-8   step    17.25 bound 0
+      A= 9  EX-LK   4  D  +2 | overlap X   -96  D   +0 | copies: null 0: D     2, null 2: D     2 | B-9    step    -0.19 bound 0    | Be-9   step     1.66 bound 1
+      A=10  EX-LK   5  D  +1 | overlap X  -120  D  -24 | copies: null 0: D     1, null 2: D     1 | B-10   step     8.44 bound 5    | B-10   step     6.59 bound 5
+      A=11  EX-LK   8  D  +3 | overlap X  -114  D   +6 | copies: null 0: D     1, null 2: D     3 | C-11   step     8.69 bound 9    | B-11   step    11.45 bound 9
+      A=12  EX-LK  11  D  +3 | overlap X  -120  D   -6 | copies: null 0: D     0, null 2: D     2 | C-12   step    18.72 bound 2    | C-12   step    15.96 bound 2
+      A=13  EX-LK  14  D  +3 | overlap X  -120  D   +0 | copies: null 0: D     1, null 2: D     3 | N-13   step     1.94 bound 1    | C-13   step     4.95 bound 4
+      A=14  EX-LK  16  D  +2 | overlap X  -144  D  -24 | copies: null 0: D     1, null 2: D     3 | N-14   step    10.55 bound 10   | N-14   step     7.55 bound 10
+      A=15  EX-LK  19  D  +3 | overlap X  -150  D   -6 | copies: null 0: D     1, null 2: D     3 | O-15   step     7.30 bound 7    | N-15   step    10.83 bound 17
+      A=16  EX-LK  23  D  +4 | overlap X  -156  D   -6 | copies: null 0: D     2, null 2: D     4 | O-16   step    15.66 bound 5    | O-16   step    12.13 bound 5
+      A=17  EX-LK  28  D  +5 | overlap X  -144  D  +12 | copies: null 0: D     2, null 2: D     4 | F-17   step     0.60 bound 2    | O-17   step     4.14 bound 4
+      A=18  EX-LK  32  D  +4 | overlap X  -156  D  -12 | copies: null 0: D     2, null 2: D     4 | F-18   step     9.15 bound 18   | F-18   step     5.61 bound 18
+      A=19  EX-LK  36  D  +4 | overlap X  -162  D   -6 | copies: null 0: D     3, null 2: D     5 | Ne-19  step     6.41 bound 7    | F-19   step    10.43 bound 9
+      A=20  EX-LK  40  D  +4 | overlap X  -180  D  -18 | copies: null 0: D     2, null 2: D     4 | Ne-20  step    16.87 bound 3    | Ne-20  step    12.84 bound 3
+      (second orbit: 1 distinct sequences over the 10 starts; shown the least; start 0)
+      GUIDE D(EX-LK), second orbit       A = 2..10: step negative iff nuclide bound: 4 of 9 | iff measured step > 0: 3 of 9 | rank correlation of -D with the measured step: -0.12
+      GUIDE D(EX-LK), second orbit       A = 2..20: step negative iff nuclide bound: 4 of 19 | iff measured step > 0: 3 of 19 | rank correlation of -D with the measured step: -0.16
+      GUIDE D(overlap X), second orbit   A = 2..10: step negative iff nuclide bound: 7 of 9 | iff measured step > 0: 8 of 9 | rank correlation of -D with the measured step: 0.45
+      GUIDE D(overlap X), second orbit   A = 2..20: step negative iff nuclide bound: 14 of 19 | iff measured step > 0: 15 of 19 | rank correlation of -D with the measured step: 0.41
+      GUIDE D(EX-LK), copies null 0      A = 2..10: step negative iff nuclide bound: 4 of 9 | iff measured step > 0: 3 of 9 | rank correlation of -D with the measured step: -0.12
+      GUIDE D(EX-LK), copies null 0      A = 2..20: step negative iff nuclide bound: 4 of 19 | iff measured step > 0: 3 of 19 | rank correlation of -D with the measured step: -0.02
+      GUIDE D(EX-LK), copies null 2      A = 2..10: step negative iff nuclide bound: 4 of 9 | iff measured step > 0: 3 of 9 | rank correlation of -D with the measured step: -0.12
+      GUIDE D(EX-LK), copies null 2      A = 2..20: step negative iff nuclide bound: 4 of 19 | iff measured step > 0: 3 of 19 | rank correlation of -D with the measured step: -0.17
+      baselines on the same rows: "every step bound": nuclide bound 16 of 19, measured step > 0: 17 of 19
+   chain of fours by W^1: (EX-LK by units, how it ends): units {((0, 4), 'meets (1 of 4)'): 10, ((0,), 'meets (2 of 4)'): 10, ((0, 4, 12), 'meets (2 of 4)'): 10}
+   chain of fours by W^2: (EX-LK by units, how it ends): units {((0,), 'meets (1 of 4)'): 20, ((0, 4), 'meets (1 of 4)'): 10}
+   chain of deuterons by W^1: (EX-LK by units, how it ends): units {((-1, -1, 0), 'meets (1 of 2)'): 10, ((-1, -1, 0, 2, 5, 10, 16, 23, 31, 40), 'closed'): 10, ((-1,), 'meets (1 of 2)'): 10}
+   chain of deuterons by W^2: (EX-LK by units, how it ends): units {((-1, -1, 0, 2, 5), 'closed'): 30}
+
+== 5. scores (GUIDE): states = distinct values of a family's clusters below the least sum over two fragments (fragments: the family's own least values, free nucleons 0)
+   -- A<=8 (27)
+   root step 1, EX-LK                             class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   root step 1, overlap X                         class 16/27 | count 16/27 | bound ones  4/13 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   root clocks, EX-LK                             class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   root clocks, overlap X                         class 16/27 | count 16/27 | bound ones  4/13 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   single steps, EX-LK                            class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   single steps, overlap X                        class 16/27 | count 16/27 | bound ones  4/13 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   root all, EX-LK                                class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   root all, overlap X                            class 16/27 | count 16/27 | bound ones  4/13 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   deuteron all, EX-LK                            class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   deuteron all, overlap X                        class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   four all, EX-LK                                class 16/27 | count 16/27 | bound ones  2/13 | misses (predicted/measured): H-2 0/1; H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   four all, overlap X                            class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-2 0/1; H-3 0/1; He-3 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   all, EX-LK                                     class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   all, overlap X                                 class 16/27 | count 16/27 | bound ones  4/13 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   baseline: exactly one state                    class 10/27 | count 10/27 | bound ones 10/13 | misses (predicted/measured): n-4 1/0; H-4 1/0; Li-4 1/0; H-5 1/0; He-5 1/0; Li-5 1/0; n-6 1/0; H-6 1/0; Be-6 1/0; H-7 1/0; He-7 1/0; Li-7 1/2; Be-7 1/2; B-7 1/0; Li-8 1/2; Be-8 1/0; C-8 1/0
+   baseline: nothing bound                        class 16/27 | count 16/27 | bound ones  2/13 | misses (predicted/measured): H-2 0/1; H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   -- A<=16 (73)
+   root step 1, EX-LK                             class 33/73 | count 33/73 | bound ones  3/43 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   root step 1, overlap X                         class 32/73 | count 32/73 | bound ones  4/43 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   root clocks, EX-LK                             class 33/73 | count 33/73 | bound ones  3/43 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   root clocks, overlap X                         class 32/73 | count 32/73 | bound ones  4/43 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   single steps, EX-LK                            class 33/73 | count 33/73 | bound ones  3/43 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   single steps, overlap X                        class 32/73 | count 32/73 | bound ones  4/43 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   root all, EX-LK                                class 33/73 | count 33/73 | bound ones  3/43 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   root all, overlap X                            class 32/73 | count 32/73 | bound ones  4/43 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   deuteron all, EX-LK                            class 33/73 | count 33/73 | bound ones  3/43 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   deuteron all, overlap X                        class 33/73 | count 33/73 | bound ones  3/43 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   four all, EX-LK                                class 32/73 | count 32/73 | bound ones  2/43 | misses (predicted/measured): H-2 0/1; H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   four all, overlap X                            class 33/73 | count 33/73 | bound ones  3/43 | misses (predicted/measured): H-2 0/1; H-3 0/1; He-3 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   all, EX-LK                                     class 33/73 | count 33/73 | bound ones  3/43 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   all, overlap X                                 class 32/73 | count 32/73 | bound ones  4/43 | misses (predicted/measured): H-2 2/1; He-4 0/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   baseline: exactly one state                    class 19/73 | count 19/73 | bound ones 19/43 | misses (predicted/measured): n-4 1/0; H-4 1/0; Li-4 1/0; H-5 1/0; He-5 1/0; Li-5 1/0; n-6 1/0; H-6 1/0; Be-6 1/0; H-7 1/0; He-7 1/0; Li-7 1/2; Be-7 1/2; B-7 1/0; Li-8 1/2; Be-8 1/0; C-8 1/0; He-9 1/0; Li-9 1/2; B-9 1/0; He-10 1/0; Li-10 1/0; Be-10 1/6; B-10 1/5; C-10 1/2; N-10 1/0; Be-11 1/2; B-11 1/9; C-11 1/9; N-11 1/0; O-11 1/0; Li-12 1/0; Be-12 1/4; B-12 1/5; C-12 1/2; O-12 1/0; Be-13 1/0; B-13 1/7; C-13 1/4; F-13 1/0; B-14 1/2; C-14 1/7; N-14 1/10; F-14 1/0; C-15 1/2; N-15 1/17; O-15 1/7; F-15 1/0; Ne-15 1/0; C-16 1/6; N-16 1/4; O-16 1/5; F-16 1/0; Ne-16 1/0
+   baseline: nothing bound                        class 32/73 | count 32/73 | bound ones  2/43 | misses (predicted/measured): H-2 0/1; H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   root step 1    bound by EX-LK (A: nuclides): {2: ['H-2']}
+   single steps   bound by EX-LK (A: nuclides): {2: ['H-2']}
+   all            bound by EX-LK (A: nuclides): {2: ['H-2']}
+
+== 4. the fold seen at E12: frames f_i = f(C4^i a) of the members; position x_i = f_i - T/4 (Euclidean on the plane sum x_i = 0); printed 4x = 4f - T
+   orbit B n24:T=-8,4x=(-4, 8, 4, -8) p03:T=-16,4x=(4, -8, -4, 8) n14:T=-8,4x=(-4, 8, 4, -8) p02:T=-10,4x=(-2, -6, 2, 6) n13:T=-6,4x=(-6, 2, 6, -2) p24:T=-12,4x=(0, 0, 0, 0) n03:T=-12,4x=(0, 0, 0, 0) p14:T=-12,4x=(0, 0, 0, 0) n02:T=-6,4x=(-6, 2, 6, -2) p13:T=-10,4x=(-2, -6, 2, 6)
+            |x - centre|^2: ['17/2', '25/2', '17/2', '9/2', '5/2', '1/2', '1/2', '1/2', '5/2', '9/2'] | step^2 between neighbours: ['40', '40', '25', '10', '5', '0', '0', '5', '10', '25'] | pair distances^2: {'0': 6, '5': 18, '10': 13, '25': 6, '40': 2} | dimension spanned: 2
+   orbit A n34:T=-14,4x=(2, 6, -2, -6) p04:T=-18,4x=(6, -2, -6, 2) n01:T=-6,4x=(-6, 2, 6, -2) p12:T=-4,4x=(-8, -4, 8, 4) n23:T=-6,4x=(-6, 2, 6, -2) p34:T=-18,4x=(6, -2, -6, 2) n04:T=-14,4x=(2, 6, -2, -6) p01:T=-10,4x=(-2, -6, 2, 6) n12:T=0,4x=(-12, 4, 12, -4) p23:T=-10,4x=(-2, -6, 2, 6)
+            |x - centre|^2: ['13/2', '17/2', '5/2', '13/2', '5/2', '17/2', '13/2', '9/2', '29/2', '9/2'] | step^2 between neighbours: ['10', '20', '5', '5', '20', '10', '20', '25', '25', '20'] | pair distances^2: {'0': 4, '5': 6, '10': 17, '20': 8, '25': 8, '45': 2} | dimension spanned: 2
+   places  h0:T=-18,4x=(-6, 2, 6, -2) h1:T=-24,4x=(0, 0, 0, 0) h2:T=-24,4x=(0, 0, 0, 0) h3:T=-18,4x=(-6, 2, 6, -2) h4:T=-16,4x=(-8, -4, 8, 4)
+            |x - centre|^2: ['1', '2', '2', '1', '4'] | step^2 between neighbours: ['5', '0', '5', '5', '5'] | pair distances^2: {'0': 2, '5': 6, '10': 2} | dimension spanned: 2
+   rms radius^2 of C_k (about its own centre), k = 1..10, over the 10 starts: least, mean, greatest; measured charge radius (fm) of the nuclide (GUIDE)
+      k= 1  B:    0.000    0.000    0.000 | A:    0.000    0.000    0.000 | measured r: H-1 0.8783, n-1 -0.1149
+      k= 2  B:    0.000    4.000   10.000 | A:    1.250    4.000    6.250 | measured r: H-2 2.1421, H-2 2.1421
+      k= 3  B:    0.000    4.000    8.889 | A:    1.111    5.111    7.778 | measured r: He-3 1.9661, H-3 1.7591
+      k= 4  B:    0.938    4.375    8.438 | A:    4.688    6.250    8.438 | measured r: He-4 1.6755, He-4 1.6755
+      k= 5  B:    1.200    4.400    7.600 | A:    5.200    6.400    7.600 | measured r: Li-5 None, He-5 None
+      k= 6  B:    1.806    4.444    6.806 | A:    5.139    6.389    7.361 | measured r: Li-6 2.589, Li-6 2.589
+      k= 7  B:    2.041    4.408    6.122 | A:    5.510    6.245    7.143 | measured r: Be-7 2.646, Li-7 2.444
+      k= 8  B:    2.969    4.469    5.469 | A:    5.547    6.344    6.797 | measured r: Be-8 None, Be-8 None
+      k= 9  B:    3.457    4.444    4.938 | A:    5.432    6.420    6.914 | measured r: B-9 None, Be-9 2.519
+      k=10  B:    4.500    4.500    4.500 | A:    6.500    6.500    6.500 | measured r: B-10 2.4277, B-10 2.4277
+   k = 4: number of distinct pair distances among the four members (1 = a regular tetrahedron): chains {4: 10, 3: 6, 2: 4} | closed fours {3: 20, 2: 6, 4: 4}
+   GUIDE: log-log slope of the mean rms radius against k (k = 2..10, orbit B): 0.039 (A^(1/3) would be 0.333); rank correlation with measured radii, A = 4..10 (5 nuclides): 0.05
+
+##############################################################################################################
+# the two orders compared
+##############################################################################################################
+OK   orders: orbit_lengths the same in both orders
+OK   orders: aut the same in both orders
+OK   orders: deuteron_orbits the same in both orders
+OK   orders: closed the same in both orders
+OK   orders: incr the same in both orders
+OK   orders: fam_sizes the same in both orders
+OK   orders: scores the same in both orders
+   fold orbit B the same in both orders: False
+   fold orbit A the same in both orders: False
+   fold places the same in both orders: False
+   fold the same in both orders: False
+
+checks: 31, failing: 0 []

@@ -1,0 +1,7 @@
+'Physics.Attach.Batch25.TheJoint.jointCartan_eq_A3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheJoint.a3Roots_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheJoint.a3Roots_eq_carryTab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheJoint.weylA3_card_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheJoint.weylA3_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheJoint.weylA3_acts_as_all_24_perms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheJoint.weylA3_fixes_p1_to_p5' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,734 @@
+{
+  "rings": [
+    {
+      "idx": 0,
+      "L": 15,
+      "type": [
+        3,
+        5
+      ],
+      "f": -2,
+      "omega_pl": "7/15",
+      "omega_ms": "7/15",
+      "u_pl": "-1/15",
+      "u_ms": "-1/15",
+      "theta_pl": -0.06671614841022526,
+      "theta_ms": -0.06671614841022526,
+      "phi_pl": -0.06676569631226131,
+      "N_pl": "8/7",
+      "ao_pl": "56/225",
+      "ao_ms": "56/225",
+      "kindA": {
+        "dbar": 15
+      },
+      "kindB": {
+        "gluon": 2,
+        "matter(-u[-4])": 1,
+        "matter(-d[-3])": 1,
+        "matter(-u[-2])": 1,
+        "other_triplet_or_10_6": 2,
+        "matter(-d^c[-3])": 1,
+        "Higgs_10_6": 2,
+        "matter(nu[2])": 1,
+        "matter(d^c[3])": 1,
+        "matter(u^c[2])": 1,
+        "matter(d[1])": 1,
+        "leptoquark_3_2": 1
+      }
+    },
+    {
+      "idx": 1,
+      "L": 15,
+      "type": [
+        3,
+        5
+      ],
+      "f": 2,
+      "omega_pl": "7/15",
+      "omega_ms": "7/15",
+      "u_pl": "-1/15",
+      "u_ms": "-1/15",
+      "theta_pl": -0.06671614841022526,
+      "theta_ms": -0.06671614841022526,
+      "phi_pl": -0.06676569631226131,
+      "N_pl": "8/7",
+      "ao_pl": "56/225",
+      "ao_ms": "56/225",
+      "kindA": {
+        "d^c": 15
+      },
+      "kindB": {
+        "gluon": 2,
+        "matter(u[4])": 1,
+        "matter(d[3])": 1,
+        "matter(u[2])": 1,
+        "other_triplet_or_10_6": 2,
+        "matter(d^c[3])": 1,
+        "Higgs_10_6": 2,
+        "matter(-nu[-2])": 1,
+        "matter(-d^c[-3])": 1,
+        "matter(-u^c[-2])": 1,
+        "matter(-d[-1])": 1,
+        "leptoquark_3_2": 1
+      }
+    },
+    {
+      "idx": 2,
+      "L": 10,
+      "type": [
+        2,
+        5
+      ],
+      "f": -3,
+      "omega_pl": "1/2",
+      "omega_ms": "1/2",
+      "u_pl": "0",
+      "u_ms": "0",
+      "theta_pl": 0.0,
+      "theta_ms": 0.0,
+      "phi_pl": 0.0,
+      "N_pl": "1",
+      "ao_pl": "1/4",
+      "ao_ms": "1/4",
+      "kindA": {
+        "L": 10
+      },
+      "kindB": {
+        "W_boson": 1,
+        "matter(-d[-4])": 1,
+        "matter(-u[-3])": 1,
+        "other_triplet_or_10_6": 3,
+        "Higgs_10_6": 1,
+        "matter(d^c[2])": 1,
+        "matter(u^c[1])": 1,
+        "leptoquark_3_2": 1
+      }
+    },
+    {
+      "idx": 3,
+      "L": 10,
+      "type": [
+        2,
+        5
+      ],
+      "f": 3,
+      "omega_pl": "1/2",
+      "omega_ms": "1/2",
+      "u_pl": "0",
+      "u_ms": "0",
+      "theta_pl": 0.0,
+      "theta_ms": 0.0,
+      "phi_pl": 0.0,
+      "N_pl": "1",
+      "ao_pl": "1/4",
+      "ao_ms": "1/4",
+      "kindA": {
+        "Lbar": 10
+      },
+      "kindB": {
+        "W_boson": 1,
+        "matter(d[4])": 1,
+        "matter(u[3])": 1,
+        "other_triplet_or_10_6": 3,
+        "Higgs_10_6": 1,
+        "matter(-d^c[-2])": 1,
+        "matter(-u^c[-1])": 1,
+        "leptoquark_3_2": 1
+      }
+    },
+    {
+      "idx": 4,
+      "L": 15,
+      "type": [
+        3,
+        5
+      ],
+      "f": -4,
+      "omega_pl": "2/5",
+      "omega_ms": "2/5",
+      "u_pl": "-1/5",
+      "u_ms": "-1/5",
+      "theta_pl": -0.2013579207903308,
+      "theta_ms": -0.2013579207903308,
+      "phi_pl": -0.2027325540540822,
+      "N_pl": "3/2",
+      "ao_pl": "6/25",
+      "ao_ms": "6/25",
+      "kindA": {
+        "u^c": 15
+      },
+      "kindB": {
+        "gluon": 1,
+        "matter(-u[-4])": 1,
+        "other_triplet_or_10_6": 4,
+        "matter(e[3])": 1,
+        "matter(u^c[2])": 1,
+        "matter(d[1])": 1,
+        "matter(-nu^c[-4])": 1,
+        "matter(-e^c[-3])": 1,
+        "matter(-u[-2])": 1,
+        "Higgs_10_6": 1,
+        "matter(d^c[1])": 1,
+        "leptoquark_3_2": 1
+      }
+    },
+    {
+      "idx": 5,
+      "L": 15,
+      "type": [
+        3,
+        5
+      ],
+      "f": 4,
+      "omega_pl": "2/5",
+      "omega_ms": "2/5",
+      "u_pl": "-1/5",
+      "u_ms": "-1/5",
+      "theta_pl": -0.2013579207903308,
+      "theta_ms": -0.2013579207903308,
+      "phi_pl": -0.2027325540540822,
+      "N_pl": "3/2",
+      "ao_pl": "6/25",
+      "ao_ms": "6/25",
+      "kindA": {
+        "ubar(u)": 15
+      },
+      "kindB": {
+        "gluon": 1,
+        "matter(u[4])": 1,
+        "other_triplet_or_10_6": 4,
+        "matter(-e[-3])": 1,
+        "matter(-u^c[-2])": 1,
+        "matter(-d[-1])": 1,
+        "matter(nu^c[4])": 1,
+        "matter(e^c[3])": 1,
+        "matter(u[2])": 1,
+        "Higgs_10_6": 1,
+        "matter(-d^c[-1])": 1,
+        "leptoquark_3_2": 1
+      }
+    },
+    {
+      "idx": 6,
+      "L": 30,
+      "type": [
+        2,
+        3,
+        5
+      ],
+      "f": -1,
+      "omega_pl": "8/15",
+      "omega_ms": "19/30",
+      "u_pl": "1/15",
+      "u_ms": "4/15",
+      "theta_pl": 0.06671614841022526,
+      "theta_ms": 0.26993279583340346,
+      "phi_pl": 0.06676569631226131,
+      "N_pl": "7/8",
+      "ao_pl": "56/225",
+      "ao_ms": "209/900",
+      "kindA": {
+        "Qbar": 30
+      },
+      "kindB": {
+        "leptoquark_3_2": 2,
+        "matter(-d[-4])": 1,
+        "matter(-u[-3])": 1,
+        "matter(-d[-2])": 1,
+        "matter(-u[-1])": 1,
+        "matter(-d^c[-4])": 1,
+        "matter(-u^c[-3])": 1,
+        "other_triplet_or_10_6": 5,
+        "matter(-d^c[-2])": 1,
+        "Higgs_10_6": 4,
+        "matter(nu[3])": 1,
+        "matter(d^c[2])": 1,
+        "matter(u^c[1])": 1,
+        "matter(d^c[4])": 1,
+        "matter(u^c[3])": 1,
+        "matter(d[2])": 1,
+        "matter(u[1])": 1,
+        "matter(d[4])": 1,
+        "room_carrier": 3,
+        "matter(-nu^c[-1])": 1
+      }
+    },
+    {
+      "idx": 7,
+      "L": 30,
+      "type": [
+        2,
+        3,
+        5
+      ],
+      "f": 1,
+      "omega_pl": "8/15",
+      "omega_ms": "19/30",
+      "u_pl": "1/15",
+      "u_ms": "4/15",
+      "theta_pl": 0.06671614841022526,
+      "theta_ms": 0.26993279583340346,
+      "phi_pl": 0.06676569631226131,
+      "N_pl": "7/8",
+      "ao_pl": "56/225",
+      "ao_ms": "209/900",
+      "kindA": {
+        "Q": 30
+      },
+      "kindB": {
+        "leptoquark_3_2": 2,
+        "matter(-d[-4])": 1,
+        "room_carrier": 3,
+        "matter(nu^c[1])": 1,
+        "other_triplet_or_10_6": 5,
+        "matter(d[4])": 1,
+        "matter(u[3])": 1,
+        "matter(d[2])": 1,
+        "matter(u[1])": 1,
+        "matter(d^c[4])": 1,
+        "matter(u^c[3])": 1,
+        "matter(d^c[2])": 1,
+        "Higgs_10_6": 4,
+        "matter(-nu[-3])": 1,
+        "matter(-d^c[-2])": 1,
+        "matter(-u^c[-1])": 1,
+        "matter(-d^c[-4])": 1,
+        "matter(-u^c[-3])": 1,
+        "matter(-d[-2])": 1,
+        "matter(-u[-1])": 1
+      }
+    },
+    {
+      "idx": 8,
+      "L": 5,
+      "type": [
+        5
+      ],
+      "f": 6,
+      "omega_pl": "1/5",
+      "omega_ms": "1/5",
+      "u_pl": "-3/5",
+      "u_ms": "-3/5",
+      "theta_pl": -0.6435011087932844,
+      "theta_ms": -0.6435011087932844,
+      "phi_pl": -0.6931471805599453,
+      "N_pl": "4",
+      "ao_pl": "4/25",
+      "ao_ms": "4/25",
+      "kindA": {
+        "e^c": 5
+      },
+      "kindB": {
+        "leptoquark_3_2": 1,
+        "matter(u[4])": 1,
+        "other_triplet_or_10_6": 2,
+        "matter(-e[-1])": 1
+      }
+    },
+    {
+      "idx": 9,
+      "L": 5,
+      "type": [
+        5
+      ],
+      "f": -6,
+      "omega_pl": "1/5",
+      "omega_ms": "1/5",
+      "u_pl": "-3/5",
+      "u_ms": "-3/5",
+      "theta_pl": -0.6435011087932844,
+      "theta_ms": -0.6435011087932844,
+      "phi_pl": -0.6931471805599453,
+      "N_pl": "4",
+      "ao_pl": "4/25",
+      "ao_ms": "4/25",
+      "kindA": {
+        "ebar": 5
+      },
+      "kindB": {
+        "leptoquark_3_2": 1,
+        "matter(-u[-4])": 1,
+        "other_triplet_or_10_6": 2,
+        "matter(e[1])": 1
+      }
+    },
+    {
+      "idx": 10,
+      "L": 15,
+      "type": [
+        3,
+        5
+      ],
+      "f": 2,
+      "omega_pl": "7/15",
+      "omega_ms": "7/15",
+      "u_pl": "-1/15",
+      "u_ms": "-1/15",
+      "theta_pl": -0.06671614841022526,
+      "theta_ms": -0.06671614841022526,
+      "phi_pl": -0.06676569631226131,
+      "N_pl": "8/7",
+      "ao_pl": "56/225",
+      "ao_ms": "56/225",
+      "kindA": {
+        "d^c": 15
+      },
+      "kindB": {
+        "other_triplet_or_10_6": 6,
+        "matter(-u^c[-4])": 1,
+        "matter(-d[-3])": 1,
+        "room_carrier": 2,
+        "matter(nu^c[2])": 1,
+        "matter(e^c[1])": 1,
+        "matter(u^c[4])": 1,
+        "Higgs_10_6": 1,
+        "matter(-d^c[-1])": 1
+      }
+    },
+    {
+      "idx": 11,
+      "L": 15,
+      "type": [
+        3,
+        5
+      ],
+      "f": -2,
+      "omega_pl": "7/15",
+      "omega_ms": "7/15",
+      "u_pl": "-1/15",
+      "u_ms": "-1/15",
+      "theta_pl": -0.06671614841022526,
+      "theta_ms": -0.06671614841022526,
+      "phi_pl": -0.06676569631226131,
+      "N_pl": "8/7",
+      "ao_pl": "56/225",
+      "ao_ms": "56/225",
+      "kindA": {
+        "dbar": 15
+      },
+      "kindB": {
+        "other_triplet_or_10_6": 6,
+        "matter(-u^c[-4])": 1,
+        "Higgs_10_6": 1,
+        "matter(d^c[1])": 1,
+        "matter(u^c[4])": 1,
+        "matter(d[3])": 1,
+        "room_carrier": 2,
+        "matter(-nu^c[-2])": 1,
+        "matter(-e^c[-1])": 1
+      }
+    },
+    {
+      "idx": 12,
+      "L": 5,
+      "type": [
+        5
+      ],
+      "f": 0,
+      "omega_pl": "2/5",
+      "omega_ms": "2/5",
+      "u_pl": "-1/5",
+      "u_ms": "-1/5",
+      "theta_pl": -0.2013579207903308,
+      "theta_ms": -0.2013579207903308,
+      "phi_pl": -0.2027325540540822,
+      "N_pl": "3/2",
+      "ao_pl": "6/25",
+      "ao_ms": "6/25",
+      "kindA": {
+        "nu^c/singlet": 5
+      },
+      "kindB": {
+        "other_triplet_or_10_6": 1,
+        "matter(-u^c[-4])": 1,
+        "matter(-d[-3])": 1,
+        "matter(-u[-2])": 1,
+        "matter(-d[-1])": 1
+      }
+    },
+    {
+      "idx": 13,
+      "L": 6,
+      "type": [
+        2,
+        3
+      ],
+      "f": 5,
+      "omega_pl": "1/2",
+      "omega_ms": "1/2",
+      "u_pl": "0",
+      "u_ms": "0",
+      "theta_pl": 0.0,
+      "theta_ms": 0.0,
+      "phi_pl": 0.0,
+      "N_pl": "1",
+      "ao_pl": "1/4",
+      "ao_ms": "1/4",
+      "kindA": {
+        "X": 6
+      },
+      "kindB": {
+        "other_triplet_or_10_6": 2,
+        "matter(e^c[4])": 1,
+        "matter(u[3])": 1,
+        "matter(-e[-2])": 1,
+        "matter(-u^c[-1])": 1
+      }
+    },
+    {
+      "idx": 14,
+      "L": 6,
+      "type": [
+        2,
+        3
+      ],
+      "f": -5,
+      "omega_pl": "1/2",
+      "omega_ms": "1/2",
+      "u_pl": "0",
+      "u_ms": "0",
+      "theta_pl": 0.0,
+      "theta_ms": 0.0,
+      "phi_pl": 0.0,
+      "N_pl": "1",
+      "ao_pl": "1/4",
+      "ao_ms": "1/4",
+      "kindA": {
+        "X": 6
+      },
+      "kindB": {
+        "other_triplet_or_10_6": 2,
+        "matter(-e^c[-4])": 1,
+        "matter(-u[-3])": 1,
+        "matter(e[2])": 1,
+        "matter(u^c[1])": 1
+      }
+    },
+    {
+      "idx": 15,
+      "L": 5,
+      "type": [
+        5
+      ],
+      "f": 0,
+      "omega_pl": "2/5",
+      "omega_ms": "2/5",
+      "u_pl": "-1/5",
+      "u_ms": "-1/5",
+      "theta_pl": -0.2013579207903308,
+      "theta_ms": -0.2013579207903308,
+      "phi_pl": -0.2027325540540822,
+      "N_pl": "3/2",
+      "ao_pl": "6/25",
+      "ao_ms": "6/25",
+      "kindA": {
+        "nu^c/singlet": 5
+      },
+      "kindB": {
+        "other_triplet_or_10_6": 1,
+        "matter(u^c[4])": 1,
+        "matter(d[3])": 1,
+        "matter(u[2])": 1,
+        "matter(d[1])": 1
+      }
+    },
+    {
+      "idx": 16,
+      "L": 10,
+      "type": [
+        2,
+        5
+      ],
+      "f": 3,
+      "omega_pl": "1/2",
+      "omega_ms": "1/2",
+      "u_pl": "0",
+      "u_ms": "0",
+      "theta_pl": 0.0,
+      "theta_ms": 0.0,
+      "phi_pl": 0.0,
+      "N_pl": "1",
+      "ao_pl": "1/4",
+      "ao_ms": "1/4",
+      "kindA": {
+        "Lbar": 10
+      },
+      "kindB": {
+        "matter(-nu[-1])": 1,
+        "matter(-e[-4])": 1,
+        "matter(-u^c[-3])": 1,
+        "matter(-d[-2])": 1,
+        "room_carrier": 1,
+        "matter(nu^c[3])": 1,
+        "matter(e^c[2])": 1,
+        "matter(u[1])": 1,
+        "matter(d^c[4])": 1,
+        "Higgs_10_6": 1
+      }
+    },
+    {
+      "idx": 17,
+      "L": 5,
+      "type": [
+        5
+      ],
+      "f": 0,
+      "omega_pl": "2/5",
+      "omega_ms": "2/5",
+      "u_pl": "-1/5",
+      "u_ms": "-1/5",
+      "theta_pl": -0.2013579207903308,
+      "theta_ms": -0.2013579207903308,
+      "phi_pl": -0.2027325540540822,
+      "N_pl": "3/2",
+      "ao_pl": "6/25",
+      "ao_ms": "6/25",
+      "kindA": {
+        "nu^c/singlet": 5
+      },
+      "kindB": {
+        "matter(-d^c[-1])": 1,
+        "matter(-nu[-4])": 1,
+        "Higgs_10_6": 1,
+        "other_triplet_or_10_6": 2
+      }
+    },
+    {
+      "idx": 18,
+      "L": 10,
+      "type": [
+        2,
+        5
+      ],
+      "f": -3,
+      "omega_pl": "1/2",
+      "omega_ms": "1/2",
+      "u_pl": "0",
+      "u_ms": "0",
+      "theta_pl": 0.0,
+      "theta_ms": 0.0,
+      "phi_pl": 0.0,
+      "N_pl": "1",
+      "ao_pl": "1/4",
+      "ao_ms": "1/4",
+      "kindA": {
+        "L": 10
+      },
+      "kindB": {
+        "matter(-u[-1])": 1,
+        "matter(-d^c[-4])": 1,
+        "Higgs_10_6": 1,
+        "matter(nu[1])": 1,
+        "matter(e[4])": 1,
+        "matter(u^c[3])": 1,
+        "matter(d[2])": 1,
+        "room_carrier": 1,
+        "matter(-nu^c[-3])": 1,
+        "matter(-e^c[-2])": 1
+      }
+    },
+    {
+      "idx": 19,
+      "L": 5,
+      "type": [
+        5
+      ],
+      "f": 0,
+      "omega_pl": "2/5",
+      "omega_ms": "2/5",
+      "u_pl": "-1/5",
+      "u_ms": "-1/5",
+      "theta_pl": -0.2013579207903308,
+      "theta_ms": -0.2013579207903308,
+      "phi_pl": -0.2027325540540822,
+      "N_pl": "3/2",
+      "ao_pl": "6/25",
+      "ao_ms": "6/25",
+      "kindA": {
+        "nu^c/singlet": 5
+      },
+      "kindB": {
+        "matter(d^c[1])": 1,
+        "matter(nu[4])": 1,
+        "Higgs_10_6": 1,
+        "other_triplet_or_10_6": 2
+      }
+    },
+    {
+      "idx": 20,
+      "L": 3,
+      "type": [
+        3
+      ],
+      "f": 0,
+      "omega_pl": "2/3",
+      "omega_ms": "2/3",
+      "u_pl": "1/3",
+      "u_ms": "1/3",
+      "theta_pl": 0.3398369094541219,
+      "theta_ms": 0.3398369094541219,
+      "phi_pl": 0.34657359027997264,
+      "N_pl": "1/2",
+      "ao_pl": "2/9",
+      "ao_ms": "2/9",
+      "kindA": {
+        "gluon": 3
+      },
+      "kindB": {
+        "matter(-u^c[-2])": 1,
+        "other_triplet_or_10_6": 1,
+        "matter(-d^c[-3])": 1
+      }
+    },
+    {
+      "idx": 21,
+      "L": 3,
+      "type": [
+        3
+      ],
+      "f": 0,
+      "omega_pl": "2/3",
+      "omega_ms": "2/3",
+      "u_pl": "1/3",
+      "u_ms": "1/3",
+      "theta_pl": 0.3398369094541219,
+      "theta_ms": 0.3398369094541219,
+      "phi_pl": 0.34657359027997264,
+      "N_pl": "1/2",
+      "ao_pl": "2/9",
+      "ao_ms": "2/9",
+      "kindA": {
+        "gluon": 3
+      },
+      "kindB": {
+        "matter(u^c[2])": 1,
+        "other_triplet_or_10_6": 1,
+        "matter(d^c[3])": 1
+      }
+    },
+    {
+      "idx": 22,
+      "L": 2,
+      "type": [
+        2
+      ],
+      "f": 0,
+      "omega_pl": "1",
+      "omega_ms": "1",
+      "u_pl": "1",
+      "u_ms": "1",
+      "theta_pl": 1.5707963267948966,
+      "theta_ms": 1.5707963267948966,
+      "phi_pl": "inf",
+      "N_pl": "0",
+      "ao_pl": "0",
+      "ao_ms": "0",
+      "kindA": {
+        "W": 2
+      },
+      "kindB": {
+        "Higgs_10_6": 2
+      }
+    }
+  ]
+}

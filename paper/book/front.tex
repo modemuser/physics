@@ -1,0 +1,35 @@
+% The book's front matter. Source: edit by hand.
+\chapter*{The start}
+
+\textbf{The sky.} When we look up at the night sky, from wherever we stand, the largest thing we see is the whole sky, and it is also the oldest: looking out is looking back, and the farthest light in every direction, the microwave background, left earliest~\cite{davis2004,planck2020}. Taken seriously, the Big Bang makes the same thing the smallest. Our lines of sight open out towards the whole sky and close in towards one point, both at once. Cosmology confirms the picture: measured in proper distance, our past light cone widens and then closes again on the beginning, and beyond a redshift of about $1.6$ a thing of given size looks larger the farther away it is~\cite{davis2004,hogg1999,planck2020}. Turned over, the lines of sight become parallel lines running from the beginning to now. That turning over is Mercator's projection~\cite{mercator1569,snyder1987,dlmf2026}: it takes the meridians, which meet at the pole, to parallel lines and puts the pole at infinity,
+\[
+u=\sin\theta=\tanh\varphi .
+\]
+This work started from that picture; the projection is the heart of what we call the modem.
+
+\textbf{The start.} The mathematics begins from one distinction: a tick is empty or it carries a bit, $0$ or $1$. Below the modem only whole numbers are counted up from it, and the modem turns their ratios into reals; what makes the counting more than arrays of numbers is the algebra of its symmetries, the reflections of one diagram. We take the distinction as given and reason upward from it.
+
+\textbf{One thread, three regimes.} The Dynkin diagram of $E_8$ can be continued node by node~\cite{kac1990}; its first $n$ nodes are the diagram of $E_n$, which we call the $n$-th storey, and the determinant of its form is
+
+\[\det = 9 - n .\]
+
+We follow one thread through its three regimes.
+
+\textbf{Below nine nodes.} Up to eight nodes the form is positive: every turn comes round, what is kept is a whole number, and on the 240 roots of $E_8$ one product of nine reflections, of order thirty, gives the multiplets and the charges of the standard model as counts.
+
+\textbf{At nine nodes.} At nine nodes, affine $E_8$, the form has one direction of no length: there a root has exactly two counts, and one map turns their ratio into a latitude on one side and a rapidity on the other.
+
+\textbf{Above nine nodes.} From ten nodes on the form is Lorentzian: what is perpendicular to $E_8$ in $E_n$ has signature $(n - 9, 1)$, and at twelve nodes it is Minkowski space, spanned by four null vectors. A quantum walk on these four~\cite{dariano2014,bisio2015b} has the mass shell of Dirac~\cite{dirac1928}, with the equations of Schrödinger~\cite{schrodinger1926} and, to leading order, of Maxwell~\cite{bisio2016a} as its limits.
+
+\textbf{Gravity.} Let the ratio of counts vary from place to place as a harmonic function, read the modem's step as clock and ruler, and the metric is that of Schwarzschild~\cite{schwarzschild1916}, with its vacuum equations and its classical tests~\cite{will2014}. Counts are never negative, so where the clock stops there is no inside: we postulate a black sphere, not a black hole.
+
+\textbf{The quantum.} At the modem the event of two weighs its outcomes by the squares of sizes, which is Born's rule~\cite{born1926}; with the singlet's law put in at the reading, the pair's correlation is Bell's $-\,a\cdot b$~\cite{bell1964}.
+
+\textbf{What we claim.} We do not claim that this is the description of our universe. We claim that it is a description of a thing that looks remarkably, and works remarkably, like our universe.
+
+\textbf{What is read and what is missing.} No constant is derived. Koide's ratio $2/3$~\cite{koide1982,koide1983} holds for every phase, and with Brannen's phase $2/9$~\cite{brannen2006}, which is read and not derived, the three charged-lepton mass ratios are within $3.1\times10^{-5}$ of the measured ones; $\sin^2\theta_W = 3/8$ is the value at unification~\cite{georgi1974b}. Not obtained are the masses, the strengths of the forces, why the left hand, and the rule by which a body gives off light. At short wavelength the walk departs from the Lorentz shell at fourth order, with a hand and by direction. What is read and not derived, and what is missing, is marked where it stands and collected at the end, with the predictions that failed.
+
+\textbf{Marks.} Most statements are theorems in Lean 4~\cite{demoura2021} with Mathlib~\cite{mathlib2020}, with no \texttt{sorry} and only the standard axioms; what we put in is never an axiom but a hypothesis of each theorem that uses it, counted once in our ledger of put-ins; the rest are computations that can be run again, marked as such: of the paper's 927 claims, 390 are proved in Lean 4 and 294 are computed exactly, and the rest are marked as computed in digits or as readings. In the marks, L is proven in Lean, C computed exactly, D computed in digits, H by hand and R a reading, each with its record; where a record is named without a letter, the sentence says what kind it is.
+
+\textbf{Code.} The code, the Lean proofs and the data accompany this paper in a public repository. We thank Claude and Gemini for their help with the mathematics, the code and the wording.
+

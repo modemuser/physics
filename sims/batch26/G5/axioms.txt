@@ -1,0 +1,3 @@
+'Physics.Attach.Batch26.HarmonicSpread.harmonic_spread_collected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

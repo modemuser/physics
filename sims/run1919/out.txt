@@ -1,0 +1,31 @@
+E10 Gram det -1
+signature: negative eigs 1 positive 9
+<delta,delta> 0 <delta,delta'> -1 <delta',delta'> 0
+<delta, alpha_i> [0, 0, 0, 0, 0, 0, 0, 0, 0, -1]
+<delta', alpha_i> [0, 0, 0, 0, 0, 0, 0, 0, -1, 1]
+alpha_9 = delta' - delta : True
+alpha_8 = delta - theta (k=1, a=-theta, m=0): True
+norm formula <v,v> = <a,a> - 2km and decomposition round-trip: True
+s_9 swaps (k,m) and fixes a: True | s_0..s_8 fix m: True | E8 reflections fix k and m: True | s_8: a -> a + c theta, k -> k - c, c = -<a,theta> - m (verified)
+
+== 1. E9 tick W9 = s_0..s_8 (tick order 3,1,2,4,0,5,6,7,8), lift (a,0,0)
+level change per tick = -(bit) with bit = <W^(t+1) a, theta>: True (g := -level change; compare to bth)
+  or g = -bth : False
+day sum of bits == <Tvec,a> (f): True  sign +: 240  sign -: 28
+  (E,Q,|f|,sq): (0, 30, 0, 30) 2
+  (E,Q,|f|,sq): (10, 20, 0, 20) 6
+  (E,Q,|f|,sq): (14, 16, 1, 19) 60
+  (E,Q,|f|,sq): (15, 15, 3, 15) 40
+  (E,Q,|f|,sq): (15, 15, 5, 15) 12
+  (E,Q,|f|,sq): (16, 14, 2, 14) 60
+  (E,Q,|f|,sq): (18, 12, 0, 12) 20
+  (E,Q,|f|,sq): (18, 12, 4, 12) 30
+  (E,Q,|f|,sq): (24, 6, 6, 6) 10
+classes (E,Q): [((0, 30), 2), ((10, 20), 6), ((14, 16), 60), ((15, 15), 52), ((16, 14), 60), ((18, 12), 50), ((24, 6), 10)]
+(Delta m, Delta k) a day in (i): Delta m = 0; Delta k = -f for m=0 lifts.
+
+== 2(i). W9 on E10 vectors with m != 0: does m move? how do a, k move over a day?
+ m0=1: m conserved True; day drift of a == m0*Tvec for 240/240; (k1 = -f - 15 m0, k1=-f): {(True, False): 240}; ticks (of 30) where dk == -g(m=0 root) histogram: {15: 240}
+ m0=2: m conserved True; day drift of a == m0*Tvec for 240/240; (k1 = -f - 15 m0, k1=-f): {(True, False): 240}; ticks (of 30) where dk == -g(m=0 root) histogram: {15: 240}
+ m0=-1: m conserved True; day drift of a == m0*Tvec for 240/240; (k1 = -f - 15 m0, k1=-f): {(True, False): 240}; ticks (of 30) where dk == -g(m=0 root) histogram: {15: 240}
+  (note rec g := -(level change) at m=0, so dk(m=0) = -g)

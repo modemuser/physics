@@ -1,0 +1,51 @@
+run 1905: a chi with its opposite, and the quaternion four chi, I chi, J chi, K chi. E8 only.
+reproduced: chi with order-30 turn: 30 (run 1903: 30)
+
+1. chi and -chi
+s_(-chi) == s_chi as matrices, all 240: True ; so W_(-chi) = W_chi, same turn, same state trajectory
+F[-chi] == -F[chi] for all 240: True
+same final state for chi, -chi: True ; bits of -chi = - bits of chi tick by tick: True
+(a) bit sequence of -alpha = minus that of alpha, tick by tick (all 240): True ; state of -alpha = - state of alpha: True
+
+2. Our frame (chi1, -chi1, chi2, -chi2) and (chi1, chi1, chi2, chi2)
+  class of 30, all ordered pairs 900
+  opposite as minus: (a,-a,b,-b): n=900; ranks {1: 60, 2: 840}; mean per choice of 240 roots: {'zero': 4.8, 'rest': 0.0, 'light': 0.0, 'time': 0.0, 'space': 235.2} min {'zero': 0, 'rest': 0, 'light': 0, 'time': 0, 'space': 212} max {'zero': 28, 'rest': 0, 'light': 0, 'time': 0, 'space': 240}
+  opposite read round: (a,a,b,b): n=900; ranks {1: 60, 2: 840}; mean per choice of 240 roots: {'zero': 4.8, 'rest': 35.2, 'light': 0.0, 'time': 112.53, 'space': 87.47} min {'zero': 0, 'rest': 0, 'light': 0, 'time': 0, 'space': 0} max {'zero': 28, 'rest': 212, 'light': 0, 'time': 176, 'space': 212}
+  all 240, all ordered pairs 57600
+  opposite as minus: (a,-a,b,-b): n=57600; ranks {1: 480, 2: 57120}; mean per choice of 240 roots: {'zero': 2.35, 'rest': 0.0, 'light': 0.0, 'time': 0.0, 'space': 237.65} min {'zero': 0, 'rest': 0, 'light': 0, 'time': 0, 'space': 212} max {'zero': 28, 'rest': 0, 'light': 0, 'time': 0, 'space': 240}
+  opposite read round: (a,a,b,b): n=57600; ranks {1: 480, 2: 57120}; mean per choice of 240 roots: {'zero': 2.35, 'rest': 14.75, 'light': 0.0, 'time': 140.67, 'space': 82.23} min {'zero': 0, 'rest': 0, 'light': 0, 'time': 0, 'space': 0} max {'zero': 28, 'rest': 232, 'light': 0, 'time': 218, 'space': 232}
+by-hand formulas T=0, e2=-(a^2+b^2); T=2(a+b), e2=a^2+4ab+b^2 hold on every 37th pair: True
+
+3. quaternion triple I, J, K on E8
+I, J, K integral on the root lattice, map roots to roots: True True True
+I^2=J^2=K^2=-1: True True True ; IJ=K: True ; JK=I: True ; isometries: True
+W commutes with I, J, K: [np.False_, np.False_, np.False_] ; W Q8 W^-1 = Q8: False
+module generators: roots 0 3 ; their Q8-orbits span a sublattice of index |det| = 4 in E8 (a basis of the module if 1)
+centraliser of (I,J,K) in W(E8) (isometries commuting with I and J; includes -1): 1920 -> conjugates of this triple under W(E8): 362880
+chi, I chi, J chi, K chi mutually perpendicular (all 240 chi): True
+distinct fours with opposites (Q8-orbits of roots): 30 ; each of size {8}
+fours by number of members (of the 4) with day = 30 ticks: {np.int64(1): 15, np.int64(0): 15} ; chi in class of 30 pairwise perpendicular: pairs of O30 with ip 0: 240
+orders of the four turns, by four (order tuple sorted: count): {(12, 14, 18, 30): 2, (12, 12, 24, 30): 2, (8, 12, 18, 30): 3, (12, 18, 24, 30): 2, (12, 12, 12, 30): 2, (18, 18, 20, 24): 1, (14, 14, 20, 24): 1, (8, 18, 20, 20): 1, (12, 12, 20, 20): 1, (8, 12, 20, 24): 1, (8, 8, 12, 30): 2, (12, 12, 20, 30): 1, (14, 18, 20, 24): 2, (18, 20, 24, 24): 1, (12, 14, 24, 30): 1, (8, 12, 14, 20): 2, (8, 12, 24, 24): 1, (8, 8, 12, 14): 1, (12, 14, 14, 24): 1, (14, 14, 18, 20): 1, (8, 14, 18, 20): 1}
+(iii)(a) starting roots: for the four chi_i fed as alpha, bits (THETA reading) net:
+   nets over the 30 fours (sorted tuples count, top 8): [((-2, -1, 1, 2), 2), ((-2, 1, 1, 2), 2), ((0, 2, 2, 4), 2), ((-4, -3, 1, 2), 2), ((-3, -1, 0, 0), 1), ((-4, 1, 2, 3), 1), ((-5, -3, -1, -1), 1), ((-4, -1, -1, 2), 1)]
+   distinct bit sequences among the 240 roots: 240 ; of the 8 roots of a four, bits of -x = -bits of x: holds (shown above)
+
+(iv) the four numbers per alpha from the reading roots (chi, I chi, J chi, K chi): E8 only, one day each
+  30 quaternion fours, all 240 alpha: n=30; ranks {4: 30}; mean per choice of 240 roots: {'zero': 0.07, 'rest': 0.13, 'light': 3.2, 'time': 79.8, 'space': 156.8} min {'zero': 0, 'rest': 0, 'light': 0, 'time': 2, 'space': 52} max {'zero': 2, 'rest': 4, 'light': 12, 'time': 188, 'space': 238}
+  own time T = f1+f2+f3+f4 over (four, alpha): zero for 376 of 7200 ; range -40 40
+  all four equal (at rest) or zero counted above; the distinct quadruples per four (mean): 229.43333333333334
+  flipping signs (backward links), 8 classes mod global sign, mean counts per four:
+   signs (1, 1, 1, 1) {'zero': 0.1, 'rest': 0.1, 'light': 3.2, 'time': 79.8, 'space': 156.8}
+   signs (1, 1, 1, -1) {'zero': 0.1, 'rest': 0.3, 'light': 2.9, 'time': 97.3, 'space': 139.5}
+   signs (1, 1, -1, 1) {'zero': 0.1, 'rest': 0.1, 'light': 3.1, 'time': 114.1, 'space': 122.5}
+   signs (1, 1, -1, -1) {'zero': 0.1, 'rest': 0.1, 'light': 3.1, 'time': 94.7, 'space': 142.1}
+   signs (1, -1, 1, 1) {'zero': 0.1, 'rest': 0.1, 'light': 3.8, 'time': 85.2, 'space': 150.9}
+   signs (1, -1, 1, -1) {'zero': 0.1, 'rest': 0.3, 'light': 3.3, 'time': 102.0, 'space': 134.4}
+   signs (1, -1, -1, 1) {'zero': 0.1, 'rest': 0.2, 'light': 2.8, 'time': 94.3, 'space': 142.6}
+   signs (1, -1, -1, -1) {'zero': 0.1, 'rest': 0.0, 'light': 3.0, 'time': 74.3, 'space': 162.6}
+
+random Weyl conjugates of the triple (60 draws, 30 fours each): max number of order-30 members in any four: {np.int64(1): 21, np.int64(2): 39} ; fours with all four of order 30: 0
+
+4. Our (chi1,-chi1,chi2,-chi2) with chi2 = I chi1 (two lines, one plane) vs adding J:
+  (a,-a,b,-b) with b from I chi or J chi: n=60; ranks {2: 60}; mean per choice of 240 roots: {'zero': 2.0, 'rest': 0.0, 'light': 0.0, 'time': 0.0, 'space': 238.0} min {'zero': 0, 'rest': 0, 'light': 0, 'time': 0, 'space': 224} max {'zero': 16, 'rest': 0, 'light': 0, 'time': 0, 'space': 240}
+  rank of the four b-vectors of (chi, I chi, J chi, K chi): 4 for 30 of 30; rank of (chi, I chi) pairs: Counter({2: 30})

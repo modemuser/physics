@@ -1,0 +1,49 @@
+[
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "kind": "result",
+  "status": "computed",
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2179
+  ],
+  "weight": "minor",
+  "title": "One E8 holds at most four nucleon roots at right angles and at most six independent ones: the 20 nucleon roots span six dimensions (Y, T3, the places' four), so every set of seven or more has volume zero; a six has volume 3k^2, and the largest is three pairs at right angles, not a four and a pair",
+  "statement": "Computed, exact (run 2179, a subagent's run; tick's-frame labels of CRY-1885; standard order; five places; every orbit of sets of Z proton and N neutron roots with A <= 8 as in CRY-1925; 23 assertions). V(C) = det[<a_i,a_j>] = |a_1 ^ .. ^ a_A|^2. STRUCTURE. P_S = y + t + w_S, N_S = y - t + w_S with |y|^2 = 3/10 (Y), |t|^2 = 1/2 (T3), <w_S,w_T> = 6/5, 1/5 (one place shared), -4/5 (disjoint) in the places' four, no colour part. Ranks: one slot 2, one kind 5, all 20 nucleon roots 6 (with places, movers and the changer still 6: the colourless E6). So V = 0 for every set with A >= 7 (all 857 orbits of A = 7, 8) and for six of one kind. Deuteron: orthogonal pair 4, linked pair 3, one slot 3. V = 2^A (Hadamard) is reached for d, t, He-3 and for He-4 only on the closed four (16, 30 sets). Largest V: He-5 18 = 3 x 3 x 2 (two pairs with product +-1 and a single, no closed four in it; a four with a fifth has 16 or 0), Li-6 27, He-6 12, (1,5) 3. An independent six has V = 3k^2, k = 1, 2, 3 (index in E6's lattice of determinant 3; 102, 9, 1 orbits); the one orbit with 27 is three mutually orthogonal pairs {P45 P35} x {P12 N34} x {N25 N15} (three A2); a six holding a closed four has V = 12 or 0. A linked pair or a closed four with its own place adjoined: V = 0. The places' block (rank 4) is not what stops at four: the closed four has rank 3 there (its slots are a ring, w12 + w34 = w13 + w24). The largest set of mutually orthogonal roots is 4 among nucleon roots and 4 among all 72 colourless roots, 8 in E8: V = 2^A stops at four because E6 holds no five roots at right angles. The movers with the +-places are an A5 at right angles to the changer's A1; proton roots and minus neutron roots are the 20 weights of Lambda^3(6), six = the origin and the five places; nucleon and lepton roots are (20, 2). On eight places the 56 triples have rank 8 and at most 7 at right angles (a Fano plane of triples). No chain 2, 8, 20 appears as ranks (ranks 2, 5, 6, 8; twenty is dim Lambda^3(6), a count). READING: four is helium-4 and six lithium-6 as the two stops of one E8 (orthogonal, independent); 'you can't fit a whole atom in one E8' as a rank; not shown: any energy, or why nothing holds at five.",
+  "open": "Volumes with eight places and with a second E8 that shares some directions (not at right angles) not done. The measured stops are at 4, 5 (nothing) and 8, not at 6. No hostile read.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1899",
+   "CRY-1925",
+   "CRY-1926",
+   "CRY-1933",
+   "CRY-1910",
+   "CRY-1885",
+   "CRY-1867"
+  ]
+ },
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "kind": "result",
+  "status": "computed",
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2179
+  ],
+  "weight": "minor",
+  "title": "A product across units is one-sided: the antisymmetric one (the wedge) never exceeds the product of its parts (Fischer) and is neutral between two E8s at right angles; the symmetric one (permanent) always exceeds it (Lieb); a closed four with a triton or a second four in one E8 has volume zero",
+  "statement": "Computed, exact (run 2179; five places; tick's-frame labels), with two cited inequalities. STRUCTURE. V(C1 u C2) <= V(C1) V(C2) with equality iff every product between the parts is 0 (Fischer; asserted on all 11,346 splits of all orbits with A <= 6); the ratio is the product of sin^2 of the principal angles between the spans. Largest V over the best product of units (alpha, d, t, He-3, n, p): 1 for d, t, He-3, He-4; He-5 9/16, Li-6 27/64, He-6 3/16, 0 for all A >= 7; with the least non-zero V instead: d 3/4, t 2/3, He-4 1/2, He-5 1/2, Li-6 1/4. Closed four with a neighbour in ONE E8: + n 1/2 or 0; + d 1/4 (8 placements, linked), 3/16 (16, orthogonal), 0 (40), never 1; + t, He-3 or a second four: always 0. Two deuterons: 0 to 1. In two E8s at right angles V multiplies exactly and log V adds: no interaction. Permanent of the same Gram: largest value over the best product of units > 1 for every nuclide with A >= 2 (d 5/4, He-4 3/2, He-5 23/12, Li-6 7/2, Be-8 293/48). The tick's overlap of days B = G_Y + 15 G_T3 + 6 G_places (CRY-1910): det(x G_Y + z G_T3 + u G_places) is one polynomial, V at (1,1,1) and det B at (1,15,6) (closed four 32u^3z/5 + 48u^2xz/5; every independent six: det B = 15 x 6^4 x V); it loses against its parts as V does. GUIDE (IAEA tables as in CRY-1926, nothing fitted; seven criteria fixed before scoring; bound/unbound over the 27 nuclides with A <= 8): 'some set with V = 2^A' 20 (it is CRY-1926's R12), 'independent beside a closed four' 19, 'some set with V > 0' 14, 'least V below its parts' 14, 'permanent above its parts' 13, baseline 'nothing bound' 16; over 73 with A <= 16 at most 36 (baseline 32). No criterion binds lithium with A = 5 and beryllium-8 unbound: the rank lets A = 5 fit and shuts out Li-7, Be-7, He-8, Li-8, B-8. The log of the number of sets has no odd-even stagger (measured separation energy falls in 26 of 53 isotope steps); its shortfall from the isobar's maximum follows the fitted formula's kind bits in rank (0.94; both are logs of binomials).",
+  "open": "Not tried: immanants of mixed symmetry (kinds or slots told apart), the volume of the span when V = 0, two E8s that share directions. What a product gives that a pair sum did not is a hard stop (independence); it gives no sign change at five and eight.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1926",
+   "CRY-1927",
+   "CRY-1929",
+   "CRY-1935",
+   "CRY-1910",
+   "CRY-1900"
+  ]
+ }
+]

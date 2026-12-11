@@ -1,0 +1,26 @@
+eps=0.01 ell=0.02a: |a(ell, K=inf) - a(point)|/Newton max 5.128e-04 rms 2.134e-04   [(2/3)(ell/r)^2 at r=a: 2.67e-04; 1PN size eps = 0.01]
+   1PN part of the smooth acceleration |a - a_Newton|/Newton: median 5.043e-02
+   K=       64: K*phi(a)=      0.3  max 9.811e-01 rms 9.496e-01 mean radial +9.49e-01   pred bound sqrt3 (r/ell)/(K eps) = 1.35e+02
+   K=      256: K*phi(a)=      1.3  max 2.325e+01 rms 4.128e+00 mean radial +1.22e-01   pred bound sqrt3 (r/ell)/(K eps) = 3.38e+01
+   K=     1024: K*phi(a)=      5.1  max 9.852e+00 rms 2.305e+00 mean radial +1.57e-01   pred bound sqrt3 (r/ell)/(K eps) = 8.46e+00
+   K=     4096: K*phi(a)=     20.5  max 2.458e+00 rms 9.212e-01 mean radial +6.02e-02   pred bound sqrt3 (r/ell)/(K eps) = 2.11e+00
+   K=    16384: K*phi(a)=     81.9  max 7.506e-01 rms 2.225e-01 mean radial -4.56e-03   pred bound sqrt3 (r/ell)/(K eps) = 5.29e-01
+   K=    65536: K*phi(a)=    327.7  max 1.653e-01 rms 5.591e-02 mean radial +6.81e-04   pred bound sqrt3 (r/ell)/(K eps) = 1.32e-01
+   K=   262144: K*phi(a)=   1310.7  max 4.087e-02 rms 1.409e-02 mean radial -2.72e-04   pred bound sqrt3 (r/ell)/(K eps) = 3.30e-02
+   K=  1048576: K*phi(a)=   5242.9  max 1.010e-02 rms 3.516e-03 mean radial +3.76e-05   pred bound sqrt3 (r/ell)/(K eps) = 8.26e-03
+   K=  4194304: K*phi(a)=  20971.5  max 2.459e-03 rms 8.722e-04 mean radial -1.59e-05   pred bound sqrt3 (r/ell)/(K eps) = 2.06e-03
+   K= 16777216: K*phi(a)=  83886.1  max 6.810e-04 rms 2.181e-04 mean radial -5.02e-06   pred bound sqrt3 (r/ell)/(K eps) = 5.16e-04
+eps=0.01 ell=0.005a: |a(ell, K=inf) - a(point)|/Newton max 3.204e-05 rms 1.334e-05   [(2/3)(ell/r)^2 at r=a: 1.67e-05; 1PN size eps = 0.01]
+eps=0.005 ell=0.02a: |a(ell, K=inf) - a(point)|/Newton max 5.247e-04 rms 2.207e-04   [(2/3)(ell/r)^2 at r=a: 2.67e-04; 1PN size eps = 0.005]
+   1PN part of the smooth acceleration |a - a_Newton|/Newton: median 2.585e-02
+   K=       64: K*phi(a)=      0.2  max 9.904e-01 rms 9.741e-01 mean radial +9.74e-01   pred bound sqrt3 (r/ell)/(K eps) = 2.71e+02
+   K=      256: K*phi(a)=      0.6  max 1.100e+02 rms 2.035e+01 mean radial -3.23e+00   pred bound sqrt3 (r/ell)/(K eps) = 6.77e+01
+   K=     1024: K*phi(a)=      2.6  max 1.683e+01 rms 3.349e+00 mean radial +4.40e-03   pred bound sqrt3 (r/ell)/(K eps) = 1.69e+01
+   K=     4096: K*phi(a)=     10.2  max 5.323e+00 rms 1.587e+00 mean radial +7.78e-02   pred bound sqrt3 (r/ell)/(K eps) = 4.23e+00
+   K=    16384: K*phi(a)=     41.0  max 1.181e+00 rms 4.511e-01 mean radial +8.08e-03   pred bound sqrt3 (r/ell)/(K eps) = 1.06e+00
+   K=    65536: K*phi(a)=    163.8  max 3.867e-01 rms 1.123e-01 mean radial -1.75e-03   pred bound sqrt3 (r/ell)/(K eps) = 2.64e-01
+   K=   262144: K*phi(a)=    655.4  max 8.375e-02 rms 2.826e-02 mean radial +4.05e-04   pred bound sqrt3 (r/ell)/(K eps) = 6.61e-02
+   K=  1048576: K*phi(a)=   2621.4  max 2.319e-02 rms 7.230e-03 mean radial -6.26e-05   pred bound sqrt3 (r/ell)/(K eps) = 1.65e-02
+   K=  4194304: K*phi(a)=  10485.8  max 5.156e-03 rms 1.742e-03 mean radial +1.58e-05   pred bound sqrt3 (r/ell)/(K eps) = 4.13e-03
+   K= 16777216: K*phi(a)=  41943.0  max 1.304e-03 rms 4.531e-04 mean radial -1.54e-05   pred bound sqrt3 (r/ell)/(K eps) = 1.03e-03
+eps=0.005 ell=0.005a: |a(ell, K=inf) - a(point)|/Newton max 3.279e-05 rms 1.380e-05   [(2/3)(ell/r)^2 at r=a: 1.67e-05; 1PN size eps = 0.005]

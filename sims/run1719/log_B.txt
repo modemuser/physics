@@ -1,0 +1,10 @@
+exact ratios: 16625/80 = 3325/16 = 207.812500; 278208/16625 = 39744/2375 = 16.734316; 278208/80 = 17388/5 = 3477.6000
+mu/e guide 206.768 ratio 207.8125 rel dev +5.052e-03 = 50.5 x 1e-4 precision bound (5.05e+05 of mu/e precision 1e-8 if mu/e)
+tau/mu guide 16.817 ratio 16.7343 rel dev -4.917e-03 = 49.2 x 1e-4 precision bound (4.92e+05 of mu/e precision 1e-8 if mu/e)
+tau/e guide 3477.200 ratio 3477.6000 rel dev +1.150e-04 = 1.2 x 1e-4 precision bound (1.15e+04 of mu/e precision 1e-8 if mu/e)
+delta=0.2222222 masses (arb. scale) [0.001628115093298458, 0.33664587228129145, 5.66172601262541]
+  mid/low 206.7703  high/mid 16.8180  high/low 3477.4728
+  vs guides: +1.120e-05 +6.224e-05 +7.846e-05
+delta=0.2222205 masses (arb. scale) [0.0016282594699151638, 0.3366431733562232, 5.661728567173862]
+  mid/low 206.7503  high/mid 16.8182  high/low 3477.1661
+  vs guides: -8.549e-05 +7.071e-05 -9.760e-06

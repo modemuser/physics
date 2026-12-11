@@ -1,0 +1,87 @@
+{
+ "Z_width": {
+  "N_nu_obs": 2.9963,
+  "N_nu_err": 0.0074,
+  "pred_5gen": 5,
+  "exclusion_sigma": 270.77027027027026
+ },
+ "beta_scenarios": [
+  {
+   "name": "Standard Model (3 gens, n_H=1)",
+   "nf": "6",
+   "b1": "-41/10",
+   "b2": "19/6",
+   "b3": "7",
+   "AF": true,
+   "a_s_1TeV": 0.0897454467235996
+  },
+  {
+   "name": "4 generations (n_H=1)",
+   "nf": "8",
+   "b1": "-163/30",
+   "b2": "11/6",
+   "b3": "17/3",
+   "AF": true,
+   "a_s_1TeV": 0.0940342197193462
+  },
+  {
+   "name": "5 generations (CRY-1111 tens+5bars, n_H=1)",
+   "nf": "10",
+   "b1": "-203/30",
+   "b2": "1/2",
+   "b3": "13/3",
+   "AF": true,
+   "a_s_1TeV": 0.09875346989157689
+  },
+  {
+   "name": "5 gens + 5 chiral 5bar (if no conjugates)",
+   "nf": "25/2",
+   "b1": "-253/30",
+   "b2": "-7/6",
+   "b3": "8/3",
+   "AF": true,
+   "a_s_1TeV": 0.1053632375716405
+  },
+  {
+   "name": "5 gens + 5 vector-like (5 + 5bar) [E8 full 10 pairs]",
+   "nf": "15",
+   "b1": "-101/10",
+   "b2": "-17/6",
+   "b3": "1",
+   "AF": true,
+   "a_s_1TeV": 0.11292128555162362
+  }
+ ],
+ "targets": [
+  [
+   "Z invisible width N_nu",
+   "N_nu = 2.9963 +- 0.0074 (local repo PDG 2024)",
+   "m_{nu4,5} > 45.6 GeV (Dirac/invisible)"
+  ],
+  [
+   "LEP-2 direct heavy lepton search",
+   "m_{L+-} > 100.8 GeV, m_{nu4} > 80.5-90.3 GeV (known/PDG)",
+   "m_{L4,5} > ~100 GeV"
+  ],
+  [
+   "Higgs gg -> H & H -> gamma gamma rate",
+   "N_gen=4 sequential chiral quarks enhance gg->H by ~9x vs 1.0x obs (known/PDG)",
+   "Excludes sequential chiral 4th/5th-gen quarks with Yukawa-generated masses"
+  ],
+  [
+   "Electroweak precision (S, T parameters)",
+   "Each degenerate chiral gen gives Delta S ~ 2/(3 pi) ~ +0.21; two extra gens give +0.42 (known/PDG)",
+   "Strongly disfavored (>5 sigma for degenerate light doublets)"
+  ],
+  [
+   "LHC direct VLQ (d-type in extra 5+5bar)",
+   "m_{VLQ B} >~ 1.3 - 1.5 TeV depending on BR (known/PDG)",
+   "m_{d_extra} >~ 1.3 - 1.5 TeV"
+  ],
+  [
+   "alpha_s(Q) running (1 GeV - 2 TeV)",
+   "alpha_s(M_Z) = 0.1180 +- 0.0009; SM b_3 = +7 gives logarithmic decrease matching jet/DIS data (known/PDG)",
+   "Light colored states shifting b_3 from +7 to +1 excluded below TeV scale"
+  ]
+ ]
+}

@@ -1,0 +1,102 @@
+{
+  "unsigned_fano_planes_fixing_1": 30,
+  "gl3_2_order": 168,
+  "distinct_7_substage_families_over_all_8_ids": 240,
+  "orientations_per_fano_plane": 128,
+  "valid_octonion_tables_per_fano_plane": 16,
+  "invalid_non_alternative_tables_per_fano_plane": 112,
+  "diagonal_g2_automorphisms": 8,
+  "octonion_tables_fixing_1": 480,
+  "octonion_tables_all_8_ids": 3840,
+  "signed_perm_aut_order_of_O": 1344,
+  "bourbaki_tail_nodes_S8": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "bourbaki_tail_nodes_S7_fixing_n0": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "zero_based_indices_S8": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "zero_based_indices_S7": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "s9_preserves_E8_perp": false,
+  "S7_order": 5040,
+  "S8_order": 40320,
+  "stabilizer_of_F0_family_in_S8_order": 168,
+  "stabilizer_contained_in_S7": true,
+  "simple_reflections_preserving_F0": {
+    "10": false,
+    "11": false,
+    "12": false,
+    "13": false,
+    "14": false,
+    "15": false,
+    "16": false
+  },
+  "gl3_2_acts_transitively_on_7_substages": true,
+  "gl3_2_flag_orbit_size": 21,
+  "stabilizer_of_one_substage_order": 24,
+  "F0_orbit_under_S7": 30,
+  "F0_orbit_under_S8": 240,
+  "gl3_2_generating_pair": {
+    "g7_perm": [
+      0,
+      5,
+      1,
+      4,
+      2,
+      7,
+      3,
+      6
+    ],
+    "g7_word_in_s11_s16": [
+      16,
+      13,
+      14,
+      15,
+      12,
+      13,
+      12,
+      11
+    ],
+    "g_other_order": 2,
+    "g_other_perm": [
+      0,
+      2,
+      1,
+      3,
+      4,
+      6,
+      5,
+      7
+    ],
+    "g_other_word_in_s11_s16": [
+      15,
+      11
+    ]
+  }
+}

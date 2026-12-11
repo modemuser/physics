@@ -1,0 +1,74 @@
+[
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2162
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "open_class": "lead",
+  "kind": "result",
+  "weight": "minor",
+  "see": [
+   "CRY-1872",
+   "CRY-1874",
+   "CRY-1869",
+   "CRY-158"
+  ],
+  "title": "The densest clusters of n pixels on the net of twelve neighbours hold 1, 3, 6, 8, 12, 15, 18, 21, 25, 28, 32, 36, 40, 44, 48 links for n = 2..16 (exact in a box of 63 sites), equal to one simplex only up to four; the deuteron, triton and helium-4 bind as 1 : 3.81 : 12.72, between the closed-three counts 1, 4, 10 and 1, 4, 16",
+  "statement": "Computed (run 2162; a subagent's run). STRUCTURE, exact integers: on the net x + y + z even with twelve neighbours, the most links E, then triangles T, then fours Q of n sites, by an integer programme in the box |x|,|y|,|z| <= 2 and for n <= 6 by every connected cluster: E = 1, 3, 6, 8, 12, 15, 18, 21, 25, 28, 32, 36, 40, 44, 48; T = 0, 1, 4, 5, 8, 11, 14, 17, 20, 23, 27, 32, 36, 40, 44; Q = 0, 0, 1, 1, 0, 1, 2, 3, 2, 4, 4, 8, 8, 8, 8 (n = 2..16). One simplex has C(n,2), C(n,3), C(n,4): the same to n = 4, then more. GUIDE (measured values from registry/data/iaea_ground_states.csv; nothing fitted): B(d) : B(t) : B(He-4) = 1 : 3.813 : 12.720. Against C(k,2)+C(k,3) = 1, 4, 10 (CRY-1872) helium-4 is 27 per cent over; against the maxima over slots 1, 4, 16 it is 20 per cent under; the triton is 4.7 per cent under 4; edges 1 : 3 : 6 miss by a factor 2.12. With a link, a triangle and a four fixed at A <= 4 (2.225, 1.808, 7.716 MeV) one simplex overshoots A = 5..9 by factors 2.9 to 20.7. NOT shown: that any of these counts is an energy; which cluster a nucleus is; anything about clusters outside the box or above 16 (a greedy bound is used there).",
+  "open": "The data prefer neither 10 nor 16 at helium-4 (logs -0.241 and +0.229). He-5, Li-5 and Be-8 are unbound (-0.73, -1.97, -0.09 MeV): no count of links gives a negative step. Predictions held (see lab notes). Limit: exact within the box only."
+ },
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2162
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "open_class": "lead",
+  "kind": "lead",
+  "weight": "minor",
+  "see": [
+   "CRY-1870",
+   "CRY-1869",
+   "CRY-1886",
+   "CRY-1873"
+  ],
+  "title": "Mirror nuclei follow the count of proton pairs by inverse distance on a cluster with a nucleon a pixel to 1.5 per cent in shape, with the unit from helium-3 14 per cent too large; the odd-even step follows no count per pair; isobars give 19.6 MeV for the cost of unequal kinds against 10 B(d) = 22.2 (a guide)",
+  "statement": "Computed in digits (run 2162), a comparison with the measured table used as a GUIDE. (1) B(neutron-rich) - B(proton-rich) of 37 mirror pairs with T = 1/2 against [C(Z>,2) - C(Z<,2)] [B(t) - B(He-3)] S1(k), S1 the mean of 1/distance over the pairs of k pixels of a grown cluster on the net of twelve, no adjusted number: measured over count 0.856 with spread 0.038 (0.857, spread 0.013, for A >= 41) with a nucleon a pixel; 0.725 with a pair a pixel; 28 pairs with T = 1: 0.847. With one adjusted number the unit is 0.655 MeV. (2) The odd-even step falls from 2.0 to 2.5 MeV (A 9 to 15) to 0.7 to 0.9 MeV (A > 208); step x A^(1/3) / B(d) stays at 2.2 to 2.6. (3) From second differences of 995 odd-A isobars with the same push taken off, the coefficient of (N-Z)^2/A has median 19.6 MeV (quartiles 13.9 to 26.7; 24.3 with no push taken off); 10 B(d) = 22.25 (CRY-1870) is 12 per cent above the median. NOT shown: any of this from the tower; the push as a count on roots; why the unit is 14 per cent off.",
+  "open": "A guide, not a result. The push reading (one pair one link apart in helium-3) enters (1) and (3). Prediction off: a pair a pixel overshoots by 38 per cent, not 40 or more."
+ },
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2162
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "open_class": "lead",
+  "kind": "lead",
+  "weight": "question",
+  "see": [
+   "CRY-1869",
+   "CRY-1870",
+   "CRY-1874",
+   "CRY-1872"
+  ],
+  "title": "With a nucleon a pixel, the binding with the protons' push and the cost of unequal kinds added back is 2.80 MeV a link, flat to 1.3 per cent over 2457 nuclei from A = 16 up, beside B(t)/3 = 2.83; links between helium-4 units are worth 2.2 to 2.6 MeV net up to nickel-56 (a guide, found post hoc)",
+  "statement": "Computed in digits (run 2162), a GUIDE; the flat value was seen first and B(t)/3 set beside it afterwards. With E(A) the links of the densest cluster of A pixels on the net of twelve (exact to 16, a greedy bound above), push = [B(t) - B(He-3)] C(Z,2) S1(A) and kind = 10 B(d) (N-Z)^2/A: (B + push + kind) / E(A) has medians 2.863, 2.809, 2.801, 2.805, 2.799 by region from A = 16 (mean 2.811, spread 0.036); B(t)/3 = 2.827. The expression [B(t)/3] E - push - kind, three units from A <= 4 and nothing adjusted, misses the 2540 measured bindings by 15.4 MeV in the mean (1.5 per cent for A >= 16; signed -4.8, +5.4, +14.7, +17.4, +30.7 by region); the five fitted terms miss by 2.5 MeV. It fails below A = 16 (helium-4 by -12 MeV: 6.6 MeV a link there). On N = Z, (B - u B(He-4)) / links between u fours is 2.36 to 2.56 MeV for u = 3..10 and falls to 2.20 at nickel-56 and 1.67 at Sr-76 (the flat stretch is Hafstad and Teller's published observation, from memory). NOT shown: that a link is a third of a triton; the push used here is 14 per cent larger than mirror nuclei take, and with the mirror's unit the link drifts from 2.81 to 2.66, so the flatness may be two errors cancelling.",
+  "open": "Post hoc; a prediction of the run failed here (every count-only expression was expected to miss by over 100 MeV at A > 150). The test proposed: on five places, the bracket's own value of a closed four against its six pairs and four closed threes (is there a term that only four roots with products 0 carry), and of three roots sharing a place."
+ }
+]

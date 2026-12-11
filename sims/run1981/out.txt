@@ -1,0 +1,353 @@
+1. frames of the ring of three and the ring of five on all 240 roots
+  real form v1   : kinds {'space': 56, 'time': 182, 'zero': 2}; ladders 128; own time T values [(-24, 2), (-20, 1), (-18, 8), (-16, 9), (-14, 8), (-12, 3), (-10, 16), (-8, 18), (-6, 16), (-4, 10), (-2, 16), (0, 26), (2, 16), (4, 10), (6, 16), (8, 18), (10, 16), (12, 3), (14, 8), (16, 9), (18, 8), (20, 1), (24, 2)]; zero frames 2
+  real form v2   : kinds {'space': 24, 'zero': 60, 'time': 156}; ladders 0; own time T values [(-60, 14), (-30, 64), (0, 84), (30, 64), (60, 14)]; zero frames 60
+  real form v3_0 : kinds {'space': 84, 'time': 144, 'zero': 12}; ladders 40; own time T values [(-80, 4), (-70, 4), (-60, 6), (-50, 16), (-40, 10), (-30, 24), (-20, 24), (-10, 20), (0, 24), (10, 20), (20, 24), (30, 24), (40, 10), (50, 16), (60, 6), (70, 4), (80, 4)]; zero frames 12
+  real form v3s  : kinds {'space': 12, 'null': 80, 'time': 128, 'zero': 20}; ladders 0; own time T values [(-50, 4), (-40, 10), (-30, 20), (-20, 30), (-10, 40), (0, 32), (10, 40), (20, 30), (30, 20), (40, 10), (50, 4)]; zero frames 20
+  real form v5_0 : kinds {'space': 84, 'time': 152, 'zero': 4}; ladders 0; own time T values [(-96, 2), (-78, 4), (-72, 3), (-66, 8), (-60, 6), (-54, 4), (-48, 6), (-42, 8), (-36, 12), (-30, 16), (-24, 7), (-18, 12), (-12, 12), (-6, 12), (0, 16), (6, 12), (12, 12), (18, 12), (24, 7), (30, 16), (36, 12), (42, 8), (48, 6), (54, 4), (60, 6), (66, 8), (72, 3), (78, 4), (96, 2)]; zero frames 4
+  real form v5_1 : kinds {'space': 72, 'time': 166, 'zero': 2}; ladders 128; own time T values [(-120, 1), (-96, 2), (-84, 8), (-72, 10), (-60, 16), (-48, 11), (-36, 16), (-24, 19), (-12, 24), (0, 26), (12, 24), (24, 19), (36, 16), (48, 11), (60, 16), (72, 10), (84, 8), (96, 2), (120, 1)]; zero frames 2
+  real form v5_2 : kinds {'space': 72, 'time': 166, 'zero': 2}; ladders 128; own time T values [(-120, 1), (-96, 2), (-84, 8), (-72, 10), (-60, 16), (-48, 11), (-36, 16), (-24, 19), (-12, 24), (0, 26), (12, 24), (24, 19), (36, 16), (48, 11), (60, 16), (72, 10), (84, 8), (96, 2), (120, 1)]; zero frames 2
+  real form v5_3 : kinds {'space': 84, 'time': 152, 'zero': 4}; ladders 0; own time T values [(-96, 2), (-78, 4), (-72, 3), (-66, 8), (-60, 6), (-54, 4), (-48, 6), (-42, 8), (-36, 12), (-30, 16), (-24, 7), (-18, 12), (-12, 12), (-6, 12), (0, 16), (6, 12), (12, 12), (18, 12), (24, 7), (30, 16), (36, 12), (42, 8), (48, 6), (54, 4), (60, 6), (66, 8), (72, 3), (78, 4), (96, 2)]; zero frames 4
+  Hermitian (sum over lags with cos(2 pi m lag/N); m^2_H = T T - sum f f summed that way), kinds over 240:
+    ring 3, m=1: {'space': 12, 'time': 216, 'zero': 12}  ladders in any component: 40
+    ring 5, m=1: {'space': 60, 'time': 178, 'zero': 2}  ladders in any component: 128
+    ring 5, m=2: {'space': 12, 'time': 226, 'zero': 2}  ladders in any component: 128
+    m^2_H values ring 3: [('-2700', 8), ('-3600', 4), ('0', 12), ('10800', 28), ('11700', 16), ('1800', 16), ('3600', 64), ('6300', 8), ('7200', 4), ('900', 80)]
+    m^2_H values ring 5 m=1: [('-4050-450*sqrt5', 8), ('-5400-1800*sqrt5', 4), ('0', 2), ('10800', 34), ('10800-5400*sqrt5', 16), ('1350-2250*sqrt5', 16), ('16200+5400*sqrt5', 4), ('16200-5400*sqrt5', 14), ('2700', 32), ('2700-900*sqrt5', 8), ('27000-5400*sqrt5', 2), ('4050+1350*sqrt5', 16), ('4050+450*sqrt5', 8), ('5400+1800*sqrt5', 4), ('6750+1350*sqrt5', 16), ('6750-2250*sqrt5', 16), ('6750-4050*sqrt5', 16), ('8100-900*sqrt5', 8), ('9450-4050*sqrt5', 16)]
+    m^2_H values ring 5 m=2: [('-4050+450*sqrt5', 8), ('-5400+1800*sqrt5', 4), ('0', 2), ('10800', 34), ('10800+5400*sqrt5', 16), ('1350+2250*sqrt5', 16), ('16200+5400*sqrt5', 14), ('16200-5400*sqrt5', 4), ('2700', 32), ('2700+900*sqrt5', 8), ('27000+5400*sqrt5', 2), ('4050-1350*sqrt5', 16), ('4050-450*sqrt5', 8), ('5400-1800*sqrt5', 4), ('6750+2250*sqrt5', 16), ('6750+4050*sqrt5', 16), ('6750-1350*sqrt5', 16), ('8100+900*sqrt5', 8), ('9450+4050*sqrt5', 16)]
+  ring 3 own times T_j (j=0,1,2): values over 240: [((-80, 40, 40), 4), ((-70, -10, 80), 4), ((-60, 60, 0), 6), ((-50, 10, 40), 16), ((-40, -40, 80), 6), ((-40, 80, -40), 4), ((-30, 30, 0), 24), ((-20, -20, 40), 24), ((-10, -70, 80), 4), ((-10, 50, -40), 16), ((0, 0, 0), 24), ((10, -50, 40), 16), ((10, 70, -80), 4), ((20, 20, -40), 24), ((30, -30, 0), 24), ((40, -80, 40), 4), ((40, 40, -80), 6), ((50, -10, -40), 16), ((60, -60, 0), 6), ((70, 10, -80), 4)]
+  ring of three against the tick colour class (kind of colour: 1 colourless, 3, 3b, 8): frames zero / values
+    colour 1   n= 72: ring-3 frame zero for 12; Hermitian kinds {'space': 2, 'time': 58, 'zero': 12}; m^2_H ['-2700', '0', '1800', '3600', '6300', '900']; T_j patterns [(-60, 60, 0), (-50, 10, 40), (-30, 30, 0), (-20, -20, 40), (-10, 50, -40), (0, 0, 0), (10, -50, 40), (20, 20, -40)]
+         ring-5 frame zero for 0; ring-5 T_j patterns (first 6) [(-78, 12, 12, -18, 72), (-72, 48, 48, -72, 48), (-66, -36, 84, -6, 24), (-66, 84, -36, -6, 24), (-60, 0, 0, 60, 0), (-54, 36, 36, 6, -24)]
+    colour 3   n= 81: ring-3 frame zero for 0; Hermitian kinds {'space': 5, 'time': 76}; m^2_H ['-2700', '-3600', '10800', '11700', '1800', '3600', '6300', '7200', '900']; T_j patterns [(-80, 40, 40), (-70, -10, 80), (-60, 60, 0), (-50, 10, 40), (-30, 30, 0), (-20, -20, 40), (-10, -70, 80), (-10, 50, -40)]
+         ring-5 frame zero for 1; ring-5 T_j patterns (first 6) [(-96, 24, 24, 24, 24), (-78, 12, 12, -18, 72), (-66, -36, 84, -6, 24), (-66, 84, -36, -6, 24), (-60, 0, 0, 60, 0), (-54, 36, 36, 6, -24)]
+    colour 3b  n= 81: ring-3 frame zero for 0; Hermitian kinds {'space': 5, 'time': 76}; m^2_H ['-2700', '-3600', '10800', '11700', '1800', '3600', '6300', '7200', '900']; T_j patterns [(-70, -10, 80), (-60, 60, 0), (-50, 10, 40), (-40, -40, 80), (-40, 80, -40), (-30, 30, 0), (-20, -20, 40), (-10, -70, 80)]
+         ring-5 frame zero for 1; ring-5 T_j patterns (first 6) [(-96, 24, 24, 24, 24), (-78, 12, 12, -18, 72), (-72, -72, 48, 48, 48), (-72, 48, -72, 48, 48), (-66, -36, 84, -6, 24), (-66, 84, -36, -6, 24)]
+    colour 8   n=  6: ring-3 frame zero for 0; Hermitian kinds {'time': 6}; m^2_H ['11700', '6300']; T_j patterns [(-70, -10, 80), (-60, 60, 0), (-10, -70, 80), (10, 70, -80), (60, -60, 0), (70, 10, -80)]
+         ring-5 frame zero for 0; ring-5 T_j patterns (first 6) [(-60, 0, 0, 60, 0), (-42, -12, -12, 18, 48), (-18, 12, 12, 42, -48), (18, -12, -12, -42, 48), (42, 12, 12, -18, -48), (60, 0, 0, -60, 0)]
+  roots with a single-place label: 100  pair label: 100  none: 40
+  ring 5 against the place: for each (tick kind, T3, Y) class with single places, is (T_j pattern, m^2_H1, m^2_H2) a function of the place?
+    ('Q', '-1/2', '1/6', '3')      places ['1', '2', '3', '4', 'X']; per place #values [3, 3, 3, 3, 3]; same value-set at all places: False; example [('1', [((0, 0, 0, 0, 0), '-4050-450*sqrt5', '-4050+450*sqrt5')]), ('2', [((6, 36, -84, 66, -24), '10800-5400*sqrt5', '10800+5400*sqrt5')]), ('3', [((6, -84, 36, 66, -24), '10800', '10800')]), ('4', [((-60, 0, 0, 60, 0), '5400+1800*sqrt5', '5400-1800*sqrt5')]), ('X', [((18, -12, -12, 78, -72), '9450-4050*sqrt5', '9450+4050*sqrt5')])]
+    ('Q', '1/2', '1/6', '3')       places ['1', '2', '3', '4', 'X']; per place #values [3, 3, 3, 3, 3]; same value-set at all places: False; example [('1', [((-36, 24, 24, -36, 24), '1350-2250*sqrt5', '1350+2250*sqrt5')]), ('2', [((-30, 60, -60, 30, 0), '6750-4050*sqrt5', '6750+4050*sqrt5')]), ('3', [((-30, -60, 60, 30, 0), '6750+1350*sqrt5', '6750-1350*sqrt5')]), ('4', [((-96, 24, 24, 24, 24), '10800', '10800')]), ('X', [((-18, 12, 12, 42, -48), '2700', '2700')])]
+    ('Qbar', '-1/2', '-1/6', '3b') places ['1', '2', '3', '4', 'X']; per place #values [3, 3, 3, 3, 3]; same value-set at all places: False; example [('1', [((-24, -24, -24, 96, -24), '10800', '10800')]), ('2', [((-30, -60, 60, 30, 0), '6750+1350*sqrt5', '6750-1350*sqrt5')]), ('3', [((-30, 60, -60, 30, 0), '6750-4050*sqrt5', '6750+4050*sqrt5')]), ('4', [((36, -24, -24, 36, -24), '1350-2250*sqrt5', '1350+2250*sqrt5')]), ('X', [((-42, -12, -12, 18, 48), '2700', '2700')])]
+    ('Qbar', '1/2', '-1/6', '3b')  places ['1', '2', '3', '4', 'X']; per place #values [3, 3, 3, 3, 3]; same value-set at all places: False; example [('1', [((-60, 0, 0, 60, 0), '5400+1800*sqrt5', '5400-1800*sqrt5')]), ('2', [((-66, -36, 84, -6, 24), '10800', '10800')]), ('3', [((-66, 84, -36, -6, 24), '10800-5400*sqrt5', '10800+5400*sqrt5')]), ('4', [((0, 0, 0, 0, 0), '-4050-450*sqrt5', '-4050+450*sqrt5')]), ('X', [((-78, 12, 12, -18, 72), '9450-4050*sqrt5', '9450+4050*sqrt5')])]
+    ('e^c', '0', '1', '1')         places ['1', '2', '3', '4', 'X']; per place #values [1, 1, 1, 1, 1]; same value-set at all places: False; example [('1', [((18, -12, -12, -42, 48), '2700', '2700')]), ('2', [((24, 24, -96, 24, 24), '10800', '10800')]), ('3', [((24, -96, 24, 24, 24), '10800', '10800')]), ('4', [((-42, -12, -12, 18, 48), '2700', '2700')]), ('X', [((36, -24, -24, 36, -24), '1350-2250*sqrt5', '1350+2250*sqrt5')])]
+    ('ebar', '0', '-1', '1')       places ['1', '2', '3', '4', 'X']; per place #values [1, 1, 1, 1, 1]; same value-set at all places: False; example [('1', [((-18, 12, 12, 42, -48), '2700', '2700')]), ('2', [((-24, -24, 96, -24, -24), '10800', '10800')]), ('3', [((-24, 96, -24, -24, -24), '10800', '10800')]), ('4', [((42, 12, 12, -18, -48), '2700', '2700')]), ('X', [((-36, 24, 24, -36, 24), '1350-2250*sqrt5', '1350+2250*sqrt5')])]
+    ('u^c', '0', '-2/3', '3b')     places ['1', '2', '3', '4', 'X']; per place #values [3, 3, 3, 3, 3]; same value-set at all places: False; example [('1', [((-36, 24, 24, -36, 24), '1350-2250*sqrt5', '1350+2250*sqrt5')]), ('2', [((-30, 60, -60, 30, 0), '6750-4050*sqrt5', '6750+4050*sqrt5')]), ('3', [((-30, -60, 60, 30, 0), '6750+1350*sqrt5', '6750-1350*sqrt5')]), ('4', [((-96, 24, 24, 24, 24), '10800', '10800')]), ('X', [((-18, 12, 12, 42, -48), '2700', '2700')])]
+    ('ubar(u)', '0', '2/3', '3')   places ['1', '2', '3', '4', 'X']; per place #values [3, 3, 3, 3, 3]; same value-set at all places: False; example [('1', [((-24, -24, -24, 96, -24), '10800', '10800')]), ('2', [((-30, -60, 60, 30, 0), '6750+1350*sqrt5', '6750-1350*sqrt5')]), ('3', [((-30, 60, -60, 30, 0), '6750-4050*sqrt5', '6750+4050*sqrt5')]), ('4', [((36, -24, -24, 36, -24), '1350-2250*sqrt5', '1350+2250*sqrt5')]), ('X', [((-42, -12, -12, 18, 48), '2700', '2700')])]
+
+3. the ring of five as a clock on the places
+  f5_j(W^6 a) = f5_(j+1)(a) on all 240 and j: True ; f3_j(W^6 a) = f3_j(a) (6 = 0 mod 3): True
+  W^6 on single places (place -> place: count): [(('1', '2'), 20), (('2', '3'), 20), (('3', '4'), 20), (('4', 'X'), 20), (('X', '1'), 20)]
+  W (one tick) on single places: [(('1', '2'), 20), (('2', '3'), 20), (('3', '4'), 20), (('4', 'X'), 20), (('X', '1'), 20)]
+  W^6 commutes with C4: False  W commutes with C4: False
+  own-time 5-vector T5(a) = (T of v5_j, j=0..4): for the 5 W^6-images of a root a in place 0 (is the 5-vector cyclically shifted? place in the image):
+  T5 vectors of a class at place p vs place p+1: related by {'neither': 32, 'reflection': 6, 'cyclic shift': 2}
+  shift amounts found (kind, shifts):  [(('Q', ()), 10), (('Qbar', ()), 10), (('e^c', ()), 4), (('e^c', (4,)), 1), (('ebar', ()), 4), (('ebar', (4,)), 1), (('u^c', ()), 5), (('ubar(u)', ()), 5)]
+  f5_j(W a) = f5_(j+1)(a): True  (one tick moves the ring index and the place by one; N = 5)
+  ring 5 components f5_j(a) of the roots with place p: is f5_(j+p) (j = 0..4) one 5-vector for all places of one class?
+  classes where f5_(j + p) (sign +1) or f5_(j - p) (sign -1) is the same set at all places: {(1, False): 8, (-1, True): 8}
+
+2. three generations: triples a + b + h = 0 on the pairs holding X (tick labels)
+  triples: {'lepton': 30, 'down': 90, 'up': 60}
+  (lepton: no colour; down: colour index of the left state c). Per product: value on each generation; SEP3 = three different values.
+  -- down, h on pair 1X, colour 0, generations ['2', '3', '4']: values of products (a=left, b=right)
+      a steady       2:{58,62}  3:{58,62}  4:{-6,-2}
+      a two          2:{450}  3:{450}  4:{-450}  distinct=2
+      a three        2:{-3150,1800}  3:{-3150,1800}  4:{-1350,3600}
+      a five_m1      2:{-675-2025*sqrt5,4050-900*sqrt5}  3:{-675+675*sqrt5,4050+1800*sqrt5}  4:{-2025-225*sqrt5,2700+900*sqrt5}
+      a five_m2      2:{-675+2025*sqrt5,4050+900*sqrt5}  3:{-675-675*sqrt5,4050-1800*sqrt5}  4:{-2025+225*sqrt5,2700-900*sqrt5}
+      b steady       2:{80,84}  3:{80,84}  4:{144,148}
+      b two          2:{0}  3:{0}  4:{900}  distinct=2
+      b three        2:{1800,6750}  3:{1800,6750}  4:{0,4950}
+      b five_m1      2:{2250*sqrt5,4725+3375*sqrt5}  3:{-450*sqrt5,4725+675*sqrt5}  4:{1350+450*sqrt5,6075+1575*sqrt5}
+      b five_m2      2:{-2250*sqrt5,4725-3375*sqrt5}  3:{450*sqrt5,4725-675*sqrt5}  4:{1350-450*sqrt5,6075-1575*sqrt5}
+  -- down, h on pair 1X, colour 1, generations ['2', '3', '4']: values of products (a=left, b=right)
+      a steady       2:{42}  3:{42}  4:{-22}  distinct=2
+      a two          2:{1350}  3:{1350}  4:{450}  distinct=2
+      a three        2:{5400}  3:{5400}  4:{7200}  distinct=2
+      a five_m1      2:{4050}  3:{4050+2700*sqrt5}  4:{2700+1800*sqrt5}  distinct=3 SEP3
+      a five_m2      2:{4050}  3:{4050-2700*sqrt5}  4:{2700-1800*sqrt5}  distinct=3 SEP3
+      b steady       2:{100}  3:{100}  4:{164}  distinct=2
+      b two          2:{-900}  3:{-900}  4:{0}  distinct=2
+      b three        2:{-1800}  3:{-1800}  4:{-3600}  distinct=2
+      b five_m1      2:{1350*sqrt5}  3:{-1350*sqrt5}  4:{1350-450*sqrt5}  distinct=3 SEP3
+      b five_m2      2:{-1350*sqrt5}  3:{1350*sqrt5}  4:{1350+450*sqrt5}  distinct=3 SEP3
+  -- down, h on pair 2X, colour 0, generations ['1', '3', '4']: values of products (a=left, b=right)
+      a steady       1:{-4}  3:{34}  4:{-4}  distinct=2
+      a two          1:{-900}  3:{-450}  4:{-900}  distinct=2
+      a three        1:{-900}  3:{-450}  4:{-900}  distinct=2
+      a five_m1      1:{-1350-2250*sqrt5,-1350+450*sqrt5}  3:{4725-1125*sqrt5,4725+1575*sqrt5}  4:{-1350+450*sqrt5,-1350+3150*sqrt5}
+      a five_m2      1:{-1350-450*sqrt5,-1350+2250*sqrt5}  3:{4725-1575*sqrt5,4725+1125*sqrt5}  4:{-1350-3150*sqrt5,-1350-450*sqrt5}
+      b steady       1:{48}  3:{10}  4:{48}  distinct=2
+      b two          1:{0}  3:{-450}  4:{0}  distinct=2
+      b three        1:{2700}  3:{2250}  4:{2700}  distinct=2
+      b five_m1      1:{9450-1350*sqrt5,9450+1350*sqrt5}  3:{3375-2475*sqrt5,3375+225*sqrt5}  4:{9450-4050*sqrt5,9450-1350*sqrt5}
+      b five_m2      1:{9450-1350*sqrt5,9450+1350*sqrt5}  3:{3375-225*sqrt5,3375+2475*sqrt5}  4:{9450+1350*sqrt5,9450+4050*sqrt5}
+  -- down, h on pair 2X, colour 1, generations ['1', '3', '4']: values of products (a=left, b=right)
+      a steady       1:{-14}  3:{24}  4:{-14}  distinct=2
+      a two          1:{-450}  3:{0}  4:{-450}  distinct=2
+      a three        1:{4950}  3:{5400}  4:{4950}  distinct=2
+      a five_m1      1:{2025-1125*sqrt5}  3:{8100}  4:{2025+1575*sqrt5}  distinct=3 SEP3
+      a five_m2      1:{2025+1125*sqrt5}  3:{8100}  4:{2025-1575*sqrt5}  distinct=3 SEP3
+      b steady       1:{58}  3:{20}  4:{58}  distinct=2
+      b two          1:{-450}  3:{-900}  4:{-450}  distinct=2
+      b three        1:{-3150}  3:{-3600}  4:{-3150}  distinct=2
+      b five_m1      1:{6075+225*sqrt5}  3:{-900*sqrt5}  4:{6075-2475*sqrt5}  distinct=3 SEP3
+      b five_m2      1:{6075-225*sqrt5}  3:{900*sqrt5}  4:{6075+2475*sqrt5}  distinct=3 SEP3
+  -- down, h on pair 3X, colour 0, generations ['1', '2', '4']: values of products (a=left, b=right)
+      a steady       1:{-4}  2:{34}  4:{-4}  distinct=2
+      a two          1:{-900}  2:{-450}  4:{-900}  distinct=2
+      a three        1:{-900}  2:{-450}  4:{-900}  distinct=2
+      a five_m1      1:{-1350+450*sqrt5,-1350+3150*sqrt5}  2:{4725-1125*sqrt5,4725+1575*sqrt5}  4:{-1350-2250*sqrt5,-1350+450*sqrt5}
+      a five_m2      1:{-1350-3150*sqrt5,-1350-450*sqrt5}  2:{4725-1575*sqrt5,4725+1125*sqrt5}  4:{-1350-450*sqrt5,-1350+2250*sqrt5}
+      b steady       1:{48}  2:{10}  4:{48}  distinct=2
+      b two          1:{0}  2:{-450}  4:{0}  distinct=2
+      b three        1:{2700}  2:{2250}  4:{2700}  distinct=2
+      b five_m1      1:{9450-4050*sqrt5,9450-1350*sqrt5}  2:{3375-2475*sqrt5,3375+225*sqrt5}  4:{9450-1350*sqrt5,9450+1350*sqrt5}
+      b five_m2      1:{9450+1350*sqrt5,9450+4050*sqrt5}  2:{3375-225*sqrt5,3375+2475*sqrt5}  4:{9450-1350*sqrt5,9450+1350*sqrt5}
+  -- down, h on pair 3X, colour 1, generations ['1', '2', '4']: values of products (a=left, b=right)
+      a steady       1:{-14}  2:{24}  4:{-14}  distinct=2
+      a two          1:{-450}  2:{0}  4:{-450}  distinct=2
+      a three        1:{4950}  2:{5400}  4:{4950}  distinct=2
+      a five_m1      1:{2025+1575*sqrt5}  2:{8100}  4:{2025-1125*sqrt5}  distinct=3 SEP3
+      a five_m2      1:{2025-1575*sqrt5}  2:{8100}  4:{2025+1125*sqrt5}  distinct=3 SEP3
+      b steady       1:{58}  2:{20}  4:{58}  distinct=2
+      b two          1:{-450}  2:{-900}  4:{-450}  distinct=2
+      b three        1:{-3150}  2:{-3600}  4:{-3150}  distinct=2
+      b five_m1      1:{6075-2475*sqrt5}  2:{-900*sqrt5}  4:{6075+225*sqrt5}  distinct=3 SEP3
+      b five_m2      1:{6075+2475*sqrt5}  2:{900*sqrt5}  4:{6075-225*sqrt5}  distinct=3 SEP3
+  -- down, h on pair 4X, colour 0, generations ['1', '2', '3']: values of products (a=left, b=right)
+      a steady       1:{-6,-2}  2:{58,62}  3:{58,62}
+      a two          1:{-450}  2:{450}  3:{450}  distinct=2
+      a three        1:{-1350,3600}  2:{-3150,1800}  3:{-3150,1800}
+      a five_m1      1:{-2025-225*sqrt5,2700+900*sqrt5}  2:{-675+675*sqrt5,4050+1800*sqrt5}  3:{-675-2025*sqrt5,4050-900*sqrt5}
+      a five_m2      1:{-2025+225*sqrt5,2700-900*sqrt5}  2:{-675-675*sqrt5,4050-1800*sqrt5}  3:{-675+2025*sqrt5,4050+900*sqrt5}
+      b steady       1:{144,148}  2:{80,84}  3:{80,84}
+      b two          1:{900}  2:{0}  3:{0}  distinct=2
+      b three        1:{0,4950}  2:{1800,6750}  3:{1800,6750}
+      b five_m1      1:{1350+450*sqrt5,6075+1575*sqrt5}  2:{-450*sqrt5,4725+675*sqrt5}  3:{2250*sqrt5,4725+3375*sqrt5}
+      b five_m2      1:{1350-450*sqrt5,6075-1575*sqrt5}  2:{450*sqrt5,4725-675*sqrt5}  3:{-2250*sqrt5,4725-3375*sqrt5}
+  -- down, h on pair 4X, colour 1, generations ['1', '2', '3']: values of products (a=left, b=right)
+      a steady       1:{-22}  2:{42}  3:{42}  distinct=2
+      a two          1:{450}  2:{1350}  3:{1350}  distinct=2
+      a three        1:{7200}  2:{5400}  3:{5400}  distinct=2
+      a five_m1      1:{2700+1800*sqrt5}  2:{4050+2700*sqrt5}  3:{4050}  distinct=3 SEP3
+      a five_m2      1:{2700-1800*sqrt5}  2:{4050-2700*sqrt5}  3:{4050}  distinct=3 SEP3
+      b steady       1:{164}  2:{100}  3:{100}  distinct=2
+      b two          1:{0}  2:{-900}  3:{-900}  distinct=2
+      b three        1:{-3600}  2:{-1800}  3:{-1800}  distinct=2
+      b five_m1      1:{1350-450*sqrt5}  2:{-1350*sqrt5}  3:{1350*sqrt5}  distinct=3 SEP3
+      b five_m2      1:{1350+450*sqrt5}  2:{1350*sqrt5}  3:{-1350*sqrt5}  distinct=3 SEP3
+  -- lepton, h on pair 1X, colour None, generations ['2', '3', '4']: values of products (a=left, b=right)
+      a steady       2:{-110}  3:{-110}  4:{-46}  distinct=2
+      a two          2:{450}  3:{450}  4:{1350}  distinct=2
+      a three        2:{3600}  3:{3600}  4:{1800}  distinct=2
+      a five_m1      2:{1350*sqrt5}  3:{-1350*sqrt5}  4:{1350-450*sqrt5}  distinct=3 SEP3
+      a five_m2      2:{-1350*sqrt5}  3:{1350*sqrt5}  4:{1350+450*sqrt5}  distinct=3 SEP3
+      b steady       2:{252}  3:{252}  4:{188}  distinct=2
+      b two          2:{0}  3:{0}  4:{-900}  distinct=2
+      b three        2:{0}  3:{0}  4:{1800}  distinct=2
+      b five_m1      2:{4050}  3:{4050+2700*sqrt5}  4:{2700+1800*sqrt5}  distinct=3 SEP3
+      b five_m2      2:{4050}  3:{4050-2700*sqrt5}  4:{2700-1800*sqrt5}  distinct=3 SEP3
+  -- lepton, h on pair 2X, colour None, generations ['1', '3', '4']: values of products (a=left, b=right)
+      a steady       1:{-62}  3:{-100}  4:{-62}  distinct=2
+      a two          1:{-450}  3:{-900}  4:{-450}  distinct=2
+      a three        1:{2250}  3:{1800}  4:{2250}  distinct=2
+      a five_m1      1:{6075+225*sqrt5}  3:{-900*sqrt5}  4:{6075-2475*sqrt5}  distinct=3 SEP3
+      a five_m2      1:{6075-225*sqrt5}  3:{900*sqrt5}  4:{6075+2475*sqrt5}  distinct=3 SEP3
+      b steady       1:{106}  3:{144}  4:{106}  distinct=2
+      b two          1:{-450}  3:{0}  4:{-450}  distinct=2
+      b three        1:{-450}  3:{0}  4:{-450}  distinct=2
+      b five_m1      1:{2025-1125*sqrt5}  3:{8100}  4:{2025+1575*sqrt5}  distinct=3 SEP3
+      b five_m2      1:{2025+1125*sqrt5}  3:{8100}  4:{2025-1575*sqrt5}  distinct=3 SEP3
+  -- lepton, h on pair 3X, colour None, generations ['1', '2', '4']: values of products (a=left, b=right)
+      a steady       1:{-62}  2:{-100}  4:{-62}  distinct=2
+      a two          1:{-450}  2:{-900}  4:{-450}  distinct=2
+      a three        1:{2250}  2:{1800}  4:{2250}  distinct=2
+      a five_m1      1:{6075-2475*sqrt5}  2:{-900*sqrt5}  4:{6075+225*sqrt5}  distinct=3 SEP3
+      a five_m2      1:{6075+2475*sqrt5}  2:{900*sqrt5}  4:{6075-225*sqrt5}  distinct=3 SEP3
+      b steady       1:{106}  2:{144}  4:{106}  distinct=2
+      b two          1:{-450}  2:{0}  4:{-450}  distinct=2
+      b three        1:{-450}  2:{0}  4:{-450}  distinct=2
+      b five_m1      1:{2025+1575*sqrt5}  2:{8100}  4:{2025-1125*sqrt5}  distinct=3 SEP3
+      b five_m2      1:{2025-1575*sqrt5}  2:{8100}  4:{2025+1125*sqrt5}  distinct=3 SEP3
+  -- lepton, h on pair 4X, colour None, generations ['1', '2', '3']: values of products (a=left, b=right)
+      a steady       1:{-46}  2:{-110}  3:{-110}  distinct=2
+      a two          1:{1350}  2:{450}  3:{450}  distinct=2
+      a three        1:{1800}  2:{3600}  3:{3600}  distinct=2
+      a five_m1      1:{1350-450*sqrt5}  2:{-1350*sqrt5}  3:{1350*sqrt5}  distinct=3 SEP3
+      a five_m2      1:{1350+450*sqrt5}  2:{1350*sqrt5}  3:{-1350*sqrt5}  distinct=3 SEP3
+      b steady       1:{188}  2:{252}  3:{252}  distinct=2
+      b two          1:{-900}  2:{0}  3:{0}  distinct=2
+      b three        1:{1800}  2:{0}  3:{0}  distinct=2
+      b five_m1      1:{2700+1800*sqrt5}  2:{4050+2700*sqrt5}  3:{4050}  distinct=3 SEP3
+      b five_m2      1:{2700-1800*sqrt5}  2:{4050-2700*sqrt5}  3:{4050}  distinct=3 SEP3
+
+  pairs of products (neither separating alone) whose pair of values takes 3 different values on the generations, per key:
+     ('down', '1X', 0) [] count 0
+     ('down', '1X', 1) [] count 0
+     ('down', '2X', 0) [] count 0
+     ('down', '2X', 1) [] count 0
+     ('down', '3X', 0) [] count 0
+     ('down', '3X', 1) [] count 0
+     ('down', '4X', 0) [] count 0
+     ('down', '4X', 1) [] count 0
+     ('lepton', '1X', None) [] count 0
+     ('lepton', '2X', None) [] count 0
+     ('lepton', '3X', None) [] count 0
+     ('lepton', '4X', None) [] count 0
+
+  SEP3 products (term, pair, colour, product, gens, values, max/min |value|, ratios that are +-phi^n):
+    down   1X  c=1 a five_m1      ['2', '3', '4'] ['4050', '4050+2700*sqrt5', '2700+1800*sqrt5'] ratio 2.4907 phi-ratios []
+    down   1X  c=1 a five_m2      ['2', '3', '4'] ['4050', '4050-2700*sqrt5', '2700-1800*sqrt5'] ratio 3.0568 phi-ratios []
+    down   1X  c=1 b five_m1      ['2', '3', '4'] ['1350*sqrt5', '-1350*sqrt5', '1350-450*sqrt5'] ratio 8.7812 phi-ratios []
+    down   1X  c=1 b five_m2      ['2', '3', '4'] ['-1350*sqrt5', '1350*sqrt5', '1350+450*sqrt5'] ratio 1.2812 phi-ratios []
+    down   2X  c=1 a five_m1      ['1', '3', '4'] ['2025-1125*sqrt5', '8100', '2025+1575*sqrt5'] ratio 16.5112 phi-ratios []
+    down   2X  c=1 a five_m2      ['1', '3', '4'] ['2025+1125*sqrt5', '8100', '2025-1575*sqrt5'] ratio 5.4115 phi-ratios []
+    down   2X  c=1 b five_m1      ['1', '3', '4'] ['6075+225*sqrt5', '-900*sqrt5', '6075-2475*sqrt5'] ratio 12.1652 phi-ratios []
+    down   2X  c=1 b five_m2      ['1', '3', '4'] ['6075-225*sqrt5', '900*sqrt5', '6075+2475*sqrt5'] ratio 5.7687 phi-ratios []
+    down   3X  c=1 a five_m1      ['1', '2', '4'] ['2025+1575*sqrt5', '8100', '2025-1125*sqrt5'] ratio 16.5112 phi-ratios []
+    down   3X  c=1 a five_m2      ['1', '2', '4'] ['2025-1575*sqrt5', '8100', '2025+1125*sqrt5'] ratio 5.4115 phi-ratios []
+    down   3X  c=1 b five_m1      ['1', '2', '4'] ['6075-2475*sqrt5', '-900*sqrt5', '6075+225*sqrt5'] ratio 12.1652 phi-ratios []
+    down   3X  c=1 b five_m2      ['1', '2', '4'] ['6075+2475*sqrt5', '900*sqrt5', '6075-225*sqrt5'] ratio 5.7687 phi-ratios []
+    down   4X  c=1 a five_m1      ['1', '2', '3'] ['2700+1800*sqrt5', '4050+2700*sqrt5', '4050'] ratio 2.4907 phi-ratios []
+    down   4X  c=1 a five_m2      ['1', '2', '3'] ['2700-1800*sqrt5', '4050-2700*sqrt5', '4050'] ratio 3.0568 phi-ratios []
+    down   4X  c=1 b five_m1      ['1', '2', '3'] ['1350-450*sqrt5', '-1350*sqrt5', '1350*sqrt5'] ratio 8.7812 phi-ratios []
+    down   4X  c=1 b five_m2      ['1', '2', '3'] ['1350+450*sqrt5', '1350*sqrt5', '-1350*sqrt5'] ratio 1.2812 phi-ratios []
+    lepton 1X  c=None a five_m1      ['2', '3', '4'] ['1350*sqrt5', '-1350*sqrt5', '1350-450*sqrt5'] ratio 8.7812 phi-ratios []
+    lepton 1X  c=None a five_m2      ['2', '3', '4'] ['-1350*sqrt5', '1350*sqrt5', '1350+450*sqrt5'] ratio 1.2812 phi-ratios []
+    lepton 1X  c=None b five_m1      ['2', '3', '4'] ['4050', '4050+2700*sqrt5', '2700+1800*sqrt5'] ratio 2.4907 phi-ratios []
+    lepton 1X  c=None b five_m2      ['2', '3', '4'] ['4050', '4050-2700*sqrt5', '2700-1800*sqrt5'] ratio 3.0568 phi-ratios []
+    lepton 2X  c=None a five_m1      ['1', '3', '4'] ['6075+225*sqrt5', '-900*sqrt5', '6075-2475*sqrt5'] ratio 12.1652 phi-ratios []
+    lepton 2X  c=None a five_m2      ['1', '3', '4'] ['6075-225*sqrt5', '900*sqrt5', '6075+2475*sqrt5'] ratio 5.7687 phi-ratios []
+    lepton 2X  c=None b five_m1      ['1', '3', '4'] ['2025-1125*sqrt5', '8100', '2025+1575*sqrt5'] ratio 16.5112 phi-ratios []
+    lepton 2X  c=None b five_m2      ['1', '3', '4'] ['2025+1125*sqrt5', '8100', '2025-1575*sqrt5'] ratio 5.4115 phi-ratios []
+    lepton 3X  c=None a five_m1      ['1', '2', '4'] ['6075-2475*sqrt5', '-900*sqrt5', '6075+225*sqrt5'] ratio 12.1652 phi-ratios []
+    lepton 3X  c=None a five_m2      ['1', '2', '4'] ['6075+2475*sqrt5', '900*sqrt5', '6075-225*sqrt5'] ratio 5.7687 phi-ratios []
+    lepton 3X  c=None b five_m1      ['1', '2', '4'] ['2025+1575*sqrt5', '8100', '2025-1125*sqrt5'] ratio 16.5112 phi-ratios []
+    lepton 3X  c=None b five_m2      ['1', '2', '4'] ['2025-1575*sqrt5', '8100', '2025+1125*sqrt5'] ratio 5.4115 phi-ratios []
+    lepton 4X  c=None a five_m1      ['1', '2', '3'] ['1350-450*sqrt5', '-1350*sqrt5', '1350*sqrt5'] ratio 8.7812 phi-ratios []
+    lepton 4X  c=None a five_m2      ['1', '2', '3'] ['1350+450*sqrt5', '1350*sqrt5', '-1350*sqrt5'] ratio 1.2812 phi-ratios []
+    lepton 4X  c=None b five_m1      ['1', '2', '3'] ['2700+1800*sqrt5', '4050+2700*sqrt5', '4050'] ratio 2.4907 phi-ratios []
+    lepton 4X  c=None b five_m2      ['1', '2', '3'] ['2700-1800*sqrt5', '4050-2700*sqrt5', '4050'] ratio 3.0568 phi-ratios []
+
+  by kind, how many (pair, colour) cases have a single product with 3 different values: Counter({('down', 'a five_m1'): 4, ('down', 'a five_m2'): 4, ('down', 'b five_m1'): 4, ('down', 'b five_m2'): 4, ('lepton', 'a five_m1'): 4, ('lepton', 'a five_m2'): 4, ('lepton', 'b five_m1'): 4, ('lepton', 'b five_m2'): 4})
+  cases per kind in total: Counter({'down': 8, 'lepton': 4})
+
+  mirrors 1~4, 2~3: per case, products whose value SET is the same on the two mirror-identified generations (and differs between classes):
+    ('down', '1X', 0)      gens ['2', '3', '4'] mirror-constant products (index, distinct classes): [(0, 2), (1, 2), (2, 2), (5, 2), (6, 2), (7, 2)]
+    ('down', '1X', 1)      gens ['2', '3', '4'] mirror-constant products (index, distinct classes): [(0, 2), (1, 2), (2, 2), (5, 2), (6, 2), (7, 2)]
+    ('down', '2X', 0)      gens ['1', '3', '4'] mirror-constant products (index, distinct classes): [(0, 2), (1, 2), (2, 2), (5, 2), (6, 2), (7, 2)]
+    ('down', '2X', 1)      gens ['1', '3', '4'] mirror-constant products (index, distinct classes): [(0, 2), (1, 2), (2, 2), (5, 2), (6, 2), (7, 2)]
+    ('down', '3X', 0)      gens ['1', '2', '4'] mirror-constant products (index, distinct classes): [(0, 2), (1, 2), (2, 2), (5, 2), (6, 2), (7, 2)]
+    ('down', '3X', 1)      gens ['1', '2', '4'] mirror-constant products (index, distinct classes): [(0, 2), (1, 2), (2, 2), (5, 2), (6, 2), (7, 2)]
+    ('down', '4X', 0)      gens ['1', '2', '3'] mirror-constant products (index, distinct classes): [(0, 2), (1, 2), (2, 2), (5, 2), (6, 2), (7, 2)]
+    ('down', '4X', 1)      gens ['1', '2', '3'] mirror-constant products (index, distinct classes): [(0, 2), (1, 2), (2, 2), (5, 2), (6, 2), (7, 2)]
+    ('lepton', '1X', None) gens ['2', '3', '4'] mirror-constant products (index, distinct classes): [(0, 2), (1, 2), (2, 2), (5, 2), (6, 2), (7, 2)]
+    ('lepton', '2X', None) gens ['1', '3', '4'] mirror-constant products (index, distinct classes): [(0, 2), (1, 2), (2, 2), (5, 2), (6, 2), (7, 2)]
+    ('lepton', '3X', None) gens ['1', '2', '4'] mirror-constant products (index, distinct classes): [(0, 2), (1, 2), (2, 2), (5, 2), (6, 2), (7, 2)]
+    ('lepton', '4X', None) gens ['1', '2', '3'] mirror-constant products (index, distinct classes): [(0, 2), (1, 2), (2, 2), (5, 2), (6, 2), (7, 2)]
+
+  up: left on place p, right on place q, h on the pair {p, q} (the generations are the pair); values per ordered (p, q), per colour of left:
+   ordered (p,q) cases: 20  with colour: 40  single-valued per case: False
+    left 1 right X (colour 0): {'steadya': '-46', 'twoa': '1350', 'threea': '6750', 'five_m1a': '1350-450*sqrt5', 'five_m2a': '1350+450*sqrt5', 'steadyb': '188', 'twob': '-900', 'threeb': '-3150', 'five_m1b': '-2025+675*sqrt5', 'five_m2b': '-2025-675*sqrt5'}
+    left 2 right X (colour 0): {'steadya': '-62', 'twoa': '-450', 'threea': '2250', 'five_m1a': '6075-2475*sqrt5', 'five_m2a': '6075+2475*sqrt5', 'steadyb': '106', 'twob': '-450', 'threeb': '-450', 'five_m1b': '2025+1575*sqrt5', 'five_m2b': '2025-1575*sqrt5'}
+    left 3 right X (colour 0): {'steadya': '-62', 'twoa': '-450', 'threea': '2250', 'five_m1a': '6075+225*sqrt5', 'five_m2a': '6075+2475*sqrt5', 'steadyb': '106', 'twob': '-450', 'threeb': '-450', 'five_m1b': '2025-1125*sqrt5', 'five_m2b': '2025+1125*sqrt5'}
+    left 4 right X (colour 0): {'steadya': '-46', 'twoa': '1350', 'threea': '6750', 'five_m1a': '1350-450*sqrt5', 'five_m2a': '1350+450*sqrt5', 'steadyb': '188', 'twob': '-900', 'threeb': '-3150', 'five_m1b': '-2025+675*sqrt5', 'five_m2b': '-2025-675*sqrt5'}
+    left X right 1 (colour 0): {'steadya': '-26', 'twoa': '450', 'threea': '7200', 'five_m1a': '-2025+675*sqrt5', 'five_m2a': '-2025-675*sqrt5', 'steadyb': '164', 'twob': '0', 'threeb': '1350', 'five_m1b': '1350-450*sqrt5', 'five_m2b': '1350+450*sqrt5'}
+    left X right 2 (colour 0): {'steadya': '-14', 'twoa': '-450', 'threea': '4950', 'five_m1a': '2025-1125*sqrt5', 'five_m2a': '2025+1125*sqrt5', 'steadyb': '58', 'twob': '-450', 'threeb': '-3150', 'five_m1b': '6075+225*sqrt5', 'five_m2b': '6075+2475*sqrt5'}
+    left X right 3 (colour 0): {'steadya': '-14', 'twoa': '-450', 'threea': '4950', 'five_m1a': '2025+1575*sqrt5', 'five_m2a': '2025-1575*sqrt5', 'steadyb': '58', 'twob': '-450', 'threeb': '-3150', 'five_m1b': '6075-2475*sqrt5', 'five_m2b': '6075+2475*sqrt5'}
+    left X right 4 (colour 0): {'steadya': '-26', 'twoa': '450', 'threea': '7200', 'five_m1a': '-2025+675*sqrt5', 'five_m2a': '-2025-675*sqrt5', 'steadyb': '164', 'twob': '0', 'threeb': '1350', 'five_m1b': '1350-450*sqrt5', 'five_m2b': '1350+450*sqrt5'}
+    left on g, right on X : per product, values over g = 1,2,3,4, distinct count, mirror classes (1~4),(2~3) equal?
+       a steady       ['-46', '-62', '-62', '-46'] distinct 2; 1=4: True, 2=3: True
+       a two          ['1350', '-450', '-450', '1350'] distinct 2; 1=4: True, 2=3: True
+       a three        ['6750', '2250', '2250', '6750'] distinct 2; 1=4: True, 2=3: True
+       a five_m1      ['1350-450*sqrt5', '6075-2475*sqrt5', '6075+225*sqrt5', '1350-450*sqrt5'] distinct 3; 1=4: True, 2=3: False
+       a five_m2      ['1350+450*sqrt5', '6075+2475*sqrt5', '6075+2475*sqrt5', '1350+450*sqrt5'] distinct 2; 1=4: True, 2=3: True
+       b steady       ['188', '106', '106', '188'] distinct 2; 1=4: True, 2=3: True
+       b two          ['-900', '-450', '-450', '-900'] distinct 2; 1=4: True, 2=3: True
+       b three        ['-3150', '-450', '-450', '-3150'] distinct 2; 1=4: True, 2=3: True
+       b five_m1      ['-2025+675*sqrt5', '2025+1575*sqrt5', '2025-1125*sqrt5', '-2025+675*sqrt5'] distinct 3; 1=4: True, 2=3: False
+       b five_m2      ['-2025-675*sqrt5', '2025-1575*sqrt5', '2025+1125*sqrt5', '-2025-675*sqrt5'] distinct 3; 1=4: True, 2=3: False
+    left on X, right on g : per product, values over g = 1,2,3,4, distinct count, mirror classes (1~4),(2~3) equal?
+       a steady       ['-26', '-14', '-14', '-26'] distinct 2; 1=4: True, 2=3: True
+       a two          ['450', '-450', '-450', '450'] distinct 2; 1=4: True, 2=3: True
+       a three        ['7200', '4950', '4950', '7200'] distinct 2; 1=4: True, 2=3: True
+       a five_m1      ['-2025+675*sqrt5', '2025-1125*sqrt5', '2025+1575*sqrt5', '-2025+675*sqrt5'] distinct 3; 1=4: True, 2=3: False
+       a five_m2      ['-2025-675*sqrt5', '2025+1125*sqrt5', '2025-1575*sqrt5', '-2025-675*sqrt5'] distinct 3; 1=4: True, 2=3: False
+       b steady       ['164', '58', '58', '164'] distinct 2; 1=4: True, 2=3: True
+       b two          ['0', '-450', '-450', '0'] distinct 2; 1=4: True, 2=3: True
+       b three        ['1350', '-3150', '-3150', '1350'] distinct 2; 1=4: True, 2=3: True
+       b five_m1      ['1350-450*sqrt5', '6075+225*sqrt5', '6075-2475*sqrt5', '1350-450*sqrt5'] distinct 3; 1=4: True, 2=3: False
+       b five_m2      ['1350+450*sqrt5', '6075+2475*sqrt5', '6075+2475*sqrt5', '1350+450*sqrt5'] distinct 2; 1=4: True, 2=3: True
+
+  ring-5 frames (components j=0..4, each the four f_i) and own times of left a, right b, joining h; lepton, h on pair 1X, one triple per generation:
+    generation 2 : a L  b e^c  h (0, 1, 1, 2, 1, 1, 1, 1)
+       a: T5 = (-30, -60, 60, 30, 0) ; v5_j = [(-18, -12, -6, 6), (-18, -12, -6, -24), (12, 18, 24, 6), (12, 18, -6, 6), (12, -12, -6, 6)] ; v1 = (3, 2, 1, 4) ; v2 = (-15, 0, -15, 0) ; m2H5(m=1,2) = 6750+1350*sqrt5, 6750-1350*sqrt5 ; m2H3 = 3600
+       b: T5 = (24, 24, -96, 24, 24) ; v5_j = [(6, 6, 6, 6), (6, 6, 6, 6), (-24, -24, -24, -24), (6, 6, 6, 6), (6, 6, 6, 6)] ; v1 = (-6, -6, -6, -6) ; v2 = (0, 0, 0, 0) ; m2H5(m=1,2) = 10800, 10800 ; m2H3 = 0
+       h: T5 = (6, 36, 36, -54, -24) ; v5_j = [(12, 6, 0, -12), (12, 6, 0, 18), (12, 6, 0, 18), (-18, -24, 0, -12), (-18, 6, 0, -12)] ; v1 = (3, 4, 5, 2) ; v2 = (15, 0, 15, 0) ; m2H5(m=1,2) = 4050+1350*sqrt5, 4050-1350*sqrt5 ; m2H3 = 3600
+    generation 3 : a L  b e^c  h (0, 1, 1, 2, 1, 1, 1, 1)
+       a: T5 = (-30, 60, -60, 30, 0) ; v5_j = [(-18, -12, -6, 6), (12, 18, 24, 6), (-18, -12, -6, -24), (12, 18, -6, 6), (12, -12, -6, 6)] ; v1 = (3, 2, 1, 4) ; v2 = (-15, 0, -15, 0) ; m2H5(m=1,2) = 6750-4050*sqrt5, 6750+4050*sqrt5 ; m2H3 = 3600
+       b: T5 = (24, -96, 24, 24, 24) ; v5_j = [(6, 6, 6, 6), (-24, -24, -24, -24), (6, 6, 6, 6), (6, 6, 6, 6), (6, 6, 6, 6)] ; v1 = (-6, -6, -6, -6) ; v2 = (0, 0, 0, 0) ; m2H5(m=1,2) = 10800, 10800 ; m2H3 = 0
+       h: T5 = (6, 36, 36, -54, -24) ; v5_j = [(12, 6, 0, -12), (12, 6, 0, 18), (12, 6, 0, 18), (-18, -24, 0, -12), (-18, 6, 0, -12)] ; v1 = (3, 4, 5, 2) ; v2 = (15, 0, 15, 0) ; m2H5(m=1,2) = 4050+1350*sqrt5, 4050-1350*sqrt5 ; m2H3 = 3600
+    generation 4 : a L  b e^c  h (0, 1, 1, 2, 1, 1, 1, 1)
+       a: T5 = (36, -24, -24, 36, -24) ; v5_j = [(12, -6, 6, 24), (-18, -6, 6, -6), (-18, -6, 6, -6), (12, 24, 6, -6), (12, -6, -24, -6)] ; v1 = (3, 1, -1, 1) ; v2 = (-15, -15, -15, -15) ; m2H5(m=1,2) = 1350-2250*sqrt5, 1350+2250*sqrt5 ; m2H3 = 900
+       b: T5 = (-42, -12, -12, 18, 48) ; v5_j = [(-24, 0, -6, -12), (6, 0, -6, -12), (6, 0, -6, -12), (6, 0, -6, 18), (6, 0, 24, 18)] ; v1 = (-6, -5, -4, -3) ; v2 = (0, 15, 0, 15) ; m2H5(m=1,2) = 2700, 2700 ; m2H3 = 900
+       h: T5 = (6, 36, 36, -54, -24) ; v5_j = [(12, 6, 0, -12), (12, 6, 0, 18), (12, 6, 0, 18), (-18, -24, 0, -12), (-18, 6, 0, -12)] ; v1 = (3, 4, 5, 2) ; v2 = (15, 0, 15, 0) ; m2H5(m=1,2) = 4050+1350*sqrt5, 4050-1350*sqrt5 ; m2H3 = 3600
+
+4. Gram of the eight real frames (v1, v2, v3_0, v3s, v5_0..v5_3) of a root
+  entries same for the four generations C4^i a on all 240: True
+  entries constant over all 240 roots: []
+  within a (tick kind, T3, Y, colour) class of single-place roots: entries not constant over the places, by kind
+    Q            classes  2: varies with place: [('v1', 'v1'), ('v1', 'v2'), ('v1', 'v3_0'), ('v1', 'v3s'), ('v1', 'v5_0'), ('v1', 'v5_1'), ('v1', 'v5_2'), ('v1', 'v5_3'), ('v2', 'v2'), ('v2', 'v3_0'), ('v2', 'v3s'), ('v2', 'v5_0'), ('v2', 'v5_1'), ('v2', 'v5_2'), ('v2', 'v5_3'), ('v3_0', 'v3_0'), ('v3_0', 'v3s'), ('v3_0', 'v5_0'), ('v3_0', 'v5_1'), ('v3_0', 'v5_2'), ('v3_0', 'v5_3'), ('v3s', 'v3s'), ('v3s', 'v5_0'), ('v3s', 'v5_1'), ('v3s', 'v5_2'), ('v3s', 'v5_3'), ('v5_0', 'v5_0'), ('v5_0', 'v5_1'), ('v5_0', 'v5_2'), ('v5_0', 'v5_3'), ('v5_1', 'v5_1'), ('v5_1', 'v5_2'), ('v5_1', 'v5_3'), ('v5_2', 'v5_2'), ('v5_2', 'v5_3'), ('v5_3', 'v5_3')]
+    Qbar         classes  2: varies with place: [('v1', 'v1'), ('v1', 'v2'), ('v1', 'v3_0'), ('v1', 'v3s'), ('v1', 'v5_0'), ('v1', 'v5_1'), ('v1', 'v5_2'), ('v1', 'v5_3'), ('v2', 'v2'), ('v2', 'v3_0'), ('v2', 'v3s'), ('v2', 'v5_0'), ('v2', 'v5_1'), ('v2', 'v5_2'), ('v2', 'v5_3'), ('v3_0', 'v3_0'), ('v3_0', 'v3s'), ('v3_0', 'v5_0'), ('v3_0', 'v5_1'), ('v3_0', 'v5_2'), ('v3_0', 'v5_3'), ('v3s', 'v3s'), ('v3s', 'v5_0'), ('v3s', 'v5_1'), ('v3s', 'v5_2'), ('v3s', 'v5_3'), ('v5_0', 'v5_0'), ('v5_0', 'v5_1'), ('v5_0', 'v5_2'), ('v5_0', 'v5_3'), ('v5_1', 'v5_1'), ('v5_1', 'v5_2'), ('v5_1', 'v5_3'), ('v5_2', 'v5_2'), ('v5_2', 'v5_3'), ('v5_3', 'v5_3')]
+    e^c          classes  1: varies with place: [('v1', 'v1'), ('v1', 'v2'), ('v1', 'v3_0'), ('v1', 'v3s'), ('v1', 'v5_0'), ('v1', 'v5_1'), ('v1', 'v5_2'), ('v1', 'v5_3'), ('v2', 'v2'), ('v2', 'v3_0'), ('v2', 'v3s'), ('v2', 'v5_0'), ('v2', 'v5_1'), ('v2', 'v5_2'), ('v2', 'v5_3'), ('v3_0', 'v3_0'), ('v3_0', 'v3s'), ('v3_0', 'v5_0'), ('v3_0', 'v5_1'), ('v3_0', 'v5_2'), ('v3_0', 'v5_3'), ('v3s', 'v3s'), ('v3s', 'v5_0'), ('v3s', 'v5_1'), ('v3s', 'v5_2'), ('v3s', 'v5_3'), ('v5_0', 'v5_0'), ('v5_0', 'v5_1'), ('v5_0', 'v5_2'), ('v5_0', 'v5_3'), ('v5_1', 'v5_1'), ('v5_1', 'v5_2'), ('v5_1', 'v5_3'), ('v5_2', 'v5_2'), ('v5_2', 'v5_3'), ('v5_3', 'v5_3')]
+    ebar         classes  1: varies with place: [('v1', 'v1'), ('v1', 'v2'), ('v1', 'v3_0'), ('v1', 'v3s'), ('v1', 'v5_0'), ('v1', 'v5_1'), ('v1', 'v5_2'), ('v1', 'v5_3'), ('v2', 'v2'), ('v2', 'v3_0'), ('v2', 'v3s'), ('v2', 'v5_0'), ('v2', 'v5_1'), ('v2', 'v5_2'), ('v2', 'v5_3'), ('v3_0', 'v3_0'), ('v3_0', 'v3s'), ('v3_0', 'v5_0'), ('v3_0', 'v5_1'), ('v3_0', 'v5_2'), ('v3_0', 'v5_3'), ('v3s', 'v3s'), ('v3s', 'v5_0'), ('v3s', 'v5_1'), ('v3s', 'v5_2'), ('v3s', 'v5_3'), ('v5_0', 'v5_0'), ('v5_0', 'v5_1'), ('v5_0', 'v5_2'), ('v5_0', 'v5_3'), ('v5_1', 'v5_1'), ('v5_1', 'v5_2'), ('v5_1', 'v5_3'), ('v5_2', 'v5_2'), ('v5_2', 'v5_3'), ('v5_3', 'v5_3')]
+    u^c          classes  1: varies with place: [('v1', 'v1'), ('v1', 'v2'), ('v1', 'v3_0'), ('v1', 'v3s'), ('v1', 'v5_0'), ('v1', 'v5_1'), ('v1', 'v5_2'), ('v1', 'v5_3'), ('v2', 'v3_0'), ('v2', 'v3s'), ('v2', 'v5_0'), ('v2', 'v5_1'), ('v2', 'v5_2'), ('v2', 'v5_3'), ('v3_0', 'v3_0'), ('v3_0', 'v3s'), ('v3_0', 'v5_0'), ('v3_0', 'v5_1'), ('v3_0', 'v5_2'), ('v3_0', 'v5_3'), ('v3s', 'v3s'), ('v3s', 'v5_0'), ('v3s', 'v5_1'), ('v3s', 'v5_2'), ('v3s', 'v5_3'), ('v5_0', 'v5_0'), ('v5_0', 'v5_1'), ('v5_0', 'v5_2'), ('v5_0', 'v5_3'), ('v5_1', 'v5_1'), ('v5_1', 'v5_2'), ('v5_1', 'v5_3'), ('v5_2', 'v5_2'), ('v5_2', 'v5_3'), ('v5_3', 'v5_3')]
+    ubar(u)      classes  1: varies with place: [('v1', 'v1'), ('v1', 'v2'), ('v1', 'v3_0'), ('v1', 'v3s'), ('v1', 'v5_0'), ('v1', 'v5_1'), ('v1', 'v5_2'), ('v1', 'v5_3'), ('v2', 'v3_0'), ('v2', 'v3s'), ('v2', 'v5_0'), ('v2', 'v5_1'), ('v2', 'v5_2'), ('v2', 'v5_3'), ('v3_0', 'v3_0'), ('v3_0', 'v3s'), ('v3_0', 'v5_0'), ('v3_0', 'v5_1'), ('v3_0', 'v5_2'), ('v3_0', 'v5_3'), ('v3s', 'v3s'), ('v3s', 'v5_0'), ('v3s', 'v5_1'), ('v3s', 'v5_2'), ('v3s', 'v5_3'), ('v5_0', 'v5_0'), ('v5_0', 'v5_1'), ('v5_0', 'v5_2'), ('v5_0', 'v5_3'), ('v5_1', 'v5_1'), ('v5_1', 'v5_2'), ('v5_1', 'v5_3'), ('v5_2', 'v5_2'), ('v5_2', 'v5_3'), ('v5_3', 'v5_3')]
+
+5. sizes: golden ratio and geometric ratios among the SEP3 values:
+  geometric triples (y^2 = x z) among SEP3 values: 0 []
+  distinct nonzero product values: 158  with sqrt5 part: 94
+  products (x, y) of values with a ratio +-phi^n, n != 0 (over all pairs of values in one case):
+   []
+  norms a^2 - 5 b^2 of the sqrt5-values (a unit has norm +-1 times a rational square factor): ['-1012500', '-18022500', '-1822500', '-19237500', '-20047500', '-2227500', '-23490000', '-25312500', '-29160000', '-34627500', '-4050000', '-47790000', '-7290000', '-8302500', '-8910000', '-9112500', '11137500', '12352500', '15997500', '1822500']
+  m^2_H ring 5 over 240 roots: ratios that are +-phi^n: 0
+
+6. supplements
+  ladders of v5_1: 128; equal to the 128 matter roots (older labels): True; subset of matter: True; steps Counter({6: 128}); ladder of v1 = same set as v5_1: True
+  ladders of v5_2: 128; equal to the 128 matter roots (older labels): True; subset of matter: True; steps Counter({6: 128}); ladder of v1 = same set as v5_1: True
+  ladders of v3_0: 40; equal to the 128 matter roots (older labels): False; subset of matter: False; steps Counter({10: 40}); ladder of v1 = same set as v5_1: False
+     example nu^c 4 v1 (-4, -3, -2, -1) v5_1 (24, 18, 12, 6) v5_2 (-6, -12, -18, -24) v5_0 (-6, 18, 12, 6) v5_3 (-6, -12, -18, 6)
+     example e^c 4 v1 (-5, -4, -3, -2) v5_1 (0, -6, -12, -18) v5_2 (0, -6, -12, -18) v5_0 (0, 24, 18, 12) v5_3 (0, -6, -12, 12)
+     example d 4 v1 (1, 2, 3, 4) v5_1 (24, 18, 12, 6) v5_2 (-6, -12, -18, -24) v5_0 (-6, 18, 12, 6) v5_3 (-6, -12, -18, 6)
+  v5_1 + v5_2 + v5_0 + v5_3 + v5_4 = 0 so v5_4 is dependent; relation of v5_1, v5_2 to v1 on the matter roots (v5_j = a v1 + b?): Counter({False: 128})
+  null v3s count 80  kinds by tick colour: Counter({('3b', 'time'): 48, ('3', 'time'): 48, ('1', 'null'): 32, ('1', 'time'): 26, ('3', 'null'): 24, ('3b', 'null'): 24, ('1', 'zero'): 12, ('8', 'time'): 6, ('3', 'space'): 5, ('3b', 'space'): 5, ('3', 'zero'): 4, ('3b', 'zero'): 4, ('1', 'space'): 2})
+  raw ring-3 components f3_j(a) = <a,b3_j> by tick colour (values of the triple (f3_0, f3_1, f3_2)):
+     colour 1 [((0, 0, 0), 72)]
+     colour 3 [((-20, 10, 10), 27), ((10, -20, 10), 27), ((10, 10, -20), 27)]
+     colour 3b [((-10, -10, 20), 27), ((-10, 20, -10), 27), ((20, -10, -10), 27)]
+     colour 8 [((-30, 0, 30), 1), ((-30, 30, 0), 1), ((0, -30, 30), 1), ((0, 30, -30), 1), ((30, -30, 0), 1), ((30, 0, -30), 1)]
+  ring-3 frame zero on which roots (tick kind, colour): Counter({('Lbar', '1'): 3, ('L', '1'): 3, ('e^c', '1'): 2, ('nu^c/singlet', '1'): 2, ('ebar', '1'): 2})
+  colourless roots with ring-3 frame nonzero: 60 by kind Counter({'nu^c/singlet': 18, 'Lbar': 17, 'L': 17, 'e^c': 3, 'ebar': 3, 'W': 2})
+  f3_j(a) for colourless roots is constant in j? (i.e. ring-3 blind): Counter({1: 72})
+  f3_j on colour roots: is f3_j(a) a clock on the three colour states? sample: for the 3 colour states of u^c at place 4(X), (f3_0,f3_1,f3_2) and own times T3_j:
+     colour idx 0 f3 (-10, 20, -10) T3_j (-30, 30, 0) m2H3 900
+     colour idx 1 f3 (-10, -10, 20) T3_j (-40, -40, 80) m2H3 10800
+     colour idx 0 f3 (20, -10, -10) T3_j (30, -30, 0) m2H3 900
+  ring-level invariants (m2 of v1, v2, ring-3 Hermitian, ring-5 Hermitian m=1,2) by place inside each class (single places): varies?
+     m2(v1)   varies with place in 8 of 8 classes
+     m2(v2)   varies with place in 6 of 8 classes
+     m2H3     varies with place in 8 of 8 classes
+     m2H5_1   varies with place in 8 of 8 classes
+     m2H5_2   varies with place in 8 of 8 classes
+     T(v1)    varies with place in 8 of 8 classes
+     T(v2)    varies with place in 8 of 8 classes
+     sum T5   varies with place in 8 of 8 classes
+  entries of the 8x8 Gram constant over places within a class, per kind (complement of the long list above):
+     Q        constant over places: []
+     Qbar     constant over places: []
+     e^c      constant over places: []
+     ebar     constant over places: []
+     u^c      constant over places: [('v2', 'v2')]
+     ubar(u)  constant over places: [('v2', 'v2')]

@@ -1,0 +1,3 @@
+'Physics.Attach.Batch27.AMassCrossesGenerations.a_mass_crosses_generations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,12 @@
+ratio of the -w part to the +w part of what is written at whole ticks, over exp(-2 pi w/g)
+   g       w/g   V1 value at the tick   V2 sum of thirds   V3 sum of 24 a tick   sum of halves
+  2e-03   0.5     4.0422e+00        0.99941        0.99951        0.99925
+  2e-03   1.0     2.0427e+02        0.99652        0.99711        0.99548
+  2e-03   1.5     1.1151e+03        1.04113        1.03405        1.05359
+  5e-04   0.5     2.1674e+00        1.00005        1.00004        1.00007
+  5e-04   1.0     6.5225e+01        0.99822        0.99854        0.99769
+  5e-04   1.5     1.9782e+03        0.99820        0.99850        0.99767
+  1e-04   0.5     1.4187e+00        1.00007        1.00001        1.00008
+  1e-04   1.0     4.8948e+01        1.00015        0.99992        1.00019
+  1e-04   1.5     6.5600e+02        0.99899        0.99827        0.99861
+at rest, the sum of a tick's readings: thirds 8.0e-17, halves 6.1e-17, whole 1.0

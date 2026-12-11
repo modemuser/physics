@@ -1,0 +1,51 @@
+=== PRE-RUN PREDICTIONS (TRACK 2 HOSTILE SELF-AUDIT) ===
+P1: Colors c=0,1,2, color-summed GU/GD, and SU(3)-rotated GU_rot/GD_rot give identical chi2=7.3759 (diff < 1e-12).
+P2: v0 is dominated by P0=('4','X'); v8 by a CROSS/Pcp pair; theta=pi hits chi2=7.3759 while theta=0 degrades (>20); raw eigh without canon_vecs shifts relative phase & chi2.
+P3: Despite cond(G_10)~3.6e8, 50-digit mpmath matches float64 to <1e-7 on ev10/v0/v8 and <1e-6 on chi2.
+P4: All 9 structural ablations degrade chi2 strongly (>25); RGE_1loop shifts chi2 (>5); RGE_nsteps600 changes chi2 <0.01; all constant neighbors worsen chi2.
+
+=== AUDIT 1: COLOR c=0,1,2 & RANDOM SU(3)_c GAUGE INVARIANCE ===
+  c=0: chi2=7.37586383, max17=1.017792x, d_ckm=65.3378, s2_12=0.30398, s2_23=0.55464, s2_13=0.02181, d_pmns=-79.10
+  c=1: chi2=7.37586377, max17=1.017792x, d_ckm=65.3378, s2_12=0.30398, s2_23=0.55464, s2_13=0.02181, d_pmns=-79.10
+  c=2: chi2=7.37586390, max17=1.017792x, d_ckm=65.3378, s2_12=0.30398, s2_23=0.55464, s2_13=0.02181, d_pmns=-79.10
+  sum_c/3: chi2=271934.87527925, max17=12.753173x, d_ckm=70.0476, PMNS=(0.30398,0.55464,0.02181), d_pmns=-79.10
+  SU3_rot(unaligned) c=0: chi2=28774.2388, max17=2.104143x, d_ckm=36.7101
+  SU3_rot(unaligned) c=1: chi2=48527.2455, max17=3.677792x, d_ckm=61.6809
+  SU3_rot(unaligned) c=2: chi2=125845.2278, max17=5.660886x, d_ckm=95.1419
+  SU3_rot(unaligned) sum_c/3: chi2=271934.8753, ||GU_rot-GU_sum||=1.39e-17, ||Uc1-Uc0||=4.52e-01, ||Uc2-Uc0||=4.19e-02
+  SU3_rot(gauge-aligned): c0 chi2=694.77069797 (max17=1.140090x), sum_c/3 chi2=7.37586394 (|dchi2|=8.09e-08, ||GD_al-GD0||=4.07e-20)
+
+=== AUDIT 2: v_8 CANONICAL PHASE AUDIT & RELATIVE PHASE SWEEP ===
+  v_0: dom PAIRS[4]=('2', '3'), |mag|=0.819742, raw_eigh_phase=+1.201490 rad (+68.84 deg), canon_phase=+0.000000
+  v_8: dom PAIRS[7]=('3', '4'), |mag|=0.807353, raw_eigh_phase=+1.087381 rad (+62.30 deg), canon_phase=-0.000000
+  raw_eigh(no canon_vecs): chi2=4.803702 vs canon_vecs chi2=7.375864 (rel_phase_shift=-0.1141 rad)
+  theta sweep (36 pts): min=5.6584 @ 170.0deg, max=333.7989 @ 280.0deg
+  theta=0: 47.3213, pi/2: 163.9631, pi: 7.3759, 3pi/2: 331.1837
+
+=== AUDIT 3: 50-DIGIT MPMATH CERTIFICATION OF STAGE 4 ===
+  cond(G_10)_64=3.629e+08, cond(G_10)_50=3.629e+08, ||G20*G20^-1 - I||_50=9.78e-45 (elapsed=2.78s)
+  exact-50 vs f64: max|d_ev10|/ev10=1.084e-08, ||dv0||=2.383e-10, ||dv8||=8.218e-12
+  exact-50 vs f64: max|d_evn|/evn=6.351e-13, max|d|Unu||=9.663e-14, |dr21|=1.478e-14, |d_chi2|=5.725e-07 (chi2_50=7.37586443)
+  conv-50  vs f64: max|d_ev10|/ev10=1.084e-08, ||dv0||=2.383e-10, ||dv8||=8.219e-12
+
+=== AUDIT 4: INGREDIENT ABLATIONS & RGE PRECISION ===
+  baseline      : chi2=    7.3759  dchi2=   +0.0000  max17=  1.0178x  worst=Vus(+1.65s)
+  no_rs         : chi2=70567.4557  dchi2=+70560.0798  max17= 10.0000x  worst=d_ckm(-265.47s)
+  no_cs         : chi2= 2039.9485  dchi2=+2032.5727  max17=  2.6106x  worst=s2_23(-35.94s)
+  no_W10_sym    : chi2=88608.3465  dchi2=+88600.9707  max17=  7.3533x  worst=t/c(+249.62s)
+  no_Nsym       : chi2=339227.6570  dchi2=+339220.2811  max17=  1.9904x  worst=mu/e(-512.06s)
+  no_Dsqrt      : chi2=1816225.4911  dchi2=+1816218.1153  max17=  3.2263x  worst=mu/e(-1334.99s)
+  no_H18        : chi2= 2969.7703  dchi2=+2962.3944  max17=  1.4126x  worst=b/t(-41.77s)
+  no_Hd25       : chi2= 2022.2089  dchi2=+2014.8330  max17=  1.1876x  worst=tau/b(+32.85s)
+  no_cd         : chi2=   17.3977  dchi2=  +10.0219  max17=  1.0422x  worst=b/s(+2.20s)
+  no_conj_Hnu   : chi2=190396.7876  dchi2=+190389.4118  max17= 10.0000x  worst=t/c(-308.23s)
+  RGE_1loop     : chi2=   68.7698  dchi2=  +61.3940  max17=  1.0398x  worst=tau/b(+7.80s)
+  RGE_nsteps600 : chi2=    7.3759  dchi2=   +0.0000  max17=  1.0178x  worst=Vus(+1.65s)
+
+=== NEIGHBORING CONSTANTS PERTURBATIONS ===
+  B0      : 9.0: chi2=172318.6832 (max17=1.684x) | 10.0: chi2=7.3759 (max17=1.018x) | 11.0: chi2=138576.0875 (max17=1.537x)
+  Phi0    : pi/3: chi2=30059.5568 (max17=3.017x) | pi/2: chi2=7.3759 (max17=1.018x) | 2pi/3: chi2=117580.1115 (max17=7.498x)
+  tanb    : 3.0: chi2=52.1947 (max17=1.041x) | pi: chi2=7.3759 (max17=1.018x) | e: chi2=544.4783 (max17=1.149x)
+  M1/M2^2 : 1.0: chi2=3804496.6855 (max17=6.275x) | 2.0: chi2=299799.2398 (max17=1.684x) | phi^2: chi2=7.3759 (max17=1.018x) | 3.0: chi2=75580.2927 (max17=1.318x)
+
+TOTAL WALL TIME: 3.13s

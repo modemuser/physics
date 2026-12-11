@@ -1,0 +1,19 @@
+=== B1: PrimitivesAgain (two-halves search over 97489 distinct C^4 primitive words, runtime=1.98s) ===
+  Mode 'same_C_hop_swapped': massive_shell=430, massive_isotropic=30, massless_isotropic=3
+    len=1 word=('T0(pi/2)T2(-pi/2)T1(pi/2)T3(-pi/2)',) | m_eff=3.14159 | rel_aniso(q=0.02)=2.22e-05
+    len=2 word=('H(0,2)*H(1,3)', 'SW(0,2)*SW(1,3)') | m_eff=1.57080 | rel_aniso(q=0.02)=7.78e-05
+    len=2 word=('H(0,2)*H(1,3)', 'T0(pi/2)T2(-pi/2)T1(pi/2)T3(-pi/2)') | m_eff=1.57080 | rel_aniso(q=0.02)=7.78e-05
+    len=3 word=('H(0,2)*H(1,3)', 'T0(-m)T2(m)T1(-m)T3(m)', 'H(0,2)*H(1,3)') | m_eff=0.16000 | rel_aniso(q=0.02)=4.47e-05
+    len=3 word=('H(0,2)*H(1,3)', 'T0(m)T2(-m)T1(m)T3(-m)', 'H(0,2)*H(1,3)') | m_eff=0.16000 | rel_aniso(q=0.02)=4.47e-05
+  Mode 'hand_swapped_C': massive_shell=739, massive_isotropic=140, massless_isotropic=61
+    len=1 word=('H(0,2)*H(1,3)',) | m_eff=1.57080 | rel_aniso(q=0.02)=7.78e-05
+    len=2 word=('SW(0,1)', 'T0(pi)') | m_eff=1.57080 | rel_aniso(q=0.02)=0.00e+00
+    len=2 word=('SW(0,1)', 'T1(pi)') | m_eff=1.57080 | rel_aniso(q=0.02)=0.00e+00
+    len=2 word=('SW(2,3)', 'T0(pi)') | m_eff=1.57080 | rel_aniso(q=0.02)=0.00e+00
+    len=2 word=('SW(2,3)', 'T1(pi)') | m_eff=1.57080 | rel_aniso(q=0.02)=0.00e+00
+  Mode 'hand_swapped_reverse_Cdag': massive_shell=906, massive_isotropic=46, massless_isotropic=47
+    len=1 word=('H(0,2)*H(1,3)',) | m_eff=1.57080 | rel_aniso(q=0.02)=7.78e-05
+    len=1 word=('T0(pi/2)T2(-pi/2)T1(pi/2)T3(-pi/2)',) | m_eff=3.14159 | rel_aniso(q=0.02)=2.22e-05
+    len=2 word=('H(0,2)*H(1,3)', 'SW(0,2)*SW(1,3)') | m_eff=1.57080 | rel_aniso(q=0.02)=7.78e-05
+    len=2 word=('H(0,2)*H(1,3)', 'T0(pi/2)T2(-pi/2)T1(pi/2)T3(-pi/2)') | m_eff=1.57080 | rel_aniso(q=0.02)=7.78e-05
+    len=2 word=('SW(2,3)', 'T0(pi)') | m_eff=1.57080 | rel_aniso(q=0.02)=0.00e+00

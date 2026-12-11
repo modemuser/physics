@@ -1,0 +1,21 @@
+observed E38 hub sequence: unordered {0.01: 1, 0.02: 1} ordered {0.01: 1, 0.02: 1}
+log-uniform [1,518400], iid        B= 30000 tol 1%: P(>=1 triple)=0.02807  mean count 0.03030 | ordered: P(>=1)=0.00530 mean 0.00540
+log-uniform [1,518400], iid        B= 30000 tol 2%: P(>=1 triple)=0.10507  mean count 0.12660 | ordered: P(>=1)=0.02017 mean 0.02197
+sorted log-uniform [1,518400]      B= 30000 tol 1%: P(>=1 triple)=0.03043  mean count 0.03247 | ordered: P(>=1)=0.03043 mean 0.03247
+sorted log-uniform [1,518400]      B= 30000 tol 2%: P(>=1 triple)=0.10727  mean count 0.12923 | ordered: P(>=1)=0.10727 mean 0.12923
+log-uniform [7,518400] (k>=9 range) B= 30000 tol 1%: P(>=1 triple)=0.02910  mean count 0.03190 | ordered: P(>=1)=0.00513 mean 0.00530
+log-uniform [7,518400] (k>=9 range) B= 30000 tol 2%: P(>=1 triple)=0.10410  mean count 0.12630 | ordered: P(>=1)=0.01953 mean 0.02087
+random permutations of Vp_k        B= 10000 tol 1%: P(>=1 triple)=1.00000  mean count 1.00000 | ordered: P(>=1)=0.17830 mean 0.17830
+random permutations of Vp_k        B= 10000 tol 2%: P(>=1 triple)=1.00000  mean count 1.00000 | ordered: P(>=1)=0.17830 mean 0.17830
+Vp_k x lognormal jitter sigma=0.05 (k>=9) B= 10000 tol 1%: P(>=1 triple)=0.04340  mean count 0.04570 | ordered: P(>=1)=0.04340 mean 0.04570
+Vp_k x lognormal jitter sigma=0.05 (k>=9) B= 10000 tol 2%: P(>=1 triple)=0.15260  mean count 0.17480 | ordered: P(>=1)=0.15260 mean 0.17480
+Vp_k x lognormal jitter sigma=0.10 (k>=9) B= 10000 tol 1%: P(>=1 triple)=0.02560  mean count 0.02780 | ordered: P(>=1)=0.02560 mean 0.02780
+Vp_k x lognormal jitter sigma=0.10 (k>=9) B= 10000 tol 2%: P(>=1 triple)=0.08850  mean count 0.10100 | ordered: P(>=1)=0.08850 mean 0.10100
+Vp_k x lognormal jitter sigma=0.30 (k>=9) B= 10000 tol 1%: P(>=1 triple)=0.02230  mean count 0.02610 | ordered: P(>=1)=0.02230 mean 0.02610
+Vp_k x lognormal jitter sigma=0.30 (k>=9) B= 10000 tol 2%: P(>=1 triple)=0.08010  mean count 0.09740 | ordered: P(>=1)=0.08010 mean 0.09740
+smooth law 720^2 (k/30)^8 counts: {0.01: 0, 0.02: 0}
+ratio Vp_k / smooth law: [0.206 0.418 0.472 0.565 0.67  0.81  1.    0.915 0.862 0.834 0.82  0.822
+ 0.816 0.818 0.83  0.854 0.883 0.892 0.91  0.932 0.962 1.   ]
+float check hub: True
+random 30 distinct E8 roots (floats) B=  2000 tol 1%: P(>=1 triple)=0.01700  mean count 0.01900 | ordered: P(>=1)=0.01700 mean 0.01900
+random 30 distinct E8 roots (floats) B=  2000 tol 2%: P(>=1 triple)=0.05700  mean count 0.07300 | ordered: P(>=1)=0.05700 mean 0.07300

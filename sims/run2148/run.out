@@ -1,0 +1,20 @@
+[   0.0s] rule: worldlines of all 240 roots for t in [-900, 1100] by the rule and its inverse; equal to run 2139 on t <= 240; y(t+60) = y(t) - 15 sigma and T(t+60) = T(t) + 2f at every t; |c| <= 3/2
+[   0.0s] light: both directions exist at every tick (the chronon in root (-1)^t (+-u2)); y = y0 +- (t - t0)/2 exactly, no wobble along y; wobble only in x, z (period 4) and T in {0, -+1} (period 2); released at each of 60 phases, both roots: checked
+[   0.2s] A ideal: exact (fractions): tau = gamma^2 (t - v y/c^2), rho = gamma^2 (y - v t), gamma^2 = 4/3 for the movers, 1 at rest; c^2 tau^2 - rho^2 = gamma^2 (c^2 t^2 - y^2); the five speeds (-1,-1/2,0,1/2,1)c are seen by a mover as -1, -4/5, -1/2, 0, 1
+[   4.0s] A/B true: 20 of 238 observers done (4 s)
+[   7.9s] A/B true: 40 of 238 observers done (8 s)
+[  11.8s] A/B true: 60 of 238 observers done (12 s)
+[  15.6s] A/B true: 80 of 238 observers done (15 s)
+[  19.4s] A/B true: 100 of 238 observers done (19 s)
+[  23.5s] A/B true: 120 of 238 observers done (23 s)
+[  27.6s] A/B true: 140 of 238 observers done (27 s)
+[  31.6s] A/B true: 160 of 238 observers done (31 s)
+[  35.6s] A/B true: 180 of 238 observers done (35 s)
+[  39.6s] A/B true: 200 of 238 observers done (39 s)
+[  43.7s] A/B true: 220 of 238 observers done (43 s)
+[  47.3s] A/B true: 238 of 238 observers done (47 s)
+[  47.3s] B order: light-connectable pairs reversed (machine-tick radar): rest 0, movers 0, 0; |dy| > 2c dt reversed: rest 108848, movers 47634197, 47566655 of 1713600 each x observers; c dt < |dy| < 2c dt reversed: rest 46, movers 30969, 16047
+[  47.3s] C Lorentz: departure true - ideal: rest |tau| <= 1.500 ticks, |rho| <= 1.500 px; movers |tau| <= 2.667, |rho| <= 1.667; not growing with distance (see results.json)
+[  47.3s] D lattice time: (|f|, |sigma|): {(0, 0): 26, (0, 2): 2, (1, 1): 60, (2, 0): 60, (3, 1): 40, (4, 0): 30, (5, 1): 12, (6, 0): 10}; rings with resting and moving members: 0 of 23; ratios moving/rest: ['1/6', '1/4', '1/2', '3/4', '5/6', '5/4', '3/2', '5/2']; nearest to 0.8660 is 5/6; T monotone over a day for 10 of 240 roots
+[  47.3s] E: distinct y-worldlines per class: {'rest (sigma = 0)': 126, 'moving, sigma = +1 (v = -1/4)': 56, 'moving, sigma = -1 (v = +1/4)': 56}; radar map event -> (t1, t2) collisions: see results.json
+[  47.3s] done: 47.3 s; results.json written

@@ -1,0 +1,2431 @@
+{
+ "unit_test_wal169_whole_ring_max_abs_diff": 0.0,
+ "packets": {
+  "P1": {
+   "start": 600.0,
+   "width": 30.0,
+   "cut_tail_inside": false,
+   "summary": {
+    "R0": {
+     "rule": "R0",
+     "cross_ticks": [
+      542,
+      983,
+      2124,
+      2464
+     ],
+     "turn_tick": 760,
+     "turn_place": 171.0067553480976,
+     "e_in_max": 0.9962755180303541,
+     "W_in_over_e_in_min": 0.10679017720749817,
+     "W_in_over_e_in_max": 0.831630012888234,
+     "W_in_over_e_in_at_turn": 0.8261088692217812,
+     "ticks_with_more_than_half_inside": [
+      541,
+      2497
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      0.28639158685804783,
+      0.831630012888234
+     ],
+     "W_total_over_squares_at_crossing": [
+      0.24192426253329288
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.23330750255408447,
+     "sum_W_in_all_ticks": 721.8027534746595,
+     "sum_W_out_all_ticks": 2047.8287479417781,
+     "squares_kept_to": 1.199040866595169e-14,
+     "start_side_out_final": 0.6857431845808536,
+     "start_side_out_max_after_turn": 0.9997937124006884,
+     "far_side_out_max": 1.2998176481381578e-23,
+     "edge_density_max": {
+      "e299": 0.006267924596032741,
+      "e300": 0.006267809871181683,
+      "em300": 3.7603013718941366e-26,
+      "em299": 3.778073715529724e-26
+     },
+     "final_mid_toward_start_side_positive": 394.5326171382223,
+     "final_width": 148.9022892076026,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.006267809871181683,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9998324542405436,
+       0.9984803560333608
+      ],
+      "at_tick_of_max_density": 0.003123558506637536
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.006267924596032741,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9997407764712518,
+       0.9875035616447593
+      ],
+      "at_tick_of_max_density": 0.008402424989881556
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.2461099453993703,
+      0.24192426253329288,
+      0.32190594190222316
+     ]
+    },
+    "R1": {
+     "rule": "R1",
+     "cross_ticks": [
+      542,
+      983,
+      2124,
+      2464
+     ],
+     "turn_tick": 760,
+     "turn_place": 170.9922617047294,
+     "e_in_max": 0.9963109766741948,
+     "W_in_over_e_in_min": -0.8316293480518258,
+     "W_in_over_e_in_max": -0.08691044833507335,
+     "W_in_over_e_in_at_turn": -0.8261038820978266,
+     "ticks_with_more_than_half_inside": [
+      541,
+      2497
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      -0.8316293480518258,
+      -0.2863950874660984
+     ],
+     "W_total_over_squares_at_crossing": [
+      -0.05300139356923326
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.0021705735088743774,
+     "sum_W_in_all_ticks": -721.8935659600631,
+     "sum_W_out_all_ticks": 2047.9019706716742,
+     "squares_kept_to": 1.2878587085651816e-14,
+     "start_side_out_final": 0.6912970870722249,
+     "start_side_out_max_after_turn": 0.9998358673446116,
+     "far_side_out_max": 1.300109775134112e-23,
+     "edge_density_max": {
+      "e299": 0.006268221962388893,
+      "e300": 0.006268107218043943,
+      "em300": 4.5128346155704503e-26,
+      "em299": 4.448144068826773e-26
+     },
+     "final_mid_toward_start_side_positive": 394.55772659517015,
+     "final_width": 148.88789297797413,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.006268107218043943,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9999593753848155,
+       0.9997316411128321
+      ],
+      "at_tick_of_max_density": -0.0031247597232948185
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.006268221962388893,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.999924141415025,
+       0.9990823121281422
+      ],
+      "at_tick_of_max_density": -0.008403612347739243
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [
+      531,
+      988,
+      2057,
+      2509
+     ],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.1247584818111118,
+      -0.05300139356923326,
+      -0.24474300045542965
+     ]
+    },
+    "R2": {
+     "rule": "R2",
+     "cross_ticks": [
+      542,
+      983,
+      2124,
+      2464
+     ],
+     "turn_tick": 760,
+     "turn_place": 170.99226170472946,
+     "e_in_max": 0.99631097667419,
+     "W_in_over_e_in_min": 0.0869104483322366,
+     "W_in_over_e_in_max": 0.8316293480518233,
+     "W_in_over_e_in_at_turn": 0.8261038820978556,
+     "ticks_with_more_than_half_inside": [
+      541,
+      2497
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      0.2863950874658945,
+      0.8316293480518233
+     ],
+     "W_total_over_squares_at_crossing": [
+      0.24196006882699492
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.23341963325475734,
+     "sum_W_in_all_ticks": 721.893565960064,
+     "sum_W_out_all_ticks": 2047.901970671675,
+     "squares_kept_to": 1.2656542480726785e-14,
+     "start_side_out_final": 0.6912970870723205,
+     "start_side_out_max_after_turn": 0.9998358673446105,
+     "far_side_out_max": 1.3016354806427006e-23,
+     "edge_density_max": {
+      "e299": 0.006268221962381311,
+      "e300": 0.006268107218036621,
+      "em300": 7.524581624351544e-26,
+      "em299": 7.508555951295895e-26
+     },
+     "final_mid_toward_start_side_positive": 394.55772659517015,
+     "final_width": 148.8878929779742,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.006268107218036621,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9999593753847836,
+       0.9997316411130566
+      ],
+      "at_tick_of_max_density": -0.0031247597123212787
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.006268221962381311,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9990823121279839,
+       0.9999241414151281
+      ],
+      "at_tick_of_max_density": 0.008403612335520718
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.24614186319850523,
+      0.24196006882699492,
+      0.32209243159364187
+     ]
+    },
+    "R3a": {
+     "rule": "R3a",
+     "cross_ticks": [
+      542,
+      983,
+      2124,
+      2464
+     ],
+     "turn_tick": 760,
+     "turn_place": 170.99952021281047,
+     "e_in_max": 0.9962937991823252,
+     "W_in_over_e_in_min": 0.10163001151484734,
+     "W_in_over_e_in_max": 0.8316207602048372,
+     "W_in_over_e_in_at_turn": 0.8261141856621917,
+     "ticks_with_more_than_half_inside": [
+      541,
+      2497
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      0.2863930910307139,
+      0.8316207602048372
+     ],
+     "W_total_over_squares_at_crossing": [
+      0.2418726806693523
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.23336440825854643,
+     "sum_W_in_all_ticks": 721.8647656773716,
+     "sum_W_out_all_ticks": 2047.8310613416197,
+     "squares_kept_to": 1.354472090042691e-14,
+     "start_side_out_final": 0.6832460458743979,
+     "start_side_out_max_after_turn": 0.9998140502630717,
+     "far_side_out_max": 1.8450417901646997e-23,
+     "edge_density_max": {
+      "e299": 0.006267872300844093,
+      "e300": 0.00626775757492239,
+      "em300": 4.3762720071094526e-26,
+      "em299": 4.908649961919028e-26
+     },
+     "final_mid_toward_start_side_positive": 394.5484466227209,
+     "final_width": 148.89651720229043,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.00626775757492239,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9987359895054022,
+       0.9982542825656576
+      ],
+      "at_tick_of_max_density": -0.007515158650313319
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.006267872300844093,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9986810868285241,
+       0.9965149202341125
+      ],
+      "at_tick_of_max_density": 0.008402860954459274
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.24611021794803334,
+      0.2418726806693523,
+      0.3219187780913524
+     ]
+    },
+    "R3b": {
+     "rule": "R3b",
+     "cross_ticks": [
+      542,
+      983,
+      2124,
+      2464
+     ],
+     "turn_tick": 760,
+     "turn_place": 171.00675534809804,
+     "e_in_max": 0.996275518030347,
+     "W_in_over_e_in_min": 0.10679017721094972,
+     "W_in_over_e_in_max": 0.8316300128882194,
+     "W_in_over_e_in_at_turn": 0.8261088692217483,
+     "ticks_with_more_than_half_inside": [
+      541,
+      2497
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      0.2863915868580605,
+      0.8316300128882194
+     ],
+     "W_total_over_squares_at_crossing": [
+      0.24192426253355803
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.2333075025537217,
+     "sum_W_in_all_ticks": 721.8027534746603,
+     "sum_W_out_all_ticks": 2047.8287479417772,
+     "squares_kept_to": 1.2212453270876722e-14,
+     "start_side_out_final": 0.6857431845808034,
+     "start_side_out_max_after_turn": 0.9997937124006809,
+     "far_side_out_max": 1.3875259474986432e-23,
+     "edge_density_max": {
+      "e299": 0.00626792459603424,
+      "e300": 0.006267809871183257,
+      "em300": 6.64125083247307e-26,
+      "em299": 5.184667882631408e-26
+     },
+     "final_mid_toward_start_side_positive": 394.53261713821905,
+     "final_width": 148.90228920760228,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.006267809871183257,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9998324542403201,
+       0.998480356033339
+      ],
+      "at_tick_of_max_density": 0.003123558504502496
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.00626792459603424,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9997407764713152,
+       0.9875035616447785
+      ],
+      "at_tick_of_max_density": 0.008402424987734467
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.24610994539926745,
+      0.24192426253355803,
+      0.321905941902167
+     ]
+    },
+    "R4": {
+     "rule": "R4",
+     "cross_ticks": [
+      542,
+      983,
+      2124,
+      2464
+     ],
+     "turn_tick": 760,
+     "turn_place": 170.9922617047294,
+     "e_in_max": 0.9963109766741951,
+     "W_in_over_e_in_min": -0.8316293480518256,
+     "W_in_over_e_in_max": -0.08691044833507329,
+     "W_in_over_e_in_at_turn": -0.8261038820978267,
+     "ticks_with_more_than_half_inside": [
+      541,
+      2497
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      -0.8316293480518256,
+      -0.2863950874660983
+     ],
+     "W_total_over_squares_at_crossing": [
+      -0.053001393569233
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.0021705735088746007,
+     "sum_W_in_all_ticks": -721.893565960062,
+     "sum_W_out_all_ticks": 2047.9019706716713,
+     "squares_kept_to": 9.325873406851315e-15,
+     "start_side_out_final": 0.6912970870722244,
+     "start_side_out_max_after_turn": 0.9998358673446114,
+     "far_side_out_max": 1.3001120514529858e-23,
+     "edge_density_max": {
+      "e299": 0.00626822196238889,
+      "e300": 0.006268107218043941,
+      "em300": 4.511979777768226e-26,
+      "em299": 4.4472896549975735e-26
+     },
+     "final_mid_toward_start_side_positive": 394.55772659516987,
+     "final_width": 148.88789297797422,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.006268107218043941,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9999593753848155,
+       0.9997316411128319
+      ],
+      "at_tick_of_max_density": -0.003124759723294373
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.00626822196238889,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9999241414150251,
+       0.9990823121281418
+      ],
+      "at_tick_of_max_density": -0.008403612347739188
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [
+      531,
+      988,
+      2057,
+      2509
+     ],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.12475848181111199,
+      -0.053001393569233,
+      -0.2447430004554296
+     ]
+    }
+   },
+   "density_comparisons": {
+    "R1_vs_R2": {
+     "max_abs_dens_diff": 6.698461230136843e-14,
+     "over_global_peak_pct": 1.3915151320473174e-10,
+     "over_per_tick_peak_pct_max": 1.261920890228707e-09,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      1.3915151320473174e-10,
+      1.2741711337894554e-10,
+      5.581340023087184e-11,
+      1.3797582093811746e-10,
+      9.979149831115995e-11,
+      9.683199708830331e-11,
+      1.0309695036189388e-10,
+      5.74363961069681e-11
+     ],
+     "first_1600_ticks_over_global_peak_pct": 1.3915151320473174e-10,
+     "sampled_every_100_first_1600_pct": 1.3742536271980226e-10
+    },
+    "R0_vs_R1": {
+     "max_abs_dens_diff": 0.005393885782551146,
+     "over_global_peak_pct": 11.20507147699274,
+     "over_per_tick_peak_pct_max": 58.718246995131175,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      0.03905990360986625,
+      0.16582878127668924,
+      0.5788015752707013,
+      3.465469062419145,
+      2.77178315238745,
+      9.445079247463996,
+      11.20507147699274,
+      5.526293848586396
+     ],
+     "first_1600_ticks_over_global_peak_pct": 0.2883917472310718,
+     "sampled_every_100_first_1600_pct": 0.2807678333887167
+    },
+    "R0_vs_R2": {
+     "max_abs_dens_diff": 0.005393885782549636,
+     "over_global_peak_pct": 11.205071476989607,
+     "over_per_tick_peak_pct_max": 58.71824699516262,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      0.03905990362975842,
+      0.165828781281583,
+      0.5788015752705319,
+      3.465469062419302,
+      2.7717831523878758,
+      9.445079247461962,
+      11.205071476989607,
+      5.526293848575809
+     ],
+     "first_1600_ticks_over_global_peak_pct": 0.28839174720904626,
+     "sampled_every_100_first_1600_pct": 0.28076783339756006
+    },
+    "R3a_vs_R0": {
+     "max_abs_dens_diff": 0.0038461821235348556,
+     "over_global_peak_pct": 7.989925509204297,
+     "over_per_tick_peak_pct_max": 42.421913718096604,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      0.02744642395067017,
+      0.12246184450432346,
+      0.42094500468896157,
+      2.518747426111806,
+      1.9359386229273567,
+      6.724504117873137,
+      7.989925509204297,
+      5.03458626164504
+     ],
+     "first_1600_ticks_over_global_peak_pct": 0.20092376749748284,
+     "sampled_every_100_first_1600_pct": 0.1974970744149678
+    },
+    "R3b_vs_R0": {
+     "max_abs_dens_diff": 5.6614435361979076e-14,
+     "over_global_peak_pct": 1.176088668604554e-10,
+     "over_per_tick_peak_pct_max": 9.577342188385052e-10,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      1.176088668604554e-10,
+      9.604640041666527e-11,
+      4.562722045119802e-11,
+      1.0216720751197362e-10,
+      8.602914193966592e-11,
+      7.667946045083605e-11,
+      1.027131611622175e-10,
+      4.8828616979484484e-11
+     ],
+     "first_1600_ticks_over_global_peak_pct": 1.176088668604554e-10,
+     "sampled_every_100_first_1600_pct": 1.0401227859398592e-10
+    },
+    "R3a_vs_R1": {
+     "max_abs_dens_diff": 0.0038870040098980332,
+     "over_global_peak_pct": 8.074727481838716,
+     "over_per_tick_peak_pct_max": 42.02287928357757,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      0.027613780828451825,
+      0.1174384448338249,
+      0.41551215470671143,
+      2.5011554224428036,
+      1.9703164440805645,
+      6.679467887757064,
+      8.074727481838716,
+      6.267573440872312
+     ],
+     "first_1600_ticks_over_global_peak_pct": 0.2046832149131754,
+     "sampled_every_100_first_1600_pct": 0.18511758672941192
+    },
+    "R3b_vs_R1": {
+     "max_abs_dens_diff": 0.005393885782549669,
+     "over_global_peak_pct": 11.205071476989675,
+     "over_per_tick_peak_pct_max": 58.71824699518125,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      0.03905990357177922,
+      0.16582878127485856,
+      0.5788015752623427,
+      3.465469062419498,
+      2.771783152398147,
+      9.445079247466461,
+      11.205071476989675,
+      5.526293848593718
+     ],
+     "first_1600_ticks_over_global_peak_pct": 0.2883917472484414,
+     "sampled_every_100_first_1600_pct": 0.28076783336677763
+    },
+    "R4_vs_R1": {
+     "max_abs_dens_diff": 1.457167719820518e-16,
+     "over_global_peak_pct": 3.027069743926417e-13,
+     "over_per_tick_peak_pct_max": 1.1994857058175743e-12,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      8.468587974079857e-14,
+      2.4504850307975755e-13,
+      2.594631209079786e-13,
+      2.0901195850920497e-13,
+      3.027069743926417e-13,
+      3.027069743926417e-13,
+      2.738777387361996e-13,
+      1.2252425153987877e-13
+     ],
+     "first_1600_ticks_over_global_peak_pct": 2.594631209079786e-13,
+     "sampled_every_100_first_1600_pct": 2.0180464959509445e-13
+    }
+   },
+   "meeting_relations": {
+    "R2_vs_R1": {
+     "max|w_a-w_b| outside": 9.518290832160464e-14,
+     "max|w_a+w_b| inside": 9.490928279832361e-14,
+     "max|w_a-w_b| inside": 0.09568911280782574,
+     "max|w_a+w_b| outside": 0.07515024979168203
+    },
+    "R4_vs_R1": {
+     "max|w_a-w_b| outside": 1.3877787807814457e-16,
+     "max|w_a+w_b| inside": 0.09568911280783174,
+     "max|w_a-w_b| inside": 1.3010426069826053e-16,
+     "max|w_a+w_b| outside": 0.07515024979169427
+    },
+    "R0_vs_R1": {
+     "max|w_a-w_b| outside": 0.005729225822068843,
+     "max|w_a+w_b| inside": 0.005115901530179244,
+     "max|w_a-w_b| inside": 0.09568700903242378,
+     "max|w_a+w_b| outside": 0.07516937698835843
+    }
+   }
+  },
+  "P2_slower": {
+   "start": 450.0,
+   "width": 30.0,
+   "cut_tail_inside": false,
+   "summary": {
+    "R0": {
+     "rule": "R0",
+     "cross_ticks": [
+      257,
+      559
+     ],
+     "turn_tick": 401,
+     "turn_place": 227.5379423421351,
+     "e_in_max": 0.9493462639658619,
+     "W_in_over_e_in_min": 0.21887129913060396,
+     "W_in_over_e_in_max": 0.7725650649731653,
+     "W_in_over_e_in_at_turn": 0.7585240549406627,
+     "ticks_with_more_than_half_inside": [
+      254,
+      4091
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      0.4101535382637254,
+      0.7687834563943724
+     ],
+     "W_total_over_squares_at_crossing": [
+      0.3429048046310719
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.3334741416350105,
+     "sum_W_in_all_ticks": 941.0035826672561,
+     "sum_W_out_all_ticks": 1769.0753080504126,
+     "squares_kept_to": 4.6629367034256575e-15,
+     "start_side_out_final": 0.6018693387577894,
+     "start_side_out_max_after_turn": 0.9327068415086499,
+     "far_side_out_max": 5.236959623926828e-13,
+     "edge_density_max": {
+      "e299": 0.007326730324250653,
+      "e300": 0.007331571197264672,
+      "em300": 1.762815271009376e-14,
+      "em299": 1.224585862782668e-14
+     },
+     "final_mid_toward_start_side_positive": 331.7645270080934,
+     "final_width": 91.31989966082678,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.007331571197264672,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9993676304192848,
+       0.9998180864199303
+      ],
+      "at_tick_of_max_density": 0.20037024823199337
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.007326730324250653,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9989127234679844,
+       0.9999544979942344
+      ],
+      "at_tick_of_max_density": 0.18887928521206307
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.3603325642806953,
+      0.3429048046310719,
+      0.4494447796916949
+     ]
+    },
+    "R1": {
+     "rule": "R1",
+     "cross_ticks": [
+      257,
+      559,
+      1265,
+      1278
+     ],
+     "turn_tick": 401,
+     "turn_place": 227.4893112482424,
+     "e_in_max": 0.9505582892111089,
+     "W_in_over_e_in_min": -0.7716836492599933,
+     "W_in_over_e_in_max": -0.24239262227121405,
+     "W_in_over_e_in_at_turn": -0.7627035983984148,
+     "ticks_with_more_than_half_inside": [
+      254,
+      1379
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      -0.7716836492599933,
+      -0.41017577087875035
+     ],
+     "W_total_over_squares_at_crossing": [
+      -0.09600051438427694
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.0019581977028041713,
+     "sum_W_in_all_ticks": -937.1720756752853,
+     "sum_W_out_all_ticks": 1770.5241220981472,
+     "squares_kept_to": 4.440892098500626e-15,
+     "start_side_out_final": 0.6074652700425638,
+     "start_side_out_max_after_turn": 0.9350301709218932,
+     "far_side_out_max": 4.1854078809095366e-30,
+     "edge_density_max": {
+      "e299": 0.007511900322486644,
+      "e300": 0.0074656767826452525,
+      "em300": 3.1168769893840596e-32,
+      "em299": 3.095993657299229e-32
+     },
+     "final_mid_toward_start_side_positive": 339.52951359937634,
+     "final_width": 88.58936353872741,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.0074656767826452525,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9988225910904869,
+       0.9985222019294266
+      ],
+      "at_tick_of_max_density": -0.14152876582903656
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.007511900322486644,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9984328330475295,
+       0.9989706422560966
+      ],
+      "at_tick_of_max_density": -0.19548729079250293
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [
+      244,
+      556,
+      1143,
+      1356
+     ],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.18564869437858808,
+      -0.09600051438427694,
+      -0.3627026580554307
+     ]
+    },
+    "R2": {
+     "rule": "R2",
+     "cross_ticks": [
+      257,
+      559,
+      1265,
+      1277
+     ],
+     "turn_tick": 401,
+     "turn_place": 227.48979435853735,
+     "e_in_max": 0.9505607855614625,
+     "W_in_over_e_in_min": 0.24459269429206026,
+     "W_in_over_e_in_max": 0.7717303255070795,
+     "W_in_over_e_in_at_turn": 0.7626782824642269,
+     "ticks_with_more_than_half_inside": [
+      254,
+      1379
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      0.4099003874018738,
+      0.7717303255070795
+     ],
+     "W_total_over_squares_at_crossing": [
+      0.34577458597615085
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.32706815801597494,
+     "sum_W_in_all_ticks": 937.1667797487,
+     "sum_W_out_all_ticks": 1770.5243189660268,
+     "squares_kept_to": 4.884981308350689e-15,
+     "start_side_out_final": 0.607484926966873,
+     "start_side_out_max_after_turn": 0.935015537699317,
+     "far_side_out_max": 4.109638201164865e-08,
+     "edge_density_max": {
+      "e299": 0.0075165452720437256,
+      "e300": 0.007464899918315037,
+      "em300": 1.4766429112398578e-09,
+      "em299": 1.476656874343241e-09
+     },
+     "final_mid_toward_start_side_positive": 339.53533636917723,
+     "final_width": 88.58945715276695,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.007464899918315037,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9987488252753755,
+       0.9985173538309517
+      ],
+      "at_tick_of_max_density": -0.14024981545923815
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.0075165452720437256,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9989361171720359,
+       0.9982656865171167
+      ],
+      "at_tick_of_max_density": 0.19556147662473436
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.365886710853947,
+      0.34577458597615085,
+      0.4376013606736178
+     ]
+    },
+    "R3a": {
+     "rule": "R3a",
+     "cross_ticks": [
+      257,
+      559
+     ],
+     "turn_tick": 401,
+     "turn_place": 227.50697466170834,
+     "e_in_max": 0.948454300935929,
+     "W_in_over_e_in_min": 0.21758972622217848,
+     "W_in_over_e_in_max": 0.7825956039788853,
+     "W_in_over_e_in_at_turn": 0.7603415019868435,
+     "ticks_with_more_than_half_inside": [
+      254,
+      1342
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      0.411065949641955,
+      0.7717737816778218
+     ],
+     "W_total_over_squares_at_crossing": [
+      0.3413381439620721
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.3322504154004403,
+     "sum_W_in_all_ticks": 941.072665820051,
+     "sum_W_out_all_ticks": 1767.628512562853,
+     "squares_kept_to": 4.6629367034256575e-15,
+     "start_side_out_final": 0.5841482381924107,
+     "start_side_out_max_after_turn": 0.9294245956146691,
+     "far_side_out_max": 2.0656026329798884e-08,
+     "edge_density_max": {
+      "e299": 0.007341035048364211,
+      "e300": 0.007323616930503131,
+      "em300": 7.418905906817428e-10,
+      "em299": 7.418964044638185e-10
+     },
+     "final_mid_toward_start_side_positive": 338.7525735787977,
+     "final_width": 86.69118251520807,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.007323616930503131,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9990485601092537,
+       0.998695051162478
+      ],
+      "at_tick_of_max_density": -0.1567306599858126
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.007341035048364211,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9979106132326535,
+       0.9961192885809008
+      ],
+      "at_tick_of_max_density": 0.14777415369748448
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.35993616016538127,
+      0.3413381439620721,
+      0.4431733429119027
+     ]
+    },
+    "R3b": {
+     "rule": "R3b",
+     "cross_ticks": [
+      257,
+      559
+     ],
+     "turn_tick": 401,
+     "turn_place": 227.53763284166638,
+     "e_in_max": 0.9493379881724491,
+     "W_in_over_e_in_min": 0.22130046378772392,
+     "W_in_over_e_in_max": 0.7724355688839235,
+     "W_in_over_e_in_at_turn": 0.7585359588234887,
+     "ticks_with_more_than_half_inside": [
+      254,
+      4091
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      0.40995509966251914,
+      0.7687884937332203
+     ],
+     "W_total_over_squares_at_crossing": [
+      0.34289417948642104
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.3333856174296898,
+     "sum_W_in_all_ticks": 940.9990294634622,
+     "sum_W_out_all_ticks": 1769.0713492828627,
+     "squares_kept_to": 3.774758283725532e-15,
+     "start_side_out_final": 0.6019457132155774,
+     "start_side_out_max_after_turn": 0.9326605180196123,
+     "far_side_out_max": 2.8440488548217222e-08,
+     "edge_density_max": {
+      "e299": 0.007319007379068118,
+      "e300": 0.00732378457241198,
+      "em300": 1.4522040584281578e-09,
+      "em299": 1.2288253658830388e-09
+     },
+     "final_mid_toward_start_side_positive": 331.7758783197142,
+     "final_width": 91.31650671625565,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.00732378457241198,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9994034314335205,
+       0.9998006090568409
+      ],
+      "at_tick_of_max_density": 0.19977710080543792
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.007319007379068118,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9989738284468478,
+       0.9999633828627142
+      ],
+      "at_tick_of_max_density": 0.18832465256534214
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.36041752226501744,
+      0.34289417948642104,
+      0.4494631456946391
+     ]
+    },
+    "R4": {
+     "rule": "R4",
+     "cross_ticks": [
+      257,
+      559,
+      1265,
+      1278
+     ],
+     "turn_tick": 401,
+     "turn_place": 227.48931124824233,
+     "e_in_max": 0.950558289211109,
+     "W_in_over_e_in_min": -0.7716836492599937,
+     "W_in_over_e_in_max": -0.24239262227121403,
+     "W_in_over_e_in_at_turn": -0.7627035983984152,
+     "ticks_with_more_than_half_inside": [
+      254,
+      1379
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      -0.7716836492599937,
+      -0.41017577087875007
+     ],
+     "W_total_over_squares_at_crossing": [
+      -0.0960005143842765
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.001958197702804589,
+     "sum_W_in_all_ticks": -937.1720756752736,
+     "sum_W_out_all_ticks": 1770.524122098126,
+     "squares_kept_to": 2.0872192862952943e-14,
+     "start_side_out_final": 0.6074652700425646,
+     "start_side_out_max_after_turn": 0.9350301709218933,
+     "far_side_out_max": 4.067053643928679e-30,
+     "edge_density_max": {
+      "e299": 0.007511900322486394,
+      "e300": 0.007465676782645253,
+      "em300": 2.749539431072265e-32,
+      "em299": 2.4477421512316298e-32
+     },
+     "final_mid_toward_start_side_positive": 339.5295135993766,
+     "final_width": 88.5893635387277,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.007465676782645253,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9988225910904875,
+       0.9985222019294273
+      ],
+      "at_tick_of_max_density": -0.14152876582903678
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.007511900322486394,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9984328330475288,
+       0.998970642256097
+      ],
+      "at_tick_of_max_density": -0.19548729079249663
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [
+      244,
+      556,
+      1143,
+      1356
+     ],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.18564869437858839,
+      -0.0960005143842765,
+      -0.3627026580554302
+     ]
+    }
+   },
+   "density_comparisons": {
+    "R1_vs_R2": {
+     "max_abs_dens_diff": 1.8209469717766352e-05,
+     "over_global_peak_pct": 0.04965990702401217,
+     "over_per_tick_peak_pct_max": 0.18597944275751385,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      0.044961386195465095,
+      0.041042129419995424,
+      0.04208268601485028,
+      0.03825356198753356,
+      0.04703879379400139,
+      0.04965990702401217,
+      0.04376407546109988,
+      0.018928632979130434
+     ],
+     "first_1600_ticks_over_global_peak_pct": 0.044961386195465095,
+     "sampled_every_100_first_1600_pct": 0.04456817229374196
+    },
+    "R0_vs_R1": {
+     "max_abs_dens_diff": 0.020383689472126123,
+     "over_global_peak_pct": 55.5893246580651,
+     "over_per_tick_peak_pct_max": 188.9967662481859,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      7.06120708931576,
+      21.89488948661914,
+      32.727791584645075,
+      37.56010672632816,
+      48.72312884471051,
+      45.934135151746005,
+      55.5893246580651,
+      23.828788531981694
+     ],
+     "first_1600_ticks_over_global_peak_pct": 28.764484769545817,
+     "sampled_every_100_first_1600_pct": 23.0888981852477
+    },
+    "R0_vs_R2": {
+     "max_abs_dens_diff": 0.020387157730570444,
+     "over_global_peak_pct": 55.59878310987891,
+     "over_per_tick_peak_pct_max": 189.00095673548566,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      7.064929114552275,
+      21.90149196506816,
+      32.727390305600835,
+      37.5571500802713,
+      48.722465768075146,
+      45.9354667447623,
+      55.59878310987891,
+      23.836880752939106
+     ],
+     "first_1600_ticks_over_global_peak_pct": 28.7682085254181,
+     "sampled_every_100_first_1600_pct": 23.08466134745633
+    },
+    "R3a_vs_R0": {
+     "max_abs_dens_diff": 0.019335329769083306,
+     "over_global_peak_pct": 52.730293275617285,
+     "over_per_tick_peak_pct_max": 188.41038743673113,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      5.070717782007038,
+      15.722651574497831,
+      26.740883521595734,
+      33.183570356023225,
+      40.0899601801031,
+      48.51314419829609,
+      52.730293275617285,
+      43.0477920122985
+     ],
+     "first_1600_ticks_over_global_peak_pct": 21.481461919806545,
+     "sampled_every_100_first_1600_pct": 16.75844050641291
+    },
+    "R3b_vs_R0": {
+     "max_abs_dens_diff": 1.8561427728137903e-05,
+     "over_global_peak_pct": 0.05061974837811567,
+     "over_per_tick_peak_pct_max": 0.1787733215477169,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      0.03818747795944353,
+      0.03430377374169551,
+      0.03198323061299217,
+      0.039901611320806635,
+      0.03770404610823736,
+      0.04225311600743976,
+      0.05061974837811567,
+      0.020172793861366445
+     ],
+     "first_1600_ticks_over_global_peak_pct": 0.03818747795944353,
+     "sampled_every_100_first_1600_pct": 0.032358572596968886
+    },
+    "R3a_vs_R1": {
+     "max_abs_dens_diff": 0.01795912342172153,
+     "over_global_peak_pct": 48.977175787019476,
+     "over_per_tick_peak_pct_max": 186.88576969832204,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      5.378024394646308,
+      15.466023604256588,
+      26.420347690094758,
+      31.67725166855488,
+      38.4644816538057,
+      44.970921360495666,
+      48.977175787019476,
+      19.731756342001187
+     ],
+     "first_1600_ticks_over_global_peak_pct": 20.959029280872038,
+     "sampled_every_100_first_1600_pct": 19.486931852025602
+    },
+    "R3b_vs_R1": {
+     "max_abs_dens_diff": 0.020383846247718336,
+     "over_global_peak_pct": 55.589752208205425,
+     "over_per_tick_peak_pct_max": 188.99395678253262,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      7.055323171304408,
+      21.892782375847876,
+      32.72970975873485,
+      37.5583785889129,
+      48.71216261732775,
+      45.92733210425944,
+      55.589752208205425,
+      23.828844953572656
+     ],
+     "first_1600_ticks_over_global_peak_pct": 28.766498226548606,
+     "sampled_every_100_first_1600_pct": 23.091984810509388
+    },
+    "R4_vs_R1": {
+     "max_abs_dens_diff": 5.689893001203927e-16,
+     "over_global_peak_pct": 1.5517176600737636e-12,
+     "over_per_tick_peak_pct_max": 4.349588765633307e-12,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      4.163144941661317e-13,
+      4.3523788026459223e-13,
+      5.960866621015068e-13,
+      8.089747557091877e-13,
+      1.1259414728584017e-12,
+      1.5327942739753032e-12,
+      1.5517176600737636e-12,
+      9.840160771199476e-13
+     ],
+     "first_1600_ticks_over_global_peak_pct": 5.203931177076646e-13,
+     "sampled_every_100_first_1600_pct": 4.4943041983843764e-13
+    }
+   },
+   "meeting_relations": {
+    "R2_vs_R1": {
+     "max|w_a-w_b| outside": 1.940267414786423e-05,
+     "max|w_a+w_b| inside": 1.7994276857236265e-05,
+     "max|w_a-w_b| inside": 0.07197512429703398,
+     "max|w_a+w_b| outside": 0.05246313164990151
+    },
+    "R4_vs_R1": {
+     "max|w_a-w_b| outside": 5.828670879282072e-16,
+     "max|w_a+w_b| inside": 0.07197767099167349,
+     "max|w_a-w_b| inside": 5.204170427930421e-16,
+     "max|w_a+w_b| outside": 0.05246813607551308
+    },
+    "R0_vs_R1": {
+     "max|w_a-w_b| outside": 0.020483934475614782,
+     "max|w_a+w_b| inside": 0.01911630009284718,
+     "max|w_a-w_b| inside": 0.07196734793522831,
+     "max|w_a+w_b| outside": 0.052487028440899454
+    }
+   }
+  },
+  "P2c_slower_cut": {
+   "start": 450.0,
+   "width": 30.0,
+   "cut_tail_inside": true,
+   "summary": {
+    "R0": {
+     "rule": "R0",
+     "cross_ticks": [
+      257,
+      559
+     ],
+     "turn_tick": 401,
+     "turn_place": 227.53797835621577,
+     "e_in_max": 0.9493286857902151,
+     "W_in_over_e_in_min": 0.2194156425665575,
+     "W_in_over_e_in_max": 0.7725159303256276,
+     "W_in_over_e_in_at_turn": 0.7585110347087514,
+     "ticks_with_more_than_half_inside": [
+      254,
+      4091
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      0.41006086818649456,
+      0.7687982679874324
+     ],
+     "W_total_over_squares_at_crossing": [
+      0.34283907466184727
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.3334107593180398,
+     "sum_W_in_all_ticks": 940.99918461278,
+     "sum_W_out_all_ticks": 1769.0709216367343,
+     "squares_kept_to": 3.9968028886505635e-15,
+     "start_side_out_final": 0.6019071371816366,
+     "start_side_out_max_after_turn": 0.9326814000783608,
+     "far_side_out_max": 1.4182048420787583e-08,
+     "edge_density_max": {
+      "e299": 0.0073229106243531145,
+      "e300": 0.007327282956217455,
+      "em300": 7.261557536392334e-10,
+      "em299": 6.128460167033882e-10
+     },
+     "final_mid_toward_start_side_positive": 331.76746502818975,
+     "final_width": 91.32068151594055,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.007327282956217455,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9993747930175293,
+       0.9998075985980236
+      ],
+      "at_tick_of_max_density": 0.20018112403912733
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.0073229106243531145,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9989619804215049,
+       0.9999574501195996
+      ],
+      "at_tick_of_max_density": 0.18273550713640999
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.36040509590315445,
+      0.34283907466184727,
+      0.4494168329534231
+     ]
+    },
+    "R1": {
+     "rule": "R1",
+     "cross_ticks": [
+      257,
+      559,
+      1265,
+      1277
+     ],
+     "turn_tick": 401,
+     "turn_place": 227.48915074077087,
+     "e_in_max": 0.9505657516245185,
+     "W_in_over_e_in_min": -0.7717601111547184,
+     "W_in_over_e_in_max": -0.24541766570837506,
+     "W_in_over_e_in_at_turn": -0.7626794818702166,
+     "ticks_with_more_than_half_inside": [
+      254,
+      1379
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      -0.7717601111547184,
+      -0.4100211559972799
+     ],
+     "W_total_over_squares_at_crossing": [
+      -0.09593291317952866
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.0019964119337360646,
+     "sum_W_in_all_ticks": -937.1706075924355,
+     "sum_W_out_all_ticks": 1770.5217980922387,
+     "squares_kept_to": 4.6629367034256575e-15,
+     "start_side_out_final": 0.6074916132539636,
+     "start_side_out_max_after_turn": 0.9350125142422061,
+     "far_side_out_max": 1.4182022910355998e-08,
+     "edge_density_max": {
+      "e299": 0.00751236924602818,
+      "e300": 0.0074620198955165995,
+      "em300": 7.255388631955144e-10,
+      "em299": 6.123332338725854e-10
+     },
+     "final_mid_toward_start_side_positive": 339.53365928493605,
+     "final_width": 88.59049671711811,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.0074620198955165995,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9988118545834798,
+       0.9984473148383887
+      ],
+      "at_tick_of_max_density": -0.1409393537516136
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.00751236924602818,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9982954062695062,
+       0.9989433571192886
+      ],
+      "at_tick_of_max_density": -0.19479637265086844
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [
+      244,
+      556,
+      1143,
+      1356
+     ],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.18558054636425475,
+      -0.09593291317952866,
+      -0.3626992877285319
+     ]
+    },
+    "R2": {
+     "rule": "R2",
+     "cross_ticks": [
+      257,
+      559,
+      1265,
+      1277
+     ],
+     "turn_tick": 401,
+     "turn_place": 227.48915074077087,
+     "e_in_max": 0.9505657516245185,
+     "W_in_over_e_in_min": 0.24541766570837506,
+     "W_in_over_e_in_max": 0.7717601111547184,
+     "W_in_over_e_in_at_turn": 0.7626794818702166,
+     "ticks_with_more_than_half_inside": [
+      254,
+      1379
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      0.4100211559972799,
+      0.7717601111547184
+     ],
+     "W_total_over_squares_at_crossing": [
+      0.3458824041333521
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.32701606071098466,
+     "sum_W_in_all_ticks": 937.1706075924355,
+     "sum_W_out_all_ticks": 1770.5217980922387,
+     "squares_kept_to": 4.6629367034256575e-15,
+     "start_side_out_final": 0.6074916132539636,
+     "start_side_out_max_after_turn": 0.9350125142422061,
+     "far_side_out_max": 1.4182022910355998e-08,
+     "edge_density_max": {
+      "e299": 0.00751236924602818,
+      "e300": 0.0074620198955165995,
+      "em300": 7.255388631955144e-10,
+      "em299": 6.123332338725854e-10
+     },
+     "final_mid_toward_start_side_positive": 339.53365928493605,
+     "final_width": 88.59049671711811,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.0074620198955165995,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9988118545834798,
+       0.9984473148383887
+      ],
+      "at_tick_of_max_density": -0.1409393537516136
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.00751236924602818,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9989433571192886,
+       0.9982954062695062
+      ],
+      "at_tick_of_max_density": 0.19479637265086844
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.36582841616099354,
+      0.3458824041333521,
+      0.4376819220377555
+     ]
+    },
+    "R3a": {
+     "rule": "R3a",
+     "cross_ticks": [
+      257,
+      559
+     ],
+     "turn_tick": 401,
+     "turn_place": 227.50687253382242,
+     "e_in_max": 0.9484465442514477,
+     "W_in_over_e_in_min": 0.2194062199439768,
+     "W_in_over_e_in_max": 0.7824987862268719,
+     "W_in_over_e_in_at_turn": 0.7603277595261522,
+     "ticks_with_more_than_half_inside": [
+      254,
+      1341
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      0.41109830554029236,
+      0.7718017236901632
+     ],
+     "W_total_over_squares_at_crossing": [
+      0.3412419089555956
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.33225482229583636,
+     "sum_W_in_all_ticks": 941.0741475794931,
+     "sum_W_out_all_ticks": 1767.6278407281839,
+     "squares_kept_to": 4.440892098500626e-15,
+     "start_side_out_final": 0.5841198170695266,
+     "start_side_out_max_after_turn": 0.9294143612118791,
+     "far_side_out_max": 1.4201484047268536e-08,
+     "edge_density_max": {
+      "e299": 0.0073421201434459,
+      "e300": 0.0073246777464359425,
+      "em300": 7.774070619965198e-10,
+      "em299": 6.231875231934866e-10
+     },
+     "final_mid_toward_start_side_positive": 338.7498206472181,
+     "final_width": 86.6944033322767,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.0073246777464359425,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9989581274553807,
+       0.9987153605545694
+      ],
+      "at_tick_of_max_density": -0.15752960752669845
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.0073421201434459,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9979229293630716,
+       0.9961226632771631
+      ],
+      "at_tick_of_max_density": 0.1478387297754977
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.35994426484213204,
+      0.3412419089555956,
+      0.44319482797639737
+     ]
+    },
+    "R3b": {
+     "rule": "R3b",
+     "cross_ticks": [
+      257,
+      559
+     ],
+     "turn_tick": 401,
+     "turn_place": 227.53797835621577,
+     "e_in_max": 0.9493286857902151,
+     "W_in_over_e_in_min": 0.21941564256655752,
+     "W_in_over_e_in_max": 0.7725159303256276,
+     "W_in_over_e_in_at_turn": 0.7585110347087514,
+     "ticks_with_more_than_half_inside": [
+      254,
+      4091
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      0.41006086818649456,
+      0.7687982679874324
+     ],
+     "W_total_over_squares_at_crossing": [
+      0.3428390746618472
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.3334107593180398,
+     "sum_W_in_all_ticks": 940.99918461278,
+     "sum_W_out_all_ticks": 1769.0709216367343,
+     "squares_kept_to": 3.9968028886505635e-15,
+     "start_side_out_final": 0.6019071371816366,
+     "start_side_out_max_after_turn": 0.9326814000783608,
+     "far_side_out_max": 1.4182048420787583e-08,
+     "edge_density_max": {
+      "e299": 0.0073229106243531145,
+      "e300": 0.007327282956217455,
+      "em300": 7.261557536392334e-10,
+      "em299": 6.128460167033882e-10
+     },
+     "final_mid_toward_start_side_positive": 331.76746502818975,
+     "final_width": 91.32068151594055,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.007327282956217455,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9993747930175293,
+       0.9998075985980236
+      ],
+      "at_tick_of_max_density": 0.20018112403912733
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.0073229106243531145,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.998961980421505,
+       0.9999574501195996
+      ],
+      "at_tick_of_max_density": 0.18273550713640999
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.36040509590315445,
+      0.3428390746618472,
+      0.44941683295342305
+     ]
+    },
+    "R4": {
+     "rule": "R4",
+     "cross_ticks": [
+      257,
+      559,
+      1265,
+      1277
+     ],
+     "turn_tick": 401,
+     "turn_place": 227.48915074077075,
+     "e_in_max": 0.9505657516245186,
+     "W_in_over_e_in_min": -0.7717601111547191,
+     "W_in_over_e_in_max": -0.245417665708375,
+     "W_in_over_e_in_at_turn": -0.762679481870217,
+     "ticks_with_more_than_half_inside": [
+      254,
+      1379
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      -0.7717601111547191,
+      -0.4100211559972794
+     ],
+     "W_total_over_squares_at_crossing": [
+      -0.09593291317952825
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.0019964119337363994,
+     "sum_W_in_all_ticks": -937.1706075924233,
+     "sum_W_out_all_ticks": 1770.5217980922162,
+     "squares_kept_to": 2.1649348980190553e-14,
+     "start_side_out_final": 0.6074916132539645,
+     "start_side_out_max_after_turn": 0.9350125142422065,
+     "far_side_out_max": 1.4182022910351697e-08,
+     "edge_density_max": {
+      "e299": 0.007512369246027907,
+      "e300": 0.007462019895516601,
+      "em300": 7.255388631926227e-10,
+      "em299": 6.123332338696436e-10
+     },
+     "final_mid_toward_start_side_positive": 339.5336592849364,
+     "final_width": 88.59049671711841,
+     "edge_place_right_edge_x300": {
+      "max_density": 0.007462019895516601,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9988118545834805,
+       0.9984473148383894
+      ],
+      "at_tick_of_max_density": -0.14093935375161362
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 0.007512369246027907,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9982954062695056,
+       0.9989433571192885
+      ],
+      "at_tick_of_max_density": -0.19479637265086186
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [
+      244,
+      556,
+      1143,
+      1356
+     ],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.18558054636425497,
+      -0.09593291317952825,
+      -0.3626992877285313
+     ]
+    }
+   },
+   "density_comparisons": {
+    "R1_vs_R2": {
+     "max_abs_dens_diff": 0.0,
+     "over_global_peak_pct": 0.0,
+     "over_per_tick_peak_pct_max": 0.0,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "first_1600_ticks_over_global_peak_pct": 0.0,
+     "sampled_every_100_first_1600_pct": 0.0
+    },
+    "R0_vs_R1": {
+     "max_abs_dens_diff": 0.020385754986017,
+     "over_global_peak_pct": 55.596645239769636,
+     "over_per_tick_peak_pct_max": 188.9889502097949,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      7.061670242755387,
+      21.898355032614575,
+      32.72776945537111,
+      37.55698302895706,
+      48.718659332412244,
+      45.9364606493117,
+      55.596645239769636,
+      23.8380346967509
+     ],
+     "first_1600_ticks_over_global_peak_pct": 28.764424326768776,
+     "sampled_every_100_first_1600_pct": 23.095773061351714
+    },
+    "R0_vs_R2": {
+     "max_abs_dens_diff": 0.020385754986017,
+     "over_global_peak_pct": 55.596645239769636,
+     "over_per_tick_peak_pct_max": 188.9889502097949,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      7.061670242755387,
+      21.898355032614575,
+      32.72776945537111,
+      37.55698302895706,
+      48.718659332412244,
+      45.9364606493117,
+      55.596645239769636,
+      23.8380346967509
+     ],
+     "first_1600_ticks_over_global_peak_pct": 28.764424326768776,
+     "sampled_every_100_first_1600_pct": 23.095773061351714
+    },
+    "R3a_vs_R0": {
+     "max_abs_dens_diff": 0.019337001560743583,
+     "over_global_peak_pct": 52.73645329844033,
+     "over_per_tick_peak_pct_max": 188.40373567010454,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      5.0545083054554985,
+      15.719301479829513,
+      26.73748284392011,
+      33.17947943416407,
+      40.090953354558714,
+      48.50984137442552,
+      52.73645329844033,
+      43.045020626439594
+     ],
+     "first_1600_ticks_over_global_peak_pct": 21.479524203580652,
+     "sampled_every_100_first_1600_pct": 16.755970352075533
+    },
+    "R3b_vs_R0": {
+     "max_abs_dens_diff": 0.0,
+     "over_global_peak_pct": 0.0,
+     "over_per_tick_peak_pct_max": 0.0,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "first_1600_ticks_over_global_peak_pct": 0.0,
+     "sampled_every_100_first_1600_pct": 0.0
+    },
+    "R3a_vs_R1": {
+     "max_abs_dens_diff": 0.01796126396751034,
+     "over_global_peak_pct": 48.98450028191155,
+     "over_per_tick_peak_pct_max": 186.8815032875235,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      5.379923616448587,
+      15.465630613522578,
+      26.42107792550428,
+      31.67550837652442,
+      38.46275550879755,
+      44.97636894043697,
+      48.98450028191155,
+      19.71402198118758
+     ],
+     "first_1600_ticks_over_global_peak_pct": 20.960087666231843,
+     "sampled_every_100_first_1600_pct": 19.495235294693043
+    },
+    "R3b_vs_R1": {
+     "max_abs_dens_diff": 0.020385754986017,
+     "over_global_peak_pct": 55.596645239769636,
+     "over_per_tick_peak_pct_max": 188.9889502097949,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      7.061670242755387,
+      21.898355032614575,
+      32.72776945537111,
+      37.55698302895706,
+      48.718659332412244,
+      45.9364606493117,
+      55.596645239769636,
+      23.8380346967509
+     ],
+     "first_1600_ticks_over_global_peak_pct": 28.764424326768776,
+     "sampled_every_100_first_1600_pct": 23.095773061351714
+    },
+    "R4_vs_R1": {
+     "max_abs_dens_diff": 6.036837696399289e-16,
+     "over_global_peak_pct": 1.6463845661197897e-12,
+     "over_per_tick_peak_pct_max": 4.51375213843468e-12,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      3.784792106022505e-13,
+      4.257891119275318e-13,
+      6.434146580238259e-13,
+      7.853443619996698e-13,
+      1.2205954541922578e-12,
+      1.6463845661197897e-12,
+      1.5896126845294521e-12,
+      9.41467036373098e-13
+     ],
+     "first_1600_ticks_over_global_peak_pct": 5.014849540479819e-13,
+     "sampled_every_100_first_1600_pct": 4.68368023120285e-13
+    }
+   },
+   "meeting_relations": {
+    "R2_vs_R1": {
+     "max|w_a-w_b| outside": 0.0,
+     "max|w_a+w_b| inside": 0.0,
+     "max|w_a-w_b| inside": 0.07197472880758622,
+     "max|w_a+w_b| outside": 0.05246332234788434
+    },
+    "R4_vs_R1": {
+     "max|w_a-w_b| outside": 5.93275428784068e-16,
+     "max|w_a+w_b| inside": 0.07197472880758618,
+     "max|w_a-w_b| inside": 5.342948306008566e-16,
+     "max|w_a+w_b| outside": 0.05246332234788424
+    },
+    "R0_vs_R1": {
+     "max|w_a-w_b| outside": 0.02048586443759043,
+     "max|w_a+w_b| inside": 0.019115419692668435,
+     "max|w_a-w_b| inside": 0.0719643783014901,
+     "max|w_a+w_b| outside": 0.05248872890343095
+    }
+   }
+  },
+  "P3_other_side": {
+   "start": -600.0,
+   "width": 30.0,
+   "cut_tail_inside": false,
+   "summary": {
+    "R0": {
+     "rule": "R0",
+     "cross_ticks": [
+      542,
+      983,
+      2124,
+      2464
+     ],
+     "turn_tick": 760,
+     "turn_place": 171.00675534809758,
+     "e_in_max": 0.9962755180303541,
+     "W_in_over_e_in_min": 0.1067901772074974,
+     "W_in_over_e_in_max": 0.831630012888234,
+     "W_in_over_e_in_at_turn": 0.8261088692217811,
+     "ticks_with_more_than_half_inside": [
+      541,
+      2497
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      0.28639158685804794,
+      0.831630012888234
+     ],
+     "W_total_over_squares_at_crossing": [
+      0.24192426253329294
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.23330750255408456,
+     "sum_W_in_all_ticks": 721.8027534746591,
+     "sum_W_out_all_ticks": 2047.8287479417772,
+     "squares_kept_to": 1.199040866595169e-14,
+     "start_side_out_final": 0.6857431845808535,
+     "start_side_out_max_after_turn": 0.9997937124006884,
+     "far_side_out_max": 1.2998579957599839e-23,
+     "edge_density_max": {
+      "e299": 3.7783193239579286e-26,
+      "e300": 3.7604354710340845e-26,
+      "em300": 0.00626780987118167,
+      "em299": 0.006267924596032728
+     },
+     "final_mid_toward_start_side_positive": 394.5326171382223,
+     "final_width": 148.9022892076026,
+     "edge_place_right_edge_x300": {
+      "max_density": 3.7604354710340845e-26,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.8369713004024281,
+       0.9221886119762457
+      ],
+      "at_tick_of_max_density": -0.25613836287537184
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 3.7783193239579286e-26,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9645946260308955,
+       0.8503131535279937
+      ],
+      "at_tick_of_max_density": -0.42644887184019903
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.24610994539937037,
+      0.24192426253329294,
+      0.32190594190222327
+     ]
+    },
+    "R1": {
+     "rule": "R1",
+     "cross_ticks": [
+      542,
+      983,
+      2124,
+      2464
+     ],
+     "turn_tick": 760,
+     "turn_place": 170.9922617047294,
+     "e_in_max": 0.9963109766741949,
+     "W_in_over_e_in_min": -0.8316293480518256,
+     "W_in_over_e_in_max": -0.08691044833507132,
+     "W_in_over_e_in_at_turn": -0.8261038820978266,
+     "ticks_with_more_than_half_inside": [
+      541,
+      2497
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      -0.8316293480518256,
+      -0.28639508746609843
+     ],
+     "W_total_over_squares_at_crossing": [
+      -0.05300139356923325
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.0021705735088743787,
+     "sum_W_in_all_ticks": -721.8935659600626,
+     "sum_W_out_all_ticks": 2047.9019706716729,
+     "squares_kept_to": 1.199040866595169e-14,
+     "start_side_out_final": 0.691297087072225,
+     "start_side_out_max_after_turn": 0.9998358673446115,
+     "far_side_out_max": 1.3001159576029143e-23,
+     "edge_density_max": {
+      "e299": 4.4480025241414764e-26,
+      "e300": 4.512677225976327e-26,
+      "em300": 0.006268107218043943,
+      "em299": 0.006268221962388893
+     },
+     "final_mid_toward_start_side_positive": 394.5577265951701,
+     "final_width": 148.88789297797408,
+     "edge_place_right_edge_x300": {
+      "max_density": 4.512677225976327e-26,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.678918859029232,
+       0.8842891852853347
+      ],
+      "at_tick_of_max_density": 0.018765188788261652
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 4.4480025241414764e-26,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.8431707822810919,
+       0.9183854875609124
+      ],
+      "at_tick_of_max_density": 0.3854766714956795
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [
+      531,
+      988,
+      2057,
+      2509
+     ],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.1247584818111118,
+      -0.05300139356923325,
+      -0.24474300045542982
+     ]
+    },
+    "R2": {
+     "rule": "R2",
+     "cross_ticks": [
+      542,
+      983,
+      2124,
+      2464
+     ],
+     "turn_tick": 760,
+     "turn_place": 170.99226170472946,
+     "e_in_max": 0.9963109766741991,
+     "W_in_over_e_in_min": 0.08691044833872812,
+     "W_in_over_e_in_max": 0.8316293480517882,
+     "W_in_over_e_in_at_turn": 0.8261038820978293,
+     "ticks_with_more_than_half_inside": [
+      541,
+      2497
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      0.2863950874661705,
+      0.8316293480517882
+     ],
+     "W_total_over_squares_at_crossing": [
+      0.24196006882757043
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.23341963325419599,
+     "sum_W_in_all_ticks": 721.8935659600631,
+     "sum_W_out_all_ticks": 2047.901970671673,
+     "squares_kept_to": 1.176836406102666e-14,
+     "start_side_out_final": 0.6912970870722643,
+     "start_side_out_max_after_turn": 0.9998358673446152,
+     "far_side_out_max": 1.4844833925438624e-23,
+     "edge_density_max": {
+      "e299": 8.219847982135595e-26,
+      "e300": 8.219812343816042e-26,
+      "em300": 0.006268107218030723,
+      "em299": 0.006268221962375653
+     },
+     "final_mid_toward_start_side_positive": 394.5577265951698,
+     "final_width": 148.8878929779743,
+     "edge_place_right_edge_x300": {
+      "max_density": 8.219812343816042e-26,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.8141182708087507,
+       0.8305150136515203
+      ],
+      "at_tick_of_max_density": 0.000501273404731921
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 8.219847982135595e-26,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.7978028014518185,
+       0.9677816997672835
+      ],
+      "at_tick_of_max_density": 0.00075649298703927
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.2461418631975929,
+      0.24196006882757043,
+      0.32209243159340445
+     ]
+    },
+    "R3a": {
+     "rule": "R3a",
+     "cross_ticks": [
+      542,
+      983,
+      2124,
+      2464
+     ],
+     "turn_tick": 760,
+     "turn_place": 170.9994971939856,
+     "e_in_max": 0.9962926960099339,
+     "W_in_over_e_in_min": 0.10360620484467335,
+     "W_in_over_e_in_max": 0.8316386007473323,
+     "W_in_over_e_in_at_turn": 0.8260985672687209,
+     "ticks_with_more_than_half_inside": [
+      541,
+      2498
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      0.2863935815288469,
+      0.8316386007473323
+     ],
+     "W_total_over_squares_at_crossing": [
+      0.242011653962769
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.23336609090130314,
+     "sum_W_in_all_ticks": 721.8294974972868,
+     "sum_W_out_all_ticks": 2047.892712155698,
+     "squares_kept_to": 1.199040866595169e-14,
+     "start_side_out_final": 0.694208361135019,
+     "start_side_out_max_after_turn": 0.9998148536326426,
+     "far_side_out_max": 1.924405317229042e-23,
+     "edge_density_max": {
+      "e299": 5.895557728390214e-26,
+      "e300": 5.800656115511625e-26,
+      "em300": 0.006268159432115691,
+      "em299": 0.00626827417600416
+     },
+     "final_mid_toward_start_side_positive": 394.542528495493,
+     "final_width": 148.89331001140053,
+     "edge_place_right_edge_x300": {
+      "max_density": 5.800656115511625e-26,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9320823469004317,
+       0.9675771078048621
+      ],
+      "at_tick_of_max_density": 0.42377532814911123
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 5.895557728390214e-26,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9828826977614814,
+       0.9842552231999655
+      ],
+      "at_tick_of_max_density": -0.5891076806401802
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.24614159197070545,
+      0.242011653962769,
+      0.3220795716743622
+     ]
+    },
+    "R3b": {
+     "rule": "R3b",
+     "cross_ticks": [
+      542,
+      983,
+      2124,
+      2464
+     ],
+     "turn_tick": 760,
+     "turn_place": 171.0067553480981,
+     "e_in_max": 0.9962755180303471,
+     "W_in_over_e_in_min": 0.10679017721094945,
+     "W_in_over_e_in_max": 0.8316300128882195,
+     "W_in_over_e_in_at_turn": 0.8261088692217482,
+     "ticks_with_more_than_half_inside": [
+      541,
+      2497
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      0.28639158685806065,
+      0.8316300128882195
+     ],
+     "W_total_over_squares_at_crossing": [
+      0.24192426253355803
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.2333075025537217,
+     "sum_W_in_all_ticks": 721.80275347466,
+     "sum_W_out_all_ticks": 2047.828747941776,
+     "squares_kept_to": 1.176836406102666e-14,
+     "start_side_out_final": 0.6857431845808032,
+     "start_side_out_max_after_turn": 0.9997937124006809,
+     "far_side_out_max": 1.3875107072274877e-23,
+     "edge_density_max": {
+      "e299": 5.183123397483516e-26,
+      "e300": 6.639732517645207e-26,
+      "em300": 0.006267809871183261,
+      "em299": 0.006267924596034245
+     },
+     "final_mid_toward_start_side_positive": 394.53261713821905,
+     "final_width": 148.90228920760228,
+     "edge_place_right_edge_x300": {
+      "max_density": 6.639732517645207e-26,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.997030586762749,
+       0.9828238030405229
+      ],
+      "at_tick_of_max_density": -0.9779784788177894
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 5.183123397483516e-26,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.9991727628559919,
+       0.9999086027139319
+      ],
+      "at_tick_of_max_density": 0.0010148798722226997
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.24610994539926742,
+      0.24192426253355803,
+      0.3219059419021669
+     ]
+    },
+    "R4": {
+     "rule": "R4",
+     "cross_ticks": [
+      542,
+      983,
+      2124,
+      2464
+     ],
+     "turn_tick": 760,
+     "turn_place": 170.99226170472943,
+     "e_in_max": 0.996310976674195,
+     "W_in_over_e_in_min": -0.8316293480518255,
+     "W_in_over_e_in_max": -0.0869104483350719,
+     "W_in_over_e_in_at_turn": -0.8261038820978266,
+     "ticks_with_more_than_half_inside": [
+      541,
+      2497
+     ],
+     "W_in_over_e_in_when_more_than_half_inside_min_max": [
+      -0.8316293480518255,
+      -0.28639508746609815
+     ],
+     "W_total_over_squares_at_crossing": [
+      -0.05300139356923291
+     ],
+     "min_abs_W_total_over_squares_in_crossing_window": 0.0021705735088746723,
+     "sum_W_in_all_ticks": -721.8935659600609,
+     "sum_W_out_all_ticks": 2047.90197067167,
+     "squares_kept_to": 8.43769498715119e-15,
+     "start_side_out_final": 0.6912970870722246,
+     "start_side_out_max_after_turn": 0.9998358673446117,
+     "far_side_out_max": 1.3001272099947295e-23,
+     "edge_density_max": {
+      "e299": 4.446125309319897e-26,
+      "e300": 4.5108003351733716e-26,
+      "em300": 0.006268107218043948,
+      "em299": 0.006268221962388897
+     },
+     "final_mid_toward_start_side_positive": 394.5577265951701,
+     "final_width": 148.88789297797422,
+     "edge_place_right_edge_x300": {
+      "max_density": 4.5108003351733716e-26,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.6790634200456301,
+       0.884296992013769
+      ],
+      "at_tick_of_max_density": 0.018734948155328415
+     },
+     "edge_place_right_edge_x299": {
+      "max_density": 4.446125309319897e-26,
+      "written_over_squares_at_place_range_where_density_over_20pct_of_max": [
+       -0.8433563592245386,
+       0.9183830486102768
+      ],
+      "at_tick_of_max_density": 0.38554568167689746
+     },
+     "ticks_where_total_written_over_squares_changes_sign": [
+      531,
+      988,
+      2057,
+      2509
+     ],
+     "W_total_over_squares_at_crossing_pm40": [
+      0.12475848181111197,
+      -0.05300139356923291,
+      -0.24474300045542938
+     ]
+    }
+   },
+   "density_comparisons": {
+    "R1_vs_R2": {
+     "max_abs_dens_diff": 7.17212747525231e-14,
+     "over_global_peak_pct": 1.489912916997211e-10,
+     "over_per_tick_peak_pct_max": 1.4627638813323943e-09,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      1.489912916997211e-10,
+      1.4639846231786983e-10,
+      5.4200764861339604e-11,
+      1.088997349513671e-10,
+      8.606517848423646e-11,
+      1.0014195370710856e-10,
+      9.161210360725876e-11,
+      6.140266829376454e-11
+     ],
+     "first_1600_ticks_over_global_peak_pct": 1.489912916997211e-10,
+     "sampled_every_100_first_1600_pct": 1.3186312206533745e-10
+    },
+    "R0_vs_R1": {
+     "max_abs_dens_diff": 0.005393885782551179,
+     "over_global_peak_pct": 11.205071476992812,
+     "over_per_tick_peak_pct_max": 58.71824699513115,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      0.03905990360987525,
+      0.1658287812766712,
+      0.5788015752706922,
+      3.465469062419142,
+      2.771783152387442,
+      9.445079247463992,
+      11.205071476992812,
+      5.526293848586403
+     ],
+     "first_1600_ticks_over_global_peak_pct": 0.288391747230942,
+     "sampled_every_100_first_1600_pct": 0.28076783338870226
+    },
+    "R0_vs_R2": {
+     "max_abs_dens_diff": 0.005393885782550928,
+     "over_global_peak_pct": 11.205071476992288,
+     "over_per_tick_peak_pct_max": 58.71824699511946,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      0.03905990360660313,
+      0.16582878127494502,
+      0.5788015752741111,
+      3.465469062418224,
+      2.771783152387245,
+      9.44507924746265,
+      11.205071476992288,
+      5.526293848585308
+     ],
+     "first_1600_ticks_over_global_peak_pct": 0.28839174723763045,
+     "sampled_every_100_first_1600_pct": 0.2807678333850121
+    },
+    "R3a_vs_R0": {
+     "max_abs_dens_diff": 0.0038853067905228957,
+     "over_global_peak_pct": 8.071201737101577,
+     "over_per_tick_peak_pct_max": 40.88674884522596,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      0.027611727143645747,
+      0.11743148799219662,
+      0.4142545871802692,
+      2.5014690535804296,
+      1.9843801412799043,
+      6.643168004759949,
+      8.071201737101577,
+      6.019539668663209
+     ],
+     "first_1600_ticks_over_global_peak_pct": 0.20467330883323306,
+     "sampled_every_100_first_1600_pct": 0.1851050104443652
+    },
+    "R3b_vs_R0": {
+     "max_abs_dens_diff": 5.659622076548132e-14,
+     "over_global_peak_pct": 1.1757102848865631e-10,
+     "over_per_tick_peak_pct_max": 9.577170597554805e-10,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      1.1757102848865631e-10,
+      9.602477848992292e-11,
+      4.563352684649786e-11,
+      1.0216720751197361e-10,
+      8.602959239647303e-11,
+      7.668036136445029e-11,
+      1.0271045842137469e-10,
+      4.886600489447642e-11
+     ],
+     "first_1600_ticks_over_global_peak_pct": 1.1757102848865631e-10,
+     "sampled_every_100_first_1600_pct": 1.040248913845856e-10
+    },
+    "R3a_vs_R1": {
+     "max_abs_dens_diff": 0.003842598379148319,
+     "over_global_peak_pct": 7.982480762758921,
+     "over_per_tick_peak_pct_max": 42.582771059823855,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      0.027447039329019922,
+      0.12246947334602931,
+      0.4221640310065162,
+      2.519758866150293,
+      1.9407939940008918,
+      6.68850061608457,
+      7.982480762758921,
+      4.769049442566035
+     ],
+     "first_1600_ticks_over_global_peak_pct": 0.20093485366199157,
+     "sampled_every_100_first_1600_pct": 0.1975090836810003
+    },
+    "R3b_vs_R1": {
+     "max_abs_dens_diff": 0.005393885782549699,
+     "over_global_peak_pct": 11.205071476989735,
+     "over_per_tick_peak_pct_max": 58.71824699518137,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      0.03905990357178823,
+      0.1658287812748081,
+      0.5788015752623255,
+      3.465469062419497,
+      2.771783152398153,
+      9.445079247466465,
+      11.205071476989735,
+      5.526293848593765
+     ],
+     "first_1600_ticks_over_global_peak_pct": 0.28839174724832606,
+     "sampled_every_100_first_1600_pct": 0.28076783336680644
+    },
+    "R4_vs_R1": {
+     "max_abs_dens_diff": 1.5265566588595902e-16,
+     "over_global_peak_pct": 3.1712159222086266e-13,
+     "over_per_tick_peak_pct_max": 1.1533700964821679e-12,
+     "by_window_of_600_ticks_over_global_peak_pct": [
+      9.549684311196433e-14,
+      2.3063388525153646e-13,
+      2.5946312090797853e-13,
+      2.37841194165647e-13,
+      3.0270697439264163e-13,
+      3.1712159222086266e-13,
+      2.630667753650338e-13,
+      1.1171328816871299e-13
+     ],
+     "first_1600_ticks_over_global_peak_pct": 2.5946312090797853e-13,
+     "sampled_every_100_first_1600_pct": 2.0180464959509443e-13
+    }
+   },
+   "meeting_relations": {
+    "R2_vs_R1": {
+     "max|w_a-w_b| outside": 1.1304932684419455e-13,
+     "max|w_a+w_b| inside": 7.121141512838464e-14,
+     "max|w_a-w_b| inside": 0.09568911280783164,
+     "max|w_a+w_b| outside": 0.07515024979170443
+    },
+    "R4_vs_R1": {
+     "max|w_a-w_b| outside": 1.5612511283791264e-16,
+     "max|w_a+w_b| inside": 0.09568911280783171,
+     "max|w_a-w_b| inside": 1.2836953722228372e-16,
+     "max|w_a+w_b| outside": 0.0751502497916942
+    },
+    "R0_vs_R1": {
+     "max|w_a-w_b| outside": 0.005729225822068846,
+     "max|w_a+w_b| inside": 0.005115901530179236,
+     "max|w_a-w_b| inside": 0.09568700903242372,
+     "max|w_a+w_b| outside": 0.0751693769883584
+    }
+   }
+  }
+ },
+ "length_check": {
+  "P1": {
+   "R0": {
+    "mid": 3.410605131648481e-13,
+    "e_in": 3.108624468950438e-14,
+    "W_in": 1.6764367671839864e-14,
+    "W_out": 1.669497873280079e-14,
+    "e299": 8.646946006440892e-15,
+    "e300": 9.087782609773498e-15,
+    "e_right": 3.1308289294429414e-14
+   },
+   "R1": {
+    "mid": 4.547473508864641e-13,
+    "e_in": 3.730349362740526e-14,
+    "W_in": 1.6708856520608606e-14,
+    "W_out": 1.662558979376172e-14,
+    "e299": 9.465952327536442e-15,
+    "e300": 8.623744079949702e-15,
+    "e_right": 3.730349362740526e-14
+   },
+   "R2": {
+    "mid": 3.410605131648481e-13,
+    "e_in": 3.802513859341161e-14,
+    "W_in": 1.709743457922741e-14,
+    "W_out": 1.7486012637846216e-14,
+    "e299": 1.2246714059527264e-14,
+    "e300": 1.0791714744051717e-14,
+    "e_right": 3.8191672047105385e-14
+   },
+   "R3a": {
+    "mid": 4.547473508864641e-13,
+    "e_in": 3.36952687973735e-14,
+    "W_in": 1.6819878823071122e-14,
+    "W_out": 1.715294573045867e-14,
+    "e299": 1.0305124809040223e-14,
+    "e300": 8.950956295605828e-15,
+    "e_right": 3.375077994860476e-14
+   },
+   "R3b": {
+    "mid": 4.547473508864641e-13,
+    "e_in": 3.547162563677375e-14,
+    "W_in": 1.7014167852380524e-14,
+    "W_out": 1.7430501486614958e-14,
+    "e299": 1.2178409322660677e-14,
+    "e300": 1.2437533641884713e-14,
+    "e_right": 3.5860203695392556e-14
+   },
+   "R4": {
+    "mid": 4.547473508864641e-13,
+    "e_in": 3.658184866139891e-14,
+    "W_in": 1.6764367671839864e-14,
+    "W_out": 1.675048988403205e-14,
+    "e299": 9.453158741901113e-15,
+    "e300": 8.628948250377633e-15,
+    "e_right": 3.674838211509268e-14
+   }
+  },
+  "P2_slower": {
+   "R0": {
+    "mid": 1.1170300240337383e-09,
+    "e_in": 8.770041470818057e-09,
+    "W_in": 7.618294856071017e-09,
+    "W_out": 7.706269511409403e-09,
+    "e299": 5.868408537324649e-09,
+    "e300": 6.4138343065442416e-09,
+    "e_right": 8.769865833535562e-09
+   },
+   "R1": {
+    "mid": 2.2737367544323206e-13,
+    "e_in": 3.885780586188048e-16,
+    "W_in": 5.273559366969494e-16,
+    "W_out": 7.216449660063518e-16,
+    "e299": 4.163336342344337e-17,
+    "e300": 4.9439619065339e-17,
+    "e_right": 5.551115123125783e-16
+   },
+   "R2": {
+    "mid": 7.080546242832497e-05,
+    "e_in": 2.2180558346129864e-06,
+    "W_in": 2.1181173988915614e-06,
+    "W_out": 2.1181173988082946e-06,
+    "e299": 1.965262219580724e-06,
+    "e300": 1.9380561204012346e-06,
+    "e_right": 2.2287040430946092e-06
+   },
+   "R3a": {
+    "mid": 3.5522570840385015e-05,
+    "e_in": 9.045148577357942e-07,
+    "W_in": 1.1226283598841924e-06,
+    "W_out": 1.096598912120328e-06,
+    "e299": 9.058291400875808e-07,
+    "e300": 9.046979734198685e-07,
+    "e_right": 8.948423888543999e-07
+   },
+   "R3b": {
+    "mid": 4.890904085641523e-05,
+    "e_in": 2.031940835700574e-06,
+    "W_in": 1.98863876660349e-06,
+    "W_out": 1.970747899315839e-06,
+    "e299": 2.0428240622384283e-06,
+    "e300": 2.2168134233657537e-06,
+    "e_right": 2.0313241372305058e-06
+   },
+   "R4": {
+    "mid": 2.8421709430404007e-13,
+    "e_in": 3.885780586188048e-16,
+    "W_in": 4.718447854656915e-16,
+    "W_out": 6.661338147750939e-16,
+    "e299": 3.2959746043559335e-17,
+    "e300": 2.949029909160572e-17,
+    "e_right": 5.551115123125783e-16
+   }
+  },
+  "P2c_slower_cut": {
+   "R0": {
+    "mid": 2.4428245694707584e-05,
+    "e_in": 1.4186815778804984e-06,
+    "W_in": 9.89859503197632e-07,
+    "W_out": 1.00148294673863e-06,
+    "e299": 1.156063625713192e-06,
+    "e300": 1.2487544609526141e-06,
+    "e_right": 1.4183313838955769e-06
+   },
+   "R1": {
+    "mid": 2.4423602667411615e-05,
+    "e_in": 1.7567997557810244e-06,
+    "W_in": 1.8890941362592617e-06,
+    "W_out": 1.8896909987353716e-06,
+    "e299": 1.3305975029246492e-06,
+    "e300": 1.3506706235226484e-06,
+    "e_right": 1.7571497559210059e-06
+   },
+   "R2": {
+    "mid": 2.4423602667411615e-05,
+    "e_in": 1.7567997557810244e-06,
+    "W_in": 1.8890941362592617e-06,
+    "W_out": 1.8896909987353716e-06,
+    "e299": 1.3305975029246492e-06,
+    "e300": 1.3506706235226484e-06,
+    "e_right": 1.7571497559210059e-06
+   },
+   "R3a": {
+    "mid": 2.4435485329377116e-05,
+    "e_in": 1.2001360328306454e-06,
+    "W_in": 1.347085974878759e-06,
+    "W_out": 1.2366717809797478e-06,
+    "e299": 1.496706567433604e-06,
+    "e300": 1.6028020908987611e-06,
+    "e_right": 1.1947046276716833e-06
+   },
+   "R3b": {
+    "mid": 2.4428245694707584e-05,
+    "e_in": 1.4186815778804984e-06,
+    "W_in": 9.898595032253876e-07,
+    "W_out": 1.00148294673863e-06,
+    "e299": 1.156063625713192e-06,
+    "e300": 1.2487544609526141e-06,
+    "e_right": 1.4183313838955769e-06
+   },
+   "R4": {
+    "mid": 2.4423602724255034e-05,
+    "e_in": 1.7567997557255133e-06,
+    "W_in": 1.8890941365923286e-06,
+    "W_out": 1.8896909987353716e-06,
+    "e299": 1.330597502941129e-06,
+    "e300": 1.3506706235278526e-06,
+    "e_right": 1.7571497562540728e-06
+   }
+  },
+  "P3_other_side": {
+   "R0": {
+    "mid": 5.684341886080801e-13,
+    "e_in": 3.1252778143198157e-14,
+    "W_in": 1.6486811915683575e-14,
+    "W_out": 1.6639467581569534e-14,
+    "e299": 3.778319292872047e-26,
+    "e300": 3.760435439948343e-26,
+    "e_right": 1.2998575685858898e-23
+   },
+   "R1": {
+    "mid": 5.684341886080801e-13,
+    "e_in": 3.702593787124897e-14,
+    "W_in": 1.6486811915683575e-14,
+    "W_out": 1.6611712005953905e-14,
+    "e299": 4.448002398027672e-26,
+    "e300": 4.5126770998628376e-26,
+    "e_right": 1.3001157880592853e-23
+   },
+   "R2": {
+    "mid": 5.684341886080801e-13,
+    "e_in": 3.93574062229618e-14,
+    "W_in": 1.63202784619898e-14,
+    "W_out": 1.6653345369377348e-14,
+    "e299": 8.219847490774215e-26,
+    "e300": 8.219812080678819e-26,
+    "e_right": 1.37593431791688e-23
+   },
+   "R3a": {
+    "mid": 5.684341886080801e-13,
+    "e_in": 3.136380044566067e-14,
+    "W_in": 1.63202784619898e-14,
+    "W_out": 1.6930901125533637e-14,
+    "e299": 5.895557628371248e-26,
+    "e300": 5.800656094658939e-26,
+    "e_right": 1.8695680717151266e-23
+   },
+   "R3b": {
+    "mid": 5.684341886080801e-13,
+    "e_in": 3.519406988061746e-14,
+    "W_in": 1.7486012637846216e-14,
+    "W_out": 1.7486012637846216e-14,
+    "e299": 5.183122900931294e-26,
+    "e300": 6.639732471770818e-26,
+    "e_right": 1.3286773734725446e-23
+   },
+   "R4": {
+    "mid": 5.684341886080801e-13,
+    "e_in": 3.680389326632394e-14,
+    "W_in": 1.63202784619898e-14,
+    "W_out": 1.6556200854722647e-14,
+    "e299": 4.4461251476596663e-26,
+    "e300": 4.510800173513557e-26,
+    "e_right": 1.3001270462570636e-23
+   }
+  }
+ }
+}

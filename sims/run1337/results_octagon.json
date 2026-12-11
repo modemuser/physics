@@ -1,0 +1,88 @@
+{
+ "NAND_R8_full": {
+  "periods": {
+   "1": 1,
+   "2": 4,
+   "4": 2,
+   "6": 1,
+   "8": 6
+  },
+  "starts_by_period": {
+   "1": 8,
+   "2": 432,
+   "4": 416,
+   "6": 4728,
+   "8": 2608
+  },
+  "dominant_period": 6,
+  "dominant_sub_periods": {
+   "floor": 6,
+   "roof": 1,
+   "latch": 1
+  },
+  "fixed_points": 1
+ },
+ "NAND_R8_oneway": {
+  "periods": {
+   "2": 6,
+   "4": 2,
+   "6": 4,
+   "8": 6
+  },
+  "starts_by_period": {
+   "2": 256,
+   "4": 256,
+   "6": 6144,
+   "8": 1536
+  },
+  "dominant_period": 6,
+  "dominant_sub_periods": {
+   "floor": 6,
+   "roof": 1,
+   "latch": 1
+  },
+  "fixed_points": 0
+ },
+ "NOR_R8_full": {
+  "periods": {
+   "1": 2,
+   "2": 2,
+   "4": 3,
+   "8": 30
+  },
+  "starts_by_period": {
+   "1": 181,
+   "2": 153,
+   "4": 416,
+   "8": 7442
+  },
+  "dominant_period": 8,
+  "dominant_sub_periods": {
+   "floor": 1,
+   "roof": 8,
+   "latch": 1
+  },
+  "fixed_points": 2
+ },
+ "NOR_R8_oneway": {
+  "periods": {
+   "2": 3,
+   "4": 1,
+   "6": 1,
+   "8": 3
+  },
+  "starts_by_period": {
+   "2": 256,
+   "4": 256,
+   "6": 6144,
+   "8": 1536
+  },
+  "dominant_period": 6,
+  "dominant_sub_periods": {
+   "floor": 6,
+   "roof": 1,
+   "latch": 1
+  },
+  "fixed_points": 0
+ }
+}

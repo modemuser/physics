@@ -1,0 +1,1675 @@
+{
+  "run": 1569,
+  "wave": "20A",
+  "total_timing_sec": 290.501,
+  "part1_256D_SO256_bott_return": {
+    "timing_sec": 25.935,
+    "E17_16_edges_verified": 16,
+    "E17_120_nonedges_verified": 120,
+    "H16_plus": {
+      "order": 131072,
+      "cosets": 65536,
+      "q16_0_symmetric": 32896,
+      "q16_1_skew_spanning_so256": 32640,
+      "arf": 0,
+      "FS": 1
+    },
+    "Oplus_16_2_orbits": {
+      "zero": 1,
+      "q_0_nz": 32895,
+      "q_1": 32640
+    },
+    "T17_equals_a8_with_q16_1_stays_in_Oplus_16_2": true,
+    "E17_orbits_on_F2_16": {
+      "zero": 1,
+      "q_0_nz": 32895,
+      "q_1": 32640
+    },
+    "ord_F2_16_MW16": 99,
+    "ord_F2_16_MW17": 254,
+    "ord_F2_17_MW17": 508,
+    "ker_MW16_minus_I_dim": 0,
+    "ker_MW17_minus_I_dim": 1,
+    "U_W16_SO256": {
+      "sequential": {
+        "tag": "UW16_SO256_seq",
+        "seq_1based": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "ord_F2_16": 99,
+        "U_pow_d_desc": "+I_256",
+        "U_pow_d_x16": 0,
+        "U_pow_d_sign": 1,
+        "U_pow_d_q16": 0,
+        "m_Ud": 1,
+        "exact_ord_SO256": 99
+      },
+      "bipartite": {
+        "tag": "UW16_SO256_bip",
+        "seq_1based": [
+          2,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          1,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "ord_F2_16": 99,
+        "U_pow_d_desc": "+I_256",
+        "U_pow_d_x16": 0,
+        "U_pow_d_sign": 1,
+        "U_pow_d_q16": 0,
+        "m_Ud": 1,
+        "exact_ord_SO256": 99
+      }
+    },
+    "U_W17_SO256": {
+      "sequential": {
+        "tag": "UW17_SO256_seq",
+        "seq_1based": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "ord_F2_16": 254,
+        "U_pow_d_desc": "+I_256",
+        "U_pow_d_x16": 0,
+        "U_pow_d_sign": 1,
+        "U_pow_d_q16": 0,
+        "m_Ud": 1,
+        "exact_ord_SO256": 254
+      },
+      "bipartite": {
+        "tag": "UW17_SO256_bip",
+        "seq_1based": [
+          2,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          1,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "ord_F2_16": 254,
+        "U_pow_d_desc": "+I_256",
+        "U_pow_d_x16": 0,
+        "U_pow_d_sign": 1,
+        "U_pow_d_q16": 0,
+        "m_Ud": 1,
+        "exact_ord_SO256": 254
+      }
+    },
+    "E18_obstruction_256D": {
+      "Comm_M256_T1_to_16_dim": 1,
+      "Comm_so256_T1_to_16_dim": 0,
+      "realizable_in_256D": false,
+      "det_C18": -9,
+      "arf_E18": 0,
+      "SO512_verified": {
+        "edges": 17,
+        "nonedges": 136
+      }
+    }
+  },
+  "part2_64D_E11_E12_dirac_and_matter": {
+    "SO64_E6xA3_lifted": {
+      "dim_spatial": 3,
+      "num_pos_roots": 6,
+      "is_complex_SU64": false,
+      "commutant": {
+        "dim": 8,
+        "skew_dim": 2,
+        "sym_dim": 6,
+        "is_commutative": false,
+        "x12_cosets": [
+          0,
+          640,
+          1024,
+          1664,
+          2048,
+          2688,
+          3072,
+          3712
+        ]
+      },
+      "anticomm_pairs": 12,
+      "comm_triples": 1,
+      "all_triples_cancel_identically": true,
+      "D2_scalar_exact_sum_sin2": true,
+      "max_disp_err_vs_64x64": 2.220446049250313e-16,
+      "zeros_in_0_2pi_n": 8,
+      "hessian_G_times_Cartan_equals_n_plus_1_I": true,
+      "isometric_vF": 2.0,
+      "matter_classes": {
+        "AAC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "ACCAAC",
+          "num_C_roots": 3,
+          "num_A_roots": 3,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              1.3322920291,
+              64
+            ]
+          ],
+          "formula_type": "scalar_KC_gapped",
+          "max_analytic_err_vs_64x64": 0.0,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.02500146503,
+              "min_over_m": 0.5000293006,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.99550359,
+                0.00068166,
+                0.99413995
+              ]
+            },
+            "0.1": {
+              "global_min": 0.050011724702,
+              "min_over_m": 0.500117247,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.00447353,
+                1.99329613,
+                0.01788788
+              ]
+            },
+            "0.2": {
+              "global_min": 0.100093940542,
+              "min_over_m": 0.5004697027,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.99277255,
+                0.0148311,
+                0.96306328
+              ]
+            },
+            "0.5": {
+              "global_min": 0.251483501824,
+              "min_over_m": 0.5029670036,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.96957479,
+                1.02538416,
+                1.91790655
+              ]
+            }
+          }
+        },
+        "ACC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "AAACCC",
+          "num_C_roots": 3,
+          "num_A_roots": 3,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              1.1685960136,
+              64
+            ]
+          ],
+          "formula_type": "scalar_KC_gapped",
+          "max_analytic_err_vs_64x64": 2.220446049250313e-16,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.02500146503,
+              "min_over_m": 0.5000293006,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00410278,
+                1.99718071,
+                0.99332968
+              ]
+            },
+            "0.1": {
+              "global_min": 0.050011724702,
+              "min_over_m": 0.500117247,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00730175,
+                1.99646121,
+                0.9851663
+              ]
+            },
+            "0.2": {
+              "global_min": 0.100093940542,
+              "min_over_m": 0.5004697027,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.02086091,
+                1.97608731,
+                0.98526515
+              ]
+            },
+            "0.5": {
+              "global_min": 0.251483501824,
+              "min_over_m": 0.5029670036,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.94890645,
+                1.05554669,
+                1.04197026
+              ]
+            }
+          }
+        },
+        "CAC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "CAAAAC",
+          "num_C_roots": 2,
+          "num_A_roots": 4,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              0.338454969,
+              32
+            ],
+            [
+              0.8719178424,
+              32
+            ]
+          ],
+          "formula_type": "commuting_2_blocks_sum_sqrt",
+          "max_analytic_err_vs_64x64": 0.0,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.00795858,
+                1.99204142,
+                0.00795858
+              ]
+            },
+            "0.1": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.01592213,
+                1.98407787,
+                0.01592213
+              ]
+            },
+            "0.2": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.03188428,
+                1.96811572,
+                0.03188428
+              ]
+            },
+            "0.5": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.08043062,
+                1.91956938,
+                0.08043062
+              ]
+            }
+          }
+        },
+        "CCC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "CCCCCC",
+          "num_C_roots": 6,
+          "num_A_roots": 0,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              1.6868650709,
+              64
+            ]
+          ],
+          "formula_type": "all_C_nodal_hypersurface",
+          "max_analytic_err_vs_64x64": 4.440892098500626e-16,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.0,
+              "status": "nodal_hypersurface",
+              "sample_zero_over_pi": [
+                0.00919009,
+                0.0,
+                0.0
+              ]
+            },
+            "0.1": {
+              "global_min": 0.0,
+              "status": "nodal_hypersurface",
+              "sample_zero_over_pi": [
+                0.01838785,
+                0.0,
+                0.0
+              ]
+            },
+            "0.2": {
+              "global_min": 0.0,
+              "status": "nodal_hypersurface",
+              "sample_zero_over_pi": [
+                0.03683743,
+                0.0,
+                0.0
+              ]
+            },
+            "0.5": {
+              "global_min": 0.0,
+              "status": "nodal_hypersurface",
+              "sample_zero_over_pi": [
+                0.09321475,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "SO64_D5xA4_lifted": {
+      "dim_spatial": 4,
+      "num_pos_roots": 10,
+      "is_complex_SU64": false,
+      "commutant": {
+        "dim": 8,
+        "skew_dim": 2,
+        "sym_dim": 6,
+        "is_commutative": false,
+        "x12_cosets": [
+          0,
+          18,
+          1024,
+          1042,
+          2048,
+          2066,
+          3072,
+          3090
+        ]
+      },
+      "anticomm_pairs": 30,
+      "comm_triples": 5,
+      "all_triples_cancel_identically": true,
+      "D2_scalar_exact_sum_sin2": true,
+      "max_disp_err_vs_64x64": 4.440892098500626e-16,
+      "zeros_in_0_2pi_n": 16,
+      "hessian_G_times_Cartan_equals_n_plus_1_I": true,
+      "isometric_vF": 2.23606797749979,
+      "matter_classes": {
+        "AACC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "ACCCAAACCC",
+          "num_C_roots": 6,
+          "num_A_roots": 4,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              1.9893461551,
+              64
+            ]
+          ],
+          "formula_type": "scalar_KC_gapped",
+          "max_analytic_err_vs_64x64": 2.220446049250313e-16,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.022361574292,
+              "min_over_m": 0.4472314858,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00407682,
+                0.99800381,
+                1.0041709,
+                1.00172356
+              ]
+            },
+            "0.1": {
+              "global_min": 0.044728517831,
+              "min_over_m": 0.4472851783,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00899875,
+                0.99796888,
+                1.00469585,
+                1.00569955
+              ]
+            },
+            "0.2": {
+              "global_min": 0.089500054141,
+              "min_over_m": 0.4475002707,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.97899308,
+                1.996075,
+                1.99052903,
+                1.00975443
+              ]
+            },
+            "0.5": {
+              "global_min": 0.224510236659,
+              "min_over_m": 0.4490204733,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.04470059,
+                0.99017515,
+                1.02113869,
+                0.03184262
+              ]
+            }
+          }
+        },
+        "ACCC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "AAAACCCCCC",
+          "num_C_roots": 6,
+          "num_A_roots": 4,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              1.9433379319,
+              64
+            ]
+          ],
+          "formula_type": "scalar_KC_gapped",
+          "max_analytic_err_vs_64x64": 8.881784197001252e-16,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.022361574292,
+              "min_over_m": 0.4472314858,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.99728915,
+                1.000187,
+                1.00258139,
+                1.00512031
+              ]
+            },
+            "0.1": {
+              "global_min": 0.044728517831,
+              "min_over_m": 0.4472851783,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.99423081,
+                1.00108383,
+                1.00480506,
+                1.01022047
+              ]
+            },
+            "0.2": {
+              "global_min": 0.089500054141,
+              "min_over_m": 0.4475002707,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.98630309,
+                1.00340648,
+                1.01647749,
+                0.01162789
+              ]
+            },
+            "0.5": {
+              "global_min": 0.224510236659,
+              "min_over_m": 0.4490204733,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.97048008,
+                1.01096397,
+                1.01399817,
+                1.05797724
+              ]
+            }
+          }
+        },
+        "CAAC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "CACCACCAAC",
+          "num_C_roots": 6,
+          "num_A_roots": 4,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              1.9721648587,
+              64
+            ]
+          ],
+          "formula_type": "scalar_KC_gapped",
+          "max_analytic_err_vs_64x64": 4.440892098500626e-16,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.022361574292,
+              "min_over_m": 0.4472314858,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00154726,
+                1.00185251,
+                1.00020302,
+                1.00484678
+              ]
+            },
+            "0.1": {
+              "global_min": 0.044728517831,
+              "min_over_m": 0.4472851783,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.99511721,
+                0.99702285,
+                0.99862871,
+                0.99190326
+              ]
+            },
+            "0.2": {
+              "global_min": 0.089500054141,
+              "min_over_m": 0.4475002707,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00233532,
+                1.00891746,
+                0.99918028,
+                1.02185685
+              ]
+            },
+            "0.5": {
+              "global_min": 0.224510236659,
+              "min_over_m": 0.4490204733,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.00079583,
+                1.96899466,
+                0.98191882,
+                1.97475219
+              ]
+            }
+          }
+        },
+        "CCAC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "CCAACAAAAC",
+          "num_C_roots": 4,
+          "num_A_roots": 6,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              0.099720955,
+              32
+            ],
+            [
+              1.5890071949,
+              32
+            ]
+          ],
+          "formula_type": "commuting_2_blocks_sum_sqrt",
+          "max_analytic_err_vs_64x64": 8.881784197001252e-16,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.00777522,
+                1.99662312,
+                1.99647624,
+                0.00636662
+              ]
+            },
+            "0.1": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.01442074,
+                1.99793932,
+                1.99020008,
+                0.01273579
+              ]
+            },
+            "0.2": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.03121764,
+                1.98378783,
+                1.98765557,
+                0.02549203
+              ]
+            },
+            "0.5": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.07849203,
+                1.96370199,
+                1.96600777,
+                0.06409422
+              ]
+            }
+          }
+        }
+      }
+    },
+    "SO64_E6xA4_new": {
+      "dim_spatial": 4,
+      "num_pos_roots": 10,
+      "is_complex_SU64": false,
+      "commutant": {
+        "dim": 4,
+        "skew_dim": 1,
+        "sym_dim": 3,
+        "is_commutative": false,
+        "x12_cosets": [
+          0,
+          1664,
+          2688,
+          3072
+        ]
+      },
+      "anticomm_pairs": 30,
+      "comm_triples": 5,
+      "all_triples_cancel_identically": true,
+      "D2_scalar_exact_sum_sin2": true,
+      "max_disp_err_vs_64x64": 4.440892098500626e-16,
+      "zeros_in_0_2pi_n": 16,
+      "hessian_G_times_Cartan_equals_n_plus_1_I": true,
+      "isometric_vF": 2.23606797749979,
+      "matter_classes": {
+        "AACC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "ACCCAAACCC",
+          "num_C_roots": 6,
+          "num_A_roots": 4,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              1.9893461551,
+              64
+            ]
+          ],
+          "formula_type": "scalar_KC_gapped",
+          "max_analytic_err_vs_64x64": 4.440892098500626e-16,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.022361574292,
+              "min_over_m": 0.4472314858,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00407682,
+                0.99800381,
+                1.0041709,
+                1.00172356
+              ]
+            },
+            "0.1": {
+              "global_min": 0.044728517831,
+              "min_over_m": 0.4472851783,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00899875,
+                0.99796888,
+                1.00469585,
+                1.00569955
+              ]
+            },
+            "0.2": {
+              "global_min": 0.089500054141,
+              "min_over_m": 0.4475002707,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.0088937,
+                0.99057075,
+                1.00611864,
+                1.02500088
+              ]
+            },
+            "0.5": {
+              "global_min": 0.224510236659,
+              "min_over_m": 0.4490204733,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.02141743,
+                0.97493634,
+                1.01806275,
+                1.06136355
+              ]
+            }
+          }
+        },
+        "ACCC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "AAAACCCCCC",
+          "num_C_roots": 6,
+          "num_A_roots": 4,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              1.9433379319,
+              64
+            ]
+          ],
+          "formula_type": "scalar_KC_gapped",
+          "max_analytic_err_vs_64x64": 4.440892098500626e-16,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.022361574292,
+              "min_over_m": 0.4472314858,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00433053,
+                1.9970494,
+                1.99710077,
+                0.99732818
+              ]
+            },
+            "0.1": {
+              "global_min": 0.044728517831,
+              "min_over_m": 0.4472851783,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.00518444,
+                0.99763379,
+                1.0000788,
+                1.98619597
+              ]
+            },
+            "0.2": {
+              "global_min": 0.089500054141,
+              "min_over_m": 0.4475002707,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.00195566,
+                0.01760388,
+                1.97369688,
+                1.9919981
+              ]
+            },
+            "0.5": {
+              "global_min": 0.224510236659,
+              "min_over_m": 0.4490204733,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.97048008,
+                1.01096397,
+                1.01399817,
+                1.05797724
+              ]
+            }
+          }
+        },
+        "CACC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "CAAAAAACCC",
+          "num_C_roots": 4,
+          "num_A_roots": 6,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              1.1168256124,
+              32
+            ],
+            [
+              1.6502884858,
+              32
+            ]
+          ],
+          "formula_type": "commuting_2_blocks_sum_sqrt",
+          "max_analytic_err_vs_64x64": 4.440892098500626e-16,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.00636662,
+                1.99377406,
+                0.00169068,
+                0.0057469
+              ]
+            },
+            "0.1": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.01273579,
+                1.9868424,
+                0.00506231,
+                0.01024646
+              ]
+            },
+            "0.2": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.02549203,
+                1.97228141,
+                0.01376809,
+                0.01738732
+              ]
+            },
+            "0.5": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.06409422,
+                1.92950951,
+                0.03686241,
+                0.04165466
+              ]
+            }
+          }
+        },
+        "CCCC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "CCCCCCCCCC",
+          "num_C_roots": 10,
+          "num_A_roots": 0,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              2.4271332871,
+              64
+            ]
+          ],
+          "formula_type": "all_C_nodal_hypersurface",
+          "max_analytic_err_vs_64x64": 4.440892098500626e-16,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.0,
+              "status": "nodal_hypersurface",
+              "sample_zero_over_pi": [
+                0.00795858,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.1": {
+              "global_min": 0.0,
+              "status": "nodal_hypersurface",
+              "sample_zero_over_pi": [
+                0.01592213,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.2": {
+              "global_min": 0.0,
+              "status": "nodal_hypersurface",
+              "sample_zero_over_pi": [
+                0.03188428,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.5": {
+              "global_min": 0.0,
+              "status": "nodal_hypersurface",
+              "sample_zero_over_pi": [
+                0.08043062,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "SO64_D5xA5_new": {
+      "dim_spatial": 5,
+      "num_pos_roots": 15,
+      "is_complex_SU64": false,
+      "commutant": {
+        "dim": 4,
+        "skew_dim": 2,
+        "sym_dim": 2,
+        "is_commutative": true,
+        "x12_cosets": [
+          0,
+          18,
+          3072,
+          3090
+        ]
+      },
+      "anticomm_pairs": 60,
+      "comm_triples": 15,
+      "all_triples_cancel_identically": true,
+      "D2_scalar_exact_sum_sin2": true,
+      "max_disp_err_vs_64x64": 4.440892098500626e-16,
+      "zeros_in_0_2pi_n": 32,
+      "hessian_G_times_Cartan_equals_n_plus_1_I": true,
+      "isometric_vF": 2.449489742783178,
+      "matter_classes": {
+        "AACCC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "ACCCCAAAACCCCCC",
+          "num_C_roots": 10,
+          "num_A_roots": 5,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              2.4405720186,
+              64
+            ]
+          ],
+          "formula_type": "scalar_KC_gapped",
+          "max_analytic_err_vs_64x64": 8.881784197001252e-16,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.020413005206,
+              "min_over_m": 0.4082601041,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00407578,
+                0.99920495,
+                1.00115279,
+                1.99994598,
+                1.00390573
+              ]
+            },
+            "0.1": {
+              "global_min": 0.040829555619,
+              "min_over_m": 0.4082955562,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00496996,
+                0.99295589,
+                1.00810452,
+                1.00278462,
+                1.00326324
+              ]
+            },
+            "0.2": {
+              "global_min": 0.081687506167,
+              "min_over_m": 0.4084375308,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00835616,
+                0.98402197,
+                1.01891773,
+                1.00700901,
+                0.00148287
+              ]
+            },
+            "0.5": {
+              "global_min": 0.204719430778,
+              "min_over_m": 0.4094388616,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.9951379,
+                0.97457473,
+                1.00130592,
+                0.02149531,
+                0.0504474
+              ]
+            }
+          }
+        },
+        "ACCCC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "AAAAACCCCCCCCCC",
+          "num_C_roots": 10,
+          "num_A_roots": 5,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              2.4061661366,
+              64
+            ]
+          ],
+          "formula_type": "scalar_KC_gapped",
+          "max_analytic_err_vs_64x64": 4.440892098500626e-16,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.020413005206,
+              "min_over_m": 0.4082601041,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.99727089,
+                0.00504484,
+                1.99475425,
+                1.00257721,
+                1.00404913
+              ]
+            },
+            "0.1": {
+              "global_min": 0.040829555619,
+              "min_over_m": 0.4082955562,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.99177394,
+                0.0049794,
+                0.00356248,
+                1.00492326,
+                1.0006772
+              ]
+            },
+            "0.2": {
+              "global_min": 0.081687506167,
+              "min_over_m": 0.4084375308,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.98759383,
+                0.9999175,
+                1.01553586,
+                1.00618623,
+                1.00337402
+              ]
+            },
+            "0.5": {
+              "global_min": 0.204719430778,
+              "min_over_m": 0.4094388616,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.97616676,
+                0.99992459,
+                1.00744381,
+                0.04381268,
+                0.00977292
+              ]
+            }
+          }
+        },
+        "CAACC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "CACCCACCCAAACCC",
+          "num_C_roots": 10,
+          "num_A_roots": 5,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              2.3611659389,
+              64
+            ]
+          ],
+          "formula_type": "scalar_KC_gapped",
+          "max_analytic_err_vs_64x64": 8.881784197001252e-16,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.020413005206,
+              "min_over_m": 0.4082601041,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.99935371,
+                1.00242186,
+                0.99857184,
+                1.0022042,
+                0.0040741
+              ]
+            },
+            "0.1": {
+              "global_min": 0.040829555619,
+              "min_over_m": 0.4082955562,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00292583,
+                1.00344379,
+                0.99722054,
+                1.00827336,
+                1.00160641
+              ]
+            },
+            "0.2": {
+              "global_min": 0.081687506167,
+              "min_over_m": 0.4084375308,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00047079,
+                1.0080472,
+                0.99592444,
+                1.00452526,
+                1.01978792
+              ]
+            },
+            "0.5": {
+              "global_min": 0.204719430778,
+              "min_over_m": 0.4094388616,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00082461,
+                1.02012054,
+                0.98975928,
+                1.01130398,
+                1.0499267
+              ]
+            }
+          }
+        },
+        "CCACC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "CCAAACAAAAAACCC",
+          "num_C_roots": 6,
+          "num_A_roots": 9,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              0.639742342,
+              32
+            ],
+            [
+              2.3284704919,
+              32
+            ]
+          ],
+          "formula_type": "commuting_2_blocks_sum_sqrt",
+          "max_analytic_err_vs_64x64": 8.881784197001252e-16,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.00640428,
+                1.99774919,
+                1.99644239,
+                0.00234919,
+                0.00407204
+              ]
+            },
+            "0.1": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.01267704,
+                1.99117677,
+                1.99547107,
+                0.00559765,
+                0.00736011
+              ]
+            },
+            "0.2": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.02207724,
+                0.00087352,
+                1.97939249,
+                0.0120293,
+                0.01395844
+              ]
+            },
+            "0.5": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.05501775,
+                0.00298071,
+                1.94749661,
+                0.03150789,
+                0.03379641
+              ]
+            }
+          }
+        }
+      }
+    },
+    "SU64_E6xA5_new": {
+      "dim_spatial": 5,
+      "num_pos_roots": 15,
+      "is_complex_SU64": true,
+      "commutant": {
+        "dim_C": 2,
+        "is_commutative": true,
+        "x12_cosets": [
+          0,
+          2688
+        ],
+        "q12_minus_vals": [
+          0,
+          1
+        ]
+      },
+      "anticomm_pairs": 60,
+      "comm_triples": 15,
+      "all_triples_cancel_identically": true,
+      "D2_scalar_exact_sum_sin2": true,
+      "max_disp_err_vs_64x64": 1.7763568394002505e-15,
+      "zeros_in_0_2pi_n": 32,
+      "hessian_G_times_Cartan_equals_n_plus_1_I": true,
+      "isometric_vF": 2.449489742783178,
+      "matter_classes": {
+        "AACCC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "ACCCCAAAACCCCCC",
+          "num_C_roots": 10,
+          "num_A_roots": 5,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              2.4405720186,
+              64
+            ]
+          ],
+          "formula_type": "scalar_KC_gapped",
+          "max_analytic_err_vs_64x64": 2.6645352591003757e-15,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.020413005206,
+              "min_over_m": 0.4082601041,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00407578,
+                0.99920495,
+                1.00115279,
+                1.99994598,
+                1.00390573
+              ]
+            },
+            "0.1": {
+              "global_min": 0.040829555619,
+              "min_over_m": 0.4082955562,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00496996,
+                0.99295589,
+                1.00810452,
+                1.00278462,
+                1.00326324
+              ]
+            },
+            "0.2": {
+              "global_min": 0.081687506167,
+              "min_over_m": 0.4084375308,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.00835616,
+                0.98402197,
+                1.01891773,
+                1.00700901,
+                0.00148287
+              ]
+            },
+            "0.5": {
+              "global_min": 0.204719430778,
+              "min_over_m": 0.4094388616,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.9708147,
+                1.00191262,
+                0.02605711,
+                0.95106371,
+                1.98274564
+              ]
+            }
+          }
+        },
+        "ACCCC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "AAAAACCCCCCCCCC",
+          "num_C_roots": 10,
+          "num_A_roots": 5,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              2.4061661366,
+              64
+            ]
+          ],
+          "formula_type": "scalar_KC_gapped",
+          "max_analytic_err_vs_64x64": 2.220446049250313e-15,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.020413005206,
+              "min_over_m": 0.4082601041,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.99992789,
+                0.99668061,
+                1.00262141,
+                1.00023014,
+                1.00531403
+              ]
+            },
+            "0.1": {
+              "global_min": 0.040829555619,
+              "min_over_m": 0.4082955562,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.99538014,
+                0.99747629,
+                1.0077093,
+                1.0033944,
+                1.0032773
+              ]
+            },
+            "0.2": {
+              "global_min": 0.081687506167,
+              "min_over_m": 0.4084375308,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.98759383,
+                0.9999175,
+                1.01553586,
+                1.00618623,
+                1.00337402
+              ]
+            },
+            "0.5": {
+              "global_min": 0.204719430778,
+              "min_over_m": 0.4094388616,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.01232445,
+                1.99849297,
+                1.00257271,
+                1.00254146,
+                1.93067172
+              ]
+            }
+          }
+        },
+        "CACCC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "CAAAAAAAACCCCCC",
+          "num_C_roots": 7,
+          "num_A_roots": 8,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              1.7084692048,
+              32
+            ],
+            [
+              2.2419320782,
+              32
+            ]
+          ],
+          "formula_type": "commuting_2_blocks_sum_sqrt",
+          "max_analytic_err_vs_64x64": 1.7763568394002505e-15,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.00530541,
+                1.99583338,
+                1.99868671,
+                0.00294378,
+                0.00410828
+              ]
+            },
+            "0.1": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.0106123,
+                1.98945609,
+                0.00134587,
+                0.00469296,
+                0.00753001
+              ]
+            },
+            "0.2": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.02123641,
+                1.97519227,
+                0.00856661,
+                0.01221921,
+                0.00661697
+              ]
+            },
+            "0.5": {
+              "global_min": 0.0,
+              "min_over_m": 0.0,
+              "status": "Weyl_or_nodal_zero",
+              "best_k_over_pi": [
+                0.05330038,
+                1.93534839,
+                0.02771497,
+                0.02615587,
+                0.01642934
+              ]
+            }
+          }
+        },
+        "CCCCC": {
+          "count_of_64_roots": 16,
+          "sig_all_pos_roots": "CCCCCCCCCCCCCCC",
+          "num_C_roots": 15,
+          "num_A_roots": 0,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              2.8134952177,
+              64
+            ]
+          ],
+          "formula_type": "all_C_nodal_hypersurface",
+          "max_analytic_err_vs_64x64": 1.7763568394002505e-15,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.0,
+              "status": "nodal_hypersurface",
+              "sample_zero_over_pi": [
+                0.00711822,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.1": {
+              "global_min": 0.0,
+              "status": "nodal_hypersurface",
+              "sample_zero_over_pi": [
+                0.01424,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.2": {
+              "global_min": 0.0,
+              "status": "nodal_hypersurface",
+              "sample_zero_over_pi": [
+                0.0285086,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.5": {
+              "global_min": 0.0,
+              "status": "nodal_hypersurface",
+              "sample_zero_over_pi": [
+                0.07178315,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "SU64_E7xA4_new": {
+      "dim_spatial": 4,
+      "num_pos_roots": 10,
+      "is_complex_SU64": true,
+      "commutant": {
+        "dim_C": 2,
+        "is_commutative": true,
+        "x12_cosets": [
+          0,
+          82
+        ],
+        "q12_minus_vals": [
+          0,
+          1
+        ]
+      },
+      "anticomm_pairs": 30,
+      "comm_triples": 5,
+      "all_triples_cancel_identically": true,
+      "D2_scalar_exact_sum_sin2": true,
+      "max_disp_err_vs_64x64": 1.3322676295501878e-15,
+      "zeros_in_0_2pi_n": 16,
+      "hessian_G_times_Cartan_equals_n_plus_1_I": true,
+      "isometric_vF": 2.23606797749979,
+      "matter_classes": {
+        "ACCC": {
+          "count_of_64_roots": 32,
+          "sig_all_pos_roots": "AAAACCCCCC",
+          "num_C_roots": 6,
+          "num_A_roots": 4,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              1.9433379319,
+              64
+            ]
+          ],
+          "formula_type": "scalar_KC_gapped",
+          "max_analytic_err_vs_64x64": 2.220446049250313e-15,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.022361574292,
+              "min_over_m": 0.4472314858,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.99728915,
+                1.000187,
+                1.00258139,
+                1.00512031
+              ]
+            },
+            "0.1": {
+              "global_min": 0.044728517831,
+              "min_over_m": 0.4472851783,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.99423081,
+                1.00108383,
+                1.00480506,
+                1.01022047
+              ]
+            },
+            "0.2": {
+              "global_min": 0.089500054141,
+              "min_over_m": 0.4475002707,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                0.98630309,
+                1.00340648,
+                1.01647749,
+                0.01162789
+              ]
+            },
+            "0.5": {
+              "global_min": 0.224510236659,
+              "min_over_m": 0.4490204733,
+              "status": "strictly_gapped",
+              "best_k_over_pi": [
+                1.04331703,
+                1.96748735,
+                1.97978496,
+                0.9646477
+              ]
+            }
+          }
+        },
+        "CCCC": {
+          "count_of_64_roots": 32,
+          "sig_all_pos_roots": "CCCCCCCCCC",
+          "num_C_roots": 10,
+          "num_A_roots": 0,
+          "KC_eigenvalue_clusters_at_ktest": [
+            [
+              2.4271332871,
+              64
+            ]
+          ],
+          "formula_type": "all_C_nodal_hypersurface",
+          "max_analytic_err_vs_64x64": 4.440892098500626e-16,
+          "gap_by_m": {
+            "0.05": {
+              "global_min": 0.0,
+              "status": "nodal_hypersurface",
+              "sample_zero_over_pi": [
+                0.00795858,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.1": {
+              "global_min": 0.0,
+              "status": "nodal_hypersurface",
+              "sample_zero_over_pi": [
+                0.01592213,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.2": {
+              "global_min": 0.0,
+              "status": "nodal_hypersurface",
+              "sample_zero_over_pi": [
+                0.03188428,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "0.5": {
+              "global_min": 0.0,
+              "status": "nodal_hypersurface",
+              "sample_zero_over_pi": [
+                0.08043062,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+====================================================================================================
+A. The field and its Galois group; the eighth turn
+====================================================================================================
+  minimal polynomial of i + sqrt2 + sqrt5 has degree 8 ok
+  zeta8 = (1+i)/sqrt2;  zeta8^4 = -1 ok
+  id       (si,s2,s5)=(1, 1, 1): zeta8 -> zeta8^1   cos +0.7071  sin +0.7071   [sign cos = s2 = +1, sign sin = s2*si = +1]
+  s5       (si,s2,s5)=(1, 1, -1): zeta8 -> zeta8^1   cos +0.7071  sin +0.7071   [sign cos = s2 = +1, sign sin = s2*si = +1]
+  s2       (si,s2,s5)=(1, -1, 1): zeta8 -> zeta8^5   cos -0.7071  sin -0.7071   [sign cos = s2 = -1, sign sin = s2*si = -1]
+  s2.s5    (si,s2,s5)=(1, -1, -1): zeta8 -> zeta8^5   cos -0.7071  sin -0.7071   [sign cos = s2 = -1, sign sin = s2*si = -1]
+  c        (si,s2,s5)=(-1, 1, 1): zeta8 -> zeta8^7   cos +0.7071  sin -0.7071   [sign cos = s2 = +1, sign sin = s2*si = -1]
+  c.s5     (si,s2,s5)=(-1, 1, -1): zeta8 -> zeta8^7   cos +0.7071  sin -0.7071   [sign cos = s2 = +1, sign sin = s2*si = -1]
+  c.s2     (si,s2,s5)=(-1, -1, 1): zeta8 -> zeta8^3   cos -0.7071  sin +0.7071   [sign cos = s2 = -1, sign sin = s2*si = +1]
+  c.s2.s5  (si,s2,s5)=(-1, -1, -1): zeta8 -> zeta8^3   cos -0.7071  sin +0.7071   [sign cos = s2 = -1, sign sin = s2*si = +1]
+  zeta8^-1 is ['c', 'c.s5'] ; zeta8^3 is ['c.s2', 'c.s2.s5'] ; zeta8^5 is ['s2', 's2.s5']
+  CRY-2030 tau (zeta8 -> zeta8^3) restricted to Q(zeta8): ok (flips i: tau(i) = tau(zeta8)^2 = zeta8^6 = -i)
+  all 8 commute (checked on a generic element): ok
+  Born weight a/4 + 1/2: s2 -> 1/2 - a/4, tau=c.s2 -> 1/2 - a/4 ok
+  Born weight a/4 + 3/8: s2 -> 3/8 - a/4, tau=c.s2 -> 3/8 - a/4 ok
+  Born weight b/8 + 3/8: s2 -> b/8 + 3/8, tau=c.s2 -> b/8 + 3/8 ok
+  Q(zeta40): k in (Z/40)^* restricted to K (si = k mod 4, s2 = +1 iff k = +-1 mod 8, s5 = +1 iff k square mod 5):
+    kernel of the restriction: [1, 9] ok (k = 9 fixes zeta8 and sends zeta5 -> zeta5^-1: it fixes every matrix over K, only relabels eigenvalues)
+
+====================================================================================================
+B. The chain's structures under all 8; c inner by Y, s2 outer; c on states is a mirror
+====================================================================================================
+  icosian unit q = phi/2 + i/(2 phi) + j/2 as SU(2): q q^dag = 1: ok  det = 1: ok
+  id      : T->T^[1]; S->S^[1]; H->zeta8^0 H; q: unitary True, tr b/2 + 1/2 ok
+  s5      : T->T^[1]; S->S^[1]; H->zeta8^0 H; q: unitary True, tr 1/2 - b/2 ok
+  s2      : T->T^[5]; S->S^[1]; H->zeta8^4 H; q: unitary True, tr b/2 + 1/2 ok
+  s2.s5   : T->T^[5]; S->S^[1]; H->zeta8^4 H; q: unitary True, tr 1/2 - b/2 ok
+  c       : T->T^[7]; S->S^[3]; H->zeta8^0 H; q: unitary True, tr b/2 + 1/2 ok
+  c.s5    : T->T^[7]; S->S^[3]; H->zeta8^0 H; q: unitary True, tr 1/2 - b/2 ok
+  c.s2    : T->T^[3]; S->S^[3]; H->zeta8^4 H; q: unitary True, tr b/2 + 1/2 ok
+  c.s2.s5 : T->T^[3]; S->S^[3]; H->zeta8^4 H; q: unitary True, tr 1/2 - b/2 ok
+  conj(H) = zeta8^4 * Y H Y^dag ok
+  conj(S) = zeta8^6 * Y S Y^dag ok
+  conj(T) = zeta8^7 * Y T Y^dag ok
+  conj(q) = zeta8^0 * Y q Y^dag ok
+  s2: number of phase triples admitting a non-zero U with U S U^-1 ~ S, U H U^-1 ~ H, U T U^-1 ~ T Z: 0 ok
+  h(chi) = [2*x0*x1 + 2*y0*y1, 2*x0*y1 - 2*x1*y0, x0**2 - x1**2 + y0**2 - y1**2]
+  h(conj chi) = (h1, -h2, h3): ok
+  h(Y conj chi) = -h(chi) (time reversal Y K: antipodal, improper): ok
+  singlet E(a,b) = -A1*B1 - A2*B2 - A3*B3 ok
+  global c (state and both settings conjugated): E = -A1*B1 - A2*B2 - A3*B3 ok ; the conjugated setting a.sigma-bar = (Ma).sigma: both sides mirrored, -a.b is O(3)-invariant
+  c on one side only: E = -A1*B1 + A2*B2 - A3*B3 ok
+
+====================================================================================================
+C. Frequency relative to a turn's own quarter turn = a cosine (exact identity); embedding tables
+====================================================================================================
+  n =  8: w^(n/2) = -1: True;  -w^(n/4)(w - w^-1)/2 = (w^1 + w^-1)/2:  ok
+  n = 12: w^(n/2) = -1: True;  -w^(n/4)(w - w^-1)/2 = (w^2 + w^-2)/2:  ok
+  n = 20: w^(n/2) = -1: True;  -w^(n/4)(w - w^-1)/2 = (w^4 + w^-4)/2:  ok
+  n = 24: w^(n/2) = -1: True;  -w^(n/4)(w - w^-1)/2 = (w^5 + w^-5)/2:  ok
+  n = 40: w^(n/2) = -1: True;  -w^(n/4)(w - w^-1)/2 = (w^9 + w^-9)/2:  ok
+  n =  8: embeddings zeta_n -> e^(2 pi i k/n) with positive frequency rel. w^(n/4): k in [1, 7]  (= cos of w^1 > 0: ok); fixed: {'i': False, 'sqrt2': True}
+  n = 12: embeddings zeta_n -> e^(2 pi i k/n) with positive frequency rel. w^(n/4): k in [1, 5, 7, 11]  (= cos of w^2 > 0: ok); fixed: {'i': False, 'sqrt3': False, 'sqrt-3': False}
+  n = 20: embeddings zeta_n -> e^(2 pi i k/n) with positive frequency rel. w^(n/4): k in [1, 9, 11, 19]  (= cos of w^4 > 0: ok); fixed: {'i': False, 'sqrt5': True}
+  n = 24: embeddings zeta_n -> e^(2 pi i k/n) with positive frequency rel. w^(n/4): k in [1, 5, 19, 23]  (= cos of w^5 > 0: ok); fixed: {'i': False, 'sqrt2': False, 'sqrt3': False, 'sqrt-3': False, 'sqrt6': True}
+  n = 40: embeddings zeta_n -> e^(2 pi i k/n) with positive frequency rel. w^(n/4): k in [1, 9, 13, 17, 23, 27, 31, 39]  (= cos of w^9 > 0: ok); fixed: {'i': False, 'sqrt2': False, 'sqrt5': False}
+  jointly n = 8 and n = 20 in (Z/40)^*: [1, 9, 31, 39] ; restricted to K: ['c', 'id'] ok
+  jointly n = 8, 20, 24 in (Z/120)^*: [1, 49, 71, 119] -> on Q(i, sqrt2, sqrt3, sqrt5): [('-i', 'sqrt2', 'sqrt3', 'sqrt5'), ('i', 'sqrt2', 'sqrt3', 'sqrt5')]
+     ok
+  jointly n = 8 and 12 only (no order-24 turn): [1, 7, 17, 23] -> [('-i', 'sqrt2', '-sqrt3'), ('-i', 'sqrt2', 'sqrt3'), ('i', 'sqrt2', '-sqrt3'), ('i', 'sqrt2', 'sqrt3')]
+  relative to a fixed i (not the turn's square): eighth turn has sign(sin) = s2*si; positive for ['id', 'c.s2'] ok
+  R = companion(x^4+1) is a signed permutation, R R^T = 1: ok
+  -R^2 (R - R^T)/2 = (R + R^T)/2 =: C: ok  C^2 = 1/2: ok  (C = +-sqrt2/2 on the two planes: the observer's plane is C > 0)
+  R^k conjugate to R in B4 (= Aut Z^4): {3: True, 5: True, 7: True} (inner realisations of zeta8 -> zeta8^k on the rational turn)
+  L_q R_i = R_i L_q: ok
+  w = L_{q^2} R_i: w^5 = R_i: ok  w^10 = -1: ok
+  (w^4 + w^-4)/2 = b/4 - 1/4 * 1 (= Re q^8 = cos 288 = cos 72): ok
+  under s5 it becomes -b/4 - 1/4 = cos 144 < 0: the twisted turn runs backward rel. its quarter turn
+
+====================================================================================================
+D. (b) and (c): the tick of E8 - order of the reflections, the bipartite involution, the tick's i
+====================================================================================================
+  reflections are involutions preserving the Cartan form: ok
+  bipartite Coxeter element c = P_even P_odd; order 30: ok
+  P_odd c P_odd = c^-1 (the inverse tick is inner): ok  det P_odd = 1
+  thirds P1 = s1s4s6s8, P2 = s3s5s7, P3 = s2 (each an involution): ok
+  W = P3 P2 P1 has order 30: ok
+  reversed order P1 P2 P3 = W^-1 exactly: ok
+  cyclic rotations conjugate (P1 P3 P2 = P1 W P1): ok
+  W(E8) elements found by random words (char poly Phi8^2, Phi12^2, Phi20, Phi24): [12, 20, 24] after 200000 words
+  order 8: w = diag(R, R) (R = signed 4-cycle) in coordinates maps the 240 roots onto themselves, char poly Phi8^2: ok
+    n = 8: J = w^2 rational, J^2 = -1, keeps the form: True; identity: ok
+   ok
+    n = 12: J = w^3 rational, J^2 = -1, w keeps the E8 form: True; identity -J(w - w^-1)/2 = cos(w^2): True ok
+    n = 20: J = w^5 rational, J^2 = -1, w keeps the E8 form: True; identity -J(w - w^-1)/2 = cos(w^4): True ok
+    n = 24: J = w^6 rational, J^2 = -1, w keeps the E8 form: True; identity -J(w - w^-1)/2 = cos(w^5): True ok
+  res(Phi8, Phi5) = 1, res(Phi8, Phi10) = 1: glue trivial, each eigen-lattice would be even unimodular of rank 4 (none exists): no element of W(E8) has eigenvalues of orders 8 and 5 or 10 together (by hand on these resultants) ok
+  J(c): |J^2 + 1| = 1.95e-40, |[J, c]| = 2.09e-40, |J(c^-1) + J(c)| = 2.35e-40, |P_odd J P_odd + J| = 1.55e-40 ok
+  -J A eigenvalues (= sin of the four angles 12, 84, 132, 156 deg, each twice): ['0.207912', '0.207912', '0.406737', '0.406737', '0.743145', '0.743145', '0.994522', '0.994522']
+  Phi30 over Q(i): (1, [(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1, 1)]) ok
+  sigma_k(J_c) relative to J_c on the planes m = 1, 7, 11, 13 (k in (Z/60)^*):
+    k =  1 (mod 30:  1; sqrt5 fixed; i fixed): (1, 1, 1, 1)
+    k =  7 (mod 30:  7; sqrt5 flipped; i flipped): (-1, -1, 1, 1)
+    k = 11 (mod 30: 11; sqrt5 fixed; i flipped): (-1, 1, -1, 1)
+    k = 13 (mod 30: 13; sqrt5 flipped; i fixed): (1, -1, -1, 1)
+    k = 17 (mod 30: 17; sqrt5 flipped; i fixed): (-1, 1, 1, -1)
+    k = 19 (mod 30: 19; sqrt5 fixed; i flipped): (1, -1, 1, -1)
+    k = 23 (mod 30: 23; sqrt5 flipped; i flipped): (1, 1, -1, -1)
+    k = 29 (mod 30: 29; sqrt5 fixed; i fixed): (-1, -1, -1, -1)
+    k = 31 (mod 30:  1; sqrt5 fixed; i flipped): (-1, -1, -1, -1)
+    k = 37 (mod 30:  7; sqrt5 flipped; i fixed): (1, 1, -1, -1)
+    k = 41 (mod 30: 11; sqrt5 fixed; i fixed): (1, -1, 1, -1)
+    k = 43 (mod 30: 13; sqrt5 flipped; i flipped): (-1, 1, 1, -1)
+    k = 47 (mod 30: 17; sqrt5 flipped; i flipped): (1, -1, -1, 1)
+    k = 49 (mod 30: 19; sqrt5 fixed; i fixed): (-1, 1, -1, 1)
+    k = 53 (mod 30: 23; sqrt5 flipped; i fixed): (-1, -1, 1, 1)
+    k = 59 (mod 30: 29; sqrt5 fixed; i flipped): (1, 1, 1, 1)
+  uniform (J_c -> +-J_c): [(1, 1), (29, -1), (31, -1), (59, 1)] ok
+  V = R45 x R45 is rational (sqrt2 cancels): ok
+  -A(V)^2 is a projector of rank 2 (moving sector, angle 90; frozen sector angle 0): ok
+  J(V) = A(V) = (J x 1) P = (1 x J) P on the moving sector: ok
+  on the frozen sector J x 1 = -(1 x J), and V = 1 there: ok
+
+FAILURES: none

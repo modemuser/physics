@@ -1,0 +1,1116 @@
+[
+ {
+  "name": "A2",
+  "swap": false,
+  "h": 3,
+  "norb": 2,
+  "nroots": 6,
+  "orbits_distinct_one_simple_each": false,
+  "theta": [
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [],
+  "steps_theta_to_simple": -1,
+  "reached_node": 0,
+  "argmax_PF": [
+   1,
+   2
+  ],
+  "argmax_mark": [
+   1,
+   2
+  ],
+  "PF": [
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "A2",
+  "swap": true,
+  "h": 3,
+  "norb": 2,
+  "nroots": 6,
+  "orbits_distinct_one_simple_each": false,
+  "theta": [
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [],
+  "steps_theta_to_simple": -1,
+  "reached_node": 0,
+  "argmax_PF": [
+   1,
+   2
+  ],
+  "argmax_mark": [
+   1,
+   2
+  ],
+  "PF": [
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "name": "A3",
+  "swap": false,
+  "h": 4,
+  "norb": 3,
+  "nroots": 12,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   2
+  ],
+  "steps_theta_to_simple": 3,
+  "reached_node": 2,
+  "argmax_PF": [
+   2
+  ],
+  "argmax_mark": [
+   1,
+   2,
+   3
+  ],
+  "PF": [
+   0.70711,
+   1.0,
+   0.70711
+  ]
+ },
+ {
+  "name": "A3",
+  "swap": true,
+  "h": 4,
+  "norb": 3,
+  "nroots": 12,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   2
+  ],
+  "steps_theta_to_simple": 1,
+  "reached_node": 2,
+  "argmax_PF": [
+   2
+  ],
+  "argmax_mark": [
+   1,
+   2,
+   3
+  ],
+  "PF": [
+   0.70711,
+   1.0,
+   0.70711
+  ]
+ },
+ {
+  "name": "A4",
+  "swap": false,
+  "h": 5,
+  "norb": 4,
+  "nroots": 20,
+  "orbits_distinct_one_simple_each": false,
+  "theta": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   2,
+   3
+  ],
+  "steps_theta_to_simple": 1,
+  "reached_node": 3,
+  "argmax_PF": [
+   2,
+   3
+  ],
+  "argmax_mark": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "PF": [
+   0.61803,
+   1.0,
+   1.0,
+   0.61803
+  ]
+ },
+ {
+  "name": "A4",
+  "swap": true,
+  "h": 5,
+  "norb": 4,
+  "nroots": 20,
+  "orbits_distinct_one_simple_each": false,
+  "theta": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   2,
+   3
+  ],
+  "steps_theta_to_simple": 1,
+  "reached_node": 2,
+  "argmax_PF": [
+   2,
+   3
+  ],
+  "argmax_mark": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "PF": [
+   0.61803,
+   1.0,
+   1.0,
+   0.61803
+  ]
+ },
+ {
+  "name": "A5",
+  "swap": false,
+  "h": 6,
+  "norb": 5,
+  "nroots": 30,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   3
+  ],
+  "steps_theta_to_simple": 1,
+  "reached_node": 3,
+  "argmax_PF": [
+   3
+  ],
+  "argmax_mark": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "PF": [
+   0.5,
+   0.86603,
+   1.0,
+   0.86603,
+   0.5
+  ]
+ },
+ {
+  "name": "A5",
+  "swap": true,
+  "h": 6,
+  "norb": 5,
+  "nroots": 30,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   3
+  ],
+  "steps_theta_to_simple": 5,
+  "reached_node": 3,
+  "argmax_PF": [
+   3
+  ],
+  "argmax_mark": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "PF": [
+   0.5,
+   0.86603,
+   1.0,
+   0.86603,
+   0.5
+  ]
+ },
+ {
+  "name": "A6",
+  "swap": false,
+  "h": 7,
+  "norb": 6,
+  "nroots": 42,
+  "orbits_distinct_one_simple_each": false,
+  "theta": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [],
+  "steps_theta_to_simple": -1,
+  "reached_node": 0,
+  "argmax_PF": [
+   3,
+   4
+  ],
+  "argmax_mark": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "PF": [
+   0.44504,
+   0.80194,
+   1.0,
+   1.0,
+   0.80194,
+   0.44504
+  ]
+ },
+ {
+  "name": "A6",
+  "swap": true,
+  "h": 7,
+  "norb": 6,
+  "nroots": 42,
+  "orbits_distinct_one_simple_each": false,
+  "theta": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [],
+  "steps_theta_to_simple": -1,
+  "reached_node": 0,
+  "argmax_PF": [
+   3,
+   4
+  ],
+  "argmax_mark": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "PF": [
+   0.44504,
+   0.80194,
+   1.0,
+   1.0,
+   0.80194,
+   0.44504
+  ]
+ },
+ {
+  "name": "A7",
+  "swap": false,
+  "h": 8,
+  "norb": 7,
+  "nroots": 56,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   4
+  ],
+  "steps_theta_to_simple": 6,
+  "reached_node": 4,
+  "argmax_PF": [
+   4
+  ],
+  "argmax_mark": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "PF": [
+   0.38268,
+   0.70711,
+   0.92388,
+   1.0,
+   0.92388,
+   0.70711,
+   0.38268
+  ]
+ },
+ {
+  "name": "A7",
+  "swap": true,
+  "h": 8,
+  "norb": 7,
+  "nroots": 56,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   4
+  ],
+  "steps_theta_to_simple": 2,
+  "reached_node": 4,
+  "argmax_PF": [
+   4
+  ],
+  "argmax_mark": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "PF": [
+   0.38268,
+   0.70711,
+   0.92388,
+   1.0,
+   0.92388,
+   0.70711,
+   0.38268
+  ]
+ },
+ {
+  "name": "A8",
+  "swap": false,
+  "h": 9,
+  "norb": 8,
+  "nroots": 72,
+  "orbits_distinct_one_simple_each": false,
+  "theta": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   4,
+   5
+  ],
+  "steps_theta_to_simple": 2,
+  "reached_node": 5,
+  "argmax_PF": [
+   4,
+   5
+  ],
+  "argmax_mark": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "PF": [
+   0.3473,
+   0.6527,
+   0.87939,
+   1.0,
+   1.0,
+   0.87939,
+   0.6527,
+   0.3473
+  ]
+ },
+ {
+  "name": "A8",
+  "swap": true,
+  "h": 9,
+  "norb": 8,
+  "nroots": 72,
+  "orbits_distinct_one_simple_each": false,
+  "theta": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   4,
+   5
+  ],
+  "steps_theta_to_simple": 2,
+  "reached_node": 4,
+  "argmax_PF": [
+   4,
+   5
+  ],
+  "argmax_mark": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "PF": [
+   0.3473,
+   0.6527,
+   0.87939,
+   1.0,
+   1.0,
+   0.87939,
+   0.6527,
+   0.3473
+  ]
+ },
+ {
+  "name": "D4",
+  "swap": false,
+  "h": 6,
+  "norb": 4,
+  "nroots": 24,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   2,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   2
+  ],
+  "steps_theta_to_simple": 5,
+  "reached_node": 2,
+  "argmax_PF": [
+   2
+  ],
+  "argmax_mark": [
+   2
+  ],
+  "PF": [
+   0.57735,
+   1.0,
+   0.57735,
+   0.57735
+  ]
+ },
+ {
+  "name": "D4",
+  "swap": true,
+  "h": 6,
+  "norb": 4,
+  "nroots": 24,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   2,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   2
+  ],
+  "steps_theta_to_simple": 1,
+  "reached_node": 2,
+  "argmax_PF": [
+   2
+  ],
+  "argmax_mark": [
+   2
+  ],
+  "PF": [
+   0.57735,
+   1.0,
+   0.57735,
+   0.57735
+  ]
+ },
+ {
+  "name": "D5",
+  "swap": false,
+  "h": 8,
+  "norb": 5,
+  "nroots": 40,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   2,
+   2,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   3
+  ],
+  "steps_theta_to_simple": 2,
+  "reached_node": 3,
+  "argmax_PF": [
+   3
+  ],
+  "argmax_mark": [
+   2,
+   3
+  ],
+  "PF": [
+   0.41421,
+   0.76537,
+   1.0,
+   0.5412,
+   0.5412
+  ]
+ },
+ {
+  "name": "D5",
+  "swap": true,
+  "h": 8,
+  "norb": 5,
+  "nroots": 40,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   2,
+   2,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   3
+  ],
+  "steps_theta_to_simple": 6,
+  "reached_node": 3,
+  "argmax_PF": [
+   3
+  ],
+  "argmax_mark": [
+   2,
+   3
+  ],
+  "PF": [
+   0.41421,
+   0.76537,
+   1.0,
+   0.5412,
+   0.5412
+  ]
+ },
+ {
+  "name": "D6",
+  "swap": false,
+  "h": 10,
+  "norb": 6,
+  "nroots": 60,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   4
+  ],
+  "steps_theta_to_simple": 8,
+  "reached_node": 4,
+  "argmax_PF": [
+   4
+  ],
+  "argmax_mark": [
+   2,
+   3,
+   4
+  ],
+  "PF": [
+   0.32492,
+   0.61803,
+   0.85065,
+   1.0,
+   0.52573,
+   0.52573
+  ]
+ },
+ {
+  "name": "D6",
+  "swap": true,
+  "h": 10,
+  "norb": 6,
+  "nroots": 60,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   4
+  ],
+  "steps_theta_to_simple": 2,
+  "reached_node": 4,
+  "argmax_PF": [
+   4
+  ],
+  "argmax_mark": [
+   2,
+   3,
+   4
+  ],
+  "PF": [
+   0.32492,
+   0.61803,
+   0.85065,
+   1.0,
+   0.52573,
+   0.52573
+  ]
+ },
+ {
+  "name": "D7",
+  "swap": false,
+  "h": 12,
+  "norb": 7,
+  "nroots": 84,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   5
+  ],
+  "steps_theta_to_simple": 3,
+  "reached_node": 5,
+  "argmax_PF": [
+   5
+  ],
+  "argmax_mark": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "PF": [
+   0.26795,
+   0.51764,
+   0.73205,
+   0.89658,
+   1.0,
+   0.51764,
+   0.51764
+  ]
+ },
+ {
+  "name": "D7",
+  "swap": true,
+  "h": 12,
+  "norb": 7,
+  "nroots": 84,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   5
+  ],
+  "steps_theta_to_simple": 9,
+  "reached_node": 5,
+  "argmax_PF": [
+   5
+  ],
+  "argmax_mark": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "PF": [
+   0.26795,
+   0.51764,
+   0.73205,
+   0.89658,
+   1.0,
+   0.51764,
+   0.51764
+  ]
+ },
+ {
+  "name": "D8",
+  "swap": false,
+  "h": 14,
+  "norb": 8,
+  "nroots": 112,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   6
+  ],
+  "steps_theta_to_simple": 11,
+  "reached_node": 6,
+  "argmax_PF": [
+   6
+  ],
+  "argmax_mark": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "PF": [
+   0.22824,
+   0.44504,
+   0.63952,
+   0.80194,
+   0.92414,
+   1.0,
+   0.51286,
+   0.51286
+  ]
+ },
+ {
+  "name": "D8",
+  "swap": true,
+  "h": 14,
+  "norb": 8,
+  "nroots": 112,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "theta_orbit_nodes": [
+   6
+  ],
+  "steps_theta_to_simple": 3,
+  "reached_node": 6,
+  "argmax_PF": [
+   6
+  ],
+  "argmax_mark": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "PF": [
+   0.22824,
+   0.44504,
+   0.63952,
+   0.80194,
+   0.92414,
+   1.0,
+   0.51286,
+   0.51286
+  ]
+ },
+ {
+  "name": "E6",
+  "swap": false,
+  "h": 12,
+  "norb": 6,
+  "nroots": 72,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   2,
+   2,
+   3,
+   2,
+   1
+  ],
+  "theta_orbit_nodes": [
+   4
+  ],
+  "steps_theta_to_simple": 3,
+  "reached_node": 4,
+  "argmax_PF": [
+   4
+  ],
+  "argmax_mark": [
+   4
+  ],
+  "PF": [
+   0.36603,
+   0.51764,
+   0.70711,
+   1.0,
+   0.70711,
+   0.36603
+  ]
+ },
+ {
+  "name": "E6",
+  "swap": true,
+  "h": 12,
+  "norb": 6,
+  "nroots": 72,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   1,
+   2,
+   2,
+   3,
+   2,
+   1
+  ],
+  "theta_orbit_nodes": [
+   4
+  ],
+  "steps_theta_to_simple": 9,
+  "reached_node": 4,
+  "argmax_PF": [
+   4
+  ],
+  "argmax_mark": [
+   4
+  ],
+  "PF": [
+   0.36603,
+   0.51764,
+   0.70711,
+   1.0,
+   0.70711,
+   0.36603
+  ]
+ },
+ {
+  "name": "E7",
+  "swap": false,
+  "h": 18,
+  "norb": 7,
+  "nroots": 126,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   2,
+   2,
+   3,
+   4,
+   3,
+   2,
+   1
+  ],
+  "theta_orbit_nodes": [
+   4
+  ],
+  "steps_theta_to_simple": 4,
+  "reached_node": 4,
+  "argmax_PF": [
+   4
+  ],
+  "argmax_mark": [
+   4
+  ],
+  "PF": [
+   0.3473,
+   0.50771,
+   0.68404,
+   1.0,
+   0.77786,
+   0.53209,
+   0.27015
+  ]
+ },
+ {
+  "name": "E7",
+  "swap": true,
+  "h": 18,
+  "norb": 7,
+  "nroots": 126,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   2,
+   2,
+   3,
+   4,
+   3,
+   2,
+   1
+  ],
+  "theta_orbit_nodes": [
+   4
+  ],
+  "steps_theta_to_simple": 14,
+  "reached_node": 4,
+  "argmax_PF": [
+   4
+  ],
+  "argmax_mark": [
+   4
+  ],
+  "PF": [
+   0.3473,
+   0.50771,
+   0.68404,
+   1.0,
+   0.77786,
+   0.53209,
+   0.27015
+  ]
+ },
+ {
+  "name": "E8",
+  "swap": false,
+  "h": 30,
+  "norb": 8,
+  "nroots": 240,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   2,
+   3,
+   4,
+   6,
+   5,
+   4,
+   3,
+   2
+  ],
+  "theta_orbit_nodes": [
+   4
+  ],
+  "steps_theta_to_simple": 7,
+  "reached_node": 4,
+  "argmax_PF": [
+   4
+  ],
+  "argmax_mark": [
+   4
+  ],
+  "PF": [
+   0.33826,
+   0.50275,
+   0.67282,
+   1.0,
+   0.81347,
+   0.61803,
+   0.41582,
+   0.20906
+  ]
+ },
+ {
+  "name": "E8",
+  "swap": true,
+  "h": 30,
+  "norb": 8,
+  "nroots": 240,
+  "orbits_distinct_one_simple_each": true,
+  "theta": [
+   2,
+   3,
+   4,
+   6,
+   5,
+   4,
+   3,
+   2
+  ],
+  "theta_orbit_nodes": [
+   4
+  ],
+  "steps_theta_to_simple": 23,
+  "reached_node": 4,
+  "argmax_PF": [
+   4
+  ],
+  "argmax_mark": [
+   4
+  ],
+  "PF": [
+   0.33826,
+   0.50275,
+   0.67282,
+   1.0,
+   0.81347,
+   0.61803,
+   0.41582,
+   0.20906
+  ]
+ }
+]

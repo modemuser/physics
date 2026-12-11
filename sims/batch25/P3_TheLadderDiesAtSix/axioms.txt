@@ -1,0 +1,5 @@
+'Physics.Attach.Batch25.TheLadderDiesAtSix.node6_joins_node7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheLadderDiesAtSix.R6_std_copy_rel' depends on axioms: [propext]
+'Physics.Attach.Batch25.TheLadderDiesAtSix.R7_std_copy_rel' depends on axioms: [propext]
+'Physics.Attach.Batch25.TheLadderDiesAtSix.R8_zero' depends on axioms: [propext, Quot.sound]
+'Physics.Attach.Batch25.TheLadderDiesAtSix.all256_R6_R7_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]

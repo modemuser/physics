@@ -1,0 +1,27 @@
+B1 exact arithmetic at alpha=1/3
+ s = 2*sqrt(2)/3 ; omega/s = sqrt(2)/2 ; 3 a w = 2/3
+ 3 a w = omega -> alpha: [1/3, 1]
+ m with m*s = 3 a w: sqrt(2)/2  = (3/2)sqrt(a w): sqrt(2)/2 ; numeric 0.7071067811865476  rad = 40.51423422706978 deg; pi/4 = 0.7853981633974483
+ tan, sin of m=1/sqrt2: 0.854510432009602 0.6496369390800625
+ Bloch: cos(theta_B)=alpha-omega=-1/3 -> theta_B= 109.47122063449069 deg (tetrahedral), half-angle 54.735610317245346 (magic angle)
+B2 exact walk phase E - k v at v=1/3 (cosE=cos m cos k, v=cos m sin k/sin E)
+ solve v=1/3, E-kv=2/3: m=0.716909 k=0.313261 E=0.771087  s=sin m/sin E=0.942809 (2sqrt2/3=0.942809)
+   m vs 1/sqrt2: 0.716909 vs 0.707107, relative gap 0.0139
+ m=1/sqrt2, v=1/3: k=0.306911, E-kv=0.657866 (m s=0.666667, 2/3=0.666667), E=0.760169
+ exact E-kv/(m s) = 0.9867983886734235
+B3 closure for the stack: omega_n = arccos(cos(m sigma_n) cos nu), nu = 2/3 plays the role of k (phi) in cosE=cos m cos phi
+ sigma = lam^2: [1.62811509e-03 3.36645872e-01 5.66172601e+00] sum 6.0
+ m=0.0700 (put in, run 1704):
+   sigma=0.001628 mu=0.000114 w=0.666667 v=1.000000 s=0.000184 shares=(0.000000,1.000000) s^2+v^2=1.000000000000
+   sigma=0.336646 mu=0.023565 w=0.667019 v=0.999274 s=0.038088 shares=(0.000363,0.999637) s^2+v^2=1.000000000000
+   sigma=5.661726 mu=0.396321 w=0.759804 v=0.828188 s=0.560451 shares=(0.085906,0.914094) s^2+v^2=1.000000000000
+ mu with shares (1/3,2/3) at phi=nu=2/3: mu=1.051407 ; w=1.170083 ; mu s=0.991276 ; E-kv-type check: w itself=1.170083
+   compare 1/sqrt2=0.707107, 2/3=0.666667, mu1/sigma_n for m: heavy 0.18570 mid 3.12319 light 645.78198
+ m=1/sqrt2 times sigma_n: [1.15125122e-03 2.38044579e-01 4.00344486e+00]  (heavy exceeds pi/2: cos(mu)<0)
+  heavy mu=1/sqrt2 : w=0.930458 v=0.586253 s=0.810128 shares=(0.206874,0.793126)
+  then m=0.124892, mu_n: [2.03339268e-04 4.20445247e-02 7.07106781e-01]
+    mu=0.000203 w=0.666667 v=1.000000 s=0.000329 shares=(0.000000,1.000000) 3*a*w=0.000000
+    mu=0.042045 w=0.667789 v=0.997694 s=0.067876 shares=(0.001153,0.998847) 3*a*w=0.003455
+    mu=0.707107 w=0.930458 v=0.586253 s=0.810128 shares=(0.206874,0.793126) 3*a*w=0.492231
+ which mu has bit share omega_share = nu=2/3 exactly? that is v=1/3 (above), mu1 = 1.0514073830373023
+ does the closure make anything overdetermined? count: free (m, nu, alpha) ; closure nu=3 a w=omega gives alpha=1/3 only; bridge A fixes s=sin m/sin w : with phi=nu one more relation links m: m1 above.

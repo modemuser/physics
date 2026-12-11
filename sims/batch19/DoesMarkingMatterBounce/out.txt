@@ -1,0 +1,27 @@
+B5 DoesMarkingMatterBounce (1D walk H={N,W}/2, M=120, m=0.8)
+========================================================================
+
+1) Coherent elastic control (p_mark=0): y0=541.1, y_turn_pred=173.3, y_min_obs=176.6, y_ret=536.4, outer_recovery=0.9989, E_end/E0=1.0000
+
+2a) Pure dephasing marking (random local phase kicks in N<0.68):
+    p_mark=0.05: outer_rec=0.6640, trapped=0.1319, E_end/E0=-0.0146
+    p_mark=0.25: outer_rec=0.7227, trapped=0.1110, E_end/E0=0.0419
+    p_mark=0.80: outer_rec=0.7888, trapped=0.0874, E_end/E0=0.0030
+
+2b) Energy-shedding marking (radiative cooling near turning point):
+    gamma_rad=0.005: outer_rec=0.9934, trapped=0.0000, E_end/E0=0.9868, y_mean=520.5
+    gamma_rad=0.025: outer_rec=0.3306, trapped=0.0191, E_end/E0=0.9041, y_mean=391.9
+    gamma_rad=0.120: outer_rec=0.8226, trapped=0.1687, E_end/E0=0.6889, y_mean=935.4
+
+3) Two interacting walkers (n2=64, m=0.7, colliding near turnaround):
+    U=0.00: rec_A=0.9050, rec_B=0.7385, E_A=0.4660, E_B=0.3387, norm=1.000000
+    U=0.45: rec_A=0.5080, rec_B=0.8307, E_A=0.4543, E_B=0.3903, norm=1.000000
+
+4) Thermal crowd (Boltzmann mixture of q modes at T=0.05..0.40, no cooling):
+    T=0.05: mean outer recovery = 0.9192
+    T=0.15: mean outer recovery = 0.8356
+    T=0.40: mean outer recovery = 0.7814
+
+5) Far round-trip return times 2 * 4M ln(1/gap) (from memory constants flagged):
+    electron: m=4.1855e-23, gap=2.6645e-23, Delta t_rt = 415.84 M  (2.048 ms at 1 Msun; 8192.8 s at 4e6 Msun)
+    proton  : m=7.6851e-20, gap=4.8925e-20, Delta t_rt = 355.71 M  (1.752 ms at 1 Msun; 7008.2 s at 4e6 Msun)

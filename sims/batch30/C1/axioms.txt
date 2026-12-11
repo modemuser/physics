@@ -1,0 +1,8 @@
+'Physics.Attach.Batch30.KChiNeedKLinks.orth8_in_rl_and_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.KChiNeedKLinks.sum_sq_norm_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.KChiNeedKLinks.k_chi_need_k_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.KChiNeedKLinks.k_chi_exist_with_k_links' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.KChiNeedKLinks.no_nine_orth_E8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.KChiNeedKLinks.witness_k_chi_links' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'Physics.Attach.Batch28.TwelveFromFourPerpendicular.wPart_orth_top8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.TwelveFromFourPerpendicular.pairE_split_E8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.TwelveFromFourPerpendicular.pairE8_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.TwelveFromFourPerpendicular.gramW_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.TwelveFromFourPerpendicular.no_four_perpendicular_lt_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.TwelveFromFourPerpendicular.twelve_from_four_perpendicular' depends on axioms: [propext, Classical.choice, Quot.sound]

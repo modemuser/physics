@@ -1,0 +1,1 @@
+'Physics.Attach.Batch27.LeftMeetsRight.left_meets_right' depends on axioms: [propext, Classical.choice, Quot.sound]

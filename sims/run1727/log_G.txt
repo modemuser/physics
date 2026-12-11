@@ -1,0 +1,15 @@
+pairs 6328
+pairs with |ln r - ln 3477.47|<0.5: 313  density per unit ln: 313.0
+window +-3.7e-05: expected strays 0.0232; actual pairs: [(11, 28)]
+window +-0.0001: expected strays 0.0626; actual pairs: [(11, 28)]
+window +-0.00012: expected strays 0.0751; actual pairs: [(11, 28)]
+window +-0.001: expected strays 0.6260; actual pairs: [(11, 28), (27, 74)]
+pairs within 1e-3 of 3477.47 or 3477.2 in k<=30: [(11, 28)]
+mu/e (Koide-2/9) pairs density 458
+pairs within 1e-2 of 206.7703: [(11, 20, np.float64(207.8125)), (22, 42, np.float64(207.6577)), (32, 62, np.float64(205.0395)), (33, 64, np.float64(207.8354)), (50, 97, np.float64(204.8065)), (51, 99, np.float64(206.6452)), (52, 101, np.float64(208.2321)), (60, 117, np.float64(208.0874))]
+triples with top/bottom in (1e3,1e4) and mid/bottom in (100,400): 7470  of them |Q-2/3|<4.6e-4: 33
+Pbar ends at k=(11,28): values 96.004,275282.341; Koide middle 16052.572 at k2=19.8320
+Pbar ends at k=(10.786,28.036): values 80.008,278185.198; Koide middle 16540.637 at k2=19.9034
+law (k+0)^8: ends 169.370,298510.221; Koide middle 16412.655, k2=19.4843
+law (k+-1.4017)^8: ends 56.918,197936.550; Koide middle 11769.328, k2=20.0927
+Pbar(11,20,28)= [96.00388861893003, 17221.54013276708, 275282.340689014] Vp [80, 16625, 278208]

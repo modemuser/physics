@@ -1,0 +1,427 @@
+== 1. the stabiliser of the five places in W(E8), and the tick, on the 20 nucleon roots
+OK   1 roots perpendicular to all five places: 8 = +-c and six (the gluons, an A2: products among them) | {1: 12, -1: 12, -2: 6}
+OK   1 pointwise stabiliser (reflections in the 8 perpendicular roots; Steinberg, by hand) has order 12 = S_3 x Z_2; with the movers' reflections: order 1440 = S_5 x S_3 x Z_2; every element permutes the five places | (12, 1440)
+OK   1 the action on the places is all of S_5 (120 permutations)
+OK   1 every element carries the 20 nucleon roots to nucleon roots; the gluons' reflections fix each of them; the changer's swaps p and n in one slot
+OK   1 on the 20 nucleon roots the group is S_5 x Z_2, order 240; the part that keeps the kinds is S_5, order 120
+   the tick on nucleon roots: carries them to nucleon roots: True | in the group: True | swaps the kinds: True | on places: (1, 2, 3, 4, 0)
+OK   1 the tick acts on the nucleon roots as an element of S_5 x Z_2: a 5-cycle of the places TIMES the kind exchange; its square is a pure 5-cycle; so the ring of five is inside the group
+OK   1 the sum of all 20 nucleon roots is 2 s5: so (Z, N) and (10 - Z, 10 - N) are the same sets read as holes | 120
+
+== 2. the measured side (IAEA adopted levels; thresholds from the ground-state table)
+OK   2 the levels file holds element 21 and beyond, so Z <= 20 is complete; every nuclide of the ground-state table with Z <= 20 has rows | []
+   nuclide (Z,N) ground J-parity | lowest break-up threshold in keV from the binding column and its channel (the brief's min of sn, sp, alpha) | levels below it incl. ground (by the brief's) | first three excited (keV, jp) | first 2+ | first 0+
+   -- all nuclides with A <= 16
+   n-1    ( 0, 1) gs 1/2+     thr         -       (sn/sp/a:         0 n ) bound 1 (1) | first: - | 2+ - | 0+ -
+   H-1    ( 1, 0) gs 1/2+     thr         -       (sn/sp/a:         0 p ) bound 1 (1) | first: - | 2+ - | 0+ -
+   H-2    ( 1, 1) gs 1+       thr      2225 n     (sn/sp/a:      2225 n ) bound 1 (1) | first: - | 2+ - | 0+ -
+   H-3    ( 1, 2) gs 1/2+     thr      6257 n     (sn/sp/a:      6257 n ) bound 1 (1) | first: - | 2+ - | 0+ -
+   He-3   ( 2, 1) gs 1/2+     thr      5493 p     (sn/sp/a:      5493 p ) bound 1 (1) | first: - | 2+ - | 0+ -
+   n-4    ( 0, 4) gs 0+       thr         0 n     (sn/sp/a:         -   ) bound 0 (None) | first: - | 2+ - | 0+ -
+   H-4    ( 1, 3) gs 2-       thr     -1600 n     (sn/sp/a:     -1600 n ) bound 0 (0) | first: 310 1-, 2080 0-, 2830 1- | 2+ - | 0+ -
+   He-4   ( 2, 2) gs 0+       thr     19814 p     (sn/sp/a:     19814 p ) bound 1 (1) | first: 20210 0+, 21010 0-, 21840 2- | 2+ 27420 | 0+ 20210
+   Li-4   ( 3, 1) gs 2-       thr     -3103 p     (sn/sp/a:     -3103 p ) bound 0 (0) | first: 320 1-, 2080 0-, 2850 1- | 2+ - | 0+ -
+   H-5    ( 1, 4) gs (1/2+)   thr     -1800 2n    (sn/sp/a:      -200 n ) bound 0 (0) | first: 3100 , 8100 , 16100  | 2+ - | 0+ -
+   He-5   ( 2, 3) gs 3/2-     thr      -735 n     (sn/sp/a:      -735 a ) bound 0 (0) | first: - | 2+ - | 0+ -
+   Li-5   ( 3, 2) gs 3/2-     thr     -1965 p     (sn/sp/a:     -1965 a ) bound 0 (0) | first: - | 2+ - | 0+ -
+   n-6    ( 0, 6) gs          thr         0 n     (sn/sp/a:         -   ) bound 0 (None) | first: - | 2+ - | 0+ -
+   H-6    ( 1, 5) gs          thr     -2712 3n    (sn/sp/a:      -912 n ) bound 0 (0) | first: 4100 , 8000 , 12300  | 2+ - | 0+ -
+   He-6   ( 2, 4) gs 0+       thr       975 2n    (sn/sp/a:      1710 n ) bound 1 (1) | first: 1797 2+, 5600 (2+  1-  0+), 13900 (1- 2-) | 2+ 1797 | 0+ -
+   Li-6   ( 3, 3) gs 1+       thr      1474 H-2   (sn/sp/a:      1474 a ) bound 1 (1) | first: 2186 3+, 3562.88 0+, 4312 2+ | 2+ 4312 | 0+ 3562.88
+   Be-6   ( 4, 2) gs 0+       thr     -1372 2p    (sn/sp/a:       593 p ) bound 0 (1) | first: 1670 (2)+, 23000 4-, 26000 2- | 2+ 1670 | 0+ -
+   H-7    ( 1, 6) gs (1/2+)   thr     -1902 4n    (sn/sp/a:       812 n ) bound 0 (1) | first: 4200 (5/2+), 6300 (3/2+), 9700  | 2+ - | 0+ -
+   He-7   ( 2, 5) gs (3/2)-   thr      -410 n     (sn/sp/a:      -410 n ) bound 0 (0) | first: 2920 (5/2-), 5800  | 2+ - | 0+ -
+   Li-7   ( 3, 4) gs 3/2-     thr      2468 H-3   (sn/sp/a:      2468 a ) bound 2 (2) | first: 477.612 1/2-, 4630 7/2-, 6680 5/2- | 2+ - | 0+ -
+   Be-7   ( 4, 3) gs 3/2-     thr      1587 He-3  (sn/sp/a:      1587 a ) bound 2 (2) | first: 429.08 1/2-, 4570 7/2-, 6730 5/2- | 2+ - | 0+ -
+   B-7    ( 5, 2) gs (3/2-)   thr     -3385 He-4  (sn/sp/a:     -2013 p ) bound 0 (0) | first: - | 2+ - | 0+ -
+   He-8   ( 2, 6) gs 0+       thr      2125 2n    (sn/sp/a:      2535 n ) bound 1 (1) | first: 3100 2+, 4360 (1-), 6030  | 2+ 3100 | 0+ -
+   Li-8   ( 3, 5) gs 2+       thr      2033 n     (sn/sp/a:      2033 n ) bound 2 (2) | first: 980.8 1+, 2255 3+, 3210 1+ | 2+ - | 0+ 10822.2
+   Be-8   ( 4, 4) gs 0+       thr       -92 He-4  (sn/sp/a:       -92 a ) bound 0 (0) | first: 3030 2+, 11350 4+, 16626 2+ | 2+ 3030 | 0+ 20200
+   B-8    ( 5, 3) gs 2+       thr       136 p     (sn/sp/a:       136 p ) bound 1 (1) | first: 769.5 1+, 2320 3+, 3500 2- | 2+ - | 0+ 10619
+   C-8    ( 6, 2) gs 0+       thr     -3483 He-4  (sn/sp/a:       -99 p ) bound 0 (0) | first: - | 2+ - | 0+ -
+   He-9   ( 2, 7) gs 1/2+     thr     -1255 n     (sn/sp/a:     -1255 n ) bound 0 (0) | first: 1100 1/2-, 2260 , 4200  | 2+ - | 0+ -
+   Li-9   ( 3, 6) gs 3/2-     thr      4062 n     (sn/sp/a:      4062 n ) bound 2 (2) | first: 2691 (1/2-), 4301 , 5380  | 2+ - | 0+ -
+   Be-9   ( 4, 5) gs 3/2-     thr      1665 n     (sn/sp/a:      1665 n ) bound 1 (1) | first: 1684 1/2+, 2429.4 5/2-, 2780 1/2- | 2+ - | 0+ -
+   B-9    ( 5, 4) gs 3/2-     thr      -186 p     (sn/sp/a:      -186 p ) bound 0 (0) | first: 1500 , 2345 5/2-, 2751 5/2+ | 2+ - | 0+ -
+   C-9    ( 6, 3) gs 3/2-     thr      1300 p     (sn/sp/a:      1300 p ) bound 1 (1) | first: 2218 1/2-, 3542 5/2-, 4400 5/2+ | 2+ - | 0+ -
+   He-10  ( 2, 8) gs (0+)     thr     -1445 2n    (sn/sp/a:      -190 n ) bound 0 (0) | first: 3240 (2+), 6800 (3-) | 2+ 3240 | 0+ -
+   Li-10  ( 3, 7) gs (1- 2-)  thr       -26 n     (sn/sp/a:       -26 n ) bound 0 (0) | first: 210 1+, 470 , 670 (2-) | 2+ - | 0+ -
+   Be-10  ( 4, 6) gs 0+       thr      6812 n     (sn/sp/a:      6812 n ) bound 6 (6) | first: 3368.03 2+, 5958.39 2+, 5959.9 1- | 2+ 3368.03 | 0+ 6179.3
+   B-10   ( 5, 5) gs 3+       thr      4461 He-4  (sn/sp/a:      4461 a ) bound 5 (5) | first: 718.38 1+, 1740.05 0+, 2154.27 1+ | 2+ 3587.13 | 0+ 1740.05
+   C-10   ( 6, 4) gs 0+       thr      3821 2p    (sn/sp/a:      4007 p ) bound 2 (2) | first: 3353.7 2+, 5220 , 5380  | 2+ 3353.7 | 0+ -
+   N-10   ( 7, 3) gs (1-)     thr     -2600 p     (sn/sp/a:     -2600 p ) bound 0 (0) | first: 900 (2-) | 2+ - | 0+ -
+   Li-11  ( 3, 8) gs 3/2-     thr       369 2n    (sn/sp/a:       396 n ) bound 1 (1) | first: 1266 , 2474 , 3700  | 2+ - | 0+ -
+   Be-11  ( 4, 7) gs 1/2+     thr       502 n     (sn/sp/a:       502 n ) bound 2 (2) | first: 320.04 1/2-, 1783 5/2+, 2654 3/2- | 2+ - | 0+ -
+   B-11   ( 5, 6) gs 3/2-     thr      8664 He-4  (sn/sp/a:      8664 a ) bound 9 (9) | first: 2124.69 1/2-, 4444.98 5/2-, 5020.3 3/2- | 2+ - | 0+ -
+   C-11   ( 6, 5) gs 3/2-     thr      7545 He-4  (sn/sp/a:      7545 a ) bound 9 (9) | first: 2000 1/2-, 4318.8 5/2-, 4804.2 3/2- | 2+ - | 0+ -
+   N-11   ( 7, 4) gs 1/2+     thr     -1378 p     (sn/sp/a:     -1378 p ) bound 0 (0) | first: 730 1/2-, 1570 , 2200 5/2+ | 2+ - | 0+ -
+   O-11   ( 8, 3) gs (3/2-)   thr     -4250 2p    (sn/sp/a:     -1650 p ) bound 0 (0) | first: 490 (5/2+), 690 (3/2-), 2120 (5/2+) | 2+ - | 0+ -
+   Li-12  ( 3, 9) gs (1- 2-)  thr      -210 n     (sn/sp/a:      -210 n ) bound 0 (0) | first: 130 (4-), 435 (1-), 3880  | 2+ - | 0+ -
+   Be-12  ( 4, 8) gs 0+       thr      3171 n     (sn/sp/a:      3171 n ) bound 4 (4) | first: 2109 2+, 2251 0+, 2715 1- | 2+ 2109 | 0+ 2251
+   B-12   ( 5, 7) gs 1+       thr      3370 n     (sn/sp/a:      3370 n ) bound 5 (5) | first: 953.14 2+, 1673.65 2-, 2620.8 1- | 2+ 953.14 | 0+ 2723
+   C-12   ( 6, 6) gs 0+       thr      7367 He-4  (sn/sp/a:      7367 a ) bound 2 (2) | first: 4439.82 2+, 7654.07 0+, 9641 3- | 2+ 4439.82 | 0+ 7654.07
+   N-12   ( 7, 5) gs 1+       thr       600 p     (sn/sp/a:       600 p ) bound 1 (1) | first: 961 2+, 1190 2-, 1800 1- | 2+ 961 | 0+ 2439
+   O-12   ( 8, 4) gs 0+       thr     -1737 2p    (sn/sp/a:      -359 p ) bound 0 (0) | first: 1620 0+, 1968 (2+), 4200 1- | 2+ 1968 | 0+ 1620
+   Be-13  ( 4, 9) gs (1/2-)   thr      -510 n     (sn/sp/a:      -510 n ) bound 0 (0) | first: 390 1/2+, 1610 5/2+, 2530 (5/2+) | 2+ - | 0+ -
+   B-13   ( 5, 8) gs 3/2-     thr      4879 n     (sn/sp/a:      4879 n ) bound 7 (7) | first: 3483 1/2+, 3536.4 3/2-, 3681 (5/2+ 3/2+) | 2+ - | 0+ -
+   C-13   ( 6, 7) gs 1/2-     thr      4946 n     (sn/sp/a:      4946 n ) bound 4 (4) | first: 3089.45 1/2+, 3684.5 3/2-, 3853.8 5/2+ | 2+ - | 0+ -
+   N-13   ( 7, 6) gs 1/2-     thr      1943 p     (sn/sp/a:      1943 p ) bound 1 (1) | first: 2367.8 1/2+, 3500.4 3/2-, 3544.5 5/2+ | 2+ - | 0+ -
+   O-13   ( 8, 5) gs (3/2-)   thr      1512 p     (sn/sp/a:      1512 p ) bound 1 (1) | first: 2428 1/2+, 3006 3/2+, 3051 5/2+ | 2+ - | 0+ -
+   F-13   ( 9, 4) gs (5/2+)   thr     -4459 3p    (sn/sp/a:     -2728 p ) bound 0 (0) | first: - | 2+ - | 0+ -
+   Be-14  ( 4,10) gs          thr      1266 2n    (sn/sp/a:      1776 n ) bound 1 (1) | first: - | 2+ - | 0+ -
+   B-14   ( 5, 9) gs 2-       thr       970 n     (sn/sp/a:       970 n ) bound 2 (2) | first: 740 (1-), 1380 (3-), 1860 2- | 2+ - | 0+ -
+   C-14   ( 6, 8) gs 0+       thr      8176 n     (sn/sp/a:      8176 n ) bound 7 (7) | first: 6093.8 1-, 6589.4 0+, 6728.2 3- | 2+ 7012 | 0+ 6589.4
+   N-14   ( 7, 7) gs 1+       thr      7551 p     (sn/sp/a:      7551 p ) bound 10 (10) | first: 2312.8 0+, 3948.1 1+, 4915.1 0- | 2+ 7029.12 | 0+ 2312.8
+   O-14   ( 8, 6) gs 0+       thr      4627 p     (sn/sp/a:      4627 p ) bound 1 (1) | first: 5173 1-, 5920 0+, 6272 3- | 2+ 6590 | 0+ 5920
+   F-14   ( 9, 5) gs 2-       thr     -1560 p     (sn/sp/a:     -1560 p ) bound 0 (0) | first: 540 1-, 1490 3-, 2790 4- | 2+ - | 0+ -
+   Be-15  ( 4,11) gs (5/2+)   thr     -1800 n     (sn/sp/a:     -1800 n ) bound 0 (0) | first: - | 2+ - | 0+ -
+   B-15   ( 5,10) gs          thr      2778 n     (sn/sp/a:      2778 n ) bound 1 (1) | first: - | 2+ - | 0+ -
+   C-15   ( 6, 9) gs 1/2+     thr      1218 n     (sn/sp/a:      1218 n ) bound 2 (2) | first: 740 5/2+, 3103 1/2-, 4220 5/2- | 2+ - | 0+ -
+   N-15   ( 7, 8) gs 1/2-     thr     10207 p     (sn/sp/a:     10207 p ) bound 17 (17) | first: 5270.15 5/2+, 5298.82 1/2+, 6323.78 3/2- | 2+ - | 0+ -
+   O-15   ( 8, 7) gs 1/2-     thr      7297 p     (sn/sp/a:      7297 p ) bound 7 (7) | first: 5183 1/2+, 5240.9 5/2+, 6176.3 3/2- | 2+ - | 0+ -
+   F-15   ( 9, 6) gs 1/2+     thr     -1270 p     (sn/sp/a:     -1270 p ) bound 0 (0) | first: 1520 5/2+, 3480 1/2-, 5100 (3/2- 5/2-) | 2+ - | 0+ -
+   Ne-15  (10, 5) gs (3/2-)   thr     -2522 2p    (sn/sp/a:      -962 p ) bound 0 (0) | first: 1900 (5/2-) | 2+ - | 0+ -
+   Be-16  ( 4,12) gs 0+       thr     -1350 2n    (sn/sp/a:       450 n ) bound 0 (1) | first: - | 2+ - | 0+ -
+   B-16   ( 5,11) gs          thr       -83 n     (sn/sp/a:       -83 n ) bound 0 (0) | first: 2320 , 6020  | 2+ - | 0+ -
+   C-16   ( 6,10) gs 0+       thr      4250 n     (sn/sp/a:      4250 n ) bound 6 (6) | first: 1766 2+, 3027 (0+), 3986 2 | 2+ 1766 | 0+ 3027
+   N-16   ( 7, 9) gs 2-       thr      2489 n     (sn/sp/a:      2489 n ) bound 4 (4) | first: 120.42 0-, 298.22 3-, 397.27 1- | 2+ 3523 | 0+ 9928
+   O-16   ( 8, 8) gs 0+       thr      7162 He-4  (sn/sp/a:      7162 a ) bound 5 (5) | first: 6049.4 0+, 6129.89 3-, 6917.1 2+ | 2+ 6917.1 | 0+ 6049.4
+   F-16   ( 9, 7) gs 0-       thr      -531 p     (sn/sp/a:      -531 p ) bound 0 (0) | first: 193 1-, 424 2-, 721 3- | 2+ 3870 | 0+ -
+   Ne-16  (10, 6) gs 0+       thr     -1401 2p    (sn/sp/a:      -131 p ) bound 0 (0) | first: 1770 2+, 6190 2+, 8440  | 2+ 1770 | 0+ -
+   -- even-even, Z <= 20, A > 16
+   C-18   ( 6,12) gs 0+       thr      4184 n     (sn/sp/a:      4184 n ) bound 4 (4) | first: 1588 2+, 2515 (2+), 3972 (2 3)+ | 2+ 1588 | 0+ -
+   O-18   ( 8,10) gs 0+       thr      6228 He-4  (sn/sp/a:      6228 a ) bound 12 (12) | first: 1982.07 2+, 3554.84 4+, 3633.76 0+ | 2+ 1982.07 | 0+ 3633.76
+   Ne-18  (10, 8) gs 0+       thr      3923 p     (sn/sp/a:      3923 p ) bound 5 (5) | first: 1887.3 2+, 3376.2 4+, 3576.3 0+ | 2+ 1887.3 | 0+ 3576.3
+   Mg-18  (12, 6) gs 0+       thr         -       (sn/sp/a:         -   ) bound None (None) | first: 1840 2+ | 2+ 1840 | 0+ -
+   C-20   ( 6,14) gs 0+       thr      2982 n     (sn/sp/a:      2982 n ) bound 2 (2) | first: 1618 2+ | 2+ 1618 | 0+ -
+   O-20   ( 8,12) gs 0+       thr      7608 n     (sn/sp/a:      7608 n ) bound 13 (13) | first: 1673.68 2+, 3570 4+, 4072 2+ | 2+ 1673.68 | 0+ 4456
+   Ne-20  (10,10) gs 0+       thr      4730 He-4  (sn/sp/a:      4730 a ) bound 3 (3) | first: 1633.67 2+, 4247.7 4+, 4966.51 2- | 2+ 1633.67 | 0+ 6725
+   Mg-20  (12, 8) gs 0+       thr      2418 2p    (sn/sp/a:      2741 p ) bound 2 (2) | first: 1598 2+, 3700 (2+ 4+), 5370  | 2+ 1598 | 0+ -
+   C-22   ( 6,16) gs 0+       thr        35 2n    (sn/sp/a:       103 n ) bound 1 (1) | first: - | 2+ - | 0+ -
+   O-22   ( 8,14) gs 0+       thr      6850 n     (sn/sp/a:      6850 n ) bound 6 (6) | first: 3199 2+, 4584 (3+), 4909 (0+) | 2+ 3199 | 0+ 4909
+   Ne-22  (10,12) gs 0+       thr      9667 He-4  (sn/sp/a:      9667 a ) bound 54 (54) | first: 1274.54 2+, 3357.2 4+, 4456.2 2+ | 2+ 1274.54 | 0+ 6235
+   Mg-22  (12,10) gs 0+       thr      5504 p     (sn/sp/a:      5504 p ) bound 10 (10) | first: 1247.02 2+, 3308.22 4+, 4402 2+ | 2+ 1247.02 | 0+ 5953.8
+   Si-22  (14, 8) gs 0+       thr     -1593 2p    (sn/sp/a:       739 p ) bound 0 (1) | first: - | 2+ - | 0+ -
+   O-24   ( 8,16) gs 0+       thr      4192 n     (sn/sp/a:      4192 n ) bound 1 (1) | first: 4760 2+, 5330 (1+), 7400 (-) | 2+ 4760 | 0+ -
+   Ne-24  (10,14) gs 0+       thr      8869 n     (sn/sp/a:      8869 n ) bound 26 (26) | first: 1981.5 2+, 3871.2 2+, 3963.1 4(+) | 2+ 1981.5 | 0+ 4766.6
+   Mg-24  (12,12) gs 0+       thr      9317 He-4  (sn/sp/a:      9317 a ) bound 26 (26) | first: 1368.67 2+, 4122.85 4+, 4238.35 2+ | 2+ 1368.67 | 0+ 6432.2
+   Si-24  (14,10) gs 0+       thr      3292 p     (sn/sp/a:      3292 p ) bound 2 (2) | first: 1872 2+, 3445 (2+), 3469 (0+) | 2+ 1872 | 0+ 3469
+   O-26   ( 8,18) gs 0+       thr       -18 2n    (sn/sp/a:       739 n ) bound 0 (1) | first: 1277 (2+), 2000 , 4230  | 2+ 1277 | 0+ -
+   Ne-26  (10,16) gs 0+       thr      5555 n     (sn/sp/a:      5555 n ) bound 6 (6) | first: 2018 2+, 3517.1 (3+ 4+), 3690.8 (2+) | 2+ 2018 | 0+ 3815.2
+   Mg-26  (12,14) gs 0+       thr     10615 He-4  (sn/sp/a:     10615 a ) bound 137 (137) | first: 1808.74 2+, 2938.33 2+, 3082.9  | 2+ 1808.74 | 0+ 3588.56
+   Si-26  (14,12) gs 0+       thr      5514 p     (sn/sp/a:      5514 p ) bound 15 (15) | first: 1797.3 2+, 2787.05 2+, 3336.35 0+ | 2+ 1797.3 | 0+ 3336.35
+   S-26   (16,10) gs 0+       thr     -2364 2p    (sn/sp/a:      -201 p ) bound 0 (0) | first: - | 2+ - | 0+ -
+   Ne-28  (10,18) gs 0+       thr      3822 n     (sn/sp/a:      3822 n ) bound 3 (3) | first: 1304 2+, 3010 (4+), 3904 (4+) | 2+ 1304 | 0+ -
+   Mg-28  (12,16) gs 0+       thr      8505 n     (sn/sp/a:      8505 n ) bound 25 (25) | first: 1473.54 2+, 3862.15 0+, 4021 4+ | 2+ 1473.54 | 0+ 3862.15
+   Si-28  (14,14) gs 0+       thr      9984 He-4  (sn/sp/a:      9984 a ) bound 31 (31) | first: 1779.03 2+, 4617.86 4+, 4979.92 0+ | 2+ 1779.03 | 0+ 4979.92
+   S-28   (16,12) gs 0+       thr      2557 p     (sn/sp/a:      2557 p ) bound 2 (2) | first: 1507 2+ | 2+ 1507 | 0+ -
+   Ne-30  (10,20) gs 0+       thr      3191 n     (sn/sp/a:      3191 n ) bound 3 (3) | first: 797 (2+), 2237 (4+) | 2+ 797 | 0+ -
+   Mg-30  (12,18) gs 0+       thr      6340 n     (sn/sp/a:      6340 n ) bound 28 (28) | first: 1483.14 2+, 1788.21 0+, 2468.1 (2+) | 2+ 1483.14 | 0+ 1788.21
+   Si-30  (14,16) gs 0+       thr     10609 n     (sn/sp/a:     10609 n ) bound 109 (109) | first: 2235.32 2+, 3498.49 2+, 3769.48 1+ | 2+ 2235.32 | 0+ 3787.72
+   S-30   (16,14) gs 0+       thr      4395 p     (sn/sp/a:      4395 p ) bound 5 (5) | first: 2210.15 2+, 3404.3 2+, 3667.4 (0+) | 2+ 2210.15 | 0+ 3667.4
+   Ar-30  (18,12) gs 0+       thr     -3426 2p    (sn/sp/a:      -760 p ) bound 0 (0) | first: 530 (2+), 1500 (0+), 1780  | 2+ 530 | 0+ 1500
+   Ne-32  (10,22) gs 0+       thr      2266 n     (sn/sp/a:      2254 n ) bound 3 (3) | first: 717 (2+), 2127 (4+) | 2+ 717 | 0+ -
+   Mg-32  (12,20) gs 0+       thr      5778 n     (sn/sp/a:      5778 n ) bound 24 (24) | first: 885.3 2+, 1050 0+, 2288.3 (0+ 2+) | 2+ 885.3 | 0+ 1050
+   Si-32  (14,18) gs 0+       thr      9200 n     (sn/sp/a:      9200 n ) bound 42 (42) | first: 1941.7 2+, 4231 2+, 4984.2 0+ | 2+ 1941.7 | 0+ 4984.2
+   S-32   (16,16) gs 0+       thr      6948 He-4  (sn/sp/a:      6948 a ) bound 17 (17) | first: 2230.68 2+, 3778.52 0+, 4282.02 2+ | 2+ 2230.68 | 0+ 3778.52
+   Ar-32  (18,14) gs 0+       thr      2455 p     (sn/sp/a:      2455 p ) bound 2 (2) | first: 1855 2+, 24700 (0+ 2+), 28700 (0+ 2+) | 2+ 1855 | 0+ -
+   Ne-34  (10,24) gs 0+       thr       286 2n    (sn/sp/a:      1360 n ) bound 1 (1) | first: - | 2+ - | 0+ -
+   Mg-34  (12,22) gs 0+       thr      4711 n     (sn/sp/a:      4711 n ) bound 3 (3) | first: 660 2+, 2120 (4+) | 2+ 660 | 0+ -
+   Si-34  (14,20) gs 0+       thr      7549 n     (sn/sp/a:      7549 n ) bound 10 (10) | first: 3327.14 2+, 3590 , 4256.1 (3-) | 2+ 3327.14 | 0+ -
+   S-34   (16,18) gs 0+       thr      7924 He-4  (sn/sp/a:      7924 a ) bound 55 (55) | first: 2127.56 2+, 3304.21 2+, 3916.41 0+ | 2+ 2127.56 | 0+ 3916.41
+   Ar-34  (18,16) gs 0+       thr      4664 p     (sn/sp/a:      4664 p ) bound 8 (8) | first: 2091.1 2+, 3287.7 2+, 3873 0+ | 2+ 2091.1 | 0+ 3873
+   Ca-34  (20,14) gs 0+       thr     -2518 2p    (sn/sp/a:       -61 p ) bound 0 (0) | first: - | 2+ - | 0+ -
+   Mg-36  (12,24) gs 0+       thr      3331 n     (sn/sp/a:      3331 n ) bound 3 (3) | first: 662 2+, 2008 (4+) | 2+ 662 | 0+ -
+   Si-36  (14,22) gs 0+       thr      6116 n     (sn/sp/a:      6116 n ) bound 4 (4) | first: 1408 2+, 2850 (4+), 3692 (6+) | 2+ 1408 | 0+ -
+   S-36   (16,20) gs 0+       thr      9011 He-4  (sn/sp/a:      9011 a ) bound 26 (26) | first: 3290.9 2+, 3346 0+, 4192.7 3- | 2+ 3290.9 | 0+ 3346
+   Ar-36  (18,18) gs 0+       thr      6641 He-4  (sn/sp/a:      6641 a ) bound 18 (18) | first: 1970.38 2+, 4178.32 3-, 4329.1 (0 1 2)+ | 2+ 1970.38 | 0+ 9700
+   Ca-36  (20,16) gs 0+       thr      2567 p     (sn/sp/a:      2567 p ) bound 1 (1) | first: 3045 (2+) | 2+ 3045 | 0+ -
+   Mg-38  (12,26) gs 0+       thr      2225 n     (sn/sp/a:      2209 n ) bound 3 (3) | first: 656 (2+), 2016 (4+) | 2+ 656 | 0+ -
+   Si-38  (14,24) gs 0+       thr      5670 n     (sn/sp/a:      5670 n ) bound 7 (7) | first: 1074 2+, 2233 (4+), 2355 (4+) | 2+ 1074 | 0+ -
+   S-38   (16,22) gs 0+       thr      8036 n     (sn/sp/a:      8036 n ) bound 15 (15) | first: 1292.02 2+, 2805.1 (2+), 2825.3 4+ | 2+ 1292.02 | 0+ -
+   Ar-38  (18,20) gs 0+       thr      7208 He-4  (sn/sp/a:      7208 a ) bound 54 (54) | first: 2167.47 2+, 3376.9 0+, 3810.18 3- | 2+ 2167.47 | 0+ 3376.9
+   Ca-38  (20,18) gs 0+       thr      4547 p     (sn/sp/a:      4547 p ) bound 8 (8) | first: 2213.2 2+, 3083.7 0+, 3683.9 2+ | 2+ 2213.2 | 0+ 3083.7
+   Mg-40  (12,28) gs 0+       thr       656 2n    (sn/sp/a:      1297 n ) bound 2 (2) | first: 500 (2+) | 2+ 500 | 0+ -
+   Si-40  (14,26) gs 0+       thr      4725 n     (sn/sp/a:      4725 n ) bound 5 (5) | first: 986 (2+), 1624 (0+ 2+ 4+), 1831  | 2+ 986 | 0+ -
+   S-40   (16,24) gs 0+       thr      7746 n     (sn/sp/a:      7746 n ) bound 11 (11) | first: 903.69 2+, 1916.84 (4+), 2254.79 (4+) | 2+ 903.69 | 0+ -
+   Ar-40  (18,22) gs 0+       thr      6801 He-4  (sn/sp/a:      6801 a ) bound 94 (94) | first: 1460.85 2+, 2120.91 0+, 2524.09 2+ | 2+ 1460.85 | 0+ 2120.91
+   Ca-40  (20,20) gs 0+       thr      7040 He-4  (sn/sp/a:      7040 a ) bound 25 (25) | first: 3352.62 0+, 3736.69 3-, 3904.38 2+ | 2+ 3904.38 | 0+ 3352.62
+   Si-42  (14,28) gs 0+       thr      4458 n     (sn/sp/a:      4432 n ) bound 4 (4) | first: 742 (2+), 2173 (4+), 2774  | 2+ 742 | 0+ -
+   S-42   (16,26) gs 0+       thr      6700 n     (sn/sp/a:      6700 n ) bound 5 (5) | first: 903 2+, 2725 (4+), 2779 (2+) | 2+ 903 | 0+ -
+   Ar-42  (18,24) gs 0+       thr      9426 n     (sn/sp/a:      9426 n ) bound 54 (54) | first: 1208.22 2+, 2413.8 (4+), 2485.9 2+ | 2+ 1208.22 | 0+ -
+   Ca-42  (20,22) gs 0+       thr      6257 He-4  (sn/sp/a:      6257 a ) bound 97 (97) | first: 1524.71 2+, 1837.31 0+, 2424.15 2+ | 2+ 1524.71 | 0+ 1837.31
+   Si-44  (14,30) gs 0+       thr      3071 n     (sn/sp/a:      3091 n ) bound 1 (1) | first: - | 2+ - | 0+ -
+   S-44   (16,28) gs 0+       thr      5080 n     (sn/sp/a:      5080 n ) bound 12 (12) | first: 1329 2+, 1365 0+, 1617  | 2+ 1329 | 0+ 1365
+   Ar-44  (18,26) gs 0+       thr      8735 n     (sn/sp/a:      8735 n ) bound 13 (13) | first: 750 (0+), 1158.14 2+, 1610 (2+) | 2+ 1158.14 | 0+ 750
+   Ca-44  (20,24) gs 0+       thr      8854 He-4  (sn/sp/a:      8854 a ) bound 139 (139) | first: 1157.02 2+, 1570 2+, 1883.52 0+ | 2+ 1157.02 | 0+ 1883.52
+   S-46   (16,30) gs 0+       thr      4095 n     (sn/sp/a:      4091 n ) bound 2 (2) | first: 952 (2+) | 2+ 952 | 0+ -
+   Ar-46  (18,28) gs 0+       thr      8072 n     (sn/sp/a:      8072 n ) bound 2 (2) | first: 1577 2+ | 2+ 1577 | 0+ -
+   Ca-46  (20,26) gs 0+       thr     10399 n     (sn/sp/a:     10399 n ) bound 79 (79) | first: 1346 2+, 2423.1 0+, 2574.7 4+ | 2+ 1346 | 0+ 2423.1
+   S-48   (16,32) gs          thr      4386 2n    (sn/sp/a:      2882 n ) bound 1 (1) | first: - | 2+ - | 0+ -
+   Ar-48  (18,30) gs 0+       thr      5059 n     (sn/sp/a:      5059 n ) bound 5 (5) | first: 1039 (2+), 2195 (2+), 2754 (4+) | 2+ 1039 | 0+ -
+   Ca-48  (20,28) gs 0+       thr      9952 n     (sn/sp/a:      9952 n ) bound 132 (132) | first: 3831.96 2+, 4283.56 0+, 4503.74 4+ | 2+ 3831.96 | 0+ 4283.56
+   Ar-50  (18,32) gs 0+       thr      4232 n     (sn/sp/a:      4241 n ) bound 3 (3) | first: 1178 (2+), 2760 (4+) | 2+ 1178 | 0+ -
+   Ca-50  (20,30) gs 0+       thr      6361 n     (sn/sp/a:      6361 n ) bound 22 (22) | first: 1026.72 2+, 3002.1 (2+), 3531.7 (1 2+) | 2+ 1026.72 | 0+ 4475.8
+   Ar-52  (18,34) gs 0+       thr      2982 n     (sn/sp/a:      2961 n ) bound 3 (3) | first: 1656 (2+), 2295 (2+) | 2+ 1656 | 0+ -
+   Ca-52  (20,32) gs 0+       thr      6005 n     (sn/sp/a:      6005 n ) bound 9 (9) | first: 2563 2+, 3150 , 3990 (3-) | 2+ 2563 | 0+ -
+   Ca-54  (20,34) gs 0+       thr      3844 n     (sn/sp/a:      3844 n ) bound 3 (3) | first: 2043 (2+), 3699 (3-) | 2+ 2043 | 0+ -
+   Ca-56  (20,36) gs 0+       thr      2931 n     (sn/sp/a:      2931 n ) bound 2 (2) | first: 1456 (2+) | 2+ 1456 | 0+ -
+   Ca-58  (20,38) gs 0+       thr      3040 n     (sn/sp/a:      3042 n ) bound 2 (2) | first: 1115 (2+) | 2+ 1115 | 0+ -
+
+   A <= 8: 27 nuclides in the table; bound ground state: 13; of these NO bound excited state: 10 (n-1, H-1, H-2, H-3, He-3, He-4, He-6, Li-6, He-8, B-8); some: Li-7 1, Be-7 1, Li-8 1; unbound: n-4, H-4, Li-4, H-5, He-5, Li-5, n-6, H-6, Be-6, H-7, He-7, B-7, Be-8, C-8
+   nuclides (A <= 16) where the brief's threshold (sn, sp, alpha) and the full two-fragment threshold give different counts: n-4 None vs 0 (n), n-6 None vs 0 (n), Be-6 1 vs 0 (2p), H-7 1 vs 0 (4n), Be-16 1 vs 0 (2n)
+   A <= 16: 76 nuclides; bound 43; no bound excited 19; A = 5 bound: []; A = 8 bound: ['He-8 1', 'Li-8 2', 'B-8 1']
+
+== 3. the structure side: sets, levels, orbits (S_5, with the kind exchange where N = Z), A <= 8
+   (Z,N): sets | levels in |S|^2 | orbits | orbits per level | ring-of-five orbits
+   (0,1):     10 |  1 |    1 | {2: 1} | 2
+   (0,2):     45 |  2 |    2 | {4: 1, 6: 1} | 9
+   (1,1):    100 |  3 |    3 | {2: 1, 4: 1, 6: 1} | 20
+   (0,3):    120 |  3 |    4 | {8: 1, 10: 1, 12: 2} | 24
+   (1,2):    450 |  4 |    8 | {4: 2, 6: 3, 8: 2, 10: 1} | 90
+   (0,4):    210 |  4 |    6 | {14: 2, 16: 2, 18: 1, 20: 1} | 42
+   (1,3):   1200 |  5 |   18 | {8: 5, 10: 5, 12: 4, 14: 2, 16: 2} | 240
+   (2,2):   2025 |  6 |   19 | {6: 5, 8: 6, 10: 3, 12: 2, 14: 2, 16: 1} | 405
+   (0,5):    252 |  4 |    6 | {20: 1, 22: 2, 24: 1, 26: 2} | 52
+   (1,4):   2100 |  7 |   28 | {12: 2, 14: 8, 16: 6, 18: 7, 20: 3, 22: 1, 24: 1} | 420
+   (2,3):   5400 |  8 |   62 | {8: 3, 10: 17, 12: 13, 14: 16, 16: 6, 18: 4, 20: 1, 22: 2} | 1080
+   (0,6):    210 |  4 |    6 | {30: 2, 32: 2, 34: 1, 36: 1} | 42
+   (1,5):   2520 |  6 |   32 | {20: 7, 22: 9, 24: 8, 26: 3, 28: 3, 30: 2} | 504
+   (2,4):   9450 |  9 |  102 | {14: 19, 16: 24, 18: 26, 20: 11, 22: 13, 24: 5, 26: 2, 28: 1, 30: 1} | 1890
+   (3,3):  14400 | 10 |   90 | {12: 16, 14: 20, 16: 19, 18: 10, 20: 12, 22: 7, 24: 2, 26: 1, 28: 1, 30: 2} | 2880
+   (0,7):    120 |  3 |    4 | {40: 1, 42: 1, 44: 2} | 24
+   (1,6):   2100 |  6 |   28 | {28: 4, 30: 9, 32: 7, 34: 5, 36: 1, 38: 2} | 420
+   (2,5):  11340 |  9 |  120 | {20: 13, 22: 34, 24: 23, 26: 24, 28: 10, 30: 8, 32: 5, 34: 2, 36: 1} | 2268
+   (3,4):  25200 | 11 |  251 | {16: 22, 18: 66, 20: 43, 22: 53, 24: 23, 26: 20, 28: 11, 30: 8, 32: 2, 34: 2, 38: 1} | 5040
+   (0,8):     45 |  2 |    2 | {52: 1, 54: 1} | 9
+   (1,7):   1200 |  6 |   18 | {38: 3, 40: 7, 42: 3, 44: 3, 46: 1, 48: 1} | 240
+   (2,6):   9450 |  8 |  102 | {28: 12, 30: 31, 32: 17, 34: 21, 36: 8, 38: 7, 40: 4, 42: 2} | 1890
+   (3,5):  30240 | 11 |  296 | {22: 25, 24: 79, 26: 46, 28: 63, 30: 26, 32: 28, 34: 12, 36: 10, 38: 2, 40: 4, 42: 1} | 6048
+   (4,4):  44100 | 12 |  236 | {20: 20, 22: 58, 24: 39, 26: 45, 28: 19, 30: 24, 32: 14, 34: 8, 36: 2, 38: 4, 40: 2, 48: 1} | 8820
+OK   3 holes: (Z, N) and (10 - Z, 10 - N) have the same number of sets, levels and orbits (A <= 4 against A >= 16)
+
+   orbits of d, t, He-4 (size, |S|^2, links, exchange pairs, least links of a member, R4, blocks):
+      (1, 1) 30 2 1 0 1 root 2
+      (1, 1) 60 4 0 0 0 places 1
+      (1, 1) 10 6 0 1 0 places 2
+      (1, 2) 60 4 1 0 0 - 2
+      (1, 2) 30 4 2 1 1 - 3
+      (1, 2) 60 6 0 0 0 - 1
+      (1, 2) 30 6 1 1 0 - 2
+      (1, 2) 120 6 1 1 0 - 2
+      (1, 2) 30 8 0 1 0 - 2
+      (1, 2) 60 8 0 1 0 - 2
+      (1, 2) 60 10 0 2 0 - 2
+      (2, 2) 120 6 1 0 0 places 2
+      (2, 2) 60 6 2 1 0 places 3
+      (2, 2) 60 6 2 1 1 places 2
+      (2, 2) 120 6 2 1 1 places 2
+      (2, 2) 120 6 3 2 1 places 3
+      (2, 2) 30 8 0 0 0 2root 1
+      (2, 2) 240 8 1 1 0 places 2
+      (2, 2) 15 8 2 2 1 2root 2
+      (2, 2) 60 8 2 2 1 2root 2
+      (2, 2) 120 8 2 2 0 places 3
+      (2, 2) 120 8 2 2 0 places 3
+      (2, 2) 120 10 0 1 0 places 2
+      (2, 2) 240 10 1 2 0 places 2
+      (2, 2) 240 10 1 2 0 places 2
+      (2, 2) 30 12 0 2 0 places 2
+      (2, 2) 120 12 1 3 0 places 2
+      (2, 2) 60 14 0 3 0 places 2
+      (2, 2) 120 14 0 3 0 places 2
+      (2, 2) 30 16 0 4 0 places 2
+
+== 4. the rules against the measured count, A <= 8
+   predicted orbits per rule | measured bound levels
+   nuclide   R0   R1   R2   R3   R4   R5   R7   R8  R10  R12  R13  R14  one   meas
+   n-1        1    1    1    1    1    1    1    1    1    1    1    1    1      1
+   H-1        1    1    1    1    1    1    1    1    1    1    1    1    1      1
+   H-2        3    2    1    1    3    1    1    1    1    1    1    1    1      1
+   H-3        8    2    1    2    0    2    1    1    1    1    1    1    1      1
+   He-3       8    2    1    2    0    2    1    1    1    1    1    1    1      1
+   n-4        6    0    0    2    0    0    6    2    0    0    2    0    1      0
+   H-4       18    0    1    5    0    0    1    1    1    0    9    0    1      0
+   He-4      19    2    5    5   19    5    1    1    3    1    1    1    1      1
+   Li-4      18    0    1    5    0    0    1    1    1    0    9    0    1      0
+   H-5       28    0    0    2    0    0    2    1    0    0    6    0    1      0
+   He-5      62    0    8    3    0    3    3    1    2    0   24    1    1      0
+   Li-5      62    0    8    3    0    3    3    1    2    0   24    1    1      0
+   n-6        6    0    0    2    0    0    6    2    0    0    4    0    1      0
+   H-6       32    0    0    7    0    0    4    2    0    0   24    0    1      0
+   He-6     102    0    7   19    0    0    1    1    5    0   14    0    1      1
+   Li-6      90    0   21   16   90   16    1    1   10    0   20    0    1      1
+   Be-6     102    0    7   19    0    0    1    1    5    0   14    0    1      0
+   H-7       28    0    0    4    0    0    6    2    0    0   14    0    1      0
+   He-7     120    0    3   13    0    0    1    1    2    0   85    0    1      0
+   Li-7     251    0   44   22    0   22    1    1   13    0   10    0    1      2
+   Be-7     251    0   44   22    0   22    1    1   13    0   10    0    1      2
+   B-7      120    0    3   13    0    0    1    1    2    0   85    0    1      0
+   He-8     102    0    1   12    0    0    4    3    1    0   44    0    1      1
+   Li-8     296    0   36   25    0    0    1    1   11    0  179    0    1      2
+   Be-8     236    0   71   20  236   20    5    3   14    0    4    0    1      0
+   B-8      296    0   36   25    0    0    1    1   11    0  179    0    1      1
+   C-8      102    0    1   12    0    0    4    3    1    0   44    0    1      0
+
+   SCORE over A<=8 (27 nuclides). class = unbound (0) / ground only (1) / some bound excited (>1); count = exact number
+   rule: class hits | count hits | of the bound ones: none-vs-some hits | misses (nuclide predicted/measured)
+   R0   every set                                 :  5/27 |  2/27 |  5/13 | H-2 3/1; H-3 8/1; He-3 8/1; n-4 6/0; H-4 18/0; He-4 19/1; Li-4 18/0; H-5 28/0; He-5 62/0; Li-5 62/0; n-6 6/0; H-6 32/0; He-6 102/1; Li-6 90/1; Be-6 102/0; H-7 28/0; He-7 120/0; B-7 120/0; He-8 102/1; Be-8 236/0; B-8 296/1; C-8 102/0
+   R1   no exchange pair                          : 16/27 | 16/27 |  2/13 | H-2 2/1; H-3 2/1; He-3 2/1; He-4 2/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   R2   every member linked                       : 14/27 | 11/27 |  9/13 | H-4 1/0; He-4 5/1; Li-4 1/0; He-5 8/0; Li-5 8/0; He-6 7/1; Li-6 21/1; Be-6 7/0; He-7 3/0; B-7 3/0; Be-8 71/0; B-8 36/1; C-8 1/0
+   R3   lowest |S|^2                              :  6/27 |  3/27 |  6/13 | H-3 2/1; He-3 2/1; n-4 2/0; H-4 5/0; He-4 5/1; Li-4 5/0; H-5 2/0; He-5 3/0; Li-5 3/0; n-6 2/0; H-6 7/0; He-6 19/1; Li-6 16/1; Be-6 19/0; H-7 4/0; He-7 13/0; B-7 13/0; He-8 12/1; Be-8 20/0; B-8 25/1; C-8 12/0
+   R4   S root, 2 root or in the places' lattice  : 15/27 | 15/27 |  2/13 | H-2 3/1; H-3 0/1; He-3 0/1; He-4 19/1; He-6 0/1; Li-6 90/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; Be-8 236/0; B-8 0/1
+   R5   least sum G^2 of the isobars              : 16/27 | 14/27 |  5/13 | H-3 2/1; He-3 2/1; He-4 5/1; He-5 3/0; Li-5 3/0; He-6 0/1; Li-6 16/1; He-8 0/1; Li-8 0/2; Be-8 20/0; B-8 0/1
+   R7   most links                                :  9/27 |  9/27 |  9/13 | n-4 6/0; H-4 1/0; Li-4 1/0; H-5 2/0; He-5 3/0; Li-5 3/0; n-6 6/0; H-6 4/0; Be-6 1/0; H-7 6/0; He-7 1/0; Li-7 1/2; Be-7 1/2; B-7 1/0; He-8 4/1; Li-8 1/2; Be-8 5/0; C-8 4/0
+   R8   most links, then fewest exchange pairs    :  9/27 |  9/27 |  9/13 | n-4 2/0; H-4 1/0; Li-4 1/0; H-5 1/0; He-5 1/0; Li-5 1/0; n-6 2/0; H-6 2/0; Be-6 1/0; H-7 2/0; He-7 1/0; Li-7 1/2; Be-7 1/2; B-7 1/0; He-8 3/1; Li-8 1/2; Be-8 3/0; C-8 3/0
+   R10  R2, then lowest |S|^2                     : 14/27 | 11/27 |  9/13 | H-4 1/0; He-4 3/1; Li-4 1/0; He-5 2/0; Li-5 2/0; He-6 5/1; Li-6 10/1; Be-6 5/0; He-7 2/0; B-7 2/0; Be-8 14/0; B-8 11/1; C-8 1/0
+   R12  one orthogonal block                      : 20/27 | 20/27 |  6/13 | He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   R13  fewest orthogonal blocks                  :  9/27 |  6/27 |  9/13 | n-4 2/0; H-4 9/0; Li-4 9/0; H-5 6/0; He-5 24/0; Li-5 24/0; n-6 4/0; H-6 24/0; He-6 14/1; Li-6 20/1; Be-6 14/0; H-7 14/0; He-7 85/0; B-7 85/0; He-8 44/1; Be-8 4/0; B-8 179/1; C-8 44/0
+   R14  R13 with exchange - links < 0             : 18/27 | 18/27 |  6/13 | He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   one  baseline: exactly one state               : 10/27 | 10/27 | 10/13 | n-4 1/0; H-4 1/0; Li-4 1/0; H-5 1/0; He-5 1/0; Li-5 1/0; n-6 1/0; H-6 1/0; Be-6 1/0; H-7 1/0; He-7 1/0; Li-7 1/2; Be-7 1/2; B-7 1/0; Li-8 1/2; Be-8 1/0; C-8 1/0
+
+   SCORE over A<=8 bound only (13 nuclides). class = unbound (0) / ground only (1) / some bound excited (>1); count = exact number
+   rule: class hits | count hits | of the bound ones: none-vs-some hits | misses (nuclide predicted/measured)
+   R0   every set                                 :  5/13 |  2/13 |  5/13 | H-2 3/1; H-3 8/1; He-3 8/1; He-4 19/1; He-6 102/1; Li-6 90/1; He-8 102/1; B-8 296/1
+   R1   no exchange pair                          :  2/13 |  2/13 |  2/13 | H-2 2/1; H-3 2/1; He-3 2/1; He-4 2/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   R2   every member linked                       :  9/13 |  6/13 |  9/13 | He-4 5/1; He-6 7/1; Li-6 21/1; B-8 36/1
+   R3   lowest |S|^2                              :  6/13 |  3/13 |  6/13 | H-3 2/1; He-3 2/1; He-4 5/1; He-6 19/1; Li-6 16/1; He-8 12/1; B-8 25/1
+   R4   S root, 2 root or in the places' lattice  :  2/13 |  2/13 |  2/13 | H-2 3/1; H-3 0/1; He-3 0/1; He-4 19/1; He-6 0/1; Li-6 90/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   R5   least sum G^2 of the isobars              :  5/13 |  3/13 |  5/13 | H-3 2/1; He-3 2/1; He-4 5/1; He-6 0/1; Li-6 16/1; He-8 0/1; Li-8 0/2; B-8 0/1
+   R7   most links                                :  9/13 |  9/13 |  9/13 | Li-7 1/2; Be-7 1/2; He-8 4/1; Li-8 1/2
+   R8   most links, then fewest exchange pairs    :  9/13 |  9/13 |  9/13 | Li-7 1/2; Be-7 1/2; He-8 3/1; Li-8 1/2
+   R10  R2, then lowest |S|^2                     :  9/13 |  6/13 |  9/13 | He-4 3/1; He-6 5/1; Li-6 10/1; B-8 11/1
+   R12  one orthogonal block                      :  6/13 |  6/13 |  6/13 | He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   R13  fewest orthogonal blocks                  :  9/13 |  6/13 |  9/13 | He-6 14/1; Li-6 20/1; He-8 44/1; B-8 179/1
+   R14  R13 with exchange - links < 0             :  6/13 |  6/13 |  6/13 | He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   one  baseline: exactly one state               : 10/13 | 10/13 | 10/13 | Li-7 1/2; Be-7 1/2; Li-8 1/2
+
+== 5. is there one rule?  d, t, He-3, He-4 one state; A = 5 none; Li-6, Li-7, Be-7 a few; Be-8 two fours
+   He-5: fewest blocks k = 2; orbits with it 24; their (exchange - links: orbits) {-1: 1, 0: 6, 1: 4, 2: 8, 3: 3, 4: 2}; R14 survivors on |S|^2 {8: 1}
+   Li-6: fewest blocks k = 2; orbits with it 20; their (exchange - links: orbits) {0: 3, 1: 4, 2: 3, 3: 3, 4: 5, 5: 2}; R14 survivors on |S|^2 {}
+   Li-7: fewest blocks k = 2; orbits with it 10; their (exchange - links: orbits) {2: 4, 4: 3, 6: 3}; R14 survivors on |S|^2 {}
+   Be-8: fewest blocks k = 2; orbits with it 4; their (exchange - links: orbits) {4: 2, 8: 2}; R14 survivors on |S|^2 {}
+   He-6: fewest blocks k = 2; orbits with it 14; their (exchange - links: orbits) {1: 2, 2: 3, 3: 3, 4: 4, 5: 2}; R14 survivors on |S|^2 {}
+   Li-8: fewest blocks k = 3; orbits with it 179; their (exchange - links: orbits) {3: 14, 4: 45, 5: 27, 6: 38, 7: 19, 8: 16, 9: 9, 10: 7, 11: 2, 12: 2}; R14 survivors on |S|^2 {}
+OK   5 beryllium-8: every set of two orthogonal blocks (two closed fours) has exchange - links = 4 or 8 > 0 (CRY-1900): no state under R14, as measured (unbound by 92 keV) | {(4, 120): 1, (4, 60): 1, (8, 30): 1, (8, 15): 1}
+   fewest-block orbits holding a closed four (a four plus the rest), and not: least exchange - links
+     He-5: with a four 3 orbits, exchange - links {0: 1, 2: 2} | without 21 orbits, {-1: 1, 0: 5, 1: 4, 2: 6, 3: 3, 4: 2}
+     He-6: with a four 5 orbits, exchange - links {1: 1, 2: 2, 4: 2} | without 9 orbits, {1: 1, 2: 1, 3: 3, 4: 2, 5: 2}
+     Li-6: with a four 9 orbits, exchange - links {0: 2, 1: 1, 2: 2, 3: 1, 4: 2, 5: 1} | without 11 orbits, {0: 1, 1: 3, 2: 1, 3: 2, 4: 3, 5: 1}
+     Li-7: with a four 10 orbits, exchange - links {2: 4, 4: 3, 6: 3} | without 0 orbits, {}
+     Li-8: with a four 82 orbits, exchange - links {3: 8, 4: 25, 5: 14, 6: 16, 7: 10, 8: 4, 9: 2, 10: 2, 11: 1} | without 97 orbits, {3: 6, 4: 20, 5: 13, 6: 22, 7: 9, 8: 12, 9: 7, 10: 5, 11: 1, 12: 2}
+     Be-8: with a four 4 orbits, exchange - links {4: 2, 8: 2} | without 0 orbits, {}
+   A = 5 (2,3): two-block orbits (size, |S|^2, links, exchange): [(60, 8, 2, 1), (60, 10, 1, 1), (120, 10, 1, 1), (60, 10, 2, 2), (120, 10, 2, 2), (120, 10, 2, 2), (120, 10, 2, 2), (120, 12, 1, 2), (120, 12, 1, 2), (120, 12, 2, 3), (120, 12, 2, 3), (30, 14, 0, 2), (60, 14, 0, 2), (60, 14, 1, 3), (120, 14, 1, 3), (120, 14, 1, 3), (120, 14, 1, 3), (60, 14, 2, 4), (120, 14, 2, 4), (120, 16, 1, 4), (120, 16, 1, 4), (120, 16, 1, 4), (120, 18, 0, 4), (120, 18, 1, 5)]
+
+== 6. the same rules, unchanged, on A = 9..16 (Z, N <= 10)
+   nuclide    R0    R1    R2    R3    R4    R5    R7    R8   R10   R12   R13   R14   one   meas
+   He-9       62     0     0    14     0     0     6     5     0     0    62     0     1      0
+   Li-9      251     0    18    39     0     0     1     1    12     0    77     0     1      2
+   Be-9      500     0   143    67     0    67     1     1    45     0   214     0     1      1
+   B-9       500     0   143    67     0    67     1     1    45     0   214     0     1      0
+   C-9       251     0    18    39     0     0     1     1    12     0    77     0     1      1
+   He-10      27     0     0     3     0     0     7     2     0     0    27     0     1      0
+   Li-10     151     0     6     7     0     0     4     3     3     0   149     0     1      0
+   Be-10     423     0   106    13     0     0     1     1     8     0    69     0     1      6
+   B-10      327     0   145    13   327    13     3     2    12     0    74     0     1      5
+   C-10      423     0   106    13     0     0     1     1     8     0    69     0     1      2
+   N-10      151     0     6     7     0     0     4     3     3     0   149     0     1      0
+   Li-11      62     0     1    14     0     0     6     5     1     0    60     0     1      1
+   Be-11     251     0    49    39     0     0     1     1    20     0   241     0     1      2
+   B-11      500     0   238    67     0    67     1     1    53     0    27     0     1      9
+   C-11      500     0   238    67     0    67     1     1    53     0    27     0     1      9
+   N-11      251     0    49    39     0     0     1     1    20     0   241     0     1      0
+   O-11       62     0     1    14     0     0     6     5     1     0    60     0     1      0
+   Li-12      18     0     0     3     0     0     6     2     0     0    18     0     1      0
+   Be-12     102     0    16    12     0     0     4     3     7     0    90     0     1      4
+   B-12      296     0   137    25     0     0     1     1    22     0   261     0     1      5
+   C-12      236     0   158    20   236    20     5     3    19     0     5     0     1      2
+   N-12      296     0   137    25     0     0     1     1    22     0   261     0     1      1
+   O-12      102     0    16    12     0     0     4     3     7     0    90     0     1      0
+   Be-13      28     0     4     4     0     0     6     2     2     0    28     0     1      0
+   B-13      120     0    50    13     0     0     1     1    11     0    83     0     1      7
+   C-13      251     0   181    22     0    22     1     1    21     0   178     0     1      4
+   N-13      251     0   181    22     0    22     1     1    21     0   178     0     1      1
+   O-13      120     0    50    13     0     0     1     1    11     0    83     0     1      1
+   F-13       28     0     4     4     0     0     6     2     2     0    28     0     1      0
+   Be-14       6     0     1     2     0     0     6     2     1     0     6     0     1      1
+   B-14       32     0    12     7     0     0     4     2     6     0    32     0     1      2
+   C-14      102     0    75    19     0     0     1     1    18     0    43     0     1      7
+   N-14       90     0    78    16    90    16     1     1    16     0    43     0     1     10
+   O-14      102     0    75    19     0     0     1     1    18     0    43     0     1      1
+   F-14       32     0    12     7     0     0     4     2     6     0    32     0     1      0
+   B-15        6     0     2     1     0     0     6     1     1     0     6     0     1      1
+   C-15       28     0    20     2     0     0     2     1     2     0    28     0     1      2
+   N-15       62     0    56     3     0     3     3     1     3     0    11     0     1     17
+   O-15       62     0    56     3     0     3     3     1     3     0    11     0     1      7
+   F-15       28     0    20     2     0     0     2     1     2     0    28     0     1      0
+   Ne-15       6     0     2     1     0     0     6     1     1     0     6     0     1      0
+   C-16        6     0     4     2     0     0     6     2     1     0     5     0     1      6
+   N-16       18     0    16     5     0     0     1     1     5     0    17     0     1      4
+   O-16       19     0    19     5    19     5     1     1     5     0     2     0     1      5
+   F-16       18     0    16     5     0     0     1     1     5     0    17     0     1      0
+   Ne-16       6     0     4     2     0     0     6     2     1     0     5     0     1      0
+
+   SCORE over A=9..16 (46 nuclides). class = unbound (0) / ground only (1) / some bound excited (>1); count = exact number
+   rule: class hits | count hits | of the bound ones: none-vs-some hits | misses (nuclide predicted/measured)
+   R0   every set                                 : 21/46 |  1/46 | 21/30 | He-9 62/0; Be-9 500/1; B-9 500/0; C-9 251/1; He-10 27/0; Li-10 151/0; N-10 151/0; Li-11 62/1; N-11 251/0; O-11 62/0; Li-12 18/0; N-12 296/1; O-12 102/0; Be-13 28/0; N-13 251/1; O-13 120/1; F-13 28/0; Be-14 6/1; O-14 102/1; F-14 32/0; B-15 6/1; F-15 28/0; Ne-15 6/0; F-16 18/0; Ne-16 6/0
+   R1   no exchange pair                          : 16/46 | 16/46 |  0/30 | Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   R2   every member linked                       : 26/46 |  5/46 | 23/30 | Be-9 143/1; B-9 143/0; C-9 18/1; Li-10 6/0; N-10 6/0; N-11 49/0; O-11 1/0; N-12 137/1; O-12 16/0; Be-13 4/0; N-13 181/1; O-13 50/1; F-13 4/0; O-14 75/1; F-14 12/0; B-15 2/1; F-15 20/0; Ne-15 2/0; F-16 16/0; Ne-16 4/0
+   R3   lowest |S|^2                              : 22/46 |  3/46 | 22/30 | He-9 14/0; Be-9 67/1; B-9 67/0; C-9 39/1; He-10 3/0; Li-10 7/0; N-10 7/0; Li-11 14/1; N-11 39/0; O-11 14/0; Li-12 3/0; N-12 25/1; O-12 12/0; Be-13 4/0; N-13 22/1; O-13 13/1; F-13 4/0; Be-14 2/1; O-14 19/1; F-14 7/0; F-15 2/0; Ne-15 1/0; F-16 5/0; Ne-16 2/0
+   R4   S root, 2 root or in the places' lattice  : 20/46 | 16/46 |  4/30 | Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4
+   R5   least sum G^2 of the isobars              : 24/46 | 16/46 |  9/30 | Li-9 0/2; Be-9 67/1; B-9 67/0; C-9 0/1; Be-10 0/6; C-10 0/2; Li-11 0/1; Be-11 0/2; Be-12 0/4; B-12 0/5; N-12 0/1; B-13 0/7; N-13 22/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; O-14 0/1; B-15 0/1; C-15 0/2; C-16 0/6; N-16 0/4
+   R7   most links                                : 14/46 |  9/46 | 14/30 | He-9 6/0; Li-9 1/2; B-9 1/0; He-10 7/0; Li-10 4/0; Be-10 1/6; C-10 1/2; N-10 4/0; Li-11 6/1; Be-11 1/2; B-11 1/9; C-11 1/9; N-11 1/0; O-11 6/0; Li-12 6/0; B-12 1/5; O-12 4/0; Be-13 6/0; B-13 1/7; C-13 1/4; F-13 6/0; Be-14 6/1; C-14 1/7; N-14 1/10; F-14 4/0; B-15 6/1; F-15 2/0; Ne-15 6/0; N-16 1/4; O-16 1/5; F-16 1/0; Ne-16 6/0
+   R8   most links, then fewest exchange pairs    : 12/46 |  8/46 | 12/30 | He-9 5/0; Li-9 1/2; B-9 1/0; He-10 2/0; Li-10 3/0; Be-10 1/6; C-10 1/2; N-10 3/0; Li-11 5/1; Be-11 1/2; B-11 1/9; C-11 1/9; N-11 1/0; O-11 5/0; Li-12 2/0; B-12 1/5; O-12 3/0; Be-13 2/0; B-13 1/7; C-13 1/4; F-13 2/0; Be-14 2/1; C-14 1/7; N-14 1/10; F-14 2/0; C-15 1/2; N-15 1/17; O-15 1/7; F-15 1/0; Ne-15 1/0; N-16 1/4; O-16 1/5; F-16 1/0; Ne-16 2/0
+   R10  R2, then lowest |S|^2                     : 26/46 |  8/46 | 23/30 | Be-9 45/1; B-9 45/0; C-9 12/1; Li-10 3/0; N-10 3/0; N-11 20/0; O-11 1/0; N-12 22/1; O-12 7/0; Be-13 2/0; N-13 21/1; O-13 11/1; F-13 2/0; O-14 18/1; F-14 6/0; F-15 2/0; Ne-15 1/0; C-16 1/6; F-16 5/0; Ne-16 1/0
+   R12  one orthogonal block                      : 16/46 | 16/46 |  0/30 | Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   R13  fewest orthogonal blocks                  : 21/46 |  0/46 | 21/30 | He-9 62/0; Be-9 214/1; B-9 214/0; C-9 77/1; He-10 27/0; Li-10 149/0; N-10 149/0; Li-11 60/1; N-11 241/0; O-11 60/0; Li-12 18/0; N-12 261/1; O-12 90/0; Be-13 28/0; N-13 178/1; O-13 83/1; F-13 28/0; Be-14 6/1; O-14 43/1; F-14 32/0; B-15 6/1; F-15 28/0; Ne-15 6/0; F-16 17/0; Ne-16 5/0
+   R14  R13 with exchange - links < 0             : 16/46 | 16/46 |  0/30 | Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   one  baseline: exactly one state               :  9/46 |  9/46 |  9/30 | He-9 1/0; Li-9 1/2; B-9 1/0; He-10 1/0; Li-10 1/0; Be-10 1/6; B-10 1/5; C-10 1/2; N-10 1/0; Be-11 1/2; B-11 1/9; C-11 1/9; N-11 1/0; O-11 1/0; Li-12 1/0; Be-12 1/4; B-12 1/5; C-12 1/2; O-12 1/0; Be-13 1/0; B-13 1/7; C-13 1/4; F-13 1/0; B-14 1/2; C-14 1/7; N-14 1/10; F-14 1/0; C-15 1/2; N-15 1/17; O-15 1/7; F-15 1/0; Ne-15 1/0; C-16 1/6; N-16 1/4; O-16 1/5; F-16 1/0; Ne-16 1/0
+
+   SCORE over A<=16 (73 nuclides). class = unbound (0) / ground only (1) / some bound excited (>1); count = exact number
+   rule: class hits | count hits | of the bound ones: none-vs-some hits | misses (nuclide predicted/measured)
+   R0   every set                                 : 26/73 |  3/73 | 26/43 | 47 misses
+   R1   no exchange pair                          : 32/73 | 32/73 |  2/43 | 41 misses
+   R2   every member linked                       : 40/73 | 16/73 | 32/43 | H-4 1/0; He-4 5/1; Li-4 1/0; He-5 8/0; Li-5 8/0; He-6 7/1; Li-6 21/1; Be-6 7/0; He-7 3/0; B-7 3/0; Be-8 71/0; B-8 36/1; C-8 1/0; Be-9 143/1; B-9 143/0; C-9 18/1; Li-10 6/0; N-10 6/0; N-11 49/0; O-11 1/0; N-12 137/1; O-12 16/0; Be-13 4/0; N-13 181/1; O-13 50/1; F-13 4/0; O-14 75/1; F-14 12/0; B-15 2/1; F-15 20/0; Ne-15 2/0; F-16 16/0; Ne-16 4/0
+   R3   lowest |S|^2                              : 28/73 |  6/73 | 28/43 | 45 misses
+   R4   S root, 2 root or in the places' lattice  : 35/73 | 31/73 |  6/43 | H-2 3/1; H-3 0/1; He-3 0/1; He-4 19/1; He-6 0/1; Li-6 90/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; Be-8 236/0; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4
+   R5   least sum G^2 of the isobars              : 40/73 | 30/73 | 14/43 | H-3 2/1; He-3 2/1; He-4 5/1; He-5 3/0; Li-5 3/0; He-6 0/1; Li-6 16/1; He-8 0/1; Li-8 0/2; Be-8 20/0; B-8 0/1; Li-9 0/2; Be-9 67/1; B-9 67/0; C-9 0/1; Be-10 0/6; C-10 0/2; Li-11 0/1; Be-11 0/2; Be-12 0/4; B-12 0/5; N-12 0/1; B-13 0/7; N-13 22/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; O-14 0/1; B-15 0/1; C-15 0/2; C-16 0/6; N-16 0/4
+   R7   most links                                : 23/73 | 18/73 | 23/43 | 50 misses
+   R8   most links, then fewest exchange pairs    : 21/73 | 17/73 | 21/43 | 52 misses
+   R10  R2, then lowest |S|^2                     : 40/73 | 19/73 | 32/43 | H-4 1/0; He-4 3/1; Li-4 1/0; He-5 2/0; Li-5 2/0; He-6 5/1; Li-6 10/1; Be-6 5/0; He-7 2/0; B-7 2/0; Be-8 14/0; B-8 11/1; C-8 1/0; Be-9 45/1; B-9 45/0; C-9 12/1; Li-10 3/0; N-10 3/0; N-11 20/0; O-11 1/0; N-12 22/1; O-12 7/0; Be-13 2/0; N-13 21/1; O-13 11/1; F-13 2/0; O-14 18/1; F-14 6/0; F-15 2/0; Ne-15 1/0; C-16 1/6; F-16 5/0; Ne-16 1/0
+   R12  one orthogonal block                      : 36/73 | 36/73 |  6/43 | He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   R13  fewest orthogonal blocks                  : 30/73 |  6/73 | 30/43 | 43 misses
+   R14  R13 with exchange - links < 0             : 34/73 | 34/73 |  6/43 | He-5 1/0; Li-5 1/0; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1; Li-9 0/2; Be-9 0/1; C-9 0/1; Be-10 0/6; B-10 0/5; C-10 0/2; Li-11 0/1; Be-11 0/2; B-11 0/9; C-11 0/9; Be-12 0/4; B-12 0/5; C-12 0/2; N-12 0/1; B-13 0/7; C-13 0/4; N-13 0/1; O-13 0/1; Be-14 0/1; B-14 0/2; C-14 0/7; N-14 0/10; O-14 0/1; B-15 0/1; C-15 0/2; N-15 0/17; O-15 0/7; C-16 0/6; N-16 0/4; O-16 0/5
+   one  baseline: exactly one state               : 19/73 | 19/73 | 19/43 | 54 misses
+
+== 7. GUIDE: first excited energy of even-even nuclei against the structure's Delta|S|^2 (Z, N <= 10; one unit only)
+   R0  : 18 nuclides with two levels; Delta values {2: 18}; rank correlation undefined (Delta is constant); keV per unit of |S|^2: min 810 median 1532 max 10105
+         [('He-4', 2, 20210.0), ('He-6', 2, 1797.0), ('Be-6', 2, 1670.0), ('He-8', 2, 3100.0), ('Be-8', 2, 3030.0), ('He-10', 2, 3240.0), ('Be-10', 2, 3368.03), ('C-10', 2, 3353.7), ('Be-12', 2, 2109.0), ('C-12', 2, 4439.82), ('O-12', 2, 1620.0), ('C-14', 2, 6093.8), ('O-14', 2, 5173.0), ('C-16', 2, 1766.0), ('O-16', 2, 6049.4), ('Ne-16', 2, 1770.0), ('O-18', 2, 1982.07), ('Ne-18', 2, 1887.3)]
+   R2  : 16 nuclides with two levels; Delta values {2: 16}; rank correlation undefined (Delta is constant); keV per unit of |S|^2: min 810 median 1285 max 10105
+   R4  :  4 nuclides with two levels; Delta values {2: 4}; rank correlation undefined (Delta is constant); keV per unit of |S|^2: min 1515 median 2622 max 10105
+   R13 : 15 nuclides with two levels; Delta values {2: 12, 8: 3}; rank correlation 0.35; keV per unit of |S|^2: min 379 median 898 max 3047
+         [('He-6', 2, 1797.0), ('Be-6', 2, 1670.0), ('He-8', 2, 3100.0), ('Be-8', 8, 3030.0), ('He-10', 2, 3240.0), ('Be-10', 2, 3368.03), ('C-10', 2, 3353.7), ('Be-12', 2, 2109.0), ('C-12', 8, 4439.82), ('O-12', 2, 1620.0), ('C-14', 2, 6093.8), ('O-14', 2, 5173.0), ('C-16', 2, 1766.0), ('O-16', 8, 6049.4), ('Ne-16', 2, 1770.0)]
+   R14 :  0 nuclides with two levels; Delta values {}; rank correlation undefined (Delta is constant); keV per unit of |S|^2: min - median - max -
+   measured first excited energy over all bound even-even nuclei with Z <= 20: 79 nuclides, min 500, median 1656, max 20210 keV (a factor 40)
+
+== 8. GUIDE: ground-state spin against dimensions carried by the surviving orbit (A <= 16, Z, N <= 10)
+   ground orbit(s) by R3 (lowest |S|^2): 39 nuclides with a bound ground state, a spin and a surviving orbit
+      orbit size                               hits  0 of 39 | shuffled null 0.2
+      multiplicity of S                        hits  0 of 39 | shuffled null 0.0
+      ring orbit (5 or 1)                      hits  4 of 39 | shuffled null 4.1
+      an S_5 part of that dimension            hits 25 of 39 | shuffled null 25.0
+      parity of orbit size = parity of 2J+1    hits 22 of 39 | shuffled null 20.2
+   ground orbit(s) by R14 (R13 with exchange - links < 0): 4 nuclides with a bound ground state, a spin and a surviving orbit
+      orbit size                               hits  0 of 4 | shuffled null 0.0
+      multiplicity of S                        hits  0 of 4 | shuffled null 0.5
+      ring orbit (5 or 1)                      hits  0 of 4 | shuffled null 0.0
+      an S_5 part of that dimension            hits  1 of 4 | shuffled null 1.0
+      parity of orbit size = parity of 2J+1    hits  2 of 4 | shuffled null 2.0
+   ground orbit(s) by R12 (one orthogonal block): 4 nuclides with a bound ground state, a spin and a surviving orbit
+      orbit size                               hits  0 of 4 | shuffled null 0.0
+      multiplicity of S                        hits  0 of 4 | shuffled null 0.5
+      ring orbit (5 or 1)                      hits  0 of 4 | shuffled null 0.0
+      an S_5 part of that dimension            hits  1 of 4 | shuffled null 1.0
+      parity of orbit size = parity of 2J+1    hits  2 of 4 | shuffled null 2.0
+   measured 2J+1 of those ground states: {1: 11, 2: 8, 3: 5, 4: 10, 5: 4, 7: 1}
+
+checks: 10, failing: 0 []

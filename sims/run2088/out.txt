@@ -1,0 +1,131 @@
+=== BASELINES (5p_A and 4p intrinsic xi_u) ===
+[std 5p_A] chi2=2.7139 max17=1.0125x wp=Vus(+1.04s) Mt=172.757 | M2=21.1927+/-0.0137 B=10.0900 c25=0.53554+/-0.00395 xiu=13.9795
+[std 4p  ] chi2=4.6092 max17=1.0184x wp=Vus(+1.17s) Mt=173.135 | M2=21.2037 B=10.0095 c25=0.53984 xiu=14.21051
+[e18 5p_A] chi2=3.7392 max17=1.0140x wp=Vus(+1.40s) Mt=172.547 | M2=21.1593+/-0.0105 B=10.0821 c25=0.53596+/-0.00399 xiu=13.9844
+[e18 4p  ] chi2=5.5617 max17=1.0185x wp=Vus(+1.56s) Mt=172.894 | M2=21.1677 B=9.9999 c25=0.54036 xiu=14.21589
+
+=== ALL TOWER BRIDGE CANDIDATES vs 5p_A (M2=21.1927, B=10.0900, lnM2/lnB=1.32104, M2/B=2.10036) ===
+  B^lam_13 (lam=1.280638)           : M2_pred=  19.3029  5p_tension=   +9.83s
+  B^(1+lam_13)                      : M2_pred= 194.7674  5p_tension=  -52.84s
+  D(13)=1.2806                      : M2_pred=   1.2806  5p_tension=+1449.82s
+  sqrt(D(13))=1.1317                : M2_pred=   1.1317  5p_tension=+1460.67s
+  B^sqrt(D(13))                     : M2_pred=  13.6791  5p_tension=  +60.48s
+  B^lam_14 (lam=1.293486)           : M2_pred=  19.8848  5p_tension=   +6.55s
+  B^(1+lam_14)                      : M2_pred= 200.6385  5p_tension=  -52.74s
+  D(14)=1.6565                      : M2_pred=   1.6565  5p_tension=+1422.46s
+  sqrt(D(14))=1.2870                : M2_pred=   1.2870  5p_tension=+1449.36s
+  B^sqrt(D(14))                     : M2_pred=  19.5910  5p_tension=   +8.18s
+  B^lam_18 (lam=1.315914)           : M2_pred=  20.9429  5p_tension=   +1.17s
+  B^(1+lam_18)                      : M2_pred= 211.3148  5p_tension=  -52.55s
+  D(18)=4.8758                      : M2_pred=   4.8758  5p_tension=+1188.05s
+  sqrt(D(18))=2.2081                : M2_pred=   2.2081  5p_tension=+1382.29s
+  B^sqrt(D(18))                     : M2_pred= 164.7127  5p_tension=  -53.33s
+  B^lam_25 (lam=1.323576)           : M2_pred=  21.3171  5p_tension=   -0.57s
+  B^(1+lam_25)                      : M2_pred= 215.0907  5p_tension=  -52.48s
+  D(25)=34.3215                     : M2_pred=  34.3215  5p_tension= -955.93s
+  sqrt(D(25))=5.8585                : M2_pred=   5.8585  5p_tension=+1116.51s
+  B^sqrt(D(25))                     : M2_pred=760785.6599  5p_tension=  -23.15s
+  B^lam_38 (lam=1.324689)           : M2_pred=  21.3720  5p_tension=   -0.82s
+  B^(1+lam_38)                      : M2_pred= 215.6446  5p_tension=  -52.47s
+  D(38)=1324.5185                   : M2_pred=1324.5185  5p_tension=-94896.85s
+  sqrt(D(38))=36.3939               : M2_pred=  36.3939  5p_tension=-1106.82s
+  B^sqrt(D(38))                     : M2_pred=3432504256060266925874860971555553280.0000  5p_tension=   -3.73s
+  B^sqrt(D18/D13)=1.95124           : M2_pred=  90.9578  5p_tension=  -52.92s
+  sqrt(D18)*B (k=2.20813)           : M2_pred=  22.2801  5p_tension=   -6.24s
+  sqrt(D18/D13)*B (k=1.95124)       : M2_pred=  19.6881  5p_tension=   +9.70s
+  D(13)*B (k=1.28064)               : M2_pred=  12.9217  5p_tension=  +78.44s
+  D(18)*B (k=4.87584)               : M2_pred=  49.1974  5p_tension=  -75.16s
+  1+lam_13*B (k=2.28064)            : M2_pred=  23.0117  5p_tension=  -10.13s
+  1+lam_18*B (k=2.31591)            : M2_pred=  23.3677  5p_tension=  -11.93s
+  1+lam_25*B (k=2.32358)            : M2_pred=  23.4450  5p_tension=  -12.32s
+  1+lam_38*B (k=2.32469)            : M2_pred=  23.4562  5p_tension=  -12.37s
+  r13/23_S20_km*B (k=2.31591)       : M2_pred=  23.3677  5p_tension=  -11.93s
+  r13/12_S20_kp*B (k=2.31591)       : M2_pred=  23.3677  5p_tension=  -11.93s
+  r13/23_QU_W10*B (k=2.31591)       : M2_pred=  23.3677  5p_tension=  -11.93s
+  r31/21_QU_W10*B (k=2.31591)       : M2_pred=  23.3677  5p_tension=  -11.93s
+  r13/23_DC_W10*B (k=1.75993)       : M2_pred=  17.7577  5p_tension=  +24.36s
+  r13/23_EC_W10*B (k=2.31591)       : M2_pred=  23.3677  5p_tension=  -11.93s
+  ||U_sch||2/||D_sch||2*B (k=99.93705): M2_pred=1008.3688  5p_tension= -132.60s
+  ||U_sch||F/||D_sch||F*B (k=94.71820): M2_pred= 955.7104  5p_tension= -132.44s
+  ||M4X_20b||2/||M4X_ssb||2*B (k=1.00000): M2_pred=  10.0900  5p_tension= +131.13s
+  ||M4X_20w||2/||M4X_ssw||2*B (k=0.80313): M2_pred=   8.1036  5p_tension= +186.61s
+  ||M4X_20w||F/||M4X_ssw||F*B (k=0.75673): M2_pred=   7.6355  5p_tension= +203.18s
+  ||B0||2/||M4X_20w||2*B (k=15.34111): M2_pred= 154.7924  5p_tension= -116.07s
+  ||Mss||2/||M4X_ssw||2*B (k=12.41398): M2_pred= 125.2575  5p_tension= -111.50s
+  dyn(||Usch||2/||Dsch||2)*B        : M2_pred=1008.3688  5p_tension= -132.60s
+
+=== FULL 17-OBSERVABLE FITS (4p_scale & 3p_scale) FOR CLEAN CANDIDATES ===
+  [B^lam_13 (lam=1.280638)  | std | 4p_scale] FAIL chi2= 87.650 (/13=6.742) max17=1.1553x wp=Vub(+5.95s) Mt=   nan | c25=0.49948 B=10.8184 M2=21.1051 M1=1166.1 xiu=12.7369
+  [B^lam_13 (lam=1.280638)  | std | 3p_scale] FAIL chi2=281.316 (/14=20.094) max17=1.1736x wp=b/t(-13.27s) Mt=   nan | c25=0.49952 B=10.8177 M2=21.1033 M1=1165.9 xiu=13.8092
+  [B^lam_13 (lam=1.280638)  | e18 | 4p_scale] FAIL chi2= 86.833 (/13=6.679) max17=1.1566x wp=Vub(+5.96s) Mt=   nan | c25=0.49971 B=10.8134 M2=21.0927 M1=1165.7 xiu=12.7391
+  [B^lam_13 (lam=1.280638)  | e18 | 3p_scale] FAIL chi2=279.710 (/14=19.979) max17=1.1748x wp=b/t(-13.24s) Mt=   nan | c25=0.49973 B=10.8130 M2=21.0916 M1=1165.5 xiu=13.8112
+  [B^lam_13 (lam=1.280638)  | e13 | 4p_scale] FAIL chi2=3468.908 (/13=266.839) max17=1.1528x wp=Vus(-30.44s) Mt=   nan | c25=0.47087 B=11.4758 M2=22.7614 M1=1245.3 xiu=12.3085
+  [B^lam_13 (lam=1.280638)  | e13 | 3p_scale] FAIL chi2=3763.456 (/14=268.818) max17=1.2178x wp=Vus(-28.59s) Mt=   nan | c25=0.47083 B=11.4769 M2=22.7641 M1=1245.7 xiu=13.5432
+  [B^lam_14 (lam=1.293486)  | std | 4p_scale] FAIL chi2= 41.319 (/13=3.178) max17=1.1104x wp=Vub(+4.15s) Mt=   nan | c25=0.51094 B=10.5759 M2=21.1320 M1=1169.1 xiu=13.1060
+  [B^lam_14 (lam=1.293486)  | std | 3p_scale] FAIL chi2=148.731 (/14=10.624) max17=1.1226x wp=b/t(-9.86s) Mt=   nan | c25=0.51096 B=10.5754 M2=21.1306 M1=1169.0 xiu=13.9197
+  [B^lam_14 (lam=1.293486)  | e18 | 4p_scale] FAIL chi2= 41.101 (/13=3.162) max17=1.1125x wp=Vub(+4.18s) Mt=   nan | c25=0.51128 B=10.5687 M2=21.1134 M1=1168.3 xiu=13.1164
+  [B^lam_14 (lam=1.293486)  | e18 | 3p_scale] FAIL chi2=147.596 (/14=10.543) max17=1.1245x wp=b/t(-9.82s) Mt=   nan | c25=0.51130 B=10.5684 M2=21.1125 M1=1168.2 xiu=13.9230
+  [B^lam_14 (lam=1.293486)  | e14 | 4p_scale] FAIL chi2=955.836 (/13=73.526) max17=1.0850x wp=Vus(-17.77s) Mt=   nan | c25=0.49241 B=10.9737 M2=22.1658 M1=1219.8 xiu=12.8101
+  [B^lam_14 (lam=1.293486)  | e14 | 3p_scale] FAIL chi2=1109.020 (/14=79.216) max17=1.1427x wp=Vus(-16.40s) Mt=   nan | c25=0.49238 B=10.9744 M2=22.1677 M1=1220.1 xiu=13.7415
+  [B^sqrt(D(14))            | std | 4p_scale] FAIL chi2= 62.028 (/13=4.771) max17=1.1331x wp=Vub(+5.06s) Mt=   nan | c25=0.50519 B=10.6961 M2=21.1185 M1=1167.6 xiu=12.9169
+  [B^sqrt(D(14))            | std | 3p_scale] FAIL chi2=209.978 (/14=14.998) max17=1.1483x wp=b/t(-11.59s) Mt=   nan | c25=0.50522 B=10.6955 M2=21.1168 M1=1167.4 xiu=13.8640
+  [B^sqrt(D(14))            | e18 | 4p_scale] FAIL chi2= 61.480 (/13=4.729) max17=1.1348x wp=Vub(+5.08s) Mt=   nan | c25=0.50548 B=10.6900 M2=21.1030 M1=1167.0 xiu=12.9231
+  [B^sqrt(D(14))            | e18 | 3p_scale] FAIL chi2=208.553 (/14=14.897) max17=1.1498x wp=b/t(-11.56s) Mt=   nan | c25=0.50550 B=10.6896 M2=21.1019 M1=1166.9 xiu=13.8667
+  [B^lam_18 (lam=1.315914)  | std | 4p_scale] PASS chi2=  4.040 (/13=0.311) max17=1.0290x wp=|J_CKM|(+0.99s) Mt=172.80 | c25=0.53096 B=10.1771 M2=21.1810 M1=1174.5 xiu=13.8085
+  [B^lam_18 (lam=1.315914)  | std | 3p_scale] MARG chi2= 18.739 (/14=1.339) max17=1.0325x wp=b/t(-3.55s) Mt=174.71 | c25=0.53097 B=10.1769 M2=21.1805 M1=1174.5 xiu=14.1193
+  [B^lam_18 (lam=1.315914)  | e18 | 4p_scale] PASS chi2=  4.923 (/13=0.379) max17=1.0320x wp=Vus(+1.30s) Mt=172.61 | c25=0.53153 B=10.1661 M2=21.1509 M1=1173.1 xiu=13.8199
+  [B^lam_18 (lam=1.315914)  | e18 | 3p_scale] MARG chi2= 19.057 (/14=1.361) max17=1.0354x wp=b/t(-3.47s) Mt=174.48 | c25=0.53154 B=10.1660 M2=21.1506 M1=1173.1 xiu=14.1251
+  [B^lam_25 (lam=1.323576)  | std | 4p_scale] PASS chi2=  3.052 (/13=0.235) max17=1.0156x wp=Vus(+1.07s) Mt=172.74 | c25=0.53780 B=10.0476 M2=21.1985 M1=1176.5 xiu=14.0652
+  [B^lam_25 (lam=1.323576)  | std | 3p_scale] PASS chi2=  5.367 (/14=0.383) max17=1.0157x wp=b/t(-1.29s) Mt=173.49 | c25=0.53780 B=10.0475 M2=21.1983 M1=1176.5 xiu=14.1894
+  [B^lam_25 (lam=1.323576)  | e18 | 4p_scale] PASS chi2=  4.125 (/13=0.317) max17=1.0158x wp=Vus(+1.46s) Mt=172.52 | c25=0.53846 B=10.0353 M2=21.1641 M1=1174.8 xiu=14.0785
+  [B^lam_25 (lam=1.323576)  | e18 | 3p_scale] PASS chi2=  6.188 (/14=0.442) max17=1.0159x wp=Vus(+1.57s) Mt=173.23 | c25=0.53846 B=10.0352 M2=21.1640 M1=1174.8 xiu=14.1962
+  [B^lam_25 (lam=1.323576)  | e25 | 4p_scale] FAIL chi2= 55.462 (/13=4.266) max17=1.0311x wp=tau/b(+4.88s) Mt=   nan | c25=0.54474 B=9.9195 M2=20.8417 M1=1160.5 xiu=14.2111
+  [B^lam_25 (lam=1.323576)  | e25 | 3p_scale] FAIL chi2= 55.852 (/14=3.989) max17=1.0315x wp=tau/b(+4.87s) Mt=   nan | c25=0.54475 B=9.9195 M2=20.8416 M1=1160.5 xiu=14.2615
+  [B^lam_38 (lam=1.324689)  | std | 4p_scale] PASS chi2=  3.411 (/13=0.262) max17=1.0170x wp=Vus(+1.09s) Mt=172.73 | c25=0.53879 B=10.0291 M2=21.2011 M1=1176.8 xiu=14.1028
+  [B^lam_38 (lam=1.324689)  | std | 3p_scale] PASS chi2=  4.809 (/14=0.344) max17=1.0170x wp=Vus(+1.19s) Mt=173.32 | c25=0.53880 B=10.0290 M2=21.2010 M1=1176.8 xiu=14.1997
+  [B^lam_38 (lam=1.324689)  | e18 | 4p_scale] PASS chi2=  4.497 (/13=0.346) max17=1.0172x wp=Vus(+1.48s) Mt=172.51 | c25=0.53947 B=10.0165 M2=21.1660 M1=1175.1 xiu=14.1166
+  [B^lam_38 (lam=1.324689)  | e18 | 3p_scale] PASS chi2=  5.698 (/14=0.407) max17=1.0172x wp=Vus(+1.57s) Mt=173.05 | c25=0.53947 B=10.0165 M2=21.1660 M1=1175.1 xiu=14.2066
+  [B^lam_38 (lam=1.324689)  | e38 | 4p_scale] FAIL chi2= 67.720 (/13=5.209) max17=1.0334x wp=tau/b(+5.61s) Mt=   nan | c25=0.54664 B=9.8850 M2=20.7987 M1=1158.8 xiu=14.2701
+  [B^lam_38 (lam=1.324689)  | e38 | 3p_scale] FAIL chi2= 67.750 (/14=4.839) max17=1.0335x wp=tau/b(+5.61s) Mt=   nan | c25=0.54665 B=9.8850 M2=20.7987 M1=1158.8 xiu=14.2815
+  [B^sqrt(D(38))            | std | 4p_scale] FAILED_EVAL
+  [B^sqrt(D(38))            | std | 3p_scale] FAILED_EVAL
+  [B^sqrt(D(38))            | e18 | 4p_scale] FAILED_EVAL
+  [B^sqrt(D(38))            | e18 | 3p_scale] FAILED_EVAL
+  [sqrt(D18)*B (k=2.20813)  | std | 4p_scale] FAIL chi2= 48.241 (/13=3.711) max17=1.1197x wp=Vub(-4.69s) Mt=   nan | c25=0.56116 B=9.6294 M2=21.2630 M1=1183.7 xiu=14.9983
+  [sqrt(D18)*B (k=2.20813)  | std | 3p_scale] FAIL chi2= 92.028 (/14=6.573) max17=1.1215x wp=b/t(+6.69s) Mt=   nan | c25=0.56110 B=9.6304 M2=21.2653 M1=1183.9 xiu=14.4355
+  [sqrt(D18)*B (k=2.20813)  | e18 | 4p_scale] FAIL chi2= 49.374 (/13=3.798) max17=1.1206x wp=Vub(-4.72s) Mt=   nan | c25=0.56249 B=9.6066 M2=21.2127 M1=1181.1 xiu=15.0357
+  [sqrt(D18)*B (k=2.20813)  | e18 | 3p_scale] FAIL chi2= 96.399 (/14=6.886) max17=1.1221x wp=b/t(+6.94s) Mt=   nan | c25=0.56245 B=9.6072 M2=21.2140 M1=1181.3 xiu=14.4502
+  [sqrt(D18/D13)*B (k=1.95124) | std | 4p_scale] FAIL chi2= 87.176 (/13=6.706) max17=1.1550x wp=Vub(+5.93s) Mt=   nan | c25=0.49960 B=10.8159 M2=21.1046 M1=1166.1 xiu=12.7356
+  [sqrt(D18/D13)*B (k=1.95124) | std | 3p_scale] FAIL chi2=279.861 (/14=19.990) max17=1.1736x wp=b/t(-13.23s) Mt=   nan | c25=0.49967 B=10.8143 M2=21.1012 M1=1165.7 xiu=13.8107
+  [sqrt(D18/D13)*B (k=1.95124) | e18 | 4p_scale] FAIL chi2= 86.064 (/13=6.620) max17=1.1561x wp=Vub(+5.94s) Mt=   nan | c25=0.49988 B=10.8097 M2=21.0924 M1=1165.6 xiu=12.7437
+  [sqrt(D18/D13)*B (k=1.95124) | e18 | 3p_scale] FAIL chi2=277.507 (/14=19.822) max17=1.1745x wp=b/t(-13.19s) Mt=   nan | c25=0.49993 B=10.8087 M2=21.0904 M1=1165.4 xiu=13.8131
+  [1+lam_13*B (k=2.28064)   | std | 4p_scale] FAIL chi2=138.286 (/13=10.637) max17=1.2132x wp=Vub(-8.02s) Mt=   nan | c25=0.57818 B=9.3458 M2=21.3144 M1=1189.4 xiu=15.7386
+  [1+lam_13*B (k=2.28064)   | std | 3p_scale] FAIL chi2=300.208 (/14=21.443) max17=1.2162x wp=b/t(+12.76s) Mt=   nan | c25=0.57806 B=9.3479 M2=21.3192 M1=1189.9 xiu=14.6220
+  [1+lam_13*B (k=2.28064)   | e18 | 4p_scale] FAIL chi2=137.671 (/13=10.590) max17=1.2152x wp=Vub(-8.09s) Mt=   nan | c25=0.57993 B=9.3178 M2=21.2504 M1=1186.0 xiu=15.7902
+  [1+lam_13*B (k=2.28064)   | e18 | 3p_scale] FAIL chi2=307.566 (/14=21.969) max17=1.2175x wp=b/t(+13.11s) Mt=   nan | c25=0.57986 B=9.3189 M2=21.2530 M1=1186.3 xiu=14.6422
+  [1+lam_18*B (k=2.31591)   | std | 4p_scale] FAIL chi2=203.398 (/13=15.646) max17=1.2628x wp=Vub(-9.68s) Mt=   nan | c25=0.58640 B=9.2149 M2=21.3410 M1=1192.3 xiu=16.1039
+  [1+lam_18*B (k=2.31591)   | std | 3p_scale] FAIL chi2=449.964 (/14=32.140) max17=1.2660x wp=b/t(+15.76s) Mt=   nan | c25=0.58624 B=9.2174 M2=21.3467 M1=1193.0 xiu=14.7142
+  [1+lam_18*B (k=2.31591)   | e18 | 4p_scale] FAIL chi2=201.319 (/13=15.486) max17=1.2657x wp=Vub(-9.78s) Mt=   nan | c25=0.58837 B=9.1841 M2=21.2695 M1=1188.4 xiu=16.1718
+  [1+lam_18*B (k=2.31591)   | e18 | 3p_scale] FAIL chi2=458.762 (/14=32.769) max17=1.2677x wp=b/t(+16.15s) Mt=   nan | c25=0.58828 B=9.1854 M2=21.2726 M1=1188.8 xiu=14.7375
+  [r13/23_S20_km*B (k=2.31591) | std | 4p_scale] FAIL chi2=203.396 (/13=15.646) max17=1.2628x wp=Vub(-9.68s) Mt=   nan | c25=0.58639 B=9.2150 M2=21.3411 M1=1192.4 xiu=16.0999
+  [r13/23_S20_km*B (k=2.31591) | std | 3p_scale] FAIL chi2=449.963 (/14=32.140) max17=1.2660x wp=b/t(+15.76s) Mt=   nan | c25=0.58624 B=9.2174 M2=21.3466 M1=1193.0 xiu=14.7143
+  [r13/23_S20_km*B (k=2.31591) | e18 | 4p_scale] FAIL chi2=201.296 (/13=15.484) max17=1.2657x wp=Vub(-9.78s) Mt=   nan | c25=0.58837 B=9.1841 M2=21.2696 M1=1188.4 xiu=16.1602
+  [r13/23_S20_km*B (k=2.31591) | e18 | 3p_scale] FAIL chi2=458.762 (/14=32.769) max17=1.2677x wp=b/t(+16.15s) Mt=   nan | c25=0.58828 B=9.1854 M2=21.2727 M1=1188.8 xiu=14.7375
+  [r13/12_S20_kp*B (k=2.31591) | std | 4p_scale] FAIL chi2=203.397 (/13=15.646) max17=1.2628x wp=Vub(-9.68s) Mt=   nan | c25=0.58639 B=9.2150 M2=21.3412 M1=1192.4 xiu=16.1003
+  [r13/12_S20_kp*B (k=2.31591) | std | 3p_scale] FAIL chi2=449.964 (/14=32.140) max17=1.2660x wp=b/t(+15.76s) Mt=   nan | c25=0.58625 B=9.2173 M2=21.3464 M1=1193.0 xiu=14.7143
+  [r13/12_S20_kp*B (k=2.31591) | e18 | 4p_scale] FAIL chi2=201.296 (/13=15.484) max17=1.2657x wp=Vub(-9.78s) Mt=   nan | c25=0.58837 B=9.1841 M2=21.2696 M1=1188.4 xiu=16.1581
+  [r13/12_S20_kp*B (k=2.31591) | e18 | 3p_scale] FAIL chi2=458.762 (/14=32.769) max17=1.2677x wp=b/t(+16.15s) Mt=   nan | c25=0.58828 B=9.1854 M2=21.2727 M1=1188.8 xiu=14.7375
+  [r13/23_QU_W10*B (k=2.31591) | std | 4p_scale] FAIL chi2=203.396 (/13=15.646) max17=1.2628x wp=Vub(-9.68s) Mt=   nan | c25=0.58639 B=9.2150 M2=21.3411 M1=1192.4 xiu=16.0999
+  [r13/23_QU_W10*B (k=2.31591) | std | 3p_scale] FAIL chi2=449.963 (/14=32.140) max17=1.2660x wp=b/t(+15.76s) Mt=   nan | c25=0.58624 B=9.2174 M2=21.3466 M1=1193.0 xiu=14.7143
+  [r13/23_QU_W10*B (k=2.31591) | e18 | 4p_scale] FAIL chi2=201.296 (/13=15.484) max17=1.2657x wp=Vub(-9.78s) Mt=   nan | c25=0.58837 B=9.1841 M2=21.2696 M1=1188.4 xiu=16.1602
+  [r13/23_QU_W10*B (k=2.31591) | e18 | 3p_scale] FAIL chi2=458.762 (/14=32.769) max17=1.2677x wp=b/t(+16.15s) Mt=   nan | c25=0.58828 B=9.1854 M2=21.2727 M1=1188.8 xiu=14.7375
+  [r31/21_QU_W10*B (k=2.31591) | std | 4p_scale] FAIL chi2=203.397 (/13=15.646) max17=1.2628x wp=Vub(-9.68s) Mt=   nan | c25=0.58639 B=9.2150 M2=21.3412 M1=1192.4 xiu=16.1003
+  [r31/21_QU_W10*B (k=2.31591) | std | 3p_scale] FAIL chi2=449.964 (/14=32.140) max17=1.2660x wp=b/t(+15.76s) Mt=   nan | c25=0.58625 B=9.2173 M2=21.3464 M1=1193.0 xiu=14.7143
+  [r31/21_QU_W10*B (k=2.31591) | e18 | 4p_scale] FAIL chi2=201.296 (/13=15.484) max17=1.2657x wp=Vub(-9.78s) Mt=   nan | c25=0.58837 B=9.1841 M2=21.2696 M1=1188.4 xiu=16.1581
+  [r31/21_QU_W10*B (k=2.31591) | e18 | 3p_scale] FAIL chi2=458.762 (/14=32.769) max17=1.2677x wp=b/t(+16.15s) Mt=   nan | c25=0.58828 B=9.1854 M2=21.2727 M1=1188.8 xiu=14.7375
+  [r13/23_EC_W10*B (k=2.31591) | std | 4p_scale] FAIL chi2=203.396 (/13=15.646) max17=1.2628x wp=Vub(-9.68s) Mt=   nan | c25=0.58639 B=9.2150 M2=21.3411 M1=1192.4 xiu=16.0999
+  [r13/23_EC_W10*B (k=2.31591) | std | 3p_scale] FAIL chi2=449.963 (/14=32.140) max17=1.2660x wp=b/t(+15.76s) Mt=   nan | c25=0.58624 B=9.2174 M2=21.3466 M1=1193.0 xiu=14.7143
+  [r13/23_EC_W10*B (k=2.31591) | e18 | 4p_scale] FAIL chi2=201.296 (/13=15.484) max17=1.2657x wp=Vub(-9.78s) Mt=   nan | c25=0.58837 B=9.1841 M2=21.2696 M1=1188.4 xiu=16.1602
+  [r13/23_EC_W10*B (k=2.31591) | e18 | 3p_scale] FAIL chi2=458.762 (/14=32.769) max17=1.2677x wp=b/t(+16.15s) Mt=   nan | c25=0.58828 B=9.1854 M2=21.2727 M1=1188.8 xiu=14.7375
+
+DONE in 3.22s

@@ -1,0 +1,52 @@
+\section{The mass scales out of the static-metric Hamiltonian}\label{equivalence}
+The motion law of the last section has a consequence we can state exactly: the mass scales out. This section shows that for the static-metric Hamiltonian, and then asks what survives for the walk itself. Three results follow from the scaling: bodies of any mass follow one path, weight equals inertia, and, under one further assumption on how the mass term is dealt, the mass ratios of three sectors do not depend on the potential and the phase of an interferometer has the form of the neutron experiment's.
+
+\textbf{Galileo's observation.} Galileo's observation, that bodies of different mass fall alike, is the first thing to ask of any theory of gravity. Here it is asked of the static-metric Hamiltonian of the sections before, which is assumed to be the law by which bodies move \mk{CRY-776}.
+
+\textbf{What is shown.} Every statement in this section is a theorem about that Hamiltonian, which is assumed and is not the walk: the walk's inertia on the line is $\tan m$, not $m$, and its spread at second order in the momentum differs. Whether the walk itself obeys the principle is the subject of the section on the bridges.
+
+\paragraph{The mass scales out}
+Write $H_m$ for the Hamiltonian of a body of mass $m$. Since $N\sqrt{m^2 + |p|^2/\psi^4} = m\,N\sqrt{1 + |p/m|^2/\psi^4}$,
+
+\[H_m(x, p) = m\,H_1(x, p/m) .\]
+
+This is the standard scaling of geodesic mechanics. So if $(x, p)$ solves Hamilton's equations for mass $m$, then $(x, p/m)$ solves them for mass one, along the same path in the same time; written in place and momentum per mass the equations contain no $m$ \mk{CRY-174}. For paths in a plane the solutions are unique: the vector field is continuously differentiable wherever $r > 0$, and two bodies of any masses that start at one place with the same momentum per mass stay together for the whole interval on which they are defined \mk{CRY-786}. Existence of solutions, and the same statement in three directions, are not shown.
+
+\paragraph{Weight equals inertia}
+Hold a body at rest, $p = 0$. The force on it is
+
+\[-\nabla H_m = m\,(-\nabla N), \qquad \frac{\partial^2 H_m}{\partial p^2}\Big|_{p = 0} = \frac{N}{m\,\psi^4} :\]
+
+the pull is $m$ times a field of place alone, and the inertia is $m$. Their quotient, the acceleration from rest,
+
+\[\ddot r = -\frac{N\,N'}{\psi^4} = -\frac{64\,M\,r^4\,(2r - M)}{(2r + M)^7}, \qquad 0 \le \ddot r + \frac{M}{r^2} \le \frac{4M^2}{r^3} ,\]
+
+contains no $m$, and is Newton's $-M/r^2$ at leading order \mk{CRY-160, CRY-787, CRY-745}. This holds for a static source, in a plane, at $r > M/2$, for a body that has no structure beyond $m$, and at the instant of release.
+
+\paragraph{Three masses on one clock}
+A further assumption makes the clock act on mass directly. Let a body's mass enter through a rotation $R(m) = \cos m - \sin m\,K$ with $K^2 = -1$, the mass term of the walk. Rotations add, $R(a)R(b) = R(a + b)$, so a word of $n$ steps of which $p$ carry $R(m)$, in any order, carries $R(pm)$ in all: the rest phase per step is $(p/n)\,m$. Assume that the mass term acts only at the steps that advance, and that these come at the clock's rate, $p/n = N$ \mk{CRY-779}. This assumption is what keeps Koide's ratio independent of the potential; it is given by hand for that, not shown. Then three sectors with mass angles $m\sigma_j$ have rest phases $N m \sigma_j$ at every potential, so their ratios $\sigma_i/\sigma_j$ do not depend on the potential and Koide's relation, where it holds, holds at every potential \mk{CRY-732, CRY-745}. The angle is linear in $\sigma_j$ while Koide's relation is written on the masses, which go as $\sigma_j^2$ if the $\sigma_j$ are their square roots; any function of the ratios is independent of the potential, so the conclusion holds for either reading, and which one is the mass belongs to the chapter on the masses. All three share one redshift,
+
+\[\frac{d \ln (N m \sigma_j)}{d\Phi} = -\frac{1}{4\alpha\omega} ,\]
+
+equal to $-1$ where the field vanishes; here $\Phi = 2u$ is minus the Newtonian potential.
+
+\paragraph{Two arms at two heights}
+With the same assumption, a body on two arms of an interferometer at potentials $\Phi_1$ and $\Phi_2$ for $n$ steps comes back with the two parts turned against each other by $R\big(n(q_1 - q_2)\mu\big)$, $q_i = N(\Phi_i)$, and the recombined intensity is $2|v|^2(1 + \cos\Delta)$ \mk{CRY-737}. The clock is exactly $N(\Phi) = 1 - \Phi + \Phi^2/(2 + \Phi)$, and with $\Phi_2 - \Phi_1 = g h$,
+
+\[\big|\,\Delta - \mu\,g\,h\,n\,\big| \le \tfrac12\,\mu\,n\,\big(\Phi_1^2 + \Phi_2^2\big) .\]
+
+With $\mu = m c^2\,dt/\hbar$ the mass angle per step and $t = n\,dt$ the time on the arms, this is $\Delta\phi = m g h t/\hbar$, the form of the gravitational phase in the neutron interferometer of Colella, Overhauser and Werner \cite{colella1975}, proportional to the mass. Here the bodies sit at rest on each arm, two static arms; the experiment's arms are paths in space with a velocity.
+
+\paragraph{On the walk}
+On the walk's own shell the same questions have partial answers. Define a body's rest energy as $E = mN$, so $E = m$ where the field vanishes; then the clock ratio of two heights is $N_1/N_2 = e^{2(\varphi_2 - \varphi_1)}$ and chains, and a body dropped from rest, with $\cos(E/N) = \cos m\cos k$ at each height, obeys
+
+\[v^2 = 1 - \frac{\sin^2 m}{\sin^2(m r)}, \qquad r = \frac{N_0}{N}\]
+
+(Lean; $E = mN$ is a definition there, and that the walk's frequency at a place is $E/N$ is a hypothesis) \mk{CRY-1356}. On a chain with the clock written in as waits, a kick that holds a packet at rest reads $0.93$ to $0.99$ of its inertial force, and the weight over the inertia follows $m/\tan m = 1 - m^2/3 - \dots$ at $m = 0.30$ to three per cent; at $m \le 0.15$ the scatter is as large as the effect (computed) \mk{CRY-1446}. With every walker stepping one place a tick and the mass angle lowered by the clock, $mN$, bodies of mass angle $0.1$, $0.3$ and $0.6$ fall at $0.997$, $1.029$ and $0.945$ of Newton's rate: alike to about five per cent, but with light at half its bending \mk{CRY-1429}.
+
+\paragraph{What is not shown}
+Bodies with inner structure, existence of solutions and three directions are open, and so is the textbook interferometer phase with moving arms, its wavelength and its enclosed area. Everything here holds for the assumed Hamiltonian and the assumed dealing of the mass term; the walk's own inertia differs from it, as the section on the bridges shows.
+
+
+\paragraph{What is put in}
+A body moves by Hamilton's motion with $H = N\sqrt{m^2 + p^2/\psi^4}$, and light follows the ray of index $1/C$ \mk{CRY-776}. A body's meeting is dealt at the clock's frequency \mk{CRY-779}. The three sectors are three commuting copies, not yet the walk's own three families \mk{CRY-732}. Open: composite bodies; existence and three dimensions; the textbook interferometer phase with moving arms (wavelength and loop area).

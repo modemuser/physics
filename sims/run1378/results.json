@@ -1,0 +1,5986 @@
+{
+ "named_set_sizes": {
+  "colour six": 6,
+  "weak pair": 2,
+  "room 20": 20,
+  "storey 5 (40)": 40,
+  "the twenty": 20,
+  "second forty": 40,
+  "first four (24)": 24,
+  "second four (24)": 24,
+  "copy-to-copy carriers 12": 12,
+  "neutrino conjugates 8": 8,
+  "slab 4 (leptoquark-shaped)": 12,
+  "storey 4 (A4, 20)": 20,
+  "storey 3": 8,
+  "storey 2": 4,
+  "storey 6": 72,
+  "storey 7": 126
+ },
+ "charge_forms_checked_on_240": true,
+ "pair_hyper_6Y_with_weak_root": 0,
+ "charge_equals_T3_plus_Y_parts": {
+  "pair(q,q)": 12,
+  "pair(q,T3dir=wk/2)": "3/2",
+  "pair(q,6Y)": 15,
+  "pair(6Y,6Y)": 30,
+  "pair(wk,hy)": 0
+ },
+ "part1_forces": {
+  "colour direction 1: T3c = slot 0 minus slot 1 (equal to the root of node 1 as a vector)": {
+   "direction_natural_scale": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square_natural": 2,
+   "natural_note": "",
+   "in_lattice_at_natural_scale": true,
+   "scale_to_integer_pairings": 1,
+   "vector_at_that_scale": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square_at_that_scale": 2,
+   "in_lattice_at_that_scale": true,
+   "is_a_root_there": true,
+   "forces_reading": [
+    1,
+    -1,
+    0,
+    0,
+    0
+   ],
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind": {
+    "count": 126,
+    "rank": 7,
+    "components": [
+     "E7"
+    ],
+    "named_sets_inside": [
+     "weak pair",
+     "room 20",
+     "the twenty",
+     "second forty",
+     "copy-to-copy carriers 12",
+     "neutrino conjugates 8"
+    ],
+    "is_union_of_named_inside": false,
+    "left_over_after_named": 84
+   },
+   "levels_at_minimal_scale": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   }
+  },
+  "colour direction 2: T8c = (1,1,-2) on colour slots": {
+   "direction_natural_scale": [
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square_natural": 6,
+   "natural_note": "",
+   "in_lattice_at_natural_scale": true,
+   "scale_to_integer_pairings": 1,
+   "vector_at_that_scale": [
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square_at_that_scale": 6,
+   "in_lattice_at_that_scale": true,
+   "is_a_root_there": false,
+   "forces_reading": [
+    1,
+    1,
+    -2,
+    0,
+    0
+   ],
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind": {
+    "count": 74,
+    "rank": 7,
+    "components": [
+     "A1",
+     "E6"
+    ],
+    "named_sets_inside": [
+     "weak pair",
+     "room 20",
+     "the twenty",
+     "second forty",
+     "copy-to-copy carriers 12",
+     "neutrino conjugates 8",
+     "storey 2"
+    ],
+    "is_union_of_named_inside": false,
+    "left_over_after_named": 30
+   },
+   "levels_at_minimal_scale": {
+    "-3": 2,
+    "-2": 27,
+    "-1": 54,
+    "0": 74,
+    "1": 54,
+    "2": 27,
+    "3": 2
+   }
+  },
+  "colour third pair (slot 0 minus slot 2: node 1 root + node 3 root)": {
+   "direction_natural_scale": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square_natural": 2,
+   "natural_note": "",
+   "in_lattice_at_natural_scale": true,
+   "scale_to_integer_pairings": 1,
+   "vector_at_that_scale": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square_at_that_scale": 2,
+   "in_lattice_at_that_scale": true,
+   "is_a_root_there": true,
+   "forces_reading": [
+    1,
+    0,
+    -1,
+    0,
+    0
+   ],
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind": {
+    "count": 126,
+    "rank": 7,
+    "components": [
+     "E7"
+    ],
+    "named_sets_inside": [
+     "weak pair",
+     "room 20",
+     "the twenty",
+     "second forty",
+     "copy-to-copy carriers 12",
+     "neutrino conjugates 8"
+    ],
+    "is_union_of_named_inside": false,
+    "left_over_after_named": 84
+   },
+   "levels_at_minimal_scale": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   }
+  },
+  "weak: slot 3 minus slot 4 (node 2 root as a vector; T3 is half of it)": {
+   "direction_natural_scale": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square_natural": 2,
+   "natural_note": "",
+   "in_lattice_at_natural_scale": true,
+   "scale_to_integer_pairings": 1,
+   "vector_at_that_scale": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square_at_that_scale": 2,
+   "in_lattice_at_that_scale": true,
+   "is_a_root_there": true,
+   "forces_reading": [
+    0,
+    0,
+    0,
+    1,
+    -1
+   ],
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind": {
+    "count": 126,
+    "rank": 7,
+    "components": [
+     "E7"
+    ],
+    "named_sets_inside": [
+     "colour six",
+     "room 20",
+     "second four (24)",
+     "copy-to-copy carriers 12",
+     "neutrino conjugates 8"
+    ],
+    "is_union_of_named_inside": false,
+    "left_over_after_named": 88
+   },
+   "levels_at_minimal_scale": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   }
+  },
+  "hypercharge, reading A (6Y = three on colour... see reading)": {
+   "direction_natural_scale": [
+    -2,
+    -3,
+    -4,
+    -6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square_natural": 30,
+   "natural_note": "",
+   "in_lattice_at_natural_scale": true,
+   "scale_to_integer_pairings": 1,
+   "vector_at_that_scale": [
+    -2,
+    -3,
+    -4,
+    -6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square_at_that_scale": 30,
+   "in_lattice_at_that_scale": true,
+   "is_a_root_there": false,
+   "forces_reading": [
+    -2,
+    -2,
+    -2,
+    3,
+    3
+   ],
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind": {
+    "count": 28,
+    "rank": 7,
+    "components": [
+     "A1",
+     "A2",
+     "A4"
+    ],
+    "named_sets_inside": [
+     "colour six",
+     "weak pair",
+     "room 20",
+     "copy-to-copy carriers 12",
+     "neutrino conjugates 8",
+     "storey 3",
+     "storey 2"
+    ],
+    "is_union_of_named_inside": true,
+    "left_over_after_named": 0
+   },
+   "levels_at_minimal_scale": {
+    "-6": 5,
+    "-5": 6,
+    "-4": 15,
+    "-3": 20,
+    "-2": 30,
+    "-1": 30,
+    "0": 28,
+    "1": 30,
+    "2": 30,
+    "3": 20,
+    "4": 15,
+    "5": 6,
+    "6": 5
+   }
+  },
+  "the charge (3 x electric charge)": {
+   "direction_natural_scale": [
+    -1,
+    0,
+    -2,
+    -3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square_natural": 12,
+   "natural_note": "",
+   "in_lattice_at_natural_scale": true,
+   "scale_to_integer_pairings": 1,
+   "vector_at_that_scale": [
+    -1,
+    0,
+    -2,
+    -3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square_at_that_scale": 12,
+   "in_lattice_at_that_scale": true,
+   "is_a_root_there": false,
+   "forces_reading": [
+    -1,
+    -1,
+    -1,
+    3,
+    0
+   ],
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind": {
+    "count": 46,
+    "rank": 7,
+    "components": [
+     "A2",
+     "D5"
+    ],
+    "named_sets_inside": [
+     "colour six",
+     "room 20",
+     "the twenty",
+     "second forty",
+     "copy-to-copy carriers 12",
+     "neutrino conjugates 8"
+    ],
+    "is_union_of_named_inside": true,
+    "left_over_after_named": 0
+   },
+   "levels_at_minimal_scale": {
+    "-4": 3,
+    "-3": 16,
+    "-2": 30,
+    "-1": 48,
+    "0": 46,
+    "1": 48,
+    "2": 30,
+    "3": 16,
+    "4": 3
+   }
+  },
+  "Z-like: in the weak-hypercharge plane, at right angles to the charge": {
+   "direction_natural_scale": [
+    -1,
+    -4,
+    -2,
+    -3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square_natural": 20,
+   "natural_note": "",
+   "in_lattice_at_natural_scale": true,
+   "scale_to_integer_pairings": 1,
+   "vector_at_that_scale": [
+    -1,
+    -4,
+    -2,
+    -3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square_at_that_scale": 20,
+   "in_lattice_at_that_scale": true,
+   "is_a_root_there": false,
+   "forces_reading": [
+    -1,
+    -1,
+    -1,
+    -1,
+    4
+   ],
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind": {
+    "count": 32,
+    "rank": 7,
+    "components": [
+     "A3",
+     "A4"
+    ],
+    "named_sets_inside": [
+     "colour six",
+     "room 20",
+     "copy-to-copy carriers 12",
+     "neutrino conjugates 8"
+    ],
+    "is_union_of_named_inside": false,
+    "left_over_after_named": 6
+   },
+   "levels_at_minimal_scale": {
+    "-5": 4,
+    "-4": 10,
+    "-3": 20,
+    "-2": 30,
+    "-1": 40,
+    "0": 32,
+    "1": 40,
+    "2": 30,
+    "3": 20,
+    "4": 10,
+    "5": 4
+   }
+  }
+ },
+ "colour_two_together_blind": {
+  "count": 72,
+  "rank": 6,
+  "components": [
+   "E6"
+  ],
+  "named_sets_inside": [
+   "weak pair",
+   "room 20",
+   "the twenty",
+   "second forty",
+   "copy-to-copy carriers 12",
+   "neutrino conjugates 8"
+  ],
+  "is_union_of_named_inside": false,
+  "left_over_after_named": 30
+ },
+ "all_four_forces_wires_together_blind": {
+  "count": 20,
+  "rank": 4,
+  "components": [
+   "A4"
+  ],
+  "named_sets_inside": [
+   "room 20",
+   "copy-to-copy carriers 12",
+   "neutrino conjugates 8"
+  ],
+  "is_union_of_named_inside": true,
+  "left_over_after_named": 0
+ },
+ "part1_room": {
+  "room h1: place 0 minus place 1": {
+   "direction_natural_scale": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0
+   ],
+   "square_natural": 2,
+   "natural_note": "",
+   "in_lattice_at_natural_scale": true,
+   "scale_to_integer_pairings": 1,
+   "vector_at_that_scale": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0
+   ],
+   "square_at_that_scale": 2,
+   "in_lattice_at_that_scale": true,
+   "is_a_root_there": true,
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "room_reading": [
+    1,
+    -1,
+    0,
+    0,
+    0
+   ],
+   "blind": {
+    "count": 126,
+    "rank": 7,
+    "components": [
+     "E7"
+    ],
+    "named_sets_inside": [
+     "colour six",
+     "weak pair",
+     "slab 4 (leptoquark-shaped)",
+     "storey 4 (A4, 20)",
+     "storey 3",
+     "storey 2"
+    ],
+    "is_union_of_named_inside": false,
+    "left_over_after_named": 106
+   },
+   "levels_at_minimal_scale": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   }
+  },
+  "room h2: (1,1,-2,0,0) on places 0,1,2": {
+   "direction_natural_scale": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    -2,
+    0
+   ],
+   "square_natural": 6,
+   "natural_note": "",
+   "in_lattice_at_natural_scale": true,
+   "scale_to_integer_pairings": 1,
+   "vector_at_that_scale": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    -2,
+    0
+   ],
+   "square_at_that_scale": 6,
+   "in_lattice_at_that_scale": true,
+   "is_a_root_there": false,
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "room_reading": [
+    1,
+    1,
+    -2,
+    0,
+    0
+   ],
+   "blind": {
+    "count": 74,
+    "rank": 7,
+    "components": [
+     "A1",
+     "E6"
+    ],
+    "named_sets_inside": [
+     "colour six",
+     "weak pair",
+     "slab 4 (leptoquark-shaped)",
+     "storey 4 (A4, 20)",
+     "storey 3",
+     "storey 2"
+    ],
+    "is_union_of_named_inside": false,
+    "left_over_after_named": 54
+   },
+   "levels_at_minimal_scale": {
+    "-3": 2,
+    "-2": 27,
+    "-1": 54,
+    "0": 74,
+    "1": 54,
+    "2": 27,
+    "3": 2
+   }
+  },
+  "room h3: (1,1,1,-3,0)": {
+   "direction_natural_scale": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    -2,
+    -3
+   ],
+   "square_natural": 12,
+   "natural_note": "",
+   "in_lattice_at_natural_scale": true,
+   "scale_to_integer_pairings": 1,
+   "vector_at_that_scale": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    -2,
+    -3
+   ],
+   "square_at_that_scale": 12,
+   "in_lattice_at_that_scale": true,
+   "is_a_root_there": false,
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "room_reading": [
+    1,
+    1,
+    1,
+    -3,
+    0
+   ],
+   "blind": {
+    "count": 46,
+    "rank": 7,
+    "components": [
+     "A2",
+     "D5"
+    ],
+    "named_sets_inside": [
+     "colour six",
+     "weak pair",
+     "slab 4 (leptoquark-shaped)",
+     "storey 4 (A4, 20)",
+     "storey 3",
+     "storey 2"
+    ],
+    "is_union_of_named_inside": false,
+    "left_over_after_named": 26
+   },
+   "levels_at_minimal_scale": {
+    "-4": 3,
+    "-3": 16,
+    "-2": 30,
+    "-1": 48,
+    "0": 46,
+    "1": 48,
+    "2": 30,
+    "3": 16,
+    "4": 3
+   }
+  },
+  "room h4: (1,1,1,1,-4)": {
+   "direction_natural_scale": [
+    8,
+    12,
+    16,
+    24,
+    20,
+    15,
+    10,
+    5
+   ],
+   "square_natural": 20,
+   "natural_note": "",
+   "in_lattice_at_natural_scale": true,
+   "scale_to_integer_pairings": 1,
+   "vector_at_that_scale": [
+    8,
+    12,
+    16,
+    24,
+    20,
+    15,
+    10,
+    5
+   ],
+   "square_at_that_scale": 20,
+   "in_lattice_at_that_scale": true,
+   "is_a_root_there": false,
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "room_reading": [
+    1,
+    1,
+    1,
+    1,
+    -4
+   ],
+   "blind": {
+    "count": 32,
+    "rank": 7,
+    "components": [
+     "A3",
+     "A4"
+    ],
+    "named_sets_inside": [
+     "colour six",
+     "weak pair",
+     "slab 4 (leptoquark-shaped)",
+     "storey 4 (A4, 20)",
+     "storey 3",
+     "storey 2"
+    ],
+    "is_union_of_named_inside": false,
+    "left_over_after_named": 12
+   },
+   "levels_at_minimal_scale": {
+    "-5": 4,
+    "-4": 10,
+    "-3": 20,
+    "-2": 30,
+    "-1": 40,
+    "0": 32,
+    "1": 40,
+    "2": 30,
+    "3": 20,
+    "4": 10,
+    "5": 4
+   }
+  },
+  "node 6's direction (0,1,1,1,-3)": {
+   "direction_natural_scale": [
+    6,
+    9,
+    12,
+    18,
+    15,
+    12,
+    8,
+    4
+   ],
+   "square_natural": 12,
+   "natural_note": "",
+   "in_lattice_at_natural_scale": true,
+   "scale_to_integer_pairings": 1,
+   "vector_at_that_scale": [
+    6,
+    9,
+    12,
+    18,
+    15,
+    12,
+    8,
+    4
+   ],
+   "square_at_that_scale": 12,
+   "in_lattice_at_that_scale": true,
+   "is_a_root_there": false,
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "room_reading": [
+    0,
+    1,
+    1,
+    1,
+    -3
+   ],
+   "blind": {
+    "count": 46,
+    "rank": 7,
+    "components": [
+     "A2",
+     "D5"
+    ],
+    "named_sets_inside": [
+     "colour six",
+     "weak pair",
+     "storey 5 (40)",
+     "first four (24)",
+     "slab 4 (leptoquark-shaped)",
+     "storey 4 (A4, 20)",
+     "storey 3",
+     "storey 2"
+    ],
+    "is_union_of_named_inside": false,
+    "left_over_after_named": 6
+   },
+   "levels_at_minimal_scale": {
+    "-4": 3,
+    "-3": 16,
+    "-2": 30,
+    "-1": 48,
+    "0": 46,
+    "1": 48,
+    "2": 30,
+    "3": 16,
+    "4": 3
+   }
+  },
+  "the day's ladder on the places (-2,-1,0,1,2)": {
+   "direction_natural_scale": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -6,
+    -3,
+    -1
+   ],
+   "square_natural": 10,
+   "natural_note": "",
+   "in_lattice_at_natural_scale": true,
+   "scale_to_integer_pairings": 1,
+   "vector_at_that_scale": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -6,
+    -3,
+    -1
+   ],
+   "square_at_that_scale": 10,
+   "in_lattice_at_that_scale": true,
+   "is_a_root_there": false,
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "room_reading": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "blind": {
+    "count": 60,
+    "rank": 6,
+    "components": [
+     "D6"
+    ],
+    "named_sets_inside": [
+     "colour six",
+     "weak pair",
+     "slab 4 (leptoquark-shaped)",
+     "storey 4 (A4, 20)",
+     "storey 3",
+     "storey 2"
+    ],
+    "is_union_of_named_inside": false,
+    "left_over_after_named": 40
+   },
+   "levels_at_minimal_scale": {
+    "-4": 1,
+    "-3": 12,
+    "-2": 33,
+    "-1": 44,
+    "0": 60,
+    "1": 44,
+    "2": 33,
+    "3": 12,
+    "4": 1
+   }
+  },
+  "place 3 minus place 4 (the pair the chain cannot tell apart)": {
+   "direction_natural_scale": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "square_natural": 2,
+   "natural_note": "",
+   "in_lattice_at_natural_scale": true,
+   "scale_to_integer_pairings": 1,
+   "vector_at_that_scale": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "square_at_that_scale": 2,
+   "in_lattice_at_that_scale": true,
+   "is_a_root_there": true,
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "room_reading": [
+    0,
+    0,
+    0,
+    1,
+    -1
+   ],
+   "blind": {
+    "count": 126,
+    "rank": 7,
+    "components": [
+     "E7"
+    ],
+    "named_sets_inside": [
+     "colour six",
+     "weak pair",
+     "storey 5 (40)",
+     "first four (24)",
+     "slab 4 (leptoquark-shaped)",
+     "storey 4 (A4, 20)",
+     "storey 3",
+     "storey 2",
+     "storey 6",
+     "storey 7"
+    ],
+    "is_union_of_named_inside": true,
+    "left_over_after_named": 0
+   },
+   "levels_at_minimal_scale": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   }
+  }
+ },
+ "all_four_room_wires_together_blind": {
+  "count": 20,
+  "rank": 4,
+  "components": [
+   "A4"
+  ],
+  "named_sets_inside": [
+   "colour six",
+   "weak pair",
+   "slab 4 (leptoquark-shaped)",
+   "storey 4 (A4, 20)",
+   "storey 3",
+   "storey 2"
+  ],
+  "is_union_of_named_inside": true,
+  "left_over_after_named": 0
+ },
+ "charge_forces_reading": [
+  -1,
+  -1,
+  -1,
+  3,
+  0
+ ],
+ "charge_room_reading": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "node6_direction_forces_reading": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "survey_forces": {
+  "distinct_label_rows": 50,
+  "rank_seven_directions_found": 140,
+  "blind_count_histogram": {
+   "28": 10,
+   "32": 5,
+   "44": 30,
+   "46": 20,
+   "56": 20,
+   "74": 30,
+   "84": 15,
+   "126": 10
+  },
+  "number_with_blind_set_A2_plus_D5": 20,
+  "list": [
+   {
+    "reading": [
+     0,
+     1,
+     -3,
+     1,
+     1
+    ],
+    "left_out_slot": [
+     0
+    ],
+    "alike_three": [
+     1,
+     3,
+     4
+    ],
+    "odd_slot": [
+     2
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     0,
+     -1,
+     1,
+     -2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     0,
+     1,
+     1,
+     -3,
+     1
+    ],
+    "left_out_slot": [
+     0
+    ],
+    "alike_three": [
+     1,
+     2,
+     4
+    ],
+    "odd_slot": [
+     3
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     0,
+     -1,
+     1,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     0,
+     1,
+     1,
+     1,
+     -3
+    ],
+    "left_out_slot": [
+     0
+    ],
+    "alike_three": [
+     1,
+     2,
+     3
+    ],
+    "odd_slot": [
+     4
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     0,
+     3,
+     1,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     0,
+     3,
+     -1,
+     -1,
+     -1
+    ],
+    "left_out_slot": [
+     0
+    ],
+    "alike_three": [
+     2,
+     3,
+     4
+    ],
+    "odd_slot": [
+     1
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     0,
+     1,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     -3,
+     0,
+     1,
+     1
+    ],
+    "left_out_slot": [
+     2
+    ],
+    "alike_three": [
+     0,
+     3,
+     4
+    ],
+    "odd_slot": [
+     1
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     1,
+     -1,
+     -2,
+     -2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     -3,
+     1,
+     0,
+     1
+    ],
+    "left_out_slot": [
+     3
+    ],
+    "alike_three": [
+     0,
+     2,
+     4
+    ],
+    "odd_slot": [
+     1
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     1,
+     -1,
+     -2,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     -3,
+     1,
+     1,
+     0
+    ],
+    "left_out_slot": [
+     4
+    ],
+    "alike_three": [
+     0,
+     2,
+     3
+    ],
+    "odd_slot": [
+     1
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": true,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     1,
+     0,
+     -2,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     0,
+     -3,
+     1,
+     1
+    ],
+    "left_out_slot": [
+     1
+    ],
+    "alike_three": [
+     0,
+     3,
+     4
+    ],
+    "odd_slot": [
+     2
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     1,
+     -1,
+     1,
+     -2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     0,
+     1,
+     -3,
+     1
+    ],
+    "left_out_slot": [
+     1
+    ],
+    "alike_three": [
+     0,
+     2,
+     4
+    ],
+    "odd_slot": [
+     3
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     1,
+     -1,
+     1,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     0,
+     1,
+     1,
+     -3
+    ],
+    "left_out_slot": [
+     1
+    ],
+    "alike_three": [
+     0,
+     2,
+     3
+    ],
+    "odd_slot": [
+     4
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     1,
+     3,
+     1,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     1,
+     -3,
+     0,
+     1
+    ],
+    "left_out_slot": [
+     3
+    ],
+    "alike_three": [
+     0,
+     1,
+     4
+    ],
+    "odd_slot": [
+     2
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     1,
+     -1,
+     2,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     1,
+     -3,
+     1,
+     0
+    ],
+    "left_out_slot": [
+     4
+    ],
+    "alike_three": [
+     0,
+     1,
+     3
+    ],
+    "odd_slot": [
+     2
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": true,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     1,
+     0,
+     2,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     1,
+     0,
+     -3,
+     1
+    ],
+    "left_out_slot": [
+     2
+    ],
+    "alike_three": [
+     0,
+     1,
+     4
+    ],
+    "odd_slot": [
+     3
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     1,
+     -1,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     1,
+     0,
+     1,
+     -3
+    ],
+    "left_out_slot": [
+     2
+    ],
+    "alike_three": [
+     0,
+     1,
+     3
+    ],
+    "odd_slot": [
+     4
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     1,
+     3,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     1,
+     1,
+     -3,
+     0
+    ],
+    "left_out_slot": [
+     4
+    ],
+    "alike_three": [
+     0,
+     1,
+     2
+    ],
+    "odd_slot": [
+     3
+    ],
+    "six_equals_colour_six": true,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": true,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     1,
+     0,
+     2,
+     3,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     1,
+     1,
+     0,
+     -3
+    ],
+    "left_out_slot": [
+     3
+    ],
+    "alike_three": [
+     0,
+     1,
+     2
+    ],
+    "odd_slot": [
+     4
+    ],
+    "six_equals_colour_six": true,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     1,
+     3,
+     2,
+     3,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     3,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "left_out_slot": [
+     4
+    ],
+    "alike_three": [
+     1,
+     2,
+     3
+    ],
+    "odd_slot": [
+     0
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": true,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     3,
+     0,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     3,
+     -1,
+     -1,
+     0,
+     -1
+    ],
+    "left_out_slot": [
+     3
+    ],
+    "alike_three": [
+     1,
+     2,
+     4
+    ],
+    "odd_slot": [
+     0
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     3,
+     1,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     3,
+     -1,
+     0,
+     -1,
+     -1
+    ],
+    "left_out_slot": [
+     2
+    ],
+    "alike_three": [
+     1,
+     3,
+     4
+    ],
+    "odd_slot": [
+     0
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     3,
+     1,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     3,
+     0,
+     -1,
+     -1,
+     -1
+    ],
+    "left_out_slot": [
+     1
+    ],
+    "alike_three": [
+     2,
+     3,
+     4
+    ],
+    "odd_slot": [
+     0
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": false,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     3,
+     1,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "square": 12
+   }
+  ],
+  "grouped_by_left_out_slot": {
+   "0": [
+    [
+     [
+      0,
+      1,
+      -3,
+      1,
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      -3,
+      1
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      -3
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     [
+      0,
+      3,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "1": [
+    [
+     [
+      1,
+      0,
+      -3,
+      1,
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      1,
+      -3,
+      1
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      1,
+      1,
+      -3
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     [
+      3,
+      0,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "2": [
+    [
+     [
+      1,
+      -3,
+      0,
+      1,
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      0,
+      -3,
+      1
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      0,
+      1,
+      -3
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     [
+      3,
+      -1,
+      0,
+      -1,
+      -1
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "3": [
+    [
+     [
+      1,
+      -3,
+      1,
+      0,
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      -3,
+      0,
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      1,
+      0,
+      -3
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     [
+      3,
+      -1,
+      -1,
+      0,
+      -1
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "4": [
+    [
+     [
+      1,
+      -3,
+      1,
+      1,
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      -3,
+      1,
+      0
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      1,
+      -3,
+      0
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     [
+      3,
+      -1,
+      -1,
+      -1,
+      0
+     ],
+     [
+      0
+     ]
+    ]
+   ]
+  }
+ },
+ "survey_room": {
+  "distinct_label_rows": 50,
+  "rank_seven_directions_found": 140,
+  "blind_count_histogram": {
+   "28": 10,
+   "32": 5,
+   "44": 30,
+   "46": 20,
+   "56": 20,
+   "74": 30,
+   "84": 15,
+   "126": 10
+  },
+  "number_with_blind_set_A2_plus_D5": 20,
+  "list": [
+   {
+    "reading": [
+     0,
+     1,
+     -3,
+     1,
+     1
+    ],
+    "left_out_slot": [
+     0
+    ],
+    "alike_three": [
+     1,
+     3,
+     4
+    ],
+    "odd_slot": [
+     2
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": true,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -4,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     0,
+     1,
+     1,
+     -3,
+     1
+    ],
+    "left_out_slot": [
+     0
+    ],
+    "alike_three": [
+     1,
+     2,
+     4
+    ],
+    "odd_slot": [
+     3
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": true,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -4,
+     -4
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     0,
+     1,
+     1,
+     1,
+     -3
+    ],
+    "left_out_slot": [
+     0
+    ],
+    "alike_three": [
+     1,
+     2,
+     3
+    ],
+    "odd_slot": [
+     4
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": true,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     6,
+     9,
+     12,
+     18,
+     15,
+     12,
+     8,
+     4
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     0,
+     3,
+     -1,
+     -1,
+     -1
+    ],
+    "left_out_slot": [
+     0
+    ],
+    "alike_three": [
+     2,
+     3,
+     4
+    ],
+    "odd_slot": [
+     1
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": true,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     4,
+     0,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     -3,
+     0,
+     1,
+     1
+    ],
+    "left_out_slot": [
+     2
+    ],
+    "alike_three": [
+     0,
+     3,
+     4
+    ],
+    "odd_slot": [
+     1
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -5,
+     -1,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     -3,
+     1,
+     0,
+     1
+    ],
+    "left_out_slot": [
+     3
+    ],
+    "alike_three": [
+     0,
+     2,
+     4
+    ],
+    "odd_slot": [
+     1
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -5,
+     -1,
+     -1
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     -3,
+     1,
+     1,
+     0
+    ],
+    "left_out_slot": [
+     4
+    ],
+    "alike_three": [
+     0,
+     2,
+     3
+    ],
+    "odd_slot": [
+     1
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     2,
+     1
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     0,
+     -3,
+     1,
+     1
+    ],
+    "left_out_slot": [
+     1
+    ],
+    "alike_three": [
+     0,
+     3,
+     4
+    ],
+    "odd_slot": [
+     2
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -5,
+     -4,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     0,
+     1,
+     -3,
+     1
+    ],
+    "left_out_slot": [
+     1
+    ],
+    "alike_three": [
+     0,
+     2,
+     4
+    ],
+    "odd_slot": [
+     3
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -5,
+     -4,
+     -4
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     0,
+     1,
+     1,
+     -3
+    ],
+    "left_out_slot": [
+     1
+    ],
+    "alike_three": [
+     0,
+     2,
+     3
+    ],
+    "odd_slot": [
+     4
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     6,
+     9,
+     12,
+     18,
+     15,
+     11,
+     8,
+     4
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     1,
+     -3,
+     0,
+     1
+    ],
+    "left_out_slot": [
+     3
+    ],
+    "alike_three": [
+     0,
+     1,
+     4
+    ],
+    "odd_slot": [
+     2
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -5,
+     -5,
+     -1
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     1,
+     -3,
+     1,
+     0
+    ],
+    "left_out_slot": [
+     4
+    ],
+    "alike_three": [
+     0,
+     1,
+     3
+    ],
+    "odd_slot": [
+     2
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -2,
+     1
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     1,
+     0,
+     -3,
+     1
+    ],
+    "left_out_slot": [
+     2
+    ],
+    "alike_three": [
+     0,
+     1,
+     4
+    ],
+    "odd_slot": [
+     3
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -5,
+     -5,
+     -4
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     1,
+     0,
+     1,
+     -3
+    ],
+    "left_out_slot": [
+     2
+    ],
+    "alike_three": [
+     0,
+     1,
+     3
+    ],
+    "odd_slot": [
+     4
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     6,
+     9,
+     12,
+     18,
+     15,
+     11,
+     7,
+     4
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     1,
+     1,
+     -3,
+     0
+    ],
+    "left_out_slot": [
+     4
+    ],
+    "alike_three": [
+     0,
+     1,
+     2
+    ],
+    "odd_slot": [
+     3
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -2,
+     -3
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     1,
+     1,
+     1,
+     0,
+     -3
+    ],
+    "left_out_slot": [
+     3
+    ],
+    "alike_three": [
+     0,
+     1,
+     2
+    ],
+    "odd_slot": [
+     4
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     6,
+     9,
+     12,
+     18,
+     15,
+     11,
+     7,
+     3
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     3,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "left_out_slot": [
+     4
+    ],
+    "alike_three": [
+     1,
+     2,
+     3
+    ],
+    "odd_slot": [
+     0
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -3,
+     -2,
+     -1
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     3,
+     -1,
+     -1,
+     0,
+     -1
+    ],
+    "left_out_slot": [
+     3
+    ],
+    "alike_three": [
+     1,
+     2,
+     4
+    ],
+    "odd_slot": [
+     0
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     1,
+     1,
+     1
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     3,
+     -1,
+     0,
+     -1,
+     -1
+    ],
+    "left_out_slot": [
+     2
+    ],
+    "alike_three": [
+     1,
+     3,
+     4
+    ],
+    "odd_slot": [
+     0
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     1,
+     1,
+     0
+    ],
+    "square": 12
+   },
+   {
+    "reading": [
+     3,
+     0,
+     -1,
+     -1,
+     -1
+    ],
+    "left_out_slot": [
+     1
+    ],
+    "alike_three": [
+     2,
+     3,
+     4
+    ],
+    "odd_slot": [
+     0
+    ],
+    "six_equals_colour_six": false,
+    "forty_equals_storey5": false,
+    "forty_equals_second_forty": false,
+    "six_is_room_roots": true,
+    "rank_of_forty": 5,
+    "each_meets_in_forty": [
+     [
+      12,
+      40
+     ]
+    ],
+    "is_a_root_line": false,
+    "node_coefficients_of_direction": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     1,
+     0,
+     0
+    ],
+    "square": 12
+   }
+  ],
+  "grouped_by_left_out_slot": {
+   "0": [
+    [
+     [
+      0,
+      1,
+      -3,
+      1,
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      -3,
+      1
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      -3
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     [
+      0,
+      3,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "1": [
+    [
+     [
+      1,
+      0,
+      -3,
+      1,
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      1,
+      -3,
+      1
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      1,
+      1,
+      -3
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     [
+      3,
+      0,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "2": [
+    [
+     [
+      1,
+      -3,
+      0,
+      1,
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      0,
+      -3,
+      1
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      0,
+      1,
+      -3
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     [
+      3,
+      -1,
+      0,
+      -1,
+      -1
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "3": [
+    [
+     [
+      1,
+      -3,
+      1,
+      0,
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      -3,
+      0,
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      1,
+      0,
+      -3
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     [
+      3,
+      -1,
+      -1,
+      0,
+      -1
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "4": [
+    [
+     [
+      1,
+      -3,
+      1,
+      1,
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      -3,
+      1,
+      0
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      1,
+      -3,
+      0
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     [
+      3,
+      -1,
+      -1,
+      -1,
+      0
+     ],
+     [
+      0
+     ]
+    ]
+   ]
+  }
+ },
+ "charge_orbit_under_slot_permutations": {
+  "size": 20,
+  "all_in_survey_list": true
+ },
+ "node6_orbit_under_place_permutations": {
+  "size": 20,
+  "all_in_survey_list": true
+ },
+ "forces_20_blind_shapes": {
+  "(0, 1, -3, 1, 1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "weak pair",
+    "room 20",
+    "second four (24)",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 12
+  },
+  "(0, 1, 1, -3, 1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "room 20",
+    "second four (24)",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 14
+  },
+  "(0, 1, 1, 1, -3)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "room 20",
+    "second four (24)",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 14
+  },
+  "(0, 3, -1, -1, -1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "weak pair",
+    "room 20",
+    "second four (24)",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 12
+  },
+  "(1, -3, 0, 1, 1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "weak pair",
+    "room 20",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 24
+  },
+  "(1, -3, 1, 0, 1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "room 20",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, -3, 1, 1, 0)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "room 20",
+    "the twenty",
+    "second forty",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 6
+  },
+  "(1, 0, -3, 1, 1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "weak pair",
+    "room 20",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 24
+  },
+  "(1, 0, 1, -3, 1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "room 20",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, 0, 1, 1, -3)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "room 20",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, 1, -3, 0, 1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "room 20",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, 1, -3, 1, 0)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "room 20",
+    "the twenty",
+    "second forty",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 6
+  },
+  "(1, 1, 0, -3, 1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "room 20",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, 1, 0, 1, -3)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "room 20",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, 1, 1, -3, 0)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "room 20",
+    "the twenty",
+    "second forty",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": true,
+   "left_over_after_named": 0
+  },
+  "(1, 1, 1, 0, -3)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "room 20",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 20
+  },
+  "(3, -1, -1, -1, 0)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "room 20",
+    "the twenty",
+    "second forty",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 6
+  },
+  "(3, -1, -1, 0, -1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "room 20",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(3, -1, 0, -1, -1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "weak pair",
+    "room 20",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 24
+  },
+  "(3, 0, -1, -1, -1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "weak pair",
+    "room 20",
+    "copy-to-copy carriers 12",
+    "neutrino conjugates 8"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 24
+  }
+ },
+ "room_20_blind_shapes": {
+  "(0, 1, -3, 1, 1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "storey 5 (40)",
+    "first four (24)",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 6
+  },
+  "(0, 1, 1, -3, 1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "storey 5 (40)",
+    "first four (24)",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 6
+  },
+  "(0, 1, 1, 1, -3)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "storey 5 (40)",
+    "first four (24)",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 6
+  },
+  "(0, 3, -1, -1, -1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "storey 5 (40)",
+    "first four (24)",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 6
+  },
+  "(1, -3, 0, 1, 1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, -3, 1, 0, 1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, -3, 1, 1, 0)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, 0, -3, 1, 1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, 0, 1, -3, 1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, 0, 1, 1, -3)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, 1, -3, 0, 1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, 1, -3, 1, 0)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, 1, 0, -3, 1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, 1, 0, 1, -3)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, 1, 1, -3, 0)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(1, 1, 1, 0, -3)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(3, -1, -1, -1, 0)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(3, -1, -1, 0, -1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(3, -1, 0, -1, -1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  },
+  "(3, 0, -1, -1, -1)": {
+   "count": 46,
+   "rank": 7,
+   "components": [
+    "A2",
+    "D5"
+   ],
+   "named_sets_inside": [
+    "colour six",
+    "weak pair",
+    "slab 4 (leptoquark-shaped)",
+    "storey 4 (A4, 20)",
+    "storey 3",
+    "storey 2"
+   ],
+   "is_union_of_named_inside": false,
+   "left_over_after_named": 26
+  }
+ },
+ "invariance_under_node2_mirror_which_swaps_slots_3_and_4": {
+  "storey 1 as a set": true,
+  "storey 2 as a set": true,
+  "storey 3 as a set": true,
+  "storey 4 as a set": true,
+  "storey 5 as a set": true,
+  "storey 6 as a set": true,
+  "storey 7 as a set": true,
+  "storey 8 as a set": true,
+  "hub level (coefficient on node 4) of every root": true,
+  "nodes 6,7,8 coefficients of every root (the census, the copies)": true,
+  "the top root theta": true,
+  "the room 20 pointwise": true,
+  "colour six pointwise": true,
+  "first four as a set": true,
+  "second four as a set": true,
+  "each of the three blocks of 64 as a set": true,
+  "each copy of the sixteen as a set (4 + 4 mirrors)": true,
+  "hub level, storeys, blocks, copies together (all of the above sets)": true,
+  "the 1120 lines (a line: three roots adding to nought): preserved by any root-system symmetry": true,
+  "node 2 root as a vector (it goes to its negative)": false,
+  "node 4's root as a vector": false,
+  "the place rule root RHO": false,
+  "the day beta (vector)": false
+ },
+ "s2_swaps_slots_3_4_and_fixes_room": {
+  "on_slots": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "readings_of_the_scaffoldings_vectors": {
+  "node 1 root": {
+   "forces_reading": [
+    1,
+    -1,
+    0,
+    0,
+    0
+   ],
+   "a3_minus_a4": 0,
+   "tells_3_from_4": false,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "node 2 root": {
+   "forces_reading": [
+    0,
+    0,
+    0,
+    1,
+    -1
+   ],
+   "a3_minus_a4": 2,
+   "tells_3_from_4": true,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "node 3 root": {
+   "forces_reading": [
+    0,
+    1,
+    -1,
+    0,
+    0
+   ],
+   "a3_minus_a4": 0,
+   "tells_3_from_4": false,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "node 4 root": {
+   "forces_reading": [
+    0,
+    0,
+    1,
+    -1,
+    0
+   ],
+   "a3_minus_a4": -1,
+   "tells_3_from_4": true,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "node 5 root": {
+   "forces_reading": [
+    "-2/5",
+    "-2/5",
+    "-2/5",
+    "3/5",
+    "3/5"
+   ],
+   "a3_minus_a4": 0,
+   "tells_3_from_4": false,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    "4/5",
+    "-1/5",
+    "-1/5",
+    "-1/5",
+    "-1/5"
+   ]
+  },
+  "node 6 root": {
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "a3_minus_a4": 0,
+   "tells_3_from_4": false,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    -1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "node 7 root": {
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "a3_minus_a4": 0,
+   "tells_3_from_4": false,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    0,
+    -1,
+    1,
+    0,
+    0
+   ]
+  },
+  "node 8 root": {
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "a3_minus_a4": 0,
+   "tells_3_from_4": false,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    0,
+    0,
+    -1,
+    1,
+    0
+   ]
+  },
+  "fundamental weight of node 1 (its coefficient as a grade)": {
+   "forces_reading": [
+    "4/5",
+    "-1/5",
+    "-1/5",
+    "-1/5",
+    "-1/5"
+   ],
+   "a3_minus_a4": 0,
+   "tells_3_from_4": false,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    "2/5",
+    "2/5",
+    "2/5",
+    "2/5",
+    "-8/5"
+   ]
+  },
+  "fundamental weight of node 2 (its coefficient as a grade)": {
+   "forces_reading": [
+    "1/5",
+    "1/5",
+    "1/5",
+    "1/5",
+    "-4/5"
+   ],
+   "a3_minus_a4": 1,
+   "tells_3_from_4": true,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    "3/5",
+    "3/5",
+    "3/5",
+    "3/5",
+    "-12/5"
+   ]
+  },
+  "fundamental weight of node 3 (its coefficient as a grade)": {
+   "forces_reading": [
+    "3/5",
+    "3/5",
+    "-2/5",
+    "-2/5",
+    "-2/5"
+   ],
+   "a3_minus_a4": 0,
+   "tells_3_from_4": false,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    "4/5",
+    "4/5",
+    "4/5",
+    "4/5",
+    "-16/5"
+   ]
+  },
+  "fundamental weight of node 4 (its coefficient as a grade)": {
+   "forces_reading": [
+    "2/5",
+    "2/5",
+    "2/5",
+    "-3/5",
+    "-3/5"
+   ],
+   "a3_minus_a4": 0,
+   "tells_3_from_4": false,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    "6/5",
+    "6/5",
+    "6/5",
+    "6/5",
+    "-24/5"
+   ]
+  },
+  "fundamental weight of node 5 (its coefficient as a grade)": {
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "a3_minus_a4": 0,
+   "tells_3_from_4": false,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    1,
+    1,
+    1,
+    1,
+    -4
+   ]
+  },
+  "fundamental weight of node 6 (its coefficient as a grade)": {
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "a3_minus_a4": 0,
+   "tells_3_from_4": false,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    0,
+    1,
+    1,
+    1,
+    -3
+   ]
+  },
+  "fundamental weight of node 7 (its coefficient as a grade)": {
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "a3_minus_a4": 0,
+   "tells_3_from_4": false,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    0,
+    0,
+    1,
+    1,
+    -2
+   ]
+  },
+  "fundamental weight of node 8 (its coefficient as a grade)": {
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "a3_minus_a4": 0,
+   "tells_3_from_4": false,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    0,
+    0,
+    0,
+    1,
+    -1
+   ]
+  },
+  "top root theta (node 8 weight)": {
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "a3_minus_a4": 0,
+   "tells_3_from_4": false,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    0,
+    0,
+    0,
+    1,
+    -1
+   ]
+  },
+  "closing node (minus theta)": {
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "a3_minus_a4": 0,
+   "tells_3_from_4": false,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    0,
+    0,
+    0,
+    -1,
+    1
+   ]
+  },
+  "place rule root RHO (1,3,3,5,4,3,2,1)": {
+   "forces_reading": [
+    "-3/5",
+    "2/5",
+    "2/5",
+    "2/5",
+    "-3/5"
+   ],
+   "a3_minus_a4": 1,
+   "tells_3_from_4": true,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    "1/5",
+    "1/5",
+    "1/5",
+    "1/5",
+    "-4/5"
+   ]
+  },
+  "the day beta (-7,-9,-12,-15,-10,-6,-3,-1)": {
+   "forces_reading": [
+    -3,
+    -1,
+    1,
+    0,
+    3
+   ],
+   "a3_minus_a4": -3,
+   "tells_3_from_4": true,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ]
+  },
+  "the Weyl vector (sum of the eight weights)": {
+   "forces_reading": [
+    2,
+    1,
+    0,
+    -1,
+    -2
+   ],
+   "a3_minus_a4": 1,
+   "tells_3_from_4": true,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    4,
+    5,
+    6,
+    7,
+    -22
+   ]
+  },
+  "hypercharge 6Y": {
+   "forces_reading": [
+    -2,
+    -2,
+    -2,
+    3,
+    3
+   ],
+   "a3_minus_a4": 0,
+   "tells_3_from_4": false,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "charge 3Q": {
+   "forces_reading": [
+    -1,
+    -1,
+    -1,
+    3,
+    0
+   ],
+   "a3_minus_a4": 3,
+   "tells_3_from_4": true,
+   "which_is_nought_or_special": null,
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "reading_rule": "a_3 - a_4 is the pairing with node 2 root, so a vector tells slots 3 and 4 apart exactly when it is not at right angles to node 2 root",
+ "day_bipartite_order_shift": {
+  "vector": [
+   1,
+   0,
+   0,
+   3,
+   0,
+   2,
+   0,
+   1
+  ],
+  "equals_beta": false,
+  "equals_minus_beta": false
+ },
+ "day_over_all_256_orientations": {
+  "squares_of_the_shift": {
+   "30": 256
+  },
+  "distinct_sorted_readings": {
+   "(Fraction(-3, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(3, 1))": 256
+  },
+  "pairs_(a3,a4)": {
+   "(-3, 0)": 64,
+   "(0, -3)": 64,
+   "(0, 3)": 64,
+   "(3, 0)": 64
+  },
+  "slot_read_as_nought": {
+   "(4,)": 128,
+   "(3,)": 128
+  },
+  "bipartite_day_forces_reading": [
+   1,
+   -1,
+   3,
+   -3,
+   0
+  ],
+  "bipartite_day_room_reading": [
+   -2,
+   2,
+   -1,
+   1,
+   0
+  ],
+  "tower_sequential_order_shift_forces_reading": [
+   3,
+   1,
+   -1,
+   0,
+   -3
+  ],
+  "sequential_shift_square": 30
+ },
+ "swapped_day_reading_also_found_among_orientations": true,
+ "orientations_with_day_reading_equal_to_bipartite_day": 16,
+ "orientations_nought_on_slot4": 128,
+ "orientations_nought_on_slot3": 128,
+ "orientations_nought_on_neither_weak_slot": 0,
+ "consequence_for_the_charge": {
+  "day_forces_reading": [
+   -3,
+   -1,
+   1,
+   0,
+   3
+  ],
+  "slot_the_day_reads_as_nought": [
+   3
+  ],
+  "charge_like_direction_blind_to_that_slot": [
+   -1,
+   -1,
+   -1,
+   0,
+   3
+  ],
+  "put_in_charge_3Q_reading": [
+   -1,
+   -1,
+   -1,
+   3,
+   0
+  ],
+  "equal_up_to_scale": false,
+  "is_image_under_node2_mirror": true,
+  "pair(beta,q)": 3,
+  "pair(beta,q')": 12,
+  "pair(q,q)": 12,
+  "beta's part along q (fraction of q)": "1/4",
+  "beta's part along q'": 1,
+  "beta_forces_reading minus q' reading": [
+   -2,
+   0,
+   2,
+   0,
+   0
+  ],
+  "beta_forces_minus_qprime_is_at_right_angles_to_qprime": true,
+  "the_remainder_is_a_colour_only_direction": true
+ },
+ "charge_of_s2_image_equals_charge_prime_of_root": true,
+ "storey_turns_on_the_five_wires": {
+  "storey 4": {
+   "tower order 1..n: cycles on the five wires (cycle, sign)": [
+    [
+     [
+      0,
+      3,
+      4,
+      2,
+      1
+     ],
+     "+"
+    ]
+   ],
+   "over every orientation of the storey diagram: (cycle lengths, wire fixed by its own cycle) : how many": {
+    "((5,), ())": 8
+   }
+  },
+  "storey 5": {
+   "tower order 1..n: cycles on the five wires (cycle, sign)": [
+    [
+     [
+      0,
+      4,
+      2,
+      1
+     ],
+     "-"
+    ],
+    [
+     [
+      3
+     ],
+     "-"
+    ]
+   ],
+   "over every orientation of the storey diagram: (cycle lengths, wire fixed by its own cycle) : how many": {
+    "((4, 1), (4,))": 8,
+    "((4, 1), (3,))": 8
+   }
+  }
+ },
+ "storey_5_turn_bipartite_A_first": [
+  [
+   [
+    0,
+    2,
+    3,
+    1
+   ],
+   "-"
+  ],
+  [
+   [
+    4
+   ],
+   "-"
+  ]
+ ],
+ "storey_5_turn_bipartite_B_first": [
+  [
+   [
+    0,
+    1,
+    3,
+    2
+   ],
+   "-"
+  ],
+  [
+   [
+    4
+   ],
+   "-"
+  ]
+ ],
+ "room_readings_of_the_scaffoldings_vectors": {
+  "node 1 root": {
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  "node 2 root": {
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  "node 3 root": {
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  "node 4 root": {
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  "node 5 root": {
+   "room_reading": [
+    "4/5",
+    "-1/5",
+    "-1/5",
+    "-1/5",
+    "-1/5"
+   ],
+   "places_equal_pairs": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  "node 6 root": {
+   "room_reading": [
+    -1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "places_equal_pairs": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  "node 7 root": {
+   "room_reading": [
+    0,
+    -1,
+    1,
+    0,
+    0
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  "node 8 root": {
+   "room_reading": [
+    0,
+    0,
+    -1,
+    1,
+    0
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  "fundamental weight of node 1 (its coefficient as a grade)": {
+   "room_reading": [
+    "2/5",
+    "2/5",
+    "2/5",
+    "2/5",
+    "-8/5"
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "fundamental weight of node 2 (its coefficient as a grade)": {
+   "room_reading": [
+    "3/5",
+    "3/5",
+    "3/5",
+    "3/5",
+    "-12/5"
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "fundamental weight of node 3 (its coefficient as a grade)": {
+   "room_reading": [
+    "4/5",
+    "4/5",
+    "4/5",
+    "4/5",
+    "-16/5"
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "fundamental weight of node 4 (its coefficient as a grade)": {
+   "room_reading": [
+    "6/5",
+    "6/5",
+    "6/5",
+    "6/5",
+    "-24/5"
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "fundamental weight of node 5 (its coefficient as a grade)": {
+   "room_reading": [
+    1,
+    1,
+    1,
+    1,
+    -4
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "fundamental weight of node 6 (its coefficient as a grade)": {
+   "room_reading": [
+    0,
+    1,
+    1,
+    1,
+    -3
+   ],
+   "places_equal_pairs": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "fundamental weight of node 7 (its coefficient as a grade)": {
+   "room_reading": [
+    0,
+    0,
+    1,
+    1,
+    -2
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "fundamental weight of node 8 (its coefficient as a grade)": {
+   "room_reading": [
+    0,
+    0,
+    0,
+    1,
+    -1
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "top root theta (node 8 weight)": {
+   "room_reading": [
+    0,
+    0,
+    0,
+    1,
+    -1
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "closing node (minus theta)": {
+   "room_reading": [
+    0,
+    0,
+    0,
+    -1,
+    1
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "place rule root RHO (1,3,3,5,4,3,2,1)": {
+   "room_reading": [
+    "1/5",
+    "1/5",
+    "1/5",
+    "1/5",
+    "-4/5"
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "the day beta (-7,-9,-12,-15,-10,-6,-3,-1)": {
+   "room_reading": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "places_equal_pairs": []
+  },
+  "the Weyl vector (sum of the eight weights)": {
+   "room_reading": [
+    4,
+    5,
+    6,
+    7,
+    -22
+   ],
+   "places_equal_pairs": []
+  },
+  "hypercharge 6Y": {
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  "charge 3Q": {
+   "room_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "places_equal_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  }
+ },
+ "chain_generators_on_places": {
+  "mirror node 1": [
+   [
+    "+",
+    0
+   ],
+   [
+    "+",
+    1
+   ],
+   [
+    "+",
+    2
+   ],
+   [
+    "+",
+    3
+   ],
+   [
+    "+",
+    4
+   ]
+  ],
+  "mirror node 2": [
+   [
+    "+",
+    0
+   ],
+   [
+    "+",
+    1
+   ],
+   [
+    "+",
+    2
+   ],
+   [
+    "+",
+    3
+   ],
+   [
+    "+",
+    4
+   ]
+  ],
+  "mirror top root": [
+   [
+    "+",
+    0
+   ],
+   [
+    "+",
+    1
+   ],
+   [
+    "+",
+    2
+   ],
+   [
+    "+",
+    4
+   ],
+   [
+    "+",
+    3
+   ]
+  ],
+  "minus one": [
+   [
+    "-",
+    0
+   ],
+   [
+    "-",
+    1
+   ],
+   [
+    "-",
+    2
+   ],
+   [
+    "-",
+    3
+   ],
+   [
+    "-",
+    4
+   ]
+  ]
+ },
+ "chain_generators_on_slots": {
+  "mirror node 1": [
+   [
+    "+",
+    1
+   ],
+   [
+    "+",
+    0
+   ],
+   [
+    "+",
+    2
+   ],
+   [
+    "+",
+    3
+   ],
+   [
+    "+",
+    4
+   ]
+  ],
+  "mirror node 2": [
+   [
+    "+",
+    0
+   ],
+   [
+    "+",
+    1
+   ],
+   [
+    "+",
+    2
+   ],
+   [
+    "+",
+    4
+   ],
+   [
+    "+",
+    3
+   ]
+  ],
+  "mirror top root": [
+   [
+    "+",
+    0
+   ],
+   [
+    "+",
+    1
+   ],
+   [
+    "+",
+    2
+   ],
+   [
+    "+",
+    3
+   ],
+   [
+    "+",
+    4
+   ]
+  ],
+  "minus one": [
+   [
+    "-",
+    0
+   ],
+   [
+    "-",
+    1
+   ],
+   [
+    "-",
+    2
+   ],
+   [
+    "-",
+    3
+   ],
+   [
+    "-",
+    4
+   ]
+  ]
+ },
+ "chain_orbits_on_slots": [
+  [
+   0,
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "chain_orbits_on_places": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "hub_reading_slots": [
+  "2/5",
+  "2/5",
+  "2/5",
+  "-3/5",
+  "-3/5"
+ ],
+ "hub_reading_places": [
+  "6/5",
+  "6/5",
+  "6/5",
+  "6/5",
+  "-24/5"
+ ],
+ "arrival_storey_of_each_place": {
+  "0": 5,
+  "1": 6,
+  "2": 7,
+  "3": 8,
+  "4": 8
+ },
+ "room_simple_roots_pairings_note": "a_i - a_{i+1} on places is the pairing with the room simple root joining places i, i+1 (chain order of arrival)",
+ "beta_is_minus_the_tower_order_shift": true,
+ "edge_orientations_that_decide_the_nought_slot": {
+  "(1, 3)": "0 of 256 flips move the nought between slots 3 and 4",
+  "(3, 4)": "0 of 256 flips move the nought between slots 3 and 4",
+  "(4, 2)": "256 of 256 flips move the nought between slots 3 and 4",
+  "(4, 5)": "256 of 256 flips move the nought between slots 3 and 4",
+  "(5, 6)": "0 of 256 flips move the nought between slots 3 and 4",
+  "(6, 7)": "0 of 256 flips move the nought between slots 3 and 4",
+  "(7, 8)": "0 of 256 flips move the nought between slots 3 and 4",
+  "(0, 8)": "0 of 256 flips move the nought between slots 3 and 4"
+ },
+ "nought_on_slot4_iff_nodes_2_and_5_are_on_the_same_side_of_node_4_in_the_order": true,
+ "storey5_turn_fixed_wire_vs_same_side": {
+  "(True, 4)": 8,
+  "(False, 3)": 8
+ },
+ "day_colour_slot_value_sets": {
+  "(Fraction(-3, 1), Fraction(-1, 1), Fraction(1, 1))": 128,
+  "(Fraction(-1, 1), Fraction(1, 1), Fraction(3, 1))": 128
+ },
+ "forty_depends_only_on_left_out_slot": {
+  "forces": true,
+  "room": true
+ },
+ "forty_twenty_k_sizes": {
+  "forces": [
+   20,
+   20,
+   20,
+   20,
+   20
+  ],
+  "room": [
+   20,
+   20,
+   20,
+   20,
+   20
+  ]
+ },
+ "forty_equals_for_room_k0_is_storey5": true,
+ "forty_equals_for_forces_k4_is_second_forty": true,
+ "Z_like_blind_leftover_six": {
+  "count": 6,
+  "all_in_slab4": true,
+  "labels_forces": [
+   "('pair', (0, 3))",
+   "('pair', (1, 3))",
+   "('pair', (2, 3))",
+   "('pair', (3, 0))",
+   "('pair', (3, 1))",
+   "('pair', (3, 2))"
+  ]
+ },
+ "Z_is_minus_5_times_the_node2_count_projected": true,
+ "hub_count_minus_its_part_along_node2_count": {
+  "forces_reading": [
+   "1/4",
+   "1/4",
+   "1/4",
+   "-3/4",
+   0
+  ],
+  "proportional_to_q": true,
+  "ratio_to_q": "1/4"
+ },
+ "hub_count_minus_part_along_node2_count_is_a_multiple_of_q": true,
+ "room_node_counts": {
+  "node5_count_room_reading": [
+   1,
+   1,
+   1,
+   1,
+   -4
+  ],
+  "node6_count_room_reading": [
+   0,
+   1,
+   1,
+   1,
+   -3
+  ],
+  "node6_count_is_the_survey_direction_(0,1,1,1,-3)": true,
+  "pair_w5_w6": 15,
+  "room_h4_like_shape_is_node5_count": true
+ },
+ "node_counts_flag": {
+  "node 1 count": {
+   "forces_reading": [
+    "4/5",
+    "-1/5",
+    "-1/5",
+    "-1/5",
+    "-1/5"
+   ],
+   "places_reading": [
+    "2/5",
+    "2/5",
+    "2/5",
+    "2/5",
+    "-8/5"
+   ]
+  },
+  "node 2 count": {
+   "forces_reading": [
+    "1/5",
+    "1/5",
+    "1/5",
+    "1/5",
+    "-4/5"
+   ],
+   "places_reading": [
+    "3/5",
+    "3/5",
+    "3/5",
+    "3/5",
+    "-12/5"
+   ]
+  },
+  "node 3 count": {
+   "forces_reading": [
+    "3/5",
+    "3/5",
+    "-2/5",
+    "-2/5",
+    "-2/5"
+   ],
+   "places_reading": [
+    "4/5",
+    "4/5",
+    "4/5",
+    "4/5",
+    "-16/5"
+   ]
+  },
+  "node 4 count": {
+   "forces_reading": [
+    "2/5",
+    "2/5",
+    "2/5",
+    "-3/5",
+    "-3/5"
+   ],
+   "places_reading": [
+    "6/5",
+    "6/5",
+    "6/5",
+    "6/5",
+    "-24/5"
+   ]
+  },
+  "node 5 count": {
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "places_reading": [
+    1,
+    1,
+    1,
+    1,
+    -4
+   ]
+  },
+  "node 6 count": {
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "places_reading": [
+    0,
+    1,
+    1,
+    1,
+    -3
+   ]
+  },
+  "node 7 count": {
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "places_reading": [
+    0,
+    0,
+    1,
+    1,
+    -2
+   ]
+  },
+  "node 8 count": {
+   "forces_reading": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "places_reading": [
+    0,
+    0,
+    0,
+    1,
+    -1
+   ]
+  }
+ },
+ "day_pairing_with_the_20_forces_directions": {
+  "(0, 1, -3, 1, 1)": -1,
+  "(0, 1, 1, -3, 1)": 3,
+  "(0, 1, 1, 1, -3)": -9,
+  "(0, 3, -1, -1, -1)": -7,
+  "(1, -3, 0, 1, 1)": 3,
+  "(1, -3, 1, 0, 1)": 4,
+  "(1, -3, 1, 1, 0)": 1,
+  "(1, 0, -3, 1, 1)": -3,
+  "(1, 0, 1, -3, 1)": 1,
+  "(1, 0, 1, 1, -3)": -11,
+  "(1, 1, -3, 0, 1)": -4,
+  "(1, 1, -3, 1, 0)": -7,
+  "(1, 1, 0, -3, 1)": -1,
+  "(1, 1, 0, 1, -3)": -13,
+  "(1, 1, 1, -3, 0)": -3,
+  "(1, 1, 1, 0, -3)": -12,
+  "(3, -1, -1, -1, 0)": -9,
+  "(3, -1, -1, 0, -1)": -12,
+  "(3, -1, 0, -1, -1)": -11,
+  "(3, 0, -1, -1, -1)": -13
+ },
+ "day_on_places_over_all_256_orientations": {
+  "sorted_readings": {
+   "(Fraction(-2, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(2, 1))": 256
+  },
+  "place_read_as_nought": {
+   "(2,)": 64,
+   "(4,)": 96,
+   "(3,)": 96
+  },
+  "pairs_(b3,b4)": {
+   "(2, 1)": 16,
+   "(1, 2)": 16,
+   "(1, 0)": 48,
+   "(0, 1)": 48,
+   "(0, -1)": 48,
+   "(-1, 0)": 48,
+   "(-1, -2)": 16,
+   "(-2, -1)": 16
+  }
+ },
+ "day_on_places_distinct_readings": 16,
+ "day_on_places_which_bits_matter": {
+  "(1, 3)": "0 of 256 flips change the reading",
+  "(3, 4)": "0 of 256 flips change the reading",
+  "(4, 2)": "0 of 256 flips change the reading",
+  "(4, 5)": "0 of 256 flips change the reading",
+  "(5, 6)": "256 of 256 flips change the reading",
+  "(6, 7)": "256 of 256 flips change the reading",
+  "(7, 8)": "256 of 256 flips change the reading",
+  "(0, 8)": "256 of 256 flips change the reading"
+ }
+}

@@ -1,0 +1,25 @@
+B1. E8 tick W: orthogonal in the form's basis True ; W^30 = 1: True
+   quarter turn J(W): rank 6 of 8 (no i on m = 0, the day vector b, and m = 15); |J^2 + P| 5.6e-16
+   |J - (1/15) sum_(n odd < 30) cot(n pi/30) W^n| = 3.5e-15  (exact finite sum of whole ticks)
+   m =  6: (1/15) sum cot(n pi/30) e^(2 pi i m n/30) = 0.e-21 + 1.0*I
+   m = 10: (1/15) sum cot(n pi/30) e^(2 pi i m n/30) = 0.e-21 + 1.0*I
+   m = 12: (1/15) sum cot(n pi/30) e^(2 pi i m n/30) = 0.e-20 + 1.0*I
+   m = 15: (1/15) sum cot(n pi/30) e^(2 pi i m n/30) = 0E-125
+   m =  0: (1/15) sum cot(n pi/30) e^(2 pi i m n/30) = 0E-125
+   the quarter turn of mode m as a power of the tick: W^(15/(2m)) on m = 6, 10, 12: 1.25, 0.75, 0.625 ticks (mod 30/m); never a whole number of ticks; for the whole day's turn (the slowest mode, one turn a day) a quarter turn is 7.5 ticks.
+
+B3. Euler-Maclaurin factor EM = i tau/(1 - e^{-i tau}) = sum over whole ticks / integral over the smooth angle
+   EM - (tau/2)/sin(tau/2) e^{i tau/2} = pi*(-sqrt(10*sqrt(5) + 50) - sqrt(2*sqrt(5) + 10) + sqrt(50 - 10*sqrt(5)) + 3*sqrt(10 - 2*sqrt(5)))/(15*(-9*sqrt(6)*sqrt(5 - sqrt(5)) - sqrt(30)*sqrt(sqrt(5) + 5) - sqrt(6)*sqrt(sqrt(5) + 5) + 4 + sqrt(30)*sqrt(5 - sqrt(5)) + 8*sqrt(5) + 6*sqrt(5 - sqrt(5))*sqrt(sqrt(5) + 5)))
+   c_a = (1 - e^{-i tau})/(tau sqrt12) equals (i/sqrt12)/EM: True
+   c_a = (2 sin(pi/30)/(tau sqrt12)) e^{i(pi/2 - pi/30)} : False
+   c0 (the lead): c = 0.030175+0.287094i, |c| = 0.288675, arg = 1.466077 (pi/2 - pi/30 = 1.466077); in window (angle +-0.002, |c| 0.284..0.291): True; P chi2 0.599 (max 0.52); W chi2 0.472
+   c_a = chord/arc/sqrt12 = (i/sqrt12)/EM: c = 0.030120+0.286569i, |c| = 0.288148, arg = 1.466077 (pi/2 - pi/30 = 1.466077); in window (angle +-0.002, |c| 0.284..0.291): True; P chi2 0.684 (max 0.59); W chi2 0.520
+   c_b = (i/sqrt12) conj(EM): c = 0.030230+0.287619i, |c| = 0.289203, arg = 1.466077 (pi/2 - pi/30 = 1.466077); in window (angle +-0.002, |c| 0.284..0.291): True; P chi2 0.650 (max 0.48); W chi2 0.483
+   exact moduli: |c_a| = sin(pi/30)/(pi/30)/sqrt12 = 0.288147810967 + 3.49033026356e-22*I ; |c_b| = (pi/30)/sin(pi/30)/sqrt12 = 0.289203423248 - 3.42101257797e-25*I ; |c0| = 1/sqrt12 = 0.288675134595
+   the chord reading: 1 - e^{-i tau} is the step from the radius after one tick back to the start; per smooth angle tau it is (whole-tick difference)/(smooth derivative) = 1/EM times i.
+
+B5. E12's glue: Gauss sum 1 + 2 e^{2 pi i/3} = sqrt(3)*I ; Milgram: Gamma/sqrt|D| = e^{2 pi i sigma/8}, sigma = 10 (mod 8 = 2): e^{i pi/2} = i: a quarter turn from the signature (11,1) of E12
+|EM - (tau/2)/sin(tau/2) e^{i tau/2}| at 50 digits: 5.386359192382402630569745077803661719360530138783e-87 + 2.4081520737340494749307421226107683857517100030162e-85*I
+|c_a - 2 sin(pi/30)/(tau sqrt12) e^{i(pi/2-pi/30)}| at 50 digits: 3.8066907763927512405737307123557983530939070388656e-83 + 1.1404461086019481651451457087511835869646224427773e-82*I
+|c_a - (i/sqrt12) <e^{-i tau u}>| (run 1786's 3d) at 50 digits: 0
+by hand: 1 - e^{-i t} = e^{-i t/2}(e^{i t/2} - e^{-i t/2}) = 2 i sin(t/2) e^{-i t/2} = 2 sin(t/2) e^{i(pi/2 - t/2)}

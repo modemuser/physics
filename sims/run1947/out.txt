@@ -1,0 +1,208 @@
+=== 1. the two W roots
+kinds (tick's frame): {'Q': 30, 'd^c': 30, 'Lbar': 20, 'ubar(u)': 15, 'X': 12, 'Qbar': 30, 'dbar': 30, 'gluon': 6, 'e^c': 5, 'nu^c/singlet': 20, 'L': 20, 'W': 2, 'u^c': 15, 'ebar': 5}
+W roots: [(-1, -2, -2, -3, -2, -2, -1, -1), (1, 2, 2, 3, 2, 2, 1, 1)] | equal to +-u2: True
+W^15 == reflection in u2: True
+roots with W a = -a: [(-1, -2, -2, -3, -2, -2, -1, -1), (1, 2, 2, 3, 2, 2, 1, 1)]
+ root (-1, -2, -2, -3, -2, -2, -1, -1) label W T3 -1 Y 0 charge -1 colour 1 place label None
+  bits: -+-+-+-+-+-+-+-+-+-+-+-+-+-+-+ | counts (E,Q): (0, 30) | day sum: 0
+  level path (paper's): [0, 1] values; stack level: [-1, 0] | ring length: 2
+  steady part 0 | mean square of ripple of 2, 3, 5: 1 0 0 | mean square of bits 1
+  <w,theta> = -1 | <w,b> = 0 | p_k = <w,a_k>: (0, -1, 0, 0, 1, -1, 1, -1)
+  turn of four fixes it: False | frame of four: (0, 2, 0, 2) | turn of three fixes it: False
+ root (1, 2, 2, 3, 2, 2, 1, 1) label W T3 1 Y 0 charge 1 colour 1 place label None
+  bits: +-+-+-+-+-+-+-+-+-+-+-+-+-+-+- | counts (E,Q): (0, 30) | day sum: 0
+  level path (paper's): [-1, 0] values; stack level: [0, 1] | ring length: 2
+  steady part 0 | mean square of ripple of 2, 3, 5: 1 0 0 | mean square of bits 1
+  <w,theta> = 1 | <w,b> = 0 | p_k = <w,a_k>: (0, 1, 0, 0, -1, 1, -1, 1)
+  turn of four fixes it: False | frame of four: (0, -2, 0, -2) | turn of three fixes it: False
+roots with a dot on every tick: [(-1, -2, -2, -3, -2, -2, -1, -1), (1, 2, 2, 3, 2, 2, 1, 1)]
+roots with f = 0: 28 by kind {'gluon': 6, 'nu^c/singlet': 20, 'W': 2}
+pure tones (only one ripple, no steady part): by kind: {('gluon', (3,)): 6, ('nu^c/singlet', (5,)): 20, ('W', (2,)): 2}
+
+=== 2. each W root as a sum of two roots
+ W root (-1, -2, -2, -3, -2, -2, -1, -1) charge -1 : unordered pairs: 28
+  by kinds: {('Q', 'Qbar'): 15, ('L', 'Lbar'): 10, ('X', 'X'): 3}
+  charge, hypercharge, T3 balance in every pair: True | <a,w> values: {(1, 1): 28}
+    Lbar[T3 -1/2, Y 1/2, q 0, col 1, place ('2', (1, 2), 1), (E,Q) (15, 15), ring 10] + L[T3 -1/2, Y -1/2, q -1, col 1, place ('2', (1, 2), -1), (E,Q) (15, 15), ring 10]
+    Lbar[T3 -1/2, Y 1/2, q 0, col 1, place ('2', (0, 2), 1), (E,Q) (15, 15), ring 10] + L[T3 -1/2, Y -1/2, q -1, col 1, place ('2', (0, 2), -1), (E,Q) (15, 15), ring 10]
+    Lbar[T3 -1/2, Y 1/2, q 0, col 1, place ('2', (2, 4), 1), (E,Q) (15, 15), ring 10] + L[T3 -1/2, Y -1/2, q -1, col 1, place ('2', (2, 4), -1), (E,Q) (15, 15), ring 10]
+    Lbar[T3 -1/2, Y 1/2, q 0, col 1, place ('2', (0, 1), 1), (E,Q) (15, 15), ring 10] + L[T3 -1/2, Y -1/2, q -1, col 1, place ('2', (0, 1), -1), (E,Q) (15, 15), ring 10]
+    L[T3 -1/2, Y -1/2, q -1, col 1, place ('2', (3, 4), -1), (E,Q) (15, 15), ring 10] + Lbar[T3 -1/2, Y 1/2, q 0, col 1, place ('2', (3, 4), 1), (E,Q) (15, 15), ring 10]
+    Lbar[T3 -1/2, Y 1/2, q 0, col 1, place ('2', (2, 3), 1), (E,Q) (15, 15), ring 10] + L[T3 -1/2, Y -1/2, q -1, col 1, place ('2', (2, 3), -1), (E,Q) (15, 15), ring 10]
+    Lbar[T3 -1/2, Y 1/2, q 0, col 1, place ('2', (1, 4), 1), (E,Q) (15, 15), ring 10] + L[T3 -1/2, Y -1/2, q -1, col 1, place ('2', (1, 4), -1), (E,Q) (15, 15), ring 10]
+    L[T3 -1/2, Y -1/2, q -1, col 1, place ('2', (0, 3), -1), (E,Q) (15, 15), ring 10] + Lbar[T3 -1/2, Y 1/2, q 0, col 1, place ('2', (0, 3), 1), (E,Q) (15, 15), ring 10]
+    Lbar[T3 -1/2, Y 1/2, q 0, col 1, place ('2', (1, 3), 1), (E,Q) (15, 15), ring 10] + L[T3 -1/2, Y -1/2, q -1, col 1, place ('2', (1, 3), -1), (E,Q) (15, 15), ring 10]
+    L[T3 -1/2, Y -1/2, q -1, col 1, place ('2', (0, 4), -1), (E,Q) (15, 15), ring 10] + Lbar[T3 -1/2, Y 1/2, q 0, col 1, place ('2', (0, 4), 1), (E,Q) (15, 15), ring 10]
+    Q[T3 -1/2, Y 1/6, q -1/3, col 3, place ('1', 3, -1), (E,Q) (14, 16), ring 30] + Qbar[T3 -1/2, Y -1/6, q -2/3, col 3b, place ('1', 3, 1), (E,Q) (14, 16), ring 30]
+    Qbar[T3 -1/2, Y -1/6, q -2/3, col 3b, place ('1', 2, 1), (E,Q) (14, 16), ring 30] + Q[T3 -1/2, Y 1/6, q -1/3, col 3, place ('1', 2, -1), (E,Q) (14, 16), ring 30]
+    Q[T3 -1/2, Y 1/6, q -1/3, col 3, place ('1', 4, -1), (E,Q) (14, 16), ring 30] + Qbar[T3 -1/2, Y -1/6, q -2/3, col 3b, place ('1', 4, 1), (E,Q) (14, 16), ring 30]
+    Qbar[T3 -1/2, Y -1/6, q -2/3, col 3b, place ('1', 1, 1), (E,Q) (14, 16), ring 30] + Q[T3 -1/2, Y 1/6, q -1/3, col 3, place ('1', 1, -1), (E,Q) (14, 16), ring 30]
+    Q[T3 -1/2, Y 1/6, q -1/3, col 3, place ('1', 0, -1), (E,Q) (14, 16), ring 30] + Qbar[T3 -1/2, Y -1/6, q -2/3, col 3b, place ('1', 0, 1), (E,Q) (14, 16), ring 30]
+    Q[T3 -1/2, Y 1/6, q -1/3, col 3, place ('1', 3, -1), (E,Q) (14, 16), ring 30] + Qbar[T3 -1/2, Y -1/6, q -2/3, col 3b, place ('1', 3, 1), (E,Q) (14, 16), ring 30]
+    Qbar[T3 -1/2, Y -1/6, q -2/3, col 3b, place ('1', 2, 1), (E,Q) (14, 16), ring 30] + Q[T3 -1/2, Y 1/6, q -1/3, col 3, place ('1', 2, -1), (E,Q) (14, 16), ring 30]
+    Qbar[T3 -1/2, Y -1/6, q -2/3, col 3b, place ('1', 0, 1), (E,Q) (14, 16), ring 30] + Q[T3 -1/2, Y 1/6, q -1/3, col 3, place ('1', 0, -1), (E,Q) (14, 16), ring 30]
+    Q[T3 -1/2, Y 1/6, q -1/3, col 3, place ('1', 4, -1), (E,Q) (14, 16), ring 30] + Qbar[T3 -1/2, Y -1/6, q -2/3, col 3b, place ('1', 4, 1), (E,Q) (14, 16), ring 30]
+    Q[T3 -1/2, Y 1/6, q -1/3, col 3, place ('1', 1, -1), (E,Q) (14, 16), ring 30] + Qbar[T3 -1/2, Y -1/6, q -2/3, col 3b, place ('1', 1, 1), (E,Q) (14, 16), ring 30]
+    Qbar[T3 -1/2, Y -1/6, q -2/3, col 3b, place ('1', 4, 1), (E,Q) (14, 16), ring 30] + Q[T3 -1/2, Y 1/6, q -1/3, col 3, place ('1', 4, -1), (E,Q) (14, 16), ring 30]
+    Q[T3 -1/2, Y 1/6, q -1/3, col 3, place ('1', 0, -1), (E,Q) (14, 16), ring 30] + Qbar[T3 -1/2, Y -1/6, q -2/3, col 3b, place ('1', 0, 1), (E,Q) (14, 16), ring 30]
+    Qbar[T3 -1/2, Y -1/6, q -2/3, col 3b, place ('1', 1, 1), (E,Q) (14, 16), ring 30] + Q[T3 -1/2, Y 1/6, q -1/3, col 3, place ('1', 1, -1), (E,Q) (14, 16), ring 30]
+    Q[T3 -1/2, Y 1/6, q -1/3, col 3, place ('1', 2, -1), (E,Q) (14, 16), ring 30] + Qbar[T3 -1/2, Y -1/6, q -2/3, col 3b, place ('1', 2, 1), (E,Q) (14, 16), ring 30]
+    Qbar[T3 -1/2, Y -1/6, q -2/3, col 3b, place ('1', 3, 1), (E,Q) (14, 16), ring 30] + Q[T3 -1/2, Y 1/6, q -1/3, col 3, place ('1', 3, -1), (E,Q) (14, 16), ring 30]
+    X[T3 -1/2, Y 5/6, q 1/3, col 3b, place None, (E,Q) (15, 15), ring 6] + X[T3 -1/2, Y -5/6, q -4/3, col 3, place None, (E,Q) (15, 15), ring 6]
+    X[T3 -1/2, Y 5/6, q 1/3, col 3b, place None, (E,Q) (15, 15), ring 6] + X[T3 -1/2, Y -5/6, q -4/3, col 3, place None, (E,Q) (15, 15), ring 6]
+    X[T3 -1/2, Y -5/6, q -4/3, col 3, place None, (E,Q) (15, 15), ring 6] + X[T3 -1/2, Y 5/6, q 1/3, col 3b, place None, (E,Q) (15, 15), ring 6]
+ W root (1, 2, 2, 3, 2, 2, 1, 1) charge 1 : unordered pairs: 28
+  by kinds: {('Q', 'Qbar'): 15, ('L', 'Lbar'): 10, ('X', 'X'): 3}
+  charge, hypercharge, T3 balance in every pair: True | <a,w> values: {(1, 1): 28}
+    Lbar[T3 1/2, Y 1/2, q 1, col 1, place ('2', (1, 2), 1), (E,Q) (15, 15), ring 10] + L[T3 1/2, Y -1/2, q 0, col 1, place ('2', (1, 2), -1), (E,Q) (15, 15), ring 10]
+    Lbar[T3 1/2, Y 1/2, q 1, col 1, place ('2', (0, 2), 1), (E,Q) (15, 15), ring 10] + L[T3 1/2, Y -1/2, q 0, col 1, place ('2', (0, 2), -1), (E,Q) (15, 15), ring 10]
+    Lbar[T3 1/2, Y 1/2, q 1, col 1, place ('2', (2, 4), 1), (E,Q) (15, 15), ring 10] + L[T3 1/2, Y -1/2, q 0, col 1, place ('2', (2, 4), -1), (E,Q) (15, 15), ring 10]
+    Lbar[T3 1/2, Y 1/2, q 1, col 1, place ('2', (0, 1), 1), (E,Q) (15, 15), ring 10] + L[T3 1/2, Y -1/2, q 0, col 1, place ('2', (0, 1), -1), (E,Q) (15, 15), ring 10]
+    L[T3 1/2, Y -1/2, q 0, col 1, place ('2', (3, 4), -1), (E,Q) (15, 15), ring 10] + Lbar[T3 1/2, Y 1/2, q 1, col 1, place ('2', (3, 4), 1), (E,Q) (15, 15), ring 10]
+    Lbar[T3 1/2, Y 1/2, q 1, col 1, place ('2', (2, 3), 1), (E,Q) (15, 15), ring 10] + L[T3 1/2, Y -1/2, q 0, col 1, place ('2', (2, 3), -1), (E,Q) (15, 15), ring 10]
+    Lbar[T3 1/2, Y 1/2, q 1, col 1, place ('2', (1, 4), 1), (E,Q) (15, 15), ring 10] + L[T3 1/2, Y -1/2, q 0, col 1, place ('2', (1, 4), -1), (E,Q) (15, 15), ring 10]
+    L[T3 1/2, Y -1/2, q 0, col 1, place ('2', (0, 3), -1), (E,Q) (15, 15), ring 10] + Lbar[T3 1/2, Y 1/2, q 1, col 1, place ('2', (0, 3), 1), (E,Q) (15, 15), ring 10]
+    Lbar[T3 1/2, Y 1/2, q 1, col 1, place ('2', (1, 3), 1), (E,Q) (15, 15), ring 10] + L[T3 1/2, Y -1/2, q 0, col 1, place ('2', (1, 3), -1), (E,Q) (15, 15), ring 10]
+    L[T3 1/2, Y -1/2, q 0, col 1, place ('2', (0, 4), -1), (E,Q) (15, 15), ring 10] + Lbar[T3 1/2, Y 1/2, q 1, col 1, place ('2', (0, 4), 1), (E,Q) (15, 15), ring 10]
+    Q[T3 1/2, Y 1/6, q 2/3, col 3, place ('1', 3, -1), (E,Q) (14, 16), ring 30] + Qbar[T3 1/2, Y -1/6, q 1/3, col 3b, place ('1', 3, 1), (E,Q) (14, 16), ring 30]
+    Qbar[T3 1/2, Y -1/6, q 1/3, col 3b, place ('1', 2, 1), (E,Q) (14, 16), ring 30] + Q[T3 1/2, Y 1/6, q 2/3, col 3, place ('1', 2, -1), (E,Q) (14, 16), ring 30]
+    Q[T3 1/2, Y 1/6, q 2/3, col 3, place ('1', 4, -1), (E,Q) (14, 16), ring 30] + Qbar[T3 1/2, Y -1/6, q 1/3, col 3b, place ('1', 4, 1), (E,Q) (14, 16), ring 30]
+    Qbar[T3 1/2, Y -1/6, q 1/3, col 3b, place ('1', 1, 1), (E,Q) (14, 16), ring 30] + Q[T3 1/2, Y 1/6, q 2/3, col 3, place ('1', 1, -1), (E,Q) (14, 16), ring 30]
+    Q[T3 1/2, Y 1/6, q 2/3, col 3, place ('1', 0, -1), (E,Q) (14, 16), ring 30] + Qbar[T3 1/2, Y -1/6, q 1/3, col 3b, place ('1', 0, 1), (E,Q) (14, 16), ring 30]
+    Q[T3 1/2, Y 1/6, q 2/3, col 3, place ('1', 3, -1), (E,Q) (14, 16), ring 30] + Qbar[T3 1/2, Y -1/6, q 1/3, col 3b, place ('1', 3, 1), (E,Q) (14, 16), ring 30]
+    Qbar[T3 1/2, Y -1/6, q 1/3, col 3b, place ('1', 2, 1), (E,Q) (14, 16), ring 30] + Q[T3 1/2, Y 1/6, q 2/3, col 3, place ('1', 2, -1), (E,Q) (14, 16), ring 30]
+    Qbar[T3 1/2, Y -1/6, q 1/3, col 3b, place ('1', 0, 1), (E,Q) (14, 16), ring 30] + Q[T3 1/2, Y 1/6, q 2/3, col 3, place ('1', 0, -1), (E,Q) (14, 16), ring 30]
+    Q[T3 1/2, Y 1/6, q 2/3, col 3, place ('1', 4, -1), (E,Q) (14, 16), ring 30] + Qbar[T3 1/2, Y -1/6, q 1/3, col 3b, place ('1', 4, 1), (E,Q) (14, 16), ring 30]
+    Q[T3 1/2, Y 1/6, q 2/3, col 3, place ('1', 1, -1), (E,Q) (14, 16), ring 30] + Qbar[T3 1/2, Y -1/6, q 1/3, col 3b, place ('1', 1, 1), (E,Q) (14, 16), ring 30]
+    Qbar[T3 1/2, Y -1/6, q 1/3, col 3b, place ('1', 4, 1), (E,Q) (14, 16), ring 30] + Q[T3 1/2, Y 1/6, q 2/3, col 3, place ('1', 4, -1), (E,Q) (14, 16), ring 30]
+    Q[T3 1/2, Y 1/6, q 2/3, col 3, place ('1', 0, -1), (E,Q) (14, 16), ring 30] + Qbar[T3 1/2, Y -1/6, q 1/3, col 3b, place ('1', 0, 1), (E,Q) (14, 16), ring 30]
+    Qbar[T3 1/2, Y -1/6, q 1/3, col 3b, place ('1', 1, 1), (E,Q) (14, 16), ring 30] + Q[T3 1/2, Y 1/6, q 2/3, col 3, place ('1', 1, -1), (E,Q) (14, 16), ring 30]
+    Q[T3 1/2, Y 1/6, q 2/3, col 3, place ('1', 2, -1), (E,Q) (14, 16), ring 30] + Qbar[T3 1/2, Y -1/6, q 1/3, col 3b, place ('1', 2, 1), (E,Q) (14, 16), ring 30]
+    Qbar[T3 1/2, Y -1/6, q 1/3, col 3b, place ('1', 3, 1), (E,Q) (14, 16), ring 30] + Q[T3 1/2, Y 1/6, q 2/3, col 3, place ('1', 3, -1), (E,Q) (14, 16), ring 30]
+    X[T3 1/2, Y 5/6, q 4/3, col 3b, place None, (E,Q) (15, 15), ring 6] + X[T3 1/2, Y -5/6, q -1/3, col 3, place None, (E,Q) (15, 15), ring 6]
+    X[T3 1/2, Y 5/6, q 4/3, col 3b, place None, (E,Q) (15, 15), ring 6] + X[T3 1/2, Y -5/6, q -1/3, col 3, place None, (E,Q) (15, 15), ring 6]
+    X[T3 1/2, Y -5/6, q -1/3, col 3, place None, (E,Q) (15, 15), ring 6] + X[T3 1/2, Y 5/6, q 4/3, col 3b, place None, (E,Q) (15, 15), ring 6]
+ place labels of the products by kind: {('Q', '1'): 15, ('Qbar', '1'): 15, ('Lbar', '2'): 10, ('L', '2'): 10, ('X', None): 6}
+ same place label on both products (a and b carry opposite labels of one place or pair): True
+ on 1 of the five places: (lepton, quark, X) channels: [(0, 3, 3)]
+ on 2 of the five places: (lepton, quark, X) channels: [(1, 6, 3)]
+ on 3 of the five places: (lepton, quark, X) channels: [(3, 9, 3)]
+ on 4 of the five places: (lepton, quark, X) channels: [(6, 12, 3)]
+ on 5 of the five places: (lepton, quark, X) channels: [(10, 15, 3)]
+ shares if all channels are alike (GUIDE against measured: each lepton 10.86(9) %, hadrons 67.41(27) %):
+   five places, with X: 10 lepton + 15 quark + 3 X = 28: each lepton 1/28 = 3.57 %, leptons 35.7 %, quarks 53.6 %
+   five places, no X: 10 lepton + 15 quark + 0 X = 25: each lepton 1/25 = 4.00 %, leptons 40.0 %, quarks 60.0 %
+   four places, no X: 6 lepton + 12 quark + 0 X = 18: each lepton 1/18 = 5.56 %, leptons 33.3 %, quarks 66.7 %
+   three places, no X: 3 lepton + 9 quark + 0 X = 12: each lepton 1/12 = 8.33 %, leptons 25.0 %, quarks 75.0 %
+   three places, one quark place closed (top), no X: 3 lepton + 6 quark + 0 X = 9: each lepton 1/9 = 11.11 %, leptons 33.3 %, quarks 66.7 %
+
+=== 3. timing of a decay: who carries the W's dot
+  ('Q', 'Qbar') (a only, b only, both, neither): {(14, 14, 2, 0): 30} | (g_a, g_b) values over all ticks: {(-2, 1): 16, (1, 0): 212, (0, -1): 212, (0, 1): 208, (-1, 0): 208, (-1, 2): 16, (2, -1): 14, (1, -2): 14}
+  ('L', 'Lbar') (a only, b only, both, neither): {(15, 15, 0, 0): 20} | (g_a, g_b) values over all ticks: {(-1, 0): 162, (1, 0): 138, (0, -1): 138, (0, 1): 162}
+  ('X', 'X') (a only, b only, both, neither): {(15, 15, 0, 0): 6} | (g_a, g_b) values over all ticks: {(-1, 0): 50, (1, 0): 40, (0, 1): 50, (0, -1): 40}
+  example ('Q', 'Qbar')
+    w: +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
+    a: -.+-+-..+-....+=+....-+..-+-+. Q
+    b: 2-....+-..+-+-.+.-+-+..-+....- Qbar
+    runs of who carries the dot: [('ab', 1), ('b', 1), ('a', 4), ('b', 2), ('a', 2), ('b', 4), ('a', 1), ('ab', 1), ('a', 1), ('b', 4), ('a', 2), ('b', 2), ('a', 4), ('b', 1)]
+  example ('L', 'Lbar')
+    w: +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
+    a: ..+-.-+..-..+-.-+..-..+-.-+..- Lbar
+    b: +-..+..-+.+-..+..-+.+-..+..-+. L
+    runs of who carries the dot: [('b', 2), ('a', 2), ('b', 1), ('a', 2), ('b', 2), ('a', 1), ('b', 2), ('a', 2), ('b', 1), ('a', 2), ('b', 2), ('a', 1), ('b', 2), ('a', 2), ('b', 1), ('a', 2), ('b', 2), ('a', 1)]
+  example ('X', 'X')
+    w: +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
+    a: ...-+-...-+-...-+-...-+-...-+- X
+    b: +-+...+-+...+-+...+-+...+-+... X
+    runs of who carries the dot: [('b', 3), ('a', 3), ('b', 3), ('a', 3), ('b', 3), ('a', 3), ('b', 3), ('a', 3), ('b', 3), ('a', 3)]
+ hand-overs of the dot per day (carrier changes, cyclic): {('Q', 'Qbar'): {14: 30}, ('L', 'Lbar'): {18: 10, 6: 10}, ('X', 'X'): {10: 6}}
+ doublet members a and a - w (56 pairs): (kind, kind, dots on complementary ticks): {('Q', 'Q', False): 15, ('Lbar', 'Lbar', True): 10, ('X', 'X', True): 6, ('Qbar', 'Qbar', False): 15, ('L', 'L', True): 10}
+
+=== 4. other vertices; stability; baryon and lepton number
+ number of ways a root is a sum of two roots, over all 240: {28: 240}
+  L (20 roots): pairs per root by kinds: {('L', 'W'): Fraction(1, 1), ('L', 'nu^c/singlet'): Fraction(6, 1), ('Lbar', 'ebar'): Fraction(3, 1), ('Q', 'u^c'): Fraction(6, 1), ('Qbar', 'dbar'): Fraction(9, 1), ('X', 'd^c'): Fraction(3, 1)}
+  Lbar (20 roots): pairs per root by kinds: {('L', 'e^c'): Fraction(3, 1), ('Lbar', 'W'): Fraction(1, 1), ('Lbar', 'nu^c/singlet'): Fraction(6, 1), ('Q', 'd^c'): Fraction(9, 1), ('Qbar', 'ubar(u)'): Fraction(6, 1), ('X', 'dbar'): Fraction(3, 1)}
+  Q (30 roots): pairs per root by kinds: {('L', 'ubar(u)'): Fraction(4, 1), ('Lbar', 'dbar'): Fraction(6, 1), ('Q', 'W'): Fraction(1, 1), ('Q', 'gluon'): Fraction(2, 1), ('Q', 'nu^c/singlet'): Fraction(4, 1), ('Qbar', 'd^c'): Fraction(8, 1), ('X', 'e^c'): Fraction(1, 1), ('X', 'u^c'): Fraction(2, 1)}
+  Qbar (30 roots): pairs per root by kinds: {('L', 'd^c'): Fraction(6, 1), ('Lbar', 'u^c'): Fraction(4, 1), ('Q', 'dbar'): Fraction(8, 1), ('Qbar', 'W'): Fraction(1, 1), ('Qbar', 'gluon'): Fraction(2, 1), ('Qbar', 'nu^c/singlet'): Fraction(4, 1), ('X', 'ebar'): Fraction(1, 1), ('X', 'ubar(u)'): Fraction(2, 1)}
+  W (2 roots): pairs per root by kinds: {('L', 'Lbar'): Fraction(10, 1), ('Q', 'Qbar'): Fraction(15, 1), ('X', 'X'): Fraction(3, 1)}
+  X (12 roots): pairs per root by kinds: {('L', 'dbar'): Fraction(5, 1), ('Lbar', 'd^c'): Fraction(5, 1), ('Q', 'ebar'): Fraction(5, 2), ('Q', 'ubar(u)'): Fraction(5, 1), ('Qbar', 'e^c'): Fraction(5, 2), ('Qbar', 'u^c'): Fraction(5, 1), ('W', 'X'): Fraction(1, 1), ('X', 'gluon'): Fraction(2, 1)}
+  d^c (30 roots): pairs per root by kinds: {('L', 'X'): Fraction(2, 1), ('Lbar', 'Qbar'): Fraction(6, 1), ('Q', 'Q'): Fraction(4, 1), ('d^c', 'gluon'): Fraction(2, 1), ('d^c', 'nu^c/singlet'): Fraction(6, 1), ('dbar', 'ubar(u)'): Fraction(6, 1), ('e^c', 'u^c'): Fraction(2, 1)}
+  dbar (30 roots): pairs per root by kinds: {('L', 'Q'): Fraction(6, 1), ('Lbar', 'X'): Fraction(2, 1), ('Qbar', 'Qbar'): Fraction(4, 1), ('d^c', 'u^c'): Fraction(6, 1), ('dbar', 'gluon'): Fraction(2, 1), ('dbar', 'nu^c/singlet'): Fraction(6, 1), ('ebar', 'ubar(u)'): Fraction(2, 1)}
+  e^c (5 roots): pairs per root by kinds: {('Lbar', 'Lbar'): Fraction(6, 1), ('Q', 'X'): Fraction(6, 1), ('d^c', 'ubar(u)'): Fraction(12, 1), ('e^c', 'nu^c/singlet'): Fraction(4, 1)}
+  ebar (5 roots): pairs per root by kinds: {('L', 'L'): Fraction(6, 1), ('Qbar', 'X'): Fraction(6, 1), ('dbar', 'u^c'): Fraction(12, 1), ('ebar', 'nu^c/singlet'): Fraction(4, 1)}
+  gluon (6 roots): pairs per root by kinds: {('Q', 'Qbar'): Fraction(10, 1), ('X', 'X'): Fraction(2, 1), ('d^c', 'dbar'): Fraction(10, 1), ('gluon', 'gluon'): Fraction(1, 1), ('u^c', 'ubar(u)'): Fraction(5, 1)}
+  nu^c/singlet (20 roots): pairs per root by kinds: {('L', 'Lbar'): Fraction(6, 1), ('Q', 'Qbar'): Fraction(6, 1), ('d^c', 'dbar'): Fraction(9, 1), ('e^c', 'ebar'): Fraction(1, 1), ('nu^c/singlet', 'nu^c/singlet'): Fraction(3, 1), ('u^c', 'ubar(u)'): Fraction(3, 1)}
+  u^c (15 roots): pairs per root by kinds: {('L', 'Qbar'): Fraction(8, 1), ('Q', 'X'): Fraction(4, 1), ('d^c', 'ebar'): Fraction(4, 1), ('dbar', 'dbar'): Fraction(6, 1), ('gluon', 'u^c'): Fraction(2, 1), ('nu^c/singlet', 'u^c'): Fraction(4, 1)}
+  ubar(u) (15 roots): pairs per root by kinds: {('Lbar', 'Q'): Fraction(8, 1), ('Qbar', 'X'): Fraction(4, 1), ('d^c', 'd^c'): Fraction(6, 1), ('dbar', 'e^c'): Fraction(4, 1), ('gluon', 'ubar(u)'): Fraction(2, 1), ('nu^c/singlet', 'ubar(u)'): Fraction(4, 1)}
+ charged lepton (L, T3 -1/2) (-1, -2, -2, -3, -3, -3, -2, -1) place ('2', (3, 4), -1) : ways as a sum of three roots: 875
+   by kinds (top 12): [(('L', 'Q', 'Qbar'), 99), (('L', 'd^c', 'dbar'), 93), (('Qbar', 'dbar', 'nu^c/singlet'), 72), (('Qbar', 'd^c', 'u^c'), 66), (('Q', 'dbar', 'dbar'), 54), (('Lbar', 'dbar', 'u^c'), 54), (('L', 'L', 'Lbar'), 46), (('Q', 'nu^c/singlet', 'u^c'), 42), (('L', 'nu^c/singlet', 'nu^c/singlet'), 34), (('Q', 'd^c', 'ebar'), 33), (('L', 'u^c', 'ubar(u)'), 33), (('Lbar', 'Qbar', 'X'), 27)]
+   three leptons (the muon-decay shape: charged lepton = neutrino + lepton + antilepton): 46
+   (charges, number of products L on the parent's own place): {(('-1', '0', '0'), 1): 18, (('-1', '0', '0'), 0): 12, (('-1', '-1', '1'), 1): 9, (('-1', '0', '0'), 2): 1, (('-1', '-1', '1'), 0): 6}
+   mu = nu + W-: nu = (0, 0, 0, 0, -1, -1, -1, 0) L[T3 1/2, Y -1/2, q 0, col 1, place ('2', (3, 4), -1), (E,Q) (15, 15), ring 10]
+ d (Q, T3 -1/2): Q[T3 -1/2, Y 1/6, q -1/3, col 3, place ('1', 3, -1), (E,Q) (14, 16), ring 30] = u + W-: u = Q[T3 1/2, Y 1/6, q 2/3, col 3, place ('1', 3, -1), (E,Q) (14, 16), ring 30]
+   d as a sum of three roots: 875 | with (L, Lbar, Q) (u e nubar shape): 66
+ ways as a sum of three roots for a W, an L, a Q, an e^c, a gluon: {875: 5}
+ matter roots (five kinds and conjugates): 200 {'Q': 30, 'd^c': 30, 'Lbar': 20, 'ubar(u)': 15, 'Qbar': 30, 'dbar': 30, 'e^c': 5, 'L': 20, 'u^c': 15, 'ebar': 5}
+  B on 5 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(200, 8, 'no vector'): 1}
+  L on 5 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(200, 8, 'no vector'): 1}
+  B-L on 5 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(200, 8, 'no vector'): 1}
+  B+L on 5 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(200, 8, 'no vector'): 1}
+  Y (control) on 5 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(200, 8, 'a vector exists'): 1}
+  B on 4 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(140, 8, 'no vector'): 5}
+  L on 4 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(140, 8, 'no vector'): 5}
+  B-L on 4 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(140, 8, 'no vector'): 5}
+  B+L on 4 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(140, 8, 'no vector'): 5}
+  Y (control) on 4 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(140, 8, 'a vector exists'): 5}
+  B on 3 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(90, 7, 'no vector'): 10}
+  L on 3 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(90, 7, 'no vector'): 10}
+  B-L on 3 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(90, 7, 'no vector'): 10}
+  B+L on 3 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(90, 7, 'no vector'): 10}
+  Y (control) on 3 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(90, 7, 'a vector exists'): 10}
+  B on 2 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(50, 6, 'no vector'): 10}
+  L on 2 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(50, 6, 'no vector'): 10}
+  B-L on 2 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(50, 6, 'no vector'): 10}
+  B+L on 2 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(50, 6, 'no vector'): 10}
+  Y (control) on 2 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(50, 6, 'a vector exists'): 10}
+  B on 1 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(20, 5, 'no vector'): 5}
+  L on 1 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(20, 5, 'no vector'): 5}
+  B-L on 1 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(20, 5, 'a vector exists'): 5}
+  B+L on 1 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(20, 5, 'no vector'): 5}
+  Y (control) on 1 places (tens on the places, five-bars on pairs of them): (roots, rank, verdict) x subsets: {(20, 5, 'a vector exists'): 5}
+  B-L with three tens on three places and three five-bars on ANY three pairs (1200 placements): {'no vector': 1120, 'a vector exists': 80}
+  vectors fixed by the tick: dimension 1 (the day vector: hypercharge)
+  closed triples (a + b + c = 0): 2240
+     ('gauge + matter or gauge', 'B kept', 'L kept', 'B-L kept') 202
+     ('three matter', 'B broken', 'L kept', 'B-L broken') 420
+     ('three matter', 'B kept', 'L broken', 'B-L broken') 780
+     ('with X', 'B broken', 'L broken', 'B-L broken') 180
+     ('with X', 'B broken', 'L kept', 'B-L broken') 120
+     ('with X', 'B kept', 'L kept', 'B-L kept') 18
+     ('with singlet', 'B kept', 'L kept', 'B-L kept') 520
+  three-matter triples by kinds: {('Lbar', 'Qbar', 'dbar'): 180, ('Qbar', 'Qbar', 'd^c'): 120, ('dbar', 'dbar', 'ubar(u)'): 90, ('L', 'L', 'e^c'): 30, ('L', 'Qbar', 'ubar(u)'): 120, ('dbar', 'e^c', 'u^c'): 60, ('d^c', 'ebar', 'ubar(u)'): 60, ('d^c', 'd^c', 'u^c'): 90, ('Lbar', 'Lbar', 'ebar'): 30, ('Lbar', 'Q', 'u^c'): 120, ('L', 'Q', 'd^c'): 180, ('Q', 'Q', 'dbar'): 120}
+
+=== 5. candidates for a lifetime, per kind
+ kind | (a) ring length | (b) empty ticks a day | (c) release tick: min over channels; mean over channels (range over roots of the kind) | (d) return to the opposite | shares over the 28 channels x 30 ticks (apart, both, neither)
+  W             | [2] | [0] | min [1]; mean 2.143 to 2.143; channels with a product that never rests: [0] | [1] | [('27/28', '1/28', '0')]
+  gluon         | [3] | [10] | min [0, 1]; mean 1.179 to 1.964; channels with a product that never rests: [0] | [None] | [('9/14', '1/6', '4/21')]
+  e^c           | [5] | [24] | min [0, 1]; mean 0.786 to 1.750; channels with a product that never rests: [0] | [None] | [('27/140', '7/20', '16/35')]
+  ebar          | [5] | [24] | min [0, 1]; mean 0.786 to 1.750; channels with a product that never rests: [0] | [None] | [('27/140', '7/20', '16/35')]
+  X             | [6] | [15] | min [0, 1]; mean 0.667 to 2.074; channels with a product that never rests: [1] | [None] | [('27/56', '13/56', '2/7')]
+  L             | [10] | [15] | min [0, 1]; mean 0.630 to 2.074; channels with a product that never rests: [1] | [None] | [('27/56', '13/56', '2/7')]
+  Lbar          | [10] | [15] | min [0, 1]; mean 0.630 to 2.074; channels with a product that never rests: [1] | [None] | [('27/56', '13/56', '2/7')]
+  u^c           | [15] | [18] | min [0, 1]; mean 0.750 to 2.036; channels with a product that never rests: [0] | [None] | [('27/70', '19/70', '12/35')]
+  ubar(u)       | [15] | [18] | min [0, 1]; mean 0.750 to 2.036; channels with a product that never rests: [0] | [None] | [('27/70', '19/70', '12/35')]
+  d^c           | [15] | [16] | min [0, 1]; mean 0.750 to 2.143; channels with a product that never rests: [0] | [None] | [('9/20', '103/420', '32/105')]
+  dbar          | [15] | [16] | min [0, 1]; mean 0.750 to 2.143; channels with a product that never rests: [0] | [None] | [('9/20', '103/420', '32/105')]
+  Q             | [30] | [14] | min [0, 1, 2]; mean 0.630 to 2.630; channels with a product that never rests: [1] | [None] | [('27/56', '211/840', '4/15')]
+  Qbar          | [30] | [14] | min [0, 1, 2]; mean 0.630 to 2.630; channels with a product that never rests: [1] | [None] | [('27/56', '211/840', '4/15')]
+  nu^c/singlet  | [5] | [18] | min [0, 1]; mean 0.821 to 2.071; channels with a product that never rests: [0] | [None] | [('27/70', '19/70', '12/35')]
+  e^c: candidates by place label: {"('1', 0, -1)": [(5, (24, 6), 0, '11/14', None)], "('1', 1, -1)": [(5, (24, 6), 0, '27/28', None)], "('1', 2, -1)": [(5, (24, 6), 0, '15/14', None)], "('1', 3, -1)": [(5, (24, 6), 1, '7/4', None)], "('1', 4, -1)": [(5, (24, 6), 0, '11/14', None)]}
+  L: candidates by place label: {"('2', (0, 1), -1)": [(10, (15, 15), 0, '29/27', None), (10, (15, 15), 1, '47/27', None)], "('2', (0, 2), -1)": [(10, (15, 15), 0, '17/27', None), (10, (15, 15), 1, '55/27', None)], "('2', (0, 3), -1)": [(10, (15, 15), 0, '25/27', None), (10, (15, 15), 1, '53/27', None)], "('2', (0, 4), -1)": [(10, (15, 15), 0, '26/27', None), (10, (15, 15), 1, '55/27', None)], "('2', (1, 2), -1)": [(10, (15, 15), 0, '8/9', None), (10, (15, 15), 1, '2', None)], "('2', (1, 3), -1)": [(10, (15, 15), 0, '17/27', None), (10, (15, 15), 1, '56/27', None)], "('2', (1, 4), -1)": [(10, (15, 15), 0, '32/27', None), (10, (15, 15), 1, '44/27', None)], "('2', (2, 3), -1)": [(10, (15, 15), 0, '10/9', None), (10, (15, 15), 1, '46/27', None)], "('2', (2, 4), -1)": [(10, (15, 15), 0, '2/3', None), (10, (15, 15), 1, '56/27', None)], "('2', (3, 4), -1)": [(10, (15, 15), 0, '22/27', None), (10, (15, 15), 1, '56/27', None)]}
+  Q: candidates by place label: {"('1', 0, -1)": [(30, (14, 16), 0, '1', None), (30, (14, 16), 0, '17/27', None), (30, (14, 16), 0, '29/27', None), (30, (14, 16), 1, '17/9', None), (30, (14, 16), 1, '47/27', None), (30, (14, 16), 1, '56/27', None)], "('1', 1, -1)": [(30, (14, 16), 0, '13/9', None), (30, (14, 16), 0, '2/3', None), (30, (14, 16), 0, '25/27', None), (30, (14, 16), 1, '14/9', None), (30, (14, 16), 1, '53/27', None), (30, (14, 16), 1, '56/27', None)], "('1', 2, -1)": [(30, (14, 16), 0, '26/27', None), (30, (14, 16), 0, '32/27', None), (30, (14, 16), 0, '8/9', None), (30, (14, 16), 1, '2', None), (30, (14, 16), 1, '44/27', None), (30, (14, 16), 2, '71/27', None)], "('1', 3, -1)": [(30, (14, 16), 0, '17/27', None), (30, (14, 16), 0, '29/27', None), (30, (14, 16), 1, '14/9', None), (30, (14, 16), 1, '47/27', None), (30, (14, 16), 1, '56/27', None), (30, (14, 16), 2, '71/27', None)], "('1', 4, -1)": [(30, (14, 16), 0, '19/27', None), (30, (14, 16), 0, '32/27', None), (30, (14, 16), 0, '8/9', None), (30, (14, 16), 1, '2', None), (30, (14, 16), 1, '44/27', None), (30, (14, 16), 1, '55/27', None)]}
+
+=== 6. the W as a body of four frames, and as a pair
+ four frames of a W root under the turn of four: dots in 120 ticks: 88 -> alpha = 4/15 | frame (0, 2, 0, 2) time-like
+ pair W+ W- (sum zero): summed bits: {0} -> every tick empty: alpha = 1; as two records: dots on the same ticks, opposite signs
+ W taken in by a doublet member (a -> a + w): (kind, counts) -> (kind, counts): {('Q', (14, 16), 'Q', (14, 16)): 15, ('Lbar', (15, 15), 'Lbar', (15, 15)): 10, ('X', (15, 15), 'X', (15, 15)): 6, ('Qbar', (14, 16), 'Qbar', (14, 16)): 15, ('L', (15, 15), 'L', (15, 15)): 10}
+ empty ticks of the two products together (of 60): {(('Q', 'Qbar'), 28): 15, (('L', 'Lbar'), 30): 10, (('X', 'X'), 30): 3}
+ first empty tick of the earlier and the later product, per channel: {(('Q', 'Qbar'), 1, 2): 2, (('L', 'Lbar'), 0, 2): 6, (('X', 'X'), 0, 3): 2, (('Q', 'Qbar'), 0, 3): 6, (('Q', 'Qbar'), 0, 2): 8, (('L', 'Lbar'), 0, 5): 2, (('Q', 'Qbar'), 0, 4): 4, (('L', 'Lbar'), 0, 3): 2, (('L', 'Lbar'), 0, 1): 8, (('X', 'X'), 0, 1): 2, (('Q', 'Qbar'), 0, 1): 10, (('L', 'Lbar'), 0, 4): 2, (('X', 'X'), 0, 2): 2}

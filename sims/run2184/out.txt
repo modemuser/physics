@@ -1,0 +1,201 @@
+== 1. the plane of the two time axes (pair of links 1, 2: t = (-5,-5,3^7), d_0 = (-2,-2,1^7), tau_0 = d_0 - N/3)
+OK   1 norms and products: <N,N> = -72, <t,t> = -8, <t,N> = -88, <d_0,d_0> = 6 = 14 - 8, <tau_0,tau_0> = 14, <tau_0,N> = 0, d_0 = tau_0 + N/3, r(N/3) = t, r(tau_0) = nu_0 = (7,7,-4^7) = -(11/3) tau_0 - (14/9) N
+OK   1 cosh eta = 11/3:  e^eta = (11 + 4 sqrt7)/3 = (2 + sqrt7)^2/3,  e^(eta/2) = (2 + sqrt7)/sqrt3,  cosh(eta/2) = sqrt(7/3),  sinh(eta/2) = 2/sqrt3,  sinh eta = 4 sqrt7/3,  tanh eta = 4 sqrt7/11,  tanh(eta/2) = 2/sqrt7
+OK   1 cosh eta = 5/3:   e^eta = 3,  e^(eta/2) = sqrt3,  cosh(eta/2) = 2/sqrt3,  sinh(eta/2) = 1/sqrt3,  sinh eta = 4/3,  tanh eta = 4/5,  tanh(eta/2) = 1/2
+OK   1 the boost B = r s_tau (s_tau the mirror in tau_0): B(N/3) = t, B(tau_0) = -nu_0, B = identity on the seven dimensions at right angles to the plane; on the plane its trace is 2 cosh eta = 22/3, determinant 1
+OK   1 E8'': 72 edges and 168 triangles, 240 vectors of norm 2 at right angles to N, products in {-2,-1,0,1,2}
+OK   1 the mirror carries the lattice, the boost only the axis: r(E8'') = E8' is whole and at right angles to t; B(E8'') is at right angles to t too but shares only 44 roots with E8' (those fixed by both) | B(E8'') whole vectors: 44 of 240
+   so: the hyperbolic turn by eta carries one holon's time axis to the other's; the holon itself is carried by the MIRROR r (the turn followed by tau_0 -> -tau_0).
+   half the boost (rapidity eta/2, cosh sqrt(7/3)) is not rational: no lattice map; r is the mirror about the axis at rapidity eta/2.
+   eta -> i theta: cos theta = cosh eta = 11/3 (5/3) > 1: no real angle; the pair has no partner on the circle by the quarter turn.
+OK   1 chord (run 2173: 12 sinh^2(eta/2) = |P|^2 sin^2(theta/2) = (4-k)/2 for two stages sharing k links): for 11/3 it is 16, for 5/3 it is 4; the stages reach 1/2, 1, 3/2, 2 only (|P|^2 = 4(K-4)/K < 4): no pair of stages has it | stage values ['1/2', '1', '3/2', '2']
+   own chord: |N/3 - t|^2 = 128/3 = 4 x 8 sinh^2(eta/2) = (64/9) <d_0,d_0>;   as 2(4-k) it would need k = -4 (16) or, for 5/3, k = 2 with radius^2 12 (cosh 7/6 there, not 5/3).
+   cosh between t = t_(12) and the 36 axes t_(ij): {'1': 1, '9': 14, '17': 21} (one link shared: 9; none: 17; |t - t'|^2 = 128, 256: eight times an edge, a doubled edge)
+
+== 2. coil around each other: the two mirrors r (in d_0: exchanges the holons) and r_N (in N: fixes E8'' pointwise, reverses its time)
+OK   2 r r_N r = r_t;  (r r_N)^2 = r_t r_N;  r r_N = -B on the plane and the identity on the seven fixed dimensions: trace 7 - 22/3 = -1/3, determinant 1;  (r r_N)^2 = the boost by 2 eta: trace 7 + 466/9
+OK   2 eigenvalues of r r_N: 1 (seven times), -e^eta, -e^(-eta) = -(11 +- 4 sqrt7)/3: no root of unity but 1, so the pair of mirrors has INFINITE order | ['-11/3 - 4*sqrt(7)/3', '-11/3 + 4*sqrt(7)/3', '1']
+OK   2 the ladder of time axes: u_m = B^m(N/3) = s_m t - s_(m-1) N/3, s_m = sinh(m eta)/sinh(eta) = 0, 1, 22/3, 475/9, .. (s_(m+1) = (22/3) s_m - s_(m-1)); cosh between u_0 and u_m = cosh(m eta) = T_m(11/3) = 1, 11/3, 233/9, 5027/27, .. | s: ['0', '1', '22/3', '475/9', '10252/27', '221269/81'] | cosh: ['1', '11/3', '233/9', '5027/27', '108497/81', '2341691/243']
+OK   2 the ladder of holons L_m = (r r_N)^m E8'': L_0 = E8'', L_1 = E8', each at right angles to u_m, all sharing the same 44 roots (A6 + A1), any two sharing no other root | largest denominators of the coordinates on the links, m = 0..3: [3, 1, 3, 9]
+OK   2 r(a) = a + lambda(a) d_0, lambda = a_1 + a_2;  the 240 roots of E8'' by lambda: 0: 44, +-1: 14 + 14 (edges), +-1/3: 42 + 42, +-2/3: 35 + 35, +-4/3: 7 + 7 (triangles) | {'-4/3': 7, '-1': 14, '-2/3': 35, '-1/3': 42, '0': 44, '1/3': 42, '2/3': 35, '1': 14, '4/3': 7}
+   STRAIGHT and COIL:  a = a_0 + c tau_0,  c = <a,tau_0>/14 = -3 lambda/14;  a_0 is fixed by both mirrors (the straight part, in the span of A6 + A1);
+   (r r_N)^m a = a_0 + c (-1)^m B^m tau_0,   B^m tau_0 = (3/8) u_(m+1) - (11/8) u_m = cosh(m eta) tau_0 + (14/9) s_m N   (sinh(m eta) = (4 sqrt7/3) s_m)
+OK   2 orbit: (r r_N)^m a = a_0 + c (-1)^m [cosh(m eta) tau_0 + (14/9) s_m N] = a_0 + c (-1)^m [x_m t - y_m N/3], x_m = (3 s_(m+1) - 11 s_m)/8, y_m = (3 s_m - 11 s_(m-1))/8;  |a_0|^2 = 2 - 9 lambda^2/14, plane part 9 lambda^2/14 for every m
+   split of the norm 2 = fixed + plane, by |lambda|:  0: 2 + 0;  1/3: 27/14 + 1/14;  2/3: 12/7 + 2/7;  1: 19/14 + 9/14;  4/3: 6/7 + 8/7
+   coefficients along t and N/3 for m = 0..4 (times c (-1)^m):  m=0: 3/8 t - 11/8 N/3  m=1: 11/8 t - 3/8 N/3  m=2: 233/24 t - 11/8 N/3  m=3: 5027/72 t - 233/24 N/3  m=4: 108497/216 t - 5027/72 N/3
+   the only compact part of the pair is the sign (-1)^m: a turn of period 2 on the plane part; the rest grows as cosh(m eta), sinh(m eta). A circle appears only after eta -> i theta, and cos theta = 11/3 has no real theta.
+
+== 3. swap states between the two holons: r on the labelled roots (tick's frame carried by phi; 72 placements = 2 eights x 36 pairs of links; classes of run 2182)
+OK   3 the labels are linear: Y, T3, Q and the colour weights of all 240 roots from the values on the eight simple roots
+OK   3 the ten classes of run 2182 (sizes 15, 3, 15, 3, 3, 3 with p = 4/7; 10, 5, 10, 5 with p = 1)
+   3a. which nucleon roots are FIXED by the swap (lie in the shared A6 + A1, lambda = 0): counted over all 72 placements
+OK   3a no nucleon root is fixed in any placement: every nucleon root is a triangle of the links, and a triangle has lambda = -2/3, 1/3 or 4/3 (never 0); the shared A6 + A1 holds no nucleon root
+   what IS shared (the 44 roots with lambda = 0), by kind in the tick's labels, and lambda of the changer c = p - n, per class (one representative):
+   class | pair of links (eight; i, j) | the 44 shared roots by kind | 3 lambda of the changer | movers h_a - h_b fixed (of 20) | gluons fixed (of 6)
+   c0 | 1; 1,6 | {'Q': 9, 'Qbar': 9, 'X': 4, 'e^c': 4, 'ebar': 4, 'gluon': 2, 'nu^c/singlet': 12} | 1 | 12 | 2
+   c1 | 1; 6,9 | {'Q': 10, 'Qbar': 10, 'X': 2, 'gluon': 2, 'nu^c/singlet': 20} | 1 | 20 | 2
+   c2 | 0; 1,6 | {'Q': 9, 'Qbar': 9, 'X': 4, 'e^c': 4, 'ebar': 4, 'gluon': 2, 'nu^c/singlet': 12} | -1 | 12 | 2
+   c3 | 0; 6,9 | {'Q': 10, 'Qbar': 10, 'X': 2, 'gluon': 2, 'nu^c/singlet': 20} | -1 | 20 | 2
+   c4 | 0; 6,7 | {'Q': 5, 'Qbar': 5, 'X': 2, 'e^c': 5, 'ebar': 5, 'gluon': 2, 'nu^c/singlet': 20} | -4 | 20 | 2
+   c5 | 1; 6,7 | {'Q': 5, 'Qbar': 5, 'X': 2, 'e^c': 5, 'ebar': 5, 'gluon': 2, 'nu^c/singlet': 20} | 4 | 20 | 2
+   c6 | 1; 1,2 | {'Q': 9, 'Qbar': 9, 'X': 6, 'e^c': 3, 'ebar': 3, 'gluon': 6, 'nu^c/singlet': 8} | -2 | 8 | 6
+   c7 | 1; 1,9 | {'Q': 12, 'Qbar': 12, 'e^c': 1, 'ebar': 1, 'gluon': 6, 'nu^c/singlet': 12} | -2 | 12 | 6
+   c8 | 0; 1,2 | {'Q': 9, 'Qbar': 9, 'X': 6, 'e^c': 3, 'ebar': 3, 'gluon': 6, 'nu^c/singlet': 8} | 2 | 8 | 6
+   c9 | 0; 1,9 | {'Q': 12, 'Qbar': 12, 'e^c': 1, 'ebar': 1, 'gluon': 6, 'nu^c/singlet': 12} | 2 | 12 | 6
+
+   3b. the swap by slot and kind: 3 lambda(a) for the proton root and the neutron root of each slot (slot = the two places at right angles to the root); r(a) = a + lambda d_0 lies in E8' at level 3 lambda
+   class | slots 12 13 14 15 23 24 25 34 35 45 | (3 lambda_p, 3 lambda_n) per slot
+   c0 (p = 4/7, links 1,6) | (-1,-2) (-1,-2) (-1,-2) (-1,-2) (2,1) (2,1) (2,1) (2,1) (2,1) (2,1)
+   c1 (p = 4/7, links 6,9) | (-1,-2) (-1,-2) (-1,-2) (-1,-2) (-1,-2) (-1,-2) (-1,-2) (-1,-2) (-1,-2) (-1,-2)
+   c2 (p = 4/7, links 1,6) | (-2,-1) (-2,-1) (-2,-1) (-2,-1) (1,2) (1,2) (1,2) (1,2) (1,2) (1,2)
+   c3 (p = 4/7, links 6,9) | (-2,-1) (-2,-1) (-2,-1) (-2,-1) (-2,-1) (-2,-1) (-2,-1) (-2,-1) (-2,-1) (-2,-1)
+   c4 (p = 4/7, links 6,7) | (-2,2) (-2,2) (-2,2) (-2,2) (-2,2) (-2,2) (-2,2) (-2,2) (-2,2) (-2,2)
+   c5 (p = 4/7, links 6,7) | (2,-2) (2,-2) (2,-2) (2,-2) (2,-2) (2,-2) (2,-2) (2,-2) (2,-2) (2,-2)
+   c6 (p = 1, links 1,2) | (-4,-2) (-1,1) (-1,1) (-1,1) (-1,1) (-1,1) (-1,1) (2,4) (2,4) (2,4)
+   c7 (p = 1, links 1,9) | (-4,-2) (-4,-2) (-4,-2) (-4,-2) (-1,1) (-1,1) (-1,1) (-1,1) (-1,1) (-1,1)
+   c8 (p = 1, links 1,2) | (-2,-4) (1,-1) (1,-1) (1,-1) (1,-1) (1,-1) (1,-1) (4,2) (4,2) (4,2)
+   c9 (p = 1, links 1,9) | (-2,-4) (-2,-4) (-2,-4) (-2,-4) (1,-1) (1,-1) (1,-1) (1,-1) (1,-1) (1,-1)
+OK   3b the swap exchanges NEITHER kinds NOR slots: r(a) is no root of E8''; projected back on E8'' it is a + lambda tau_0 of norm 2 + 8 lambda^2 = 26/9, 50/9, 146/9 (no root, no lattice vector); <a, r b> is never 2 for two nucleon roots (r b is never a itself) | {'26/9': 88, '50/9': 96, '146/9': 16}
+   <a, r b> over the ten representatives, by relation of a and b: same root: -10/3:16 2/3:96 5/3:88 | same slot, other kind: -5/3:32 1/3:80 4/3:48 7/3:40 | same kind: -13/3:36 -4/3:264 -1/3:732 2/3:528 5/3:216 8/3:24 | other kind: -8/3:72 -5/3:216 -2/3:624 1/3:468 4/3:408 13/3:12
+   <a, r a> = 2 - 3 lambda^2 = 5/3, 2/3, -10/3 for |lambda| = 1/3, 2/3, 4/3.
+
+   3c. r(a) - a = lambda(a) d_0 for EVERY root: one direction. d_0 = tau_0 + N/3; read in the labels of E8'' it is tau_0 (N carries no label): pulled back through phi
+   class | tau_0: Y | T3 | Q | colour weights (norm) | products with the five places | norm 14 = colourless part + colour part | kinds of the seven triangles through both links (-2 tau_0 = their sum)
+   c0 | -1/2 | -1/2 | -1 | (1, -2, 1) (6) | -3 0 0 0 0 | 8 + 6 | {'Q': 2, 'd^c': 4, 'u^c': 1}
+   c1 | 5/2 | -1/2 | 2 | (1, -2, 1) (6) | 3 3 3 3 3 | 8 + 6 | {'X': 2, 'u^c': 5}
+   c2 | -1/2 | 1/2 | 0 | (1, -2, 1) (6) | -3 0 0 0 0 | 8 + 6 | {'Q': 2, 'd^c': 4, 'u^c': 1}
+   c3 | 5/2 | 1/2 | 3 | (1, -2, 1) (6) | 3 3 3 3 3 | 8 + 6 | {'X': 2, 'u^c': 5}
+   c4 | 0 | 2 | 2 | (-1, -1, 2) (6) | 0 0 0 0 0 | 8 + 6 | {'Q': 5, 'W': 1, 'X': 1}
+   c5 | 0 | -2 | -2 | (-1, -1, 2) (6) | 0 0 0 0 0 | 8 + 6 | {'Q': 5, 'W': 1, 'X': 1}
+   c6 | -1 | 1 | 0 | (0, 0, 0) (0) | -3 -3 0 0 0 | 14 + 0 | {'d^c': 3, 'n': 3, 'pbar': 1}
+   c7 | 2 | 1 | 3 | (0, 0, 0) (0) | 0 3 3 3 3 | 14 + 0 | {'pbar': 4, 'u^c': 3}
+   c8 | -1 | -1 | -2 | (0, 0, 0) (0) | -3 -3 0 0 0 | 14 + 0 | {'d^c': 3, 'nbar': 1, 'p': 3}
+   c9 | 2 | -1 | 1 | (0, 0, 0) (0) | 0 3 3 3 3 | 14 + 0 | {'nbar': 4, 'u^c': 3}
+OK   3c tau_0 is colourless exactly in the classes with p = 1 and coloured (colour part of norm 14 - 8 = 6) in those with p = 4/7; it is a lattice vector of E8'' of norm 14, no root, the roots at right angles to it an A6 + A1
+   charge carried across by the swap of root a: lambda(a) x (Y, T3, Q of tau_0): in thirds of the row above; a whole charge only for 3 lambda a multiple of 3 (edges: movers, W, gluons .. with lambda = +-1).
+
+== 4. against the modem: u = sin theta = tanh phi
+OK   4 IDENTITY (by hand, checked by sympy): the mirror in tau + n, |tau|^2 = a, sends n to r n with  <n, r n>/<n,n> = (a + b)/(a - b) = cosh eta  when |n|^2 = -b (time-like), and = (a - b)/(a + b) = cos theta when |n|^2 = +b (the time axis turned by a quarter): cos theta cosh eta = 1, sin theta = tanh eta = 2 sqrt(ab)/(a + b), tan(theta/2) = tanh(eta/2) = sqrt(b/a)
+OK   4 on the links, with <N,N> turned from -72 to +72 (the form a.b - AB + 2AB/9 .. definite): d_0 has norm 14 + 8 = 22, the mirror in it turns N/3 by cos theta = 3/11 = 1/cosh eta, fixes the same A6 + A1, and the block is R(theta), B(eta) with u = 4 sqrt7/11: tr R tr B = (6/11)(22/3) = 4 | cos theta = 3/11
+   the pair in the modem's form:   u = tanh eta = sin theta = 2 sqrt(ab)/(a + b);   tanh(eta/2) = tan(theta/2) = sqrt(b/a) = |time part| / |space part| of the mirror vector d_0 = tau + n
+     N against t (a = 14, b = 8):                       cosh eta = 11/3, cos theta = 3/11, u = 4 sqrt7/11, half: 2/sqrt7
+     inside the seven nucleon dimensions, p = 4/7 (8, 2):  cosh eta = 5/3,  cos theta = 3/5,  u = 4/5,          half: 1/2
+OK   4 against the days' values u in {-3/5, -1/5, -1/15, 0, 1/15, 1/3, 1} (CRY-1922): neither 4/5 nor 1/2 is one (2/sqrt7 and 4 sqrt7/11 are irrational); the one meeting: cos theta = sech eta = 3/5 = |u| of a place's day, i.e. u_pair^2 + u_place^2 = 1, sinh eta sinh phi = (4/3)(3/4) = 1, e^(-eta) = 1/3 = tanh(phi/2) with e^phi = 2
+OK   4 the storey equation sin 54 = sin 30 + sin 18 (CRY-1913) is phi/2 = 1/2 + 1/(2 phi); the Mercator partners e^(2x) = (1 + sin)/(1 - sin) of its three angles are phi^3/(2 phi - 1), 3, (2 phi - 1) phi^3 (product of the outer two phi^6, ratio 5): the middle one is e^eta = 3 of the 5/3 pair
+   BUT the same 1/2 enters the two places differently: in the storey equation 1/2 = sin(5z/2) is a u (theta = 30 degrees, partner rapidity (1/2) ln 3);
+   in the pair 1/2 = tanh(eta/2) = tan(theta/2) = sqrt(2/8) is the HALF-angle form (theta = 2 arctan(1/2) = 53.13 degrees, cos theta = 3/5), from the norms 8 and -2 alone.
+OK   4 the pair's rapidity is no storey's: eta = ln 3 = 1.0986 (and 1.9733 for 11/3) against ln lambda_n < ln(plastic) = 0.2812 for every n >= 10; so the storey function (CRY-1913) never takes it | 1.0986, 1.9733
+   VERDICT: sin theta = tanh eta for the two time axes is an IDENTITY with a derivation (turn the time axis by a quarter in the mirror construction); the meeting with sin 30 and with a place's 3/5 are coincidences of values so far: nothing computed ties them.
+
+== 5. the exchange as a doublet (textbook picture, from memory: a state shared between two wells splits into an even and an odd combination)
+   one member a:  (a +- r a)/sqrt2 have norms 2 +- <a, r a> = 4 - 3 lambda^2 (even) and 3 lambda^2 (odd; = lambda^2 <d_0,d_0>/2, along d_0):
+     |lambda| = 1/3: even 11/3, odd 1/3;   2/3: even 8/3, odd 4/3;   4/3: even -4/3 (time-like), odd 16/3;   1 (edges): even 1, odd 3;   0: even 4, odd 0 (shared roots have no odd part)
+OK   5 one member: |a + r a|^2/2 = 4 - 3 lambda^2, |a - r a|^2/2 = 3 lambda^2 for all 240 roots; the odd combination is the lower one for |lambda| = 1/3, 2/3 (every nucleon root of the classes with p = 4/7), the even one (negative) for 4/3
+
+   5a. SWAP doublet: X = C1 u r C2 (a closed four here, k members there) against r X (the four there, the k here);  N+- = V(X) +- K,  K = det[<x_i, r x_j>]
+   class k | share of cases by (sign V, sign N+, sign N-) | how K sits against V
+   c0 k=1 | +0+: 40.0%  +++: 20.0%  ---: 20.0%  +-+: 20.0% | other: 60.0%  K = -V: 40.0%
+   c0 k=2 | -0-: 37.9%  +0+: 20.0%  ---: 18.9%  000: 16.8%  +-+: 4.2%  --+: 2.1% | K = -V: 57.9%  other: 25.3%  K = V = 0: 16.8%
+   c0 k=3 | 000: 51.6%  -0-: 48.4% | K = V = 0: 51.6%  K = -V: 48.4%
+   c0 k=4 | V = K = K' = 0 on the sample (rank 7 < 8): True
+   c1 k=1 | +0+: 40.0%  +++: 20.0%  +-+: 20.0%  ---: 20.0% | other: 60.0%  K = -V: 40.0%
+   c1 k=2 | -0-: 37.9%  +0+: 20.0%  ---: 18.9%  000: 16.8%  +-+: 4.2%  --+: 2.1% | K = -V: 57.9%  other: 25.3%  K = V = 0: 16.8%
+   c1 k=3 | 000: 51.6%  -0-: 48.4% | K = V = 0: 51.6%  K = -V: 48.4%
+   c1 k=4 | V = K = K' = 0 on the sample (rank 7 < 8): True
+   c2 k=1 | +0+: 40.0%  +++: 20.0%  +-+: 20.0%  ---: 20.0% | other: 60.0%  K = -V: 40.0%
+   c2 k=2 | -0-: 37.9%  +0+: 20.0%  ---: 18.9%  000: 16.8%  +-+: 4.2%  --+: 2.1% | K = -V: 57.9%  other: 25.3%  K = V = 0: 16.8%
+   c2 k=3 | 000: 51.6%  -0-: 48.4% | K = V = 0: 51.6%  K = -V: 48.4%
+   c2 k=4 | V = K = K' = 0 on the sample (rank 7 < 8): True
+   c3 k=1 | +0+: 40.0%  +++: 20.0%  ---: 20.0%  +-+: 20.0% | other: 60.0%  K = -V: 40.0%
+   c3 k=2 | -0-: 37.9%  +0+: 20.0%  ---: 18.9%  000: 16.8%  +-+: 4.2%  --+: 2.1% | K = -V: 57.9%  other: 25.3%  K = V = 0: 16.8%
+   c3 k=3 | 000: 51.6%  -0-: 48.4% | K = V = 0: 51.6%  K = -V: 48.4%
+   c3 k=4 | V = K = K' = 0 on the sample (rank 7 < 8): True
+   c4 k=1 | +-+: 60.0%  -0-: 40.0% | other: 60.0%  K = -V: 40.0%
+   c4 k=2 | -0-: 56.8%  000: 17.9%  --+: 12.6%  ---: 12.6% | K = -V: 56.8%  other: 25.3%  K = V = 0: 17.9%
+   c4 k=3 | 000: 52.3%  -0-: 47.7% | K = V = 0: 52.3%  K = -V: 47.7%
+   c4 k=4 | V = K = K' = 0 on the sample (rank 7 < 8): True
+   c5 k=1 | +-+: 60.0%  -0-: 40.0% | other: 60.0%  K = -V: 40.0%
+   c5 k=2 | -0-: 56.8%  000: 17.9%  --+: 12.6%  ---: 12.6% | K = -V: 56.8%  other: 25.3%  K = V = 0: 17.9%
+   c5 k=3 | 000: 52.3%  -0-: 47.7% | K = V = 0: 52.3%  K = -V: 47.7%
+   c5 k=4 | V = K = K' = 0 on the sample (rank 7 < 8): True
+   c6 k=1 | -0-: 32.0%  +-+: 28.0%  ---: 20.0%  --+: 8.0%  +0+: 8.0%  +++: 4.0% | other: 60.0%  K = -V: 40.0%
+   c6 k=2 | -0-: 54.7%  ---: 18.1%  000: 16.2%  +-+: 4.6%  +0+: 3.8%  --+: 2.5% | K = -V: 58.5%  other: 25.3%  K = V = 0: 16.2%
+   c6 k=3 | 000: 50.3%  -0-: 49.7% | K = V = 0: 50.3%  K = -V: 49.7%
+   c6 k=4 | V = K = K' = 0 on the sample (rank 7 < 8): True
+   c7 k=1 | -0-: 32.0%  +-+: 28.0%  ---: 20.0%  +0+: 8.0%  --+: 8.0%  +++: 4.0% | other: 60.0%  K = -V: 40.0%
+   c7 k=2 | -0-: 54.7%  ---: 18.1%  000: 16.2%  +-+: 4.6%  +0+: 3.8%  --+: 2.5% | K = -V: 58.5%  other: 25.3%  K = V = 0: 16.2%
+   c7 k=3 | 000: 50.3%  -0-: 49.7% | K = V = 0: 50.3%  K = -V: 49.7%
+   c7 k=4 | V = K = K' = 0 on the sample (rank 7 < 8): True
+   c8 k=1 | -0-: 32.0%  +-+: 28.0%  ---: 20.0%  +0+: 8.0%  --+: 8.0%  +++: 4.0% | other: 60.0%  K = -V: 40.0%
+   c8 k=2 | -0-: 54.7%  ---: 18.1%  000: 16.2%  +-+: 4.6%  +0+: 3.8%  --+: 2.5% | K = -V: 58.5%  other: 25.3%  K = V = 0: 16.2%
+   c8 k=3 | 000: 50.3%  -0-: 49.7% | K = V = 0: 50.3%  K = -V: 49.7%
+   c8 k=4 | V = K = K' = 0 on the sample (rank 7 < 8): True
+   c9 k=1 | -0-: 32.0%  +-+: 28.0%  ---: 20.0%  +0+: 8.0%  --+: 8.0%  +++: 4.0% | other: 60.0%  K = -V: 40.0%
+   c9 k=2 | -0-: 54.7%  ---: 18.1%  000: 16.2%  +-+: 4.6%  +0+: 3.8%  --+: 2.5% | K = -V: 58.5%  other: 25.3%  K = V = 0: 16.2%
+   c9 k=3 | 000: 50.3%  -0-: 49.7% | K = V = 0: 50.3%  K = -V: 49.7%
+   c9 k=4 | V = K = K' = 0 on the sample (rank 7 < 8): True
+OK   5a k = 3 (A = 7): wherever V != 0 the seven span d_0, r has determinant -1 on their span, K = -V: the EVEN combination is 0 and the ODD one is 2V < 0, in every class; k = 4 (A = 8): everything 0
+   k = 1 (A = 5), values (V, K)/(V(C1) V(C2)) with counts, classes c0 and c6:
+     c0: (-5/18, 5/72):120  (1/18, -19/72):120  (1/18, -1/18):120  (2/9, -2/9):120  (5/9, -7/18):60  (13/18, -5/9):60
+     c6: (-107/18, 341/72):48  (-40/9, 40/9):48  (-29/18, 29/72):48  (-10/9, 10/9):48  (-11/18, -2/9):24  (-5/18, -67/72):48  (-5/18, 5/18):96  (1/18, -8/9):24  (2/9, -19/18):96  (2/9, -2/9):48  (13/18, -139/72):48  (13/18, -1/18):24
+
+   5b. HOP doublet: Y = C1 u C2 in ONE holon against X = C1 u r C2;  N+- = (V(Y) + V(X))/2 +- K',  K' = det[<y_i, x_j>]
+   class k | share of cases by (sign V(Y), sign V(X), sign N+, sign N-)
+   c0 k=1 | 0+++: 40.0%  ++++: 40.0%  +-++: 20.0%
+   c0 k=2 | 0---: 37.9%  0+++: 20.0%  0000: 16.8%  +-++: 10.5%  +--+: 6.3%  +++-: 4.2%  +-+-: 2.1%  +---: 2.1%
+   c0 k=3 | 0000: 51.6%  0---: 48.4%
+   c1 k=1 | 0+++: 40.0%  ++++: 40.0%  +-++: 20.0%
+   c1 k=2 | 0---: 37.9%  0+++: 20.0%  0000: 16.8%  +-++: 10.5%  +--+: 6.3%  +++-: 4.2%  +---: 2.1%  +-+-: 2.1%
+   c1 k=3 | 0000: 51.6%  0---: 48.4%
+   c2 k=1 | 0+++: 40.0%  ++++: 40.0%  +-++: 20.0%
+   c2 k=2 | 0---: 37.9%  0+++: 20.0%  0000: 16.8%  +-++: 10.5%  +--+: 6.3%  +++-: 4.2%  +---: 2.1%  +-+-: 2.1%
+   c2 k=3 | 0000: 51.6%  0---: 48.4%
+   c3 k=1 | 0+++: 40.0%  ++++: 40.0%  +-++: 20.0%
+   c3 k=2 | 0---: 37.9%  0+++: 20.0%  0000: 16.8%  +-++: 10.5%  +--+: 6.3%  +++-: 4.2%  +-+-: 2.1%  +---: 2.1%
+   c3 k=3 | 0000: 51.6%  0---: 48.4%
+   c4 k=1 | +++-: 60.0%  0---: 40.0%
+   c4 k=2 | 0---: 56.8%  +-+-: 25.3%  0000: 17.9%
+   c4 k=3 | 0000: 52.3%  0---: 47.7%
+   c5 k=1 | +++-: 60.0%  0---: 40.0%
+   c5 k=2 | 0---: 56.8%  +-+-: 25.3%  0000: 17.9%
+   c5 k=3 | 0000: 52.3%  0---: 47.7%
+   c6 k=1 | 0---: 32.0%  +++-: 24.0%  +---: 16.0%  +-+-: 8.0%  0+++: 8.0%  +--+: 4.0%  ++++: 4.0%  ++-+: 4.0%
+   c6 k=2 | 0---: 54.7%  0000: 16.2%  +---: 13.5%  +--+: 4.2%  +++-: 3.8%  0+++: 3.8%  +-+-: 2.9%  ++-+: 0.8%
+   c6 k=3 | 0000: 50.3%  0---: 49.7%
+   c7 k=1 | 0---: 32.0%  +++-: 24.0%  +---: 16.0%  0+++: 8.0%  +-+-: 8.0%  ++++: 4.0%  ++-+: 4.0%  +--+: 4.0%
+   c7 k=2 | 0---: 54.7%  0000: 16.2%  +---: 13.5%  +--+: 4.2%  0+++: 3.8%  +++-: 3.8%  +-+-: 2.9%  ++-+: 0.8%
+   c7 k=3 | 0000: 50.3%  0---: 49.7%
+   c8 k=1 | 0---: 32.0%  +++-: 24.0%  +---: 16.0%  0+++: 8.0%  +-+-: 8.0%  ++-+: 4.0%  ++++: 4.0%  +--+: 4.0%
+   c8 k=2 | 0---: 54.7%  0000: 16.2%  +---: 13.5%  +--+: 4.2%  +++-: 3.8%  0+++: 3.8%  +-+-: 2.9%  ++-+: 0.8%
+   c8 k=3 | 0000: 50.3%  0---: 49.7%
+   c9 k=1 | 0---: 32.0%  +++-: 24.0%  +---: 16.0%  0+++: 8.0%  +-+-: 8.0%  ++++: 4.0%  +--+: 4.0%  ++-+: 4.0%
+   c9 k=2 | 0---: 54.7%  0000: 16.2%  +---: 13.5%  +--+: 4.2%  0+++: 3.8%  +++-: 3.8%  +-+-: 2.9%  ++-+: 0.8%
+   c9 k=3 | 0000: 50.3%  0---: 49.7%
+   k = 1 (A = 5), values (V(Y), V(X), K')/(V(C1) V(C2)) with counts [added after the first pass: the same objects printed in full], classes c0, c4, c6:
+     c0: (0, 1/18, 0):120  (0, 2/9, 0):120  (1/2, -5/18, 0):120  (1/2, 1/18, 1/4):120  (1/2, 5/9, 1/2):60  (1/2, 13/18, 1/2):60
+         N+, N-: (1/36, 1/36)  (1/9, 1/9)  (1/9, 1/9)  (19/36, 1/36)  (37/36, 1/36)  (10/9, 1/9)
+     c4: (0, -4/9, 0):240  (1/2, 1/18, 1/2):360
+         N+, N-: (-2/9, -2/9)  (7/9, -2/9)
+     c6: (0, -40/9, 0):48  (0, -10/9, 0):48  (0, -5/18, 0):96  (0, 2/9, 0):48  (1/2, -107/18, -1/2):48  (1/2, -29/18, 0):48  (1/2, -11/18, -1/2):24  (1/2, -5/18, 1/4):48  (1/2, 1/18, -3/2):24  (1/2, 2/9, 1/2):96  (1/2, 13/18, 1/2):24  (1/2, 13/18, 3/4):48
+         N+, N-: (-20/9, -20/9)  (-5/9, -5/9)  (-5/36, -5/36)  (1/9, 1/9)  (-29/9, -20/9)  (-5/9, -5/9)  (-5/9, 4/9)  (13/36, -5/36)  (-11/9, 16/9)  (31/36, -5/36)  (10/9, 1/9)  (49/36, -5/36)
+OK   5b in the classes c0 to c3 (p = 4/7, one of the two links a place or the origin, the other an added place) a four with ONE member hopping (A = 5) has both combinations positive in every case, although V(X) < 0 in a fifth of them; with two or three members (A = 6, 7) negative combinations occur; in the other six classes A = 5 has negative ones too
+
+   5c. GUIDE (measured side: run 2174's loader, bound = at least one level below the lowest break-up threshold; nothing fitted). Rules fixed in predictions.md:
+   a nuclide (Z, N), 5 <= A <= 8, Z, N >= 2, is called bound iff SOME closed four C1 and SOME C2 of (Z-2, N-2) nucleon roots with V(C2) > 0 has: split: K != 0; plus: N+ > 0; minus: N- > 0; neg: min(N+, N-) < 0
+   the 14 nuclides: He-5 unbound, Li-5 unbound, He-6 bound, Li-6 bound, Be-6 unbound, He-7 unbound, Li-7 bound, Be-7 bound, B-7 unbound, He-8 bound, Li-8 bound, Be-8 unbound, B-8 bound, C-8 unbound
+   doublet rule | classes | hits of 14 | called bound | misses
+   hop  split | c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 |  6 | He-5 Li-5 He-6 Li-6 Be-6 | He-5 b; Li-5 b; Be-6 b; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u
+   hop  plus  | c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 |  6 | He-5 Li-5 He-6 Li-6 Be-6 | He-5 b; Li-5 b; Be-6 b; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u
+   hop  minus | c0 c1 c2 c3 c6 c7 c8 c9 |  6 | He-5 Li-5 He-6 Li-6 Be-6 | He-5 b; Li-5 b; Be-6 b; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u
+   hop  minus | c4 c5 |  7 | - | He-6 u; Li-6 u; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u
+   hop  neg   | c0 c1 c2 c3 |  8 | He-6 Li-6 Be-6 He-7 Li-7 Be-7 B-7 | Be-6 b; He-7 b; B-7 b; He-8 u; Li-8 u; B-8 u
+   hop  neg   | c4 c5 c6 c7 c8 c9 |  6 | He-5 Li-5 He-6 Li-6 Be-6 He-7 Li-7 Be-7 B-7 | He-5 b; Li-5 b; Be-6 b; He-7 b; B-7 b; He-8 u; Li-8 u; B-8 u
+   swap split | c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 |  6 | He-5 Li-5 He-6 Li-6 Be-6 He-7 Li-7 Be-7 B-7 | He-5 b; Li-5 b; Be-6 b; He-7 b; B-7 b; He-8 u; Li-8 u; B-8 u
+   swap plus  | c0 c1 c2 c3 c6 c7 c8 c9 |  5 | He-5 Li-5 | He-5 b; Li-5 b; He-6 u; Li-6 u; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u
+   swap plus  | c4 c5 |  7 | - | He-6 u; Li-6 u; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u
+   swap minus | c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 |  6 | He-5 Li-5 He-6 Li-6 Be-6 | He-5 b; Li-5 b; Be-6 b; Li-7 u; Be-7 u; He-8 u; Li-8 u; B-8 u
+   swap neg   | c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 |  6 | He-5 Li-5 He-6 Li-6 Be-6 He-7 Li-7 Be-7 B-7 | He-5 b; Li-5 b; Be-6 b; He-7 b; B-7 b; He-8 u; Li-8 u; B-8 u
+   baseline (nothing bound): 7 of 14;  the measured classes by A: A=5: He-5 u, Li-5 u | A=6: He-6 b, Li-6 b, Be-6 u | A=7: He-7 u, Li-7 b, Be-7 b, B-7 u | A=8: He-8 b, Li-8 b, Be-8 u, B-8 b, C-8 u
+   THE ONE QUESTION (Li-6, Li-7 bound; He-5, Li-5, Be-8 not): rules and classes that say yes: [('hop', 'neg', 0), ('hop', 'neg', 1), ('hop', 'neg', 2), ('hop', 'neg', 3)]
+
+checks: 26, failing: 0 []   (39 s)

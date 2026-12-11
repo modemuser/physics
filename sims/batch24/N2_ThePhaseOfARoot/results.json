@@ -1,0 +1,272 @@
+{
+  "F6_I_conjugacy_class_size": 15120,
+  "F6_I_centralizer_size": 46080,
+  "F6_J_K_in_same_class": [
+    true,
+    true
+  ],
+  "W_commutes_with_any_in_I_class": 0,
+  "W_real_1_neg1_multiplicities": [
+    1,
+    1
+  ],
+  "W_commuting_real_complex_structures": 0,
+  "sampled_I2_eq_neg1_trace_and_in_class": [
+    [
+      0,
+      true
+    ]
+  ],
+  "W10_satisfies_eisenstein_poly": false,
+  "c8_eigenplane_angles_m": [
+    1,
+    7,
+    11,
+    13
+  ],
+  "num_c8_commuting_complex_structures": 16,
+  "any_J_W_preserves_lattice": false,
+  "any_J_W_maps_any_root_to_root": false,
+  "J_W_table": [
+    {
+      "signs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "max_integrality_err": 0.495012,
+      "exact_roots_to_roots": 0,
+      "round_preserves_C": false,
+      "round_sq_neg1": false,
+      "round_roots_to_roots": 4,
+      "mean_min_cartan_dist_sq_to_root": 0.588355,
+      "max_min_cartan_dist_sq_to_root": 0.807211
+    },
+    {
+      "signs": [
+        1,
+        1,
+        1,
+        -1
+      ],
+      "max_integrality_err": 0.470228,
+      "exact_roots_to_roots": 0,
+      "round_preserves_C": false,
+      "round_sq_neg1": false,
+      "round_roots_to_roots": 14,
+      "mean_min_cartan_dist_sq_to_root": 0.777008,
+      "max_min_cartan_dist_sq_to_root": 0.956619
+    },
+    {
+      "signs": [
+        1,
+        1,
+        -1,
+        1
+      ],
+      "max_integrality_err": 0.464102,
+      "exact_roots_to_roots": 0,
+      "round_preserves_C": false,
+      "round_sq_neg1": false,
+      "round_roots_to_roots": 46,
+      "mean_min_cartan_dist_sq_to_root": 0.535898,
+      "max_min_cartan_dist_sq_to_root": 0.535898
+    },
+    {
+      "signs": [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "max_integrality_err": 0.493372,
+      "exact_roots_to_roots": 0,
+      "round_preserves_C": false,
+      "round_sq_neg1": false,
+      "round_roots_to_roots": 12,
+      "mean_min_cartan_dist_sq_to_root": 0.588355,
+      "max_min_cartan_dist_sq_to_root": 0.807211
+    },
+    {
+      "signs": [
+        1,
+        -1,
+        1,
+        1
+      ],
+      "max_integrality_err": 0.47831,
+      "exact_roots_to_roots": 0,
+      "round_preserves_C": false,
+      "round_sq_neg1": false,
+      "round_roots_to_roots": 6,
+      "mean_min_cartan_dist_sq_to_root": 0.777008,
+      "max_min_cartan_dist_sq_to_root": 0.956619
+    },
+    {
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "max_integrality_err": 0.487498,
+      "exact_roots_to_roots": 0,
+      "round_preserves_C": false,
+      "round_sq_neg1": false,
+      "round_roots_to_roots": 16,
+      "mean_min_cartan_dist_sq_to_root": 0.588355,
+      "max_min_cartan_dist_sq_to_root": 0.807211
+    },
+    {
+      "signs": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "max_integrality_err": 0.483602,
+      "exact_roots_to_roots": 0,
+      "round_preserves_C": false,
+      "round_sq_neg1": false,
+      "round_roots_to_roots": 22,
+      "mean_min_cartan_dist_sq_to_root": 0.588355,
+      "max_min_cartan_dist_sq_to_root": 0.807211
+    },
+    {
+      "signs": [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "max_integrality_err": 0.483602,
+      "exact_roots_to_roots": 0,
+      "round_preserves_C": false,
+      "round_sq_neg1": false,
+      "round_roots_to_roots": 10,
+      "mean_min_cartan_dist_sq_to_root": 0.901613,
+      "max_min_cartan_dist_sq_to_root": 0.901613
+    },
+    {
+      "signs": [
+        -1,
+        1,
+        1,
+        1
+      ],
+      "max_integrality_err": 0.483602,
+      "exact_roots_to_roots": 0,
+      "round_preserves_C": false,
+      "round_sq_neg1": false,
+      "round_roots_to_roots": 10,
+      "mean_min_cartan_dist_sq_to_root": 0.901613,
+      "max_min_cartan_dist_sq_to_root": 0.901613
+    },
+    {
+      "signs": [
+        -1,
+        1,
+        1,
+        -1
+      ],
+      "max_integrality_err": 0.483602,
+      "exact_roots_to_roots": 0,
+      "round_preserves_C": false,
+      "round_sq_neg1": false,
+      "round_roots_to_roots": 22,
+      "mean_min_cartan_dist_sq_to_root": 0.588355,
+      "max_min_cartan_dist_sq_to_root": 0.807211
+    },
+    {
+      "signs": [
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "max_integrality_err": 0.487498,
+      "exact_roots_to_roots": 0,
+      "round_preserves_C": false,
+      "round_sq_neg1": false,
+      "round_roots_to_roots": 16,
+      "mean_min_cartan_dist_sq_to_root": 0.588355,
+      "max_min_cartan_dist_sq_to_root": 0.807211
+    },
+    {
+      "signs": [
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "max_integrality_err": 0.47831,
+      "exact_roots_to_roots": 0,
+      "round_preserves_C": false,
+      "round_sq_neg1": false,
+      "round_roots_to_roots": 6,
+      "mean_min_cartan_dist_sq_to_root": 0.777008,
+      "max_min_cartan_dist_sq_to_root": 0.956619
+    },
+    {
+      "signs": [
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "max_integrality_err": 0.493372,
+      "exact_roots_to_roots": 0,
+      "round_preserves_C": false,
+      "round_sq_neg1": false,
+      "round_roots_to_roots": 12,
+      "mean_min_cartan_dist_sq_to_root": 0.588355,
+      "max_min_cartan_dist_sq_to_root": 0.807211
+    },
+    {
+      "signs": [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "max_integrality_err": 0.464102,
+      "exact_roots_to_roots": 0,
+      "round_preserves_C": false,
+      "round_sq_neg1": false,
+      "round_roots_to_roots": 46,
+      "mean_min_cartan_dist_sq_to_root": 0.535898,
+      "max_min_cartan_dist_sq_to_root": 0.535898
+    },
+    {
+      "signs": [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "max_integrality_err": 0.470228,
+      "exact_roots_to_roots": 0,
+      "round_preserves_C": false,
+      "round_sq_neg1": false,
+      "round_roots_to_roots": 14,
+      "mean_min_cartan_dist_sq_to_root": 0.777008,
+      "max_min_cartan_dist_sq_to_root": 0.956619
+    },
+    {
+      "signs": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "max_integrality_err": 0.495012,
+      "exact_roots_to_roots": 0,
+      "round_preserves_C": false,
+      "round_sq_neg1": false,
+      "round_roots_to_roots": 4,
+      "mean_min_cartan_dist_sq_to_root": 0.588355,
+      "max_min_cartan_dist_sq_to_root": 0.807211
+    }
+  ]
+}

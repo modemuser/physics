@@ -1,0 +1,21 @@
+=== D4: DecayAndOscillation (Quarter turn k -> i*kappa on cos w = cos m cos k) ===
+Dirac mass gap m = 0.40 (cos m = 0.921061):
+w    | cos(w)/cos(m) | Regime                       | kappa_pred | |lam_max|  | eig_err
+0.10 |      1.080280 | EVANESCENT (gap, k = i*kappa) |   0.398067 |   1.488944 | 2.22e-16
+0.25 |      1.051953 | EVANESCENT (gap, k = i*kappa) |   0.320964 |   1.378455 | 4.44e-16
+0.39 |      1.004178 | EVANESCENT (gap, k = i*kappa) |   0.091378 |   1.095683 | 8.88e-16
+0.40 |      1.000000 | OSCILLATING (passband)       |   0.000000 |   1.000000 | 7.41e-09
+0.60 |      0.896071 | OSCILLATING (passband)       |   0.000000 |   1.000000 | 0.00e+00
+1.00 |      0.586609 | OSCILLATING (passband)       |   0.000000 |   1.000000 | 2.22e-16
+
+Barrier tunneling test (w_out=0.6, V_0=0.45 => w_in=0.15 < m, exact gap kappa = 0.381129):
+Width W | T               | R               | |R + T - 1|
+      2 |    5.583071e-01 |  0.441692886305 | 1.11e-16
+      4 |    1.565411e-01 |  0.843458941359 | 1.11e-16
+      8 |    7.955879e-03 |  0.992044121494 | 6.66e-16
+     12 |    3.784018e-04 |  0.999621598248 | 2.22e-16
+     16 |    1.794087e-05 |  0.999982059131 | 0.00e+00
+     24 |    4.031723e-08 |  0.999999959683 | 0.00e+00
+Asymptotic tunneling decay slope: kappa_measured = 0.381040 vs analytical arccosh(cos(w_in)/cos(m)) = 0.381129 (rel diff = 2.334e-04)!
+Conclusion: Quarter-turning wavevector k -> i*kappa maps oscillating cos(w) = cos(m)*cos(k) EXACTLY to evanescent
+cos(w) = cos(m)*cosh(kappa) inside the gap, preserving det(M)=1 and global current conservation R + T = 1 to 1e-15.

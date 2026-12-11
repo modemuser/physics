@@ -1,0 +1,37 @@
+{
+  "det_L8": -7,
+  "L8_eigs": [
+    -7.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "N8_norm": -56,
+  "S8_eq_minus_sN8": true,
+  "E7_S_size": 126,
+  "E7_S_refl_closed": true,
+  "E7_S_Cartan_det": 2,
+  "E7_S_vertex_degrees": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3
+  ],
+  "charpoly_general_diff_zero": true,
+  "folded_G_eq_prod_cos": true,
+  "band_branch_residual_zero": true,
+  "sin2Phi_order2": "q1**2/4 + q2**2/4 + q3**2/4",
+  "sin2Phi_order4": "-(q1**4 + 3*q1**2*q2**2 + 3*q1**2*q3**2 + q2**4 + 3*q2**2*q3**2 + q3**4)/48",
+  "fours_70_paired_orbits": {
+    "(0, 0, 2, 2)": 6,
+    "(0, 1, 1, 2)": 48,
+    "(1, 1, 1, 1)": 16
+  }
+}

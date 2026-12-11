@@ -1,0 +1,600 @@
+run 1918. W order 30 ; b = [3, 6, 8, 15, 10, 6, 3, 1] <b,b> = 30 ; W b = b: True
+signed sum of bits = <alpha,b> for all 240: True
+reproduced run 1917 (E,Q,sq) for all 240 (mismatches): 0
+run1917's f equals mine / equals minus mine: {(np.True_, np.False_): 212, (np.True_, np.True_): 28}
+classes (E,Q): count {(0, 30): 2, (10, 20): 6, (14, 16): 60, (15, 15): 52, (16, 14): 60, (18, 12): 50, (24, 6): 10}
+
+== 1. who sits in each class, old labels (reading B): kind counts (kind: gauge-type = cls, matter = name)
+  (0, 30): 2   {'Higgs_10_6': 2}
+  (10, 20): 6   {'-d^c': 1, '-u^c': 1, 'd^c': 1, 'other_triplet_or_10_6': 2, 'u^c': 1}
+  (14, 16): 60   {'-d': 4, '-d^c': 4, '-nu': 1, '-nu^c': 1, '-u': 3, '-u^c': 3, 'Higgs_10_6': 8, 'd': 4, 'd^c': 4, 'leptoquark_3_2': 4, 'nu': 1, 'nu^c': 1, 'other_triplet_or_10_6': 10, 'room_carrier': 6, 'u': 3, 'u^c': 3}
+  (15, 15): 52   {'-d': 2, '-d^c': 2, '-e': 2, '-e^c': 2, '-nu': 1, '-nu^c': 1, '-u': 3, '-u^c': 3, 'Higgs_10_6': 4, 'W_boson': 2, 'd': 2, 'd^c': 2, 'e': 2, 'e^c': 2, 'leptoquark_3_2': 2, 'nu': 1, 'nu^c': 1, 'other_triplet_or_10_6': 10, 'room_carrier': 2, 'u': 3, 'u^c': 3}
+  (16, 14): 60   {'-d': 3, '-d^c': 3, '-e^c': 1, '-nu': 1, '-nu^c': 1, '-u': 2, '-u^c': 3, 'Higgs_10_6': 6, 'd': 3, 'd^c': 3, 'e^c': 1, 'gluon': 4, 'leptoquark_3_2': 2, 'nu': 1, 'nu^c': 1, 'other_triplet_or_10_6': 16, 'room_carrier': 4, 'u': 2, 'u^c': 3}
+  (18, 12): 50   {'-d': 3, '-d^c': 2, '-e': 1, '-e^c': 1, '-nu': 1, '-nu^c': 1, '-u': 3, '-u^c': 2, 'Higgs_10_6': 4, 'd': 3, 'd^c': 2, 'e': 1, 'e^c': 1, 'gluon': 2, 'leptoquark_3_2': 2, 'nu': 1, 'nu^c': 1, 'other_triplet_or_10_6': 14, 'u': 3, 'u^c': 2}
+  (24, 6): 10   {'-e': 1, '-u': 1, 'e': 1, 'leptoquark_3_2': 2, 'other_triplet_or_10_6': 4, 'u': 1}
+
+  by copy (matter only) and electric charge Q, per class:
+  (0, 30): copies {}; Q {'0': 2}
+  (10, 20): copies {-3: 1, -2: 1, 2: 1, 3: 1}; Q {'-1/3': 2, '-2/3': 1, '1/3': 2, '2/3': 1}
+  (14, 16): copies {-4: 4, -3: 4, -2: 4, -1: 4, 1: 4, 2: 4, 3: 4, 4: 4}; Q {'-1': 2, '-1/3': 14, '-2/3': 6, '0': 16, '1': 2, '1/3': 14, '2/3': 6}
+  (15, 15): copies {-4: 4, -3: 4, -2: 4, -1: 4, 1: 4, 2: 4, 3: 4, 4: 4}; Q {'-1': 6, '-1/3': 10, '-2/3': 6, '0': 8, '1': 6, '1/3': 10, '2/3': 6}
+  (16, 14): copies {-4: 3, -3: 4, -2: 4, -1: 3, 1: 3, 2: 4, 3: 4, 4: 3}; Q {'-1': 3, '-1/3': 11, '-2/3': 8, '-4/3': 1, '0': 14, '1': 3, '1/3': 11, '2/3': 8, '4/3': 1}
+  (18, 12): copies {-4: 4, -3: 3, -2: 3, -1: 4, 1: 4, 2: 3, 3: 3, 4: 4}; Q {'-1': 4, '-1/3': 10, '-2/3': 7, '-4/3': 1, '0': 6, '1': 4, '1/3': 10, '2/3': 7, '4/3': 1}
+  (24, 6): copies {-4: 1, -1: 1, 1: 1, 4: 1}; Q {'-1': 1, '-1/3': 1, '-2/3': 2, '-4/3': 1, '1': 1, '1/3': 1, '2/3': 2, '4/3': 1}
+
+  the 52 at (15,15), each root: kind, copy, col_w, T3, Y, Q, f, sq, ring
+  W-rings: lengths {2: 1, 3: 2, 5: 6, 6: 2, 10: 4, 15: 6, 30: 2} ; (E,Q) constant on each ring: True
+ class (0, 30)
+    idx 31 (-1, -2, -2, -3, -2, -2, -1, -1) kind=Higgs_10_6 copy=None col=(0, 0) T3=-1/2 Y=1/2 Q=0 f=0 sq=30 ring=2 E,Q=(0, 30)
+    idx208 (1, 2, 2, 3, 2, 2, 1, 1) kind=Higgs_10_6 copy=None col=(0, 0) T3=1/2 Y=-1/2 Q=0 f=0 sq=30 ring=2 E,Q=(0, 30)
+ class (10, 20)
+    idx 11 (-2, -2, -3, -4, -3, -2, -2, -1) kind=other_triplet_or_10_6 copy=None col=(-1, 0) T3=0 Y=1/3 Q=1/3 f=0 sq=20 ring=3 E,Q=(10, 20)
+    idx 53 (-1, -1, -2, -2, -1, -1, -1, 0) kind=-u^c copy=-2 col=(0, -1) T3=0 Y=2/3 Q=2/3 f=0 sq=20 ring=3 E,Q=(10, 20)
+    idx 59 (-1, -1, -1, -2, -2, -1, -1, -1) kind=-d^c copy=-3 col=(-1, 1) T3=0 Y=-1/3 Q=-1/3 f=0 sq=20 ring=3 E,Q=(10, 20)
+    idx180 (1, 1, 1, 2, 2, 1, 1, 1) kind=d^c copy=3 col=(1, -1) T3=0 Y=1/3 Q=1/3 f=0 sq=20 ring=3 E,Q=(10, 20)
+    idx186 (1, 1, 2, 2, 1, 1, 1, 0) kind=u^c copy=2 col=(0, 1) T3=0 Y=-2/3 Q=-2/3 f=0 sq=20 ring=3 E,Q=(10, 20)
+    idx228 (2, 2, 3, 4, 3, 2, 2, 1) kind=other_triplet_or_10_6 copy=None col=(1, 0) T3=0 Y=-1/3 Q=-1/3 f=0 sq=20 ring=3 E,Q=(10, 20)
+ class (24, 6)
+    idx 15 (-1, -2, -3, -5, -4, -3, -2, -1) kind=u copy=4 col=(1, 0) T3=1/2 Y=1/6 Q=2/3 f=-6 sq=6 ring=5 E,Q=(24, 6)
+    idx 25 (-1, -2, -2, -4, -3, -2, -1, 0) kind=other_triplet_or_10_6 copy=None col=(0, 1) T3=0 Y=1/3 Q=1/3 f=-6 sq=6 ring=5 E,Q=(24, 6)
+    idx 45 (-1, -1, -2, -3, -2, -1, 0, 0) kind=-e copy=-1 col=(0, 0) T3=1/2 Y=1/2 Q=1 f=-6 sq=6 ring=5 E,Q=(24, 6)
+    idx 87 (0, -1, -1, -2, -1, 0, 0, 0) kind=other_triplet_or_10_6 copy=None col=(1, 0) T3=0 Y=2/3 Q=2/3 f=-6 sq=6 ring=5 E,Q=(24, 6)
+    idx109 (0, 0, 0, -1, 0, 0, 0, 0) kind=leptoquark_3_2 copy=None col=(0, 1) T3=1/2 Y=5/6 Q=4/3 f=-6 sq=6 ring=5 E,Q=(24, 6)
+    idx130 (0, 0, 0, 1, 0, 0, 0, 0) kind=leptoquark_3_2 copy=None col=(0, -1) T3=-1/2 Y=-5/6 Q=-4/3 f=6 sq=6 ring=5 E,Q=(24, 6)
+    idx152 (0, 1, 1, 2, 1, 0, 0, 0) kind=other_triplet_or_10_6 copy=None col=(-1, 0) T3=0 Y=-2/3 Q=-2/3 f=6 sq=6 ring=5 E,Q=(24, 6)
+    idx194 (1, 1, 2, 3, 2, 1, 0, 0) kind=e copy=1 col=(0, 0) T3=-1/2 Y=-1/2 Q=-1 f=6 sq=6 ring=5 E,Q=(24, 6)
+    idx214 (1, 2, 2, 4, 3, 2, 1, 0) kind=other_triplet_or_10_6 copy=None col=(0, -1) T3=0 Y=-1/3 Q=-1/3 f=6 sq=6 ring=5 E,Q=(24, 6)
+    idx224 (1, 2, 3, 5, 4, 3, 2, 1) kind=-u copy=-4 col=(-1, 0) T3=-1/2 Y=-1/6 Q=-2/3 f=6 sq=6 ring=5 E,Q=(24, 6)
+ class (15,15) summary by (kind,copy):  {('-d', -2): 1, ('-d', -4): 1, ('-d^c', -2): 1, ('-d^c', -4): 1, ('-e', -2): 1, ('-e', -4): 1, ('-e^c', -2): 1, ('-e^c', -4): 1, ('-nu', -1): 1, ('-nu^c', -3): 1, ('-u', -1): 1, ('-u', -3): 2, ('-u^c', -1): 2, ('-u^c', -3): 1, ('Higgs_10_6', None): 4, ('W_boson', None): 2, ('d', 2): 1, ('d', 4): 1, ('d^c', 2): 1, ('d^c', 4): 1, ('e', 2): 1, ('e', 4): 1, ('e^c', 2): 1, ('e^c', 4): 1, ('leptoquark_3_2', None): 2, ('nu', 1): 1, ('nu^c', 3): 1, ('other_triplet_or_10_6', None): 10, ('room_carrier', None): 2, ('u', 1): 1, ('u', 3): 2, ('u^c', 1): 2, ('u^c', 3): 1}
+
+  matter kinds by copy: (E,Q), f, N=E/Q, alpha*omega (reading B)
+    ('d', 1) [((16, 14), 2), ((18, 12), 0), ((18, 12), 4)]
+    ('d', 2) [((14, 16), -1), ((14, 16), 1), ((15, 15), 3)]
+    ('d', 3) [((16, 14), -2), ((16, 14), 2), ((18, 12), 0)]
+    ('d', 4) [((14, 16), -1), ((14, 16), 1), ((15, 15), -3)]
+    ('d^c', 1) [((16, 14), 2), ((18, 12), 0), ((18, 12), 4)]
+    ('d^c', 2) [((14, 16), -1), ((14, 16), 1), ((15, 15), 3)]
+    ('d^c', 3) [((10, 20), 0), ((16, 14), -2), ((16, 14), 2)]
+    ('d^c', 4) [((14, 16), -1), ((14, 16), 1), ((15, 15), -3)]
+    ('e', 1) [((24, 6), 6)]
+    ('e', 2) [((15, 15), 5)]
+    ('e', 3) [((18, 12), 4)]
+    ('e', 4) [((15, 15), 3)]
+    ('e^c', 1) [((16, 14), -2)]
+    ('e^c', 2) [((15, 15), -3)]
+    ('e^c', 3) [((18, 12), -4)]
+    ('e^c', 4) [((15, 15), -5)]
+    ('nu', 1) [((15, 15), 3)]
+    ('nu', 2) [((16, 14), 2)]
+    ('nu', 3) [((14, 16), 1)]
+    ('nu', 4) [((18, 12), 0)]
+    ('nu^c', 1) [((14, 16), -1)]
+    ('nu^c', 2) [((16, 14), -2)]
+    ('nu^c', 3) [((15, 15), -3)]
+    ('nu^c', 4) [((18, 12), -4)]
+    ('u', 1) [((14, 16), -1), ((14, 16), 1), ((15, 15), -3)]
+    ('u', 2) [((16, 14), -2), ((18, 12), -4), ((18, 12), 0)]
+    ('u', 3) [((14, 16), -1), ((15, 15), -5), ((15, 15), -3)]
+    ('u', 4) [((16, 14), -2), ((18, 12), -4), ((24, 6), -6)]
+    ('u^c', 1) [((14, 16), 1), ((15, 15), 3), ((15, 15), 5)]
+    ('u^c', 2) [((10, 20), 0), ((16, 14), 2), ((18, 12), 4)]
+    ('u^c', 3) [((14, 16), -1), ((14, 16), 1), ((15, 15), 3)]
+    ('u^c', 4) [((16, 14), -2), ((16, 14), 2), ((18, 12), 0)]
+    ('-d', -4) [((14, 16), -1), ((14, 16), 1), ((15, 15), 3)]
+    ('-d', -3) [((16, 14), -2), ((16, 14), 2), ((18, 12), 0)]
+    ('-d', -2) [((14, 16), -1), ((14, 16), 1), ((15, 15), -3)]
+    ('-d', -1) [((16, 14), -2), ((18, 12), -4), ((18, 12), 0)]
+    ('-d^c', -4) [((14, 16), -1), ((14, 16), 1), ((15, 15), 3)]
+    ('-d^c', -3) [((10, 20), 0), ((16, 14), -2), ((16, 14), 2)]
+    ('-d^c', -2) [((14, 16), -1), ((14, 16), 1), ((15, 15), -3)]
+    ('-d^c', -1) [((16, 14), -2), ((18, 12), -4), ((18, 12), 0)]
+    ('-e', -4) [((15, 15), -3)]
+    ('-e', -3) [((18, 12), -4)]
+    ('-e', -2) [((15, 15), -5)]
+    ('-e', -1) [((24, 6), -6)]
+    ('-e^c', -4) [((15, 15), 5)]
+    ('-e^c', -3) [((18, 12), 4)]
+    ('-e^c', -2) [((15, 15), 3)]
+    ('-e^c', -1) [((16, 14), 2)]
+    ('-nu', -4) [((18, 12), 0)]
+    ('-nu', -3) [((14, 16), -1)]
+    ('-nu', -2) [((16, 14), -2)]
+    ('-nu', -1) [((15, 15), -3)]
+    ('-nu^c', -4) [((18, 12), 4)]
+    ('-nu^c', -3) [((15, 15), 3)]
+    ('-nu^c', -2) [((16, 14), 2)]
+    ('-nu^c', -1) [((14, 16), 1)]
+    ('-u', -4) [((16, 14), 2), ((18, 12), 4), ((24, 6), 6)]
+    ('-u', -3) [((14, 16), 1), ((15, 15), 3), ((15, 15), 5)]
+    ('-u', -2) [((16, 14), 2), ((18, 12), 0), ((18, 12), 4)]
+    ('-u', -1) [((14, 16), -1), ((14, 16), 1), ((15, 15), 3)]
+    ('-u^c', -4) [((16, 14), -2), ((16, 14), 2), ((18, 12), 0)]
+    ('-u^c', -3) [((14, 16), -1), ((14, 16), 1), ((15, 15), -3)]
+    ('-u^c', -2) [((10, 20), 0), ((16, 14), -2), ((18, 12), -4)]
+    ('-u^c', -1) [((14, 16), -1), ((15, 15), -5), ((15, 15), -3)]
+
+  charged leptons and neutrinos in reading B (names e,e^c,nu,nu^c and antis): per copy
+   e      copy 4  (E,Q)=(15, 15) f=3 N=1 alpha*omega=1/4 ring=10
+   e      copy 1  (E,Q)=(24, 6) f=6 N=4 alpha*omega=4/25 ring=5
+   e      copy 2  (E,Q)=(15, 15) f=5 N=1 alpha*omega=1/4 ring=6
+   e      copy 3  (E,Q)=(18, 12) f=4 N=3/2 alpha*omega=6/25 ring=15
+   e^c    copy 4  (E,Q)=(15, 15) f=-5 N=1 alpha*omega=1/4 ring=6
+   e^c    copy 1  (E,Q)=(16, 14) f=-2 N=8/7 alpha*omega=56/225 ring=15
+   e^c    copy 2  (E,Q)=(15, 15) f=-3 N=1 alpha*omega=1/4 ring=10
+   e^c    copy 3  (E,Q)=(18, 12) f=-4 N=3/2 alpha*omega=6/25 ring=15
+   nu     copy 4  (E,Q)=(18, 12) f=0 N=3/2 alpha*omega=6/25 ring=5
+   nu     copy 1  (E,Q)=(15, 15) f=3 N=1 alpha*omega=1/4 ring=10
+   nu     copy 2  (E,Q)=(16, 14) f=2 N=8/7 alpha*omega=56/225 ring=15
+   nu     copy 3  (E,Q)=(14, 16) f=1 N=7/8 alpha*omega=56/225 ring=30
+   nu^c   copy 4  (E,Q)=(18, 12) f=-4 N=3/2 alpha*omega=6/25 ring=15
+   nu^c   copy 1  (E,Q)=(14, 16) f=-1 N=7/8 alpha*omega=56/225 ring=30
+   nu^c   copy 2  (E,Q)=(16, 14) f=-2 N=8/7 alpha*omega=56/225 ring=15
+   nu^c   copy 3  (E,Q)=(15, 15) f=-3 N=1 alpha*omega=1/4 ring=10
+   -e     copy -3  (E,Q)=(18, 12) f=-4 N=3/2 alpha*omega=6/25 ring=15
+   -e     copy -2  (E,Q)=(15, 15) f=-5 N=1 alpha*omega=1/4 ring=6
+   -e     copy -1  (E,Q)=(24, 6) f=-6 N=4 alpha*omega=4/25 ring=5
+   -e     copy -4  (E,Q)=(15, 15) f=-3 N=1 alpha*omega=1/4 ring=10
+   -e^c   copy -3  (E,Q)=(18, 12) f=4 N=3/2 alpha*omega=6/25 ring=15
+   -e^c   copy -2  (E,Q)=(15, 15) f=3 N=1 alpha*omega=1/4 ring=10
+   -e^c   copy -1  (E,Q)=(16, 14) f=2 N=8/7 alpha*omega=56/225 ring=15
+   -e^c   copy -4  (E,Q)=(15, 15) f=5 N=1 alpha*omega=1/4 ring=6
+   -nu    copy -3  (E,Q)=(14, 16) f=-1 N=7/8 alpha*omega=56/225 ring=30
+   -nu    copy -2  (E,Q)=(16, 14) f=-2 N=8/7 alpha*omega=56/225 ring=15
+   -nu    copy -1  (E,Q)=(15, 15) f=-3 N=1 alpha*omega=1/4 ring=10
+   -nu    copy -4  (E,Q)=(18, 12) f=0 N=3/2 alpha*omega=6/25 ring=5
+   -nu^c  copy -3  (E,Q)=(15, 15) f=3 N=1 alpha*omega=1/4 ring=10
+   -nu^c  copy -2  (E,Q)=(16, 14) f=2 N=8/7 alpha*omega=56/225 ring=15
+   -nu^c  copy -1  (E,Q)=(14, 16) f=1 N=7/8 alpha*omega=56/225 ring=30
+   -nu^c  copy -4  (E,Q)=(18, 12) f=4 N=3/2 alpha*omega=6/25 ring=15
+
+== 1A. reading A (tick's frame): kinds per class
+  (0, 30): 2   {'W': 2}
+  (10, 20): 6   {'gluon': 6}
+  (14, 16): 60   {'Q': 30, 'Qbar': 30}
+  (15, 15): 52   {'L:Q=-1': 10, 'L:Q=0': 10, 'Lbar:Q=0': 10, 'Lbar:Q=1': 10, 'X': 12}
+  (16, 14): 60   {'d^c': 30, 'dbar': 30}
+  (18, 12): 50   {'nu^c/singlet': 20, 'u^c': 15, 'ubar(u)': 15}
+  (24, 6): 10   {'e^c': 5, 'ebar': 5}
+  reading A, leptons: (kind, Q, place) -> (E,Q)
+    ('L', '-1', "('2', (0, 1), -1)") [((15, 15), 3)]
+    ('L', '-1', "('2', (0, 2), -1)") [((15, 15), 3)]
+    ('L', '-1', "('2', (0, 3), -1)") [((15, 15), 3)]
+    ('L', '-1', "('2', (0, 4), -1)") [((15, 15), 3)]
+    ('L', '-1', "('2', (1, 2), -1)") [((15, 15), 3)]
+    ('L', '-1', "('2', (1, 3), -1)") [((15, 15), 3)]
+    ('L', '-1', "('2', (1, 4), -1)") [((15, 15), 3)]
+    ('L', '-1', "('2', (2, 3), -1)") [((15, 15), 3)]
+    ('L', '-1', "('2', (2, 4), -1)") [((15, 15), 3)]
+    ('L', '-1', "('2', (3, 4), -1)") [((15, 15), 3)]
+    ('L', '0', "('2', (0, 1), -1)") [((15, 15), 3)]
+    ('L', '0', "('2', (0, 2), -1)") [((15, 15), 3)]
+    ('L', '0', "('2', (0, 3), -1)") [((15, 15), 3)]
+    ('L', '0', "('2', (0, 4), -1)") [((15, 15), 3)]
+    ('L', '0', "('2', (1, 2), -1)") [((15, 15), 3)]
+    ('L', '0', "('2', (1, 3), -1)") [((15, 15), 3)]
+    ('L', '0', "('2', (1, 4), -1)") [((15, 15), 3)]
+    ('L', '0', "('2', (2, 3), -1)") [((15, 15), 3)]
+    ('L', '0', "('2', (2, 4), -1)") [((15, 15), 3)]
+    ('L', '0', "('2', (3, 4), -1)") [((15, 15), 3)]
+    ('Lbar', '0', "('2', (0, 1), 1)") [((15, 15), -3)]
+    ('Lbar', '0', "('2', (0, 2), 1)") [((15, 15), -3)]
+    ('Lbar', '0', "('2', (0, 3), 1)") [((15, 15), -3)]
+    ('Lbar', '0', "('2', (0, 4), 1)") [((15, 15), -3)]
+    ('Lbar', '0', "('2', (1, 2), 1)") [((15, 15), -3)]
+    ('Lbar', '0', "('2', (1, 3), 1)") [((15, 15), -3)]
+    ('Lbar', '0', "('2', (1, 4), 1)") [((15, 15), -3)]
+    ('Lbar', '0', "('2', (2, 3), 1)") [((15, 15), -3)]
+    ('Lbar', '0', "('2', (2, 4), 1)") [((15, 15), -3)]
+    ('Lbar', '0', "('2', (3, 4), 1)") [((15, 15), -3)]
+    ('Lbar', '1', "('2', (0, 1), 1)") [((15, 15), -3)]
+    ('Lbar', '1', "('2', (0, 2), 1)") [((15, 15), -3)]
+    ('Lbar', '1', "('2', (0, 3), 1)") [((15, 15), -3)]
+    ('Lbar', '1', "('2', (0, 4), 1)") [((15, 15), -3)]
+    ('Lbar', '1', "('2', (1, 2), 1)") [((15, 15), -3)]
+    ('Lbar', '1', "('2', (1, 3), 1)") [((15, 15), -3)]
+    ('Lbar', '1', "('2', (1, 4), 1)") [((15, 15), -3)]
+    ('Lbar', '1', "('2', (2, 3), 1)") [((15, 15), -3)]
+    ('Lbar', '1', "('2', (2, 4), 1)") [((15, 15), -3)]
+    ('Lbar', '1', "('2', (3, 4), 1)") [((15, 15), -3)]
+    ('e^c', '1', "('1', 0, -1)") [((24, 6), -6)]
+    ('e^c', '1', "('1', 1, -1)") [((24, 6), -6)]
+    ('e^c', '1', "('1', 2, -1)") [((24, 6), -6)]
+    ('e^c', '1', "('1', 3, -1)") [((24, 6), -6)]
+    ('e^c', '1', "('1', 4, -1)") [((24, 6), -6)]
+    ('ebar', '-1', "('1', 0, 1)") [((24, 6), 6)]
+    ('ebar', '-1', "('1', 1, 1)") [((24, 6), 6)]
+    ('ebar', '-1', "('1', 2, 1)") [((24, 6), 6)]
+    ('ebar', '-1', "('1', 3, 1)") [((24, 6), 6)]
+    ('ebar', '-1', "('1', 4, 1)") [((24, 6), 6)]
+    ('nu^c/singlet', '0', "('r', 0, 1)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 0, 2)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 0, 3)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 0, 4)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 1, 0)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 1, 2)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 1, 3)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 1, 4)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 2, 0)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 2, 1)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 2, 3)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 2, 4)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 3, 0)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 3, 1)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 3, 2)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 3, 4)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 4, 0)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 4, 1)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 4, 2)") [((18, 12), 0)]
+    ('nu^c/singlet', '0', "('r', 4, 3)") [((18, 12), 0)]
+  reading A for the classes (10,20), (0,30), (24,6):
+    (0, 30) idx31 kind=W col=1 wk=3 Y=0 T3=-1 Q=-1 tl=None
+    (0, 30) idx208 kind=W col=1 wk=3 Y=0 T3=1 Q=1 tl=None
+    (10, 20) idx11 kind=gluon col=8 wk=1 Y=0 T3=0 Q=0 tl=None
+    (10, 20) idx53 kind=gluon col=8 wk=1 Y=0 T3=0 Q=0 tl=None
+    (10, 20) idx59 kind=gluon col=8 wk=1 Y=0 T3=0 Q=0 tl=None
+    (10, 20) idx180 kind=gluon col=8 wk=1 Y=0 T3=0 Q=0 tl=None
+    (10, 20) idx186 kind=gluon col=8 wk=1 Y=0 T3=0 Q=0 tl=None
+    (10, 20) idx228 kind=gluon col=8 wk=1 Y=0 T3=0 Q=0 tl=None
+    (24, 6) idx15 kind=e^c col=1 wk=1 Y=1 T3=0 Q=1 tl=('1', 3, -1)
+    (24, 6) idx25 kind=e^c col=1 wk=1 Y=1 T3=0 Q=1 tl=('1', 4, -1)
+    (24, 6) idx45 kind=e^c col=1 wk=1 Y=1 T3=0 Q=1 tl=('1', 0, -1)
+    (24, 6) idx87 kind=e^c col=1 wk=1 Y=1 T3=0 Q=1 tl=('1', 1, -1)
+    (24, 6) idx109 kind=e^c col=1 wk=1 Y=1 T3=0 Q=1 tl=('1', 2, -1)
+    (24, 6) idx130 kind=ebar col=1 wk=1 Y=-1 T3=0 Q=-1 tl=('1', 2, 1)
+    (24, 6) idx152 kind=ebar col=1 wk=1 Y=-1 T3=0 Q=-1 tl=('1', 1, 1)
+    (24, 6) idx194 kind=ebar col=1 wk=1 Y=-1 T3=0 Q=-1 tl=('1', 0, 1)
+    (24, 6) idx214 kind=ebar col=1 wk=1 Y=-1 T3=0 Q=-1 tl=('1', 4, 1)
+    (24, 6) idx224 kind=ebar col=1 wk=1 Y=-1 T3=0 Q=-1 tl=('1', 3, 1)
+
+== 2. structure of each class as a set of roots
+ class (0, 30): {'n': 2, 'neg_closed': True, 'rank': 1, 'gram': {-2: 1}}
+    types of the set itself (components by non-orthogonality): A1; generated reflection subsystem: 2 roots, A1
+    ring lengths {2: 2}; f values {0: 2}; sq values {30: 2}
+    W^15, W^10, W^6 fix / negate: {15: {'fixed': 0, 'negated': 2}, 10: {'fixed': 2, 'negated': 0}, 6: {'fixed': 2, 'negated': 0}}
+    <alpha,theta> values {-1: 1, 1: 1}; height sums {-14: 1, 14: 1}
+ class (10, 20): {'n': 6, 'neg_closed': True, 'rank': 2, 'gram': {-2: 3, -1: 6, 1: 6}}
+    types of the set itself (components by non-orthogonality): A2; generated reflection subsystem: 6 roots, A2
+    ring lengths {3: 6}; f values {0: 6}; sq values {20: 6}
+    W^15, W^10, W^6 fix / negate: {15: {'fixed': 6, 'negated': 0}, 10: {'fixed': 0, 'negated': 0}, 6: {'fixed': 6, 'negated': 0}}
+    <alpha,theta> values {-1: 2, 0: 2, 1: 2}; height sums {-19: 1, -10: 1, -9: 1, 9: 1, 10: 1, 19: 1}
+ class (14, 16): {'n': 60, 'neg_closed': True, 'rank': 8, 'gram': {-2: 30, -1: 450, 0: 840, 1: 450}}
+    types of the set itself (components by non-orthogonality): rank8/60roots; generated reflection subsystem: 240 roots, E8
+    ring lengths {30: 60}; f values {-1: 30, 1: 30}; sq values {19: 60}
+    W^15, W^10, W^6 fix / negate: {15: {'fixed': 0, 'negated': 0}, 10: {'fixed': 0, 'negated': 0}, 6: {'fixed': 0, 'negated': 0}}
+    <alpha,theta> values {-2: 1, -1: 15, 0: 28, 1: 15, 2: 1}; height sums {-29: 1, -24: 1, -23: 1, -20: 1, -19: 1, -18: 1, -15: 3, -13: 2, -11: 1, -10: 3, -9: 2, -8: 1, -6: 2, -5: 2, -4: 3, -3: 1, -1: 4, 1: 4, 3: 1, 4: 3, 5: 2, 6: 2, 8: 1, 9: 2, 10: 3, 11: 1, 13: 2, 15: 3, 18: 1, 19: 1, 20: 1, 23: 1, 24: 1, 29: 1}
+ class (15, 15): {'n': 52, 'neg_closed': True, 'rank': 8, 'gram': {-2: 26, -1: 338, 0: 624, 1: 338}}
+    types of the set itself (components by non-orthogonality): rank8/52roots; generated reflection subsystem: 240 roots, E8
+    ring lengths {6: 12, 10: 40}; f values {-5: 6, -3: 20, 3: 20, 5: 6}; sq values {15: 52}
+    W^15, W^10, W^6 fix / negate: {15: {'fixed': 0, 'negated': 0}, 10: {'fixed': 40, 'negated': 0}, 6: {'fixed': 12, 'negated': 0}}
+    <alpha,theta> values {-1: 13, 0: 26, 1: 13}; height sums {-27: 1, -25: 1, -22: 1, -18: 1, -17: 2, -16: 1, -13: 2, -12: 1, -11: 2, -8: 3, -7: 2, -6: 2, -4: 1, -3: 3, -2: 2, -1: 1, 1: 1, 2: 2, 3: 3, 4: 1, 6: 2, 7: 2, 8: 3, 11: 2, 12: 1, 13: 2, 16: 1, 17: 2, 18: 1, 22: 1, 25: 1, 27: 1}
+ class (16, 14): {'n': 60, 'neg_closed': True, 'rank': 7, 'gram': {-2: 30, -1: 420, 0: 900, 1: 420}}
+    types of the set itself (components by non-orthogonality): rank7/60roots; generated reflection subsystem: 126 roots, E7
+    ring lengths {15: 60}; f values {-2: 30, 2: 30}; sq values {14: 60}
+    W^15, W^10, W^6 fix / negate: {15: {'fixed': 60, 'negated': 0}, 10: {'fixed': 0, 'negated': 0}, 6: {'fixed': 0, 'negated': 0}}
+    <alpha,theta> values {-1: 14, 0: 32, 1: 14}; height sums {-28: 1, -23: 1, -21: 1, -19: 1, -18: 1, -17: 1, -16: 1, -14: 2, -12: 2, -11: 2, -9: 2, -8: 2, -7: 2, -6: 1, -5: 2, -4: 1, -3: 2, -2: 3, -1: 2, 1: 2, 2: 3, 3: 2, 4: 1, 5: 2, 6: 1, 7: 2, 8: 2, 9: 2, 11: 2, 12: 2, 14: 2, 16: 1, 17: 1, 18: 1, 19: 1, 21: 1, 23: 1, 28: 1}
+ class (18, 12): {'n': 50, 'neg_closed': True, 'rank': 7, 'gram': {-2: 25, -1: 270, 0: 660, 1: 270}}
+    types of the set itself (components by non-orthogonality): rank7/50roots; generated reflection subsystem: 56 roots, A7
+    ring lengths {5: 20, 15: 30}; f values {-4: 15, 0: 20, 4: 15}; sq values {12: 50}
+    W^15, W^10, W^6 fix / negate: {15: {'fixed': 50, 'negated': 0}, 10: {'fixed': 20, 'negated': 0}, 6: {'fixed': 0, 'negated': 0}}
+    <alpha,theta> values {-1: 10, 0: 30, 1: 10}; height sums {-26: 1, -22: 1, -20: 1, -17: 1, -16: 2, -14: 1, -13: 1, -12: 2, -11: 1, -10: 1, -9: 1, -7: 3, -6: 2, -5: 2, -4: 2, -3: 1, -2: 2, 2: 2, 3: 1, 4: 2, 5: 2, 6: 2, 7: 3, 9: 1, 10: 1, 11: 1, 12: 2, 13: 1, 14: 1, 16: 2, 17: 1, 20: 1, 22: 1, 26: 1}
+ class (24, 6): {'n': 10, 'neg_closed': True, 'rank': 5, 'gram': {-2: 5, -1: 20, 1: 20}}
+    types of the set itself (components by non-orthogonality): rank5/10roots; generated reflection subsystem: 30 roots, A5
+    ring lengths {5: 10}; f values {-6: 5, 6: 5}; sq values {6: 10}
+    W^15, W^10, W^6 fix / negate: {15: {'fixed': 10, 'negated': 0}, 10: {'fixed': 10, 'negated': 0}, 6: {'fixed': 0, 'negated': 0}}
+    <alpha,theta> values {-1: 1, 0: 8, 1: 1}; height sums {-21: 1, -15: 1, -10: 1, -5: 1, -1: 1, 1: 1, 5: 1, 10: 1, 15: 1, 21: 1}
+ roots with f=0 (orthogonal to b): 28 by class: {(0, 30): 2, (10, 20): 6, (18, 12): 20}
+  union [(15, 15), (0, 30)]: 54 roots; generated: 240 roots, E8
+  union [(15, 15), (10, 20)]: 58 roots; generated: 240 roots, E8
+  union [(15, 15), (10, 20), (0, 30)]: 60 roots; generated: 240 roots, E8
+  union [(15, 15), (0, 30), (10, 20), (24, 6)]: 70 roots; generated: 240 roots, E8
+  union [(10, 20), (0, 30)]: 8 roots; generated: 8 roots, A1 + A2
+  union [(10, 20), (24, 6)]: 16 roots; generated: 36 roots, A2 + A5
+  alpha*omega by class: {(0, 30): '0', (10, 20): '2/9', (14, 16): '56/225', (15, 15): '1/4', (16, 14): '56/225', (18, 12): '6/25', (24, 6): '4/25'}
+
+== 3. the six
+ six: positive-height simple roots in the simple-root basis: [[1, 1, 1, 2, 2, 1, 1, 1], [1, 1, 2, 2, 1, 1, 1, 0]] heights [10, 9] ; all six: [[-2, -2, -3, -4, -3, -2, -2, -1], [-1, -1, -2, -2, -1, -1, -1, 0], [-1, -1, -1, -2, -2, -1, -1, -1], [1, 1, 1, 2, 2, 1, 1, 1], [1, 1, 2, 2, 1, 1, 1, 0], [2, 2, 3, 4, 3, 2, 2, 1]]
+  A2(node7,node8): 6 roots; equals the six: False; six subset: False; common with the six: 0
+  A2 colour (nodes 1,3): 6 roots; equals the six: False; six subset: False; common with the six: 0
+  A3 joint (0,8,7): 12 roots; equals the six: False; six subset: False; common with the six: 0
+  A2 (0,8): 6 roots; equals the six: False; six subset: False; common with the six: 0
+  A2(node2,4): 6 roots; equals the six: False; six subset: False; common with the six: 0
+  A4 hub (1,3,4,2): 20 roots; equals the six: False; six subset: False; common with the six: 0
+ generated by the six: 6 A2
+ roots orthogonal to the six: 72 E6
+ <alpha,b> on the six: [0, 0, 0, 0, 0, 0] ; <alpha,theta>: [-1, 0, -1, 1, 0, 1]
+ nodes' inner products of six roots with simple roots p_k = <alpha,alpha_k> (rows = roots):
+     [-2, -2, -3, -4, -3, -2, -2, -1] p = [-1, 0, 0, 0, 0, 1, -1, 0]
+     [-1, -1, -2, -2, -1, -1, -1, 0] p = [0, 0, -1, 0, 1, 0, -1, 1]
+     [-1, -1, -1, -2, -2, -1, -1, -1] p = [-1, 0, 1, 0, -1, 1, 0, -1]
+     [1, 1, 1, 2, 2, 1, 1, 1] p = [1, 0, -1, 0, 1, -1, 0, 1]
+     [1, 1, 2, 2, 1, 1, 1, 0] p = [0, 0, 1, 0, -1, 0, 1, -1]
+     [2, 2, 3, 4, 3, 2, 2, 1] p = [1, 0, 0, 0, 0, -1, 1, 0]
+ C4 (carriers) order 4 ; P = s7 s8 order 3
+ C4 equals the product of s_theta, s_8, s_7 in the orders (first applied first): [(7, 8, 0)]
+ which elements map the set of six onto itself (and onto its class-mates):
+   W: six -> six: True; image classes: {(10, 20): 6}
+   P=s7s8: six -> six: False; image classes: {(14, 16): 4, (16, 14): 2}
+   C4: six -> six: False; image classes: {(16, 14): 2, (14, 16): 4}
+   W^15: six -> six: True; image classes: {(10, 20): 6}
+   W^10: six -> six: True; image classes: {(10, 20): 6}
+   W^6: six -> six: True; image classes: {(10, 20): 6}
+   W^3: six -> six: True; image classes: {(10, 20): 6}
+   s_theta: six -> six: False; image classes: {(14, 16): 4, (10, 20): 2}
+   s_1: six -> six: False; image classes: {(16, 14): 4, (10, 20): 2}
+   s_2: six -> six: True; image classes: {(10, 20): 6}
+   s_3: six -> six: False; image classes: {(10, 20): 2, (16, 14): 4}
+   s_4: six -> six: True; image classes: {(10, 20): 6}
+   s_5: six -> six: False; image classes: {(10, 20): 2, (14, 16): 4}
+   s_6: six -> six: False; image classes: {(14, 16): 4, (10, 20): 2}
+   s_7: six -> six: False; image classes: {(14, 16): 4, (10, 20): 2}
+   s_8: six -> six: False; image classes: {(10, 20): 2, (14, 16): 4}
+ for the ten and the two and the 52, is the set mapped onto itself by each reflection s_0..s_8, P, C4?
+   (0, 30): stable under ['W', 'W^15', 'W^10', 'W^6', 'W^3', 's_1', 's_3', 's_4']
+   (10, 20): stable under ['W', 'W^15', 'W^10', 'W^6', 'W^3', 's_2', 's_4']
+   (24, 6): stable under ['W', 'W^15', 'W^10', 'W^6', 'W^3']
+   (15, 15): stable under ['W', 'W^15', 'W^10', 'W^6', 'W^3']
+   (14, 16): stable under ['W', 'W^15', 'W^10', 'W^6', 'W^3']
+   (16, 14): stable under ['W', 'W^15', 'W^10', 'W^6', 'W^3']
+   (18, 12): stable under ['W', 'W^15', 'W^10', 'W^6', 'W^3']
+
+== 6. signed bits
+  (0, 30): shares of bits -1: 1/2, +1: 1/2; roots with bits of size 2: 0
+  (10, 20): shares of bits -1: 1/3, +0: 1/3, +1: 1/3; roots with bits of size 2: 0
+  (14, 16): shares of bits -2: 1/60, -1: 1/4, +0: 7/15, +1: 1/4, +2: 1/60; roots with bits of size 2: 60
+  (15, 15): shares of bits -1: 1/4, +0: 1/2, +1: 1/4; roots with bits of size 2: 0
+  (16, 14): shares of bits -1: 7/30, +0: 8/15, +1: 7/30; roots with bits of size 2: 0
+  (18, 12): shares of bits -1: 1/5, +0: 3/5, +1: 1/5; roots with bits of size 2: 0
+  (24, 6): shares of bits -1: 1/10, +0: 4/5, +1: 1/10; roots with bits of size 2: 0
+ the six: bit sequence over one day, beat (orientation, shift s with g[t]=pat[(t+s)%3], pat=(1,0,-1) for + and (-1,0,1) for -):
+    [-2, -2, -3, -4, -3, -2, -2, -1] g = [1, 0, -1, 1, 0, -1, 1, 0, -1] ... beat ('+', 0) ring 3 ring index of members: [0, 3, 4]
+    [-1, -1, -2, -2, -1, -1, -1, 0] g = [1, -1, 0, 1, -1, 0, 1, -1, 0] ... beat ('-', 2) ring 3 ring index of members: [1, 5, 2]
+    [-1, -1, -1, -2, -2, -1, -1, -1] g = [0, 1, -1, 0, 1, -1, 0, 1, -1] ... beat ('-', 1) ring 3 ring index of members: [1, 5, 2]
+    [1, 1, 1, 2, 2, 1, 1, 1] g = [0, -1, 1, 0, -1, 1, 0, -1, 1] ... beat ('+', 1) ring 3 ring index of members: [0, 3, 4]
+    [1, 1, 2, 2, 1, 1, 1, 0] g = [-1, 1, 0, -1, 1, 0, -1, 1, 0] ... beat ('+', 2) ring 3 ring index of members: [0, 3, 4]
+    [2, 2, 3, 4, 3, 2, 2, 1] g = [-1, 0, 1, -1, 0, 1, -1, 0, 1] ... beat ('-', 0) ring 3 ring index of members: [1, 5, 2]
+ action of elements on the six: root -> image (beat of image) :
+   W: [(('+', 0), ((10, 20), ('+', 1))), (('-', 2), ((10, 20), ('-', 0))), (('-', 1), ((10, 20), ('-', 2))), (('+', 1), ((10, 20), ('+', 2))), (('+', 2), ((10, 20), ('+', 0))), (('-', 0), ((10, 20), ('-', 1)))]
+   W^3: [(('+', 0), ((10, 20), ('+', 0))), (('-', 2), ((10, 20), ('-', 2))), (('-', 1), ((10, 20), ('-', 1))), (('+', 1), ((10, 20), ('+', 1))), (('+', 2), ((10, 20), ('+', 2))), (('-', 0), ((10, 20), ('-', 0)))]
+   P=s7s8: [(('+', 0), ((14, 16), None)), (('-', 2), ((14, 16), None)), (('-', 1), ((16, 14), None)), (('+', 1), ((16, 14), None)), (('+', 2), ((14, 16), None)), (('-', 0), ((14, 16), None))]
+   C4: [(('+', 0), ((16, 14), None)), (('-', 2), ((14, 16), None)), (('-', 1), ((14, 16), None)), (('+', 1), ((14, 16), None)), (('+', 2), ((14, 16), None)), (('-', 0), ((16, 14), None))]
+   s_theta: [(('+', 0), ((14, 16), None)), (('-', 2), ((10, 20), ('-', 2))), (('-', 1), ((14, 16), None)), (('+', 1), ((14, 16), None)), (('+', 2), ((10, 20), ('+', 2))), (('-', 0), ((14, 16), None))]
+   s_7: [(('+', 0), ((14, 16), None)), (('-', 2), ((14, 16), None)), (('-', 1), ((10, 20), ('-', 1))), (('+', 1), ((10, 20), ('+', 1))), (('+', 2), ((14, 16), None)), (('-', 0), ((14, 16), None))]
+   s_8: [(('+', 0), ((10, 20), ('+', 0))), (('-', 2), ((14, 16), None)), (('-', 1), ((14, 16), None)), (('+', 1), ((14, 16), None)), (('+', 2), ((14, 16), None)), (('-', 0), ((10, 20), ('-', 0)))]
+   s_1: [(('+', 0), ((16, 14), None)), (('-', 2), ((10, 20), ('-', 2))), (('-', 1), ((16, 14), None)), (('+', 1), ((16, 14), None)), (('+', 2), ((10, 20), ('+', 2))), (('-', 0), ((16, 14), None))]
+   s_3: [(('+', 0), ((10, 20), ('+', 0))), (('-', 2), ((16, 14), None)), (('-', 1), ((16, 14), None)), (('+', 1), ((16, 14), None)), (('+', 2), ((16, 14), None)), (('-', 0), ((10, 20), ('-', 0)))]
+ negation: beat of -alpha vs alpha: [(('+', 0), ('-', 0)), (('-', 2), ('+', 2)), (('-', 1), ('+', 1)), (('+', 1), ('-', 1)), (('+', 2), ('-', 2)), (('-', 0), ('+', 0))]
+ the two (0,30): g = [[1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1], [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1]]
+ the ten (24,6): bit patterns (distinct sequences up to the ring): 10 ; example [0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1]
+ 10: period 5? True ; pattern nonzero bits positions per root: [[4, 9, 14, -1], [3, 8, 13, -1], [2, 7, 12, -1], [1, 6, 11, -1], [0, 5, 10, -1], [0, 5, 10, 1], [1, 6, 11, 1], [2, 7, 12, 1], [3, 8, 13, 1], [4, 9, 14, 1]]
+
+== 4. the 52 at alpha = omega
+ f values: {-5: 6, -3: 20, 3: 20, 5: 6} ; sq values: {15: 52} ; (f,sq): {(-5, 15): 6, (-3, 15): 20, (3, 15): 20, (5, 15): 6}
+ f=0 among the 52: 0 ; all f=0 roots by class: {(0, 30): 2, (10, 20): 6, (18, 12): 20}
+ all roots by (f) -> classes (f: {class:count}):
+    f = -6 {(24, 6): 5}
+    f = -5 {(15, 15): 6}
+    f = -4 {(18, 12): 15}
+    f = -3 {(15, 15): 20}
+    f = -2 {(16, 14): 30}
+    f = -1 {(14, 16): 30}
+    f = 0 {(0, 30): 2, (10, 20): 6, (18, 12): 20}
+    f = 1 {(14, 16): 30}
+    f = 2 {(16, 14): 30}
+    f = 3 {(15, 15): 20}
+    f = 4 {(18, 12): 15}
+    f = 5 {(15, 15): 6}
+    f = 6 {(24, 6): 5}
+ all roots by (f, sq) -> class count dictionary; does (f, sq) determine the class?  True
+ single-feature separation of the 52 (feature: does a set of values give exactly the 52?)
+   f: exact separator: True; values pure-52 cover 52 of 52
+   <a,theta>: exact separator: False; values pure-52 cover 0 of 52
+   height: exact separator: False; values pure-52 cover 4 of 52
+   |f|: exact separator: True; values pure-52 cover 52 of 52
+   f mod 2: exact separator: False; values pure-52 cover 0 of 52
+   f mod 3: exact separator: False; values pure-52 cover 0 of 52
+   f mod 5: exact separator: False; values pure-52 cover 0 of 52
+   f mod 6: exact separator: False; values pure-52 cover 40 of 52
+   ring: exact separator: True; values pure-52 cover 52 of 52
+   sq: exact separator: True; values pure-52 cover 52 of 52
+   f,ring: exact separator: True; values pure-52 cover 52 of 52
+   p_1: exact separator: False; values pure-52 cover 0 of 52
+   p_2: exact separator: False; values pure-52 cover 2 of 52
+   p_3: exact separator: False; values pure-52 cover 0 of 52
+   p_4: exact separator: False; values pure-52 cover 0 of 52
+   p_5: exact separator: False; values pure-52 cover 0 of 52
+   p_6: exact separator: False; values pure-52 cover 0 of 52
+   p_7: exact separator: False; values pure-52 cover 0 of 52
+   p_8: exact separator: False; values pure-52 cover 0 of 52
+   g_t over t mod 2: exact separator: True; values pure-52 cover 52 of 52
+   number of zero bits in odd/even ticks: exact separator: True; values pure-52 cover 52 of 52
+ the 52 by kind (old labels) and reading A kinds: {'-d': 2, '-d^c': 2, '-e': 2, '-e^c': 2, '-nu': 1, '-nu^c': 1, '-u': 3, '-u^c': 3, 'Higgs_10_6': 4, 'W_boson': 2, 'd': 2, 'd^c': 2, 'e': 2, 'e^c': 2, 'leptoquark_3_2': 2, 'nu': 1, 'nu^c': 1, 'other_triplet_or_10_6': 10, 'room_carrier': 2, 'u': 3, 'u^c': 3} | {'L': 20, 'Lbar': 20, 'X': 12}
+ old-label cls totals over all 240: {'room_carrier': 12, 'matter(nu^c[4])': 1, 'matter(e^c[4])': 1, 'matter(d[4])': 3, 'matter(u[4])': 3, 'matter(u^c[4])': 3, 'matter(d^c[4])': 3, 'other_triplet_or_10_6': 56, 'matter(e[4])': 1, 'Higgs_10_6': 24, 'matter(-nu[-3])': 1, 'matter(-nu[-2])': 1, 'matter(-nu[-1])': 1, 'matter(nu[4])': 1, 'matter(-e[-3])': 1, 'matter(-e[-2])': 1, 'matter(-e[-1])': 1, 'matter(-d^c[-3])': 3, 'matter(-d^c[-2])': 3, 'matter(-d^c[-1])': 3, 'matter(-u^c[-3])': 3, 'matter(-u^c[-2])': 3, 'matter(-u^c[-1])': 3, 'matter(-u[-3])': 3, 'matter(-u[-2])': 3, 'matter(-u[-1])': 3, 'leptoquark_3_2': 12, 'matter(-d[-3])': 3, 'matter(-d[-2])': 3, 'matter(-d[-1])': 3, 'gluon': 6, 'W_boson': 2, 'matter(-e^c[-3])': 1, 'matter(-e^c[-2])': 1, 'matter(-e^c[-1])': 1, 'matter(-nu^c[-3])': 1, 'matter(-nu^c[-2])': 1, 'matter(-nu^c[-1])': 1, 'matter(nu^c[1])': 1, 'matter(nu^c[2])': 1, 'matter(nu^c[3])': 1, 'matter(e^c[1])': 1, 'matter(e^c[2])': 1, 'matter(e^c[3])': 1, 'matter(d[1])': 3, 'matter(d[2])': 3, 'matter(d[3])': 3, 'matter(u[1])': 3, 'matter(u[2])': 3, 'matter(u[3])': 3, 'matter(u^c[1])': 3, 'matter(u^c[2])': 3, 'matter(u^c[3])': 3, 'matter(d^c[1])': 3, 'matter(d^c[2])': 3, 'matter(d^c[3])': 3, 'matter(e[1])': 1, 'matter(e[2])': 1, 'matter(e[3])': 1, 'matter(-nu[-4])': 1, 'matter(nu[1])': 1, 'matter(nu[2])': 1, 'matter(nu[3])': 1, 'matter(-e[-4])': 1, 'matter(-d^c[-4])': 3, 'matter(-u^c[-4])': 3, 'matter(-u[-4])': 3, 'matter(-d[-4])': 3, 'matter(-e^c[-4])': 1, 'matter(-nu^c[-4])': 1}
+   cls room_carrier: by (E,Q) {(14, 16): 6, (15, 15): 2, (16, 14): 4}
+   cls matter(nu^c[4]): by (E,Q) {(18, 12): 1}
+   cls matter(e^c[4]): by (E,Q) {(15, 15): 1}
+   cls matter(d[4]): by (E,Q) {(14, 16): 2, (15, 15): 1}
+   cls matter(u[4]): by (E,Q) {(16, 14): 1, (18, 12): 1, (24, 6): 1}
+   cls matter(u^c[4]): by (E,Q) {(16, 14): 2, (18, 12): 1}
+   cls matter(d^c[4]): by (E,Q) {(14, 16): 2, (15, 15): 1}
+   cls other_triplet_or_10_6: by (E,Q) {(10, 20): 2, (14, 16): 10, (15, 15): 10, (16, 14): 16, (18, 12): 14, (24, 6): 4}
+   cls matter(e[4]): by (E,Q) {(15, 15): 1}
+   cls Higgs_10_6: by (E,Q) {(0, 30): 2, (14, 16): 8, (15, 15): 4, (16, 14): 6, (18, 12): 4}
+   cls matter(-nu[-3]): by (E,Q) {(14, 16): 1}
+   cls matter(-nu[-2]): by (E,Q) {(16, 14): 1}
+   cls matter(-nu[-1]): by (E,Q) {(15, 15): 1}
+   cls matter(nu[4]): by (E,Q) {(18, 12): 1}
+   cls matter(-e[-3]): by (E,Q) {(18, 12): 1}
+   cls matter(-e[-2]): by (E,Q) {(15, 15): 1}
+   cls matter(-e[-1]): by (E,Q) {(24, 6): 1}
+   cls matter(-d^c[-3]): by (E,Q) {(10, 20): 1, (16, 14): 2}
+   cls matter(-d^c[-2]): by (E,Q) {(14, 16): 2, (15, 15): 1}
+   cls matter(-d^c[-1]): by (E,Q) {(16, 14): 1, (18, 12): 2}
+   cls matter(-u^c[-3]): by (E,Q) {(14, 16): 2, (15, 15): 1}
+   cls matter(-u^c[-2]): by (E,Q) {(10, 20): 1, (16, 14): 1, (18, 12): 1}
+   cls matter(-u^c[-1]): by (E,Q) {(14, 16): 1, (15, 15): 2}
+   cls matter(-u[-3]): by (E,Q) {(14, 16): 1, (15, 15): 2}
+   cls matter(-u[-2]): by (E,Q) {(16, 14): 1, (18, 12): 2}
+   cls matter(-u[-1]): by (E,Q) {(14, 16): 2, (15, 15): 1}
+   cls leptoquark_3_2: by (E,Q) {(14, 16): 4, (15, 15): 2, (16, 14): 2, (18, 12): 2, (24, 6): 2}
+   cls matter(-d[-3]): by (E,Q) {(16, 14): 2, (18, 12): 1}
+   cls matter(-d[-2]): by (E,Q) {(14, 16): 2, (15, 15): 1}
+   cls matter(-d[-1]): by (E,Q) {(16, 14): 1, (18, 12): 2}
+   cls gluon: by (E,Q) {(16, 14): 4, (18, 12): 2}
+   cls W_boson: by (E,Q) {(15, 15): 2}
+   cls matter(-e^c[-3]): by (E,Q) {(18, 12): 1}
+   cls matter(-e^c[-2]): by (E,Q) {(15, 15): 1}
+   cls matter(-e^c[-1]): by (E,Q) {(16, 14): 1}
+   cls matter(-nu^c[-3]): by (E,Q) {(15, 15): 1}
+   cls matter(-nu^c[-2]): by (E,Q) {(16, 14): 1}
+   cls matter(-nu^c[-1]): by (E,Q) {(14, 16): 1}
+   cls matter(nu^c[1]): by (E,Q) {(14, 16): 1}
+   cls matter(nu^c[2]): by (E,Q) {(16, 14): 1}
+   cls matter(nu^c[3]): by (E,Q) {(15, 15): 1}
+   cls matter(e^c[1]): by (E,Q) {(16, 14): 1}
+   cls matter(e^c[2]): by (E,Q) {(15, 15): 1}
+   cls matter(e^c[3]): by (E,Q) {(18, 12): 1}
+   cls matter(d[1]): by (E,Q) {(16, 14): 1, (18, 12): 2}
+   cls matter(d[2]): by (E,Q) {(14, 16): 2, (15, 15): 1}
+   cls matter(d[3]): by (E,Q) {(16, 14): 2, (18, 12): 1}
+   cls matter(u[1]): by (E,Q) {(14, 16): 2, (15, 15): 1}
+   cls matter(u[2]): by (E,Q) {(16, 14): 1, (18, 12): 2}
+   cls matter(u[3]): by (E,Q) {(14, 16): 1, (15, 15): 2}
+   cls matter(u^c[1]): by (E,Q) {(14, 16): 1, (15, 15): 2}
+   cls matter(u^c[2]): by (E,Q) {(10, 20): 1, (16, 14): 1, (18, 12): 1}
+   cls matter(u^c[3]): by (E,Q) {(14, 16): 2, (15, 15): 1}
+   cls matter(d^c[1]): by (E,Q) {(16, 14): 1, (18, 12): 2}
+   cls matter(d^c[2]): by (E,Q) {(14, 16): 2, (15, 15): 1}
+   cls matter(d^c[3]): by (E,Q) {(10, 20): 1, (16, 14): 2}
+   cls matter(e[1]): by (E,Q) {(24, 6): 1}
+   cls matter(e[2]): by (E,Q) {(15, 15): 1}
+   cls matter(e[3]): by (E,Q) {(18, 12): 1}
+   cls matter(-nu[-4]): by (E,Q) {(18, 12): 1}
+   cls matter(nu[1]): by (E,Q) {(15, 15): 1}
+   cls matter(nu[2]): by (E,Q) {(16, 14): 1}
+   cls matter(nu[3]): by (E,Q) {(14, 16): 1}
+   cls matter(-e[-4]): by (E,Q) {(15, 15): 1}
+   cls matter(-d^c[-4]): by (E,Q) {(14, 16): 2, (15, 15): 1}
+   cls matter(-u^c[-4]): by (E,Q) {(16, 14): 2, (18, 12): 1}
+   cls matter(-u[-4]): by (E,Q) {(16, 14): 1, (18, 12): 1, (24, 6): 1}
+   cls matter(-d[-4]): by (E,Q) {(14, 16): 2, (15, 15): 1}
+   cls matter(-e^c[-4]): by (E,Q) {(15, 15): 1}
+   cls matter(-nu^c[-4]): by (E,Q) {(18, 12): 1}
+
+== 5. is N = E/Q or alpha*omega constant on a group? (old labels)
+   kind (name or gauge cls): groups 22 (sizes {12: 10, 4: 8, 56: 1, 24: 1, 6: 1, 2: 1}); (E,Q) [hence N] constant on 1; alpha*omega constant on 1
+   matter: kind: groups 16 (sizes {4: 8, 12: 8}); (E,Q) [hence N] constant on 0; alpha*omega constant on 0
+   matter: copy: groups 8 (sizes {16: 8}); (E,Q) [hence N] constant on 0; alpha*omega constant on 0
+   matter: (kind, copy): groups 64 (sizes {1: 32, 3: 32}); (E,Q) [hence N] constant on 32; alpha*omega constant on 32
+   colour multiplet (kind,copy,T3,Y): groups 64 (sizes {1: 32, 3: 32}); (E,Q) [hence N] constant on 32; alpha*omega constant on 32
+   weak doublet (copy, colour wire, Y, BL): groups 96 (sizes {1: 64, 2: 32}); (E,Q) [hence N] constant on 64; alpha*omega constant on 72
+   W-ring: groups 23 (sizes {30: 2, 15: 6, 10: 4, 6: 2, 3: 2, 5: 6, 2: 1}); (E,Q) [hence N] constant on 23; alpha*omega constant on 23
+   electric charge Q: groups 9 (sizes {46: 1, 16: 2, 48: 2, 30: 2, 3: 2}); (E,Q) [hence N] constant on 0; alpha*omega constant on 0
+   (Q, copy) matter: groups 56 (sizes {2: 8, 1: 16, 3: 32}); (E,Q) [hence N] constant on 20; alpha*omega constant on 20
+   gauge: cls: groups 6 (sizes {12: 2, 56: 1, 24: 1, 6: 1, 2: 1}); (E,Q) [hence N] constant on 1; alpha*omega constant on 1
+   reading A: kind: groups 14 (sizes {30: 4, 20: 3, 15: 2, 12: 1, 6: 1, 5: 2, 2: 1}); (E,Q) [hence N] constant on 14; alpha*omega constant on 14
+   reading A: (kind,Q): groups 22 (sizes {15: 6, 30: 2, 10: 4, 3: 4, 6: 1, 5: 2, 20: 1, 1: 2}); (E,Q) [hence N] constant on 22; alpha*omega constant on 22
+   reading A: (kind, colour, wk): groups 15 (sizes {30: 4, 20: 3, 15: 2, 6: 3, 5: 2, 2: 1}); (E,Q) [hence N] constant on 15; alpha*omega constant on 15
+   reading A: (kind, Q, place): groups 127 (sizes {3: 54, 1: 72, 6: 1}); (E,Q) [hence N] constant on 127; alpha*omega constant on 127
+ (E,Q) per old-label gauge root (kinds with spread):
+   room_carrier:  {((14, 16), -1): 3, ((14, 16), 1): 3, ((15, 15), -3): 1, ((15, 15), 3): 1, ((16, 14), -2): 2, ((16, 14), 2): 2}
+   matter(nu^c[4]):  {}
+   matter(e^c[4]):  {}
+   matter(d[4]):  {}
+   matter(u[4]):  {}
+   matter(u^c[4]):  {}
+   matter(d^c[4]):  {}
+   other_triplet_or_10_6:  {((10, 20), 0): 2, ((14, 16), -1): 5, ((14, 16), 1): 5, ((15, 15), -5): 2, ((15, 15), -3): 3, ((15, 15), 3): 3, ((15, 15), 5): 2, ((16, 14), -2): 8, ((16, 14), 2): 8, ((18, 12), -4): 4, ((18, 12), 0): 6, ((18, 12), 4): 4, ((24, 6), -6): 2, ((24, 6), 6): 2}
+   matter(e[4]):  {}
+   Higgs_10_6:  {((0, 30), 0): 2, ((14, 16), -1): 4, ((14, 16), 1): 4, ((15, 15), -3): 2, ((15, 15), 3): 2, ((16, 14), -2): 3, ((16, 14), 2): 3, ((18, 12), -4): 1, ((18, 12), 0): 2, ((18, 12), 4): 1}
+   matter(-nu[-3]):  {}
+   matter(-nu[-2]):  {}
+   matter(-nu[-1]):  {}
+   matter(nu[4]):  {}
+   matter(-e[-3]):  {}
+   matter(-e[-2]):  {}
+   matter(-e[-1]):  {}
+   matter(-d^c[-3]):  {}
+   matter(-d^c[-2]):  {}
+   matter(-d^c[-1]):  {}
+   matter(-u^c[-3]):  {}
+   matter(-u^c[-2]):  {}
+   matter(-u^c[-1]):  {}
+   matter(-u[-3]):  {}
+   matter(-u[-2]):  {}
+   matter(-u[-1]):  {}
+   leptoquark_3_2:  {((14, 16), -1): 2, ((14, 16), 1): 2, ((15, 15), -3): 1, ((15, 15), 3): 1, ((16, 14), -2): 1, ((16, 14), 2): 1, ((18, 12), -4): 1, ((18, 12), 4): 1, ((24, 6), -6): 1, ((24, 6), 6): 1}
+   matter(-d[-3]):  {}
+   matter(-d[-2]):  {}
+   matter(-d[-1]):  {}
+   gluon:  {((16, 14), -2): 2, ((16, 14), 2): 2, ((18, 12), -4): 1, ((18, 12), 4): 1}
+   W_boson:  {((15, 15), -3): 1, ((15, 15), 3): 1}
+   matter(-e^c[-3]):  {}
+   matter(-e^c[-2]):  {}
+   matter(-e^c[-1]):  {}
+   matter(-nu^c[-3]):  {}
+   matter(-nu^c[-2]):  {}
+   matter(-nu^c[-1]):  {}
+   matter(nu^c[1]):  {}
+   matter(nu^c[2]):  {}
+   matter(nu^c[3]):  {}
+   matter(e^c[1]):  {}
+   matter(e^c[2]):  {}
+   matter(e^c[3]):  {}
+   matter(d[1]):  {}
+   matter(d[2]):  {}
+   matter(d[3]):  {}
+   matter(u[1]):  {}
+   matter(u[2]):  {}
+   matter(u[3]):  {}
+   matter(u^c[1]):  {}
+   matter(u^c[2]):  {}
+   matter(u^c[3]):  {}
+   matter(d^c[1]):  {}
+   matter(d^c[2]):  {}
+   matter(d^c[3]):  {}
+   matter(e[1]):  {}
+   matter(e[2]):  {}
+   matter(e[3]):  {}
+   matter(-nu[-4]):  {}
+   matter(nu[1]):  {}
+   matter(nu[2]):  {}
+   matter(nu[3]):  {}
+   matter(-e[-4]):  {}
+   matter(-d^c[-4]):  {}
+   matter(-u^c[-4]):  {}
+   matter(-u[-4]):  {}
+   matter(-d[-4]):  {}
+   matter(-e^c[-4]):  {}
+   matter(-nu^c[-4]):  {}
+
+== 7. the nine reflections
+ marks (Kac labels): {1: 2, 2: 3, 3: 4, 4: 6, 5: 5, 6: 4, 7: 3, 8: 2, 0: 1} ; sum of squares: 120
+ s_0: root theta: class (14, 16), bits [-1, 0, 0, 0, 0, 1, -1, 0, 0, 1, -1, 1, -1, 0, 1, 0, -1, 1, -1, 1, 0, 0, -1, 1, 0, 0, 0, 0, -1, 2], c_k=<alpha,b>=1, storey E9, mark 1, kind(old) room_carrier, ring 30
+     class->class counts: (0, 30)->{(14, 16): 2}; (10, 20)->{(10, 20): 2, (14, 16): 4}; (14, 16)->{(0, 30): 2, (10, 20): 4, (14, 16): 30, (16, 14): 16, (18, 12): 8}; (15, 15)->{(15, 15): 26, (16, 14): 12, (18, 12): 12, (24, 6): 2}; (16, 14)->{(14, 16): 16, (15, 15): 12, (16, 14): 32}; (18, 12)->{(14, 16): 8, (15, 15): 12, (18, 12): 30}; (24, 6)->{(15, 15): 2, (24, 6): 8}
+     classes preserved set-wise: []; roots fixed by s_k: 126; E-count preserved root by root: 128/240
+ s_1: root alpha_1: class (16, 14), bits [0, -1, 1, 0, -1, 1, -1, 0, 1, -1, 0, 0, 0, 0, 0, 0, -1, 1, 0, -1, 1, -1, 0, 1, -1, 0, 0, 0, 0, 0], c_k=<alpha,b>=-2, storey E1, mark 2, kind(old) gluon, ring 15
+     class->class counts: (0, 30)->{(0, 30): 2}; (10, 20)->{(10, 20): 2, (16, 14): 4}; (14, 16)->{(14, 16): 48, (15, 15): 12}; (15, 15)->{(14, 16): 12, (15, 15): 40}; (16, 14)->{(10, 20): 4, (16, 14): 32, (18, 12): 24}; (18, 12)->{(16, 14): 24, (18, 12): 22, (24, 6): 4}; (24, 6)->{(18, 12): 4, (24, 6): 6}
+     classes preserved set-wise: [(0, 30)]; roots fixed by s_k: 126; E-count preserved root by root: 152/240
+ s_2: root alpha_2: class (15, 15), bits [-1, 1, -1, 1, -1, 0, 0, 0, 0, 0, -1, 1, -1, 1, -1, 0, 0, 0, 0, 0, -1, 1, -1, 1, -1, 0, 0, 0, 0, 0], c_k=<alpha,b>=-3, storey E2, mark 3, kind(old) W_boson, ring 10
+     class->class counts: (0, 30)->{(15, 15): 2}; (10, 20)->{(10, 20): 6}; (14, 16)->{(14, 16): 30, (16, 14): 18, (18, 12): 12}; (15, 15)->{(0, 30): 2, (15, 15): 26, (16, 14): 6, (18, 12): 12, (24, 6): 6}; (16, 14)->{(14, 16): 18, (15, 15): 6, (16, 14): 36}; (18, 12)->{(14, 16): 12, (15, 15): 12, (18, 12): 26}; (24, 6)->{(15, 15): 6, (24, 6): 4}
+     classes preserved set-wise: [(10, 20)]; roots fixed by s_k: 126; E-count preserved root by root: 128/240
+ s_3: root alpha_3: class (16, 14), bits [-1, 1, 0, -1, 1, -1, 0, 1, -1, 0, 0, 0, 0, 0, 0, -1, 1, 0, -1, 1, -1, 0, 1, -1, 0, 0, 0, 0, 0, 0], c_k=<alpha,b>=-2, storey E3, mark 4, kind(old) gluon, ring 15
+     class->class counts: (0, 30)->{(0, 30): 2}; (10, 20)->{(10, 20): 2, (16, 14): 4}; (14, 16)->{(14, 16): 48, (15, 15): 12}; (15, 15)->{(14, 16): 12, (15, 15): 40}; (16, 14)->{(10, 20): 4, (16, 14): 32, (18, 12): 24}; (18, 12)->{(16, 14): 24, (18, 12): 22, (24, 6): 4}; (24, 6)->{(18, 12): 4, (24, 6): 6}
+     classes preserved set-wise: [(0, 30)]; roots fixed by s_k: 126; E-count preserved root by root: 152/240
+ s_4: root alpha_4: class (24, 6), bits [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0], c_k=<alpha,b>=6, storey E4, mark 6, kind(old) leptoquark_3_2, ring 5
+     class->class counts: (0, 30)->{(0, 30): 2}; (10, 20)->{(10, 20): 6}; (14, 16)->{(14, 16): 48, (15, 15): 12}; (15, 15)->{(14, 16): 12, (15, 15): 40}; (16, 14)->{(16, 14): 36, (18, 12): 24}; (18, 12)->{(16, 14): 24, (18, 12): 18, (24, 6): 8}; (24, 6)->{(18, 12): 8, (24, 6): 2}
+     classes preserved set-wise: [(0, 30), (10, 20)]; roots fixed by s_k: 126; E-count preserved root by root: 152/240
+ s_5: root alpha_5: class (14, 16), bits [0, -1, 1, 0, 0, -1, 1, -1, 1, 0, -1, 0, 1, -1, 1, -1, 0, 0, 1, -1, 0, 0, 0, 0, 1, -2, 1, 0, 0, 0], c_k=<alpha,b>=-1, storey E5, mark 5, kind(old) other_triplet_or_10_6, ring 30
+     class->class counts: (0, 30)->{(14, 16): 2}; (10, 20)->{(10, 20): 2, (14, 16): 4}; (14, 16)->{(0, 30): 2, (10, 20): 4, (14, 16): 30, (16, 14): 16, (18, 12): 8}; (15, 15)->{(15, 15): 26, (16, 14): 12, (18, 12): 12, (24, 6): 2}; (16, 14)->{(14, 16): 16, (15, 15): 12, (16, 14): 32}; (18, 12)->{(14, 16): 8, (15, 15): 12, (18, 12): 30}; (24, 6)->{(15, 15): 2, (24, 6): 8}
+     classes preserved set-wise: []; roots fixed by s_k: 126; E-count preserved root by root: 128/240
+ s_6: root alpha_6: class (14, 16), bits [0, 0, -1, 1, 0, 0, -1, 1, -1, 1, 0, -1, 0, 1, -1, 1, -1, 0, 0, 1, -1, 0, 0, 0, 0, 1, -2, 1, 0, 0], c_k=<alpha,b>=-1, storey E6, mark 4, kind(old) nu^c, ring 30
+     class->class counts: (0, 30)->{(14, 16): 2}; (10, 20)->{(10, 20): 2, (14, 16): 4}; (14, 16)->{(0, 30): 2, (10, 20): 4, (14, 16): 30, (16, 14): 16, (18, 12): 8}; (15, 15)->{(15, 15): 26, (16, 14): 12, (18, 12): 12, (24, 6): 2}; (16, 14)->{(14, 16): 16, (15, 15): 12, (16, 14): 32}; (18, 12)->{(14, 16): 8, (15, 15): 12, (18, 12): 30}; (24, 6)->{(15, 15): 2, (24, 6): 8}
+     classes preserved set-wise: []; roots fixed by s_k: 126; E-count preserved root by root: 128/240
+ s_7: root alpha_7: class (14, 16), bits [0, 0, 0, -1, 1, 0, 0, -1, 1, -1, 1, 0, -1, 0, 1, -1, 1, -1, 0, 0, 1, -1, 0, 0, 0, 0, 1, -2, 1, 0], c_k=<alpha,b>=-1, storey E7, mark 3, kind(old) room_carrier, ring 30
+     class->class counts: (0, 30)->{(14, 16): 2}; (10, 20)->{(10, 20): 2, (14, 16): 4}; (14, 16)->{(0, 30): 2, (10, 20): 4, (14, 16): 30, (16, 14): 16, (18, 12): 8}; (15, 15)->{(15, 15): 26, (16, 14): 12, (18, 12): 12, (24, 6): 2}; (16, 14)->{(14, 16): 16, (15, 15): 12, (16, 14): 32}; (18, 12)->{(14, 16): 8, (15, 15): 12, (18, 12): 30}; (24, 6)->{(15, 15): 2, (24, 6): 8}
+     classes preserved set-wise: []; roots fixed by s_k: 126; E-count preserved root by root: 128/240
+ s_8: root alpha_8: class (14, 16), bits [0, 0, 0, 0, -1, 1, 0, 0, -1, 1, -1, 1, 0, -1, 0, 1, -1, 1, -1, 0, 0, 1, -1, 0, 0, 0, 0, 1, -2, 1], c_k=<alpha,b>=-1, storey E8, mark 2, kind(old) room_carrier, ring 30
+     class->class counts: (0, 30)->{(14, 16): 2}; (10, 20)->{(10, 20): 2, (14, 16): 4}; (14, 16)->{(0, 30): 2, (10, 20): 4, (14, 16): 30, (16, 14): 16, (18, 12): 8}; (15, 15)->{(15, 15): 26, (16, 14): 12, (18, 12): 12, (24, 6): 2}; (16, 14)->{(14, 16): 16, (15, 15): 12, (16, 14): 32}; (18, 12)->{(14, 16): 8, (15, 15): 12, (18, 12): 30}; (24, 6)->{(15, 15): 2, (24, 6): 8}
+     classes preserved set-wise: []; roots fixed by s_k: 126; E-count preserved root by root: 128/240
+ check mark*...: <alpha_k, b> list c_1..c_8: [-2, -3, -2, 6, -1, -1, -1, -1] ; <theta,b> = 1 ; sum_k mark_k c_k over 0..8 with c_0 = <theta,b>(minus?): 2
+done

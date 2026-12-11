@@ -1,0 +1,1 @@
+'Physics.Attach.Batch27.ColourlessHasNoRippleOfThree.colourless_has_no_ripple_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]

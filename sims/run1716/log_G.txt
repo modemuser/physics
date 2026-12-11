@@ -1,0 +1,12 @@
+C tol 0.02 triples (low,mid,high) with all 3 ratios at guides: 1 [(11, 20, 28, 207.8125, 16.734315789473683, 3477.6)]
+C tol 0.01 triples (low,mid,high) with all 3 ratios at guides: 1 [(11, 20, 28, 207.8125, 16.734315789473683, 3477.6)]
+C tol 0.005 triples (low,mid,high) with all 3 ratios at guides: 0 []
+W tol 0.02 triples (low,mid,high) with all 3 ratios at guides: 1 [(11, 20, 28, 207.8125, 16.734315789473683, 3477.6)]
+W tol 0.01 triples (low,mid,high) with all 3 ratios at guides: 1 [(11, 20, 28, 207.8125, 16.734315789473683, 3477.6)]
+W tol 0.005 triples (low,mid,high) with all 3 ratios at guides: 0 []
+null (30 log-uniform values) tol 0.02 mean triples per sequence 0.06375 over 4000
+null (30 log-uniform values) tol 0.01 mean triples per sequence 0.01800 over 4000
+null (30 log-uniform values) tol 0.005 mean triples per sequence 0.00275 over 4000
+null jitter +-30% of C values tol 0.02 mean triples 0.07350
+null jitter +-30% of C values tol 0.01 mean triples 0.01850
+null jitter +-30% of C values tol 0.005 mean triples 0.00500

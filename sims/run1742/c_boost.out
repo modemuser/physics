@@ -1,0 +1,31 @@
+exact amplitude walk (run 1704 form, q=1): cos w = cos mu cos k, so m_k = mu at every k and ratios fixed: by construction.
+dealt: m_k = arccos(cos w/cos k), w from the exact Floquet product (branch tracked by continuity in k), compared with q mu; rel = m_k/(q mu) - 1
+q=2/3:
+  e   mu=0.000114  rel(k=.05,.1,.2,.4) = [-0.000836 -0.003373 -0.013985 -0.065505]  min branch gap/spacing 0.00
+  mu  mu=0.023565  rel(k=.05,.1,.2,.4) = [-0.000836 -0.003373 -0.013987 -0.065512]  min branch gap/spacing 0.03
+  tau mu=0.396321  rel(k=.05,.1,.2,.4) = [-0.000861 -0.003476 -0.014413 -0.067495]  min branch gap/spacing 0.50
+q=1/2:
+  e   mu=0.000114  rel(k=.05,.1,.2,.4) = [-0.001253 -0.005046 -0.020761 -0.093774]  min branch gap/spacing 0.00
+  mu  mu=0.023565  rel(k=.05,.1,.2,.4) = [-0.001253 -0.005046 -0.020762 -0.093778]  min branch gap/spacing 0.02
+  tau mu=0.396321  rel(k=.05,.1,.2,.4) = [-0.001269 -0.005113 -0.021029 -0.094847]  min branch gap/spacing 0.25
+q=2/9:
+  e   mu=0.000114  rel(k=.05,.1,.2,.4) = [-0.008415 -0.034697 -0.160237 -1.      ]  min branch gap/spacing 0.00
+  mu  mu=0.023565  rel(k=.05,.1,.2,.4) = [-0.008415 -0.034699 -0.160244 -1.      ]  min branch gap/spacing 0.01
+  tau mu=0.396321  rel(k=.05,.1,.2,.4) = [-0.008523 -0.035135 -0.162156 -1.      ]  min branch gap/spacing 0.09
+q=1/3:
+  e   mu=0.000114  rel(k=.05,.1,.2,.4) = [-0.003347 -0.01356  -0.057184 -0.297775]  min branch gap/spacing 0.00
+  mu  mu=0.023565  rel(k=.05,.1,.2,.4) = [-0.003347 -0.01356  -0.057187 -0.297783]  min branch gap/spacing 0.02
+  tau mu=0.396321  rel(k=.05,.1,.2,.4) = [-0.003387 -0.013717 -0.057811 -0.299992]  min branch gap/spacing 0.25
+
+mass ratios from m_k at k=0.2 vs k->0 (q=2/3,1/2,2/9):
+ q=2/3: mu/e 206.772 -> 206.772   tau/mu 16.8180 -> 16.8108   (k=0 values 206.77, 16.818)
+ q=1/2: mu/e 206.772 -> 206.772   tau/mu 16.8180 -> 16.8135   (k=0 values 206.77, 16.818)
+ q=2/9: mu/e 206.772 -> 206.771   tau/mu 16.8180 -> 16.7797   (k=0 values 206.77, 16.818)
+
+artefact scaling, q=1/2, k=0.2: rel vs mu
+  mu=0.01 rel=-2.076e-02 rel/mu=-2.076
+  mu=0.02 rel=-2.076e-02 rel/mu=-1.038
+  mu=0.04 rel=-2.076e-02 rel/mu=-0.519
+  mu=0.08 rel=-2.077e-02 rel/mu=-0.260
+  mu=0.16 rel=-2.080e-02 rel/mu=-0.130
+  mu=0.32 rel=-2.093e-02 rel/mu=-0.065

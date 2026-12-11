@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>run2143: three thirds a tick, pixels acting one way</title>
+<style>body{font:14px system-ui;margin:2em;max-width:1200px}td,th{padding:3px 10px;border-bottom:1px solid #ddd;vertical-align:top;text-align:left}
+.basic{color:#555}.damage{color:#06c}.hand{color:#080}.classes{color:#850}.carrier{color:#a40}.glider{color:#a04}.SQ3b{color:#c00;font-weight:600}</style>
+<h2>run2143: three thirds a tick, the pixel at x + d acts one way on x (a put-in)</h2>
+<p>Arms: Q2 (run 2142's quadrant case), SQ3a / SQ3b (square plate, three of four directions), TRI123 / TRI132 (triangular plate, two orders;
+B = the mirrored partition), BCC3 / BCC4c / BCC4p (the links' own net; m = the other partition). Fed by progress.json (reloads every 2 s;
+serve the folder, e.g. <code>python -m http.server</code>, or read progress.json). Details: lab_notes.md, results.json.</p>
+<table id="t"></table>
+<script>
+async function load(){try{const r=await fetch('progress.json?'+Date.now());const p=await r.json();
+const t=document.getElementById('t');t.innerHTML='<tr><th>at</th><th>s</th><th>measure</th><th>stage</th><th>result</th></tr>'+
+p.stages.map(s=>`<tr><td>${s.at}</td><td>${s.secs}</td><td class="${s.arm.split(' ')[0]}">${s.arm}</td><td>${s.stage}</td><td>${s.info}</td></tr>`).join('');}catch(e){}}
+load();setInterval(load,2000);
+</script>

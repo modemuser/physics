@@ -1,0 +1,100 @@
+{
+ "A": {
+  "W0=1,nothing=True": {
+   "dimension": 1,
+   "square_is_kept": true,
+   "unknowns": 36,
+   "equations": 123
+  },
+  "W0=1,nothing=False": {
+   "dimension": 2,
+   "square_is_kept": true,
+   "unknowns": 36,
+   "equations": 119
+  },
+  "W0=2,nothing=True": {
+   "dimension": 1,
+   "square_is_kept": true,
+   "unknowns": 67,
+   "equations": 409
+  },
+  "W0=2,nothing=False": {
+   "dimension": 2,
+   "square_is_kept": true,
+   "unknowns": 67,
+   "equations": 404
+  },
+  "W0=3,nothing=True": {
+   "dimension": 1,
+   "square_is_kept": true,
+   "unknowns": 98,
+   "equations": 863
+  },
+  "W0=3,nothing=False": {
+   "dimension": 2,
+   "square_is_kept": true,
+   "unknowns": 98,
+   "equations": 859
+  }
+ },
+ "B": {
+  "levels=(1, 2, 4),order_symmetric=False": {
+   "unknowns": 22,
+   "equations": 28,
+   "dimension": 5,
+   "dimension_seen_below_top": 1
+  },
+  "levels=(1, 2, 4),order_symmetric=True": {
+   "unknowns": 10,
+   "equations": 15,
+   "dimension": 1,
+   "dimension_seen_below_top": 1
+  },
+  "levels=(1, 2, 4, 8),order_symmetric=False": {
+   "unknowns": 278,
+   "equations": 354,
+   "dimension": 79,
+   "dimension_seen_below_top": 3
+  },
+  "levels=(1, 2, 4, 8),order_symmetric=True": {
+   "unknowns": 19,
+   "equations": 41,
+   "dimension": 1,
+   "dimension_seen_below_top": 1
+  },
+  "levels=(2, 4, 8),order_symmetric=False": {
+   "unknowns": 276,
+   "equations": 350,
+   "dimension": 79,
+   "dimension_seen_below_top": 3
+  },
+  "levels=(2, 4, 8),order_symmetric=True": {
+   "unknowns": 17,
+   "equations": 37,
+   "dimension": 1,
+   "dimension_seen_below_top": 1
+  }
+ },
+ "witness_W4": {
+  "violations": 0,
+  "least_value_at_t=1/8": "0",
+  "values_t=1/8": {
+   "0000": "4",
+   "0001": "3/2",
+   "0010": "1/2",
+   "0011": "0",
+   "0100": "3/2",
+   "0101": "0",
+   "0110": "0",
+   "0111": "1/2",
+   "1000": "1/2",
+   "1001": "0",
+   "1010": "0",
+   "1011": "3/2",
+   "1100": "0",
+   "1101": "1/2",
+   "1110": "3/2",
+   "1111": "4"
+  }
+ }
+}

@@ -1,0 +1,189 @@
+Run 1968. Picture A (a joining root on a pair of places) and picture B (lifted mirrors) at once. Exact; tick's-frame labels; one colour; bracket sign: the standard choice.
+v: amount on the joining root (on its opposite for the up type, the conjugate on the root for down and lepton). Kept sectors (run 1966): Q, e^c: i and 1; u^c, five-bars: -i and 1.
+
+=== 1. One mirror, the joining root on {4,X} ===
+  --- mirror 1~2 (inside the three); generations kept (Q, e^c): ['(1~2)', '3', '4', 'X']; five-bars kept: ['12', '(13~23)', '(14~24)', '(1X~2X)', '34', '3X', '4X']
+      the mirror on the joining root's vector: Lb04X -> +1 Lb04X; fixed: True; amounts fixed by the mirror: ['12', '34', '3X', '4X']
+      v alone:
+         up mass^2: x**2*(-v**2 + x)**2 = 0, rank 2; Q with a term: ['4', 'X'], u^c with a term: ['4', 'X']
+         down mass^2: x**2*(-v**2 + x)**2 = 0, rank 2; Q with a term: ['(1~2)', '3'], five-bars with a term: ['12', '(13~23)']
+         lepton mass^2: x**2*(-v**2 + x)**2 = 0, rank 2; e^c with a term: ['(1~2)', '3'];  lepton = down: True
+         up table, sizes (rows ['(1~2)', '3', '4', 'X']): [['0', '0', '0', '0'], ['0', '0', '0', '0'], ['0', '0', '0', 'Abs(v)'], ['0', '0', 'Abs(v)', '0']]
+         down table, sizes (columns ['12', '(13~23)', '(14~24)', '(1X~2X)', '34', '3X', '4X']): [['0', 'Abs(v)', '0', '0', '0', '0', '0'], ['Abs(v)', '0', '0', '0', '0', '0', '0'], ['0', '0', '0', '0', '0', '0', '0'], ['0', '0', '0', '0', '0', '0', '0']]
+      v and a on the mirror's pair:
+         up mass^2: x*(-a**2 + x)*(-v**2 + x)**2 = 0, rank 3; Q with a term: ['(1~2)', '4', 'X'], u^c with a term: ['(1~2)', '4', 'X']
+         down mass^2: (-a**2 + x)**2*(-v**2 + x)*(-a**2 - v**2 + x) = 0, rank 4; Q with a term: ['(1~2)', '3', '4', 'X'], five-bars with a term: ['12', '(13~23)', '34', '3X', '4X']
+         lepton mass^2: (-a**2 + x)**2*(-v**2 + x)*(-a**2 - v**2 + x) = 0, rank 4; e^c with a term: ['(1~2)', '3', '4', 'X'];  lepton = down: True
+         up table, sizes (rows ['(1~2)', '3', '4', 'X']): [['Abs(a)', '0', '0', '0'], ['0', '0', '0', '0'], ['0', '0', '0', 'Abs(v)'], ['0', '0', 'Abs(v)', '0']]
+         down table, sizes (columns ['12', '(13~23)', '(14~24)', '(1X~2X)', '34', '3X', '4X']): [['0', 'Abs(v)', '0', '0', '0', '0', '0'], ['Abs(v)', '0', '0', '0', '0', '0', 'Abs(a)'], ['0', '0', '0', '0', '0', 'Abs(a)', '0'], ['0', '0', '0', '0', 'Abs(a)', '0', '0']]
+      v and all amounts the mirror fixes (a on 12, c1 on 34, c2 on 3X):
+         up mass^2: x*(-a**2 + x)*(-c1**2 - c2**2 - v**2 + x)**2 = 0, rank 3; Q with a term: ['(1~2)', '3', '4', 'X'], u^c with a term: ['(1~2)', '3', '4', 'X']
+         down mass^2: (-a**2 + x)**2*(-c1**2 - c2**2 - v**2 + x)*(-a**2 - c1**2 - c2**2 - v**2 + x) = 0, rank 4; Q with a term: ['(1~2)', '3', '4', 'X'], five-bars with a term: ['12', '(13~23)', '(14~24)', '(1X~2X)', '34', '3X', '4X']
+         lepton mass^2: (-a**2 + x)**2*(-c1**2 - c2**2 - v**2 + x)*(-a**2 - c1**2 - c2**2 - v**2 + x) = 0, rank 4; e^c with a term: ['(1~2)', '3', '4', 'X'];  lepton = down: True
+  --- mirror 3~4 (across: shares one place with {4,X}); generations kept (Q, e^c): ['1', '2', '(3~4)', 'X']; five-bars kept: ['12', '(13~14)', '1X', '(23~24)', '2X', '34', '(3X~4X)']
+      the mirror on the joining root's vector: Lb04X -> +1 Lb03X; fixed: False; amounts fixed by the mirror: ['12', '1X', '2X', '34']
+      v alone:
+         up mass^2: x**2*(-v**2 + 2*x)**2/4 = 0, rank 2; Q with a term: ['(3~4)', 'X'], u^c with a term: ['(3~4)', 'X']
+         down mass^2: x*(-v**2 + 2*x)**3/8 = 0, rank 3; Q with a term: ['1', '2', '(3~4)'], five-bars with a term: ['12', '(13~14)', '(23~24)']
+         lepton mass^2: x*(-v**2 + 2*x)**3/8 = 0, rank 3; e^c with a term: ['1', '2', '(3~4)'];  lepton = down: True
+         up table, sizes (rows ['1', '2', '(3~4)', 'X']): [['0', '0', '0', '0'], ['0', '0', '0', '0'], ['0', '0', '0', 'sqrt(2)*Abs(v)/2'], ['0', '0', 'sqrt(2)*Abs(v)/2', '0']]
+         down table, sizes (columns ['12', '(13~14)', '1X', '(23~24)', '2X', '34', '(3X~4X)']): [['0', '0', '0', 'sqrt(2)*Abs(v)/2', '0', '0', '0'], ['0', 'sqrt(2)*Abs(v)/2', '0', '0', '0', '0', '0'], ['sqrt(2)*Abs(v)/2', '0', '0', '0', '0', '0', '0'], ['0', '0', '0', '0', '0', '0', '0']]
+      v and a on the mirror's pair:
+         up mass^2: x**2*(-4*a**2*x + v**4 - 4*v**2*x + 4*x**2)/4 = 0, rank 2; Q with a term: ['(3~4)', 'X'], u^c with a term: ['(3~4)', 'X']
+         down mass^2: x*(-2*a**2 - v**2 + 2*x)**3/8 = 0, rank 3; Q with a term: ['1', '2', '(3~4)', 'X'], five-bars with a term: ['12', '(13~14)', '1X', '(23~24)', '2X']
+         lepton mass^2: x*(-2*a**2 - v**2 + 2*x)**3/8 = 0, rank 3; e^c with a term: ['1', '2', '(3~4)', 'X'];  lepton = down: True
+         up table, sizes (rows ['1', '2', '(3~4)', 'X']): [['0', '0', '0', '0'], ['0', '0', '0', '0'], ['0', '0', 'Abs(a)', 'sqrt(2)*Abs(v)/2'], ['0', '0', 'sqrt(2)*Abs(v)/2', '0']]
+         down table, sizes (columns ['12', '(13~14)', '1X', '(23~24)', '2X', '34', '(3X~4X)']): [['0', '0', '0', 'sqrt(2)*Abs(v)/2', 'Abs(a)', '0', '0'], ['0', 'sqrt(2)*Abs(v)/2', 'Abs(a)', '0', '0', '0', '0'], ['sqrt(2)*Abs(v)/2', '0', '0', '0', '0', '0', '0'], ['Abs(a)', '0', '0', '0', '0', '0', '0']]
+      v and all amounts the mirror fixes (a on 34, c1 on 12, c2 on 1X, c3 on 2X):
+         up mass^2: (-4*a**2*c1**4*x - 8*a**2*c1**2*c2**2*x - 8*a**2*c1**2*c3**2*x + 8*a**2*c1**2*x**2 - 4*a**2*c2**4*x - 8*a**2*c2**2*c3**2*x + 8*a**2*c2**2*x**2 - 4*a**2*c3**4*x + 8*a**2*c3**2*x**2 - 4*a**2*x**3 + c1**4*v**4 - 4*c1**4*v**2*x + 4*c1**4*x**2 - 4*c1**2*c2**2*v**2*x + 8*c1**2*c2**2*x**2 - 4*c1**2*c3**2*v**2*x + 8*c1**2*c3**2*x**2 - 2*c1**2*v**4*x + 8*c1**2*v**2*x**2 - 8*c1**2*x**3 + 4*c2**4*x**2 + 8*c2**2*c3**2*x**2 + 4*c2**2*v**2*x**2 - 8*c2**2*x**3 + 4*c3**4*x**2 + 4*c3**2*v**2*x**2 - 8*c3**2*x**3 + v**4*x**2 - 4*v**2*x**3 + 4*x**4)/4 = 0, rank 4; Q with a term: ['1', '2', '(3~4)', 'X'], u^c with a term: ['1', '2', '(3~4)', 'X']
+         down mass^2: (8*a**6*c1**2 + 8*a**6*c2**2 + 8*a**6*c3**2 - 8*a**6*x + 8*a**4*c1**4 + 16*a**4*c1**2*c2**2 + 16*a**4*c1**2*c3**2 + 12*a**4*c1**2*v**2 - 32*a**4*c1**2*x + 8*a**4*c2**4 + 16*a**4*c2**2*c3**2 + 4*a**4*c2**2*v**2 - 32*a**4*c2**2*x + 8*a**4*c3**4 + 4*a**4*c3**2*v**2 - 32*a**4*c3**2*x - 12*a**4*v**2*x + 24*a**4*x**2 + 8*a**2*c1**4*v**2 - 16*a**2*c1**4*x + 8*a**2*c1**2*c2**2*v**2 - 32*a**2*c1**2*c2**2*x + 8*a**2*c1**2*c3**2*v**2 - 32*a**2*c1**2*c3**2*x + 6*a**2*c1**2*v**4 - 32*a**2*c1**2*v**2*x + 40*a**2*c1**2*x**2 - 16*a**2*c2**4*x - 32*a**2*c2**2*c3**2*x - 16*a**2*c2**2*v**2*x + 40*a**2*c2**2*x**2 - 16*a**2*c3**4*x - 16*a**2*c3**2*v**2*x + 40*a**2*c3**2*x**2 - 6*a**2*v**4*x + 24*a**2*v**2*x**2 - 24*a**2*x**3 + 2*c1**4*v**4 - 8*c1**4*v**2*x + 8*c1**4*x**2 - 8*c1**2*c2**2*v**2*x + 16*c1**2*c2**2*x**2 - 8*c1**2*c3**2*v**2*x + 16*c1**2*c3**2*x**2 + c1**2*v**6 - 8*c1**2*v**4*x + 20*c1**2*v**2*x**2 - 16*c1**2*x**3 + 8*c2**4*x**2 + 16*c2**2*c3**2*x**2 - 2*c2**2*v**4*x + 12*c2**2*v**2*x**2 - 16*c2**2*x**3 + 8*c3**4*x**2 - 2*c3**2*v**4*x + 12*c3**2*v**2*x**2 - 16*c3**2*x**3 - v**6*x + 6*v**4*x**2 - 12*v**2*x**3 + 8*x**4)/8 = 0, rank 4; Q with a term: ['1', '2', '(3~4)', 'X'], five-bars with a term: ['12', '(13~14)', '1X', '(23~24)', '2X', '34', '(3X~4X)']
+         lepton mass^2: (8*a**6*c1**2 + 8*a**6*c2**2 + 8*a**6*c3**2 - 8*a**6*x + 8*a**4*c1**4 + 16*a**4*c1**2*c2**2 + 16*a**4*c1**2*c3**2 + 12*a**4*c1**2*v**2 - 32*a**4*c1**2*x + 8*a**4*c2**4 + 16*a**4*c2**2*c3**2 + 4*a**4*c2**2*v**2 - 32*a**4*c2**2*x + 8*a**4*c3**4 + 4*a**4*c3**2*v**2 - 32*a**4*c3**2*x - 12*a**4*v**2*x + 24*a**4*x**2 + 8*a**2*c1**4*v**2 - 16*a**2*c1**4*x + 8*a**2*c1**2*c2**2*v**2 - 32*a**2*c1**2*c2**2*x + 8*a**2*c1**2*c3**2*v**2 - 32*a**2*c1**2*c3**2*x + 6*a**2*c1**2*v**4 - 32*a**2*c1**2*v**2*x + 40*a**2*c1**2*x**2 - 16*a**2*c2**4*x - 32*a**2*c2**2*c3**2*x - 16*a**2*c2**2*v**2*x + 40*a**2*c2**2*x**2 - 16*a**2*c3**4*x - 16*a**2*c3**2*v**2*x + 40*a**2*c3**2*x**2 - 6*a**2*v**4*x + 24*a**2*v**2*x**2 - 24*a**2*x**3 + 2*c1**4*v**4 - 8*c1**4*v**2*x + 8*c1**4*x**2 - 8*c1**2*c2**2*v**2*x + 16*c1**2*c2**2*x**2 - 8*c1**2*c3**2*v**2*x + 16*c1**2*c3**2*x**2 + c1**2*v**6 - 8*c1**2*v**4*x + 20*c1**2*v**2*x**2 - 16*c1**2*x**3 + 8*c2**4*x**2 + 16*c2**2*c3**2*x**2 - 2*c2**2*v**4*x + 12*c2**2*v**2*x**2 - 16*c2**2*x**3 + 8*c3**4*x**2 - 2*c3**2*v**4*x + 12*c3**2*v**2*x**2 - 16*c3**2*x**3 - v**6*x + 6*v**4*x**2 - 12*v**2*x**3 + 8*x**4)/8 = 0, rank 4; e^c with a term: ['1', '2', '(3~4)', 'X'];  lepton = down: True
+  --- mirror 3~X (across: shares one place with {4,X}); generations kept (Q, e^c): ['1', '2', '(3~X)', '4']; five-bars kept: ['12', '(13~1X)', '14', '(23~2X)', '24', '(34~4X)', '3X']
+      the mirror on the joining root's vector: Lb04X -> +1 Lb034; fixed: False; amounts fixed by the mirror: ['12', '14', '24', '3X']
+      v alone:
+         up mass^2: x**2*(-v**2 + 2*x)**2/4 = 0, rank 2; Q with a term: ['(3~X)', '4'], u^c with a term: ['(3~X)', '4']
+         down mass^2: x*(-v**2 + 2*x)**3/8 = 0, rank 3; Q with a term: ['1', '2', '(3~X)'], five-bars with a term: ['12', '(13~1X)', '(23~2X)']
+         lepton mass^2: x*(-v**2 + 2*x)**3/8 = 0, rank 3; e^c with a term: ['1', '2', '(3~X)'];  lepton = down: True
+         up table, sizes (rows ['1', '2', '(3~X)', '4']): [['0', '0', '0', '0'], ['0', '0', '0', '0'], ['0', '0', '0', 'sqrt(2)*Abs(v)/2'], ['0', '0', 'sqrt(2)*Abs(v)/2', '0']]
+         down table, sizes (columns ['12', '(13~1X)', '14', '(23~2X)', '24', '(34~4X)', '3X']): [['0', '0', '0', 'sqrt(2)*Abs(v)/2', '0', '0', '0'], ['0', 'sqrt(2)*Abs(v)/2', '0', '0', '0', '0', '0'], ['sqrt(2)*Abs(v)/2', '0', '0', '0', '0', '0', '0'], ['0', '0', '0', '0', '0', '0', '0']]
+      v and a on the mirror's pair:
+         up mass^2: x**2*(-4*a**2*x + v**4 - 4*v**2*x + 4*x**2)/4 = 0, rank 2; Q with a term: ['(3~X)', '4'], u^c with a term: ['(3~X)', '4']
+         down mass^2: x*(-2*a**2 - v**2 + 2*x)**3/8 = 0, rank 3; Q with a term: ['1', '2', '(3~X)', '4'], five-bars with a term: ['12', '(13~1X)', '14', '(23~2X)', '24']
+         lepton mass^2: x*(-2*a**2 - v**2 + 2*x)**3/8 = 0, rank 3; e^c with a term: ['1', '2', '(3~X)', '4'];  lepton = down: True
+         up table, sizes (rows ['1', '2', '(3~X)', '4']): [['0', '0', '0', '0'], ['0', '0', '0', '0'], ['0', '0', 'Abs(a)', 'sqrt(2)*Abs(v)/2'], ['0', '0', 'sqrt(2)*Abs(v)/2', '0']]
+         down table, sizes (columns ['12', '(13~1X)', '14', '(23~2X)', '24', '(34~4X)', '3X']): [['0', '0', '0', 'sqrt(2)*Abs(v)/2', 'Abs(a)', '0', '0'], ['0', 'sqrt(2)*Abs(v)/2', 'Abs(a)', '0', '0', '0', '0'], ['sqrt(2)*Abs(v)/2', '0', '0', '0', '0', '0', '0'], ['Abs(a)', '0', '0', '0', '0', '0', '0']]
+      v and all amounts the mirror fixes (a on 3X, c1 on 12, c2 on 14, c3 on 24):
+         up mass^2: (-4*a**2*c1**4*x - 8*a**2*c1**2*c2**2*x - 8*a**2*c1**2*c3**2*x + 8*a**2*c1**2*x**2 - 4*a**2*c2**4*x - 8*a**2*c2**2*c3**2*x + 8*a**2*c2**2*x**2 - 4*a**2*c3**4*x + 8*a**2*c3**2*x**2 - 4*a**2*x**3 + c1**4*v**4 - 4*c1**4*v**2*x + 4*c1**4*x**2 - 4*c1**2*c2**2*v**2*x + 8*c1**2*c2**2*x**2 - 4*c1**2*c3**2*v**2*x + 8*c1**2*c3**2*x**2 - 2*c1**2*v**4*x + 8*c1**2*v**2*x**2 - 8*c1**2*x**3 + 4*c2**4*x**2 + 8*c2**2*c3**2*x**2 + 4*c2**2*v**2*x**2 - 8*c2**2*x**3 + 4*c3**4*x**2 + 4*c3**2*v**2*x**2 - 8*c3**2*x**3 + v**4*x**2 - 4*v**2*x**3 + 4*x**4)/4 = 0, rank 4; Q with a term: ['1', '2', '(3~X)', '4'], u^c with a term: ['1', '2', '(3~X)', '4']
+         down mass^2: (8*a**6*c1**2 + 8*a**6*c2**2 + 8*a**6*c3**2 - 8*a**6*x + 8*a**4*c1**4 + 16*a**4*c1**2*c2**2 + 16*a**4*c1**2*c3**2 + 12*a**4*c1**2*v**2 - 32*a**4*c1**2*x + 8*a**4*c2**4 + 16*a**4*c2**2*c3**2 + 4*a**4*c2**2*v**2 - 32*a**4*c2**2*x + 8*a**4*c3**4 + 4*a**4*c3**2*v**2 - 32*a**4*c3**2*x - 12*a**4*v**2*x + 24*a**4*x**2 + 8*a**2*c1**4*v**2 - 16*a**2*c1**4*x + 8*a**2*c1**2*c2**2*v**2 - 32*a**2*c1**2*c2**2*x + 8*a**2*c1**2*c3**2*v**2 - 32*a**2*c1**2*c3**2*x + 6*a**2*c1**2*v**4 - 32*a**2*c1**2*v**2*x + 40*a**2*c1**2*x**2 - 16*a**2*c2**4*x - 32*a**2*c2**2*c3**2*x - 16*a**2*c2**2*v**2*x + 40*a**2*c2**2*x**2 - 16*a**2*c3**4*x - 16*a**2*c3**2*v**2*x + 40*a**2*c3**2*x**2 - 6*a**2*v**4*x + 24*a**2*v**2*x**2 - 24*a**2*x**3 + 2*c1**4*v**4 - 8*c1**4*v**2*x + 8*c1**4*x**2 - 8*c1**2*c2**2*v**2*x + 16*c1**2*c2**2*x**2 - 8*c1**2*c3**2*v**2*x + 16*c1**2*c3**2*x**2 + c1**2*v**6 - 8*c1**2*v**4*x + 20*c1**2*v**2*x**2 - 16*c1**2*x**3 + 8*c2**4*x**2 + 16*c2**2*c3**2*x**2 - 2*c2**2*v**4*x + 12*c2**2*v**2*x**2 - 16*c2**2*x**3 + 8*c3**4*x**2 - 2*c3**2*v**4*x + 12*c3**2*v**2*x**2 - 16*c3**2*x**3 - v**6*x + 6*v**4*x**2 - 12*v**2*x**3 + 8*x**4)/8 = 0, rank 4; Q with a term: ['1', '2', '(3~X)', '4'], five-bars with a term: ['12', '(13~1X)', '14', '(23~2X)', '24', '(34~4X)', '3X']
+         lepton mass^2: (8*a**6*c1**2 + 8*a**6*c2**2 + 8*a**6*c3**2 - 8*a**6*x + 8*a**4*c1**4 + 16*a**4*c1**2*c2**2 + 16*a**4*c1**2*c3**2 + 12*a**4*c1**2*v**2 - 32*a**4*c1**2*x + 8*a**4*c2**4 + 16*a**4*c2**2*c3**2 + 4*a**4*c2**2*v**2 - 32*a**4*c2**2*x + 8*a**4*c3**4 + 4*a**4*c3**2*v**2 - 32*a**4*c3**2*x - 12*a**4*v**2*x + 24*a**4*x**2 + 8*a**2*c1**4*v**2 - 16*a**2*c1**4*x + 8*a**2*c1**2*c2**2*v**2 - 32*a**2*c1**2*c2**2*x + 8*a**2*c1**2*c3**2*v**2 - 32*a**2*c1**2*c3**2*x + 6*a**2*c1**2*v**4 - 32*a**2*c1**2*v**2*x + 40*a**2*c1**2*x**2 - 16*a**2*c2**4*x - 32*a**2*c2**2*c3**2*x - 16*a**2*c2**2*v**2*x + 40*a**2*c2**2*x**2 - 16*a**2*c3**4*x - 16*a**2*c3**2*v**2*x + 40*a**2*c3**2*x**2 - 6*a**2*v**4*x + 24*a**2*v**2*x**2 - 24*a**2*x**3 + 2*c1**4*v**4 - 8*c1**4*v**2*x + 8*c1**4*x**2 - 8*c1**2*c2**2*v**2*x + 16*c1**2*c2**2*x**2 - 8*c1**2*c3**2*v**2*x + 16*c1**2*c3**2*x**2 + c1**2*v**6 - 8*c1**2*v**4*x + 20*c1**2*v**2*x**2 - 16*c1**2*x**3 + 8*c2**4*x**2 + 16*c2**2*c3**2*x**2 - 2*c2**2*v**4*x + 12*c2**2*v**2*x**2 - 16*c2**2*x**3 + 8*c3**4*x**2 - 2*c3**2*v**4*x + 12*c3**2*v**2*x**2 - 16*c3**2*x**3 - v**6*x + 6*v**4*x**2 - 12*v**2*x**3 + 8*x**4)/8 = 0, rank 4; e^c with a term: ['1', '2', '(3~X)', '4'];  lepton = down: True
+  --- mirror 4~X (the joining pair itself); generations kept (Q, e^c): ['1', '2', '3', '(4~X)']; five-bars kept: ['12', '13', '(14~1X)', '23', '(24~2X)', '(34~3X)', '4X']
+      the mirror on the joining root's vector: Lb04X -> +1 Lb04X; fixed: True; amounts fixed by the mirror: ['12', '13', '23', '4X']
+      v alone:
+         up mass^2: x**3*(-v**2 + x) = 0, rank 1; Q with a term: ['(4~X)'], u^c with a term: ['(4~X)']
+         down mass^2: x*(-v**2 + x)**3 = 0, rank 3; Q with a term: ['1', '2', '3'], five-bars with a term: ['12', '13', '23']
+         lepton mass^2: x*(-v**2 + x)**3 = 0, rank 3; e^c with a term: ['1', '2', '3'];  lepton = down: True
+         up table, sizes (rows ['1', '2', '3', '(4~X)']): [['0', '0', '0', '0'], ['0', '0', '0', '0'], ['0', '0', '0', '0'], ['0', '0', '0', 'Abs(v)']]
+         down table, sizes (columns ['12', '13', '(14~1X)', '23', '(24~2X)', '(34~3X)', '4X']): [['0', '0', '0', 'Abs(v)', '0', '0', '0'], ['0', 'Abs(v)', '0', '0', '0', '0', '0'], ['Abs(v)', '0', '0', '0', '0', '0', '0'], ['0', '0', '0', '0', '0', '0', '0']]
+      v and all amounts the mirror fixes (c1 on 12, c2 on 13, c3 on 23):
+         up mass^2: x*(-v**2 + x)*(-c1**2 - c2**2 - c3**2 + x)**2 = 0, rank 3; Q with a term: ['1', '2', '3', '(4~X)'], u^c with a term: ['1', '2', '3', '(4~X)']
+         down mass^2: (-v**2 + x)**2*(-c1**2 - c2**2 - c3**2 + x)*(-c1**2 - c2**2 - c3**2 - v**2 + x) = 0, rank 4; Q with a term: ['1', '2', '3', '(4~X)'], five-bars with a term: ['12', '13', '(14~1X)', '23', '(24~2X)', '(34~3X)', '4X']
+         lepton mass^2: (-v**2 + x)**2*(-c1**2 - c2**2 - c3**2 + x)*(-c1**2 - c2**2 - c3**2 - v**2 + x) = 0, rank 4; e^c with a term: ['1', '2', '3', '(4~X)'];  lepton = down: True
+         up table, sizes (rows ['1', '2', '3', '(4~X)']): [['0', 'Abs(c1)', 'Abs(c2)', '0'], ['Abs(c1)', '0', 'Abs(c3)', '0'], ['Abs(c2)', 'Abs(c3)', '0', '0'], ['0', '0', '0', 'Abs(v)']]
+         down table, sizes (columns ['12', '13', '(14~1X)', '23', '(24~2X)', '(34~3X)', '4X']): [['0', '0', '0', 'Abs(v)', '0', '0', 'Abs(c3)'], ['0', 'Abs(v)', '0', '0', '0', '0', 'Abs(c2)'], ['Abs(v)', '0', '0', '0', '0', '0', 'Abs(c1)'], ['0', '0', 'Abs(c3)', '0', 'Abs(c2)', 'Abs(c1)', '0']]
+  all ten mirrors with the joining root on {4,X}, by how many places the mirror's pair shares with {4,X}: number of different results (polynomials, ranks, counts): {0: 1, 1: 1, 2: 1} (mirrors by class: 3 inside, 6 across, 1 the pair itself)
+  [12 s]
+
+=== 2. Two mirrors (15 choices of two disjoint pairs), the joining root on each of the ten pairs: 150 cases ===
+  Symmetry (argued): a permutation of the five places is a product of mirrors; its lift is an automorphism of the bracket that keeps each kind, colour and charge,
+  carries a mirror's lift to the lift of the carried mirror or to its inverse (the sign of one root vector), and an amount to an amount up to sign. So cases related by a
+  permutation have the same spectra once i and -i are exchanged (complex conjugation, CRY-1698) and signs of amounts are freed. Orbits of (two pairs, left place k; joining pair J):
+  A: J is one of the mirrors' pairs (30); B: J has one place of each mirror pair (60); C: J = {k, a place of a mirror pair} (60). Checked below on all 150, not assumed.
+  cases by class: {'A': 30, 'B': 60, 'C': 60}
+  --- class A: e.g. mirrors 12, 34, left place X, joining root on 12; amounts: v on 12, b on 34; generations ['(1~2)', '(3~4)', 'X']; five-bars kept ['12', '(1X~2X)', '34', '(3X~4X)']
+      number of different results over the class (after freeing a <-> b and the sign of a): {'up': 1, 'down': 1, 'lepton': 1, 'up, v alone': 1, 'down, v alone': 1, 'lepton, v alone': 1, 'ranks (up, down, lepton)': 1, 'ranks, v alone': 1, 'v fixed by both mirrors': 1}
+      v fixed by both mirrors: [True]
+      up: ['x*(-a**2 + x)*(-v**2 + x)']
+      down: ['(-a**2 + x)*(-v**2 + x)*(-a**2 - v**2 + x)']
+      lepton: ['(-a**2 + x)*(-v**2 + x)*(-a**2 - v**2 + x)']
+      ranks (up, down, lepton): [(2, 3, 3)]
+      up, v alone: ['x**2*(-v**2 + x)']
+      down, v alone: ['x*(-v**2 + x)**2']
+      lepton, v alone: ['x*(-v**2 + x)**2']
+      ranks, v alone: [(1, 2, 2)]
+      up table (rows Q, columns u^c, both ['(1~2)', '(3~4)', 'X']):
+          ['-I*v', '0', '0']
+          ['0', '-I*b', '0']
+          ['0', '0', '0']
+      down table (rows Q ['(1~2)', '(3~4)', 'X'], columns five-bars ['12', '(1X~2X)', '34', '(3X~4X)']):
+          ['0', '-I*b', '0', '0']
+          ['0', '0', '0', 'I*v']
+          ['b', '0', '-v', '0']
+      lepton table equal to the down table in sizes: True
+      up: product of the three mass^2 (up to sign): 0;  discriminant of the mass^2 polynomial: b**4*v**4*(-b + v)**2*(b + v)**2
+      down: product of the three mass^2: -b**2*v**2*(b**2 + v**2);  discriminant: b**4*v**4*(-b + v)**2*(b + v)**2
+      per generation, (U U^+)_gg + (D D^+)_gg: ['b**2 + v**2', 'b**2 + v**2', 'b**2 + v**2'];  U U^+ + D D^+ diagonal: True
+      sizes at a = 3, b = 5, v = 7: up [7.0, 5.0, 0.0]; down = lepton [8.60233, 7.0, 5.0]
+      sizes at a = 100, b = 1, v = 10 (a GUIDE to shape only): up [10.0, 1.0, 0.0]; down = lepton [10.04988, 10.0, 1.0]
+      sizes at a = 1, b = 100, v = 10 (GUIDE): up [100.0, 10.0, 0.0]; down = lepton [100.49876, 100.0, 10.0]
+  --- class B: e.g. mirrors 12, 34, left place X, joining root on 13; amounts: v on 13, a on 12, b on 34; generations ['(1~2)', '(3~4)', 'X']; five-bars kept ['12', '(1X~2X)', '34', '(3X~4X)']
+      number of different results over the class (after freeing a <-> b and the sign of a): {'up': 1, 'down': 1, 'lepton': 1, 'up, v alone': 1, 'down, v alone': 1, 'lepton, v alone': 1, 'ranks (up, down, lepton)': 1, 'ranks, v alone': 1, 'v fixed by both mirrors': 1}
+      v fixed by both mirrors: [False]
+      up: ['x*(16*a**2*b**2 - 16*a**2*x + 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16']
+      down: ['(-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x + 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16']
+      lepton: ['(-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x + 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16']
+      ranks (up, down, lepton): [(2, 3, 3)]
+      up, v alone: ['x*(-v**2 + 4*x)**2/16']
+      down, v alone: ['x*(-v**2 + 4*x)**2/16']
+      lepton, v alone: ['x*(-v**2 + 4*x)**2/16']
+      ranks, v alone: [(2, 2, 2)]
+      up table (rows Q, columns u^c, both ['(1~2)', '(3~4)', 'X']):
+          ['-I*a', '-v/2', '0']
+          ['v/2', '-I*b', '0']
+          ['0', '0', '0']
+      down table (rows Q ['(1~2)', '(3~4)', 'X'], columns five-bars ['12', '(1X~2X)', '34', '(3X~4X)']):
+          ['0', '-I*b', '0', 'v/2']
+          ['0', 'v/2', '0', 'I*a']
+          ['b', '0', '-a', '0']
+      lepton table equal to the down table in sizes: True
+      up: product of the three mass^2 (up to sign): 0;  discriminant of the mass^2 polynomial: (a + b)**2*(-4*a*b + v**2)**4*(a**2 - 2*a*b + b**2 + v**2)/256
+      down: product of the three mass^2: -(a**2 + b**2)*(-4*a*b + v**2)**2/16;  discriminant: (a + b)**2*(a**2 - 2*a*b + b**2 + v**2)*(16*a**2*b**2 - 8*a**2*v**2 - 8*a*b*v**2 - 8*b**2*v**2 + v**4)**2/256
+      per generation, (U U^+)_gg + (D D^+)_gg: ['(2*a**2 + 2*b**2 + v**2)/2', '(2*a**2 + 2*b**2 + v**2)/2', 'a**2 + b**2'];  U U^+ + D D^+ diagonal: False
+      sizes at a = 3, b = 5, v = 7: up [7.64005, 0.35995, 0.0]; down = lepton [7.64005, 5.83095, 0.35995]
+      sizes at a = 100, b = 1, v = 10 (a GUIDE to shape only): up [100.25188, 0.74812, 0.0]; down = lepton [100.25188, 100.005, 0.74812]
+      sizes at a = 1, b = 100, v = 10 (GUIDE): up [100.25188, 0.74812, 0.0]; down = lepton [100.25188, 100.005, 0.74812]
+  --- class C: e.g. mirrors 12, 34, left place X, joining root on 1X; amounts: v on 1X, a on 12, b on 34; generations ['(1~2)', '(3~4)', 'X']; five-bars kept ['12', '(1X~2X)', '34', '(3X~4X)']
+      number of different results over the class (after freeing a <-> b and the sign of a): {'up': 1, 'down': 1, 'lepton': 1, 'up, v alone': 1, 'down, v alone': 1, 'lepton, v alone': 1, 'ranks (up, down, lepton)': 1, 'ranks, v alone': 1, 'v fixed by both mirrors': 1}
+      v fixed by both mirrors: [False]
+      up: ['(-a**2 + x)*(-4*b**2*x + v**4 - 4*v**2*x + 4*x**2)/4']
+      down: ['(-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2']
+      lepton: ['(-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2']
+      ranks (up, down, lepton): [(3, 3, 3)]
+      up, v alone: ['x*(-v**2 + 2*x)**2/4']
+      down, v alone: ['x**2*(-v**2 + 2*x)/2']
+      lepton, v alone: ['x**2*(-v**2 + 2*x)/2']
+      ranks, v alone: [(2, 1, 1)]
+      up table (rows Q, columns u^c, both ['(1~2)', '(3~4)', 'X']):
+          ['-I*a', '0', '-sqrt(2)*v/2']
+          ['0', '-I*b', '0']
+          ['-sqrt(2)*v/2', '0', '0']
+      down table (rows Q ['(1~2)', '(3~4)', 'X'], columns five-bars ['12', '(1X~2X)', '34', '(3X~4X)']):
+          ['0', '-I*b', '-sqrt(2)*I*v/2', '0']
+          ['0', '0', '0', 'I*a']
+          ['b', '0', '-a', '0']
+      lepton table equal to the down table in sizes: True
+      up: product of the three mass^2 (up to sign): -b**2*v**4/4;  discriminant of the mass^2 polynomial: a**2*(a**2 + 2*v**2)*(-2*a*b - 2*b**2 + v**2)**2*(2*a*b - 2*b**2 + v**2)**2/16
+      down: product of the three mass^2: -a**2*b**2*(2*a**2 + 2*b**2 + v**2)/2;  discriminant: (a - b)**2*(a + b)**2*(2*a**2 + v**2)**2*(2*b**2 + v**2)**2/16
+      per generation, (U U^+)_gg + (D D^+)_gg: ['a**2 + b**2 + v**2', 'a**2 + b**2', '(2*a**2 + 2*b**2 + v**2)/2'];  U U^+ + D D^+ diagonal: False
+      sizes at a = 3, b = 5, v = 7: up [6.67204, 5.0, 3.67204]; down = lepton [7.64853, 5.0, 3.0]
+      sizes at a = 100, b = 1, v = 10 (a GUIDE to shape only): up [100.49752, 1.0, 0.49752]; down = lepton [100.25468, 100.0, 1.0]
+      sizes at a = 1, b = 100, v = 10 (GUIDE): up [100.0, 7.58872, 6.58872]; down = lepton [100.25468, 100.0, 1.0]
+  [60 s]
+
+=== 3. Picture A's mover 4>X and picture B's mirror on {4,X} ===
+  e = the root vector of the mover 4>X (N4>X), f = sgm E_(-root) (the mover X>4); [e, f] acts on E_g as <g, mover>: True; (ad e)^3 = 0, (ad f)^3 = 0
+  exp(ad e) exp(-ad f) exp(ad e), multiplied out on the 248, is run 1966's mirror of places 4, X on every root vector: True
+  X = ad(e - f) (the mover's field with amount 1 and its conjugate on the opposite): X (X^2 + 1)(X^2 + 4) = 0: True; so exp(t X) = P0 + (cos t + X sin t) P1 + (cos 2t + (X/2) sin 2t) P2,
+     and exp((pi/2) X) = P0 + X P1 - P2 equals the mirror exactly: True   [the mirror of 4, X is the quarter turn generated by the mover's own field]
+  n^4 = 1 on the 248: True;  n (ad e) n^-1 = -(ad f): True;  n commutes with ad e: False;  n commutes with ad(e - f): True;  n (e + f) n^-1 = -(e + f): True
+     on root vectors: n E_(4>X) = +1 E_(NX>4), n E_(X>4) = +1 E_(N4>X)
+  the mover 4>X under the ten mirrors (n E_mover = sign E_...): {'12': '+1 N4>X', '13': '+1 N4>X', '14': '+1 N1>X', '1X': '-1 N4>1', '23': '+1 N4>X', '24': '-1 N2>X', '2X': '+1 N4>2', '34': '+1 N3>X', '3X': '-1 N4>3', '4X': '+1 NX>4'}
+     commutes with the mover's root vector: ['12', '13', '23']
+  picture A's sets among the 200 matter roots (both hands, all colours): the three generations (tens at 1, 2, 3; five-bars on pairs inside 1, 2, 3; opposites): 90; five-bar on {4,X} and opposite: 10; left-overs: 100
+     the mirror of 4, X: n = +1 on every root vector of the three generations: True; on the five-bar on {4,X}: True; n^2 = -1 on every left-over: True
+     the mover has product 0 with all of the three generations: True; product +-1 with every left-over: True
+     n on the left-overs (one colour): {'Q4': '-1 QX', 'QX': '+1 Q4', 'uc4': '+1 ucX', 'ucX': '-1 uc4', 'e4': '-1 eX', 'eX': '+1 e4', 'dc14': '+1 dc1X', 'dc1X': '-1 dc14', 'dc24': '-1 dc2X', 'dc2X': '+1 dc24', 'dc34': '+1 dc3X', 'dc3X': '-1 dc34'}
+     eigenvalues of X = ad(e - f) by the product with the mover (0: eigenvalue 0; 1: +-i in pairs; 2: +-2i): roots by (class, |product|): {('gauge', 0): 20, ('matter', 0): 100, ('matter', 1): 100, ('mover', 0): 6, ('mover', 1): 12, ('mover', 2): 2}
+  the mover's field M(e - f) as a pairing of Q (charge 2/3) with their opposites: unprojected mass^2 x**3*(-M**2 + x)**2;  sector i: 1 states, mass^2 -M**2 + x;  sector -i: 1 states, mass^2 -M**2 + x;  sector 1: 3 states, mass^2 x**3;  between sector i and the opposite of sector -i: nought
+  the mover's field M(e - f) as a pairing of u^c with their opposites: unprojected mass^2 x**3*(-M**2 + x)**2;  sector i: 1 states, mass^2 -M**2 + x;  sector -i: 1 states, mass^2 -M**2 + x;  sector 1: 3 states, mass^2 x**3;  between sector i and the opposite of sector -i: nought
+  the mover's field M(e - f) as a pairing of e^c with their opposites: unprojected mass^2 x**3*(-M**2 + x)**2;  sector i: 1 states, mass^2 -M**2 + x;  sector -i: 1 states, mass^2 -M**2 + x;  sector 1: 3 states, mass^2 x**3;  between sector i and the opposite of sector -i: nought
+  the mover's field M(e - f) as a pairing of d^c (ten pairs) with their opposites: unprojected mass^2 x**4*(-M**2 + x)**6;  sector i: 3 states, mass^2 (-M**2 + x)**3;  sector -i: 3 states, mass^2 (-M**2 + x)**3;  sector 1: 4 states, mass^2 x**4;  between sector i and the opposite of sector -i: nought
+  the mover's field M(e - f) as a pairing of charged doublet members with their opposites: unprojected mass^2 x**4*(-M**2 + x)**6;  sector i: 3 states, mass^2 (-M**2 + x)**3;  sector -i: 3 states, mass^2 (-M**2 + x)**3;  sector 1: 4 states, mass^2 x**4;  between sector i and the opposite of sector -i: nought
+  Both at once on {4,X} (from part 1, mirror 4~X): the joining root's amount v is fixed by the mirror; the three generations (places 1, 2, 3) are the mirror's sector 1 and keep
+     lepton and down terms v each; the left-overs are its sectors i and -i. Picture A: M(e - f) pairs both sectors (every left-over with a partner, mass M). Picture B: one sector is kept:
+     one ten (4~X) with an up-type term v with itself (it is the joining root's own pair) and three five-bars (k4~kX) with no term from v.
+  the mover 4>X against the two mirrors 1~2, 3~4: n12: +1 N4>X ; n34: +1 N3>X ; (n34)^2: -1 ; sectors holding it: ['1,i:N3>X+N4>X', '1,-i:N3>X+N4>X']
+  [61 s]
+
+=== 4. Check with another choice of the bracket's sign (part 2, classes and polynomials) ===
+  order [1, 7, 5, 6, 3, 4, 0, 2] with any flips of sign, 4 of the 15 mirror pairs (40 cases): up and down polynomials identical to the standard choice, class by class: True
+  [67 s]

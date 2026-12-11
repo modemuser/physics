@@ -1,0 +1,508 @@
+=== E10  bipartite
+   n : 10
+   order : bipartite
+   charpoly : x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1
+   cyclotomic : []
+   salem_degree : 10
+   lambda : 1.176280818259917506544070338474035050693
+   log_lambda : 0.1623576120077381394321988035549658077079
+   resid_eig : ['8.98e-151', '7.76e-152']
+   v+.v+ : 6.8657e-152
+   v-.v- : -7.5828e-157
+   v+.v- (v+ unit euclid, v- scaled to -1 pairing) : -1
+   plane_gram_eigs : ['-1.0', '1.0']
+   complement_dim : 8
+   complement_min_eig : 0.293034
+   complement_positive_definite : True
+   T_on_complement_isometry_err : 8.71e-151
+   complement_spectrum_modulus_max_dev : 1.37e-150
+   E8part_norm_v+ : 0.0111639411787
+   compl_norm_v+ : -0.0111639411787
+   E8part_norm_v- : 54.7554278719
+   compl_norm_v- : -54.7554278719
+   pairing_share_E8 : 0.207824537228949
+   pairing_share_complement : 0.792175462771051
+   null_links_gram_is_1_minus_J : True
+   null_links_orth_E8 : True
+   link_basis_residual : ['7.64e-152', '5.99e-150']
+   v+ complement part in link basis (normalised to sum 1) : ['0.540500476', '0.459499524']
+   v- complement part in link basis (normalised to sum 1) : ['0.459499524', '0.540500476']
+   v+ compl: time-part norm, space-part norm, space/time : ['-0.01123767329', '7.37321077e-5', '0.006561154237']
+   v- compl: time-part norm, space-part norm, space/time : ['-55.1170594', '0.3616315278', '0.006561154237']
+   v+ complement sign (c.c) : timelike
+   v- complement sign (c.c) : timelike
+   compressed_P_c_T_on_complement_eigs_abs : ['0.6180339887', '1.618033989']
+   n_i . v+ (v-=-1 norm) : ['-0.06888715745', '-0.08103064193']
+   n_i . v- : ['-5.674846231', '-4.824397494']
+=== E10  plain 0..n-1
+   n : 10
+   order : plain 0..n-1
+   charpoly : x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1
+   cyclotomic : []
+   salem_degree : 10
+   lambda : 1.176280818259917506544070338474035050693
+   log_lambda : 0.1623576120077381394321988035549658077079
+   resid_eig : ['6.04e-152', '6.21e-152']
+   v+.v+ : 1.5827e-153
+   v-.v- : -2.1983e-157
+   v+.v- (v+ unit euclid, v- scaled to -1 pairing) : -1
+   plane_gram_eigs : ['-1.0', '1.0']
+   complement_dim : 8
+   complement_min_eig : 0.262241
+   complement_positive_definite : True
+   T_on_complement_isometry_err : 5.74e-149
+   complement_spectrum_modulus_max_dev : 1.37e-150
+   E8part_norm_v+ : 0.0193126091438
+   compl_norm_v+ : -0.0193126091438
+   E8part_norm_v- : 31.6521901016
+   compl_norm_v- : -31.6521901016
+   pairing_share_E8 : 0.207824537228949
+   pairing_share_complement : 0.792175462771051
+   null_links_gram_is_1_minus_J : True
+   null_links_orth_E8 : True
+   link_basis_residual : ['0.0', '0.0']
+   v+ complement part in link basis (normalised to sum 1) : ['0.459499524', '0.540500476']
+   v- complement part in link basis (normalised to sum 1) : ['0.540500476', '0.459499524']
+   v+ compl: time-part norm, space-part norm, space/time : ['-0.01944015903', '0.0001275498818', '0.006561154237']
+   v- compl: time-part norm, space-part norm, space/time : ['-31.86123659', '0.2090464874', '0.006561154237']
+   v+ complement sign (c.c) : timelike
+   v- complement sign (c.c) : timelike
+   compressed_P_c_T_on_complement_eigs_abs : ['0.6180339887', '1.618033989']
+   n_i . v+ (v-=-1 norm) : ['-0.106576385', '-0.09060454218']
+   n_i . v- : ['-3.668017317', '-4.314618411']
+=== E10  E8 first then tail
+   n : 10
+   order : E8 first then tail
+   charpoly : x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1
+   cyclotomic : []
+   salem_degree : 10
+   lambda : 1.176280818259917506544070338474035050693
+   log_lambda : 0.1623576120077381394321988035549658077079
+   resid_eig : ['6.04e-152', '6.21e-152']
+   v+.v+ : 1.5827e-153
+   v-.v- : -2.1983e-157
+   v+.v- (v+ unit euclid, v- scaled to -1 pairing) : -1
+   plane_gram_eigs : ['-1.0', '1.0']
+   complement_dim : 8
+   complement_min_eig : 0.262241
+   complement_positive_definite : True
+   T_on_complement_isometry_err : 5.74e-149
+   complement_spectrum_modulus_max_dev : 1.37e-150
+   E8part_norm_v+ : 0.0193126091438
+   compl_norm_v+ : -0.0193126091438
+   E8part_norm_v- : 31.6521901016
+   compl_norm_v- : -31.6521901016
+   pairing_share_E8 : 0.207824537228949
+   pairing_share_complement : 0.792175462771051
+   null_links_gram_is_1_minus_J : True
+   null_links_orth_E8 : True
+   link_basis_residual : ['0.0', '0.0']
+   v+ complement part in link basis (normalised to sum 1) : ['0.459499524', '0.540500476']
+   v- complement part in link basis (normalised to sum 1) : ['0.540500476', '0.459499524']
+   v+ compl: time-part norm, space-part norm, space/time : ['-0.01944015903', '0.0001275498818', '0.006561154237']
+   v- compl: time-part norm, space-part norm, space/time : ['-31.86123659', '0.2090464874', '0.006561154237']
+   v+ complement sign (c.c) : timelike
+   v- complement sign (c.c) : timelike
+   compressed_P_c_T_on_complement_eigs_abs : ['0.6180339887', '1.618033989']
+   n_i . v+ (v-=-1 norm) : ['-0.106576385', '-0.09060454218']
+   n_i . v- : ['-3.668017317', '-4.314618411']
+=== E11  bipartite
+   n : 11
+   order : bipartite
+   charpoly : (x + 1)*(x**10 - x**7 - x**5 - x**3 + 1)
+   cyclotomic : [(2, 1)]
+   salem_degree : 10
+   lambda : 1.230391434407224702790177938975279017567
+   log_lambda : 0.2073323581123904844017261353464120647147
+   resid_eig : ['9.59e-152', '7.76e-152']
+   v+.v+ : -8.2423e-155
+   v-.v- : -1.901e-156
+   v+.v- (v+ unit euclid, v- scaled to -1 pairing) : -1
+   plane_gram_eigs : ['-1.0', '1.0']
+   complement_dim : 9
+   complement_min_eig : 0.230783
+   complement_positive_definite : True
+   T_on_complement_isometry_err : 1.76e-150
+   complement_spectrum_modulus_max_dev : 1.53e-150
+   E8part_norm_v+ : 0.0223711789011
+   compl_norm_v+ : -0.0223711789011
+   E8part_norm_v- : 39.4989665875
+   compl_norm_v- : -39.4989665875
+   pairing_share_E8 : 0.033039804258152
+   pairing_share_complement : 0.966960195741848
+   null_links_gram_is_1_minus_J : True
+   null_links_orth_E8 : True
+   link_basis_residual : ['1.87e-151', '0.0']
+   v+ complement part in link basis (normalised to sum 1) : ['0.4043162865', '0.2670758613', '0.3286078521']
+   v- complement part in link basis (normalised to sum 1) : ['0.2670758613', '0.4043162865', '0.3286078521']
+   v+ compl: time-part norm, space-part norm, space/time : ['-0.02269288328', '0.0003217043804', '0.01417644362']
+   v- compl: time-part norm, space-part norm, space/time : ['-40.06697378', '0.5680071948', '0.01417644362']
+   v+ complement sign (c.c) : timelike
+   v- complement sign (c.c) : timelike
+   compressed_P_c_T_on_complement_eigs_abs : ['0.7373527058', '0.7373527058', '1.839286755']
+   n_i . v+ (v-=-1 norm) : ['-0.1099021518', '-0.1352226661', '-0.1238701681']
+   n_i . v- : ['-5.681956778', '-4.618007423', '-5.204933176']
+=== E11  plain 0..n-1
+   n : 11
+   order : plain 0..n-1
+   charpoly : (x + 1)*(x**10 - x**7 - x**5 - x**3 + 1)
+   cyclotomic : [(2, 1)]
+   salem_degree : 10
+   lambda : 1.230391434407224702790177938975279017567
+   log_lambda : 0.2073323581123904844017261353464120647147
+   resid_eig : ['1.35e-151', '6.21e-152']
+   v+.v+ : 2.8217e-153
+   v-.v- : -7.7055e-157
+   v+.v- (v+ unit euclid, v- scaled to -1 pairing) : -1
+   plane_gram_eigs : ['-1.0', '1.0']
+   complement_dim : 9
+   complement_min_eig : 0.208064
+   complement_positive_definite : True
+   T_on_complement_isometry_err : 3.79e-149
+   complement_spectrum_modulus_max_dev : 2.29e-150
+   E8part_norm_v+ : 0.0423800324962
+   compl_norm_v+ : -0.0423800324962
+   E8part_norm_v- : 20.8503485224
+   compl_norm_v- : -20.8503485224
+   pairing_share_E8 : 0.033039804258152
+   pairing_share_complement : 0.966960195741848
+   null_links_gram_is_1_minus_J : True
+   null_links_orth_E8 : True
+   link_basis_residual : ['1.53e-151', '0.0']
+   v+ complement part in link basis (normalised to sum 1) : ['0.2670758613', '0.3286078521', '0.4043162865']
+   v- complement part in link basis (normalised to sum 1) : ['0.4043162865', '0.3286078521', '0.2670758613']
+   v+ compl: time-part norm, space-part norm, space/time : ['-0.0429894703', '0.0006094378019', '0.01417644362']
+   v- compl: time-part norm, space-part norm, space/time : ['-21.1501829', '0.2998343754', '0.01417644362']
+   v+ complement sign (c.c) : timelike
+   v- complement sign (c.c) : timelike
+   compressed_P_c_T_on_complement_eigs_abs : ['0.7373527058', '0.7373527058', '1.839286755']
+   n_i . v+ (v-=-1 norm) : ['-0.1861168535', '-0.1704915795', '-0.1512663762']
+   n_i . v- : ['-3.355200049', '-3.781629271', '-4.128209401']
+=== E11  E8 first then tail
+   n : 11
+   order : E8 first then tail
+   charpoly : (x + 1)*(x**10 - x**7 - x**5 - x**3 + 1)
+   cyclotomic : [(2, 1)]
+   salem_degree : 10
+   lambda : 1.230391434407224702790177938975279017567
+   log_lambda : 0.2073323581123904844017261353464120647147
+   resid_eig : ['1.35e-151', '6.21e-152']
+   v+.v+ : 2.8217e-153
+   v-.v- : -7.7055e-157
+   v+.v- (v+ unit euclid, v- scaled to -1 pairing) : -1
+   plane_gram_eigs : ['-1.0', '1.0']
+   complement_dim : 9
+   complement_min_eig : 0.208064
+   complement_positive_definite : True
+   T_on_complement_isometry_err : 3.79e-149
+   complement_spectrum_modulus_max_dev : 2.29e-150
+   E8part_norm_v+ : 0.0423800324962
+   compl_norm_v+ : -0.0423800324962
+   E8part_norm_v- : 20.8503485224
+   compl_norm_v- : -20.8503485224
+   pairing_share_E8 : 0.033039804258152
+   pairing_share_complement : 0.966960195741848
+   null_links_gram_is_1_minus_J : True
+   null_links_orth_E8 : True
+   link_basis_residual : ['1.53e-151', '0.0']
+   v+ complement part in link basis (normalised to sum 1) : ['0.2670758613', '0.3286078521', '0.4043162865']
+   v- complement part in link basis (normalised to sum 1) : ['0.4043162865', '0.3286078521', '0.2670758613']
+   v+ compl: time-part norm, space-part norm, space/time : ['-0.0429894703', '0.0006094378019', '0.01417644362']
+   v- compl: time-part norm, space-part norm, space/time : ['-21.1501829', '0.2998343754', '0.01417644362']
+   v+ complement sign (c.c) : timelike
+   v- complement sign (c.c) : timelike
+   compressed_P_c_T_on_complement_eigs_abs : ['0.7373527058', '0.7373527058', '1.839286755']
+   n_i . v+ (v-=-1 norm) : ['-0.1861168535', '-0.1704915795', '-0.1512663762']
+   n_i . v- : ['-3.355200049', '-3.781629271', '-4.128209401']
+=== E12  bipartite
+   n : 12
+   order : bipartite
+   charpoly : (x**2 + x + 1)*(x**10 - x**8 - x**5 - x**2 + 1)
+   cyclotomic : [(3, 1)]
+   salem_degree : 10
+   lambda : 1.261230961137138851946671503074483335907
+   log_lambda : 0.232088197338557274515895251791226947334
+   resid_eig : ['1.16e-151', '5.42e-152']
+   v+.v+ : -2.149e-153
+   v-.v- : -8.1723e-157
+   v+.v- (v+ unit euclid, v- scaled to -1 pairing) : -1
+   plane_gram_eigs : ['-1.0', '1.0']
+   complement_dim : 10
+   complement_min_eig : 0.185751
+   complement_positive_definite : True
+   T_on_complement_isometry_err : 1.16e-150
+   complement_spectrum_modulus_max_dev : 1.68e-150
+   E8part_norm_v+ : 0.0310357766395
+   compl_norm_v+ : -0.0310357766395
+   E8part_norm_v- : 34.0764128239
+   compl_norm_v- : -34.0764128239
+   pairing_share_E8 : -0.0741918153916578
+   pairing_share_complement : 1.07419181539166
+   null_links_gram_is_1_minus_J : True
+   null_links_orth_E8 : True
+   link_basis_residual : ['1.53e-151', '4.9e-150']
+   v+ complement part in link basis (normalised to sum 1) : ['0.342468971', '0.1707015084', '0.2715354932', '0.2152940274']
+   v- complement part in link basis (normalised to sum 1) : ['0.1707015084', '0.342468971', '0.2152940274', '0.2715354932']
+   v+ compl: time-part norm, space-part norm, space/time : ['-0.03173422767', '0.0006984510302', '0.02200939117']
+   v- compl: time-part norm, space-part norm, space/time : ['-34.84329248', '0.7668796538', '0.02200939117']
+   v+ complement sign (c.c) : timelike
+   v- complement sign (c.c) : timelike
+   compressed_P_c_T_on_complement_eigs_abs : ['0.7748041132', '0.8182760988', '0.8182760988', '1.927561975']
+   n_i . v+ (v-=-1 norm) : ['-0.1352538347', '-0.1705863239', '-0.1498448189', '-0.1614136629']
+   n_i . v- : ['-5.652490447', '-4.481725093', '-5.34854827', '-4.965206988']
+=== E12  plain 0..n-1
+   n : 12
+   order : plain 0..n-1
+   charpoly : (x**2 + x + 1)*(x**10 - x**8 - x**5 - x**2 + 1)
+   cyclotomic : [(3, 1)]
+   salem_degree : 10
+   lambda : 1.261230961137138851946671503074483335907
+   log_lambda : 0.232088197338557274515895251791226947334
+   resid_eig : ['7.21e-152', '4.8e-152']
+   v+.v+ : -6.4577e-154
+   v-.v- : 8.6263e-157
+   v+.v- (v+ unit euclid, v- scaled to -1 pairing) : -1
+   plane_gram_eigs : ['-1.0', '1.0']
+   complement_dim : 10
+   complement_min_eig : 0.168549
+   complement_positive_definite : True
+   T_on_complement_isometry_err : 1.86e-149
+   complement_spectrum_modulus_max_dev : 1.68e-150
+   E8part_norm_v+ : 0.0594352946803
+   compl_norm_v+ : -0.0594352946803
+   E8part_norm_v- : 17.7939378069
+   compl_norm_v- : -17.7939378069
+   pairing_share_E8 : -0.0741918153916578
+   pairing_share_complement : 1.07419181539166
+   null_links_gram_is_1_minus_J : True
+   null_links_orth_E8 : True
+   link_basis_residual : ['0.0', '1.53e-151']
+   v+ complement part in link basis (normalised to sum 1) : ['0.1707015084', '0.2152940274', '0.2715354932', '0.342468971']
+   v- complement part in link basis (normalised to sum 1) : ['0.342468971', '0.2715354932', '0.2152940274', '0.1707015084']
+   v+ compl: time-part norm, space-part norm, space/time : ['-0.06077286852', '0.001337573836', '0.02200939117']
+   v- compl: time-part norm, space-part norm, space/time : ['-18.19438515', '0.4004473398', '0.02200939117']
+   v+ complement sign (c.c) : timelike
+   v- complement sign (c.c) : timelike
+   compressed_P_c_T_on_complement_eigs_abs : ['0.7748041132', '0.8182760988', '0.8182760988', '1.927561975']
+   n_i . v+ (v-=-1 norm) : ['-0.236066908', '-0.2233732661', '-0.2073636519', '-0.1871718307']
+   n_i . v- : ['-3.238577634', '-3.587950614', '-3.864960131', '-4.084594382']
+=== E12  E8 first then tail
+   n : 12
+   order : E8 first then tail
+   charpoly : (x**2 + x + 1)*(x**10 - x**8 - x**5 - x**2 + 1)
+   cyclotomic : [(3, 1)]
+   salem_degree : 10
+   lambda : 1.261230961137138851946671503074483335907
+   log_lambda : 0.232088197338557274515895251791226947334
+   resid_eig : ['7.21e-152', '4.8e-152']
+   v+.v+ : -6.4577e-154
+   v-.v- : 8.6263e-157
+   v+.v- (v+ unit euclid, v- scaled to -1 pairing) : -1
+   plane_gram_eigs : ['-1.0', '1.0']
+   complement_dim : 10
+   complement_min_eig : 0.168549
+   complement_positive_definite : True
+   T_on_complement_isometry_err : 1.86e-149
+   complement_spectrum_modulus_max_dev : 1.68e-150
+   E8part_norm_v+ : 0.0594352946803
+   compl_norm_v+ : -0.0594352946803
+   E8part_norm_v- : 17.7939378069
+   compl_norm_v- : -17.7939378069
+   pairing_share_E8 : -0.0741918153916578
+   pairing_share_complement : 1.07419181539166
+   null_links_gram_is_1_minus_J : True
+   null_links_orth_E8 : True
+   link_basis_residual : ['0.0', '1.53e-151']
+   v+ complement part in link basis (normalised to sum 1) : ['0.1707015084', '0.2152940274', '0.2715354932', '0.342468971']
+   v- complement part in link basis (normalised to sum 1) : ['0.342468971', '0.2715354932', '0.2152940274', '0.1707015084']
+   v+ compl: time-part norm, space-part norm, space/time : ['-0.06077286852', '0.001337573836', '0.02200939117']
+   v- compl: time-part norm, space-part norm, space/time : ['-18.19438515', '0.4004473398', '0.02200939117']
+   v+ complement sign (c.c) : timelike
+   v- complement sign (c.c) : timelike
+   compressed_P_c_T_on_complement_eigs_abs : ['0.7748041132', '0.8182760988', '0.8182760988', '1.927561975']
+   n_i . v+ (v-=-1 norm) : ['-0.236066908', '-0.2233732661', '-0.2073636519', '-0.1871718307']
+   n_i . v- : ['-3.238577634', '-3.587950614', '-3.864960131', '-4.084594382']
+=== E13  bipartite
+   n : 13
+   order : bipartite
+   charpoly : (x + 1)*(x**4 + 1)*(x**8 - x**5 - x**4 - x**3 + 1)
+   cyclotomic : [(2, 1), (8, 1)]
+   salem_degree : 8
+   lambda : 1.280638156267757596701902532710676301595
+   log_lambda : 0.2473585132761740881867317484208468651288
+   resid_eig : ['6.57e-151', '2.8e-151']
+   v+.v+ : 8.0052e-152
+   v-.v- : -2.7915e-155
+   v+.v- (v+ unit euclid, v- scaled to -1 pairing) : -1
+   plane_gram_eigs : ['-1.0', '1.0']
+   complement_dim : 11
+   complement_min_eig : 0.152241
+   complement_positive_definite : True
+   T_on_complement_isometry_err : 1.46e-150
+   complement_spectrum_modulus_max_dev : 1.22e-150
+   E8part_norm_v+ : 0.0371924653122
+   compl_norm_v+ : -0.0371924653122
+   E8part_norm_v- : 31.1875216738
+   compl_norm_v- : -31.1875216738
+   pairing_share_E8 : -0.14149664164913
+   pairing_share_complement : 1.14149664164913
+   null_links_gram_is_1_minus_J : True
+   null_links_orth_E8 : True
+   link_basis_residual : ['1.88e-151', '1.53e-151']
+   v+ complement part in link basis (normalised to sum 1) : ['0.3087834214', '0.1148016753', '0.2411168369', '0.1470194057', '0.1882786607']
+   v- complement part in link basis (normalised to sum 1) : ['0.1148016753', '0.3087834214', '0.1470194057', '0.2411168369', '0.1882786607']
+   v+ compl: time-part norm, space-part norm, space/time : ['-0.03832928877', '0.001136823456', '0.02965939345']
+   v- compl: time-part norm, space-part norm, space/time : ['-32.14079826', '0.9532765813', '0.02965939345']
+   v+ complement sign (c.c) : timelike
+   v- complement sign (c.c) : timelike
+   compressed_P_c_T_on_complement_eigs_abs : ['0.8187888158', '0.8187888158', '0.8710479417', '0.8710479417', '1.965948237']
+   n_i . v+ (v-=-1 norm) : ['-0.1512984688', '-0.1937585921', '-0.1661098187', '-0.186706543', '-0.1776754197']
+   n_i . v- : ['-5.610788772', '-4.381244417', '-5.406578173', '-4.810145943', '-5.145058287']
+=== E13  plain 0..n-1
+   n : 13
+   order : plain 0..n-1
+   charpoly : (x + 1)*(x**4 + 1)*(x**8 - x**5 - x**4 - x**3 + 1)
+   cyclotomic : [(2, 1), (8, 1)]
+   salem_degree : 8
+   lambda : 1.280638156267757596701902532710676301595
+   log_lambda : 0.2473585132761740881867317484208468651288
+   resid_eig : ['5.81e-152', '8.14e-152']
+   v+.v+ : 3.5882e-153
+   v-.v- : -4.5712e-156
+   v+.v- (v+ unit euclid, v- scaled to -1 pairing) : -1
+   plane_gram_eigs : ['-1.0', '1.0']
+   complement_dim : 11
+   complement_min_eig : 0.138982
+   complement_positive_definite : True
+   T_on_complement_isometry_err : 1.06e-149
+   complement_spectrum_modulus_max_dev : 7.64e-151
+   E8part_norm_v+ : 0.069468791502
+   compl_norm_v+ : -0.069468791502
+   E8part_norm_v- : 16.697293748
+   compl_norm_v- : -16.697293748
+   pairing_share_E8 : -0.14149664164913
+   pairing_share_complement : 1.14149664164913
+   null_links_gram_is_1_minus_J : True
+   null_links_orth_E8 : True
+   link_basis_residual : ['1.73e-151', '3.02e-150']
+   v+ complement part in link basis (normalised to sum 1) : ['0.1148016753', '0.1470194057', '0.1882786607', '0.2411168369', '0.3087834214']
+   v- complement part in link basis (normalised to sum 1) : ['0.3087834214', '0.2411168369', '0.1882786607', '0.1470194057', '0.1148016753']
+   v+ compl: time-part norm, space-part norm, space/time : ['-0.0715921719', '0.002123380394', '0.02965939345']
+   v- compl: time-part norm, space-part norm, space/time : ['-17.20766258', '0.5103688349', '0.02965939345']
+   v+ complement sign (c.c) : timelike
+   v- complement sign (c.c) : timelike
+   compressed_P_c_T_on_complement_eigs_abs : ['0.8187888158', '0.8187888158', '0.8710479417', '0.8710479417', '1.965948237']
+   n_i . v+ (v-=-1 norm) : ['-0.2648063278', '-0.2551684211', '-0.2428257499', '-0.2270192544', '-0.206776853']
+   n_i . v- : ['-3.205753265', '-3.519580192', '-3.764635303', '-3.955989208', '-4.105409951']
+=== E13  E8 first then tail
+   n : 13
+   order : E8 first then tail
+   charpoly : (x + 1)*(x**4 + 1)*(x**8 - x**5 - x**4 - x**3 + 1)
+   cyclotomic : [(2, 1), (8, 1)]
+   salem_degree : 8
+   lambda : 1.280638156267757596701902532710676301595
+   log_lambda : 0.2473585132761740881867317484208468651288
+   resid_eig : ['5.81e-152', '8.14e-152']
+   v+.v+ : 3.5882e-153
+   v-.v- : -4.5712e-156
+   v+.v- (v+ unit euclid, v- scaled to -1 pairing) : -1
+   plane_gram_eigs : ['-1.0', '1.0']
+   complement_dim : 11
+   complement_min_eig : 0.138982
+   complement_positive_definite : True
+   T_on_complement_isometry_err : 1.06e-149
+   complement_spectrum_modulus_max_dev : 7.64e-151
+   E8part_norm_v+ : 0.069468791502
+   compl_norm_v+ : -0.069468791502
+   E8part_norm_v- : 16.697293748
+   compl_norm_v- : -16.697293748
+   pairing_share_E8 : -0.14149664164913
+   pairing_share_complement : 1.14149664164913
+   null_links_gram_is_1_minus_J : True
+   null_links_orth_E8 : True
+   link_basis_residual : ['1.73e-151', '3.02e-150']
+   v+ complement part in link basis (normalised to sum 1) : ['0.1148016753', '0.1470194057', '0.1882786607', '0.2411168369', '0.3087834214']
+   v- complement part in link basis (normalised to sum 1) : ['0.3087834214', '0.2411168369', '0.1882786607', '0.1470194057', '0.1148016753']
+   v+ compl: time-part norm, space-part norm, space/time : ['-0.0715921719', '0.002123380394', '0.02965939345']
+   v- compl: time-part norm, space-part norm, space/time : ['-17.20766258', '0.5103688349', '0.02965939345']
+   v+ complement sign (c.c) : timelike
+   v- complement sign (c.c) : timelike
+   compressed_P_c_T_on_complement_eigs_abs : ['0.8187888158', '0.8187888158', '0.8710479417', '0.8710479417', '1.965948237']
+   n_i . v+ (v-=-1 norm) : ['-0.2648063278', '-0.2551684211', '-0.2428257499', '-0.2270192544', '-0.206776853']
+   n_i . v- : ['-3.205753265', '-3.519580192', '-3.764635303', '-3.955989208', '-4.105409951']
+=== E18  bipartite
+   n : 18
+   order : bipartite
+   charpoly : (x**2 + x + 1)*(x**4 - x**2 + 1)*(x**12 - x**8 - x**7 - x**6 - x**5 - x**4 + 1)
+   cyclotomic : [(3, 1), (12, 1)]
+   salem_degree : 12
+   lambda : 1.315914431925947226660596770360290785094
+   log_lambda : 0.2745318094562801094775384439177617373406
+   resid_eig : ['1.29e-121', '4.23e-121']
+   v+.v+ : -1.1513e-123
+   v-.v- : 7.4724e-125
+   v+.v- (v+ unit euclid, v- scaled to -1 pairing) : -1
+   plane_gram_eigs : ['-1.0', '1.0']
+   complement_dim : 16
+   complement_min_eig : 0.0681483
+   complement_positive_definite : True
+   T_on_complement_isometry_err : 1.74e-120
+   complement_spectrum_modulus_max_dev : 2.9e-120
+=== E25  bipartite
+   n : 25
+   order : bipartite
+   charpoly : (x + 1)*(x**6 - x**3 + 1)*(x**18 - x**13 - x**12 - x**11 - x**10 - 2*x**9 - x**8 - x**7 - x**6 - x**5 + 1)
+   cyclotomic : [(2, 1), (18, 1)]
+   salem_degree : 18
+   lambda : 1.323576201646802347540614315978025930685
+   log_lambda : 0.2803373168846403538807567694298823170447
+   resid_eig : ['5.96e-121', '3.45e-121']
+   v+.v+ : -9.4719e-122
+   v-.v- : -7.992e-125
+   v+.v- (v+ unit euclid, v- scaled to -1 pairing) : -1
+   plane_gram_eigs : ['-1.0', '1.0']
+   complement_dim : 23
+   complement_min_eig : 0.0303845
+   complement_positive_definite : True
+   T_on_complement_isometry_err : 2.98e-120
+   complement_spectrum_modulus_max_dev : 2.13e-120
+=== E38  bipartite
+   n : 38
+   order : bipartite
+   charpoly : (x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)*(x**30 - x**24 - x**23 - x**22 - x**21 - 2*x**20 - 2*x**19 - 2*x**18 - 2*x**17 - 2*x**16 - 3*x**15 - 2*x**14 - 2*x**13 - 2*x**12 - 2*x**11 - 2*x**10 - x**9 - x**8 - x**7 - x**6 + 1)
+   cyclotomic : [(30, 1)]
+   salem_degree : 30
+   lambda : 1.324688951067706413677192359181142141015
+   log_lambda : 0.2811776779680080151487810943566853837572
+   resid_eig : ['6.31e-121', '1.79e-121']
+   v+.v+ : -9.9857e-122
+   v-.v- : 2.7495e-125
+   v+.v- (v+ unit euclid, v- scaled to -1 pairing) : -1
+   plane_gram_eigs : ['-1.0', '1.0']
+   complement_dim : 36
+   complement_min_eig : 0.0109562
+   complement_positive_definite : True
+   T_on_complement_isometry_err : 3.86e-120
+   complement_spectrum_modulus_max_dev : 5.23e-120
+E10 angles/2pi: ['0.17448597013646176942', '0.29721561394726141005', '0.3812770821364086784', '0.44615049411381316043'] pslq: None
+   angle 0 N*D*: [2.64, 2.37, 3.09, 7.09] min k*dist: [0.174, 0.174, 0.043, 0.043]
+   angle 1 N*D*: [2.71, 2.35, 3.64, 3.85] min k*dist: [0.112, 0.112, 0.112, 0.112]
+   angle 2 N*D*: [2.14, 2.31, 3.37, 4.93] min k*dist: [0.143, 0.143, 0.107, 0.107]
+   angle 3 N*D*: [2.28, 12.79, 11.27, 13.58] min k*dist: [0.014, 0.014, 0.014, 0.014]
+E11 angles/2pi: ['0.15442581942224965937', '0.26593681734550942437', '0.36020581195550342298', '0.41117100075470442826'] pslq: None
+   angle 0 N*D*: [3.4, 5.11, 5.21, 4.83] min k*dist: [0.098, 0.058, 0.058, 0.058]
+   angle 1 N*D*: [1.54, 1.7, 3.64, 3.88] min k*dist: [0.164, 0.164, 0.164, 0.075]
+   angle 2 N*D*: [2.44, 2.43, 15.84, 21.43] min k*dist: [0.129, 0.007, 0.007, 0.007]
+   angle 3 N*D*: [1.76, 2.98, 2.25, 4.04] min k*dist: [0.172, 0.135, 0.135, 0.135]
+E12 angles/2pi: ['0.13827233915737767976', '0.23992555434254287698', '0.39119141678369902445', '0.45528858385119250663'] pslq: None
+   angle 0 N*D*: [1.62, 3.17, 2.55, 4.36] min k*dist: [0.138, 0.12, 0.071, 0.006]
+   angle 1 N*D*: [3.43, 4.34, 6.51, 9.5] min k*dist: [0.047, 0.047, 0.047, 0.007]
+   angle 2 N*D*: [3.91, 5.97, 4.57, 14.41] min k*dist: [0.06, 0.044, 0.039, 0.039]
+   angle 3 N*D*: [2.4, 5.89, 4.6, 10.62] min k*dist: [0.09, 0.061, 0.053, 0.053]
+E13 angles/2pi: ['0.21825021377360138437', '0.30638474439650901536', '0.42190410759417019893'] pslq: None
+   angle 0 N*D*: [1.68, 2.46, 8.59, 9.26] min k*dist: [0.207, 0.207, 0.024, 0.024]
+   angle 1 N*D*: [1.82, 3.72, 5.69, 30.05] min k*dist: [0.221, 0.098, 0.008, 0.008]
+   angle 2 N*D*: [2.05, 1.92, 3.28, 5.17] min k*dist: [0.119, 0.119, 0.119, 0.068]
+E18 angles/2pi: ['0.14923688879104571772', '0.21254432606001566659', '0.27439579096027045473', '0.37953222389578906179', '0.47071223365565525916'] pslq: None
+E25 angles/2pi: ['0.10246062693814287507', '0.14725887722895678715', '0.19126107256704950997', '0.23477650070426779497', '0.31980030386411898436', '0.35869647174245222168', '0.41962815497857817534', '0.45859785944250467961'] pslq: None
+E38 angles/2pi: ['0.063833390346873862552', '0.092947863695023323605', '0.12146103752461392949', '0.14966575569755403023', '0.17768360120908823379', '0.20556718743654294438', '0.26097066226737919105', '0.28842903043792532034', '0.31557437809848684019', '0.34203095949420524898', '0.38778331808895864915', '0.40882419420554876488', '0.45961766070115356592', '0.48649181350416048865'] pslq: [48601177, -49438665, -4933611, 54145743, -59769465, -7727027, 62620404, 22113532, 47908733, -56532569, 43740188, -24045498, -13104884, 21069195, -23664446]

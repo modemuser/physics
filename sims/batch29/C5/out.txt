@@ -1,0 +1,124 @@
+=== C5: PAIRINGS OF FOUR & ROW OF SEVEN ===
+spacetime link_gram(12): [[Fraction(0, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1)], [Fraction(-1, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-1, 1)], [Fraction(-1, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(-1, 1)], [Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(0, 1)]]
+spacetime complement_gram(12): [[0, -1, 0, 0], [-1, 2, -1, 0], [0, -1, 2, -1], [0, 0, -1, 2]]
+
+1. Three pairings applied to 4 copies (1,2,3,4) of each matter kind (OLD and OL):
+
+  -- OLD (via gN) --
+    kind e^c   : f(copy 1..4) = {1: [-6], 2: [-6], 3: [-6], 4: [-6]}
+      single-slot fs=[-6, -6, -6, -6], E8 off_diag=[1]
+      pairing 12|34: 2(f_a f_b + f_c f_d)=144, E8_pair_sum=12, E12_pair=-132
+      pairing 13|24: 2(f_a f_b + f_c f_d)=144, E8_pair_sum=12, E12_pair=-132
+      pairing 14|23: 2(f_a f_b + f_c f_d)=144, E8_pair_sum=12, E12_pair=-132
+    kind nu^c  : f(copy 1..4) = {1: [0], 2: [0], 3: [0], 4: [0]}
+      single-slot fs=[0, 0, 0, 0], E8 off_diag=[1]
+      pairing 12|34: 2(f_a f_b + f_c f_d)=0, E8_pair_sum=12, E12_pair=12
+      pairing 13|24: 2(f_a f_b + f_c f_d)=0, E8_pair_sum=12, E12_pair=12
+      pairing 14|23: 2(f_a f_b + f_c f_d)=0, E8_pair_sum=12, E12_pair=12
+    kind d^c   : f(copy 1..4) = {1: [-2], 2: [-2], 3: [-2], 4: [-2]}
+      rep fs=[-2, -2, -2, -2], off_diag_E8=[1]
+        pairing 12|34: 2(f_a f_b + f_c f_d)=16, E8_pair_sum=12, E12_pair=-4
+        pairing 13|24: 2(f_a f_b + f_c f_d)=16, E8_pair_sum=12, E12_pair=-4
+        pairing 14|23: 2(f_a f_b + f_c f_d)=16, E8_pair_sum=12, E12_pair=-4
+    kind e     : f(copy 1..4) = {1: [3], 2: [3], 3: [3], 4: [3]}
+      single-slot fs=[3, 3, 3, 3], E8 off_diag=[1]
+      pairing 12|34: 2(f_a f_b + f_c f_d)=36, E8_pair_sum=12, E12_pair=-24
+      pairing 13|24: 2(f_a f_b + f_c f_d)=36, E8_pair_sum=12, E12_pair=-24
+      pairing 14|23: 2(f_a f_b + f_c f_d)=36, E8_pair_sum=12, E12_pair=-24
+    kind nu    : f(copy 1..4) = {1: [3], 2: [3], 3: [3], 4: [3]}
+      single-slot fs=[3, 3, 3, 3], E8 off_diag=[1]
+      pairing 12|34: 2(f_a f_b + f_c f_d)=36, E8_pair_sum=12, E12_pair=-24
+      pairing 13|24: 2(f_a f_b + f_c f_d)=36, E8_pair_sum=12, E12_pair=-24
+      pairing 14|23: 2(f_a f_b + f_c f_d)=36, E8_pair_sum=12, E12_pair=-24
+    kind u^c   : f(copy 1..4) = {1: [4], 2: [4], 3: [4], 4: [4]}
+      rep fs=[4, 4, 4, 4], off_diag_E8=[1]
+        pairing 12|34: 2(f_a f_b + f_c f_d)=64, E8_pair_sum=12, E12_pair=-52
+        pairing 13|24: 2(f_a f_b + f_c f_d)=64, E8_pair_sum=12, E12_pair=-52
+        pairing 14|23: 2(f_a f_b + f_c f_d)=64, E8_pair_sum=12, E12_pair=-52
+    kind u     : f(copy 1..4) = {1: [-1], 2: [-1], 3: [-1], 4: [-1]}
+      rep fs=[-1, -1, -1, -1], off_diag_E8=[1]
+        pairing 12|34: 2(f_a f_b + f_c f_d)=4, E8_pair_sum=12, E12_pair=8
+        pairing 13|24: 2(f_a f_b + f_c f_d)=4, E8_pair_sum=12, E12_pair=8
+        pairing 14|23: 2(f_a f_b + f_c f_d)=4, E8_pair_sum=12, E12_pair=8
+    kind d     : f(copy 1..4) = {1: [-1], 2: [-1], 3: [-1], 4: [-1]}
+      rep fs=[-1, -1, -1, -1], off_diag_E8=[1]
+        pairing 12|34: 2(f_a f_b + f_c f_d)=4, E8_pair_sum=12, E12_pair=8
+        pairing 13|24: 2(f_a f_b + f_c f_d)=4, E8_pair_sum=12, E12_pair=8
+        pairing 14|23: 2(f_a f_b + f_c f_d)=4, E8_pair_sum=12, E12_pair=8
+
+  -- raw OL --
+    kind e^c   : f(copy 1..4) = {1: [-2], 2: [-3], 3: [-4], 4: [-5]}
+      single-slot fs=[-2, -3, -4, -5], E8 off_diag=[1]
+      pairing 12|34: 2(f_a f_b + f_c f_d)=52, E8_pair_sum=12, E12_pair=-40
+      pairing 13|24: 2(f_a f_b + f_c f_d)=46, E8_pair_sum=12, E12_pair=-34
+      pairing 14|23: 2(f_a f_b + f_c f_d)=44, E8_pair_sum=12, E12_pair=-32
+    kind nu^c  : f(copy 1..4) = {1: [-1], 2: [-2], 3: [-3], 4: [-4]}
+      single-slot fs=[-1, -2, -3, -4], E8 off_diag=[1]
+      pairing 12|34: 2(f_a f_b + f_c f_d)=28, E8_pair_sum=12, E12_pair=-16
+      pairing 13|24: 2(f_a f_b + f_c f_d)=22, E8_pair_sum=12, E12_pair=-10
+      pairing 14|23: 2(f_a f_b + f_c f_d)=20, E8_pair_sum=12, E12_pair=-8
+    kind d^c   : f(copy 1..4) = {1: [0, 2, 4], 2: [-1, 1, 3], 3: [-2, 0, 2], 4: [-3, -1, 1]}
+      rep fs=[4, 3, 2, 1], off_diag_E8=[1]
+        pairing 12|34: 2(f_a f_b + f_c f_d)=28, E8_pair_sum=12, E12_pair=-16
+        pairing 13|24: 2(f_a f_b + f_c f_d)=22, E8_pair_sum=12, E12_pair=-10
+        pairing 14|23: 2(f_a f_b + f_c f_d)=20, E8_pair_sum=12, E12_pair=-8
+    kind e     : f(copy 1..4) = {1: [6], 2: [5], 3: [4], 4: [3]}
+      single-slot fs=[6, 5, 4, 3], E8 off_diag=[1]
+      pairing 12|34: 2(f_a f_b + f_c f_d)=84, E8_pair_sum=12, E12_pair=-72
+      pairing 13|24: 2(f_a f_b + f_c f_d)=78, E8_pair_sum=12, E12_pair=-66
+      pairing 14|23: 2(f_a f_b + f_c f_d)=76, E8_pair_sum=12, E12_pair=-64
+    kind nu    : f(copy 1..4) = {1: [3], 2: [2], 3: [1], 4: [0]}
+      single-slot fs=[3, 2, 1, 0], E8 off_diag=[1]
+      pairing 12|34: 2(f_a f_b + f_c f_d)=12, E8_pair_sum=12, E12_pair=0
+      pairing 13|24: 2(f_a f_b + f_c f_d)=6, E8_pair_sum=12, E12_pair=6
+      pairing 14|23: 2(f_a f_b + f_c f_d)=4, E8_pair_sum=12, E12_pair=8
+    kind u^c   : f(copy 1..4) = {1: [1, 3, 5], 2: [0, 2, 4], 3: [-1, 1, 3], 4: [-2, 0, 2]}
+      rep fs=[5, 4, 3, 2], off_diag_E8=[1]
+        pairing 12|34: 2(f_a f_b + f_c f_d)=52, E8_pair_sum=12, E12_pair=-40
+        pairing 13|24: 2(f_a f_b + f_c f_d)=46, E8_pair_sum=12, E12_pair=-34
+        pairing 14|23: 2(f_a f_b + f_c f_d)=44, E8_pair_sum=12, E12_pair=-32
+    kind u     : f(copy 1..4) = {1: [-3, -1, 1], 2: [-4, -2, 0], 3: [-5, -3, -1], 4: [-6, -4, -2]}
+      rep fs=[1, 0, -1, -2], off_diag_E8=[1]
+        pairing 12|34: 2(f_a f_b + f_c f_d)=4, E8_pair_sum=12, E12_pair=8
+        pairing 13|24: 2(f_a f_b + f_c f_d)=-2, E8_pair_sum=12, E12_pair=14
+        pairing 14|23: 2(f_a f_b + f_c f_d)=-4, E8_pair_sum=12, E12_pair=16
+    kind d     : f(copy 1..4) = {1: [0, 2, 4], 2: [-1, 1, 3], 3: [-2, 0, 2], 4: [-3, -1, 1]}
+      rep fs=[4, 3, 2, 1], off_diag_E8=[1]
+        pairing 12|34: 2(f_a f_b + f_c f_d)=28, E8_pair_sum=12, E12_pair=-16
+        pairing 13|24: 2(f_a f_b + f_c f_d)=22, E8_pair_sum=12, E12_pair=-10
+        pairing 14|23: 2(f_a f_b + f_c f_d)=20, E8_pair_sum=12, E12_pair=-8
+
+2. Reconstruct CRY-852 / CRY-853 tau_1..tau_4 and 12 neutral Higgs in OLD and TL:
+  All OL (kind, gen) pairs: [('-d', -4, 3), ('-d', -3, 3), ('-d', -2, 3), ('-d', -1, 3), ('-d^c', -4, 3), ('-d^c', -3, 3), ('-d^c', -2, 3), ('-d^c', -1, 3), ('-e', -4, 1), ('-e', -3, 1), ('-e', -2, 1), ('-e', -1, 1), ('-e^c', -4, 1), ('-e^c', -3, 1), ('-e^c', -2, 1), ('-e^c', -1, 1), ('-nu', -4, 1), ('-nu', -3, 1), ('-nu', -2, 1), ('-nu', -1, 1), ('-nu^c', -4, 1), ('-nu^c', -3, 1), ('-nu^c', -2, 1), ('-nu^c', -1, 1), ('-u', -4, 3), ('-u', -3, 3), ('-u', -2, 3), ('-u', -1, 3), ('-u^c', -4, 3), ('-u^c', -3, 3), ('-u^c', -2, 3), ('-u^c', -1, 3), ('Higgs_10_6', None, 24), ('W_boson', None, 2), ('d', 1, 3), ('d', 2, 3), ('d', 3, 3), ('d', 4, 3), ('d^c', 1, 3), ('d^c', 2, 3), ('d^c', 3, 3), ('d^c', 4, 3), ('e', 1, 1), ('e', 2, 1), ('e', 3, 1), ('e', 4, 1), ('e^c', 1, 1), ('e^c', 2, 1), ('e^c', 3, 1), ('e^c', 4, 1), ('gluon', None, 6), ('leptoquark_3_2', None, 12), ('nu', 1, 1), ('nu', 2, 1), ('nu', 3, 1), ('nu', 4, 1), ('nu^c', 1, 1), ('nu^c', 2, 1), ('nu^c', 3, 1), ('nu^c', 4, 1), ('other_triplet_or_10_6', None, 56), ('room_carrier', None, 12), ('u', 1, 3), ('u', 2, 3), ('u', 3, 3), ('u', 4, 3), ('u^c', 1, 3), ('u^c', 2, 3), ('u^c', 3, 3), ('u^c', 4, 3)]
+  OL neutral T3=+-1/2 gen=None roots: count=12, kinds=Counter({'Higgs_10_6': 12})
+  Mapping those 12 roots into TL via gN^-1:
+    OL(Higgs_10_6, T3=-1/2, Y=1/2) -> TL(Lbar, places=('2', '3'), f=-3)
+    OL(Higgs_10_6, T3=-1/2, Y=1/2) -> TL(Lbar, places=('1', '3'), f=-3)
+    OL(Higgs_10_6, T3=-1/2, Y=1/2) -> TL(Lbar, places=('1', '2'), f=-3)
+    OL(Higgs_10_6, T3=1/2, Y=-1/2) -> TL(L, places=('1', '4'), f=3)
+    OL(Higgs_10_6, T3=1/2, Y=-1/2) -> TL(L, places=('2', '4'), f=3)
+    OL(Higgs_10_6, T3=1/2, Y=-1/2) -> TL(L, places=('3', '4'), f=3)
+    OL(Higgs_10_6, T3=-1/2, Y=1/2) -> TL(Lbar, places=('3', '4'), f=-3)
+    OL(Higgs_10_6, T3=-1/2, Y=1/2) -> TL(Lbar, places=('2', '4'), f=-3)
+    OL(Higgs_10_6, T3=-1/2, Y=1/2) -> TL(Lbar, places=('1', '4'), f=-3)
+    OL(Higgs_10_6, T3=1/2, Y=-1/2) -> TL(L, places=('1', '2'), f=3)
+    OL(Higgs_10_6, T3=1/2, Y=-1/2) -> TL(L, places=('1', '3'), f=3)
+    OL(Higgs_10_6, T3=1/2, Y=-1/2) -> TL(L, places=('2', '3'), f=3)
+  Found 6-clique of {tau_j + tau_k} of size 6 (using seed 0):
+  Candidate orthonormal tau vectors found: 8 (4 true tau_j and 4 dual)
+    tau[0] (norm^2=1): OL gen pairings={1: ['0', '1/2'], 2: ['0', '1/2'], 3: ['-1', '-1/2'], 4: ['0', '1/2']}
+      in TL (gN^-1): <tau_tl, chi_1..X> = ['1/2', '1/2', '-1/2', '1/2', '1/2'], <tau_tl, BVEC> = -3/2
+    tau[1] (norm^2=1): OL gen pairings={1: ['0', '1/2'], 2: ['-1', '-1/2'], 3: ['0', '1/2'], 4: ['0', '1/2']}
+      in TL (gN^-1): <tau_tl, chi_1..X> = ['1/2', '-1/2', '1/2', '1/2', '1/2'], <tau_tl, BVEC> = -3/2
+    tau[2] (norm^2=1): OL gen pairings={1: ['-1', '-1/2'], 2: ['0', '1/2'], 3: ['0', '1/2'], 4: ['0', '1/2']}
+      in TL (gN^-1): <tau_tl, chi_1..X> = ['-1/2', '1/2', '1/2', '1/2', '1/2'], <tau_tl, BVEC> = -3/2
+    tau[3] (norm^2=1): OL gen pairings={1: ['-1/2', '0'], 2: ['-1/2', '0'], 3: ['-1/2', '0'], 4: ['1', '1/2']}
+      in TL (gN^-1): <tau_tl, chi_1..X> = ['0', '0', '0', '1', '1/2'], <tau_tl, BVEC> = -3/2
+    tau[4] (norm^2=1): OL gen pairings={1: ['1', '1/2'], 2: ['-1/2', '0'], 3: ['-1/2', '0'], 4: ['-1/2', '0']}
+      in TL (gN^-1): <tau_tl, chi_1..X> = ['1', '0', '0', '0', '1/2'], <tau_tl, BVEC> = -3/2
+    tau[5] (norm^2=1): OL gen pairings={1: ['-1/2', '0'], 2: ['1', '1/2'], 3: ['-1/2', '0'], 4: ['-1/2', '0']}
+      in TL (gN^-1): <tau_tl, chi_1..X> = ['0', '1', '0', '0', '1/2'], <tau_tl, BVEC> = -3/2
+    tau[6] (norm^2=1): OL gen pairings={1: ['-1/2', '0'], 2: ['-1/2', '0'], 3: ['1', '1/2'], 4: ['-1/2', '0']}
+      in TL (gN^-1): <tau_tl, chi_1..X> = ['0', '0', '1', '0', '1/2'], <tau_tl, BVEC> = -3/2
+    tau[7] (norm^2=1): OL gen pairings={1: ['0', '1/2'], 2: ['0', '1/2'], 3: ['0', '1/2'], 4: ['-1', '-1/2']}
+      in TL (gN^-1): <tau_tl, chi_1..X> = ['1/2', '1/2', '1/2', '-1/2', '1/2'], <tau_tl, BVEC> = -3/2

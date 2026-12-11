@@ -1,0 +1,121 @@
+elements of order 3 and their orbits of size 3 on the 240 roots: {'F=s7s8': 56, 'W7^4': 56, 'W^10': 56}
+F orbits of size 3 inside the 128 matter roots: 32 | copies along an orbit: [((-1, -2, -3), 16), ((1, 2, 3), 16)]
+example names along family triangles (reading-B names): [('-nu', '-nu', '-nu'), ('-e', '-e', '-e'), ('-d^c', '-d^c', '-d^c'), ('-u^c', '-u^c', '-u^c'), ('-u', '-u', '-u'), ('-d', '-d', '-d')]
+usable tau sets: 10
+
+=== A. the ring of three seen sideways: g_t = <X^t a, v> = c0 + A cos(phi + 2 pi t/3) ===
+F=s7s8: all distinct A^2/c0^2 values: [Fraction(0, 1), Fraction(4, 75), Fraction(1, 16), Fraction(1, 12), Fraction(4, 27), Fraction(1, 4), Fraction(1, 3), Fraction(1, 1), Fraction(4, 3), Fraction(4, 1), Fraction(16, 1), Fraction(64, 1)]
+   phases (c0 != 0): multiple of pi/6: 13242 readings, values {-1.0472: 2971, -0.5236: 24, 0.0: 8780, 0.5236: 24, 1.0472: 1443}; other: 0 readings, 0 distinct values, e.g. {}
+F=s7s8: 16576 readings (orbits x directions); c0 = 0 in 3334; balanced (A^2/c0^2 = 2 exactly): 0; of those with phase a multiple of pi/6: 0; distinct values of A^2/c0^2: 12; commonest [('4', 5886), ('1', 3392), ('0', 2448), ('16', 1020), ('1/4', 350)]
+   matter triangles of F: 32; balanced readings among them over all directions: 0 {}
+W7^4: all distinct A^2/c0^2 values: [Fraction(0, 1), Fraction(1, 25), Fraction(4, 75), Fraction(1, 16), Fraction(4, 49), Fraction(1, 12), Fraction(4, 27), Fraction(4, 25), Fraction(1, 4), Fraction(1, 3), Fraction(1, 1), Fraction(4, 3), Fraction(4, 1), Fraction(16, 1)]
+   phases (c0 != 0): multiple of pi/6: 13032 readings, values {-1.0472: 2837, -0.5236: 116, 0.0: 8718, 0.5236: 116, 1.0472: 1245}; other: 0 readings, 0 distinct values, e.g. {}
+W7^4: 16576 readings (orbits x directions); c0 = 0 in 3544; balanced (A^2/c0^2 = 2 exactly): 0; of those with phase a multiple of pi/6: 0; distinct values of A^2/c0^2: 14; commonest [('4', 5828), ('1', 3814), ('0', 2234), ('1/4', 634), ('4/3', 152)]
+W^10: all distinct A^2/c0^2 values: [Fraction(0, 1), Fraction(4, 27), Fraction(4, 25), Fraction(28, 121), Fraction(1, 4), Fraction(7, 25), Fraction(1, 3), Fraction(7, 16), Fraction(4, 7), Fraction(16, 27), Fraction(1, 1), Fraction(28, 25), Fraction(4, 3), Fraction(7, 4), Fraction(4, 1), Fraction(16, 3), Fraction(7, 1), Fraction(16, 1), Fraction(28, 1)]
+   phases (c0 != 0): multiple of pi/6: 12800 readings, values {-1.0472: 2734, -0.5236: 250, 0.0: 8308, 0.5236: 250, 1.0472: 1258}; other: 216 readings, 4 distinct values, e.g. {-0.71372: 50, -0.33347: 56, 0.33347: 58, 0.71372: 52}
+W^10: 16576 readings (orbits x directions); c0 = 0 in 3560; balanced (A^2/c0^2 = 2 exactly): 0; of those with phase a multiple of pi/6: 0; distinct values of A^2/c0^2: 19; commonest [('4', 5840), ('1', 3824), ('0', 1878), ('1/4', 590), ('4/3', 392)]
+
+F matter triangles along key directions: distinct (sorted readings -> Q = 2/3 + ...), by kind
+  v = theta: (0, 0, -1) Q=1 x16; (0, 0, 1) Q=1 x16 
+  v = b: (3, 2, 1) Q=7/18 x2; (0, -1, -2) Q=5/9 x2; (1, 0, -1) Q=c0=0 x2; (2, 1, 0) Q=5/9 x2; (4, 3, 2) Q=29/81 x2; (-1, -2, -3) Q=7/18 x2 ...
+  v = gamma': (-1, 0, -1) Q=1/2 x8; (0, 1, 0) Q=1 x8; (1, 0, 1) Q=1/2 x8; (0, -1, 0) Q=1 x8 
+  v = gamma0: (0, 0, 0) Q=c0=0 x20; (-1, -1, -1) Q=1/3 x6; (1, 1, 1) Q=1/3 x6 
+  v = tau4_0: (0, 0, 0) Q=c0=0 x16; (1, 1, 1) Q=1/3 x8; (-1, -1, -1) Q=1/3 x8 
+  v = centroid4: (1, 1, 1) Q=1/3 x16; (-1, -1, -1) Q=1/3 x16 
+  v = w1: (0, 0, 0) Q=c0=0 x16; (-1, -1, -1) Q=1/3 x8; (1, 1, 1) Q=1/3 x8 
+  v = w2: (-1, -1, -1) Q=1/3 x10; (0, 0, 0) Q=c0=0 x10; (1, 1, 1) Q=1/3 x10; (-2, -2, -2) Q=1/3 x1; (2, 2, 2) Q=1/3 x1 
+  v = w3: (-1, -1, -1) Q=1/3 x8; (0, 0, 0) Q=c0=0 x8; (1, 1, 1) Q=1/3 x8; (-2, -2, -2) Q=1/3 x4; (2, 2, 2) Q=1/3 x4 
+  v = w4: (-2, -2, -2) Q=1/3 x6; (-1, -1, -1) Q=1/3 x6; (1, 1, 1) Q=1/3 x6; (2, 2, 2) Q=1/3 x6; (0, 0, 0) Q=c0=0 x4; (-3, -3, -3) Q=1/3 x2 ...
+  v = w5: (-1, -1, -1) Q=1/3 x10; (1, 1, 1) Q=1/3 x10; (-2, -2, -2) Q=1/3 x5; (2, 2, 2) Q=1/3 x5; (0, 0, 0) Q=c0=0 x2 
+  v = w6: (-1, -1, -1) Q=1/3 x16; (1, 1, 1) Q=1/3 x16 
+  v = w7: (0, -1, -1) Q=1/2 x16; (0, 1, 1) Q=1/2 x16 
+  v = w8: (0, 0, -1) Q=1 x16; (0, 0, 1) Q=1 x16 
+readings that are a permutation of (1, 0, -1) (shares 1/3, 2/3; alpha omega = 2/9; c0 = 0, A^2/c0^2 infinite, Q = 1/2), all three elements, root-type directions: 1958
+integer balanced triples, |g| <= 12, sum > 0: [] ... total 0
+
+Measured (PDG service, 2026 edition; MeV): e=0.51099895069±1.6e-10 (S003M), mu=105.6583755±2.3e-06 (S004M), tau=1776.93246513409±0.0875 (S035M), u=2.16±0.07 (Q002M), c=1272.9±4.5 (Q004M), t=172603.5595874743±272 (Q007TP), d=4.7±0.07 (Q001M), s=92.9±0.7 (Q003M), b=4186.0±6 (Q005M)
+Scheme caveat: u, d, s are MSbar masses at 2 GeV (PDG convention from memory of the review; the service returns only 'OUR EVALUATION'); c is MSbar m_c(m_c), b is MSbar m_b(m_b), t is the direct-measurement value (not MSbar). So a quark triple mixes scales; every quark comparison is a guide with at least per-cent scale ambiguity (running between 2 GeV and m_t changes m_u,m_d,m_s by factors of about 0.6).
+  leptons e,mu,tau: m2/m1 = 206.77±4.5e-06, m3/m2 = 16.818±0.00083, Q = 0.66666, needed A^2 = 6Q-2 = 2.0000
+  up u,c,t: m2/m1 = 589.31±19, m3/m2 = 135.6±0.52, Q = 0.84881, needed A^2 = 6Q-2 = 3.0929
+  down d,s,b: m2/m1 = 19.766±0.33, m3/m2 = 45.059±0.35, Q = 0.73185, needed A^2 = 6Q-2 = 2.3911
+
+=== B. delta and amplitude candidates (guide) ===
+tests: 135 (delta option x amplitude option x triple); hits by the pre-registered rule: 0
+ leptons e,mu,tau: measured m2/m1=206.77, m3/m2=16.818; five closest candidates (pred m2/m1, m3/m2, mismatch % ):
+     d6 family 2/9    A^2=2        (2): 206.77, 16.818  (+0.00%, +0.00%)
+     d3 Q: 56/225     A^2=2(2w)^2  (2.276): 125.17, 17.366  (-39.47%, +3.26%)
+     d3 Q: 56/225     A^2=2w/a     (2.286): 114.39, 17.466  (-44.68%, +3.86%)
+     d4 d^c: 56/225   A^2=2a/w     (2.286): 114.39, 17.466  (-44.68%, +3.86%)
+     d3 Q: 56/225     A^2=2a/w     (1.75): 69.803, 12.67  (-66.24%, -24.67%)
+ up u,c,t: measured m2/m1=589.31, m3/m2=135.6; five closest candidates (pred m2/m1, m3/m2, mismatch % ):
+     d3 Q: 56/225     A^2=2w/a     (2.286): 114.39, 17.466  (-80.59%, -87.12%)
+     d4 d^c: 56/225   A^2=2a/w     (2.286): 114.39, 17.466  (-80.59%, -87.12%)
+     d3 Q: 56/225     A^2=2(2w)^2  (2.276): 125.17, 17.366  (-78.76%, -87.19%)
+     d6 family 2/9    A^2=2        (2): 206.77, 16.818  (-64.91%, -87.60%)
+     d2 u^c: 6/25     A^2=2        (2): 752.05, 15.43  (+27.62%, -88.62%)
+ down d,s,b: measured m2/m1=19.766, m3/m2=45.059; five closest candidates (pred m2/m1, m3/m2, mismatch % ):
+     d8 (2/9)(2/3)    A^2=2/a      (6): 26.545, 42.591  (+34.30%, -5.48%)
+     d8 (2/9)(2/3)    A^2=2        (2): 16.133, 24.826  (-18.38%, -44.90%)
+     d7 (2/9)/3       A^2=2/a      (6): 34.526, 82.788  (+74.67%, +83.73%)
+     d5 e^c: 4/25     A^2=2        (2): 21.66, 23.24  (+9.58%, -48.42%)
+     d2 u^c: 6/25     A^2=2a/w     (3): 6.7911, 27.092  (-65.64%, -39.87%)
+control: leptons delta = 2/9, A^2 = 2: 206.77031597272907 16.81804673337755 3477.4728371046
+diagnostic 2-parameter fit (guide only; two ratios, two parameters: always solvable, so this is not a test): the (A^2, delta) that reproduces both measured ratios exactly
+  leptons e,mu,tau: A^2 = 1.99999, delta = 0.222225, sigma = [2.3794, 0.0404, 0.5802] (negative sigma: False), residual 4.2e-19   [share products: 2/9=0.22222, 6/25=0.24, 56/225=0.24889, 1/4, 4/25=0.16, 2/27=0.07407, 4/27=0.14815]
+  up u,c,t: A^2 = 5.17766, delta = 0.074236, sigma = [3.2692, -0.2807, 0.0116] (negative sigma: True), residual 2.2e-18   [share products: 2/9=0.22222, 6/25=0.24, 56/225=0.24889, 1/4, 4/25=0.16, 2/27=0.07407, 4/27=0.14815]
+  down d,s,b: A^2 = 2.93457, delta = 0.166170, sigma = [2.6895, -0.0901, 0.4007] (negative sigma: True), residual 7.2e-20   [share products: 2/9=0.22222, 6/25=0.24, 56/225=0.24889, 1/4, 4/25=0.16, 2/27=0.07407, 4/27=0.14815]
+look-elsewhere (guide): fraction of delta in [0, pi/3) that satisfies the hit rule, for A^2 = 2 and for each triple
+  leptons e,mu,tau: chance per random delta at A^2=2: 0.0000; at the demanded A^2: 0.0000
+  up u,c,t: chance per random delta at A^2=2: 0.0000; at the demanded A^2: 0.0003
+  down d,s,b: chance per random delta at A^2=2: 0.0000; at the demanded A^2: 0.0026
+  expected number of chance hits among the 135 tests if delta were a random number in [0, pi/3) (each test at its own amplitude): 0.000
+
+=== C. amplification ===
+SINGLE POWERS only (pre-registered set: (1/4)^n, (3/4)^n, (1/8)^n, (7/8)^n, 2^n for n = 1..15, taken as heavier-over-lighter ratios): 76 numbers; chance that a random ratio in [20, 2e5] lies within 5% of one: 0.175
+   mu/e        206.77: nearest single power 1/(1/4)^4 = 256 (+23.81%)
+   tau/e       3477.4: nearest single power 1/(1/4)^6 = 4096 (+17.79%)
+   c/u         589.31: nearest single power 1/(1/8)^3 = 512 (-13.12%)
+   t/c          135.6: nearest single power 2^7 = 128 (-5.60%)
+   s/d         19.766: nearest single power 1/(3/4)^10 = 17.758 (-10.16%)
+   b/s         45.059: nearest single power 1/(3/4)^13 = 42.092 (-6.58%)
+   t/e     3.3778e+05: nearest single power 1/(1/4)^9 = 2.6214e+05 (-22.39%)
+structure numbers tried (exact products/ratios of coin numbers and powers of 2, heavier-over-lighter form): 5758 distinct log-values 2386
+chance that a random ratio in [20, 2e5] lies within 5% of some structure number: 1.000 (so about 7.0 of 7 expected by chance): SLIP: the pre-registered 'products and ratios of two' make the set so dense that a match carries no information; the products are reported below only as the nearest ones and are NOT counted as hits
+  mu/e   =       206.77  log2 =   7.6919  (distance to integer 0.308); nearest structure number ['1/(1/4)^5/(7/8)^12', '(7/8)^12*2^10']: -0.25%
+  tau/e  =       3477.4  log2 =  11.7638  (distance to integer 0.236); nearest structure number ['1/(7/8)^4/2^11']: +0.47%
+  c/u    =       589.31  log2 =   9.2029  (distance to integer 0.203); nearest structure number ['1/(7/8)^1*(1/8)^3', '1/(7/8)^1/2^9']: -0.71%
+  t/c    =        135.6  log2 =   7.0832  (distance to integer 0.083); nearest structure number ['1/(3/4)^5/2^5']: -0.55%
+  s/d    =       19.766  log2 =   4.3049  (distance to integer 0.305); nearest structure number ['(7/8)^14*2^7']: -0.14%
+  b/s    =       45.059  log2 =   5.4937  (distance to integer 0.494); nearest structure number ['1/(1/4)^4/(7/8)^13', '(7/8)^13*2^8']: +0.13%
+  t/e    =   3.3778e+05  log2 =  18.3657  (distance to integer 0.366); nearest structure number ['1/(7/8)^2*(1/8)^6', '1/(7/8)^2*(1/4)^9']: +1.37%
+  near-integer log2 hits (rule 0.05):  0 of 7 (chance 10% each, 0.7 expected).  Note: t/e = (t/c)(c/u)(u/e)-type chains and mu/e, tau/e, t/e are not independent, and the quark ratios mix scales.
+inner products between members of one copy (16 members): {0: 40, 1: 80} | between copy 1 and copy 2 members: {-1: 80, 0: 160, 1: 16}
+Koide at delta=2/9, A=sqrt2: sigma = [0.04035, 0.580212, 2.379438]
+ln(m_tau/m_e) = 8.1541 = ln(m_mu/m_e) 5.3316 (65.4%) + ln(m_tau/m_mu) 2.8225 (34.6%)
+  at delta = 0 (the degenerate edge, no cancellation) sigma = [0.29289321881345176, 0.29289321881345265, 2.414213562373095]: ratio of masses 67.94, ln 4.219; the observed ln hierarchy 8.154; the extra 3.935 e-folds (48.3%) is the cancellation
+  largest ln(m_max/m_min) over delta with min sigma >= 0.29: 4.238 (ratio 69.3); the lepton hierarchy is 8.154 (ratio 3477)
+  largest ln(m_max/m_min) over delta with min sigma >= 0.2: 4.978 (ratio 145.2); the lepton hierarchy is 8.154 (ratio 3477)
+  largest ln(m_max/m_min) over delta with min sigma >= 0.1: 6.351 (ratio 573.1); the lepton hierarchy is 8.154 (ratio 3477)
+  largest ln(m_max/m_min) over delta with min sigma >= 0.05: 7.727 (ratio 2267.8); the lepton hierarchy is 8.154 (ratio 3477)
+  sensitivity d ln(m_mu/m_e)/d delta, d ln(m_tau/m_e)/d delta at 2/9: 56.144, 51.227
+Our hunch, in numbers: 2^15 = 32768; ln = 10.397; ln(m_tau/m_e) = 8.154, ln(m_t/m_e) = 12.730 (log2 = 18.366); (3/4)^15 = 0.01336 (1/74.8); (7/8)^15 = 0.1349
+
+=== D. three adjacent places of a ring of five (guide) ===
+D1: B=0, A=sqrt2 (balanced on five, Q5 = 2/5): Q3 ranges over [0.5759, 1.5963] for delta in [0, 2pi/5); Q3 = 2/3 at delta = [np.float64(0.19373)]
+   delta=0.19373: masses ratio m2/m1 = 17.12, m3/m2 = 4.166
+D2: Q3 at share-product deltas with A=sqrt2, and the A that gives Q3 = 2/3 there (quadratic), and the ratios then
+   delta=6/25   : Q3(A=sqrt2) = 0.6919; A for Q3 = 2/3 -> (A, A^2, m2/m1, m3/m2): [(1.3609, 1.852, 17.987, 4.449), (-1.2274, 1.5065, 22.368, 5.521)]   [leptons: 206.8, 16.82]
+   delta=4/25   : Q3(A=sqrt2) = 0.6492; A for Q3 = 2/3 -> (A, A^2, m2/m1, m3/m2): [(1.4574, 2.1241, 16.584, 3.971), (-1.174, 1.3783, 26.569, 6.24)]   [leptons: 206.8, 16.82]
+   delta=56/225 : Q3(A=sqrt2) = 0.6969; A for Q3 = 2/3 -> (A, A^2, m2/m1, m3/m2): [(1.3514, 1.8262, 18.174, 4.506), (-1.234, 1.5228, 22.007, 5.448)]   [leptons: 206.8, 16.82]
+   delta=1/4    : Q3(A=sqrt2) = 0.6975; A for Q3 = 2/3 -> (A, A^2, m2/m1, m3/m2): [(1.3502, 1.823, 18.198, 4.513), (-1.2349, 1.5249, 21.963, 5.439)]   [leptons: 206.8, 16.82]
+   delta=2/9    : Q3(A=sqrt2) = 0.6820; A for Q3 = 2/3 -> (A, A^2, m2/m1, m3/m2): [(1.3806, 1.9061, 17.633, 4.338), (-1.2146, 1.4751, 23.144, 5.671)]   [leptons: 206.8, 16.82]
+   delta=2/27   : Q3(A=sqrt2) = 0.6080; A for Q3 = 2/3 -> (A, A^2, m2/m1, m3/m2): [(1.5874, 2.5197, 15.513, 3.516), (-1.1281, 1.2725, 34.288, 7.168)]   [leptons: 206.8, 16.82]
+D3: along the curve Q3 = 2/3 (A free, B=0) find delta where m2/m1 = measured lepton ratio, and what m3/m2 and A^2 are there (a FIT, guide)
+   best: delta=0.95190, A=1.0262 (A^2=1.0531), m2/m1=206.78, m3/m2=16.818 (measured 16.818); a one-parameter family fits one ratio by construction, the other ratio is the test: mismatch +0.00%
+
+B2. how well the data pin the quark fits (guide): 300 draws of the masses within their PDG errors (Gaussian), refit near the solution
+  up u,c,t: delta = 0.07239 +- 0.00278, A^2 = 5.212 +- 0.052 (n = 300 converged fits)
+  down d,s,b: delta = 0.16621 +- 0.00062, A^2 = 2.934 +- 0.005 (n = 300 converged fits)
+  scale check, masses FROM MEMORY (not from the service): MSbar at M_Z, roughly u 1.3 MeV, c 0.62 GeV, t 171 GeV; d 2.8 MeV, s 55 MeV, b 2.9 GeV (several per cent uncertain; only to show how far the fit moves with the scale):
+   up: ratios 476.9, 275.8 -> local refit delta = 0.05071, A^2 = 4.911, residual 1.1e-02 (from memory)
+   down: ratios 19.64, 52.73 -> local refit delta = 0.15320, A^2 = 2.997, residual 7.1e-14 (from memory)

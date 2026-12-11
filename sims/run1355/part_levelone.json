@@ -1,0 +1,36 @@
+{
+ "level_one_roots": 30,
+ "rank_of_level_one": 8,
+ "directed (sums of level-one roots only)": {
+  "B": [
+   1,
+   31,
+   301,
+   1701,
+   6951,
+   22827,
+   63987
+  ],
+  "growth_exponent_last_two_steps": 5.653395626877824,
+  "fit_range_n": [
+   2,
+   6
+  ],
+  "growth_exponent_fit": 4.8715414075296595
+ },
+ "with opposites (60 steps)": {
+  "B": [
+   1,
+   61,
+   1041,
+   9061,
+   51725
+  ],
+  "growth_exponent_last_two_steps": 6.055162629863416,
+  "fit_range_n": [
+   2,
+   4
+  ],
+  "growth_exponent_fit": 5.615244980721661
+ }
+}

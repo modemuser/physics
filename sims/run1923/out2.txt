@@ -1,0 +1,92 @@
+run 1923 (extra). W order 30 ; b = [3, 6, 8, 15, 10, 6, 3, 1] <b,b> = 30 ; W b = b: True
+signed sum of bits = <alpha,b> for all 240: True
+reproduced run 1917 (E,Q,sq) for all 240 (mismatches): 0
+run1917's f equals mine / equals minus mine: {(np.True_, np.False_): 212, (np.True_, np.True_): 28}
+classes (E,Q): count {(0, 30): 2, (10, 20): 6, (14, 16): 60, (15, 15): 52, (16, 14): 60, (18, 12): 50, (24, 6): 10}
+== base rate: pooled (E_i+E_j, Q_i+Q_j) = (40,20) over all unordered pairs of the 240 roots
+ pairs 28680 pooled E=40: 600 fraction 0.02092050209205021
+
+== Dirac partners in reading B: (kind, copy j) with (kind^c, copy j): pooled E,Q over 60 ticks and alpha*omega; kind pairs e/e^c, u/u^c, d/d^c, nu/nu^c
+  e copy 1 (col/wk (0, 0)) (24, 6) + e^c (0, 0) (16, 14): pooled 40,20 alpha*omega 2/9 <== 2/9
+  e copy 2 (col/wk (0, 0)) (15, 15) + e^c (0, 0) (15, 15): pooled 30,30 alpha*omega 1/4 
+  e copy 3 (col/wk (0, 0)) (18, 12) + e^c (0, 0) (18, 12): pooled 36,24 alpha*omega 6/25 
+  e copy 4 (col/wk (0, 0)) (15, 15) + e^c (0, 0) (15, 15): pooled 30,30 alpha*omega 1/4 
+  u copy 1 (col/wk (0, -1)) (14, 16) + u^c (-1, 0) (15, 15): pooled 29,31 alpha*omega 899/3600 
+  u copy 1 (col/wk (0, -1)) (14, 16) + u^c (1, -1) (15, 15): pooled 29,31 alpha*omega 899/3600 
+  u copy 1 (col/wk (0, -1)) (14, 16) + u^c (0, 1) (14, 16): pooled 28,32 alpha*omega 56/225 
+  u copy 1 (col/wk (-1, 1)) (14, 16) + u^c (-1, 0) (15, 15): pooled 29,31 alpha*omega 899/3600 
+  u copy 1 (col/wk (-1, 1)) (14, 16) + u^c (1, -1) (15, 15): pooled 29,31 alpha*omega 899/3600 
+  u copy 1 (col/wk (-1, 1)) (14, 16) + u^c (0, 1) (14, 16): pooled 28,32 alpha*omega 56/225 
+  u copy 1 (col/wk (1, 0)) (15, 15) + u^c (-1, 0) (15, 15): pooled 30,30 alpha*omega 1/4 
+  u copy 1 (col/wk (1, 0)) (15, 15) + u^c (1, -1) (15, 15): pooled 30,30 alpha*omega 1/4 
+  u copy 1 (col/wk (1, 0)) (15, 15) + u^c (0, 1) (14, 16): pooled 29,31 alpha*omega 899/3600 
+  u copy 2 (col/wk (0, -1)) (18, 12) + u^c (-1, 0) (18, 12): pooled 36,24 alpha*omega 6/25 
+  u copy 2 (col/wk (0, -1)) (18, 12) + u^c (1, -1) (16, 14): pooled 34,26 alpha*omega 221/900 
+  u copy 2 (col/wk (0, -1)) (18, 12) + u^c (0, 1) (10, 20): pooled 28,32 alpha*omega 56/225 
+  u copy 2 (col/wk (-1, 1)) (16, 14) + u^c (-1, 0) (18, 12): pooled 34,26 alpha*omega 221/900 
+  u copy 2 (col/wk (-1, 1)) (16, 14) + u^c (1, -1) (16, 14): pooled 32,28 alpha*omega 56/225 
+  u copy 2 (col/wk (-1, 1)) (16, 14) + u^c (0, 1) (10, 20): pooled 26,34 alpha*omega 221/900 
+  u copy 2 (col/wk (1, 0)) (18, 12) + u^c (-1, 0) (18, 12): pooled 36,24 alpha*omega 6/25 
+  u copy 2 (col/wk (1, 0)) (18, 12) + u^c (1, -1) (16, 14): pooled 34,26 alpha*omega 221/900 
+  u copy 2 (col/wk (1, 0)) (18, 12) + u^c (0, 1) (10, 20): pooled 28,32 alpha*omega 56/225 
+  u copy 3 (col/wk (0, -1)) (14, 16) + u^c (-1, 0) (15, 15): pooled 29,31 alpha*omega 899/3600 
+  u copy 3 (col/wk (0, -1)) (14, 16) + u^c (1, -1) (14, 16): pooled 28,32 alpha*omega 56/225 
+  u copy 3 (col/wk (0, -1)) (14, 16) + u^c (0, 1) (14, 16): pooled 28,32 alpha*omega 56/225 
+  u copy 3 (col/wk (-1, 1)) (15, 15) + u^c (-1, 0) (15, 15): pooled 30,30 alpha*omega 1/4 
+  u copy 3 (col/wk (-1, 1)) (15, 15) + u^c (1, -1) (14, 16): pooled 29,31 alpha*omega 899/3600 
+  u copy 3 (col/wk (-1, 1)) (15, 15) + u^c (0, 1) (14, 16): pooled 29,31 alpha*omega 899/3600 
+  u copy 3 (col/wk (1, 0)) (15, 15) + u^c (-1, 0) (15, 15): pooled 30,30 alpha*omega 1/4 
+  u copy 3 (col/wk (1, 0)) (15, 15) + u^c (1, -1) (14, 16): pooled 29,31 alpha*omega 899/3600 
+  u copy 3 (col/wk (1, 0)) (15, 15) + u^c (0, 1) (14, 16): pooled 29,31 alpha*omega 899/3600 
+  u copy 4 (col/wk (0, -1)) (16, 14) + u^c (-1, 0) (16, 14): pooled 32,28 alpha*omega 56/225 
+  u copy 4 (col/wk (0, -1)) (16, 14) + u^c (1, -1) (18, 12): pooled 34,26 alpha*omega 221/900 
+  u copy 4 (col/wk (0, -1)) (16, 14) + u^c (0, 1) (16, 14): pooled 32,28 alpha*omega 56/225 
+  u copy 4 (col/wk (-1, 1)) (18, 12) + u^c (-1, 0) (16, 14): pooled 34,26 alpha*omega 221/900 
+  u copy 4 (col/wk (-1, 1)) (18, 12) + u^c (1, -1) (18, 12): pooled 36,24 alpha*omega 6/25 
+  u copy 4 (col/wk (-1, 1)) (18, 12) + u^c (0, 1) (16, 14): pooled 34,26 alpha*omega 221/900 
+  u copy 4 (col/wk (1, 0)) (24, 6) + u^c (-1, 0) (16, 14): pooled 40,20 alpha*omega 2/9 <== 2/9
+  u copy 4 (col/wk (1, 0)) (24, 6) + u^c (1, -1) (18, 12): pooled 42,18 alpha*omega 21/100 
+  u copy 4 (col/wk (1, 0)) (24, 6) + u^c (0, 1) (16, 14): pooled 40,20 alpha*omega 2/9 <== 2/9
+  d copy 1 (col/wk (0, -1)) (18, 12) + d^c (-1, 0) (18, 12): pooled 36,24 alpha*omega 6/25 
+  d copy 1 (col/wk (0, -1)) (18, 12) + d^c (1, -1) (16, 14): pooled 34,26 alpha*omega 221/900 
+  d copy 1 (col/wk (0, -1)) (18, 12) + d^c (0, 1) (18, 12): pooled 36,24 alpha*omega 6/25 
+  d copy 1 (col/wk (-1, 1)) (16, 14) + d^c (-1, 0) (18, 12): pooled 34,26 alpha*omega 221/900 
+  d copy 1 (col/wk (-1, 1)) (16, 14) + d^c (1, -1) (16, 14): pooled 32,28 alpha*omega 56/225 
+  d copy 1 (col/wk (-1, 1)) (16, 14) + d^c (0, 1) (18, 12): pooled 34,26 alpha*omega 221/900 
+  d copy 1 (col/wk (1, 0)) (18, 12) + d^c (-1, 0) (18, 12): pooled 36,24 alpha*omega 6/25 
+  d copy 1 (col/wk (1, 0)) (18, 12) + d^c (1, -1) (16, 14): pooled 34,26 alpha*omega 221/900 
+  d copy 1 (col/wk (1, 0)) (18, 12) + d^c (0, 1) (18, 12): pooled 36,24 alpha*omega 6/25 
+  d copy 2 (col/wk (0, -1)) (15, 15) + d^c (-1, 0) (15, 15): pooled 30,30 alpha*omega 1/4 
+  d copy 2 (col/wk (0, -1)) (15, 15) + d^c (1, -1) (14, 16): pooled 29,31 alpha*omega 899/3600 
+  d copy 2 (col/wk (0, -1)) (15, 15) + d^c (0, 1) (14, 16): pooled 29,31 alpha*omega 899/3600 
+  d copy 2 (col/wk (-1, 1)) (14, 16) + d^c (-1, 0) (15, 15): pooled 29,31 alpha*omega 899/3600 
+  d copy 2 (col/wk (-1, 1)) (14, 16) + d^c (1, -1) (14, 16): pooled 28,32 alpha*omega 56/225 
+  d copy 2 (col/wk (-1, 1)) (14, 16) + d^c (0, 1) (14, 16): pooled 28,32 alpha*omega 56/225 
+  d copy 2 (col/wk (1, 0)) (14, 16) + d^c (-1, 0) (15, 15): pooled 29,31 alpha*omega 899/3600 
+  d copy 2 (col/wk (1, 0)) (14, 16) + d^c (1, -1) (14, 16): pooled 28,32 alpha*omega 56/225 
+  d copy 2 (col/wk (1, 0)) (14, 16) + d^c (0, 1) (14, 16): pooled 28,32 alpha*omega 56/225 
+  d copy 3 (col/wk (0, -1)) (16, 14) + d^c (-1, 0) (16, 14): pooled 32,28 alpha*omega 56/225 
+  d copy 3 (col/wk (0, -1)) (16, 14) + d^c (1, -1) (10, 20): pooled 26,34 alpha*omega 221/900 
+  d copy 3 (col/wk (0, -1)) (16, 14) + d^c (0, 1) (16, 14): pooled 32,28 alpha*omega 56/225 
+  d copy 3 (col/wk (-1, 1)) (18, 12) + d^c (-1, 0) (16, 14): pooled 34,26 alpha*omega 221/900 
+  d copy 3 (col/wk (-1, 1)) (18, 12) + d^c (1, -1) (10, 20): pooled 28,32 alpha*omega 56/225 
+  d copy 3 (col/wk (-1, 1)) (18, 12) + d^c (0, 1) (16, 14): pooled 34,26 alpha*omega 221/900 
+  d copy 3 (col/wk (1, 0)) (16, 14) + d^c (-1, 0) (16, 14): pooled 32,28 alpha*omega 56/225 
+  d copy 3 (col/wk (1, 0)) (16, 14) + d^c (1, -1) (10, 20): pooled 26,34 alpha*omega 221/900 
+  d copy 3 (col/wk (1, 0)) (16, 14) + d^c (0, 1) (16, 14): pooled 32,28 alpha*omega 56/225 
+  d copy 4 (col/wk (0, -1)) (14, 16) + d^c (-1, 0) (14, 16): pooled 28,32 alpha*omega 56/225 
+  d copy 4 (col/wk (0, -1)) (14, 16) + d^c (1, -1) (14, 16): pooled 28,32 alpha*omega 56/225 
+  d copy 4 (col/wk (0, -1)) (14, 16) + d^c (0, 1) (15, 15): pooled 29,31 alpha*omega 899/3600 
+  d copy 4 (col/wk (-1, 1)) (14, 16) + d^c (-1, 0) (14, 16): pooled 28,32 alpha*omega 56/225 
+  d copy 4 (col/wk (-1, 1)) (14, 16) + d^c (1, -1) (14, 16): pooled 28,32 alpha*omega 56/225 
+  d copy 4 (col/wk (-1, 1)) (14, 16) + d^c (0, 1) (15, 15): pooled 29,31 alpha*omega 899/3600 
+  d copy 4 (col/wk (1, 0)) (15, 15) + d^c (-1, 0) (14, 16): pooled 29,31 alpha*omega 899/3600 
+  d copy 4 (col/wk (1, 0)) (15, 15) + d^c (1, -1) (14, 16): pooled 29,31 alpha*omega 899/3600 
+  d copy 4 (col/wk (1, 0)) (15, 15) + d^c (0, 1) (15, 15): pooled 30,30 alpha*omega 1/4 
+  nu copy 1 (col/wk (0, 0)) (15, 15) + nu^c (0, 0) (14, 16): pooled 29,31 alpha*omega 899/3600 
+  nu copy 2 (col/wk (0, 0)) (16, 14) + nu^c (0, 0) (16, 14): pooled 32,28 alpha*omega 56/225 
+  nu copy 3 (col/wk (0, 0)) (14, 16) + nu^c (0, 0) (15, 15): pooled 29,31 alpha*omega 899/3600 
+  nu copy 4 (col/wk (0, 0)) (18, 12) + nu^c (0, 0) (18, 12): pooled 36,24 alpha*omega 6/25 
+e1 [1, 1, 2, 3, 2, 1, 0, 0] e^c1 [0, 0, 0, 0, 1, 1, 0, 0] ip 0 norm of sum 4 sum is a root: False
+sum of the two G-sequences: G_e + G_ec over a day, first 30 bits (e):  [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0] (ec): [0, -1, 0, 1, 0, -1, 0, 0, 0, 1, -1, -1, 1, 0, 0, 0, -1, 0, 1, 0, -1, 0, 0, 0, 1, -1, -1, 1, 0, 0]
+ticks where both are empty: 12  e only carries: 4  ec only: 12  both: 2

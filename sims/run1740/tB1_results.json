@@ -1,0 +1,20 @@
+{
+ "n_i^2": "[0, 0, 0, 0]",
+ "(ni-nj)^2": "2",
+ "(ni+nj)^2": "-2",
+ "(ni-nj).(ni+nj)": "0",
+ "sum=2ni null": "0",
+ "c^2 (hypotenuse^2)": "1",
+ "time leg b^2": "-1",
+ "space leg a^2": "2",
+ "a.b": "0",
+ "S2-(xx+T^2/4)": "0",
+ "QE-(xx-3/4T^2)": "0",
+ "QE - (S2-T^2)": "0",
+ "S2 with T->iT == QW": "True",
+ "S2 with T->iT vs QE: difference": "a0**2/2 + a0*a1 + a0*a2 + a0*a3 + a1**2/2 + a1*a2 + a1*a3 + a2**2/2 + a2*a3 + a3**2/2",
+ "S2 with T->i sqrt3 T == QE": "True",
+ "S2*(p)": "kx**2 + ky**2 + kz**2 + 4*nu**2",
+ "QE*(p)": "kx**2 + ky**2 + kz**2 - 4*nu**2/3",
+ "QW*(p)": "kx**2 + ky**2 + kz**2 - 4*nu**2"
+}

@@ -1,0 +1,26 @@
+[
+ {
+  "title": "The trace between two chronon pairs on E8's lattice: in E8 > SO(4) x SO(12), two (4,12) roots with contracted SO(4) indices land on an adjacent pixel through the bracket (difference channel) when their copies are perpendicular, two apart in the sum channel when the copies are the same, on the Cartan when opposite; the harmonic (1,1) part is never bracketed and never lands on an adjacent or coincident pixel",
+  "statement": "Computed exactly (run 2205; D8 coordinates {1,2} | {3..8}, Frenkel-Kac cocycle, exact so(4) Casimir eigenspaces 0, 4, 8 on each V_u (x) V_u'). The 48 roots of (4,12) are r = w + u, w in {+-e1, +-e2} the R^4 index of one chronon pair, u one of 12 copies. Over all 2304 ordered pairs: the trace w' = -w gives r + r' = u + u', a root of (1,66) iff u' perp u (480 pairs, a.b = -1, a closed triangle, CRY-1888), 2u of norm 4 iff u' = u (a.b = 0, sum channel), 0 iff u' = -u. On the Casimir eigenspaces: same copy: no Lie bracket on any part; the sum channel of the lattice algebra sends the trace to e_(2u) (rank 1) and the harmonic to the four e_(2r) (rank 4, the straight two-step chain), the antisymmetric part to the difference channel (norm 6). Perpendicular copies: the bracket has rank 1 on the trace (onto u + u') and 0 on the other parts; the harmonic goes to the difference channel at norm 6 (a.b = +1). Opposite copies: bracket on the trace (Cartan) and on (1,0) + (0,1) (rank 6); harmonic to the sum channel at norm 4. Always |Delta_harmonic|^2 = |Delta_trace|^2 + 4: the trace is the SO(4)-neutral pair of steps, the harmonic top the pair straight out. A 9-clique's 36 edges: 15 (1,66), 12 (4,12), 1 (6,1), 8 spinor for every choice of the SO(4) plane. NEW relative to CRY-2008 (bracket = difference channel), CRY-1888 (triangles), CRY-1996 (trace = det of the pair) and CRY-1992 (nucleus keeps traces, atom removes them): where the trace and the harmonic sit on the raster.",
+  "open": "READING: a holon's chronon pair = one copy u, and two holons' pairs placed as two composed steps. The lead 'nucleus keeps traces because its holons are adjacent' holds only weakly (only the trace can sit on adjacent pixels; the harmonic never does) and fails in the form 'adjacency = sum channel': adjacency carries the trace through the difference channel, and identical copies (CRY-1996's case) put it two apart. Which SO(4) in E8 is the atom's is not settled (CRY-1987 vs CRY-1990). One cocycle. No Lean.",
+  "status": "computed",
+  "kind": "lead",
+  "weight": "minor",
+  "see": ["CRY-1992", "CRY-1996", "CRY-2008", "CRY-1888", "CRY-1887", "CRY-2010", "CRY-2005"],
+  "rung": "The nucleus in units of E8",
+  "runs": [2205],
+  "open_class": "lead"
+ },
+ {
+  "title": "The spin-orbit closures 2, 6, 14, 28, 50, 82, 126, 184 are all symmetric states of N - 1 holons (traces kept) plus the stretched top j = N + 1/2 of the harmonic of N holons; on one nine-clique the series ends at 184 only if shell N takes N + 2 pixels (CRY-1887's count); no counting ends it at 126",
+  "statement": "Proven by hand, computed exactly (run 2205). Sym^N(1/2,1/2) = sum over k = N, N-2, .. of (k/2,k/2) (characters, N <= 8); 2 C(N+3,3) = 2, 8, ..., 240 the oscillator closures; the atom's closure through n is 2[C(n+2,3) + C(n+1,3)] = polynomials of degree <= n - 1 on S^3 (traces removed). With spin, j = N + 1/2 occurs once in Sym^N (x) 1/2 and not in Sym^(N-2) (x) 1/2, so it lies in the harmonic (N/2,N/2) only, and 2 C(N+2,3) + 2(N+1) = the textbook spin-orbit closures (N <= 30). Madelung: A(2m) = C(2m+2,3) = dim Sym^(2m-1)(R^4) without spin (run 2198's identity restated), A(2m-1) = C(2m+1,3) + m, a pair of groups = (2m)^2; no reason for the doubling found. Clique bound (max 9 mutually adjacent pixels, CRY-1887, rechecked): last shell N = 9, 8, 7 if shell N needs N, N + 1, N + 2 holons; last spin-orbit closure 350, 258, 184; oscillator 440, 330, 240. Observed (from memory): 126 neutrons, 82 protons; 184 predicted, unobserved. Atom: induced chains from a pixel 240, 43,920, 8,007,120 (1..3 steps), straight chains for every length: unbounded. Tiny spectrum (k = 2..5 on a clique, one R^4 each): -sum P_sym gives Sym^k (10, 20, 35, 56); the difference channel gives Sym^k or Lambda^k, never the harmonic; the harmonic (k+1)^2 is the lowest band only with the SO(4) trace projector repelled. NEW relative to CRY-1992 and CRY-2010 (the intruder as the harmonic's top), CRY-1887 and CRY-1883 (the clique bound set against the last closures).",
+  "open": "Which counting is the nucleus's is not decided: CRY-2010's holons are tensor factors, CRY-1887's pixels are points, and they differ by 2. If CRY-1887's: neck-out, 184 is the last spin-orbit closure and none beyond (no 258). Magic numbers from memory. The spectrum is Schur-Weyl/Brauer, a check of the brief's guess only. No Lean.",
+  "status": "computed",
+  "kind": "lead",
+  "weight": "minor",
+  "see": ["CRY-1883", "CRY-1887", "CRY-1992", "CRY-2010", "CRY-1998", "CRY-1868"],
+  "rung": "The nucleus in units of E8",
+  "runs": [2205],
+  "open_class": "lead"
+ }
+]

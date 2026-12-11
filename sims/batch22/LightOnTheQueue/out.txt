@@ -1,0 +1,9 @@
+=== Q5: LightOnTheQueue ===
+norm_err = 1.11e-15
+Coordinate speed dx/dt vs N/(S*scale*psi^2): mean_ratio = 1.001597, max_rel_err = 5.16e-03
+Global freq conserved: Omega_1 = -0.017487, Omega_2 = -0.017509 (injected 0.017500)
+Probe 1 (x=75.05, phi1=0.16813, N1=0.71443, D1=22): w_loc_1 = -0.392485 rad/local_tick
+Probe 2 (x=184.94, phi2=0.06769, N2=0.87338, D2=18): w_loc_2 = -0.320995 rad/local_tick
+Redshift 1+z = w_loc_1 / w_loc_2 = 1.222715 vs exp(2*(phi1-phi2)) = 1.222481 (rel_err=1.914e-04)
+Travel time t_arr2 - t_arr1 = 20562.16 ticks vs integral = 21117.68 ticks
+Gravitational delay = 6495.09 ticks vs pred = 7050.61 ticks (rel_err=7.879e-02)

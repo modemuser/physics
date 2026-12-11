@@ -1,0 +1,10 @@
+# Run 2090: Simultaneous 2-Parameter (dof=15) Unification
+- Combined `xi_u = ||U_sch||_2/|U_sch[2,2]|` (run2085), `B=lam38^6/c25, M2=B^lam38` (run2088), and `(-1, wd, wl)*Phi` (run2089) into 2p `(c25, Phi)` in 3.24s.
+- `2p(Std, Gauge-1.389)`: `chi2=5.6112`, `chi2/15=0.3741`, `max17=1.0172x`, worst=`Vus(+1.42s)`, `Mt_pole=173.560 GeV (+0.57%)`, `v_H=248.19 GeV (+0.80%)`, `Q_L(pole)=0.666692`, `c25=0.538899`, `B=10.02711`, `M2=21.19563`, `M1=1176.165`, `xi_u=14.20072`, `Phi/pi=0.521527 (93.875 deg)`.
+- `2p(Std, E8-4:3)`: `chi2=7.0810`, `chi2/15=0.4721`, `max17=1.0167x`, worst=`mu/e(+1.17s)`, `Mt_pole=173.832 GeV`, `v_H=248.73 GeV`, `Q_L(pole)=0.666614`, `c25=0.538623`, `B=10.03226`, `M2=21.21006`, `M1=1177.766`, `xi_u=14.19786`, `Phi/pi=0.520978 (93.776 deg)`.
+- `2p(E18, Gauge-1.389)`: `chi2=8.9127`, `chi2/15=0.5942`, `max17=1.0170x`, worst=`tau/mu(-1.55s)`, `Mt_pole=173.442 GeV`, `v_H=247.95 GeV`, `Q_L(pole)=0.666593`, `c25=0.539336`, `Phi/pi=0.521825 (93.928 deg)`.
+- `2p(E18, E8-4:3)`: `chi2=25.2449`, `chi2/15=1.6830`, `max17=1.0177x`, worst=`tau/mu(-3.61s)`, `Mt_pole=173.693 GeV`, `v_H=248.45 GeV`, `Q_L(pole)=0.666496`, `c25=0.539135`, `Phi/pi=0.521312 (93.836 deg)`.
+- `lam25` variants (`M2=B^lam25`): `chi2 = 5.822` (`Std,Gauge`), `10.144` (`E18,Gauge`), `8.362` (`Std,E8-4:3`), `27.525` (`E18,E8-4:3`); `lam38` beats `lam25` in all four.
+- Null control (`50 x +-15%`, `seed=42`, `max_nfev=35`, `2.14s`): `2p(Std, Gauge-1.389)` `hits=0/50` (`chi2` & `m17`), null `min/p10/med/max = 832.02/4758.57/19985.11/150987.93`; `2p(Std, E8-4:3)` `hits=0/50` (`chi2` & `m17`), null `838.47/4591.17/19700.43/149144.21`.
+- FAILED PREDICTION 1: Predicted `E18` would beat `Std` and all four `B^lam38` models would have `chi2` in `5..12`; `Std` beat `E18` on both phase laws, and `2p(E18, E8-4:3)` hit `chi2=25.2449` (`tau/mu=-3.61s`, `mu/e=+2.77s`).
+- FAILED PREDICTION 2: Predicted `B^lam25` would degrade `chi2` by `>5-15`; actual degradation is `+0.21` to `+2.28` because `LAM38=1.324689` vs `LAM25=1.323576` differ by only `0.084%`.

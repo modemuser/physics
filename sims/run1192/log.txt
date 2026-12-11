@@ -1,0 +1,4 @@
+eight corner links                 returns ['1.38451', '1.38886', '1.39103'] -> 1.39320 ; far mass per heat 2.5465 ; far mass 0.9139 cells ; g = 0.5818 ; cell = 1.3110 Planck lengths ; nats on a flat square 0.430
+   Watson's number 1.39320 ; 8/pi = 2.5465
+fourteen, long axis links, 2:1     returns ['1.32104', '1.32503', '1.32702'] -> 1.32901 ; far mass per heat 2.3343 ; far mass 0.8782 cells ; g = 0.5591 ; cell = 1.3374 Planck lengths ; nats on a flat square 0.447
+fourteen, short axis links, 8:1    returns ['1.36598', '1.36852', '1.36979'] -> 1.37105 ; far mass per heat 1.4854 ; far mass 0.5417 cells ; g = 0.3449 ; cell = 1.7028 Planck lengths ; nats on a flat square 0.725

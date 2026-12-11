@@ -1,0 +1,10 @@
+v/c: binary P_m (m=1..4) normalised to P_2, one-body-on-orbit P_m/P_2, binary P_2 / (quadrupole-limit value from (1/2) Qddot) 
+v=0.05  binary: ['3.37e-32', '1.00e+00', '1.01e-31', '3.16e-05']  one body: P1/P2=2.835e-04 P3/P2=6.017e-03 | P2(uu)/P2(1/2 Qddot)=0.24917
+v=0.10  binary: ['2.54e-32', '1.00e+00', '1.03e-31', '5.01e-04']  one body: P1/P2=1.144e-03 P3/P2=2.395e-02 | P2(uu)/P2(1/2 Qddot)=0.24669
+v=0.20  binary: ['2.74e-32', '1.00e+00', '1.13e-31', '7.72e-03']  one body: P1/P2=4.728e-03 P3/P2=9.386e-02 | P2(uu)/P2(1/2 Qddot)=0.23708
+v=0.30  binary: ['2.42e-32', '1.00e+00', '8.64e-32', '3.65e-02']  one body: P1/P2=1.123e-02 P3/P2=2.040e-01 | P2(uu)/P2(1/2 Qddot)=0.22203
+pattern ratio (ours/(1+6c^2+c^4)) normalised at 90 deg: {0: np.float64(1.01007), 30: np.float64(1.00871), 45: np.float64(1.0071), 60: np.float64(1.0049), 90: np.float64(1.0)}
+uniform motion v/c=0.1: min over directions of (c|k| - k.v)/(c|k|) = 0.90 > 0 : the source never reaches the cone; at rest u=0: S=0
+uniform motion v/c=0.5: min over directions of (c|k| - k.v)/(c|k|) = 0.50 > 0 : the source never reaches the cone; at rest u=0: S=0
+uniform motion v/c=0.9: min over directions of (c|k| - k.v)/(c|k|) = 0.10 > 0 : the source never reaches the cone; at rest u=0: S=0
+source-sourced h is linear in the sources: |S12-(S1+S2)| = 2.7e-18

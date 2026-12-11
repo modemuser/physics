@@ -1,0 +1,149 @@
+OK   0 shells of E8: 240, 2160, 6720, 17520, 30240 vectors of norm 2, 4, 6, 8, 10
+== A. the tick W and the Coxeter element c
+     A characteristic polynomial of the tick W: (x - 1)*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)
+     A characteristic polynomial of c (the eight reflections, s_0 left out): x**8 + x**7 - x**5 - x**4 - x**3 + x + 1
+OK   A W = s_theta c (the affine mirror applied last); both of order 30
+OK   A the tick has eigenvalue 1 (the day vector b): det(1 - W^k) = 0 for EVERY k = 1..29
+     A rank of 1 - W^k, k = 1..29: {1: 7, 2: 6, 3: 5, 4: 6, 5: 3, 6: 4, 7: 7, 8: 6, 9: 5, 10: 2, 11: 7, 12: 4, 13: 7, 14: 6, 15: 1, 16: 6, 17: 7, 18: 4, 19: 7, 20: 2, 21: 5, 22: 6, 23: 7, 24: 4, 25: 3, 26: 6, 27: 5, 28: 6, 29: 7}
+OK   A ranks: 1 at k = 15, 2 at k = 10, 20, 4 at k = 6, 12, 18, 24; 7 when k is prime to 30
+     A |det(1 - c^k)|, k = 1..29: {1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 25, 7: 1, 8: 1, 9: 1, 10: 81, 11: 1, 12: 25, 13: 1, 14: 1, 15: 256, 16: 1, 17: 1, 18: 25, 19: 1, 20: 81, 21: 1, 22: 1, 23: 1, 24: 25, 25: 1, 26: 1, 27: 1, 28: 1, 29: 1}
+OK   A det(1 - c^k) = 1 except 256 at k = 15, 81 at k = 10, 20, 25 at k = 6, 12, 18, 24
+OK   A 1 - c^15 = 2 (c^15 = -1); W^15 is not -1
+     A Smith form of 1 - c^k for k = 15, 10, 6: {15: [2, 2, 2, 2, 2, 2, 2, 2], 10: [1, 1, 1, 1, 3, 3, 3, 3], 6: [1, 1, 1, 1, 1, 1, 5, 5]}
+     A Smith form of 1 - W^k for k = 1, 15, 10, 6 (E8 / L_k = Z^(zeros) x the rest): {1: [0, 1, 1, 1, 1, 1, 1, 1], 15: [0, 0, 0, 0, 0, 0, 0, 1], 10: [0, 0, 0, 0, 0, 0, 1, 1], 6: [0, 0, 0, 0, 1, 1, 1, 1]}
+OK   A det(1 - c) = 1: x -> x - c x is a bijection of the pixels; the affine turn x -> c x + t has exactly one fixed pixel for every t (t = theta shown) | fixed pixel for t = theta: [3, 6, 8, 15, 10, 6, 3, 1]
+     A char. polynomial of (1 - W^k)*(1 - W^k) = 2 - W^k - W^-k, k = 15: x**7*(x - 4)
+     A   k = 10: x**6*(x - 3)**2
+     A   k = 6: x**4*(x**2 - 5*x + 5)**2
+     A the same for c: k = 15: (x - 4)**8
+     A   k = 10: (x - 3)**8
+     A   k = 6: (x**2 - 5*x + 5)**4
+     A   k = 1: (x**4 - 9*x**3 + 26*x**2 - 24*x + 1)**2
+OK   A kappa of CRY-1759 at E9 (3, 4, roots of k^2 - 5k + 5) = |1 - zeta|^2 for zeta of order 3, 2, 5; the roots are 3 - phi and phi + 2; they are the squared stretches of 1 - W^10, 1 - W^15, 1 - W^6 on the plane, the line and the four-space
+OK   A kappa of E38 (CRY-1759 quartic) is NOT |1 - zeta_30^m|^2: the squared stretches of 1 - c have another polynomial | roots of the E38 quartic: [3.2288, 4.3682, 5.9236, 20.4794] ; |1 - zeta_30^m|^2: [0.0437, 1.7909, 3.3383, 3.8271]
+
+== B. sublattices kept by c (index <= 100)
+     B c-stable sublattices of index <= 100: {index: number}: {1: 1, 16: 2, 25: 1, 31: 8, 61: 8, 81: 1}
+OK   B c keeps exactly: E8; two of index 16; one of index 25; eight of index 31; eight of index 61; one of index 81.  NONE of index 9 or 12 (nor any other index below 100)
+OK   B the index-81 one is (1 - c^10)E8, the index-25 one is (1 - c^6)E8
+     B E8 / (index-16 lattice): Smith form: [[1, 1, 1, 1, 2, 2, 2, 2], [1, 1, 1, 1, 2, 2, 2, 2]]
+OK   B both index-16 lattices contain 2 E8; neither contains the other; 2 E8 is their intersection (index 256 = 16 x 16)
+   scaled copies of E8 (Gram / r even unimodular) and minimal vectors:
+OK   B sqrt5 := 1 + 2(c^6 + c^-6) squares to 5 and is self-adjoint
+OK   B (1 - c^6)^2 E8 = sqrt5 E8;  (1 - c^6)^4 E8 = 5 E8;  (1 - c^10)^2 = -3 c^10, so (1 - c^10)^2 E8 = 3 E8
+     B 2 E8 = (1 - c^15)E8: index 256; scaled E8: yes, ratio sqrt(4); minimal norm 8 with 240 vectors
+     B Q (index 16): index 16; scaled E8: yes, ratio sqrt(2); minimal norm 4 with 240 vectors
+     B Q' (index 16): index 16; scaled E8: yes, ratio sqrt(2); minimal norm 4 with 240 vectors
+     B T = (1 - c^10)E8 (index 81): index 81; scaled E8: yes, ratio sqrt(3); minimal norm 6 with 240 vectors
+     B F = (1 - c^6)E8 (index 25): index 25; scaled E8: NO; minimal norm 4 with 120 vectors
+     B sqrt5 E8 (index 625): index 625; scaled E8: yes, ratio sqrt(5); minimal norm 10 with 240 vectors
+OK   B scaled copies of E8: 2 E8 (ratio 2), both index-16 lattices (ratio sqrt2), (1 - c^10)E8 (ratio sqrt3), sqrt5 E8 (ratio sqrt5); (1 - c^6)E8 is NOT one
+     B the eight of index 31: scaled E8? minimal norm, number: [(0, (4, 90)), (0, (4, 90)), (0, (4, 90)), (0, (4, 90)), (0, (4, 90)), (0, (4, 90)), (0, (4, 90)), (0, (4, 90))]
+     B the eight of index 61: scaled E8? minimal norm, number: [(0, (4, 30)), (0, (4, 30)), (0, (4, 30)), (0, (4, 30)), (0, (4, 30)), (0, (4, 30)), (0, (4, 30)), (0, (4, 30))]
+   similarities in Z[c] (pi = sum a_i c^i, a_i in -1..1 then -2..2, with pi* pi = r):
+     B   number found {r: (elements, distinct image lattices)}: {2: (52, 2), 3: (10, 1), 4: (20, 2), 5: (4, 1)}
+OK   B a similarity of ratio sqrt2 COMMUTING with c exists and gives each of the two index-16 lattices: Q = pi E8, Q' = pi* E8, pi* pi = 2 | an example pi = sum a_i c^i: [-1, -1, 0, 0, 0, 1, 1, -1]
+OK   B ratio sqrt3 in Z[c]: only (1 - c^10)E8;  ratio sqrt5: only sqrt5 E8
+OK   B ratio 2 in Z[c]: three lattices of index 256: 2 E8 = Q.Q' (pi = 2, outside the search box -1..1), and Q^2, Q'^2 (scaled E8, ratio 2, not 2 E8; both found by the search) | found in the search: 2 lattices
+OK   B inclusions among L_k = (1 - c^k)E8: only three proper ones, 2 E8, T, F; none contains another; pairwise sums are all of E8 (coprime)
+     B products (1 - c^a)(1 - c^b)E8, index: {(15, 10): 20736, (15, 6): 6400, (10, 6): 2025, (10, 10): 6561, (6, 6): 625, (15, 15): 65536}
+
+== B2. sublattices kept by the tick W (index <= 625; tables shown to 16)
+     B2 W-stable sublattices of index <= 625: number; at index 16, 25, 81, 256, 625: (12692, {16: 12, 25: 9, 81: 24, 256: 49, 625: 44})
+OK   B2 of all W-stable sublattices of index <= 625 the only scaled copies of E8 are E8 itself and 2 E8: the tick keeps NO copy of ratio sqrt2, sqrt3 or sqrt5 | [(1, 1), (256, 4)]
+     B2 W-stable sublattices of index <= 16: {index: number}: {1: 1, 2: 1, 3: 2, 4: 4, 5: 2, 6: 2, 7: 4, 8: 6, 9: 6, 10: 2, 11: 6, 12: 8, 13: 4, 14: 4, 15: 4, 16: 12}
+     B2   quotient groups E8 / M by index (Smith form: number): {1: {(): 1}, 2: {(2,): 1}, 3: {(3,): 2}, 4: {(2, 2): 2, (4,): 2}, 5: {(5,): 2}, 6: {(6,): 2}, 7: {(7,): 4}, 8: {(2, 2, 2): 1, (8,): 4, (2, 4): 1}, 9: {(3, 3): 2, (9,): 4}, 10: {(10,): 2}, 11: {(11,): 6}, 12: {(2, 6): 4, (12,): 4}, 13: {(13,): 4}, 14: {(14,): 4}, 15: {(15,): 4}, 16: {(2, 2, 2, 2): 2, (4, 4): 2, (2, 2, 4): 2, (16,): 4, (2, 8): 2}}
+     B2   scaled copies of E8 among them (index 16 would be ratio sqrt2): {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0, 14: 0, 15: 0, 16: 0}
+     B2 day vector b (f(a) = <a, b>) and the set of <root, b>: ([3, 6, 8, 15, 10, 6, 3, 1], [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6])
+
+== C. classes of a coarse pixel (E8 / L), by minimal norm: {norm: {number of minimal vectors in a class: number of classes}}
+     C E8 / 2 E8: {0: {1: 1}, 2: {2: 120}, 4: {16: 135}} ; classes reached 256 of 256
+     C E8 / Q: {0: {1: 1}, 2: {16: 15}} ; classes reached 16 of 16
+     C E8 / Q': {0: {1: 1}, 2: {16: 15}} ; classes reached 16 of 16
+     C E8 / T: {0: {1: 1}, 2: {3: 80}} ; classes reached 81 of 81
+     C E8 / F: {0: {1: 1}, 2: {10: 24}} ; classes reached 25 of 25
+     C E8 / sqrt5 E8: {0: {1: 1}, 2: {1: 240}, 4: {5: 384}} ; classes reached 625 of 625
+     C E8 / Q^2: {0: {1: 1}, 2: {1: 240}, 4: {16: 15}} ; classes reached 256 of 256
+OK   C E8 / 2E8 = 1 + 120 + 135: zero; 120 classes of a root and its opposite (chronons); 135 classes of sixteen vectors of norm 4
+OK   C E8 / (1 - c^10)E8 = 1 + 80: every class but zero holds exactly three roots
+OK   C E8 / (1 - c^6)E8 = 1 + 24: every class but zero holds exactly ten roots
+OK   C E8 / Q and E8 / Q' = 1 + 15: every class but zero holds exactly sixteen roots
+OK   C mod T: a class is the three roots a, c^10 a, c^20 a; they sum to zero and have products -1 (a closed three); 80 of the closed threes are such classes
+     C mod F: products inside a class of ten {product: pairs}: classes: {((-1, 10), (0, 35)): 24}
+     C mod F: (rings of c^6 in a class, their lengths, holds a root with its opposite?): classes: {(2, (5, 5), False): 24}
+OK   C mod F: a class of ten is TWO rings of five of c^6 (not one ring of ten of -c^6: a root and its opposite are never in one class)
+     C mod F: the two rings of five of a class lie in how many rings of thirty of c: {2: 24}
+     C mod Q, Q': products inside a class of sixteen roots: {((-2, 8), (0, 112)): 30}
+OK   C mod Q: a class is eight mutually orthogonal roots with their opposites (an orthogonal frame of roots, 8 A1)
+OK   C RULE mod 2: a chronon class a is the MIDPOINT of the coarse edge 0 -- 2a (2a is a minimal vector of 2E8); a frame class is at norm 4 from sixteen coarse pixels (centre of a coarse cross-polytope)
+OK   C RULE mod T: a fine pixel a that is not coarse is the CENTRE of one coarse triangle 0, (1 - c^10)a, (1 - c^20)a (side^2 6 = minimal norm of T; centre = a because a + c^10 a + c^20 a = 0)
+     C mod 2(1 - c^10) (index 20,736): the 240 roots fall in how many classes: 240
+     C mod Q.T (index 1296), Q.F (400), T.F (2025), 2.T.F: classes holding roots, roots per class: {'Q.T': (240, [1]), 'Q.F': (240, [1]), 'T.F': (240, [1]), '2.T.F': (240, [1])}
+
+== D. the bracket on classes
+OK   D mod 2: for two chronons, "a + b or a - b is a root" iff <a,b> is odd iff the sum of the classes is a chronon class: well defined; each chronon has 56 such partners, 1120 lines of three chronons (the 2240 closed threes up to overall sign... each line = one closed three and its opposite) | even partners: 63 (sum is a frame class)
+OK   D mod 2: q(x) = |x|^2 / 2 mod 2 is a quadratic form on F_2^8 with 135 zeros and 120 non-zeros (plus type: 135 = (2^4 - 1)(2^3 + 1))
+OK   D mod T: A3(x, y) = <x, (c^10 - c^20) y> mod 3 is alternating and well defined on E8 / T (it vanishes mod 3 against T)
+     D mod T: pairs of classes {(A3 mod 3, , {product: number among the 9 pairs of roots}): number of pairs}: {(2, '', ((-1, 3), (0, 3), (1, 3))): 1085, (1, '', ((-1, 3), (0, 3), (1, 3))): 1075, (0, '', ((0, 9),)): 960, (0, 'B = -A', ((-2, 3), (1, 6))): 40}
+OK   D mod T: A3 is constant on pairs of classes (well defined on the 80)
+OK   D mod F: A5(x, y) = <x, sqrt5 (c^6 - c^-6) y> mod 5 is alternating and well defined on E8 / F
+     D mod F: pairs of classes {(|A5| mod 5, {product: number among the 100 pairs of roots}): number of pairs}: {(1, ((-1, 25), (0, 50), (1, 25))): 120, (0, ((-2, 10), (0, 70), (1, 20))): 12, (2, ((-1, 25), (0, 50), (1, 25))): 120, (0, ((-1, 20), (0, 60), (1, 20))): 24}
+OK   D mod F: A5 is constant on pairs of classes
+     D mod Q: pairs of classes {product: number among the 256 pairs of roots}: {((-1, 64), (0, 128), (1, 64)): 105}
+
+== E. the objects of the nucleus (defined by the tick W) seen modulo each level
+     E mod 2 E8 (256 classes): {'nine_distinct': 9, 'nine_b_distinct': 9, 'twelve_distinct': 12, 'nine_is_subgroup': False, 'nine_generate': 256, 'five_places': 5, 'five_generate': 32, 'ring_of_ten': [10], 'kinds_P': 10, 'kinds_N': 10}
+     E mod Q (16 classes): {'nine_distinct': 9, 'nine_b_distinct': 9, 'twelve_distinct': 12, 'nine_is_subgroup': False, 'nine_generate': 16, 'five_places': 5, 'five_generate': 16, 'ring_of_ten': [8, 10], 'kinds_P': 10, 'kinds_N': 10}
+     E mod Q' (16 classes): {'nine_distinct': 9, 'nine_b_distinct': 9, 'twelve_distinct': 12, 'nine_is_subgroup': False, 'nine_generate': 16, 'five_places': 5, 'five_generate': 16, 'ring_of_ten': [8, 10], 'kinds_P': 10, 'kinds_N': 10}
+     E mod T (81 classes): {'nine_distinct': 9, 'nine_b_distinct': 9, 'twelve_distinct': 12, 'nine_is_subgroup': False, 'nine_generate': 81, 'five_places': 5, 'five_generate': 81, 'ring_of_ten': [9, 10], 'kinds_P': 10, 'kinds_N': 10}
+     E mod F (25 classes): {'nine_distinct': 9, 'nine_b_distinct': 9, 'twelve_distinct': 11, 'nine_is_subgroup': False, 'nine_generate': 25, 'five_places': 5, 'five_generate': 25, 'ring_of_ten': [7, 8], 'kinds_P': 9, 'kinds_N': 9}
+     E mod sqrt5 E8 (625 classes): {'nine_distinct': 9, 'nine_b_distinct': 9, 'twelve_distinct': 12, 'nine_is_subgroup': False, 'nine_generate': 625, 'five_places': 5, 'five_generate': 625, 'ring_of_ten': [10], 'kinds_P': 10, 'kinds_N': 10}
+OK   E the nine pixels of the tick's simplex are nine distinct classes at every level (their differences are roots, and no root is coarse)
+OK   E mod 2: the nine pixels are the origin and a BASIS of F_2^8: the 256 classes of a coarse pixel are the subsets of the eight places
+     E mod 2: subsets of the eight places by size -> kind of class (0 zero, 2 chronon, 4 frame): {0: {0: 1}, 1: {2: 8}, 2: {2: 28}, 3: {4: 56}, 4: {4: 70}, 5: {2: 56}, 6: {2: 28}, 7: {4: 8}, 8: {4: 1}}
+OK   E mod 2: 256 distinct classes; a subset of n places is a chronon for n = 1, 2, 5, 6 (8 + 28 + 56 + 28 = 120) and a frame for n = 3, 4, 7, 8 (56 + 70 + 8 + 1 = 135): q = C(n+1, 2) mod 2
+OK   E a closed four is four fine steps that add to ONE step of the coarse raster 2 E8: p + p' + n + n' = 2h with 2h a minimal vector of 2 E8 (30 of 30)
+     E mod 2: a closed four: (distinct classes among its six pair sums, their kinds): fours: {(3, (4,)): 30}
+     E mod 2: order of the subgroup of F_2^8 spanned by the four chronons of a closed four: {8: 30}
+OK   E mod 2: the four chronons of a closed four sum to zero and span a subgroup of 8 classes: zero, the four chronons, three frame classes (p + p' = n + n', p + n = p' + n', p + n' = p' + n).  FAILED as first written: the six pair sums are three frame classes, not one
+     E mod 2: the frame class of p + p' = n + n' over the six fours of a place: distinct classes per place: [1, 1, 1, 1, 1]
+     E a closed four lies in how many frames of eight mutually orthogonal chronons (label-free): {3: 30}
+     E closed fours lying inside ONE class mod Q or Q' (a class there is such a frame; depends on c): 0
+     E mod T: of the 84 triangles of the simplex (pixels i, j, k; edges in turn), how many are one class (the three edges a c^10-ring): 3
+     E mod T: classes of the 20 nucleon roots (P and N) and the changer: (19,)
+     E which objects are c-rings: W-rings of the five places under c^6 / c^10 (is c^6 h a place?): (0, 0)
+
+== E2. the tick's own classes
+     E2 ranks of the four eigenlattices of W (1, -1, thirds, fifths) and their norms/Gram determinants: ([1, 1, 2, 4], [30, 2, 3, 5])
+OK   E2 E8 / (Z b0 + A1 + A2 + A4) is cyclic of order 30 (CRY-1835 had the index) | [30]
+     E2 b0 (primitive fixed vector): |b0|^2, set of <root, b0>;  u2: |u2|^2: (30, [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6], 2)
+     E2 k = 1: rank of L_k = (1 - W^k)E8, Gram determinant of L_k, index of L_k + (fixed lattice of W^k) in E8: (7, 30, 30)
+     E2 k = 15: rank of L_k = (1 - W^k)E8, Gram determinant of L_k, index of L_k + (fixed lattice of W^k) in E8: (1, 2, 2)
+     E2 k = 10: rank of L_k = (1 - W^k)E8, Gram determinant of L_k, index of L_k + (fixed lattice of W^k) in E8: (2, 3, 3)
+     E2 k = 6: rank of L_k = (1 - W^k)E8, Gram determinant of L_k, index of L_k + (fixed lattice of W^k) in E8: (4, 5, 5)
+     E2 the class in Z/30 (as a multiple of one generating root; then mod 2, 3, 5) of: the five places; the three added of S_a; of S_b; the P roots; the N roots; theta: [[(6, 0, 0, 1)], [(5, 1, 2, 0)], [(5, 1, 2, 0)], [(3, 1, 0, 3)], [(3, 1, 0, 3)], 29]
+OK   E2 the class of a root in Z/30 IS its day sum f = <a, b> mod 30 (up to the sign of the generator): the tick's own coarse label is the day sum | sign -1
+     E2 classes of the 240 roots in Z/30: {class: number of roots}: {0: 28, 1: 30, 2: 30, 3: 20, 4: 15, 5: 6, 6: 5, 24: 5, 25: 6, 26: 15, 27: 20, 28: 30, 29: 30}
+     E2 classes mod Z b0 + A1 + A2 + A4 (Z/30): nine pixels of S_a distinct: 3
+     E2   twelve pixels distinct: 3
+     E2   five places distinct / P roots / N roots: (1, 1, 1)
+     E2 W-stable sublattices of index 9 for which the nine pixels of S_a (or S_b) are one of each class: (0, 0, 'of 6')
+     E2 W-stable sublattices of index 12 for which the twelve pixels are one of each class: (0, 'of 8')
+     E2 W-stable sublattices of index 5 for which the five places are one of each class; index 6 with origin + five: (0, 'of 2', 0, 'of 2')
+     E2 W-stable sublattices of index 8 / 16 with the eight places of S_a one of each class: (0, 'of 6')
+
+== F. self-similarity
+OK   F the coarse raster T with "differ by a minimal vector of T" IS the fine raster: phi = 1 - c^10 maps E8 onto T, the 240 roots onto the 240 minimal vectors, <phi x, phi y> = 3 <x, y>, phi c = c phi; so adjacency, triangles, the bracket and the turn c are carried over
+OK   F the same for the clock of two: pi (pi* pi = 2, a polynomial in c) maps the fine raster onto Q with its 240 minimal vectors of norm 4, commuting with c
+OK   F the same for sqrt5 = 1 + 2(c^6 + c^-6): onto sqrt5 E8 with 240 minimal vectors of norm 10, commuting with c
+OK   F the tick W commutes with NONE of these maps (1 - c^10, sqrt5; pi if found)
+     F does W keep the lattices 2E8, Q, Q', T, F, sqrt5 E8 (as sets): {'2 E8': True, 'Q': False, "Q'": False, 'T': False, 'F': False, 'sqrt5 E8': False}
+     F COMPARISON (digits): stretch per level: sqrt2 = 1.41421, sqrt3 = 1.73205, sqrt5 = 2.23607; the clock of five alone: sqrt(3 - phi) = 1.17557 and sqrt(phi + 2) = 1.90211 (geometric mean 5^(1/4) = 1.49535): lambda_n of the turn of E_n, n = 10..14, 38: [1.17628, 1.23039, 1.26123, 1.28064, 1.29349, 1.32469]; plastic 1.32472
+
+== G. the literal order of the reflections
+OK   G literal order: ranks of 1 - W^k and |det(1 - c^k)| are the same lists
+OK   G literal order: W-stable sublattices of index <= 625: the same numbers by index, and again only E8 and 2 E8 are scaled copies
+OK   G literal order: the same numbers of stable sublattices by index, for c (<= 100) and for W (<= 16)
+     G are the lattices themselves the same (as sets of pixels) in the two orders: c-stable / W-stable: (False, False, 'shared c-stable: 1 of 21')
+
+49 checks, 0 failed: [] ; 26 s

@@ -1,0 +1,4209 @@
+{
+  "trial": 25,
+  "wave": "28B",
+  "phase": "2H-3D Unified Bridge",
+  "open_debt_1": "Open Debt #1: The step from the One (1, 0, whole ticks) to E_8 / E_9 / E_{10}..E_{13} is NOT solid; it is the biggest open debt of the entire project (CRY-389, CRY-395).",
+  "shape_not_a_result_warning": "All physics labels (gravity, time, Lorentz, Maxwell, Yang-Mills, gauge, ghost, charge, equivalence principle, generation, Higgs, Majorana, 126, energy, momentum) denote structural shapes, not derived physics results. ZERO comparisons with measured physical constants.",
+  "total_runtime_s": 32.112,
+  "part_25a_e12_tau_audit": {
+    "timing_s": 4.863,
+    "e8_perp_3plus1_geometry": {
+      "basis": [
+        "alpha_10",
+        "alpha_11",
+        "alpha_12",
+        "delta_9"
+      ],
+      "e8_orthogonality_err": 0,
+      "gram_matrix": [
+        [
+          2,
+          -1,
+          0,
+          -1
+        ],
+        [
+          -1,
+          2,
+          -1,
+          0
+        ],
+        [
+          0,
+          -1,
+          2,
+          0
+        ],
+        [
+          -1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "leading_principal_minors": [
+        2,
+        3,
+        4,
+        -3
+      ],
+      "signature_pos_zero_neg": [
+        3,
+        0,
+        1
+      ],
+      "w_time_coeffs": [
+        8,
+        12,
+        16,
+        24,
+        20,
+        16,
+        12,
+        8,
+        4,
+        3,
+        2,
+        1
+      ],
+      "w_time_sq": -12,
+      "w_time_dot_delta9": -3,
+      "e6_perp_in_e10_comparison": {
+        "basis": [
+          "alpha_10",
+          "alpha_9",
+          "alpha_8",
+          "DELTA10"
+        ],
+        "gram_identical_to_e8_perp": true,
+        "minors": [
+          2,
+          3,
+          4,
+          -3
+        ],
+        "signature": [
+          3,
+          0,
+          1
+        ],
+        "w_time_e6perp_sq": -12,
+        "internal_algebra_dim_comparison": {
+          "E6_in_E10": 78,
+          "E8_in_E12": 248
+        }
+      }
+    },
+    "tau_automorphism_audit": {
+      "delta9_pair_E12": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "delta9_pair_E13": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "additivity_checks_l1_to_l2": 4048,
+      "l0_E8_root_parities": [
+        1
+      ],
+      "l0_E8_fixed_k_dim": 120,
+      "l0_E8_fixed_k_note": "so(16) inside split E_{8(8)} (120 roots, sig (0,0,120)); 8 Cartans sit in E_{8(8)}/SO(16) coset p (128 dim, sig (128,0,0)), distinct from 248-dim compact real form E_{8(-248)}.",
+      "l0_A3_space": {
+        "eta_diag": [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        "k_subalgebra": "SO(1,3)",
+        "k_killing_diag": [
+          4,
+          4,
+          4,
+          -4,
+          -4,
+          -4
+        ],
+        "k_killing_sig": [
+          3,
+          0,
+          3
+        ],
+        "k_gen_sq_traces": [
+          2,
+          2,
+          2,
+          -2,
+          -2,
+          -2
+        ],
+        "p_coset_metric_sig": [
+          6,
+          0,
+          3
+        ],
+        "p_offdiag_sq_traces": [
+          -2,
+          -2,
+          -2,
+          2,
+          2,
+          2
+        ]
+      },
+      "l1_248_4": {
+        "total_states": 992,
+        "by_weight": {
+          "(0, 0, 0)": {
+            "a2_role": "A_0 (A_2 singlet, temporal)",
+            "distinct_roots": 241,
+            "real_states": 240,
+            "null_states": 8,
+            "total_states": 248,
+            "parity_delta9_s9_plus": 1,
+            "coset_B_PP_sign_delta9": 1,
+            "parity_s9_minus": -1,
+            "coset_B_PP_sign_s9_minus": -1
+          },
+          "(1, 0, 0)": {
+            "a2_role": "A_i (A_2 triplet, spatial)",
+            "distinct_roots": 241,
+            "real_states": 240,
+            "null_states": 8,
+            "total_states": 248,
+            "parity_delta9_s9_plus": -1,
+            "coset_B_PP_sign_delta9": -1,
+            "parity_s9_minus": 1,
+            "coset_B_PP_sign_s9_minus": 1
+          },
+          "(1, 1, 0)": {
+            "a2_role": "A_i (A_2 triplet, spatial)",
+            "distinct_roots": 241,
+            "real_states": 240,
+            "null_states": 8,
+            "total_states": 248,
+            "parity_delta9_s9_plus": -1,
+            "coset_B_PP_sign_delta9": -1,
+            "parity_s9_minus": 1,
+            "coset_B_PP_sign_s9_minus": 1
+          },
+          "(1, 1, 1)": {
+            "a2_role": "A_i (A_2 triplet, spatial)",
+            "distinct_roots": 241,
+            "real_states": 240,
+            "null_states": 8,
+            "total_states": 248,
+            "parity_delta9_s9_plus": -1,
+            "coset_B_PP_sign_delta9": -1,
+            "parity_s9_minus": 1,
+            "coset_B_PP_sign_s9_minus": 1
+          }
+        },
+        "pure_delta9_s9_plus1_counts": {
+          "+1_states": 248,
+          "-1_states": 744
+        },
+        "flipped_s9_minus1_counts": {
+          "+1_states": 744,
+          "-1_states": 248
+        },
+        "ghost_kinetic_verdict": "Under pure delta_9 (s_9=+1), A_0 (248) and A_i (744) have clean opposite signs with 0 mixed states, BUT spatial A_i gets B(P,P) = -2 < 0 while temporal A_0 gets +2 > 0 (opposite sign to l=0 spatial h_ij +2 > 0). Flipping s_9 = -1 via (-1)^{n_9 + n_{10}} (dual vector delta_9 + a_{10} + a_{12}) gives ghost-free spatial A_i (+2 > 0) and A_0 (-2 < 0) while leaving l=0 and l=2 unchanged."
+      },
+      "l2_states_25736": {
+        "distinct_vectors": 15370,
+        "total_states": 25736,
+        "s9_plus_and_minus_identical": true,
+        "total_pos_neg": {
+          "+1": 13364,
+          "-1": 12372
+        },
+        "irrep_3875_6": {
+          "+1_states": 11625,
+          "-1_states": 11625,
+          "by_n10": {
+            "1": 11625,
+            "2": 11625
+          }
+        },
+        "irrep_248_10": {
+          "+1_states": 1736,
+          "-1_states": 744,
+          "by_n10": {
+            "0": 1488,
+            "1": 744,
+            "2": 248
+          }
+        },
+        "irrep_1_6": {
+          "+1_states": 3,
+          "-1_states": 3,
+          "by_n10": {
+            "1": 3,
+            "2": 3
+          }
+        }
+      },
+      "l1_E12_in_E13": {
+        "P0_to_P3_roots_and_parities": [
+          {
+            "root": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "delta9_s9_plus": 1,
+            "s9_minus": 1
+          },
+          {
+            "root": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            "delta9_s9_plus": 1,
+            "s9_minus": 1
+          },
+          {
+            "root": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            "delta9_s9_plus": 1,
+            "s9_minus": 1
+          },
+          {
+            "root": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            "delta9_s9_plus": -1,
+            "s9_minus": -1
+          }
+        ],
+        "n9_eq_1_248_1_delta9": {
+          "+1": 0,
+          "-1": 248
+        },
+        "n9_eq_1_248_1_s9_minus": {
+          "+1": 248,
+          "-1": 0
+        }
+      }
+    },
+    "exhaustive_cartan_twist_census": {
+      "total_Z2_twists_tested": 4096,
+      "valid_E8_identity_twists": 1,
+      "so13_count_with_E8_untouched": 8,
+      "a2_11_12_preserving_so13_twists": [
+        [
+          1,
+          -1,
+          1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          1,
+          1
+        ]
+      ],
+      "all_16_tail_twists": [
+        {
+          "s_9_to_12": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "k_A3": "SO(4)",
+          "preserves_A2_11_12": true,
+          "P0_to_P3_signs": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "l1_248_4_signs": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "dual_w_mod2": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "s_9_to_12": [
+            -1,
+            1,
+            1,
+            1
+          ],
+          "k_A3": "SO(4)",
+          "preserves_A2_11_12": true,
+          "P0_to_P3_signs": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "l1_248_4_signs": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "dual_w_mod2": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "s_9_to_12": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "k_A3": "SO(1,3)",
+          "preserves_A2_11_12": true,
+          "P0_to_P3_signs": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "l1_248_4_signs": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "dual_w_mod2": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "s_9_to_12": [
+            -1,
+            -1,
+            1,
+            1
+          ],
+          "k_A3": "SO(1,3)",
+          "preserves_A2_11_12": true,
+          "P0_to_P3_signs": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "l1_248_4_signs": [
+            -1,
+            1,
+            1,
+            1
+          ],
+          "dual_w_mod2": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "s_9_to_12": [
+            1,
+            1,
+            -1,
+            1
+          ],
+          "k_A3": "SO(2,2)",
+          "preserves_A2_11_12": false,
+          "P0_to_P3_signs": [
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "l1_248_4_signs": [
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "dual_w_mod2": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "s_9_to_12": [
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "k_A3": "SO(2,2)",
+          "preserves_A2_11_12": false,
+          "P0_to_P3_signs": [
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "l1_248_4_signs": [
+            -1,
+            -1,
+            1,
+            1
+          ],
+          "dual_w_mod2": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "s_9_to_12": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "k_A3": "SO(1,3)",
+          "preserves_A2_11_12": false,
+          "P0_to_P3_signs": [
+            1,
+            1,
+            -1,
+            1
+          ],
+          "l1_248_4_signs": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "dual_w_mod2": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "s_9_to_12": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "k_A3": "SO(1,3)",
+          "preserves_A2_11_12": false,
+          "P0_to_P3_signs": [
+            1,
+            1,
+            -1,
+            1
+          ],
+          "l1_248_4_signs": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "dual_w_mod2": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "s_9_to_12": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "k_A3": "SO(1,3)",
+          "preserves_A2_11_12": false,
+          "P0_to_P3_signs": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "l1_248_4_signs": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "dual_w_mod2": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "s_9_to_12": [
+            -1,
+            1,
+            1,
+            -1
+          ],
+          "k_A3": "SO(1,3)",
+          "preserves_A2_11_12": false,
+          "P0_to_P3_signs": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "l1_248_4_signs": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "dual_w_mod2": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "s_9_to_12": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "k_A3": "SO(2,2)",
+          "preserves_A2_11_12": false,
+          "P0_to_P3_signs": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "l1_248_4_signs": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "dual_w_mod2": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "s_9_to_12": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "k_A3": "SO(2,2)",
+          "preserves_A2_11_12": false,
+          "P0_to_P3_signs": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "l1_248_4_signs": [
+            -1,
+            1,
+            1,
+            -1
+          ],
+          "dual_w_mod2": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "s_9_to_12": [
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "k_A3": "SO(1,3)",
+          "preserves_A2_11_12": false,
+          "P0_to_P3_signs": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "l1_248_4_signs": [
+            1,
+            1,
+            -1,
+            1
+          ],
+          "dual_w_mod2": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "s_9_to_12": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "k_A3": "SO(1,3)",
+          "preserves_A2_11_12": false,
+          "P0_to_P3_signs": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "l1_248_4_signs": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "dual_w_mod2": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "s_9_to_12": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "k_A3": "SO(2,2)",
+          "preserves_A2_11_12": false,
+          "P0_to_P3_signs": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "l1_248_4_signs": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "dual_w_mod2": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "s_9_to_12": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "k_A3": "SO(2,2)",
+          "preserves_A2_11_12": false,
+          "P0_to_P3_signs": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "l1_248_4_signs": [
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "dual_w_mod2": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "part_25b_126_and_d12": {
+    "timing_s": 4.758,
+    "family_vs_space_decoupling": {
+      "A3_fam_A3_space_max_pairing": 0,
+      "D5_A3_space_max_pairing": 0
+    },
+    "e8_3875_d5_a3fam_branching": {
+      "irrep_count": 16,
+      "dim_sum": 3875,
+      "contains_126_or_126bar": false,
+      "irreps": [
+        {
+          "D5_so10_labels": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "D5_dim": 54,
+          "A3_fam_labels": [
+            0,
+            0,
+            0
+          ],
+          "A3_fam_dim": 1,
+          "copies": 1,
+          "total_dim": 54
+        },
+        {
+          "D5_so10_labels": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "D5_dim": 144,
+          "A3_fam_labels": [
+            1,
+            0,
+            0
+          ],
+          "A3_fam_dim": 4,
+          "copies": 1,
+          "total_dim": 576
+        },
+        {
+          "D5_so10_labels": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "D5_dim": 144,
+          "A3_fam_labels": [
+            0,
+            0,
+            1
+          ],
+          "A3_fam_dim": 4,
+          "copies": 1,
+          "total_dim": 576
+        },
+        {
+          "D5_so10_labels": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "D5_dim": 10,
+          "A3_fam_labels": [
+            2,
+            0,
+            0
+          ],
+          "A3_fam_dim": 10,
+          "copies": 1,
+          "total_dim": 100
+        },
+        {
+          "D5_so10_labels": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "D5_dim": 10,
+          "A3_fam_labels": [
+            0,
+            0,
+            2
+          ],
+          "A3_fam_dim": 10,
+          "copies": 1,
+          "total_dim": 100
+        },
+        {
+          "D5_so10_labels": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "D5_dim": 45,
+          "A3_fam_labels": [
+            1,
+            0,
+            1
+          ],
+          "A3_fam_dim": 15,
+          "copies": 1,
+          "total_dim": 675
+        },
+        {
+          "D5_so10_labels": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "D5_dim": 120,
+          "A3_fam_labels": [
+            0,
+            1,
+            0
+          ],
+          "A3_fam_dim": 6,
+          "copies": 1,
+          "total_dim": 720
+        },
+        {
+          "D5_so10_labels": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "D5_dim": 210,
+          "A3_fam_labels": [
+            0,
+            0,
+            0
+          ],
+          "A3_fam_dim": 1,
+          "copies": 1,
+          "total_dim": 210
+        },
+        {
+          "D5_so10_labels": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "D5_dim": 16,
+          "A3_fam_labels": [
+            1,
+            1,
+            0
+          ],
+          "A3_fam_dim": 20,
+          "copies": 1,
+          "total_dim": 320
+        },
+        {
+          "D5_so10_labels": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "D5_dim": 16,
+          "A3_fam_labels": [
+            0,
+            1,
+            1
+          ],
+          "A3_fam_dim": 20,
+          "copies": 1,
+          "total_dim": 320
+        },
+        {
+          "D5_so10_labels": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "D5_dim": 1,
+          "A3_fam_labels": [
+            0,
+            2,
+            0
+          ],
+          "A3_fam_dim": 20,
+          "copies": 1,
+          "total_dim": 20
+        },
+        {
+          "D5_so10_labels": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "D5_dim": 10,
+          "A3_fam_labels": [
+            0,
+            1,
+            0
+          ],
+          "A3_fam_dim": 6,
+          "copies": 1,
+          "total_dim": 60
+        },
+        {
+          "D5_so10_labels": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "D5_dim": 16,
+          "A3_fam_labels": [
+            0,
+            0,
+            1
+          ],
+          "A3_fam_dim": 4,
+          "copies": 1,
+          "total_dim": 64
+        },
+        {
+          "D5_so10_labels": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "D5_dim": 16,
+          "A3_fam_labels": [
+            1,
+            0,
+            0
+          ],
+          "A3_fam_dim": 4,
+          "copies": 1,
+          "total_dim": 64
+        },
+        {
+          "D5_so10_labels": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "D5_dim": 1,
+          "A3_fam_labels": [
+            1,
+            0,
+            1
+          ],
+          "A3_fam_dim": 15,
+          "copies": 1,
+          "total_dim": 15
+        },
+        {
+          "D5_so10_labels": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "D5_dim": 1,
+          "A3_fam_labels": [
+            0,
+            0,
+            0
+          ],
+          "A3_fam_dim": 1,
+          "copies": 1,
+          "total_dim": 1
+        }
+      ]
+    },
+    "e12_l3_n9_eq_3_and_126_entry": {
+      "e12_l3_total_states": 1300532,
+      "e10_v12_cross_check": 34752,
+      "e12_l3_irreps": [
+        {
+          "E8_labels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "E8_dim": 248,
+          "A3_space_labels": [
+            3,
+            0,
+            0
+          ],
+          "A3_space_dim": 20,
+          "copies": 1,
+          "alpha_sq": 2,
+          "lowest_root": [
+            4,
+            6,
+            8,
+            12,
+            10,
+            8,
+            6,
+            4,
+            3,
+            0,
+            0,
+            0
+          ],
+          "total_states": 4960
+        },
+        {
+          "E8_labels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "E8_dim": 30380,
+          "A3_space_labels": [
+            1,
+            1,
+            0
+          ],
+          "A3_space_dim": 20,
+          "copies": 1,
+          "alpha_sq": 2,
+          "lowest_root": [
+            2,
+            3,
+            4,
+            6,
+            5,
+            4,
+            3,
+            3,
+            3,
+            1,
+            0,
+            0
+          ],
+          "total_states": 607600
+        },
+        {
+          "E8_labels": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "E8_dim": 3875,
+          "A3_space_labels": [
+            1,
+            1,
+            0
+          ],
+          "A3_space_dim": 20,
+          "copies": 1,
+          "alpha_sq": 0,
+          "lowest_root": [
+            2,
+            4,
+            5,
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            1,
+            0,
+            0
+          ],
+          "total_states": 77500
+        },
+        {
+          "E8_labels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "E8_dim": 248,
+          "A3_space_labels": [
+            1,
+            1,
+            0
+          ],
+          "A3_space_dim": 20,
+          "copies": 1,
+          "alpha_sq": -2,
+          "lowest_root": [
+            4,
+            6,
+            8,
+            12,
+            10,
+            8,
+            6,
+            4,
+            3,
+            1,
+            0,
+            0
+          ],
+          "total_states": 4960
+        },
+        {
+          "E8_labels": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "E8_dim": 147250,
+          "A3_space_labels": [
+            0,
+            0,
+            1
+          ],
+          "A3_space_dim": 4,
+          "copies": 1,
+          "alpha_sq": 2,
+          "lowest_root": [
+            1,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "total_states": 589000
+        },
+        {
+          "E8_labels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "E8_dim": 1,
+          "A3_space_labels": [
+            1,
+            1,
+            0
+          ],
+          "A3_space_dim": 20,
+          "copies": 1,
+          "alpha_sq": -4,
+          "lowest_root": [
+            6,
+            9,
+            12,
+            18,
+            15,
+            12,
+            9,
+            6,
+            3,
+            1,
+            0,
+            0
+          ],
+          "total_states": 20
+        },
+        {
+          "E8_labels": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "E8_dim": 3875,
+          "A3_space_labels": [
+            0,
+            0,
+            1
+          ],
+          "A3_space_dim": 4,
+          "copies": 1,
+          "alpha_sq": -2,
+          "lowest_root": [
+            2,
+            4,
+            5,
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          "total_states": 15500
+        },
+        {
+          "E8_labels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "E8_dim": 248,
+          "A3_space_labels": [
+            0,
+            0,
+            1
+          ],
+          "A3_space_dim": 4,
+          "copies": 1,
+          "alpha_sq": -4,
+          "lowest_root": [
+            4,
+            6,
+            8,
+            12,
+            10,
+            8,
+            6,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          "total_states": 992
+        }
+      ],
+      "e8_irreps_d5_a3fam_126_counts": {
+        "(0, 0, 0, 0, 0, 0, 0, 1)": {
+          "E8_dim": 248,
+          "E8_labels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "D5xA3fam_irreps": [
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 10,
+              "A3_fam_labels": [
+                0,
+                1,
+                0
+              ],
+              "A3_fam_dim": 6,
+              "copies": 1,
+              "total_dim": 60
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 45,
+              "A3_fam_labels": [
+                0,
+                0,
+                0
+              ],
+              "A3_fam_dim": 1,
+              "copies": 1,
+              "total_dim": 45
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                0,
+                0,
+                1
+              ],
+              "A3_fam_dim": 4,
+              "copies": 1,
+              "total_dim": 64
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                1,
+                0,
+                0
+              ],
+              "A3_fam_dim": 4,
+              "copies": 1,
+              "total_dim": 64
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 1,
+              "A3_fam_labels": [
+                1,
+                0,
+                1
+              ],
+              "A3_fam_dim": 15,
+              "copies": 1,
+              "total_dim": 15
+            }
+          ],
+          "copies_126": 0,
+          "copies_126bar": 0
+        },
+        "(0, 0, 0, 0, 0, 0, 1, 0)": {
+          "E8_dim": 30380,
+          "E8_labels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "D5xA3fam_irreps": [
+            {
+              "D5_so10_labels": [
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 54,
+              "A3_fam_labels": [
+                1,
+                0,
+                1
+              ],
+              "A3_fam_dim": 15,
+              "copies": 1,
+              "total_dim": 810
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 320,
+              "A3_fam_labels": [
+                0,
+                1,
+                0
+              ],
+              "A3_fam_dim": 6,
+              "copies": 1,
+              "total_dim": 1920
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                1,
+                0,
+                0
+              ],
+              "D5_dim": 945,
+              "A3_fam_labels": [
+                0,
+                0,
+                0
+              ],
+              "A3_fam_dim": 1,
+              "copies": 1,
+              "total_dim": 945
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 144,
+              "A3_fam_labels": [
+                0,
+                1,
+                1
+              ],
+              "A3_fam_dim": 20,
+              "copies": 1,
+              "total_dim": 2880
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 144,
+              "A3_fam_labels": [
+                1,
+                1,
+                0
+              ],
+              "A3_fam_dim": 20,
+              "copies": 1,
+              "total_dim": 2880
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 10,
+              "A3_fam_labels": [
+                1,
+                1,
+                1
+              ],
+              "A3_fam_dim": 64,
+              "copies": 1,
+              "total_dim": 640
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 560,
+              "A3_fam_labels": [
+                0,
+                0,
+                1
+              ],
+              "A3_fam_dim": 4,
+              "copies": 1,
+              "total_dim": 2240
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 560,
+              "A3_fam_labels": [
+                1,
+                0,
+                0
+              ],
+              "A3_fam_dim": 4,
+              "copies": 1,
+              "total_dim": 2240
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 45,
+              "A3_fam_labels": [
+                0,
+                2,
+                0
+              ],
+              "A3_fam_dim": 20,
+              "copies": 1,
+              "total_dim": 900
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "D5_dim": 120,
+              "A3_fam_labels": [
+                2,
+                0,
+                0
+              ],
+              "A3_fam_dim": 10,
+              "copies": 1,
+              "total_dim": 1200
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "D5_dim": 120,
+              "A3_fam_labels": [
+                0,
+                0,
+                2
+              ],
+              "A3_fam_dim": 10,
+              "copies": 1,
+              "total_dim": 1200
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                2,
+                0
+              ],
+              "D5_dim": 126,
+              "A3_fam_labels": [
+                0,
+                1,
+                0
+              ],
+              "A3_fam_dim": 6,
+              "copies": 1,
+              "total_dim": 756
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "D5_dim": 210,
+              "A3_fam_labels": [
+                1,
+                0,
+                1
+              ],
+              "A3_fam_dim": 15,
+              "copies": 1,
+              "total_dim": 3150
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                1,
+                0,
+                2
+              ],
+              "A3_fam_dim": 36,
+              "copies": 1,
+              "total_dim": 576
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "D5_dim": 126,
+              "A3_fam_labels": [
+                0,
+                1,
+                0
+              ],
+              "A3_fam_dim": 6,
+              "copies": 1,
+              "total_dim": 756
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                2,
+                0,
+                1
+              ],
+              "A3_fam_dim": 36,
+              "copies": 1,
+              "total_dim": 576
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 1,
+              "A3_fam_labels": [
+                2,
+                1,
+                0
+              ],
+              "A3_fam_dim": 45,
+              "copies": 1,
+              "total_dim": 45
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 1,
+              "A3_fam_labels": [
+                0,
+                1,
+                2
+              ],
+              "A3_fam_dim": 45,
+              "copies": 1,
+              "total_dim": 45
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 144,
+              "A3_fam_labels": [
+                1,
+                0,
+                0
+              ],
+              "A3_fam_dim": 4,
+              "copies": 2,
+              "total_dim": 1152
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 144,
+              "A3_fam_labels": [
+                0,
+                0,
+                1
+              ],
+              "A3_fam_dim": 4,
+              "copies": 2,
+              "total_dim": 1152
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 10,
+              "A3_fam_labels": [
+                2,
+                0,
+                0
+              ],
+              "A3_fam_dim": 10,
+              "copies": 1,
+              "total_dim": 100
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 10,
+              "A3_fam_labels": [
+                0,
+                0,
+                2
+              ],
+              "A3_fam_dim": 10,
+              "copies": 1,
+              "total_dim": 100
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 45,
+              "A3_fam_labels": [
+                1,
+                0,
+                1
+              ],
+              "A3_fam_dim": 15,
+              "copies": 2,
+              "total_dim": 1350
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "D5_dim": 120,
+              "A3_fam_labels": [
+                0,
+                1,
+                0
+              ],
+              "A3_fam_dim": 6,
+              "copies": 1,
+              "total_dim": 720
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "D5_dim": 210,
+              "A3_fam_labels": [
+                0,
+                0,
+                0
+              ],
+              "A3_fam_dim": 1,
+              "copies": 1,
+              "total_dim": 210
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                1,
+                1,
+                0
+              ],
+              "A3_fam_dim": 20,
+              "copies": 2,
+              "total_dim": 640
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                0,
+                1,
+                1
+              ],
+              "A3_fam_dim": 20,
+              "copies": 2,
+              "total_dim": 640
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 10,
+              "A3_fam_labels": [
+                0,
+                1,
+                0
+              ],
+              "A3_fam_dim": 6,
+              "copies": 3,
+              "total_dim": 180
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 45,
+              "A3_fam_labels": [
+                0,
+                0,
+                0
+              ],
+              "A3_fam_dim": 1,
+              "copies": 2,
+              "total_dim": 90
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                0,
+                0,
+                1
+              ],
+              "A3_fam_dim": 4,
+              "copies": 2,
+              "total_dim": 128
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                1,
+                0,
+                0
+              ],
+              "A3_fam_dim": 4,
+              "copies": 2,
+              "total_dim": 128
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 1,
+              "A3_fam_labels": [
+                1,
+                0,
+                1
+              ],
+              "A3_fam_dim": 15,
+              "copies": 2,
+              "total_dim": 30
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 1,
+              "A3_fam_labels": [
+                0,
+                0,
+                0
+              ],
+              "A3_fam_dim": 1,
+              "copies": 1,
+              "total_dim": 1
+            }
+          ],
+          "copies_126": 6,
+          "copies_126bar": 6
+        },
+        "(1, 0, 0, 0, 0, 0, 0, 0)": {
+          "E8_dim": 3875,
+          "E8_labels": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "D5xA3fam_irreps": [
+            {
+              "D5_so10_labels": [
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 54,
+              "A3_fam_labels": [
+                0,
+                0,
+                0
+              ],
+              "A3_fam_dim": 1,
+              "copies": 1,
+              "total_dim": 54
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 144,
+              "A3_fam_labels": [
+                1,
+                0,
+                0
+              ],
+              "A3_fam_dim": 4,
+              "copies": 1,
+              "total_dim": 576
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 144,
+              "A3_fam_labels": [
+                0,
+                0,
+                1
+              ],
+              "A3_fam_dim": 4,
+              "copies": 1,
+              "total_dim": 576
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 10,
+              "A3_fam_labels": [
+                2,
+                0,
+                0
+              ],
+              "A3_fam_dim": 10,
+              "copies": 1,
+              "total_dim": 100
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 10,
+              "A3_fam_labels": [
+                0,
+                0,
+                2
+              ],
+              "A3_fam_dim": 10,
+              "copies": 1,
+              "total_dim": 100
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 45,
+              "A3_fam_labels": [
+                1,
+                0,
+                1
+              ],
+              "A3_fam_dim": 15,
+              "copies": 1,
+              "total_dim": 675
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "D5_dim": 120,
+              "A3_fam_labels": [
+                0,
+                1,
+                0
+              ],
+              "A3_fam_dim": 6,
+              "copies": 1,
+              "total_dim": 720
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "D5_dim": 210,
+              "A3_fam_labels": [
+                0,
+                0,
+                0
+              ],
+              "A3_fam_dim": 1,
+              "copies": 1,
+              "total_dim": 210
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                1,
+                1,
+                0
+              ],
+              "A3_fam_dim": 20,
+              "copies": 1,
+              "total_dim": 320
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                0,
+                1,
+                1
+              ],
+              "A3_fam_dim": 20,
+              "copies": 1,
+              "total_dim": 320
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 1,
+              "A3_fam_labels": [
+                0,
+                2,
+                0
+              ],
+              "A3_fam_dim": 20,
+              "copies": 1,
+              "total_dim": 20
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 10,
+              "A3_fam_labels": [
+                0,
+                1,
+                0
+              ],
+              "A3_fam_dim": 6,
+              "copies": 1,
+              "total_dim": 60
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                0,
+                0,
+                1
+              ],
+              "A3_fam_dim": 4,
+              "copies": 1,
+              "total_dim": 64
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                1,
+                0,
+                0
+              ],
+              "A3_fam_dim": 4,
+              "copies": 1,
+              "total_dim": 64
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 1,
+              "A3_fam_labels": [
+                1,
+                0,
+                1
+              ],
+              "A3_fam_dim": 15,
+              "copies": 1,
+              "total_dim": 15
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 1,
+              "A3_fam_labels": [
+                0,
+                0,
+                0
+              ],
+              "A3_fam_dim": 1,
+              "copies": 1,
+              "total_dim": 1
+            }
+          ],
+          "copies_126": 0,
+          "copies_126bar": 0
+        },
+        "(0, 1, 0, 0, 0, 0, 0, 0)": {
+          "E8_dim": 147250,
+          "E8_labels": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "D5xA3fam_irreps": [
+            {
+              "D5_so10_labels": [
+                2,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 720,
+              "A3_fam_labels": [
+                0,
+                0,
+                1
+              ],
+              "A3_fam_dim": 4,
+              "copies": 1,
+              "total_dim": 2880
+            },
+            {
+              "D5_so10_labels": [
+                2,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 720,
+              "A3_fam_labels": [
+                1,
+                0,
+                0
+              ],
+              "A3_fam_dim": 4,
+              "copies": 1,
+              "total_dim": 2880
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 320,
+              "A3_fam_labels": [
+                2,
+                0,
+                0
+              ],
+              "A3_fam_dim": 10,
+              "copies": 1,
+              "total_dim": 3200
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 320,
+              "A3_fam_labels": [
+                0,
+                0,
+                2
+              ],
+              "A3_fam_dim": 10,
+              "copies": 1,
+              "total_dim": 3200
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                1,
+                0,
+                0
+              ],
+              "D5_dim": 945,
+              "A3_fam_labels": [
+                1,
+                0,
+                1
+              ],
+              "A3_fam_dim": 15,
+              "copies": 1,
+              "total_dim": 14175
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                2,
+                0
+              ],
+              "D5_dim": 1050,
+              "A3_fam_labels": [
+                0,
+                0,
+                0
+              ],
+              "A3_fam_dim": 1,
+              "copies": 1,
+              "total_dim": 1050
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                1,
+                1
+              ],
+              "D5_dim": 1728,
+              "A3_fam_labels": [
+                0,
+                1,
+                0
+              ],
+              "A3_fam_dim": 6,
+              "copies": 1,
+              "total_dim": 10368
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 144,
+              "A3_fam_labels": [
+                2,
+                0,
+                1
+              ],
+              "A3_fam_dim": 36,
+              "copies": 1,
+              "total_dim": 5184
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                2
+              ],
+              "D5_dim": 1050,
+              "A3_fam_labels": [
+                0,
+                0,
+                0
+              ],
+              "A3_fam_dim": 1,
+              "copies": 1,
+              "total_dim": 1050
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 144,
+              "A3_fam_labels": [
+                1,
+                0,
+                2
+              ],
+              "A3_fam_dim": 36,
+              "copies": 1,
+              "total_dim": 5184
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 560,
+              "A3_fam_labels": [
+                1,
+                1,
+                0
+              ],
+              "A3_fam_dim": 20,
+              "copies": 1,
+              "total_dim": 11200
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 560,
+              "A3_fam_labels": [
+                0,
+                1,
+                1
+              ],
+              "A3_fam_dim": 20,
+              "copies": 1,
+              "total_dim": 11200
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 45,
+              "A3_fam_labels": [
+                2,
+                1,
+                0
+              ],
+              "A3_fam_dim": 45,
+              "copies": 1,
+              "total_dim": 2025
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 45,
+              "A3_fam_labels": [
+                0,
+                1,
+                2
+              ],
+              "A3_fam_dim": 45,
+              "copies": 1,
+              "total_dim": 2025
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              "D5_dim": 1200,
+              "A3_fam_labels": [
+                1,
+                0,
+                0
+              ],
+              "A3_fam_dim": 4,
+              "copies": 1,
+              "total_dim": 4800
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                1,
+                0,
+                1
+              ],
+              "D5_dim": 1200,
+              "A3_fam_labels": [
+                0,
+                0,
+                1
+              ],
+              "A3_fam_dim": 4,
+              "copies": 1,
+              "total_dim": 4800
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "D5_dim": 120,
+              "A3_fam_labels": [
+                1,
+                1,
+                1
+              ],
+              "A3_fam_dim": 64,
+              "copies": 1,
+              "total_dim": 7680
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                2,
+                0
+              ],
+              "D5_dim": 126,
+              "A3_fam_labels": [
+                2,
+                0,
+                0
+              ],
+              "A3_fam_dim": 10,
+              "copies": 1,
+              "total_dim": 1260
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "D5_dim": 210,
+              "A3_fam_labels": [
+                0,
+                2,
+                0
+              ],
+              "A3_fam_dim": 20,
+              "copies": 1,
+              "total_dim": 4200
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                3,
+                0,
+                0
+              ],
+              "A3_fam_dim": 20,
+              "copies": 1,
+              "total_dim": 320
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                0,
+                2,
+                1
+              ],
+              "A3_fam_dim": 60,
+              "copies": 1,
+              "total_dim": 960
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "D5_dim": 126,
+              "A3_fam_labels": [
+                0,
+                0,
+                2
+              ],
+              "A3_fam_dim": 10,
+              "copies": 1,
+              "total_dim": 1260
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                1,
+                2,
+                0
+              ],
+              "A3_fam_dim": 60,
+              "copies": 1,
+              "total_dim": 960
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                0,
+                0,
+                3
+              ],
+              "A3_fam_dim": 20,
+              "copies": 1,
+              "total_dim": 320
+            },
+            {
+              "D5_so10_labels": [
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 54,
+              "A3_fam_labels": [
+                1,
+                0,
+                1
+              ],
+              "A3_fam_dim": 15,
+              "copies": 2,
+              "total_dim": 1620
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 320,
+              "A3_fam_labels": [
+                0,
+                1,
+                0
+              ],
+              "A3_fam_dim": 6,
+              "copies": 1,
+              "total_dim": 1920
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                1,
+                0,
+                0
+              ],
+              "D5_dim": 945,
+              "A3_fam_labels": [
+                0,
+                0,
+                0
+              ],
+              "A3_fam_dim": 1,
+              "copies": 1,
+              "total_dim": 945
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 144,
+              "A3_fam_labels": [
+                0,
+                1,
+                1
+              ],
+              "A3_fam_dim": 20,
+              "copies": 2,
+              "total_dim": 5760
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 144,
+              "A3_fam_labels": [
+                1,
+                1,
+                0
+              ],
+              "A3_fam_dim": 20,
+              "copies": 2,
+              "total_dim": 5760
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 10,
+              "A3_fam_labels": [
+                1,
+                1,
+                1
+              ],
+              "A3_fam_dim": 64,
+              "copies": 2,
+              "total_dim": 1280
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 560,
+              "A3_fam_labels": [
+                0,
+                0,
+                1
+              ],
+              "A3_fam_dim": 4,
+              "copies": 1,
+              "total_dim": 2240
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 560,
+              "A3_fam_labels": [
+                1,
+                0,
+                0
+              ],
+              "A3_fam_dim": 4,
+              "copies": 1,
+              "total_dim": 2240
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 45,
+              "A3_fam_labels": [
+                0,
+                2,
+                0
+              ],
+              "A3_fam_dim": 20,
+              "copies": 1,
+              "total_dim": 900
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "D5_dim": 120,
+              "A3_fam_labels": [
+                2,
+                0,
+                0
+              ],
+              "A3_fam_dim": 10,
+              "copies": 1,
+              "total_dim": 1200
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "D5_dim": 120,
+              "A3_fam_labels": [
+                0,
+                0,
+                2
+              ],
+              "A3_fam_dim": 10,
+              "copies": 1,
+              "total_dim": 1200
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                2,
+                0
+              ],
+              "D5_dim": 126,
+              "A3_fam_labels": [
+                0,
+                1,
+                0
+              ],
+              "A3_fam_dim": 6,
+              "copies": 1,
+              "total_dim": 756
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "D5_dim": 210,
+              "A3_fam_labels": [
+                1,
+                0,
+                1
+              ],
+              "A3_fam_dim": 15,
+              "copies": 2,
+              "total_dim": 6300
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                1,
+                0,
+                2
+              ],
+              "A3_fam_dim": 36,
+              "copies": 1,
+              "total_dim": 576
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "D5_dim": 126,
+              "A3_fam_labels": [
+                0,
+                1,
+                0
+              ],
+              "A3_fam_dim": 6,
+              "copies": 1,
+              "total_dim": 756
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                2,
+                0,
+                1
+              ],
+              "A3_fam_dim": 36,
+              "copies": 1,
+              "total_dim": 576
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 1,
+              "A3_fam_labels": [
+                2,
+                1,
+                0
+              ],
+              "A3_fam_dim": 45,
+              "copies": 1,
+              "total_dim": 45
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 1,
+              "A3_fam_labels": [
+                0,
+                1,
+                2
+              ],
+              "A3_fam_dim": 45,
+              "copies": 1,
+              "total_dim": 45
+            },
+            {
+              "D5_so10_labels": [
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 54,
+              "A3_fam_labels": [
+                0,
+                0,
+                0
+              ],
+              "A3_fam_dim": 1,
+              "copies": 1,
+              "total_dim": 54
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 144,
+              "A3_fam_labels": [
+                1,
+                0,
+                0
+              ],
+              "A3_fam_dim": 4,
+              "copies": 3,
+              "total_dim": 1728
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 144,
+              "A3_fam_labels": [
+                0,
+                0,
+                1
+              ],
+              "A3_fam_dim": 4,
+              "copies": 3,
+              "total_dim": 1728
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 10,
+              "A3_fam_labels": [
+                2,
+                0,
+                0
+              ],
+              "A3_fam_dim": 10,
+              "copies": 2,
+              "total_dim": 200
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 10,
+              "A3_fam_labels": [
+                0,
+                0,
+                2
+              ],
+              "A3_fam_dim": 10,
+              "copies": 2,
+              "total_dim": 200
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 45,
+              "A3_fam_labels": [
+                1,
+                0,
+                1
+              ],
+              "A3_fam_dim": 15,
+              "copies": 3,
+              "total_dim": 2025
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "D5_dim": 120,
+              "A3_fam_labels": [
+                0,
+                1,
+                0
+              ],
+              "A3_fam_dim": 6,
+              "copies": 3,
+              "total_dim": 2160
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "D5_dim": 210,
+              "A3_fam_labels": [
+                0,
+                0,
+                0
+              ],
+              "A3_fam_dim": 1,
+              "copies": 1,
+              "total_dim": 210
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                1,
+                1,
+                0
+              ],
+              "A3_fam_dim": 20,
+              "copies": 3,
+              "total_dim": 960
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                0,
+                1,
+                1
+              ],
+              "A3_fam_dim": 20,
+              "copies": 3,
+              "total_dim": 960
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 1,
+              "A3_fam_labels": [
+                0,
+                2,
+                0
+              ],
+              "A3_fam_dim": 20,
+              "copies": 2,
+              "total_dim": 40
+            },
+            {
+              "D5_so10_labels": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 10,
+              "A3_fam_labels": [
+                0,
+                1,
+                0
+              ],
+              "A3_fam_dim": 6,
+              "copies": 3,
+              "total_dim": 180
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 45,
+              "A3_fam_labels": [
+                0,
+                0,
+                0
+              ],
+              "A3_fam_dim": 1,
+              "copies": 2,
+              "total_dim": 90
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                0,
+                0,
+                1
+              ],
+              "A3_fam_dim": 4,
+              "copies": 3,
+              "total_dim": 192
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "D5_dim": 16,
+              "A3_fam_labels": [
+                1,
+                0,
+                0
+              ],
+              "A3_fam_dim": 4,
+              "copies": 3,
+              "total_dim": 192
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 1,
+              "A3_fam_labels": [
+                1,
+                0,
+                1
+              ],
+              "A3_fam_dim": 15,
+              "copies": 2,
+              "total_dim": 30
+            },
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 1,
+              "A3_fam_labels": [
+                0,
+                0,
+                0
+              ],
+              "A3_fam_dim": 1,
+              "copies": 1,
+              "total_dim": 1
+            }
+          ],
+          "copies_126": 16,
+          "copies_126bar": 16
+        },
+        "(0, 0, 0, 0, 0, 0, 0, 0)": {
+          "E8_dim": 1,
+          "E8_labels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "D5xA3fam_irreps": [
+            {
+              "D5_so10_labels": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "D5_dim": 1,
+              "A3_fam_labels": [
+                0,
+                0,
+                0
+              ],
+              "A3_fam_dim": 1,
+              "copies": 1,
+              "total_dim": 1
+            }
+          ],
+          "copies_126": 0,
+          "copies_126bar": 0
+        }
+      },
+      "first_e12_level_with_126": 3,
+      "total_126_states_at_l3": 23184,
+      "total_126bar_states_at_l3": 23184
+    },
+    "e12_bipartite_half_steps": {
+      "spectral_comparison_E10_to_E12": {
+        "E_10": {
+          "F_nodes_1based": [
+            2,
+            3,
+            5,
+            7,
+            9
+          ],
+          "G_nodes_1based": [
+            1,
+            4,
+            6,
+            8,
+            10
+          ],
+          "char_poly_asc_coeffs": [
+            1,
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            1,
+            1
+          ],
+          "spectral_radius_approx": 1.1762808182599174,
+          "ln_spectral_radius_approx": 0.16235761200773802
+        },
+        "E_11": {
+          "F_nodes_1based": [
+            2,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "G_nodes_1based": [
+            1,
+            4,
+            6,
+            8,
+            10
+          ],
+          "char_poly_asc_coeffs": [
+            1,
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            1,
+            1
+          ],
+          "spectral_radius_approx": 1.2303914344072246,
+          "ln_spectral_radius_approx": 0.20733235811239045
+        },
+        "E_12": {
+          "F_nodes_1based": [
+            2,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "G_nodes_1based": [
+            1,
+            4,
+            6,
+            8,
+            10,
+            12
+          ],
+          "char_poly_asc_coeffs": [
+            1,
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            1,
+            1
+          ],
+          "spectral_radius_approx": 1.2612309611371388,
+          "ln_spectral_radius_approx": 0.23208819733855726
+        }
+      },
+      "F12_on_delta9": [
+        2,
+        3,
+        4,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "G12_on_delta9": [
+        2,
+        3,
+        4,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "D12_on_delta9": [
+        2,
+        3,
+        4,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "F12_on_w_time": [
+        8,
+        12,
+        16,
+        24,
+        20,
+        16,
+        12,
+        8,
+        7,
+        3,
+        2,
+        1
+      ],
+      "D12_on_w_time": [
+        8,
+        12,
+        16,
+        24,
+        20,
+        16,
+        12,
+        11,
+        7,
+        6,
+        2,
+        1
+      ],
+      "E8_roots_kept_in_E8_F_G_D": [
+        63,
+        120,
+        63
+      ],
+      "A3_space_roots_kept_in_A3_F_G_D": [
+        6,
+        12,
+        6
+      ]
+    }
+  },
+  "part_25c_14comp_unified_bridge": {
+    "timing_s": 22.453,
+    "fourteen_comp_s1_invariants": {
+      "energy_total_14_err": 8.612752391587416e-15,
+      "energy_em_tau_graded_err": 7.220142828790262e-15,
+      "causal_cone_leak_t1_to_8": 0.0
+    },
+    "shared_light_cone_speed": {
+      "k": 0.15,
+      "c_theory": 0.75277265,
+      "c_grav": 0.74916223,
+      "c_em": 0.74916223,
+      "abs_diff": 0.0
+    },
+    "coulomb_and_magnetic_dipole": {
+      "p_A0_coulomb": 1.000556,
+      "r2_A0": 0.999783,
+      "p_Er_electric": 2.018849,
+      "r2_Er": 0.998117,
+      "p_Aphi_dipole": 2.041163,
+      "r2_Aphi": 0.994519,
+      "p_Bz_polar": 2.87976,
+      "r2_Bz": 0.998694,
+      "max_div_A_near_loop": 0.06271
+    },
+    "simultaneous_14comp_superposition_err": 0.0,
+    "e8_d5_species_charges": {
+      "u_L": {
+        "e8_index": 60,
+        "root": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "member": "u",
+        "Q_exact": "2/3",
+        "Q_float": 0.6666666666666666
+      },
+      "e_L": {
+        "e8_index": 70,
+        "root": [
+          1,
+          1,
+          2,
+          3,
+          2,
+          1,
+          0,
+          0
+        ],
+        "member": "e",
+        "Q_exact": "-1",
+        "Q_float": -1.0
+      },
+      "nu_R_c": {
+        "e8_index": 56,
+        "root": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "member": "nu^c",
+        "Q_exact": "0",
+        "Q_float": 0.0
+      },
+      "d_L": {
+        "e8_index": 58,
+        "root": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "member": "d",
+        "Q_exact": "-1/3",
+        "Q_float": -0.3333333333333333
+      }
+    },
+    "wep_pure_gravity_zero_phase": {
+      "free_wrap_dx_check": -5.826450433232822e-13,
+      "species": {
+        "u_L": {
+          "dx": 0.08247146843091002,
+          "a_fit": 8.728880123824734e-06,
+          "dP_sin_k": 0.004869948130850801,
+          "norm_err": 6.217248937900877e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "e_L": {
+          "dx": 0.08247146843091002,
+          "a_fit": 8.728880123824734e-06,
+          "dP_sin_k": 0.004869948130850801,
+          "norm_err": 6.217248937900877e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "nu_R_c": {
+          "dx": 0.08247146843091002,
+          "a_fit": 8.728880123824734e-06,
+          "dP_sin_k": 0.004869948130850801,
+          "norm_err": 6.217248937900877e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "d_L": {
+          "dx": 0.08247146843091002,
+          "a_fit": 8.728880123824734e-06,
+          "dP_sin_k": 0.004869948130850801,
+          "norm_err": 6.217248937900877e-15,
+          "clipped_cos_theta_gt_1": false
+        }
+      },
+      "rel_spread": 0.0,
+      "max_norm_err": 6.217248937900877e-15
+    },
+    "combined_grav_plus_u1_gauge": {
+      "species": {
+        "u_L": {
+          "dx": -0.022913510380618618,
+          "a_fit": -0.00020076130450924045,
+          "dP_sin_k": 0.00367841949297688,
+          "norm_err": 5.440092820663267e-15,
+          "clipped_cos_theta_gt_1": false,
+          "delta_dx_EM": -0.10538497881152864,
+          "delta_a_EM": -0.00020949018463306519,
+          "delta_dP_EM": -0.0011915286378739215,
+          "delta_dx_EM_over_Q": -0.15807746821729296,
+          "delta_dP_EM_over_Q": -0.0017872929568108823
+        },
+        "e_L": {
+          "dx": 0.23605443780844837,
+          "a_fit": 0.00031596637386519536,
+          "dP_sin_k": 0.006548642655196551,
+          "norm_err": 6.106226635438361e-15,
+          "clipped_cos_theta_gt_1": false,
+          "delta_dx_EM": 0.15358296937753835,
+          "delta_a_EM": 0.0003072374937413706,
+          "delta_dP_EM": 0.0016786945243457497,
+          "delta_dx_EM_over_Q": -0.15358296937753835,
+          "delta_dP_EM_over_Q": -0.0016786945243457497
+        },
+        "nu_R_c": {
+          "dx": 0.08247146843091002,
+          "a_fit": 8.728880123824734e-06,
+          "dP_sin_k": 0.004869948130850801,
+          "norm_err": 6.217248937900877e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "d_L": {
+          "dx": 0.13427801349779145,
+          "a_fit": 0.00011209300837549101,
+          "dP_sin_k": 0.005444258092200059,
+          "norm_err": 6.994405055138486e-15,
+          "clipped_cos_theta_gt_1": false,
+          "delta_dx_EM": 0.051806545066881426,
+          "delta_a_EM": 0.00010336412825166628,
+          "delta_dP_EM": 0.0005743099613492574,
+          "delta_dx_EM_over_Q": -0.15541963520064428,
+          "delta_dP_EM_over_Q": -0.0017229298840477723
+        }
+      },
+      "linear_charge_rel_err_dP_uL_vs_eL": 0.06469219437494592,
+      "linear_charge_rel_err_dx_uL_vs_eL": 0.029264304876839665,
+      "max_norm_err": 6.994405055138486e-15
+    },
+    "pure_dwell_vs_u1_phase_audit": {
+      "pure_em_u1_th25": {
+        "u_L": {
+          "dx": -0.11514016592617793,
+          "a_fit": -0.0002230231080553854,
+          "dP_sin_k": -0.0013771801769859868,
+          "norm_err": 6.994405055138486e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "e_L": {
+          "dx": 0.16998643301852212,
+          "a_fit": 0.00033041918768658815,
+          "dP_sin_k": 0.0019926469870027636,
+          "norm_err": 5.773159728050814e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "nu_R_c": {
+          "dx": -5.826450433232822e-13,
+          "a_fit": -1.2235586741243245e-15,
+          "dP_sin_k": -2.3113348917156485e-17,
+          "norm_err": 6.994405055138486e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "d_L": {
+          "dx": 0.05703556711092972,
+          "a_fit": 0.00011070280105004719,
+          "dP_sin_k": 0.0006741755610061236,
+          "norm_err": 7.771561172376096e-15,
+          "clipped_cos_theta_gt_1": false
+        }
+      },
+      "pure_em_u1_th0": {
+        "u_L": {
+          "dx": -0.11890087131872917,
+          "a_fit": -0.00022681702039999615,
+          "dP_sin_k": -0.0013243139750017507,
+          "norm_err": 6.772360450213455e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "e_L": {
+          "dx": 0.17549897687931093,
+          "a_fit": 0.00033597501790236066,
+          "dP_sin_k": 0.0019153382702563092,
+          "norm_err": 6.328271240363392e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "nu_R_c": {
+          "dx": -5.115907697472721e-13,
+          "a_fit": -1.0466917168332233e-15,
+          "dP_sin_k": -7.62253618288403e-18,
+          "norm_err": 5.995204332975845e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "d_L": {
+          "dx": 0.05889058115944579,
+          "a_fit": 0.00011257295165887592,
+          "dP_sin_k": 0.0006481286709763999,
+          "norm_err": 6.5503158452884236e-15,
+          "clipped_cos_theta_gt_1": false
+        }
+      },
+      "pure_em_dwell_th25": {
+        "u_L": {
+          "dx": -0.013247046547718355,
+          "a_fit": -2.3810159491582e-05,
+          "dP_sin_k": -0.000169923132762064,
+          "norm_err": 5.773159728050814e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "e_L": {
+          "dx": 0.01953589501600561,
+          "a_fit": 3.50089710857576e-05,
+          "dP_sin_k": 0.00025426253271175936,
+          "norm_err": 7.771561172376096e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "nu_R_c": {
+          "dx": -5.826450433232822e-13,
+          "a_fit": -1.2235586741243245e-15,
+          "dP_sin_k": -2.3113348917156485e-17,
+          "norm_err": 6.994405055138486e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "d_L": {
+          "dx": 0.006554400226676194,
+          "a_fit": 1.1759554849917819e-05,
+          "dP_sin_k": 8.486467300771598e-05,
+          "norm_err": 6.772360450213455e-15,
+          "clipped_cos_theta_gt_1": false
+        }
+      },
+      "pure_em_dwell_th0": {
+        "u_L": {
+          "dx": -5.115907697472721e-13,
+          "a_fit": -1.0466917168332233e-15,
+          "dP_sin_k": -7.62253618288403e-18,
+          "norm_err": 5.995204332975845e-15,
+          "clipped_cos_theta_gt_1": true
+        },
+        "e_L": {
+          "dx": 0.019414044705584388,
+          "a_fit": 3.5901340577196965e-05,
+          "dP_sin_k": 0.00023311872089358296,
+          "norm_err": 6.8833827526759706e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "nu_R_c": {
+          "dx": -5.115907697472721e-13,
+          "a_fit": -1.0466917168332233e-15,
+          "dP_sin_k": -7.62253618288403e-18,
+          "norm_err": 5.995204332975845e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "d_L": {
+          "dx": 0.006505936573532267,
+          "a_fit": 1.2037972899898595e-05,
+          "dP_sin_k": 7.797428174077967e-05,
+          "norm_err": 9.2148511043888e-15,
+          "clipped_cos_theta_gt_1": false
+        }
+      },
+      "mass_scaling_mu015_vs_mu045": {
+        "u1_mu015": {
+          "dx": 0.02407180452803459,
+          "a_fit": 0.00012332477425989048,
+          "dP_sin_k": 0.0024660389005125454,
+          "norm_err": 3.9968028886505635e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "u1_mu045": {
+          "dx": 0.01581144072331142,
+          "a_fit": 0.00010327684254772204,
+          "dP_sin_k": 0.0033544385820183623,
+          "norm_err": 2.6645352591003757e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "u1_dx_ratio_015_over_045": 1.5224295463818547,
+        "u1_dP_ratio_015_over_045": 0.7351569689580462,
+        "dwell_mu015": {
+          "dx": -0.0047725257496864515,
+          "a_fit": -4.168084836845963e-05,
+          "dP_sin_k": 0.0001399810802203265,
+          "norm_err": 4.218847493575595e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "dwell_mu045": {
+          "dx": -0.0003552628456588991,
+          "a_fit": 2.8815836029101624e-06,
+          "dP_sin_k": 0.0007198380282488808,
+          "norm_err": 1.5543122344752192e-15,
+          "clipped_cos_theta_gt_1": false
+        },
+        "dwell_dP_ratio_015_over_045": 0.1944619132735353
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+ "flip angle pi/2 (the heaviest); flat field, momentum 0.3": {
+  "moved": -4.3655745685100555e-11,
+  "law": 0.0,
+  "momentum": [
+   0.29999999999999993,
+   0.29999999999999677
+  ]
+ },
+ "flip angle pi/2 (the heaviest); uniform field 0.05, momentum 0.3": {
+  "moved": 1.5041533696639817,
+  "law": 1.504385283013221,
+  "momentum": [
+   0.3000000000000001,
+   0.2999999999999706
+  ]
+ },
+ "flip angle pi/2 (the heaviest); field 0.05 with a slope of 1e-4, at rest": {
+  "moved": 0.4653355048153571,
+  "law": 0.0,
+  "momentum": [
+   -8.673617379884035e-19,
+   0.17721029882766615
+  ]
+ },
+ "flip angle 0.2; flat field, momentum 0.3": {
+  "moved": 329.764193416715,
+  "law": 329.8563399756205,
+  "momentum": [
+   0.29999999999999993,
+   0.3000000000000261
+  ]
+ },
+ "flip angle 0.2; uniform field 0.05, momentum 0.3": {
+  "moved": 289.7987835294921,
+  "law": 289.88707017063575,
+  "momentum": [
+   0.3000000000000001,
+   0.2999999999999926
+  ]
+ },
+ "flip angle 0.2; field 0.05 with a slope of 1e-4, at rest": {
+  "moved": 6.578150245094548,
+  "law": 0.0,
+  "momentum": [
+   -1.3010426069826053e-18,
+   0.007825281914359716
+  ]
+ }
+}

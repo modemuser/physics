@@ -1,0 +1,112 @@
+{
+  "emri_max_v2_err": 1.584919889952019e-05,
+  "fall_cases": [
+    {
+      "case": "Point (R=0), m=0.05",
+      "M_over_R": null,
+      "m": 0.05,
+      "d_crit": 2.0,
+      "t_to_d_crit": 32.91999999999955,
+      "bounced_before_crit": false,
+      "d_min_reached": 1.9930574971236548,
+      "t_turn": null
+    },
+    {
+      "case": "Point (R=0), m=0.60",
+      "M_over_R": null,
+      "m": 0.6,
+      "d_crit": 2.0,
+      "t_to_d_crit": 35.139999999999894,
+      "bounced_before_crit": false,
+      "d_min_reached": 1.9966600479442733,
+      "t_turn": null
+    },
+    {
+      "case": "Point (R=0), m=1.25",
+      "M_over_R": null,
+      "m": 1.25,
+      "d_crit": 2.0,
+      "t_to_d_crit": 51.96000000000252,
+      "bounced_before_crit": false,
+      "d_min_reached": 1.9964117356825246,
+      "t_turn": null
+    },
+    {
+      "case": "Point (R=0), m=1.48 (bounce!)",
+      "M_over_R": null,
+      "m": 1.48,
+      "d_crit": 2.0,
+      "t_to_d_crit": null,
+      "bounced_before_crit": true,
+      "d_min_reached": 2.911751696216054,
+      "t_turn": 100.03999999999724
+    },
+    {
+      "case": "Star M/R=0.98, m=0.05",
+      "M_over_R": 0.98,
+      "m": 0.05,
+      "d_crit": 2.0408163265306123,
+      "t_to_d_crit": 32.81999999999953,
+      "bounced_before_crit": false,
+      "d_min_reached": 2.035169592937905,
+      "t_turn": null
+    },
+    {
+      "case": "Star M/R=0.80, m=0.05",
+      "M_over_R": 0.8,
+      "m": 0.05,
+      "d_crit": 1.7677669529663689,
+      "t_to_d_crit": 33.479999999999634,
+      "bounced_before_crit": false,
+      "d_min_reached": 1.7652274427586265,
+      "t_turn": null
+    },
+    {
+      "case": "Star M/R=0.80, m=0.90",
+      "M_over_R": 0.8,
+      "m": 0.9,
+      "d_crit": 1.7677669529663689,
+      "t_to_d_crit": 39.70000000000061,
+      "bounced_before_crit": false,
+      "d_min_reached": 1.7644576680213313,
+      "t_turn": null
+    },
+    {
+      "case": "Star M/R=0.80, m=1.45 (bounce!)",
+      "M_over_R": 0.8,
+      "m": 1.45,
+      "d_crit": 1.7677669529663689,
+      "t_to_d_crit": null,
+      "bounced_before_crit": true,
+      "d_min_reached": 2.3345584411898628,
+      "t_turn": 88.53999999999952
+    }
+  ],
+  "point_log_approach": [
+    {
+      "d": 1.0,
+      "gap_d_minus_M2": 0.49958840561605455,
+      "t": 35.94000000000002
+    },
+    {
+      "d": 0.7,
+      "gap_d_minus_M2": 0.19869119756827236,
+      "t": 37.92000000000033
+    },
+    {
+      "d": 0.55,
+      "gap_d_minus_M2": 0.049888014915834056,
+      "t": 40.720000000000766
+    },
+    {
+      "d": 0.51,
+      "gap_d_minus_M2": 0.009906072677093536,
+      "t": 43.96000000000127
+    },
+    {
+      "d": 0.502,
+      "gap_d_minus_M2": 0.001982384272974813,
+      "t": 47.180000000001776
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Predicted before the first run (28 Nov):
+1. Every link's bundle: odd number of wires flipped by a source bit after round 1 (coefficient +-1 for the partner pair, 0 else, so the count of occurrences is odd for the two links that hold the bit... and EVEN (0) for the other six). Corrected on thought: round 1 links are odd only for the bit's own pair (2 links), even (zero) elsewhere.
+2. After round r the number of wires carrying source bit j in link i is 1 for r=0 own link, 2^(r-1)... : coefficient matrix = product of round matrices, entries +-1 (r=1, 2 links per column), +-2 or 0 (r=2, 4 links), then +-4 or 0 / +-... (r=3: all eight links, 4 or 0 in coefficient but 8 occurrences? see run). Occurrences count 2^r on the 2^r links reached. Parity: all even from r=2.
+3. Full tick (3 rounds, NOT row, 3 rounds): coefficient matrix = scatter8 (entries 2 and -6), all even. The single NOT (on link FFF for NAND TTT) only changes signs of one row; it changes no parity.
+4. So "a link is read after two rounds" explains even flips, but the single NOT of E8 (a sign on one coordinate of the count vector) is not the same statement as parity of flipped wires.
+5. Eight link readings: a source flip changes either all eight or none of the eight link counts' parity-of-flips: none are odd, so even (0) in the flip-parity sense.

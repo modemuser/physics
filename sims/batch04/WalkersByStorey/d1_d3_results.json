@@ -1,0 +1,193 @@
+{
+  "d1": {
+    "L1": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "S4": [
+      [
+        "-1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "-1/2",
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "-1/2",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "1/2",
+        "-1/2"
+      ]
+    ],
+    "candidates": {
+      "B=A(-k)^T (=A(k))": {
+        "T2_S4_Vm_S4_eq_Vinv": true,
+        "T1_S4_Vp_S4_eq_Vinv": false,
+        "INV_Rev_Vm_Rev_eq_V": false,
+        "charpoly": "-(lam - 1)*(lam + 1)*(2*c*lam - lam**2 - 1)",
+        "V_walsh_basis": [
+          [
+            "c",
+            "s",
+            "0",
+            "0"
+          ],
+          [
+            "s",
+            "-c",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "c",
+            "-s"
+          ],
+          [
+            "0",
+            "0",
+            "s",
+            "c"
+          ]
+        ],
+        "dim_flat_plus1": 1,
+        "dim_flat_minus1": 1,
+        "V_at_k0_eigs": [
+          "-1",
+          "1",
+          "1",
+          "1"
+        ],
+        "generator_G_at_k0_eigs": [
+          "-1/2",
+          "-1/2",
+          "1/2",
+          "1/2"
+        ]
+      },
+      "B=A(-k) (=A(k)^T)": {
+        "T2_S4_Vm_S4_eq_Vinv": false,
+        "T1_S4_Vp_S4_eq_Vinv": true,
+        "INV_Rev_Vm_Rev_eq_V": true,
+        "charpoly": "-(lam - 1)*(lam + 1)*(2*c*lam - lam**2 - 1)",
+        "V_walsh_basis": [
+          [
+            "c",
+            "0",
+            "0",
+            "s"
+          ],
+          [
+            "0",
+            "-c",
+            "-s",
+            "0"
+          ],
+          [
+            "0",
+            "-s",
+            "c",
+            "0"
+          ],
+          [
+            "-s",
+            "0",
+            "0",
+            "c"
+          ]
+        ],
+        "dim_flat_plus1": 1,
+        "dim_flat_minus1": 1,
+        "V_at_k0_eigs": [
+          "-1",
+          "1",
+          "1",
+          "1"
+        ],
+        "generator_G_at_k0_eigs": [
+          "-1/2",
+          "-1/2",
+          "1/2",
+          "1/2"
+        ]
+      }
+    },
+    "comparison_1plus1_Dirac": "In the Walsh basis {1_+, phi_+, 1_-, phi_-}, V_1*(k) is block-diagonal: the Rev=+1 block is [[c, s], [s, -c]] (a reflection with flat eigenvalues +1, -1), and the Rev=-1 block is [[c, -s], [s, c]] = exp(i (k/2) sigma_y), which is the exact massless 1+1 Dirac/Weyl walk with dispersion omega = +-k/2 (speed 1/2, no mass gap). With B=A(-k), charpoly is (lambda^2 - 2 c^2 lambda + 2 c^2 - 1)^? Wait: let's read exact charpoly from output."
+  },
+  "d3": {
+    "annihilator_exact_zero": true,
+    "charpoly": "(lam - 1)*(lam + 1)*(lam^2 - 2*C*lam + 1)*(lam^4 - 2*Pi*lam^2 + 1)",
+    "frozen_bands": "2 (omega=0 and omega=pi, mult 1 each generically)",
+    "moving_bands": "6 (pair +-omega with cos(omega)=prod cos(k_a/2), and quartet +-theta, +-(pi-theta) with cos(2*theta)=prod cos(k_a))",
+    "max_numeric_charpoly_err_20_k": 2.220446049250313e-15,
+    "small_k_speeds_eps_1e4": {
+      "x": {
+        "near_0_speeds": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "near_pi_speeds": [
+          0.5,
+          0.5
+        ]
+      },
+      "110": {
+        "near_0_speeds": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "near_pi_speeds": [
+          0.5,
+          0.5
+        ]
+      },
+      "111": {
+        "near_0_speeds": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "near_pi_speeds": [
+          0.5,
+          0.5
+        ]
+      },
+      "123": {
+        "near_0_speeds": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "near_pi_speeds": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "light_cone_c": 0.5
+  }
+}

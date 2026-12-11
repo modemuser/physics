@@ -1,0 +1,47 @@
+=== k=11  S=A4 (20 roots) comps ['A4'] | S-perp=A4 (20) comps ['A4']
+ roots in S: 20, in S-perp: 20, mixed: 200
+  class dims (5, 10) labels [(0, 0, 0, 1), (1, 0, 0, 0)] : 50 roots   (conj class dims (5, 10))
+  class dims (10, 5) labels [(0, 0, 1, 0), (0, 1, 0, 0)] : 50 roots   (conj class dims (10, 5))
+  class dims (10, 5) labels [(0, 1, 0, 0), (0, 0, 0, 1)] : 50 roots   (conj class dims (10, 5))
+  class dims (5, 10) labels [(1, 0, 0, 0), (0, 0, 1, 0)] : 50 roots   (conj class dims (5, 10))
+ matter roots by copy x class:
+  copy 1: {'M0(5x10)': 3, 'M3(5x10)': 6, 'P': 3, 'M2(10x5)': 3, 'M1(10x5)': 1}
+  copy 2: {'S': 3, 'M2(10x5)': 6, 'M3(5x10)': 3, 'M1(10x5)': 3, 'M0(5x10)': 1}
+  copy 3: {'M0(5x10)': 3, 'M3(5x10)': 6, 'P': 3, 'M2(10x5)': 3, 'M1(10x5)': 1}
+  copy 4: {'S': 3, 'M2(10x5)': 6, 'M3(5x10)': 3, 'M1(10x5)': 3, 'M0(5x10)': 1}
+ member by copy -> class:
+  copy 1: d:M0(5x10); d:M3(5x10); d:P; d^c:M2(10x5); d^c:M3(5x10); d^c:M1(10x5); e:M3(5x10); e^c:M3(5x10); nu:M2(10x5); nu^c:M0(5x10); u:P; u:M2(10x5); u:M3(5x10); u^c:P; u^c:M0(5x10); u^c:M3(5x10)
+  copy 2: d:S; d:M2(10x5); d:M3(5x10); d^c:M1(10x5); d^c:M2(10x5); d^c:M0(5x10); e:M2(10x5); e^c:M2(10x5); nu:M1(10x5); nu^c:S; u:M3(5x10); u:M1(10x5); u:M2(10x5); u^c:M3(5x10); u^c:S; u^c:M2(10x5)
+  copy 3: d:M0(5x10); d:M3(5x10); d:P; d^c:M2(10x5); d^c:M3(5x10); d^c:M1(10x5); e:M3(5x10); e^c:M3(5x10); nu:M2(10x5); nu^c:M0(5x10); u:P; u:M2(10x5); u:M3(5x10); u^c:P; u^c:M0(5x10); u^c:M3(5x10)
+  copy 4: d:S; d:M2(10x5); d:M3(5x10); d^c:M1(10x5); d^c:M2(10x5); d^c:M0(5x10); e:M2(10x5); e^c:M2(10x5); nu:M1(10x5); nu^c:S; u:M3(5x10); u:M1(10x5); u:M2(10x5); u^c:M3(5x10); u^c:S; u^c:M2(10x5)
+=== k=20  S=A5 (30 roots) comps ['A5'] | S-perp=A2+A1 (8) comps ['A2', 'A1']
+ roots in S: 30, in S-perp: 8, mixed: 202
+  class dims (15, 3, 1) labels [(0, 0, 0, 1, 0), (0, 1), (0,)] : 45 roots   (conj class dims (15, 3, 1))
+  class dims (15, 3, 1) labels [(0, 1, 0, 0, 0), (1, 0), (0,)] : 45 roots   (conj class dims (15, 3, 1))
+  class dims (20, 1, 2) labels [(0, 0, 1, 0, 0), (0, 0), (1,)] : 40 roots   (conj class dims (20, 1, 2))
+  class dims (6, 3, 2) labels [(0, 0, 0, 0, 1), (1, 0), (1,)] : 36 roots   (conj class dims (6, 3, 2))
+  class dims (6, 3, 2) labels [(1, 0, 0, 0, 0), (0, 1), (1,)] : 36 roots   (conj class dims (6, 3, 2))
+ matter roots by copy x class:
+  copy 1: {'M1(15x3x1)': 6, 'S': 3, 'M2(20x1x2)': 3, 'M4(6x3x2)': 3, 'M0(15x3x1)': 1}
+  copy 2: {'M4(6x3x2)': 6, 'M3(6x3x2)': 3, 'M1(15x3x1)': 3, 'P': 3, 'M2(20x1x2)': 1}
+  copy 3: {'M1(15x3x1)': 6, 'S': 3, 'M2(20x1x2)': 3, 'M4(6x3x2)': 3, 'M0(15x3x1)': 1}
+  copy 4: {'M1(15x3x1)': 6, 'S': 3, 'M2(20x1x2)': 3, 'M4(6x3x2)': 3, 'M0(15x3x1)': 1}
+ member by copy -> class:
+  copy 1: d:M2(20x1x2); d:M4(6x3x2); d:M1(15x3x1); d^c:M4(6x3x2); d^c:M1(15x3x1); d^c:S; e:M2(20x1x2); e^c:S; nu:M1(15x3x1); nu^c:M1(15x3x1); u:M1(15x3x1); u:S; u:M4(6x3x2); u^c:M2(20x1x2); u^c:M0(15x3x1); u^c:M1(15x3x1)
+  copy 2: d:M1(15x3x1); d:P; d:M4(6x3x2); d^c:P; d^c:M4(6x3x2); d^c:M3(6x3x2); e:M1(15x3x1); e^c:M3(6x3x2); nu:M4(6x3x2); nu^c:M4(6x3x2); u:M4(6x3x2); u:M3(6x3x2); u:P; u^c:M1(15x3x1); u^c:M2(20x1x2); u^c:M4(6x3x2)
+  copy 3: d:M2(20x1x2); d:M4(6x3x2); d:M1(15x3x1); d^c:M4(6x3x2); d^c:M1(15x3x1); d^c:S; e:M2(20x1x2); e^c:S; nu:M1(15x3x1); nu^c:M1(15x3x1); u:M1(15x3x1); u:S; u:M4(6x3x2); u^c:M2(20x1x2); u^c:M0(15x3x1); u^c:M1(15x3x1)
+  copy 4: d:M2(20x1x2); d:M4(6x3x2); d:M1(15x3x1); d^c:M4(6x3x2); d^c:M1(15x3x1); d^c:S; e:M2(20x1x2); e^c:S; nu:M1(15x3x1); nu^c:M1(15x3x1); u:M1(15x3x1); u:S; u:M4(6x3x2); u^c:M2(20x1x2); u^c:M0(15x3x1); u^c:M1(15x3x1)
+=== k=28  S=A2 (6 roots) comps ['A2'] | S-perp=E6 (72) comps ['E6']
+ roots in S: 6, in S-perp: 72, mixed: 162
+  class dims (3, 27) labels [(0, 1), (1, 0, 0, 0, 0, 0)] : 81 roots   (conj class dims (3, 27))
+  class dims (3, 27) labels [(1, 0), (0, 0, 0, 0, 0, 1)] : 81 roots   (conj class dims (3, 27))
+ matter roots by copy x class:
+  copy 1: {'M0(3x27)': 1, 'P': 10, 'M1(3x27)': 5}
+  copy 2: {'S': 1, 'M1(3x27)': 10, 'M0(3x27)': 5}
+  copy 3: {'M0(3x27)': 1, 'P': 10, 'M1(3x27)': 5}
+  copy 4: {'S': 1, 'M1(3x27)': 10, 'M0(3x27)': 5}
+ member by copy -> class:
+  copy 1: d:P; d:P; d:P; d^c:M1(3x27); d^c:M1(3x27); d^c:M1(3x27); e:M1(3x27); e^c:P; nu:M1(3x27); nu^c:M0(3x27); u:P; u:P; u:P; u^c:P; u^c:P; u^c:P
+  copy 2: d:M1(3x27); d:M1(3x27); d:M1(3x27); d^c:M0(3x27); d^c:M0(3x27); d^c:M0(3x27); e:M0(3x27); e^c:M1(3x27); nu:M0(3x27); nu^c:S; u:M1(3x27); u:M1(3x27); u:M1(3x27); u^c:M1(3x27); u^c:M1(3x27); u^c:M1(3x27)
+  copy 3: d:P; d:P; d:P; d^c:M1(3x27); d^c:M1(3x27); d^c:M1(3x27); e:M1(3x27); e^c:P; nu:M1(3x27); nu^c:M0(3x27); u:P; u:P; u:P; u^c:P; u^c:P; u^c:P
+  copy 4: d:M1(3x27); d:M1(3x27); d:M1(3x27); d^c:M0(3x27); d^c:M0(3x27); d^c:M0(3x27); e:M0(3x27); e^c:M1(3x27); nu:M0(3x27); nu^c:S; u:M1(3x27); u:M1(3x27); u:M1(3x27); u^c:M1(3x27); u^c:M1(3x27); u^c:M1(3x27)

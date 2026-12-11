@@ -1,0 +1,11 @@
+checks {'a1': {'back_cases': 2046, 'back_mismatch': 0, 'fwd_cases': 574, 'fwd_mismatch': 0}, 'a2': {'back_cases': 2046, 'back_mismatch': 0, 'fwd_cases': 574, 'fwd_mismatch': 0}, 'a3': {'back_cases': 2046, 'back_mismatch': 0, 'fwd_cases': 574, 'fwd_mismatch': 0}, 'a4': {'back_cases': 2046, 'back_mismatch': 0, 'fwd_cases': 574, 'fwd_mismatch': 0}}
+a1 done 1.1
+a2 done 1.6
+a3 done 1.9
+a4 done 3.3
+b False consecutive done 7.7
+b False halves done 11.0
+b False fold done 14.4
+b True consecutive done 24.0
+b True halves done 30.1
+b True fold done 36.1

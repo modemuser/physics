@@ -1,0 +1,295 @@
+b0 = 0.5 (3 pi/4)^(2/3) = 0.885341
+
+== A. Thomas-Fermi chi'' = chi^(3/2)/sqrt(x)
+BVP status 0 The algorithm converged to the desired accuracy. nodes 4075
+chi'(0) from BVP (x1 = 1e4): -1.5880711
+chi'(0) from BVP (x1 = 1e5): -1.5880711   (memory: -1.588071)
+chi'(0) from shooting (bisection, 60 steps): -1.5880710268; last escape at x = 60.0
+  chi(0.1) = 8.816971e-01   144/x^3 = 1.440e+05
+  chi(1) = 4.240081e-01   144/x^3 = 1.440e+02
+  chi(2) = 2.430085e-01   144/x^3 = 1.800e+01
+  chi(5) = 7.880778e-02   144/x^3 = 1.152e+00
+  chi(10) = 2.431429e-02   144/x^3 = 1.440e-01
+  chi(20) = 5.784941e-03   144/x^3 = 1.800e-02
+  chi(50) = 6.322548e-04   144/x^3 = 1.152e-03
+  chi(100) = 1.002426e-04   144/x^3 = 1.440e-04
+  chi(1000) = 1.351275e-07   144/x^3 = 1.440e-07
+  fraction of electrons inside x = 1: 0.3020
+  fraction of electrons inside x = 2: 0.5205
+  fraction of electrons inside x = 5: 0.8034
+  fraction of electrons inside x = 10: 0.9297
+  fraction of electrons inside x = 20: 0.9813
+
+== B. Tietz chi_T = 1/(1 + a x)^2 against TF
+  Tietz's own (memory)               a = 0.53625: max |rel dev| x<=1: 0.030, x<=5: 0.067, x<=10: 0.067, x<=20: 0.257; max |abs dev| x<=50: 0.0226; rel at x=20: +0.26, x=50: +1.04
+  slope at 0 (a = -chi'(0)/2)        a = 0.79404: max |rel dev| x<=1: 0.267, x<=5: 0.486, x<=10: 0.496, x<=20: 0.496; max |abs dev| x<=50: 0.1133; rel at x=20: -0.39, x=50: -0.05
+  minimax absolute on x<=50          a = 0.55351: max |rel dev| x<=1: 0.023, x<=5: 0.108, x<=10: 0.108, x<=20: 0.186; max |abs dev| x<=50: 0.0178; rel at x=20: +0.19, x=50: +0.92
+  minimax relative on x<=10          a = 0.52705: max |rel dev| x<=1: 0.035, x<=5: 0.045, x<=10: 0.045, x<=20: 0.298; max |abs dev| x<=50: 0.0255; rel at x=20: +0.30, x=50: +1.11
+  LS rel, weight x^(1/2) chi^(5/2)   a = 0.54453: max |rel dev| x<=1: 0.026, x<=5: 0.087, x<=10: 0.087, x<=20: 0.223; max |abs dev| x<=50: 0.0202; rel at x=20: +0.22, x=50: +0.99
+
+== C. zero-energy thresholds of the universal TF well  -u'' + l(l+1)u/x^2 = g chi(x) u / x
+Check on Tietz's well (exact answer g_c = a k(k+1), k = n + l):
+  l=0: g = [ 1.0725   3.21751  6.43501 10.72501]  exact [ 1.0725  3.2175  6.435  10.725 ]
+  l=1: g = [ 6.435   10.72499 16.08747 22.52241]  exact [ 6.435  10.725  16.0875 22.5225]
+  l=2: g = [16.0875  22.52248 30.02993 38.60983]  exact [16.0875 22.5225 30.03   38.61  ]
+  l=3: g = [30.02999 38.60996 48.26237 58.98722]  exact [30.03   38.61   48.2625 58.9875]
+TF thresholds Z_c = (g_c/(2 b0))^(3/2): orbital binds (E < 0 = mu) for Z > Z_c
+  orbital  n+l   g_c        Z_c     (rel change on a finer, longer grid)
+  1s      1     1.0593      0.46   1.1e-06
+  2s      2     3.3299      2.58   1.8e-06
+  2p      3     6.2411      6.62   8.7e-08
+  3s      3     6.8825      7.66   2.3e-06
+  3p      4    10.6318     14.71   4.3e-07
+  4s      4    11.7197     17.03   2.5e-06
+  3d      5    15.5295     25.97   9.7e-08
+  4p      5    16.2713     27.86   1.1e-06
+  5s      5    17.8425     31.99   2.5e-06
+  4d      6    22.0416     43.92   4.8e-07
+  5p      6    23.1718     47.34   2.0e-06
+  6s      6    25.2514     53.85   2.3e-06
+  4f      7    28.9288     66.04   1.0e-07
+  5d      7    29.7893     69.00   1.2e-06
+  6p      7    31.3406     74.46   3.1e-06
+  7s      7    33.9466     83.94   2.0e-06
+  5f      8    37.5628     97.71   5.0e-07
+  6d      8    38.7843    102.51   2.2e-06
+  7p      8    40.7824    110.53   4.4e-06
+  8s      8    43.9284    123.57   1.4e-06
+  5g      9    46.4398    134.31   1.0e-07
+  6f      9    47.4251    138.61   1.3e-06
+  7d      9    49.0350    145.73   3.5e-06
+  8p      9    51.5002    156.86   6.0e-06
+  6g     10    57.1958    183.58   5.2e-07
+  7f     10    58.5263    190.03   2.3e-06
+  8d     10    60.5475    199.96   5.0e-06
+Madelung order: 1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p 8s
+TF threshold  : 1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p 8s 5g 6f 7d 8p 6g 7f 8d
+pairs out of Madelung order (20 subshells): 0: []
+Z_c (TF) against Madelung's first Z for each subshell:
+  1s   Z_c =    0.46   Madelung first Z = 1
+  2s   Z_c =    2.58   Madelung first Z = 3
+  2p   Z_c =    6.62   Madelung first Z = 5
+  3s   Z_c =    7.66   Madelung first Z = 11
+  3p   Z_c =   14.71   Madelung first Z = 13
+  4s   Z_c =   17.03   Madelung first Z = 19
+  3d   Z_c =   25.97   Madelung first Z = 21
+  4p   Z_c =   27.86   Madelung first Z = 31
+  5s   Z_c =   31.99   Madelung first Z = 37
+  4d   Z_c =   43.92   Madelung first Z = 39
+  5p   Z_c =   47.34   Madelung first Z = 49
+  6s   Z_c =   53.85   Madelung first Z = 55
+  4f   Z_c =   66.04   Madelung first Z = 57
+  5d   Z_c =   69.00   Madelung first Z = 71
+  6p   Z_c =   74.46   Madelung first Z = 81
+  7s   Z_c =   83.94   Madelung first Z = 87
+  5f   Z_c =   97.71   Madelung first Z = 89
+  6d   Z_c =  102.51   Madelung first Z = 103
+  7p   Z_c =  110.53   Madelung first Z = 113
+  8s   Z_c =  123.57   Madelung first Z = 119
+Fermi's estimate 0.155 (2l+1)^3 (memory): [0.2, 4.2, 19.4, 53.2]
+Tietz thresholds (exact): Z_k = (a k(k+1)/(2 b0))^(3/2), a = 0.53625: [0.47, 2.45, 6.93, 14.91, 27.39, 45.36, 69.84, 101.82]
+bare TF (mu = 0) count N(Z) = sum_{Z_c < Z} 2(2l+1):
+  Z =  10: N =  12   N/Z = 1.200
+  Z =  20: N =  20   N/Z = 1.000
+  Z =  30: N =  36   N/Z = 1.200
+  Z =  50: N =  54   N/Z = 1.080
+  Z =  80: N =  86   N/Z = 1.075
+  Z = 100: N = 102   N/Z = 1.020
+  Z = 120: N = 118   N/Z = 0.983
+order inside each n + l group by Z_c (Madelung: highest l first):
+  k = 2: 2s (2.6)
+  k = 3: 2p (6.6) < 3s (7.7)
+  k = 4: 3p (14.7) < 4s (17.0)
+  k = 5: 3d (26.0) < 4p (27.9) < 5s (32.0)
+  k = 6: 4d (43.9) < 5p (47.3) < 6s (53.9)
+  k = 7: 4f (66.0) < 5d (69.0) < 6p (74.5) < 7s (83.9)
+  k = 8: 5f (97.7) < 6d (102.5) < 7p (110.5) < 8s (123.6)
+
+== D. filling by energy, Z = 1..120
+
+-- TF + Latter tail  V = min(-Z chi(r/b)/r, -1/r)
+configurations differing from Madelung's: 57 of 120: [21, 22, 23, 24, 25, 26, 28, 29, 39, 40, 41, 42, 43, 44, 45, 47, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 71, 73, 74, 75, 76, 77, 78, 79, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 103, 104, 105, 108, 109, 110, 111]
+configurations differing from the textbook ground state (Z <= 103, from memory): 48 of 103: [21, 22, 23, 24, 25, 26, 28, 39, 40, 41, 42, 43, 44, 45, 46, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 71, 73, 74, 75, 76, 77, 78, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101]
+textbook exceptions reproduced: 4 of 20: ['Cu', 'Ag', 'Au', 'Lr']
+closures:
+  Z =   2 He : whole subshells True; Z+1 adds to ['2s']; gap 0.4858; top 1s2
+  Z =  10 Ne : whole subshells True; Z+1 adds to ['3s']; gap 0.4615; top 1s2 2s2 2p6
+  Z =  18 Ar : whole subshells True; Z+1 adds to ['4s']; gap 0.0927; top 1s2 2s2 2p6 3s2 3p6
+  Z =  36 Kr : whole subshells True; Z+1 adds to ['5s']; gap 0.2027; top 2p6 3s2 3p6 4s2 3d10 4p6
+  Z =  54 Xe : whole subshells True; Z+1 adds to ['6s']; gap 0.0621; top s2 3d10 4p6 5s2 4d10 5p6
+  Z =  86 Rn : whole subshells True; Z+1 adds to ['7s']; gap 0.0832; top 10 5p6 6s2 4f14 5d10 6p6
+  Z = 118 Og : whole subshells True; Z+1 adds to ['8s']; gap 0.0413; top 10 6p6 7s2 5f14 6d10 7p6
+largest HOMO-LUMO gaps (a.u.): He 2 0.486, Ne 10 0.461, Pt 78 0.300, Er 68 0.268, Kr 36 0.203, Zn 30 0.174, Hg 80 0.144, Fm 100 0.128, Cd 48 0.103, Ar 18 0.093, Be 4 0.089, Rn 86 0.083
+largest gaps relative to |E_HOMO|: He 2 0.78, Ne 10 0.74, Er 68 0.65, Kr 36 0.62, Zn 30 0.56, Pt 78 0.56, Hg 80 0.53, Fm 100 0.49, Cd 48 0.47, Rn 86 0.46, Ar 18 0.44, Cn 112 0.43
+Z with all subshells whole and Z+1 opening a new s: [2, 10, 18, 28, 36, 54, 68, 78, 86, 100, 110, 118]
+first Z of each subshell (pred / Madelung): 1s 1/1, 2s 3/3, 2p 5/5, 3s 11/11, 3p 13/13, 4s 19/19, 4p 21/31, 3d 27/21, 5s 37/37, 5p 39/49, 4d 45/39, 6s 55/55, 6p 57/81, 5d 63/71, 4f 67/57, 7s 87/87, 7p 89/113, 6d 95/103, 5f 99/89, 8s 119/119
+differences from Madelung (pred vs Madelung; '= textbook' if pred equals the textbook ground state):
+   21 Sc  3d: 0 vs 1, 4p: 1 vs 0
+   22 Ti  3d: 0 vs 2, 4p: 2 vs 0
+   23 V   3d: 0 vs 3, 4p: 3 vs 0
+   24 Cr  3d: 0 vs 4, 4p: 4 vs 0
+   25 Mn  3d: 0 vs 5, 4p: 5 vs 0
+   26 Fe  3d: 0 vs 6, 4p: 6 vs 0
+   28 Ni  3d: 10 vs 8, 4s: 0 vs 2
+   29 Cu  3d: 10 vs 9, 4s: 1 vs 2  = textbook
+   39 Y   4d: 0 vs 1, 5p: 1 vs 0
+   40 Zr  4d: 0 vs 2, 5p: 2 vs 0
+   41 Nb  4d: 0 vs 3, 5p: 3 vs 0
+   42 Mo  4d: 0 vs 4, 5p: 4 vs 0
+   43 Tc  4d: 0 vs 5, 5p: 5 vs 0
+   44 Ru  4d: 0 vs 6, 5p: 6 vs 0
+   45 Rh  4d: 1 vs 7, 5p: 6 vs 0
+   47 Ag  4d: 10 vs 9, 5s: 1 vs 2  = textbook
+   57 La  4f: 0 vs 1, 6p: 1 vs 0
+   58 Ce  4f: 0 vs 2, 6p: 2 vs 0
+   59 Pr  4f: 0 vs 3, 6p: 3 vs 0
+   60 Nd  4f: 0 vs 4, 6p: 4 vs 0
+   61 Pm  4f: 0 vs 5, 6p: 5 vs 0
+   62 Sm  4f: 0 vs 6, 6p: 6 vs 0
+   63 Eu  4f: 0 vs 7, 5d: 1 vs 0, 6p: 6 vs 0
+   64 Gd  4f: 0 vs 8, 5d: 2 vs 0, 6p: 6 vs 0
+   65 Tb  4f: 0 vs 9, 5d: 3 vs 0, 6p: 6 vs 0
+   66 Dy  4f: 0 vs 10, 5d: 4 vs 0, 6p: 6 vs 0
+   67 Ho  4f: 13 vs 11, 6s: 0 vs 2
+   68 Er  4f: 14 vs 12, 6s: 0 vs 2
+   69 Tm  4f: 14 vs 13, 6s: 1 vs 2
+   71 Lu  5d: 0 vs 1, 6p: 1 vs 0
+   73 Ta  5d: 5 vs 3, 6s: 0 vs 2
+   74 W   5d: 6 vs 4, 6s: 0 vs 2
+   75 Re  5d: 7 vs 5, 6s: 0 vs 2
+   76 Os  5d: 8 vs 6, 6s: 0 vs 2
+   77 Ir  5d: 9 vs 7, 6s: 0 vs 2
+   78 Pt  5d: 10 vs 8, 6s: 0 vs 2
+   79 Au  5d: 10 vs 9, 6s: 1 vs 2  = textbook
+   89 Ac  5f: 0 vs 1, 7p: 1 vs 0
+   90 Th  5f: 0 vs 2, 7p: 2 vs 0
+   91 Pa  5f: 0 vs 3, 7p: 3 vs 0
+   92 U   5f: 0 vs 4, 7p: 4 vs 0
+   93 Np  5f: 0 vs 5, 7p: 5 vs 0
+   94 Pu  5f: 0 vs 6, 7p: 6 vs 0
+   95 Am  5f: 0 vs 7, 6d: 1 vs 0, 7p: 6 vs 0
+   96 Cm  5f: 0 vs 8, 6d: 2 vs 0, 7p: 6 vs 0
+   97 Bk  5f: 0 vs 9, 6d: 3 vs 0, 7p: 6 vs 0
+   98 Cf  5f: 0 vs 10, 6d: 4 vs 0, 7p: 6 vs 0
+   99 Es  5f: 13 vs 11, 7s: 0 vs 2
+  100 Fm  5f: 14 vs 12, 7s: 0 vs 2
+  101 Md  5f: 14 vs 13, 7s: 1 vs 2
+  103 Lr  6d: 0 vs 1, 7p: 1 vs 0  = textbook
+  104 Rf  6d: 0 vs 2, 7p: 2 vs 0
+  105 Db  6d: 0 vs 3, 7p: 3 vs 0
+  108 Hs  6d: 8 vs 6, 7s: 0 vs 2
+  109 Mt  6d: 9 vs 7, 7s: 0 vs 2
+  110 Ds  6d: 10 vs 8, 7s: 0 vs 2
+  111 Rg  6d: 10 vs 9, 7s: 1 vs 2
+
+TF + Latter levels (a.u.) near the top:
+  K  : 3s -0.755, 3p -0.282, 4s -0.127, 4p -0.082, 3d -0.056, 5s -0.056, 5p -0.041, 4d -0.031, 4f -0.031
+  Ca : 3p -0.384, 4s -0.135, 4p -0.088, 5s -0.058, 3d -0.056, 5p -0.043, 6s -0.032, 4d -0.032, 4f -0.031
+  Sc : 3p -0.521, 4s -0.143, 4p -0.093, 5s -0.060, 3d -0.056, 5p -0.045, 6s -0.033, 4d -0.032, 4f -0.031
+  Cr : 4s -0.169, 4p -0.104, 5s -0.067, 3d -0.057, 5p -0.048, 6s -0.036, 4d -0.032, 4f -0.031, 6p -0.028
+  Cu : 3d -0.517, 4s -0.268, 4p -0.126, 5s -0.087, 5p -0.056, 4d -0.055, 6s -0.043, 6p -0.031, 4f -0.031
+  Cs : 5s -0.445, 5p -0.177, 6s -0.102, 6p -0.067, 5d -0.056, 7s -0.048, 7p -0.035, 6d -0.031, 4f -0.031
+  La : 5s -0.559, 5p -0.225, 6s -0.109, 6p -0.073, 5d -0.056, 7s -0.050, 7p -0.038, 6d -0.032, 4f -0.031
+  Ce : 5s -0.624, 5p -0.257, 6s -0.112, 6p -0.075, 5d -0.056, 7s -0.051, 7p -0.039, 6d -0.032, 4f -0.031
+  Gd : 5p -0.576, 6s -0.131, 6p -0.089, 5d -0.058, 7s -0.057, 7p -0.043, 6d -0.033, 8s -0.032, 4f -0.031
+  Au : 5d -0.628, 6s -0.251, 6p -0.122, 7s -0.082, 6d -0.055, 7p -0.054, 8s -0.041, 5f -0.031, 7d -0.031
+  Ac : 6s -0.570, 6p -0.241, 7s -0.107, 7p -0.073, 6d -0.056, 8s -0.049, 8p -0.038, 7d -0.032, 5f -0.031
+  Th : 6s -0.619, 6p -0.267, 7s -0.109, 7p -0.075, 6d -0.056, 8s -0.050, 8p -0.038, 7d -0.032, 5f -0.031
+  grid check Z = 20: max |E(h) - E(h/2)| = 1.11e-04
+  grid check Z = 57: max |E(h) - E(h/2)| = 9.69e-04
+  grid check Z = 90: max |E(h) - E(h/2)| = 2.45e-03
+
+-- Tietz (a = 0.53625) + Latter tail  (the 2198 lens, lambda = 2 Z R, R = b/a)
+configurations differing from Madelung's: 57 of 120: [21, 22, 23, 24, 25, 26, 27, 28, 29, 39, 40, 41, 42, 43, 44, 45, 46, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 75, 76, 77, 78, 79, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 110, 111]
+configurations differing from the textbook ground state (Z <= 103, from memory): 51 of 103: [21, 22, 23, 24, 25, 26, 27, 28, 39, 40, 41, 42, 43, 44, 45, 46, 47, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 75, 76, 77, 78, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102]
+textbook exceptions reproduced: 3 of 20: ['Cu', 'Au', 'Lr']
+closures:
+  Z =   2 He : whole subshells True; Z+1 adds to ['2s']; gap 0.5028; top 1s2
+  Z =  10 Ne : whole subshells True; Z+1 adds to ['3s']; gap 0.4156; top 1s2 2s2 2p6
+  Z =  18 Ar : whole subshells True; Z+1 adds to ['4s']; gap 0.0735; top 1s2 2s2 2p6 3s2 3p6
+  Z =  36 Kr : whole subshells True; Z+1 adds to ['5s']; gap 0.1643; top 2p6 3s2 3p6 4s2 3d10 4p6
+  Z =  54 Xe : whole subshells True; Z+1 adds to ['6s']; gap 0.0578; top s2 3d10 4p6 5s2 4d10 5p6
+  Z =  86 Rn : whole subshells True; Z+1 adds to ['7s']; gap 0.0834; top 10 5p6 6s2 4f14 5d10 6p6
+  Z = 118 Og : whole subshells True; Z+1 adds to ['8s']; gap 0.0451; top 10 6p6 7s2 5f14 6d10 7p6
+largest HOMO-LUMO gaps (a.u.): He 2 0.503, Ne 10 0.416, Kr 36 0.164, Pt 78 0.158, Zn 30 0.157, Hg 80 0.137, Be 4 0.092, Cn 112 0.084, Rn 86 0.083, Mg 12 0.080, Ar 18 0.074, Cd 48 0.069
+largest gaps relative to |E_HOMO|: He 2 0.78, Ne 10 0.72, Kr 36 0.58, Zn 30 0.55, Hg 80 0.52, Rn 86 0.46, Cn 112 0.44, Be 4 0.42, Mg 12 0.42, Pt 78 0.41, Ar 18 0.39, Cd 48 0.38
+Z with all subshells whole and Z+1 opening a new s: [2, 10, 18, 26, 36, 44, 54, 78, 86, 110, 118]
+first Z of each subshell (pred / Madelung): 1s 1/1, 2s 3/3, 2p 5/5, 3s 11/11, 3p 13/13, 4s 19/19, 4p 21/31, 5s 27/37, 3d 28/21, 5p 39/49, 6s 45/55, 4d 46/39, 6p 57/81, 5d 63/71, 7s 67/87, 4f 71/57, 7p 89/113, 6d 95/103, 5f 103/89, 8s 119/119
+differences from Madelung (pred vs Madelung; '= textbook' if pred equals the textbook ground state):
+   21 Sc  3d: 0 vs 1, 4p: 1 vs 0
+   22 Ti  3d: 0 vs 2, 4p: 2 vs 0
+   23 V   3d: 0 vs 3, 4p: 3 vs 0
+   24 Cr  3d: 0 vs 4, 4p: 4 vs 0
+   25 Mn  3d: 0 vs 5, 4p: 5 vs 0
+   26 Fe  3d: 0 vs 6, 4p: 6 vs 0
+   27 Co  3d: 0 vs 7, 4p: 6 vs 0, 5s: 1 vs 0
+   28 Ni  3d: 2 vs 8, 4p: 6 vs 0
+   29 Cu  3d: 10 vs 9, 4s: 1 vs 2  = textbook
+   39 Y   4d: 0 vs 1, 5p: 1 vs 0
+   40 Zr  4d: 0 vs 2, 5p: 2 vs 0
+   41 Nb  4d: 0 vs 3, 5p: 3 vs 0
+   42 Mo  4d: 0 vs 4, 5p: 4 vs 0
+   43 Tc  4d: 0 vs 5, 5p: 5 vs 0
+   44 Ru  4d: 0 vs 6, 5p: 6 vs 0
+   45 Rh  4d: 0 vs 7, 5p: 6 vs 0, 6s: 1 vs 0
+   46 Pd  4d: 2 vs 8, 5p: 6 vs 0
+   57 La  4f: 0 vs 1, 6p: 1 vs 0
+   58 Ce  4f: 0 vs 2, 6p: 2 vs 0
+   59 Pr  4f: 0 vs 3, 6p: 3 vs 0
+   60 Nd  4f: 0 vs 4, 6p: 4 vs 0
+   61 Pm  4f: 0 vs 5, 6p: 5 vs 0
+   62 Sm  4f: 0 vs 6, 6p: 6 vs 0
+   63 Eu  4f: 0 vs 7, 5d: 1 vs 0, 6p: 6 vs 0
+   64 Gd  4f: 0 vs 8, 5d: 2 vs 0, 6p: 6 vs 0
+   65 Tb  4f: 0 vs 9, 5d: 3 vs 0, 6p: 6 vs 0
+   66 Dy  4f: 0 vs 10, 5d: 4 vs 0, 6p: 6 vs 0
+   67 Ho  4f: 0 vs 11, 5d: 3 vs 0, 6p: 6 vs 0, 7s: 2 vs 0
+   68 Er  4f: 0 vs 12, 5d: 4 vs 0, 6p: 6 vs 0, 7s: 2 vs 0
+   69 Tm  4f: 0 vs 13, 5d: 7 vs 0, 6p: 6 vs 0
+   70 Yb  4f: 0 vs 14, 5d: 8 vs 0, 6p: 6 vs 0
+   71 Lu  5d: 0 vs 1, 6p: 1 vs 0
+   72 Hf  5d: 0 vs 2, 6p: 2 vs 0
+   75 Re  5d: 7 vs 5, 6s: 0 vs 2
+   76 Os  5d: 8 vs 6, 6s: 0 vs 2
+   77 Ir  5d: 9 vs 7, 6s: 0 vs 2
+   78 Pt  5d: 10 vs 8, 6s: 0 vs 2
+   79 Au  5d: 10 vs 9, 6s: 1 vs 2  = textbook
+   89 Ac  5f: 0 vs 1, 7p: 1 vs 0
+   90 Th  5f: 0 vs 2, 7p: 2 vs 0
+   91 Pa  5f: 0 vs 3, 7p: 3 vs 0
+   92 U   5f: 0 vs 4, 7p: 4 vs 0
+   93 Np  5f: 0 vs 5, 7p: 5 vs 0
+   94 Pu  5f: 0 vs 6, 7p: 6 vs 0
+   95 Am  5f: 0 vs 7, 6d: 1 vs 0, 7p: 6 vs 0
+   96 Cm  5f: 0 vs 8, 6d: 2 vs 0, 7p: 6 vs 0
+   97 Bk  5f: 0 vs 9, 6d: 3 vs 0, 7p: 6 vs 0
+   98 Cf  5f: 0 vs 10, 6d: 4 vs 0, 7p: 6 vs 0
+   99 Es  5f: 0 vs 11, 6d: 5 vs 0, 7p: 6 vs 0
+  100 Fm  5f: 0 vs 12, 6d: 6 vs 0, 7p: 6 vs 0
+  101 Md  5f: 0 vs 13, 6d: 7 vs 0, 7p: 6 vs 0
+  102 No  5f: 0 vs 14, 6d: 8 vs 0, 7p: 6 vs 0
+  103 Lr  6d: 0 vs 1, 7p: 1 vs 0  = textbook
+  104 Rf  6d: 0 vs 2, 7p: 2 vs 0
+  105 Db  6d: 0 vs 3, 7p: 3 vs 0
+  110 Ds  6d: 10 vs 8, 7s: 0 vs 2
+  111 Rg  6d: 10 vs 9, 7s: 1 vs 2
+
+-- bare TF (no tail), bound levels at E < 0 counted on the r-grid (cross-check of C):
+  Z = 10: N(E<0) = 12, from thresholds 12
+  Z = 20: N(E<0) = 20, from thresholds 20
+  Z = 50: N(E<0) = 54, from thresholds 54
+  Z = 100: N(E<0) = 102, from thresholds 102
+
+== E. Mercator: the zero-energy well x chi(x) against t = ln x
+peak of x chi(x): t0 = 0.7442 (x = 2.1047), height 0.48635
+  d ln(x chi)/dt at t = -6: +0.9963
+  d ln(x chi)/dt at t = -4: +0.9752
+  d ln(x chi)/dt at t = 4: -1.5946
+  d ln(x chi)/dt at t = 6: -1.9034
+sech^2 fit (guide only): A = 0.49138, t0 = 0.6305 (x0 = 1.8785), w = 1.8477; max |res|/peak = 0.046, rms/peak = 0.0194
+  near side t < t0: max |res|/peak = 0.030
+  far side t > t0: max |res|/peak = 0.046
+two-width sech^2: A = 0.49145, t0 = 0.8435, w_near = 2.1069, w_far = 1.5959; max |res|/peak = 0.019
+Tietz a = 0.53625: sech^2 identity check 2.2e-16; max |x chi_T - x chi|/peak = 0.073
+Tietz a = 0.52705: sech^2 identity check 2.8e-16; max |x chi_T - x chi|/peak = 0.079
+reading: with phi = (t - t0)/w, sech^2 phi = 4 alpha omega, alpha = (1 - tanh phi)/2, omega = 1 - alpha

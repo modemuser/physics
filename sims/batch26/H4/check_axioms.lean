@@ -1,0 +1,6 @@
+import Physics.Attach.Batch26.FourGenerationsFourLinks
+
+#print axioms Physics.Attach.Batch26.FourGenerationsFourLinks.weightEQ_step
+#print axioms Physics.Attach.Batch26.FourGenerationsFourLinks.negLinkQ_eq_weight_add_kappa
+#print axioms Physics.Attach.Batch26.FourGenerationsFourLinks.chain_weights_and_kappa_all
+#print axioms Physics.Attach.Batch26.FourGenerationsFourLinks.row_of_seven_join

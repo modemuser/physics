@@ -1,0 +1,20 @@
+=== 1. Z-Boson Invisible Width (Light Neutrinos N_nu) ===
+Local repo PDG record (notes/HOLLOW-DIAMONDS.md L334): N_nu = 2.9963 +- 0.0074
+For N_gen = 5 with light left-handed nu_4, nu_5 (m_nu < m_Z/2 ~ 45.6 GeV):
+  Predicted N_nu = 5 -> excluded by (5.0 - 2.9963) / 0.0074 = 270.8 sigma!
+  Mass bound on extra sequential neutrinos: m_nu4, m_nu5 > m_Z / 2 ~ 45.6 GeV (if Dirac/Majorana invisible; LEP-2 direct m_nu > ~90.3 GeV stable / ~80.5 GeV unstable, known/PDG).
+
+=== 2. Gauge Coupling Running (SU(3)_c, SU(2)_L, U(1)_Y) & Asymptotic Freedom ===
+  Standard Model (3 gens, n_H=1)                        : n_f=6   , b=(b1=-41/10 , b2=19/6  , b3=7    ), AF? True, a_s(1 TeV)=0.0897, Landau_U1=>10^39.3 M_Z, Landau_SU2=None (AF)
+  4 generations (n_H=1)                                 : n_f=8   , b=(b1=-163/30, b2=11/6  , b3=17/3 ), AF? True, a_s(1 TeV)=0.0940, Landau_U1=4.00e+31 GeV, Landau_SU2=None (AF)
+  5 generations (CRY-1111 tens+5bars, n_H=1)            : n_f=10  , b=(b1=-203/30, b2=1/2   , b3=13/3 ), AF? True, a_s(1 TeV)=0.0988, Landau_U1=5.77e+25 GeV, Landau_SU2=None (AF)
+  5 gens + 5 chiral 5bar (if no conjugates)             : n_f=25/2, b=(b1=-253/30, b2=-7/6  , b3=8/3  ), AF? True, a_s(1 TeV)=0.1054, Landau_U1=1.14e+21 GeV, Landau_SU2=>10^69.2 M_Z
+  5 gens + 5 vector-like (5 + 5bar) [E8 full 10 pairs]  : n_f=15  , b=(b1=-101/10, b2=-17/6 , b3=1    ), AF? True, a_s(1 TeV)=0.1129, Landau_U1=8.05e+17 GeV, Landau_SU2=2.82e+30 GeV
+
+=== 3. Target Mass-Bound Summary (PDG / Collider Facts Marked Known-PDG) ===
+  - Z invisible width N_nu                : N_nu = 2.9963 +- 0.0074 (local repo PDG 2024) => m_{nu4,5} > 45.6 GeV (Dirac/invisible)
+  - LEP-2 direct heavy lepton search      : m_{L+-} > 100.8 GeV, m_{nu4} > 80.5-90.3 GeV (known/PDG) => m_{L4,5} > ~100 GeV
+  - Higgs gg -> H & H -> gamma gamma rate : N_gen=4 sequential chiral quarks enhance gg->H by ~9x vs 1.0x obs (known/PDG) => Excludes sequential chiral 4th/5th-gen quarks with Yukawa-generated masses
+  - Electroweak precision (S, T parameters): Each degenerate chiral gen gives Delta S ~ 2/(3 pi) ~ +0.21; two extra gens give +0.42 (known/PDG) => Strongly disfavored (>5 sigma for degenerate light doublets)
+  - LHC direct VLQ (d-type in extra 5+5bar): m_{VLQ B} >~ 1.3 - 1.5 TeV depending on BR (known/PDG) => m_{d_extra} >~ 1.3 - 1.5 TeV
+  - alpha_s(Q) running (1 GeV - 2 TeV)    : alpha_s(M_Z) = 0.1180 +- 0.0009; SM b_3 = +7 gives logarithmic decrease matching jet/DIS data (known/PDG) => Light colored states shifting b_3 from +7 to +1 excluded below TeV scale

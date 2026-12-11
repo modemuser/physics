@@ -1,0 +1,15 @@
+=== T3(a) IMAGINARY-TIME IMAGE SUM (beta = 8 pi M = 2 pi / kappa) VS T1 & EXACT CONTROL ===
+  L    | Chart |G_img - G_ctrl| | Chart |G_T0 - G_ctrl| | Rindler |G_T1 - G_img| | Rindler |G_ctrl - G_img| | Boulware vs G_img
+-----------------------------------------------------------------------------------------------------------------------------
+   400 |            5.295e-16 |           2.695e-02 |            1.287e-02 |              4.954e-15 | 1.362e-02
+   800 |            6.023e-16 |           2.899e-02 |            9.646e-03 |              1.628e-15 | 1.352e-02
+  1600 |            1.697e-12 |           2.959e-02 |            5.556e-03 |              1.632e-15 | 1.350e-02
+
+=== T3(b) E9 STACK (root, level) -> E8 PROJECTION ===
+  closed_loop_1day_30   : roots=30, lvls= 7, rank= 7, purity=0.1556, S=1.8989, w_max/w_min=3.000
+  closed_loop_3days_90  : roots=30, lvls= 7, rank= 7, purity=0.1556, S=1.8989, w_max/w_min=3.000
+  open_coil_1day_30     : roots=30, lvls= 7, rank= 7, purity=0.1556, S=1.8989, w_max/w_min=3.000
+  open_coil_3days_90    : roots=30, lvls= 9, rank= 7, purity=0.2701, S=1.4811, w_max/w_min=31.804
+  open_coil_6days_180   : roots=30, lvls=12, rank= 7, purity=0.4326, S=1.1068, w_max/w_min=70.504
+
+Elapsed: 3.92s

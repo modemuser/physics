@@ -1,0 +1,144 @@
+=== X1: Lift the turn of three P3 = n_{1~2} o n_{2~3} ===
+248 matrix agrees with L3 on all 240 roots: True
+perm_order on roots: 3, lifted order on roots: 3, lifted order on 248 (incl. Cartan): 3
+roots with (P3_lift)^3 = -1: 0 (of 240); kinds: Counter()
+Cartan 8x8 action of P3M (eigenvalues / charpoly): (x - 1)**6*(x**2 + x + 1)
+  sectors on Q (up) (dim 5): {'1': 3, '-1/2 + sqrt(3)*I/2': 1, '-1/2 - sqrt(3)*I/2': 1}
+    lam=1: [('Q1', 'sqrt(3)/3'), ('Q2', '-sqrt(3)/3'), ('Q3', '-sqrt(3)/3')]
+    lam=-1/2 + sqrt(3)*I/2: [('Q1', 'sqrt(3)/3'), ('Q2', 'sqrt(3)/6 + I/2'), ('Q3', 'sqrt(3)/6 - I/2')]
+    lam=-1/2 - sqrt(3)*I/2: [('Q1', 'sqrt(3)/3'), ('Q2', 'sqrt(3)/6 - I/2'), ('Q3', 'sqrt(3)/6 + I/2')]
+    lam=1: [('Q4', '1')]
+    lam=1: [('QX', '1')]
+  sectors on u^c (dim 5): {'1': 3, '-1/2 + sqrt(3)*I/2': 1, '-1/2 - sqrt(3)*I/2': 1}
+    lam=1: [('uc1', 'sqrt(3)/3'), ('uc2', '-sqrt(3)/3'), ('uc3', '-sqrt(3)/3')]
+    lam=-1/2 + sqrt(3)*I/2: [('uc1', 'sqrt(3)/3'), ('uc2', 'sqrt(3)/6 + I/2'), ('uc3', 'sqrt(3)/6 - I/2')]
+    lam=-1/2 - sqrt(3)*I/2: [('uc1', 'sqrt(3)/3'), ('uc2', 'sqrt(3)/6 - I/2'), ('uc3', 'sqrt(3)/6 + I/2')]
+    lam=1: [('uc4', '1')]
+    lam=1: [('ucX', '1')]
+  sectors on e^c (dim 5): {'1': 3, '-1/2 + sqrt(3)*I/2': 1, '-1/2 - sqrt(3)*I/2': 1}
+    lam=1: [('e1', 'sqrt(3)/3'), ('e2', '-sqrt(3)/3'), ('e3', '-sqrt(3)/3')]
+    lam=-1/2 + sqrt(3)*I/2: [('e1', 'sqrt(3)/3'), ('e2', 'sqrt(3)/6 + I/2'), ('e3', 'sqrt(3)/6 - I/2')]
+    lam=-1/2 - sqrt(3)*I/2: [('e1', 'sqrt(3)/3'), ('e2', 'sqrt(3)/6 - I/2'), ('e3', 'sqrt(3)/6 + I/2')]
+    lam=1: [('e4', '1')]
+    lam=1: [('eX', '1')]
+  sectors on Q (down) (dim 5): {'1': 3, '-1/2 + sqrt(3)*I/2': 1, '-1/2 - sqrt(3)*I/2': 1}
+    lam=1: [('Q1', 'sqrt(3)/3'), ('Q2', '-sqrt(3)/3'), ('Q3', 'sqrt(3)/3')]
+    lam=-1/2 + sqrt(3)*I/2: [('Q1', 'sqrt(3)/3'), ('Q2', 'sqrt(3)/6 + I/2'), ('Q3', '-sqrt(3)/6 + I/2')]
+    lam=-1/2 - sqrt(3)*I/2: [('Q1', 'sqrt(3)/3'), ('Q2', 'sqrt(3)/6 - I/2'), ('Q3', '-sqrt(3)/6 - I/2')]
+    lam=1: [('Q4', '1')]
+    lam=1: [('QX', '1')]
+  sectors on d^c (dim 10): {'1': 4, '-1/2 + sqrt(3)*I/2': 3, '-1/2 - sqrt(3)*I/2': 3}
+    lam=1: [('dc12', 'sqrt(3)/3'), ('dc23', 'sqrt(3)/3'), ('dc13', 'sqrt(3)/3')]
+    lam=-1/2 + sqrt(3)*I/2: [('dc12', 'sqrt(3)/3'), ('dc23', '-sqrt(3)/6 - I/2'), ('dc13', '-sqrt(3)/6 + I/2')]
+    lam=-1/2 - sqrt(3)*I/2: [('dc12', 'sqrt(3)/3'), ('dc23', '-sqrt(3)/6 + I/2'), ('dc13', '-sqrt(3)/6 - I/2')]
+    lam=1: [('dc14', 'sqrt(3)/3'), ('dc24', 'sqrt(3)/3'), ('dc34', '-sqrt(3)/3')]
+    lam=-1/2 + sqrt(3)*I/2: [('dc14', 'sqrt(3)/3'), ('dc24', '-sqrt(3)/6 - I/2'), ('dc34', 'sqrt(3)/6 - I/2')]
+    lam=-1/2 - sqrt(3)*I/2: [('dc14', 'sqrt(3)/3'), ('dc24', '-sqrt(3)/6 + I/2'), ('dc34', 'sqrt(3)/6 + I/2')]
+    lam=1: [('dc1X', 'sqrt(3)/3'), ('dc2X', '-sqrt(3)/3'), ('dc3X', '-sqrt(3)/3')]
+    lam=-1/2 + sqrt(3)*I/2: [('dc1X', 'sqrt(3)/3'), ('dc2X', 'sqrt(3)/6 + I/2'), ('dc3X', 'sqrt(3)/6 - I/2')]
+    lam=-1/2 - sqrt(3)*I/2: [('dc1X', 'sqrt(3)/3'), ('dc2X', 'sqrt(3)/6 - I/2'), ('dc3X', 'sqrt(3)/6 + I/2')]
+    lam=1: [('dc4X', '1')]
+  sectors on L^- (dim 10): {'1': 4, '-1/2 + sqrt(3)*I/2': 3, '-1/2 - sqrt(3)*I/2': 3}
+    lam=1: [('L-12', 'sqrt(3)/3'), ('L-23', '-sqrt(3)/3'), ('L-13', '-sqrt(3)/3')]
+    lam=-1/2 + sqrt(3)*I/2: [('L-12', 'sqrt(3)/3'), ('L-23', 'sqrt(3)/6 + I/2'), ('L-13', 'sqrt(3)/6 - I/2')]
+    lam=-1/2 - sqrt(3)*I/2: [('L-12', 'sqrt(3)/3'), ('L-23', 'sqrt(3)/6 - I/2'), ('L-13', 'sqrt(3)/6 + I/2')]
+    lam=1: [('L-14', 'sqrt(3)/3'), ('L-24', 'sqrt(3)/3'), ('L-34', 'sqrt(3)/3')]
+    lam=-1/2 + sqrt(3)*I/2: [('L-14', 'sqrt(3)/3'), ('L-24', '-sqrt(3)/6 - I/2'), ('L-34', '-sqrt(3)/6 + I/2')]
+    lam=-1/2 - sqrt(3)*I/2: [('L-14', 'sqrt(3)/3'), ('L-24', '-sqrt(3)/6 + I/2'), ('L-34', '-sqrt(3)/6 - I/2')]
+    lam=1: [('L-1X', 'sqrt(3)/3'), ('L-2X', '-sqrt(3)/3'), ('L-3X', 'sqrt(3)/3')]
+    lam=-1/2 + sqrt(3)*I/2: [('L-1X', 'sqrt(3)/3'), ('L-2X', 'sqrt(3)/6 + I/2'), ('L-3X', '-sqrt(3)/6 + I/2')]
+    lam=-1/2 - sqrt(3)*I/2: [('L-1X', 'sqrt(3)/3'), ('L-2X', 'sqrt(3)/6 - I/2'), ('L-3X', '-sqrt(3)/6 - I/2')]
+    lam=1: [('L-4X', '1')]
+
+=== Direct bilinear Yukawas with phi = {Lbar0(4X): v, triangle movers: m12, m23, m31} ===
+Up (5x5 Q x u^c):
+  ['0', '0', '0', '0', '0']
+  ['0', '0', '0', '0', '0']
+  ['0', '0', '0', '0', '0']
+  ['0', '0', '0', '0', 'v']
+  ['0', '0', '0', 'v', '0']
+Down (5x10 Q x d^c):
+  ['0', '0', '0', '0', 'v', '0', '0', '0', '0', '0']
+  ['0', '-v', '0', '0', '0', '0', '0', '0', '0', '0']
+  ['v', '0', '0', '0', '0', '0', '0', '0', '0', '0']
+  ['0', '0', '0', '0', '0', '0', '0', '0', '0', '0']
+  ['0', '0', '0', '0', '0', '0', '0', '0', '0', '0']
+Lepton (5x10 e^c x L^-):
+  ['0', '0', '0', '0', '-v', '0', '0', '0', '0', '0']
+  ['0', 'v', '0', '0', '0', '0', '0', '0', '0', '0']
+  ['-v', '0', '0', '0', '0', '0', '0', '0', '0', '0']
+  ['0', '0', '0', '0', '0', '0', '0', '0', '0', '0']
+  ['0', '0', '0', '0', '0', '0', '0', '0', '0', '0']
+
+=== Yukawa tables in the lifted P3 eigenbasis ===
+Up projected (5x5):
+  row 3 (lam=1): ['0', '0', '0', '0', 'v']
+  row 4 (lam=1): ['0', '0', '0', 'v', '0']
+  Up M M^H charpoly: x**3*(-v**2 + x)**2
+Down projected (5x10):
+  row 0 (lam=1): ['v', '0', '0', '0', '0', '0', '0', '0', '0', '0']
+  row 1 (lam=-1/2 + sqrt(3)*I/2): ['0', '-v/2 - sqrt(3)*I*v/2', '0', '0', '0', '0', '0', '0', '0', '0']
+  row 2 (lam=-1/2 - sqrt(3)*I/2): ['0', '0', '-v/2 + sqrt(3)*I*v/2', '0', '0', '0', '0', '0', '0', '0']
+  Down M M^H charpoly: x**2*(-v**2 + x)**3
+Lepton projected (5x10):
+  row 0 (lam=1): ['v', '0', '0', '0', '0', '0', '0', '0', '0', '0']
+  row 1 (lam=-1/2 + sqrt(3)*I/2): ['0', '-v/2 - sqrt(3)*I*v/2', '0', '0', '0', '0', '0', '0', '0', '0']
+  row 2 (lam=-1/2 - sqrt(3)*I/2): ['0', '0', '-v/2 + sqrt(3)*I*v/2', '0', '0', '0', '0', '0', '0', '0']
+  Lepton M M^H charpoly: x**2*(-v**2 + x)**3
+
+=== Effect of triangle movers in the adjoint [ad(H_tri), H_4X] ===
+Bracket [H_mov_tri, E_{LB0(4X)}]: {}
+
+=== Mover (N_{1>2}, N_{2>3}, N_{3>1}) vector-like 3x3 blocks on {1,2,3} ===
+  Q x Qbar (1,2,3): [['0', 'm12', '-m31'], ['-m12', '0', '-m23'], ['m31', 'm23', '0']]
+  uc x ubar (1,2,3): [['0', 'm12', '-m31'], ['-m12', '0', '-m23'], ['m31', 'm23', '0']]
+  ec x ebar (1,2,3): [['0', 'm12', '-m31'], ['-m12', '0', '-m23'], ['m31', 'm23', '0']]
+
+=== Unprojected 3x3 blocks on {1,2,3} (with v on LB0(4X) only) ===
+Up (Q_{1,2,3} x u^c_{1,2,3}) (cols ['uc1', 'uc2', 'uc3']):
+  ['0', '0', '0']
+  ['0', '0', '0']
+  ['0', '0', '0']
+  M M^H = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+  is_circ(M)=True, is_circ(M M^H)=True
+Down (Q_{1,2,3} x d^c_{12,13,23}) (cols ['12', '13', '23']):
+  ['0', '0', 'v']
+  ['0', '-v', '0']
+  ['v', '0', '0']
+  M M^H = [[v**2, 0, 0], [0, v**2, 0], [0, 0, v**2]]
+  is_circ(M)=False, is_circ(M M^H)=True
+Lepton (e^c_{1,2,3} x L^-_{12,13,23}) (cols ['12', '13', '23']):
+  ['0', '0', '-v']
+  ['0', 'v', '0']
+  ['-v', '0', '0']
+  M M^H = [[v**2, 0, 0], [0, v**2, 0], [0, 0, v**2]]
+  is_circ(M)=False, is_circ(M M^H)=True
+
+=== Unprojected & P3-projected tables with triangle Lbar0 amounts (a12, a23, a13) + v on LB0(4X) ===
+Up_L0 projected (5x5):
+  row 0 (lam=1): ['0', 'a12/2 + sqrt(3)*I*a12/6 - a13/2 + sqrt(3)*I*a13/6 - sqrt(3)*I*a23/3', 'a12/2 - sqrt(3)*I*a12/6 - a13/2 - sqrt(3)*I*a13/6 + sqrt(3)*I*a23/3', '0', '0']
+  row 1 (lam=-1/2 + sqrt(3)*I/2): ['-a12/2 + sqrt(3)*I*a12/6 + a13/2 + sqrt(3)*I*a13/6 - sqrt(3)*I*a23/3', 'sqrt(3)*I*a12/3 + sqrt(3)*I*a13/3 + sqrt(3)*I*a23/3', '0', '0', '0']
+  row 2 (lam=-1/2 - sqrt(3)*I/2): ['-a12/2 - sqrt(3)*I*a12/6 + a13/2 - sqrt(3)*I*a13/6 + sqrt(3)*I*a23/3', '0', '-sqrt(3)*I*a12/3 - sqrt(3)*I*a13/3 - sqrt(3)*I*a23/3', '0', '0']
+  row 3 (lam=1): ['0', '0', '0', '0', 'v']
+  row 4 (lam=1): ['0', '0', '0', 'v', '0']
+  Up_L0 3x3 on {1,2,3} (general a12,a23,a13): [['0', 'a12', '-a13'], ['-a12', '0', '-a23'], ['a13', 'a23', '0']]
+  Up_L0 at a12=a23=a13=a: is_circ(M)=False, is_circ(M M^H)=False, evals=x*(-3*a**2 + x)**2
+  Up_L0 full P3-projected M M^H charpoly at a12=a23=a13=a: x*(-3*a**2 + x)**2*(-v**2 + x)**2
+Down_L0 projected (5x10):
+  row 0 (lam=1): ['v', '0', '0', '0', '0', '0', '0', '0', '0', 'sqrt(3)*a12/3 + sqrt(3)*a13/3 + sqrt(3)*a23/3']
+  row 1 (lam=-1/2 + sqrt(3)*I/2): ['0', '-v/2 - sqrt(3)*I*v/2', '0', '0', '0', '0', '0', '0', '0', '-sqrt(3)*a12/6 - I*a12/2 - sqrt(3)*a13/6 + I*a13/2 + sqrt(3)*a23/3']
+  row 2 (lam=-1/2 - sqrt(3)*I/2): ['0', '0', '-v/2 + sqrt(3)*I*v/2', '0', '0', '0', '0', '0', '0', '-sqrt(3)*a12/6 + I*a12/2 - sqrt(3)*a13/6 - I*a13/2 + sqrt(3)*a23/3']
+  row 3 (lam=1): ['0', '0', '0', '0', '0', '0', 'sqrt(3)*a12/3 + sqrt(3)*a13/3 + sqrt(3)*a23/3', '-sqrt(3)*a12/6 + I*a12/2 - sqrt(3)*a13/6 - I*a13/2 + sqrt(3)*a23/3', '-sqrt(3)*a12/6 - I*a12/2 - sqrt(3)*a13/6 + I*a13/2 + sqrt(3)*a23/3', '0']
+  row 4 (lam=1): ['0', '0', '0', 'sqrt(3)*a12/3 + sqrt(3)*a13/3 + sqrt(3)*a23/3', '-sqrt(3)*a12/6 + I*a12/2 - sqrt(3)*a13/6 - I*a13/2 + sqrt(3)*a23/3', '-sqrt(3)*a12/6 - I*a12/2 - sqrt(3)*a13/6 + I*a13/2 + sqrt(3)*a23/3', '0', '0', '0', '0']
+  Down_L0 3x3 on {1,2,3} (general a12,a23,a13): [['0', '0', 'v'], ['0', '-v', '0'], ['v', '0', '0']]
+  Down_L0 at a12=a23=a13=a: is_circ(M)=False, is_circ(M M^H)=True, evals=(-v**2 + x)**3
+  Down_L0 full P3-projected M M^H charpoly at a12=a23=a13=a: (-3*a**2 + x)**2*(-v**2 + x)**2*(-3*a**2 - v**2 + x)
+Lepton_L0 projected (5x10):
+  row 0 (lam=1): ['v', '0', '0', '0', '0', '0', '0', '0', '0', 'sqrt(3)*a12/3 + sqrt(3)*a13/3 + sqrt(3)*a23/3']
+  row 1 (lam=-1/2 + sqrt(3)*I/2): ['0', '-v/2 - sqrt(3)*I*v/2', '0', '0', '0', '0', '0', '0', '0', '-sqrt(3)*a12/6 - I*a12/2 - sqrt(3)*a13/6 + I*a13/2 + sqrt(3)*a23/3']
+  row 2 (lam=-1/2 - sqrt(3)*I/2): ['0', '0', '-v/2 + sqrt(3)*I*v/2', '0', '0', '0', '0', '0', '0', '-sqrt(3)*a12/6 + I*a12/2 - sqrt(3)*a13/6 - I*a13/2 + sqrt(3)*a23/3']
+  row 3 (lam=1): ['0', '0', '0', '0', '0', '0', 'sqrt(3)*a12/3 + sqrt(3)*a13/3 + sqrt(3)*a23/3', '-sqrt(3)*a12/6 + I*a12/2 - sqrt(3)*a13/6 - I*a13/2 + sqrt(3)*a23/3', '-sqrt(3)*a12/6 - I*a12/2 - sqrt(3)*a13/6 + I*a13/2 + sqrt(3)*a23/3', '0']
+  row 4 (lam=1): ['0', '0', '0', 'sqrt(3)*a12/3 + sqrt(3)*a13/3 + sqrt(3)*a23/3', '-sqrt(3)*a12/6 + I*a12/2 - sqrt(3)*a13/6 - I*a13/2 + sqrt(3)*a23/3', '-sqrt(3)*a12/6 - I*a12/2 - sqrt(3)*a13/6 + I*a13/2 + sqrt(3)*a23/3', '0', '0', '0', '0']
+  Lepton_L0 3x3 on {1,2,3} (general a12,a23,a13): [['0', '0', '-v'], ['0', 'v', '0'], ['-v', '0', '0']]
+  Lepton_L0 at a12=a23=a13=a: is_circ(M)=False, is_circ(M M^H)=True, evals=(-v**2 + x)**3
+  Lepton_L0 full P3-projected M M^H charpoly at a12=a23=a13=a: (-3*a**2 + x)**2*(-v**2 + x)**2*(-3*a**2 - v**2 + x)

@@ -1,0 +1,2 @@
+joint window (mid<=5.05e-3, end<=1.15e-4) actual: 1  null grid 41x41 mean 0.00594883997620464 frac>0 0.00594883997620464 frac with >=1: 0.00594883997620464
+k<=30 null mean 0.0 frac>0 0.0

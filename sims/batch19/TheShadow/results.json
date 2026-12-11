@@ -1,0 +1,87 @@
+{
+  "symbolic": {
+    "n_opt_of_u": "-(u + 1)**3/(u - 1)",
+    "db_du": "-M*(u + 1)**2*(u**2 - 4*u + 1)/(2*u**2*(u - 1)**2)",
+    "u_ph": "2 - sqrt(3)",
+    "R_ph": "3*M",
+    "sin_theta_ph": "sqrt(3)/3",
+    "b_crit": "3*sqrt(3)*M",
+    "b_crit_sq": "27*M**2"
+  },
+  "b_crit_exact": 5.196152422706632,
+  "b_crit_numeric": 5.196152419783175,
+  "rays": [
+    {
+      "b": 4.0,
+      "outcome": "capture",
+      "rho_min": 0.4977367829860537,
+      "R_areal_min": 2.000010290883509,
+      "deflection_rad": null,
+      "weak_4M_over_b": 1.0
+    },
+    {
+      "b": 5.19,
+      "outcome": "capture",
+      "rho_min": 0.49793071529494554,
+      "R_areal_min": 2.000008599467876,
+      "deflection_rad": null,
+      "weak_4M_over_b": 0.770712909441233
+    },
+    {
+      "b": 5.1961,
+      "outcome": "capture",
+      "rho_min": 0.49734411213979934,
+      "R_areal_min": 2.000014182816593,
+      "deflection_rad": null,
+      "weak_4M_over_b": 0.7698081253247627
+    },
+    {
+      "b": 5.1962,
+      "outcome": "escape",
+      "rho_min": 1.8740348046604058,
+      "R_areal_min": 3.007436809456844,
+      "deflection_rad": -1.3656629043527198,
+      "weak_4M_over_b": 0.7697933104961318
+    },
+    {
+      "b": 5.2,
+      "outcome": "escape",
+      "rho_min": 1.939774906140875,
+      "R_areal_min": 3.068655839288611,
+      "deflection_rad": 0.5270730175247433,
+      "weak_4M_over_b": 0.7692307692307692
+    },
+    {
+      "b": 6.0,
+      "outcome": "escape",
+      "rho_min": 3.37940726335068,
+      "R_areal_min": 4.4533847335157075,
+      "deflection_rad": 1.7192578625900679,
+      "weak_4M_over_b": 0.6666666666666666
+    },
+    {
+      "b": 10.0,
+      "outcome": "escape",
+      "rho_min": 7.756623101054354,
+      "R_areal_min": 8.788853621571203,
+      "deflection_rad": 0.590178573467743,
+      "weak_4M_over_b": 0.4
+    },
+    {
+      "b": 30.0,
+      "outcome": "escape",
+      "rho_min": 27.936264662721715,
+      "R_areal_min": 28.945213604286316,
+      "deflection_rad": 0.14759773002141435,
+      "weak_4M_over_b": 0.13333333333333333
+    },
+    {
+      "b": 100.0,
+      "outcome": "escape",
+      "rho_min": 97.98212745101344,
+      "R_areal_min": 98.98467893674355,
+      "deflection_rad": 0.03910216530715517,
+      "weak_4M_over_b": 0.04
+    }
+  ]
+}

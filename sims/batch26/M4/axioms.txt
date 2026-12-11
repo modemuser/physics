@@ -1,0 +1,9 @@
+'Physics.Attach.Batch26.CountsOfARoot.bit_succ_eq_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.CountsOfARoot.bit_zero_eq_g_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.CountsOfARoot.all_240_counts_and_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.CountsOfARoot.seven_classes_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.CountsOfARoot.class_determined_by_abs_f' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.CountsOfARoot.zero_day_sum_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.CountsOfARoot.stack_level_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]

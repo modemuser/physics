@@ -1,0 +1,80 @@
+# One issue per registry record, kept in step with the registry (tools/issues_sync.py).
+# The registry is the source; the issues are a view to comment on. The sync never touches comments or
+# issues without its marker. It commits registry/issue-numbers.json (id -> issue number) when that changes.
+#
+# The first sync opens about 3,300 issues. GitHub allows about 500 content-creating requests an hour, so each
+# run makes at most 450 writes and stops cleanly; the hourly schedule continues until the backlog is empty,
+# and is then a run of reads only (no writes, no commit).
+name: Issues
+
+on:
+  push:
+    branches: [main]
+    paths: ['registry/**']
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      max_writes:
+        description: 'Most writes this run (0: no limit)'
+        required: false
+        default: '450'
+
+permissions:
+  issues: write
+  contents: write
+
+concurrency:
+  group: issues-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Only while public (or by hand)
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          # The first sync opens about 3,300 issues: it waits until the repository is public, unless started by
+          # hand (Actions > Issues > Run workflow). A scheduled run's event carries no repository object: ask the API.
+          PRIVATE=$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)
+          if [ "$PRIVATE" = "false" ] || [ "$EVENT" = "workflow_dispatch" ]; then run=true; else run=false; fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "private=$PRIVATE, event=$EVENT: sync $run"
+
+      - name: Sync the issues with the registry
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAX_WRITES: ${{ github.event.inputs.max_writes || '450' }}
+        run: |
+          python3 tools/issues_sync.py --repo "$GITHUB_REPOSITORY" \
+            --max-writes "$MAX_WRITES" --deadline-minutes 50 --pace 1
+
+      - name: Commit the issue numbers
+        if: always() && steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry/issue-numbers.json
+          if git diff --cached --quiet; then
+            echo "issue numbers unchanged"
+            exit 0
+          fi
+          git commit -q -m "Issue numbers: sync"
+          for attempt in 1 2 3; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "could not push the issue numbers"
+          exit 1

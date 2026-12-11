@@ -1,0 +1,103 @@
+== 0. E7_L = roots of E8 orthogonal to theta: 126 ; grading <alpha,theta> counts {0: 126, -2: 1, -1: 56, 1: 56, 2: 1} (1 + 56 + 126 + 56 + 1)
+bit g(alpha) = <W alpha, theta> empty exactly on W^-1(E7_L): True ; size 126 ; it is the set of roots orthogonal to the vector v = W^-1 theta = [-2, -3, -4, -5, -4, -3, -2, -1]
+orbit of theta under W: length 30 ; -theta in the orbit: False ; W^k theta = +-theta only for k = 0 mod 30: [30]
+   so the empty bit at tick t (label alpha_0 -> W^t alpha_0) is: alpha_0 orthogonal to W^-(t+1) theta: a moving E7, 30 different ones; the E7 of a given tick is the same set of roots at every tick up to the turn W (statement by definition, exact)
+
+== 1. A7 sub-root-systems of E7_L
+highest root of E7 (nodes 1..7): [2, 2, 3, 4, 3, 2, 1, 0] ; extended-E7 chain (-highest, a1, a3, a4, a5, a6, a7) is a chain A7: True
+   roots generated: 56 (= 56), all in E7_L: True
+W(E7)-orbit of this A7 (reflections in the 126 roots): number of A7 subsystems = 36 (expected 36 = |W(E7)|/|W(A7) x 2| = 2903040/80640)
+random chains of 7 roots (|.|=2, consecutive -1, others 0) in E7_L: 4496 found; distinct A7 sets among them: 36 ; all in the 36: True
+   (that all A7 of E7 are one W(E7)-class is the classification, from memory; here orbit = 36 and random chains reach all 36 and none outside: sampling, not a proof of exhaustiveness)
+each A7: eight objects e_i (e_i.e_j = delta_ij - 1/8, sum 0): all 36 ok: True ; its 56 roots are e_i - e_j: True ; the other 70 roots of E7_L are the sums of four objects (+-1/2 patterns): True ; the 112 odd roots have pairings (3/4,3/4,-1/4 x 6) or minus (a pair of objects): True ; theta pairs 0 with all objects: True
+   the 70 roots <-> the 70 four-subsets S of the eight objects (root = sum_(i in S) e_i = -sum_(i not in S) e_i; 35 pairs +-): True
+Smith normal form of (7 chain roots of A7, theta) in the simple-root basis of E8, over all 36 A7: [(1, 1, 1, 1, 1, 1, 1, 4)] => E8 / (A7 + A1) is Z_4 (cyclic of order 4): index 4 = 4 (sqrt(det A7 x det A1 / det E8) = sqrt(8 x 2) = 4)
+affine E8 (Bourbaki, marks 2,3,4,6,5,4,3,2 on nodes 1..8, extended node 0 = -theta, mark 1) with node 3 (mark 4, the node between nodes 1 and the hub 4) removed: A1 = {alpha_1} and the chain A7 = (alpha_2, alpha_4, alpha_5, alpha_6, alpha_7, alpha_8, alpha_0 = -theta): True , A1 orthogonal: True ; Smith form [1, 1, 1, 1, 1, 1, 1, 4] (index 4, Z_4). (The other mark-4 node, 6, leaves A3 + D5, not A7 + A1.)
+   Here A1 = alpha_1, not theta; the A7 + A1 pairs of E8 are one W(E8)-class. The pair with A1 = theta inside E7_L: the extended E7 diagram (marks 1,2,3,4,3,2,1, 2 at the branch) with the node of mark 2 on the branch removed leaves the chain (-theta_7, alpha_1, alpha_3, alpha_4, alpha_5, alpha_6, alpha_7), theta_7 = the highest root of E7 above: True ; its simple roots in E8 coordinates: [[-2, -2, -3, -4, -3, -2, -1, 0], [1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0]]
+   (it is A7 number 9 in the list of 36)
+
+== 2. the 36 A7 against the tick, b, gamma, the labels
+W^15 - 1 has rank 1 (a reflection); roots with W^15 r = -r: [[-1, -2, -2, -3, -2, -2, -1, -1], [1, 2, 2, 3, 2, 2, 1, 1]] ; <gamma,theta> = [-1, 1] ; W^15 = s_gamma: True ; <gamma,b> = 0 ; <b,theta> = 1 ; <b,b> = 30
+   gamma is NOT in E7_L (pairs +-1 with theta); the roots theta and gamma span an A2. The three clocks W^15, W^10, W^6 do not fix theta; W theta = -alpha_8.
+(d) A7 preserved as a set by some W^k, k = 1..29: {} (none: an A7 has orthogonal complement the line of theta in E8, and W^k theta != +-theta for 0 < k < 30)
+E7's own turn c_7 = s7 s6 s1 s5 s3 s2 s4 (order of the nine-reflection day restricted to nodes 1..7; the hub first): order 18 ; fixes theta: True ; c_7^9 = -1 on E7_L: True
+   A7 preserved (as a set) by powers of c_7: {'(9,)': 36} (k = 9 is -1: preserves every A7)
+   orbits of <c_7> on the 36 A7s: sizes [9, 9, 9, 9] (orbit of c_7 acting on the sets)
+(objects e_i and anti-objects -e_i are both valid for an A7: the multisets are taken up to an overall sign)
+multiset of the eight pairings <b, e_i> (b the day's vector, <b,b> = 30, <b,theta> = +-1; sum = 0): 7 distinct multisets among the 36 A7s
+     12 x ['-9/4', '-9/4', '-5/4', '-1/4', '-1/4', '3/4', '7/4', '15/4'] | integers: False | arithmetic progression: False | distinct values: 6 | sum of squares 59/2 (= |b_L|^2 = 30 - 1/2 = 59/2)
+     8 x ['-11/4', '-7/4', '-3/4', '-3/4', '-3/4', '5/4', '9/4', '13/4'] | integers: False | arithmetic progression: False | distinct values: 6 | sum of squares 59/2 (= |b_L|^2 = 30 - 1/2 = 59/2)
+     6 x ['-11/4', '-11/4', '-3/4', '1/4', '1/4', '5/4', '5/4', '13/4'] | integers: False | arithmetic progression: False | distinct values: 5 | sum of squares 59/2 (= |b_L|^2 = 30 - 1/2 = 59/2)
+     4 x ['-11/4', '-7/4', '-7/4', '1/4', '1/4', '1/4', '9/4', '13/4'] | integers: False | arithmetic progression: False | distinct values: 5 | sum of squares 59/2 (= |b_L|^2 = 30 - 1/2 = 59/2)
+     4 x ['-7/4', '-7/4', '-7/4', '-3/4', '1/4', '1/4', '5/4', '17/4'] | integers: False | arithmetic progression: False | distinct values: 5 | sum of squares 59/2 (= |b_L|^2 = 30 - 1/2 = 59/2)
+     1 x ['-5/4', '-5/4', '-5/4', '-5/4', '-1/4', '-1/4', '3/4', '19/4'] | integers: False | arithmetic progression: False | distinct values: 4 | sum of squares 59/2 (= |b_L|^2 = 30 - 1/2 = 59/2)
+     1 x ['-9/4', '-5/4', '-5/4', '-5/4', '-5/4', '7/4', '11/4', '11/4'] | integers: False | arithmetic progression: False | distinct values: 4 | sum of squares 59/2 (= |b_L|^2 = 30 - 1/2 = 59/2)
+multiset of <gamma, e_i>: 1 distinct; the top: [(36, ['-1/4', '-1/4', '-1/4', '-1/4', '-1/4', '-1/4', '3/4', '3/4'])]
+old labels (CRY-213 conventions) on E7_L: {'gluon': 6, 'W_boson': 2, 'leptoquark_3_2': 12, 'other_triplet_or_10_6': 32, 'matter': 64, 'Higgs_10_6': 8, 'room_carrier': 2} ; on the 112 odd roots: {'room_carrier': 8, 'matter': 64, 'other_triplet_or_10_6': 24, 'Higgs_10_6': 16}
+still roots (W^6 r = r): 20 (A4: 20); b in their span: W b = b
+still A4 objects c_1..c_5 (norm 4/5): <b,c_i> = ['-3', '2', '-3', '2', '2'] (sign flip of the objects: True )
+tick-frame kinds (colour dim from the three b = 2 objects, weak dim from the two b = -3 objects, Y' = <alpha,b>/6), over the 240: 15 kinds; colour dims: {'3': 81, '3b': 81, '1': 72, '8': 6} ; weak dims: {'1': 126, '2': 112, '3': 2}
+old labels: number of matter roots among the 56 steps and the 70 fours, over the 36 A7s: (steps, fours): count = {(24, 40): 16, (32, 32): 20}
+   distinct old-kind histograms (56, 70): 9 ; distinct tick-frame histograms: 7
+   fewest matter roots among the 56: 24 (A7 number 0 ) ; most: 32
+classes by b-multiset: (class size, mat56, mat70 set, tick histograms distinct): [(12, [24, 32], [32, 40], 1), (6, [24, 32], [32, 40], 1), (8, [24, 32], [32, 40], 1), (4, [24, 32], [32, 40], 1), (4, [24, 32], [32, 40], 1), (1, [24], [40], 1), (1, [32], [32], 1)]
+roots orthogonal to theta and gamma: 72 (E6: 72); orbits of its Weyl group on the 36 A7s:
+   sizes [36] ; each orbit has one b-multiset: False ; each has one gamma-multiset: True
+
+== 2c. the four copies (CRY-983, CRY-985): tau_j and their carriers tau_i - tau_j against E7_L
+<tau_j, theta> = ['0', '0', '1', '-1'] (tau_j orthonormal); carriers tau_i - tau_j: <., theta> = {'12': 0, '13': -1, '14': 1, '23': -1, '24': 1, '34': 2} ; tau_3 - tau_4 = theta: True
+   carriers orthogonal to theta (in E7_L): [(1, 2), (2, 1)] => the A3 of the carriers is NOT inside E7_L: it contains theta itself (tau_3 - tau_4); only +-(tau_1 - tau_2) lies in E7_L; the A3 splits as A1(theta) + A1(tau_1 - tau_2) + 8 odd roots
+A7s (of 36) containing the root tau_1 - tau_2 among their 56: 16 (= 36 x 56/126 = 16) ; their matter counts (old labels) among the 56: Counter({24: 16}) ; among all 36 the matter-count split: Counter({32: 20, 24: 16}) ; the A7 of the 16 with mat56 = 24 equal the 16 containing tau_1 - tau_2: True
+   projections of tau_j on E7_L (tau_j - <tau_j,theta> theta/2): norms ['1', '1', '1/2', '1/2'] (1, 1, 1/2, 1/2): none has the norm 7/8 of an object, none is a root or a half-root: the copies' tetrahedron is not read off the eight objects
+   in each of those 16: tau_1 - tau_2 = e_a - e_b; the 8 odd carriers are pairs of objects: the objects used (a, b and the pairs) number Counter({3: 16}) (3 objects a, b, c with tau_i - tau_3 = +-(e_i + e_c) - theta/2 type: the copies use three objects, not four)
+
+== 3a. the space-side E7: 56 steps n_i - n_j and 70 half-sums h_S = N_S - N_8/2 of the eight links (Gram 1 - J)
+count: 126 (56 + 70); sum of coefficients 0 (orthogonal to N_8): True ; <N_8,N_8> = -56 ; norms: {'2'} (on the sum-zero space the form 1 - J is the plain sum of squares)
+all pairings in ['-1', '-2', '0', '1', '2'] (integers -2..2: True )
+closed under all 126 reflections s_r(v) = v - <v,r> r (126 x 126 checked exactly): True ; minus every root is a root: True
+simple system of the 126: size 7 positive roots 63 (= 63); Cartan determinant 2 (E7: 2); simply laced tree with one branch node and arms of length [1, 2, 3] = (1, 2, 3): E7
+
+== 3b. the map phi: E7_L -> E7_S, alpha -> sum_i <alpha, e_i> n_(sigma i)
+A7 of the extended E7 diagram, objects e_1..e_8 -> links n_1..n_8: image = the 126 space roots (bijection): True ; isometry on all 126 x 126 pairings: True ; phi(e_i - e_j) = n_i - n_j: True
+   Because e_i . e_j = delta_ij - 1/8 and sum e_i = 0, a root alpha = sum_i <alpha,e_i> e_i and <alpha,beta> = sum_i <alpha,e_i><beta,e_i>: so phi sends a label to its own pairing vector read as amplitudes on the links; the isometry is automatic for every A7 and every bijection sigma (the freedom, see below).
+   checked for all 36 A7 with a random bijection each: True
+odd labels (<alpha,theta> = +-1) for this A7: alpha = s (e_i + e_j) + (eps/2) theta, key (pair {i,j}, s, eps): 112 keys of 28 x 2 x 2 = 112, each exactly once: True ; all four (s, eps) occur at every pair: True
+   norms: <e_i + e_j, e_i + e_j> = 3/2 and (eps/2)^2 <theta,theta> = 1/2, total 2; phi(e_i + e_j) = n_i + n_j - N_8/4 is the projection of n_i + n_j on the seven space directions
+   <n_i + n_j - N_8/4, same> = 3/2 (3/2); <n_i + n_j, same> = -2 (-2: the plain sum of two links is an imaginary root)
+theta (E8 root, <theta,theta> = 2) and N_8 (<N_8,N_8> = -56 = -28 x 2): over Q no isometry E8 -> L_8 (signatures (8,0) vs (7,1)); theta -> N_8/sqrt(28) is an ANTI-isometry (norm -2); theta -> i N_8/sqrt(28) is an isometry of the complexification.
+
+== 3c. Phi = (phi on E7_L) + (phi^-1 on E7_S) + R on the plane (theta, N_8): a rational isometry of E16 tensor Q; the index against E16
+Phi (R = identity on the plane (theta, N_8); A7 = extended-E7 chain; sigma = identity): isometry of the split Gram (E8 | 1 - J): True ; Phi^2 = 1: True ; det Phi = -1
+   Phi E7_L = E7_S and Phi E7_S = E7_L (as sets of roots): True
+   index [E16 : E16 cap Phi(E16)] for R = identity: 8 (= [E16 + Phi E16 : E16]; 1 would mean Phi preserves the lattice)
+   R in the four sign choices: {'R = 1': 8, 'R = s_N (N -> -N, theta fixed)': 8, 'R = s_theta (theta -> -theta, N fixed)': 8, 'R = -1': 8}
+   rational 'boosts' of the plane: R(theta) = x theta + y N_8 with x^2 - 28 y^2 = 1, t = p/q (|p| <= 16, q <= 16), best index found: 4 at t = -1/6 eta = 1 (none beats the sign choices: False )
+   Phi on an odd root: E8 part eps/2 theta (denominator 2) and link part s(n_i + n_j) - s N_8/4 (denominator 4); on the 70 fours phi gives h_S with denominator 2: all leave E16 (the links' lattice L_8 contains n_i - n_j but not h_S, N_8/2, N_8/4)
+   Phi(alpha) in E16 for how many of the 240 roots of E8 (R = 1): 58 ; for the 56 steps of A7: 56 ; for the 70 fours: 0
+   WHY no R can give index 1 (by hand, exact inputs from run 1848): E16 cap (E7_L tensor Q) = the E7 lattice (126 roots, det 2); E16 cap (E7_S tensor Q) = the lattice of L_8 orthogonal to N_8 = A7 (det 8). Any lattice-preserving Phi swapping the two spaces would map one onto the other: det 2 against det 8. And directly: the 70 fours are roots of E8, in E16, and Phi sends them to h_S, which have half-integer link coefficients and no E8 part: not in E16 for every R (R acts on the plane only).
+
+== 3d. what Phi does to the ticks, and the Coxeter element of E7 transported to the seven space directions
+T_j in the split basis are isometries of (E8 | 1 - J): True ; T_1 on theta, N_8: T_1 theta = ['0', '0', '0', '0', '0', '0', '0', '-1', '-1', '0', '0', '0', '0', '0', '0', '0'] ; T_1 N_8 = ['14', '21', '28', '42', '35', '28', '21', '14', '8', '1', '1', '1', '1', '1', '1', '1']
+nonzero entries by block of T_1 in (E7_L, theta, E7_S, N8) coordinates: {'E7_L<-E7_L': 28, 'E7_L<-theta': 7, 'theta<-E7_L': 3, 'theta<-theta': 1, 'theta<-E7_S': 1, 'theta<-N8': 1, 'E7_S<-E7_L': 21, 'E7_S<-theta': 7, 'E7_S<-E7_S': 13, 'E7_S<-N8': 7, 'N8<-E7_L': 3, 'N8<-theta': 1, 'N8<-E7_S': 1, 'N8<-N8': 1}
+   and of Phi T_1 Phi^-1: {'E7_L<-E7_L': 13, 'E7_L<-theta': 7, 'E7_L<-E7_S': 21, 'E7_L<-N8': 7, 'theta<-E7_L': 1, 'theta<-theta': 1, 'theta<-E7_S': 3, 'theta<-N8': 1, 'E7_S<-theta': 7, 'E7_S<-E7_S': 28, 'N8<-E7_L': 1, 'N8<-theta': 1, 'N8<-E7_S': 3, 'N8<-N8': 1} ; Phi T_1 Phi^-1 integral on E16: False (it is an isometry of Phi(E16), not of E16)
+   T_j does not preserve E7_L (W theta = -alpha_8, so it moves theta^perp): it mixes the label E7 with theta and the links; Phi T_j Phi^-1 mixes the space E7 with N_8 and the labels: no 'tick of the seven space directions alone'. The part of the walk that does fix theta is the Weyl group of E7 (the stabiliser of theta in W(E8)).
+E7's own turn c_7 (order 18, hub first), transported by phi (A7 = extended-E7 chain): psi = phi c_7 phi^-1 acts on the 126 space roots through alpha -> c_7 alpha:
+   rings of psi on the 126: [18, 18, 18, 18, 18, 18, 18] (7 rings of 18; c_7 has no fixed root); in each ring the number of steps (n_i - n_j) and of fours: [(4, 14), (6, 12), (6, 12), (8, 10), (10, 8), (10, 8), (12, 6)]
+   fixed roots of c_7^k (k = 1..17): {} (none for any k: c_7^6 fixes a line of vectors but no root); fours mapped to fours by c_7^k: {1: 38, 2: 38, 3: 38, 4: 38, 5: 38, 6: 38, 7: 38, 8: 38, 9: 70, 10: 38, 11: 38, 12: 38, 13: 38, 14: 38, 15: 38, 16: 38, 17: 38}
+   c_7^9 = -1: h_S -> -h_S = h_(complement of S): the 2-clock turns every world into its complement (35 pairs); c_7^6 (order 3) maps 38 of 70 fours to fours; c_7^2 (order 9): 38 ; c_7^3 (order 6): 38
+   over the 36 A7s the pattern of (steps, fours) in the seven rings of c_7: {'((6, 12), (6, 12), (6, 12), (8, 10), (8, 10), (8, 10), (14, 4))': 9, '((4, 14), (6, 12), (6, 12), (8, 10), (10, 8), (10, 8), (12, 6))': 27}
+   c_7 maps this A7 to 9 different A7s (orbit of <c_7>, 9 of the 36 up to c_7^9 = -1): it does not permute the eight links; psi is in W(E7_S), not in the S_8 of the links
+   the 9 A7s with the special ring pattern (one c_7-orbit of A7s): [0, 2, 15, 17, 19, 25, 26, 29, 30] ; their old matter count among the 56: [24, 32] ; contain tau_1 - tau_2: 4 of 9; b-multiset class sizes: [1, 6, 6, 8, 8, 8, 8, 12, 12]
+
+== 4. our world: one four S_0 of the eight links; its label in E7_L
+A7s whose b-multiset is alone in its class: [12, 25] -> values [['-5/4', '-5/4', '-5/4', '-5/4', '-1/4', '-1/4', '3/4', '19/4'], ['-9/4', '-5/4', '-5/4', '-5/4', '-5/4', '7/4', '11/4', '11/4']] (a block of four equal values: <b,e_i> = -5/4 on four objects)
+   A7 12: block objects [1, 3, 5, 7] (b = -5/4 each); world S_0 = block: label alpha = sum of the four objects, <alpha,b> = -5 ; old kind matter copy -1 ; tick-frame (colour, weak, Y') ('3b', '2', '-5/6') ; complementary world: label -alpha: old kind matter copy 1 ; tick-frame ('3', '2', '5/6') ; contains tau_1 - tau_2: True ; c7 pattern special: False
+   A7 25: block objects [1, 3, 6, 7] (b = -5/4 each); world S_0 = block: label alpha = sum of the four objects, <alpha,b> = -5 ; old kind matter copy -1 ; tick-frame (colour, weak, Y') ('3b', '2', '-5/6') ; complementary world: label -alpha: old kind matter copy 1 ; tick-frame ('3', '2', '5/6') ; contains tau_1 - tau_2: False ; c7 pattern special: True
+worlds (the 70 labels) of the extended-E7 A7 by (old kind, day charge <alpha,b>):  {('Higgs_10_6', -4): 1, ('Higgs_10_6', -3): 1, ('Higgs_10_6', 3): 1, ('Higgs_10_6', 4): 1, ('W_boson', -3): 1, ('W_boson', 3): 1, ('leptoquark_3_2', -3): 1, ('leptoquark_3_2', -1): 2, ('leptoquark_3_2', 1): 2, ('leptoquark_3_2', 3): 1, ('matter', -6): 1, ('matter', -5): 2, ('matter', -4): 3, ('matter', -3): 3, ('matter', -2): 3, ('matter', -1): 5, ('matter', 0): 6, ('matter', 1): 5, ('matter', 2): 3, ('matter', 3): 3, ('matter', 4): 3, ('matter', 5): 2, ('matter', 6): 1, ('other_triplet_or_10_6', -6): 1, ('other_triplet_or_10_6', -4): 1, ('other_triplet_or_10_6', -2): 5, ('other_triplet_or_10_6', 0): 4, ('other_triplet_or_10_6', 2): 5, ('other_triplet_or_10_6', 4): 1, ('other_triplet_or_10_6', 6): 1}
+   old kinds of the 70 labels over all 36 A7s: (matter counts)  {40: 16, 32: 20} ; every one of the 70 is a root of E7_L: any of the 70 can be our world by the choice of the bijection (70 x 8 x ... = the freedom)
+   number of the 70 worlds with day charge <alpha_S, b> = 0 (the day's reading of the cut), over the 36 A7s: {10: 12, 8: 14, 6: 8, 0: 2}
+   freedom: the root-system isometries E7_L -> E7_S form a torsor of W(E7), |W(E7)| = 2903040 = 36 (A7) x 2 (objects or anti-objects) x 8! (bijections); W(E7) on the label side fixes theta and the links (lattice automorphisms of E16), S_8 on the links too: so all phi are equivalent under automorphisms of E16 up to the choice of the root that is 'our world': the pairs (A7, four of its objects) = 36 x 70 = 2520 = 126 (the label root beta) x 20 (A7s not containing beta); mod the complement 35 or 63 label-pairs. Nothing in E16's lattice picks one; the extra structure (b, kinds) can.
+The S_4 of the copies (reflections in tau_i - tau_j) meets W(E7) = Stab(theta) in [(1, 2)] i.e. the single transposition (12) = s_(tau_1 - tau_2); (34) = s_theta acts as the identity on E7_L; the dihedral Z_2 x Z_2 = <(12),(34)> preserves E7_L: on the objects it is one transposition (a b) of an A7 containing tau_1 - tau_2.
+   So the tetrahedron map g (g(tau_j - tau_k) = n_(5-j) - n_(5-k), CRY-985) is NOT phi on any A7 of the 36: g carries theta = tau_3 - tau_4 to the step n_2 - n_1 (spacelike, norm 2) while phi sends the label theta to the time direction N_8 (norm -56, anti-isometric); phi and g agree on the one root tau_1 - tau_2 -> n_4 - n_3 for a suitable sigma and nowhere else of the carriers.
+odd labels by (s, eps): old kinds {'(1, -1)': {'room_carrier': 2, 'matter': 16, 'Higgs_10_6': 4, 'other_triplet_or_10_6': 6}, '(-1, -1)': {'matter': 16, 'other_triplet_or_10_6': 6, 'Higgs_10_6': 4, 'room_carrier': 2}, '(1, 1)': {'room_carrier': 2, 'matter': 16, 'Higgs_10_6': 4, 'other_triplet_or_10_6': 6}, '(-1, 1)': {'matter': 16, 'other_triplet_or_10_6': 6, 'Higgs_10_6': 4, 'room_carrier': 2}}
+   steps n_i - n_j (56): old kinds {'gluon': 6, 'leptoquark_3_2': 6, 'other_triplet_or_10_6': 14, 'matter': 24, 'Higgs_10_6': 4, 'room_carrier': 2} ; fours (70): {'W_boson': 2, 'leptoquark_3_2': 6, 'other_triplet_or_10_6': 18, 'matter': 40, 'Higgs_10_6': 4} ; tick-frame kinds of the 56: {('3', '1'): 12, ('3b', '1'): 12, ('1', '1'): 8, ('3', '2'): 8, ('1', '2'): 8, ('3b', '2'): 8} ; of the 70: {('1', '2'): 12, ('3b', '2'): 9, ('3', '2'): 9, ('3b', '1'): 13, ('3', '1'): 13, ('1', '1'): 12, ('8', '1'): 2}

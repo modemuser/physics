@@ -1,0 +1,10 @@
+Koide unperturbed ratios 0.0002875651505683666 0.05945993704580282 Q 0.6666666666666724
+[Koide both, complex amounts on down only] exact hits from 60 starts: 0
+   no exact hit; best |V| fit (J ignored): 0.1836 0.0491 0.00377 J -1.57e-08
+[Koide both, complex amounts on up and down] exact hits from 60 starts: 60
+   x = [ 0.189  -0.2638  0.0185 -0.3839  0.1144 -0.2505 -0.0724 -0.3488]; |V| = 0.2250 0.0410 0.00370 J +3.00e-05; down ratios 1.398e-04, 4.107e-02; up ratios 3.638e-04, 3.799e-02
+   x = [ 0.0006  0.32   -0.2816  0.2237  0.0275  0.2571 -0.2083  0.2882]; |V| = 0.2250 0.0410 0.00370 J +3.00e-05; down ratios 4.698e-05, 3.978e-02; up ratios 1.532e-04, 3.739e-02
+   x = [ 0.3421  0.1967 -0.3368 -0.0489  0.3694  0.1118 -0.2691  0.0024]; |V| = 0.2250 0.0410 0.00370 J +3.00e-05; down ratios 1.768e-04, 3.925e-02; up ratios 4.310e-04, 3.647e-02
+   x = [-0.2758  0.3756 -0.1148  0.2887 -0.2619  0.3202 -0.0511  0.3661]; |V| = 0.2250 0.0410 0.00370 J +3.00e-05; down ratios 2.269e-04, 2.963e-02; up ratios 2.627e-04, 2.949e-02
+[quark fits, real amounts, whole weighting] exact hits from 60 starts: 0
+   no exact hit; best |V| fit (J ignored): 0.2250 0.0410 0.00370 J -1.14e-05

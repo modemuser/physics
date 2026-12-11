@@ -1,0 +1,24 @@
+{
+ "ordered_pairs_checked": {
+  "+1": 13440,
+  "-1": 13440
+ },
+ "product_after_meeting": {
+  "+1": [
+   -2
+  ],
+  "-1": [
+   2
+  ]
+ },
+ "mismatches": 0,
+ "one_side_meets_x_then_product_with_old_state": [
+  1
+ ],
+ "both_meet_thirds_product_dist_equalcase": {
+  "-1": 0.0179,
+  "0": 0.4821,
+  "1": 0.4821,
+  "2": 0.0179
+ }
+}

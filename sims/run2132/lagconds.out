@@ -1,0 +1,7 @@
+Lagrangian family: conditions (each = 0) on (a1..a8, b1..b4):
+   a1 + 2*a6/3 - b1/2 - b2 + b3 + b4
+   a2 - 4*a6/3 - b3 - 2*b4
+   a3 + 2*a6/3 - b2/2 + b3/2 + b4/2
+   a4 - a6 - 3*b3/2 - 3*b4/2
+   a5 + 2*a6 + 3*b3 + 3*b4
+   a7 - a8 - b2 + b3

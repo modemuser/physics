@@ -1,0 +1,152 @@
+{
+ "windows": {
+  "8": {
+   "k": 8,
+   "V_multi": 1,
+   "V_signed_set": 1,
+   "V_unsigned_line": 1,
+   "S_k": 1,
+   "max_mult_signed": 1,
+   "max_mult_unsigned": 1,
+   "n_doubled_signed": 0
+  },
+  "10": {
+   "k": 10,
+   "V_multi": 33,
+   "V_signed_set": 33,
+   "V_unsigned_line": 33,
+   "S_k": 144,
+   "max_mult_signed": 1,
+   "max_mult_unsigned": 1,
+   "n_doubled_signed": 0
+  },
+  "11": {
+   "k": 11,
+   "V_multi": 80,
+   "V_signed_set": 80,
+   "V_unsigned_line": 80,
+   "S_k": 364,
+   "max_mult_signed": 1,
+   "max_mult_unsigned": 1,
+   "n_doubled_signed": 0
+  },
+  "14": {
+   "k": 14,
+   "V_multi": 945,
+   "V_signed_set": 945,
+   "V_unsigned_line": 945,
+   "S_k": 3312,
+   "max_mult_signed": 1,
+   "max_mult_unsigned": 1,
+   "n_doubled_signed": 0
+  },
+  "15": {
+   "k": 15,
+   "V_multi": 2025,
+   "V_signed_set": 2025,
+   "V_unsigned_line": 2025,
+   "S_k": 6480,
+   "max_mult_signed": 1,
+   "max_mult_unsigned": 1,
+   "n_doubled_signed": 0
+  },
+  "16": {
+   "k": 16,
+   "V_multi": 3105,
+   "V_signed_set": 3105,
+   "V_unsigned_line": 2025,
+   "S_k": 10593,
+   "max_mult_signed": 1,
+   "max_mult_unsigned": 2,
+   "n_doubled_signed": 0
+  },
+  "19": {
+   "k": 19,
+   "V_multi": 11000,
+   "V_signed_set": 11000,
+   "V_unsigned_line": 2025,
+   "S_k": 42688,
+   "max_mult_signed": 1,
+   "max_mult_unsigned": 2,
+   "n_doubled_signed": 0
+  },
+  "20": {
+   "k": 20,
+   "V_multi": 16625,
+   "V_signed_set": 16625,
+   "V_unsigned_line": 2025,
+   "S_k": 65536,
+   "max_mult_signed": 1,
+   "max_mult_unsigned": 2,
+   "n_doubled_signed": 0
+  },
+  "25": {
+   "k": 25,
+   "V_multi": 106496,
+   "V_signed_set": 106496,
+   "V_unsigned_line": 2025,
+   "S_k": 397100,
+   "max_mult_signed": 1,
+   "max_mult_unsigned": 2,
+   "n_doubled_signed": 0
+  },
+  "28": {
+   "k": 28,
+   "V_multi": 278208,
+   "V_signed_set": 278208,
+   "V_unsigned_line": 2025,
+   "S_k": 1036800,
+   "max_mult_signed": 1,
+   "max_mult_unsigned": 2,
+   "n_doubled_signed": 0
+  },
+  "30": {
+   "k": 30,
+   "V_multi": 518400,
+   "V_signed_set": 518400,
+   "V_unsigned_line": 2025,
+   "S_k": 1944000,
+   "max_mult_signed": 1,
+   "max_mult_unsigned": 2,
+   "n_doubled_signed": 0
+  },
+  "31": {
+   "k": 31,
+   "V_multi": 656640,
+   "V_signed_set": 518400,
+   "V_unsigned_line": 2025,
+   "S_k": 2462400,
+   "max_mult_signed": 2,
+   "max_mult_unsigned": 3,
+   "n_doubled_signed": 1
+  },
+  "35": {
+   "k": 35,
+   "V_multi": 1671168,
+   "V_signed_set": 518400,
+   "V_unsigned_line": 2025,
+   "S_k": 6260044,
+   "max_mult_signed": 2,
+   "max_mult_unsigned": 3,
+   "n_doubled_signed": 5
+  },
+  "40": {
+   "k": 40,
+   "V_multi": 4936113,
+   "V_signed_set": 518400,
+   "V_unsigned_line": 2025,
+   "S_k": 18726912,
+   "max_mult_signed": 2,
+   "max_mult_unsigned": 3,
+   "n_doubled_signed": 10
+  }
+ },
+ "ratios": {
+  "pdg_mu_e": 206.76828270846718,
+  "pdg_tau_mu": 16.81771517615364,
+  "min_4th_tau_LEP": 25.658712919378974,
+  "V_multi_35_28": 6.006901311249138,
+  "V_signed_35_28": 1.8633540372670807,
+  "S_35_28": 6.037851080246914
+ }
+}

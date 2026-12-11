@@ -1,0 +1,17 @@
+C2 45.32078313827515 {'(4, 4)': 285, '(60, 60)': 4}
+D 46.67761421203613
+E 56.67842721939087
+F slab -theta (control) 57.30222797393799
+F one flipped plane (z=40) 57.901098012924194
+F outside 0.4, slab -0.7 (unequal, opposite sign) 58.515045166015625
+F outside 0.4, slab -0.2 (unequal, opposite sign) 59.11630320549011
+F outside 0.4, slab +0.8 (unequal, same sign) 59.695303201675415
+F outside 0.4, slab +0.1 (same sign) 60.27697825431824
+F outside 0.4, slab pi-0.4 (sine same, cosine flips) 60.845391273498535
+F outside 0.4, slab pi+0.4 (sine flips, cosine flips) 61.45915126800537
+F outside 0.4, slab -0.4+pi/2 (sine of one sign, a smaller one) 62.0340621471405
+G 120 62.652424335479736
+G 240 66.96148300170898
+G 240 71.33423113822937
+G 360 86.69735312461853
+done 86.7016932964325

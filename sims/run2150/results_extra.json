@@ -1,0 +1,157 @@
+{
+ "triangle": {
+  "solutions_mod_2": 16,
+  "solutions_mod_3": 0,
+  "solutions_mod_4": 16,
+  "solutions_mod_8": 32,
+  "solutions_mod_9": 0,
+  "solutions_mod_5": 4,
+  "solutions_mod_7": 6,
+  "solutions_in_box_12": 0,
+  "examples": []
+ },
+ "pair side (1,0,-1,1)": {
+  "solutions_mod_2": 16,
+  "solutions_mod_3": 6,
+  "solutions_mod_4": 32,
+  "solutions_mod_8": 128,
+  "solutions_mod_9": 54,
+  "solutions_mod_5": 20,
+  "solutions_mod_7": 56,
+  "solutions_in_box_12": 16,
+  "examples": [
+   [
+    -9,
+    3,
+    -1,
+    -3
+   ],
+   [
+    -8,
+    -11,
+    6,
+    -2
+   ],
+   [
+    -6,
+    -3,
+    2,
+    0
+   ],
+   [
+    -3,
+    3,
+    -1,
+    -9
+   ],
+   [
+    -2,
+    -11,
+    6,
+    -8
+   ],
+   [
+    -2,
+    1,
+    0,
+    -2
+   ]
+  ]
+ },
+ "pair side (1,-1,0,1)": {
+  "solutions_mod_2": 16,
+  "solutions_mod_3": 6,
+  "solutions_mod_4": 32,
+  "solutions_mod_8": 128,
+  "solutions_mod_9": 54,
+  "solutions_mod_5": 20,
+  "solutions_mod_7": 56,
+  "solutions_in_box_12": 16,
+  "examples": [
+   [
+    -9,
+    -1,
+    3,
+    -3
+   ],
+   [
+    -8,
+    6,
+    -11,
+    -2
+   ],
+   [
+    -6,
+    2,
+    -3,
+    0
+   ],
+   [
+    -3,
+    -1,
+    3,
+    -9
+   ],
+   [
+    -2,
+    0,
+    1,
+    -2
+   ],
+   [
+    -2,
+    6,
+    -11,
+    -8
+   ]
+  ]
+ },
+ "pair side (0,-1,1,0)": {
+  "solutions_mod_2": 16,
+  "solutions_mod_3": 6,
+  "solutions_mod_4": 32,
+  "solutions_mod_8": 128,
+  "solutions_mod_9": 54,
+  "solutions_mod_5": 20,
+  "solutions_mod_7": 56,
+  "solutions_in_box_12": 18,
+  "examples": [
+   [
+    -10,
+    2,
+    1,
+    -4
+   ],
+   [
+    -4,
+    -1,
+    -2,
+    2
+   ],
+   [
+    -4,
+    2,
+    1,
+    -10
+   ],
+   [
+    -4,
+    6,
+    5,
+    2
+   ],
+   [
+    -2,
+    -5,
+    -6,
+    4
+   ],
+   [
+    -2,
+    1,
+    0,
+    -2
+   ]
+  ]
+ }
+}

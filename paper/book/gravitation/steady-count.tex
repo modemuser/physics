@@ -1,0 +1,79 @@
+\section{The steady count round a body at rest is unique: the sum of the sources' lattice Green functions}\label{steady-count}
+The section before left the excess of the shares harmonic outside a body. Here we ask what spreads it, and show that on the lattice of the four links taken both ways there is exactly one steady count round a given set of sources: the sum of their visit counts. Two terms are used throughout. The \emph{visit count} $G(n)$ is the expected number of visits to the place $n$ of a walk that starts at the origin and steps along the eight links, that is the lattice Green function; a \emph{steady count} is a count on the places that does not change in time and is in balance with a source.
+
+\textbf{Balance.} How does the excess spread round a body? On the lattice of the four links taken both ways, a count that does not change in time is the mean of its eight neighbours, plus a source where there is one:
+
+\[f(n) = \frac18 \sum_{\sigma \in \{\pm1\}^3} f(n + \sigma) + S(n) .\]
+
+\textbf{Nothing else solves it.} The walk's visit count $G$ solves it with a unit source at the origin. The result of this section is that nothing else does: a count that is in balance with a finite steady source and vanishes far away is the sum of the sources' visit counts,
+
+\[f(n) = \sum_{y} s(y)\,G(n - y) ,\]
+
+and no other function is.
+
+\textbf{Bodies add.} So bodies at rest add. $G$ vanishes far away in every direction, and with one source of strength $s$, $2k\,f \to 2s/\pi$ along the six axes. These are theorems in Lean \mk{CRY-1701}.
+
+\textbf{Off the axes.} The fall-off holds off the axes too, along every ray through a place of whole coordinates: $|n|\,f(n) \to 2s/\pi$ for $n = 2k\,d$, $d$ any nonzero whole vector (Lean) \mk{CRY-1857}.
+
+\textbf{What is read.} What we read in is that a body at rest is a steady source of the excess, and that the excess of shares spreads as a count does. With those two readings the harmonic excess of the sections before is narrowed to one piece of mathematics that is computed and not yet proven: that the fall-off $1/\rho$ holds at one rate in all directions together, with its first correction \mk{CRY-826}; ray by ray it is proven \mk{CRY-1857}.
+
+\paragraph{Counts in balance}
+On any regular net with $q$ links a place, counts that scatter by $S = (2/q)J - 1$ move with the chances $T_{ij} = S_{ij}^2$, which are doubly stochastic. A link count in balance under $T$ has a place count equal to the mean of its $q$ neighbours, and every place count with that mean-value property comes from such a link count; for $q = 8$ the link carries $n(x + b)/12 + n(x)/24$ (Lean) \mk{CRY-569, CRY-1595}.
+
+On the places $\mathbb{Z}^4$ of the four links both ways, a place $w$ has a time, the sum of its four coordinates, and a position in space $X(w)$. The eight steps go to the eight sign vectors $(\pm1, \pm1, \pm1)$, each once, and $X$ is nought exactly on the line $(k, k, k, k)$, along which time rises by $4k$: a body at rest. A count that does not change in time, $c(w) = f(X(w))$, is the mean of its eight neighbours plus a source if and only if $f$ obeys the display above on the body-centred cubic lattice (Lean) \mk{CRY-829}.
+
+\paragraph{The visit count}
+Let $q_m(k)$ be the chance that a simple walk of $m$ steps on the whole numbers stands at $k$. Then
+
+\[G(n) = \sum_{m \ge 0} \prod_{i=1}^{3} q_m(n_i), \qquad G(0) = \sum_{m \ge 0}\Big(\binom{2m}{m}\,4^{-m}\Big)^3 ,\]
+
+which converges because each term is at most $(m + 1)^{-3/2}$, and
+
+\[G(n) - \frac18 \sum_{\sigma} G(n + \sigma) = \begin{cases} 1 & n = 0 \\ 0 & \text{elsewhere} \end{cases}\]
+
+the discrete Poisson balance with a unit source (Lean) \mk{CRY-829}. $G$ has the full symmetry of the cube, all signs and permutations of the three axes. With it \mk{CRY-1689, CRY-834}:
+
+\begin{itemize}
+\item on each of the six axes $2k\,G(2k, 0, 0) \to \dfrac{2}{\pi}$, that is $G \to 1/(\pi\rho)$ with $\rho$ in sides of the cubic cell;
+\item on the eight nearest places $G = G(0) - 1$;
+\item $3\,G(2,0,0) + 3\,G(2,2,0) + G(2,2,2) = 7\,G(0) - 8$, one relation among three values.
+\end{itemize}
+\paragraph{The steady count is unique}
+Say that $f$ vanishes far away if for every $\varepsilon > 0$ there is an $R$ with $|f(n)| < \varepsilon$ whenever some coordinate of $n$ exceeds $R$ in size. Then, in Lean \mk{CRY-1701}:
+
+\begin{itemize}
+\item $G$ vanishes far away, in every direction (no rate is given);
+\item a function that equals the mean of its eight neighbours at every place and vanishes far away is nought: the maximum principle, by walking along $(1, 1, 1)$ from a maximum;
+\item two functions in balance with the same source, both vanishing far away, are equal;
+\item balance with a source $s$ at the origin and vanishing far away give $f = s\,G$;
+\item for a finite set of places with strengths $s(y)$, $\sum_y s(y)\,G(n - y)$ is in balance with that source, vanishes far away, and is the only function that does both;
+\item for one source, $2k\,f \to 2s/\pi$ on the six axes.
+\end{itemize}
+Existence and the balance come first; uniqueness is what makes `the steady count' one function and not a choice.
+
+\paragraph{Along every ray}
+The fall-off on the axes extends to every ray through the origin and a place of whole coordinates. For every nonzero whole vector $d$, in Lean \mk{CRY-1857}:
+
+\begin{itemize}
+\item $G(2k\,d) \le \dfrac{\sqrt{3\pi}}{2k\,|d|}$ for $k \ge 2$, one bound for all rays;
+\item $|n|\,G(n) \to \dfrac{2}{\pi}$ along $n = 2k\,d$, with every sign of the coordinates; in particular $2\sqrt2\,k\,G(2k, 2k, 0) \to 2/\pi$ on a face diagonal and $2\sqrt3\,k\,G(2k, 2k, 2k) \to 2/\pi$ on a body diagonal;
+\item a steady count with one source of strength $s$ that vanishes far away has $|n|\,f(n) \to 2s/\pi$ along every such ray.
+\end{itemize}
+The proof is the one for the axes, by dominated convergence, with $k^2$ replaced by $k^2|d|^2$ and one envelope for all $k \ge 2$. It is ray by ray, not uniform: the rate may depend on the direction, so the statement 'for every $\varepsilon$ an $R$ for all places beyond $R$', which the earlier Newton limit assumes, is still not supplied; and the places with three odd coordinates lie on no ray $2k\,d$.
+
+\paragraph{The far field, computed}
+The form of the fall-off, uniform in direction and with its correction, is computed, not proven. With $\hat x$ the direction and $K_4 = \sum_i \hat x_i^4 - \tfrac35$ the cubic harmonic,
+
+\[G = \frac{1}{\pi\rho}\Big[\,1 - \frac{5}{16}\,\frac{K_4}{\rho^2} + O(\rho^{-4})\Big], \qquad\text{so}\qquad u = \frac{M}{2\rho}\Big[\,1 - \frac{5}{16}\,\frac{K_4}{\rho^2} + O(\rho^{-4})\Big] ,\]
+
+with no correction at relative order $1/\rho$ and $M$ exactly linear in the source. At the source
+
+\[G(0) = \frac{\Gamma(1/4)^4}{4\pi^3} = 1.3932039296856768591842 ,\]
+
+Watson's integral for the body-centred cubic lattice \cite{watson1939}. $G = 1/(\pi\rho)$ holds to $1.2\times10^{-3}$ at 10 cube sides, $1.4\times10^{-4}$ at 30 and $1.25\times10^{-5}$ at 100, along the axis, the worst direction; the series is exact and the values are computed to 30 digits \mk{CRY-826}. Off the axes, in digits, $|n|\,G$ is $0.63665$ at $(32, 32, 0)$ and $0.63668$ at $(32, 32, 32)$ against $2/\pi = 0.63662$ \mk{CRY-1595}. The term in $K_4$ depends on direction: a departure from the isotropic excess in units of the cube side.
+
+\paragraph{The reading}
+The structure is a theorem about counts that hop to their eight neighbours. We read two things into it. The excess $u$ of the shares is such a count. And a body at rest is a steady source of it, which adds to other sources. With these the excess round bodies at rest is fixed, and far from one body it is $M/(2\rho)$ along every ray through a place of whole coordinates by proof, and at one rate in every direction by computation \mk{CRY-775, CRY-1701, CRY-1857}.
+
+\paragraph{What is open}
+The fall-off $1/\rho$ at one rate for all directions together in Lean, the places with three odd coordinates, the remainder of order $1/|n|^3$, and the rate at which $G$ vanishes \mk{CRY-1857}. The continuum limit: the join of the section before takes the radial equation of the continuum outside a radius, and no theorem yet passes from the statement on the net to that one \mk{CRY-1701}. That the shares' excess is a count of this kind, spreading as a harmonic function by the model's own rule, and that a body is a steady source that adds: the source as the model's own body. The closed form of $G(0)$ is not in Lean \mk{CRY-829}.

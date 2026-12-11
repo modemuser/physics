@@ -1,0 +1,39 @@
+[  0.1s] Reference FpGroup coset enum: G_8 = 96, G_8/((ab)^3) = 24 (S_4)
+[  0.1s] 
+=== (a) Lifted mirrors on 248 states ===
+[  3.1s] w^ ord=60, h_dir ord=60, h_conj ord=60; w^15 ord=4, h^15 dir==conj? True
+[  3.1s] Plain <w^15, h^15>: aba==bab? True, info={'order': 24, 'Z': 1, 'D': 12, 'ord_hist': {1: 1, 4: 6, 2: 9, 3: 8}} (S_4)
+[  3.2s] Sign-torus twists keeping order 4: 128 x 128 = 16384
+[  3.6s] 16,384 order-4 sign twists: braid(a,b)=256, braid(a,b^-1)=256, braiding groups={('braid', 24, 1, 12): 256}, sample non-braid={'order': 48, 'Z': 2, 'D': 12, 'ord_hist': {1: 1, 4: 12, 2: 19, 6: 8, 3: 8}}
+[  3.6s] Non-braiding order-48 identification: {'order': 48, 'Z': 2, 'D': 12, 'ord_hist': {1: 1, 4: 12, 2: 19, 6: 8, 3: 8}, 'a2_eq_z': False, 'b2_eq_z': False, 'aba_bab_inv_in_Z': True, 'ab3_in_Z': True, 'id': 'C_2 x S_4 (Z=C_2, [G,G]=A_4 order 12, matches ord_hist {1:1,2:19,3:8,4:12,6:8})'}
+[  3.7s] Structural no-go verified via G_8 FpGroup: |[G_8, G_8]|=24, |[[G_8,G_8],[G_8,G_8]]|=8 (Q_8 non-abelian; impossible inside 1 -> A_abelian -> G -> S_3 -> 1!)
+[  3.7s] 
+=== (b) E12, E13 (A_6 + shears), E16 ===
+[  4.2s] A_6 (W(A_6) ~= S_7, order 5040): 840 elements of order 4
+[  4.3s] A_6 (S_7) exhaustive braiding pairs across order-4 classes (count per rep): {('(1, 1, 1, 4)', 24, 1, 12): 16, ('(1, 1, 1, 4)', 4, 4, 1): 1, ('(1, 2, 4)', 24, 1, 12): 16, ('(1, 2, 4)', 4, 4, 1): 1, ('(1, 2, 4)', 12, 2, 3): 4}
+[  4.3s]   class/group ('(1, 1, 1, 4)', 24, 1, 12): example a=[[3, 4, 5, 6]], b=[[3, 4, 6, 5]]
+[  4.3s]   class/group ('(1, 1, 1, 4)', 4, 4, 1): example a=[[3, 4, 5, 6]], b=[[3, 4, 5, 6]]
+[  4.3s]   class/group ('(1, 2, 4)', 24, 1, 12): example a=[[1, 2], [3, 4, 5, 6]], b=[[1, 2], [3, 4, 6, 5]]
+[  4.3s]   class/group ('(1, 2, 4)', 4, 4, 1): example a=[[1, 2], [3, 4, 5, 6]], b=[[1, 2], [3, 4, 5, 6]]
+[  4.3s]   class/group ('(1, 2, 4)', 12, 2, 3): example a=[[1, 2], [3, 4, 5, 6]], b=[[0, 1], [3, 4, 5, 6]]
+[  4.4s]   [E12] pools built: els_S=8000 (o4=1599), els_mix=8000 (o4=301)
+[ 11.3s] E12: refl_words=8000 (ord4=1599), mix=8000 (ord4=301), G8_found=False
+[ 11.3s]   braid groups: {"('refl_words', 3, 24, 1, 12)": 568, "('refl_words_inv', 3, 24, 1, 12)": 568, "('refl_words_inv', 3, 4, 4, 1)": 112, "('refl_words', 4, 24, 1, 12)": 1304, "('refl_words_inv', 4, 24, 1, 12)": 1304, "('refl_words_inv', 4, 4, 4, 1)": 227, "('refl_words', 4, 12, 2, 3)": 842, "('refl_words', 5, 24, 1, 12)": 1932, "('refl_words_inv', 5, 24, 1, 12)": 1932, "('refl_words', 5, 12, 2, 3)": 1660, "('refl_words_inv', 5, 4, 4, 1)": 336, "('refl_words', 6, 24, 1, 12)": 328, "('refl_words_inv', 6, 24, 1, 12)": 328, "('refl_words', 6, 12, 2, 3)": 349, "('refl_words_inv', 6, 4, 4, 1)": 70, "('refl_words', 6, 48, 2, 12)": 216, "('refl_and_shears', 3, 24, 1, 12)": 908, "('refl_and_shears_inv', 3, 24, 1, 12)": 908, "('refl_and_shears_inv', 3, 4, 4, 1)": 48, "('low_rk_pair', 3, 24, 1, 12)": 644, "('low_rk_pair', 3, 4, 4, 1)": 71}
+[ 11.5s]   [E13] pools built: els_S=8000 (o4=1619), els_mix=8000 (o4=269)
+[ 19.5s] E13: refl_words=8000 (ord4=1619), mix=8000 (ord4=269), G8_found=False
+[ 19.5s]   braid groups: {"('refl_words', 3, 24, 1, 12)": 388, "('refl_words_inv', 3, 24, 1, 12)": 388, "('refl_words_inv', 3, 4, 4, 1)": 81, "('refl_words', 4, 24, 1, 12)": 1182, "('refl_words_inv', 4, 24, 1, 12)": 1182, "('refl_words_inv', 4, 4, 4, 1)": 190, "('refl_words', 4, 12, 2, 3)": 660, "('refl_words', 5, 24, 1, 12)": 2811, "('refl_words_inv', 5, 24, 1, 12)": 2811, "('refl_words', 5, 12, 2, 3)": 2619, "('refl_words_inv', 5, 4, 4, 1)": 486, "('refl_and_shears', 3, 24, 1, 12)": 820, "('refl_and_shears_inv', 3, 24, 1, 12)": 820, "('refl_and_shears_inv', 3, 4, 4, 1)": 39, "('low_rk_pair', 3, 24, 1, 12)": 638, "('low_rk_pair', 3, 4, 4, 1)": 73}
+[ 19.7s]   [E16] pools built: els_S=8000 (o4=1317), els_mix=8000 (o4=184)
+[ 29.0s] E16: refl_words=8000 (ord4=1317), mix=8000 (ord4=184), G8_found=False
+[ 29.0s]   braid groups: {"('refl_words', 3, 24, 1, 12)": 254, "('refl_words_inv', 3, 24, 1, 12)": 254, "('refl_words_inv', 3, 4, 4, 1)": 39, "('refl_words', 4, 24, 1, 12)": 1992, "('refl_words_inv', 4, 24, 1, 12)": 1992, "('refl_words_inv', 4, 4, 4, 1)": 328, "('refl_words', 4, 12, 2, 3)": 1248, "('refl_words', 5, 24, 1, 12)": 1584, "('refl_words_inv', 5, 24, 1, 12)": 1584, "('refl_words', 5, 12, 2, 3)": 1591, "('refl_words_inv', 5, 4, 4, 1)": 311, "('refl_and_shears', 3, 24, 1, 12)": 588, "('refl_and_shears_inv', 3, 24, 1, 12)": 588, "('refl_and_shears_inv', 3, 4, 4, 1)": 15, "('low_rk_pair', 3, 24, 1, 12)": 252, "('low_rk_pair', 3, 4, 4, 1)": 43}
+[ 29.0s] 
+=== (c) Walk coin units & Higgs units ===
+[ 29.0s] 4x4 <L_a, R_b>: |G|=32, ord4=12, braiding pairs -> groups={}
+[ 29.0s] 4x4 <Iu..Kd>: |G|=32, ord4=12, braiding pairs -> groups={}
+[ 29.1s] 4x4 W(B_4): |G|=384, ord4=132, braiding pairs -> groups={(24, 1, 12, True): 384}
+[ 38.3s] Walk 8x8 <Rev, S8, blk(L_a, L_a)> (sampled <=400): explored=128, ord4=96, braiding orders={4: 48}
+[ 38.3s] 
+=== (d) Four ticks T_1 .. T_4 ===
+[ 38.3s] Four ticks T_j: T_j^30 == I? [False, False, False, False], (T^30-I)^2==0? [False, False, False, False]
+[ 38.3s] Orders of T_1^k (up to 100): {1: '>100', 6: '>100', 10: '>100', 15: '>100', 30: '>100'}
+[ 38.3s] Braiding powers k in 1..60 for (T_1^k, T_2^k): []
+[ 38.3s] Group sizes |<T_1^k, T_2^k>| (cap 1000): {1: '>=1000', 6: '>=1000', 10: '>=1000', 15: '>=1000', 30: '>=1000'}

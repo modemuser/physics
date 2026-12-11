@@ -1,0 +1,16 @@
+=== E38_Bm_rule + P-seesaw + 40x40 PMNS (4.46s) ===
+Top 4 ZERO-exponent (ex=[0]*7) hits:
+  unit max16=39.175x | Bm_min+iJ nu=K8inv P=23 bg mod=sech2 U_tr
+  unit max16=39.175x | Bm_min+iJ nu=K8inv P=23 bg mod=sech2 omega
+  unit max16=39.426x | Bm_min+iJ nu=K8inv P=2X bg mod=N U_c0
+  unit max16=39.426x | Bm_min+iJ nu=K8+1/4*25 P=2X bg mod=N U_c0
+
+Top 5 fitted hits across U_c0 / U_tr / omega:
+  U_c0  #1: cont=3.2526x intPDG=3.2526x MZ=3.2526x | Bm_min+iOm nu=K8+1/4*25 P=2X Schur10_eig0 mod=N worst=s2_12(3.25x) ex=[-12, -16, -26, -11, -28, -38, 13]
+    16-obs: {'c/u': '1098(1.86x)', 't/c': '238.2(1.76x)', 's/d': '56.59(2.86x)', 'b/s': '35.04(1.29x)', 'mu/e': '80.99(2.55x)', 'tau/mu': '15.7(1.07x)', 'b/t': '0.01942(1.25x)', 'tau/b': '0.398(1.07x)', 'Vus': '0.133(1.69x)', 'Vcb': '0.0447(1.07x)', 'Vub': '0.006608(1.76x)', '|J_CKM|': '3.633e-05(1.15x)', 's2_12': '0.9985(3.25x)', 's2_23': '0.9986(1.87x)', 's2_13': '0.04437(2.04x)', 'r21/31': '0.01593(1.89x)'}
+  U_c0  #2: cont=3.2526x intPDG=3.2526x MZ=3.2526x | Bm_min+iOm nu=K8+1/4*25 P=2X bg mod=N worst=s2_12(3.25x) ex=[1, -2, -26, -22, -44, -24, -8]
+  U_tr  #1: cont=2.4132x intPDG=2.3706x MZ=3.1245x | Bm_min+iJ nu=K8+1/4*25 P=4X Schur10_eig0 mod=N worst=c/u(2.37x) ex=[-11, -6, 4, 18, 3, -9, 1]
+  U_tr  #2: cont=3.8092x intPDG=3.4894x MZ=7.1380x | Bm_max+iOm nu=K8inv P=4X bg mod=sech2 worst=t/c(3.49x) ex=[-9, -6, -11, 2, -15, -26, -3]
+  omega #1: cont=4.3357x intPDG=4.3972x MZ=4.3972x | Bm_min+iJ nu=K8+1/4*25 P=2X Schur10_eig0 mod=N worst=Vcb(4.40x) ex=[-19, -16, -14, 4, -5, -36, 12]
+  omega #2: cont=7.1275x intPDG=5.7598x MZ=5.5639x | Bm_min+iJ nu=K8inv P=2X bg mod=N worst=t/c(5.76x) ex=[-12, -5, -2, 3, -2, -6, 7]
+Elapsed: 4.48s

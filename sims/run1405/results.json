@@ -1,0 +1,2223 @@
+{
+ "A_energy_law": {
+  "frame_is_(xx+M2)/(2 level)_when_level_not_0": true,
+  "(level+frame)^2 = 2 xx + (level-frame)^2 + 2 M2": true,
+  "M2_of_a_root": -2,
+  "M2_light_line": 0,
+  "M2_inside": "positive even whole numbers"
+ },
+ "B_shifts": {
+  "keeps_form": true,
+  "T_u_T_w_is_T_(u+w)": true,
+  "keeps_frame_less_xx_over_2level": true,
+  "root_shift_is_two_stack_mirrors": {
+   "first_mirror_frame": 0,
+   "second_mirror_frame": -1,
+   "shift_by": "its opposite"
+  },
+  "pairing_of_those_two_mirror_roots": 2,
+  "day_vector_square": 30,
+  "day_is_shift_by_T": true
+ },
+ "C_speed": {
+  "formula_for_observer_(0,1,1)": "speed squared = 1 + 2 form / (level + frame)^2",
+  "formula_holds": true,
+  "kept_by_random_words_of_the_ten_mirrors_applied_to_thing_and_observer": true,
+  "inside_vectors_with_level+frame>0_stay_so": true,
+  "speed_squared_of_a_root_by_level+frame": {
+   "-3": "13/9",
+   "-2": "2",
+   "-1": "5",
+   "0": null,
+   "1": "5",
+   "2": "2",
+   "3": "13/9",
+   "4": "5/4",
+   "5": "29/25",
+   "6": "10/9"
+  },
+  "places_tilt_against_speed": [
+   {
+    "frame": -1,
+    "tilt_squared": 0,
+    "speed_squared": "no time part"
+   },
+   {
+    "frame": 0,
+    "tilt_squared": 2,
+    "speed_squared": "5"
+   },
+   {
+    "frame": 1,
+    "tilt_squared": 4,
+    "speed_squared": "2"
+   },
+   {
+    "frame": 2,
+    "tilt_squared": 6,
+    "speed_squared": "13/9"
+   },
+   {
+    "frame": 5,
+    "tilt_squared": 12,
+    "speed_squared": "10/9"
+   },
+   {
+    "frame": 10,
+    "tilt_squared": 22,
+    "speed_squared": "125/121"
+   },
+   {
+    "frame": 100,
+    "tilt_squared": 202,
+    "speed_squared": "10205/10201"
+   }
+  ]
+ },
+ "D_observer": {
+  "node_mirrors_that_move_(0,1,1)": [
+   9
+  ],
+  "its_image_under_the_closing_mirror": [
+   [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   1,
+   2
+  ],
+  "same_as_shift_by_minus_top_root": true,
+  "roots_at_right_angles_to_it": 242,
+  "made_of": "stack root (a,0,1) + place (-a,1,0), pairing -3"
+ },
+ "E_families": {
+  "box": "level, frame >= 0, level + frame > 0, level x frame <= 7 (<= 4 each for the light line)",
+  "by_form": {
+   "0": {
+    "vectors_in_box": 191528,
+    "primitive": 191282,
+    "not_primitive": 246,
+    "families_of_primitive_ones": 1,
+    "families": [
+     {
+      "corner_vector": {
+       "x": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "x_half_square": 0,
+       "level": 0,
+       "frame": 1
+      },
+      "members_in_the_box": 191282,
+      "members_with_E8_part_nought_(level,frame)": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "cells_(level,frame)": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "-2": {
+    "vectors_in_box": 301921,
+    "primitive": 301921,
+    "not_primitive": 0,
+    "families_of_primitive_ones": 1,
+    "families": [
+     {
+      "corner_vector": {
+       "x": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "x_half_square": 0,
+       "level": 1,
+       "frame": 1
+      },
+      "members_in_the_box": 301921,
+      "members_with_E8_part_nought_(level,frame)": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cells_(level,frame)": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   "-4": {
+    "vectors_in_box": 150962,
+    "primitive": 150962,
+    "not_primitive": 0,
+    "families_of_primitive_ones": 2,
+    "families": [
+     {
+      "corner_vector": {
+       "x": [
+        -4,
+        -5,
+        -7,
+        -10,
+        -8,
+        -6,
+        -4,
+        -2
+       ],
+       "x_half_square": 2,
+       "level": 2,
+       "frame": 2
+      },
+      "members_in_the_box": 36720,
+      "members_with_E8_part_nought_(level,frame)": [],
+      "cells_(level,frame)": [
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     },
+     {
+      "corner_vector": {
+       "x": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "x_half_square": 0,
+       "level": 1,
+       "frame": 2
+      },
+      "members_in_the_box": 114242,
+      "members_with_E8_part_nought_(level,frame)": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cells_(level,frame)": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "-6": {
+    "vectors_in_box": 66962,
+    "primitive": 66962,
+    "not_primitive": 0,
+    "families_of_primitive_ones": 2,
+    "families": [
+     {
+      "corner_vector": {
+       "x": [
+        -2,
+        -3,
+        -4,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2
+       ],
+       "x_half_square": 1,
+       "level": 2,
+       "frame": 2
+      },
+      "members_in_the_box": 13680,
+      "members_with_E8_part_nought_(level,frame)": [],
+      "cells_(level,frame)": [
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     },
+     {
+      "corner_vector": {
+       "x": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "x_half_square": 0,
+       "level": 1,
+       "frame": 3
+      },
+      "members_in_the_box": 53282,
+      "members_with_E8_part_nought_(level,frame)": [
+       [
+        1,
+        3
+       ]
+      ],
+      "cells_(level,frame)": [
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        7,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "-8": {
+    "vectors_in_box": 22563,
+    "primitive": 22562,
+    "not_primitive": 1,
+    "families_of_primitive_ones": 2,
+    "families": [
+     {
+      "corner_vector": {
+       "x": [
+        -4,
+        -5,
+        -7,
+        -10,
+        -8,
+        -6,
+        -4,
+        -2
+       ],
+       "x_half_square": 2,
+       "level": 2,
+       "frame": 3
+      },
+      "members_in_the_box": 4320,
+      "members_with_E8_part_nought_(level,frame)": [],
+      "cells_(level,frame)": [
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     },
+     {
+      "corner_vector": {
+       "x": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "x_half_square": 0,
+       "level": 1,
+       "frame": 4
+      },
+      "members_in_the_box": 18242,
+      "members_with_E8_part_nought_(level,frame)": [
+       [
+        1,
+        4
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "cells_(level,frame)": [
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        7,
+        1
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "F_interval_from_tenth_root": [
+  {
+   "level": -2,
+   "frame": -2,
+   "roots": 30240,
+   "pairing": 0,
+   "form_on_the_difference": 4,
+   "apart": "space-like",
+   "their_sum_is": "beside"
+  },
+  {
+   "level": -2,
+   "frame": -1,
+   "roots": 6720,
+   "pairing": -1,
+   "form_on_the_difference": 6,
+   "apart": "space-like",
+   "their_sum_is": "a root"
+  },
+  {
+   "level": -2,
+   "frame": 0,
+   "roots": 240,
+   "pairing": -2,
+   "form_on_the_difference": 8,
+   "apart": "space-like",
+   "their_sum_is": "on the light line"
+  },
+  {
+   "level": -1,
+   "frame": -2,
+   "roots": 6720,
+   "pairing": 1,
+   "form_on_the_difference": 2,
+   "apart": "space-like",
+   "their_sum_is": "beside"
+  },
+  {
+   "level": -1,
+   "frame": -1,
+   "roots": 2160,
+   "pairing": 0,
+   "form_on_the_difference": 4,
+   "apart": "space-like",
+   "their_sum_is": "beside"
+  },
+  {
+   "level": -1,
+   "frame": 0,
+   "roots": 240,
+   "pairing": -1,
+   "form_on_the_difference": 6,
+   "apart": "space-like",
+   "their_sum_is": "a root"
+  },
+  {
+   "level": -1,
+   "frame": 1,
+   "roots": 1,
+   "pairing": -2,
+   "form_on_the_difference": 8,
+   "apart": "space-like",
+   "their_sum_is": "on the light line"
+  },
+  {
+   "level": 0,
+   "frame": -2,
+   "roots": 240,
+   "pairing": 2,
+   "form_on_the_difference": 0,
+   "apart": "light-like (or the same root)",
+   "their_sum_is": "beside"
+  },
+  {
+   "level": 0,
+   "frame": -1,
+   "roots": 240,
+   "pairing": 1,
+   "form_on_the_difference": 2,
+   "apart": "space-like",
+   "their_sum_is": "beside"
+  },
+  {
+   "level": 0,
+   "frame": 0,
+   "roots": 240,
+   "pairing": 0,
+   "form_on_the_difference": 4,
+   "apart": "space-like",
+   "their_sum_is": "beside"
+  },
+  {
+   "level": 0,
+   "frame": 1,
+   "roots": 240,
+   "pairing": -1,
+   "form_on_the_difference": 6,
+   "apart": "space-like",
+   "their_sum_is": "a root"
+  },
+  {
+   "level": 0,
+   "frame": 2,
+   "roots": 240,
+   "pairing": -2,
+   "form_on_the_difference": 8,
+   "apart": "space-like",
+   "their_sum_is": "on the light line"
+  },
+  {
+   "level": 0,
+   "frame": 3,
+   "roots": 240,
+   "pairing": -3,
+   "form_on_the_difference": 10,
+   "apart": "space-like",
+   "their_sum_is": "inside"
+  },
+  {
+   "level": 0,
+   "frame": 4,
+   "roots": 240,
+   "pairing": -4,
+   "form_on_the_difference": 12,
+   "apart": "space-like",
+   "their_sum_is": "inside"
+  },
+  {
+   "level": 1,
+   "frame": -1,
+   "roots": 1,
+   "pairing": 2,
+   "form_on_the_difference": 0,
+   "apart": "itself",
+   "their_sum_is": "beside"
+  },
+  {
+   "level": 1,
+   "frame": 0,
+   "roots": 240,
+   "pairing": 1,
+   "form_on_the_difference": 2,
+   "apart": "space-like",
+   "their_sum_is": "beside"
+  },
+  {
+   "level": 1,
+   "frame": 1,
+   "roots": 2160,
+   "pairing": 0,
+   "form_on_the_difference": 4,
+   "apart": "space-like",
+   "their_sum_is": "beside"
+  },
+  {
+   "level": 1,
+   "frame": 2,
+   "roots": 6720,
+   "pairing": -1,
+   "form_on_the_difference": 6,
+   "apart": "space-like",
+   "their_sum_is": "a root"
+  },
+  {
+   "level": 1,
+   "frame": 3,
+   "roots": 17520,
+   "pairing": -2,
+   "form_on_the_difference": 8,
+   "apart": "space-like",
+   "their_sum_is": "on the light line"
+  },
+  {
+   "level": 1,
+   "frame": 4,
+   "roots": 30240,
+   "pairing": -3,
+   "form_on_the_difference": 10,
+   "apart": "space-like",
+   "their_sum_is": "inside"
+  },
+  {
+   "level": 2,
+   "frame": 0,
+   "roots": 240,
+   "pairing": 2,
+   "form_on_the_difference": 0,
+   "apart": "light-like (or the same root)",
+   "their_sum_is": "beside"
+  },
+  {
+   "level": 2,
+   "frame": 1,
+   "roots": 6720,
+   "pairing": 1,
+   "form_on_the_difference": 2,
+   "apart": "space-like",
+   "their_sum_is": "beside"
+  },
+  {
+   "level": 2,
+   "frame": 2,
+   "roots": 30240,
+   "pairing": 0,
+   "form_on_the_difference": 4,
+   "apart": "space-like",
+   "their_sum_is": "beside"
+  },
+  {
+   "level": 2,
+   "frame": 3,
+   "roots": 82560,
+   "pairing": -1,
+   "form_on_the_difference": 6,
+   "apart": "space-like",
+   "their_sum_is": "a root"
+  },
+  {
+   "level": 2,
+   "frame": 4,
+   "roots": 181680,
+   "pairing": -2,
+   "form_on_the_difference": 8,
+   "apart": "space-like",
+   "their_sum_is": "on the light line"
+  },
+  {
+   "level": 3,
+   "frame": 0,
+   "roots": 240,
+   "pairing": 3,
+   "form_on_the_difference": -2,
+   "apart": "time-like",
+   "their_sum_is": "beside"
+  },
+  {
+   "level": 3,
+   "frame": 1,
+   "roots": 17520,
+   "pairing": 2,
+   "form_on_the_difference": 0,
+   "apart": "light-like (or the same root)",
+   "their_sum_is": "beside"
+  },
+  {
+   "level": 3,
+   "frame": 2,
+   "roots": 82560,
+   "pairing": 1,
+   "form_on_the_difference": 2,
+   "apart": "space-like",
+   "their_sum_is": "beside"
+  },
+  {
+   "level": 3,
+   "frame": 3,
+   "roots": 272160,
+   "pairing": 0,
+   "form_on_the_difference": 4,
+   "apart": "space-like",
+   "their_sum_is": "beside"
+  },
+  {
+   "level": 3,
+   "frame": 4,
+   "roots": 527520,
+   "pairing": -1,
+   "form_on_the_difference": 6,
+   "apart": "space-like",
+   "their_sum_is": "a root"
+  }
+ ],
+ "F_interval_from_a_stack_root": [
+  {
+   "level": -2,
+   "frame": -1,
+   "roots": 6720,
+   "time-like (pairing > 2)": 56,
+   "light-like or same (pairing 2)": 756,
+   "space-like (pairing < 2)": 5908,
+   "sum inside (pairing < -2)": 56,
+   "pairings": {
+    "-3": 56,
+    "-2": 756,
+    "-1": 1512,
+    "0": 2072,
+    "1": 1512,
+    "2": 756,
+    "3": 56
+   }
+  },
+  {
+   "level": -2,
+   "frame": 0,
+   "roots": 240,
+   "time-like (pairing > 2)": 0,
+   "light-like or same (pairing 2)": 1,
+   "space-like (pairing < 2)": 239,
+   "sum inside (pairing < -2)": 0,
+   "pairings": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   }
+  },
+  {
+   "level": -1,
+   "frame": -1,
+   "roots": 2160,
+   "time-like (pairing > 2)": 0,
+   "light-like or same (pairing 2)": 126,
+   "space-like (pairing < 2)": 2034,
+   "sum inside (pairing < -2)": 0,
+   "pairings": {
+    "-2": 126,
+    "-1": 576,
+    "0": 756,
+    "1": 576,
+    "2": 126
+   }
+  },
+  {
+   "level": -1,
+   "frame": 0,
+   "roots": 240,
+   "time-like (pairing > 2)": 0,
+   "light-like or same (pairing 2)": 1,
+   "space-like (pairing < 2)": 239,
+   "sum inside (pairing < -2)": 0,
+   "pairings": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   }
+  },
+  {
+   "level": -1,
+   "frame": 1,
+   "roots": 1,
+   "time-like (pairing > 2)": 0,
+   "light-like or same (pairing 2)": 0,
+   "space-like (pairing < 2)": 1,
+   "sum inside (pairing < -2)": 0,
+   "pairings": {
+    "0": 1
+   }
+  },
+  {
+   "level": 0,
+   "frame": -1,
+   "roots": 240,
+   "time-like (pairing > 2)": 0,
+   "light-like or same (pairing 2)": 1,
+   "space-like (pairing < 2)": 239,
+   "sum inside (pairing < -2)": 0,
+   "pairings": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   }
+  },
+  {
+   "level": 0,
+   "frame": 0,
+   "roots": 240,
+   "time-like (pairing > 2)": 0,
+   "light-like or same (pairing 2)": 1,
+   "space-like (pairing < 2)": 239,
+   "sum inside (pairing < -2)": 0,
+   "pairings": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   }
+  },
+  {
+   "level": 0,
+   "frame": 1,
+   "roots": 240,
+   "time-like (pairing > 2)": 0,
+   "light-like or same (pairing 2)": 1,
+   "space-like (pairing < 2)": 239,
+   "sum inside (pairing < -2)": 0,
+   "pairings": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   }
+  },
+  {
+   "level": 0,
+   "frame": 2,
+   "roots": 240,
+   "time-like (pairing > 2)": 0,
+   "light-like or same (pairing 2)": 1,
+   "space-like (pairing < 2)": 239,
+   "sum inside (pairing < -2)": 0,
+   "pairings": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   }
+  },
+  {
+   "level": 0,
+   "frame": 3,
+   "roots": 240,
+   "time-like (pairing > 2)": 0,
+   "light-like or same (pairing 2)": 1,
+   "space-like (pairing < 2)": 239,
+   "sum inside (pairing < -2)": 0,
+   "pairings": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   }
+  },
+  {
+   "level": 1,
+   "frame": -1,
+   "roots": 1,
+   "time-like (pairing > 2)": 0,
+   "light-like or same (pairing 2)": 0,
+   "space-like (pairing < 2)": 1,
+   "sum inside (pairing < -2)": 0,
+   "pairings": {
+    "0": 1
+   }
+  },
+  {
+   "level": 1,
+   "frame": 0,
+   "roots": 240,
+   "time-like (pairing > 2)": 0,
+   "light-like or same (pairing 2)": 1,
+   "space-like (pairing < 2)": 239,
+   "sum inside (pairing < -2)": 0,
+   "pairings": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   }
+  },
+  {
+   "level": 1,
+   "frame": 1,
+   "roots": 2160,
+   "time-like (pairing > 2)": 0,
+   "light-like or same (pairing 2)": 126,
+   "space-like (pairing < 2)": 2034,
+   "sum inside (pairing < -2)": 0,
+   "pairings": {
+    "-2": 126,
+    "-1": 576,
+    "0": 756,
+    "1": 576,
+    "2": 126
+   }
+  },
+  {
+   "level": 1,
+   "frame": 2,
+   "roots": 6720,
+   "time-like (pairing > 2)": 56,
+   "light-like or same (pairing 2)": 756,
+   "space-like (pairing < 2)": 5908,
+   "sum inside (pairing < -2)": 56,
+   "pairings": {
+    "-3": 56,
+    "-2": 756,
+    "-1": 1512,
+    "0": 2072,
+    "1": 1512,
+    "2": 756,
+    "3": 56
+   }
+  },
+  {
+   "level": 1,
+   "frame": 3,
+   "roots": 17520,
+   "time-like (pairing > 2)": 577,
+   "light-like or same (pairing 2)": 2072,
+   "space-like (pairing < 2)": 14871,
+   "sum inside (pairing < -2)": 577,
+   "pairings": {
+    "-4": 1,
+    "-3": 576,
+    "-2": 2072,
+    "-1": 4032,
+    "0": 4158,
+    "1": 4032,
+    "2": 2072,
+    "3": 576,
+    "4": 1
+   }
+  },
+  {
+   "level": 2,
+   "frame": 0,
+   "roots": 240,
+   "time-like (pairing > 2)": 0,
+   "light-like or same (pairing 2)": 1,
+   "space-like (pairing < 2)": 239,
+   "sum inside (pairing < -2)": 0,
+   "pairings": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   }
+  },
+  {
+   "level": 2,
+   "frame": 1,
+   "roots": 6720,
+   "time-like (pairing > 2)": 56,
+   "light-like or same (pairing 2)": 756,
+   "space-like (pairing < 2)": 5908,
+   "sum inside (pairing < -2)": 56,
+   "pairings": {
+    "-3": 56,
+    "-2": 756,
+    "-1": 1512,
+    "0": 2072,
+    "1": 1512,
+    "2": 756,
+    "3": 56
+   }
+  },
+  {
+   "level": 2,
+   "frame": 2,
+   "roots": 30240,
+   "time-like (pairing > 2)": 1638,
+   "light-like or same (pairing 2)": 4158,
+   "space-like (pairing < 2)": 24444,
+   "sum inside (pairing < -2)": 1638,
+   "pairings": {
+    "-4": 126,
+    "-3": 1512,
+    "-2": 4158,
+    "-1": 5544,
+    "0": 7560,
+    "1": 5544,
+    "2": 4158,
+    "3": 1512,
+    "4": 126
+   }
+  },
+  {
+   "level": 2,
+   "frame": 3,
+   "roots": 82560,
+   "time-like (pairing > 2)": 7672,
+   "light-like or same (pairing 2)": 11592,
+   "space-like (pairing < 2)": 63296,
+   "sum inside (pairing < -2)": 7672,
+   "pairings": {
+    "-5": 56,
+    "-4": 2072,
+    "-3": 5544,
+    "-2": 11592,
+    "-1": 13664,
+    "0": 16704,
+    "1": 13664,
+    "2": 11592,
+    "3": 5544,
+    "4": 2072,
+    "5": 56
+   }
+  },
+  {
+   "level": 3,
+   "frame": 0,
+   "roots": 240,
+   "time-like (pairing > 2)": 0,
+   "light-like or same (pairing 2)": 1,
+   "space-like (pairing < 2)": 239,
+   "sum inside (pairing < -2)": 0,
+   "pairings": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   }
+  },
+  {
+   "level": 3,
+   "frame": 1,
+   "roots": 17520,
+   "time-like (pairing > 2)": 577,
+   "light-like or same (pairing 2)": 2072,
+   "space-like (pairing < 2)": 14871,
+   "sum inside (pairing < -2)": 577,
+   "pairings": {
+    "-4": 1,
+    "-3": 576,
+    "-2": 2072,
+    "-1": 4032,
+    "0": 4158,
+    "1": 4032,
+    "2": 2072,
+    "3": 576,
+    "4": 1
+   }
+  },
+  {
+   "level": 3,
+   "frame": 2,
+   "roots": 82560,
+   "time-like (pairing > 2)": 7672,
+   "light-like or same (pairing 2)": 11592,
+   "space-like (pairing < 2)": 63296,
+   "sum inside (pairing < -2)": 7672,
+   "pairings": {
+    "-5": 56,
+    "-4": 2072,
+    "-3": 5544,
+    "-2": 11592,
+    "-1": 13664,
+    "0": 16704,
+    "1": 13664,
+    "2": 11592,
+    "3": 5544,
+    "4": 2072,
+    "5": 56
+   }
+  }
+ ],
+ "F_two_places": [
+  {
+   "squared_distance": 0,
+   "pairing": 2,
+   "how_many": 1,
+   "apart": "the same",
+   "their_sum_is": "beside"
+  },
+  {
+   "squared_distance": 2,
+   "pairing": 1,
+   "how_many": 240,
+   "apart": "space-like",
+   "their_sum_is": "beside"
+  },
+  {
+   "squared_distance": 4,
+   "pairing": 0,
+   "how_many": 2160,
+   "apart": "space-like",
+   "their_sum_is": "beside"
+  },
+  {
+   "squared_distance": 6,
+   "pairing": -1,
+   "how_many": 6720,
+   "apart": "space-like",
+   "their_sum_is": "a root"
+  },
+  {
+   "squared_distance": 8,
+   "pairing": -2,
+   "how_many": 17520,
+   "apart": "space-like",
+   "their_sum_is": "on the light line"
+  },
+  {
+   "squared_distance": 10,
+   "pairing": -3,
+   "how_many": 30240,
+   "apart": "space-like",
+   "their_sum_is": "inside"
+  },
+  {
+   "squared_distance": 12,
+   "pairing": -4,
+   "how_many": 60480,
+   "apart": "space-like",
+   "their_sum_is": "inside"
+  },
+  {
+   "squared_distance": 14,
+   "pairing": -5,
+   "how_many": 82560,
+   "apart": "space-like",
+   "their_sum_is": "inside"
+  }
+ ],
+ "F_stack_alone": {
+  "pairings": [
+   -2,
+   -1,
+   0,
+   1,
+   2
+  ],
+  "counts_per_frame": [
+   1,
+   56,
+   126,
+   56,
+   1
+  ],
+  "time-like_pairs": 0,
+  "light-like_pairs": "the same root at two frames, any gap",
+  "rest": "space-like"
+ },
+ "G_bodies": [
+  {
+   "M2": 2,
+   "vector": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    1,
+    1
+   ],
+   "x_half_square": 0,
+   "ordered_pairs_of_roots": 480,
+   "pairs": 240,
+   "by_level_of_first_root": {
+    "0": 240,
+    "1": 240
+   },
+   "same_in_smaller_box": true,
+   "can_be_brought_to_E8_part_nought": true,
+   "speed_squared_for_(0,1,1)": "0",
+   "roots_at_right_angles": 242,
+   "those_by_level": {
+    "-1": 1,
+    "0": 240,
+    "1": 1
+   },
+   "same_in_smaller_box_": true,
+   "node_mirrors_that_move_it": [
+    9
+   ]
+  },
+  {
+   "M2": 4,
+   "vector": [
+    [
+     -4,
+     -5,
+     -7,
+     -10,
+     -8,
+     -6,
+     -4,
+     -2
+    ],
+    2,
+    2
+   ],
+   "x_half_square": 2,
+   "ordered_pairs_of_roots": 672,
+   "pairs": 336,
+   "by_level_of_first_root": {
+    "0": 112,
+    "1": 448,
+    "2": 112
+   },
+   "same_in_smaller_box": true,
+   "can_be_brought_to_E8_part_nought": false,
+   "speed_squared_for_(0,1,1)": "1/2",
+   "roots_at_right_angles": 144,
+   "those_by_level": {
+    "-1": 16,
+    "0": 112,
+    "1": 16
+   },
+   "same_in_smaller_box_": true,
+   "node_mirrors_that_move_it": [
+    1
+   ]
+  },
+  {
+   "M2": 4,
+   "vector": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    1,
+    2
+   ],
+   "x_half_square": 0,
+   "ordered_pairs_of_roots": 480,
+   "pairs": 240,
+   "by_level_of_first_root": {
+    "0": 240,
+    "1": 240
+   },
+   "same_in_smaller_box": true,
+   "can_be_brought_to_E8_part_nought": true,
+   "speed_squared_for_(0,1,1)": "1/9",
+   "roots_at_right_angles": 240,
+   "those_by_level": {
+    "0": 240
+   },
+   "same_in_smaller_box_": true,
+   "node_mirrors_that_move_it": [
+    9,
+    10
+   ]
+  },
+  {
+   "M2": 6,
+   "vector": [
+    [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -3,
+     -2
+    ],
+    2,
+    2
+   ],
+   "x_half_square": 1,
+   "ordered_pairs_of_roots": 912,
+   "pairs": 456,
+   "by_level_of_first_root": {
+    "0": 112,
+    "1": 688,
+    "2": 112
+   },
+   "same_in_smaller_box": true,
+   "can_be_brought_to_E8_part_nought": false,
+   "speed_squared_for_(0,1,1)": "1/4",
+   "roots_at_right_angles": 132,
+   "those_by_level": {
+    "-1": 2,
+    "0": 128,
+    "1": 2
+   },
+   "same_in_smaller_box_": true,
+   "node_mirrors_that_move_it": [
+    8
+   ]
+  },
+  {
+   "M2": 6,
+   "vector": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    1,
+    3
+   ],
+   "x_half_square": 0,
+   "ordered_pairs_of_roots": 480,
+   "pairs": 240,
+   "by_level_of_first_root": {
+    "0": 240,
+    "1": 240
+   },
+   "same_in_smaller_box": true,
+   "can_be_brought_to_E8_part_nought": true,
+   "speed_squared_for_(0,1,1)": "1/4",
+   "roots_at_right_angles": 240,
+   "those_by_level": {
+    "0": 240
+   },
+   "same_in_smaller_box_": true,
+   "node_mirrors_that_move_it": [
+    9,
+    10
+   ]
+  },
+  {
+   "M2": 8,
+   "vector": [
+    [
+     -4,
+     -5,
+     -7,
+     -10,
+     -8,
+     -6,
+     -4,
+     -2
+    ],
+    2,
+    3
+   ],
+   "x_half_square": 2,
+   "ordered_pairs_of_roots": 1248,
+   "pairs": 624,
+   "by_level_of_first_root": {
+    "0": 112,
+    "1": 1024,
+    "2": 112
+   },
+   "same_in_smaller_box": true,
+   "can_be_brought_to_E8_part_nought": false,
+   "speed_squared_for_(0,1,1)": "9/25",
+   "roots_at_right_angles": 112,
+   "those_by_level": {
+    "0": 112
+   },
+   "same_in_smaller_box_": true,
+   "node_mirrors_that_move_it": [
+    1,
+    10
+   ]
+  },
+  {
+   "M2": 8,
+   "vector": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    1,
+    4
+   ],
+   "x_half_square": 0,
+   "ordered_pairs_of_roots": 480,
+   "pairs": 240,
+   "by_level_of_first_root": {
+    "0": 240,
+    "1": 240
+   },
+   "same_in_smaller_box": true,
+   "can_be_brought_to_E8_part_nought": true,
+   "speed_squared_for_(0,1,1)": "9/25",
+   "roots_at_right_angles": 240,
+   "those_by_level": {
+    "0": 240
+   },
+   "same_in_smaller_box_": true,
+   "node_mirrors_that_move_it": [
+    9,
+    10
+   ]
+  }
+ ],
+ "G_smallest_inside_by_cell": [
+  {
+   "level": 1,
+   "frame": 1,
+   "form_-2": 1,
+   "form_-4": 0,
+   "form_-6": 0
+  },
+  {
+   "level": 1,
+   "frame": 2,
+   "form_-2": 240,
+   "form_-4": 1,
+   "form_-6": 0
+  },
+  {
+   "level": 1,
+   "frame": 3,
+   "form_-2": 2160,
+   "form_-4": 240,
+   "form_-6": 1
+  },
+  {
+   "level": 1,
+   "frame": 4,
+   "form_-2": 6720,
+   "form_-4": 2160,
+   "form_-6": 240
+  },
+  {
+   "level": 2,
+   "frame": 1,
+   "form_-2": 240,
+   "form_-4": 1,
+   "form_-6": 0
+  },
+  {
+   "level": 2,
+   "frame": 2,
+   "form_-2": 6720,
+   "form_-4": 2160,
+   "form_-6": 240
+  },
+  {
+   "level": 2,
+   "frame": 3,
+   "form_-2": 30240,
+   "form_-4": 17520,
+   "form_-6": 6720
+  },
+  {
+   "level": 3,
+   "frame": 1,
+   "form_-2": 2160,
+   "form_-4": 240,
+   "form_-6": 1
+  },
+  {
+   "level": 3,
+   "frame": 2,
+   "form_-2": 30240,
+   "form_-4": 17520,
+   "form_-6": 6720
+  },
+  {
+   "level": 4,
+   "frame": 1,
+   "form_-2": 6720,
+   "form_-4": 2160,
+   "form_-6": 240
+  }
+ ],
+ "G_least_stretch": [
+  {
+   "M2": 2,
+   "body": "(0, 1, 1)",
+   "least_stretch": "3/2",
+   "bodies_at_it": 480,
+   "example_cell_(level,frame,half-square)": [
+    1,
+    2,
+    1
+   ],
+   "least_speed_squared": "5/9",
+   "equals_1+1/M2": true
+  },
+  {
+   "M2": 4,
+   "body": "(0, 1, 2)",
+   "least_stretch": "5/4",
+   "bodies_at_it": 241,
+   "example_cell_(level,frame,half-square)": [
+    1,
+    3,
+    1
+   ],
+   "least_speed_squared": "9/25",
+   "equals_1+1/M2": true
+  },
+  {
+   "M2": 6,
+   "body": "(0, 1, 3)",
+   "least_stretch": "7/6",
+   "bodies_at_it": 240,
+   "example_cell_(level,frame,half-square)": [
+    1,
+    4,
+    1
+   ],
+   "least_speed_squared": "13/49",
+   "equals_1+1/M2": true
+  },
+  {
+   "M2": 8,
+   "body": "(0, 1, 4)",
+   "least_stretch": "9/8",
+   "bodies_at_it": 240,
+   "example_cell_(level,frame,half-square)": [
+    1,
+    5,
+    1
+   ],
+   "least_speed_squared": "17/81",
+   "equals_1+1/M2": true
+  }
+ ],
+ "H_two_mirrors": [
+  {
+   "pair": "pairing 0: two stack roots at right angles",
+   "pairing": 0,
+   "trace": 6,
+   "comes_back_after": 2,
+   "(move - 1)^k = 0 at k": null,
+   "directions_left_alone": 8,
+   "kind": "turn"
+  },
+  {
+   "pair": "pairing -1: two stack roots that meet",
+   "pairing": -1,
+   "trace": 7,
+   "comes_back_after": 3,
+   "(move - 1)^k = 0 at k": null,
+   "directions_left_alone": 8,
+   "kind": "turn"
+  },
+  {
+   "pair": "pairing 2: a stack root at frames 0 and 1",
+   "pairing": 2,
+   "trace": 10,
+   "comes_back_after": null,
+   "(move - 1)^k = 0 at k": 3,
+   "directions_left_alone": 8,
+   "kind": "shift"
+  },
+  {
+   "pair": "pairing -3: stack root (a,0,1) and place (-a,1,0)",
+   "pairing": -3,
+   "trace": 15,
+   "comes_back_after": null,
+   "(move - 1)^k = 0 at k": null,
+   "directions_left_alone": 8,
+   "kind": "boost",
+   "body_in_the_plane": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    1,
+    1
+   ],
+   "its_form": -2,
+   "body_after_1_2_3_4_boosts_(level,frame,x_half_square)": [
+    [
+     2,
+     5,
+     9
+    ],
+    [
+     13,
+     34,
+     441
+    ],
+    [
+     89,
+     233,
+     20736
+    ],
+    [
+     610,
+     1597,
+     974169
+    ]
+   ],
+   "stretch_after_1_2_3_4": [
+    "7/2",
+    "47/2",
+    "161",
+    "2207/2"
+   ],
+   "stretch_formula_(p^2-2)/2": "7/2",
+   "speeds_squared": [
+    "45/49",
+    "2205/2209",
+    "25920/25921",
+    "4870845/4870849"
+   ],
+   "speeds_add_Einsteins_way_1+1=2,1+2=3,2+2=4,1+3=4": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "stretch_factor_of_the_two_light_lines": "(7 + root of 45) / 2"
+  },
+  {
+   "pair": "pairing -4: the tenth root and a place at squared distance 12",
+   "pairing": -4,
+   "trace": 22,
+   "comes_back_after": null,
+   "(move - 1)^k = 0 at k": null,
+   "directions_left_alone": 8,
+   "kind": "boost",
+   "body_in_the_plane": [
+    [
+     -6,
+     -9,
+     -12,
+     -18,
+     -15,
+     -12,
+     -8,
+     -4
+    ],
+    2,
+    4
+   ],
+   "its_form": -4,
+   "body_after_1_2_3_4_boosts_(level,frame,x_half_square)": [
+    [
+     14,
+     4,
+     54
+    ],
+    [
+     194,
+     52,
+     10086
+    ],
+    [
+     2702,
+     724,
+     1956246
+    ],
+    [
+     37634,
+     10084,
+     379501254
+    ]
+   ],
+   "stretch_after_1_2_3_4": [
+    "7",
+    "97",
+    "1351",
+    "18817"
+   ],
+   "stretch_formula_(p^2-2)/2": "7",
+   "speeds_squared": [
+    "48/49",
+    "9408/9409",
+    "1825200/1825201",
+    "354079488/354079489"
+   ],
+   "speeds_add_Einsteins_way_1+1=2,1+2=3,2+2=4,1+3=4": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "stretch_factor_of_the_two_light_lines": "(14 + root of 192) / 2"
+  }
+ ],
+ "H_shifts_from_rest": [
+  {
+   "square_of_u": 2,
+   "moved_body": "(u, 1, 2)",
+   "stretch": "3/2",
+   "is_1+uu/4": true,
+   "speed_squared": "5/9",
+   "stretch_after_two": "3",
+   "after_three": "11/2",
+   "two_shifts_add_Einsteins_way": false,
+   "Galileo_would_give_speed_squared_for_two": "20/9",
+   "real_speed_squared_for_two": "8/9"
+  },
+  {
+   "square_of_u": 4,
+   "moved_body": "(u, 1, 3)",
+   "stretch": "2",
+   "is_1+uu/4": true,
+   "speed_squared": "3/4",
+   "stretch_after_two": "5",
+   "after_three": "10",
+   "two_shifts_add_Einsteins_way": false,
+   "Galileo_would_give_speed_squared_for_two": "3",
+   "real_speed_squared_for_two": "24/25"
+  },
+  {
+   "square_of_u": 6,
+   "moved_body": "(u, 1, 4)",
+   "stretch": "5/2",
+   "is_1+uu/4": true,
+   "speed_squared": "21/25",
+   "stretch_after_two": "7",
+   "after_three": "29/2",
+   "two_shifts_add_Einsteins_way": false,
+   "Galileo_would_give_speed_squared_for_two": "84/25",
+   "real_speed_squared_for_two": "48/49"
+  },
+  {
+   "square_of_u": 8,
+   "moved_body": "(u, 1, 5)",
+   "stretch": "3",
+   "is_1+uu/4": true,
+   "speed_squared": "8/9",
+   "stretch_after_two": "9",
+   "after_three": "19",
+   "two_shifts_add_Einsteins_way": false,
+   "Galileo_would_give_speed_squared_for_two": "32/9",
+   "real_speed_squared_for_two": "80/81"
+  }
+ ],
+ "H_day_on_the_smallest_body": {
+  "body_after_a_day": "(T, 1, 16)",
+  "stretch": "17/2",
+  "speed_squared": "285/289",
+  "stretch_after_k_days_k=1..4": [
+   "17/2",
+   "31",
+   "137/2",
+   "121"
+  ]
+ },
+ "H_bodies_at_a_fraction_of_the_top_speed": [
+  {
+   "M2": 2,
+   "level+frame": 2,
+   "speed": "0",
+   "cells_(level,frame,how_many)": [
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "M2": 4,
+   "level+frame": 3,
+   "speed": "1/3",
+   "cells_(level,frame,how_many)": [
+    [
+     1,
+     2,
+     1
+    ],
+    [
+     2,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "M2": 6,
+   "level+frame": 4,
+   "speed": "1/2",
+   "cells_(level,frame,how_many)": [
+    [
+     1,
+     3,
+     1
+    ],
+    [
+     2,
+     2,
+     240
+    ],
+    [
+     3,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "M2": 8,
+   "level+frame": 4,
+   "speed": "0",
+   "cells_(level,frame,how_many)": [
+    [
+     2,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "M2": 8,
+   "level+frame": 5,
+   "speed": "3/5",
+   "cells_(level,frame,how_many)": [
+    [
+     1,
+     4,
+     1
+    ],
+    [
+     2,
+     3,
+     2160
+    ],
+    [
+     3,
+     2,
+     2160
+    ],
+    [
+     4,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "M2": 10,
+   "level+frame": 6,
+   "speed": "2/3",
+   "cells_(level,frame,how_many)": [
+    [
+     1,
+     5,
+     1
+    ],
+    [
+     2,
+     4,
+     6720
+    ],
+    [
+     3,
+     3,
+     17520
+    ],
+    [
+     4,
+     2,
+     6720
+    ],
+    [
+     5,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "M2": 12,
+   "level+frame": 5,
+   "speed": "1/5",
+   "cells_(level,frame,how_many)": [
+    [
+     2,
+     3,
+     1
+    ],
+    [
+     3,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "M2": 12,
+   "level+frame": 7,
+   "speed": "5/7",
+   "cells_(level,frame,how_many)": [
+    [
+     1,
+     6,
+     1
+    ],
+    [
+     2,
+     5,
+     17520
+    ],
+    [
+     3,
+     4,
+     60480
+    ],
+    [
+     4,
+     3,
+     60480
+    ],
+    [
+     5,
+     2,
+     17520
+    ],
+    [
+     6,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "M2": 14,
+   "level+frame": 8,
+   "speed": "3/4",
+   "cells_(level,frame,how_many)": [
+    [
+     1,
+     7,
+     1
+    ],
+    [
+     2,
+     6,
+     30240
+    ],
+    [
+     3,
+     5,
+     140400
+    ],
+    [
+     4,
+     4,
+     181680
+    ],
+    [
+     5,
+     3,
+     140400
+    ],
+    [
+     6,
+     2,
+     30240
+    ],
+    [
+     7,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "M2": 16,
+   "level+frame": 6,
+   "speed": "1/3",
+   "cells_(level,frame,how_many)": [
+    [
+     2,
+     4,
+     1
+    ],
+    [
+     3,
+     3,
+     240
+    ],
+    [
+     4,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "M2": 16,
+   "level+frame": 9,
+   "speed": "7/9",
+   "cells_(level,frame,how_many)": [
+    [
+     1,
+     8,
+     1
+    ],
+    [
+     2,
+     7,
+     60480
+    ],
+    [
+     3,
+     6,
+     272160
+    ],
+    [
+     4,
+     5,
+     490560
+    ],
+    [
+     5,
+     4,
+     490560
+    ],
+    [
+     6,
+     3,
+     272160
+    ],
+    [
+     7,
+     2,
+     60480
+    ],
+    [
+     8,
+     1,
+     1
+    ]
+   ]
+  }
+ ],
+ "H_rest_to_three_fifths": {
+  "at_rest": "(0,2,2), twice (0,1,1)",
+  "moving": "(0,1,4), not a multiple",
+  "speed_squared": "9/25",
+  "a_move_joins_them": false,
+  "why": "every move keeps \"is a multiple\""
+ },
+ "seconds": 24.0
+}

@@ -1,0 +1,1215 @@
+{
+ "part1_E12_exact": {
+  "12": {
+   "bipartite": {
+    "order": [
+     0,
+     2,
+     4,
+     6,
+     8,
+     10,
+     1,
+     3,
+     5,
+     7,
+     9,
+     11
+    ],
+    "dim_Phi3_kernel": 2,
+    "Phi3_basis_integer": [
+     [
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    ],
+    "Gram_Phi3_plane": [
+     [
+      "8",
+      "-4"
+     ],
+     [
+      "-4",
+      "8"
+     ]
+    ],
+    "E8_share_eigenvalues_on_Phi3_plane": {
+     "3/4": 2
+    },
+    "P_preserves_Phi3_plane": false,
+    "dim(Phi3 + A2)": 4,
+    "dim(Phi3 meet A2)": 0,
+    "T_commutes_with_P": false,
+    "T_preserves_A2_plane": false,
+    "rank(TP-PT)": 4,
+    "dim ker(T-P)": 2,
+    "dim ker(T-P^-1)": 0,
+    "cos2_principal_angles_Phi3_vs_A2": {
+     "0": 1,
+     "1/3": 1
+    },
+    "cos2_float": [
+     0.3333333333333333,
+     0.0
+    ]
+   },
+   "plain 0..n-1": {
+    "order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "dim_Phi3_kernel": 2,
+    "Phi3_basis_integer": [
+     [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ]
+    ],
+    "Gram_Phi3_plane": [
+     [
+      "8",
+      "-4"
+     ],
+     [
+      "-4",
+      "8"
+     ]
+    ],
+    "E8_share_eigenvalues_on_Phi3_plane": {
+     "3/4": 2
+    },
+    "P_preserves_Phi3_plane": false,
+    "dim(Phi3 + A2)": 4,
+    "dim(Phi3 meet A2)": 0,
+    "T_commutes_with_P": false,
+    "T_preserves_A2_plane": false,
+    "rank(TP-PT)": 2,
+    "dim ker(T-P)": 0,
+    "dim ker(T-P^-1)": 2,
+    "cos2_principal_angles_Phi3_vs_A2": {
+     "1/4": 2
+    },
+    "cos2_float": [
+     0.25,
+     0.25
+    ]
+   },
+   "E8 first then tail": {
+    "order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     11,
+     7,
+     8,
+     9,
+     10
+    ],
+    "dim_Phi3_kernel": 2,
+    "Phi3_basis_integer": [
+     [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ]
+    ],
+    "Gram_Phi3_plane": [
+     [
+      "8",
+      "-4"
+     ],
+     [
+      "-4",
+      "8"
+     ]
+    ],
+    "E8_share_eigenvalues_on_Phi3_plane": {
+     "3/4": 2
+    },
+    "P_preserves_Phi3_plane": false,
+    "dim(Phi3 + A2)": 4,
+    "dim(Phi3 meet A2)": 0,
+    "T_commutes_with_P": false,
+    "T_preserves_A2_plane": false,
+    "rank(TP-PT)": 2,
+    "dim ker(T-P)": 0,
+    "dim ker(T-P^-1)": 2,
+    "cos2_principal_angles_Phi3_vs_A2": {
+     "1/4": 2
+    },
+    "cos2_float": [
+     0.25,
+     0.25
+    ]
+   },
+   "random12": [
+    {
+     "order": [
+      3,
+      0,
+      1,
+      10,
+      6,
+      5,
+      2,
+      4,
+      7,
+      9,
+      8,
+      11
+     ],
+     "dim_Phi3_kernel": 2,
+     "Phi3_basis_integer": [
+      [
+       0,
+       -1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       -1,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       -1,
+       0,
+       0,
+       0,
+       -1,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       1,
+       0
+      ]
+     ],
+     "Gram_Phi3_plane": [
+      [
+       "8",
+       "-4"
+      ],
+      [
+       "-4",
+       "8"
+      ]
+     ],
+     "E8_share_eigenvalues_on_Phi3_plane": {
+      "3/4": 2
+     },
+     "P_preserves_Phi3_plane": false,
+     "dim(Phi3 + A2)": 4,
+     "dim(Phi3 meet A2)": 0,
+     "T_commutes_with_P": false,
+     "T_preserves_A2_plane": false,
+     "rank(TP-PT)": 4,
+     "dim ker(T-P)": 2,
+     "dim ker(T-P^-1)": 0,
+     "cos2_principal_angles_Phi3_vs_A2": {
+      "0": 1,
+      "1/3": 1
+     },
+     "cos2_float": [
+      0.3333333333333333,
+      0.0
+     ]
+    },
+    {
+     "order": [
+      2,
+      7,
+      10,
+      6,
+      0,
+      8,
+      3,
+      9,
+      1,
+      4,
+      5,
+      11
+     ],
+     "dim_Phi3_kernel": 2,
+     "Phi3_basis_integer": [
+      [
+       1,
+       1,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -1,
+       0,
+       0,
+       1,
+       0
+      ]
+     ],
+     "Gram_Phi3_plane": [
+      [
+       "8",
+       "-4"
+      ],
+      [
+       "-4",
+       "8"
+      ]
+     ],
+     "E8_share_eigenvalues_on_Phi3_plane": {
+      "3/4": 2
+     },
+     "P_preserves_Phi3_plane": false,
+     "dim(Phi3 + A2)": 4,
+     "dim(Phi3 meet A2)": 0,
+     "T_commutes_with_P": false,
+     "T_preserves_A2_plane": false,
+     "rank(TP-PT)": 4,
+     "dim ker(T-P)": 2,
+     "dim ker(T-P^-1)": 0,
+     "cos2_principal_angles_Phi3_vs_A2": {
+      "1/3": 1,
+      "0": 1
+     },
+     "cos2_float": [
+      0.3333333333333333,
+      0.0
+     ]
+    },
+    {
+     "order": [
+      7,
+      5,
+      6,
+      3,
+      10,
+      8,
+      11,
+      2,
+      1,
+      4,
+      0,
+      9
+     ],
+     "dim_Phi3_kernel": 2,
+     "Phi3_basis_integer": [
+      [
+       -1,
+       -1,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       -1,
+       0,
+       0,
+       1,
+       0
+      ]
+     ],
+     "Gram_Phi3_plane": [
+      [
+       "8",
+       "-4"
+      ],
+      [
+       "-4",
+       "8"
+      ]
+     ],
+     "E8_share_eigenvalues_on_Phi3_plane": {
+      "3/4": 2
+     },
+     "P_preserves_Phi3_plane": false,
+     "dim(Phi3 + A2)": 4,
+     "dim(Phi3 meet A2)": 0,
+     "T_commutes_with_P": false,
+     "T_preserves_A2_plane": false,
+     "rank(TP-PT)": 4,
+     "dim ker(T-P)": 0,
+     "dim ker(T-P^-1)": 2,
+     "cos2_principal_angles_Phi3_vs_A2": {
+      "1/3": 1,
+      "0": 1
+     },
+     "cos2_float": [
+      0.3333333333333333,
+      0.0
+     ]
+    },
+    {
+     "order": [
+      8,
+      11,
+      1,
+      0,
+      4,
+      6,
+      3,
+      10,
+      7,
+      9,
+      5,
+      2
+     ],
+     "dim_Phi3_kernel": 2,
+     "Phi3_basis_integer": [
+      [
+       -1,
+       -1,
+       0,
+       1,
+       0,
+       0,
+       0,
+       -1,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       1,
+       0
+      ]
+     ],
+     "Gram_Phi3_plane": [
+      [
+       "8",
+       "-4"
+      ],
+      [
+       "-4",
+       "8"
+      ]
+     ],
+     "E8_share_eigenvalues_on_Phi3_plane": {
+      "3/4": 2
+     },
+     "P_preserves_Phi3_plane": false,
+     "dim(Phi3 + A2)": 4,
+     "dim(Phi3 meet A2)": 0,
+     "T_commutes_with_P": false,
+     "T_preserves_A2_plane": false,
+     "rank(TP-PT)": 4,
+     "dim ker(T-P)": 2,
+     "dim ker(T-P^-1)": 0,
+     "cos2_principal_angles_Phi3_vs_A2": {
+      "0": 1,
+      "1/3": 1
+     },
+     "cos2_float": [
+      0.3333333333333333,
+      0.0
+     ]
+    },
+    {
+     "order": [
+      0,
+      7,
+      3,
+      6,
+      9,
+      11,
+      8,
+      5,
+      2,
+      10,
+      4,
+      1
+     ],
+     "dim_Phi3_kernel": 2,
+     "Phi3_basis_integer": [
+      [
+       1,
+       0,
+       0,
+       -1,
+       -1,
+       0,
+       0,
+       -1,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       1,
+       0,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       1,
+       0
+      ]
+     ],
+     "Gram_Phi3_plane": [
+      [
+       "8",
+       "-4"
+      ],
+      [
+       "-4",
+       "8"
+      ]
+     ],
+     "E8_share_eigenvalues_on_Phi3_plane": {
+      "3/4": 2
+     },
+     "P_preserves_Phi3_plane": false,
+     "dim(Phi3 + A2)": 4,
+     "dim(Phi3 meet A2)": 0,
+     "T_commutes_with_P": false,
+     "T_preserves_A2_plane": false,
+     "rank(TP-PT)": 2,
+     "dim ker(T-P)": 2,
+     "dim ker(T-P^-1)": 0,
+     "cos2_principal_angles_Phi3_vs_A2": {
+      "1/4": 2
+     },
+     "cos2_float": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "order": [
+      3,
+      2,
+      5,
+      0,
+      4,
+      8,
+      6,
+      11,
+      1,
+      10,
+      9,
+      7
+     ],
+     "dim_Phi3_kernel": 2,
+     "Phi3_basis_integer": [
+      [
+       0,
+       -1,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       -1,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       -1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       1,
+       0
+      ]
+     ],
+     "Gram_Phi3_plane": [
+      [
+       "8",
+       "-4"
+      ],
+      [
+       "-4",
+       "8"
+      ]
+     ],
+     "E8_share_eigenvalues_on_Phi3_plane": {
+      "3/4": 2
+     },
+     "P_preserves_Phi3_plane": false,
+     "dim(Phi3 + A2)": 4,
+     "dim(Phi3 meet A2)": 0,
+     "T_commutes_with_P": false,
+     "T_preserves_A2_plane": false,
+     "rank(TP-PT)": 4,
+     "dim ker(T-P)": 0,
+     "dim ker(T-P^-1)": 2,
+     "cos2_principal_angles_Phi3_vs_A2": {
+      "0": 1,
+      "1/3": 1
+     },
+     "cos2_float": [
+      0.3333333333333333,
+      0.0
+     ]
+    },
+    {
+     "order": [
+      5,
+      10,
+      0,
+      3,
+      1,
+      9,
+      8,
+      4,
+      2,
+      6,
+      11,
+      7
+     ],
+     "dim_Phi3_kernel": 2,
+     "Phi3_basis_integer": [
+      [
+       0,
+       -1,
+       0,
+       1,
+       1,
+       0,
+       -1,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       -1,
+       0,
+       0,
+       0,
+       -1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       1,
+       0
+      ]
+     ],
+     "Gram_Phi3_plane": [
+      [
+       "8",
+       "-4"
+      ],
+      [
+       "-4",
+       "8"
+      ]
+     ],
+     "E8_share_eigenvalues_on_Phi3_plane": {
+      "3/4": 2
+     },
+     "P_preserves_Phi3_plane": false,
+     "dim(Phi3 + A2)": 4,
+     "dim(Phi3 meet A2)": 0,
+     "T_commutes_with_P": false,
+     "T_preserves_A2_plane": false,
+     "rank(TP-PT)": 4,
+     "dim ker(T-P)": 0,
+     "dim ker(T-P^-1)": 2,
+     "cos2_principal_angles_Phi3_vs_A2": {
+      "0": 1,
+      "1/3": 1
+     },
+     "cos2_float": [
+      0.3333333333333333,
+      0.0
+     ]
+    },
+    {
+     "order": [
+      0,
+      9,
+      6,
+      8,
+      5,
+      1,
+      11,
+      2,
+      4,
+      3,
+      10,
+      7
+     ],
+     "dim_Phi3_kernel": 2,
+     "Phi3_basis_integer": [
+      [
+       0,
+       1,
+       0,
+       0,
+       -1,
+       0,
+       0,
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       -1,
+       -1,
+       0,
+       -1,
+       0,
+       0,
+       -1,
+       -1,
+       0,
+       0,
+       1,
+       0
+      ]
+     ],
+     "Gram_Phi3_plane": [
+      [
+       "8",
+       "-4"
+      ],
+      [
+       "-4",
+       "8"
+      ]
+     ],
+     "E8_share_eigenvalues_on_Phi3_plane": {
+      "3/4": 2
+     },
+     "P_preserves_Phi3_plane": false,
+     "dim(Phi3 + A2)": 4,
+     "dim(Phi3 meet A2)": 0,
+     "T_commutes_with_P": false,
+     "T_preserves_A2_plane": false,
+     "rank(TP-PT)": 4,
+     "dim ker(T-P)": 2,
+     "dim ker(T-P^-1)": 0,
+     "cos2_principal_angles_Phi3_vs_A2": {
+      "1/3": 1,
+      "0": 1
+     },
+     "cos2_float": [
+      0.3333333333333333,
+      0.0
+     ]
+    },
+    {
+     "order": [
+      9,
+      8,
+      0,
+      4,
+      7,
+      3,
+      6,
+      1,
+      10,
+      2,
+      11,
+      5
+     ],
+     "dim_Phi3_kernel": 2,
+     "Phi3_basis_integer": [
+      [
+       1,
+       0,
+       0,
+       0,
+       -1,
+       0,
+       1,
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       -1,
+       0,
+       0,
+       1,
+       0
+      ]
+     ],
+     "Gram_Phi3_plane": [
+      [
+       "8",
+       "-4"
+      ],
+      [
+       "-4",
+       "8"
+      ]
+     ],
+     "E8_share_eigenvalues_on_Phi3_plane": {
+      "3/4": 2
+     },
+     "P_preserves_Phi3_plane": false,
+     "dim(Phi3 + A2)": 4,
+     "dim(Phi3 meet A2)": 0,
+     "T_commutes_with_P": false,
+     "T_preserves_A2_plane": false,
+     "rank(TP-PT)": 4,
+     "dim ker(T-P)": 2,
+     "dim ker(T-P^-1)": 0,
+     "cos2_principal_angles_Phi3_vs_A2": {
+      "1/3": 1,
+      "0": 1
+     },
+     "cos2_float": [
+      0.3333333333333333,
+      0.0
+     ]
+    },
+    {
+     "order": [
+      0,
+      1,
+      10,
+      9,
+      4,
+      11,
+      5,
+      6,
+      8,
+      2,
+      3,
+      7
+     ],
+     "dim_Phi3_kernel": 2,
+     "Phi3_basis_integer": [
+      [
+       1,
+       1,
+       0,
+       1,
+       0,
+       0,
+       -1,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       1,
+       0
+      ]
+     ],
+     "Gram_Phi3_plane": [
+      [
+       "8",
+       "-4"
+      ],
+      [
+       "-4",
+       "8"
+      ]
+     ],
+     "E8_share_eigenvalues_on_Phi3_plane": {
+      "3/4": 2
+     },
+     "P_preserves_Phi3_plane": false,
+     "dim(Phi3 + A2)": 4,
+     "dim(Phi3 meet A2)": 0,
+     "T_commutes_with_P": false,
+     "T_preserves_A2_plane": false,
+     "rank(TP-PT)": 2,
+     "dim ker(T-P)": 0,
+     "dim ker(T-P^-1)": 2,
+     "cos2_principal_angles_Phi3_vs_A2": {
+      "1/4": 2
+     },
+     "cos2_float": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "order": [
+      6,
+      10,
+      2,
+      5,
+      11,
+      0,
+      4,
+      1,
+      7,
+      3,
+      9,
+      8
+     ],
+     "dim_Phi3_kernel": 2,
+     "Phi3_basis_integer": [
+      [
+       -1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       -1,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       0,
+       -1,
+       -1,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       1,
+       0
+      ]
+     ],
+     "Gram_Phi3_plane": [
+      [
+       "8",
+       "-4"
+      ],
+      [
+       "-4",
+       "8"
+      ]
+     ],
+     "E8_share_eigenvalues_on_Phi3_plane": {
+      "3/4": 2
+     },
+     "P_preserves_Phi3_plane": false,
+     "dim(Phi3 + A2)": 4,
+     "dim(Phi3 meet A2)": 0,
+     "T_commutes_with_P": false,
+     "T_preserves_A2_plane": false,
+     "rank(TP-PT)": 4,
+     "dim ker(T-P)": 2,
+     "dim ker(T-P^-1)": 0,
+     "cos2_principal_angles_Phi3_vs_A2": {
+      "0": 1,
+      "1/3": 1
+     },
+     "cos2_float": [
+      0.3333333333333333,
+      0.0
+     ]
+    },
+    {
+     "order": [
+      1,
+      11,
+      4,
+      3,
+      5,
+      2,
+      6,
+      0,
+      7,
+      10,
+      8,
+      9
+     ],
+     "dim_Phi3_kernel": 2,
+     "Phi3_basis_integer": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       -1,
+       -1,
+       0,
+       0,
+       -1,
+       0,
+       0,
+       1,
+       0
+      ]
+     ],
+     "Gram_Phi3_plane": [
+      [
+       "8",
+       "-4"
+      ],
+      [
+       "-4",
+       "8"
+      ]
+     ],
+     "E8_share_eigenvalues_on_Phi3_plane": {
+      "3/4": 2
+     },
+     "P_preserves_Phi3_plane": false,
+     "dim(Phi3 + A2)": 4,
+     "dim(Phi3 meet A2)": 0,
+     "T_commutes_with_P": false,
+     "T_preserves_A2_plane": false,
+     "rank(TP-PT)": 2,
+     "dim ker(T-P)": 0,
+     "dim ker(T-P^-1)": 2,
+     "cos2_principal_angles_Phi3_vs_A2": {
+      "1/4": 2
+     },
+     "cos2_float": [
+      0.25,
+      0.25
+     ]
+    }
+   ]
+  }
+ },
+ "part1_E12_all_2048_coxeter": {
+  "count": 2048,
+  "dim_meet_hist": {
+   "0": 2048
+  },
+  "commute": 0,
+  "preserve_A2": 0,
+  "P_pres_Phi3": 0,
+  "min_cos2": 0.24999999999999978,
+  "max_cos2": 0.3333333333333342,
+  "distinct_cos2": [
+   [
+    0.25,
+    0.25
+   ],
+   [
+    0.333333333,
+    0.0
+   ]
+  ],
+  "n_distinct_cos2_pairs": 2,
+  "commuting_examples": []
+ },
+ "part1_E18_random300": {
+  "trials": 300,
+  "hist": {
+   "('dim', 2)": 300
+  },
+  "commuting": 0,
+  "max_cos2": 0.2222222222222229
+ },
+ "part1_E18_named": {
+  "bipartite": {
+   "dim_Phi3_kernel": 2,
+   "E8_share_eigenvalues_on_Phi3_plane": {
+    "1/2": 2
+   },
+   "P_preserves_Phi3_plane": false,
+   "dim(Phi3 meet A2)": 0,
+   "T_commutes_with_P": false,
+   "cos2_float": [
+    0.2222222222222222,
+    0.0
+   ]
+  },
+  "plain 0..n-1": {
+   "dim_Phi3_kernel": 2,
+   "E8_share_eigenvalues_on_Phi3_plane": {
+    "1/2": 2
+   },
+   "P_preserves_Phi3_plane": false,
+   "dim(Phi3 meet A2)": 0,
+   "T_commutes_with_P": false,
+   "cos2_float": [
+    0.16666666666666666,
+    0.16666666666666666
+   ]
+  },
+  "E8 first then tail": {
+   "dim_Phi3_kernel": 2,
+   "E8_share_eigenvalues_on_Phi3_plane": {
+    "1/2": 2
+   },
+   "P_preserves_Phi3_plane": false,
+   "dim(Phi3 meet A2)": 0,
+   "T_commutes_with_P": false,
+   "cos2_float": [
+    0.16666666666666666,
+    0.16666666666666666
+   ]
+  }
+ }
+}

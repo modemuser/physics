@@ -1,0 +1,2 @@
+even hop (run 1170): front 1.53408, back 1.13273 (front over back 1.3543); whole heat over rest 1.0609; budget off one by at most 0.000; field 7 ahead 0.13688, 7 behind 0.33754
+things carried by 1 - (light's speed)^2: front 1.47438, back 1.20242 (front over back 1.2262); whole heat over rest 1.0641; budget off one by at most 0.282; field 7 ahead 0.26391, 7 behind 0.20539

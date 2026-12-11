@@ -1,0 +1,78 @@
+[
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "origin": "ours",
+  "rung": "Eight links",
+  "status": "computed",
+  "weight": "major",
+  "runs": [
+   2168
+  ],
+  "title": "At E17 the second E8 and the E8 of edges and triangles on the nine links are one E8 seen from two time axes: they share A6 + A1, the reflection in N/3 - t carries one onto the other, cosh of the rapidity is 11/3; E_n holds floor((n-1)/8) orthogonal E8s: E25 = E8^3 + <-16>, E33 = E8^4 + <-24>",
+  "statement": "Computed, exact (run 2168, a subagent's run, 30 assertions; M_17 = Z^9 on the nine null links, <a,b> = a.b - AB; N the sum of the links, t = (-5,-5,3^7) of CRY-1902; observer's side). STRUCTURE. (1) E8' = t-perp = {a: 2(a_1+a_2) + a_3+..+a_9 = 0}; its 240 roots by level A (sum of coefficients): 44, 42+42, 35+35, 14+14, 7+7 for A = 0, +-1..+-4. E8'' = N-perp, rational: 72 steps n_i - n_j (edges) and 168 vectors +-(n_i+n_j+n_k - N/3) (triangles), coordinates in thirds only; E8'' cut M_17 = A8. (2) E8' cut E8'' = A6 + A1 (44 roots); N = 8 nu_0 + 11 t with nu_0 = (7,7,-4^7) in E8' of norm 14; t = (8/3) tau_0 + (11/9) N with tau_0 = (-7/3,-7/3,(2/3)^7) in E8'' of norm 14; each E8 is A6 + A1 + <14> glued. <t,N> = -88, <N,N> = -72, <t,t> = -8: cosh eta = 11/3, tanh eta = 4 sqrt7/11, tanh^2(eta/2) = 4/7. (3) The reflection r in d_0 = (-2,-2,1^7) (norm 6, proportional to N/3 - t) sends N/3 to t, tau_0 to nu_0 and the 240 vectors of E8'' onto the 240 roots of E8': 44 edges fixed, 28 edges to level +-3, the 168 triangles to levels +-1 (84), +-2 (70), +-4 (14). The boost with N/3 -> t does not (44 of 240). r is not an isometry of M_17. E8' + E8'' = M_17 + Z(triangle), index 3 over M_17, not integral. (4) Ladder, by explicit vectors: in the rest of M_25 after E8', s of norm -16 with s.R in 16Z, and in the rest of M_33 s' of norm -24 with s'.R in 24Z; each complement even, unimodular, positive with 240 roots of E8's products: E25 = E8^3 + <-16>, E33 = E8^4 + <-24>; for every n = 9..40 E_n = E8^m + (rest of rank n - 8m, determinant 9 - n), m = floor((n-1)/8), the largest possible by signature. A new orthogonal E8 at n = 17, 25, 33. For t' = (9^6,-7^10,-23) at E25 the complement has root system D16: E25 = E8 + D16+ + <-16> too. Comparison only: the returns of the turn are 9, 13, 18, 25, 38 (CRY-1759); only 25 is on both lists. NOT shown: other time axes of norm -8 at E17 (one family of 36 tested); the Niemeier lattices at E33 (by hand from the genus); any physical meaning of d or of 11/3; nothing in Lean.",
+  "open": "E8'' is not a third independent E8 but the mirror image of E8'. Whether another time axis gives an E8' sharing more than A6 + A1 with the edges and triangles is not tested. Predicted and failed on the first pass: a splitting of E8' + E8'' as E8'' + Z N/9 (the lattice is not integral). Lead.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1902",
+   "CRY-1901",
+   "CRY-1887",
+   "CRY-1064",
+   "CRY-1759",
+   "CRY-291",
+   "CRY-1609"
+  ]
+ },
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "origin": "ours",
+  "rung": "The turn above E8",
+  "status": "computed",
+  "weight": "minor",
+  "runs": [
+   2168
+  ],
+  "title": "The turn of E17 keeps neither of its two E8s: each link hands the first E8 one highest root, the first E8 hands back copies of one link, no power to 60 returns the second E8; of the second E8's 240 roots only the 44 steps are roots of the diagram, so its Weyl group is not inside E17's",
+  "statement": "Mixed sides: iterating a Coxeter element above the stack is a probe (as CRY-1757). Computed, exact (run 2168; c_17 = the tick in the standard order then s_10..s_17; split basis E8 + nine links; sympy rationals; digits only for lambda). STRUCTURE. (1) Polynomial of c_17: (x + 1) times one factor of degree 16 with 14 roots on the circle, lambda_17 = 1.312773239526 (digits); value at 1 is 9 - 17; no other cyclotomic factor (E17 is not a return, CRY-1759). The vector with c v = -v: (2,4,4,6,4,4,2,2) + n_1 - n_2 + .. + n_9, norm 16 (12 and 14 at E13 and E15, CRY-284). (2) c(n_1) = n_9, c(n_j) = n_(j-1) + n_9 + theta for j = 2..9; c(a) = W a + <a, phi> n_9 on the first E8, phi = -(2,3,4,5,4,3,2,1) a root (CRY-1760's form); c(N) = N + 8(n_9 + theta). So between the first E8 and the links a turn moves multiples of theta one way and of one link the other, nothing else. (3) With E8' = t-perp of CRY-1902: the largest c-invariant subspace inside E8' (x) Q, inside M_17 (x) Q and inside the first E8 (x) Q is zero; {x in E8': c x in E8'} has dimension 6; c^k E8' is not E8' for k = 1..60; the turn projected back on E8' is integral, not an isometry, determinant -7. No element of W(E8') is induced. (4) s_10..s_17 alone is the 9-cycle of the links; on the rational E8 of edges and triangles it has order 9 and polynomial Phi_3 Phi_9 (A8's Coxeter element), not the tick's Phi_1 Phi_2 Phi_3 Phi_5 and not Phi_30; it does not keep E8'; S_2 x S_7 does. (5) Real roots of E17 (descent to a simple root): of E8' 's roots only the 44 of level 0 (the common A6 + A1); of the norm-2 vectors of M_17 at levels 0..4 (72, 252, 1764, 9828, 43092) only the 72 steps. NOT shown: other orders of the reflections; levels above 4; a proof text for the descent test (sanity-checked on six images of a simple root); nothing in Lean.",
+  "open": "Predicted and FAILED: that all roots of E8' are real roots of E17, so that E8' could tick by an element of E17's Weyl group: it cannot. The second E8 is a sublattice the diagram's reflections do not act on beyond A6 + A1. Limit.",
+  "open_class": "limit",
+  "see": [
+   "CRY-1757",
+   "CRY-1759",
+   "CRY-1760",
+   "CRY-284",
+   "CRY-1902",
+   "CRY-291"
+  ]
+ },
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "origin": "ours",
+  "rung": "The nucleus in units of E8",
+  "status": "computed",
+  "weight": "minor",
+  "runs": [
+   2168
+  ],
+  "title": "The 126 four-link stages at E17: a triangle of the nine links rests in 15 stages at a third of a link's mass; roots of the second E8 are bodies at rest with 1, 1, 2, 3 link masses and moving bodies in most stages; a closed four carried to the links isometrically is a doubled edge and rests in none",
+  "statement": "Computed, exact (run 2168; nine null links of E17, 126 sets of four; a vector sum a_i n_i projected orthogonally on a stage has f_j = a_j + B/3, B the sum of coefficients outside, m^2 = T^2 - sum f^2, at rest when the four f are equal; observer's side; READING in the words body, at rest, moving). STRUCTURE. (1) Against one stage 1, 20, 60, 40, 5 share 4, 3, 2, 1, 0 links; <N_S - N_S', N_S - N_S'> = 2(4 - k); each stage's twelve steps are an A3. A link is null in the 56 stages that hold it and at rest with m^2 = 4/3 in the other 70. (2) The rational E8 of edges and triangles: an edge is never time-like (-2 in 21 stages, -2/3 in 70, nothing in 35); a triangle +-(n_i+n_j+n_k - N/3) is at rest in the 15 stages disjoint from it with m^2 = 4/27 and space-like in 111; none moves. (3) E8' (t-perp, CRY-1902) by level |A|: 0: as edges; 1 (84 roots): at rest in 15 stages with m^2 = 4/3, moving in 20 (m^2 = 4/3, v^2 = 9/25), null in 40; 2 (70): at rest in 1 (4/3), moving in 117; 3 (28): at rest in 15 (16/3), moving in 111; 4 (14): at rest in 15 (12), moving in 111. Totals over 240 x 126: 1960 at rest, 14,532 moving. Per stage: 32, 12, 0 roots of E8' at rest for stages holding 0, 1, 2 of the links 1, 2. (4) phi(x) = sum_j (<x,p_j> - <x,s>/9) n_j (origin pixel to link 9, places to links 1..8) carries the first E8's 240 roots onto the edges and triangles with all products (CRY-1902's isometry, explicit). The 20 nucleon roots of runs 2156 to 2163 (tick's frame) are triangles; a closed four p + p' + n + n' = 2 h_k goes to 2(n_k - n_9): at rest in 0 of 126 stages, against 35 of 70 under run 2166's pairing at E16 (not an isometry); its two protons rest together in 1 stage, its two neutrons in 1, all four in none. NOT shown: that a stage is a place where anything is measured; any comparison with a nucleus; other choices of t; nothing in Lean.",
+  "open": "New against E16 (CRY-1903: no root is a moving body in any stage): at E17 roots of the second E8 move in most stages. Masses at rest 1/3 (triangle), 1, 1, 2, 3 (E8' by level) in units of a link's: a count that could be set against nuclei once a rule says which stage is read. Lead.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1903",
+   "CRY-1902",
+   "CRY-1518",
+   "CRY-1609",
+   "CRY-1887",
+   "CRY-1901"
+  ]
+ }
+]

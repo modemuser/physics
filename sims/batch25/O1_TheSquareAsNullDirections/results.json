@@ -1,0 +1,104 @@
+{
+  "all240_classes": {
+    "at_rest": 38,
+    "zero": 2,
+    "time_like": 144,
+    "space_like": 56
+  },
+  "fixed40_frames": {
+    "(2, 2, 2, 2)": 6,
+    "(-2, -2, -2, -2)": 6,
+    "(3, 3, 3, 3)": 3,
+    "(-3, -3, -3, -3)": 3,
+    "(4, 4, 4, 4)": 3,
+    "(-4, -4, -4, -4)": 3,
+    "(1, 1, 1, 1)": 4,
+    "(-1, -1, -1, -1)": 4,
+    "(-6, -6, -6, -6)": 2,
+    "(6, 6, 6, 6)": 2,
+    "(0, 0, 0, 0)": 2,
+    "(-5, -5, -5, -5)": 1,
+    "(5, 5, 5, 5)": 1
+  },
+  "n_light_like": 0,
+  "light_like_samples": [],
+  "by_kind_sector": {
+    "gluon|None": {
+      "at_rest": 6
+    },
+    "W_boson|None": {
+      "at_rest": 2
+    },
+    "leptoquark_3_2|None": {
+      "at_rest": 12
+    },
+    "other_triplet_or_10_6|None": {
+      "at_rest": 18,
+      "zero": 2,
+      "space_like": 12,
+      "time_like": 24
+    },
+    "-nu|neg": {
+      "time_like": 4
+    },
+    "-e|neg": {
+      "time_like": 4
+    },
+    "-d^c|neg": {
+      "time_like": 8,
+      "space_like": 4
+    },
+    "-u^c|neg": {
+      "space_like": 4,
+      "time_like": 8
+    },
+    "-u|neg": {
+      "time_like": 8,
+      "space_like": 4
+    },
+    "-d|neg": {
+      "time_like": 8,
+      "space_like": 4
+    },
+    "-e^c|neg": {
+      "time_like": 4
+    },
+    "-nu^c|neg": {
+      "time_like": 4
+    },
+    "nu^c|pos": {
+      "time_like": 4
+    },
+    "e^c|pos": {
+      "time_like": 4
+    },
+    "d|pos": {
+      "time_like": 8,
+      "space_like": 4
+    },
+    "u|pos": {
+      "space_like": 4,
+      "time_like": 8
+    },
+    "u^c|pos": {
+      "time_like": 8,
+      "space_like": 4
+    },
+    "d^c|pos": {
+      "time_like": 8,
+      "space_like": 4
+    },
+    "e|pos": {
+      "time_like": 4
+    },
+    "nu|pos": {
+      "time_like": 4
+    },
+    "Higgs_10_6|None": {
+      "time_like": 24
+    },
+    "room_carrier|None": {
+      "space_like": 12
+    }
+  }
+}

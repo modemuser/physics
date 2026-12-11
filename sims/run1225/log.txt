@@ -1,0 +1,23 @@
+lattice: 43904 places; S = 0.6, 16.0 apart, width 4.0, m = 1.0;  field at a body's middle 0.0714, half way 0.0629
+   pull on one from the other's field alone: 1.516e-03 a tick each tick
+   tick     A at      B at      gap    gap closed   a0*t^2    closed/(a0 t^2)   off the line
+     10    -7.927     7.927   15.854     0.1455     0.1516       0.960         0.0000
+     20    -7.682     7.682   15.365     0.6353     0.6066       1.047         0.0000
+     30    -7.237     7.237   14.474     1.5262     1.3648       1.118         0.0000
+     40    -6.554     6.553   13.107     2.8931     2.4264       1.192         0.0000
+     50    -5.591     5.588   11.179     4.8209     3.7912       1.272         0.0000
+     60    -4.268     4.263    8.531     7.4691     5.4593       1.368         0.0001
+lattice, one body alone with its own field:
+     30  alone: moved 0.00025
+     60  alone: moved 0.00719
+liquid: 140608 places; S = 1.0, 13.0 apart, width 4.0, m = 1.0;  field at a body's middle 0.1296, half way 0.1300
+   pull on one from the other's field alone: 5.908e-04 a tick each tick
+   tick     A at      B at      gap    gap closed   a0*t^2    closed/(a0 t^2)   off the line
+     20    -6.389     6.272   12.661     0.4174     0.2363       1.766         0.1274
+     40    -5.908     5.677   11.586     1.4927     0.9452       1.579         0.1549
+     60    -5.360     5.452   10.812     2.2668     2.1267       1.066         0.4787
+     80    -5.111     4.345    9.456     3.6228     3.7809       0.958         1.0628
+    100    -4.943     3.275    8.218     4.8600     5.9076       0.823         1.4204
+liquid, one body alone with its own field:
+     50  alone: moved 0.41640
+    100  alone: moved 1.50942

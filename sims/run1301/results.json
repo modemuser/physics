@@ -1,0 +1,527 @@
+{
+ "loop_exact_equals_odds": {
+  "cases": 12,
+  "all_equal": true,
+  "reachable_states_besides_absorbing": 2
+ },
+ "bend_first_order_numeric_linear_q": {
+  "lin/redraw": {
+   "vectors": 25,
+   "max |T(P-w)|": 0.11111111114814815,
+   "worst gap to formula (redraw only)": 3.703703704938272e-11
+  },
+  "lin/uniform": {
+   "vectors": 25,
+   "max |T(P-w)|": 0.0555555555632716,
+   "worst gap to formula (redraw only)": null
+  },
+  "lin/lowest": {
+   "vectors": 25,
+   "max |T(P-w)|": 0.16666666669907407,
+   "worst gap to formula (redraw only)": null
+  }
+ },
+ "bend_first_order_symbolic_N3": {
+  "exp/redraw": {
+   "zeroth_minus_w": [
+    "0",
+    "0",
+    "0"
+   ],
+   "first_order_coef(e^1)": [
+    "-w1*(2*w1**2 + 2*w1*w2 - 3*w1 + 2*w2**2 - 2*w2 + 1)/2",
+    "-w2*(2*w1**2 + 2*w1*w2 - 2*w1 + 2*w2**2 - 3*w2 + 1)/2",
+    "(w1 + w2 - 1)*(2*w1**2 + 2*w1*w2 - w1 + 2*w2**2 - w2)/2"
+   ],
+   "equals (w^2-w*S2)/2 ?": [
+    true,
+    true,
+    true
+   ],
+   "equals (w^2-w*S2) ?": [
+    false,
+    false,
+    false
+   ],
+   "is zero ?": [
+    false,
+    false,
+    false
+   ]
+  },
+  "exp/uniform": {
+   "zeroth_minus_w": [
+    "0",
+    "0",
+    "0"
+   ],
+   "first_order_coef(e^1)": [
+    "0",
+    "0",
+    "0"
+   ],
+   "equals (w^2-w*S2)/2 ?": [
+    false,
+    false,
+    false
+   ],
+   "equals (w^2-w*S2) ?": [
+    false,
+    false,
+    false
+   ],
+   "is zero ?": [
+    true,
+    true,
+    true
+   ]
+  },
+  "lin/redraw": {
+   "zeroth_minus_w": [
+    "0",
+    "0",
+    "0"
+   ],
+   "first_order_coef(e^1)": [
+    "-w1*(2*w1**2 + 2*w1*w2 - 3*w1 + 2*w2**2 - 2*w2 + 1)",
+    "-w2*(2*w1**2 + 2*w1*w2 - 2*w1 + 2*w2**2 - 3*w2 + 1)",
+    "(w1 + w2 - 1)*(2*w1**2 + 2*w1*w2 - w1 + 2*w2**2 - w2)"
+   ],
+   "equals (w^2-w*S2)/2 ?": [
+    false,
+    false,
+    false
+   ],
+   "equals (w^2-w*S2) ?": [
+    true,
+    true,
+    true
+   ],
+   "is zero ?": [
+    false,
+    false,
+    false
+   ]
+  },
+  "lin/uniform": {
+   "zeroth_minus_w": [
+    "0",
+    "0",
+    "0"
+   ],
+   "first_order_coef(e^1)": [
+    "-w1*(2*w1**2 + 2*w1*w2 - 3*w1 + 2*w2**2 - 2*w2 + 1)/2",
+    "-w2*(2*w1**2 + 2*w1*w2 - 2*w1 + 2*w2**2 - 3*w2 + 1)/2",
+    "(w1 + w2 - 1)*(2*w1**2 + 2*w1*w2 - w1 + 2*w2**2 - w2)/2"
+   ],
+   "equals (w^2-w*S2)/2 ?": [
+    true,
+    true,
+    true
+   ],
+   "equals (w^2-w*S2) ?": [
+    false,
+    false,
+    false
+   ],
+   "is zero ?": [
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ "finite_T_rational_q_all_vectors_den6_N2to4": {
+  "redraw": [
+   {
+    "T": 10,
+    "max_dev": 0.011494252873563218,
+    "max_dev*T": 0.11494252873563218,
+    "max_dev*T^2": 1.1494252873563218
+   },
+   {
+    "T": 100,
+    "max_dev": 0.0011148272017837235,
+    "max_dev*T": 0.11148272017837235,
+    "max_dev*T^2": 11.148272017837236
+   },
+   {
+    "T": 1000,
+    "max_dev": 0.00011114816049794375,
+    "max_dev*T": 0.11114816049794377,
+    "max_dev*T^2": 111.14816049794376
+   },
+   {
+    "T": 10000,
+    "max_dev": 1.1111481493827572e-05,
+    "max_dev*T": 0.11111481493827573,
+    "max_dev*T^2": 1111.1481493827573
+   }
+  ],
+  "uniform": [
+   {
+    "T": 10,
+    "max_dev": 0.005633624509431574,
+    "max_dev*T": 0.056336245094315736,
+    "max_dev*T^2": 0.5633624509431574
+   },
+   {
+    "T": 100,
+    "max_dev": 0.0005563280615215912,
+    "max_dev*T": 0.055632806152159126,
+    "max_dev*T^2": 5.563280615215913
+   },
+   {
+    "T": 1000,
+    "max_dev": 5.55632725052262e-05,
+    "max_dev*T": 0.0555632725052262,
+    "max_dev*T^2": 55.5632725052262
+   },
+   {
+    "T": 10000,
+    "max_dev": 5.555632716949597e-06,
+    "max_dev*T": 0.05555632716949597,
+    "max_dev*T^2": 555.5632716949597
+   }
+  ],
+  "lowest": [
+   {
+    "T": 10,
+    "max_dev": 0.016995014349005143,
+    "max_dev*T": 0.16995014349005144,
+    "max_dev*T^2": 1.6995014349005144
+   },
+   {
+    "T": 100,
+    "max_dev": 0.0016699116542330992,
+    "max_dev*T": 0.1669911654233099,
+    "max_dev*T^2": 16.69911654233099
+   },
+   {
+    "T": 1000,
+    "max_dev": 0.0001666990783182013,
+    "max_dev*T": 0.16669907831820127,
+    "max_dev*T^2": 166.6990783182013
+   },
+   {
+    "T": 10000,
+    "max_dev": 1.6666990744984597e-05,
+    "max_dev*T": 0.16666990744984597,
+    "max_dev*T^2": 1666.6990744984598
+   }
+  ]
+ },
+ "exp_clock_numeric_mp60_all_vectors_den6": {
+  "redraw": [
+   {
+    "T": 10,
+    "max_dev*T": 0.05570468653253403,
+    "max_dev*T^2": 0.5570468653253403
+   },
+   {
+    "T": 100,
+    "max_dev*T": 0.05557093616759792,
+    "max_dev*T^2": 5.557093616759792
+   },
+   {
+    "T": 1000,
+    "max_dev*T": 0.05555709825098237,
+    "max_dev*T^2": 55.55709825098237
+   }
+  ],
+  "uniform": [
+   {
+    "T": 10,
+    "max_dev*T": 0.0009256902174710914,
+    "max_dev*T^2": 0.009256902174710915
+   },
+   {
+    "T": 100,
+    "max_dev*T": 9.259235682501437e-05,
+    "max_dev*T^2": 0.009259235682501437
+   },
+   {
+    "T": 1000,
+    "max_dev*T": 9.259259023491089e-06,
+    "max_dev*T^2": 0.00925925902349109
+   }
+  ]
+ },
+ "carry_clocks_all_starts_ties_thrown_away": [
+  {
+   "w": [
+    "2/3",
+    "1/3"
+   ],
+   "T": 6,
+   "starts_per_clock": 24,
+   "P": [
+    0.78646,
+    0.21354
+   ],
+   "Born": [
+    0.66667,
+    0.33333
+   ],
+   "redraw_odds": [
+    0.68,
+    0.32
+   ],
+   "dev_from_Born*T": 0.7188,
+   "dev_from_redraw*T": 0.6388
+  },
+  {
+   "w": [
+    "2/3",
+    "1/3"
+   ],
+   "T": 12,
+   "starts_per_clock": 24,
+   "P": [
+    0.77083,
+    0.22917
+   ],
+   "Born": [
+    0.66667,
+    0.33333
+   ],
+   "redraw_odds": [
+    0.67308,
+    0.32692
+   ],
+   "dev_from_Born*T": 1.25,
+   "dev_from_redraw*T": 1.1731
+  },
+  {
+   "w": [
+    "2/3",
+    "1/3"
+   ],
+   "T": 24,
+   "starts_per_clock": 24,
+   "P": [
+    0.77083,
+    0.22917
+   ],
+   "Born": [
+    0.66667,
+    0.33333
+   ],
+   "redraw_odds": [
+    0.66981,
+    0.33019
+   ],
+   "dev_from_Born*T": 2.5,
+   "dev_from_redraw*T": 2.4245
+  },
+  {
+   "w": [
+    "1/2",
+    "1/3",
+    "1/6"
+   ],
+   "T": 6,
+   "starts_per_clock": 12,
+   "P": [
+    0.62731,
+    0.2662,
+    0.10648
+   ],
+   "Born": [
+    0.5,
+    0.33333,
+    0.16667
+   ],
+   "redraw_odds": [
+    0.50985,
+    0.32991,
+    0.16024
+   ],
+   "dev_from_Born*T": 0.7639,
+   "dev_from_redraw*T": 0.7048
+  },
+  {
+   "w": [
+    "1/2",
+    "1/3",
+    "1/6"
+   ],
+   "T": 12,
+   "starts_per_clock": 12,
+   "P": [
+    0.61227,
+    0.29051,
+    0.09722
+   ],
+   "Born": [
+    0.5,
+    0.33333,
+    0.16667
+   ],
+   "redraw_odds": [
+    0.50477,
+    0.33171,
+    0.16352
+   ],
+   "dev_from_Born*T": 1.3472,
+   "dev_from_redraw*T": 1.2899
+  },
+  {
+   "w": [
+    "1/2",
+    "1/3",
+    "1/6"
+   ],
+   "T": 24,
+   "starts_per_clock": 12,
+   "P": [
+    0.61227,
+    0.29051,
+    0.09722
+   ],
+   "Born": [
+    0.5,
+    0.33333,
+    0.16667
+   ],
+   "redraw_odds": [
+    0.50235,
+    0.33254,
+    0.16511
+   ],
+   "dev_from_Born*T": 2.6944,
+   "dev_from_redraw*T": 2.638
+  }
+ ],
+ "carry_clocks_fine_start_grid": [
+  {
+   "w": [
+    "2/3",
+    "1/3"
+   ],
+   "T": 6,
+   "starts": 5184,
+   "P": [
+    0.77778,
+    0.22222
+   ],
+   "Born": [
+    0.66667,
+    0.33333
+   ],
+   "redraw_odds": [
+    0.68,
+    0.32
+   ],
+   "dev_from_Born*T": 0.6667,
+   "dev_from_redraw*T": 0.5867
+  },
+  {
+   "w": [
+    "2/3",
+    "1/3"
+   ],
+   "T": 12,
+   "starts": 20736,
+   "P": [
+    0.76389,
+    0.23611
+   ],
+   "Born": [
+    0.66667,
+    0.33333
+   ],
+   "redraw_odds": [
+    0.67308,
+    0.32692
+   ],
+   "dev_from_Born*T": 1.1667,
+   "dev_from_redraw*T": 1.0897
+  },
+  {
+   "w": [
+    "2/3",
+    "1/3"
+   ],
+   "T": 24,
+   "starts": 82944,
+   "P": [
+    0.75694,
+    0.24306
+   ],
+   "Born": [
+    0.66667,
+    0.33333
+   ],
+   "redraw_odds": [
+    0.66981,
+    0.33019
+   ],
+   "dev_from_Born*T": 2.1667,
+   "dev_from_redraw*T": 2.0912
+  },
+  {
+   "w": [
+    "1/2",
+    "1/3",
+    "1/6"
+   ],
+   "T": 6,
+   "starts": 46656,
+   "P": [
+    0.58166,
+    0.28537,
+    0.13297
+   ],
+   "Born": [
+    0.5,
+    0.33333,
+    0.16667
+   ],
+   "redraw_odds": [
+    0.50985,
+    0.32991,
+    0.16024
+   ],
+   "dev_from_Born*T": 0.49,
+   "dev_from_redraw*T": 0.4308
+  },
+  {
+   "w": [
+    "1/2",
+    "1/3",
+    "1/6"
+   ],
+   "T": 12,
+   "starts": 373248,
+   "P": [
+    0.57771,
+    0.29067,
+    0.13162
+   ],
+   "Born": [
+    0.5,
+    0.33333,
+    0.16667
+   ],
+   "redraw_odds": [
+    0.50477,
+    0.33171,
+    0.16352
+   ],
+   "dev_from_Born*T": 0.9325,
+   "dev_from_redraw*T": 0.8752
+  }
+ ],
+ "qua113_sl3_toy": {
+  "trace": "1",
+  "purity_tr_rho2": "12*a**2 + 12*a*b + 12*b**2 + 1/8",
+  "positive_iff": "every root value of h is >= -1/8 (the roots come in +/- pairs, so |alpha(h)| <= 1/8)"
+ },
+ "qua113_E8_purity_bound_by_hand": {
+  "max_purity": "61/7688",
+  "as_float": 0.007934443288241414,
+  "pure_would_be": 1,
+  "note": "the bound uses only the count 240 of roots (MAT-046); no E8 data other than the counts"
+ }
+}

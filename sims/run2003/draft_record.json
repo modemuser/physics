@@ -1,0 +1,26 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "kind": "result",
+ "status": "computed",
+ "date": "2026-12-06",
+ "rung": "A mass joins left to right",
+ "origin": "ours",
+ "rests": [],
+ "weight": "major",
+ "runs": [
+  2003
+ ],
+ "title": "Growth weights on the lepton-down split: exact k_+ differences in both labellings carry no order-free rapidity law, while the colour trace sum_c M_c M_c^+ introduces Delta = S_{22}S_{55}-|S_{25}|^2 >= 0 and drops lepton/down scale to O(1) (8/3330 trace, 19/3330 mean pass)",
+ "statement": "Run 2003 (sims/run2003/run.py), storeys n = 12, 13, 14, 18, 25, 38 in three reflection orders (c, lit, bip), in both older labels (12 lepton, 36 down triangles across copies 1..4) and tick's 5-place labels 1,2,3,4,X (30 lepton, 90 down triangles; 5 Class C placements). STRUCTURE (E1). (1) In older labels, k_+(a_L) - k_+(a_D) = -(2/3) w_Y - (4/3) w_{B-L} - p_1(d) w_{p1} - p_3(d) w_{p3} (and k_- by sigma) is strictly independent of copy i in Q(lambda_n) at all 6 storeys and all 3 orders, while y(a_L) - y(a_D) depends on copy i (except colour d(0,-1) stays exact -1 turn over copies 1,2,3 in order c, extending to mirrors 1->E18, 2->E25, 3->E38) and has no order-free formula or mirror ordering across (c, lit, bip). (2) In tick's labels, with k_+(r) = sum_{i=0}^4 m_i y_i(r) + sum_{p=0}^4 q_p y'_p(r) (m_i = <ell_n, c_i>, q_p = <ell_n, c'_p>, sum m_i = sum q_p = 0), every triple satisfies k_+(a_L) - k_+(a_D) = m_{place 4} + m_{place X} + m_{col} + q_k - sum_{p in S} q_p identically in Q(lambda_n); yet 0 of 10 five-minus-two sets preserve their RMS_col exp(dy_a) ordering across (c, lit, bip) at E12, E13, E14, or E38. Against PDG m_e/m_d=0.10872, m_mu/m_s=1.1373, m_tau/m_b=0.42449 as guide only, 10 of 6840 ordered |k_+| RMS triples hit in lit/bip at E12, E13 (0 in c, 0 for exp(dy_a)). STRUCTURE (E2). (3) Across all 5 Class C placements (identical up to row/col permutation), G_D = sum_c M_c M_c^+ preserves its 1+2 block structure whenever the 5-entry pattern holds (3326/3330; 4 broken on kp_L*kp_R): m_1^2 = y S_{33}, S_D = z(S_{11}+S_{44}) + u S_{22} + y S_{55}, P_D = z^2 S_{11} S_{44} + y z S_{11} S_{55} + z u S_{22} S_{44} + y u Delta with Delta = S_{22} S_{55} - |S_{25}|^2 >= 0 (Delta > 0 in 3233/3330), recovering run 1995 when Delta = 0; analogously in up-type with Delta_U = S_{11} S_{44} - |S_{14}|^2. (4) In older 3x3 subtables (1296 cases), right-leg-only weights satisfy rank(sum_c A R_c R_c^+ A^+) <= rank(A) = 2 (all 372 zero_L_zero_D cases), while left-leg and mixed weights lift rank to 3 (619 zero_L_nonzero_D, 305 both_rank3); 4x4 equal pairs are broken (0/324). READING (E2 test, tolerances <=2.0 abs, <=1.3 within). Removing colour cancellation lowers lepton/down scale from run 1995's 5..200x to O(1): 8 of 3330 Class C cases pass under literal trace (all 8 in lit/bip at E12..E14, 0 in c), 19 of 3330 under colour mean (1/3) sum_c (1 in c: E12 c km(left) run1968 12,34 J=1X, pred/meas [0.5669, 0.6218, 0.6699], within [1.0969, 1.0774], failing at E13..E38), 0 of 3330 tied up->down, and 0 of 305 older 3x3.",
+ "open": "Does E12 c km(left) run1968 12,34 J=1X (or lit kp_L*kp_R, bip y_sym(ten)) survive common-scale RG running of quark masses without sqrt(3) colour-mean ambiguity, and what happens under multi-storey mirror placement across Class C places 2,1,X,4 -> E13,E18,E25,E38?",
+ "open_class": "lead",
+ "see": [
+  "CRY-1755",
+  "CRY-1758",
+  "CRY-1751",
+  "CRY-1759",
+  "CRY-1760",
+  "CRY-1761"
+ ]
+}

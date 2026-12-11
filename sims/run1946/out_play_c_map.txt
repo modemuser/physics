@@ -1,0 +1,96 @@
+====================================================================================================
+THE MAIN PLAY: the tick carried to E12 through the wall's map (a play-through, an exploration).
+counted side: the tower's loop and its dots (whole numbers). at the wall: a dot is a hop along link 1, an empty tick is rest; the counts so far
+give alpha, omega, and the map gives u, N = alpha/omega, own time alpha a tick, the ruler (2 omega)^2. on the screen: positions in links;
+observer's time in events; lengths by the ruler; light's speed N/psi^2 links a tick.
+====================================================================================================
+
+(S) check: the hop on tick t is the tower's own dot g_(t+1) = -<loop a, theta> (what s_0 reads; the stack's rule with the link n_1 = -delta), for all 240 x 120 ticks: True
+    so in (S) a tick with a dot is a hop of one step (two for a dot of size two) along link 1 and an empty tick is rest; hops per day = Q.
+    the sum of the four link contents is minus the level on the stack at every tick (n_1 = -delta) (without the turn all of it would sit on link 1): True
+
+--- (S) dots only: raw description (ticks, links)
+    the displacement over 60 ticks is the same every 60 ticks for every chi (checked 60..120 against 120..180): True: uniform motion, no expansion
+    its link content has the shape (A, B, A, B): True; A + B = f (the day sum): True; {A, B} = the sums of the day's bits on even and on odd ticks: True
+    kinds of the 240 drifts: {'space-like': 114, 'time-like': 100, 'at rest (no drift)': 26}
+    which space axes the drift uses (pattern of non-zero coordinates): [(0, 0, 0), (0, 1, 0)]: one axis only
+    class (E, Q) | day sum f | |A - B| | chi | time advanced per 60 ticks (sqrt3 x (A + B)) | space per 60 ticks |A - B| | speed relative to w | light's N/psi^2 (links a tick) | chi's space links a tick
+      (0, 30)   |   0 | 30 |   2 |    0.000 | 30 |       - |   0.0000 | 0.5000
+      (10, 20)  |   0 |  0 |   6 |    0.000 |  0 |       - |   0.2812 | 0.0000
+      (14, 16)  |  -1 | 15 |  30 |   -1.732 | 15 |  8.6603 |   0.7690 | 0.2500
+      (14, 16)  |   1 | 15 |  30 |    1.732 | 15 |  8.6603 |   0.7690 | 0.2500
+      (15, 15)  |  -5 | 15 |   6 |   -8.660 | 15 |  1.7321 |   1.0000 | 0.2500
+      (15, 15)  |  -3 | 15 |  20 |   -5.196 | 15 |  2.8868 |   1.0000 | 0.2500
+      (15, 15)  |   3 | 15 |  20 |    5.196 | 15 |  2.8868 |   1.0000 | 0.2500
+      (15, 15)  |   5 | 15 |   6 |    8.660 | 15 |  1.7321 |   1.0000 | 0.2500
+      (16, 14)  |  -2 |  0 |  30 |   -3.464 |  0 |  0.0000 |   1.3120 | 0.0000
+      (16, 14)  |   2 |  0 |  30 |    3.464 |  0 |  0.0000 |   1.3120 | 0.0000
+      (18, 12)  |  -4 |  0 |  15 |   -6.928 |  0 |  0.0000 |   2.3438 | 0.0000
+      (18, 12)  |   0 |  0 |  20 |    0.000 |  0 |       - |   2.3438 | 0.0000
+      (18, 12)  |   4 |  0 |  15 |    6.928 |  0 |  0.0000 |   2.3438 | 0.0000
+      (24, 6)   |  -6 |  0 |   5 |  -10.392 |  0 |  0.0000 |  25.0000 | 0.0000
+      (24, 6)   |   6 |  0 |   5 |   10.392 |  0 |  0.0000 |  25.0000 | 0.0000
+    speeds relative to w over the 212 chi that advance in time: min 0.0000, median 1.7321, max 8.6603; faster than 1: 112; exactly 1: 0
+    chi whose space links a tick exceed light's N/psi^2 of their own class (alpha > 0): 0 of 238; the two with alpha = 0 have light's speed 0
+    the cloud of 240 in (S) at t = 30, 60, 120, 600: largest |x| (form's unit), future / past / no time:
+      t =  30: size 15.033; 106 / 106 / 28; second moments (largest = 1): [1.0, 0.0352, 0.031]; distinct positions: 127
+      t =  60: size 30.000; 106 / 106 / 28; second moments (largest = 1): [1.0, 0.0, 0.0]; distinct positions: 21
+      t = 120: size 60.000; 106 / 106 / 28; second moments (largest = 1): [1.0, 0.0, 0.0]; distinct positions: 21
+      t = 600: size 300.000; 106 / 106 / 28; second moments (largest = 1): [1.0, 0.0, 0.0]; distinct positions: 21
+    so (S): each chi is a free body at constant velocity along one space axis; the cloud spreads linearly along that axis; no expansion, no growth law.
+
+--- (S) through the map (events, own time, ruled lengths)
+    per chi: events per 60 ticks = 2 Q; own time per 60 ticks = 2 E; ruled space per 60 ticks = (2 omega)^2 |A - B|
+    class (E, Q) | |A - B| | chi | ruled space per event | ruled space per own time | light: ruled per own time = 1/omega | ratio chi/light
+      (0, 30)   | 30 |   2 | 2.0000 | no own time | 1.0000 | -
+      (10, 20)  |  0 |   6 | 0.0000 | 0.0000 | 1.5000 | 0.0000
+      (14, 16)  | 15 |  30 | 0.5333 | 0.6095 | 1.8750 | 0.3251
+      (14, 16)  | 15 |  30 | 0.5333 | 0.6095 | 1.8750 | 0.3251
+      (15, 15)  | 15 |   6 | 0.5000 | 0.5000 | 2.0000 | 0.2500
+      (15, 15)  | 15 |  20 | 0.5000 | 0.5000 | 2.0000 | 0.2500
+      (15, 15)  | 15 |  20 | 0.5000 | 0.5000 | 2.0000 | 0.2500
+      (15, 15)  | 15 |   6 | 0.5000 | 0.5000 | 2.0000 | 0.2500
+      (16, 14)  |  0 |  30 | 0.0000 | 0.0000 | 2.1429 | 0.0000
+      (16, 14)  |  0 |  30 | 0.0000 | 0.0000 | 2.1429 | 0.0000
+      (18, 12)  |  0 |  15 | 0.0000 | 0.0000 | 2.5000 | 0.0000
+      (18, 12)  |  0 |  20 | 0.0000 | 0.0000 | 2.5000 | 0.0000
+      (18, 12)  |  0 |  15 | 0.0000 | 0.0000 | 2.5000 | 0.0000
+      (24, 6)   |  0 |   5 | 0.0000 | 0.0000 | 5.0000 | 0.0000
+      (24, 6)   |  0 |   5 | 0.0000 | 0.0000 | 5.0000 | 0.0000
+    (the ratio chi/light is the same number in the raw and the mapped description: (|A - B|/60)/(N/psi^2).)
+
+--- (F) node 9's full reflection (the pixel acts back on the tower: W_12): raw description (ticks, links): Play C's table stands:
+    one line, 120 forward and 120 backward in time, speed 0.148356 relative to w, ln(size) + 0.232088 a tick, 10^61 after 613 ticks.
+--- (F) through the map
+    time: each chi's own events n = Q(t) and own time E(t); one clock for the cloud: the world's events 19 t/40 and own time 21 t/40;
+    length: each chi's ruled distance (2 omega_r(t))^2 |x_r(t)| with its own running share omega_r(t).
+    ln(size) raw    at t = 1, 2, 4, 8, 15, 30, 60, 120: 0.549, 0.506, 0.347, 0.549, 1.802, 5.207, 12.168, 26.093
+    ln(size) mapped at t = 1, 2, 4, 8, 15, 30, 60, 120: 1.936, 1.892, 1.386, 1.242, 2.079, 5.634, 12.594, 26.520
+    mapped minus raw at t = 30, 60, 600: 0.4270, 0.4266, 0.4265 (a constant: the ruler of the largest chi's class)
+    the largest chi: raw: class (24, 6); mapped: class (0, 30)
+    growth of mapped ln(size) per tick (30-tick mean) at t = 30, 60, 120, 300, 600: 0.232014, 0.232088, 0.232088, 0.232088, 0.232088; ln rho = 0.232088
+    per world event: 0.48861; per tick of world own time: 0.44207; (dH/dtau)/H^2 -> 0 in every one of these times (they are linear in t)
+    mapped size reaches 10^61 at tick 611 = 290 world events = 321 ticks of world own time (raw: 613 ticks)
+    first day, mapped: ln(size) per world event is not steady: differences per tick t = 1..20: -0.04, -0.16, -0.35, 0.00, 0.00, 0.00, -0.14, 0.49, -0.35, -0.14, 0.00, 0.14, 0.78, -0.09, 0.58, 0.00, 0.34, -0.05, 0.32, 0.25
+    the Hubble-like relation: recession (d ruled length / d time) over ruled length, at t = 300 (30-tick mean), by class:
+      class (0, 30)   x  2: per tick 0.232088..0.232088; per own event 0.23209; per own time infinite; ruler (2 omega)^2 = 4.0000; light's N/psi^2 = 0.0000 links a tick
+      class (10, 20)  x  6: per tick 0.232088..0.232088; per own event 0.34813; per own time 0.69626; ruler (2 omega)^2 = 1.7778; light's N/psi^2 = 0.2812 links a tick
+      class (14, 16)  x 60: per tick 0.232088..0.232088; per own event 0.43517; per own time 0.49733; ruler (2 omega)^2 = 1.1378; light's N/psi^2 = 0.7690 links a tick
+      class (15, 15)  x 52: per tick 0.232088..0.232088; per own event 0.46418; per own time 0.46418; ruler (2 omega)^2 = 1.0000; light's N/psi^2 = 1.0000 links a tick
+      class (16, 14)  x 60: per tick 0.232088..0.232088; per own event 0.49733; per own time 0.43517; ruler (2 omega)^2 = 0.8711; light's N/psi^2 = 1.3120 links a tick
+      class (18, 12)  x 50: per tick 0.232088..0.232088; per own event 0.58022; per own time 0.38681; ruler (2 omega)^2 = 0.6400; light's N/psi^2 = 2.3438 links a tick
+      class (24, 6)   x 10: per tick 0.232088..0.232088; per own event 1.16044; per own time 0.29011; ruler (2 omega)^2 = 0.1600; light's N/psi^2 = 25.0000 links a tick
+    with one clock for all (the world's events) the relation is one line: recession = 0.4886 x distance per event, exactly in the limit;
+    with each chi's own events there are seven rates (0.232 to 1.160 per event). Either way it is the linear map's own rate, on one line in space.
+    against light's speed N/psi^2 (links a tick, class values): the tick from which a chi's space links a tick (|x(t+1)| - |x(t)|) stay above it:
+      class (10, 20) : from tick 12 .. 19 (median 18)
+      class (14, 16) : from tick 12 .. 33 (median 19)
+      class (15, 15) : from tick 13 .. 32 (median 19)
+      class (16, 14) : from tick 13 .. 30 (median 21)
+      class (18, 12) : from tick 19 .. 30 (median 22)
+      class (24, 6)  : from tick 28 .. 32 (median 30)
+    'Hubble radius' of the world: (N/psi^2)/ln rho = 5.277 links raw = 4.762 ruled; every chi is beyond it within about two days.
+    in the invariant sense nothing outruns light: every link part is time-like, speed 0.148356 relative to w; the coordinate recession beyond light's
+    N/psi^2 is of the same kind as recession beyond the Hubble radius, but here it is the chi that move, not a ruler that grows (the ruler is constant after day one).
+
+written: out_play_c_map.txt, page_clouds.json

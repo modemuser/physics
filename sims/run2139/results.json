@@ -1,0 +1,1854 @@
+{
+ "H0_matches_run1946_S": true,
+ "H0_CRY1057_T_j_on_240_roots_x_4_links": true,
+ "H0_CRY1657_formula_2000_random_vectors": true,
+ "Hb_hop_reflection_twice_is_identity_on_E12": true,
+ "Hb_plate_hop_event_twice_identity": true,
+ "Hc": {
+  "form": "psi_(t+1)(x) = T psi_t(x) + M_(+1) psi_t(x - d_j) + M_(-1) psi_t(x + d_j) + M_(+2) psi_t(x - 2 d_j) + M_(-2) psi_t(x + 2 d_j), d_j = pi(n_j), j = 1 + (t mod 4); matrices the same at every tick, only the direction d_j turns",
+  "nonzeros": {
+   "T": 126,
+   "M_plus1": 56,
+   "M_minus1": 56,
+   "M_plus2": 1,
+   "M_minus2": 1
+  },
+  "nearest_neighbour_only": false,
+  "roots_that_break_it_this_tick": [
+   {
+    "index": 5,
+    "root": [
+     -2,
+     -3,
+     -4,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "g": 2,
+    "W_root": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     4,
+     3,
+     2
+    ]
+   },
+   {
+    "index": 234,
+    "root": [
+     2,
+     3,
+     4,
+     5,
+     4,
+     3,
+     2,
+     1
+    ],
+    "g": -2,
+    "W_root": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -3,
+     -2
+    ]
+   }
+  ],
+  "rings_of_those": [
+   {
+    "ring": 0,
+    "length": 30
+   },
+   {
+    "ring": 5,
+    "length": 30
+   }
+  ],
+  "roots_with_a_bit_of_size_two_some_tick_of_the_day": 60,
+  "ticks_of_day_with_a_double_hop_somewhere": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ]
+ },
+ "Hd_M": {
+  "D60_is_A_n1n3_plus_B_n2n4": true,
+  "D120_twice_D240_four_times": true,
+  "same_every_60_ticks_from_any_start": true,
+  "note": "A = sum of g_s over ODD s (s = 1, 3, .., 29), B = over EVEN s, g_s = <W^s a, theta> (core's bits); A + B = f",
+  "A_minus_B_histogram": {
+   "-30": 1,
+   "-15": 56,
+   "0": 126,
+   "15": 56,
+   "30": 1
+  },
+  "nonzero": 114,
+  "zero": 126,
+  "W_flips_sign_of_A_minus_B": true,
+  "abs_A_minus_B_by_ring": {
+   "0": [
+    15
+   ],
+   "1": [
+    0
+   ],
+   "2": [
+    15
+   ],
+   "3": [
+    0
+   ],
+   "4": [
+    15
+   ],
+   "5": [
+    15
+   ],
+   "6": [
+    0
+   ],
+   "7": [
+    0
+   ],
+   "8": [
+    0
+   ],
+   "9": [
+    15
+   ],
+   "10": [
+    0
+   ],
+   "11": [
+    0
+   ],
+   "12": [
+    15
+   ],
+   "13": [
+    0
+   ],
+   "14": [
+    0
+   ],
+   "15": [
+    30
+   ],
+   "16": [
+    0
+   ],
+   "17": [
+    15
+   ],
+   "18": [
+    0
+   ],
+   "19": [
+    0
+   ],
+   "20": [
+    15
+   ],
+   "21": [
+    0
+   ],
+   "22": [
+    0
+   ]
+  },
+  "ring_lengths": [
+   30,
+   15,
+   10,
+   15,
+   6,
+   30,
+   15,
+   15,
+   3,
+   10,
+   5,
+   5,
+   10,
+   15,
+   5,
+   2,
+   15,
+   10,
+   5,
+   3,
+   6,
+   5,
+   5
+  ],
+  "day_sum_histogram": {
+   "-6": 5,
+   "-5": 6,
+   "-4": 15,
+   "-3": 20,
+   "-2": 30,
+   "-1": 30,
+   "0": 28,
+   "1": 30,
+   "2": 30,
+   "3": 20,
+   "4": 15,
+   "5": 6,
+   "6": 5
+  },
+  "AB_pairs_histogram": {
+   "-15,15": 1,
+   "-10,5": 3,
+   "-9,6": 10,
+   "-8,7": 15,
+   "-7,8": 15,
+   "-6,9": 10,
+   "-5,10": 3,
+   "-3,-3": 5,
+   "-2,-2": 15,
+   "-1,-1": 30,
+   "0,0": 26,
+   "1,1": 30,
+   "2,2": 15,
+   "3,3": 5,
+   "5,-10": 3,
+   "6,-9": 10,
+   "7,-8": 15,
+   "8,-7": 15,
+   "9,-6": 10,
+   "10,-5": 3,
+   "15,-15": 1
+  },
+  "interval_of_D60": "<D60, D60> = 2A^2 + 2B^2 - 4(A + B)^2 = (A - B)^2 - 3(A + B)^2",
+  "kinds_of_D60": {
+   "space-like": 114,
+   "time-like": 100,
+   "zero": 26
+  },
+  "max_abs_link_coordinate_over_240_ticks": 60,
+  "space_time_of_D60": "T = 2(A + B) = 2f (sum of link coordinates); space part = (A - B)(0, 1, 0) with s_1..s_4 = (1/2)(+++), (+--), (-+-), (--+)",
+  "space_part_of_D60_is_(A-B)_along_y": true,
+  "alternating_sum_vector": [
+   15,
+   30,
+   30,
+   45,
+   30,
+   30,
+   15,
+   15
+  ],
+  "A_minus_B_is_minus_15_times_product_with_u2": true,
+  "product_u2_theta": 1,
+  "second_moment_space_4x_sum_over_roots": {
+   "t": [
+    0,
+    30,
+    60,
+    120,
+    240
+   ],
+   "xx_yy_zz_xy_xz_yz": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     840,
+     27000,
+     1080,
+     0,
+     0,
+     1800
+    ],
+    [
+     0,
+     108000,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     432000,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1728000,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "sum_T_squared": {
+   "0": 0,
+   "30": 1800,
+   "60": 7200,
+   "120": 28800,
+   "240": 115200
+  }
+ },
+ "Hd_plate": {
+  "i": {
+   "back_after_60": true,
+   "back_after_30": false,
+   "drift60_histogram": {
+    "(0, 0)": 240
+   },
+   "drift120_is_twice": true,
+   "max_excursion_L1_first_60": 5,
+   "max_excursion_Linf_first_60": 3,
+   "max_excursion_L1_240": 5,
+   "max_excursion_Linf_240": 3,
+   "mean_displacement_times_240_at_60": [
+    0,
+    0
+   ],
+   "second_moment_sum_over_roots": {
+    "t": [
+     0,
+     15,
+     30,
+     45,
+     60,
+     90,
+     120,
+     180,
+     240
+    ],
+    "xx_xy_yy": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      240,
+      0,
+      240
+     ],
+     [
+      480,
+      -60,
+      480
+     ],
+     [
+      240,
+      0,
+      240
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      480,
+      -60,
+      480
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "second_moment_max_trace_over_240": 960,
+   "second_moment_60_periodic": true,
+   "period_point_source": {
+    "8": 60,
+    "16": 60,
+    "32": 60,
+    "64": 60
+   }
+  },
+  "ii": {
+   "back_after_60": false,
+   "back_after_30": false,
+   "drift60_histogram": {
+    "(-30, -30)": 1,
+    "(-15, -15)": 56,
+    "(0, 0)": 126,
+    "(15, 15)": 56,
+    "(30, 30)": 1
+   },
+   "drift120_is_twice": true,
+   "max_excursion_L1_first_60": 60,
+   "max_excursion_Linf_first_60": 30,
+   "max_excursion_L1_240": 240,
+   "max_excursion_Linf_240": 120,
+   "mean_displacement_times_240_at_60": [
+    0,
+    0
+   ],
+   "second_moment_sum_over_roots": {
+    "t": [
+     0,
+     15,
+     30,
+     45,
+     60,
+     90,
+     120,
+     180,
+     240
+    ],
+    "xx_xy_yy": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2160,
+      1680,
+      1680
+     ],
+     [
+      7920,
+      6480,
+      6120
+     ],
+     [
+      16080,
+      15180,
+      14760
+     ],
+     [
+      27000,
+      27000,
+      27000
+     ],
+     [
+      63720,
+      60480,
+      58320
+     ],
+     [
+      108000,
+      108000,
+      108000
+     ],
+     [
+      243000,
+      243000,
+      243000
+     ],
+     [
+      432000,
+      432000,
+      432000
+     ]
+    ]
+   },
+   "second_moment_max_trace_over_240": 864000,
+   "second_moment_60_periodic": false,
+   "period_point_source": {
+    "8": 480,
+    "16": 960,
+    "32": 1920,
+    "64": 3840
+   }
+  },
+  "iii": {
+   "back_after_60": false,
+   "back_after_30": false,
+   "drift60_histogram": {
+    "(-30, 30)": 1,
+    "(-15, 15)": 56,
+    "(0, 0)": 126,
+    "(15, -15)": 56,
+    "(30, -30)": 1
+   },
+   "drift120_is_twice": true,
+   "max_excursion_L1_first_60": 60,
+   "max_excursion_Linf_first_60": 30,
+   "max_excursion_L1_240": 240,
+   "max_excursion_Linf_240": 120,
+   "mean_displacement_times_240_at_60": [
+    0,
+    0
+   ],
+   "second_moment_sum_over_roots": {
+    "t": [
+     0,
+     15,
+     30,
+     45,
+     60,
+     90,
+     120,
+     180,
+     240
+    ],
+    "xx_xy_yy": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1680,
+      -1680,
+      2160
+     ],
+     [
+      6960,
+      -6540,
+      6960
+     ],
+     [
+      16080,
+      -15180,
+      14760
+     ],
+     [
+      27000,
+      -27000,
+      27000
+     ],
+     [
+      60960,
+      -60540,
+      60960
+     ],
+     [
+      108000,
+      -108000,
+      108000
+     ],
+     [
+      243000,
+      -243000,
+      243000
+     ],
+     [
+      432000,
+      -432000,
+      432000
+     ]
+    ]
+   },
+   "second_moment_max_trace_over_240": 864000,
+   "second_moment_60_periodic": false,
+   "period_point_source": {
+    "8": 480,
+    "16": 960,
+    "32": 1920,
+    "64": 3840
+   }
+  }
+ },
+ "H_field": {
+  "i_L8": {
+   "point": {
+    "total": 240,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": true,
+    "first_return_within_240": 60
+   },
+   "random": {
+    "total": 23184,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": true,
+    "first_return_within_240": 60
+   }
+  },
+  "i_L16": {
+   "point": {
+    "total": 240,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": true,
+    "first_return_within_240": 60
+   },
+   "random": {
+    "total": 92249,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": true,
+    "first_return_within_240": 60
+   }
+  },
+  "i_L32": {
+   "point": {
+    "total": 240,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": "not run",
+    "first_return_within_240": 60
+   },
+   "random": {
+    "total": 368718,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": "not run",
+    "first_return_within_240": 60
+   }
+  },
+  "i_L64": {
+   "point": {
+    "total": 240,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": "not run",
+    "first_return_within_240": 60
+   },
+   "random": {
+    "total": 1474072,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": "not run",
+    "first_return_within_240": 60
+   }
+  },
+  "ii_L8": {
+   "point": {
+    "total": 240,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": true,
+    "first_return_within_240": null
+   },
+   "random": {
+    "total": 23184,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": true,
+    "first_return_within_240": null
+   }
+  },
+  "ii_L16": {
+   "point": {
+    "total": 240,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": true,
+    "first_return_within_240": null
+   },
+   "random": {
+    "total": 92249,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": true,
+    "first_return_within_240": null
+   }
+  },
+  "ii_L32": {
+   "point": {
+    "total": 240,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": "not run",
+    "first_return_within_240": null
+   },
+   "random": {
+    "total": 368718,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": "not run",
+    "first_return_within_240": null
+   }
+  },
+  "ii_L64": {
+   "point": {
+    "total": 240,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": "not run",
+    "first_return_within_240": null
+   },
+   "random": {
+    "total": 1474072,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": "not run",
+    "first_return_within_240": null
+   }
+  },
+  "iii_L8": {
+   "point": {
+    "total": 240,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": true,
+    "first_return_within_240": null
+   },
+   "random": {
+    "total": 23184,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": true,
+    "first_return_within_240": null
+   }
+  },
+  "iii_L16": {
+   "point": {
+    "total": 240,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": true,
+    "first_return_within_240": null
+   },
+   "random": {
+    "total": 92249,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": true,
+    "first_return_within_240": null
+   }
+  },
+  "iii_L32": {
+   "point": {
+    "total": 240,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": "not run",
+    "first_return_within_240": null
+   },
+   "random": {
+    "total": 368718,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": "not run",
+    "first_return_within_240": null
+   }
+  },
+  "iii_L64": {
+   "point": {
+    "total": 240,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": "not run",
+    "first_return_within_240": null
+   },
+   "random": {
+    "total": 1474072,
+    "conserved_total_and_per_ring": true,
+    "nonnegative": true,
+    "reversible_exact": true,
+    "matrix_form_equals_step": "not run",
+    "first_return_within_240": null
+   }
+  }
+ },
+ "X2_pair_map": {
+  "ordered_pairs": 57600,
+  "meeting_pairs": 26880,
+  "fixed_pairs": 30720,
+  "distinct_images_of_meeting_pairs": 480,
+  "distinct_images_of_all_pairs": 30720,
+  "injective": false,
+  "preimage_sizes_histogram": {
+   "1": 30240,
+   "57": 480
+  },
+  "products_after_a_meeting": {
+   "-2": 13440,
+   "2": 13440
+  },
+  "twice_equals_once": true,
+  "twice_is_identity": false,
+  "W_commutes_with_pair_map": true,
+  "W_keeps_products": true
+ },
+ "X2_W_drops_out_L8_120_ticks": true,
+ "X2_freeze": {
+  "L8_seed1": {
+   "meetings_per_pixel_per_tick": {
+    "first_tick": 0.25,
+    "ticks_1_40": 0.2355,
+    "ticks_100_200": 0.2519,
+    "ticks_300_400": 0.2478
+   },
+   "frozen_within_400_at": null,
+   "frozen_later_at": null,
+   "ran_to": 20000,
+   "roots_in_use_at_400": 39,
+   "lines_in_use_at_400": 28
+  },
+  "L8_seed2": {
+   "meetings_per_pixel_per_tick": {
+    "first_tick": 0.1719,
+    "ticks_1_40": 0.2348,
+    "ticks_100_200": 0.2455,
+    "ticks_300_400": 0.2544
+   },
+   "frozen_within_400_at": null,
+   "frozen_later_at": null,
+   "ran_to": 20000,
+   "roots_in_use_at_400": 36,
+   "lines_in_use_at_400": 22
+  },
+  "L8_seed3": {
+   "meetings_per_pixel_per_tick": {
+    "first_tick": 0.1875,
+    "ticks_1_40": 0.2441,
+    "ticks_100_200": 0.2597,
+    "ticks_300_400": 0.2622
+   },
+   "frozen_within_400_at": null,
+   "frozen_later_at": null,
+   "ran_to": 20000,
+   "roots_in_use_at_400": 41,
+   "lines_in_use_at_400": 28
+  },
+  "L16_seed1": {
+   "meetings_per_pixel_per_tick": {
+    "first_tick": 0.2422,
+    "ticks_1_40": 0.248,
+    "ticks_100_200": 0.2525,
+    "ticks_300_400": 0.2547
+   },
+   "frozen_within_400_at": null,
+   "frozen_later_at": null,
+   "ran_to": 20000,
+   "roots_in_use_at_400": 124,
+   "lines_in_use_at_400": 84
+  },
+  "L16_seed2": {
+   "meetings_per_pixel_per_tick": {
+    "first_tick": 0.2578,
+    "ticks_1_40": 0.2454,
+    "ticks_100_200": 0.2527,
+    "ticks_300_400": 0.2551
+   },
+   "frozen_within_400_at": null,
+   "frozen_later_at": null,
+   "ran_to": 20000,
+   "roots_in_use_at_400": 128,
+   "lines_in_use_at_400": 78
+  },
+  "L16_seed3": {
+   "meetings_per_pixel_per_tick": {
+    "first_tick": 0.1953,
+    "ticks_1_40": 0.2444,
+    "ticks_100_200": 0.2498,
+    "ticks_300_400": 0.2513
+   },
+   "frozen_within_400_at": null,
+   "frozen_later_at": null,
+   "ran_to": 20000,
+   "roots_in_use_at_400": 132,
+   "lines_in_use_at_400": 81
+  },
+  "L32_seed1": {
+   "meetings_per_pixel_per_tick": {
+    "first_tick": 0.2344,
+    "ticks_1_40": 0.2496,
+    "ticks_100_200": 0.2531,
+    "ticks_300_400": 0.2545
+   },
+   "frozen_within_400_at": null,
+   "frozen_later_at": null,
+   "ran_to": 4000,
+   "roots_in_use_at_400": 223,
+   "lines_in_use_at_400": 120
+  },
+  "L32_seed2": {
+   "meetings_per_pixel_per_tick": {
+    "first_tick": 0.2373,
+    "ticks_1_40": 0.248,
+    "ticks_100_200": 0.2554,
+    "ticks_300_400": 0.2515
+   },
+   "frozen_within_400_at": null,
+   "frozen_later_at": null,
+   "ran_to": 4000,
+   "roots_in_use_at_400": 228,
+   "lines_in_use_at_400": 119
+  },
+  "L32_seed3": {
+   "meetings_per_pixel_per_tick": {
+    "first_tick": 0.2354,
+    "ticks_1_40": 0.2498,
+    "ticks_100_200": 0.2524,
+    "ticks_300_400": 0.2548
+   },
+   "frozen_within_400_at": null,
+   "frozen_later_at": null,
+   "ran_to": 4000,
+   "roots_in_use_at_400": 228,
+   "lines_in_use_at_400": 117
+  },
+  "L64_seed1": {
+   "meetings_per_pixel_per_tick": {
+    "first_tick": 0.2312,
+    "ticks_1_40": 0.249,
+    "ticks_100_200": 0.2533,
+    "ticks_300_400": 0.254
+   },
+   "frozen_within_400_at": null,
+   "frozen_later_at": null,
+   "ran_to": 1500,
+   "roots_in_use_at_400": 240,
+   "lines_in_use_at_400": 120
+  },
+  "L64_seed2": {
+   "meetings_per_pixel_per_tick": {
+    "first_tick": 0.228,
+    "ticks_1_40": 0.2495,
+    "ticks_100_200": 0.2532,
+    "ticks_300_400": 0.252
+   },
+   "frozen_within_400_at": null,
+   "frozen_later_at": null,
+   "ran_to": 1500,
+   "roots_in_use_at_400": 240,
+   "lines_in_use_at_400": 120
+  },
+  "L64_seed3": {
+   "meetings_per_pixel_per_tick": {
+    "first_tick": 0.2297,
+    "ticks_1_40": 0.2501,
+    "ticks_100_200": 0.2538,
+    "ticks_300_400": 0.253
+   },
+   "frozen_within_400_at": null,
+   "frozen_later_at": null,
+   "ran_to": 1500,
+   "roots_in_use_at_400": 240,
+   "lines_in_use_at_400": 120
+  }
+ },
+ "X2_damage": {
+  "L32_seed1": {
+   "columns": "ticks after the change, pixels that differ, L-inf radius, L1 radius, share of the (2r+1)^2 square",
+   "rows": [
+    [
+     1,
+     1,
+     0,
+     0,
+     1.0
+    ],
+    [
+     2,
+     2,
+     1,
+     1,
+     0.222
+    ],
+    [
+     3,
+     2,
+     1,
+     1,
+     0.222
+    ],
+    [
+     4,
+     4,
+     2,
+     2,
+     0.16
+    ],
+    [
+     8,
+     18,
+     3,
+     4,
+     0.367
+    ],
+    [
+     12,
+     57,
+     5,
+     8,
+     0.471
+    ],
+    [
+     16,
+     108,
+     7,
+     11,
+     0.48
+    ],
+    [
+     20,
+     168,
+     9,
+     13,
+     0.465
+    ],
+    [
+     24,
+     265,
+     11,
+     15,
+     0.501
+    ],
+    [
+     28,
+     377,
+     13,
+     18,
+     0.517
+    ],
+    [
+     32,
+     525,
+     15,
+     22,
+     0.546
+    ],
+    [
+     40,
+     850,
+     16,
+     28,
+     0.781
+    ],
+    [
+     48,
+     1005,
+     16,
+     31,
+     0.923
+    ],
+    [
+     56,
+     1020,
+     16,
+     32,
+     0.937
+    ],
+    [
+     64,
+     1013,
+     16,
+     32,
+     0.93
+    ],
+    [
+     100,
+     1020,
+     16,
+     32,
+     0.937
+    ],
+    [
+     200,
+     1022,
+     16,
+     32,
+     0.938
+    ],
+    [
+     400,
+     1018,
+     16,
+     32,
+     0.935
+    ]
+   ],
+   "healed": false,
+   "last_before_wrap": [
+    31,
+    486,
+    14,
+    21,
+    0.578
+   ],
+   "front_speed_Linf": 0.452,
+   "front_speed_L1": 0.677,
+   "share_differing_at_end": 0.994
+  },
+  "L32_seed2": {
+   "columns": "ticks after the change, pixels that differ, L-inf radius, L1 radius, share of the (2r+1)^2 square",
+   "rows": [
+    [
+     1,
+     2,
+     1,
+     1,
+     0.222
+    ],
+    [
+     2,
+     3,
+     1,
+     2,
+     0.333
+    ],
+    [
+     3,
+     5,
+     2,
+     3,
+     0.2
+    ],
+    [
+     4,
+     10,
+     2,
+     4,
+     0.4
+    ],
+    [
+     8,
+     36,
+     4,
+     7,
+     0.444
+    ],
+    [
+     12,
+     88,
+     6,
+     10,
+     0.521
+    ],
+    [
+     16,
+     162,
+     8,
+     13,
+     0.561
+    ],
+    [
+     20,
+     256,
+     10,
+     16,
+     0.58
+    ],
+    [
+     24,
+     380,
+     12,
+     20,
+     0.608
+    ],
+    [
+     28,
+     545,
+     14,
+     23,
+     0.648
+    ],
+    [
+     32,
+     732,
+     16,
+     24,
+     0.672
+    ],
+    [
+     40,
+     978,
+     16,
+     30,
+     0.898
+    ],
+    [
+     48,
+     1018,
+     16,
+     32,
+     0.935
+    ],
+    [
+     56,
+     1022,
+     16,
+     32,
+     0.938
+    ],
+    [
+     64,
+     1017,
+     16,
+     32,
+     0.934
+    ],
+    [
+     100,
+     1019,
+     16,
+     32,
+     0.936
+    ],
+    [
+     200,
+     1020,
+     16,
+     32,
+     0.937
+    ],
+    [
+     400,
+     1018,
+     16,
+     32,
+     0.935
+    ]
+   ],
+   "healed": false,
+   "last_before_wrap": [
+    28,
+    545,
+    14,
+    23,
+    0.648
+   ],
+   "front_speed_Linf": 0.5,
+   "front_speed_L1": 0.821,
+   "share_differing_at_end": 0.994
+  },
+  "L32_seed3": {
+   "columns": "ticks after the change, pixels that differ, L-inf radius, L1 radius, share of the (2r+1)^2 square",
+   "rows": [
+    [
+     1,
+     2,
+     1,
+     1,
+     0.222
+    ],
+    [
+     2,
+     3,
+     1,
+     1,
+     0.333
+    ],
+    [
+     3,
+     4,
+     1,
+     2,
+     0.444
+    ],
+    [
+     4,
+     7,
+     2,
+     3,
+     0.28
+    ],
+    [
+     8,
+     31,
+     4,
+     6,
+     0.383
+    ],
+    [
+     12,
+     78,
+     6,
+     8,
+     0.462
+    ],
+    [
+     16,
+     131,
+     8,
+     11,
+     0.453
+    ],
+    [
+     20,
+     216,
+     10,
+     15,
+     0.49
+    ],
+    [
+     24,
+     327,
+     12,
+     17,
+     0.523
+    ],
+    [
+     28,
+     466,
+     14,
+     21,
+     0.554
+    ],
+    [
+     32,
+     627,
+     16,
+     25,
+     0.576
+    ],
+    [
+     40,
+     925,
+     16,
+     31,
+     0.849
+    ],
+    [
+     48,
+     1019,
+     16,
+     32,
+     0.936
+    ],
+    [
+     56,
+     1020,
+     16,
+     32,
+     0.937
+    ],
+    [
+     64,
+     1019,
+     16,
+     32,
+     0.936
+    ],
+    [
+     100,
+     1022,
+     16,
+     32,
+     0.938
+    ],
+    [
+     200,
+     1020,
+     16,
+     32,
+     0.937
+    ],
+    [
+     400,
+     1017,
+     16,
+     32,
+     0.934
+    ]
+   ],
+   "healed": false,
+   "last_before_wrap": [
+    29,
+    505,
+    14,
+    22,
+    0.6
+   ],
+   "front_speed_Linf": 0.483,
+   "front_speed_L1": 0.759,
+   "share_differing_at_end": 0.993
+  },
+  "L64_seed1": {
+   "columns": "ticks after the change, pixels that differ, L-inf radius, L1 radius, share of the (2r+1)^2 square",
+   "rows": [
+    [
+     1,
+     2,
+     1,
+     1,
+     0.222
+    ],
+    [
+     2,
+     2,
+     1,
+     1,
+     0.222
+    ],
+    [
+     3,
+     3,
+     1,
+     1,
+     0.333
+    ],
+    [
+     4,
+     6,
+     1,
+     2,
+     0.667
+    ],
+    [
+     8,
+     22,
+     3,
+     6,
+     0.449
+    ],
+    [
+     12,
+     52,
+     5,
+     10,
+     0.43
+    ],
+    [
+     16,
+     117,
+     7,
+     14,
+     0.52
+    ],
+    [
+     20,
+     218,
+     9,
+     17,
+     0.604
+    ],
+    [
+     24,
+     316,
+     11,
+     18,
+     0.597
+    ],
+    [
+     28,
+     445,
+     13,
+     20,
+     0.61
+    ],
+    [
+     32,
+     601,
+     15,
+     23,
+     0.625
+    ],
+    [
+     40,
+     971,
+     19,
+     30,
+     0.638
+    ],
+    [
+     48,
+     1452,
+     23,
+     34,
+     0.657
+    ],
+    [
+     56,
+     2078,
+     27,
+     41,
+     0.687
+    ],
+    [
+     64,
+     2817,
+     31,
+     47,
+     0.71
+    ],
+    [
+     100,
+     4074,
+     32,
+     64,
+     0.964
+    ],
+    [
+     200,
+     4083,
+     32,
+     64,
+     0.966
+    ],
+    [
+     400,
+     4087,
+     32,
+     64,
+     0.967
+    ]
+   ],
+   "healed": false,
+   "last_before_wrap": [
+    63,
+    2725,
+    30,
+    46,
+    0.732
+   ],
+   "front_speed_Linf": 0.476,
+   "front_speed_L1": 0.73,
+   "share_differing_at_end": 0.998
+  },
+  "L64_seed2": {
+   "columns": "ticks after the change, pixels that differ, L-inf radius, L1 radius, share of the (2r+1)^2 square",
+   "rows": [
+    [
+     1,
+     2,
+     1,
+     1,
+     0.222
+    ],
+    [
+     2,
+     4,
+     1,
+     2,
+     0.444
+    ],
+    [
+     3,
+     7,
+     2,
+     3,
+     0.28
+    ],
+    [
+     4,
+     13,
+     2,
+     4,
+     0.52
+    ],
+    [
+     8,
+     42,
+     4,
+     7,
+     0.519
+    ],
+    [
+     12,
+     73,
+     6,
+     10,
+     0.432
+    ],
+    [
+     16,
+     142,
+     8,
+     13,
+     0.491
+    ],
+    [
+     20,
+     219,
+     10,
+     15,
+     0.497
+    ],
+    [
+     24,
+     340,
+     12,
+     19,
+     0.544
+    ],
+    [
+     28,
+     485,
+     14,
+     23,
+     0.577
+    ],
+    [
+     32,
+     630,
+     16,
+     25,
+     0.579
+    ],
+    [
+     40,
+     1016,
+     19,
+     30,
+     0.668
+    ],
+    [
+     48,
+     1513,
+     23,
+     37,
+     0.685
+    ],
+    [
+     56,
+     2091,
+     27,
+     42,
+     0.691
+    ],
+    [
+     64,
+     2775,
+     31,
+     47,
+     0.699
+    ],
+    [
+     100,
+     4086,
+     32,
+     64,
+     0.967
+    ],
+    [
+     200,
+     4080,
+     32,
+     64,
+     0.966
+    ],
+    [
+     400,
+     4083,
+     32,
+     64,
+     0.966
+    ]
+   ],
+   "healed": false,
+   "last_before_wrap": [
+    63,
+    2677,
+    30,
+    46,
+    0.719
+   ],
+   "front_speed_Linf": 0.476,
+   "front_speed_L1": 0.73,
+   "share_differing_at_end": 0.997
+  },
+  "L64_seed3": {
+   "columns": "ticks after the change, pixels that differ, L-inf radius, L1 radius, share of the (2r+1)^2 square",
+   "rows": [
+    [
+     1,
+     2,
+     1,
+     1,
+     0.222
+    ],
+    [
+     2,
+     4,
+     1,
+     2,
+     0.444
+    ],
+    [
+     3,
+     8,
+     2,
+     3,
+     0.32
+    ],
+    [
+     4,
+     12,
+     2,
+     3,
+     0.48
+    ],
+    [
+     8,
+     44,
+     4,
+     6,
+     0.543
+    ],
+    [
+     12,
+     103,
+     6,
+     10,
+     0.609
+    ],
+    [
+     16,
+     190,
+     8,
+     14,
+     0.657
+    ],
+    [
+     20,
+     303,
+     10,
+     18,
+     0.687
+    ],
+    [
+     24,
+     443,
+     12,
+     21,
+     0.709
+    ],
+    [
+     28,
+     617,
+     14,
+     24,
+     0.734
+    ],
+    [
+     32,
+     811,
+     16,
+     28,
+     0.745
+    ],
+    [
+     40,
+     1274,
+     20,
+     33,
+     0.758
+    ],
+    [
+     48,
+     1818,
+     24,
+     40,
+     0.757
+    ],
+    [
+     56,
+     2554,
+     28,
+     45,
+     0.786
+    ],
+    [
+     64,
+     3259,
+     32,
+     52,
+     0.771
+    ],
+    [
+     100,
+     4072,
+     32,
+     64,
+     0.964
+    ],
+    [
+     200,
+     4069,
+     32,
+     64,
+     0.963
+    ],
+    [
+     400,
+     4073,
+     32,
+     64,
+     0.964
+    ]
+   ],
+   "healed": false,
+   "last_before_wrap": [
+    60,
+    2892,
+    30,
+    48,
+    0.777
+   ],
+   "front_speed_Linf": 0.5,
+   "front_speed_L1": 0.8,
+   "share_differing_at_end": 0.994
+  }
+ },
+ "runtime_seconds": 25.1
+}

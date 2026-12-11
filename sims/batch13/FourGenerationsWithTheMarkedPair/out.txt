@@ -1,0 +1,96 @@
+[  0.0s] W cyclic order on cT_A indices: [0, 1, 2, 3, 4]
+[  0.0s] 
+=== 1. Charge tests on 64 chiral roots (g0^-1(old_matter) in A, old_matter in B) ===
+[  0.0s]   Y_A                    | free=False | anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '6', 'grav': '0', 'witten_odd': '0'}
+[  0.0s]   Y_A/5                  | free=False | anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '6/125', 'grav': '0', 'witten_odd': '0'}
+[  0.0s]   Y_A/5 - cT_1           | free=True  | anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '0', 'grav': '0', 'witten_odd': '0'}
+[  0.0s]   Y_A/5 - cT_2           | free=True  | anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '0', 'grav': '0', 'witten_odd': '0'}
+[  0.1s]   Y_A/5 - (cT_1+cT_2)/2  | free=True  | anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '0', 'grav': '0', 'witten_odd': '0'}
+[  0.1s]   cT_1                   | free=False | anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '6/125', 'grav': '0', 'witten_odd': '0'}
+[  0.1s]   cT_2                   | free=False | anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '6/125', 'grav': '0', 'witten_odd': '0'}
+[  0.1s]   (cT_1+cT_2)/2          | free=False | anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '6/125', 'grav': '0', 'witten_odd': '0'}
+[  0.1s]   cT_1 - cT_2            | free=True  | anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '0', 'grav': '0', 'witten_odd': '0'}
+[  0.1s]   Y_old_pullback         | free=True  | anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '0', 'grav': '0', 'witten_odd': '0'}
+[  0.1s] 
+=== 2. 240-root table & neutral roots under marking cT_1, cT_2 ===
+[  0.3s]   Neutral counts (of 240): cT1=cT2=0: 26, cT1+cT2=0: 28, Y_m1=0: 28, Y_m2=0: 28, Y_mid=0: 46
+[  0.3s]   Kinds in cT1=cT2=0 (Reading A): {'X': 12, 'gluon': 6, 'nu^c/singlet': 6, 'W': 2}
+[  0.3s]   Classes in cT1=cT2=0 (Reading B via g0): {'matter(u[4])': 3, 'matter(-u[-4])': 3, 'matter(d[4])': 3, 'matter(-d[-4])': 3, 'gluon': 6, 'room_carrier': 6, 'W_boson': 2}
+[  0.3s]   Kinds in cT1+cT2=0 (Reading A): {'nu^c/singlet': 8, 'X': 12, 'gluon': 6, 'W': 2}
+[  0.3s]   G_A multiplets inside cT1=cT2=0 (11 multiplets): sizes [6, 6, 6, 1, 1, 1, 1, 1, 1, 1, 1]
+[  0.3s]     size= 6 self_conj=False kindA=X              Y_A=5/6  
+[  0.3s]     size= 6 self_conj=False kindA=X              Y_A=-5/6 
+[  0.3s]     size= 6 self_conj=True  kindA=gluon          Y_A=0    
+[  0.3s]     size= 1 self_conj=False kindA=nu^c/singlet   Y_A=0    
+[  0.3s]     size= 1 self_conj=False kindA=nu^c/singlet   Y_A=0    
+[  0.3s]     size= 1 self_conj=False kindA=W              Y_A=0    
+[  0.3s]     size= 1 self_conj=False kindA=nu^c/singlet   Y_A=0    
+[  0.3s]     size= 1 self_conj=False kindA=nu^c/singlet   Y_A=0    
+[  0.3s]     size= 1 self_conj=False kindA=nu^c/singlet   Y_A=0    
+[  0.3s]     size= 1 self_conj=False kindA=nu^c/singlet   Y_A=0    
+[  0.3s]     size= 1 self_conj=False kindA=W              Y_A=0    
+[  0.4s] 
+=== 3. cT sorted signatures across all 240 roots ===
+[  0.4s]   ['-1', '0', '0', '0', '1']: 20
+[  0.5s]   ['-1/5', '-1/5', '-1/5', '-1/5', '4/5']: 50
+[  0.5s]   ['-2/5', '-2/5', '-2/5', '3/5', '3/5']: 50
+[  0.5s]   ['-3/5', '-3/5', '2/5', '2/5', '2/5']: 50
+[  0.5s]   ['-4/5', '1/5', '1/5', '1/5', '1/5']: 50
+[  0.5s]   ['0', '0', '0', '0', '0']: 20
+[  0.5s] 
+=== 4. cT patterns inside the 64 chiral roots g0^-1(old_matter) ===
+[  0.5s]   ['-1', '0', '0', '0', '1']: 6
+[  0.5s]   ['-1/5', '-1/5', '-1/5', '-1/5', '4/5']: 24
+[  0.5s]   ['-2/5', '-2/5', '-2/5', '3/5', '3/5']: 20
+[  0.5s]   ['-3/5', '-3/5', '2/5', '2/5', '2/5']: 6
+[  0.5s]   ['-4/5', '1/5', '1/5', '1/5', '1/5']: 2
+[  0.5s]   ['0', '0', '0', '0', '0']: 6
+[  0.5s] 
+=== 5. g0^-1(copy k) for k=1..4 (16 roots each): cT values & marked-pair {1,2} split ===
+[  0.5s]   Copy 1: Y_A anom={'su3_3': '0', 'su3_2_u1': '-1', 'su2_2_u1': '-1', 'u1_3': '-1/2', 'grav': '-4', 'witten_odd': '0'}
+[  0.5s]           Ym1 anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '0', 'grav': '0', 'witten_odd': '0'} | Ym2 anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '0', 'grav': '0', 'witten_odd': '0'}
+[  0.5s]           cT=['1', '-1', '0', '0', '0'] x 1
+[  0.5s]           cT=['1', '0', '-1', '0', '0'] x 1
+[  0.5s]           cT=['2/5', '2/5', '2/5', '-3/5', '-3/5'] x 2
+[  0.5s]           cT=['3/5', '-2/5', '3/5', '-2/5', '-2/5'] x 3
+[  0.5s]           cT=['3/5', '3/5', '-2/5', '-2/5', '-2/5'] x 3
+[  0.5s]           cT=['4/5', '-1/5', '-1/5', '-1/5', '-1/5'] x 6
+[  0.5s]   Copy 2: Y_A anom={'su3_3': '0', 'su3_2_u1': '-1', 'su2_2_u1': '-1', 'u1_3': '-1/2', 'grav': '-4', 'witten_odd': '0'}
+[  0.5s]           Ym1 anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '0', 'grav': '0', 'witten_odd': '0'} | Ym2 anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '0', 'grav': '0', 'witten_odd': '0'}
+[  0.5s]           cT=['-1/5', '-1/5', '-1/5', '-1/5', '4/5'] x 6
+[  0.5s]           cT=['-2/5', '-2/5', '3/5', '-2/5', '3/5'] x 3
+[  0.5s]           cT=['-2/5', '3/5', '-2/5', '-2/5', '3/5'] x 3
+[  0.5s]           cT=['-3/5', '2/5', '2/5', '-3/5', '2/5'] x 2
+[  0.5s]           cT=['0', '-1', '0', '0', '1'] x 1
+[  0.5s]           cT=['0', '0', '-1', '0', '1'] x 1
+[  0.5s]   Copy 3: Y_A anom={'su3_3': '0', 'su3_2_u1': '-1', 'su2_2_u1': '-1', 'u1_3': '-1/2', 'grav': '-4', 'witten_odd': '0'}
+[  0.5s]           Ym1 anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '0', 'grav': '0', 'witten_odd': '0'} | Ym2 anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '0', 'grav': '0', 'witten_odd': '0'}
+[  0.5s]           cT=['-1/5', '-1/5', '-1/5', '4/5', '-1/5'] x 6
+[  0.5s]           cT=['-2/5', '-2/5', '3/5', '3/5', '-2/5'] x 3
+[  0.5s]           cT=['-2/5', '3/5', '-2/5', '3/5', '-2/5'] x 3
+[  0.5s]           cT=['-3/5', '2/5', '2/5', '2/5', '-3/5'] x 2
+[  0.5s]           cT=['0', '-1', '0', '1', '0'] x 1
+[  0.5s]           cT=['0', '0', '-1', '1', '0'] x 1
+[  0.5s]   Copy 4: Y_A anom={'su3_3': '0', 'su3_2_u1': '3', 'su2_2_u1': '3', 'u1_3': '15/2', 'grav': '12', 'witten_odd': '0'}
+[  0.5s]           Ym1 anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '0', 'grav': '0', 'witten_odd': '0'} | Ym2 anom={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '0', 'u1_3': '0', 'grav': '0', 'witten_odd': '0'}
+[  0.5s]           cT=['-1/5', '-1/5', '4/5', '-1/5', '-1/5'] x 3
+[  0.5s]           cT=['-1/5', '4/5', '-1/5', '-1/5', '-1/5'] x 3
+[  0.5s]           cT=['-2/5', '3/5', '3/5', '-2/5', '-2/5'] x 2
+[  0.5s]           cT=['0', '0', '0', '0', '0'] x 6
+[  0.5s]           cT=['1/5', '-4/5', '1/5', '1/5', '1/5'] x 1
+[  0.5s]           cT=['1/5', '1/5', '-4/5', '1/5', '1/5'] x 1
+[  0.7s] 
+=== 6. Subsets of place_10[0..4] (31 non-empty subsets) ===
+[  1.0s]   Anomaly-free subsets of place_10[0..4]: 0
+[  1.0s] 
+=== 7. Actual D5 spinor 16s built on the turning ring ===
+[  1.3s]   Found 1260 spinor-16s built on place_10[a] + pair {b,c} + 1 root
+[  8.3s]   Anomaly-free single 16s: {}
+[  8.3s]   W^6 on cT_A: [1, 2, 3, 4, 0]
+[124.7s]   Across all 252 W^6-orbits of 16-plets x 31 subsets x 4 charges: 0 anomaly-free hits!
+[124.7s] 
+=== 8. Reading B check (H, cT_B, M_B) and '3 + 1' test ===
+[124.7s]   Copy 1: sum cT_0..4 = ['56/5', '-4/5', '-4/5', '-24/5', '-24/5'] | Y_H anom = {'su3_3': '0', 'su3_2_u1': '-1', 'su2_2_u1': '-1', 'u1_3': '-1/2', 'grav': '-4', 'witten_odd': '0'}
+[124.7s]   Copy 2: sum cT_0..4 = ['-24/5', '-4/5', '-4/5', '-24/5', '56/5'] | Y_H anom = {'su3_3': '0', 'su3_2_u1': '-1', 'su2_2_u1': '-1', 'u1_3': '-1/2', 'grav': '-4', 'witten_odd': '0'}
+[124.7s]   Copy 3: sum cT_0..4 = ['-24/5', '-4/5', '-4/5', '56/5', '-24/5'] | Y_H anom = {'su3_3': '0', 'su3_2_u1': '-1', 'su2_2_u1': '-1', 'u1_3': '-1/2', 'grav': '-4', 'witten_odd': '0'}
+[124.7s]   Copy 4: sum cT_0..4 = ['-8/5', '12/5', '12/5', '-8/5', '-8/5'] | Y_H anom = {'su3_3': '0', 'su3_2_u1': '3', 'su2_2_u1': '3', 'u1_3': '15/2', 'grav': '12', 'witten_odd': '0'}

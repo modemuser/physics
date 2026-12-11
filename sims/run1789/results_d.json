@@ -1,0 +1,15 @@
+{
+ "M_ADM": "m1 + m2",
+ "M1_end": "m1*(2*d + m2)/(2*d)",
+ "M2_end": "m2*(2*d + m1)/(2*d)",
+ "E_interaction_exact": "-m1*m2/d",
+ "E_in_end_masses_to_lam3": "M_1*M_2*lambda*(-lambda**2*(M_1**2 + 3*M_1*M_2 + M_2**2)/4 + lambda*(M_1 + M_2)/2 - 1)",
+ "E_equal_end_masses_exact": "-2*M + 2*sqrt(d)*sqrt(2*M + d) - 2*d",
+ "E_STA049_to_lam3": "-M_1**2*M_2**2*lambda**3/4 - M_1*M_2*lambda + lambda**2*(M_1**2*M_2/4 + M_1*M_2**2/4)",
+ "diff_BL_minus_STA049": "lambda**3*(-M_1**3*M_2/4 - M_1**2*M_2**2/2 - M_1*M_2**3/4) + lambda**2*(M_1**2*M_2/4 + M_1*M_2**2/4)",
+ "equal_mass_total_BL": "2*sqrt(d)*sqrt(2*M + d) - 2*d",
+ "equal_mass_total_STA049": "4*M*d/(M + 2*d)",
+ "komar_integrand_psi2_gradN": "[-2*Derivative(u(x, y, z), x), -2*Derivative(u(x, y, z), y), -2*Derivative(u(x, y, z), z)]",
+ "komar_small_sphere_round_body1": "m1",
+ "tower_metric_ADM": "M1 + M2 (the parameters of u = M1/(2 r1) + M2/(2 r2)); Komar at infinity the same"
+}

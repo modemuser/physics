@@ -1,0 +1,1 @@
+.venv/bin/python sims/run1271/run.py > sims/run1271/run.log 2>&1  8.58s user 4.19s system 81% cpu 15.714 total

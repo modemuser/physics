@@ -1,0 +1,449 @@
+Run 1979. The frame's two pairs {1,4}, {2,3} (X left over) as the two mirrors of run 1968. Exact; tick's-frame labels; one colour; bracket sign: the standard choice.
+Amounts: a on {1,4}, b on {2,3}, v on the joining root's pair J. A = the amount on the mirror pair that shares a place with J (class C), B = the other mirror's.
+
+=== 1. Tables: mirrors 1~4 and 2~3, left place X; joining root on each pair J; four choices of kept sectors ===
+
+--- kept sectors Q:i / u^c:-i (run 1968): Q states 3 ['(1~4)', '(2~3)', 'X']; u^c 3; d-type Q 3; five-bars 4 ['14', '(1X~4X)', '23', '(2X~3X)']; e^c 3; L^+ 4
+  J=14 class A: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(-b**2 + x)*(-v**2 + x)
+      down: (-b**2 + x)*(-v**2 + x)*(-b**2 - v**2 + x)
+      lepton: (-b**2 + x)*(-v**2 + x)*(-b**2 - v**2 + x)
+  J=23 class A: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(-a**2 + x)*(-v**2 + x)
+      down: (-a**2 + x)*(-v**2 + x)*(-a**2 - v**2 + x)
+      lepton: (-a**2 + x)*(-v**2 + x)*(-a**2 - v**2 + x)
+  J=1X class C: ranks (up, down, lepton) (3, 3, 3); lepton==down True
+      up mass^2 poly: (-b**2 + x)*(-4*a**2*x + v**4 - 4*v**2*x + 4*x**2)/4
+      down: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+      lepton: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+      run 1968 class-C form (A = amount on the pair sharing a place with J = 14, B on 23): up (x-B^2)(x^2-(A^2+v^2)x+v^4/4): True; down (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)): True; lepton: True
+  J=4X class C: ranks (up, down, lepton) (3, 3, 3); lepton==down True
+      up mass^2 poly: (-b**2 + x)*(-4*a**2*x + v**4 - 4*v**2*x + 4*x**2)/4
+      down: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+      lepton: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+      run 1968 class-C form (A = amount on the pair sharing a place with J = 14, B on 23): up (x-B^2)(x^2-(A^2+v^2)x+v^4/4): True; down (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)): True; lepton: True
+  J=2X class C: ranks (up, down, lepton) (3, 3, 3); lepton==down True
+      up mass^2 poly: (-a**2 + x)*(-4*b**2*x + v**4 - 4*v**2*x + 4*x**2)/4
+      down: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+      lepton: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+      run 1968 class-C form (A = amount on the pair sharing a place with J = 23, B on 14): up (x-B^2)(x^2-(A^2+v^2)x+v^4/4): True; down (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)): True; lepton: True
+  J=3X class C: ranks (up, down, lepton) (3, 3, 3); lepton==down True
+      up mass^2 poly: (-a**2 + x)*(-4*b**2*x + v**4 - 4*v**2*x + 4*x**2)/4
+      down: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+      lepton: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+      run 1968 class-C form (A = amount on the pair sharing a place with J = 23, B on 14): up (x-B^2)(x^2-(A^2+v^2)x+v^4/4): True; down (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)): True; lepton: True
+  J=12 class B: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      down: (-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      lepton: (-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+  J=13 class B: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      down: (-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      lepton: (-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+  J=24 class B: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      down: (-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      lepton: (-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+  J=34 class B: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      down: (-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      lepton: (-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+
+--- kept sectors Q:i / u^c:i: Q states 3 ['(1~4)', '(2~3)', 'X']; u^c 3; d-type Q 3; five-bars 4 ['14', '(1X~4X)', '23', '(2X~3X)']; e^c 3; L^+ 4
+  J=14 class A: ranks (up, down, lepton) (0, 1, 1); lepton==down True
+      up mass^2 poly: x**3
+      down: x**2*(-b**2 - v**2 + x)
+      lepton: x**2*(-b**2 - v**2 + x)
+  J=23 class A: ranks (up, down, lepton) (0, 1, 1); lepton==down True
+      up mass^2 poly: x**3
+      down: x**2*(-a**2 - v**2 + x)
+      lepton: x**2*(-a**2 - v**2 + x)
+  J=1X class C: ranks (up, down, lepton) (2, 2, 2); lepton==down True
+      up mass^2 poly: x*(-v**2 + 2*x)**2/4
+      down: x*(-2*a**2*x + b**2*v**2 - 2*b**2*x - v**2*x + 2*x**2)/2
+      lepton: x*(-2*a**2*x + b**2*v**2 - 2*b**2*x - v**2*x + 2*x**2)/2
+      run 1968 class-C form (A = amount on the pair sharing a place with J = 14, B on 23): up (x-B^2)(x^2-(A^2+v^2)x+v^4/4): False; down (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)): False; lepton: False
+  J=4X class C: ranks (up, down, lepton) (2, 2, 2); lepton==down True
+      up mass^2 poly: x*(-v**2 + 2*x)**2/4
+      down: x*(-2*a**2*x + b**2*v**2 - 2*b**2*x - v**2*x + 2*x**2)/2
+      lepton: x*(-2*a**2*x + b**2*v**2 - 2*b**2*x - v**2*x + 2*x**2)/2
+      run 1968 class-C form (A = amount on the pair sharing a place with J = 14, B on 23): up (x-B^2)(x^2-(A^2+v^2)x+v^4/4): False; down (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)): False; lepton: False
+  J=2X class C: ranks (up, down, lepton) (2, 2, 2); lepton==down True
+      up mass^2 poly: x*(-v**2 + 2*x)**2/4
+      down: x*(a**2*v**2 - 2*a**2*x - 2*b**2*x - v**2*x + 2*x**2)/2
+      lepton: x*(a**2*v**2 - 2*a**2*x - 2*b**2*x - v**2*x + 2*x**2)/2
+      run 1968 class-C form (A = amount on the pair sharing a place with J = 23, B on 14): up (x-B^2)(x^2-(A^2+v^2)x+v^4/4): False; down (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)): False; lepton: False
+  J=3X class C: ranks (up, down, lepton) (2, 2, 2); lepton==down True
+      up mass^2 poly: x*(-v**2 + 2*x)**2/4
+      down: x*(a**2*v**2 - 2*a**2*x - 2*b**2*x - v**2*x + 2*x**2)/2
+      lepton: x*(a**2*v**2 - 2*a**2*x - 2*b**2*x - v**2*x + 2*x**2)/2
+      run 1968 class-C form (A = amount on the pair sharing a place with J = 23, B on 14): up (x-B^2)(x^2-(A^2+v^2)x+v^4/4): False; down (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)): False; lepton: False
+  J=12 class B: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(-v**2 + 4*x)**2/16
+      down: (-v**2 + 4*x)**2*(-a**2 - b**2 + x)/16
+      lepton: (-v**2 + 4*x)**2*(-a**2 - b**2 + x)/16
+  J=13 class B: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(-v**2 + 4*x)**2/16
+      down: (-v**2 + 4*x)**2*(-a**2 - b**2 + x)/16
+      lepton: (-v**2 + 4*x)**2*(-a**2 - b**2 + x)/16
+  J=24 class B: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(-v**2 + 4*x)**2/16
+      down: (-v**2 + 4*x)**2*(-a**2 - b**2 + x)/16
+      lepton: (-v**2 + 4*x)**2*(-a**2 - b**2 + x)/16
+  J=34 class B: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(-v**2 + 4*x)**2/16
+      down: (-v**2 + 4*x)**2*(-a**2 - b**2 + x)/16
+      lepton: (-v**2 + 4*x)**2*(-a**2 - b**2 + x)/16
+
+--- kept sectors Q:-i / u^c:i: Q states 3 ['(1~4)', '(2~3)', 'X']; u^c 3; d-type Q 3; five-bars 4 ['14', '(1X~4X)', '23', '(2X~3X)']; e^c 3; L^+ 4
+  J=14 class A: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(-b**2 + x)*(-v**2 + x)
+      down: (-b**2 + x)*(-v**2 + x)*(-b**2 - v**2 + x)
+      lepton: (-b**2 + x)*(-v**2 + x)*(-b**2 - v**2 + x)
+  J=23 class A: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(-a**2 + x)*(-v**2 + x)
+      down: (-a**2 + x)*(-v**2 + x)*(-a**2 - v**2 + x)
+      lepton: (-a**2 + x)*(-v**2 + x)*(-a**2 - v**2 + x)
+  J=1X class C: ranks (up, down, lepton) (3, 3, 3); lepton==down True
+      up mass^2 poly: (-b**2 + x)*(-4*a**2*x + v**4 - 4*v**2*x + 4*x**2)/4
+      down: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+      lepton: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+      run 1968 class-C form (A = amount on the pair sharing a place with J = 14, B on 23): up (x-B^2)(x^2-(A^2+v^2)x+v^4/4): True; down (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)): True; lepton: True
+  J=4X class C: ranks (up, down, lepton) (3, 3, 3); lepton==down True
+      up mass^2 poly: (-b**2 + x)*(-4*a**2*x + v**4 - 4*v**2*x + 4*x**2)/4
+      down: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+      lepton: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+      run 1968 class-C form (A = amount on the pair sharing a place with J = 14, B on 23): up (x-B^2)(x^2-(A^2+v^2)x+v^4/4): True; down (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)): True; lepton: True
+  J=2X class C: ranks (up, down, lepton) (3, 3, 3); lepton==down True
+      up mass^2 poly: (-a**2 + x)*(-4*b**2*x + v**4 - 4*v**2*x + 4*x**2)/4
+      down: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+      lepton: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+      run 1968 class-C form (A = amount on the pair sharing a place with J = 23, B on 14): up (x-B^2)(x^2-(A^2+v^2)x+v^4/4): True; down (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)): True; lepton: True
+  J=3X class C: ranks (up, down, lepton) (3, 3, 3); lepton==down True
+      up mass^2 poly: (-a**2 + x)*(-4*b**2*x + v**4 - 4*v**2*x + 4*x**2)/4
+      down: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+      lepton: (-a**2 + x)*(-b**2 + x)*(-2*a**2 - 2*b**2 - v**2 + 2*x)/2
+      run 1968 class-C form (A = amount on the pair sharing a place with J = 23, B on 14): up (x-B^2)(x^2-(A^2+v^2)x+v^4/4): True; down (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)): True; lepton: True
+  J=12 class B: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      down: (-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      lepton: (-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+  J=13 class B: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      down: (-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      lepton: (-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+  J=24 class B: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      down: (-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      lepton: (-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+  J=34 class B: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      down: (-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      lepton: (-a**2 - b**2 + x)*(16*a**2*b**2 - 16*a**2*x - 8*a*b*v**2 - 16*b**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+
+--- kept sectors Q:-i / u^c:-i: Q states 3 ['(1~4)', '(2~3)', 'X']; u^c 3; d-type Q 3; five-bars 4 ['14', '(1X~4X)', '23', '(2X~3X)']; e^c 3; L^+ 4
+  J=14 class A: ranks (up, down, lepton) (0, 1, 1); lepton==down True
+      up mass^2 poly: x**3
+      down: x**2*(-b**2 - v**2 + x)
+      lepton: x**2*(-b**2 - v**2 + x)
+  J=23 class A: ranks (up, down, lepton) (0, 1, 1); lepton==down True
+      up mass^2 poly: x**3
+      down: x**2*(-a**2 - v**2 + x)
+      lepton: x**2*(-a**2 - v**2 + x)
+  J=1X class C: ranks (up, down, lepton) (2, 2, 2); lepton==down True
+      up mass^2 poly: x*(-v**2 + 2*x)**2/4
+      down: x*(-2*a**2*x + b**2*v**2 - 2*b**2*x - v**2*x + 2*x**2)/2
+      lepton: x*(-2*a**2*x + b**2*v**2 - 2*b**2*x - v**2*x + 2*x**2)/2
+      run 1968 class-C form (A = amount on the pair sharing a place with J = 14, B on 23): up (x-B^2)(x^2-(A^2+v^2)x+v^4/4): False; down (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)): False; lepton: False
+  J=4X class C: ranks (up, down, lepton) (2, 2, 2); lepton==down True
+      up mass^2 poly: x*(-v**2 + 2*x)**2/4
+      down: x*(-2*a**2*x + b**2*v**2 - 2*b**2*x - v**2*x + 2*x**2)/2
+      lepton: x*(-2*a**2*x + b**2*v**2 - 2*b**2*x - v**2*x + 2*x**2)/2
+      run 1968 class-C form (A = amount on the pair sharing a place with J = 14, B on 23): up (x-B^2)(x^2-(A^2+v^2)x+v^4/4): False; down (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)): False; lepton: False
+  J=2X class C: ranks (up, down, lepton) (2, 2, 2); lepton==down True
+      up mass^2 poly: x*(-v**2 + 2*x)**2/4
+      down: x*(a**2*v**2 - 2*a**2*x - 2*b**2*x - v**2*x + 2*x**2)/2
+      lepton: x*(a**2*v**2 - 2*a**2*x - 2*b**2*x - v**2*x + 2*x**2)/2
+      run 1968 class-C form (A = amount on the pair sharing a place with J = 23, B on 14): up (x-B^2)(x^2-(A^2+v^2)x+v^4/4): False; down (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)): False; lepton: False
+  J=3X class C: ranks (up, down, lepton) (2, 2, 2); lepton==down True
+      up mass^2 poly: x*(-v**2 + 2*x)**2/4
+      down: x*(a**2*v**2 - 2*a**2*x - 2*b**2*x - v**2*x + 2*x**2)/2
+      lepton: x*(a**2*v**2 - 2*a**2*x - 2*b**2*x - v**2*x + 2*x**2)/2
+      run 1968 class-C form (A = amount on the pair sharing a place with J = 23, B on 14): up (x-B^2)(x^2-(A^2+v^2)x+v^4/4): False; down (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)): False; lepton: False
+  J=12 class B: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(-v**2 + 4*x)**2/16
+      down: (-v**2 + 4*x)**2*(-a**2 - b**2 + x)/16
+      lepton: (-v**2 + 4*x)**2*(-a**2 - b**2 + x)/16
+  J=13 class B: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(-v**2 + 4*x)**2/16
+      down: (-v**2 + 4*x)**2*(-a**2 - b**2 + x)/16
+      lepton: (-v**2 + 4*x)**2*(-a**2 - b**2 + x)/16
+  J=24 class B: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(-v**2 + 4*x)**2/16
+      down: (-v**2 + 4*x)**2*(-a**2 - b**2 + x)/16
+      lepton: (-v**2 + 4*x)**2*(-a**2 - b**2 + x)/16
+  J=34 class B: ranks (up, down, lepton) (2, 3, 3); lepton==down True
+      up mass^2 poly: x*(-v**2 + 4*x)**2/16
+      down: (-v**2 + 4*x)**2*(-a**2 - b**2 + x)/16
+      lepton: (-v**2 + 4*x)**2*(-a**2 - b**2 + x)/16
+
+Class by the rule (A: J is a mirror pair; C: J contains the left place X; B: otherwise): {'14': 'A', '23': 'A', '1X': 'C', '4X': 'C', '2X': 'C', '3X': 'C', '12': 'B', '13': 'B', '24': 'B', '34': 'B'}
+  frame m^2 of the joining root on each pair (run 1977): {'14': 108, '23': -12, '1X': 142, '4X': 142, '2X': 44, '3X': 44, '12': 22, '13': 22, '24': 22, '34': 22}
+  [5 s]
+
+=== 2. The mirrors and frames. n = the lifted mirror; n E_r = +-E_w; the two roots r, w = n(r) are the two places' states that a kept state mixes (equal weights), so a kept state's frame is read as the average of f(r), f(w) ===
+
+  --- mirror 1~4 (mover N1>4): its action on the 240 roots: fixed 126, moved in pairs 114
+    Q(u-type colour):
+       Q1->Q4: T -2,-2; |s|^2 5,5; s opp False; s equal False; sum T -4 sum m^2 0 sum |s|^2 12
+       Q2 fixed
+       Q3 fixed
+       Q4->Q1: T -2,-2; |s|^2 5,5; s opp False; s equal False; sum T -4 sum m^2 0 sum |s|^2 12
+       QX fixed
+    u^c:
+       uc1->uc4: T 14,14; |s|^2 5,5; s opp False; s equal False; sum T 28 sum m^2 576 sum |s|^2 12
+       uc2 fixed
+       uc3 fixed
+       uc4->uc1: T 14,14; |s|^2 5,5; s opp False; s equal False; sum T 28 sum m^2 576 sum |s|^2 12
+       ucX fixed
+    Q(d-type):
+       Q1->Q4: T 2,2; |s|^2 5,5; s opp False; s equal False; sum T 4 sum m^2 0 sum |s|^2 12
+       Q2 fixed
+       Q3 fixed
+       Q4->Q1: T 2,2; |s|^2 5,5; s opp False; s equal False; sum T 4 sum m^2 0 sum |s|^2 12
+       QX fixed
+    d^c-bar:
+       dc12->dc24: T -10,-10; |s|^2 5,5; s opp False; s equal False; sum T -20 sum m^2 288 sum |s|^2 12
+       dc13->dc34: T -10,-10; |s|^2 5,5; s opp False; s equal False; sum T -20 sum m^2 288 sum |s|^2 12
+       dc14 fixed
+       dc1X->dc4X: T -2,-2; |s|^2 5,5; s opp False; s equal False; sum T -4 sum m^2 0 sum |s|^2 12
+       dc23 fixed
+       dc24->dc12: T -10,-10; |s|^2 5,5; s opp False; s equal False; sum T -20 sum m^2 288 sum |s|^2 12
+       dc2X fixed
+       dc34->dc13: T -10,-10; |s|^2 5,5; s opp False; s equal False; sum T -20 sum m^2 288 sum |s|^2 12
+       dc3X fixed
+       dc4X->dc1X: T -2,-2; |s|^2 5,5; s opp False; s equal False; sum T -4 sum m^2 0 sum |s|^2 12
+    e^c:
+       e1->e4: T -18,-18; |s|^2 5,5; s opp False; s equal False; sum T -36 sum m^2 960 sum |s|^2 12
+       e2 fixed
+       e3 fixed
+       e4->e1: T -18,-18; |s|^2 5,5; s opp False; s equal False; sum T -36 sum m^2 960 sum |s|^2 12
+       eX fixed
+    L^-:
+       L-12->L-24: T 10,10; |s|^2 5,5; s opp False; s equal False; sum T 20 sum m^2 288 sum |s|^2 12
+       L-13->L-34: T 10,10; |s|^2 5,5; s opp False; s equal False; sum T 20 sum m^2 288 sum |s|^2 12
+       L-14 fixed
+       L-1X->L-4X: T 18,18; |s|^2 5,5; s opp False; s equal False; sum T 36 sum m^2 960 sum |s|^2 12
+       L-23 fixed
+       L-24->L-12: T 10,10; |s|^2 5,5; s opp False; s equal False; sum T 20 sum m^2 288 sum |s|^2 12
+       L-2X fixed
+       L-34->L-13: T 10,10; |s|^2 5,5; s opp False; s equal False; sum T 20 sum m^2 288 sum |s|^2 12
+       L-3X fixed
+       L-4X->L-1X: T 18,18; |s|^2 5,5; s opp False; s equal False; sum T 36 sum m^2 960 sum |s|^2 12
+    all 57 identified pairs of roots, by (spatial parts opposite, own times equal, spatial parts equal, sum of frames): {(False, True, False, 'sum space-like'): 8, (False, True, False, 'sum time-like'): 40, (False, True, False, 'sum null'): 8, (True, True, False, 'sum null'): 1}
+    one-place states moved: place pairs Counter({(('4',), ('1',)): 20, (('1',), ('4',)): 20})
+    chi frames: 1: (-6, -3, -4, -5) T -18 s ('-3/2', '3/2', '1/2', '-1/2'); 2: (-6, -6, -6, -6) T -24 s ('0', '0', '0', '0'); 3: (-6, -6, -6, -6) T -24 s ('0', '0', '0', '0'); 4: (-6, -5, -4, -3) T -18 s ('-3/2', '-1/2', '1/2', '3/2'); X: (-6, -4, -2, -4) T -16 s ('-2', '0', '2', '0')
+
+  --- mirror 2~3 (mover N2>3): its action on the 240 roots: fixed 126, moved in pairs 114
+    Q(u-type colour):
+       Q1 fixed
+       Q2->Q3: T -8,-8; |s|^2 4,4; s opp False; s equal True; sum T -16 sum m^2 176 sum |s|^2 16
+       Q3->Q2: T -8,-8; |s|^2 4,4; s opp False; s equal True; sum T -16 sum m^2 176 sum |s|^2 16
+       Q4 fixed
+       QX fixed
+    u^c:
+       uc1 fixed
+       uc2->uc3: T 8,8; |s|^2 8,8; s opp False; s equal True; sum T 16 sum m^2 160 sum |s|^2 32
+       uc3->uc2: T 8,8; |s|^2 8,8; s opp False; s equal True; sum T 16 sum m^2 160 sum |s|^2 32
+       uc4 fixed
+       ucX fixed
+    Q(d-type):
+       Q1 fixed
+       Q2->Q3: T -4,-4; |s|^2 0,0; s opp True; s equal True; sum T -8 sum m^2 48 sum |s|^2 0
+       Q3->Q2: T -4,-4; |s|^2 0,0; s opp True; s equal True; sum T -8 sum m^2 48 sum |s|^2 0
+       Q4 fixed
+       QX fixed
+    d^c-bar:
+       dc12->dc13: T -10,-10; |s|^2 5,5; s opp False; s equal True; sum T -20 sum m^2 280 sum |s|^2 20
+       dc13->dc12: T -10,-10; |s|^2 5,5; s opp False; s equal True; sum T -20 sum m^2 280 sum |s|^2 20
+       dc14 fixed
+       dc1X fixed
+       dc23 fixed
+       dc24->dc34: T -10,-10; |s|^2 5,5; s opp False; s equal True; sum T -20 sum m^2 280 sum |s|^2 20
+       dc2X->dc3X: T -8,-8; |s|^2 0,0; s opp True; s equal True; sum T -16 sum m^2 192 sum |s|^2 0
+       dc34->dc24: T -10,-10; |s|^2 5,5; s opp False; s equal True; sum T -20 sum m^2 280 sum |s|^2 20
+       dc3X->dc2X: T -8,-8; |s|^2 0,0; s opp True; s equal True; sum T -16 sum m^2 192 sum |s|^2 0
+       dc4X fixed
+    e^c:
+       e1 fixed
+       e2->e3: T -24,-24; |s|^2 0,0; s opp True; s equal True; sum T -48 sum m^2 1728 sum |s|^2 0
+       e3->e2: T -24,-24; |s|^2 0,0; s opp True; s equal True; sum T -48 sum m^2 1728 sum |s|^2 0
+       e4 fixed
+       eX fixed
+    L^-:
+       L-12->L-13: T 10,10; |s|^2 5,5; s opp False; s equal True; sum T 20 sum m^2 280 sum |s|^2 20
+       L-13->L-12: T 10,10; |s|^2 5,5; s opp False; s equal True; sum T 20 sum m^2 280 sum |s|^2 20
+       L-14 fixed
+       L-1X fixed
+       L-23 fixed
+       L-24->L-34: T 10,10; |s|^2 5,5; s opp False; s equal True; sum T 20 sum m^2 280 sum |s|^2 20
+       L-2X->L-3X: T 12,12; |s|^2 0,0; s opp True; s equal True; sum T 24 sum m^2 432 sum |s|^2 0
+       L-34->L-24: T 10,10; |s|^2 5,5; s opp False; s equal True; sum T 20 sum m^2 280 sum |s|^2 20
+       L-3X->L-2X: T 12,12; |s|^2 0,0; s opp True; s equal True; sum T 24 sum m^2 432 sum |s|^2 0
+       L-4X fixed
+    all 57 identified pairs of roots, by (spatial parts opposite, own times equal, spatial parts equal, sum of frames): {(False, True, True, 'sum time-like'): 44, (True, True, True, 'sum time-like'): 12, (True, True, True, 'sum null'): 1}
+    one-place states moved: place pairs Counter({(('3',), ('2',)): 20, (('2',), ('3',)): 20})
+    chi frames: 1: (-6, -3, -4, -5) T -18 s ('-3/2', '3/2', '1/2', '-1/2'); 2: (-6, -6, -6, -6) T -24 s ('0', '0', '0', '0'); 3: (-6, -6, -6, -6) T -24 s ('0', '0', '0', '0'); 4: (-6, -5, -4, -3) T -18 s ('-3/2', '-1/2', '1/2', '3/2'); X: (-6, -4, -2, -4) T -16 s ('-2', '0', '2', '0')
+  e^c summed frames: 1+4: (-12, -8, -8, -8)  (spatial parts (Fraction(-3, 2), Fraction(3, 2), Fraction(1, 2), Fraction(-1, 2)) (Fraction(-3, 2), Fraction(-1, 2), Fraction(1, 2), Fraction(3, 2)) );  2+3: (-12, -12, -12, -12)  X: (-6, -4, -2, -4)
+
+=== 3. The reversal (1 4)(2 3) as an element of the Weyl group ===
+  R = s_(mover 1>4) s_(mover 2>3) (the product of the two mirrors' reflections); R^2 = 1: True ; the two commute: True
+  R on the five chi (kind e^c): {'1': ('4',), '2': ('3',), '3': ('2',), '4': ('1',), 'X': ('X',)}
+  R fixes every gluon/W/X root: True (20 roots); R = the product of the two mirrors on roots: True
+  order of C4: 4 ; R C4 R^-1 = C4^-1 as matrices: False ; R C4 R = C4: False ; (R C4)^2 = 1: False
+  C4^2 equals a product of mirrors? (permutation of the five places by the mirror group) -- see the search below
+  C4 on the five chi: 1 -> Lbar('4', 'X'), 2 -> e^c('2',), 3 -> e^c('3',), 4 -> X(), X -> ubar(u)('4',)  (not a permutation of the five chi: C4 does not act as a permutation of the places in the tick's labels)
+  frame action of the turn of four itself: f(C4 a) = (f_1, f_2, f_3, f_0), the rotation (1, +1):  [(1, 1)]
+  frame action of R: the dihedral map d (g_i = f_(k + eps i)) with v(R a) = d v(a) on ALL 240 roots: []
+  same on the 200 matter roots: []
+  frames of the movers (the roots of the 20 reflections); v(s_b a) = v(a) - <a, b> v(b) for every root a (checked):
+     linearity check on all 240 roots for the mover 1>4: True
+     mover 1>2: frame (0, -3, -2, -1)  T -6  |s|^2 5  m^2 22  pure time False
+     mover 2>1: frame (0, 3, 2, 1)  T 6  |s|^2 5  m^2 22  pure time False
+     mover 1>3: frame (0, -3, -2, -1)  T -6  |s|^2 5  m^2 22  pure time False
+     mover 3>1: frame (0, 3, 2, 1)  T 6  |s|^2 5  m^2 22  pure time False
+     mover 1>4: frame (0, -2, 0, 2)  T 0  |s|^2 8  m^2 -8  pure time False
+     mover 4>1: frame (0, 2, 0, -2)  T 0  |s|^2 8  m^2 -8  pure time False
+     mover 1>X: frame (0, -1, 2, 1)  T 2  |s|^2 5  m^2 -2  pure time False
+     mover X>1: frame (0, 1, -2, -1)  T -2  |s|^2 5  m^2 -2  pure time False
+     mover 2>3: frame (0, 0, 0, 0)  T 0  |s|^2 0  m^2 0  pure time True
+     mover 3>2: frame (0, 0, 0, 0)  T 0  |s|^2 0  m^2 0  pure time True
+     mover 2>4: frame (0, 1, 2, 3)  T 6  |s|^2 5  m^2 22  pure time False
+     mover 4>2: frame (0, -1, -2, -3)  T -6  |s|^2 5  m^2 22  pure time False
+     mover 2>X: frame (0, 2, 4, 2)  T 8  |s|^2 8  m^2 40  pure time False
+     mover X>2: frame (0, -2, -4, -2)  T -8  |s|^2 8  m^2 40  pure time False
+     mover 3>4: frame (0, 1, 2, 3)  T 6  |s|^2 5  m^2 22  pure time False
+     mover 4>3: frame (0, -1, -2, -3)  T -6  |s|^2 5  m^2 22  pure time False
+     mover 3>X: frame (0, 2, 4, 2)  T 8  |s|^2 8  m^2 40  pure time False
+     mover X>3: frame (0, -2, -4, -2)  T -8  |s|^2 8  m^2 40  pure time False
+     mover 4>X: frame (0, 1, 2, -1)  T 2  |s|^2 5  m^2 -2  pure time False
+     mover X>4: frame (0, -1, -2, 1)  T -2  |s|^2 5  m^2 -2  pure time False
+  the mirror group (closure of the ten reflections): 120 elements
+  distinct permutations of the five chi: 120 (each by exactly one element: CRY-1733)
+  the element for the permutation (1 4)(2 3) = R above: True
+  mirror-group elements whose action on ALL 240 frames is a dihedral map of the four links: [('id', [(0, 1)]), ('(2 3)', [(0, 1)])]
+  best agreement counts (roots out of 240 with v(M a) = d v(a)), top 8 (M, d): [(240, 'id', (0, 1)), (240, '(2 3)', (0, 1)), (126, '(4 X)', (0, 1)), (126, '(3 X)', (0, 1)), (126, '(3 4)', (0, 1)), (126, '(2 X)', (0, 1)), (126, '(2 X 3)', (0, 1)), (126, '(2 4)', (0, 1))]
+  for R = (1 4)(2 3), agreement with each dihedral d: {(0, 1): 126, (1, 1): 24, (2, 1): 42, (3, 1): 24, (0, -1): 126, (1, -1): 24, (2, -1): 42, (3, -1): 24}
+  the frame of R a against a: v(R a) = v(a) - <a, b14> v(b14) - <a, b23> v(b23) with v(b23) = (0, 0, 0, 0) and v(b14) = (0, -2, 0, 2)
+     checked on all 240 roots: True
+  C4 on the movers: how many of the two movers of each pair go to movers: {'12': 0, '13': 0, '14': 0, '1X': 0, '23': 2, '24': 0, '2X': 0, '34': 0, '3X': 0, '4X': 0} ; C4 normalises the mirror group: False
+  mirror-group elements M with M C4 M^-1 = C4^-1: [] ; with M C4 = C4 M: ['id', '(2 3)']
+  C4^2 equals a mirror-group element: False ; C4 itself in the mirror group: False
+  the frames of the five chi under the dihedral maps of the links (k, eps): g_i = f_(k + eps i):
+     d = (0, 1): 1->1, 2->2/3, 3->2/3, 4->4, X->X
+     d = (0, -1): 1->4, 2->2/3, 3->2/3, 4->1, X->X
+     (the chi 2 and 3 have the same frame, so for them the image is either: the frame does not tell 2 and 3 apart)
+  [6 s]
+
+  the tick W on the five chi (run 1960: the ring 1 -> 2 -> 3 -> 4 -> X -> 1): {'1': '2', '2': '3', '3': '4', '4': 'X', 'X': '1'}
+  W^1 on the five chi: {'1': '2', '2': '3', '3': '4', '4': 'X', 'X': '1'}; R W^1 R = W^-1 as matrices: False
+  W^6 on the five chi: {'1': '2', '2': '3', '3': '4', '4': 'X', 'X': '1'}; R W^6 R = W^-6 as matrices: True
+  R C4 R: order 4 ; equals C4^-1 on the frames (dihedral action of R C4 R): [] ; equals C4^-1 on the five chi: False
+  the induced permutation of the five places by the ring W on chi is the 5-cycle (1 2 3 4 X); the reversal (1 4)(2 3) is the reflection of that pentagon fixing X (it sends the cycle to its inverse as permutations: True)
+     check as permutations: rev o ring o rev = ring^-1: True
+
+=== 4. Amounts from frames: A GUIDE ONLY (a guess about what an amount is; not a result) ===
+  measured (MeV; files sims/run1926/pdg/*.json; schemes differ: pole for leptons and t, MS-bar for the lighter quarks), read after the computation: {'e': 0.511, 'mu': 105.6584, 'tau': 1776.9325, 'u': 2.16, 'd': 4.7, 's': 92.9, 'c': 1272.9, 'b': 4186.0, 't': 172603.5596}
+    up type (u, c, t): middle/smallest 589.3, largest/smallest 7.991e+04, largest/middle 135.6
+    down type (d, s, b): middle/smallest 19.77, largest/smallest 890.6, largest/middle 45.06
+    lepton (e, mu, tau): middle/smallest 206.8, largest/smallest 3477, largest/middle 16.82
+
+  guess: a^2 : b^2 : v^2 = |m^2| of the roots on {1,4}, {2,3}, J
+    J = 1X (and the partner 4X): a^2 = 108, b^2 = 12, v^2 = 142; A^2 = 108 (the mirror pair sharing a place with J), B^2 = 12
+       up = (B, m1, m2) in units of the amount scale: [2*sqrt(3), sqrt(42*sqrt(6) + 125), sqrt(125 - 42*sqrt(6))] = [3.4641, 15.09565, 4.70334]
+       down = lepton = (A, B, sqrt(A^2 + B^2 + v^2/2)): [6*sqrt(3), 2*sqrt(3), sqrt(191)] = [10.3923, 3.4641, 13.82027]
+       up: middle/smallest 1.3577, largest/smallest 4.3577, largest/middle 3.2096
+       down = lepton: middle/smallest 3, largest/smallest 3.9896, largest/middle 1.3299
+    J = 2X (and the partner 3X): a^2 = 108, b^2 = 12, v^2 = 44; A^2 = 12 (the mirror pair sharing a place with J), B^2 = 108
+       up = (B, m1, m2) in units of the amount scale: [6*sqrt(3), sqrt(3) + 5, 5 - sqrt(3)] = [10.3923, 6.73205, 3.26795]
+       down = lepton = (A, B, sqrt(A^2 + B^2 + v^2/2)): [2*sqrt(3), 6*sqrt(3), sqrt(142)] = [3.4641, 10.3923, 11.91638]
+       up: middle/smallest 2.06, largest/smallest 3.1801, largest/middle 1.5437
+       down = lepton: middle/smallest 3, largest/smallest 3.44, largest/middle 1.1467
+
+  guess: a^2 : b^2 : v^2 = T^2 of the roots (144, 0, T_J^2)
+    J = 1X (and the partner 4X): a^2 = 144, b^2 = 0, v^2 = 196; A^2 = 144 (the mirror pair sharing a place with J), B^2 = 0
+       up = (B, m1, m2) in units of the amount scale: [0, 6 + sqrt(134), -6 + sqrt(134)] = [0.0, 17.57584, 5.57584]
+       down = lepton = (A, B, sqrt(A^2 + B^2 + v^2/2)): [12, 0, 11*sqrt(2)] = [12.0, 0.0, 15.55635]
+       up: smallest is 0: ratios to it undefined; middle/largest 0.31724
+       down = lepton: smallest is 0: ratios to it undefined; middle/largest 0.77139
+    J = 2X (and the partner 3X): a^2 = 144, b^2 = 0, v^2 = 64; A^2 = 0 (the mirror pair sharing a place with J), B^2 = 144
+       up = (B, m1, m2) in units of the amount scale: [12, 4*sqrt(2), 4*sqrt(2)] = [12.0, 5.65685, 5.65685]
+       down = lepton = (A, B, sqrt(A^2 + B^2 + v^2/2)): [0, 12, 4*sqrt(11)] = [0.0, 12.0, 13.2665]
+       up: middle/smallest 1, largest/smallest 2.1213, largest/middle 2.1213
+       down = lepton: smallest is 0: ratios to it undefined; middle/largest 0.90453
+
+  guess: a^2 : b^2 : v^2 = |s|^2 of the roots (0, 12, |s|^2_J)
+    J = 1X (and the partner 4X): a^2 = 0, b^2 = 12, v^2 = 5; A^2 = 0 (the mirror pair sharing a place with J), B^2 = 12
+       up = (B, m1, m2) in units of the amount scale: [2*sqrt(3), sqrt(10)/2, sqrt(10)/2] = [3.4641, 1.58114, 1.58114]
+       down = lepton = (A, B, sqrt(A^2 + B^2 + v^2/2)): [0, 2*sqrt(3), sqrt(58)/2] = [0.0, 3.4641, 3.80789]
+       up: middle/smallest 1, largest/smallest 2.1909, largest/middle 2.1909
+       down = lepton: smallest is 0: ratios to it undefined; middle/largest 0.90972
+    J = 2X (and the partner 3X): a^2 = 0, b^2 = 12, v^2 = 4; A^2 = 12 (the mirror pair sharing a place with J), B^2 = 0
+       up = (B, m1, m2) in units of the amount scale: [0, sqrt(2*sqrt(15) + 8), sqrt(8 - 2*sqrt(15))] = [0.0, 3.96812, 0.50402]
+       down = lepton = (A, B, sqrt(A^2 + B^2 + v^2/2)): [2*sqrt(3), 0, sqrt(14)] = [3.4641, 0.0, 3.74166]
+       up: smallest is 0: ratios to it undefined; middle/largest 0.12702
+       down = lepton: smallest is 0: ratios to it undefined; middle/largest 0.92582
+  measured for comparison (not fitted; no guess is ranked by closeness): up (u,c,t) 1 : 589.3 : 7.991e+04 ; down (d,s,b) 1 : 19.77 : 890.6 ; lepton (e,mu,tau) 1 : 206.8 : 3477
+
+=== 5. The ten neutral doublet members under the two mirrors, with the joining root on J ===
+  sectors of the ten neutral L roots (labels: eigenvalues of the two lifted mirrors): Counter({('1', '1'): 2, ('i', 'i'): 1, ('i', '-i'): 1, ('-i', 'i'): 1, ('-i', '-i'): 1, ('i', '1'): 1, ('-i', '1'): 1, ('1', 'i'): 1, ('1', '-i'): 1}); of the 20 movers: Counter({('i', 'i'): 2, ('i', '-i'): 2, ('-i', 'i'): 2, ('-i', '-i'): 2, ('1', '1'): 2, ('i', '1'): 2, ('-i', '1'): 2, ('1', 'i'): 2, ('1', '-i'): 2, ('-1', '1'): 1, ('1', '-1'): 1})
+
+--- kept sectors Q:i / u^c:-i (run 1968): kept neutral doublet members 4 of 10: ['14', '(1X~4X)', '23', '(2X~3X)']; kept movers (right-handed singlets) 6 of 20
+  J=14 class A: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  J=23 class A: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  J=1X class C: table 6 x 4, rank 3; kept neutral members with no term at all: 1 ['23']; without a mass (kernel dim) 1
+  J=4X class C: table 6 x 4, rank 3; kept neutral members with no term at all: 1 ['23']; without a mass (kernel dim) 1
+  J=2X class C: table 6 x 4, rank 3; kept neutral members with no term at all: 1 ['14']; without a mass (kernel dim) 1
+  J=3X class C: table 6 x 4, rank 3; kept neutral members with no term at all: 1 ['14']; without a mass (kernel dim) 1
+  J=12 class B: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  J=13 class B: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  J=24 class B: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  J=34 class B: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+
+--- kept sectors Q:i / u^c:i: kept neutral doublet members 4 of 10: ['14', '(1X~4X)', '23', '(2X~3X)']; kept movers (right-handed singlets) 6 of 20
+  J=14 class A: table 6 x 4, rank 0; kept neutral members with no term at all: 4 ['14', '(1X~4X)', '23', '(2X~3X)']; without a mass (kernel dim) 4
+  J=23 class A: table 6 x 4, rank 0; kept neutral members with no term at all: 4 ['14', '(1X~4X)', '23', '(2X~3X)']; without a mass (kernel dim) 4
+  J=1X class C: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['23', '(2X~3X)']; without a mass (kernel dim) 2
+  J=4X class C: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['23', '(2X~3X)']; without a mass (kernel dim) 2
+  J=2X class C: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '(1X~4X)']; without a mass (kernel dim) 2
+  J=3X class C: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '(1X~4X)']; without a mass (kernel dim) 2
+  J=12 class B: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  J=13 class B: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  J=24 class B: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  J=34 class B: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+
+--- kept sectors Q:-i / u^c:i: kept neutral doublet members 4 of 10: ['14', '(1X~4X)', '23', '(2X~3X)']; kept movers (right-handed singlets) 6 of 20
+  J=14 class A: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  J=23 class A: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  J=1X class C: table 6 x 4, rank 3; kept neutral members with no term at all: 1 ['23']; without a mass (kernel dim) 1
+  J=4X class C: table 6 x 4, rank 3; kept neutral members with no term at all: 1 ['23']; without a mass (kernel dim) 1
+  J=2X class C: table 6 x 4, rank 3; kept neutral members with no term at all: 1 ['14']; without a mass (kernel dim) 1
+  J=3X class C: table 6 x 4, rank 3; kept neutral members with no term at all: 1 ['14']; without a mass (kernel dim) 1
+  J=12 class B: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  J=13 class B: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  J=24 class B: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  J=34 class B: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+
+--- kept sectors Q:-i / u^c:-i: kept neutral doublet members 4 of 10: ['14', '(1X~4X)', '23', '(2X~3X)']; kept movers (right-handed singlets) 6 of 20
+  J=14 class A: table 6 x 4, rank 0; kept neutral members with no term at all: 4 ['14', '(1X~4X)', '23', '(2X~3X)']; without a mass (kernel dim) 4
+  J=23 class A: table 6 x 4, rank 0; kept neutral members with no term at all: 4 ['14', '(1X~4X)', '23', '(2X~3X)']; without a mass (kernel dim) 4
+  J=1X class C: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['23', '(2X~3X)']; without a mass (kernel dim) 2
+  J=4X class C: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['23', '(2X~3X)']; without a mass (kernel dim) 2
+  J=2X class C: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '(1X~4X)']; without a mass (kernel dim) 2
+  J=3X class C: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '(1X~4X)']; without a mass (kernel dim) 2
+  J=12 class B: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  J=13 class B: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  J=24 class B: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  J=34 class B: table 6 x 4, rank 2; kept neutral members with no term at all: 2 ['14', '23']; without a mass (kernel dim) 2
+  every neutral doublet root pairs with the Z direction at 1/2 (CRY-1576, CRY-1695), so every kept state (a normalised combination of such roots) pairs at 1/2: the kept members without a mass would each pair with the Z as a light neutrino would.
+  [7 s]

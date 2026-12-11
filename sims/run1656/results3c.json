@@ -1,0 +1,9 @@
+{
+ "||[Q,P]|| for the controlled-gate Q": 1.0,
+ "over the 128 Clifford-gauge Q: min ||[Q,P]||": 0.7071067811865467,
+ "number commuting with P": 0,
+ "number of the 128 Q that cycle one axis triple {M_a,S_a,E_a} within itself": 64,
+ "axis triples cycled by Q (controlled gate)": [
+  "y"
+ ]
+}

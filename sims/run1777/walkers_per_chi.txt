@@ -1,0 +1,34 @@
+N=1: b_3(all non-carrier roots Weyl) = -2; variants with a solution: 0 of 18
+N=2: b_3(all non-carrier roots Weyl) = 7; variants with a solution: 6 of 18
+     LQ=F|slab5=F|(10,6)=F          log10 Lambda in [11.92, 13.7], log10 M4 in [3.0, 12.39]
+     LQ=F|slab5=F|(10,6)=S          log10 Lambda in [11.92, 12.44], log10 M4 in [3.0, 6.31]
+     LQ=F|slab5=S|(10,6)=F          log10 Lambda in [11.92, 13.7], log10 M4 in [3.0, 11.3]
+     LQ=S|slab5=F|(10,6)=F          log10 Lambda in [12.74, 13.7], log10 M4 in [3.0, 12.89]
+     LQ=S|slab5=F|(10,6)=S          log10 Lambda in [12.74, 12.94], log10 M4 in [3.0, 5.17]
+     LQ=S|slab5=S|(10,6)=F          log10 Lambda in [12.74, 13.7], log10 M4 in [3.0, 10.57]
+N=3: b_3(all non-carrier roots Weyl) = 16; variants with a solution: 14 of 18
+     LQ=V|slab5=F|(10,6)=F          log10 Lambda in [13.72, 19.02], log10 M4 in [10.87, 19.02]
+     LQ=V|slab5=F|(10,6)=S          log10 Lambda in [13.72, 19.02], log10 M4 in [10.87, 18.56]
+     LQ=V|slab5=S|(10,6)=F          log10 Lambda in [13.72, 19.02], log10 M4 in [10.85, 18.97]
+     LQ=V|slab5=S|(10,6)=S          log10 Lambda in [13.72, 19.02], log10 M4 in [10.85, 16.57]
+     LQ=F|slab5=V|(10,6)=F          log10 Lambda in [11.62, 13.7], log10 M4 in [3.0, 13.67]
+     LQ=F|slab5=F|(10,6)=F          log10 Lambda in [13.06, 13.7], log10 M4 in [10.91, 13.67]
+     LQ=F|slab5=F|(10,6)=S          log10 Lambda in [13.06, 13.7], log10 M4 in [10.9, 13.68]
+     LQ=F|slab5=S|(10,6)=F          log10 Lambda in [12.76, 13.7], log10 M4 in [10.9, 13.67]
+     LQ=F|slab5=S|(10,6)=S          log10 Lambda in [12.76, 13.7], log10 M4 in [10.89, 13.7]
+     LQ=S|slab5=V|(10,6)=F          log10 Lambda in [12.62, 13.7], log10 M4 in [3.0, 13.65]
+     LQ=S|slab5=F|(10,6)=F          log10 Lambda in [13.32, 13.7], log10 M4 in [10.91, 13.68]
+     LQ=S|slab5=F|(10,6)=S          log10 Lambda in [13.32, 13.7], log10 M4 in [10.91, 13.69]
+     LQ=S|slab5=S|(10,6)=F          log10 Lambda in [13.06, 13.7], log10 M4 in [10.91, 13.67]
+     LQ=S|slab5=S|(10,6)=S          log10 Lambda in [13.06, 13.7], log10 M4 in [10.9, 13.68]
+N=4: b_3(all non-carrier roots Weyl) = 25; variants with a solution: 4 of 18
+     LQ=F|slab5=V|(10,6)=F          log10 Lambda in [10.6, 11.8], log10 M4 in [3.0, 11.79]
+     LQ=F|slab5=V|(10,6)=S          log10 Lambda in [10.6, 11.8], log10 M4 in [3.0, 11.79]
+     LQ=S|slab5=V|(10,6)=F          log10 Lambda in [11.92, 12.6], log10 M4 in [3.0, 12.59]
+     LQ=S|slab5=V|(10,6)=S          log10 Lambda in [11.92, 12.6], log10 M4 in [3.0, 11.83]
+N=5: b_3(all non-carrier roots Weyl) = 34; variants with a solution: 4 of 18
+     LQ=F|slab5=V|(10,6)=F          log10 Lambda in [10.06, 10.5], log10 M4 in [8.32, 10.49]
+     LQ=F|slab5=V|(10,6)=S          log10 Lambda in [10.06, 10.5], log10 M4 in [8.31, 10.49]
+     LQ=S|slab5=V|(10,6)=F          log10 Lambda in [11.54, 12.0], log10 M4 in [7.67, 11.99]
+     LQ=S|slab5=V|(10,6)=S          log10 Lambda in [11.54, 12.0], log10 M4 in [7.67, 12.0]
+N=6: b_3(all non-carrier roots Weyl) = 43; variants with a solution: 0 of 18

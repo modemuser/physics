@@ -1,0 +1,85 @@
+== A. Modulus-one elements and the primes above 2 ==
+  Claim (by hand): L a CM field, u in O_L[1/S] with u conj(u) = 1. If every prime P in S has conj(P) = P,
+  then v_P(u) = v_P(conj u) = -v_P(u) = 0, so u is a unit; conjugation is central in Gal for abelian L,
+  so |sigma(u)| = 1 at every place and u is a root of unity (Kronecker). Hence the diagonal elements of any
+  group of 2x2 turns with entries in O_L[1/2] have root-of-unity entries when the primes above 2 are stable.
+  Test for Q(zeta_n): the primes above 2 are conj-stable iff -1 lies in <2> mod n', n' the odd part of n.
+  n =   8 Q(zeta8): sqrt2, i  (Clifford+T)             : Phi_n mod 2 = 1 distinct factor(s) (degrees [1], multiplicity 4); <2> mod 1 = [0]; conj-stable: True
+  n =  24 Q(zeta24): sqrt2, sqrt3, i (order 24)        : Phi_n mod 2 = 1 distinct factor(s) (degrees [2], multiplicity 4); <2> mod 3 = [1, 2]; conj-stable: True
+  n =  20 Q(zeta20) > Q(i, sqrt5) (icosians)           : Phi_n mod 2 = 1 distinct factor(s) (degrees [4], multiplicity 2); <2> mod 5 = [1, 2, 3, 4]; conj-stable: True
+  n =  40 Q(zeta40) > Q(zeta8, sqrt5) (orders 8, 20)   : Phi_n mod 2 = 1 distinct factor(s) (degrees [4], multiplicity 4); <2> mod 5 = [1, 2, 3, 4]; conj-stable: True
+  n =  60 Q(zeta60) > Q(i, sqrt3, sqrt5) (orders 24, 20): Phi_n mod 2 = 2 distinct factor(s) (degrees [4], multiplicity 2); <2> mod 15 = [1, 2, 4, 8]; conj-stable: False
+  n = 120 Q(zeta120) > Q(zeta24, sqrt5) (orders 8, 20, 24): Phi_n mod 2 = 2 distinct factor(s) (degrees [4], multiplicity 4); <2> mod 15 = [1, 2, 4, 8]; conj-stable: False
+  witness u = (-7 + sqrt(-15))/8 = ((1 + sqrt-15)/2)/((1 - sqrt-15)/2), in Q(sqrt -15) < Q(zeta24, sqrt5):
+    |u|^2 = 1 ; minimal polynomial 4*x**2 + 7*x + 4 (not monic over Z: not a root of unity); cos = -7/8 ; denominator 8 = 2^3
+  u3 = (1 + i sqrt2)/(1 - i sqrt2) = -1/3 + 2*sqrt(2)*I/3 ; |u3|^2 = 1 ; minimal polynomial 3*x**2 + 2*x + 3 ; cos = -1/3 (the tetrahedral angle), not a root of unity: <u3> is dense in U(1)
+
+== B. The tick's normaliser and the half turns in W(E8), on a chronon ==
+  |N(<W>)| = 480
+  orders of the eigenvalues of all 480 elements: [1, 2, 3, 4, 5, 6, 10] ; non-cyclotomic factors: []
+  so every phase any of them shows on any invariant line lies in mu_60 (lcm), a finite group
+  N(<W>) elements that keep a quaternion half and act C-linearly on its chronon: 8 (half, element) cases
+  diagonal ones (phases on the two branches): [(1, '-1', '-1'), (1, '1', '1'), (2, '-1', '-1'), (2, '1', '1')]
+  left Hurwitz turns on half 1 lying in W(E8): 8 (Q8, as run 2215)
+    u = ('1', '0', '0', '0'): psi-matrix [[1, 0], [0, 1]]  diagonal
+    u = ('-1', '0', '0', '0'): psi-matrix [[-1, 0], [0, -1]]  diagonal
+    u = ('0', '1', '0', '0'): psi-matrix [[I, 0], [0, -I]]  diagonal
+    u = ('0', '-1', '0', '0'): psi-matrix [[-I, 0], [0, I]]  diagonal
+    u = ('0', '0', '1', '0'): psi-matrix [[0, -1], [1, 0]]
+    u = ('0', '0', '-1', '0'): psi-matrix [[0, 1], [-1, 0]]
+    u = ('0', '0', '0', '1'): psi-matrix [[0, -I], [-I, 0]]
+    u = ('0', '0', '0', '-1'): psi-matrix [[0, I], [I, 0]]
+  diagonal half turns: +-1, +-diag(i, -i): relative phase -1 only; with the chronon's own scalar i (R_i)
+  the one-branch phases are {1, -1}: a finite group (with i: mu_4 on a branch).
+
+== C. Chronon gates of order 8, 20, 24 with H and m: diagonal elements of the generated groups (digits) ==
+  order of T: 8 (expected 8)
+  order of Q20: 20 (expected 20)
+  order of R24: 24 (expected 24)
+  order of R24h: 24 (expected 24)
+  Clifford+T {H, T}: 120000 elements to depth 29; diagonal 63; relative phases that are roots of unity, by order: {1: 7, 2: 8, 4: 16, 8: 32}; NOT a root of unity of order <= 240: 0
+  {H, T, m, R24} (sqrt2, sqrt3): 120000 elements to depth 11; diagonal 163; relative phases that are roots of unity, by order: {1: 7, 2: 8, 3: 14, 4: 16, 6: 15, 8: 32, 12: 30, 24: 41}; NOT a root of unity of order <= 240: 0
+  {H, T, m, Q20} (sqrt2, sqrt5): 120000 elements to depth 10; diagonal 63; relative phases that are roots of unity, by order: {1: 7, 2: 8, 4: 16, 8: 32}; NOT a root of unity of order <= 240: 0
+  {H, m, R24, Q20} (sqrt3, sqrt5): 120000 elements to depth 10; diagonal 19; relative phases that are roots of unity, by order: {1: 3, 2: 4, 3: 1, 4: 8, 6: 1, 12: 2}; NOT a root of unity of order <= 240: 0
+  {H, T, m, R24, Q20} (all): 120000 elements to depth 8; diagonal 64; relative phases that are roots of unity, by order: {1: 6, 2: 5, 3: 1, 4: 16, 6: 1, 8: 31, 12: 4}; NOT a root of unity of order <= 240: 0
+  {H, T, m, R24h, Q20} (all, Hurwitz axis): 120000 elements to depth 8; diagonal 59; relative phases that are roots of unity, by order: {1: 7, 2: 5, 4: 16, 8: 26}; NOT a root of unity of order <= 240: 5
+  {H, T, m, R24h} (sqrt2, sqrt3, Hurwitz axis): 120000 elements to depth 10; diagonal 72; relative phases that are roots of unity, by order: {1: 7, 2: 7, 4: 16, 8: 32}; NOT a root of unity of order <= 240: 10
+  {H, m, R24h} (Hurwitz axis, no eighth turn): 120000 elements to depth 17; diagonal 7; relative phases that are roots of unity, by order: {1: 1, 2: 2, 4: 4}; NOT a root of unity of order <= 240: 0
+  {H, m, R24h, Q20} (sqrt3 Hurwitz, sqrt5): 120000 elements to depth 10; diagonal 26; relative phases that are roots of unity, by order: {1: 3, 2: 2, 4: 8}; NOT a root of unity of order <= 240: 13
+    {H, T, m, R24h, Q20} (all, Hurwitz axis): word 0443344 (gate indices), relative phase -0.666666666667+0.745355992500j, angle/2pi = 0.366139763599
+    {H, T, m, R24h, Q20} (all, Hurwitz axis): word 4033044 (gate indices), relative phase 0.745355992500+0.666666666667j, angle/2pi = 0.116139763599
+    {H, T, m, R24h, Q20} (all, Hurwitz axis): word 4330114 (gate indices), relative phase -0.745355992500-0.666666666667j, angle/2pi = -0.383860236401
+    {H, T, m, R24h} (sqrt2, sqrt3, Hurwitz axis): word 01233010 (gate indices), relative phase -0.333333333333-0.942809041582j, angle/2pi = -0.304086723985
+    {H, T, m, R24h} (sqrt2, sqrt3, Hurwitz axis): word 010113310 (gate indices), relative phase 0.333333333333+0.942809041582j, angle/2pi = 0.195913276015
+    {H, T, m, R24h} (sqrt2, sqrt3, Hurwitz axis): word 012330101 (gate indices), relative phase -0.902368927062-0.430964406271j, angle/2pi = -0.429086723985
+    {H, m, R24h, Q20} (sqrt3 Hurwitz, sqrt5): word 0332233 (gate indices), relative phase -0.666666666667+0.745355992500j, angle/2pi = 0.366139763599
+    {H, m, R24h, Q20} (sqrt3 Hurwitz, sqrt5): word 3022033 (gate indices), relative phase 0.745355992500+0.666666666667j, angle/2pi = 0.116139763599
+    {H, m, R24h, Q20} (sqrt3 Hurwitz, sqrt5): word 13223330 (gate indices), relative phase -0.666666666667-0.745355992500j, angle/2pi = -0.366139763599
+
+== D. One-line phases by a meeting with an ancilla and a reading (CRY-2035's construction), exact ==
+  N(a + b z + c z^2 + d z^3) to Q(sqrt2) = A**2 + sqrt(2)*A*B - sqrt(2)*A*D + B**2 + sqrt(2)*B*C + C**2 + sqrt(2)*C*D + D**2
+  check of the closed form A + B sqrt2: True
+    = A + B sqrt2 with A = A**2 + B**2 + C**2 + D**2 , B = A*B - A*D + B*C + C*D
+  p = 3, pi = 1 + i sqrt2: u = -1/3 + 2*sqrt(2)*I/3, cos = -1/3; c = N(z) = 3; k = 6: 2^k - c^2 = 55 + 0 sqrt2 = N((1, -6, -3, 3)); W (4x4) unitary exactly: True; success chance per meeting c^2/2^k = 9/64 = 0.1406
+  p = 5, 2 + i: u = 3/5 + 4*I/5, cos = 3/5; c = N(z) = 5; k = 6: 2^k - c^2 = 39 + 0 sqrt2 = N((1, -3, -5, 2)); W (4x4) unitary exactly: True; success chance per meeting c^2/2^k = 25/64 = 0.3906
+  p = 11, 3 + i sqrt2: u = 7/11 + 6*sqrt(2)*I/11, cos = 7/11; c = N(z) = 11; k = 8: 2^k - c^2 = 135 + 0 sqrt2 = N((1, -10, -3, 5)); W (4x4) unitary exactly: True; success chance per meeting c^2/2^k = 121/256 = 0.4727
+  p = 17, 1 + 4i: u = -15/17 + 8*I/17, cos = -15/17; c = N(z) = 17; k = 10: 2^k - c^2 = 735 + 0 sqrt2 = N((7, -21, -14, 7)); W (4x4) unitary exactly: True; success chance per meeting c^2/2^k = 289/1024 = 0.2822
+  z = 1 + 2 zeta8 (c irrational): u = -3/17 + 8*sqrt(2)/17 + I*(2*sqrt(2)/17 + 12/17), cos = -3/17 + 8*sqrt(2)/17; c = N(z) = 2*sqrt(2) + 5; k = 8: 2^k - c^2 = 223 + -20 sqrt2 = N((1, -11, -1, 10)); W (4x4) unitary exactly: True; success chance per meeting c^2/2^k = (sqrt(2)/8 + 5/16)**2 = 0.2394
+  p = 3 on a four-line B (two chronons; CRY-2041's pair): u = -1/3 + 2*sqrt(2)*I/3, cos = -1/3; c = N(z) = 3; k = 6: 2^k - c^2 = 55 + 0 sqrt2 = N((1, -6, -3, 3)); W (8x8) unitary exactly: True; success chance per meeting c^2/2^k = 9/64 = 0.1406
+
+== E. Envariance of the phase, exact ==
+  (D x 1) Psi = (1 x D) Psi for every diagonal D on a Schmidt state: True
+  four lines (CRY-2041's pair) with a four-line record: identity holds: True
+  rho_A(Psi) = [[x_a, 0], [0, sqrt(1 - x_a)*conjugate(sqrt(1 - x_a))]]  (blind to theta0, theta1 by construction)
+  CRY-2034's pair psi = ((1 - i sqrt2)/2)|00> + (1/2)|11> against psi' = ((1 + i sqrt2)/2)|00> + (1/2)|11>:
+    the unique far joiner diag(u3, 1) has denominator 3: not in Clifford+T (entries outside Z[zeta8, 1/2]);
+    a turn g_A x g_B joining them needs g_A diagonal (rho_A = diag(3/4, 1/4) nondegenerate), so a ratio in mu_8
+    meeting with E, reading E: chance of E = 0 is 9/64; branch 0 / sqrt(p) = psi': True ; branch 1 proportional to psi: True
+    chance of E = 0 minus p |state|^2, generic state: 0  (the reading writes nothing of the pair)
+    rho_A of the success branch equals rho_A(psi): True
+  Z0L by hand (CRY-2035): p_A(psi) = (1 - p) p_A(psi) + p p_A(psi'), p = 9/64 > 0, so p_A(psi') = p_A(psi).
+
+== F. Exact check of the irrational phases found in C ==
+  {H, T, m, R24h, Q20} (all, Hurwitz axis): word Q20 Q20 R24h R24h Q20 Q20 H (rightmost first); exact off-diagonal [0, 0]; diag (sqrt(30)/6 - sqrt(6)*I/6, -sqrt(30)/6 - sqrt(6)*I/6); relative phase -(sqrt(5) - I)**2/6; minimal polynomial 3*x**2 + 4*x + 3; root of unity: False
+  {H, T, m, R24h} (sqrt2, sqrt3, Hurwitz axis): word H T H R24h R24h m T H (rightmost first); exact off-diagonal [0, 0]; diag (sqrt(6)*(-sqrt(3 - 2*sqrt(2)) - sqrt(-3 - 2*sqrt(2)))/6, sqrt(6)*(sqrt(2*sqrt(2) + 3) + sqrt(-3 + 2*sqrt(2)))/6); relative phase (-2*sqrt(3 - 2*sqrt(2))*sqrt(2*sqrt(2) + 3) - I*(2*sqrt(2) + 3) + I*(3 - 2*sqrt(2)))/6; minimal polynomial 3*x**2 + 2*x + 3; root of unity: False
+  {H, m, R24h, Q20} (sqrt3 Hurwitz, sqrt5): word Q20 Q20 R24h R24h Q20 Q20 H (rightmost first); exact off-diagonal [0, 0]; diag (sqrt(30)/6 - sqrt(6)*I/6, -sqrt(30)/6 - sqrt(6)*I/6); relative phase -(sqrt(5) - I)**2/6; minimal polynomial 3*x**2 + 4*x + 3; root of unity: False

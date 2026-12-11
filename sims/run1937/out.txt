@@ -1,0 +1,84 @@
+identity (no translation): {'all_three': 26, 'colour': 78, 'T3': 126, 'Y': 28, 'up_to_T3_sign': 28}
+g with gWg^-1 = H:  60 solutions
+lengths of the 30 g in simple reflections: [41, 41, 42, 42, 43] ... [78, 79, 79]
+W->H g, agreement per candidate (all_three), distinct values: [20, 46, 60, 126] best: {'all_three': 126, 'colour': 240, 'T3': 240, 'Y': 126, 'up_to_T3_sign': 126}
+norms of the two hypercharge vectors: A 5/6  B 5/6
+charge-matching g found for 12 of 24 choices of (colour pair, weak sign)
+best charge-matching g:  ((0, 1), (2, 0), (3, 4)) {'all_three': 240, 'colour': 240, 'T3': 240, 'Y': 240, 'up_to_T3_sign': 240}
+g0 as a product of 33 simple reflections (a reduced word); in terms of reflections the minimal length is the number of roots it sends negative
+neutral roots in B: 20  stabiliser order: 120
+C4 in the tick's frame (g0): {'keeps_sigA': 240, 'keeps_counts': 240, 'keeps_day_sum': 240, 'commutes_with_W': False, 'order': 4, 'permutation_of_places_on_tens_consistent': True, 'place_permutation': {'0': 3, '1': 0, '2': 1, '3': 2, '4': 4}, 'pairs_follow_places': True}
+('L', '(0, 1)') {'none: Higgs_10_6': 2}
+('L', '(0, 2)') {'none: Higgs_10_6': 2}
+('L', '(0, 3)') {'none: Higgs_10_6': 2}
+('L', '(0, 4)') {1: 2}
+('L', '(1, 2)') {'none: Higgs_10_6': 2}
+('L', '(1, 3)') {'none: Higgs_10_6': 2}
+('L', '(1, 4)') {2: 2}
+('L', '(2, 3)') {'none: Higgs_10_6': 2}
+('L', '(2, 4)') {3: 2}
+('L', '(3, 4)') {4: 2}
+('Q', '0') {1: 6}
+('Q', '1') {2: 6}
+('Q', '2') {3: 6}
+('Q', '3') {4: 6}
+('Q', '4') {'none: other_triplet_or_10_6': 6}
+('d^c', '(0, 1)') {'none: other_triplet_or_10_6': 3}
+('d^c', '(0, 2)') {'none: other_triplet_or_10_6': 3}
+('d^c', '(0, 3)') {'none: other_triplet_or_10_6': 3}
+('d^c', '(0, 4)') {1: 3}
+('d^c', '(1, 2)') {'none: other_triplet_or_10_6': 3}
+('d^c', '(1, 3)') {'none: other_triplet_or_10_6': 3}
+('d^c', '(1, 4)') {2: 3}
+('d^c', '(2, 3)') {'none: other_triplet_or_10_6': 3}
+('d^c', '(2, 4)') {3: 3}
+('d^c', '(3, 4)') {4: 3}
+('e^c', '0') {1: 1}
+('e^c', '1') {2: 1}
+('e^c', '2') {3: 1}
+('e^c', '3') {4: 1}
+('e^c', '4') {'none: other_triplet_or_10_6': 1}
+('u^c', '0') {1: 3}
+('u^c', '1') {2: 3}
+('u^c', '2') {3: 3}
+('u^c', '3') {4: 3}
+('u^c', '4') {'none: other_triplet_or_10_6': 3}
+B non-matter roots, A names (with g0): {'Higgs_10_6': {'Lbar': 12, 'L': 12}, 'leptoquark_3_2': {'X': 12}, 'other_triplet_or_10_6': {'Q': 6, 'd^c': 18, 'dbar': 18, 'e^c': 1, 'ubar(u)': 3, 'Qbar': 6, 'u^c': 3, 'ebar': 1}, 'gluon': {'gluon': 6}, 'room_carrier': {'nu^c/singlet': 12}, 'W_boson': {'W': 2}}
+A matter-type roots 200 of which matter in B (with g0): 120
+B copies on the tens of each place (g0): {'0': ['1'], '1': ['2'], '2': ['3'], '3': ['4'], '4': ['None']}
+over the 120 g: {'C4_fixes_exactly_one_place': {'1': 120}, 'C4_order': {'4': 120}, 'keeps_counts': {'240': 120}, 'matter_in_B_of_the_100': {'60': 120}, 'copy_function_of_place': {'True': 120}, 'places_that_are_matter_in_B': {'4': 120}}
+{'root': [-1, -2, -3, -5, -4, -3, -2, -1], 'place': "('1', 3, -1)", 'counts': (24, 6), 'f': -6, 'old_without_g': 'u copy 4 charge 2/3', 'old_with_g0': 'e^c copy 4 charge 1', 'is_minus_alpha4': False}
+{'root': [-1, -2, -2, -4, -3, -2, -1, 0], 'place': "('1', 4, -1)", 'counts': (24, 6), 'f': -6, 'old_without_g': 'other_triplet_or_10_6 copy None charge 1/3', 'old_with_g0': 'other_triplet_or_10_6 copy None charge 1', 'is_minus_alpha4': False}
+{'root': [-1, -1, -2, -3, -2, -1, 0, 0], 'place': "('1', 0, -1)", 'counts': (24, 6), 'f': -6, 'old_without_g': '-e copy -1 charge 1', 'old_with_g0': 'e^c copy 1 charge 1', 'is_minus_alpha4': False}
+{'root': [0, -1, -1, -2, -1, 0, 0, 0], 'place': "('1', 1, -1)", 'counts': (24, 6), 'f': -6, 'old_without_g': 'other_triplet_or_10_6 copy None charge 2/3', 'old_with_g0': 'e^c copy 2 charge 1', 'is_minus_alpha4': False}
+{'root': [0, 0, 0, -1, 0, 0, 0, 0], 'place': "('1', 2, -1)", 'counts': (24, 6), 'f': -6, 'old_without_g': 'leptoquark_3_2 copy None charge 4/3', 'old_with_g0': 'e^c copy 3 charge 1', 'is_minus_alpha4': True}
+60 roots on the two rings through +-theta {'n': 60, 'A': {'Q': 30, 'Qbar': 30}, 'B_with_g0': {'d': 24, 'u': 24, 'other_triplet_or_10_6': 12}, 'B_without_g': {'room_carrier': 6, 'd': 4, 'd^c': 4, 'other_triplet_or_10_6': 10, 'Higgs_10_6': 8, '-nu': 1, '-d^c': 4, '-u^c': 3, 'leptoquark_3_2': 4, '-d': 4, '-u': 3, '-nu^c': 1, 'nu^c': 1, 'u': 3, 'u^c': 3, 'nu': 1}, 'B_with_g0_copy': {'4': 6, '-3': 6, 'None': 12, '-2': 6, '1': 6, '-1': 6, '2': 6, '3': 6, '-4': 6}, 'gH_best': {'leptoquark_3_2': 12, 'other_triplet_or_10_6': 12, 'd': 9, '-u': 9, 'u': 9, '-d': 9}}
+6 roots on rings of length 3 {'n': 6, 'A': {'gluon': 6}, 'B_with_g0': {'gluon': 6}, 'B_without_g': {'other_triplet_or_10_6': 2, '-u^c': 1, '-d^c': 1, 'd^c': 1, 'u^c': 1}, 'B_with_g0_copy': {'None': 6}, 'gH_best': {'gluon': 6}}
+10 straight movers (|f| = Q) {'n': 10, 'A': {'e^c': 5, 'ebar': 5}, 'B_with_g0': {'e^c': 8, 'other_triplet_or_10_6': 2}, 'B_without_g': {'u': 1, 'other_triplet_or_10_6': 4, '-e': 1, 'leptoquark_3_2': 2, 'e': 1, '-u': 1}, 'B_with_g0_copy': {'4': 1, 'None': 2, '1': 1, '2': 1, '3': 1, '-3': 1, '-2': 1, '-1': 1, '-4': 1}, 'gH_best': {'-e^c': 1, 'room_carrier': 6, '-nu^c': 1, 'nu^c': 1, 'e^c': 1}}
+2 roots with a bit every tick (class (0,30)) {'n': 2, 'A': {'W': 2}, 'B_with_g0': {'W_boson': 2}, 'B_without_g': {'Higgs_10_6': 2}, 'B_with_g0_copy': {'None': 2}, 'gH_best': {'W_boson': 2}}
+6 roots, class (10,20) {'n': 6, 'A': {'gluon': 6}, 'B_with_g0': {'gluon': 6}, 'B_without_g': {'other_triplet_or_10_6': 2, '-u^c': 1, '-d^c': 1, 'd^c': 1, 'u^c': 1}, 'B_with_g0_copy': {'None': 6}, 'gH_best': {'gluon': 6}}
+class (0, 30) {'n': 2, 'A': {'W': 2}, 'B_with_g0': {'W_boson': 2}, 'B_without_g': {'Higgs_10_6': 2}, 'B_with_g0_copy': {'None': 2}, 'gH_best': {'W_boson': 2}}
+class (10, 20) {'n': 6, 'A': {'gluon': 6}, 'B_with_g0': {'gluon': 6}, 'B_without_g': {'other_triplet_or_10_6': 2, '-u^c': 1, '-d^c': 1, 'd^c': 1, 'u^c': 1}, 'B_with_g0_copy': {'None': 6}, 'gH_best': {'gluon': 6}}
+class (14, 16) {'n': 60, 'A': {'Q': 30, 'Qbar': 30}, 'B_with_g0': {'d': 24, 'u': 24, 'other_triplet_or_10_6': 12}, 'B_without_g': {'room_carrier': 6, 'd': 4, 'd^c': 4, 'other_triplet_or_10_6': 10, 'Higgs_10_6': 8, '-nu': 1, '-d^c': 4, '-u^c': 3, 'leptoquark_3_2': 4, '-d': 4, '-u': 3, '-nu^c': 1, 'nu^c': 1, 'u': 3, 'u^c': 3, 'nu': 1}, 'B_with_g0_copy': {'4': 6, '-3': 6, 'None': 12, '-2': 6, '1': 6, '-1': 6, '2': 6, '3': 6, '-4': 6}, 'gH_best': {'leptoquark_3_2': 12, 'other_triplet_or_10_6': 12, 'd': 9, '-u': 9, 'u': 9, '-d': 9}}
+class (15, 15) {'n': 52, 'A': {'Lbar': 20, 'X': 12, 'L': 20}, 'B_with_g0': {'Higgs_10_6': 24, 'leptoquark_3_2': 12, 'nu': 8, 'e': 8}, 'B_without_g': {'room_carrier': 2, 'e^c': 2, 'd': 2, 'other_triplet_or_10_6': 10, 'd^c': 2, 'e': 2, '-nu': 1, 'Higgs_10_6': 4, '-e': 2, '-u^c': 3, '-u': 3, '-d^c': 2, 'leptoquark_3_2': 2, 'W_boson': 2, '-d': 2, '-e^c': 2, '-nu^c': 1, 'nu^c': 1, 'u': 3, 'u^c': 3, 'nu': 1}, 'B_with_g0_copy': {'None': 36, '-3': 2, '4': 2, '-2': 2, '1': 2, '-1': 2, '2': 2, '-4': 2, '3': 2}, 'gH_best': {'Higgs_10_6': 24, '-u': 3, 'e': 4, '-nu': 4, '-d': 3, 'd': 3, 'nu': 4, '-e': 4, 'u': 3}}
+class (16, 14) {'n': 60, 'A': {'d^c': 30, 'dbar': 30}, 'B_with_g0': {'d^c': 24, 'other_triplet_or_10_6': 36}, 'B_without_g': {'room_carrier': 4, 'u': 2, 'u^c': 3, 'other_triplet_or_10_6': 16, 'Higgs_10_6': 6, '-nu': 1, '-d^c': 3, '-u^c': 3, '-d': 3, 'leptoquark_3_2': 2, 'gluon': 4, '-u': 2, '-e^c': 1, '-nu^c': 1, 'nu^c': 1, 'e^c': 1, 'd': 3, 'd^c': 3, 'nu': 1}, 'B_with_g0_copy': {'4': 3, 'None': 36, '1': 3, '2': 3, '-3': 3, '3': 3, '-2': 3, '-1': 3, '-4': 3}, 'gH_best': {'u^c': 9, '-d^c': 9, 'other_triplet_or_10_6': 24, 'd^c': 9, '-u^c': 9}}
+class (18, 12) {'n': 50, 'A': {'ubar(u)': 15, 'nu^c/singlet': 20, 'u^c': 15}, 'B_with_g0': {'u^c': 24, 'room_carrier': 12, 'nu^c': 8, 'other_triplet_or_10_6': 6}, 'B_without_g': {'nu^c': 1, 'u': 3, 'u^c': 2, 'other_triplet_or_10_6': 14, 'Higgs_10_6': 4, 'nu': 1, '-e': 1, '-d^c': 2, '-u': 3, '-d': 3, 'gluon': 2, '-u^c': 2, 'leptoquark_3_2': 2, '-e^c': 1, 'e^c': 1, 'd': 3, 'd^c': 2, 'e': 1, '-nu': 1, '-nu^c': 1}, 'B_with_g0_copy': {'-3': 4, '-2': 4, 'None': 18, '-1': 4, '4': 4, '-4': 4, '1': 4, '2': 4, '3': 4}, 'gH_best': {'-d^c': 3, 'other_triplet_or_10_6': 20, 'nu^c': 3, '-e^c': 3, 'u^c': 3, 'room_carrier': 6, '-u^c': 3, 'e^c': 3, '-nu^c': 3, 'd^c': 3}}
+class (24, 6) {'n': 10, 'A': {'e^c': 5, 'ebar': 5}, 'B_with_g0': {'e^c': 8, 'other_triplet_or_10_6': 2}, 'B_without_g': {'u': 1, 'other_triplet_or_10_6': 4, '-e': 1, 'leptoquark_3_2': 2, 'e': 1, '-u': 1}, 'B_with_g0_copy': {'4': 1, 'None': 2, '1': 1, '2': 1, '3': 1, '-3': 1, '-2': 1, '-1': 1, '-4': 1}, 'gH_best': {'-e^c': 1, 'room_carrier': 6, '-nu^c': 1, 'nu^c': 1, 'e^c': 1}}
+ring lengths 2 (the 2 roots) {'n': 2, 'A': {'W': 2}, 'B_with_g0': {'W_boson': 2}, 'B_without_g': {'Higgs_10_6': 2}, 'B_with_g0_copy': {'None': 2}, 'gH_best': {'W_boson': 2}}
+20 roots, ring length 5 (turning five) {'n': 30, 'A': {'e^c': 5, 'nu^c/singlet': 20, 'ebar': 5}, 'B_with_g0': {'e^c': 8, 'room_carrier': 12, 'other_triplet_or_10_6': 2, 'nu^c': 8}, 'B_without_g': {'u': 2, 'u^c': 1, 'other_triplet_or_10_6': 10, 'Higgs_10_6': 2, 'nu': 1, '-e': 1, '-d^c': 1, '-d': 2, '-u': 2, 'leptoquark_3_2': 2, 'd': 2, 'd^c': 1, 'e': 1, '-nu': 1, '-u^c': 1}, 'B_with_g0_copy': {'4': 2, 'None': 14, '-3': 2, '1': 2, '-2': 2, '2': 2, '-1': 2, '3': 2, '-4': 2}, 'gH_best': {'-e^c': 4, 'other_triplet_or_10_6': 2, 'room_carrier': 12, 'nu^c': 4, '-nu^c': 4, 'e^c': 4}}
+C4 on B copies: {'-4': {'-3': 16}, '-3': {'-2': 16}, '-2': {'-1': 16}, '-1': {'-4': 16}, '1': {'4': 16}, '2': {'1': 16}, '3': {'2': 16}, '4': {'3': 16}}
+distinct W_B (5-cycles on copies 1..4,X): 24
+ product types (W C4, W^-1 C4, C4 W, C4 W^-1): ((2, 1, 1, 1), (3, 2), (2, 1, 1, 1), (3, 2)) 20 ((2, 3, 4, 'X', 1), (4, 1, 2, 3, 'X'))
+ product types (W C4, W^-1 C4, C4 W, C4 W^-1): ((4, 1), (4, 1), (4, 1), (4, 1)) 40 ((2, 4, 'X', 3, 1), (4, 1, 2, 3, 'X'))
+ product types (W C4, W^-1 C4, C4 W, C4 W^-1): ((3, 2), (2, 1, 1, 1), (3, 2), (2, 1, 1, 1)) 20 ((4, 'X', 2, 3, 1), (4, 1, 2, 3, 'X'))
+ product types (W C4, W^-1 C4, C4 W, C4 W^-1): ((4, 1), (3, 2), (4, 1), (3, 2)) 20 (('X', 3, 1, 2, 4), (4, 1, 2, 3, 'X'))
+ product types (W C4, W^-1 C4, C4 W, C4 W^-1): ((3, 2), (4, 1), (3, 2), (4, 1)) 20 ((3, 4, 2, 'X', 1), (4, 1, 2, 3, 'X'))
+gN: W_B on 1,2,3,4,X -> [2, 3, 4, 'X', 1]  C4 -> [4, 1, 2, 3, 'X'] place->copy {3: 4, 2: 3, 4: 'X', 1: 2, 0: 1}
+{'root': [-1, -2, -3, -5, -4, -3, -2, -1], 'place': "('1', 3, -1)", 'old_with_gN': 'e^c copy 4'}
+{'root': [-1, -2, -2, -4, -3, -2, -1, 0], 'place': "('1', 4, -1)", 'old_with_gN': 'other_triplet_or_10_6 copy None'}
+{'root': [-1, -1, -2, -3, -2, -1, 0, 0], 'place': "('1', 0, -1)", 'old_with_gN': 'e^c copy 1'}
+{'root': [0, -1, -1, -2, -1, 0, 0, 0], 'place': "('1', 1, -1)", 'old_with_gN': 'e^c copy 2'}
+{'root': [0, 0, 0, -1, 0, 0, 0, 0], 'place': "('1', 2, -1)", 'old_with_gN': 'e^c copy 3'}
+P on 1,2,3,4,X -> ['2', '3', '1', '4', 'X']
+centraliser of W: 60
+done

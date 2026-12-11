@@ -1,0 +1,7 @@
+lattice: 16000 places, box 40;  liquid: 46656 places, box 36;  14 ticks
+lattice  w= 1.0  links a place  8.00  sum of squares kept to 2.2e-16  power 1.82  speed sqrt((R^2-R0^2))/t at the end 0.891  three directions alike to 0.000
+liquid   w= 1.0  links a place  8.22  sum of squares kept to 6.7e-16  power 1.23  speed sqrt((R^2-R0^2))/t at the end 0.406  three directions alike to 0.348
+lattice  w= 2.0  links a place  8.00  sum of squares kept to 1.1e-16  power 1.72  speed sqrt((R^2-R0^2))/t at the end 1.044  three directions alike to 0.000
+liquid   w= 2.0  links a place  8.22  sum of squares kept to 4.4e-16  power 1.25  speed sqrt((R^2-R0^2))/t at the end 0.521  three directions alike to 0.011
+lattice  w= 4.0  links a place  8.00  sum of squares kept to 0.0e+00  power 1.43  speed sqrt((R^2-R0^2))/t at the end 1.125  three directions alike to 0.000
+liquid   w= 4.0  links a place  8.22  sum of squares kept to 4.4e-16  power 1.24  speed sqrt((R^2-R0^2))/t at the end 0.659  three directions alike to 0.010

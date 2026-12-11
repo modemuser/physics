@@ -1,0 +1,14 @@
+a_B=8 L=256 eee n=536769 t=52s maxRSS=0.33GB
+   E/E1c=1.064959  <r>/a_B=1.397  resid=2.7e-15
+   E/E1c=0.259450  <r>/a_B=5.793  resid=1.6e-13
+a_B=6 L=256 eee n=536769 t=38s maxRSS=0.33GB
+   E/E1c=1.137835  <r>/a_B=1.294  resid=3.0e-15
+   E/E1c=0.269524  <r>/a_B=5.545  resid=2.5e-13
+a_B=6 L=256 eeo n=528319 t=37s maxRSS=0.32GB
+   E/E1c=0.251646  <r>/a_B=4.950  resid=2.4e-13
+a_B=4 L=256 eee n=536769 t=19s maxRSS=0.32GB
+   E/E1c=1.501313  <r>/a_B=0.902  resid=3.8e-15
+   E/E1c=0.318991  <r>/a_B=4.634  resid=3.1e-13
+a_B=4 L=256 eeo n=528319 t=22s maxRSS=0.32GB
+   E/E1c=0.253725  <r>/a_B=4.887  resid=6.2e-13
+DONE

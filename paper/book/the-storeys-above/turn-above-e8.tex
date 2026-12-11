@@ -1,0 +1,87 @@
+\section{The turn above E8: four turns, a day as a shear, and no turn that treats the links alike}\label{turn-above-e8}
+
+The chapters on the tick and the day put the turn on E8, and the chapter on the frame stacked it along E9's null direction; the chapter before put four null links beside E8. This section puts the two together: what the tick is at E12 and what it does to a place. Each of the four links has a turn of its own, which moves a root along its link by its bit. A day of each is a shear about its link, of infinite order, and the first link's is E9's translation. The symmetry of the links permutes the four turns, but no single turn with a gain treats the four alike: a gain needs a null direction, and the one the symmetry fixes is time-like. So the tick at E12 is a family of four. We then follow its consequences up the series: the tail of closing roots with its groups $S_5$ and $A_5$, the shears about one link and the lattice boosts they generate, and a few probes of the turn above E12.
+
+\subsection*{What is computed, and what is in Lean}
+
+The statements are exact computations on $E_{12} = E_8 \oplus L$ with $L$ spanned by the four links. The central ones are also Lean theorems, for the order of the reflections from the hub outward, and are marked so \mk{L CRY-1057, CRY-1058, CRY-1059, CRY-1060, CRY-1061, CRY-1063}. What is not marked Lean is computed.
+
+\subsection*{One turn for each link}
+
+For each link $j$ the root $\beta_j = -n_j - \theta$ is a real root of E12, with $\beta_{j+1} = s_{9+j}\beta_j$, and it closes E8 to an affine diagram; that it is a real root is its norm $2$ and a chain of simple roots. Put
+
+\[T_j = s_{\beta_j}\, s_8 s_7 s_6 s_1 s_5 s_3 s_2 s_4 \qquad (\text{hub first}),\]
+
+a Weyl element of E12; $T_1$ is the turn of the stack. On all $240$ roots of E8, with the same gain $g$ for every $j$,
+
+\[T_j\,\alpha = W\alpha + g(\alpha)\,n_j, \qquad g(\alpha) = \langle W\alpha, \theta\rangle,\]
+
+the signed bit that takes the values $-2, -1, 0, 1, 2$ on $1, 56, 126, 56, 1$ roots, and over a day the gains of a root add to $-f$. The link $n_j$ is fixed and $n_k \mapsto n_k + n_j + \theta$ for $k \ne j$. That $T_j$ is an isometry of $E_8 + L$, the formula on all $240$ roots, the fixed link and the image of $n_k$ are Lean theorems for the outward order \mk{L CRY-1057}; the same in all $256$ orders is computed \mk{C CRY-1022, CRY-1027}. The gain is not $-\langle\alpha, \theta\rangle$ and not a level along $\theta$; it is the charge of the top storey after the turn, as the section on the charges of the storeys says.
+
+\subsection*{A day is a shear}
+
+The thirtieth power of the turn is a shear about the link,
+
+\[T_j^{30} = E(n_j, -b), \qquad \alpha \mapsto \alpha + f(\alpha)\,n_j, \qquad n_k \mapsto n_k + b + 15\,n_j \quad (k \ne j),\]
+
+with $f = \langle\alpha, b\rangle$ the day's reading, $15 = \langle b, b\rangle/2$, and $E(n, v)$ the isometry $E(n, v)\,x = x + \langle x, n\rangle v - \langle x, v\rangle n - \tfrac12\langle v, v\rangle\langle x, n\rangle\,n$ for a null vector $n$ and a vector $v$ orthogonal to it. On a label $e$ of E8 at a place $m$ of $L$ the day shifts the label by $\langle m, n_j\rangle b$: linearly in the place \mk{C CRY-1022}; this follows from the matrix of the day and is not stated in Lean. The day of link $1$ was the translation of the chapter on E9 \mk{CRY-552}; the other three are new. The four turns have infinite order. The shear on all $240$ roots and on the links, and the infinite order (the exact growth $15m^2$ of $n_k \mapsto n_k + mb + 15m^2 n_j$ over $30m$ ticks), are Lean theorems for the outward order \mk{L CRY-1058}. The $b$ of the record \mk{CRY-1022} is minus the $b$ of the Lean file.
+
+\subsection*{The four are one by the symmetry of the links}
+
+For every permutation $\sigma$ of the four links, $\sigma T_j\sigma^{-1} = T_{\sigma(j)}$ (all $24$ permutations conjugate the four turns by matrices that fix E8: Lean for the outward order \mk{L CRY-1059}). With $K = s_{12}s_{11}s_{10}$, the $4$-cycle of the links, the product of the twelve reflections of E12 is $K T_1$ and
+
+\[(K T_1)^4 = T_4 T_3 T_2 T_1\]
+
+($T_1$ applied first), also Lean \mk{L CRY-1059}.
+
+The four do not commute. The quotient $T_i T_j^{-1} = s_{\beta_i}s_{\beta_j}$ is a rotation of order $3$ (Lean \mk{L CRY-1060}), the four $\beta_j$ are the roots $e_j - e_0$ of an $A_4$, and their reflections generate $S_5$ (computed; the single reflections are not ticks, and what Lean has is that the six products $T_iT_j^{-1}$ generate exactly the $60$ elements of $A_5$ \mk{L CRY-1060}); it fixes the $126$ roots orthogonal to $\theta$ (Lean). The even permutations of the links lie in the group of the four as pure permutations, and no odd one was found among $303\,600$ elements of word length up to seven. The commutator $[T_i, T_j]$ is an involution. Apart from the marked Lean statements this is computed exactly \mk{C CRY-1022}; the group of the four is larger than these pieces, and in a search to word length $10$ the pure permutations of the links in it are the $12$ even ones, with no odd one, while odd permutations occur only glued to an element of order $30$ of E8 (computed; not a proof) \mk{C CRY-1069}.
+
+\subsection*{No turn with a gain treats the links alike}
+
+An isometry of $E_8 \oplus L$ with label part $W$ has its gain along one null direction of $L$, so it is $E(n, v)(W + M)$ with $n$ a primitive null vector. If it commutes with the $4$-cycle of the links, or with the even permutations, or with all of them, then $n$ lies along $N = n_1 + n_2 + n_3 + n_4$, of norm $-12$: time-like, not null. With no gain only $W$ with $\pm1$ on the links remains. So a gain needs a null direction and the symmetric direction is time-like; this was done by hand with exact checks \mk{H CRY-1022}. Lean has the central step: no tick of the form $\alpha \mapsto W\alpha + g(\alpha)x$ with a gain vector $x$ in the links and fixed by the $4$-cycle preserves the form on the roots unless $x = 0$, because the fixed vectors are $\mathbb{Z}N$ and the only null one is $0$, and $114$ of the $240$ roots have a nonzero signed bit \mk{L CRY-1061}. The step that every isometry has its gain along a primitive null vector, ticks whose action on E8 is not of that form, and the E14 statement below stay by hand.
+
+At E14, with six links, a null vector fixed by the tick and by every permutation of the links does exist, $b + N_6$, and it does not help: a shear along it with label part $W$ is an isometry only with zero gain, because $\langle b + N_6, \alpha\rangle = f(\alpha)$ is not nought, and the other shears either move the label to $\alpha - fb$ or send $214$ of the $240$ roots out of the roots \mk{C CRY-1027}. A null direction fixed by the tick and by all link permutations exists exactly when $30k(k-1)$ is a square, at $k = 6, 121, 2646, \dots$ (a Pell equation); only $k = 6$ was examined. We state the obstruction plainly: a single tick that gives every link the same gain would need a null vector the symmetry fixes, and E12's symmetry fixes only a time-like one. A reading, not derived: the tick at E12 is the family of four, and the symmetry of the links permutes them, so that the absence of a single such tick forces the family \mk{R CRY-1022}.
+
+A turn does not keep E8 either. $T_1^k(E_8)$ and $T_1^k(L)$ for $k = 1, 2, 3$ are three of the $35$ decompositions of the row of seven, $T_2$ gives another, and after a day the image is none of the $35$. A day on link $2$ after a day on link $1$ sends $\alpha$ to $(\alpha - fb) - fn_1 - 16fn_2$, so the label part has norm $2 + 32f^2$ and there is no induced action on places alone \mk{C CRY-1022}.
+
+\subsection*{The tail: twelve steps and eight roots with $\theta$}
+
+The closing roots are $\beta_j = \alpha_9 + \dots + \alpha_{8+j}$: the $A_4$ of the four closing roots is the $A_4$ of the tail nodes $9$ to $12$, with Gram matrix $I + J$. Its twenty roots are the twelve steps $n_i - n_j$ and the eight roots $\pm\beta_j$ that carry $\theta$; the Cartan matrix and the list of twenty roots are Lean theorems \mk{L CRY-1060}. Its five objects
+
+\[e_0 = \tfrac15(N + 4\theta), \qquad e_j = e_0 + \beta_j\]
+
+have norm $4/5$, products $-1/5$ and sum nought, and lie in the dual lattice only. What its $S_5$ permutes in the lattice is ten null vectors, one for each pair of objects: the four links and the six $n_i + n_j + \theta$, five stars of four links with Gram matrix $1 - J$, and $T_j$ carries the star of object $0$ to that of object $j$. $S_5$ fixes the time-like vector $u = 3\theta + 2N$ of norm $-30$, which is orthogonal to every $\beta_j$ (Lean for the outward order \mk{L CRY-1063}). Beside the tail $A_4$ sit the $E_7$ of the $126$ roots orthogonal to $\theta$ and $u$, in a rank-eight piece of signature $(7,1)$ and determinant $-15$, with $[E_{12} : E_7 + A_4 + \mathbb{Z}u] = 10$ and glue $\mathbb{Z}_2 \times \mathbb{Z}_5$ \mk{C CRY-1025}. The differences $T_i T_j^{-1}$ generate $A_5$ of order $60$ (Lean \mk{L CRY-1060}), the $(2,3,5)$ triangle group, with element orders $1, 2, 3, 5$; the product of the four reflections has order $5$. The objects in the dual lattice, the stars and the glue are computed, not in Lean. Two conjugacy statements of the same computation rest on a criterion from memory, and we do not use them.
+
+The same holds up the rungs: for $k$ links, $E_{8+k} = E_8 \oplus L_k$, the closing reflections generate $S_{k+1}$ (orders $2, 6, 24, 120, 720, 5040$ for $k = 1, \dots, 6$) and the differences of the turns $A_{k+1}$ ($1, 3, 12, 60, 360, 2520$); at E13 the alternating group $A_6$ of order $360$ appears \mk{C CRY-1025}. Of these only $k = 4$ is in Lean. The vector $u_k = (k-1)\theta + 2N_k$ generates the part of $E_{8+k}$ orthogonal to $E_7$ and the tail $A_k$, with norm $-2(k^2-1)$; at $k=1$ it is the null direction of the stack, and $\langle\alpha, u_k\rangle = (k-1)\langle\alpha, \theta\rangle$ grades the labels by their level along $\theta$ \mk{CRY-1027}. The norm, the orthogonality of $u_k$ to every closing root, this pairing and the count of exactly $126$ roots orthogonal to $\theta$ are Lean theorems uniformly in $k$ (the norms $-30$ at $k = 4$ and $-126$ at $k = 8$), as is $\langle\theta, b\rangle = \pm1$ over the $256$ listed orders, $128$ each, for the outward order except the count over the $256$ orders \mk{L CRY-1063, CRY-1057}. That the plane of $b$ and $u$ has no null vector is computed \mk{C CRY-1027}.
+
+\subsection*{One family of shears about a link}
+
+In $L$ the part orthogonal to a link $n_j$, modulo $n_j$, is the triangular lattice $A_2$. For $v$ there, $E(n_j, v)$ is an integer isometry of $L$ of determinant $+1$ with $(E - 1)^3 = 0$: a null rotation of spacetime. With $v$ allowed to have a label part in E8,
+
+\[E(n, v)\,E(n, w) = E(n, v + w)\]
+
+exactly, with no central term (checked on $60$ random pairs). So the shears about one link form a lattice $E_8 + A_2$ of rank ten: the day $E(n_j, -b)$ and the shears by any label are the $E_8$ part, moving the label at a place $m$ by $\langle m, n\rangle e$, and the null rotations of spacetime are the $A_2$ part. Shears about different links do not commute. A step of the walk is a translation and not a shear \mk{C CRY-1052}.
+
+Products of null rotations about different links give lattice boosts. With $T = \lambda + 1/\lambda$ an integer there are pure boosts at $T = 7$ ($\lambda = \phi^4$, $\phi$ the golden ratio; the boost of \mk{CRY-550}), $14$, $23$, $34$, and in general $T = |\langle r, s\rangle|^2 - 2$ for two vectors of norm two; $T = 3$, $\lambda = \phi^2$, appears only together with a half-turn about the axis. No pure boost at $T = 3$ or $4$ was found, and the velocities $\sqrt{1 - 4/T^2}$ are never rational for $T > 2$. A lattice boost carries the four links to another star of four null vectors that is not a permutation of the links, and the walk's dispersion $\cos\omega = \tfrac14\sum_j\cos p_j$ is changed by $0.3$ to $1.7$ under the boost at momenta of order one (computed in digits \mk{D CRY-1052}); at small momenta the cone is invariant and the first breaking is at order $|q|^4$ (computed in a later run), so the walk on the lattice is boost-invariant in the continuum limit and not beyond it. That the image of the null rotations modulo $2$, $3$ and $5$ is consistent with finite index in the integral Lorentz group is not proved.
+
+\subsection*{The turn on the storeys above, and the storey as a variable}
+
+These are probes: iterating a Coxeter element above the stack is exploration, and every item is computed exactly unless digits are said.
+
+\emph{E17 keeps neither of its two E8s.} The turn $c_{17}$ (the tick in the standard order, then $s_{10}\dots s_{17}$) has the polynomial $(x+1)$ times one factor of degree 16 with 14 roots on the circle, $\lambda_{17} = 1.312773239526$, value $9 - 17$ at 1, and no other cyclotomic factor. Each link hands the first E8 one highest root and the first E8 hands back copies of one link; no power up to 60 returns the second E8; the largest invariant subspace inside it is zero; of its 240 roots only the 44 steps are roots of the diagram, so its Weyl group is not inside that of E17. The prediction that all the roots of the second E8 are real roots of E17, so that it could tick by an element of E17's Weyl group, failed: it cannot \mk{C CRY-1908}.
+
+\emph{The turn does not follow the shift by nine.} The closed form $\chi_n = x^h\chi_{n-h} - (x^3 + x^2 - 1)(x^h - 1)/(x - 1)$ holds for every shift $h$ and gives the rule of returns in one line: for $d \mid h$, $d > 1$, $\Phi_d$ divides $\chi_n$ exactly when it divides $\chi_{n-h}$. Pushed back onto the $E_{n-9}$ part the turn is no isometry, keeps no subspace, and has $|\det| = |2n-27|/|n-18|$; the returns are sub-diagrams $E_k + A_{h-1}$, not the nesting $E_8 + E_{n-9}$, which is not a sub-diagram \mk{C CRY-1917}.
+
+\emph{Nine lattices.} Every Lorentzian storey holds nine finite lattices of rank $n - 1$ with nine clocks, one for each node of E9. Leaving out node $j$ the real roots are $D_{n-1}$, $A_{n-1}$, $A_{n-2} + A_1$, $A_{n-4} + A_2 + A_1$, $A_{n-5} + A_4$, $D_5 + A_{n-6}$, $E_6 + A_{n-7}$, $E_7 + A_{n-8}$, $E_8 + A_{n-9}$; the complement of node 9 is the only one holding E8 whole, and neither the tick nor the turn keeps any. Lattice roots add $E_8 + D_{n-9}$ and at E19 to E24 $E_8 + E_8 + D_{n-17}$. That these are all the maximal finite systems of real roots is a textbook fact taken from memory \mk{CRY-1914}.
+
+\emph{Angle and rapidity are one function of the storey.} The Coxeter polynomial $[x^{n-2}(x^3 - x - 1) + x^3 + x^2 - 1]/(x-1)$ gives, for every Coxeter angle $z$ of E4 to E8 and with $\sinh$ for the boost of E10 and above,
+
+\[\sin\tfrac{(n+1)z}{2} = \sin\tfrac{(n-3)z}{2} + \sin\tfrac{(n-5)z}{2}, \qquad n(z) = 9 + 30 z^2 + \tfrac{455}{2} z^4 + \dots\]
+
+with $30 = 2\times3\times5$ \mk{CRY-1913}. In the three carriers, $e^{(n-9)z} = 1 + 8\sinh z\,\sinh\tfrac{3z}{2}\,\sinh\tfrac{5z}{2}/(e^{2z} + e^{3z} - e^{5z})$ and $455/2 = 30\,[(4+9+25)/24 + (25-9-4)/2]$; the modem's map keeps $u$ and inverts the trace of the tick's block, the continuation along the series keeps the trace, and no storey above nine is the Mercator partner of a Coxeter angle \mk{CRY-1923}. The continuation is $\theta \to i\eta$, not the modem's map; whether the two can be made one statement is open, and the modem is read as the zero of one function whose two sides are a turn and a boost (a reading) \mk{R CRY-1913, CRY-1923}. A prediction of the limit of $n(z)$ between 7.5 and 9 failed: the limit is $7.498563$ \mk{CRY-1959}.
+
+\subsection*{How this stands, and what is open}
+
+In Lean, for the outward order of the reflections: the four turns on all $240$ roots, the day as a shear of infinite order, the symmetry and the twelve-turn's fourth power, the order $3$ of $T_iT_j^{-1}$, the tail $A_4$ and $A_5$ of order $60$, no gain turn fixed by the $4$-cycle, and the vector $u_k$. Computed exactly, on E12 and the rungs above it: the same in all $256$ orders, the label shift at a place, $S_5$ of the single reflections, the objects and glue of the tail, the by-hand step of the obstruction, the shears of one link and the boosts; computed in digits: the failure of the walk's dispersion under a boost. The tick of the chapter on the tick was one turn; at E12 it is four, and what a walker sees of them is the subject of the next section.
+
+Not shown: the full group of the four beyond the even permutations; which interleaving of the four a walker sees (the twelve-turn's cycle is one); how $T_i T_j^{-1}$ and the $S_5$ relate to the hops of the walk (the guess that $T_iT_j^{-1}$ is a pure shift along $n_j - n_i$ failed); why the closing roots are the tail.

@@ -1,0 +1,42 @@
+T_r = (c30(i-j)) r x r, eigenvalues mu = 15 lambda; sides in k: k - r + mu (padded with mu=0 to eight)
+r= 0 charpoly(mu) = x**8
+     split: True  linear mu: [0, 0, 0, 0, 0, 0, 0, 0]  irreducible: []
+     roots a_i = r - mu (side k - a_i): [0, 0, 0, 0, 0, 0, 0, 0]   denominators of lambda: [1, 1, 1, 1, 1, 1, 1, 1]
+r= 1 charpoly(mu) = x**7*(x - 8)
+     split: True  linear mu: [0, 0, 0, 0, 0, 0, 0, 8]  irreducible: []
+     roots a_i = r - mu (side k - a_i): [1, 1, 1, 1, 1, 1, 1, -7]   denominators of lambda: [1, 1, 1, 1, 1, 1, 1, 15]
+r= 2 charpoly(mu) = x**6*(x - 9)*(x - 7)
+     split: True  linear mu: [0, 0, 0, 0, 0, 0, 7, 9]  irreducible: []
+     roots a_i = r - mu (side k - a_i): [2, 2, 2, 2, 2, 2, -5, -7]   denominators of lambda: [1, 1, 1, 1, 1, 1, 15, 5]
+r= 3 charpoly(mu) = x**5*(x - 10)*(x - 7)**2
+     split: True  linear mu: [0, 0, 0, 0, 0, 7, 7, 10]  irreducible: []
+     roots a_i = r - mu (side k - a_i): [3, 3, 3, 3, 3, -4, -4, -7]   denominators of lambda: [1, 1, 1, 1, 1, 15, 15, 3]
+r= 4 charpoly(mu) = x**4*(x - 10)**2*(x - 7)*(x - 5)
+     split: True  linear mu: [0, 0, 0, 0, 5, 7, 10, 10]  irreducible: []
+     roots a_i = r - mu (side k - a_i): [4, 4, 4, 4, -1, -3, -6, -6]   denominators of lambda: [1, 1, 1, 1, 3, 15, 3, 3]
+r= 5 charpoly(mu) = x**3*(x - 10)**3*(x - 6)*(x - 4)
+     split: True  linear mu: [0, 0, 0, 4, 6, 10, 10, 10]  irreducible: []
+     roots a_i = r - mu (side k - a_i): [5, 5, 5, 1, -1, -5, -5, -5]   denominators of lambda: [1, 1, 1, 15, 5, 3, 3, 3]
+r= 6 charpoly(mu) = x**2*(x - 10)**2*(x**2 - 19*x + 75)*(x**2 - 9*x + 15)
+     split: False  linear mu: [0, 0, 10, 10]  irreducible: [('x**2 - 19*x + 75', 1), ('x**2 - 9*x + 15', 1)]
+r= 7 charpoly(mu) = x*(x - 10)*(x**3 - 24*x**2 + 155*x - 225)*(x**3 - 22*x**2 + 135*x - 225)
+     split: False  linear mu: [0, 10]  irreducible: [('x**3 - 24*x**2 + 155*x - 225', 1), ('x**3 - 22*x**2 + 135*x - 225', 1)]
+r= 8 charpoly(mu) = (x - 15)*(x - 5)*(x**3 - 23*x**2 + 150*x - 225)*(x**3 - 21*x**2 + 110*x - 75)
+     split: False  linear mu: [5, 15]  irreducible: [('x**3 - 23*x**2 + 150*x - 225', 1), ('x**3 - 21*x**2 + 110*x - 75', 1)]
+r= 9 charpoly(mu) = (x - 15)**2*(x - 5)**2*(x**2 - 21*x + 105)*(x**2 - 11*x + 15)
+     split: False  linear mu: [5, 5, 15, 15]  irreducible: [('x**2 - 21*x + 105', 1), ('x**2 - 11*x + 15', 1)]
+r=10 charpoly(mu) = (x - 15)**3*(x - 11)*(x - 9)*(x - 5)**3
+     split: True  linear mu: [5, 5, 5, 9, 11, 15, 15, 15]  irreducible: []
+     roots a_i = r - mu (side k - a_i): [5, 5, 5, 1, -1, -5, -5, -5]   denominators of lambda: [3, 3, 3, 5, 15, 1, 1, 1]
+r=11 charpoly(mu) = (x - 15)**4*(x - 10)*(x - 8)*(x - 5)**2
+     split: True  linear mu: [5, 5, 8, 10, 15, 15, 15, 15]  irreducible: []
+     roots a_i = r - mu (side k - a_i): [6, 6, 3, 1, -4, -4, -4, -4]   denominators of lambda: [3, 3, 15, 3, 1, 1, 1, 1]
+r=12 charpoly(mu) = (x - 15)**5*(x - 8)**2*(x - 5)
+     split: True  linear mu: [5, 8, 8, 15, 15, 15, 15, 15]  irreducible: []
+     roots a_i = r - mu (side k - a_i): [7, 4, 4, -3, -3, -3, -3, -3]   denominators of lambda: [3, 15, 15, 1, 1, 1, 1, 1]
+r=13 charpoly(mu) = (x - 15)**6*(x - 8)*(x - 6)
+     split: True  linear mu: [6, 8, 15, 15, 15, 15, 15, 15]  irreducible: []
+     roots a_i = r - mu (side k - a_i): [7, 5, -2, -2, -2, -2, -2, -2]   denominators of lambda: [5, 15, 1, 1, 1, 1, 1, 1]
+r=14 charpoly(mu) = (x - 15)**7*(x - 7)
+     split: True  linear mu: [7, 15, 15, 15, 15, 15, 15, 15]  irreducible: []
+     roots a_i = r - mu (side k - a_i): [7, -1, -1, -1, -1, -1, -1, -1]   denominators of lambda: [15, 1, 1, 1, 1, 1, 1, 1]

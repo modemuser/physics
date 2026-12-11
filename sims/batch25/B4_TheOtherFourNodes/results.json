@@ -1,0 +1,32 @@
+{
+  "table": [
+    {
+      "node": 3,
+      "smallest_storey_moving_root_k": 1,
+      "order_of_coxeter_at_min_move_vec": 2,
+      "own_storey": 3,
+      "order_of_coxeter_at_own_storey": 6
+    },
+    {
+      "node": 4,
+      "smallest_storey_moving_root_k": 2,
+      "order_of_coxeter_at_min_move_vec": 2,
+      "own_storey": 4,
+      "order_of_coxeter_at_own_storey": 5
+    },
+    {
+      "node": 5,
+      "smallest_storey_moving_root_k": 4,
+      "order_of_coxeter_at_min_move_vec": 5,
+      "own_storey": 5,
+      "order_of_coxeter_at_own_storey": 8
+    },
+    {
+      "node": 6,
+      "smallest_storey_moving_root_k": 5,
+      "order_of_coxeter_at_min_move_vec": 8,
+      "own_storey": 6,
+      "order_of_coxeter_at_own_storey": 12
+    }
+  ]
+}

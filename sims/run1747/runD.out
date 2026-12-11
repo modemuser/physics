@@ -1,0 +1,26 @@
+delta = c * p         : c = ['4/9', '5/27', '4/45'] 
+delta = c * 1-p       : c = ['4/9', '5/18', '4/9'] 
+delta = c * p(1-p)    : c = ['8/9', '25/54', '8/15'] 
+delta = c * p^2       : c = ['8/9', '25/81', '8/75'] 
+delta = c * (1-p)^2   : c = ['8/9', '25/36', '8/3'] 
+delta = c * 1/p       : c = ['1/9', '1/15', '5/81'] 
+delta = c * 1/(1-p)   : c = ['1/9', '2/45', '1/81'] 
+delta = c * p/(1-p)   : c = ['2/9', '2/27', '2/135'] 
+delta = c * (1-p)/p   : c = ['2/9', '1/6', '10/27'] 
+delta = c * 1         : c = ['2/9', '1/9', '2/27'] 
+Traceback (most recent call last):
+  File "<local-path>", line 10, in <module>
+    c=[D[k]/g(P[k]) for k in P]; n+=1
+      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<local-path>", line 10, in <listcomp>
+    c=[D[k]/g(P[k]) for k in P]; n+=1
+       ~~~~^~~~~~~~
+  File "<local-path>", line 359, in forward
+    return monomorphic_operator(a, b)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<local-path>", line 516, in _div
+    return Fraction(n, d, _normalize=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<local-path>", line 157, in __new__
+    raise ZeroDivisionError('Fraction(%s, 0)' % numerator)
+ZeroDivisionError: Fraction(1, 0)

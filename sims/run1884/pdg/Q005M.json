@@ -1,0 +1,21 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-12-04 04:46:21 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/Q005M",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "Q005M",
+  "description": "b-QUARK MASS",
+  "pdg_values": [
+    {
+      "value": 4.186,
+      "error_positive": 0.006,
+      "error_negative": 0.006,
+      "value_text": "4.186+-0.006",
+      "unit": "GeV",
+      "confidence_level": 90.0,
+      "type": "OUR EVALUATION"
+    }
+  ]
+}

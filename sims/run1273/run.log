@@ -1,0 +1,22 @@
+cycle types N 1 True True False t=0s
+cycle types N 2 True True False t=0s
+cycle types N 3 True True False t=0s
+cycle types N 4 True True False t=0s
+cycle types N 5 True True False t=0s
+cycle types N 6 True True False t=1s
+cycle types N 7 True True False t=6s
+cycle types N 8 True True False t=52s
+fixed 1 {'NOR_to_AND': 1, 'NOR_to_NAND': 0, 'NOR_to_OR': 0, 'NOR_to_NOR': 1, 'NAND_to_OR': 1, 'NAND_to_AND': 0} t=52s
+fixed 2 {'NOR_to_AND': 1, 'NOR_to_NAND': 0, 'NOR_to_OR': 0, 'NOR_to_NOR': 1, 'NAND_to_OR': 1, 'NAND_to_AND': 0} t=52s
+fixed 3 {'NOR_to_AND': 1, 'NOR_to_NAND': 0, 'NOR_to_OR': 0, 'NOR_to_NOR': 1, 'NAND_to_OR': 1, 'NAND_to_AND': 0} t=52s
+fixed 4 {'NOR_to_AND': 1, 'NOR_to_NAND': 0, 'NOR_to_OR': 0, 'NOR_to_NOR': 1, 'NAND_to_OR': 1, 'NAND_to_AND': 0} t=52s
+fixed 5 {'NOR_to_AND': 1, 'NOR_to_NAND': 0, 'NOR_to_OR': 0, 'NOR_to_NOR': 1, 'NAND_to_OR': 1, 'NAND_to_AND': 0} t=52s
+fixed 6 {'NOR_to_AND': 1, 'NOR_to_NAND': 0, 'NOR_to_OR': 0, 'NOR_to_NOR': 1, 'NAND_to_OR': 1, 'NAND_to_AND': 0} t=52s
+time-dependent 1 {'NOR_to_AND': (2, 1), 'NOR_to_NAND': (2, 0), 'NOR_to_OR': (2, 0)} t=52s
+time-dependent 2 {'NOR_to_AND': (4, 1), 'NOR_to_NAND': (4, 0), 'NOR_to_OR': (4, 0)} t=52s
+time-dependent 3 {'NOR_to_AND': (8, 1), 'NOR_to_NAND': (8, 0), 'NOR_to_OR': (8, 0)} t=52s
+time-dependent 4 {'NOR_to_AND': (16, 1), 'NOR_to_NAND': (16, 0), 'NOR_to_OR': (16, 0)} t=52s
+time-dependent 5 {'NOR_to_AND': (32, 1), 'NOR_to_NAND': (32, 0), 'NOR_to_OR': (32, 0)} t=57s
+loss cross-check 25 mismatches 0
+differs from run 1270: 15 of 42
+done t=58s

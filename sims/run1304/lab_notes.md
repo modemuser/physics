@@ -1,0 +1,51 @@
+# Run 1304: a NOR that hears itself, fed one wire of the growing graph (test of BOT-284)
+
+Probe, one round, exploration: a lead is tested, nothing here is a result on the map. Whole-number counts; no random numbers anywhere (see Seeds).
+
+## Searched first
+`registry.py find`: "self-hearing NOR growing", "golden ratio fixed point NOR tap"; `seen.py`: "NOR own answer", "self-fed growing layer wire". Found and read: BOT-284 (the lead tested: can the graph itself deliver the free fair bit), BOT-282 (own answer + fair free bit: third, m = (1-m)(1-r) step, fixed point (1-r)/(2-r); only the algebra for a biased bit is in Lean), BOT-283, BOT-285 (square wave copied), BOT-286, BOT-287 (random starts, siblings, no third), BOT-123 and run 1257 (floor's gate norx, halves, fold, consecutive, start (0,0); no random numbers; shares within 1e-4 of (3-sqrt5)/2 for far pairings, 0.3656 consecutive), COS-021/022/026, run 1276/1277 (a1 to a4 doubling wirings, a4 reworked in 1277), BOT-118, BOT-126, BOT-146, TopDown/Floor/SelfFedNor.lean header, notes/second-read-wave4.json (next_test = this run).
+Seeds: run 1257 uses no seeds (all deterministic, start (0,0)); 1277 used seeded random observers only. This run has no seeds either: the only start is the first NOR on (0,0); taps are at fixed fractions of the layer.
+
+## Hand arithmetic first (the brief asks)
+Let r = (3 - sqrt5)/2 = phi^-2 (phi = golden ratio). Then 1 - r = phi^-1 and 2 - r = phi, so (1-r)/(2-r) = phi^-2 = r. So r = (3 - sqrt5)/2 is the fixed point of BOTH maps: r = (1-r)^2 (gate hearing two unlinked gates like itself) and m = (1-r)/(2-r) (self-hearing NOR on a bit of share r), and also of m = (1-m)(1-r) at m = r. Number that comes out: m = r = 0.381966; angle step m(1-m) = phi^-3 = sqrt5 - 2 = 0.236068, not 2/9 = 0.222222. (By hand; checked in results.json to float.) The third needs r = 1/2.
+
+## Tested
+Self-hearing NOR S: x(n+1) = NOR(x(n), w(n)), w(n) = the bit of one wire of layer n of the grown graph (tick n = layer n). Graph: run 1257's floor gate norx (inputs passed, NOR as third wire, odd wire carried) with halves, fold, consecutive pairing from (0,0); and run 1277's a1, a2, a4 (one NOR out a gate, each output read twice, start one NOR on (0,0)); a3 not run. Taps: (i) single literal NORs at the first wire, the last wire, the middle, the first NOR-answer wire, exact series from layer 0 to 17 for both starts of S; (ii) K = 1024 NORs on fixed fractions (k+0.5)/K of the layer (and snapped to the NOR-answer wires for the floor gate), run from layer 0 for as many layers as fit, S starting off, on, and half and half (a put-in, the start of S, never random); per layer integer counts N(x,w) over the taps, r (the taps' share), m, the dependence defect D = P(x=0,w=0) - P(x=0)P(w=0) (so m(n+1) = (1-m)(1-r) + D exactly), the lag-one correlation of w with its own past, and whole-layer shares by wire class.
+
+## Predicted before (saved before the first run)
+1. For halves and fold: r -> 0.382 and m -> 0.382 too (same fixed point), angle step 0.2361, not 2/9. By hand above.
+2. Consecutive: r near 0.3656 so m near (1-r)/(2-r) = 0.388 and step 0.2374, if independent.
+3. The dependence D between S's own past and the wire it hears is NOT zero (the tap's past wire and the tap's present wire descend from nearby wires) but small and I expect it to fall with depth for far pairings; I am not sure about the sign.
+4. a1, a2, a4 (one NOR a gate): the layer share q goes q -> (1-q)^2 whose fixed point is unstable (slope -1.236), so I expect shares that swing from layer to layer (not settle) and a self-hearing NOR that follows m' = (1-m)(1-r_n) without a fixed value; a4 might settle if far partners wash out the swing (not sure).
+5. A half is produced only as the square wave (a NOR hearing itself alone, BOT-285) or by a tap whose wire alternates; I expect no wire of the graph at a share of exactly 1/2 by wiring alone.
+
+## Results (computed unless marked; `run.py` then `analysis.py`, about 3 s; results.json, analysis.json)
+Taps: K = 262144 NORs on fixed fractions of the layer, sampling noise about 0.001 on a share; graphs run to 39 layers (7 972 438 wires) for the floor gate, 23 layers (4 194 304 gates) for a1, a2, a4. Layers 30 to 38 averaged below.
+- (a) By hand: (3-sqrt5)/2 is the fixed point of BOTH maps (1-r)^2 = r and (1-r)/(2-r) = r (since 1-r = 1/phi, 2-r = phi). These are one equation: r = m in m = (1-m)(1-r) is m = (1-m)^2, m^2 - 3m + 1 = 0 (second read). The number that comes out: m = r = 0.381966; angle step m(1-m) = sqrt5 - 2 = 0.236068, not 2/9 = 0.222222.
+- Floor gate, halves (taps snapped to NOR-answer wires): layer share 0.38195, taps r 0.38179, S's share m 0.38219, step m(1-m) = 0.23612 (value at 0.38197: 0.23607). Fold: 0.38215, 0.38244, 0.38201, step 0.23608. Halves with taps on any wire: 0.38195, 0.38219, 0.38199, 0.23607. All within noise of (3-sqrt5)/2 and of m = r. The exact layer share of the floor graph, halves, is 0.38196 at layer 38.
+- Consecutive pairing: layer share 0.36561 (as BOT-123), taps r 0.3658, but S's share does not settle: it swings layer by layer between 0.353 and 0.373 (0.3636 is its mean over layers 30 to 38; an exact count over all tap positions, second read, gives the same swing), not (1-r)/(2-r) = 0.388, the independent value: the dependence does not fall (D = -0.040, lag-one correlation of the heard wire with its own past 0.22, layers 30 to 38; from -0.014 at layer 8 to -0.05 and staying). Step 0.2314 (against 0.2375 at independence).
+- (b) Dependence, far pairings: D = P(x=0,w=0) - P(x=0)P(w=0) (an identity: m(n+1) = (1-m)(1-r) + D) and the lag-one correlation of the wire heard with its own last value fall with depth: halves D = -0.045, -0.009, +0.006, +0.007, -0.002, -0.0001, -0.0003, -0.0007 at layers 8, 12, 16, 20, 24, 28, 32, 36 (noise 0.001 from layer 24 on); fold 0.043, 0.014, 0.015, -0.005, -0.0003, 0.0005, 0.0004, 0.0003. Signs change; no persistent bias seen beyond noise.
+- Transient: S is far from the fixed point for a long time: m = 0.51 (layer 8), 0.46 (12), 0.43 (16), 0.41 (20), 0.37 (24) for halves; within 0.003 of the layer fixed point for three layers running only from layer 27 (halves), 29 (fold), 19 (halves, any wire). The early layers have few wires, the taps coincide, and the layer share is not yet 0.38 (0.44 at layer 4).
+- (c) Wire shares that occur. Floor gate: every class of wire (passed x, passed y, NOR answer) has layer share 0.3820 (2657479 wires a class at layer 38; carried wire a single one); deciles of the layer 0.3817 to 0.3822; no class or region is at a half. Per-tap time shares over layers 19 to 38: mean 0.382, spread 0 to 0.9, 17 taps constant, 0 alternating (the spread is the 20-layer window's noise and not a share). A half occurs only as a square wave: (1) the first wire of the floor-gate graph is the start tick carried for ever, constant 0, so a NOR on it hears 0 and is NOT on a delay, 010101 (BOT-285's case); (2) in a1, a2, a4 (and from start (0,0), the first NOR gives 1, so layer 1 is all 0, layer 2 all 1, ...) every layer is all bits or all ticks, so every wire alternates 1,0,1,0 from layer 0 and the time share is exactly 1/2 for every one of the 262144 taps; S hears a square wave and copies it, x = 0,0,1,0,1,0,1..., share 1/2, step by time share 1/4. This is the same as BOT-123's note that layers are all ticks or all bits with copies. (3) Consecutive floor gate: the first NOR-answer wire is the NOR answer passed on, 1 for ever, so S is 0 for ever.
+- (d) Angle step m(1-m): floor gate, far pairings 0.2361 (0.23607 at the fixed point); consecutive 0.2314 (0.2375 if independent); a wirings 1/4 as a time share of a square wave; the third's 2/9 = 0.2222 not reached by any graph here. With the layer shares r: 0.3820 for far pairings, 0.3656 consecutive.
+
+## Predictions against results
+1. HELD: far pairings r -> 0.382, m -> 0.382, step 0.2361.
+2. FAILED for consecutive: predicted m near 0.388 (independent); found 0.3636 because the heard wire and S's past stay correlated (0.22).
+3. HELD for halves and fold (dependence small, falls with depth, mixed sign); not for consecutive. Added: the fall is slow, about 28 layers.
+4. PARTLY: for a1, a2, a4 I expected swings and a drifting m; found an exact square wave (all bits, all ticks, alternating, from layer 0), and S locked to it at share 1/2. a4 did not settle either; I missed that the first NOR on (0,0) already makes the whole graph a square wave in time.
+5. HELD: the only half is a square wave.
+
+## Slips
+- First run used K = 1024 taps (noise 0.015), too noisy to read D; redone with K = 262144 (same code); the 1024 numbers are not kept. A macOS sed edit failed before the second run and changed nothing.
+- Class split of the carried wire (one wire) is a single sample and means nothing.
+
+## Limits
+- S sits outside the graph: its output is not fed back into the gate graph, so it does not change the layers' shares (if S were a gate of the graph, its answer would be a wire and r would move). Not tried.
+- A tap at a fixed fraction of the layer hears a different physical wire each tick (the wire at fraction u moves as the layer grows); S does not hear one fixed wire. Four literal fixed-index taps (first, last, middle, first answer) are given only as exact series to layer 17 (analysis.json), not as shares.
+- a3, other pairings, other gates of run 1257's 288, two S together (WAL-143), a link to the seam's 2/3 (BOT-235) were not tried. a wirings: a1, a2, a4 only; the first NOR on (0,0) decides their square wave and a start with ticks and bits mixed was not tried (the only start is the first NOR).
+- Sampled over taps (noise 0.001), not all wires; the layer shares themselves are exact counts.
+- The independence of the heard wire and S's past is measured at lag one only.
+
+## What it is and is not
+It is a computed test of one reading of BOT-284's "not tried": the graph itself delivers the bit. It is a guide, not a result; nothing is proven in Lean here. It does not close the lead: the third needs r = 1/2, the growing graph gives r = 0.382 (far) or 0.3656 (consecutive) and m = r, not a third, and a half only as a square wave. It does not say the lead is a coincidence or excluded. Open from here: a graph whose wires are on a half by wiring (a gate that loses nothing, WAL-143) and S inside the graph.

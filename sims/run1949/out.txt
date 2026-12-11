@@ -1,0 +1,219 @@
+reproduced: g_t = <W^t a, theta> on a sample; W of order 30 on all 240 roots
+
+== 1. the walk ==
+mass shell cos w = cos m cos phi, residual over m in {0, .3, .8, pi/2}: 8.88e-16;  K^2 = -1: True;  K swaps the hands: off-diagonal blocks only: True
+per step the weight moved from one hand to the other at m = 0.4: |sin m|^2 = 0.151647 ; from W: 0.151647
+at k = 0, m = pi/2: W^2 = -1 on the pair (turns back every step): True
+
+== 2. the counted side, by kind (tick's-frame labels) ==
+kind            n  (E,Q) |f|  omega   |v|     r        alpha  rev | (a) sin2=r   (b) rev/30  (b') rev/Q  (c) |f|/Q   (c2) |v|/sqrt(om)  (d) atan(sqrt r/|v|)   [angles in units of pi/2]
+W               2 ( 0,30) 0  1       0       1        0      30 | 1.0000       1.0000      1.0000      1.0000      1.0000             1.0000
+gluon           6 (10,20) 0  2/3     0       2/3      1/3    20 | 0.6082       0.6082      1.0000      1.0000      1.0000             1.0000
+nu^c/singlet   20 (18,12) 0  2/5     0       2/5      3/5    12 | 0.4359       0.4359      1.0000      1.0000      1.0000             1.0000
+X              12 (15,15) 5  1/2     1/6     17/36    1/2    10 | 0.4823       0.3918      0.6082      0.7837      0.8485             0.8485
+L              40 (15,15) 3  1/2     1/10    49/100   1/2    12 | 0.4936       0.4359      0.7048      0.8718      0.9097             0.9097
+Q              60 (14,16) 1  8/15    1/30    569/900  7/15   16 | 0.5852       0.5212      1.0000      0.9602      0.9709             0.9733
+d^c            60 (16,14) 2  7/15    1/15    104/225  8/15   12 | 0.4759       0.4359      0.7532      0.9087      0.9378             0.9378
+u^c            30 (18,12) 4  2/5     2/15    86/225   3/5     8 | 0.4243       0.3455      0.6082      0.7837      0.8648             0.8648
+e^c            10 (24, 6) 6  1/5     1/5     4/25     4/5     0 | 0.2620       0.0000      0.0000      0.0000      0.7048             0.7048
+P1: (d) = (c2) on every kind but Q: True;  on Q: c2 0.970932, d 0.973327
+
+== 2b. the body (old labels; the frame uses the turn of four) ==
+kind gen | frames (f_1..f_4), T, <v,v>, own time tau along the parallel path (of 120 step-units; 30 ticks x 4 links), space-like steps
+d     1 | (0, -3, -2, -1) T=-6 <v,v>=-22 tau=33.318 sl=3 ; (2, -1, 0, 1) T=2 <v,v>=2 tau=36.546 sl=3 ; (4, 1, 2, 3) T=10 <v,v>=-70 tau=33.318 sl=3
+d     2 | (-1, 0, -3, -2) T=-6 <v,v>=-22 tau=33.318 sl=3 ; (1, 2, -1, 0) T=2 <v,v>=2 tau=36.546 sl=3 ; (3, 4, 1, 2) T=10 <v,v>=-70 tau=33.318 sl=3
+d     3 | (-2, -1, 0, -3) T=-6 <v,v>=-22 tau=33.318 sl=3 ; (0, 1, 2, -1) T=2 <v,v>=2 tau=36.546 sl=3 ; (2, 3, 4, 1) T=10 <v,v>=-70 tau=33.318 sl=3
+d     4 | (-3, -2, -1, 0) T=-6 <v,v>=-22 tau=33.318 sl=3 ; (-1, 0, 1, 2) T=2 <v,v>=2 tau=36.546 sl=3 ; (1, 2, 3, 4) T=10 <v,v>=-70 tau=33.318 sl=3
+d^c   1 | (0, -3, -2, -1) T=-6 <v,v>=-22 tau=33.318 sl=3 ; (2, -1, 0, 1) T=2 <v,v>=2 tau=43.474 sl=3 ; (4, 1, 2, 3) T=10 <v,v>=-70 tau=33.318 sl=3
+d^c   2 | (-1, 0, -3, -2) T=-6 <v,v>=-22 tau=33.318 sl=3 ; (1, 2, -1, 0) T=2 <v,v>=2 tau=43.474 sl=3 ; (3, 4, 1, 2) T=10 <v,v>=-70 tau=33.318 sl=3
+d^c   3 | (-2, -1, 0, -3) T=-6 <v,v>=-22 tau=33.318 sl=3 ; (0, 1, 2, -1) T=2 <v,v>=2 tau=43.474 sl=3 ; (2, 3, 4, 1) T=10 <v,v>=-70 tau=33.318 sl=3
+d^c   4 | (-3, -2, -1, 0) T=-6 <v,v>=-22 tau=33.318 sl=3 ; (-1, 0, 1, 2) T=2 <v,v>=2 tau=43.474 sl=3 ; (1, 2, 3, 4) T=10 <v,v>=-70 tau=33.318 sl=3
+e     1 | (6, 3, 4, 5) T=18 <v,v>=-238 tau=23.162 sl=3
+e     2 | (5, 6, 3, 4) T=18 <v,v>=-238 tau=23.162 sl=3
+e     3 | (4, 5, 6, 3) T=18 <v,v>=-238 tau=23.162 sl=3
+e     4 | (3, 4, 5, 6) T=18 <v,v>=-238 tau=23.162 sl=3
+e^c   1 | (-2, -5, -4, -3) T=-14 <v,v>=-142 tau=30.090 sl=3
+e^c   2 | (-3, -2, -5, -4) T=-14 <v,v>=-142 tau=30.090 sl=3
+e^c   3 | (-4, -3, -2, -5) T=-14 <v,v>=-142 tau=30.090 sl=3
+e^c   4 | (-5, -4, -3, -2) T=-14 <v,v>=-142 tau=30.090 sl=3
+nu    1 | (3, 0, 1, 2) T=6 <v,v>=-22 tau=33.318 sl=3
+nu    2 | (2, 3, 0, 1) T=6 <v,v>=-22 tau=33.318 sl=3
+nu    3 | (1, 2, 3, 0) T=6 <v,v>=-22 tau=33.318 sl=3
+nu    4 | (0, 1, 2, 3) T=6 <v,v>=-22 tau=33.318 sl=3
+nu^c  1 | (-1, -4, -3, -2) T=-10 <v,v>=-70 tau=33.318 sl=3
+nu^c  2 | (-2, -1, -4, -3) T=-10 <v,v>=-70 tau=33.318 sl=3
+nu^c  3 | (-3, -2, -1, -4) T=-10 <v,v>=-70 tau=33.318 sl=3
+nu^c  4 | (-4, -3, -2, -1) T=-10 <v,v>=-70 tau=33.318 sl=3
+u     1 | (-3, -6, -5, -4) T=-18 <v,v>=-238 tau=23.162 sl=3 ; (-1, -4, -3, -2) T=-10 <v,v>=-70 tau=33.318 sl=3 ; (1, -2, -1, 0) T=-2 <v,v>=2 tau=36.546 sl=3
+u     2 | (-4, -3, -6, -5) T=-18 <v,v>=-238 tau=23.162 sl=3 ; (-2, -1, -4, -3) T=-10 <v,v>=-70 tau=33.318 sl=3 ; (0, 1, -2, -1) T=-2 <v,v>=2 tau=36.546 sl=3
+u     3 | (-5, -4, -3, -6) T=-18 <v,v>=-238 tau=23.162 sl=3 ; (-3, -2, -1, -4) T=-10 <v,v>=-70 tau=33.318 sl=3 ; (-1, 0, 1, -2) T=-2 <v,v>=2 tau=36.546 sl=3
+u     4 | (-6, -5, -4, -3) T=-18 <v,v>=-238 tau=23.162 sl=3 ; (-4, -3, -2, -1) T=-10 <v,v>=-70 tau=33.318 sl=3 ; (-2, -1, 0, 1) T=-2 <v,v>=2 tau=36.546 sl=3
+u^c   1 | (1, -2, -1, 0) T=-2 <v,v>=2 tau=43.474 sl=3 ; (3, 0, 1, 2) T=6 <v,v>=-22 tau=33.318 sl=3 ; (5, 2, 3, 4) T=14 <v,v>=-142 tau=30.090 sl=3
+u^c   2 | (0, 1, -2, -1) T=-2 <v,v>=2 tau=43.474 sl=3 ; (2, 3, 0, 1) T=6 <v,v>=-22 tau=33.318 sl=3 ; (4, 5, 2, 3) T=14 <v,v>=-142 tau=30.090 sl=3
+u^c   3 | (-1, 0, 1, -2) T=-2 <v,v>=2 tau=43.474 sl=3 ; (1, 2, 3, 0) T=6 <v,v>=-22 tau=33.318 sl=3 ; (3, 4, 5, 2) T=14 <v,v>=-142 tau=30.090 sl=3
+u^c   4 | (-2, -1, 0, 1) T=-2 <v,v>=2 tau=43.474 sl=3 ; (0, 1, 2, 3) T=6 <v,v>=-22 tau=33.318 sl=3 ; (2, 3, 4, 5) T=14 <v,v>=-142 tau=30.090 sl=3
+
+== 3. left meets right (tick's frame) ==
+e : left roots 10 (places e.g. ('2', (3, 4), -1)), right roots 5 (places e.g. ('1', 3, -1))
+nu: left roots 10 (places e.g. ('2', (3, 4), -1)), right roots 20 (places e.g. ('r', 2, 3))
+u : left roots 15 (places e.g. ('1', 3, -1)), right roots 15 (places e.g. ('1', 3, -1))
+d : left roots 15 (places e.g. ('1', 3, -1)), right roots 30 (places e.g. ('2', (3, 4), -1))
+the tick moves a ten's place index by (mod 5): {1: 100}
+
+nu : left-right pairs (charges and colour weights adding to zero): 200
+  relative places (left ; right)        n   f f'  share(M!=0)  mean M^2  histogram of M_t                 M_0   joiners W^t a + b (kind: ticks)
+  ('2:(0, 1)', 'r:(1,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}               0   {'Lbar': 6}
+  ('2:(0, 1)', 'r:(2,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}             -1   {'Lbar': 12}
+  ('2:(0, 1)', 'r:(3,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}             -1   {'Lbar': 12}
+  ('2:(0, 1)', 'r:(4,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}              -1   {'Lbar': 6}
+  ('2:(0, 2)', 'r:(1,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}             -1   {'Lbar': 12}
+  ('2:(0, 2)', 'r:(2,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}               0   {'Lbar': 6}
+  ('2:(0, 2)', 'r:(3,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}              -1   {'Lbar': 6}
+  ('2:(0, 2)', 'r:(4,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}             -1   {'Lbar': 12}
+  ('2:(0, 3)', 'r:(1,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}             -1   {'Lbar': 12}
+  ('2:(0, 3)', 'r:(2,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}              -1   {'Lbar': 6}
+  ('2:(0, 3)', 'r:(3,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}               0   {'Lbar': 6}
+  ('2:(0, 3)', 'r:(4,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}             -1   {'Lbar': 12}
+  ('2:(0, 4)', 'r:(1,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}              -1   {'Lbar': 6}
+  ('2:(0, 4)', 'r:(2,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}             -1   {'Lbar': 12}
+  ('2:(0, 4)', 'r:(3,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}             -1   {'Lbar': 12}
+  ('2:(0, 4)', 'r:(4,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}               0   {'Lbar': 6}
+  ('2:(1, 2)', 'r:(1,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}               1   {'Lbar': 6}
+  ('2:(1, 2)', 'r:(2,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}              1   {'Lbar': 12}
+  ('2:(1, 2)', 'r:(3,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}              0   {'Lbar': 12}
+  ('2:(1, 2)', 'r:(4,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}               0   {'Lbar': 6}
+  ('2:(1, 3)', 'r:(1,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}              1   {'Lbar': 12}
+  ('2:(1, 3)', 'r:(2,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}               0   {'Lbar': 6}
+  ('2:(1, 3)', 'r:(3,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}               1   {'Lbar': 6}
+  ('2:(1, 3)', 'r:(4,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}              0   {'Lbar': 12}
+  ('2:(1, 4)', 'r:(1,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}              1   {'Lbar': 12}
+  ('2:(1, 4)', 'r:(2,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}               0   {'Lbar': 6}
+  ('2:(1, 4)', 'r:(3,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}               0   {'Lbar': 6}
+  ('2:(1, 4)', 'r:(4,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}              1   {'Lbar': 12}
+  ('2:(2, 3)', 'r:(1,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}               0   {'Lbar': 6}
+  ('2:(2, 3)', 'r:(2,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}              1   {'Lbar': 12}
+  ('2:(2, 3)', 'r:(3,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}              1   {'Lbar': 12}
+  ('2:(2, 3)', 'r:(4,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}               0   {'Lbar': 6}
+  ('2:(2, 4)', 'r:(1,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}              0   {'Lbar': 12}
+  ('2:(2, 4)', 'r:(2,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}               1   {'Lbar': 6}
+  ('2:(2, 4)', 'r:(3,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}               0   {'Lbar': 6}
+  ('2:(2, 4)', 'r:(4,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}              1   {'Lbar': 12}
+  ('2:(3, 4)', 'r:(1,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}               0   {'Lbar': 6}
+  ('2:(3, 4)', 'r:(2,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}              0   {'Lbar': 12}
+  ('2:(3, 4)', 'r:(3,)')                  5     0  4/5         4/5       {-1: 12, 0: 6, 1: 12}              1   {'Lbar': 12}
+  ('2:(3, 4)', 'r:(4,)')                  5     0  2/5         2/5       {-1: 6, 0: 18, 1: 6}               1   {'Lbar': 6}
+
+e : left-right pairs (charges and colour weights adding to zero): 50
+  relative places (left ; right)        n   f f'  share(M!=0)  mean M^2  histogram of M_t                 M_0   joiners W^t a + b (kind: ticks)
+  ('2:(0, 1)', '1:()')                    5   -18  3/5         3/5       {-1: 18, 0: 12}                    0   {'L': 18}
+  ('2:(0, 2)', '1:()')                    5   -18  3/5         3/5       {-1: 18, 0: 12}                    0   {'L': 18}
+  ('2:(0, 3)', '1:()')                    5   -18  3/5         3/5       {-1: 18, 0: 12}                    0   {'L': 18}
+  ('2:(0, 4)', '1:()')                    5   -18  3/5         3/5       {-1: 18, 0: 12}                    0   {'L': 18}
+  ('2:(1, 2)', '1:()')                    5   -18  3/5         3/5       {-1: 18, 0: 12}                   -1   {'L': 18}
+  ('2:(1, 3)', '1:()')                    5   -18  3/5         3/5       {-1: 18, 0: 12}                   -1   {'L': 18}
+  ('2:(1, 4)', '1:()')                    5   -18  3/5         3/5       {-1: 18, 0: 12}                   -1   {'L': 18}
+  ('2:(2, 3)', '1:()')                    5   -18  3/5         3/5       {-1: 18, 0: 12}                   -1   {'L': 18}
+  ('2:(2, 4)', '1:()')                    5   -18  3/5         3/5       {-1: 18, 0: 12}                   -1   {'L': 18}
+  ('2:(3, 4)', '1:()')                    5   -18  3/5         3/5       {-1: 18, 0: 12}                   -1   {'L': 18}
+
+d : left-right pairs (charges and colour weights adding to zero): 150
+  relative places (left ; right)        n   f f'  share(M!=0)  mean M^2  histogram of M_t                 M_0   joiners W^t a + b (kind: ticks)
+  ('1:(0,)', '2:(1,)')                   12     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}               0   {'L': 6}
+  ('1:(0,)', '2:(2,)')                    9     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}               0   {'L': 6}
+  ('1:(0,)', '2:(3,)')                    6     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}               0   {'L': 6}
+  ('1:(0,)', '2:(4,)')                    3     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}               0   {'L': 6}
+  ('1:(1,)', '2:(1,)')                   12     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}               0   {'L': 6}
+  ('1:(1,)', '2:(2,)')                    9     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}              -1   {'L': 6}
+  ('1:(1,)', '2:(3,)')                    6     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}              -1   {'L': 6}
+  ('1:(1,)', '2:(4,)')                    3     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}              -1   {'L': 6}
+  ('1:(2,)', '2:(1,)')                   12     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}              -1   {'L': 6}
+  ('1:(2,)', '2:(2,)')                    9     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}               0   {'L': 6}
+  ('1:(2,)', '2:(3,)')                    6     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}              -1   {'L': 6}
+  ('1:(2,)', '2:(4,)')                    3     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}              -1   {'L': 6}
+  ('1:(3,)', '2:(1,)')                   12     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}              -1   {'L': 6}
+  ('1:(3,)', '2:(2,)')                    9     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}              -1   {'L': 6}
+  ('1:(3,)', '2:(3,)')                    6     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}               0   {'L': 6}
+  ('1:(3,)', '2:(4,)')                    3     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}              -1   {'L': 6}
+  ('1:(4,)', '2:(1,)')                   12     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}              -1   {'L': 6}
+  ('1:(4,)', '2:(2,)')                    9     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}              -1   {'L': 6}
+  ('1:(4,)', '2:(3,)')                    6     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}              -1   {'L': 6}
+  ('1:(4,)', '2:(4,)')                    3     2  7/15        7/15      {-1: 6, 0: 16, 1: 8}               0   {'L': 6}
+
+u : left-right pairs (charges and colour weights adding to zero): 75
+  relative places (left ; right)        n   f f'  share(M!=0)  mean M^2  histogram of M_t                 M_0   joiners W^t a + b (kind: ticks)
+  ('1:(0,)', '1:()')                     15    -4  2/5         2/5       {-1: 8, 0: 18, 1: 4}               0   {'Lbar': 8}
+  ('1:(1,)', '1:()')                     15    -4  2/5         2/5       {-1: 8, 0: 18, 1: 4}              -1   {'Lbar': 8}
+  ('1:(2,)', '1:()')                     15    -4  2/5         2/5       {-1: 8, 0: 18, 1: 4}              -1   {'Lbar': 8}
+  ('1:(3,)', '1:()')                     15    -4  2/5         2/5       {-1: 8, 0: 18, 1: 4}              -1   {'Lbar': 8}
+  ('1:(4,)', '1:()')                     15    -4  2/5         2/5       {-1: 8, 0: 18, 1: 4}              -1   {'Lbar': 8}
+
+P7: no power of the tick carries a left partner onto (plus or minus) its right partner: True
+
+candidates on the pair (angles in units of pi/2):
+  nu  (f1) shares ['2/5', '4/5'] -> ['0.4359', '0.7048'] | (f2) |ff'|/30 ['0'] -> ['0.0000'] | (f3) mean M^2 ['2/5', '4/5'] -> ['0.4359', '0.7048']
+  e   (f1) shares ['3/5'] -> ['0.5641'] | (f2) |ff'|/30 ['3/5'] -> ['0.4097'] | (f3) mean M^2 ['3/5'] -> ['0.5641']
+  d   (f1) shares ['7/15'] -> ['0.4788'] | (f2) |ff'|/30 ['1/15'] -> ['0.0425'] | (f3) mean M^2 ['7/15'] -> ['0.4788']
+  u   (f1) shares ['2/5'] -> ['0.4359'] | (f2) |ff'|/30 ['2/15'] -> ['0.0851'] | (f3) mean M^2 ['2/5'] -> ['0.4359']
+
+== 3b. guide comparison (Particle Data Group values cached in sims/run1926/pdg; guides only) ==
+  e         0.5110 MeV  (e MASS (atomic mass units u))
+  mu      105.6584 MeV  (mu MASS (atomic mass units u))
+  tau    1776.9325 MeV  (tau MASS)
+  u         2.1600 MeV  (u-QUARK MASS)
+  d         4.7000 MeV  (d-QUARK MASS)
+  s        92.9000 MeV  (s-QUARK MASS)
+  c      1272.9000 MeV  (c-QUARK MASS)
+  b      4186.0000 MeV  (b-QUARK MASS)
+  t    172603.5596 MeV  (t-Quark Mass (Direct Measurements))
+  by kind, geometric mean over three generations (MeV): e 45.8, d 122.3, u 780.0 ; generation 1: e 0.511 < u 2.16 < d 4.70 ; generation 3: tau < b < t
+  measured order by kind: nu << e < d < u (geometric means; in generation 1: nu << e < u < d).  Largest ratio t/e = 3.38e+05
+  candidate orders (m in units of pi/2; left and right shown apart where they differ):
+   (a) e_R(0.262) < u_R(0.424) < nu_R(0.436) < d_R(0.476) < nu_L(0.494) < e_L(0.494) < u_L(0.585) < d_L(0.585) < gluon(0.608) < W(1.000)
+   (b) e_R(0.000) < u_R(0.345) < nu_L(0.436) < e_L(0.436) < nu_R(0.436) < d_R(0.436) < u_L(0.521) < d_L(0.521) < gluon(0.608) < W(1.000)
+   (b_event) e_R(0.000) < u_R(0.608) < nu_L(0.705) < e_L(0.705) < d_R(0.753) < u_L(1.000) < d_L(1.000) < nu_R(1.000) < W(1.000) < gluon(1.000)
+   (c) e_R(0.000) < u_R(0.784) < nu_L(0.872) < e_L(0.872) < d_R(0.909) < u_L(0.960) < d_L(0.960) < nu_R(1.000) < W(1.000) < gluon(1.000)
+   (c2) e_R(0.705) < u_R(0.865) < nu_L(0.910) < e_L(0.910) < d_R(0.938) < u_L(0.971) < d_L(0.971) < nu_R(1.000) < W(1.000) < gluon(1.000)
+   (d) e_R(0.705) < u_R(0.865) < nu_L(0.910) < e_L(0.910) < d_R(0.938) < u_L(0.973) < d_L(0.973) < nu_R(1.000) < W(1.000) < gluon(1.000)
+   (f1) u(0.436) < d(0.479) < e(0.564) < nu(0.705)   [largest value per kind; smallest: nu(0.436) < u(0.436) < d(0.479) < e(0.564)]
+   (f2) nu(0.000) < d(0.042) < u(0.085) < e(0.410)   [largest value per kind; smallest: nu(0.000) < d(0.042) < u(0.085) < e(0.410)]
+   (f3) u(0.436) < d(0.479) < e(0.564) < nu(0.705)   [largest value per kind; smallest: nu(0.436) < u(0.436) < d(0.479) < e(0.564)]
+
+== 4. the strength of a coupling as a share ==
+kind           with 6 gluon roots: (ticks with any meeting, share per carrier, sum_c mean M^2) | with 2 W roots | with 12 X roots
+Q              ('1', '2/3', '4') | ('1', '1', '2') | ('1', '1/2', '6')
+u^c            ('1', '2/3', '4') | ('0', '0', '0') | ('1', '2/3', '8')
+d^c            ('1', '2/3', '4') | ('0', '0', '0') | ('1', '1/3', '4')
+L              ('0', '0', '0') | ('1', '1', '2') | ('1', '1/2', '6')
+e^c            ('0', '0', '0') | ('0', '0', '0') | ('1', '1', '12')
+nu^c/singlet   ('0', '0', '0') | ('0', '0', '0') | ('0', '0', '0')
+gluon          ('1', '1', '12') | ('0', '0', '0') | ('1', '2/3', '8')
+W              ('0', '0', '0') | ('1', '1', '8') | ('1', '1', '12')
+X              ('1', '2/3', '4') | ('1', '1', '2') | ('1', '2/3', '14')
+sums over the 240 roots: T3^2 30, Y^2 50, Q^2 80, colour weight^2 120 ;  squared lengths of the vectors (sum/60): T3 1/2, Y 5/6, Q 4/3
+sin^2 theta_W = |t3|^2/|q|^2 = 3/8 ;  |y|^2 = |b|^2/36 = 30/36 = 5/6 ;  so 3/8 = 18/(18 + 30): True
+with a root (squared length 2) as the unit for the strong and the weak carriers: g_s^2 : g_w^2 : e^2 = 1 : 1 : 3/8
+time averages over a day along the tick, by kind: mean q^2, mean T3^2, mean Y^2, mean colour^2, share of ticks with q != 0, with T3 != 0, coloured
+Q             5/18  1/4  1/36  2/3  1  1  1   (kinds visited along the day: 1)
+u^c           4/9  0  4/9  2/3  1  0  1   (kinds visited along the day: 1)
+d^c           1/9  0  1/9  2/3  1  0  1   (kinds visited along the day: 1)
+L             1/2  1/4  1/4  0  1/2  1  0   (kinds visited along the day: 1)
+e^c           1  0  1  0  1  0  0   (kinds visited along the day: 1)
+nu^c/singlet  0  0  0  0  0  0  0   (kinds visited along the day: 1)
+gluon         0  0  0  2  0  0  1   (kinds visited along the day: 1)
+W             1  1  0  0  1  1  0   (kinds visited along the day: 1)
+X             17/18  1/4  25/36  2/3  1  1  1   (kinds visited along the day: 1)
+the dots' energy by ring (mean g^2 = steady + ring 2 + ring 3 + ring 5), by kind:
+  W             steady 0.00000  ring2 1.00000  ring3 0.00000  ring5 0.00000  other 0.0e+00   total 1.00000
+  gluon         steady 0.00000  ring2 0.00000  ring3 0.66667  ring5 0.00000  other 0.0e+00   total 0.66667
+  nu^c/singlet  steady 0.00000  ring2 0.00000  ring3 0.00000  ring5 0.40000  other 0.0e+00   total 0.40000
+  X             steady 0.02778  ring2 0.25000  ring3 0.22222  ring5 0.00000  other 0.0e+00   total 0.50000
+  L             steady 0.01000  ring2 0.25000  ring3 0.00000  ring5 0.24000  other 0.0e+00   total 0.50000
+  Q             steady 0.00111  ring2 0.25000  ring3 0.22222  ring5 0.16000  other 1.1e-16   total 0.63333
+  d^c           steady 0.00444  ring2 0.00000  ring3 0.22222  ring5 0.24000  other 0.0e+00   total 0.46667
+  u^c           steady 0.01778  ring2 0.00000  ring3 0.22222  ring5 0.16000  other 0.0e+00   total 0.40000
+  e^c           steady 0.04000  ring2 0.00000  ring3 0.00000  ring5 0.16000  other 0.0e+00   total 0.20000
+
+== 5. the first atom, as a consequence of candidates (not a result) ==
+  (f2) sin m = 3/5 for the electron pair ; G5: alpha = 1/80 (3/8 of one dot in thirty) : m = 0.6435, tan m = 0.7500, g = pi alpha = 0.03927 : Bohr radius = pi/(g tan m) = 106.7 links  (with m for tan m: 124.3)
+  (f2) sin m = 3/5 for the electron pair ; G5 at the top, unsplit: alpha = 1/30 : m = 0.6435, tan m = 0.7500, g = pi alpha = 0.10472 : Bohr radius = pi/(g tan m) = 40.0 links  (with m for tan m: 46.6)
+  the same candidate sets one link = tan m = 3/4 of the electron's reduced Compton wavelength (2.9e-13 m): see lab notes (dead as an absolute angle)

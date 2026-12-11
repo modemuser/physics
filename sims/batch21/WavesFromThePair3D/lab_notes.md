@@ -1,0 +1,9 @@
+# X3 — WavesFromThePair3D lab notes (pre-run prediction)
+
+## Hypothesis & Prediction (written BEFORE running simulation)
+1. **Binary quadrupole power:** Evolving all 10 components of the symmetric pair field `Psi_{mu nu}` under the 3D discrete wave equation `Box Psi = 4 pi T` with an exact conserved circular-binary stress-energy tensor (moving Gaussians + harmonic tension strut so `d_t T_{0 nu} + d_i T_{i nu} = 0` identically in the continuum), 19-point isotropic finite-difference Laplacian, and radial Sommerfeld outgoing boundary condition `(d_t + d_r + 1/r) Psi = 0`:
+   - `P_FP / P_GR` (`P_GR = (1/5) A:A = (128/5) m^2 R_0^4 Omega^6`) will converge toward `1.00` (within ~1-5% finite-grid / finite-source size `O((k sigma)^2, k R_0)` discretization error) across the 5 quadrupole frequencies `Omega = 0.05..0.09` (`omega = 2 Omega = 0.10..0.18`), scaling cleanly as `Omega^6` (fitted log-log exponent `p ~ 6.0`).
+   - `P_raw / P_FP` will measure `~ 7/6 = 1.1667` (confirming the `+1/6` raw `(0,0)` excess), and dropping `d00` (`P_no00 / P_FP`) will measure `~ 5/6 = 0.8333` (confirming X1/X2).
+2. **Trace cancellation (monopole breathing shell):** For a conserved spherically breathing shell (`T_{00} = nabla^2 f sin(Omega t)`, `T_{0i} = -Omega cos(Omega t) d_i f`, `T_{ij} = -Omega^2 sin(Omega t) f delta_{ij}`), `A_{ij}` is pure trace `(T/3) delta_{ij}`. Fierz–Pauli `P_FP` will vanish toward `0` (`< 10^-2` of `P_raw`), whereas `P_raw` remains finite (`~ (1/9) T^2`).
+3. **Polarisations & extraction convergence:** Along face-on `+z`, `h_+ = Psi_xx - Psi_yy` and `h_x = 2 Psi_xy` will oscillate with equal amplitude (`|h_x|/|h_+| ~ 1.0`) and `~90 deg` phase lag; along edge-on `+x`, `h_x = 2 Psi_yz ~ 0` and `|h_+(x)|/|h_+(z)| ~ 0.5`.
+4. **Null control:** Static non-orbiting binary (`Omega = 0`) yields `P_FP ~ 0`.

@@ -1,0 +1,116 @@
+
+=== KIND e^c (count = 5) ===
+Roots per place: {0: 1, 1: 1, 2: 1, 3: 1, 4: 1}
+Pairwise <r1, r2> (same place, distinct roots): {}
+Pairwise <r1, r2> (different places): {np.int64(1): 10}
+Total 1-per-place 5-tuples tested: 1
+5-tuples whose sum is W-fixed: 1; set kept by W: 1
+All Gram off-diag multiset patterns (count, <sum,sum>):
+  prods=(np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=1, <sum,sum>={np.int64(30): 1}
+All-+1 5-tuples inside e^c: 1
+All-0  5-tuples inside e^c: 0
+  Sample all-+1: <sum,sum>=30, <sum,b_day>=-30, orth_roots=8
+
+=== KIND ebar (count = 5) ===
+Roots per place: {0: 1, 1: 1, 2: 1, 3: 1, 4: 1}
+Pairwise <r1, r2> (same place, distinct roots): {}
+Pairwise <r1, r2> (different places): {np.int64(1): 10}
+Total 1-per-place 5-tuples tested: 1
+5-tuples whose sum is W-fixed: 1; set kept by W: 1
+All Gram off-diag multiset patterns (count, <sum,sum>):
+  prods=(np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=1, <sum,sum>={np.int64(30): 1}
+All-+1 5-tuples inside ebar: 1
+All-0  5-tuples inside ebar: 0
+  Sample all-+1: <sum,sum>=30, <sum,b_day>=30, orth_roots=8
+
+=== KIND u^c (count = 15) ===
+Roots per place: {0: 3, 1: 3, 2: 3, 3: 3, 4: 3}
+Pairwise <r1, r2> (same place, distinct roots): {np.int64(1): 30}
+Pairwise <r1, r2> (different places): {np.int64(0): 60, np.int64(1): 30}
+Total 1-per-place 5-tuples tested: 243
+5-tuples whose sum is W-fixed: 0; set kept by W: 0
+All Gram off-diag multiset patterns (count, <sum,sum>):
+  prods=(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1)) -> count=90, <sum,sum>={np.int64(14): 90}
+  prods=(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=60, <sum,sum>={np.int64(18): 60}
+  prods=(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1)) -> count=60, <sum,sum>={np.int64(16): 60}
+  prods=(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=30, <sum,sum>={np.int64(22): 30}
+  prods=(np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=3, <sum,sum>={np.int64(30): 3}
+All-+1 5-tuples inside u^c: 3
+All-0  5-tuples inside u^c: 0
+  Sample all-+1: <sum,sum>=30, <sum,b_day>=20, orth_roots=8
+
+=== KIND ubar(u) (count = 15) ===
+Roots per place: {0: 3, 1: 3, 2: 3, 3: 3, 4: 3}
+Pairwise <r1, r2> (same place, distinct roots): {np.int64(1): 30}
+Pairwise <r1, r2> (different places): {np.int64(0): 60, np.int64(1): 30}
+Total 1-per-place 5-tuples tested: 243
+5-tuples whose sum is W-fixed: 0; set kept by W: 0
+All Gram off-diag multiset patterns (count, <sum,sum>):
+  prods=(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1)) -> count=90, <sum,sum>={np.int64(14): 90}
+  prods=(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=60, <sum,sum>={np.int64(18): 60}
+  prods=(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1)) -> count=60, <sum,sum>={np.int64(16): 60}
+  prods=(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=30, <sum,sum>={np.int64(22): 30}
+  prods=(np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=3, <sum,sum>={np.int64(30): 3}
+All-+1 5-tuples inside ubar(u): 3
+All-0  5-tuples inside ubar(u): 0
+  Sample all-+1: <sum,sum>=30, <sum,b_day>=-20, orth_roots=8
+
+=== KIND Q (count = 30) ===
+Roots per place: {0: 6, 1: 6, 2: 6, 3: 6, 4: 6}
+Pairwise <r1, r2> (same place, distinct roots): {np.int64(0): 60, np.int64(1): 90}
+Pairwise <r1, r2> (different places): {np.int64(-1): 120, np.int64(0): 180, np.int64(1): 60}
+Total 1-per-place 5-tuples tested: 7776
+5-tuples whose sum is W-fixed: 0; set kept by W: 0
+All Gram off-diag multiset patterns (count, <sum,sum>):
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1)) -> count=1440, <sum,sum>={np.int64(6): 1440}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1)) -> count=1080, <sum,sum>={np.int64(4): 1080}
+  prods=(np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1)) -> count=720, <sum,sum>={np.int64(10): 720}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1)) -> count=720, <sum,sum>={np.int64(2): 720}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)) -> count=720, <sum,sum>={np.int64(2): 720}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1)) -> count=540, <sum,sum>={np.int64(6): 540}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1)) -> count=480, <sum,sum>={np.int64(10): 480}
+  prods=(np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1)) -> count=360, <sum,sum>={np.int64(8): 360}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(1), np.int64(1)) -> count=360, <sum,sum>={np.int64(2): 360}
+  prods=(np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1)) -> count=240, <sum,sum>={np.int64(14): 240}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1)) -> count=240, <sum,sum>={np.int64(8): 240}
+  prods=(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=180, <sum,sum>={np.int64(18): 180}
+  prods=(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1)) -> count=180, <sum,sum>={np.int64(14): 180}
+  prods=(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1)) -> count=120, <sum,sum>={np.int64(16): 120}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=120, <sum,sum>={np.int64(6): 120}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(1), np.int64(1), np.int64(1)) -> count=120, <sum,sum>={np.int64(4): 120}
+  prods=(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=90, <sum,sum>={np.int64(22): 90}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=60, <sum,sum>={np.int64(14): 60}
+  prods=(np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=6, <sum,sum>={np.int64(30): 6}
+All-+1 5-tuples inside Q: 6
+All-0  5-tuples inside Q: 0
+  Sample all-+1: <sum,sum>=30, <sum,b_day>=-5, orth_roots=8
+
+=== KIND Qbar (count = 30) ===
+Roots per place: {0: 6, 1: 6, 2: 6, 3: 6, 4: 6}
+Pairwise <r1, r2> (same place, distinct roots): {np.int64(0): 60, np.int64(1): 90}
+Pairwise <r1, r2> (different places): {np.int64(-1): 120, np.int64(0): 180, np.int64(1): 60}
+Total 1-per-place 5-tuples tested: 7776
+5-tuples whose sum is W-fixed: 0; set kept by W: 0
+All Gram off-diag multiset patterns (count, <sum,sum>):
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1)) -> count=1440, <sum,sum>={np.int64(6): 1440}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1)) -> count=1080, <sum,sum>={np.int64(4): 1080}
+  prods=(np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1)) -> count=720, <sum,sum>={np.int64(10): 720}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1)) -> count=720, <sum,sum>={np.int64(2): 720}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)) -> count=720, <sum,sum>={np.int64(2): 720}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1)) -> count=540, <sum,sum>={np.int64(6): 540}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1)) -> count=480, <sum,sum>={np.int64(10): 480}
+  prods=(np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1)) -> count=360, <sum,sum>={np.int64(8): 360}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(1), np.int64(1)) -> count=360, <sum,sum>={np.int64(2): 360}
+  prods=(np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1)) -> count=240, <sum,sum>={np.int64(14): 240}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1)) -> count=240, <sum,sum>={np.int64(8): 240}
+  prods=(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=180, <sum,sum>={np.int64(18): 180}
+  prods=(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1)) -> count=180, <sum,sum>={np.int64(14): 180}
+  prods=(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1)) -> count=120, <sum,sum>={np.int64(16): 120}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=120, <sum,sum>={np.int64(6): 120}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(1), np.int64(1), np.int64(1)) -> count=120, <sum,sum>={np.int64(4): 120}
+  prods=(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=90, <sum,sum>={np.int64(22): 90}
+  prods=(np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=60, <sum,sum>={np.int64(14): 60}
+  prods=(np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)) -> count=6, <sum,sum>={np.int64(30): 6}
+All-+1 5-tuples inside Qbar: 6
+All-0  5-tuples inside Qbar: 0
+  Sample all-+1: <sum,sum>=30, <sum,b_day>=5, orth_roots=8

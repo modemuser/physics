@@ -1,0 +1,23 @@
+[    7.5 s, 168 MB] rebuilt: 4329 split groups
+[    7.5 s, 168 MB] (c) group 0/4329: transitions 1, ok 1
+[   18.9 s, 168 MB] (c) group 250/4329: transitions 270, ok 270
+[   31.2 s, 168 MB] (c) group 500/4329: transitions 536, ok 536
+[   43.4 s, 168 MB] (c) group 750/4329: transitions 816, ok 816
+[   54.6 s, 168 MB] (c) group 1000/4329: transitions 1086, ok 1086
+[   67.4 s, 168 MB] (c) group 1250/4329: transitions 1359, ok 1359
+[   79.8 s, 169 MB] (c) group 1500/4329: transitions 1633, ok 1633
+[   92.6 s, 169 MB] (c) group 1750/4329: transitions 1915, ok 1915
+[  105.8 s, 169 MB] (c) group 2000/4329: transitions 2188, ok 2188
+[  118.8 s, 169 MB] (c) group 2250/4329: transitions 2454, ok 2454
+[  132.1 s, 169 MB] (c) group 2500/4329: transitions 2727, ok 2727
+[  145.0 s, 169 MB] (c) group 2750/4329: transitions 2997, ok 2997
+[  157.7 s, 169 MB] (c) group 3000/4329: transitions 3263, ok 3263
+[  170.2 s, 169 MB] (c) group 3250/4329: transitions 3526, ok 3526
+[  182.9 s, 169 MB] (c) group 3500/4329: transitions 3784, ok 3784
+[  196.4 s, 169 MB] (c) group 3750/4329: transitions 4048, ok 4048
+[  209.1 s, 169 MB] (c) group 4000/4329: transitions 4302, ok 4302
+[  221.6 s, 169 MB] (c) group 4250/4329: transitions 4557, ok 4557
+[  225.5 s, 169 MB] (c) done
+[  225.5 s, 169 MB] (a') primes done
+[  226.8 s, 169 MB] (b) done
+[  226.8 s, 169 MB] finished

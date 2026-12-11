@@ -1,0 +1,6 @@
+matches_batch29_entrywise=True
+case=one_4X: rank=24, null=16, L0_proj_rk=4, Lb0_proj_rk=4, pure_L0_null=4, detS=1
+case=tri_12_13_23: rank=26, null=14, L0_proj_rk=4, Lb0_proj_rk=4, pure_L0_null=3, detS=2916
+case=tri_12_13_23_plus_4X: rank=34, null=6, L0_proj_rk=2, Lb0_proj_rk=2, pure_L0_null=1, detS=244168162889062500
+case=two_disj_12_34: rank=32, null=8, L0_proj_rk=2, Lb0_proj_rk=2, pure_L0_null=2, detS=3782285936100000000
+case=all_ten_primes: rank=36, null=4, L0_proj_rk=2, Lb0_proj_rk=2, pure_L0_null=0, detS=2185386899477280853687403026825139596354276416

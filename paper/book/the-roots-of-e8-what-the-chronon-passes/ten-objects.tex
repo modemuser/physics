@@ -1,0 +1,60 @@
+\section{Ten objects: the turn as the permutation (5)(3)(2) and every root as a choice of objects}\label{ten-objects}
+
+The tick permutes things, and the things can be counted. We show that on the eight objects of the one $A_7$ the tick keeps it is the permutation $(5)(3)$, that every root of E8 is a choice among these objects, and that with the still five's own objects the tick is the permutation $(5)(3)(2)$ of ten. We then carry this to the eight links of E16, and say plainly what does not come out: the generations.
+
+\paragraph{Eight objects}
+The tick $W$ keeps one cut of type $A_7 + A_1$ (the section 'Cuts of E8'): eight objects $e_1, \dots, e_8$ with $\langle e_i, e_j\rangle = \delta_{ij} - \tfrac18$ and $\sum_i e_i = 0$, and the root $\pm\gamma$.
+
+On the eight objects $W$ is the permutation
+
+\[W = (5)(3):\]
+
+a $5$-cycle on five of them and a $3$-cycle on the other three; $\gamma$ pairs to nought with every object \mk{CRY-1049}.
+
+The day vector pairs with them as
+
+\[\langle b, e_i\rangle = \tfrac32 \ \ (\text{the five}), \qquad \langle b, e_i\rangle = -\tfrac52 \ \ (\text{the three}), \qquad \langle b, b\rangle = 5\cdot\tfrac94 + 3\cdot\tfrac{25}4 = 30,\]
+
+exact \mk{C CRY-1049}, and Lean for the outward order \mk{L CRY-1076}.
+
+The steps $e_i - e_j$ among the five are the $20$ roots of the clock of five's $A_4$ and those among the three are the $6$ roots of the clock of three's $A_2$. The five and the three are the two clocks of the section 'Three clocks', and the day vector is the one direction, up to scale, that both cycles fix among vectors of sum nought.
+
+\paragraph{Every label is a choice of objects}
+Every root of E8 is read on the eight objects, and the reading has one rule: the root is a choice of objects. A step is a choice of two, a four-sum a choice of four, and an odd root a pair with a half of $\gamma$. In the tick's own labels (the level along $\gamma$ is twice the weak isospin) the dictionary is \mk{CRY-1049, CRY-1047}:
+
+\begin{center}\begin{tabular}{p{0.5\linewidth}ll}\hline
+choice of objects & roots & kind \\ \hline
+step within the five, $e_i - e_j$ & 20 & $\nu^c$ \\
+step within the three & 6 & gluons \\
+step between the three and the five, both signs & 15 + 15 & $u^c$ and its conjugate \\
+four of the five, and the conjugate & 5 + 5 & $e^c$ \\
+three of the five and one of the three, and the conjugate & 30 + 30 & $d^c$ \\
+$\pm\gamma$ & 2 & $W$ \\
+pair within the five, $\pm(e_i + e_j) \pm \tfrac12\gamma$ & 40 & $L$ and its conjugate \\
+pair of one of the five with one of the three & 60 & $Q$, the two levels being the doublet, and its conjugate \\
+pair within the three & 12 & $X$ and its conjugate \\
+\hline\end{tabular}\end{center}
+
+The even roots are $128 = 56 + 70 + 2$ and the odd roots $112$, in all $240$. The odd rows are the pairs of objects, each with two signs and two levels, $10 \times 4$, $15 \times 4$ and $3 \times 4$, \mk{CRY-1047}. That these choices carry these names is a reading of the tick's own labels (section 'Three and a fourth') \mk{R CRY-978}; it is exact, and a Lean theorem for the outward order, that every one of the $240$ roots is one of these choices once: $56$ steps $e_i - e_j$ and $70$ fours $e_S$ for $\langle\alpha,\gamma\rangle = 0$, the $112$ odd roots $s(e_i + e_j) + \tfrac\epsilon2\gamma$ with $s, \epsilon = \pm1$ for $\langle\alpha,\gamma\rangle = \pm1$, and $\pm\gamma$, with the counts by five and three of the table \mk{CRY-1077}. The kind counts are those of the choice of objects, so agreement with the counts of kinds found earlier is not an independent check of the names.
+
+\paragraph{Ten objects}
+The still five has objects of its own, a three and a two, and the turning five has five. With the ten, all $240$ roots are read as
+
+\[240 = 20 + 20 + 200,\]
+
+the $20$ roots of the turning $A_4$, the $20$ of the still $A_4$, and $200$ each of which is an object of one five together with a pair of the other. The eight objects of the cut above are the five and the three, and $\gamma$ is the difference of the two. $W$ acts on all of it as the permutation of ten objects
+
+\[W = (5)(3)(2),\]
+
+a $5$-cycle, a $3$-cycle and a transposition: the three clocks of orders $5$, $3$ and $2$ \mk{CRY-1049, CRY-975}. The permutation of the ten has order $30$ and induces $W$ on all $240$ roots, as a Lean theorem for the outward order \mk{CRY-1078}; the reading of the $200$ as multiplets beyond the count is not in Lean. In all $256$ orders the tick has the same shape (order $30$, one stable $A_7$ among the $36$ with cycles $15, 15, 5, 1$, $(5)(3)$ on the eight objects and $(5)(3)(2)$ on the ten, the same pairings of $b$); only the position of $\theta$ splits the orders, and the split ($96/160$ or $128/128$) depends on the sign convention for $b$, so there is no convention-free `two classes' (computed \mk{C CRY-1100}). That all $256$ turns have one shape was expected, since they are conjugate \mk{CRY-1039}; the Lean files are for one order.
+
+\paragraph{Carried to eight links}
+At E16 there are eight null links. The map from labels to amplitudes on the links of the section on eight links, with $\gamma$ in the place of $\theta$, sends the eight objects to the eight links and is equivariant, though only trivially, since the gain of the tick on the $126$ roots orthogonal to $\gamma$ is zero and the links decouple there; for the version with $\theta$ the map is an isometry (Lean) but is not equivariant, $W(E_7)$ meeting that $E_7$ in only $72$ of its $126$ roots, and the map failing on $40$ of them \mk{CRY-1092, CRY-1094}: $W$ is again $(5)(3)$, now on links. The seventy ways to cut the eight links into four and four move in rings of $5, 5, 15, 15, 15, 15$ and none is kept; the fixed direction is the image of $b$, with $\tfrac32$ on five links and $-\tfrac52$ on three, norm $30$ \mk{CRY-1049}. The tick at E16 is five links against three, a $5 + 3$ that is not a $3 + 1$ of space and time; what that means for the cut of three of space and one of time that the tick never keeps is open.
+
+\paragraph{What does not come out}
+Three things do not come out. The three $27$s of the $E_6$ are the three colours, not three families, in both labellings \mk{CRY-1049}. In the older labels the same unique $A_7$ exists and its dictionary is computed, but it is not a clean one: the fourth generation is carried by the three objects (all twelve pairs within the three belong to it) and the other three generations are spread over the five and the pairs of five with three. And the generation of a root in the older labels is not a function of any one of eleven features of the tick's dictionary that were tried; an old sixteen shares at most three of its sixteen roots with a sixteen of the tick's own frame of the same hand, and four with a conjugate sixteen \mk{CRY-1049, CRY-1054}. Generations do not come out of the ten objects; that is a failed expectation, and we state it as one. The nearest a statement comes is that the four generations of the tick's own frame need a $U(1)$, $Y_A/5 - c_m$, that marks two adjacent objects of the five turning ones ($m = 1$ and $2$, both with sign $-$), not one as first stated: over the $60$ conjugators each of the five objects is marked $24$ times, the sign $+$ never works and none of the five still objects does \mk{CRY-1054, CRY-1093} (computed; the centraliser of $W$ has order $60$, not $30$).
+
+\paragraph{How this stands}
+Everything above is computed exactly in the tick's own labels, which are a reading. The eight objects, the dictionary of roots and the ten objects are also Lean theorems for the outward order of the reflections \mk{CRY-1076, CRY-1077, CRY-1078}; the dictionary's names are a reading, the other $255$ orders, the carrying to eight links and the anomaly-free mark of two objects are computed. The Lean facts under it are those of the previous section and the two fives of the section 'Three clocks'.
+
+Not shown: why the tick is the permutation $(5)(3)(2)$ of its ten objects and not another; generations; the meaning of a $5 + 3$ of links; any identification of the dictionary of the tick's own frame with the one of the older labels beyond the count of kinds.

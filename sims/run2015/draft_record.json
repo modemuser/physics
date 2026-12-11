@@ -1,0 +1,25 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-06",
+ "kind": "result",
+ "rung": "Mixing between generations",
+ "rests": [],
+ "origin": "ours",
+ "status": "computed",
+ "open_class": "lead",
+ "weight": "major",
+ "runs": [
+  2015
+ ],
+ "see": [
+  "CRY-1774",
+  "CRY-1772",
+  "CRY-1771",
+  "CRY-1193",
+  "CRY-1751"
+ ],
+ "title": "Canonical c_8 complex structure J on R^8 (and E_13 quarter turn J_13) lifts plain 5-2 up rank to 3, splits lepton from down, and turns on J_CKM != 0 across 8,087 of 9,297 evaluations, invariant under g_8",
+ "statement": "Run 2015 (sims/run2015/run.py), exact arithmetic in Q[u]/<u^8 - 7u^6 + 14u^4 - 8u^2 + 1> (u = 2 cos(pi/30), u^2 - 2 = t), Q(phi) (phi^2 = phi + 1), Q(lambda_n), and SymPy Rationals, with 70-dps mpmath for complex Hermitian eigensystems and CKM V = U_L^dagger D_L across standard and bipartite Coxeter orders, both fixed and g_8-conjugated labels, tick's five places (plain 5-2, all 10 joining pairs) and older 4 copies (4x4 and four 3x3 subtables), with E_W / -alpha_2 weak-doublet row alignment. STRUCTURE. (1) J = sum_{m in {1,7,11,13}} ((c_8 - c_8^-1)/s_m(u)) Pi_m satisfies J^2 = -I_8, c_8 J = J c_8, J^T C_8 J = C_8, and C_8 J = -(C_8 J)^T; for O in {I, K_8^-1, I-K_8^-1, Pi_A, Pi_B}, h_O(a,b) = <a, O b> + i <a, O J b> is strictly Hermitian. E_13's quarter turn J_13 = c_13^2 satisfies J_13^2 = -I on Phi_8 with skew-symmetric Q_{13,J13} of matrix denom 7; E_9's Phi_3 gives Q_{9,3} (denom 3) and skew-symmetric Q_{9,3J} (denom 1). (2) Under the unique g_8 in W(E_8) (det = -1) sending (c_{8,std}, W_std, b_std) -> (c_{8,bip}, W_bip, +b_bip), g_8^T Q_{N,bip} g_8 = Q_{N,std} holds identically for N = 9, 13, 18, 25 (and Q_{13,J13}), making all 23 operators and 55 multi-storey combinations 100% invariant between standard and g_8-conjugated bipartite labels (whereas fixed labels break invariance on 22/23 operators). (3) On plain 5-2, h_I alone lifts single-colour up to rank 3 on 10/10 pairs, splits lepton = down on 9/10 pairs, and gives exact nonzero det(-i[G_U, G_D]) = 20774912/3796875 u^7 - ... = +3.2740183 in Q[u] (and 9316270080/13841287201 for h_{13,J13} in Q); 10/10 pairs have J_CKM != 0 for h_I, h_{K_8^-1}, h_{I-K_8^-1}, h_{Q13..25} (|J| in [3.31e-4, 6.97e-2]), and 9/10 for h_{13,J13}, while h_{9,Phi3} stays rank 2 (0/10) and gives J_CKM = 0 (and vanishes on leptons). Coherent e^{2pi i/3} colour summation along W^10 (or s_1 s_3 in old_label) turns on J_CKM != 0 (10/10) even on real operators (K_8^-1, Q_{13..25}). In older 4x4/3x3, h_O breaks 4x4 equal pairs, lifts 3x3 subtables 4/4, and gives J_CKM != 0 on 4/4. READING (guides: sims/run1926/pdg/*.json, notes/literature/pdg-ckm-2026.md, MZ_MEM of sims/run1875/run.py). (4) Multi-storey lambda_N leg weights pull |J_CKM| from O(1e-2) into the 1e-5 window (444/8087 nonzero-J cases are hierarchical |V_ub| < |V_cb| < |V_us|, |J| in [1e-6, 1e-3]), closest at 1.59x max factor (plain 5-2 std/bip_g8 Q18 dist_sqrt_ten P=34 trace_wide: |V| = (0.1417, 0.0667, 0.00427), J = +3.84e-5), and hit 120 PDG (best 1.068x) and 129 M_Z (best 1.012x) down-quark ratios within 1.3x, while up (best 1.392x) and lepton (best 1.315x) miss <= 1.3x (0 simultaneous 9-fermion passes). NOT shown: simultaneous 9-fermion mass and PDG CKM pass; Class C with h_O; Lean.",
+ "open": "Test Class C (1+2 mirror placements of CRY-1774) combined with h_O(a,b) = <a, O b> + i <a, O J b>, and test whether free Higgs amounts (a,b,c,v) in plain 5-2 with Q_18/K_8^-1 and J simultaneously achieve PDG/M_Z mass hierarchies and hierarchical J_CKM ~ 3e-5. Not Lean."
+}

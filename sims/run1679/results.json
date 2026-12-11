@@ -1,0 +1,414 @@
+{
+ "forms": {
+  "Q_E_minus_formula": "0",
+  "Q_W_minus_sumsq_minus_T2half": "0",
+  "QW_minus_QE_minus_T2half": "0",
+  "sumsq_minus_x2_minus_T2over4": "0",
+  "G_W_from_s_equals_1_minus_J_half": true,
+  "G_W_equals_minus_S": true,
+  "G_W_sq_is_1": true,
+  "S_sq": true,
+  "S_isometry_of_GE": true,
+  "S_isometry_of_GW": true,
+  "GW_equals_half_GE_plus_half_identity": true,
+  "det_GE": -3,
+  "det_GW": "-1",
+  "sum_s_a_s_b": "Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]])",
+  "v_E": "sqrt(3)/2",
+  "c_walk": "1/2"
+ },
+ "general_d": {
+  "1": {
+   "sigma": 1.0,
+   "speed_of_link": 1.0,
+   "c_pred": 1.0,
+   "c_numeric_axis": 0.9999999999921686,
+   "c_numeric_diag": 0.9999999999921686,
+   "ratio_link_over_c": 1.0000000000078315,
+   "sqrt_d": 1.0,
+   "isotropic_second_moment_err": 0.0,
+   "hull_inradius": 1.0,
+   "hull_circumradius": 1.0,
+   "links_gram_offdiag": -1.0
+  },
+  "2": {
+   "sigma": 1.0,
+   "speed_of_link": 1.0,
+   "c_pred": 0.7071067811865476,
+   "c_numeric_axis": 0.7071067736720439,
+   "c_numeric_diag": 0.7071067738290532,
+   "ratio_link_over_c": 1.4142135774021025,
+   "sqrt_d": 1.4142135623730951,
+   "isotropic_second_moment_err": 1.1102230246251565e-16,
+   "hull_inradius": 0.8660254037844387,
+   "hull_circumradius": 1.0,
+   "links_gram_offdiag": -0.5000000000000001
+  },
+  "3": {
+   "sigma": 0.75,
+   "speed_of_link": 0.8660254037844386,
+   "c_pred": 0.5,
+   "c_numeric_axis": 0.49999999525127037,
+   "c_numeric_diag": 0.4999999970276272,
+   "ratio_link_over_c": 1.7320508240189594,
+   "sqrt_d": 1.7320508075688772,
+   "isotropic_second_moment_err": 1.6653345369377348e-16,
+   "hull_inradius": 0.49999999999999983,
+   "hull_circumradius": 0.8660254037844385,
+   "links_gram_offdiag": -0.25000000000000006
+  },
+  "4": {
+   "sigma": 1.0,
+   "speed_of_link": 1.0,
+   "c_pred": 0.5,
+   "c_numeric_axis": 0.4999999921426457,
+   "c_numeric_diag": 0.49999999502922565,
+   "ratio_link_over_c": 2.0000000314294177,
+   "sqrt_d": 2.0,
+   "isotropic_second_moment_err": 1.3877787807814457e-16,
+   "hull_inradius": 0.5590169943749473,
+   "hull_circumradius": 1.0000000000000002,
+   "links_gram_offdiag": -0.25
+  },
+  "5": {
+   "sigma": 1.0,
+   "speed_of_link": 1.0,
+   "c_pred": 0.4472135954999579,
+   "c_numeric_axis": 0.44721358917890425,
+   "c_numeric_diag": 0.44721359190969195,
+   "ratio_link_over_c": 2.2360680091050584,
+   "sqrt_d": 2.23606797749979,
+   "isotropic_second_moment_err": 5.551115123125783e-17,
+   "hull_inradius": 0.4472135954999578,
+   "hull_circumradius": 1.0,
+   "links_gram_offdiag": -0.19999999999999998
+  }
+ },
+ "group_velocity": {
+  "samples": 2000000,
+  "max_L2_link_space": 0.4999919775458994,
+  "max_L1_link_space": 0.9999761077562503,
+  "max_speed_x": 0.49996291783242186,
+  "max_u": 0.9999761077562503,
+  "max_u2_plus_4v2": 0.9999679104410368,
+  "jensen_mean_abs_sin_le_sin_omega_viol": 0,
+  "fraction_speed_above_0p5": 0.0,
+  "axis_k=(0.7,0,0)_nu=0": [
+   0.3500000000000001,
+   [
+    0.49999999999999983,
+    0.0,
+    0.0
+   ],
+   -0.0
+  ],
+  "diag_k=(.3,.3,.3)_nu=0": [
+   0.25883006573891276,
+   [
+    0.2854093605473517,
+    0.2854093605473518,
+    0.2854093605473517
+   ],
+   0.013038557966215725
+  ],
+  "optimised_max_speed_x": 0.5000000000448046
+ },
+ "reach": {
+  "cube_steps_inradius": 0.5,
+  "cube_steps_circumradius": 0.8660254037844386,
+  "tetra_inradius": 0.2886751345948129,
+  "tetra_circumradius": 0.8660254037844386,
+  "reach_t6_inradius_per_tick": 0.5,
+  "reach_t6_circumradius_per_tick": 0.8660254037844387,
+  "reach_t6_n_points": 343,
+  "forward_only_t6_inradius_per_tick": 0.28867513459481287,
+  "forward_only_t6_circ_per_tick": 0.8660254037844387,
+  "tetra_inradius_expected": 0.28867513459481287,
+  "sixteen_cell_inradius": 0.5,
+  "sixteen_cell_circumradius": 1.0
+ },
+ "real_space_4D": [
+  {
+   "t": 4,
+   "rms_euclid_over_t": 0.3779644730092272,
+   "r99_euclid_over_t": 0.7071067811865476,
+   "rms_x_over_t": 0.32732683535398854,
+   "r99_x_over_t": 0.6123724356957945,
+   "frac_beyond_t_over_2_plus": 0.11646683135506417,
+   "rms_T_over_t": 0.3779644730092272
+  },
+  {
+   "t": 7,
+   "rms_euclid_over_t": 0.38714777173505005,
+   "r99_euclid_over_t": 0.6226998490772392,
+   "rms_x_over_t": 0.3352798053410924,
+   "r99_x_over_t": 0.5486532677049005,
+   "frac_beyond_t_over_2_plus": 0.08603228246160685,
+   "rms_T_over_t": 0.38714777173505005
+  },
+  {
+   "t": 10,
+   "rms_euclid_over_t": 0.3826232271230109,
+   "r99_euclid_over_t": 0.5830951894845301,
+   "rms_x_over_t": 0.3313614347665105,
+   "r99_x_over_t": 0.5385164807134504,
+   "frac_beyond_t_over_2_plus": 0.012166663817336852,
+   "rms_T_over_t": 0.3826232271230109
+  },
+  {
+   "t": 13,
+   "rms_euclid_over_t": 0.38422066134290583,
+   "r99_euclid_over_t": 0.5493406483494501,
+   "rms_x_over_t": 0.3327448533818141,
+   "r99_x_over_t": 0.5259536281222055,
+   "frac_beyond_t_over_2_plus": 0.009084104961927728,
+   "rms_T_over_t": 0.38422066134290583
+  },
+  {
+   "t": 16,
+   "rms_euclid_over_t": 0.3828866746651376,
+   "r99_euclid_over_t": 0.5376453291901642,
+   "rms_x_over_t": 0.3315895870305568,
+   "r99_x_over_t": 0.5191639914323797,
+   "frac_beyond_t_over_2_plus": 0.007296956142393954,
+   "rms_T_over_t": 0.3828866746651376
+  },
+  {
+   "t": 19,
+   "rms_euclid_over_t": 0.38357770991199874,
+   "r99_euclid_over_t": 0.5341521876364326,
+   "rms_x_over_t": 0.332188041109249,
+   "r99_x_over_t": 0.5068779022173217,
+   "frac_beyond_t_over_2_plus": 0.002573198506761529,
+   "rms_T_over_t": 0.3835777099119988
+  },
+  {
+   "t": 21,
+   "rms_euclid_over_t": 0.3833055160937907,
+   "r99_euclid_over_t": 0.5281207860194961,
+   "rms_x_over_t": 0.3319523143479277,
+   "r99_x_over_t": 0.50563715670465,
+   "frac_beyond_t_over_2_plus": 0.0018917800971102851,
+   "rms_T_over_t": 0.3833055160937907
+  }
+ ],
+ "body_on_E12_null_link": [
+  {
+   "nu": 0.05,
+   "omega": 0.10000000000000057,
+   "v": [
+    0.2499999999999986,
+    0.2499999999999986,
+    0.2499999999999986
+   ],
+   "u": 0.4999999999999971,
+   "I": 0.9999999999999888,
+   "v_over_s1": 0.4999999999999972,
+   "beta": 0.8660254037844338,
+   "gamma": 1.9999999999999667,
+   "u_pred_1_over_gamma": 0.5000000000000083
+  },
+  {
+   "nu": 0.1,
+   "omega": 0.2,
+   "v": [
+    0.25,
+    0.25,
+    0.25
+   ],
+   "u": 0.49999999999999994,
+   "I": 1.0,
+   "v_over_s1": 0.5,
+   "beta": 0.8660254037844386,
+   "gamma": 1.9999999999999996,
+   "u_pred_1_over_gamma": 0.5
+  },
+  {
+   "nu": 0.2,
+   "omega": 0.39999999999999997,
+   "v": [
+    0.25000000000000006,
+    0.25000000000000006,
+    0.25000000000000006
+   ],
+   "u": 0.5000000000000001,
+   "I": 1.0000000000000004,
+   "v_over_s1": 0.5000000000000001,
+   "beta": 0.8660254037844388,
+   "gamma": 2.0000000000000013,
+   "u_pred_1_over_gamma": 0.49999999999999967
+  },
+  {
+   "nu": 0.4,
+   "omega": 0.8000000000000002,
+   "v": [
+    0.25,
+    0.25,
+    0.25
+   ],
+   "u": 0.4999999999999999,
+   "I": 0.9999999999999999,
+   "v_over_s1": 0.5,
+   "beta": 0.8660254037844386,
+   "gamma": 1.9999999999999996,
+   "u_pred_1_over_gamma": 0.5
+  }
+ ],
+ "at_rest": {
+  "omega": 0.30000000000000016,
+  "u": 0.9999999999999994,
+  "v": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "QE_along_free_body_worldline": {
+  "formula": "Q_E = |dx|^2 - (3/4) dT^2 with dT^2 = dt^2 - 4|dx|^2 on shell => Q_E/dt^2 = 4|v|^2 - 3/4; null at |v| = sqrt3/4 = (sqrt3/2) c, gamma = 2",
+  "null_speed": 0.4330127018922193,
+  "beta_null": 0.8660254037844386,
+  "gamma": 2.0
+ },
+ "pairs": {
+  "12": {
+   "s_i_plus_s_j": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "QE_sum": -2.0,
+   "QW_sum": 0.0,
+   "QE_diff": 2.0,
+   "QW_diff": 2.0,
+   "det_pair_gram_E": -1.0,
+   "det_pair_gram_W": 0.0
+  },
+  "13": {
+   "s_i_plus_s_j": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "QE_sum": -2.0,
+   "QW_sum": 0.0,
+   "QE_diff": 2.0,
+   "QW_diff": 2.0,
+   "det_pair_gram_E": -1.0,
+   "det_pair_gram_W": 0.0
+  },
+  "14": {
+   "s_i_plus_s_j": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "QE_sum": -2.0,
+   "QW_sum": 0.0,
+   "QE_diff": 2.0,
+   "QW_diff": 2.0,
+   "det_pair_gram_E": -1.0,
+   "det_pair_gram_W": 0.0
+  },
+  "23": {
+   "s_i_plus_s_j": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "QE_sum": -2.0,
+   "QW_sum": 0.0,
+   "QE_diff": 2.0,
+   "QW_diff": 2.0,
+   "det_pair_gram_E": -1.0,
+   "det_pair_gram_W": 0.0
+  },
+  "24": {
+   "s_i_plus_s_j": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "QE_sum": -2.0,
+   "QW_sum": 0.0,
+   "QE_diff": 2.0,
+   "QW_diff": 2.0,
+   "det_pair_gram_E": -1.0,
+   "det_pair_gram_W": 0.0
+  },
+  "34": {
+   "s_i_plus_s_j": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "QE_sum": -2.0,
+   "QW_sum": 0.0,
+   "QE_diff": 2.0,
+   "QW_diff": 2.0,
+   "det_pair_gram_E": -1.0,
+   "det_pair_gram_W": 0.0
+  }
+ },
+ "axis_projection": {
+  "0": {
+   "plus": [
+    1,
+    2
+   ],
+   "minus": [
+    3,
+    4
+   ],
+   "proj_link_T_and_x": [
+    1,
+    0.5
+   ],
+   "null_for_c": 0.5
+  },
+  "1": {
+   "plus": [
+    1,
+    3
+   ],
+   "minus": [
+    2,
+    4
+   ],
+   "proj_link_T_and_x": [
+    1,
+    0.5
+   ],
+   "null_for_c": 0.5
+  },
+  "2": {
+   "plus": [
+    1,
+    4
+   ],
+   "minus": [
+    2,
+    3
+   ],
+   "proj_link_T_and_x": [
+    1,
+    0.5
+   ],
+   "null_for_c": 0.5
+  }
+ },
+ "zigzag": {
+  "x_after_4_ticks": [
+   2.0,
+   0.0,
+   0.0
+  ],
+  "T_after_4": 0,
+  "speed": 0.5
+ },
+ "angles_from_T_axis_deg": {
+  "link": 59.99999999999999,
+  "QE_null": 60.00000000000001,
+  "QW_null": 45.0,
+  "walk_light_at_T0": 90.0
+ }
+}

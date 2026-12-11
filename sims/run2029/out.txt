@@ -1,0 +1,30 @@
+Baseline run2026 repro: 2.5875x | setup 0.10s
+Screened 4 anchors <=1.85x PMNS in 0.92s | best PMNS=1.404x (I+13J13 P=14)
+Sweep A (continuous 7-param Dw/Lw) done in 1.45s | best cont=2.3143x
+
+=== TOP 5 CONTINUOUS (7 params vs 16 PDG obs) ===
+  max16=2.3143x | I+13J13 h_mir_root lr=max_place none P=4X bg orb=none U_c0 Dw/Lw | worst=tau/mu(2.31x) | ex=[np.float64(-18.343), np.float64(-10.029), np.float64(-21.709), np.float64(-2.855), np.float64(-12.033), np.float64(-24.376), np.float64(9.106)]
+  max16=2.3153x | K8inv uniform lr=max_place s20_bracket P=4X Schur10_eig0 orb=sech2 U_c0 Dw/Lw | worst=c/u(2.32x) | ex=[np.float64(-24.188), np.float64(-14.096), np.float64(-27.246), np.float64(-2.793), np.float64(-8.417), np.float64(-25.559), np.float64(3.566)]
+  max16=2.3166x | K8inv uniform lr=max_place s20_bracket P=4X Schur10_eig0 orb=N U_c0 Dw/Lw | worst=tau/b(2.32x) | ex=[np.float64(-24.76), np.float64(-14.35), np.float64(-18.668), np.float64(-3.054), np.float64(-21.341), np.float64(-25.903), np.float64(3.059)]
+  max16=2.3596x | I+13J13 h_mir_root lr=max_place none P=4X bg orb=sech2 U_c0 Dw/Lw | worst=tau/mu(2.36x) | ex=[np.float64(-18.314), np.float64(-9.994), np.float64(-14.678), np.float64(-2.83), np.float64(-27.597), np.float64(-24.343), np.float64(9.083)]
+  max16=2.4183x | I+13J13 h_mir_root lr=max_place none P=4X bg orb=N U_c0 Dw/Lw | worst=Vub(2.42x) | ex=[np.float64(-19.002), np.float64(-10.058), np.float64(-14.492), np.float64(-3.647), np.float64(-15.865), np.float64(-24.96), np.float64(9.357)]
+
+=== TOP 5 PURE INTEGER lambda_38 ===
+  PDG=2.3160x MZ=3.2966x | K8inv uniform lr=max_place s20_bracket P=4X Schur10_eig0 orb=N U_c0 Dw/Lw | worst=tau/b(2.32x) | int_ex=[-24, -14, -17, -4, -21, -25, 3]
+  PDG=2.4142x MZ=2.9450x | K8inv uniform lr=max_place s20_bracket P=4X Schur10_eig0 orb=sech2 U_c0 Dw/Lw | worst=b/s(2.41x) | int_ex=[-23, -14, -26, -3, -9, -26, 3]
+  PDG=2.4214x MZ=2.7227x | I+13J13 h_mir_root lr=max_place none P=4X bg orb=N U_c0 Dw/Lw | worst=Vub(2.42x) | int_ex=[-19, -10, -12, -4, -18, -26, 9]
+  PDG=2.4302x MZ=2.9675x | K8inv uniform lr=max_place s20_bracket P=4X Schur10_eig0 orb=none U_c0 Dw/Lw | worst=|J_CKM|(2.43x) | int_ex=[-23, -14, -17, -2, -24, -25, 3]
+  PDG=2.5875x MZ=3.0173x | K8inv uniform lr=max_place s20_bracket P=4X bg orb=sech2 U_c0 Dw/Lw | worst=b/s(2.59x) | int_ex=[-19, -10, -26, -17, -31, -22, 5]
+  Best integer 16-obs detail: {'c/u': '927.9(1.57x)', 't/c': '242(1.78x)', 's/d': '24.51(1.24x)', 'b/s': '19.76(2.28x)', 'mu/e': '92.46(2.24x)', 'tau/mu': '27.08(1.61x)', 'b/t': '0.03541(1.46x)', 'tau/b': '0.1833(2.32x)', 'Vus': '0.2006(1.12x)', 'Vcb': '0.06919(1.65x)', 'Vub': '0.005599(1.49x)', '|J_CKM|': '6.441e-05(2.04x)', 's2_12': '0.2822(1.09x)', 's2_23': '0.29(1.84x)', 's2_13': '0.01742(1.25x)', 'r21/31': '0.04267(1.42x)'}
+
+=== TOP 3 L0[P] COMPLEX PHASE ===
+  max16=2.3160x | K8inv P=4X orb=N U_c0 th=0.0 ex=[-24, -14, -17, -4, -21, -25, 3]
+  max16=2.4142x | K8inv P=4X orb=sech2 U_c0 th=1.745 ex=[-23, -14, -26, -3, -9, -26, 3]
+  max16=2.4214x | I+13J13 P=4X orb=N U_c0 th=3.316 ex=[-19, -10, -12, -4, -18, -26, 9]
+
+=== TOP 3 2-OP BLEND ===
+  max16=1.8874x | K8inv+0.5*25_J25 P=4X Schur10_eig0 orb=N U_c0 Dw/Lw worst=b/s(1.89x)
+  max16=2.2327x | K8inv+0.2*Q18_skew P=4X Schur10_eig0 orb=N U_c0 Dw/Lw worst=Vcb(2.23x)
+  max16=2.2384x | K8inv+0.2*25_J25 P=4X Schur10_eig0 orb=sech2 U_c0 Dw/Lw worst=b/s(2.24x)
+
+Elapsed: 1.84s

@@ -1,0 +1,13 @@
+grid 161 x 81 = 13041 slopes; cells with chi^2 < 4: 0, < 9: 3, < 16: 3, < 50: 3
+grid local minima (chi^2, Re c, Im c, branches):
+   4.947 -0.01 0.25 +++-++
+   7.551 0.03 0.28 --++-+
+   52.067 0.04 0.31 --++-+
+   54.848 -0.03 0.24 -++-++
+refined over c (6 fitted numbers):
+   c = -0.01099+0.25245i (|c| 0.25269, arg 1.61429): chi^2 2.4501, branches +++,-++; residuals [ 0.04 -0.25  0.12  0.53  0.11  0.46  1.11 -0.8 ]; |V| 0.2244 0.0414 0.00404 J -2.959e-05; A_u^2 2.9708 A_d^2 2.3230
+      electron with p = 1: log errors (e/tau, mu/tau) [ 1.7687 -0.1666], Q 0.65698; with p from Koide's Q (p = 0.8930): log errors [-2.1034   0.12342], lowest eigenvalue 0.0140
+   c = +0.02977+0.28426i (|c| 0.28581, arg 1.46645): chi^2 1.1015, branches +-+,+-+; residuals [ 0.06  0.31 -0.28 -0.81 -0.11  0.33 -0.15  0.35]; |V| 0.2242 0.0412 0.00379 J -3.134e-05; A_u^2 4.9207 A_d^2 3.8397
+      electron with p = 1: log errors (e/tau, mu/tau) [ 3.2329 -0.3165], Q 0.62789; with p from Koide's Q (p = 0.8164): log errors [-5.40694  0.20094], lowest eigenvalue -0.0027
+   c = -0.02718+0.23608i (|c| 0.23764, arg 1.68541): chi^2 44.0634, branches -++,-++; residuals [ 0.37  2.57  0.7   3.46  1.11 -4.56  0.06 -1.66]; |V| 0.2256 0.0356 0.00383 J +2.834e-05; A_u^2 2.9992 A_d^2 2.4141
+      electron with p = 1: log errors (e/tau, mu/tau) [ 0.1519 -0.1261], Q 0.67675; with p from Koide's Q (p = 0.9306): log errors [-0.78108  0.06169], lowest eigenvalue 0.0273

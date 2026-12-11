@@ -1,0 +1,11 @@
+{
+   "status_code":    200,
+   "status_message":   "OK",
+   "request_timestamp":    "2026-12-07 01:36:44 PST",
+   "request_url":    "https://pdgapi.lbl.gov/info",
+   "edition":    "2026",
+   "about":    "For further information see https://pdg.lbl.gov/api",
+   "data_release_timestamp":    "2026-05-30 13:41:24 PDT",
+   "citation":    "F. Takahashi <i>et al.</i> (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011 (2026)",
+   "license":    "CC BY 4.0"
+}

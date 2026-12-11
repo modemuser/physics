@@ -1,0 +1,39 @@
+'Physics.Attach.Batch30.TheUpTypeTableIsTheBrackets.sgm_root_eq_neg_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheUpTypeTableIsTheBrackets.brN_antisymm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheUpTypeTableIsTheBrackets.eps_cyclic_sum_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheUpTypeTableIsTheBrackets.jacobi_root_triples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheUpTypeTableIsTheBrackets.jacobi_cartan_triple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheUpTypeTableIsTheBrackets.joinRoots_in_rl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheUpTypeTableIsTheBrackets.bracketUp5_unit_eq_upTable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheUpTypeTableIsTheBrackets.bracketUp5Raw_eq_upTable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheUpTypeTableIsTheBrackets.bracketUp3_eq_upM' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheUpTypeTableIsTheBrackets.bracketUp3_det_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheUpTypeTableIsTheBrackets.bracketUp3_diag_det_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheUpTypeTableIsTheBrackets.bracketUp3_symm_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheUpTypeTableIsTheBrackets.witness_bracket_up_table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

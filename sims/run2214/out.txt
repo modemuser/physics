@@ -1,0 +1,82 @@
+== A. Partial trace over B is blind to any far turn (symbolic, exact)
+2 x 2, U = unit quaternion (w, x, y, z), rho generic Hermitian (16 symbols):
+  tr_B[(1 x U) rho (1 x U)^+] - tr_B rho, on |q| = 1: [[0, 0], [0, 0]]
+  off the sphere every entry is (|q|^2 - 1) times tr_B rho entry: True
+2 x 3, V generic 3 x 3 (18 complex symbols), rho generic 6 x 6:
+  tr_B[(1 x V) rho (1 x V)^+] = sum_{b',b''} rho_(i b')(j b'') (V^+ V)_(b'' b'): True
+  so it equals tr_B rho for EVERY rho iff V^+ V = 1 (take rho = |i b'><j b''|): far turn <=> unitary.
+non-selective far reading in any basis (projectors U P U^+), outcome not kept: [[0, 0], [0, 0]]
+
+== B. Real against complex composition (CRY-098 is over the reals; the one i, CRY-857)
+  real R^4 x R^4, far left turn by a unit quaternion: rho_A unchanged: True
+  real R^4 x R^4, far quaternion conjugation diag(1,-1,-1,-1) (a reflection, not a turn): rho_A unchanged: True
+  => over the reals every orthogonal far map, reflections included, leaves rho_A (CRY-098's content, here
+     with the reduced 4 x 4 matrix itself, not only expectations).
+  (i a) x b == a x (i b) in C^2 (x)_C C^2: True
+  far conjugation a x b -> a x conj(b) sends them to [[I, 1, 0, 0]] and [[-I, -1, 0, 0]] -> equal: False
+  => with the one shared i a far map must be C-linear to act on the pair at all; every C-linear far turn
+     leaves rho_A (section A). The one i narrows the far maps; it is not what makes them blind.
+  complex conjugation Kc = diag(1,-1,1,-1) anticommutes with i (Kc J + J Kc = 0): True
+  over the reals the far conjugation Kc is an orthogonal map and leaves rho_A: True
+  (slip fixed: a first version tested quaternion conjugation against left i; that pair does not anticommute,
+   conj(i q) = -conj(q) i is RIGHT multiplication; the test above is the right one.)
+
+== C. A far reading that IS kept and conditioned on changes rho_A (steering); QUA-089 removes it
+  singlet rho_A = [[1/2, 0], [0, 1/2]]
+  B reads 0: chance 1/2, conditioned rho_A = [[0, 0], [0, 1]]
+  B reads 1: chance 1/2, conditioned rho_A = [[1, 0], [0, 0]]
+  averaged over B's outcomes: back to 1/2 * 1 (section A). Under QUA-089 the far place writes nothing,
+  so there is no far record to condition on: the far operation is a turn, and only section A applies.
+
+== D. Same rho_A <=> related by a far turn (pure states, Uhlmann / Schmidt): Z2 and 'p sees only rho_A' are one
+  Psi = 3/5|0,0> + 4/5|1,1>, Phi = 3/5|0,b0> + 4/5|1,b1>; rho_A equal: True ; V = [b0 b1] unitary: True ; Phi = (1 x V) Psi: True
+  BY HAND: Psi = sum_k sqrt(l_k)|a_k>|b_k>, Phi = sum_k sqrt(l_k)|a_k>|b'_k> share rho_A = sum l_k|a_k><a_k|;
+  V|b_k> = |b'_k> extends to a unitary when dim B >= rank. So for pure states:
+  [p_Psi = f(rho_A(Psi)) for some f]  <=>  [p_{(1 x V)Psi} = p_Psi for every far unitary V]  (Z2).
+
+== E. Two chronons walking on a ring of links: the far turn, the cone, the meeting (Gaussian integers)
+  coin C4/25 unitary: True
+  step W/25 unitary on 40 states: True
+  far turn U = (1 + 2i + 2j + 4k)/5: [[1 + 2*I, 2 + 4*I], [-2 + 4*I, 1 - 2*I]] /5, unitary: True
+  -- product walk W x W; A = place 0, B = place 4, d(A, B) = 4
+     turn acts on walker 2 only at t = 0 ((u x u)Psi == 5 (1 x u)Psi): True
+     columns: rho_1 whole | A block of rho_1 | A block of rho_2 | both-at-A amplitudes | region {9,0,1}, rho_1 | region {9,0,1}, rho_2 | rho_2 whole
+     t =  0: ======x
+     t =  1: ======x
+     t =  2: ======x
+     t =  3: =====xx
+     t =  4: ==x==xx
+     t =  5: =====xx
+     t =  6: ==xx=xx
+     t =  7: =====xx
+     t =  8: ==xx=xx
+     t =  9: =====xx
+     t = 10: ==xx=xx
+     first tick at which each differs (none = unchanged through t = 10): {'rho_1 whole': 'none', 'A block of rho_1': 'none', 'A block of rho_2': 4, 'both-at-A amplitudes': 6, 'region {9,0,1}, rho_1': 'none', 'region {9,0,1}, rho_2': 3, 'rho_2 whole': 0}
+  -- walk with a meeting (spin swap when both at one place); A = place 0, B = place 4, d(A, B) = 4
+     turn acts on walker 2 only at t = 0 ((u x u)Psi == 5 (1 x u)Psi): True
+     columns: rho_1 whole | A block of rho_1 | A block of rho_2 | both-at-A amplitudes | region {9,0,1}, rho_1 | region {9,0,1}, rho_2 | rho_2 whole
+     t =  0: ======x
+     t =  1: ======x
+     t =  2: x=====x
+     t =  3: x===xxx
+     t =  4: xxxxxxx
+     t =  5: x===xxx
+     t =  6: xxxxxxx
+     t =  7: x===xxx
+     t =  8: xxxxxxx
+     t =  9: x===xxx
+     t = 10: xxxxxxx
+     first tick at which each differs (none = unchanged through t = 10): {'rho_1 whole': 2, 'A block of rho_1': 4, 'A block of rho_2': 4, 'both-at-A amplitudes': 4, 'region {9,0,1}, rho_1': 3, 'region {9,0,1}, rho_2': 3, 'rho_2 whole': 0}
+     product walk, t = 0: chance both at one place (x 25^0 x 125^2 scale) nonzero: False
+     product walk, t = 1: chance both at one place (x 25^2 x 125^2 scale) nonzero: False
+     product walk, t = 2: chance both at one place (x 25^4 x 125^2 scale) nonzero: True
+     product walk, t = 3: chance both at one place (x 25^6 x 125^2 scale) nonzero: True
+     product walk, t = 4: chance both at one place (x 25^8 x 125^2 scale) nonzero: True
+     product walk, t = 5: chance both at one place (x 25^10 x 125^2 scale) nonzero: True
+
+== F. Heisenberg form on one walker: [W^-t X_A W^t, u] = 0 for t < d, and not at t = d
+  A = {0} (d = 4), X = projector on A: t = 0..6: 0000x0x; first nonzero at t = 4
+  A = {0} (d = 4), X = spin z at A: t = 0..6: 0000x0x; first nonzero at t = 4
+  A = {9,0,1} (d = 3), X = projector on A: t = 0..6: 000xxxx; first nonzero at t = 3
+  A = {9,0,1} (d = 3), X = spin z at A: t = 0..6: 000xxxx; first nonzero at t = 3

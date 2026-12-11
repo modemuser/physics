@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events cause events</title>
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--line:#2a313c;--ink:#e6e9ee;--dim:#8b95a3;--dot:#ffd166;--c1:#7bd88f;--c2:#6bb8ff;--c3:#ffd166;--c4:#f47f9c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:22px;margin:4px 0 2px}
+h2{font-size:15px;margin:0 0 8px;font-weight:600}
+p{margin:6px 0}
+.dim{color:var(--dim)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 8px;font-size:12px;color:var(--dim);margin-right:6px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar input[type=range]{flex:1;min-width:180px;accent-color:var(--dot)}
+button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 14px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--dim)}
+button.on{border-color:var(--dot);color:var(--dot)}
+.big{font-variant-numeric:tabular-nums;font-size:17px;min-width:150px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
+.wide{grid-column:1/-1}
+canvas{display:block;width:100%;border-radius:4px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.nums{grid-template-columns:repeat(2,1fr)}}
+.nums div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:0;overflow:hidden}
+.nums b{display:block;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.nums span{font-size:12px;color:var(--dim)}
+.legend{font-size:12px;color:var(--dim);margin-top:6px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:5px;margin:0 4px 0 10px;vertical-align:-1px}
+#cloud{cursor:grab;touch-action:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Events cause events</h1>
+<p class="dim">An exploration, not a result. The world starts as one &chi; and its opposite. Every tick each &chi; goes through the nine reflections; the ninth is its meeting with the reader's root &theta;. When that meeting leaves a dot, the reflection takes one &theta; off the &chi; (or puts one on). <b>Added here:</b> that &theta; goes on as a &chi; of its own, made at the place of the meeting. Nothing else is added. Run 1953, rule set 2.</p>
+
+<div class="bar">
+  <button id="play">Play</button>
+  <input id="t" type="range" min="0" max="82" value="0" step="1" aria-label="tick">
+  <div class="big">tick <span id="tv">0</span> &middot; day <span id="dv">0</span></div>
+</div>
+
+<div class="grid">
+  <section class="panel">
+    <h2>1. How many &chi;, how many events</h2>
+    <p class="dim"><span class="tag">counted side</span>Each dot makes one &chi;: N(t) = N(t &minus; 1) + dots. In the long run the count grows by the factor <span id="lam"></span> a tick (it doubles every <span id="dbl"></span> ticks). <button id="logsw" class="on">log scale</button></p>
+    <canvas id="curves" width="720" height="330"></canvas>
+    <div class="legend"><span class="sw" style="background:var(--c3)"></span>&chi; in the world <span class="sw" style="background:var(--c2)"></span>events (dots) in this tick <span class="sw" style="background:var(--c4)"></span>&chi; when those that meet at one place also join (rule 2b)</div>
+    <div class="nums">
+      <div><b id="nN">2</b><span>&chi; in the world</span></div>
+      <div><b id="nE">0</b><span>events this tick</span></div>
+      <div><b id="nO">0</b><span>&omega;, share of &chi; with a dot</span></div>
+      <div><b id="nA">1</b><span>&alpha;, share without</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. The causal graph: the first six layers</h2>
+    <p class="dim"><span class="tag">counted side</span>A node is an event (a &chi; meeting the reader's root with a dot). A line follows a &chi; from one event to its next: the &chi; itself, turned, and the &theta; set free. One in, two out; with the reader's root counted, two in and two out. Layers are counted from the start; each has twice the events of the one before. Events up to the chosen tick are lit.</p>
+    <canvas id="graph" width="720" height="330"></canvas>
+    <div class="legend"><span class="sw" style="background:#fff"></span>start <span class="sw" style="background:var(--c1)"></span>the starting &chi; (d<sup>c</sup> and its opposite) <span class="sw" style="background:var(--c2)"></span>Q <span class="sw" style="background:var(--c4)"></span>Q&#773; &nbsp; (kinds by the tick's-frame labels; every &chi; set free is on the reader's own ring)</div>
+  </section>
+
+  <section class="panel wide">
+    <h2>3. Where the &chi; are</h2>
+    <p class="dim"><span class="tag">through the wall: a reading</span>A dot is a hop of one step along one of the four links, the links taking turns; a &chi; set free starts at the place of the meeting. Each point is a place in space that holds at least one &chi;; its size goes with the logarithm of how many. Drag to turn. The 500 fullest places are drawn.</p>
+    <canvas id="cloud" width="1100" height="520"></canvas>
+    <div class="nums">
+      <div><b id="cP">1</b><span>places in space that hold a &chi;</span></div>
+      <div><b id="cR">0</b><span>rms radius (half cube sides)</span></div>
+      <div><b id="cS">0</b><span>radius&sup2; / tick</span></div>
+      <div><b id="cD">0</b><span>&chi; at the fullest place (share)</span></div>
+    </div>
+    <p class="dim">What it is: a cloud that spreads like a diffusion (radius as the square root of the tick) while the count grows by a fixed factor: it gets denser at every place, for ever. It is not round: one direction is about 1.7 times as wide as the other two. What it is not: a sphere that expands.</p>
+  </section>
+</div>
+</main>
+<script>
+const D = /*DATA*/;
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let T = 0, playing = false, logScale = true, rot = {a: 0.6, b: 0.35}, timer = null;
+$('t').max = D.T;
+$('lam').textContent = D.lam.toFixed(4);
+$('dbl').textContent = (Math.log(2) / Math.log(D.lam)).toFixed(2);
+
+function fit(c) {
+  const r = window.devicePixelRatio || 1, w = c.clientWidth, h = Math.round(w * c.height / c.width);
+  if (!c._w || c._w !== w) { c._ar = c.height / c.width; c._w = w; }
+  const hh = Math.round(w * c._ar);
+  c.width = Math.round(w * r); c.height = Math.round(hh * r);
+  const g = c.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0);
+  return [g, w, hh];
+}
+function fmt(s) {
+  if (s.length <= 9) return s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return s[0] + '.' + s.slice(1, 4) + ' × 10^' + (s.length - 1);
+}
+
+function drawCurves() {
+  const [g, w, h] = fit($('curves'));
+  g.clearRect(0, 0, w, h);
+  const L = 46, R = 10, Tp = 10, B = 26, n = D.T;
+  const val = (arr, i) => arr[i] == null ? null : (logScale ? arr[i] : Math.pow(10, arr[i]));
+  const ymax = logScale ? Math.max(1, D.N[Math.max(T, 6)]) * 1.05 : Math.pow(10, D.N[Math.max(T, 6)]) * 1.05;
+  const X = i => L + (w - L - R) * i / n, Y = v => h - B - (h - B - Tp) * v / ymax;
+  g.strokeStyle = css('--line'); g.fillStyle = css('--dim'); g.font = '11px sans-serif'; g.lineWidth = 1;
+  for (let k = 0; k <= 4; k++) {
+    const v = ymax * k / 4, y = Y(v);
+    g.beginPath(); g.moveTo(L, y); g.lineTo(w - R, y); g.stroke();
+    g.textAlign = 'right';
+    g.fillText(logScale ? '10^' + v.toFixed(1) : (v >= 1e4 ? v.toExponential(1) : v.toFixed(0)), L - 4, y + 4);
+  }
+  g.textAlign = 'center';
+  for (let i = 0; i <= n; i += 10) g.fillText(i, X(i), h - 8);
+  const line = (arr, col) => {
+    g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); let on = false;
+    for (let i = 0; i <= Math.min(T, arr.length - 1); i++) {
+      const v = val(arr, i); if (v == null) { continue; }
+      const x = X(i), y = Y(v); if (on) g.lineTo(x, y); else { g.moveTo(x, y); on = true; }
+    }
+    g.stroke();
+  };
+  line(D.NB, css('--c4')); line(D.EV, css('--c2')); line(D.N, css('--c3'));
+  g.strokeStyle = css('--dim'); g.lineWidth = 1; g.setLineDash([3, 3]);
+  g.beginPath(); g.moveTo(X(T), Tp); g.lineTo(X(T), h - B); g.stroke(); g.setLineDash([]);
+}
+
+const KC = k => k === 'start' ? '#ffffff' : k === 'Q' ? css('--c2') : k === 'Qbar' ? css('--c4') : css('--c1');
+let GP = null;
+function layoutGraph() {
+  const byId = {}, kids = {};
+  D.graph.nodes.forEach(n => { byId[n[0]] = {id: n[0], t: n[1], depth: n[2], kind: n[3], d: n[4]}; });
+  D.graph.edges.forEach(e => { (kids[e[0]] = kids[e[0]] || []).push(e[1]); });
+  let leaf = 0;
+  const place = id => {
+    const k = kids[id] || [], n = byId[id];
+    if (!k.length) { n.x = leaf++; return n.x; }
+    const xs = k.map(place); n.x = (Math.min(...xs) + Math.max(...xs)) / 2; return n.x;
+  };
+  Object.values(byId).filter(n => n.depth === 0).forEach(n => place(n.id));
+  GP = {byId, leaves: Math.max(1, leaf - 1)};
+}
+function drawGraph() {
+  if (!GP) layoutGraph();
+  const [g, w, h] = fit($('graph'));
+  g.clearRect(0, 0, w, h);
+  const L = 34, R = 12, Tp = 14, B = 14;
+  const X = n => L + (w - L - R) * n.x / GP.leaves, Y = n => Tp + (h - Tp - B) * n.depth / 6;
+  g.fillStyle = css('--dim'); g.font = '11px sans-serif'; g.textAlign = 'left';
+  for (let d = 0; d <= 6; d++) g.fillText(d === 0 ? 'start' : d, 4, Tp + (h - Tp - B) * d / 6 + 4);
+  D.graph.edges.forEach(e => {
+    const a = GP.byId[e[0]], b = GP.byId[e[1]];
+    g.strokeStyle = b.t <= T ? '#5b6675' : '#222933'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(X(a), Y(a)); g.lineTo(X(b), Y(b)); g.stroke();
+  });
+  Object.values(GP.byId).forEach(n => {
+    const on = n.t <= T;
+    g.fillStyle = on ? KC(n.kind) : '#2a313c';
+    g.beginPath(); g.arc(X(n), Y(n), n.depth < 5 ? 4 : 2.6, 0, 6.2832); g.fill();
+  });
+}
+
+function drawCloud() {
+  const [g, w, h] = fit($('cloud'));
+  g.clearRect(0, 0, w, h);
+  const pts = D.clouds[T], ca = Math.cos(rot.a), sa = Math.sin(rot.a), cb = Math.cos(rot.b), sb = Math.sin(rot.b);
+  const sc = Math.min(w, h) / 2 / 24;
+  const pr = p => { const x = p[0] * ca + p[1] * sa, y0 = -p[0] * sa + p[1] * ca, y = y0 * cb + p[2] * sb, z = -y0 * sb + p[2] * cb; return [w / 2 + x * sc, h / 2 - z * sc, y]; };
+  g.strokeStyle = css('--line'); g.lineWidth = 1;
+  [[22, 0, 0], [0, 22, 0], [0, 0, 22]].forEach(a => { const p = pr(a), q = pr(a.map(v => -v)); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); });
+  const mx = pts.length ? pts[0][3] : 0;
+  const P = pts.map(p => [pr(p), p[3]]).sort((a, b) => a[0][2] - b[0][2]);
+  P.forEach(([q, lc]) => {
+    const r = 1 + 3.2 * (mx > 0 ? lc / mx : 1);
+    const depth = Math.max(0.25, Math.min(1, 0.65 + q[2] / 30));
+    g.fillStyle = 'rgba(255,209,102,' + (0.25 + 0.6 * depth).toFixed(2) + ')';
+    g.beginPath(); g.arc(q[0], q[1], r, 0, 6.2832); g.fill();
+  });
+}
+
+function show() {
+  $('tv').textContent = T; $('dv').textContent = (T / 30).toFixed(2);
+  $('nN').textContent = fmt(D.Nraw[T]); $('nE').textContent = fmt(D.EVraw[T]);
+  const o = D.om[T]; $('nO').textContent = o == null ? '0' : o.toFixed(4); $('nA').textContent = o == null ? '1' : (1 - o).toFixed(4);
+  $('cP').textContent = D.pix[T]; $('cR').textContent = D.rms[T].toFixed(2);
+  $('cS').textContent = T ? (D.rms[T] * D.rms[T] / T).toFixed(3) : '0';
+  $('cD').textContent = D.clouds[T].length ? Math.pow(10, D.clouds[T][0][3] - D.N[T]).toFixed(4) : '1';
+  drawCurves(); drawGraph(); drawCloud();
+}
+$('t').addEventListener('input', e => { T = +e.target.value; show(); });
+$('play').addEventListener('click', () => {
+  playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play';
+  if (playing) { if (T >= D.T) T = 0; timer = setInterval(() => { if (T >= D.T) { playing = false; $('play').textContent = 'Play'; clearInterval(timer); return; } T++; $('t').value = T; show(); }, 220); }
+  else clearInterval(timer);
+});
+$('logsw').addEventListener('click', () => { logScale = !logScale; $('logsw').classList.toggle('on', logScale); drawCurves(); });
+(() => {
+  const c = $('cloud'); let drag = null;
+  c.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointermove', e => { if (!drag) return; rot.a += (e.clientX - drag[0]) * 0.01; rot.b = Math.max(-1.5, Math.min(1.5, rot.b + (e.clientY - drag[1]) * 0.01)); drag = [e.clientX, e.clientY]; drawCloud(); });
+  c.addEventListener('pointerup', () => { drag = null; });
+})();
+window.addEventListener('resize', show);
+const q = new URLSearchParams(location.search);
+if (q.get('t')) { T = Math.min(D.T, +q.get('t')); $('t').value = T; }
+show();
+</script>
+</body>
+</html>

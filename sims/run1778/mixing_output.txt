@@ -1,0 +1,257 @@
+exact: sigma_n = 1 + A cos(delta + 2 pi n/3);  sigma_0 - sigma_1 = sqrt3 A sin(delta + pi/3), sigma_0 - sigma_2 = sqrt3 A sin(delta + 2pi/3), sigma_2 - sigma_1 = sqrt3 A sin(delta)
+at delta = 2/9, A = sqrt2: {'(0, 1)': 2.339088263414048, '(0, 2)': 1.7992262514857182, '(2, 1)': 0.5398620119283298}
+
+P4 conjugate phase for down (delta -> -delta): |V| = [[0.0, 1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]
+same form both sectors: |V| diag = [1.0, 1.0, 1.0]
+
+target V (guide, from memory), J = 3.0192874376194666e-05
+
+[both sectors Koide (sqrt2, 2/9)] required X = M_d - M0_d for the guide CKM (M_u unperturbed):
+  check |V_us|, |V_cb|, |V_ub|, J = 0.22499845986972888 0.04099971935403949 0.0037 3.0192874376194666e-05
+  sigma_u = [0.04034990821920737, 0.5802119201475372, 2.3794381716332555]  sigma_d (signed) = [0.04034990821920737, 0.5802119201475372, 2.3794381716332555]
+  |X| in copy basis:
+ [0.06845  0.07908   0.0331]
+[0.07908  0.05939  0.02645]
+[ 0.0331  0.02645   0.1278]
+  arg X (rad):
+ [  3.142  0.8373      2.813]
+[-0.8373  -3.142     -3.015]
+[ -2.813   3.015  1.309e-33]
+  singular values of X: [0.14563524144202855, 0.13929229984354108, 0.006342941598487467]  ||X||/||M0_d|| = 0.08231261674626267
+  |X| in the mass basis (rows/cols d, s, b):
+ [ 0.02736   0.1184  0.007871]
+[  0.1184  0.02428   0.07464]
+[0.007871  0.07464  0.003087]
+  decomposition X = D0 + D1 P + D2 P^2, |D_k| entries: [[0.06844883024417063, 0.05939059421936352, 0.12783942446353413], [0.07907592168981328, 0.02645352869442377, 0.0330999744716693], [0.0330999744716693, 0.07907592168981328, 0.02645352869442377]]
+  first-order |A_ds|, |A_sb|, |A_db| = 0.21931694272300356 0.04148637028616918 0.0033648959964119696
+
+[quark fits: up (sqrt3.09, 0.0745), down (sqrt2.39, 0.110)] required X = M_d - M0_d for the guide CKM (M_u unperturbed):
+  check |V_us|, |V_cb|, |V_ub|, J = 0.22499845986972888 0.04099971935403949 0.0037 3.0192874376194666e-05
+  sigma_u = [0.010209212991131861, 0.2368271725941871, 2.752963614414681]  sigma_d (signed) = [0.08471469531444217, 0.3786664671236615, 2.5366188375618965]
+  |X| in copy basis:
+ [0.05618   0.0593  0.02438]
+[ 0.0593  0.04687  0.01495]
+[0.02438  0.01495    0.103]
+  arg X (rad):
+ [ 3.142   1.381      2.037]
+[-1.381  -3.142     -1.964]
+[-2.037   1.964  2.501e-33]
+  singular values of X: [0.11441295157666842, 0.10723361290706272, 0.007179338669605693]  ||X||/||M0_d|| = 0.06117169549255212
+  |X| in the mass basis (rows/cols d, s, b):
+ [ 0.01491  0.06454  0.008262]
+[ 0.06454  0.01124   0.08891]
+[0.008262  0.08891  0.003678]
+  decomposition X = D0 + D1 P + D2 P^2, |D_k| entries: [[0.05618203531434441, 0.046867150017652695, 0.1030491853319971], [0.0592986238653223, 0.01494989075035237, 0.024384181730736417], [0.024384181730736417, 0.0592986238653223, 0.01494989075035237]]
+  first-order |A_ds|, |A_sb|, |A_db| = 0.21957305061124036 0.04120152713566433 0.0033698150478731702
+
+P5 [Koide 2/9] sigma (mass order) = [0.04034990821920737, 0.5802119201475372, 2.3794381716332555]  1/Delta ratios (ds : sb : db) normalised to ds: [1.0, 0.3000523205364176, 0.23080018842058012]
+   eps=0.01 on copy 1: |V_us|, |V_cb|, |V_ub| = 0.006163 0.001855 0.001428  ratio Vub/Vus = 0.2317  J = 4.869549257901163e-36
+   eps=0.01 on copy 2: |V_us|, |V_cb|, |V_ub| = 0.006163 0.001855 0.001428  ratio Vub/Vus = 0.2317  J = 1.7517742465448264e-36
+   eps=0.01 on copy 3: |V_us|, |V_cb|, |V_ub| = 0.006163 0.001855 0.001428  ratio Vub/Vus = 0.2317  J = -4.092751953624521e-36
+
+P5 [down fit] sigma (mass order) = [0.08471469531444217, 0.3786664671236615, 2.5366188375618965]  1/Delta ratios (ds : sb : db) normalised to ds: [1.0, 0.1362179146472653, 0.119887138630052]
+   eps=0.01 on copy 1: |V_us|, |V_cb|, |V_ub| = 0.01132 0.001547 0.001362  ratio Vub/Vus = 0.1203  J = -1.3070949728515246e-35
+   eps=0.01 on copy 2: |V_us|, |V_cb|, |V_ub| = 0.01132 0.001547 0.001362  ratio Vub/Vus = 0.1203  J = 3.888322775503316e-37
+   eps=0.01 on copy 3: |V_us|, |V_cb|, |V_ub| = 0.01132 0.001547 0.001362  ratio Vub/Vus = 0.1203  J = -7.492030723048008e-36
+
+A(ii) equal coupling of the fourth: M_eff = M0 - (c^2/m4) J; [M_eff, P] = Matrix([[0, 0, 0], [0, 0, 0], [0, 0, 0]])  (zero: circulant, V = 1)
+
+candidate small numbers: {'1/lambda10': 0.8501371309270424, '1/lambda12': 0.792876190652971, '1/lambda13': 0.7808606944168847, '1/rho': 0.7548776662466927, 'beta12': 0.1483556239905151, 'rho^-7/2': 0.3737386546720937, '1/30': 0.03333333333333333, '1/120': 0.008333333333333333, '2/9 (below E8; added)': 0.2222222222222222}
+
+primary (b = Tvec): F_u = [[2, 1, 0, -1], [1, 0, -1, -2], [0, -1, -2, -3], [-1, -2, -3, -4]] 
+  F_d = [[4, 3, 2, 1], [3, 2, 1, 0], [2, 1, 0, -1], [1, 0, -1, -2]] 
+  |g_i - g_j| = [[0, 1, 2, 3], [1, 0, 1, 2], [2, 1, 0, 1], [3, 2, 1, 0]]
+
+B, primary orientation, all constructions x all eps (|V_us|, |V_cb|, |V_ub|, J):
+  Koide both ( | C1 add off-diag eps^|F|                      | 1/lambda10   | 0.2901 0.0200 0.02025 +3.45e-05
+  Koide both ( | C1 add off-diag eps^|F|                      | 1/lambda12   | 0.3602 0.0276 0.02821 +1.08e-04
+  Koide both ( | C1 add off-diag eps^|F|                      | 1/lambda13   | 0.3728 0.0291 0.02994 +1.31e-04
+  Koide both ( | C1 add off-diag eps^|F|                      | 1/rho        | 0.3978 0.0324 0.03374 +1.90e-04
+  Koide both ( | C1 add off-diag eps^|F|                      | beta12       | 0.8007 0.0357 0.15098 -2.36e-03
+  Koide both ( | C1 add off-diag eps^|F|                      | rho^-7/2     | 0.8123 0.0538 0.10224 -2.39e-03
+  Koide both ( | C1 add off-diag eps^|F|                      | 1/30         | 0.8151 0.0254 0.17795 -6.89e-04
+  Koide both ( | C1 add off-diag eps^|F|                      | 1/120        | 0.8199 0.0247 0.18401 -1.78e-04
+  Koide both ( | C1 add off-diag eps^|F|                      | 2/9 (below E | 0.7991 0.0436 0.13444 -2.76e-03
+  Koide both ( | C2 add all eps^|F|                           | 1/lambda10   | 0.3189 0.0383 0.05930 -3.35e-04
+  Koide both ( | C2 add all eps^|F|                           | 1/lambda12   | 0.4020 0.0472 0.08276 -7.88e-04
+  Koide both ( | C2 add all eps^|F|                           | 1/lambda13   | 0.4172 0.0489 0.08753 -9.10e-04
+  Koide both ( | C2 add all eps^|F|                           | 1/rho        | 0.4479 0.0525 0.09761 -1.20e-03
+  Koide both ( | C2 add all eps^|F|                           | beta12       | 0.7508 0.1301 0.21482 -8.30e-03
+  Koide both ( | C2 add all eps^|F|                           | rho^-7/2     | 0.7087 0.1046 0.19851 -7.44e-03
+  Koide both ( | C2 add all eps^|F|                           | 1/30         | 0.7437 0.1356 0.21281 -7.21e-03
+  Koide both ( | C2 add all eps^|F|                           | 1/120        | 0.7397 0.1356 0.21167 -6.85e-03
+  Koide both ( | C2 add all eps^|F|                           | 2/9 (below E | 0.7453 0.1233 0.21272 -8.46e-03
+  Koide both ( | C3 dress hops by eps^|F|                     | 1/lambda10   | 0.2601 0.0587 0.02559 -5.27e-33
+  Koide both ( | C3 dress hops by eps^|F|                     | 1/lambda12   | 0.3494 0.0846 0.04005 -7.09e-33
+  Koide both ( | C3 dress hops by eps^|F|                     | 1/lambda13   | 0.3668 0.0903 0.04345 -6.26e-33
+  Koide both ( | C3 dress hops by eps^|F|                     | 1/rho        | 0.4025 0.1030 0.05126 +2.84e-32
+  Koide both ( | C3 dress hops by eps^|F|                     | beta12       | 0.7058 0.5939 0.40254 +5.26e-32
+  Koide both ( | C3 dress hops by eps^|F|                     | rho^-7/2     | 0.6774 0.3733 0.24237 -4.52e-33
+  Koide both ( | C3 dress hops by eps^|F|                     | 1/30         | 0.7071 0.6868 0.47937 +1.22e-32
+  Koide both ( | C3 dress hops by eps^|F|                     | 1/120        | 0.7071 0.7024 0.49492 +1.13e-32
+  Koide both ( | C3 dress hops by eps^|F|                     | 2/9 (below E | 0.7020 0.5225 0.34983 -1.51e-32
+  Koide both ( | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/lambda10   | 0.5471 0.8972 0.06016 +5.22e-03
+  Koide both ( | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/lambda12   | 0.6695 0.9138 0.06751 +1.14e-02
+  Koide both ( | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/lambda13   | 0.6414 0.9012 0.07567 +1.43e-02
+  Koide both ( | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/rho        | 0.5901 0.8597 0.10026 +1.93e-02
+  Koide both ( | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | beta12       | 0.4375 0.2028 0.14319 +6.67e-04
+  Koide both ( | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | rho^-7/2     | 0.4196 0.3061 0.18088 +5.70e-03
+  Koide both ( | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/30         | 0.8797 0.1634 0.12051 -2.69e-05
+  Koide both ( | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/120        | 0.8773 0.1556 0.11539 -1.59e-06
+  Koide both ( | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 2/9 (below E | 0.4280 0.2318 0.15661 +1.68e-03
+  quark fits   | C1 add off-diag eps^|F|                      | 1/lambda10   | 0.4829 0.0202 0.01688 +4.80e-05
+  quark fits   | C1 add off-diag eps^|F|                      | 1/lambda12   | 0.5555 0.0276 0.02363 +1.19e-04
+  quark fits   | C1 add off-diag eps^|F|                      | 1/lambda13   | 0.5668 0.0290 0.02513 +1.38e-04
+  quark fits   | C1 add off-diag eps^|F|                      | 1/rho        | 0.5882 0.0320 0.02848 +1.86e-04
+  quark fits   | C1 add off-diag eps^|F|                      | beta12       | 0.6909 0.0262 0.12773 -1.64e-03
+  quark fits   | C1 add off-diag eps^|F|                      | rho^-7/2     | 0.6950 0.0477 0.08863 -1.51e-03
+  quark fits   | C1 add off-diag eps^|F|                      | 1/30         | 0.7374 0.0112 0.14762 -5.13e-04
+  quark fits   | C1 add off-diag eps^|F|                      | 1/120        | 0.7527 0.0097 0.15191 -1.33e-04
+  quark fits   | C1 add off-diag eps^|F|                      | 2/9 (below E | 0.6826 0.0355 0.11490 -1.83e-03
+  quark fits   | C2 add all eps^|F|                           | 1/lambda10   | 0.5229 0.0238 0.06203 -4.20e-04
+  quark fits   | C2 add all eps^|F|                           | 1/lambda12   | 0.5971 0.0294 0.08439 -8.71e-04
+  quark fits   | C2 add all eps^|F|                           | 1/lambda13   | 0.6101 0.0306 0.08885 -9.84e-04
+  quark fits   | C2 add all eps^|F|                           | 1/rho        | 0.7673 0.0982 0.03335 +1.25e-03
+  quark fits   | C2 add all eps^|F|                           | beta12       | 0.8482 0.1066 0.19731 -4.81e-03
+  quark fits   | C2 add all eps^|F|                           | rho^-7/2     | 0.4968 0.1866 0.08234 +5.09e-03
+  quark fits   | C2 add all eps^|F|                           | 1/30         | 0.8231 0.1126 0.19333 -4.02e-03
+  quark fits   | C2 add all eps^|F|                           | 1/120        | 0.8154 0.1130 0.19184 -3.81e-03
+  quark fits   | C2 add all eps^|F|                           | 2/9 (below E | 0.8555 0.1001 0.19682 -5.12e-03
+  quark fits   | C3 dress hops by eps^|F|                     | 1/lambda10   | 0.4846 0.0425 0.03738 +7.12e-05
+  quark fits   | C3 dress hops by eps^|F|                     | 1/lambda12   | 0.5737 0.0611 0.05644 +1.29e-04
+  quark fits   | C3 dress hops by eps^|F|                     | 1/lambda13   | 0.5875 0.0654 0.06070 +1.40e-04
+  quark fits   | C3 dress hops by eps^|F|                     | 1/rho        | 0.6130 0.0751 0.07019 +1.65e-04
+  quark fits   | C3 dress hops by eps^|F|                     | beta12       | 0.7126 0.5736 0.41362 +2.47e-05
+  quark fits   | C3 dress hops by eps^|F|                     | rho^-7/2     | 0.7216 0.3309 0.26334 +1.91e-04
+  quark fits   | C3 dress hops by eps^|F|                     | 1/30         | 0.7074 0.6824 0.48228 +3.26e-07
+  quark fits   | C3 dress hops by eps^|F|                     | 1/120        | 0.7071 0.7013 0.49567 +5.13e-09
+  quark fits   | C3 dress hops by eps^|F|                     | 2/9 (below E | 0.7173 0.4929 0.36488 +6.91e-05
+  quark fits   | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/lambda10   | 0.7727 0.9013 0.07384 +1.38e-02
+  quark fits   | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/lambda12   | 0.6418 0.7113 0.16559 +2.89e-02
+  quark fits   | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/lambda13   | 0.6254 0.6701 0.17846 +2.93e-02
+  quark fits   | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/rho        | 0.6009 0.5932 0.19560 +2.85e-02
+  quark fits   | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | beta12       | 0.8199 0.1700 0.13989 -6.49e-04
+  quark fits   | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | rho^-7/2     | 0.5763 0.2503 0.16846 +5.58e-03
+  quark fits   | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/30         | 0.8177 0.1382 0.11917 -2.57e-05
+  quark fits   | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/120        | 0.8157 0.1319 0.11419 -1.51e-06
+  quark fits   | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 2/9 (below E | 0.8155 0.1935 0.15084 -1.65e-03
+  quark fits   | C4 add off-diag eps^|g_i-g_j| (member-blind) | 1/lambda10   | 0.0596 0.0007 0.00047 +1.60e-35
+  quark fits   | C4 add off-diag eps^|g_i-g_j| (member-blind) | 1/lambda12   | 0.0639 0.0009 0.00060 -1.45e-35
+  quark fits   | C4 add off-diag eps^|g_i-g_j| (member-blind) | 1/lambda13   | 0.0643 0.0010 0.00062 -1.48e-36
+  quark fits   | C4 add off-diag eps^|g_i-g_j| (member-blind) | 1/rho        | 0.0646 0.0011 0.00068 -8.99e-36
+  quark fits   | C4 add off-diag eps^|g_i-g_j| (member-blind) | beta12       | 0.0594 0.0015 0.00191 -3.61e-34
+  quark fits   | C4 add off-diag eps^|g_i-g_j| (member-blind) | rho^-7/2     | 0.0633 0.0026 0.00146 -6.56e-35
+  quark fits   | C4 add off-diag eps^|g_i-g_j| (member-blind) | 1/30         | 0.0211 0.0006 0.00049 -1.73e-36
+  quark fits   | C4 add off-diag eps^|g_i-g_j| (member-blind) | 1/120        | 0.0056 0.0002 0.00012 +3.01e-37
+  quark fits   | C4 add off-diag eps^|g_i-g_j| (member-blind) | 2/9 (below E | 0.9979 0.0024 0.00161 -1.61e-34
+  quark fits   | C6 via fourth, member-blind: w_i = eps^|g_i- | 1/lambda10   | 0.0031 0.0705 0.04355 -1.35e-32
+  quark fits   | C6 via fourth, member-blind: w_i = eps^|g_i- | 1/lambda12   | 0.0200 0.0360 0.02730 -7.88e-33
+  quark fits   | C6 via fourth, member-blind: w_i = eps^|g_i- | 1/lambda13   | 0.0223 0.0323 0.02519 +1.09e-33
+  quark fits   | C6 via fourth, member-blind: w_i = eps^|g_i- | 1/rho        | 0.0264 0.0262 0.02144 +2.06e-33
+  quark fits   | C6 via fourth, member-blind: w_i = eps^|g_i- | beta12       | 0.0063 0.0005 0.00036 +6.47e-37
+  quark fits   | C6 via fourth, member-blind: w_i = eps^|g_i- | rho^-7/2     | 0.0271 0.0034 0.00286 -1.40e-34
+  quark fits   | C6 via fourth, member-blind: w_i = eps^|g_i- | 1/30         | 0.0004 0.0000 0.00002 +1.24e-39
+  quark fits   | C6 via fourth, member-blind: w_i = eps^|g_i- | 1/120        | 0.0000 0.0000 0.00000 +9.54e-42
+  quark fits   | C6 via fourth, member-blind: w_i = eps^|g_i- | 2/9 (below E | 0.0127 0.0012 0.00086 +7.18e-37
+
+B reverse: solve eps for |V_us| = 0.225 (eps scanned on (0.001, 0.999)), read the other two:
+  Koide both ( | C1 add off-diag eps^|F|                      | eps = 0.89260: V_cb = 0.0142, V_ub = 0.01452, J = +1.01e-05; nearest: 1/lambda10 (-0.0425), 1/lambda12 (-0.0997), 1/lambda13 (-0.1117)
+  Koide both ( | C2 add all eps^|F|                           | eps = 0.90202: V_cb = 0.0283, V_ub = 0.03757, J = -1.01e-04; nearest: 1/lambda10 (-0.0519), 1/lambda12 (-0.1091), 1/lambda13 (-0.1212)
+  Koide both ( | C3 dress hops by eps^|F|                     | eps = 0.87116: V_cb = 0.0498, V_ub = 0.02099, J = -1.91e-33; nearest: 1/lambda10 (-0.0210), 1/lambda12 (-0.0783), 1/lambda13 (-0.0903)
+  Koide both ( | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | eps = 0.96278: V_cb = 0.0771, V_ub = 0.02331, J = -1.73e-04; nearest: 1/lambda10 (-0.1126), 1/lambda12 (-0.1699), 1/lambda13 (-0.1819)
+  quark fits   | C1 add off-diag eps^|F|                      | eps = 0.94951: V_cb = 0.0065, V_ub = 0.00600, J = +1.47e-06; nearest: 1/lambda10 (-0.0994), 1/lambda12 (-0.1566), 1/lambda13 (-0.1686)
+  quark fits   | C2 add all eps^|F|                           | eps = 0.95860: V_cb = 0.0109, V_ub = 0.01576, J = -1.50e-05; nearest: 1/lambda10 (-0.1085), 1/lambda12 (-0.1657), 1/lambda13 (-0.1777)
+  quark fits   | C3 dress hops by eps^|F|                     | eps = 0.94242: V_cb = 0.0160, V_ub = 0.01177, J = +6.46e-06; nearest: 1/lambda10 (-0.0923), 1/lambda12 (-0.1495), 1/lambda13 (-0.1616)
+  quark fits   | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | eps = 0.97750: V_cb = 0.1293, V_ub = 0.09963, J = +9.64e-04; nearest: 1/lambda10 (-0.1274), 1/lambda12 (-0.1846), 1/lambda13 (-0.1966)
+  quark fits   | C4 add off-diag eps^|g_i-g_j| (member-blind) | eps = 0.16750: V_cb = 0.0016, V_ub = 0.00207, J = -2.10e-33; nearest: beta12 (-0.0191), 2/9 (below E8; added) (+0.0547), 1/30 (-0.1342)
+  quark fits   | C4 add off-diag eps^|g_i-g_j| (member-blind) | eps = 0.30250: V_cb = 0.0026, V_ub = 0.00156, J = -9.62e-34; nearest: rho^-7/2 (+0.0712), 2/9 (below E8; added) (-0.0803), beta12 (-0.1541)
+  quark fits   | C6 via fourth, member-blind: w_i = eps^|g_i- | eps = 0.93341: V_cb = 0.6524, V_ub = 0.09450, J = +5.44e-32; nearest: 1/lambda10 (-0.0833), 1/lambda12 (-0.1405), 1/lambda13 (-0.1526)
+  quark fits   | C6 via fourth, member-blind: w_i = eps^|g_i- | eps = 0.98431: V_cb = 0.0427, V_ub = 0.01932, J = +3.62e-33; nearest: 1/lambda10 (-0.1342), 1/lambda12 (-0.1914), 1/lambda13 (-0.2034)
+
+all 48 orientation combos x constructions x eps = 4320 evaluations; best ten by summed |log ratio|:
+   (1.5151527702601713, -4, -2, (0, 1, 2, 3), 'Koide both (sqrt2, 2/9)', 'C3 dress hops by eps^|F|', '1/lambda10', 0.2612368985839222, 0.06337991904324576, 0.00938003344728131, -2.569138248203404e-33)
+   (1.5151527702601713, 4, 2, (0, -1, -2, -3), 'Koide both (sqrt2, 2/9)', 'C3 dress hops by eps^|F|', '1/lambda10', 0.2612368985839222, 0.06337991904324576, 0.00938003344728131, -2.569138248203404e-33)
+   (1.8648266550342896, -1, 7, (0, -1, -2, -3), 'quark fits', 'C2 add all eps^|F|', '2/9 (below E8; added)', 0.22115381124022498, 0.040149871705160614, 0.022987824097169325, 2.476291557362349e-05)
+   (1.8648266550342896, 1, -7, (0, 1, 2, 3), 'quark fits', 'C2 add all eps^|F|', '2/9 (below E8; added)', 0.22115381124022498, 0.040149871705160614, 0.022987824097169325, 2.476291557362349e-05)
+   (1.9371096616354881, -4, -2, (0, 1, 2, 3), 'Koide both (sqrt2, 2/9)', 'C3 dress hops by eps^|F|', '1/rho', 0.40570223214310946, 0.1149804406506266, 0.005077065541843211, -1.9099225203425164e-32)
+   (1.9371096616354881, 4, 2, (0, -1, -2, -3), 'Koide both (sqrt2, 2/9)', 'C3 dress hops by eps^|F|', '1/rho', 0.40570223214310946, 0.1149804406506266, 0.005077065541843211, -1.9099225203425164e-32)
+   (2.010882566933046, -4, -2, (0, 1, 2, 3), 'Koide both (sqrt2, 2/9)', 'C3 dress hops by eps^|F|', '1/lambda12', 0.35164919032516373, 0.09326939149816504, 0.00777382099937234, 1.6881057227032665e-32)
+   (2.010882566933046, 4, 2, (0, -1, -2, -3), 'Koide both (sqrt2, 2/9)', 'C3 dress hops by eps^|F|', '1/lambda12', 0.35164919032516373, 0.09326939149816504, 0.00777382099937234, 1.6881057227032665e-32)
+   (2.032964331218319, -4, -2, (0, 1, 2, 3), 'Koide both (sqrt2, 2/9)', 'C3 dress hops by eps^|F|', '1/lambda13', 0.36928618022433196, 0.09996768996489264, 0.007060745824097891, 1.0081671310118263e-32)
+   (2.032964331218319, 4, 2, (0, -1, -2, -3), 'Koide both (sqrt2, 2/9)', 'C3 dress hops by eps^|F|', '1/lambda13', 0.36928618022433196, 0.09996768996489264, 0.007060745824097891, 1.0081671310118263e-32)
+
+C leptons: M0_e = Koide (sqrt2, 2/9) with K_e = K_d; M0_nu = (sqrt2, 0.4783) or Koide 2/9, with K_nu = K_u
+  nu fit 0.4783 | C1 add off-diag eps^|F|                      | 1/lambda10   | s12^2 0.062  s23^2 0.000  s13^2 0.0007
+  nu fit 0.4783 | C1 add off-diag eps^|F|                      | 1/lambda12   | s12^2 0.092  s23^2 0.000  s13^2 0.0014
+  nu fit 0.4783 | C1 add off-diag eps^|F|                      | 1/lambda13   | s12^2 0.098  s23^2 0.000  s13^2 0.0015
+  nu fit 0.4783 | C1 add off-diag eps^|F|                      | 1/rho        | s12^2 0.111  s23^2 0.000  s13^2 0.0020
+  nu fit 0.4783 | C1 add off-diag eps^|F|                      | beta12       | s12^2 0.804  s23^2 0.018  s13^2 0.0108
+  nu fit 0.4783 | C1 add off-diag eps^|F|                      | rho^-7/2     | s12^2 0.792  s23^2 0.011  s13^2 0.0035
+  nu fit 0.4783 | C1 add off-diag eps^|F|                      | 1/30         | s12^2 0.832  s23^2 0.026  s13^2 0.0146
+  nu fit 0.4783 | C1 add off-diag eps^|F|                      | 1/120        | s12^2 0.840  s23^2 0.028  s13^2 0.0151
+  nu fit 0.4783 | C1 add off-diag eps^|F|                      | 2/9 (below E | s12^2 0.793  s23^2 0.015  s13^2 0.0080
+  nu fit 0.4783 | C2 add all eps^|F|                           | 1/lambda10   | s12^2 0.033  s23^2 0.003  s13^2 0.0021
+  nu fit 0.4783 | C2 add all eps^|F|                           | 1/lambda12   | s12^2 0.062  s23^2 0.005  s13^2 0.0037
+  nu fit 0.4783 | C2 add all eps^|F|                           | 1/lambda13   | s12^2 0.069  s23^2 0.006  s13^2 0.0040
+  nu fit 0.4783 | C2 add all eps^|F|                           | 1/rho        | s12^2 0.085  s23^2 0.008  s13^2 0.0048
+  nu fit 0.4783 | C2 add all eps^|F|                           | beta12       | s12^2 0.489  s23^2 0.057  s13^2 0.0072
+  nu fit 0.4783 | C2 add all eps^|F|                           | rho^-7/2     | s12^2 0.388  s23^2 0.041  s13^2 0.0103
+  nu fit 0.4783 | C2 add all eps^|F|                           | 1/30         | s12^2 0.496  s23^2 0.059  s13^2 0.0052
+  nu fit 0.4783 | C2 add all eps^|F|                           | 1/120        | s12^2 0.493  s23^2 0.059  s13^2 0.0048
+  nu fit 0.4783 | C2 add all eps^|F|                           | 2/9 (below E | s12^2 0.469  s23^2 0.053  s13^2 0.0085
+  nu fit 0.4783 | C3 dress hops by eps^|F|                     | 1/lambda10   | s12^2 0.054  s23^2 0.006  s13^2 0.0000
+  nu fit 0.4783 | C3 dress hops by eps^|F|                     | 1/lambda12   | s12^2 0.097  s23^2 0.012  s13^2 0.0001
+  nu fit 0.4783 | C3 dress hops by eps^|F|                     | 1/lambda13   | s12^2 0.107  s23^2 0.014  s13^2 0.0001
+  nu fit 0.4783 | C3 dress hops by eps^|F|                     | 1/rho        | s12^2 0.129  s23^2 0.018  s13^2 0.0002
+  nu fit 0.4783 | C3 dress hops by eps^|F|                     | beta12       | s12^2 0.583  s23^2 0.492  s13^2 0.1143
+  nu fit 0.4783 | C3 dress hops by eps^|F|                     | rho^-7/2     | s12^2 0.436  s23^2 0.220  s13^2 0.0244
+  nu fit 0.4783 | C3 dress hops by eps^|F|                     | 1/30         | s12^2 0.649  s23^2 0.631  s13^2 0.2132
+  nu fit 0.4783 | C3 dress hops by eps^|F|                     | 1/120        | s12^2 0.662  s23^2 0.658  s13^2 0.2405
+  nu fit 0.4783 | C3 dress hops by eps^|F|                     | 2/9 (below E | s12^2 0.537  s23^2 0.397  s13^2 0.0723
+  nu fit 0.4783 | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/lambda10   | s12^2 0.244  s23^2 0.153  s13^2 0.0824
+  nu fit 0.4783 | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/lambda12   | s12^2 0.224  s23^2 0.548  s13^2 0.2737
+  nu fit 0.4783 | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/lambda13   | s12^2 0.176  s23^2 0.601  s13^2 0.2712
+  nu fit 0.4783 | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/rho        | s12^2 0.120  s23^2 0.618  s13^2 0.2488
+  nu fit 0.4783 | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | beta12       | s12^2 0.170  s23^2 0.016  s13^2 0.0468
+  nu fit 0.4783 | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | rho^-7/2     | s12^2 0.121  s23^2 0.051  s13^2 0.0816
+  nu fit 0.4783 | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/30         | s12^2 0.787  s23^2 0.033  s13^2 0.0083
+  nu fit 0.4783 | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/120        | s12^2 0.781  s23^2 0.031  s13^2 0.0072
+  nu fit 0.4783 | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 2/9 (below E | s12^2 0.153  s23^2 0.023  s13^2 0.0570
+  nu fit 0.4783: unperturbed s^2 = 2.659900989874752e-61 2.9214016184788223e-62 1.6379253018130185e-62
+  nu Koide 2/9  | C1 add off-diag eps^|F|                      | 1/lambda10   | s12^2 0.084  s23^2 0.000  s13^2 0.0006
+  nu Koide 2/9  | C1 add off-diag eps^|F|                      | 1/lambda12   | s12^2 0.129  s23^2 0.000  s13^2 0.0013
+  nu Koide 2/9  | C1 add off-diag eps^|F|                      | 1/lambda13   | s12^2 0.139  s23^2 0.000  s13^2 0.0014
+  nu Koide 2/9  | C1 add off-diag eps^|F|                      | 1/rho        | s12^2 0.158  s23^2 0.000  s13^2 0.0018
+  nu Koide 2/9  | C1 add off-diag eps^|F|                      | beta12       | s12^2 0.660  s23^2 0.014  s13^2 0.0106
+  nu Koide 2/9  | C1 add off-diag eps^|F|                      | rho^-7/2     | s12^2 0.669  s23^2 0.010  s13^2 0.0035
+  nu Koide 2/9  | C1 add off-diag eps^|F|                      | 1/30         | s12^2 0.692  s23^2 0.018  s13^2 0.0144
+  nu Koide 2/9  | C1 add off-diag eps^|F|                      | 1/120        | s12^2 0.702  s23^2 0.020  s13^2 0.0150
+  nu Koide 2/9  | C1 add off-diag eps^|F|                      | 2/9 (below E | s12^2 0.654  s23^2 0.012  s13^2 0.0078
+  nu Koide 2/9  | C2 add all eps^|F|                           | 1/lambda10   | s12^2 0.103  s23^2 0.003  s13^2 0.0021
+  nu Koide 2/9  | C2 add all eps^|F|                           | 1/lambda12   | s12^2 0.165  s23^2 0.005  s13^2 0.0037
+  nu Koide 2/9  | C2 add all eps^|F|                           | 1/lambda13   | s12^2 0.178  s23^2 0.006  s13^2 0.0040
+  nu Koide 2/9  | C2 add all eps^|F|                           | 1/rho        | s12^2 0.206  s23^2 0.008  s13^2 0.0048
+  nu Koide 2/9  | C2 add all eps^|F|                           | beta12       | s12^2 0.607  s23^2 0.056  s13^2 0.0072
+  nu Koide 2/9  | C2 add all eps^|F|                           | rho^-7/2     | s12^2 0.537  s23^2 0.040  s13^2 0.0103
+  nu Koide 2/9  | C2 add all eps^|F|                           | 1/30         | s12^2 0.596  s23^2 0.059  s13^2 0.0052
+  nu Koide 2/9  | C2 add all eps^|F|                           | 1/120        | s12^2 0.590  s23^2 0.059  s13^2 0.0048
+  nu Koide 2/9  | C2 add all eps^|F|                           | 2/9 (below E | s12^2 0.597  s23^2 0.052  s13^2 0.0085
+  nu Koide 2/9  | C3 dress hops by eps^|F|                     | 1/lambda10   | s12^2 0.068  s23^2 0.004  s13^2 0.0001
+  nu Koide 2/9  | C3 dress hops by eps^|F|                     | 1/lambda12   | s12^2 0.124  s23^2 0.009  s13^2 0.0001
+  nu Koide 2/9  | C3 dress hops by eps^|F|                     | 1/lambda13   | s12^2 0.136  s23^2 0.010  s13^2 0.0000
+  nu Koide 2/9  | C3 dress hops by eps^|F|                     | 1/rho        | s12^2 0.165  s23^2 0.013  s13^2 0.0000
+  nu Koide 2/9  | C3 dress hops by eps^|F|                     | beta12       | s12^2 0.625  s23^2 0.465  s13^2 0.0931
+  nu Koide 2/9  | C3 dress hops by eps^|F|                     | rho^-7/2     | s12^2 0.512  s23^2 0.189  s13^2 0.0118
+  nu Koide 2/9  | C3 dress hops by eps^|F|                     | 1/30         | s12^2 0.660  s23^2 0.624  s13^2 0.2059
+  nu Koide 2/9  | C3 dress hops by eps^|F|                     | 1/120        | s12^2 0.665  s23^2 0.656  s13^2 0.2385
+  nu Koide 2/9  | C3 dress hops by eps^|F|                     | 2/9 (below E | s12^2 0.595  s23^2 0.363  s13^2 0.0509
+  nu Koide 2/9  | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/lambda10   | s12^2 0.055  s23^2 0.741  s13^2 0.2622
+  nu Koide 2/9  | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/lambda12   | s12^2 0.133  s23^2 0.746  s13^2 0.3689
+  nu Koide 2/9  | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/lambda13   | s12^2 0.122  s23^2 0.726  s13^2 0.3359
+  nu Koide 2/9  | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/rho        | s12^2 0.110  s23^2 0.652  s13^2 0.2791
+  nu Koide 2/9  | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | beta12       | s12^2 0.173  s23^2 0.016  s13^2 0.0467
+  nu Koide 2/9  | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | rho^-7/2     | s12^2 0.139  s23^2 0.049  s13^2 0.0814
+  nu Koide 2/9  | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/30         | s12^2 0.787  s23^2 0.033  s13^2 0.0083
+  nu Koide 2/9  | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 1/120        | s12^2 0.781  s23^2 0.031  s13^2 0.0072
+  nu Koide 2/9  | C5 via fourth: M0 - w w^T, w_i = eps^|F(i,4) | 2/9 (below E | s12^2 0.160  s23^2 0.023  s13^2 0.0569
+  nu Koide 2/9: unperturbed s^2 = 3.338169568703881e-62 5.833364548784477e-63 1.7852972629390525e-63

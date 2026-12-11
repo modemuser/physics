@@ -1,0 +1,36 @@
+121 slopes c = i m e^(-i a); P = review's errors, W = wide; hit = max|res| < 2
+m =            0.2873(fit) a =  0.10479(fit)  c = +0.030220+0.287330i  P chi2      0.59 max   0.49 delta 1.1592 | W chi2     0.45 max  0.54
+m =               1/sqrt12 a =         pi/30  c = +0.030175+0.287094i  P chi2      0.60 max   0.52 delta 1.1590 | W chi2     0.47 max  0.57
+m =        1/(2 sqrt3) + 0 a =         pi/30  c = +0.030175+0.287094i  P chi2      0.60 max   0.52 delta 1.1590 | W chi2     0.47 max  0.57
+m =               1/sqrt12 a =  0.10479(fit)  c = +0.030195+0.287092i  P chi2      0.60 max   0.53 delta 1.1600 | W chi2     0.46 max  0.57
+m =        1/(2 sqrt3) + 0 a =  0.10479(fit)  c = +0.030195+0.287091i  P chi2      0.60 max   0.53 delta 1.1600 | W chi2     0.46 max  0.57
+m =            0.2873(fit) a =         pi/30  c = +0.030200+0.287332i  P chi2      0.61 max   0.49 delta 1.1582 | W chi2     0.47 max  0.53
+m =                   0.29 a =  0.10479(fit)  c = +0.030334+0.288409i  P chi2      0.88 max   0.51 delta 1.1556 | W chi2     0.57 max  0.42
+m =                   0.29 a =         pi/30  c = +0.030313+0.288411i  P chi2      0.98 max   0.51 delta 1.1547 | W chi2     0.61 max  0.45
+m =  sqrt(1/12)*cos(pi/30) a =         pi/30  c = +0.030009+0.285521i  P chi2      1.32 max   0.74 delta 1.1646 | W chi2     0.79 max  0.79
+m =  sqrt(1/12)*cos(pi/30) a =  0.10479(fit)  c = +0.030030+0.285519i  P chi2      1.44 max   0.74 delta 1.1656 | W chi2     0.82 max  0.80
+m =                   7/24 a =  0.10479(fit)  c = +0.030508+0.290067i  P chi2      2.43 max   0.97 delta 1.1501 | W chi2     1.23 max  0.71
+m =                   7/24 a =         pi/30  c = +0.030487+0.290069i  P chi2      2.64 max   0.97 delta 1.1492 | W chi2     1.31 max  0.74
+m =                    2/7 a =         pi/30  c = +0.029865+0.284149i  P chi2      3.13 max   0.96 delta 1.1696 | W chi2     1.52 max  0.98
+m =                    2/7 a =  0.10479(fit)  c = +0.029885+0.284147i  P chi2      3.36 max   0.95 delta 1.1706 | W chi2     1.57 max  0.99
+m =                   3/10 a =  0.10479(fit)  c = +0.031379+0.298354i  P chi2     29.86 max   3.40 delta 1.1209 | W chi2    13.10 max  2.17
+m =                   3/10 a =         pi/30  c = +0.031359+0.298357i  P chi2     30.69 max   3.40 delta 1.1199 | W chi2    13.36 max  2.16
+m =                    2/7 a =          1/10  c = +0.028524+0.284287i  P chi2     38.17 max   5.21 delta 1.1146 | W chi2    10.46 max  2.44
+m =  sqrt(1/12)*cos(pi/30) a =          1/10  c = +0.028662+0.285659i  P chi2     42.70 max   5.52 delta 1.1100 | W chi2    11.75 max  2.58
+m =        1/(2 sqrt3) + 0 a =          1/10  c = +0.028819+0.287233i  P chi2     49.21 max   5.88 delta 1.1046 | W chi2    13.75 max  2.74
+m =               1/sqrt12 a =          1/10  c = +0.028819+0.287233i  P chi2     49.21 max   5.88 delta 1.1046 | W chi2    13.75 max  2.74
+m =            0.2873(fit) a =          1/10  c = +0.028843+0.287471i  P chi2     50.32 max   5.93 delta 1.1038 | W chi2    14.10 max  2.76
+m =                   0.29 a =          1/10  c = +0.028952+0.288551i  P chi2     55.75 max   6.18 delta 1.1000 | W chi2    15.84 max  2.87
+m =                   7/24 a =          1/10  c = +0.029118+0.290210i  P chi2     65.24 max   6.56 delta 1.0943 | W chi2    19.00 max  3.05
+m =                   3/10 a =           1/9  c = +0.033265+0.298150i  P chi2     70.28 max   6.08 delta 1.2391 | W chi2    11.21 max  2.55
+m =                   3/10 a =         2/9/2  c = +0.033265+0.298150i  P chi2     70.28 max   6.08 delta 1.2391 | W chi2    11.21 max  2.55
+m =               1/sqrt12 a =         pi/30  c = +0.030175+0.287094i  P chi2      0.60 max   0.52 delta 1.1590 | W chi2     0.47 max  0.57
+hits under P: 14 of 121; under W: 16
+c0 in full, P: {'chi2': 0.59926, 'delta': 1.159009, 'maxres': 0.521795}
+  J: -3.1773590827647605e-05
+  res: [ 0.08341394  0.46564    -0.17599901 -0.52179471 -0.00863661  0.06882058
+  0.09385496  0.13588674  0.20037801]
+  Vus: 0.2251641182948475
+  Vcb: 0.041945248970846664
+  Vub: 0.003771173004972603
+  keys: chi2, x, res, bu, bd, Vus, Vcb, Vub, J, delta, mu, md, maxres, hit

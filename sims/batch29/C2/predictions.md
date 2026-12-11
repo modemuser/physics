@@ -1,0 +1,6 @@
+# C2 Predictions — Older labels' three and a fourth against the five places
+
+Before running `C2/run.py`:
+1. Under `OLD[r] = OL[act(GN_MAT, r)]`, `TL`'s 5 places `{1, 2, 3, 4, X}` for each ten-type kind (`Q, u^c, e^c` and opposites) will map 4 places into `OL` copies `1, 2, 3, 4` and 1 place into `OL` copy `None` (non-matter / Higgs-type in `OL`), OR permute/mix copies across `Q, u^c, e^c`. Wait: CRY-1682 says the 5 χ in the older view are node 5 and partial sums along the arm; since `e^c` are the 5 χ, if `χ_1..χ_4` are `OL` copies 1..4 of `e^c` and `χ_X` is `OL` `None`, then `X` is the fifth place for `e^c`, while we will check whether `Q` and `u^c` put the same place into `None`!
+2. For five-bars (`d^c, L` and opposites, 10 pairs in `TL`), `OL` has only 4 matter copies (`1..4`), so at most 4 of the 10 pairs can map to `OL` copies `1..4`, while the remaining 6 pairs must map to `OL` non-matter (`None`).
+3. The older "three" (copies `1, 2, 3` cycled by `s_7 s_8`) corresponds to one of `C1`'s ten threes on ten-types ONLY if all three ten-kinds (`Q, u^c, e^c`) map the same 3 places into `OL` copies `{1, 2, 3}`, and on five-bars only 3 pairs out of 10 carry those copy labels (so it matches the 3 pairs inside a C1 three ONLY if those 3 pairs coincide with the 3 `OL` copies `1, 2, 3`).

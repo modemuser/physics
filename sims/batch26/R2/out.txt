@@ -1,0 +1,16 @@
+Simple roots of D6 in perp60: 6
+  (0, 0, 0, 0, 0, 0, 0, 1) inners: [2, -1, 0, 0, 0, -1]
+  (0, 0, 0, 0, 0, 0, 1, 0) inners: [-1, 2, -1, 0, 0, 0]
+  (0, 0, 0, 0, 0, 1, 0, 0) inners: [0, -1, 2, -1, -1, 0]
+  (0, 0, 0, 0, 1, 0, 0, 0) inners: [0, 0, -1, 2, 0, 0]
+  (1, 1, 2, 2, 1, 0, 0, 0) inners: [0, 0, -1, 0, 2, 0]
+  (1, 2, 2, 4, 3, 2, 1, 0) inners: [-1, 0, 0, 0, 0, 2]
+Orthonormal D6 basis e_1..e_6 verified!
+2 * <b, e_i> in D6 = [7, -5, -3, -1, 1, 3]
+
+Centraliser scan (92,160 elements):
+  Order-4 elements: 18240 (expected 18,240)
+  Multiset {F, F+1, F+2, F+3} on all 128: 6 (expected 6)
+  Consecutive steps (+1,+1,+1,-3)/(-1,-1,-1,+3) on all 128: 2 (expected 2)
+    ('1', (1, 2, 3, 0, 4, 5), [-1, 1, 1, -1, 1, 1])
+    ('1', (3, 0, 1, 2, 4, 5), [-1, -1, 1, 1, 1, 1])

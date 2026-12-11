@@ -1,0 +1,45 @@
+run 1245: rebuild of holon runs 526-541.  turn inverse error 7.8e-16, write-turn scale 0.000188
+writes in 800 ticks: 239 (needle at tick 191)
+run 526 forward 800 ticks: |hidden| end 20.703, world max 1.196, tape: omega entries 26400, alpha entries 239 words
+  back to the start WITH the tape: brain-body error 2.62e-13, world error 9.76e-15, max single place 4.85e-14
+  back WITH THE TAPE ERASED (all entries zero): brain-body error 12.00, world error 0.15
+  check (a): from the pair (state, tape) after n = 100,200,...,800 ticks the start is replayed to worst error 2.62e-13
+  check (b): tape erased: back-run misses the start by 12.00 (brain-body) and 0.15 (world); the start itself has size 7.31 and 0.00
+  check (b): world start different by 1: start apart 1.000, end states apart 7.38e-01
+  check (b): hidden start different by 1: start apart 1.000, end states apart 6.94e-01
+  check (b): first code word different (16 bits flipped): start apart 8.000, end states apart 1.24e+00
+  check (c, replay form): start error of the back-run by tape used: both: 2.62e-13 / 9.76e-15; alpha only: 1.58e+01 / 5.15e-01; omega only: 1.17e+01 / 6.20e-01; neither: 1.20e+01 / 1.48e-01
+needle at tick 191: size 7.484; code part 7.483 (99.98% of the square, 99.99% of the size), hidden part 0.0928; world 0.0e+00
+run 527 healing (difference between history with and without the needle):
+    0 ticks after: code bits differing 14, hidden 0.012, world 0.0000 (of needle size)
+    5 ticks after: code bits differing 0, hidden 0.133, world 0.0040 (of needle size)
+   50 ticks after: code bits differing 0, hidden 0.097, world 0.0100 (of needle size)
+  200 ticks after: code bits differing 0, hidden 0.081, world 0.0052 (of needle size)
+run 538 linearity: lens prediction of the hidden part vs measured residual of the tape: match 1.000000, size ratio 1.000000; mismatch 4.5e-12; same code bits in all lens columns: True
+  heat signal of the needle: rms per entry 8.96e-03; heat entries themselves rms 3.23e-01
+run 537 (80 ticks of tape):
+  alpha  eye: match with true needle 0.9999, error 0.012, hidden-part match 0.000
+  omega  eye: match with true needle -0.0006, error 1678874902.259, hidden-part match -0.051
+  both   eye: match with true needle 1.0000, error 0.002, hidden-part match 0.984
+  smear: the hidden part's heat signal in the first 20 of 80 ticks is 62.2% of its size over 80 ticks
+run 539 (both eyes, longer tape):
+   20 ticks: hidden-part match 0.9019, whole-needle error 5.70e-03; lens singular values weakest/strongest 3.5e-14, numerical rank 125 of 216
+   80 ticks: hidden-part match 0.9844, whole-needle error 2.21e-03; lens singular values weakest/strongest 3.7e-13, numerical rank 198 of 216
+  200 ticks: hidden-part match 1.0000, whole-needle error 5.47e-09; lens singular values weakest/strongest 1.0e-07, numerical rank 216 of 216
+  400 ticks: hidden-part match 1.0000, whole-needle error 6.00e-12; lens singular values weakest/strongest 3.3e-04, numerical rank 216 of 216
+(the numerical ranks above also answer "do all 216 hidden directions show up in the heat within 80 ticks": see the 80-tick line)
+rewind by the tape from tick 591 to the needle tick: differs from the recorded state by 2.1e-13
+run 540 erase (rewind to the needle, subtract the picture, replay 400 ticks; off = size of difference to the needle-free history, in needle size):
+  nothing        : holon off 7.03e-02, world off 1.63e-03, readable bits differing 14, heat tape off 1.00e+00
+  alpha eye only : holon off 8.85e-03, world off 2.52e-04, readable bits differing 0, heat tape off 6.31e-02
+  both eyes      : holon off 6.00e-12, world off 1.06e-15, readable bits differing 0, heat tape off 2.33e-13
+  true needle    : holon off 0.00e+00, world off 0.00e+00, readable bits differing 0, heat tape off 0.00e+00
+run 541 (noise on the heat entries, fraction of the needle's own heat signal per entry; alpha bits clean):
+  noise     0: hidden match 1.000, holon off after erasing 6e-12, heat tape scar 2.33e-13
+  noise  0.01: hidden match 0.156, holon off after erasing 0.0611, heat tape scar 0.00132
+  noise   0.1: hidden match -0.001, holon off after erasing 0.553, heat tape scar 0.0125
+  noise     1: hidden match 0.003, holon off after erasing 3.82, heat tape scar 0.129
+  noise    10: hidden match 0.038, holon off after erasing 71.8, heat tape scar 1.31
+  check (c, lens form, 400 ticks): needle error alpha only 0.012 (hidden match 0.00), omega only 5.488 (hidden match -0.06), both 6.0e-12 (hidden match 1.0000)
+  check (c, replay form): what was put in (the needle), 400 ticks of tape: alpha entries alone error 0.012, omega (heat) entries alone error 5.488, both 6.0e-12; and the back-run to the start: both 2.6e-13, alpha only 15.81, omega only 11.66, neither 12.00 (brain-body error)
+done in 1 s

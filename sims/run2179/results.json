@@ -1,0 +1,2336 @@
+{
+ "0 Y and T3 of the nucleon roots: <a, s5> = 3 for all 20, <a, c> = +1 (proton roots), -1 (neutron roots); |s5|^2 = 30, |c|^2 = 2, <s5, c> = 0; no colour part (product 0 with the six gluons)": {
+  "ok": true,
+  "detail": ""
+ },
+ "0 the places' block: <w_S, w_T> = 6/5 (same slot), 1/5 (one place shared), -4/5 (disjoint), the same for both kinds: P_S = y + t + w_S, N_S = y - t + w_S": {
+  "ok": true,
+  "detail": "{(2, 12): 40, (1, 2): 240, (0, -8): 120}"
+ },
+ "0 RANKS: all 20 nucleon roots span 6 dimensions; one kind alone 5; the places' block 4; nucleon roots with the five places still 6": {
+  "ok": true,
+  "detail": "(6, 5, 4, 6)"
+ },
+ "ranks": {
+  "all20": 6,
+  "one_kind": 5,
+  "places_block": 4,
+  "with_places": 6
+ },
+ "0 the tick's overlap of days B(a,b) = sum_t g_t(a) g_t(b) = G_Y + 15 G_T3 + 6 G_places on nucleon roots (CRY-1910): 6<a,b> + 3 like kinds, 6<a,b> - 6 unlike": {
+  "ok": true,
+  "detail": ""
+ },
+ "1 V > 0 iff rank = A; V <= 2^A with equality iff all products are 0 (Hadamard), on every orbit": {
+  "ok": true,
+  "detail": ""
+ },
+ "1 P1: EVERY set of 7 or 8 nucleon roots has V = 0 (rank <= 6): all orbits of A = 7, 8": {
+  "ok": true,
+  "detail": "{(0, 7): 4, (1, 6): 28, (2, 5): 120, (3, 4): 251, (0, 8): 2, (1, 7): 18, (2, 6): 102, (3, 5): 296, (4, 4): 236}"
+ },
+ "volumes": {
+  "0_1": {
+   "A": 1,
+   "orbits": 1,
+   "sets": 10,
+   "zero": 0,
+   "maxV": 2,
+   "minVpos": 2,
+   "dist": {
+    "2": 10
+   },
+   "maxorb": [
+    [
+     10,
+     2,
+     0,
+     0
+    ]
+   ],
+   "minorb": [
+    [
+     10,
+     2,
+     0,
+     0
+    ]
+   ],
+   "maxper": 2,
+   "minper": 2,
+   "maxVB": 15,
+   "minVBpos": 15
+  },
+  "0_2": {
+   "A": 2,
+   "orbits": 2,
+   "sets": 45,
+   "zero": 0,
+   "maxV": 4,
+   "minVpos": 3,
+   "dist": {
+    "3": 30,
+    "4": 15
+   },
+   "maxorb": [
+    [
+     15,
+     4,
+     0,
+     0
+    ]
+   ],
+   "minorb": [
+    [
+     30,
+     6,
+     0,
+     1
+    ]
+   ],
+   "maxper": 5,
+   "minper": 4,
+   "maxVB": 216,
+   "minVBpos": 144
+  },
+  "1_1": {
+   "A": 2,
+   "orbits": 3,
+   "sets": 100,
+   "zero": 0,
+   "maxV": 4,
+   "minVpos": 3,
+   "dist": {
+    "3": 40,
+    "4": 60
+   },
+   "maxorb": [
+    [
+     60,
+     4,
+     0,
+     0
+    ]
+   ],
+   "minorb": [
+    [
+     30,
+     2,
+     1,
+     0
+    ],
+    [
+     10,
+     6,
+     0,
+     1
+    ]
+   ],
+   "maxper": 5,
+   "minper": 4,
+   "maxVB": 225,
+   "minVBpos": 81
+  },
+  "0_3": {
+   "A": 3,
+   "orbits": 4,
+   "sets": 120,
+   "zero": 0,
+   "maxV": 6,
+   "minVpos": 4,
+   "dist": {
+    "4": 90,
+    "6": 30
+   },
+   "maxorb": [
+    [
+     30,
+     8,
+     0,
+     1
+    ]
+   ],
+   "minorb": [
+    [
+     60,
+     10,
+     0,
+     2
+    ],
+    [
+     10,
+     12,
+     0,
+     3
+    ],
+    [
+     20,
+     12,
+     0,
+     3
+    ]
+   ],
+   "maxper": 16,
+   "minper": 10,
+   "maxVB": 2052,
+   "minVBpos": 1188
+  },
+  "1_2": {
+   "A": 3,
+   "orbits": 8,
+   "sets": 450,
+   "zero": 0,
+   "maxV": 8,
+   "minVpos": 4,
+   "dist": {
+    "4": 240,
+    "6": 150,
+    "8": 60
+   },
+   "maxorb": [
+    [
+     60,
+     6,
+     0,
+     0
+    ]
+   ],
+   "minorb": [
+    [
+     30,
+     4,
+     2,
+     1
+    ],
+    [
+     30,
+     6,
+     1,
+     1
+    ],
+    [
+     120,
+     6,
+     1,
+     1
+    ],
+    [
+     60,
+     10,
+     0,
+     2
+    ]
+   ],
+   "maxper": 16,
+   "minper": 8,
+   "maxVB": 2376,
+   "minVBpos": 432
+  },
+  "0_4": {
+   "A": 4,
+   "orbits": 6,
+   "sets": 210,
+   "zero": 15,
+   "maxV": 8,
+   "minVpos": 4,
+   "dist": {
+    "0": 15,
+    "4": 60,
+    "5": 125,
+    "8": 10
+   },
+   "maxorb": [
+    [
+     10,
+     14,
+     0,
+     3
+    ]
+   ],
+   "minorb": [
+    [
+     60,
+     18,
+     0,
+     5
+    ]
+   ],
+   "maxper": 65,
+   "minper": 29,
+   "maxVB": 16848,
+   "minVBpos": 7776
+  },
+  "1_3": {
+   "A": 4,
+   "orbits": 18,
+   "sets": 1200,
+   "zero": 0,
+   "maxV": 12,
+   "minVpos": 4,
+   "dist": {
+    "4": 300,
+    "5": 550,
+    "8": 260,
+    "9": 30,
+    "12": 60
+   },
+   "maxorb": [
+    [
+     60,
+     10,
+     0,
+     1
+    ]
+   ],
+   "minorb": [
+    [
+     60,
+     10,
+     1,
+     2
+    ],
+    [
+     60,
+     10,
+     2,
+     3
+    ],
+    [
+     120,
+     12,
+     1,
+     3
+    ],
+    [
+     60,
+     14,
+     0,
+     3
+    ]
+   ],
+   "maxper": 65,
+   "minper": 20,
+   "maxVB": 21708,
+   "minVBpos": 2268
+  },
+  "2_2": {
+   "A": 4,
+   "orbits": 19,
+   "sets": 2025,
+   "zero": 105,
+   "maxV": 16,
+   "minVpos": 4,
+   "dist": {
+    "0": 105,
+    "4": 480,
+    "5": 840,
+    "8": 300,
+    "9": 30,
+    "12": 240,
+    "16": 30
+   },
+   "maxorb": [
+    [
+     30,
+     8,
+     0,
+     0
+    ]
+   ],
+   "minorb": [
+    [
+     120,
+     6,
+     3,
+     2
+    ],
+    [
+     240,
+     10,
+     1,
+     2
+    ],
+    [
+     120,
+     12,
+     1,
+     3
+    ]
+   ],
+   "maxper": 48,
+   "minper": 16,
+   "maxVB": 25920,
+   "minVBpos": 2268
+  },
+  "0_5": {
+   "A": 5,
+   "orbits": 6,
+   "sets": 252,
+   "zero": 90,
+   "maxV": 4,
+   "minVpos": 4,
+   "dist": {
+    "0": 90,
+    "4": 162
+   },
+   "maxorb": [
+    [
+     12,
+     20,
+     0,
+     5
+    ],
+    [
+     60,
+     22,
+     0,
+     6
+    ],
+    [
+     60,
+     24,
+     0,
+     7
+    ],
+    [
+     30,
+     26,
+     0,
+     8
+    ]
+   ],
+   "minorb": [
+    [
+     12,
+     20,
+     0,
+     5
+    ],
+    [
+     60,
+     22,
+     0,
+     6
+    ],
+    [
+     60,
+     24,
+     0,
+     7
+    ],
+    [
+     30,
+     26,
+     0,
+     8
+    ]
+   ],
+   "maxper": 184,
+   "minper": 84,
+   "maxVB": 50544,
+   "minVBpos": 50544
+  },
+  "1_4": {
+   "A": 5,
+   "orbits": 28,
+   "sets": 2100,
+   "zero": 150,
+   "maxV": 10,
+   "minVpos": 4,
+   "dist": {
+    "0": 150,
+    "4": 1350,
+    "6": 420,
+    "10": 180
+   },
+   "maxorb": [
+    [
+     60,
+     14,
+     1,
+     3
+    ],
+    [
+     60,
+     16,
+     0,
+     3
+    ],
+    [
+     60,
+     18,
+     0,
+     4
+    ]
+   ],
+   "minorb": [
+    [
+     120,
+     14,
+     1,
+     3
+    ],
+    [
+     120,
+     14,
+     2,
+     4
+    ],
+    [
+     120,
+     14,
+     2,
+     4
+    ],
+    [
+     60,
+     14,
+     3,
+     5
+    ],
+    [
+     120,
+     16,
+     1,
+     4
+    ],
+    [
+     60,
+     16,
+     2,
+     5
+    ],
+    [
+     120,
+     16,
+     2,
+     5
+    ],
+    [
+     60,
+     18,
+     1,
+     5
+    ],
+    [
+     120,
+     18,
+     1,
+     5
+    ],
+    [
+     120,
+     18,
+     1,
+     5
+    ],
+    [
+     30,
+     18,
+     2,
+     6
+    ],
+    [
+     60,
+     20,
+     0,
+     5
+    ],
+    [
+     60,
+     20,
+     1,
+     6
+    ],
+    [
+     60,
+     20,
+     1,
+     6
+    ],
+    [
+     120,
+     22,
+     0,
+     6
+    ]
+   ],
+   "maxper": 184,
+   "minper": 58,
+   "maxVB": 108864,
+   "minVBpos": 11664
+  },
+  "2_3": {
+   "A": 5,
+   "orbits": 62,
+   "sets": 5400,
+   "zero": 900,
+   "maxV": 18,
+   "minVpos": 4,
+   "dist": {
+    "0": 900,
+    "4": 3060,
+    "6": 630,
+    "10": 540,
+    "16": 180,
+    "18": 90
+   },
+   "maxorb": [
+    [
+     60,
+     10,
+     1,
+     1
+    ],
+    [
+     30,
+     14,
+     0,
+     2
+    ]
+   ],
+   "minorb": [
+    [
+     60,
+     8,
+     4,
+     3
+    ],
+    [
+     120,
+     10,
+     2,
+     2
+    ],
+    [
+     120,
+     10,
+     2,
+     2
+    ],
+    [
+     60,
+     10,
+     3,
+     3
+    ],
+    [
+     120,
+     10,
+     3,
+     3
+    ],
+    [
+     120,
+     10,
+     3,
+     3
+    ],
+    [
+     120,
+     10,
+     3,
+     3
+    ],
+    [
+     120,
+     10,
+     3,
+     3
+    ],
+    [
+     60,
+     10,
+     4,
+     4
+    ],
+    [
+     60,
+     12,
+     2,
+     3
+    ],
+    [
+     60,
+     12,
+     2,
+     3
+    ],
+    [
+     120,
+     12,
+     2,
+     3
+    ],
+    [
+     120,
+     12,
+     2,
+     3
+    ],
+    [
+     120,
+     12,
+     2,
+     3
+    ],
+    [
+     120,
+     12,
+     3,
+     4
+    ],
+    [
+     120,
+     12,
+     3,
+     4
+    ],
+    [
+     120,
+     14,
+     1,
+     3
+    ],
+    [
+     120,
+     14,
+     1,
+     3
+    ],
+    [
+     60,
+     14,
+     2,
+     4
+    ],
+    [
+     120,
+     14,
+     2,
+     4
+    ],
+    [
+     120,
+     14,
+     2,
+     4
+    ],
+    [
+     60,
+     16,
+     1,
+     4
+    ],
+    [
+     60,
+     16,
+     1,
+     4
+    ],
+    [
+     120,
+     16,
+     1,
+     4
+    ],
+    [
+     120,
+     16,
+     1,
+     4
+    ],
+    [
+     120,
+     16,
+     1,
+     4
+    ],
+    [
+     60,
+     16,
+     2,
+     5
+    ],
+    [
+     120,
+     18,
+     0,
+     4
+    ],
+    [
+     120,
+     18,
+     1,
+     5
+    ],
+    [
+     120,
+     18,
+     1,
+     5
+    ]
+   ],
+   "maxper": 184,
+   "minper": 48,
+   "maxVB": 186624,
+   "minVBpos": 11664
+  },
+  "0_6": {
+   "A": 6,
+   "orbits": 6,
+   "sets": 210,
+   "zero": 210,
+   "maxV": 0,
+   "minVpos": null,
+   "dist": {
+    "0": 210
+   },
+   "maxorb": [],
+   "minorb": [],
+   "maxper": 896,
+   "minper": 404,
+   "maxVB": 0,
+   "minVBpos": null
+  },
+  "1_5": {
+   "A": 6,
+   "orbits": 32,
+   "sets": 2520,
+   "zero": 900,
+   "maxV": 3,
+   "minVpos": 3,
+   "dist": {
+    "0": 900,
+    "3": 1620
+   },
+   "maxorb": [
+    [
+     60,
+     20,
+     1,
+     5
+    ],
+    [
+     60,
+     20,
+     2,
+     6
+    ],
+    [
+     120,
+     20,
+     2,
+     6
+    ],
+    [
+     60,
+     20,
+     3,
+     7
+    ],
+    [
+     60,
+     20,
+     3,
+     7
+    ],
+    [
+     60,
+     22,
+     1,
+     6
+    ],
+    [
+     120,
+     22,
+     1,
+     6
+    ],
+    [
+     60,
+     22,
+     2,
+     7
+    ],
+    [
+     120,
+     22,
+     2,
+     7
+    ],
+    [
+     30,
+     22,
+     3,
+     8
+    ],
+    [
+     60,
+     24,
+     1,
+     7
+    ],
+    [
+     120,
+     24,
+     1,
+     7
+    ],
+    [
+     120,
+     24,
+     1,
+     7
+    ],
+    [
+     120,
+     24,
+     2,
+     8
+    ],
+    [
+     120,
+     24,
+     2,
+     8
+    ],
+    [
+     120,
+     26,
+     1,
+     8
+    ],
+    [
+     30,
+     26,
+     2,
+     9
+    ],
+    [
+     60,
+     28,
+     0,
+     8
+    ],
+    [
+     60,
+     28,
+     1,
+     9
+    ],
+    [
+     60,
+     30,
+     0,
+     9
+    ]
+   ],
+   "minorb": [
+    [
+     60,
+     20,
+     1,
+     5
+    ],
+    [
+     60,
+     20,
+     2,
+     6
+    ],
+    [
+     120,
+     20,
+     2,
+     6
+    ],
+    [
+     60,
+     20,
+     3,
+     7
+    ],
+    [
+     60,
+     20,
+     3,
+     7
+    ],
+    [
+     60,
+     22,
+     1,
+     6
+    ],
+    [
+     120,
+     22,
+     1,
+     6
+    ],
+    [
+     60,
+     22,
+     2,
+     7
+    ],
+    [
+     120,
+     22,
+     2,
+     7
+    ],
+    [
+     30,
+     22,
+     3,
+     8
+    ],
+    [
+     60,
+     24,
+     1,
+     7
+    ],
+    [
+     120,
+     24,
+     1,
+     7
+    ],
+    [
+     120,
+     24,
+     1,
+     7
+    ],
+    [
+     120,
+     24,
+     2,
+     8
+    ],
+    [
+     120,
+     24,
+     2,
+     8
+    ],
+    [
+     120,
+     26,
+     1,
+     8
+    ],
+    [
+     30,
+     26,
+     2,
+     9
+    ],
+    [
+     60,
+     28,
+     0,
+     8
+    ],
+    [
+     60,
+     28,
+     1,
+     9
+    ],
+    [
+     60,
+     30,
+     0,
+     9
+    ]
+   ],
+   "maxper": 672,
+   "minper": 197,
+   "maxVB": 58320,
+   "minVBpos": 58320
+  },
+  "2_4": {
+   "A": 6,
+   "orbits": 102,
+   "sets": 9450,
+   "zero": 4320,
+   "maxV": 12,
+   "minVpos": 3,
+   "dist": {
+    "0": 4320,
+    "3": 4680,
+    "12": 450
+   },
+   "maxorb": [
+    [
+     60,
+     14,
+     2,
+     3
+    ],
+    [
+     60,
+     14,
+     2,
+     3
+    ],
+    [
+     120,
+     16,
+     1,
+     3
+    ],
+    [
+     30,
+     16,
+     2,
+     4
+    ],
+    [
+     60,
+     16,
+     2,
+     4
+    ],
+    [
+     120,
+     18,
+     1,
+     4
+    ]
+   ],
+   "minorb": [
+    [
+     120,
+     14,
+     2,
+     3
+    ],
+    [
+     120,
+     14,
+     3,
+     4
+    ],
+    [
+     120,
+     14,
+     3,
+     4
+    ],
+    [
+     120,
+     14,
+     3,
+     4
+    ],
+    [
+     120,
+     14,
+     3,
+     4
+    ],
+    [
+     60,
+     14,
+     4,
+     5
+    ],
+    [
+     60,
+     14,
+     4,
+     5
+    ],
+    [
+     120,
+     14,
+     4,
+     5
+    ],
+    [
+     120,
+     14,
+     4,
+     5
+    ],
+    [
+     60,
+     16,
+     2,
+     4
+    ],
+    [
+     120,
+     16,
+     2,
+     4
+    ],
+    [
+     120,
+     16,
+     3,
+     5
+    ],
+    [
+     120,
+     16,
+     3,
+     5
+    ],
+    [
+     120,
+     16,
+     3,
+     5
+    ],
+    [
+     60,
+     16,
+     4,
+     6
+    ],
+    [
+     120,
+     16,
+     4,
+     6
+    ],
+    [
+     120,
+     18,
+     1,
+     4
+    ],
+    [
+     60,
+     18,
+     2,
+     5
+    ],
+    [
+     120,
+     18,
+     2,
+     5
+    ],
+    [
+     120,
+     18,
+     2,
+     5
+    ],
+    [
+     120,
+     18,
+     2,
+     5
+    ],
+    [
+     120,
+     18,
+     2,
+     5
+    ],
+    [
+     120,
+     18,
+     2,
+     5
+    ],
+    [
+     120,
+     18,
+     2,
+     5
+    ],
+    [
+     120,
+     18,
+     2,
+     5
+    ],
+    [
+     120,
+     18,
+     3,
+     6
+    ],
+    [
+     120,
+     18,
+     3,
+     6
+    ],
+    [
+     120,
+     18,
+     3,
+     6
+    ],
+    [
+     120,
+     18,
+     3,
+     6
+    ],
+    [
+     120,
+     18,
+     3,
+     6
+    ],
+    [
+     60,
+     18,
+     4,
+     7
+    ],
+    [
+     120,
+     20,
+     1,
+     5
+    ],
+    [
+     60,
+     20,
+     2,
+     6
+    ],
+    [
+     60,
+     20,
+     2,
+     6
+    ],
+    [
+     120,
+     20,
+     2,
+     6
+    ],
+    [
+     120,
+     20,
+     2,
+     6
+    ],
+    [
+     120,
+     20,
+     3,
+     7
+    ],
+    [
+     120,
+     22,
+     1,
+     6
+    ],
+    [
+     120,
+     22,
+     1,
+     6
+    ],
+    [
+     60,
+     22,
+     2,
+     7
+    ],
+    [
+     60,
+     22,
+     2,
+     7
+    ],
+    [
+     120,
+     22,
+     2,
+     7
+    ],
+    [
+     60,
+     24,
+     0,
+     6
+    ],
+    [
+     120,
+     24,
+     1,
+     7
+    ],
+    [
+     60,
+     24,
+     2,
+     8
+    ]
+   ],
+   "maxper": 672,
+   "minper": 140,
+   "maxVB": 233280,
+   "minVBpos": 58320
+  },
+  "3_3": {
+   "A": 6,
+   "orbits": 90,
+   "sets": 14400,
+   "zero": 7080,
+   "maxV": 27,
+   "minVpos": 3,
+   "dist": {
+    "0": 7080,
+    "3": 6570,
+    "12": 720,
+    "27": 30
+   },
+   "maxorb": [
+    [
+     30,
+     14,
+     1,
+     2
+    ]
+   ],
+   "minorb": [
+    [
+     120,
+     12,
+     3,
+     3
+    ],
+    [
+     120,
+     12,
+     3,
+     3
+    ],
+    [
+     120,
+     12,
+     3,
+     3
+    ],
+    [
+     120,
+     12,
+     4,
+     4
+    ],
+    [
+     240,
+     12,
+     4,
+     4
+    ],
+    [
+     240,
+     12,
+     4,
+     4
+    ],
+    [
+     120,
+     12,
+     5,
+     5
+    ],
+    [
+     120,
+     12,
+     5,
+     5
+    ],
+    [
+     240,
+     14,
+     2,
+     3
+    ],
+    [
+     120,
+     14,
+     3,
+     4
+    ],
+    [
+     120,
+     14,
+     3,
+     4
+    ],
+    [
+     240,
+     14,
+     3,
+     4
+    ],
+    [
+     240,
+     14,
+     3,
+     4
+    ],
+    [
+     120,
+     14,
+     4,
+     5
+    ],
+    [
+     30,
+     14,
+     5,
+     6
+    ],
+    [
+     240,
+     16,
+     2,
+     4
+    ],
+    [
+     240,
+     16,
+     2,
+     4
+    ],
+    [
+     240,
+     16,
+     2,
+     4
+    ],
+    [
+     120,
+     16,
+     3,
+     5
+    ],
+    [
+     240,
+     16,
+     3,
+     5
+    ],
+    [
+     240,
+     16,
+     3,
+     5
+    ],
+    [
+     240,
+     16,
+     3,
+     5
+    ],
+    [
+     240,
+     16,
+     3,
+     5
+    ],
+    [
+     240,
+     16,
+     3,
+     5
+    ],
+    [
+     240,
+     16,
+     4,
+     6
+    ],
+    [
+     60,
+     18,
+     2,
+     5
+    ],
+    [
+     120,
+     18,
+     2,
+     5
+    ],
+    [
+     240,
+     18,
+     2,
+     5
+    ],
+    [
+     240,
+     18,
+     2,
+     5
+    ],
+    [
+     240,
+     18,
+     3,
+     6
+    ],
+    [
+     120,
+     20,
+     1,
+     5
+    ],
+    [
+     120,
+     20,
+     1,
+     5
+    ],
+    [
+     120,
+     20,
+     2,
+     6
+    ],
+    [
+     240,
+     20,
+     2,
+     6
+    ],
+    [
+     120,
+     20,
+     3,
+     7
+    ],
+    [
+     240,
+     22,
+     1,
+     6
+    ],
+    [
+     120,
+     22,
+     2,
+     7
+    ]
+   ],
+   "maxper": 896,
+   "minper": 125,
+   "maxVB": 524880,
+   "minVBpos": 58320
+  },
+  "0_7": {
+   "A": 7,
+   "orbits": 4,
+   "sets": 120,
+   "zero": 120,
+   "maxV": 0,
+   "minVpos": null,
+   "dist": {
+    "0": 120
+   },
+   "maxorb": [],
+   "minorb": [],
+   "maxper": 3136,
+   "minper": 1904,
+   "maxVB": 0,
+   "minVBpos": null
+  },
+  "1_6": {
+   "A": 7,
+   "orbits": 28,
+   "sets": 2100,
+   "zero": 2100,
+   "maxV": 0,
+   "minVpos": null,
+   "dist": {
+    "0": 2100
+   },
+   "maxorb": [],
+   "minorb": [],
+   "maxper": 3136,
+   "minper": 808,
+   "maxVB": 0,
+   "minVBpos": null
+  },
+  "2_5": {
+   "A": 7,
+   "orbits": 120,
+   "sets": 11340,
+   "zero": 11340,
+   "maxV": 0,
+   "minVpos": null,
+   "dist": {
+    "0": 11340
+   },
+   "maxorb": [],
+   "minorb": [],
+   "maxper": 3112,
+   "minper": 464,
+   "maxVB": 0,
+   "minVBpos": null
+  },
+  "3_4": {
+   "A": 7,
+   "orbits": 251,
+   "sets": 25200,
+   "zero": 25200,
+   "maxV": 0,
+   "minVpos": null,
+   "dist": {
+    "0": 25200
+   },
+   "maxorb": [],
+   "minorb": [],
+   "maxper": 3136,
+   "minper": 400,
+   "maxVB": 0,
+   "minVBpos": null
+  },
+  "0_8": {
+   "A": 8,
+   "orbits": 2,
+   "sets": 45,
+   "zero": 45,
+   "maxV": 0,
+   "minVpos": null,
+   "dist": {
+    "0": 45
+   },
+   "maxorb": [],
+   "minorb": [],
+   "maxper": 14064,
+   "minper": 11128,
+   "maxVB": 0,
+   "minVBpos": null
+  },
+  "1_7": {
+   "A": 8,
+   "orbits": 18,
+   "sets": 1200,
+   "zero": 1200,
+   "maxV": 0,
+   "minVpos": null,
+   "dist": {
+    "0": 1200
+   },
+   "maxorb": [],
+   "minorb": [],
+   "maxper": 10468,
+   "minper": 4212,
+   "maxVB": 0,
+   "minVBpos": null
+  },
+  "2_6": {
+   "A": 8,
+   "orbits": 102,
+   "sets": 9450,
+   "zero": 9450,
+   "maxV": 0,
+   "minVpos": null,
+   "dist": {
+    "0": 9450
+   },
+   "maxorb": [],
+   "minorb": [],
+   "maxper": 14064,
+   "minper": 2084,
+   "maxVB": 0,
+   "minVBpos": null
+  },
+  "3_5": {
+   "A": 8,
+   "orbits": 296,
+   "sets": 30240,
+   "zero": 30240,
+   "maxV": 0,
+   "minVpos": null,
+   "dist": {
+    "0": 30240
+   },
+   "maxorb": [],
+   "minorb": [],
+   "maxper": 14064,
+   "minper": 1320,
+   "maxVB": 0,
+   "minVBpos": null
+  },
+  "4_4": {
+   "A": 8,
+   "orbits": 236,
+   "sets": 44100,
+   "zero": 44100,
+   "maxV": 0,
+   "minVpos": null,
+   "dist": {
+    "0": 44100
+   },
+   "maxorb": [],
+   "minorb": [],
+   "maxper": 14064,
+   "minper": 1300,
+   "maxVB": 0,
+   "minVBpos": null
+  }
+ },
+ "1 P2 deuteron: orthogonal pair V = 4 (60 sets), linked p + n = h V = 3 (30), one slot V = 3 (10)": {
+  "ok": true,
+  "detail": "{'(1, 0)': (30, 3), '(0, 0)': (60, 4), '(0, 1)': (10, 3)}"
+ },
+ "1 P2 closed four: V = 16 = 2^4, and it is the ONLY orbit of (2,2) with V = 16 (30 sets)": {
+  "ok": true,
+  "detail": ""
+ },
+ "1b every independent six has V = 3 k^2, k = 1, 2, 3 (a sublattice of index k in E6's root lattice, determinant 3): V = 3 means the six are a BASIS of the colourless lattice": {
+  "ok": true,
+  "detail": "{3: 102, 12: 9, 27: 1}"
+ },
+ "1b the best six is three pairs at right angles to one another, each pair with product +-1 (V = 3 each: an A2): 27 = 3^3, three A2 in E6 (index 3); it holds NO closed four": {
+  "ok": true,
+  "detail": ""
+ },
+ "with_four_2_3": {
+  "16": 2,
+  "0": 1
+ },
+ "with_four_2_4": {
+  "12": 4,
+  "0": 6
+ },
+ "with_four_3_3": {
+  "0": 8,
+  "12": 3
+ },
+ "place_linked d": [
+  0,
+  4,
+  4,
+  4,
+  4
+ ],
+ "place_orthogonal d": [
+  4,
+  4,
+  6,
+  6,
+  8
+ ],
+ "place_one-slot d": [
+  4,
+  4,
+  4,
+  6,
+  6
+ ],
+ "place_t two links": [
+  0,
+  0,
+  4,
+  4,
+  5
+ ],
+ "place_t orthogonal": [
+  4,
+  8,
+  8,
+  12,
+  12
+ ],
+ "place_closed four": [
+  0,
+  16,
+  16,
+  16,
+  16
+ ],
+ "1 P2 a linked pair with its place, a closed four with its place: V = 0 (p + n = h; the four sums to 2h); no place is at right angles to a closed four": {
+  "ok": true,
+  "detail": "([0, 4, 4, 4, 4], [0, 16, 16, 16, 16])"
+ },
+ "gain": {
+  "H-2": {
+   "Rmax": "1",
+   "Rmin": "3/4",
+   "part_max": "n+p",
+   "part_min": "n+p"
+  },
+  "H-3": {
+   "Rmax": "1",
+   "Rmin": "2/3",
+   "part_max": "n+d",
+   "part_min": "n+d"
+  },
+  "He-3": {
+   "Rmax": "1",
+   "Rmin": "2/3",
+   "part_max": "p+d",
+   "part_min": "p+d"
+  },
+  "n-4": {
+   "Rmax": "1/2",
+   "Rmin": "1/4",
+   "part_max": "n+n+n+n",
+   "part_min": "n+n+n+n"
+  },
+  "H-4": {
+   "Rmax": "3/4",
+   "Rmin": "1/2",
+   "part_max": "n+n+d",
+   "part_min": "n+t"
+  },
+  "He-4": {
+   "Rmax": "1",
+   "Rmin": "1/2",
+   "part_max": "d+d",
+   "part_min": "p+t"
+  },
+  "Li-4": {
+   "Rmax": "3/4",
+   "Rmin": "1/2",
+   "part_max": "p+p+d",
+   "part_min": "p+h"
+  },
+  "H-5": {
+   "Rmax": "5/16",
+   "Rmin": "1/4",
+   "part_max": "n+n+n+d",
+   "part_min": "n+n+t"
+  },
+  "He-5": {
+   "Rmax": "9/16",
+   "Rmin": "1/2",
+   "part_max": "n+a",
+   "part_min": "n+a"
+  },
+  "Li-5": {
+   "Rmax": "9/16",
+   "Rmin": "1/2",
+   "part_max": "p+a",
+   "part_min": "p+a"
+  },
+  "n-6": {
+   "Rmax": "0",
+   "Rmin": "None",
+   "part_max": "n+n+n+n+n+n",
+   "part_min": "n+n+n+n+n+n"
+  },
+  "H-6": {
+   "Rmax": "3/64",
+   "Rmin": "3/32",
+   "part_max": "n+n+n+n+d",
+   "part_min": "n+n+n+t"
+  },
+  "He-6": {
+   "Rmax": "3/16",
+   "Rmin": "3/16",
+   "part_max": "n+n+a",
+   "part_min": "n+n+a"
+  },
+  "Li-6": {
+   "Rmax": "27/64",
+   "Rmin": "1/4",
+   "part_max": "d+a",
+   "part_min": "d+a"
+  },
+  "Be-6": {
+   "Rmax": "3/16",
+   "Rmin": "3/16",
+   "part_max": "p+p+a",
+   "part_min": "p+p+a"
+  },
+  "H-7": {
+   "Rmax": "0",
+   "Rmin": "None",
+   "part_max": "n+n+n+n+n+d",
+   "part_min": "n+n+n+n+t"
+  },
+  "He-7": {
+   "Rmax": "0",
+   "Rmin": "None",
+   "part_max": "n+n+n+a",
+   "part_min": "n+n+n+a"
+  },
+  "Li-7": {
+   "Rmax": "0",
+   "Rmin": "None",
+   "part_max": "n+d+a",
+   "part_min": "t+a"
+  },
+  "Be-7": {
+   "Rmax": "0",
+   "Rmin": "None",
+   "part_max": "p+d+a",
+   "part_min": "h+a"
+  },
+  "B-7": {
+   "Rmax": "0",
+   "Rmin": "None",
+   "part_max": "p+p+p+a",
+   "part_min": "p+p+p+a"
+  },
+  "He-8": {
+   "Rmax": "0",
+   "Rmin": "None",
+   "part_max": "n+n+n+n+a",
+   "part_min": "n+n+n+n+a"
+  },
+  "Li-8": {
+   "Rmax": "0",
+   "Rmin": "None",
+   "part_max": "n+n+d+a",
+   "part_min": "n+t+a"
+  },
+  "Be-8": {
+   "Rmax": "0",
+   "Rmin": "None",
+   "part_max": "a+a",
+   "part_min": "a+a"
+  },
+  "B-8": {
+   "Rmax": "0",
+   "Rmin": "None",
+   "part_max": "p+p+d+a",
+   "part_min": "p+h+a"
+  },
+  "C-8": {
+   "Rmax": "0",
+   "Rmin": "None",
+   "part_max": "p+p+p+p+a",
+   "part_min": "p+p+p+p+a"
+  }
+ },
+ "2 P4 (Fischer): R_max <= 1 for every nuclide, = 1 exactly for d, t, He-3, He-4 (and the pairs nn, pp), < 1 from A = 5 on": {
+  "ok": true,
+  "detail": "{'H-2': '1', 'H-3': '1', 'He-3': '1', 'He-4': '1'}"
+ },
+ "2 Fischer on every orbit with A <= 6 and every split in two: V(C1 u C2) <= V(C1) V(C2); equality iff every product between the parts is 0 (or a part is dependent)": {
+  "ok": true,
+  "detail": "11346 splits"
+ },
+ "3a P5 (Lieb): the best permanent is at least the best product over units for every nuclide, strictly larger for all with A >= 2": {
+  "ok": true,
+  "detail": "{}"
+ },
+ "3a P6: det B never exceeds the product over units (Fischer again)": {
+  "ok": true,
+  "detail": "{'H-2': '1'}"
+ },
+ "blocks_linked d": "4*u**2/5 + 6*u*x/5 + 2*u*z/5 + 3*x*z/5",
+ "blocks_orthogonal d": "7*u**2/5 + 3*u*x/5 + 7*u*z/5 + 3*x*z/5",
+ "blocks_one-slot d": "12*u*z/5 + 3*x*z/5",
+ "blocks_t two links": "2*u**3/5 + 21*u**2*x/10 + 3*u**2*z/10 + 6*u*x*z/5",
+ "blocks_t orthogonal": "4*u**3/5 + 6*u**2*x/5 + 18*u**2*z/5 + 12*u*x*z/5",
+ "blocks_closed four": "32*u**3*z/5 + 48*u**2*x*z/5",
+ "blocks_best five": "3*u**4*x/2 + 81*u**4*z/10 + 42*u**3*x*z/5",
+ "blocks_best six (3,3)": "27*u**4*x*z",
+ "blocks_best six (2,4)": "12*u**4*x*z",
+ "3b the block polynomial gives V at (1,1,1) and det B at (1,15,6) on the sets shown": {
+  "ok": true,
+  "detail": ""
+ },
+ "3b P6: for every independent six, det B = 15 x 6^4 x V (all three blocks full: 1 + 1 + 4)": {
+  "ok": true,
+  "detail": "112"
+ },
+ "3b P7: every 5 x 5 determinant in the places' block is 0 (rank 4), AND the closed four's own 4 x 4 determinant there is 0 (rank 3: w12 + w34 = w13 + w24): the four is NOT a basis of the places' block": {
+  "ok": true,
+  "detail": ""
+ },
+ "places_block_fours": {
+  "(12, '1/5')": 1,
+  "(8, '0')": 1,
+  "(5, '0')": 4,
+  "(5, '1/5')": 2,
+  "(4, '1/5')": 1,
+  "(16, '0')": 1,
+  "(8, '1/5')": 1,
+  "(0, '0')": 3,
+  "(12, '4/5')": 1,
+  "(4, '0')": 2,
+  "(5, '4/5')": 1,
+  "(9, '9/5')": 1
+ },
+ "wedge_four_plus": {
+  "n": {
+   "0": 2,
+   "1/2": 6
+  },
+  "p": {
+   "0": 2,
+   "1/2": 6
+  },
+  "nn": {
+   "0": 16,
+   "1/4": 8,
+   "3/16": 4
+  },
+  "d": {
+   "0": 40,
+   "3/16": 16,
+   "1/4": 8
+  },
+  "t": {
+   "0": 224
+  },
+  "He-3": {
+   "0": 224
+  },
+  "four": {
+   "0": 749,
+   "X dependent": 35
+  }
+ },
+ "3d P8: a closed four with a triton, He-3 or a second four in one E8 is ALWAYS collapsed (ratio 0: seven or eight in six dimensions); with a deuteron the ratio is never 1 (no deuteron at right angles to a four)": {
+  "ok": true,
+  "detail": "{'0': 40, '3/16': 16, '1/4': 8}"
+ },
+ "wedge_d_d": {
+  "0": 420,
+  "5/12": 1680,
+  "4/9": 480,
+  "1/3": 1200,
+  "5/9": 600,
+  "5/16": 1080,
+  "1/4": 240,
+  "9/16": 120,
+  "3/4": 720,
+  "2/3": 720,
+  "1/2": 480,
+  "1": 360
+ },
+ "wedge_d_t": {
+  "0": 5400,
+  "1/6": 3540,
+  "1/3": 5100,
+  "2/9": 2760,
+  "1/2": 780,
+  "1/8": 960,
+  "1/4": 8220,
+  "3/8": 900,
+  "9/16": 240,
+  "3/16": 240,
+  "5/8": 840,
+  "5/12": 1500,
+  "3/4": 240,
+  "5/16": 480,
+  "2/3": 600,
+  "1": 180,
+  "5/9": 420
+ },
+ "wedge_t_t": {
+  "0": 51840,
+  "1/8": 22680,
+  "3/16": 13440,
+  "3/32": 8160,
+  "1/16": 4800,
+  "1/12": 6360,
+  "1/3": 1440,
+  "1/2": 1080,
+  "1/4": 1560,
+  "3/64": 960,
+  "3/8": 1080
+ },
+ "wedge_t_He-3": {
+  "0": 63720,
+  "1/8": 23700,
+  "3/16": 13710,
+  "3/32": 8160,
+  "1/12": 8400,
+  "1/16": 4800,
+  "1/4": 2640,
+  "1/3": 1200,
+  "3/4": 150,
+  "1/2": 960,
+  "3/64": 840,
+  "3/8": 1200,
+  "27/64": 120
+ },
+ "counts": {
+  "rho_kindbits": 0.9422770592445557,
+  "rho_sn": 0.35256449193362005,
+  "rho_sp": 0.48446910619797584,
+  "sn_falls": 26,
+  "sn_steps": 53
+ },
+ "score_A<=8": {
+  "K1": 20,
+  "K2": 14,
+  "K3": 16,
+  "K4": 14,
+  "K5": 13,
+  "K6": 19,
+  "K7": 14,
+  "R12": 20,
+  "none": 16
+ },
+ "score_A<=16": {
+  "K1": 36,
+  "K2": 30,
+  "K3": 32,
+  "K4": 30,
+  "K6": 35,
+  "K7": 30,
+  "none": 32
+ },
+ "question_K1": false,
+ "question_K2": false,
+ "question_K3": false,
+ "question_K4": false,
+ "question_K5": false,
+ "question_K6": false,
+ "question_K7": false,
+ "question_R12": false,
+ "question_none": false,
+ "6 the 72 colourless roots (E6: rank 6) = 30 + 2 + 40: the 20 movers with the +-5 places are a closed, connected system of 30 roots of rank 5 (an A5), at right angles to the changer (A1); the rest are the 20 nucleon and 20 lepton roots": {
+  "ok": true,
+  "detail": ""
+ },
+ "6 P10: the 20 colourless roots with T3 = +1/2 (10 proton roots and the 10 opposites of neutron roots) are the 20 weights of Lambda^3(6), six = the origin and the five places (h_k = e_k - e_0): a proton root is a triple of places, minus a neutron root a pair of places with the origin; so nucleon and lepton roots are (20, 2) of A5 x A1": {
+  "ok": true,
+  "detail": ""
+ },
+ "6 the largest set of mutually orthogonal roots: among the 20 nucleon roots 4 (the closed four); among nucleon roots and places 4; in the A5 of movers and places 3; in ALL 72 colourless roots (E6) 4; in E8 8. So V = 2^A stops at A = 4 because E6 holds no five roots at right angles": {
+  "ok": true,
+  "detail": "(4, 4, 3, 4, 8)"
+ },
+ "max_orth": {
+  "nucleon": 4,
+  "nucleon_places": 4,
+  "A5": 3,
+  "E6": 4,
+  "E8": 8
+ },
+ "independent_sixes": {
+  "(0, 6)": [
+   0,
+   210
+  ],
+  "(1, 5)": [
+   1620,
+   2520
+  ],
+  "(2, 4)": [
+   5130,
+   9450
+  ],
+  "(3, 3)": [
+   7320,
+   14400
+  ]
+ },
+ "eight0": {
+  "n": 56,
+  "kinds": {
+   "Q": 15,
+   "d^c": 30,
+   "W": 1,
+   "p": 10
+  },
+  "rank": 8,
+  "rank_perp": 7,
+  "max_orth": 7,
+  "triples": [
+   [
+    0,
+    5,
+    6
+   ],
+   [
+    1,
+    4,
+    6
+   ],
+   [
+    3,
+    6,
+    7
+   ],
+   [
+    1,
+    5,
+    7
+   ],
+   [
+    0,
+    4,
+    7
+   ],
+   [
+    0,
+    1,
+    3
+   ],
+   [
+    3,
+    4,
+    5
+   ]
+  ],
+  "max_orth_grade1": 7
+ },
+ "6 P10 eight places: 56 roots are triples of the eight (Lambda^3), rank 8 (7 at right angles to the sum); the largest orthogonal set is 7 = 2^7: seven triples on seven places, two sharing exactly one: a Fano plane": {
+  "ok": true,
+  "detail": "(56, 8, 7)"
+ },
+ "eight1": {
+  "n": 56,
+  "kinds": {
+   "d^c": 30,
+   "n": 10,
+   "Q": 15,
+   "W": 1
+  },
+  "rank": 8,
+  "rank_perp": 7,
+  "max_orth": 7,
+  "triples": [
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    2,
+    5,
+    6
+   ],
+   [
+    1,
+    3,
+    6
+   ],
+   [
+    0,
+    4,
+    6
+   ],
+   [
+    0,
+    3,
+    5
+   ],
+   [
+    1,
+    4,
+    5
+   ]
+  ],
+  "max_orth_grade1": 7
+ }
+}

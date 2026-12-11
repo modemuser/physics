@@ -1,0 +1,600 @@
+import Physics.Tick.HopAndDay
+import Physics.E8.FirstFiveStoreys
+
+/-!
+# The eight steps are exactly the differences of two neighbours that meet
+
+**Records:** CRY-128
+**Shows:**
+- Neighbours of `rOne` and their differences. `nbrs_card`: `rOne` has 8 neighbours. `diff_set`: the set of ALL differences `n - n'` of two neighbours (27 vectors, `n = n'` gives nought) is exactly `emb` of the 27 points `(x, y, z)` with each coordinate in `{-1, 0, 1}`.
+- The same eight, a second way. `fourLat` is the lattice of the first four (`closure_first4`).
+- The machine's own shifts never reach the three. `rho_root`: the place rule's root `ρ = (1,3,3,5,4,3,2,1)` is a root, `pair ρ rOne = 1`, and `rho_shift` (from `HopAndDay`) says that the two mirrors in `ρ` at frames 1 and 0 are the shift by `ρ`.
+- Every place, with no hand-chosen three (`every_place`, one `decide +kernel` over the 24 roots of the first four): each has exactly 8 neighbours; for two neighbours the difference has length squared 6 exactly when they meet; the differences of meeting neighbours are 8 distinct vectors, each of length squared 6 and at.
+- One fact about the choice (`other_four`). The first four is not determined by `rOne`: `mir` is the mirror in node 1's simple root `e0`, which fixes `rOne` (`mir_pair`: it keeps the form).
+**Does not show:**
+- The four itself (nodes 2 to 5 of E8, singled out on the map by the chain of storeys, CRY-018); that a root is a place, a neighbour a link, a shift a place far away (our reading, we 28 Nov; model status: our reading).
+**Rests on:** none (mathematics only)
+-/
+
+namespace Physics.Stack.StepsFromNeighbours
+
+open Physics.E8.Storeys Matrix Physics.E8.Ground Physics.E8.Roof Physics.Stack.Nine
+  Physics.Tick.HopAndDay
+
+/-! ## The first four, its neighbours and their differences -/
+
+/-- The 24 roots of the first four, as a list (`Storeys/Space`). -/
+abbrev F4 : List (Fin 8 → ℤ) := Physics.E8.FirstFiveStoreys.first4L
+
+theorem mem_F4 (v : Fin 8 → ℤ) :
+    v ∈ F4 ↔ IsRoot E8 v ∧ v 0 = 0 ∧ v 5 = 0 ∧ v 6 = 0 ∧ v 7 = 0 :=
+  Physics.E8.FirstFiveStoreys.mem_first4L v
+
+/-- The neighbours of `p`: the roots of the first four that pair `1` with `p`. -/
+def nbrs (p : Fin 8 → ℤ) : List (Fin 8 → ℤ) := F4.filter fun r => decide (pair r p = 1)
+
+/-- The differences `n - n'` of two neighbours of `p` that meet each other (`pair n n' = -1`). -/
+def meets (p : Fin 8 → ℤ) : List (Fin 8 → ℤ) :=
+  (nbrs p).flatMap fun n => ((nbrs p).filter fun n' => decide (pair n n' = -1)).map fun n' => n - n'
+
+theorem mem_nbrs (p n : Fin 8 → ℤ) : n ∈ nbrs p ↔ n ∈ F4 ∧ pair n p = 1 := by
+  simp [nbrs]
+
+theorem mem_meets (p v : Fin 8 → ℤ) :
+    v ∈ meets p ↔ ∃ n ∈ nbrs p, ∃ n' ∈ nbrs p, pair n n' = -1 ∧ v = n - n' := by
+  simp only [meets, List.mem_flatMap, List.mem_map, List.mem_filter, decide_eq_true_eq]
+  constructor
+  · rintro ⟨n, hn, n', ⟨hn', hp⟩, rfl⟩
+    exact ⟨n, hn, n', hn', hp, rfl⟩
+  · rintro ⟨n, hn, n', hn', hp, rfl⟩
+    exact ⟨n, hn, n', ⟨hn', hp⟩, rfl⟩
+
+theorem nbrs_card : (nbrs rOne).length = 8 := by decide +kernel
+
+/-- `-1, 0, 1` in each coordinate. -/
+def Cube1 : Set (ℤ × ℤ × ℤ) :=
+  {p | -1 ≤ p.1 ∧ p.1 ≤ 1 ∧ -1 ≤ p.2.1 ∧ p.2.1 ≤ 1 ∧ -1 ≤ p.2.2 ∧ p.2.2 ≤ 1}
+
+def triples : List (ℤ × ℤ × ℤ) :=
+  [-1, 0, 1].flatMap fun x => [-1, 0, 1].flatMap fun y => [-1, 0, 1].map fun z => (x, y, z)
+
+theorem mem_triples (t : ℤ × ℤ × ℤ) : t ∈ triples ↔ t ∈ Cube1 := by
+  obtain ⟨x, y, z⟩ := t
+  simp only [triples, Cube1, List.mem_flatMap, List.mem_map, List.mem_cons, List.not_mem_nil,
+    or_false, Set.mem_setOf_eq, Prod.mk.injEq]
+  constructor
+  · rintro ⟨x', hx, y', hy, z', hz, rfl, rfl, rfl⟩
+    omega
+  · intro h
+    exact ⟨x, by omega, y, by omega, z, by omega, rfl, rfl, rfl⟩
+
+theorem diffs_cube :
+    (∀ n ∈ nbrs rOne, ∀ n' ∈ nbrs rOne, ∃ t ∈ triples, n - n' = emb t) ∧
+    (∀ t ∈ triples, ∃ n ∈ nbrs rOne, ∃ n' ∈ nbrs rOne, n - n' = emb t) := by
+  decide +kernel
+
+/-- **All differences of two neighbours of `rOne`** (27 vectors) are exactly `emb` of the 27 points
+with each coordinate in `{-1, 0, 1}`. -/
+theorem diff_set :
+    {v | ∃ n ∈ nbrs rOne, ∃ n' ∈ nbrs rOne, v = n - n'} = emb '' Cube1 := by
+  ext v
+  constructor
+  · rintro ⟨n, hn, n', hn', rfl⟩
+    obtain ⟨t, ht, e⟩ := diffs_cube.1 n hn n' hn'
+    exact ⟨t, (mem_triples t).1 ht, e.symm⟩
+  · rintro ⟨t, ht, rfl⟩
+    obtain ⟨n, hn, n', hn', e⟩ := diffs_cube.2 t ((mem_triples t).2 ht)
+    exact ⟨n, hn, n', hn', e.symm⟩
+
+/-- `emb` as a homomorphism of groups. -/
+def embHom : (ℤ × ℤ × ℤ) →+ (Fin 8 → ℤ) := AddMonoidHom.mk' emb emb_add
+
+theorem emb_e1 : emb (1, 0, 0) = rI := by
+  funext i; fin_cases i <;> simp [Physics.Tick.HopAndDay.emb, rI, rJ, rK]
+
+theorem emb_e2 : emb (0, 1, 0) = rJ := by
+  funext i; fin_cases i <;> simp [Physics.Tick.HopAndDay.emb, rI, rJ, rK]
+
+theorem emb_e3 : emb (0, 0, 1) = rK := by
+  funext i; fin_cases i <;> simp [Physics.Tick.HopAndDay.emb, rI, rJ, rK]
+
+/-- **The lattice the differences span is the finer cubic net.** The group generated by all the
+differences of two neighbours of `rOne` is exactly `{x rI + y rJ + z rK}` for ALL whole `x, y, z`
+(`emb` of all of ℤ³). -/
+theorem diff_lattice :
+    AddSubgroup.closure {v | ∃ n ∈ nbrs rOne, ∃ n' ∈ nbrs rOne, v = n - n'} =
+      embHom.range := by
+  rw [diff_set]
+  apply le_antisymm
+  · rw [AddSubgroup.closure_le]
+    rintro _ ⟨t, -, rfl⟩
+    exact ⟨t, rfl⟩
+  · rintro _ ⟨⟨x, y, z⟩, rfl⟩
+    have h1 : rI ∈ AddSubgroup.closure (emb '' Cube1) :=
+      AddSubgroup.subset_closure ⟨(1, 0, 0), by simp [Cube1], emb_e1⟩
+    have h2 : rJ ∈ AddSubgroup.closure (emb '' Cube1) :=
+      AddSubgroup.subset_closure ⟨(0, 1, 0), by simp [Cube1], emb_e2⟩
+    have h3 : rK ∈ AddSubgroup.closure (emb '' Cube1) :=
+      AddSubgroup.subset_closure ⟨(0, 0, 1), by simp [Cube1], emb_e3⟩
+    show emb (x, y, z) ∈ _
+    exact AddSubgroup.add_mem _ (AddSubgroup.add_mem _ (AddSubgroup.zsmul_mem _ h1 x)
+      (AddSubgroup.zsmul_mem _ h2 y)) (AddSubgroup.zsmul_mem _ h3 z)
+
+/-- The span of `rI, rJ, rK` is exactly the range of `emb`. -/
+theorem span_three_eq :
+    (AddSubgroup.closure {rI, rJ, rK} : Set (Fin 8 → ℤ)) = Set.range emb := by
+  ext w
+  constructor
+  · intro hw
+    have : AddSubgroup.closure {rI, rJ, rK} ≤ embHom.range := by
+      rw [AddSubgroup.closure_le]
+      intro v hv
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hv
+      rcases hv with rfl | rfl | rfl
+      · exact ⟨(1, 0, 0), emb_e1⟩
+      · exact ⟨(0, 1, 0), emb_e2⟩
+      · exact ⟨(0, 0, 1), emb_e3⟩
+    obtain ⟨p, hp⟩ := this hw
+    exact ⟨p, hp⟩
+  · rintro ⟨⟨x, y, z⟩, rfl⟩
+    have h1 : rI ∈ AddSubgroup.closure {rI, rJ, rK} := AddSubgroup.subset_closure (by simp)
+    have h2 : rJ ∈ AddSubgroup.closure {rI, rJ, rK} := AddSubgroup.subset_closure (by simp)
+    have h3 : rK ∈ AddSubgroup.closure {rI, rJ, rK} := AddSubgroup.subset_closure (by simp)
+    show emb (x, y, z) ∈ _
+    exact AddSubgroup.add_mem _ (AddSubgroup.add_mem _ (AddSubgroup.zsmul_mem _ h1 x)
+      (AddSubgroup.zsmul_mem _ h2 y)) (AddSubgroup.zsmul_mem _ h3 z)
+
+/-! ### Length of a difference, and meeting -/
+
+/-- For two roots: `|a - b|² = 4 - 2 pair a b`. -/
+theorem norm_diff (a b : Fin 8 → ℤ) (ha : pair a a = 2) (hb : pair b b = 2) :
+    pair (a - b) (a - b) = 4 - 2 * pair a b := by
+  have h1 := pair_comm b a
+  rw [pair_sub_left, pair_sub_right, pair_sub_right]
+  linarith
+
+/-- **Length squared 6 exactly when they meet.** For two neighbours (indeed for two roots of the
+first four) the difference has length squared 6 exactly when `pair n n' = -1`; for `pair = +1` it is
+2, for `0` it is 4. -/
+theorem norm_six_iff_meet (n n' : Fin 8 → ℤ) (hn : n ∈ F4) (hn' : n' ∈ F4) :
+    pair (n - n') (n - n') = 6 ↔ pair n n' = -1 := by
+  have a := root_norm_two n ((mem_F4 n).1 hn).1
+  have b := root_norm_two n' ((mem_F4 n').1 hn').1
+  rw [norm_diff n n' a b]
+  omega
+
+def stepL : List (ℤ × ℤ × ℤ) :=
+  [(1, 1, 1), (1, 1, -1), (1, -1, 1), (1, -1, -1), (-1, 1, 1), (-1, 1, -1), (-1, -1, 1),
+    (-1, -1, -1)]
+
+theorem mem_stepL (t : ℤ × ℤ × ℤ) : t ∈ stepL ↔ t ∈ stepSet := by
+  obtain ⟨x, y, z⟩ := t
+  simp only [stepL, stepSet, List.mem_cons, List.not_mem_nil, or_false, Set.mem_setOf_eq,
+    Prod.mk.injEq]
+  constructor
+  · rintro (⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ |
+      ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩) <;> omega
+  · rintro ⟨hx, hy, hz⟩
+    rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;> rcases hz with rfl | rfl <;> simp
+
+theorem meet_diffs_steps :
+    (∀ n ∈ nbrs rOne, ∀ n' ∈ nbrs rOne, pair n n' = -1 → ∃ t ∈ stepL, n - n' = emb t) ∧
+    (∀ t ∈ stepL, ∃ n ∈ nbrs rOne, ∃ n' ∈ nbrs rOne, pair n n' = -1 ∧ n - n' = emb t) ∧
+    (∀ t ∈ stepL, pair (emb t) (emb t) = 6) := by
+  decide +kernel
+
+/-- **The eight steps are exactly the differences of two neighbours of `rOne` that meet each
+other.** -/
+theorem meet_steps_set :
+    {v | ∃ n ∈ nbrs rOne, ∃ n' ∈ nbrs rOne, pair n n' = -1 ∧ v = n - n'} = emb '' stepSet := by
+  ext v
+  constructor
+  · rintro ⟨n, hn, n', hn', hp, rfl⟩
+    obtain ⟨t, ht, e⟩ := meet_diffs_steps.1 n hn n' hn' hp
+    exact ⟨t, (mem_stepL t).1 ht, e.symm⟩
+  · rintro ⟨t, ht, rfl⟩
+    obtain ⟨n, hn, n', hn', hp, e⟩ := meet_diffs_steps.2.1 t ((mem_stepL t).2 ht)
+    exact ⟨n, hn, n', hn', hp, e.symm⟩
+
+/-- For two neighbours of `rOne`: `n - n'` is one of the eight steps exactly when they meet. -/
+theorem meet_iff_step (n n' : Fin 8 → ℤ) (hn : n ∈ nbrs rOne) (hn' : n' ∈ nbrs rOne) :
+    pair n n' = -1 ↔ ∃ t ∈ stepSet, n - n' = emb t := by
+  constructor
+  · intro hp
+    obtain ⟨t, ht, e⟩ := meet_diffs_steps.1 n hn n' hn' hp
+    exact ⟨t, (mem_stepL t).1 ht, e⟩
+  · rintro ⟨t, ht, e⟩
+    have h6 := meet_diffs_steps.2.2 t ((mem_stepL t).2 ht)
+    rw [← e] at h6
+    exact (norm_six_iff_meet n n' ((mem_nbrs _ _).1 hn).1 ((mem_nbrs _ _).1 hn').1).1 h6
+
+/-! ## The first four's lattice, and the three at right angles to `rOne` -/
+
+/-- The lattice of the first four: whole vectors with nodes 1, 6, 7, 8 nought. -/
+def fourLat : AddSubgroup (Fin 8 → ℤ) where
+  carrier := {v | v 0 = 0 ∧ v 5 = 0 ∧ v 6 = 0 ∧ v 7 = 0}
+  add_mem' := by
+    rintro a b ⟨a0, a5, a6, a7⟩ ⟨b0, b5, b6, b7⟩
+    exact ⟨by simp [a0, b0], by simp [a5, b5], by simp [a6, b6], by simp [a7, b7]⟩
+  zero_mem' := ⟨by simp, by simp, by simp, by simp⟩
+  neg_mem' := by
+    rintro a ⟨a0, a5, a6, a7⟩
+    exact ⟨by simp [a0], by simp [a5], by simp [a6], by simp [a7]⟩
+
+theorem mem_fourLat (v : Fin 8 → ℤ) : v ∈ fourLat ↔ v 0 = 0 ∧ v 5 = 0 ∧ v 6 = 0 ∧ v 7 = 0 :=
+  Iff.rfl
+
+/-- The group generated by the 24 roots of the first four is `fourLat`. -/
+theorem closure_first4 : AddSubgroup.closure Physics.E8.FirstFiveStoreys.First4 = fourLat := by
+  apply le_antisymm
+  · rw [AddSubgroup.closure_le]
+    rintro v ⟨-, h0, h5, h6, h7⟩
+    exact ⟨h0, h5, h6, h7⟩
+  · intro v hv
+    obtain ⟨h0, h5, h6, h7⟩ := hv
+    have hv : v = v 1 • (Pi.single 1 1 : Fin 8 → ℤ) + v 2 • (Pi.single 2 1 : Fin 8 → ℤ) +
+        v 3 • (Pi.single 3 1 : Fin 8 → ℤ) + v 4 • (Pi.single 4 1 : Fin 8 → ℤ) := by
+      funext i
+      fin_cases i <;> simp [Pi.single_apply, h0, h5, h6, h7]
+    have m1 : (Pi.single 1 1 : Fin 8 → ℤ) ∈ Physics.E8.FirstFiveStoreys.First4 :=
+      ⟨IsRoot.simple 1, by decide, by decide, by decide, by decide⟩
+    have m2 : (Pi.single 2 1 : Fin 8 → ℤ) ∈ Physics.E8.FirstFiveStoreys.First4 :=
+      ⟨IsRoot.simple 2, by decide, by decide, by decide, by decide⟩
+    have m3 : (Pi.single 3 1 : Fin 8 → ℤ) ∈ Physics.E8.FirstFiveStoreys.First4 :=
+      ⟨IsRoot.simple 3, by decide, by decide, by decide, by decide⟩
+    have m4 : (Pi.single 4 1 : Fin 8 → ℤ) ∈ Physics.E8.FirstFiveStoreys.First4 :=
+      ⟨IsRoot.simple 4, by decide, by decide, by decide, by decide⟩
+    rw [hv]
+    exact AddSubgroup.add_mem _ (AddSubgroup.add_mem _ (AddSubgroup.add_mem _
+      (AddSubgroup.zsmul_mem _ (AddSubgroup.subset_closure m1) _)
+      (AddSubgroup.zsmul_mem _ (AddSubgroup.subset_closure m2) _))
+      (AddSubgroup.zsmul_mem _ (AddSubgroup.subset_closure m3) _))
+      (AddSubgroup.zsmul_mem _ (AddSubgroup.subset_closure m4) _)
+
+/-- The pairing of two vectors of the four, in the four coordinates (nodes 2 to 5 as `a, b, c, d`;
+`c` is the centre of the four's diagram). -/
+theorem pair_four (a b c d a' b' c' d' : ℤ) :
+    pair ![0, a, b, c, d, 0, 0, 0] ![0, a', b', c', d', 0, 0, 0] =
+      2 * (a * a' + b * b' + c * c' + d * d') - (a * c' + c * a') - (b * c' + c * b') -
+        (c * d' + d * c') := by
+  simp [pair, dotProduct, mulVec, Fin.sum_univ_succ, CartanMatrix.E]
+  ring
+
+theorem four_coords (v : Fin 8 → ℤ) (hv : v ∈ fourLat) :
+    ∃ a b c d : ℤ, v = ![0, a, b, c, d, 0, 0, 0] := by
+  obtain ⟨h0, h5, h6, h7⟩ := hv
+  exact ⟨v 1, v 2, v 3, v 4, by funext i; fin_cases i <;> simp [h0, h5, h6, h7]⟩
+
+theorem pair_rOne (a b c d : ℤ) : pair ![0, a, b, c, d, 0, 0, 0] rOne = 2 * a - c := by
+  have := pair_four a b c d 1 0 0 0
+  unfold rOne
+  linarith
+
+theorem emb_mem (p : ℤ × ℤ × ℤ) : emb p ∈ fourLat := by
+  obtain ⟨x, y, z⟩ := p
+  rw [emb_apply]
+  exact ⟨by simp, by simp, by simp, by simp⟩
+
+theorem pair_emb_rOne (p : ℤ × ℤ × ℤ) : pair (emb p) rOne = 0 := by
+  obtain ⟨x, y, z⟩ := p
+  rw [emb_apply, pair_rOne]
+  ring
+
+theorem pair_emb_emb (p : ℤ × ℤ × ℤ) :
+    pair (emb p) (emb p) = 2 * (p.1 ^ 2 + p.2.1 ^ 2 + p.2.2 ^ 2) := by
+  obtain ⟨x, y, z⟩ := p
+  rw [emb_apply, pair_four]
+  simp only
+  ring
+
+theorem key_squares (x y z : ℤ) (h : x ^ 2 + y ^ 2 + z ^ 2 = 3) :
+    (x = 1 ∨ x = -1) ∧ (y = 1 ∨ y = -1) ∧ (z = 1 ∨ z = -1) := by
+  have hx : -1 ≤ x ∧ x ≤ 1 := by constructor <;> nlinarith [sq_nonneg y, sq_nonneg z]
+  have hy : -1 ≤ y ∧ y ≤ 1 := by constructor <;> nlinarith [sq_nonneg x, sq_nonneg z]
+  have hz : -1 ≤ z ∧ z ≤ 1 := by constructor <;> nlinarith [sq_nonneg x, sq_nonneg y]
+  obtain ⟨hx1, hx2⟩ := hx
+  obtain ⟨hy1, hy2⟩ := hy
+  obtain ⟨hz1, hz2⟩ := hz
+  interval_cases x <;> interval_cases y <;> interval_cases z <;> simp_all
+
+/-- **The eight steps are the vectors of length squared 6 of the first four's lattice at right
+angles to `rOne`.** -/
+theorem norm_six_perp (v : Fin 8 → ℤ) :
+    (v ∈ fourLat ∧ pair v rOne = 0 ∧ pair v v = 6) ↔ ∃ t ∈ stepSet, v = emb t := by
+  constructor
+  · rintro ⟨hv, h1, h2⟩
+    obtain ⟨a, b, c, d, rfl⟩ := four_coords v hv
+    rw [pair_rOne] at h1
+    rw [pair_four] at h2
+    have hc : c = 2 * a := by omega
+    subst hc
+    have hs : (b - a) ^ 2 + (a - d) ^ 2 + a ^ 2 = 3 := by nlinarith
+    obtain ⟨hx, hy, hz⟩ := key_squares _ _ _ hs
+    refine ⟨(b - a, a - d, a), ⟨hx, hy, hz⟩, ?_⟩
+    rw [emb_apply]
+    funext i
+    fin_cases i <;> simp
+  · rintro ⟨t, ht, rfl⟩
+    obtain ⟨x, y, z⟩ := t
+    obtain ⟨hx, hy, hz⟩ := ht
+    refine ⟨emb_mem _, pair_emb_rOne _, ?_⟩
+    rw [pair_emb_emb]
+    simp only
+    rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;> rcases hz with rfl | rfl <;> norm_num
+
+/-! ### Twice the four seen at right angles to `rOne` -/
+
+/-- Twice the part at right angles to `rOne`: `2 v - pair v rOne • rOne` (`pair rOne rOne = 2`). -/
+def dproj (v : Fin 8 → ℤ) : Fin 8 → ℤ := (2 : ℤ) • v - pair v rOne • rOne
+
+/-- The three coordinates of a point have one parity. -/
+def SameParity (p : ℤ × ℤ × ℤ) : Prop := p.1 % 2 = p.2.1 % 2 ∧ p.1 % 2 = p.2.2 % 2
+
+theorem neg_emb (p : ℤ × ℤ × ℤ) : emb (-p) = -emb p := by
+  have : emb (-p) + emb p = 0 := by rw [← emb_add, neg_add_cancel, emb_zero]
+  exact eq_neg_of_add_eq_zero_left this
+
+/-- The body-centred net: `emb` of the points whose coordinates have one parity. -/
+def parLat : AddSubgroup (Fin 8 → ℤ) where
+  carrier := {w | ∃ p, SameParity p ∧ w = emb p}
+  add_mem' := by
+    rintro a b ⟨p, hp, rfl⟩ ⟨q, hq, rfl⟩
+    obtain ⟨hp1, hp2⟩ := hp
+    obtain ⟨hq1, hq2⟩ := hq
+    refine ⟨p + q, ⟨?_, ?_⟩, (emb_add p q).symm⟩ <;> simp only [Prod.fst_add, Prod.snd_add] <;>
+      omega
+  zero_mem' := ⟨0, ⟨by simp, by simp⟩, emb_zero.symm⟩
+  neg_mem' := by
+    rintro a ⟨p, hp, rfl⟩
+    obtain ⟨hp1, hp2⟩ := hp
+    refine ⟨-p, ⟨?_, ?_⟩, (neg_emb p).symm⟩ <;> simp only [Prod.fst_neg, Prod.snd_neg] <;> omega
+
+theorem emb_mem_closure (p : ℤ × ℤ × ℤ) (hp : SameParity p) :
+    emb p ∈ AddSubgroup.closure (emb '' stepSet) := by
+  obtain ⟨x, y, z⟩ := p
+  obtain ⟨h1, h2⟩ := hp
+  simp only at h1 h2
+  have s1 : emb (1, 1, 1) ∈ AddSubgroup.closure (emb '' stepSet) :=
+    AddSubgroup.subset_closure ⟨(1, 1, 1), by simp [stepSet], rfl⟩
+  have s2 : emb (1, -1, -1) ∈ AddSubgroup.closure (emb '' stepSet) :=
+    AddSubgroup.subset_closure ⟨(1, -1, -1), by simp [stepSet], rfl⟩
+  have s3 : emb (-1, 1, -1) ∈ AddSubgroup.closure (emb '' stepSet) :=
+    AddSubgroup.subset_closure ⟨(-1, 1, -1), by simp [stepSet], rfl⟩
+  have s4 : emb (-1, -1, 1) ∈ AddSubgroup.closure (emb '' stepSet) :=
+    AddSubgroup.subset_closure ⟨(-1, -1, 1), by simp [stepSet], rfl⟩
+  have e : ((x, y, z) : ℤ × ℤ × ℤ) =
+      (x % 2) • ((1, 1, 1) : ℤ × ℤ × ℤ) + ((x - x % 2) / 2) • (((1, 1, 1) : ℤ × ℤ × ℤ) + (1, -1, -1))
+        + ((y - x % 2) / 2) • (((1, 1, 1) : ℤ × ℤ × ℤ) + (-1, 1, -1))
+        + ((z - x % 2) / 2) • (((1, 1, 1) : ℤ × ℤ × ℤ) + (-1, -1, 1)) := by
+    refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp <;> omega
+  rw [e]
+  show embHom _ ∈ _
+  simp only [map_add, map_zsmul]
+  exact AddSubgroup.add_mem _ (AddSubgroup.add_mem _ (AddSubgroup.add_mem _
+    (AddSubgroup.zsmul_mem _ s1 _)
+    (AddSubgroup.zsmul_mem _ (AddSubgroup.add_mem _ s1 s2) _))
+    (AddSubgroup.zsmul_mem _ (AddSubgroup.add_mem _ s1 s3) _))
+    (AddSubgroup.zsmul_mem _ (AddSubgroup.add_mem _ s1 s4) _)
+
+/-- **The net the eight steps span** (as a group): exactly `emb` of the points whose three
+coordinates have one parity (the body-centred net). -/
+theorem span_steps (w : Fin 8 → ℤ) :
+    w ∈ AddSubgroup.closure (emb '' stepSet) ↔ ∃ p, SameParity p ∧ w = emb p := by
+  constructor
+  · intro hw
+    have : AddSubgroup.closure (emb '' stepSet) ≤ parLat := by
+      rw [AddSubgroup.closure_le]
+      rintro _ ⟨t, ht, rfl⟩
+      obtain ⟨x, y, z⟩ := t
+      obtain ⟨hx, hy, hz⟩ := ht
+      have hx' : x = 1 ∨ x = -1 := hx
+      have hy' : y = 1 ∨ y = -1 := hy
+      have hz' : z = 1 ∨ z = -1 := hz
+      refine ⟨(x, y, z), ⟨?_, ?_⟩, rfl⟩ <;> simp only <;> omega
+    exact this hw
+  · rintro ⟨p, hp, rfl⟩
+    exact emb_mem_closure p hp
+
+/-- **Twice the four's lattice seen at right angles to `rOne`** is the same body-centred net. -/
+theorem twice_projection (w : Fin 8 → ℤ) :
+    (∃ v ∈ fourLat, dproj v = w) ↔ ∃ p, SameParity p ∧ w = emb p := by
+  constructor
+  · rintro ⟨v, hv, rfl⟩
+    obtain ⟨a, b, c, d, rfl⟩ := four_coords v hv
+    refine ⟨(2 * b - c, c - 2 * d, c), ⟨?_, ?_⟩, ?_⟩
+    · simp only; omega
+    · simp only; omega
+    · rw [emb_apply, dproj, pair_rOne]
+      funext i
+      fin_cases i <;> simp [rOne] <;> ring
+  · rintro ⟨⟨x, y, z⟩, ⟨h1, h2⟩, rfl⟩
+    simp only at h1 h2
+    refine ⟨![0, 0, (x + z) / 2, z, (z - y) / 2, 0, 0, 0], ⟨by simp, by simp, by simp, by simp⟩, ?_⟩
+    rw [emb_apply, dproj, pair_rOne]
+    funext i
+    fin_cases i <;> simp [rOne] <;> omega
+
+/-- **The eight steps span exactly twice the first four's lattice seen at right angles to
+`rOne`.** -/
+theorem net_is_twice_projection :
+    (AddSubgroup.closure (emb '' stepSet) : Set (Fin 8 → ℤ)) = {w | ∃ v ∈ fourLat, dproj v = w} := by
+  ext w
+  exact (span_steps w).trans (twice_projection w).symm
+
+/-! ## The machine's own shifts never reach the three -/
+
+/-- The place rule's root `ρ`. -/
+def rho : Fin 8 → ℤ := ![1, 3, 3, 5, 4, 3, 2, 1]
+
+theorem rho_root : IsRoot E8 rho ∧ pair rho rOne = 1 := by
+  have h : pair rho rho = 2 ∧ pair rho rOne = 1 := by unfold rho rOne; decide +kernel
+  exact ⟨norm_two_root _ h.1, h.2⟩
+
+/-- Two mirrors in `ρ` a frame apart are the shift by `ρ` (from `HopAndDay`). -/
+theorem rho_shift (v : Fin 9 → ℤ) :
+    mirrorR (ofPair rho 1) (mirrorR (ofPair rho 0) v) = shiftBy rho v :=
+  shift_two_mirrors rho rho_root.1 v
+
+theorem rho_not_in_four : rho ∉ fourLat := by
+  rintro ⟨h0, -⟩
+  revert h0
+  unfold rho
+  decide
+
+/-- The span of `rI, rJ, rK` keeps node 1 nought and is at right angles to `rOne`. -/
+theorem not_in_three (v : Fin 8 → ℤ) (hv : v ∈ AddSubgroup.closure {rI, rJ, rK}) :
+    v ∈ fourLat ∧ v 0 = 0 ∧ pair v rOne = 0 := by
+  have : v ∈ (AddSubgroup.closure {rI, rJ, rK} : Set (Fin 8 → ℤ)) := hv
+  rw [span_three_eq] at this
+  obtain ⟨p, rfl⟩ := this
+  refine ⟨emb_mem p, ?_, pair_emb_rOne p⟩
+  obtain ⟨x, y, z⟩ := p
+  rw [emb_apply]
+  simp
+
+theorem rho_not_three : rho ∉ AddSubgroup.closure {rI, rJ, rK} := fun h =>
+  rho_not_in_four (not_in_three _ h).1
+
+theorem arm_facts :
+    (arm1 ∈ fourLat ∧ pair arm1 rOne = -1) ∧ (arm2 ∈ fourLat ∧ pair arm2 rOne = -1) ∧
+    (arm3 ∈ fourLat ∧ pair arm3 rOne = -1) ∧ (arm4 ∈ fourLat ∧ pair arm4 rOne = -1) := by
+  have h : pair arm1 rOne = -1 ∧ pair arm2 rOne = -1 ∧ pair arm3 rOne = -1 ∧
+      pair arm4 rOne = -1 ∧
+      (arm1 0 = 0 ∧ arm1 5 = 0 ∧ arm1 6 = 0 ∧ arm1 7 = 0) ∧
+      (arm2 0 = 0 ∧ arm2 5 = 0 ∧ arm2 6 = 0 ∧ arm2 7 = 0) ∧
+      (arm3 0 = 0 ∧ arm3 5 = 0 ∧ arm3 6 = 0 ∧ arm3 7 = 0) ∧
+      (arm4 0 = 0 ∧ arm4 5 = 0 ∧ arm4 6 = 0 ∧ arm4 7 = 0) := by
+    unfold arm1 arm2 arm3 arm4 hlf rOne; decide +kernel
+  obtain ⟨p1, p2, p3, p4, f1, f2, f3, f4⟩ := h
+  exact ⟨⟨f1, p1⟩, ⟨f2, p2⟩, ⟨f3, p3⟩, ⟨f4, p4⟩⟩
+
+theorem arm_shift (v : Fin 9 → ℤ) :
+    mirrorR (ofPair arm1 1) (mirrorR (ofPair arm1 0) v) = shiftBy arm1 v ∧
+    mirrorR (ofPair arm2 1) (mirrorR (ofPair arm2 0) v) = shiftBy arm2 v ∧
+    mirrorR (ofPair arm3 1) (mirrorR (ofPair arm3 0) v) = shiftBy arm3 v ∧
+    mirrorR (ofPair arm4 1) (mirrorR (ofPair arm4 0) v) = shiftBy arm4 v := by
+  obtain ⟨-, r1, r2, r3, r4, -⟩ := hub_instance
+  exact ⟨shift_two_mirrors _ r1 v, shift_two_mirrors _ r2 v, shift_two_mirrors _ r3 v,
+    shift_two_mirrors _ r4 v⟩
+
+/-- The four arm shifts in turn are the shift by `-2 rOne`. -/
+theorem shift_arms_sum (v : Fin 9 → ℤ) :
+    shiftBy arm1 (shiftBy arm2 (shiftBy arm3 (shiftBy arm4 v))) =
+      shiftBy ((-2 : ℤ) • rOne) v := by
+  rw [← shiftBy_add', ← shiftBy_add', ← shiftBy_add']
+  congr 1
+  obtain ⟨-, -, -, -, -, hub, -⟩ := hub_instance
+  funext i
+  have := congrFun hub i
+  simp at this ⊢
+  omega
+
+theorem twice_not_three :
+    (-2 : ℤ) • rOne ∈ fourLat ∧ pair ((-2 : ℤ) • rOne) rOne = -4 ∧
+      (-2 : ℤ) • rOne ∉ AddSubgroup.closure {rI, rJ, rK} := by
+  have h1 : pair ((-2 : ℤ) • rOne) rOne = -4 := by unfold rOne; decide +kernel
+  refine ⟨?_, h1, fun h => ?_⟩
+  · refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [rOne]
+  · have := (not_in_three _ h).2.2
+    omega
+
+theorem arms_not_three :
+    arm1 ∉ AddSubgroup.closure {rI, rJ, rK} ∧ arm2 ∉ AddSubgroup.closure {rI, rJ, rK} ∧
+    arm3 ∉ AddSubgroup.closure {rI, rJ, rK} ∧ arm4 ∉ AddSubgroup.closure {rI, rJ, rK} := by
+  obtain ⟨⟨-, p1⟩, ⟨-, p2⟩, ⟨-, p3⟩, ⟨-, p4⟩⟩ := arm_facts
+  exact ⟨fun h => by have := (not_in_three _ h).2.2; omega,
+    fun h => by have := (not_in_three _ h).2.2; omega,
+    fun h => by have := (not_in_three _ h).2.2; omega,
+    fun h => by have := (not_in_three _ h).2.2; omega⟩
+
+/-! ## Every place of the first four -/
+
+/-- The roots of the first four at right angles to `p`. -/
+def perpL (p : Fin 8 → ℤ) : List (Fin 8 → ℤ) := F4.filter fun r => decide (pair r p = 0)
+
+/-- Three roots at right angles to `p` and to each other, chosen as the first in the list. -/
+def axA (p : Fin 8 → ℤ) : Fin 8 → ℤ := (perpL p).getD 0 0
+
+def axB (p : Fin 8 → ℤ) : Fin 8 → ℤ :=
+  ((perpL p).filter fun r => decide (pair r (axA p) = 0)).getD 0 0
+
+def axC (p : Fin 8 → ℤ) : Fin 8 → ℤ :=
+  ((perpL p).filter fun r => decide (pair r (axA p) = 0 ∧ pair r (axB p) = 0)).getD 0 0
+
+/-- The eight sums `±a ± b ± c`. -/
+def signSums (a b c : Fin 8 → ℤ) : List (Fin 8 → ℤ) :=
+  [a + b + c, a + b - c, a - b + c, a - b - c, -a + b + c, -a + b - c, -a - b + c, -a - b - c]
+
+/-- **At every one of the 24 places of the first four** (a finite check over the 24 roots, no
+`rI, rJ, rK` chosen by hand): 8 neighbours; a difference of two neighbours has length squared 6
+exactly when they meet; the differences of meeting neighbours are 8 distinct vectors of length
+squared 6 at right angles to the place; the roots of the four at right angles to the place are the 6
+roots `±a, ±b, ±c` of three roots at right angles; and the eight differences are exactly the eight
+sums `±a ± b ± c`. -/
+theorem every_place : ∀ p ∈ F4,
+    (nbrs p).length = 8 ∧
+    (∀ n ∈ nbrs p, ∀ n' ∈ nbrs p, (pair (n - n') (n - n') = 6 ↔ pair n n' = -1)) ∧
+    (meets p).length = 8 ∧ (meets p).Nodup ∧
+    (∀ v ∈ meets p, pair v v = 6 ∧ pair v p = 0) ∧
+    (perpL p).length = 6 ∧
+    (axA p ∈ F4 ∧ axB p ∈ F4 ∧ axC p ∈ F4) ∧
+    (pair (axA p) p = 0 ∧ pair (axB p) p = 0 ∧ pair (axC p) p = 0) ∧
+    (pair (axA p) (axB p) = 0 ∧ pair (axA p) (axC p) = 0 ∧ pair (axB p) (axC p) = 0) ∧
+    (∀ r ∈ perpL p, r = axA p ∨ r = -axA p ∨ r = axB p ∨ r = -axB p ∨ r = axC p ∨
+      r = -axC p) ∧
+    (∀ v ∈ meets p, v ∈ signSums (axA p) (axB p) (axC p)) ∧
+    (∀ v ∈ signSums (axA p) (axB p) (axC p), v ∈ meets p) := by
+  decide +kernel
+
+/-- The twenty-four places are 24. -/
+theorem F4_card : F4.length = 24 := by decide +kernel
+
+/-! ## The four is not determined by `rOne` -/
+
+/-- Node 1's simple root. -/
+def e0 : Fin 8 → ℤ := ![1, 0, 0, 0, 0, 0, 0, 0]
+
+/-- The mirror in `e0` (it fixes `rOne`, which is at right angles to `e0`). -/
+def mir (v : Fin 8 → ℤ) : Fin 8 → ℤ := v - pair v e0 • e0
+
+theorem mir_pair (u v : Fin 8 → ℤ) : pair (mir u) (mir v) = pair u v := by
+  have h : pair e0 e0 = 2 := by unfold e0; decide +kernel
+  unfold mir
+  simp only [pair_sub_left, pair_sub_right, pair_smul_left, pair_smul_right, pair_comm e0 v, h]
+  ring
+
+theorem mir_rOne : mir rOne = rOne := by unfold mir e0 rOne; decide +kernel
+
+/-- The image of the first four under the mirror in `e0`. -/
+def F4m : List (Fin 8 → ℤ) := F4.map mir
+
+/-- The neighbours of `rOne` in the mirrored four. -/
+def nbrsM : List (Fin 8 → ℤ) := F4m.filter fun r => decide (pair r rOne = 1)
+
+/-- The differences of meeting neighbours of `rOne` in the mirrored four. -/
+def meetsM : List (Fin 8 → ℤ) :=
+  nbrsM.flatMap fun n => (nbrsM.filter fun n' => decide (pair n n' = -1)).map fun n' => n - n'
+
+/-- **Another four through `rOne`.** `F4m` is 24 roots (a mirror of the first four, so the same
+table of pairings: `mir_pair`), contains `rOne`, is closed under the mirrors of its own roots, and
+is a different set from the first four. -/
+theorem other_four :
+    F4m.length = 24 ∧ (∀ v ∈ F4m, pair v v = 2) ∧ rOne ∈ F4m ∧
+    (∀ a ∈ F4m, ∀ b ∈ F4m, b - pair b a • a ∈ F4m) ∧ (∃ v ∈ F4m, v ∉ F4) := by
+  decide +kernel
+
+/-- **A different three.** At `rOne` the mirrored four also has 8 neighbours and 8 meeting
+differences of length squared 6 at right angles to `rOne`, but they are not the eight steps: some
+has node 1 non-nought, so it is not in the span of `rI, rJ, rK`; the two sets of eight differ. -/
+theorem other_four_differs :
+    nbrsM.length = 8 ∧ meetsM.length = 8 ∧ meetsM.Nodup ∧
+    (∀ v ∈ meetsM, pair v v = 6 ∧ pair v rOne = 0) ∧
+    (∃ v ∈ meetsM, v 0 ≠ 0) ∧ (∃ v ∈ meetsM, v ∉ meets rOne) ∧
+    (∃ v ∈ meets rOne, v ∉ meetsM) := by
+  decide +kernel
+
+theorem other_four_not_three : ∃ v ∈ meetsM, v ∉ AddSubgroup.closure {rI, rJ, rK} := by
+  obtain ⟨-, -, -, -, ⟨v, hv, h0⟩, -⟩ := other_four_differs
+  exact ⟨v, hv, fun h => h0 (not_in_three v h).2.1⟩
+
+end Physics.Stack.StepsFromNeighbours

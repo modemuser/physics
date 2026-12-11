@@ -1,0 +1,9 @@
+# run2126: scan of the source-strength factor 1 − c·u (7 Dec, working session)
+
+**Searched first:** STA-045 (old map, proven: shielding, each cell writes alone × (1 − half the others' potential) = 1 − u in u = U/2 units), STA-069 / STA-050 (at rest half, in time all of it: the forced source writes μ/ψ² = 1 − 2u; debt: a held pair agrees only if the holder writes its stress), STA-033, run2125.
+**Tested:** on run2125's boosted (Doppler-link) rule, body i feels source j with strength m_j(1 − c·u_i(x_j)), u_i = m_i/(2r). Equal masses, M/a = 0.01, e = 0.3, 6 orbits.
+**Predicted (sent first):** linear in c, about −0.056 per unit, crossing GR near c = 10; the old map's c = 1 and c = 2 fail at about 1.49 and 1.44.
+**Result (precession ÷ GR, q = 1):** c = 0: 1.548; 1: 1.490; 2: 1.433; 5: 1.262; 8: 1.095; 10: 0.986; 12: 0.878 (q = 0.25, c = 10: 1.003). Linear, slope −0.0567 per unit of c. Matching EIH's own value at q = 1 (0.993) needs c = 9.8; c = 10 is inside the higher-order noise (the test-mass case carries +3% of it). Prediction held.
+**Kills (for dynamics):** STA-045's 1 − u and STA-069's 1 − 2u as the rule for how strongly a source writes inside another's excess. Both are what the old map had; neither gives Einstein's two-body precession with the Doppler links.
+**Open:** which form of the shares gives 10 at leading order. N^a ψ^b ≈ 1 − (2a − b)u, so any 2a − b = 10: N⁵, N⁴/ψ², N³/ψ⁴ (= N × (N/ψ²)², the clock times the local light speed squared), N²/ψ⁶ (clock squared over the volume factor), N/ψ⁸, ψ⁻¹⁰; in shares N = α/ω, ψ = 2ω. They differ only at the next order, where this model is not complete (no field nonlinearity at the source, no retardation beyond the boost). A derivation is owed, not a fit; the readings above are guides.
+**Limits:** one M/a and e; the boosted rule's own limits (run2125).

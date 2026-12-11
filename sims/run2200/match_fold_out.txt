@@ -1,0 +1,2 @@
+mu = 0.298854 (range 3.3461), R_s = 24.698048 -> logistic fit R_h, a = [24.   2.4]
+max |fold - alpha((r-24)/4.8)| = 0.0345 at r = 23.30; at r = 0: fold 1.00000, share 0.99995

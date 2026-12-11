@@ -1,0 +1,77 @@
+{
+  "W_aff_weyl_order": 30,
+  "H8_fin_weyl_order": 30,
+  "H9_aff_weyl_order": 6,
+  "W_aff_30_d_shift_h": [
+    3,
+    6,
+    8,
+    15,
+    10,
+    6,
+    3,
+    1
+  ],
+  "W_aff_30_d_shift_c": -15,
+  "H9_aff_30_d_shift_h": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "H9_aff_30_d_shift_c": 0,
+  "frames_256": {
+    "FrameA_W_aff": {
+      "weyl_order": 30,
+      "fin_e8_orders": {
+        "60": 128,
+        "30": 128
+      },
+      "e15_orders": {
+        "4": 128,
+        "2": 128
+      },
+      "e30_orders": {
+        "2": 128,
+        "1": 128
+      },
+      "e15_acts_neg_I_on_H": 0,
+      "e15_acts_neg_inv_t": 0
+    },
+    "FrameB_H8_fin": {
+      "weyl_order": 30,
+      "fin_e8_orders": {
+        "60": 128,
+        "30": 128
+      },
+      "e15_orders": {
+        "4": 128,
+        "2": 128
+      },
+      "e30_orders": {
+        "2": 128,
+        "1": 128
+      },
+      "e15_acts_neg_I_on_H": 0,
+      "e15_acts_neg_inv_t": 0
+    },
+    "FrameB_H9_aff": {
+      "weyl_order": 6,
+      "fin_e8_orders": {
+        "6": 256
+      },
+      "e15_orders": {
+        "2": 256
+      },
+      "e30_orders": {
+        "1": 256
+      },
+      "e15_acts_neg_I_on_H": 0,
+      "e15_acts_neg_inv_t": 0
+    }
+  }
+}

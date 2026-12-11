@@ -1,0 +1,142 @@
+{
+ "adjacency eigenvalues (rounded, with multiplicity)": {
+  "-28.0": 8,
+  "-4.0": 84,
+  "2.0": 112,
+  "8.0": 35,
+  "56.0": 1
+ },
+ "Hoffman bound n(-lmin)/(d-lmin)": 80.00000000000006,
+ "local search best (300 seeded greedy+swap starts)": 36,
+ "milp with root 0 fixed: status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+ "milp found": 36,
+ "milp dual bound (max size <=)": 36.00000000000002,
+ "best set size": 36,
+ "pairings inside best set": {
+  "1": 364,
+  "0": 266
+ },
+ "closed under opposites": false,
+ "heights": [
+  [
+   -29,
+   1
+  ],
+  [
+   -26,
+   1
+  ],
+  [
+   -24,
+   1
+  ],
+  [
+   -23,
+   1
+  ],
+  [
+   -21,
+   1
+  ],
+  [
+   -19,
+   1
+  ],
+  [
+   -18,
+   1
+  ],
+  [
+   -16,
+   1
+  ],
+  [
+   -15,
+   1
+  ],
+  [
+   -13,
+   1
+  ],
+  [
+   -12,
+   1
+  ],
+  [
+   -11,
+   1
+  ],
+  [
+   -10,
+   2
+  ],
+  [
+   -9,
+   1
+  ],
+  [
+   -8,
+   1
+  ],
+  [
+   -7,
+   2
+  ],
+  [
+   -6,
+   1
+  ],
+  [
+   -5,
+   1
+  ],
+  [
+   -4,
+   2
+  ],
+  [
+   -2,
+   2
+  ],
+  [
+   -1,
+   2
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   2,
+   1
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   7,
+   1
+  ],
+  [
+   9,
+   1
+  ],
+  [
+   12,
+   1
+  ]
+ ]
+}

@@ -1,0 +1,140 @@
+== net_C0N8_001_04_L10 |K|=0.400 omega_s=0.2000 theta=0.2000
+  free         new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.48
+  SWAPlab      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.51
+  sqrtSWAPlab  new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.71
+  HOP          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.49
+  sqrtHOP      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.71
+  S64          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.46
+  S8xS8        new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.43
+  sign-1       new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.47
+  HOPthenS64   new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.44
+== net_C0N8_001_04_L14 |K|=0.400 omega_s=0.2000 theta=0.2000
+  free         new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.45
+  SWAPlab      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.61
+  sqrtSWAPlab  new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.76
+  HOP          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.53
+  sqrtHOP      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.84
+  S64          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.65
+  S8xS8        new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.47
+  sign-1       new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.55
+  HOPthenS64   new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.63
+== net_C0N8_001_08_L10 |K|=0.800 omega_s=0.4000 theta=0.4000
+  free         new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.59
+  SWAPlab      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.82
+  sqrtSWAPlab  new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 1.03
+  HOP          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.88
+  sqrtHOP      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.98
+  S64          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 1.03
+  S8xS8        new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.58
+  sign-1       new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.96
+  HOPthenS64   new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.78
+== net_C0N8_111_04_L10 |K|=0.400 omega_s=0.1996 theta=0.1982
+  free         new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.45
+  SWAPlab      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.49
+  sqrtSWAPlab  new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.70
+  HOP          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.49
+  sqrtHOP      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.71
+  S64          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.46
+  S8xS8        new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.43
+  sign-1       new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.47
+  HOPthenS64   new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.44
+== net_F12_001_04_L10 |K|=0.400 omega_s=0.2000 theta=0.2000
+  free         new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.48
+  SWAPlab      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.47
+  sqrtSWAPlab  new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.59
+  HOP          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.46
+  sqrtHOP      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.64
+  S64          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.68
+  S8xS8        new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.45
+  sign-1       new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.57
+  HOPthenS64   new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.53
+== net_N8_001_04_L10 |K|=0.400 omega_s=0.2000 theta=0.2000
+  free         new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.48
+  SWAPlab      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.52
+  sqrtSWAPlab  new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.72
+  HOP          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.50
+  sqrtHOP      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.74
+  S64          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.46
+  S8xS8        new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.43
+  sign-1       new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.47
+  HOPthenS64   new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.44
+== net_N8_111_04_L10 |K|=0.400 omega_s=0.1996 theta=0.1982
+  free         new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.45
+  SWAPlab      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.49
+  sqrtSWAPlab  new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.72
+  HOP          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.50
+  sqrtHOP      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.75
+  S64          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.46
+  S8xS8        new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.43
+  sign-1       new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.47
+  HOPthenS64   new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.44
+== star_C0N8_001_04_L10 |K|=0.400 omega_s=0.2000 theta=0.2000
+  free         new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.70
+  SWAPlab      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 1.09
+  sqrtSWAPlab  new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.95
+  HOP          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.98
+  sqrtHOP      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.92
+  S64          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.97
+  S8xS8        new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.84
+  sign-1       new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.97
+  HOPthenS64   new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 1.04
+== star_C0N8_001_04_L14 |K|=0.400 omega_s=0.2000 theta=0.2000
+  free         new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.67
+  SWAPlab      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.91
+  sqrtSWAPlab  new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.95
+  HOP          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.98
+  sqrtHOP      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.91
+  S64          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.97
+  S8xS8        new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.88
+  sign-1       new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 1.00
+  HOPthenS64   new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.92
+== star_C0N8_001_08_L10 |K|=0.800 omega_s=0.4000 theta=0.4000
+  free         new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.87
+  SWAPlab      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 1.02
+  sqrtSWAPlab  new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.98
+  HOP          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 1.03
+  sqrtHOP      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.99
+  S64          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 1.01
+  S8xS8        new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.95
+  sign-1       new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 1.00
+  HOPthenS64   new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 1.00
+== star_C0N8_111_04_L10 |K|=0.400 omega_s=0.1996 theta=0.1982
+  free         new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.66
+  SWAPlab      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.97
+  sqrtSWAPlab  new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.94
+  HOP          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.93
+  sqrtHOP      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.90
+  S64          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.95
+  S8xS8        new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.84
+  sign-1       new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.97
+  HOPthenS64   new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.97
+== star_F12_001_04_L10 |K|=0.400 omega_s=0.2000 theta=0.2000
+  free         new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.70
+  SWAPlab      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.99
+  sqrtSWAPlab  new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.91
+  HOP          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.98
+  sqrtHOP      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.95
+  S64          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.95
+  S8xS8        new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.92
+  sign-1       new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.97
+  HOPthenS64   new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.91
+== star_N8_001_04_L10 |K|=0.400 omega_s=0.2000 theta=0.2000
+  free         new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.70
+  SWAPlab      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 1.11
+  sqrtSWAPlab  new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.96
+  HOP          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 1.00
+  sqrtHOP      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.95
+  S64          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.96
+  S8xS8        new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.85
+  sign-1       new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.96
+  HOPthenS64   new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 1.05
+== star_N8_111_04_L10 |K|=0.400 omega_s=0.1996 theta=0.1982
+  free         new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.66
+  SWAPlab      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.98
+  sqrtSWAPlab  new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.94
+  HOP          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.95
+  sqrtHOP      new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.92
+  S64          new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.95
+  S8xS8        new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.84
+  sign-1       new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.97
+  HOPthenS64   new delta-like peaks (not at 0,pi,+-pi/2): [] ; max ratio(eps .03/.08) at light-cone phases 0.98

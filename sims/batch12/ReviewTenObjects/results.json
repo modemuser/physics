@@ -1,0 +1,124 @@
+{
+  "A7s_in_E7_gamma": 36,
+  "W_orbits_on_36": [
+    1,
+    5,
+    15,
+    15
+  ],
+  "b_pairings_five_three": [
+    "3/2",
+    "-5/2"
+  ],
+  "b_eq_4N5": true,
+  "odd_roots_match_gamma": 112,
+  "odd_roots_match_theta": 0,
+  "dictionary_counts": {
+    "four_F1_T3|e^c": 5,
+    "four_F2_T2|d^c": 30,
+    "four_F3_T1|dbar": 30,
+    "four_F4_T0|ebar": 5,
+    "gamma|W": 2,
+    "odd_FF|L": 20,
+    "odd_FF|Lbar": 20,
+    "odd_FT|Q": 30,
+    "odd_FT|Qbar": 30,
+    "odd_TT|X": 12,
+    "step_F->F|nu^c/singlet": 20,
+    "step_F->T|u^c": 15,
+    "step_T->F|ubar(u)": 15,
+    "step_T->T|gluon": 6
+  },
+  "ten_objects_partition": [
+    20,
+    20,
+    200
+  ],
+  "fours_70_W_orbits": [
+    5,
+    5,
+    15,
+    15,
+    15,
+    15
+  ],
+  "H_orbits_on_36_in_E7_alpha2": [
+    1,
+    5,
+    15,
+    15
+  ],
+  "old_copies_in_H_A7_three_steps": {
+    "0": 6
+  },
+  "old_copies_by_H_A7_type": {
+    "alpha2": {
+      "0": 2
+    },
+    "four_F1_T3": {
+      "-4": 2,
+      "0": 3
+    },
+    "four_F2_T2": {
+      "0": 12,
+      "1": 6,
+      "2": 6,
+      "3": 6
+    },
+    "four_F3_T1": {
+      "-3": 6,
+      "-2": 6,
+      "-1": 6,
+      "0": 12
+    },
+    "four_F4_T0": {
+      "0": 3,
+      "4": 2
+    },
+    "odd_FF": {
+      "-4": 2,
+      "-3": 2,
+      "-2": 2,
+      "-1": 2,
+      "0": 24,
+      "1": 2,
+      "2": 2,
+      "3": 2,
+      "4": 2
+    },
+    "odd_FT": {
+      "-3": 6,
+      "-2": 6,
+      "-1": 6,
+      "0": 24,
+      "1": 6,
+      "2": 6,
+      "3": 6
+    },
+    "odd_TT": {
+      "-4": 6,
+      "4": 6
+    },
+    "step_F->F": {
+      "-3": 2,
+      "-2": 2,
+      "-1": 2,
+      "0": 8,
+      "1": 2,
+      "2": 2,
+      "3": 2
+    },
+    "step_F->T": {
+      "0": 9,
+      "4": 6
+    },
+    "step_T->F": {
+      "-4": 6,
+      "0": 9
+    },
+    "step_T->T": {
+      "0": 6
+    }
+  },
+  "max_overlap_old16_vs_frameA16": 4
+}

@@ -1,0 +1,160 @@
+0. MAT-010 energy E = m N + q Phi, N=(N+ + N-)/2, Phi=(N- - N+)/2, N±=(1-u±)/(1+u±), u±=(M±Q)/2r:
+   far field to O(1/r): -M*m/r + Q*q/r + m   (= m - (mM - qQ)/r)
+   E = (m-q)/2 N+ + (m+q)/2 N-: difference 0.  In table +: passive coupling (m-q)/2, active strength (M+Q)/2; in table -: (m+q)/2 and (M-Q)/2:
+   the charge enters passively with the sign opposite to its active sign: this is the whole content of 'like charges push' there (the sign sits in the definition of Phi).
+
+E12 set up (copied). T_j a = W a + g(a) n_j on 240 roots, 4 links: True
+
+1. mode spaces: Sym^k of L with the induced form (signs: each time index gives a minus)
+   k=0: 1 components, signature (1+, 0-)
+   k=1: 4 components, signature (3+, 1-)
+   k=2: 10 components, signature (7+, 3-)
+   k=3: 20 components, signature (13+, 7-)
+   completeness k=1: sum_e eta_e S^a_e S^b_e = -0.8808447453  vs <s_a,s_b>^k = -0.8808447453
+   completeness k=2: sum_e eta_e S^a_e S^b_e = 0.7758874653  vs <s_a,s_b>^k = 0.7758874653
+   completeness k=3: sum_e eta_e S^a_e S^b_e = -0.6834363968  vs <s_a,s_b>^k = -0.6834363968
+
+2. REPRODUCTION of CRY-1202 (k=1): source g_a N/4 (average of four ticks), full L, flat vertex; like bits g_a=g_b=1
+   exact +0.001510  second order +0.001495  <s,s>=-0.7500  (CRY-1202: 0.001510 vs 0.001495) max|Im E| 1.8e-29
+
+3. TENSOR SOURCE S = c s(x)s in Sym^2 (all in the 16-component tensor square; only Sym^2 is excited)
+   same link n_1 (x) n_1 both                     <S_a,S_b> = +0.00000  E_exact +0.000000  E_2nd -0.000000  zero  |Im E| 5e-10
+   links n_1, n_2                                 <S_a,S_b> = +1.00000  E_exact -0.001986  E_2nd -0.001993  attract  |Im E| 5e-10
+   coherent 4-tick average (N/4)^2                <S_a,S_b> = +0.56250  E_exact -0.001113  E_2nd -0.001121  attract  |Im E| 1e-31
+   incoherent average (1/4) sum n_j (x) n_j       <S_a,S_b> = +0.75000  E_exact -0.001481  E_2nd -0.001495  attract  |Im E| 3e-21
+   c_a = +1, c_b = -1 (coherent)                  <S_a,S_b> = -0.56250  E_exact +0.001120  E_2nd +0.001121  repel  |Im E| 1e-31
+   incoherent average as a 4x4 matrix (frame t,x,y,z): diag [0.75, 0.25, 0.25, 0.25], off-diagonal max 0.0e+00: dust-like (3/4) plus pressure (1/4) per space axis; trace_eta = +0.0000 (traceless: radiation-like)
+   coherent (N/4)^2: diag [0.75, 0.0, 0.0, 0.0] (dust only)
+   n_j (x) n_j: weight on positive-norm components (tt, ij) 1.12500, on negative-norm (ti) 1.12500: cancels, induced norm +0.0e+00
+
+   label independence and candidates for c (E_int(0) exact, g_2 = 0.03 N=16 m=0.25), source coherent (N/4)^2 c_a c_b:
+   c=15 both with g_2 = 0.03/15: E = -0.001113 = the c=1 value (only g_2 c enters); at g_2 = 0.03 and c = 15 the coupling g c = 0.45 is outside the perturbative range (exact diag gives +0.4934 against 225 x base = -0.2505: third order and beyond: a MISS of the naive scaling, a scope note, not a result)
+   c=1 both (one hop a step; e-e-, e-e+, e-nu, u-u... all the same) E = -0.001113   E/E(1,1) = +1.00000  (c_a c_b = +1.0000)
+   c=m: m_a=0.10, m_b=0.20 (mass angle)                           E = -0.000022   E/E(1,1) = +0.02014  (c_a c_b = +0.0200)
+   c=T: T=+1 both (forward walkers)                               E = -0.001113   E/E(1,1) = +1.00000  (c_a c_b = +1.0000)
+   c=T: T_a=+1, T_b=-1 (a body and its time mirror)               E = +0.001120   E/E(1,1) = -1.00622  (c_a c_b = -1.0000)
+   pair table with the VECTOR source g_a N/4 (colour-average bit) next to the TENSOR source (c=1): vector depends on the bit, tensor does not
+   e-  e-  vector E = +0.001510 (repel);  tensor E = -0.001113 (attract)
+   e-  e+  vector E = -0.001497 (attract);  tensor E = -0.001113 (attract)
+   e-  nu  vector E = +0.000000 (none);  tensor E = -0.001113 (attract)
+   u   u   vector E = +0.000667 (repel);  tensor E = -0.001113 (attract)
+   u   d   vector E = -0.000332 (attract);  tensor E = -0.001113 (attract)
+   fall of body a in the field of b: acceleration ~ c_a c_b / m_inertial,a. Equivalence (all bodies fall alike) needs c_a proportional to m_inertial,a:
+   c=1                              accel(m=0.1)/accel(m=0.5) = 5.4448
+   c=m (rest frequency)             accel(m=0.1)/accel(m=0.5) = 1.0890
+   c=tan m (inertia of the walk)    accel(m=0.1)/accel(m=0.5) = 1.0000
+   c=15                             accel(m=0.1)/accel(m=0.5) = 5.4448
+
+   moving sources s=(1,v): factor <s_a,s_b>^2 = (1 - v_a.v_b)^2 (k=2) and (…)^1 (k=1)
+   both at rest               k=1  <s_a,s_b> = -1.000  E exact +0.000500  E 2nd order +0.000498
+   both at rest               k=2  <s_a,s_b> = -1.000  E exact -0.000497  E 2nd order -0.000498
+   both move 0.6 along x      k=1  <s_a,s_b> = -0.640  E exact +0.000320  E 2nd order +0.000319
+   both move 0.6 along x      k=2  <s_a,s_b> = -0.640  E exact -0.000204  E 2nd order -0.000204
+   a at rest, b moves 0.6     k=1  <s_a,s_b> = -1.000  E exact +0.000500  E 2nd order +0.000498
+   a at rest, b moves 0.6     k=2  <s_a,s_b> = -1.000  E exact -0.000497  E 2nd order -0.000498
+   parallel null rays         k=1  <s_a,s_b> = +0.000  E exact +0.000000  E 2nd order -0.000000
+   parallel null rays         k=2  <s_a,s_b> = +0.000  E exact -0.000000  E 2nd order -0.000000
+   antiparallel null rays     k=1  <s_a,s_b> = -2.000  E exact +0.000998  E 2nd order +0.000997
+   antiparallel null rays     k=2  <s_a,s_b> = -2.000  E exact -0.001986  E 2nd order -0.001993
+   perpendicular null rays    k=1  <s_a,s_b> = -1.000  E exact +0.000499  E 2nd order +0.000498
+   perpendicular null rays    k=2  <s_a,s_b> = -1.000  E exact -0.000498  E 2nd order -0.000498
+
+4. ONE STATEMENT: E_int = -2 g_k^2 c_a c_b <s_a,s_b>^k K(r); sources of rank k = 0..3 (like sources, c_a = c_b = 1)
+   time-like (1,0,0,0)        k=0  <S,S>=+1.00000  E exact -0.001968  2nd -0.001993  attract  |Im E| 5e-29
+   time-like (1,0,0,0)        k=1  <S,S>=-0.25000  E exact +0.000500  2nd +0.000498  repel  |Im E| 2e-29
+   time-like (1,0,0,0)        k=2  <S,S>=+0.25000  E exact -0.000497  2nd -0.000498  attract  |Im E| 5e-29
+   time-like (1,0,0,0)        k=3  <S,S>=-0.25000  E exact +0.000500  2nd +0.000498  repel  |Im E| 2e-29
+   null, two links n_1, n_2   k=0  <S,S>=+1.00000  E exact -0.001968  2nd -0.001993  attract  |Im E| 5e-29
+   null, two links n_1, n_2   k=1  <S,S>=-0.25000  E exact +0.000499  2nd +0.000498  repel  |Im E| 2e-10
+   null, two links n_1, n_2   k=2  <S,S>=+0.25000  E exact -0.000498  2nd -0.000498  attract  |Im E| 7e-11
+   null, two links n_1, n_2   k=3  <S,S>=-0.25000  E exact +0.000499  2nd +0.000498  repel  |Im E| 2e-10
+   null, same link n_1        k=0  <S,S>=+1.00000  E exact -0.001968  2nd -0.001993  attract  |Im E| 5e-29
+   null, same link n_1        k=1  <S,S>=+0.00000  E exact -0.000000  2nd -0.000000  zero  |Im E| 3e-10
+   null, same link n_1        k=2  <S,S>=+0.00000  E exact -0.000000  2nd -0.000000  zero  |Im E| 5e-10
+   null, same link n_1        k=3  <S,S>=+0.00000  E exact +0.000000  2nd -0.000000  zero  |Im E| 2e-10
+   space-like (0,1,0,0)       k=0  <S,S>=+1.00000  E exact -0.001968  2nd -0.001993  attract  |Im E| 5e-29
+   space-like (0,1,0,0)       k=1  <S,S>=+0.25000  E exact -0.000497  2nd -0.000498  attract  |Im E| 5e-29
+   space-like (0,1,0,0)       k=2  <S,S>=+0.25000  E exact -0.000497  2nd -0.000498  attract  |Im E| 5e-29
+   space-like (0,1,0,0)       k=3  <S,S>=+0.25000  E exact -0.000497  2nd -0.000498  attract  |Im E| 5e-29
+   (amplitude 0.5 on every source so that the three-quantum sector stays small; k=0 is one positive-norm mode, no link index)
+
+5. r dependence: 1D, W ~ omega^(-1/2) (link coordinate is the field): E_int(r) = -2 g^2 c c <S,S> K(r)
+   K(r), r=0..8: 25.2994 24.8044 24.3194 23.8441 23.3784 22.9220 22.4747 22.0365 21.6071   slope r=1..6 -0.46594 (linear, the 1D Coulomb/Poisson shape for every k)
+   3D body-centred cubic net, N=64: 4 pi |r| K(r) = |r|=4.00:3.891 |r|=3.46:4.156 |r|=6.00:3.948 |r|=6.93:4.032 |r|=8.00:3.970  -> 4, i.e. K = 1/(pi r) in cell units
+   so in 3D: E_int = -(2/pi) g_k^2 c_a c_b <s_a,s_b>^k / r for every k; for the four-tick source: k=1: +(3/(2 pi)) g_1^2 g_a g_b / r; k=2 coherent: -(9/(8 pi)) g_2^2 c_a c_b / r, incoherent: -(3/(2 pi)) g_2^2 c_a c_b / r
+
+6. ratio of the k=2 to the k=1 energy between two electrons at rest (|g_a| = 1, c = c_a = c_b):
+   coherent 9/16: |E_2/E_1| = (g_2/g_1)^2 c^2 x 0.7500
+   incoherent 3/4: |E_2/E_1| = (g_2/g_1)^2 c^2 x 1.0000
+   Planck-ratio guide (from memory): G m_e^2 / (e^2/4 pi eps0) = (m_e/m_P)^2 / alpha ~ 2.4e-43; with c = mass angle per tick m_e t_tick one needs c^2 (g_2/g_1)^2 ~ 1e-43..1e-42.
+   counting guide: 1e-42 = 30^-28.4
+   counting guide: 1e-42 = 240^-17.6
+   counting guide: 1e-42 = 248^-17.5
+   counting guide: 1e-42 = 2^-139.5
+   exp(-96.7) = 1e-42
+
+7. THE DAY'S SHEAR on the explicit 12 x 12 matrices
+   T_1^30 = E(n_1, -b): True;  <b,b> = 30; (E-1)^2 != 0: True; (E-1)^3 = 0: True; X^3=0: True
+   E = 1 + X + X^2/2 exactly: True
+   linear term on every E8 label: X a = <a,b> n_1 (<a,b> = f(a) in [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]): True; X^2 a = 0 on all labels: True
+   quadratic term X^2/2 on link vectors: n_1 -> (0, 0, 0, 0) (E8 part 0); n_2 -> (15, 0, 0, 0) (E8 part 0); n_3 -> (15, 0, 0, 0) (E8 part 0); n_4 -> (15, 0, 0, 0) (E8 part 0)
+   so X^2/2 x = -15 <x,n_1> n_1 for x in L: components excited: n_1 only; <n_1,n_1> = 0. X^2/2 acts as 0 on every E8 label: True
+   coefficient: -<v,v>/2 = -15; label-free (same b for every label), depends only on the link part <x,n_1>.
+   PER TICK: T_1 = E(n_1, -theta) . diag(W, I): True (all four links: True); (E_t - 1)^3 = 0: True, (E_t-1)^2 != 0: True; <theta,theta> = 2, quadratic coefficient <theta,theta>/2 = 1
+   so the one tick has the same two-term structure (linear: the bit g(a) = <W a, theta>; quadratic: universal coefficient 1 on n_j), with the non-commuting W between ticks;
+   the day's quadratic coefficient 15 is NOT 30 x 1: composition of the thirty shears (conjugated by W^t) gives 15, half of the naive sum (computed, not explained).
+   the quadratic term as a Sym^2 source n_j (x) n_j: single link induced norm 0 (see 3.): two walkers on the SAME link give E_int = 0 exactly; walkers on different links give <n_j,n_k>^2 = 1; the average over the four links (incoherent) gives 3/4 > 0, coherent 9/16 > 0:
+   15 n_1(x)n_1 both                  <S_a,S_b> = +0.000  (= 225 x +0.0000); second order -2 g^2 <S,S> K = -0.0000 (g=0.03; large coefficient, not diagonalised)
+   15 n_1(x)n_1, 15 n_2(x)n_2         <S_a,S_b> = +225.000  (= 225 x +1.0000); second order -2 g^2 <S,S> K = -0.4485 (g=0.03; large coefficient, not diagonalised)
+   15 incoherent four-link average    <S_a,S_b> = +168.750  (= 225 x +0.7500); second order -2 g^2 <S,S> K = -0.3364 (g=0.03; large coefficient, not diagonalised)
+   Sources of rank 0, 1, 2 in the expansion of E = 1 + X + X^2/2 = exp(X): the identity (rank 0), X (rank 1, label reading f(a) along n_j), X^2/2 (rank 2, universal); X^3 = 0.
+
+8. PRODUCTS OF DAY-SHEARS (our doubling: 1, 2, then 4, 8 links)
+(a) exact 12x12 integer matrices, products of the four day-shears E_j = T_j^30 (all orders of the factors):
+   factors (1,): least N with (P-1)^N = 0 over all 1 orders: [3] (None = not nilpotent up to 14)
+   factors (2,): least N with (P-1)^N = 0 over all 1 orders: [3] (None = not nilpotent up to 14)
+   factors (3,): least N with (P-1)^N = 0 over all 1 orders: [3] (None = not nilpotent up to 14)
+   factors (4,): least N with (P-1)^N = 0 over all 1 orders: [3] (None = not nilpotent up to 14)
+   factors (1, 2): least N with (P-1)^N = 0 over all 2 orders: [None] (None = not nilpotent up to 14)
+   factors (1, 3): least N with (P-1)^N = 0 over all 2 orders: [None] (None = not nilpotent up to 14)
+   factors (1, 4): least N with (P-1)^N = 0 over all 2 orders: [None] (None = not nilpotent up to 14)
+   factors (2, 3): least N with (P-1)^N = 0 over all 2 orders: [None] (None = not nilpotent up to 14)
+   factors (2, 4): least N with (P-1)^N = 0 over all 2 orders: [None] (None = not nilpotent up to 14)
+   factors (3, 4): least N with (P-1)^N = 0 over all 2 orders: [None] (None = not nilpotent up to 14)
+   factors (1, 2, 3): least N with (P-1)^N = 0 over all 6 orders: [None] (None = not nilpotent up to 14)
+   factors (1, 2, 4): least N with (P-1)^N = 0 over all 6 orders: [None] (None = not nilpotent up to 14)
+   factors (1, 3, 4): least N with (P-1)^N = 0 over all 6 orders: [None] (None = not nilpotent up to 14)
+   factors (2, 3, 4): least N with (P-1)^N = 0 over all 6 orders: [None] (None = not nilpotent up to 14)
+   factors (1, 2, 3, 4): least N with (P-1)^N = 0 over all 24 orders: [None] (None = not nilpotent up to 14)
+   eigenvalues of E_1..E_2 (product in order): 286.9965 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 0.0035; max |lambda| 286.9965
+   eigenvalues of E_1..E_3 (product in order): 5584.4181 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 -0.2092+0.9779j -0.2092-0.9779j 1.0000 0.0002; max |lambda| 5584.4181
+   eigenvalues of E_1..E_4 (product in order): 100039.3279 1.0000 -0.1639+0.9865j -0.1639-0.9865j 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 0.0000; max |lambda| 100039.3279
+   E_1E_2E_3E_4 unipotent: False; det = 1
+   the plain product T_1T_2T_3T_4 (ticks, not days): spectral radius 2.530338; |eigenvalue| set [0.3952, 1.0, 2.5303]; max entry of its 30th power 7610843081681  ((K T_1)^4 not built: K, the cyclic symmetry of the links, not identified here; no comparison with run 1877's growth factors made)
+(b) P(s) = prod E_j(s), E_j(s) = E(n_j, -s b) = 1 + s X_j + s^2 X_j^2/2, on the Gram data {<b,b>=30, <a,b>=1 (label, f=1), <n_i,n_j>=-1, <n,b>=<n,a>=0}:
+   1 link(s): X^2/2 = B_j and X^3 = 0 checked: True; highest k with P_k != 0: [2] (expected at most 2); P_k the same for every order of the factors, k=0..2: [True, True, True]
+   model P(1): max |eigenvalue| 1.0000 (12x12 real product, same factors: see eigenvalues above); P(1) unipotent: True
+      k= 1: label a -> b:0f a:0f links:[1, 0, 0, 0]f; links->b: [0, 1, 1, 1]; links->links: 0
+      k= 2: label a -> 0 (universal: does not read the label); links->b: 0; links->links: tau(sym) norm 0, tau(antisym) norm 0, max |coefficient| 15
+   2 link(s): X^2/2 = B_j and X^3 = 0 checked: True; highest k with P_k != 0: [4] (expected at most 4); P_k the same for every order of the factors, k=0..4: [True, True, False, False, False]
+   model P(1): max |eigenvalue| 286.9965 (12x12 real product, same factors: see eigenvalues above); P(1) unipotent: False
+      k= 1: label a -> b:0f a:0f links:[1, 1, 0, 0]f; links->b: [1, 1, 2, 2]; links->links: 0
+      k= 2: label a -> b:1f a:0f links:[0, 0, 0, 0]f; links->b: 0; links->links: tau(sym) norm 900, tau(antisym) norm -450, max |coefficient| 30
+      k= 3: label a -> b:0f a:0f links:[15, 0, 0, 0]f; links->b: [15, 0, 15, 15]; links->links: 0
+      k= 4: label a -> 0 (universal: does not read the label); links->b: 0; links->links: tau(sym) norm 50625/2, tau(antisym) norm -50625/2, max |coefficient| 225
+   3 link(s): X^2/2 = B_j and X^3 = 0 checked: True; highest k with P_k != 0: [6] (expected at most 6); P_k the same for every order of the factors, k=0..6: [True, True, False, False, False, False, False]
+   model P(1): max |eigenvalue| 5584.4181 (12x12 real product, same factors: see eigenvalues above); P(1) unipotent: False
+      k= 4: label a -> b:15f a:0f links:[0, 0, 0, 0]f; links->b: 0; links->links: tau(sym) norm 2480625/2, tau(antisym) norm -2278125/2, max |coefficient| 1125
+      k= 5: label a -> b:0f a:0f links:[225, 0, 0, 0]f; links->b: [225, 225, 0, 225]; links->links: 0
+      k= 6: label a -> 0 (universal: does not read the label); links->b: 0; links->links: tau(sym) norm 11390625/2, tau(antisym) norm -11390625/2, max |coefficient| 3375
+   4 link(s): X^2/2 = B_j and X^3 = 0 checked: True; highest k with P_k != 0: [8] (expected at most 8); P_k the same for every order of the factors, k=0..8: [True, True, False, False, False, False, False, False, False]
+   model P(1): max |eigenvalue| 100039.3279 (12x12 real product, same factors: see eigenvalues above); P(1) unipotent: False
+      k= 6: label a -> b:225f a:0f links:[0, 0, 0, 0]f; links->b: 0; links->links: tau(sym) norm 580921875, tau(antisym) norm -558140625, max |coefficient| 27000
+      k= 7: label a -> b:0f a:0f links:[3375, 0, 0, 0]f; links->b: [3375, 3375, 3375, 0]; links->links: 0
+      k= 8: label a -> 0 (universal: does not read the label); links->b: 0; links->links: tau(sym) norm 2562890625/2, tau(antisym) norm -2562890625/2, max |coefficient| 50625
+   8 link(s): X^2/2 = B_j and X^3 = 0 checked: True; highest k with P_k != 0: [16] (expected at most 16); P_k the same for every order of the factors, k=0..16: [True, True, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False]
+   model P(1): max |eigenvalue| 10019332462.3010 (12x12 real product, same factors: see eigenvalues above); P(1) unipotent: False
+      k=14: label a -> b:11390625f a:0f links:[0, 0, 0, 0, 0, 0, 0, 0]f; links->b: 0; links->links: tau(sym) norm 7093881024169921875, tau(antisym) norm -7035495172119140625, max |coefficient| 3417187500
+      k=15: label a -> b:0f a:0f links:[170859375, 0, 0, 0, 0, 0, 0, 0]f; links->b: [170859375, 170859375, 170859375, 170859375, 170859375, 170859375, 170859375, 0]; links->links: 0
+      k=16: label a -> 0 (universal: does not read the label); links->b: 0; links->links: tau(sym) norm 6568408355712890625/2, tau(antisym) norm -6568408355712890625/2, max |coefficient| 2562890625
+(c) reading of (a), (b) in the closing section of lab_notes.md

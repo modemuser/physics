@@ -1,0 +1,77 @@
+[
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "origin": "ours",
+  "rung": "Eight links",
+  "status": "computed",
+  "weight": "major",
+  "runs": [
+   2170
+  ],
+  "title": "The tower inside itself, shifted by nine: for every storey n = 12 to 60, orthogonal to t = 3N - (k-1)(n_1+n_2) the complement of E8 in E_n is exactly the lattice of E_(n-9); index of E8 + E_(n-9) + Z t_0 in E_n is |n-18|/gcd(n-9,3); two more families (7, n-8) and (4, n-5)",
+  "statement": "Computed, exact (run 2170, a subagent's run, 25 assertions; M_n = Z^k on the k = n - 8 null links, <a,b> = a.b - AB; observer's side, no tick applied). STRUCTURE. (1) <t,a> = -(k-1)(2(a_1+a_2)+a_3+..+a_k); the vectors n_1-n_2, n_(k-1)+n_k-n_1, n_(k-1)-n_k, n_(k-2)-n_(k-1), .., n_3-n_4 have the Cartan matrix of E_(n-9) = T(2,3,n-12) and span all of t-perp; det 18 - n; t_0 = t/gcd(n-9,3), <t_0,t_0> = (n-9)(n-18)/gcd^2; index |n-18|/gcd(n-9,3); (9-n) index^2 = (18-n)<t_0,t_0>. Time-like t for n < 18, null at 18 (t-perp = affine E8), space-like from 19 (E_(n-9) Lorentzian). Index 1 at n = 15, 17, 19, 21. n = 10: A1; n = 11: Gram [[2,1],[1,4]], det 7, not A1 x A1. (2) With E_a on the first a nodes, three families by explicit simple systems for all n <= 40: (8, n-9), (7, n-8) with index 2|n-17|/gcd(n-9,4), (4, n-5) with index 5|n-14|/gcd(n-9,5); none found for a = 6, 5, 3 (one layout, |c| <= 2). E12 sits beside A4 in E17, beside E7 in E20, beside E8 in E21. (3) Chain E_n > E8^j + E_r + j lines, j = floor((n-1)/9), r = n - 9j in 1..9, each step by explicit vectors, index the product of the steps' (2 for 10 > 1; none when the chain passes E18). E38 = 38 > 29 > 20 > 11 > 2: not special. No one rule joins the returns of the turn (9, 13, 18, 25, 38), the most E8s (n = 1 mod 8, CRY-1907) and the chain's E8s (n = 8 mod 9). NOT shown: all pairs (a, b) (other positions of E_a, larger vectors not searched); the reason for nine (K = (3;1^n), 9 = 3^2) is by hand; nothing in Lean; no hostile read.",
+  "open": "A complete list of pairs (a, b) needs the other positions of E_a; the families' rule s(beta^2+1) = 10 is by hand. Lead.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1902",
+   "CRY-1907",
+   "CRY-1064",
+   "CRY-1753",
+   "CRY-1759"
+  ],
+  "rests": []
+ },
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "origin": "ours",
+  "rung": "The turn above E8",
+  "status": "computed",
+  "weight": "minor",
+  "runs": [
+   2170
+  ],
+  "title": "The turn does not follow the shift by nine: chi_n = x^h chi_(n-h) - (x^3+x^2-1)(x^h-1)/(x-1) holds for every shift h and gives the rule of returns in one line; pushed back onto the E_(n-9) part the turn is no isometry, keeps no subspace, and has |det| = |2n-27|/|n-18|",
+  "statement": "Mixed sides: iterating a Coxeter element above the stack is a probe (as CRY-1757). Computed, exact (run 2170; c_n = the tick in the standard order then s_10..s_n; sympy). STRUCTURE. (1) From chi_n = [x^(n-2)(x^3-x-1) + x^3+x^2-1]/(x-1) (matrix checked at n = 9, 10, 12, 13, 17, 18, 21, 25, 26; CRY-774, CRY-1170): chi_n = x^h chi_(n-h) - (x^3+x^2-1)(x^h-1)/(x-1) for every h (checked n = 12..40, h = 5, 8, 9, 12, 18, 30), where (x^h-1)/(x-1) is the turn of the chain A_(h-1); so for d | h, d > 1, Phi_d divides chi_n exactly when it divides chi_(n-h): CRY-1753's rule. Also chi_n = chi_8 chi(A_(n-8)) - x chi_7 chi(A_(n-9)) (cut the edge 8-9; n = 10..40). (2) With h = 9: chi_n and chi_(n-9) share Phi_3 when 3 | n and nothing else (n = 12..40); Phi_30 divides chi_n only at 38; chi_n is not chi_8 chi_(n-9)(x-1) (value 9 - n at 1). (3) The compression of c_n to t-perp = E_(n-9) (n = 12..17, 19..22, 25, 26): polynomial not chi_(n-9); not an isometry; |det| = |2n-27|/|n-18|; the largest subspace of the part kept by the turn is 0. (4) Digits: ln lambda_n / ln lambda_(n-9) = 1.70, 1.34, 1.20, 1.04, 1.03, 1.009, 1.0009 at n = 19, 20, 21, 25, 26, 30, 38. So the returns (sub-diagrams E_k + A_(h-1), CRY-1759) are not the nesting E8 + E_(n-9), which is not a sub-diagram. NOT shown: other orders of the reflections; the closed formula for all n (computed, CRY-1211 in Lean to n = 16).",
+  "open": "",
+  "see": [
+   "CRY-1753",
+   "CRY-1759",
+   "CRY-1757",
+   "CRY-774",
+   "CRY-1170",
+   "CRY-1907"
+  ],
+  "rests": []
+ },
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "origin": "ours",
+  "rung": "Eight links",
+  "status": "computed",
+  "weight": "major",
+  "runs": [
+   2170
+  ],
+  "title": "Islands above E17: E18 = E8 + E8' + a plane with two null lines; E19 = E8 + E8' + U + <10>; E20 = E8 + E8' + U + [[2,1],[1,6]]; E21 = E8 + E8' + (U + A2)' + <4>: a second copy of our space-time lattice, with the space of our links 3 to 6 and another time axis (cosh 5)",
+  "statement": "Computed, exact (run 2170; M_n on the links, <a,b> = a.b - AB; E8' = the first eight nodes of the E_(n-9) orthogonal to t; observer's side). STRUCTURE. (1) E18 = E8 + E8' + H, H of rank 2, det -9, [[0,3],[3,4]] up to basis (not U(3)), null vectors t_0 = (-2,-2,1^8) and (-7,-7,-4,5^7) of product -9, each of divisor 3 in M_18; t_0 is the null root of the affine E8 orthogonal to t; <n_1,t_0> = -6. (2) E19 = E8 + E8' + U + <10> with t_0 = (-7,-7,3^9); t-perp is even unimodular (9,1). (3) E20 = E8 + E8' + R, R = U + [[2,1],[1,6]], signature (3,1), det -11. (4) E21 = E8 + E12' + <4> with index 1, t_0 = (-3,-3,1^11); E12' = E8' + M'_12 on four null links n'_i = 2(n_1+n_2) - n_(7-i) - (n_7+..+n_13), products -1, so M'_12 = U + A2 as ours; n'_i - n'_j = -(n_(7-i) - n_(7-j)): its twelve steps are those of our links 3, 4, 5, 6; its time axis N' = (8,8,-1^4,-4^7), <N',N'> = -12, has cosh 5 against n_3+..+n_6 and 13/2 against n_1+..+n_4; it meets the span of our first four links in a line. (5) E30 > E8 + E8' + E8'' + (U + A2)'' + <4> + <28>, index 4: one (3,1) lattice, never two orthogonal ones (one negative direction). E26: three E8s, rest [[256,-23],[-23,2]], det -17. (6) The rest of A E8s of the chain at n = 8A + 4 = 12, 20, 28, 36 is U + [[2,1],[1,4A-2]] (det -3, -11, -19, -27): A = 1 alone has the A2; nothing singles out A = 4. cosh^2 between N and t is (k+2)^2/(k(10-k)), n = 10..17. READING: E21 is the first storey where two holons are joined by our space-time lattice; E18's two null lines as a second modem. NOT shown: other choices of t and of E8' (the position of the second (3,1) lattice depends on them); bodies in it; signatures in digits; uniqueness of rests in their genus by hand.",
+  "open": "The 715 four-link stages of E21 against the second space-time, and bodies of both holons in it (run 2168's part 3 one island up). Lead.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1902",
+   "CRY-1907",
+   "CRY-1909",
+   "CRY-1609",
+   "CRY-1518"
+  ],
+  "rests": []
+ }
+]

@@ -1,0 +1,73 @@
+{
+  "gram_E12_fwd_bwd": {
+    "rank": 4,
+    "det": 0,
+    "eigenvalues": {
+      "0": 4,
+      "2": 3,
+      "-6": 1
+    },
+    "cross_gram": "J4 - I4 (0 on diag, +1 off diag)",
+    "w_fwd_sq": -12,
+    "w_bwd_sq": -12,
+    "w_fwd_dot_w_bwd": 12,
+    "w_fwd_minus_w_bwd_sq": -48
+  },
+  "gram_E16_even_odd": {
+    "rank": 8,
+    "det": -7,
+    "eigenvalues": {
+      "1": 7,
+      "-7": 1
+    },
+    "cross_gram": "-J4 (all -1)",
+    "w_even_sq": -12,
+    "w_odd_sq": -12,
+    "w_even_dot_w_odd": -16,
+    "w_total_sq": -56,
+    "w_even_minus_w_odd_sq": 8
+  },
+  "gram_M3_plus_M3": {
+    "rank": 8,
+    "det": 9,
+    "eigenvalues": {
+      "1": 6,
+      "-3": 2
+    },
+    "cross_gram": "0"
+  },
+  "linear_map_to_fwd_bwd_rank": 4,
+  "linear_map_singular": true,
+  "W_A7_even_odd_swaps_count": 576,
+  "explicit_word_eo_length": 28,
+  "explicit_word_eo": [
+    10,
+    11,
+    12,
+    13,
+    12,
+    11,
+    10,
+    11,
+    12,
+    13,
+    14,
+    13,
+    12,
+    11,
+    12,
+    13,
+    14,
+    15,
+    14,
+    13,
+    12,
+    13,
+    14,
+    15,
+    16,
+    15,
+    14,
+    13
+  ]
+}

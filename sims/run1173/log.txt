@@ -1,0 +1,2 @@
+mean time less 401 cells: 15.3941 +- 0.1026; sum of (4 omega^3/alpha - 1): 15.3211 (ratio 1.0048); Shapiro to first order: 14.7580 (the sum over it 1.0382)
+far away, one cell: mean 0.9980 steps, spread 0.7078 (1/sqrt 2 = 0.7071); share of cells crossed in less than one step: 0.503; in no time at all: 0.0629

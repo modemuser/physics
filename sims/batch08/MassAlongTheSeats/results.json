@@ -1,0 +1,38 @@
+{
+  "n_same_copy_ops_per_copy": 24,
+  "same_copy_day_readings": [
+    -4,
+    -2,
+    0,
+    2
+  ],
+  "D_I4_plus_A_real_sv": [
+    1.0962,
+    1.0962,
+    1.281237,
+    1.281237
+  ],
+  "D_I4_plus_A_cplx_sv": [
+    0.47656,
+    1.102654,
+    1.206135,
+    1.856398
+  ],
+  "day_odd_sv_real": [
+    0.0,
+    0.866025,
+    1.658312
+  ],
+  "day_odd_sv_imag": [
+    0.0,
+    1.322876,
+    1.322876
+  ],
+  "same_copy_day_sv_real": [
+    0.314026,
+    0.866025,
+    1.378908
+  ],
+  "circulant_3x3_herm_phase": 1.5707963267948966,
+  "target_phase_2_over_9": 0.2222222222222222
+}

@@ -1,0 +1,38 @@
+
+== E9 (h=5) d=4 order T on pocket=5  half turn T^(h/2)=-1: False rank of copy block 3
+ Tm = [[1/20, 1/5, -3/20], [-3/10, 1/20, -1/10], [7/20, -1/10, -1/20]]
+ sym: a_T=1/60 b_T=-1/60 ; anti c_T=-1/6
+ noncirc share sym (circ^2, nc^2) (1/400, 1/20)  anti (1/6, 1/12)
+ axis cos to (1,1,1) of antisym form: -0.8164965809277259
+ tan phi_T = c_T/b_T = 10  phi_T rad = -1.6704649792860586
+ polar rot angle alpha = 1.7382444060145856  singular values [1.  1.  0.5]  axis cos(copy basis, (1,1,1)) = 0.8651809126974  exact cos from op trace: -3/4 -0.75
+
+== E13 (h=8) d=4 order T on pocket=8  half turn T^(h/2)=-1: True rank of copy block 3
+ Tm = [[1/14, 2/7, 0], [0, 1/14, -1/14], [2/7, 1/14, 1/14]]
+ sym: a_T=1/14 b_T=2/21 ; anti c_T=-1/14
+ noncirc share sym (circ^2, nc^2) (41/588, 4/147)  anti (3/98, 3/49)
+ axis cos to (1,1,1) of antisym form: -0.5773502691896257
+ tan phi_T = c_T/b_T = -3/4  phi_T rad = -0.6435011087932844
+ polar rot angle alpha = 2.214297435588179  singular values [1.   1.   0.25]  axis cos(copy basis, (1,1,1)) = 0.2490291225458768  exact cos from op trace: -3/8 -0.375
+
+== E18 (h=12) d=4 order T on pocket=12  half turn T^(h/2)=-1: True rank of copy block 2
+ Tm = [[9/416, 9/416, 33/416], [9/416, 9/416, 33/416], [69/416, 69/416, -19/416]]
+ sym: a_T=-1/1248 b_T=37/416 ; anti c_T=0
+ noncirc share sym (circ^2, nc^2) (24643/519168, 539/32448)  anti (0, 81/10816)
+ axis cos to (1,1,1) of antisym form: 0.0
+ tan phi_T = c_T/b_T = 0  phi_T rad = 0.0
+
+== E25 (h=18) d=6 order T on pocket=18  half turn T^(h/2)=-1: True rank of copy block 2
+ Tm = [[-79/3504, 13/3504, 13/3504], [421/3504, -79/3504, -79/3504], [421/3504, -79/3504, -79/3504]]
+ sym: a_T=-79/3504 b_T=355/10512 ; anti c_T=0
+ noncirc share sym (circ^2, nc^2) (308219/36834048, 1369/143883)  anti (0, 289/21316)
+ axis cos to (1,1,1) of antisym form: 0.0
+ tan phi_T = c_T/b_T = 0  phi_T rad = 0.0
+
+== E38 (h=30) d=8 order T on pocket=30  half turn T^(h/2)=-1: True rank of copy block 3
+ Tm = [[-1275/27376, 1321/27376, -387/27376], [-2079/27376, -1275/27376, 3817/27376], [3817/27376, -387/27376, -2671/27376]]
+ sym: a_T=-5221/82128 b_T=1017/27376 ; anti c_T=-123/1711
+ noncirc share sym (circ^2, nc^2) (45876043/2248336128, 1339811/140521008)  anti (90774/2927521, 13467/46840336)
+ axis cos to (1,1,1) of antisym form: -0.9953958233962061
+ tan phi_T = c_T/b_T = -656/339  phi_T rad = -1.093824248978939
+ polar rot angle alpha = 2.208817712326718  singular values [1.         1.         0.27673982]  axis cos(copy basis, (1,1,1)) = -0.9997756823778482  exact cos from op trace: -31131/57592 -0.5405438255313237

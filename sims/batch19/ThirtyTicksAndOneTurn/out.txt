@@ -1,0 +1,20 @@
+=== U12: ThirtyTicksAndOneTurn ===
+E8 Coxeter eigenphases (turns): 1/30, 7/30, 11/30, 13/30, 17/30, 19/30, 23/30, 29/30
+Radian angles 2 pi m_j / 30:    0.20944, 1.46608, 2.30383, 2.72271, 3.56047, 3.97935, 4.81711, 6.07375
+
+Distinct ring classes (L, omega_pl, omega_ms, alpha*omega, L*ao [rad], 30*ao [rad], (30*ao)/(2*pi)):
+  L=15 (pl): om=7/15 , ao=56/225 , L*ao=56/15   (3.73333 rad = 0.5942 turns), 30*ao=112/15  (7.46667 rad = 1.1884 turns)
+  L=10 (pl): om=1/2  , ao=1/4    , L*ao=5/2     (2.50000 rad = 0.3979 turns), 30*ao=15/2    (7.50000 rad = 1.1937 turns)
+  L=15 (pl): om=2/5  , ao=6/25   , L*ao=18/5    (3.60000 rad = 0.5730 turns), 30*ao=36/5    (7.20000 rad = 1.1459 turns)
+  L=30 (pl): om=8/15 , ao=56/225 , L*ao=112/15  (7.46667 rad = 1.1884 turns), 30*ao=112/15  (7.46667 rad = 1.1884 turns)
+  L=30 (ms): om=19/30, ao=209/900, L*ao=209/30  (6.96667 rad = 1.1088 turns), 30*ao=209/30  (6.96667 rad = 1.1088 turns)
+  L= 5 (pl): om=1/5  , ao=4/25   , L*ao=4/5     (0.80000 rad = 0.1273 turns), 30*ao=24/5    (4.80000 rad = 0.7639 turns)
+  L= 5 (pl): om=2/5  , ao=6/25   , L*ao=6/5     (1.20000 rad = 0.1910 turns), 30*ao=36/5    (7.20000 rad = 1.1459 turns)
+  L= 6 (pl): om=1/2  , ao=1/4    , L*ao=3/2     (1.50000 rad = 0.2387 turns), 30*ao=15/2    (7.50000 rad = 1.1937 turns)
+  L= 3 (pl): om=2/3  , ao=2/9    , L*ao=2/3     (0.66667 rad = 0.1061 turns), 30*ao=20/3    (6.66667 rad = 1.0610 turns)
+  L= 2 (pl): om=1    , ao=0      , L*ao=0       (0.00000 rad = 0.0000 turns), 30*ao=0       (0.00000 rad = 0.0000 turns)
+
+Null test (after the fact, CRY-784):
+  Because pi is transcendental, NO nonzero rational L*ao or 30*ao equals a rational fraction of 2 pi radians.
+  Nearest 30*ao to 2 pi = 6.28319 rad: 30*(2/9) = 20/3 = 6.66667 rad (+6.10% off 2 pi); 30*(1/5) = 6.0 (-4.51% off); 30*(1/4) = 15/2 = 7.5 (+19.37% off).
+  Only in 'turns' (where step is a fraction of 2 pi, BOT-273), not radians, can 30*ao be rational.

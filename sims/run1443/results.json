@@ -1,0 +1,588 @@
+{
+ "ring": {
+  "wired i-1 to i": {
+   "000": {
+    "odd_one_out": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "step_of_odd_one": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "turn_of_z_in_sixths": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "001": {
+    "odd_one_out": [
+     2,
+     0,
+     1,
+     2,
+     0,
+     1,
+     2
+    ],
+    "step_of_odd_one": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "turn_of_z_in_sixths": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   },
+   "010": {
+    "odd_one_out": [
+     1,
+     2,
+     0,
+     1,
+     2,
+     0,
+     1
+    ],
+    "step_of_odd_one": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "turn_of_z_in_sixths": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   },
+   "011": {
+    "odd_one_out": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2,
+     0
+    ],
+    "step_of_odd_one": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "turn_of_z_in_sixths": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   },
+   "100": {
+    "odd_one_out": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2,
+     0
+    ],
+    "step_of_odd_one": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "turn_of_z_in_sixths": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   },
+   "101": {
+    "odd_one_out": [
+     1,
+     2,
+     0,
+     1,
+     2,
+     0,
+     1
+    ],
+    "step_of_odd_one": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "turn_of_z_in_sixths": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   },
+   "110": {
+    "odd_one_out": [
+     2,
+     0,
+     1,
+     2,
+     0,
+     1,
+     2
+    ],
+    "step_of_odd_one": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "turn_of_z_in_sixths": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   },
+   "111": {
+    "odd_one_out": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "step_of_odd_one": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "turn_of_z_in_sixths": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "every wire reversed": {
+   "000": {
+    "odd_one_out": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "step_of_odd_one": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "turn_of_z_in_sixths": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "001": {
+    "odd_one_out": [
+     2,
+     1,
+     0,
+     2,
+     1,
+     0,
+     2
+    ],
+    "step_of_odd_one": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "turn_of_z_in_sixths": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "010": {
+    "odd_one_out": [
+     1,
+     0,
+     2,
+     1,
+     0,
+     2,
+     1
+    ],
+    "step_of_odd_one": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "turn_of_z_in_sixths": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "011": {
+    "odd_one_out": [
+     0,
+     2,
+     1,
+     0,
+     2,
+     1,
+     0
+    ],
+    "step_of_odd_one": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "turn_of_z_in_sixths": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "100": {
+    "odd_one_out": [
+     0,
+     2,
+     1,
+     0,
+     2,
+     1,
+     0
+    ],
+    "step_of_odd_one": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "turn_of_z_in_sixths": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "101": {
+    "odd_one_out": [
+     1,
+     0,
+     2,
+     1,
+     0,
+     2,
+     1
+    ],
+    "step_of_odd_one": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "turn_of_z_in_sixths": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "110": {
+    "odd_one_out": [
+     2,
+     1,
+     0,
+     2,
+     1,
+     0,
+     2
+    ],
+    "step_of_odd_one": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "turn_of_z_in_sixths": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "111": {
+    "odd_one_out": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "step_of_odd_one": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "turn_of_z_in_sixths": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  }
+ },
+ "screw_axes": {
+  "forward (COS-048)": [
+   0,
+   1,
+   2,
+   0,
+   1,
+   2,
+   0,
+   1,
+   2
+  ],
+  "reversed": [
+   0,
+   2,
+   1,
+   0,
+   2,
+   1,
+   0,
+   2,
+   1
+  ]
+ },
+ "classes_of_orders": {
+  "xyz": [
+   "xyz",
+   "yzx",
+   "zxy"
+  ],
+  "xzy": [
+   "xzy",
+   "yxz",
+   "zyx"
+  ]
+ },
+ "hub": {
+  "(2, 3, 5)": [
+   {
+    "starts": 256,
+    "period": 6,
+    "on_shares_of_the_8_gates": [
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2"
+    ],
+    "hub_over_one_period_from_min_state": "101010"
+   }
+  ],
+  "(3, 5, 2)": [
+   {
+    "starts": 256,
+    "period": 6,
+    "on_shares_of_the_8_gates": [
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2"
+    ],
+    "hub_over_one_period_from_min_state": "101010"
+   }
+  ],
+  "(5, 2, 3)": [
+   {
+    "starts": 256,
+    "period": 6,
+    "on_shares_of_the_8_gates": [
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2"
+    ],
+    "hub_over_one_period_from_min_state": "101010"
+   }
+  ],
+  "(2, 5, 3)": [
+   {
+    "starts": 256,
+    "period": 6,
+    "on_shares_of_the_8_gates": [
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2"
+    ],
+    "hub_over_one_period_from_min_state": "101010"
+   }
+  ],
+  "(5, 3, 2)": [
+   {
+    "starts": 256,
+    "period": 6,
+    "on_shares_of_the_8_gates": [
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2"
+    ],
+    "hub_over_one_period_from_min_state": "101010"
+   }
+  ],
+  "(3, 2, 5)": [
+   {
+    "starts": 256,
+    "period": 6,
+    "on_shares_of_the_8_gates": [
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2"
+    ],
+    "hub_over_one_period_from_min_state": "101010"
+   }
+  ]
+ },
+ "hub_same_set_of_gate_states_as_235": {
+  "(2, 3, 5)": true,
+  "(3, 5, 2)": true,
+  "(5, 2, 3)": true,
+  "(2, 5, 3)": true,
+  "(5, 3, 2)": true,
+  "(3, 2, 5)": true
+ }
+}

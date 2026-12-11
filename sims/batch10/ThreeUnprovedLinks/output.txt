@@ -1,0 +1,6 @@
+B3(b) ThreeUnprovedLinks summary:
+  n_entries = 256, n_unique_orientations = 256, n_distinct_W_ord = 256
+  theta_word (0-based E8, len 57) = [7, 6, 5, 4, 3, 1, 2, 0, 3, 2, 4, 3, 1, 5, 4, 3, 2, 0, 6, 5, 4, 3, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, 3, 4, 5, 6, 0, 2, 3, 4, 5, 1, 3, 4, 2, 3, 0, 2, 1, 3, 4, 5, 6, 7]
+  all_256_reached_by_source_sink = True (max E9 flips = 30)
+  all_256_conjugate_in_W_E8_to_outward = True (max E8 word len = 127)
+  b_image_sign_counts (G * b_ord vs +b_out / -b_out) = {'+1': 256}

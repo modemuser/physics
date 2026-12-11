@@ -1,0 +1,50 @@
+=== 1. Supercritical 3D BCC sweep (lam=10.0, B=30, vacuum start) ===
+clock=unslowed       | rule=f   | cap=refuse  | full_tick=2    | final_gap=0.0000e+00 | reached_full
+clock=unslowed       | rule=f   | cap=reflect | full_tick=2    | final_gap=0.0000e+00 | reached_full
+clock=unslowed       | rule=f   | cap=pass_on | full_tick=2    | final_gap=0.0000e+00 | reached_full
+clock=unslowed       | rule=n16 | cap=refuse  | full_tick=None | final_gap=7.9061e+00 | steady_subcritical_gap=7.906083
+clock=unslowed       | rule=n16 | cap=reflect | full_tick=None | final_gap=7.9061e+00 | steady_subcritical_gap=7.906083
+clock=unslowed       | rule=n16 | cap=pass_on | full_tick=None | final_gap=7.9061e+00 | steady_subcritical_gap=7.906083
+clock=slow_mark_only | rule=f   | cap=refuse  | full_tick=None | final_gap=6.9237e+00 | steady_subcritical_gap=6.923658
+clock=slow_mark_only | rule=f   | cap=reflect | full_tick=None | final_gap=6.9237e+00 | steady_subcritical_gap=6.923658
+clock=slow_mark_only | rule=f   | cap=pass_on | full_tick=None | final_gap=6.9237e+00 | steady_subcritical_gap=6.923658
+clock=slow_mark_only | rule=n16 | cap=refuse  | full_tick=None | final_gap=1.0239e+01 | steady_subcritical_gap=10.239340
+clock=slow_mark_only | rule=n16 | cap=reflect | full_tick=None | final_gap=1.0239e+01 | steady_subcritical_gap=10.239340
+clock=slow_mark_only | rule=n16 | cap=pass_on | full_tick=None | final_gap=1.0239e+01 | steady_subcritical_gap=10.239340
+clock=slow_all       | rule=f   | cap=refuse  | full_tick=23   | final_gap=0.0000e+00 | reached_full
+clock=slow_all       | rule=f   | cap=reflect | full_tick=23   | final_gap=0.0000e+00 | reached_full
+clock=slow_all       | rule=f   | cap=pass_on | full_tick=23   | final_gap=0.0000e+00 | reached_full
+clock=slow_all       | rule=n16 | cap=refuse  | full_tick=None | final_gap=7.9061e+00 | steady_subcritical_gap=7.906083
+clock=slow_all       | rule=n16 | cap=reflect | full_tick=None | final_gap=7.9061e+00 | steady_subcritical_gap=7.906083
+clock=slow_all       | rule=n16 | cap=pass_on | full_tick=None | final_gap=7.9061e+00 | steady_subcritical_gap=7.906083
+clock=slow_link_min  | rule=f   | cap=pass_on | full_tick=None | final_gap=2.4869e-14 | steady_subcritical_gap=0.000000
+clock=slow_link_min  | rule=n16 | cap=pass_on | full_tick=None | final_gap=8.1715e+00 | steady_subcritical_gap=8.171536
+
+=== 2. Isolated single-place recurrence test (pure clock slowing without diffusion escape) ===
+  unslowed_f: +0.5                   | full_tick=30   | final_gap=0.000e+00 | reached_full
+  unslowed_n16: +2.0*(B-Q)/B         | full_tick=None | final_gap=1.777e-59 | exp(rate=-0.06899, R2=1.000000)
+  slowed_f: +2.0*(B-Q)/Q             | full_tick=None | final_gap=1.031e-59 | exp(rate=-0.06899, R2=1.000000)
+  slowed_n16: +2.0*(B-Q)^2/(B*Q)     | full_tick=None | final_gap=2.145e-01 | pow(exp=-0.8377, R2=0.996771)
+
+=== 3. Empty start (alpha = 1, Q = 0 everywhere, lam=10.0) ===
+EMPTY start | clock=unslowed       | rule=f   | full_tick=None | final_gap=3.0818e+00 | steady_subcritical_gap=3.081799
+EMPTY start | clock=unslowed       | rule=n16 | full_tick=None | final_gap=1.5812e+01 | steady_subcritical_gap=15.812165
+EMPTY start | clock=slow_mark_only | rule=f   | full_tick=None | final_gap=1.2016e+01 | steady_subcritical_gap=12.015605
+EMPTY start | clock=slow_mark_only | rule=n16 | full_tick=None | final_gap=1.5812e+01 | steady_subcritical_gap=15.812165
+EMPTY start | clock=slow_all       | rule=f   | full_tick=None | final_gap=3.0818e+00 | steady_subcritical_gap=3.081799
+EMPTY start | clock=slow_all       | rule=n16 | full_tick=None | final_gap=1.5812e+01 | steady_subcritical_gap=15.812165
+
+=== 4. Discrete integer Q in Z (+1 mark jumps) ===
+  Integer +1 jumps, unslowed: 20/20 reached Q=B, mean tick = 58.2
+  Integer +1 jumps, clock-slowed (prob ~ N): 20/20 reached Q=B, mean tick = 373.3
+
+=== 5. Shape & growth as body mass M_fed increases (3D BCC L=24, B=30, pass_on cap) ===
+  S_src= 10.0 | M_far= 0.134 | r_nf= 0.00 (M/2= 0.07) | n_full=   1 | n_nf=   1 | marks_shell=   15.0
+  S_src= 20.0 | M_far= 0.302 | r_nf= 0.87 (M/2= 0.15) | n_full=   1 | n_nf=   9 | marks_shell=  191.9
+  S_src= 40.0 | M_far= 0.613 | r_nf= 1.41 (M/2= 0.31) | n_full=  27 | n_nf=  27 | marks_shell=  790.2
+  S_src= 70.0 | M_far= 1.079 | r_nf= 2.24 (M/2= 0.54) | n_full=  89 | n_nf= 113 | marks_shell= 2183.8
+  S_src=100.0 | M_far= 1.451 | r_nf= 2.83 (M/2= 0.73) | n_full= 169 | n_nf= 181 | marks_shell= 3714.1
+  S_src=140.0 | M_far= 1.794 | r_nf= 3.28 (M/2= 0.90) | n_full= 259 | n_nf= 307 | marks_shell= 4797.6
+  S_src=180.0 | M_far= 2.031 | r_nf= 3.57 (M/2= 1.02) | n_full= 339 | n_nf= 363 | marks_shell= 5655.9
+  Exponents vs M_far: r_nf ~ M^0.776, n_near_full (ball) ~ M^2.171, marks_shell_band ~ M^1.658
+Saved results.json successfully.

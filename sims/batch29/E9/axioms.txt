@@ -1,0 +1,15 @@
+'Physics.Attach.Batch29.ASingleBitThroughTheFive.bit_through_five_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch29.ASingleBitThroughTheFive.bit_through_five_rat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch29.ASingleBitThroughTheFive.mover_pure_five_meeting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch29.ASingleBitThroughTheFive.six_tick_sum_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch29.ASingleBitThroughTheFive.witness_chi0_in_rl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

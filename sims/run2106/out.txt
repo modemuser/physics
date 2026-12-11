@@ -1,0 +1,42 @@
+=== PRE-RUN PREDICTIONS ===
+P1: 6 gluons exist; unique g_c maps qu5/qd5 by +g_c and uc5/dc10 by -g_c; Chevalley signs align U5[c]->+-U5[0], D5[c]->+-D5[0] to <1e-14, with s_QU(c=2)[:3]=+-(1,1,-1) and SU(3)_c invariance <1e-13.
+P2: chi2 is invariant under overall v0->e^{ia}v0 (with v8->e^{ia}v8); raw_eigh=4.8037 comes purely from rel_phase=-0.1141rad (theta=173.46 deg) near the 1-deg sweep min (~173-174 deg).
+P3: At rho, 1-deg sweep min drops to ~4.3-4.5 around 173-174 deg; W^6 closes on L0 and basis-free operators yield phase candidates near 173-180 deg.
+
+=== PART A: EXACT SU(3)_c CHEVALLEY GLUON-TRANSPORT PROOF ===
+Gluon count in R_LIST: 6
+c=1: g_c=(1, 1, 2, 2, 1, 1, 1, 0), qd5==+g_c:True, uc5==-g_c:True, dc10==-g_c:True
+  s_QU=[1, 1, 1, -1, -1], s_UC=[-1, -1, -1, 1, 1], s_QD=[-1, -1, -1, 1, 1], s_DC=[1, 1, 1, -1, -1, -1, -1, -1, -1, 1]
+  ||U_al-(+1)U0||_F=1.40e-16, ||D_al-(-1)D0||_F=1.08e-15
+c=2: g_c=(-1, -1, -1, -2, -2, -1, -1, -1), qd5==+g_c:True, uc5==-g_c:True, dc10==-g_c:True
+  s_QU=[1, 1, -1, -1, 1], s_UC=[1, 1, -1, -1, 1], s_QD=[-1, -1, 1, 1, -1], s_DC=[-1, 1, 1, 1, -1, 1, -1, -1, 1, 1]
+  ||U_al-(+1)U0||_F=1.28e-16, ||D_al-(-1)D0||_F=4.12e-15
+Transported diffs: ||Uc1-Uc0||=4.24e-17, ||Uc2-Uc0||=1.41e-16, ||Dc1-Dc0||=3.13e-18, ||Dc2-Dc0||=3.01e-18
+sum_c/3 vs c0: ||GU_sum-GU0||=2.08e-17, ||GD_sum-GD0||=2.71e-20; SU(3) rot: ||GU_rot-GU0||=4.17e-17, ||GD_rot-GD0||=1.36e-20
+
+=== PART B: RAW_EIGH AUDIT, 1-DEG SWEEP & BASIS-FREE PHASE CANDIDATES ===
+raw_eigh: arg(v0[4])=+1.201490 rad (+68.84 deg), arg(v8[7])=+1.087381 rad (+62.30 deg)
+  chi2(canon)=7.375864, chi2(raw_eigh)=4.803702, chi2(theta=180+(a8-a0)=173.46deg)=4.803702
+  overall (v0,v8)->e^{ia}(v0,v8) chi2s: [7.375864, 7.375864, 7.375864]
+  v0->e^{ia}v0 (v8 fixed) a=(0, a0_raw, a0-a8): [7.375864, 140.829046, 4.803703]
+1-deg sweep [lam38]: min chi2=4.806097 (max17=1.01150x) @ 174 deg | 170deg=5.658386, 180deg=7.375864
+1-deg sweep [rho]: min chi2=4.383688 (max17=1.01176x) @ 174 deg | 170deg=5.261051, 180deg=6.914164
+W^6 closes on L0: True (10/10)
+W^3 closes on L0: False (0/10)
+W^1 closes on L0: False (0/10)
+Operator           |    |z_op| | arg(deg) | th+(deg) |  c2+(38) | c2+(rho) | th-(deg) |  c2-(38) | c2-(rho)
+P_W^6(closed)      | 6.081e-02 |   +79.18 |   280.82 | 333.2727 | 332.3501 |   100.82 | 157.5268 | 157.3751
+P_W^3(0/10)        |  0.00e+00 |       -- |       -- |       -- |       -- |       -- |       -- |       --
+P_W^1(0/10)        |  0.00e+00 |       -- |       -- |       -- |       -- |       -- |       -- |       --
+Tr(D3^H D3)        | 1.006e-02 |  +115.02 |   244.98 | 258.5619 | 257.6815 |    64.98 | 134.7111 | 134.5504
+Tr(D5^H D5)        | 3.066e+00 |   +31.44 |   328.56 | 161.4411 | 160.7744 |   148.56 |  39.6213 |  39.3397
+Tr(Dc^H Dc)        | 1.769e-03 |   -89.58 |    89.58 | 163.9686 | 163.8233 |   269.58 | 330.7058 | 329.7725
+Tr(U3*^H U3*)      | 9.573e-03 |   -29.71 |   330.29 | 153.1208 | 152.4673 |   150.29 |  35.4165 |  35.1268
+Tr(L3^H L3)        | 1.638e-02 |  +115.02 |   244.98 | 258.5619 | 257.6815 |    64.98 | 134.7111 | 134.5504
+Tr(L5^H L5)        | 1.302e+01 |   +27.35 |   332.65 | 141.9709 | 141.3354 |   152.65 |  30.0075 |  29.7064
+B0_L0 B0_L0^H      | 5.146e+03 |  +153.08 |   206.92 |  75.8329 |  75.1808 |    26.92 |  45.1687 |  44.8939
+diag(D(m_L0))      | 1.608e+01 |  -157.47 |   157.47 |  20.2923 |  19.9667 |   337.47 | 120.1297 | 119.5313
+Me_L0 Me_L0^H      | 3.777e+04 |   +14.27 |   345.73 |  86.9190 |  86.3839 |   165.73 |   8.7111 |   8.3394
+(Me Me^H)_L0       | 2.324e+04 |   +87.04 |   272.96 | 333.6960 | 332.7635 |    92.96 | 163.4017 | 163.2554
+
+Elapsed: 0.11s

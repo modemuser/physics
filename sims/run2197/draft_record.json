@@ -1,0 +1,35 @@
+[
+  {
+    "title": "Fock's sphere on the modem: Fock's point is the plain square of a chronon read as (p0; p), xi = eta^2 = (p0 + p)/(p0 - p) (Cayley), and the modem's u = omega - alpha is Fock's xi_4 for every direction of p when the two shares are eta's time and space parts; the Hopf square can never give it (it fills only a great S^2, the planar atom's sphere)",
+    "statement": "Computed exactly (run 2197, sympy). With eta = (p0 + p)/|p0 + p|, eta^2 equals Fock's stereographic point xi = ((p0^2 - p^2), 2 p0 p)/(p0^2 + p^2) and the Cayley transform (p0 + p)(p0 - p)^(-1); omega = eta_0^2, alpha = |eta_vec|^2 give omega - alpha = xi_4, 4 alpha omega = |xi_vec|^2, omega/alpha = e^(2 varphi) with p/p0 = e^(-varphi), for every direction. No nonzero linear function on S^3 is constant on the phase circles q e^{i phi} (solved), so the Hopf latitude can never be Fock's xi_4 under any identification of the two S^3s. For a partner M chi with M = 2P - 1, xi = chi conj(M chi) has Re xi = omega - alpha in every split; it fills S^3 for the 1|3 (time|space) split (Jacobian rank 4, also tilted) and only a great S^2 for the 2|2 (Hopf) split (rank 3; xi = (chi i conj chi) conj(i)); by hand every 2|2 involution is q -> a q b with a, b pure units. The Hopf split's S^2 is Fock's sphere for p in a plane (checked), so the modem's sphere (theta, beta) is the planar section of Fock's S^3. NEW relative to CRY-1989 (u = xi_4 as a reading) and CRY-1990 (the Hopf/KS square): the map is found and it is q q, not q i conj q.",
+    "open": "READING: that an atom's momentum amplitude is a function of a chronon read as (t; x) = (p0; p). The time|space split is not CRY-844's complex split (z1 | z2) used for the modem in CRY-1990; the modem's formula holds in both, for different splits; which split is the atom's is open. p0 = m Z alpha/n, m and alpha are put in (CRY-1989). Y(eta^2) has degree 2(n-1) in eta (KS's N) but is not harmonic in eta for 2s, 3s, 3p, 3d: the plain square is not KS.",
+    "status": "computed",
+    "kind": "result",
+    "weight": "major",
+    "see": ["CRY-1989", "CRY-1990", "CRY-844", "CRY-1314", "BOT-102"],
+    "rung": "The first atom",
+    "runs": [2197]
+  },
+  {
+    "title": "Fock's point as the relative turn of two chronons, xi = chi1 conj(chi2): Fock's SO(4) is each chronon turned on its own from the left, a common right SU(2) is gauge, the plain-square picture is a gauge of it, and hydrogen's level n is D^((n-1)/2)(chi1) D^((n-1)/2)(chi2)^dag: n - 1 copies of the pair, 2(n - 1) chronon spinors, trace-free forced by Peter-Weyl",
+    "statement": "Computed exactly (run 2197). (g chi1) conj(h chi2) = g xi conj(h); (chi1 k, chi2 k) leaves xi fixed; M(chi1) M(chi2)^dag = M(xi); D^j(chi1 conj chi2) = D^j(chi1) D^j(chi2)^dag (j = 1/2, 1, 3/2); xi_4 = <chi1, chi2>. For three rational pairs a unit k with chi2 k = conj(chi1 k) exists (exact radicals) and eta = chi1 k has eta^2 = xi. Hydrogen: Fourier transforms of 1s, 2s, 2p, 3s, 3p, 3d (radial functions checked normalised) are 4 p0^(5/2) (p0^2 + p^2)^(-2) Yhat(xi), p0 = 1/n, Yhat a unit harmonic of degree n - 1 on S^3 (1, xi_4, xi_3, 3 xi_4^2 - |xi_vec|^2, xi_4 xi_3, 2 xi_3^2 - xi_1^2 - xi_2^2), each in the span of the entries of D^((n-1)/2), which span exactly the n^2 harmonics (n = 1..5); as functions of (chi1, chi2) they have bidegree (n-1, n-1) and are harmonic in each chronon. For k = n - 1 copies of the 2 x 2 matrix xi_ab, polynomials symmetric in the left indices and separately in the right span n^2 = 4, 9, 16, 25, all harmonic; all of Sym^k spans C(k+3,3); the removed trace is det M(xi) = |chi1|^2 |chi2|^2 = 1. NEW relative to CRY-1987 (level n as n - 1 symmetrised traceless copies, a reading): each copy is a pair of chronons, the trace is their determinant, trace-free is forced on unit chronons by Peter-Weyl, and the chronon-spinor count 2(n - 1) is KS's shell N (CRY-1990).",
+    "open": "READING: that a copy of the pair is a holon, and that distinct copies in different holons are symmetrised on each side (automatic only if the copies are the same pair). C3 (quaternionic Hopf of (sqrt(omega) chi1, sqrt(alpha) chi2)) gives (omega - alpha, 2 sqrt(alpha omega) xi): there u is the pair's share, orthogonal to Fock's S^3, so it is not Fock's xi_4. Which so(4) in E8 is the atom's (CRY-1987 vs CRY-1990) is not settled; here Fock's SO(4) is one left SU(2) on each of two chronons, not the point SO(4) of one. Peter-Weyl and the D^j are textbook, checked here for j <= 2.",
+    "status": "computed",
+    "kind": "result",
+    "weight": "major",
+    "see": ["CRY-1987", "CRY-1990", "CRY-192", "CRY-202", "CRY-1989"],
+    "rung": "The first atom",
+    "runs": [2197]
+  },
+  {
+    "title": "The phase a chronon's square forgets is, on Fock's sphere, a left turn about that chronon's own light-like direction: chi1 -> chi1 e^{i phi} sends xi to (cos phi + sin phi X1) xi with X1 = chi1 i conj chi1, half rotation and half Runge-Lenz; only the relative phase of the two chronons is seen",
+    "statement": "Computed exactly (run 2197): chi1 e^{i phi} conj(chi2) = (cos phi + sin phi X1) xi for unit chi1, X1 = chi1 i conj chi1 (its Hopf square); chi1 conj(chi2 e^{i phi}) = xi (cos phi - sin phi X2); the same phase on both leaves xi fixed; d xi_4/d phi = -X1 . xi_vec, so the turn changes |p| and is not a rotation. By hand: a left turn g xi is half the rotation g xi conj(g) and half the Lenz-type turn g xi g. NEW relative to CRY-844 and CRY-1990 (the square is phase-blind): the forgotten phase acts on the atom.",
+    "open": "READING: the naming of SU(2)_L as (L + A)/2 is textbook from memory; that the chronon's phase is the atom's Runge-Lenz motion is a reading resting on C2.",
+    "status": "computed",
+    "kind": "lead",
+    "weight": "minor",
+    "see": ["CRY-844", "CRY-1990"],
+    "rung": "The first atom",
+    "runs": [2197]
+  }
+]

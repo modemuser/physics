@@ -1,0 +1,18 @@
+=== B7: The seven classes as seven heights ===
+Order of classes by u (decreasing) / rho/M (increasing for u > 0):
+  (E,Q)=( 0,30) ['W']                               : u=1      N=0    psi^2=4        rho/M=1/2 (+0.5000)    R/M=2 (+2.0000)
+  (E,Q)=(10,20) ['gluon']                           : u=1/3    N=1/2  psi^2=16/9     rho/M=3/2 (+1.5000)    R/M=8/3 (+2.6667)
+  (E,Q)=(14,16) ['Q', 'Qbar']                       : u=1/15   N=7/8  psi^2=256/225  rho/M=15/2 (+7.5000)   R/M=128/15 (+8.5333)
+  (E,Q)=(15,15) ['L', 'Lbar', 'X']                  : u=0      N=1    psi^2=1        rho/M=+inf             R/M=+inf
+  (E,Q)=(16,14) ['d^c', 'dbar']                     : u=-1/15  N=8/7  psi^2=196/225  rho/M=-15/2 (-7.5000)  R/M=-98/15 (-6.5333)
+  (E,Q)=(18,12) ['nu^c/singlet', 'u^c', 'ubar(u)']  : u=-1/5   N=3/2  psi^2=16/25    rho/M=-5/2 (-2.5000)   R/M=-8/5 (-1.6000)
+  (E,Q)=(24, 6) ['e^c', 'ebar']                     : u=-3/5   N=4    psi^2=4/25     rho/M=-5/6 (-0.8333)   R/M=-2/15 (-0.1333)
+
+-- Landmark radii in isotropic Schwarzschild (CRY-1700) --
+  Limit sphere (N=0, u=1):   rho/M = 1/2,  R/M = 2    <-- W (0, 30) sits here
+  Gluons (u=1/3, N=1/2):     rho/M = 3/2,  R/M = 8/3  <-- inside photon sphere R/M = 3
+  Photon sphere (R=3M):      rho/M = (1+sqrt(3))/2? (R = rho(1+M/(2rho))^2 = 3M -> rho/M = 1 + sqrt(3)/...)
+  ISCO (R=6M):               rho/M ~ 4.95
+  Q, Qbar (u=1/15, N=7/8):   rho/M = 15/2, R/M = 128/15 = 8.533 <-- outside ISCO
+  L, Lbar, X (u=0, N=1):     rho/M = inf,  R/M = inf  <-- asymptotic infinity
+  u < 0 (d^c, u^c, singlets, e^c): 120 roots have E > Q (clock rate N > 1, negative radial slope u = -|u|).

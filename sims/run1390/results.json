@@ -1,0 +1,5056 @@
+{
+ "1_vectors": {
+  "C": {
+   "node_coefficients": [
+    1,
+    0,
+    2,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square": 12,
+   "whole": true,
+   "smallest_whole_multiple": 1,
+   "largest_whole_divisor": 1,
+   "all_roots_pair_to_whole_numbers": true
+  },
+  "K": {
+   "node_coefficients": [
+    -2,
+    0,
+    -2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square": 8,
+   "whole": true,
+   "smallest_whole_multiple": 1,
+   "largest_whole_divisor": 2,
+   "all_roots_pair_to_whole_numbers": true
+  },
+  "R": {
+   "node_coefficients": [
+    4,
+    6,
+    8,
+    12,
+    10,
+    6,
+    3,
+    1
+   ],
+   "square": 10,
+   "whole": true,
+   "smallest_whole_multiple": 1,
+   "largest_whole_divisor": 1,
+   "all_roots_pair_to_whole_numbers": true
+  },
+  "pairings_C_K_C_R_K_R": [
+   0,
+   0,
+   0
+  ],
+  "charge_direction_D3Q": {
+   "node_coefficients": [
+    -1,
+    0,
+    -2,
+    -3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "whole": true,
+   "smallest_whole_multiple": 1
+  },
+  "pure_charge_direction_(pairing = Q)": {
+   "whole": false,
+   "smallest_whole_multiple": 3,
+   "square": "4/3"
+  },
+  "T": {
+   "node_coefficients": [
+    3,
+    6,
+    8,
+    15,
+    10,
+    6,
+    3,
+    1
+   ],
+   "square": 30
+  }
+ },
+ "1_rest_and_movers": {
+  "C": {
+   "at_rest_count": 46,
+   "at_rest_by_group": {
+    "carriers": 6,
+    "matter": 16,
+    "weakpair": 12,
+    "nocharge": 12
+   },
+   "frames_value_counts": {
+    "-4": 3,
+    "-3": 16,
+    "-2": 30,
+    "-1": 48,
+    "0": 46,
+    "1": 48,
+    "2": 30,
+    "3": 16,
+    "4": 3
+   }
+  },
+  "K": {
+   "at_rest_count": 126,
+   "at_rest_by_group": {
+    "carriers": 2,
+    "leptoquark": 4,
+    "slab5": 8,
+    "matter": 64,
+    "coltrip": 12,
+    "weakpair": 24,
+    "nocharge": 12
+   },
+   "frames_value_counts": {
+    "-4": 1,
+    "-2": 56,
+    "0": 126,
+    "2": 56,
+    "4": 1
+   }
+  },
+  "R": {
+   "at_rest_count": 60,
+   "at_rest_by_group": {
+    "carriers": 8,
+    "leptoquark": 12,
+    "matter": 30,
+    "weakpair": 4,
+    "coltrip": 6
+   },
+   "frames_value_counts": {
+    "-4": 1,
+    "-3": 12,
+    "-2": 33,
+    "-1": 44,
+    "0": 60,
+    "1": 44,
+    "2": 33,
+    "3": 12,
+    "4": 1
+   }
+  },
+  "day": {
+   "at_rest_count": 28,
+   "at_rest_by_group": {
+    "slab5": 2,
+    "matter": 16,
+    "weakpair": 4,
+    "coltrip": 6
+   },
+   "frames_value_counts": {
+    "-6": 5,
+    "-5": 6,
+    "-4": 15,
+    "-3": 20,
+    "-2": 30,
+    "-1": 30,
+    "0": 28,
+    "1": 30,
+    "2": 30,
+    "3": 20,
+    "4": 15,
+    "5": 6,
+    "6": 5
+   }
+  }
+ },
+ "1_movers_by_kind": {
+  "C": {
+   "carriers | carriers: colour carrier (one of colour's eight)": [
+    0
+   ],
+   "carriers | carriers: weak carrier (one of weak's three)": [
+    -3,
+    3
+   ],
+   "coltrip | coltrip: in a colour anti-triplet with weak singlet and hypercharge a": [
+    -1
+   ],
+   "coltrip | coltrip: in a colour triplet with weak singlet and hypercharge minus ": [
+    1
+   ],
+   "leptoquark | leptoquark: one of the twelve that would turn a quark into a lepton": [
+    -4,
+    -1,
+    1,
+    4
+   ],
+   "matter | d(first colour)": [
+    1
+   ],
+   "matter | d(second colour)": [
+    1
+   ],
+   "matter | d(third colour)": [
+    1
+   ],
+   "matter | d^c(first anticolour)": [
+    -1
+   ],
+   "matter | d^c(second anticolour)": [
+    -1
+   ],
+   "matter | d^c(third anticolour)": [
+    -1
+   ],
+   "matter | e": [
+    3
+   ],
+   "matter | e^c": [
+    -3
+   ],
+   "matter | mirror of d(first anticolour)": [
+    -1
+   ],
+   "matter | mirror of d(second anticolour)": [
+    -1
+   ],
+   "matter | mirror of d(third anticolour)": [
+    -1
+   ],
+   "matter | mirror of d^c(first colour)": [
+    1
+   ],
+   "matter | mirror of d^c(second colour)": [
+    1
+   ],
+   "matter | mirror of d^c(third colour)": [
+    1
+   ],
+   "matter | mirror of e": [
+    -3
+   ],
+   "matter | mirror of e^c": [
+    3
+   ],
+   "matter | mirror of nu": [
+    0
+   ],
+   "matter | mirror of nu^c": [
+    0
+   ],
+   "matter | mirror of u(first anticolour)": [
+    2
+   ],
+   "matter | mirror of u(second anticolour)": [
+    2
+   ],
+   "matter | mirror of u(third anticolour)": [
+    2
+   ],
+   "matter | mirror of u^c(first colour)": [
+    -2
+   ],
+   "matter | mirror of u^c(second colour)": [
+    -2
+   ],
+   "matter | mirror of u^c(third colour)": [
+    -2
+   ],
+   "matter | nu": [
+    0
+   ],
+   "matter | nu^c": [
+    0
+   ],
+   "matter | u(first colour)": [
+    -2
+   ],
+   "matter | u(second colour)": [
+    -2
+   ],
+   "matter | u(third colour)": [
+    -2
+   ],
+   "matter | u^c(first anticolour)": [
+    2
+   ],
+   "matter | u^c(second anticolour)": [
+    2
+   ],
+   "matter | u^c(third anticolour)": [
+    2
+   ],
+   "nocharge | nocharge: no charge under colour, weak or hypercharge; one of the twel": [
+    0
+   ],
+   "slab5 | slab5: in a matter-like set of slab 5 that belongs to no copy: shap": [
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3
+   ],
+   "weakpair | weakpair: in a weak pair with hypercharge minus a half, outside the co": [
+    0,
+    3
+   ],
+   "weakpair | weakpair: in a weak pair with hypercharge plus a half, outside the cop": [
+    -3,
+    0
+   ]
+  },
+  "K": {
+   "carriers | carriers: colour carrier (one of colour's eight)": [
+    -4,
+    -2,
+    2,
+    4
+   ],
+   "carriers | carriers: weak carrier (one of weak's three)": [
+    0
+   ],
+   "coltrip | coltrip: in a colour anti-triplet with weak singlet and hypercharge a": [
+    -2,
+    0,
+    2
+   ],
+   "coltrip | coltrip: in a colour triplet with weak singlet and hypercharge minus ": [
+    -2,
+    0,
+    2
+   ],
+   "leptoquark | leptoquark: one of the twelve that would turn a quark into a lepton": [
+    -2,
+    0,
+    2
+   ],
+   "matter | d(first colour)": [
+    -2
+   ],
+   "matter | d(second colour)": [
+    0
+   ],
+   "matter | d(third colour)": [
+    2
+   ],
+   "matter | d^c(first anticolour)": [
+    2
+   ],
+   "matter | d^c(second anticolour)": [
+    0
+   ],
+   "matter | d^c(third anticolour)": [
+    -2
+   ],
+   "matter | e": [
+    0
+   ],
+   "matter | e^c": [
+    0
+   ],
+   "matter | mirror of d(first anticolour)": [
+    2
+   ],
+   "matter | mirror of d(second anticolour)": [
+    0
+   ],
+   "matter | mirror of d(third anticolour)": [
+    -2
+   ],
+   "matter | mirror of d^c(first colour)": [
+    -2
+   ],
+   "matter | mirror of d^c(second colour)": [
+    0
+   ],
+   "matter | mirror of d^c(third colour)": [
+    2
+   ],
+   "matter | mirror of e": [
+    0
+   ],
+   "matter | mirror of e^c": [
+    0
+   ],
+   "matter | mirror of nu": [
+    0
+   ],
+   "matter | mirror of nu^c": [
+    0
+   ],
+   "matter | mirror of u(first anticolour)": [
+    2
+   ],
+   "matter | mirror of u(second anticolour)": [
+    0
+   ],
+   "matter | mirror of u(third anticolour)": [
+    -2
+   ],
+   "matter | mirror of u^c(first colour)": [
+    -2
+   ],
+   "matter | mirror of u^c(second colour)": [
+    0
+   ],
+   "matter | mirror of u^c(third colour)": [
+    2
+   ],
+   "matter | nu": [
+    0
+   ],
+   "matter | nu^c": [
+    0
+   ],
+   "matter | u(first colour)": [
+    -2
+   ],
+   "matter | u(second colour)": [
+    0
+   ],
+   "matter | u(third colour)": [
+    2
+   ],
+   "matter | u^c(first anticolour)": [
+    2
+   ],
+   "matter | u^c(second anticolour)": [
+    0
+   ],
+   "matter | u^c(third anticolour)": [
+    -2
+   ],
+   "nocharge | nocharge: no charge under colour, weak or hypercharge; one of the twel": [
+    0
+   ],
+   "slab5 | slab5: in a matter-like set of slab 5 that belongs to no copy: shap": [
+    -2,
+    0,
+    2
+   ],
+   "weakpair | weakpair: in a weak pair with hypercharge minus a half, outside the co": [
+    0
+   ],
+   "weakpair | weakpair: in a weak pair with hypercharge plus a half, outside the cop": [
+    0
+   ]
+  },
+  "R": {
+   "carriers | carriers: colour carrier (one of colour's eight)": [
+    0
+   ],
+   "carriers | carriers: weak carrier (one of weak's three)": [
+    0
+   ],
+   "coltrip | coltrip: in a colour anti-triplet with weak singlet and hypercharge a": [
+    -3,
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "coltrip | coltrip: in a colour triplet with weak singlet and hypercharge minus ": [
+    -1,
+    0,
+    1,
+    2,
+    3
+   ],
+   "leptoquark | leptoquark: one of the twelve that would turn a quark into a lepton": [
+    0
+   ],
+   "matter | d(first colour)": [
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "matter | d(second colour)": [
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "matter | d(third colour)": [
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "matter | d^c(first anticolour)": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "matter | d^c(second anticolour)": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "matter | d^c(third anticolour)": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "matter | e": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "matter | e^c": [
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "matter | mirror of d(first anticolour)": [
+    -1,
+    0,
+    1,
+    2
+   ],
+   "matter | mirror of d(second anticolour)": [
+    -1,
+    0,
+    1,
+    2
+   ],
+   "matter | mirror of d(third anticolour)": [
+    -1,
+    0,
+    1,
+    2
+   ],
+   "matter | mirror of d^c(first colour)": [
+    -3,
+    -2,
+    -1,
+    0
+   ],
+   "matter | mirror of d^c(second colour)": [
+    -3,
+    -2,
+    -1,
+    0
+   ],
+   "matter | mirror of d^c(third colour)": [
+    -3,
+    -2,
+    -1,
+    0
+   ],
+   "matter | mirror of e": [
+    -3,
+    -2,
+    -1,
+    0
+   ],
+   "matter | mirror of e^c": [
+    -1,
+    0,
+    1,
+    2
+   ],
+   "matter | mirror of nu": [
+    -3,
+    -2,
+    -1,
+    0
+   ],
+   "matter | mirror of nu^c": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "matter | mirror of u(first anticolour)": [
+    -1,
+    0,
+    1,
+    2
+   ],
+   "matter | mirror of u(second anticolour)": [
+    -1,
+    0,
+    1,
+    2
+   ],
+   "matter | mirror of u(third anticolour)": [
+    -1,
+    0,
+    1,
+    2
+   ],
+   "matter | mirror of u^c(first colour)": [
+    -1,
+    0,
+    1,
+    2
+   ],
+   "matter | mirror of u^c(second colour)": [
+    -1,
+    0,
+    1,
+    2
+   ],
+   "matter | mirror of u^c(third colour)": [
+    -1,
+    0,
+    1,
+    2
+   ],
+   "matter | nu": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "matter | nu^c": [
+    -4,
+    -3,
+    -2,
+    -1
+   ],
+   "matter | u(first colour)": [
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "matter | u(second colour)": [
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "matter | u(third colour)": [
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "matter | u^c(first anticolour)": [
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "matter | u^c(second anticolour)": [
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "matter | u^c(third anticolour)": [
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "nocharge | nocharge: no charge under colour, weak or hypercharge; one of the twel": [
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3
+   ],
+   "slab5 | slab5: in a matter-like set of slab 5 that belongs to no copy: shap": [
+    -2,
+    2
+   ],
+   "weakpair | weakpair: in a weak pair with hypercharge minus a half, outside the co": [
+    -3,
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "weakpair | weakpair: in a weak pair with hypercharge plus a half, outside the cop": [
+    -1,
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ "1_C_by_charge": {
+  "0": 0,
+  "-1": 0,
+  "1": 0,
+  "1/3": 0,
+  "4/3": 0,
+  "-4/3": 0,
+  "-1/3": 0,
+  "2/3": 0,
+  "-2/3": 0
+ },
+ "1_C_K_R_T_per_kind(all roots; each tuple (C,K,R,day))": {
+  "carriers: colour carrier (one of colour's eight)": [
+   [
+    0,
+    -4,
+    0,
+    -4
+   ],
+   [
+    0,
+    -2,
+    0,
+    -2
+   ],
+   [
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    0,
+    4,
+    0,
+    4
+   ]
+  ],
+  "carriers: weak carrier (one of weak's three)": [
+   [
+    -3,
+    0,
+    0,
+    -3
+   ],
+   [
+    3,
+    0,
+    0,
+    3
+   ]
+  ],
+  "coltrip: in a colour anti-triplet with weak singlet and hypercharge a": [
+   [
+    -1,
+    -2,
+    -3,
+    -6
+   ],
+   [
+    -1,
+    -2,
+    -2,
+    -5
+   ],
+   [
+    -1,
+    -2,
+    -1,
+    -4
+   ],
+   [
+    -1,
+    -2,
+    0,
+    -3
+   ],
+   [
+    -1,
+    -2,
+    1,
+    -2
+   ],
+   [
+    -1,
+    0,
+    -3,
+    -4
+   ],
+   [
+    -1,
+    0,
+    -2,
+    -3
+   ],
+   [
+    -1,
+    0,
+    -1,
+    -2
+   ],
+   [
+    -1,
+    0,
+    0,
+    -1
+   ],
+   [
+    -1,
+    0,
+    1,
+    0
+   ],
+   [
+    -1,
+    2,
+    -3,
+    -2
+   ],
+   [
+    -1,
+    2,
+    -2,
+    -1
+   ],
+   [
+    -1,
+    2,
+    -1,
+    0
+   ],
+   [
+    -1,
+    2,
+    0,
+    1
+   ],
+   [
+    -1,
+    2,
+    1,
+    2
+   ]
+  ],
+  "coltrip: in a colour triplet with weak singlet and hypercharge minus ": [
+   [
+    1,
+    -2,
+    -1,
+    -2
+   ],
+   [
+    1,
+    -2,
+    0,
+    -1
+   ],
+   [
+    1,
+    -2,
+    1,
+    0
+   ],
+   [
+    1,
+    -2,
+    2,
+    1
+   ],
+   [
+    1,
+    -2,
+    3,
+    2
+   ],
+   [
+    1,
+    0,
+    -1,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    1,
+    2
+   ],
+   [
+    1,
+    0,
+    2,
+    3
+   ],
+   [
+    1,
+    0,
+    3,
+    4
+   ],
+   [
+    1,
+    2,
+    -1,
+    2
+   ],
+   [
+    1,
+    2,
+    0,
+    3
+   ],
+   [
+    1,
+    2,
+    1,
+    4
+   ],
+   [
+    1,
+    2,
+    2,
+    5
+   ],
+   [
+    1,
+    2,
+    3,
+    6
+   ]
+  ],
+  "d(first colour)": [
+   [
+    1,
+    -2,
+    -2,
+    -3
+   ],
+   [
+    1,
+    -2,
+    -1,
+    -2
+   ],
+   [
+    1,
+    -2,
+    0,
+    -1
+   ],
+   [
+    1,
+    -2,
+    1,
+    0
+   ]
+  ],
+  "d(second colour)": [
+   [
+    1,
+    0,
+    -2,
+    -1
+   ],
+   [
+    1,
+    0,
+    -1,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    1,
+    2
+   ]
+  ],
+  "d(third colour)": [
+   [
+    1,
+    2,
+    -2,
+    1
+   ],
+   [
+    1,
+    2,
+    -1,
+    2
+   ],
+   [
+    1,
+    2,
+    0,
+    3
+   ],
+   [
+    1,
+    2,
+    1,
+    4
+   ]
+  ],
+  "d^c(first anticolour)": [
+   [
+    -1,
+    2,
+    0,
+    1
+   ],
+   [
+    -1,
+    2,
+    1,
+    2
+   ],
+   [
+    -1,
+    2,
+    2,
+    3
+   ],
+   [
+    -1,
+    2,
+    3,
+    4
+   ]
+  ],
+  "d^c(second anticolour)": [
+   [
+    -1,
+    0,
+    0,
+    -1
+   ],
+   [
+    -1,
+    0,
+    1,
+    0
+   ],
+   [
+    -1,
+    0,
+    2,
+    1
+   ],
+   [
+    -1,
+    0,
+    3,
+    2
+   ]
+  ],
+  "d^c(third anticolour)": [
+   [
+    -1,
+    -2,
+    0,
+    -3
+   ],
+   [
+    -1,
+    -2,
+    1,
+    -2
+   ],
+   [
+    -1,
+    -2,
+    2,
+    -1
+   ],
+   [
+    -1,
+    -2,
+    3,
+    0
+   ]
+  ],
+  "e": [
+   [
+    3,
+    0,
+    0,
+    3
+   ],
+   [
+    3,
+    0,
+    1,
+    4
+   ],
+   [
+    3,
+    0,
+    2,
+    5
+   ],
+   [
+    3,
+    0,
+    3,
+    6
+   ]
+  ],
+  "e^c": [
+   [
+    -3,
+    0,
+    -2,
+    -5
+   ],
+   [
+    -3,
+    0,
+    -1,
+    -4
+   ],
+   [
+    -3,
+    0,
+    0,
+    -3
+   ],
+   [
+    -3,
+    0,
+    1,
+    -2
+   ]
+  ],
+  "leptoquark: one of the twelve that would turn a quark into a lepton": [
+   [
+    -4,
+    -2,
+    0,
+    -6
+   ],
+   [
+    -4,
+    0,
+    0,
+    -4
+   ],
+   [
+    -4,
+    2,
+    0,
+    -2
+   ],
+   [
+    -1,
+    -2,
+    0,
+    -3
+   ],
+   [
+    -1,
+    0,
+    0,
+    -1
+   ],
+   [
+    -1,
+    2,
+    0,
+    1
+   ],
+   [
+    1,
+    -2,
+    0,
+    -1
+   ],
+   [
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    2,
+    0,
+    3
+   ],
+   [
+    4,
+    -2,
+    0,
+    2
+   ],
+   [
+    4,
+    0,
+    0,
+    4
+   ],
+   [
+    4,
+    2,
+    0,
+    6
+   ]
+  ],
+  "mirror of d(first anticolour)": [
+   [
+    -1,
+    2,
+    -1,
+    0
+   ],
+   [
+    -1,
+    2,
+    0,
+    1
+   ],
+   [
+    -1,
+    2,
+    1,
+    2
+   ],
+   [
+    -1,
+    2,
+    2,
+    3
+   ]
+  ],
+  "mirror of d(second anticolour)": [
+   [
+    -1,
+    0,
+    -1,
+    -2
+   ],
+   [
+    -1,
+    0,
+    0,
+    -1
+   ],
+   [
+    -1,
+    0,
+    1,
+    0
+   ],
+   [
+    -1,
+    0,
+    2,
+    1
+   ]
+  ],
+  "mirror of d(third anticolour)": [
+   [
+    -1,
+    -2,
+    -1,
+    -4
+   ],
+   [
+    -1,
+    -2,
+    0,
+    -3
+   ],
+   [
+    -1,
+    -2,
+    1,
+    -2
+   ],
+   [
+    -1,
+    -2,
+    2,
+    -1
+   ]
+  ],
+  "mirror of d^c(first colour)": [
+   [
+    1,
+    -2,
+    -3,
+    -4
+   ],
+   [
+    1,
+    -2,
+    -2,
+    -3
+   ],
+   [
+    1,
+    -2,
+    -1,
+    -2
+   ],
+   [
+    1,
+    -2,
+    0,
+    -1
+   ]
+  ],
+  "mirror of d^c(second colour)": [
+   [
+    1,
+    0,
+    -3,
+    -2
+   ],
+   [
+    1,
+    0,
+    -2,
+    -1
+   ],
+   [
+    1,
+    0,
+    -1,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1
+   ]
+  ],
+  "mirror of d^c(third colour)": [
+   [
+    1,
+    2,
+    -3,
+    0
+   ],
+   [
+    1,
+    2,
+    -2,
+    1
+   ],
+   [
+    1,
+    2,
+    -1,
+    2
+   ],
+   [
+    1,
+    2,
+    0,
+    3
+   ]
+  ],
+  "mirror of e": [
+   [
+    -3,
+    0,
+    -3,
+    -6
+   ],
+   [
+    -3,
+    0,
+    -2,
+    -5
+   ],
+   [
+    -3,
+    0,
+    -1,
+    -4
+   ],
+   [
+    -3,
+    0,
+    0,
+    -3
+   ]
+  ],
+  "mirror of e^c": [
+   [
+    3,
+    0,
+    -1,
+    2
+   ],
+   [
+    3,
+    0,
+    0,
+    3
+   ],
+   [
+    3,
+    0,
+    1,
+    4
+   ],
+   [
+    3,
+    0,
+    2,
+    5
+   ]
+  ],
+  "mirror of nu": [
+   [
+    0,
+    0,
+    -3,
+    -3
+   ],
+   [
+    0,
+    0,
+    -2,
+    -2
+   ],
+   [
+    0,
+    0,
+    -1,
+    -1
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "mirror of nu^c": [
+   [
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    2
+   ],
+   [
+    0,
+    0,
+    3,
+    3
+   ],
+   [
+    0,
+    0,
+    4,
+    4
+   ]
+  ],
+  "mirror of u(first anticolour)": [
+   [
+    2,
+    2,
+    -1,
+    3
+   ],
+   [
+    2,
+    2,
+    0,
+    4
+   ],
+   [
+    2,
+    2,
+    1,
+    5
+   ],
+   [
+    2,
+    2,
+    2,
+    6
+   ]
+  ],
+  "mirror of u(second anticolour)": [
+   [
+    2,
+    0,
+    -1,
+    1
+   ],
+   [
+    2,
+    0,
+    0,
+    2
+   ],
+   [
+    2,
+    0,
+    1,
+    3
+   ],
+   [
+    2,
+    0,
+    2,
+    4
+   ]
+  ],
+  "mirror of u(third anticolour)": [
+   [
+    2,
+    -2,
+    -1,
+    -1
+   ],
+   [
+    2,
+    -2,
+    0,
+    0
+   ],
+   [
+    2,
+    -2,
+    1,
+    1
+   ],
+   [
+    2,
+    -2,
+    2,
+    2
+   ]
+  ],
+  "mirror of u^c(first colour)": [
+   [
+    -2,
+    -2,
+    -1,
+    -5
+   ],
+   [
+    -2,
+    -2,
+    0,
+    -4
+   ],
+   [
+    -2,
+    -2,
+    1,
+    -3
+   ],
+   [
+    -2,
+    -2,
+    2,
+    -2
+   ]
+  ],
+  "mirror of u^c(second colour)": [
+   [
+    -2,
+    0,
+    -1,
+    -3
+   ],
+   [
+    -2,
+    0,
+    0,
+    -2
+   ],
+   [
+    -2,
+    0,
+    1,
+    -1
+   ],
+   [
+    -2,
+    0,
+    2,
+    0
+   ]
+  ],
+  "mirror of u^c(third colour)": [
+   [
+    -2,
+    2,
+    -1,
+    -1
+   ],
+   [
+    -2,
+    2,
+    0,
+    0
+   ],
+   [
+    -2,
+    2,
+    1,
+    1
+   ],
+   [
+    -2,
+    2,
+    2,
+    2
+   ]
+  ],
+  "nocharge: no charge under colour, weak or hypercharge; one of the twel": [
+   [
+    0,
+    0,
+    -3,
+    -3
+   ],
+   [
+    0,
+    0,
+    -2,
+    -2
+   ],
+   [
+    0,
+    0,
+    -1,
+    -1
+   ],
+   [
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    2
+   ],
+   [
+    0,
+    0,
+    3,
+    3
+   ]
+  ],
+  "nu": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    2
+   ],
+   [
+    0,
+    0,
+    3,
+    3
+   ]
+  ],
+  "nu^c": [
+   [
+    0,
+    0,
+    -4,
+    -4
+   ],
+   [
+    0,
+    0,
+    -3,
+    -3
+   ],
+   [
+    0,
+    0,
+    -2,
+    -2
+   ],
+   [
+    0,
+    0,
+    -1,
+    -1
+   ]
+  ],
+  "slab5: in a matter-like set of slab 5 that belongs to no copy: shap": [
+   [
+    -3,
+    0,
+    2,
+    -1
+   ],
+   [
+    -2,
+    -2,
+    -2,
+    -6
+   ],
+   [
+    -2,
+    -2,
+    2,
+    -2
+   ],
+   [
+    -2,
+    0,
+    -2,
+    -4
+   ],
+   [
+    -2,
+    0,
+    2,
+    0
+   ],
+   [
+    -2,
+    2,
+    -2,
+    -2
+   ],
+   [
+    -2,
+    2,
+    2,
+    2
+   ],
+   [
+    -1,
+    -2,
+    -2,
+    -5
+   ],
+   [
+    -1,
+    0,
+    -2,
+    -3
+   ],
+   [
+    -1,
+    2,
+    -2,
+    -1
+   ],
+   [
+    1,
+    -2,
+    2,
+    1
+   ],
+   [
+    1,
+    0,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    2,
+    5
+   ],
+   [
+    2,
+    -2,
+    -2,
+    -2
+   ],
+   [
+    2,
+    -2,
+    2,
+    2
+   ],
+   [
+    2,
+    0,
+    -2,
+    0
+   ],
+   [
+    2,
+    0,
+    2,
+    4
+   ],
+   [
+    2,
+    2,
+    -2,
+    2
+   ],
+   [
+    2,
+    2,
+    2,
+    6
+   ],
+   [
+    3,
+    0,
+    -2,
+    1
+   ]
+  ],
+  "u(first colour)": [
+   [
+    -2,
+    -2,
+    -2,
+    -6
+   ],
+   [
+    -2,
+    -2,
+    -1,
+    -5
+   ],
+   [
+    -2,
+    -2,
+    0,
+    -4
+   ],
+   [
+    -2,
+    -2,
+    1,
+    -3
+   ]
+  ],
+  "u(second colour)": [
+   [
+    -2,
+    0,
+    -2,
+    -4
+   ],
+   [
+    -2,
+    0,
+    -1,
+    -3
+   ],
+   [
+    -2,
+    0,
+    0,
+    -2
+   ],
+   [
+    -2,
+    0,
+    1,
+    -1
+   ]
+  ],
+  "u(third colour)": [
+   [
+    -2,
+    2,
+    -2,
+    -2
+   ],
+   [
+    -2,
+    2,
+    -1,
+    -1
+   ],
+   [
+    -2,
+    2,
+    0,
+    0
+   ],
+   [
+    -2,
+    2,
+    1,
+    1
+   ]
+  ],
+  "u^c(first anticolour)": [
+   [
+    2,
+    2,
+    -2,
+    2
+   ],
+   [
+    2,
+    2,
+    -1,
+    3
+   ],
+   [
+    2,
+    2,
+    0,
+    4
+   ],
+   [
+    2,
+    2,
+    1,
+    5
+   ]
+  ],
+  "u^c(second anticolour)": [
+   [
+    2,
+    0,
+    -2,
+    0
+   ],
+   [
+    2,
+    0,
+    -1,
+    1
+   ],
+   [
+    2,
+    0,
+    0,
+    2
+   ],
+   [
+    2,
+    0,
+    1,
+    3
+   ]
+  ],
+  "u^c(third anticolour)": [
+   [
+    2,
+    -2,
+    -2,
+    -2
+   ],
+   [
+    2,
+    -2,
+    -1,
+    -1
+   ],
+   [
+    2,
+    -2,
+    0,
+    0
+   ],
+   [
+    2,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "weakpair: in a weak pair with hypercharge minus a half, outside the co": [
+   [
+    0,
+    0,
+    -3,
+    -3
+   ],
+   [
+    0,
+    0,
+    -2,
+    -2
+   ],
+   [
+    0,
+    0,
+    -1,
+    -1
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    3,
+    0,
+    -3,
+    0
+   ],
+   [
+    3,
+    0,
+    -2,
+    1
+   ],
+   [
+    3,
+    0,
+    -1,
+    2
+   ],
+   [
+    3,
+    0,
+    0,
+    3
+   ],
+   [
+    3,
+    0,
+    1,
+    4
+   ]
+  ],
+  "weakpair: in a weak pair with hypercharge plus a half, outside the cop": [
+   [
+    -3,
+    0,
+    -1,
+    -4
+   ],
+   [
+    -3,
+    0,
+    0,
+    -3
+   ],
+   [
+    -3,
+    0,
+    1,
+    -2
+   ],
+   [
+    -3,
+    0,
+    2,
+    -1
+   ],
+   [
+    -3,
+    0,
+    3,
+    0
+   ],
+   [
+    0,
+    0,
+    -1,
+    -1
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    2,
+    2
+   ],
+   [
+    0,
+    0,
+    3,
+    3
+   ]
+  ]
+ },
+ "2_colour_rung": {
+  "by group/colour word/member": {
+   "carriers | (none) | ": [
+    -4,
+    -2,
+    0,
+    2,
+    4
+   ],
+   "coltrip | first anticolour | ": [
+    2
+   ],
+   "coltrip | first colour | ": [
+    -2
+   ],
+   "coltrip | second anticolour | ": [
+    0
+   ],
+   "coltrip | second colour | ": [
+    0
+   ],
+   "coltrip | third anticolour | ": [
+    -2
+   ],
+   "coltrip | third colour | ": [
+    2
+   ],
+   "leptoquark | first anticolour | ": [
+    2
+   ],
+   "leptoquark | first colour | ": [
+    -2
+   ],
+   "leptoquark | second anticolour | ": [
+    0
+   ],
+   "leptoquark | second colour | ": [
+    0
+   ],
+   "leptoquark | third anticolour | ": [
+    -2
+   ],
+   "leptoquark | third colour | ": [
+    2
+   ],
+   "matter | (none) | e": [
+    0
+   ],
+   "matter | (none) | e^c": [
+    0
+   ],
+   "matter | (none) | nu": [
+    0
+   ],
+   "matter | (none) | nu^c": [
+    0
+   ],
+   "matter | first anticolour | d": [
+    2
+   ],
+   "matter | first anticolour | d^c": [
+    2
+   ],
+   "matter | first anticolour | u": [
+    2
+   ],
+   "matter | first anticolour | u^c": [
+    2
+   ],
+   "matter | first colour | d": [
+    -2
+   ],
+   "matter | first colour | d^c": [
+    -2
+   ],
+   "matter | first colour | u": [
+    -2
+   ],
+   "matter | first colour | u^c": [
+    -2
+   ],
+   "matter | second anticolour | d": [
+    0
+   ],
+   "matter | second anticolour | d^c": [
+    0
+   ],
+   "matter | second anticolour | u": [
+    0
+   ],
+   "matter | second anticolour | u^c": [
+    0
+   ],
+   "matter | second colour | d": [
+    0
+   ],
+   "matter | second colour | d^c": [
+    0
+   ],
+   "matter | second colour | u": [
+    0
+   ],
+   "matter | second colour | u^c": [
+    0
+   ],
+   "matter | third anticolour | d": [
+    -2
+   ],
+   "matter | third anticolour | d^c": [
+    -2
+   ],
+   "matter | third anticolour | u": [
+    -2
+   ],
+   "matter | third anticolour | u^c": [
+    -2
+   ],
+   "matter | third colour | d": [
+    2
+   ],
+   "matter | third colour | d^c": [
+    2
+   ],
+   "matter | third colour | u": [
+    2
+   ],
+   "matter | third colour | u^c": [
+    2
+   ],
+   "nocharge | (none) | ": [
+    0
+   ],
+   "slab5 | (none) | ": [
+    0
+   ],
+   "slab5 | first anticolour | ": [
+    2
+   ],
+   "slab5 | first colour | ": [
+    -2
+   ],
+   "slab5 | second anticolour | ": [
+    0
+   ],
+   "slab5 | second colour | ": [
+    0
+   ],
+   "slab5 | third anticolour | ": [
+    -2
+   ],
+   "slab5 | third colour | ": [
+    2
+   ],
+   "weakpair | (none) | ": [
+    0
+   ]
+  },
+  "by colour slots in the forces label (matter only)": {
+   "()": [
+    0
+   ],
+   "(0,)": [
+    -2
+   ],
+   "(0, 1)": [
+    -2
+   ],
+   "(0, 2)": [
+    0
+   ],
+   "(1,)": [
+    0
+   ],
+   "(1, 2)": [
+    2
+   ],
+   "(2,)": [
+    2
+   ]
+  },
+  "colour reading of K on slots": [
+   -2,
+   0,
+   2,
+   0,
+   0
+  ],
+  "carriers of colour: rung by label": [
+   [
+    null,
+    -2
+   ],
+   [
+    null,
+    -4
+   ],
+   [
+    null,
+    0
+   ],
+   [
+    null,
+    2
+   ],
+   [
+    null,
+    4
+   ]
+  ]
+ },
+ "2_copy_rung": {
+  "room reading of R (places 0..4)": [
+   2,
+   1,
+   0,
+   -1,
+   -2
+  ],
+  "rung counts by group, copy, mirror": {
+   "('carriers', None, False)": {
+    "0": 8
+   },
+   "('coltrip', None, False)": {
+    "-3": 3,
+    "-2": 3,
+    "-1": 9,
+    "0": 6,
+    "1": 9,
+    "2": 3,
+    "3": 3
+   },
+   "('leptoquark', None, False)": {
+    "0": 12
+   },
+   "('matter', 1, False)": {
+    "-1": 1,
+    "1": 10,
+    "3": 5
+   },
+   "('matter', 1, True)": {
+    "-3": 5,
+    "-1": 10,
+    "1": 1
+   },
+   "('matter', 2, False)": {
+    "-2": 1,
+    "0": 10,
+    "2": 5
+   },
+   "('matter', 2, True)": {
+    "-2": 5,
+    "0": 10,
+    "2": 1
+   },
+   "('matter', 3, False)": {
+    "-3": 1,
+    "-1": 10,
+    "1": 5
+   },
+   "('matter', 3, True)": {
+    "-1": 5,
+    "1": 10,
+    "3": 1
+   },
+   "('matter', 4, False)": {
+    "-4": 1,
+    "-2": 10,
+    "0": 5
+   },
+   "('matter', 4, True)": {
+    "0": 5,
+    "2": 10,
+    "4": 1
+   },
+   "('nocharge', None, False)": {
+    "-3": 1,
+    "-2": 2,
+    "-1": 3,
+    "1": 3,
+    "2": 2,
+    "3": 1
+   },
+   "('slab5', None, False)": {
+    "-2": 10,
+    "2": 10
+   },
+   "('weakpair', None, False)": {
+    "-3": 2,
+    "-2": 2,
+    "-1": 6,
+    "0": 4,
+    "1": 6,
+    "2": 2,
+    "3": 2
+   }
+  },
+  "rung by room label (kind, places) [set: the places the root sits on (minus the mean); pair: (plus place, minus place)]": {
+   "('pair', (0, 1))": [
+    1
+   ],
+   "('pair', (0, 2))": [
+    2
+   ],
+   "('pair', (0, 3))": [
+    3
+   ],
+   "('pair', (0, 4))": [
+    4
+   ],
+   "('pair', (1, 0))": [
+    -1
+   ],
+   "('pair', (1, 2))": [
+    1
+   ],
+   "('pair', (1, 3))": [
+    2
+   ],
+   "('pair', (1, 4))": [
+    3
+   ],
+   "('pair', (2, 0))": [
+    -2
+   ],
+   "('pair', (2, 1))": [
+    -1
+   ],
+   "('pair', (2, 3))": [
+    1
+   ],
+   "('pair', (2, 4))": [
+    2
+   ],
+   "('pair', (3, 0))": [
+    -3
+   ],
+   "('pair', (3, 1))": [
+    -2
+   ],
+   "('pair', (3, 2))": [
+    -1
+   ],
+   "('pair', (3, 4))": [
+    1
+   ],
+   "('pair', (4, 0))": [
+    -4
+   ],
+   "('pair', (4, 1))": [
+    -3
+   ],
+   "('pair', (4, 2))": [
+    -2
+   ],
+   "('pair', (4, 3))": [
+    -1
+   ],
+   "('set', (0, 1))": [
+    3
+   ],
+   "('set', (0, 1, 2))": [
+    3
+   ],
+   "('set', (0, 1, 2, 3))": [
+    2
+   ],
+   "('set', (0, 1, 2, 4))": [
+    1
+   ],
+   "('set', (0, 1, 3))": [
+    2
+   ],
+   "('set', (0, 1, 3, 4))": [
+    0
+   ],
+   "('set', (0, 1, 4))": [
+    1
+   ],
+   "('set', (0, 2))": [
+    2
+   ],
+   "('set', (0, 2, 3))": [
+    1
+   ],
+   "('set', (0, 2, 3, 4))": [
+    -1
+   ],
+   "('set', (0, 2, 4))": [
+    0
+   ],
+   "('set', (0, 3))": [
+    1
+   ],
+   "('set', (0, 3, 4))": [
+    -1
+   ],
+   "('set', (0, 4))": [
+    0
+   ],
+   "('set', (0,))": [
+    2
+   ],
+   "('set', (1, 2))": [
+    1
+   ],
+   "('set', (1, 2, 3))": [
+    0
+   ],
+   "('set', (1, 2, 3, 4))": [
+    -2
+   ],
+   "('set', (1, 2, 4))": [
+    -1
+   ],
+   "('set', (1, 3))": [
+    0
+   ],
+   "('set', (1, 3, 4))": [
+    -2
+   ],
+   "('set', (1, 4))": [
+    -1
+   ],
+   "('set', (1,))": [
+    1
+   ],
+   "('set', (2, 3))": [
+    -1
+   ],
+   "('set', (2, 3, 4))": [
+    -3
+   ],
+   "('set', (2, 4))": [
+    -2
+   ],
+   "('set', (2,))": [
+    0
+   ],
+   "('set', (3, 4))": [
+    -3
+   ],
+   "('set', (3,))": [
+    -1
+   ],
+   "('set', (4,))": [
+    -2
+   ],
+   "('zero', ())": [
+    0
+   ]
+  },
+  "rule: set label -> sum of rungs on its places; pair label -> rung(plus) - rung(minus) (240 of 240)": true,
+  "rung of each copy (matter, and mirrors)": {
+   "(1, False)": [
+    -1,
+    1,
+    3
+   ],
+   "(1, True)": [
+    -3,
+    -1,
+    1
+   ],
+   "(2, False)": [
+    -2,
+    0,
+    2
+   ],
+   "(2, True)": [
+    -2,
+    0,
+    2
+   ],
+   "(3, False)": [
+    -3,
+    -1,
+    1
+   ],
+   "(3, True)": [
+    -1,
+    1,
+    3
+   ],
+   "(4, False)": [
+    -4,
+    -2,
+    0
+   ],
+   "(4, True)": [
+    0,
+    2,
+    4
+   ]
+  },
+  "non-copy roots on places: (group, places) -> rungs": {
+   "('coltrip', (0, 1, 2))": [
+    3
+   ],
+   "('coltrip', (0, 1, 3))": [
+    2
+   ],
+   "('coltrip', (0, 1, 4))": [
+    1
+   ],
+   "('coltrip', (0, 2, 3))": [
+    1
+   ],
+   "('coltrip', (0, 2, 4))": [
+    0
+   ],
+   "('coltrip', (0, 3, 4))": [
+    -1
+   ],
+   "('coltrip', (1, 2))": [
+    1
+   ],
+   "('coltrip', (1, 3))": [
+    0
+   ],
+   "('coltrip', (1, 4))": [
+    -1
+   ],
+   "('coltrip', (2, 3))": [
+    -1
+   ],
+   "('coltrip', (2, 4))": [
+    -2
+   ],
+   "('coltrip', (3, 4))": [
+    -3
+   ],
+   "('slab5', (0,))": [
+    2
+   ],
+   "('slab5', (1, 2, 3, 4))": [
+    -2
+   ],
+   "('weakpair', (0, 1, 2))": [
+    3
+   ],
+   "('weakpair', (0, 1, 3))": [
+    2
+   ],
+   "('weakpair', (0, 1, 4))": [
+    1
+   ],
+   "('weakpair', (0, 2, 3))": [
+    1
+   ],
+   "('weakpair', (0, 2, 4))": [
+    0
+   ],
+   "('weakpair', (0, 3, 4))": [
+    -1
+   ],
+   "('weakpair', (1, 2))": [
+    1
+   ],
+   "('weakpair', (1, 3))": [
+    0
+   ],
+   "('weakpair', (1, 4))": [
+    -1
+   ],
+   "('weakpair', (2, 3))": [
+    -1
+   ],
+   "('weakpair', (2, 4))": [
+    -2
+   ],
+   "('weakpair', (3, 4))": [
+    -3
+   ]
+  }
+ },
+ "3_28_at_rest_under_day": [
+  "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #137 [root 137, day 0]",
+  "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #194 [root 194, day 0]",
+  "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #113 [root 113, day 0]",
+  "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #171 [root 171, day 0]",
+  "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #228 [root 228, day 0]",
+  "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #84 [root 84, day 0]",
+  "d(first colour) copy 1 [root 64, day 0]",
+  "d(second colour) copy 3 [root 188, day 0]",
+  "d^c(second anticolour) copy 3 [root 198, day 0]",
+  "d^c(third anticolour) copy 1 [root 69, day 0]",
+  "mirror of d(first anticolour) copy 1 [root 47, day 0]",
+  "mirror of d(second anticolour) copy 3 [root 177, day 0]",
+  "mirror of d^c(second colour) copy 3 [root 167, day 0]",
+  "mirror of d^c(third colour) copy 1 [root 42, day 0]",
+  "mirror of nu copy 4 [root 210, day 0]",
+  "mirror of u(third anticolour) copy 2 [root 93, day 0]",
+  "mirror of u^c(second colour) copy 4 [root 224, day 0]",
+  "mirror of u^c(third colour) copy 2 [root 83, day 0]",
+  "nu copy 4 [root 155, day 0]",
+  "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour #34 [root 34, day 0]",
+  "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, second anticolour #25 [root 25, day 0]",
+  "u(third colour) copy 2 [root 104, day 0]",
+  "u^c(second anticolour) copy 4 [root 141, day 0]",
+  "u^c(third anticolour) copy 2 [root 114, day 0]",
+  "weakpair: in a weak pair with hypercharge minus a half, outside the copies #212 [root 212, day 0]",
+  "weakpair: in a weak pair with hypercharge minus a half, outside the copies #75 [root 75, day 0]",
+  "weakpair: in a weak pair with hypercharge plus a half, outside the copies #122 [root 122, day 0]",
+  "weakpair: in a weak pair with hypercharge plus a half, outside the copies #153 [root 153, day 0]"
+ ],
+ "3_28_pieces": [
+  {
+   "size": 1,
+   "rank": 1,
+   "members": [
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #153"
+   ]
+  },
+  {
+   "size": 1,
+   "rank": 1,
+   "members": [
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #212"
+   ]
+  },
+  {
+   "size": 6,
+   "rank": 2,
+   "members": [
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #137",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #228",
+    "d^c(second anticolour) copy 3",
+    "mirror of d^c(second colour) copy 3",
+    "mirror of u^c(third colour) copy 2",
+    "u^c(third anticolour) copy 2"
+   ]
+  },
+  {
+   "size": 20,
+   "rank": 4,
+   "members": [
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #194",
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #113",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #171",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #84",
+    "d(first colour) copy 1",
+    "d(second colour) copy 3",
+    "d^c(third anticolour) copy 1",
+    "mirror of d(first anticolour) copy 1",
+    "mirror of d(second anticolour) copy 3",
+    "mirror of d^c(third colour) copy 1",
+    "mirror of nu copy 4",
+    "mirror of u(third anticolour) copy 2",
+    "mirror of u^c(second colour) copy 4",
+    "nu copy 4",
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour #34",
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, second anticolour #25",
+    "u(third colour) copy 2",
+    "u^c(second anticolour) copy 4",
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #75",
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #122"
+   ]
+  }
+ ],
+ "3_sign_table_(coefficients in -1..1, up to overall sign; day = +1 +1 +1)": {
+  "+0 C +0 K +1 R": {
+   "at_rest": 60,
+   "by_group": {
+    "carriers": 8,
+    "leptoquark": 12,
+    "matter": 30,
+    "weakpair": 4,
+    "coltrip": 6
+   },
+   "by_copy": {
+    "(2, True)": 10,
+    "(2, False)": 10,
+    "(4, False)": 5,
+    "(4, True)": 5
+   },
+   "moves_how_far (max |frames|)": "4",
+   "names": "see by_group"
+  },
+  "+0 C +1 K -1 R": {
+   "at_rest": 42,
+   "by_group": {
+    "carriers": 2,
+    "leptoquark": 4,
+    "slab5": 6,
+    "matter": 22,
+    "coltrip": 4,
+    "weakpair": 4
+   },
+   "by_copy": {
+    "(2, True)": 5,
+    "(2, False)": 5,
+    "(4, False)": 6,
+    "(4, True)": 6
+   },
+   "moves_how_far (max |frames|)": "5",
+   "names": "see by_group"
+  },
+  "+0 C +1 K +0 R": {
+   "at_rest": 126,
+   "by_group": {
+    "carriers": 2,
+    "leptoquark": 4,
+    "slab5": 8,
+    "matter": 64,
+    "coltrip": 12,
+    "weakpair": 24,
+    "nocharge": 12
+   },
+   "by_copy": {
+    "(1, True)": 8,
+    "(1, False)": 8,
+    "(2, True)": 8,
+    "(2, False)": 8,
+    "(4, False)": 8,
+    "(3, True)": 8,
+    "(3, False)": 8,
+    "(4, True)": 8
+   },
+   "moves_how_far (max |frames|)": "4",
+   "names": "see by_group"
+  },
+  "+0 C +1 K +1 R": {
+   "at_rest": 42,
+   "by_group": {
+    "carriers": 2,
+    "leptoquark": 4,
+    "slab5": 6,
+    "matter": 22,
+    "coltrip": 4,
+    "weakpair": 4
+   },
+   "by_copy": {
+    "(2, True)": 5,
+    "(2, False)": 5,
+    "(4, False)": 6,
+    "(4, True)": 6
+   },
+   "moves_how_far (max |frames|)": "5",
+   "names": "see by_group"
+  },
+  "+1 C -1 K -1 R": {
+   "at_rest": 28,
+   "by_group": {
+    "slab5": 2,
+    "matter": 16,
+    "coltrip": 8,
+    "weakpair": 2
+   },
+   "by_copy": {
+    "(1, True)": 2,
+    "(1, False)": 2,
+    "(2, True)": 2,
+    "(2, False)": 2,
+    "(4, False)": 2,
+    "(3, True)": 2,
+    "(3, False)": 2,
+    "(4, True)": 2
+   },
+   "moves_how_far (max |frames|)": "6",
+   "names": [
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #72",
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #143",
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #200",
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour #116",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #125",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #165",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #222",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, third colour #81",
+    "d(second colour) copy 1",
+    "d(third colour) copy 3",
+    "d^c(third anticolour) copy 3",
+    "e copy 1",
+    "mirror of d(second anticolour) copy 1",
+    "mirror of d(third anticolour) copy 3",
+    "mirror of d^c(third colour) copy 3",
+    "mirror of e copy 1",
+    "mirror of nu copy 4",
+    "mirror of u(first anticolour) copy 2",
+    "mirror of u(second anticolour) copy 4",
+    "mirror of u^c(first colour) copy 2",
+    "nu copy 4",
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,1)_{2/3}, second colour #21",
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,1)_{-2/3}, second anticolour #38",
+    "u(first colour) copy 2",
+    "u(second colour) copy 4",
+    "u^c(first anticolour) copy 2",
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #212",
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #153"
+   ]
+  },
+  "+1 C -1 K +0 R": {
+   "at_rest": 60,
+   "by_group": {
+    "slab5": 4,
+    "matter": 32,
+    "weakpair": 12,
+    "nocharge": 12
+   },
+   "by_copy": {
+    "(1, True)": 4,
+    "(1, False)": 4,
+    "(2, True)": 4,
+    "(2, False)": 4,
+    "(4, False)": 4,
+    "(3, True)": 4,
+    "(3, False)": 4,
+    "(4, True)": 4
+   },
+   "moves_how_far (max |frames|)": "6",
+   "names": "see by_group"
+  },
+  "+1 C -1 K +1 R": {
+   "at_rest": 28,
+   "by_group": {
+    "slab5": 2,
+    "matter": 16,
+    "weakpair": 4,
+    "coltrip": 6
+   },
+   "by_copy": {
+    "(1, True)": 2,
+    "(1, False)": 2,
+    "(2, True)": 2,
+    "(2, False)": 2,
+    "(4, False)": 2,
+    "(3, True)": 2,
+    "(3, False)": 2,
+    "(4, True)": 2
+   },
+   "moves_how_far (max |frames|)": "6",
+   "names": [
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #113",
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour #147",
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour #204",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #84",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, third colour #161",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, third colour #218",
+    "d(second colour) copy 3",
+    "d(third colour) copy 1",
+    "d^c(first anticolour) copy 1",
+    "d^c(second anticolour) copy 3",
+    "mirror of d(second anticolour) copy 3",
+    "mirror of d(third anticolour) copy 1",
+    "mirror of d^c(first colour) copy 1",
+    "mirror of d^c(second colour) copy 3",
+    "mirror of nu copy 4",
+    "mirror of u(first anticolour) copy 2",
+    "mirror of u^c(first colour) copy 2",
+    "mirror of u^c(second colour) copy 4",
+    "nu copy 4",
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour #34",
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, second anticolour #25",
+    "u(first colour) copy 2",
+    "u^c(first anticolour) copy 2",
+    "u^c(second anticolour) copy 4",
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #212",
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #75",
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #122",
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #153"
+   ]
+  },
+  "+1 C +0 K -1 R": {
+   "at_rest": 42,
+   "by_group": {
+    "carriers": 6,
+    "slab5": 6,
+    "matter": 16,
+    "coltrip": 12,
+    "weakpair": 2
+   },
+   "by_copy": {
+    "(1, True)": 4,
+    "(1, False)": 4,
+    "(4, False)": 4,
+    "(4, True)": 4
+   },
+   "moves_how_far (max |frames|)": "6",
+   "names": "see by_group"
+  },
+  "+1 C +0 K +0 R": {
+   "at_rest": 46,
+   "by_group": {
+    "carriers": 6,
+    "matter": 16,
+    "weakpair": 12,
+    "nocharge": 12
+   },
+   "by_copy": {
+    "(1, True)": 2,
+    "(1, False)": 2,
+    "(2, True)": 2,
+    "(2, False)": 2,
+    "(4, False)": 2,
+    "(3, True)": 2,
+    "(3, False)": 2,
+    "(4, True)": 2
+   },
+   "moves_how_far (max |frames|)": "4",
+   "names": "see by_group"
+  },
+  "+1 C +0 K +1 R": {
+   "at_rest": 42,
+   "by_group": {
+    "carriers": 6,
+    "slab5": 6,
+    "weakpair": 4,
+    "coltrip": 6,
+    "matter": 20
+   },
+   "by_copy": {
+    "(4, False)": 4,
+    "(3, True)": 6,
+    "(3, False)": 6,
+    "(4, True)": 4
+   },
+   "moves_how_far (max |frames|)": "6",
+   "names": "see by_group"
+  },
+  "+1 C +1 K -1 R": {
+   "at_rest": 28,
+   "by_group": {
+    "slab5": 2,
+    "matter": 16,
+    "coltrip": 8,
+    "weakpair": 2
+   },
+   "by_copy": {
+    "(1, True)": 2,
+    "(1, False)": 2,
+    "(2, True)": 2,
+    "(2, False)": 2,
+    "(4, False)": 2,
+    "(3, True)": 2,
+    "(3, False)": 2,
+    "(4, True)": 2
+   },
+   "moves_how_far (max |frames|)": "6",
+   "names": [
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #108",
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #143",
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #200",
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour #74",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #89",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #165",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #222",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, third colour #123",
+    "d(first colour) copy 3",
+    "d(second colour) copy 1",
+    "d^c(first anticolour) copy 3",
+    "e copy 1",
+    "mirror of d(first anticolour) copy 3",
+    "mirror of d(second anticolour) copy 1",
+    "mirror of d^c(first colour) copy 3",
+    "mirror of e copy 1",
+    "mirror of nu copy 4",
+    "mirror of u(second anticolour) copy 4",
+    "mirror of u(third anticolour) copy 2",
+    "mirror of u^c(third colour) copy 2",
+    "nu copy 4",
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,1)_{2/3}, second colour #21",
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,1)_{-2/3}, second anticolour #38",
+    "u(second colour) copy 4",
+    "u(third colour) copy 2",
+    "u^c(third anticolour) copy 2",
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #212",
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #153"
+   ]
+  },
+  "+1 C +1 K +0 R": {
+   "at_rest": 60,
+   "by_group": {
+    "slab5": 4,
+    "matter": 32,
+    "weakpair": 12,
+    "nocharge": 12
+   },
+   "by_copy": {
+    "(1, True)": 4,
+    "(1, False)": 4,
+    "(2, True)": 4,
+    "(2, False)": 4,
+    "(4, False)": 4,
+    "(3, True)": 4,
+    "(3, False)": 4,
+    "(4, True)": 4
+   },
+   "moves_how_far (max |frames|)": "6",
+   "names": "see by_group"
+  },
+  "+1 C +1 K +1 R": {
+   "at_rest": 28,
+   "by_group": {
+    "slab5": 2,
+    "matter": 16,
+    "weakpair": 4,
+    "coltrip": 6
+   },
+   "by_copy": {
+    "(1, True)": 2,
+    "(1, False)": 2,
+    "(2, True)": 2,
+    "(2, False)": 2,
+    "(4, False)": 2,
+    "(3, True)": 2,
+    "(3, False)": 2,
+    "(4, True)": 2
+   },
+   "moves_how_far (max |frames|)": "6",
+   "names": [
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #137",
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #194",
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #113",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #171",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #228",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #84",
+    "d(first colour) copy 1",
+    "d(second colour) copy 3",
+    "d^c(second anticolour) copy 3",
+    "d^c(third anticolour) copy 1",
+    "mirror of d(first anticolour) copy 1",
+    "mirror of d(second anticolour) copy 3",
+    "mirror of d^c(second colour) copy 3",
+    "mirror of d^c(third colour) copy 1",
+    "mirror of nu copy 4",
+    "mirror of u(third anticolour) copy 2",
+    "mirror of u^c(second colour) copy 4",
+    "mirror of u^c(third colour) copy 2",
+    "nu copy 4",
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour #34",
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, second anticolour #25",
+    "u(third colour) copy 2",
+    "u^c(second anticolour) copy 4",
+    "u^c(third anticolour) copy 2",
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #212",
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #75",
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #122",
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #153"
+   ]
+  }
+ },
+ "3_counts_all_coefficients_-3..3": {
+  "-3,-3,-3": 28,
+  "-3,-3,-2": 8,
+  "-3,-3,-1": 12,
+  "-3,-3,0": 60,
+  "-3,-3,1": 12,
+  "-3,-3,2": 8,
+  "-3,-3,3": 28,
+  "-3,-2,-3": 16,
+  "-3,-2,-2": 8,
+  "-3,-2,-1": 16,
+  "-3,-2,0": 40,
+  "-3,-2,1": 16,
+  "-3,-2,2": 8,
+  "-3,-2,3": 16,
+  "-3,-1,-3": 16,
+  "-3,-1,-2": 8,
+  "-3,-1,-1": 12,
+  "-3,-1,0": 40,
+  "-3,-1,1": 12,
+  "-3,-1,2": 8,
+  "-3,-1,3": 16,
+  "-3,0,-3": 42,
+  "-3,0,-2": 10,
+  "-3,0,-1": 16,
+  "-3,0,0": 46,
+  "-3,0,1": 16,
+  "-3,0,2": 10,
+  "-3,0,3": 42,
+  "-3,1,-3": 16,
+  "-3,1,-2": 8,
+  "-3,1,-1": 12,
+  "-3,1,0": 40,
+  "-3,1,1": 12,
+  "-3,1,2": 8,
+  "-3,1,3": 16,
+  "-3,2,-3": 16,
+  "-3,2,-2": 8,
+  "-3,2,-1": 16,
+  "-3,2,0": 40,
+  "-3,2,1": 16,
+  "-3,2,2": 8,
+  "-3,2,3": 16,
+  "-3,3,-3": 28,
+  "-3,3,-2": 8,
+  "-3,3,-1": 12,
+  "-3,3,0": 60,
+  "-3,3,1": 12,
+  "-3,3,2": 8,
+  "-3,3,3": 28,
+  "-2,-3,-3": 8,
+  "-2,-3,-2": 24,
+  "-2,-3,-1": 12,
+  "-2,-3,0": 40,
+  "-2,-3,1": 12,
+  "-2,-3,2": 24,
+  "-2,-3,3": 8,
+  "-2,-2,-3": 16,
+  "-2,-2,-2": 28,
+  "-2,-2,-1": 16,
+  "-2,-2,0": 60,
+  "-2,-2,1": 16,
+  "-2,-2,2": 28,
+  "-2,-2,3": 16,
+  "-2,-1,-3": 20,
+  "-2,-1,-2": 32,
+  "-2,-1,-1": 20,
+  "-2,-1,0": 72,
+  "-2,-1,1": 20,
+  "-2,-1,2": 32,
+  "-2,-1,3": 20,
+  "-2,0,-3": 14,
+  "-2,0,-2": 42,
+  "-2,0,-1": 22,
+  "-2,0,0": 46,
+  "-2,0,1": 22,
+  "-2,0,2": 42,
+  "-2,0,3": 14,
+  "-2,1,-3": 20,
+  "-2,1,-2": 32,
+  "-2,1,-1": 20,
+  "-2,1,0": 72,
+  "-2,1,1": 20,
+  "-2,1,2": 32,
+  "-2,1,3": 20,
+  "-2,2,-3": 16,
+  "-2,2,-2": 28,
+  "-2,2,-1": 16,
+  "-2,2,0": 60,
+  "-2,2,1": 16,
+  "-2,2,2": 28,
+  "-2,2,3": 16,
+  "-2,3,-3": 8,
+  "-2,3,-2": 24,
+  "-2,3,-1": 12,
+  "-2,3,0": 40,
+  "-2,3,1": 12,
+  "-2,3,2": 24,
+  "-2,3,3": 8,
+  "-1,-3,-3": 10,
+  "-1,-3,-2": 12,
+  "-1,-3,-1": 16,
+  "-1,-3,0": 40,
+  "-1,-3,1": 16,
+  "-1,-3,2": 12,
+  "-1,-3,3": 10,
+  "-1,-2,-3": 22,
+  "-1,-2,-2": 14,
+  "-1,-2,-1": 24,
+  "-1,-2,0": 42,
+  "-1,-2,1": 24,
+  "-1,-2,2": 14,
+  "-1,-2,3": 22,
+  "-1,-1,-3": 20,
+  "-1,-1,-2": 16,
+  "-1,-1,-1": 28,
+  "-1,-1,0": 60,
+  "-1,-1,1": 28,
+  "-1,-1,2": 16,
+  "-1,-1,3": 20,
+  "-1,0,-3": 16,
+  "-1,0,-2": 22,
+  "-1,0,-1": 42,
+  "-1,0,0": 46,
+  "-1,0,1": 42,
+  "-1,0,2": 22,
+  "-1,0,3": 16,
+  "-1,1,-3": 20,
+  "-1,1,-2": 16,
+  "-1,1,-1": 28,
+  "-1,1,0": 60,
+  "-1,1,1": 28,
+  "-1,1,2": 16,
+  "-1,1,3": 20,
+  "-1,2,-3": 22,
+  "-1,2,-2": 14,
+  "-1,2,-1": 24,
+  "-1,2,0": 42,
+  "-1,2,1": 24,
+  "-1,2,2": 14,
+  "-1,2,3": 22,
+  "-1,3,-3": 10,
+  "-1,3,-2": 12,
+  "-1,3,-1": 16,
+  "-1,3,0": 40,
+  "-1,3,1": 16,
+  "-1,3,2": 12,
+  "-1,3,3": 10,
+  "0,-3,-3": 42,
+  "0,-3,-2": 30,
+  "0,-3,-1": 26,
+  "0,-3,0": 126,
+  "0,-3,1": 26,
+  "0,-3,2": 30,
+  "0,-3,3": 42,
+  "0,-2,-3": 26,
+  "0,-2,-2": 42,
+  "0,-2,-1": 26,
+  "0,-2,0": 126,
+  "0,-2,1": 26,
+  "0,-2,2": 42,
+  "0,-2,3": 26,
+  "0,-1,-3": 26,
+  "0,-1,-2": 46,
+  "0,-1,-1": 42,
+  "0,-1,0": 126,
+  "0,-1,1": 42,
+  "0,-1,2": 46,
+  "0,-1,3": 26,
+  "0,0,-3": 60,
+  "0,0,-2": 60,
+  "0,0,-1": 60,
+  "0,0,1": 60,
+  "0,0,2": 60,
+  "0,0,3": 60,
+  "0,1,-3": 26,
+  "0,1,-2": 46,
+  "0,1,-1": 42,
+  "0,1,0": 126,
+  "0,1,1": 42,
+  "0,1,2": 46,
+  "0,1,3": 26,
+  "0,2,-3": 26,
+  "0,2,-2": 42,
+  "0,2,-1": 26,
+  "0,2,0": 126,
+  "0,2,1": 26,
+  "0,2,2": 42,
+  "0,2,3": 26,
+  "0,3,-3": 42,
+  "0,3,-2": 30,
+  "0,3,-1": 26,
+  "0,3,0": 126,
+  "0,3,1": 26,
+  "0,3,2": 30,
+  "0,3,3": 42,
+  "1,-3,-3": 10,
+  "1,-3,-2": 12,
+  "1,-3,-1": 16,
+  "1,-3,0": 40,
+  "1,-3,1": 16,
+  "1,-3,2": 12,
+  "1,-3,3": 10,
+  "1,-2,-3": 22,
+  "1,-2,-2": 14,
+  "1,-2,-1": 24,
+  "1,-2,0": 42,
+  "1,-2,1": 24,
+  "1,-2,2": 14,
+  "1,-2,3": 22,
+  "1,-1,-3": 20,
+  "1,-1,-2": 16,
+  "1,-1,-1": 28,
+  "1,-1,0": 60,
+  "1,-1,1": 28,
+  "1,-1,2": 16,
+  "1,-1,3": 20,
+  "1,0,-3": 16,
+  "1,0,-2": 22,
+  "1,0,-1": 42,
+  "1,0,0": 46,
+  "1,0,1": 42,
+  "1,0,2": 22,
+  "1,0,3": 16,
+  "1,1,-3": 20,
+  "1,1,-2": 16,
+  "1,1,-1": 28,
+  "1,1,0": 60,
+  "1,1,1": 28,
+  "1,1,2": 16,
+  "1,1,3": 20,
+  "1,2,-3": 22,
+  "1,2,-2": 14,
+  "1,2,-1": 24,
+  "1,2,0": 42,
+  "1,2,1": 24,
+  "1,2,2": 14,
+  "1,2,3": 22,
+  "1,3,-3": 10,
+  "1,3,-2": 12,
+  "1,3,-1": 16,
+  "1,3,0": 40,
+  "1,3,1": 16,
+  "1,3,2": 12,
+  "1,3,3": 10,
+  "2,-3,-3": 8,
+  "2,-3,-2": 24,
+  "2,-3,-1": 12,
+  "2,-3,0": 40,
+  "2,-3,1": 12,
+  "2,-3,2": 24,
+  "2,-3,3": 8,
+  "2,-2,-3": 16,
+  "2,-2,-2": 28,
+  "2,-2,-1": 16,
+  "2,-2,0": 60,
+  "2,-2,1": 16,
+  "2,-2,2": 28,
+  "2,-2,3": 16,
+  "2,-1,-3": 20,
+  "2,-1,-2": 32,
+  "2,-1,-1": 20,
+  "2,-1,0": 72,
+  "2,-1,1": 20,
+  "2,-1,2": 32,
+  "2,-1,3": 20,
+  "2,0,-3": 14,
+  "2,0,-2": 42,
+  "2,0,-1": 22,
+  "2,0,0": 46,
+  "2,0,1": 22,
+  "2,0,2": 42,
+  "2,0,3": 14,
+  "2,1,-3": 20,
+  "2,1,-2": 32,
+  "2,1,-1": 20,
+  "2,1,0": 72,
+  "2,1,1": 20,
+  "2,1,2": 32,
+  "2,1,3": 20,
+  "2,2,-3": 16,
+  "2,2,-2": 28,
+  "2,2,-1": 16,
+  "2,2,0": 60,
+  "2,2,1": 16,
+  "2,2,2": 28,
+  "2,2,3": 16,
+  "2,3,-3": 8,
+  "2,3,-2": 24,
+  "2,3,-1": 12,
+  "2,3,0": 40,
+  "2,3,1": 12,
+  "2,3,2": 24,
+  "2,3,3": 8,
+  "3,-3,-3": 28,
+  "3,-3,-2": 8,
+  "3,-3,-1": 12,
+  "3,-3,0": 60,
+  "3,-3,1": 12,
+  "3,-3,2": 8,
+  "3,-3,3": 28,
+  "3,-2,-3": 16,
+  "3,-2,-2": 8,
+  "3,-2,-1": 16,
+  "3,-2,0": 40,
+  "3,-2,1": 16,
+  "3,-2,2": 8,
+  "3,-2,3": 16,
+  "3,-1,-3": 16,
+  "3,-1,-2": 8,
+  "3,-1,-1": 12,
+  "3,-1,0": 40,
+  "3,-1,1": 12,
+  "3,-1,2": 8,
+  "3,-1,3": 16,
+  "3,0,-3": 42,
+  "3,0,-2": 10,
+  "3,0,-1": 16,
+  "3,0,0": 46,
+  "3,0,1": 16,
+  "3,0,2": 10,
+  "3,0,3": 42,
+  "3,1,-3": 16,
+  "3,1,-2": 8,
+  "3,1,-1": 12,
+  "3,1,0": 40,
+  "3,1,1": 12,
+  "3,1,2": 8,
+  "3,1,3": 16,
+  "3,2,-3": 16,
+  "3,2,-2": 8,
+  "3,2,-1": 16,
+  "3,2,0": 40,
+  "3,2,1": 16,
+  "3,2,2": 8,
+  "3,2,3": 16,
+  "3,3,-3": 28,
+  "3,3,-2": 8,
+  "3,3,-1": 12,
+  "3,3,0": 60,
+  "3,3,1": 12,
+  "3,3,2": 8,
+  "3,3,3": 28
+ },
+ "3_day_plus_m_times_Q_(Q-direction needs 3 for a whole shift)": {
+  "1": {
+   "at_rest": 8,
+   "frames": [
+    "-17/3",
+    "-16/3",
+    "-5",
+    ".."
+   ],
+   "note": "m multiple of 3 is whole"
+  },
+  "2": {
+   "at_rest": 10,
+   "frames": [
+    "-16/3",
+    "-14/3",
+    "-13/3",
+    ".."
+   ],
+   "note": "m multiple of 3 is whole"
+  },
+  "3": {
+   "at_rest": 42,
+   "frames": [
+    "-5",
+    "-4",
+    "-3",
+    ".."
+   ],
+   "note": "m multiple of 3 is whole"
+  },
+  "-1": {
+   "at_rest": 4,
+   "frames": [
+    "-22/3",
+    "-7",
+    "-20/3",
+    ".."
+   ],
+   "note": "m multiple of 3 is whole"
+  },
+  "-2": {
+   "at_rest": 4,
+   "frames": [
+    "-26/3",
+    "-8",
+    "-22/3",
+    ".."
+   ],
+   "note": "m multiple of 3 is whole"
+  },
+  "-3": {
+   "at_rest": 20,
+   "frames": [
+    "-10",
+    "-9",
+    "-8",
+    ".."
+   ],
+   "note": "m multiple of 3 is whole"
+  }
+ },
+ "3_day_plus_D3Q_equals_K+R": true,
+ "3_triples_(C,K,R)_counts": {
+  "(-4, -2, 0)": 1,
+  "(-4, 0, 0)": 1,
+  "(-4, 2, 0)": 1,
+  "(-3, 0, -3)": 1,
+  "(-3, 0, -2)": 2,
+  "(-3, 0, -1)": 3,
+  "(-3, 0, 0)": 4,
+  "(-3, 0, 1)": 3,
+  "(-3, 0, 2)": 2,
+  "(-3, 0, 3)": 1,
+  "(-2, -2, -2)": 2,
+  "(-2, -2, -1)": 2,
+  "(-2, -2, 0)": 2,
+  "(-2, -2, 1)": 2,
+  "(-2, -2, 2)": 2,
+  "(-2, 0, -2)": 2,
+  "(-2, 0, -1)": 2,
+  "(-2, 0, 0)": 2,
+  "(-2, 0, 1)": 2,
+  "(-2, 0, 2)": 2,
+  "(-2, 2, -2)": 2,
+  "(-2, 2, -1)": 2,
+  "(-2, 2, 0)": 2,
+  "(-2, 2, 1)": 2,
+  "(-2, 2, 2)": 2,
+  "(-1, -2, -3)": 1,
+  "(-1, -2, -2)": 2,
+  "(-1, -2, -1)": 3,
+  "(-1, -2, 0)": 4,
+  "(-1, -2, 1)": 3,
+  "(-1, -2, 2)": 2,
+  "(-1, -2, 3)": 1,
+  "(-1, 0, -3)": 1,
+  "(-1, 0, -2)": 2,
+  "(-1, 0, -1)": 3,
+  "(-1, 0, 0)": 4,
+  "(-1, 0, 1)": 3,
+  "(-1, 0, 2)": 2,
+  "(-1, 0, 3)": 1,
+  "(-1, 2, -3)": 1,
+  "(-1, 2, -2)": 2,
+  "(-1, 2, -1)": 3,
+  "(-1, 2, 0)": 4,
+  "(-1, 2, 1)": 3,
+  "(-1, 2, 2)": 2,
+  "(-1, 2, 3)": 1,
+  "(0, -4, 0)": 1,
+  "(0, -2, 0)": 2,
+  "(0, 0, -4)": 1,
+  "(0, 0, -3)": 4,
+  "(0, 0, -2)": 5,
+  "(0, 0, -1)": 8,
+  "(0, 0, 0)": 4,
+  "(0, 0, 1)": 8,
+  "(0, 0, 2)": 5,
+  "(0, 0, 3)": 4,
+  "(0, 0, 4)": 1,
+  "(0, 2, 0)": 2,
+  "(0, 4, 0)": 1,
+  "(1, -2, -3)": 1,
+  "(1, -2, -2)": 2,
+  "(1, -2, -1)": 3,
+  "(1, -2, 0)": 4,
+  "(1, -2, 1)": 3,
+  "(1, -2, 2)": 2,
+  "(1, -2, 3)": 1,
+  "(1, 0, -3)": 1,
+  "(1, 0, -2)": 2,
+  "(1, 0, -1)": 3,
+  "(1, 0, 0)": 4,
+  "(1, 0, 1)": 3,
+  "(1, 0, 2)": 2,
+  "(1, 0, 3)": 1,
+  "(1, 2, -3)": 1,
+  "(1, 2, -2)": 2,
+  "(1, 2, -1)": 3,
+  "(1, 2, 0)": 4,
+  "(1, 2, 1)": 3,
+  "(1, 2, 2)": 2,
+  "(1, 2, 3)": 1,
+  "(2, -2, -2)": 2,
+  "(2, -2, -1)": 2,
+  "(2, -2, 0)": 2,
+  "(2, -2, 1)": 2,
+  "(2, -2, 2)": 2,
+  "(2, 0, -2)": 2,
+  "(2, 0, -1)": 2,
+  "(2, 0, 0)": 2,
+  "(2, 0, 1)": 2,
+  "(2, 0, 2)": 2,
+  "(2, 2, -2)": 2,
+  "(2, 2, -1)": 2,
+  "(2, 2, 0)": 2,
+  "(2, 2, 1)": 2,
+  "(2, 2, 2)": 2,
+  "(3, 0, -3)": 1,
+  "(3, 0, -2)": 2,
+  "(3, 0, -1)": 3,
+  "(3, 0, 0)": 4,
+  "(3, 0, 1)": 3,
+  "(3, 0, 2)": 2,
+  "(3, 0, 3)": 1,
+  "(4, -2, 0)": 1,
+  "(4, 0, 0)": 1,
+  "(4, 2, 0)": 1
+ },
+ "4_classes": {
+  "-6": {
+   "count": 5,
+   "members": {
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a": 1,
+    "leptoquark: one of the twelve that would turn a quark into a lepton": 1,
+    "mirror of e (copy 1)": 1,
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shap": 1,
+    "u(first colour) (copy 4)": 1
+   }
+  },
+  "-5": {
+   "count": 6,
+   "members": {
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a": 1,
+    "e^c (copy 4)": 1,
+    "mirror of e (copy 2)": 1,
+    "mirror of u^c(first colour) (copy 1)": 1,
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shap": 1,
+    "u(first colour) (copy 3)": 1
+   }
+  },
+  "-4": {
+   "count": 15,
+   "members": {
+    "carriers: colour carrier (one of colour's eight)": 1,
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a": 3,
+    "e^c (copy 3)": 1,
+    "leptoquark: one of the twelve that would turn a quark into a lepton": 1,
+    "mirror of d(third anticolour) (copy 1)": 1,
+    "mirror of d^c(first colour) (copy 1)": 1,
+    "mirror of e (copy 3)": 1,
+    "mirror of u^c(first colour) (copy 2)": 1,
+    "nu^c (copy 4)": 1,
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shap": 1,
+    "u(first colour) (copy 2)": 1,
+    "u(second colour) (copy 4)": 1,
+    "weakpair: in a weak pair with hypercharge plus a half, outside the cop": 1
+   }
+  },
+  "-3": {
+   "count": 20,
+   "members": {
+    "carriers: weak carrier (one of weak's three)": 1,
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a": 2,
+    "d(first colour) (copy 4)": 1,
+    "d^c(third anticolour) (copy 4)": 1,
+    "e^c (copy 2)": 1,
+    "leptoquark: one of the twelve that would turn a quark into a lepton": 1,
+    "mirror of d(third anticolour) (copy 2)": 1,
+    "mirror of d^c(first colour) (copy 2)": 1,
+    "mirror of e (copy 4)": 1,
+    "mirror of nu (copy 1)": 1,
+    "mirror of u^c(first colour) (copy 3)": 1,
+    "mirror of u^c(second colour) (copy 1)": 1,
+    "nocharge: no charge under colour, weak or hypercharge; one of the twel": 1,
+    "nu^c (copy 3)": 1,
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shap": 1,
+    "u(first colour) (copy 1)": 1,
+    "u(second colour) (copy 3)": 1,
+    "weakpair: in a weak pair with hypercharge minus a half, outside the co": 1,
+    "weakpair: in a weak pair with hypercharge plus a half, outside the cop": 1
+   }
+  },
+  "-2": {
+   "count": 30,
+   "members": {
+    "carriers: colour carrier (one of colour's eight)": 2,
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a": 4,
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus ": 1,
+    "d(first colour) (copy 3)": 1,
+    "d^c(third anticolour) (copy 3)": 1,
+    "e^c (copy 1)": 1,
+    "leptoquark: one of the twelve that would turn a quark into a lepton": 1,
+    "mirror of d(second anticolour) (copy 1)": 1,
+    "mirror of d(third anticolour) (copy 3)": 1,
+    "mirror of d^c(first colour) (copy 3)": 1,
+    "mirror of d^c(second colour) (copy 1)": 1,
+    "mirror of nu (copy 2)": 1,
+    "mirror of u^c(first colour) (copy 4)": 1,
+    "mirror of u^c(second colour) (copy 2)": 1,
+    "nocharge: no charge under colour, weak or hypercharge; one of the twel": 2,
+    "nu^c (copy 2)": 1,
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shap": 3,
+    "u(second colour) (copy 2)": 1,
+    "u(third colour) (copy 4)": 1,
+    "u^c(third anticolour) (copy 4)": 1,
+    "weakpair: in a weak pair with hypercharge minus a half, outside the co": 1,
+    "weakpair: in a weak pair with hypercharge plus a half, outside the cop": 2
+   }
+  },
+  "-1": {
+   "count": 30,
+   "members": {
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a": 2,
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus ": 1,
+    "d(first colour) (copy 2)": 1,
+    "d(second colour) (copy 4)": 1,
+    "d^c(second anticolour) (copy 4)": 1,
+    "d^c(third anticolour) (copy 2)": 1,
+    "leptoquark: one of the twelve that would turn a quark into a lepton": 2,
+    "mirror of d(second anticolour) (copy 2)": 1,
+    "mirror of d(third anticolour) (copy 4)": 1,
+    "mirror of d^c(first colour) (copy 4)": 1,
+    "mirror of d^c(second colour) (copy 2)": 1,
+    "mirror of nu (copy 3)": 1,
+    "mirror of u(third anticolour) (copy 1)": 1,
+    "mirror of u^c(second colour) (copy 3)": 1,
+    "mirror of u^c(third colour) (copy 1)": 1,
+    "nocharge: no charge under colour, weak or hypercharge; one of the twel": 3,
+    "nu^c (copy 1)": 1,
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shap": 2,
+    "u(second colour) (copy 1)": 1,
+    "u(third colour) (copy 3)": 1,
+    "u^c(third anticolour) (copy 3)": 1,
+    "weakpair: in a weak pair with hypercharge minus a half, outside the co": 2,
+    "weakpair: in a weak pair with hypercharge plus a half, outside the cop": 2
+   }
+  },
+  "0": {
+   "count": 28,
+   "members": {
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a": 3,
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus ": 3,
+    "d(first colour) (copy 1)": 1,
+    "d(second colour) (copy 3)": 1,
+    "d^c(second anticolour) (copy 3)": 1,
+    "d^c(third anticolour) (copy 1)": 1,
+    "mirror of d(first anticolour) (copy 1)": 1,
+    "mirror of d(second anticolour) (copy 3)": 1,
+    "mirror of d^c(second colour) (copy 3)": 1,
+    "mirror of d^c(third colour) (copy 1)": 1,
+    "mirror of nu (copy 4)": 1,
+    "mirror of u(third anticolour) (copy 2)": 1,
+    "mirror of u^c(second colour) (copy 4)": 1,
+    "mirror of u^c(third colour) (copy 2)": 1,
+    "nu (copy 4)": 1,
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shap": 2,
+    "u(third colour) (copy 2)": 1,
+    "u^c(second anticolour) (copy 4)": 1,
+    "u^c(third anticolour) (copy 2)": 1,
+    "weakpair: in a weak pair with hypercharge minus a half, outside the co": 2,
+    "weakpair: in a weak pair with hypercharge plus a half, outside the cop": 2
+   }
+  },
+  "1": {
+   "count": 30,
+   "members": {
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a": 1,
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus ": 2,
+    "d(second colour) (copy 2)": 1,
+    "d(third colour) (copy 4)": 1,
+    "d^c(first anticolour) (copy 4)": 1,
+    "d^c(second anticolour) (copy 2)": 1,
+    "leptoquark: one of the twelve that would turn a quark into a lepton": 2,
+    "mirror of d(first anticolour) (copy 2)": 1,
+    "mirror of d(second anticolour) (copy 4)": 1,
+    "mirror of d^c(second colour) (copy 4)": 1,
+    "mirror of d^c(third colour) (copy 2)": 1,
+    "mirror of nu^c (copy 1)": 1,
+    "mirror of u(second anticolour) (copy 1)": 1,
+    "mirror of u(third anticolour) (copy 3)": 1,
+    "mirror of u^c(third colour) (copy 3)": 1,
+    "nocharge: no charge under colour, weak or hypercharge; one of the twel": 3,
+    "nu (copy 3)": 1,
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shap": 2,
+    "u(third colour) (copy 1)": 1,
+    "u^c(second anticolour) (copy 3)": 1,
+    "u^c(third anticolour) (copy 1)": 1,
+    "weakpair: in a weak pair with hypercharge minus a half, outside the co": 2,
+    "weakpair: in a weak pair with hypercharge plus a half, outside the cop": 2
+   }
+  },
+  "2": {
+   "count": 30,
+   "members": {
+    "carriers: colour carrier (one of colour's eight)": 2,
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a": 1,
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus ": 4,
+    "d(second colour) (copy 1)": 1,
+    "d(third colour) (copy 3)": 1,
+    "d^c(first anticolour) (copy 3)": 1,
+    "d^c(second anticolour) (copy 1)": 1,
+    "leptoquark: one of the twelve that would turn a quark into a lepton": 1,
+    "mirror of d(first anticolour) (copy 3)": 1,
+    "mirror of d^c(third colour) (copy 3)": 1,
+    "mirror of e^c (copy 1)": 1,
+    "mirror of nu^c (copy 2)": 1,
+    "mirror of u(second anticolour) (copy 2)": 1,
+    "mirror of u(third anticolour) (copy 4)": 1,
+    "mirror of u^c(third colour) (copy 4)": 1,
+    "nocharge: no charge under colour, weak or hypercharge; one of the twel": 2,
+    "nu (copy 2)": 1,
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shap": 3,
+    "u^c(first anticolour) (copy 4)": 1,
+    "u^c(second anticolour) (copy 2)": 1,
+    "weakpair: in a weak pair with hypercharge minus a half, outside the co": 2,
+    "weakpair: in a weak pair with hypercharge plus a half, outside the cop": 1
+   }
+  },
+  "3": {
+   "count": 20,
+   "members": {
+    "carriers: weak carrier (one of weak's three)": 1,
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus ": 2,
+    "d(third colour) (copy 2)": 1,
+    "d^c(first anticolour) (copy 2)": 1,
+    "e (copy 4)": 1,
+    "leptoquark: one of the twelve that would turn a quark into a lepton": 1,
+    "mirror of d(first anticolour) (copy 4)": 1,
+    "mirror of d^c(third colour) (copy 4)": 1,
+    "mirror of e^c (copy 2)": 1,
+    "mirror of nu^c (copy 3)": 1,
+    "mirror of u(first anticolour) (copy 1)": 1,
+    "mirror of u(second anticolour) (copy 3)": 1,
+    "nocharge: no charge under colour, weak or hypercharge; one of the twel": 1,
+    "nu (copy 1)": 1,
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shap": 1,
+    "u^c(first anticolour) (copy 3)": 1,
+    "u^c(second anticolour) (copy 1)": 1,
+    "weakpair: in a weak pair with hypercharge minus a half, outside the co": 1,
+    "weakpair: in a weak pair with hypercharge plus a half, outside the cop": 1
+   }
+  },
+  "4": {
+   "count": 15,
+   "members": {
+    "carriers: colour carrier (one of colour's eight)": 1,
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus ": 3,
+    "d(third colour) (copy 1)": 1,
+    "d^c(first anticolour) (copy 1)": 1,
+    "e (copy 3)": 1,
+    "leptoquark: one of the twelve that would turn a quark into a lepton": 1,
+    "mirror of e^c (copy 3)": 1,
+    "mirror of nu^c (copy 4)": 1,
+    "mirror of u(first anticolour) (copy 2)": 1,
+    "mirror of u(second anticolour) (copy 4)": 1,
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shap": 1,
+    "u^c(first anticolour) (copy 2)": 1,
+    "weakpair: in a weak pair with hypercharge minus a half, outside the co": 1
+   }
+  },
+  "5": {
+   "count": 6,
+   "members": {
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus ": 1,
+    "e (copy 2)": 1,
+    "mirror of e^c (copy 4)": 1,
+    "mirror of u(first anticolour) (copy 3)": 1,
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shap": 1,
+    "u^c(first anticolour) (copy 1)": 1
+   }
+  },
+  "6": {
+   "count": 5,
+   "members": {
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus ": 1,
+    "e (copy 1)": 1,
+    "leptoquark: one of the twelve that would turn a quark into a lepton": 1,
+    "mirror of u(first anticolour) (copy 4)": 1,
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shap": 1
+   }
+  }
+ },
+ "4_class_counts": [
+  5,
+  6,
+  15,
+  20,
+  30,
+  30,
+  28,
+  30,
+  30,
+  20,
+  15,
+  6,
+  5
+ ],
+ "4_own_numbers_(frames - copy rung, same in all 4 copies?)": {
+  "d first colour": [
+   -1
+  ],
+  "d second colour": [
+   1
+  ],
+  "d third colour": [
+   3
+  ],
+  "d^c first anticolour": [
+   3
+  ],
+  "d^c second anticolour": [
+   1
+  ],
+  "d^c third anticolour": [
+   -1
+  ],
+  "e ": [
+   5
+  ],
+  "e^c ": [
+   -3
+  ],
+  "nu ": [
+   2
+  ],
+  "nu^c ": [
+   -2
+  ],
+  "u first colour": [
+   -4
+  ],
+  "u second colour": [
+   -2
+  ],
+  "u third colour": [
+   0
+  ],
+  "u^c first anticolour": [
+   4
+  ],
+  "u^c second anticolour": [
+   2
+  ],
+  "u^c third anticolour": [
+   0
+  ]
+ },
+ "4_travels_with_across_copies": {
+  "d first colour": {
+   "frames_in_copy1": 0,
+   "copy 2 same frames": [
+    "u third colour",
+    "u^c third anticolour"
+   ],
+   "copy 3 same frames": [
+    "d second colour",
+    "d^c second anticolour"
+   ],
+   "copy 4 same frames": [
+    "nu ",
+    "u^c second anticolour"
+   ]
+  },
+  "d second colour": {
+   "frames_in_copy1": 2,
+   "copy 2 same frames": [
+    "nu ",
+    "u^c second anticolour"
+   ],
+   "copy 3 same frames": [
+    "d third colour",
+    "d^c first anticolour"
+   ],
+   "copy 4 same frames": [
+    "u^c first anticolour"
+   ]
+  },
+  "d third colour": {
+   "frames_in_copy1": 4,
+   "copy 2 same frames": [
+    "u^c first anticolour"
+   ],
+   "copy 3 same frames": [
+    "e "
+   ],
+   "copy 4 same frames": []
+  },
+  "d^c first anticolour": {
+   "frames_in_copy1": 4,
+   "copy 2 same frames": [
+    "u^c first anticolour"
+   ],
+   "copy 3 same frames": [
+    "e "
+   ],
+   "copy 4 same frames": []
+  },
+  "d^c second anticolour": {
+   "frames_in_copy1": 2,
+   "copy 2 same frames": [
+    "nu ",
+    "u^c second anticolour"
+   ],
+   "copy 3 same frames": [
+    "d third colour",
+    "d^c first anticolour"
+   ],
+   "copy 4 same frames": [
+    "u^c first anticolour"
+   ]
+  },
+  "d^c third anticolour": {
+   "frames_in_copy1": 0,
+   "copy 2 same frames": [
+    "u third colour",
+    "u^c third anticolour"
+   ],
+   "copy 3 same frames": [
+    "d second colour",
+    "d^c second anticolour"
+   ],
+   "copy 4 same frames": [
+    "nu ",
+    "u^c second anticolour"
+   ]
+  },
+  "e ": {
+   "frames_in_copy1": 6,
+   "copy 2 same frames": [],
+   "copy 3 same frames": [],
+   "copy 4 same frames": []
+  },
+  "e^c ": {
+   "frames_in_copy1": -2,
+   "copy 2 same frames": [
+    "nu^c ",
+    "u second colour"
+   ],
+   "copy 3 same frames": [
+    "d first colour",
+    "d^c third anticolour"
+   ],
+   "copy 4 same frames": [
+    "u third colour",
+    "u^c third anticolour"
+   ]
+  },
+  "nu ": {
+   "frames_in_copy1": 3,
+   "copy 2 same frames": [
+    "d third colour",
+    "d^c first anticolour"
+   ],
+   "copy 3 same frames": [
+    "u^c first anticolour"
+   ],
+   "copy 4 same frames": [
+    "e "
+   ]
+  },
+  "nu^c ": {
+   "frames_in_copy1": -1,
+   "copy 2 same frames": [
+    "d first colour",
+    "d^c third anticolour"
+   ],
+   "copy 3 same frames": [
+    "u third colour",
+    "u^c third anticolour"
+   ],
+   "copy 4 same frames": [
+    "d second colour",
+    "d^c second anticolour"
+   ]
+  },
+  "u first colour": {
+   "frames_in_copy1": -3,
+   "copy 2 same frames": [
+    "e^c "
+   ],
+   "copy 3 same frames": [
+    "nu^c ",
+    "u second colour"
+   ],
+   "copy 4 same frames": [
+    "d first colour",
+    "d^c third anticolour"
+   ]
+  },
+  "u second colour": {
+   "frames_in_copy1": -1,
+   "copy 2 same frames": [
+    "d first colour",
+    "d^c third anticolour"
+   ],
+   "copy 3 same frames": [
+    "u third colour",
+    "u^c third anticolour"
+   ],
+   "copy 4 same frames": [
+    "d second colour",
+    "d^c second anticolour"
+   ]
+  },
+  "u third colour": {
+   "frames_in_copy1": 1,
+   "copy 2 same frames": [
+    "d second colour",
+    "d^c second anticolour"
+   ],
+   "copy 3 same frames": [
+    "nu ",
+    "u^c second anticolour"
+   ],
+   "copy 4 same frames": [
+    "d third colour",
+    "d^c first anticolour"
+   ]
+  },
+  "u^c first anticolour": {
+   "frames_in_copy1": 5,
+   "copy 2 same frames": [
+    "e "
+   ],
+   "copy 3 same frames": [],
+   "copy 4 same frames": []
+  },
+  "u^c second anticolour": {
+   "frames_in_copy1": 3,
+   "copy 2 same frames": [
+    "d third colour",
+    "d^c first anticolour"
+   ],
+   "copy 3 same frames": [
+    "u^c first anticolour"
+   ],
+   "copy 4 same frames": [
+    "e "
+   ]
+  },
+  "u^c third anticolour": {
+   "frames_in_copy1": 1,
+   "copy 2 same frames": [
+    "d second colour",
+    "d^c second anticolour"
+   ],
+   "copy 3 same frames": [
+    "nu ",
+    "u^c second anticolour"
+   ],
+   "copy 4 same frames": [
+    "d third colour",
+    "d^c first anticolour"
+   ]
+  }
+ },
+ "4_rule_copy_k_member_with_own_number_n+k-1_travels_with_copy1_member_of_own_n": {
+  "2": true,
+  "3": true,
+  "4": true
+ },
+ "4_partners_count": {
+  "d first colour": {
+   "2": 2,
+   "3": 2,
+   "4": 2
+  },
+  "d second colour": {
+   "2": 2,
+   "3": 2,
+   "4": 1
+  },
+  "d third colour": {
+   "2": 1,
+   "3": 1,
+   "4": 0
+  },
+  "d^c first anticolour": {
+   "2": 1,
+   "3": 1,
+   "4": 0
+  },
+  "d^c second anticolour": {
+   "2": 2,
+   "3": 2,
+   "4": 1
+  },
+  "d^c third anticolour": {
+   "2": 2,
+   "3": 2,
+   "4": 2
+  },
+  "e ": {
+   "2": 0,
+   "3": 0,
+   "4": 0
+  },
+  "e^c ": {
+   "2": 2,
+   "3": 2,
+   "4": 2
+  },
+  "nu ": {
+   "2": 2,
+   "3": 1,
+   "4": 1
+  },
+  "nu^c ": {
+   "2": 2,
+   "3": 2,
+   "4": 2
+  },
+  "u first colour": {
+   "2": 1,
+   "3": 2,
+   "4": 2
+  },
+  "u second colour": {
+   "2": 2,
+   "3": 2,
+   "4": 2
+  },
+  "u third colour": {
+   "2": 2,
+   "3": 2,
+   "4": 2
+  },
+  "u^c first anticolour": {
+   "2": 1,
+   "3": 0,
+   "4": 0
+  },
+  "u^c second anticolour": {
+   "2": 2,
+   "3": 1,
+   "4": 1
+  },
+  "u^c third anticolour": {
+   "2": 2,
+   "3": 2,
+   "4": 2
+  }
+ },
+ "4_copy_by_class": {
+  "-6": {
+   "4": 1
+  },
+  "-5": {
+   "4": 1,
+   "3": 1
+  },
+  "-4": {
+   "2": 1,
+   "4": 2,
+   "3": 1
+  },
+  "-3": {
+   "1": 1,
+   "2": 1,
+   "4": 2,
+   "3": 2
+  },
+  "-2": {
+   "1": 1,
+   "2": 2,
+   "4": 2,
+   "3": 2
+  },
+  "-1": {
+   "1": 2,
+   "2": 2,
+   "4": 2,
+   "3": 2
+  },
+  "0": {
+   "1": 2,
+   "2": 2,
+   "4": 2,
+   "3": 2
+  },
+  "1": {
+   "1": 2,
+   "2": 2,
+   "4": 2,
+   "3": 2
+  },
+  "2": {
+   "1": 2,
+   "2": 2,
+   "4": 1,
+   "3": 2
+  },
+  "3": {
+   "1": 2,
+   "2": 2,
+   "4": 1,
+   "3": 1
+  },
+  "4": {
+   "1": 2,
+   "2": 1,
+   "3": 1
+  },
+  "5": {
+   "1": 1,
+   "2": 1
+  },
+  "6": {
+   "1": 1
+  }
+ },
+ "5_carrier_hops": {
+  "1->2": {
+   "carrier_root_index": 99,
+   "copy_a + carrier = copy_b, all 16": true,
+   "pair(member, carrier) = -1 all 16 (a meeting)": true,
+   "same-named member lands on same-named": true,
+   "carrier square": 2,
+   "E9 root (carrier,-1): E9 square 2": true,
+   "carrier hub level, frames-a-day pairing of carrier with T": [
+    0,
+    -1
+   ]
+  },
+  "1->3": {
+   "carrier_root_index": 184,
+   "copy_a + carrier = copy_b, all 16": true,
+   "pair(member, carrier) = -1 all 16 (a meeting)": true,
+   "same-named member lands on same-named": true,
+   "carrier square": 2,
+   "E9 root (carrier,-1): E9 square 2": true,
+   "carrier hub level, frames-a-day pairing of carrier with T": [
+    0,
+    -2
+   ]
+  },
+  "1->4": {
+   "carrier_root_index": 128,
+   "copy_a + carrier = copy_b, all 16": true,
+   "pair(member, carrier) = -1 all 16 (a meeting)": true,
+   "same-named member lands on same-named": true,
+   "carrier square": 2,
+   "E9 root (carrier,-1): E9 square 2": true,
+   "carrier hub level, frames-a-day pairing of carrier with T": [
+    -6,
+    -3
+   ]
+  },
+  "2->1": {
+   "carrier_root_index": 98,
+   "copy_a + carrier = copy_b, all 16": true,
+   "pair(member, carrier) = -1 all 16 (a meeting)": true,
+   "same-named member lands on same-named": true,
+   "carrier square": 2,
+   "E9 root (carrier,-1): E9 square 2": true,
+   "carrier hub level, frames-a-day pairing of carrier with T": [
+    0,
+    1
+   ]
+  },
+  "2->3": {
+   "carrier_root_index": 183,
+   "copy_a + carrier = copy_b, all 16": true,
+   "pair(member, carrier) = -1 all 16 (a meeting)": true,
+   "same-named member lands on same-named": true,
+   "carrier square": 2,
+   "E9 root (carrier,-1): E9 square 2": true,
+   "carrier hub level, frames-a-day pairing of carrier with T": [
+    0,
+    -1
+   ]
+  },
+  "2->4": {
+   "carrier_root_index": 127,
+   "copy_a + carrier = copy_b, all 16": true,
+   "pair(member, carrier) = -1 all 16 (a meeting)": true,
+   "same-named member lands on same-named": true,
+   "carrier square": 2,
+   "E9 root (carrier,-1): E9 square 2": true,
+   "carrier hub level, frames-a-day pairing of carrier with T": [
+    -6,
+    -2
+   ]
+  },
+  "3->1": {
+   "carrier_root_index": 181,
+   "copy_a + carrier = copy_b, all 16": true,
+   "pair(member, carrier) = -1 all 16 (a meeting)": true,
+   "same-named member lands on same-named": true,
+   "carrier square": 2,
+   "E9 root (carrier,-1): E9 square 2": true,
+   "carrier hub level, frames-a-day pairing of carrier with T": [
+    0,
+    2
+   ]
+  },
+  "3->2": {
+   "carrier_root_index": 182,
+   "copy_a + carrier = copy_b, all 16": true,
+   "pair(member, carrier) = -1 all 16 (a meeting)": true,
+   "same-named member lands on same-named": true,
+   "carrier square": 2,
+   "E9 root (carrier,-1): E9 square 2": true,
+   "carrier hub level, frames-a-day pairing of carrier with T": [
+    0,
+    1
+   ]
+  },
+  "3->4": {
+   "carrier_root_index": 126,
+   "copy_a + carrier = copy_b, all 16": true,
+   "pair(member, carrier) = -1 all 16 (a meeting)": true,
+   "same-named member lands on same-named": true,
+   "carrier square": 2,
+   "E9 root (carrier,-1): E9 square 2": true,
+   "carrier hub level, frames-a-day pairing of carrier with T": [
+    -6,
+    -1
+   ]
+  },
+  "4->1": {
+   "carrier_root_index": 237,
+   "copy_a + carrier = copy_b, all 16": true,
+   "pair(member, carrier) = -1 all 16 (a meeting)": true,
+   "same-named member lands on same-named": true,
+   "carrier square": 2,
+   "E9 root (carrier,-1): E9 square 2": true,
+   "carrier hub level, frames-a-day pairing of carrier with T": [
+    6,
+    3
+   ]
+  },
+  "4->2": {
+   "carrier_root_index": 238,
+   "copy_a + carrier = copy_b, all 16": true,
+   "pair(member, carrier) = -1 all 16 (a meeting)": true,
+   "same-named member lands on same-named": true,
+   "carrier square": 2,
+   "E9 root (carrier,-1): E9 square 2": true,
+   "carrier hub level, frames-a-day pairing of carrier with T": [
+    6,
+    2
+   ]
+  },
+  "4->3": {
+   "carrier_root_index": 239,
+   "copy_a + carrier = copy_b, all 16": true,
+   "pair(member, carrier) = -1 all 16 (a meeting)": true,
+   "same-named member lands on same-named": true,
+   "carrier square": 2,
+   "E9 root (carrier,-1): E9 square 2": true,
+   "carrier hub level, frames-a-day pairing of carrier with T": [
+    6,
+    1
+   ]
+  }
+ },
+ "5_stack": {
+  "difference (m2,n) - (m1,n+1) in (E8 part, frame)": "carrier, -1 (E8 part is the carrier root for all 16 members)",
+  "hop (carrier,+1) sends (m1,n) to (m2,n+1)": "mirror_ofPair: (m1 - pair*c, n - pair*1) with pair=-1 -> (m1+c, n+1) = (m2, n+1)",
+  "mirror (carrier,-1) sends (m1,n+1) to (m2,n)": "same formula with frame step -1: (m1+c, (n+1)-1)",
+  "E8 part of the carrier of 1->2 (node coefficients)": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0
+  ]
+ },
+ "5_R_steps": {
+  "frame offset of copy j after t R-steps": {
+   "1": [
+    1,
+    0,
+    -1,
+    -2
+   ],
+   "2": [
+    2,
+    0,
+    -2,
+    -4
+   ],
+   "3": [
+    3,
+    0,
+    -3,
+    -6
+   ]
+  },
+  "gaps between neighbouring copies after one R-step": [
+   1,
+   1,
+   1
+  ],
+  "every member of copy j has the same R-frames (the copy rung)": false,
+  "R frames of the 16 of each copy": {
+   "1": [
+    -1,
+    1,
+    3
+   ],
+   "2": [
+    -2,
+    0,
+    2
+   ],
+   "3": [
+    -3,
+    -1,
+    1
+   ],
+   "4": [
+    -4,
+    -2,
+    0
+   ]
+  },
+  "R frames of the 16 of each mirror copy": {
+   "1": [
+    -3,
+    -1,
+    1
+   ],
+   "2": [
+    -2,
+    0,
+    2
+   ],
+   "3": [
+    -1,
+    1,
+    3
+   ],
+   "4": [
+    0,
+    2,
+    4
+   ]
+  }
+ },
+ "5_carrier_contributions_(C,K,R)": {
+  "1->2": [
+   0,
+   0,
+   -1
+  ],
+  "1->3": [
+   0,
+   0,
+   -2
+  ],
+  "1->4": [
+   0,
+   0,
+   -3
+  ],
+  "2->1": [
+   0,
+   0,
+   1
+  ],
+  "2->3": [
+   0,
+   0,
+   -1
+  ],
+  "2->4": [
+   0,
+   0,
+   -2
+  ],
+  "3->1": [
+   0,
+   0,
+   2
+  ],
+  "3->2": [
+   0,
+   0,
+   1
+  ],
+  "3->4": [
+   0,
+   0,
+   -1
+  ],
+  "4->1": [
+   0,
+   0,
+   3
+  ],
+  "4->2": [
+   0,
+   0,
+   2
+  ],
+  "4->3": [
+   0,
+   0,
+   1
+  ]
+ },
+ "6_atlas_sets": {
+  "straight strings (68 expected)": 68,
+  "node 6 once or first three storeys (104 expected)": 104
+ },
+ "6_in_step": {
+  "rest under day (28)": {
+   "count": 28,
+   "by_group": {
+    "matter": 16,
+    "coltrip": 6,
+    "slab5": 2,
+    "weakpair": 4
+   },
+   "by_copy": {
+    "(1, True)": 2,
+    "(2, True)": 2,
+    "(4, False)": 2,
+    "(2, False)": 2,
+    "(4, True)": 2,
+    "(1, False)": 2,
+    "(3, False)": 2,
+    "(3, True)": 2
+   },
+   "in the 68": 6,
+   "in the 104": 12,
+   "names": [
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #137",
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #194",
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #113",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #171",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #228",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #84",
+    "d(first colour) copy 1",
+    "d(second colour) copy 3",
+    "d^c(second anticolour) copy 3",
+    "d^c(third anticolour) copy 1",
+    "mirror of d(first anticolour) copy 1",
+    "mirror of d(second anticolour) copy 3",
+    "mirror of d^c(second colour) copy 3",
+    "mirror of d^c(third colour) copy 1",
+    "mirror of nu copy 4",
+    "mirror of u(third anticolour) copy 2",
+    "mirror of u^c(second colour) copy 4",
+    "mirror of u^c(third colour) copy 2",
+    "nu copy 4",
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour #34",
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, second anticolour #25",
+    "u(third colour) copy 2",
+    "u^c(second anticolour) copy 4",
+    "u^c(third anticolour) copy 2",
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #212",
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #75",
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #122",
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #153"
+   ]
+  },
+  "C+K=0 (charge and colour cancel)": {
+   "count": 60,
+   "by_group": {
+    "nocharge": 12,
+    "slab5": 4,
+    "matter": 32,
+    "weakpair": 12
+   },
+   "by_copy": {
+    "(2, True)": 4,
+    "(4, False)": 4,
+    "(2, False)": 4,
+    "(3, True)": 4,
+    "(4, True)": 4,
+    "(1, True)": 4,
+    "(1, False)": 4,
+    "(3, False)": 4
+   },
+   "in the 68": 20,
+   "in the 104": 24,
+   "names": "see by_group"
+  },
+  "C+R=0 (charge and copy cancel)": {
+   "count": 42,
+   "by_group": {
+    "matter": 20,
+    "carriers": 6,
+    "slab5": 6,
+    "coltrip": 6,
+    "weakpair": 4
+   },
+   "by_copy": {
+    "(3, False)": 6,
+    "(3, True)": 6,
+    "(4, False)": 4,
+    "(4, True)": 4
+   },
+   "in the 68": 14,
+   "in the 104": 18,
+   "names": "see by_group"
+  },
+  "K+R=0 (colour and copy cancel)": {
+   "count": 42,
+   "by_group": {
+    "matter": 22,
+    "coltrip": 4,
+    "slab5": 6,
+    "carriers": 2,
+    "weakpair": 4,
+    "leptoquark": 4
+   },
+   "by_copy": {
+    "(4, True)": 6,
+    "(2, True)": 5,
+    "(4, False)": 6,
+    "(2, False)": 5
+   },
+   "in the 68": 10,
+   "in the 104": 12,
+   "names": "see by_group"
+  },
+  "C=K=R=0 (each part alone at rest)": {
+   "count": 4,
+   "by_group": {
+    "matter": 2,
+    "weakpair": 2
+   },
+   "by_copy": {
+    "(4, True)": 1,
+    "(4, False)": 1
+   },
+   "in the 68": 0,
+   "in the 104": 0,
+   "names": [
+    "mirror of nu copy 4",
+    "nu copy 4",
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #212",
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #153"
+   ]
+  },
+  "C=0 and K=0": {
+   "count": 40,
+   "by_group": {
+    "nocharge": 12,
+    "matter": 16,
+    "weakpair": 12
+   },
+   "by_copy": {
+    "(2, True)": 2,
+    "(4, False)": 2,
+    "(2, False)": 2,
+    "(4, True)": 2,
+    "(1, True)": 2,
+    "(1, False)": 2,
+    "(3, True)": 2,
+    "(3, False)": 2
+   },
+   "in the 68": 12,
+   "in the 104": 12,
+   "names": "see by_group"
+  },
+  "C=0 and R=0": {
+   "count": 10,
+   "by_group": {
+    "carriers": 6,
+    "weakpair": 2,
+    "matter": 2
+   },
+   "by_copy": {
+    "(4, True)": 1,
+    "(4, False)": 1
+   },
+   "in the 68": 6,
+   "in the 104": 6,
+   "names": [
+    "carrier: colour carrier [] #0",
+    "carrier: colour carrier [] #1",
+    "carrier: colour carrier [] #4",
+    "carrier: colour carrier [] #5",
+    "carrier: colour carrier [] #6",
+    "carrier: colour carrier [] #7",
+    "mirror of nu copy 4",
+    "nu copy 4",
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #212",
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #153"
+   ]
+  },
+  "K=0 and R=0": {
+   "count": 26,
+   "by_group": {
+    "coltrip": 2,
+    "carriers": 2,
+    "matter": 14,
+    "weakpair": 4,
+    "leptoquark": 4
+   },
+   "by_copy": {
+    "(2, True)": 4,
+    "(4, True)": 3,
+    "(2, False)": 4,
+    "(4, False)": 3
+   },
+   "in the 68": 8,
+   "in the 104": 10,
+   "names": [
+    "carrier: weak carrier [] #2",
+    "carrier: weak carrier [] #3",
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #199",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #166",
+    "d(second colour) copy 2",
+    "d^c(second anticolour) copy 4",
+    "e copy 4",
+    "e^c copy 2",
+    "leptoquark: one of the twelve that would turn a quark into a lepton #10",
+    "leptoquark: one of the twelve that would turn a quark into a lepton #12",
+    "leptoquark: one of the twelve that would turn a quark into a lepton #15",
+    "leptoquark: one of the twelve that would turn a quark into a lepton #17",
+    "mirror of d(second anticolour) copy 2",
+    "mirror of d^c(second colour) copy 4",
+    "mirror of e copy 4",
+    "mirror of e^c copy 2",
+    "mirror of nu copy 4",
+    "mirror of u(second anticolour) copy 2",
+    "mirror of u^c(second colour) copy 2",
+    "nu copy 4",
+    "u(second colour) copy 2",
+    "u^c(second anticolour) copy 2",
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #206",
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #212",
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #153",
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #159"
+   ]
+  },
+  "C=K=R (equal contributions)": {
+   "count": 8
+  }
+ },
+ "5_extra": {
+  "R(copy 2 member) - R(copy 1 same member), all 16": [
+   -1
+  ],
+  "day(copy 2 member) - day(copy 1 same member), all 16": [
+   -1
+  ],
+  "C and K of copy 2 member minus copy 1 same member": [
+   [
+    0,
+    0
+   ]
+  ],
+  "R(copy 3 member) - R(copy 1 same member), all 16": [
+   -2
+  ],
+  "day(copy 3 member) - day(copy 1 same member), all 16": [
+   -2
+  ],
+  "C and K of copy 3 member minus copy 1 same member": [
+   [
+    0,
+    0
+   ]
+  ],
+  "R(copy 4 member) - R(copy 1 same member), all 16": [
+   -3
+  ],
+  "day(copy 4 member) - day(copy 1 same member), all 16": [
+   -3
+  ],
+  "C and K of copy 4 member minus copy 1 same member": [
+   [
+    0,
+    0
+   ]
+  ],
+  "mirror of E9 in (carrier,-1) sends (m_a, n+1) to (m_b, n), every pair of copies, every member": true,
+  "R minus the copy rung (place 0 part, 2x)": {
+   "d first colour": [
+    0
+   ],
+   "d second colour": [
+    0
+   ],
+   "d third colour": [
+    0
+   ],
+   "d^c first anticolour": [
+    2
+   ],
+   "d^c second anticolour": [
+    2
+   ],
+   "d^c third anticolour": [
+    2
+   ],
+   "e ": [
+    2
+   ],
+   "e^c ": [
+    0
+   ],
+   "nu ": [
+    2
+   ],
+   "nu^c ": [
+    -2
+   ],
+   "u first colour": [
+    0
+   ],
+   "u second colour": [
+    0
+   ],
+   "u third colour": [
+    0
+   ],
+   "u^c first anticolour": [
+    0
+   ],
+   "u^c second anticolour": [
+    0
+   ],
+   "u^c third anticolour": [
+    0
+   ]
+  },
+  "classes (frames) by copy-1 member own number": null
+ },
+ "3_at_rest_names_under_C_alone": {
+  "carriers": 6,
+  "mirror of nu": 4,
+  "mirror of nu^c": 4,
+  "nocharge": 12,
+  "nu": 4,
+  "nu^c": 4,
+  "weakpair": 12
+ },
+ "3_at_rest_names_under_K_alone": {
+  "carriers": 2,
+  "coltrip": 12,
+  "d(second colour)": 4,
+  "d^c(second anticolour)": 4,
+  "e": 4,
+  "e^c": 4,
+  "leptoquark": 4,
+  "mirror of d(second anticolour)": 4,
+  "mirror of d^c(second colour)": 4,
+  "mirror of e": 4,
+  "mirror of e^c": 4,
+  "mirror of nu": 4,
+  "mirror of nu^c": 4,
+  "mirror of u(second anticolour)": 4,
+  "mirror of u^c(second colour)": 4,
+  "nocharge": 12,
+  "nu": 4,
+  "nu^c": 4,
+  "slab5": 8,
+  "u(second colour)": 4,
+  "u^c(second anticolour)": 4,
+  "weakpair": 24
+ },
+ "3_at_rest_names_under_R_alone": {
+  "carriers": 8,
+  "coltrip": 6,
+  "d(first colour)": 1,
+  "d(second colour)": 1,
+  "d(third colour)": 1,
+  "d^c(first anticolour)": 1,
+  "d^c(second anticolour)": 1,
+  "d^c(third anticolour)": 1,
+  "e": 1,
+  "e^c": 1,
+  "leptoquark": 12,
+  "mirror of d(first anticolour)": 1,
+  "mirror of d(second anticolour)": 1,
+  "mirror of d(third anticolour)": 1,
+  "mirror of d^c(first colour)": 1,
+  "mirror of d^c(second colour)": 1,
+  "mirror of d^c(third colour)": 1,
+  "mirror of e": 1,
+  "mirror of e^c": 1,
+  "mirror of nu": 1,
+  "mirror of u(first anticolour)": 1,
+  "mirror of u(second anticolour)": 1,
+  "mirror of u(third anticolour)": 1,
+  "mirror of u^c(first colour)": 1,
+  "mirror of u^c(second colour)": 1,
+  "mirror of u^c(third colour)": 1,
+  "nu": 1,
+  "u(first colour)": 1,
+  "u(second colour)": 1,
+  "u(third colour)": 1,
+  "u^c(first anticolour)": 1,
+  "u^c(second anticolour)": 1,
+  "u^c(third anticolour)": 1,
+  "weakpair": 4
+ }
+}

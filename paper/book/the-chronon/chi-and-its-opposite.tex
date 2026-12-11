@@ -1,0 +1,80 @@
+\section{A root and its opposite: the same counts, opposite bits, and the two-level state with weights $\alpha$ and $\omega$}\label{chi-and-its-opposite}
+
+In E8 a chronon is a root together with its opposite. We show what this pair shares and where it differs: the same counts and the same shares, opposite bits on the same ticks, and one relative phase, $\pi$, the form of the singlet. We then read the pair as a state of two levels with the shares as weights, and ask how large a Bell test could be on it. The reading is ours; the facts about the bits are not.
+
+\paragraph{The opposite bit}
+A root and its opposite carry bits on the same ticks with opposite signs,
+
+\[g_t(-\chi) = -g_t(\chi) ,\]
+
+and opposite components on every ring; they have the same counts and the same shares. For every integer vector $a$ and every tick, $g_t(-a) = -g_t(a)$, and for each of the four projections of the section `Thirty bits as four waves', $P(-a) = -P(a)$ (Lean \mk{L CRY-1654}). The reflection in $-\chi$ equals the reflection in $\chi$ as a matrix, so the two are one calculation read with a minus, and the day sum of $-\alpha$ is minus that of $\alpha$ (Lean \mk{L CRY-1478}). These are identities of linearity: they hold for any linear map and any linear functional, and use nothing of the tick.
+
+Exactly ten roots have a day sum of size six. For each of them the thirty records (its bit, its opposite's bit) are 24 times $(0, 0)$ and 6 times $(1, -1)$, or 6 times $(-1, 1)$: the shares $\tfrac45$ and $\tfrac15$ (Lean \mk{CRY-1654}). The ten are the five right-handed electrons, whose sum is minus the day vector, and their opposites \mk{CRY-1654}. Since the second entry is minus the first, the record of the pair is one sequence written beside its negative: six bits of one sign and 24 empty ticks.
+
+Going to the opposite shifts every ring's ripple by half a turn at once. So the one relative phase between the outcomes $(+, -)$ and $(-, +)$ is $\pi$, the form of the singlet; nothing fixes the two phases separately (computed exactly \mk{C CRY-1565}; Lean has the sign only \mk{CRY-1654}). The singlet is reached another way too, as the difference channel of the event of two on two chronons, which read through the modem's Hopf square gives $E(a, b) = -\,a\cdot b$ (the section `Bell' \mk{CRY-2006, CRY-2037}).
+
+\paragraph{On a link of E12}
+Laid on a link, a root and its opposite stay of squared length two and stay opposite. For every vector $\alpha$ of E8 with $\langle\alpha, \alpha\rangle = 2$ and all whole $a$, $b$,
+
+\[\langle\alpha + a\,n_i,\ \alpha + a\,n_i\rangle = \langle-\alpha + b\,n_i,\ -\alpha + b\,n_i\rangle = 2, \qquad \langle\alpha + a\,n_i,\ -\alpha + b\,n_i\rangle = -2 ,\]
+
+and their sum $(a + b)\,n_i$ is null and perpendicular to all of E8; with $a$ and $b$ the two day sums the sum is the zero vector. On two different links the product is $-2 - ab$ and the sum has squared length $-2ab$, null only if $a = 0$ or $b = 0$ (Lean \mk{L CRY-1846}). That the two vectors are real roots of E12 is computed, not part of this theorem \mk{CRY-1846}.
+
+\paragraph{The records stay within Bell's bound}
+Take the thirty bits of a root and of its opposite as two records, and shifts in ticks as the settings. For fixed sequences the combination is at most 2 \cite{bell1964}; the two W roots reach 2 and no other root does. By class of counts the values are (computed exactly \mk{C CRY-1565}):
+
+\begin{center}\begin{tabular}{p{0.5\linewidth}lllllll}\hline
+$(E, Q)$ & $(0, 30)$ & $(10, 20)$ & $(14, 16)$ & $(15, 15)$ & $(16, 14)$ & $(18, 12)$ & $(24, 6)$ \\ \hline
+largest value from the records & 2 & 1.667 & 0.333 & 1.000 & 1.067 & 0.800 & 0.200 \\
+\hline\end{tabular}\end{center}
+
+Shifts in ticks as settings are a choice, not the settings of a Bell test. Other candidate pairs, a root and its image under the turn of four, the two members of a weak doublet, give smaller values \mk{CRY-1565}.
+
+\paragraph{A pair, read as a state}
+We now read a $\chi$ and its opposite as a pair, and the shares of its class as the weights of the pair's state. Let $\alpha, \omega \ge 0$ with $\alpha + \omega = 1$, and take on two real two-level systems the state
+
+\[\sqrt\alpha\,|00\rangle + \sqrt\omega\,|11\rangle = \cos\lambda\,|00\rangle + \sin\lambda\,|11\rangle ,\]
+
+with $\lambda$ the half angle of the map at the modem. With settings $a$ and $b$ the correlation is
+
+\[E(a, b) = \cos 2a\cos 2b + C\sin 2a\sin 2b, \qquad C = 2\sqrt{\alpha\omega}, \qquad (\alpha - \omega)^2 + C^2 = 1 ,\]
+
+and for all four settings
+
+\[\big|E(a,b) + E(a,b') + E(a',b) - E(a',b')\big| \le 2\sqrt{1 + 4\alpha\omega} ,\]
+
+with equality at $a = 0$, $a' = \pi/4$, $b = \tfrac12\arctan C$, $b' = -b$. This is a theorem in Lean \mk{L CRY-1655}. No root, tick or bit occurs in it. Since $u = \omega - \alpha = \sin\theta$, the identity $(\alpha - \omega)^2 + C^2 = 1$ says $C = \cos\theta$ \mk{CRY-1583}: the two sides are entangled by $2\sqrt{\alpha\omega}$, the cosine of the latitude on the map at the modem. The largest value of the Clauser, Horne, Shimony and Holt combination,
+
+\[\mathrm{CHSH}_{\max} = 2\sqrt{1 + 4\alpha\omega} ,\]
+
+is reached, and is the Horodeckis' largest value for this state~\cite{horodecki1995}; it is above 2 whenever both weights are non-zero, as Gisin's theorem has it for every entangled pure state~\cite{gisin1991}. It is Tsirelson's bound $2\sqrt2$~\cite{tsirelson1980} at equal shares, $2.749$ for the gluons and $2.561$ for the right-handed electron.
+
+Traced over one side, the state with any relative phase gives the table $\mathrm{diag}(\alpha, \omega)$, with determinant $\alpha\omega = \tfrac14\cos^2\theta$, purity $\alpha^2 + \omega^2$ and entropy $-\alpha\ln\alpha - \omega\ln\omega$ (Lean \mk{L CRY-1324}). This is the Schmidt decomposition of a pure state of two two-level systems, standard mathematics in the letters of the map.
+
+With the shares of the seven classes as weights (Lean for the arithmetic \mk{CRY-1655}):
+
+\begin{center}\begin{tabular}{lllp{0.5\linewidth}}\hline
+$(E, Q)$ & who, in the tick's own labels & $4\alpha\omega$ & $\mathrm{CHSH}_{\max}^2 = 4(1 + 4\alpha\omega)$ \\ \hline
+$(0, 30)$ & the W & 0 & 4 \\
+$(10, 20)$ & the gluons & 8/9 & 68/9 \\
+$(14, 16)$ & quark doublets & 224/225 & 1796/225 \\
+$(15, 15)$ & lepton doublets, the X & 1 & 8 \\
+$(16, 14)$ & right-handed down quarks & 224/225 & 1796/225 \\
+$(18, 12)$ & right-handed up quarks, singlets & 24/25 & 196/25 \\
+$(24, 6)$ & right-handed electrons & 16/25 & 164/25 \\
+\hline\end{tabular}\end{center}
+
+The W, with $\alpha = 0$, has the value 2 and no violation. The joint record of the right-handed electron and its opposite has Schmidt rank 2, with weights $\tfrac45$ and $\tfrac15$, so for it the two-level form is exact as a count: $2\sqrt{1 + 4\cdot\tfrac{4}{25}} = 2.561$. The W's record has rank 2 as well; the other classes have rank 3, and the quark doublets 4, and for those the formula is a lower bound (computed \mk{C CRY-1565}).
+
+\paragraph{Structure and reading}
+The structure is the opposite sign of every bit and of every ring's component, the counts 24 and 6 of the ten roots, the phase $\pi$, and the records' values of at most two. Separately there is a theorem about a given state: its correlation, its entanglement $\cos\theta$ and its largest value $2\sqrt{1 + 4\alpha\omega}$. The reading is that a root and its opposite are a pair with a joint record of two outcomes, and that the shares of a class are the weights of that state \mk{R CRY-1565, CRY-1654}. The state is the hypothesis, not a conclusion: no theorem joins it to the records. The section `Bell' reaches $2\sqrt2$ on the walk's own pair at equal weights \mk{CRY-735}; here the weights are general and come from the counts.
+
+\paragraph{What is put in, and what stays open}
+Put in is the source state of a light pair \mk{CRY-778}. Open are the following.
+\begin{itemize}
+\item The Bell value from the bits and not from a given state: the records never exceed two \mk{CRY-1565}; the singlet of the event of two reaches $2\sqrt2$, with the singlet's law put in at the detector's meeting \mk{CRY-2037, CRY-2058}.
+\item The two phases separately (blank 22), and which of the two outcomes carries $\alpha$ \mk{CRY-1655}.
+\item For classes whose record has three or four outcomes the formula is a lower bound \mk{CRY-1565}.
+\item A largest Bell value that depends on the kind would be a prediction; the violations observed near $2\sqrt2$ are with kinds at equal shares \mk{CRY-1565}.
+\item That the shares of a place are the reduced state of a pair is not shown \mk{CRY-1324}; they are the diagonal of the table of the chronons that visit it, pooled \mk{CRY-2065}.
+\end{itemize}

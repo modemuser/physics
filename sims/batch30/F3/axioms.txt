@@ -1,0 +1,29 @@
+Physics/Matter/OwnTimeIsACharge.lean:179:13: warning: This simp argument is unused:
+  spatial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [frame4_eq, ownTime_shifted]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Physics/Matter/OwnTimeIsACharge.lean:179:33: warning: This simp argument is unused:
+  ownTime_shifted
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [spatial, frame4_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Physics.Attach.Batch30.OwnTimeIsACharge.threeBL_matches_textbook' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.OwnTimeIsACharge.ownTime_is_charges_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.OwnTimeIsACharge.ownTime_is_charges_rat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.OwnTimeIsACharge.ownTime_charge_coeffs_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.OwnTimeIsACharge.witness_ownTime_charges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

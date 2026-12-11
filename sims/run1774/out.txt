@@ -1,0 +1,44 @@
+C1: 240 E8 roots; alpha + n delta has square 2 for every n; delta null and in the kernel
+
+C2 [out from the hub (hub first, closing last)] T9^30 is a pure translation; frames a day over the 240: {-6: 5, -5: 6, -4: 15, -3: 20, -2: 30, -1: 30, 0: 28, 1: 30, 2: 30, 3: 20, 4: 15, 5: 6, 6: 5} sum 0 sum sq 1800 mean |f| 9/4
+C3 [out from the hub (hub first, closing last)] first return offsets {-2: 15, -1: 91, 0: 28, 1: 91, 2: 15} ring lengths {2: 2, 3: 6, 5: 30, 6: 12, 10: 40, 15: 90, 30: 60} exceptions to r=30/gcd, offset=f/gcd: 28 | the 30 with f=+1 are one ring: True
+   one tick moves frames by {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+
+C2 [bipartite F then G] T9^30 is a pure translation; frames a day over the 240: {-6: 5, -5: 6, -4: 15, -3: 20, -2: 30, -1: 30, 0: 28, 1: 30, 2: 30, 3: 20, 4: 15, 5: 6, 6: 5} sum 0 sum sq 1800 mean |f| 9/4
+C3 [bipartite F then G] first return offsets {-2: 15, -1: 91, 0: 28, 1: 91, 2: 15} ring lengths {2: 2, 3: 6, 5: 30, 6: 12, 10: 40, 15: 90, 30: 60} exceptions to r=30/gcd, offset=f/gcd: 28 | the 30 with f=+1 are one ring: True
+   one tick moves frames by {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+
+C2 [tower numbering 1..8 then closing] T9^30 is a pure translation; frames a day over the 240: {-6: 5, -5: 6, -4: 15, -3: 20, -2: 30, -1: 30, 0: 28, 1: 30, 2: 30, 3: 20, 4: 15, 5: 6, 6: 5} sum 0 sum sq 1800 mean |f| 9/4
+C3 [tower numbering 1..8 then closing] first return offsets {-2: 15, -1: 91, 0: 28, 1: 91, 2: 15} ring lengths {2: 2, 3: 6, 5: 30, 6: 12, 10: 40, 15: 90, 30: 60} exceptions to r=30/gcd, offset=f/gcd: 28 | the 30 with f=+1 are one ring: True
+   one tick moves frames by {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+
+C5 four arms of theta found: ((-2, -3, -4, -6, -5, -4, -3, -1), (-2, -2, -3, -4, -3, -2, -1, -1), (0, -1, -1, -2, -2, -2, -1, -1), (0, 0, 0, 0, 0, 0, -1, -1))
+   R(theta at frame 0) = (6, 9, 12, 18, 15, 12, 9, 6, 4) = -theta + 4 delta: True
+   R^2 = 1: True
+   frame change of R over the 240: {-4: 1, -2: 56, 0: 126, 2: 56, 4: 1} equals 2<x,h>: True
+   arms of -h after arms of h = shift by 4h (frame + <x,4h>): True | |4h|^2 = 32
+   theta back after 8 frames: True
+
+C6a orders allowed in GL_8(Z) by cyclotomic degree (<200): [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 18, 20, 21, 24, 28, 30, 36, 40, 42, 60]
+    min degree for 120: 10 | 60: 8 | 30: 6
+
+C6b/c affine ADE: sum m^2, h, sum m^2 / h, |b|^2 of c^h (c = product of all mirrors in index order)
+   A2~: sum m^2 = 3, h = 3, ratio 1, first pure translation at c^2, |b|^2 = 6
+   A3~: sum m^2 = 4, h = 4, ratio 1, first pure translation at c^3, |b|^2 = 12
+   A4~: sum m^2 = 5, h = 5, ratio 1, first pure translation at c^4, |b|^2 = 20
+   A5~: sum m^2 = 6, h = 6, ratio 1, first pure translation at c^5, |b|^2 = 30
+   A7~: sum m^2 = 8, h = 8, ratio 1, first pure translation at c^7, |b|^2 = 56
+   D4~: sum m^2 = 8, h = 6, ratio 4/3, first pure translation at c^2, |b|^2 = 2
+   D5~: sum m^2 = 12, h = 8, ratio 3/2, first pure translation at c^6, |b|^2 = 12
+   D6~: sum m^2 = 16, h = 10, ratio 8/5, first pure translation at c^4, |b|^2 = 4
+   D8~: sum m^2 = 24, h = 14, ratio 12/7, first pure translation at c^6, |b|^2 = 6
+   E6~: sum m^2 = 24, h = 12, ratio 2, first pure translation at c^6, |b|^2 = 6
+   E7~: sum m^2 = 48, h = 18, ratio 8/3, first pure translation at c^12, |b|^2 = 12
+   E8~: sum m^2 = 120, h = 30, ratio 4, first pure translation at c^30, |b|^2 = 30
+
+C7 Gram of delta_1..delta_4 in E12: [[0, -1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, -1], [-1, -1, -1, 0]]
+   D_1: Eichler form with delta_1: True; b = (3, 6, 8, 15, 10, 6, 3, 1), |b|^2 = 30
+   D_2: Eichler form with delta_2: True; b = (3, 6, 8, 15, 10, 6, 3, 1), |b|^2 = 30
+   D_3: Eichler form with delta_3: True; b = (3, 6, 8, 15, 10, 6, 3, 1), |b|^2 = 30
+   D_4: Eichler form with delta_4: True; b = (3, 6, 8, 15, 10, 6, 3, 1), |b|^2 = 30
+   the four b equal: True

@@ -1,0 +1,8 @@
+reader gains g = 2e-03 a tick; ratio of the -w part to the +w part, sizes squared
+  w/g   exp(-2 pi w/g)   whole ticks   halves       thirds       quarters     w over a turn
+  0.5   4.3214e-02   4.9836e-01   4.3212e-02   4.3212e-02   4.3212e-02   1.59e-04
+  1.0   1.8674e-03   2.2733e-01   1.8675e-03   1.8674e-03   1.8674e-03   3.18e-04
+  1.5   8.0700e-05   6.1876e-02   8.0698e-05   8.0699e-05   8.0699e-05   4.77e-04
+  2.0   3.4873e-06   1.5907e-01   3.4871e-06   3.4872e-06   3.4873e-06   6.37e-04
+other gains, thirds, w/g = 1: ratio over the weight: [np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+the readings of a turn at rest: whole ticks [1.+0.j 1.-0.j 1.-0.j]  halves [ 1.+0.j -1.+0.j  1.-0.j -1.+0.j]  thirds [ 1. +0.j    -0.5+0.866j -0.5-0.866j]

@@ -1,0 +1,287 @@
+{
+ "label": "E12 V*",
+ "generic_k": {
+  "commutant_dim": 8,
+  "real_eigs": [
+   [
+    -1.0,
+    1
+   ],
+   [
+    1.0,
+    1
+   ]
+  ],
+  "n_distinct": 8,
+  "max_mult": 1
+ },
+ "k_independent_commutant_dim": 1,
+ "special_k": {
+  "0": {
+   "commutant_dim": 34,
+   "real_eigs": [
+    [
+     1.0,
+     5
+    ],
+    [
+     -1.0,
+     3
+    ]
+   ],
+   "n_distinct": 2,
+   "max_mult": 5
+  },
+  "pi*e0": {
+   "commutant_dim": 20,
+   "real_eigs": [
+    [
+     1.0,
+     1
+    ],
+    [
+     -1.0,
+     1
+    ]
+   ],
+   "n_distinct": 4,
+   "max_mult": 3
+  },
+  "pi*(1..1)": {
+   "commutant_dim": 20,
+   "real_eigs": [
+    [
+     1.0,
+     1
+    ],
+    [
+     -1.0,
+     1
+    ]
+   ],
+   "n_distinct": 4,
+   "max_mult": 3
+  },
+  "2pi*e0": {
+   "commutant_dim": 34,
+   "real_eigs": [
+    [
+     1.0,
+     3
+    ],
+    [
+     -1.0,
+     5
+    ]
+   ],
+   "n_distinct": 2,
+   "max_mult": 5
+  },
+  "0.5*e0": {
+   "commutant_dim": 12,
+   "real_eigs": [
+    [
+     -1.0,
+     1
+    ],
+    [
+     1.0,
+     1
+    ]
+   ],
+   "n_distinct": 6,
+   "max_mult": 2
+  },
+  "0.3(1..1)": {
+   "commutant_dim": 8,
+   "real_eigs": [
+    [
+     -1.0,
+     1
+    ],
+    [
+     1.0,
+     1
+    ]
+   ],
+   "n_distinct": 8,
+   "max_mult": 1
+  },
+  "0.3,0.3,0,0": {
+   "commutant_dim": 8,
+   "real_eigs": [
+    [
+     -1.0,
+     1
+    ],
+    [
+     1.0,
+     1
+    ]
+   ],
+   "n_distinct": 8,
+   "max_mult": 1
+  }
+ },
+ "n_twists_total": 1536,
+ "n_twists_spectrum_ok": 96,
+ "twists_with_solutions": 16,
+ "real_J_sq_minus1": [],
+ "antiunit_sq_minus1": [],
+ "nulldim_hist": {
+  "1": 16
+ },
+ "sample_twists": [
+  {
+   "iR": 0,
+   "R": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "q_over_pi": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "eps": 1,
+   "typ": "V",
+   "nulldim": 1,
+   "real_J2m1_res": 1.0,
+   "antiunit_UUbar_m1_res": 1.0
+  },
+  {
+   "iR": 1,
+   "R": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "q_over_pi": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "eps": 1,
+   "typ": "T",
+   "nulldim": 1,
+   "real_J2m1_res": 1.0,
+   "antiunit_UUbar_m1_res": 1.0
+  },
+  {
+   "iR": 2,
+   "R": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "q_over_pi": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "eps": 1,
+   "typ": "T",
+   "nulldim": 1,
+   "real_J2m1_res": 1.0,
+   "antiunit_UUbar_m1_res": 1.0
+  },
+  {
+   "iR": 3,
+   "R": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "q_over_pi": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "eps": 1,
+   "typ": "V",
+   "nulldim": 1,
+   "real_J2m1_res": 1.0,
+   "antiunit_UUbar_m1_res": 1.0
+  },
+  {
+   "iR": 4,
+   "R": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "q_over_pi": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "eps": 1,
+   "typ": "T",
+   "nulldim": 1,
+   "real_J2m1_res": 1.0,
+   "antiunit_UUbar_m1_res": 1.0
+  }
+ ],
+ "time": 1.0327680110931396
+}

@@ -1,0 +1,90 @@
+\section{The ways of cutting E8: eight full-rank subsystems, five of them kept by the turn}\label{cuts-of-e8}
+
+We list the ways of cutting E8 into a subsystem of full rank, show which of them the tick keeps, and read what each kept cut is for. Every group that the paper reads as a force, a family or a spin sits in E8 as a cut or as a part of one. The cuts are counted in the diagram alone; what each one is for is a reading, and the second half of the section says what each is used for and what the tick does to it.
+
+A \textbf{cut} is a root subsystem of E8 of full rank 8 that is left when one node of the affine diagram of E8 is deleted. Its \textbf{index} is the order of the quotient of E8's root lattice by the root lattice of the cut; it equals the mark of the deleted node.
+
+\paragraph{Marks and deletion}
+The affine diagram of E8 has nine nodes. Its marks, the coefficients of the null root $\delta$ on the nodes, are
+
+\[1,\ 2,\ 3,\ 4,\ 5,\ 6,\ 4,\ 2,\ 3\]
+
+along the long arm (from the extended node), the branch node and the two short arms, and they add to $30$. In the order of the nodes $0, 1, \dots, 8$, node $0$ being $-\theta$, which the counts below and the Lean use, the same marks read $1, 2, 3, 4, 6, 5, 4, 3, 2$ \mk{L CRY-1074}. Delete the node of mark $m$: the remaining diagram has rank $8$, and its roots span a sublattice of E8's root lattice of index $m$, with cyclic quotient $\mathbb{Z}_m$. Deleting the node of mark $1$ gives E8 back; the other eight deletions give the eight cuts.
+
+\paragraph{Counts and Gram}
+Counts of roots and of sub-systems of each type in E8 are exact \mk{C CRY-557, CRY-1049}. The Gram matrices are Lean theorems: deleting node $k$ (node $0$ being $-\theta$) leaves eight simple roots with the Cartan matrix of the type in the table, the index $|\det|$ is the mark of the node, and exactly
+
+\[240,\ 112,\ 72,\ 58,\ 38,\ 40,\ 52,\ 78,\ 128\]
+
+of the $240$ roots lie in the integer span for $k = 0, \dots, 8$ \mk{L CRY-1074}. That is counts and Gram, not a closure check: the roots in the span are shown to be the root system of the type by their number, not by closing them under reflections. The numbers of sub-systems are the orbit counts of $W(E_8)$ and are computed only \mk{C CRY-1074}.
+
+\begin{center}\begin{tabular}{llp{0.5\linewidth}lll}\hline
+node deleted & index & cut & roots & number in E8 & kept by the tick \\ \hline
+$\alpha_8$ & 2 & $E_7 + A_1$ & 128 & 120 & one \\
+$\alpha_1$ & 2 & $D_8$ & 112 & 135 & none \\
+$\alpha_7$ & 3 & $E_6 + A_2$ & 78 & 1120 & one \\
+$\alpha_2$ & 3 & $A_8$ & 72 & 960 & none \\
+$\alpha_6$ & 4 & $D_5 + A_3$ & 52 & 7560 & none \\
+$\alpha_3$ & 4 & $A_7 + A_1$ & 58 & 4320 & one \\
+$\alpha_5$ & 5 & $A_4 + A_4$ & 40 & 12096 & one \\
+$\alpha_4$ & 6 & $A_5 + A_2 + A_1$ & 38 & 40320 & one \\
+\hline\end{tabular}\end{center}
+
+\paragraph{Along the long arm}
+Along the long arm the cut is a storey of the diagram beside the group that completes it, $E_n \times SU(9-n)$ for $n = 7, 6, 5, 4, 3$:
+
+\[E_7 \times SU(2),\quad E_6 \times SU(3),\quad D_5 \times SU(4),\quad A_4 \times SU(5),\quad (A_2 + A_1) \times SU(6).\]
+
+So five of the eight cuts, the deletions of nodes $4$ to $8$ along the long arm, are the storeys $E_3$ to $E_7$ of the section 'Roots by meetings' with the group that completes them; the other three ($D_8$, $A_8$, $A_7 + A_1$) delete nodes outside that chain.
+
+\paragraph{Which cuts the tick keeps}
+The tick acts on E8 as an element $W$ of the Weyl group, and a cut is kept when $W$ maps it to itself. The count is exact: $W$ keeps exactly one cut of each of the types $E_7 + A_1$, $A_4 + A_4$, $E_6 + A_2$, $A_7 + A_1$ and $A_5 + A_2 + A_1$, and none of $D_8$, $A_8$ and $D_5 + A_3$; the turn with the hub left out keeps the same pattern \mk{CRY-1049}. Why five types and not three is open. In Lean, for the outward order, the sets the tick keeps are stable under $W$: the $126$ roots orthogonal to $\gamma$ are an $E_7$, the $A_2$ of the clock of three has the $72$ orthogonal roots as an $E_6$, the still and turning fives are two orthogonal $A_4$, and $W$ has order exactly $10$ on the $E_6$ \mk{CRY-1075}; that these are the only stable cuts of their types, and the count of five types and none of three, remain computed only. For the turn with the hub left out the Lean statement is stability of explicit sets only, not their type. The kept ones are:
+
+\begin{itemize}
+\item $E_7 + A_1$: the $A_1$ is $\pm\gamma$, the root whose reflection is the half day, and the $E_7$ is the $126$ roots orthogonal to it.
+\item $A_4 + A_4$: the still five and the turning five of the section 'Three clocks'.
+\item $E_6 + A_2$: the $A_2$ of the clock of three, and the $72$ roots orthogonal to it.
+\item $A_7 + A_1$: the eight objects and $\pm\gamma$ (the next section).
+\item $A_5 + A_2 + A_1$: one cut of this type, with its $A_1$ the pair $\pm\gamma$, its $A_2$ the clock of three and its $A_5$ (30 roots) containing the turning $A_4$.
+\end{itemize}
+\paragraph{E7 and SU(2): the day's sign}
+The cut kept first is $E_7 + A_1$ with $A_1 = \{\pm\gamma\}$, and its facts are Lean theorems for the order of the reflections from the hub outward. The half day is the reflection, $W^{15} = s_\gamma$, and for every integer vector $v$ the pairing $\langle v, \gamma\rangle$ has the parity of the day's reading $\langle v, b\rangle$ \mk{CRY-1031}. The $240$ roots split by that parity as
+
+\[240 = 126 + 2 + 112,\]
+
+the $126$ orthogonal to $\gamma$, the two $\pm\gamma$, and $112$ with $\langle\alpha, \gamma\rangle = \pm1$, which are $56$ opposite pairs, $56$ at each sign, swapped by the half day; the parity is additive over every pair of roots with a sum that is a root \mk{CRY-1032}. The $126$ form a root system of type $E_7$: closed under their own reflections, with a base of seven whose Gram matrix is $E_7$'s Cartan matrix and all coefficients of one sign, and their Weyl group fixes $\gamma$ \mk{CRY-1033}. The integer points of the plane of $b$ and $\gamma$ are $\mathbb{Z}b + \mathbb{Z}\gamma + \mathbb{Z}\tfrac12(b+\gamma)$, with $\tfrac12(b \pm \gamma)$ of norm $8$ and $\tfrac12 b$, $\tfrac12\gamma$ not in the lattice \mk{CRY-1030}.
+
+On the $248$ states the thirtieth power of the lifted tick is an involution whose fixed algebra is $E_7 + A_1$ of dimension $136$, so that
+
+\[248 = (133, 1) + (1, 3) + (56, 2),\]
+
+and the $112$ states of the doublets $(56, 2)$ are $28$ quaternions on which the half day is a quarter turn \mk{CRY-1003, CRY-1005, CRY-1006}; the group $(SU(3) \times SU(2) \times U(1))/\mathbb{Z}_6$ acts on all $248$ \mk{CRY-1045}. The Lean theorems stop at the roots: the Lie algebra $\mathfrak e_7$ and the decomposition above are matrix computations (the lift is computed in all $256$ orders; the Lean theorems above are for the outward order).
+
+\paragraph{SU(5) and SU(5): the two fives}
+In $A_4 + A_4$ the two fives of the tick are orthogonal: on the still five $W$ is a $3$-cycle times a transposition and on the turning five a $5$-cycle, and
+
+\[240 = 20 + 20 + 4 \times 50,\]
+
+with the four sets of $50$ of the types $(5, \overline{10})$, $(\bar5, 10)$, $(10, 5)$, $(\overline{10}, \bar5)$ \mk{CRY-975}. The $20 + 20$, the two permutations and the split of the other $200$ into $100 + 100$ by the day's reading are Lean for the outward order \mk{L CRY-1017, CRY-1037}; the four types are computed exactly in all $256$ orders. Colour, weak isospin and hypercharge sit in the still five and the generations of the tick's own labels in the turning five (section 'Three and a fourth').
+
+\paragraph{E6 and SU(3): colour with its three 27s}
+The $A_2$ of the clock of three is the first factor of $E_6 + A_2$, and the other $162$ roots fall into six classes of $27$, three $27$s and their conjugates: $27 = 1 + 16 + 10$ under a $D_5$ \mk{CRY-1049}. The tick cycles the three $27$s and acts on the $E_6$ with order $10$. The cycling is the triality of the clock of three: with $t_A$ the triality of the $A_2$, $\langle r, b\rangle \equiv t_A(r) \pmod 3$ on all $240$ roots, with the values $0, 1, 2$ on $78$, $81$ and $81$ roots, where $b$ is the day vector in the sign of the Lean file, minus the vector $b_+$ of the section 'The turn above E8' (so $\langle r, b_+\rangle \equiv -t_A$, a matter of the sign convention); the three $27$s have $\langle r, b_+\rangle \equiv 2$ and the three $\overline{27}$s have $1$, and $W$ cycles each triple \mk{CRY-1082}. That is a Lean theorem for the outward order, and the earlier statement that $f$ is $2$ modulo $3$ on all $162$ roots, which cannot hold for a set closed under $r \mapsto -r$, is corrected here. For the turn with the hub left out the triality is $\langle r, \omega_4\rangle \bmod 3$, which differs from $f \bmod 3$ on the root $-\alpha_1$; in that reading the old triality goes with $h = \langle r, \omega_4\rangle$, not with $f$, which sharpens an earlier record \mk{CRY-1051}. That the $A_2$ is colour is a reading, put in. They are not three families. Every sixteen has four roots in the $E_6$ and two in each class, so a sixteen is spread over all three, and the three classes are the three colour states in both labellings. So the E6 cut gives colour its three states, not a second route to three generations.
+
+\paragraph{SU(8) and SU(2): the eight objects}
+Inside the $E_7$ orthogonal to $\gamma$ there are $36$ cuts of type $A_7$; the tick permutes them in cycles $1 + 5 + 15 + 15$ and keeps exactly one \mk{CRY-1049}. Each has eight objects $e_i$ with $\langle e_i, e_j\rangle = \delta_{ij} - \tfrac18$, its $56$ roots are $e_i - e_j$, and the other $70$ roots of the $E_7$ are sums of four objects; the $112$ odd roots are $\pm(e_i + e_j) \pm \tfrac12\gamma$, every pair once \mk{CRY-1047}. For the one $A_7$ that $W$ keeps these facts are Lean theorems, with $\sum_i e_i = 0$, $\langle\gamma, e_i\rangle = 0$ and $We_i = e_{\pi(i)}$, $\pi = (5)(3)$; the vector $b_+ = 4(e_0 + \dots + e_4)$ pairs to $3/2$ with each of the five and to $-5/2$ with each of the three, and $5\cdot\tfrac94 + 3\cdot\tfrac{25}4 = 30$; the $56$ differences $e_i - e_j$ and the $70$ sums of four objects are roots of E8 \mk{L CRY-1076}; that it is the only stable one of the $36$ is a computed count. The next section reads $W$ on the eight objects.
+
+\paragraph{SO(16): matter is a spinor}
+$E_8$ has $135$ cuts of type $D_8$, and $240 = 112 + 128$, $248 = 120 + 128$ for each. Exactly one $D_8$ has the $128$ matter roots as its half-spinor: matter is the spinor of one $SO(16)$ that contains $SO(10) \times SO(6)$, with five axes for the $SO(10)$ of nodes $1$ to $5$ and three for the $SU(4)$ of the generations; one hand is $(16, 4)$ and the other its conjugate. In Lean, with eight orthonormal axes $e_0, \dots, e_7$: the $112$ roots $\pm e_i \pm e_j$ are exactly the roots with integer coordinates, and the other $128$ are $\tfrac12(\pm e_0 \cdots \pm e_7)$ with an even number of minus signs, which are exactly the $64 + 64$ matter and mirror roots of the older labels; the matter roots have an odd number of minus signs on the five axes of the $SO(10)$ and on the three of the $SU(4)$, the mirrors an even number on both \mk{CRY-1083}. The older labels only, their lists transcribed as data and put in; that exactly one of the $135$ $D_8$ works is computed, not Lean. The other $112$ roots are $6$ gluons, $2$ $W$, $12$ room carriers, $24$ of Higgs shape and $68$ others \mk{CRY-1055}. These counts are stated in the older labels and are exact and exhaustive. The tick keeps no $D_8$; the matter $D_8$ lies in an orbit of length $15$. The half day $W^{15}$ keeps it, and so does the half day of the turn with the hub left out \mk{CRY-1055}.
+
+The hands are not separated by a smaller group. Each $D_8$ holds $35$ cuts of type $D_4 \times D_4$, each $D_4 \times D_4$ lies in exactly three $D_8$, and no $D_4 \times D_4$ splits matter into its two hands or into pairs of generations; the negative result is stated in its own section.
+
+\paragraph{Four SU(3)s}
+The branching of E8 to four orthogonal $A_2$ is $248 = 32 + 8 \times 27$: for each of the $11\,200$ sets of four orthogonal $A_2$ the $216$ non-adjoint roots form four conjugate pairs $27 + \overline{27}$, not four $27$s. No such set holds both the colour $C_A$ of the tick's own frame and the old colour $C_B$ (the two generate a $D_4$); exactly one holds $C_B$ and the family $A_2$; neither turn keeps any of the $11\,200$ sets, while $W^5$ and $H^5$ keep $10$ \mk{CRY-1098}. The branching is the standard one for $SU(3)^4$, the pattern of trinification with four factors; what we add is where the labels of the two labellings fall in it. A prediction of ours failed here: the orbit sizes under the turns are 5, 10, 15 and 30, with 10 and 15 occurring and 6 not. These are exact counts, not Lean.
+
+\paragraph{SO(10) and SU(4): the sixteen and its generations}
+The $D_5 + A_3$ is the cut of the section 'Census of E8', $248 = (45,1) + (1,15) + (16,4) + (\overline{16},\bar4) + (10,6)$, with the four generations the $\mathbf 4$ of the $SU(4)$ \mk{CRY-216}. In the reading of the older labels it is the cut that carries the generations. The tick keeps no cut of this type \mk{CRY-1049}. In the reading in the tick's own frame there are five such decompositions, one for each object of the ring of five left out, and their sixteens overlap \mk{CRY-1007}.
+
+\paragraph{How this stands}
+The Gram matrices, indices and root counts of the eight cuts, the cuts the tick keeps (the $E_7$ of $\gamma$, the $E_6$ of the clock of three with its six classes of $27$ and their triality, the two fives), the eight objects and matter as a half-spinor are Lean theorems, for the outward order of the reflections; the closure of the cuts under reflection is not in Lean beyond what the Gram matrix and the count carry. Computed exactly: the numbers of sub-systems, that the tick keeps five types and none of three, the uniqueness of the matter $D_8$, the Lie algebra of $E_7 + A_1$ on the $248$ states and the branching to four $SU(3)$s. That each cut is a particular force, family or spin is a reading, and the cuts the tick keeps show that the labels of its own frame and those of the earlier chapters do not live in the same cuts \mk{CRY-1054}.
+
+Not shown: why the tick keeps five types and not three; what the $A_5 + A_2 + A_1$ it keeps is; any dynamics of a cut; that the cuts found here are the only ones that matter.

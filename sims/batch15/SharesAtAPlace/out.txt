@@ -1,0 +1,91 @@
+=== 1. Uniform background of all 240 roots & rest-frequency spectrum ===
+Uniform background (all 240 roots x 16 wires at each vertex): alpha=126/240=0.525000, omega=114/240=0.475000, u=-0.050000, N=1.105263
+  m=0.0000: lagged rest eigen-frequencies |omega_rest| of Wlag(0,m): [0.0, 3.141593]
+  m=0.1500: lagged rest eigen-frequencies |omega_rest| of Wlag(0,m): [0.15, 2.991593]
+  m=0.2500: lagged rest eigen-frequencies |omega_rest| of Wlag(0,m): [0.25, 2.891593]
+  m=0.7854: lagged rest eigen-frequencies |omega_rest| of Wlag(0,m): [0.785398, 2.356194]
+  m=1.5708: lagged rest eigen-frequencies |omega_rest| of Wlag(0,m): [1.570796]
+
+=== 2. Shares (alpha, omega, u, N) per kind / W-ring (both day-avg and single-tick spread) ===
+  kind=L            (n= 20): alpha=0.5000 omega=0.5000 u=+0.0000 N=   1.0 | g={-1: 4, 0: 10, 1: 6}
+  kind=Lbar         (n= 20): alpha=0.5000 omega=0.5000 u=+0.0000 N=   1.0 | g={-1: 6, 0: 10, 1: 4}
+  kind=Q            (n= 30): alpha=0.4667 omega=0.5333 u=+0.0667 N= 0.875 | g={-2: 1, -1: 7, 0: 14, 1: 8}
+  kind=Qbar         (n= 30): alpha=0.4667 omega=0.5333 u=+0.0667 N= 0.875 | g={-1: 8, 0: 14, 1: 7, 2: 1}
+  kind=W            (n=  2): alpha=0.0000 omega=1.0000 u=+1.0000 N=   0.0 | g={-1: 1, 1: 1}
+  kind=X            (n= 12): alpha=0.5000 omega=0.5000 u=+0.0000 N=   1.0 | g={-1: 3, 0: 6, 1: 3}
+  kind=d^c          (n= 30): alpha=0.5333 omega=0.4667 u=-0.0667 N=1.1429 | g={-1: 8, 0: 16, 1: 6}
+  kind=dbar         (n= 30): alpha=0.5333 omega=0.4667 u=-0.0667 N=1.1429 | g={-1: 6, 0: 16, 1: 8}
+  kind=e^c          (n=  5): alpha=0.8000 omega=0.2000 u=-0.6000 N=   4.0 | g={-1: 1, 0: 4}
+  kind=ebar         (n=  5): alpha=0.8000 omega=0.2000 u=-0.6000 N=   4.0 | g={0: 4, 1: 1}
+  kind=gluon        (n=  6): alpha=0.3333 omega=0.6667 u=+0.3333 N=   0.5 | g={-1: 2, 0: 2, 1: 2}
+  kind=nu^c/singlet (n= 20): alpha=0.6000 omega=0.4000 u=-0.2000 N=   1.5 | g={-1: 4, 0: 12, 1: 4}
+  kind=u^c          (n= 15): alpha=0.6000 omega=0.4000 u=-0.2000 N=   1.5 | g={-1: 2, 0: 9, 1: 4}
+  kind=ubar(u)      (n= 15): alpha=0.6000 omega=0.4000 u=-0.2000 N=   1.5 | g={-1: 4, 0: 9, 1: 2}
+
+Reading B (with g_B bit on conjugate tick H = g8 W g8^-1):
+  B-name=-d         (n=12): alpha=0.6667 omega=0.3333 u=-0.3333 N=   2.0
+  B-name=-d^c       (n=12): alpha=0.6667 omega=0.3333 u=-0.3333 N=   2.0
+  B-name=-e         (n= 4): alpha=0.0000 omega=1.0000 u=+1.0000 N=   0.0
+  B-name=-e^c       (n= 4): alpha=0.0000 omega=1.0000 u=+1.0000 N=   0.0
+  B-name=-nu        (n= 4): alpha=1.0000 omega=0.0000 u=-1.0000 N=   inf
+  B-name=-nu^c      (n= 4): alpha=1.0000 omega=0.0000 u=-1.0000 N=   inf
+  B-name=-u         (n=12): alpha=0.3333 omega=0.6667 u=+0.3333 N=   0.5
+  B-name=-u^c       (n=12): alpha=0.3333 omega=0.6667 u=+0.3333 N=   0.5
+  B-name=Higgs_10_6 (n=24): alpha=0.5000 omega=0.5000 u=+0.0000 N=   1.0
+  B-name=W_boson    (n= 2): alpha=0.0000 omega=1.0000 u=+1.0000 N=   0.0
+  B-name=d          (n=12): alpha=0.6667 omega=0.3333 u=-0.3333 N=   2.0
+  B-name=d^c        (n=12): alpha=0.6667 omega=0.3333 u=-0.3333 N=   2.0
+  B-name=e          (n= 4): alpha=0.0000 omega=1.0000 u=+1.0000 N=   0.0
+  B-name=e^c        (n= 4): alpha=0.0000 omega=1.0000 u=+1.0000 N=   0.0
+  B-name=gluon      (n= 6): alpha=0.3333 omega=0.6667 u=+0.3333 N=   0.5
+  B-name=leptoquark_3_2 (n=12): alpha=0.3333 omega=0.6667 u=+0.3333 N=   0.5
+  B-name=nu         (n= 4): alpha=1.0000 omega=0.0000 u=-1.0000 N=   inf
+  B-name=nu^c       (n= 4): alpha=1.0000 omega=0.0000 u=-1.0000 N=   inf
+  B-name=other_triplet_or_10_6 (n=56): alpha=0.5714 omega=0.4286 u=-0.1429 N=1.3333
+  B-name=room_carrier (n=12): alpha=1.0000 omega=0.0000 u=-1.0000 N=   inf
+  B-name=u          (n=12): alpha=0.3333 omega=0.6667 u=+0.3333 N=   0.5
+  B-name=u^c        (n=12): alpha=0.3333 omega=0.6667 u=+0.3333 N=   0.5
+
+=== 3. True E12 position-space tick-walk (sites x = -15..15, 30 ticks) ===
+
+Delta-initialized resting walker (x_0 = 0) evolved 30 ticks + uniform background (rho_bg=1.0/site):
+  kind=Q            (r0= 10, ring_L): walker supp x in [-15,+15], p_w(0)=0.2583, du(0)=-0.01377, du(|x|>10)=6.5e-04
+    at t=0 only: g(r0)=+1, p_w(x!=0)=0.0e+00, du(x!=0)=0.0e+00
+  kind=u^c          (r0=  4, ring_L): walker supp x in [-12,+12], p_w(0)=0.4107, du(0)=-0.05961, du(|x|>10)=3.7e-08
+    at t=0 only: g(r0)=+1, p_w(x!=0)=0.0e+00, du(x!=0)=0.0e+00
+  kind=d^c          (r0=  1, ring_L): walker supp x in [-14,+14], p_w(0)=0.2127, du(0)=+0.02326, du(|x|>10)=3.2e-04
+    at t=0 only: g(r0)=+0, p_w(x!=0)=0.0e+00, du(x!=0)=0.0e+00
+  kind=L            (r0=  2, ring_L): walker supp x in [-15,+15], p_w(0)=0.2341, du(0)=+0.06678, du(|x|>10)=3.6e-04
+    at t=0 only: g(r0)=+1, p_w(x!=0)=0.0e+00, du(x!=0)=0.0e+00
+  kind=e^c          (r0= 13, ring_L): walker supp x in [-6,+6], p_w(0)=0.2908, du(0)=-0.09617, du(|x|>10)=0.0e+00
+    at t=0 only: g(r0)=-1, p_w(x!=0)=0.0e+00, du(x!=0)=0.0e+00
+  kind=nu^c/singlet (r0= 25, ring_L): walker supp x in [-12,+12], p_w(0)=0.4410, du(0)=-0.11043, du(|x|>10)=1.2e-03
+    at t=0 only: g(r0)=+1, p_w(x!=0)=0.0e+00, du(x!=0)=0.0e+00
+  kind=gluon        (r0= 83, ring_L): walker supp x in [-15,+15], p_w(0)=0.2598, du(0)=+0.03594, du(|x|>10)=2.8e-04
+    at t=0 only: g(r0)=+1, p_w(x!=0)=0.0e+00, du(x!=0)=0.0e+00
+  kind=X            (r0= 28, ring_L): walker supp x in [-15,+15], p_w(0)=0.3772, du(0)=+0.04986, du(|x|>10)=4.4e-04
+    at t=0 only: g(r0)=-1, p_w(x!=0)=0.0e+00, du(x!=0)=0.0e+00
+  kind=W            (r0=153, ring_L): walker supp x in [-15,+15], p_w(0)=0.1439, du(0)=+0.13210, du(|x|>10)=7.1e-03
+    at t=0 only: g(r0)=+1, p_w(x!=0)=0.0e+00, du(x!=0)=0.0e+00
+
+=== 4. Pairs of walkers on top of uniform background (rho_bg=1.0) ===
+  conjugate pair (e-, e+) at x=0      : du(-5)=-0.01181, du(0)=-0.15698, du(+5)=-0.01181, du(+12)=0.0e+00
+  doublet pair (e, nu) in L at x=0    : du(-5)=-0.02252, du(0)=+0.08869, du(+5)=-0.02252, du(+12)=2.0e-05
+  separated pair (u, ubar) at x=-5, +5: du(-5)=-0.01340, du(0)=-0.01926, du(+5)=-0.01340, du(+12)=-2.7e-03
+
+=== 5. Check N = alpha/omega vs lagged rest frequency across all 23 W-rings ===
+  ring  0 (L=15, ['dbar']          ): alpha=0.5333, omega=0.4667, N=1.1429
+  ring  1 (L=15, ['d^c']           ): alpha=0.5333, omega=0.4667, N=1.1429
+  ring  2 (L=10, ['L']             ): alpha=0.5000, omega=0.5000, N=   1.0
+  ring  3 (L=10, ['Lbar']          ): alpha=0.5000, omega=0.5000, N=   1.0
+  ring  4 (L=15, ['u^c']           ): alpha=0.6000, omega=0.4000, N=   1.5
+  ring  5 (L=15, ['ubar(u)']       ): alpha=0.6000, omega=0.4000, N=   1.5
+  ring  6 (L=30, ['Qbar']          ): alpha=0.4667, omega=0.5333, N= 0.875
+  ring  7 (L=30, ['Q']             ): alpha=0.4667, omega=0.5333, N= 0.875
+  ring  8 (L= 5, ['e^c']           ): alpha=0.8000, omega=0.2000, N=   4.0
+  ring  9 (L= 5, ['ebar']          ): alpha=0.8000, omega=0.2000, N=   4.0
+  ring 10 (L=15, ['d^c']           ): alpha=0.5333, omega=0.4667, N=1.1429
+  ring 11 (L=15, ['dbar']          ): alpha=0.5333, omega=0.4667, N=1.1429
+At q = 0, Wlag(g_t * 0, m) = Wlag(0, m) is IDENTICAL for every bit g_t in {-2,-1,0,1,2}:
+  Wait: does a single tick of g=0 vs g!=0 differ at q=0? NO — at q=0, spatial phase g*q = 0 identically!
+  And for a localized wavepacket (sum over tiny nonzero q near 0), dispersion c2(ring) scales with sum(g^2)/L, NOT N = alpha/omega!

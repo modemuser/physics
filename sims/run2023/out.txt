@@ -1,0 +1,35 @@
+RUN 2023 (built E8/E9/E38 + Tits in 2.33s) | Ops=55
+  T38_min|none|real          | r3=(0,10,9) lep=dn=0 J!=0=(0,4) | best_ew=42.206 best_dV=0.3013
+  Bm_min|none|real           | r3=(10,10,10) lep=dn=0 J!=0=(0,10) | best_ew=15.664 best_dV=0.0113
+  Bm_min|none|iOm_m          | r3=(10,10,10) lep=dn=0 J!=0=(10,10) | best_ew=14.677 best_dV=0.0385
+  Bm_min|none|iK8invJ        | r3=(10,10,10) lep=dn=0 J!=0=(10,10) | best_ew=26.240 best_dV=0.0490
+  T38_min|dy:sech2|real      | r3=(0,9,6) lep=dn=0 J!=0=(0,0) | best_ew=1623.381 best_dV=0.2918
+  one|dy:sech2|real          | r3=(7,9,6) lep=dn=0 J!=0=(0,3) | best_ew=56.551 best_dV=0.2251
+  Bm_min|orbLR:N|real        | r3=(10,10,10) lep=dn=0 J!=0=(0,10) | best_ew=13.699 best_dV=0.1080
+  Bm_min|orbLR:sech2|real    | r3=(10,10,10) lep=dn=0 J!=0=(0,10) | best_ew=15.735 best_dV=0.0106
+  Bm_min|orbLR:sech2|iK8invJ | r3=(10,10,10) lep=dn=0 J!=0=(10,10) | best_ew=26.454 best_dV=0.0670
+  Bm_min|orbH:N|iOm_m        | r3=(10,10,10) lep=dn=0 J!=0=(10,10) | best_ew=13.683 best_dV=0.0701
+
+[Per-Sector Mixed (CRY-1779 metric) Top 4]: [(np.float64(4.064), 'Bm_min|orbLR:psi2|real', '23'), (np.float64(4.581), 'Bm_min|orbH:cosh2|real', '23'), (np.float64(4.658), 'Bm_min|pktLR:N|real', '23'), (np.float64(4.686), 'Bm_min|orbH:psi2|real', '23')]
+[P=2X c0 BEFORE vs AFTER (max|dV|, u/c, d/s, J)]: {'Bm_min|none|real': (0.0113, np.float64(1.2), np.float64(1.8), np.float64(-0.0)), 'Bm_min|orbLR:sech2|real': (0.0106, np.float64(1.21), np.float64(1.82), np.float64(-0.0)), 'Bm_min|orbLR:N|real': (0.3597, np.float64(1.09), np.float64(1.53), np.float64(0.0)), 'Bm_min|dy:sech2|real': (0.1568, np.float64(886.18), np.float64(1.8), np.float64(0.0)), 'Bm_min|none|iOm_m': (0.0423, np.float64(1.21), np.float64(1.75), np.float64(-0.0))}
+[Unit Top] ew=8.342(MZ=9.73) abs=96.72 dV=0.9964 J=-1.82e-10 | Bm_max|none|iOm_0 P=23 c0 w=False U=(190.3,64.9) D=(51.2,5.4) L=(33.3,6.3)
+[Unit Top] ew=11.897(MZ=17.89) abs=47.48 dV=0.9990 J=+3.88e-08 | Bm_min|orbLR:sinh|real P=13 omega w=True U=(49.5,15.5) D=(5.7,85.9) L=(29.3,85.2)
+[Unit Top] ew=13.580(MZ=15.84) abs=11.05 dV=0.9966 J=+0.00e+00 | Bm_min|dy:tanh|real P=23 c0 w=False U=(2902.0,72.7) D=(109.6,3.3) L=(566.2,6.1)
+[Unit CKM] dV=0.0078 V=(0.2179,0.0423,0.00865) J=+9.572e-07 ew=596066.41 | Bm_min|dy:psi2|real P=23 omega w=True
+[Unit CKM] dV=0.0106 V=(0.2252,0.0505,0.01168) J=-0.000e+00 ew=487.30 | Bm_min|orbLR:sech2|real P=2X c0 w=False
+[Unit CKM] dV=0.0078 V=(0.2179,0.0423,0.00865) J=+9.572e-07 ew=596066.41 | Bm_min|dy:psi2|real P=23 omega w=True
+[Unit CKM] dV=0.0385 V=(0.2631,0.0518,0.01435) J=+2.051e-05 ew=485.63 | Bm_min|none|iOm_m P=2X c0 w=True
+[Unit CKM] dV=0.0423 V=(0.2670,0.0517,0.01436) J=-1.040e-09 ew=485.63 | Bm_min|none|iOm_m P=2X c0 w=False
+[1D Scan] ew=2.702(MZ=3.27) abs=19.69 dV=0.9360 V=(0.9993,0.0001,0.00288) J=-1.80e-09 v4=[1.0, 70.795, 1.0, 1.0] | P=2X Bm_min|none|iOm_0 c0 w=True s1
+[1D Scan] ew=2.810(MZ=2.60) abs=16.90 dV=0.9315 V=(0.9991,0.0001,0.00274) J=-2.47e-09 v4=[1.0, 63.096, 1.0, 1.0] | P=2X Bm_min|none|iOm_0 c0 w=True s1
+[1D Scan] ew=487.303(MZ=403.04) abs=444.20 dV=0.0106 V=(0.2176,0.0504,0.01175) J=+1.48e-05 v4=[1.0, '-0.57+0.82j', 1.0, 1.0] | P=2X Bm_min|orbLR:sech2|real c0 w=True ph1
+[1D Scan] ew=487.303(MZ=403.04) abs=444.20 dV=0.0106 V=(0.2176,0.0504,0.01175) J=-1.48e-05 v4=[1.0, '0.57+0.82j', 1.0, 1.0] | P=2X Bm_min|orbLR:sech2|real c0 w=True ph1
+[1D Scan] ew=32.933(MZ=33.62) abs=1579.33 dV=0.0271 V=(0.2074,0.0660,0.01764) J=+1.96e-05 v4=[0.089, 1.0, 1.0, 1.0] | P=23 Bm_max|none|iOm_0 c0 w=True s0
+[1D Scan] ew=32.933(MZ=33.62) abs=1590.04 dV=0.0297 V=(0.2314,0.0682,0.01962) J=+2.02e-05 v4=[0.079, 1.0, 1.0, 1.0] | P=23 Bm_max|none|iOm_0 c0 w=True s0
+[Unit <=1.3x hits] U=2 D=1 L=0 | 1D U=0 D=2 L=0
+
+[70-dps mpmath & std == bip_g8_tits Verification (Plain 5-2 & Older 3x3)]:
+  Winner#1 Bm_max|none|iOm_0 P=23 c0: Plain diff=4.76e-66 (roots_only=4.76e-66) | Older3x3 diff=1.97e-68 | J_mp70=-1.823903e-10
+  Winner#2 Bm_min|dy:psi2|real P=23 omega: Plain diff=5.93e-66 (roots_only=4.55e-01) | Older3x3 diff=3.42e-68 | J_mp70=+8.009514e-07
+  Winner#3 Bm_min|none|iOm_0 P=2X c0: Plain diff=2.15e-66 (roots_only=2.15e-66) | Older3x3 diff=1.97e-68 | J_mp70=-1.804357e-09
+Done in 7.06s.

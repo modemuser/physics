@@ -1,0 +1,5 @@
+EXT rotor 1 5 {'unknowns': 1374, 'equations': 33950, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+EXT rotor 1 6 None
+EXT rotor 2 4 {'unknowns': 1267, 'equations': 29423, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+EXT rotor 3 3 {'unknowns': 580, 'equations': 12864, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+EXT parB2 1 5 {'unknowns': 410, 'equations': 7323, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 2}

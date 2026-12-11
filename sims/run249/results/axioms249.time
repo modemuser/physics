@@ -1,0 +1,1 @@
+lake env lean run249/Axioms249.lean > run249/results/axioms249.txt 2>&1  7.20s user 218.83s system 83% cpu 4:31.50 total

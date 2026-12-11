@@ -1,0 +1,70 @@
+[
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "lean": [],
+  "rung": "The nucleus in units of E8",
+  "weight": "major",
+  "runs": [
+   2160
+  ],
+  "title": "A dictionary between the nucleus picture and the particle names on the same roots: in the tick's own labels a place is an e^c root, the proton and neutron roots are the two members of the ten lepton anti-doublets, the changer is the W root, the six joiners the X roots, and kind is weak isospin",
+  "statement": "Computed, exact (run 2160; core/; tick's-frame labels A unless said; standard order; 31 assertions). STRUCTURE (the same roots carry both sets of names). Places h_k = the five roots of kind e^c (on file, CRY-1834), <h_k, c'_a> = 1/5 - delta_ka with P's ring weights, h_a - h_b = -(c'_a - c'_b): N's place k is ring place k. Movers = the 20 neutral singlets. The 20 nucleon roots = the 20 colourless anti-doublet roots (Y = 1/2): proton roots T3 = 1/2, Q = 1; neutron roots T3 = -1/2, Q = 0; N's slot = the pair of ring places of the five-type root; electron and neutrino roots = the left electron and the neutral lepton-doublet (Higgs/neutrino) roots themselves. Changer c = the W root the tick reverses; sigma = <a, c> = 2 T3. On all 240: (S_e, S_o) = (-3Y - 15 T3, -3Y + 15 T3), f = -6Y, the tick flips T3: kind is weak isospin. Joiners = the six X roots (3bar, 2, 5/6), f = -5; the three added places of an eight are the three colours of one weak member, the two eights the two members; grade = 3Y + 2t T3 on all 240 (t = T3 of the added three). By kind on an eight: places 5 e^c + 3 X; six-fillers 10 anti-doublet + 15 opposite-u^c + 3 X; three-fillers 10 anti-doublet + 30 d^c + 15 Q + 1 W; movers 20 singlets + 6 gluons + 15 Q + 15 Qbar. Through g of CRY-1567 (older names): places = e^c of copies 1 to 4 and one no-matter root; proton and neutron roots = positron-type members and antineutrinos of copies 1 to 4 (slots with X) and 6 + 6 Higgs-type roots. Older labels without g: every set of N scatters over kinds; the hub-less turns' own fives (e^c and nu^c of copy 4, three room carriers) share no root with N's places. NOT shown: that any root is a nucleon or a lepton (both are namings); anything about colour or baryon number on five places (B - L = +1 on proton and neutron roots; no coloured root among the 72); other orders of the nine reflections.",
+  "open": "Which naming, if either, is physics is not decided by this: the five-place nucleus is in the particle names the lepton and Higgs sector alone (an E6: e^c, doublets, movers, W); quarks carry an added place in their name. Labels are A's at the stored phase of the tick (T3 flips each tick). One order only.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1834",
+   "CRY-1873",
+   "CRY-1867",
+   "CRY-1622",
+   "CRY-1627",
+   "CRY-1567",
+   "CRY-975",
+   "CRY-978",
+   "CRY-1676",
+   "CRY-1678",
+   "CRY-1872",
+   "CRY-1875",
+   "CRY-1884"
+  ]
+ },
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "lean": [],
+  "rung": "The nucleus in units of E8",
+  "weight": "major",
+  "runs": [
+   2160
+  ],
+  "title": "The charged-lepton mass triangle is a closed three of the nucleus picture, p + n = h, and not the one two places share (a mover vertex); the 120 closed threes on five places are 30 mass, 10 W, 70 mover, 10 of three movers; a closed four is two mass triangles at one place with neutral legs re-paired",
+  "statement": "Computed, exact (run 2160; tick's-frame labels; no bracket signs, no amounts). The 72 roots N uses on five places (places, movers, nucleon roots, opposites, +-c: an E6) have 240 closed triples of roots, 120 of chronons: 30 lepton mass triangles e^c_k + L(Q=-1, pair S) + L(Q=0, pair S') = 0 with S, S', {k} the five places each once (CRY-1622, CRY-1627), which are exactly N's h_k = p + n with product -1 (run 2157's 6 ways a place); 10 W vertices (p, -n, -c of one slot); 10 (place, opposite place, mover), which is the one closed three two places share for all ten pairs, so that one is never a mass term; 60 (doublet member, opposite member moved by one place, mover), 30 charged and 30 neutral; 10 of three movers; none else. In all of E8: 2240 closed triples, 360 mass triangles with a neutral doublet root (60 lepton, 180 down, 120 up), 840 of the same shape with a charged or coloured joining root, 520 with a gauge root, 500 with a mover, 20 of three movers. Closed fours (30): two anti-doublet members of charge 1 on one perfect matching of the four places other than k, two of charge 0 on another, sum 2 e^c_k; with n~, n~' the mass partners of p, p' at k: n + n' = n~ + n~', so a closed four = (p + n~) + (p' + n~') with the neutral pair exchanged for the other pair of the same sum; each member is in exactly one mass triangle at k and its partner is never in the four. Through g (CRY-1567): of the 60 lepton triples 24 join e of copy i to e^c of copy j, never i = j; 24 have a neutrino and a charged Higgs-type root; 12 hold no matter. NOT shown: any sign or size (whether the re-pairing adds or cancels under the bracket's sign); any energy; that a closed four is helium-4 or a mass term.",
+  "open": "The bracket's sign on the two re-pairings of a closed four (a term or a cancellation) is the next computation. Mass triangle is used in the sense of CRY-1622's shape with a colourless root of charge 0; with a charged Higgs-type leg it is counted apart.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1834",
+   "CRY-1873",
+   "CRY-1867",
+   "CRY-1622",
+   "CRY-1627",
+   "CRY-1567",
+   "CRY-975",
+   "CRY-978",
+   "CRY-1676",
+   "CRY-1678",
+   "CRY-1872",
+   "CRY-1875",
+   "CRY-1884"
+  ]
+ }
+]

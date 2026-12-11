@@ -1,0 +1,34 @@
+=== 1. BCC WEYL SPEED ISOTROPY (E/|k|, flat) ===
+  dir (100): k=0.005:1.000000, k=0.02:1.000000, k=0.05:1.000000
+  dir (110): k=0.005:0.999999, k=0.02:0.999983, k=0.05:0.999896
+  dir (111): k=0.005:0.999036, k=0.02:0.996121, k=0.05:0.990191
+
+=== 2. DIRECT 3D BCC UNITARY WALK (64x64x40, b=12, M=0.55, scale=6, 144 ticks) ===
+  flat       : dx=21.8919, my=30.0067, norm_err=2.22e-16
+  clock_only : dx=20.6582, dy_inward=-0.58202, delay=8.114 ticks, norm_err=2.22e-16
+  B1 (N/psi2): dx=15.5200, dy_inward=-2.87823, delay=41.913 ticks, norm_err=2.22e-16
+  B1 / clock_only ratios in 3D walk: delay=5.165, transverse_shift=4.945
+
+=== 3. 3D BCC EIKONAL RAYS (M=0.05, b=30..200, X_span=4000) ===
+  b= 30: B1 alpha=6.699232e-03 (4M/b=6.666667e-03, K=2.00977, delay_ratio=1.0812) | clk K=1.00259, B1/clk delay=2.0784
+  b= 50: B1 alpha=4.011410e-03 (4M/b=4.000000e-03, K=2.00570, delay_ratio=1.0323) | clk K=1.00148, B1/clk delay=2.0318
+  b= 80: B1 alpha=2.504049e-03 (4M/b=2.500000e-03, K=2.00324, delay_ratio=1.0140) | clk K=1.00077, B1/clk delay=2.0139
+  b=120: B1 alpha=1.667924e-03 (4M/b=1.666667e-03, K=2.00151, delay_ratio=1.0070) | clk K=1.00019, B1/clk delay=2.0069
+  b=160: B1 alpha=1.250122e-03 (4M/b=1.250000e-03, K=2.00019, delay_ratio=1.0043) | clk K=0.99968, B1/clk delay=2.0042
+  b=200: B1 alpha=9.994642e-04 (4M/b=1.000000e-03, K=1.99893, delay_ratio=1.0031) | clk K=0.99913, B1/clk delay=2.0029
+  Raw qx qy qz off-axis (22.5 deg: O(p) sin px sin py drift moves z -> -40!):
+    b= 30: K=1.06262, delay_ratio=1.2499
+    b=120: K=1.89791, delay_ratio=1.2506
+    b=200: K=1.96091, delay_ratio=1.2766
+  Symmetrized/Strang BCC off-axis (22.5 deg):
+    b= 30: K=2.01882, delay_ratio=1.0812
+    b=120: K=2.00377, delay_ratio=1.0068
+    b=200: K=2.00030, delay_ratio=1.0030
+
+=== 4. CIRCULAR ORBIT PERIOD (M=0.05) ===
+  r= 40.0: T_walk=7121.950, T_Kep=7108.613, T_walk/T_Kep=1.001876 (1+3M/2r=1.001875), T_walk/T_exact_Schwarzschild_areal=1.0000000000
+  r= 80.0: T_walk=20125.048, T_Kep=20106.193, T_walk/T_Kep=1.000938 (1+3M/2r=1.000938), T_walk/T_exact_Schwarzschild_areal=1.0000000000
+  r=150.0: T_walk=51647.450, T_Kep=51621.635, T_walk/T_Kep=1.000500 (1+3M/2r=1.000500), T_walk/T_exact_Schwarzschild_areal=1.0000000000
+  r=200.0: T_walk=79506.514, T_Kep=79476.706, T_walk/T_Kep=1.000375 (1+3M/2r=1.000375), T_walk/T_exact_Schwarzschild_areal=1.0000000000
+
+Elapsed: 15.86s

@@ -1,0 +1,20 @@
+B7 LorentzBounds (Symbolic expansions + Planck scale CRY-582 comparison)
+============================================================================
+SymPy residual CRY-168 w^2 - (nu^2+a^2+b^2+c^2+Delta_4) = 0
+  Axis massless w^2     = s**2
+  Diagonal massless w^2 = -s**4/9 + s**2
+  Single-handed E^2     = -kx**4/3 - kx**2*ky**2 - kx**2*kz**2 + kx**2 - 2*kx*ky*kz - ky**4/3 - ky**2*kz**2 + ky**2 - kz**4/3 + kz**2
+
+Numeric exact cos(w)=F spot-check (s=0.05):
+  nu=0: w_axis=0.050000000000, w_diag=0.049993054688, (w_diag^2 - w_ax^2)/s^4 = -0.111117 (pred -1/9 = -0.111111)
+  nu=0.05: w(+diag)=0.0707080455, w(-diag)=0.0706740153, split = 3.403e-05
+
+Physical units using CRY-582 (1 axis-step = 1.14349 l_P, M_Pl = 1.22089e+19 GeV [from memory]):
+  1) Symmetric rule in time (CRY-168, nu=0): zero O(E/E_P); leading O(E^2/E_P^2) diagonal shift |dv/c| = 0.2179 (E/M_Pl)^2 => E_LV,2 = 2.615e+19 GeV
+  2) Single-handed Weyl (QUA-127, nu=0): linear O(E/E_P) along diagonal |dv/c| = 0.4401 (E/M_Pl) => E_LV,1 = 2.774e+19 GeV
+  3) Massive combined fixed-order step (CRY-1159): band splitting 0.04..0.31 |q|^2 in kinetic term => O(0.1) fractional anisotropy ALREADY at O(p^2) (zeroth order in E/E_P)!
+
+Fractional speed deviation |dv/c| at benchmark energies:
+  E = 1.0e+03 GeV (s=9.366e-17): CRY-168 O(E^2) = 1.462e-33 | QUA-127 O(E) = 3.605e-17
+  E = 1.0e+05 GeV (s=9.366e-15): CRY-168 O(E^2) = 1.462e-29 | QUA-127 O(E) = 3.605e-15
+  E = 1.0e+10 GeV (s=9.366e-10): CRY-168 O(E^2) = 1.462e-19 | QUA-127 O(E) = 3.605e-10

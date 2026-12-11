@@ -1,0 +1,50 @@
+\section{All of E8 under the standard-model group}\label{census-of-e8}
+
+The climb ends at E8 with 240 roots and 8 Cartan directions, 248 in all. This section sorts them, first by the last three nodes and then by the standard-model group, and counts the sets of four mutually perpendicular lines. The sorting by nodes is a theorem in Lean; the count of multiplets is computed exactly, with the labels a reading. What the multiplets beyond the matter are stays open.
+
+\paragraph{By nodes 6, 7 and 8}
+The coefficients $(c_6, c_7, c_8)$ divide the 240 roots into exactly 27 sets \mk{L CRY-215}:
+
+\begin{itemize}
+\item the 40 roots with $(c_6, c_7, c_8) = (0,0,0)$, which are the roots of $D_5$;
+\item eight sets of sixteen, the four generations and their four mirrors, 128 roots;
+\item six sets of ten, 60 roots;
+\item twelve single roots.
+\end{itemize}
+This is the root content of E8 under $\mathrm{SO}(10) \times \mathrm{SU}(4)$:
+
+\[248 = (45, 1) + (1, 15) + (16, 4) + (\overline{16}, \bar 4) + (10, 6) .\]
+
+Each ten is the sum of exactly one pair of sixteens (and one pair of mirrors), in the sense that its label is the sum of their labels; each single root is the difference of exactly one ordered pair of sixteens. This is the textbook decomposition, with the Cartan directions shared as $5 + 3$ between the two factors: $45 = 40 + 5$ and $15 = 12 + 3$.
+
+The single coefficient on node 6 already sorts the roots by kind \mk{L CRY-231}. Its absolute value is
+
+\[|c_6| = 0, 1, 2, 3, 4 \quad\text{for}\quad 46, 96, 60, 32, 6 \text{ roots}.\]
+
+The 46 are $D_5$ and the six roots $\pm\alpha_7, \pm\alpha_8, \pm(\alpha_7 + \alpha_8)$ that carry the first three sixteens into each other; the 96 are exactly the sixteens $C_1, C_2, C_3$ and their mirrors; the 60 are the six tens; the 32 are $C_4$ and its mirror; the 6 are the roots that carry the first three sixteens to $C_4$ and back. Since each of the three labels $(1,0,0), (1,1,0), (1,1,1)$ has a one on node 6, $c_6$ is the sum of a label's coordinates in their basis; for sizes one to three it counts how many of the three sixteens a root's label is made of.
+
+\paragraph{Under the standard-model group}
+Now give the roots the older labels: colour on nodes 1 and 3, weak isospin on node 2, hypercharge from node 4 \mk{CRY-027}. Then the 248 states fall into 99 multiplets of $\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)$, computed exactly with the labels put in, and counting each uncharged direction of the room beside the forces, and hypercharge's direction, as a singlet of its own \mk{C CRY-213, CRY-892}:
+
+\begin{itemize}
+\item three gauge multiplets: colour's octet (6 roots of $E_3$ and 2 Cartan directions), the weak triplet (2 roots of $E_2$ and 1 direction) and the hypercharge singlet (1 direction);
+\item eight sixteens, four generations and their four mirrors, each exactly one generation with its neutral singlet: 48 multiplets on 128 roots (in these labels, the older ones; with the tick's own labels the 240 roots sort differently, into the seven classes of the section `Seven classes of counts');
+\item 48 further multiplets on 104 roots and 4 Cartan directions: 12 roots that would turn a quark into a lepton (these are exactly the roots new at $E_4$); 20 roots in sets shaped like matter but in no generation (exactly the roots new at $E_5$); 24 roots in 12 weak doublets with the charges of a Higgs doublet; 36 roots in 12 colour triplets; 12 roots and 4 directions with no charge at all.
+\end{itemize}
+Every charge adds to nought over all 248 and over each sixteen. Of the eight sixteens of matter, four are of one kind, first appearing one at $E_6$, one at $E_7$ and two at $E_8$, and four are their mirrors \mk{CRY-213}.
+
+Each sixteen in E8 comes with its mirror, the negatives of its roots. That the four sixteens are the matter and their mirrors its conjugates, and not a second set of fermions of the other chirality, is the left-handed convention of the previous sections, a choice of ours \mk{CRY-205}. The convention is not free of consequence: with all fermions in a single left-handed multiplet of the 248 the trilinear coupling of E8 is antisymmetric under exchange and gives no mass at all \mk{CRY-1186}, so the two chiralities must enter as separate fields.
+
+\paragraph{Fours of perpendicular lines}
+A line is a root with its opposite; E8 has 120. Sets of four mutually perpendicular lines number
+
+\[122{,}850, \qquad \text{that is } 1{,}965{,}600 \text{ sets of four roots},\]
+
+counted by moving any line to one fixed line and counting the 4,095 perpendicular triples beside it: $4N = 120 \cdot 4095$ (Lean) \mk{L CRY-1662}. With the tick's own labels, the fours that lie inside one kind are 450 for the right-handed down quarks, 60 for the quark doublets and 30 for the lepton doublets, the same for their opposites, and none for any other kind. No four lies inside a set of roots that share kind, colour, weak isospin and day sum (Lean) \mk{CRY-1662}. So the four generations of one kind are never four perpendicular lines. The four images of the day vector under the turn of four are not perpendicular either: their products are 30, 24, 22, 24 (section `The turn of four').
+
+\paragraph{What is put in, and what stays open}
+Put in are the readings of which nodes are which forces and carriers \mk{CRY-027}, and the left-handed convention for the sixteen \mk{CRY-205}.
+
+What the 48 further multiplets are is open. For the model to hold, they must be hard to observe: the 12 roots that turn a quark into a lepton are leptoquarks, whose exchange would allow proton decay, and nothing here removes them or makes them heavy. That is a requirement we state, not a result \mk{R CRY-229}.
+
+Which perpendicular four, if any, is a body is not said \mk{CRY-1662}.

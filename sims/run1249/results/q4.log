@@ -1,0 +1,6 @@
+{"RH": 50, "m": 0.05, "gap_mean_min": 19.635174, "gap_law_band_top": 7.0, "gap_1236_rule": 6.666358, "gap_over_RH": 0.392703, "tick_nearest": 1430, "tick_back_at_top": 2330, "squares": 1.0}
+{"RH": 100, "m": 0.05, "gap_mean_min": 17.505236, "gap_law_band_top": 13.0, "gap_1236_rule": 13.332716, "gap_over_RH": 0.175052, "tick_nearest": 2730, "tick_back_at_top": 5100, "squares": 1.0}
+{"RH": 200, "m": 0.05, "gap_mean_min": 27.102381, "gap_law_band_top": 26.0, "gap_1236_rule": 26.665432, "gap_over_RH": 0.135512, "tick_nearest": 5310, "tick_back_at_top": 10260, "squares": 1.0}
+{"RH": 400, "m": 0.05, "gap_mean_min": 51.339686, "gap_law_band_top": 51.0, "gap_1236_rule": 53.330864, "gap_over_RH": 0.128349, "tick_nearest": 10570, "tick_back_at_top": 20520, "squares": 1.0}
+{"RH": 100, "m": 0.2, "gap_mean_min": 47.115546, "gap_law_band_top": 47.0, "gap_1236_rule": 53.293836, "gap_over_RH": 0.471155, "tick_nearest": 1700, "tick_back_at_top": 3230, "squares": 1.0}
+{"RH": 100, "m": 0.02, "gap_mean_min": 23.548933, "gap_law_band_top": 6.0, "gap_1236_rule": 5.333294, "gap_over_RH": 0.235489, "tick_nearest": 3710, "tick_back_at_top": 5940, "squares": 1.0}

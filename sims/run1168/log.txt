@@ -1,0 +1,6 @@
+grid 64: G0 = 1.384513
+grid 128: G0 = 1.388858
+grid 256: G0 = 1.391031
+extrapolated: 1.39320; Watson's body-centred number Gamma(1/4)^4/(4 pi^3) = 1.393204
+with Watson's number: h1 = 0.35889; smallest body's far mass 4/(pi G0) = 0.91389 cells; its wall at 0.45695 of a cell; g = 8/(pi^2 G0) = 0.58180; phase for a bit pi G0 = 4.37688
+run 1166's box value 1.3536 over Watson's: 0.9716

@@ -1,0 +1,97 @@
+=== BENCHMARK run2093 0p: delta=0.069330, B=10.02408, c25=0.539062 ===
+  Baseline 20x20                       | cMss=2.67e+03 cMe=6.58e+05 Nnu=6  gap=(3.1x,19050.8x) v0=(0.976,0.024,0.000|ov=1.000) | PMNS=0.451 chi2=7.3759 m17=1.0178 Vus(+1.65s)
+  sv[:8]/sv[2] (Baseline): [ 0.03  0.13  1.    1.8   1.81  7.82 12.52 21.2 ]
+
+=== TEST 1: ANATOMY OF M_eff (10x10 BLOCKS) ===
+  M_LL  : ||.||_F=7118.3135, cond=18296.99, sv=[3.8150000e-01 1.6823000e+00 3.6996000e+00 1.0902900e+01 4.2855100e+01
+ 8.7995900e+01 3.0739120e+02 5.4383790e+02 1.2407646e+03 6.9807540e+03]
+  M_LLB : ||.||_F=6767.5118, cond=30675.87, sv=[2.1380000e-01 1.1519000e+00 1.4504000e+00 8.3422000e+00 1.8550700e+01
+ 1.2433280e+02 3.1433740e+02 6.1495400e+02 1.5155564e+03 6.5581592e+03]
+  M_LBL : ||.||_F=6767.5118, cond=30675.87, sv=[2.1380000e-01 1.1519000e+00 1.4504000e+00 8.3422000e+00 1.8550700e+01
+ 1.2433280e+02 3.1433740e+02 6.1495400e+02 1.5155564e+03 6.5581592e+03]
+  M_LBLB: ||.||_F=7118.3135, cond=18296.99, sv=[3.8150000e-01 1.6823000e+00 3.6996000e+00 1.0902900e+01 4.2855100e+01
+ 8.7995900e+01 3.0739120e+02 5.4383790e+02 1.2407646e+03 6.9807540e+03]
+
+=== TEST 1a: PURE CHIRAL 10x10 M_LL = -B_L0 Mss^-1 B_L0^H ===
+  1a. Chiral 10x10 (G10 Schur)         | cMss=2.67e+03 cMe=1.83e+04 Nnu=4  gap=(2.9x,18297.0x) v0=(0.972,0.028,0.000|ov=0.865) | PMNS=6407.465 chi2=704216.8814 m17=50.0344 t/c(-782.54s)
+  sv[:8]/sv[2] (M_LL): [1.000e-01 4.500e-01 1.000e+00 2.950e+00 1.158e+01 2.379e+01 8.309e+01
+ 1.470e+02]
+  1a Direct M_LL light-3 QR : PMNS=6876.231, chi2=704685.6475, m17=50.0344 t/c(-782.54s)
+  1a Direct M_LL[Pcp,Pcp]   : PMNS=7533.271, chi2=705342.6872, m17=50.0344 t/c(-782.54s)
+
+=== TEST 1b: ASYMMETRIC MIRROR B_LB0 -> eps*B_LB0 & MIRROR-ONLY MAJORANA ===
+  1b-eps=0                             | REJECTED cond >= 1e8 (cMss=2.67e+03, cMe=6.98e+303)
+  1b-eps=0.1                           | cMss=2.67e+03 cMe=2.12e+07 Nnu=4  gap=(1.4x,52418.1x) v0=(0.971,0.028,0.000|ov=0.991) | PMNS=1254.699 chi2=10760.4650 m17=2.0640 tau/mu(+61.23s)
+  1b-eps=0.5                           | cMss=2.67e+03 cMe=1.14e+06 Nnu=6  gap=(2.6x,20737.8x) v0=(0.974,0.026,0.000|ov=0.997) | PMNS=123.719 chi2=2888.9062 m17=1.3134 tau/mu(+36.93s)
+  1b-eps=1                             | cMss=2.67e+03 cMe=6.58e+05 Nnu=6  gap=(3.1x,19050.8x) v0=(0.976,0.024,0.000|ov=1.000) | PMNS=0.451 chi2=7.3759 m17=1.0178 Vus(+1.65s)
+  1b-eps=2                             | cMss=2.67e+03 cMe=1.14e+06 Nnu=6  gap=(4.5x,24290.8x) v0=(0.976,0.024,0.000|ov=0.998) | PMNS=247.417 chi2=3068.1989 m17=1.5730 mu/e(-35.38s)
+  1b-eps=10                            | cMss=2.67e+03 cMe=2.12e+07 Nnu=4  gap=(9.7x,45354.9x) v0=(0.976,0.024,0.000|ov=0.997) | PMNS=1657.268 chi2=9154.1456 m17=3.2008 mu/e(-57.22s)
+  1b-Lam(I10) x10                      | cMss=2.67e+03 cMe=3.27e+05 Nnu=4  gap=(2.9x,18290.1x) v0=(0.973,0.026,0.000|ov=0.862) | PMNS=6416.016 chi2=706887.6728 m17=52.3847 t/c(-791.72s)
+  1b-Lam(I10) x100                     | cMss=2.67e+03 cMe=3.26e+06 Nnu=4  gap=(2.9x,18296.9x) v0=(0.972,0.028,0.000|ov=0.864) | PMNS=6407.530 chi2=704742.1154 m17=50.3347 t/c(-783.74s)
+  1b-Lam(I10) x10000                   | REJECTED cond >= 1e8 (cMss=2.67e+03, cMe=3.26e+08)
+  1b-Lam(Pcp) x10                      | cMss=2.67e+03 cMe=3.88e+05 Nnu=8  gap=(1.2x,2344.1x) v0=(0.950,0.050,0.000|ov=0.789) | PMNS=11457.116 chi2=1346672.8732 m17=31.2024 tau/mu(+820.07s)
+  1b-Lam(Pcp) x100                     | cMss=2.67e+03 cMe=3.88e+06 Nnu=8  gap=(1.2x,2344.1x) v0=(0.950,0.050,0.000|ov=0.789) | PMNS=11457.448 chi2=1346727.1534 m17=31.1917 tau/mu(+820.15s)
+  1b-Lam(Pcp) x10000                   | REJECTED cond >= 1e8 (cMss=2.67e+03, cMe=3.88e+08)
+  1b-Lam(CR+P0) x10                    | cMss=2.67e+03 cMe=1.35e+06 Nnu=6  gap=(3.0x,11293.2x) v0=(0.853,0.144,0.003|ov=0.832) | PMNS=14122.415 chi2=493870.3024 m17=12.9757 t/c(-478.74s)
+  1b-Lam(CR+P0) x100                   | cMss=2.67e+03 cMe=1.34e+07 Nnu=6  gap=(3.0x,11268.0x) v0=(0.854,0.143,0.003|ov=0.837) | PMNS=14388.745 chi2=508009.2349 m17=13.8491 t/c(-488.88s)
+  1b-Lam(CR+P0) x10000                 | REJECTED cond >= 1e8 (cMss=2.67e+03, cMe=1.34e+09)
+  1b-Lam(P0) x10                       | cMss=2.67e+03 cMe=4.08e+06 Nnu=7  gap=(1.9x,18022.9x) v0=(0.947,0.052,0.001|ov=0.966) | PMNS=22552.700 chi2=77574.3262 m17=27.6388 t/c(-185.84s)
+  1b-Lam(P0) x100                      | cMss=2.67e+03 cMe=4.08e+07 Nnu=7  gap=(1.9x,17983.9x) v0=(0.947,0.052,0.001|ov=0.966) | PMNS=22584.670 chi2=77620.1839 m17=27.7528 t/c(-185.82s)
+  1b-Lam(P0) x10000                    | REJECTED cond >= 1e8 (cMss=2.67e+03, cMe=4.08e+09)
+
+=== TEST 2a: SALEM EXPONENT D^p ON B0 AND Mss (cond < 1e8) ===
+  2a (pB=0, pM=0)                      | cMss=1.81e+01 cMe=3.24e+03 Nnu=9  gap=(1.8x,371.3x) v0=(0.497,0.415,0.088|ov=0.737) | PMNS=5257.402 chi2=797921.6604 m17=18.1754 tau/mu(+489.35s)
+  2a (pB=0, pM=0.25)                   | cMss=1.17e+02 cMe=1.82e+04 Nnu=7  gap=(2.2x,554.8x) v0=(0.480,0.442,0.079|ov=0.709) | PMNS=13872.965 chi2=1062646.8911 m17=15.0268 mu/e(+715.84s)
+  2a (pB=0, pM=0.5)                    | cMss=2.67e+03 cMe=4.41e+05 Nnu=6  gap=(1.8x,2510.7x) v0=(0.460,0.449,0.090|ov=0.704) | PMNS=11227.648 chi2=978874.5057 m17=16.8955 mu/e(+652.74s)
+  2a (pB=0, pM=1)                      | REJECTED cond >= 1e8 (cMss=2.31e+06, cMe=4.02e+08)
+  2a (pB=0, pM=1.5)                    | REJECTED cond >= 1e8 (cMss=2.30e+09, cMe=n/a)
+  2a (pB=0, pM=2)                      | REJECTED cond >= 1e8 (cMss=2.35e+12, cMe=n/a)
+  2a (pB=0.25, pM=0)                   | cMss=1.81e+01 cMe=2.28e+05 Nnu=9  gap=(1.7x,5437.5x) v0=(0.892,0.101,0.007|ov=0.978) | PMNS=5798.387 chi2=212565.8872 m17=6.5094 b/t(+262.08s)
+  2a (pB=0.25, pM=0.25)                | cMss=1.17e+02 cMe=3.02e+04 Nnu=7  gap=(2.2x,1889.6x) v0=(0.889,0.105,0.007|ov=0.967) | PMNS=1661.717 chi2=149774.7677 m17=4.1112 b/t(+235.62s)
+  2a (pB=0.25, pM=0.5)                 | cMss=2.67e+03 cMe=7.15e+04 Nnu=7  gap=(2.0x,3309.8x) v0=(0.878,0.116,0.006|ov=0.951) | PMNS=10921.748 chi2=256068.3490 m17=9.4883 mu/e(+314.36s)
+  2a (pB=0.25, pM=1)                   | cMss=2.31e+06 cMe=3.60e+07 Nnu=6  gap=(2.5x,60212.9x) v0=(0.874,0.118,0.008|ov=0.957) | PMNS=8506.839 chi2=188018.0917 m17=7.6954 mu/e(+245.46s)
+  2a (pB=0.25, pM=1.5)                 | REJECTED cond >= 1e8 (cMss=2.30e+09, cMe=n/a)
+  2a (pB=0.25, pM=2)                   | REJECTED cond >= 1e8 (cMss=2.35e+12, cMe=n/a)
+  2a (pB=0.5, pM=0)                    | cMss=1.81e+01 cMe=8.85e+07 Nnu=7  gap=(2.0x,88528.3x) v0=(0.978,0.022,0.000|ov=0.989) | PMNS=18904.915 chi2=85415.2530 m17=34.7585 t/c(-240.45s)
+  2a (pB=0.5, pM=0.25)                 | cMss=1.17e+02 cMe=5.39e+06 Nnu=8  gap=(1.7x,44087.8x) v0=(0.978,0.022,0.000|ov=0.991) | PMNS=9172.636 chi2=53726.6995 m17=12.6224 t/c(-196.53s)
+  2a (pB=0.5, pM=1)                    | cMss=2.31e+06 cMe=1.98e+07 Nnu=5  gap=(4.2x,138250.4x) v0=(0.973,0.027,0.000|ov=0.995) | PMNS=9536.650 chi2=41254.2447 m17=8.0017 t/c(+149.07s)
+  2a (pB=0.5, pM=1.5)                  | REJECTED cond >= 1e8 (cMss=2.30e+09, cMe=n/a)
+  2a (pB=0.5, pM=2)                    | REJECTED cond >= 1e8 (cMss=2.35e+12, cMe=n/a)
+  2a (pB=1, pM=0)                      | REJECTED cond >= 1e8 (cMss=1.81e+01, cMe=2.83e+13)
+  2a (pB=1, pM=0.25)                   | REJECTED cond >= 1e8 (cMss=1.17e+02, cMe=1.41e+12)
+  2a (pB=1, pM=0.5)                    | REJECTED cond >= 1e8 (cMss=2.67e+03, cMe=7.49e+10)
+  2a (pB=1, pM=1)                      | REJECTED cond >= 1e8 (cMss=2.31e+06, cMe=5.03e+08)
+  2a (pB=1, pM=1.5)                    | REJECTED cond >= 1e8 (cMss=2.30e+09, cMe=n/a)
+  2a (pB=1, pM=2)                      | REJECTED cond >= 1e8 (cMss=2.35e+12, cMe=n/a)
+  2a (pB=1.5, pM=0)                    | REJECTED cond >= 1e8 (cMss=1.81e+01, cMe=5.64e+18)
+  2a (pB=1.5, pM=0.25)                 | REJECTED cond >= 1e8 (cMss=1.17e+02, cMe=6.05e+17)
+  2a (pB=1.5, pM=0.5)                  | REJECTED cond >= 1e8 (cMss=2.67e+03, cMe=2.79e+16)
+  2a (pB=1.5, pM=1)                    | REJECTED cond >= 1e8 (cMss=2.31e+06, cMe=7.34e+13)
+  2a (pB=1.5, pM=1.5)                  | REJECTED cond >= 1e8 (cMss=2.30e+09, cMe=n/a)
+  2a (pB=1.5, pM=2)                    | REJECTED cond >= 1e8 (cMss=2.35e+12, cMe=n/a)
+  2a (pB=2, pM=0)                      | REJECTED cond >= 1e8 (cMss=1.81e+01, cMe=1.79e+24)
+  2a (pB=2, pM=0.25)                   | REJECTED cond >= 1e8 (cMss=1.17e+02, cMe=4.61e+22)
+  2a (pB=2, pM=0.5)                    | REJECTED cond >= 1e8 (cMss=2.67e+03, cMe=2.22e+21)
+  2a (pB=2, pM=1)                      | REJECTED cond >= 1e8 (cMss=2.31e+06, cMe=1.28e+19)
+  2a (pB=2, pM=1.5)                    | REJECTED cond >= 1e8 (cMss=2.30e+09, cMe=n/a)
+  2a (pB=2, pM=2)                      | REJECTED cond >= 1e8 (cMss=2.35e+12, cMe=n/a)
+
+=== TEST 2b: STAGE-3 PLACE WEIGHTS s5=(1/M1,1/M2,1,1,1) IN B0 AND Mss ===
+  2b-p0.5-prod S20 in Mss              | REJECTED cond >= 1e8 (cMss=1.69e+11, cMe=n/a)
+  2b-p0.5-prod S20 in B0               | REJECTED cond >= 1e8 (cMss=2.67e+03, cMe=4.53e+12)
+  2b-p0.5-prod L0 in B0                | REJECTED cond >= 1e8 (cMss=2.67e+03, cMe=9.21e+12)
+  2b-p0.5-prod ALL                     | REJECTED cond >= 1e8 (cMss=1.69e+11, cMe=n/a)
+  2b-p0.5-sqrt S20 in Mss              | REJECTED cond >= 1e8 (cMss=6.98e+06, cMe=5.47e+08)
+  2b-p0.5-sqrt S20 in B0               | REJECTED cond >= 1e8 (cMss=2.67e+03, cMe=9.49e+08)
+  2b-p0.5-sqrt L0 in B0                | REJECTED cond >= 1e8 (cMss=2.67e+03, cMe=4.23e+08)
+  2b-p0.5-sqrt ALL                     | REJECTED cond >= 1e8 (cMss=6.98e+06, cMe=4.23e+08)
+  2b-p0-prod S20 in Mss                | REJECTED cond >= 1e8 (cMss=8.95e+08, cMe=n/a)
+  2b-p0-prod S20 in B0                 | REJECTED cond >= 1e8 (cMss=1.81e+01, cMe=2.50e+10)
+  2b-p0-prod L0 in B0                  | REJECTED cond >= 1e8 (cMss=1.81e+01, cMe=3.67e+10)
+  2b-p0-prod ALL                       | REJECTED cond >= 1e8 (cMss=8.95e+08, cMe=n/a)
+  2b-p0-sqrt S20 in Mss                | cMss=3.85e+04 cMe=5.13e+06 Nnu=5  gap=(1.5x,3390.8x) v0=(0.402,0.469,0.129|ov=0.668) | PMNS=16621.793 chi2=1044814.1221 m17=20.8171 tau/mu(+626.46s)
+  2b-p0-sqrt S20 in B0                 | cMss=1.81e+01 cMe=4.79e+06 Nnu=4  gap=(2.3x,12432.3x) v0=(0.467,0.429,0.105|ov=0.715) | PMNS=14010.110 chi2=1163784.4885 m17=581.8008 tau/mu(+737.84s)
+  2b-p0-sqrt L0 in B0                  | cMss=1.81e+01 cMe=1.84e+06 Nnu=4  gap=(3.0x,61017.4x) v0=(0.927,0.073,0.000|ov=0.474) | PMNS=13911.895 chi2=4576545.5482 m17=114.8161 mu/e(+1754.96s)
+  2b-p0-sqrt ALL                       | cMss=3.85e+04 cMe=1.84e+06 Nnu=4  gap=(3.0x,61017.4x) v0=(0.927,0.073,0.000|ov=0.474) | PMNS=13911.895 chi2=4576545.5179 m17=114.8157 mu/e(+1754.96s)
+
+Elapsed: 0.16s

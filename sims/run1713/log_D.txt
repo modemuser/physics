@@ -1,0 +1,164 @@
+
+== 9
+ singlet shift 0.10833333333333336  doublet [np.float64(0.4), np.float64(0.6666666666666666)]
+ block [np.float64(0.09020520820701824), np.float64(0.4118252888794497), np.float64(0.6729695029135319)]
+ kernel(u) [np.float64(7.968329481879914e-17), np.float64(0.4), np.float64(0.6666666666666667)]
+   block max/min (mass)       7.4604
+   block max/min (amp^2)      55.658
+   block max/mid (mass)       1.6341
+   block max/mid (amp^2)      2.6703
+   block mid/min (mass)       4.5654
+   block mid/min (amp^2)      20.843
+   kernel max/min (mass)      inf/zero-eig
+   kernel max/min (amp^2)     inf/zero-eig
+   kernel max/mid (mass)      1.6667
+   kernel max/mid (amp^2)     2.7778
+   kernel mid/min (mass)      inf/zero-eig
+   kernel mid/min (amp^2)     inf/zero-eig
+   doublet max/min (mass)     1.6667
+   doublet max/min (amp^2)    2.7778
+ guide hits within 1%: []
+   nearest to mu/e : (271.5, 'block max/min (amp^2)', np.float64(55.658))
+   nearest to tau/e : (6147.44, 'block max/min (amp^2)', np.float64(55.658))
+   nearest to tau/mu : (23.94, 'block mid/min (amp^2)', np.float64(20.843))
+
+== 13
+ singlet shift 0.38095238095238104  doublet [np.float64(0.19047619047619047), np.float64(0.2857142857142857)]
+ block [np.float64(0.18469903125906462), np.float64(0.2857142857142857), np.float64(0.3867295401695068)]
+ kernel(u) [np.float64(-7.601139033618923e-17), np.float64(0.1904761904761905), np.float64(0.2857142857142857)]
+   block max/min (mass)       2.0938
+   block max/min (amp^2)      4.3842
+   block max/mid (mass)       1.3536
+   block max/mid (amp^2)      1.8321
+   block mid/min (mass)       1.5469
+   block mid/min (amp^2)      2.393
+   kernel max/min (mass)      inf/zero-eig
+   kernel max/min (amp^2)     inf/zero-eig
+   kernel max/mid (mass)      1.5
+   kernel max/mid (amp^2)     2.25
+   kernel mid/min (mass)      inf/zero-eig
+   kernel mid/min (amp^2)     inf/zero-eig
+   doublet max/min (mass)     1.5
+   doublet max/min (amp^2)    2.25
+ guide hits within 1%: []
+   nearest to mu/e : (4616.26, 'block max/min (amp^2)', np.float64(4.384))
+   nearest to tau/e : (79212.97, 'block max/min (amp^2)', np.float64(4.384))
+   nearest to tau/mu : (283.59, 'block max/min (amp^2)', np.float64(4.384))
+
+== 18
+ singlet shift 0.22916666666666674  doublet [np.float64(-3.6500633929153817e-34), np.float64(0.2564102564102565)]
+ block [np.float64(-4.9112816054141426e-17), np.float64(0.2163461538461538), np.float64(0.2692307692307692)]
+ kernel(u) [np.float64(2.985593573371706e-18), np.float64(5.400780063092251e-17), np.float64(0.2564102564102565)]
+   block max/min (mass)       inf/zero-eig
+   block max/min (amp^2)      inf/zero-eig
+   block max/mid (mass)       1.2444
+   block max/mid (amp^2)      1.5486
+   block mid/min (mass)       inf/zero-eig
+   block mid/min (amp^2)      inf/zero-eig
+   kernel max/min (mass)      inf/zero-eig
+   kernel max/min (amp^2)     inf/zero-eig
+   kernel max/mid (mass)      inf/zero-eig
+   kernel max/mid (amp^2)     inf/zero-eig
+   kernel mid/min (mass)      inf/zero-eig
+   kernel mid/min (amp^2)     inf/zero-eig
+   doublet max/min (mass)     inf/zero-eig
+   doublet max/min (amp^2)    inf/zero-eig
+ guide hits within 1%: []
+   nearest to mu/e : (13251.57, 'block max/mid (amp^2)', np.float64(1.549))
+   nearest to tau/e : (224432.21, 'block max/mid (amp^2)', np.float64(1.549))
+   nearest to tau/mu : (985.92, 'block max/mid (amp^2)', np.float64(1.549))
+
+== 25
+ singlet shift 0.13622526636225268  doublet [np.float64(-7.435283574354171e-18), np.float64(0.2678843226788432)]
+ block [np.float64(-3.015627214950021e-17), np.float64(0.08671278972749076), np.float64(0.317396799313605)]
+ kernel(u) [np.float64(1.3519728843178979e-17), np.float64(3.7272655015506284e-17), np.float64(0.26788432267884316)]
+   block max/min (mass)       inf/zero-eig
+   block max/min (amp^2)      inf/zero-eig
+   block max/mid (mass)       3.6603
+   block max/mid (amp^2)      13.398
+   block mid/min (mass)       inf/zero-eig
+   block mid/min (amp^2)      inf/zero-eig
+   kernel max/min (mass)      inf/zero-eig
+   kernel max/min (amp^2)     inf/zero-eig
+   kernel max/mid (mass)      inf/zero-eig
+   kernel max/mid (amp^2)     inf/zero-eig
+   kernel mid/min (mass)      inf/zero-eig
+   kernel mid/min (amp^2)     inf/zero-eig
+   doublet max/min (mass)     inf/zero-eig
+   doublet max/min (amp^2)    inf/zero-eig
+ guide hits within 1%: []
+   nearest to mu/e : (1443.28, 'block max/mid (amp^2)', np.float64(13.398))
+   nearest to tau/e : (25853.2, 'block max/mid (amp^2)', np.float64(13.398))
+   nearest to tau/mu : (25.52, 'block max/mid (amp^2)', np.float64(13.398))
+
+== 38
+ singlet shift 0.014075589323982098  doublet [np.float64(0.1829339567504383), np.float64(0.24060003896356913)]
+ block [np.float64(0.013960959895488416), np.float64(0.18293395675043836), np.float64(0.24071466839206268)]
+ kernel(u) [np.float64(1.2217001053034992e-17), np.float64(0.18293395675043836), np.float64(0.24060003896356907)]
+   block max/min (mass)       17.242
+   block max/min (amp^2)      297.29
+   block max/mid (mass)       1.3159
+   block max/mid (amp^2)      1.7315
+   block mid/min (mass)       13.103
+   block mid/min (amp^2)      171.7
+   kernel max/min (mass)      inf/zero-eig
+   kernel max/min (amp^2)     inf/zero-eig
+   kernel max/mid (mass)      1.3152
+   kernel max/mid (amp^2)     1.7298
+   kernel mid/min (mass)      inf/zero-eig
+   kernel mid/min (amp^2)     inf/zero-eig
+   doublet max/min (mass)     1.3152
+   doublet max/min (amp^2)    1.7298
+ guide hits within 1%: []
+   nearest to mu/e : (20.43, 'block mid/min (amp^2)', np.float64(171.695))
+   nearest to tau/e : (1069.65, 'block max/min (amp^2)', np.float64(297.286))
+   nearest to tau/mu : (2.53, 'block max/min (mass)', np.float64(17.242))
+
+== par
+ singlet shift 0.051136363636363646  doublet [np.float64(-8.854726731621611e-35), np.float64(2.0110259712811596e-37)]
+ block [np.float64(1.6865049357114667e-18), np.float64(6.506965032663241e-18), np.float64(0.051136363636363646)]
+ kernel(u) [np.float64(-1.182599222390744e-17), np.float64(-7.995642099714888e-19), np.float64(1.9048451654115914e-18)]
+   block max/min (mass)       inf/zero-eig
+   block max/min (amp^2)      inf/zero-eig
+   block max/mid (mass)       inf/zero-eig
+   block max/mid (amp^2)      inf/zero-eig
+   block mid/min (mass)       inf/zero-eig
+   block mid/min (amp^2)      inf/zero-eig
+   kernel max/min (mass)      inf/zero-eig
+   kernel max/min (amp^2)     inf/zero-eig
+   kernel max/mid (mass)      inf/zero-eig
+   kernel max/mid (amp^2)     inf/zero-eig
+   kernel mid/min (mass)      inf/zero-eig
+   kernel mid/min (amp^2)     inf/zero-eig
+   doublet max/min (mass)     inf/zero-eig
+   doublet max/min (amp^2)    inf/zero-eig
+ guide hits within 1%: []
+   nearest to mu/e : None
+   nearest to tau/e : None
+   nearest to tau/mu : None
+
+== E61
+ singlet shift 0.1218699248322404  doublet [np.float64(0.06299212598425198), np.float64(0.17755337569919716)]
+ block [np.float64(0.06299212598425197), np.float64(0.10056191306251032), np.float64(0.19886138746892718)]
+ kernel(u) [np.float64(-3.436771159285261e-18), np.float64(0.06299212598425194), np.float64(0.17755337569919719)]
+   block max/min (mass)       3.1569
+   block max/min (amp^2)      9.9662
+   block max/mid (mass)       1.9775
+   block max/mid (amp^2)      3.9105
+   block mid/min (mass)       1.5964
+   block mid/min (amp^2)      2.5486
+   kernel max/min (mass)      inf/zero-eig
+   kernel max/min (amp^2)     inf/zero-eig
+   kernel max/mid (mass)      2.8187
+   kernel max/mid (amp^2)     7.9448
+   kernel mid/min (mass)      inf/zero-eig
+   kernel mid/min (amp^2)     inf/zero-eig
+   doublet max/min (mass)     2.8187
+   doublet max/min (amp^2)    7.9448
+ guide hits within 1%: []
+   nearest to mu/e : (1974.7, 'block max/min (amp^2)', np.float64(9.966))
+   nearest to tau/e : (34790.02, 'block max/min (amp^2)', np.float64(9.966))
+   nearest to tau/mu : (68.74, 'block max/min (amp^2)', np.float64(9.966))
+
+NULL (random Wishart 4x4, 8 dof, same recipe, tol 1 percent): P(at least one guide hit per X)=0.0387, mean hits per X=0.0398
+NULL tol 3%: P(>=1 hit)=0.1110

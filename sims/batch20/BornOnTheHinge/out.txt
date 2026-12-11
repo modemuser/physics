@@ -1,0 +1,12 @@
+=== S5: BornOnTheHinge & CRY-1208 (19/40 vs 1/2) ===
+E8 roots count: 240
+g(a) = <a, theta_root> distribution: {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+sum(g^2) = 120, mean(g^2) = 1/2 (= 4/rank at rank=8)
+Plain counts: alpha_plain = 21/40 (0.525000), omega_plain = 19/40 (0.475000)
+Gap 1/2 - 19/40 = 1/40 = 6/240 (the two |g|=2 roots counted once instead of 4x)
+Norm^2 of unit amplitude vector g/sqrt(120) on 240 roots = 0.999999999999997
+
+Hinge coordinates comparison (failed substitution test):
+  E8 plain (21/40, 19/40): u=-0.050000, lam=0.760388, th=-0.050021, phi=-0.050042, N=1.105263, 4aw=0.997500
+  Empty    (1/2,   1/2  ): u=+0.000000, lam=0.785398, th=+0.000000, phi=+0.000000, N=1.000000, 4aw=1.000000
+  -> 19/40 does NOT become 1/2 under any Hinge coordinate map.

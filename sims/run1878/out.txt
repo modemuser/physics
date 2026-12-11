@@ -1,0 +1,706 @@
+W order 30 M^15 = -1: False
+H0 order 30 M^15 = -1: False
+W7 order 12 M^15 = -1: False
+c_out order 30 M^15 = -1: True
+c_AB order 30 M^15 = -1: True
+c_BA order 30 M^15 = -1: True
+rings of W: 23, lengths [(2, 1), (3, 2), (5, 6), (6, 2), (10, 4), (15, 6), (30, 2)]
+rings of W^-1: 23, lengths [(2, 1), (3, 2), (5, 6), (6, 2), (10, 4), (15, 6), (30, 2)]
+rings of H0: 23, lengths [(2, 1), (3, 2), (5, 6), (6, 2), (10, 4), (15, 6), (30, 2)]
+rings of H0^-1: 23, lengths [(2, 1), (3, 2), (5, 6), (6, 2), (10, 4), (15, 6), (30, 2)]
+rings of W7: 42, lengths [(1, 2), (2, 5), (3, 4), (4, 15), (6, 6), (12, 10)]
+rings of W7^-1: 42, lengths [(1, 2), (2, 5), (3, 4), (4, 15), (6, 6), (12, 10)]
+rings of c_AB: 8, lengths [(30, 8)]
+
+=== TASK 1: the orbit rho_k = c^k theta in today's terms ===
+
+--- c_AB: V_k k=1..30 equals the known sequence; 15 lines unimodular: True (max minor 1, 2025 bases)
+k | kindA place col wk T3 Y | f g | ringWlen ringHlen | clsB copy name
+ 0 |         Qbar   p3  3b 2   1/2  -1/6 |  -1 -1 | 30  5 |       room_carrier  0 -
+ 1 |            L  p12   1 2   1/2  -1/2 |  -3 -1 | 10  5 |       room_carrier  0 -
+ 2 |            X    -   3 2   1/2  -5/6 |  -5 -1 |  6  5 |             matter -4 -e^c
+ 3 |          u^c   p1  3b 1     0  -2/3 |  -4  0 | 15  6 |             matter -4 -u
+ 4 |            L  p01   1 2   1/2  -1/2 |  -3  0 | 10 15 |             matter -4 -d^c
+ 5 |            L  p14   1 2   1/2  -1/2 |  -3  0 | 10 10 |         Higgs_10_6  0 -
+ 6 |            L  p13   1 2   1/2  -1/2 |  -3  0 | 10 15 |             matter  1 u^c
+ 7 |         ebar   p2   1 1     0    -1 |  -6  1 |  5 30 |     leptoquark_3_2  0 -
+ 8 | nu^c/singlet  s21   1 1     0     0 |   0  1 |  5 30 | other_triplet_or_1  0 -
+ 9 |         Qbar   p2  3b 2   1/2  -1/6 |  -1  1 | 30 15 |             matter -2 -d^c
+10 |         dbar  p02   3 1     0  -1/3 |  -2  1 | 15 10 |         Higgs_10_6  0 -
+11 | nu^c/singlet  s23   1 1     0     0 |   0  1 |  5 15 |             matter  4 u^c
+12 |         Qbar   p2  3b 2  -1/2  -1/6 |  -1  2 | 30  6 |             matter  4 d
+13 |      ubar(u)   p2   3 1     0   2/3 |   4  1 | 15  5 |             matter  4 nu^c
+14 |          d^c  p34  3b 1     0   1/3 |   2  1 | 15  5 |       room_carrier  0 -
+15 |            Q   p3   3 2  -1/2   1/6 |   1  1 | 30  5 |       room_carrier  0 -
+16 |         Lbar  p12   1 2  -1/2   1/2 |   3  1 | 10  5 |       room_carrier  0 -
+17 |            X    -  3b 2  -1/2   5/6 |   5  1 |  6  5 |             matter  4 e^c
+18 |      ubar(u)   p1   3 1     0   2/3 |   4  0 | 15  6 |             matter  4 u
+19 |         Lbar  p01   1 2  -1/2   1/2 |   3  0 | 10 15 |             matter  4 d^c
+20 |         Lbar  p14   1 2  -1/2   1/2 |   3  0 | 10 10 |         Higgs_10_6  0 -
+21 |         Lbar  p13   1 2  -1/2   1/2 |   3  0 | 10 15 |             matter -1 -u^c
+22 |          e^c   p2   1 1     0     1 |   6 -1 |  5 30 |     leptoquark_3_2  0 -
+23 | nu^c/singlet  s12   1 1     0     0 |   0 -1 |  5 30 | other_triplet_or_1  0 -
+24 |            Q   p2   3 2  -1/2   1/6 |   1 -1 | 30 15 |             matter  2 d^c
+25 |          d^c  p02  3b 1     0   1/3 |   2 -1 | 15 10 |         Higgs_10_6  0 -
+26 | nu^c/singlet  s32   1 1     0     0 |   0 -1 |  5 15 |             matter -4 -u^c
+27 |            Q   p2   3 2   1/2   1/6 |   1 -2 | 30  6 |             matter -4 -d
+28 |          u^c   p2  3b 1     0  -2/3 |  -4 -1 | 15  5 |             matter -4 -nu^c
+29 |         dbar  p34   3 1     0  -1/3 |  -2 -1 | 15  5 |       room_carrier  0 -
+B1(0..10): n=11 constant label functions: []
+    kindsA {'Qbar': 2, 'L': 4, 'X': 1, 'u^c': 1, 'ebar': 1, 'nu^c/singlet': 1, 'dbar': 1}  copiesB {0: 6, 4: 3, 1: 1, 2: 1}
+    placesA {'p3': 1, 'p12': 1, '-': 1, 'p1': 1, 'p01': 1, 'p14': 1, 'p13': 1, 'p2': 2, 's21': 1, 'p02': 1}
+B2(11..19): n=9 constant label functions: []
+    kindsA {'nu^c/singlet': 1, 'Qbar': 1, 'ubar(u)': 2, 'd^c': 1, 'Q': 1, 'Lbar': 2, 'X': 1}  copiesB {4: 6, 0: 3}
+    placesA {'s23': 1, 'p2': 2, 'p34': 1, 'p3': 1, 'p12': 1, '-': 1, 'p1': 1, 'p01': 1}
+B3(20..27): n=8 constant label functions: []
+    kindsA {'Lbar': 2, 'e^c': 1, 'nu^c/singlet': 2, 'Q': 2, 'd^c': 1}  copiesB {0: 4, 1: 1, 2: 1, 4: 2}
+    placesA {'p14': 1, 'p13': 1, 'p2': 3, 's12': 1, 'p02': 1, 's32': 1}
+R*: (10,9,8) hits (classes, class-shifts) = (6, 12); rank by class-shifts among 343 triples = 188; strong (consecutive-return) count 0; triples with strong>0: 2 of 343; top by class-shifts [((7, 8, 7), (14, 86)), ((8, 7, 8), (14, 86)), ((6, 9, 6), (16, 82)), ((9, 6, 9), (16, 82)), ((10, 10, 10), (10, 66)), ((7, 7, 8), (9, 38)), ((7, 8, 8), (9, 38)), ((7, 12, 11), (11, 38))]
+classes containing a translate of {0,10,19,27}: [('wkA', '2', 16, [5, 20]), ('clsB', 'matter', 16, [9, 24]), ('copyB', 0, 14, [10, 25]), ('copyBsigned', 0, 14, [10, 25]), ('nameB', '-', 14, [10, 25]), ('T3B', '0', 18, [9, 24])] ... total 6
+labels shared by rho_0, rho_10, rho_19, rho_27: [] | by rho_10, rho_19, rho_27 only: []
+first-return gaps (kindA): histogram {1: 4, 3: 6, 5: 2, 9: 2, 11: 2, 12: 2, 15: 2, 18: 2, 19: 2, 25: 4, 30: 2}; from rho_0 9, rho_10 19, rho_19 1
+first-return gaps (placeA): histogram {1: 2, 2: 2, 3: 2, 9: 2, 15: 18, 30: 4}; from rho_0 15, rho_10 15, rho_19 15
+first-return gaps (copyB): histogram {1: 14, 2: 4, 4: 6, 7: 2, 15: 4}; from rho_0 1, rho_10 4, rho_19 7
+first-return gaps (clsB): histogram {1: 12, 2: 4, 3: 2, 4: 2, 5: 2, 10: 2, 13: 2, 15: 4}; from rho_0 1, rho_10 10, rho_19 2
+first-return gaps (nameB): histogram {1: 6, 2: 4, 4: 4, 5: 4, 25: 4, 30: 8}; from rho_0 1, rho_10 4, rho_19 5
+first-return gaps (colA): histogram {1: 8, 2: 4, 3: 12, 5: 2, 6: 2, 8: 2}; from rho_0 3, rho_10 3, rho_19 1
+first-return gaps (ringWlen): histogram {1: 8, 3: 10, 4: 2, 7: 2, 9: 2, 10: 2, 11: 2, 15: 2}; from rho_0 9, rho_10 3, rho_19 1
+ring lengths of the 30 vectors under W: {30: 6, 10: 8, 6: 2, 15: 8, 5: 6}  under H0: {5: 10, 6: 4, 15: 8, 10: 4, 30: 4}
+g sequence: [-1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 0, 0, 0, 0, -1, -1, -1, -1, -1, -2, -1, -1]
+f sequence: [-1, -3, -5, -4, -3, -3, -3, -6, 0, -1, -2, 0, -1, 4, 2, 1, 3, 5, 4, 3, 3, 3, 6, 0, 1, 2, 0, 1, -4, -2]
+
+--- c_BA: V_k k=1..30 equals the known sequence; 15 lines unimodular: True (max minor 1, 2025 bases)
+k | kindA place col wk T3 Y | f g | ringWlen ringHlen | clsB copy name
+ 0 |         Qbar   p3  3b 2   1/2  -1/6 |  -1 -1 | 30  5 |       room_carrier  0 -
+ 1 |         dbar  p34   3 1     0  -1/3 |  -2 -1 | 15  5 |       room_carrier  0 -
+ 2 |          u^c   p2  3b 1     0  -2/3 |  -4 -1 | 15  5 |             matter -4 -nu^c
+ 3 |            Q   p2   3 2   1/2   1/6 |   1 -2 | 30  6 |             matter -4 -d
+ 4 | nu^c/singlet  s32   1 1     0     0 |   0 -1 |  5 15 |             matter -4 -u^c
+ 5 |          d^c  p02  3b 1     0   1/3 |   2 -1 | 15 10 |         Higgs_10_6  0 -
+ 6 |            Q   p2   3 2  -1/2   1/6 |   1 -1 | 30 15 |             matter  2 d^c
+ 7 | nu^c/singlet  s12   1 1     0     0 |   0 -1 |  5 30 | other_triplet_or_1  0 -
+ 8 |          e^c   p2   1 1     0     1 |   6 -1 |  5 30 |     leptoquark_3_2  0 -
+ 9 |         Lbar  p13   1 2  -1/2   1/2 |   3  0 | 10 15 |             matter -1 -u^c
+10 |         Lbar  p14   1 2  -1/2   1/2 |   3  0 | 10 10 |         Higgs_10_6  0 -
+11 |         Lbar  p01   1 2  -1/2   1/2 |   3  0 | 10 15 |             matter  4 d^c
+12 |      ubar(u)   p1   3 1     0   2/3 |   4  0 | 15  6 |             matter  4 u
+13 |            X    -  3b 2  -1/2   5/6 |   5  1 |  6  5 |             matter  4 e^c
+14 |         Lbar  p12   1 2  -1/2   1/2 |   3  1 | 10  5 |       room_carrier  0 -
+15 |            Q   p3   3 2  -1/2   1/6 |   1  1 | 30  5 |       room_carrier  0 -
+16 |          d^c  p34  3b 1     0   1/3 |   2  1 | 15  5 |       room_carrier  0 -
+17 |      ubar(u)   p2   3 1     0   2/3 |   4  1 | 15  5 |             matter  4 nu^c
+18 |         Qbar   p2  3b 2  -1/2  -1/6 |  -1  2 | 30  6 |             matter  4 d
+19 | nu^c/singlet  s23   1 1     0     0 |   0  1 |  5 15 |             matter  4 u^c
+20 |         dbar  p02   3 1     0  -1/3 |  -2  1 | 15 10 |         Higgs_10_6  0 -
+21 |         Qbar   p2  3b 2   1/2  -1/6 |  -1  1 | 30 15 |             matter -2 -d^c
+22 | nu^c/singlet  s21   1 1     0     0 |   0  1 |  5 30 | other_triplet_or_1  0 -
+23 |         ebar   p2   1 1     0    -1 |  -6  1 |  5 30 |     leptoquark_3_2  0 -
+24 |            L  p13   1 2   1/2  -1/2 |  -3  0 | 10 15 |             matter  1 u^c
+25 |            L  p14   1 2   1/2  -1/2 |  -3  0 | 10 10 |         Higgs_10_6  0 -
+26 |            L  p01   1 2   1/2  -1/2 |  -3  0 | 10 15 |             matter -4 -d^c
+27 |          u^c   p1  3b 1     0  -2/3 |  -4  0 | 15  6 |             matter -4 -u
+28 |            X    -   3 2   1/2  -5/6 |  -5 -1 |  6  5 |             matter -4 -e^c
+29 |            L  p12   1 2   1/2  -1/2 |  -3 -1 | 10  5 |       room_carrier  0 -
+B1(0..10): n=11 constant label functions: []
+    kindsA {'Qbar': 1, 'dbar': 1, 'u^c': 1, 'Q': 2, 'nu^c/singlet': 2, 'd^c': 1, 'e^c': 1, 'Lbar': 2}  copiesB {0: 6, 4: 3, 2: 1, 1: 1}
+    placesA {'p3': 1, 'p34': 1, 'p2': 4, 's32': 1, 'p02': 1, 's12': 1, 'p13': 1, 'p14': 1}
+B2(11..19): n=9 constant label functions: []
+    kindsA {'Lbar': 2, 'ubar(u)': 2, 'X': 1, 'Q': 1, 'd^c': 1, 'Qbar': 1, 'nu^c/singlet': 1}  copiesB {4: 6, 0: 3}
+    placesA {'p01': 1, 'p1': 1, '-': 1, 'p12': 1, 'p3': 1, 'p34': 1, 'p2': 2, 's23': 1}
+B3(20..27): n=8 constant label functions: []
+    kindsA {'dbar': 1, 'Qbar': 1, 'nu^c/singlet': 1, 'ebar': 1, 'L': 3, 'u^c': 1}  copiesB {0: 4, 2: 1, 1: 1, 4: 2}
+    placesA {'p02': 1, 'p2': 2, 's21': 1, 'p13': 1, 'p14': 1, 'p01': 1, 'p1': 1}
+R*: (10,9,8) hits (classes, class-shifts) = (6, 12); rank by class-shifts among 343 triples = 188; strong (consecutive-return) count 0; triples with strong>0: 2 of 343; top by class-shifts [((7, 8, 7), (14, 86)), ((8, 7, 8), (14, 86)), ((6, 9, 6), (16, 82)), ((9, 6, 9), (16, 82)), ((10, 10, 10), (10, 66)), ((7, 7, 8), (9, 38)), ((7, 8, 8), (9, 38)), ((7, 11, 12), (11, 38))]
+classes containing a translate of {0,10,19,27}: [('wkA', '2', 16, [14, 29]), ('clsB', 'matter', 16, [9, 24]), ('copyB', 0, 14, [10, 25]), ('copyBsigned', 0, 14, [10, 25]), ('nameB', '-', 14, [10, 25]), ('T3B', '0', 18, [9, 24])] ... total 6
+labels shared by rho_0, rho_10, rho_19, rho_27: [] | by rho_10, rho_19, rho_27 only: []
+first-return gaps (kindA): histogram {1: 4, 3: 6, 5: 2, 9: 2, 11: 2, 12: 2, 15: 2, 18: 2, 19: 2, 25: 4, 30: 2}; from rho_0 18, rho_10 1, rho_19 3
+first-return gaps (placeA): histogram {1: 2, 2: 2, 3: 2, 9: 2, 15: 18, 30: 4}; from rho_0 15, rho_10 15, rho_19 30
+first-return gaps (copyB): histogram {1: 14, 2: 4, 4: 6, 7: 2, 15: 4}; from rho_0 1, rho_10 4, rho_19 7
+first-return gaps (clsB): histogram {1: 12, 2: 4, 3: 2, 4: 2, 5: 2, 10: 2, 13: 2, 15: 4}; from rho_0 1, rho_10 10, rho_19 2
+first-return gaps (nameB): histogram {1: 6, 2: 4, 4: 4, 5: 4, 25: 4, 30: 8}; from rho_0 1, rho_10 4, rho_19 5
+first-return gaps (colA): histogram {1: 8, 2: 4, 3: 12, 5: 2, 6: 2, 8: 2}; from rho_0 2, rho_10 1, rho_19 3
+first-return gaps (ringWlen): histogram {1: 8, 3: 10, 4: 2, 7: 2, 9: 2, 10: 2, 11: 2, 15: 2}; from rho_0 3, rho_10 1, rho_19 3
+ring lengths of the 30 vectors under W: {30: 6, 15: 8, 5: 6, 10: 8, 6: 2}  under H0: {5: 10, 6: 4, 15: 8, 10: 4, 30: 4}
+g sequence: [-1, -1, -1, -2, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 0, 0, 0, 0, -1, -1]
+f sequence: [-1, -2, -4, 1, 0, 2, 1, 0, 6, 3, 3, 3, 4, 5, 3, 1, 2, 4, -1, 0, -2, -1, 0, -6, -3, -3, -3, -4, -5, -3]
+
+--- c_out: V_k k=1..30 equals the known sequence; 15 lines unimodular: True (max minor 1, 2025 bases)
+k | kindA place col wk T3 Y | f g | ringWlen ringHlen | clsB copy name
+ 0 |         Qbar   p3  3b 2   1/2  -1/6 |  -1 -1 | 30  5 |       room_carrier  0 -
+ 1 |         dbar  p34   3 1     0  -1/3 |  -2 -1 | 15  5 |       room_carrier  0 -
+ 2 |            L  p12   1 2   1/2  -1/2 |  -3 -1 | 10  5 |       room_carrier  0 -
+ 3 |          u^c   p2  3b 1     0  -2/3 |  -4 -1 | 15  5 |             matter -4 -nu^c
+ 4 |            X    -   3 2   1/2  -5/6 |  -5 -1 |  6  5 |             matter -4 -e^c
+ 5 |         ebar   p3   1 1     0    -1 |  -6  0 |  5  6 |             matter -4 -u
+ 6 |         ebar   p4   1 1     0    -1 |  -6  0 |  5 15 | other_triplet_or_1  0 -
+ 7 |         ebar   p0   1 1     0    -1 |  -6  0 |  5 10 |             matter  1 e
+ 8 |         ebar   p1   1 1     0    -1 |  -6  0 |  5 15 | other_triplet_or_1  0 -
+ 9 |         ebar   p2   1 1     0    -1 |  -6  1 |  5 30 |     leptoquark_3_2  0 -
+10 |            X    -   3 2  -1/2  -5/6 |  -5  1 |  6 30 |             matter -3 -u
+11 |          u^c   p3  3b 1     0  -2/3 |  -4  1 | 15 15 | other_triplet_or_1  0 -
+12 |            L  p34   1 2  -1/2  -1/2 |  -3  1 | 10 10 |             matter  4 e
+13 |         dbar  p12   3 1     0  -1/3 |  -2  1 | 15 15 |             matter  4 u^c
+14 |         Qbar   p2  3b 2  -1/2  -1/6 |  -1  2 | 30  6 |             matter  4 d
+15 |            Q   p3   3 2  -1/2   1/6 |   1  1 | 30  5 |       room_carrier  0 -
+16 |          d^c  p34  3b 1     0   1/3 |   2  1 | 15  5 |       room_carrier  0 -
+17 |         Lbar  p12   1 2  -1/2   1/2 |   3  1 | 10  5 |       room_carrier  0 -
+18 |      ubar(u)   p2   3 1     0   2/3 |   4  1 | 15  5 |             matter  4 nu^c
+19 |            X    -  3b 2  -1/2   5/6 |   5  1 |  6  5 |             matter  4 e^c
+20 |          e^c   p3   1 1     0     1 |   6  0 |  5  6 |             matter  4 u
+21 |          e^c   p4   1 1     0     1 |   6  0 |  5 15 | other_triplet_or_1  0 -
+22 |          e^c   p0   1 1     0     1 |   6  0 |  5 10 |             matter -1 -e
+23 |          e^c   p1   1 1     0     1 |   6  0 |  5 15 | other_triplet_or_1  0 -
+24 |          e^c   p2   1 1     0     1 |   6 -1 |  5 30 |     leptoquark_3_2  0 -
+25 |            X    -  3b 2   1/2   5/6 |   5 -1 |  6 30 |             matter  3 u
+26 |      ubar(u)   p3   3 1     0   2/3 |   4 -1 | 15 15 | other_triplet_or_1  0 -
+27 |         Lbar  p34   1 2   1/2   1/2 |   3 -1 | 10 10 |             matter -4 -e
+28 |          d^c  p12  3b 1     0   1/3 |   2 -1 | 15 15 |             matter -4 -u^c
+29 |            Q   p2   3 2   1/2   1/6 |   1 -2 | 30  6 |             matter -4 -d
+B1(0..10): n=11 constant label functions: []
+    kindsA {'Qbar': 1, 'dbar': 1, 'L': 1, 'u^c': 1, 'X': 2, 'ebar': 5}  copiesB {0: 6, 4: 3, 1: 1, 3: 1}
+    placesA {'p3': 2, 'p34': 1, 'p12': 1, 'p2': 2, '-': 2, 'p4': 1, 'p0': 1, 'p1': 1}
+B2(11..19): n=9 constant label functions: []
+    kindsA {'u^c': 1, 'L': 1, 'dbar': 1, 'Qbar': 1, 'Q': 1, 'd^c': 1, 'Lbar': 1, 'ubar(u)': 1, 'X': 1}  copiesB {0: 4, 4: 5}
+    placesA {'p3': 2, 'p34': 2, 'p12': 2, 'p2': 2, '-': 1}
+B3(20..27): n=8 constant label functions: []
+    kindsA {'e^c': 5, 'X': 1, 'ubar(u)': 1, 'Lbar': 1}  copiesB {4: 2, 0: 4, 1: 1, 3: 1}
+    placesA {'p3': 2, 'p4': 1, 'p0': 1, 'p1': 1, 'p2': 1, '-': 1, 'p34': 1}
+R*: (10,9,8) hits (classes, class-shifts) = (8, 16); rank by class-shifts among 343 triples = 145; strong (consecutive-return) count 0; triples with strong>0: 2 of 343; top by class-shifts [((6, 9, 6), (17, 86)), ((7, 8, 7), (13, 86)), ((8, 7, 8), (13, 86)), ((9, 6, 9), (17, 86)), ((10, 10, 10), (8, 66)), ((8, 7, 10), (13, 50)), ((10, 7, 8), (13, 50)), ((9, 6, 11), (10, 44))]
+classes containing a translate of {0,10,19,27}: [('wkA', '2', 12, [0, 15]), ('wkA', '1', 18, [1, 16]), ('T3A', '0', 18, [1, 16]), ('clsB', 'matter', 16, [10, 25]), ('copyB', 0, 14, [11, 26]), ('copyBsigned', 0, 14, [11, 26]), ('nameB', '-', 14, [11, 26]), ('T3B', '0', 18, [11, 26])] ... total 8
+labels shared by rho_0, rho_10, rho_19, rho_27: [('wkA', '2')] | by rho_10, rho_19, rho_27 only: [('wkA', '2'), ('clsB', 'matter')]
+first-return gaps (kindA): histogram {1: 8, 6: 2, 8: 2, 9: 2, 10: 2, 12: 2, 14: 2, 16: 2, 18: 2, 20: 2, 22: 2, 26: 2}; from rho_0 14, rho_10 9, rho_19 6
+first-return gaps (placeA): histogram {4: 8, 5: 4, 6: 6, 9: 2, 11: 4, 15: 6}; from rho_0 5, rho_10 9, rho_19 6
+first-return gaps (copyB): histogram {1: 14, 2: 4, 4: 6, 7: 2, 15: 4}; from rho_0 1, rho_10 15, rho_19 1
+first-return gaps (clsB): histogram {1: 12, 2: 6, 3: 4, 4: 2, 10: 2, 13: 2, 15: 2}; from rho_0 1, rho_10 2, rho_19 1
+first-return gaps (nameB): histogram {1: 6, 2: 4, 4: 4, 5: 4, 25: 4, 30: 8}; from rho_0 1, rho_10 25, rho_19 30
+first-return gaps (colA): histogram {1: 8, 2: 4, 3: 12, 5: 2, 6: 2, 8: 2}; from rho_0 3, rho_10 3, rho_19 6
+first-return gaps (ringWlen): histogram {1: 10, 2: 4, 3: 2, 5: 2, 6: 2, 8: 2, 9: 2, 10: 2, 11: 2, 14: 2}; from rho_0 14, rho_10 9, rho_19 6
+ring lengths of the 30 vectors under W: {30: 4, 15: 8, 10: 4, 6: 4, 5: 10}  under H0: {5: 10, 6: 4, 15: 8, 10: 4, 30: 4}
+g sequence: [-1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 0, 0, 0, 0, -1, -1, -1, -1, -1, -2]
+f sequence: [-1, -2, -3, -4, -5, -6, -6, -6, -6, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 6, 6, 6, 6, 5, 4, 3, 2, 1]
+[    0.7s] task 1 done
+
+=== TASK 3: class polynomials of V_k (c_AB) ===
+r= 0 split=True  P_r(n)= 2025*n**8
+r= 1 split=True  P_r(n)= 135*n**7*(15*n + 8)
+r= 2 split=True  P_r(n)= 27*n**6*(5*n + 3)*(15*n + 7)
+r= 3 split=True  P_r(n)= 3*n**5*(3*n + 2)*(15*n + 7)**2
+r= 4 split=True  P_r(n)= 5*n**4*(3*n + 1)*(3*n + 2)**2*(15*n + 7)
+r= 5 split=True  P_r(n)= n**3*(3*n + 2)**3*(5*n + 2)*(15*n + 4)
+r= 6 split=False P_r(n)= n**2*(3*n + 2)**2*(15*n**2 + 9*n + 1)*(15*n**2 + 19*n + 5)
+r= 7 split=False P_r(n)= n*(3*n + 2)*(15*n**3 + 22*n**2 + 9*n + 1)*(45*n**3 + 72*n**2 + 31*n + 3)
+r= 8 split=False P_r(n)= (n + 1)*(3*n + 1)*(15*n**3 + 23*n**2 + 10*n + 1)*(45*n**3 + 63*n**2 + 22*n + 1)
+r= 9 split=False P_r(n)= (n + 1)**2*(3*n + 1)**2*(15*n**2 + 11*n + 1)*(15*n**2 + 21*n + 7)
+r=10 split=True  P_r(n)= (n + 1)**3*(3*n + 1)**3*(5*n + 3)*(15*n + 11)
+r=11 split=True  P_r(n)= 5*(n + 1)**4*(3*n + 1)**2*(3*n + 2)*(15*n + 8)
+r=12 split=True  P_r(n)= 3*(n + 1)**5*(3*n + 1)*(15*n + 8)**2
+r=13 split=True  P_r(n)= 27*(n + 1)**6*(5*n + 2)*(15*n + 8)
+r=14 split=True  P_r(n)= 135*(n + 1)**7*(15*n + 7)
+split classes: [0, 1, 2, 3, 4, 5, 10, 11, 12, 13, 14]  non-split: [6, 7, 8, 9]
+evaluations 390 hits of the structural integers S*: [(0, 1, 'n', '2025'), (0, 30, 'k', '518400'), (5, 1, 'n', '16625'), (13, 1, 'n', '278208')]
+crude expected hits by log-density: 0.662
+rule           Ex / k: contains [11]  all three: False  windows k<=30 picked: 8
+rule    Ex / k mod 15: contains [11, 28]  all three: False  windows k<=30 picked: 8
+rule    Ex / k mod 30: contains [11]  all three: False  windows k<=30 picked: 8
+rule           De / k: contains [20]  all three: False  windows k<=30 picked: 8
+rule    De / k mod 15: contains []  all three: False  windows k<=30 picked: 8
+rule    De / k mod 30: contains [20]  all three: False  windows k<=30 picked: 7
+rule        ExuDe / k: contains [11, 20]  all three: False  windows k<=30 picked: 16
+rule ExuDe / k mod 15: contains [11, 28]  all three: False  windows k<=30 picked: 16
+rule ExuDe / k mod 30: contains [11, 20]  all three: False  windows k<=30 picked: 15
+rule         Ex+1 / k: contains [20]  all three: False  windows k<=30 picked: 8
+rule  Ex+1 / k mod 15: contains []  all three: False  windows k<=30 picked: 8
+rule  Ex+1 / k mod 30: contains [20]  all three: False  windows k<=30 picked: 7
+rule         Ex-1 / k: contains [28]  all three: False  windows k<=30 picked: 7
+rule  Ex-1 / k mod 15: contains []  all three: False  windows k<=30 picked: 8
+rule  Ex-1 / k mod 30: contains [28]  all three: False  windows k<=30 picked: 8
+rule         De+1 / k: contains []  all three: False  windows k<=30 picked: 7
+rule  De+1 / k mod 15: contains [28]  all three: False  windows k<=30 picked: 6
+rule  De+1 / k mod 30: contains []  all three: False  windows k<=30 picked: 7
+rule         De-1 / k: contains [11]  all three: False  windows k<=30 picked: 8
+rule  De-1 / k mod 15: contains [11, 28]  all three: False  windows k<=30 picked: 8
+rule  De-1 / k mod 30: contains [11]  all three: False  windows k<=30 picked: 8
+rule        30-De / k: contains [28]  all three: False  windows k<=30 picked: 7
+rule 30-De / k mod 15: contains []  all three: False  windows k<=30 picked: 8
+rule 30-De / k mod 30: contains [28]  all three: False  windows k<=30 picked: 8
+rule        Div30 / k: contains []  all three: False  windows k<=30 picked: 8
+rule Div30 / k mod 15: contains [20]  all three: False  windows k<=30 picked: 12
+rule Div30 / k mod 30: contains []  all three: False  windows k<=30 picked: 7
+class rule Ex mod 15: set [1, 2, 4, 7, 8, 11, 13, 14] contains r=5,11,13: [11, 13]; picks 8 of 15 classes
+class rule De mod 15: set [0, 2, 3, 5, 8, 9, 12, 14] contains r=5,11,13: [5]; picks 8 of 15 classes
+class rule ExuDe mod 15: set [0, 1, 2, 3, 4, 5, 7, 8, 9, 11, 12, 13, 14] contains r=5,11,13: [5, 11, 13]; picks 13 of 15 classes
+class rule split: set [0, 1, 2, 3, 4, 5, 10, 11, 12, 13, 14] contains r=5,11,13: [5, 11, 13]; picks 11 of 15 classes
+mirror rule (r and 15-r both split): [1, 2, 3, 4, 5, 10, 11, 12, 13, 14]
+the three picked classes r=5,11,13: sides {5: [('2/5', 1), ('4/15', 1), ('0', 3), ('2/3', 3)], 11: [('2/3', 1), ('8/15', 1), ('1/3', 2), ('1', 4)], 13: [('2/5', 1), ('8/15', 1), ('1', 6)]}
+[    1.2s] task 3 done
+
+=== TASK 2: the same count for the tick's turns ===
+named starts: {'theta': 239, "gamma'": 212, 'alpha_4': 14, 'first Q': 10, 'first u^c': 4, 'first d^c': 1, 'first L': 2, 'first e^c': 13} gamma' [1, 2, 2, 3, 2, 2, 1, 1]
+
+--- turn W: rings (length, rank, first nonzero k, V at k=L, V_30, start-dependence, unimodularity)
+ring  0 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'dbar': 15}
+ring  1 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 15}
+ring  2 L=10 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'L': 10}
+ring  3 L=10 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Lbar': 10}
+ring  4 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'u^c': 15}
+ring  5 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ubar(u)': 15}
+ring  6 L=30 rank=8 first>0 at k=8 V_L=1944000 V30=1944000 V60=497664000 #seq_over_starts=1 (first L: 1) NOT unimodular (a minor of 3), 30 lines kindsA={'Qbar': 30}
+ring  7 L=30 rank=8 first>0 at k=8 V_L=1944000 V30=1944000 V60=497664000 #seq_over_starts=1 (first L: 1) NOT unimodular (a minor of 3), 30 lines kindsA={'Q': 30}
+ring  8 L= 5 rank=5 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'e^c': 5}
+ring  9 L= 5 rank=5 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ebar': 5}
+ring 10 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 15}
+ring 11 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'dbar': 15}
+ring 12 L= 5 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'nu^c/singlet': 5}
+ring 13 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'X': 6}
+ring 14 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'X': 6}
+ring 15 L= 5 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'nu^c/singlet': 5}
+ring 16 L=10 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Lbar': 10}
+ring 17 L= 5 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'nu^c/singlet': 5}
+ring 18 L=10 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'L': 10}
+ring 19 L= 5 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'nu^c/singlet': 5}
+ring 20 L= 3 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'gluon': 3}
+ring 21 L= 3 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'gluon': 3}
+ring 22 L= 2 rank=1 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'W': 2}
+
+--- turn W^-1: rings (length, rank, first nonzero k, V at k=L, V_30, start-dependence, unimodularity)
+ring  0 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'dbar': 15}
+ring  1 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 15}
+ring  2 L=10 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'L': 10}
+ring  3 L=10 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Lbar': 10}
+ring  4 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'u^c': 15}
+ring  5 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ubar(u)': 15}
+ring  6 L=30 rank=8 first>0 at k=8 V_L=1944000 V30=1944000 V60=497664000 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 30}
+ring  7 L=30 rank=8 first>0 at k=8 V_L=1944000 V30=1944000 V60=497664000 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 30}
+ring  8 L= 5 rank=5 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'e^c': 5}
+ring  9 L= 5 rank=5 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ebar': 5}
+ring 10 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 15}
+ring 11 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'dbar': 15}
+ring 12 L= 5 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'nu^c/singlet': 5}
+ring 13 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'X': 6}
+ring 14 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'X': 6}
+ring 15 L= 5 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'nu^c/singlet': 5}
+ring 16 L=10 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Lbar': 10}
+ring 17 L= 5 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'nu^c/singlet': 5}
+ring 18 L=10 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'L': 10}
+ring 19 L= 5 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'nu^c/singlet': 5}
+ring 20 L= 3 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'gluon': 3}
+ring 21 L= 3 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'gluon': 3}
+ring 22 L= 2 rank=1 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'W': 2}
+
+--- turn H0: rings (length, rank, first nonzero k, V at k=L, V_30, start-dependence, unimodularity)
+ring  0 L= 3 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'dbar': 2, 'ubar(u)': 1}
+ring  1 L= 3 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 2, 'u^c': 1}
+ring  2 L= 2 rank=1 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'L': 1, 'Lbar': 1}
+ring  3 L=30 rank=8 first>0 at k=8 V_L=1944000 V30=1944000 V60=497664000 #seq_over_starts=1 (first L: 1) NOT unimodular (a minor of 3), 30 lines kindsA={'Qbar': 4, 'nu^c/singlet': 4, 'e^c': 1, 'X': 2, 'Q': 4, 'd^c': 4, 'u^c': 1, 'L': 2, 'Lbar': 3, 'dbar': 3, 'ubar(u)': 2}
+ring  4 L=30 rank=8 first>0 at k=8 V_L=1944000 V30=1944000 V60=497664000 #seq_over_starts=1 (first L: 1) NOT unimodular (a minor of 3), 30 lines kindsA={'ebar': 1, 'X': 2, 'Qbar': 4, 'dbar': 4, 'ubar(u)': 1, 'Lbar': 2, 'L': 3, 'd^c': 3, 'u^c': 2, 'Q': 4, 'nu^c/singlet': 4}
+ring  5 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 3, 'Lbar': 1, 'dbar': 2, 'ubar(u)': 2, 'Qbar': 1, 'nu^c/singlet': 3, 'e^c': 1, 'Q': 1, 'u^c': 1}
+ring  6 L= 5 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 4, 'ubar(u)': 1}
+ring  7 L= 5 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 4, 'u^c': 1}
+ring  8 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ebar': 1, 'Qbar': 1, 'ubar(u)': 1, 'dbar': 3, 'L': 1, 'd^c': 2, 'u^c': 2, 'Q': 1, 'nu^c/singlet': 3}
+ring  9 L=10 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Lbar': 2, 'ubar(u)': 1, 'Qbar': 1, 'nu^c/singlet': 2, 'e^c': 1, 'Q': 1, 'd^c': 1, 'L': 1}
+ring 10 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 3, 'd^c': 2, 'L': 1, 'Lbar': 2, 'dbar': 1, 'ubar(u)': 1, 'Qbar': 2, 'X': 1, 'gluon': 2}
+ring 11 L= 5 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'dbar': 3, 'Lbar': 2}
+ring 12 L= 5 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 3, 'L': 2}
+ring 13 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'X': 1, 'gluon': 2, 'Qbar': 3, 'dbar': 2, 'Lbar': 1, 'L': 2, 'd^c': 1, 'u^c': 1, 'Q': 2}
+ring 14 L=10 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ebar': 1, 'Qbar': 1, 'dbar': 1, 'Lbar': 1, 'L': 2, 'u^c': 1, 'Q': 1, 'nu^c/singlet': 2}
+ring 15 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 3, 'Lbar': 2, 'ubar(u)': 2, 'Qbar': 1, 'nu^c/singlet': 1, 'e^c': 1, 'Q': 2, 'dbar': 1, 'X': 1, 'gluon': 1}
+ring 16 L=10 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 2, 'd^c': 2, 'Lbar': 1, 'dbar': 1, 'ubar(u)': 1, 'Qbar': 1, 'X': 1, 'W': 1}
+ring 17 L=10 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'X': 1, 'W': 1, 'Qbar': 2, 'dbar': 2, 'L': 1, 'd^c': 1, 'u^c': 1, 'Q': 1}
+ring 18 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ebar': 1, 'Qbar': 2, 'dbar': 3, 'L': 2, 'd^c': 1, 'u^c': 2, 'X': 1, 'gluon': 1, 'Q': 1, 'nu^c/singlet': 1}
+ring 19 L= 5 rank=5 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 1, 'd^c': 1, 'Lbar': 1, 'ubar(u)': 1, 'X': 1}
+ring 20 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 1, 'e^c': 1, 'Q': 1, 'd^c': 1, 'Lbar': 1, 'ubar(u)': 1}
+ring 21 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ebar': 1, 'Qbar': 1, 'dbar': 1, 'L': 1, 'u^c': 1, 'Q': 1}
+ring 22 L= 5 rank=5 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'X': 1, 'Qbar': 1, 'dbar': 1, 'L': 1, 'u^c': 1}
+
+--- turn H0^-1: rings (length, rank, first nonzero k, V at k=L, V_30, start-dependence, unimodularity)
+ring  0 L= 3 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'dbar': 2, 'ubar(u)': 1}
+ring  1 L= 3 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 2, 'u^c': 1}
+ring  2 L= 2 rank=1 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'L': 1, 'Lbar': 1}
+ring  3 L=30 rank=8 first>0 at k=8 V_L=1944000 V30=1944000 V60=497664000 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 4, 'X': 2, 'ubar(u)': 2, 'dbar': 3, 'Lbar': 3, 'L': 2, 'd^c': 4, 'u^c': 1, 'Q': 4, 'e^c': 1, 'nu^c/singlet': 4}
+ring  4 L=30 rank=8 first>0 at k=8 V_L=1944000 V30=1944000 V60=497664000 #seq_over_starts=1 (first L: 1) - kindsA={'ebar': 1, 'nu^c/singlet': 4, 'Q': 4, 'X': 2, 'u^c': 2, 'd^c': 3, 'L': 3, 'Lbar': 2, 'dbar': 4, 'ubar(u)': 1, 'Qbar': 4}
+ring  5 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 3, 'u^c': 1, 'Q': 1, 'e^c': 1, 'nu^c/singlet': 3, 'Qbar': 1, 'ubar(u)': 2, 'dbar': 2, 'Lbar': 1}
+ring  6 L= 5 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 4, 'ubar(u)': 1}
+ring  7 L= 5 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 4, 'u^c': 1}
+ring  8 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ebar': 1, 'nu^c/singlet': 3, 'Q': 1, 'u^c': 2, 'd^c': 2, 'L': 1, 'dbar': 3, 'ubar(u)': 1, 'Qbar': 1}
+ring  9 L=10 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Lbar': 2, 'L': 1, 'd^c': 1, 'Q': 1, 'e^c': 1, 'nu^c/singlet': 2, 'Qbar': 1, 'ubar(u)': 1}
+ring 10 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 3, 'gluon': 2, 'X': 1, 'Qbar': 2, 'ubar(u)': 1, 'dbar': 1, 'Lbar': 2, 'L': 1, 'd^c': 2}
+ring 11 L= 5 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'dbar': 3, 'Lbar': 2}
+ring 12 L= 5 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 3, 'L': 2}
+ring 13 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'X': 1, 'Q': 2, 'u^c': 1, 'd^c': 1, 'L': 2, 'Lbar': 1, 'dbar': 2, 'Qbar': 3, 'gluon': 2}
+ring 14 L=10 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ebar': 1, 'nu^c/singlet': 2, 'Q': 1, 'u^c': 1, 'L': 2, 'Lbar': 1, 'dbar': 1, 'Qbar': 1}
+ring 15 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 3, 'Q': 2, 'gluon': 1, 'X': 1, 'ubar(u)': 2, 'dbar': 1, 'Lbar': 2, 'e^c': 1, 'nu^c/singlet': 1, 'Qbar': 1}
+ring 16 L=10 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 2, 'W': 1, 'X': 1, 'Qbar': 1, 'ubar(u)': 1, 'dbar': 1, 'Lbar': 1, 'd^c': 2}
+ring 17 L=10 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'X': 1, 'Q': 1, 'u^c': 1, 'd^c': 1, 'L': 1, 'dbar': 2, 'Qbar': 2, 'W': 1}
+ring 18 L=15 rank=7 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ebar': 1, 'nu^c/singlet': 1, 'Q': 1, 'u^c': 2, 'L': 2, 'dbar': 3, 'Qbar': 2, 'gluon': 1, 'X': 1, 'd^c': 1}
+ring 19 L= 5 rank=5 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 1, 'X': 1, 'ubar(u)': 1, 'Lbar': 1, 'd^c': 1}
+ring 20 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 1, 'ubar(u)': 1, 'Lbar': 1, 'd^c': 1, 'Q': 1, 'e^c': 1}
+ring 21 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ebar': 1, 'Q': 1, 'u^c': 1, 'L': 1, 'dbar': 1, 'Qbar': 1}
+ring 22 L= 5 rank=5 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'X': 1, 'u^c': 1, 'L': 1, 'dbar': 1, 'Qbar': 1}
+
+--- turn W7: rings (length, rank, first nonzero k, V at k=L, V_30, start-dependence, unimodularity)
+ring  0 L=12 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'dbar': 9, 'nu^c/singlet': 3}
+ring  1 L=12 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 9, 'nu^c/singlet': 3}
+ring  2 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'L': 6}
+ring  3 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Lbar': 6}
+ring  4 L=12 rank=5 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'u^c': 6, 'dbar': 6}
+ring  5 L=12 rank=5 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ubar(u)': 6, 'd^c': 6}
+ring  6 L= 4 rank=3 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 2, 'Q': 2}
+ring  7 L=12 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 9, 'Lbar': 3}
+ring  8 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ubar(u)': 3, 'e^c': 1}
+ring  9 L= 3 rank=3 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'e^c': 3}
+ring 10 L= 3 rank=3 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ebar': 3}
+ring 11 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'u^c': 3, 'ebar': 1}
+ring 12 L=12 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 9, 'L': 3}
+ring 13 L= 4 rank=3 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 2, 'Qbar': 2}
+ring 14 L= 3 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'nu^c/singlet': 3}
+ring 15 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'X': 3, 'Lbar': 1}
+ring 16 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'X': 3, 'L': 1}
+ring 17 L= 3 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'nu^c/singlet': 3}
+ring 18 L= 4 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'gluon': 2, 'd^c': 1, 'dbar': 1}
+ring 19 L= 2 rank=1 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 1, 'Qbar': 1}
+ring 20 L= 1 rank=1 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 1}
+ring 21 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 1, 'Q': 1, 'gluon': 1, 'Qbar': 1}
+ring 22 L=12 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Lbar': 3, 'd^c': 6, 'Q': 3}
+ring 23 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ubar(u)': 3, 'Lbar': 3}
+ring 24 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'X': 2, 'e^c': 1, 'ubar(u)': 1}
+ring 25 L=12 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 6, 'nu^c/singlet': 3, 'dbar': 3}
+ring 26 L= 2 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 1, 'nu^c/singlet': 1}
+ring 27 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'dbar': 3, 'L': 3}
+ring 28 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'gluon': 1, 'Q': 1, 'd^c': 1, 'Qbar': 1}
+ring 29 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'L': 1, 'u^c': 2, 'X': 1}
+ring 30 L= 2 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'W': 1, 'Q': 1}
+ring 31 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 1, 'gluon': 1, 'Qbar': 1, 'dbar': 1}
+ring 32 L=12 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 3, 'Q': 6, 'nu^c/singlet': 3}
+ring 33 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Lbar': 3, 'd^c': 3}
+ring 34 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ubar(u)': 2, 'X': 1, 'Lbar': 1}
+ring 35 L=12 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'dbar': 6, 'Qbar': 3, 'L': 3}
+ring 36 L= 2 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'nu^c/singlet': 1, 'Qbar': 1}
+ring 37 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'L': 3, 'u^c': 3}
+ring 38 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 1, 'gluon': 1, 'Q': 1, 'dbar': 1}
+ring 39 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'u^c': 1, 'X': 2, 'ebar': 1}
+ring 40 L= 2 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 1, 'W': 1}
+ring 41 L= 1 rank=1 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 1}
+
+--- turn W7^-1: rings (length, rank, first nonzero k, V at k=L, V_30, start-dependence, unimodularity)
+ring  0 L=12 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'dbar': 9, 'nu^c/singlet': 3}
+ring  1 L=12 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 9, 'nu^c/singlet': 3}
+ring  2 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'L': 6}
+ring  3 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Lbar': 6}
+ring  4 L=12 rank=5 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'u^c': 6, 'dbar': 6}
+ring  5 L=12 rank=5 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ubar(u)': 6, 'd^c': 6}
+ring  6 L= 4 rank=3 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 2, 'Q': 2}
+ring  7 L=12 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 9, 'Lbar': 3}
+ring  8 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ubar(u)': 3, 'e^c': 1}
+ring  9 L= 3 rank=3 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'e^c': 3}
+ring 10 L= 3 rank=3 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ebar': 3}
+ring 11 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'u^c': 3, 'ebar': 1}
+ring 12 L=12 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 9, 'L': 3}
+ring 13 L= 4 rank=3 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 2, 'Qbar': 2}
+ring 14 L= 3 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'nu^c/singlet': 3}
+ring 15 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'X': 3, 'Lbar': 1}
+ring 16 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'X': 3, 'L': 1}
+ring 17 L= 3 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'nu^c/singlet': 3}
+ring 18 L= 4 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'gluon': 2, 'dbar': 1, 'd^c': 1}
+ring 19 L= 2 rank=1 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 1, 'Qbar': 1}
+ring 20 L= 1 rank=1 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 1}
+ring 21 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 1, 'Qbar': 1, 'gluon': 1, 'Q': 1}
+ring 22 L=12 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Lbar': 3, 'd^c': 6, 'Q': 3}
+ring 23 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ubar(u)': 3, 'Lbar': 3}
+ring 24 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'X': 2, 'ubar(u)': 1, 'e^c': 1}
+ring 25 L=12 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 6, 'dbar': 3, 'nu^c/singlet': 3}
+ring 26 L= 2 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 1, 'nu^c/singlet': 1}
+ring 27 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'dbar': 3, 'L': 3}
+ring 28 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'gluon': 1, 'Qbar': 1, 'd^c': 1, 'Q': 1}
+ring 29 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'L': 1, 'u^c': 2, 'X': 1}
+ring 30 L= 2 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'W': 1, 'Q': 1}
+ring 31 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Q': 1, 'dbar': 1, 'Qbar': 1, 'gluon': 1}
+ring 32 L=12 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'d^c': 3, 'Q': 6, 'nu^c/singlet': 3}
+ring 33 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Lbar': 3, 'd^c': 3}
+ring 34 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'ubar(u)': 2, 'Lbar': 1, 'X': 1}
+ring 35 L=12 rank=6 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'dbar': 6, 'L': 3, 'Qbar': 3}
+ring 36 L= 2 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'nu^c/singlet': 1, 'Qbar': 1}
+ring 37 L= 6 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'L': 3, 'u^c': 3}
+ring 38 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 1, 'dbar': 1, 'Q': 1, 'gluon': 1}
+ring 39 L= 4 rank=4 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'u^c': 1, 'X': 2, 'ebar': 1}
+ring 40 L= 2 rank=2 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 1, 'W': 1}
+ring 41 L= 1 rank=1 first>0 at k=None V_L=0 V30=0 V60=0 #seq_over_starts=1 (first L: 1) - kindsA={'Qbar': 1}
+
+--- turn c_AB: rings (length, rank, first nonzero k, V at k=L, V_30, start-dependence, unimodularity)
+ring  0 L=30 rank=8 first>0 at k=8 V_L=518400 V30=518400 V60=132710400 #seq_over_starts=1 (first L: 1) unimodular, 15 lines, 2025 bases kindsA={'dbar': 5, 'ubar(u)': 4, 'Qbar': 3, 'X': 2, 'u^c': 4, 'gluon': 4, 'Q': 3, 'd^c': 5}
+ring  1 L=30 rank=8 first>0 at k=8 V_L=518400 V30=518400 V60=132710400 #seq_over_starts=1 (first L: 1) unimodular, 15 lines, 2025 bases kindsA={'L': 5, 'Lbar': 5, 'u^c': 2, 'd^c': 3, 'dbar': 3, 'Q': 3, 'Qbar': 3, 'ubar(u)': 2, 'nu^c/singlet': 4}
+ring  2 L=30 rank=8 first>0 at k=8 V_L=518400 V30=518400 V60=132710400 #seq_over_starts=1 (first L: 1) unimodular, 15 lines, 2025 bases kindsA={'dbar': 5, 'Lbar': 1, 'u^c': 2, 'Qbar': 4, 'ubar(u)': 2, 'gluon': 2, 'd^c': 5, 'Q': 4, 'e^c': 1, 'X': 2, 'L': 1, 'ebar': 1}
+ring  3 L=30 rank=8 first>0 at k=8 V_L=518400 V30=518400 V60=132710400 #seq_over_starts=1 (first L: 1) unimodular, 15 lines, 2025 bases kindsA={'Qbar': 6, 'X': 2, 'dbar': 4, 'd^c': 4, 'nu^c/singlet': 4, 'Lbar': 1, 'ebar': 1, 'Q': 6, 'L': 1, 'e^c': 1}
+ring  4 L=30 rank=8 first>0 at k=8 V_L=518400 V30=518400 V60=132710400 #seq_over_starts=1 (first L: 1) unimodular, 15 lines, 2025 bases kindsA={'e^c': 1, 'nu^c/singlet': 4, 'Q': 3, 'd^c': 2, 'u^c': 2, 'dbar': 2, 'Qbar': 3, 'L': 4, 'X': 2, 'ebar': 1, 'ubar(u)': 2, 'Lbar': 4}
+ring  5 L=30 rank=8 first>0 at k=8 V_L=518400 V30=518400 V60=132710400 #seq_over_starts=1 (first L: 1) unimodular, 15 lines, 2025 bases kindsA={'d^c': 2, 'Q': 5, 'nu^c/singlet': 2, 'L': 4, 'Lbar': 4, 'X': 2, 'dbar': 2, 'ubar(u)': 2, 'Qbar': 5, 'u^c': 2}
+ring  6 L=30 rank=8 first>0 at k=8 V_L=518400 V30=518400 V60=132710400 #seq_over_starts=1 (first L: 1) unimodular, 15 lines, 2025 bases kindsA={'Qbar': 4, 'dbar': 5, 'nu^c/singlet': 2, 'd^c': 5, 'Lbar': 1, 'Q': 4, 'e^c': 1, 'X': 2, 'ubar(u)': 2, 'L': 1, 'ebar': 1, 'u^c': 2}
+ring  7 L=30 rank=8 first>0 at k=8 V_L=518400 V30=518400 V60=132710400 #seq_over_starts=1 (first L: 1) unimodular, 15 lines, 2025 bases kindsA={'e^c': 1, 'd^c': 4, 'Qbar': 2, 'Lbar': 4, 'nu^c/singlet': 4, 'dbar': 4, 'L': 4, 'u^c': 1, 'W': 2, 'ebar': 1, 'Q': 2, 'ubar(u)': 1}
+[    4.1s] rings table done
+
+--- named starts (V_k, k = 1..30) ---
+     theta      W ring L=30 first>0 k=8 V_11=364 V_20=65536 V_28=1036800 V_30=1944000  seq8..30=[1, 20, 144, 364, 833, 1680, 3312, 6480, 10593, 17250, 27508, 42688, 65536, 95040, 137396, 198414, 282625, 397100, 547200, 753984, 1036800, 1425600, 1944000]
+     theta   W^-1 ring L=30 first>0 k=8 V_11=364 V_20=65536 V_28=1036800 V_30=1944000  seq8..30=[1, 20, 144, 364, 833, 1680, 3312, 6480, 10593, 17250, 27508, 42688, 65536, 95040, 137396, 198414, 282625, 397100, 547200, 753984, 1036800, 1425600, 1944000]
+     theta     H0 ring L= 5 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+     theta  H0^-1 ring L= 5 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+     theta     W7 ring L= 1 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+     theta  W7^-1 ring L= 1 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+     theta   c_AB ring L=30 first>0 k=8 V_11=80 V_20=16625 V_28=278208 V_30=518400  seq8..30=[1, 7, 33, 80, 192, 432, 945, 2025, 3105, 4752, 7260, 11000, 16625, 24375, 35485, 51352, 74304, 106496, 147200, 203136, 278208, 380160, 518400]
+    gamma'      W ring L= 2 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    gamma'   W^-1 ring L= 2 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    gamma'     H0 ring L=10 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    gamma'  H0^-1 ring L=10 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    gamma'     W7 ring L= 2 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    gamma'  W7^-1 ring L= 2 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    gamma'   c_AB ring L=30 first>0 k=8 V_11=80 V_20=16625 V_28=278208 V_30=518400  seq8..30=[1, 7, 33, 80, 192, 432, 945, 2025, 3105, 4752, 7260, 11000, 16625, 24375, 35485, 51352, 74304, 106496, 147200, 203136, 278208, 380160, 518400]
+   alpha_4      W ring L= 5 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   alpha_4   W^-1 ring L= 5 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   alpha_4     H0 ring L=30 first>0 k=8 V_11=364 V_20=65536 V_28=1036800 V_30=1944000  seq8..30=[1, 20, 144, 364, 833, 1680, 3312, 6480, 10593, 17250, 27508, 42688, 65536, 95040, 137396, 198414, 282625, 397100, 547200, 753984, 1036800, 1425600, 1944000]
+   alpha_4  H0^-1 ring L=30 first>0 k=8 V_11=364 V_20=65536 V_28=1036800 V_30=1944000  seq8..30=[1, 20, 144, 364, 833, 1680, 3312, 6480, 10593, 17250, 27508, 42688, 65536, 95040, 137396, 198414, 282625, 397100, 547200, 753984, 1036800, 1425600, 1944000]
+   alpha_4     W7 ring L= 3 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   alpha_4  W7^-1 ring L= 3 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   alpha_4   c_AB ring L=30 first>0 k=8 V_11=80 V_20=16625 V_28=278208 V_30=518400  seq8..30=[1, 7, 33, 80, 192, 432, 945, 2025, 3105, 4752, 7260, 11000, 16625, 24375, 35485, 51352, 74304, 106496, 147200, 203136, 278208, 380160, 518400]
+   first Q      W ring L=30 first>0 k=8 V_11=364 V_20=65536 V_28=1036800 V_30=1944000  seq8..30=[1, 20, 144, 364, 833, 1680, 3312, 6480, 10593, 17250, 27508, 42688, 65536, 95040, 137396, 198414, 282625, 397100, 547200, 753984, 1036800, 1425600, 1944000]
+   first Q   W^-1 ring L=30 first>0 k=8 V_11=364 V_20=65536 V_28=1036800 V_30=1944000  seq8..30=[1, 20, 144, 364, 833, 1680, 3312, 6480, 10593, 17250, 27508, 42688, 65536, 95040, 137396, 198414, 282625, 397100, 547200, 753984, 1036800, 1425600, 1944000]
+   first Q     H0 ring L=30 first>0 k=8 V_11=364 V_20=65536 V_28=1036800 V_30=1944000  seq8..30=[1, 20, 144, 364, 833, 1680, 3312, 6480, 10593, 17250, 27508, 42688, 65536, 95040, 137396, 198414, 282625, 397100, 547200, 753984, 1036800, 1425600, 1944000]
+   first Q  H0^-1 ring L=30 first>0 k=8 V_11=364 V_20=65536 V_28=1036800 V_30=1944000  seq8..30=[1, 20, 144, 364, 833, 1680, 3312, 6480, 10593, 17250, 27508, 42688, 65536, 95040, 137396, 198414, 282625, 397100, 547200, 753984, 1036800, 1425600, 1944000]
+   first Q     W7 ring L=12 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   first Q  W7^-1 ring L=12 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   first Q   c_AB ring L=30 first>0 k=8 V_11=80 V_20=16625 V_28=278208 V_30=518400  seq8..30=[1, 7, 33, 80, 192, 432, 945, 2025, 3105, 4752, 7260, 11000, 16625, 24375, 35485, 51352, 74304, 106496, 147200, 203136, 278208, 380160, 518400]
+ first u^c      W ring L=15 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ first u^c   W^-1 ring L=15 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ first u^c     H0 ring L= 3 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ first u^c  H0^-1 ring L= 3 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ first u^c     W7 ring L=12 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ first u^c  W7^-1 ring L=12 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ first u^c   c_AB ring L=30 first>0 k=8 V_11=80 V_20=16625 V_28=278208 V_30=518400  seq8..30=[1, 7, 33, 80, 192, 432, 945, 2025, 3105, 4752, 7260, 11000, 16625, 24375, 35485, 51352, 74304, 106496, 147200, 203136, 278208, 380160, 518400]
+ first d^c      W ring L=15 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ first d^c   W^-1 ring L=15 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ first d^c     H0 ring L= 3 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ first d^c  H0^-1 ring L= 3 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ first d^c     W7 ring L=12 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ first d^c  W7^-1 ring L=12 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ first d^c   c_AB ring L=30 first>0 k=8 V_11=80 V_20=16625 V_28=278208 V_30=518400  seq8..30=[1, 7, 33, 80, 192, 432, 945, 2025, 3105, 4752, 7260, 11000, 16625, 24375, 35485, 51352, 74304, 106496, 147200, 203136, 278208, 380160, 518400]
+   first L      W ring L=10 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   first L   W^-1 ring L=10 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   first L     H0 ring L= 2 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   first L  H0^-1 ring L= 2 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   first L     W7 ring L= 6 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   first L  W7^-1 ring L= 6 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   first L   c_AB ring L=30 first>0 k=8 V_11=80 V_20=16625 V_28=278208 V_30=518400  seq8..30=[1, 7, 33, 80, 192, 432, 945, 2025, 3105, 4752, 7260, 11000, 16625, 24375, 35485, 51352, 74304, 106496, 147200, 203136, 278208, 380160, 518400]
+ first e^c      W ring L= 5 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ first e^c   W^-1 ring L= 5 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ first e^c     H0 ring L=30 first>0 k=8 V_11=364 V_20=65536 V_28=1036800 V_30=1944000  seq8..30=[1, 20, 144, 364, 833, 1680, 3312, 6480, 10593, 17250, 27508, 42688, 65536, 95040, 137396, 198414, 282625, 397100, 547200, 753984, 1036800, 1425600, 1944000]
+ first e^c  H0^-1 ring L=30 first>0 k=8 V_11=364 V_20=65536 V_28=1036800 V_30=1944000  seq8..30=[1, 20, 144, 364, 833, 1680, 3312, 6480, 10593, 17250, 27508, 42688, 65536, 95040, 137396, 198414, 282625, 397100, 547200, 753984, 1036800, 1425600, 1944000]
+ first e^c     W7 ring L= 3 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ first e^c  W7^-1 ring L= 3 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0  seq8..30=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ first e^c   c_AB ring L=30 first>0 k=8 V_11=80 V_20=16625 V_28=278208 V_30=518400  seq8..30=[1, 7, 33, 80, 192, 432, 945, 2025, 3105, 4752, 7260, 11000, 16625, 24375, 35485, 51352, 74304, 106496, 147200, 203136, 278208, 380160, 518400]
+
+--- (b) class polynomials of rings (start = lowest index) for W, H0, W7 (rank-8 rings of length >= 8) ---
+W ring 6 L=30: 11 of 30 classes split; poly check ok: True; V_L = 1944000; r=1 form: 129600*n**7*(15*n + 4)
+W ring 7 L=30: 11 of 30 classes split; poly check ok: True; V_L = 1944000; r=1 form: 129600*n**7*(15*n + 4)
+H0 ring 3 L=30: 11 of 30 classes split; poly check ok: True; V_L = 1944000; r=1 form: 129600*n**7*(15*n + 4)
+H0 ring 4 L=30: 11 of 30 classes split; poly check ok: True; V_L = 1944000; r=1 form: 129600*n**7*(15*n + 4)
+[    4.9s] polynomial forms done
+
+--- (d) unions of rings by particle (time-major) ---
+union sizes: {'U1 Q(p0)': 6, 'U2 Q up(p0)': 3, 'U3 Q down(p0)': 3, 'U4 u^c(p0)': 3, 'U5 d^c(01)': 3, 'U6 L(01)': 2, 'U7 e^c(p0)': 1, 'U8 ten(p0)': 10, 'U9 five-bar(01)': 5, 'U10 Qup+u^c(p0)': 6, 'U11 L+e^c': 3, 'UB1 sixteen': 16, 'UB1 leptons': 4, 'UB1 up': 6, 'UB1 down': 6, 'UB2 sixteen': 16, 'UB2 leptons': 4, 'UB2 up': 6, 'UB2 down': 6, 'UB3 sixteen': 16, 'UB3 leptons': 4, 'UB3 up': 6, 'UB3 down': 6, 'UB4 sixteen': 16, 'UB4 leptons': 4, 'UB4 up': 6, 'UB4 down': 6}
+          U1 Q(p0)     W n=6 first>0 k=25 V_11=0 V_20=0 V_28=991440 V_30=1944000 V_60=497664000 NOT unimodular (a minor of 3), 30 lines
+          U1 Q(p0)    H0 n=6 first>0 k=14 V_11=0 V_20=138032 V_28=3322517 V_30=5974233 V_60=2085250604 not checked: 55 lines
+          U1 Q(p0)    W7 n=6 first>0 k=13 V_11=0 V_20=51792 V_28=1067216 V_30=1938624 V_60=676436880 not checked: 34 lines
+          U1 Q(p0)  c_AB n=6 first>0 k=14 V_11=0 V_20=61193 V_28=1780968 V_30=3292778 V_60=1258065392 -
+       U2 Q up(p0)     W n=3 first>0 k=16 V_11=0 V_20=31185 V_28=991440 V_30=1944000 V_60=497664000 NOT unimodular (a minor of 3), 30 lines
+       U2 Q up(p0)    H0 n=3 first>0 k=12 V_11=0 V_20=59169 V_28=1700180 V_30=3407888 V_60=1122299904 not checked: 40 lines
+       U2 Q up(p0)    W7 n=3 first>0 k=10 V_11=96 V_20=37700 V_28=612192 V_30=1019904 V_60=291400000 NOT unimodular (a minor of 4), 24 lines
+       U2 Q up(p0)  c_AB n=3 first>0 k=13 V_11=0 V_20=33792 V_28=761360 V_30=1440240 V_60=437121600 -
+     U3 Q down(p0)     W n=3 first>0 k=16 V_11=0 V_20=31185 V_28=991440 V_30=1944000 V_60=497664000 NOT unimodular (a minor of 3), 30 lines
+     U3 Q down(p0)    H0 n=3 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 not checked: 35 lines
+     U3 Q down(p0)    W7 n=3 first>0 k=10 V_11=64 V_20=32016 V_28=549976 V_30=1019904 V_60=291400000 NOT unimodular (a minor of 4), 24 lines
+     U3 Q down(p0)  c_AB n=3 first>0 k=10 V_11=56 V_20=20061 V_28=465010 V_30=923495 V_60=280502735 -
+        U4 u^c(p0)     W n=3 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 15 lines, 0 bases
+        U4 u^c(p0)    H0 n=3 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 not checked: 33 lines
+        U4 u^c(p0)    W7 n=3 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 18 lines, 0 bases
+        U4 u^c(p0)  c_AB n=3 first>0 k=10 V_11=56 V_20=76203 V_28=1930321 V_30=3727359 V_60=1117135491 -
+        U5 d^c(01)     W n=3 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 15 lines, 0 bases
+        U5 d^c(01)    H0 n=3 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 20 lines, 0 bases
+        U5 d^c(01)    W7 n=3 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 18 lines, 0 bases
+        U5 d^c(01)  c_AB n=3 first>0 k=13 V_11=0 V_20=45168 V_28=853040 V_30=1524000 V_60=443113268 -
+          U6 L(01)     W n=2 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 10 lines, 0 bases
+          U6 L(01)    H0 n=2 first>0 k=9 V_11=384 V_20=237552 V_28=4136640 V_30=7672320 V_60=2115072000 not checked: 45 lines
+          U6 L(01)    W7 n=2 first>0 k=11 V_11=48 V_20=42000 V_28=759696 V_30=1293824 V_60=362970000 NOT unimodular (a minor of 4), 24 lines
+          U6 L(01)  c_AB n=2 first>0 k=8 V_11=93 V_20=52733 V_28=1028268 V_30=1946025 V_60=498182400 -
+        U7 e^c(p0)     W n=1 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 5 lines, 0 bases
+        U7 e^c(p0)    H0 n=1 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 10 lines, 0 bases
+        U7 e^c(p0)    W7 n=1 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 3 lines, 0 bases
+        U7 e^c(p0)  c_AB n=1 first>0 k=8 V_11=80 V_20=16625 V_28=278208 V_30=518400 V_60=132710400 -
+        U8 ten(p0)     W n=10 first>0 k=31 V_11=0 V_20=0 V_28=0 V_30=0 V_60=1889568000 not checked: 50 lines
+        U8 ten(p0)    H0 n=10 first>0 k=22 V_11=0 V_20=0 V_28=1863324 V_30=5345028 V_60=2126032128 not checked: 51 lines
+        U8 ten(p0)    W7 n=10 first>0 k=17 V_11=0 V_20=46656 V_28=1156464 V_30=2414448 V_60=1049760000 not checked: 48 lines
+        U8 ten(p0)  c_AB n=10 first>0 k=13 V_11=0 V_20=40824 V_28=1320867 V_30=2471553 V_60=1295935092 -
+   U9 five-bar(01)     W n=5 first>0 k=16 V_11=0 V_20=32000 V_28=877500 V_30=1458000 V_60=404352000 NOT unimodular (a minor of 3), 25 lines
+   U9 five-bar(01)    H0 n=5 first>0 k=12 V_11=0 V_20=43456 V_28=1586889 V_30=3032836 V_60=967516680 not checked: 43 lines
+   U9 five-bar(01)    W7 n=5 first>0 k=9 V_11=40 V_20=35280 V_28=1006272 V_30=2433024 V_60=1133740800 not checked: 42 lines
+   U9 five-bar(01)  c_AB n=5 first>0 k=10 V_11=44 V_20=33398 V_28=1140393 V_30=1988895 V_60=886100146 -
+   U10 Qup+u^c(p0)     W n=6 first>0 k=19 V_11=0 V_20=32400 V_28=2252016 V_30=4276800 V_60=2115072000 not checked: 45 lines
+   U10 Qup+u^c(p0)    H0 n=6 first>0 k=14 V_11=0 V_20=64464 V_28=2127974 V_30=4784496 V_60=1665813168 not checked: 53 lines
+   U10 Qup+u^c(p0)    W7 n=6 first>0 k=10 V_11=48 V_20=39537 V_28=1500084 V_30=3111372 V_60=1312939881 not checked: 40 lines
+   U10 Qup+u^c(p0)  c_AB n=6 first>0 k=13 V_11=0 V_20=38709 V_28=1199277 V_30=2503923 V_60=992464665 -
+         U11 L+e^c     W n=3 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 15 lines, 0 bases
+         U11 L+e^c    H0 n=3 first>0 k=8 V_11=307 V_20=135924 V_28=3218476 V_30=6110976 V_60=1822586880 not checked: 45 lines
+         U11 L+e^c    W7 n=3 first>0 k=8 V_11=40 V_20=35748 V_28=844288 V_30=1803420 V_60=536420000 NOT unimodular (a minor of 6), 27 lines
+         U11 L+e^c  c_AB n=3 first>0 k=11 V_11=39 V_20=37086 V_28=960611 V_30=1888720 V_60=615134588 -
+       UB1 sixteen     W n=16 first>0 k=35 V_11=0 V_20=0 V_28=0 V_30=0 V_60=1227530880 not checked: 59 lines
+       UB1 sixteen    H0 n=16 first>0 k=34 V_11=0 V_20=0 V_28=0 V_30=0 V_60=1097506560 not checked: 60 lines
+       UB1 sixteen    W7 n=16 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 not checked: 43 lines
+       UB1 sixteen  c_AB n=16 first>0 k=33 V_11=0 V_20=0 V_28=0 V_30=0 V_60=1021118784 -
+       UB1 leptons     W n=4 first>0 k=12 V_11=0 V_20=52432 V_28=1378929 V_30=2994212 V_60=1193184000 not checked: 45 lines
+       UB1 leptons    H0 n=4 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 20 lines, 0 bases
+       UB1 leptons    W7 n=4 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 not checked: 33 lines
+       UB1 leptons  c_AB n=4 first>0 k=10 V_11=191 V_20=66740 V_28=1370488 V_30=2593140 V_60=884765025 -
+            UB1 up     W n=6 first>0 k=14 V_11=0 V_20=51660 V_28=1684497 V_30=2885112 V_60=1509140160 not checked: 50 lines
+            UB1 up    H0 n=6 first>0 k=15 V_11=0 V_20=44793 V_28=1359585 V_30=2551500 V_60=972000000 not checked: 45 lines
+            UB1 up    W7 n=6 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 25 lines, 0 bases
+            UB1 up  c_AB n=6 first>0 k=26 V_11=0 V_20=0 V_28=420627 V_30=1116180 V_60=1212044569 -
+          UB1 down     W n=6 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 not checked: 45 lines
+          UB1 down    H0 n=6 first>0 k=27 V_11=0 V_20=0 V_28=360855 V_30=1336500 V_60=972000000 not checked: 45 lines
+          UB1 down    W7 n=6 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 27 lines, 0 bases
+          UB1 down  c_AB n=6 first>0 k=15 V_11=0 V_20=47556 V_28=1870590 V_30=3872016 V_60=1510405648 -
+       UB2 sixteen     W n=16 first>0 k=19 V_11=0 V_20=19200 V_28=1254400 V_30=2916352 V_60=1943381760 not checked: 59 lines
+       UB2 sixteen    H0 n=16 first>0 k=18 V_11=0 V_20=19200 V_28=1254400 V_30=2637824 V_60=1210064640 not checked: 50 lines
+       UB2 sixteen    W7 n=16 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 not checked: 42 lines
+       UB2 sixteen  c_AB n=16 first>0 k=33 V_11=0 V_20=0 V_28=0 V_30=0 V_60=1124429440 -
+       UB2 leptons     W n=4 first>0 k=10 V_11=148 V_20=108904 V_28=2374313 V_30=4280199 V_60=2042283780 not checked: 46 lines
+       UB2 leptons    H0 n=4 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 15 lines, 0 bases
+       UB2 leptons    W7 n=4 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 28 lines, 0 bases
+       UB2 leptons  c_AB n=4 first>0 k=10 V_11=239 V_20=66740 V_28=1370488 V_30=2477584 V_60=884765025 -
+            UB2 up     W n=6 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 not checked: 37 lines
+            UB2 up    H0 n=6 first>0 k=15 V_11=0 V_20=24381 V_28=1257525 V_30=2551500 V_60=972000000 not checked: 45 lines
+            UB2 up    W7 n=6 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 30 lines, 0 bases
+            UB2 up  c_AB n=6 first>0 k=14 V_11=0 V_20=39789 V_28=1933380 V_30=3872016 V_60=1510405648 -
+          UB2 down     W n=6 first>0 k=13 V_11=0 V_20=64976 V_28=1921348 V_30=3436335 V_60=1395371040 not checked: 47 lines
+          UB2 down    H0 n=6 first>0 k=15 V_11=0 V_20=44793 V_28=1359585 V_30=2551500 V_60=972000000 not checked: 45 lines
+          UB2 down    W7 n=6 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 17 lines, 0 bases
+          UB2 down  c_AB n=6 first>0 k=25 V_11=0 V_20=0 V_28=562467 V_30=1116180 V_60=1212044569 -
+       UB3 sixteen     W n=16 first>0 k=19 V_11=0 V_20=19200 V_28=1254400 V_30=2916352 V_60=1807641600 not checked: 57 lines
+       UB3 sixteen    H0 n=16 first>0 k=33 V_11=0 V_20=0 V_28=0 V_30=0 V_60=1234394880 not checked: 60 lines
+       UB3 sixteen    W7 n=16 first>0 k=19 V_11=0 V_20=14080 V_28=663040 V_30=1708032 V_60=1309123200 not checked: 42 lines
+       UB3 sixteen  c_AB n=16 first>0 k=18 V_11=0 V_20=19200 V_28=1254400 V_30=2637824 V_60=1366962624 -
+       UB3 leptons     W n=4 first>0 k=10 V_11=208 V_20=130863 V_28=2624056 V_30=4796904 V_60=2042283780 not checked: 40 lines
+       UB3 leptons    H0 n=4 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 20 lines, 0 bases
+       UB3 leptons    W7 n=4 first>0 k=9 V_11=90 V_20=92444 V_28=1678228 V_30=2881340 V_60=869170816 NOT unimodular (a minor of 6), 26 lines
+       UB3 leptons  c_AB n=4 first>0 k=10 V_11=281 V_20=88125 V_28=1599069 V_30=2857210 V_60=1049760000 -
+            UB3 up     W n=6 first>0 k=14 V_11=0 V_20=43785 V_28=1368852 V_30=2885112 V_60=1509140160 not checked: 50 lines
+            UB3 up    H0 n=6 first>0 k=25 V_11=0 V_20=0 V_28=667035 V_30=1336500 V_60=972000000 not checked: 45 lines
+            UB3 up    W7 n=6 first>0 k=14 V_11=0 V_20=68457 V_28=1897653 V_30=3357099 V_60=1249821360 not checked: 40 lines
+            UB3 up  c_AB n=6 first>0 k=14 V_11=0 V_20=69021 V_28=2252814 V_30=3872016 V_60=1510405648 -
+          UB3 down     W n=6 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 not checked: 33 lines
+          UB3 down    H0 n=6 first>0 k=15 V_11=0 V_20=24381 V_28=1257525 V_30=2551500 V_60=972000000 not checked: 45 lines
+          UB3 down    W7 n=6 first>0 k=13 V_11=0 V_20=35424 V_28=945312 V_30=1785888 V_60=555909120 NOT unimodular (a minor of 4), 30 lines
+          UB3 down  c_AB n=6 first>0 k=15 V_11=0 V_20=53244 V_28=2040732 V_30=3872016 V_60=1510405648 -
+       UB4 sixteen     W n=16 first>0 k=33 V_11=0 V_20=0 V_28=0 V_30=0 V_60=1532246400 not checked: 60 lines
+       UB4 sixteen    H0 n=16 first>0 k=34 V_11=0 V_20=0 V_28=0 V_30=0 V_60=409086720 not checked: 31 lines
+       UB4 sixteen    W7 n=16 first>0 k=19 V_11=0 V_20=14080 V_28=663040 V_30=1708032 V_60=1309123200 not checked: 42 lines
+       UB4 sixteen  c_AB n=16 first>0 k=33 V_11=0 V_20=0 V_28=0 V_30=0 V_60=421608576 -
+       UB4 leptons     W n=4 first>0 k=10 V_11=340 V_20=113184 V_28=1949776 V_30=3566784 V_60=1193184000 not checked: 36 lines
+       UB4 leptons    H0 n=4 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 unimodular, 15 lines, 0 bases
+       UB4 leptons    W7 n=4 first>0 k=9 V_11=90 V_20=92444 V_28=1678228 V_30=2881340 V_60=869170816 NOT unimodular (a minor of 6), 26 lines
+       UB4 leptons  c_AB n=4 first>0 k=10 V_11=96 V_20=29696 V_28=514480 V_30=934748 V_60=324000000 -
+            UB4 up     W n=6 first>0 k=None V_11=0 V_20=0 V_28=0 V_30=0 V_60=0 not checked: 45 lines
+            UB4 up    H0 n=6 first>0 k=21 V_11=0 V_20=0 V_28=415530 V_30=1215000 V_60=318816000 NOT unimodular (a minor of 5), 21 lines
+            UB4 up    W7 n=6 first>0 k=14 V_11=0 V_20=68457 V_28=1897653 V_30=3357099 V_60=1249821360 not checked: 40 lines
+            UB4 up  c_AB n=6 first>0 k=20 V_11=0 V_20=11529 V_28=570447 V_30=1285551 V_60=642648613 -
+          UB4 down     W n=6 first>0 k=13 V_11=0 V_20=70388 V_28=1882852 V_30=3436335 V_60=1395371040 not checked: 47 lines
+          UB4 down    H0 n=6 first>0 k=21 V_11=0 V_20=0 V_28=415530 V_30=1215000 V_60=318816000 NOT unimodular (a minor of 5), 21 lines
+          UB4 down    W7 n=6 first>0 k=13 V_11=0 V_20=35424 V_28=945312 V_30=1785888 V_60=555909120 NOT unimodular (a minor of 4), 30 lines
+          UB4 down  c_AB n=6 first>0 k=21 V_11=0 V_20=0 V_28=554541 V_30=1285551 V_60=642648613 -
+number of single-root sequences: 1680  union sequences: 189  rank-8 rings polynomial-formed: 4
+[   19.3s] unions done
+
+=== TASK 4: candidate list for the middle (frozen before any measured number) ===
+Koide middle from the ends 80, 278208 (Q = 2/3): 16542.288227416837 roots tried [128.61682715499103, 2016.9773141652531]
+candidate counts by family: {'F1': 29, 'F2': 29, 'F3': 16, 'F4': 12, 'F5': 1, 'F6': 16, 'F7': 3} total 106 ; distinct V20 values of the tick's turns: {'W': 1, 'H0': 1, 'W7': 0}
+coordinator's after-the-fact observation: V20 - V11 = 16545 (in F1)
+
+=== TASK 5 pre: windows lists (frozen before fetch) ===
+chain triples 20 sliding triples 165 all-triples scan up to 120: 234136
+[   19.4s] pre done
+
+
+
+=== POST: measured numbers fetched now (a guide only) ===
+S003M e MASS [(0.51099895069, 1.6e-10, 1.6e-10, 'MeV', 'OUR AVERAGE')]
+S004M mu MASS [(105.6583755, 2.3e-06, 2.3e-06, 'MeV', 'OUR AVERAGE')]
+S035M tau MASS [(1776.93246513409, 0.08491495391323055, 0.08758019173411406, 'MeV', 'OUR AVERAGE')]
+Q001M d-QUARK MASS [(4.7, 0.07, 0.07, 'MeV', 'OUR EVALUATION')]
+Q002M u-QUARK MASS [(2.16, 0.07, 0.07, 'MeV', 'OUR EVALUATION')]
+Q003M s-QUARK MASS [(92.9, 0.7, 0.7, 'MeV', 'OUR EVALUATION')]
+Q004M c-QUARK MASS [(1.2729, 0.0045, 0.0045, 'GeV', 'OUR EVALUATION')]
+Q005M b-QUARK MASS [(4.186, 0.006, 0.006, 'GeV', 'OUR EVALUATION')]
+Q007TP t-Quark Mass (Direct Measurements) [(172.6035595874743, 0.2713750020275726, 0.273047806741856, 'GeV', 'OUR AVERAGE')]
+m_mu/m_e = 206.768283; target = 80 x ratio = 16541.4626 (a guide); m_tau/m_e = 3477.3701; m_tau/m_mu = 16.81772
+best 15 candidates by relative miss:
+  3.222e-07  F6 V20(1-1/199) = 16541.4573
+  2.493e-05  F6 V20(1-1/200) = 16541.8750
+  2.583e-05  F6 V20(1-1/198) = 16541.0354
+  4.991e-05  F5 Koide middle from ends = 16542.2882
+  2.138e-04  F1 V20-V11 = 16545.0000
+  8.625e-04  F6 V20(1-1/240) = 16555.7292
+  9.976e-04  F6 V20(1-1/248) = 16557.9637
+  2.550e-03  F7 (V20+Koide)/2 = 16583.6441
+  2.926e-03  F6 V20(1-1/126) = 16493.0556
+  3.055e-03  F1 V20-V10 = 16592.0000
+  3.286e-03  F3 P_11(20) = 16595.8124
+  3.325e-03  F6 V20(1-1/120) = 16486.4583
+  3.766e-03  F6 V20(1-1/114) = 16479.1667
+  4.627e-03  F1 V20-V9 = 16618.0000
+  4.990e-03  F1 V20-V8 = 16624.0000
+family F1: n=29 best V20-V11 miss 2.138e-04
+family F2: n=29 best V20+V1 miss 5.050e-03
+family F3: n=16 best P_11(20) miss 3.286e-03
+family F4: n=12 best mean V20^H0 over starts of kind L miss 9.519e-03
+family F5: n=1 best Koide middle from ends miss 4.991e-05
+family F6: n=16 best V20(1-1/199) miss 3.222e-07
+family F7: n=3 best (V20+Koide)/2 miss 2.550e-03
+candidates within 0.01: 39 of 106
+candidates within 0.003: 9 of 106
+candidates within 0.001: 7 of 106
+candidates within 0.0003: 5 of 106
+coordinator's V20 - V11 = 16545.0: relative miss 2.138e-04; rank 5 of 106
+UNGUIDED list (F6 dropped: its n = 199 was written knowing the needed shift): 90 candidates; best Koide middle from ends miss 4.991e-05; V20-V11 rank 2
+null C (targets within +-3% of the real one, 200000 draws, the UNGUIDED candidate list): P(best miss <= observed best 4.99e-05) = 0.0341; P(<= V20-V11's 2.14e-04) = 0.1283
+observed best of the recomputable unguided families (F1+F2, 58 candidates): 2.138e-04
+null A jitter sigma=0.05: P(best <= observed) = 0.0288; conditioned on |V20'/target' - 1| <= 1% (459 of 4000): 0.13071895424836602
+null A jitter sigma=0.1: P(best <= observed) = 0.0200; conditioned on |V20'/target' - 1| <= 1% (216 of 4000): 0.16666666666666666
+null B (random smooth degree 8, roots in [-8,8] summing to 0; 112895 root sets with sum 0, 112895 positive, 2744 with the middle within 1% of the ratio): P(best <= observed) = 0.14212827988338192
+
+=== TASK 5: quarks (guide only) ===
+lepton: mid/low = 206.7683 (+-0.1%), high/mid = 16.8177 (+-0.1%), high/low = 3477.37
+up: mid/low = 589.3056 (+-3.3%), high/mid = 135.5987 (+-0.4%), high/low = 79909.06
+down: mid/low = 19.7660 (+-1.7%), high/mid = 45.0592 (+-0.8%), high/low = 890.64
+lepton (11,20,28) relative misses: mid/low 0.0051, high/mid -0.0050
+chain (20 triples) vs lepton: within one error unit on both ratios: 0; nearest 3: [(5.04, (11, 20, 28)), (721.23, (20, 35, 46)), (1538.73, (20, 35, 41))]
+chain (20 triples) vs up: within one error unit on both ratios: 0; nearest 3: [(77.29, (11, 20, 35)), (227.2, (11, 28, 46)), (227.2, (20, 28, 46))]
+chain (20 triples) vs down: within one error unit on both ratios: 0; nearest 3: [(28.91, (20, 28, 46)), (95.35, (20, 28, 41)), (140.95, (11, 20, 28))]
+sliding (165 triples) vs lepton: within one error unit on both ratios: 0; nearest 3: [(5.04, (11, 20, 28)), (112.23, (12, 22, 31)), (136.71, (10, 18, 25))]
+sliding (165 triples) vs up: within one error unit on both ratios: 0; nearest 3: [(407.48, (8, 18, 27)), (433.57, (9, 19, 28)), (459.59, (10, 20, 29))]
+sliding (165 triples) vs down: within one error unit on both ratios: 0; nearest 3: [(133.49, (13, 23, 32)), (133.93, (12, 22, 31)), (138.32, (12, 21, 29))]
+lepton: of 227920 triples (k in 9..120), within one error unit on both ratios: 0 (0.00%); nearest five: [(5.037, (11, 20, 28)), (7.754, (33, 64, 91)), (15.152, (32, 62, 88)), (16.59, (26, 50, 71)), (18.495, (34, 66, 94))]
+   lepton triple (11,20,28) score: (5.037471794481612, 207.8125, 16.734315789473683)
+up: of 227920 triples (k in 9..120), within one error unit on both ratios: 2 (0.00%); nearest five: [(0.606, (26, 57, 105)), (0.764, (29, 64, 118)), (1.227, (27, 59, 109)), (1.715, (23, 50, 92)), (2.4, (17, 37, 68))]
+   up nearest [26, 57, 105]: gaps (31, 48), shift from (11,20,28) = 15
+   up nearest [29, 64, 118]: gaps (35, 54), shift from (11,20,28) = 18
+   up nearest [27, 59, 109]: gaps (32, 50), shift from (11,20,28) = 16
+   up nearest [23, 50, 92]: gaps (27, 42), shift from (11,20,28) = 12
+   up nearest [17, 37, 68]: gaps (20, 31), shift from (11,20,28) = 6
+down: of 227920 triples (k in 9..120), within one error unit on both ratios: 0 (0.00%); nearest five: [(1.324, (51, 74, 119)), (1.519, (44, 64, 103)), (1.543, (49, 71, 114)), (2.109, (23, 33, 53)), (2.164, (41, 59, 95))]
+   down nearest [51, 74, 119]: gaps (23, 45), shift from (11,20,28) = 40
+   down nearest [44, 64, 103]: gaps (20, 39), shift from (11,20,28) = 33
+   down nearest [49, 71, 114]: gaps (22, 43), shift from (11,20,28) = 38
+   down nearest [23, 33, 53]: gaps (10, 20), shift from (11,20,28) = 12
+   down nearest [41, 59, 95]: gaps (18, 36), shift from (11,20,28) = 30
+
+=== EXTRA (after the fact, run once): lepton-ratio triples in the tick's own sequences; chance level of the quark scan ===
+W's thirty-ring sequence, k <= 120: V_11, V_20, V_28 = 364 65536 1036800 ; triples within 1% of mu/e and tau/e: [(26, 50, 71)] ratios of (11,20,28): 180.04, 2848.4
+189 union sequences (k <= 60): triples within 1% of the two lepton ratios: 6 in 6 sequences: [('U1 Q(p0)|c_AB', [(24, 43, 60)]), ('U7 e^c(p0)|c_AB', [(11, 20, 28)]), ('UB2 sixteen|H0', [(25, 43, 60)]), ('UB2 leptons|c_AB', [(22, 40, 56)]), ('UB3 leptons|c_AB', [(19, 35, 49)]), ('UB4 down|W^-1', [(17, 27, 37)])]
+control, c's own sequence k <= 60: [(11, 20, 28)]
+quark null (up): triples within one error unit for 225 targets scaled 0.7 to 1.4: mean 0.55, median 0; real target 2; fraction of null targets with >= real: 0.080
+quark null (down): triples within one error unit for 225 targets scaled 0.7 to 1.4: mean 1.15, median 1; real target 0; fraction of null targets with >= real: 1.000
+[   23.9s] post done

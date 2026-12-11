@@ -1,0 +1,152 @@
+=== 0. Set-up (the standard choice of the bracket's sign) ===
+  Tits lift of the reflection in the mover 1>2 is an automorphism of the bracket (all 13440 brackets, and the Killing form): True
+  run 1963 recovered with the opposite carrying the conjugate amount (generic whole amounts): up x (x^2 - S x + P)^2, down = lepton (x - S)(x^2 - S x + P)^2: True
+
+=== 1. P1: a lifted turn used as a change of basis ===
+  mirror 1,2: mass^2 polynomials of up, down, lepton unchanged: True; the table in the turned basis is the table of the amounts turned back: True
+  turn of three from two mirrors: mass^2 polynomials of up, down, lepton unchanged: True; the table in the turned basis is the table of the amounts turned back: True
+  ring of five from four mirrors: mass^2 polynomials of up, down, lepton unchanged: True; the table in the turned basis is the table of the amounts turned back: True
+
+=== 2. P2: the mirror of two places i, j = the reflection in the mover i>j, lifted ===
+  pair 12: order of the lift on the 240 root vectors: 4; n^2 = -1 on the tens at 1, 2 (Q, u^c, e^c; eigenvalues i, -i; no invariant state), n = 1 on the tens at the three others: True
+     n on Q: Q1 -> -1 Q2, Q2 -> +1 Q1;  the neutral doublet root on {1,2} and its opposite are fixed with sign +1: True
+     amounts (opposites) fixed by n: on ['1 2', '3 4', '3 X', '4 X']; n^2 = -1 (no invariant) on the six that share one place with {1,2}: ['13', '14', '1X', '23', '24', '2X']
+     eigenstates of Q: ['i:Q1+Q2', '-i:Q1+Q2', '1:Q3', '1:Q4', '1:QX']
+     the up-type table of the amount a on {1,2} in the eigenbasis: nonzero entries (Q sector, u^c sector, size): [('-i', 'i', 'Abs(a)'), ('i', '-i', 'Abs(a)')]
+  --- P3, pair 12: keep one eigen-sector: Q (and e^c): sector i and the three other places; u^c: sector -i and the three others (four generations) ---
+     amount a on {1,2} alone: up mass^2: x**3*(-a**2 + x) = 0;  (keeping the SAME sector i of u^c instead: x**4 = 0)
+        down mass^2: x*(-a**2 + x)**3 = 0;  lepton: x*(-a**2 + x)**3 = 0   (five-bars kept: sector -i and the fixed ones, 7 of ten)
+     all four amounts the mirror fixes (a on {1,2}; c1, c2, c3 on the pairs of the three others): unprojected up x*(-a**2 + x)**2*(-c1**2 - c2**2 - c3**2 + x)**2; down (-a**2 + x)**2*(-c1**2 - c2**2 - c3**2 + x)**2*(-a**2 - c1**2 - c2**2 - c3**2 + x)
+        projected: up x*(-a**2 + x)*(-c1**2 - c2**2 - c3**2 + x)**2 = 0; down (-a**2 + x)**2*(-c1**2 - c2**2 - c3**2 + x)*(-a**2 - c1**2 - c2**2 - c3**2 + x) = 0; lepton (-a**2 + x)**2*(-c1**2 - c2**2 - c3**2 + x)*(-a**2 - c1**2 - c2**2 - c3**2 + x) = 0
+     neutral table (40 x 40; a and its conjugate on {1,2}, whole number 7): rank 24; sectors of n on the 40: [('-1', 1), ('-i', 12), ('1', 15), ('i', 12)]
+        kept sector 1 only: 15 states, rank 0, without mass 15; neutral doublet members kept 4, of them without mass 4
+        kept sector 1 and i: 27 states, rank 12, without mass 15; neutral doublet members kept 7, of them without mass 4
+  pair 4X: order of the lift on the 240 root vectors: 4; n^2 = -1 on the tens at 4, X (Q, u^c, e^c; eigenvalues i, -i; no invariant state), n = 1 on the tens at the three others: True
+     n on Q: Q4 -> -1 QX, QX -> +1 Q4;  the neutral doublet root on {4,X} and its opposite are fixed with sign +1: True
+     amounts (opposites) fixed by n: on ['1 2', '1 3', '2 3', '4 X']; n^2 = -1 (no invariant) on the six that share one place with {4,X}: ['14', '1X', '24', '2X', '34', '3X']
+     eigenstates of Q: ['1:Q1', '1:Q2', '1:Q3', 'i:Q4+QX', '-i:Q4+QX']
+     the up-type table of the amount a on {4,X} in the eigenbasis: nonzero entries (Q sector, u^c sector, size): [('-i', 'i', 'Abs(a)'), ('i', '-i', 'Abs(a)')]
+  --- P3, pair 4X: keep one eigen-sector: Q (and e^c): sector i and the three other places; u^c: sector -i and the three others (four generations) ---
+     amount a on {4,X} alone: up mass^2: x**3*(-a**2 + x) = 0;  (keeping the SAME sector i of u^c instead: x**4 = 0)
+        down mass^2: x*(-a**2 + x)**3 = 0;  lepton: x*(-a**2 + x)**3 = 0   (five-bars kept: sector -i and the fixed ones, 7 of ten)
+     all four amounts the mirror fixes (a on {4,X}; c1, c2, c3 on the pairs of the three others): unprojected up x*(-a**2 + x)**2*(-c1**2 - c2**2 - c3**2 + x)**2; down (-a**2 + x)**2*(-c1**2 - c2**2 - c3**2 + x)**2*(-a**2 - c1**2 - c2**2 - c3**2 + x)
+        projected: up x*(-a**2 + x)*(-c1**2 - c2**2 - c3**2 + x)**2 = 0; down (-a**2 + x)**2*(-c1**2 - c2**2 - c3**2 + x)*(-a**2 - c1**2 - c2**2 - c3**2 + x) = 0; lepton (-a**2 + x)**2*(-c1**2 - c2**2 - c3**2 + x)*(-a**2 - c1**2 - c2**2 - c3**2 + x) = 0
+     neutral table (40 x 40; a and its conjugate on {4,X}, whole number 7): rank 24; sectors of n on the 40: [('-1', 1), ('-i', 12), ('1', 15), ('i', 12)]
+        kept sector 1 only: 15 states, rank 0, without mass 15; neutral doublet members kept 4, of them without mass 4
+        kept sector 1 and i: 27 states, rank 12, without mass 15; neutral doublet members kept 7, of them without mass 4
+  all ten pairs: order of the lift [4] ; n^2 = -1 on the two tens, 1 on the three others: True ; root on {i,j} and its opposite fixed with sign +1: True ; number of the ten amounts fixed: [4] ; n^2 = -1 on the six sharing a place: True
+  all ten pairs: the amount on {i,j} joins exactly (Q sector, u^c sector, size): [(('-i', 'i', 'Abs(a)'), ('i', '-i', 'Abs(a)'))]
+  all ten pairs give the same P3 polynomials and neutral counts (so {4,X} does not differ): True
+
+=== 3. The lifted tick and the ring of five ===
+  the nine lifts in the standard order give the tick on the roots: True; an automorphism: True; order of the lifted tick on the 240 root vectors: 30 (on the roots: 30)
+  (lifted tick)^30 is a sign on each root vector; by kind: {'L +1': 20, 'Lbar +1': 20, 'Q +1': 30, 'Qbar +1': 30, 'W +1': 2, 'X +1': 12, 'd^c +1': 30, 'dbar +1': 30, 'e^c +1': 5, 'ebar +1': 5, 'gluon +1': 6, 'nu^c/singlet +1': 20, 'u^c +1': 15, 'ubar(u) +1': 15}
+  rings of the lifted tick (kinds in the ring; length L; product of signs e: eigenvalues are the L-th roots of e):
+     1 x  L = 2, e = +1: {'W': 2}
+     2 x  L = 3, e = +1: {'gluon': 3}
+     1 x  L = 5, e = -1: {'e^c': 5}
+     1 x  L = 5, e = -1: {'ebar': 5}
+     4 x  L = 5, e = +1: {'nu^c/singlet': 5}
+     2 x  L = 6, e = +1: {'X': 6}
+     2 x  L = 10, e = +1: {'L': 10}
+     2 x  L = 10, e = +1: {'Lbar': 10}
+     2 x  L = 15, e = -1: {'d^c': 15}
+     2 x  L = 15, e = -1: {'dbar': 15}
+     1 x  L = 15, e = +1: {'u^c': 15}
+     1 x  L = 15, e = +1: {'ubar(u)': 15}
+     1 x  L = 30, e = +1: {'Q': 30}
+     1 x  L = 30, e = +1: {'Qbar': 30}
+  each of the nine lifts or its inverse (512 lifted ticks; they differ by turns that leave every root in place): (order on the 240 root vectors; sign product of (lift)^6 on its rings of five, by kind): number of choices:
+     order 30: {'Q': (1,), 'u^c': (1,), 'e^c': (1,), 'd^c': (1,), 'L': (1,), 'mover': (1,)}: 256
+     order 60: {'Q': (-1,), 'u^c': (1,), 'e^c': (1,), 'd^c': (1,), 'L': (-1,), 'mover': (1,)}: 256
+     6Y is odd for Q and the doublets, even for u^c, d^c, e^c and the movers: the two classes differ by the half turn about the day vector (hypercharge), exp(i pi 6Y)
+  the tick on the opposite neutral doublet roots: ring through {1,2}: ['Lb012', 'Lb+23', 'Lb034', 'Lb+4X', 'Lb01X', 'Lb+12', 'Lb023', 'Lb+34', 'Lb04X', 'Lb+1X']  sign product 1
+     so an amount invariant under the tick itself sits equally on the neutral and the charged member (not a neutral amount); W^6 keeps charge and colour and moves the places one on:
+     W^6: place t -> t+1 on Q (same colour and charge) and e^c: True; order of (lifted tick)^6: 5;  the product of the four mirrors 4>X, 3>4, 2>3, 1>2 (first to last; c5): places ['2', '3', '4', 'X', '1'] order 5
+  (lifted tick)^6: rings (length, sign product e; eigenvalues = the fifth roots of e, i.e. e z^k, z = exp(2 pi i/5)):
+     Q (one colour, charge 2/3): [(5, 1)]
+     u^c: [(5, 1)]
+     Q (charge -1/3): [(5, 1)]
+     e^c: [(5, 1)]
+     d^c (ten pairs): [(5, 1), (5, 1)]
+     charged doublet member (ten pairs): [(5, 1), (5, 1)]
+     opposite neutral doublet roots (ten): [(5, 1), (5, 1)]
+     neutral doublet roots (ten): [(5, 1), (5, 1)]
+     20 movers: [(5, 1), (5, 1), (5, 1), (5, 1)]
+  c5: rings (length, sign product e; eigenvalues = the fifth roots of e, i.e. e z^k, z = exp(2 pi i/5)):
+     Q (one colour, charge 2/3): [(5, 1)]
+     u^c: [(5, 1)]
+     Q (charge -1/3): [(5, 1)]
+     e^c: [(5, 1)]
+     d^c (ten pairs): [(5, 1), (5, 1)]
+     charged doublet member (ten pairs): [(5, 1), (5, 1)]
+     opposite neutral doublet roots (ten): [(5, 1), (5, 1)]
+     neutral doublet roots (ten): [(5, 1), (5, 1)]
+     20 movers: [(5, 1), (5, 1), (5, 1), (5, 1)]
+  (lifted tick)^6 and c5 are the same turn of the roots: True ; as lifts they are equal: False ; signs by which they differ, by kind: {'L -1': 8, 'L +1': 12, 'Lbar -1': 8, 'Lbar +1': 12, 'Q -1': 24, 'Q +1': 6, 'Qbar -1': 24, 'Qbar +1': 6, 'W +1': 2, 'X +1': 12, 'd^c -1': 12, 'd^c +1': 18, 'dbar -1': 12, 'dbar +1': 18, 'e^c -1': 4, 'e^c +1': 1, 'ebar -1': 4, 'ebar +1': 1, 'gluon +1': 6, 'nu^c/singlet -1': 8, 'nu^c/singlet +1': 12, 'u^c -1': 12, 'u^c +1': 3, 'ubar(u) -1': 12, 'ubar(u) +1': 3}
+  modes of c5 (eigenvalue e z^k): Q: [(1, 0), (1, 1), (1, 2), (1, 3), (1, 4)]  u^c: [(1, 0), (1, 1), (1, 2), (1, 3), (1, 4)]  amounts: [(1, 0, '12'), (1, 1, '12'), (1, 2, '12'), (1, 3, '12'), (1, 4, '12'), (1, 0, '13'), (1, 1, '13'), (1, 2, '13'), (1, 3, '13'), (1, 4, '13')]
+  up-type joins in the modes (Q mode k, u^c mode l, amount mode m): 40 nonzero of 250; all obey k + l + m = 0 mod 5 (product of the three eigenvalues 1): True
+     allowed by that rule: 50; a join of Q mode k with u^c mode k (the same label): False
+     (the rule would allow k = l through the amount mode -2k; those entries are nought: the table is antisymmetric in any basis the two tens share)
+
+=== 4. P4: amounts invariant under the ring of five ===
+  c5: the invariant amounts (a on the five neighbouring pairs, b on the five others), field components on the opposites: {'Lb012': 'a', 'Lb013': 'b', 'Lb014': '-b', 'Lb01X': 'a', 'Lb023': 'a', 'Lb024': 'b', 'Lb02X': 'b', 'Lb034': 'a', 'Lb03X': '-b', 'Lb04X': '-a'}
+     up mass^2: x*(5*a**4 + 10*a**3*b - 5*a**2*b**2 - 5*a**2*x - 10*a*b**3 + 5*b**4 - 5*b**2*x + x**2)**2 = 0
+     down mass^2: (-5*a**2 - 5*b**2 + x)*(5*a**4 + 10*a**3*b - 5*a**2*b**2 - 5*a**2*x - 10*a*b**3 + 5*b**4 - 5*b**2*x + x**2)**2 = 0;  lepton the same: True
+     x (x^2 - S x + P)^2 with S = 5 a^2 + 5 b^2 and P = 5 (a^2 + a b - b^2)^2: True
+     m_k = 2 |a sin(2 pi k/5) + s b sin(4 pi k/5)|, k = 1, 2: m_1^2 + m_2^2 = S and (m_1 m_2)^2 = 5 (a^2 -+ a b - b^2)^2 for s = +1: (True, ['-']), s = -1: (True, ['+'])
+     the up-type table in the modes of c5 (Q mode k, u^c mode l): nonzero at [(1, 4), (2, 3), (3, 2), (4, 1)] : Q mode k joins u^c mode -k only; mode 0 (the invariant state) joins nothing
+        (1,4): |entry|^2 = 4 (a sin(2 pi k/5) + s b sin(4 pi k/5))^2 with (k, s) = [(1, -1)];  = sqrt(5)/2 + 5/2 at a = 1, b = 0;  5/2 - sqrt(5)/2 at a = 0, b = 1
+        (2,3): |entry|^2 = 4 (a sin(2 pi k/5) + s b sin(4 pi k/5))^2 with (k, s) = [(2, -1)];  = 5/2 - sqrt(5)/2 at a = 1, b = 0;  sqrt(5)/2 + 5/2 at a = 0, b = 1
+        (3,2): |entry|^2 = 4 (a sin(2 pi k/5) + s b sin(4 pi k/5))^2 with (k, s) = [(2, -1)];  = 5/2 - sqrt(5)/2 at a = 1, b = 0;  sqrt(5)/2 + 5/2 at a = 0, b = 1
+        (4,1): |entry|^2 = 4 (a sin(2 pi k/5) + s b sin(4 pi k/5))^2 with (k, s) = [(1, -1)];  = sqrt(5)/2 + 5/2 at a = 1, b = 0;  5/2 - sqrt(5)/2 at a = 0, b = 1
+  (lifted tick)^6: the invariant amounts (a on the five neighbouring pairs, b on the five others), field components on the opposites: {'Lb012': 'a', 'Lb013': 'b', 'Lb014': 'b', 'Lb01X': 'a', 'Lb023': 'a', 'Lb024': 'b', 'Lb02X': 'b', 'Lb034': 'a', 'Lb03X': 'b', 'Lb04X': 'a'}
+     up mass^2: x*(5*a**4 - 10*a**3*b - 5*a**2*b**2 - 5*a**2*x + 10*a*b**3 + 5*b**4 - 5*b**2*x + x**2)**2 = 0
+     down mass^2: (-5*a**2 - 5*b**2 + x)*(5*a**4 - 10*a**3*b - 5*a**2*b**2 - 5*a**2*x + 10*a*b**3 + 5*b**4 - 5*b**2*x + x**2)**2 = 0;  lepton the same: True
+     x (x^2 - S x + P)^2 with S = 5 a^2 + 5 b^2 and P = 5 (a^2 - a b - b^2)^2: True
+     m_k = 2 |a sin(2 pi k/5) + s b sin(4 pi k/5)|, k = 1, 2: m_1^2 + m_2^2 = S and (m_1 m_2)^2 = 5 (a^2 -+ a b - b^2)^2 for s = +1: (True, ['-']), s = -1: (True, ['+'])
+  a alone: m^2 = 5 (5 +- sqrt5)/10 ... exactly x^2 - 5 a^2 x + 5 a^4 = 0: m_1/m_2 = 1/2 + sqrt(5)/2 = 1.618033988749895 (the golden ratio: True )
+  a = b: P = 5 a^4 as well (ratio the golden ratio);  P = 0 (one more massless pair) at b/a = (-1 +- sqrt5)/2 or its negative: the only place the ring of five gives a large ratio is a tuned b/a
+
+=== 5. P5: the turn of three ===
+  the turn of three of run 1959 (the matrix S[7] S[8] of core, s_8 applied first, carried to the tick's frame) = the mirrors N1>2 and N2>3; its lift gives it on the roots: True; order 3;
+     places: {'1': 'e2', '2': 'e3', '3': 'e1', '4': 'e4', 'X': 'eX'} ; Q: {'Q1': 'Q2', 'Q2': 'Q3', 'Q3': 'Q1', 'Q4': 'Q4', 'QX': 'QX'}
+     it keeps each of the sets (Q, u^c, e^c, five-bars, the ten, the movers): True
+  the turn of three from the mirrors 1>2, 2>3 (c3): places {'1': 'e3', '2': 'e1', '3': 'e2', '4': 'e4', 'X': 'eX'} ; order 3 ; the lift above is the mirrors in the other order; the same turn of the roots as its inverse: True
+  run 1959's turn: rings (length, sign product): {'Q (one colour, charge 2/3)': [(1, 1), (1, 1), (3, 1)], 'u^c': [(1, 1), (1, 1), (3, 1)], 'Q (charge -1/3)': [(1, 1), (1, 1), (3, 1)], 'e^c': [(1, 1), (1, 1), (3, 1)], 'd^c (ten pairs)': [(1, 1), (3, 1), (3, 1), (3, 1)], 'charged doublet member (ten pairs)': [(1, 1), (3, 1), (3, 1), (3, 1)], 'opposite neutral doublet roots (ten)': [(1, 1), (3, 1), (3, 1), (3, 1)], 'neutral doublet roots (ten)': [(1, 1), (3, 1), (3, 1), (3, 1)], '20 movers': [(1, 1), (1, 1), (3, 1), (3, 1), (3, 1), (3, 1), (3, 1), (3, 1)]}
+     invariant amounts: a on the triangle, c on {4,X}, d on {k,4}, e on {k,X}: {'Lb012': 'a', 'Lb013': 'a', 'Lb014': 'd', 'Lb01X': 'e', 'Lb023': 'a', 'Lb024': 'd', 'Lb02X': '-e', 'Lb034': '-d', 'Lb03X': '-e', 'Lb04X': 'c'}
+     a and c: up mass^2: x*(-3*a**2 + x)**2*(-c**2 + x)**2 = 0;  down: (-3*a**2 + x)**2*(-c**2 + x)**2*(-3*a**2 - c**2 + x) = 0;  lepton the same: True
+     a, c, d, e: up mass^2: x*(-3*a**2 + x)**2*(-c**2 - 3*d**2 - 3*e**2 + x)**2 = 0
+     keeping Q: w and 4, X; u^c: w* and 4, X (3 generations), amounts a, c: up (-3*a**2 + x)*(-c**2 + x)**2 = 0; down (-3*a**2 + x)**2*(-c**2 + x) = 0; lepton (-3*a**2 + x)**2*(-c**2 + x) = 0;   with d, e too: up (-3*a**2 + x)*(-c**2 + x)**2 = 0
+     keeping the invariant state and 4, X (3 generations), amounts a, c: up x*(-c**2 + x)**2 = 0; down (-3*a**2 + x)**2*(-3*a**2 - c**2 + x) = 0; lepton (-3*a**2 + x)**2*(-3*a**2 - c**2 + x) = 0;   with d, e too: up x*(-c**2 - 3*d**2 - 3*e**2 + x)**2 = 0
+  c3: rings (length, sign product): {'Q (one colour, charge 2/3)': [(1, 1), (1, 1), (3, 1)], 'u^c': [(1, 1), (1, 1), (3, 1)], 'Q (charge -1/3)': [(1, 1), (1, 1), (3, 1)], 'e^c': [(1, 1), (1, 1), (3, 1)], 'd^c (ten pairs)': [(1, 1), (3, 1), (3, 1), (3, 1)], 'charged doublet member (ten pairs)': [(1, 1), (3, 1), (3, 1), (3, 1)], 'opposite neutral doublet roots (ten)': [(1, 1), (3, 1), (3, 1), (3, 1)], 'neutral doublet roots (ten)': [(1, 1), (3, 1), (3, 1), (3, 1)], '20 movers': [(1, 1), (1, 1), (3, 1), (3, 1), (3, 1), (3, 1), (3, 1), (3, 1)]}
+     invariant amounts: a on the triangle, c on {4,X}, d on {k,4}, e on {k,X}: {'Lb012': 'a', 'Lb013': '-a', 'Lb014': 'd', 'Lb01X': 'e', 'Lb023': 'a', 'Lb024': '-d', 'Lb02X': 'e', 'Lb034': '-d', 'Lb03X': '-e', 'Lb04X': 'c'}
+     a and c: up mass^2: x*(-3*a**2 + x)**2*(-c**2 + x)**2 = 0;  down: (-3*a**2 + x)**2*(-c**2 + x)**2*(-3*a**2 - c**2 + x) = 0;  lepton the same: True
+     a, c, d, e: up mass^2: x*(-3*a**2 + x)**2*(-c**2 - 3*d**2 - 3*e**2 + x)**2 = 0
+     keeping Q: w and 4, X; u^c: w* and 4, X (3 generations), amounts a, c: up (-3*a**2 + x)*(-c**2 + x)**2 = 0; down (-3*a**2 + x)**2*(-c**2 + x) = 0; lepton (-3*a**2 + x)**2*(-c**2 + x) = 0;   with d, e too: up (-3*a**2 + x)*(-c**2 + x)**2 = 0
+     keeping the invariant state and 4, X (3 generations), amounts a, c: up x*(-c**2 + x)**2 = 0; down (-3*a**2 + x)**2*(-3*a**2 - c**2 + x) = 0; lepton (-3*a**2 + x)**2*(-3*a**2 - c**2 + x) = 0;   with d, e too: up x*(-c**2 - 3*d**2 - 3*e**2 + x)**2 = 0
+
+=== 6. Two mirrors at once: 1~2 and 3~4, X left: five places -> three generations ===
+  the two lifts commute: True ; order of the product: 4
+  sectors (eigenvalue of the mirror 1,2; of the mirror 3,4): Q: ['i,1:Q1+Q2', '-i,1:Q1+Q2', '1,i:Q3+Q4', '1,-i:Q3+Q4', '1,1:QX']
+     five-bars (d^c): ['1,1:dc12', 'i,i:dc13+dc14+dc23+dc24', 'i,-i:dc13+dc14+dc23+dc24', '-i,i:dc13+dc14+dc23+dc24', '-i,-i:dc13+dc14+dc23+dc24', 'i,1:dc1X+dc2X', '-i,1:dc1X+dc2X', '1,1:dc34', '1,i:dc3X+dc4X', '1,-i:dc3X+dc4X']
+     amounts (opposites): ['1,1:Lb012', 'i,i:Lb013+Lb014+Lb023+Lb024', 'i,-i:Lb013+Lb014+Lb023+Lb024', '-i,i:Lb013+Lb014+Lb023+Lb024', '-i,-i:Lb013+Lb014+Lb023+Lb024', 'i,1:Lb01X+Lb02X', '-i,1:Lb01X+Lb02X', '1,1:Lb034', '1,i:Lb03X+Lb04X', '1,-i:Lb03X+Lb04X']
+  kept: Q, e^c: sectors (i,1), (1,i), (1,1): ['i,1:Q1+Q2', '1,i:Q3+Q4', '1,1:QX'];  u^c: (-i,1), (1,-i), (1,1);  five-bars with the opposite eigenvalues: ['1,1:dc12', '-i,1:dc1X+dc2X', '1,1:dc34', '1,-i:dc3X+dc4X']
+  amounts invariant under both mirrors: [['Lb012'], ['Lb034']] : only the two on {1,2} and {3,4}
+  amounts a on {1,2}, b on {3,4}: the 3 x 3 up-type table (rows Q I, II, X; columns u^c I, II, X), entries in size: [[Abs(a), 0, 0], [0, Abs(b), 0], [0, 0, 0]]
+     down-type table (rows Q I, II, X; columns ['1,1:dc12', '-i,1:dc1X+dc2X', '1,1:dc34', '1,-i:dc3X+dc4X'] ), sizes: [[0, Abs(b), 0, 0], [0, 0, 0, Abs(a)], [Abs(b), 0, Abs(a), 0]]
+     lepton table, sizes: [[0, Abs(b), 0, 0], [0, 0, 0, Abs(a)], [Abs(b), 0, Abs(a), 0]]
+     up mass^2: x*(-a**2 + x)*(-b**2 + x) = 0;  down: (-a**2 + x)*(-b**2 + x)*(-a**2 - b**2 + x) = 0;  lepton: (-a**2 + x)*(-b**2 + x)*(-a**2 - b**2 + x) = 0;   unprojected: up x*(-a**2 + x)**2*(-b**2 + x)**2, down (-a**2 + x)**2*(-b**2 + x)**2*(-a**2 - b**2 + x)
+  all ten amounts (not required invariant), the 3 x 3 up-type table between the kept sectors (k_ij the amount on the opposite on {i,j}):
+        ['-I*k12', '-(k13 + I*k14 + I*k23 + k24)/2', '-sqrt(2)*(k1X + I*k2X)/2']
+        ['(k13 - I*k14 - I*k23 + k24)/2', '-I*k34', '-sqrt(2)*(k3X + I*k4X)/2']
+        ['-sqrt(2)*(k1X - I*k2X)/2', '-sqrt(2)*(k3X - I*k4X)/2', '0']
+     so I-I needs the amount on {1,2}, II-II on {3,4}; I-II, I-X, II-X need amounts that the mirrors do NOT leave alone (their sectors (-i,i), (-i,1), (1,-i) etc.); X-X: none
+  GUIDE (sizes only, not a result): the ring-of-five amounts (a = 1 on the five neighbouring pairs) seen through the two mirrors: up [1.840665, 0.821037, 0.661702]  exact mass^2: (16*x**3 - 72*x**2 + 65*x - 16)/16 ; down [1.798362, 1.368953, 0.625988]
+  neutral table (amounts 7 on {1,2}, 11 on {3,4} and conjugates; unprojected rank 32), kept (1,1) only: 6 states, rank 0, without mass 6; neutral doublet members kept 2, without mass 2
+  neutral table (amounts 7 on {1,2}, 11 on {3,4} and conjugates; unprojected rank 32), kept (1,1), (i,1), (1,i), (i,i): 18 states, rank 12, without mass 6; neutral doublet members kept 5, without mass 2
+
+=== 7. Hostile check: other choices of the bracket's sign ===
+  order [1, 2, 6, 7, 4, 3, 5, 0]: facts identical to the standard choice: True
+  order [6, 4, 2, 7, 0, 1, 3, 5] + even flips: facts identical to the standard choice: True
+  order [0, 3, 2, 5, 7, 4, 1, 6] + any flips: facts identical to the standard choice: True

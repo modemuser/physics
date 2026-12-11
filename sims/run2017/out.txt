@@ -1,0 +1,437 @@
+=========================================================================================================
+RUN 2017: MULTI-CLOCK OVERLAP PATCHES (E21, E29, E54, E61, E69) IN E8
+=========================================================================================================
+
+#########################################################################################################
+PATCH E21: Phi_2 * Phi_3 * Phi_8  (N = 21, clocks = [2, 3, 8])
+#########################################################################################################
+
+--- Order: standard ---
+  Phi_2  (dim 1): node9_zero=False, rk_E8=1, Tr(Pi_slice)=3/10 (0.300000), Tr(Pi_E8)=2/5 (0.400000), slice==E8? False, zero[:12]=[1, 3, 4, 6, 8, 10, 12]
+  Phi_3  (dim 2): node9_zero=False, rk_E8=2, Tr(Pi_slice)=5/7 (0.714286), Tr(Pi_E8)=6/7 (0.857143), slice==E8? False, zero[:12]=[2, 4, 7, 10]
+  Phi_8  (dim 4): node9_zero=False, rk_E8=4, Tr(Pi_slice)=3/2 (1.500000), Tr(Pi_E8)=40/17 (2.352941), slice==E8? False, zero[:12]=[6]
+  [Verified Pi_m1 * Pi_m2 == 0 in Q^21 for all 3 pairs]
+
+  Pairwise E8 Gram overlaps & commutators:
+    (Phi_2, Phi_3): Tr(Pi_E8_1 Pi_E8_2) = 0 (0.000000e+00) | Tr(Pi_sl_1 Pi_sl_2) = 1/70 (1.428571e-02)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 6/1225 (4.897959e-03), Frob^2 = 1/196 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 0 (0.000000e+00)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 0 (0.000000e+00), Frob^2 = 0 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 1/245 (4.081633e-03)
+    (Phi_2, Phi_8): Tr(Pi_E8_1 Pi_E8_2) = 6/85 (7.058824e-02) | Tr(Pi_sl_1 Pi_sl_2) = 1/68 (1.470588e-02)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 73/7225 (1.010381e-02), Frob^2 = 72/7225 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 206/7225 (2.851211e-02)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 304/7225 (4.207612e-02), Frob^2 = 24417/7225 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 83/7225 (1.148789e-02)
+    (Phi_3, Phi_8): Tr(Pi_E8_1 Pi_E8_2) = 32/119 (2.689076e-01) | Tr(Pi_sl_1 Pi_sl_2) = 3/14 (2.142857e-01)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 928/14161 (6.553210e-02), Frob^2 = 4553/56644 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 1740/14161 (1.228727e-01)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 1132/14161 (7.993786e-02), Frob^2 = 32037/14161 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 1094/14161 (7.725443e-02)
+
+  Root analysis (240 roots; copies 1..4, Q vs L, tick places 1..X):
+    Single n_2(r): distinct=3, zeros=126, copy_eq_c1=[True, True, True, True], copy_means=['1/10', '1/10', '1/10', '1/10'], old_QL_disj=False, tk_QL_disj=False, e^c=['0', '0', '0', '0', '0']
+    Single n_3(r): distinct=3, zeros=72, copy_eq_c1=[True, False, False, True], copy_means=['5/28', '1/4', '1/4', '5/28'], old_QL_disj=False, tk_QL_disj=True, e^c=['0', '0', '0', '0', '0']
+    Single n_8(r): distinct=14, zeros=6, copy_eq_c1=[True, True, True, False], copy_means=['8/17', '8/17', '8/17', '16/17'], old_QL_disj=False, tk_QL_disj=False, e^c=['6/17', '6/17', '6/17', '6/17', '6/17']
+    Pair 2_3 roots_anti_Pi_E8    : dist=  1, z=240, c_eq_c1=[True, True, True, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0, 0.0, 0.0, 0.0]
+    Pair 2_3 roots_comm_Q_norm   : dist=  5, z= 60, c_eq_c1=[True, False, True, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00107, 0.00158, 0.00107, 0.00117]
+    Pair 2_3 roots_Q_sum_norm    : dist= 11, z= 30, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=True, c_means=[0.10347, 0.13102, 0.13, 0.08204]
+    Pair 2_8 roots_anti_Pi_E8    : dist= 13, z=126, c_eq_c1=[True, False, True, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.03529, -0.01176, 0.03529, 0.08235]
+    Pair 2_8 roots_comm_Q_norm   : dist= 16, z= 22, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00151, 0.0016, 0.00317, 0.00381]
+    Pair 2_8 roots_Q_sum_norm    : dist= 35, z=  6, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.22689, 0.3172, 0.3172, 0.55907]
+    Pair 3_8 roots_anti_Pi_E8    : dist= 22, z= 82, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.06723, 0.15546, 0.13445, 0.18067]
+    Pair 3_8 roots_comm_Q_norm   : dist= 96, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.01139, 0.02436, 0.01524, 0.01454]
+    Pair 3_8 roots_Q_sum_norm    : dist= 77, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.3712, 0.45797, 0.52669, 0.70127]
+    Total sum n_tot(r) (rk=7): dist=26, z=0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, e^c=['6/17', '6/17', '6/17', '6/17', '6/17']
+  [Finished E21 (standard) in 0.53s]
+
+--- Order: bipartite ---
+  Phi_2  (dim 1): node9_zero=False, rk_E8=1, Tr(Pi_slice)=3/10 (0.300000), Tr(Pi_E8)=2/5 (0.400000), slice==E8? False, zero[:12]=[1, 3, 4, 6, 8, 10, 12]
+  Phi_3  (dim 2): node9_zero=False, rk_E8=2, Tr(Pi_slice)=5/7 (0.714286), Tr(Pi_E8)=6/7 (0.857143), slice==E8? False, zero[:12]=[2, 4, 7, 10]
+  Phi_8  (dim 4): node9_zero=False, rk_E8=4, Tr(Pi_slice)=3/2 (1.500000), Tr(Pi_E8)=40/17 (2.352941), slice==E8? False, zero[:12]=[6]
+  [Verified Pi_m1 * Pi_m2 == 0 in Q^21 for all 3 pairs]
+
+  Pairwise E8 Gram overlaps & commutators:
+    (Phi_2, Phi_3): Tr(Pi_E8_1 Pi_E8_2) = 0 (0.000000e+00) | Tr(Pi_sl_1 Pi_sl_2) = 1/70 (1.428571e-02)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 6/1225 (4.897959e-03), Frob^2 = 1/175 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 0 (0.000000e+00)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 0 (0.000000e+00), Frob^2 = 0 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 1/245 (4.081633e-03)
+    (Phi_2, Phi_8): Tr(Pi_E8_1 Pi_E8_2) = 6/85 (7.058824e-02) | Tr(Pi_sl_1 Pi_sl_2) = 1/68 (1.470588e-02)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 73/7225 (1.010381e-02), Frob^2 = 64/7225 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 206/7225 (2.851211e-02)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 304/7225 (4.207612e-02), Frob^2 = 19242/7225 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 83/7225 (1.148789e-02)
+    (Phi_3, Phi_8): Tr(Pi_E8_1 Pi_E8_2) = 32/119 (2.689076e-01) | Tr(Pi_sl_1 Pi_sl_2) = 3/14 (2.142857e-01)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 904/14161 (6.383730e-02), Frob^2 = 851/14161 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 1740/14161 (1.228727e-01)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 1132/14161 (7.993786e-02), Frob^2 = 23693/14161 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 1094/14161 (7.725443e-02)
+
+  Root analysis (240 roots; copies 1..4, Q vs L, tick places 1..X):
+    Single n_2(r): distinct=3, zeros=126, copy_eq_c1=[True, True, True, True], copy_means=['1/10', '1/10', '1/10', '1/10'], old_QL_disj=False, tk_QL_disj=False, e^c=['1/5', '0', '0', '0', '0']
+    Single n_3(r): distinct=3, zeros=72, copy_eq_c1=[True, True, False, False], copy_means=['5/28', '5/28', '1/4', '1/4'], old_QL_disj=False, tk_QL_disj=False, e^c=['0', '0', '0', '2/7', '2/7']
+    Single n_8(r): distinct=14, zeros=6, copy_eq_c1=[True, True, True, False], copy_means=['8/17', '8/17', '8/17', '16/17'], old_QL_disj=False, tk_QL_disj=False, e^c=['7/17', '10/17', '6/17', '18/17', '18/17']
+    Pair 2_3 roots_anti_Pi_E8    : dist=  1, z=240, c_eq_c1=[True, True, True, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0, 0.0, 0.0, 0.0]
+    Pair 2_3 roots_comm_Q_norm   : dist=  5, z= 60, c_eq_c1=[True, False, False, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00107, 0.00097, 0.00179, 0.00107]
+    Pair 2_3 roots_Q_sum_norm    : dist= 11, z= 30, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.08918, 0.11061, 0.10245, 0.14429]
+    Pair 2_8 roots_anti_Pi_E8    : dist= 13, z=126, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[-0.01176, 0.03529, 0.03529, 0.08235]
+    Pair 2_8 roots_comm_Q_norm   : dist= 16, z= 22, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0016, 0.00317, 0.00151, 0.00381]
+    Pair 2_8 roots_Q_sum_norm    : dist= 38, z=  6, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.22689, 0.3172, 0.23277, 0.37498]
+    Pair 3_8 roots_anti_Pi_E8    : dist= 22, z= 82, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.10084, 0.10084, 0.12185, 0.21429]
+    Pair 3_8 roots_comm_Q_norm   : dist= 91, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0122, 0.01474, 0.01304, 0.02386]
+    Pair 3_8 roots_Q_sum_norm    : dist= 87, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.35019, 0.42915, 0.3895, 0.43994]
+    Total sum n_tot(r) (rk=7): dist=26, z=0, c_eq_c1=[True, True, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, e^c=['52/85', '10/17', '6/17', '160/119', '160/119']
+  [Finished E21 (bipartite) in 0.47s]
+
+  Cross-order check (standard vs bipartite) for E21:
+    Pair 2_3: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? True (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? True)
+    Pair 2_8: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? True (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? False)
+    Pair 3_8: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? False (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? False)
+    Clock Phi_2: n_m(r) 240-root multiset std==bip? True
+    Clock Phi_3: n_m(r) 240-root multiset std==bip? True
+    Clock Phi_8: n_m(r) 240-root multiset std==bip? True
+
+#########################################################################################################
+PATCH E29: Phi_2 * Phi_5 * Phi_8  (N = 29, clocks = [2, 5, 8])
+#########################################################################################################
+
+--- Order: standard ---
+  Phi_2  (dim 1): node9_zero=False, rk_E8=1, Tr(Pi_slice)=3/14 (0.214286), Tr(Pi_E8)=2/7 (0.285714), slice==E8? False, zero[:12]=[1, 3, 4, 6, 8, 10, 12]
+  Phi_5  (dim 4): node9_zero=False, rk_E8=4, Tr(Pi_slice)=54/41 (1.317073), Tr(Pi_E8)=60/41 (1.463415), slice==E8? False, zero[:12]=[5, 10]
+  Phi_8  (dim 4): node9_zero=False, rk_E8=4, Tr(Pi_slice)=71/62 (1.145161), Tr(Pi_E8)=54/31 (1.741935), slice==E8? False, zero[:12]=[6]
+  [Verified Pi_m1 * Pi_m2 == 0 in Q^29 for all 3 pairs]
+
+  Pairwise E8 Gram overlaps & commutators:
+    (Phi_2, Phi_5): Tr(Pi_E8_1 Pi_E8_2) = 0 (0.000000e+00) | Tr(Pi_sl_1 Pi_sl_2) = 3/287 (1.045296e-02)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 215/82369 (2.610205e-03), Frob^2 = 559/164738 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 0 (0.000000e+00)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 0 (0.000000e+00), Frob^2 = 0 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 173/82369 (2.100305e-03)
+    (Phi_2, Phi_8): Tr(Pi_E8_1 Pi_E8_2) = 8/217 (3.686636e-02) | Tr(Pi_sl_1 Pi_sl_2) = 1/124 (8.064516e-03)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 134/47089 (2.845675e-03), Frob^2 = 551/188356 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 366/47089 (7.772516e-03)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 528/47089 (1.121281e-02), Frob^2 = 40085/47089 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 149/47089 (3.164221e-03)
+    (Phi_5, Phi_8): Tr(Pi_E8_1 Pi_E8_2) = 524/1271 (4.122738e-01) | Tr(Pi_sl_1 Pi_sl_2) = 335/1271 (2.635720e-01)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 77290/1615441 (4.784452e-02), Frob^2 = 212723/3230882 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 117212/1615441 (7.255728e-02)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 88348/1615441 (5.468971e-02), Frob^2 = 2206165/1615441 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 2822/52111 (5.415363e-02)
+
+  Root analysis (240 roots; copies 1..4, Q vs L, tick places 1..X):
+    Single n_2(r): distinct=3, zeros=126, copy_eq_c1=[True, True, True, True], copy_means=['1/14', '1/14', '1/14', '1/14'], old_QL_disj=False, tk_QL_disj=False, e^c=['0', '0', '0', '0', '0']
+    Single n_5(r): distinct=6, zeros=20, copy_eq_c1=[True, False, False, True], copy_means=['61/164', '59/164', '59/164', '61/164'], old_QL_disj=False, tk_QL_disj=False, e^c=['12/41', '12/41', '12/41', '12/41', '12/41']
+    Single n_8(r): distinct=15, zeros=6, copy_eq_c1=[True, True, True, False], copy_means=['11/31', '11/31', '11/31', '21/31'], old_QL_disj=False, tk_QL_disj=False, e^c=['8/31', '8/31', '8/31', '8/31', '8/31']
+    Pair 2_5 roots_anti_Pi_E8    : dist=  1, z=240, c_eq_c1=[True, True, True, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0, 0.0, 0.0, 0.0]
+    Pair 2_5 roots_comm_Q_norm   : dist= 17, z= 26, c_eq_c1=[True, True, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00066, 0.00066, 0.00064, 0.00064]
+    Pair 2_5 roots_Q_sum_norm    : dist= 36, z=  6, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.14845, 0.16107, 0.15699, 0.14913]
+    Pair 2_8 roots_anti_Pi_E8    : dist= 13, z=126, c_eq_c1=[True, False, True, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.01843, -0.00461, 0.01843, 0.04147]
+    Pair 2_8 roots_comm_Q_norm   : dist= 16, z= 22, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00045, 0.00047, 0.0009, 0.00103]
+    Pair 2_8 roots_Q_sum_norm    : dist= 37, z=  6, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.132, 0.17868, 0.17868, 0.28913]
+    Pair 5_8 roots_anti_Pi_E8    : dist= 53, z= 26, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.18253, 0.16562, 0.16916, 0.30724]
+    Pair 5_8 roots_comm_Q_norm   : dist=120, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0094, 0.01181, 0.01259, 0.01405]
+    Pair 5_8 roots_Q_sum_norm    : dist= 92, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.40262, 0.4473, 0.45143, 0.68035]
+    Total sum n_tot(r) (rk=8): dist=32, z=0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, e^c=['700/1271', '700/1271', '700/1271', '700/1271', '700/1271']
+  [Finished E29 (standard) in 0.59s]
+
+--- Order: bipartite ---
+  Phi_2  (dim 1): node9_zero=False, rk_E8=1, Tr(Pi_slice)=3/14 (0.214286), Tr(Pi_E8)=2/7 (0.285714), slice==E8? False, zero[:12]=[1, 3, 4, 6, 8, 10, 12]
+  Phi_5  (dim 4): node9_zero=False, rk_E8=4, Tr(Pi_slice)=54/41 (1.317073), Tr(Pi_E8)=60/41 (1.463415), slice==E8? False, zero[:12]=[5, 10]
+  Phi_8  (dim 4): node9_zero=False, rk_E8=4, Tr(Pi_slice)=71/62 (1.145161), Tr(Pi_E8)=54/31 (1.741935), slice==E8? False, zero[:12]=[6]
+  [Verified Pi_m1 * Pi_m2 == 0 in Q^29 for all 3 pairs]
+
+  Pairwise E8 Gram overlaps & commutators:
+    (Phi_2, Phi_5): Tr(Pi_E8_1 Pi_E8_2) = 0 (0.000000e+00) | Tr(Pi_sl_1 Pi_sl_2) = 3/287 (1.045296e-02)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 215/82369 (2.610205e-03), Frob^2 = 411/164738 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 0 (0.000000e+00)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 0 (0.000000e+00), Frob^2 = 0 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 173/82369 (2.100305e-03)
+    (Phi_2, Phi_8): Tr(Pi_E8_1 Pi_E8_2) = 8/217 (3.686636e-02) | Tr(Pi_sl_1 Pi_sl_2) = 1/124 (8.064516e-03)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 134/47089 (2.845675e-03), Frob^2 = 4/1519 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 366/47089 (7.772516e-03)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 528/47089 (1.121281e-02), Frob^2 = 31750/47089 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 149/47089 (3.164221e-03)
+    (Phi_5, Phi_8): Tr(Pi_E8_1 Pi_E8_2) = 524/1271 (4.122738e-01) | Tr(Pi_sl_1 Pi_sl_2) = 335/1271 (2.635720e-01)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 78932/1615441 (4.886096e-02), Frob^2 = 200175/3230882 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 117212/1615441 (7.255728e-02)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 88348/1615441 (5.468971e-02), Frob^2 = 1831647/1615441 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 2822/52111 (5.415363e-02)
+
+  Root analysis (240 roots; copies 1..4, Q vs L, tick places 1..X):
+    Single n_2(r): distinct=3, zeros=126, copy_eq_c1=[True, True, True, True], copy_means=['1/14', '1/14', '1/14', '1/14'], old_QL_disj=False, tk_QL_disj=False, e^c=['1/7', '0', '0', '0', '0']
+    Single n_5(r): distinct=6, zeros=20, copy_eq_c1=[True, True, False, False], copy_means=['61/164', '61/164', '59/164', '59/164'], old_QL_disj=False, tk_QL_disj=False, e^c=['14/41', '34/41', '12/41', '22/41', '14/41']
+    Single n_8(r): distinct=15, zeros=6, copy_eq_c1=[True, True, True, False], copy_means=['11/31', '11/31', '11/31', '21/31'], old_QL_disj=False, tk_QL_disj=False, e^c=['9/31', '14/31', '8/31', '24/31', '24/31']
+    Pair 2_5 roots_anti_Pi_E8    : dist=  1, z=240, c_eq_c1=[True, True, True, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0, 0.0, 0.0, 0.0]
+    Pair 2_5 roots_comm_Q_norm   : dist= 17, z= 26, c_eq_c1=[True, False, False, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00054, 0.00055, 0.00098, 0.00054]
+    Pair 2_5 roots_Q_sum_norm    : dist= 36, z=  6, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.13993, 0.16405, 0.14586, 0.16581]
+    Pair 2_8 roots_anti_Pi_E8    : dist= 13, z=126, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[-0.00461, 0.01843, 0.01843, 0.04147]
+    Pair 2_8 roots_comm_Q_norm   : dist= 16, z= 22, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00047, 0.0009, 0.00045, 0.00103]
+    Pair 2_8 roots_Q_sum_norm    : dist= 40, z=  6, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.132, 0.17868, 0.1343, 0.20179]
+    Pair 5_8 roots_anti_Pi_E8    : dist= 53, z= 26, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.18647, 0.1786, 0.16168, 0.2978]
+    Pair 5_8 roots_comm_Q_norm   : dist=120, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00973, 0.01364, 0.01388, 0.01161]
+    Pair 5_8 roots_Q_sum_norm    : dist=109, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.37642, 0.49178, 0.37381, 0.45861]
+    Total sum n_tot(r) (rk=8): dist=32, z=0, c_eq_c1=[True, True, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, e^c=['6892/8897', '1628/1271', '700/1271', '1666/1271', '1418/1271']
+  [Finished E29 (bipartite) in 0.53s]
+
+  Cross-order check (standard vs bipartite) for E29:
+    Pair 2_5: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? True (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? True)
+    Pair 2_8: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? True (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? False)
+    Pair 5_8: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? False (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? False)
+    Clock Phi_2: n_m(r) 240-root multiset std==bip? True
+    Clock Phi_5: n_m(r) 240-root multiset std==bip? True
+    Clock Phi_8: n_m(r) 240-root multiset std==bip? True
+
+#########################################################################################################
+PATCH E54: Phi_3 * Phi_5 * Phi_12 (maximal E6 patch)  (N = 54, clocks = [3, 5, 12])
+#########################################################################################################
+
+--- Order: standard ---
+  Phi_3  (dim 2): node9_zero=False, rk_E8=2, Tr(Pi_slice)=5/18 (0.277778), Tr(Pi_E8)=1/3 (0.333333), slice==E8? False, zero[:12]=[2, 4, 7, 10]
+  Phi_5  (dim 4): node9_zero=False, rk_E8=4, Tr(Pi_slice)=99/131 (0.755725), Tr(Pi_E8)=110/131 (0.839695), slice==E8? False, zero[:12]=[5, 10]
+  Phi_12 (dim 4): node9_zero=False, rk_E8=4, Tr(Pi_slice)=1/2 (0.500000), Tr(Pi_E8)=89/121 (0.735537), slice==E8? False, zero[:12]=[7]
+  [Verified Pi_m1 * Pi_m2 == 0 in Q^54 for all 3 pairs]
+
+  Pairwise E8 Gram overlaps & commutators:
+    (Phi_3, Phi_5): Tr(Pi_E8_1 Pi_E8_2) = 0 (0.000000e+00) | Tr(Pi_sl_1 Pi_sl_2) = 11/2358 (4.664970e-03)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 80/154449 (5.179703e-04), Frob^2 = 299/463347 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 0 (0.000000e+00)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 0 (0.000000e+00), Frob^2 = 0 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 466/1390041 (3.352419e-04)
+    (Phi_3, Phi_12): Tr(Pi_E8_1 Pi_E8_2) = 37/2178 (1.698806e-02) | Tr(Pi_sl_1 Pi_sl_2) = 17/4356 (3.902663e-03)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 53/107811 (4.916010e-04), Frob^2 = 1459/2371842 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 1372/1185921 (1.156907e-03)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 1420/1185921 (1.197382e-03), Frob^2 = 9569/131769 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 53/107811 (4.916010e-04)
+    (Phi_5, Phi_12): Tr(Pi_E8_1 Pi_E8_2) = 2026/15851 (1.278153e-01) | Tr(Pi_sl_1 Pi_sl_2) = 2919/31702 (9.207621e-02)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 451472/251254201 (1.796873e-03), Frob^2 = 658798/251254201 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 1210558/251254201 (4.818061e-03)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 670016/251254201 (2.666686e-03), Frob^2 = 25152663/251254201 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 497036/251254201 (1.978220e-03)
+
+  Root analysis (240 roots; copies 1..4, Q vs L, tick places 1..X):
+    Single n_3(r): distinct=3, zeros=72, copy_eq_c1=[True, False, False, True], copy_means=['5/72', '7/72', '7/72', '5/72'], old_QL_disj=False, tk_QL_disj=True, e^c=['0', '0', '0', '0', '0']
+    Single n_5(r): distinct=6, zeros=20, copy_eq_c1=[True, False, False, True], copy_means=['111/524', '109/524', '109/524', '111/524'], old_QL_disj=False, tk_QL_disj=False, e^c=['22/131', '22/131', '22/131', '22/131', '22/131']
+    Single n_12(r): distinct=15, zeros=4, copy_eq_c1=[True, False, False, False], copy_means=['131/968', '15/88', '149/968', '267/968'], old_QL_disj=False, tk_QL_disj=False, e^c=['18/121', '18/121', '18/121', '18/121', '18/121']
+    Pair 3_5 roots_anti_Pi_E8    : dist=  1, z=240, c_eq_c1=[True, True, True, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0, 0.0, 0.0, 0.0]
+    Pair 3_5 roots_comm_Q_norm   : dist= 17, z= 26, c_eq_c1=[True, False, False, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00011, 0.00018, 0.00011, 0.00011]
+    Pair 3_5 roots_Q_sum_norm    : dist= 51, z=  2, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.05704, 0.05996, 0.06553, 0.05519]
+    Pair 3_12 roots_anti_Pi_E8    : dist= 23, z= 88, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[-0.00172, 0.0109, 0.00999, 0.01481]
+    Pair 3_12 roots_comm_Q_norm   : dist= 24, z= 12, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[9e-05, 7e-05, 0.00015, 0.00019]
+    Pair 3_12 roots_Q_sum_norm    : dist= 46, z=  4, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.03161, 0.04051, 0.05902, 0.0573]
+    Pair 5_12 roots_anti_Pi_E8    : dist= 57, z= 24, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.05287, 0.06539, 0.05741, 0.07996]
+    Pair 5_12 roots_comm_Q_norm   : dist=120, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00037, 0.00046, 0.00045, 0.00051]
+    Pair 5_12 roots_Q_sum_norm    : dist= 86, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.11613, 0.1325, 0.13286, 0.15423]
+    Total sum n_tot(r) (rk=8): dist=31, z=0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, e^c=['5020/15851', '5020/15851', '5020/15851', '5020/15851', '5020/15851']
+  [Finished E54 (standard) in 1.17s]
+
+--- Order: bipartite ---
+  Phi_3  (dim 2): node9_zero=False, rk_E8=2, Tr(Pi_slice)=5/18 (0.277778), Tr(Pi_E8)=1/3 (0.333333), slice==E8? False, zero[:12]=[2, 4, 7, 10]
+  Phi_5  (dim 4): node9_zero=False, rk_E8=4, Tr(Pi_slice)=99/131 (0.755725), Tr(Pi_E8)=110/131 (0.839695), slice==E8? False, zero[:12]=[5, 10]
+  Phi_12 (dim 4): node9_zero=False, rk_E8=4, Tr(Pi_slice)=1/2 (0.500000), Tr(Pi_E8)=89/121 (0.735537), slice==E8? False, zero[:12]=[7]
+  [Verified Pi_m1 * Pi_m2 == 0 in Q^54 for all 3 pairs]
+
+  Pairwise E8 Gram overlaps & commutators:
+    (Phi_3, Phi_5): Tr(Pi_E8_1 Pi_E8_2) = 0 (0.000000e+00) | Tr(Pi_sl_1 Pi_sl_2) = 11/2358 (4.664970e-03)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 80/154449 (5.179703e-04), Frob^2 = 1162/1390041 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 0 (0.000000e+00)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 0 (0.000000e+00), Frob^2 = 0 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 466/1390041 (3.352419e-04)
+    (Phi_3, Phi_12): Tr(Pi_E8_1 Pi_E8_2) = 37/2178 (1.698806e-02) | Tr(Pi_sl_1 Pi_sl_2) = 17/4356 (3.902663e-03)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 335/1185921 (2.824809e-04), Frob^2 = 371/2371842 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 1372/1185921 (1.156907e-03)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 1420/1185921 (1.197382e-03), Frob^2 = 30403/527076 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 53/107811 (4.916010e-04)
+    (Phi_5, Phi_12): Tr(Pi_E8_1 Pi_E8_2) = 2026/15851 (1.278153e-01) | Tr(Pi_sl_1 Pi_sl_2) = 2919/31702 (9.207621e-02)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 530087/251254201 (2.109764e-03), Frob^2 = 537926/251254201 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 1210558/251254201 (4.818061e-03)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 670016/251254201 (2.666686e-03), Frob^2 = 1793306/22841291 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 497036/251254201 (1.978220e-03)
+
+  Root analysis (240 roots; copies 1..4, Q vs L, tick places 1..X):
+    Single n_3(r): distinct=3, zeros=72, copy_eq_c1=[True, True, False, False], copy_means=['5/72', '5/72', '7/72', '7/72'], old_QL_disj=False, tk_QL_disj=False, e^c=['0', '0', '0', '1/9', '1/9']
+    Single n_5(r): distinct=6, zeros=20, copy_eq_c1=[True, True, False, False], copy_means=['111/524', '111/524', '109/524', '109/524'], old_QL_disj=False, tk_QL_disj=False, e^c=['24/131', '64/131', '22/131', '42/131', '24/131']
+    Single n_12(r): distinct=15, zeros=4, copy_eq_c1=[True, True, False, False], copy_means=['131/968', '131/968', '15/88', '285/968'], old_QL_disj=False, tk_QL_disj=False, e^c=['18/121', '34/121', '18/121', '45/121', '19/121']
+    Pair 3_5 roots_anti_Pi_E8    : dist=  1, z=240, c_eq_c1=[True, True, True, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0, 0.0, 0.0, 0.0]
+    Pair 3_5 roots_comm_Q_norm   : dist= 17, z= 26, c_eq_c1=[True, False, False, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[9e-05, 0.0001, 0.00023, 9e-05]
+    Pair 3_5 roots_Q_sum_norm    : dist= 51, z=  2, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.05292, 0.05891, 0.05642, 0.06947]
+    Pair 3_12 roots_anti_Pi_E8    : dist= 23, z= 88, c_eq_c1=[True, True, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0031, 0.0031, 0.007, 0.02078]
+    Pair 3_12 roots_comm_Q_norm   : dist= 16, z= 18, c_eq_c1=[True, True, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[5e-05, 5e-05, 7e-05, 0.00011]
+    Pair 3_12 roots_Q_sum_norm    : dist= 50, z=  4, c_eq_c1=[True, True, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0315, 0.0315, 0.04083, 0.04168]
+    Pair 5_12 roots_anti_Pi_E8    : dist= 57, z= 24, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0534, 0.05246, 0.06498, 0.08479]
+    Pair 5_12 roots_comm_Q_norm   : dist=120, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00044, 0.00045, 0.00072, 0.0005]
+    Pair 5_12 roots_Q_sum_norm    : dist=106, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.10672, 0.12148, 0.12276, 0.12566]
+    Total sum n_tot(r) (rk=8): dist=31, z=0, c_eq_c1=[True, True, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, e^c=['5262/15851', '12198/15851', '5020/15851', '114644/142659', '64388/142659']
+  [Finished E54 (bipartite) in 0.76s]
+
+  Cross-order check (standard vs bipartite) for E54:
+    Pair 3_5: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? True (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? True)
+    Pair 3_12: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? False (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? False)
+    Pair 5_12: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? False (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? False)
+    Clock Phi_3: n_m(r) 240-root multiset std==bip? True
+    Clock Phi_5: n_m(r) 240-root multiset std==bip? True
+    Clock Phi_12: n_m(r) 240-root multiset std==bip? True
+
+#########################################################################################################
+PATCH E61: Phi_2 * Phi_8 * Phi_18 (first D5+E7 patch)  (N = 61, clocks = [2, 8, 18])
+#########################################################################################################
+
+--- Order: standard ---
+  Phi_2  (dim 1): node9_zero=False, rk_E8=1, Tr(Pi_slice)=1/10 (0.100000), Tr(Pi_E8)=2/15 (0.133333), slice==E8? False, zero[:12]=[1, 3, 4, 6, 8, 10, 12]
+  Phi_8  (dim 4): node9_zero=False, rk_E8=4, Tr(Pi_slice)=151/254 (0.594488), Tr(Pi_E8)=110/127 (0.866142), slice==E8? False, zero[:12]=[6]
+  Phi_18 (dim 6): node9_zero=False, rk_E8=6, Tr(Pi_slice)=798/1009 (0.790882), Tr(Pi_E8)=2978/3027 (0.983812), slice==E8? False, zero[:12]=[8]
+  [Verified Pi_m1 * Pi_m2 == 0 in Q^61 for all 3 pairs]
+
+  Pairwise E8 Gram overlaps & commutators:
+    (Phi_2, Phi_8): Tr(Pi_E8_1 Pi_E8_2) = 16/1905 (8.398950e-03) | Tr(Pi_sl_1 Pi_sl_2) = 1/508 (1.968504e-03)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 568/3629025 (1.565159e-04), Frob^2 = 821/4838700 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 1486/3629025 (4.094764e-04)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 688/1209675 (5.687478e-04), Frob^2 = 142117/3629025 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 613/3629025 (1.689159e-04)
+    (Phi_2, Phi_18): Tr(Pi_E8_1 Pi_E8_2) = 292/45405 (6.431010e-03) | Tr(Pi_sl_1 Pi_sl_2) = 0 (0.000000e+00)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 0 (0.000000e+00), Frob^2 = 0 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 47984/229068225 (2.094747e-04)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 20912/45813645 (4.564579e-04), Frob^2 = 7799789/229068225 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 0 (0.000000e+00)
+    (Phi_8, Phi_18): Tr(Pi_E8_1 Pi_E8_2) = 66148/384429 (1.720682e-01) | Tr(Pi_sl_1 Pi_sl_2) = 14441/128143 (1.126944e-01)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 341960098/147785656041 (2.313892e-03), Frob^2 = 162227354/49261885347 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 531874540/147785656041 (3.598959e-03)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 200795420/49261885347 (4.076081e-03), Frob^2 = 21252074785/147785656041 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 385031998/147785656041 (2.605341e-03)
+
+  Root analysis (240 roots; copies 1..4, Q vs L, tick places 1..X):
+    Single n_2(r): distinct=3, zeros=126, copy_eq_c1=[True, True, True, True], copy_means=['1/30', '1/30', '1/30', '1/30'], old_QL_disj=False, tk_QL_disj=False, e^c=['0', '0', '0', '0', '0']
+    Single n_8(r): distinct=15, zeros=6, copy_eq_c1=[True, True, True, False], copy_means=['23/127', '23/127', '23/127', '41/127'], old_QL_disj=False, tk_QL_disj=False, e^c=['16/127', '16/127', '16/127', '16/127', '16/127']
+    Single n_18(r): distinct=23, zeros=2, copy_eq_c1=[True, True, False, False], copy_means=['1333/6054', '1333/6054', '812/3027', '833/3027'], old_QL_disj=False, tk_QL_disj=False, e^c=['182/1009', '182/1009', '182/1009', '182/1009', '182/1009']
+    Pair 2_8 roots_anti_Pi_E8    : dist= 13, z=126, c_eq_c1=[True, False, True, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0042, -0.00052, 0.0042, 0.00892]
+    Pair 2_8 roots_comm_Q_norm   : dist= 18, z= 22, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[3e-05, 3e-05, 5e-05, 5e-05]
+    Pair 2_8 roots_Q_sum_norm    : dist= 35, z=  6, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.03577, 0.0463, 0.0463, 0.06621]
+    Pair 2_18 roots_anti_Pi_E8    : dist= 20, z=126, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[1e-05, -0.00022, 0.00642, 0.00665]
+    Pair 2_18 roots_comm_Q_norm   : dist=  1, z=240, c_eq_c1=[True, True, True, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0, 0.0, 0.0, 0.0]
+    Pair 2_18 roots_Q_sum_norm    : dist= 24, z=  2, c_eq_c1=[True, True, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.04696, 0.04696, 0.05308, 0.0479]
+    Pair 8_18 roots_anti_Pi_E8    : dist= 61, z=  8, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.06804, 0.06667, 0.08359, 0.12584]
+    Pair 8_18 roots_comm_Q_norm   : dist=120, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00045, 0.00052, 0.00072, 0.00062]
+    Pair 8_18 roots_Q_sum_norm    : dist= 84, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.13774, 0.1437, 0.15479, 0.1732]
+    Total sum n_tot(r) (rk=8): dist=34, z=0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, e^c=['39258/128143', '39258/128143', '39258/128143', '39258/128143', '39258/128143']
+  [Finished E61 (standard) in 1.64s]
+
+--- Order: bipartite ---
+  Phi_2  (dim 1): node9_zero=False, rk_E8=1, Tr(Pi_slice)=1/10 (0.100000), Tr(Pi_E8)=2/15 (0.133333), slice==E8? False, zero[:12]=[1, 3, 4, 6, 8, 10, 12]
+  Phi_8  (dim 4): node9_zero=False, rk_E8=4, Tr(Pi_slice)=151/254 (0.594488), Tr(Pi_E8)=110/127 (0.866142), slice==E8? False, zero[:12]=[6]
+  Phi_18 (dim 6): node9_zero=False, rk_E8=6, Tr(Pi_slice)=798/1009 (0.790882), Tr(Pi_E8)=2978/3027 (0.983812), slice==E8? False, zero[:12]=[8]
+  [Verified Pi_m1 * Pi_m2 == 0 in Q^61 for all 3 pairs]
+
+  Pairwise E8 Gram overlaps & commutators:
+    (Phi_2, Phi_8): Tr(Pi_E8_1 Pi_E8_2) = 16/1905 (8.398950e-03) | Tr(Pi_sl_1 Pi_sl_2) = 1/508 (1.968504e-03)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 568/3629025 (1.565159e-04), Frob^2 = 188/1209675 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 1486/3629025 (4.094764e-04)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 688/1209675 (5.687478e-04), Frob^2 = 12598/403225 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 613/3629025 (1.689159e-04)
+    (Phi_2, Phi_18): Tr(Pi_E8_1 Pi_E8_2) = 292/45405 (6.431010e-03) | Tr(Pi_sl_1 Pi_sl_2) = 0 (0.000000e+00)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 0 (0.000000e+00), Frob^2 = 0 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 47984/229068225 (2.094747e-04)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 20912/45813645 (4.564579e-04), Frob^2 = 1835024/76356075 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 0 (0.000000e+00)
+    (Phi_8, Phi_18): Tr(Pi_E8_1 Pi_E8_2) = 66148/384429 (1.720682e-01) | Tr(Pi_sl_1 Pi_sl_2) = 14441/128143 (1.126944e-01)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 400898542/147785656041 (2.712703e-03), Frob^2 = 158938684/49261885347 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 531874540/147785656041 (3.598959e-03)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 200795420/49261885347 (4.076081e-03), Frob^2 = 1560437323/16420628449 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 385031998/147785656041 (2.605341e-03)
+
+  Root analysis (240 roots; copies 1..4, Q vs L, tick places 1..X):
+    Single n_2(r): distinct=3, zeros=126, copy_eq_c1=[True, True, True, True], copy_means=['1/30', '1/30', '1/30', '1/30'], old_QL_disj=False, tk_QL_disj=False, e^c=['1/15', '0', '0', '0', '0']
+    Single n_8(r): distinct=15, zeros=6, copy_eq_c1=[True, True, True, False], copy_means=['23/127', '23/127', '23/127', '41/127'], old_QL_disj=False, tk_QL_disj=False, e^c=['17/127', '30/127', '16/127', '48/127', '48/127']
+    Single n_18(r): distinct=23, zeros=2, copy_eq_c1=[True, True, True, False], copy_means=['1333/6054', '1333/6054', '1333/6054', '1957/6054'], old_QL_disj=False, tk_QL_disj=False, e^c=['292/3027', '422/1009', '182/1009', '448/1009', '182/1009']
+    Pair 2_8 roots_anti_Pi_E8    : dist= 13, z=126, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[-0.00052, 0.0042, 0.0042, 0.00892]
+    Pair 2_8 roots_comm_Q_norm   : dist= 18, z= 22, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[3e-05, 5e-05, 3e-05, 5e-05]
+    Pair 2_8 roots_Q_sum_norm    : dist= 39, z=  6, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.03577, 0.0463, 0.03603, 0.04904]
+    Pair 2_18 roots_anti_Pi_E8    : dist= 20, z=126, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[-0.00022, 0.00322, 0.00322, 0.00665]
+    Pair 2_18 roots_comm_Q_norm   : dist=  1, z=240, c_eq_c1=[True, True, True, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0, 0.0, 0.0, 0.0]
+    Pair 2_18 roots_Q_sum_norm    : dist= 24, z=  2, c_eq_c1=[True, True, True, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.04696, 0.04696, 0.04696, 0.05402]
+    Pair 8_18 roots_anti_Pi_E8    : dist= 61, z=  8, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.06215, 0.07448, 0.07218, 0.13533]
+    Pair 8_18 roots_comm_Q_norm   : dist=120, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00066, 0.00068, 0.00072, 0.00066]
+    Pair 8_18 roots_Q_sum_norm    : dist=107, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.13168, 0.14902, 0.12969, 0.15788]
+    Total sum n_tot(r) (rk=8): dist=34, z=0, c_eq_c1=[True, True, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, e^c=['190286/640715', '83864/128143', '39258/128143', '105328/128143', '71546/128143']
+  [Finished E61 (bipartite) in 0.87s]
+
+  Cross-order check (standard vs bipartite) for E61:
+    Pair 2_8: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? True (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? False)
+    Pair 2_18: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? True (Frob eq? True) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? False)
+    Pair 8_18: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? False (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? False)
+    Clock Phi_2: n_m(r) 240-root multiset std==bip? True
+    Clock Phi_8: n_m(r) 240-root multiset std==bip? True
+    Clock Phi_18: n_m(r) 240-root multiset std==bip? True
+
+#########################################################################################################
+PATCH E69: Phi_2 * Phi_3 * Phi_5 * Phi_8 (maximal 4-clock colour patch)  (N = 69, clocks = [2, 3, 5, 8])
+#########################################################################################################
+
+--- Order: standard ---
+  Phi_2  (dim 1): node9_zero=False, rk_E8=1, Tr(Pi_slice)=3/34 (0.088235), Tr(Pi_E8)=2/17 (0.117647), slice==E8? False, zero[:12]=[1, 3, 4, 6, 8, 10, 12]
+  Phi_3  (dim 2): node9_zero=False, rk_E8=2, Tr(Pi_slice)=5/23 (0.217391), Tr(Pi_E8)=6/23 (0.260870), slice==E8? False, zero[:12]=[2, 4, 7, 10]
+  Phi_5  (dim 4): node9_zero=False, rk_E8=4, Tr(Pi_slice)=126/209 (0.602871), Tr(Pi_E8)=140/209 (0.669856), slice==E8? False, zero[:12]=[5, 10]
+  Phi_8  (dim 4): node9_zero=False, rk_E8=4, Tr(Pi_slice)=171/322 (0.531056), Tr(Pi_E8)=124/161 (0.770186), slice==E8? False, zero[:12]=[6]
+  [Verified Pi_m1 * Pi_m2 == 0 in Q^69 for all 6 pairs]
+
+  Pairwise E8 Gram overlaps & commutators:
+    (Phi_2, Phi_3): Tr(Pi_E8_1 Pi_E8_2) = 0 (0.000000e+00) | Tr(Pi_sl_1 Pi_sl_2) = 1/782 (1.278772e-03)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 6/152881 (3.924621e-05), Frob^2 = 25/611524 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 0 (0.000000e+00)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 0 (0.000000e+00), Frob^2 = 0 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 5/152881 (3.270518e-05)
+    (Phi_2, Phi_5): Tr(Pi_E8_1 Pi_E8_2) = 0 (0.000000e+00) | Tr(Pi_sl_1 Pi_sl_2) = 7/3553 (1.970166e-03)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 1167/12623809 (9.244436e-05), Frob^2 = 3023/25247618 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 0 (0.000000e+00)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 0 (0.000000e+00), Frob^2 = 0 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 87/1147619 (7.580913e-05)
+    (Phi_2, Phi_8): Tr(Pi_E8_1 Pi_E8_2) = 18/2737 (6.576544e-03) | Tr(Pi_sl_1 Pi_sl_2) = 1/644 (1.552795e-03)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 724/7491169 (9.664713e-05), Frob^2 = 789/7491169 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 82/325703 (2.517631e-04)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 2608/7491169 (3.481433e-04), Frob^2 = 177465/7491169 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 779/7491169 (1.039891e-04)
+    (Phi_3, Phi_5): Tr(Pi_E8_1 Pi_E8_2) = 0 (0.000000e+00) | Tr(Pi_sl_1 Pi_sl_2) = 14/4807 (2.912419e-03)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 4668/23107249 (2.020145e-04), Frob^2 = 5820/23107249 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 0 (0.000000e+00)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 0 (0.000000e+00), Frob^2 = 0 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 160/1216171 (1.315604e-04)
+    (Phi_3, Phi_8): Tr(Pi_E8_1 Pi_E8_2) = 104/3703 (2.808534e-02) | Tr(Pi_sl_1 Pi_sl_2) = 183/7406 (2.470969e-02)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 11002/13712209 (8.023507e-04), Frob^2 = 2503/2384732 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 17580/13712209 (1.282069e-03)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 10924/13712209 (7.966623e-04), Frob^2 = 208413/13712209 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 12410/13712209 (9.050329e-04)
+    (Phi_5, Phi_8): Tr(Pi_E8_1 Pi_E8_2) = 152/1771 (8.582722e-02) | Tr(Pi_sl_1 Pi_sl_2) = 1963/33649 (5.833754e-02)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 375726/161750743 (2.322870e-03), Frob^2 = 1091173/323501486 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 199876/59592379 (3.354053e-03)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 2962812/1132255201 (2.616735e-03), Frob^2 = 54906861/1132255201 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 2892922/1132255201 (2.555009e-03)
+
+  Root analysis (240 roots; copies 1..4, Q vs L, tick places 1..X):
+    Single n_2(r): distinct=3, zeros=126, copy_eq_c1=[True, True, True, True], copy_means=['1/34', '1/34', '1/34', '1/34'], old_QL_disj=False, tk_QL_disj=False, e^c=['0', '0', '0', '0', '0']
+    Single n_3(r): distinct=3, zeros=72, copy_eq_c1=[True, False, False, True], copy_means=['5/92', '7/92', '7/92', '5/92'], old_QL_disj=False, tk_QL_disj=True, e^c=['0', '0', '0', '0', '0']
+    Single n_5(r): distinct=6, zeros=20, copy_eq_c1=[True, False, False, True], copy_means=['141/836', '139/836', '139/836', '141/836'], old_QL_disj=False, tk_QL_disj=False, e^c=['28/209', '28/209', '28/209', '28/209', '28/209']
+    Single n_8(r): distinct=15, zeros=6, copy_eq_c1=[True, True, True, False], copy_means=['26/161', '26/161', '26/161', '2/7'], old_QL_disj=False, tk_QL_disj=False, e^c=['18/161', '18/161', '18/161', '18/161', '18/161']
+    Pair 2_3 roots_anti_Pi_E8    : dist=  1, z=240, c_eq_c1=[True, True, True, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0, 0.0, 0.0, 0.0]
+    Pair 2_3 roots_comm_Q_norm   : dist=  5, z= 60, c_eq_c1=[True, False, True, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[1e-05, 1e-05, 1e-05, 1e-05]
+    Pair 2_3 roots_Q_sum_norm    : dist= 11, z= 30, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=True, c_means=[0.00938, 0.01191, 0.01188, 0.00746]
+    Pair 2_5 roots_anti_Pi_E8    : dist=  1, z=240, c_eq_c1=[True, True, True, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0, 0.0, 0.0, 0.0]
+    Pair 2_5 roots_comm_Q_norm   : dist= 17, z= 26, c_eq_c1=[True, True, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[2e-05, 2e-05, 2e-05, 2e-05]
+    Pair 2_5 roots_Q_sum_norm    : dist= 36, z=  6, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.03173, 0.03463, 0.03376, 0.03123]
+    Pair 2_8 roots_anti_Pi_E8    : dist= 13, z=126, c_eq_c1=[True, False, True, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00329, -0.00037, 0.00329, 0.00694]
+    Pair 2_8 roots_comm_Q_norm   : dist= 18, z= 22, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[2e-05, 2e-05, 3e-05, 3e-05]
+    Pair 2_8 roots_Q_sum_norm    : dist= 37, z=  6, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.02857, 0.03681, 0.03681, 0.05195]
+    Pair 3_5 roots_anti_Pi_E8    : dist=  1, z=240, c_eq_c1=[True, True, True, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0, 0.0, 0.0, 0.0]
+    Pair 3_5 roots_comm_Q_norm   : dist= 17, z= 26, c_eq_c1=[True, False, False, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[4e-05, 7e-05, 4e-05, 4e-05]
+    Pair 3_5 roots_Q_sum_norm    : dist= 51, z=  2, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.03625, 0.03825, 0.04168, 0.03503]
+    Pair 3_8 roots_anti_Pi_E8    : dist= 31, z= 82, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00864, 0.01634, 0.01404, 0.01715]
+    Pair 3_8 roots_comm_Q_norm   : dist=104, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00015, 0.00029, 0.00021, 0.00016]
+    Pair 3_8 roots_Q_sum_norm    : dist= 78, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0445, 0.05279, 0.05785, 0.06619]
+    Pair 5_8 roots_anti_Pi_E8    : dist= 53, z= 26, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.03875, 0.0352, 0.03768, 0.06002]
+    Pair 5_8 roots_comm_Q_norm   : dist=120, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0005, 0.00062, 0.00062, 0.00058]
+    Pair 5_8 roots_Q_sum_norm    : dist= 92, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.08815, 0.09557, 0.09814, 0.13021]
+    Total sum n_tot(r) (rk=8): dist=32, z=0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, e^c=['8270/33649', '8270/33649', '8270/33649', '8270/33649', '8270/33649']
+  [Finished E69 (standard) in 2.81s]
+
+--- Order: bipartite ---
+  Phi_2  (dim 1): node9_zero=False, rk_E8=1, Tr(Pi_slice)=3/34 (0.088235), Tr(Pi_E8)=2/17 (0.117647), slice==E8? False, zero[:12]=[1, 3, 4, 6, 8, 10, 12]
+  Phi_3  (dim 2): node9_zero=False, rk_E8=2, Tr(Pi_slice)=5/23 (0.217391), Tr(Pi_E8)=6/23 (0.260870), slice==E8? False, zero[:12]=[2, 4, 7, 10]
+  Phi_5  (dim 4): node9_zero=False, rk_E8=4, Tr(Pi_slice)=126/209 (0.602871), Tr(Pi_E8)=140/209 (0.669856), slice==E8? False, zero[:12]=[5, 10]
+  Phi_8  (dim 4): node9_zero=False, rk_E8=4, Tr(Pi_slice)=171/322 (0.531056), Tr(Pi_E8)=124/161 (0.770186), slice==E8? False, zero[:12]=[6]
+  [Verified Pi_m1 * Pi_m2 == 0 in Q^69 for all 6 pairs]
+
+  Pairwise E8 Gram overlaps & commutators:
+    (Phi_2, Phi_3): Tr(Pi_E8_1 Pi_E8_2) = 0 (0.000000e+00) | Tr(Pi_sl_1 Pi_sl_2) = 1/782 (1.278772e-03)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 6/152881 (3.924621e-05), Frob^2 = 7/152881 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 0 (0.000000e+00)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 0 (0.000000e+00), Frob^2 = 0 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 5/152881 (3.270518e-05)
+    (Phi_2, Phi_5): Tr(Pi_E8_1 Pi_E8_2) = 0 (0.000000e+00) | Tr(Pi_sl_1 Pi_sl_2) = 7/3553 (1.970166e-03)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 1167/12623809 (9.244436e-05), Frob^2 = 2171/25247618 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 0 (0.000000e+00)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 0 (0.000000e+00), Frob^2 = 0 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 87/1147619 (7.580913e-05)
+    (Phi_2, Phi_8): Tr(Pi_E8_1 Pi_E8_2) = 18/2737 (6.576544e-03) | Tr(Pi_sl_1 Pi_sl_2) = 1/644 (1.552795e-03)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 724/7491169 (9.664713e-05), Frob^2 = 724/7491169 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 82/325703 (2.517631e-04)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 2608/7491169 (3.481433e-04), Frob^2 = 141690/7491169 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 779/7491169 (1.039891e-04)
+    (Phi_3, Phi_5): Tr(Pi_E8_1 Pi_E8_2) = 0 (0.000000e+00) | Tr(Pi_sl_1 Pi_sl_2) = 14/4807 (2.912419e-03)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 4668/23107249 (2.020145e-04), Frob^2 = 326/1004663 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 0 (0.000000e+00)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 0 (0.000000e+00), Frob^2 = 0 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 160/1216171 (1.315604e-04)
+    (Phi_3, Phi_8): Tr(Pi_E8_1 Pi_E8_2) = 104/3703 (2.808534e-02) | Tr(Pi_sl_1 Pi_sl_2) = 183/7406 (2.470969e-02)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 10978/13712209 (8.006004e-04), Frob^2 = 10487/13712209 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 17580/13712209 (1.282069e-03)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 10924/13712209 (7.966623e-04), Frob^2 = 6043/596183 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 12410/13712209 (9.050329e-04)
+    (Phi_5, Phi_8): Tr(Pi_E8_1 Pi_E8_2) = 152/1771 (8.582722e-02) | Tr(Pi_sl_1 Pi_sl_2) = 1963/33649 (5.833754e-02)
+       ||[Q_sl_1, Q_sl_2]||_HS^2 = 2868042/1132255201 (2.533035e-03), Frob^2 = 52683/17026394 | ||[Q_E8_1, Q_E8_2]||_HS^2 = 199876/59592379 (3.354053e-03)
+       ||[Pi_E8_1, Pi_E8_2]||_HS^2 = 2962812/1132255201 (2.616735e-03), Frob^2 = 44243611/1132255201 | ||[Pi_sl_1, Pi_sl_2]||_HS^2 = 2892922/1132255201 (2.555009e-03)
+
+  Root analysis (240 roots; copies 1..4, Q vs L, tick places 1..X):
+    Single n_2(r): distinct=3, zeros=126, copy_eq_c1=[True, True, True, True], copy_means=['1/34', '1/34', '1/34', '1/34'], old_QL_disj=False, tk_QL_disj=False, e^c=['1/17', '0', '0', '0', '0']
+    Single n_3(r): distinct=3, zeros=72, copy_eq_c1=[True, True, False, False], copy_means=['5/92', '5/92', '7/92', '7/92'], old_QL_disj=False, tk_QL_disj=False, e^c=['0', '0', '0', '2/23', '2/23']
+    Single n_5(r): distinct=6, zeros=20, copy_eq_c1=[True, True, False, False], copy_means=['141/836', '141/836', '139/836', '139/836'], old_QL_disj=False, tk_QL_disj=False, e^c=['30/209', '82/209', '28/209', '54/209', '30/209']
+    Single n_8(r): distinct=15, zeros=6, copy_eq_c1=[True, True, True, False], copy_means=['26/161', '26/161', '26/161', '2/7'], old_QL_disj=False, tk_QL_disj=False, e^c=['19/161', '34/161', '18/161', '54/161', '54/161']
+    Pair 2_3 roots_anti_Pi_E8    : dist=  1, z=240, c_eq_c1=[True, True, True, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0, 0.0, 0.0, 0.0]
+    Pair 2_3 roots_comm_Q_norm   : dist=  5, z= 60, c_eq_c1=[True, False, False, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[1e-05, 1e-05, 1e-05, 1e-05]
+    Pair 2_3 roots_Q_sum_norm    : dist= 11, z= 30, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0081, 0.01002, 0.00935, 0.01316]
+    Pair 2_5 roots_anti_Pi_E8    : dist=  1, z=240, c_eq_c1=[True, True, True, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0, 0.0, 0.0, 0.0]
+    Pair 2_5 roots_comm_Q_norm   : dist= 17, z= 26, c_eq_c1=[True, False, False, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[2e-05, 2e-05, 3e-05, 2e-05]
+    Pair 2_5 roots_Q_sum_norm    : dist= 36, z=  6, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.02978, 0.03424, 0.03161, 0.03572]
+    Pair 2_8 roots_anti_Pi_E8    : dist= 13, z=126, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[-0.00037, 0.00329, 0.00329, 0.00694]
+    Pair 2_8 roots_comm_Q_norm   : dist= 18, z= 22, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[2e-05, 3e-05, 2e-05, 3e-05]
+    Pair 2_8 roots_Q_sum_norm    : dist= 40, z=  6, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.02857, 0.03681, 0.02876, 0.03873]
+    Pair 3_5 roots_anti_Pi_E8    : dist=  1, z=240, c_eq_c1=[True, True, True, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.0, 0.0, 0.0, 0.0]
+    Pair 3_5 roots_comm_Q_norm   : dist= 17, z= 26, c_eq_c1=[True, False, False, True], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[4e-05, 4e-05, 9e-05, 4e-05]
+    Pair 3_5 roots_Q_sum_norm    : dist= 51, z=  2, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.03366, 0.03743, 0.03595, 0.04418]
+    Pair 3_8 roots_anti_Pi_E8    : dist= 31, z= 82, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.01134, 0.01134, 0.01364, 0.01985]
+    Pair 3_8 roots_comm_Q_norm   : dist=105, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00015, 0.00018, 0.00018, 0.00029]
+    Pair 3_8 roots_Q_sum_norm    : dist= 86, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.04221, 0.04981, 0.04551, 0.04703]
+    Pair 5_8 roots_anti_Pi_E8    : dist= 53, z= 26, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.03905, 0.03846, 0.0349, 0.05924]
+    Pair 5_8 roots_comm_Q_norm   : dist=120, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.00052, 0.0007, 0.00074, 0.00057]
+    Pair 5_8 roots_Q_sum_norm    : dist=109, z=  0, c_eq_c1=[True, False, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, c_means=[0.08314, 0.10295, 0.08212, 0.0972]
+    Total sum n_tot(r) (rk=8): dist=32, z=0, c_eq_c1=[True, True, False, False], c_disj=False, old_QL_disj=False, tk_QL_disj=False, e^c=['183266/572033', '20308/33649', '8270/33649', '22906/33649', '19042/33649']
+  [Finished E69 (bipartite) in 1.44s]
+
+  Cross-order check (standard vs bipartite) for E69:
+    Pair 2_3: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? True (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? True)
+    Pair 2_5: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? True (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? True)
+    Pair 2_8: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? True (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? False)
+    Pair 3_5: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? True (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? True)
+    Pair 3_8: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? False (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? False)
+    Pair 5_8: Tr_Pi_E8 eq? True | Tr_Pi_sl eq? True | ||[Q_sl]||_HS^2 eq? False (Frob eq? False) | ||[Pi_E8]||_HS^2 eq? True (Frob eq? False)
+    Clock Phi_2: n_m(r) 240-root multiset std==bip? True
+    Clock Phi_3: n_m(r) 240-root multiset std==bip? True
+    Clock Phi_5: n_m(r) 240-root multiset std==bip? True
+    Clock Phi_8: n_m(r) 240-root multiset std==bip? True

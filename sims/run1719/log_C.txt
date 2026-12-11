@@ -1,0 +1,91 @@
+a_k [2, 1, 1, 1, 1, 1, 0, 0, 0, 0, -1, -1, -1, -1, -1, -2, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 1]
+heights [29, 28, 26, 24, 20, 16, 10, 4, -1, -7, -13, -18, -22, -25, -27, -29, -28, -26, -24, -20, -16, -10, -4, 1, 7, 13, 18, 22, 25, 27]
+p_1 ['0', '0', '1/4', '1/4', '1/4', '-1/2', '-1/4', '0', '0', '-3/4', '-1/2', '-1/4', '-1/4', '-1/4', '-1', '0', '0', '-1/4', '-1/4', '-1/4', '1/2', '1/4', '0', '0', '3/4', '1/2', '1/4', '1/4', '1/4', '1']
+p_2 ['0', '1', '1/4', '1/4', '1/4', '1/2', '3/4', '0', '0', '1/4', '1/2', '-1/4', '-1/4', '-1/4', '0', '0', '-1', '-1/4', '-1/4', '-1/4', '-1/2', '-3/4', '0', '0', '-1/4', '-1/2', '1/4', '1/4', '1/4', '0']
+p_3 ['1', '0', '1/4', '1/4', '1/4', '1/2', '-1/4', '0', '0', '1/4', '-1/2', '-1/4', '-1/4', '-1/4', '0', '-1', '0', '-1/4', '-1/4', '-1/4', '-1/2', '1/4', '0', '0', '-1/4', '1/2', '1/4', '1/4', '1/4', '0']
+s7*s8 images [29, 0, 2, 3, 4, None, None, 7, 8, None, None, 11, 12, 13, 16, 14, 15, 17, 18, 19, None, None, 22, 23, None, None, 26, 27, 28, 1] t1->t2? True
+s8*s7 images [1, 29, 2, 3, 4, None, None, 7, 8, None, None, 11, 12, 13, 15, 16, 14, 17, 18, 19, None, None, 22, 23, None, None, 26, 27, 28, 0] t1->t2? False
+chosen P images [29, 0, 2, 3, 4, None, None, 7, 8, None, None, 11, 12, 13, 16, 14, 15, 17, 18, 19, None, None, 22, 23, None, None, 26, 27, 28, 1] t1->t2 True t2->t3 True
+fixed [2, 3, 4, 7, 8, 11, 12, 13, 17, 18, 19, 22, 23, 26, 27, 28] out [5, 6, 9, 10, 20, 21, 24, 25]
+X1 positions copies 1,2,4 [9, 6, 2] X2 positions copies 1,2,3 [14, 1, 0]
+S1 [5, 11, 6] S2 [2, 1, 1] S3 [1, 7, 1]
+H1 [1, 2, 29] H2 [14, 15, 16] H5 [8, 23] all heights sign flips [8, 23]
+V2 [3, 7, 8] V3 [8, 15, 30] V4 [9, 10, 22] V5 [25, 29, 30] V6 [9, 14, 20] V7 [12, 18, 30]
+number of rules (names): 44
+E1     k      (7, 11, 13)    Vp=[4, 80, 432] ratios(5.40,20.00,108.0) pick=False m1=False m2=False
+E1     k=j+1  (8, 12, 14)    Vp=[1, 192, 945] ratios(4.92,192.00,945.0) pick=False m1=False m2=False
+E2     k      (1, 7, 11)     Vp=[2, 4, 80] ratios(2.00,20.00,40.0) pick=False m1=False m2=False
+E2     k=j+1  (2, 8, 12)     Vp=[3, 1, 192] ratios(3.00,64.00,192.0) pick=False m1=False m2=False
+E3     k      (1, 7, 13)     Vp=[2, 4, 432] ratios(2.00,108.00,216.0) pick=False m1=False m2=False
+E3     k=j+1  (2, 8, 14)     Vp=[3, 1, 945] ratios(3.00,315.00,945.0) pick=False m1=False m2=False
+E4     k      (1, 11, 13)    Vp=[2, 80, 432] ratios(5.40,40.00,216.0) pick=False m1=False m2=False
+E4     k=j+1  (2, 12, 14)    Vp=[3, 192, 945] ratios(4.92,64.00,315.0) pick=False m1=False m2=False
+E5     k      (19, 23, 29)   Vp=[11000, 51352, 380160] ratios(4.67,7.40,34.6) pick=False m1=False m2=False
+E5     k=j+1  (20, 24, 30)   Vp=[16625, 74304, 518400] ratios(4.47,6.98,31.2) pick=False m1=False m2=False
+E6     k      (17, 19, 23)   Vp=[4752, 11000, 51352] ratios(2.31,4.67,10.8) pick=False m1=False m2=False
+E6     k=j+1  (18, 20, 24)   Vp=[7260, 16625, 74304] ratios(2.29,4.47,10.2) pick=False m1=False m2=False
+A1     k=j    (1, 6, 10)     Vp=[2, 7, 33] ratios(3.50,4.71,16.5) pick=False m1=False m2=False
+A1     k=j+1  (2, 7, 11)     Vp=[3, 4, 80] ratios(1.33,20.00,26.7) pick=False m1=False m2=False
+A2     k=j    (6, 10, 15)    Vp=[7, 33, 2025] ratios(4.71,61.36,289.3) pick=False m1=False m2=False
+A2     k=j+1  (7, 11, 16)    Vp=[4, 80, 3105] ratios(20.00,38.81,776.2) pick=False m1=False m2=False
+A3     k=j    (5, 9, 14)     Vp=[6, 7, 945] ratios(1.17,135.00,157.5) pick=False m1=False m2=False
+A3     k=j+1  (6, 10, 15)    Vp=[7, 33, 2025] ratios(4.71,61.36,289.3) pick=False m1=False m2=False
+A4     k=j    (6, 15, 21)    Vp=[7, 2025, 24375] ratios(12.04,289.29,3482.1) pick=False m1=False m2=False
+A4     k=j+1  (7, 16, 22)    Vp=[4, 3105, 35485] ratios(11.43,776.25,8871.2) pick=False m1=False m2=False
+A5     k=j    (6, 15, 24)    Vp=[7, 2025, 74304] ratios(36.69,289.29,10614.9) pick=False m1=False m2=False
+A5     k=j+1  (7, 16, 25)    Vp=[4, 3105, 106496] ratios(34.30,776.25,26624.0) pick=False m1=False m2=False
+A6     k=j    (6, 15, 30)    Vp=[7, 2025, 518400] ratios(256.00,289.29,74057.1) pick=False m1=False m2=False
+A6     k=j+1  (7, 16, 31)  INVALID/none
+H1     k=j    (1, 2, 29)     Vp=[2, 3, 380160] ratios(1.50,126720.00,190080.0) pick=False m1=False m2=False
+H1     k=j+1  (2, 3, 30)     Vp=[3, 4, 518400] ratios(1.33,129600.00,172800.0) pick=False m1=False m2=False
+H2     k=j    (14, 15, 16)   Vp=[945, 2025, 3105] ratios(1.53,2.14,3.3) pick=False m1=False m2=False
+H2     k=j+1  (15, 16, 17)   Vp=[2025, 3105, 4752] ratios(1.53,1.53,2.3) pick=False m1=False m2=False
+H3     k=j    (8, 15, 23)    Vp=[1, 2025, 51352] ratios(25.36,2025.00,51352.0) pick=False m1=False m2=False
+H3     k=j+1  (9, 16, 24)    Vp=[7, 3105, 74304] ratios(23.93,443.57,10614.9) pick=False m1=False m2=False
+H4     k=j    (8, 23, 30)    Vp=[1, 51352, 518400] ratios(10.10,51352.00,518400.0) pick=False m1=False m2=False
+H4     k=j+1  (9, 24, 31)  INVALID/none
+H5     k=j    (8, 23)  INVALID/none
+H5     k=j+1  (9, 24)  INVALID/none
+S1     k=j    (5, 6, 11)     Vp=[6, 7, 80] ratios(1.17,11.43,13.3) pick=False m1=False m2=False
+S1     k=j+1  (6, 7, 12)     Vp=[7, 4, 192] ratios(1.75,27.43,48.0) pick=False m1=False m2=False
+S2     k=j    (1, 1, 2)  INVALID/none
+S2     k=j+1  (2, 2, 3)  INVALID/none
+S3     k=j    (1, 1, 7)  INVALID/none
+S3     k=j+1  (2, 2, 8)  INVALID/none
+P1     k      (1, 29, 30)    Vp=[2, 380160, 518400] ratios(1.36,190080.00,259200.0) pick=False m1=False m2=False
+P1pos  k=j    (0, 1, 29)  INVALID/none
+P1pos  k=j+1  (1, 2, 30)     Vp=[2, 3, 518400] ratios(1.50,172800.00,259200.0) pick=False m1=False m2=False
+P2     k=j    (2, 3, 4)      Vp=[3, 4, 5] ratios(1.25,1.33,1.7) pick=False m1=False m2=False
+P2     k=j+1  (3, 4, 5)      Vp=[4, 5, 6] ratios(1.20,1.25,1.5) pick=False m1=False m2=False
+P3     k=j    (26, 27, 28)   Vp=[147200, 203136, 278208] ratios(1.37,1.38,1.9) pick=False m1=False m2=False
+P3     k=j+1  (27, 28, 29)   Vp=[203136, 278208, 380160] ratios(1.37,1.37,1.9) pick=False m1=False m2=False
+P4     k=j    (5, 6, 9)      Vp=[6, 7, 7] ratios(1.00,1.17,1.2) pick=False m1=False m2=False
+P4     k=j+1  (6, 7, 10)     Vp=[7, 4, 33] ratios(1.75,4.71,8.2) pick=False m1=False m2=False
+P5     k=j    (21, 24, 25)   Vp=[24375, 74304, 106496] ratios(1.43,3.05,4.4) pick=False m1=False m2=False
+P5     k=j+1  (22, 25, 26)   Vp=[35485, 106496, 147200] ratios(1.38,3.00,4.1) pick=False m1=False m2=False
+T1     k      (10, 20, 30)   Vp=[33, 16625, 518400] ratios(31.18,503.79,15709.1) pick=False m1=False m2=False
+T2     k      (5, 15, 25)    Vp=[6, 2025, 106496] ratios(52.59,337.50,17749.3) pick=False m1=False m2=False
+T3     k      (6, 12, 18)    Vp=[7, 192, 7260] ratios(27.43,37.81,1037.1) pick=False m1=False m2=False
+T4     k      (18, 24, 30)   Vp=[7260, 74304, 518400] ratios(6.98,10.23,71.4) pick=False m1=False m2=False
+T5     k      (3, 6, 9)      Vp=[4, 7, 7] ratios(1.00,1.75,1.8) pick=False m1=False m2=False
+T6     k      (2, 4, 6)      Vp=[3, 5, 7] ratios(1.40,1.67,2.3) pick=False m1=False m2=False
+T7     k      (2, 3, 5)      Vp=[3, 4, 6] ratios(1.33,1.50,2.0) pick=False m1=False m2=False
+T8     k      (6, 10, 15)    Vp=[7, 33, 2025] ratios(4.71,61.36,289.3) pick=False m1=False m2=False
+V1     k      (6, 8, 30)     Vp=[7, 1, 518400] ratios(7.00,74057.14,518400.0) pick=False m1=False m2=False
+V2     k      (3, 7, 8)      Vp=[4, 4, 1] ratios(1.00,4.00,4.0) pick=False m1=False m2=False
+V3     k      (8, 15, 30)    Vp=[1, 2025, 518400] ratios(256.00,2025.00,518400.0) pick=False m1=False m2=False
+V4     k      (9, 10, 22)    Vp=[7, 33, 35485] ratios(4.71,1075.30,5069.3) pick=False m1=False m2=False
+V5     k      (25, 29, 30)   Vp=[106496, 380160, 518400] ratios(1.36,3.57,4.9) pick=False m1=False m2=False
+V6     k      (9, 14, 20)    Vp=[7, 945, 16625] ratios(17.59,135.00,2375.0) pick=False m1=False m2=False
+V7     k      (12, 18, 30)   Vp=[192, 7260, 518400] ratios(37.81,71.40,2700.0) pick=False m1=False m2=False
+B1     k      (4, 8, 14)     Vp=[5, 1, 945] ratios(5.00,189.00,945.0) pick=False m1=False m2=False
+B2     k      (2, 4, 8)      Vp=[3, 5, 1] ratios(1.67,3.00,5.0) pick=False m1=False m2=False
+X1     k=j    (2, 6, 9)      Vp=[3, 7, 7] ratios(1.00,2.33,2.3) pick=False m1=False m2=False
+X1     k=j+1  (3, 7, 10)     Vp=[4, 4, 33] ratios(1.00,8.25,8.2) pick=False m1=False m2=False
+X2     k=j    (0, 1, 14)  INVALID/none
+X2     k=j+1  (1, 2, 15)     Vp=[2, 3, 2025] ratios(1.50,675.00,1012.5) pick=False m1=False m2=False
+evaluated valid triples: 62 ; distinct triples: 60
+rules picking (11,20,28): [] ; rules with 1%% guide match: [] ; 2%%: []
+F1 as k 56 picks target: 0 m1: [] m2: []
+F1 as j+1 56 picks target: 0 m1: [] m2: []
+all 4060 triples: within 2%: 1 [(11, 20, 28)] ; within 1%: 1 [(11, 20, 28)] ; within 0.5%: 0 []

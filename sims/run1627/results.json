@@ -1,0 +1,9 @@
+{"D_is_exp_X": "D_j = 1+X+X^2/2, X x = -(x.b)delta + (x.delta)b, X^3=0, X^2 x = -30 (x.delta) delta, D^k=1+kX+k^2/2 X^2 (k<=6, 4 days)",
+ "block": "a=m.delta conserved; m_k = m + (k e.b + 15 a k^2) n_1; e_k = e + k a b (verified 200 random general states)",
+ "mass2": "-Q_M(m_k) = -Q_M(m) + 2 k a (e.b) + 30 a^2 k^2; x.x invariant (verified)",
+ "three_space": "D_1 on (n1,n2,b): n1->n1, n2->15n1+n2+b, b->30n1+b; in orthonormal (tau,sigma,y) matrix [[17/2,15/2,sqrt15],[-15/2,-13/2,-sqrt15],[sqrt15,sqrt15,1]]",
+ "SL2": "D_1 = Ad[[1,sqrt15],[0,1]], D_2 = Ad[[1,0],[sqrt15,1]] exactly; tr(g1g2)=17, tr(g1 g2^-1)=-13; xy=15>=4 so <D_1,D_2> free of rank 2 (Brenner)",
+ "D1D2": "eigenvalue lambda=mu^2, mu=(17+sqrt285)/2, lambda=(287+17 sqrt285)/2; (17,1) is the fundamental solution of a^2-285b^2=+-4",
+ "four_days": "all 24 orderings: charpoly (x-1)^8 (x^4-100039x^3-32799x^2-100039x+1); y=x+1/x: y^2-100039y-32801=0, disc=3^4 5^2 7^2 17^2 349, y1=(100039+5355 sqrt349)/2, lambda=100039.32787..., y2=-0.32788 -> rotation angle 99.4357 deg; fixed space 8-dim, Gram positive definite (spacelike)",
+ "rest_cycle_mass2": [12, 7841156682, 78471829029295039242],
+ "rest_ratio_limit": 10007867120.8925, "free_words_nonidentity": "0 of 22408 reduced words up to length 5"}

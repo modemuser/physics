@@ -1,0 +1,58 @@
+[
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "lean": [],
+  "rung": "The nucleus in units of E8",
+  "weight": "major",
+  "runs": [
+   2163
+  ],
+  "title": "Rasters inside the raster: the eight reflections' turn c keeps scaled copies of E8's lattice of ratio sqrt2 (two, index 16), sqrt3 (index 81) and sqrt5 (index 625), each with the same turn on it, for ever; the tick W, which has a fixed vector, keeps none but the whole multiples",
+  "statement": "Computed, exact (run 2163, one script, 49 assertions; raster = E8's root lattice, CRY-1835; W the tick, c = the eight reflections with s_0 left out, W = s_theta c; standard and literal order). STRUCTURE. The by-hand expectation det(1 - W) = 1, 1 - W^15 = 2, indices 256, 81, 25 is false for the tick and true for c. Tick: det(1 - W^k) = 0 for all k (the day vector b is fixed); rank(1 - W^k) = 1, 2, 4 at k = 15, 10, 6; E8/(1 - W)E8 = Z, the day sum; E8 over Zb + A1 + A2 + A4 is cyclic of order 30 and the class of a root is its day sum mod 30; of the 12,692 sublattices of index <= 625 that W keeps, only E8 and 2 E8 are scaled copies of E8. c: |det(1 - c^k)| = 1 except 256 (k = 15, 1 - c^15 = 2), 81 (k = 10, 20), 25 (k = 6, 12, 18, 24); det(1 - c) = 1, so every pixel is the hop y - c y of exactly one pixel and x -> c x + t has one fixed pixel. Sublattices kept by c of index <= 100: two of index 16 (Q, Q', intersection 2 E8), one of 25 (F = (1 - c^6)E8), eight of 31, eight of 61, one of 81 (T = (1 - c^10)E8); none of index 9 or 12. Scaled copies (Gram/r even unimodular, 240 minimal vectors): Q = pi E8 and Q' = pi* E8 with pi* pi = 2, pi = -1 - c + c^5 + c^6 - c^7 (ratio sqrt2); T (ratio sqrt3, (1 - c^10)^2 = -3 c^10); sqrt5 E8 = F^2 with sqrt5 = 1 + 2(c^6 + c^-6) (ratio sqrt5); 2 E8, Q^2, Q'^2 (ratio 2). F is not a copy (squared stretches 3 - phi and phi + 2; 120 vectors of norm 4). Each map commutes with c and carries roots onto minimal vectors, so the coarse raster with its adjacency, its bracket and the turn c is the fine one again: T^m has ratio 3^(m/2) and index 81^m, Q^m 2^(m/2) and 16^m, sqrt5^m 5^(m/2) and 625^m. W commutes with none of these maps and keeps none of Q, Q', T, F as a set. Comparison: kappa of CRY-1759 at E9 (3, 4, roots of k^2 - 5k + 5) = |1 - zeta|^2 for orders 3, 2, 5 = the squared stretches of 1 - W^10, 1 - W^15, 1 - W^6 on the tick's plane, line and four-space; E38's quartic is not of that form. PUBLISHED, from memory and not opened: E8 over Z[zeta_30] with class number one, similarities of E8 of every norm; not ours. NOT shown: that c-stable sublattices are ideals beyond index 100 (by hand); that W keeps no scaled copy above index 625 (by hand only for commuting maps); which of the two elements the nesting of the lead should use; nothing in Lean.",
+  "open": "The nesting by sqrt2, sqrt3, sqrt5 belongs to the eight reflections alone; the tick, with its ninth, keeps only the day sum as a label and the whole multiples as copies. Whether the lead's layers are c's (then what the ninth reflection does to them is the question) or the tick's (then they are n E8) is open. Lead.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1835",
+   "CRY-975",
+   "CRY-1759",
+   "CRY-1127",
+   "CRY-1102",
+   "CRY-258",
+   "CRY-1887"
+  ]
+ },
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "lean": [],
+  "rung": "The nucleus in units of E8",
+  "weight": "major",
+  "runs": [
+   2163
+  ],
+  "title": "What a coarse pixel holds: doubled, the fine raster is the coarse pixels, the midpoints of their edges (120 chronons) and 135 centres of cross-polytopes; at ratio sqrt3 the centres of triangles (80 closed threes); the 256 classes are the subsets of the eight places; a closed four is one coarse step",
+  "statement": "Computed, exact (run 2163; classes of E8 modulo the copies of the companion record, by minimal norm, all classes reached). STRUCTURE. E8/2E8 = 1 + 120 + 135: zero, 120 classes of a root with its opposite (chronons), 135 classes of sixteen vectors of norm 4; a chronon class a is the midpoint of the coarse edge from 0 to 2a, a class of the 135 is at norm 4 from sixteen coarse pixels. E8/(1 - c^10)E8 = 1 + 80: each class is the three roots a, c^10 a, c^20 a (sum zero, products -1), and a is the centre of the coarse triangle 0, (1 - c^10)a, (1 - c^20)a. E8/(1 - c^6)E8 = 1 + 24: ten roots each, two rings of five of c^6 (not a ring of ten; a root and its opposite are never together). E8/Q = 1 + 15: eight mutually orthogonal roots with their opposites. Modulo sqrt5 E8, Q^2 and every product of two different levels each root is its own class. The bracket on classes: mod 2, a + b or a - b is a root iff <a,b> is odd iff the classes add to a chronon class (q = |x|^2/2 mod 2 on F_2^8, 120 non-zeros; 56 partners each; 1120 lines of three); mod sqrt3, A3(x,y) = <x, (c^10 - c^20)y> mod 3 is a well-defined alternating form on F_3^4 and two classes have root sums (3 of 9 pairs, forming the class A + B) exactly when A3 is not 0 (54 of 78), else all nine products are 0; mod (1 - c^6) and mod Q there is no such rule (25 of 100, 64 of 256 pairs add to a root). Run 2161's objects: the nine pixels of the tick's simplex are nine distinct classes at every level and nowhere a subgroup; mod 2 they are the origin and a basis, so the 256 classes are the subsets of the eight places, a chronon for 1, 2, 5, 6 places (8 + 28 + 56 + 28) and one of the 135 for 3, 4, 7, 8 (56 + 70 + 8 + 1). A closed four (CRY-1873) has p + p' + n + n' = 2h with 2h a minimal vector of 2 E8: four fine steps adding to one coarse step; mod 2 its chronons span 8 classes (zero, the four, three of the 135); it lies in exactly three frames of eight orthogonal chronons. Of the sublattices the tick keeps, six have index 9 and eight index 12; for none are the nine pixels, or the tick's twelve, one of each class. PUBLISHED, from memory and not opened: 1 + 120 + 135 and the quadric over F_2 (Conway and Sloane; the ATLAS), the 40 points of the symplectic space over F_3 with E8 over the Eisenstein integers, the icosians (in the repo: CRY-1127). FAILED: a first assertion that the six pair sums of a closed four are one class (they are three). READING, not forced: a nucleus of whole closed fours is a set of pixels of the doubled raster. NOT shown: anything about saturation, the twelve neighbours, or 5 and 8 (nothing found); energies; the lines that use c depend on which Coxeter element stands beside the tick.",
+  "open": "Test of the reading: count the closed threes a + b + c = 0 with a in one closed four and b in another on adjacent places, and among three fours on a coarse triangle; whether the affine tick passes to the 256 subsets. Lead.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1887",
+   "CRY-1888",
+   "CRY-1873",
+   "CRY-1835",
+   "CRY-1886",
+   "CRY-1127",
+   "MAT-130"
+  ]
+ }
+]

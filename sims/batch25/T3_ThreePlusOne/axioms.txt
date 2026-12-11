@@ -1,0 +1,3 @@
+'Physics.Attach.Batch25.ThreePlusOne.we3_card_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.ThreePlusOne.t3_order_3_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.ThreePlusOne.e3_variance_quadratic_form' depends on axioms: [propext, Classical.choice, Quot.sound]

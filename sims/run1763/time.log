@@ -1,0 +1,1 @@
+../../.venv/bin/python run.py > run.log 2>&1  35.32s user 0.22s system 99% cpu 35.867 total

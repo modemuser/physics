@@ -1,0 +1,42 @@
+[
+ {
+  "m": 0.1,
+  "w": 0.01,
+  "weight_in_branch": 0.9968648834962982,
+  "mean_level": 5.581551758359755,
+  "weighted_spacing_over_W": 0.7881419745613832,
+  "period_from_spectrum": 798.5478202880894
+ },
+ {
+  "m": 0.1,
+  "w": 0.04,
+  "weight_in_branch": 0.9544686666380635,
+  "mean_level": 6.946601284152477,
+  "weighted_spacing_over_W": 0.5613718519269059,
+  "period_from_spectrum": 280.2817124261029
+ },
+ {
+  "m": 0.3,
+  "w": 0.02,
+  "weight_in_branch": 0.9972410528244726,
+  "mean_level": 5.29312096009182,
+  "weighted_spacing_over_W": 0.8381524001828687,
+  "period_from_spectrum": 380.6112844755709
+ },
+ {
+  "m": 0.5,
+  "w": 0.01,
+  "weight_in_branch": 0.9987935867585,
+  "mean_level": 4.840041932438856,
+  "weighted_spacing_over_W": 0.938860229878052,
+  "period_from_spectrum": 699.5367152173384
+ },
+ {
+  "m": 0.5,
+  "w": 0.04,
+  "weight_in_branch": 0.9639967765272911,
+  "mean_level": 5.04511276971393,
+  "weighted_spacing_over_W": 0.8134533537962575,
+  "period_from_spectrum": 201.84537877680987
+ }
+]

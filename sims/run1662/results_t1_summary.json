@@ -1,0 +1,80 @@
+{
+ "V_L": {
+  "n0": 32,
+  "npi": 32,
+  "net_torus": {
+   "0": 0.0,
+   "pi": 0.0
+  },
+  "net_reduced": {
+   "0": 0.0,
+   "pi": 0.0
+  },
+  "nclass": 16
+ },
+ "V_R": {
+  "n0": 32,
+  "npi": 32,
+  "net_torus": {
+   "0": 0.0,
+   "pi": 0.0
+  },
+  "net_reduced": {
+   "0": 0.0,
+   "pi": 0.0
+  },
+  "nclass": 16
+ },
+ "pair": {
+  "n0": 32,
+  "npi": 32,
+  "net_torus": {
+   "0": 0.0,
+   "pi": 0.0
+  },
+  "net_reduced": {
+   "0": 0.0,
+   "pi": 0.0
+  },
+  "nclass": 16
+ },
+ "A_fwd_4x4": {
+  "n0": 8,
+  "npi": 8,
+  "net_torus": {
+   "0": 0.0,
+   "pi": 0.0
+  },
+  "net_reduced": {
+   "0": 0.0,
+   "pi": 0.0
+  },
+  "nclass": 4
+ },
+ "W_minus_2x2": {
+  "n0": 8,
+  "npi": 8,
+  "net_torus": {
+   "0": 0.0,
+   "pi": 0.0
+  },
+  "net_reduced": {
+   "0": 0.0,
+   "pi": 0.0
+  },
+  "nclass": 4
+ },
+ "W_plus_2x2": {
+  "n0": 8,
+  "npi": 8,
+  "net_torus": {
+   "0": 0.0,
+   "pi": 0.0
+  },
+  "net_reduced": {
+   "0": 0.0,
+   "pi": 0.0
+  },
+  "nclass": 4
+ }
+}

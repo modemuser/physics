@@ -1,0 +1,4731 @@
+{
+ "stages": [
+  {
+   "stage": "tables",
+   "seconds": 0.2,
+   "summary": {
+    "roots": 240,
+    "classes_sigma_f": 21,
+    "W_rings": 23,
+    "W_ring_lengths": {
+     "2": 1,
+     "3": 2,
+     "5": 6,
+     "6": 2,
+     "10": 4,
+     "15": 6,
+     "30": 2
+    },
+    "W2_rings": 32,
+    "W2_ring_lengths": {
+     "1": 2,
+     "3": 6,
+     "5": 14,
+     "15": 10
+    },
+    "hop_equals_run2139_paths": true
+   }
+  },
+  {
+   "stage": "leg1 parts and classes",
+   "seconds": 0.3,
+   "summary": {
+    "kappa": "1/2",
+    "bits_fix_root": true,
+    "hops_to_identify": 8,
+    "distinct_p3": 13,
+    "distinct_p5": 51,
+    "single_ring_classes": "14 of 21",
+    "classes": [
+     {
+      "c": [
+       -2,
+       0
+      ],
+      "n": 1,
+      "rings": [
+       1
+      ],
+      "lost": 0.0,
+      "rel": []
+     },
+     {
+      "c": [
+       -1,
+       -5
+      ],
+      "n": 3,
+      "rings": [
+       3
+      ],
+      "lost": 1.585,
+      "rel": []
+     },
+     {
+      "c": [
+       -1,
+       -3
+      ],
+      "n": 10,
+      "rings": [
+       5,
+       5
+      ],
+      "lost": 3.322,
+      "rel": [
+       {
+        "same_up_to_shift": false,
+        "time_reversed": false,
+        "negated": false
+       }
+      ]
+     },
+     {
+      "c": [
+       -1,
+       -1
+      ],
+      "n": 15,
+      "rings": [
+       15
+      ],
+      "lost": 3.907,
+      "rel": []
+     },
+     {
+      "c": [
+       -1,
+       1
+      ],
+      "n": 15,
+      "rings": [
+       15
+      ],
+      "lost": 3.907,
+      "rel": []
+     },
+     {
+      "c": [
+       -1,
+       3
+      ],
+      "n": 10,
+      "rings": [
+       5,
+       5
+      ],
+      "lost": 3.322,
+      "rel": [
+       {
+        "same_up_to_shift": false,
+        "time_reversed": false,
+        "negated": false
+       }
+      ]
+     },
+     {
+      "c": [
+       -1,
+       5
+      ],
+      "n": 3,
+      "rings": [
+       3
+      ],
+      "lost": 1.585,
+      "rel": []
+     },
+     {
+      "c": [
+       0,
+       -6
+      ],
+      "n": 5,
+      "rings": [
+       5
+      ],
+      "lost": 2.322,
+      "rel": []
+     },
+     {
+      "c": [
+       0,
+       -4
+      ],
+      "n": 15,
+      "rings": [
+       15
+      ],
+      "lost": 3.907,
+      "rel": []
+     },
+     {
+      "c": [
+       0,
+       -2
+      ],
+      "n": 30,
+      "rings": [
+       15,
+       15
+      ],
+      "lost": 4.907,
+      "rel": [
+       {
+        "same_up_to_shift": false,
+        "time_reversed": false,
+        "negated": false
+       }
+      ]
+     },
+     {
+      "c": [
+       0,
+       0
+      ],
+      "n": 26,
+      "rings": [
+       3,
+       3,
+       5,
+       5,
+       5,
+       5
+      ],
+      "lost": 4.7,
+      "rel": [
+       {
+        "same_up_to_shift": false,
+        "time_reversed": false,
+        "negated": false
+       }
+      ]
+     },
+     {
+      "c": [
+       0,
+       2
+      ],
+      "n": 30,
+      "rings": [
+       15,
+       15
+      ],
+      "lost": 4.907,
+      "rel": [
+       {
+        "same_up_to_shift": false,
+        "time_reversed": false,
+        "negated": false
+       }
+      ]
+     },
+     {
+      "c": [
+       0,
+       4
+      ],
+      "n": 15,
+      "rings": [
+       15
+      ],
+      "lost": 3.907,
+      "rel": []
+     },
+     {
+      "c": [
+       0,
+       6
+      ],
+      "n": 5,
+      "rings": [
+       5
+      ],
+      "lost": 2.322,
+      "rel": []
+     },
+     {
+      "c": [
+       1,
+       -5
+      ],
+      "n": 3,
+      "rings": [
+       3
+      ],
+      "lost": 1.585,
+      "rel": []
+     },
+     {
+      "c": [
+       1,
+       -3
+      ],
+      "n": 10,
+      "rings": [
+       5,
+       5
+      ],
+      "lost": 3.322,
+      "rel": [
+       {
+        "same_up_to_shift": false,
+        "time_reversed": false,
+        "negated": false
+       }
+      ]
+     },
+     {
+      "c": [
+       1,
+       -1
+      ],
+      "n": 15,
+      "rings": [
+       15
+      ],
+      "lost": 3.907,
+      "rel": []
+     },
+     {
+      "c": [
+       1,
+       1
+      ],
+      "n": 15,
+      "rings": [
+       15
+      ],
+      "lost": 3.907,
+      "rel": []
+     },
+     {
+      "c": [
+       1,
+       3
+      ],
+      "n": 10,
+      "rings": [
+       5,
+       5
+      ],
+      "lost": 3.322,
+      "rel": [
+       {
+        "same_up_to_shift": false,
+        "time_reversed": false,
+        "negated": false
+       }
+      ]
+     },
+     {
+      "c": [
+       1,
+       5
+      ],
+      "n": 3,
+      "rings": [
+       3
+      ],
+      "lost": 1.585,
+      "rel": []
+     },
+     {
+      "c": [
+       2,
+       0
+      ],
+      "n": 1,
+      "rings": [
+       1
+      ],
+      "lost": 0.0,
+      "rel": []
+     }
+    ]
+   }
+  },
+  {
+   "stage": "leg1 readings R0 R1 R3",
+   "seconds": 0.3,
+   "summary": {
+    "periods": {
+     "c_along_drift": {
+      "10": 220,
+      "6": 168,
+      "10/3": 220,
+      "2": 212
+     },
+     "transverse": {
+      "20": 220,
+      "12": 168,
+      "20/3": 220,
+      "4": 214,
+      "20/7": 220,
+      "12/5": 168,
+      "20/9": 220
+     },
+     "lattice_time": {
+      "5": 220,
+      "3": 168,
+      "5/2": 220,
+      "2": 114
+     }
+    },
+    "R0_bits": 3.9307,
+    "R1": {
+     "by_size": {
+      "1": 2,
+      "3": 12,
+      "5": 10,
+      "10": 40,
+      "15": 90,
+      "26": 26,
+      "30": 60
+     },
+     "bits": 3.9307,
+     "inside_one_ring": false,
+     "rows": [
+      [
+       -2,
+       0,
+       {
+        "1": 1
+       }
+      ],
+      [
+       -1,
+       -5,
+       {
+        "3": 1
+       }
+      ],
+      [
+       -1,
+       -3,
+       {
+        "10": 1
+       }
+      ],
+      [
+       -1,
+       -1,
+       {
+        "15": 1
+       }
+      ],
+      [
+       -1,
+       1,
+       {
+        "15": 1
+       }
+      ],
+      [
+       -1,
+       3,
+       {
+        "10": 1
+       }
+      ],
+      [
+       -1,
+       5,
+       {
+        "3": 1
+       }
+      ],
+      [
+       0,
+       -6,
+       {
+        "5": 1
+       }
+      ],
+      [
+       0,
+       -4,
+       {
+        "15": 1
+       }
+      ],
+      [
+       0,
+       -2,
+       {
+        "30": 1
+       }
+      ],
+      [
+       0,
+       0,
+       {
+        "26": 1
+       }
+      ],
+      [
+       0,
+       2,
+       {
+        "30": 1
+       }
+      ],
+      [
+       0,
+       4,
+       {
+        "15": 1
+       }
+      ],
+      [
+       0,
+       6,
+       {
+        "5": 1
+       }
+      ],
+      [
+       1,
+       -5,
+       {
+        "3": 1
+       }
+      ],
+      [
+       1,
+       -3,
+       {
+        "10": 1
+       }
+      ],
+      [
+       1,
+       -1,
+       {
+        "15": 1
+       }
+      ],
+      [
+       1,
+       1,
+       {
+        "15": 1
+       }
+      ],
+      [
+       1,
+       3,
+       {
+        "10": 1
+       }
+      ],
+      [
+       1,
+       5,
+       {
+        "3": 1
+       }
+      ],
+      [
+       2,
+       0,
+       {
+        "1": 1
+       }
+      ]
+     ]
+    },
+    "R1y": {
+     "1": 2,
+     "3": 12,
+     "5": 10,
+     "10": 40,
+     "15": 90,
+     "26": 26,
+     "30": 60
+    },
+    "R3": {
+     "kind_only": {
+      "2": 2,
+      "4": 8,
+      "6": 1,
+      "12": 10,
+      "22": 1,
+      "56": 1
+     },
+     "kind_and_generation": {
+      "1": 34,
+      "2": 1,
+      "3": 32,
+      "6": 1,
+      "12": 2,
+      "22": 1,
+      "56": 1
+     },
+     "full_label_kind_gen_colour_T3_Y_charge": {
+      "1": 168,
+      "6": 10,
+      "12": 1
+     },
+     "mean_bits_lost_kind_only": 5.9043,
+     "mean_bits_lost_kind_and_generation": 4.8293,
+     "mean_bits_lost_full_label": 2.8255
+    }
+   }
+  },
+  {
+   "stage": "leg1 R2 radar",
+   "seconds": 0.7,
+   "summary": {
+    "rest_f2": {
+     "observer_root": 9,
+     "one_ping_events_per_reading": {
+      "1": 4272,
+      "2": 4188
+     },
+     "one_ping_fibre": "240 roots x (events per reading) x unread transverse places",
+     "track_60_ticks": {
+      "states": 2153,
+      "distinct_tracks": 2153,
+      "fibre_sizes": {
+       "1": 2153
+      }
+     },
+     "ticks_of_track_that_tell_all_states_apart": 10
+    },
+    "rest_f0_period5": {
+     "observer_root": 16,
+     "one_ping_events_per_reading": {
+      "1": 4140,
+      "2": 4320
+     },
+     "one_ping_fibre": "240 roots x (events per reading) x unread transverse places",
+     "track_60_ticks": {
+      "states": 2153,
+      "distinct_tracks": 2153,
+      "fibre_sizes": {
+       "1": 2153
+      }
+     },
+     "ticks_of_track_that_tell_all_states_apart": 10
+    },
+    "mover_sigma1_f1": {
+     "observer_root": 50,
+     "one_ping_events_per_reading": {
+      "1": 6494,
+      "2": 1894,
+      "3": 72
+     },
+     "one_ping_fibre": "240 roots x (events per reading) x unread transverse places",
+     "track_60_ticks": {
+      "states": 2153,
+      "distinct_tracks": 2153,
+      "fibre_sizes": {
+       "1": 2153
+      }
+     },
+     "ticks_of_track_that_tell_all_states_apart": 10
+    }
+   }
+  },
+  {
+   "stage": "leg2 one meeting",
+   "seconds": 5.3,
+   "summary": {
+    "by_relative_drift": {
+     "0": {
+      "cases": 1329000,
+      "fires": 93960,
+      "share": "783/11075",
+      "percent": 7.1
+     },
+     "1": {
+      "cases": 1706880,
+      "fires": 181680,
+      "share": "757/7112",
+      "percent": 10.6
+     },
+     "2": {
+      "cases": 406560,
+      "fires": 94080,
+      "share": "28/121",
+      "percent": 23.1
+     },
+     "3": {
+      "cases": 13440,
+      "fires": 6480,
+      "share": "27/56",
+      "percent": 48.2
+     },
+     "4": {
+      "cases": 120,
+      "fires": 120,
+      "share": "1",
+      "percent": 100.0
+     }
+    },
+    "reproduced": true,
+    "by_sigma_pair": {
+     "(-2, -2)": "0",
+     "(-2, -1)": "1/56",
+     "(-2, 0)": "3/14",
+     "(-2, 1)": "27/56",
+     "(-2, 2)": "1",
+     "(-1, -2)": "1/56",
+     "(-1, -1)": "27/1568",
+     "(-1, 0)": "3/28",
+     "(-1, 1)": "365/1568",
+     "(-1, 2)": "27/56",
+     "(0, -2)": "3/14",
+     "(0, -1)": "3/28",
+     "(0, 0)": "9/98",
+     "(0, 1)": "3/28",
+     "(0, 2)": "3/14",
+     "(1, -2)": "27/56",
+     "(1, -1)": "365/1568",
+     "(1, 0)": "3/28",
+     "(1, 1)": "27/1568",
+     "(1, 2)": "1/56",
+     "(2, -2)": "1",
+     "(2, -1)": "27/56",
+     "(2, 0)": "3/14",
+     "(2, 1)": "1/56",
+     "(2, 2)": "0"
+    },
+    "R0": {
+     "class_pairs": 441,
+     "determined": 54,
+     "determined_fire_always": [
+      [
+       [
+        -2,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        -2,
+        0
+       ]
+      ]
+     ],
+     "determined_never": [
+      [
+       [
+        -2,
+        0
+       ],
+       [
+        -2,
+        0
+       ]
+      ],
+      [
+       [
+        -2,
+        0
+       ],
+       [
+        -1,
+        -5
+       ]
+      ],
+      [
+       [
+        -2,
+        0
+       ],
+       [
+        -1,
+        -3
+       ]
+      ],
+      [
+       [
+        -2,
+        0
+       ],
+       [
+        -1,
+        3
+       ]
+      ],
+      [
+       [
+        -2,
+        0
+       ],
+       [
+        -1,
+        5
+       ]
+      ],
+      [
+       [
+        -1,
+        -5
+       ],
+       [
+        -2,
+        0
+       ]
+      ],
+      [
+       [
+        -1,
+        -5
+       ],
+       [
+        -1,
+        -5
+       ]
+      ],
+      [
+       [
+        -1,
+        -5
+       ],
+       [
+        -1,
+        -3
+       ]
+      ],
+      [
+       [
+        -1,
+        -5
+       ],
+       [
+        -1,
+        3
+       ]
+      ],
+      [
+       [
+        -1,
+        -5
+       ],
+       [
+        -1,
+        5
+       ]
+      ],
+      [
+       [
+        -1,
+        -3
+       ],
+       [
+        -2,
+        0
+       ]
+      ],
+      [
+       [
+        -1,
+        -3
+       ],
+       [
+        -1,
+        -5
+       ]
+      ],
+      [
+       [
+        -1,
+        -3
+       ],
+       [
+        -1,
+        -3
+       ]
+      ],
+      [
+       [
+        -1,
+        -3
+       ],
+       [
+        -1,
+        3
+       ]
+      ],
+      [
+       [
+        -1,
+        -3
+       ],
+       [
+        -1,
+        5
+       ]
+      ],
+      [
+       [
+        -1,
+        3
+       ],
+       [
+        -2,
+        0
+       ]
+      ],
+      [
+       [
+        -1,
+        3
+       ],
+       [
+        -1,
+        -5
+       ]
+      ],
+      [
+       [
+        -1,
+        3
+       ],
+       [
+        -1,
+        -3
+       ]
+      ],
+      [
+       [
+        -1,
+        3
+       ],
+       [
+        -1,
+        3
+       ]
+      ],
+      [
+       [
+        -1,
+        3
+       ],
+       [
+        -1,
+        5
+       ]
+      ],
+      [
+       [
+        -1,
+        5
+       ],
+       [
+        -2,
+        0
+       ]
+      ],
+      [
+       [
+        -1,
+        5
+       ],
+       [
+        -1,
+        -5
+       ]
+      ],
+      [
+       [
+        -1,
+        5
+       ],
+       [
+        -1,
+        -3
+       ]
+      ],
+      [
+       [
+        -1,
+        5
+       ],
+       [
+        -1,
+        3
+       ]
+      ],
+      [
+       [
+        -1,
+        5
+       ],
+       [
+        -1,
+        5
+       ]
+      ],
+      [
+       [
+        0,
+        -6
+       ],
+       [
+        0,
+        -6
+       ]
+      ],
+      [
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6
+       ]
+      ],
+      [
+       [
+        1,
+        -5
+       ],
+       [
+        1,
+        -5
+       ]
+      ],
+      [
+       [
+        1,
+        -5
+       ],
+       [
+        1,
+        -3
+       ]
+      ],
+      [
+       [
+        1,
+        -5
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      [
+       [
+        1,
+        -5
+       ],
+       [
+        1,
+        5
+       ]
+      ],
+      [
+       [
+        1,
+        -5
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        -3
+       ],
+       [
+        1,
+        -5
+       ]
+      ],
+      [
+       [
+        1,
+        -3
+       ],
+       [
+        1,
+        -3
+       ]
+      ],
+      [
+       [
+        1,
+        -3
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      [
+       [
+        1,
+        -3
+       ],
+       [
+        1,
+        5
+       ]
+      ],
+      [
+       [
+        1,
+        -3
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        -5
+       ]
+      ],
+      [
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        -3
+       ]
+      ],
+      [
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      [
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        5
+       ]
+      ],
+      [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        -5
+       ]
+      ],
+      [
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        -3
+       ]
+      ],
+      [
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      [
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        5
+       ]
+      ],
+      [
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        -5
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        -3
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        5
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     ],
+     "undetermined": 387,
+     "weight_of_undetermined": "5609/5760",
+     "H_fire_given_R0": 0.46852,
+     "H_outcome_given_R0": 0.60083,
+     "H_fire_given_R0_and_tick_parity": 0.45993,
+     "H_outcome_given_R0_and_tick_parity": 0.49098,
+     "H_fire_given_R0_and_day_phase_t_mod_30": 0.45993,
+     "H_fire_given_which_rings_and_parity": 0.45888,
+     "H_fire_given_R0_tick_and_phase_on_ring_without_ring": 0.1264,
+     "H_outcome_given_R0_parity_and_the_two_bits": 0.0,
+     "H_outgoing_kinds_given_R0_parity_and_the_two_bits": 6.54165,
+     "H_fire_unconditional": 0.49656
+    },
+    "R3": {
+     "kind_and_generation_pairs": 5184,
+     "determined": 4971,
+     "determined_and_fires": 578,
+     "weight_determined": "209/320",
+     "H_fire_given_kind_only": 0.46303,
+     "H_fire_given_kind_and_generation": 0.24428,
+     "H_outcome_kinds_given_kind_and_generation": 0.26195,
+     "full_label_pairs": 32041,
+     "full_label_pairs_determined": 30512,
+     "of_them_firing": 2048,
+     "weight_determined_full_label": "3/4",
+     "H_outcome_given_full_label": 0.21571,
+     "highest_P_fire": [
+      [
+       "1",
+       "u^c 4",
+       "u^c 3"
+      ],
+      [
+       "1",
+       "u^c 4",
+       "u 3"
+      ],
+      [
+       "1",
+       "u^c 4",
+       "nu^c 3"
+      ],
+      [
+       "1",
+       "u^c 4",
+       "nu 3"
+      ],
+      [
+       "1",
+       "u^c 4",
+       "light(+u2)"
+      ],
+      [
+       "1",
+       "u^c 4",
+       "e^c 3"
+      ],
+      [
+       "1",
+       "u^c 4",
+       "e 3"
+      ],
+      [
+       "1",
+       "u^c 4",
+       "d^c 3"
+      ]
+     ],
+     "H_fire_given_kinds_at_tick_0_frame": 0.47726
+    }
+   }
+  },
+  {
+   "stage": "leg2 random gas",
+   "seconds": 6.0,
+   "summary": {
+    "torus": 24,
+    "chronons": 72,
+    "ticks": 40000,
+    "seed": 2149,
+    "meetings_of_exactly_two": 152094,
+    "pixels_with_three_or_more_pair_counts": 11892,
+    "by_relative_drift": {
+     "0": {
+      "meetings": 56751,
+      "fires": 4179,
+      "percent": 7.36,
+      "uniform_weight_percent": 7.1
+     },
+     "1": {
+      "meetings": 76626,
+      "fires": 8230,
+      "percent": 10.74,
+      "uniform_weight_percent": 10.6
+     },
+     "2": {
+      "meetings": 18078,
+      "fires": 4224,
+      "percent": 23.37,
+      "uniform_weight_percent": 23.1
+     },
+     "3": {
+      "meetings": 632,
+      "fires": 282,
+      "percent": 44.62,
+      "uniform_weight_percent": 48.2
+     },
+     "4": {
+      "meetings": 7,
+      "fires": 7,
+      "percent": 100.0,
+      "uniform_weight_percent": 100.0
+     }
+    },
+    "fires_observed": 16922,
+    "fires_expected_from_uniform_hidden_given_the_class_pairs_met": 16538.5,
+    "binomial_sigma": 118.3
+   }
+  },
+  {
+   "stage": "leg3 map on phases",
+   "seconds": 6.0,
+   "summary": {
+    "firing_ordered_pairs_of_current_roots": 6272,
+    "roots_with_bit_plus1": 56,
+    "roots_with_bit_minus1": 56,
+    "map_is_an_involution_of_the_firing_pairs": true,
+    "per_chronon": "a -> s_theta a = a - g theta swaps the roots of bit +1 with those of bit -1, one to one",
+    "visible_out_class_is_fixed_by_visible_in_class_parity_and_bit": true,
+    "mean_bits_still_hidden_after_a_firing": 2.3221,
+    "rows": [
+     [
+      [
+       -2,
+       0
+      ],
+      0,
+      -1,
+      [
+       -1,
+       1
+      ],
+      1
+     ],
+     [
+      [
+       -2,
+       0
+      ],
+      1,
+      1,
+      [
+       -1,
+       -1
+      ],
+      1
+     ],
+     [
+      [
+       -1,
+       -5
+      ],
+      0,
+      -1,
+      [
+       0,
+       -4
+      ],
+      2
+     ],
+     [
+      [
+       -1,
+       -5
+      ],
+      1,
+      1,
+      [
+       0,
+       -6
+      ],
+      1
+     ],
+     [
+      [
+       -1,
+       -3
+      ],
+      0,
+      -1,
+      [
+       0,
+       -2
+      ],
+      6
+     ],
+     [
+      [
+       -1,
+       -3
+      ],
+      1,
+      1,
+      [
+       0,
+       -4
+      ],
+      4
+     ],
+     [
+      [
+       -1,
+       -1
+      ],
+      0,
+      -1,
+      [
+       0,
+       0
+      ],
+      6
+     ],
+     [
+      [
+       -1,
+       -1
+      ],
+      1,
+      -1,
+      [
+       -2,
+       0
+      ],
+      1
+     ],
+     [
+      [
+       -1,
+       -1
+      ],
+      1,
+      1,
+      [
+       0,
+       -2
+      ],
+      8
+     ],
+     [
+      [
+       -1,
+       1
+      ],
+      0,
+      -1,
+      [
+       0,
+       2
+      ],
+      8
+     ],
+     [
+      [
+       -1,
+       1
+      ],
+      0,
+      1,
+      [
+       -2,
+       0
+      ],
+      1
+     ],
+     [
+      [
+       -1,
+       1
+      ],
+      1,
+      1,
+      [
+       0,
+       0
+      ],
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "stage": "leg3 closed: two resting, (0,2) and (0,-2)",
+   "seconds": 8.7,
+   "summary": {
+    "classes": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      -2
+     ]
+    ],
+    "pixels_at_start": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "torus": 6,
+    "ticks": 16000,
+    "hidden_states": 900,
+    "of_all": 900,
+    "hidden_bits": 9.814,
+    "meetings_per_member": 99.89,
+    "firings_per_member": 11.02,
+    "members_that_never_fire": 868,
+    "classes_only": {
+     "last_tick_at_which_a_record_class_split": 93,
+     "ticks_with_a_split": 10,
+     "states_told_apart_at_end": 0,
+     "largest_class_left": 868,
+     "bits_learnt_at_end": 0.35,
+     "median_tick_told_apart": null,
+     "max_tick_told_apart": null,
+     "median_firings_seen_before_told_apart": null,
+     "curve": {
+      "1": [
+       1,
+       0.0
+      ],
+      "2": [
+       1,
+       0.0
+      ],
+      "3": [
+       1,
+       0.0
+      ],
+      "4": [
+       3,
+       0.064
+      ],
+      "6": [
+       3,
+       0.064
+      ],
+      "8": [
+       4,
+       0.087
+      ],
+      "12": [
+       4,
+       0.087
+      ],
+      "15": [
+       4,
+       0.087
+      ],
+      "20": [
+       5,
+       0.16
+      ],
+      "30": [
+       8,
+       0.228
+      ],
+      "45": [
+       11,
+       0.314
+      ],
+      "60": [
+       12,
+       0.337
+      ],
+      "120": [
+       14,
+       0.35
+      ],
+      "240": [
+       14,
+       0.35
+      ],
+      "480": [
+       14,
+       0.35
+      ],
+      "1000": [
+       14,
+       0.35
+      ],
+      "2000": [
+       14,
+       0.35
+      ],
+      "4000": [
+       14,
+       0.35
+      ],
+      "8000": [
+       14,
+       0.35
+      ],
+      "16000": [
+       14,
+       0.35
+      ]
+     }
+    },
+    "classes_and_coarse_place": {
+     "last_tick_at_which_a_record_class_split": 53,
+     "ticks_with_a_split": 23,
+     "states_told_apart_at_end": 747,
+     "largest_class_left": 9,
+     "bits_learnt_at_end": 9.544,
+     "median_tick_told_apart": 11,
+     "max_tick_told_apart": 53,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       4,
+       1.444
+      ],
+      "2": [
+       9,
+       2.484
+      ],
+      "3": [
+       25,
+       3.839
+      ],
+      "4": [
+       58,
+       4.807
+      ],
+      "6": [
+       198,
+       6.6
+      ],
+      "8": [
+       386,
+       7.805
+      ],
+      "12": [
+       632,
+       8.925
+      ],
+      "15": [
+       682,
+       9.098
+      ],
+      "20": [
+       763,
+       9.414
+      ],
+      "30": [
+       792,
+       9.521
+      ],
+      "45": [
+       799,
+       9.541
+      ],
+      "60": [
+       800,
+       9.544
+      ],
+      "120": [
+       800,
+       9.544
+      ],
+      "240": [
+       800,
+       9.544
+      ],
+      "480": [
+       800,
+       9.544
+      ],
+      "1000": [
+       800,
+       9.544
+      ],
+      "2000": [
+       800,
+       9.544
+      ],
+      "4000": [
+       800,
+       9.544
+      ],
+      "8000": [
+       800,
+       9.544
+      ],
+      "16000": [
+       800,
+       9.544
+      ]
+     }
+    },
+    "exact_pixels": {
+     "last_tick_at_which_a_record_class_split": 6,
+     "ticks_with_a_split": 6,
+     "states_told_apart_at_end": 900,
+     "largest_class_left": 1,
+     "bits_learnt_at_end": 9.814,
+     "median_tick_told_apart": 4,
+     "max_tick_told_apart": 6,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       9,
+       2.913
+      ],
+      "2": [
+       64,
+       5.577
+      ],
+      "3": [
+       256,
+       7.58
+      ],
+      "4": [
+       676,
+       9.23
+      ],
+      "6": [
+       900,
+       9.814
+      ],
+      "8": [
+       900,
+       9.814
+      ],
+      "12": [
+       900,
+       9.814
+      ],
+      "15": [
+       900,
+       9.814
+      ],
+      "20": [
+       900,
+       9.814
+      ],
+      "30": [
+       900,
+       9.814
+      ],
+      "45": [
+       900,
+       9.814
+      ],
+      "60": [
+       900,
+       9.814
+      ],
+      "120": [
+       900,
+       9.814
+      ],
+      "240": [
+       900,
+       9.814
+      ],
+      "480": [
+       900,
+       9.814
+      ],
+      "1000": [
+       900,
+       9.814
+      ],
+      "2000": [
+       900,
+       9.814
+      ],
+      "4000": [
+       900,
+       9.814
+      ],
+      "8000": [
+       900,
+       9.814
+      ],
+      "16000": [
+       900,
+       9.814
+      ]
+     }
+    },
+    "exact_pixels_and_kinds": {
+     "last_tick_at_which_a_record_class_split": 2,
+     "ticks_with_a_split": 2,
+     "states_told_apart_at_end": 900,
+     "largest_class_left": 1,
+     "bits_learnt_at_end": 9.814,
+     "median_tick_told_apart": 2,
+     "max_tick_told_apart": 2,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       529,
+       8.513
+      ],
+      "2": [
+       900,
+       9.814
+      ],
+      "3": [
+       900,
+       9.814
+      ],
+      "4": [
+       900,
+       9.814
+      ],
+      "6": [
+       900,
+       9.814
+      ],
+      "8": [
+       900,
+       9.814
+      ],
+      "12": [
+       900,
+       9.814
+      ],
+      "15": [
+       900,
+       9.814
+      ],
+      "20": [
+       900,
+       9.814
+      ],
+      "30": [
+       900,
+       9.814
+      ],
+      "45": [
+       900,
+       9.814
+      ],
+      "60": [
+       900,
+       9.814
+      ],
+      "120": [
+       900,
+       9.814
+      ],
+      "240": [
+       900,
+       9.814
+      ],
+      "480": [
+       900,
+       9.814
+      ],
+      "1000": [
+       900,
+       9.814
+      ],
+      "2000": [
+       900,
+       9.814
+      ],
+      "4000": [
+       900,
+       9.814
+      ],
+      "8000": [
+       900,
+       9.814
+      ],
+      "16000": [
+       900,
+       9.814
+      ]
+     }
+    },
+    "name": "two resting, (0,2) and (0,-2)"
+   }
+  },
+  {
+   "stage": "leg3 closed: two movers head on, (1,1) and (-1,-1)",
+   "seconds": 9.7,
+   "summary": {
+    "classes": [
+     [
+      1,
+      1
+     ],
+     [
+      -1,
+      -1
+     ]
+    ],
+    "pixels_at_start": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "torus": 6,
+    "ticks": 16000,
+    "hidden_states": 225,
+    "of_all": 225,
+    "hidden_bits": 7.814,
+    "meetings_per_member": 467.32,
+    "firings_per_member": 60.07,
+    "members_that_never_fire": 187,
+    "classes_only": {
+     "last_tick_at_which_a_record_class_split": 72,
+     "ticks_with_a_split": 16,
+     "states_told_apart_at_end": 0,
+     "largest_class_left": 187,
+     "bits_learnt_at_end": 1.319,
+     "median_tick_told_apart": null,
+     "max_tick_told_apart": null,
+     "median_firings_seen_before_told_apart": null,
+     "curve": {
+      "1": [
+       1,
+       0.0
+      ],
+      "2": [
+       1,
+       0.0
+      ],
+      "3": [
+       1,
+       0.0
+      ],
+      "4": [
+       1,
+       0.0
+      ],
+      "6": [
+       3,
+       0.202
+      ],
+      "8": [
+       5,
+       0.451
+      ],
+      "12": [
+       6,
+       0.523
+      ],
+      "15": [
+       6,
+       0.523
+      ],
+      "20": [
+       9,
+       0.842
+      ],
+      "30": [
+       10,
+       0.913
+      ],
+      "45": [
+       13,
+       1.135
+      ],
+      "60": [
+       16,
+       1.301
+      ],
+      "120": [
+       17,
+       1.319
+      ],
+      "240": [
+       17,
+       1.319
+      ],
+      "480": [
+       17,
+       1.319
+      ],
+      "1000": [
+       17,
+       1.319
+      ],
+      "2000": [
+       17,
+       1.319
+      ],
+      "4000": [
+       17,
+       1.319
+      ],
+      "8000": [
+       17,
+       1.319
+      ],
+      "16000": [
+       17,
+       1.319
+      ]
+     }
+    },
+    "classes_and_coarse_place": {
+     "last_tick_at_which_a_record_class_split": 15,
+     "ticks_with_a_split": 13,
+     "states_told_apart_at_end": 225,
+     "largest_class_left": 1,
+     "bits_learnt_at_end": 7.814,
+     "median_tick_told_apart": 10,
+     "max_tick_told_apart": 15,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       4,
+       1.994
+      ],
+      "2": [
+       9,
+       2.799
+      ],
+      "3": [
+       20,
+       3.922
+      ],
+      "4": [
+       35,
+       4.536
+      ],
+      "6": [
+       83,
+       5.794
+      ],
+      "8": [
+       139,
+       6.922
+      ],
+      "12": [
+       198,
+       7.565
+      ],
+      "15": [
+       225,
+       7.814
+      ],
+      "20": [
+       225,
+       7.814
+      ],
+      "30": [
+       225,
+       7.814
+      ],
+      "45": [
+       225,
+       7.814
+      ],
+      "60": [
+       225,
+       7.814
+      ],
+      "120": [
+       225,
+       7.814
+      ],
+      "240": [
+       225,
+       7.814
+      ],
+      "480": [
+       225,
+       7.814
+      ],
+      "1000": [
+       225,
+       7.814
+      ],
+      "2000": [
+       225,
+       7.814
+      ],
+      "4000": [
+       225,
+       7.814
+      ],
+      "8000": [
+       225,
+       7.814
+      ],
+      "16000": [
+       225,
+       7.814
+      ]
+     }
+    },
+    "exact_pixels": {
+     "last_tick_at_which_a_record_class_split": 5,
+     "ticks_with_a_split": 5,
+     "states_told_apart_at_end": 225,
+     "largest_class_left": 1,
+     "bits_learnt_at_end": 7.814,
+     "median_tick_told_apart": 4,
+     "max_tick_told_apart": 5,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       9,
+       2.546
+      ],
+      "2": [
+       36,
+       4.78
+      ],
+      "3": [
+       81,
+       6.214
+      ],
+      "4": [
+       196,
+       7.547
+      ],
+      "6": [
+       225,
+       7.814
+      ],
+      "8": [
+       225,
+       7.814
+      ],
+      "12": [
+       225,
+       7.814
+      ],
+      "15": [
+       225,
+       7.814
+      ],
+      "20": [
+       225,
+       7.814
+      ],
+      "30": [
+       225,
+       7.814
+      ],
+      "45": [
+       225,
+       7.814
+      ],
+      "60": [
+       225,
+       7.814
+      ],
+      "120": [
+       225,
+       7.814
+      ],
+      "240": [
+       225,
+       7.814
+      ],
+      "480": [
+       225,
+       7.814
+      ],
+      "1000": [
+       225,
+       7.814
+      ],
+      "2000": [
+       225,
+       7.814
+      ],
+      "4000": [
+       225,
+       7.814
+      ],
+      "8000": [
+       225,
+       7.814
+      ],
+      "16000": [
+       225,
+       7.814
+      ]
+     }
+    },
+    "exact_pixels_and_kinds": {
+     "last_tick_at_which_a_record_class_split": 2,
+     "ticks_with_a_split": 2,
+     "states_told_apart_at_end": 225,
+     "largest_class_left": 1,
+     "bits_learnt_at_end": 7.814,
+     "median_tick_told_apart": 1,
+     "max_tick_told_apart": 2,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       196,
+       7.547
+      ],
+      "2": [
+       225,
+       7.814
+      ],
+      "3": [
+       225,
+       7.814
+      ],
+      "4": [
+       225,
+       7.814
+      ],
+      "6": [
+       225,
+       7.814
+      ],
+      "8": [
+       225,
+       7.814
+      ],
+      "12": [
+       225,
+       7.814
+      ],
+      "15": [
+       225,
+       7.814
+      ],
+      "20": [
+       225,
+       7.814
+      ],
+      "30": [
+       225,
+       7.814
+      ],
+      "45": [
+       225,
+       7.814
+      ],
+      "60": [
+       225,
+       7.814
+      ],
+      "120": [
+       225,
+       7.814
+      ],
+      "240": [
+       225,
+       7.814
+      ],
+      "480": [
+       225,
+       7.814
+      ],
+      "1000": [
+       225,
+       7.814
+      ],
+      "2000": [
+       225,
+       7.814
+      ],
+      "4000": [
+       225,
+       7.814
+      ],
+      "8000": [
+       225,
+       7.814
+      ],
+      "16000": [
+       225,
+       7.814
+      ]
+     }
+    },
+    "name": "two movers head on, (1,1) and (-1,-1)"
+   }
+  },
+  {
+   "stage": "leg3 closed: two resting f = 0 (pure tones)",
+   "seconds": 11.9,
+   "summary": {
+    "classes": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "pixels_at_start": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "torus": 6,
+    "ticks": 16000,
+    "hidden_states": 676,
+    "of_all": 676,
+    "hidden_bits": 9.401,
+    "meetings_per_member": 85.61,
+    "firings_per_member": 8.68,
+    "members_that_never_fire": 658,
+    "classes_only": {
+     "last_tick_at_which_a_record_class_split": 87,
+     "ticks_with_a_split": 9,
+     "states_told_apart_at_end": 0,
+     "largest_class_left": 658,
+     "bits_learnt_at_end": 0.262,
+     "median_tick_told_apart": null,
+     "max_tick_told_apart": null,
+     "median_firings_seen_before_told_apart": null,
+     "curve": {
+      "1": [
+       1,
+       0.0
+      ],
+      "2": [
+       1,
+       0.0
+      ],
+      "3": [
+       1,
+       0.0
+      ],
+      "4": [
+       2,
+       0.052
+      ],
+      "6": [
+       3,
+       0.081
+      ],
+      "8": [
+       5,
+       0.14
+      ],
+      "12": [
+       6,
+       0.169
+      ],
+      "15": [
+       6,
+       0.169
+      ],
+      "20": [
+       7,
+       0.198
+      ],
+      "30": [
+       9,
+       0.256
+      ],
+      "45": [
+       9,
+       0.256
+      ],
+      "60": [
+       9,
+       0.256
+      ],
+      "120": [
+       10,
+       0.262
+      ],
+      "240": [
+       10,
+       0.262
+      ],
+      "480": [
+       10,
+       0.262
+      ],
+      "1000": [
+       10,
+       0.262
+      ],
+      "2000": [
+       10,
+       0.262
+      ],
+      "4000": [
+       10,
+       0.262
+      ],
+      "8000": [
+       10,
+       0.262
+      ],
+      "16000": [
+       10,
+       0.262
+      ]
+     }
+    },
+    "classes_and_coarse_place": {
+     "last_tick_at_which_a_record_class_split": 29,
+     "ticks_with_a_split": 18,
+     "states_told_apart_at_end": 592,
+     "largest_class_left": 4,
+     "bits_learnt_at_end": 9.271,
+     "median_tick_told_apart": 10,
+     "max_tick_told_apart": 29,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       4,
+       1.559
+      ],
+      "2": [
+       9,
+       2.669
+      ],
+      "3": [
+       25,
+       4.034
+      ],
+      "4": [
+       58,
+       5.14
+      ],
+      "6": [
+       214,
+       6.975
+      ],
+      "8": [
+       350,
+       7.969
+      ],
+      "12": [
+       512,
+       8.756
+      ],
+      "15": [
+       630,
+       9.262
+      ],
+      "20": [
+       631,
+       9.265
+      ],
+      "30": [
+       633,
+       9.271
+      ],
+      "45": [
+       633,
+       9.271
+      ],
+      "60": [
+       633,
+       9.271
+      ],
+      "120": [
+       633,
+       9.271
+      ],
+      "240": [
+       633,
+       9.271
+      ],
+      "480": [
+       633,
+       9.271
+      ],
+      "1000": [
+       633,
+       9.271
+      ],
+      "2000": [
+       633,
+       9.271
+      ],
+      "4000": [
+       633,
+       9.271
+      ],
+      "8000": [
+       633,
+       9.271
+      ],
+      "16000": [
+       633,
+       9.271
+      ]
+     }
+    },
+    "exact_pixels": {
+     "last_tick_at_which_a_record_class_split": 5,
+     "ticks_with_a_split": 5,
+     "states_told_apart_at_end": 676,
+     "largest_class_left": 1,
+     "bits_learnt_at_end": 9.401,
+     "median_tick_told_apart": 4,
+     "max_tick_told_apart": 5,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       9,
+       2.915
+      ],
+      "2": [
+       49,
+       5.439
+      ],
+      "3": [
+       169,
+       7.401
+      ],
+      "4": [
+       576,
+       9.093
+      ],
+      "6": [
+       676,
+       9.401
+      ],
+      "8": [
+       676,
+       9.401
+      ],
+      "12": [
+       676,
+       9.401
+      ],
+      "15": [
+       676,
+       9.401
+      ],
+      "20": [
+       676,
+       9.401
+      ],
+      "30": [
+       676,
+       9.401
+      ],
+      "45": [
+       676,
+       9.401
+      ],
+      "60": [
+       676,
+       9.401
+      ],
+      "120": [
+       676,
+       9.401
+      ],
+      "240": [
+       676,
+       9.401
+      ],
+      "480": [
+       676,
+       9.401
+      ],
+      "1000": [
+       676,
+       9.401
+      ],
+      "2000": [
+       676,
+       9.401
+      ],
+      "4000": [
+       676,
+       9.401
+      ],
+      "8000": [
+       676,
+       9.401
+      ],
+      "16000": [
+       676,
+       9.401
+      ]
+     }
+    },
+    "exact_pixels_and_kinds": {
+     "last_tick_at_which_a_record_class_split": 2,
+     "ticks_with_a_split": 2,
+     "states_told_apart_at_end": 676,
+     "largest_class_left": 1,
+     "bits_learnt_at_end": 9.401,
+     "median_tick_told_apart": 2,
+     "max_tick_told_apart": 2,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       400,
+       8.324
+      ],
+      "2": [
+       676,
+       9.401
+      ],
+      "3": [
+       676,
+       9.401
+      ],
+      "4": [
+       676,
+       9.401
+      ],
+      "6": [
+       676,
+       9.401
+      ],
+      "8": [
+       676,
+       9.401
+      ],
+      "12": [
+       676,
+       9.401
+      ],
+      "15": [
+       676,
+       9.401
+      ],
+      "20": [
+       676,
+       9.401
+      ],
+      "30": [
+       676,
+       9.401
+      ],
+      "45": [
+       676,
+       9.401
+      ],
+      "60": [
+       676,
+       9.401
+      ],
+      "120": [
+       676,
+       9.401
+      ],
+      "240": [
+       676,
+       9.401
+      ],
+      "480": [
+       676,
+       9.401
+      ],
+      "1000": [
+       676,
+       9.401
+      ],
+      "2000": [
+       676,
+       9.401
+      ],
+      "4000": [
+       676,
+       9.401
+      ],
+      "8000": [
+       676,
+       9.401
+      ],
+      "16000": [
+       676,
+       9.401
+      ]
+     }
+    },
+    "name": "two resting f = 0 (pure tones)"
+   }
+  },
+  {
+   "stage": "leg3 closed: a mover and a rester, (1,1) and (0,2)",
+   "seconds": 13.7,
+   "summary": {
+    "classes": [
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    "pixels_at_start": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "torus": 6,
+    "ticks": 16000,
+    "hidden_states": 450,
+    "of_all": 450,
+    "hidden_bits": 8.814,
+    "meetings_per_member": 500.02,
+    "firings_per_member": 48.31,
+    "members_that_never_fire": 305,
+    "classes_only": {
+     "last_tick_at_which_a_record_class_split": 233,
+     "ticks_with_a_split": 64,
+     "states_told_apart_at_end": 45,
+     "largest_class_left": 305,
+     "bits_learnt_at_end": 2.75,
+     "median_tick_told_apart": 93,
+     "max_tick_told_apart": 233,
+     "median_firings_seen_before_told_apart": 2.0,
+     "curve": {
+      "1": [
+       1,
+       0.0
+      ],
+      "2": [
+       1,
+       0.0
+      ],
+      "3": [
+       1,
+       0.0
+      ],
+      "4": [
+       2,
+       0.058
+      ],
+      "6": [
+       2,
+       0.058
+      ],
+      "8": [
+       3,
+       0.081
+      ],
+      "12": [
+       6,
+       0.329
+      ],
+      "15": [
+       9,
+       0.465
+      ],
+      "20": [
+       11,
+       0.574
+      ],
+      "30": [
+       14,
+       0.678
+      ],
+      "45": [
+       24,
+       1.377
+      ],
+      "60": [
+       33,
+       1.609
+      ],
+      "120": [
+       60,
+       2.655
+      ],
+      "240": [
+       74,
+       2.75
+      ],
+      "480": [
+       74,
+       2.75
+      ],
+      "1000": [
+       74,
+       2.75
+      ],
+      "2000": [
+       74,
+       2.75
+      ],
+      "4000": [
+       74,
+       2.75
+      ],
+      "8000": [
+       74,
+       2.75
+      ],
+      "16000": [
+       74,
+       2.75
+      ]
+     }
+    },
+    "classes_and_coarse_place": {
+     "last_tick_at_which_a_record_class_split": 113,
+     "ticks_with_a_split": 25,
+     "states_told_apart_at_end": 420,
+     "largest_class_left": 3,
+     "bits_learnt_at_end": 8.716,
+     "median_tick_told_apart": 9,
+     "max_tick_told_apart": 113,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       4,
+       1.833
+      ],
+      "2": [
+       12,
+       2.803
+      ],
+      "3": [
+       30,
+       4.235
+      ],
+      "4": [
+       65,
+       5.149
+      ],
+      "6": [
+       173,
+       6.512
+      ],
+      "8": [
+       244,
+       7.364
+      ],
+      "12": [
+       329,
+       7.932
+      ],
+      "15": [
+       380,
+       8.34
+      ],
+      "20": [
+       381,
+       8.349
+      ],
+      "30": [
+       411,
+       8.589
+      ],
+      "45": [
+       426,
+       8.69
+      ],
+      "60": [
+       428,
+       8.699
+      ],
+      "120": [
+       431,
+       8.716
+      ],
+      "240": [
+       431,
+       8.716
+      ],
+      "480": [
+       431,
+       8.716
+      ],
+      "1000": [
+       431,
+       8.716
+      ],
+      "2000": [
+       431,
+       8.716
+      ],
+      "4000": [
+       431,
+       8.716
+      ],
+      "8000": [
+       431,
+       8.716
+      ],
+      "16000": [
+       431,
+       8.716
+      ]
+     }
+    },
+    "exact_pixels": {
+     "last_tick_at_which_a_record_class_split": 6,
+     "ticks_with_a_split": 6,
+     "states_told_apart_at_end": 450,
+     "largest_class_left": 1,
+     "bits_learnt_at_end": 8.814,
+     "median_tick_told_apart": 4,
+     "max_tick_told_apart": 6,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       9,
+       2.729
+      ],
+      "2": [
+       48,
+       5.178
+      ],
+      "3": [
+       144,
+       6.897
+      ],
+      "4": [
+       364,
+       8.389
+      ],
+      "6": [
+       450,
+       8.814
+      ],
+      "8": [
+       450,
+       8.814
+      ],
+      "12": [
+       450,
+       8.814
+      ],
+      "15": [
+       450,
+       8.814
+      ],
+      "20": [
+       450,
+       8.814
+      ],
+      "30": [
+       450,
+       8.814
+      ],
+      "45": [
+       450,
+       8.814
+      ],
+      "60": [
+       450,
+       8.814
+      ],
+      "120": [
+       450,
+       8.814
+      ],
+      "240": [
+       450,
+       8.814
+      ],
+      "480": [
+       450,
+       8.814
+      ],
+      "1000": [
+       450,
+       8.814
+      ],
+      "2000": [
+       450,
+       8.814
+      ],
+      "4000": [
+       450,
+       8.814
+      ],
+      "8000": [
+       450,
+       8.814
+      ],
+      "16000": [
+       450,
+       8.814
+      ]
+     }
+    },
+    "exact_pixels_and_kinds": {
+     "last_tick_at_which_a_record_class_split": 2,
+     "ticks_with_a_split": 2,
+     "states_told_apart_at_end": 450,
+     "largest_class_left": 1,
+     "bits_learnt_at_end": 8.814,
+     "median_tick_told_apart": 1,
+     "max_tick_told_apart": 2,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       322,
+       8.03
+      ],
+      "2": [
+       450,
+       8.814
+      ],
+      "3": [
+       450,
+       8.814
+      ],
+      "4": [
+       450,
+       8.814
+      ],
+      "6": [
+       450,
+       8.814
+      ],
+      "8": [
+       450,
+       8.814
+      ],
+      "12": [
+       450,
+       8.814
+      ],
+      "15": [
+       450,
+       8.814
+      ],
+      "20": [
+       450,
+       8.814
+      ],
+      "30": [
+       450,
+       8.814
+      ],
+      "45": [
+       450,
+       8.814
+      ],
+      "60": [
+       450,
+       8.814
+      ],
+      "120": [
+       450,
+       8.814
+      ],
+      "240": [
+       450,
+       8.814
+      ],
+      "480": [
+       450,
+       8.814
+      ],
+      "1000": [
+       450,
+       8.814
+      ],
+      "2000": [
+       450,
+       8.814
+      ],
+      "4000": [
+       450,
+       8.814
+      ],
+      "8000": [
+       450,
+       8.814
+      ],
+      "16000": [
+       450,
+       8.814
+      ]
+     }
+    },
+    "name": "a mover and a rester, (1,1) and (0,2)"
+   }
+  },
+  {
+   "stage": "leg3 closed: four: (0,2) (0,-2) (1,1) (-1,-1)",
+   "seconds": 21.2,
+   "summary": {
+    "classes": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      -2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      -1,
+      -1
+     ]
+    ],
+    "pixels_at_start": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "torus": 6,
+    "ticks": 8000,
+    "hidden_states": 2970,
+    "of_all": 202500,
+    "hidden_bits": 11.536,
+    "meetings_per_member": 1102.67,
+    "firings_per_member": 158.95,
+    "members_that_never_fire": 566,
+    "classes_only": {
+     "last_tick_at_which_a_record_class_split": 642,
+     "ticks_with_a_split": 282,
+     "states_told_apart_at_end": 2065,
+     "largest_class_left": 566,
+     "bits_learnt_at_end": 9.523,
+     "median_tick_told_apart": 101,
+     "max_tick_told_apart": 642,
+     "median_firings_seen_before_told_apart": 2.0,
+     "curve": {
+      "1": [
+       1,
+       0.0
+      ],
+      "2": [
+       1,
+       0.0
+      ],
+      "3": [
+       4,
+       0.389
+      ],
+      "4": [
+       14,
+       0.557
+      ],
+      "6": [
+       24,
+       0.945
+      ],
+      "8": [
+       40,
+       1.199
+      ],
+      "12": [
+       64,
+       1.792
+      ],
+      "15": [
+       91,
+       2.074
+      ],
+      "20": [
+       138,
+       2.57
+      ],
+      "30": [
+       244,
+       3.289
+      ],
+      "45": [
+       466,
+       5.079
+      ],
+      "60": [
+       697,
+       6.108
+      ],
+      "120": [
+       1577,
+       8.849
+      ],
+      "240": [
+       2080,
+       9.471
+      ],
+      "480": [
+       2146,
+       9.52
+      ],
+      "1000": [
+       2151,
+       9.523
+      ],
+      "2000": [
+       2151,
+       9.523
+      ],
+      "4000": [
+       2151,
+       9.523
+      ],
+      "8000": [
+       2151,
+       9.523
+      ]
+     }
+    },
+    "classes_and_coarse_place": {
+     "last_tick_at_which_a_record_class_split": 77,
+     "ticks_with_a_split": 25,
+     "states_told_apart_at_end": 2970,
+     "largest_class_left": 1,
+     "bits_learnt_at_end": 11.536,
+     "median_tick_told_apart": 6,
+     "max_tick_told_apart": 77,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       4,
+       1.461
+      ],
+      "2": [
+       36,
+       4.337
+      ],
+      "3": [
+       250,
+       6.868
+      ],
+      "4": [
+       817,
+       8.792
+      ],
+      "6": [
+       2236,
+       10.916
+      ],
+      "8": [
+       2701,
+       11.339
+      ],
+      "12": [
+       2914,
+       11.498
+      ],
+      "15": [
+       2943,
+       11.518
+      ],
+      "20": [
+       2961,
+       11.53
+      ],
+      "30": [
+       2966,
+       11.534
+      ],
+      "45": [
+       2968,
+       11.535
+      ],
+      "60": [
+       2969,
+       11.536
+      ],
+      "120": [
+       2970,
+       11.536
+      ],
+      "240": [
+       2970,
+       11.536
+      ],
+      "480": [
+       2970,
+       11.536
+      ],
+      "1000": [
+       2970,
+       11.536
+      ],
+      "2000": [
+       2970,
+       11.536
+      ],
+      "4000": [
+       2970,
+       11.536
+      ],
+      "8000": [
+       2970,
+       11.536
+      ]
+     }
+    },
+    "exact_pixels": {
+     "last_tick_at_which_a_record_class_split": 6,
+     "ticks_with_a_split": 6,
+     "states_told_apart_at_end": 2970,
+     "largest_class_left": 1,
+     "bits_learnt_at_end": 11.536,
+     "median_tick_told_apart": 3,
+     "max_tick_told_apart": 6,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       78,
+       5.473
+      ],
+      "2": [
+       1222,
+       9.816
+      ],
+      "3": [
+       2602,
+       11.267
+      ],
+      "4": [
+       2939,
+       11.515
+      ],
+      "6": [
+       2970,
+       11.536
+      ],
+      "8": [
+       2970,
+       11.536
+      ],
+      "12": [
+       2970,
+       11.536
+      ],
+      "15": [
+       2970,
+       11.536
+      ],
+      "20": [
+       2970,
+       11.536
+      ],
+      "30": [
+       2970,
+       11.536
+      ],
+      "45": [
+       2970,
+       11.536
+      ],
+      "60": [
+       2970,
+       11.536
+      ],
+      "120": [
+       2970,
+       11.536
+      ],
+      "240": [
+       2970,
+       11.536
+      ],
+      "480": [
+       2970,
+       11.536
+      ],
+      "1000": [
+       2970,
+       11.536
+      ],
+      "2000": [
+       2970,
+       11.536
+      ],
+      "4000": [
+       2970,
+       11.536
+      ],
+      "8000": [
+       2970,
+       11.536
+      ]
+     }
+    },
+    "exact_pixels_and_kinds": {
+     "last_tick_at_which_a_record_class_split": 2,
+     "ticks_with_a_split": 2,
+     "states_told_apart_at_end": 2970,
+     "largest_class_left": 1,
+     "bits_learnt_at_end": 11.536,
+     "median_tick_told_apart": 1,
+     "max_tick_told_apart": 2,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       2873,
+       11.466
+      ],
+      "2": [
+       2970,
+       11.536
+      ],
+      "3": [
+       2970,
+       11.536
+      ],
+      "4": [
+       2970,
+       11.536
+      ],
+      "6": [
+       2970,
+       11.536
+      ],
+      "8": [
+       2970,
+       11.536
+      ],
+      "12": [
+       2970,
+       11.536
+      ],
+      "15": [
+       2970,
+       11.536
+      ],
+      "20": [
+       2970,
+       11.536
+      ],
+      "30": [
+       2970,
+       11.536
+      ],
+      "45": [
+       2970,
+       11.536
+      ],
+      "60": [
+       2970,
+       11.536
+      ],
+      "120": [
+       2970,
+       11.536
+      ],
+      "240": [
+       2970,
+       11.536
+      ],
+      "480": [
+       2970,
+       11.536
+      ],
+      "1000": [
+       2970,
+       11.536
+      ],
+      "2000": [
+       2970,
+       11.536
+      ],
+      "4000": [
+       2970,
+       11.536
+      ],
+      "8000": [
+       2970,
+       11.536
+      ]
+     }
+    },
+    "name": "four: (0,2) (0,-2) (1,1) (-1,-1)"
+   }
+  },
+  {
+   "stage": "leg3 closed: six: + (0,4) (0,-4)",
+   "seconds": 27.7,
+   "summary": {
+    "classes": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      -2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      -1,
+      -1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      -4
+     ]
+    ],
+    "pixels_at_start": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "torus": 6,
+    "ticks": 4000,
+    "hidden_states": 3000,
+    "of_all": 45562500,
+    "hidden_bits": 11.551,
+    "meetings_per_member": 1452.89,
+    "firings_per_member": 173.56,
+    "members_that_never_fire": 101,
+    "classes_only": {
+     "last_tick_at_which_a_record_class_split": 337,
+     "ticks_with_a_split": 200,
+     "states_told_apart_at_end": 2867,
+     "largest_class_left": 101,
+     "bits_learnt_at_end": 11.31,
+     "median_tick_told_apart": 53,
+     "max_tick_told_apart": 337,
+     "median_firings_seen_before_told_apart": 2.0,
+     "curve": {
+      "1": [
+       1,
+       0.0
+      ],
+      "2": [
+       1,
+       0.0
+      ],
+      "3": [
+       11,
+       0.54
+      ],
+      "4": [
+       32,
+       0.879
+      ],
+      "6": [
+       66,
+       1.535
+      ],
+      "8": [
+       113,
+       2.08
+      ],
+      "12": [
+       215,
+       3.178
+      ],
+      "15": [
+       319,
+       3.884
+      ],
+      "20": [
+       470,
+       4.663
+      ],
+      "30": [
+       809,
+       6.192
+      ],
+      "45": [
+       1425,
+       8.375
+      ],
+      "60": [
+       1853,
+       9.446
+      ],
+      "120": [
+       2713,
+       11.154
+      ],
+      "240": [
+       2874,
+       11.306
+      ],
+      "480": [
+       2880,
+       11.31
+      ],
+      "1000": [
+       2880,
+       11.31
+      ],
+      "2000": [
+       2880,
+       11.31
+      ],
+      "4000": [
+       2880,
+       11.31
+      ]
+     }
+    },
+    "classes_and_coarse_place": {
+     "last_tick_at_which_a_record_class_split": 13,
+     "ticks_with_a_split": 13,
+     "states_told_apart_at_end": 3000,
+     "largest_class_left": 1,
+     "bits_learnt_at_end": 11.551,
+     "median_tick_told_apart": 4,
+     "max_tick_told_apart": 13,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       16,
+       3.16
+      ],
+      "2": [
+       250,
+       6.612
+      ],
+      "3": [
+       1114,
+       9.239
+      ],
+      "4": [
+       2176,
+       10.813
+      ],
+      "6": [
+       2922,
+       11.497
+      ],
+      "8": [
+       2986,
+       11.541
+      ],
+      "12": [
+       2999,
+       11.55
+      ],
+      "15": [
+       3000,
+       11.551
+      ],
+      "20": [
+       3000,
+       11.551
+      ],
+      "30": [
+       3000,
+       11.551
+      ],
+      "45": [
+       3000,
+       11.551
+      ],
+      "60": [
+       3000,
+       11.551
+      ],
+      "120": [
+       3000,
+       11.551
+      ],
+      "240": [
+       3000,
+       11.551
+      ],
+      "480": [
+       3000,
+       11.551
+      ],
+      "1000": [
+       3000,
+       11.551
+      ],
+      "2000": [
+       3000,
+       11.551
+      ],
+      "4000": [
+       3000,
+       11.551
+      ]
+     }
+    },
+    "exact_pixels": {
+     "last_tick_at_which_a_record_class_split": 4,
+     "ticks_with_a_split": 4,
+     "states_told_apart_at_end": 3000,
+     "largest_class_left": 1,
+     "bits_learnt_at_end": 11.551,
+     "median_tick_told_apart": 2,
+     "max_tick_told_apart": 4,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       476,
+       8.005
+      ],
+      "2": [
+       2785,
+       11.402
+      ],
+      "3": [
+       2995,
+       11.547
+      ],
+      "4": [
+       3000,
+       11.551
+      ],
+      "6": [
+       3000,
+       11.551
+      ],
+      "8": [
+       3000,
+       11.551
+      ],
+      "12": [
+       3000,
+       11.551
+      ],
+      "15": [
+       3000,
+       11.551
+      ],
+      "20": [
+       3000,
+       11.551
+      ],
+      "30": [
+       3000,
+       11.551
+      ],
+      "45": [
+       3000,
+       11.551
+      ],
+      "60": [
+       3000,
+       11.551
+      ],
+      "120": [
+       3000,
+       11.551
+      ],
+      "240": [
+       3000,
+       11.551
+      ],
+      "480": [
+       3000,
+       11.551
+      ],
+      "1000": [
+       3000,
+       11.551
+      ],
+      "2000": [
+       3000,
+       11.551
+      ],
+      "4000": [
+       3000,
+       11.551
+      ]
+     }
+    },
+    "exact_pixels_and_kinds": {
+     "last_tick_at_which_a_record_class_split": 2,
+     "ticks_with_a_split": 2,
+     "states_told_apart_at_end": 3000,
+     "largest_class_left": 1,
+     "bits_learnt_at_end": 11.551,
+     "median_tick_told_apart": 1,
+     "max_tick_told_apart": 2,
+     "median_firings_seen_before_told_apart": 0.0,
+     "curve": {
+      "1": [
+       2999,
+       11.55
+      ],
+      "2": [
+       3000,
+       11.551
+      ],
+      "3": [
+       3000,
+       11.551
+      ],
+      "4": [
+       3000,
+       11.551
+      ],
+      "6": [
+       3000,
+       11.551
+      ],
+      "8": [
+       3000,
+       11.551
+      ],
+      "12": [
+       3000,
+       11.551
+      ],
+      "15": [
+       3000,
+       11.551
+      ],
+      "20": [
+       3000,
+       11.551
+      ],
+      "30": [
+       3000,
+       11.551
+      ],
+      "45": [
+       3000,
+       11.551
+      ],
+      "60": [
+       3000,
+       11.551
+      ],
+      "120": [
+       3000,
+       11.551
+      ],
+      "240": [
+       3000,
+       11.551
+      ],
+      "480": [
+       3000,
+       11.551
+      ],
+      "1000": [
+       3000,
+       11.551
+      ],
+      "2000": [
+       3000,
+       11.551
+      ],
+      "4000": [
+       3000,
+       11.551
+      ]
+     }
+    },
+    "name": "six: + (0,4) (0,-4)"
+   }
+  },
+  {
+   "stage": "leg4 class level",
+   "seconds": 27.7,
+   "summary": {
+    "exact_formula": "P(fire | X, Y, parity) = p+_X p-_Y + p-_X p+_Y = (omega_X omega_Y - m_X m_Y) / 2",
+    "formula_holds_for_every_class_pair_and_parity": true,
+    "mean_bit_is_f_plus_15_sigma_sign_over_30": {
+     "sign +(-1)^parity": true,
+     "sign -(-1)^parity": false
+    },
+    "classes_where_omega_differs_between_rings": {
+     "((0, 0), 0)": [
+      "2/3",
+      "2/5"
+     ],
+     "((0, 0), 1)": [
+      "2/3",
+      "2/5"
+     ]
+    },
+    "denominators_of_P_fire": {
+     "1": 200,
+     "3": 16,
+     "5": 56,
+     "9": 20,
+     "13": 24,
+     "15": 104,
+     "25": 136,
+     "45": 112,
+     "65": 56,
+     "75": 124,
+     "169": 2,
+     "225": 32
+    },
+    "distinct_values": 45,
+    "values": [
+     "0",
+     "1/75",
+     "1/45",
+     "2/75",
+     "1/25",
+     "2/45",
+     "3/65",
+     "4/75",
+     "1/15",
+     "16/225",
+     "1/13",
+     "2/25",
+     "4/45",
+     "6/65",
+     "22/225",
+     "18/169",
+     "8/75",
+     "7/65",
+     "1/9",
+     "3/25",
+     "28/225",
+     "2/15",
+     "9/65",
+     "34/225",
+     "2/13",
+     "7/45",
+     "4/25",
+     "8/45",
+     "1/5",
+     "16/75",
+     "2/9",
+     "3/13",
+     "6/25",
+     "4/15",
+     "13/45",
+     "8/25",
+     "1/3",
+     "16/45",
+     "9/25",
+     "2/5",
+     "4/9",
+     "8/15",
+     "3/5",
+     "2/3",
+     "1"
+    ],
+    "values_equal_to_a_rational_cos2": 200,
+    "of_them_not_0_or_1": 0,
+    "of": 882,
+    "square_of_a_sum_test": {
+     "pairs_X_lt_Y": 420,
+     "pairs_fitting": 84,
+     "examples": [
+      [
+       [
+        -2,
+        0
+       ],
+       [
+        -1,
+        -5
+       ],
+       0,
+       "0"
+      ],
+      [
+       [
+        -2,
+        0
+       ],
+       [
+        -1,
+        -3
+       ],
+       0,
+       "0"
+      ],
+      [
+       [
+        -2,
+        0
+       ],
+       [
+        -1,
+        -1
+       ],
+       0,
+       "0"
+      ],
+      [
+       [
+        -2,
+        0
+       ],
+       [
+        -1,
+        3
+       ],
+       0,
+       "0"
+      ],
+      [
+       [
+        -2,
+        0
+       ],
+       [
+        -1,
+        5
+       ],
+       0,
+       "0"
+      ],
+      [
+       [
+        -2,
+        0
+       ],
+       [
+        0,
+        -6
+       ],
+       0,
+       "0"
+      ]
+     ]
+    },
+    "matrix_P_XY_rank_and_signature": {
+     "0": {
+      "rank": 2,
+      "positive": 1,
+      "negative": 1
+     },
+     "1": {
+      "rank": 2,
+      "positive": 1,
+      "negative": 1
+     }
+    },
+    "shares": [
+     [
+      [
+       -2,
+       0
+      ],
+      0,
+      "0",
+      "1",
+      "0"
+     ],
+     [
+      [
+       -2,
+       0
+      ],
+      1,
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      [
+       -1,
+       -5
+      ],
+      0,
+      "0",
+      "2/3",
+      "0"
+     ],
+     [
+      [
+       -1,
+       -5
+      ],
+      1,
+      "1/3",
+      "0",
+      "0"
+     ],
+     [
+      [
+       -1,
+       -3
+      ],
+      0,
+      "0",
+      "3/5",
+      "0"
+     ],
+     [
+      [
+       -1,
+       -3
+      ],
+      1,
+      "2/5",
+      "0",
+      "0"
+     ],
+     [
+      [
+       -1,
+       -1
+      ],
+      0,
+      "0",
+      "2/5",
+      "1/15"
+     ],
+     [
+      [
+       -1,
+       -1
+      ],
+      1,
+      "8/15",
+      "1/15",
+      "0"
+     ],
+     [
+      [
+       -1,
+       1
+      ],
+      0,
+      "1/15",
+      "8/15",
+      "0"
+     ],
+     [
+      [
+       -1,
+       1
+      ],
+      1,
+      "2/5",
+      "0",
+      "1/15"
+     ],
+     [
+      [
+       -1,
+       3
+      ],
+      0,
+      "0",
+      "2/5",
+      "0"
+     ],
+     [
+      [
+       -1,
+       3
+      ],
+      1,
+      "3/5",
+      "0",
+      "0"
+     ],
+     [
+      [
+       -1,
+       5
+      ],
+      0,
+      "0",
+      "1/3",
+      "0"
+     ],
+     [
+      [
+       -1,
+       5
+      ],
+      1,
+      "2/3",
+      "0",
+      "0"
+     ],
+     [
+      [
+       0,
+       -6
+      ],
+      0,
+      "0",
+      "1/5",
+      "0"
+     ],
+     [
+      [
+       0,
+       -6
+      ],
+      1,
+      "0",
+      "1/5",
+      "0"
+     ],
+     [
+      [
+       0,
+       -4
+      ],
+      0,
+      "2/15",
+      "4/15",
+      "0"
+     ],
+     [
+      [
+       0,
+       -4
+      ],
+      1,
+      "2/15",
+      "4/15",
+      "0"
+     ],
+     [
+      [
+       0,
+       -2
+      ],
+      0,
+      "1/5",
+      "4/15",
+      "0"
+     ],
+     [
+      [
+       0,
+       -2
+      ],
+      1,
+      "1/5",
+      "4/15",
+      "0"
+     ],
+     [
+      [
+       0,
+       0
+      ],
+      0,
+      "3/13",
+      "3/13",
+      "0"
+     ],
+     [
+      [
+       0,
+       0
+      ],
+      1,
+      "3/13",
+      "3/13",
+      "0"
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      0,
+      "4/15",
+      "1/5",
+      "0"
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      1,
+      "4/15",
+      "1/5",
+      "0"
+     ],
+     [
+      [
+       0,
+       4
+      ],
+      0,
+      "4/15",
+      "2/15",
+      "0"
+     ],
+     [
+      [
+       0,
+       4
+      ],
+      1,
+      "4/15",
+      "2/15",
+      "0"
+     ],
+     [
+      [
+       0,
+       6
+      ],
+      0,
+      "1/5",
+      "0",
+      "0"
+     ],
+     [
+      [
+       0,
+       6
+      ],
+      1,
+      "1/5",
+      "0",
+      "0"
+     ],
+     [
+      [
+       1,
+       -5
+      ],
+      0,
+      "1/3",
+      "0",
+      "0"
+     ],
+     [
+      [
+       1,
+       -5
+      ],
+      1,
+      "0",
+      "2/3",
+      "0"
+     ],
+     [
+      [
+       1,
+       -3
+      ],
+      0,
+      "2/5",
+      "0",
+      "0"
+     ],
+     [
+      [
+       1,
+       -3
+      ],
+      1,
+      "0",
+      "3/5",
+      "0"
+     ],
+     [
+      [
+       1,
+       -1
+      ],
+      0,
+      "8/15",
+      "1/15",
+      "0"
+     ],
+     [
+      [
+       1,
+       -1
+      ],
+      1,
+      "0",
+      "2/5",
+      "1/15"
+     ],
+     [
+      [
+       1,
+       1
+      ],
+      0,
+      "2/5",
+      "0",
+      "1/15"
+     ],
+     [
+      [
+       1,
+       1
+      ],
+      1,
+      "1/15",
+      "8/15",
+      "0"
+     ],
+     [
+      [
+       1,
+       3
+      ],
+      0,
+      "3/5",
+      "0",
+      "0"
+     ],
+     [
+      [
+       1,
+       3
+      ],
+      1,
+      "0",
+      "2/5",
+      "0"
+     ],
+     [
+      [
+       1,
+       5
+      ],
+      0,
+      "2/3",
+      "0",
+      "0"
+     ],
+     [
+      [
+       1,
+       5
+      ],
+      1,
+      "0",
+      "1/3",
+      "0"
+     ],
+     [
+      [
+       2,
+       0
+      ],
+      0,
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      [
+       2,
+       0
+      ],
+      1,
+      "0",
+      "1",
+      "0"
+     ]
+    ]
+   }
+  },
+  {
+   "stage": "leg4 fixed pair",
+   "seconds": 29.5,
+   "summary": {
+    "exact_formula": "P_ab = (1/30) #{t: g_t(a) = -g_t(b) = +-1} = (N_ab - C_ab)/2, N_ab = <|g_a| |g_b|>, C_ab = <g_a g_b> (bits +-2 set to 0)",
+    "checked_all_57600_pairs": true,
+    "correlation": "<g_a g_b> = sum_k lambda_k <P_k a, P_k b> over the tick's blocks (steady, period 2, 3, 5); cross terms vanish: True",
+    "block_ranks": {
+     "1": 1,
+     "2": 1,
+     "3": 2,
+     "5": 4
+    },
+    "lambda_": {
+     "1": "1",
+     "2": "15",
+     "3": "10",
+     "5": "6"
+    },
+    "period5_planes": null,
+    "steady_term_is_fa_fb_over_900": true,
+    "period2_term_over_sigma_a_sigma_b": [
+     "1/4"
+    ],
+    "P_ab_values_thirtieths": {
+     "0": 12936,
+     "1": 5400,
+     "2": 8520,
+     "3": 6120,
+     "4": 7380,
+     "5": 4272,
+     "6": 6170,
+     "7": 1680,
+     "8": 2280,
+     "9": 1440,
+     "10": 708,
+     "12": 290,
+     "14": 180,
+     "15": 216,
+     "20": 6,
+     "30": 2
+    },
+    "opposite_pair_P_values": {
+     "1/5": 10,
+     "2/5": 50,
+     "7/15": 60,
+     "1/2": 112,
+     "2/3": 6,
+     "1": 2
+    },
+    "common_phase_minus_independent_phase": {
+     "max_abs": 0.5,
+     "rms": 0.0907,
+     "pairs_equal": 4482
+    },
+    "examples": [
+     {
+      "a": "room_carrier",
+      "b": "room_carrier",
+      "sigma": [
+       -1,
+       1
+      ],
+      "f": [
+       -1,
+       1
+      ],
+      "P_fire": "1/2",
+      "both_carry_a_bit": "1/2",
+      "correlation": "-19/30",
+      "steady": "-1/900",
+      "period2": "-1/4",
+      "period3": "-2/9",
+      "period5": "-4/25"
+     },
+     {
+      "a": "room_carrier",
+      "b": "room_carrier",
+      "sigma": [
+       -1,
+       1
+      ],
+      "f": [
+       -1,
+       -1
+      ],
+      "P_fire": "4/15",
+      "both_carry_a_bit": "4/15",
+      "correlation": "-2/5",
+      "steady": "1/900",
+      "period2": "-1/4",
+      "period3": "-1/9",
+      "period5": "-1/25"
+     },
+     {
+      "a": "room_carrier",
+      "b": "other_triplet_or_10_6",
+      "sigma": [
+       -1,
+       0
+      ],
+      "f": [
+       -1,
+       0
+      ],
+      "P_fire": "1/30",
+      "both_carry_a_bit": "1/3",
+      "correlation": "1/3",
+      "steady": "0",
+      "period2": "0",
+      "period3": "1/3",
+      "period5": "0"
+     },
+     {
+      "a": "Higgs_10_6",
+      "b": "Higgs_10_6",
+      "sigma": [
+       1,
+       -1
+      ],
+      "f": [
+       -1,
+       1
+      ],
+      "P_fire": "1/2",
+      "both_carry_a_bit": "1/2",
+      "correlation": "-19/30",
+      "steady": "-1/900",
+      "period2": "-1/4",
+      "period3": "-2/9",
+      "period5": "-4/25"
+     },
+     {
+      "a": "Higgs_10_6",
+      "b": "Higgs_10_6",
+      "sigma": [
+       1,
+       -1
+      ],
+      "f": [
+       -1,
+       -1
+      ],
+      "P_fire": "4/15",
+      "both_carry_a_bit": "4/15",
+      "correlation": "-2/5",
+      "steady": "1/900",
+      "period2": "-1/4",
+      "period3": "-1/9",
+      "period5": "-1/25"
+     },
+     {
+      "a": "Higgs_10_6",
+      "b": "Higgs_10_6",
+      "sigma": [
+       1,
+       -1
+      ],
+      "f": [
+       -1,
+       1
+      ],
+      "P_fire": "1/6",
+      "both_carry_a_bit": "7/30",
+      "correlation": "-1/10",
+      "steady": "-1/900",
+      "period2": "-1/4",
+      "period3": "1/9",
+      "period5": "1/25"
+     }
+    ]
+   }
+  },
+  {
+   "stage": "done",
+   "seconds": 29.5,
+   "summary": {
+    "runtime_seconds": 29.5
+   }
+  }
+ ],
+ "done": true
+}

@@ -1,0 +1,81 @@
+{
+ "rest_over_m": {
+  "a": "3*U**2/4 - U + 1",
+  "b": "1",
+  "c": "U**2/2 - U + 1",
+  "d": "9*U**2/4 - 2*U + 1"
+ },
+ "light_speed": {
+  "a": "3*U**2/4 - U + 1",
+  "b": "3*U**2/4 - U + 1",
+  "c": "9*U**2/4 - 2*U + 1",
+  "d": "9*U**2/4 - 2*U + 1"
+ },
+ "K_light": {
+  "a": 1.0,
+  "b": 1.0,
+  "c": 2.0,
+  "d": 2.0
+ },
+ "fall_over_Newton_first_order": {
+  "a": 1.0,
+  "b": 0.0,
+  "c": 1.0,
+  "d": 2.0
+ },
+ "shares_candidates": {
+  "ticks alpha / pairs (2w)^2": {
+   "series": "5*U**2/8 - 3*U/4 + 1/2",
+   "K": 0.75,
+   "exact_equals_target": false
+  },
+  "ticks-per-bit N / pairs (2w)^2": {
+   "series": "9*U**2/4 - 2*U + 1",
+   "K": 2.0,
+   "exact_equals_target": true
+  },
+  "N alone (clock only, uniform places)": {
+   "series": "U**2/2 - U + 1",
+   "K": 1.0,
+   "exact_equals_target": false
+  },
+  "1/(2w)^2 alone (ruler only)": {
+   "series": "3*U**2/4 - U + 1",
+   "K": 1.0,
+   "exact_equals_target": false
+  },
+  "alpha*omega / pairs": {
+   "series": "U**2/8 - U/4 + 1/4",
+   "K": 0.25,
+   "exact_equals_target": false
+  },
+  "alpha / (omega pairs) with pairs = (2w): length 2w": {
+   "series": "5*U**2/4 - 3*U/2 + 1",
+   "K": 1.5,
+   "exact_equals_target": false
+  },
+  "N^2 / (2w)^2": {
+   "series": "19*U**2/4 - 3*U + 1",
+   "K": 3.0,
+   "exact_equals_target": false
+  },
+  "N / (2w)^3 (a volume density of pairs)": {
+   "series": "7*U**2/2 - 5*U/2 + 1",
+   "K": 2.5,
+   "exact_equals_target": false
+  }
+ },
+ "target_series": "9*U**2/4 - 2*U + 1",
+ "gauss_self_consistent_net": {
+  "gtt": "4*s**2 - 4*s + 1",
+  "gij": "10*s**2 + 4*s + 1",
+  "beta": 0.5,
+  "gamma": 1.0
+ },
+ "gauss_flat_net_isotropic": {
+  "gtt": "2*U**2 - 2*U + 1",
+  "gij": "3*U**2/2 + 2*U + 1",
+  "beta": 1.0,
+  "gamma": 1.0
+ }
+}

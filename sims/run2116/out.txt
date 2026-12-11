@@ -1,0 +1,151 @@
+=== PRE-RUN PREDICTIONS (run2116) ===
+P1 (Part A.1): At E_infty rho, 1/M_1 = 8.5090e-4 sits within ~20% of continuous c_d^opt,
+   but NO exact G_10 eigenvalue ratio (lam0/lam8, sqrt(lam0/lam8), lam0/lam7, lam1/lam8,
+   1/cond(G10), 1/cond(Meff)) or perturbative coupling <v8|delta_G|v0>/(lam8-lam0) under
+   P_0, CR, Y, or B_0 D(m) B_0^H matches 1/M_1 within 2%.
+P2 (Part A.2): D_sch(v) nonlinearity gives nonzero K_minus / K_plus, shifting nonlinear rules
+   relative to D_5; NO strictly basis-free phase rule hits |theta-180|<1 deg with chi2_17<11
+   under PDG 2026 (where canon_vecs=180 deg gives chi2_17 ~ 10.15).
+P3 (Part B): m_nu_i ~ sqrt(e_i) (verified by scaling B0, Mss); RGE m3(1e16)/m3(Mt) ~ 1.315;
+   canonical kappa_0=3/5 seesaw at M_R=1e16 gives 1e16/M_ss^eff ~ 35..75, and NO named
+   framework constant matches 1e16/M_ss^eff within 2% (M_ss/M_GUT remains an open scale ratio).
+
+=== PART A.1: G_10 SPECTRUM, RATIOS, PERTURBATIVE COUPLINGS & c_d^opt ===
+
+[rho = 1.324717957245]  1/M_1 = 8.507870e-04
+  ev(G_10): 6.92631e-04 4.11790e-02 1.39985e+00 1.37134e+01 7.04692e+01 3.48064e+02 1.62508e+03 5.01007e+03 1.29923e+04 2.51497e+05
+  lam0/lam8              = 5.331092e-08  (ratio to 1/M_1 = 0.0001x)
+  sqrt(lam0/lam8)        = 2.308916e-04  (ratio to 1/M_1 = 0.2714x)
+  lam0/lam7              = 1.382480e-07  (ratio to 1/M_1 = 0.0002x)
+  sqrt(lam0/lam7)        = 3.718171e-04  (ratio to 1/M_1 = 0.4370x)
+  lam1/lam8              = 3.169496e-06  (ratio to 1/M_1 = 0.0037x)
+  1/cond(G10)=lam0/lam9  = 2.754036e-09  (ratio to 1/M_1 = 0.0000x)
+  1/sqrt(cond(G10))      = 5.247891e-05  (ratio to 1/M_1 = 0.0617x)
+  1/cond(Meff)           = 1.519224e-06  (ratio to 1/M_1 = 0.0018x)
+  1/cond(Meff)^2         = 2.308041e-12  (ratio to 1/M_1 = 0.0000x)
+  lam0/Tr(G10)           = 2.550584e-09  (ratio to 1/M_1 = 0.0000x)
+  cond(G_10) = 3.6310e+08, cond(M_eff) = 6.5823e+05, Tr(G_10) = 2.7156e+05
+  |<v8|P_0 (raw)          |v0>|/(lam8-lam0) = 6.770459e-07  (0.0008x 1/M_1)
+  |<v8|P_0 * lam0         |v0>|/(lam8-lam0) = 4.689433e-10  (0.0000x 1/M_1)
+  |<v8|{P_0,G10}/2        |v0>|/(lam8-lam0) = 4.398191e-03  (5.1696x 1/M_1)
+  |<v8|CR (raw)           |v0>|/(lam8-lam0) = 1.528992e-06  (0.0018x 1/M_1)
+  |<v8|CR * lam0          |v0>|/(lam8-lam0) = 1.059028e-09  (0.0000x 1/M_1)
+  |<v8|{CR,G10}/2         |v0>|/(lam8-lam0) = 9.932560e-03  (11.6746x 1/M_1)
+  |<v8|Y (-I/2)           |v0>|/(lam8-lam0) = 7.258797e-22  (0.0000x 1/M_1)
+  |<v8|diag(D(m))         |v0>|/(lam8-lam0) = 1.237581e-03  (1.4546x 1/M_1)
+  |<v8|(B0 D(m) B0^H)[:10]|v0>|/(lam8-lam0) = 5.288417e+02  (621591.1558x 1/M_1)
+  chi2_17(cd=0) = 14.6373 (max17=1.0400x) | chi2_17(1/M_1=8.5079e-04) = 10.1502 (max17=1.0400x)
+  c_d^opt (th=180) = 6.083629e-04 (0.7151x 1/M_1), chi2_17 = 9.2586
+
+[lam38 = 1.324688951068]  1/M_1 = 8.509008e-04
+  ev(G_10): 6.92856e-04 4.11827e-02 1.39982e+00 1.37131e+01 7.04598e+01 3.48049e+02 1.62491e+03 5.00978e+03 1.29923e+04 2.51460e+05
+  lam0/lam8              = 5.332818e-08  (ratio to 1/M_1 = 0.0001x)
+  sqrt(lam0/lam8)        = 2.309290e-04  (ratio to 1/M_1 = 0.2714x)
+  lam0/lam7              = 1.383007e-07  (ratio to 1/M_1 = 0.0002x)
+  sqrt(lam0/lam7)        = 3.718881e-04  (ratio to 1/M_1 = 0.4371x)
+  lam1/lam8              = 3.169775e-06  (ratio to 1/M_1 = 0.0037x)
+  1/cond(G10)=lam0/lam9  = 2.755330e-09  (ratio to 1/M_1 = 0.0000x)
+  1/sqrt(cond(G10))      = 5.249124e-05  (ratio to 1/M_1 = 0.0617x)
+  1/cond(Meff)           = 1.519625e-06  (ratio to 1/M_1 = 0.0018x)
+  1/cond(Meff)^2         = 2.309260e-12  (ratio to 1/M_1 = 0.0000x)
+  lam0/Tr(G10)           = 2.551759e-09  (ratio to 1/M_1 = 0.0000x)
+  cond(G_10) = 3.6293e+08, cond(M_eff) = 6.5806e+05, Tr(G_10) = 2.7152e+05
+  |<v8|P_0 (raw)          |v0>|/(lam8-lam0) = 6.770094e-07  (0.0008x 1/M_1)
+  |<v8|P_0 * lam0         |v0>|/(lam8-lam0) = 4.690698e-10  (0.0000x 1/M_1)
+  |<v8|{P_0,G10}/2        |v0>|/(lam8-lam0) = 4.397954e-03  (5.1686x 1/M_1)
+  |<v8|CR (raw)           |v0>|/(lam8-lam0) = 1.528907e-06  (0.0018x 1/M_1)
+  |<v8|CR * lam0          |v0>|/(lam8-lam0) = 1.059312e-09  (0.0000x 1/M_1)
+  |<v8|{CR,G10}/2         |v0>|/(lam8-lam0) = 9.932010e-03  (11.6723x 1/M_1)
+  |<v8|Y (-I/2)           |v0>|/(lam8-lam0) = 5.399780e-21  (0.0000x 1/M_1)
+  |<v8|diag(D(m))         |v0>|/(lam8-lam0) = 1.237564e-03  (1.4544x 1/M_1)
+  |<v8|(B0 D(m) B0^H)[:10]|v0>|/(lam8-lam0) = 5.287738e+02  (621428.3387x 1/M_1)
+  chi2_17(cd=0) = 15.0683 (max17=1.0400x) | chi2_17(1/M_1=8.5090e-04) = 10.5931 (max17=1.0400x)
+  c_d^opt (th=180) = 6.080455e-04 (0.7146x 1/M_1), chi2_17 = 9.6989
+
+=== PART A.2: STRICTLY BASIS-FREE (v8 -> e^{ia} v8 INVARIANT) PHASE RULES (rho) ===
+  Nonlinearity check: ||K_minus||_F / ||K_plus||_F = 0.0004 (D_sch anti-holomorphic part!)
+  D_sch only:         ||Ks_minus||_F / ||Ks_plus||_F = 0.0007
+
+  Rule                                         |    theta | |th-180| |  chi2_17 |   max17
+  --------------------------------------------------------------------------------------
+  1a. ||Y_d||_F^2 descent (Tr(Yd0^H dYd)<0)    |   89.055 |   90.945 | 178.9215 | 1.0700x
+  1b. ||Y_d||_F^2 ascent  (Tr(Yd0^H dYd)>0)    |  269.055 |   89.055 | 309.3080 | 1.1472x
+  1c. ||Y_d(vd)-Y_d0||_F min (at 1/M1)         |  216.000 |   36.000 | 107.4948 | 1.0779x
+  1d. ||Y_d(vd)-Y_d0||_F max (at 1/M1)         |  316.500 |  136.500 | 201.3046 | 1.1311x
+  2a. log|det Y_d| descent (Re Tr(Yd^-1 dYd)<0) |   69.105 |  110.895 | 155.3752 | 1.0579x
+  2b. log|det Y_d| ascent  (Re Tr(Yd^-1 dYd)>0) |  249.105 |   69.105 | 258.2657 | 1.1296x
+  3. sigma_3 (y_b) <0 (descent)                |   89.114 |   90.886 | 178.9303 | 1.0701x
+  3. sigma_3 (y_b) >0 (ascent)                 |  269.114 |   89.114 | 309.3747 | 1.1472x
+  3. sigma_2 (y_s) <0 (descent)                |  315.495 |  135.495 | 205.9536 | 1.1323x
+  3. sigma_2 (y_s) >0 (ascent)                 |  135.495 |   44.505 |  89.2079 | 1.0544x
+  3. sigma_1 (y_d) <0 (descent)                |   89.300 |   90.700 | 178.9553 | 1.0701x
+  3. sigma_1 (y_d) >0 (ascent)                 |  269.300 |   89.300 | 309.5816 | 1.1473x
+  3. sigma_3/sigma_2 (yb/ys) <0 (descent)      |  125.129 |   54.871 | 120.7630 | 1.0637x
+  3. sigma_3/sigma_2 (yb/ys) >0 (ascent)       |  305.129 |  125.129 | 250.8320 | 1.1424x
+  4a. Re Tr(D_sch0^H dD_sch) <0                |  307.839 |  127.839 | 239.7959 | 1.1401x
+  4a. Re Tr(D_sch0^H dD_sch) >0                |  127.839 |   52.161 | 112.7194 | 1.0615x
+  4b. Tr(D5_3^H D5_3(v8)) <0                   |   64.985 |  115.015 | 146.1139 | 1.0577x
+  4b. Tr(D5_3^H D5_3(v8)) >0                   |  244.985 |   64.985 | 241.9013 | 1.1244x
+  4c. D5_0[2,2]* D5_8[2,2] (|z|=0, UNDEF)      |      N/A |      N/A |      N/A |     N/A
+  4d. Re(D_sch0[2,2]* dD_sch[2,2]) <0          |  171.626 |    8.374 |  10.3191 | 1.0400x
+  4d. Re(D_sch0[2,2]* dD_sch[2,2]) >0          |  351.626 |  171.626 |  57.0873 | 1.0749x
+  5a. <v0|M_eff[:10]|v8> <0                    |  301.547 |  121.547 | 264.4141 | 1.1451x
+  5a. <v0|M_eff[:10]|v8> >0                    |  121.547 |   58.453 | 130.9756 | 1.0662x
+  5b. <v0|(B0 B0^H)[:10]|v8> <0                |   26.926 |  153.074 |  46.2256 | 1.0473x
+  5b. <v0|(B0 B0^H)[:10]|v8> >0                |  206.926 |   26.926 |  70.0524 | 1.0611x
+  5c. Tr(D5(v0) D5(v8)^H) <0                   |  148.562 |   31.438 |  50.6476 | 1.0400x
+  5c. Tr(D5(v0) D5(v8)^H) >0                   |  328.562 |  148.562 | 144.7220 | 1.1148x
+  6a. canon_vecs (-v8, v8[7]>0, coord)         |  180.000 |    0.000 |  10.1502 | 1.0400x
+  6b. k=7 ('3','4') rel v0[7] (-)              |  312.644 |  132.644 | 218.9242 | 1.1354x
+  6c. arg(det Yd) min shift (<0)               |  159.100 |   20.900 |  26.0685 | 1.0400x
+  6c. arg(det Yd) max shift (>0)               |  339.100 |  159.100 |  99.0297 | 1.0977x
+  6c. arg(det Yd) zero-shift A                 |   69.100 |  110.900 | 155.3647 | 1.0579x
+  6c. arg(det Yd) zero-shift B                 |  249.100 |   69.100 | 258.2468 | 1.1296x
+  6d. delta_CKM min                            |  191.000 |   11.000 |  23.8034 | 1.0400x
+  6d. delta_CKM max                            |    4.000 |  176.000 |  34.5137 | 1.0510x
+  6e. chi2_17 sweep min (empirical)            |  176.000 |    4.000 |   9.1157 | 1.0400x
+
+=== PART B: ZERO-PARAMETER NEUTRINO ABSOLUTE MASS SCALE M_ss ===
+Scaling verified: B0->2.7B0, Mss->1.9Mss => sqrt(e_i) scales as a^2/b = 3.836842 (err=4.30e-12)
+  Therefore m_nu_i = (mu_D^2 / M_R) * sqrt(e_i)  (NOT 1/sqrt(e_i)).
+
+[rho] G_nu eigenvalues (e1, e2, e3) = (7.099597e-04, 4.829711e-02, 1.602243e+00)
+  sqrt(e1, e2, e3) [M_eff singular-scale] = (2.664507e-02, 2.197660e-01, 1.265797e+00)
+  Top 3 sv(M_eff) = (1.242018e+04, 4.034733e+03, 3.672039e+03) | min sv(M_eff) = 1.886903e-02
+
+[lam38] G_nu eigenvalues (e1, e2, e3) = (7.101887e-04, 4.830082e-02, 1.602190e+00)
+  sqrt(e1, e2, e3) [M_eff singular-scale] = (2.664937e-02, 2.197745e-01, 1.265776e+00)
+  Top 3 sv(M_eff) = (1.241893e+04, 4.034344e+03, 3.671521e+03) | min sv(M_eff) = 1.887211e-02
+
+PDG 2026 Neutrino Targets: dm2_32(NO)=2.44480e-03, dm2_21=7.5964e-05, dm2_31=2.52076e-03 eV^2
+  m_3(M_t) = 50.2074 meV | 2L-SM RGE m_3(10^16)/m_3(M_t) = 1.314445 | m_3(10^16) = 65.9949 meV
+
+Raw Seesaw at M_R = 1e16 GeV (rho, sqrt(e3) = 1.265797e+00, target m_3(10^16) = 65.9949 meV):
+  (i) Weinberg v_H^2/(2 M_R) = v_ew^2/M_R              : m3_raw=   3.8369 meV | Mss_eff=5.8139e+14 GeV | 1e16/Mss= 17.200 | Mss/1e16=0.05814
+  (ii) kappa_0=3/5: (k0 v_H)^2/(2 M_R) = (k0 v_ew)^2/M_R: m3_raw=   1.3813 meV | Mss_eff=2.0930e+14 GeV | 1e16/Mss= 47.778 | Mss/1e16=0.02093
+  (ii') kappa_0=3/5 w/ extra /2: (k0 v_ew)^2/(2 M_R)   : m3_raw=   0.6906 meV | Mss_eff=1.0465e+14 GeV | 1e16/Mss= 95.556 | Mss/1e16=0.01047
+  (iii) up-type k0*pi: (k0*pi*v_ew)^2 / M_R            : m3_raw=  13.6327 meV | Mss_eff=2.0657e+15 GeV | 1e16/Mss=  4.841 | Mss/1e16=0.20657
+  (iii') up-type w/ /2: (k0*pi*v_ew)^2 / (2 M_R)       : m3_raw=   6.8164 meV | Mss_eff=1.0329e+15 GeV | 1e16/Mss=  9.682 | Mss/1e16=0.10329
+
+Comparison of 10^16 / M_ss^eff = 47.7780 (canonical kappa_0=3/5) vs named framework constants:
+  1/alpha_2          =     45.6036  (rel diff =   -4.55%)
+  1/alpha_3          =     45.0209  (rel diff =   -5.77%)
+  rho^14             =     51.2540  (rel diff =   +7.28%)
+  1/alpha_GUT(avg)   =     42.4631  (rel diff =  -11.12%)
+  rho^13             =     38.6905  (rel diff =  -19.02%)
+  1/alpha_1          =     37.7223  (rel diff =  -21.05%)
+  D(25)              =     34.3215  (rel diff =  -28.16%)
+  rho^12             =     29.2066  (rel diff =  -38.87%)
+  rho^15             =     67.8971  (rel diff =  +42.11%)
+  M_2                =     21.1886  (rel diff =  -55.65%)
+  2*pi^2             =     19.7392  (rel diff =  -58.69%)
+  B                  =     10.0241  (rel diff =  -79.02%)
+  rho^8              =      9.4839  (rel diff =  -80.15%)
+  rho^16             =     89.9445  (rel diff =  +88.26%)
+  rho^4              =      3.0796  (rel diff =  -93.55%)
+  dim(E8)=248        =    248.0000  (rel diff = +419.07%)
+  4*pi/alpha_GUT     =    533.6074  (rel diff = +1016.85%)
+  M_1                =   1175.3823  (rel diff = +2360.09%)
+  D(38)              =   1324.5185  (rel diff = +2672.23%)
+
+Saved results.json | Runtime: 0.24s

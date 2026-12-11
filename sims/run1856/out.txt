@@ -1,0 +1,288 @@
+tick-frame colour classes over 240 roots: {'3': 81, '3b': 81, '1': 72, '8': 6} ; old-label colour classes: {'8': 6, '1': 72, '3b': 81, '3': 81}
+
+== 3. colour under the tick (exact)
+y_i(W alpha) = y_(i-1)(alpha) for all 240 roots (W permutes the colour objects c0 -> c1 -> c2 -> c0, so colour index c -> c+1): True
+triality (3 p_0 mod 3) constant under W on all 240: True ; class (3,3b,1,8) constant under W: True
+f mod 3 versus triality: f = +t: True  f = -t: False ; counts of (tri, f mod 3): {(1, 1): 81, (2, 2): 81, (0, 0): 78}
+old labels: (a+2b mod 3) versus f mod 3 counts: {(0, 1): 27, (0, 2): 27, (0, 0): 24, (2, 2): 27, (2, 1): 27, (2, 0): 27, (1, 0): 27, (1, 2): 27, (1, 1): 27} ; old triality versus tick triality: {(0, 1): 27, (0, 2): 27, (0, 0): 24, (2, 2): 27, (2, 1): 27, (2, 0): 27, (1, 0): 27, (1, 2): 27, (1, 1): 27}
+tick frame: class vs (3 | f): {('3', False): 81, ('3b', False): 81, ('1', True): 72, ('8', True): 6}
+old labels: class vs (3 | f): {('8', False): 6, ('1', True): 24, ('3b', False): 54, ('3b', True): 27, ('3', True): 27, ('3', False): 54, ('1', False): 48}
+ring length, colour class (tick): [(2, '1'), (3, '8'), (5, '1'), (6, '3'), (6, '3b'), (10, '1'), (15, '3'), (15, '3b'), (30, '3'), (30, '3b')]
+coloured rings: colour index along ticks 0..5, visits in 30 ticks, strictly cyclic: {0: ([2, 0, 1, 2, 0, 1], {2: 10, 0: 10, 1: 10}, True), 1: ([2, 0, 1, 2, 0, 1], {2: 10, 0: 10, 1: 10}, True), 4: ([1, 2, 0, 1, 2, 0], {1: 10, 2: 10, 0: 10}, True), 5: ([1, 2, 0, 1, 2, 0], {1: 10, 2: 10, 0: 10}, True), 6: ([1, 2, 0, 1, 2, 0], {1: 10, 2: 10, 0: 10}, True), 7: ([0, 1, 2, 0, 1, 2], {0: 10, 1: 10, 2: 10}, True), 10: ([1, 2, 0, 1, 2, 0], {1: 10, 2: 10, 0: 10}, True), 11: ([2, 0, 1, 2, 0, 1], {2: 10, 0: 10, 1: 10}, True), 13: ([0, 1, 2, 0, 1, 2], {0: 10, 1: 10, 2: 10}, True), 14: ([0, 1, 2, 0, 1, 2], {0: 10, 1: 10, 2: 10}, True)}
+octet rings (weights y): {20: [(np.int64(-1), np.int64(1), np.int64(0)), (np.int64(0), np.int64(-1), np.int64(1)), (np.int64(1), np.int64(0), np.int64(-1))], 21: [(np.int64(1), np.int64(-1), np.int64(0)), (np.int64(0), np.int64(1), np.int64(-1)), (np.int64(-1), np.int64(0), np.int64(1))]}
+tick operator U (four-link) spectrum invariant under omega -> omega + 2 pi/3, by ring (L, invariant): {0: (15, np.True_), 1: (15, np.True_), 2: (10, np.False_), 3: (10, np.False_), 4: (15, np.True_), 5: (15, np.True_), 6: (30, np.True_), 7: (30, np.True_), 8: (5, np.False_), 9: (5, np.False_), 10: (15, np.True_), 11: (15, np.True_), 12: (5, np.False_), 13: (6, np.True_), 14: (6, np.True_), 15: (5, np.False_), 16: (10, np.False_), 17: (5, np.False_), 18: (10, np.False_), 19: (5, np.False_), 20: (3, np.True_), 21: (3, np.True_), 22: (2, np.False_)}
+   invariant exactly for the rings with 3 | L: True
+
+== 1. the 23 rings (combined step: three branches |f|/30, one branch |A-B|/30 of light, CRY-1026; recomputed here)
+ring  0 L=15 f= -2 (A,B)=(   1,  1) v3=0.0667 v1=0.0000 resid=5.3e-07 tick-frame         dbar col  3 tri 1 | old colour {'8': 2, '3b': 5, '3': 5, '1': 3}
+ring  1 L=15 f=  2 (A,B)=(  -1, -1) v3=0.0667 v1=0.0000 resid=5.3e-07 tick-frame          d^c col 3b tri 2 | old colour {'8': 2, '3': 5, '3b': 5, '1': 3}
+ring  2 L=10 f= -3 (A,B)=(  -6,  9) v3=0.1000 v1=0.5000 resid=1.9e-05 tick-frame            L col  1 tri 0 | old colour {'1': 2, '3b': 4, '3': 4}
+ring  3 L=10 f=  3 (A,B)=(   6, -9) v3=0.1000 v1=0.5000 resid=1.9e-05 tick-frame         Lbar col  1 tri 0 | old colour {'1': 2, '3': 4, '3b': 4}
+ring  4 L=15 f= -4 (A,B)=(   2,  2) v3=0.1333 v1=0.0000 resid=1.7e-07 tick-frame          u^c col 3b tri 2 | old colour {'8': 1, '3b': 5, '3': 5, '1': 4}
+ring  5 L=15 f=  4 (A,B)=(  -2, -2) v3=0.1333 v1=0.0000 resid=1.7e-07 tick-frame      ubar(u) col  3 tri 1 | old colour {'8': 1, '3': 5, '3b': 5, '1': 4}
+ring  6 L=30 f= -1 (A,B)=(  -7,  8) v3=0.0333 v1=0.5000 resid=6.5e-06 tick-frame         Qbar col 3b tri 2 | old colour {'3b': 10, '3': 10, '1': 10}
+ring  7 L=30 f=  1 (A,B)=(  -8,  7) v3=0.0333 v1=0.5000 resid=6.5e-06 tick-frame            Q col  3 tri 1 | old colour {'3b': 10, '1': 10, '3': 10}
+ring  8 L= 5 f=  6 (A,B)=(  -3, -3) v3=0.2000 v1=0.0000 resid=4.4e-08 tick-frame          e^c col  1 tri 0 | old colour {'3b': 2, '3': 2, '1': 1}
+ring  9 L= 5 f= -6 (A,B)=(   3,  3) v3=0.2000 v1=0.0000 resid=4.4e-08 tick-frame         ebar col  1 tri 0 | old colour {'3': 2, '3b': 2, '1': 1}
+ring 10 L=15 f=  2 (A,B)=(  -1, -1) v3=0.0667 v1=0.0000 resid=5.3e-07 tick-frame          d^c col 3b tri 2 | old colour {'3': 5, '3b': 5, '1': 5}
+ring 11 L=15 f= -2 (A,B)=(   1,  1) v3=0.0667 v1=0.0000 resid=5.3e-07 tick-frame         dbar col  3 tri 1 | old colour {'3b': 5, '3': 5, '1': 5}
+ring 12 L= 5 f=  0 (A,B)=(   0,  0) v3=0.0000 v1=0.0000 resid=2.3e-04 tick-frame nu^c/singlet col  1 tri 0 | old colour {'3b': 4, '3': 1}
+ring 13 L= 6 f=  5 (A,B)=(   5,-10) v3=0.1667 v1=0.5000 resid=3.2e-05 tick-frame            X col 3b tri 2 | old colour {'3b': 2, '1': 2, '3': 2}
+ring 14 L= 6 f= -5 (A,B)=(  -5, 10) v3=0.1667 v1=0.5000 resid=3.2e-05 tick-frame            X col  3 tri 1 | old colour {'3': 2, '1': 2, '3b': 2}
+ring 15 L= 5 f=  0 (A,B)=(   0,  0) v3=0.0000 v1=0.0000 resid=2.3e-04 tick-frame nu^c/singlet col  1 tri 0 | old colour {'3': 4, '3b': 1}
+ring 16 L=10 f=  3 (A,B)=(  -9,  6) v3=0.1000 v1=0.5000 resid=1.9e-05 tick-frame         Lbar col  1 tri 0 | old colour {'1': 6, '3': 2, '3b': 2}
+ring 17 L= 5 f=  0 (A,B)=(   0,  0) v3=0.0000 v1=0.0000 resid=2.3e-04 tick-frame nu^c/singlet col  1 tri 0 | old colour {'3': 3, '1': 2}
+ring 18 L=10 f= -3 (A,B)=(  -6,  9) v3=0.1000 v1=0.5000 resid=1.9e-05 tick-frame            L col  1 tri 0 | old colour {'3b': 2, '3': 2, '1': 6}
+ring 19 L= 5 f=  0 (A,B)=(   0,  0) v3=0.0000 v1=0.0000 resid=2.3e-04 tick-frame nu^c/singlet col  1 tri 0 | old colour {'3b': 3, '1': 2}
+ring 20 L= 3 f=  0 (A,B)=(   0,  0) v3=0.0000 v1=0.0000 resid=3.8e-04 tick-frame        gluon col  8 tri 0 | old colour {'3': 3}
+ring 21 L= 3 f=  0 (A,B)=(   0,  0) v3=0.0000 v1=0.0000 resid=3.8e-04 tick-frame        gluon col  8 tri 0 | old colour {'3b': 3}
+ring 22 L= 2 f=  0 (A,B)=( -15, 15) v3=0.0000 v1=1.0000 resid=5.6e-08 tick-frame            W col  1 tri 0 | old colour {'1': 2}
+max residual of branch law: 0.0003849000939158643
+
+speed by tick-frame colour class (rings: |f|, v1 values):
+  class 1: |f| values [0, 3, 6]; kinds ['L', 'Lbar', 'W', 'e^c', 'ebar', 'nu^c/singlet']; v3 = |f|/30 values [0.0, 0.1, 0.2]; v1 values [0.0, 0.5, 1.0]; roots 72
+  class 3: |f| values [1, 2, 4, 5]; kinds ['Q', 'X', 'dbar', 'ubar(u)']; v3 = |f|/30 values [0.0333, 0.0667, 0.1333, 0.1667]; v1 values [0.0, 0.5]; roots 81
+  class 3b: |f| values [1, 2, 4, 5]; kinds ['Qbar', 'X', 'd^c', 'u^c']; v3 = |f|/30 values [0.0333, 0.0667, 0.1333, 0.1667]; v1 values [0.0, 0.5]; roots 81
+  class 8: |f| values [0]; kinds ['gluon']; v3 = |f|/30 values [0.0]; v1 values [0.0]; roots 6
+  at rest at first order (v3 = v1 = 0): [(12, 'nu^c/singlet', '1', 5), (15, 'nu^c/singlet', '1', 5), (17, 'nu^c/singlet', '1', 5), (19, 'nu^c/singlet', '1', 5), (20, 'gluon', '8', 3), (21, 'gluon', '8', 3)] ; f = 0 but one branch at light: [(22, 'W', '1', 2, 1.0)]
+  singlet |f| in multiples of 3 (speed multiples of 0.1 of light): True ; triplet/antitriplet |f| not multiples of 3: True
+  quark-kind rings v3:  [0.0333, 0.0667, 0.1333, 0.1667] ; lepton/singlet-kind v3: [0.0, 0.1, 0.2]
+
+old labels: speed v3 = |f|/30 by old colour class of each root (roots):
+  old class 1: 72 roots; |f| counts {0: 6, 1: 20, 2: 16, 3: 16, 4: 8, 5: 4, 6: 2}; at rest (f = 0 and ring has A=B=0): 4 ; f=0 with A=-B!=0: 2
+  old class 3: 81 roots; |f| counts {0: 11, 1: 20, 2: 20, 3: 12, 4: 10, 5: 4, 6: 4}; at rest (f = 0 and ring has A=B=0): 11 ; f=0 with A=-B!=0: 0
+  old class 3b: 81 roots; |f| counts {0: 11, 1: 20, 2: 20, 3: 12, 4: 10, 5: 4, 6: 4}; at rest (f = 0 and ring has A=B=0): 11 ; f=0 with A=-B!=0: 0
+  old class 8: 6 roots; |f| counts {2: 4, 4: 2}; at rest (f = 0 and ring has A=B=0): 0 ; f=0 with A=-B!=0: 0
+  old-label 'gluon' class (cls == gluon): 6 roots; their f: {-2: 2, 2: 2, -4: 1, 4: 1} ; old colour octet roots, f histogram: {-4: 1, -2: 2, 2: 2, 4: 1}
+  the 26 rest roots (f = 0, A = B = 0): old colour classes {'3b': 11, '3': 11, '1': 4} ; old cls {'other_triplet_or_10_6': 8, 'matter(-d^c[-1])': 1, 'matter(-d[-1])': 1, 'matter(d[1])': 1, 'matter(d^c[1])': 1, 'Higgs_10_6': 2, 'matter(-u^c[-2])': 1, 'matter(-u[-2])': 1, 'matter(u[2])': 1, 'matter(u^c[2])': 1, 'matter(u^c[4])': 1, 'matter(nu[4])': 1, 'matter(-d^c[-3])': 1, 'matter(-d[-3])': 1, 'matter(d[3])': 1, 'matter(d^c[3])': 1, 'matter(-nu[-4])': 1, 'matter(-u^c[-4])': 1}
+  the 28 f = 0 roots in old labels, by old colour: {'3b': 11, '3': 11, '1': 6}
+
+== 2. composites: label sum sigma; gain sequence is linear in the label (exact, checked on random pairs)
+g_t(a+b) = g_t(a) + g_t(b), f additive: True
+triplet roots per colour: {0: 27, 1: 27, 2: 27} ; antitriplet: {0: 27, 1: 27, 2: 27}
+
+-- baryon-like, every kind (triplet roots, colours 0,1,2 once each); colour-neutral in the tick's frame (3 p_0-sum: triality 0, A2 part zero)
+  Q Q Q (three colours of the doublet-quark kind, any T3 / generation): 1000 triples
+    sigma root, f=3, (A,B)=(6, -9), seq=root -> 180 triples; example kinds Q,Q,Q; seq match [(3, 'Lbar')]
+    sigma norm4, f=3, (A,B)=(6, -9), seq=none -> 180 triples; example kinds Q,Q,Q; seq match None
+    sigma norm4, f=3, (A,B)=(-9, 6), seq=none -> 180 triples; example kinds Q,Q,Q; seq match None
+    sigma root, f=3, (A,B)=(-9, 6), seq=root -> 180 triples; example kinds Q,Q,Q; seq match [(3, 'Lbar')]
+    sigma norm6, f=3, (A,B)=(-24, 21), seq=none -> 60 triples; example kinds Q,Q,Q; seq match None
+    sigma norm8, f=3, (A,B)=(-24, 21), seq=none -> 60 triples; example kinds Q,Q,Q; seq match None
+    sigma norm8, f=3, (A,B)=(21, -24), seq=none -> 60 triples; example kinds Q,Q,Q; seq match None
+    sigma norm6, f=3, (A,B)=(21, -24), seq=none -> 60 triples; example kinds Q,Q,Q; seq match None
+    sigma norm8, f=3, (A,B)=(-9, 6), seq=none -> 15 triples; example kinds Q,Q,Q; seq match None
+    sigma norm8, f=3, (A,B)=(6, -9), seq=none -> 15 triples; example kinds Q,Q,Q; seq match None
+    sigma norm12, f=3, (A,B)=(-24, 21), seq=none -> 5 triples; example kinds Q,Q,Q; seq match None
+    sigma norm12, f=3, (A,B)=(21, -24), seq=none -> 5 triples; example kinds Q,Q,Q; seq match None
+  a + Wa + W^2 a for the 30 Q roots (the three colours of one ring position class):  {('root', 3, (-9, 6), True): 15, ('root', 3, (6, -9), True): 15}
+  all triplet kinds: 19683 triples
+    sigma root, f=0, (A,B)=(0, 0), seq=root -> 1800 triples; example kinds dbar,ubar(u),dbar; seq match [(12, 'nu^c/singlet')]
+    sigma root, f=3, (A,B)=(6, -9), seq=root -> 900 triples; example kinds dbar,ubar(u),Q; seq match [(3, 'Lbar')]
+    sigma root, f=-3, (A,B)=(9, -6), seq=root -> 900 triples; example kinds dbar,ubar(u),X; seq match [(2, 'L')]
+    sigma root, f=3, (A,B)=(-9, 6), seq=root -> 900 triples; example kinds dbar,ubar(u),Q; seq match [(3, 'Lbar')]
+    sigma root, f=-3, (A,B)=(-6, 9), seq=root -> 900 triples; example kinds dbar,ubar(u),X; seq match [(2, 'L')]
+    sigma norm4, f=6, (A,B)=(-3, -3), seq=none -> 810 triples; example kinds dbar,ubar(u),ubar(u); seq match None
+    sigma norm4, f=0, (A,B)=(0, 0), seq=none -> 810 triples; example kinds dbar,ubar(u),dbar; seq match None
+    sigma norm4, f=-6, (A,B)=(3, 3), seq=none -> 810 triples; example kinds dbar,dbar,dbar; seq match None
+    sigma norm4, f=3, (A,B)=(6, -9), seq=none -> 675 triples; example kinds dbar,ubar(u),Q; seq match None
+    sigma norm4, f=3, (A,B)=(-9, 6), seq=none -> 675 triples; example kinds dbar,ubar(u),Q; seq match None
+    sigma norm4, f=-3, (A,B)=(9, -6), seq=none -> 675 triples; example kinds dbar,dbar,Q; seq match None
+    sigma norm4, f=-3, (A,B)=(-6, 9), seq=none -> 675 triples; example kinds dbar,dbar,Q; seq match None
+    sigma norm4, f=0, (A,B)=(15, -15), seq=none -> 540 triples; example kinds dbar,Q,Q; seq match None
+    sigma norm4, f=0, (A,B)=(-15, 15), seq=none -> 540 triples; example kinds dbar,Q,Q; seq match None
+    sigma root, f=6, (A,B)=(-3, -3), seq=root -> 450 triples; example kinds dbar,ubar(u),ubar(u); seq match [(8, 'e^c')]
+    sigma root, f=-6, (A,B)=(3, 3), seq=root -> 450 triples; example kinds dbar,dbar,dbar; seq match [(9, 'ebar')]
+    sigma norm6, f=-3, (A,B)=(9, -6), seq=none -> 360 triples; example kinds dbar,dbar,Q; seq match None
+    sigma norm6, f=-3, (A,B)=(-6, 9), seq=none -> 360 triples; example kinds dbar,dbar,Q; seq match None
+    sigma norm6, f=0, (A,B)=(0, 0), seq=none -> 360 triples; example kinds dbar,dbar,ubar(u); seq match None
+    sigma norm6, f=3, (A,B)=(6, -9), seq=none -> 360 triples; example kinds dbar,Q,ubar(u); seq match None
+    sigma norm6, f=3, (A,B)=(-9, 6), seq=none -> 360 triples; example kinds dbar,ubar(u),Q; seq match None
+    sigma zero, f=0, (A,B)=(0, 0), seq=none -> 270 triples; example kinds dbar,ubar(u),dbar; seq match None
+    sigma norm6, f=-6, (A,B)=(3, 3), seq=none -> 180 triples; example kinds dbar,dbar,dbar; seq match None
+    sigma norm6, f=-9, (A,B)=(12, -3), seq=none -> 180 triples; example kinds dbar,dbar,X; seq match None
+    sigma norm8, f=-6, (A,B)=(3, 3), seq=none -> 180 triples; example kinds dbar,dbar,dbar; seq match None
+    sigma norm6, f=-9, (A,B)=(-3, 12), seq=none -> 180 triples; example kinds dbar,dbar,X; seq match None
+    sigma norm6, f=0, (A,B)=(15, -15), seq=none -> 180 triples; example kinds dbar,Q,Q; seq match None
+    sigma norm6, f=-6, (A,B)=(18, -12), seq=none -> 180 triples; example kinds dbar,Q,X; seq match None
+    sigma norm6, f=6, (A,B)=(-3, -3), seq=none -> 180 triples; example kinds dbar,ubar(u),ubar(u); seq match None
+    sigma norm6, f=0, (A,B)=(-15, 15), seq=none -> 180 triples; example kinds dbar,Q,Q; seq match None
+    sigma norm6, f=-6, (A,B)=(-12, 18), seq=none -> 180 triples; example kinds dbar,Q,X; seq match None
+    sigma norm6, f=9, (A,B)=(-12, 3), seq=none -> 180 triples; example kinds Q,ubar(u),ubar(u); seq match None
+    sigma norm6, f=6, (A,B)=(-18, 12), seq=none -> 180 triples; example kinds Q,ubar(u),Q; seq match None
+    sigma norm6, f=9, (A,B)=(3, -12), seq=none -> 180 triples; example kinds ubar(u),ubar(u),Q; seq match None
+    sigma norm6, f=6, (A,B)=(12, -18), seq=none -> 180 triples; example kinds ubar(u),Q,Q; seq match None
+    sigma norm4, f=-9, (A,B)=(12, -3), seq=none -> 135 triples; example kinds dbar,dbar,X; seq match None
+    sigma norm4, f=-9, (A,B)=(-3, 12), seq=none -> 135 triples; example kinds dbar,dbar,X; seq match None
+    sigma norm4, f=-6, (A,B)=(-12, 18), seq=none -> 135 triples; example kinds dbar,Q,X; seq match None
+    sigma norm4, f=-6, (A,B)=(18, -12), seq=none -> 135 triples; example kinds dbar,Q,X; seq match None
+    sigma norm4, f=9, (A,B)=(-12, 3), seq=none -> 135 triples; example kinds Q,ubar(u),ubar(u); seq match None
+    sigma norm4, f=6, (A,B)=(-18, 12), seq=none -> 135 triples; example kinds Q,ubar(u),Q; seq match None
+    sigma norm4, f=9, (A,B)=(3, -12), seq=none -> 135 triples; example kinds ubar(u),ubar(u),Q; seq match None
+    sigma norm4, f=6, (A,B)=(12, -18), seq=none -> 135 triples; example kinds ubar(u),Q,Q; seq match None
+    sigma norm8, f=0, (A,B)=(15, -15), seq=none -> 90 triples; example kinds dbar,Q,Q; seq match None
+    sigma norm8, f=-3, (A,B)=(9, -6), seq=none -> 90 triples; example kinds dbar,Q,dbar; seq match None
+    sigma root, f=0, (A,B)=(-15, 15), seq=root -> 90 triples; example kinds dbar,Q,Q; seq match [(22, 'W')]
+    sigma norm8, f=0, (A,B)=(-15, 15), seq=none -> 90 triples; example kinds dbar,Q,Q; seq match None
+    sigma norm8, f=-3, (A,B)=(-6, 9), seq=none -> 90 triples; example kinds dbar,Q,dbar; seq match None
+    sigma root, f=0, (A,B)=(15, -15), seq=root -> 90 triples; example kinds dbar,Q,Q; seq match [(22, 'W')]
+    sigma norm8, f=6, (A,B)=(-3, -3), seq=none -> 60 triples; example kinds dbar,ubar(u),ubar(u); seq match None
+    sigma norm8, f=0, (A,B)=(0, 0), seq=none -> 60 triples; example kinds dbar,ubar(u),dbar; seq match None
+    sigma norm6, f=-12, (A,B)=(6, 6), seq=none -> 60 triples; example kinds dbar,X,X; seq match None
+    sigma norm8, f=9, (A,B)=(-12, 3), seq=none -> 60 triples; example kinds Q,ubar(u),ubar(u); seq match None
+    sigma norm8, f=6, (A,B)=(-18, 12), seq=none -> 60 triples; example kinds Q,ubar(u),Q; seq match None
+    sigma norm6, f=3, (A,B)=(-24, 21), seq=none -> 60 triples; example kinds Q,Q,Q; seq match None
+    sigma norm8, f=3, (A,B)=(-24, 21), seq=none -> 60 triples; example kinds Q,Q,Q; seq match None
+    sigma norm6, f=-3, (A,B)=(-21, 24), seq=none -> 60 triples; example kinds Q,Q,X; seq match None
+    sigma norm6, f=12, (A,B)=(-6, -6), seq=none -> 60 triples; example kinds ubar(u),ubar(u),ubar(u); seq match None
+    sigma norm8, f=12, (A,B)=(-6, -6), seq=none -> 60 triples; example kinds ubar(u),ubar(u),ubar(u); seq match None
+    sigma norm8, f=6, (A,B)=(12, -18), seq=none -> 60 triples; example kinds ubar(u),Q,Q; seq match None
+    sigma norm8, f=9, (A,B)=(3, -12), seq=none -> 60 triples; example kinds ubar(u),Q,ubar(u); seq match None
+    sigma norm8, f=3, (A,B)=(21, -24), seq=none -> 60 triples; example kinds Q,Q,Q; seq match None
+    sigma norm6, f=3, (A,B)=(21, -24), seq=none -> 60 triples; example kinds Q,Q,Q; seq match None
+    sigma norm6, f=-3, (A,B)=(24, -21), seq=none -> 60 triples; example kinds Q,Q,X; seq match None
+    sigma norm8, f=-9, (A,B)=(12, -3), seq=none -> 30 triples; example kinds dbar,dbar,X; seq match None
+    sigma norm8, f=-9, (A,B)=(-3, 12), seq=none -> 30 triples; example kinds dbar,dbar,X; seq match None
+    sigma norm8, f=-12, (A,B)=(-9, 21), seq=none -> 30 triples; example kinds dbar,X,X; seq match None
+    sigma norm8, f=-12, (A,B)=(21, -9), seq=none -> 30 triples; example kinds dbar,X,X; seq match None
+    sigma norm8, f=3, (A,B)=(-9, 6), seq=none -> 15 triples; example kinds Q,Q,Q; seq match None
+    sigma norm8, f=-3, (A,B)=(-21, 24), seq=none -> 15 triples; example kinds Q,Q,X; seq match None
+    sigma norm8, f=-9, (A,B)=(-18, 27), seq=none -> 15 triples; example kinds Q,X,X; seq match None
+    sigma norm8, f=3, (A,B)=(6, -9), seq=none -> 15 triples; example kinds Q,Q,Q; seq match None
+    sigma norm8, f=-3, (A,B)=(24, -21), seq=none -> 15 triples; example kinds Q,Q,X; seq match None
+    sigma norm8, f=-9, (A,B)=(27, -18), seq=none -> 15 triples; example kinds Q,X,X; seq match None
+    sigma norm12, f=-6, (A,B)=(3, 3), seq=none -> 10 triples; example kinds dbar,dbar,dbar; seq match None
+    sigma norm12, f=3, (A,B)=(-24, 21), seq=none -> 5 triples; example kinds Q,Q,Q; seq match None
+    sigma norm12, f=12, (A,B)=(-6, -6), seq=none -> 5 triples; example kinds ubar(u),ubar(u),ubar(u); seq match None
+    sigma norm12, f=3, (A,B)=(21, -24), seq=none -> 5 triples; example kinds Q,Q,Q; seq match None
+    sigma norm8, f=-15, (A,B)=(0, 15), seq=none -> 3 triples; example kinds X,X,X; seq match None
+    sigma norm8, f=-15, (A,B)=(15, 0), seq=none -> 3 triples; example kinds X,X,X; seq match None
+    sigma norm12, f=-15, (A,B)=(-15, 30), seq=none -> 1 triples; example kinds X,X,X; seq match None
+    sigma norm12, f=-15, (A,B)=(30, -15), seq=none -> 1 triples; example kinds X,X,X; seq match None
+  all-triplet triples: f(sigma) mod 3 values: {0: 19683}
+  lepton doublet rings: [2, 3, 16, 18] with (f,A,B): [(-3, -6, 9), (3, 6, -9), (3, -9, 6), (-3, -6, 9)]
+
+-- meson-like: triplet a + antitriplet b
+  sigma   norm4       colour 8 f= -6 (A,B)=(3, 3) seq=none -> 180 pairs; e.g. dbar + u^c ; seq match None
+  sigma   norm4       colour 8 f= -3 (A,B)=(9, -6) seq=none -> 360 pairs; e.g. dbar + Qbar ; seq match None
+  sigma   norm4       colour 8 f= -3 (A,B)=(-6, 9) seq=none -> 360 pairs; e.g. dbar + Qbar ; seq match None
+  sigma   norm4       colour 8 f=  0 (A,B)=(0, 0) seq=none -> 720 pairs; e.g. dbar + d^c ; seq match None
+  sigma   norm4       colour 8 f=  0 (A,B)=(-15, 15) seq=none -> 36 pairs; e.g. Q + Qbar ; seq match None
+  sigma   norm4       colour 8 f=  0 (A,B)=(15, -15) seq=none -> 36 pairs; e.g. Q + Qbar ; seq match None
+  sigma   norm4       colour 8 f=  3 (A,B)=(6, -9) seq=none -> 360 pairs; e.g. dbar + X ; seq match None
+  sigma   norm4       colour 8 f=  3 (A,B)=(-9, 6) seq=none -> 360 pairs; e.g. dbar + X ; seq match None
+  sigma   norm4       colour 8 f=  6 (A,B)=(-3, -3) seq=none -> 180 pairs; e.g. ubar(u) + d^c ; seq match None
+  sigma   norm6       colour 8 f= -9 (A,B)=(-3, 12) seq=none -> 30 pairs; e.g. X + u^c ; seq match None
+  sigma   norm6       colour 8 f= -9 (A,B)=(12, -3) seq=none -> 30 pairs; e.g. X + u^c ; seq match None
+  sigma   norm6       colour 8 f= -6 (A,B)=(3, 3) seq=none -> 180 pairs; e.g. dbar + u^c ; seq match None
+  sigma   norm6       colour 8 f= -6 (A,B)=(-12, 18) seq=none -> 30 pairs; e.g. X + Qbar ; seq match None
+  sigma   norm6       colour 8 f= -6 (A,B)=(18, -12) seq=none -> 30 pairs; e.g. X + Qbar ; seq match None
+  sigma   norm6       colour 8 f= -3 (A,B)=(-6, 9) seq=none -> 150 pairs; e.g. dbar + Qbar ; seq match None
+  sigma   norm6       colour 8 f= -3 (A,B)=(9, -6) seq=none -> 150 pairs; e.g. dbar + Qbar ; seq match None
+  sigma   norm6       colour 8 f=  0 (A,B)=(0, 0) seq=none -> 180 pairs; e.g. dbar + d^c ; seq match None
+  sigma   norm6       colour 8 f=  0 (A,B)=(-15, 15) seq=none -> 120 pairs; e.g. Q + Qbar ; seq match None
+  sigma   norm6       colour 8 f=  0 (A,B)=(15, -15) seq=none -> 120 pairs; e.g. Q + Qbar ; seq match None
+  sigma   norm6       colour 8 f=  3 (A,B)=(-9, 6) seq=none -> 150 pairs; e.g. ubar(u) + Qbar ; seq match None
+  sigma   norm6       colour 8 f=  3 (A,B)=(6, -9) seq=none -> 150 pairs; e.g. ubar(u) + Qbar ; seq match None
+  sigma   norm6       colour 8 f=  6 (A,B)=(-3, -3) seq=none -> 180 pairs; e.g. ubar(u) + d^c ; seq match None
+  sigma   norm6       colour 8 f=  6 (A,B)=(-18, 12) seq=none -> 30 pairs; e.g. Q + X ; seq match None
+  sigma   norm6       colour 8 f=  6 (A,B)=(12, -18) seq=none -> 30 pairs; e.g. Q + X ; seq match None
+  sigma   norm6       colour 8 f=  9 (A,B)=(3, -12) seq=none -> 30 pairs; e.g. ubar(u) + X ; seq match None
+  sigma   norm6       colour 8 f=  9 (A,B)=(-12, 3) seq=none -> 30 pairs; e.g. ubar(u) + X ; seq match None
+  sigma    root       colour 8 f=  0 (A,B)=(0, 0) seq=root -> 162 pairs; e.g. dbar + d^c ; seq match [(21, 'gluon')]
+  sigma   norm4 colour-neutral f= -9 (A,B)=(-3, 12) seq=none -> 15 pairs; e.g. X + u^c ; seq match None
+  sigma   norm4 colour-neutral f= -9 (A,B)=(12, -3) seq=none -> 15 pairs; e.g. X + u^c ; seq match None
+  sigma   norm4 colour-neutral f= -6 (A,B)=(3, 3) seq=none -> 90 pairs; e.g. dbar + u^c ; seq match None
+  sigma   norm4 colour-neutral f= -6 (A,B)=(-12, 18) seq=none -> 15 pairs; e.g. X + Qbar ; seq match None
+  sigma   norm4 colour-neutral f= -6 (A,B)=(18, -12) seq=none -> 15 pairs; e.g. X + Qbar ; seq match None
+  sigma   norm4 colour-neutral f= -3 (A,B)=(-6, 9) seq=none -> 75 pairs; e.g. dbar + Qbar ; seq match None
+  sigma   norm4 colour-neutral f= -3 (A,B)=(9, -6) seq=none -> 75 pairs; e.g. dbar + Qbar ; seq match None
+  sigma   norm4 colour-neutral f=  0 (A,B)=(0, 0) seq=none -> 90 pairs; e.g. dbar + d^c ; seq match None
+  sigma   norm4 colour-neutral f=  0 (A,B)=(-15, 15) seq=none -> 60 pairs; e.g. Q + Qbar ; seq match None
+  sigma   norm4 colour-neutral f=  0 (A,B)=(15, -15) seq=none -> 60 pairs; e.g. Q + Qbar ; seq match None
+  sigma   norm4 colour-neutral f=  3 (A,B)=(6, -9) seq=none -> 75 pairs; e.g. ubar(u) + Qbar ; seq match None
+  sigma   norm4 colour-neutral f=  3 (A,B)=(-9, 6) seq=none -> 75 pairs; e.g. ubar(u) + Qbar ; seq match None
+  sigma   norm4 colour-neutral f=  6 (A,B)=(-3, -3) seq=none -> 90 pairs; e.g. ubar(u) + d^c ; seq match None
+  sigma   norm4 colour-neutral f=  6 (A,B)=(-18, 12) seq=none -> 15 pairs; e.g. Q + X ; seq match None
+  sigma   norm4 colour-neutral f=  6 (A,B)=(12, -18) seq=none -> 15 pairs; e.g. Q + X ; seq match None
+  sigma   norm4 colour-neutral f=  9 (A,B)=(3, -12) seq=none -> 15 pairs; e.g. ubar(u) + X ; seq match None
+  sigma   norm4 colour-neutral f=  9 (A,B)=(-12, 3) seq=none -> 15 pairs; e.g. ubar(u) + X ; seq match None
+  sigma    root colour-neutral f= -6 (A,B)=(3, 3) seq=root -> 90 pairs; e.g. dbar + u^c ; seq match [(9, 'ebar')]
+  sigma    root colour-neutral f= -3 (A,B)=(-6, 9) seq=root -> 180 pairs; e.g. dbar + Qbar ; seq match [(2, 'L')]
+  sigma    root colour-neutral f= -3 (A,B)=(9, -6) seq=root -> 180 pairs; e.g. dbar + Qbar ; seq match [(18, 'L')]
+  sigma    root colour-neutral f=  0 (A,B)=(0, 0) seq=root -> 360 pairs; e.g. dbar + d^c ; seq match [(15, 'nu^c/singlet')]
+  sigma    root colour-neutral f=  0 (A,B)=(-15, 15) seq=root -> 18 pairs; e.g. Q + Qbar ; seq match [(22, 'W')]
+  sigma    root colour-neutral f=  0 (A,B)=(15, -15) seq=root -> 18 pairs; e.g. Q + Qbar ; seq match [(22, 'W')]
+  sigma    root colour-neutral f=  3 (A,B)=(-9, 6) seq=root -> 180 pairs; e.g. dbar + X ; seq match [(3, 'Lbar')]
+  sigma    root colour-neutral f=  3 (A,B)=(6, -9) seq=root -> 180 pairs; e.g. dbar + X ; seq match [(3, 'Lbar')]
+  sigma    root colour-neutral f=  6 (A,B)=(-3, -3) seq=root -> 90 pairs; e.g. ubar(u) + d^c ; seq match [(8, 'e^c')]
+  sigma    zero colour-neutral f=  0 (A,B)=(0, 0) seq=none -> 81 pairs; e.g. dbar + d^c ; seq match None
+  sigma = 0 pairs (b = -a): 81 ; their (A,B) = (0,0):  True
+  colour-neutral meson-like pairs: f(sigma) mod 3 values [0] ; |f|/30 speeds [0.0, 0.1, 0.2, 0.3] ; colour-8 pairs f mod 3: [0]
+
+-- gluon + gluon (6 roots): {('norm8', 0, (0, 0)): 6, ('zero', 0, (0, 0)): 6, ('norm6', 0, (0, 0)): 12, ('root', 0, (0, 0)): 12}
+  gluon + quark = root: (kind of quark, colour class of sum, kind of sum, f quark, f sum): {('ubar(u)', '3', 'ubar(u)', 4, 4): 30, ('dbar', '3', 'dbar', -2, -2): 60, ('Q', '3', 'Q', 1, 1): 60, ('X', '3', 'X', -5, -5): 12}
+  so absorbing/emitting a gluon changes colour index, leaves f (hence all speeds, |A-B| included, since the gluon rings have A=B=0 at every tick? checked below) unchanged
+  gluon roots' (A,B): {(0, 0)}
+
+isotropy: combined step isotropic for every (A,B) (charpoly depends on A,B only, CRY-1026); four-link walk needs A = -B; eight-link E2 needs A = B.
+all-triplet qqq sums: four-link/E2 isotropy classes: {'A=B': 6615, 'neither': 11268, 'A=-B': 1800} ; quark rings: {'dbar': 'A=B', 'd^c': 'A=B', 'L': 'neither', 'Lbar': 'neither', 'u^c': 'A=B', 'ubar(u)': 'A=B', 'Qbar': 'neither', 'Q': 'neither', 'e^c': 'A=B', 'ebar': 'A=B', 'nu^c/singlet': 'A=B', 'X': 'neither', 'gluon': 'A=B', 'W': 'A=-B'}
+
+== 4. C and P
+opposite ring of each ring (-alpha's ring): [1, 0, 3, 2, 5, 4, 7, 6, 9, 8, 11, 10, 15, 14, 13, 12, 18, 19, 16, 17, 21, 20, 22] ; self-opposite rings: [22]
+  W^(L/2) alpha = -alpha for rings: [(22, 2)]
+(A,B) and f of the opposite label are (-A,-B), -f on all 23 rings: True ; g(-alpha) = -g(alpha) all 240: True ; -1 commutes with W as a permutation: True
+operator identity D_{-alpha}(q) = D_alpha(-q) (max abs entry difference, 23 rings, random q): {'4link': 0.0, 'E1': 0.0, 'E2': 0.0, 'CL': 0.0, 'CR': 0.0}
+four-link with kappa: D_{-alpha}(q,kappa) = D_alpha(-q,-kappa): 0
+four-link: D(-q,-kappa) = conj D(q,kappa): 0
+
+P-asymmetry: max over 12 directions of max_i |omega_i(q) - omega_i(-q)| / lam, kappa = 0 (per day; light = 15)
+ring  L   f  kind         4link(.05) 4link(kap.4) E1(.05)  E2(.05)  CL(.05)  CL(.3) | CL(q) vs CR(-q)
+  0  15  -2          dbar   5.14e-01  5.14e-01  2.08e-14  1.01e-14  2.30e-14  2.59e-15 |  2.25e-14
+  1  15   2           d^c   5.14e-01  5.14e-01  2.08e-14  1.01e-14  2.30e-14  2.59e-15 |  2.28e-14
+  2  10  -3             L   1.70e+00  1.70e+00  2.14e-14  2.44e-14  2.64e-14  4.44e-15 |  2.44e-14
+  3  10   3          Lbar   1.70e+00  1.70e+00  2.14e-14  2.44e-14  2.64e-14  4.44e-15 |  2.08e-14
+  4  15  -4           u^c   1.03e+00  1.03e+00  2.66e-14  8.60e-15  2.25e-14  4.07e-15 |  1.67e-14
+  5  15   4       ubar(u)   1.03e+00  1.03e+00  2.66e-14  8.60e-15  2.25e-14  4.07e-15 |  1.92e-14
+  6  30  -1          Qbar   5.67e-01  5.67e-01  1.89e-14  4.44e-14  3.22e-14  4.63e-15 |  2.44e-14
+  7  30   1             Q   5.67e-01  5.67e-01  2.78e-14  2.89e-14  2.47e-14  4.44e-15 |  2.22e-14
+  8   5   6           e^c   1.54e+00  1.54e+00  2.78e-14  9.99e-15  1.61e-14  3.33e-15 |  2.72e-14
+  9   5  -6          ebar   1.54e+00  1.54e+00  2.78e-14  9.99e-15  1.61e-14  3.33e-15 |  2.28e-14
+ 10  15   2           d^c   5.12e-01  5.12e-01  2.03e-14  7.49e-15  3.09e-14  4.07e-15 |  2.00e-14
+ 11  15  -2          dbar   5.12e-01  5.12e-01  2.39e-14  1.08e-14  1.72e-14  3.33e-15 |  1.62e-14
+ 12   5   0  nu^c/singlet   2.71e-15  5.00e-15  3.96e-15  2.91e-15  1.33e-14  2.27e-15 |  1.12e-14
+ 13   6   5             X   2.83e+00  2.83e+00  2.33e-14  3.11e-14  2.66e-14  4.44e-15 |  3.44e-14
+ 14   6  -5             X   2.83e+00  2.83e+00  2.33e-14  3.11e-14  2.66e-14  4.44e-15 |  2.55e-14
+ 15   5   0  nu^c/singlet   2.71e-15  5.00e-15  3.96e-15  2.91e-15  1.33e-14  2.27e-15 |  1.50e-14
+ 16  10   3          Lbar   1.70e+00  1.70e+00  3.22e-14  2.55e-14  2.89e-14  4.44e-15 |  2.66e-14
+ 17   5   0  nu^c/singlet   2.72e-15  3.89e-15  2.78e-15  5.03e-15  1.16e-14  1.85e-15 |  8.93e-15
+ 18  10  -3             L   1.70e+00  1.70e+00  2.37e-14  3.00e-14  2.33e-14  5.92e-15 |  1.89e-14
+ 19   5   0  nu^c/singlet   2.72e-15  3.89e-15  2.78e-15  5.03e-15  1.16e-14  1.85e-15 |  1.22e-14
+ 20   3   0         gluon   3.33e-15  6.00e-15  3.40e-15  1.87e-15  9.75e-15  1.39e-15 |  9.99e-15
+ 21   3   0         gluon   3.33e-15  6.09e-15  3.40e-15  1.87e-15  9.75e-15  1.39e-15 |  1.11e-14
+ 22   2   0             W   1.24e-14  1.78e-14  1.33e-14  2.66e-14  1.39e-14  2.22e-15 |  2.25e-14
+  a4: asymmetric rings [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 18]; f parity of those: {0: 8, 1: 8}; kinds: {'dbar': 2, 'd^c': 2, 'L': 2, 'Lbar': 2, 'u^c': 1, 'ubar(u)': 1, 'Qbar': 1, 'Q': 1, 'e^c': 1, 'ebar': 1, 'X': 2}; of 23 rings with odd f: 8, with even f: 15
+  a4k: asymmetric rings [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 18]; f parity of those: {0: 8, 1: 8}; kinds: {'dbar': 2, 'd^c': 2, 'L': 2, 'Lbar': 2, 'u^c': 1, 'ubar(u)': 1, 'Qbar': 1, 'Q': 1, 'e^c': 1, 'ebar': 1, 'X': 2}; of 23 rings with odd f: 8, with even f: 15
+  a1: asymmetric rings []; f parity of those: {}; kinds: {}; of 23 rings with odd f: 8, with even f: 15
+  a2: asymmetric rings []; f parity of those: {}; kinds: {}; of 23 rings with odd f: 8, with even f: 15
+  ac: asymmetric rings []; f parity of those: {}; kinds: {}; of 23 rings with odd f: 8, with even f: 15
+  ac3: asymmetric rings []; f parity of those: {}; kinds: {}; of 23 rings with odd f: 8, with even f: 15
+  CL(q) spectrum equals CR(-q) spectrum for all rings (hand exchange):  True
+  a4 in old labels, asymmetric rings contain old classes: {'gluon': 6, 'matter(-u[-4])': 3, 'matter(-d[-3])': 2, 'matter(-u[-2])': 2, 'other_triplet_or_10_6': 48, 'matter(-d^c[-3])': 2, 'Higgs_10_6': 20, 'matter(nu[2])': 1, 'matter(d^c[3])': 2, 'matter(u^c[2])': 2, 'matter(d[1])': 2, 'leptoquark_3_2': 12, 'matter(u[4])': 3, 'matter(d[3])': 2, 'matter(u[2])': 2, 'matter(-nu[-2])': 1, 'matter(-u^c[-2])': 2, 'matter(-d[-1])': 2, 'W_boson': 2, 'matter(-d[-4])': 3, 'matter(-u[-3])': 3, 'matter(d^c[2])': 3, 'matter(u^c[1])': 3, 'matter(d[4])': 3, 'matter(u[3])': 3, 'matter(-d^c[-2])': 3, 'matter(-u^c[-1])': 3, 'matter(e[3])': 1, 'matter(-nu^c[-4])': 1, 'matter(-e^c[-3])': 1, 'matter(d^c[1])': 2, 'matter(-e[-3])': 1, 'matter(nu^c[4])': 1, 'matter(e^c[3])': 1, 'matter(-d^c[-1])': 2, 'matter(-d[-2])': 3, 'matter(-u[-1])': 3, 'matter(-d^c[-4])': 3, 'matter(-u^c[-3])': 3, 'matter(nu[3])': 1, 'matter(d^c[4])': 3, 'matter(u^c[3])': 3, 'matter(d[2])': 3, 'matter(u[1])': 3, 'room_carrier': 12, 'matter(-nu^c[-1])': 1, 'matter(nu^c[1])': 1, 'matter(-nu[-3])': 1, 'matter(-e[-1])': 1, 'matter(e[1])': 1, 'matter(-u^c[-4])': 2, 'matter(nu^c[2])': 1, 'matter(e^c[1])': 1, 'matter(u^c[4])': 2, 'matter(-nu^c[-2])': 1, 'matter(-e^c[-1])': 1, 'matter(e^c[4])': 1, 'matter(-e[-2])': 1, 'matter(-e^c[-4])': 1, 'matter(e[2])': 1, 'matter(-nu[-1])': 1, 'matter(-e[-4])': 1, 'matter(nu^c[3])': 1, 'matter(e^c[2])': 1, 'matter(nu[1])': 1, 'matter(e[4])': 1, 'matter(-nu^c[-3])': 1, 'matter(-e^c[-2])': 1} ; symmetric rings contain: {'other_triplet_or_10_6': 8, 'matter(-u^c[-4])': 1, 'matter(-d[-3])': 1, 'matter(-u[-2])': 1, 'matter(-d[-1])': 1, 'matter(u^c[4])': 1, 'matter(d[3])': 1, 'matter(u[2])': 1, 'matter(d[1])': 1, 'matter(-d^c[-1])': 1, 'matter(-nu[-4])': 1, 'Higgs_10_6': 4, 'matter(d^c[1])': 1, 'matter(nu[4])': 1, 'matter(-u^c[-2])': 1, 'matter(-d^c[-3])': 1, 'matter(u^c[2])': 1, 'matter(d^c[3])': 1}
+  a4k in old labels, asymmetric rings contain old classes: {'gluon': 6, 'matter(-u[-4])': 3, 'matter(-d[-3])': 2, 'matter(-u[-2])': 2, 'other_triplet_or_10_6': 48, 'matter(-d^c[-3])': 2, 'Higgs_10_6': 20, 'matter(nu[2])': 1, 'matter(d^c[3])': 2, 'matter(u^c[2])': 2, 'matter(d[1])': 2, 'leptoquark_3_2': 12, 'matter(u[4])': 3, 'matter(d[3])': 2, 'matter(u[2])': 2, 'matter(-nu[-2])': 1, 'matter(-u^c[-2])': 2, 'matter(-d[-1])': 2, 'W_boson': 2, 'matter(-d[-4])': 3, 'matter(-u[-3])': 3, 'matter(d^c[2])': 3, 'matter(u^c[1])': 3, 'matter(d[4])': 3, 'matter(u[3])': 3, 'matter(-d^c[-2])': 3, 'matter(-u^c[-1])': 3, 'matter(e[3])': 1, 'matter(-nu^c[-4])': 1, 'matter(-e^c[-3])': 1, 'matter(d^c[1])': 2, 'matter(-e[-3])': 1, 'matter(nu^c[4])': 1, 'matter(e^c[3])': 1, 'matter(-d^c[-1])': 2, 'matter(-d[-2])': 3, 'matter(-u[-1])': 3, 'matter(-d^c[-4])': 3, 'matter(-u^c[-3])': 3, 'matter(nu[3])': 1, 'matter(d^c[4])': 3, 'matter(u^c[3])': 3, 'matter(d[2])': 3, 'matter(u[1])': 3, 'room_carrier': 12, 'matter(-nu^c[-1])': 1, 'matter(nu^c[1])': 1, 'matter(-nu[-3])': 1, 'matter(-e[-1])': 1, 'matter(e[1])': 1, 'matter(-u^c[-4])': 2, 'matter(nu^c[2])': 1, 'matter(e^c[1])': 1, 'matter(u^c[4])': 2, 'matter(-nu^c[-2])': 1, 'matter(-e^c[-1])': 1, 'matter(e^c[4])': 1, 'matter(-e[-2])': 1, 'matter(-e^c[-4])': 1, 'matter(e[2])': 1, 'matter(-nu[-1])': 1, 'matter(-e[-4])': 1, 'matter(nu^c[3])': 1, 'matter(e^c[2])': 1, 'matter(nu[1])': 1, 'matter(e[4])': 1, 'matter(-nu^c[-3])': 1, 'matter(-e^c[-2])': 1} ; symmetric rings contain: {'other_triplet_or_10_6': 8, 'matter(-u^c[-4])': 1, 'matter(-d[-3])': 1, 'matter(-u[-2])': 1, 'matter(-d[-1])': 1, 'matter(u^c[4])': 1, 'matter(d[3])': 1, 'matter(u[2])': 1, 'matter(d[1])': 1, 'matter(-d^c[-1])': 1, 'matter(-nu[-4])': 1, 'Higgs_10_6': 4, 'matter(d^c[1])': 1, 'matter(nu[4])': 1, 'matter(-u^c[-2])': 1, 'matter(-d^c[-3])': 1, 'matter(u^c[2])': 1, 'matter(d^c[3])': 1}
+  four-link asymmetry vs (A,B): asymmetric rings' (A,B): [(-9, 6), (-8, 7), (-7, 8), (-6, 9), (-5, 10), (-3, -3), (-2, -2), (-1, -1), (1, 1), (2, 2), (3, 3), (5, -10), (6, -9)] ; symmetric: [(-15, 15), (0, 0)]
+
+== 5. T: the exact inverse tick
+T_0^-1 alpha = W^-1 alpha - <alpha,theta> n_0 for all 240 (exact): True ; so the reversed walk's gain at beta is -<beta,theta> = -g(W^-1 beta)
+ring  L   f | spec(D_T(q)) vs spec(D(q)), -spec(D(q)), spec(D(-q)), -spec(D(-q)) (min over walk: max abs diff at lam .05)
+  4link: number of rings (of 23) with spec D_T(q) equal to  {'=-D(q)': 23, '=D(-q)': 23, '=D(q)': 7, '=-D(-q)': 7}
+  E1: number of rings (of 23) with spec D_T(q) equal to  {'=D(q)': 23, '=-D(q)': 23, '=D(-q)': 23, '=-D(-q)': 23}
+  E2: number of rings (of 23) with spec D_T(q) equal to  {'=D(q)': 23, '=-D(q)': 23, '=D(-q)': 23, '=-D(-q)': 23}
+  CL: number of rings (of 23) with spec D_T(q) equal to  {'=D(q)': 23, '=-D(q)': 23, '=D(-q)': 23, '=-D(-q)': 23}
+four-link: spec D_T(q) = spec D(q)^-1 (phases negated): 8.881784197001252e-16 ; det check 6.011524725092466e-15
+CP acts as the identity on every day operator (the hop depends on g q only): D_{-alpha}(-q) = D_alpha(q) (exact, above); so CPT = T on these walks.
+
+== 2x. fastest branch |A-B|/30 of light over composites (combined step); single roots reach at most 1 (W)
+  qqq all triplet kinds: max |A-B|/30 = 1.500; composites with |A-B|/30 > 1: 432 of 19683; by sigma type: {'norm6': 240, 'root': 0, 'norm8': 180, 'norm4': 0, 'zero': 0, 'norm12': 12} ; for sigma a root max: 1.0
+  q qbar pairs: max |A-B|/30 = 1.000; composites with |A-B|/30 > 1: 0 of 6561; by sigma type: {'root': 0, 'norm6': 0, 'norm4': 0, 'zero': 0} ; for sigma a root max: 1.0
+  QQQ: max |A-B|/30 = 1.500; composites with |A-B|/30 > 1: 250 of 1000; by sigma type: {'norm6': 120, 'root': 0, 'norm8': 120, 'norm4': 0, 'norm12': 10} ; for sigma a root max: 0.5

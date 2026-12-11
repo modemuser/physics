@@ -1,0 +1,32 @@
+=== D5: THE NEUTRINOS' PLACE ===
+Neutral colourless matter states: 40 (Counter({'nu^c/singlet': 20, 'L': 10, 'Lbar': 10}))
+Indices in NEU: L0 = 10, movers = 20, Lbar0 = 10
+
+  Case: One root on {4, X} (LB0 only, h=1)
+    40x40 rank = 12, nullspace = 28, neutral doublets L0 without mass = 10/10
+    charpoly(F F^T) = lambda**28*(lambda - 1)**12
+
+  Case: One root on {4, X} (h + conj, h=1, CRY-1627/1629)
+    40x40 rank = 24, nullspace = 16, neutral doublets L0 without mass = 4/10
+    charpoly(F F^T) = lambda**16*(lambda - 1)**24
+
+  Case: Three inside {1,2,3} only (1, 2, 3)
+    40x40 rank = 26, nullspace = 14, neutral doublets L0 without mass = 4/10
+    charpoly(F F^T) = lambda**14*(lambda - 14)**8*(lambda - 3)**8*(lambda**5 - 34*lambda**4 + 397*lambda**3 - 1862*lambda**2 + 3189*lambda - 1666)**2
+
+  Case: Four amounts {12,13,23,4X} (1, 2, 3, 5)
+    40x40 rank = 34, nullspace = 6, neutral doublets L0 without mass = 2/10
+    charpoly(F F^T) = lambda**6*(lambda**3 - 68*lambda**2 + 1082*lambda - 25)**4*(lambda**3 - 44*lambda**2 + 50*lambda - 1)**4*(lambda**5 - 34*lambda**4 + 397*lambda**3 - 1862*lambda**2 + 3189*lambda - 1666)**2
+
+  Case: Two pairs {1,2}, {3,4} (2, 5, CRY-1632)
+    40x40 rank = 32, nullspace = 8, neutral doublets L0 without mass = 2/10
+    charpoly(F F^T) = lambda**8*(lambda - 25)**4*(lambda - 4)**4*(lambda - 1)**8*(lambda**2 - 31*lambda + 9)**8
+
+  Case: All 10 pairs nonzero (primes)
+    40x40 rank = 36, nullspace = 4, neutral doublets L0 without mass = 2/10
+    charpoly(F F^T) = lambda**4*(lambda**2 - 4794*lambda + 5289489)**4*(lambda**2 - 2397*lambda + 114030)**4*(lambda**10 - 14382*lambda**9 + 83456355*lambda**8 - 253313860076*lambda**7 + 431020393531995*lambda**6 - 403268541395686014*lambda**5 + 183952573701799277661*lambda**4 - 28898602066479999334536*lambda**3 + 1536061995965882029876644*lambda**2 - 25587493183698625679565024*lambda + 20703548555098256824589376)**2
+
+  Atlas M1/M2 neutrino masses (L0 neutral doublets vs charged counterparts):
+    M1-B1b (4 links): every L0 root has |f|=3 -> m^2 = 12 * 3^2 = 108 (identical to charged L-, NOT zero; < d^c(48)? Wait: L0=108 > d^c=48!)
+    M1-B9 (2,3,4 links on L): m^2 = (18, 54, 108) -> massive at L scale, NOT suppressed.
+    M2-A6b: no triple Q+L0+L0 or e^c+L0+... in (Q,u^c,d^c,e^c); L0 joins only L0-Lbar0-movers at f_L = +3, f_R = 0 -> |df|=3.

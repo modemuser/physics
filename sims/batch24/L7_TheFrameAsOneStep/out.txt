@@ -1,0 +1,14 @@
+{
+  "U_frame_4x30_is_identity": true,
+  "U_single_tick_order": 15,
+  "interleaved_Wk_orders": {
+    "1": 15,
+    "2": 12,
+    "3": 9,
+    "5": 2,
+    "6": 6,
+    "10": 2,
+    "15": 1,
+    "30": 1
+  }
+}

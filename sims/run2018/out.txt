@@ -1,0 +1,212 @@
+Run 2018: Pinning Down Part 3 (G_storey) on g8_tilde-Invariant Plain 5-2
+Exact arithmetic in Q[u]/<P_8>, Q(phi), Q(lambda_n), SymPy Rationals; 70-dps mpmath for eigensystems & CKM.
+  Salem rates: lam10=1.176280818, lam12=1.261230961, lam13=1.280638156, lam18=1.315914432, lam25=1.323576202, lam38=1.324688951
+  Kappa_max:   E9(E4)=3.618033989, E13=4.414213562, E18=5.732050808, E25=8.758770483, E38=20.47936264
+  Verified g_8 (det=-1) and Tits lift g8_tilde in Aut(E_8): g8 J_std g8^-1 = J_bip, g8^T Q_bip g8 = Q_std (13,18,25,J13), bracket cocycle identity on 13,440/13,440 triangles (7.47s).
+
+--- Verifying baseline std == bip_g8_tits vs bip_g8_nococy across all 7 operators x 10 pairs ---
+  base    : std==bip_g8_tits: 40/40 | std==bip_g8_nococy: strict=4/20, wide=4/20
+  I       : std==bip_g8_tits: 40/40 | std==bip_g8_nococy: strict=1/20, wide=1/20
+  K8inv   : std==bip_g8_tits: 40/40 | std==bip_g8_nococy: strict=1/20, wide=1/20
+  Q13     : std==bip_g8_tits: 40/40 | std==bip_g8_nococy: strict=1/20, wide=1/20
+  Q18     : std==bip_g8_tits: 40/40 | std==bip_g8_nococy: strict=1/20, wide=1/20
+  Q25     : std==bip_g8_tits: 40/40 | std==bip_g8_nococy: strict=1/20, wide=1/20
+  13_J13  : std==bip_g8_tits: 40/40 | std==bip_g8_nococy: strict=1/20, wide=1/20
+
+===============================================================================================
+PART (A): DEDUCTIVE INVERSION — What Part 3 (G_storey * v(h)) MUST Be on Plain 5-2
+===============================================================================================
+
+--- A0 Ceiling Check: Max attainable up m_t / m_c under ANY symmetric W_ij = W_ji > 0 ---
+  I       : max m_t/m_c under ANY symmetric W_ij=W_ji: trace=  1.536 (P=3X) | omega=  1.590 (P=24)
+  K8inv   : max m_t/m_c under ANY symmetric W_ij=W_ji: trace=  1.491 (P=4X) | omega=  3.674 (P=2X)
+  Q13     : max m_t/m_c under ANY symmetric W_ij=W_ji: trace=  2.951 (P=2X) | omega=  6.601 (P=24)
+  Q18     : max m_t/m_c under ANY symmetric W_ij=W_ji: trace=  3.216 (P=14) | omega= 17.196 (P=3X)
+  Q25     : max m_t/m_c under ANY symmetric W_ij=W_ji: trace=  5.031 (P=24) | omega=  4.111 (P=4X)
+  13_J13  : max m_t/m_c under ANY symmetric W_ij=W_ji: trace=  2.221 (P=1X) | omega=  2.230 (P=23)
+
+--- Running Part (A) Deductive Inversion across Models A0..A3 (PDG & MZ_MEM) ---
+  [PDG    | A0] passes(full13<=1.3)=0/480 (within+ckm<=1.3: 0) | best=4.2100x (abs9=4.2100x, within=17.6945x, ckm=4.0916x)
+     Q18 omega wide P=1X Pc=234 nq=1.0 | err_udl=(7.981,17.695,1.915) | V=(0.1543,0.0335,0.00571), J=+7.723e-06
+  [PDG    | A1_tied5] passes(full13<=1.3)=0/480 (within+ckm<=1.3: 0) | best=1.6794x (abs9=1.6794x, within=2.8205x, ckm=1.6794x)
+     Q18 omega wide P=34 Pc=12X nq=1.0 | err_udl=(2.820,2.579,1.140) | V=(0.1341,0.0352,0.00632), J=-2.117e-05
+  [PDG    | A1] passes(full13<=1.3)=0/480 (within+ckm<=1.3: 0) | best=1.4141x (abs9=1.4141x, within=1.7297x, ckm=1.4141x)
+     Q18 omega wide P=3X Pc=124 nq=0.57735 | err_udl=(1.397,1.730,1.592) | V=(0.1976,0.0296,0.00530), J=-2.235e-05
+  [PDG    | A2] passes(full13<=1.3)=0/480 (within+ckm<=1.3: 0) | best=1.5173x (abs9=1.5173x, within=2.3021x, ckm=1.4099x)
+     Q25 omega wide P=13 Pc=24X nq=0.57735 | err_udl=(2.147,1.671,2.302) | V=(0.2308,0.0403,0.00531), J=+3.737e-05
+  [PDG    | A3] passes(full13<=1.3)=7/240 (within+ckm<=1.3: 3) | best=1.1072x (abs9=1.1072x, within=1.2259x, ckm=1.1072x)
+     Q13 omega wide P=23 Pc=14X nq=1.0 | err_udl=(1.096,1.226,1.144) | V=(0.2035,0.0434,0.00417), J=-2.854e-05
+  [MZ_MEM | A0] passes(full13<=1.3)=0/480 (within+ckm<=1.3: 0) | best=4.6591x (abs9=4.6591x, within=21.7073x, ckm=4.6557x)
+     Q18 omega wide P=3X Pc=124 nq=0.57735 | err_udl=(16.206,21.707,2.833) | V=(0.0899,0.0815,0.00789), J=-6.787e-06
+  [MZ_MEM | A1_tied5] passes(full13<=1.3)=0/480 (within+ckm<=1.3: 0) | best=1.6539x (abs9=1.6539x, within=2.3177x, ckm=1.6539x)
+     Q18 omega wide P=34 Pc=12X nq=0.57735 | err_udl=(2.095,2.318,1.258) | V=(0.1415,0.0335,0.00615), J=-1.911e-05
+  [MZ_MEM | A1] passes(full13<=1.3)=0/480 (within+ckm<=1.3: 0) | best=1.5199x (abs9=1.5199x, within=2.3102x, ckm=1.5199x)
+     13_J13 omega wide P=23 Pc=14X nq=1.0 | err_udl=(2.310,2.068,2.307) | V=(0.1481,0.0462,0.00569), J=+2.100e-05
+  [MZ_MEM | A2] passes(full13<=1.3)=0/480 (within+ckm<=1.3: 0) | best=1.6279x (abs9=1.6279x, within=2.6502x, ckm=1.6279x)
+     Q25 omega wide P=13 Pc=24X nq=0.57735 | err_udl=(2.498,2.645,2.650) | V=(0.1948,0.0481,0.00613), J=+3.681e-05
+  [MZ_MEM | A3] passes(full13<=1.3)=5/240 (within+ckm<=1.3: 1) | best=1.1388x (abs9=1.1388x, within=1.2010x, ckm=1.0795x)
+     Q18 omega wide P=23 Pc=14X nq=1.0 | err_udl=(1.049,1.201,1.124) | V=(0.2330,0.0388,0.00380), J=+3.296e-05
+
+--- A0 Sub-Check: Can strict symmetric S^{(10)}_p vs S^{(5bar)}_p fit (d,s,b, e,mu,tau) + CKM alone? ---
+  [PDG    | A0_dl+ckm] passes(<=1.3)=1/480 | best max(abs6,ckm)=1.2868x (abs6=1.1307x, ckm=1.2868x) on Q18 trace strict P=34 nq=1.000, t/c=1.70
+  [MZ_MEM | A0_dl+ckm] passes(<=1.3)=1/480 | best max(abs6,ckm)=1.2868x (abs6=1.2028x, ckm=1.2868x) on Q18 trace strict P=34 nq=0.577, t/c=1.70
+
+--- Exact Tower Log-Unit Decomposition of Best Part (A) Solutions ---
+  [PDG A1_tied5] Q18 omega wide P=34 Pc=12X (err13=1.6794x, extra={'pR': -1.1470539796928834}):
+    aQ     (21X): d=(2.045, 3.613) | lam38=(7.272, 12.85) | near_int=[('ln_lam18', 7.5, 7.448), ('ln_k25p', 1.0, 0.9422)] / []
+    au     (X12): d=(4.144, 2.345) | lam38=(14.74, 8.341) | near_int=[('ln_lam10', 25.5, 25.5266)] / [('ln_lam13', 9.5, 9.4817), ('ln_lam18', 8.5, 8.5432)]
+    ae     (X12): d=(4.144, 2.345) | lam38=(14.74, 8.341) | near_int=[('ln_lam10', 25.5, 25.5266)] / [('ln_lam13', 9.5, 9.4817), ('ln_lam18', 8.5, 8.5432)]
+    b5     (21X): d=(0.264, 0.043) | lam38=(0.937, 0.153) | near_int=[('ln_lam18', 1.0, 0.9602), ('ln_lam25', 1.0, 0.9403)] / []
+    X_upL  (21X): d=(2.308, 3.656) | lam38=(8.209, 13.003) | near_int=[('ln_lam12', 10.0, 9.9458), ('ln_k13p', 1.5, 1.5546)] / [('ln_rho_pl', 13.0, 13.002), ('ln_lam38', 13.0, 13.003)]
+    Y_upR  (X12): d=(4.101, 2.082) | lam38=(14.587, 7.404) | near_int=[] / [('ln_lam12', 9.0, 8.9698), ('ln_k25p', 1.0, 0.9593)]
+    Z_dn   (21X): d=(1.781, 3.570) | lam38=(6.334, 12.697) | near_int=[('ln_kE4m', 5.5, 5.5056), ('ln_lam18', 6.5, 6.4878)] / [('ln_lam18', 13.0, 13.0043), ('ln_lam10', 22.0, 21.989)]
+    W_lep  (X12): d=(4.187, 2.609) | lam38=(14.893, 9.279) | near_int=[('ln_lam12', 18.0, 18.0426), ('ln_kE4m', 13.0, 12.944)] / [('ln_lam18', 9.5, 9.5034), ('ln_k18p', 1.5, 1.4942)]
+  [PDG A1] Q18 omega wide P=3X Pc=124 (err13=1.4141x, extra={'pR': -1.384225032793752, 'qL': -0.8348632978256542}):
+    aQ     (214): d=(0.374, 4.916) | lam38=(1.332, 17.484) | near_int=[('ln_lam13', 1.5, 1.5136)] / [('ln_lam38', 17.5, 17.4836), ('ln_rho_pl', 17.5, 17.4822)]
+    au     (412): d=(6.805, 0.518) | lam38=(24.201, 1.843) | near_int=[('ln_lam13', 27.5, 27.5101), ('ln_kE4m', 21.0, 21.0346)] / []
+    ae     (412): d=(6.805, 0.518) | lam38=(24.201, 1.843) | near_int=[('ln_lam13', 27.5, 27.5101), ('ln_kE4m', 21.0, 21.0346)] / []
+    b5     (142): d=(2.031, 0.480) | lam38=(7.224, 1.707) | near_int=[('ln_lam10', 12.5, 12.5113)] / [('ln_kE4m', 1.5, 1.4836), ('ln_lam10', 3.0, 2.9561)]
+    X_upL  (124): d=(2.137, 4.810) | lam38=(7.6, 17.108) | near_int=[('ln_k25p', 1.0, 0.9847)] / [('ln_lam18', 17.5, 17.5224), ('ln_lam13', 19.5, 19.4473)]
+    Y_upR  (412): d=(4.774, 3.029) | lam38=(16.977, 10.774) | near_int=[('ln_lam38', 17.0, 16.977), ('ln_rho_pl', 17.0, 16.9757)] / [('ln_k38p', 1.0, 1.0033), ('ln_lam18', 11.0, 11.0351)]
+    Z_dn   (214): d=(2.886, 2.885) | lam38=(10.263, 10.259) | near_int=[('ln_lam18', 10.5, 10.5112), ('ln_k38p', 1.0, 0.9557)] / [('ln_lam18', 10.5, 10.5077), ('ln_k38p', 1.0, 0.9554)]
+    W_lep  (421): d=(6.843, 1.993) | lam38=(24.337, 7.088) | near_int=[('ln_lam12', 29.5, 29.4851)] / [('ln_kE4p', 1.5, 1.5498), ('ln_lam13', 8.0, 8.0571)]
+  [PDG A2] Q25 omega wide P=13 Pc=24X (err13=1.5173x, extra={}):
+    aQ     (42X): d=(2.550, 1.279) | lam38=(9.07, 4.547) | near_int=[('ln_lam12', 11.0, 10.9889), ('ln_kE4p', 2.0, 1.9833)] / [('ln_kE4p', 1.0, 0.9943), ('ln_lam12', 5.5, 5.5091)]
+    au     (X24): d=(6.597, 1.344) | lam38=(23.462, 4.78) | near_int=[('ln_lam18', 24.0, 24.0303), ('ln_lam25', 23.5, 23.5327)] / [('ln_kE4p', 1.0, 1.0452), ('ln_k38p', 0.5, 0.4452)]
+    ae     (X24): d=(6.597, 1.344) | lam38=(23.462, 4.78) | near_int=[('ln_lam18', 24.0, 24.0303), ('ln_lam25', 23.5, 23.5327)] / [('ln_kE4p', 1.0, 1.0452), ('ln_k38p', 0.5, 0.4452)]
+    b5     (2X4): d=(0.034, 0.814) | lam38=(0.121, 2.896) | near_int=[] / [('ln_lam12', 3.5, 3.5086), ('ln_lam10', 5.0, 5.0154)]
+    X_upL  (42X): d=(1.702, 1.313) | lam38=(6.054, 4.668) | near_int=[('ln_lam10', 10.5, 10.4837), ('ln_k18p', 1.0, 0.9748)] / [('ln_kE4p', 1.0, 1.0207), ('ln_kE4m', 4.0, 4.0574)]
+    Y_upR  (X24): d=(6.563, 2.192) | lam38=(23.341, 7.797) | near_int=[('ln_k25p', 3.0, 3.0244), ('ln_lam13', 26.5, 26.5327)] / [('ln_lam10', 13.5, 13.5035), ('ln_k25p', 1.0, 1.0103)]
+    Z_dn   (42X): d=(3.399, 1.245) | lam38=(12.087, 4.426) | near_int=[('ln_kE4m', 10.5, 10.5057), ('ln_k18p', 2.0, 1.9465)] / [('ln_lam13', 5.0, 5.0316), ('ln_kE4p', 1.0, 0.9679)]
+    W_lep  (X24): d=(6.631, 0.496) | lam38=(23.583, 1.763) | near_int=[('ln_kE4m', 20.5, 20.4975), ('ln_k13p', 4.5, 4.4659)] / [('ln_lam13', 2.0, 2.0045), ('ln_kE4m', 1.5, 1.5326)]
+  [PDG A3] Q13 omega wide P=23 Pc=14X (err13=1.1072x, extra={}):
+    aQ     (X41): d=(1.401, 4.619) | lam38=(4.981, 16.428) | near_int=[('ln_lam25', 5.0, 4.9963), ('ln_lam38', 5.0, 4.9813)] / [('ln_lam25', 16.5, 16.4773), ('ln_k38p', 1.5, 1.5298)]
+    au     (14X): d=(2.733, 4.591) | lam38=(9.72, 16.326) | near_int=[('ln_lam18', 10.0, 9.9557), ('ln_lam13', 11.0, 11.0494)] / [('ln_k38p', 1.5, 1.5204), ('ln_lam13', 18.5, 18.5585)]
+    ae     (X41): d=(5.018, 3.098) | lam38=(17.847, 11.016) | near_int=[('ln_kE4m', 15.5, 15.5117)] / [('ln_rho_pl', 11.0, 11.0155), ('ln_lam38', 11.0, 11.0163)]
+    b5     (X41): d=(0.498, 0.170) | lam38=(1.772, 0.606) | near_int=[('ln_lam13', 2.0, 2.0145), ('ln_kE4m', 1.5, 1.5403)] / [('ln_kE4m', 0.5, 0.5268), ('ln_lam10', 1.0, 1.0497)]
+    X_upL  (X41): d=(1.899, 4.790) | lam38=(6.754, 17.034) | near_int=[('ln_kE4p', 1.5, 1.4767)] / [('ln_lam10', 29.5, 29.5005), ('ln_rho_pl', 17.0, 17.0328)]
+    Y_upR  (14X): d=(2.563, 4.092) | lam38=(9.114, 14.554) | near_int=[('ln_kE4p', 2.0, 1.9929), ('ln_k18p', 1.5, 1.4677)] / [('ln_lam13', 16.5, 16.544), ('ln_rho_pl', 14.5, 14.553)]
+    Z_dn   (X41): d=(0.902, 4.449) | lam38=(3.209, 15.822) | near_int=[('ln_k18p', 0.5, 0.5168), ('ln_lam10', 5.5, 5.5578)] / [('ln_k13p', 3.0, 2.9962), ('ln_lam13', 18.0, 17.9851)]
+    W_lep  (X41): d=(4.520, 2.927) | lam38=(16.075, 10.41) | near_int=[('ln_k38p', 1.5, 1.4969), ('ln_kE4p', 3.5, 3.5148)] / [('ln_k13p', 2.0, 1.9714), ('ln_lam10', 18.0, 18.0289)]
+  [MZ_MEM A1_tied5] Q18 omega wide P=34 Pc=12X (err13=1.6539x, extra={'pR': -1.2156784152418707}):
+    aQ     (21X): d=(2.061, 3.585) | lam38=(7.331, 12.752) | near_int=[('ln_lam18', 7.5, 7.5083), ('ln_k25p', 1.0, 0.9499)] / [('ln_lam13', 14.5, 14.4952), ('ln_lam12', 15.5, 15.4489)]
+    au     (X12): d=(4.359, 2.506) | lam38=(15.502, 8.912) | near_int=[('ln_rho_pl', 15.5, 15.5008), ('ln_lam38', 15.5, 15.502)] / [('ln_kE4p', 2.0, 1.9486)]
+    ae     (X12): d=(4.359, 2.506) | lam38=(15.502, 8.912) | near_int=[('ln_rho_pl', 15.5, 15.5008), ('ln_lam38', 15.5, 15.502)] / [('ln_kE4p', 2.0, 1.9486)]
+    b5     (21X): d=(0.213, 0.119) | lam38=(0.757, 0.424) | near_int=[] / [('ln_lam12', 0.5, 0.5132), ('ln_lam13', 0.5, 0.4815)]
+    X_upL  (21X): d=(2.274, 3.705) | lam38=(8.088, 13.175) | near_int=[('ln_lam10', 14.0, 14.0063), ('ln_kE4m', 7.0, 7.0293)] / [('ln_k13p', 2.5, 2.495), ('ln_lam18', 13.5, 13.4943)]
+    Y_upR  (X12): d=(4.240, 2.293) | lam38=(15.078, 8.155) | near_int=[('ln_k25p', 2.0, 1.9537), ('ln_lam18', 15.5, 15.4434)] / [('ln_k13p', 1.5, 1.5443), ('ln_k25p', 1.0, 1.0567)]
+    Z_dn   (21X): d=(1.848, 3.466) | lam38=(6.574, 12.328) | near_int=[('ln_lam13', 7.5, 7.4729), ('ln_lam12', 8.0, 7.9646)] / [('ln_lam13', 14.0, 14.0136), ('ln_k18p', 2.0, 1.9852)]
+    W_lep  (X12): d=(4.478, 2.719) | lam38=(15.926, 9.669) | near_int=[('ln_k13p', 3.0, 3.0158), ('ln_k38p', 1.5, 1.483)] / [('ln_lam13', 11.0, 10.9905), ('ln_k18p', 1.5, 1.557)]
+  [MZ_MEM A1] 13_J13 omega wide P=23 Pc=14X (err13=1.5199x, extra={'pR': -1.5531198957161858, 'qL': -1.2076576924041178}):
+    aQ     (X14): d=(1.899, 2.856) | lam38=(6.752, 10.157) | near_int=[('ln_kE4p', 1.5, 1.4764)] / [('ln_lam13', 11.5, 11.5452), ('ln_k38p', 1.0, 0.9458)]
+    au     (41X): d=(4.435, 2.949) | lam38=(15.774, 10.487) | near_int=[('ln_k13p', 3.0, 2.9871), ('ln_k38p', 1.5, 1.469)] / [('ln_lam38', 10.5, 10.4869), ('ln_rho_pl', 10.5, 10.486)]
+    ae     (41X): d=(4.435, 2.949) | lam38=(15.774, 10.487) | near_int=[('ln_k13p', 3.0, 2.9871), ('ln_k38p', 1.5, 1.469)] / [('ln_lam38', 10.5, 10.4869), ('ln_rho_pl', 10.5, 10.486)]
+    b5     (14X): d=(0.423, 0.368) | lam38=(1.505, 1.31) | near_int=[('ln_rho_pl', 1.5, 1.5054), ('ln_lam38', 1.5, 1.5055)] / [('ln_lam13', 1.5, 1.489)]
+    X_upL  (X14): d=(1.107, 3.279) | lam38=(3.937, 11.662) | near_int=[('ln_k25p', 0.5, 0.5101), ('ln_lam13', 4.5, 4.475)] / [('ln_k25p', 1.5, 1.5111), ('ln_kE4p', 2.5, 2.55)]
+    Y_upR  (41X): d=(4.012, 3.740) | lam38=(14.269, 13.302) | near_int=[] / [('ln_k13p', 2.5, 2.519), ('ln_lam10', 23.0, 23.0373)]
+    Z_dn   (X14): d=(2.690, 2.432) | lam38=(9.567, 8.651) | near_int=[('ln_k18p', 1.5, 1.5407)] / [('ln_lam10', 15.0, 14.9823), ('ln_lam12', 10.5, 10.4809)]
+    W_lep  (41X): d=(4.859, 2.157) | lam38=(17.28, 7.671) | near_int=[('ln_kE4m', 15.0, 15.0189)] / [('ln_k25p', 1.0, 0.994), ('ln_k13p', 1.5, 1.4527)]
+  [MZ_MEM A2] Q25 omega wide P=13 Pc=24X (err13=1.6279x, extra={}):
+    aQ     (42X): d=(2.872, 0.987) | lam38=(10.214, 3.51) | near_int=[('ln_lam18', 10.5, 10.4609), ('ln_k38p', 1.0, 0.9511)] / [('ln_rho_pl', 3.5, 3.5097), ('ln_lam38', 3.5, 3.51)]
+    au     (X24): d=(6.424, 1.701) | lam38=(22.847, 6.05) | near_int=[('ln_kE4p', 5.0, 4.9956), ('ln_lam13', 26.0, 25.9703)] / [('ln_lam10', 10.5, 10.4768), ('ln_k18p', 1.0, 0.9742)]
+    ae     (X24): d=(6.424, 1.701) | lam38=(22.847, 6.05) | near_int=[('ln_kE4p', 5.0, 4.9956), ('ln_lam13', 26.0, 25.9703)] / [('ln_lam10', 10.5, 10.4768), ('ln_k18p', 1.0, 0.9742)]
+    b5     (2X4): d=(0.056, 0.936) | lam38=(0.2, 3.331) | near_int=[] / [('ln_lam12', 4.0, 4.0351), ('ln_k18p', 0.5, 0.5363)]
+    X_upL  (42X): d=(1.879, 1.043) | lam38=(6.683, 3.71) | near_int=[('ln_kE4p', 1.5, 1.4612)] / [('ln_lam12', 4.5, 4.495), ('ln_k25p', 0.5, 0.4807)]
+    Y_upR  (X24): d=(6.368, 2.694) | lam38=(22.646, 9.58) | near_int=[('ln_kE4p', 5.0, 4.9518)] / [('ln_k18p', 1.5, 1.5428)]
+    Z_dn   (42X): d=(3.865, 0.931) | lam38=(13.745, 3.31) | near_int=[('ln_kE4p', 3.0, 3.0053), ('ln_kE4m', 12.0, 11.9462)] / [('ln_lam12', 4.0, 4.0097), ('ln_k18p', 0.5, 0.533)]
+    W_lep  (X24): d=(6.480, 0.708) | lam38=(23.047, 2.519) | near_int=[('ln_k25p', 3.0, 2.9862), ('ln_kE4m', 20.0, 20.0313)] / [('ln_rho_pl', 2.5, 2.5184), ('ln_lam38', 2.5, 2.5186)]
+  [MZ_MEM A3] Q18 omega wide P=23 Pc=14X (err13=1.1388x, extra={}):
+    aQ     (X14): d=(2.652, 1.712) | lam38=(9.434, 6.089) | near_int=[('ln_k18p', 1.5, 1.5191), ('ln_lam25', 9.5, 9.4618)] / [('ln_k18p', 1.0, 0.9805), ('ln_lam10', 10.5, 10.5452)]
+    au     (X41): d=(5.748, 3.550) | lam38=(20.442, 12.625) | near_int=[('ln_lam25', 20.5, 20.5034), ('ln_kE4p', 4.5, 4.4698)] / [('ln_kE4m', 11.0, 10.9731), ('ln_k18p', 2.0, 2.0331)]
+    ae     (X14): d=(3.768, 2.219) | lam38=(13.401, 7.891) | near_int=[('ln_k13p', 2.5, 2.5377), ('ln_lam25', 13.5, 13.4413)] / [('ln_k13p', 1.5, 1.4943), ('ln_k25p', 1.0, 1.0225)]
+    b5     (41X): d=(0.272, 0.759) | lam38=(0.969, 2.698) | near_int=[('ln_lam18', 1.0, 0.9926), ('ln_lam25', 1.0, 0.972)] / [('ln_k13p', 0.5, 0.5109)]
+    X_upL  (X14): d=(1.894, 1.440) | lam38=(6.736, 5.12) | near_int=[('ln_kE4p', 1.5, 1.4728)] / [('ln_k38p', 0.5, 0.4768), ('ln_k13p', 1.0, 0.9695)]
+    Y_upR  (X41): d=(4.717, 3.822) | lam38=(16.775, 13.594) | near_int=[('ln_lam10', 29.0, 29.052)] / [('ln_kE4p', 3.0, 2.9724), ('ln_lam12', 16.5, 16.4694)]
+    Z_dn   (X14): d=(3.411, 1.985) | lam38=(12.131, 7.058) | near_int=[('ln_lam10', 21.0, 21.0096), ('ln_kE4m', 10.5, 10.544)] / [('ln_lam13', 8.0, 8.0231), ('ln_kE4p', 1.5, 1.5433)]
+    W_lep  (X14): d=(4.527, 2.491) | lam38=(16.099, 8.86) | near_int=[('ln_k38p', 1.5, 1.4992), ('ln_lam12', 19.5, 19.5041)] / []
+
+===============================================================================================
+PART (B): FORWARD CANONICAL 10-VS-5BAR STRUCTURAL RULES (NO FREE FITTING)
+===============================================================================================
+  Check g_8(theta) == theta? False (g8(theta)=(-2, -3, -4, -6, -5, -4, -3, -1))
+
+  Evaluating 11667 forward canonical 10-vs-5bar rules (batched 6 ops x 10 pairs x 2 contr x 2 variants)...
+  Evaluated 2739116 valid rank-3/non-degen forward CKM evaluations across 11695 rules in 127.65s.
+
+  [PDG Forward Summary] total=2739116: up<=1.3:3533, dn<=1.3:16916, lep<=1.3:3869, ckm<=1.3:13 | within<=1.3:0, within+ckm<=1.3:0, abs9<=1.3:0, full13<=1.3:0 (mean:0), full13<=2.0:0
+  Family breakdown (best full13_err, best mean_full13, best within_err, best ckm_err):
+    B1_sym10       (n=484704): full13= 10.404x (mean= 11.026x) [B1_D10^(-1)__5_D10_prod^(-0.5)] | within= 20.570x | ckm= 1.095x
+    B2_asymLR      (n=1429286): full13= 13.318x (mean= 11.562x) [B2a_lam38_Nm9^(2,1)__5_Kmax_min^(-0.5)] | within=  1.850x | ckm= 1.323x
+    B2_ec_ladder   (n=806889): full13= 10.284x (mean=  8.604x) [B2b_Kmax_D13^(1,-1)_ec_ec_lam38^(6)__5_prod^(-0.5)] | within=  2.009x | ckm= 1.492x
+    B3_sym10_pair  (n= 11520): full13= 12.031x (mean= 11.478x) [B3_D13_upmax__5_min^(0.5)] | within= 44.938x | ckm= 1.458x
+    B4_intrinsic   (n=  6717): full13= 23.228x (mean= 23.868x) [B4_E38_expy_LmR] | within= 12.696x | ckm= 2.665x
+  Top 10 closest overall full13 (PDG, literal trace/omega):
+    full13=10.284x (abs9=10.284x, w=(4.49,6.50,40.34), ckm= 8.60x) | B2b_Kmax_D13^(1,-1)_ec_ec_lam38^(6)__5_prod^(-0.5) | 13_J13 P=14 omega wide | V=(0.9199,0.0150,0.03238) J=-8.611e-05
+    full13=10.404x (abs9=10.404x, w=(61.07,8.94,18.67), ckm= 4.33x) | B1_D10^(-1)__5_D10_prod^(-0.5) | Q18 P=2X trace wide | V=(0.0597,0.0580,0.00212) J=+7.294e-06
+    full13=10.404x (abs9=10.404x, w=(61.07,8.94,18.67), ckm= 4.33x) | B1_D10^(-1)__5_D10_gmean^(-1) | Q18 P=2X trace wide | V=(0.0597,0.0580,0.00212) J=+7.294e-06
+    full13=10.843x (abs9=10.843x, w=(114.82,14.07,96.07), ckm= 8.35x) | B1_Kmax_D13^(-1)__5_Kmax_D13_max^(-1) | 13_J13 P=13 trace wide | V=(0.8100,0.0050,0.01196) J=-1.866e-05
+    full13=10.895x (abs9= 8.995x, w=(54.33,10.01,19.84), ckm=10.89x) | B1_D10^(-1)__5_D13_prod^(-0.5) | Q13 P=2X trace wide | V=(0.0207,0.0592,0.00561) J=+3.125e-06
+    full13=10.895x (abs9= 8.995x, w=(54.33,10.01,19.84), ckm=10.89x) | B1_D10^(-1)__5_D13_gmean^(-1) | Q13 P=2X trace wide | V=(0.0207,0.0592,0.00561) J=+3.125e-06
+    full13=10.990x (abs9=10.990x, w=(96.86,8.70,12.82), ckm= 7.87x) | B1_D10^(-2)__5_D10_min^(-1) | Q25 P=4X omega wide | V=(0.0286,0.0672,0.01268) J=+1.479e-05
+    full13=11.023x (abs9=11.018x, w=(54.33,13.48,19.84), ckm=11.02x) | B1_D10^(-1)__5_D10_gmean^(-1) | Q13 P=2X trace wide | V=(0.0204,0.0835,0.00763) J=+5.942e-06
+    full13=11.023x (abs9=11.018x, w=(54.33,13.48,19.84), ckm=11.02x) | B1_D10^(-1)__5_D10_prod^(-0.5) | Q13 P=2X trace wide | V=(0.0204,0.0835,0.00763) J=+5.942e-06
+    full13=11.151x (abs9=11.151x, w=(121.89,3.75,23.59), ckm= 7.95x) | B1_lamNm12^(0.5)__5_Kmax_max^(-1) | K8inv P=12 omega wide | V=(0.1101,0.0142,0.01670) J=-3.974e-06
+  Top 5 closest overall full13 (PDG, colour-mean norm 1/sqrt(3)):
+    full13_m= 8.604x (abs9_m= 7.131x, w=(4.49,6.50,40.34), ckm= 8.60x) | B2b_Kmax_D13^(1,-1)_ec_ec_lam38^(6)__5_prod^(-0.5) | 13_J13 P=14 omega wide | V=(0.9199,0.0150,0.03238) J=-8.611e-05
+    full13_m= 8.604x (abs9_m= 7.920x, w=(4.49,6.50,48.66), ckm= 8.60x) | B2b_Kmax_D13^(1,-1)_ec_ec_lam13^(6)__5_prod^(-0.5) | 13_J13 P=14 omega wide | V=(0.9199,0.0150,0.03238) J=-8.611e-05
+    full13_m= 8.604x (abs9_m= 8.294x, w=(4.49,6.50,52.82), ckm= 8.60x) | B2b_Kmax_D13^(1,-1)_ec_ec_lam12^(6)__5_prod^(-0.5) | 13_J13 P=14 omega wide | V=(0.9199,0.0150,0.03238) J=-8.611e-05
+    full13_m= 9.427x (abs9_m= 9.427x, w=(4.49,6.50,66.23), ckm= 8.60x) | B2b_Kmax_D13^(1,-1)_ec_ec_lam38^(4)__5_prod^(-0.5) | 13_J13 P=14 omega wide | V=(0.9199,0.0150,0.03238) J=-8.611e-05
+    full13_m=10.000x (abs9_m=10.000x, w=(4.49,6.50,73.42), ckm= 8.60x) | B2b_Kmax_D13^(1,-1)_ec_ec_lam13^(4)__5_prod^(-0.5) | 13_J13 P=14 omega wide | V=(0.9199,0.0150,0.03238) J=-8.611e-05
+  Top 5 closest within+CKM (PDG):
+    w+ckm= 3.396x (w=(2.38,3.40,1.51), abs9=279.48x, ckm= 3.32x) | B2a_lam38_Nm9^(-1,2)__5_lam38_Nm9_max^(0.5) | K8inv P=24 omega wide | V=(0.1302,0.0967,0.01179) J=+9.505e-06
+    w+ckm= 3.396x (w=(2.37,3.40,1.51), abs9=239.28x, ckm= 3.33x) | B2a_lam38_Nm9^(-1,2)__5_D13_max^(0.5) | K8inv P=24 omega wide | V=(0.1292,0.0967,0.01168) J=+9.502e-06
+    w+ckm= 3.839x (w=(3.84,3.08,2.22), abs9= 64.94x, ckm= 3.42x) | B2a_lam38_Nm9^(-1,2)__5_D13_min^(0.5) | 13_J13 P=24 omega wide | V=(0.0760,0.1310,0.01287) J=+4.084e-05
+    w+ckm= 3.986x (w=(3.61,3.90,3.99), abs9=152.56x, ckm= 2.15x) | B2a_D10^(-1,2)__5_Kmax_min^(1) | I P=24 omega wide | V=(0.1219,0.0713,0.00811) J=+1.605e-05
+    w+ckm= 3.998x (w=(3.41,3.52,4.00), abs9= 99.03x, ckm= 2.28x) | B2a_D10^(-1,2)__5_ec_lam38_min^(1) | I P=24 omega wide | V=(0.1219,0.0780,0.00857) J=+1.616e-05
+
+  [MZ Forward Summary] total=2739116: up<=1.3:5676, dn<=1.3:15903, lep<=1.3:3915, ckm<=1.3:13 | within<=1.3:0, within+ckm<=1.3:0, abs9<=1.3:0, full13<=1.3:0 (mean:0), full13<=2.0:0
+  Family breakdown (best full13_err, best mean_full13, best within_err, best ckm_err):
+    B1_sym10       (n=484704): full13= 10.895x (mean= 11.652x) [B1_D10^(-1)__5_D13_prod^(-0.5)] | within= 42.030x | ckm= 1.095x
+    B2_asymLR      (n=1429286): full13= 15.451x (mean= 15.577x) [B2a_lamNm12^(3,1)__5_ec_lam38_min^(-1)] | within=  1.682x | ckm= 1.323x
+    B2_ec_ladder   (n=806889): full13= 13.540x (mean=  9.388x) [B2b_Kmax_D13^(1,-1)_ec_ec_lam38^(6)__5_prod^(-0.5)] | within=  1.723x | ckm= 1.492x
+    B3_sym10_pair  (n= 11520): full13= 17.778x (mean= 15.798x) [B3_D13_upmax__5_prod^(0.5)] | within= 66.238x | ckm= 1.458x
+    B4_intrinsic   (n=  6717): full13= 23.840x (mean= 23.870x) [B4_E18_kp_LRh] | within= 12.833x | ckm= 2.665x
+  Top 10 closest overall full13 (MZ, literal trace/omega):
+    full13=10.895x (abs9=10.608x, w=(111.13,11.67,20.26), ckm=10.89x) | B1_D10^(-1)__5_D13_prod^(-0.5) | Q13 P=2X trace wide | V=(0.0207,0.0592,0.00561) J=+3.125e-06
+    full13=10.895x (abs9=10.608x, w=(111.13,11.67,20.26), ckm=10.89x) | B1_D10^(-1)__5_D13_gmean^(-1) | Q13 P=2X trace wide | V=(0.0207,0.0592,0.00561) J=+3.125e-06
+    full13=11.227x (abs9=11.227x, w=(122.57,7.75,54.56), ckm= 6.25x) | B1_Kmax_D13^(1)__5_D13_min^(0.5) | Q25 P=24 omega wide | V=(0.1365,0.0067,0.01184) J=-7.692e-06
+    full13=11.303x (abs9=11.303x, w=(124.92,14.04,19.17), ckm= 3.77x) | B1_D13^(-1)__5_D13_prod^(-0.5) | Q18 P=2X trace wide | V=(0.0598,0.0809,0.00286) J=+1.375e-05
+    full13=11.303x (abs9=11.303x, w=(124.92,14.04,19.17), ckm= 3.77x) | B1_D13^(-1)__5_D13_gmean^(-1) | Q18 P=2X trace wide | V=(0.0598,0.0809,0.00286) J=+1.375e-05
+    full13=11.368x (abs9=11.368x, w=(124.92,13.19,18.05), ckm= 4.00x) | B1_lamNm12^(-1)__5_D13_prod^(-0.5) | Q18 P=2X trace wide | V=(0.0563,0.0753,0.00253) J=+1.068e-05
+    full13=11.368x (abs9=11.368x, w=(124.92,13.19,18.05), ckm= 4.00x) | B1_lamNm12^(-1)__5_D13_gmean^(-1) | Q18 P=2X trace wide | V=(0.0563,0.0753,0.00253) J=+1.068e-05
+    full13=11.974x (abs9=11.974x, w=(111.13,21.10,20.26), ckm=11.30x) | B1_D13^(-1)__5_D13_prod^(-0.5) | Q13 P=2X trace wide | V=(0.0199,0.1222,0.01047) J=+1.171e-05
+    full13=11.974x (abs9=11.974x, w=(111.13,21.10,20.26), ckm=11.30x) | B1_D13^(-1)__5_D13_gmean^(-1) | Q13 P=2X trace wide | V=(0.0199,0.1222,0.01047) J=+1.171e-05
+    full13=12.042x (abs9=12.042x, w=(111.13,19.85,19.10), ckm=11.92x) | B1_lamNm12^(-1)__5_D13_prod^(-0.5) | Q13 P=2X trace wide | V=(0.0189,0.1123,0.00923) J=+8.978e-06
+  Top 5 closest overall full13 (MZ, colour-mean norm 1/sqrt(3)):
+    full13_m= 9.388x (abs9_m= 9.388x, w=(4.83,6.24,41.19), ckm= 8.60x) | B2b_Kmax_D13^(1,-1)_ec_ec_lam38^(6)__5_prod^(-0.5) | 13_J13 P=14 omega wide | V=(0.9199,0.0150,0.03238) J=-8.611e-05
+    full13_m=10.427x (abs9_m=10.427x, w=(4.83,6.24,49.68), ckm= 8.60x) | B2b_Kmax_D13^(1,-1)_ec_ec_lam13^(6)__5_prod^(-0.5) | 13_J13 P=14 omega wide | V=(0.9199,0.0150,0.03238) J=-8.611e-05
+    full13_m=10.920x (abs9_m=10.920x, w=(4.83,6.24,53.93), ckm= 8.60x) | B2b_Kmax_D13^(1,-1)_ec_ec_lam12^(6)__5_prod^(-0.5) | 13_J13 P=14 omega wide | V=(0.9199,0.0150,0.03238) J=-8.611e-05
+    full13_m=11.652x (abs9_m=11.531x, w=(111.13,19.23,19.48), ckm=11.65x) | B1_lamNm9^(-1)__5_lamNm9_prod^(-0.5) | Q13 P=2X trace wide | V=(0.0193,0.1077,0.00909) J=+8.675e-06
+    full13_m=11.652x (abs9_m=11.531x, w=(111.13,19.23,19.48), ckm=11.65x) | B1_lamNm9^(-1)__5_lamNm9_gmean^(-1) | Q13 P=2X trace wide | V=(0.0193,0.1077,0.00909) J=+8.675e-06
+  Top 5 closest within+CKM (MZ):
+    w+ckm= 3.063x (w=(2.60,2.95,1.63), abs9= 63.54x, ckm= 3.06x) | B2a_lam38_Nm9^(-1,2)__5_Kmax_min^(1) | 13_J13 P=24 omega wide | V=(0.0760,0.1020,0.01153) J=+1.538e-05
+    w+ckm= 3.135x (w=(2.44,2.95,1.80), abs9= 47.59x, ckm= 3.13x) | B2a_lam38_Nm9^(-1,2)__5_ec_lam38_min^(1) | 13_J13 P=24 omega wide | V=(0.0760,0.1095,0.01180) J=+2.208e-05
+    w+ckm= 3.419x (w=(3.06,2.95,2.27), abs9= 50.36x, ckm= 3.42x) | B2a_lam38_Nm9^(-1,2)__5_D13_min^(0.5) | 13_J13 P=24 omega wide | V=(0.0760,0.1310,0.01287) J=+4.084e-05
+    w+ckm= 3.600x (w=(2.89,3.20,3.60), abs9= 83.91x, ckm= 3.49x) | B2a_D10^(-1,2)__5_Kmax_min^(1) | Q18 P=24 omega wide | V=(0.0769,0.1461,0.01053) J=+1.919e-05
+    w+ckm= 3.612x (w=(3.10,2.48,1.80), abs9= 72.76x, ckm= 3.61x) | B2a_lam38_Nm9^(-1,2)__5_ec_lam38_prod^(1) | 13_J13 P=24 omega wide | V=(0.0975,0.1093,0.01359) J=+1.464e-05
+
+--- Exact 70-dps mpmath + std == bip_g8_tits verification on Top Forward Hits ---
+  [VERIFIED 70-dps std==bip_g8_tits] B2b_Kmax_D13^(1,-1)_ec_ec_lam38^(6)__5_prod^(-0.5) | 13_J13 P=14 omega wide (diff=3.5e-69)
+  [VERIFIED 70-dps std==bip_g8_tits] B1_D10^(-1)__5_D10_prod^(-0.5) | Q18 P=2X trace wide (diff=4.09e-70)
+  [VERIFIED 70-dps std==bip_g8_tits] B1_D10^(-1)__5_D10_gmean^(-1) | Q18 P=2X trace wide (diff=4.09e-70)
+  [VERIFIED 70-dps std==bip_g8_tits] B1_Kmax_D13^(-1)__5_Kmax_D13_max^(-1) | 13_J13 P=13 trace wide (diff=9.95e-69)
+  [VERIFIED 70-dps std==bip_g8_tits] B1_D10^(-1)__5_D13_prod^(-0.5) | Q13 P=2X trace wide (diff=6.45e-71)
+  [VERIFIED 70-dps std==bip_g8_tits] B2b_Kmax_D13^(1,-1)_ec_ec_lam13^(6)__5_prod^(-0.5) | 13_J13 P=14 omega wide (diff=3.5e-69)
+  [VERIFIED 70-dps std==bip_g8_tits] B2b_Kmax_D13^(1,-1)_ec_ec_lam12^(6)__5_prod^(-0.5) | 13_J13 P=14 omega wide (diff=3.5e-69)
+  [VERIFIED 70-dps std==bip_g8_tits] B1_D10^(-1)__5_D13_gmean^(-1) | Q13 P=2X trace wide (diff=6.34e-71)
+  [VERIFIED 70-dps std==bip_g8_tits] B1_Kmax_D13^(1)__5_D13_min^(0.5) | Q25 P=24 omega wide (diff=4.57e-65)
+  [VERIFIED 70-dps std==bip_g8_tits] B1_D13^(-1)__5_D13_prod^(-0.5) | Q18 P=2X trace wide (diff=5.62e-70)
+  [VERIFIED 70-dps std==bip_g8_tits] B1_D13^(-1)__5_D13_gmean^(-1) | Q18 P=2X trace wide (diff=5.94e-70)
+  [ROOT_STOREY invariance check, P=4X K8inv up] fixed-basis std==bip_g8_tits: False (std=[8525.578639704649, 17148.38927820124, 26826.628082441384] vs bip=[19547.56257235369, 442851.1546860186, 654958.6191030728]) | transported std==bip_g8_tits: True
+
+Done in 667.22s.

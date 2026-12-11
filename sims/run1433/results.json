@@ -1,0 +1,846 @@
+{
+ "A": {
+  "two-slit n=2, flip a bit of S (V balanced)": {
+   "S": {
+    "flips_counted": {
+     "1": 16
+    },
+    "always_even": false,
+    "always_odd": true
+   },
+   "V": {
+    "flips_counted": {
+     "0": 16
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "path S++V": {
+    "flips_counted": {
+     "1": 16
+    },
+    "always_even": false,
+    "always_odd": true
+   },
+   "path S++NOT V": {
+    "flips_counted": {
+     "1": 16
+    },
+    "always_even": false,
+    "always_odd": true
+   },
+   "bright port (2nd event)": {
+    "flips_counted": {
+     "2": 16
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "dark port (2nd event)": {
+    "flips_counted": {
+     "2": 16
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "3rd event, sum": {
+    "flips_counted": {
+     "4": 16
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "3rd event, difference": {
+    "flips_counted": {
+     "4": 16
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "pair grid of the dark port": {
+    "flips_counted": {
+     "24": 16
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "pair grid of the bright port": {
+    "flips_counted": {
+     "24": 16
+    },
+    "always_even": true,
+    "always_odd": false
+   }
+  },
+  "two-slit n=2, flip a bit of V (any V)": {
+   "S": {
+    "flips_counted": {
+     "0": 32
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "V": {
+    "flips_counted": {
+     "1": 32
+    },
+    "always_even": false,
+    "always_odd": true
+   },
+   "path S++V": {
+    "flips_counted": {
+     "1": 32
+    },
+    "always_even": false,
+    "always_odd": true
+   },
+   "path S++NOT V": {
+    "flips_counted": {
+     "1": 32
+    },
+    "always_even": false,
+    "always_odd": true
+   },
+   "bright port (2nd event)": {
+    "flips_counted": {
+     "2": 32
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "dark port (2nd event)": {
+    "flips_counted": {
+     "2": 32
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "3rd event, sum": {
+    "flips_counted": {
+     "4": 32
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "3rd event, difference": {
+    "flips_counted": {
+     "4": 32
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "pair grid of the dark port": {
+    "flips_counted": {
+     "24": 32
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "pair grid of the bright port": {
+    "flips_counted": {
+     "24": 32
+    },
+    "always_even": true,
+    "always_odd": false
+   }
+  },
+  "two-slit n=2, parity of ones in the ports over all S, balanced V": {
+   "bright": [
+    0
+   ],
+   "dark": [
+    0
+   ]
+  },
+  "two-slit n=4, flip a bit of S (V balanced)": {
+   "S": {
+    "flips_counted": {
+     "1": 384
+    },
+    "always_even": false,
+    "always_odd": true
+   },
+   "V": {
+    "flips_counted": {
+     "0": 384
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "path S++V": {
+    "flips_counted": {
+     "1": 384
+    },
+    "always_even": false,
+    "always_odd": true
+   },
+   "path S++NOT V": {
+    "flips_counted": {
+     "1": 384
+    },
+    "always_even": false,
+    "always_odd": true
+   },
+   "bright port (2nd event)": {
+    "flips_counted": {
+     "2": 384
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "dark port (2nd event)": {
+    "flips_counted": {
+     "2": 384
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "3rd event, sum": {
+    "flips_counted": {
+     "4": 384
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "3rd event, difference": {
+    "flips_counted": {
+     "4": 384
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "pair grid of the dark port": {
+    "flips_counted": {
+     "56": 384
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "pair grid of the bright port": {
+    "flips_counted": {
+     "56": 384
+    },
+    "always_even": true,
+    "always_odd": false
+   }
+  },
+  "two-slit n=4, flip a bit of V (any V)": {
+   "S": {
+    "flips_counted": {
+     "0": 1024
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "V": {
+    "flips_counted": {
+     "1": 1024
+    },
+    "always_even": false,
+    "always_odd": true
+   },
+   "path S++V": {
+    "flips_counted": {
+     "1": 1024
+    },
+    "always_even": false,
+    "always_odd": true
+   },
+   "path S++NOT V": {
+    "flips_counted": {
+     "1": 1024
+    },
+    "always_even": false,
+    "always_odd": true
+   },
+   "bright port (2nd event)": {
+    "flips_counted": {
+     "2": 1024
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "dark port (2nd event)": {
+    "flips_counted": {
+     "2": 1024
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "3rd event, sum": {
+    "flips_counted": {
+     "4": 1024
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "3rd event, difference": {
+    "flips_counted": {
+     "4": 1024
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "pair grid of the dark port": {
+    "flips_counted": {
+     "56": 1024
+    },
+    "always_even": true,
+    "always_odd": false
+   },
+   "pair grid of the bright port": {
+    "flips_counted": {
+     "56": 1024
+    },
+    "always_even": true,
+    "always_odd": false
+   }
+  },
+  "two-slit n=4, parity of ones in the ports over all S, balanced V": {
+   "bright": [
+    0
+   ],
+   "dark": [
+    0
+   ]
+  },
+  "two-slit n=2: the ports as sign patterns of 8 wires": {
+   "bright": {
+    "distinct": 8,
+    "in E8's 128 (even)": 8,
+    "in the odd 128": 0
+   },
+   "dark": {
+    "distinct": 8,
+    "in E8's 128 (even)": 8,
+    "in the odd 128": 0
+   }
+  },
+  "BOT-326 link (two layers)": {
+   "ring2: old layer ++ new layer, sizes [2, 3, 4, 5, 6, 7, 8, 9, 10]": {
+    "flips_counted": {
+     "1": 4610,
+     "2": 9212,
+     "3": 4610
+    },
+    "always_even": false
+   },
+   "a1: old layer ++ new layer, sizes [2, 3, 4, 5, 6, 7, 8, 9, 10]": {
+    "flips_counted": {
+     "1": 4610,
+     "3": 9212,
+     "5": 4610
+    },
+    "always_even": false
+   },
+   "a2: old layer ++ new layer, sizes [2, 3, 4, 5, 6, 7, 8, 9, 10]": {
+    "flips_counted": {
+     "1": 4610,
+     "3": 9212,
+     "5": 4610
+    },
+    "always_even": false
+   },
+   "a4: old layer ++ new layer, sizes [2, 4, 8]": {
+    "flips_counted": {
+     "1": 548,
+     "3": 1024,
+     "5": 548
+    },
+    "always_even": false
+   }
+  },
+  "whole NOR layers (BOT-327 setting)": {
+   "a1 sizes [2, 3, 4, 5]: layer 1": {
+    "odd_cases": 0,
+    "even_cases": 256
+   },
+   "a1 sizes [2, 3, 4, 5]: layer 2": {
+    "odd_cases": 0,
+    "even_cases": 256
+   },
+   "a1 sizes [2, 3, 4, 5]: layer 3": {
+    "odd_cases": 0,
+    "even_cases": 256
+   },
+   "a1 sizes [2, 3, 4, 5]: layers 1++2": {
+    "odd_cases": 0,
+    "even_cases": 256
+   },
+   "a1 sizes [2, 3, 4, 5]: layers 2++3": {
+    "odd_cases": 0,
+    "even_cases": 256
+   },
+   "a2 sizes [2, 3, 4, 5]: layer 1": {
+    "odd_cases": 0,
+    "even_cases": 256
+   },
+   "a2 sizes [2, 3, 4, 5]: layer 2": {
+    "odd_cases": 0,
+    "even_cases": 256
+   },
+   "a2 sizes [2, 3, 4, 5]: layer 3": {
+    "odd_cases": 0,
+    "even_cases": 256
+   },
+   "a2 sizes [2, 3, 4, 5]: layers 1++2": {
+    "odd_cases": 0,
+    "even_cases": 256
+   },
+   "a2 sizes [2, 3, 4, 5]: layers 2++3": {
+    "odd_cases": 0,
+    "even_cases": 256
+   },
+   "a4 sizes [2, 4]: layer 1": {
+    "odd_cases": 0,
+    "even_cases": 72
+   },
+   "a4 sizes [2, 4]: layer 2": {
+    "odd_cases": 0,
+    "even_cases": 72
+   },
+   "a4 sizes [2, 4]: layer 3": {
+    "odd_cases": 0,
+    "even_cases": 72
+   },
+   "a4 sizes [2, 4]: layers 1++2": {
+    "odd_cases": 0,
+    "even_cases": 72
+   },
+   "a4 sizes [2, 4]: layers 2++3": {
+    "odd_cases": 0,
+    "even_cases": 72
+   },
+   "DifferenceParity.diff_at_odd_lag bundle (NOT NOT i, NOT j)": {
+    "flips_counted": {
+     "1": 8
+    },
+    "always_even": false,
+    "always_odd": true
+   }
+  },
+  "ring of NOTs (BOT-329)": {
+   "N=2": {
+    "gate 0 over one lap": {
+     "1": 8
+    },
+    "gate 0 over two laps": {
+     "2": 8
+    },
+    "all gates at one tick": {
+     "1": 8
+    }
+   },
+   "N=3": {
+    "gate 0 over one lap": {
+     "1": 24
+    },
+    "gate 0 over two laps": {
+     "2": 24
+    },
+    "all gates at one tick": {
+     "1": 24
+    }
+   },
+   "N=4": {
+    "gate 0 over one lap": {
+     "1": 64
+    },
+    "gate 0 over two laps": {
+     "2": 64
+    },
+    "all gates at one tick": {
+     "1": 64
+    }
+   },
+   "N=5": {
+    "gate 0 over one lap": {
+     "1": 160
+    },
+    "gate 0 over two laps": {
+     "2": 160
+    },
+    "all gates at one tick": {
+     "1": 160
+    }
+   },
+   "N=6": {
+    "gate 0 over one lap": {
+     "1": 384
+    },
+    "gate 0 over two laps": {
+     "2": 384
+    },
+    "all gates at one tick": {
+     "1": 384
+    }
+   },
+   "N=7": {
+    "gate 0 over one lap": {
+     "1": 896
+    },
+    "gate 0 over two laps": {
+     "2": 896
+    },
+    "all gates at one tick": {
+     "1": 896
+    }
+   },
+   "N=8": {
+    "gate 0 over one lap": {
+     "1": 2048
+    },
+    "gate 0 over two laps": {
+     "2": 2048
+    },
+    "all gates at one tick": {
+     "1": 2048
+    }
+   },
+   "N=9": {
+    "gate 0 over one lap": {
+     "1": 4608
+    },
+    "gate 0 over two laps": {
+     "2": 4608
+    },
+    "all gates at one tick": {
+     "1": 4608
+    }
+   }
+  }
+ },
+ "B": {
+  "sign_sets_keeping_all_four_pair_parities": 16,
+  "all_of_them_even": true,
+  "even_sign_sets": 128,
+  "parity_classes_of_256": {
+   "classes": 16,
+   "patterns_each": [
+    16
+   ]
+  },
+  "even_128_are_the_classes_with_even_minus_count": true,
+  "classes_hit_by_even_128": 8,
+  "patterns_with_all_four_pair_parities_plus": 16,
+  "pairs_inside_one_tower_pair": 16,
+  "pairs_across_two_tower_pairs": 96,
+  "permutations_keeping_the_pairing": 384,
+  "monomial_symmetries_of_E8_keeping_the_pairing": 49152,
+  "monomial_symmetries_keeping_each_pair_parity": 256,
+  "frames_in_the_orbit_of_the_pairing_frame": 2025,
+  "frame_stabilizer_order (696729600 / orbit)": "344064",
+  "storeys_cumulative": {
+   "1": {
+    "roots": 2,
+    "pairs": 0,
+    "patterns": 2,
+    "pattern_wires_that_vary": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "patterns_equal_2^(varying wires - 1)": false
+   },
+   "2": {
+    "roots": 4,
+    "pairs": 2,
+    "patterns": 2,
+    "pattern_wires_that_vary": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "patterns_equal_2^(varying wires - 1)": false
+   },
+   "3": {
+    "roots": 8,
+    "pairs": 4,
+    "patterns": 4,
+    "pattern_wires_that_vary": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "patterns_equal_2^(varying wires - 1)": false
+   },
+   "4": {
+    "roots": 20,
+    "pairs": 12,
+    "patterns": 8,
+    "pattern_wires_that_vary": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "patterns_equal_2^(varying wires - 1)": false
+   },
+   "5": {
+    "roots": 40,
+    "pairs": 24,
+    "patterns": 16,
+    "pattern_wires_that_vary": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "patterns_equal_2^(varying wires - 1)": false
+   },
+   "6": {
+    "roots": 72,
+    "pairs": 40,
+    "patterns": 32,
+    "pattern_wires_that_vary": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "patterns_equal_2^(varying wires - 1)": false
+   },
+   "7": {
+    "roots": 126,
+    "pairs": 62,
+    "patterns": 64,
+    "pattern_wires_that_vary": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "patterns_equal_2^(varying wires - 1)": false
+   },
+   "8": {
+    "roots": 240,
+    "pairs": 112,
+    "patterns": 128,
+    "pattern_wires_that_vary": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "patterns_equal_2^(varying wires - 1)": true
+   }
+  },
+  "root_ratios_storey_to_next": [
+   "2",
+   "2",
+   "5/2",
+   "2",
+   "9/5",
+   "7/4",
+   "40/21"
+  ],
+  "root_exact_doublings_at": [
+   "1->2",
+   "2->3",
+   "4->5"
+  ],
+  "pattern_exact_doublings_at": [
+   "2->3",
+   "3->4",
+   "4->5",
+   "5->6",
+   "6->7",
+   "7->8"
+  ],
+  "pairs_against_D_(n-1) count 2(n-1)(n-2)": {
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    4,
+    4
+   ],
+   "4": [
+    12,
+    12
+   ],
+   "5": [
+    24,
+    24
+   ],
+   "6": [
+    40,
+    40
+   ],
+   "7": [
+    62,
+    60
+   ],
+   "8": [
+    112,
+    84
+   ]
+  }
+ },
+ "C": {
+  "one_NOT_carries_E8_onto_E8odd": true,
+  "E8odd_inner_products_whole_(in_true_units)": true,
+  "E8odd_closed_under_its_own_mirrors": true,
+  "intersection": 112,
+  "union": 368,
+  "norm2_vectors_of_D8_dual": 368,
+  "union_equals_norm2_of_D8_dual": true,
+  "inner_products_even_with_odd_patterns": {
+   "-3/2": 1024,
+   "-1/2": 7168,
+   "1/2": 7168,
+   "3/2": 1024
+  },
+  "union_is_a_root_system": false,
+  "scatter8 on E8": {
+   "pair": 112,
+   "even pattern": 128
+  },
+  "scatter8 on E8odd": {
+   "off (not whole in doubled coordinates)": 128,
+   "even pattern": 56,
+   "pair": 56
+  },
+  "mirror8 on E8": {
+   "pair": 112,
+   "even pattern": 128
+  },
+  "mirror8 on E8odd": {
+   "off (not whole in doubled coordinates)": 128,
+   "even pattern": 56,
+   "pair": 56
+  },
+  "NOT, scatter8, NOT: on E8": {
+   "off (not whole in doubled coordinates)": 128,
+   "pair": 56,
+   "odd pattern": 56
+  },
+  "NOT, scatter8, NOT: on E8odd": {
+   "odd pattern": 128,
+   "pair": 112
+  },
+  "scatter8 then one NOT: on E8": {
+   "pair": 112,
+   "odd pattern": 128
+  },
+  "one NOT then scatter8: on E8": {
+   "off (not whole in doubled coordinates)": 128,
+   "pair": 56,
+   "even pattern": 56
+  },
+  "mirror8 = - D scatter8 D, D = NOTs on the links of odd sign": true,
+  "NOTs in D": 4,
+  "norSign and nandSign differ at (between rounds)": 6,
+  "NOTs between rounds: NOR rule": 7,
+  "NOTs between rounds: NAND rule": 1,
+  "one NOT between rounds keeps E8, each of the 8 positions": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "tick = scatter8 then NOT on wire 1, from E8": [
+   "E8odd",
+   "off"
+  ],
+  "trace of refl(all-plus pattern) times refl(odd pattern)": {
+   "17/4": 112,
+   "25/4": 16
+  },
+  "E8 and E8odd mirrors together close": false,
+  "swaps and two NOTs keep E8odd": true
+ },
+ "X": {
+  "doubling wirings: every gate's input pair occurs an even number of times": {
+   "a1": true,
+   "a2": true,
+   "a4": true
+  },
+  "storey patterns = +-(node-1 pattern with an even set of NOTs on wires 1..n-1)": {
+   "1": {
+    "patterns": 2,
+    "built": 2,
+    "equal": true
+   },
+   "2": {
+    "patterns": 2,
+    "built": 2,
+    "equal": true
+   },
+   "3": {
+    "patterns": 4,
+    "built": 4,
+    "equal": true
+   },
+   "4": {
+    "patterns": 8,
+    "built": 8,
+    "equal": true
+   },
+   "5": {
+    "patterns": 16,
+    "built": 16,
+    "equal": true
+   },
+   "6": {
+    "patterns": 32,
+    "built": 32,
+    "equal": true
+   },
+   "7": {
+    "patterns": 64,
+    "built": 64,
+    "equal": true
+   },
+   "8": {
+    "patterns": 128,
+    "built": 128,
+    "equal": true
+   }
+  }
+ }
+}

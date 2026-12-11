@@ -1,0 +1,211 @@
+OK   0 five places, 10 + 10 nucleon roots, one changer, 20 movers, six joiners, two eights
+
+== 1. what can leave with (A, N - Z) unchanged
+OK   1 charges as products: Y = <x, s5>/6, T3 = <x, c>/2, Q = <x, s5/6 + c/2> on all 240 (tick labels); so A = <S, s5>/3, N - Z = -<S, c>, Q(S) = Z
+   roots with product 0 with s5 and with c (kind, colour, Q, T3, Y): {('gluon', '8', '0', '0', '0'): 6, ('mover', '1', '0', '0', '0'): 20}
+OK   1 of the 240 roots exactly 26 have (A, N - Z) = (0, 0): the 20 movers and SIX others, and the six are the six gluons: colour 8, Q = T3 = Y = 0
+OK   1 all 20 movers: colourless (colour 1), T3 = 0, Y = 0, Q = 0, day sum f = 0 | Counter({'nu^c/singlet': 20})
+OK   1 the six gluons are the movers among the three ADDED places, and the same six for both eights
+   all electrically neutral colourless roots (Q = 0, colour 1) by kind: {'n': 10, 'mover': 20, 'nu': 10} | total 40
+   eight 0: the 56 movers (kind, colour, Q, T3): {('Qbar', '3b', '-2/3', '-1/2'): 15, ('gluon', '8', '0', '0'): 6, ('nu^c/singlet', '1', '0', '0'): 20, ('Q', '3', '2/3', '1/2'): 15}
+OK   1 eight 0: grade 0 (product 0 with the sum of the eight) = exactly the 56 movers; with product 0 with c also: the same 26 (20 + 6 gluons); neutral AND colourless: the 20 only
+   eight 1: the 56 movers (kind, colour, Q, T3): {('Q', '3', '-1/3', '-1/2'): 15, ('gluon', '8', '0', '0'): 6, ('nu^c/singlet', '1', '0', '0'): 20, ('Qbar', '3b', '1/3', '1/2'): 15}
+OK   1 eight 1: grade 0 (product 0 with the sum of the eight) = exactly the 56 movers; with product 0 with c also: the same 26 (20 + 6 gluons); neutral AND colourless: the 20 only
+   Cartan: all eight directions have weight 0 (no charge of any kind). Gram of (s5, c): [[30, 0], [0, 2]] | Q-dual = s5/6 + c/2, |Q-dual|^2 = 4/3
+OK   1 the direction of Q (the textbook photon, a Cartan direction) is s5/6 + c/2: it lies in the plane of s5 and c, to which every mover is perpendicular; <s5, c> = 0
+   frames at E12 (four day sums under the turn of four; T; m^2 = T^2 - sum f_i^2):
+     mover         {'((0, -3, -2, -1), -6, 22)': 2, '((0, -2, -4, -2), -8, 40)': 2, '((0, -2, 0, 2), 0, -8)': 1, '((0, -1, -2, -3), -6, 22)': 2, '((0, -1, -2, 1), -2, -2)': 1, '((0, -1, 2, 1), 2, -2)': 1, '((0, 0, 0, 0), 0, 0)': 2, '((0, 1, -2, -1), -2, -2)': 1, '((0, 1, 2, -1), 2, -2)': 1, '((0, 1, 2, 3), 6, 22)': 2, '((0, 2, 0, -2), 0, -8)': 1, '((0, 2, 4, 2), 8, 40)': 2, '((0, 3, 2, 1), 6, 22)': 2}
+     gluon         {'((0, -2, 0, 2), 0, -8)': 1, '((0, -1, -2, 1), -2, -2)': 1, '((0, -1, 2, 1), 2, -2)': 1, '((0, 1, -2, -1), -2, -2)': 1, '((0, 1, 2, -1), 2, -2)': 1, '((0, 2, 0, -2), 0, -8)': 1}
+     changer       {'((0, -2, 0, -2), -4, 8)': 1}
+     place         {'((-6, -6, -6, -6), -24, 432)': 2, '((-6, -5, -4, -3), -18, 238)': 1, '((-6, -4, -2, -4), -16, 184)': 1, '((-6, -3, -4, -5), -18, 238)': 1}
+     proton root   {'((-3, -6, -5, -4), -18, 238)': 1, '((-3, -5, -3, -5), -16, 188)': 1, '((-3, -4, -5, -6), -18, 238)': 1, '((-3, -4, -1, -2), -10, 70)': 2, '((-3, -3, -3, -3), -12, 108)': 2, '((-3, -2, -1, -4), -10, 70)': 2, '((-3, -1, 1, -1), -4, 4)': 1}
+     neutron root  {'((-3, -4, -5, -2), -14, 142)': 1, '((-3, -3, -3, -3), -12, 108)': 1, '((-3, -2, -5, -4), -14, 142)': 1, '((-3, -2, -1, 0), -6, 22)': 2, '((-3, -1, -3, -1), -8, 44)': 2, '((-3, 0, -1, -2), -6, 22)': 2, '((-3, 1, 1, 1), 0, -12)': 1}
+   roots with the zero frame: {'mover': 2} | roots whose frame is on ONE link only (c n_j): {}
+   pairs of roots whose frames differ on ONE link (a sheds c n_j to become b): 608 ordered pairs, c values {4: 304, -4: 304}
+   m^2 of the 20 movers' frames: {-8: 2, -2: 4, 0: 2, 22: 8, 40: 4} | null and not zero: 0
+   the two movers with the zero frame (from, to): [(4, 3), (3, 4)] | own time T of the 20: {-8: 2, -6: 4, -2: 2, 0: 4, 2: 2, 6: 4, 8: 2}
+   among them between nucleus roots (kind a, kind b, c, a - b a root?, dQ, dA, d(N-Z)): {('n', 'p', 4, 'no root', '-1', '0', 2): 10, ('n', 'p', -4, 'no root', '-1', '0', 2): 6, ('p', 'n', 4, 'no root', '1', '0', -2): 6, ('p', 'n', -4, 'no root', '1', '0', -2): 10}
+   sheddings that change neither Q nor A nor N - Z: 224; {('Q', 'Q', 4, 'no root'): 12, ('ubar(u)', 'ubar(u)', 4, 'no root'): 6, ('d^c', 'd^c', 4, 'no root'): 26, ('dbar', 'dbar', 4, 'no root'): 26, ('Q', 'Q', -4, 'no root'): 12, ('mover', 'mover', 4, 'no root'): 10, ('mover', 'gluon', 4, 'no root'): 6, ('d^c', 'd^c', -4, 'no root'): 26, ('Qbar', 'Qbar', 4, 'no root'): 12, ('Qbar', 'Qbar', -4, 'no root'): 12, ('ubar(u)', 'ubar(u)', -4, 'no root'): 6, ('dbar', 'dbar', -4, 'no root'): 26, ('gluon', 'mover', -4, 'no root'): 6, ('gluon', 'gluon', 4, 'no root'): 2, ('gluon', 'mover', 4, 'no root'): 6, ('gluon', 'gluon', -4, 'no root'): 2, ('u^c', 'u^c', 4, 'no root'): 6, ('mover', 'mover', -4, 'no root'): 10, ('mover', 'gluon', -4, 'no root'): 6, ('u^c', 'u^c', -4, 'no root'): 6}
+   pairs of movers (m, m') with frame(m) - frame(m') = 4 n_j: 10; (m as from->to, m', <m, m'>, link j, frame m, frame m'):
+       (4, 0) (0, 1) -1 3 (0, 1, 2, 3) (0, 1, 2, -1) | one nucleon root moved by m then -m' (either order): 0 | two different nucleon roots, one by m, one by -m': 32
+       (3, 0) (0, 1) -1 3 (0, 1, 2, 3) (0, 1, 2, -1) | one nucleon root moved by m then -m' (either order): 0 | two different nucleon roots, one by m, one by -m': 32
+       (4, 2) (2, 1) -1 1 (0, 3, 2, 1) (0, -1, 2, 1) | one nucleon root moved by m then -m' (either order): 0 | two different nucleon roots, one by m, one by -m': 32
+       (3, 2) (2, 1) -1 1 (0, 3, 2, 1) (0, -1, 2, 1) | one nucleon root moved by m then -m' (either order): 0 | two different nucleon roots, one by m, one by -m': 32
+       (2, 1) (1, 0) -1 2 (0, -1, 2, 1) (0, -1, -2, 1) | one nucleon root moved by m then -m' (either order): 0 | two different nucleon roots, one by m, one by -m': 32
+       (1, 0) (0, 3) -1 3 (0, -1, -2, 1) (0, -1, -2, -3) | one nucleon root moved by m then -m' (either order): 0 | two different nucleon roots, one by m, one by -m': 32
+       (1, 0) (0, 4) -1 3 (0, -1, -2, 1) (0, -1, -2, -3) | one nucleon root moved by m then -m' (either order): 0 | two different nucleon roots, one by m, one by -m': 32
+       (0, 1) (1, 2) -1 2 (0, 1, 2, -1) (0, 1, -2, -1) | one nucleon root moved by m then -m' (either order): 0 | two different nucleon roots, one by m, one by -m': 32
+       (1, 2) (2, 3) -1 1 (0, 1, -2, -1) (0, -3, -2, -1) | one nucleon root moved by m then -m' (either order): 0 | two different nucleon roots, one by m, one by -m': 32
+       (1, 2) (2, 4) -1 1 (0, 1, -2, -1) (0, -3, -2, -1) | one nucleon root moved by m then -m' (either order): 0 | two different nucleon roots, one by m, one by -m': 32
+OK   1 no single mover has a frame on one link, but 10 pairs of movers have frames that differ by exactly 4 n_j: two slot changes together can shed one link's frame | {'pairs': 10, 'products': {-1: 10}, 'links': {3: 4, 1: 4, 2: 2}, 'one_nucleon_two_steps': 0, 'two_nucleons': 320}
+
+== 2. clusters of nucleon roots joined by movers (five places, A <= 8)
+OK   2 a mover added to a nucleon root (product -1) gives a root of the same kind whose slot shares one place: 6 a root, 120 in all; the difference of every such pair is a mover
+   |S|^2 = 2A + 2(exchange pairs - links); one mover: a -> a + m, D|S|^2 = 2<S - a, m>; D(sum G^2) = 6 D|S|^2 (CRY-1910)
+   (Z, N) name: states | distinct sums S | components of the mover graph | levels {|S|^2: states} | D|S|^2 over all mover steps
+   (0,1)      :     10 |    10 | 1 | {2: 10} | {0: 60}
+   (0,2)      :     45 |    35 | 1 | {4: 15, 6: 30} | {-2: 120, 0: 240, 2: 120}
+   (1,1) d    :    100 |    45 | 1 | {2: 30, 4: 60, 6: 10} | {-2: 360, 0: 480, 2: 360}
+   (0,3)      :    120 |    65 | 1 | {8: 30, 10: 60, 12: 30} | {-4: 60, -2: 480, 0: 600, 2: 480, 4: 60}
+   (1,2) t    :    450 |   125 | 1 | {4: 90, 6: 210, 8: 90, 10: 60} | {-4: 540, -2: 1920, 0: 2580, 2: 1920, 4: 540}
+   (0,4)      :    210 |   100 | 1 | {14: 70, 16: 75, 18: 60, 20: 5} | {-4: 240, -2: 840, 0: 1200, 2: 840, 4: 240}
+   (1,3)      :   1200 |   220 | 1 | {8: 310, 10: 360, 12: 360, 14: 80, 16: 90} | {-6: 240, -4: 2400, -2: 5520, 0: 7680, 2: 5520, 4: 2400, 6: 240}
+   (2,2) He-4 :   2025 |   250 | 1 | {6: 480, 8: 585, 10: 600, 12: 150, 14: 180, 16: 30} | {-6: 720, -4: 4320, -2: 10080, 0: 12960, 2: 10080, 4: 4320, 6: 720}
+   (0,5)      :    252 |   111 | 1 | {20: 12, 22: 120, 24: 60, 26: 60} | {-4: 360, -2: 960, 0: 1560, 2: 960, 4: 360}
+   (1,4)      :   2100 |   311 | 1 | {12: 70, 14: 720, 16: 510, 18: 480, 20: 180, 22: 120, 24: 20} | {-6: 960, -4: 4740, -2: 10560, 0: 13680, 2: 10560, 4: 4740, 6: 960}
+   (2,3) He-5 :   5400 |   401 | 1 | {8: 150, 10: 1620, 12: 1230, 14: 1230, 16: 540, 18: 480, 20: 60, 22: 90} | {-8: 300, -6: 3840, -4: 14700, -2: 29280, 0: 36960, 2: 29280, 4: 14700, 6: 3840, 8: 300}
+   (0,6)      :    210 |   100 | 1 | {30: 70, 32: 75, 34: 60, 36: 5} | {-4: 240, -2: 840, 0: 1200, 2: 840, 4: 240}
+   (1,5)      :   2520 |   330 | 1 | {20: 540, 22: 690, 24: 780, 26: 180, 28: 240, 30: 90} | {-6: 1440, -4: 5760, -2: 13200, 0: 16320, 2: 13200, 4: 5760, 6: 1440}
+   (2,4) He-6 :   9450 |   540 | 1 | {14: 1620, 16: 2205, 18: 2820, 20: 795, 22: 1200, 24: 480, 26: 240, 28: 60, 30: 30} | {-8: 1200, -6: 8880, -4: 28560, -2: 54120, 0: 66480, 2: 54120, 4: 28560, 6: 8880, 8: 1200}
+   (3,3) Li-6 :  14400 |   570 | 1 | {12: 2300, 14: 3210, 16: 4200, 18: 1240, 20: 1920, 22: 840, 24: 480, 26: 120, 28: 60, 30: 30} | {-10: 120, -8: 2400, -6: 15960, -4: 46080, -2: 85680, 0: 102720, 2: 85680, 4: 46080, 6: 15960, 8: 2400, 10: 120}
+   (0,7)      :    120 |    65 | 1 | {40: 30, 42: 60, 44: 30} | {-4: 60, -2: 480, 0: 600, 2: 480, 4: 60}
+   (1,6)      :   2100 |   295 | 1 | {28: 270, 30: 810, 32: 390, 34: 420, 36: 120, 38: 90} | {-6: 960, -4: 4740, -2: 10560, 0: 13680, 2: 10560, 4: 4740, 6: 960}
+   (2,5)      :  11340 |   620 | 1 | {20: 1050, 22: 3510, 24: 1890, 26: 2580, 28: 1020, 30: 690, 32: 330, 34: 240, 36: 30} | {-8: 1800, -6: 11520, -4: 35280, -2: 66240, 0: 80280, 2: 66240, 4: 35280, 6: 11520, 8: 1800}
+   (3,4) Li-7 :  25200 |   760 | 1 | {16: 2010, 18: 7050, 20: 3930, 22: 5820, 24: 2460, 26: 1810, 28: 990, 30: 900, 32: 90, 34: 120, 38: 20} | {-10: 480, -8: 6900, -6: 33120, -4: 88920, -2: 155520, 0: 186120, 2: 155520, 4: 88920, 6: 33120, 8: 6900, 10: 480}
+   (0,8)      :     45 |    35 | 1 | {52: 15, 54: 30} | {-2: 120, 0: 240, 2: 120}
+   (1,7)      :   1200 |   215 | 1 | {38: 180, 40: 510, 42: 200, 44: 240, 46: 60, 48: 10} | {-6: 240, -4: 2400, -2: 5520, 0: 7680, 2: 5520, 4: 2400, 6: 240}
+   (2,6) He-8 :   9450 |   590 | 1 | {28: 915, 30: 3000, 32: 1590, 34: 2160, 36: 780, 38: 570, 40: 255, 42: 180} | {-8: 1200, -6: 8880, -4: 28560, -2: 54120, 0: 66480, 2: 54120, 4: 28560, 6: 8880, 8: 1200}
+   (3,5)      :  30240 |   880 | 1 | {22: 2340, 24: 8190, 26: 4740, 28: 6960, 30: 2820, 32: 2520, 34: 1200, 36: 1080, 38: 120, 40: 210, 42: 60} | {-10: 720, -8: 9600, -6: 41520, -4: 110400, -2: 188160, 0: 226560, 2: 188160, 4: 110400, 6: 41520, 8: 9600, 10: 720}
+   (4,4) Be-8 :  44100 |   945 | 1 | {20: 3180, 22: 11340, 24: 6770, 26: 10080, 28: 4200, 30: 3920, 32: 1965, 34: 1800, 36: 240, 38: 420, 40: 180, 48: 5} | {-10: 1920, -8: 16800, -6: 67920, -4: 168480, -2: 282960, 0: 335040, 2: 282960, 4: 168480, 6: 67920, 8: 16800, 10: 1920}
+OK   2 the mover graph of every (Z, N) with A <= 8 is connected: every cluster reaches every other with the same counts by movers
+OK   2 one mover changes |S|^2 by an even number between -2(A-1) and 2(A-1); over A <= 8 the values met are | {-10: 3240, -8: 40200, -6: 196200, -4: 546840, -2: 977640, 0: 1181400, 2: 977640, 4: 546840, 6: 196200, 8: 40200, 10: 3240}
+
+   classes (|S|^2, links, exchange pairs): states, for A <= 4
+    (1, 1) d {(2, 1, 0): 30, (4, 0, 0): 60, (6, 0, 1): 10}
+    (0, 2)  {(4, 0, 0): 15, (6, 0, 1): 30}
+    (1, 2) t {(4, 1, 0): 60, (4, 2, 1): 30, (6, 0, 0): 60, (6, 1, 1): 150, (8, 0, 1): 90, (10, 0, 2): 60}
+    (0, 3)  {(8, 0, 1): 30, (10, 0, 2): 60, (12, 0, 3): 30}
+    (2, 2) He-4 {(6, 1, 0): 120, (6, 2, 1): 240, (6, 3, 2): 120, (8, 0, 0): 30, (8, 1, 1): 240, (8, 2, 2): 315, (10, 0, 1): 120, (10, 1, 2): 480, (12, 0, 2): 30, (12, 1, 3): 120, (14, 0, 3): 180, (16, 0, 4): 30}
+    (1, 3)  {(8, 1, 1): 150, (8, 2, 2): 150, (8, 3, 3): 10, (10, 0, 1): 60, (10, 1, 2): 240, (10, 2, 3): 60, (12, 0, 2): 120, (12, 1, 3): 240, (14, 0, 3): 80, (16, 0, 4): 90}
+    (0, 4)  {(14, 0, 3): 70, (16, 0, 4): 75, (18, 0, 5): 60, (20, 0, 6): 5}
+OK   2 deuteron: THREE levels |S|^2 = 2 (30 linked), 4 (60), 6 (10 in one slot): the structure has second states | {2: 30, 4: 60, 6: 10}
+   triton levels: {4: 90, 6: 210, 8: 90, 10: 60} | helium-4 levels: {6: 480, 8: 585, 10: 600, 12: 150, 14: 180, 16: 30}
+   the 30 closed fours: |S|^2 = [8], links 0, exchange 0; steps out of a closed four {D|S|^2: movers}: {((-2, 8), (2, 16)): 30}
+   helium-4: lowest |S|^2 = 6 with 480 states, highest 16 with 30; states at the closed four's value 8: 585 (30 closed)
+     rule least |S|^2                                      picks  480 fours, closed among them: 0
+     rule most |S|^2                                       picks   30 fours, closed among them: 0
+     rule most links                                       picks  120 fours, closed among them: 0
+     rule fewest exchange pairs                            picks  150 fours, closed among them: 30
+     rule fewest links + exchange pairs (no product +-1)   picks   30 fours, closed among them: 30
+OK   2 the closed fours are exactly the fours with no link and no exchange pair (all products 0): 30; and the 24 mover steps out of each are the same list: 8 lower |S|^2 by 2 (to 6), 16 raise it by 2 (to 10), none keeps it | {((-2, 8), (2, 16)): 30}
+   d: states no mover lowers {|S|^2: n} {2: 30} (strictly raised by every mover: {}) | no mover raises: {6: 10}
+   t: states no mover lowers {|S|^2: n} {4: 90} (strictly raised by every mover: {}) | no mover raises: {10: 60}
+   He-4: states no mover lowers {|S|^2: n} {6: 480} (strictly raised by every mover: {}) | no mover raises: {16: 30}
+   number of distinct levels |S|^2 by nucleus: {'(0, 2)': 2, 'd': 3, '(0, 3)': 3, 't': 4, '(0, 4)': 4, '(1, 3)': 5, 'He-4': 6, '(0, 5)': 4, '(1, 4)': 7, 'He-5': 8, '(0, 6)': 4, '(1, 5)': 6, 'He-6': 9, 'Li-6': 10, '(0, 7)': 3, '(1, 6)': 6, '(2, 5)': 9, 'Li-7': 11, '(0, 8)': 2, '(1, 7)': 6, 'He-8': 8, '(3, 5)': 11, 'Be-8': 12}
+
+== 3. the place algebra sl(5) of the movers; spin and parity
+OK   3 a nucleon root has products (1,1,1,0,0) with the five places: the ten slots are the weights of Lambda^3(5) (= dual of Lambda^2(5)) of the movers' sl(5), the same for both kinds
+   states of Z proton and N neutron roots as sets = the weights of Lambda^Z(10) x Lambda^N(10); irreducible parts of sl(5) {dimension: how many}; singlets
+   (0,1)      : {10: 1} | singlets 0
+         J content under principal (5 = spin 2):                    {'3': 1, '1': 1}
+         J content under one pair of places (5 = 1/2 + 0 + 0 + 0):  {'1/2': 3, '0': 4}
+         J content under 5 = spin 1 + 0 + 0:                        {'1': 3, '0': 1}
+         J content under 5 = 1/2 + 1/2 + 0:                         {'1': 1, '1/2': 2, '0': 3}
+   (0,2)      : {45: 1} | singlets 0
+         J content under principal (5 = spin 2):                    {'5': 1, '4': 1, '3': 2, '2': 1, '1': 2}
+         J content under one pair of places (5 = 1/2 + 0 + 0 + 0):  {'1': 3, '1/2': 12, '0': 12}
+         J content under 5 = spin 1 + 0 + 0:                        {'2': 3, '1': 9, '0': 3}
+         J content under 5 = 1/2 + 1/2 + 0:                         {'3/2': 2, '1': 5, '1/2': 8, '0': 6}
+   (1,1) d    : {5: 1, 45: 1, 50: 1} | singlets 0
+         J content under principal (5 = spin 2):                    {'6': 1, '5': 1, '4': 3, '3': 3, '2': 4, '1': 2, '0': 2}
+         J content under one pair of places (5 = 1/2 + 0 + 0 + 0):  {'1': 9, '1/2': 24, '0': 25}
+         J content under 5 = spin 1 + 0 + 0:                        {'2': 9, '1': 15, '0': 10}
+         J content under 5 = 1/2 + 1/2 + 0:                         {'2': 1, '3/2': 4, '1': 11, '1/2': 16, '0': 14}
+   (0,3)      : {50: 1, 70: 1} | singlets 0
+         J content under principal (5 = spin 2):                    {'6': 2, '5': 1, '4': 4, '3': 3, '2': 4, '1': 1, '0': 3}
+         J content under one pair of places (5 = 1/2 + 0 + 0 + 0):  {'3/2': 1, '1': 12, '1/2': 26, '0': 28}
+         J content under 5 = spin 1 + 0 + 0:                        {'3': 1, '2': 11, '1': 15, '0': 13}
+         J content under 5 = 1/2 + 1/2 + 0:                         {'2': 1, '3/2': 8, '1': 13, '1/2': 16, '0': 12}
+   (1,2) t    : {5: 1, 45: 1, 50: 1, 70: 1, 280: 1} | singlets 0
+         J content under principal (5 = spin 2):                    {'8': 1, '7': 2, '6': 5, '5': 7, '4': 11, '3': 11, '2': 12, '1': 7, '0': 4}
+         J content under one pair of places (5 = 1/2 + 0 + 0 + 0):  {'3/2': 9, '1': 48, '1/2': 93, '0': 84}
+         J content under 5 = spin 1 + 0 + 0:                        {'3': 9, '2': 39, '1': 54, '0': 30}
+         J content under 5 = 1/2 + 1/2 + 0:                         {'5/2': 2, '2': 9, '3/2': 26, '1': 46, '1/2': 56, '0': 39}
+   (0,4)      : {35: 1, 175: 1} | singlets 0
+         J content under principal (5 = spin 2):                    {'7': 1, '6': 3, '5': 3, '4': 5, '3': 6, '2': 5, '1': 3, '0': 2}
+         J content under one pair of places (5 = 1/2 + 0 + 0 + 0):  {'3/2': 4, '1': 21, '1/2': 44, '0': 43}
+         J content under 5 = spin 1 + 0 + 0:                        {'3': 4, '2': 17, '1': 27, '0': 16}
+         J content under 5 = 1/2 + 1/2 + 0:                         {'2': 4, '3/2': 14, '1': 23, '1/2': 24, '0': 17}
+   (1,3)      : {10: 1, 35: 1, 40: 1, 175: 2, 315: 1, 450: 1} | singlets 0
+         J content under principal (5 = spin 2):                    {'9': 2, '8': 3, '7': 9, '6': 13, '5': 21, '4': 23, '3': 29, '2': 21, '1': 19, '0': 4}
+         J content under one pair of places (5 = 1/2 + 0 + 0 + 0):  {'2': 3, '3/2': 40, '1': 129, '1/2': 224, '0': 190}
+         J content under 5 = spin 1 + 0 + 0:                        {'4': 3, '3': 37, '2': 92, '1': 132, '0': 58}
+         J content under 5 = 1/2 + 1/2 + 0:                         {'3': 1, '5/2': 10, '2': 33, '3/2': 76, '1': 113, '1/2': 122, '0': 81}
+   (2,2) He-4 : {10: 1, 15: 1, 35: 1, 40: 2, 175: 2, 210: 1, 315: 1, 450: 1, 560: 1} | singlets 0
+         J content under principal (5 = spin 2):                    {'10': 1, '9': 3, '8': 8, '7': 14, '6': 24, '5': 32, '4': 41, '3': 41, '2': 39, '1': 25, '0': 11}
+         J content under one pair of places (5 = 1/2 + 0 + 0 + 0):  {'2': 9, '3/2': 72, '1': 225, '1/2': 360, '0': 297}
+         J content under 5 = spin 1 + 0 + 0:                        {'4': 9, '3': 63, '2': 162, '1': 198, '0': 99}
+         J content under 5 = 1/2 + 1/2 + 0:                         {'3': 4, '5/2': 20, '2': 61, '3/2': 124, '1': 185, '1/2': 196, '0': 129}
+OK   3 NO singlet of the place algebra in any Lambda^Z(10) x Lambda^N(10) with A <= 8 (a singlet needs 5 | A; at A = 5 there is none either): no cluster is a scalar of the movers | {}
+
+   layers of the series n(n^2+5)/3 on the eight places (eight 0; pixel 0 = origin, places 1..8), by the number of places in the name;
+   m = <root, rho>, rho = half the sum of the movers p_i - p_j (i < j < n) among the OLDER places: the principal so(3) of their sl(n-1)
+   n=1 layer  2 = 2 +  0 +  0 | J: one place {'0': 2}, two {}, three {} | three x spin 1/2 -> j = [] | textbook (memory) ['1s1/2'] | normal part matches: True; 2n = 2 = 2j+1 of ['1s1/2']
+          parity (textbook l): normal [], intruder [1] | candidate signs (on one- and two-place names ; on three-place names): {'grade mod 2': ([1], []), 'day sum f mod 2': ([0], []), 'S_e mod 2': ([1], [])}
+   n=2 layer  4 = 2 +  2 +  0 | J: one place {'0': 2}, two {'0': 2}, three {} | three x spin 1/2 -> j = [] | textbook (memory) ['1p3/2'] | normal part matches: True; 2n = 4 = 2j+1 of ['1p3/2']
+          parity (textbook l): normal [], intruder [-1] | candidate signs (on one- and two-place names ; on three-place names): {'grade mod 2': ([0, 1], []), 'day sum f mod 2': ([0, 1], []), 'S_e mod 2': ([0, 1], [])}
+   n=3 layer  8 = 2 +  4 +  2 | J: one place {'0': 2}, two {'1/2': 2}, three {'0': 2} | three x spin 1/2 -> j = ['1/2'] | textbook (memory) ['1p1/2', '1d5/2'] | normal part matches: True; 2n = 6 = 2j+1 of ['1d5/2']
+          parity (textbook l): normal [-1], intruder [1] | candidate signs (on one- and two-place names ; on three-place names): {'grade mod 2': ([0, 1], [1]), 'day sum f mod 2': ([0, 1], [1]), 'S_e mod 2': ([0, 1], [1])}
+   n=4 layer 14 = 2 +  6 +  6 | J: one place {'0': 2}, two {'1': 2}, three {'1': 2} | three x spin 1/2 -> j = ['3/2', '1/2'] | textbook (memory) ['2s1/2', '1d3/2', '1f7/2'] | normal part matches: True; 2n = 8 = 2j+1 of ['1f7/2']
+          parity (textbook l): normal [1], intruder [-1] | candidate signs (on one- and two-place names ; on three-place names): {'grade mod 2': ([0, 1], [1]), 'day sum f mod 2': ([0, 1], [1]), 'S_e mod 2': ([0, 1], [1])}
+   n=5 layer 22 = 2 +  8 + 12 | J: one place {'0': 2}, two {'3/2': 2}, three {'2': 2, '0': 2} | three x spin 1/2 -> j = ['5/2', '3/2', '1/2'] | textbook (memory) ['2p3/2', '1f5/2', '2p1/2', '1g9/2'] | normal part matches: True; 2n = 10 = 2j+1 of ['1g9/2']
+          parity (textbook l): normal [-1], intruder [1] | candidate signs (on one- and two-place names ; on three-place names): {'grade mod 2': ([0, 1], [1]), 'day sum f mod 2': ([0, 1], [1]), 'S_e mod 2': ([0, 1], [1])}
+   n=6 layer 32 = 2 + 10 + 20 | J: one place {'0': 2}, two {'2': 2}, three {'3': 2, '1': 2} | three x spin 1/2 -> j = ['7/2', '5/2', '3/2', '1/2'] | textbook (memory) ['1g7/2', '2d5/2', '2d3/2', '3s1/2', '1h11/2'] | normal part matches: True; 2n = 12 = 2j+1 of ['1h11/2']
+          parity (textbook l): normal [1], intruder [-1] | candidate signs (on one- and two-place names ; on three-place names): {'grade mod 2': ([0, 1], [1]), 'day sum f mod 2': ([0, 1], [0]), 'S_e mod 2': ([0, 1], [1])}
+   n=7 layer 44 = 2 + 12 + 30 | J: one place {'0': 2}, two {'5/2': 2}, three {'4': 2, '2': 2, '0': 2} | three x spin 1/2 -> j = ['9/2', '7/2', '5/2', '3/2', '1/2'] | textbook (memory) ['1h9/2', '2f7/2', '2f5/2', '3p3/2', '3p1/2', '1i13/2'] | normal part matches: True; 2n = 14 = 2j+1 of ['1i13/2']
+          parity (textbook l): normal [-1], intruder [1] | candidate signs (on one- and two-place names ; on three-place names): {'grade mod 2': ([0, 1], [1]), 'day sum f mod 2': ([0, 1], [0, 1]), 'S_e mod 2': ([0, 1], [1])}
+   n=8 layer 58 = 2 + 14 + 42 | J: one place {'0': 2}, two {'3': 2}, three {'5': 2, '3': 2, '1': 2} | three x spin 1/2 -> j = ['11/2', '9/2', '7/2', '5/2', '3/2', '1/2'] | textbook (memory) ['2g9/2', '1i11/2', '3d5/2', '4s1/2', '2g7/2', '3d3/2', '1j15/2'] | normal part matches: True; 2n = 16 = 2j+1 of ['1j15/2']
+          parity (textbook l): normal [1], intruder [-1] | candidate signs (on one- and two-place names ; on three-place names): {'grade mod 2': ([0, 1], [1]), 'day sum f mod 2': ([0, 1], [0, 1]), 'S_e mod 2': ([0, 1], [1])}
+OK   3 STRUCTURE: under the principal so(3) of the older places, layer n of the series is 2 x [J = 0] + 2 x [J = (n-2)/2] + 2 x [J = n-3, n-5, ..]: integer J on the triples, never one multiplet of 2n
+OK   3 GUIDE (textbook order from memory): for n = 1..8 the triples' J = n-3, n-5, .. tensored with ONE spin 1/2 give exactly the j of the shell's normal-parity levels, and 2n = 2j + 1 of its one intruder
+OK   3 parity by the textbook: normal part (-1)^n, intruder (-1)^(n-1), for n = 1..8
+
+   measured (registry/data/iaea_ground_states.csv, column jp):
+   even-even nuclei: 859 in the file, 850 with jp given, 849 of them 0+; others: [('He', 10, '(0+)')]
+OK   3 GUIDE: every even-even nucleus with jp given in the file is 0+ (one of them tentative, written (0+)) | 849 firm of 850 given
+     H -3   odd Z hole     layer 1 intruder measured 1/2+     allowed [('1/2', '+')] hit
+     He-3   odd N hole     layer 1 intruder measured 1/2+     allowed [('1/2', '+')] hit
+     He-5   odd N particle layer 2 intruder measured 3/2-     allowed [('3/2', '-')] hit
+     He-9   odd N hole     layer 3 normal   measured 1/2+     allowed [('1/2', '-')] MISS
+     Li-5   odd Z particle layer 2 intruder measured 3/2-     allowed [('3/2', '-')] hit
+     Li-11  odd Z particle layer 2 intruder measured 3/2-     allowed [('3/2', '-')] hit
+     N -15  odd Z hole     layer 3 normal   measured 1/2-     allowed [('1/2', '-')] hit
+     O -11  odd N particle layer 2 intruder measured (3/2-)   allowed [('3/2', '-')] hit
+     O -15  odd N hole     layer 3 normal   measured 1/2-     allowed [('1/2', '-')] hit
+     O -17  odd N particle layer 3 intruder measured 5/2+     allowed [('5/2', '+')] hit
+     F -17  odd Z particle layer 3 intruder measured 5/2+     allowed [('5/2', '+')] hit
+     K -39  odd Z hole     layer 4 normal   measured 3/2+     allowed [('1/2', '+'), ('3/2', '+')] hit
+     K -47  odd Z hole     layer 4 normal   measured 1/2+     allowed [('1/2', '+'), ('3/2', '+')] hit
+     Ca-39  odd N hole     layer 4 normal   measured 3/2+     allowed [('1/2', '+'), ('3/2', '+')] hit
+     Ca-41  odd N particle layer 4 intruder measured 7/2-     allowed [('7/2', '-')] hit
+     Ca-47  odd N hole     layer 4 intruder measured 7/2-     allowed [('7/2', '-')] hit
+     Ca-49  odd N particle layer 5 normal   measured 3/2-     allowed [('1/2', '-'), ('3/2', '-'), ('5/2', '-')] hit
+     Sc-41  odd Z particle layer 4 intruder measured 7/2-     allowed [('7/2', '-')] hit
+     Sc-49  odd Z particle layer 4 intruder measured 7/2-     allowed [('7/2', '-')] hit
+     Co-55  odd Z hole     layer 4 intruder measured 7/2-     allowed [('7/2', '-')] hit
+     Ni-55  odd N hole     layer 4 intruder measured 7/2-     allowed [('7/2', '-')] hit
+     Ni-57  odd N particle layer 5 normal   measured 3/2-     allowed [('1/2', '-'), ('3/2', '-'), ('5/2', '-')] hit
+     Ni-77  odd N hole     layer 5 intruder measured (9/2+)   allowed [('9/2', '+')] hit
+     Cu-57  odd Z particle layer 5 normal   measured 3/2-     allowed [('1/2', '-'), ('3/2', '-'), ('5/2', '-')] hit
+     In-131 odd Z hole     layer 5 intruder measured (9/2+)   allowed [('9/2', '+')] hit
+     Sn-101 odd N particle layer 6 normal   measured (5/2+)   allowed [('1/2', '+'), ('3/2', '+'), ('5/2', '+'), ('7/2', '+')] hit
+     Sn-131 odd N hole     layer 6 intruder measured (3/2+)   allowed [('11/2', '-')] MISS
+     Sn-133 odd N particle layer 7 normal   measured 7/2-     allowed [('1/2', '-'), ('3/2', '-'), ('5/2', '-'), ('7/2', '-'), ('9/2', '-')] hit
+     Sb-133 odd Z particle layer 6 normal   measured (7/2+)   allowed [('1/2', '+'), ('3/2', '+'), ('5/2', '+'), ('7/2', '+')] hit
+     Tl-207 odd Z hole     layer 6 intruder measured 1/2+     allowed [('11/2', '-')] MISS
+     Pb-207 odd N hole     layer 7 intruder measured 1/2-     allowed [('13/2', '+')] MISS
+     Pb-209 odd N particle layer 8 normal   measured 9/2+     allowed [('1/2', '+'), ('11/2', '+'), ('3/2', '+'), ('5/2', '+'), ('7/2', '+'), ('9/2', '+')] hit
+     Bi-209 odd Z particle layer 7 normal   measured 9/2-     allowed [('1/2', '-'), ('3/2', '-'), ('5/2', '-'), ('7/2', '-'), ('9/2', '-')] hit
+   doubly closed +-1 (measured closures 2, 8, 20, 28, 50, 82, 126): (set size, assignment, hit): count {('one allowed', 'firm', True): 15, ('one allowed', 'firm', False): 3, ('one allowed', 'tentative', True): 3, ('several allowed', 'firm', True): 9, ('several allowed', 'tentative', True): 2, ('one allowed', 'tentative', False): 1}
+
+== 4. selection: the mover's day
+   ticks (mod 5) on which each place has its bit: [[0], [4], [3], [2], [1]]
+OK   4 a mover h_i - h_j has the day g(h_i) - g(h_j): -1 on the ticks of place i, +1 on those of place j (each every fifth tick), empty on the other 18; day sum 0, sum g^2 = 12
+OK   4 the tick carries movers to movers in four rings of five, by the ring step i - j = 1, 2, 3, 4 of the two places
+   ring step of a mover -> ticks between its -1 and its +1 (mod 5): {1: 4, 2: 3, 3: 2, 4: 1}
+   adjoint of sl(5) (20 movers + 4 Cartan) under the principal so(3): J content {'4': 1, '3': 1, '2': 1, '1': 1}
+OK   4 the adjoint of the place algebra is J = 1 + 2 + 3 + 4 under its principal so(3) (3 + 5 + 7 + 9 = 24): a mover is not one multipole
+   frame of a mover at E12 zero for all 20: False | distinct frames: {'(0, 1, 2, 3)': 2, '(0, 2, 4, 2)': 2, '(0, 3, 2, 1)': 2, '(0, -2, 0, 2)': 1, '(0, 0, 0, 0)': 2, '(0, -1, 2, 1)': 1, '(0, -1, -2, 1)': 1, '(0, 1, 2, -1)': 1, '(0, 1, -2, -1)': 1, '(0, 2, 0, -2)': 1, '(0, -3, -2, -1)': 2, '(0, -2, -4, -2)': 2, '(0, -1, -2, -3)': 2}
+OK   4 a mover has no steady part and no period-2 part: sum_t g = 0 and sum_t (-1)^t g = 0; so emitting one changes neither the cluster's frames a day nor its odd-even count
+
+checks: 24, failing: 0 []

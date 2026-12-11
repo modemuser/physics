@@ -1,0 +1,206 @@
+=== B8: TheSeesawShape ===
+
+L_nu sets: [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]
+L_e  sets: [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]
+Triple indices in L_nu/L_e: [0, 1, 4] -> [(0, 1), (0, 2), (1, 2)]
+Fixed-link {3,4} charged-lepton M_lep^T M_lep on L_e (10): eigenvalues = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0]
+Fixed-link {3,4} charged-lepton 3x3 triple block M_lep^T M_lep[tri, tri]:
+[[1 0 0]
+ [0 1 0]
+ [0 0 1]]
+
+=== All 15 non-empty E7-clock-invariant link sets ===
+
+[ 1] fix              (|S|= 1):
+  Full 10x10 nonzero eigs (exact): []
+  Triple 3x3 matrix M_tri3:
+[[0 0 0]
+ [0 0 0]
+ [0 0 0]]
+  Triple 3x3 eigs (exact): ['0', '0', '0'] (3 distinct nonzero? False)
+  Triple |U_ij|^2 (vs fixed-link I_3): [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+  Full 10x10 modes (val, tri_wt): [(0.0, 1.0), (0.0, 1.0), (0.0, 1.0)]
+
+[ 2] tri              (|S|= 3):
+  Full 10x10 nonzero eigs (exact): ['-2', '1', '1']
+  Triple 3x3 matrix M_tri3:
+[[ 0 -1 -1]
+ [-1  0 -1]
+ [-1 -1  0]]
+  Triple 3x3 eigs (exact): ['-2', '1', '1'] (3 distinct nonzero? False)
+  Triple |U_ij|^2 (vs fixed-link I_3): [[0.333333, 0.208318, 0.458348], [0.333333, 0.663445, 0.003222], [0.333333, 0.128237, 0.53843]]
+  Full 10x10 modes (val, tri_wt): [(-2.0, 1.0), (1.0, 1.0), (1.0, 1.0)]
+
+[ 3] fix+tri          (|S|= 4):
+  Full 10x10 nonzero eigs (exact): ['-2*sqrt(3)', '-2*sqrt(3)', '-2', '1', '1', '2*sqrt(3)', '2*sqrt(3)']
+  Triple 3x3 matrix M_tri3:
+[[ 0 -1 -1]
+ [-1  0 -1]
+ [-1 -1  0]]
+  Triple 3x3 eigs (exact): ['-2', '1', '1'] (3 distinct nonzero? False)
+  Triple |U_ij|^2 (vs fixed-link I_3): [[0.333333, 0.208318, 0.458348], [0.333333, 0.663445, 0.003222], [0.333333, 0.128237, 0.53843]]
+  Full 10x10 modes (val, tri_wt): [(-3.464102, 0.0), (-3.464102, 0.0), (-2.0, 1.0), (1.0, 1.0), (1.0, 1.0), (3.464102, 0.0), (3.464102, 0.0)]
+
+[ 4] to3              (|S|= 3):
+  Full 10x10 nonzero eigs (exact): ['-2', '1', '1']
+  Triple 3x3 matrix M_tri3:
+[[0 0 0]
+ [0 0 0]
+ [0 0 0]]
+  Triple 3x3 eigs (exact): ['0', '0', '0'] (3 distinct nonzero? False)
+  Triple |U_ij|^2 (vs fixed-link I_3): [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+  Full 10x10 modes (val, tri_wt): [(-2.0, 0.0), (0.0, 1.0), (0.0, 1.0), (0.0, 1.0), (1.0, 0.0), (1.0, 0.0)]
+
+[ 5] fix+to3          (|S|= 4):
+  Full 10x10 nonzero eigs (exact): ['-3', '1', '1', '1']
+  Triple 3x3 matrix M_tri3:
+[[0 0 0]
+ [0 0 0]
+ [0 0 0]]
+  Triple 3x3 eigs (exact): ['0', '0', '0'] (3 distinct nonzero? False)
+  Triple |U_ij|^2 (vs fixed-link I_3): [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+  Full 10x10 modes (val, tri_wt): [(-3.0, 0.0), (-0.0, 0.9986), (0.0, 1.0), (0.0, 1.0), (1.0, 0.0), (1.0, 0.0), (1.0, 0.0)]
+
+[ 6] tri+to3          (|S|= 6):
+  Full 10x10 nonzero eigs (exact): ['-6', '2', '4']
+  Triple 3x3 matrix M_tri3:
+[[ 0 -1 -1]
+ [-1  0 -1]
+ [-1 -1  0]]
+  Triple 3x3 eigs (exact): ['-2', '1', '1'] (3 distinct nonzero? False)
+  Triple |U_ij|^2 (vs fixed-link I_3): [[0.333333, 0.208318, 0.458348], [0.333333, 0.663445, 0.003222], [0.333333, 0.128237, 0.53843]]
+  Full 10x10 modes (val, tri_wt): [(-6.0, 0.5), (-0.0, 0.3212), (0.0, 0.2646), (0.0, 0.6762), (0.0, 0.2379), (2.0, 0.5), (4.0, 0.5)]
+
+[ 7] fix+tri+to3      (|S|= 7):
+  Full 10x10 nonzero eigs (exact): ['CRootOf(x**6 + 2*x**5 - 39*x**4 - 4*x**3 + 80*x**2 + 4*x - 8, 0)', 'CRootOf(x**3 - 2*x**2 - 12*x + 12, 0)', 'CRootOf(x**6 + 2*x**5 - 39*x**4 - 4*x**3 + 80*x**2 + 4*x - 8, 1)', 'CRootOf(x**6 + 2*x**5 - 39*x**4 - 4*x**3 + 80*x**2 + 4*x - 8, 2)', 'CRootOf(x**6 + 2*x**5 - 39*x**4 - 4*x**3 + 80*x**2 + 4*x - 8, 3)', 'CRootOf(x**3 - 2*x**2 - 12*x + 12, 1)', 'CRootOf(x**6 + 2*x**5 - 39*x**4 - 4*x**3 + 80*x**2 + 4*x - 8, 4)', 'CRootOf(x**3 - 2*x**2 - 12*x + 12, 2)', 'CRootOf(x**6 + 2*x**5 - 39*x**4 - 4*x**3 + 80*x**2 + 4*x - 8, 5)']
+  Triple 3x3 matrix M_tri3:
+[[ 0 -1 -1]
+ [-1  0 -1]
+ [-1 -1  0]]
+  Triple 3x3 eigs (exact): ['-2', '1', '1'] (3 distinct nonzero? False)
+  Triple |U_ij|^2 (vs fixed-link I_3): [[0.333333, 0.208318, 0.458348], [0.333333, 0.663445, 0.003222], [0.333333, 0.128237, 0.53843]]
+  Full 10x10 modes (val, tri_wt): [(-7.155696, 0.3198), (-3.10645, 0.0258), (-1.405844, 0.4756), (-0.35048, 0.2506), (0.300391, 0.4145), (0.923493, 0.9189), (1.468734, 0.2327), (4.182957, 0.0553), (5.142895, 0.3069)]
+
+[ 8] to4              (|S|= 3):
+  Full 10x10 nonzero eigs (exact): ['-2', '1', '1']
+  Triple 3x3 matrix M_tri3:
+[[0 0 0]
+ [0 0 0]
+ [0 0 0]]
+  Triple 3x3 eigs (exact): ['0', '0', '0'] (3 distinct nonzero? False)
+  Triple |U_ij|^2 (vs fixed-link I_3): [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+  Full 10x10 modes (val, tri_wt): [(-2.0, 0.0), (-0.0, 1.0), (0.0, 1.0), (0.0, 1.0), (1.0, 0.0), (1.0, 0.0)]
+
+[ 9] fix+to4          (|S|= 4):
+  Full 10x10 nonzero eigs (exact): ['-3', '1', '1', '1']
+  Triple 3x3 matrix M_tri3:
+[[0 0 0]
+ [0 0 0]
+ [0 0 0]]
+  Triple 3x3 eigs (exact): ['0', '0', '0'] (3 distinct nonzero? False)
+  Triple |U_ij|^2 (vs fixed-link I_3): [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+  Full 10x10 modes (val, tri_wt): [(-3.0, 0.0), (0.0, 1.0), (0.0, 1.0), (0.0, 1.0), (1.0, 0.0), (1.0, 0.0), (1.0, 0.0)]
+
+[10] tri+to4          (|S|= 6):
+  Full 10x10 nonzero eigs (exact): ['-6', '2', '4']
+  Triple 3x3 matrix M_tri3:
+[[ 0 -1 -1]
+ [-1  0 -1]
+ [-1 -1  0]]
+  Triple 3x3 eigs (exact): ['-2', '1', '1'] (3 distinct nonzero? False)
+  Triple |U_ij|^2 (vs fixed-link I_3): [[0.333333, 0.208318, 0.458348], [0.333333, 0.663445, 0.003222], [0.333333, 0.128237, 0.53843]]
+  Full 10x10 modes (val, tri_wt): [(-6.0, 0.5), (-0.0, 0.5467), (0.0, 0.1675), (0.0, 0.6676), (2.0, 0.5), (4.0, 0.5)]
+
+[11] fix+tri+to4      (|S|= 7):
+  Full 10x10 nonzero eigs (exact): ['CRootOf(x**6 + 2*x**5 - 39*x**4 - 4*x**3 + 80*x**2 + 4*x - 8, 0)', 'CRootOf(x**3 - 2*x**2 - 12*x + 12, 0)', 'CRootOf(x**6 + 2*x**5 - 39*x**4 - 4*x**3 + 80*x**2 + 4*x - 8, 1)', 'CRootOf(x**6 + 2*x**5 - 39*x**4 - 4*x**3 + 80*x**2 + 4*x - 8, 2)', 'CRootOf(x**6 + 2*x**5 - 39*x**4 - 4*x**3 + 80*x**2 + 4*x - 8, 3)', 'CRootOf(x**3 - 2*x**2 - 12*x + 12, 1)', 'CRootOf(x**6 + 2*x**5 - 39*x**4 - 4*x**3 + 80*x**2 + 4*x - 8, 4)', 'CRootOf(x**3 - 2*x**2 - 12*x + 12, 2)', 'CRootOf(x**6 + 2*x**5 - 39*x**4 - 4*x**3 + 80*x**2 + 4*x - 8, 5)']
+  Triple 3x3 matrix M_tri3:
+[[ 0 -1 -1]
+ [-1  0 -1]
+ [-1 -1  0]]
+  Triple 3x3 eigs (exact): ['-2', '1', '1'] (3 distinct nonzero? False)
+  Triple |U_ij|^2 (vs fixed-link I_3): [[0.333333, 0.208318, 0.458348], [0.333333, 0.663445, 0.003222], [0.333333, 0.128237, 0.53843]]
+  Full 10x10 modes (val, tri_wt): [(-7.155696, 0.3198), (-3.10645, 0.0258), (-1.405844, 0.4756), (-0.35048, 0.2506), (0.300391, 0.4145), (0.923493, 0.9189), (1.468734, 0.2327), (4.182957, 0.0553), (5.142895, 0.3069)]
+
+[12] to3+to4          (|S|= 6):
+  Full 10x10 nonzero eigs (exact): ['-4*sqrt(2)', '-5/2 - sqrt(17)/2', '3/2 - sqrt(73)/2', '-5/2 + sqrt(17)/2', '2', '4*sqrt(2)', '3/2 + sqrt(73)/2']
+  Triple 3x3 matrix M_tri3:
+[[0 0 0]
+ [0 0 0]
+ [0 0 0]]
+  Triple 3x3 eigs (exact): ['0', '0', '0'] (3 distinct nonzero? False)
+  Triple |U_ij|^2 (vs fixed-link I_3): [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+  Full 10x10 modes (val, tri_wt): [(-5.656854, 0.5), (-4.561553, 0.0), (-2.772002, 0.0), (-0.438447, 0.0), (0.0, 1.0), (0.0, 1.0), (2.0, 0.0), (5.656854, 0.5), (5.772002, 0.0)]
+
+[13] fix+to3+to4      (|S|= 7):
+  Full 10x10 nonzero eigs (exact): ['-sqrt(70*sqrt(17) + 346)/4 - 5/4 + sqrt(17)/4', '-sqrt(346 - 70*sqrt(17))/4 - 5/4 - sqrt(17)/4', '3/2 - sqrt(73)/2', '-5/4 - sqrt(17)/4 + sqrt(346 - 70*sqrt(17))/4', '2', '3/2 + sqrt(73)/2', '-5/4 + sqrt(17)/4 + sqrt(70*sqrt(17) + 346)/4']
+  Triple 3x3 matrix M_tri3:
+[[0 0 0]
+ [0 0 0]
+ [0 0 0]]
+  Triple 3x3 eigs (exact): ['0', '0', '0'] (3 distinct nonzero? False)
+  Triple |U_ij|^2 (vs fixed-link I_3): [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+  Full 10x10 modes (val, tri_wt): [(-6.517127, 0.3227), (-4.174559, 0.1218), (-2.772002, 0.0), (-0.386994, 0.1183), (0.0, 1.0), (0.0, 0.9886), (2.0, 0.0), (5.772002, 0.0), (6.07868, 0.4372)]
+
+[14] tri+to3+to4      (|S|= 9):
+  Full 10x10 nonzero eigs (exact): ['CRootOf(x**5 + 6*x**4 - 61*x**3 - 250*x**2 + 128*x + 160, 0)', 'CRootOf(x**5 + 6*x**4 - 61*x**3 - 250*x**2 + 128*x + 160, 1)', 'CRootOf(x**4 - 6*x**3 - 15*x**2 + 72*x - 16, 0)', 'CRootOf(x**5 + 6*x**4 - 61*x**3 - 250*x**2 + 128*x + 160, 2)', 'CRootOf(x**4 - 6*x**3 - 15*x**2 + 72*x - 16, 1)', 'CRootOf(x**5 + 6*x**4 - 61*x**3 - 250*x**2 + 128*x + 160, 3)', 'CRootOf(x**4 - 6*x**3 - 15*x**2 + 72*x - 16, 2)', 'CRootOf(x**4 - 6*x**3 - 15*x**2 + 72*x - 16, 3)', 'CRootOf(x**5 + 6*x**4 - 61*x**3 - 250*x**2 + 128*x + 160, 4)']
+  Triple 3x3 matrix M_tri3:
+[[ 0 -1 -1]
+ [-1  0 -1]
+ [-1 -1  0]]
+  Triple 3x3 eigs (exact): ['-2', '1', '1'] (3 distinct nonzero? False)
+  Triple |U_ij|^2 (vs fixed-link I_3): [[0.333333, 0.208318, 0.458348], [0.333333, 0.663445, 0.003222], [0.333333, 0.128237, 0.53843]]
+  Full 10x10 modes (val, tri_wt): [(-9.52022, 0.4808), (-3.937865, 0.1303), (-3.686435, 0.1874), (-0.61965, 0.1569), (0.234737, 0.4591), (0.96887, 0.7443), (2.765263, 0.199), (6.686435, 0.1545), (7.108865, 0.4876)]
+
+[15] fix+tri+to3+to4  (|S|=10):
+  Full 10x10 nonzero eigs (exact): ['-6 - 4*sqrt(2)', '-sqrt(5) - sqrt(13 - 4*sqrt(5))/2 + 3/2', '-sqrt(5) - sqrt(13 - 4*sqrt(5))/2 + 3/2', '-6 + 4*sqrt(2)', '-sqrt(5) + sqrt(13 - 4*sqrt(5))/2 + 3/2', '-sqrt(5) + sqrt(13 - 4*sqrt(5))/2 + 3/2', '-sqrt(4*sqrt(5) + 13)/2 + 3/2 + sqrt(5)', '-sqrt(4*sqrt(5) + 13)/2 + 3/2 + sqrt(5)', '3/2 + sqrt(5) + sqrt(4*sqrt(5) + 13)/2', '3/2 + sqrt(5) + sqrt(4*sqrt(5) + 13)/2']
+  Triple 3x3 matrix M_tri3:
+[[ 0 -1 -1]
+ [-1  0 -1]
+ [-1 -1  0]]
+  Triple 3x3 eigs (exact): ['-2', '1', '1'] (3 distinct nonzero? False)
+  Triple |U_ij|^2 (vs fixed-link I_3): [[0.333333, 0.208318, 0.458348], [0.333333, 0.663445, 0.003222], [0.333333, 0.128237, 0.53843]]
+  Full 10x10 modes (val, tri_wt): [(-11.656854, 0.3707), (-1.74301, 0.3602), (-1.74301, 0.2632), (-0.343146, 0.2293), (0.270874, 0.267), (0.270874, 0.3096), (1.393832, 0.0789), (1.393832, 0.3402), (6.078304, 0.4268), (6.078304, 0.3541)]
+
+=== Check if safe-singlet Majorana M_M = 10*M_bare + M_safe8 breaks (1,1) triple degeneracy ===
+  [fix             ]: pert M_tri3 eigs = [np.float64(0.0), np.float64(0.0), np.float64(0.0)] (distinct nonzero=0)
+  [tri             ]: pert M_tri3 eigs = [np.float64(-0.2), np.float64(0.1), np.float64(0.1)] (distinct nonzero=2)
+  [fix+tri         ]: pert M_tri3 eigs = [np.float64(-0.2), np.float64(0.1), np.float64(0.1)] (distinct nonzero=2)
+  [to3             ]: pert M_tri3 eigs = [np.float64(0.0), np.float64(0.0), np.float64(0.0)] (distinct nonzero=0)
+  [fix+to3         ]: pert M_tri3 eigs = [np.float64(0.0), np.float64(0.0), np.float64(0.0)] (distinct nonzero=0)
+  [tri+to3         ]: pert M_tri3 eigs = [np.float64(-0.2), np.float64(0.1), np.float64(0.1)] (distinct nonzero=2)
+  [fix+tri+to3     ]: pert M_tri3 eigs = [np.float64(-0.2), np.float64(0.1), np.float64(0.1)] (distinct nonzero=2)
+  [to4             ]: pert M_tri3 eigs = [np.float64(0.0), np.float64(0.0), np.float64(0.0)] (distinct nonzero=0)
+  [fix+to4         ]: pert M_tri3 eigs = [np.float64(0.0), np.float64(0.0), np.float64(0.0)] (distinct nonzero=0)
+  [tri+to4         ]: pert M_tri3 eigs = [np.float64(-0.2), np.float64(0.1), np.float64(0.1)] (distinct nonzero=2)
+  [fix+tri+to4     ]: pert M_tri3 eigs = [np.float64(-0.2), np.float64(0.1), np.float64(0.1)] (distinct nonzero=2)
+  [to3+to4         ]: pert M_tri3 eigs = [np.float64(0.0), np.float64(0.0), np.float64(0.0)] (distinct nonzero=0)
+  [fix+to3+to4     ]: pert M_tri3 eigs = [np.float64(0.0), np.float64(0.0), np.float64(0.0)] (distinct nonzero=0)
+  [tri+to3+to4     ]: pert M_tri3 eigs = [np.float64(-0.2), np.float64(0.1), np.float64(0.1)] (distinct nonzero=2)
+  [fix+tri+to3+to4 ]: pert M_tri3 eigs = [np.float64(-0.2), np.float64(0.1), np.float64(0.1)] (distinct nonzero=2)
+
+=== Exact eigenvector & mixing analysis for (1, 2, 3)-spectrum sets (tri+to3, tri+to4) ===
+  Batch 15 B3 walk light O(lam^2) charged-lepton modes on (3, 4): 4 modes, angles = [2.63e-07, 2.63e-07, 4.25e-07, 4.25e-07]
+  [tri+to3] eig=+2: exact tri coeffs=[0, 1, -1], |normalized|^2=[0.0, 0.5, 0.5]
+  [tri+to3] eig=+4: exact tri coeffs=[-1, 0, 0], |normalized|^2=[1.0, 0.0, 0.0]
+  [tri+to3] eig=-6: exact tri coeffs=[1, 1/2, 1/2], |normalized|^2=[0.666667, 0.166667, 0.166667]
+  [tri+to3] |U_polar|^2 (cols ordered |m|=2, 4, 6; rows (01),(02),(12)):
+[[0.      0.78868 0.21133]
+ [0.5     0.10566 0.39434]
+ [0.5     0.10566 0.39434]]
+  [tri+to3] Overlap^2 between Batch 15 B3 walk L_e modes (4 rows) and |m|=2,4,6 nu modes (3 cols):
+[[0.00202 0.0382  0.10854]
+ [0.00202 0.0382  0.10854]
+ [0.24798 0.2618  0.04146]
+ [0.24798 0.2618  0.04146]]
+  [tri+to4] eig=+2: exact tri coeffs=[1, -1, 0], |normalized|^2=[0.5, 0.5, 0.0]
+  [tri+to4] eig=+4: exact tri coeffs=[0, 0, 1], |normalized|^2=[0.0, 0.0, 1.0]
+  [tri+to4] eig=-6: exact tri coeffs=[1, 1, 2], |normalized|^2=[0.166667, 0.166667, 0.666667]
+  [tri+to4] |U_polar|^2 (cols ordered |m|=2, 4, 6; rows (01),(02),(12)):
+[[0.5     0.10566 0.39434]
+ [0.5     0.10566 0.39434]
+ [0.      0.78868 0.21133]]
+  [tri+to4] Overlap^2 between Batch 15 B3 walk L_e modes (4 rows) and |m|=2,4,6 nu modes (3 cols):
+[[0.00202 0.0382  0.10854]
+ [0.00202 0.0382  0.10854]
+ [0.24798 0.2618  0.04146]
+ [0.24798 0.2618  0.04146]]

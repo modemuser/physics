@@ -1,0 +1,340 @@
+{
+ "four sizes": [
+  24,
+  24
+ ],
+ "neighbours per place in the four (set)": [
+  8
+ ],
+ "1 adjacency eigenvalues (value: multiplicity)": {
+  "-4": 6,
+  "0": 9,
+  "2": 8,
+  "8": 1
+ },
+ "1 walk eigenvalues = adjacency/8": {
+  "-1/2": 6,
+  "0": 9,
+  "1/4": 8,
+  "1": 1
+ },
+ "1 half-keeping walk Q=P J eigenvalues (x8) (value: mult)": {
+  "-4": 2,
+  "-2": 8,
+  "0": 9,
+  "4": 4,
+  "8": 1
+ },
+ "1 Q^2 == P^2 and J commutes with P": [
+  true,
+  true
+ ],
+ "1 linear function (a coordinate of the root): P f = -f/2 (neighbours at 120 degrees), Q f = +f/2 (halves at 60 degrees)": [
+  true,
+  true
+ ],
+ "1 the 8 neighbours add to MINUS 4 h (all 24 h); the 8 halves add to +4 h": [
+  true,
+  true
+ ],
+ "1 eigenvalue -1 (period two) present in P?": false,
+ "1 second largest eigenvalue: P (neighbours), Q (halves)": [
+  "1/4",
+  "1/2"
+ ],
+ "2": {
+  "splits of a root of the four lying wholly in the four (set over all 24 roots)": [
+   4
+  ],
+  "the 8 halves are 8 distinct roots = roots of the four pairing +1 with h (all 24 h)": true,
+  "the 8 halves = minus the 8 neighbours (all 24 h)": true,
+  "the 8 halves = h + a over the 8 neighbours a, i.e. the stack hop's targets (all 24 h)": true,
+  "are any halves neighbours of h (pairing -1 with h)?": false,
+  "splits of one root in all of E8": 28,
+  "56 halves of one root (28 splits): where they lie": {
+   "block of 64 #0": 16,
+   "four": 8,
+   "block of 64 #1": 16,
+   "block of 64 #2": 16
+  },
+  "splits with both halves in the four / one in a block": [
+   4,
+   0
+  ],
+  "share of the kept half landing in the four under fair shares over 28 splits, two halves each": "1/7"
+ },
+ "3 neighbours adjacent (pairing 1) to one neighbour; edge vectors orthogonal, norm 2": [
+  3,
+  [
+   [
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    2
+   ]
+  ]
+ ],
+ "3 64 ordered pairs by pairing (2: same, -1: meet, 0, 1)": {
+  "-1": 8,
+  "0": 24,
+  "1": 24,
+  "2": 8
+ },
+ "3 differences are whole combos of the edge vectors (coords)": true,
+ "3 distinct differences": 27,
+ "3 the 8 steps (+-1,+-1,+-1): count of ordered pairs each": {
+  "(-1, -1, -1)": 1,
+  "(-1, -1, 1)": 1,
+  "(-1, 1, -1)": 1,
+  "(-1, 1, 1)": 1,
+  "(1, -1, -1)": 1,
+  "(1, -1, 1)": 1,
+  "(1, 1, -1)": 1,
+  "(1, 1, 1)": 1
+ },
+ "3 vectors by number of nonzero coordinates (0,1,2,3): how many distinct": {
+  "0": 1,
+  "1": 6,
+  "2": 12,
+  "3": 8
+ },
+ "3 ordered pairs per vector, by number of nonzero coords": {
+  "0": [
+   8
+  ],
+  "1": [
+   4
+  ],
+  "2": [
+   2
+  ],
+  "3": [
+   1
+  ]
+ },
+ "3 distribution = product of three axis walks (1/4,1/2,1/4) exactly, all 27 points": true,
+ "3 old one-eighth walk: each step 1/8; induced: each step 1/64, steps in total": [
+  "1/64",
+  "1/8"
+ ],
+ "4 m double hops (from the computed 64-pair law) equal the old 2m-step law at 2x, exactly, m=1..5": [
+  true,
+  [
+   [
+    1,
+    true,
+    27
+   ],
+   [
+    2,
+    true,
+    125
+   ],
+   [
+    3,
+    true,
+    343
+   ],
+   [
+    4,
+    true,
+    729
+   ],
+   [
+    5,
+    true,
+    1331
+   ]
+  ]
+ ],
+ "4 exact balance (1-L) S_M = delta - (share of next double day) at |x|<=2, M=10": true,
+ "4 weights sum to one; 27 neighbours; weights 1/64 (corner), 1/32 (edge-mid), 1/16 (face), 1/8 (stay)": [
+  "1",
+  [
+   "1/16",
+   "1/32",
+   "1/64",
+   "1/8"
+  ]
+ ],
+ "4 G_L(0) = G_O(0) (float, sum to 4e6 + asymptotic tail; Watson bcc 1.3932039...)": 1.3932039297029288,
+ "4 along an axis, k: [G_L(k,0,0)=G_O(2k,0,0), |x| G_L (-> 1/pi=0.318310), |y| G_O at y=(2k,0,0) (-> 2/pi=0.636620)]": {
+  "1": [
+   0.29090122844088867,
+   0.29090122844088867,
+   0.5818024568817773
+  ],
+  "2": [
+   0.1548004367088564,
+   0.3096008734177128,
+   0.6192017468354256
+  ],
+  "4": [
+   0.07897981486473261,
+   0.31591925945893046,
+   0.6318385189178609
+  ],
+  "8": [
+   0.03971183503085179,
+   0.3176946802468143,
+   0.6353893604936286
+  ],
+  "16": [
+   0.019884683578383668,
+   0.3181549372541387,
+   0.6363098745082774
+  ],
+  "32": [
+   0.009945985841905368,
+   0.31827154694097176,
+   0.6365430938819435
+  ]
+ },
+ "4 constants (by hand, STA-027/028): |x| G_L -> 1/pi, |y| G_O -> 2/pi for y in coords (+-1,+-1,+-1); G_L(x)=G_O(2x), factor 1": [
+  0.3183098861837907,
+  0.6366197723675814
+ ],
+ "5 two hops up (mirror in n at frame +1, then in n' at frame +1): final frame by pairing(n,n') [2 same, -1 meet, 0, 1]": {
+  "-1": {
+   "3": 8
+  },
+  "0": {
+   "2": 24
+  },
+  "1": {
+   "1": 24
+  },
+  "2": {
+   "0": 8
+  }
+ },
+ "5 final place = h + n + (1-pair) n' and stays among the four's 24 (all 64)": true,
+ "5 up then down (second mirror at frame -1): final frame by pairing": {
+  "-1": {
+   "-1": 8
+  },
+  "0": {
+   "0": 24
+  },
+  "1": {
+   "1": 24
+  },
+  "2": {
+   "2": 8
+  }
+ },
+ "5 shift by n-n': frame change of the place's own root h, over the 64 pairs": {
+  "0": 64
+ },
+ "5 shift by n-n': frame changes of all 240 roots, summed over the 64 pairs, by number of nonzero coordinates of the difference (0 same,1 edge,2 face,3 step)": {
+  "0": {
+   "0": 1920
+  },
+  "1": {
+   "-2": 24,
+   "-1": 1344,
+   "0": 3024,
+   "1": 1344,
+   "2": 24
+  },
+  "2": {
+   "-2": 336,
+   "-1": 1536,
+   "0": 2016,
+   "1": 1536,
+   "2": 336
+  },
+  "3": {
+   "-3": 16,
+   "-2": 216,
+   "-1": 432,
+   "0": 592,
+   "1": 432,
+   "2": 216,
+   "3": 16
+  }
+ },
+ "5 per step, roots by frame change -3..3 (CRY-185: 2,27,54,74,54,27,2)": {
+  "(-1, -1, -1)": [
+   2,
+   27,
+   54,
+   74,
+   54,
+   27,
+   2
+  ],
+  "(1, -1, -1)": [
+   2,
+   27,
+   54,
+   74,
+   54,
+   27,
+   2
+  ],
+  "(-1, 1, 1)": [
+   2,
+   27,
+   54,
+   74,
+   54,
+   27,
+   2
+  ],
+  "(1, 1, 1)": [
+   2,
+   27,
+   54,
+   74,
+   54,
+   27,
+   2
+  ],
+  "(-1, 1, -1)": [
+   2,
+   27,
+   54,
+   74,
+   54,
+   27,
+   2
+  ],
+  "(1, 1, -1)": [
+   2,
+   27,
+   54,
+   74,
+   54,
+   27,
+   2
+  ],
+  "(-1, -1, 1)": [
+   2,
+   27,
+   54,
+   74,
+   54,
+   27,
+   2
+  ],
+  "(1, -1, 1)": [
+   2,
+   27,
+   54,
+   74,
+   54,
+   27,
+   2
+  ]
+ }
+}

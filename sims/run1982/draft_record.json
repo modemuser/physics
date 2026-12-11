@@ -1,0 +1,25 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-07",
+ "kind": "result",
+ "rung": "Two places as one",
+ "rests": [],
+ "origin": "ours",
+ "status": "computed",
+ "open_class": "lead",
+ "weight": "major",
+ "see": [
+  "CRY-1742",
+  "CRY-1743",
+  "CRY-1698",
+  "CRY-1704",
+  "CRY-1632",
+  "CRY-1739",
+  "CRY-1733",
+  "CRY-1711"
+ ],
+ "title": "The kept sector of a lifted mirror: no real element of the lifted group can pick one sector (fixed spaces are real), sign elements swap all four absolute choices, and opposite sectors are a selection rule for amounts the mirrors fix; the joining pair: classes {1X,4X} and {2X,3X}, no one pair",
+ "statement": "Tick's own labels, standard order, one colour, standard bracket sign. Computed exactly (run 1982; run 1966/1968/1979 code, core/). (1) Tits lifts on the 248: n_14, n_23, h2 (lift of the reflection in u2): order 4; lifted C4: 8 (C4^4 = -1 on the 128 matter roots); lifted tick 30; W^6 5; turn of three 3; the lifted W^15 has order 2 and differs from h2 by the sign element (-1 on 128). n_14, n_23, h2, W^15 and R = n_14 n_23 commute; n_23 commutes with C4, n_14 does not. (2) No named element carries a mirror to its inverse: h2, W^15, R commute with both mirrors (so they keep the sectors, and carry a Q(2/3) in n = +i to the other doublet member Q(-1/3) in +i); C4, the tick, W^6 and the turn of three carry a mirror to a different mirror-like element. The sign elements do: the squares of lifted mirrors (12)^2, (13)^2, (24)^2, (34)^2 invert both n_14 and n_23, (1X)^2, (4X)^2 invert n_14 only, (2X)^2, (3X)^2 invert n_23 only; they take every Q, u^c, d, e state of sector +-i to the same place and kind in -+i. (3) The five generators generate the whole Weyl group W(E8) on the roots (696729600) with all 256 sign elements (178362777600 signed elements). A signed permutation is an integer matrix, so a fixed space (eigenvalue 1 or -1) containing a sector +i also contains its conjugate -i: no element has a fixed space with exactly one sector of a split pair. Search over 484 words of length <= 3 times 256 sign elements: eigenvalue +-i on exactly {Q:s, u^c:-s} occurs only for n_14^+-1 n_23^+-1 times a sign element. (4) With the amounts a, b, v: a field the mirrors fix couples only opposite sectors (lambda mu = 1); of the 16 sign choices the rank is 3 at all four joining pairs holding X exactly for the four choices opposite on each mirror (s14, s23, -s14, -s23); equal sectors give rank <= 2. With no sector kept the 5 x 5 table has rank 4 and mass^2 x (x - b^2)^2 (x - a^2 - v^2)^2 at {1,X}: two doubled values; the kept 3 x 3 splits the doubling. (5) Joining pair: R pairs {1X,4X} and {2X,3X}; W^6 has two orbits of five on the ten pairs, neighbours {12,23,34,4X,1X} and non-neighbours {13,24,3X,14,2X}; C4 fixes only {1,4}, C4^2 fixes {1,4}, {2,X}, {3,X}, W^6 C4 W^-6 fixes only {2,X}, W^15 C4 W^-15 fixes {2,X}, {3,X}, the turn of three fixes only {4,X}; no word of length <= 3 fixes exactly {1X,4X}. (6) {2,X} against {1,X}: up (x - A^2)(x^2 - (B^2 + v^2) x + v^4/4) with the mirror amounts exchanged, down = lepton symmetric in a, b, one neutral doublet member without a mass in each ({2,3} for 1X, {1,4} for 2X). NOT shown: that a sector must be kept, that a pair is forced, any mass, Lean.",
+ "open": "A lead. STRUCTURE: the formulas above. READING (not claimed): the sector as a choice of complex structure; opposite as charge conjugation. The absolute sign of the sector is a symmetry (sign elements, complex conjugation), the relative one is a selection rule, the keeping and the pair stay by hand; the frame's C4 and the tick's W^6 favour the class {2X,3X}, the turn of three the pair {4X}. Next: why a left state meets only one sector (a rule of what is counted at the meeting), and the turn of three against the frame's mirrors."
+}

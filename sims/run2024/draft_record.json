@@ -1,0 +1,25 @@
+{
+ "id": "CRY-XXXX",
+ "rope": "crystal",
+ "rung": "Higgs and neutrinos: one slot",
+ "kind": "result",
+ "status": "computed",
+ "date": "2026-12-06",
+ "origin": "ours",
+ "rests": [],
+ "weight": "major",
+ "runs": [
+  2024
+ ],
+ "see": [
+  "CRY-1627",
+  "CRY-1629",
+  "CRY-1694",
+  "CRY-1778",
+  "CRY-1780"
+ ],
+ "title": "Joint 16-observable Higgs=neutrino + 10-vs-5bar probe: Plain 5-2 preserves 1.44x PMNS yet hits a zero-diagonal t/c=4.23 bottleneck (23.5x best), while old_label Copy-4 seesaw reaches 7.63x across all 16 observables, 100% tilde{g}_8-invariant",
+ "statement": "Run 2024 (sims/run2024/run.py), vectorized numpy/scipy scan with 70-dps mpmath and exact Aut(E8) Tits-lift tilde{g}_8 verification on top winners, anchoring 5bar + L^0 onto the top neutral 40x40 PMNS winners (K8inv P=4X 1.42x, Q18_skew P=24 1.44x, I+13J13 P=24 1.51x, K8inv+13J13 P=12 1.28x ang) and scaling the 10-plet asymmetrically (dist_sqrt^p, (E18,E25,E38)^a, integer lambda_38^k up to k=29) across both tick_frame_label Plain 5-2 and old_label Copy-4 seesaw (via gN). NEW relative to CRY-1627, CRY-1629, CRY-1778, CRY-1780. STRUCTURE. (1) In tick_frame_label Plain 5-2, 3x3 lep_strict is monomial (1 nonzero entry per row/col), so U_e is a permutation matrix and scaling the 10-plet e^c by lambda_38^(14,0,18) on Q18_skew P=24 preserves PMNS = 1.44x (s2=(0.2885, 0.6862, 0.01933), r21/31=0.02099) while lifting tau/mu=23.44 and mu/e=76.27. However, because 3x3 up (Q_u x u^c) has exact zero diagonal, hierarchical 10-plet weights (s_1 << s_2 << s_3) yield singular values (O(s_1^2), O(s_2 s_3), O(s_2 s_3)), capping t/c at 4.23 (PMNS<=2x best 32.04x) or 7.43..12.91 (unconstrained Plain 5-2 best 23.50x with Vcb=0.9843 generation swap and PMNS=19.10x). (2) Under gN, the 10 L^0 slots map to 4 old_label neutrinos nu(1..4) and 6 Higgs_10_6 slots. In old_label 4x4->3x3 Copy-4 seesaw (TH_3p1_E12, L4_k=8, I+13J13, Schur10_eig0, dsqrt on 5bar, lam38^(0,10,16,16) with c_sh=8 10-vs-5bar offset, nu_old on nu(1..3)), the Schur rank-1 diagonal lifts the t/c bottleneck and reaches 7.63x worst miss across all 16 observables vs PDG (7.81x vs MZ): c/u=89.79 (6.56x), t/c=25.94 (5.23x), s/d=77.61 (3.93x), b/s=14.18 (3.18x), mu/e=35.24 (5.87x), tau/mu=42.8 (2.55x), b/t=0.04572 (1.89x), tau/b=0.5668 (1.34x), Vus=0.02953 (7.63x), Vcb=0.2501 (5.97x), Vub=0.005558 (1.48x), J_CKM=-2.119e-5 (1.49x), s2=(0.1685, 0.3027, 0.09569), r21/31=0.04862 (1.61x). (3) Failed predictions: mu/e <= 2x failed at PMNS=1.44x (2.71x, and b/s=14.98x); old_label ew6 <= 2x failed (6.56x) with 5bar anchored at dsqrt. (4) 70-dps mpmath std == bip_g8_tits holds to rel_diff <= 3.94e-67 (Plain 5-2) and <= 1.40e-62 (old_label). NOT SHOWN: Plain 5-2 with a 4th-copy/diagonal up mass term; 5bar lambda_38 slopes combined with old_label nu_old PMNS; Lean.",
+ "open": "Test tick_frame_label Plain 5-2 augmented with an E12 same-copy diagonal or 4th-copy seesaw on Q_u x u^c to break the zero-diagonal t/c cap while keeping Q18_skew P=24 PMNS=1.44x, and test old_label Copy-4 seesaw with O=Q18 and lambda_38 slopes on 5bar inside the 40x40 neutral block.",
+ "open_class": "lead"
+}

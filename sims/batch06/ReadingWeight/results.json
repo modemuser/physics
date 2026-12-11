@@ -1,0 +1,657 @@
+{
+  "part_a_couplings": [
+    {
+      "k_shared_links": 3,
+      "place_based_clock_or_scalar_mass": "1",
+      "link_based_ruler_or_hop": "3/4",
+      "kinematic_gamma_CRY918": "13/12"
+    },
+    {
+      "k_shared_links": 2,
+      "place_based_clock_or_scalar_mass": "1",
+      "link_based_ruler_or_hop": "1/2",
+      "kinematic_gamma_CRY918": "7/6"
+    },
+    {
+      "k_shared_links": 1,
+      "place_based_clock_or_scalar_mass": "1",
+      "link_based_ruler_or_hop": "1/4",
+      "kinematic_gamma_CRY918": "5/4"
+    },
+    {
+      "k_shared_links": 0,
+      "place_based_clock_or_scalar_mass": "1",
+      "link_based_ruler_or_hop": "0",
+      "kinematic_gamma_CRY918": "4/3"
+    }
+  ],
+  "part_b_swap_parity": {
+    "n_even": 8,
+    "n_odd": 8,
+    "odd_with_det_sorted_minus_1": 4,
+    "even_with_det_sorted_minus_1": 2,
+    "k3_det_P_pair_3D_values": [
+      0.25
+    ],
+    "pairing_16": [
+      {
+        "B": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "B_pair_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n_swaps": 0,
+        "k_shared": 4,
+        "parity": "even",
+        "swap_sign_minus_1_to_swaps": 1,
+        "sorted_pair_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "sorted_pair_order_det": 1,
+        "det_P_pair_3D": 1.0,
+        "sv_P_pair_3D": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "det_P_sort_3D": 1.0,
+        "negated_s_sum_norm": 0.0,
+        "negated_s_linear_map_det": 1.0
+      },
+      {
+        "B": [
+          0,
+          1,
+          2,
+          7
+        ],
+        "B_pair_order": [
+          0,
+          1,
+          2,
+          7
+        ],
+        "n_swaps": 1,
+        "k_shared": 3,
+        "parity": "odd",
+        "swap_sign_minus_1_to_swaps": -1,
+        "sorted_pair_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "sorted_pair_order_det": 1,
+        "det_P_pair_3D": 0.25,
+        "sv_P_pair_3D": [
+          1.0,
+          1.0,
+          0.25
+        ],
+        "det_P_sort_3D": 0.25,
+        "negated_s_sum_norm": 1.732051,
+        "negated_s_linear_map_det": -0.5
+      },
+      {
+        "B": [
+          0,
+          1,
+          3,
+          6
+        ],
+        "B_pair_order": [
+          0,
+          1,
+          6,
+          3
+        ],
+        "n_swaps": 1,
+        "k_shared": 3,
+        "parity": "odd",
+        "swap_sign_minus_1_to_swaps": -1,
+        "sorted_pair_order": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "sorted_pair_order_det": -1,
+        "det_P_pair_3D": 0.25,
+        "sv_P_pair_3D": [
+          1.0,
+          1.0,
+          0.25
+        ],
+        "det_P_sort_3D": -0.25,
+        "negated_s_sum_norm": 1.732051,
+        "negated_s_linear_map_det": -0.5
+      },
+      {
+        "B": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "B_pair_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "n_swaps": 2,
+        "k_shared": 2,
+        "parity": "even",
+        "swap_sign_minus_1_to_swaps": 1,
+        "sorted_pair_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "sorted_pair_order_det": 1,
+        "det_P_pair_3D": 0.0,
+        "sv_P_pair_3D": [
+          1.0,
+          0.5,
+          0.0
+        ],
+        "det_P_sort_3D": 0.0,
+        "negated_s_sum_norm": 2.0,
+        "negated_s_linear_map_det": 0.0
+      },
+      {
+        "B": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "B_pair_order": [
+          0,
+          5,
+          2,
+          3
+        ],
+        "n_swaps": 1,
+        "k_shared": 3,
+        "parity": "odd",
+        "swap_sign_minus_1_to_swaps": -1,
+        "sorted_pair_order": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "sorted_pair_order_det": 1,
+        "det_P_pair_3D": 0.25,
+        "sv_P_pair_3D": [
+          1.0,
+          1.0,
+          0.25
+        ],
+        "det_P_sort_3D": 0.25,
+        "negated_s_sum_norm": 1.732051,
+        "negated_s_linear_map_det": -0.5
+      },
+      {
+        "B": [
+          0,
+          2,
+          5,
+          7
+        ],
+        "B_pair_order": [
+          0,
+          5,
+          2,
+          7
+        ],
+        "n_swaps": 2,
+        "k_shared": 2,
+        "parity": "even",
+        "swap_sign_minus_1_to_swaps": 1,
+        "sorted_pair_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "sorted_pair_order_det": -1,
+        "det_P_pair_3D": 0.0,
+        "sv_P_pair_3D": [
+          1.0,
+          0.5,
+          0.0
+        ],
+        "det_P_sort_3D": 0.0,
+        "negated_s_sum_norm": 2.0,
+        "negated_s_linear_map_det": 0.0
+      },
+      {
+        "B": [
+          0,
+          3,
+          5,
+          6
+        ],
+        "B_pair_order": [
+          0,
+          5,
+          6,
+          3
+        ],
+        "n_swaps": 2,
+        "k_shared": 2,
+        "parity": "even",
+        "swap_sign_minus_1_to_swaps": 1,
+        "sorted_pair_order": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "sorted_pair_order_det": 1,
+        "det_P_pair_3D": 0.0,
+        "sv_P_pair_3D": [
+          1.0,
+          0.5,
+          0.0
+        ],
+        "det_P_sort_3D": 0.0,
+        "negated_s_sum_norm": 2.0,
+        "negated_s_linear_map_det": 0.0
+      },
+      {
+        "B": [
+          0,
+          5,
+          6,
+          7
+        ],
+        "B_pair_order": [
+          0,
+          5,
+          6,
+          7
+        ],
+        "n_swaps": 3,
+        "k_shared": 1,
+        "parity": "odd",
+        "swap_sign_minus_1_to_swaps": -1,
+        "sorted_pair_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "sorted_pair_order_det": 1,
+        "det_P_pair_3D": 0.0,
+        "sv_P_pair_3D": [
+          0.75,
+          0.0,
+          0.0
+        ],
+        "det_P_sort_3D": 0.0,
+        "negated_s_sum_norm": 1.732051,
+        "negated_s_linear_map_det": 0.5
+      },
+      {
+        "B": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "B_pair_order": [
+          4,
+          1,
+          2,
+          3
+        ],
+        "n_swaps": 1,
+        "k_shared": 3,
+        "parity": "odd",
+        "swap_sign_minus_1_to_swaps": -1,
+        "sorted_pair_order": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "sorted_pair_order_det": -1,
+        "det_P_pair_3D": 0.25,
+        "sv_P_pair_3D": [
+          1.0,
+          1.0,
+          0.25
+        ],
+        "det_P_sort_3D": -0.25,
+        "negated_s_sum_norm": 1.732051,
+        "negated_s_linear_map_det": -0.5
+      },
+      {
+        "B": [
+          1,
+          2,
+          4,
+          7
+        ],
+        "B_pair_order": [
+          4,
+          1,
+          2,
+          7
+        ],
+        "n_swaps": 2,
+        "k_shared": 2,
+        "parity": "even",
+        "swap_sign_minus_1_to_swaps": 1,
+        "sorted_pair_order": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "sorted_pair_order_det": 1,
+        "det_P_pair_3D": 0.0,
+        "sv_P_pair_3D": [
+          1.0,
+          0.5,
+          0.0
+        ],
+        "det_P_sort_3D": 0.0,
+        "negated_s_sum_norm": 2.0,
+        "negated_s_linear_map_det": 0.0
+      },
+      {
+        "B": [
+          1,
+          3,
+          4,
+          6
+        ],
+        "B_pair_order": [
+          4,
+          1,
+          6,
+          3
+        ],
+        "n_swaps": 2,
+        "k_shared": 2,
+        "parity": "even",
+        "swap_sign_minus_1_to_swaps": 1,
+        "sorted_pair_order": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "sorted_pair_order_det": -1,
+        "det_P_pair_3D": 0.0,
+        "sv_P_pair_3D": [
+          1.0,
+          0.5,
+          0.0
+        ],
+        "det_P_sort_3D": 0.0,
+        "negated_s_sum_norm": 2.0,
+        "negated_s_linear_map_det": 0.0
+      },
+      {
+        "B": [
+          1,
+          4,
+          6,
+          7
+        ],
+        "B_pair_order": [
+          4,
+          1,
+          6,
+          7
+        ],
+        "n_swaps": 3,
+        "k_shared": 1,
+        "parity": "odd",
+        "swap_sign_minus_1_to_swaps": -1,
+        "sorted_pair_order": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "sorted_pair_order_det": -1,
+        "det_P_pair_3D": 0.0,
+        "sv_P_pair_3D": [
+          0.75,
+          0.0,
+          0.0
+        ],
+        "det_P_sort_3D": 0.0,
+        "negated_s_sum_norm": 1.732051,
+        "negated_s_linear_map_det": 0.5
+      },
+      {
+        "B": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "B_pair_order": [
+          4,
+          5,
+          2,
+          3
+        ],
+        "n_swaps": 2,
+        "k_shared": 2,
+        "parity": "even",
+        "swap_sign_minus_1_to_swaps": 1,
+        "sorted_pair_order": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "sorted_pair_order_det": 1,
+        "det_P_pair_3D": 0.0,
+        "sv_P_pair_3D": [
+          1.0,
+          0.5,
+          0.0
+        ],
+        "det_P_sort_3D": 0.0,
+        "negated_s_sum_norm": 2.0,
+        "negated_s_linear_map_det": 0.0
+      },
+      {
+        "B": [
+          2,
+          4,
+          5,
+          7
+        ],
+        "B_pair_order": [
+          4,
+          5,
+          2,
+          7
+        ],
+        "n_swaps": 3,
+        "k_shared": 1,
+        "parity": "odd",
+        "swap_sign_minus_1_to_swaps": -1,
+        "sorted_pair_order": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "sorted_pair_order_det": 1,
+        "det_P_pair_3D": 0.0,
+        "sv_P_pair_3D": [
+          0.75,
+          0.0,
+          0.0
+        ],
+        "det_P_sort_3D": 0.0,
+        "negated_s_sum_norm": 1.732051,
+        "negated_s_linear_map_det": 0.5
+      },
+      {
+        "B": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "B_pair_order": [
+          4,
+          5,
+          6,
+          3
+        ],
+        "n_swaps": 3,
+        "k_shared": 1,
+        "parity": "odd",
+        "swap_sign_minus_1_to_swaps": -1,
+        "sorted_pair_order": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "sorted_pair_order_det": -1,
+        "det_P_pair_3D": 0.0,
+        "sv_P_pair_3D": [
+          0.75,
+          0.0,
+          0.0
+        ],
+        "det_P_sort_3D": 0.0,
+        "negated_s_sum_norm": 1.732051,
+        "negated_s_linear_map_det": 0.5
+      },
+      {
+        "B": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "B_pair_order": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "n_swaps": 4,
+        "k_shared": 0,
+        "parity": "even",
+        "swap_sign_minus_1_to_swaps": 1,
+        "sorted_pair_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "sorted_pair_order_det": 1,
+        "det_P_pair_3D": 0.0,
+        "sv_P_pair_3D": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "det_P_sort_3D": 0.0,
+        "negated_s_sum_norm": 0.0,
+        "negated_s_linear_map_det": -1.0
+      }
+    ],
+    "even_pairwise_intersections": {
+      "2": 24,
+      "0": 4
+    },
+    "max_overlap_even_with_240_Fano_families": 4,
+    "count_Fano_families_hitting_max": 8,
+    "max_overlap_odd_with_240_Fano_families": 4,
+    "example_max_even_Fano_overlap": {
+      "identity_link": 0,
+      "shared_4_kinds": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          6,
+          7
+        ],
+        [
+          0,
+          2,
+          5,
+          7
+        ],
+        [
+          0,
+          3,
+          5,
+          6
+        ]
+      ]
+    }
+  },
+  "part_c_two_step_bridges": {
+    "s=1_active_outside_links": {
+      "total_bridging_kinds": 35,
+      "by_k_shared_with_ours": {
+        "3": 4,
+        "2": 18,
+        "1": 12,
+        "0": 1
+      }
+    },
+    "s=2_active_outside_links": {
+      "total_bridging_kinds": 15,
+      "by_k_shared_with_ours": {
+        "3": 0,
+        "2": 6,
+        "1": 8,
+        "0": 1
+      }
+    },
+    "s=3_active_outside_links": {
+      "total_bridging_kinds": 5,
+      "by_k_shared_with_ours": {
+        "3": 0,
+        "2": 0,
+        "1": 4,
+        "0": 1
+      }
+    },
+    "s=4_active_outside_links": {
+      "total_bridging_kinds": 1,
+      "by_k_shared_with_ours": {
+        "3": 0,
+        "2": 0,
+        "1": 0,
+        "0": 1
+      }
+    }
+  }
+}

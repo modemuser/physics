@@ -1,0 +1,295 @@
+check: Parseval of the exact ring parts holds for all 240 single days
+
+== 1. orbits of C4: 95 orbits; sizes Counter({4: 95}) (sizes with repeats; distinct roots: Counter({4: 45, 1: 40, 2: 10}) )
+4 roots of each C4 orbit, distinct-root size over the 240: Counter({4: 180, 1: 40, 2: 20})
+
+by OLD kind of the orbit (a tuple of kinds if the four differ):
+kind | orbits | E_body,Q_body list (count) | N=E/Q | 4 alpha omega
+('-d',) | 3 | (62,58)x1; (63,57)x2 | N ['21/19', '31/29'] | 4aw ['399/400', '899/900']
+('-d^c',) | 3 | (54,66)x1; (63,57)x2 | N ['21/19', '9/11'] | 4aw ['399/400', '99/100']
+('-e',) | 1 | (72,48)x1 | N ['3/2'] | 4aw ['24/25']
+('-e^c',) | 1 | (64,56)x1 | N ['8/7'] | 4aw ['224/225']
+('-nu',) | 1 | (63,57)x1 | N ['21/19'] | 4aw ['399/400']
+('-nu^c',) | 1 | (63,57)x1 | N ['21/19'] | 4aw ['399/400']
+('-u',) | 3 | (62,58)x1; (63,57)x1; (72,48)x1 | N ['21/19', '3/2', '31/29'] | 4aw ['24/25', '399/400', '899/900']
+('-u^c',) | 3 | (54,66)x1; (63,57)x1; (64,56)x1 | N ['21/19', '8/7', '9/11'] | 4aw ['224/225', '399/400', '99/100']
+('class:Higgs_10_6',) | 8 | (32,88)x2; (57,63)x2; (58,62)x2; (68,52)x2 | N ['17/13', '19/21', '29/31', '4/11'] | 4aw ['176/225', '221/225', '399/400', '899/900']
+('class:W_boson',) | 2 | (60,60)x2 | N ['1'] | 4aw ['1']
+('class:gluon',) | 6 | (64,56)x4; (72,48)x2 | N ['3/2', '8/7'] | 4aw ['224/225', '24/25']
+('class:leptoquark_3_2',) | 12 | (56,64)x4; (60,60)x2; (64,56)x2; (72,48)x2; (96,24)x2 | N ['1', '3/2', '4', '7/8', '8/7'] | 4aw ['1', '16/25', '224/225', '24/25']
+('class:other_triplet_or_10_6',) | 32 | (56,64)x6; (58,62)x2; (60,60)x8; (64,56)x6; (68,52)x2; (72,48)x4; (76,44)x2; (96,24)x2 | N ['1', '17/13', '19/11', '29/31', '3/2', '4', '7/8', '8/7'] | 4aw ['1', '16/25', '209/225', '221/225', '224/225', '24/25', '899/900']
+('class:room_carrier',) | 3 | (57,63)x2; (64,56)x1 | N ['19/21', '8/7'] | 4aw ['224/225', '399/400']
+('d',) | 3 | (62,58)x1; (63,57)x2 | N ['21/19', '31/29'] | 4aw ['399/400', '899/900']
+('d^c',) | 3 | (54,66)x1; (63,57)x2 | N ['21/19', '9/11'] | 4aw ['399/400', '99/100']
+('e',) | 1 | (72,48)x1 | N ['3/2'] | 4aw ['24/25']
+('e^c',) | 1 | (64,56)x1 | N ['8/7'] | 4aw ['224/225']
+('nu',) | 1 | (63,57)x1 | N ['21/19'] | 4aw ['399/400']
+('nu^c',) | 1 | (63,57)x1 | N ['21/19'] | 4aw ['399/400']
+('u',) | 3 | (62,58)x1; (63,57)x1; (72,48)x1 | N ['21/19', '3/2', '31/29'] | 4aw ['24/25', '399/400', '899/900']
+('u^c',) | 3 | (54,66)x1; (63,57)x1; (64,56)x1 | N ['21/19', '8/7', '9/11'] | 4aw ['224/225', '399/400', '99/100']
+
+matter orbits whose four members carry one old kind: 32 of 32
+matter orbit generation tuples: [((4, 3, 2, 1), 16), ((-3, -2, -1, -4), 16)]
+
+tick-frame: orbits with >=2 distinct roots whose four members share one (E,Q) class: 5 of 55
+matter orbits: the multiset of the four (E,Q) classes, by old kind of the orbit:
+  -d {(((14, 16), 1), ((15, 15), 1), ((16, 14), 1), ((18, 12), 1)): 2, (((14, 16), 2), ((16, 14), 1), ((18, 12), 1)): 1}
+  -d^c {(((14, 16), 1), ((15, 15), 1), ((16, 14), 1), ((18, 12), 1)): 2, (((10, 20), 1), ((14, 16), 2), ((16, 14), 1)): 1}
+  -e {(((15, 15), 2), ((18, 12), 1), ((24, 6), 1)): 1}
+  -e^c {(((15, 15), 2), ((16, 14), 1), ((18, 12), 1)): 1}
+  -nu {(((14, 16), 1), ((15, 15), 1), ((16, 14), 1), ((18, 12), 1)): 1}
+  -nu^c {(((14, 16), 1), ((15, 15), 1), ((16, 14), 1), ((18, 12), 1)): 1}
+  -u {(((15, 15), 2), ((18, 12), 1), ((24, 6), 1)): 1, (((14, 16), 1), ((15, 15), 1), ((16, 14), 1), ((18, 12), 1)): 1, (((14, 16), 2), ((16, 14), 1), ((18, 12), 1)): 1}
+  -u^c {(((10, 20), 1), ((14, 16), 2), ((16, 14), 1)): 1, (((14, 16), 1), ((15, 15), 1), ((16, 14), 1), ((18, 12), 1)): 1, (((15, 15), 2), ((16, 14), 1), ((18, 12), 1)): 1}
+  d {(((14, 16), 1), ((15, 15), 1), ((16, 14), 1), ((18, 12), 1)): 2, (((14, 16), 2), ((16, 14), 1), ((18, 12), 1)): 1}
+  d^c {(((14, 16), 1), ((15, 15), 1), ((16, 14), 1), ((18, 12), 1)): 2, (((10, 20), 1), ((14, 16), 2), ((16, 14), 1)): 1}
+  e {(((15, 15), 2), ((18, 12), 1), ((24, 6), 1)): 1}
+  e^c {(((15, 15), 2), ((16, 14), 1), ((18, 12), 1)): 1}
+  nu {(((14, 16), 1), ((15, 15), 1), ((16, 14), 1), ((18, 12), 1)): 1}
+  nu^c {(((14, 16), 1), ((15, 15), 1), ((16, 14), 1), ((18, 12), 1)): 1}
+  u {(((14, 16), 2), ((16, 14), 1), ((18, 12), 1)): 1, (((14, 16), 1), ((15, 15), 1), ((16, 14), 1), ((18, 12), 1)): 1, (((15, 15), 2), ((18, 12), 1), ((24, 6), 1)): 1}
+  u^c {(((15, 15), 2), ((16, 14), 1), ((18, 12), 1)): 1, (((14, 16), 1), ((15, 15), 1), ((16, 14), 1), ((18, 12), 1)): 1, (((10, 20), 1), ((14, 16), 2), ((16, 14), 1)): 1}
+matter orbits: the multiset of four tick-frame kinds (all patterns): 12 patterns; most common [((('Lbar', 1), ('Q', 1), ('d^c', 1), ('ubar(u)', 1)), 4), ((('L', 1), ('Qbar', 1), ('dbar', 1), ('u^c', 1)), 4), ((('Lbar', 1), ('Q', 1), ('d^c', 1), ('nu^c/singlet', 1)), 4), ((('L', 1), ('Qbar', 1), ('dbar', 1), ('nu^c/singlet', 1)), 4), ((('Lbar', 1), ('X', 1), ('d^c', 1), ('ubar(u)', 1)), 2), ((('Q', 1), ('Qbar', 1), ('dbar', 1), ('nu^c/singlet', 1)), 2)]
+matter orbits with all four of one tick-frame kind: 0
+non-matter orbits (old class) tick-frame classes (E,Q) multiset:
+  ('class:Higgs_10_6',) {(((16, 14), 2), ((18, 12), 2)): 2, (((14, 16), 2), ((15, 15), 2)): 2, (((14, 16), 3), ((15, 15), 1)): 2, (((0, 30), 2), ((16, 14), 2)): 2}
+  ('class:W_boson',) {(((15, 15), 4),): 2}
+  ('class:gluon',) {(((18, 12), 4),): 2, (((16, 14), 4),): 4}
+  ('class:leptoquark_3_2',) {(((14, 16), 4),): 4, (((16, 14), 4),): 2, (((15, 15), 4),): 2, (((18, 12), 4),): 2, (((24, 6), 4),): 2}
+  ('class:other_triplet_or_10_6',) {(((10, 20), 1), ((16, 14), 2), ((18, 12), 1)): 2, (((14, 16), 4),): 6, (((16, 14), 2), ((18, 12), 2)): 2, (((14, 16), 2), ((15, 15), 2)): 2, (((16, 14), 1), ((18, 12), 2), ((24, 6), 1)): 2, (((15, 15), 4),): 6, (((16, 14), 4),): 6, (((18, 12), 4),): 4, (((24, 6), 4),): 2}
+  ('class:room_carrier',) {(((14, 16), 3), ((15, 15), 1)): 2, (((16, 14), 4),): 1}
+
+E_body/Q_body over all 240 roots (counted per root, i.e. per day-start): Counter({(63, 57): 64, (64, 56): 32, (72, 48): 24, (60, 60): 20, (57, 63): 16, (62, 58): 16, (54, 66): 16, (68, 52): 16, (56, 64): 12, (58, 62): 8, (76, 44): 8, (32, 88): 4, (96, 24): 4})
+
+== 2. day-level part: the four day sums f_i = f(C4^i alpha), their DFT over days i (exact in Z[i])
+  40 ('class', 'rep:(0, 0, 0, 0)')
+  16 ('matter', (0, 1, 2, 3))
+  16 ('matter', (2, 1, 0, 3))
+  16 ('matter', (1, 0, 3, 2))
+  16 ('matter', (0, 3, 2, 1))
+  16 ('matter', (3, 0, 1, 2))
+  16 ('matter', (2, 3, 0, 1))
+  16 ('matter', (1, 2, 3, 0))
+  16 ('matter', (3, 2, 1, 0))
+  10 ('class', 'rep:(2, 0, 2, 4)')
+  10 ('class', 'rep:(0, 2, 0, 2)')
+  10 ('class', 'rep:(0, 2, 4, 2)')
+  10 ('class', 'rep:(4, 2, 0, 2)')
+  10 ('class', 'rep:(2, 0, 2, 0)')
+  10 ('class', 'rep:(2, 4, 2, 0)')
+  1 ('class', 'rep:(0, 0, 0, 4)')
+  1 ('class', 'rep:(0, 0, 4, 4)')
+  1 ('class', 'rep:(0, 4, 4, 4)')
+  1 ('class', 'rep:(4, 0, 0, 4)')
+  1 ('class', 'rep:(4, 0, 4, 4)')
+  1 ('class', 'rep:(4, 4, 0, 4)')
+  1 ('class', 'rep:(0, 0, 4, 0)')
+  1 ('class', 'rep:(0, 4, 0, 0)')
+  1 ('class', 'rep:(0, 4, 4, 0)')
+  1 ('class', 'rep:(4, 0, 0, 0)')
+  1 ('class', 'rep:(4, 4, 0, 0)')
+  1 ('class', 'rep:(4, 4, 4, 0)')
+ladder roots (4 distinct day sums): (offsets from min | mean-min | period-4 line amplitude^2 | period-2 line amplitude) x count:
+  16 ((0, 1, 2, 3), 'climb F+3/2', 'amp1^2=2', 'amp2=1/2')
+  16 ((2, 1, 0, 3), 'climb F+3/2', 'amp1^2=2', 'amp2=1/2')
+  16 ((1, 0, 3, 2), 'climb F+3/2', 'amp1^2=2', 'amp2=1/2')
+  16 ((0, 3, 2, 1), 'climb F+3/2', 'amp1^2=2', 'amp2=1/2')
+  16 ((3, 0, 1, 2), 'climb F+3/2', 'amp1^2=2', 'amp2=1/2')
+  16 ((2, 3, 0, 1), 'climb F+3/2', 'amp1^2=2', 'amp2=1/2')
+  16 ((1, 2, 3, 0), 'climb F+3/2', 'amp1^2=2', 'amp2=1/2')
+  16 ((3, 2, 1, 0), 'climb F+3/2', 'amp1^2=2', 'amp2=1/2')
+is the cyclic order monotone (0,1,2,3 up to rotation) anywhere?  True
+non-ladder frames (matter?, f, mean, a1^2, a2) x count:
+  6 (False, (-2, -2, -2, -2), 'mean', '-2', 'a1^2', '0', 'a2', '0')
+  6 (False, (2, 2, 2, 2), 'mean', '2', 'a1^2', '0', 'a2', '0')
+  4 (False, (-1, -1, -1, -1), 'mean', '-1', 'a1^2', '0', 'a2', '0')
+  4 (False, (1, 1, 1, 1), 'mean', '1', 'a1^2', '0', 'a2', '0')
+  3 (False, (-3, -3, -3, -3), 'mean', '-3', 'a1^2', '0', 'a2', '0')
+  3 (False, (-4, -4, -4, -4), 'mean', '-4', 'a1^2', '0', 'a2', '0')
+  3 (False, (3, 3, 3, 3), 'mean', '3', 'a1^2', '0', 'a2', '0')
+  3 (False, (4, 4, 4, 4), 'mean', '4', 'a1^2', '0', 'a2', '0')
+  2 (False, (-1, -3, -1, -3), 'mean', '-2', 'a1^2', '0', 'a2', '1')
+  2 (False, (-1, 1, -1, 1), 'mean', '0', 'a1^2', '0', 'a2', '1')
+  2 (False, (-2, -4, -2, 0), 'mean', '-2', 'a1^2', '4', 'a2', '0')
+  2 (False, (-2, 0, -2, -4), 'mean', '-2', 'a1^2', '4', 'a2', '0')
+  2 (False, (-2, 0, 2, 0), 'mean', '0', 'a1^2', '4', 'a2', '0')
+  2 (False, (-3, -1, -3, -1), 'mean', '-2', 'a1^2', '0', 'a2', '1')
+  2 (False, (-4, -2, 0, -2), 'mean', '-2', 'a1^2', '4', 'a2', '0')
+  2 (False, (-6, -6, -6, -6), 'mean', '-6', 'a1^2', '0', 'a2', '0')
+  2 (False, (0, -2, -4, -2), 'mean', '-2', 'a1^2', '4', 'a2', '0')
+  2 (False, (0, -2, 0, 2), 'mean', '0', 'a1^2', '4', 'a2', '0')
+  2 (False, (0, 0, 0, 0), 'mean', '0', 'a1^2', '0', 'a2', '0')
+  2 (False, (0, 2, 0, -2), 'mean', '0', 'a1^2', '4', 'a2', '0')
+  2 (False, (0, 2, 4, 2), 'mean', '2', 'a1^2', '4', 'a2', '0')
+  2 (False, (1, -1, 1, -1), 'mean', '0', 'a1^2', '0', 'a2', '1')
+  2 (False, (1, 3, 1, 3), 'mean', '2', 'a1^2', '0', 'a2', '1')
+  2 (False, (2, 0, -2, 0), 'mean', '0', 'a1^2', '4', 'a2', '0')
+  2 (False, (2, 0, 2, 4), 'mean', '2', 'a1^2', '4', 'a2', '0')
+  2 (False, (2, 4, 2, 0), 'mean', '2', 'a1^2', '4', 'a2', '0')
+  2 (False, (3, 1, 3, 1), 'mean', '2', 'a1^2', '0', 'a2', '1')
+  2 (False, (4, 2, 0, 2), 'mean', '2', 'a1^2', '4', 'a2', '0')
+  2 (False, (6, 6, 6, 6), 'mean', '6', 'a1^2', '0', 'a2', '0')
+  1 (False, (-1, -1, -1, 3), 'mean', '0', 'a1^2', '4', 'a2', '1')
+  1 (False, (-1, -1, 3, -1), 'mean', '0', 'a1^2', '4', 'a2', '1')
+  1 (False, (-1, -3, -1, 1), 'mean', '-1', 'a1^2', '4', 'a2', '0')
+  1 (False, (-1, 1, -1, -3), 'mean', '-1', 'a1^2', '4', 'a2', '0')
+  1 (False, (-1, 1, 3, 1), 'mean', '1', 'a1^2', '4', 'a2', '0')
+  1 (False, (-1, 3, -1, -1), 'mean', '0', 'a1^2', '4', 'a2', '1')
+  1 (False, (-2, -2, 2, 2), 'mean', '0', 'a1^2', '8', 'a2', '0')
+  1 (False, (-2, -4, -6, -4), 'mean', '-4', 'a1^2', '4', 'a2', '0')
+  1 (False, (-2, 0, -2, 0), 'mean', '-1', 'a1^2', '0', 'a2', '1')
+  1 (False, (-2, 2, 2, -2), 'mean', '0', 'a1^2', '8', 'a2', '0')
+  1 (False, (-3, -1, 1, -1), 'mean', '-1', 'a1^2', '4', 'a2', '0')
+
+120-point spectrum: mean share of power on bins k = 0 mod 4 (lines k/120 = m/30, the day rings and DC): {'other': np.float64(0.5984), 'ladder': np.float64(0.5785)}
+
+frequencies present in one day: 0, 1/2 (ring 2), 1/3 (ring 3), 1/5 and 2/5 (ring 5) per tick; so over 120 dots a line sits at k/120 with k = 60 (ring 2), 40 (ring 3), 24, 48 (ring 5), 0; each is modulated from day to day by C4 (a period-4-day ripple: sidebands at +- 30/120 k... i.e. +- 1, 2 cycles per 4 days)
+
+== 3. ring parts of the four frames; C4 on a ring
+-d: 3 orbits; |S| constant along the orbit for ring2: 0, ring3: 0, ring5: 0; day sum constant: 0
+-d^c: 3 orbits; |S| constant along the orbit for ring2: 0, ring3: 0, ring5: 0; day sum constant: 0
+-e: 1 orbits; |S| constant along the orbit for ring2: 0, ring3: 0, ring5: 0; day sum constant: 0
+-e^c: 1 orbits; |S| constant along the orbit for ring2: 0, ring3: 0, ring5: 0; day sum constant: 0
+-nu: 1 orbits; |S| constant along the orbit for ring2: 0, ring3: 0, ring5: 0; day sum constant: 0
+-nu^c: 1 orbits; |S| constant along the orbit for ring2: 0, ring3: 0, ring5: 0; day sum constant: 0
+-u: 3 orbits; |S| constant along the orbit for ring2: 0, ring3: 0, ring5: 0; day sum constant: 0
+-u^c: 3 orbits; |S| constant along the orbit for ring2: 0, ring3: 0, ring5: 0; day sum constant: 0
+class: 23 orbits; |S| constant along the orbit for ring2: 21, ring3: 3, ring5: 3; day sum constant: 0
+d: 3 orbits; |S| constant along the orbit for ring2: 0, ring3: 0, ring5: 0; day sum constant: 0
+d^c: 3 orbits; |S| constant along the orbit for ring2: 0, ring3: 0, ring5: 0; day sum constant: 0
+e: 1 orbits; |S| constant along the orbit for ring2: 0, ring3: 0, ring5: 0; day sum constant: 0
+e^c: 1 orbits; |S| constant along the orbit for ring2: 0, ring3: 0, ring5: 0; day sum constant: 0
+nu: 1 orbits; |S| constant along the orbit for ring2: 0, ring3: 0, ring5: 0; day sum constant: 0
+nu^c: 1 orbits; |S| constant along the orbit for ring2: 0, ring3: 0, ring5: 0; day sum constant: 0
+u: 3 orbits; |S| constant along the orbit for ring2: 0, ring3: 0, ring5: 0; day sum constant: 0
+u^c: 3 orbits; |S| constant along the orbit for ring2: 0, ring3: 0, ring5: 0; day sum constant: 0
+
+examples (one matter orbit per kind): day sums, S2^2, |S3|^2, |S5_1|^2 = p+q sqrt5, phase step of ring3 and ring5 (fraction of a turn) from frame i to i+1
+  nu^c f [-4, -3, -2, -1] S2^2 [0, 225, 0, 225] |S3|^2 [100, 0, 100, 100] |S5|^2 ['36+0r5', '54+18r5', '54+18r5', '36+0r5'] ph3 [None, None, np.float64(0.1667), np.float64(0.0)] ph5 [np.float64(0.1), np.float64(0.1), np.float64(0.1), np.float64(0.7)]
+  e^c f [-5, -4, -3, -2] S2^2 [225, 0, 225, 0] |S3|^2 [100, 100, 0, 100] |S5|^2 ['0+0r5', '36+0r5', '54+18r5', '54+18r5'] ph3 [np.float64(0.1667), None, None, np.float64(0.0)] ph5 [None, np.float64(0.1), np.float64(0.1), None]
+  d f [1, 2, 3, 4] S2^2 [225, 0, 225, 0] |S3|^2 [100, 100, 0, 100] |S5|^2 ['36+0r5', '54+18r5', '54+18r5', '36+0r5'] ph3 [np.float64(0.1667), None, None, np.float64(0.0)] ph5 [np.float64(0.1), np.float64(0.1), np.float64(0.1), np.float64(0.7)]
+  u f [-2, -1, 0, 1] S2^2 [0, 225, 0, 225] |S3|^2 [100, 100, 0, 100] |S5|^2 ['54+-18r5', '36+0r5', '90+-18r5', '36+0r5'] ph3 [np.float64(0.1667), None, None, np.float64(0.0)] ph5 [np.float64(0.2), np.float64(0.15), np.float64(0.15), np.float64(0.5)]
+  u^c f [2, 3, 4, 5] S2^2 [0, 225, 0, 225] |S3|^2 [100, 0, 100, 100] |S5|^2 ['54+18r5', '54+18r5', '36+0r5', '0+0r5'] ph3 [None, None, np.float64(0.1667), np.float64(0.0)] ph5 [np.float64(0.1), np.float64(0.1), None, None]
+  d^c f [1, 2, 3, 4] S2^2 [225, 0, 225, 0] |S3|^2 [100, 100, 0, 100] |S5|^2 ['36+0r5', '54+-18r5', '54+-18r5', '36+0r5'] ph3 [np.float64(0.1667), None, None, np.float64(0.0)] ph5 [np.float64(0.2), np.float64(0.3), np.float64(0.2), np.float64(0.3)]
+  e f [3, 4, 5, 6] S2^2 [225, 0, 225, 0] |S3|^2 [0, 100, 100, 0] |S5|^2 ['54+18r5', '36+0r5', '0+0r5', '36+0r5'] ph3 [None, np.float64(0.1667), None, None] ph5 [np.float64(0.1), None, None, np.float64(0.2)]
+  -nu f [-1, -2, -3, 0] S2^2 [225, 0, 225, 0] |S3|^2 [100, 100, 0, 0] |S5|^2 ['36+0r5', '54+-18r5', '54+18r5', '90+18r5'] ph3 [np.float64(0.1667), None, None, None] ph5 [np.float64(0.8), np.float64(1.0), np.float64(0.15), np.float64(0.05)]
+  nu f [0, 1, 2, 3] S2^2 [0, 225, 0, 225] |S3|^2 [0, 100, 100, 0] |S5|^2 ['90+18r5', '36+0r5', '54+-18r5', '54+18r5'] ph3 [None, np.float64(0.1667), None, None] ph5 [np.float64(0.05), np.float64(0.8), np.float64(1.0), np.float64(0.15)]
+  -e f [-4, -5, -6, -3] S2^2 [0, 225, 0, 225] |S3|^2 [100, 100, 0, 0] |S5|^2 ['36+0r5', '0+0r5', '36+0r5', '54+18r5'] ph3 [np.float64(0.1667), None, None, None] ph5 [None, None, np.float64(0.2), np.float64(0.1)]
+  -d^c f [2, 1, 0, 3] S2^2 [0, 225, 0, 225] |S3|^2 [100, 100, 0, 0] |S5|^2 ['54+-18r5', '36+0r5', '90+18r5', '54+18r5'] ph3 [np.float64(0.1667), None, None, None] ph5 [np.float64(0.8), np.float64(0.05), np.float64(0.15), np.float64(0.0)]
+  -u^c f [1, 0, -1, 2] S2^2 [225, 0, 225, 0] |S3|^2 [100, 300, 100, 100] |S5|^2 ['36+0r5', '0+0r5', '36+0r5', '54+18r5'] ph3 [np.float64(0.0833), np.float64(0.0833), np.float64(0.0), np.float64(0.8333)] ph5 [None, None, np.float64(0.2), np.float64(0.1)]
+  -u f [5, 4, 3, 6] S2^2 [225, 0, 225, 0] |S3|^2 [100, 100, 0, 0] |S5|^2 ['0+0r5', '36+0r5', '54+18r5', '36+0r5'] ph3 [np.float64(0.1667), None, None, None] ph5 [None, np.float64(0.1), np.float64(0.2), None]
+  -d f [2, 1, 0, 3] S2^2 [0, 225, 0, 225] |S3|^2 [100, 100, 0, 0] |S5|^2 ['54+-18r5', '36+0r5', '90+-18r5', '54+-18r5'] ph3 [np.float64(0.1667), None, None, None] ph5 [np.float64(0.2), np.float64(0.15), np.float64(0.35), np.float64(0.3)]
+  -e^c f [4, 3, 2, 5] S2^2 [0, 225, 0, 225] |S3|^2 [100, 0, 100, 100] |S5|^2 ['36+0r5', '54+18r5', '54+18r5', '0+0r5'] ph3 [None, None, np.float64(0.0), np.float64(0.1667)] ph5 [np.float64(0.1), np.float64(0.1), None, None]
+  -nu^c f [3, 2, 1, 4] S2^2 [225, 0, 225, 0] |S3|^2 [0, 100, 100, 100] |S5|^2 ['54+18r5', '54+18r5', '36+0r5', '36+0r5'] ph3 [None, np.float64(0.1667), np.float64(1.0), None] ph5 [np.float64(0.1), np.float64(0.1), np.float64(0.7), np.float64(0.1)]
+phase step histogram ring3 (all orbits): [(np.float64(0.0), 15), (np.float64(0.083), 12), (np.float64(0.167), 50), (np.float64(0.333), 6), (np.float64(0.833), 8), (np.float64(1.0), 5)]  ring5: [(np.float64(0.0), 2), (np.float64(0.05), 4), (np.float64(0.1), 40), (np.float64(0.15), 28), (np.float64(0.2), 42), (np.float64(0.3), 26), (np.float64(0.35), 4), (np.float64(0.5), 8), (np.float64(0.7), 4), (np.float64(0.8), 4), (np.float64(0.9), 12), (np.float64(1.0), 2)]
+
+sum over the four frames S_t = sum_i g_t(C4^i alpha) (aligned days): exact ring mean squares, against the mean over the four single frames
+-d: 3 orbits; rings surviving in S: {('r1', 'r2', 'r3', 'r5'): 3}; mean top-ring share of S 0.524 vs single frames 0.556; mean-square of S/16 vs mean frame ms: 0.303 vs 0.511
+-d^c: 3 orbits; rings surviving in S: {('r1', 'r2', 'r3', 'r5'): 3}; mean top-ring share of S 0.579 vs single frames 0.556; mean-square of S/16 vs mean frame ms: 0.325 vs 0.533
+-e: 1 orbits; rings surviving in S: {('r1', 'r2', 'r3', 'r5'): 1}; mean top-ring share of S 0.339 vs single frames 0.589; mean-square of S/16 vs mean frame ms: 0.192 vs 0.400
+-e^c: 1 orbits; rings surviving in S: {('r1', 'r2', 'r3', 'r5'): 1}; mean top-ring share of S 0.376 vs single frames 0.517; mean-square of S/16 vs mean frame ms: 0.258 vs 0.467
+-nu: 1 orbits; rings surviving in S: {('r1', 'r2', 'r3', 'r5'): 1}; mean top-ring share of S 0.634 vs single frames 0.602; mean-square of S/16 vs mean frame ms: 0.292 vs 0.500
+-nu^c: 1 orbits; rings surviving in S: {('r1', 'r2', 'r3', 'r5'): 1}; mean top-ring share of S 0.429 vs single frames 0.491; mean-square of S/16 vs mean frame ms: 0.292 vs 0.500
+-u: 3 orbits; rings surviving in S: {('r1', 'r2', 'r3', 'r5'): 3}; mean top-ring share of S 0.425 vs single frames 0.552; mean-square of S/16 vs mean frame ms: 0.269 vs 0.478
+-u^c: 3 orbits; rings surviving in S: {('r1', 'r2', 'r3', 'r5'): 3}; mean top-ring share of S 0.561 vs single frames 0.565; mean-square of S/16 vs mean frame ms: 0.314 vs 0.522
+class: 23 orbits; rings surviving in S: {(): 3, ('r3', 'r5'): 4, ('r1', 'r3', 'r5'): 12, ('r1', 'r2', 'r3', 'r5'): 4}; mean top-ring share of S 0.631 vs single frames 0.548; mean-square of S/16 vs mean frame ms: 0.203 vs 0.536
+d: 3 orbits; rings surviving in S: {('r1', 'r2', 'r3', 'r5'): 3}; mean top-ring share of S 0.524 vs single frames 0.556; mean-square of S/16 vs mean frame ms: 0.303 vs 0.511
+d^c: 3 orbits; rings surviving in S: {('r1', 'r2', 'r3', 'r5'): 3}; mean top-ring share of S 0.579 vs single frames 0.556; mean-square of S/16 vs mean frame ms: 0.325 vs 0.533
+e: 1 orbits; rings surviving in S: {('r1', 'r2', 'r3', 'r5'): 1}; mean top-ring share of S 0.339 vs single frames 0.589; mean-square of S/16 vs mean frame ms: 0.192 vs 0.400
+e^c: 1 orbits; rings surviving in S: {('r1', 'r2', 'r3', 'r5'): 1}; mean top-ring share of S 0.376 vs single frames 0.517; mean-square of S/16 vs mean frame ms: 0.258 vs 0.467
+nu: 1 orbits; rings surviving in S: {('r1', 'r2', 'r3', 'r5'): 1}; mean top-ring share of S 0.634 vs single frames 0.602; mean-square of S/16 vs mean frame ms: 0.292 vs 0.500
+nu^c: 1 orbits; rings surviving in S: {('r1', 'r2', 'r3', 'r5'): 1}; mean top-ring share of S 0.429 vs single frames 0.491; mean-square of S/16 vs mean frame ms: 0.292 vs 0.500
+u: 3 orbits; rings surviving in S: {('r1', 'r2', 'r3', 'r5'): 3}; mean top-ring share of S 0.425 vs single frames 0.552; mean-square of S/16 vs mean frame ms: 0.269 vs 0.478
+u^c: 3 orbits; rings surviving in S: {('r1', 'r2', 'r3', 'r5'): 3}; mean top-ring share of S 0.561 vs single frames 0.565; mean-square of S/16 vs mean frame ms: 0.314 vs 0.522
+fixed roots S = 4g exactly: True 40
+
+== 4. own time E_body/120 (CRY-1557 reading) and clock E_body/Q_body by old kind (matter orbit), fixed roots
+single frame alpha = E/30 vs body alpha_b = E_body/120: mean over matter roots 0.5249999999999999 0.5250000000000001
+kind | roots | alpha_b = E_body/120 set | N=E/Q set | single (E,Q) set
+-d | 12 | ['21/40', '31/60'] | ['21/19', '31/29'] | [(14, 16), (15, 15), (16, 14), (18, 12)]
+-d^c | 12 | ['21/40', '9/20'] | ['21/19', '9/11'] | [(10, 20), (14, 16), (15, 15), (16, 14), (18, 12)]
+-e | 4 | ['3/5'] | ['3/2'] | [(15, 15), (18, 12), (24, 6)]
+-e^c | 4 | ['8/15'] | ['8/7'] | [(15, 15), (16, 14), (18, 12)]
+-nu | 4 | ['21/40'] | ['21/19'] | [(14, 16), (15, 15), (16, 14), (18, 12)]
+-nu^c | 4 | ['21/40'] | ['21/19'] | [(14, 16), (15, 15), (16, 14), (18, 12)]
+-u | 12 | ['21/40', '3/5', '31/60'] | ['21/19', '3/2', '31/29'] | [(14, 16), (15, 15), (16, 14), (18, 12), (24, 6)]
+-u^c | 12 | ['21/40', '8/15', '9/20'] | ['21/19', '8/7', '9/11'] | [(10, 20), (14, 16), (15, 15), (16, 14), (18, 12)]
+class:Higgs_10_6 | 24 | ['17/30', '19/40', '29/60', '4/15'] | ['17/13', '19/21', '29/31', '4/11'] | [(0, 30), (14, 16), (15, 15), (16, 14), (18, 12)]
+class:W_boson | 2 | ['1/2'] | ['1'] | [(15, 15)]
+class:gluon | 6 | ['3/5', '8/15'] | ['3/2', '8/7'] | [(16, 14), (18, 12)]
+class:leptoquark_3_2 | 12 | ['1/2', '3/5', '4/5', '7/15', '8/15'] | ['1', '3/2', '4', '7/8', '8/7'] | [(14, 16), (15, 15), (16, 14), (18, 12), (24, 6)]
+class:other_triplet_or_10_6 | 56 | ['1/2', '17/30', '19/30', '29/60', '3/5', '4/5', '7/15', '8/15'] | ['1', '17/13', '19/11', '29/31', '3/2', '4', '7/8', '8/7'] | [(10, 20), (14, 16), (15, 15), (16, 14), (18, 12), (24, 6)]
+class:room_carrier | 12 | ['19/40', '8/15'] | ['19/21', '8/7'] | [(14, 16), (15, 15), (16, 14)]
+d | 12 | ['21/40', '31/60'] | ['21/19', '31/29'] | [(14, 16), (15, 15), (16, 14), (18, 12)]
+d^c | 12 | ['21/40', '9/20'] | ['21/19', '9/11'] | [(10, 20), (14, 16), (15, 15), (16, 14), (18, 12)]
+e | 4 | ['3/5'] | ['3/2'] | [(15, 15), (18, 12), (24, 6)]
+e^c | 4 | ['8/15'] | ['8/7'] | [(15, 15), (16, 14), (18, 12)]
+nu | 4 | ['21/40'] | ['21/19'] | [(14, 16), (15, 15), (16, 14), (18, 12)]
+nu^c | 4 | ['21/40'] | ['21/19'] | [(14, 16), (15, 15), (16, 14), (18, 12)]
+u | 12 | ['21/40', '3/5', '31/60'] | ['21/19', '3/2', '31/29'] | [(14, 16), (15, 15), (16, 14), (18, 12), (24, 6)]
+u^c | 12 | ['21/40', '8/15', '9/20'] | ['21/19', '8/7', '9/11'] | [(10, 20), (14, 16), (15, 15), (16, 14), (18, 12)]
+fixed (40): body = 4 x frame E_body == 4E: True Counter({(16, 14): 12, (18, 12): 8, (14, 16): 8, (15, 15): 8, (24, 6): 4}) Counter({'class:other_triplet_or_10_6': 20, 'class:leptoquark_3_2': 12, 'class:gluon': 6, 'class:W_boson': 2})
+
+== 5. the parallel path V_t = sum_i g_t(C4^i alpha) n_i on the four null links; <V,V> = -2 e2_t
+form(12) check on a spread of 240x5 steps: mismatches 0
+kind | roots | mean steps zero/time/null/space per day | pure light (no time-like, no space-like step, not all zero) | mean tau | mean E_body, Q_body
+-d | 12 | zero 2.33 time 15.33 null 9.33 space 3.00 | pure light 0 | tau 34.394 | E_b 62.7 Q_b 57.3
+-d^c | 12 | zero 1.67 time 16.00 null 9.33 space 3.00 | pure light 0 | tau 36.703 | E_b 60.0 Q_b 60.0
+-e | 4 | zero 3.00 time 12.00 null 12.00 space 3.00 | pure light 0 | tau 23.162 | E_b 72.0 Q_b 48.0
+-e^c | 4 | zero 1.00 time 14.00 null 12.00 space 3.00 | pure light 0 | tau 30.090 | E_b 64.0 Q_b 56.0
+-nu | 4 | zero 2.00 time 15.00 null 10.00 space 3.00 | pure light 0 | tau 33.318 | E_b 63.0 Q_b 57.0
+-nu^c | 4 | zero 2.00 time 15.00 null 10.00 space 3.00 | pure light 0 | tau 33.318 | E_b 63.0 Q_b 57.0
+-u | 12 | zero 2.67 time 14.33 null 10.00 space 3.00 | pure light 0 | tau 31.008 | E_b 65.7 Q_b 54.3
+-u^c | 12 | zero 1.33 time 15.67 null 10.00 space 3.00 | pure light 0 | tau 35.627 | E_b 60.3 Q_b 59.7
+class:Higgs_10_6 | 24 | zero 4.33 time 20.50 null 0.00 space 5.17 | pure light 0 | tau 37.808 | E_b 56.7 Q_b 63.3
+class:W_boson | 2 | zero 15.00 time 15.00 null 0.00 space 0.00 | pure light 0 | tau 51.962 | E_b 60.0 Q_b 60.0
+class:gluon | 6 | zero 16.67 time 13.33 null 0.00 space 0.00 | pure light 0 | tau 46.188 | E_b 66.7 Q_b 53.3
+class:leptoquark_3_2 | 12 | zero 16.83 time 13.17 null 0.00 space 0.00 | pure light 0 | tau 46.765 | E_b 67.3 Q_b 52.7
+class:other_triplet_or_10_6 | 56 | zero 9.79 time 16.36 null 0.00 space 3.86 | pure light 0 | tau 35.689 | E_b 65.3 Q_b 54.7
+class:room_carrier | 12 | zero 5.33 time 0.00 null 0.00 space 24.67 | pure light 0 | tau 0.000 | E_b 59.3 Q_b 60.7
+d | 12 | zero 2.33 time 15.33 null 9.33 space 3.00 | pure light 0 | tau 34.394 | E_b 62.7 Q_b 57.3
+d^c | 12 | zero 1.67 time 16.00 null 9.33 space 3.00 | pure light 0 | tau 36.703 | E_b 60.0 Q_b 60.0
+e | 4 | zero 3.00 time 12.00 null 12.00 space 3.00 | pure light 0 | tau 23.162 | E_b 72.0 Q_b 48.0
+e^c | 4 | zero 1.00 time 14.00 null 12.00 space 3.00 | pure light 0 | tau 30.090 | E_b 64.0 Q_b 56.0
+nu | 4 | zero 2.00 time 15.00 null 10.00 space 3.00 | pure light 0 | tau 33.318 | E_b 63.0 Q_b 57.0
+nu^c | 4 | zero 2.00 time 15.00 null 10.00 space 3.00 | pure light 0 | tau 33.318 | E_b 63.0 Q_b 57.0
+u | 12 | zero 2.67 time 14.33 null 10.00 space 3.00 | pure light 0 | tau 31.008 | E_b 65.7 Q_b 54.3
+u^c | 12 | zero 1.33 time 15.67 null 10.00 space 3.00 | pure light 0 | tau 35.627 | E_b 60.3 Q_b 59.7
+pure light roots (all steps null or zero, at least one null): 0 []
+roots with every step zero or null OR space-like (no time-like step at all): 12 Counter({'class:room_carrier': 12})
+fixed roots: kinds [((('time-like', 14), ('zero', 16)), 12), ((('time-like', 12), ('zero', 18)), 8), ((('time-like', 16), ('zero', 14)), 8), ((('time-like', 15), ('zero', 15)), 8)]
+histogram of tick kinds over all 240 roots x 30 ticks: Counter({'time-like': 3596, 'zero': 1304, 'null': 1280, 'space-like': 1020})
+
+tau vs counts: tau = sum over time-like steps of sqrt(-<V,V>); T = sum f_i (observer time); matter roots by frame type
+ladder 128 tau mean 33.317787567922345 T mean 0.0 E_b mean 63.0 steps time-like mean 15.0
+other 112 tau mean 34.359285914931924 T mean 0.0 E_b mean 63.0 steps time-like mean 14.964285714285714
+ex nu^c frame (-4, -3, -2, -1) sq counts {12: 2, 6: 5, 2: 7, 18: 1} tau 33.31778756792235 T -10 steps {'space-like': 3, 'null': 10, 'zero': 2, 'time-like': 15}
+ex e^c frame (-5, -4, -3, -2) sq counts {12: 3, 6: 4, 2: 7} tau 30.08975875315764 T -14 steps {'space-like': 3, 'null': 12, 'time-like': 14, 'zero': 1}
+ex d frame (1, 2, 3, 4) sq counts {18: 1, 12: 2, 6: 5, 2: 7} tau 33.31778756792235 T 10 steps {'space-like': 3, 'time-like': 15, 'zero': 2, 'null': 10}
+
+light check: one frame on one link V_t = g_t n_i is null at every step: True
+histogram of <V,V> over all steps: [(-48, 8), (-18, 128), (-12, 924), (-10, 24), (-8, 16), (-6, 640), (-2, 1856), (0, 2584), (2, 816), (4, 180), (6, 24)]
+distinct per-tick 4-vectors (g^0..g^3) up to permutation, histogram: [((0, 0, 0, 0), 1304), ((0, 0, 1, 1), 928), ((-1, -1, 0, 0), 928), ((-1, 0, 0, 1), 816), ((0, 0, 0, 1), 640), ((-1, 0, 0, 0), 640), ((-1, -1, -1, -1), 462), ((1, 1, 1, 1), 462), ((-1, -1, -1, 0), 320), ((0, 1, 1, 1), 320), ((-1, -1, 1, 1), 180), ((-2, -1, -1, -1), 64), ((1, 1, 1, 2), 64), ((-2, 0, 1, 1), 12), ((-1, -1, 0, 2), 12)]
+
+== extra: patterns along the four days of the 32 matter orbits (exact)
+ring 2: amplitude 1/2 on alternate days and 0 on the others (S2^2 = 225/0/225/0 in some phase): {True: 32} ; amplitude = |S2|/30 = 1/2
+ring 3: sorted |S3|^2 over the four days (amplitude = 2|S3|/30; 100 -> 2/3, 300 -> 2/sqrt3): {(0, 100, 100, 100): 16, (0, 0, 100, 100): 12, (100, 100, 100, 300): 4}
+ring 5: sorted |S5_1|^2 over the four days (amplitude of the 1/5 line = 2|S5_1|/30): {('36+0r5', '36+0r5', '54+18r5', '54+18r5'): 4, ('0+0r5', '36+0r5', '54+18r5', '54+18r5'): 4, ('36+0r5', '36+0r5', '54+-18r5', '90+-18r5'): 4, ('36+0r5', '36+0r5', '54+-18r5', '54+-18r5'): 4, ('36+0r5', '54+-18r5', '54+-18r5', '90+-18r5'): 4, ('0+0r5', '36+0r5', '36+0r5', '54+18r5'): 8, ('36+0r5', '54+-18r5', '54+18r5', '90+18r5'): 4}
+exact path own time tau = sum n_v sqrt(v) (v = -<V,V> of time-like steps), one root per matter kind:
+  nu^c {2: 7, 6: 5, 12: 2, 18: 1} E_b 63 Q_b 57
+  e^c {2: 7, 6: 4, 12: 3} E_b 64 Q_b 56
+  d {2: 7, 6: 5, 12: 2, 18: 1} E_b 63 Q_b 57
+  u {2: 7, 6: 6, 12: 1, 18: 2} E_b 62 Q_b 58
+  u^c {2: 7, 6: 4, 12: 3} E_b 64 Q_b 56
+  d^c {2: 7, 6: 5, 12: 2, 18: 1} E_b 63 Q_b 57
+  e {2: 7, 6: 4, 12: 1} E_b 72 Q_b 48
+  -nu {2: 7, 6: 5, 12: 2, 18: 1} E_b 63 Q_b 57
+  nu {2: 7, 6: 5, 12: 2, 18: 1} E_b 63 Q_b 57
+  -e {2: 7, 6: 4, 12: 1} E_b 72 Q_b 48
+  -d^c {2: 7, 6: 5, 12: 2, 18: 1} E_b 63 Q_b 57
+  -u^c {2: 7, 6: 6, 12: 3, 18: 2} E_b 54 Q_b 66
+  -u {2: 7, 6: 4, 12: 1} E_b 72 Q_b 48
+  -d {2: 7, 6: 5, 12: 2, 18: 1} E_b 63 Q_b 57
+  -e^c {2: 7, 6: 4, 12: 3} E_b 64 Q_b 56
+  -nu^c {2: 7, 6: 5, 12: 2, 18: 1} E_b 63 Q_b 57
+space-like steps in matter: always the three ticks of type (-1,0,0,1)? matter roots with other space-like types: 0

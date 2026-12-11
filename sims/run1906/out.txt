@@ -1,0 +1,125 @@
+run 1906: the same tower W = s_theta c_8, fed chi, I chi, J chi, K chi. E8 only; (T, e2) is the observer's reading.
+order of W: 30
+b = [3, 6, 8, 15, 10, 6, 3, 1]  <b,b> = 30  W b = b: True  f(alpha) = <alpha,b> for all 240: True
+
+1. by-hand statements
+   I,J,K roots to roots : True
+   I^2=J^2=K^2=-1, IJ=K : True
+   isometries : True
+   C-adjoint of I,J,K is minus itself (C I antisymmetric) : True
+   <Iu,v> = -<u,Iv> on all root pairs (and J,K) : True
+   Gram of b, Ib, Jb, Kb = 30 x identity : True
+   f(I a)=-<a,I b> etc. (and f(a)=<a,b>), all 240 roots : True
+  towers turned by the units (W_u = u^-1 W u, reading root u^-1 theta):
+    u=1: order 30; fixed vector u^-1 b = [3, 6, 8, 15, 10, 6, 3, 1] fixed:True; <fv,fv>=30; day sums = f(u chi) for all 240: True
+    u=I: order 30; fixed vector u^-1 b = [1, 0, 3, 2, -1, 2, 1, 2] fixed:True; <fv,fv>=30; day sums = f(u chi) for all 240: True
+    u=J: order 30; fixed vector u^-1 b = [1, -1, -4, -3, -4, -2, -2, -1] fixed:True; <fv,fv>=30; day sums = f(u chi) for all 240: True
+    u=K: order 30; fixed vector u^-1 b = [-3, 1, -3, -4, -5, -4, -4, -2] fixed:True; <fv,fv>=30; day sums = f(u chi) for all 240: True
+
+2. the 30 frames: 240 roots into Q8-orbits with opposites (sets of eight)
+number of sets: 30 ; sizes {8}
+  rule for chi -> I chi on generic roots (position, sign of the old numbers): [((1, 1), (0, -1), (3, -1), (2, 1))]
+  rule for chi -> J chi on generic roots (position, sign of the old numbers): [((2, 1), (3, 1), (0, -1), (1, -1))]
+  rule for chi -> K chi on generic roots (position, sign of the old numbers): [((3, 1), (2, -1), (1, 1), (0, -1))]
+ frame: rep root index, (q1,q2,q3,q4), sum T, sumsq, e2  [q = (f(chi), f(I chi), f(J chi), f(K chi))]
+   0: root   0 (-1, -2, 1, 2) T=0 sumsq=10 e2=-5
+   1: root   1 (-2, 1, 1, 2) T=2 sumsq=10 e2=-3
+   2: root   2 (-3, -1, 0, 0) T=-4 sumsq=10 e2=3
+   3: root   3 (-4, 3, 2, 1) T=2 sumsq=30 e2=-13
+   4: root   4 (-5, -3, -1, -1) T=-10 sumsq=36 e2=32
+   5: root   5 (1, -1, 2, -2) T=0 sumsq=10 e2=-5
+   6: root   6 (-1, 2, -4, -1) T=-4 sumsq=22 e2=-3
+   7: root   7 (-2, -3, 3, 4) T=2 sumsq=38 e2=-17
+   8: root   8 (-4, 0, -3, 5) T=-2 sumsq=50 e2=-23
+   9: root   9 (2, 2, 0, 4) T=8 sumsq=24 e2=20
+  10: root  10 (1, -4, -3, 2) T=-4 sumsq=30 e2=-7
+  11: root  14 (-3, 1, 2, -4) T=-4 sumsq=30 e2=-7
+  12: root  15 (-6, -1, 3, 2) T=-2 sumsq=50 e2=-23
+  13: root  16 (0, 1, 6, 1) T=8 sumsq=38 e2=13
+  14: root  17 (-1, -5, 3, -1) T=-4 sumsq=36 e2=-10
+  15: root  18 (-2, -1, 5, 0) T=2 sumsq=30 e2=-13
+  16: root  19 (-3, -3, 4, -2) T=-4 sumsq=38 e2=-11
+  17: root  20 (-4, 0, 4, -2) T=-2 sumsq=36 e2=-16
+  18: root  21 (-2, 4, 0, 2) T=4 sumsq=24 e2=-4
+  19: root  22 (-3, -2, -3, 0) T=-8 sumsq=22 e2=21
+  20: root  23 (-4, 2, -1, 1) T=-2 sumsq=22 e2=-9
+  21: root  25 (-6, 3, -2, -1) T=-6 sumsq=50 e2=-7
+  22: root  26 (3, 0, 0, -1) T=2 sumsq=10 e2=-3
+  23: root  27 (2, 4, 2, 0) T=8 sumsq=24 e2=20
+  24: root  28 (1, 2, 1, -2) T=2 sumsq=10 e2=-3
+  25: root  36 (0, -2, 1, 5) T=4 sumsq=30 e2=-7
+  26: root  42 (-4, -3, -1, 2) T=-6 sumsq=30 e2=3
+  27: root  87 (-6, 1, 2, -3) T=-6 sumsq=50 e2=-7
+  28: root  91 (0, 3, 5, -4) T=4 sumsq=50 e2=-17
+  29: root  92 (-1, -3, 2, -6) T=-8 sumsq=50 e2=7
+
+3. sum of the four squares = 30 |projection of chi on the four-space H b|^2
+values of q1^2+...+q4^2 over 240 roots, with counts: {10: 48, 22: 24, 24: 24, 30: 48, 36: 24, 38: 24, 50: 48}
+squared length of chi's part in the perpendicular four-space = 2 - SS/30: values {1.666667: 48, 1.0: 48, 0.8: 24, 1.266667: 24, 0.733333: 24, 0.333333: 48, 1.2: 24}
+H b closed under I, J, K (rank of [b,Ib,Jb,Kb, I(Ib).. ] stays 4): True
+h(chi) = chi_1 conj(b_1) + chi_2 conj(b_2) (quaternion) equals (q1, -q2, -q3, -q4) for all 240: True ; |h|^2 = SS: True
+b as a pair of quaternions (orthonormal coords): [-0.5, -2.5, 3.5, 2.5] [1.5, 0.5, -0.5, 1.5]  |b_1|^2, |b_2|^2: 25.0 5.0
+
+4. bit sequences through the day for chi, I chi, J chi, K chi (30 numbers each, g_t(alpha) = <W^t alpha, theta>)
+four day sums = the q's, all 240: True
+mean square of the bit over the four renderings and 30 ticks, per frame: values {0.55: 6, 0.5: 6, 0.5667: 3, 0.5333: 3, 0.4667: 3, 0.45: 6, 0.4333: 3} ; over all 240 roots mean: 0.5
+per frame: number of the 6 pairs of the four sequences that are a cyclic shift (up to sign) of each other: {2: 4, 0: 18, 1: 8} ; rank of the 4x30 matrix: {4: 30}
+distinct sequences among 240 roots: 240 ; roots with the sequence period dividing 15 / 10 / 6 / 5 / 3 / 2: {15: 126, 10: 72, 6: 20, 5: 30, 3: 6, 2: 2}
+frequencies (of 30) present in a root's sequence, by pattern (top 6): [((0, 6, 10, 12, 18, 20, 24), 90), ((0, 6, 10, 12, 15, 18, 20, 24), 60), ((0, 6, 12, 15, 18, 24), 40), ((6, 12, 18, 24), 20), ((0, 10, 15, 20), 12), ((0, 6, 12, 18, 24), 10)]
+sum over the day of g(chi)*g(I chi) etc (6 pairs) -- distinct patterns: 30 ; top 3: [((1, -3, 3, 3, 2, 1), 1), ((3, -1, 2, 3, 1, -3), 1), ((-5, 0, 0, 0, 0, 0), 1)]
+
+5. the reading of the four numbers (OBSERVER'S SIDE; run 1903's convention): T = sum; e2 = sum_{i<j} f_i f_j
+all 240 roots as starting chi: kinds {'space': 152, 'time': 84, 'light': 4}
+histogram of (T, e2) over 240 roots: [((-12, 47), 4), ((-12, 53), 1), ((-10, 25), 2), ((-10, 32), 2), ((-10, 35), 2), ((-8, 7), 2), ((-8, 13), 2), ((-8, 14), 2), ((-8, 17), 4), ((-8, 20), 3), ((-8, 21), 2), ((-6, -7), 6), ((-6, -1), 4), ((-6, 0), 2), ((-6, 3), 4), ((-6, 7), 2), ((-6, 13), 2), ((-4, -17), 4), ((-4, -11), 2), ((-4, -10), 1), ((-4, -7), 6), ((-4, -4), 6), ((-4, -3), 3), ((-4, 3), 8), ((-2, -23), 4), ((-2, -17), 2), ((-2, -16), 4), ((-2, -13), 6), ((-2, -9), 4), ((-2, -3), 10), ((0, -25), 4), ((0, -19), 2), ((0, -18), 2), ((0, -15), 4), ((0, -12), 6), ((0, -11), 2), ((0, -5), 8), ((2, -23), 4), ((2, -17), 2), ((2, -16), 4), ((2, -13), 6), ((2, -9), 4), ((2, -3), 10), ((4, -17), 4), ((4, -11), 2), ((4, -10), 1), ((4, -7), 6), ((4, -4), 6), ((4, -3), 3), ((4, 3), 8), ((6, -7), 6), ((6, -1), 4), ((6, 0), 2), ((6, 3), 4), ((6, 7), 2), ((6, 13), 2), ((8, 7), 2), ((8, 13), 2), ((8, 14), 2), ((8, 17), 4), ((8, 20), 3), ((8, 21), 2), ((10, 25), 2), ((10, 32), 2), ((10, 35), 2), ((12, 47), 4), ((12, 53), 1)]
+per frame (30 sets): kinds of its 8 members, and label kinds A / B of the 8 members
+   0: kinds {np.str_('space'): 6, np.str_('time'): 2} | A {'Q': 2, 'd^c': 2, 'Qbar': 2, 'dbar': 2} | B {'room_carrier (Q=0)': 4, 'other_triplet_or_10_6': 4}
+   1: kinds {np.str_('space'): 4, np.str_('time'): 4} | A {'d^c': 2, 'Q': 2, 'dbar': 2, 'Qbar': 2} | B {'room_carrier (Q=0)': 4, 'other_triplet_or_10_6': 4}
+   2: kinds {np.str_('time'): 4, np.str_('space'): 4} | A {'Lbar (Q=0)': 1, 'gluon (Q=0)': 2, 'nu^c/singlet (Q=0)': 2, 'Qbar': 1, 'Q': 1, 'L (Q=0)': 1} | B {'room_carrier (Q=0)': 4, 'other_triplet_or_10_6': 4}
+   3: kinds {np.str_('space'): 4, np.str_('time'): 4} | A {'ubar(u)': 1, 'Lbar (Q=0)': 1, 'dbar': 1, 'Q': 1, 'Qbar': 1, 'd^c': 1, 'L (Q=0)': 1, 'u^c': 1} | B {'matter(nu^c) (Q=0)': 1, 'matter(-u^c)': 1, 'matter(-u)': 2, 'matter(u)': 2, 'matter(u^c)': 1, 'matter(-nu^c) (Q=0)': 1}
+   4: kinds {np.str_('time'): 2, np.str_('space'): 4, np.str_('light'): 2} | A {'X': 2, 'Qbar': 2, 'Q': 2, 'L': 1, 'Lbar': 1} | B {'matter(e^c)': 1, 'matter(-u)': 1, 'matter(-d)': 1, 'matter(-nu^c) (Q=0)': 1, 'matter(nu^c) (Q=0)': 1, 'matter(d)': 1, 'matter(u)': 1, 'matter(-e^c)': 1}
+   5: kinds {np.str_('space'): 6, np.str_('time'): 2} | A {'Qbar': 2, 'dbar': 2, 'd^c': 2, 'Q': 2} | B {'matter(d)': 1, 'matter(-u)': 1, 'matter(-e^c)': 1, 'matter(-nu^c) (Q=0)': 1, 'matter(nu^c) (Q=0)': 1, 'matter(e^c)': 1, 'matter(u)': 1, 'matter(-d)': 1}
+   6: kinds {np.str_('space'): 4, np.str_('time'): 4} | A {'Q': 2, 'ubar(u)': 1, 'd^c': 1, 'Qbar': 2, 'dbar': 1, 'u^c': 1} | B {'matter(d)': 2, 'matter(-u^c)': 1, 'matter(-d)': 2, 'matter(-nu^c) (Q=0)': 1, 'matter(nu^c) (Q=0)': 1, 'matter(u^c)': 1}
+   7: kinds {np.str_('space'): 6, np.str_('time'): 2} | A {'d^c': 1, 'ubar(u)': 1, 'L': 1, 'L (Q=0)': 1, 'Lbar (Q=0)': 1, 'Lbar': 1, 'u^c': 1, 'dbar': 1} | B {'matter(u)': 2, 'matter(-d^c)': 1, 'matter(-u)': 2, 'matter(-e^c)': 1, 'matter(e^c)': 1, 'matter(d^c)': 1}
+   8: kinds {np.str_('space'): 6, np.str_('time'): 2} | A {'ubar(u)': 1, 'Lbar': 1, 'X': 2, 'nu^c/singlet (Q=0)': 2, 'L': 1, 'u^c': 1} | B {'matter(u)': 1, 'matter(-d^c)': 1, 'matter(-u^c)': 1, 'matter(-d)': 1, 'matter(d)': 1, 'matter(u^c)': 1, 'matter(d^c)': 1, 'matter(-u)': 1}
+   9: kinds {np.str_('time'): 2, np.str_('space'): 6} | A {'dbar': 2, 'd^c': 2, 'nu^c/singlet (Q=0)': 2, 'ubar(u)': 1, 'u^c': 1} | B {'matter(u^c)': 1, 'matter(-d^c)': 1, 'matter(-u)': 1, 'matter(-d)': 1, 'matter(d)': 1, 'matter(u)': 1, 'matter(d^c)': 1, 'matter(-u^c)': 1}
+  10: kinds {np.str_('space'): 6, np.str_('time'): 2} | A {'Qbar': 1, 'd^c': 1, 'Lbar': 1, 'u^c': 1, 'ubar(u)': 1, 'L': 1, 'dbar': 1, 'Q': 1} | B {'matter(d^c)': 1, 'matter(-d)': 2, 'matter(-e^c)': 1, 'matter(e^c)': 1, 'matter(d)': 2, 'matter(-d^c)': 1}
+  11: kinds {np.str_('space'): 6, np.str_('time'): 2} | A {'Lbar (Q=0)': 1, 'ubar(u)': 1, 'Qbar': 1, 'd^c': 1, 'dbar': 1, 'Q': 1, 'u^c': 1, 'L (Q=0)': 1} | B {'matter(d)': 1, 'matter(-e)': 1, 'matter(-d^c)': 2, 'matter(d^c)': 2, 'matter(e)': 1, 'matter(-d)': 1}
+  12: kinds {np.str_('space'): 6, np.str_('time'): 2} | A {'e^c': 1, 'Q': 1, 'Lbar (Q=0)': 1, 'dbar': 1, 'd^c': 1, 'L (Q=0)': 1, 'Qbar': 1, 'ebar': 1} | B {'matter(u)': 1, 'matter(-d^c)': 1, 'matter(-u^c)': 1, 'matter(-d)': 1, 'matter(d)': 1, 'matter(u^c)': 1, 'matter(d^c)': 1, 'matter(-u)': 1}
+  13: kinds {np.str_('time'): 2, np.str_('space'): 6} | A {'nu^c/singlet (Q=0)': 2, 'e^c': 1, 'Qbar': 2, 'Q': 2, 'ebar': 1} | B {'matter(u^c)': 2, 'matter(-e)': 1, 'matter(-u^c)': 2, 'matter(-d)': 1, 'matter(d)': 1, 'matter(e)': 1}
+  14: kinds {np.str_('space'): 4, np.str_('time'): 4} | A {'Q': 2, 'Lbar (Q=0)': 1, 'X': 2, 'Qbar': 2, 'L (Q=0)': 1} | B {'matter(d^c)': 1, 'matter(-nu) (Q=0)': 1, 'matter(-e)': 1, 'matter(-u^c)': 1, 'matter(u^c)': 1, 'matter(e)': 1, 'matter(nu) (Q=0)': 1, 'matter(-d^c)': 1}
+  15: kinds {np.str_('space'): 4, np.str_('time'): 4} | A {'d^c': 1, 'X': 2, 'nu^c/singlet (Q=0)': 2, 'Q': 1, 'Qbar': 1, 'dbar': 1} | B {'other_triplet_or_10_6': 6, 'Higgs_10_6': 2}
+  16: kinds {np.str_('space'): 6, np.str_('time'): 2} | A {'Lbar (Q=0)': 1, 'Lbar': 1, 'u^c': 1, 'd^c': 1, 'dbar': 1, 'ubar(u)': 1, 'L': 1, 'L (Q=0)': 1} | B {'other_triplet_or_10_6': 4, 'Higgs_10_6 (Q=0)': 2, 'leptoquark_3_2': 2}
+  17: kinds {np.str_('space'): 4, np.str_('time'): 2, np.str_('light'): 2} | A {'ubar(u)': 2, 'W': 2, 'd^c': 1, 'u^c': 2, 'dbar': 1} | B {'other_triplet_or_10_6': 4, 'Higgs_10_6 (Q=0)': 2, 'Higgs_10_6': 2}
+  18: kinds {np.str_('space'): 6, np.str_('time'): 2} | A {'d^c': 2, 'dbar': 2, 'u^c': 1, 'nu^c/singlet (Q=0)': 2, 'ubar(u)': 1} | B {'matter(u^c)': 1, 'matter(-d^c)': 1, 'matter(-u)': 1, 'matter(-d)': 1, 'matter(d)': 1, 'matter(u)': 1, 'matter(d^c)': 1, 'matter(-u^c)': 1}
+  19: kinds {np.str_('time'): 2, np.str_('space'): 6} | A {'Lbar (Q=0)': 1, 'd^c': 1, 'gluon (Q=0)': 2, 'L': 1, 'Lbar': 1, 'dbar': 1, 'L (Q=0)': 1} | B {'matter(d^c)': 2, 'matter(-nu) (Q=0)': 1, 'matter(-d^c)': 2, 'matter(-u)': 1, 'matter(u)': 1, 'matter(nu) (Q=0)': 1}
+  20: kinds {np.str_('space'): 6, np.str_('time'): 2} | A {'ubar(u)': 1, 'Q': 2, 'Qbar': 2, 'dbar': 1, 'd^c': 1, 'u^c': 1} | B {'other_triplet_or_10_6': 6, 'Higgs_10_6 (Q=0)': 2}
+  21: kinds {np.str_('space'): 4, np.str_('time'): 4} | A {'e^c': 1, 'Q': 1, 'Lbar (Q=0)': 1, 'dbar': 1, 'd^c': 1, 'L (Q=0)': 1, 'Qbar': 1, 'ebar': 1} | B {'other_triplet_or_10_6': 2, 'Higgs_10_6 (Q=0)': 2, 'Higgs_10_6': 2, 'gluon (Q=0)': 2}
+  22: kinds {np.str_('space'): 4, np.str_('time'): 4} | A {'L': 1, 'Q': 1, 'nu^c/singlet (Q=0)': 2, 'gluon (Q=0)': 2, 'Qbar': 1, 'Lbar': 1} | B {'matter(e)': 1, 'matter(-nu) (Q=0)': 1, 'matter(-d^c)': 1, 'matter(-u^c)': 1, 'matter(u^c)': 1, 'matter(d^c)': 1, 'matter(nu) (Q=0)': 1, 'matter(-e)': 1}
+  23: kinds {np.str_('time'): 2, np.str_('space'): 6} | A {'dbar': 2, 'd^c': 2, 'nu^c/singlet (Q=0)': 2, 'u^c': 1, 'ubar(u)': 1} | B {'Higgs_10_6': 2, 'Higgs_10_6 (Q=0)': 2, 'other_triplet_or_10_6': 2, 'gluon (Q=0)': 2}
+  24: kinds {np.str_('space'): 4, np.str_('time'): 4} | A {'Qbar': 2, 'dbar': 2, 'd^c': 2, 'Q': 2} | B {'Higgs_10_6': 2, 'Higgs_10_6 (Q=0)': 2, 'other_triplet_or_10_6': 4}
+  25: kinds {np.str_('space'): 4, np.str_('time'): 4} | A {'nu^c/singlet (Q=0)': 2, 'Q': 1, 'd^c': 1, 'X': 2, 'dbar': 1, 'Qbar': 1} | B {'matter(nu) (Q=0)': 1, 'matter(-u^c)': 2, 'matter(-u)': 1, 'matter(u)': 1, 'matter(u^c)': 2, 'matter(-nu) (Q=0)': 1}
+  26: kinds {np.str_('time'): 4, np.str_('space'): 4} | A {'ubar(u)': 1, 'L': 1, 'dbar': 1, 'Qbar': 1, 'Q': 1, 'd^c': 1, 'Lbar': 1, 'u^c': 1} | B {'Higgs_10_6': 2, 'other_triplet_or_10_6': 4, 'leptoquark_3_2': 2}
+  27: kinds {np.str_('space'): 6, np.str_('time'): 2} | A {'e^c': 1, 'L': 1, 'dbar': 1, 'Qbar': 1, 'Q': 1, 'd^c': 1, 'Lbar': 1, 'ebar': 1} | B {'other_triplet_or_10_6': 4, 'W_boson': 2, 'gluon (Q=0)': 2}
+  28: kinds {np.str_('space'): 6, np.str_('time'): 2} | A {'nu^c/singlet (Q=0)': 2, 'Lbar (Q=0)': 1, 'ubar(u)': 1, 'X': 2, 'u^c': 1, 'L (Q=0)': 1} | B {'other_triplet_or_10_6': 4, 'leptoquark_3_2': 4}
+  29: kinds {np.str_('time'): 4, np.str_('space'): 4} | A {'Q': 1, 'd^c': 1, 'Lbar': 1, 'e^c': 1, 'ebar': 1, 'L': 1, 'dbar': 1, 'Qbar': 1} | B {'leptoquark_3_2': 4, 'other_triplet_or_10_6': 4}
+backward links: flip signs of subsets (opposites), 8 classes mod global sign: counts over all 240 starting roots
+   signs (1, 1, 1, 1) {'space': 152, 'time': 84, 'light': 4}
+   signs (1, 1, 1, -1) {'time': 84, 'space': 152, 'light': 4}
+   signs (1, 1, -1, 1) {'space': 152, 'time': 84, 'light': 4}
+   signs (1, 1, -1, -1) {'time': 84, 'space': 152, 'light': 4}
+   signs (1, -1, 1, 1) {'time': 84, 'space': 152, 'light': 4}
+   signs (1, -1, 1, -1) {'space': 152, 'time': 84, 'light': 4}
+   signs (1, -1, -1, 1) {'space': 152, 'time': 84, 'light': 4}
+   signs (1, -1, -1, -1) {'space': 152, 'time': 84, 'light': 4}
+
+6. the class of the triple under W(E8): breadth-first search over ordered pairs (I, J), conjugation by the 8 simple reflections
+size of the class (ordered pairs I, J): 362880 (expected 362880 = 362880 ) ; time 12
+order-30 chi: 30 ; b_x for them (squared lengths): Counter({30: 30})
+distinct (T,e2)-histograms over the whole class: 16 ; most common sizes: [34560, 34560, 34560, 34560, 34560, 34560]
+coarse (light-like, space-like, time-like counts over the 240 roots) patterns: 12 ; top 6: [((0, 144, 96), 51840), ((0, 154, 86), 46080), ((16, 146, 76), 34560), ((4, 154, 82), 34560), ((16, 142, 80), 34560), ((0, 146, 94), 34560)]
+criteria over the class of 362880 triples: four-space H b mapped to itself by W: 0 ; I b, J b, K b all fixed by W: 0 ; theta in H b: 0
+number of {I b, J b, K b} that are +-b_x of an order-30 turn s_x c_8 (distribution over triples): {0: 362880}
+200 random members of the class: distinct (T,e2)-histograms: 16 ; counts: [25, 25, 23, 16, 15, 14, 13, 13]
+original triple's histogram is among them / class size of its histogram: None
+
+total time 32 s

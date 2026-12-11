@@ -1,0 +1,12 @@
+four links, box 80, 64000 places; amounts 3 and 1, width 5, 20 apart, turn 1.0; the heavy one's field at the light one 0.03
+   field at the heavy one 0.0899, at the light one 0.0540
+   tick   heavy moved   light moved   light/heavy   apart    centre of weight moved   light alone in the held field moved   together/alone   written (start = 1)
+     30     +0.4762       -1.3537       2.843      18.17       +0.01875                  -1.3178                     1.027          0.9266
+     60     +2.1363       -5.8931       2.759      11.97       +0.12895                  -5.5005                     1.071          0.9285
+     90     +5.5705      -14.5101       2.605      -0.08       +0.55039                 -12.1340                     1.196          0.9091
+    120     +8.6538      -22.0856       2.552     -10.74       +0.96897                 -19.2093                     1.150          0.9177
+    150    +10.4206      -24.9607       2.395     -15.38       +1.57528                 -24.6727                     1.012          0.9744
+    180    +10.9393      -24.2769       2.219     -15.22       +2.13526                 -27.9176                     0.870          0.9513
+    210    +10.5498      -21.0920       1.999     -11.64       +2.63939                 -29.1337                     0.724          0.9273
+    240    +10.3826      -18.3720       1.769      -8.75       +3.19395                 -28.7860                     0.638          0.9472
+largest field at the end 0.1722, lowest -0.0014

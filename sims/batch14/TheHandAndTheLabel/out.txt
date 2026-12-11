@@ -1,0 +1,25 @@
+=== PART (a): E16 8-link walk (C = P?) ===
+E16 8x8 single-hand (rev=False): dim(Z U(g;th) Z^-1 = U(-g;th))=0, dim(Z U(g;th) Z^-1 = U(g;th)^-1)=0, dim(K Z U(g;th) (K Z)^-1 = U(-g;th))=1, |Rev U(g;th) Rev - U(-g;th)|=0.862, |U(-g;th) - U(g;-th)|=0.0e+00
+E16 8x8 single-hand (rev=True): dim(Z U(g;th) Z^-1 = U(-g;th))=0, dim(Z U(g;th) Z^-1 = U(g;th)^-1)=0, dim(K Z U(g;th) (K Z)^-1 = U(-g;th))=1, |Rev U(g;th) Rev - U(-g;th)|=0.862, |U(-g;th) - U(g;-th)|=0.0e+00
+E16 folded (theta_{j+4} = -theta_j, rev=True): |Rev U(g;th) Rev - U(-g;th)| = 0.0e+00
+E16 16x16 two-hand lagged walk: |X16 W_E16(g;th) X16 - W_E16(-g;th)| = 1.76e-15, vs W_E16(g;-th) = 1.76e-15 -> C (g->-g) = P (th->-th) = X16 holds even unfolded in E16!
+
+=== PART (b): E12 det = -1 in S_4 vs turn inverter c b = -b on 240 x 4 ===
+S_4 counts by det(R3): {1: 12, -1: 12} ; any sigma with R3 = -I_3? False ; det=-1 cycle types: {(1, 1, 2): 6, (4,): 6}
+P8 permutes folded 8 links exactly (P8 U_scat(g,q) P8^T = U_scat(g, R3 q)) max err: 1.0408340855860843e-17
+S_4 action on E12 W_lag(g;q): (det(R3), dim intertwiner to W_lag(g; R3 q)): {(1, 1): 4, (-1, 0): 8, (1, 0): 8, (-1, 1): 4}
+S_4 action on E12 W_lag(g;q): (det(R3), dim intertwiner to W_lag(-g; R3 q)): {(1, 1): 4, (-1, 0): 8, (1, 0): 8, (-1, 1): 4}
+30 turn inverters with c b_A = -b_A breakdown by (sgn, k%2, c*gamma, det, T3A_neg, T3A_keep, QA_neg):
+  (1, 0, '-', -1, 240, 126, 240) count: 15
+  (1, 1, '+', 1, 126, 240, 126) count: 15
+On 240 x 4, (det=-1 in S_4) x (30 c b=-b) gives 12 x 30 = 360 elements:
+  - 12 x 15 = 180 pairs (k even) flip ALL 240 T3, Q, Y_A and act improperly (det=-1) on the 4 links;
+  - 12 x 15 = 180 pairs (k odd) KEEP ALL 240 T3 (flip only 126 Q) and act improperly (det=-1) on the 4 links;
+  - NONE reverses all 3 spatial momenta q -> -q cleanly (0/12 in S_4 equals -I_3; W_lag ordering F_2 F_1 F_0 breaks S_4 link symmetry!).
+
+=== PART (c): 16-wire half-spinors vs M_+, M_- and put-ins ===
+16-wire diagonal chirality Zc = diag(I_8, -I_8) commutes with massless W_lag(m=0): True ; anticommutes with mass term X16: True
+Spin-1/2 (1 - Rev)/2 rank: 8 ; scalar+vector (1 + Rev)/2 rank: 8
+E8 matter spinor 128 = M_+ (64) + M_- (64): disjoint? True ; M_- == -M_+? True
+60 turn inverters acting on D8 matter half-spinor (n_stay_in_128, M_+ -> M_+, M_+ -> M_-): {(128, 64, 0): 1, (72, 35, 1): 2, (64, 24, 8): 2, (72, 21, 15): 8, (72, 15, 21): 8, (72, 17, 19): 6, (64, 16, 16): 20, (72, 19, 17): 6, (128, 32, 32): 2, (128, 0, 64): 1, (72, 1, 35): 2, (64, 8, 24): 2}
+W itself mixes D8 matter half-spinor with non-matter: stay_in_128=72/128, M_+->M_+=35/64, M_+->M_-=1/64

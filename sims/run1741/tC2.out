@@ -1,0 +1,31 @@
+khat [0.577 0.577 0.577]
+  lam  0.001 rank 6 |J-PmJhPm|/|J| 4.61e-08  |Pm[Jh,V]Pm| 1.92e-07  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 4.08e-04
+  lam  0.010 rank 6 |J-PmJhPm|/|J| 4.61e-06  |Pm[Jh,V]Pm| 1.92e-05  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 4.08e-03
+  lam  0.100 rank 6 |J-PmJhPm|/|J| 4.61e-04  |Pm[Jh,V]Pm| 1.93e-03  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 4.08e-02
+  lam  0.300 rank 6 |J-PmJhPm|/|J| 4.16e-03  |Pm[Jh,V]Pm| 1.74e-02  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 1.22e-01
+  lam  0.600 rank 6 |J-PmJhPm|/|J| 1.69e-02  |Pm[Jh,V]Pm| 7.02e-02  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 2.45e-01
+  lam  1.000 rank 6 |J-PmJhPm|/|J| 4.82e-02  |Pm[Jh,V]Pm| 2.00e-01  |[Jh,V]| 2.84e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 4.08e-01
+  lam  1.500 rank 6 |J-PmJhPm|/|J| 1.15e-01  |Pm[Jh,V]Pm| 4.70e-01  |[Jh,V]| 2.87e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 6.10e-01
+  lam  2.500 rank 6 |J-PmJhPm|/|J| 3.79e-01  |Pm[Jh,V]Pm| 1.48e+00  |[Jh,V]| 3.15e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 9.94e-01
+khat [0.267 0.535 0.802]
+  lam  0.001 rank 6 |J-PmJhPm|/|J| 3.25e-08  |Pm[Jh,V]Pm| 1.15e-07  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 3.54e-04
+  lam  0.010 rank 6 |J-PmJhPm|/|J| 3.25e-06  |Pm[Jh,V]Pm| 1.14e-05  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 3.54e-03
+  lam  0.100 rank 6 |J-PmJhPm|/|J| 3.25e-04  |Pm[Jh,V]Pm| 1.14e-03  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 3.54e-02
+  lam  0.300 rank 6 |J-PmJhPm|/|J| 2.93e-03  |Pm[Jh,V]Pm| 1.02e-02  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 1.06e-01
+  lam  0.600 rank 6 |J-PmJhPm|/|J| 1.18e-02  |Pm[Jh,V]Pm| 4.07e-02  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 2.13e-01
+  lam  1.000 rank 6 |J-PmJhPm|/|J| 3.37e-02  |Pm[Jh,V]Pm| 1.16e-01  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 3.56e-01
+  lam  1.500 rank 6 |J-PmJhPm|/|J| 7.96e-02  |Pm[Jh,V]Pm| 2.81e-01  |[Jh,V]| 2.84e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 5.36e-01
+  lam  2.500 rank 6 |J-PmJhPm|/|J| 2.59e-01  |Pm[Jh,V]Pm| 9.46e-01  |[Jh,V]| 2.97e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 9.01e-01
+khat [0. 0. 1.]
+  lam  0.001 rank 6 |J-PmJhPm|/|J| 3.16e-16  |Pm[Jh,V]Pm| 2.32e-16  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 5.40e-16
+  lam  0.010 rank 6 |J-PmJhPm|/|J| 6.59e-16  |Pm[Jh,V]Pm| 6.80e-17  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 1.02e-15
+  lam  0.100 rank 6 |J-PmJhPm|/|J| 7.66e-16  |Pm[Jh,V]Pm| 9.46e-32  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 1.24e-15
+  lam  0.300 rank 6 |J-PmJhPm|/|J| 1.19e-15  |Pm[Jh,V]Pm| 1.36e-16  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 1.92e-15
+  lam  0.600 rank 6 |J-PmJhPm|/|J| 1.05e-15  |Pm[Jh,V]Pm| 1.48e-16  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 1.69e-15
+  lam  1.000 rank 6 |J-PmJhPm|/|J| 2.56e-16  |Pm[Jh,V]Pm| 7.83e-32  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 4.15e-16
+  lam  1.500 rank 6 |J-PmJhPm|/|J| 7.86e-16  |Pm[Jh,V]Pm| 5.95e-16  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 1.28e-15
+  lam  2.500 rank 6 |J-PmJhPm|/|J| 4.20e-16  |Pm[Jh,V]Pm| 4.21e-16  |[Jh,V]| 2.83e+00  Jh moving-invariant? |(1-Pm)Jh Pm| 6.74e-16
+static 1 overlap with w 0.40465448057241193 with w' -0.6835184084230517 Rev-even weight 0.5054052022704205
+static -1 overlap with w 0.39847743540394054 with w' 0.6730845091706856 Rev-even weight 0.5203899176686243
+phases/lam along x at 0.01: [-313.659   -0.5     -0.5      0.       0.5      0.5    313.659  314.159]
+phases/lam along 111: [-313.659   -0.5     -0.5      0.       0.5      0.5    313.659  314.159]

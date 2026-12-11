@@ -1,0 +1,79 @@
+L_nu count=10, S_20 count=20, H_Lbar0=10, H_L0=10
+Singlets S_20 (idx, set, yp*5):
+  s[ 0] r# 47: set=(0, 1) 5*y=[-5, 5, 0, 0, 0]
+  s[ 1] r# 64: set=(0, 1) 5*y=[5, -5, 0, 0, 0]
+  s[ 2] r# 42: set=(0, 2) 5*y=[-5, 0, 5, 0, 0]
+  s[ 3] r# 69: set=(0, 2) 5*y=[5, 0, -5, 0, 0]
+  s[ 4] r#194: set=(0, 3) 5*y=[-5, 0, 0, 5, 0]
+  s[ 5] r#171: set=(0, 3) 5*y=[5, 0, 0, -5, 0]
+  s[ 6] r#104: set=(0, 4) 5*y=[-5, 0, 0, 0, 5]
+  s[ 7] r# 93: set=(0, 4) 5*y=[5, 0, 0, 0, -5]
+  s[ 8] r# 25: set=(1, 2) 5*y=[0, -5, 5, 0, 0]
+  s[ 9] r# 34: set=(1, 2) 5*y=[0, 5, -5, 0, 0]
+  s[10] r#210: set=(1, 3) 5*y=[0, -5, 0, 5, 0]
+  s[11] r#155: set=(1, 3) 5*y=[0, 5, 0, -5, 0]
+  s[12] r#113: set=(1, 4) 5*y=[0, -5, 0, 0, 5]
+  s[13] r# 84: set=(1, 4) 5*y=[0, 5, 0, 0, -5]
+  s[14] r#224: set=(2, 3) 5*y=[0, 0, -5, 5, 0]
+  s[15] r#141: set=(2, 3) 5*y=[0, 0, 5, -5, 0]
+  s[16] r#122: set=(2, 4) 5*y=[0, 0, -5, 0, 5]
+  s[17] r# 75: set=(2, 4) 5*y=[0, 0, 5, 0, -5]
+  s[18] r#177: set=(3, 4) 5*y=[0, 0, 0, -5, 5]
+  s[19] r#188: set=(3, 4) 5*y=[0, 0, 0, 5, -5]
+
+Batch 14 B4 check: |pure_012 matter| = 45, |safe_singlets| = 8
+  The 8 safe singlets: [(4, 194, (0, 3), [-5, 0, 0, 5, 0]), (6, 104, (0, 4), [-5, 0, 0, 0, 5]), (10, 210, (1, 3), [0, -5, 0, 5, 0]), (12, 113, (1, 4), [0, -5, 0, 0, 5]), (14, 224, (2, 3), [0, 0, -5, 5, 0]), (16, 122, (2, 4), [0, 0, -5, 0, 5]), (18, 177, (3, 4), [0, 0, 0, -5, 5]), (19, 188, (3, 4), [0, 0, 0, 5, -5])]
+
+=== (a) Dirac mass matrix L_nu (10) x S_20 (20) across link sets ===
+  Higgs kinds in L_nu + s + h = 0: {('Lbar', '0'): 60}
+  [fixed_34    ]: nnz= 6, rank= 6, sv=[1.0, 1.0, 1.0, 1.0, 1.0, 1.0], tri_rows_sv=[]
+  [tri_012     ]: nnz=18, rank= 7, sv=[1.7321, 1.7321, 1.7321, 1.7321, 1.4142, 1.4142, 1.4142], tri_rows_sv=[1.4142, 1.4142, 1.4142]
+  [34_plus_01  ]: nnz=12, rank= 8, sv=[1.4142, 1.4142, 1.4142, 1.4142, 1.0, 1.0, 1.0, 1.0], tri_rows_sv=[1.0, 1.0]
+  [34_plus_tri ]: nnz=24, rank= 9, sv=[2.0, 2.0, 2.0, 2.0, 1.4142, 1.4142, 1.4142, 1.0, 1.0], tri_rows_sv=[1.4142, 1.4142, 1.4142]
+  [pentagon    ]: nnz=30, rank=10, sv=[2.2882, 2.2141, 2.2141, 2.0434, 2.0434, 1.3507, 1.3507, 1.0478, 1.0478, 0.874], tri_rows_sv=[2.0, 1.4142, 1.4142]
+  [all_10      ]: nnz=60, rank=10, sv=[3.4142, 3.1346, 3.1346, 2.6741, 2.6741, 2.578, 2.578, 0.6139, 0.6139, 0.5858], tri_rows_sv=[2.8284, 2.4495, 2.0]
+
+=== (b) Majorana pairings among the 20 singlets ===
+  Direct conjugate pairs s1 + s2 = 0: 10 pairs
+  Cubic s1 + s2 + h = 0 (s1 < s2 in S_20): total pairs=60, distinct h=20
+  Every third root h is in S_20? True, counts by (kind, set, h_is_safe):
+    ('nu^c/singlet', (0, 1), False): 6
+    ('nu^c/singlet', (0, 2), False): 6
+    ('nu^c/singlet', (0, 3), False): 3
+    ('nu^c/singlet', (0, 3), True): 3
+    ('nu^c/singlet', (0, 4), False): 3
+    ('nu^c/singlet', (0, 4), True): 3
+    ('nu^c/singlet', (1, 2), False): 6
+    ('nu^c/singlet', (1, 3), False): 3
+    ('nu^c/singlet', (1, 3), True): 3
+    ('nu^c/singlet', (1, 4), False): 3
+    ('nu^c/singlet', (1, 4), True): 3
+    ('nu^c/singlet', (2, 3), False): 3
+    ('nu^c/singlet', (2, 3), True): 3
+    ('nu^c/singlet', (2, 4), False): 3
+    ('nu^c/singlet', (2, 4), True): 3
+    ('nu^c/singlet', (3, 4), True): 6
+
+=== (c) & (d) Second-order see-saw & role of the 8 safe singlets ===
+  Safe singlets purely on {3,4}: [(18, [0, 0, 0, -5, 5]), (19, [0, 0, 0, 5, -5])]
+  Ranks of Majorana M_M(h) on S_20:
+    bare (s + -s = 0)   : rank=20/20, sv=[np.float64(1.0)]
+    2 safe {3,4}        : asym rank=12/20, unsigned/sym rank=12/20
+    8 safe singlets     : asym rank=12/20, unsigned/sym rank=12/20
+    all 20 singlets     : asym rank=18/20, unsigned/sym rank=20/20
+  See-saw [fixed_34    ]: #nonzero_nu= 0, eigs(|M_nu|, tri_wt)=[], D-rank(8 safe)=0, D-rank(12 unsafe)=6
+  See-saw [tri_012     ]: #nonzero_nu= 3, eigs(|M_nu|, tri_wt)=[(1.0, 1.0), (1.0, 1.0), (2.0, 1.0)], D-rank(8 safe)=4, D-rank(12 unsafe)=3
+  See-saw [34_plus_01  ]: #nonzero_nu= 4, eigs(|M_nu|, tri_wt)=[(2.0, 0.0), (2.0, 0.0), (2.0, 0.0), (2.0, 0.0)], D-rank(8 safe)=4, D-rank(12 unsafe)=8
+  See-saw [34_plus_tri ]: #nonzero_nu= 7, eigs(|M_nu|, tri_wt)=[(1.0, 1.0), (1.0, 1.0), (2.0, 1.0), (3.464102, 0.0), (3.464102, 0.0), (3.464102, 0.0), (3.464102, 0.0)], D-rank(8 safe)=4, D-rank(12 unsafe)=9
+  See-saw [pentagon    ]: #nonzero_nu=10, eigs(|M_nu|, tri_wt)=[(0.26962, 0.2361), (0.26962, 0.4389), (0.763932, 0.3447), (1.096681, 0.2376), (1.096681, 0.393), (2.950783, 0.2329), (2.950783, 0.3365), (4.584482, 0.2331), (4.584482, 0.2919), (5.236068, 0.2553)], D-rank(8 safe)=7, D-rank(12 unsafe)=9
+  See-saw [all_10      ]: #nonzero_nu=10, eigs(|M_nu|, tri_wt)=[(0.270874, 0.267), (0.270874, 0.3096), (0.343146, 0.2293), (1.393832, 0.0789), (1.393832, 0.3402), (1.74301, 0.2632), (1.74301, 0.3602), (6.078304, 0.3541), (6.078304, 0.4268), (11.656854, 0.3707)], D-rank(8 safe)=7, D-rank(12 unsafe)=9
+
+  Where do the 8 safe singlets go?
+    safe s[ 4] set=(0, 3): Dirac partners (L_set, H_set) = [((1, 3), (0, 1)), ((2, 3), (0, 2)), ((3, 4), (0, 4))]
+    safe s[ 6] set=(0, 4): Dirac partners (L_set, H_set) = [((1, 4), (0, 1)), ((2, 4), (0, 2)), ((3, 4), (0, 3))]
+    safe s[10] set=(1, 3): Dirac partners (L_set, H_set) = [((0, 3), (0, 1)), ((2, 3), (1, 2)), ((3, 4), (1, 4))]
+    safe s[12] set=(1, 4): Dirac partners (L_set, H_set) = [((0, 4), (0, 1)), ((2, 4), (1, 2)), ((3, 4), (1, 3))]
+    safe s[14] set=(2, 3): Dirac partners (L_set, H_set) = [((0, 3), (0, 2)), ((1, 3), (1, 2)), ((3, 4), (2, 4))]
+    safe s[16] set=(2, 4): Dirac partners (L_set, H_set) = [((0, 4), (0, 2)), ((1, 4), (1, 2)), ((3, 4), (2, 3))]
+    safe s[18] set=(3, 4): Dirac partners (L_set, H_set) = [((0, 4), (0, 3)), ((1, 4), (1, 3)), ((2, 4), (2, 3))]
+    safe s[19] set=(3, 4): Dirac partners (L_set, H_set) = [((0, 3), (0, 4)), ((1, 3), (1, 4)), ((2, 3), (2, 4))]

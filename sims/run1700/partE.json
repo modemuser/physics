@@ -1,0 +1,1 @@
+{"E9_theta_equal_A4dual5": true, "E9_theta": {"30": 60, "26": 120, "24": 60, "20": 30, "14": 60, "16": 50, "10": 20, "6": 20, "4": 10}, "E9_b_dot_pocket": [0, 0, 0, 0], "E9_b_dot_zeroroots": {"5": 6, "-5": 6, "0": 8}, "E9_zero_roots_in_bperp": false, "E9_n_roots_bperp": 28, "E9_w_charpoly": "(x - 1)*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)"}

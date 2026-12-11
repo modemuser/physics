@@ -1,0 +1,35 @@
+[
+  {
+    "title": "The square of a chronon is the Kustaanheimo-Stiefel (Hopf) map, and it turns the Coulomb problem into the 4D oscillator: q i conj q = Hopf of (z1, conj z2), the Hinge is its light-cone pair, the modem's u is the Hopf base's sin(latitude), and hydrogen's level n is the fibre-neutral part of the oscillator shell N = 2(n - 1)",
+    "statement": "Computed exactly (run 2196, sympy). With q = z1 + z2 j (CRY-844), q i conj q = (|z1|^2 - |z2|^2) i + (j, k part with x_j + i x_k = -2 i z1 z2), |q i conj q| = |q|^2, unchanged under q e^{i phi}: with psi = (z1, conj z2), x = (s_z, -s_y, -s_x) of psi^dag sigma psi, the Hopf map, i.e. the KS map (textbook, from memory), fibre the phase circle. omega = |z1|^2 = (t + x_i)/2, alpha = |z2|^2 = (t - x_i)/2, u = omega - alpha = x_i/t = sin(latitude), cos^2 = 4 alpha omega. grad x_i . grad x_j = 4|q|^2 delta_ij and Lap_4 x_i = 0, so Lap_4 f(x(q)) = 4|q|^2 Lap_3 f; Coulomb times 4r becomes -(1/2m) Lap_4 psi + (1/2) m W^2 |q|^2 psi = 4k psi with W^2 = -8E/m, W(N + 2) = 4k, E = -m k^2/(2 n^2) at N = 2(n - 1); checked on 1s, 2s, 2p, 3s, 3p, 3d, 4f. Fibre-neutral states of shell N: n^2; under the point SO(4) of CRY-192 they are the m_R = 0 slices of (k/2, k/2), k = 0, 2, ..., 2(n - 1), i.e. l = 0..n-1 once each. NEW relative to CRY-844, CRY-1317, CRY-1349 (phase-blind square, rank-one table): the map is named and made explicit, and the Coulomb-oscillator duality runs on the chronon's own coordinates.",
+    "open": "PUT IN: m, k = Z alpha (fine-structure constant), the 1/r potential. READING: that a bound electron's amplitude is a function of one chronon (the atom uses this map). In this reading the four's so(4) is the KS point group, so CRY-1986's 12 (1/2,1/2) are N = 1 shells of fibre charge +-1 (not hydrogen states) and one E8 holds only n = 1 as functions on R^4; the Fock reading (CRY-1986, run 2195) reads the same (1/2,1/2) as n = 2. Which SO(4) is the atom's is open.",
+    "status": "computed",
+    "kind": "result",
+    "weight": "major",
+    "see": ["CRY-844", "CRY-1317", "CRY-1349", "CRY-192", "CRY-1281", "CRY-1986"],
+    "rung": "The first atom",
+    "runs": [2196]
+  },
+  {
+    "title": "The conformal ladder inside one E8: the four's so(4), one conjugate pair of its (1/2,1/2) copies and H_b close into sl(4) = so(6)_C; an inner involution of E8 (fixed e7 + su(2), the real form E8(-24)) makes it so(4,2) = su(2,2) with a compact so(10) beside it, 248 = (15,1) + (1,45) + (6,10) + (4,16) + (4bar,16bar)",
+    "statement": "Computed exactly (run 2196). Oscillator side: the 16 bilinears of two a- and two b-oscillators close into u(2,2) with Q = N_a - N_b central, derived algebra 15, compact 7 / noncompact 8 without Q: so(4,2); on Q = 0 the four raisers a_i^dag b_j^dag are (1/2,1/2) of hydrogen's SO(4) and reach all n^2 states of every level from the ground state (n = 1..5). E8 side (so(16) coordinates): roots +-e0+-e1 (the four's so(4)), +-e_a + e_b and +-e_a - e_b (a = 0, 1: the copies V_(b,+-)) and H_b span a closed D3 (Cartan matrix A3), six of them (b = 2..7); commutant so(10). theta = exp(i pi ad h), h = (0,0,1,1,1,1,1,1): fixed dimension 136 (E8(-24)); on the D3 compact 7 (so(4,2)), on the so(10) compact 45. E_n: the complement of E8 is U + A_(n-10) (n = 10..14, U found explicitly), signature (n - 9, 1): so(4,2), the conformal algebra of E12's complement U + A2, is not the isometry algebra of any storey's complement. NEW relative to CRY-1986 and run 2195 (the 12 copies; the bracket of a conjugate pair has rank 7): the closure is a conformal algebra and its real form is fixed by an inner involution of E8.",
+    "open": "LEAD: the reading that the step n -> n + 1 between pixels is the raiser V_(b,+) (H_b counting n); one E8 is finite and holds the generators, not the infinite unitary ladder. The involution is chosen (the compact form gives so(6)); that E8(-24) is the model's real form is not shown. Possible published relative (from memory, unchecked): E8(-24) decompositions of Truini, Marrani, Rios. Barut-Kleinert's so(4,2) for hydrogen: textbook, from memory.",
+    "status": "computed",
+    "kind": "lead",
+    "weight": "major",
+    "see": ["CRY-1986", "CRY-192", "CRY-1902", "CRY-1985"],
+    "rung": "The first atom",
+    "runs": [2196]
+  },
+  {
+    "title": "The oscillator closures 2, 8, 20, 40, 70, 112, 168 are 2 dim Sym^N of the four's (1/2,1/2) = 2(n^2 + (n-2)^2 + ...), n = N + 1: a closed oscillator shell is the sum of hydrogen levels of one parity, the whole Sym^N of one copy of which the atom's level is the trace-free part",
+    "statement": "Computed exactly (run 2196): cumulative 3D-oscillator counts with spin equal 2 C(N+3,3) (degree <= N polynomials in three variables = degree-N homogeneous ones in four) and, since Sym^N(1/2,1/2) = sum over k = N, N-2, ... of (k/2,k/2), equal 2(n^2 + (n-2)^2 + ...): 20 = 2(9 + 1), 40 = 2(16 + 4), 70 = 2(25 + 9 + 1), 112 = 2(36 + 16 + 4). HL-44's 2 C(n+2,3) is the same number. Hydrogen's cumulative 2, 10, 28, 60, 110 meets the oscillator's only at 2 up to 10^4.",
+    "open": "A reading of counts (a lead, not a mechanism): nuclei take the whole Sym^N, atoms its trace-free part. The magic numbers from 28 on (spin-orbit series) are not addressed.",
+    "status": "computed",
+    "kind": "lead",
+    "weight": "minor",
+    "see": ["CRY-1977", "CRY-1984", "CRY-1986", "CRY-1569"],
+    "rung": "The first atom",
+    "runs": [2196]
+  }
+]

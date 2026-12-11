@@ -1,0 +1,11 @@
+# Lab Notes — B6 `PairsFromAFallingClock`
+
+**Goal:** Test whether a dynamic falling two-rules clock `N(y, t)` on a long 1D chain (`n = 1024`, resolving `T = kappa/(2 pi)` at `kappa = 0.12` and `0.18` so `dk << T` and `1/T << n`) using T4(c)'s local Dirac operator `W_loc` creates pairs from the filled vacuum:
+1. Unending fall (`B = inf`, exponential/two-rules infall past `y_turn`).
+2. Whole-count capped fall stopping at `N_1 = 1/(B - 1)` (`B = 30, 120, 1000`).
+3. Measure outgoing far-zone spectrum `n(E)` against Fermi-Dirac `1/(exp(E/T) + 1)` at `T = kappa/(2 pi)`, burst shutoff time against `4 M ln B`, and total radiated energy against `M` and `CRY-1279` (`ln B / (3840 pi M)`).
+
+**Predictions (written BEFORE running):**
+- **P1 (Resolution & Vacuum):** On `n = 1024` sites (`dk = 2 pi / 1024 = 0.00614`), at `kappa = 0.12` (`T = 0.0191`, ~3.1 mode spacings per `T`) and `kappa = 0.18` (`T = 0.0286`, ~4.7 modes per `T`), the discrete modes cleanly resolve the `T = kappa / (2 pi)` window without aliasing. Starting from the static `t = 0` filled negative-frequency Dirac sea (`|0_initial>`), any time-dependent collapse `N(y, t)` induces unitary Bogoliubov particle-hole mixing (`n_k = <0_in| b_k^\dagger b_k |0_in>` = Tr(`P_+ U P_- U^\dagger`) resolved by positive-energy mode `E_k`).
+- **P2 (Whole counts shutoff vs unending fall):** When `N(y, t)` freezes at `N_1 = 1/(B-1)`, pair production shuts off once the profile stops changing (`t_stop ~ 4 M ln B` = `ln(B-1)/kappa`), producing a finite transient burst (`B = 30 -> 120 -> 1000`), whereas an unending exponential collapse keeps generating excitations until finite box size / lattice band edge intervenes.
+- **P3 (Thermal test & `T4` warning):** A clean thermal Planck/Fermi-Dirac spectrum at `T = kappa/(2 pi)` requires *exponential* redshift relation over many e-folds (`ln B >> 1`) AND separation between left/right asymptotic regions; for moderate finite `B = 30..1000` (`ln B ~ 3.4..6.9`) and a collapsing shell, the high-`E` spectrum is exponentially suppressed (`T_fit` comparable to `kappa/(2 pi)` in the adiabatic window) while low-`E` modes see finite-duration / IR truncation and greybody reflection (`P_trans << 1`), and total energy radiated in this 1D channel is tiny (`O(ln B / M)`, `<< M`, so an astrophysical `M` does not noticeably lose mass via this burst).

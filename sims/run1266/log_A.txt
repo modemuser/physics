@@ -1,0 +1,163 @@
+A erase up  0 0 / 2048 F 1536 R 384 frz 0 1568 cyc 7 {'untouched': 38, 'overwritten': 2010} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A erase up  1 0 / 4096 F 3072 R 768 frz 0 3152 cyc 7 {'untouched': 68, 'overwritten': 4028} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A erase up  2 0 / 8192 F 6144 R 1536 frz 0 6336 cyc 7 {'untouched': 120, 'overwritten': 8072} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A erase up  3 0 / 16384 F 12288 R 3072 frz 0 12768 cyc 7 {'untouched': 216, 'overwritten': 16168} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A erase up  4 0 / 32768 F 24576 R 6144 frz 0 25728 cyc 7 {'untouched': 384, 'overwritten': 32384} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A erase up  5 0 / 65536 F 49152 R 11776 frz 0 52032 cyc 7 {'untouched': 696, 'overwritten': 64840} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A erase up  6 0 / 131072 F 98304 R 22528 frz 0 105216 cyc 7 {'untouched': 1248, 'overwritten': 129824} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A erase up  7 0 / 262144 F 196608 R 42496 frz 0 213888 cyc 7 {'untouched': 2280, 'overwritten': 259864} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A erase up  8 0 / 524288 F 393216 R 79872 frz 0 434688 cyc 7 {'untouched': 4128, 'overwritten': 520160} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A erase  down 0 0 / 2048 F 6 R 1920 frz 8 16 cyc 37 {'untouched': 38, 'overwritten': 1980, 'phase moved, pattern kept': 30} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A erase  down 1 0 / 4096 F 12 R 3840 frz 16 32 cyc 37 {'untouched': 72, 'overwritten': 3962, 'phase moved, pattern kept': 62} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A erase  down 2 0 / 8192 F 26 R 7680 frz 32 64 cyc 37 {'untouched': 138, 'overwritten': 7926, 'phase moved, pattern kept': 128} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A erase  down 3 0 / 16384 F 52 R 15360 frz 64 128 cyc 37 {'untouched': 267, 'overwritten': 15856, 'phase moved, pattern kept': 261} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A erase  down 4 0 / 32768 F 104 R 30720 frz 128 256 cyc 37 {'untouched': 525, 'overwritten': 31716, 'phase moved, pattern kept': 527} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A erase  down 5 0 / 65536 F 196 R 61440 frz 256 512 cyc 37 {'untouched': 1035, 'overwritten': 63444, 'phase moved, pattern kept': 1057} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A erase  down 6 0 / 131072 F 392 R 122880 frz 512 1024 cyc 37 {'untouched': 2045, 'overwritten': 126896, 'phase moved, pattern kept': 2131} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A erase  down 7 0 / 262144 F 784 R 245760 frz 1024 2048 cyc 37 {'untouched': 4065, 'overwritten': 253800, 'phase moved, pattern kept': 4279} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A erase  down 8 0 / 524288 F 1608 R 491520 frz 2048 4096 cyc 37 {'untouched': 8085, 'overwritten': 507592, 'phase moved, pattern kept': 8611} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A erase up down 0 0 / 2048 F 0 R 1775 frz 27 27 cyc 8   
+A erase up down 1 0 / 8192 F 2232 R 5460 frz 0 2349 cyc 9   
+A erase up down 2 0 / 32768 F 0 R 27248 frz 3252 3252 cyc 11   
+A erase up down 3 0 / 131072 F 65620 R 19984 frz 0 108268 cyc 7   
+A erase up down 4 0 / 524288 F 0 R 372936 frz 126516 126516 cyc 8   
+A erase up down 5 0 / 2097152 F 999120 R 768880 frz 0 1310272 cyc 9   
+A erase up down 6 0 / 2048 F 24 R 1464 frz 488 472 cyc 10   chain gates start at 0 (2048 starts of the rings and latches)
+A erase up down 7 0 / 2048 F 472 R 508 frz 0 1469 cyc 7   chain gates start at 0 (2048 starts of the rings and latches)
+A erase up down 8 0 / 2048 F 0 R 1440 frz 480 480 cyc 6   chain gates start at 0 (2048 starts of the rings and latches)
+A nand up  0 0 / 2048 F 1536 R 384 frz 0 1568 cyc 7 {'untouched': 38, 'overwritten': 2010} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A nand up  1 0 / 4096 F 3072 R 768 frz 0 3152 cyc 7 {'untouched': 68, 'overwritten': 4028} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A nand up  2 0 / 8192 F 6144 R 1536 frz 0 6336 cyc 7 {'untouched': 120, 'overwritten': 8072} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A nand up  3 0 / 16384 F 12288 R 3072 frz 0 12768 cyc 7 {'untouched': 216, 'overwritten': 16168} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A nand up  4 0 / 32768 F 24576 R 6144 frz 0 25728 cyc 7 {'untouched': 384, 'overwritten': 32384} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A nand up  5 0 / 65536 F 49152 R 11776 frz 0 52032 cyc 7 {'untouched': 696, 'overwritten': 64840} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A nand up  6 0 / 131072 F 98304 R 22528 frz 0 105216 cyc 7 {'untouched': 1248, 'overwritten': 129824} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A nand up  7 0 / 262144 F 196608 R 42496 frz 0 213888 cyc 7 {'untouched': 2280, 'overwritten': 259864} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A nand up  8 0 / 524288 F 393216 R 79872 frz 0 434688 cyc 7 {'untouched': 4128, 'overwritten': 520160} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A nand  down 0 0 / 2048 F 6 R 1920 frz 8 16 cyc 37 {'untouched': 38, 'overwritten': 1980, 'phase moved, pattern kept': 30} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A nand  down 1 0 / 4096 F 12 R 3840 frz 16 32 cyc 37 {'untouched': 72, 'overwritten': 3962, 'phase moved, pattern kept': 62} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A nand  down 2 0 / 8192 F 26 R 7680 frz 32 64 cyc 37 {'untouched': 138, 'overwritten': 7926, 'phase moved, pattern kept': 128} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A nand  down 3 0 / 16384 F 52 R 15360 frz 64 128 cyc 37 {'untouched': 267, 'overwritten': 15856, 'phase moved, pattern kept': 261} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A nand  down 4 0 / 32768 F 104 R 30720 frz 128 256 cyc 37 {'untouched': 525, 'overwritten': 31716, 'phase moved, pattern kept': 527} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A nand  down 5 0 / 65536 F 196 R 61440 frz 256 512 cyc 37 {'untouched': 1035, 'overwritten': 63444, 'phase moved, pattern kept': 1057} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A nand  down 6 0 / 131072 F 392 R 122880 frz 512 1024 cyc 37 {'untouched': 2045, 'overwritten': 126896, 'phase moved, pattern kept': 2131} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A nand  down 7 0 / 262144 F 784 R 245760 frz 1024 2048 cyc 37 {'untouched': 4065, 'overwritten': 253800, 'phase moved, pattern kept': 4279} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A nand  down 8 0 / 524288 F 1608 R 491520 frz 2048 4096 cyc 37 {'untouched': 8085, 'overwritten': 507592, 'phase moved, pattern kept': 8611} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A nand up down 0 0 / 2048 F 0 R 1775 frz 27 27 cyc 8   
+A nand up down 1 0 / 8192 F 2232 R 5460 frz 0 2349 cyc 9   
+A nand up down 2 0 / 32768 F 0 R 27248 frz 3252 3252 cyc 11   
+A nand up down 3 0 / 131072 F 65620 R 19984 frz 0 108268 cyc 7   
+A nand up down 4 0 / 524288 F 0 R 372936 frz 126516 126516 cyc 8   
+A nand up down 5 0 / 2097152 F 999120 R 768880 frz 0 1310272 cyc 9   
+A nand up down 6 0 / 2048 F 0 R 1472 frz 384 384 cyc 6   chain gates start at 0 (2048 starts of the rings and latches)
+A nand up down 7 0 / 2048 F 344 R 580 frz 0 1397 cyc 7   chain gates start at 0 (2048 starts of the rings and latches)
+A nand up down 8 0 / 2048 F 0 R 1536 frz 288 288 cyc 6   chain gates start at 0 (2048 starts of the rings and latches)
+A or up  0 0 / 2048 F 1536 R 384 frz 0 1568 cyc 7 {'overwritten': 2010, 'untouched': 38} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A or up  1 0 / 4096 F 3072 R 768 frz 0 3152 cyc 7 {'overwritten': 4028, 'untouched': 68} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A or up  2 0 / 8192 F 6144 R 1536 frz 0 6336 cyc 7 {'overwritten': 8072, 'untouched': 120} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A or up  3 0 / 16384 F 12288 R 3072 frz 0 12768 cyc 7 {'overwritten': 16168, 'untouched': 216} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A or up  4 0 / 32768 F 24576 R 6144 frz 0 25728 cyc 7 {'overwritten': 32384, 'untouched': 384} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A or up  5 0 / 65536 F 49152 R 11776 frz 0 52032 cyc 7 {'overwritten': 64840, 'untouched': 696} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A or up  6 0 / 131072 F 98304 R 22528 frz 0 105216 cyc 7 {'overwritten': 129824, 'untouched': 1248} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A or up  7 0 / 262144 F 196608 R 42496 frz 0 213888 cyc 7 {'overwritten': 259864, 'untouched': 2280} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A or up  8 0 / 524288 F 393216 R 79872 frz 0 434688 cyc 7 {'overwritten': 520160, 'untouched': 4128} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A or  down 0 0 / 2048 F 6 R 1920 frz 8 16 cyc 37 {'phase moved, pattern kept': 30, 'overwritten': 1980, 'untouched': 38} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A or  down 1 0 / 4096 F 12 R 3840 frz 16 32 cyc 37 {'phase moved, pattern kept': 62, 'overwritten': 3962, 'untouched': 72} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A or  down 2 0 / 8192 F 26 R 7680 frz 32 64 cyc 37 {'phase moved, pattern kept': 128, 'overwritten': 7926, 'untouched': 138} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A or  down 3 0 / 16384 F 52 R 15360 frz 64 128 cyc 37 {'phase moved, pattern kept': 261, 'overwritten': 15856, 'untouched': 267} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A or  down 4 0 / 32768 F 104 R 30720 frz 128 256 cyc 37 {'phase moved, pattern kept': 527, 'overwritten': 31716, 'untouched': 525} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A or  down 5 0 / 65536 F 196 R 61440 frz 256 512 cyc 37 {'phase moved, pattern kept': 1057, 'overwritten': 63444, 'untouched': 1035} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A or  down 6 0 / 131072 F 392 R 122880 frz 512 1024 cyc 37 {'phase moved, pattern kept': 2131, 'overwritten': 126896, 'untouched': 2045} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A or  down 7 0 / 262144 F 784 R 245760 frz 1024 2048 cyc 37 {'phase moved, pattern kept': 4279, 'overwritten': 253800, 'untouched': 4065} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A or  down 8 0 / 524288 F 1608 R 491520 frz 2048 4096 cyc 37 {'phase moved, pattern kept': 8611, 'overwritten': 507592, 'untouched': 8085} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 263} 
+A or up down 0 0 / 2048 F 924 R 432 frz 0 1584 cyc 7   
+A or up down 1 0 / 8192 F 0 R 7146 frz 376 376 cyc 19   
+A or up down 2 0 / 32768 F 19626 R 11054 frz 0 21569 cyc 7   
+A or up down 3 0 / 131072 F 0 R 97560 frz 19850 19850 cyc 11   
+A or up down 4 0 / 524288 F 240888 R 63770 frz 0 458582 cyc 7   
+A or up down 5 0 / 2097152 F 0 R 1467848 frz 529024 529024 cyc 19   
+A or up down 6 0 / 2048 F 968 R 128 frz 0 1920 cyc 3   chain gates start at 0 (2048 starts of the rings and latches)
+A or up down 7 0 / 2048 F 0 R 704 frz 1408 1344 cyc 4   chain gates start at 0 (2048 starts of the rings and latches)
+A or up down 8 0 / 2048 F 736 R 0 frz 0 2048 cyc 2   chain gates start at 0 (2048 starts of the rings and latches)
+A xor up  0 0 / 2048 F 1536 R 0 frz 0 0 cyc 64 {'overwritten': 2048} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A xor up  1 0 / 4096 F 3072 R 0 frz 0 0 cyc 64 {'overwritten': 4096} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A xor up  2 0 / 8192 F 6144 R 0 frz 0 0 cyc 64 {'overwritten': 8192} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A xor up  3 0 / 16384 F 12288 R 0 frz 0 0 cyc 64 {'overwritten': 16384} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A xor up  4 0 / 32768 F 24576 R 0 frz 0 0 cyc 64 {'overwritten': 32768} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A xor up  5 0 / 65536 F 49152 R 0 frz 0 0 cyc 64 {'overwritten': 65536} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A xor up  6 0 / 131072 F 98304 R 0 frz 0 0 cyc 64 {'overwritten': 131072} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A xor up  7 0 / 262144 F 196608 R 0 frz 0 0 cyc 64 {'overwritten': 262144} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A xor up  8 0 / 524288 F 393216 R 0 frz 0 0 cyc 64 {'overwritten': 524288} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A xor  down 0 0 / 2048 F 6 R 1920 frz 2 16 cyc 104 {'overwritten': 2040, 'untouched': 8} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A xor  down 1 0 / 4096 F 12 R 3840 frz 4 32 cyc 104 {'overwritten': 4084, 'untouched': 8, 'phase moved, pattern kept': 4} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A xor  down 2 0 / 8192 F 24 R 7680 frz 8 64 cyc 104 {'overwritten': 8172, 'phase moved, pattern kept': 12, 'untouched': 8} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A xor  down 3 0 / 16384 F 48 R 15360 frz 16 128 cyc 104 {'overwritten': 16344, 'phase moved, pattern kept': 32, 'untouched': 8} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A xor  down 4 0 / 32768 F 96 R 30720 frz 32 256 cyc 104 {'overwritten': 32688, 'phase moved, pattern kept': 64, 'untouched': 16} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A xor  down 5 0 / 65536 F 192 R 61440 frz 64 512 cyc 104 {'overwritten': 65376, 'phase moved, pattern kept': 128, 'untouched': 32} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A xor  down 6 0 / 131072 F 384 R 122880 frz 128 1024 cyc 104 {'overwritten': 130752, 'phase moved, pattern kept': 256, 'untouched': 64} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A xor  down 7 0 / 262144 F 768 R 245760 frz 256 2048 cyc 104 {'overwritten': 261504, 'phase moved, pattern kept': 512, 'untouched': 128} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A xor  down 8 0 / 524288 F 1536 R 491520 frz 512 4096 cyc 104 {'overwritten': 523008, 'phase moved, pattern kept': 1024, 'untouched': 256} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A xor up down 0 0 / 2048 F 0 R 0 frz 8 8 cyc 4   
+A xor up down 1 0 / 8192 F 0 R 0 frz 1 1 cyc 2   
+A xor up down 2 0 / 32768 F 0 R 0 frz 1 1 cyc 2   
+A valve_nand up  0 5696 / 8192 F 6144 R 7424 frz 0 240 cyc 146 {'untouched': 3640, 'overwritten': 4552} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A valve_nand up  1 11280 / 16384 F 12288 R 14832 frz 0 528 cyc 146 {'untouched': 7304, 'overwritten': 9080} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A valve_nand up  2 22336 / 32768 F 24576 R 29632 frz 0 1120 cyc 146 {'untouched': 14618, 'overwritten': 18150} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A valve_nand up  3 44464 / 65536 F 49152 R 59136 frz 0 2368 cyc 146 {'untouched': 29241, 'overwritten': 36295} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A valve_nand up  4 88672 / 131072 F 98304 R 118272 frz 0 4736 cyc 146 {'untouched': 58482, 'overwritten': 72590} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A valve_nand up  5 177408 / 262144 F 196608 R 236544 frz 0 9472 cyc 146 {'untouched': 116964, 'overwritten': 145180} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A valve_nand up  6 354816 / 524288 F 393216 R 473088 frz 0 18944 cyc 146 {'untouched': 233928, 'overwritten': 290360} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A valve_nand up  7 709632 / 1048576 F 786432 R 946176 frz 0 37888 cyc 146 {'untouched': 467856, 'overwritten': 580720} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A valve_nand up  8 1419264 / 2097152 F 1572864 R 1892352 frz 0 75776 cyc 146 {'untouched': 935712, 'overwritten': 1161440} {'max_targets_per_source_state': 256, 'source_states': 8, 'pairs': 2048} 
+A valve_nand  down 0 4440 / 8192 F 4728 R 7680 frz 8 64 cyc 147 {'untouched': 3807, 'overwritten': 2758, 'phase moved, pattern kept': 1627} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A valve_nand  down 1 8880 / 16384 F 9464 R 15360 frz 8 128 cyc 147 {'untouched': 7615, 'overwritten': 5510, 'phase moved, pattern kept': 3259} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A valve_nand  down 2 17760 / 32768 F 18936 R 30720 frz 8 256 cyc 147 {'untouched': 15231, 'overwritten': 11014, 'phase moved, pattern kept': 6523} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A valve_nand  down 3 35520 / 65536 F 37880 R 61440 frz 8 512 cyc 147 {'untouched': 30463, 'overwritten': 22022, 'phase moved, pattern kept': 13051} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A valve_nand  down 4 71040 / 131072 F 75768 R 122880 frz 8 1024 cyc 147 {'untouched': 60927, 'overwritten': 44038, 'phase moved, pattern kept': 26107} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A valve_nand  down 5 142080 / 262144 F 151544 R 245760 frz 8 2048 cyc 147 {'untouched': 121855, 'overwritten': 88070, 'phase moved, pattern kept': 52219} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A valve_nand  down 6 284160 / 524288 F 303096 R 491520 frz 8 4096 cyc 147 {'untouched': 243711, 'overwritten': 176134, 'phase moved, pattern kept': 104443} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A valve_nand  down 7 568320 / 1048576 F 606200 R 983040 frz 8 8192 cyc 147 {'untouched': 487423, 'overwritten': 352262, 'phase moved, pattern kept': 208891} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A valve_nand  down 8 1136640 / 2097152 F 1212408 R 1966080 frz 8 16384 cyc 147 {'untouched': 974847, 'overwritten': 704518, 'phase moved, pattern kept': 417787} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 2048} 
+A valve_nand up down 0 17560 / 32768 F 18912 R 30080 frz 32 816 cyc 159   
+A valve_nand up down 1 68737 / 131072 F 75760 R 117248 frz 16 5184 cyc 154   
+A valve_nand up down 2 275085 / 524288 F 302976 R 476160 frz 128 16896 cyc 159   
+A valve_nand up down 3 1099058 / 2097152 F 1212352 R 1892352 frz 64 75776 cyc 154   
+A valve_nand up down 4 10688 / 32768 F 12288 R 28672 frz 0 1280 cyc 158   chain gates start at 0 (32768 starts of the rings and latches)
+A valve_nand up down 5 10752 / 32768 F 12288 R 28672 frz 0 1280 cyc 153   chain gates start at 0 (32768 starts of the rings and latches)
+A valve_nand up down 6 10368 / 32768 F 12288 R 27648 frz 0 1664 cyc 158   chain gates start at 0 (32768 starts of the rings and latches)
+A valve_nand up down 7 10368 / 32768 F 12288 R 27648 frz 0 1664 cyc 153   chain gates start at 0 (32768 starts of the rings and latches)
+A valve_nand up down 8 10368 / 32768 F 12288 R 27648 frz 0 1664 cyc 158   chain gates start at 0 (32768 starts of the rings and latches)
+A valve_nor up  0 0 / 8192 F 6144 R 768 frz 0 7232 cyc 8 {'untouched': 92, 'overwritten': 8100} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A valve_nor up  1 0 / 16384 F 12288 R 1152 frz 0 14944 cyc 8 {'untouched': 154, 'overwritten': 16230} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A valve_nor up  2 0 / 32768 F 24576 R 1536 frz 0 30848 cyc 8 {'untouched': 248, 'overwritten': 32520} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A valve_nor up  3 0 / 65536 F 49152 R 2304 frz 0 62656 cyc 8 {'untouched': 436, 'overwritten': 65100} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A valve_nor up  4 0 / 131072 F 98304 R 3072 frz 0 127232 cyc 8 {'untouched': 752, 'overwritten': 130320} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A valve_nor up  5 0 / 262144 F 196608 R 4608 frz 0 256384 cyc 8 {'untouched': 1384, 'overwritten': 260760} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A valve_nor up  6 0 / 524288 F 393216 R 6144 frz 0 516608 cyc 8 {'untouched': 2528, 'overwritten': 521760} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A valve_nor up  7 0 / 1048576 F 786432 R 9216 frz 0 1037056 cyc 8 {'untouched': 4816, 'overwritten': 1043760} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A valve_nor up  8 0 / 2097152 F 1572864 R 12288 frz 0 2081792 cyc 8 {'untouched': 9152, 'overwritten': 2088000} {'max_targets_per_source_state': 16, 'source_states': 8, 'pairs': 38} 
+A valve_nor  down 0 0 / 8192 F 6 R 7680 frz 7688 64 cyc 44 {'untouched': 70, 'overwritten': 8060, 'phase moved, pattern kept': 62} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 293} 
+A valve_nor  down 1 0 / 16384 F 6 R 15360 frz 15624 128 cyc 44 {'untouched': 102, 'overwritten': 16188, 'phase moved, pattern kept': 94} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 293} 
+A valve_nor  down 2 0 / 32768 F 6 R 30720 frz 31752 256 cyc 44 {'untouched': 134, 'overwritten': 32508, 'phase moved, pattern kept': 126} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 293} 
+A valve_nor  down 3 0 / 65536 F 6 R 61440 frz 64008 512 cyc 44 {'untouched': 198, 'overwritten': 65148, 'phase moved, pattern kept': 190} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 293} 
+A valve_nor  down 4 0 / 131072 F 6 R 122880 frz 129032 1024 cyc 44 {'untouched': 262, 'overwritten': 130556, 'phase moved, pattern kept': 254} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 293} 
+A valve_nor  down 5 0 / 262144 F 6 R 245760 frz 259080 2048 cyc 44 {'untouched': 390, 'overwritten': 261372, 'phase moved, pattern kept': 382} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 293} 
+A valve_nor  down 6 0 / 524288 F 6 R 491520 frz 520200 4096 cyc 44 {'untouched': 518, 'overwritten': 523260, 'phase moved, pattern kept': 510} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 293} 
+A valve_nor  down 7 0 / 1048576 F 6 R 983040 frz 1042440 8192 cyc 44 {'untouched': 774, 'overwritten': 1047036, 'phase moved, pattern kept': 766} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 293} 
+A valve_nor  down 8 0 / 2097152 F 6 R 1966080 frz 2088968 16384 cyc 44 {'untouched': 1030, 'overwritten': 2095100, 'phase moved, pattern kept': 1022} {'max_targets_per_source_state': 8, 'source_states': 256, 'pairs': 293} 
+A valve_nor up down 0 0 / 32768 F 0 R 5999 frz 32496 25309 cyc 44   
+A valve_nor up down 1 0 / 131072 F 48 R 240 frz 124992 130772 cyc 11   
+A valve_nor up down 2 0 / 524288 F 0 R 48573 frz 523200 463743 cyc 44   
+A valve_nor up down 3 0 / 2097152 F 192 R 960 frz 2048256 2095952 cyc 11   
+A valve_nor up down 4 0 / 32768 F 0 R 2304 frz 32672 29888 cyc 8   chain gates start at 0 (32768 starts of the rings and latches)
+A valve_nor up down 5 0 / 32768 F 0 R 48 frz 31744 32708 cyc 8   chain gates start at 0 (32768 starts of the rings and latches)
+A valve_nor up down 6 0 / 32768 F 0 R 2304 frz 32672 29888 cyc 8   chain gates start at 0 (32768 starts of the rings and latches)
+A valve_nor up down 7 0 / 32768 F 0 R 48 frz 31744 32708 cyc 8   chain gates start at 0 (32768 starts of the rings and latches)
+A valve_nor up down 8 0 / 32768 F 0 R 2304 frz 32672 29888 cyc 8   chain gates start at 0 (32768 starts of the rings and latches)
+A dual valve_nand True False 0 6144 768 {'untouched': 92, 'overwritten': 8100}
+A dual valve_nand False True 0 6 7680 {'untouched': 70, 'overwritten': 8060, 'phase moved, pattern kept': 62}
+A dual valve_nand True True 0 0 5999 
+A dual valve_nor True False 5696 6144 7424 {'untouched': 3640, 'overwritten': 4552}
+A dual valve_nor False True 4440 4728 7680 {'untouched': 3807, 'overwritten': 2758, 'phase moved, pattern kept': 1627}
+A dual valve_nor True True 17560 18912 30080 
+wrote <local-path> 129.7 s

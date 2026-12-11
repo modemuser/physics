@@ -1,0 +1,19 @@
+=== P4: WavesConverged (3D float32, peak_est=107.7 MB < 2 GB, runtime=161.4s) ===
+
+1. Box-size & absorbing-layer convergence at Omega = 0.10 (radii inside undamped core):
+Label          | N   | Sponge | Mean P_FP/P_GR +/- std  | Per-shell ratios
+N41_SommOnly   |  41 | w= 0   | 0.7173 +/- 0.0133     | r=11:0.7194, r=13:0.7001, r=15:0.7324
+N41_Sponge     |  41 | w= 6   | -0.8047 +/- 0.1550     | r=9:-0.9977, r=11:-0.7981, r=12:-0.6182
+N65_Sponge     |  65 | w= 8   | 0.7917 +/- 0.0939     | r=16:0.7894, r=19:0.6779, r=22:0.9079
+N97_Sponge     |  97 | w=12   | 0.8722 +/- 0.0923     | r=24:0.9297, r=29:0.9449, r=34:0.7419
+
+2. Five-frequency sweep at N = 97 (half_len = 48, sponge w = 10, shells r = 24, 30, 35):
+Omega  | lambda_GW | k*r_mid | P_GR       | P_FP/P_GR (mean +/- std) | Shells r=24, 30, 35
+0.060  |     52.36 |    3.60 | 1.1944e-06 | 1.2057 +/- 0.2035        | [1.0521, 1.0716, 1.4933]
+0.075  |     41.89 |    4.50 | 4.5562e-06 | 0.7890 +/- 0.0933        | [0.8744, 0.6592, 0.8334]
+0.090  |     34.91 |    5.40 | 1.3605e-05 | 0.8590 +/- 0.1249        | [1.0144, 0.8541, 0.7085]
+0.105  |     29.92 |    6.30 | 3.4306e-05 | 0.8684 +/- 0.0735        | [0.8737, 0.9557, 0.7759]
+0.120  |     26.18 |    7.20 | 7.6441e-05 | 0.8291 +/- 0.0534        | [0.7558, 0.8817, 0.8498]
+
+Summary at N = 97 across 5 frequencies: mean P_FP/P_GR = 0.9103 +/- 0.1503 (range 0.7890..1.2057), power-law slope in Omega = 5.5873 (target 6.0000)!
+Compare Batch 21 X3 spread (N=33..57, Sommerfeld only): 0.56..0.87 -> converged at N=97 + sponge!

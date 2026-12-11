@@ -1,0 +1,12 @@
+lattice:  distance   mean u    spread in the shell   slope a spacing   spread/slope   (links a place 8.00, from 8 to 8)
+               6    0.05004      0.00227            0.00964           0.24
+               9    0.02901      0.00114            0.00446           0.25
+              12    0.01839      0.00071            0.00235           0.30
+              15    0.01273      0.00044            0.00154           0.28
+
+liquid :  distance   mean u    spread in the shell   slope a spacing   spread/slope   (links a place 8.22, from 7 to 16)
+               6    0.06841      0.00882            0.01352           0.65
+               9    0.03873      0.00349            0.00595           0.59
+              12    0.02389      0.00194            0.00320           0.61
+              15    0.01571      0.00115            0.00199           0.58
+            at distance 12: u at places with few links 0.02377, with many (10 or more) 0.02383

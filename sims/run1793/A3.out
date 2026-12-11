@@ -1,0 +1,31 @@
+check RightHandIsBackward: |T1 V* T1^T - V_R^T| = 1.1e-16 ; |J(V_R) + T1 J(V*) T1^T| = 4.4e-16
+light band at |k|/2 = 0.5: real dims E_L 4, E_R 4
+  J restricted: |jL^2+1| 1.2e-15, |jR^2+1| 4.4e-16
+
+(b) compressions to E_L (P_E M P_E): keeps E? J-linear part, antilinear part
+  Rev           : leaves E 0.00; |J-linear part| 2.00; |antilinear part| 0.00
+  Z             : leaves E 2.00; |J-linear part| 0.00; |antilinear part| 0.00
+  J_L Z         : leaves E 2.00; |J-linear part| 0.00; |antilinear part| 0.00
+  Rev Z         : leaves E 2.00; |J-linear part| 0.00; |antilinear part| 0.00
+  D(Lx,Lx)      : leaves E 0.00; |J-linear part| 2.00; |antilinear part| 0.00
+  D(Ly,Ly)      : leaves E 0.00; |J-linear part| 0.00; |antilinear part| 2.00
+  D(Lz,Lz)      : leaves E 0.00; |J-linear part| 0.00; |antilinear part| 2.00
+  D(Rx,Rx)      : leaves E 0.00; |J-linear part| 2.00; |antilinear part| 0.00
+  D(Ry,Ry)      : leaves E 0.00; |J-linear part| 2.00; |antilinear part| 0.00
+  D(Rz,Rz)      : leaves E 0.00; |J-linear part| 2.00; |antilinear part| 0.00
+  D(Lx,-Lx)     : leaves E 2.00; |J-linear part| 0.00; |antilinear part| 0.00
+  D(Ly,-Ly)     : leaves E 2.00; |J-linear part| 0.00; |antilinear part| 0.00
+  D(Lz,-Lz)     : leaves E 2.00; |J-linear part| 0.00; |antilinear part| 0.00
+  Rev D(Ly,Ly)  : leaves E 0.00; |J-linear part| 0.00; |antilinear part| 2.00
+  Rev D(Lz,Lz)  : leaves E 0.00; |J-linear part| 0.00; |antilinear part| 2.00
+  Rev D(Ry,Ry)  : leaves E 0.00; |J-linear part| 2.00; |antilinear part| 0.00
+  Rev D(Rz,Rz)  : leaves E 0.00; |J-linear part| 2.00; |antilinear part| 0.00
+  S8            : leaves E 0.00; |J-linear part| 2.00; |antilinear part| 0.00
+  exactly J-linear and keeping E: ['Rev', 'D(Lx,Lx)', 'D(Rx,Rx)', 'D(Ry,Ry)', 'D(Rz,Rz)', 'Rev D(Ry,Ry)', 'Rev D(Rz,Rz)', 'S8']
+  real algebra generated with J on E_L: dimension 8 (M_2(C) is 8; C is 2)
+  with the J-linear parts of compressed Z, JZ, Rev, D(R,R), Rev D(R,R): algebra dimension 8
+
+(c) weight of the tower pair on E_L x E_R: 0.2500
+  (jL x 1 - 1 x jR) c = 1.00e+00  (identified);  (jL x 1 + 1 x jR) c = 1.24e-15  (anti-identified)
+  complex 2x2 coefficients (walker R read with the transported i -J(V_R)): Schmidt values [0.5 0. ]; ratio 0.000000
+  norm check: |Zc|^2 = 0.250000 vs weight 0.250000

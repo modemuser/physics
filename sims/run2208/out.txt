@@ -1,0 +1,163 @@
+run2208: the walk's shells REPLACE the chart's hand shells (a GUIDE: fits to measured binding)
+measured nuclei 2540; fitted on 2457 (A >= 16, Z, N >= 8), linear least squares as test_nucleus.refit()
+dE_shell from sims/run2206/shells.npz: min -0.0270, max +0.0398 walk units on the measured; dE(He-4) = -0.0067 (not taken off per unit: He-4 is not exact in A, C1, C2)
+
+== BEFORE: the chart (src/python/physics/nucleus.py, CRY-1869), its own PAIR, UNIT
+   all 2540: mean |miss| 1.687 MeV, rms 2.213;  on the 2457 fitted: 1.672;  within 1 MeV 40.7%, within 2 66.9%
+   by region: count, mean |miss|, mean signed (measured less calculated)
+      A < 16              56   1.64  -0.55
+      16 <= A < 100      776   2.00  -0.53
+      100 <= A < 150     628   1.82  +1.30
+      150 <= A <= 208    704   0.94  +0.70
+      A > 208            376   2.23  -1.90
+      N = Z               41   1.73  +0.69
+      N or Z = 28         36   1.08  -0.77
+      N or Z = 50         55   2.70  +2.70
+      N or Z = 82         62   2.35  +1.92
+      N = 126             14   1.13  -1.07
+   named: O-16 -1.63, Ca-40 +1.14, Ca-48 -3.69, Ni-56 -0.15, Zr-90 +0.79, Sn-100 +6.78, Sn-132 +6.38, Sm-154 -0.11, Pb-208 -0.25, U-238 -2.50
+
+== chart (refit check) (nucleus.py as it is); fitted: PAIR = 5.2799, UNIT = 1.0309
+   all 2540: mean |miss| 1.686 MeV, rms 2.214;  on the 2457 fitted: 1.670;  within 1 MeV 40.9%, within 2 66.9%
+   by region: count, mean |miss|, mean signed (measured less calculated)
+      A < 16              56   1.64  -0.55
+      16 <= A < 100      776   2.00  -0.54
+      100 <= A < 150     628   1.82  +1.29
+      150 <= A <= 208    704   0.93  +0.68
+      A > 208            376   2.25  -1.93
+      N = Z               41   1.73  +0.69
+      N or Z = 28         36   1.08  -0.78
+      N or Z = 50         55   2.69  +2.69
+      N or Z = 82         62   2.34  +1.90
+      N = 126             14   1.15  -1.10
+   named: O-16 -1.63, Ca-40 +1.14, Ca-48 -3.69, Ni-56 -0.15, Zr-90 +0.79, Sn-100 +6.77, Sn-132 +6.38, Sm-154 -0.12, Pb-208 -0.27, U-238 -2.53
+
+== A0: hand shells removed (layers and inner removed, nothing put back); fitted: PAIR = 5.1916, UNIT = 1.0205
+   all 2540: mean |miss| 2.425 MeV, rms 3.198;  on the 2457 fitted: 2.428;  within 1 MeV 28.0%, within 2 52.8%
+   by region: count, mean |miss|, mean signed (measured less calculated)
+      A < 16              56   1.92  -1.27
+      16 <= A < 100      776   3.15  -2.29
+      100 <= A < 150     628   2.58  +0.84
+      150 <= A <= 208    704   1.54  +0.33
+      A > 208            376   2.40  -0.59
+      N = Z               41   2.62  -0.87
+      N or Z = 28         36   1.99  -1.54
+      N or Z = 50         55   3.65  +3.35
+      N or Z = 82         62   4.32  +3.84
+      N = 126             14   5.33  +5.33
+   named: O-16 -1.29, Ca-40 +2.53, Ca-48 -1.49, Ni-56 +2.10, Zr-90 -0.48, Sn-100 +10.84, Sn-132 +13.93, Sm-154 -1.13, Pb-208 +10.71, U-238 -3.08
+
+== A: walk shells replace hand shells (A0 - c dE_shell); fitted: PAIR = 5.2352, UNIT = 1.0298, c = 165.2134
+   all 2540: mean |miss| 2.094 MeV, rms 2.676;  on the 2457 fitted: 2.085;  within 1 MeV 32.0%, within 2 56.1%
+   by region: count, mean |miss|, mean signed (measured less calculated)
+      A < 16              56   1.77  -0.00
+      16 <= A < 100      776   2.90  -2.05
+      100 <= A < 150     628   1.60  +0.43
+      150 <= A <= 208    704   1.50  +0.85
+      A > 208            376   2.43  -0.87
+      N = Z               41   1.86  -0.72
+      N or Z = 28         36   2.76  -2.61
+      N or Z = 50         55   2.65  +0.78
+      N or Z = 82         62   2.19  +1.07
+      N = 126             14   2.44  +1.09
+   named: O-16 -3.41, Ca-40 +0.13, Ca-48 -3.31, Ni-56 -0.51, Zr-90 -2.88, Sn-100 +5.71, Sn-132 +8.16, Sm-154 +0.47, Pb-208 +4.87, U-238 -3.18
+
+== C1: A + free a_p/sqrt(A) (odd() kept); fitted: PAIR = 5.2353, UNIT = 1.0298, c = 165.5402, a_p = -1.5395
+   all 2540: mean |miss| 2.093 MeV, rms 2.676;  on the 2457 fitted: 2.083;  within 1 MeV 32.3%, within 2 56.1%
+   by region: count, mean |miss|, mean signed (measured less calculated)
+      A < 16              56   1.80  +0.22
+      16 <= A < 100      776   2.89  -2.04
+      100 <= A < 150     628   1.59  +0.43
+      150 <= A <= 208    704   1.50  +0.86
+      A > 208            376   2.43  -0.87
+      N = Z               41   1.92  -0.70
+      N or Z = 28         36   2.68  -2.51
+      N or Z = 50         55   2.65  +0.85
+      N or Z = 82         62   2.20  +1.13
+      N = 126             14   2.44  +1.13
+   named: O-16 -3.03, Ca-40 +0.37, Ca-48 -3.09, Ni-56 -0.31, Zr-90 -2.72, Sn-100 +5.85, Sn-132 +8.28, Sm-154 +0.59, Pb-208 +4.96, U-238 -3.08
+
+== C2: A, odd() -> free a_p/sqrt(A) (odd() removed); fitted: PAIR = 5.2062, UNIT = 1.0234, c = 170.5651, a_p = 10.9785
+   all 2540: mean |miss| 2.423 MeV, rms 3.074;  on the 2457 fitted: 2.385;  within 1 MeV 27.6%, within 2 48.8%
+   by region: count, mean |miss|, mean signed (measured less calculated)
+      A < 16              56   3.48  -3.24
+      16 <= A < 100      776   3.60  -3.08
+      100 <= A < 150     628   1.73  +0.32
+      150 <= A <= 208    704   1.71  +0.90
+      A > 208            376   2.31  -0.53
+      N = Z               41   2.80  -2.33
+      N or Z = 28         36   3.64  -3.57
+      N or Z = 50         55   2.78  +0.54
+      N or Z = 82         62   2.38  +1.12
+      N = 126             14   2.74  +1.27
+   named: O-16 -6.14, Ca-40 -1.40, Ca-48 -4.36, Ni-56 -1.64, Zr-90 -3.26, Sn-100 +4.83, Sn-132 +8.73, Sm-154 +1.12, Pb-208 +5.51, U-238 -2.22
+
+== C2b: A, odd() -> free a_p n_odd/sqrt(A) (odd() removed; added after C2 was seen (post hoc)); fitted: PAIR = 5.2473, UNIT = 1.0328, c = 159.3690, a_p = 18.7733
+   all 2540: mean |miss| 2.019 MeV, rms 2.607;  on the 2457 fitted: 1.982;  within 1 MeV 33.3%, within 2 59.2%
+   by region: count, mean |miss|, mean signed (measured less calculated)
+      A < 16              56   2.80  +1.88
+      16 <= A < 100      776   2.63  -1.45
+      100 <= A < 150     628   1.59  +0.45
+      150 <= A <= 208    704   1.41  +0.78
+      A > 208            376   2.49  -1.00
+      N = Z               41   2.13  +0.42
+      N or Z = 28         36   2.58  -2.38
+      N or Z = 50         55   2.62  +0.73
+      N or Z = 82         62   2.10  +0.99
+      N = 126             14   2.33  +1.02
+   named: O-16 -3.37, Ca-40 +0.10, Ca-48 -3.49, Ni-56 -0.57, Zr-90 -3.11, Sn-100 +5.82, Sn-132 +7.68, Sm-154 -0.13, Pb-208 +4.56, U-238 -3.68
+
+== C3: chart + free a_p/sqrt(A) (is odd() covering pairing in the chart?); fitted: PAIR = 5.2800, UNIT = 1.0309, a_p = -0.9964
+   all 2540: mean |miss| 1.686 MeV, rms 2.217;  on the 2457 fitted: 1.670;  within 1 MeV 41.1%, within 2 67.2%
+   by region: count, mean |miss|, mean signed (measured less calculated)
+      A < 16              56   1.64  -0.42
+      16 <= A < 100      776   2.00  -0.53
+      100 <= A < 150     628   1.82  +1.30
+      150 <= A <= 208    704   0.93  +0.68
+      A > 208            376   2.25  -1.93
+      N = Z               41   1.76  +0.71
+      N or Z = 28         36   1.05  -0.71
+      N or Z = 50         55   2.74  +2.74
+      N or Z = 82         62   2.37  +1.94
+      N = 126             14   1.11  -1.06
+   named: O-16 -1.38, Ca-40 +1.30, Ca-48 -3.55, Ni-56 -0.02, Zr-90 +0.89, Sn-100 +6.87, Sn-132 +6.46, Sm-154 -0.04, Pb-208 -0.20, U-238 -2.47
+
+== HALF-LIVES (make_nuclear_chart.lifetimes() and half_life_numbers(), imported unchanged; three clock numbers refit)
+half-lives, BEFORE: the chart, src/python/physics/nucleus.py:
+   clock: a = 5.41 on 1784 beta decays, b = 0.96, c = -31.4 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.830 on 1861 (0.805 on the 1743 given a finite time and held; mean miss there 1.34 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.859 on 2282 (0.829 on the 2055 given a finite time and held; mean miss there 1.58 powers of ten)
+   direction of beta decay right: 1838 of 1863
+   measured stable called stable: 158 of 241;  unstable called stable: 49 of 2299;  measured nuclei called not held: 170
+half-lives, AFTER, A0: hand shells removed:
+   clock: a = 5.39 on 1777 beta decays, b = 0.51, c = -17.1 on 349 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.791 on 1861 (0.761 on the 1760 given a finite time and held; mean miss there 1.42 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.764 on 2282 (0.721 on the 2090 given a finite time and held; mean miss there 1.88 powers of ten)
+   direction of beta decay right: 1836 of 1863
+   measured stable called stable: 150 of 241;  unstable called stable: 49 of 2299;  measured nuclei called not held: 148
+half-lives, AFTER, A: walk shells replace hand shells:
+   clock: a = 5.41 on 1785 beta decays, b = 0.78, c = -25.6 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.805 on 1861 (0.779 on the 1762 given a finite time and held; mean miss there 1.41 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.795 on 2282 (0.758 on the 2095 given a finite time and held; mean miss there 1.81 powers of ten)
+   direction of beta decay right: 1833 of 1863
+   measured stable called stable: 156 of 241;  unstable called stable: 40 of 2299;  measured nuclei called not held: 146
+half-lives, AFTER, C1: A + free a_p/sqrt(A):
+   clock: a = 5.42 on 1791 beta decays, b = 0.78, c = -25.5 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.816 on 1861 (0.795 on the 1776 given a finite time and held; mean miss there 1.35 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.801 on 2282 (0.769 on the 2115 given a finite time and held; mean miss there 1.78 powers of ten)
+   direction of beta decay right: 1833 of 1863
+   measured stable called stable: 152 of 241;  unstable called stable: 38 of 2299;  measured nuclei called not held: 128
+half-lives, AFTER, C2: A, odd() -> free a_p/sqrt(A):
+   clock: a = 5.41 on 1794 beta decays, b = 0.73, c = -23.8 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.824 on 1861 (0.803 on the 1777 given a finite time and held; mean miss there 1.30 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.809 on 2282 (0.778 on the 2124 given a finite time and held; mean miss there 1.74 powers of ten)
+   direction of beta decay right: 1832 of 1863
+   measured stable called stable: 149 of 241;  unstable called stable: 32 of 2299;  measured nuclei called not held: 124
+half-lives, AFTER, C2b: A, odd() -> free a_p n_odd/sqrt(A):
+   clock: a = 5.43 on 1744 beta decays, b = 0.82, c = -26.9 on 352 alpha decays
+   rank correlation of calculated with measured log half-life, beta decayers: 0.741 on 1861 (0.696 on the 1700 given a finite time and held; mean miss there 1.59 powers of ten)
+   rank correlation of calculated with measured log half-life, all with a measured half-life: 0.753 on 2282 (0.691 on the 2008 given a finite time and held; mean miss there 1.90 powers of ten)
+   direction of beta decay right: 1835 of 1863
+   measured stable called stable: 158 of 241;  unstable called stable: 72 of 2299;  measured nuclei called not held: 202
+
+wrote sims/run2208/nuclear_chart_walk_shells.svg (the chart's five panels; (b), (c), (e) from variant A)

@@ -1,0 +1,15 @@
+a2 0.3 (x 1e3, xx yy zz xy xz yz):
+  two streams            [2.620469 0.942399 0.654328 1.311963 1.093206 0.785263]
+  winding twice          [2.187731 0.942399 0.654328 1.311963 1.093206 0.785263]
+  size's gradient twice  [ 0.432738  0.        0.       -0.       -0.        0.      ]
+  both together          [2.620469 0.942399 0.654328 1.311963 1.093206 0.785263]   off the two streams by 3e-18
+a2 0.9 (x 1e3, xx yy zz xy xz yz):
+  two streams            [4.351421 1.564901 1.086544 0.273926 0.228252 1.303969]
+  winding twice          [0.457857 1.564901 1.086544 0.273926 0.228252 1.303969]
+  size's gradient twice  [ 3.893564  0.        0.       -0.       -0.       -0.      ]
+  both together          [4.351421 1.564901 1.086544 0.273926 0.228252 1.303969]   off the two streams by 7e-18
+a2 1.0 (x 1e3, xx yy zz xy xz yz):
+  two streams            [4.8082   1.729172 1.200602 0.       0.       1.440849]
+  winding twice          [0.       1.729172 1.200602 0.       0.       1.440849]
+  size's gradient twice  [ 4.8082  0.      0.     -0.      0.      0.    ]
+  both together          [ 4.8082    1.729172  1.200602 -0.        0.        1.440849]   off the two streams by 8e-18

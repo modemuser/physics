@@ -1,0 +1,84 @@
+P0 (p=2) = 32*pi*M**3*(3*B**2 - 9*B + 7)/(3*a**3*(B**3 - 6*B**2 + 12*B - 8))
+P0*B large B {2: 32*pi*M**3/a**3, 4: 128*pi*M**3/a**3, 6: 512*pi*M**3/a**3}
+
+== exponents in M, innermost shells k=0,1,2 (p=2) ==
+B=30 k=0 {'places': 3.0, 'bits': 3.0, 'empties': nan, 'crowd': nan}
+B=30 k=1 {'places': 3.0, 'bits': 3.0, 'empties': 3.0, 'crowd': 3.0}
+B=30 k=2 {'places': 3.0, 'bits': 3.0, 'empties': 3.0, 'crowd': 3.0}
+B=120 k=0 {'places': 3.0, 'bits': 3.0, 'empties': nan, 'crowd': nan}
+B=120 k=1 {'places': 3.0, 'bits': 3.0, 'empties': 3.0, 'crowd': 3.0}
+B=120 k=2 {'places': 3.0, 'bits': 3.0, 'empties': 3.0, 'crowd': 3.0}
+B=beta M/a, beta=8/sqrt3 k=0 {'places': 2.0, 'bits': 3.0, 'empties': nan, 'crowd': nan}
+B=beta M/a, beta=8/sqrt3 k=1 {'places': 1.999, 'bits': 2.999, 'empties': 1.999, 'crowd': 2.105}
+B=beta M/a, beta=8/sqrt3 k=2 {'places': 1.999, 'bits': 2.999, 'empties': 1.999, 'crowd': 2.109}
+
+== exponents in M for region limit..u_cut (p=2) ==
+B=30 0.5 {'places': 3.0, 'bits': 3.0, 'empties': 3.0, 'crowd': 3.0}
+B=30 0.8 {'places': 3.0, 'bits': 3.0, 'empties': 3.0, 'crowd': 3.0}
+B=30 0.9 {'places': 3.0, 'bits': 3.0, 'empties': 3.0, 'crowd': 3.0}
+B=120 0.5 {'places': 3.0, 'bits': 3.0, 'empties': 3.0, 'crowd': 3.0}
+B=120 0.8 {'places': 3.0, 'bits': 3.0, 'empties': 3.0, 'crowd': 3.0}
+B=120 0.9 {'places': 3.0, 'bits': 3.0, 'empties': 3.0, 'crowd': 3.0}
+B=beta M/a 0.5 {'places': 2.996, 'bits': 3.994, 'empties': 3.994, 'crowd': 4.0}
+B=beta M/a 0.8 {'places': 2.991, 'bits': 3.99, 'empties': 3.99, 'crowd': 4.0}
+B=beta M/a 0.9 {'places': 2.984, 'bits': 3.982, 'empties': 3.982, 'crowd': 3.997}
+
+== shell-0 places exponent, B=beta M/a, p=2,4,6 ==
+2 1.9999219139540343
+4 1.999999991551186
+6 2.000078064922477
+
+places across shell 0 (a=1): {'B=30': {10.0: np.float64(1.593954287771708), 100.0: np.float64(15.939542877717084), 1000.0: np.float64(159.39542877717074)}, 'B=120': {10.0: np.float64(0.38815290838466115), 100.0: np.float64(3.881529083846619), 1000.0: np.float64(38.8152908384662)}, 'B=beta M/a': {10.0: np.float64(0.9791013505486041), 100.0: np.float64(0.9978427186678548), 1000.0: np.float64(0.9997835717434767)}}
+
+c(places, shell 0) =  2/beta  at beta= 8*sqrt(3)/3  c = sqrt(3)/4 0.4330127018922193
+c(empties shell 1, B=beta M/a) = 2/beta  at one-place beta: 0.4330127018922193
+
+T/T_H at a=l_P:  0.5773502691896258  a_eq (cube side, l_P) = 1.3160740129524924  -> axis step if a=2s: 0.6580370064762462  bound 1.1435
+  beta=1.000 c=2.0000 a_eq=2.8284 l_P
+  beta=2.000 c=1.0000 a_eq=2.0000 l_P
+  beta=4.619 c=0.4330 a_eq=1.3161 l_P
+  beta=4.000 c=0.5000 a_eq=1.4142 l_P
+  beta=8.000 c=0.2500 a_eq=1.0000 l_P
+  beta=16.000 c=0.1250 a_eq=0.7071 l_P
+Fixed B: S=s M^3 => T = M/(3S) ~ 1/M^2: not 1/M; shown by exponent 3 above
+
+B(M) with (B-1)ln(B-1)=8 pi M (eps=1): B, B/M = {1.0: (11.632027716733282, 11.632027716733282), 10.0: (62.110354281384325, 6.211035428138432), 100.0: (417.6412690126312, 4.176412690126312), 1000.0: (3124.372248423786, 3.124372248423786), 1000000.0: (1748457.5617932864, 1.7484575617932863)}
+T_far/T_H at B=beta M: {10.0: 1.3819126603780385, 100.0: 0.8846713824944316, 1000.0: 0.6447204506650053, 1000000.0: 0.3545889729035498}
+T_far/T_H at B=30: {1.0: 0.2573715803489802, 10.0: 2.5737158034898022, 100.0: 25.737158034898023}
+M* where T=dM/dS (shell-1 crowd entropy, fixed B) equals crowd Tolman T_far, a=1 eps=1: {30.0: 1.4387844251292152, 120.0: 6.617782685290273, 1000.0: 57.29048909373117}
+
+toy mu= 0.05
+{'walkers': 100, 'rho_edge': 600.0, 'M': 6.0, 'rho_full': 0.0, 'bits': 100.0, 'bits_in_full': 0.0}
+{'walkers': 300, 'rho_edge': 600.0, 'M': 16.0, 'rho_full': 0.0, 'bits': 300.0, 'bits_in_full': 0.0}
+{'walkers': 1000, 'rho_edge': 600.0, 'M': 51.0, 'rho_full': 0.0, 'bits': 1000.0, 'bits_in_full': 0.0}
+{'walkers': 3000, 'rho_edge': 600.0, 'M': 151.0, 'rho_full': 0.0, 'bits': 3000.0, 'bits_in_full': 0.0}
+{'walkers': 10000, 'rho_edge': 600.0, 'M': 501.0, 'rho_full': 0.0, 'bits': 10000.0, 'bits_in_full': 0.0}
+{'walkers': 30000, 'rho_edge': 600.0, 'M': 1501.0, 'rho_full': 0.0, 'bits': 30000.0, 'bits_in_full': 0.0}
+
+toy mu= 0.5
+{'walkers': 100, 'rho_edge': 600.0, 'M': 51.0, 'rho_full': 0.0, 'bits': 100.0, 'bits_in_full': 0.0}
+{'walkers': 300, 'rho_edge': 600.0, 'M': 151.0, 'rho_full': 0.0, 'bits': 300.0, 'bits_in_full': 0.0}
+{'walkers': 1000, 'rho_edge': 600.0, 'M': 501.0, 'rho_full': 0.0, 'bits': 1000.0, 'bits_in_full': 0.0}
+{'walkers': 3000, 'rho_edge': 600.0, 'M': 1501.0, 'rho_full': 0.0, 'bits': 3000.0, 'bits_in_full': 0.0}
+{'walkers': 10000, 'rho_edge': 600.0, 'M': 5001.0, 'rho_full': 0.0, 'bits': 10000.0, 'bits_in_full': 0.0}
+{'walkers': 30000, 'rho_edge': 600.0, 'M': 15001.0, 'rho_full': 0.0, 'bits': 30000.0, 'bits_in_full': 0.0}
+
+toy2 mu= 0.002
+{'walkers': 100, 'rho_full': 2.0, 'M': 0.200000001, 'u_at_rho_full': 0.05000000025, 'M_over_2': 0.1000000005}
+{'walkers': 300, 'rho_full': 3.0, 'M': 0.600000001, 'u_at_rho_full': 0.10000000016666666, 'M_over_2': 0.3000000005}
+{'walkers': 1000, 'rho_full': 5.0, 'M': 2.000000001, 'u_at_rho_full': 0.20000000010000002, 'M_over_2': 1.0000000005}
+{'walkers': 3000, 'rho_full': 7.0, 'M': 6.000000001, 'u_at_rho_full': 0.42857142864285713, 'M_over_2': 3.0000000005}
+{'walkers': 10000, 'rho_full': 9.0, 'M': 20.000000001, 'u_at_rho_full': 1.1111111111666667, 'M_over_2': 10.0000000005}
+{'walkers': 30000, 'rho_full': 12.0, 'M': 60.000000001, 'u_at_rho_full': 2.5000000000416667, 'M_over_2': 30.0000000005}
+{'walkers': 60000, 'rho_full': 14.0, 'M': 120.000000001, 'u_at_rho_full': 4.28571428575, 'M_over_2': 60.0000000005}
+  bits vs rho_full exponent ~ 3.505982232544499
+
+toy2 mu= 0.02
+{'walkers': 100, 'rho_full': 2.0, 'M': 2.000000001, 'u_at_rho_full': 0.50000000025, 'M_over_2': 1.0000000005}
+{'walkers': 300, 'rho_full': 2.0, 'M': 6.000000001, 'u_at_rho_full': 1.50000000025, 'M_over_2': 3.0000000005}
+{'walkers': 1000, 'rho_full': 3.0, 'M': 20.000000001, 'u_at_rho_full': 3.3333333335, 'M_over_2': 10.0000000005}
+{'walkers': 3000, 'rho_full': 5.0, 'M': 60.000000001, 'u_at_rho_full': 6.0000000001, 'M_over_2': 30.0000000005}
+{'walkers': 10000, 'rho_full': 7.0, 'M': 200.000000001, 'u_at_rho_full': 14.285714285785714, 'M_over_2': 100.0000000005}
+{'walkers': 30000, 'rho_full': 11.0, 'M': 600.000000001, 'u_at_rho_full': 27.272727272772727, 'M_over_2': 300.0000000005}
+{'walkers': 60000, 'rho_full': 13.0, 'M': 1200.000000001, 'u_at_rho_full': 46.153846153884615, 'M_over_2': 600.0000000005}
+  bits vs rho_full exponent ~ 2.7879047780130968

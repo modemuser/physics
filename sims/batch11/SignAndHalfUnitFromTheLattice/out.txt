@@ -1,0 +1,36 @@
+[  5.73s] Loaded exact integer affine loop algebra g_hat = (e8 x Z[t, t^-1]) + Z c + Z d (and E12 link extensions).
+[  5.88s] Verified exact compact Chevalley involution omega on 248 (0/61504 bracket fails); eta_om(theta)=-1, eta_om(-theta)=-1.
+[  7.01s] Tested all 2048 N(H_hat) involutions (now checking spin-1/2 doublets for n_i & all 240 roots for T_hat): 10 hit ok_ni or ok_T.
+[  7.01s] Summary classes (kind, s_loop, eps_loop, theta_par, b_par, comm_all_ni, comm_That, comm_That_240, compat_T30_d) -> count:
+[  7.01s]   ('compact', -1, -1, 1, 0, True, False, False, True) -> 1
+[  7.01s]   ('compact', -1, -1, 1, 1, True, False, False, True) -> 1
+[  7.01s]   ('compact', -1, 1, 0, 0, True, True, True, True) -> 1
+[  7.01s]   ('compact', -1, 1, 0, 1, True, False, False, True) -> 1
+[  7.01s]   ('compact', -1, 1, 1, 0, False, True, True, True) -> 1
+[  7.01s]   ('split', 1, -1, 1, 0, True, False, False, True) -> 1
+[  7.01s]   ('split', 1, -1, 1, 1, True, False, False, True) -> 1
+[  7.01s]   ('split', 1, 1, 0, 0, True, True, True, True) -> 1
+[  7.01s]   ('split', 1, 1, 0, 1, True, False, False, True) -> 1
+[  7.01s]   ('split', 1, 1, 1, 0, False, True, True, True) -> 1
+[  7.01s] 
+== 2. Exact norms of H_Q t^{+-1} and w t^m under surviving & candidate involutions (Frames A & B) ==
+[  7.01s]   [A] compact s=-1 eps=-1 ni=True: <HQ t1>=4/3, <w t0>=12, <w t1>=-12
+[  7.01s]   [B] compact s=-1 eps=-1 ni=True: <HQ t1>=4/3, <w t0>=12, <w t1>=-12
+[  7.01s]   [A] compact s=-1 eps=+1 ni=True: <HQ t1>=-4/3, <w t0>=12, <w t1>=12
+[  7.01s]   [B] compact s=-1 eps=+1 ni=True: <HQ t1>=-4/3, <w t0>=12, <w t1>=12
+[  7.01s]   [A] compact s=-1 eps=+1 ni=True: <HQ t1>=-4/3, <w t0>=12, <w t1>=12
+[  7.02s]   [B] compact s=-1 eps=+1 ni=True: <HQ t1>=-4/3, <w t0>=12, <w t1>=12
+[  7.02s]   [A] compact s=-1 eps=+1 ni=False: <HQ t1>=-4/3, <w t0>=12, <w t1>=12
+[  7.02s]   [B] compact s=-1 eps=+1 ni=False: <HQ t1>=-4/3, <w t0>=12, <w t1>=12
+[  7.02s]   [A] split s=+1 eps=-1 ni=True: <HQ t1>=0 (S1=-4/3, A1=4/3), <w t0>=-12, <w t1>=0 (wS1=12, wA1=-12)
+[  7.02s]   [B] split s=+1 eps=-1 ni=True: <HQ t1>=0 (S1=-4/3, A1=4/3), <w t0>=-12, <w t1>=0 (wS1=12, wA1=-12)
+[  7.02s]   [A] split s=+1 eps=+1 ni=True: <HQ t1>=0 (S1=4/3, A1=-4/3), <w t0>=-12, <w t1>=0 (wS1=-12, wA1=12)
+[  7.02s]   [B] split s=+1 eps=+1 ni=True: <HQ t1>=0 (S1=4/3, A1=-4/3), <w t0>=-12, <w t1>=0 (wS1=-12, wA1=12)
+[  7.02s]   [A] split s=+1 eps=+1 ni=True: <HQ t1>=0 (S1=4/3, A1=-4/3), <w t0>=-12, <w t1>=0 (wS1=-12, wA1=12)
+[  7.02s]   [B] split s=+1 eps=+1 ni=True: <HQ t1>=0 (S1=4/3, A1=-4/3), <w t0>=-12, <w t1>=0 (wS1=-12, wA1=12)
+[  7.02s]   [A] split s=+1 eps=+1 ni=False: <HQ t1>=0 (S1=4/3, A1=-4/3), <w t0>=-12, <w t1>=0 (wS1=-12, wA1=12)
+[  7.02s]   [B] split s=+1 eps=+1 ni=False: <HQ t1>=0 (S1=4/3, A1=-4/3), <w t0>=-12, <w t1>=0 (wS1=-12, wA1=12)
+[  7.02s] 
+== 3. Exact test of t -> -t^{-1} (eps=-1) vs n_0 <-> n_0^{-1} & half-unit c=1/2 along b ==
+[  7.02s] Does compact tau(t -> -t^{-1}) commute with T_hat when n_0 is INVERTED (n_0^-1 -> +1 phases in C2)? False
+[  7.02s] Does compact tau(t -> -t^{-1}) commute with STANDARD T_hat (n_0 -> (-1)^f phases in C2)? False

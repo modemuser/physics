@@ -1,0 +1,21 @@
+net slice 0 160 1
+net slice 8 160 12
+net slice 16 160 23
+net slice 24 160 35
+net slice 32 160 45
+net slice 40 160 56
+net slice 48 160 67
+net slice 56 160 79
+net slice 64 160 91
+net slice 72 160 101
+net slice 80 160 112
+net slice 88 160 124
+net slice 96 160 135
+net slice 104 160 146
+net slice 112 160 155
+net slice 120 160 167
+net slice 128 160 175
+net slice 136 160 184
+net slice 144 160 192
+net slice 152 160 200
+done net 207.37135195732117

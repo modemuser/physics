@@ -1,0 +1,5 @@
+W1. field wave with its companions (h_00 = f, h_0z = -f, h_zz = f): nonzero curvature components: 0
+W2. amplitudes left after 'no divergence': [A11, A12, A13, A22, A23, A33]
+    distinct nonzero curvature components over f'': {-2*A12, A11 - A22, -A11 + A22, 2*A12}
+    they depend on: [A11, A12, A22]
+    only through A11 - A22 and A12: True

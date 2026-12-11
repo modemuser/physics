@@ -1,0 +1,106 @@
+{
+ "started": "19:16:24",
+ "stages": [
+  {
+   "stage": "rule",
+   "secs": 0.0,
+   "info": "worldlines of all 240 roots for t in [-900, 1100] by the rule and its inverse; equal to run 2139 on t <= 240; y(t+60) = y(t) - 15 sigma and T(t+60) = T(t) + 2f at every t; |c| <= 3/2"
+  },
+  {
+   "stage": "light",
+   "secs": 0.0,
+   "info": "both directions exist at every tick (the chronon in root (-1)^t (+-u2)); y = y0 +- (t - t0)/2 exactly, no wobble along y; wobble only in x, z (period 4) and T in {0, -+1} (period 2); released at each of 60 phases, both roots: checked"
+  },
+  {
+   "stage": "A ideal",
+   "secs": 0.2,
+   "info": "exact (fractions): tau = gamma^2 (t - v y/c^2), rho = gamma^2 (y - v t), gamma^2 = 4/3 for the movers, 1 at rest; c^2 tau^2 - rho^2 = gamma^2 (c^2 t^2 - y^2); the five speeds (-1,-1/2,0,1/2,1)c are seen by a mover as -1, -4/5, -1/2, 0, 1"
+  },
+  {
+   "stage": "A/B true",
+   "secs": 4.0,
+   "info": "20 of 238 observers done (4 s)"
+  },
+  {
+   "stage": "A/B true",
+   "secs": 7.9,
+   "info": "40 of 238 observers done (8 s)"
+  },
+  {
+   "stage": "A/B true",
+   "secs": 11.8,
+   "info": "60 of 238 observers done (12 s)"
+  },
+  {
+   "stage": "A/B true",
+   "secs": 15.6,
+   "info": "80 of 238 observers done (15 s)"
+  },
+  {
+   "stage": "A/B true",
+   "secs": 19.4,
+   "info": "100 of 238 observers done (19 s)"
+  },
+  {
+   "stage": "A/B true",
+   "secs": 23.5,
+   "info": "120 of 238 observers done (23 s)"
+  },
+  {
+   "stage": "A/B true",
+   "secs": 27.6,
+   "info": "140 of 238 observers done (27 s)"
+  },
+  {
+   "stage": "A/B true",
+   "secs": 31.6,
+   "info": "160 of 238 observers done (31 s)"
+  },
+  {
+   "stage": "A/B true",
+   "secs": 35.6,
+   "info": "180 of 238 observers done (35 s)"
+  },
+  {
+   "stage": "A/B true",
+   "secs": 39.6,
+   "info": "200 of 238 observers done (39 s)"
+  },
+  {
+   "stage": "A/B true",
+   "secs": 43.7,
+   "info": "220 of 238 observers done (43 s)"
+  },
+  {
+   "stage": "A/B true",
+   "secs": 47.3,
+   "info": "238 of 238 observers done (47 s)"
+  },
+  {
+   "stage": "B order",
+   "secs": 47.3,
+   "info": "light-connectable pairs reversed (machine-tick radar): rest 0, movers 0, 0; |dy| > 2c dt reversed: rest 108848, movers 47634197, 47566655 of 1713600 each x observers; c dt < |dy| < 2c dt reversed: rest 46, movers 30969, 16047"
+  },
+  {
+   "stage": "C Lorentz",
+   "secs": 47.3,
+   "info": "departure true - ideal: rest |tau| <= 1.500 ticks, |rho| <= 1.500 px; movers |tau| <= 2.667, |rho| <= 1.667; not growing with distance (see results.json)"
+  },
+  {
+   "stage": "D lattice time",
+   "secs": 47.3,
+   "info": "(|f|, |sigma|): {(0, 0): 26, (0, 2): 2, (1, 1): 60, (2, 0): 60, (3, 1): 40, (4, 0): 30, (5, 1): 12, (6, 0): 10}; rings with resting and moving members: 0 of 23; ratios moving/rest: ['1/6', '1/4', '1/2', '3/4', '5/6', '5/4', '3/2', '5/2']; nearest to 0.8660 is 5/6; T monotone over a day for 10 of 240 roots"
+  },
+  {
+   "stage": "E",
+   "secs": 47.3,
+   "info": "distinct y-worldlines per class: {'rest (sigma = 0)': 126, 'moving, sigma = +1 (v = -1/4)': 56, 'moving, sigma = -1 (v = +1/4)': 56}; radar map event -> (t1, t2) collisions: see results.json"
+  },
+  {
+   "stage": "done",
+   "secs": 47.3,
+   "info": "47.3 s; results.json written"
+  }
+ ],
+ "done": true
+}

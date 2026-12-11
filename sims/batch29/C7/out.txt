@@ -1,0 +1,97 @@
+=== C7: SHAPES OF THREE & KOIDE RINGS ===
+
+1. Three-node shapes within each single TL matter kind (+ bars combined if testing sums=0):
+  TL e^c  ( 5 roots): +1_tris= 10 (sum=root:0, zero:0 | fixed W:0, P3_tl:1, W10:10), -1_tris=  0, +1/+1/0_chains=   0
+  TL u^c  (15 roots): +1_tris= 35 (sum=root:0, zero:0 | fixed W:0, P3_tl:5, W10:5), -1_tris=  0, +1/+1/0_chains= 120
+  TL d^c  (30 roots): +1_tris=100 (sum=root:0, zero:0 | fixed W:0, P3_tl:10, W10:10), -1_tris=  0, +1/+1/0_chains= 540
+  TL L    (20 roots): +1_tris= 60 (sum=root:0, zero:0 | fixed W:0, P3_tl:6, W10:60), -1_tris=  0, +1/+1/0_chains= 240
+  TL Q    (30 roots): +1_tris= 70 (sum=root:0, zero:0 | fixed W:0, P3_tl:10, W10:10), -1_tris=  0, +1/+1/0_chains= 420
+
+2. Detail on e^c's 10 +1-triangles:
+  e^c ('1', '2', '3'): |sum|^2=12, f_sum=-18, P3_tl_fixed=True, W10_fixed=True
+  e^c ('1', '2', '4'): |sum|^2=12, f_sum=-18, P3_tl_fixed=False, W10_fixed=True
+  e^c ('1', '2', 'X'): |sum|^2=12, f_sum=-18, P3_tl_fixed=False, W10_fixed=True
+  e^c ('1', '3', '4'): |sum|^2=12, f_sum=-18, P3_tl_fixed=False, W10_fixed=True
+  e^c ('1', '3', 'X'): |sum|^2=12, f_sum=-18, P3_tl_fixed=False, W10_fixed=True
+  e^c ('1', '4', 'X'): |sum|^2=12, f_sum=-18, P3_tl_fixed=False, W10_fixed=True
+  e^c ('2', '3', '4'): |sum|^2=12, f_sum=-18, P3_tl_fixed=False, W10_fixed=True
+  e^c ('2', '3', 'X'): |sum|^2=12, f_sum=-18, P3_tl_fixed=False, W10_fixed=True
+  e^c ('2', '4', 'X'): |sum|^2=12, f_sum=-18, P3_tl_fixed=False, W10_fixed=True
+  e^c ('3', '4', 'X'): |sum|^2=12, f_sum=-18, P3_tl_fixed=False, W10_fixed=True
+
+3. Negative triangles (-1, -1, -1, summing to 0) across ALL 240 roots:
+  Total A2-negative zero-sum triangles (a+b+c=0) in 240 roots: 2240
+    ('L', 'Q', 'd^c'): 180
+    ('Lbar', 'Qbar', 'dbar'): 180
+    ('d^c', 'dbar', 'nu^c/singlet'): 180
+    ('L', 'Qbar', 'ubar(u)'): 120
+    ('Q', 'Qbar', 'nu^c/singlet'): 120
+    ('L', 'Lbar', 'nu^c/singlet'): 120
+    ('Qbar', 'Qbar', 'd^c'): 120
+    ('Q', 'Q', 'dbar'): 120
+    ('Lbar', 'Q', 'u^c'): 120
+    ('d^c', 'd^c', 'u^c'): 90
+    ('dbar', 'dbar', 'ubar(u)'): 90
+    ('Lbar', 'X', 'd^c'): 60
+    ('Q', 'X', 'ubar(u)'): 60
+    ('nu^c/singlet', 'u^c', 'ubar(u)'): 60
+    ('L', 'X', 'dbar'): 60
+    ('d^c', 'ebar', 'ubar(u)'): 60
+    ('dbar', 'e^c', 'u^c'): 60
+    ('d^c', 'dbar', 'gluon'): 60
+    ('Qbar', 'X', 'u^c'): 60
+    ('Q', 'Qbar', 'gluon'): 60
+    ('L', 'L', 'e^c'): 30
+    ('Q', 'X', 'ebar'): 30
+    ('gluon', 'u^c', 'ubar(u)'): 30
+    ('Lbar', 'Lbar', 'ebar'): 30
+    ('Q', 'Qbar', 'W'): 30
+    ('Qbar', 'X', 'e^c'): 30
+    ('L', 'Lbar', 'W'): 20
+    ('e^c', 'ebar', 'nu^c/singlet'): 20
+    ('nu^c/singlet', 'nu^c/singlet', 'nu^c/singlet'): 20
+    ('X', 'X', 'gluon'): 12
+    ('W', 'X', 'X'): 6
+    ('gluon', 'gluon', 'gluon'): 2
+
+4. Every Koide-type 3-ring (CRY-664): 3 roots joined in a ring with edge share 1/2 (f_edge = 0):
+  Sense A (+1 triangles with all 3 difference-edges having f=0, i.e., E=Q=15 share 1/2): total=594
+    kinds=('d^c', 'd^c', 'd^c'), day_sums=(-2, -2, -2): 100
+    kinds=('dbar', 'dbar', 'dbar'), day_sums=(2, 2, 2): 100
+    kinds=('Q', 'Q', 'Q'), day_sums=(-1, -1, -1): 70
+    kinds=('Qbar', 'Qbar', 'Qbar'), day_sums=(1, 1, 1): 70
+    kinds=('L', 'L', 'L'), day_sums=(3, 3, 3): 60
+    kinds=('Lbar', 'Lbar', 'Lbar'), day_sums=(-3, -3, -3): 60
+    kinds=('nu^c/singlet', 'nu^c/singlet', 'nu^c/singlet'), day_sums=(0, 0, 0): 40
+    kinds=('u^c', 'u^c', 'u^c'), day_sums=(4, 4, 4): 35
+    kinds=('ubar(u)', 'ubar(u)', 'ubar(u)'), day_sums=(-4, -4, -4): 35
+    kinds=('e^c', 'e^c', 'e^c'), day_sums=(-6, -6, -6): 10
+    kinds=('ebar', 'ebar', 'ebar'), day_sums=(6, 6, 6): 10
+    kinds=('X', 'X', 'X'), day_sums=(-5, -5, -5): 2
+    kinds=('X', 'X', 'X'), day_sums=(5, 5, 5): 2
+  Sense B (-1 zero-sum triangles, total=2240): distinct day_sum triples (25):
+    day_sums=(-6, 0, 6): 20
+    day_sums=(-6, 1, 5): 30
+    day_sums=(-6, 2, 4): 60
+    day_sums=(-6, 3, 3): 30
+    day_sums=(-5, -1, 6): 30
+    day_sums=(-5, 0, 5): 18
+    day_sums=(-5, 1, 4): 60
+    day_sums=(-5, 2, 3): 60
+    day_sums=(-4, -2, 6): 60
+    day_sums=(-4, -1, 5): 60
+    day_sums=(-4, 0, 4): 90
+    day_sums=(-4, 1, 3): 120
+    day_sums=(-4, 2, 2): 90
+    day_sums=(-3, -3, 6): 30
+    day_sums=(-3, -2, 5): 60
+    day_sums=(-3, -1, 4): 120
+    day_sums=(-3, 0, 3): 140
+    day_sums=(-3, 1, 2): 180
+    day_sums=(-2, -2, 4): 90
+    day_sums=(-2, -1, 3): 180
+    day_sums=(-2, 0, 2): 240
+    day_sums=(-2, 1, 1): 120
+    day_sums=(-1, -1, 2): 120
+    day_sums=(-1, 0, 1): 210
+    day_sums=(0, 0, 0): 22

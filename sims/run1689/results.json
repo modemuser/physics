@@ -1,0 +1,1441 @@
+{
+ "a": {
+  "T1 orth": 1.3322676295501878e-15,
+  "T1 VL T1^T = VR^-1 dev": 1.4155343563970746e-15,
+  "VL at k=0 real orthogonal; imag max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "E8 K8=c(P-P^-1) singular values (c=1)": [
+   1.7320508075688772,
+   1.7320508075688772,
+   7.757996395067284e-17
+  ],
+  "E8 3 copies law dev (cos w = cos(m sigma) cos phi)": 2.277987190955421e-15,
+  "E8 4x4 conference singular values": [
+   1.7320508075688776,
+   1.732050807568877,
+   1.732050807568877,
+   1.7320508075688767
+  ],
+  "E8 4 copies conference law dev": 2.277987190955421e-15,
+  "E8: X U0 X vs U0^-1 (K8 not unitary: expected off)": 0.8215337676253756,
+  "E8 K unitary on non-null part? singular vals K8/sqrt3": [
+   1.0000000000000002,
+   0.9999999999999999,
+   6.819468155603276e-18
+  ],
+  "Omega4 = sgn(j-i): singular values": [
+   2.414213562373095,
+   2.414213562373095,
+   0.4142135623730951,
+   0.41421356237309503
+  ],
+  "Omega4 eigenvalues (imag parts)": [
+   -2.4142135623730967,
+   -0.4142135623730953,
+   0.4142135623730953,
+   2.4142135623730967
+  ],
+  "(1+sqrt2, sqrt2-1)": [
+   2.414213562373095,
+   0.41421356237309515
+  ],
+  "E12 variants": {
+   "Om+Om (forward,backward same)": {
+    "sv N": [
+     2.41421,
+     2.41421,
+     2.41421,
+     2.41421,
+     0.41421,
+     0.41421,
+     0.41421,
+     0.41421
+    ],
+    "max |[N,V_L(k)]| over 4 random k": 2.631055614530138,
+    "T1 iN": {
+     "sv W": [
+      2.41421,
+      2.41421,
+      2.41421,
+      2.41421,
+      0.41421,
+      0.41421,
+      0.41421,
+      0.41421
+     ],
+     "law dev with sigma=sv(W) (k,m fixed)": 0.16549597580461842,
+     "|X U0 X-U0^-1|/|X^2|": 0.8686842693191076,
+     "X Hermitian": true,
+     "dim +1 cluster": 10,
+     "first-order rest mass operator eigenvalues": [
+      -2.41421,
+      -2.41421,
+      -0.41421,
+      -0.41421,
+      -0.0,
+      0.0,
+      0.41421,
+      0.41421,
+      2.41421,
+      2.41421
+     ]
+    },
+    "iN T1": {
+     "sv W": [
+      2.41421,
+      2.41421,
+      2.41421,
+      2.41421,
+      0.41421,
+      0.41421,
+      0.41421,
+      0.41421
+     ],
+     "law dev with sigma=sv(W) (k,m fixed)": 0.16549597580461842,
+     "|X U0 X-U0^-1|/|X^2|": 0.7003622978776326,
+     "X Hermitian": true,
+     "dim +1 cluster": 10,
+     "first-order rest mass operator eigenvalues": [
+      -2.41421,
+      -2.41421,
+      -0.41421,
+      -0.41421,
+      -0.0,
+      0.0,
+      0.41421,
+      0.41421,
+      2.41421,
+      2.41421
+     ]
+    },
+    "iN (no T1)": {
+     "sv W": [
+      2.41421,
+      2.41421,
+      2.41421,
+      2.41421,
+      0.41421,
+      0.41421,
+      0.41421,
+      0.41421
+     ],
+     "law dev with sigma=sv(W) (k,m fixed)": 0.1935769527215881,
+     "|X U0 X-U0^-1|/|X^2|": 0.9463882197950814,
+     "X Hermitian": true,
+     "dim +1 cluster": 10,
+     "first-order rest mass operator eigenvalues": [
+      -2.41421,
+      -2.41421,
+      -0.41421,
+      -0.41421,
+      0.0,
+      0.0,
+      0.41421,
+      0.41421,
+      2.41421,
+      2.41421
+     ]
+    }
+   },
+   "Om,-Om": {
+    "sv N": [
+     2.41421,
+     2.41421,
+     2.41421,
+     2.41421,
+     0.41421,
+     0.41421,
+     0.41421,
+     0.41421
+    ],
+    "max |[N,V_L(k)]| over 4 random k": 2.859379594529788,
+    "T1 iN": {
+     "sv W": [
+      2.41421,
+      2.41421,
+      2.41421,
+      2.41421,
+      0.41421,
+      0.41421,
+      0.41421,
+      0.41421
+     ],
+     "law dev with sigma=sv(W) (k,m fixed)": 0.16549597580461836,
+     "|X U0 X-U0^-1|/|X^2|": 0.9011861055102952,
+     "X Hermitian": true,
+     "dim +1 cluster": 10,
+     "first-order rest mass operator eigenvalues": [
+      -2.23607,
+      -2.23607,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.23607,
+      2.23607
+     ]
+    },
+    "iN T1": {
+     "sv W": [
+      2.41421,
+      2.41421,
+      2.41421,
+      2.41421,
+      0.41421,
+      0.41421,
+      0.41421,
+      0.41421
+     ],
+     "law dev with sigma=sv(W) (k,m fixed)": 0.16549597580461842,
+     "|X U0 X-U0^-1|/|X^2|": 0.8811064113153455,
+     "X Hermitian": true,
+     "dim +1 cluster": 10,
+     "first-order rest mass operator eigenvalues": [
+      -2.23607,
+      -2.23607,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.23607,
+      2.23607
+     ]
+    },
+    "iN (no T1)": {
+     "sv W": [
+      2.41421,
+      2.41421,
+      2.41421,
+      2.41421,
+      0.41421,
+      0.41421,
+      0.41421,
+      0.41421
+     ],
+     "law dev with sigma=sv(W) (k,m fixed)": 0.15539708442753894,
+     "|X U0 X-U0^-1|/|X^2|": 1.1771366772092564,
+     "X Hermitian": true,
+     "dim +1 cluster": 10,
+     "first-order rest mass operator eigenvalues": [
+      -2.23607,
+      -2.23607,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      2.23607,
+      2.23607
+     ]
+    }
+   },
+   "Om forward only": {
+    "sv N": [
+     2.41421,
+     2.41421,
+     0.41421,
+     0.41421,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max |[N,V_L(k)]| over 4 random k": 1.6105689405348629,
+    "T1 iN": {
+     "sv W": [
+      2.41421,
+      2.41421,
+      0.41421,
+      0.41421,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "law dev with sigma=sv(W) (k,m fixed)": 0.13459538820170897,
+     "|X U0 X-U0^-1|/|X^2|": 0.8461597161998939,
+     "X Hermitian": true,
+     "dim +1 cluster": 10,
+     "first-order rest mass operator eigenvalues": [
+      -1.64431,
+      -1.64431,
+      -0.21502,
+      -0.21502,
+      -0.0,
+      0.0,
+      0.21502,
+      0.21502,
+      1.64431,
+      1.64431
+     ]
+    },
+    "iN T1": {
+     "sv W": [
+      2.41421,
+      2.41421,
+      0.41421,
+      0.41421,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "law dev with sigma=sv(W) (k,m fixed)": 0.12609677992699778,
+     "|X U0 X-U0^-1|/|X^2|": 0.8385461072723783,
+     "X Hermitian": true,
+     "dim +1 cluster": 10,
+     "first-order rest mass operator eigenvalues": [
+      -1.64431,
+      -1.64431,
+      -0.21502,
+      -0.21502,
+      -0.0,
+      0.0,
+      0.21502,
+      0.21502,
+      1.64431,
+      1.64431
+     ]
+    },
+    "iN (no T1)": {
+     "sv W": [
+      2.41421,
+      2.41421,
+      0.41421,
+      0.41421,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "law dev with sigma=sv(W) (k,m fixed)": 0.18913507365955437,
+     "|X U0 X-U0^-1|/|X^2|": 0.9295248396767489,
+     "X Hermitian": true,
+     "dim +1 cluster": 10,
+     "first-order rest mass operator eigenvalues": [
+      -1.64431,
+      -1.64431,
+      -0.21502,
+      -0.21502,
+      -0.0,
+      0.0,
+      0.21502,
+      0.21502,
+      1.64431,
+      1.64431
+     ]
+    }
+   }
+  },
+  "reference swap(T1): rest first-order eigenvalues": [
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rest phases U(k=0), E12 (T1 iN, Om+Om), m=0.1": [
+   -3.14159,
+   -3.14159,
+   -3.04176,
+   -3.04176,
+   -0.24142,
+   -0.24142,
+   -0.04142,
+   -0.04142,
+   -0.0,
+   0.0,
+   0.04142,
+   0.04142,
+   0.24142,
+   0.24142,
+   3.04176,
+   3.04176
+  ],
+  "rest phases U(k=0), E8 swap(T1), m=0.1": [
+   -3.04159,
+   -3.04159,
+   -3.04159,
+   -0.1,
+   -0.1,
+   -0.1,
+   -0.1,
+   -0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   3.04159,
+   3.04159,
+   3.04159
+  ]
+ },
+ "b": {
+  "M eigenvalues (Brannen check)": [
+   [
+    0.04035,
+    0.580212,
+    2.379438
+   ],
+   [
+    0.04035,
+    0.580212,
+    2.379438
+   ]
+  ],
+  "sum of three events == M": 0.0,
+  "events are involutions H^2=1 (max dev over sides)": 2.220446049250313e-16,
+  "M^T = Mbar = M(-delta) = R M R": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "reversed orientation of all events = M(-delta)": 0.0,
+  "guide Koide singular values lam^2": [
+   0.00163,
+   0.33665,
+   5.66173
+  ],
+  "(alpha) crossing copy part = M": {
+   "singular values": [
+    0.04035,
+    0.580212,
+    2.379438
+   ],
+   "law dev": 3.9968028886505635e-15,
+   "ratios": [
+    14.38,
+    4.101
+   ],
+   "Q (m=sigma, sqrt m = sqrt sigma)": 0.4780353415280492
+  },
+  "(beta, T1-transport of dressing) K = M_R M_L^dag = M M": {
+   "singular values": [
+    0.001628,
+    0.336646,
+    5.661726
+   ],
+   "law dev": 1.4166443083711566e-13,
+   "ratios": [
+    206.77,
+    16.818
+   ],
+   "Q (m=sigma, sqrt m = sqrt sigma)": 0.6666666666666685
+  },
+  "(beta, C-transport, plain W=1) K = Mbar M": {
+   "singular values": [
+    0.023411,
+    0.023411,
+    5.661726
+   ],
+   "law dev": 1.1612672629057741e-14,
+   "ratios": [
+    1.0,
+    241.835
+   ],
+   "Q (m=sigma, sqrt m = sqrt sigma)": 0.7915714795839114
+  },
+  "(beta, C twisted by R) K = (R Mbar R) M": {
+   "singular values": [
+    0.001628,
+    0.336646,
+    5.661726
+   ],
+   "law dev": 1.4166443083711566e-13,
+   "ratios": [
+    206.77,
+    16.818
+   ],
+   "Q (m=sigma, sqrt m = sqrt sigma)": 0.6666666666666685
+  },
+  "(E8 skew dressed) K = M K8 M": {
+   "singular values": [
+    0.0,
+    0.00282,
+    0.583088
+   ],
+   "law dev": 3.597122599785507e-14,
+   "Q (m=sigma, sqrt m = sqrt sigma)": null
+  },
+  "(E8 skew, one side) K = M K8": {
+   "singular values": [
+    0.0,
+    0.069888,
+    1.004957
+   ],
+   "law dev": 5.406265712881719e-15,
+   "Q (m=sigma, sqrt m = sqrt sigma)": null
+  },
+  "(E12 same-copy, bare) K = 1": {
+   "singular values": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "law dev": 2.248030287623391e-15,
+   "ratios": [
+    1.0,
+    1.0
+   ],
+   "Q (m=sigma, sqrt m = sqrt sigma)": 0.3333333333333333
+  },
+  "(E12 same-copy dressed) K = M 1 M": {
+   "singular values": [
+    0.001628,
+    0.336646,
+    5.661726
+   ],
+   "law dev": 1.4166443083711566e-13,
+   "ratios": [
+    206.77,
+    16.818
+   ],
+   "Q (m=sigma, sqrt m = sqrt sigma)": 0.6666666666666685
+  },
+  "antilinear intertwiner dims (L->R(-k), R->L(-k))": [
+   1,
+   1
+  ],
+  "C U0(k) C^-1 = U0(-k) dev (plain W=1)": 1.3877787807814457e-15,
+  "C-covariance of crossing: K=1, W=1": {
+   "C X C^-1 = -X dev": 1.7486012637846216e-15,
+   "C X C^-1 = +X dev": 1.5000000000000009
+  },
+  "C-covariance of crossing: K=M M, W=1 (plain C)": {
+   "C X C^-1 = -X dev": 0.1450669442218447,
+   "C X C^-1 = +X dev": 3.0000000000000018
+  },
+  "C-covariance of crossing: K=M M, W=R (C twisted by the copy reflection)": {
+   "C X C^-1 = -X dev": 3.552713678800501e-15,
+   "C X C^-1 = +X dev": 3.0000000000000018
+  },
+  "C-covariance of crossing: K=Mbar M, W=1": {
+   "C X C^-1 = -X dev": 3.497202527569243e-15,
+   "C X C^-1 = +X dev": 2.85427450403835
+  },
+  "C-covariance of crossing: K=Mbar M, W=R": {
+   "C X C^-1 = -X dev": 3.5527165130771765e-15,
+   "C X C^-1 = +X dev": 2.85427450403835
+  },
+  "C-covariance of crossing: K=P-P^-1, W=1": {
+   "C X C^-1 = -X dev": 1.5000000000000009,
+   "C X C^-1 = +X dev": 1.7486012637846216e-15
+  },
+  "C-covariance of crossing: K=P-P^-1, W=R": {
+   "C X C^-1 = -X dev": 1.7486012637846216e-15,
+   "C X C^-1 = +X dev": 1.5000000000000009
+  },
+  "C-covariance of crossing: K=M, W=1": {
+   "C X C^-1 = -X dev": 0.23376710843405574,
+   "C X C^-1 = +X dev": 1.5000000000000009
+  },
+  "C-covariance of crossing: K=M, W=R": {
+   "C X C^-1 = -X dev": 1.7486012637846216e-15,
+   "C X C^-1 = +X dev": 1.5000000000000009
+  },
+  "involution X U0 X = U0^-1 with K=1, family-dressed free tick, T1 route: gR=gL^-1": 1.5366164491566369e-15,
+  "rest phases (sector sorted) K=1,m=0.2, T1 route: gR=gL^-1": [
+   -2.9412,
+   -2.9412,
+   -2.9412,
+   -2.8772,
+   -2.8772,
+   -2.8772,
+   -2.405,
+   -2.405,
+   -2.405,
+   -0.7365,
+   -0.7365,
+   -0.7365,
+   -0.7365,
+   -0.7365,
+   -0.2644,
+   -0.2644,
+   -0.2644,
+   -0.2644,
+   -0.2644,
+   -0.2004,
+   -0.2004,
+   -0.2004,
+   -0.2004,
+   -0.2004,
+   0.2004,
+   0.2004,
+   0.2004,
+   0.2004,
+   0.2004,
+   0.2644,
+   0.2644,
+   0.2644,
+   0.2644,
+   0.2644,
+   0.7365,
+   0.7365,
+   0.7365,
+   0.7365,
+   0.7365,
+   2.405,
+   2.405,
+   2.405,
+   2.8772,
+   2.8772,
+   2.8772,
+   2.9412,
+   2.9412,
+   2.9412
+  ],
+  "involution X U0 X = U0^-1 with K=1, family-dressed free tick, C route: gR=conj(gL)": 0.07564947460931644,
+  "rest phases (sector sorted) K=1,m=0.2, C route: gR=conj(gL)": [
+   -3.0022,
+   -3.0022,
+   -3.0022,
+   -2.8403,
+   -2.8403,
+   -2.8403,
+   -2.405,
+   -2.405,
+   -2.405,
+   -0.7365,
+   -0.7365,
+   -0.7365,
+   -0.7365,
+   -0.7365,
+   -0.3013,
+   -0.3013,
+   -0.3013,
+   -0.3013,
+   -0.3013,
+   -0.1394,
+   -0.1394,
+   -0.1394,
+   -0.1394,
+   -0.1394,
+   0.1394,
+   0.1394,
+   0.1394,
+   0.1394,
+   0.1394,
+   0.3013,
+   0.3013,
+   0.3013,
+   0.3013,
+   0.3013,
+   0.7365,
+   0.7365,
+   0.7365,
+   0.7365,
+   0.7365,
+   2.405,
+   2.405,
+   2.405,
+   2.8403,
+   2.8403,
+   2.8403,
+   3.0022,
+   3.0022,
+   3.0022
+  ],
+  "involution X U0 X = U0^-1 with K=1, family-dressed free tick, same: gR=gL": 0.45356376278565935,
+  "rest phases (sector sorted) K=1,m=0.2, same: gR=gL": [
+   -3.1157,
+   -3.1157,
+   -3.1157,
+   -2.9537,
+   -2.9537,
+   -2.9537,
+   -0.9138,
+   -0.9138,
+   -0.9138,
+   -0.9138,
+   -0.9138,
+   -0.5138,
+   -0.5138,
+   -0.5138,
+   -0.5138,
+   -0.5138,
+   -0.3741,
+   -0.3741,
+   -0.3741,
+   -0.3741,
+   -0.3741,
+   -0.2121,
+   -0.2121,
+   -0.2121,
+   -0.2121,
+   -0.2121,
+   0.0259,
+   0.0259,
+   0.0259,
+   0.0259,
+   0.0259,
+   0.1879,
+   0.1879,
+   0.1879,
+   0.1879,
+   0.1879,
+   2.2278,
+   2.2278,
+   2.2278,
+   2.6278,
+   2.6278,
+   2.6278,
+   2.7675,
+   2.7675,
+   2.7675,
+   2.9295,
+   2.9295,
+   2.9295
+  ],
+  "tensor T1 (x) M M (reference)": {
+   "sv of crossing": [
+    0.00163,
+    0.33665,
+    5.66173
+   ],
+   "law dev (sigma=sv(W))": 4.1300296516055823e-14,
+   "first-order rest mass op |eigs| in +1 cluster": [
+    0.0016,
+    0.3366,
+    5.6617
+   ]
+  },
+  "thirds-orientation dressing, D=Pf(x)M+Pb(x)Mbar same on both hands (link-block sense)": {
+   "sv of crossing": [
+    0.00163,
+    0.02341,
+    0.33665,
+    5.66173
+   ],
+   "law dev (sigma=sv(W))": 0.033881152511274194,
+   "first-order rest mass op |eigs| in +1 cluster": [
+    0.0234,
+    0.1691,
+    5.6617
+   ]
+  },
+  "thirds-orientation dressing, D_R = T1 image of D_L": {
+   "sv of crossing": [
+    0.00163,
+    0.33665,
+    5.66173
+   ],
+   "law dev (sigma=sv(W))": 0.041542454775308865,
+   "first-order rest mass op |eigs| in +1 cluster": [
+    0.0016,
+    0.1691,
+    0.3366,
+    5.6617
+   ]
+  },
+  "link-blind dressing, C image (M_R = Mbar)": {
+   "sv of crossing": [
+    0.02341,
+    5.66173
+   ],
+   "law dev (sigma=sv(W))": 3.552713678800501e-15,
+   "first-order rest mass op |eigs| in +1 cluster": [
+    0.0234,
+    5.6617
+   ]
+  },
+  "E12 same-copy meeting (link Omega) x dressed copies M M": {
+   "sv of crossing": [
+    0.00067,
+    0.00393,
+    0.13944,
+    0.81274,
+    2.34516,
+    13.66862
+   ],
+   "law dev (sigma=sv(W))": 0.07885653306494016,
+   "first-order rest mass op |eigs| in +1 cluster": [
+    0.0,
+    0.0007,
+    0.0039,
+    0.1394,
+    0.8127,
+    2.3452,
+    13.6686
+   ]
+  },
+  "ordered product H31 H23 H12: unitary dev, det, eigenphases": [
+   3.3306690738754696e-16,
+   "(-1+0j)",
+   [
+    -1.5723828395884702,
+    1.8261489036025904,
+    2.887826589575673
+   ]
+  ],
+  "ordered product: M-independent? |Uf| singular values": [
+   0.9999999999999999,
+   0.9999999999999999,
+   0.9999999999999998
+  ],
+  "eigenphases of H31H23H12 at delta=0.0000": [
+   -1.64409,
+   1.64409,
+   3.14159
+  ],
+  "eigenphases of H31H23H12 at delta=0.2222": [
+   -1.57238,
+   1.82615,
+   2.88783
+  ],
+  "eigenphases of H31H23H12 at delta=0.2094": [
+   -1.57358,
+   1.81281,
+   2.90236
+  ],
+  "eigenphases of H31H23H12 at delta=0.2618": [
+   -1.5708,
+   1.8695,
+   2.84289
+  ],
+  "eigenphases of H31H23H12 at delta=0.5000": [
+   -1.6226,
+   2.18828,
+   2.57592
+  ],
+  "family events in the thirds: free tick V(k=0) eigenphases (24)": [
+   -3.14159,
+   -3.14159,
+   -3.14159,
+   -3.14159,
+   -2.88783,
+   -1.82615,
+   -1.57238,
+   -0.0,
+   -0.0,
+   -0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.57238,
+   1.82615,
+   2.88783,
+   3.14159,
+   3.14159,
+   3.14159,
+   3.14159,
+   3.14159
+  ],
+  "Vnu(k=0,theta_n) eigenphases for the three eigenphases theta_n of H31H23H12": {
+   "-1.57238": [
+    -1.57238,
+    -0.0,
+    -0.0,
+    -0.0,
+    1.57238,
+    3.14159,
+    3.14159,
+    3.14159
+   ],
+   "1.82615": [
+    -3.14159,
+    -3.14159,
+    -3.14159,
+    -1.82615,
+    -0.0,
+    0.0,
+    0.0,
+    1.82615
+   ],
+   "2.88783": [
+    -2.88783,
+    -0.0,
+    -0.0,
+    -0.0,
+    2.88783,
+    3.14159,
+    3.14159,
+    3.14159
+   ]
+  }
+ },
+ "c": {
+  "hand relations of the family factor, delta=2/9, a=0.3": {
+   "T1 route gR=gL^-1": {
+    "involution X0 U X0 = U^-1 (X0=swap(T1)(x)1)": 1.5366164491566369e-15,
+    "C U(k) C^-1 = U(-k), plain C (W=1)": 0.07436019712858374,
+    "C U(k) C^-1 = U(-k), C twisted by R": 1.3839571271152534e-15
+   },
+   "C route gR=conj(gL)": {
+    "involution X0 U X0 = U^-1 (X0=swap(T1)(x)1)": 0.07564947460931644,
+    "C U(k) C^-1 = U(-k), plain C (W=1)": 1.3877787807814457e-15,
+    "C U(k) C^-1 = U(-k), C twisted by R": 0.0743601971285837
+   }
+  },
+  "same, delta=0": {
+   "T1 route gR=gL^-1": {
+    "involution X0 U X0 = U^-1 (X0=swap(T1)(x)1)": 1.2588308695936154e-15,
+    "C U(k) C^-1 = U(-k), plain C (W=1)": 1.3917283301960346e-15,
+    "C U(k) C^-1 = U(-k), C twisted by R": 1.3917283301960346e-15
+   },
+   "C route gR=conj(gL)": {
+    "involution X0 U X0 = U^-1 (X0=swap(T1)(x)1)": 1.4043333874306805e-15,
+    "C U(k) C^-1 = U(-k), plain C (W=1)": 1.3345785898812087e-15,
+    "C U(k) C^-1 = U(-k), C twisted by R": 1.3877787807814457e-15
+   }
+  },
+  "same, delta=pi/2 (P-Pinv i, M(pi/2)=1+i(P-P^-1)/sqrt2)": {
+   "T1 route gR=gL^-1": {
+    "involution X0 U X0 = U^-1 (X0=swap(T1)(x)1)": 1.9673202119229575e-15,
+    "C U(k) C^-1 = U(-k), plain C (W=1)": 0.33021148323718813,
+    "C U(k) C^-1 = U(-k), C twisted by R": 1.2774351028053462e-15
+   },
+   "C route gR=conj(gL)": {
+    "involution X0 U X0 = U^-1 (X0=swap(T1)(x)1)": 0.3359367804480181,
+    "C U(k) C^-1 = U(-k), plain C (W=1)": 1.3345785898812087e-15,
+    "C U(k) C^-1 = U(-k), C twisted by R": 0.3302114832371882
+   }
+  },
+  "scan delta: [delta, T1-route violation of plain C, C-route violation of involution, T1-route violation of twisted C]": [
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.5236,
+    0.16793,
+    0.17084,
+    0.0
+   ],
+   [
+    1.0472,
+    0.2876,
+    0.29258,
+    0.0
+   ],
+   [
+    1.5708,
+    0.33021,
+    0.33594,
+    0.0
+   ],
+   [
+    2.0944,
+    0.2876,
+    0.29258,
+    0.0
+   ],
+   [
+    2.618,
+    0.16793,
+    0.17084,
+    0.0
+   ],
+   [
+    3.1416,
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "flux (Phi_b, Phi_bp) of M": [
+   -0.6666666666666666,
+   0.6666666666666666
+  ],
+  "flux of the T1-transported generator -M (g^-1 = exp(+iaM))": [
+   -0.6666666666666666,
+   0.6666666666666666
+  ],
+  "flux of the C-transported generator -Mbar": [
+   0.6666666666666666,
+   -0.6666666666666666
+  ],
+  "3*delta, -3*delta mod 2pi": [
+   0.6666666666666666,
+   -0.6666666666666666
+  ],
+  "imag parts at rest: VL(0), VR(0), T1, S8, Rev": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "M real iff sin(delta)=0: |Im M| at delta, 0, pi": [
+   0.15584473895603707,
+   0.0,
+   8.659560562354932e-17
+  ],
+  "link 3-cycle: fixed links, P^3=1": [
+   [
+    0,
+    4
+   ],
+   true
+  ],
+  "[P_link,V_L(0)],[P_link,V_R(0)],[P_link,T1]": [
+   0.0,
+   0.0,
+   1.2212453270876722e-15
+  ],
+  "P_link V(k) P_link^-1 versus V(cycled k): deviations (VL,VR; both cycling directions)": [
+   [
+    [
+     "VL",
+     1,
+     0.8137359536487947
+    ],
+    [
+     "VL",
+     -1,
+     1.1451961264054988
+    ],
+    [
+     "VR",
+     1,
+     0.8137359536487948
+    ],
+    [
+     "VR",
+     -1,
+     1.1451961264054988
+    ]
+   ],
+   [
+    [
+     "VL",
+     1,
+     0.8202062952123627
+    ],
+    [
+     "VL",
+     -1,
+     1.5080602590867405
+    ],
+    [
+     "VR",
+     1,
+     0.8202062952123625
+    ],
+    [
+     "VR",
+     -1,
+     1.5080602590867407
+    ]
+   ],
+   [
+    [
+     "VL",
+     1,
+     0.745316600607336
+    ],
+    [
+     "VL",
+     -1,
+     0.9884406598516335
+    ],
+    [
+     "VR",
+     1,
+     0.745316600607336
+    ],
+    [
+     "VR",
+     -1,
+     0.9884406598516335
+    ]
+   ]
+  ],
+  "body diagonal k=(a,a,a): |[P_link,V_L]|,|[P_link,V_R]|": [
+   0.220900832477826,
+   0.22090083247782602
+  ],
+  "P_link V_L(k) P_link^-1 isospectral with V_L(k) (max eigenphase mismatch)": 4.965068306494546e-16,
+  "eigenphases/(2pi/3) of P_link on 8 links": [
+   1.0,
+   -1.0,
+   0.0,
+   1.0,
+   -1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "[Pl(x)1 , X(T1 (x) M M)]": 2.4424906541753444e-15,
+  "spectrum M(delta+2pi*1/3) sorted vs M(delta)": 3.3306690738754696e-16,
+  "spectrum M(delta+2pi*2/3) sorted vs M(delta)": 8.881784197001252e-16,
+  "M_nu = 1 + e^{-i nu}(P+P^-1)/sqrt2 (elapsed phase on both hop directions)": {
+   "singular values": [
+    0.34722,
+    0.34722,
+    2.39977
+   ],
+   "degenerate pair": true
+  },
+  "K = M_nu,R M_nu,L^dag with R backwards": {
+   "singular values": [
+    0.12056,
+    0.12056,
+    5.75888
+   ],
+   "degenerate pair": true
+  },
+  "K = M_nu M_nu^dag (same sense)": {
+   "singular values": [
+    0.12056,
+    0.12056,
+    5.75888
+   ],
+   "degenerate pair": true
+  },
+  "K = M_nu M_nu (both e^{-i nu})": {
+   "singular values": [
+    0.12056,
+    0.12056,
+    5.75888
+   ],
+   "degenerate pair": true
+  },
+  "loop phases of M_nu Phi_b Phi_bp (both = 3 nu: same for both circulations, not a magnetic flux)": [
+   0.6666666666666666,
+   0.6666666666666666
+  ],
+  "Hermitian circulant with delta=nu equals M(delta)": 0.0,
+  "mode rest-frequency ratios nu_n/nu_tau (lambda_n^2)": [
+   0.0002875651505685483,
+   0.05945993704580306,
+   1.0
+  ],
+  "if nu_tau = 2/9 rad per tick, nu_mu, nu_e": [
+   6.390336679301073e-05,
+   0.01321331934351179,
+   0.2222222222222222
+  ],
+  "m <= pi/2 per tick bound: nu=2/9 as fraction of pi/2": 0.14147106052612918,
+  "family-events-in-thirds: T1 VL^fam T1^T = (VR^fam)^-1 dev (R carries Uf fwd/Uf^-1 bwd: flip=False)": 1.0007415106216803e-15,
+  "family-events-in-thirds: T1 VL^fam T1^T = (VR^fam)^-1 dev (R carries Uf fwd/Uf^-1 bwd: flip=True)": 1.0499852171101154,
+  "theta_n (eigenphases of H31 H23 H12 at 2/9)": [
+   -1.5723828395884702,
+   1.8261489036025904,
+   2.887826589575673
+  ],
+  "theta_n ratios, Q of |theta|": [
+   1.1613894896490582,
+   1.581375201046654,
+   0.3392514895309924
+  ]
+ },
+ "d": {
+  "s_alpha on n1+e (matter roots, link 1): (copy, link content after, E8 part unchanged)": {
+   "(0, (1, 0, 0, 0), True)": 16,
+   "(1, (1, 0, 0, 0), True)": 16,
+   "(2, (2, 0, 0, 0), False)": 16,
+   "(3, (0, 0, 0, 0), False)": 16
+  },
+  "E8-part change under s_alpha on n1+e, by copy": {
+   "(0, '(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0))')": 16,
+   "(1, '(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0))')": 16,
+   "(2, '(np.int64(-2), np.int64(-3), np.int64(-4), np.int64(-6), np.int64(-5), np.int64(-4), np.int64(-3), np.int64(-2))')": 16,
+   "(3, '(np.int64(2), np.int64(3), np.int64(4), np.int64(6), np.int64(5), np.int64(4), np.int64(3), np.int64(2))')": 16
+  },
+  "s_alpha on pure E8 roots of M+: (copy, link content after, E8 change)": {
+   "(0, (0, 0, 0, 0), '(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0))')": 16,
+   "(1, (0, 0, 0, 0), '(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0))')": 16,
+   "(2, (1, 0, 0, 0), '(np.int64(-2), np.int64(-3), np.int64(-4), np.int64(-6), np.int64(-5), np.int64(-4), np.int64(-3), np.int64(-2))')": 16,
+   "(3, (-1, 0, 0, 0), '(np.int64(2), np.int64(3), np.int64(4), np.int64(6), np.int64(5), np.int64(4), np.int64(3), np.int64(2))')": 16
+  },
+  "copy-3 roots: D5 weight (member, charges) of the image equals the original": true,
+  "theta orthogonal to the five D5 simple roots": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "M on {c1,c2,c3} and its affine image on {c1,c2,(n1,c4)}: commutator norm": 1.1426750243807293,
+  "[M, S M S] for M embedded; S M S == M ? (dev)": 1.0,
+  "M+SMS (two frames added) eigenvalues": [
+   0.06018,
+   0.92145,
+   1.0,
+   4.01837
+  ],
+  "M compressed to the S-even sector (c1,c2,(c3+c4)/sqrt2): eigenvalues vs lambda_n": [
+   [
+    0.03009,
+    0.46073,
+    2.00919
+   ],
+   [
+    0.04035,
+    0.58021,
+    2.37944
+   ]
+  ],
+  "quotient with the T-phase of the displaced state: spectrum of Dg M Dg^dag vs M (max dev)": 2.220446049250313e-16,
+  "loop product M10 M21 M02 (1->2->3->1) before and after the rephasing (gauge invariant)": [
+   0.6666666666666666,
+   0.6666666666666666
+  ]
+ },
+ "e": {
+  "events-as-crossing: rest phases/m, m=0.05 (unique)": [
+   0.822,
+   1.192,
+   1.55,
+   61.282,
+   61.64,
+   62.01
+  ],
+  "events-as-crossing: rest phases/m, m=0.1 (unique)": [
+   0.822,
+   1.192,
+   1.55,
+   29.866,
+   30.224,
+   30.594
+  ],
+  "predicted r_n = sqrt(1/2 + 2 cos^2(delta+2 pi n/3))": [
+   0.8223272049410856,
+   1.1920269706071602,
+   1.5501127924634706
+  ],
+  "ratios of r_n sorted, Q": [
+   1.4495774473283554,
+   1.3004007716989145,
+   0.3387852970528333
+  ],
+  "crossing K = M-1 singular values": [
+   0.4197880798524627,
+   0.9596500917807922,
+   1.3794381716332547
+  ],
+  "Uf eigenphases": [
+   -1.5723828395884702,
+   1.8261489036025904,
+   2.887826589575673
+  ],
+  "events in the thirds + crossing K=1: rest |phases| (unique), m=0": [
+   0.0,
+   1.5724,
+   1.8261,
+   2.8878,
+   3.1416
+  ],
+  "events in the thirds + crossing K=1: rest |phases| (unique), m=0.2": [
+   0.2,
+   1.5724,
+   1.8209,
+   2.8198,
+   2.9416
+  ],
+  "predicted arccos(cos m cos theta_n), m=0.2": [
+   1.5724,
+   1.8209,
+   2.8198
+  ],
+  "free tick with events in thirds: involution X U0 X vs U0^-1 (dev)": 1.4449569726155179e-15,
+  "events in thirds: cos law with the ACTUAL free phases of the 24-dim L tick (dev)": 1.2123818431320796e-15
+ },
+ "f": {
+  "E12 meeting (T1 iN, Omega+Omega), m=0.1: (rest nu, (omega^2-nu^2)/k^2) for the two mass bands, Dirac would give 1/4": [
+   [
+    0.05,
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     [
+      0.04142135623730934,
+      0.07465745563217141
+     ],
+     [
+      0.04142135623730941,
+      0.0746574556321695
+     ],
+     [
+      0.041421356237309824,
+      0.07465745563216013
+     ],
+     [
+      0.04142135623731006,
+      0.07465745563215735
+     ],
+     [
+      0.24142135623730915,
+      0.42199901922316535
+     ],
+     [
+      0.2414213562373093,
+      0.4219990192231459
+     ],
+     [
+      0.24142135623730937,
+      0.42199901922319866
+     ],
+     [
+      0.24142135623730987,
+      0.421999019223157
+     ]
+    ]
+   ],
+   [
+    0.05,
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     [
+      0.04142135623730934,
+      0.13273865805246896
+     ],
+     [
+      0.04142135623730941,
+      0.13273865805247304
+     ],
+     [
+      0.041421356237309824,
+      0.13273865805245957
+     ],
+     [
+      0.04142135623731006,
+      0.13273865805245316
+     ],
+     [
+      0.24142135623730915,
+      0.36327237042785837
+     ],
+     [
+      0.2414213562373093,
+      0.36327237042792776
+     ],
+     [
+      0.24142135623730937,
+      0.3632723704279361
+     ],
+     [
+      0.24142135623730987,
+      0.3632723704278556
+     ]
+    ]
+   ],
+   [
+    0.1,
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     [
+      0.04142135623730934,
+      0.07842731018884533
+     ],
+     [
+      0.04142135623730941,
+      0.07842731018884691
+     ],
+     [
+      0.041421356237309824,
+      0.07842731018884463
+     ],
+     [
+      0.04142135623731006,
+      0.07842731018884398
+     ],
+     [
+      0.24142135623730915,
+      0.4182287487871541
+     ],
+     [
+      0.2414213562373093,
+      0.4182287487871617
+     ],
+     [
+      0.24142135623730937,
+      0.41822874878717003
+     ],
+     [
+      0.24142135623730987,
+      0.4182287487871569
+     ]
+    ]
+   ],
+   [
+    0.1,
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     [
+      0.04142135623730934,
+      0.13437609264851766
+     ],
+     [
+      0.04142135623730941,
+      0.13437609264851785
+     ],
+     [
+      0.041421356237309824,
+      0.13437609264851688
+     ],
+     [
+      0.04142135623731006,
+      0.1343760926485166
+     ],
+     [
+      0.24142135623730915,
+      0.3613737485560867
+     ],
+     [
+      0.2414213562373093,
+      0.3613737485560847
+     ],
+     [
+      0.24142135623730937,
+      0.36137374855609855
+     ],
+     [
+      0.24142135623730987,
+      0.36137374855608534
+     ]
+    ]
+   ]
+  ],
+  "mass operator eigenvalues in +1 cluster": [
+   -2.41421,
+   -2.41421,
+   -0.41421,
+   -0.41421,
+   -0.0,
+   -0.0,
+   0.41421,
+   0.41421,
+   2.41421,
+   2.41421
+  ],
+  "E12 first order masses are m*(1+sqrt2), m*(sqrt2-1), twice each, and 0 twice": [
+   2.41421,
+   0.41421
+  ]
+ }
+}

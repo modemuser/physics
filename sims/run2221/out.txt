@@ -1,0 +1,131 @@
+====================================================================================================
+A. The four real places of K+ = Q(sqrt2, sqrt5) and the cosines they give
+====================================================================================================
+  id   (s2,s5)=(+1,+1): cos(pi/4)->+0.707107 (  45.0 deg), cos(2pi/5)->+0.309017 (  72.0 deg), phi/2->+0.809017 (  36.0 deg), tetrahedral -0.333333 (109.47 deg)
+  s2   (s2,s5)=(-1,+1): cos(pi/4)->-0.707107 ( 135.0 deg), cos(2pi/5)->+0.309017 (  72.0 deg), phi/2->+0.809017 (  36.0 deg), tetrahedral -0.333333 (109.47 deg)
+  s5   (s2,s5)=(+1,-1): cos(pi/4)->+0.707107 (  45.0 deg), cos(2pi/5)->-0.809017 ( 144.0 deg), phi/2->-0.309017 ( 108.0 deg), tetrahedral -0.333333 (109.47 deg)
+  s25  (s2,s5)=(-1,-1): cos(pi/4)->-0.707107 ( 135.0 deg), cos(2pi/5)->-0.809017 ( 144.0 deg), phi/2->-0.309017 ( 108.0 deg), tetrahedral -0.333333 (109.47 deg)
+  places giving the observer's real cos(pi/4) and cos(2pi/5): ['id'] ok
+  sign of sqrt2 is read off cos(pi/4) alone, sign of sqrt5 off cos(2pi/5) alone: two independent bits;
+  the tetrahedral angle arccos(-1/3) is rational: the same at every place (fixes nothing).
+
+====================================================================================================
+B. Algebraic structure under the twists (equations with rational coefficients)
+====================================================================================================
+  zeta8 = (1 + i) sqrt2/2 ; zeta8^2 = j  zeta8^8 = 1
+  H: U U^+ = 1: ok  det = -1
+  T: U U^+ = 1: ok  det = a*j/2 + a/2
+  S: U U^+ = 1: ok  det = j
+  q(icosian 5-fold): U U^+ = 1: ok  det = 1
+
+  Hopf square h(chi) = (2 Re chi0* chi1, 2 Im chi0* chi1, |chi0|^2 - |chi1|^2); R(U)_kl = tr(s_k U s_l U^+)/2
+    H                  id   unitary True  R(tU)=s(R(U)) True  orthogonal True  det+1 True  equivariant True  tr R = -1           turn  180.0 deg
+    H                  s2   unitary True  R(tU)=s(R(U)) True  orthogonal True  det+1 True  equivariant True  tr R = -1           turn  180.0 deg
+    H                  s5   unitary True  R(tU)=s(R(U)) True  orthogonal True  det+1 True  equivariant True  tr R = -1           turn  180.0 deg
+    H                  s25  unitary True  R(tU)=s(R(U)) True  orthogonal True  det+1 True  equivariant True  tr R = -1           turn  180.0 deg
+    T                  id   unitary True  R(tU)=s(R(U)) True  orthogonal True  det+1 True  equivariant True  tr R = a + 1        turn   45.0 deg
+    T                  s2   unitary True  R(tU)=s(R(U)) True  orthogonal True  det+1 True  equivariant True  tr R = 1 - a        turn  135.0 deg
+    T                  s5   unitary True  R(tU)=s(R(U)) True  orthogonal True  det+1 True  equivariant True  tr R = a + 1        turn   45.0 deg
+    T                  s25  unitary True  R(tU)=s(R(U)) True  orthogonal True  det+1 True  equivariant True  tr R = 1 - a        turn  135.0 deg
+    S                  id   unitary True  R(tU)=s(R(U)) True  orthogonal True  det+1 True  equivariant True  tr R = 1            turn   90.0 deg
+    S                  s2   unitary True  R(tU)=s(R(U)) True  orthogonal True  det+1 True  equivariant True  tr R = 1            turn   90.0 deg
+    S                  s5   unitary True  R(tU)=s(R(U)) True  orthogonal True  det+1 True  equivariant True  tr R = 1            turn   90.0 deg
+    S                  s25  unitary True  R(tU)=s(R(U)) True  orthogonal True  det+1 True  equivariant True  tr R = 1            turn   90.0 deg
+    q(icosian 5-fold)  id   unitary True  R(tU)=s(R(U)) True  orthogonal True  det+1 True  equivariant True  tr R = b/2 + 1/2    turn   72.0 deg
+    q(icosian 5-fold)  s2   unitary True  R(tU)=s(R(U)) True  orthogonal True  det+1 True  equivariant True  tr R = b/2 + 1/2    turn   72.0 deg
+    q(icosian 5-fold)  s5   unitary True  R(tU)=s(R(U)) True  orthogonal True  det+1 True  equivariant True  tr R = 1/2 - b/2    turn  144.0 deg
+    q(icosian 5-fold)  s25  unitary True  R(tU)=s(R(U)) True  orthogonal True  det+1 True  equivariant True  tr R = 1/2 - b/2    turn  144.0 deg
+
+  The twisted eighth turn inside the machine's group:
+    s2(T) == T^5: ok ;  T^5 == T Z (Z = S^2 the half turn): ok ;  S^2 == Z: True
+    s2(H) == -H: ok  (-1 = zeta8^4, the whole turn)
+    scalar eighth turn (1 + J)/sqrt2 (CRY-681): s2 gives -(1+J)/sqrt2: ok
+    So s2 maps {Clifford, T} onto itself (T -> T Z, H -> zeta8^4 H): the generated group is invariant;
+    no similarity realises it: tr T = 1 + zeta8 -> 1 + zeta8^5, |tr|^2 = 2 + sqrt2 -> 2 - sqrt2: a + 2 -> 2 - a
+
+  Bloch table chi chi^+ = (|chi|^2 + h.sigma)/2 (rational identity, so twist-invariant): ok
+
+  Forms of the machine:
+    E8 Cartan: rational entries (fixed by every twist); det = 1; signature (+,-,0) = (8, 0, 0)
+    E9 Cartan: rational entries (fixed by every twist); det = 0; signature (+,-,0) = (8, 0, 1)
+    E10 Cartan: rational entries (fixed by every twist); det = -1; signature (+,-,0) = (9, 1, 0)
+    E12 Cartan: rational entries (fixed by every twist); det = -3; signature (+,-,0) = (11, 1, 0)
+    icosian trace-form weight (6 - 2 phi)/5 (O_0): conjugates 0.552786, 1.447214; totally positive: ok
+    icosian trace-form weight (4 + 2 phi)/5 (O_1): conjugates 1.447214, 0.552786; totally positive: ok
+    quaternion norm over Q(phi): x0^2 + x1^2 + x2^2 + x3^2, coefficients 1: definite at both places.
+    Hilbert form sum |psi_k|^2: rational coefficients; sigma(|z|^2) = |tau z|^2 >= 0 (CRY-2030 C).
+
+  Lorentz boost with cosh = sqrt2, sinh = 1 (the Mercator chart at the CHSH point):
+    id   L^T eta L = eta: True  det 1  L00 = a   orthochronous (L00 >= 1): True
+    s2   L^T eta L = eta: True  det 1  L00 = -a  orthochronous (L00 >= 1): False
+    s5   L^T eta L = eta: True  det 1  L00 = a   orthochronous (L00 >= 1): True
+    s25  L^T eta L = eta: True  det 1  L00 = -a  orthochronous (L00 >= 1): False
+
+  CHSH with E(a, b) = -a.b (CRY-2037):
+    machine CHSH point       id   S = 2*a          = +2.828427  S^2 = 8  |S| > 2: True  settings unit: True
+    machine CHSH point       s2   S = -2*a         = -2.828427  S^2 = 8  |S| > 2: True  settings unit: True
+    machine CHSH point       s5   S = 2*a          = +2.828427  S^2 = 8  |S| > 2: True  settings unit: True
+    machine CHSH point       s25  S = -2*a         = -2.828427  S^2 = 8  |S| > 2: True  settings unit: True
+    a reached generic point  id   S = a + 1        = +2.414214  S^2 = 2*a + 3  |S| > 2: True  settings unit: True
+    a reached generic point  s2   S = 1 - a        = -0.414214  S^2 = 3 - 2*a  |S| > 2: False  settings unit: True
+    a reached generic point  s5   S = a + 1        = +2.414214  S^2 = 2*a + 3  |S| > 2: True  settings unit: True
+    a reached generic point  s25  S = 1 - a        = -0.414214  S^2 = 3 - 2*a  |S| > 2: False  settings unit: True
+
+====================================================================================================
+C. Order: which machine elements change sign under a twist
+====================================================================================================
+  Hinge at the CHSH point: u = omega - alpha = sqrt2/2; alpha omega = 1/8 ; e^{2 phi} = omega/alpha = 2*a + 3 ; (1 + sqrt2)^2 = 2*a + 3
+    element                                                    id       s2       s5      s25   kind
+    Born weight omega = (2 + sqrt2)/4                     +0.8536  +0.1464  +0.8536  +0.1464   totally positive (a norm/square or rational)
+    Born weight (3 + sqrt5)/8                             +0.6545  +0.6545  +0.0955  +0.0955   totally positive (a norm/square or rational)
+    alpha omega (Hinge)                                   +0.1250  +0.1250  +0.1250  +0.1250   totally positive (a norm/square or rational)
+    e^{2 phi} = omega/alpha                               +5.8284  +0.1716  +5.8284  +0.1716   totally positive (a norm/square or rational)
+    icosian weight (6 - 2 phi)/5                          +0.5528  +0.5528  +1.4472  +1.4472   totally positive (a norm/square or rational)
+    cos theta = 2 sqrt(alpha omega) as sqrt2/2            +0.7071  -0.7071  +0.7071  -0.7071   sign depends on the place
+    e^phi = 1 + sqrt2                                     +2.4142  -0.4142  +2.4142  -0.4142   sign depends on the place
+    cosh phi = sqrt2                                      +1.4142  -1.4142  +1.4142  -1.4142   sign depends on the place
+    tr R(T) - 1 = sqrt2 (eighth turn)                     +1.4142  -1.4142  +1.4142  -1.4142   sign depends on the place
+    cos(2 pi/5) = (sqrt5 - 1)/4                           +0.3090  +0.3090  -0.8090  -0.8090   sign depends on the place
+    Re q = phi/2 (icosian five-fold)                      +0.8090  +0.8090  -0.3090  -0.3090   sign depends on the place
+    u2 - u1 with u1 = 1/2, u2 = sqrt2/2 (tanh order)      +0.2071  -1.2071  +0.2071  -1.2071   sign depends on the place
+    (3/8 + sqrt2/4) - 1/2 (Born order, CRY-2030)          +0.2286  -0.4786  +0.2286  -0.4786   sign depends on the place
+  The totally positive ones are exactly those the machine produces as norms |z|^2 or ratios of norms;
+  the place-dependent ones are cosines, square roots taken positive, and differences (orders).
+
+====================================================================================================
+D. Salem turns of E10, E11, E12, E13: does their Lorentzian place reach sqrt2 or sqrt5?
+====================================================================================================
+  E8: charpoly of the Coxeter turn = formula (x^(n-2)(x^3-x-1)+x^3+x^2-1)/(x-1): True
+      factor X**8 + X**7 - X**5 - X**4 - X**3 + X + 1                     ^1  degree  8  cyclotomic
+  E10: charpoly of the Coxeter turn = formula (x^(n-2)(x^3-x-1)+x^3+x^2-1)/(x-1): True
+      factor X**10 + X**9 - X**7 - X**6 - X**5 - X**4 - X**3 + X + 1      ^1  degree 10  Salem  lambda = 1.17628082
+        splits over Q(sqrt d) (so sqrt d in Q(lambda)) for d = 2: False, 5: False, 10: False, 3: False, -1: False, -3: False, -5: False, -2: False
+        discriminant 1332031009 = {36497: 2}
+  E11: charpoly of the Coxeter turn = formula (x^(n-2)(x^3-x-1)+x^3+x^2-1)/(x-1): True
+      factor X + 1                                                        ^1  degree  1  cyclotomic
+      factor X**10 - X**7 - X**5 - X**3 + 1                               ^1  degree 10  Salem  lambda = 1.23039143
+        splits over Q(sqrt d) (so sqrt d in Q(lambda)) for d = 2: False, 5: False, 10: False, 3: False, -1: False, -3: False, -5: False, -2: False
+        discriminant 2932315445 = {5: 1, 61: 2, 397: 2}
+  E12: charpoly of the Coxeter turn = formula (x^(n-2)(x^3-x-1)+x^3+x^2-1)/(x-1): True
+      factor X**2 + X + 1                                                 ^1  degree  2  cyclotomic
+      factor X**10 - X**8 - X**5 - X**2 + 1                               ^1  degree 10  Salem  lambda = 1.26123096
+        splits over Q(sqrt d) (so sqrt d in Q(lambda)) for d = 2: False, 5: False, 10: False, 3: False, -1: False, -3: False, -5: False, -2: False
+        discriminant 6656764921 = {83: 2, 983: 2}
+  E13: charpoly of the Coxeter turn = formula (x^(n-2)(x^3-x-1)+x^3+x^2-1)/(x-1): True
+      factor X + 1                                                        ^1  degree  1  cyclotomic
+      factor X**4 + 1                                                     ^1  degree  4  cyclotomic
+      factor X**8 - X**5 - X**4 - X**3 + 1                                ^1  degree  8  Salem  lambda = 1.28063816
+        splits over Q(sqrt d) (so sqrt d in Q(lambda)) for d = 2: False, 5: False, 10: False, 3: False, -1: False, -3: False, -5: False, -2: False
+        discriminant -11489547 = {3: 1, 19: 2, 103: 2, -1: 1}
+
+  The Lorentzian place, intrinsically: E12 form restricted to each real Coxeter-invariant plane
+    eigenvalue -0.500000-0.866025i  |lambda| = 1.000000: form on the plane Euclidean
+    eigenvalue +1.261231+0.000000i  |lambda| = 1.261231: form on the plane Lorentzian (1,1)
+    eigenvalue +0.645750-0.763549i  |lambda| = 1.000000: form on the plane Euclidean
+    eigenvalue +0.063257-0.997997i  |lambda| = 1.000000: form on the plane Euclidean
+    eigenvalue +0.792876-0.000000i  |lambda| = 0.792876: form on the plane Lorentzian (1,1)
+    eigenvalue -0.775263-0.631638i  |lambda| = 1.000000: form on the plane Euclidean
+    eigenvalue -0.960798-0.277249i  |lambda| = 1.000000: form on the plane Euclidean
+
+====================================================================================================
+FAILURES: none

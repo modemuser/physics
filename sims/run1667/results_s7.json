@@ -1,0 +1,11 @@
+{
+ "s7": {
+  "max |n - stretched analytic 1/(1-a/r)|": 2.4983562696645478e-05,
+  "max |n - flat-net harmonic 1+a/r|": 0.05002498356269669,
+  "n at r=40 (stretched solve / analytic / harmonic)": [
+   1.2500249835626966,
+   1.25,
+   1.2
+  ]
+ }
+}

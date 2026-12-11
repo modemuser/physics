@@ -1,0 +1,18 @@
+B4 RingDown (l = 2 in flat tortoise chart r_*, M = 1)
+========================================================================
+
+Spin s=2 (stalling/absorbing surface): omega*M = 0.3750 - 0.0780 i  (known from memory: 0.3737 - 0.0890 i; errs: 0.35% / 12.36%)
+  Coarse discrete lattice dx=0.30M check: omega*M = 0.3750 - 0.0780 i
+  Late signal (t=65..98) max/ring_peak = 2.500e-02 (no echo)
+
+Spin s=0 (stalling/absorbing surface): omega*M = 0.4725 - 0.0780 i  (known from memory: 0.4836 - 0.0968 i; errs: 2.30% / 19.42%)
+  Coarse discrete lattice dx=0.30M check: omega*M = 0.4725 - 0.0780 i
+  Late signal (t=65..98) max/ring_peak = 1.503e-02 (no echo)
+
+Massless 1D Dirac walk with l=2 barrier (dx=0.20M): omega*M = 0.5375 - 0.0860 i
+
+Reflecting cap at rho_1 = (M/2)*B/(B-2) (R_1 = 2M + 2M/(B(B-2))):
+    B    r_*(R_1)   2*(r*(3M)-r*(R1))   8*ln(B)   measured_dt_echo1   echo1_amp/main
+    30    -11.464        26.156         27.210          30.024             0.8753
+   120    -17.116        37.460         38.300          41.364             0.9328
+  1000    -25.627        54.481         55.262          58.356             0.9133

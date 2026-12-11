@@ -1,0 +1,70 @@
+orbit forward [(1, 0, 0), (1, 0, 1), (0, 0, 1), (0, 1, 1), (0, 1, 0), (1, 1, 0), (1, 0, 0), (1, 0, 1)] period 6: True odd one [0, 1, 2, 0, 1, 2]
+orbit reversed [(1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 1, 1), (0, 0, 1), (1, 0, 1), (1, 0, 0)] odd one [0, 2, 1, 0, 2, 1]
+level sizes of ringQ equal those of the rotor (1334) for K=3,4
+P1 ringQ W0 1 K 2 {'unknowns': 18, 'equations': 26, 'dimension': 3, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringQ W0 1 K 3 {'unknowns': 54, 'equations': 176, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringQ W0 2 K 3 {'unknowns': 222, 'equations': 2143, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringQ W0 1 K 4 {'unknowns': 234, 'equations': 1490, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringQ W0 2 K 4 {'unknowns': 1267, 'equations': 29423, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ring6 W0 1 K 2 {'unknowns': 18, 'equations': 26, 'dimension': 3, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ring6 W0 1 K 3 {'unknowns': 78, 'equations': 182, 'dimension': 17, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 4}
+P1 ring6 W0 2 K 3 {'unknowns': 462, 'equations': 2173, 'dimension': 145, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 4}
+P1 ring6 W0 1 K 4 {'unknowns': 618, 'equations': 3842, 'dimension': 193, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 5}
+P1 ringQrev W0 1 K 2 {'unknowns': 18, 'equations': 26, 'dimension': 3, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringQrev W0 1 K 3 {'unknowns': 54, 'equations': 176, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringQrev W0 2 K 3 {'unknowns': 222, 'equations': 2143, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringQrev W0 1 K 4 {'unknowns': 234, 'equations': 1490, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ring6rev W0 1 K 2 {'unknowns': 18, 'equations': 26, 'dimension': 3, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ring6rev W0 1 K 3 {'unknowns': 78, 'equations': 182, 'dimension': 17, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 4}
+P1 ring6rev W0 2 K 3 {'unknowns': 462, 'equations': 2173, 'dimension': 145, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 4}
+P1 ring6rev W0 1 K 4 {'unknowns': 618, 'equations': 3842, 'dimension': 193, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 5}
+P1 ringQ_never W0 1 K 2 {'unknowns': 18, 'equations': 26, 'dimension': 3, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringQ_never W0 1 K 3 {'unknowns': 78, 'equations': 182, 'dimension': 17, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 4}
+P1 ringQ_never W0 2 K 3 {'unknowns': 462, 'equations': 2173, 'dimension': 145, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 4}
+P1 ringQ_never W0 1 K 4 {'unknowns': 378, 'equations': 3812, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 4}
+P1 ring6_never W0 1 K 2 {'unknowns': 18, 'equations': 26, 'dimension': 3, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ring6_never W0 1 K 3 {'unknowns': 78, 'equations': 182, 'dimension': 17, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 4}
+P1 ring6_never W0 2 K 3 {'unknowns': 462, 'equations': 2173, 'dimension': 145, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 4}
+P1 ring6_never W0 1 K 4 {'unknowns': 618, 'equations': 3842, 'dimension': 193, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 5}
+P1 ringQ_init1 W0 1 K 2 {'unknowns': 14, 'equations': 17, 'dimension': 2, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 2}
+P1 ringQ_init1 W0 1 K 3 {'unknowns': 59, 'equations': 107, 'dimension': 13, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringQ_init1 W0 2 K 3 {'unknowns': 258, 'equations': 691, 'dimension': 81, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringQ_init1 W0 1 K 4 {'unknowns': 224, 'equations': 2147, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringQ_init2 W0 1 K 2 {'unknowns': 14, 'equations': 24, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 2}
+P1 ringQ_init2 W0 1 K 3 {'unknowns': 54, 'equations': 96, 'dimension': 11, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringQ_init2 W0 2 K 3 {'unknowns': 222, 'equations': 559, 'dimension': 67, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringQ_init2 W0 1 K 4 {'unknowns': 254, 'equations': 1716, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringEven W0 1 K 2 {'unknowns': 18, 'equations': 26, 'dimension': 3, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringEven W0 1 K 3 {'unknowns': 54, 'equations': 176, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringEven W0 2 K 3 {'unknowns': 222, 'equations': 2143, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringEven W0 1 K 4 {'unknowns': 378, 'equations': 1508, 'dimension': 115, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 4}
+P1 ringOdd W0 1 K 2 {'unknowns': 14, 'equations': 24, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 2}
+P1 ringOdd W0 1 K 3 {'unknowns': 54, 'equations': 96, 'dimension': 11, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringOdd W0 2 K 3 {'unknowns': 222, 'equations': 559, 'dimension': 67, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringOdd W0 1 K 4 {'unknowns': 174, 'equations': 1706, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringEven_never W0 1 K 2 {'unknowns': 18, 'equations': 26, 'dimension': 3, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringEven_never W0 1 K 3 {'unknowns': 54, 'equations': 176, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringEven_never W0 2 K 3 {'unknowns': 222, 'equations': 2143, 'dimension': 1, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 3}
+P1 ringEven_never W0 1 K 4 {'unknowns': 378, 'equations': 1508, 'dimension': 115, 'seen_below_top': 1, 'square_kept': True, 'classes_at_top': 4}
+Traceback (most recent call last):
+  File "<local-path>", line 83, in <module>
+    rec = {"exact": len(classes(Ds, lambda a, b: a == b)), "axes_turned": len(classes(Ds, cyc)),
+                                                                              ^^^^^^^^^^^^^^^^
+  File "<local-path>", line 75, in classes
+    if eq(Ds[c[0]], Ds[o]): c.append(o); break
+       ^^^^^^^^^^^^^^^^^^^
+  File "<local-path>", line 81, in <lambda>
+    cyc = lambda a, b: any(relabel(a, c) == b for c in range(3))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<local-path>", line 81, in <genexpr>
+    cyc = lambda a, b: any(relabel(a, c) == b for c in range(3))
+                           ^^^^^^^^^^^^^
+  File "<string>", line 39, in relabel
+  File "<local-path>", line 81, in <lambda>
+    cyc = lambda a, b: any(relabel(a, c) == b for c in range(3))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<local-path>", line 81, in <genexpr>
+    cyc = lambda a, b: any(relabel(a, c) == b for c in range(3))
+                           ^^^^^^^^^^^^^
+  File "<string>", line 37, in relabel
+AttributeError: 'int' object has no attribute 'items'

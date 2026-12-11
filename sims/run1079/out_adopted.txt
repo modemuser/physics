@@ -1,0 +1,14 @@
+adopted, axis (0.0, 0.0, 1.0): spin of the body at the start [ 0.     -0.      0.9518]
+step  9: momentum of the body +4.909568e-05, total -7.223496974185e-18; written 0.37733; taken back, box 7.14e-04, bare sites 3.93e+00; body energy 0.32176600; least field 1.98e-03
+step 19: momentum of the body +1.199650e-05, total -8.824389244495e-18; written 0.38715; taken back, box 8.56e-05, bare sites 3.20e+00; body energy 0.32158351; least field 1.98e-03
+step 29: momentum of the body -7.416702e-06, total +6.878754564652e-18; written 0.38786; taken back, box 1.47e-05, bare sites 2.71e+00; body energy 0.32151979; least field 2.00e-03
+step 39: momentum of the body -6.020812e-06, total -9.269928574751e-18; written 0.38507; taken back, box 2.23e-05, bare sites 2.33e+00; body energy 0.32151212; least field 2.00e-03
+step 49: momentum of the body -2.711977e-06, total -6.298536995783e-18; written 0.38156; taken back, box 5.19e-05, bare sites 2.02e+00; body energy 0.32152450; least field 2.00e-03
+step 59: momentum of the body -9.896773e-07, total -4.697221208999e-18; written 0.37863; taken back, box 7.05e-05, bare sites 1.77e+00; body energy 0.32154128; least field 2.00e-03
+step 69: momentum of the body -4.543119e-07, total -1.005131646859e-17; written 0.37673; taken back, box 6.68e-05, bare sites 1.55e+00; body energy 0.32155682; least field 2.00e-03
+step 79: momentum of the body -5.590651e-07, total -3.442236018523e-18; written 0.37588; taken back, box 7.42e-05, bare sites 1.36e+00; body energy 0.32156809; least field 2.00e-03
+momentum: the body gains -5.590651e-07 by the end (at most 5.0898e-05); total changes by at most 3.47e-13 of it
+written per step: mean 0.38888, between 0.29208 and 0.47013
+taken back: through the box mean 2.16e-04 (late steps 6.50e-05); at bare sites mean 2.51e+00
+energy: body changes by at most 3.7856e-04; total 9.908e-06 (2.62e-02 of it); counted at one instant 7.047e-08 (1.86e-04)
+spin at the end [0.     0.     0.9522]

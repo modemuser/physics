@@ -1,0 +1,597 @@
+{
+ "kept_dim": 1,
+ "turned_dim": 7,
+ "rule_of_rho_is_rho": true,
+ "rule_twice_is_identity_on_nodes": true,
+ "on_the_240": {
+  "kept": 2,
+  "turned_round": 126,
+  "paired_to_plus_rho": 56,
+  "paired_to_minus_rho": 56,
+  "other": 0
+ },
+ "E8_times_rho": [
+  -1,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "rho_in_wires": [
+  "1/2",
+  "1/2",
+  "1/2",
+  "1/2",
+  "1/2",
+  "1/2",
+  "1/2",
+  "1/2"
+ ],
+ "pair_is_half_wire_sum_on_roots": true,
+ "rule_in_wires_is_mean_flip": true,
+ "rho_charges_put_in": {
+  "weak": "1/2",
+  "hyper_A": "-1/6",
+  "hyper_B": "-25/6",
+  "electric": "1/3",
+  "electric_B": "-11/3",
+  "colour_1": "-1",
+  "colour_3": "0",
+  "status": "PUT IN (a reading)"
+ },
+ "rho_ceilings": [
+  1,
+  3,
+  3,
+  5,
+  4,
+  3,
+  2,
+  1
+ ],
+ "rho_first_storey": 8,
+ "rho_pairs_with_nodes": [
+  -1,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "roots_blind_to_nodes_1_2_3": 30,
+ "rho_blind_to_nodes_1_2_3": false,
+ "hub_level_kept_count": 24,
+ "hub_level_moves": {
+  "-6->1": 5,
+  "-5->-5": 1,
+  "-5->0": 3,
+  "-5->5": 2,
+  "-4->-1": 10,
+  "-4->4": 5,
+  "-3->-2": 10,
+  "-3->3": 10,
+  "-2->-3": 10,
+  "-2->2": 20,
+  "-1->-4": 10,
+  "-1->1": 15,
+  "-1->6": 5,
+  "0->-5": 3,
+  "0->0": 22,
+  "0->5": 3,
+  "1->-6": 5,
+  "1->-1": 15,
+  "1->4": 10,
+  "2->-2": 20,
+  "2->3": 10,
+  "3->-3": 10,
+  "3->2": 10,
+  "4->-4": 5,
+  "4->1": 10,
+  "5->-5": 2,
+  "5->0": 3,
+  "5->5": 1,
+  "6->-1": 5
+ },
+ "sixteen": [
+  {
+   "name": "nu^c",
+   "root": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "pair_with_rho": 0,
+   "image": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0
+   ],
+   "image_in_sixteen": false,
+   "image_in_mirror_sixteen": true,
+   "image_storey": 6
+  },
+  {
+   "name": "e^c",
+   "root": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "pair_with_rho": 0,
+   "image": [
+    0,
+    0,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    0
+   ],
+   "image_in_sixteen": false,
+   "image_in_mirror_sixteen": true,
+   "image_storey": 6
+  },
+  {
+   "name": "d",
+   "root": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "pair_with_rho": 0,
+   "image": [
+    0,
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    0
+   ],
+   "image_in_sixteen": false,
+   "image_in_mirror_sixteen": true,
+   "image_storey": 6
+  },
+  {
+   "name": "d",
+   "root": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "pair_with_rho": 0,
+   "image": [
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    0
+   ],
+   "image_in_sixteen": false,
+   "image_in_mirror_sixteen": true,
+   "image_storey": 6
+  },
+  {
+   "name": "u",
+   "root": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "pair_with_rho": 1,
+   "image": [
+    1,
+    2,
+    3,
+    4,
+    3,
+    2,
+    2,
+    1
+   ],
+   "image_in_sixteen": false,
+   "image_in_mirror_sixteen": false,
+   "image_storey": 8
+  },
+  {
+   "name": "u",
+   "root": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "pair_with_rho": 1,
+   "image": [
+    1,
+    2,
+    2,
+    4,
+    3,
+    2,
+    2,
+    1
+   ],
+   "image_in_sixteen": false,
+   "image_in_mirror_sixteen": false,
+   "image_storey": 8
+  },
+  {
+   "name": "u^c",
+   "root": [
+    0,
+    1,
+    1,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "pair_with_rho": 1,
+   "image": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    2,
+    2,
+    1
+   ],
+   "image_in_sixteen": false,
+   "image_in_mirror_sixteen": false,
+   "image_storey": 8
+  },
+  {
+   "name": "d^c",
+   "root": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    1,
+    0,
+    0
+   ],
+   "pair_with_rho": 1,
+   "image": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    1
+   ],
+   "image_in_sixteen": false,
+   "image_in_mirror_sixteen": false,
+   "image_storey": 8
+  },
+  {
+   "name": "d",
+   "root": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "pair_with_rho": -1,
+   "image": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -2,
+    -1
+   ],
+   "image_in_sixteen": false,
+   "image_in_mirror_sixteen": false,
+   "image_storey": 8
+  },
+  {
+   "name": "u",
+   "root": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "pair_with_rho": 0,
+   "image": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    0
+   ],
+   "image_in_sixteen": false,
+   "image_in_mirror_sixteen": true,
+   "image_storey": 6
+  },
+  {
+   "name": "u^c",
+   "root": [
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "pair_with_rho": 0,
+   "image": [
+    -1,
+    -1,
+    -1,
+    -2,
+    -1,
+    -1,
+    0,
+    0
+   ],
+   "image_in_sixteen": false,
+   "image_in_mirror_sixteen": true,
+   "image_storey": 6
+  },
+  {
+   "name": "d^c",
+   "root": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    0,
+    0
+   ],
+   "pair_with_rho": 0,
+   "image": [
+    -1,
+    -1,
+    -1,
+    -2,
+    -2,
+    -1,
+    0,
+    0
+   ],
+   "image_in_sixteen": false,
+   "image_in_mirror_sixteen": true,
+   "image_storey": 6
+  },
+  {
+   "name": "u^c",
+   "root": [
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "pair_with_rho": 0,
+   "image": [
+    -1,
+    -1,
+    -2,
+    -2,
+    -1,
+    -1,
+    0,
+    0
+   ],
+   "image_in_sixteen": false,
+   "image_in_mirror_sixteen": true,
+   "image_storey": 6
+  },
+  {
+   "name": "d^c",
+   "root": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    0,
+    0
+   ],
+   "pair_with_rho": 0,
+   "image": [
+    -1,
+    -1,
+    -2,
+    -2,
+    -2,
+    -1,
+    0,
+    0
+   ],
+   "image_in_sixteen": false,
+   "image_in_mirror_sixteen": true,
+   "image_storey": 6
+  },
+  {
+   "name": "e",
+   "root": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "pair_with_rho": 0,
+   "image": [
+    -1,
+    -1,
+    -2,
+    -3,
+    -2,
+    -1,
+    0,
+    0
+   ],
+   "image_in_sixteen": false,
+   "image_in_mirror_sixteen": true,
+   "image_storey": 6
+  },
+  {
+   "name": "nu",
+   "root": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "pair_with_rho": 1,
+   "image": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "image_in_sixteen": false,
+   "image_in_mirror_sixteen": false,
+   "image_storey": 8
+  }
+ ],
+ "sixteen_pair_counts": {
+  "0": 10,
+  "1": 5,
+  "-1": 1
+ },
+ "slab_pair_counts": {
+  "1": {
+   "-2": 0,
+   "-1": 1,
+   "0": 0,
+   "1": 1,
+   "2": 0
+  },
+  "2": {
+   "-2": 0,
+   "-1": 1,
+   "0": 0,
+   "1": 1,
+   "2": 0
+  },
+  "3": {
+   "-2": 0,
+   "-1": 1,
+   "0": 2,
+   "1": 1,
+   "2": 0
+  },
+  "4": {
+   "-2": 0,
+   "-1": 3,
+   "0": 6,
+   "1": 3,
+   "2": 0
+  },
+  "5": {
+   "-2": 0,
+   "-1": 4,
+   "0": 12,
+   "1": 4,
+   "2": 0
+  },
+  "6": {
+   "-2": 0,
+   "-1": 6,
+   "0": 20,
+   "1": 6,
+   "2": 0
+  },
+  "7": {
+   "-2": 0,
+   "-1": 11,
+   "0": 32,
+   "1": 11,
+   "2": 0
+  },
+  "8": {
+   "-2": 1,
+   "-1": 29,
+   "0": 54,
+   "1": 29,
+   "2": 1
+  }
+ }
+}

@@ -1,0 +1,20 @@
+=== Symbolic checks (SymPy) ===
+2x2 J = [[0, -1], [1, 0]]
+2x2 sign check: V == cos(Theta) + J sin(Theta) CONFIRMED (+ sign); - sign FAILS as expected.
+2x2 negative angle (Theta = |theta| in (0, pi)): J flips sign, V == cos(Theta) + J sin(Theta) still holds.
+4x4 symbolic commutant: every T (real or complex) with TV = VT satisfies TJ = JT.
+4x4 degenerate symbolic commutant: TV = VT => TJ = JT still holds (even though V is degenerate).
+
+=== Numerical checks (random orthogonal matrices, invertible & singular V - V^T) ===
+Trial 0 (n=8): |J^2+I|=1.11e-15, |J+J^T|=1.17e-15, |[J,V]|=1.22e-15, |V-(cos+Jsin)|=1.72e-15, |V-(cos-Jsin)|=1.02
+   commutant dim=8, max |[T_real, J]|=8.88e-16, max |[T_cplx, J]|=2.16e-15
+   Hilbert series (n<=2001) 2-norm error: 1.316e-03
+Trial 1 (n=8): |J^2+I|=8.88e-16, |J+J^T|=7.08e-16, |[J,V]|=7.77e-16, |V-(cos+Jsin)|=7.77e-16, |V-(cos-Jsin)|=1.17
+   commutant dim=16, max |[T_real, J]|=1.82e-15, max |[T_cplx, J]|=2.93e-15
+   Hilbert series (n<=2001) 2-norm error: 4.784e-04
+Trial 2 (n=6): |J^2+I|=7.46e-13, |J+J^T|=5.10e-13, |[J,V]|=6.26e-13, |V-(cos+Jsin)|=2.21e-14, |V-(cos-Jsin)|=1.00
+   commutant dim=6, max |[T_real, J]|=2.36e-13, max |[T_cplx, J]|=7.83e-13
+   Hilbert series (n<=2001) 2-norm error: 1.378e-02
+Singular V - V^T (ker dim 2): |[T, J]| on full commutant (dim 4) = 3.11e-15
+
+ALL CLAIM (a) CHECKS PASSED.

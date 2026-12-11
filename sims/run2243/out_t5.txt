@@ -1,0 +1,23 @@
+ring  0 L=15 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01): 12/0.3000 12/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000
+ring  1 L=15 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01): 12/0.3000 12/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000
+ring  2 L=10 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01): 16/0.3000  0/2.8416  0/1.2708  0/1.2708  0/1.2708  0/1.2708  0/1.2708  0/1.2708
+ring  3 L=10 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01): 16/0.3000  0/2.8416  0/1.2708  0/1.2708  0/1.2708  0/1.2708  0/1.2708  0/1.2708
+ring  4 L=15 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01): 12/0.3000 12/0.3000 12/0.3000 12/0.3000 12/0.3000 12/0.3000 12/0.3000 12/0.3000
+ring  5 L=15 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01): 12/0.3000 12/0.3000 12/0.3000 12/0.3000 12/0.3000 12/0.3000 12/0.3000 12/0.3000
+ring  6 L=30 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01): 16/0.3000  0/2.8416  0/1.2708  0/1.2708  0/1.2708  0/1.2708  0/1.2708  0/1.2708
+ring  7 L=30 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01): 16/0.3000  0/2.8416  0/1.2708  0/1.2708  0/1.2708  0/1.2708  0/1.2708  0/1.2708
+ring  8 L= 5 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01): 12/0.3000 12/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000
+ring  9 L= 5 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01): 12/0.3000 12/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000
+ring 10 L=15 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01): 12/0.3000 12/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000
+ring 11 L=15 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01): 12/0.3000 12/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000  8/0.3000
+ring 12 L= 5 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01):  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000
+ring 13 L= 6 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01): 16/0.3000  0/2.8416  0/1.2708  0/1.2708  0/1.2708  0/1.2708  0/1.2708  0/1.2708
+ring 14 L= 6 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01): 16/0.3000  0/2.8416  0/1.2708  0/1.2708  0/1.2708  0/1.2708  0/1.2708  0/1.2708
+ring 15 L= 5 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01):  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000
+ring 16 L=10 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01): 16/0.3000  0/2.8416  0/1.2708  0/1.2708  0/1.2708  0/1.2708  0/1.2708  0/1.2708
+ring 17 L= 5 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01):  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000
+ring 18 L=10 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01): 16/0.3000  0/2.8416  0/1.2708  0/1.2708  0/1.2708  0/1.2708  0/1.2708  0/1.2708
+ring 19 L= 5 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01):  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000
+ring 20 L= 3 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01):  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000
+ring 21 L= 3 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01):  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000  4/0.3000
+ring 22 L= 2 | per class (disp. bands touching 0 at m=0 / smallest |omega| per day at m=0.01):  4/0.3000  4/0.3000  0/0.3000  0/0.3000  0/0.3000  0/0.3000  0/0.3000  0/0.3000

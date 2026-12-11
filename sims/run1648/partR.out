@@ -1,0 +1,12 @@
+{'nu': 0.1, 'rate_over_T': 0.0637, 'M_cube': 0.2432, 'M_ax': 0.4863, 'horizon_r_cube': 0.1216, 'N_min': 1, 'R_min_cube_equalvolume': np.float64(0.4924), 'R_min_over_horizon': np.float64(4.0496), 'R_min_axis': np.float64(0.9847), 'horizon_r_axis': 0.2432}
+{'nu': 0.2, 'rate_over_T': 0.1273, 'M_cube': 0.4863, 'M_ax': 0.9727, 'horizon_r_cube': 0.2432, 'N_min': 1, 'R_min_cube_equalvolume': np.float64(0.4924), 'R_min_over_horizon': np.float64(2.0248), 'R_min_axis': np.float64(0.9847), 'horizon_r_axis': 0.4863}
+{'nu': 0.247, 'rate_over_T': 0.1573, 'M_cube': 0.6007, 'M_ax': 1.2013, 'horizon_r_cube': 0.3003, 'N_min': 1, 'R_min_cube_equalvolume': np.float64(0.4924), 'R_min_over_horizon': np.float64(1.6394), 'R_min_axis': np.float64(0.9847), 'horizon_r_axis': 0.6007}
+{'nu': 0.3, 'rate_over_T': 0.191, 'M_cube': 0.7295, 'M_ax': 1.459, 'horizon_r_cube': 0.3648, 'N_min': 1.8157, 'R_min_cube_equalvolume': 0.5466, 'R_min_over_horizon': 1.4985, 'R_min_axis': 1.0932, 'horizon_r_axis': 0.7295}
+{'nu': 0.5, 'rate_over_T': 0.3183, 'M_cube': 1.2159, 'M_ax': 2.4317, 'horizon_r_cube': 0.6079, 'N_min': 4.8946, 'R_min_cube_equalvolume': 0.7513, 'R_min_over_horizon': 1.2358, 'R_min_axis': 1.5025, 'horizon_r_axis': 1.2159}
+{'nu': 0.7, 'rate_over_T': 0.4456, 'M_cube': 1.7022, 'M_ax': 3.4044, 'horizon_r_cube': 0.8511, 'N_min': 7.9734, 'R_min_cube_equalvolume': 0.9559, 'R_min_over_horizon': 1.1232, 'R_min_axis': 1.9119, 'horizon_r_axis': 1.7022}
+{'nu': 1.0, 'rate_over_T': 0.6366, 'M_cube': 2.4317, 'M_ax': 4.8634, 'horizon_r_cube': 1.2159, 'N_min': 20.3943, 'R_min_cube_equalvolume': 1.3324, 'R_min_over_horizon': 1.0959, 'R_min_axis': 2.6649, 'horizon_r_axis': 2.4317}
+{'nu': 1.2, 'rate_over_T': 0.7639, 'M_cube': 2.9181, 'M_ax': 5.8361, 'horizon_r_cube': 1.459, 'N_min': 31.4733, 'R_min_cube_equalvolume': 1.5421, 'R_min_over_horizon': 1.057, 'R_min_axis': 3.0843, 'horizon_r_axis': 2.9181}
+{'nu': 1.4, 'rate_over_T': 0.8913, 'M_cube': 3.4044, 'M_ax': 6.8088, 'horizon_r_cube': 1.7022, 'N_min': 48.7976, 'R_min_cube_equalvolume': 1.7939, 'R_min_over_horizon': 1.0539, 'R_min_axis': 3.5878, 'horizon_r_axis': 3.4044}
+{'nu': 1.5708, 'rate_over_T': 1.0, 'M_cube': 3.8197, 'M_ax': 7.6394, 'horizon_r_cube': 1.9099, 'N_min': 68.6053, 'R_min_cube_equalvolume': 2.0125, 'R_min_over_horizon': 1.0538, 'R_min_axis': 4.0251, 'horizon_r_axis': 3.8197}
+tail ratios M/(2 rho_V): [0.9846, 0.9887, 0.9896, 0.9862, 0.9868, 0.986] N [ 965 1067 1139 1243 1363 1411]
+fit M_cube = a rho_V + b (N>100): [ 2.01175345 -0.19926112]

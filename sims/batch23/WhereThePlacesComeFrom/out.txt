@@ -1,0 +1,24 @@
+=== H4: WhereThePlacesComeFrom (3D BCC, 1 place/tick, NO WAITS) ===
+  L=33 (absorbing outer shell r_max=15):
+  1) Classical BCC walk density rho_occ(r) ~ A/r: A=0.20357, rel_rms=0.4506
+  2) Coherent Grover amplitude |psi(r)| ~ A/r:    A=0.23548, rel_rms=0.8791
+  3) Coherent Grover prob |psi(r)|^2 (1/r^2):      A=0.05093, rel_rms=1.6249
+
+  r-profile:
+    r= 3.0: rho_occ=0.07110, |psi|=0.09559, |psi|^2=0.02466
+    r= 4.0: rho_occ=0.02679, |psi|=0.02731, |psi|^2=0.00310
+    r= 5.0: rho_occ=0.01345, |psi|=0.01203, |psi|^2=0.00136
+    r= 6.0: rho_occ=0.01650, |psi|=0.00994, |psi|^2=0.00049
+    r= 7.0: rho_occ=0.01441, |psi|=0.00843, |psi|^2=0.00040
+    r= 8.0: rho_occ=0.00941, |psi|=0.00422, |psi|^2=0.00009
+    r= 9.0: rho_occ=0.00669, |psi|=0.00311, |psi|^2=0.00009
+    r=10.0: rho_occ=0.00659, |psi|=0.00306, |psi|^2=0.00006
+    r=11.0: rho_occ=0.00486, |psi|=0.00205, |psi|^2=0.00002
+    r=12.0: rho_occ=0.00339, |psi|=0.00158, |psi|^2=0.00002
+
+  Active mass M_eff vs body meeting rate R_body (with places/link = (1 + meetings)^2):
+    R_body=0.2: M_eff=0.2000, M/R=1.0000, psi^2_sq(r=4)=1.0265, psi^2_lin(r=4)=1.0263
+    R_body=0.4: M_eff=0.4000, M/R=1.0000, psi^2_sq(r=4)=1.0533, psi^2_lin(r=4)=1.0526
+    R_body=0.6: M_eff=0.6000, M/R=1.0000, psi^2_sq(r=4)=1.0805, psi^2_lin(r=4)=1.0790
+    R_body=0.8: M_eff=0.8000, M/R=1.0000, psi^2_sq(r=4)=1.1080, psi^2_lin(r=4)=1.1053
+    R_body=1.0: M_eff=1.0000, M/R=1.0000, psi^2_sq(r=4)=1.1359, psi^2_lin(r=4)=1.1316

@@ -1,0 +1,258 @@
+================ PART 1: COXETER POLYNOMIALS E_1..E_15 & RETURNS N <= 39 ================
+  Connected A_2 = {1, 3}: charpoly = x**2 + x + 1 = Phi_3 (h = 3)
+  E_ 1: Phi_2
+  E_ 2: Phi_2^2
+  E_ 3: Phi_2 * Phi_3
+  E_ 4: Phi_5
+  E_ 5: Phi_2 * Phi_8
+  E_ 6: Phi_3 * Phi_12
+  E_ 7: Phi_2 * Phi_18
+  E_ 8: Phi_30
+  E_ 9: Phi_1^2 * Phi_2 * Phi_3 * Phi_5
+  E_10: 1 * (x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1)
+  E_11: Phi_2 * (x**10 - x**7 - x**5 - x**3 + 1)
+  E_12: Phi_3 * (x**10 - x**8 - x**5 - x**2 + 1)
+  E_13: Phi_2 * Phi_8 * (x**8 - x**5 - x**4 - x**3 + 1)
+  E_14: Phi_5 * (x**10 - x**8 - x**7 + x**5 - x**3 - x**2 + 1)
+  E_15: Phi_2 * Phi_3 * (x**12 - x**11 - x**7 + x**6 - x**5 - x + 1)
+
+  All cyclotomic divisors Phi_m of charpoly(c_N) for N = 1..39:
+    N= 1: Phi_2
+    N= 2: Phi_2^2
+    N= 3: Phi_2 * Phi_3
+    N= 4: Phi_5
+    N= 5: Phi_2 * Phi_8
+    N= 6: Phi_3 * Phi_12
+    N= 7: Phi_2 * Phi_18
+    N= 8: Phi_30
+    N= 9: Phi_1^2 * Phi_2 * Phi_3 * Phi_5
+    N=10: (none: Salem/Lehmer)
+    N=11: Phi_2
+    N=12: Phi_3
+    N=13: Phi_2 * Phi_8
+    N=14: Phi_5
+    N=15: Phi_2 * Phi_3
+    N=16: (none: Salem/Lehmer)
+    N=17: Phi_2
+    N=18: Phi_3 * Phi_12
+    N=19: Phi_2 * Phi_5
+    N=20: (none: Salem/Lehmer)
+    N=21: Phi_2 * Phi_3 * Phi_8
+    N=22: (none: Salem/Lehmer)
+    N=23: Phi_2
+    N=24: Phi_3 * Phi_5
+    N=25: Phi_2 * Phi_18
+    N=26: (none: Salem/Lehmer)
+    N=27: Phi_2 * Phi_3
+    N=28: (none: Salem/Lehmer)
+    N=29: Phi_2 * Phi_5 * Phi_8
+    N=30: Phi_3 * Phi_12
+    N=31: Phi_2
+    N=32: (none: Salem/Lehmer)
+    N=33: Phi_2 * Phi_3
+    N=34: Phi_5
+    N=35: Phi_2
+    N=36: Phi_3
+    N=37: Phi_2 * Phi_8
+    N=38: Phi_30
+    N=39: Phi_2 * Phi_3 * Phi_5
+
+  Returns for k = 1..8 (and A2={1,3}) up to N <= 39:
+  E1 = {1} = A1            (req [2]): N = [1, 2, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39]
+  E2 = {1,2} = A1xA1       (req [2, 2]): N = [2]
+  A2 = {1,3}               (req [3]): N = [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39]
+  E3 = {1,2,3} = A2xA1     (req [2, 3]): N = [3, 9, 15, 21, 27, 33, 39]
+  E4 = A4                  (req [5]): N = [4, 9, 14, 19, 24, 29, 34, 39]
+  E5 = D5                  (req [8]): N = [5, 13, 21, 29, 37]
+  E5 (full: Phi2*Phi8)     (req [2, 8]): N = [5, 13, 21, 29, 37]
+  E6                       (req [12]): N = [6, 18, 30]
+  E6 (full: Phi3*Phi12)    (req [3, 12]): N = [6, 18, 30]
+  E7                       (req [18]): N = [7, 25]
+  E7 (full: Phi2*Phi18)    (req [2, 18]): N = [7, 25]
+  E8                       (req [30]): N = [8, 38]
+
+================ PART 2: LOW-STOREY POCKETS & REPEATED RETURNS (N <= 39) ================
+
+--- (A) E1 = {1} (h = 2, Phi_2) at N = 3, 5, 7, 9, 11, 13, 15 ---
+  E1(prefix={1})_N3                | N= 3 | dim=1 | zero=[1, 3] | rk=0/1 | split_kp1=False | form_split=False | same_sense=True | kappa: SINGULAR (Gk = 0 or rank < dim)
+  E1(prefix={1})_N5                | N= 5 | dim=1 | zero=[1, 3, 4] | rk=0/1 | split_kp1=False | form_split=False | same_sense=True | kappa: SINGULAR (Gk = 0 or rank < dim)
+  E1(prefix={1})_N7                | N= 7 | dim=1 | zero=[1, 3, 4, 6] | rk=0/1 | split_kp1=False | form_split=False | same_sense=True | kappa: SINGULAR (Gk = 0 or rank < dim)
+  E1(prefix={1})_N9                | N= 9 | dim=1 | zero=[1, 3, 4, 6, 8] | rk=0/1 | split_kp1=False | form_split=False | same_sense=True | kappa: SINGULAR (Gk = 0 or rank < dim)
+  E1(prefix={1})_N11               | N=11 | dim=1 | zero=[1, 3, 4, 6, 8, 10] | rk=0/1 | split_kp1=False | form_split=False | same_sense=True | kappa: SINGULAR (Gk = 0 or rank < dim)
+  E1(prefix={1})_N13               | N=13 | dim=1 | zero=[1, 3, 4, 6, 8, 10, 12] | rk=0/1 | split_kp1=False | form_split=False | same_sense=True | kappa: SINGULAR (Gk = 0 or rank < dim)
+  E1(prefix={1})_N15               | N=15 | dim=1 | zero=[1, 3, 4, 6, 8, 10, 12, 14] | rk=0/1 | split_kp1=False | form_split=False | same_sense=True | kappa: SINGULAR (Gk = 0 or rank < dim)
+
+--- (A') Connected A1 = {2} (node 2, zero hub 4) at N = 3, 5, 7, 9, 11, 13, 15 ---
+  A1(node2)_N3                     | N= 3 | dim=1 | zero=[1, 3] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 1 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  A1(node2)_N5                     | N= 5 | dim=1 | zero=[1, 3, 4] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 2 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  A1(node2)_N7                     | N= 7 | dim=1 | zero=[1, 3, 4, 6] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 3 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  A1(node2)_N9                     | N= 9 | dim=1 | zero=[1, 3, 4, 6, 8] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 4 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  A1(node2)_N11                    | N=11 | dim=1 | zero=[1, 3, 4, 6, 8, 10] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 5 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  A1(node2)_N13                    | N=13 | dim=1 | zero=[1, 3, 4, 6, 8, 10, 12] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 6 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  A1(node2)_N15                    | N=15 | dim=1 | zero=[1, 3, 4, 6, 8, 10, 12, 14] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 7 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+
+--- (B) Connected A2 = {1, 3} (h = 3, Phi_3) at N = 6, 9, 12, 15, 18 (+ check N = 3, 5, 8) ---
+  A2({1,3})_check_N5               | N= 5 | dim=0 | zero=[1, 2, 3, 4, 5] | rk=0/0 | split_kp1=True | form_split=True | same_sense=True | kappa: 
+  A2({1,3})_check_N8               | N= 8 | dim=0 | zero=[1, 2, 3, 4, 5, 6, 7, 8] | rk=0/0 | split_kp1=True | form_split=True | same_sense=True | kappa: 
+  A2({1,3})_N6                     | N= 6 | dim=2 | zero=[2, 4] | rk=2/2 | split_kp1=True | form_split=True | same_sense=True | kappa: 2 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  A2({1,3})_N9                     | N= 9 | dim=2 | zero=[2, 4, 7] | rk=2/2 | split_kp1=True | form_split=True | same_sense=True | kappa: 3 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  A2({1,3})_N12                    | N=12 | dim=2 | zero=[2, 4, 7, 10] | rk=2/2 | split_kp1=True | form_split=True | same_sense=True | kappa: 4 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  A2({1,3})_N15                    | N=15 | dim=2 | zero=[2, 4, 7, 10, 13] | rk=2/2 | split_kp1=True | form_split=True | same_sense=True | kappa: 5 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  A2({1,3})_N18                    | N=18 | dim=2 | zero=[2, 4, 7, 10, 13, 16] | rk=2/2 | split_kp1=True | form_split=True | same_sense=True | kappa: 6 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+
+--- (C) E3 = {1, 2, 3} = A2 x A1 ---
+  C1. Phi_3 in E3 at N = 6, 9, 12, 15, 18:
+  E3_Phi3_N6                       | N= 6 | dim=2 | zero=[2, 4] | rk=2/2 | split_kp1=True | form_split=True | same_sense=True | kappa: 2 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E3_Phi3_N9                       | N= 9 | dim=2 | zero=[2, 4, 7] | rk=2/2 | split_kp1=True | form_split=True | same_sense=True | kappa: 3 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E3_Phi3_N12                      | N=12 | dim=2 | zero=[2, 4, 7, 10] | rk=2/2 | split_kp1=True | form_split=True | same_sense=True | kappa: 4 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E3_Phi3_N15                      | N=15 | dim=2 | zero=[2, 4, 7, 10, 13] | rk=2/2 | split_kp1=True | form_split=True | same_sense=True | kappa: 5 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E3_Phi3_N18                      | N=18 | dim=2 | zero=[2, 4, 7, 10, 13, 16] | rk=2/2 | split_kp1=True | form_split=True | same_sense=True | kappa: 6 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  C2. Phi_2 in E3 at N = 5, 7, 9, 11, 13:
+  E3_Phi2_N5                       | N= 5 | dim=1 | zero=[1, 3, 4] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 2 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E3_Phi2_N7                       | N= 7 | dim=1 | zero=[1, 3, 4, 6] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 3 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E3_Phi2_N9                       | N= 9 | dim=1 | zero=[1, 3, 4, 6, 8] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 4 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E3_Phi2_N11                      | N=11 | dim=1 | zero=[1, 3, 4, 6, 8, 10] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 5 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E3_Phi2_N13                      | N=13 | dim=1 | zero=[1, 3, 4, 6, 8, 10, 12] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 6 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  C3. Full E3 (Phi_2 * Phi_3, h = 6) at N = 9, 15, 21, 27, 33, 39:
+  E3_full_N9                       | N= 9 | dim=3 | zero=[4] | rk=3/3 | split_kp1=True | form_split=True | same_sense=True | kappa: 4 (mult 1); 3 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E3_full_N15                      | N=15 | dim=3 | zero=[4, 10] | rk=3/3 | split_kp1=True | form_split=True | same_sense=True | kappa: 7 (mult 1); 5 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E3_full_N21                      | N=21 | dim=3 | zero=[4, 10, 16] | rk=3/3 | split_kp1=True | form_split=True | same_sense=True | kappa: 10 (mult 1); 7 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E3_full_N27                      | N=27 | dim=3 | zero=[4, 10, 16, 22] | rk=3/3 | split_kp1=True | form_split=True | same_sense=True | kappa: 13 (mult 1); 9 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E3_full_N33                      | N=33 | dim=3 | zero=[4, 10, 16, 22, 28] | rk=3/3 | split_kp1=True | form_split=True | same_sense=True | kappa: 16 (mult 1); 11 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E3_full_N39                      | N=39 | dim=3 | zero=[4, 10, 16, 22, 28, 34] | rk=3/3 | split_kp1=True | form_split=True | same_sense=True | kappa: 19 (mult 1); 13 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+
+--- (D) E4 = A4 (Phi_5, h = 5) at N = 9, 14, 19, 24, 29, 34, 39 ---
+  E4_Phi5_N9                       | N= 9 | dim=4 | zero=[5] | rk=4/4 | split_kp1=True | form_split=True | same_sense=True | kappa: roots(kappa**2 - 5*kappa + 5) = {3 - phi, phi + 2} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E4_Phi5_N14                      | N=14 | dim=4 | zero=[5, 10] | rk=4/4 | split_kp1=True | form_split=True | same_sense=True | kappa: roots(kappa**2 - 8*kappa + 11) = {5 - 2*phi, 2*phi + 3} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E4_Phi5_N19                      | N=19 | dim=4 | zero=[5, 10, 15] | rk=4/4 | split_kp1=True | form_split=True | same_sense=True | kappa: roots(kappa**2 - 11*kappa + 19) = {7 - 3*phi, 3*phi + 4} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E4_Phi5_N24                      | N=24 | dim=4 | zero=[5, 10, 15, 20] | rk=4/4 | split_kp1=True | form_split=True | same_sense=True | kappa: roots(kappa**2 - 14*kappa + 29) = {9 - 4*phi, 4*phi + 5} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E4_Phi5_N29                      | N=29 | dim=4 | zero=[5, 10, 15, 20, 25] | rk=4/4 | split_kp1=True | form_split=True | same_sense=True | kappa: roots(kappa**2 - 17*kappa + 41) = {11 - 5*phi, 5*phi + 6} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E4_Phi5_N34                      | N=34 | dim=4 | zero=[5, 10, 15, 20, 25, 30] | rk=4/4 | split_kp1=True | form_split=True | same_sense=True | kappa: roots(kappa**2 - 20*kappa + 55) = {13 - 6*phi, 6*phi + 7} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E4_Phi5_N39                      | N=39 | dim=4 | zero=[5, 10, 15, 20, 25, 30, 35] | rk=4/4 | split_kp1=True | form_split=True | same_sense=True | kappa: roots(kappa**2 - 23*kappa + 71) = {15 - 7*phi, 7*phi + 8} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+
+--- (E) E5 = D5 (Phi_8 and full Phi_2*Phi_8, h = 8) at N = 13, 21, 29, 37 ---
+  E5_Phi8_N13                      | N=13 | dim=4 | zero=[6] | rk=4/4 | split_kp1=True | form_split=True | same_sense=True | kappa: roots(kappa**2 - 6*kappa + 7) = {3 - sqrt(2), sqrt(2) + 3} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E5_full_N13                      | N=13 | dim=5 | zero=[6] | rk=5/5 | split_kp1=True | form_split=True | same_sense=True | kappa: 3 (mult 1); roots(kappa**2 - 6*kappa + 7) = {3 - sqrt(2), sqrt(2) + 3} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E5_Phi8_N21                      | N=21 | dim=4 | zero=[6, 14] | rk=4/4 | split_kp1=True | form_split=True | same_sense=True | kappa: roots(kappa**2 - 10*kappa + 17) = {5 - 2*sqrt(2), 2*sqrt(2) + 5} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E5_full_N21                      | N=21 | dim=5 | zero=[6, 14] | rk=5/5 | split_kp1=True | form_split=True | same_sense=True | kappa: 5 (mult 1); roots(kappa**2 - 10*kappa + 17) = {5 - 2*sqrt(2), 2*sqrt(2) + 5} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E5_Phi8_N29                      | N=29 | dim=4 | zero=[6, 14, 22] | rk=4/4 | split_kp1=True | form_split=True | same_sense=True | kappa: roots(kappa**2 - 14*kappa + 31) = {7 - 3*sqrt(2), 3*sqrt(2) + 7} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E5_full_N29                      | N=29 | dim=5 | zero=[6, 14, 22] | rk=5/5 | split_kp1=True | form_split=True | same_sense=True | kappa: 7 (mult 1); roots(kappa**2 - 14*kappa + 31) = {7 - 3*sqrt(2), 3*sqrt(2) + 7} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E5_Phi8_N37                      | N=37 | dim=4 | zero=[6, 14, 22, 30] | rk=4/4 | split_kp1=True | form_split=True | same_sense=True | kappa: roots(kappa**2 - 18*kappa + 49) = {9 - 4*sqrt(2), 4*sqrt(2) + 9} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E5_full_N37                      | N=37 | dim=5 | zero=[6, 14, 22, 30] | rk=5/5 | split_kp1=True | form_split=True | same_sense=True | kappa: 9 (mult 1); roots(kappa**2 - 18*kappa + 49) = {9 - 4*sqrt(2), 4*sqrt(2) + 9} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E5 Phi_2 alone at N = 7, 9, 11, 13:
+  E5_Phi2_N7                       | N= 7 | dim=1 | zero=[1, 3, 4, 6] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 3/2 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E5_Phi2_N9                       | N= 9 | dim=1 | zero=[1, 3, 4, 6, 8] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 2 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E5_Phi2_N11                      | N=11 | dim=1 | zero=[1, 3, 4, 6, 8, 10] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 5/2 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E5_Phi2_N13                      | N=13 | dim=1 | zero=[1, 3, 4, 6, 8, 10, 12] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 3 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+
+--- (F) E6 (Phi_12 and full Phi_3*Phi_12, h = 12) at N = 18, 30 ---
+  E6_Phi12_N18                     | N=18 | dim=4 | zero=[7] | rk=4/4 | split_kp1=True | form_split=True | same_sense=True | kappa: roots(kappa**2 - 8*kappa + 13) = {4 - sqrt(3), sqrt(3) + 4} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E6_full_N18                      | N=18 | dim=6 | zero=[7] | rk=6/6 | split_kp1=True | form_split=True | same_sense=True | kappa: 3 (mult 2); roots(kappa**2 - 8*kappa + 13) = {4 - sqrt(3), sqrt(3) + 4} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E6_Phi12_N30                     | N=30 | dim=4 | zero=[7, 19] | rk=4/4 | split_kp1=True | form_split=True | same_sense=True | kappa: roots(kappa**2 - 14*kappa + 37) = {7 - 2*sqrt(3), 2*sqrt(3) + 7} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E6_full_N30                      | N=30 | dim=6 | zero=[7, 19] | rk=6/6 | split_kp1=True | form_split=True | same_sense=True | kappa: 5 (mult 2); roots(kappa**2 - 14*kappa + 37) = {7 - 2*sqrt(3), 2*sqrt(3) + 7} (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E6 Phi_3 alone at N = 9, 12, 15, 18:
+  E6_Phi3_N9                       | N= 9 | dim=2 | zero=[2, 4, 7] | rk=2/2 | split_kp1=True | form_split=True | same_sense=True | kappa: 3/2 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E6_Phi3_N12                      | N=12 | dim=2 | zero=[2, 4, 7, 10] | rk=2/2 | split_kp1=True | form_split=True | same_sense=True | kappa: 2 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E6_Phi3_N15                      | N=15 | dim=2 | zero=[2, 4, 7, 10, 13] | rk=2/2 | split_kp1=True | form_split=True | same_sense=True | kappa: 5/2 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E6_Phi3_N18                      | N=18 | dim=2 | zero=[2, 4, 7, 10, 13, 16] | rk=2/2 | split_kp1=True | form_split=True | same_sense=True | kappa: 3 (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+
+--- (G) E7 (Phi_18 and full Phi_2*Phi_18, h = 18) at N = 25 ---
+  E7_Phi18_N25                     | N=25 | dim=6 | zero=[8] | rk=6/6 | split_kp1=True | form_split=True | same_sense=True | kappa: roots(kappa**3 - 15*kappa**2 + 63*kappa - 73) (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E7_full_N25                      | N=25 | dim=7 | zero=[8] | rk=7/7 | split_kp1=True | form_split=True | same_sense=True | kappa: 4 (mult 1); roots(kappa**3 - 15*kappa**2 + 63*kappa - 73) (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E7 Phi_2 alone at N = 9, 11, 13:
+  E7_Phi2_N9                       | N= 9 | dim=1 | zero=[1, 3, 4, 6, 8] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 4/3 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E7_Phi2_N11                      | N=11 | dim=1 | zero=[1, 3, 4, 6, 8, 10] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 5/3 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+  E7_Phi2_N13                      | N=13 | dim=1 | zero=[1, 3, 4, 6, 8, 10, 12] | rk=1/1 | split_kp1=True | form_split=True | same_sense=True | kappa: 2 (mult 1)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+
+--- (H) E8 (Phi_30, h = 30) at N = 38 ---
+  E8_Phi30_N38                     | N=38 | dim=8 | zero=[9] | rk=8/8 | split_kp1=True | form_split=True | same_sense=True | kappa: roots(kappa**4 - 34*kappa**3 + 336*kappa**2 - 1294*kappa + 1711) = (3*phi + 7 +- sqrt(132*phi + 84)/2), (10 - 3*phi +- sqrt(216 - 132*phi)/2) (mult 2)
+     -> exact formula check (kappa_m(j) = 1 + j*h*u_end^2/(2 sin^2)): True
+
+--- (I) Bonus check: E9 (k=9) has Phi_1^2 Phi_2 Phi_3 Phi_5; what happens to Phi_5 at N = 39? ---
+  E9_Phi5_check_N39                | N=39 | dim=4 | zero=[5, 10, 15, 20, 25, 30, 35] | rk=4/4 | split_kp1=True | form_split=True | same_sense=True | kappa: roots(5*kappa**2 - 40*kappa + 71) = {23/5 - 6*phi/5, 6*phi/5 + 17/5} (mult 2)
+
+================ PART 3: SUMMARY TABLE (E_1 up to E_39) ================
+  E1={1}     | h=2  | j=1..19   | N=3,5,..,39 (1+2j) | split=NO (breaks: u_1=0, cuts at {1,3,4})  | kappa=undefined on {1}; on A1={2} at N=3+2j': 1+j' (2,3,4,.. for N=5,7,9,..)
+  E2={1,2}   | h=2  | j=-       | N=none (3<=N<=39)  | split=NO (Phi_2^2 absent for N>=3)         | kappa=none
+  A2={1,3}   | h=3  | j=j'=1..12 | N=6,9,..,39 (3+3j') | split=on {2,4} (not node 3)                | kappa=1 + j' (2, 3, 4, 5, 6, ... at N=6,9,12,15,18,...)
+  E3=A2xA1   | h=6  | j=1       | N=9                | split=YES (zero node 4)                    | kappa=Phi_3: 3; Phi_2: 4
+  E3=A2xA1   | h=6  | j=2       | N=15               | split=YES (zero node 4)                    | kappa=Phi_3: 5; Phi_2: 7
+  E3=A2xA1   | h=6  | j=3       | N=21               | split=YES (zero node 4)                    | kappa=Phi_3: 7; Phi_2: 10
+  E3=A2xA1   | h=6  | j=4       | N=27               | split=YES (zero node 4)                    | kappa=Phi_3: 9; Phi_2: 13
+  E3=A2xA1   | h=6  | j=5       | N=33               | split=YES (zero node 4)                    | kappa=Phi_3: 11; Phi_2: 16
+  E3=A2xA1   | h=6  | j=6       | N=39               | split=YES (zero node 4)                    | kappa=Phi_3: 13; Phi_2: 19
+  E4=A4      | h=5  | j=1       | N=9                | split=YES (zero node 5)                    | kappa=1*phi + 2 (m=1,4), 3 - 1*phi (m=2,3)  [k^2 - 5k + 5 = 0]
+  E4=A4      | h=5  | j=2       | N=14               | split=YES (zero node 5)                    | kappa=2*phi + 3 (m=1,4), 5 - 2*phi (m=2,3)  [k^2 - 8k + 11 = 0]
+  E4=A4      | h=5  | j=3       | N=19               | split=YES (zero node 5)                    | kappa=3*phi + 4 (m=1,4), 7 - 3*phi (m=2,3)  [k^2 - 11k + 19 = 0]
+  E4=A4      | h=5  | j=4       | N=24               | split=YES (zero node 5)                    | kappa=4*phi + 5 (m=1,4), 9 - 4*phi (m=2,3)  [k^2 - 14k + 29 = 0]
+  E4=A4      | h=5  | j=5       | N=29               | split=YES (zero node 5)                    | kappa=5*phi + 6 (m=1,4), 11 - 5*phi (m=2,3)  [k^2 - 17k + 41 = 0]
+  E4=A4      | h=5  | j=6       | N=34               | split=YES (zero node 5)                    | kappa=6*phi + 7 (m=1,4), 13 - 6*phi (m=2,3)  [k^2 - 20k + 55 = 0]
+  E4=A4      | h=5  | j=7       | N=39               | split=YES (zero node 5)                    | kappa=7*phi + 8 (m=1,4), 15 - 7*phi (m=2,3)  [k^2 - 23k + 71 = 0]
+  E5=D5      | h=8  | j=1       | N=13               | split=YES (zero node 6)                    | kappa=Phi_8: 3 +- 1*sqrt(2); Phi_2: 3
+  E5=D5      | h=8  | j=2       | N=21               | split=YES (zero node 6)                    | kappa=Phi_8: 5 +- 2*sqrt(2); Phi_2: 5
+  E5=D5      | h=8  | j=3       | N=29               | split=YES (zero node 6)                    | kappa=Phi_8: 7 +- 3*sqrt(2); Phi_2: 7
+  E5=D5      | h=8  | j=4       | N=37               | split=YES (zero node 6)                    | kappa=Phi_8: 9 +- 4*sqrt(2); Phi_2: 9
+  E6         | h=12 | j=1       | N=18               | split=YES (zero node 7)                    | kappa=Phi_12: 4 +- 1*sqrt(3); Phi_3: 3
+  E6         | h=12 | j=2       | N=30               | split=YES (zero node 7)                    | kappa=Phi_12: 7 +- 2*sqrt(3); Phi_3: 5
+  E7         | h=18 | j=1       | N=25               | split=YES (zero node 8)                    | kappa=Phi_18: 5 + 4 cos(2*pi*m/18) [k^3-15k^2+63k-73=0]; Phi_2: 4
+  E8         | h=30 | j=1       | N=38               | split=YES (zero node 9)                    | kappa=Phi_30: 3*phi+7 +- phi^2*sqrt(3*(phi+2)) (m=1,11), 10-3*phi +- phi^-2*sqrt(3*(3-phi)) (m=7,13)

@@ -1,0 +1,84 @@
+{
+ "E1": {
+  "joined": [],
+  "roots": 2,
+  "weyl_order": 2
+ },
+ "E2": {
+  "joined": [],
+  "roots": 4,
+  "weyl_order": 4
+ },
+ "E3": {
+  "cosets": 3,
+  "rank12": 4,
+  "ranks_frames": [
+   3,
+   3,
+   3
+  ]
+ },
+ "E4": {
+  "joined": [
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    2,
+    4
+   ]
+  ],
+  "roots": 20,
+  "weyl_order": 120
+ },
+ "by_hand": {
+  "c1": -2,
+  "c2": -3,
+  "gram": [
+   [
+    30,
+    26,
+    17,
+    21
+   ],
+   [
+    26,
+    30,
+    21,
+    17
+   ],
+   [
+    17,
+    21,
+    30,
+    26
+   ],
+   [
+    21,
+    17,
+    26,
+    30
+   ]
+  ],
+  "formula_ok": true
+ },
+ "frames": {
+  "distinct": 91,
+  "rank_Axy": 3,
+  "perp": 60,
+  "onlyx": 0,
+  "onlyy": 0
+ },
+ "reading": {
+  "rest": 56,
+  "space": 48,
+  "time": 132,
+  "zero": 4
+ },
+ "orientations": 1
+}

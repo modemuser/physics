@@ -1,0 +1,3 @@
+'Physics.Attach.Batch28.OnlyFiveIsKept.W_fixed_eq_smul_bDay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.OnlyFiveIsKept.only_five_is_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.OnlyFiveIsKept.only_five_is_kept_all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,81 @@
+=== A4: Zamolodchikov's eight masses against the five ===
+Eigenvalues of E8 Cartan matrix (sorted): [0.010956209263453327, 0.5137103490452115, 1.1865267138483997, 1.5841766183644814, 2.415823381635519, 2.8134732861516003, 3.4862896509547885, 3.9890437907365466]
+2 - 2 cos(m pi / 30): [0.010956209263453327, 0.5137103490452115, 1.1865267138483997, 1.5841766183644814, 2.415823381635519, 2.8134732861516003, 3.4862896509547885, 3.9890437907365466]
+
+PF vector entries by Bourbaki node (1..8), normalized so min = 1:
+  node 1: 1.618033988750
+  node 2: 2.404867172372
+  node 3: 3.218340458524
+  node 4: 4.783386116753
+  node 5: 3.891156823327
+  node 6: 2.956295201468
+  node 7: 1.989043790737
+  node 8: 1.000000000000
+Sorted Zamolodchikov ratios: [1.0, 1.6180339887, 1.9890437907, 2.4048671724, 2.9562952015, 3.2183404585, 3.8911568233, 4.7833861168]
+
+Exact Q(sqrt(5)) check for the 8 Zamolodchikov ratios:
+Verified exact trig PF vector (normalized to node 8 = 1):
+  node 1: 1.618033988750  expr = 1/2 + sqrt(5)/2
+  node 2: 2.404867172372  expr = sqrt(50 - 10*sqrt(5))/8 + sqrt(3)/2 + 3*sqrt(10 - 2*sqrt(5))/8
+  node 3: 3.218340458524  expr = sqrt(10 - 2*sqrt(5))/8 + sqrt(50 - 10*sqrt(5))/8 + sqrt(15)/4 + 3*sqrt(3)/4
+  node 4: 4.783386116753  expr = 1 + sqrt(5)/2 + sqrt(150 - 30*sqrt(5))/8 + 3*sqrt(30 - 6*sqrt(5))/8
+  node 5: 3.891156823327  expr = sqrt(3)/4 + sqrt(15)/4 + sqrt(10 - 2*sqrt(5))/2 + sqrt(50 - 10*sqrt(5))/4
+  node 6: 2.956295201468  expr = sqrt(30 - 6*sqrt(5))/8 + sqrt(5)/4 + 3/4 + sqrt(150 - 30*sqrt(5))/8
+  node 7: 1.989043790737  expr = sqrt(3)/4 + sqrt(10 - 2*sqrt(5))/4 + sqrt(15)/4
+  node 8: 1.000000000000  expr = 1
+
+Minimal polynomials over Q of the 8 sorted Zamolodchikov ratios (from sympy):
+  m_1 = 1.000000000000  deg(Q)=1  minpoly = x - 1
+  m_2 = 1.618033988750  deg(Q)=2  minpoly = x**2 - x - 1
+  m_3 = 1.989043790737  deg(Q)=8  minpoly = x**8 - 7*x**6 + 14*x**4 - 8*x**2 + 1
+  m_4 = 2.404867172372  deg(Q)=8  minpoly = x**8 - 8*x**6 + 14*x**4 - 7*x**2 + 1
+  m_5 = 2.956295201468  deg(Q)=4  minpoly = x**4 - 3*x**3 - x**2 + 3*x + 1
+  m_6 = 3.218340458524  deg(Q)=8  minpoly = x**8 - 13*x**6 + 29*x**4 - 17*x**2 + 1
+  m_7 = 3.891156823327  deg(Q)=8  minpoly = x**8 - 17*x**6 + 29*x**4 - 13*x**2 + 1
+  m_8 = 4.783386116753  deg(Q)=4  minpoly = x**4 - 4*x**3 - 4*x**2 + x + 1
+
+CRY-568 M^2 eigenvalues: [0.85134162, 2.2288413, 3.36815876, 4.9236373, 7.44045445, 8.81795412, 12.89024981, 19.47936264]
+sqrt(eigenvalues) normalized by min: [1.0, 1.61803399, 1.98904379, 2.40486717, 2.9562952, 3.21834046, 3.89115682, 4.78338612]
+
+-- Products of v_PF (unit C-norm, simple-root coords) with the 5 chi, b, and ring projections --
+  <v_PF, chi_1>_C = -0.4432266908
+  <v_PF, chi_2>_C = -0.2379089112
+  <v_PF, chi_3>_C = -0.0596405865
+  <v_PF, chi_4>_C = -0.8654396234
+  <v_PF, chi_5>_C = -0.6430277128
+  <v_PF, b>_C = 2.2492435247  (note: b/|b| product = 0.4106538053)
+  ||P1 (period 1) v_PF||_C^2 = 0.1686365478 (norm = 0.4106538053)
+  ||P2 (period 2) v_PF||_C^2 = 0.1497901985 (norm = 0.3870273873)
+  ||P3 (period 3) v_PF||_C^2 = 0.2743146101 (norm = 0.5237505228)
+  ||P5 (period 5) v_PF||_C^2 = 0.4072586435 (norm = 0.6381681938)
+
+-- Same for C^{-1} v_PF (Dynkin-label PF, unit C-norm) --
+  <C^-1 v_PF, chi_1>_C = -0.4432266908
+  <C^-1 v_PF, chi_2>_C = -0.2379089112
+  <C^-1 v_PF, chi_3>_C = -0.0596405865
+  <C^-1 v_PF, chi_4>_C = -0.8654396234
+  <C^-1 v_PF, chi_5>_C = -0.6430277128
+  <C^-1 v_PF, b>_C = 2.2492435247  (b/|b| = 0.4106538053)
+  ||P1 (C^-1 v_PF)||_C^2 = 0.1686365478
+  ||P2 (C^-1 v_PF)||_C^2 = 0.1497901985
+  ||P3 (C^-1 v_PF)||_C^2 = 0.2743146101
+  ||P5 (C^-1 v_PF)||_C^2 = 0.4072586435
+
+-- Exact products of THETA = (2,3,4,6,5,4,3,2) with chi_k, b, and ring projections --
+  THETA TL kind: Qbar places: ('1', 3, 1) f(THETA) = 1
+  [<THETA, chi_k>]: [0, 0, 0, -1, 0]
+  ||P_j THETA||^2: {'P1': Fraction(1, 30), 'P2': Fraction(1, 2), 'P3': Fraction(2, 3), 'P5': Fraction(4, 5)}
+  Exact C^{-1} THETA (if marks are Dynkin labels): [Fraction(191, 1), Fraction(284, 1), Fraction(380, 1), Fraction(565, 1), Fraction(460, 1), Fraction(350, 1), Fraction(236, 1), Fraction(119, 1)]
+  <C^{-1} THETA, chi_k> = sum_i THETA_i * (chi_k)_i: [-45, -24, -6, -90, -66]
+  <C^{-1} THETA, b> = 231
+
+-- W-eigenvalue spectrum of v_PF (exact mode weights) --
+  ||P5 (k=1,4, freq 1/5) v_PF||_C^2 = 0.2955370949
+  ||P5 (k=2,3, freq 2/5) v_PF||_C^2 = 0.1117215486
+
+-- Ring-of-five golden ratios (exact Q(sqrt(5))) vs Zamolodchikov's 8 ratios --
+  e^c, u^c, Q (|f|=6,4,1): a_{5,1}/a_{5,2} = 1
+  d^c, L (|f|=2,3):        a_max/a_min = sqrt(5)/2 + 3/2 = 2.618033988750085 (not among 8 Zamolodchikov ratios; sqrt = 1.6180339887498576 = phi)
+  movers (f=0):            a_max/a_min = sqrt(sqrt(5) + 5)/sqrt(5 - sqrt(5)) = 1.6180339887498576 (exact match to Zamolodchikov m_2/m_1 = phi!)
+  Compare Zamolodchikov m_2/m_1 = 1.6180339887498576
+  Since m_3..m_8 have degree 4 or 8 over Q (not degree 2), NONE of m_3..m_8 belongs to Q(sqrt(5)).

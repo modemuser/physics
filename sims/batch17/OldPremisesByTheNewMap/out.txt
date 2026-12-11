@@ -1,0 +1,17 @@
+=== B13: OldPremisesByTheNewMap (deciding small checks) ===
+
+1. MARK check: reversible tick (sum f = 0, T(-r) = -T(r)) vs append-only record monotonicity:
+  sum(f over 240 roots) = 0, g(-r) = -g(r) everywhere = True, bit-count monotone = True
+  Note B1 showed a static 1/(pi rho) potential requires 0->1 marking (rate q), whereas reversible swapping yields M = 0.
+
+2. U1 check: uniform 240-root background plain (19/40) vs g^2 (1/2) & ring sum:
+  Single-tick plain bit share = 114/240 = 19/40 (u=-1/20), mean(g^2) = 120/240 = 1/2
+
+3. RACE check: E8 120 projective lines, pairwise orthogonality, and Gleason rank-1 contradiction:
+  120 lines verified; orthogonal neighbors per line = {63} (matches 63 in CRY-635/893)
+
+4. SCALE check: BCC Watson constant G_0 and CRY-582 scaling G = 24 / (pi^2 (3 G_0 - 1)):
+  Watson BCC G_0 = Gamma(1/4)^4/(4 pi^3) = 1.3932039297; CRY-582 G = 0.7647815421 (vs 0.7648)
+
+5. U13 check: dM = T_H dS identity with T_H = 1/(8 pi M) & S = 4 pi M^2:
+  T_H * dS/dM - 1 = 0 (T_H put in)

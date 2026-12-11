@@ -1,0 +1,21 @@
+=== T3: OneTurnIsThePeriod ===
+tanh(phi + i*pi) - tanh(phi) = 0
+cosh(phi + i*pi) + cosh(phi) = 0
+sech(phi + i*pi) + sech(phi) = 0
+exp(-2(phi + i*pi)) - exp(-2*phi) = 0
+exp(-4(phi + i*pi/2)) - exp(-4*phi) = 0
+max_err |t(phi + i*pi) - t(phi) - 8*pi*i*M| (Re>0): 4.263e-14
+max_err |t(phi + i*pi/2) - t(phi) - 4*pi*i*M| (Re>0): 2.132e-14
+max_err |sech(phi)+i*tanh(phi) - i*(e^phi-i)/(e^phi+i)|: 4.003e-16
+
+Fourier mode ratios under phi -> phi + i*pi (theta -> pi - theta):
+  n=1: cos(n theta')/cos(n theta) = -1.000000+1.32e-16j, sin(n theta')/sin(n theta) = +1.000000+1.82e-16j
+  n=2: cos(n theta')/cos(n theta) = +1.000000-7.72e-16j, sin(n theta')/sin(n theta) = -1.000000+4.59e-17j
+  n=3: cos(n theta')/cos(n theta) = -1.000000+3.35e-16j, sin(n theta')/sin(n theta) = +1.000000-2.87e-16j
+  n=4: cos(n theta')/cos(n theta) = +1.000000-6.86e-17j, sin(n theta')/sin(n theta) = -1.000000+7.22e-16j
+
+Converse counterexample H(t) = exp(-t/(4M)) near phi -> 0+ (theta -> 0):
+  phi=0.500: t/M=    1.3961, exp(-t/(4M))=7.053688e-01
+  phi=0.100: t/M=   -7.4858, exp(-t/(4M))=6.497639e+00
+  phi=0.020: t/M=  -30.9843, exp(-t/(4M))=2.312453e+03
+  phi=0.005: t/M= -108.8073, exp(-t/(4M))=6.510397e+11

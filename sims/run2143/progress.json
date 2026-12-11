@@ -1,0 +1,872 @@
+{
+ "stages": [
+  {
+   "arm": "basic",
+   "stage": "pair map",
+   "secs": 0.1,
+   "info": "involution True; W commutes True; well defined on chronons True; Q2 = run 2142 'plus' True",
+   "at": "18:23:57"
+  },
+  {
+   "arm": "basic",
+   "stage": "reversible, W",
+   "secs": 0.5,
+   "info": "Q2: back True, thirds invol True, W out True; SQ3a: back True, thirds invol True, W out True; SQ3b: back True, thirds invol True, W out True; TRI123: back True, thirds invol True, W out True; TRI132: back True, thirds invol True, W out True; TRI123B: back True, thirds invol True, W out True; TRI132B: back True, thirds invol True, W out True; BCC3: back True, thirds invol True, W out True; BCC3m: back True, thirds invol True, W out True; BCC4c: back True, thirds invol True, W out True; BCC4cm: back True, thirds invol True, W out True; BCC4p: back True, thirds invol True, W out True; BCC4pm: back True, thirds invol True, W out True",
+   "at": "18:23:58"
+  },
+  {
+   "arm": "basic",
+   "stage": "freeze Q2",
+   "secs": 0.8,
+   "info": "L=16: late 0.239 changes a pixel a tick, ever 1.00, roots [162, 155, 157]; L=32: late 0.237 changes a pixel a tick, ever 1.00, roots [237, 234, 234]; L=64: late 0.237 changes a pixel a tick, ever 1.00, roots [240, 240, 240]",
+   "at": "18:23:58"
+  },
+  {
+   "arm": "basic",
+   "stage": "freeze SQ3a",
+   "secs": 1.4,
+   "info": "L=16: late 0.510 changes a pixel a tick, ever 1.00, roots [157, 157, 156]; L=32: late 0.512 changes a pixel a tick, ever 1.00, roots [236, 239, 237]; L=64: late 0.511 changes a pixel a tick, ever 1.00, roots [240, 240, 240]",
+   "at": "18:23:59"
+  },
+  {
+   "arm": "basic",
+   "stage": "freeze SQ3b",
+   "secs": 2.0,
+   "info": "L=16: late 0.512 changes a pixel a tick, ever 1.00, roots [144, 160, 155]; L=32: late 0.513 changes a pixel a tick, ever 1.00, roots [237, 237, 238]; L=64: late 0.510 changes a pixel a tick, ever 1.00, roots [240, 240, 240]",
+   "at": "18:23:59"
+  },
+  {
+   "arm": "basic",
+   "stage": "freeze TRI123",
+   "secs": 2.6,
+   "info": "L=16: late 0.558 changes a pixel a tick, ever 1.00, roots [163, 157, 162]; L=32: late 0.554 changes a pixel a tick, ever 1.00, roots [236, 240, 239]; L=64: late 0.554 changes a pixel a tick, ever 1.00, roots [240, 240, 240]",
+   "at": "18:24:00"
+  },
+  {
+   "arm": "basic",
+   "stage": "freeze TRI132",
+   "secs": 3.2,
+   "info": "L=16: late 0.554 changes a pixel a tick, ever 1.00, roots [150, 156, 159]; L=32: late 0.555 changes a pixel a tick, ever 1.00, roots [238, 236, 233]; L=64: late 0.553 changes a pixel a tick, ever 1.00, roots [240, 240, 240]",
+   "at": "18:24:01"
+  },
+  {
+   "arm": "basic",
+   "stage": "freeze TRI123B",
+   "secs": 3.8,
+   "info": "L=16: late 0.555 changes a pixel a tick, ever 1.00, roots [167, 152, 160]; L=32: late 0.553 changes a pixel a tick, ever 1.00, roots [237, 234, 239]; L=64: late 0.554 changes a pixel a tick, ever 1.00, roots [240, 240, 240]",
+   "at": "18:24:01"
+  },
+  {
+   "arm": "basic",
+   "stage": "freeze TRI132B",
+   "secs": 4.5,
+   "info": "L=16: late 0.555 changes a pixel a tick, ever 1.00, roots [158, 153, 161]; L=32: late 0.555 changes a pixel a tick, ever 1.00, roots [236, 239, 236]; L=64: late 0.554 changes a pixel a tick, ever 1.00, roots [240, 240, 240]",
+   "at": "18:24:02"
+  },
+  {
+   "arm": "basic",
+   "stage": "freeze BCC3",
+   "secs": 5.8,
+   "info": "L=8: late 0.424 changes a pixel a tick, ever 1.00, roots [238, 237, 235]; L=12: late 0.424 changes a pixel a tick, ever 1.00, roots [240, 240, 240]; L=16: late 0.424 changes a pixel a tick, ever 1.00, roots [240, 240, 240]",
+   "at": "18:24:03"
+  },
+  {
+   "arm": "basic",
+   "stage": "freeze BCC3m",
+   "secs": 7.2,
+   "info": "L=8: late 0.555 changes a pixel a tick, ever 1.00, roots [237, 239, 235]; L=12: late 0.553 changes a pixel a tick, ever 1.00, roots [240, 240, 240]; L=16: late 0.554 changes a pixel a tick, ever 1.00, roots [240, 240, 240]",
+   "at": "18:24:05"
+  },
+  {
+   "arm": "basic",
+   "stage": "freeze BCC4c",
+   "secs": 8.5,
+   "info": "L=8: late 0.424 changes a pixel a tick, ever 1.00, roots [233, 238, 239]; L=12: late 0.424 changes a pixel a tick, ever 1.00, roots [240, 240, 240]; L=16: late 0.424 changes a pixel a tick, ever 1.00, roots [240, 240, 240]",
+   "at": "18:24:06"
+  },
+  {
+   "arm": "basic",
+   "stage": "freeze BCC4cm",
+   "secs": 9.9,
+   "info": "L=8: late 0.554 changes a pixel a tick, ever 1.00, roots [236, 235, 239]; L=12: late 0.555 changes a pixel a tick, ever 1.00, roots [240, 240, 240]; L=16: late 0.554 changes a pixel a tick, ever 1.00, roots [240, 240, 240]",
+   "at": "18:24:07"
+  },
+  {
+   "arm": "basic",
+   "stage": "freeze BCC4p",
+   "secs": 11.6,
+   "info": "L=8: late 0.457 changes a pixel a tick, ever 1.00, roots [236, 239, 238]; L=12: late 0.458 changes a pixel a tick, ever 1.00, roots [240, 240, 240]; L=16: late 0.458 changes a pixel a tick, ever 1.00, roots [240, 240, 240]",
+   "at": "18:24:09"
+  },
+  {
+   "arm": "basic",
+   "stage": "freeze BCC4pm",
+   "secs": 13.4,
+   "info": "L=8: late 0.654 changes a pixel a tick, ever 1.00, roots [238, 236, 237]; L=12: late 0.655 changes a pixel a tick, ever 1.00, roots [240, 240, 240]; L=16: late 0.655 changes a pixel a tick, ever 1.00, roots [240, 240, 240]",
+   "at": "18:24:11"
+  },
+  {
+   "arm": "basic",
+   "stage": "recurrence Q2 L=2",
+   "secs": 13.4,
+   "info": "4 sites: periods (roots) [24, 48, 24, 60, 24, 36, 24, 24]; (chronons) [24, 48, 24, 60, 24, 36, 24, 12]",
+   "at": "18:24:11"
+  },
+  {
+   "arm": "basic",
+   "stage": "recurrence Q2 L=4",
+   "secs": 15.2,
+   "info": "16 sites: periods (roots) [None, None, None, None, None, None, None, None]; (chronons) [None, None, None, None, None, None, None, None]",
+   "at": "18:24:13"
+  },
+  {
+   "arm": "basic",
+   "stage": "recurrence SQ3a L=2",
+   "secs": 15.2,
+   "info": "4 sites: periods (roots) [8, 12, 6, 60, 6, 60, 6, 12]; (chronons) [8, 12, 6, 30, 6, 30, 6, 6]",
+   "at": "18:24:13"
+  },
+  {
+   "arm": "basic",
+   "stage": "recurrence SQ3a L=4",
+   "secs": 19.6,
+   "info": "16 sites: periods (roots) [None, None, None, None, None, None, None, None]; (chronons) [None, None, None, None, None, None, None, None]",
+   "at": "18:24:17"
+  },
+  {
+   "arm": "basic",
+   "stage": "recurrence SQ3b L=2",
+   "secs": 19.6,
+   "info": "4 sites: periods (roots) [36, 24, 36, 16, 36, 16, 36, 4]; (chronons) [36, 24, 36, 16, 36, 16, 36, 4]",
+   "at": "18:24:17"
+  },
+  {
+   "arm": "basic",
+   "stage": "recurrence SQ3b L=4",
+   "secs": 23.5,
+   "info": "16 sites: periods (roots) [None, None, None, None, None, None, None, None]; (chronons) [None, None, None, None, None, None, None, None]",
+   "at": "18:24:21"
+  },
+  {
+   "arm": "basic",
+   "stage": "recurrence TRI123 L=2",
+   "secs": 23.5,
+   "info": "4 sites: periods (roots) [20, 24, 32, 12, 32, 12, 32, 12]; (chronons) [10, 24, 32, 12, 32, 12, 32, 6]",
+   "at": "18:24:21"
+  },
+  {
+   "arm": "basic",
+   "stage": "recurrence TRI123 L=4",
+   "secs": 27.9,
+   "info": "16 sites: periods (roots) [None, None, None, None, None, None, None, None]; (chronons) [None, None, None, None, None, None, None, None]",
+   "at": "18:24:25"
+  },
+  {
+   "arm": "basic",
+   "stage": "recurrence TRI132 L=2",
+   "secs": 27.9,
+   "info": "4 sites: periods (roots) [32, 24, 12, 32, 12, 12, 12, 12]; (chronons) [32, 24, 12, 32, 12, 12, 12, 6]",
+   "at": "18:24:25"
+  },
+  {
+   "arm": "basic",
+   "stage": "recurrence TRI132 L=4",
+   "secs": 32.4,
+   "info": "16 sites: periods (roots) [None, None, None, None, None, None, None, None]; (chronons) [None, None, None, None, None, None, None, None]",
+   "at": "18:24:30"
+  },
+  {
+   "arm": "basic",
+   "stage": "recurrence BCC3 L=2",
+   "secs": 36.8,
+   "info": "16 sites: periods (roots) [None, None, None, None, None, None, None, None]; (chronons) [None, None, None, None, None, None, None, None]",
+   "at": "18:24:34"
+  },
+  {
+   "arm": "basic",
+   "stage": "recurrence BCC4c L=2",
+   "secs": 40.8,
+   "info": "16 sites: periods (roots) [None, None, None, None, None, None, None, None]; (chronons) [None, None, None, None, None, None, None, None]",
+   "at": "18:24:38"
+  },
+  {
+   "arm": "basic",
+   "stage": "recurrence BCC4p L=2",
+   "secs": 46.3,
+   "info": "16 sites: periods (roots) [None, None, None, None, None, None, None, None]; (chronons) [None, None, None, None, None, None, None, None]",
+   "at": "18:24:44"
+  },
+  {
+   "arm": "damage",
+   "stage": "Q2",
+   "secs": 0.3,
+   "info": "span: a pointed cone; L=64, 58 ticks: changed 424.7 of causal 870.2 (share 0.488); exponent changed 2.11 causal 1.953; speeds changed {'+e1': 0.0, '-e1': 0.427, '+e2': 0.0, '-e2': 0.448, '+e1+e2': 0.0, '-e1-e2': 0.466, '+e1-e2': 0.261, '-e1+e2': 0.227}; causal {'+e1': 0.0, '-e1': 0.5, '+e2': 0.0, '-e2': 0.5, '+e1+e2': 0.0, '-e1-e2': 0.707, '+e1-e2': 0.354, '-e1+e2': 0.354}; no-difference ticks 0; source differs 1.0; moments [0.5743, 0.0324, 0.0624, 0.0224, 0.0122, 0.0066]; causal hull vertices 4",
+   "at": "18:24:44"
+  },
+  {
+   "arm": "damage",
+   "stage": "SQ3a",
+   "secs": 0.4,
+   "info": "span: a half space (closed); L=64, 30 ticks: changed 976.9 of causal 1830.0 (share 0.534); exponent changed 2.199 causal 1.977; speeds changed {'+e1': 0.867, '-e1': 0.854, '+e2': 0.0, '-e2': 0.942, '+e1+e2': 0.471, '-e1-e2': 0.966, '+e1-e2': 1.005, '-e1+e2': 0.48}; causal {'+e1': 1.0, '-e1': 1.0, '+e2': 0.0, '-e2': 1.0, '+e1+e2': 0.707, '-e1-e2': 1.414, '+e1-e2': 1.414, '-e1+e2': 0.707}; no-difference ticks 0; source differs 0.992; moments [0.2739, 0.1282, 0.0336, 0.0187, 0.0119, 0.008]; causal hull vertices 4",
+   "at": "18:24:44"
+  },
+  {
+   "arm": "damage",
+   "stage": "SQ3b",
+   "secs": 0.6,
+   "info": "span: all directions; L=64, 30 ticks: changed 755.8 of causal 961.0 (share 0.786); exponent changed 2.084 causal 1.91; speeds changed {'+e1': 0.5, '-e1': 0.5, '+e2': 0.5, '-e2': 0.5, '+e1+e2': 0.613, '-e1-e2': 0.601, '+e1-e2': 0.613, '-e1+e2': 0.56}; causal {'+e1': 0.5, '-e1': 0.5, '+e2': 0.5, '-e2': 0.5, '+e1+e2': 0.707, '-e1-e2': 0.707, '+e1-e2': 0.707, '-e1+e2': 0.707}; no-difference ticks 0; source differs 0.992; moments [0.0284, 0.0211, 0.0189, 0.032, 0.0074, 0.0035]; causal hull vertices 4",
+   "at": "18:24:44"
+  },
+  {
+   "arm": "damage",
+   "stage": "TRI123",
+   "secs": 0.7,
+   "info": "span: all directions; L=64, 30 ticks: changed 1039.2 of causal 1395.2 (share 0.745); exponent changed 2.106 causal 1.954; speeds changed {'+d1': 0.496, '-d1': 0.756, '+d2': 0.502, '-d2': 0.754, '+d3': 0.5, '-d3': 0.704}; causal {'+d1': 0.5, '-d1': 1.0, '+d2': 0.5, '-d2': 1.0, '+d3': 0.5, '-d3': 1.0}; no-difference ticks 0; source differs 1.0; moments [0.0308, 0.0198, 0.0821, 0.0063, 0.0044, 0.0123]; causal hull vertices 5",
+   "at": "18:24:44"
+  },
+  {
+   "arm": "damage",
+   "stage": "TRI132",
+   "secs": 0.8,
+   "info": "span: all directions; L=64, 30 ticks: changed 1043.9 of causal 1395.2 (share 0.748); exponent changed 2.096 causal 1.954; speeds changed {'+d1': 0.504, '-d1': 0.754, '+d2': 0.502, '-d2': 0.754, '+d3': 0.5, '-d3': 0.752}; causal {'+d1': 0.5, '-d1': 1.0, '+d2': 0.5, '-d2': 1.0, '+d3': 0.5, '-d3': 1.0}; no-difference ticks 0; source differs 0.996; moments [0.0267, 0.0213, 0.0856, 0.0074, 0.0049, 0.0141]; causal hull vertices 7",
+   "at": "18:24:45"
+  },
+  {
+   "arm": "damage",
+   "stage": "TRI123B",
+   "secs": 0.9,
+   "info": "span: all directions; L=64, 30 ticks: changed 1030.4 of causal 1395.2 (share 0.738); exponent changed 2.173 causal 1.954; speeds changed {'+d1': 0.502, '-d1': 0.76, '+d2': 0.5, '-d2': 0.762, '+d3': 0.504, '-d3': 0.75}; causal {'+d1': 0.5, '-d1': 1.0, '+d2': 0.5, '-d2': 1.0, '+d3': 0.5, '-d3': 1.0}; no-difference ticks 0; source differs 1.0; moments [0.0341, 0.0208, 0.08, 0.01, 0.0045, 0.0132]; causal hull vertices 7",
+   "at": "18:24:45"
+  },
+  {
+   "arm": "damage",
+   "stage": "TRI132B",
+   "secs": 1.0,
+   "info": "span: all directions; L=64, 30 ticks: changed 1040.5 of causal 1395.2 (share 0.746); exponent changed 2.113 causal 1.954; speeds changed {'+d1': 0.5, '-d1': 0.775, '+d2': 0.5, '-d2': 0.75, '+d3': 0.494, '-d3': 0.742}; causal {'+d1': 0.5, '-d1': 1.0, '+d2': 0.5, '-d2': 1.0, '+d3': 0.5, '-d3': 1.0}; no-difference ticks 0; source differs 0.998; moments [0.0361, 0.0199, 0.0828, 0.0091, 0.0052, 0.0145]; causal hull vertices 5",
+   "at": "18:24:45"
+  },
+  {
+   "arm": "damage",
+   "stage": "BCC3",
+   "secs": 2.6,
+   "info": "span: a pointed cone; L=32, 15 ticks: changed 630.1 of causal 748.0 (share 0.842); exponent changed 2.781 causal 2.618; speeds changed {'+s1': 0.289, '-s1': 0.726, '+s2': 0.28, '-s2': 0.704, '+s3': 0.289, '-s3': 0.663, '+s4': 0.289, '-s4': 0.0, '+x': 0.328, '-x': 0.5, '+y': 0.375, '-y': 0.484, '+z': 0.5, '-z': 0.383}; causal {'+s1': 0.289, '-s1': 0.866, '+s2': 0.289, '-s2': 0.866, '+s3': 0.289, '-s3': 0.866, '+s4': 0.289, '-s4': 0.0, '+x': 0.5, '-x': 0.5, '+y': 0.5, '-y': 0.5, '+z': 0.5, '-z': 0.5}; no-difference ticks 0; source differs 1.0; defects changed [0.6147, 0.1097, 0.2596, 0.2798] causal [0.5849, 0.0534, 0.3056, 0.2881]",
+   "at": "18:24:46"
+  },
+  {
+   "arm": "damage",
+   "stage": "BCC3m",
+   "secs": 3.4,
+   "info": "span: a pointed cone; L=16, 7 ticks: changed 152.5 of causal 421.9 (share 0.361); exponent changed 2.685 causal 2.699; speeds changed {'+s1': 0.365, '-s1': 0.735, '+s2': 0.361, '-s2': 0.758, '+s3': 0.334, '-s3': 0.735, '+s4': 0.6, '-s4': 0.0, '+x': 0.367, '-x': 0.695, '+y': 0.367, '-y': 0.656, '+z': 0.641, '-z': 0.359}; causal {'+s1': 0.577, '-s1': 0.866, '+s2': 0.577, '-s2': 0.866, '+s3': 0.577, '-s3': 0.866, '+s4': 0.866, '-s4': 0.0, '+x': 0.5, '-x': 1.0, '+y': 0.5, '-y': 1.0, '+z': 1.0, '-z': 0.5}; no-difference ticks 0; source differs 1.0; defects changed [0.66, 0.2045, 0.1411, 0.1853] causal [0.6809, 0.2454, 0.0719, 0.1341]",
+   "at": "18:24:47"
+  },
+  {
+   "arm": "damage",
+   "stage": "BCC4c",
+   "secs": 5.8,
+   "info": "span: all directions; L=32, 15 ticks: changed 1355.2 of causal 2109.0 (share 0.643); exponent changed 3.193 causal 2.959; speeds changed {'+s1': 0.289, '-s1': 0.496, '+s2': 0.289, '-s2': 0.523, '+s3': 0.289, '-s3': 0.496, '+s4': 0.289, '-s4': 0.505, '+x': 0.445, '-x': 0.484, '+y': 0.422, '-y': 0.43, '+z': 0.477, '-z': 0.453}; causal {'+s1': 0.289, '-s1': 0.577, '+s2': 0.289, '-s2': 0.577, '+s3': 0.289, '-s3': 0.577, '+s4': 0.289, '-s4': 0.577, '+x': 0.5, '-x': 0.5, '+y': 0.5, '-y': 0.5, '+z': 0.5, '-z': 0.5}; no-difference ticks 0; source differs 1.0; defects changed [0.0139, 0.015, 0.1427, 0.0207] causal [0.0158, 0.0153, 0.2126, 0.0124]",
+   "at": "18:24:50"
+  },
+  {
+   "arm": "damage",
+   "stage": "BCC4cm",
+   "secs": 6.6,
+   "info": "span: all directions; L=16, 7 ticks: changed 131.6 of causal 316.3 (share 0.416); exponent changed 2.656 causal 2.758; speeds changed {'+s1': 0.307, '-s1': 0.456, '+s2': 0.343, '-s2': 0.456, '+s3': 0.343, '-s3': 0.483, '+s4': 0.352, '-s4': 0.528, '+x': 0.43, '-x': 0.438, '+y': 0.453, '-y': 0.453, '+z': 0.414, '-z': 0.461}; causal {'+s1': 0.438, '-s1': 0.577, '+s2': 0.433, '-s2': 0.577, '+s3': 0.447, '-s3': 0.577, '+s4': 0.433, '-s4': 0.577, '+x': 0.5, '-x': 0.555, '+y': 0.5, '-y': 0.5, '+z': 0.555, '-z': 0.5}; no-difference ticks 0; source differs 0.982; defects changed [0.0528, 0.0305, 0.1063, 0.0176] causal [0.1718, 0.0918, 0.1046, 0.0468]",
+   "at": "18:24:50"
+  },
+  {
+   "arm": "damage",
+   "stage": "BCC4p",
+   "secs": 9.7,
+   "info": "span: all directions; L=32, 15 ticks: changed 1945.4 of causal 2285.0 (share 0.851); exponent changed 3.118 causal 2.932; speeds changed {'+s1': 0.289, '-s1': 0.672, '+s2': 0.289, '-s2': 0.699, '+s3': 0.289, '-s3': 0.677, '+s4': 0.289, '-s4': 0.735, '+x': 0.477, '-x': 0.5, '+y': 0.5, '-y': 0.469, '+z': 0.5, '-z': 0.469}; causal {'+s1': 0.289, '-s1': 0.866, '+s2': 0.289, '-s2': 0.866, '+s3': 0.289, '-s3': 0.866, '+s4': 0.289, '-s4': 0.866, '+x': 0.5, '-x': 0.5, '+y': 0.5, '-y': 0.5, '+z': 0.5, '-z': 0.5}; no-difference ticks 0; source differs 1.0; defects changed [0.0243, 0.0308, 0.2071, 0.0255] causal [0.0, 0.0, 0.2508, 0.0398]",
+   "at": "18:24:53"
+  },
+  {
+   "arm": "damage",
+   "stage": "BCC4pm",
+   "secs": 11.5,
+   "info": "span: all directions; L=16, 7 ticks: changed 378.6 of causal 770.0 (share 0.492); exponent changed 3.051 causal 2.797; speeds changed {'+s1': 0.46, '-s1': 0.758, '+s2': 0.46, '-s2': 0.749, '+s3': 0.505, '-s3': 0.771, '+s4': 0.627, '-s4': 0.645, '+x': 0.484, '-x': 0.805, '+y': 0.5, '-y': 0.727, '+z': 0.711, '-z': 0.492}; causal {'+s1': 0.577, '-s1': 0.866, '+s2': 0.577, '-s2': 0.866, '+s3': 0.577, '-s3': 0.866, '+s4': 0.866, '-s4': 0.866, '+x': 0.5, '-x': 1.0, '+y': 0.5, '-y': 1.0, '+z': 1.0, '-z': 0.5}; no-difference ticks 0; source differs 0.991; defects changed [0.1748, 0.0294, 0.1168, 0.0396] causal [0.2807, 0.0918, 0.0989, 0.0306]",
+   "at": "18:24:55"
+  },
+  {
+   "arm": "hand",
+   "stage": "Q2",
+   "secs": 12.9,
+   "info": "4096 plates, tick 26: noise floor 0.0081; images with no odd part within error: ['rot e1->(1,0)', 'mir e1->(0,1)']; odd share under the others: 0.90724 to 0.98285; causal set symmetries (class 0) ['rot e1->(1,0)', 'mir e1->(0,1)']; centre at last tick [-4.432, -4.409]",
+   "at": "18:24:57"
+  },
+  {
+   "arm": "hand",
+   "stage": "SQ3a",
+   "secs": 15.0,
+   "info": "4096 plates, tick 14: noise floor 0.0091; images with no odd part within error: ['rot e1->(1,0)', 'mir e1->(-1,0)']; odd share under the others: 0.47934 to 0.92449; causal set symmetries (class 0) ['rot e1->(1,0)', 'mir e1->(-1,0)']; centre at last tick [0.037, -5.137]",
+   "at": "18:24:59"
+  },
+  {
+   "arm": "hand",
+   "stage": "SQ3b",
+   "secs": 17.2,
+   "info": "4096 plates, tick 14: noise floor 0.0060; images with no odd part within error: ['rot e1->(1,0)', 'mir e1->(0,-1)']; odd share under the others: 0.00176 to 0.00211; causal set symmetries (class 0) ['rot e1->(1,0)', 'mir e1->(-1,0)']; centre at last tick [0.091, -0.093]",
+   "at": "18:25:01"
+  },
+  {
+   "arm": "hand",
+   "stage": "TRI123",
+   "secs": 19.4,
+   "info": "4096 plates, tick 14: noise floor 0.0056; images with no odd part within error: ['rot d->[1, 2, 3]', 'mir d->[1, 3, 2]', 'mir d->[2, 1, 3]', 'rot d->[2, 3, 1]', 'rot d->[3, 1, 2]', 'mir d->[3, 2, 1]']; odd share under the others: 0.10672 to 0.10675; causal set symmetries (class 0) ['rot d->[1, 2, 3]', 'mir d->[3, 2, 1]']; centre at last tick [0.019, 0.011]",
+   "at": "18:25:03"
+  },
+  {
+   "arm": "hand",
+   "stage": "TRI132",
+   "secs": 21.6,
+   "info": "4096 plates, tick 14: noise floor 0.0058; images with no odd part within error: ['rot d->[1, 2, 3]', 'mir d->[1, 3, 2]', 'mir d->[2, 1, 3]', 'rot d->[2, 3, 1]', 'rot d->[3, 1, 2]', 'mir d->[3, 2, 1]']; odd share under the others: 0.10614 to 0.10617; causal set symmetries (class 0) ['rot d->[1, 2, 3]', 'mir d->[2, 1, 3]']; centre at last tick [-0.004, 0.01]",
+   "at": "18:25:05"
+  },
+  {
+   "arm": "hand",
+   "stage": "TRI123B",
+   "secs": 23.8,
+   "info": "4096 plates, tick 14: noise floor 0.0053; images with no odd part within error: ['rot d->[1, 2, 3]', 'mir d->[1, 3, 2]', 'mir d->[2, 1, 3]', 'rot d->[2, 3, 1]', 'rot d->[3, 1, 2]', 'mir d->[3, 2, 1]']; odd share under the others: 0.1068 to 0.10684; causal set symmetries (class 0) ['rot d->[1, 2, 3]', 'mir d->[3, 2, 1]']; centre at last tick [0.001, 0.004]",
+   "at": "18:25:08"
+  },
+  {
+   "arm": "hand",
+   "stage": "TRI132B",
+   "secs": 26.0,
+   "info": "4096 plates, tick 14: noise floor 0.0059; images with no odd part within error: ['rot d->[1, 2, 3]', 'mir d->[1, 3, 2]', 'mir d->[2, 1, 3]', 'rot d->[2, 3, 1]', 'rot d->[3, 1, 2]', 'mir d->[3, 2, 1]']; odd share under the others: 0.10645 to 0.10647; causal set symmetries (class 0) ['rot d->[1, 2, 3]', 'mir d->[2, 1, 3]']; centre at last tick [0.009, 0.022]",
+   "at": "18:25:10"
+  },
+  {
+   "arm": "hand",
+   "stage": "BCC3",
+   "secs": 27.9,
+   "info": "1024 plates, tick 7: noise floor 0.0132; images with no odd part within error: ['rot s->[1, 2, 3, 4]', 'mir s->[1, 3, 2, 4]', 'mir s->[2, 1, 3, 4]', 'rot s->[2, 3, 1, 4]', 'rot s->[3, 1, 2, 4]', 'mir s->[3, 2, 1, 4]']; odd share under the others: 0.67598 to 0.98067; causal set symmetries (class 0) ['rot s->[1, 2, 3, 4]', 'mir s->[1, 3, 2, 4]', 'mir s->[2, 1, 3, 4]', 'rot s->[2, 3, 1, 4]', 'rot s->[3, 1, 2, 4]', 'mir s->[3, 2, 1, 4]']; centre at last tick [-0.775, -0.766, 0.778]",
+   "at": "18:25:12"
+  },
+  {
+   "arm": "hand",
+   "stage": "BCC4c",
+   "secs": 30.1,
+   "info": "1024 plates, tick 7: noise floor 0.0213; images with no odd part within error: ['rot s->[1, 2, 3, 4]', 'mir s->[1, 2, 4, 3]', 'mir s->[1, 3, 2, 4]', 'rot s->[1, 3, 4, 2]', 'rot s->[1, 4, 2, 3]', 'mir s->[1, 4, 3, 2]', 'mir s->[2, 1, 3, 4]', 'rot s->[2, 1, 4, 3]', 'rot s->[2, 3, 1, 4]', 'mir s->[2, 3, 4, 1]', 'mir s->[2, 4, 1, 3]', 'rot s->[2, 4, 3, 1]', 'rot s->[3, 1, 2, 4]', 'mir s->[3, 1, 4, 2]', 'mir s->[3, 2, 1, 4]', 'rot s->[3, 2, 4, 1]', 'rot s->[3, 4, 1, 2]', 'mir s->[3, 4, 2, 1]', 'mir s->[4, 1, 2, 3]', 'rot s->[4, 1, 3, 2]', 'rot s->[4, 2, 1, 3]', 'mir s->[4, 2, 3, 1]', 'mir s->[4, 3, 1, 2]', 'rot s->[4, 3, 2, 1]']; odd share under the others: 0.15182 to 0.15198; causal set symmetries (class 0) ['rot s->[1, 2, 3, 4]', 'mir s->[4, 2, 3, 1]']; centre at last tick [0.0, -0.01, 0.008]",
+   "at": "18:25:14"
+  },
+  {
+   "arm": "hand",
+   "stage": "BCC4p",
+   "secs": 32.4,
+   "info": "1024 plates, tick 7: noise floor 0.0112; images with no odd part within error: ['rot s->[1, 2, 3, 4]', 'mir s->[1, 2, 4, 3]', 'mir s->[1, 3, 2, 4]', 'rot s->[1, 3, 4, 2]', 'rot s->[1, 4, 2, 3]', 'mir s->[1, 4, 3, 2]', 'mir s->[2, 1, 3, 4]', 'rot s->[2, 1, 4, 3]', 'rot s->[2, 3, 1, 4]', 'mir s->[2, 3, 4, 1]', 'mir s->[2, 4, 1, 3]', 'rot s->[2, 4, 3, 1]', 'rot s->[3, 1, 2, 4]', 'mir s->[3, 1, 4, 2]', 'mir s->[3, 2, 1, 4]', 'rot s->[3, 2, 4, 1]', 'rot s->[3, 4, 1, 2]', 'mir s->[3, 4, 2, 1]', 'mir s->[4, 1, 2, 3]', 'rot s->[4, 1, 3, 2]', 'rot s->[4, 2, 1, 3]', 'mir s->[4, 2, 3, 1]', 'mir s->[4, 3, 1, 2]', 'rot s->[4, 3, 2, 1]']; odd share under the others: 0.29367 to 0.29371; causal set symmetries (class 0) 24; centre at last tick [-0.004, 0.013, -0.006]",
+   "at": "18:25:16"
+  },
+  {
+   "arm": "hand",
+   "stage": "orders",
+   "secs": 32.4,
+   "info": "(132,B) = mirror of (123,A) exactly: True; (132,A) = that mirror of (123,A): False; any symmetry taking (123,A) to (132,A): []; averaged wakes: {'TRI123_vs_TRI132': {'rot d->[2, 3, 1]': 0.0039, 'rot d->[1, 2, 3]': 0.0042, 'rot d->[3, 1, 2]': 0.0047, 'mir d->[2, 1, 3]': 0.0062}, 'TRI123_vs_TRI132B': {'mir d->[2, 1, 3]': 0.0036, 'mir d->[1, 3, 2]': 0.0044, 'mir d->[3, 2, 1]': 0.0049, 'rot d->[1, 2, 3]': 0.0061}, 'TRI123_vs_TRI123B': {'mir d->[2, 1, 3]': 0.0036, 'mir d->[3, 2, 1]': 0.0041, 'mir d->[1, 3, 2]': 0.0043, 'rot d->[2, 3, 1]': 0.0061}, 'TRI132_vs_TRI123B': {'mir d->[3, 2, 1]': 0.0034, 'mir d->[2, 1, 3]': 0.0036, 'mir d->[1, 3, 2]': 0.0038, 'rot d->[1, 2, 3]': 0.0059}}",
+   "at": "18:25:16"
+  },
+  {
+   "arm": "classes",
+   "stage": "Q2",
+   "secs": 34.5,
+   "info": "changed after 24 ticks: mean 68.0 sd 19.2; largest difference between classes -1, 0, 1 (standard errors, pixels): <new,u2> (0.63, -0.53), bit (1.56, 1.56), <new,old> (2.69, 2.29); <new,old> = -2: 1.0",
+   "at": "18:25:18"
+  },
+  {
+   "arm": "classes",
+   "stage": "SQ3a",
+   "secs": 36.6,
+   "info": "changed after 10 ticks: mean 98.2 sd 23.4; largest difference between classes -1, 0, 1 (standard errors, pixels): <new,u2> (0.5, 0.62), bit (1.31, -1.32), <new,old> (1.22, -1.27); <new,old> = -2: 1.0",
+   "at": "18:25:20"
+  },
+  {
+   "arm": "classes",
+   "stage": "SQ3b",
+   "secs": 38.5,
+   "info": "changed after 10 ticks: mean 77.4 sd 18.4; largest difference between classes -1, 0, 1 (standard errors, pixels): <new,u2> (0.99, 0.78), bit (0.93, -0.88), <new,old> (3.47, -2.83); <new,old> = -2: 1.0",
+   "at": "18:25:22"
+  },
+  {
+   "arm": "classes",
+   "stage": "TRI123",
+   "secs": 40.5,
+   "info": "changed after 10 ticks: mean 106.9 sd 19.7; largest difference between classes -1, 0, 1 (standard errors, pixels): <new,u2> (0.57, 0.48), bit (1.41, 1.46), <new,old> (1.96, 1.95); <new,old> = -2: 1.0",
+   "at": "18:25:24"
+  },
+  {
+   "arm": "classes",
+   "stage": "BCC3",
+   "secs": 42.5,
+   "info": "changed after 5 ticks: mean 30.4 sd 10.4; largest difference between classes -1, 0, 1 (standard errors, pixels): <new,u2> (1.25, -0.57), bit (0.54, -0.3), <new,old> (1.48, 0.67); <new,old> = -2: 1.0",
+   "at": "18:25:26"
+  },
+  {
+   "arm": "classes",
+   "stage": "BCC4c",
+   "secs": 44.6,
+   "info": "changed after 5 ticks: mean 43.9 sd 17.9; largest difference between classes -1, 0, 1 (standard errors, pixels): <new,u2> (1.29, -1.0), bit (0.59, -0.47), <new,old> (2.94, 2.34); <new,old> = -2: 1.0",
+   "at": "18:25:28"
+  },
+  {
+   "arm": "carrier",
+   "stage": "uniform Q2",
+   "secs": 0.8,
+   "info": "<a,c>=-2: nothing differs: 1 roots, differing at tick 42: [0]; <a,c>=-1: wake (grows): 56 roots, differing at tick 42: [121]; <a,c>=0: stays put (one pixel): 126 roots, differing at tick 42: [1]; <a,c>=1: wake (grows): 56 roots, differing at tick 42: [121]; <a,c>=2: nothing differs: 1 roots, differing at tick 42: [0]; <a,c> = -1 over all start phases and pixel classes: kinds ['wake (grows)']; carriers at: []",
+   "at": "18:25:29"
+  },
+  {
+   "arm": "carrier",
+   "stage": "uniform SQ3a",
+   "secs": 1.5,
+   "info": "<a,c>=-2: nothing differs: 1 roots, differing at tick 22: [0]; <a,c>=-1: wake (grows): 56 roots, differing at tick 22: [516]; <a,c>=0: stays put (one pixel): 126 roots, differing at tick 22: [1]; <a,c>=1: wake (grows): 56 roots, differing at tick 22: [516]; <a,c>=2: nothing differs: 1 roots, differing at tick 22: [0]; <a,c> = -1 over all start phases and pixel classes: kinds ['wake (grows)']; carriers at: []",
+   "at": "18:25:30"
+  },
+  {
+   "arm": "carrier",
+   "stage": "uniform SQ3b",
+   "secs": 2.1,
+   "info": "<a,c>=-2: nothing differs: 1 roots, differing at tick 22: [0]; <a,c>=-1: wake (grows): 56 roots, differing at tick 22: [46]; <a,c>=0: stays put (one pixel): 126 roots, differing at tick 22: [1]; <a,c>=1: wake (grows): 56 roots, differing at tick 22: [46]; <a,c>=2: nothing differs: 1 roots, differing at tick 22: [0]; <a,c> = -1 over all start phases and pixel classes: kinds ['CARRIER (compact, does not grow, moves)', 'wake (grows)']; carriers at: ['start phase 0, pixel class (1, 0)']",
+   "at": "18:25:31"
+  },
+  {
+   "arm": "carrier",
+   "stage": "uniform TRI123",
+   "secs": 2.7,
+   "info": "<a,c>=-2: nothing differs: 1 roots, differing at tick 22: [0]; <a,c>=-1: wake (grows): 56 roots, differing at tick 22: [324]; <a,c>=0: stays put (one pixel): 126 roots, differing at tick 22: [1]; <a,c>=1: wake (grows): 56 roots, differing at tick 22: [324]; <a,c>=2: nothing differs: 1 roots, differing at tick 22: [0]; <a,c> = -1 over all start phases and pixel classes: kinds ['wake (grows)']; carriers at: []",
+   "at": "18:25:31"
+  },
+  {
+   "arm": "carrier",
+   "stage": "uniform TRI132",
+   "secs": 3.4,
+   "info": "<a,c>=-2: nothing differs: 1 roots, differing at tick 22: [0]; <a,c>=-1: wake (grows): 56 roots, differing at tick 22: [345]; <a,c>=0: stays put (one pixel): 126 roots, differing at tick 22: [1]; <a,c>=1: wake (grows): 56 roots, differing at tick 22: [345]; <a,c>=2: nothing differs: 1 roots, differing at tick 22: [0]; <a,c> = -1 over all start phases and pixel classes: kinds ['wake (grows)']; carriers at: []",
+   "at": "18:25:32"
+  },
+  {
+   "arm": "carrier",
+   "stage": "uniform BCC3",
+   "secs": 4.3,
+   "info": "<a,c>=-2: nothing differs: 1 roots, differing at tick 7: [0]; <a,c>=-1: wake (grows): 56 roots, differing at tick 7: [37]; <a,c>=0: stays put (one pixel): 126 roots, differing at tick 7: [1]; <a,c>=1: wake (grows): 56 roots, differing at tick 7: [37]; <a,c>=2: nothing differs: 1 roots, differing at tick 7: [0]; <a,c> = -1 over all start phases and pixel classes: kinds ['wake (grows)']; carriers at: []",
+   "at": "18:25:33"
+  },
+  {
+   "arm": "carrier",
+   "stage": "uniform BCC3m",
+   "secs": 5.1,
+   "info": "<a,c>=-2: nothing differs: 1 roots, differing at tick 7: [0]; <a,c>=-1: wake (grows): 56 roots, differing at tick 7: [125]; <a,c>=0: stays put (one pixel): 126 roots, differing at tick 7: [1]; <a,c>=1: wake (grows): 56 roots, differing at tick 7: [125]; <a,c>=2: nothing differs: 1 roots, differing at tick 7: [0]; <a,c> = -1 over all start phases and pixel classes: kinds ['wake (grows)']; carriers at: []",
+   "at": "18:25:34"
+  },
+  {
+   "arm": "carrier",
+   "stage": "uniform BCC4c",
+   "secs": 6.0,
+   "info": "<a,c>=-2: nothing differs: 1 roots, differing at tick 7: [0]; <a,c>=-1: wake (grows): 56 roots, differing at tick 7: [145]; <a,c>=0: stays put (one pixel): 126 roots, differing at tick 7: [1]; <a,c>=1: wake (grows): 56 roots, differing at tick 7: [145]; <a,c>=2: nothing differs: 1 roots, differing at tick 7: [0]; <a,c> = -1 over all start phases and pixel classes: kinds ['wake (grows)']; carriers at: []",
+   "at": "18:25:34"
+  },
+  {
+   "arm": "carrier",
+   "stage": "uniform BCC4p",
+   "secs": 7.1,
+   "info": "<a,c>=-2: nothing differs: 1 roots, differing at tick 7: [0]; <a,c>=-1: wake (grows): 56 roots, differing at tick 7: [71]; <a,c>=0: stays put (one pixel): 126 roots, differing at tick 7: [1]; <a,c>=1: wake (grows): 56 roots, differing at tick 7: [71]; <a,c>=2: nothing differs: 1 roots, differing at tick 7: [0]; <a,c> = -1 over all start phases and pixel classes: kinds ['wake (grows)']; carriers at: []",
+   "at": "18:25:36"
+  },
+  {
+   "arm": "carrier",
+   "stage": "reduced rule",
+   "secs": 7.1,
+   "info": "Q2: True; SQ3a: True; SQ3b: True; TRI123: True; TRI132: True; BCC3: True, x' = -x - h1 + h2 - h3 (mod 3), all h old values: True; BCC3m: True; BCC4c: True; BCC4p: True, x' = x + h1 - h2 + h3 - h4 (mod 3), all h old values: True",
+   "at": "18:25:36"
+  },
+  {
+   "arm": "carrier",
+   "stage": "impulse Q2",
+   "secs": 7.1,
+   "info": "nonzero by tick (class 0): [1, 1, 2, 4, 6, 9, 12, 16, 16, 16, 16, 16, 20, 25, 30, 36, 42, 49, 56, 64, 64, 64, 64, 64]; exponent [2.435, 2.429, 2.404, 2.397]; least after tick 4: 6; exact symmetries ['rot e1->(1,0)', 'mir e1->(0,1)']",
+   "at": "18:25:36"
+  },
+  {
+   "arm": "carrier",
+   "stage": "impulse SQ3a",
+   "secs": 7.2,
+   "info": "nonzero by tick (class 0): [1, 6, 15, 28, 36, 44, 65, 90, 119, 152, 168, 184, 200, 216, 232, 248, 264, 280, 333, 390, 451, 516, 540, 564]; exponent [1.228, 1.279, 1.205, 1.256]; least after tick 4: 36; exact symmetries ['rot e1->(1,0)']",
+   "at": "18:25:36"
+  },
+  {
+   "arm": "carrier",
+   "stage": "impulse SQ3b",
+   "secs": 7.3,
+   "info": "nonzero by tick (class 0): [1, 6, 6, 4, 6, 14, 10, 6, 10, 22, 14, 8, 14, 30, 18, 10, 18, 38, 22, 12, 22, 46, 26, 14]; exponent [0.759, 1.7, -0.199, 0.743]; least after tick 4: 1; exact symmetries ['rot e1->(1,0)']",
+   "at": "18:25:36"
+  },
+  {
+   "arm": "carrier",
+   "stage": "impulse TRI123",
+   "secs": 7.3,
+   "info": "nonzero by tick (class 0): [1, 5, 11, 15, 21, 39, 46, 54, 89, 90, 88, 109, 133, 159, 200, 234, 260, 345, 333, 308, 304, 324, 376, 510]; exponent [2.176, 2.101, 2.117, 2.08]; least after tick 4: 21; exact symmetries ['rot d->[1, 2, 3]']",
+   "at": "18:25:36"
+  },
+  {
+   "arm": "carrier",
+   "stage": "impulse TRI132",
+   "secs": 7.4,
+   "info": "nonzero by tick (class 0): [1, 6, 11, 14, 24, 43, 46, 64, 92, 78, 93, 109, 129, 166, 243, 241, 278, 341, 342, 293, 345, 345, 437, 512]; exponent [2.217, 2.167, 2.165, 2.082]; least after tick 4: 24; exact symmetries ['rot d->[1, 2, 3]']",
+   "at": "18:25:36"
+  },
+  {
+   "arm": "carrier",
+   "stage": "impulse BCC3",
+   "secs": 7.4,
+   "info": "nonzero by tick (class 0): [1, 4, 10, 13, 16, 31, 37, 40, 73, 76, 52, 67, 70, 64, 106]; exponent [0.971, 0.947]; least after tick 4: 16",
+   "at": "18:25:36"
+  },
+  {
+   "arm": "carrier",
+   "stage": "impulse BCC3m",
+   "secs": 7.4,
+   "info": "nonzero by tick (class 0): [1, 8, 27, 64, 64, 64, 125, 216, 343, 512, 512, 512, 512, 512, 512]; exponent [1.703, 1.434]; least after tick 4: 64",
+   "at": "18:25:36"
+  },
+  {
+   "arm": "carrier",
+   "stage": "impulse BCC4c",
+   "secs": 7.5,
+   "info": "nonzero by tick (class 0): [1, 4, 12, 26, 49, 84, 145, 197, 265, 365, 497, 553, 570, 581, 647]; exponent [2.025, 1.845]; least after tick 4: 49",
+   "at": "18:25:36"
+  },
+  {
+   "arm": "carrier",
+   "stage": "impulse BCC4p",
+   "secs": 7.5,
+   "info": "nonzero by tick (class 0): [1, 5, 15, 19, 25, 61, 71, 75, 169, 173, 95, 131, 137, 125, 263]; exponent [1.082, 1.117]; least after tick 4: 25",
+   "at": "18:25:36"
+  },
+  {
+   "arm": "carrier",
+   "stage": "impulse orders",
+   "secs": 7.6,
+   "info": "images of the (1,3,2) impulse response equal to the (1,2,3) one: []",
+   "at": "18:25:36"
+  },
+  {
+   "arm": "carrier",
+   "stage": "backgrounds Q2",
+   "secs": 13.3,
+   "info": "period 2, <c0,c1> = -1: wake (grows) x238 [11, 235], nothing differs x1 [0, 0]; period 2, <c0,c1> = 0: wake (grows) x176 [11, 186], stays put (one pixel) x62 [1, 1], nothing differs x1 [0, 0]; period 3, the three chronons of an A2: wake (grows) x184 [121, 165], compact, does not grow, not moved x54 [1, 1], nothing differs x1 [0, 0]; period 3, three orthogonal roots: wake (grows) x176 [11, 215], stays put (one pixel) x62 [1, 1], nothing differs x1 [0, 0]; 2000 random 3x3 patches on a uniform background: {'differing_at_last_tick_min_median_max': [8, 360.0, 440], 'patches_never_above_12_differing': 17, 'patches_with_at_most_9_differing_at_last_tick': 17}",
+   "at": "18:25:42"
+  },
+  {
+   "arm": "carrier",
+   "stage": "backgrounds SQ3a",
+   "secs": 19.6,
+   "info": "period 2, <c0,c1> = -1: wake (grows) x238 [43, 653], nothing differs x1 [0, 0]; period 2, <c0,c1> = 0: wake (grows) x176 [12, 594], stays put (one pixel) x62 [1, 1], nothing differs x1 [0, 0]; period 3, the three chronons of an A2: wake (grows) x184 [134, 652], compact, does not grow, not moved x54 [1, 1], nothing differs x1 [0, 0]; period 3, three orthogonal roots: wake (grows) x208 [12, 730], stays put (one pixel) x30 [1, 1], nothing differs x1 [0, 0]; 2000 random 3x3 patches on a uniform background: {'differing_at_last_tick_min_median_max': [8, 700.0, 900], 'patches_never_above_12_differing': 11, 'patches_with_at_most_9_differing_at_last_tick': 11}",
+   "at": "18:25:48"
+  },
+  {
+   "arm": "carrier",
+   "stage": "backgrounds SQ3b",
+   "secs": 25.9,
+   "info": "period 2, <c0,c1> = -1: wake (grows) x184 [46, 189], CARRIER (compact, does not grow, moves) x54 [3, 3], nothing differs x1 [0, 0]; period 2, <c0,c1> = 0: wake (grows) x48 [81, 81], stays put (one pixel) x62 [1, 1], CARRIER (compact, does not grow, moves) x128 [2, 5], nothing differs x1 [0, 0]; period 3, the three chronons of an A2: wake (grows) x238 [7, 191], nothing differs x1 [0, 0]; period 3, three orthogonal roots: wake (grows) x144 [7, 81], stays put (one pixel) x30 [1, 1], CARRIER (compact, does not grow, moves) x64 [2, 3], nothing differs x1 [0, 0]; 2000 random 3x3 patches on a uniform background: {'differing_at_last_tick_min_median_max': [8, 361.5, 536], 'patches_never_above_12_differing': 21, 'patches_with_at_most_9_differing_at_last_tick': 9}",
+   "at": "18:25:54"
+  },
+  {
+   "arm": "carrier",
+   "stage": "backgrounds TRI123",
+   "secs": 32.1,
+   "info": "period 2, <c0,c1> = -1: wake (grows) x238 [216, 456], nothing differs x1 [0, 0]; period 2, <c0,c1> = 0: wake (grows) x176 [12, 468], stays put (one pixel) x62 [1, 1], nothing differs x1 [0, 0]; period 3, the three chronons of an A2: wake (grows) x238 [202, 435], nothing differs x1 [0, 0]; period 3, three orthogonal roots: wake (grows) x208 [12, 518], stays put (one pixel) x30 [1, 1], nothing differs x1 [0, 0]; 2000 random 3x3 patches on a uniform background: {'differing_at_last_tick_min_median_max': [8, 658.5, 747], 'patches_never_above_12_differing': 8, 'patches_with_at_most_9_differing_at_last_tick': 8}",
+   "at": "18:26:01"
+  },
+  {
+   "arm": "carrier",
+   "stage": "backgrounds TRI132",
+   "secs": 38.2,
+   "info": "period 2, <c0,c1> = -1: wake (grows) x238 [233, 429], nothing differs x1 [0, 0]; period 2, <c0,c1> = 0: wake (grows) x176 [12, 485], stays put (one pixel) x62 [1, 1], nothing differs x1 [0, 0]; period 3, the three chronons of an A2: wake (grows) x238 [253, 454], nothing differs x1 [0, 0]; period 3, three orthogonal roots: wake (grows) x208 [12, 542], stays put (one pixel) x30 [1, 1], nothing differs x1 [0, 0]; 2000 random 3x3 patches on a uniform background: {'differing_at_last_tick_min_median_max': [8, 662.0, 760], 'patches_never_above_12_differing': 8, 'patches_with_at_most_9_differing_at_last_tick': 8}",
+   "at": "18:26:07"
+  },
+  {
+   "arm": "carrier",
+   "stage": "backgrounds BCC3",
+   "secs": 41.1,
+   "info": "period 2, <c0,c1> = -1: wake (grows) x238 [27, 69], nothing differs x1 [0, 0]; period 2, <c0,c1> = 0: wake (grows) x176 [12, 67], stays put (one pixel) x62 [1, 1], nothing differs x1 [0, 0]; period 3, the three chronons of an A2: wake (grows) x238 [30, 75], nothing differs x1 [0, 0]; period 3, three orthogonal roots: wake (grows) x176 [12, 75], stays put (one pixel) x62 [1, 1], nothing differs x1 [0, 0]",
+   "at": "18:26:10"
+  },
+  {
+   "arm": "carrier",
+   "stage": "backgrounds BCC3m",
+   "secs": 44.1,
+   "info": "period 2, <c0,c1> = -1: wake (grows) x238 [147, 312], nothing differs x1 [0, 0]; period 2, <c0,c1> = 0: wake (grows) x176 [7, 276], stays put (one pixel) x62 [1, 1], nothing differs x1 [0, 0]; period 3, the three chronons of an A2: wake (grows) x238 [19, 306], nothing differs x1 [0, 0]; period 3, three orthogonal roots: wake (grows) x176 [7, 300], stays put (one pixel) x62 [1, 1], nothing differs x1 [0, 0]",
+   "at": "18:26:13"
+  },
+  {
+   "arm": "carrier",
+   "stage": "backgrounds BCC4c",
+   "secs": 47.0,
+   "info": "period 2, <c0,c1> = -1: wake (grows) x238 [153, 216], nothing differs x1 [0, 0]; period 2, <c0,c1> = 0: wake (grows) x176 [25, 223], stays put (one pixel) x62 [1, 1], nothing differs x1 [0, 0]; period 3, the three chronons of an A2: wake (grows) x238 [100, 225], nothing differs x1 [0, 0]; period 3, three orthogonal roots: wake (grows) x176 [25, 244], stays put (one pixel) x62 [1, 1], nothing differs x1 [0, 0]",
+   "at": "18:26:15"
+  },
+  {
+   "arm": "carrier",
+   "stage": "backgrounds BCC4p",
+   "secs": 50.5,
+   "info": "period 2, <c0,c1> = -1: wake (grows) x238 [29, 154], nothing differs x1 [0, 0]; period 2, <c0,c1> = 0: wake (grows) x176 [28, 136], stays put (one pixel) x62 [1, 1], nothing differs x1 [0, 0]; period 3, the three chronons of an A2: wake (grows) x238 [29, 167], nothing differs x1 [0, 0]; period 3, three orthogonal roots: wake (grows) x176 [28, 154], stays put (one pixel) x62 [1, 1], nothing differs x1 [0, 0]",
+   "at": "18:26:19"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "roots",
+   "secs": 18.5,
+   "info": "<a,c>=-2: 1 roots, differing chronons take values [(0,)], one pixel at (1+2k, 2k) every 4 ticks: False; <a,c>=-1: 56 roots, differing chronons take values [(1, 2, 4)], one pixel at (1+2k, 2k) every 4 ticks: True; <a,c>=0: 126 roots, differing chronons take values [(1,)], one pixel at (1+2k, 2k) every 4 ticks: False; <a,c>=1: 56 roots, differing chronons take values [(1, 2, 4)], one pixel at (1+2k, 2k) every 4 ticks: True; <a,c>=2: 1 roots, differing chronons take values [(0,)], one pixel at (1+2k, 2k) every 4 ticks: False",
+   "at": "18:32:28"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "disorder",
+   "secs": 19.9,
+   "info": "random plate: differing 11, 96, 431 at ticks 4, 12, 24 (a wake); sprinkle: {'0.001': {'plates': 16, 'still_at_most_4_differing_at_tick_40': 13, 'at_tick_100': 9, 'at_tick_200': 5, 'mean_differing_at_tick_200': 2219.75}, '0.01': {'plates': 16, 'still_at_most_4_differing_at_tick_40': 0, 'at_tick_100': 0, 'at_tick_200': 0, 'mean_differing_at_tick_200': 4060.3125}, '0.05': {'plates': 16, 'still_at_most_4_differing_at_tick_40': 0, 'at_tick_100': 0, 'at_tick_200': 0, 'mean_differing_at_tick_200': 4061.5}}",
+   "at": "18:32:30"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "four directions",
+   "secs": 19.9,
+   "info": "(+,+): 1 pixels at phase 0, through a period [2, 4, 2, 1], exact True; (-,+): 4 pixels at phase 0, through a period [3, 6, 8, 4], exact True; (+,-): 4 pixels at phase 0, through a period [8, 6, 3, 4], exact True; (-,-): 16 pixels at phase 0, through a period [12, 9, 12, 16], exact True",
+   "at": "18:32:30"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "meet (+,+) meets (-,-), <c1,c2>=2",
+   "secs": 35.2,
+   "info": "exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none",
+   "at": "18:32:45"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "meet (+,+) meets (-,-), <c1,c2>=1",
+   "secs": 35.2,
+   "info": "exactly as alone at offsets [-3, -2, -1, 0, 2, 3]; touch: offset 1: carriers go on unchanged False (same places True), mark left 2 pixels, still True",
+   "at": "18:32:45"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "meet (+,+) meets (-,-), <c1,c2>=0",
+   "secs": 35.2,
+   "info": "exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none",
+   "at": "18:32:45"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "meet (+,+) meets (-,-), <c1,c2>=-1",
+   "secs": 35.2,
+   "info": "exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none",
+   "at": "18:32:45"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "meet (+,+) meets (-,+), <c1,c2>=2",
+   "secs": 35.2,
+   "info": "exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none",
+   "at": "18:32:45"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "meet (+,+) meets (-,+), <c1,c2>=1",
+   "secs": 35.2,
+   "info": "exactly as alone at offsets [-3, -2, -1, 1, 2, 3]; touch: offset 0: carriers go on unchanged True (same places True), mark left 2 pixels, still True",
+   "at": "18:32:45"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "meet (+,+) meets (-,+), <c1,c2>=0",
+   "secs": 35.2,
+   "info": "exactly as alone at offsets [-3, -2, -1, 1, 2, 3]; touch: offset 0: carriers go on unchanged True (same places True), mark left 4 pixels, still True",
+   "at": "18:32:45"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "meet (+,+) meets (-,+), <c1,c2>=-1",
+   "secs": 35.2,
+   "info": "exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none",
+   "at": "18:32:45"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "meet (+,+) meets (+,-), <c1,c2>=2",
+   "secs": 35.2,
+   "info": "exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none",
+   "at": "18:32:45"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "meet (+,+) meets (+,-), <c1,c2>=1",
+   "secs": 35.2,
+   "info": "exactly as alone at offsets [-3, -2, -1, 0, 2, 3]; touch: offset 1: carriers go on unchanged False (same places True), mark left 2 pixels, still True",
+   "at": "18:32:45"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "meet (+,+) meets (+,-), <c1,c2>=0",
+   "secs": 35.2,
+   "info": "exactly as alone at offsets [-3, -2, -1, 0, 2, 3]; touch: offset 1: carriers go on unchanged False (same places True), mark left 5 pixels, still True",
+   "at": "18:32:45"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "meet (+,+) meets (+,-), <c1,c2>=-1",
+   "secs": 35.2,
+   "info": "exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none",
+   "at": "18:32:45"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "meet (+,+) meets (+,+), <c1,c2>=2",
+   "secs": 35.2,
+   "info": "exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none",
+   "at": "18:32:45"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "meet (+,+) meets (+,+), <c1,c2>=1",
+   "secs": 35.2,
+   "info": "exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none",
+   "at": "18:32:45"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "meet (+,+) meets (+,+), <c1,c2>=0",
+   "secs": 35.2,
+   "info": "exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none",
+   "at": "18:32:45"
+  },
+  {
+   "arm": "SQ3b carrier",
+   "stage": "meet (+,+) meets (+,+), <c1,c2>=-1",
+   "secs": 35.2,
+   "info": "exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none",
+   "at": "18:32:45"
+  },
+  {
+   "arm": "glider",
+   "stage": "Q2",
+   "secs": 16.5,
+   "info": "patch 4x4 (16 sites), t <= 200, all 4 start phases: NONE translates or repeats; hits up to tick 40 that fail on the plane (one-tick coincidences, wraps of the small torus) at ticks [1, 2, 6, 10, 14]; wraps of the first torus only at ticks []; unresolved ticks []",
+   "at": "18:33:36"
+  },
+  {
+   "arm": "glider",
+   "stage": "SQ3a",
+   "secs": 24.7,
+   "info": "patch 4x4 (16 sites), t <= 200, all 2 start phases: NONE translates or repeats; hits up to tick 40 that fail on the plane (one-tick coincidences, wraps of the small torus) at ticks [1, 3, 5, 7]; wraps of the first torus only at ticks [119, 120, 121]; unresolved ticks []",
+   "at": "18:33:44"
+  },
+  {
+   "arm": "glider",
+   "stage": "SQ3b",
+   "secs": 67.3,
+   "info": "patch 4x4 (16 sites), t <= 200, all 4 start phases: FOUND 119 exact (period <= 40, shift, sign) solutions; least period 4; speeds (lattice coordinates a tick) [(-0.5, -0.5), (-0.5, 0.5), (0.5, -0.5), (0.5, 0.5)]; hits up to tick 40 that fail on the plane (one-tick coincidences, wraps of the small torus) at ticks [1, 2, 23, 24, 25]; wraps of the first torus only at ticks [47, 49, 70, 71, 73, 74, 95, 97, 119, 121, 142, 143]; unresolved ticks [167, 169]",
+   "at": "18:34:27"
+  },
+  {
+   "arm": "glider",
+   "stage": "TRI123",
+   "secs": 75.3,
+   "info": "patch 4x4 (16 sites), t <= 200, all 2 start phases: NONE translates or repeats; hits up to tick 40 that fail on the plane (one-tick coincidences, wraps of the small torus) at ticks [1]; wraps of the first torus only at ticks []; unresolved ticks []",
+   "at": "18:34:35"
+  },
+  {
+   "arm": "glider",
+   "stage": "TRI132",
+   "secs": 83.3,
+   "info": "patch 4x4 (16 sites), t <= 200, all 2 start phases: NONE translates or repeats; hits up to tick 40 that fail on the plane (one-tick coincidences, wraps of the small torus) at ticks [1]; wraps of the first torus only at ticks []; unresolved ticks []",
+   "at": "18:34:43"
+  },
+  {
+   "arm": "glider",
+   "stage": "TRI123B",
+   "secs": 91.3,
+   "info": "patch 4x4 (16 sites), t <= 200, all 2 start phases: NONE translates or repeats; hits up to tick 40 that fail on the plane (one-tick coincidences, wraps of the small torus) at ticks [1]; wraps of the first torus only at ticks []; unresolved ticks []",
+   "at": "18:34:51"
+  },
+  {
+   "arm": "glider",
+   "stage": "TRI132B",
+   "secs": 99.3,
+   "info": "patch 4x4 (16 sites), t <= 200, all 2 start phases: NONE translates or repeats; hits up to tick 40 that fail on the plane (one-tick coincidences, wraps of the small torus) at ticks [1]; wraps of the first torus only at ticks []; unresolved ticks []",
+   "at": "18:34:59"
+  },
+  {
+   "arm": "glider",
+   "stage": "SQ3bu",
+   "secs": 139.1,
+   "info": "patch 4x4 (16 sites), t <= 200, all 8 start phases: NONE translates or repeats; hits up to tick 40 that fail on the plane (one-tick coincidences, wraps of the small torus) at ticks [1, 2, 3, 4]; wraps of the first torus only at ticks [47, 48, 49, 95, 96, 97, 140, 141, 142, 143, 144, 145]; unresolved ticks []",
+   "at": "18:35:39"
+  },
+  {
+   "arm": "glider",
+   "stage": "SQ3br",
+   "secs": 183.2,
+   "info": "patch 4x4 (16 sites), t <= 200, all 4 start phases: FOUND 111 exact (period <= 40, shift, sign) solutions; least period 4; speeds (lattice coordinates a tick) [(-0.5, -0.5), (-0.5, 0.5), (0.5, -0.5), (0.5, 0.5)]; hits up to tick 40 that fail on the plane (one-tick coincidences, wraps of the small torus) at ticks [1, 2, 23, 24, 25]; wraps of the first torus only at ticks [47, 49, 70, 71, 73, 74, 95, 97, 119, 121, 142, 143]; unresolved ticks [167, 169]",
+   "at": "18:36:23"
+  },
+  {
+   "arm": "glider",
+   "stage": "BCC3",
+   "secs": 190.9,
+   "info": "patch 2x2x2 cubes (16 sites), t <= 200, all 2 start phases: NONE translates or repeats; hits up to tick 40 that fail on the plane (one-tick coincidences, wraps of the small torus) at ticks [1, 3]; wraps of the first torus only at ticks [69, 71, 72, 73, 75, 141, 143, 144, 145, 147]; unresolved ticks []",
+   "at": "18:36:31"
+  },
+  {
+   "arm": "glider",
+   "stage": "BCC3m",
+   "secs": 356.1,
+   "info": "patch 2x2x2 cubes (16 sites), t <= 200, all 2 start phases: NONE translates or repeats; hits up to tick 40 that fail on the plane (one-tick coincidences, wraps of the small torus) at ticks [1, 35, 36, 37]; wraps of the first torus only at ticks [71, 72, 73, 107, 108, 109, 143, 144, 145, 179, 180, 181]; unresolved ticks []",
+   "at": "18:39:16"
+  },
+  {
+   "arm": "glider",
+   "stage": "BCC4c",
+   "secs": 368.2,
+   "info": "patch 2x2x2 cubes (16 sites), t <= 200, all 4 start phases: NONE translates or repeats; hits up to tick 40 that fail on the plane (one-tick coincidences, wraps of the small torus) at ticks [1]; wraps of the first torus only at ticks [143, 144, 145]; unresolved ticks []",
+   "at": "18:39:28"
+  },
+  {
+   "arm": "glider",
+   "stage": "BCC4cm",
+   "secs": 378.9,
+   "info": "patch 2x2x2 cubes (16 sites), t <= 200, all 4 start phases: NONE translates or repeats; hits up to tick 40 that fail on the plane (one-tick coincidences, wraps of the small torus) at ticks [1]; wraps of the first torus only at ticks []; unresolved ticks []",
+   "at": "18:39:39"
+  },
+  {
+   "arm": "glider",
+   "stage": "BCC4p",
+   "secs": 413.3,
+   "info": "patch 2x2x2 cubes (16 sites), t <= 200, all 2 start phases: NONE translates or repeats; hits up to tick 40 that fail on the plane (one-tick coincidences, wraps of the small torus) at ticks [1, 24]; wraps of the first torus only at ticks [48, 71, 72, 73, 96, 120, 143, 144, 145, 168, 192]; unresolved ticks []",
+   "at": "18:40:13"
+  },
+  {
+   "arm": "glider",
+   "stage": "BCC4pm",
+   "secs": 418.3,
+   "info": "patch 2x2x2 cubes (16 sites), t <= 200, all 2 start phases: NONE translates or repeats; hits up to tick 40 that fail on the plane (one-tick coincidences, wraps of the small torus) at ticks [1]; wraps of the first torus only at ticks []; unresolved ticks []",
+   "at": "18:40:18"
+  },
+  {
+   "arm": "glider",
+   "stage": "BCC4cu",
+   "secs": 441.2,
+   "info": "patch 2x2x2 cubes (16 sites), t <= 200, all 8 start phases: NONE translates or repeats; hits up to tick 40 that fail on the plane (one-tick coincidences, wraps of the small torus) at ticks [1]; wraps of the first torus only at ticks [48, 96, 143, 144, 145, 192]; unresolved ticks []",
+   "at": "18:40:41"
+  },
+  {
+   "arm": "glider",
+   "stage": "brute force TRI123",
+   "secs": 484.1,
+   "info": "19682 seeds of a 3x3 patch, 28 ticks on the plane: 0 translate or repeat; by (period, shift, sign): {}",
+   "at": "18:41:24"
+  },
+  {
+   "arm": "glider",
+   "stage": "brute force SQ3b",
+   "secs": 530.2,
+   "info": "19682 seeds of a 3x3 patch, 28 ticks on the plane: 8 translate or repeat; by (period, shift, sign): {'(4, (2, 2), 1)': 8}",
+   "at": "18:42:10"
+  }
+ ]
+}

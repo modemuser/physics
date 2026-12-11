@@ -1,0 +1,93 @@
+{
+ "roots": 240,
+ "lines": 120,
+ "orth_degree": [
+  63
+ ],
+ "frames": 2025,
+ "frames_per_line": [
+  135
+ ],
+ "parity_proof_exists_GF2": true,
+ "ilp_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+ "ilp_success": false,
+ "smallest_found_bases": 9,
+ "rays_in_it": 36,
+ "ray_multiplicities": [
+  2
+ ],
+ "all_even": true,
+ "ilp_dual_bound": 7.0000000000000995,
+ "T2": {
+  "E_above_ground": 0.29999999999999993,
+  "DeltaE": 0.29999999999999993,
+  "overlap_at_pi_over_2m": 6.519100784173511e-17,
+  "bound_time": 5.23598775598299,
+  "first_orth_time_over_bound": 0.9999999999999998,
+  "m_pi_2": {
+   "n_orth": 1.0,
+   "bound": 1.0
+  }
+ },
+ "T3": {
+  "Q_PDG": 0.6666644634145,
+  "delta_fit_nearest_2_9": 0.22222476190402557,
+  "assignment_(e,mu,tau)->k": [
+   1,
+   2,
+   0
+  ],
+  "delta_at_mtau_1776.93": 0.22222476190402557,
+  "delta_range_for_tau_pm_0.09": [
+   0.22223102285608257,
+   0.22221850145745517
+  ],
+  "ddelta_dmtau_per_MeV": -6.956332558732958e-05,
+  "delta_at_note_mtau_1776.86_pm_0.21": [
+   0.2222296314897158,
+   0.2222442420818297,
+   0.22221502364997828
+  ],
+  "m_tau_pred_from_e_mu_with_2_9": 1776.9665095166595,
+  "mu_ratios_pred": {
+   "mtau/mmu": 16.81803738802192,
+   "mmu/me": 206.76828298766566,
+   "mtau/me": 3477.436713943658
+  },
+  "mu_ratio_measured": {
+   "mtau/mmu": 16.817691844978253,
+   "mtau/me": 3477.36526660182
+  },
+  "M_param_mu2_MeV": 313.8509329807888,
+  "pred_masses_2_9_with_mu": [
+   1776.9379913440862,
+   0.5109854410318251,
+   105.6566210996148
+  ],
+  "Q_any_delta": [
+   0.666666666666667,
+   0.666666666666667,
+   0.666666666666667,
+   0.4479927682393368
+  ],
+  "circulant_eigs": [
+   0.04034990821920778,
+   0.5802119201475373,
+   2.3794381716332547
+  ],
+  "expected_eigs": [
+   0.040349908219207364,
+   0.5802119201475366,
+   2.3794381716332555
+  ],
+  "circulant_Hermitian": true,
+  "Q_circulant_offdiag_r": "2*r**2/3 + 1/3",
+  "r_for_Q_2_3": "[sqrt(2)/2]",
+  "fourth_copy": {
+   "k=3 same as k=0 (Z3 periodic)": 1776.9379913440862,
+   "singlet sqrt m = mu (1 + 0) i.e. diag part only (m = mu^2)": 313.8509329807888,
+   "sqrt m=mu(1+sqrt2) (cos=1)": 1829.2572909121277
+  },
+  "m_tau_from_Q_2_3": 1776.9690270830158
+ }
+}

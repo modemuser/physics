@@ -1,0 +1,65 @@
+\section{The affine Coxeter element: thirty from the three arms}\label{day-of-thirty}
+
+The chapter on the tick took the tick as given. Here we say where thirty comes from. Adding one node to E8's diagram gives the affine diagram, the product of its nine reflections is the tick, and on E8 it is one whole-number matrix of order thirty, the least common multiple of the Coxeter numbers 2, 3 and 5 of the three arms that meet at the trivalent node. A day of thirty ticks therefore projects onto the identity of E8, and thirty is the tick's own period and not a number we choose. We then follow what one reflection does along the null root, and show what the arms do and do not explain.
+
+\textbf{The affine node.} Add to E8's diagram one node, hung on node 8, whose root is $\alpha_9 = \delta - \theta$, with $\theta$ the highest root of E8. The result is the affine diagram of E8 \cite{kac1990}. Its form is never negative, and it vanishes exactly on the multiples of the null root
+
+\[\delta = \sum_{i=1}^{9} m_i\,\alpha_i, \qquad (m_1, \dots, m_8;\ m_9) = (2, 3, 4, 6, 5, 4, 3, 2;\ 1), \qquad \sum_i m_i = 30 .\]
+
+\textbf{Real roots.} Its real roots are $\alpha + n\delta$, with $\alpha$ one of E8's 240 roots and $n$ a whole number \mk{CRY-034}.
+
+\textbf{Projection, tick and day.} The \textbf{projection} $\alpha + n\delta \mapsto \alpha$ forgets $n$ and lands on E8; the chapter on the frame studies the whole set, and here only the coefficient $n$ and the projection are needed. The product of the nine simple reflections, each once, is the \textbf{tick} $T$, and thirty ticks are a \textbf{day}. The orders of the reflections that matter are counted by the $2^8 = 256$ orientations of the diagram's eight edges.
+
+\textbf{The tick on E8.} On E8 the tick acts as one whole-number matrix $W$ of order thirty. In the standard order it is the reflection of the trivalent node, then the Coxeter elements of the three arms, then the reflection in the highest root:
+
+\[W = s_0\,\big(c_{A_4}\, c_{A_2}\, c_{A_1}\big)\, s_4, \qquad \operatorname{ord} c_{A_4} = 5,\quad \operatorname{ord} c_{A_2} = 3,\quad \operatorname{ord} c_{A_1} = 2, \qquad 30 = \operatorname{lcm}(2, 3, 5),\]
+
+with the three arms' elements commuting. This is a theorem in Lean \mk{CRY-1634}.
+
+\textbf{The three rings.} The tick has three rings, of two, three and five (section 'Three clocks'); they have the arms' orders, but they are the tick's own modes and not the arms' spans (computed exactly) \mk{CRY-1568}.
+
+\paragraph{Thirty from three arms}
+Every reflection of affine E8 maps $\delta$ to itself, so a tick commutes with the projection: it projects onto one fixed whole-number matrix $W$ acting on E8, whatever $n$ is. Remove the trivalent node, node 4, from E8's diagram: three arms are left, A1 (node 2), A2 (nodes 1 and 3) and A4 (nodes 5 to 8), with Coxeter numbers 2, 3 and 5. After conjugation by a fixed word of 70 reflections, $W$ is exactly the product of the three arms' Coxeter elements, as Steinberg reads the eigenvalues of an affine Coxeter element from those of its three arms~\cite{steinberg1985}:
+
+\[W \;\sim\; c(A_1)\,c(A_2)\,c(A_4), \qquad \operatorname{ord} W = \operatorname{lcm}(2, 3, 5) = 30 .\]
+
+The three factors commute, because the arms do not touch once the trivalent node is gone. The whole vectors fixed by $W$ are exactly the multiples of one vector $b$ with $\langle b, b\rangle = 30$, the image of the trivalent node's direction under the same 70 reflections. This is a theorem \mk{CRY-063}. In each of the 256 orders $W$ has order exactly 30, and the thirtieth power of the tick is the first that moves every root only along $\delta$ (computed exactly; that every such $b$ has square 30 is a theorem) \mk{CRY-246}. So the day projects onto the identity of E8: thirty is the tick's own period, not a number chosen. The chapter on the frame follows each root through a day.
+
+E8's own Coxeter element $c$, the product of its eight simple reflections, also has order 30, the Coxeter number $h(E_8)$. It is a different element: $c$ fixes no nonzero vector while $W$ fixes $b$, so no invertible matrix conjugates one into the other (a theorem) \mk{CRY-063}. The tick is the product of all nine reflections, and its projection is $W$, not $c$. What the arms explain is the order of $W$; that it equals $h(E_8)$ is the equality $h(E_8) = \operatorname{lcm}(2, 3, 5)$, which among E6, E7 and E8 holds for E8 alone \mk{CRY-053}.
+
+\paragraph{One reflection moves along $\delta$}
+Of the nine reflections, the eight of E8's nodes never change the coefficient $n$; only the reflection in the extended root does. One tick therefore acts as
+
+\[T\,(\alpha + n\delta) = W\alpha + \big(n + \langle \alpha, \varphi\rangle\big)\,\delta ,\]
+
+with $\varphi$ a fixed root; in the reverse order of the reflections the step is exactly the coefficient on node 8 \mk{CRY-252}. The extended root, taken one step up in $\delta$, carries each member of one of the three 16s of the older labels (section 'Three and a fourth'), at coefficient $n$, to the member with the same labels in the fourth 16, at $n + 1$. Since $W$ keeps $b$, a tick keeps each root's pairing $\langle \alpha, b\rangle$, and no number of ticks carries a member of one 16 to the member with the same labels in another. All of this is a theorem; which of the three 16s is called the third is a labelling \mk{CRY-252}.
+
+\paragraph{An element of order 24}
+The Coxeter element of D5 (nodes 1 to 5, order 8) and $s_7 s_8$ (order 3) commute, and their product has order 24. Its eighth power, of order three, fixes root by root the 40 roots of D5, the fourth 16 and its conjugate, and carries the three other 16s and their conjugates round in a cycle with every label kept, since the older labels look only at nodes 1 to 5. This is the cycle of three generations in the older labels (section 'Three and a fourth'); the tick $W$ itself is a different element, of order 30, and the tick's own labels are not used here. Its third power keeps each 16 as a set but changes the charge of 216 of the 240 roots. Both are theorems; the labels are a reading \mk{CRY-217}.
+
+\paragraph{Four steps along $\delta$}
+In affine E8 the reflection in a root $\beta + m\delta$ carries a root $\alpha + n\delta$ with $\langle \alpha, \beta\rangle = -1$ to $(\alpha + \beta) + (n + m)\,\delta$. Take a root $\gamma$ and four mutually orthogonal roots $a_1, \dots, a_4$ with $\langle \gamma, a_i\rangle = -1$ and $2\gamma + \sum_i a_i = 0$. With the fourth taken one step up, the five roots $\gamma, a_1, a_2, a_3, a_4 + \delta$ have the Cartan matrix of affine D4, whose null vector is $2\gamma + \sum_i a_i + \delta = \delta$. The four reflections in $a_i + \delta$, applied in turn, give
+
+\[\gamma + n\delta \;\longmapsto\; -\gamma + (n + 4)\,\delta ,\]
+
+a theorem \mk{CRY-123}. In all 15120 such configurations, $\gamma$ goes to its negative four steps along $\delta$ and, with the arms of $-\gamma$ next, back to itself after eight (computed exactly) \mk{CRY-774, CRY-889}. The product of the four reflections is an involution: it moves a root $x$ by $2\langle x, \gamma\rangle$ steps along $\delta$, so only $\pm\gamma$ move four steps, and applying it again brings them back (computed exactly) \mk{CRY-830}.
+
+\paragraph{The tick by the arms}
+The statement at the head of the section, in full. Write $c_{A_4} = s_8 s_7 s_6 s_5$, $c_{A_2} = s_1 s_3$, $c_{A_1} = s_2$ for the Coxeter elements of the three arms, and $s_0$ for the reflection in the highest root $\theta = (2, 3, 4, 6, 5, 4, 3, 2)$, which is how the affine node's reflection acts on E8. A product applies its right factor first. Then, as an identity of whole-number matrices for the standard order,
+
+\[W = s_0\,\big(c_{A_4}\, c_{A_2}\, c_{A_1}\big)\, s_4 = c_{A_1}\, c_{A_2}\, c_{A_5}\, s_4, \qquad c_{A_5} = s_0\, c_{A_4},\]
+
+the three arms' elements commute pairwise and have orders exactly 5, 3 and 2, and $c_{A_5}$, the Coxeter element of the chain of nodes 5, 6, 7, 8 and the affine node, has order exactly 6 (Lean) \mk{CRY-1634}. Unlike the first statement of this section, no conjugation is needed here; the price is the two reflections $s_4$ and $s_0$ at the ends.
+
+What this does not say: no theorem joins an arm's element to a ring of the tick. The tick's characteristic polynomial has factors of orders 1, 2, 3 and 5 on spaces of dimensions 1, 1, 2 and 4 (section 'Three clocks'), and the spaces of the rings are not the spans of the arms: the root of the trivalent node has none of its length on the rings of two and three and $4/5$ of it on the ring of five, and the roots of nodes 1, 2 and 3 have $6/5$ there (computed exactly; the table is Lean in the next section) \mk{CRY-1568}. The dimensions $1, 1, 2, 4$ are $1$ and then $p - 1$ for each arm: a count, with no mechanism found.
+
+All 256 orders of the nine reflections give one tick up to an element that fixes the highest root (section 'A bit is a meeting'); the picture by the arms belongs to the standard order.
+
+\paragraph{What is open}
+\begin{itemize}
+\item Which of the 256 orders of the nine reflections the structure takes. The order thirty, the square of $b$ and the counts of roots do not depend on it; which root stands on which ring does.
+\item A theorem from the arms' orders 5, 3, 2 to the rings' periods and dimensions.
+\end{itemize}
+
+\paragraph{What is put in}
+Time is given: it is the ticking \mk{CRY-002}. Extending E8 to E9 up to E13, the cut at the ninth node, and a Wick rotation by hand in the boosts of $\mathrm{Spin}(1,3)$ are taken as stated \mk{CRY-418}.

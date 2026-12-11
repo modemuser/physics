@@ -1,0 +1,1 @@
+'Physics.Attach.Batch27.BitsAreFourWaves.bits_are_four_waves' depends on axioms: [propext, Classical.choice, Quot.sound]

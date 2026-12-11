@@ -1,0 +1,382 @@
+Run 2010: Multi-storey Class C up-type masses, E9 place-3 norms, reflection orders, and exact CKM.
+
+--- 0A. Computing exact Q(lambda_n) storey data for n in {12,13,18,25,38}, orders {c, bip, lit, asc} ---
+  E12: Salem deg=10, lam=1.261230961137139, <u+,u->(c,bip,lit,asc)=['-12.2005', '-12.2005', '-12.2005', '-12.2005']
+  E13: Salem deg= 8, lam=1.280638156267758, <u+,u->(c,bip,lit,asc)=['-20.3327', '-20.3327', '-20.3327', '-20.3327']
+  E18: Salem deg=12, lam=1.315914431925947, <u+,u->(c,bip,lit,asc)=['-135.666', '-135.666', '-135.666', '-135.666']
+  E25: Salem deg=18, lam=1.323576201646802, <u+,u->(c,bip,lit,asc)=['-1138.42', '-1138.42', '-1138.42', '-1138.42']
+  E38: Salem deg=30, lam=1.324688951067706, <u+,u->(c,bip,lit,asc)=['-45635.4', '-45635.4', '-45635.4', '-45635.4']
+  Distance scales prod_{13}^N lambda_n: E13=1.280638156, E18=4.875842647, E25=34.32150836, E38=1324.518463
+
+--- 0B. Exact E9 E3/E4 pocket norms & Q(phi) split kappa = phi+2, 3-phi across 4 orders ---
+  E9 Q_e4 order-invariant across (c,bip,lit,asc): False (c==bip: False, c==lit: False, c==asc: False)
+  E9 Q_e3 order-invariant across (c,bip,lit,asc): False (c==bip: False, c==lit: False, c==asc: False)
+  E9 Q_e4_1 (Q(phi) split) c==bip: False, c==lit: False
+  E9 pocket norms by tick_kind (order c):
+    L                       : (E4=6/5, E3=1/2, kap*n=2, n/kap=4/5), (E4=6/5, E3=1/2, kap*n=4, n/kap=2/5)
+    Lbar                    : (E4=6/5, E3=1/2, kap*n=2, n/kap=4/5), (E4=6/5, E3=1/2, kap*n=4, n/kap=2/5)
+    Q                       : (E4=4/5, E3=7/6, kap*n=2, n/kap=2/5)
+    Qbar                    : (E4=4/5, E3=7/6, kap*n=2, n/kap=2/5)
+    W                       : (E4=0, E3=2, kap*n=0, n/kap=0)
+    X                       : (E4=0, E3=7/6, kap*n=0, n/kap=0)
+    d^c                     : (E4=6/5, E3=2/3, kap*n=2, n/kap=4/5), (E4=6/5, E3=2/3, kap*n=4, n/kap=2/5)
+    dbar                    : (E4=6/5, E3=2/3, kap*n=2, n/kap=4/5), (E4=6/5, E3=2/3, kap*n=4, n/kap=2/5)
+    e^c                     : (E4=4/5, E3=0, kap*n=2, n/kap=2/5)
+    ebar                    : (E4=4/5, E3=0, kap*n=2, n/kap=2/5)
+    gluon                   : (E4=0, E3=2, kap*n=0, n/kap=0)
+    nu^c/singlet            : (E4=2, E3=0, kap*n=4, n/kap=6/5), (E4=2, E3=0, kap*n=6, n/kap=4/5)
+    u^c                     : (E4=4/5, E3=2/3, kap*n=2, n/kap=2/5)
+    ubar(u)                 : (E4=4/5, E3=2/3, kap*n=2, n/kap=2/5)
+  E9 pocket norms by old_kind (order c):
+    -d                      : 7 distinct tuples; E4 in ['2', '4/5', '6/5'], E3 in ['0', '1/2', '2/3', '7/6']
+    -d^c                    : 8 distinct tuples; E4 in ['0', '2', '4/5', '6/5'], E3 in ['0', '1/2', '2', '2/3', '7/6']
+    -e                      : 4 distinct tuples; E4 in ['0', '4/5', '6/5'], E3 in ['0', '1/2', '2/3', '7/6']
+    -e^c                    : 4 distinct tuples; E4 in ['0', '4/5', '6/5'], E3 in ['1/2', '2/3', '7/6']
+    -nu                     : 4 distinct tuples; E4 in ['2', '4/5', '6/5'], E3 in ['0', '1/2', '2/3', '7/6']
+    -nu^c                   : 4 distinct tuples; E4 in ['4/5', '6/5'], E3 in ['1/2', '2/3', '7/6']
+    -u                      : 8 distinct tuples; E4 in ['0', '2', '4/5', '6/5'], E3 in ['0', '1/2', '2/3', '7/6']
+    -u^c                    : 9 distinct tuples; E4 in ['0', '2', '4/5', '6/5'], E3 in ['0', '1/2', '2', '2/3', '7/6']
+    d                       : 7 distinct tuples; E4 in ['2', '4/5', '6/5'], E3 in ['0', '1/2', '2/3', '7/6']
+    d^c                     : 8 distinct tuples; E4 in ['0', '2', '4/5', '6/5'], E3 in ['0', '1/2', '2', '2/3', '7/6']
+    e                       : 4 distinct tuples; E4 in ['0', '4/5', '6/5'], E3 in ['0', '1/2', '2/3', '7/6']
+    e^c                     : 4 distinct tuples; E4 in ['0', '4/5', '6/5'], E3 in ['1/2', '2/3', '7/6']
+    nonmat:Higgs_10_6       : 8 distinct tuples; E4 in ['0', '2', '4/5', '6/5'], E3 in ['0', '1/2', '2', '2/3', '7/6']
+    nonmat:W_boson          : (E4=6/5, E3=1/2, kap*n=2, n/kap=4/5)
+    nonmat:gluon            : (E4=4/5, E3=2/3, kap*n=2, n/kap=2/5), (E4=6/5, E3=2/3, kap*n=2, n/kap=4/5)
+    nonmat:leptoquark_3_2   : 5 distinct tuples; E4 in ['4/5', '6/5'], E3 in ['0', '1/2', '2/3', '7/6']
+    nonmat:other_triplet_or_10_6: 10 distinct tuples; E4 in ['0', '2', '4/5', '6/5'], E3 in ['0', '1/2', '2', '2/3', '7/6']
+    nonmat:room_carrier     : (E4=4/5, E3=7/6, kap*n=2, n/kap=2/5), (E4=6/5, E3=1/2, kap*n=4, n/kap=2/5), (E4=6/5, E3=2/3, kap*n=4, n/kap=2/5)
+    nu                      : 4 distinct tuples; E4 in ['2', '4/5', '6/5'], E3 in ['0', '1/2', '2/3', '7/6']
+    nu^c                    : 4 distinct tuples; E4 in ['4/5', '6/5'], E3 in ['1/2', '2/3', '7/6']
+    u                       : 8 distinct tuples; E4 in ['0', '2', '4/5', '6/5'], E3 in ['0', '1/2', '2/3', '7/6']
+    u^c                     : 9 distinct tuples; E4 in ['0', '2', '4/5', '6/5'], E3 in ['0', '1/2', '2', '2/3', '7/6']
+
+--- 0C. Class C 60 placements & SU(2)_L weak-doublet alignment (E_W) check ---
+  W^- root connecting QUc[c][i] -> QDc[c][i] across all 3 colours and 5 places: W (unique: True)
+  60 Class C placements verified: u_solo == r_solo == Q(Pb) in ALL 60/60 placements: True
+  E_W(QUk) vs QDk overlap: diagonal +-1 only, -1 sign flips across (placement, colour, row) = 63 (important for CKM phases!)
+
+====================================================================================================
+PART 1. EXACT STRUCTURE: 1+(2x2) BLOCK, E_W ALIGNMENT, AND SYMBOLIC UP/DOWN/CKM FORMULAS
+  All 60 Class C placements (multi-storey E9_E4_dir + sym + ten_mirror + kp_L*km_R+km_L*kp_R):
+    broken_up=0/60, broken_dn=0/60, 1-gen-unmixed (4 zeros + 1 one)=60/60, max |J_CKM|=0.0
+  Check E_W-aligned down vs run2009 independent QDk basis: max singular-value difference = 0.0 (identical spectrum!)
+
+====================================================================================================
+PART 2. NAMED ORDER-c MULTI-STOREY CANDIDATES: EXACT WEIGHTS, UP RATIOS (TIED & FREE), AND CKM
+
+  === PDG_c_min: c p3=1 sym min_place kp(right) frame 14,23 J=4X (PDG) ===
+    S_L = ['0.264017', '0.438216', '0.0027131', '0.238152', '0.238152']
+    S_D = ['0.290137', '3.0', '0.521892', '0.271076', '3.0'], Delta_D/(S22*S55) = 0.888889
+    S_U = ['1.50797', '1.57548', '1.39817', '2.08073'], Delta_U/(S11*S44) = 0.929134
+    Unit (1,1,1) up masses: ['0.978416', '1.18244', '1.54233'], ratios (2/1,3/2,3/1)=(1.209, 1.304, 1.576)
+    Down exact solutions for PDG: 1 ; Up exact free-amount solutions for PDG: 3
+    [Down sol #0] (a,b,v)=(6.5059, 177.26, 3416.96) | lep_ok=True pred/meas=[0.6632, 0.8187, 0.9016]
+       TIED UP (using down a,b,v): m_u=(209.6, 3032.7, 3485.2) MeV | ratios (c/u, t/c, t/u)=(14.469, 1.1492, 16.628) | up_ok=False within=[40.729, 117.992]
+       TIED CKM |V| = [[1.0, 0.0, 0.0], [0.0, 0.00341, 0.99999], [0.0, 0.99999, 0.00341]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Free UP sol #0] (a_u,b_u,v_u)=(140554.0, 1.82673, 1294.68) | ratio u/d=(2.16e+4, 0.01031, 0.3789)
+       FREE CKM |V| = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.00114], [0.0, 0.00114, 1.0]] | |V_us|=0.00000, |V_cb|=0.00114, |V_ub|=0.00000 | rel_phase=0.0 | J_CKM=0.0
+    [Free UP sol #1] (a_u,b_u,v_u)=(140557.0, 1076.5, 2.19696) | ratio u/d=(2.16e+4, 6.073, 0.000643)
+       FREE CKM |V| = [[0.0, 1.0, 0.00089], [1.0, 0.0, 0.0], [0.0, 0.00089, 1.0]] | |V_us|=1.00000, |V_cb|=0.00000, |V_ub|=0.00089 | rel_phase=0.0 | J_CKM=0.0
+    [Free UP sol #2] (a_u,b_u,v_u)=(1036.57, 145972.0, 2.19696) | ratio u/d=(159.3, 823.5, 0.000643)
+       FREE CKM |V| = [[0.0, 1.0, 0.00043], [0.0, 0.00043, 1.0], [1.0, 0.0, 0.0]] | |V_us|=1.00000, |V_cb|=1.00000, |V_ub|=0.00043 | rel_phase=0.0 | J_CKM=0.0
+
+  === PDG_c_ten: c p3=1 sym ten_mirror kp(right) frame 14,23 J=4X (PDG) ===
+    S_L = ['0.264017', '0.438216', '0.0027131', '0.238152', '0.238152']
+    S_D = ['0.291076', '2.27144', '0.268972', '0.274583', '2.24265'], Delta_D/(S22*S55) = 0.379557
+    S_U = ['1.51525', '1.56005', '0.93927', '2.10138'], Delta_U/(S11*S44) = 0.929803
+    Unit (1,1,1) up masses: ['0.969159', '0.983147', '1.54253'], ratios (2/1,3/2,3/1)=(1.014, 1.569, 1.592)
+    Down exact solutions for PDG: 1 ; Up exact free-amount solutions for PDG: 3
+    [Down sol #0] (a,b,v)=(9.06242, 176.568, 3926.9) | lep_ok=True pred/meas=[0.9238, 0.8155, 1.0357]
+       TIED UP (using down a,b,v): m_u=(171.12, 3468.2, 4025.2) MeV | ratios (c/u, t/c, t/u)=(20.267, 1.1606, 23.522) | up_ok=False within=[29.077, 116.835]
+       TIED CKM |V| = [[1.0, 0.0, 0.0], [0.0, 0.0054, 0.99999], [0.0, 0.99999, 0.0054]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Free UP sol #0] (a_u,b_u,v_u)=(140216.0, 2.22874, 1287.84) | ratio u/d=(1.547e+4, 0.01262, 0.328)
+       FREE CKM |V| = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.00053], [0.0, 0.00053, 1.0]] | |V_us|=0.00000, |V_cb|=0.00053, |V_ub|=0.00000 | rel_phase=0.0 | J_CKM=0.0
+    [Free UP sol #1] (a_u,b_u,v_u)=(140219.0, 1313.41, 2.18535) | ratio u/d=(1.547e+4, 7.439, 0.0005565)
+       FREE CKM |V| = [[0.0, 1.0, 0.00255], [1.0, 0.0, 0.0], [0.0, 0.00255, 1.0]] | |V_us|=1.00000, |V_cb|=0.00000, |V_ub|=0.00255 | rel_phase=0.0 | J_CKM=0.0
+    [Free UP sol #2] (a_u,b_u,v_u)=(1034.07, 178096.0, 2.18535) | ratio u/d=(114.1, 1009.0, 0.0005565)
+       FREE CKM |V| = [[0.0, 1.0, 0.00209], [0.0, 0.00209, 1.0], [1.0, 0.0, 0.0]] | |V_us|=1.00000, |V_cb|=1.00000, |V_ub|=0.00209 | rel_phase=0.0 | J_CKM=0.0
+
+  === PDG_c_root: c p3=1 sym root_storey kp(right) frame 14,23 J=4X (PDG) ===
+    S_L = ['0.264017', '0.438216', '0.0027131', '0.238152', '0.238152']
+    S_D = ['0.291104', '2.2384', '0.536495', '0.275417', '2.2384'], Delta_D/(S22*S55) = 0.386253
+    S_U = ['1.65216', '2.15746', '0.305247', '2.11764'], Delta_U/(S11*S44) = 0.918938
+    Unit (1,1,1) up masses: ['0.552492', '0.988902', '1.67684'], ratios (2/1,3/2,3/1)=(1.79, 1.696, 3.035)
+    Down exact solutions for PDG: 1 ; Up exact free-amount solutions for PDG: 3
+    [Down sol #0] (a,b,v)=(6.41675, 176.654, 3955.78) | lep_ok=True pred/meas=[0.6541, 0.8159, 1.0433]
+       TIED UP (using down a,b,v): m_u=(97.6, 4070.4, 4108.6) MeV | ratios (c/u, t/c, t/u)=(41.705, 1.0094, 42.096) | up_ok=False within=[14.13, 134.339]
+       TIED CKM |V| = [[1.0, 0.0, 0.0], [0.0, 0.99958, 0.02884], [0.0, 0.02884, 0.99958]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Free UP sol #0] (a_u,b_u,v_u)=(134279.0, 3.90956, 1290.45) | ratio u/d=(2.093e+4, 0.02213, 0.3262)
+       FREE CKM |V| = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.00039], [0.0, 0.00039, 1.0]] | |V_us|=0.00000, |V_cb|=0.00039, |V_ub|=0.00000 | rel_phase=0.0 | J_CKM=0.0
+    [Free UP sol #1] (a_u,b_u,v_u)=(134284.0, 2303.93, 2.18977) | ratio u/d=(2.093e+4, 13.04, 0.0005536)
+       FREE CKM |V| = [[0.0, 1.0, 0.00179], [1.0, 0.0, 0.0], [0.0, 0.00179, 1.0]] | |V_us|=1.00000, |V_cb|=0.00000, |V_ub|=0.00179 | rel_phase=0.0 | J_CKM=0.0
+    [Free UP sol #2] (a_u,b_u,v_u)=(990.302, 312409.0, 2.18977) | ratio u/d=(154.3, 1768.0, 0.0005536)
+       FREE CKM |V| = [[0.0, 1.0, 0.00129], [0.0, 0.00129, 1.0], [1.0, 0.0, 0.0]] | |V_us|=1.00000, |V_cb|=1.00000, |V_ub|=0.00129 | rel_phase=0.0 | J_CKM=0.0
+
+  === MZ_c_J2X: c p3=1 dist ten_mirror kp_L*km_R+km_L*kp_R frame 14,23 J=2X (MZ) ===
+    S_L = ['1.96351', '4.0', '7.04873e+11', '138198.0', '674311.0']
+    S_D = ['2.15555', '12.0', '1.47792e+11', '3.01956e+6', '136547.0'], Delta_D/(S22*S55) = 0.811666
+    S_U = ['4.42974', '0.896614', '2.60518e+10', '43318.7'], Delta_U/(S11*S44) = 0.940182
+    Unit (1,1,1) up masses: ['2.14779', '147.172', '161406.0'], ratios (2/1,3/2,3/1)=(68.52, 1097.0, 7.515e+4)
+    Down exact solutions for MZ: 6 ; Up exact free-amount solutions for MZ: 3
+    [Down sol #0] (a,b,v)=(7.54349e-6, 1.66313, 22.4315) | lep_ok=False pred/meas=[13.0162, 0.3097, 0.3541]
+       TIED UP (using down a,b,v): m_u=(15.019, 3301.3, 2.6844e+5) MeV | ratios (c/u, t/c, t/u)=(219.8, 81.314, 17873.0) | up_ok=False within=[2.217, 3.411]
+       TIED CKM |V| = [[0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Down sol #1] (a,b,v)=(7.54349e-6, 0.0316513, 1179.84) | lep_ok=False pred/meas=[13.0162, 0.1146, 0.9555]
+       TIED UP (using down a,b,v): m_u=(789.97, 5108.7, 1.7364e+5) MeV | ratios (c/u, t/c, t/u)=(6.467, 33.989, 219.8) | up_ok=False within=[75.368, 8.161]
+       TIED CKM |V| = [[0.0, 0.0, 1.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Down sol #2] (a,b,v)=(0.000143066, 1.66313, 0.638715) | lep_ok=False pred/meas=[5.1368, 1.1694, 0.3541]
+       TIED UP (using down a,b,v): m_u=(0.42766, 94.0, 2.6844e+5) MeV | ratios (c/u, t/c, t/u)=(219.8, 2855.7, 6.277e+5) | up_ok=False within=[2.217, 10.295]
+       TIED CKM |V| = [[1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 1.0, 0.0]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Down sol #3] (a,b,v)=(0.000143066, 0.00166866, 1179.84) | lep_ok=True pred/meas=[1.2749, 1.1694, 0.9555]
+       TIED UP (using down a,b,v): m_u=(269.33, 789.97, 1.7364e+5) MeV | ratios (c/u, t/c, t/u)=(2.9331, 219.8, 644.7) | up_ok=False within=[166.174, 1.262]
+       TIED CKM |V| = [[0.0, 1.0, 0.0], [1e-05, 0.0, 1.0], [1.0, 0.0, 1e-05]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Down sol #4] (a,b,v)=(0.00751748, 0.0316109, 1.18405) | lep_ok=False pred/meas=[3.0427, 0.1295, 3.6143]
+       TIED UP (using down a,b,v): m_u=(0.79294, 174.26, 5102.2) MeV | ratios (c/u, t/c, t/u)=(219.76, 29.279, 6434.5) | up_ok=False within=[2.218, 9.474]
+       TIED CKM |V| = [[1.0, 0.00114, 0.0], [0.00114, 1.0, 0.0], [0.0, 0.0, 1.0]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Down sol #5] (a,b,v)=(0.00751748, 0.000843957, 22.4482) | lep_ok=False pred/meas=[0.6329, 0.3149, 3.6143]
+       TIED UP (using down a,b,v): m_u=(15.03, 136.22, 3303.7) MeV | ratios (c/u, t/c, t/u)=(9.0629, 24.253, 219.8) | up_ok=False within=[53.78, 11.437]
+       TIED CKM |V| = [[0.02198, 0.99976, 0.0], [0.0, 0.0, 1.0], [0.99976, 0.02198, 0.0]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Free UP sol #0] (a_u,b_u,v_u)=(81579.5, 7.86836e-6, 4.33773) | ratio u/d=(5.702e+8, 0.004715, 0.003677)
+       FREE CKM |V| = [[0.0, 1.0, 0.0], [1.0, 0.0, 0.0009], [0.0009, 0.0, 1.0]] | |V_us|=1.00000, |V_cb|=0.00090, |V_ub|=0.00000 | rel_phase=0.0 | J_CKM=0.0
+    [Free UP sol #1] (a_u,b_u,v_u)=(81579.5, 0.00383505, 0.0088997) | ratio u/d=(5.702e+8, 2.298, 7.543e-6)
+       FREE CKM |V| = [[1.0, 0.0, 1e-05], [0.0, 1.0, 0.0], [1e-05, 0.0, 1.0]] | |V_us|=0.00000, |V_cb|=0.00000, |V_ub|=0.00001 | rel_phase=0.0 | J_CKM=0.0
+    [Free UP sol #2] (a_u,b_u,v_u)=(294.104, 1.06378, 0.0088997) | ratio u/d=(2.056e+6, 637.5, 7.543e-6)
+       FREE CKM |V| = [[1.0, 0.0, 0.00051], [0.00051, 0.0, 1.0], [0.0, 1.0, 0.0]] | |V_us|=0.00000, |V_cb|=1.00000, |V_ub|=0.00051 | rel_phase=0.0 | J_CKM=0.0
+
+  === MZ_c_J3X_1: c p3=1 dist ten_mirror kp_L*km_R+km_L*kp_R frame 14,23 J=3X (MZ) ===
+    S_L = ['1.96351', '0.292006', '7.04873e+11', '138198.0', '674311.0']
+    S_D = ['2.15555', '0.398976', '1.47792e+11', '3.01956e+6', '136547.0'], Delta_D/(S22*S55) = 0.903724
+    S_U = ['4.42974', '12.0', '2.60518e+10', '145165.0'], Delta_U/(S11*S44) = 0.701772
+    Unit (1,1,1) up masses: ['3.01803', '269.414', '161406.0'], ratios (2/1,3/2,3/1)=(89.27, 599.1, 5.348e+4)
+    Down exact solutions for MZ: 6 ; Up exact free-amount solutions for MZ: 3
+    [Down sol #0] (a,b,v)=(7.54349e-6, 1.66313, 123.02) | lep_ok=False pred/meas=[13.0162, 0.4582, 0.3541]
+       TIED UP (using down a,b,v): m_u=(301.34, 33143.0, 2.6844e+5) MeV | ratios (c/u, t/c, t/u)=(109.99, 8.0994, 890.83) | up_ok=False within=[4.431, 34.247]
+       TIED CKM |V| = [[0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Down sol #1] (a,b,v)=(7.54349e-6, 0.0316513, 6470.52) | lep_ok=False pred/meas=[13.0162, 0.1146, 1.4158]
+       TIED UP (using down a,b,v): m_u=(5108.7, 15849.0, 1.7432e+6) MeV | ratios (c/u, t/c, t/u)=(3.1024, 109.99, 341.23) | up_ok=False within=[157.102, 2.522]
+       TIED CKM |V| = [[1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 1.0, 0.0]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Down sol #2] (a,b,v)=(0.000143066, 1.66313, 3.50287) | lep_ok=False pred/meas=[5.5233, 1.1694, 0.3541]
+       TIED UP (using down a,b,v): m_u=(8.5803, 943.71, 2.6844e+5) MeV | ratios (c/u, t/c, t/u)=(109.99, 284.45, 31286.0) | up_ok=False within=[4.431, 1.025]
+       TIED CKM |V| = [[1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 1.0, 0.0]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Down sol #3] (a,b,v)=(0.000143066, 0.00166863, 6470.52) | lep_ok=True pred/meas=[1.2749, 1.1694, 1.4158]
+       TIED UP (using down a,b,v): m_u=(269.33, 15849.0, 1.7432e+6) MeV | ratios (c/u, t/c, t/u)=(58.848, 109.99, 6472.5) | up_ok=False within=[8.282, 2.522]
+       TIED CKM |V| = [[0.0, 1.0, 0.0], [1e-05, 0.0, 1.0], [1.0, 0.0, 1e-05]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Down sol #4] (a,b,v)=(0.00751748, 0.0316109, 6.49288) | lep_ok=False pred/meas=[4.4974, 0.1297, 3.6143]
+       TIED UP (using down a,b,v): m_u=(15.904, 1749.3, 5102.2) MeV | ratios (c/u, t/c, t/u)=(109.99, 2.9168, 320.81) | up_ok=False within=[4.431, 95.099]
+       TIED CKM |V| = [[1.0, 0.00082, 0.0], [0.00082, 1.0, 0.0], [0.0, 0.0, 1.0]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Down sol #5] (a,b,v)=(0.00751748, 0.00069018, 123.126) | lep_ok=False pred/meas=[0.5228, 0.4619, 3.6143]
+       TIED UP (using down a,b,v): m_u=(111.4, 301.6, 33172.0) MeV | ratios (c/u, t/c, t/u)=(2.7074, 109.99, 297.77) | up_ok=False within=[180.029, 2.522]
+       TIED CKM |V| = [[0.0, 0.0, 1.0], [0.01572, 0.99988, 0.0], [0.99988, 0.01572, 0.0]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Free UP sol #0] (a_u,b_u,v_u)=(81579.3, 7.86836e-6, 2.74269) | ratio u/d=(5.702e+8, 0.004715, 0.0004239)
+       FREE CKM |V| = [[0.0, 1.0, 0.0], [1.0, 0.0, 0.00234], [0.00234, 0.0, 1.0]] | |V_us|=1.00000, |V_cb|=0.00234, |V_ub|=0.00000 | rel_phase=0.0 | J_CKM=0.0
+    [Free UP sol #1] (a_u,b_u,v_u)=(81579.5, 0.00383505, 0.00562716) | ratio u/d=(5.702e+8, 2.298, 8.697e-7)
+       FREE CKM |V| = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]] | |V_us|=0.00000, |V_cb|=0.00000, |V_ub|=0.00000 | rel_phase=0.0 | J_CKM=0.0
+    [Free UP sol #2] (a_u,b_u,v_u)=(294.104, 1.06378, 0.00562717) | ratio u/d=(2.056e+6, 637.5, 8.697e-7)
+       FREE CKM |V| = [[1.0, 0.0, 0.00133], [0.00133, 0.0, 1.0], [0.0, 1.0, 0.0]] | |V_us|=0.00000, |V_cb|=1.00000, |V_ub|=0.00133 | rel_phase=0.0 | J_CKM=0.0
+
+  === MZ_c_J3X_E12: c p3=E12 dist ten_mirror kp_L*km_R+km_L*kp_R frame 14,23 J=3X (MZ) ===
+    S_L = ['0.429415', '0.292006', '7.04873e+11', '138198.0', '674311.0']
+    S_D = ['0.243748', '0.398976', '1.47792e+11', '3.01956e+6', '136547.0'], Delta_D/(S22*S55) = 0.903724
+    S_U = ['0.399775', '0.408502', '2.60518e+10', '145165.0'], Delta_U/(S11*S44) = 0.793091
+    Unit (1,1,1) up masses: ['0.722017', '269.412', '161406.0'], ratios (2/1,3/2,3/1)=(373.1, 599.1, 2.235e+5)
+    Down exact solutions for MZ: 6 ; Up exact free-amount solutions for MZ: 5
+    [Down sol #0] (a,b,v)=(7.54349e-6, 1.66313, 123.128) | lep_ok=False pred/meas=[13.0162, 0.4581, 0.3541]
+       TIED UP (using down a,b,v): m_u=(55.647, 33172.0, 2.6844e+5) MeV | ratios (c/u, t/c, t/u)=(596.12, 8.0923, 4824.0) | up_ok=False within=[1.223, 34.277]
+       TIED CKM |V| = [[0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Down sol #1] (a,b,v)=(7.54349e-6, 0.0316513, 6470.52) | lep_ok=False pred/meas=[13.0162, 0.1146, 1.4158]
+       TIED UP (using down a,b,v): m_u=(2924.3, 5108.7, 1.7432e+6) MeV | ratios (c/u, t/c, t/u)=(1.747, 341.23, 596.12) | up_ok=False within=[278.996, 1.23]
+       TIED CKM |V| = [[0.0, 0.0, 1.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Down sol #2] (a,b,v)=(0.000143066, 1.66313, 6.22722) | lep_ok=False pred/meas=[5.3788, 1.1694, 0.3541]
+       TIED UP (using down a,b,v): m_u=(2.8143, 1677.7, 2.6844e+5) MeV | ratios (c/u, t/c, t/u)=(596.12, 160.01, 95383.0) | up_ok=False within=[1.223, 1.734]
+       TIED CKM |V| = [[1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 1.0, 0.0]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Down sol #3] (a,b,v)=(0.000143066, 0.00166863, 6470.52) | lep_ok=True pred/meas=[1.2749, 1.1694, 1.4158]
+       TIED UP (using down a,b,v): m_u=(269.33, 2924.3, 1.7432e+6) MeV | ratios (c/u, t/c, t/u)=(10.858, 596.12, 6472.5) | up_ok=False within=[44.89, 2.149]
+       TIED CKM |V| = [[0.0, 1.0, 0.0], [1e-05, 0.0, 1.0], [1.0, 0.0, 1e-05]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Down sol #4] (a,b,v)=(0.00751748, 0.0316109, 6.49362) | lep_ok=False pred/meas=[4.4972, 0.1297, 3.6143]
+       TIED UP (using down a,b,v): m_u=(2.9347, 1749.5, 5102.2) MeV | ratios (c/u, t/c, t/u)=(596.12, 2.9164, 1738.5) | up_ok=False within=[1.223, 95.11]
+       TIED CKM |V| = [[1.0, 0.00083, 0.0], [0.00083, 1.0, 0.0], [0.0, 0.0, 1.0]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Down sol #5] (a,b,v)=(0.00751748, 0.00069018, 123.126) | lep_ok=False pred/meas=[0.5228, 0.4619, 3.6143]
+       TIED UP (using down a,b,v): m_u=(55.646, 111.4, 33172.0) MeV | ratios (c/u, t/c, t/u)=(2.0019, 297.77, 596.12) | up_ok=False within=[243.466, 1.074]
+       TIED CKM |V| = [[0.01572, 0.99988, 0.0], [0.0, 0.0, 1.0], [0.99988, 0.01572, 0.0]] | rel_phase=0.0 rad | J_CKM=0.0
+    [Free UP sol #0] (a_u,b_u,v_u)=(271558.0, 7.86836e-6, 2.57996) | ratio u/d=(1.898e+9, 0.004715, 0.0003987)
+       FREE CKM |V| = [[0.0, 1.0, 0.0], [1.0, 0.0, 0.00184], [0.00184, 0.0, 1.0]] | |V_us|=1.00000, |V_cb|=0.00184, |V_ub|=0.00000 | rel_phase=0.0 | J_CKM=0.0
+    [Free UP sol #1] (a_u,b_u,v_u)=(973.055, 7.86836e-6, 637.314) | ratio u/d=(6.801e+6, 0.004715, 0.09849)
+       FREE CKM |V| = [[0.0, 1.0, 0.0], [0.00164, 0.0, 1.0], [1.0, 0.0, 0.00164]] | |V_us|=1.00000, |V_cb|=1.00000, |V_ub|=0.00000 | rel_phase=0.0 | J_CKM=0.0
+    [Free UP sol #2] (a_u,b_u,v_u)=(271558.0, 0.00383505, 0.00529329) | ratio u/d=(1.898e+9, 2.298, 8.181e-7)
+       FREE CKM |V| = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]] | |V_us|=0.00000, |V_cb|=0.00000, |V_ub|=0.00000 | rel_phase=0.0 | J_CKM=0.0
+    [Free UP sol #3] (a_u,b_u,v_u)=(979.0, 1.06378, 0.0052933) | ratio u/d=(6.843e+6, 637.5, 8.181e-7)
+       FREE CKM |V| = [[1.0, 0.0, 0.00104], [0.00104, 0.0, 1.0], [0.0, 1.0, 0.0]] | |V_us|=0.00000, |V_cb|=1.00000, |V_ub|=0.00104 | rel_phase=0.0 | J_CKM=0.0
+    [Free UP sol #4] (a_u,b_u,v_u)=(1.29859, 1.06378, 2.2976) | ratio u/d=(9077.0, 637.5, 0.0003551)
+       FREE CKM |V| = [[0.00061, 0.0, 1.0], [1.0, 0.0, 0.00061], [0.0, 1.0, 0.0]] | |V_us|=0.00000, |V_cb|=0.00061, |V_ub|=1.00000 | rel_phase=0.0 | J_CKM=0.0
+
+====================================================================================================
+PART 3. EXACT ORIGIN OF RELATIVE PHASE alpha_d - alpha_u & SYMPY VERIFICATION
+  run1968 12,34 J=1X  | base                 ten_mirror : arg(S14_U)/pi=+0.50000, arg(S25_D)/pi=-0.50000, diff/pi=-1.00000
+  run1968 12,34 J=1X  | kp(right)            ten_mirror : arg(S14_U)/pi=-0.50000, arg(S25_D)/pi=-0.50000, diff/pi=+0.00000
+  run1968 12,34 J=1X  | kp(right)            min_place  : arg(S14_U)/pi=-0.50000, arg(S25_D)/pi=-0.50000, diff/pi=+0.00000
+  run1968 12,34 J=1X  | kp_L*km_R+km_L*kp_R  ten_mirror : arg(S14_U)/pi=-0.50000, arg(S25_D)/pi=-0.50000, diff/pi=+0.00000
+  frame 14,23 J=1X    | base                 ten_mirror : arg(S14_U)/pi=+0.50000, arg(S25_D)/pi=-0.50000, diff/pi=-1.00000
+  frame 14,23 J=1X    | kp(right)            ten_mirror : arg(S14_U)/pi=-0.50000, arg(S25_D)/pi=-0.50000, diff/pi=+0.00000
+  frame 14,23 J=1X    | kp(right)            min_place  : arg(S14_U)/pi=-0.50000, arg(S25_D)/pi=-0.50000, diff/pi=+0.00000
+  frame 14,23 J=1X    | kp_L*km_R+km_L*kp_R  ten_mirror : arg(S14_U)/pi=+0.50000, arg(S25_D)/pi=-0.50000, diff/pi=-1.00000
+  frame 14,23 J=2X    | base                 ten_mirror : arg(S14_U)/pi=+0.50000, arg(S25_D)/pi=-0.50000, diff/pi=-1.00000
+  frame 14,23 J=2X    | kp(right)            ten_mirror : arg(S14_U)/pi=-0.50000, arg(S25_D)/pi=+0.50000, diff/pi=+1.00000
+  frame 14,23 J=2X    | kp(right)            min_place  : arg(S14_U)/pi=-0.50000, arg(S25_D)/pi=+0.50000, diff/pi=+1.00000
+  frame 14,23 J=2X    | kp_L*km_R+km_L*kp_R  ten_mirror : arg(S14_U)/pi=-0.50000, arg(S25_D)/pi=-0.50000, diff/pi=+0.00000
+  frame 14,23 J=3X    | base                 ten_mirror : arg(S14_U)/pi=+0.00000, arg(S25_D)/pi=+1.00000, diff/pi=+1.00000
+  frame 14,23 J=3X    | kp(right)            ten_mirror : arg(S14_U)/pi=+1.00000, arg(S25_D)/pi=+0.00000, diff/pi=-1.00000
+  frame 14,23 J=3X    | kp(right)            min_place  : arg(S14_U)/pi=+0.00000, arg(S25_D)/pi=+0.00000, diff/pi=+0.00000
+  frame 14,23 J=3X    | kp_L*km_R+km_L*kp_R  ten_mirror : arg(S14_U)/pi=+1.00000, arg(S25_D)/pi=+1.00000, diff/pi=+0.00000
+  frame 14,23 J=4X    | base                 ten_mirror : arg(S14_U)/pi=+1.00000, arg(S25_D)/pi=+0.00000, diff/pi=-1.00000
+  frame 14,23 J=4X    | kp(right)            ten_mirror : arg(S14_U)/pi=+0.00000, arg(S25_D)/pi=+0.00000, diff/pi=+0.00000
+  frame 14,23 J=4X    | kp(right)            min_place  : arg(S14_U)/pi=+0.00000, arg(S25_D)/pi=+0.00000, diff/pi=+0.00000
+  frame 14,23 J=4X    | kp_L*km_R+km_L*kp_R  ten_mirror : arg(S14_U)/pi=+1.00000, arg(S25_D)/pi=+0.00000, diff/pi=-1.00000
+  --- 3B. Exact SymPy symbolic check of 1+(2x2) & V = U_L^+ D_L on canonical placements ---
+  SymPy symbolic proof: G_U and G_D are 1+(2x2) on the exact same row partition (u_solo == r_solo) for arbitrary colour/slot weights on all 5 canonical placements.
+
+====================================================================================================
+PART 4. E9 POCKET NORMS (kappa = phi+2, 3-phi; n_{E9}(r)) & 4-ORDER CLASS C BANK SCAN
+
+  --- 4A. E9 place-3 options on named candidates across 4 reflection orders (c, bip, lit, asc) ---
+    sym_kp_right_min  c   p3=1              : rk(L,U)=(3,3) pass=(True, True, 1.2345659883324205, [0.6632, 0.8187, 0.9016], [1.2346, 1.1012])
+    sym_kp_right_min  c   p3=E12            : rk(L,U)=(3,3) pass=(False, False, 16.17693436520651, [13.3035, 0.8224, 1.1059], [16.1769, 1.3448])
+    sym_kp_right_min  c   p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 1.6526689891735862, [0.4956, 0.819, 0.7518], [1.6527, 1.0893])
+    sym_kp_right_min  c   p3=E9_E4_sqrt     : rk(L,U)=(3,3) pass=(False, False, 2.7450692971812343, [2.2463, 0.8183, 1.1632], [2.7451, 1.4215])
+    sym_kp_right_min  c   p3=E9_E3_dir      : rk(L,U)=(3,3) pass=(False, False, 11.067929215118028, [9.0543, 0.8181, 1.3511], [11.0679, 1.6516])
+    sym_kp_right_min  c   p3=E9_kapE4_dir   : rk(L,U)=(3,3) pass=(False, False, 4.013169294314424, [3.2333, 0.8057, 0.2306], [4.0132, 3.4936])
+    sym_kp_right_min  c   p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(True, True, 1.2736973801446714, [0.6632, 0.8133, 0.6385], [1.2264, 1.2737])
+    sym_kp_right_min  c   p3=E9_invkapE4_dir: rk(L,U)=(3,3) pass=(False, False, 4.954359400132153, [4.0759, 0.8227, 2.2509], [4.9544, 2.736])
+    sym_kp_right_min  bip p3=1              : rk(L,U)=(3,3) pass=(False, False, 13.624440839336216, [4.3136, 0.3166, 0.0235], [13.6244, 13.4634])
+    sym_kp_right_min  bip p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 13.120110538718638, [3.6309, 0.3086, 0.0235], [11.7641, 13.1201])
+    sym_kp_right_min  bip p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(False, False, 13.46514398291868, [3.8418, 0.3167, 0.0235], [12.1295, 13.4651])
+    sym_kp_right_min  lit p3=1              : rk(L,U)=(3,3) pass=(False, False, 10.530092674964395, [5.4083, 0.5136, 0.6763], [10.5301, 1.3168])
+    sym_kp_right_min  lit p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 7.736630917867099, [3.9726, 0.5135, 0.5638], [7.7366, 1.0981])
+    sym_kp_right_min  lit p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(False, False, 10.559880171637706, [5.4083, 0.5122, 0.4787], [10.5599, 1.0699])
+    sym_kp_right_min  asc p3=1              : rk(L,U)=(3,3) pass=(False, False, 20.060819440629633, [6.7721, 0.3376, 0.0338], [20.0608, 9.9875])
+    sym_kp_right_min  asc p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 12.622286533574535, [4.2615, 0.3376, 0.0329], [12.6223, 10.276])
+    sym_kp_right_min  asc p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(False, False, 20.219793087954024, [6.7721, 0.3349, 0.032], [20.2198, 10.4757])
+    sym_kp_right_ten  c   p3=1              : rk(L,U)=(3,3) pass=(True, True, 1.2699938502295078, [0.9238, 0.8155, 1.0357], [1.1327, 1.27])
+    sym_kp_right_ten  c   p3=E12            : rk(L,U)=(3,3) pass=(False, False, 16.01795224611074, [13.0881, 0.8171, 1.0357], [16.018, 1.2676])
+    sym_kp_right_ten  c   p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(True, True, 1.2678341720915174, [0.648, 0.8169, 1.0357], [1.2606, 1.2678])
+    sym_kp_right_ten  c   p3=E9_E4_sqrt     : rk(L,U)=(3,3) pass=(False, False, 4.258665557414583, [3.4561, 0.8116, 1.0357], [4.2587, 1.2762])
+    sym_kp_right_ten  c   p3=E9_E3_dir      : rk(L,U)=(3,3) pass=(False, False, 18.05696847702782, [14.5827, 0.8076, 1.0357], [18.057, 1.2824])
+    sym_kp_right_ten  c   p3=E9_kapE4_dir   : rk(L,U)=(3,3) pass=(False, False, 4.5787973607819366, [3.7471, 0.8184, 1.0357], [4.5788, 1.2656])
+    sym_kp_right_ten  c   p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(True, True, 1.2699938502295078, [0.9238, 0.8155, 1.0357], [1.1327, 1.27])
+    sym_kp_right_ten  c   p3=E9_invkapE4_dir: rk(L,U)=(3,3) pass=(False, False, 7.627169877346552, [6.1951, 0.8122, 1.0357], [7.6272, 1.2751])
+    sym_kp_right_ten  bip p3=1              : rk(L,U)=(3,3) pass=(False, False, 27.143854998919245, [10.185, 0.3752, 0.0239], [27.1439, 15.6741])
+    sym_kp_right_ten  bip p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 17.439356502088792, [6.5762, 0.3771, 0.0238], [17.4394, 15.8348])
+    sym_kp_right_ten  bip p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(False, False, 20.020382546729937, [7.5548, 0.3774, 0.0238], [20.0204, 15.8574])
+    sym_kp_right_ten  lit p3=1              : rk(L,U)=(3,3) pass=(False, False, 8.018773234185387, [5.3734, 0.6701, 1.1831], [8.0188, 1.7656])
+    sym_kp_right_ten  lit p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 4.451784963590075, [5.2148, 1.1714, 1.184], [4.4518, 1.0108])
+    sym_kp_right_ten  lit p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(False, False, 4.983535070004278, [5.3002, 1.0635, 1.1835], [4.9835, 1.1128])
+    sym_kp_right_ten  asc p3=1              : rk(L,U)=(3,3) pass=(False, False, 13.197702260072557, [4.4885, 0.3401, 0.0541], [13.1977, 6.2816])
+    sym_kp_right_ten  asc p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 13.756754780930999, [4.6785, 0.3401, 0.0541], [13.7568, 6.2813])
+    sym_kp_right_ten  asc p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(False, False, 14.636104244845933, [4.9777, 0.3401, 0.0541], [14.6361, 6.2815])
+    sym_kp_right_root c   p3=1              : rk(L,U)=(3,3) pass=(True, True, 1.278691851602787, [0.6541, 0.8159, 1.0433], [1.2474, 1.2787])
+    sym_kp_right_root c   p3=E12            : rk(L,U)=(3,3) pass=(False, False, 16.036204925075523, [13.0827, 0.8158, 1.0433], [16.0362, 1.2788])
+    sym_kp_right_root c   p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 1.462558118429252, [0.558, 0.8162, 1.0433], [1.4626, 1.2783])
+    sym_kp_right_root c   p3=E9_E4_sqrt     : rk(L,U)=(3,3) pass=(False, False, 2.1841158177419304, [1.7815, 0.8156, 1.0433], [2.1841, 1.2791])
+    sym_kp_right_root c   p3=E9_E3_dir      : rk(L,U)=(3,3) pass=(False, False, 7.653250680593836, [6.2414, 0.8155, 1.0433], [7.6533, 1.2793])
+    sym_kp_right_root c   p3=E9_kapE4_dir   : rk(L,U)=(3,3) pass=(False, False, 5.74172499933243, [4.69, 0.8168, 1.0433], [5.7417, 1.2773])
+    sym_kp_right_root c   p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(True, True, 1.278691851602787, [0.6541, 0.8159, 1.0433], [1.2474, 1.2787])
+    sym_kp_right_root c   p3=E9_invkapE4_dir: rk(L,U)=(3,3) pass=(False, False, 4.080503497382648, [3.3284, 0.8157, 1.0433], [4.0805, 1.2791])
+    sym_kp_right_root bip p3=1              : rk(L,U)=(3,3) pass=(False, False, 16.50844217803975, [6.2839, 0.3806, 0.0238], [16.5084, 15.979])
+    sym_kp_right_root bip p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 15.940654174128403, [5.7316, 0.3802, 0.0239], [15.0752, 15.9407])
+    sym_kp_right_root bip p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(False, False, 16.50844217803975, [6.2839, 0.3806, 0.0238], [16.5084, 15.979])
+    sym_kp_right_root lit p3=1              : rk(L,U)=(3,3) pass=(False, False, 7.885847934760248, [5.3141, 0.6739, 1.1954], [7.8858, 1.7739])
+    sym_kp_right_root lit p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 10.149427410227343, [5.3336, 0.5255, 1.1954], [10.1494, 2.2747])
+    sym_kp_right_root lit p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(False, False, 7.885847934760248, [5.3141, 0.6739, 1.1954], [7.8858, 1.7739])
+    sym_kp_right_root asc p3=1              : rk(L,U)=(3,3) pass=(False, False, 22.142176347913548, [7.5401, 0.3405, 0.0541], [22.1422, 6.2951])
+    sym_kp_right_root asc p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 15.272576961854716, [5.201, 0.3405, 0.0541], [15.2726, 6.2954])
+    sym_kp_right_root asc p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(False, False, 22.142176347913548, [7.5401, 0.3405, 0.0541], [22.1422, 6.2951])
+    dist_kpkm_J2X     c   p3=1              : rk(L,U)=(3,3) pass=(True, False, 1.2238067181938492, [1.2749, 1.1694, 0.9555], [1.0903, 1.2238])
+    dist_kpkm_J2X     c   p3=E12            : rk(L,U)=(3,3) pass=(False, False, 2.123252065578957, [1.2749, 1.1694, 0.5507], [1.0902, 2.1233])
+    dist_kpkm_J2X     c   p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(True, False, 1.2238067181938768, [1.2749, 1.1694, 0.9555], [1.0903, 1.2238])
+    dist_kpkm_J2X     c   p3=E9_E4_sqrt     : rk(L,U)=(3,3) pass=(True, False, 1.2238067181942005, [1.2749, 1.1694, 0.9555], [1.0903, 1.2238])
+    dist_kpkm_J2X     c   p3=E9_E3_dir      : rk(L,U)=(3,3) pass=(False, False, 3.30272259343242, [1.3715, 1.1694, 0.3541], [1.1729, 3.3027])
+    dist_kpkm_J2X     c   p3=E9_kapE4_dir   : rk(L,U)=(3,3) pass=(True, False, 1.2238067181917833, [1.2749, 1.1694, 0.9555], [1.0903, 1.2238])
+    dist_kpkm_J2X     c   p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(True, False, 1.2238067181938492, [1.2749, 1.1694, 0.9555], [1.0903, 1.2238])
+    dist_kpkm_J2X     c   p3=E9_invkapE4_dir: rk(L,U)=(3,3) pass=(True, False, 1.2238067181943175, [1.2749, 1.1694, 0.9555], [1.0903, 1.2238])
+    dist_kpkm_J2X     bip p3=1              : rk(L,U)=(3,3) pass=(False, False, 9.008712532938356, [2.7854, 0.3092, 0.7392], [9.0087, 2.3907])
+    dist_kpkm_J2X     bip p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 5.201657000862629, [2.7854, 0.5355, 0.7392], [5.2017, 1.3804])
+    dist_kpkm_J2X     bip p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(False, False, 4.251021775308437, [2.7854, 0.6552, 0.7392], [4.251, 1.1281])
+    dist_kpkm_J2X     lit p3=1              : rk(L,U)=(3,3) pass=(False, False, 1.701456339488623, [0.5842, 0.9939, 0.9555], [1.7015, 1.0402])
+    dist_kpkm_J2X     lit p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 1.701456338720354, [0.5842, 0.9939, 0.6228], [1.7015, 1.5961])
+    dist_kpkm_J2X     lit p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(False, False, 1.701456339488623, [0.5842, 0.9939, 0.9555], [1.7015, 1.0402])
+    dist_kpkm_J2X     asc p3=1              : rk(L,U)=(3,3) pass=(False, False, 1.701456339488623, [0.5842, 0.9939, 0.9555], [1.7015, 1.0402])
+    dist_kpkm_J2X     asc p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 1.701456338720354, [0.5842, 0.9939, 0.6228], [1.7015, 1.5961])
+    dist_kpkm_J2X     asc p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(False, False, 1.701456339488623, [0.5842, 0.9939, 0.9555], [1.7015, 1.0402])
+    dist_kpkm_J3X     c   p3=1              : rk(L,U)=(3,3) pass=(True, False, 1.2107927767971878, [1.2749, 1.1694, 1.4158], [1.0902, 1.2108])
+    dist_kpkm_J3X     c   p3=E12            : rk(L,U)=(3,3) pass=(True, False, 1.2107927767971507, [1.2749, 1.1694, 1.4158], [1.0902, 1.2108])
+    dist_kpkm_J3X     c   p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(True, False, 1.210792776797197, [1.2749, 1.1694, 1.4158], [1.0902, 1.2108])
+    dist_kpkm_J3X     c   p3=E9_E4_sqrt     : rk(L,U)=(3,3) pass=(True, False, 1.2107927767972257, [1.2749, 1.1694, 1.4158], [1.0902, 1.2108])
+    dist_kpkm_J3X     c   p3=E9_E3_dir      : rk(L,U)=(3,3) pass=(True, False, 1.2107927767968865, [1.2749, 1.1694, 1.4158], [1.0902, 1.2108])
+    dist_kpkm_J3X     c   p3=E9_both_dir    : rk(L,U)=(3,3) pass=(True, False, 1.2107927767904694, [1.2749, 1.1694, 1.4158], [1.0902, 1.2108])
+    dist_kpkm_J3X     c   p3=E9_kapE4_dir   : rk(L,U)=(3,3) pass=(True, False, 1.2107927767934925, [1.2749, 1.1694, 1.4158], [1.0902, 1.2108])
+    dist_kpkm_J3X     c   p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(True, False, 1.2107927767971878, [1.2749, 1.1694, 1.4158], [1.0902, 1.2108])
+    dist_kpkm_J3X     c   p3=E9_invkapE4_dir: rk(L,U)=(3,3) pass=(True, False, 1.2107927767972004, [1.2749, 1.1694, 1.4158], [1.0902, 1.2108])
+    dist_kpkm_J3X     bip p3=1              : rk(L,U)=(3,3) pass=(False, False, 9.322715270099316, [2.0157, 0.2162, 0.7734], [9.3227, 3.5772])
+    dist_kpkm_J3X     bip p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 9.322715262708694, [2.0157, 0.2162, 0.7734], [9.3227, 3.5772])
+    dist_kpkm_J3X     bip p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(False, False, 9.322715272226032, [2.0157, 0.2162, 0.7734], [9.3227, 3.5772])
+    dist_kpkm_J3X     lit p3=1              : rk(L,U)=(3,3) pass=(False, False, 6.1170256953003195, [0.3581, 0.9923, 0.1622], [2.7711, 6.117])
+    dist_kpkm_J3X     lit p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 6.1170256028909025, [0.3491, 0.9923, 0.1622], [2.8423, 6.117])
+    dist_kpkm_J3X     lit p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(False, False, 6.117025658888585, [0.3582, 0.9923, 0.1622], [2.7699, 6.117])
+    dist_kpkm_J3X     asc p3=1              : rk(L,U)=(3,3) pass=(False, False, 6.1170256953003195, [0.3581, 0.9923, 0.1622], [2.7711, 6.117])
+    dist_kpkm_J3X     asc p3=E9_E4_dir      : rk(L,U)=(3,3) pass=(False, False, 6.1170256028909025, [0.3491, 0.9923, 0.1622], [2.8423, 6.117])
+    dist_kpkm_J3X     asc p3=E9_kapE4_sqrt  : rk(L,U)=(3,3) pass=(False, False, 6.117025658888585, [0.3582, 0.9923, 0.1622], [2.7699, 6.117])
+
+  --- 4B. Full Multi-Storey Class C Bank Scan: 4 orders x 5 canonical cfgs x 37 vars x 54 combos = 39960 cases ---
+  Unique (D,L) configs evaluated: 17386, unique U configs: 9257
+  Up rank-3 counts by order (out of 9990): {'c': 9958, 'bip': 9958, 'lit': 9958, 'asc': 9958}
+  Up free-amount exact solutions (PDG): {'c': 9821, 'bip': 9834, 'lit': 9842, 'asc': 9841} ; (M_Z): {'c': 9821, 'bip': 9834, 'lit': 9842, 'asc': 9841}
+  Down->Lep literal-trace passes (order, is_E9) PDG: {('c', False): 4, ('c', True): 4, ('bip', True): 1, ('lit', False): 36, ('lit', True): 30, ('asc', False): 28, ('asc', True): 44} ; M_Z: {('c', False): 5, ('c', True): 15, ('lit', False): 11, ('lit', True): 16, ('asc', False): 11, ('asc', True): 15}
+  E9 PDG literal-trace passes: 79 (order c: 4)
+    E9 PDG PASS: c   E9_E4_dir       sym  ten_mirror  kp(right)            frame 14,23 J=4X    f=[0.648, 0.8169, 1.0357] w=[1.2606, 1.2678]
+    E9 PDG PASS: c   E9_kapE4_sqrt   sym  ten_mirror  kp(right)            frame 14,23 J=4X    f=[0.9238, 0.8155, 1.0357] w=[1.1327, 1.27]
+    E9 PDG PASS: c   E9_kapE4_sqrt   sym  min_place   kp(right)            frame 14,23 J=4X    f=[0.6632, 0.8133, 0.6385] w=[1.2264, 1.2737]
+    E9 PDG PASS: c   E9_kapE4_sqrt   sym  root_storey kp(right)            frame 14,23 J=4X    f=[0.6541, 0.8159, 1.0433] w=[1.2474, 1.2787]
+    E9 PDG PASS: lit E9_E4_dir       dist ten_mirror  abs_kp(right)        run1968 12,34 J=1X  f=[1.0609, 1.0795, 1.1529] w=[1.0176, 1.068]
+    E9 PDG PASS: lit E9_kapE4_sqrt   dist ten_mirror  abs_kp(right)        run1968 12,34 J=1X  f=[1.0962, 1.0793, 1.1529] w=[1.0157, 1.0682]
+    E9 PDG PASS: lit E9_invkapE4_dir sym  ten_mirror  km(five)             frame 14,23 J=2X    f=[1.0926, 1.0084, 0.9619] w=[1.0834, 1.0484]
+    E9 PDG PASS: asc E9_invkapE4_dir sym  ten_mirror  kp(five)             frame 14,23 J=2X    f=[1.0926, 1.0084, 0.9619] w=[1.0834, 1.0484]
+    E9 PDG PASS: lit E9_E4_dir       sym  root_storey km(five)             run1968 12,34 J=1X  f=[0.8358, 0.765, 0.7304] w=[1.0925, 1.0474]
+    E9 PDG PASS: asc E9_E4_dir       sym  root_storey kp(five)             run1968 12,34 J=1X  f=[0.8358, 0.765, 0.7304] w=[1.0925, 1.0474]
+    E9 PDG PASS: lit E9_E4_sqrt      dist ten_mirror  abs_kp(right)        run1968 12,34 J=1X  f=[0.9867, 1.0802, 1.1529] w=[1.0948, 1.0673]
+    E9 PDG PASS: lit E9_E4_dir       sym  min_place   kp_L-kp_R            frame 14,23 J=2X    f=[0.8907, 0.9965, 0.9401] w=[1.1188, 1.06]
+  E9 M_Z literal-trace passes: 46 (order c: 15)
+    E9 MZ PASS:  c   E9_E4_dir       dist ten_mirror  kp_L*km_R+km_L*kp_R  frame 14,23 J=3X    f=[1.2749, 1.1694, 1.4158] w=[1.0902, 1.2108]
+    E9 MZ PASS:  c   E9_E4_sqrt      dist ten_mirror  kp_L*km_R+km_L*kp_R  frame 14,23 J=3X    f=[1.2749, 1.1694, 1.4158] w=[1.0902, 1.2108]
+    E9 MZ PASS:  c   E9_kapE4_dir    dist ten_mirror  kp_L*km_R+km_L*kp_R  frame 14,23 J=3X    f=[1.2749, 1.1694, 1.4158] w=[1.0902, 1.2108]
+    E9 MZ PASS:  c   E9_kapE4_sqrt   dist ten_mirror  kp_L*km_R+km_L*kp_R  frame 14,23 J=3X    f=[1.2749, 1.1694, 1.4158] w=[1.0902, 1.2108]
+    E9 MZ PASS:  c   E9_invkapE4_dir dist ten_mirror  kp_L*km_R+km_L*kp_R  frame 14,23 J=3X    f=[1.2749, 1.1694, 1.4158] w=[1.0902, 1.2108]
+    E9 MZ PASS:  c   E9_E4_dir       dist ten_mirror  kp_L*km_R+km_L*kp_R  frame 14,23 J=2X    f=[1.2749, 1.1694, 0.9555] w=[1.0903, 1.2238]
+    E9 MZ PASS:  c   E9_E4_sqrt      dist ten_mirror  kp_L*km_R+km_L*kp_R  frame 14,23 J=2X    f=[1.2749, 1.1694, 0.9555] w=[1.0903, 1.2238]
+    E9 MZ PASS:  c   E9_kapE4_dir    dist ten_mirror  kp_L*km_R+km_L*kp_R  frame 14,23 J=2X    f=[1.2749, 1.1694, 0.9555] w=[1.0903, 1.2238]
+    E9 MZ PASS:  c   E9_kapE4_sqrt   dist ten_mirror  kp_L*km_R+km_L*kp_R  frame 14,23 J=2X    f=[1.2749, 1.1694, 0.9555] w=[1.0903, 1.2238]
+    E9 MZ PASS:  c   E9_invkapE4_dir dist ten_mirror  kp_L*km_R+km_L*kp_R  frame 14,23 J=2X    f=[1.2749, 1.1694, 0.9555] w=[1.0903, 1.2238]
+    E9 MZ PASS:  c   E9_E4_dir       dist min_place   kp_L*km_R+km_L*kp_R  frame 14,23 J=3X    f=[0.9348, 1.2083, 1.2129] w=[1.2926, 1.0038]
+    E9 MZ PASS:  c   E9_E4_sqrt      dist min_place   kp_L*km_R+km_L*kp_R  frame 14,23 J=3X    f=[0.9348, 1.2083, 1.2129] w=[1.2926, 1.0038]
+  Non-trivial relative phase (sin(arg(S25_D/S14_U)) != 0) across bank: 0
+  TIED up=down (W_U=W_D & same a,b,v) PASSES: PDG=2, M_Z=1
+    TIED UP PASS [PDG]: c   p3=E9_kapE4_dir    dist ten_mirror  mu2_L*mu2_R          frame 14,23 J=2X    | lep_ok=False lep_f=[0.0024, 0.0271, 0.0302] | up_f=[1.698, 1.5783, 1.4119] within=[1.0758, 1.1178] | abv=['9.9301332e-5', '2.2144097', '18.897121'] | m_u=['3.6677002', '2009.0382', '243706.13'] | |V|=[[0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0]] | J=0.0
+    TIED UP PASS [PDG]: c   p3=E9_kapE4_sqrt   dist ten_mirror  mu2_L*mu2_R          frame 14,23 J=2X    | lep_ok=False lep_f=[0.0024, 0.0271, 0.0302] | up_f=[1.698, 1.5783, 1.4119] within=[1.0758, 1.1178] | abv=['9.9301332e-5', '2.2144097', '18.897121'] | m_u=['3.6677002', '2009.0382', '243706.13'] | |V|=[[0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0]] | J=0.0
+    TIED UP PASS [MZ]: c   p3=E9_invkapE4_dir dist ten_mirror  mu2_L*mu2_R          frame 14,23 J=2X    | lep_ok=False lep_f=[0.0299, 0.0153, 0.0013] | up_f=[1.1151, 1.2532, 0.9799] within=[1.1238, 1.2789] | abv=['0.0011620369', '1.5288208', '7.2966675'] | m_u=['1.416194', '775.74165', '168253.87'] | |V|=[[1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 1.0, 0.0]] | J=0.0
+  Closest TIED up within-kind: PDG=(1.0454552713487808, 'c', 'E12', 'dist', 'ten_mirror', 'kp_L*km_R+km_L*kp_R', 'frame 14,23 J=3X', [2.1301, 2.1547, 2.2527], [1.0116, 1.0455]), M_Z=(1.1289331933574371, 'bip', 'E9_kapE4_dir', 'dist', 'ten_mirror', 'kp_L*kp_R', 'frame 14,23 J=2X', [0.1136, 0.1283, 0.1422], [1.1289, 1.1086])
+
+  --- 4C. Free U weights W_U in multi-storey bank evaluated at TIED (a,b,v) of Named Down passes ---
+    PDG_c_min    : passes=0 | best_abs=(29.94568427942291, ('E9_E4_sqrt', 'dist', 'ten_mirror', 'km(left)'), [28.5777, 29.9457, 12.9505], [1.0479, 2.3123]) | best_within=(1.3696173755511583, ('1', 'n1', 'root_storey', 'kp_L*kp_R'), [0.0001, 0.0001, 0.0], [1.3005, 1.3696])
+    PDG_c_ten    : passes=0 | best_abs=(34.414674936222134, ('E9_E4_sqrt', 'dist', 'ten_mirror', 'km(left)'), [28.4661, 34.4147, 14.8832], [1.209, 2.3123]) | best_within=(1.3233431572652565, ('1', 'n1', 'root_storey', 'kp_L*kp_R'), [0.0001, 0.0001, 0.0001], [1.1272, 1.3233])
+    PDG_c_root   : passes=0 | best_abs=(34.66773654827097, ('E9_E4_sqrt', 'dist', 'ten_mirror', 'km(left)'), [28.4799, 34.6677, 14.9926], [1.2173, 2.3123]) | best_within=(1.3990182187098166, ('1', 'n1', 'root_storey', 'kp_L*kp_R'), [0.0001, 0.0001, 0.0001], [1.1196, 1.399])
+    MZ_c_J2X     : passes=0 | best_abs=(4.777389624328747, ('1', 'dist', 'ten_mirror', 'km(right)'), [0.8713, 1.2648, 0.2093], [1.4517, 6.0426]) | best_within=(3.425496533551288, ('1', 'n1', 'root_storey', 'kp_L*km_R+km_L*kp_R'), [0.0013, 0.0017, 0.0005], [1.2791, 3.4255])
+    MZ_c_J3X_1   : passes=0 | best_abs=(3.382814539179161, ('E12', 'dist', 'max_place', 'kp(right)'), [1.2584, 3.3828, 1.148], [2.6882, 2.9468]) | best_within=(1.7391470128219384, ('1', 'n1', 'max_place', 'exp_2y(right)'), [12.3463, 12.8025, 22.2654], [1.0369, 1.7391])
+    MZ_c_J3X_E12 : passes=0 | best_abs=(3.3828145391802393, ('E12', 'dist', 'max_place', 'kp(right)'), [1.2584, 3.3828, 1.148], [2.6882, 2.9468]) | best_within=(1.7391470128219384, ('1', 'n1', 'max_place', 'exp_2y(right)'), [12.3463, 12.8025, 22.2654], [1.0369, 1.7391])
+
+====================================================================================================
+PART 5. OLDER LABELS (copies 1..4 -> E18, E25, E38, E38) CROSS-CHECK
+  Old labels 3x3 (copies 1,2,3) c   sym  kp(right)           : L=['0.0003347', '0.9651', '1.252'], D=['0.005013', '1.122', '1.34'], U=['0.005125', '1.073', '1.202']
+  Old labels 3x3 (copies 1,2,3) c   dist kp_L*km_R+km_L*kp_R : L=['0.02719', '653.1', '9.05e+5'], D=['1.549', '300.4', '5.69e+5'], U=['1.521', '808.1', '1.532e+6']
+  Old labels 3x3 (copies 1,2,3) bip sym  kp(right)           : L=['0.0007995', '0.389', '0.9465'], D=['0.003364', '1.48', '2.379'], U=['0.009126', '0.8096', '0.9432']
+  Old labels 3x3 (copies 1,2,3) bip dist kp_L*km_R+km_L*kp_R : L=['0.2388', '103.0', '6.7e+5'], D=['8.044', '435.6', '1.884e+6'], U=['3.439', '1393.0', '9.358e+5']
+
+Total elapsed: 133.0s

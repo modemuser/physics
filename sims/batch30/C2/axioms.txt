@@ -1,0 +1,4 @@
+'Physics.Attach.Batch30.ADayIsARaster.zmod30EquivRaster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.ADayIsARaster.rasterEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.ADayIsARaster.a_day_is_a_raster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.ADayIsARaster.witness_day_raster' depends on axioms: [propext, Classical.choice, Quot.sound]

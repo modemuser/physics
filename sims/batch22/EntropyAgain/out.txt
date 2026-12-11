@@ -1,0 +1,15 @@
+=== T5: EntropyAgain (Reconciliation + Model's Own BCC 4-Link / Walk Regulator) ===
+
+--- 1. Exact Reconciliation of Batch 20 S6 vs Batch 21 T6 ---
+Formula (both nights): a/l_P = sqrt(4 * N_2comp * c_0), with c_0 = 0.19217 (cubic Wilson r=0.5).
+  Batch 20 S6: 1 Dirac                      : N_2c=  2 -> a/l_P = 1.2399 (ratio vs 1 Dirac = sqrt(2/2) = 1.000)
+  Batch 20 S6: 16 Weyl                      : N_2c= 16 -> a/l_P = 3.5070 (ratio vs 1 Dirac = sqrt(16/2) = 2.828)
+  Batch 21 T6 ReadA: 45 Weyl (SM no nu_R)   : N_2c= 45 -> a/l_P = 5.8814 (ratio vs 1 Dirac = sqrt(45/2) = 4.743)
+  Batch 21 T6 ReadA: 74 Weyl (SM full)      : N_2c= 74 -> a/l_P = 7.5420 (ratio vs 1 Dirac = sqrt(74/2) = 6.083)
+  Batch 21 T6 ReadB: 120 E8 pairs           : N_2c=120 -> a/l_P = 9.6042 (ratio vs 1 Dirac = sqrt(120/2) = 7.746)
+  Batch 21 T6 ReadB: 248 E8 adjoint         : N_2c=248 -> a/l_P = 13.8070 (ratio vs 1 Dirac = sqrt(248/2) = 11.136)
+
+--- 2. Model's Own Lattice (NO Wilson Term): BCC 4-link & Strang Walk ---
+Nt= 8 Lz=40 | BCC 4-link c0/2comp=0.99899 (1Dirac a=2.827, 16Weyl a=7.996 l_P) | Strang walk c0/2comp=0.75156 (1Dirac a=2.452, 16Weyl a=6.935 l_P)
+Nt=12 Lz=40 | BCC 4-link c0/2comp=0.95295 (1Dirac a=2.761, 16Weyl a=7.810 l_P) | Strang walk c0/2comp=0.73067 (1Dirac a=2.418, 16Weyl a=6.838 l_P)
+Nt=16 Lz=40 | BCC 4-link c0/2comp=0.92973 (1Dirac a=2.727, 16Weyl a=7.714 l_P) | Strang walk c0/2comp=0.72467 (1Dirac a=2.408, 16Weyl a=6.810 l_P)

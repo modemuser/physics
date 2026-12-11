@@ -1,0 +1,1542 @@
+{
+ "layers": {
+  "L1 convention-free (readings, X' kind, cuts, half day, copy-1 e/nu/u f and return, clocks' kinds, tick-frame kinds and absolute charges)": {
+   "n_cols": 34,
+   "n": 64,
+   "sizes": [
+    [
+     4,
+     64
+    ]
+   ],
+   "bits": [
+    "CDEFGH"
+   ]
+  },
+  "L2 = L1 + the Weyl element g": {
+   "n_cols": 36,
+   "n": 256,
+   "sizes": [
+    [
+     1,
+     256
+    ]
+   ],
+   "bits": [
+    "ABCDEFGH"
+   ]
+  },
+  "L3 = L2 + signed charges (conventions of T3' and Y')": {
+   "n_cols": 43,
+   "n": 256,
+   "sizes": [
+    [
+     1,
+     256
+    ]
+   ],
+   "bits": [
+    "ABCDEFGH"
+   ]
+  },
+  "L4 = all columns incl. coordinates of b and X'": {
+   "n_cols": 62,
+   "n": 256,
+   "sizes": [
+    [
+     1,
+     256
+    ]
+   ],
+   "bits": [
+    "ABCDEFGH"
+   ]
+  }
+ },
+ "n_cols": 62,
+ "n_prop_cols": 43,
+ "const_cols": [
+  "bb",
+  "u1_f_all_same",
+  "clock2_roots_oldkind",
+  "clock3_is_colour_A2",
+  "clock2_is_weak_A1",
+  "clock5_is_long_arm",
+  "g_dominant_is_hub_coweight",
+  "a7_neutral",
+  "a8_neutral",
+  "theta_abs",
+  "theta_neutral",
+  "s7_roots_keeping_labels",
+  "s7_keeps_all",
+  "s8_roots_keeping_labels",
+  "s8_keeps_all",
+  "a7_in_turning_A4",
+  "a8_in_turning_A4"
+ ],
+ "n_distinct_all": 256,
+ "n_distinct_prop": 256,
+ "class_sizes": [
+  [
+   1,
+   256
+  ]
+ ],
+ "DEC_PROP": [
+  "ABCDEFGH"
+ ],
+ "components": [
+  "ABCDEFGH"
+ ],
+ "dec": {
+  "b_E8_simple_root_coords": {
+   "bits": "ABCDEFGH",
+   "n": 256
+  },
+  "bb": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "readE": {
+   "bits": "CDEFGH",
+   "n": 48
+  },
+  "readTau": {
+   "bits": "CDEFGH",
+   "n": 48
+  },
+  "readTau_lowest": {
+   "bits": "CDE",
+   "n": 6
+  },
+  "readTau_kind": {
+   "bits": "CD",
+   "n": 2
+  },
+  "Xshift_z": {
+   "bits": "ABCDEFGH",
+   "n": 11
+  },
+  "Xshift_form": {
+   "bits": "FGH",
+   "n": 4
+  },
+  "Xshift_a": {
+   "bits": "FGH",
+   "n": 4
+  },
+  "Xshift_oldkind": {
+   "bits": "CDEFGH",
+   "n": 5
+  },
+  "cuts123": {
+   "bits": "FGH",
+   "n": 8
+  },
+  "cuts_hits_in_30": {
+   "bits": "FGH",
+   "n": 4
+  },
+  "halfday": {
+   "bits": "CD",
+   "n": 2
+  },
+  "halfday_pair": {
+   "bits": "CDEFGH",
+   "n": 5
+  },
+  "e1_f": {
+   "bits": "CDEF",
+   "n": 5
+  },
+  "e1_return": {
+   "bits": "CDEF",
+   "n": 2
+  },
+  "nu1_f": {
+   "bits": "CDEF",
+   "n": 5
+  },
+  "nu1_return": {
+   "bits": "CDEF",
+   "n": 2
+  },
+  "u1_f_return_3colours": {
+   "bits": "CDEF",
+   "n": 9
+  },
+  "u1_f_all_same": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "u1_return_set": {
+   "bits": "CDEF",
+   "n": 3
+  },
+  "clock2_roots_oldkind": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "clock2_root": {
+   "bits": "CDEFGH",
+   "n": 8
+  },
+  "clock3_roots_oldkind": {
+   "bits": "EFGH",
+   "n": 6
+  },
+  "clock5_n_oldkinds": {
+   "bits": "DE",
+   "n": 2
+  },
+  "clock5_oldkinds": {
+   "bits": "DE",
+   "n": 2
+  },
+  "clock3_is_colour_A2": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "clock2_is_weak_A1": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "clock5_is_long_arm": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "g_length": {
+   "bits": "ABCDEFGH",
+   "n": 35
+  },
+  "g_involution": {
+   "bits": "ABCDEFG",
+   "n": 2
+  },
+  "g_dominant_is_hub_coweight": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "a7_charges": {
+   "bits": "ABCDEFGH",
+   "n": 8
+  },
+  "a7_abs": {
+   "bits": "FG",
+   "n": 2
+  },
+  "a7_kind": {
+   "bits": "FG",
+   "n": 4
+  },
+  "a7_neutral": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "a8_charges": {
+   "bits": "ABCDEFGH",
+   "n": 6
+  },
+  "a8_abs": {
+   "bits": "GH",
+   "n": 2
+  },
+  "a8_kind": {
+   "bits": "GH",
+   "n": 4
+  },
+  "a8_neutral": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "theta_charges": {
+   "bits": "ABCDEFGH",
+   "n": 4
+  },
+  "theta_abs": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "theta_kind": {
+   "bits": "H",
+   "n": 2
+  },
+  "theta_neutral": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "s7_roots_keeping_labels": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "s7_keeps_all": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "s8_roots_keeping_labels": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "s8_keeps_all": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "a7_in_turning_A4": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "a8_in_turning_A4": {
+   "bits": "(none)",
+   "n": 1
+  },
+  "newkind_oldE1": {
+   "bits": "CDEF",
+   "n": 5
+  },
+  "newcharges_oldE1": {
+   "bits": "ABCDEFGH",
+   "n": 7
+  },
+  "newabs_oldE1": {
+   "bits": "CDEF",
+   "n": 3
+  },
+  "newkind_oldE2": {
+   "bits": "CDEFG",
+   "n": 12
+  },
+  "newcharges_oldE2": {
+   "bits": "ABCDEFGH",
+   "n": 19
+  },
+  "newabs_oldE2": {
+   "bits": "CDEFG",
+   "n": 7
+  },
+  "newkind_oldE3": {
+   "bits": "CDEFGH",
+   "n": 12
+  },
+  "newcharges_oldE3": {
+   "bits": "ABCDEFGH",
+   "n": 19
+  },
+  "newabs_oldE3": {
+   "bits": "CDEFGH",
+   "n": 7
+  },
+  "newkind_oldE4": {
+   "bits": "CDEFGH",
+   "n": 12
+  },
+  "newcharges_oldE4": {
+   "bits": "ABCDEFGH",
+   "n": 19
+  },
+  "newabs_oldE4": {
+   "bits": "CDEFGH",
+   "n": 7
+  }
+ },
+ "groups": {
+  "ABCDEFGH | 256 values": [
+   "b_E8_simple_root_coords"
+  ],
+  "(none) | 1 values": [
+   "bb",
+   "u1_f_all_same",
+   "clock2_roots_oldkind",
+   "clock3_is_colour_A2",
+   "clock2_is_weak_A1",
+   "clock5_is_long_arm",
+   "g_dominant_is_hub_coweight",
+   "a7_neutral",
+   "a8_neutral",
+   "theta_abs",
+   "theta_neutral",
+   "s7_roots_keeping_labels",
+   "s7_keeps_all",
+   "s8_roots_keeping_labels",
+   "s8_keeps_all",
+   "a7_in_turning_A4",
+   "a8_in_turning_A4"
+  ],
+  "CDEFGH | 48 values": [
+   "readE",
+   "readTau"
+  ],
+  "CDE | 6 values": [
+   "readTau_lowest"
+  ],
+  "CD | 2 values": [
+   "readTau_kind",
+   "halfday"
+  ],
+  "ABCDEFGH | 11 values": [
+   "Xshift_z"
+  ],
+  "FGH | 4 values": [
+   "Xshift_form",
+   "Xshift_a",
+   "cuts_hits_in_30"
+  ],
+  "CDEFGH | 5 values": [
+   "Xshift_oldkind",
+   "halfday_pair"
+  ],
+  "FGH | 8 values": [
+   "cuts123"
+  ],
+  "CDEF | 5 values": [
+   "e1_f",
+   "nu1_f",
+   "newkind_oldE1"
+  ],
+  "CDEF | 2 values": [
+   "e1_return",
+   "nu1_return"
+  ],
+  "CDEF | 9 values": [
+   "u1_f_return_3colours"
+  ],
+  "CDEF | 3 values": [
+   "u1_return_set",
+   "newabs_oldE1"
+  ],
+  "CDEFGH | 8 values": [
+   "clock2_root"
+  ],
+  "EFGH | 6 values": [
+   "clock3_roots_oldkind"
+  ],
+  "DE | 2 values": [
+   "clock5_n_oldkinds",
+   "clock5_oldkinds"
+  ],
+  "ABCDEFGH | 35 values": [
+   "g_length"
+  ],
+  "ABCDEFG | 2 values": [
+   "g_involution"
+  ],
+  "ABCDEFGH | 8 values": [
+   "a7_charges"
+  ],
+  "FG | 2 values": [
+   "a7_abs"
+  ],
+  "FG | 4 values": [
+   "a7_kind"
+  ],
+  "ABCDEFGH | 6 values": [
+   "a8_charges"
+  ],
+  "GH | 2 values": [
+   "a8_abs"
+  ],
+  "GH | 4 values": [
+   "a8_kind"
+  ],
+  "ABCDEFGH | 4 values": [
+   "theta_charges"
+  ],
+  "H | 2 values": [
+   "theta_kind"
+  ],
+  "ABCDEFGH | 7 values": [
+   "newcharges_oldE1"
+  ],
+  "CDEFG | 12 values": [
+   "newkind_oldE2"
+  ],
+  "ABCDEFGH | 19 values": [
+   "newcharges_oldE2",
+   "newcharges_oldE3",
+   "newcharges_oldE4"
+  ],
+  "CDEFG | 7 values": [
+   "newabs_oldE2"
+  ],
+  "CDEFGH | 12 values": [
+   "newkind_oldE3",
+   "newkind_oldE4"
+  ],
+  "CDEFGH | 7 values": [
+   "newabs_oldE3",
+   "newabs_oldE4"
+  ]
+ },
+ "bundles": {
+  "the day: readings on the seven seats and tau_1..4": {
+   "bits": [
+    "CDEFGH"
+   ],
+   "n": 48,
+   "sizes": [
+    [
+     4,
+     32
+    ],
+    [
+     8,
+     16
+    ]
+   ]
+  },
+  "the shift of links 2,3,4": {
+   "bits": [
+    "CDEFGH"
+   ],
+   "n": 7,
+   "sizes": [
+    [
+     4,
+     2
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     16,
+     1
+    ],
+    [
+     32,
+     1
+    ],
+    [
+     64,
+     1
+    ],
+    [
+     128,
+     1
+    ]
+   ]
+  },
+  "the cuts at ticks 1,2,3": {
+   "bits": [
+    "FGH"
+   ],
+   "n": 8,
+   "sizes": [
+    [
+     32,
+     8
+    ]
+   ]
+  },
+  "half a day": {
+   "bits": [
+    "CDEFGH"
+   ],
+   "n": 5,
+   "sizes": [
+    [
+     32,
+     4
+    ],
+    [
+     128,
+     1
+    ]
+   ]
+  },
+  "electron, up quark, neutrino of copy 1": {
+   "bits": [
+    "CDEF"
+   ],
+   "n": 12,
+   "sizes": [
+    [
+     16,
+     8
+    ],
+    [
+     32,
+     4
+    ]
+   ]
+  },
+  "the three clocks' roots (old-label kinds)": {
+   "bits": [
+    "DEFGH"
+   ],
+   "n": 12,
+   "sizes": [
+    [
+     16,
+     8
+    ],
+    [
+     32,
+     4
+    ]
+   ]
+  },
+  "clocks equal the arms (colour A2, weak A1, long arm)": {
+   "bits": [
+    "(none)"
+   ],
+   "n": 1,
+   "sizes": [
+    [
+     256,
+     1
+    ]
+   ]
+  },
+  "the Weyl element g": {
+   "bits": [
+    "ABCDEFGH"
+   ],
+   "n": 37,
+   "sizes": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     11,
+     1
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     13,
+     4
+    ],
+    [
+     14,
+     4
+    ]
+   ]
+  },
+  "alpha_7, alpha_8, highest root in the tick's frame (kinds and absolute charges)": {
+   "bits": [
+    "FGH"
+   ],
+   "n": 8,
+   "sizes": [
+    [
+     32,
+     8
+    ]
+   ]
+  },
+  "alpha_7, alpha_8, highest root in the tick's frame (signed charges)": {
+   "bits": [
+    "ABCDEFGH"
+   ],
+   "n": 16,
+   "sizes": [
+    [
+     12,
+     2
+    ],
+    [
+     13,
+     2
+    ],
+    [
+     14,
+     1
+    ],
+    [
+     16,
+     6
+    ],
+    [
+     18,
+     1
+    ],
+    [
+     19,
+     2
+    ],
+    [
+     20,
+     2
+    ]
+   ]
+  },
+  "alpha_7 kind": {
+   "bits": [
+    "FG"
+   ],
+   "n": 4,
+   "sizes": [
+    [
+     64,
+     4
+    ]
+   ]
+  },
+  "alpha_8 kind": {
+   "bits": [
+    "GH"
+   ],
+   "n": 4,
+   "sizes": [
+    [
+     64,
+     4
+    ]
+   ]
+  },
+  "highest root kind": {
+   "bits": [
+    "H"
+   ],
+   "n": 2,
+   "sizes": [
+    [
+     128,
+     2
+    ]
+   ]
+  },
+  "s_7, s_8 and the force labels": {
+   "bits": [
+    "(none)"
+   ],
+   "n": 1,
+   "sizes": [
+    [
+     256,
+     1
+    ]
+   ]
+  },
+  "old electrons of copies 1..4 in the tick's frame (kinds and absolute charges)": {
+   "bits": [
+    "CDEFGH"
+   ],
+   "n": 32,
+   "sizes": [
+    [
+     4,
+     16
+    ],
+    [
+     12,
+     16
+    ]
+   ]
+  },
+  "the 2-clock's root": {
+   "bits": [
+    "CDEFGH"
+   ],
+   "n": 8,
+   "sizes": [
+    [
+     32,
+     8
+    ]
+   ]
+  }
+ },
+ "inversion": {
+  "b_E8_simple_root_coords": {
+   "equal": 0,
+   "negated": 256,
+   "same_numbers_any_order": 0
+  },
+  "bb": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "readE": {
+   "equal": 0,
+   "negated": 256,
+   "same_numbers_any_order": 0
+  },
+  "readTau": {
+   "equal": 0,
+   "negated": 256,
+   "same_numbers_any_order": 0
+  },
+  "readTau_lowest": {
+   "equal": 0,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "readTau_kind": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "Xshift_z": {
+   "equal": 0,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "Xshift_form": {
+   "equal": 0,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "Xshift_a": {
+   "equal": 0,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "Xshift_oldkind": {
+   "equal": 192,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "cuts123": {
+   "equal": 0,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "cuts_hits_in_30": {
+   "equal": 0,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "halfday": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "halfday_pair": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 128
+  },
+  "e1_f": {
+   "equal": 96,
+   "negated": 256,
+   "same_numbers_any_order": 96
+  },
+  "e1_return": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "nu1_f": {
+   "equal": 96,
+   "negated": 256,
+   "same_numbers_any_order": 96
+  },
+  "nu1_return": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "u1_f_return_3colours": {
+   "equal": 64,
+   "negated": 0,
+   "same_numbers_any_order": 64
+  },
+  "u1_f_all_same": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "u1_return_set": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "clock2_roots_oldkind": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "clock2_root": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "clock3_roots_oldkind": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "clock5_n_oldkinds": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "clock5_oldkinds": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "clock3_is_colour_A2": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "clock2_is_weak_A1": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "clock5_is_long_arm": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "g_length": {
+   "equal": 12,
+   "negated": 0,
+   "same_numbers_any_order": 12
+  },
+  "g_involution": {
+   "equal": 252,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "g_dominant_is_hub_coweight": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "a7_charges": {
+   "equal": 0,
+   "negated": 0,
+   "same_numbers_any_order": 36,
+   "charges_T3_Y_Q_negated": 136
+  },
+  "a7_abs": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "a7_kind": {
+   "equal": 0,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "a7_neutral": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "a8_charges": {
+   "equal": 0,
+   "negated": 0,
+   "same_numbers_any_order": 0,
+   "charges_T3_Y_Q_negated": 200
+  },
+  "a8_abs": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "a8_kind": {
+   "equal": 0,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "a8_neutral": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "theta_charges": {
+   "equal": 0,
+   "negated": 0,
+   "same_numbers_any_order": 0,
+   "charges_T3_Y_Q_negated": 136
+  },
+  "theta_abs": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "theta_kind": {
+   "equal": 0,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "theta_neutral": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "s7_roots_keeping_labels": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "s7_keeps_all": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "s8_roots_keeping_labels": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "s8_keeps_all": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "a7_in_turning_A4": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "a8_in_turning_A4": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "newkind_oldE1": {
+   "equal": 96,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "newcharges_oldE1": {
+   "equal": 96,
+   "negated": 0,
+   "same_numbers_any_order": 120,
+   "charges_T3_Y_Q_negated": 190
+  },
+  "newabs_oldE1": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "newkind_oldE2": {
+   "equal": 64,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "newcharges_oldE2": {
+   "equal": 48,
+   "negated": 0,
+   "same_numbers_any_order": 66,
+   "charges_T3_Y_Q_negated": 202
+  },
+  "newabs_oldE2": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "newkind_oldE3": {
+   "equal": 48,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "newcharges_oldE3": {
+   "equal": 24,
+   "negated": 0,
+   "same_numbers_any_order": 30,
+   "charges_T3_Y_Q_negated": 198
+  },
+  "newabs_oldE3": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  },
+  "newkind_oldE4": {
+   "equal": 48,
+   "negated": 0,
+   "same_numbers_any_order": 0
+  },
+  "newcharges_oldE4": {
+   "equal": 24,
+   "negated": 0,
+   "same_numbers_any_order": 30,
+   "charges_T3_Y_Q_negated": 194
+  },
+  "newabs_oldE4": {
+   "equal": 256,
+   "negated": 0,
+   "same_numbers_any_order": 256
+  }
+ },
+ "positions": {
+  "X' = tau_3 - tau_4 + n_1 (S1)": {
+   "n": 128,
+   "cube": "*******1",
+   "bits": null,
+   "primes": [
+    "*******1"
+   ]
+  },
+  "cuts 3,2,1 at ticks 1,2,3 (S2)": {
+   "n": 32,
+   "cube": "*****111",
+   "bits": null,
+   "primes": [
+    "*****111"
+   ]
+  },
+  "half day = signed exchange of seats 1 and 3 (S3, E_2 and E_4 fixed)": {
+   "n": 32,
+   "cube": null,
+   "bits": null,
+   "primes": [
+    "**000000",
+    "**000011",
+    "**001100",
+    "**001111",
+    "**110000",
+    "**110011",
+    "**111100",
+    "**111111"
+   ]
+  },
+  "readings on seats exactly (1,0,-1,-2,-2,-2,-2) (S4)": {
+   "n": 8,
+   "cube": null,
+   "bits": [
+    "11111111",
+    "11001111",
+    "10111111",
+    "10001111",
+    "01111111",
+    "01001111",
+    "00111111",
+    "00001111"
+   ],
+   "primes": null
+  },
+  "electron of copy 1 returns after 10": {
+   "n": 128,
+   "cube": null,
+   "bits": null,
+   "primes": [
+    "**0001**",
+    "**0010**",
+    "**0100**",
+    "**0111**",
+    "**1000**",
+    "**1011**",
+    "**1101**",
+    "**1110**"
+   ]
+  },
+  "electron of copy 1 returns after 5": {
+   "n": 128,
+   "cube": null,
+   "bits": null,
+   "primes": [
+    "**0000**",
+    "**0011**",
+    "**0101**",
+    "**0110**",
+    "**1001**",
+    "**1010**",
+    "**1100**",
+    "**1111**"
+   ]
+  },
+  "clock of 3 = the colour A2 (old frame)": {
+   "n": 0,
+   "cube": null,
+   "bits": [],
+   "primes": null
+  },
+  "clock of 2 = the weak A1 (old frame)": {
+   "n": 0,
+   "cube": null,
+   "bits": [],
+   "primes": null
+  },
+  "clock of 5 = the long arm (old frame)": {
+   "n": 0,
+   "cube": null,
+   "bits": [],
+   "primes": null
+  },
+  "g an involution": {
+   "n": 2,
+   "cube": "1111111*",
+   "bits": [
+    "11111111",
+    "11111110"
+   ],
+   "primes": null
+  },
+  "alpha_7 and alpha_8 both neutral (tick's frame)": {
+   "n": 0,
+   "cube": null,
+   "bits": [],
+   "primes": null
+  },
+  "alpha_7 neutral (tick's frame)": {
+   "n": 0,
+   "cube": null,
+   "bits": [],
+   "primes": null
+  },
+  "alpha_8 neutral (tick's frame)": {
+   "n": 0,
+   "cube": null,
+   "bits": [],
+   "primes": null
+  },
+  "s_7 keeps all force labels": {
+   "n": 0,
+   "cube": null,
+   "bits": [],
+   "primes": null
+  },
+  "s_8 keeps all force labels": {
+   "n": 0,
+   "cube": null,
+   "bits": [],
+   "primes": null
+  },
+  "alpha_7 or alpha_8 in the turning A4": {
+   "n": 0,
+   "cube": null,
+   "bits": [],
+   "primes": null
+  },
+  "alpha_7 of kind Q (3,2,Y'=1/6) and alpha_8 of kind Q": {
+   "n": 32,
+   "cube": "*****111",
+   "bits": null,
+   "primes": [
+    "*****111"
+   ]
+  }
+ },
+ "every": [
+  "00001111",
+  "00111111",
+  "01001111",
+  "01111111",
+  "10001111",
+  "10111111",
+  "11001111",
+  "11111111"
+ ],
+ "ev_cols": {
+  "e1_return": {
+   "5": 8
+  },
+  "e1_f": {
+   "0": 4,
+   "-6": 4
+  },
+  "clock3_is_colour_A2": {
+   "false": 8
+  },
+  "clock2_is_weak_A1": {
+   "false": 8
+  },
+  "clock5_is_long_arm": {
+   "false": 8
+  },
+  "g_involution": {
+   "false": 7,
+   "true": 1
+  },
+  "g_length": {
+   "66": 2,
+   "69": 1,
+   "65": 1,
+   "68": 1,
+   "64": 1,
+   "67": 1,
+   "63": 1
+  },
+  "a7_kind": {
+   "Q": 8
+  },
+  "a8_kind": {
+   "Q": 8
+  },
+  "a7_charges": {
+   "(3,1/2,1/6,2/3)": 6,
+   "(3,-1/2,1/6,-1/3)": 2
+  },
+  "a8_charges": {
+   "(3,-1/2,1/6,-1/3)": 6,
+   "(3,1/2,1/6,2/3)": 2
+  },
+  "newkind_oldE1": {
+   "nu^c/singlet": 4,
+   "ebar": 4
+  },
+  "newkind_oldE2": {
+   "Q": 4,
+   "X": 4
+  },
+  "newkind_oldE3": {
+   "d^c": 4,
+   "u^c": 4
+  },
+  "newkind_oldE4": {
+   "Lbar": 4,
+   "L": 4
+  },
+  "s7_roots_keeping_labels": {
+   "126": 8
+  },
+  "s8_roots_keeping_labels": {
+   "126": 8
+  },
+  "clock2_roots_oldkind": {
+   "Higgs_10_6 Higgs_10_6": 8
+  },
+  "clock3_roots_oldkind": {
+   "-d^c[-3] -u^c[-2] d^c[3] other_triplet_or_10_6 other_triplet_or_10_6 u^c[2]": 8
+  },
+  "clock5_oldkinds": {
+   "matter_lepton:4 matter_quark:8 other_triplet_or_10_6:8": 4,
+   "Higgs_10_6:2 matter_lepton:2 matter_quark:10 other_triplet_or_10_6:6": 4
+  }
+ },
+ "special": {
+  "all outward (project's order, Lean DayOutFromHub: 4,2,3,5,1,6,7,8,9)": "11111111",
+  "all inward (inverse of the project's order)": "00000000",
+  "storey order (nodes 1..9 in turn)": "00011111",
+  "reverse storey order (9..1; batch 7 'reverse')": "11100000",
+  "bipartite, batch 7 (9,1,4,6,8,2,3,5,7)": "10110100",
+  "bipartite, even class first (1,4,6,8 then 2,3,5,7,9)": "10110101",
+  "bipartite, odd class first (2,3,5,7,9 then 1,4,6,8)": "01001010"
+ },
+ "a7a8_kinds": {
+  "('Q', 'Q')": 32,
+  "('Q', 'd^c')": 32,
+  "('Lbar', 'dbar')": 32,
+  "('Lbar', 'Qbar')": 32,
+  "('L', 'Q')": 32,
+  "('L', 'd^c')": 32,
+  "('Qbar', 'dbar')": 32,
+  "('Qbar', 'Qbar')": 32
+ },
+ "a7_charges": {
+  "(3,-1/2,1/6,-1/3)": 26,
+  "(3,1/2,1/6,2/3)": 38,
+  "(1,1/2,1/2,1)": 32,
+  "(1,-1/2,-1/2,-1)": 29,
+  "(3,-1/2,-1/6,-2/3)": 39,
+  "(1,-1/2,1/2,0)": 32,
+  "(1,1/2,-1/2,0)": 35,
+  "(3,1/2,-1/6,1/3)": 25
+ },
+ "a8_charges": {
+  "(3,1/2,1/6,2/3)": 25,
+  "(3,0,1/3,1/3)": 64,
+  "(3,0,-1/3,-1/3)": 64,
+  "(3,-1/2,-1/6,-2/3)": 29,
+  "(3,1/2,-1/6,1/3)": 35,
+  "(3,-1/2,1/6,-1/3)": 39
+ },
+ "theta_charges": {
+  "(3,1/2,-1/6,1/3)": 53,
+  "(3,1/2,1/6,2/3)": 69,
+  "(3,-1/2,1/6,-1/3)": 59,
+  "(3,-1/2,-1/6,-2/3)": 75
+ },
+ "s7_keep": {
+  "126": 256
+ },
+ "s8_keep": {
+  "126": 256
+ },
+ "e_newkind": {
+  "newkind_oldE1": {
+   "ebar": 16,
+   "L": 64,
+   "nu^c/singlet": 96,
+   "Lbar": 64,
+   "e^c": 16
+  },
+  "newkind_oldE2": {
+   "X": 16,
+   "L": 32,
+   "ebar": 8,
+   "u^c": 8,
+   "dbar": 24,
+   "nu^c/singlet": 48,
+   "Qbar": 24,
+   "Q": 24,
+   "Lbar": 32,
+   "d^c": 24,
+   "ubar(u)": 8,
+   "e^c": 8
+  },
+  "newkind_oldE3": {
+   "u^c": 12,
+   "L": 16,
+   "X": 24,
+   "ebar": 4,
+   "Qbar": 36,
+   "nu^c/singlet": 24,
+   "dbar": 36,
+   "d^c": 36,
+   "Lbar": 16,
+   "Q": 36,
+   "e^c": 4,
+   "ubar(u)": 12
+  },
+  "newkind_oldE4": {
+   "L": 16,
+   "u^c": 12,
+   "X": 24,
+   "ebar": 4,
+   "nu^c/singlet": 24,
+   "Qbar": 36,
+   "dbar": 36,
+   "Lbar": 16,
+   "d^c": 36,
+   "Q": 36,
+   "e^c": 4,
+   "ubar(u)": 12
+  }
+ },
+ "g_len": {
+  "36": 1,
+  "37": 2,
+  "38": 2,
+  "39": 2,
+  "40": 2,
+  "41": 3,
+  "42": 5,
+  "43": 7,
+  "44": 8,
+  "45": 8,
+  "46": 8,
+  "47": 9,
+  "48": 11,
+  "49": 13,
+  "50": 14,
+  "51": 14,
+  "52": 13,
+  "53": 12,
+  "54": 13,
+  "55": 14,
+  "56": 14,
+  "57": 13,
+  "58": 11,
+  "59": 9,
+  "60": 8,
+  "61": 8,
+  "62": 8,
+  "63": 7,
+  "64": 5,
+  "65": 3,
+  "66": 2,
+  "67": 2,
+  "68": 2,
+  "69": 2,
+  "70": 1
+ },
+ "Xform": {
+  "tau_3 - tau_4": 128,
+  "tau_2 - tau_4": 64,
+  "tau_1 - tau_4": 32,
+  "other root": 32
+ },
+ "Xold": {
+  "room_carrier": 224,
+  "-nu^c[-4]": 16,
+  "-e^c[-4]": 8,
+  "-u[-4]": 4,
+  "-d[-4]": 4
+ },
+ "halfday": {
+  "('signed exchange of two seats', '1-3')": 32,
+  "('signed exchange of two seats', '1-4')": 32,
+  "('signed exchange of two seats', '2-4')": 32,
+  "('signed exchange of two seats', '2-3')": 32,
+  "('not seats to seats', '')": 128
+ },
+ "e1": {
+  "(-6, 5)": 16,
+  "(-3, 10)": 64,
+  "(0, 5)": 96,
+  "(3, 10)": 64,
+  "(6, 5)": 16
+ },
+ "u1_ret": {
+  "10+30": 64,
+  "5+15": 128,
+  "6+10+30": 64
+ },
+ "u1_same": {
+  "false": 256
+ },
+ "nu1": {
+  "(-3, 10)": 64,
+  "(0, 5)": 96,
+  "(3, 10)": 64,
+  "(6, 5)": 16,
+  "(-6, 5)": 16
+ },
+ "readTau_lowest": {
+  "-2": 64,
+  "-1": 64,
+  "-7/2": 32,
+  "-5/2": 32,
+  "-1/2": 32,
+  "1/2": 32
+ },
+ "readTau_kind": {
+  "whole": 128,
+  "half-odd": 128
+ },
+ "cuts": {
+  "3,2,1": 32,
+  "2,1,-": 32,
+  "3,1,-": 32,
+  "1,-,-": 32,
+  "3,2,-": 32,
+  "2,-,-": 32,
+  "3,-,-": 32,
+  "-,-,-": 32
+ },
+ "clk3": {
+  "-d^c[-4] -u^c[-3] d^c[4] other_triplet_or_10_6 other_triplet_or_10_6 u^c[3]": 64,
+  "-d^c[-3] -u^c[-4] d^c[3] other_triplet_or_10_6 other_triplet_or_10_6 u^c[4]": 64,
+  "-d^c[-3] -u^c[-2] d^c[3] other_triplet_or_10_6 other_triplet_or_10_6 u^c[2]": 32,
+  "-d^c[-4] -u^c[-2] d^c[4] other_triplet_or_10_6 other_triplet_or_10_6 u^c[2]": 32,
+  "-d^c[-2] -u^c[-4] d^c[2] other_triplet_or_10_6 other_triplet_or_10_6 u^c[4]": 32,
+  "-d^c[-2] -u^c[-3] d^c[2] other_triplet_or_10_6 other_triplet_or_10_6 u^c[3]": 32
+ },
+ "clk2": {
+  "Higgs_10_6 Higgs_10_6": 256
+ },
+ "clk5n": {
+  "4": 128,
+  "3": 128
+ }
+}

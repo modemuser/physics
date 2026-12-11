@@ -1,0 +1,31 @@
+=== B5: The walk's mass ===
+
+Channel e (constant across all place triples / generations):
+  C1: sin m = |sum g_L g_R|/30                         -> sin=1/10  tan(m) = sqrt(11)/33 (~0.10050378)
+  C2: sin m = |sum g_L g_R|/sqrt(sum g_L^2 sum g_R^2)  -> sin=sqrt(10)/10  tan(m) = 1/3 (~0.33333333)
+  C3: sin m = |f_L - f_R|/30                           -> sin=3/10  tan(m) = 3*sqrt(91)/91 (~0.31448545)
+  C4: sin m = |r_L - r_R|                              -> sin=33/100  tan(m) = 33*sqrt(8911)/8911 (~0.34958333)
+  C5: sin m = cmax/30                                  -> sin=1/10  tan(m) = sqrt(11)/33 (~0.10050378)
+  C6: cos m = Q(a_L - b_R)/30                          -> cos=3/5  tan(m) = 4/3 (~1.33333333)
+  C7: m = |sum g_L g_R|/30 rad                         -> rad=1/10  tan(m) = tan(1/10) (~0.10033467)
+  C8: m = |f_L - f_R|/30 rad                           -> rad=3/10  tan(m) = tan(3/10) (~0.30933625)
+
+Channel d (constant across all place triples / generations):
+  C1: sin m = |sum g_L g_R|/30                         -> sin=3/10  tan(m) = 3*sqrt(91)/91 (~0.31448545)
+  C2: sin m = |sum g_L g_R|/sqrt(sum g_L^2 sum g_R^2)  -> sin=9*sqrt(266)/266  tan(m) = 9*sqrt(185)/185 (~0.66169316)
+  C3: sin m = |f_L - f_R|/30                           -> sin=1/30  tan(m) = sqrt(899)/899 (~0.03335187)
+  C4: sin m = |r_L - r_R|                              -> sin=17/100  tan(m) = 17*sqrt(1079)/3237 (~0.17251106)
+  C5: sin m = cmax/30                                  -> sin=7/30  tan(m) = 7*sqrt(851)/851 (~0.23995691)
+  C6: cos m = Q(a_L - b_R)/30                          -> cos=11/15  tan(m) = 2*sqrt(26)/11 (~0.92709446)
+  C7: m = |sum g_L g_R|/30 rad                         -> rad=3/10  tan(m) = tan(3/10) (~0.30933625)
+  C8: m = |f_L - f_R|/30 rad                           -> rad=1/30  tan(m) = tan(1/30) (~0.03334568)
+
+Channel u (constant across all place triples / generations):
+  C1: sin m = |sum g_L g_R|/30                         -> sin=4/15  tan(m) = 4*sqrt(209)/209 (~0.27668579)
+  C2: sin m = |sum g_L g_R|/sqrt(sum g_L^2 sum g_R^2)  -> sin=4*sqrt(57)/57  tan(m) = 4*sqrt(41)/41 (~0.62469505)
+  C3: sin m = |f_L - f_R|/30                           -> sin=1/6  tan(m) = sqrt(35)/35 (~0.16903085)
+  C4: sin m = |r_L - r_R|                              -> sin=1/4  tan(m) = sqrt(15)/15 (~0.25819889)
+  C5: sin m = cmax/30                                  -> sin=4/15  tan(m) = 4*sqrt(209)/209 (~0.27668579)
+  C6: cos m = Q(a_L - b_R)/30                          -> cos=7/10  tan(m) = sqrt(51)/7 (~1.02020406)
+  C7: m = |sum g_L g_R|/30 rad                         -> rad=4/15  tan(m) = tan(4/15) (~0.27317278)
+  C8: m = |f_L - f_R|/30 rad                           -> rad=1/6  tan(m) = tan(1/6) (~0.16822722)

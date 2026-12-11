@@ -1,0 +1,27 @@
+# B13 TwoCrowdsOnTheLattice — named swappable settings (per notes/lattice-box/SCOPE.md)
+
+[grid]
+box_cubes = 40            # 2 * 40^3 = 128,000 BCC vertices
+boundary = "absorbing"    # outer spherical shell held at u = 0
+B_capacity = 30.0         # whole-count capacity per place
+
+[scattering]
+rule = "CRY-775_link_step"  # 8 directed BCC link channels, 1 link per step, 1/8 scatter
+c_link_per_step = 1.0
+
+[marking]
+rule = "Batch17_B1_f"       # universal X^2/2 mark per crowd walker (CRY-1204, B1)
+rate_q = 3.2                # active mark rate per unit crowd weight (single crowd subcritical u ~ 0.57; merged crosses 1.0!)
+
+[cap]
+rule = "B4_pass_on"         # cap at u <= 1 (Q <= B): excess pushed outward to neighbors
+
+[body_motion]
+rule = "CRY-1205_walk"      # crowd centers move by local H = N * w(p / psi^2) in external u field
+mass_angle_m = 0.05         # rest mass angle m of each crowd (small m -> Newtonian/Einsteinian fall)
+initial_sep = 10.0          # initial center-to-center separation along z-axis (cube sides)
+crowd_sigma = 1.2           # Gaussian crowd radius (cube sides)
+crowd_weight = 1.0          # total weight per crowd (single crowd subcritical, merged crosses u=1)
+n_steps = 400
+frame_interval = 20
+detector_radius = 14.0

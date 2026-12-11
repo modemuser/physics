@@ -1,0 +1,47 @@
+\section{The Grover coin on eight directions lies in E8's Weyl group}\label{rule-at-a-place}
+
+This section records where the Grover coin sits among the symmetries of E8. On eight directions it is minus the reflection in a root of E8, and together with the coordinate permutations and even sign changes it generates the whole Weyl group; on $q$ null directions of a Lorentzian form the same matrix is minus the reflection in their time-like sum. It does not say that the dynamics of this book uses the coin; the next section takes up the walks.
+
+\paragraph{The Grover diffusion}
+A quantum walk on a graph moves amplitudes along the edges and mixes them where edges meet. The most symmetric way to mix $q$ incoming amplitudes is the Grover diffusion: each outgoing amplitude is twice the mean of the incoming ones less its own. With $J$ the $q \times q$ matrix of ones it is
+
+\[G_q = \frac{2}{q}\,J - 1, \qquad G_q^2 = 1 .\]
+
+For the Euclidean form on $\mathbb{R}^q$ this is minus the reflection in the vector of ones:
+
+\[G_q = -s_w, \qquad w = (1, \dots, 1), \qquad s_w(x) = x - 2\,\frac{\langle x, w\rangle}{\langle w, w\rangle}\,w .\]
+
+\paragraph{Eight directions: an element of E8's Weyl group}
+Write the 240 roots of E8 in Bourbaki's even coordinates: the 112 vectors $\pm e_i \pm e_j$ with $i < j$, and the 128 vectors $\tfrac12(\pm 1, \dots, \pm 1)$ with an even number of minus signs. The vector $\varepsilon = \tfrac12(1, 1, \dots, 1)$ is one of them, and at $q = 8$ the vector of ones is $2\varepsilon$. So
+
+\[G_8 = \tfrac14\,J - 1 = -\,s_{\varepsilon} .\]
+
+A reflection in a root maps the root system onto itself, and so does $-1$, which lies in the Weyl group of E8. Hence $G_8$ carries the 240 roots onto the 240 and is an element of order two of $W(E_8)$; it is not itself a reflection \mk{BOT-333}. In other words: the Grover coin on eight items is minus the reflection of E8 in a root.
+
+\medskip
+How this stands. The formula and the invariance of the roots are computed exactly and checked by hand, and a second reading recomputed them. A Lean proof, on an earlier layer of the work and not to be built on, covers the formula and the invariance in the first coordinate and in the first two coordinates only; the remaining coordinates are computed, and that the map is onto follows by hand from $G_8^2 = 1$ \mk{BOT-333, CRY-884}. The coordinates must be oriented as in Bourbaki's even frame, and $(\tfrac12,\dots,\tfrac12)$ is a root of E8 there; E8 and the order of its nodes are put in \mk{CRY-026}.
+
+The statement needs the even coordinates. Reverse the sign of one coordinate and $\varepsilon$ becomes a vector with one minus sign, which is not a root in those coordinates, and $G_8$ no longer keeps the 240. Among the rank-eight root systems that contain the 112 vectors $\pm e_i \pm e_j$ (D8, B8, C8, and E8 with either choice of half-spin vectors), $G_8$ keeps E8 with the even choice and no other \mk{BOT-333}.
+
+\paragraph{The group it generates}
+The permutations of the eight coordinates together with the changes of an even number of signs generate the Weyl group of D8, of order $2^7 \cdot 8! = 5{,}160{,}960$. Adding $G_8$ gives the whole Weyl group of E8:
+
+\[\big\langle\, W(D_8),\ G_8 \,\big\rangle = W(E_8), \qquad |W(E_8)| = 696{,}729{,}600 ,\]
+
+computed exactly as the orders of the groups acting on the 240 roots \mk{BOT-334}. The coin commutes with every permutation of the coordinates, so with permutations alone it generates only $8! \cdot 2 = 80{,}640$ elements; it is the sign changes that it needs. In completing $W(D_8)$ to $W(E_8)$ the coin is not special: three other maps that mix the 112 with the 128, tried beside it, do the same \mk{BOT-334}.
+
+\paragraph{Null directions}
+Now take $q$ vectors $n_1, \dots, n_q$ of square nought with $\langle n_i, n_j\rangle = -1$ for $i \neq j$, so that their Gram matrix is $N = 1 - J$. For $a = \sum_i a_i n_i$,
+
+\[\langle a, a\rangle = \sum_i a_i^2 - \Big(\sum_i a_i\Big)^2, \qquad \det N = 1 - q .\]
+
+The sum $w = n_1 + \dots + n_q$ has $\langle w, w\rangle = q - q^2 < 0$ for $q \ge 2$: it is time-like. The same matrix $G_q$ is again minus the reflection in $w$, now for this form, and it keeps the form:
+
+\[G_q = -\,s_w, \qquad G_q^2 = 1, \qquad G_q^{\mathsf T} N\, G_q = N .\]
+
+These are theorems for every $q$ \mk{CRY-541}. At $q = 4$ the coin is $G_4 = \tfrac12 J - 1$, and the chapter on spacetime finds four such null vectors at right angles to E8 inside E12, where the same identities are proven on E12's Cartan matrix \mk{CRY-531}; that such vectors exist in the lattice orthogonal to E8 in $E_{9+d}$, $d + 1$ of them with Gram matrix $1 - J$, is proven for every $d$ \mk{L CRY-879}, and was first computed for $d = 1, \dots, 8$ \mk{C CRY-532}. So one matrix plays two parts: on eight directions with a positive form it is an element of E8's Weyl group, and on $q$ null directions it is minus the reflection in their time-like sum.
+
+\paragraph{One step on the four directions}
+On four directions the reflection is $S_4 = \tfrac12 J - 1 = H_4\,\mathrm{diag}(1, -1, -1, -1)\,H_4$, with $H_4$ two layers of sum-and-difference: sum and difference, a sign turn on three wires, sum and difference again. No word of one to three layers of fixed sum-and-difference with sign turns gives it (exhaustive); with one wire swap allowed, a two-layer word exists. On eight directions $S_8 = H_8\,\mathrm{diag}(1, -1, \dots, -1)\,H_8$ takes six layers. A single synchronous step on the four directions with no order of sub-steps exists but is not an operator on the lattice, and the exact mass shell and second-order isotropy at finite mass do not hold together: the Grover coin with the hops in a fixed order has the exact shell $\cos\omega = \cos m \cos\theta(k)$ and the published Weyl block but a spread over directions that does not vanish with momentum ($8\times10^{-3}$ at $m = 0.05$); the symmetric product is isotropic at second order but off the shell at third; all hops at once is isotropic but not periodic in the momenta (computed) \mk{CRY-1433}.
+
+What is not shown, and open: whether the model's own dynamics uses this element of $W(E_8)$. The eight-direction statement concerns one vertex alone, and reading its eight directions as E8's coordinates, with their orientation, is a reading \mk{BOT-333}.

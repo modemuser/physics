@@ -1,0 +1,81 @@
+G0 1.3932039296856769
+kappa 2.179611789057031
+m_max_over_T 0.15725190154370502
+M_max_cube 0.6006580185907369
+M_max_ax 1.2013160371814737
+G_I 4.863416814832213
+G_II 0.7647815421319947
+G_beat 2.4317084074161066
+GI_over_GII 6.359223578114062
+2(3G0-1) 6.359223578114062
+T_over_mmax 6.359223578114062
+Gbeat_over_GII 3.179611789057031
+3G0-1 3.179611789057031
+identity_check -7.888609052210118e-31
+nu1_swap 0.2470107093263646
+nu1_swap_alt 0.2470107093263646
+nu1_beat 0.4940214186527292
+GI_nu1_equals_Mmax 0.0
+G_light_to_G_pi2_ratio_chance 0.31450380308741005
+Mmax_ax_over_(pi/2) 0.7647815421319947
+one_percent {'swap_cap': 0.2470107093263646, 'beat_cap': 0.4940214186527292, 'chance': 0.0072795667757189104, 'swap_cap_exact': 0.2495057669963279}
+q_univ_small_nu_slope 0.20021933953024562
+horizon {'M_ax': 1.2013160371814737, 'iso_radius': 0.6006580185907369, 'areal_radius': 2.4026320743629475, 'area': 72.54114478146624, 'A_over_4': 18.13528619536656}
+S_nats {'G_I': 3.728918759350102, 'G_II': 23.713028095331, 'G_beat': 7.457837518700204, 'G_I_f34': 4.305784498994053, 'G_12pi2': 14.915675037400408}
+toy_max_flip_per_read 1.0
+curve
+{'nu': 0.01, 'swap_cap': 4.863416814832213, 'beat_cap': 2.4317084074161066, 'chance': 2.3984282023640224, 'q_swap': 0.013095826627025355, 'q_chance': 0.006366197723675814}
+{'nu': 0.05, 'swap_cap': 4.863416814832213, 'beat_cap': 2.4317084074161066, 'chance': 2.2739439965265738, 'q_swap': 0.07391883641996466, 'q_chance': 0.03183098861837907}
+{'nu': 0.1, 'swap_cap': 4.863416814832213, 'beat_cap': 2.4317084074161066, 'chance': 2.1354032740784645, 'q_swap': 0.17623102253296066, 'q_chance': 0.06366197723675814}
+{'nu': 0.2, 'swap_cap': 4.863416814832213, 'beat_cap': 2.4317084074161066, 'chance': 1.9034649268514072, 'q_swap': 0.5722856827373686, 'q_chance': 0.12732395447351627}
+{'nu': 0.2470107093263646, 'swap_cap': 4.863416814832213, 'beat_cap': 2.4317084074161066, 'chance': 1.8109937450008282, 'q_swap': 0.9999999999999999, 'q_chance': 0.15725190154370502}
+{'nu': 0.3, 'swap_cap': 4.004386790604912, 'beat_cap': 2.4317084074161066, 'chance': 1.7169745170325152, 'q_swap': 1.0, 'q_chance': 0.1909859317102744}
+{'nu': 0.4940214186527292, 'swap_cap': 2.4317084074161066, 'beat_cap': 2.4317084074161066, 'chance': 1.4427255379575414, 'q_swap': 1.0, 'q_chance': 0.31450380308741005}
+{'nu': 0.7, 'swap_cap': 1.7161657674021056, 'beat_cap': 1.7161657674021056, 'chance': 1.233550238852854, 'q_swap': 1.0, 'q_chance': 0.44563384065730693}
+{'nu': 1.0, 'swap_cap': 1.2013160371814737, 'beat_cap': 1.2013160371814737, 'chance': 1.018480793612995, 'q_swap': 1.0, 'q_chance': 0.6366197723675814}
+{'nu': 1.2, 'swap_cap': 1.001096697651228, 'beat_cap': 1.001096697651228, 'chance': 0.9124264456033175, 'q_swap': 1.0, 'q_chance': 0.7639437268410976}
+{'nu': 1.5707963267948966, 'swap_cap': 0.7647815421319948, 'beat_cap': 0.7647815421319948, 'chance': 0.7647815421319948, 'q_swap': 1.0, 'q_chance': 1.0}
+entropy
+{'name': '1 bit', 'S_nats': 0.6931471805599453, 'G_needed': 26.163687459157416, 'bits': 1.0}
+{'name': '4 bits (forward links)', 'S_nats': 2.772588722239781, 'G_needed': 6.540921864789354, 'bits': 4.0}
+{'name': '6 bits (frozen states a place)', 'S_nats': 4.1588830833596715, 'G_needed': 4.3606145765262365, 'bits': 6.0}
+{'name': '8 bits (8 links)', 'S_nats': 5.545177444479562, 'G_needed': 3.270460932394677, 'bits': 8.0}
+{'name': '16 bits (8 links+8 neighbour link-ends)', 'S_nats': 11.090354888959125, 'G_needed': 1.6352304661973385, 'bits': 16.0}
+{'name': 'ln 240 (roots)', 'S_nats': 5.480638923341991, 'G_needed': 3.308972995489366, 'bits': 7.906890595608519}
+{'name': 'ln 248', 'S_nats': 5.5134287461649825, 'G_needed': 3.2892936556006207, 'bits': 7.954196310386876}
+{'name': 'ln 8', 'S_nats': 2.0794415416798357, 'G_needed': 8.721229153052473, 'bits': 3.0}
+{'name': 'ln 16', 'S_nats': 2.772588722239781, 'G_needed': 6.540921864789354, 'bits': 4.0}
+{'name': '8 nats', 'S_nats': 8.0, 'G_needed': 2.26691077442082, 'bits': 11.541560327111707}
+{'name': '6 nats', 'S_nats': 6.0, 'G_needed': 3.02254769922776, 'bits': 8.656170245333781}
+{'name': '9 links... 9 places (place+ring) ln2 each', 'S_nats': 6.238324625039508, 'G_needed': 2.907076384350824, 'bits': 9.0}
+{'name': 'ln 42 (WAL-056 continuum cell areas)', 'S_nats': 3.7376696182833684, 'G_needed': 4.852030288245677, 'bits': 5.392317422778761}
+{'name': 'faces: A/(4 ax^2)=4.53 x ln2', 'S_nats': 3.142605623741507, 'G_needed': 5.770780163555854, 'bits': 4.53382154884164}
+{'name': 'S needed for G_I', 'S_nats': 3.728918759350102, 'G_needed': 4.863416814832213, 'bits': 5.379692601992218}
+{'name': 'S needed for G_II', 'S_nats': 23.713028095331, 'G_needed': 0.7647815421319948, 'bits': 34.2106680375947}
+{'name': 'S for 24/pi^2', 'S_nats': 7.457837518700204, 'G_needed': 2.4317084074161066, 'bits': 10.759385203984436}
+toy
+{'theta': 0.1, 'gamma_over_swap': 0.25, 'gamma': 0.0159, 'flip_per_read': 0.5008, 'flip_rate': 0.008, 'flip_rate_over_swap': 0.1252, 'free_swap': 0.0637}
+{'theta': 0.1, 'gamma_over_swap': 0.5, 'gamma': 0.0318, 'flip_per_read': 0.4952, 'flip_rate': 0.0158, 'flip_rate_over_swap': 0.2476, 'free_swap': 0.0637}
+{'theta': 0.1, 'gamma_over_swap': 1.0, 'gamma': 0.0637, 'flip_per_read': 0.4664, 'flip_rate': 0.0297, 'flip_rate_over_swap': 0.4664, 'free_swap': 0.0637}
+{'theta': 0.1, 'gamma_over_swap': 2.0, 'gamma': 0.1273, 'flip_per_read': 0.366, 'flip_rate': 0.0466, 'flip_rate_over_swap': 0.7319, 'free_swap': 0.0637}
+{'theta': 0.1, 'gamma_over_swap': 4.0, 'gamma': 0.2546, 'flip_per_read': 0.184, 'flip_rate': 0.0468, 'flip_rate_over_swap': 0.7358, 'free_swap': 0.0637}
+{'theta': 0.3, 'gamma_over_swap': 0.25, 'gamma': 0.0477, 'flip_per_read': 0.509, 'flip_rate': 0.0243, 'flip_rate_over_swap': 0.1273, 'free_swap': 0.191}
+{'theta': 0.3, 'gamma_over_swap': 0.5, 'gamma': 0.0955, 'flip_per_read': 0.5116, 'flip_rate': 0.0489, 'flip_rate_over_swap': 0.2558, 'free_swap': 0.191}
+{'theta': 0.3, 'gamma_over_swap': 1.0, 'gamma': 0.191, 'flip_per_read': 0.4951, 'flip_rate': 0.0946, 'flip_rate_over_swap': 0.4951, 'free_swap': 0.191}
+{'theta': 0.3, 'gamma_over_swap': 2.0, 'gamma': 0.382, 'flip_per_read': 0.3906, 'flip_rate': 0.1492, 'flip_rate_over_swap': 0.7811, 'free_swap': 0.191}
+{'theta': 0.3, 'gamma_over_swap': 4.0, 'gamma': 0.7639, 'flip_per_read': 0.1621, 'flip_rate': 0.1238, 'flip_rate_over_swap': 0.6483, 'free_swap': 0.191}
+{'theta': 0.6, 'gamma_over_swap': 0.25, 'gamma': 0.0955, 'flip_per_read': 0.5223, 'flip_rate': 0.0499, 'flip_rate_over_swap': 0.1306, 'free_swap': 0.382}
+{'theta': 0.6, 'gamma_over_swap': 0.5, 'gamma': 0.191, 'flip_per_read': 0.5399, 'flip_rate': 0.1031, 'flip_rate_over_swap': 0.27, 'free_swap': 0.382}
+{'theta': 0.6, 'gamma_over_swap': 1.0, 'gamma': 0.382, 'flip_per_read': 0.5523, 'flip_rate': 0.211, 'flip_rate_over_swap': 0.5523, 'free_swap': 0.382}
+{'theta': 0.6, 'gamma_over_swap': 2.0, 'gamma': 0.7639, 'flip_per_read': 0.4455, 'flip_rate': 0.3403, 'flip_rate_over_swap': 0.8909, 'free_swap': 0.382}
+{'theta': 0.6, 'gamma_over_swap': 4.0, 'gamma': 1.0, 'flip_per_read': 0.3188, 'flip_rate': 0.3188, 'flip_rate_over_swap': 0.8347, 'free_swap': 0.382}
+{'theta': 1.0, 'gamma_over_swap': 0.25, 'gamma': 0.1592, 'flip_per_read': 0.5416, 'flip_rate': 0.0862, 'flip_rate_over_swap': 0.1354, 'free_swap': 0.6366}
+{'theta': 1.0, 'gamma_over_swap': 0.5, 'gamma': 0.3183, 'flip_per_read': 0.586, 'flip_rate': 0.1865, 'flip_rate_over_swap': 0.293, 'free_swap': 0.6366}
+{'theta': 1.0, 'gamma_over_swap': 1.0, 'gamma': 0.6366, 'flip_per_read': 0.673, 'flip_rate': 0.4284, 'flip_rate_over_swap': 0.673, 'free_swap': 0.6366}
+{'theta': 1.0, 'gamma_over_swap': 2.0, 'gamma': 1.0, 'flip_per_read': 0.7081, 'flip_rate': 0.7081, 'flip_rate_over_swap': 1.1122, 'free_swap': 0.6366}
+{'theta': 1.0, 'gamma_over_swap': 4.0, 'gamma': 1.0, 'flip_per_read': 0.7081, 'flip_rate': 0.7081, 'flip_rate_over_swap': 1.1122, 'free_swap': 0.6366}
+{'theta': 1.5708, 'gamma_over_swap': 0.25, 'gamma': 0.25, 'flip_per_read': 0.5714, 'flip_rate': 0.1429, 'flip_rate_over_swap': 0.1429, 'free_swap': 1.0}
+{'theta': 1.5708, 'gamma_over_swap': 0.5, 'gamma': 0.5, 'flip_per_read': 0.6667, 'flip_rate': 0.3333, 'flip_rate_over_swap': 0.3333, 'free_swap': 1.0}
+{'theta': 1.5708, 'gamma_over_swap': 1.0, 'gamma': 1.0, 'flip_per_read': 1.0, 'flip_rate': 1.0, 'flip_rate_over_swap': 1.0, 'free_swap': 1.0}
+{'theta': 1.5708, 'gamma_over_swap': 2.0, 'gamma': 1.0, 'flip_per_read': 1.0, 'flip_rate': 1.0, 'flip_rate_over_swap': 1.0, 'free_swap': 1.0}
+{'theta': 1.5708, 'gamma_over_swap': 4.0, 'gamma': 1.0, 'flip_per_read': 1.0, 'flip_rate': 1.0, 'flip_rate_over_swap': 1.0, 'free_swap': 1.0}

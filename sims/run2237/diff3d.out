@@ -1,0 +1,27 @@
+beta=0.0 TEND=3000 (41s)
+beta=0.02 TEND=3000 (45s)
+beta=0.1 TEND=1500 (24s)
+beta=0.02 r=8: ratio to rest  ahead 0.4822  behind 1.2129  beside 0.7670 | ahead/behind 0.3976  diffusion (continuum, point) 0.3829  wave rule (point) 1
+beta=0.02 r=12: ratio to rest  ahead 0.3119  behind 1.3892  beside 0.6705 | ahead/behind 0.2245  diffusion (continuum, point) 0.2369  wave rule (point) 1
+beta=0.02 r=16: ratio to rest  ahead 0.1838  behind 1.6072  beside 0.5837 | ahead/behind 0.1144  diffusion (continuum, point) 0.1466  wave rule (point) 1
+beta=0.1 r=8: ratio to rest  ahead 0.0090  behind 1.1224  beside 0.1410 | ahead/behind 0.0080  diffusion (continuum, point) 0.0082  wave rule (point) 1
+beta=0.1 r=12: ratio to rest  ahead -0.0215  behind 1.3429  beside 0.0320 | ahead/behind -0.0160  diffusion (continuum, point) 0.0007  wave rule (point) 1
+beta=0.1 r=16: ratio to rest  ahead -0.0371  behind 1.6048  beside -0.0168 | ahead/behind -0.0231  diffusion (continuum, point) 0.0001  wave rule (point) 1
+      110.98 real        67.41 user        39.25 sys
+           129646592  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                8296  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+              172170  involuntary context switches
+        558674014729  instructions retired
+        330021880492  cycles elapsed
+            94438720  peak memory footprint

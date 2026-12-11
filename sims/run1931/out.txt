@@ -1,0 +1,103 @@
+Parseval with periods 1,2,3,5 only: exact on all 240 roots (assert passed)
+
+=== 1/2/3. table by (|f|, E, Q, n2) ; omega=Q/30 ; v=f/30 ; r = mean g^2 - v^2 ; ring split ; identity omega - (v^2+r)
+|f| E Q n2 #roots | omega | v | v^2 | r | r(ring2,3,5) | omega-(v^2+r) | alpha | 1-v^2 | S=sum|g| | rev | runs | 900-f^2 | sqrt(r)
+0 0 30 0 2 | 1 | v^2= 0 | r= 1 = 1.0 | rings 1 0 0 | om-(v2+r)= 0 | alpha 0 1-v2 1 | S 30 | rev 30 restruns 0 | 900-f2 900 | sqrt r 1.0 | kinds(tick) {'W': 2} | old {'Higgs_10_6': 2}
+0 10 20 0 6 | 2/3 | v^2= 0 | r= 2/3 = 0.6666666666666666 | rings 0 2/3 0 | om-(v2+r)= 0 | alpha 1/3 1-v2 1 | S 20 | rev 20 restruns 10 | 900-f2 900 | sqrt r 0.816497 | kinds(tick) {'gluon': 6} | old {'other_triplet_or_10_6': 2, '-u^c': 1, '-d^c': 1, 'd^c': 1, 'u^c': 1}
+0 18 12 0 10 | 2/5 | v^2= 0 | r= 2/5 = 0.4 | rings 0 0 2/5 | om-(v2+r)= 0 | alpha 3/5 1-v2 1 | S 12 | rev 12 restruns 6 | 900-f2 900 | sqrt r 0.632456 | kinds(tick) {'nu^c/singlet': 10} | old {'u^c': 1, '-d': 2, 'other_triplet_or_10_6': 2, '-u': 1, 'd': 2, 'u': 1, '-u^c': 1}
+0 18 12 0 10 | 2/5 | v^2= 0 | r= 2/5 = 0.4 | rings 0 0 2/5 | om-(v2+r)= 0 | alpha 3/5 1-v2 1 | S 12 | rev 12 restruns 12 | 900-f2 900 | sqrt r 0.632456 | kinds(tick) {'nu^c/singlet': 10} | old {'Higgs_10_6': 2, 'nu': 1, '-d^c': 1, 'other_triplet_or_10_6': 4, 'd^c': 1, '-nu': 1}
+1 14 16 1 60 | 8/15 | v^2= 1/900 | r= 569/900 = 0.6322222222222222 | rings 1/4 2/9 4/25 | om-(v2+r)= -1/10 | alpha 7/15 1-v2 899/900 | S 17 | rev 16 restruns 6 | 900-f2 899 | sqrt r 0.795124 | kinds(tick) {'Q': 30, 'Qbar': 30} | old {'room_carrier': 6, 'd': 4, 'd^c': 4, 'other_triplet_or_10_6': 10, 'Higgs_10_6': 8, '-nu': 1, '-d^c': 4, '-u^c': 3, 'leptoquark_3_2': 4, '-d': 4, '-u': 3, '-nu^c': 1, 'nu^c': 1, 'u': 3, 'u^c': 3, 'nu': 1}
+2 16 14 0 30 | 7/15 | v^2= 1/225 | r= 104/225 = 0.4622222222222222 | rings 0 2/9 6/25 | om-(v2+r)= 0 | alpha 8/15 1-v2 224/225 | S 14 | rev 12 restruns 8 | 900-f2 896 | sqrt r 0.679869 | kinds(tick) {'d^c': 15, 'dbar': 15} | old {'room_carrier': 4, 'u^c': 2, 'other_triplet_or_10_6': 12, 'Higgs_10_6': 2, '-d^c': 1, '-d': 1, '-e^c': 1, '-nu^c': 1, 'nu^c': 1, 'e^c': 1, 'd': 1, 'd^c': 1, '-u^c': 2}
+2 16 14 0 30 | 7/15 | v^2= 1/225 | r= 104/225 = 0.4622222222222222 | rings 0 2/9 6/25 | om-(v2+r)= 0 | alpha 8/15 1-v2 224/225 | S 14 | rev 12 restruns 6 | 900-f2 896 | sqrt r 0.679869 | kinds(tick) {'d^c': 15, 'dbar': 15} | old {'u': 2, 'other_triplet_or_10_6': 4, 'Higgs_10_6': 4, '-nu': 1, '-d^c': 2, '-u^c': 1, '-d': 2, 'leptoquark_3_2': 2, 'gluon': 4, '-u': 2, 'd': 2, 'd^c': 2, 'u^c': 1, 'nu': 1}
+3 15 15 0 20 | 1/2 | v^2= 1/100 | r= 49/100 = 0.49 | rings 1/4 0 6/25 | om-(v2+r)= 0 | alpha 1/2 1-v2 99/100 | S 15 | rev 12 restruns 9 | 900-f2 891 | sqrt r 0.7 | kinds(tick) {'Lbar': 10, 'L': 10} | old {'room_carrier': 2, 'd^c': 1, 'e': 1, '-nu': 1, 'Higgs_10_6': 2, '-u': 1, '-u^c': 1, '-d': 1, '-e^c': 1, '-nu^c': 1, 'nu^c': 1, 'e^c': 1, 'd': 1, 'u^c': 1, 'u': 1, 'nu': 1, '-e': 1, '-d^c': 1}
+3 15 15 0 20 | 1/2 | v^2= 1/100 | r= 49/100 = 0.49 | rings 1/4 0 6/25 | om-(v2+r)= 0 | alpha 1/2 1-v2 99/100 | S 15 | rev 12 restruns 3 | 900-f2 891 | sqrt r 0.7 | kinds(tick) {'Lbar': 10, 'L': 10} | old {'d': 1, 'other_triplet_or_10_6': 6, 'Higgs_10_6': 2, '-u^c': 1, '-d^c': 1, '-u': 1, 'leptoquark_3_2': 2, 'W_boson': 2, 'u': 1, 'd^c': 1, 'u^c': 1, '-d': 1}
+4 18 12 0 30 | 2/5 | v^2= 4/225 | r= 86/225 = 0.38222222222222224 | rings 0 2/9 4/25 | om-(v2+r)= 0 | alpha 3/5 1-v2 221/225 | S 12 | rev 8 restruns 8 | 900-f2 884 | sqrt r 0.618241 | kinds(tick) {'ubar(u)': 15, 'u^c': 15} | old {'nu^c': 1, 'u': 2, 'other_triplet_or_10_6': 8, 'Higgs_10_6': 2, '-e': 1, '-u': 2, 'gluon': 2, '-d^c': 1, '-u^c': 1, 'leptoquark_3_2': 2, '-d': 1, '-e^c': 1, 'e^c': 1, 'd': 1, 'u^c': 1, 'd^c': 1, 'e': 1, '-nu^c': 1}
+5 15 15 0 12 | 1/2 | v^2= 1/36 | r= 17/36 = 0.4722222222222222 | rings 1/4 2/9 0 | om-(v2+r)= 0 | alpha 1/2 1-v2 35/36 | S 15 | rev 10 restruns 5 | 900-f2 875 | sqrt r 0.687184 | kinds(tick) {'X': 12} | old {'e^c': 1, 'other_triplet_or_10_6': 4, '-e': 1, '-u': 1, '-u^c': 1, 'u^c': 1, 'u': 1, 'e': 1, '-e^c': 1}
+6 24 6 0 10 | 1/5 | v^2= 1/25 | r= 4/25 = 0.16 | rings 0 0 4/25 | om-(v2+r)= 0 | alpha 4/5 1-v2 24/25 | S 6 | rev 0 restruns 6 | 900-f2 864 | sqrt r 0.4 | kinds(tick) {'e^c': 5, 'ebar': 5} | old {'u': 1, 'other_triplet_or_10_6': 4, '-e': 1, 'leptoquark_3_2': 2, 'e': 1, '-u': 1}
+
+=== identity count: omega = v^2 + r on which roots
+holds on 180 of 240; fails on 60
+  fails: class (1, 14, 16, 1, 60) defect omega-(v2+r) = -1/10
+
+=== r in exact perfect-square test (mass = sqrt r), and with alternative omega' = mean g^2 (counts a size-2 bit as 4)
+|f|=0 (E,Q)=(0,30) n2=0 r=1 sqrt(r) rational: True  r*900=900
+|f|=0 (E,Q)=(10,20) n2=0 r=2/3 sqrt(r) rational: False  r*900=600
+|f|=0 (E,Q)=(18,12) n2=0 r=2/5 sqrt(r) rational: False  r*900=360
+|f|=0 (E,Q)=(18,12) n2=0 r=2/5 sqrt(r) rational: False  r*900=360
+|f|=1 (E,Q)=(14,16) n2=1 r=569/900 sqrt(r) rational: False  r*900=569
+|f|=2 (E,Q)=(16,14) n2=0 r=104/225 sqrt(r) rational: False  r*900=416
+|f|=2 (E,Q)=(16,14) n2=0 r=104/225 sqrt(r) rational: False  r*900=416
+|f|=3 (E,Q)=(15,15) n2=0 r=49/100 sqrt(r) rational: True  r*900=441
+|f|=3 (E,Q)=(15,15) n2=0 r=49/100 sqrt(r) rational: True  r*900=441
+|f|=4 (E,Q)=(18,12) n2=0 r=86/225 sqrt(r) rational: False  r*900=344
+|f|=5 (E,Q)=(15,15) n2=0 r=17/36 sqrt(r) rational: False  r*900=425
+|f|=6 (E,Q)=(24,6) n2=0 r=4/25 sqrt(r) rational: True  r*900=144
+
+=== zigzag path vs chord (R1): proper time per day along the path = sum sqrt(1-g^2) (=E for |g|<=1; size 2 spacelike) ; chord sqrt(900-f^2)
+|f|=0 E=0 Q=30 n2=0 n=2: path tau=0 (+0 spacelike ticks) chord=30.0000  path/chord=0.0000  alpha*30=0  reversals=30 rest-runs=0  steps S=30  | R2 dtau/dt=|f|/30=0  N=E/Q=0  sqrt(1-v2)=1.00000  gamma=1.00000  rapidity=0.00000  Doppler2=1
+|f|=0 E=10 Q=20 n2=0 n=6: path tau=10 (+0 spacelike ticks) chord=30.0000  path/chord=0.3333  alpha*30=10  reversals=20 rest-runs=10  steps S=20  | R2 dtau/dt=|f|/30=0  N=E/Q=1/2  sqrt(1-v2)=1.00000  gamma=1.00000  rapidity=0.00000  Doppler2=1
+|f|=0 E=18 Q=12 n2=0 n=10: path tau=18 (+0 spacelike ticks) chord=30.0000  path/chord=0.6000  alpha*30=18  reversals=12 rest-runs=6  steps S=12  | R2 dtau/dt=|f|/30=0  N=E/Q=3/2  sqrt(1-v2)=1.00000  gamma=1.00000  rapidity=0.00000  Doppler2=1
+|f|=0 E=18 Q=12 n2=0 n=10: path tau=18 (+0 spacelike ticks) chord=30.0000  path/chord=0.6000  alpha*30=18  reversals=12 rest-runs=12  steps S=12  | R2 dtau/dt=|f|/30=0  N=E/Q=3/2  sqrt(1-v2)=1.00000  gamma=1.00000  rapidity=0.00000  Doppler2=1
+|f|=1 E=14 Q=16 n2=1 n=60: path tau=14 (+1 spacelike ticks) chord=29.9833  path/chord=0.4669  alpha*30=14  reversals=16 rest-runs=6  steps S=17  | R2 dtau/dt=|f|/30=1/30  N=E/Q=7/8  sqrt(1-v2)=0.99944  gamma=1.00056  rapidity=0.03335  Doppler2=29/31
+|f|=2 E=16 Q=14 n2=0 n=30: path tau=16 (+0 spacelike ticks) chord=29.9333  path/chord=0.5345  alpha*30=16  reversals=12 rest-runs=8  steps S=14  | R2 dtau/dt=|f|/30=1/15  N=E/Q=8/7  sqrt(1-v2)=0.99778  gamma=1.00223  rapidity=0.06677  Doppler2=7/8
+|f|=2 E=16 Q=14 n2=0 n=30: path tau=16 (+0 spacelike ticks) chord=29.9333  path/chord=0.5345  alpha*30=16  reversals=12 rest-runs=6  steps S=14  | R2 dtau/dt=|f|/30=1/15  N=E/Q=8/7  sqrt(1-v2)=0.99778  gamma=1.00223  rapidity=0.06677  Doppler2=7/8
+|f|=3 E=15 Q=15 n2=0 n=20: path tau=15 (+0 spacelike ticks) chord=29.8496  path/chord=0.5025  alpha*30=15  reversals=12 rest-runs=9  steps S=15  | R2 dtau/dt=|f|/30=1/10  N=E/Q=1  sqrt(1-v2)=0.99499  gamma=1.00504  rapidity=0.10034  Doppler2=9/11
+|f|=3 E=15 Q=15 n2=0 n=20: path tau=15 (+0 spacelike ticks) chord=29.8496  path/chord=0.5025  alpha*30=15  reversals=12 rest-runs=3  steps S=15  | R2 dtau/dt=|f|/30=1/10  N=E/Q=1  sqrt(1-v2)=0.99499  gamma=1.00504  rapidity=0.10034  Doppler2=9/11
+|f|=4 E=18 Q=12 n2=0 n=30: path tau=18 (+0 spacelike ticks) chord=29.7321  path/chord=0.6054  alpha*30=18  reversals=8 rest-runs=8  steps S=12  | R2 dtau/dt=|f|/30=2/15  N=E/Q=3/2  sqrt(1-v2)=0.99107  gamma=1.00901  rapidity=0.13413  Doppler2=13/17
+|f|=5 E=15 Q=15 n2=0 n=12: path tau=15 (+0 spacelike ticks) chord=29.5804  path/chord=0.5071  alpha*30=15  reversals=10 rest-runs=5  steps S=15  | R2 dtau/dt=|f|/30=1/6  N=E/Q=1  sqrt(1-v2)=0.98601  gamma=1.01419  rapidity=0.16824  Doppler2=5/7
+|f|=6 E=24 Q=6 n2=0 n=10: path tau=24 (+0 spacelike ticks) chord=29.3939  path/chord=0.8165  alpha*30=24  reversals=0 rest-runs=6  steps S=6  | R2 dtau/dt=|f|/30=1/5  N=E/Q=4  sqrt(1-v2)=0.97980  gamma=1.02062  rapidity=0.20273  Doppler2=2/3
+
+=== sum g^2 (all steps squared) vs Q:
+|f|=0 Q=30 n2=0  Q + 3 n2 = 30 = 30*mean g^2 = 30
+|f|=0 Q=20 n2=0  Q + 3 n2 = 20 = 30*mean g^2 = 20
+|f|=0 Q=12 n2=0  Q + 3 n2 = 12 = 30*mean g^2 = 12
+|f|=0 Q=12 n2=0  Q + 3 n2 = 12 = 30*mean g^2 = 12
+|f|=1 Q=16 n2=1  Q + 3 n2 = 19 = 30*mean g^2 = 19
+|f|=2 Q=14 n2=0  Q + 3 n2 = 14 = 30*mean g^2 = 14
+|f|=2 Q=14 n2=0  Q + 3 n2 = 14 = 30*mean g^2 = 14
+|f|=3 Q=15 n2=0  Q + 3 n2 = 15 = 30*mean g^2 = 15
+|f|=3 Q=15 n2=0  Q + 3 n2 = 15 = 30*mean g^2 = 15
+|f|=4 Q=12 n2=0  Q + 3 n2 = 12 = 30*mean g^2 = 12
+|f|=5 Q=15 n2=0  Q + 3 n2 = 15 = 30*mean g^2 = 15
+|f|=6 Q=6 n2=0  Q + 3 n2 = 6 = 30*mean g^2 = 6
+
+=== rule search: Q against |f| and ring support (for f != 0)
+|f|=0 Q=30  30*e2=30 30*e3=0 30*e5=0  30*v2=0  sum=30
+|f|=0 Q=20  30*e2=0 30*e3=20 30*e5=0  30*v2=0  sum=20
+|f|=0 Q=12  30*e2=0 30*e3=0 30*e5=12  30*v2=0  sum=12
+|f|=0 Q=12  30*e2=0 30*e3=0 30*e5=12  30*v2=0  sum=12
+|f|=1 Q=16  30*e2=15/2 30*e3=20/3 30*e5=24/5  30*v2=1/30  sum=19
+|f|=2 Q=14  30*e2=0 30*e3=20/3 30*e5=36/5  30*v2=2/15  sum=14
+|f|=2 Q=14  30*e2=0 30*e3=20/3 30*e5=36/5  30*v2=2/15  sum=14
+|f|=3 Q=15  30*e2=15/2 30*e3=0 30*e5=36/5  30*v2=3/10  sum=15
+|f|=3 Q=15  30*e2=15/2 30*e3=0 30*e5=36/5  30*v2=3/10  sum=15
+|f|=4 Q=12  30*e2=0 30*e3=20/3 30*e5=24/5  30*v2=8/15  sum=12
+|f|=5 Q=15  30*e2=15/2 30*e3=20/3 30*e5=0  30*v2=5/6  sum=15
+|f|=6 Q=6  30*e2=0 30*e3=0 30*e5=24/5  30*v2=6/5  sum=6
+
+=== dictionary in <u^2> = mean g^2 = m (R1): clock (1-m)/m, ruler (2m)^2 (these equal alpha/omega and (2omega)^2 only where m = omega)
+|f|=0 Q=30 n2=0  m=1 clock_m=0  N=E/Q=0 ruler_m=4 (2om)^2=4
+|f|=0 Q=20 n2=0  m=2/3 clock_m=1/2  N=E/Q=1/2 ruler_m=16/9 (2om)^2=16/9
+|f|=0 Q=12 n2=0  m=2/5 clock_m=3/2  N=E/Q=3/2 ruler_m=16/25 (2om)^2=16/25
+|f|=0 Q=12 n2=0  m=2/5 clock_m=3/2  N=E/Q=3/2 ruler_m=16/25 (2om)^2=16/25
+|f|=1 Q=16 n2=1  m=19/30 clock_m=11/19  N=E/Q=7/8 ruler_m=361/225 (2om)^2=256/225
+|f|=2 Q=14 n2=0  m=7/15 clock_m=8/7  N=E/Q=8/7 ruler_m=196/225 (2om)^2=196/225
+|f|=2 Q=14 n2=0  m=7/15 clock_m=8/7  N=E/Q=8/7 ruler_m=196/225 (2om)^2=196/225
+|f|=3 Q=15 n2=0  m=1/2 clock_m=1  N=E/Q=1 ruler_m=1 (2om)^2=1
+|f|=3 Q=15 n2=0  m=1/2 clock_m=1  N=E/Q=1 ruler_m=1 (2om)^2=1
+|f|=4 Q=12 n2=0  m=2/5 clock_m=3/2  N=E/Q=3/2 ruler_m=16/25 (2om)^2=16/25
+|f|=5 Q=15 n2=0  m=1/2 clock_m=1  N=E/Q=1 ruler_m=1 (2om)^2=1
+|f|=6 Q=6 n2=0  m=1/5 clock_m=4  N=E/Q=4 ruler_m=4/25 (2om)^2=4/25
+
+=== mass-shell E^2 = p^2 + m^2 : E^2=omega, p^2=v^2, m^2=r ; ratios of masses (sqrt r) to the lightest nonzero-class
+distinct r: ['4/25', '86/225', '2/5', '104/225', '17/36', '49/100', '569/900', '2/3', '1']
+ratios r_i/r_j (m^2 ratios) as fractions:
+  ['1', '18/43', '2/5', '9/26', '144/425', '16/49', '144/569', '6/25', '4/25']
+  ['43/18', '1', '43/45', '43/52', '344/425', '344/441', '344/569', '43/75', '86/225']
+  ['5/2', '45/43', '1', '45/52', '72/85', '40/49', '360/569', '3/5', '2/5']
+  ['26/9', '52/43', '52/45', '1', '416/425', '416/441', '416/569', '52/75', '104/225']
+  ['425/144', '425/344', '85/72', '425/416', '1', '425/441', '425/569', '17/24', '17/36']
+  ['49/16', '441/344', '49/40', '441/416', '441/425', '1', '441/569', '147/200', '49/100']
+  ['569/144', '569/344', '569/360', '569/416', '569/425', '569/441', '1', '569/600', '569/900']
+  ['25/6', '75/43', '5/3', '75/52', '24/17', '200/147', '600/569', '1', '2/3']
+  ['25/4', '225/86', '5/2', '225/104', '36/17', '100/49', '900/569', '3/2', '1']

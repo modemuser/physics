@@ -1,0 +1,1 @@
+timeout 1500 lake env lean -DautoImplicit=false TopDown/Rule/RoundsAsTurns.lea  9.68s user 62.95s system 21% cpu 5:36.85 total

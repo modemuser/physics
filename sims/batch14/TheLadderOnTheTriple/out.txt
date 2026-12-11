@@ -1,0 +1,125 @@
+=== B2(a) Link orbits under W_7^4 = (0 1 2) fixing {3, 4} ===
+  triangle: [(0, 1), (1, 2), (0, 2)]
+  cross_3: [(0, 3), (1, 3), (2, 3)]
+  cross_4: [(0, 4), (1, 4), (2, 4)]
+  fixed_34: [(3, 4)]
+
+=== E8 bracket couplings T(a, b, h) involving Gen_{0,1,2} and ANY pair Higgs ===
+Up-type couplings (Q_p, u^c_q, H) for p,q in {0,1,2}:
+  (0, 1, (0, 1), 'Lbar', 'triangle') count = 6
+  (0, 2, (0, 2), 'Lbar', 'triangle') count = 6
+  (1, 0, (0, 1), 'Lbar', 'triangle') count = 6
+  (1, 2, (1, 2), 'Lbar', 'triangle') count = 6
+  (2, 0, (0, 2), 'Lbar', 'triangle') count = 6
+  (2, 1, (1, 2), 'Lbar', 'triangle') count = 6
+
+Down-type couplings (Q_p, d^c_{qr}, H) inside Gen_{0,1,2}:
+  (0, (1, 2), (3, 4), 'L', 'fixed_34') count = 6
+  (1, (0, 2), (3, 4), 'L', 'fixed_34') count = 6
+  (2, (0, 1), (3, 4), 'L', 'fixed_34') count = 6
+
+Down-type couplings (Q_p, d^c_pair, H) with d^c on cross/fixed pairs:
+  (0, (1, 3), (2, 4), 'L', 'cross_4') count = 6
+  (0, (1, 4), (2, 3), 'L', 'cross_3') count = 6
+  (0, (2, 3), (1, 4), 'L', 'cross_4') count = 6
+  (0, (2, 4), (1, 3), 'L', 'cross_3') count = 6
+  (0, (3, 4), (1, 2), 'L', 'triangle') count = 6
+  (1, (0, 3), (2, 4), 'L', 'cross_4') count = 6
+  (1, (0, 4), (2, 3), 'L', 'cross_3') count = 6
+  (1, (2, 3), (0, 4), 'L', 'cross_4') count = 6
+  (1, (2, 4), (0, 3), 'L', 'cross_3') count = 6
+  (1, (3, 4), (0, 2), 'L', 'triangle') count = 6
+  (2, (0, 3), (1, 4), 'L', 'cross_4') count = 6
+  (2, (0, 4), (1, 3), 'L', 'cross_3') count = 6
+  (2, (1, 3), (0, 4), 'L', 'cross_4') count = 6
+  (2, (1, 4), (0, 3), 'L', 'cross_3') count = 6
+  (2, (3, 4), (0, 1), 'L', 'triangle') count = 6
+
+Charged-lepton couplings (e^c_p, L_{qr}, H) inside Gen_{0,1,2}:
+  (0, (1, 2), (3, 4), 'L', 'fixed_34') count = 2
+  (1, (0, 2), (3, 4), 'L', 'fixed_34') count = 2
+  (2, (0, 1), (3, 4), 'L', 'fixed_34') count = 2
+
+Charged-lepton couplings (e^c_p, L_pair, H) with L on cross/fixed pairs (count only):
+  orbits used when L is off-triple: {'cross_4': 6, 'cross_3': 6, 'triangle': 3}
+
+=== Explicit W_7^4 action & tree-level 3x3 matrices M_up, M_down, M_lept ===
+W_7^4 preserves all SU(5)_still quantum numbers: True
+W_7^4 cycle on Q places: [0, 1, 2] and back to: 0
+W_7^4 orbit of Lbar(T3=-0.5) on triangle: [(0, 1), (1, 2), (0, 2)]
+Tree-level M_up on Gen_{0,1,2} (unit W_7^4-invariant triangle VEV v_01=v_12=v_20=1):
+ [[ 0 -1 -1]
+ [-1  0  1]
+ [-1 -1  0]]
+Singular values of M_up: [1.73205081, 1.73205081, 0.0] expected [sqrt(3), sqrt(3), 0] = [1.7320508075688772, 1.7320508075688772, 0.0]
+Tree-level M_down on Gen_{0,1,2} (unit {3,4} VEV):
+ [[ 1  0  0]
+ [ 0 -1  0]
+ [ 0  0  1]]
+Tree-level M_lept on Gen_{0,1,2} (unit {3,4} VEV):
+ [[ 1  0  0]
+ [ 0 -1  0]
+ [ 0  0  1]]
+Singular values M_down: [1.0, 1.0, 1.0]
+Singular values M_lept: [1.0, 1.0, 1.0]
+
+=== Full W_7^4-invariant coupling of 10 on {0,1,2} to ALL 10 5bar places ===
+Nonzero blocks connecting 10_{0,1,2} to 5bar orbits by Higgs orbit (count over p,q):
+  5bar in cross_3   , Higgs in cross_4   : 6 entries
+  5bar in cross_4   , Higgs in cross_3   : 6 entries
+  5bar in fixed_34  , Higgs in triangle  : 3 entries
+  5bar in triangle  , Higgs in fixed_34  : 3 entries
+
+=== General W_7^4-invariant 3x3 matrix analysis ===
+1) Pure E8 tree-level on Gen_{0,1,2} (fixed VEVs per W_7^4 orbit):
+   - Up-type (triangle VEV c_tri): 1 complex parameter (1 real strength |c_tri|, 0 physical relative phases).
+     Antisymmetric circulant c_tri (P - P^2) -> singular values: (sqrt(3)|c_tri|, sqrt(3)|c_tri|, 0).
+   - Down-type & Charged-lepton (fixed link {3,4} VEV c_34): 1 complex parameter (1 real strength |c_34|, 0 phases).
+     Diagonal circulant c_34 I_3 -> singular values: (|c_34|, |c_34|, |c_34|).
+   - Exact tree-level structural relations:
+     (i) M_down = M_lept identically (both from L^0_{3,4}, spectrum degenerate).
+     (ii) One up-type generation strictly massless (det M_up = 0), two heavy degenerate.
+2) General 3x3 circulant commuting with W_7^4 = P (e.g. effective/circulant level):
+   - General complex circulant c0 I + c1 P + c2 P^2: 3 complex params (3 strengths, 2 relative phases after global phase).
+   - Normal/Hermitian circulant (sqrt(m) or symmetric-modulus ansatz M_0(1 + A cos(delta + 2 pi k/3))): 3 real params (1 scale M_0, 1 amplitude A, 1 phase delta).
+   - Lepton section (Koide balanced, A = sqrt(2)): 1 strength M_0, 1 phase delta (= 2/9 in CRY-1112).
+   - For quarks (d,s,b) and (u,c,t) with delta fixed at 2/9 and same Hermitian circulant form:
+     sqrt(m_k) = M_0 (1 + A cos(2/9 + 2 pi k / 3))  OR signed sqrt if A > 1/|cos| -> m_k = M_0^2 (1 + A cos(2/9 + 2 pi k/3))^2.
+     Notice: with delta = 2/9 fixed, EACH sector needs 1 overall strength M_0 AND 1 extra parameter A (amplitude ratio 2r/c0)!
+
+=== B2(c) Pre-registered candidates vs PDG (from sims/run1870/results.json, read AFTER pre-registration) ===
+PDG masses (MeV): {'e': [0.51099895069, 1.6e-10], 'mu': [105.6583755, 2.3e-06], 'tau': [1776.93246513409, 0.0875], 'u': [2.16, 0.07], 'c': [1272.9, 4.5], 't': [172603.5595874743, 272.0], 'd': [4.7, 0.07], 's': [92.9, 0.7], 'b': [4186.0, 6.0]}
+
+--- Sector Charged leptons (e, mu, tau): m1=0.51099895069, m2=105.6583755, m3=1776.93246513409 ---
+  Observed Koide Q(+): 0.666665 (2/3 = 0.666667); Q(-m1): 0.704032
+  Observed ratios: m2/m1 = 206.7683, m3/m2 = 16.8177, m3/m1 = 3477.3701
+  Cand 1 (A=sqrt(2), delta=2/9): ratios m2/m1=206.7703, m3/m2=16.8180
+  Cand (A=sqrt(3), delta=2/9): ratios m2/m1=7.6796, m3/m2=30.6405, Q(+)=0.668040
+  Cand (A=2, delta=2/9): ratios m2/m1=1.2944, m3/m2=52.7385, Q(+)=0.652362
+  Cand (A=1/sqrt(2), delta=2/9): ratios m2/m1=2.3071, m3/m2=4.5736, Q(+)=0.416667
+  Cand 2 (delta=2/9, A fitted to m3/m2): A=1.414203 -> pred m2=105.658 (obs 105.6583755), m1=0.5112 (obs 0.51099895069, ratio pred/obs=1.0003), Q_circ=0.666662
+  Cand 2 (delta=2/9, A fitted to m3/m2): A=2.822275 -> pred m2=105.658 (obs 105.6583755), m1=3.3213 (obs 0.51099895069, ratio pred/obs=6.4997), Q_circ=0.640677
+  Cand 5 (delta=2/27, A fitted to m3/m2): A=1.115739 -> pred m1=55.1368 (obs 0.51099895069, ratio pred/obs=107.9001)
+  Cand 5 (delta=2/27, A fitted to m3/m2): A=3.892586 -> pred m1=35.6487 (obs 0.51099895069, ratio pred/obs=69.7627)
+
+--- Sector Down quarks (d, s, b): m1=4.7, m2=92.9, m3=4186.0 ---
+  Observed Koide Q(+): 0.731848 (2/3 = 0.666667); Q(-m1): 0.822428
+  Observed ratios: m2/m1 = 19.7660, m3/m2 = 45.0592, m3/m1 = 890.6383
+  Cand 1 (A=sqrt(2), delta=2/9): ratios m2/m1=206.7703, m3/m2=16.8180
+  Cand (A=sqrt(3), delta=2/9): ratios m2/m1=7.6796, m3/m2=30.6405, Q(+)=0.668040
+  Cand (A=2, delta=2/9): ratios m2/m1=1.2944, m3/m2=52.7385, Q(+)=0.652362
+  Cand (A=1/sqrt(2), delta=2/9): ratios m2/m1=2.3071, m3/m2=4.5736, Q(+)=0.416667
+  Cand 2 (delta=2/9, A fitted to m3/m2): A=1.924769 -> pred m2=92.900 (obs 92.9), m1=47.3711 (obs 4.7, ratio pred/obs=10.0790), Q_circ=0.655818
+  Cand 2 (delta=2/9, A fitted to m3/m2): A=2.154600 -> pred m2=92.900 (obs 92.9), m1=56.5309 (obs 4.7, ratio pred/obs=12.0279), Q_circ=0.647033
+  Cand 5 (delta=2/27, A fitted to m3/m2): A=1.459481 -> pred m1=22.1756 (obs 4.7, ratio pred/obs=4.7182)
+  Cand 5 (delta=2/27, A fitted to m3/m2): A=2.774255 -> pred m1=12.4620 (obs 4.7, ratio pred/obs=2.6515)
+
+--- Sector Up quarks (u, c, t): m1=2.16, m2=1272.9, m3=172603.5595874743 ---
+  Observed Koide Q(+): 0.848811 (2/3 = 0.666667); Q(-m1): 0.859944
+  Observed ratios: m2/m1 = 589.3056, m3/m2 = 135.5987, m3/m1 = 79909.0554
+  Cand 1 (A=sqrt(2), delta=2/9): ratios m2/m1=206.7703, m3/m2=16.8180
+  Cand (A=sqrt(3), delta=2/9): ratios m2/m1=7.6796, m3/m2=30.6405, Q(+)=0.668040
+  Cand (A=2, delta=2/9): ratios m2/m1=1.2944, m3/m2=52.7385, Q(+)=0.652362
+  Cand (A=1/sqrt(2), delta=2/9): ratios m2/m1=2.3071, m3/m2=4.5736, Q(+)=0.416667
+  Cand 5 (delta=2/27, A fitted to m3/m2): A=1.757329 -> pred m1=2.8148 (obs 2.16, ratio pred/obs=1.3032)
+  Cand 5 (delta=2/27, A fitted to m3/m2): A=2.276090 -> pred m1=1.9369 (obs 2.16, ratio pred/obs=0.8967)

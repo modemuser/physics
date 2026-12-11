@@ -1,0 +1,928 @@
+#!/usr/bin/env python3
+"""Write one static HTML page per registry record, so a reader can check each claim.
+
+    python tools/claim_pages.py                       # writes site/claims/<ID>.html, site/claims/index.html, site/claims/claims.css
+    python tools/claim_pages.py --out /tmp/claims     # somewhere else
+    python tools/claim_pages.py --only CRY-1583 CRY-2041
+
+Every mark in the papers, such as [L CRY-1583], can link to `claims/CRY-1583.html`. A page gives
+the record (status in plain words, direction, spine section, date, importance), its statement and what it does
+NOT show, its Lean theorems with links to the line on GitHub and the commands to check them, its runs with
+links to their folders and lab notes and the command to re-run them, what it rests on, and the records it sees
+and that see it.
+
+The same content is the body of the record's GitHub issue (tools/issues_sync.py): `Pages.claim_data(r)` gathers
+it once, `Pages.html_page(d)` lays it out as a page and `Pages.markdown_body(d, ...)` as GitHub Markdown.
+
+Options: --root DIR (the repository; default: the folder above this script), --out DIR (default: <root>/site/claims),
+--base-url URL (where files are browsed; default https://github.com/modemuser/physics/blob/main; folders use the
+same URL with /tree/), --lean-dir DIR (repeatable, as in claim.py), --heavy-log FILE (as in claim.py),
+--claim-dir DIR (where claim.py is; default: beside this script, then <root>/tools), --only ID ... (some pages),
+--numbers FILE (id -> issue number; default <root>/registry/issue-numbers.json if present: each page then links
+to its issue).
+
+Standard library only; Python 3.10 or later. It reuses claim.py (imported, not copied). Records are streamed:
+one page is built and written at a time. No JavaScript, no network.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import glob
+import html
+import json
+import os
+import re
+import sys
+
+sys.dont_write_bytecode = True  # never leave __pycache__ in the tree it reads
+
+BASE_URL = "https://github.com/modemuser/physics/blob/main"
+PAGES_URL = "https://modemuser.github.io/physics"
+ID_RE = re.compile(r"\b([A-Z]{2,4}-\d+)\b")
+REST_RE = re.compile(r"\*\*Rests on:\*\* ([A-Z, ]+)\.")  # as scripts/premises.py reads it
+SLIM_KEYS = ("id", "title", "status", "direction", "date", "section", "also_in_sections", "cluster", "rung",
+             "corrected_by", "superseded", "see", "importance", "weight", "kind", "open_class")
+STATUS_LABEL = {
+    "proven": "proven in Lean", "computed": "computed", "by-hand": "by hand", "adopted": "adopted",
+    "put-in": "put in", "open": "open", "parked": "parked", "failed": "failed", "withdrawn": "withdrawn",
+    "settled": "settled",
+}
+CSS = """\
+:root { --ink: #1d1d1f; --mute: #5f6368; --rule: #dcdcdc; --bg: #fdfdfb; --code: #f3f3ef; --link: #1a4f8b;
+  --warn: #9a3412; --warnbg: #fff4ec; --ok: #166534; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 Georgia, "Times New Roman", serif; }
+main { max-width: 52rem; margin: 0 auto; padding: 0 1.2rem 4rem; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+nav.top { border-bottom: 1px solid var(--rule); font: 14px/1.4 system-ui, sans-serif; padding: .6rem 1.2rem;
+  background: #f6f6f2; }
+nav.top a { margin-right: 1.1rem; }
+nav.top .here { color: var(--mute); float: right; }
+h1 { font-size: 1.35rem; line-height: 1.35; margin: 1.4rem 0 .6rem; font-weight: normal; }
+h1 .id { font: bold 1.1rem system-ui, sans-serif; display: block; color: var(--mute); margin-bottom: .2rem; }
+h2 { font: 600 1.02rem system-ui, sans-serif; margin: 2rem 0 .5rem; padding-bottom: .2rem;
+  border-bottom: 1px solid var(--rule); }
+h3 { font: 600 .95rem system-ui, sans-serif; margin: 1.6rem 0 .4rem; color: var(--mute); }
+dl.facts { display: grid; grid-template-columns: 9rem 1fr; gap: .25rem 1rem; margin: 1rem 0;
+  font: 14px/1.45 system-ui, sans-serif; }
+dl.facts dt { color: var(--mute); }
+dl.facts dd { margin: 0; }
+.status { font: 600 13px system-ui, sans-serif; padding: .05rem .45rem; border-radius: .25rem;
+  background: #ececec; white-space: nowrap; }
+.s-proven { background: #dcfce7; color: var(--ok); }
+.s-computed { background: #e0ecff; color: #1e3a8a; }
+.s-open, .s-failed, .s-withdrawn { background: var(--warnbg); color: var(--warn); }
+.s-put-in, .s-adopted { background: #f3e8ff; color: #6b21a8; }
+p.notshown { border-left: 3px solid var(--rule); padding-left: .8rem; color: #333; }
+.warn { background: var(--warnbg); border-left: 3px solid var(--warn); padding: .5rem .8rem; margin: 1rem 0; }
+ul.plain { padding-left: 1.1rem; }
+ul.plain li { margin: .25rem 0; }
+code, pre { font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+code { background: var(--code); padding: 0 .2rem; border-radius: .2rem; }
+pre { background: var(--code); padding: .6rem .8rem; overflow-x: auto; border-radius: .25rem; white-space: pre; }
+.mute { color: var(--mute); }
+.flag { color: var(--warn); font: 600 13px system-ui, sans-serif; }
+table.idx { border-collapse: collapse; width: 100%; font: 14px/1.4 system-ui, sans-serif; }
+table.idx td { border-top: 1px solid #eee; padding: .25rem .5rem .25rem 0; vertical-align: top; }
+table.idx td.id { white-space: nowrap; width: 6.5rem; }
+table.idx td.st { white-space: nowrap; width: 8rem; }
+footer { margin-top: 3rem; color: var(--mute); font: 13px system-ui, sans-serif; }
+"""
+
+
+def import_claim(claim_dir, root):
+    here = os.path.dirname(os.path.abspath(__file__))
+    for d in ([claim_dir] if claim_dir else []) + [here, os.path.join(root, "tools")]:
+        if d and os.path.isfile(os.path.join(d, "claim.py")):
+            sys.path.insert(0, d)
+            import claim  # noqa: E402
+            return claim
+    sys.exit("claim.py not found beside this script or under <root>/tools; give --claim-dir")
+
+
+def record_files(root):
+    return (sorted(glob.glob(os.path.join(root, "registry", "results", "*.jsonl")))
+            + sorted(glob.glob(os.path.join(root, "registry", "contrib", "*.jsonl"))))
+
+
+def stream_records(root):
+    for fp in record_files(root):
+        with open(fp, encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                r["_file"] = os.path.relpath(fp, root)
+                yield r
+
+
+def latest_records(root, only=None):
+    """Stream every record once; an id that occurs twice: the last line wins, as in claim.py."""
+    last = {}
+    for r in stream_records(root):
+        last[r["id"]] = r["_file"]
+    for r in stream_records(root):
+        if only is not None and r["id"] not in only:
+            continue
+        if last.get(r["id"]) == r["_file"]:
+            yield r
+
+
+def slim_loader(root):
+    """What claim.Registry needs of every record, without statements: kept in memory for cross-links."""
+    out = {}
+    for r in stream_records(root):
+        out[r["id"]] = {k: r[k] for k in SLIM_KEYS + ("_file",) if k in r}
+    return out
+
+
+def build_registry(root, lean_dirs=None, heavy_log=None, claim_dir=None):
+    """(claim module, Registry with slim records)."""
+    C = import_claim(claim_dir, root)
+    full_loader = C.load_records
+    C.load_records = slim_loader  # the Registry keeps slim records; pages read full ones from the stream
+    try:
+        reg = C.Registry(root, lean_dirs or C.LEAN_DIRS, heavy_log)
+    finally:
+        C.load_records = full_loader
+    return C, reg
+
+
+def load_numbers(path):
+    """id -> issue number (registry/issue-numbers.json); {} if absent."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    return {k: int(v) for k, v in d.items() if ID_RE.fullmatch(k) and str(v).isdigit()}
+
+
+def premise_tags(root):
+    """The table 'Premise names' of PREMISES.md: tag -> what it stands for."""
+    tags = {}
+    try:
+        txt = open(os.path.join(root, "docs", "PREMISES.md"), encoding="utf-8").read()
+    except OSError:
+        return tags
+    part = txt.split("## Premise names", 1)[-1]
+    for m in re.finditer(r"^\|\s*`([A-Z]+)`\s*\|\s*(.+?)\s*\|\s*$", part, re.M):
+        tags.setdefault(m.group(1), m.group(2))
+    return tags
+
+
+def md_inline(s):
+    """Escape, then keep `code` spans."""
+    s = html.escape(s, quote=False)
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+
+
+# ---- GitHub Markdown ------------------------------------------------------------------------------
+GH_ESC = re.compile(r"([\\*_\[\]<>#|~$!])")
+
+
+def gh_text(s):
+    """Plain record text as GitHub Markdown: keep `code` spans, escape the rest so it prints as written
+    (no emphasis, no tags, no #n issue links, no @mentions, no tables, no math)."""
+    out = []
+    for i, part in enumerate(re.split(r"(`[^`\n]+`)", str(s))):
+        if i % 2:
+            out.append(part)
+            continue
+        part = GH_ESC.sub(r"\\\1", part)
+        part = re.sub(r"@(?=\w)", "@​", part)  # a zero-width space: never a mention
+        out.append(part)
+    return "".join(out)
+
+
+def gh_code(s):
+    """An inline code span that survives backticks inside."""
+    s = str(s)
+    fence = "``" if "`" in s else "`"
+    pad = " " if s.startswith("`") or s.endswith("`") else ""
+    return f"{fence}{pad}{s}{pad}{fence}"
+
+
+def shorten(t, n):
+    t = " ".join(str(t).split())
+    return t if len(t) <= n else t[:n - 4].rsplit(" ", 1)[0] + " ..."
+
+
+# The four levels of the papers and where their sources are; every \mk{...} in them that names a record id is
+# collected, so a claim page says which paper marks it (10 Dec: note, letter, article, book).
+PAPER_LEVELS = (
+    ("the note", "note.html", ("paper/note.tex",)),
+    ("the letter", "letter.html", ("paper/letter.tex",)),
+    ("the article", "article.html", ("paper/article.tex",)),
+    ("the book", "book.html", ("paper/book.tex", "paper/book/**/*.tex")),
+)
+MK_RE = re.compile(r"\\mk\{([^{}]*)\}")
+MK_ID_RE = re.compile(r"\b(?:[A-Z]{3}-\d{3,4}|H-\d{3})\b")
+
+
+def paper_marks(root):
+    """{record id: [(paper label, html page)]}: the papers whose \\mk marks name the id."""
+    out = collections.defaultdict(list)
+    for label, page, pats in PAPER_LEVELS:
+        seen = set()
+        for pat in pats:
+            for fp in sorted(glob.glob(os.path.join(root, pat), recursive=True)):
+                try:
+                    txt = open(fp, encoding="utf-8", errors="replace").read()
+                except OSError:
+                    continue
+                for m in MK_RE.finditer(txt):
+                    for rid in MK_ID_RE.findall(m.group(1)):
+                        seen.add(rid)
+        for rid in seen:
+            out[rid].append((label, page))
+    return out
+
+
+class Pages:
+    def __init__(self, C, reg, out, base_url, tags, numbers=None, pages_url=PAGES_URL):
+        self.C, self.reg, self.out, self.tags = C, reg, out, tags
+        self.blob = base_url.rstrip("/")
+        self.tree = self.blob.replace("/blob/", "/tree/", 1)
+        self.repo = self.blob.split("/blob/")[0]
+        self.pages_url = pages_url.rstrip("/")
+        self.numbers = numbers if numbers is not None else {}
+        self.marks = paper_marks(reg.root)
+        self.seen_by = collections.defaultdict(list)
+        for r in reg.recs.values():
+            for s in r.get("see") or []:
+                if r["id"] not in self.seen_by[s]:
+                    self.seen_by[s].append(r["id"])
+        self._imports = {}
+        self._rests = {}
+        self._decl = {}
+        orig_imports, orig_decl = reg.imports, reg.find_decl
+        reg.imports = lambda p: self._imports.setdefault(p, orig_imports(p))
+        reg.find_decl = lambda p, d: self._decl[(p, d)] if (p, d) in self._decl else self._decl.setdefault((p, d), orig_decl(p, d))
+        orig_sections = reg.sections_of
+
+        def sections_of(r):  # records of the public tree carry their section; older claim.py may not read it
+            if r.get("section") is not None:
+                sec = None if r["section"] == "none" else r["section"]
+                return sec, list(r.get("also_in_sections") or []), r.get("cluster")
+            return orig_sections(r)
+        reg.sections_of = sections_of
+        self.stats = collections.Counter()
+        self.unresolved = []
+        self.no_folder = []
+
+    # ---- small pieces -----------------------------------------------------------------------
+    def file_rests(self, relpath):
+        """The tags of a Lean file's `**Rests on:** ...` line (cached)."""
+        if not relpath:
+            return []
+        if relpath not in self._rests:
+            tags = []
+            try:
+                with open(os.path.join(self.reg.root, relpath), encoding="utf-8", errors="replace") as f:
+                    m = REST_RE.search(f.read())
+                if m:
+                    tags = [t.strip() for t in m.group(1).split(",") if t.strip()]
+            except OSError:
+                pass
+            self._rests[relpath] = tags
+        return self._rests[relpath]
+
+    def issue_url(self, rid):
+        n = self.numbers.get(rid)
+        return f"{self.repo}/issues/{n}" if n else None
+
+    def issue_search_url(self, rid):
+        return f"{self.repo}/issues?q=%22{rid}%22"
+
+    # ================================================================================================
+    # One data function: everything the page and the issue body show
+    # ================================================================================================
+    def claim_data(self, r, count=True):
+        """The record as laid out on its page and in its issue: plain data, no markup."""
+        C, reg = self.C, self.reg
+        rid = r["id"]
+        slim = reg.recs.get(rid)
+        reg.recs[rid] = r  # claim() reads the full record; put the slim one back after
+        try:
+            c = reg.claim(rid)
+        finally:
+            if slim is not None:
+                reg.recs[rid] = slim
+        st = c.get("status", "")
+        d = {"id": rid, "c": c, "status": st, "status_label": STATUS_LABEL.get(st, st),
+             "status_meaning": C.STATUS_MEANING.get(st, "unknown status value"),
+             "kind": r.get("kind"), "title": c.get("title", ""), "statement": c.get("statement", ""),
+             "importance": r.get("importance") or r.get("weight"),
+             "registry_file": c["registry_file"], "registry_url": f"{self.blob}/{c['registry_file']}",
+             "claim_page": f"{self.pages_url}/claims/{rid}.html"}
+        if c.get("direction"):
+            d["direction"] = c["direction"]
+            d["direction_meaning"] = C.DIRECTION_MEANING.get(c["direction"], "")
+        # spine section
+        key = c.get("section")
+        if key:
+            h = reg.by_key.get(key) or {}
+            d["section"] = {"key": key, "short": h.get("short") or key, "hid": h.get("id"), "part": h.get("part") or "",
+                            "also": [(k, (reg.by_key.get(k) or {}).get("short") or k) for k in c.get("also_in_sections") or []]}
+        else:
+            d["section"] = {"key": None, "cluster": c.get("cluster")}
+        if c.get("open"):
+            oc = c.get("open_class")
+            d["open"] = {"text": c["open"], "class": oc, "meaning": C.OPEN_CLASS_MEANING.get(oc, "unclassified") if oc else None}
+        if c.get("target_hit"):
+            d["target_hit"] = [(k, str(c["target_hit"][k])) for k in ("source", "match", "adds", "checked") if c["target_hit"].get(k)]
+        if c.get("superseded"):
+            d["superseded"] = c["superseded"]
+        d["corrected_by"] = [x["id"] for x in c["corrected_by"]]
+        d["lean"] = self._lean_data(c, count)
+        d["runs"] = self._runs_data(c, count)
+        d["rests"] = self._rests_data(r, c)
+        d["headlines"] = c["headlines"]
+        d["established"] = c["established"]
+        d["papers"] = list(self.marks.get(r["id"], []))
+        d["see"] = c.get("see") or []
+        d["seen_by"] = sorted((x for x in self.seen_by.get(rid, []) if x != rid), key=id_key)
+        d["corrects"] = c["corrects"]
+        return d
+
+    def _lean_data(self, c, count):
+        lean = c["lean"]
+        if not lean:
+            return None
+        C, reg = self.C, self.reg
+        items = []
+        for e in lean:
+            it = {"ref": e["ref"], "target": e["target"], "decl": e.get("decl"), "file": e.get("file")}
+            if e.get("decl") and count:
+                self.stats["lean names"] += 1
+            if e.get("missing"):
+                if e.get("decl") and count:
+                    self.stats["lean unresolved"] += 1
+                    self.unresolved.append((c["id"], e["ref"], "file not found"))
+                it.update(state="missing", looked_in=e["looked_in"])
+            elif not e.get("decl"):
+                it.update(state="file", url=f"{self.blob}/{e['file']}")
+            elif not e.get("decl_found"):
+                if count:
+                    self.stats["lean unresolved"] += 1
+                    self.unresolved.append((c["id"], e["ref"], "declaration not found"))
+                it.update(state="nodecl", url=f"{self.blob}/{e['file']}")
+            else:
+                it.update(state="line", url=f"{self.blob}/{e['file']}#L{e['line']}", line=e["line"], qualified=e["qualified"])
+            items.append(it)
+        builds = [x for x in reg.commands(lean, []) if x.startswith("lake build ")]
+        heavy = None
+        axioms = None
+        if builds:
+            nheavy = [b for b in builds if "GB or more" in b]
+            if nheavy:
+                what = "This build passes" if len(builds) == 1 else f"{len(nheavy)} of these {len(builds)} builds pass"
+                heavy = (f"Memory: {what} through modules that took {C.HEAVY_GB:.0f} GB or more of memory each to build "
+                         "(from `tools/heavy_modules.log`); use a machine with room, and build one module at a time.")
+            quals = [(e["module"], e["qualified"] or (e["module"] + "." + e["decl"])) for e in lean
+                     if e.get("file") and e.get("decl") and not e.get("target")]
+            if quals:
+                axioms = "\n".join(sorted({f"import {m}" for m, _ in quals})) + "\n" + \
+                    "\n".join(f"#print axioms {q}" for _, q in quals)
+        return {"items": items, "builds": builds, "heavy": heavy, "axioms": axioms}
+
+    def _runs_data(self, c, count):
+        runs = c["runs"]
+        if not runs:
+            return None
+        items = []
+        for ru in runs:
+            if count:
+                self.stats["runs"] += 1
+            if ru.get("missing"):
+                if count:
+                    self.stats["runs without folder"] += 1
+                    self.no_folder.append((c["id"], ru["run"]))
+                items.append({"run": str(ru["run"]), "missing": True})
+                continue
+            dd = ru["folder"]
+            it = {"run": str(ru["run"]), "folder": dd, "folder_url": f"{self.tree}/{dd}",
+                  "lab_notes_url": f"{self.blob}/{ru['lab_notes']}" if ru.get("lab_notes") else None,
+                  "main": ru.get("main"), "scripts": ru.get("scripts") or [],
+                  "outputs": [(label, f"{self.blob}/{ru[k]}") for k, label in (("out", "recorded output"),
+                                                                              ("results", "recorded results")) if ru.get(k)],
+                  "cmds": self.reg.commands([], [ru])}
+            items.append(it)
+        return {"items": items, "rerun_note": any(not x.get("missing") for x in items)}
+
+    def _rests_data(self, r, c):
+        rests = r.get("rests") or []
+        cited = []
+        for k in ("assumes", "part_of", "see"):
+            v = r.get(k)
+            for x in ([v] if isinstance(v, str) else (v or [])):
+                if x not in cited:
+                    cited.append(x)
+        for x in ID_RE.findall(" ".join(str(r.get(k) or "") for k in ("statement", "open"))):
+            if x not in cited:
+                cited.append(x)
+        putins = [x for x in cited if (self.reg.recs.get(x) or {}).get("status") in ("put-in", "adopted")]
+        assumes = r.get("assumes") or []
+        assumes = [assumes] if isinstance(assumes, str) else assumes
+        lean_tags = []
+        for e in c["lean"]:
+            for t in self.file_rests(e.get("file")):
+                if t not in lean_tags and t not in rests:
+                    lean_tags.append(t)
+        tag = lambda ts: [(t, self.tags.get(t, "not in the table of PREMISES.md")) for t in ts]  # noqa: E731
+        return {"record_tags": tag(rests), "lean_tags": tag(lean_tags), "assumes": assumes,
+                "putins": [x for x in putins if x not in assumes],
+                "empty": not (rests or putins or assumes or lean_tags)}
+
+    # ================================================================================================
+    # HTML
+    # ================================================================================================
+    def rec_link(self, rid, with_title=True):
+        r = self.reg.recs.get(rid)
+        if r is None:
+            return f"{html.escape(rid)} <span class='mute'>(not in this repository)</span>"
+        a = f"<a href='{html.escape(rid)}.html'>{html.escape(rid)}</a>"
+        if not with_title:
+            return a
+        st = r.get("status", "")
+        t = r.get("title", "")
+        t = t if len(t) <= 220 else t[:217].rsplit(" ", 1)[0] + " ..."
+        return f"{a} <span class='status s-{st}'>{html.escape(STATUS_LABEL.get(st, st))}</span> {html.escape(t)}"
+
+    def linkify(self, text):
+        out, pos = [], 0
+        for m in ID_RE.finditer(text):
+            out.append(md_inline(text[pos:m.start()]))
+            rid = m.group(1)
+            out.append(f"<a href='{rid}.html'>{rid}</a>" if rid in self.reg.recs else html.escape(rid))
+            pos = m.end()
+        out.append(md_inline(text[pos:]))
+        return "".join(out)
+
+    def header(self, here):
+        return ("<nav class='top'><a href='../note.html'>Note</a><a href='../letter.html'>Letter</a>"
+                "<a href='../article.html'>Article</a><a href='../book.html'>Book</a><a href='../one-map.html'>Map</a>"
+                "<a href='index.html'>All claims</a>" f"<span class='here'>{here}</span></nav>")
+
+    def page(self, title, here, body):
+        return ("<!DOCTYPE html>\n<html lang='en'><head><meta charset='utf-8'>"
+                "<meta name='viewport' content='width=device-width, initial-scale=1'>"
+                f"<title>{html.escape(title)}</title><link rel='stylesheet' href='claims.css'></head><body>"
+                f"{self.header(here)}<main>{body}</main></body></html>\n")
+
+    def section_html(self, s):
+        if not s["key"]:
+            cl = s.get("cluster")
+            return "no section yet" + (f": {html.escape(cl)}" if cl else "")
+        key = s["key"]
+        out = f"<a href='../book.html#{html.escape(key)}'>{html.escape(s['short'])}</a>"
+        if s["hid"]:
+            out += f" <span class='mute'>({html.escape(s['hid'])}, {html.escape(s['part'])})</span>"
+        for k, short in s["also"]:
+            out += f"; also <a href='../book.html#{html.escape(k)}'>{html.escape(short)}</a>"
+        return out
+
+    def lean_html(self, L):
+        if not L:
+            return ""
+        out = ["<h2>Lean</h2><ul class='plain'>"]
+        for e in L["items"]:
+            tag = "<span class='mute'>target statement (the law as stated; not a proof of it):</span> " if e["target"] else ""
+            if e["state"] == "missing":
+                out.append(f"<li>{tag}<code>{html.escape(e['ref'])}</code> <span class='flag'>file not found in this "
+                           f"repository (looked in {html.escape(', '.join(e['looked_in']))})</span></li>")
+            elif e["state"] == "file":
+                out.append(f"<li>{tag}the whole file <a href='{e['url']}'><code>{html.escape(e['file'])}</code></a></li>")
+            elif e["state"] == "nodecl":
+                out.append(f"<li>{tag}<code>{html.escape(e['decl'])}</code> in <a href='{e['url']}'><code>"
+                           f"{html.escape(e['file'])}</code></a> <span class='flag'>declaration not found in the "
+                           "file by a text search; search the file for its name</span></li>")
+            else:
+                out.append(f"<li>{tag}<a href='{e['url']}'><code>{html.escape(e['qualified'])}</code></a>"
+                           f" <span class='mute'>in {html.escape(e['file'])}, line {e['line']}</span></li>")
+        out.append("</ul>")
+        if L["builds"]:
+            out.append("<h3>Check it yourself</h3><p>From the root of a clone, with "
+                       "<a href='https://lean-lang.org/install/'>Lean</a> installed:</p><pre>")
+            out.append("lake exe cache get    # once: Mathlib's prebuilt files\n")
+            for b in L["builds"]:
+                out.append(html.escape(b) + "\n")
+            out.append("</pre>")
+            if L["heavy"]:
+                out.append(f"<p class='warn'>{md_inline(L['heavy'])}</p>")
+            if L["axioms"]:
+                out.append("<p>Then save this as <code>Axioms.lean</code> at the root and run "
+                           "<code>lake env lean Axioms.lean</code>. Each theorem should depend only on "
+                           "<code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> "
+                           "(no <code>sorryAx</code>):</p>")
+                out.append(f"<pre>{html.escape(L['axioms'])}</pre>")
+            out.append("<p class='mute'>Read the theorem's statement against the title above: the build checks the "
+                       "proof, not that the theorem says what the record says.</p>")
+        return "".join(out)
+
+    def runs_html(self, R):
+        if not R:
+            return ""
+        out = ["<h2>Runs</h2><ul class='plain'>"]
+        for ru in R["items"]:
+            if ru.get("missing"):
+                out.append(f"<li>run {html.escape(ru['run'])} <span class='flag'>no folder "
+                           f"<code>sims/run{html.escape(ru['run'])}</code> in this repository</span></li>")
+                continue
+            d = ru["folder"]
+            parts = [f"<a href='{ru['folder_url']}'><code>{html.escape(d)}</code></a>"]
+            parts.append(f"<a href='{ru['lab_notes_url']}'>lab notes</a>" if ru["lab_notes_url"]
+                         else "<span class='mute'>no lab_notes.md</span>")
+            if ru["main"]:
+                parts.append(f"script <a href='{self.blob}/{d}/{ru['main']}'><code>{html.escape(ru['main'])}</code></a>")
+            elif ru["scripts"]:
+                parts.append("scripts " + ", ".join(f"<a href='{self.blob}/{d}/{s}'><code>{html.escape(s)}</code></a>"
+                                                    for s in ru["scripts"][:12])
+                             + (" ..." if len(ru["scripts"]) > 12 else ""))
+            for label, url in ru["outputs"]:
+                parts.append(f"<a href='{url}'>{label}</a>")
+            out.append("<li>" + " · ".join(parts) + "</li>")
+            if ru["cmds"]:
+                out.append("<pre>" + html.escape("\n".join(ru["cmds"])) + "</pre>")
+        out.append("</ul>")
+        if R["rerun_note"]:
+            out.append("<p class='mute'>Re-run from the root of a clean clone with the packages of "
+                       "<code>requirements.txt</code>; then compare with the recorded output and read the lab "
+                       "notes for what was predicted and what failed.</p>")
+        return "".join(out)
+
+    def putins_html(self, P):
+        if P["empty"]:
+            return ("<h2>What it rests on</h2><p class='mute'>The record names no premise tags and cites no "
+                    "put-in or adopted record.</p>")
+        out = ["<h2>What it rests on</h2>"]
+        for label, ts in (("Premise tags of the record", P["record_tags"]),
+                          ("Premise tags of its Lean files (their <code>Rests on</code> line)", P["lean_tags"])):
+            if not ts:
+                continue
+            out.append(f"<p>{label}, as named in <a href='{self.blob}/docs/PREMISES.md'>PREMISES.md</a>:</p><ul class='plain'>")
+            for t, desc in ts:
+                out.append(f"<li><code>{html.escape(t)}</code>: {md_inline(desc)}</li>")
+            out.append("</ul>")
+        if P["assumes"]:
+            out.append("<p>Assumes, as given:</p><ul class='plain'>"
+                       + "".join(f"<li>{self.rec_link(x)}</li>" for x in P["assumes"]) + "</ul>")
+        if P["putins"]:
+            out.append("<p>Put-in or adopted records it cites (not derived; each counted once in the ledger):</p>"
+                       "<ul class='plain'>" + "".join(f"<li>{self.rec_link(x)}</li>" for x in P["putins"]) + "</ul>")
+        return "".join(out)
+
+    def html_page(self, d):
+        c, rid, st = d["c"], d["id"], d["status"]
+        b = []
+        b.append(f"<h1><span class='id'>{html.escape(rid)}</span>{html.escape(d['title'])}</h1>")
+        b.append("<dl class='facts'>")
+        b.append(f"<dt>Status</dt><dd><span class='status s-{st}'>{html.escape(d['status_label'])}</span> "
+                 f"{md_inline(d['status_meaning'])}</dd>")
+        if d.get("direction"):
+            b.append(f"<dt>Direction</dt><dd>{html.escape(d['direction'])}: {html.escape(d['direction_meaning'])}</dd>")
+        b.append(f"<dt>Spine section</dt><dd>{self.section_html(d['section'])}</dd>")
+        if c.get("date"):
+            b.append(f"<dt>Date</dt><dd>{html.escape(str(c['date']))}</dd>")
+        if d["importance"]:
+            b.append(f"<dt>Importance</dt><dd>{html.escape(str(d['importance']))}</dd>")
+        if c.get("name"):
+            b.append(f"<dt>Named law</dt><dd>{html.escape(str(c['name']))}</dd>")
+        if c.get("part_of"):
+            b.append(f"<dt>Part of</dt><dd>{self.rec_link(c['part_of'])}</dd>")
+        b.append(f"<dt>Record</dt><dd><a href='{d['registry_url']}'><code>{html.escape(d['registry_file'])}</code></a>"
+                 f" <span class='mute'>(or <code>python tools/claim.py {html.escape(rid)}</code>)</span></dd>")
+        iu = self.issue_url(rid)
+        if iu:
+            b.append(f"<dt>Discussion</dt><dd><a href='{iu}'>issue #{self.numbers[rid]}</a></dd>")
+        b.append("</dl>")
+        if st == "open":
+            if iu:
+                b.append(f"<p class='warn'>Open: discuss it in <a href='{iu}'>issue #{self.numbers[rid]}</a>.</p>")
+            else:
+                b.append(f"<p class='warn'>Open issue: search the repository's issues for {html.escape(rid)} "
+                         f"(<a href='{self.issue_search_url(rid)}'>search</a>).</p>")
+        if d.get("superseded"):
+            sup = d["superseded"]
+            b.append("<p class='warn'>Superseded" + ("" if sup is True else " by " + self.linkify(str(sup))) + ".</p>")
+        if d["corrected_by"]:
+            b.append("<div class='warn'><b>Corrected by a later record:</b><ul class='plain'>"
+                     + "".join(f"<li>{self.rec_link(x)}</li>" for x in d["corrected_by"]) + "</ul></div>")
+        b.append("<h2>Statement</h2>")
+        b.append(f"<p>{self.linkify(d['statement'])}</p>")
+        if d.get("open"):
+            o = d["open"]
+            lab = f" <span class='mute'>({html.escape(o['class'])}: {html.escape(o['meaning'])})</span>" if o["class"] else ""
+            b.append(f"<h3>What it does not show{lab}</h3><p class='notshown'>{self.linkify(o['text'])}</p>")
+        if d.get("target_hit"):
+            b.append("<h3>A published result reached</h3><ul class='plain'>")
+            for k, v in d["target_hit"]:
+                b.append(f"<li><b>{k}</b>: {self.linkify(v)}</li>")
+            b.append("</ul>")
+        b.append(self.lean_html(d["lean"]))
+        b.append(self.runs_html(d["runs"]))
+        b.append(self.putins_html(d["rests"]))
+        if d["headlines"] or d["established"] or d["papers"]:
+            b.append("<h2>Where the papers use it</h2><ul class='plain'>")
+            for label, page in d["papers"]:
+                b.append(f"<li>marked in <a href='../{html.escape(page)}'>{html.escape(label)}</a></li>")
+            for h in d["headlines"]:
+                lv = f" (levels: {', '.join(h['levels'])})" if h["levels"] else ""
+                b.append(f"<li><a href='../book.html#{html.escape(h['key'] or '')}'>{html.escape(h['short'] or h['key'] or '')}</a>"
+                         f" <span class='mute'>{html.escape(h['headline'] or '')}</span>, as {html.escape(h['role'])}{html.escape(lv)}</li>")
+            for x in d["established"]:
+                b.append(f"<li>established result {html.escape(str(x['id']))} {html.escape(str(x['name']))} "
+                         f"<span class='mute'>[{html.escape(str(x['state']))}]</span></li>")
+            b.append("</ul>")
+        if d["see"] or d["seen_by"] or d["corrects"]:
+            b.append("<h2>Related records</h2>")
+            if d["see"]:
+                b.append("<h3>It sees</h3><ul class='plain'>" + "".join(f"<li>{self.rec_link(x)}</li>" for x in d["see"]) + "</ul>")
+            if d["seen_by"]:
+                b.append("<h3>Seen by</h3><ul class='plain'>" + "".join(f"<li>{self.rec_link(x)}</li>" for x in d["seen_by"]) + "</ul>")
+            if d["corrects"]:
+                b.append("<h3>It corrects</h3><ul class='plain'>" + "".join(f"<li>{self.rec_link(x)}</li>" for x in d["corrects"]) + "</ul>")
+        b.append("<footer>Generated from the registry by <code>tools/claim_pages.py</code>. "
+                 "The record is the source; this page only lays it out.</footer>")
+        return self.page(f"{rid}: {d['title'][:90]}", html.escape(rid), "".join(b))
+
+    def claim_page(self, r):
+        d = self.claim_data(r)
+        with open(os.path.join(self.out, f"{d['id']}.html"), "w", encoding="utf-8") as f:
+            f.write(self.html_page(d))
+        self.stats["pages"] += 1
+
+    # ================================================================================================
+    # GitHub Markdown (the issue body)
+    # ================================================================================================
+    def gh_rec(self, rid, numbers, with_title=True, title_len=160):
+        """A record as a Markdown link to its issue (plain id while it has no number yet)."""
+        r = self.reg.recs.get(rid)
+        if r is None:
+            return f"{rid} (not in this repository)"
+        n = numbers.get(rid)
+        a = f"[{rid}]({self.repo}/issues/{n})" if n else rid
+        if not with_title:
+            return a
+        st = r.get("status", "")
+        return f"{a} *{STATUS_LABEL.get(st, st)}*: {gh_text(shorten(r.get('title', ''), title_len))}"
+
+    def gh_linkify(self, text, numbers):
+        out, pos = [], 0
+        for m in ID_RE.finditer(text):
+            out.append(gh_text(text[pos:m.start()]))
+            rid = m.group(1)
+            n = numbers.get(rid) if rid in self.reg.recs else None
+            out.append(f"[{rid}]({self.repo}/issues/{n})" if n else rid)
+            pos = m.end()
+        out.append(gh_text(text[pos:]))
+        return "".join(out)
+
+    def markdown_body(self, d, numbers=None, list_cap=None, title_len=160, text_cap=None):
+        """The issue body: the same content as the page, as GitHub Markdown. list_cap shortens long lists of
+        related records and text_cap long texts (used only when a body would pass GitHub's limit)."""
+        numbers = self.numbers if numbers is None else numbers
+        c, rid, st = d["c"], d["id"], d["status"]
+        rec = lambda x: self.gh_rec(x, numbers, title_len=title_len)  # noqa: E731
+        txt = lambda s: self.gh_linkify(s if not text_cap or len(s) <= text_cap else shorten(s, text_cap), numbers)  # noqa: E731
+
+        def capped(ids):
+            if list_cap is None or len(ids) <= list_cap:
+                return "".join(f"- {rec(x)}\n" for x in ids)
+            more = len(ids) - list_cap
+            return ("".join(f"- {rec(x)}\n" for x in ids[:list_cap])
+                    + f"- ... and {more} more: see the [claim page]({d['claim_page']})\n")
+
+        b = [f"<!-- claim:{rid} -->\n"]
+        b.append(f"**{rid}** · **{d['status_label']}**: {gh_text(d['status_meaning'])}\n\n")
+        if d.get("direction"):
+            b.append(f"- **Direction:** {d['direction']}: {gh_text(d['direction_meaning'])}\n")
+        s = d["section"]
+        if s["key"]:
+            sec = f"[{gh_text(s['short'])}]({self.pages_url}/book.html#{s['key']})"
+            if s["hid"]:
+                sec += f" ({gh_text(s['hid'])}, {gh_text(s['part'])})"
+            for k, short in s["also"]:
+                sec += f"; also [{gh_text(short)}]({self.pages_url}/book.html#{k})"
+        else:
+            sec = "no section yet" + (f": {gh_text(s['cluster'])}" if s.get("cluster") else "")
+        b.append(f"- **Spine section:** {sec}\n")
+        if c.get("date"):
+            b.append(f"- **Date:** {gh_text(c['date'])}\n")
+        if d["importance"]:
+            b.append(f"- **Importance:** {gh_text(d['importance'])}\n")
+        if c.get("name"):
+            b.append(f"- **Named law:** {gh_text(c['name'])}\n")
+        if c.get("part_of"):
+            b.append(f"- **Part of:** {rec(c['part_of'])}\n")
+        b.append(f"- **Record:** [{gh_code(d['registry_file'])}]({d['registry_url']}) "
+                 f"(or {gh_code('python tools/claim.py ' + rid)}); claim page: [{rid}]({d['claim_page']})\n\n")
+        if d.get("superseded"):
+            sup = d["superseded"]
+            b.append("> [!WARNING]\n> Superseded" + ("" if sup is True else " by " + txt(str(sup))) + ".\n\n")
+        if d["corrected_by"]:
+            b.append("> [!WARNING]\n> **Corrected by a later record:**\n"
+                     + "".join(f"> - {rec(x)}\n" for x in d["corrected_by"]) + "\n")
+        b.append("### Statement\n\n" + txt(d["statement"]) + "\n\n")
+        if d.get("open"):
+            o = d["open"]
+            lab = f" ({o['class']}: {gh_text(o['meaning'])})" if o["class"] else ""
+            b.append(f"### What it does not show{lab}\n\n> {txt(o['text'])}\n\n")
+        if d.get("target_hit"):
+            b.append("### A published result reached\n\n"
+                     + "".join(f"- **{k}**: {txt(v)}\n" for k, v in d["target_hit"]) + "\n")
+        L = d["lean"]
+        if L:
+            b.append("### Lean\n\n")
+            for e in L["items"]:
+                tag = "target statement (the law as stated; not a proof of it): " if e["target"] else ""
+                if e["state"] == "missing":
+                    b.append(f"- {tag}{gh_code(e['ref'])} **file not found in this repository** "
+                             f"(looked in {gh_text(', '.join(e['looked_in']))})\n")
+                elif e["state"] == "file":
+                    b.append(f"- {tag}the whole file [{gh_code(e['file'])}]({e['url']})\n")
+                elif e["state"] == "nodecl":
+                    b.append(f"- {tag}{gh_code(e['decl'])} in [{gh_code(e['file'])}]({e['url']}) **declaration not "
+                             "found in the file by a text search**; search the file for its name\n")
+                else:
+                    b.append(f"- {tag}[{gh_code(e['qualified'])}]({e['url']}) in {gh_code(e['file'])}, line {e['line']}\n")
+            if L["builds"]:
+                b.append("\n**Check it yourself.** From the root of a clone, with "
+                         "[Lean](https://lean-lang.org/install/) installed:\n\n```sh\n"
+                         "lake exe cache get    # once: Mathlib's prebuilt files\n" + "\n".join(L["builds"]) + "\n```\n\n")
+                if L["heavy"]:
+                    b.append("> [!NOTE]\n> " + L["heavy"] + "\n\n")
+                if L["axioms"]:
+                    b.append("Then save this as `Axioms.lean` at the root and run `lake env lean Axioms.lean`. Each "
+                             "theorem should depend only on `propext`, `Classical.choice` and `Quot.sound` "
+                             "(no `sorryAx`):\n\n```lean\n" + L["axioms"] + "\n```\n\n")
+                b.append("Read the theorem's statement against the title above: the build checks the proof, not that "
+                         "the theorem says what the record says.\n\n")
+            else:
+                b.append("\n")
+        R = d["runs"]
+        if R:
+            b.append("### Runs\n\n")
+            for ru in R["items"]:
+                if ru.get("missing"):
+                    b.append(f"- run {ru['run']} **no folder** {gh_code('sims/run' + ru['run'])} in this repository\n")
+                    continue
+                f = ru["folder"]
+                parts = [f"[{gh_code(f)}]({ru['folder_url']})"]
+                parts.append(f"[lab notes]({ru['lab_notes_url']})" if ru["lab_notes_url"] else "no lab\\_notes.md")
+                if ru["main"]:
+                    parts.append(f"script [{gh_code(ru['main'])}]({self.blob}/{f}/{ru['main']})")
+                elif ru["scripts"]:
+                    parts.append("scripts " + ", ".join(f"[{gh_code(x)}]({self.blob}/{f}/{x})" for x in ru["scripts"][:12])
+                                 + (" ..." if len(ru["scripts"]) > 12 else ""))
+                for label, url in ru["outputs"]:
+                    parts.append(f"[{label}]({url})")
+                b.append("- " + " · ".join(parts) + "\n")
+                if ru["cmds"]:
+                    b.append("\n  ```sh\n" + "".join(f"  {x}\n" for x in ru["cmds"]) + "  ```\n")
+            if R["rerun_note"]:
+                b.append("\nRe-run from the root of a clean clone with the packages of `requirements.txt`; then compare "
+                         "with the recorded output and read the lab notes for what was predicted and what failed.\n")
+            b.append("\n")
+        P = d["rests"]
+        b.append("### What it rests on\n\n")
+        if P["empty"]:
+            b.append("The record names no premise tags and cites no put-in or adopted record.\n\n")
+        else:
+            for label, ts in (("Premise tags of the record", P["record_tags"]),
+                              ("Premise tags of its Lean files (their `Rests on` line)", P["lean_tags"])):
+                if ts:
+                    b.append(f"{label}, as named in [PREMISES.md]({self.blob}/docs/PREMISES.md):\n\n"
+                             + "".join(f"- {gh_code(t)}: {gh_text(desc)}\n" for t, desc in ts) + "\n")
+            if P["assumes"]:
+                b.append("Assumes, as given:\n\n" + capped(P["assumes"]) + "\n")
+            if P["putins"]:
+                b.append("Put-in or adopted records it cites (not derived; each counted once in the ledger):\n\n"
+                         + capped(P["putins"]) + "\n")
+        if d["headlines"] or d["established"] or d["papers"]:
+            b.append("### Where the papers use it\n\n")
+            for label, page in d["papers"]:
+                b.append(f"- marked in [{gh_text(label)}]({self.pages_url}/{page})\n")
+            for h in d["headlines"]:
+                lv = f" (levels: {', '.join(h['levels'])})" if h["levels"] else ""
+                b.append(f"- [{gh_text(h['short'] or h['key'] or '')}]({self.pages_url}/book.html#{h['key'] or ''}) "
+                         f"{gh_text(h['headline'] or '')}, as {gh_text(h['role'])}{gh_text(lv)}\n")
+            for x in d["established"]:
+                b.append(f"- established result {gh_text(x['id'])} {gh_text(x['name'])} \\[{gh_text(x['state'])}\\]\n")
+            b.append("\n")
+        if d["see"] or d["seen_by"] or d["corrects"]:
+            b.append("### Related records\n\n")
+            for label, ids in (("It sees", d["see"]), ("Seen by", d["seen_by"]), ("It corrects", d["corrects"])):
+                if ids:
+                    b.append(f"**{label}:**\n\n" + capped(ids) + "\n")
+        b.append("---\n<sub>Generated from the registry by `tools/issues_sync.py`. The record is the source: edits to "
+                 "this text, the title, the labels or the open or closed state are overwritten at the next sync. "
+                 "Comments are never touched: discuss below.</sub>\n")
+        return "".join(b)
+
+    # ---- index -------------------------------------------------------------------------------
+    def index_page(self):
+        reg = self.reg
+        by_sec = collections.defaultdict(list)
+        status = collections.Counter()
+        for r in reg.recs.values():
+            sec, also, cluster = reg.sections_of(r)
+            by_sec[sec].append(r)
+            status[r.get("status")] += 1
+        b = ["<h1><span class='id'>Claims</span>Every record of the registry, by spine section</h1>",
+             f"<p>{len(reg.recs)} records: " + ", ".join(f"{n} {html.escape(STATUS_LABEL.get(s, str(s)))}"
+                                                         for s, n in status.most_common()) + ". "
+             "Each links to a page that says how to check it.</p>"]
+        toc, body, part = [], [], None
+        for h in reg.headlines:
+            rs = by_sec.pop(h.get("key"), [])
+            if h.get("part") != part:
+                part = h.get("part")
+                body.append(f"<h2>{html.escape(part or '')}</h2>")
+                toc.append(f"</ul><h3>{html.escape(part or '')}</h3><ul class='plain'>")
+            anchor = html.escape(h.get("key") or "")
+            toc.append(f"<li><a href='#{anchor}'>{html.escape(h.get('short') or '')}</a> <span class='mute'>({len(rs)})</span></li>")
+            body.append(f"<h3 id='{anchor}'>{html.escape(h.get('id') or '')} <a href='../book.html#{anchor}'>"
+                        f"{html.escape(h.get('short') or '')}</a> <span class='mute'>({len(rs)})</span></h3>")
+            body.append(self.rows(rs))
+        rest = [r for k, rs in by_sec.items() for r in rs]
+        if rest:
+            body.append("<h2 id='no-section'>No section yet</h2>")
+            toc.append(f"</ul><h3><a href='#no-section'>No section yet</a> <span class='mute'>({len(rest)})</span></h3><ul>")
+            body.append(self.rows(rest))
+        b.append("<ul class='plain'>" + "".join(toc) + "</ul>")
+        b.extend(body)
+        with open(os.path.join(self.out, "index.html"), "w", encoding="utf-8") as f:
+            f.write(self.page("Claims: every record by spine section", "all claims", "".join(b)))
+
+    def rows(self, rs):
+        out = ["<table class='idx'>"]
+        for r in sorted(rs, key=lambda r: id_key(r["id"])):
+            st = r.get("status", "")
+            t = r.get("title", "")
+            t = t if len(t) <= 200 else t[:197].rsplit(" ", 1)[0] + " ..."
+            out.append(f"<tr><td class='id'><a href='{r['id']}.html'>{r['id']}</a></td>"
+                       f"<td class='st'><span class='status s-{st}'>{html.escape(STATUS_LABEL.get(st, st))}</span></td>"
+                       f"<td>{html.escape(t)}</td></tr>")
+        out.append("</table>")
+        return "".join(out)
+
+
+def id_key(rid):
+    p, _, n = rid.partition("-")
+    return (p, int(n) if n.isdigit() else 0)
+
+
+def main(argv=None):
+    here = os.path.dirname(os.path.abspath(__file__))
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--root", default=os.path.dirname(here))
+    ap.add_argument("--out")
+    ap.add_argument("--base-url", default=BASE_URL)
+    ap.add_argument("--lean-dir", action="append")
+    ap.add_argument("--heavy-log")
+    ap.add_argument("--claim-dir")
+    ap.add_argument("--only", nargs="+")
+    ap.add_argument("--numbers")
+    a = ap.parse_args(argv)
+    root = os.path.abspath(a.root)
+    if not os.path.isdir(os.path.join(root, "registry", "results")):
+        ap.error(f"no registry/results under {root}; give --root")
+    out = os.path.abspath(a.out or os.path.join(root, "site", "claims"))
+    os.makedirs(out, exist_ok=True)
+
+    C, reg = build_registry(root, a.lean_dir, a.heavy_log, a.claim_dir)
+    numbers = load_numbers(a.numbers or os.path.join(root, "registry", "issue-numbers.json"))
+    P = Pages(C, reg, out, a.base_url, premise_tags(root), numbers)
+    with open(os.path.join(out, "claims.css"), "w", encoding="utf-8") as f:
+        f.write(CSS)
+
+    only = {x.upper() for x in a.only} if a.only else None
+    for r in latest_records(root, only):
+        P.claim_page(r)
+    if only is None:
+        P.index_page()
+
+    s = P.stats
+    print(f"pages: {s['pages']}  (in {out})")
+    print(f"Lean names: {s['lean names']}, not resolved to a line: {s['lean unresolved']}")
+    print(f"runs cited: {s['runs']}, without a folder: {s['runs without folder']}")
+    for rid, ref, why in P.unresolved[:40]:
+        print(f"  lean  {rid}  {ref}  [{why}]")
+    if len(P.unresolved) > 40:
+        print(f"  ... {len(P.unresolved) - 40} more")
+    miss = collections.Counter(str(n) for _, n in P.no_folder)
+    if miss:
+        print("  runs without a folder: " + ", ".join(f"{n} ({k}x)" if k > 1 else n for n, k in sorted(miss.items())))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

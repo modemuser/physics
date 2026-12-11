@@ -1,0 +1,13 @@
+point nearest to equal amounts (U = sum log^2 m + Psi^2): {'m_-1': np.float64(1.01392), 'm_1': np.float64(0.95454), 'm_2': np.float64(0.9649), 'm_3': np.float64(1.05608), 'Psi1': np.float64(-0.0193), 'Psi2': np.float64(0.08309), 's_u': np.float64(0.89792), 'd_u': np.float64(-0.07786), 's_d': np.float64(0.86267), 'd_d': np.float64(-0.141)} U = 0.01389
+   check: [-0. -0.  0.  0. -0.  0. -0.  0.] J -3.080000000000062e-05
+singular values (tolerance units per unit of coordinate): [3687.34 1802.58 1480.98  432.78  341.32  257.13  171.8    99.39]
+  pinned direction 0: width 2.71e-04 (one tolerance); mostly +0.761 m_1, -0.449 d_u, -0.315 m_-1, -0.256 m_3; driven by targets -0.95 Vus
+  pinned direction 1: width 5.55e-04 (one tolerance); mostly -0.648 d_u, +0.611 s_u, +0.359 m_-1, -0.213 m_1; driven by targets +0.97 m_u
+  pinned direction 2: width 6.75e-04 (one tolerance); mostly +0.941 Psi1, +0.236 m_-1, -0.198 m_2, +0.094 s_u; driven by targets -0.73 Vub, -0.66 J
+  pinned direction 3: width 2.31e-03 (one tolerance); mostly -0.656 d_d, +0.573 s_d, +0.338 Psi2, +0.325 m_3; driven by targets +0.95 m_d
+  pinned direction 4: width 2.93e-03 (one tolerance); mostly -0.594 s_u, -0.583 d_u, -0.342 m_1, -0.260 m_-1; driven by targets +0.85 m_c, -0.37 Vub, +0.33 J
+  pinned direction 5: width 3.89e-03 (one tolerance); mostly -0.861 Psi2, +0.259 s_u, -0.234 d_d, +0.232 s_d; driven by targets -0.31 m_c, -0.64 Vcb, -0.42 Vub, +0.51 J
+  pinned direction 6: width 5.82e-03 (one tolerance); mostly -0.594 m_2, -0.485 s_d, -0.339 d_d, -0.321 m_-1; driven by targets -0.41 m_c, +0.45 m_s, +0.58 Vcb, -0.35 Vub, +0.32 J
+  pinned direction 7: width 1.01e-02 (one tolerance); mostly -0.584 d_d, -0.473 m_3, -0.453 s_d, +0.339 m_2; driven by targets +0.88 m_s, -0.40 Vcb
+  free direction 1: +0.223 m_-1, -0.026 m_1, -0.628 m_2, -0.620 m_3, -0.148 Psi1, +0.019 Psi2, -0.061 s_u, +0.018 d_u, +0.375 s_d, -0.067 d_d
+  free direction 2: -0.622 m_-1, -0.451 m_1, +0.182 m_2, -0.367 m_3, +0.217 Psi1, +0.197 Psi2, +0.324 s_u, +0.004 d_u, +0.188 s_d, +0.125 d_d

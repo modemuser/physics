@@ -1,0 +1,35 @@
+[
+  {
+    "title": "The atom's own screened field gives Madelung's order with nothing fitted: in the neutral Thomas-Fermi atom (chemical potential 0) the zero-energy thresholds Z_c(n, l) fall in Madelung's order exactly (0 inversions among the 20 subshells to 8s, and on through k = 10), the n + l groups do not overlap and inside each the highest l binds first; Tietz's closed form of the same field is run 2198's lens exactly and is its n + l-degenerate limit",
+    "statement": "Computed in digits (run 2199). Chain: the nucleus's 1/r is the net's kernel (CRY-1246, CRY-1984); two states per orbital state (put in); density from the phase-space count n = p_F^3/(3 pi^2) and the field from Poisson give the Thomas-Fermi equation chi'' = chi^(3/2)/sqrt(x), solved to chi'(0) = -1.5880710 (BVP and shooting), b = (1/2)(3 pi/4)^(2/3) Z^(-1/3). The neutral TF atom has mu = 0, so it fills what is bound at E = 0. In x = r/b the zero-energy problem -u'' + l(l+1)u/x^2 = g chi(x) u/x is universal, g = 2 b0 Z^(2/3), Z_c = (g_c/(2 b0))^(3/2) (Sturm-count bisection; grid change < 6e-6; the direct E < 0 count agrees at Z = 10, 20, 50, 100). Thresholds by group k = n + l: 1s 0.46 | 2s 2.58 | 2p 6.62 < 3s 7.66 | 3p 14.71 < 4s 17.03 | 3d 25.97 < 4p 27.86 < 5s 31.99 | 4d 43.92 < 5p 47.34 < 6s 53.85 | 4f 66.04 < 5d 69.00 < 6p 74.46 < 7s 83.94 | 5f 97.71 < 6d 102.51 < 7p 110.53 < 8s 123.57 | 5g 134.31 < 6f 138.61 < 7d 145.73 < 8p 156.86: Madelung's n + l, then n, with no inversion; filling in this order gives Madelung's configuration at every Z = 1..120 and so the noble-gas closures 2, 10, 18, 36, 54, 86, 118 (with CRY-1998's count). Tietz chi_T = 1/(1 + a x)^2 (a = 0.53625) is TF to 6.7 % for x <= 10 (93 % of the electrons) and wrong in the tail (1/x^2 against 144/x^3); by hand -Z chi_T(r/b)/r = -Z R^2/(r(r+R)^2), R = b/a: the lens of CRY-1999 with lambda = 2 Z R; its degenerate thresholds Z_k = (a k(k+1)/(2 b0))^(3/2) = 6.93, 14.91, 27.39, 45.36, 69.84, 101.82 (k = 3..8) lie inside TF's group spans: TF's faster far tail splits each group the Madelung way, s last. Bound count N(Z) = 0.98 Z to 1.20 Z.",
+    "open": "Standard physics used, not from the construction: Thomas-Fermi (local phase-space count, mean field, no exchange), continuum Poisson and Schroedinger equations; exclusion put in (CRY-162, CRY-426 are top-down targets; QUA-102, MAT-007 open). The order is reached, not the Z: openings are off by up to 30 % (first p, d, f at 6.6, 26, 66 against 5, 21, 57; s early, d and f late). Prior art from memory, not opened: Klechkovskii justified the n + l rule from the Thomas-Fermi atom (1950s), Fermi (1928) the first appearance of p, d, f, Latter (1955) levels in the TF field: this is most likely a target hit, and what is ours is the chain from the net's kernel and that Tietz's form is the 2198 lens. Madelung's rule and the closures are textbook, from memory. Closest margins 4.5 % (4f/5d), 4.9 % (5f/6d).",
+    "status": "computed",
+    "kind": "result",
+    "weight": "major",
+    "see": ["CRY-1998", "CRY-1999", "CRY-1246", "CRY-1984", "CRY-162", "CRY-426", "QUA-102", "MAT-007", "H-128"],
+    "rung": "The first atom",
+    "runs": [2199]
+  },
+  {
+    "title": "Filled by energy at fixed Z in the Thomas-Fermi field with Latter's tail, all seven noble-gas closures come out, but the transition rows do not: 57 of 120 configurations differ from Madelung's because the d and f levels collapse late (the 3d stays at hydrogen's -1/18 in the -1/r tail through Cr)",
+    "statement": "Computed in digits (run 2199; levels l = 0..4 for Z = 1..120 in V = min(-Z chi(r/b)/r, -1/r), log grid, grid change 1e-4 to 2e-3 a.u.). At Z = 2, 10, 18, 36, 54, 86, 118 every subshell is whole and Z + 1 opens the next s (2s .. 8s); the same test also lists 28, 68, 78, 100, 110 (d10 or f14 with the s empty). Configurations differ from Madelung's at 57 of 120 Z and from the textbook ground states (from memory) at 48 of 103: 4p before 3d at Sc..Fe, 5p before 4d at Y..Rh, 6p before 4f at La..Dy, 7p before 5f at Ac..Cf, then d10 s0 near each row's end. Textbook exceptions reproduced: Cu, Ag, Au (d10 s1) and Lr (7p1), 4 of 20. Largest HOMO-LUMO gaps: He, Ne, then Pt, Er, Kr, Zn, Hg, Fm, Cd, Ar. Tietz + Latter: the same pattern (57 of 120; closures 7 of 7).",
+    "open": "Latter's tail is put in (self-interaction); no self-consistent Hartree or exchange tried; exclusion put in; the textbook configurations and exceptions are from memory; no energies compared with measurement. The zero-energy thresholds of the record beside this one give Madelung exactly; this record says the fixed-Z negative-energy levels of this potential do not.",
+    "status": "computed",
+    "kind": "result",
+    "weight": "minor",
+    "see": ["CRY-1998", "CRY-1999", "H-128"],
+    "rung": "The first atom",
+    "runs": [2199]
+  },
+  {
+    "title": "In Mercator's coordinate the atom's zero-energy well is the modem's sech^2: for Tietz's form exactly, x chi_T = (1/(4a)) sech^2(ln(ax)/2) = alpha omega / a with alpha = 1/(1 + ax) and chi_T = alpha^2; Thomas-Fermi's own well is that shape within 4.6 % of its peak, with asymmetric tails",
+    "statement": "By hand (Tietz, checked to 2e-16) and computed in digits (TF). With t = ln x, u = x^(1/2) w, the zero-energy radial equation is w'' + [g x chi(x) - (l + 1/2)^2] w = 0; the well is r^2 2(E - V) at E = 0 (r V = -Z chi is monotone). Tietz: x/(1 + a x)^2 = (1/(4a)) sech^2(phi), phi = (1/2) ln(a x), half of Mercator's ln x as in CRY-1999's fifth coordinate; with alpha = (1 - tanh phi)/2 = 1/(1 + a x) the screening function is alpha^2 and the well alpha omega / a. Thomas-Fermi: one hump at x = 2.105, height 0.4864; slopes +0.996 at t = -6 and -1.90 at t = +6 (rise e^t, fall toward e^(-2t)). Best sech^2 (a guide only): t0 = 0.631 (x0 = 1.879), w = 1.848, max residual 4.6 % of the peak; two widths 2.11 and 1.60, residual 1.9 %.",
+    "open": "Reading: that alpha and omega here are the modem's shares is an identification, not derived; the fit is a guide only. TF departs from the exact sech^2 on the far side, the side that splits the n + l groups (record beside this one).",
+    "status": "computed",
+    "kind": "lead",
+    "weight": "minor",
+    "see": ["CRY-1999", "CRY-1998"],
+    "rung": "The first atom",
+    "runs": [2199]
+  }
+]

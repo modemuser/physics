@@ -1,0 +1,8 @@
+readings A_a (x) A_b commute with L_i (x) L_i (sectors do not mix): True
+inputs tested: 200
+one-i sector correlation exactly -I (the singlet) in every case: True ( 198 cases )
+one-i sector share n1/n: min 0.0 max 0.5
+max CHSH of the whole difference output: min 1.414214 max 2.828427; above 2 in 118 of 200
+max CHSH of the conjugate sector alone: min 2.000000 max 2.828427
+|D|^2 = 2*(p0**2*q1**2 + p0**2*q2**2 + p0**2*q3**2 - 2*p0*p1*q0*q1 - 2*p0*p2*q0*q2 - 2*p0*p3*q0*q3 + p1**2*q0**2 + p1**2*q2**2 + p1**2*q3**2 - 2*p1*p2*q1*q2 - 2*p1*p3*q1*q3 + p2**2*q0**2 + p2**2*q1**2 + p2**2*q3**2 - 2*p2*p3*q2*q3 + p3**2*q0**2 + p3**2*q1**2 + p3**2*q2**2)
+one-i weight = p0**2*q2**2 + p0**2*q3**2 - 2*p0*p2*q0*q2 - 2*p0*p2*q1*q3 - 2*p0*p3*q0*q3 + 2*p0*p3*q1*q2 + p1**2*q2**2 + p1**2*q3**2 + 2*p1*p2*q0*q3 - 2*p1*p2*q1*q2 - 2*p1*p3*q0*q2 - 2*p1*p3*q1*q3 + p2**2*q0**2 + p2**2*q1**2 + p3**2*q0**2 + p3**2*q1**2

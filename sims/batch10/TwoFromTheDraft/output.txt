@@ -1,0 +1,30 @@
+=== PART (a) 8x8 Enlarged Algebra ===
+  baseline_R[G_L]                              : dim=16, S8_max=2.50e-01, V*_max=3.71e-01
+  A_R[G_L]_plus_s1..8                          : dim=16, S8_max=2.50e-01, V*_max=3.71e-01
+  B_R[G_L]_plus_g(s1..8)                       : dim=16, S8_max=2.50e-01, V*_max=3.71e-01
+  A_R[G_L]_plus_s1..8_and_c_eta                : dim=64, S8_max=1.11e-15, V*_max=1.11e-15
+  B_R[G_L]_plus_g(s1..8)_and_TH_eta            : dim=64, S8_max=1.11e-15, V*_max=1.11e-15
+  A_R[G_L]_plus_s1..8_and_c_link_proj          : dim=64, S8_max=2.89e-15, V*_max=3.16e-15
+  B_R[G_L]_plus_g(s1..8)_and_TH_link_proj      : dim=64, S8_max=6.77e-15, V*_max=7.80e-15
+  AB_R[G_L]_plus_s10_s11_s12                   : dim=64, S8_max=1.36e-15, V*_max=3.22e-15
+  A_R[G_L]_plus_all_E12_s1..12_and_c           : dim=64, S8_max=2.44e-15, V*_max=4.05e-15
+  B_R[G_L]_plus_all_E12_g(s1..8)_s9..12_and_TH : dim=64, S8_max=2.44e-15, V*_max=4.05e-15
+=== PART (b) Loop Mode Norms ===
+Frame A (<H_Q, H_Q>=4/3, <H_Q, gamma>=-1):
+  +id (split Cartan)             | t -> +t^-1  -> FormI(S1,A1)=(4/3,4/3) FormII(S1,A1)=(4/3,-4/3) w1=(-12)
+  +id (split Cartan)             | t -> -t^-1  -> FormI(S1,A1)=(-4/3,-4/3) FormII(S1,A1)=(-4/3,4/3) w1=(12)
+  -id (compact/Chevalley Cartan) | t -> +t^-1  -> FormI(S1,A1)=(-4/3,-4/3) FormII(S1,A1)=(-4/3,4/3) w1=(12)
+  -id (compact/Chevalley Cartan) | t -> -t^-1  -> FormI(S1,A1)=(4/3,4/3) FormII(S1,A1)=(4/3,-4/3) w1=(-12)
+  w^^30 (acts +id on Cartan)     | t -> +t^-1  -> FormI(S1,A1)=(4/3,4/3) FormII(S1,A1)=(4/3,-4/3) w1=(-12)
+  w^^30 (acts +id on Cartan)     | t -> -t^-1  -> FormI(S1,A1)=(-4/3,-4/3) FormII(S1,A1)=(-4/3,4/3) w1=(12)
+  w^^15 = s_gamma                | t -> +t^-1  -> FormI(S1,A1)=(1/3,1/3) FormII(S1,A1)=(1/3,-1/3) w1=(-12)
+  w^^15 = s_gamma                | t -> -t^-1  -> FormI(S1,A1)=(-1/3,-1/3) FormII(S1,A1)=(-1/3,1/3) w1=(12)
+Frame B (<H_Q, H_Q>=4/3, <H_Q, gamma>=0):
+  +id (split Cartan)             | t -> +t^-1  -> FormI(S1,A1)=(4/3,4/3) FormII(S1,A1)=(4/3,-4/3) w1=(-12)
+  +id (split Cartan)             | t -> -t^-1  -> FormI(S1,A1)=(-4/3,-4/3) FormII(S1,A1)=(-4/3,4/3) w1=(12)
+  -id (compact/Chevalley Cartan) | t -> +t^-1  -> FormI(S1,A1)=(-4/3,-4/3) FormII(S1,A1)=(-4/3,4/3) w1=(12)
+  -id (compact/Chevalley Cartan) | t -> -t^-1  -> FormI(S1,A1)=(4/3,4/3) FormII(S1,A1)=(4/3,-4/3) w1=(-12)
+  w^^30 (acts +id on Cartan)     | t -> +t^-1  -> FormI(S1,A1)=(4/3,4/3) FormII(S1,A1)=(4/3,-4/3) w1=(-12)
+  w^^30 (acts +id on Cartan)     | t -> -t^-1  -> FormI(S1,A1)=(-4/3,-4/3) FormII(S1,A1)=(-4/3,4/3) w1=(12)
+  w^^15 = s_gamma                | t -> +t^-1  -> FormI(S1,A1)=(4/3,4/3) FormII(S1,A1)=(4/3,-4/3) w1=(-12)
+  w^^15 = s_gamma                | t -> -t^-1  -> FormI(S1,A1)=(-4/3,-4/3) FormII(S1,A1)=(-4/3,4/3) w1=(12)

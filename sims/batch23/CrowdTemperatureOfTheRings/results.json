@@ -1,0 +1,554 @@
+{
+  "counts": {
+    "limit": 1,
+    "hot": 4,
+    "cold": 12,
+    "equator": 6
+  },
+  "rings": [
+    {
+      "idx": 0,
+      "L": 2,
+      "empty": 0,
+      "marks": 2,
+      "regime": "limit",
+      "Tc_plain": "-0.000",
+      "reading_A": {
+        "A:W_weak(2)": 2
+      },
+      "reading_B_kind": {
+        "other": 2
+      },
+      "reading_B_mult": {
+        "colour singlet, weak doublet, hypercharge 1/2": 1,
+        "colour singlet, weak doublet, hypercharge -1/2": 1
+      }
+    },
+    {
+      "idx": 1,
+      "L": 3,
+      "empty": 1,
+      "marks": 2,
+      "regime": "hot",
+      "Tc_plain": "-1.4427",
+      "reading_A": {
+        "A:gluon(3)": 3
+      },
+      "reading_B_kind": {
+        "matter": 2,
+        "other": 1
+      },
+      "reading_B_mult": {
+        "colour triplet, weak singlet, hypercharge 2/3": 1,
+        "colour triplet, weak singlet, hypercharge -1/3": 2
+      }
+    },
+    {
+      "idx": 2,
+      "L": 3,
+      "empty": 1,
+      "marks": 2,
+      "regime": "hot",
+      "Tc_plain": "-1.4427",
+      "reading_A": {
+        "A:gluon(3)": 3
+      },
+      "reading_B_kind": {
+        "matter": 2,
+        "other": 1
+      },
+      "reading_B_mult": {
+        "colour anti-triplet, weak singlet, hypercharge -2/3": 1,
+        "colour anti-triplet, weak singlet, hypercharge 1/3": 2
+      }
+    },
+    {
+      "idx": 3,
+      "L": 5,
+      "empty": 3,
+      "marks": 2,
+      "regime": "cold",
+      "Tc_plain": "+2.4663",
+      "reading_A": {
+        "A:nu^c/singlet(5)": 5
+      },
+      "reading_B_kind": {
+        "matter": 2,
+        "other": 3
+      },
+      "reading_B_mult": {
+        "colour triplet, weak singlet, hypercharge -1/3": 3,
+        "colour singlet, weak doublet, hypercharge 1/2": 2
+      }
+    },
+    {
+      "idx": 4,
+      "L": 5,
+      "empty": 3,
+      "marks": 2,
+      "regime": "cold",
+      "Tc_plain": "+2.4663",
+      "reading_A": {
+        "A:nu^c/singlet(5)": 5
+      },
+      "reading_B_kind": {
+        "other": 1,
+        "matter": 4
+      },
+      "reading_B_mult": {
+        "colour anti-triplet, weak doublet, hypercharge -1/6": 4,
+        "colour triplet, weak singlet, hypercharge 2/3": 1
+      }
+    },
+    {
+      "idx": 5,
+      "L": 5,
+      "empty": 4,
+      "marks": 1,
+      "regime": "cold",
+      "Tc_plain": "+0.7213",
+      "reading_A": {
+        "A:e^c/ebar(5)": 5
+      },
+      "reading_B_kind": {
+        "other": 3,
+        "matter": 2
+      },
+      "reading_B_mult": {
+        "colour anti-triplet, weak doublet, hypercharge 5/6": 1,
+        "colour triplet, weak doublet, hypercharge 1/6": 1,
+        "colour anti-triplet, weak singlet, hypercharge 1/3": 1,
+        "colour singlet, weak doublet, hypercharge 1/2": 1,
+        "colour triplet, weak singlet, hypercharge 2/3": 1
+      }
+    },
+    {
+      "idx": 6,
+      "L": 5,
+      "empty": 4,
+      "marks": 1,
+      "regime": "cold",
+      "Tc_plain": "+0.7213",
+      "reading_A": {
+        "A:e^c/ebar(5)": 5
+      },
+      "reading_B_kind": {
+        "other": 3,
+        "matter": 2
+      },
+      "reading_B_mult": {
+        "colour triplet, weak doublet, hypercharge -5/6": 1,
+        "colour anti-triplet, weak doublet, hypercharge -1/6": 1,
+        "colour triplet, weak singlet, hypercharge -1/3": 1,
+        "colour singlet, weak doublet, hypercharge -1/2": 1,
+        "colour anti-triplet, weak singlet, hypercharge -2/3": 1
+      }
+    },
+    {
+      "idx": 7,
+      "L": 5,
+      "empty": 3,
+      "marks": 2,
+      "regime": "cold",
+      "Tc_plain": "+2.4663",
+      "reading_A": {
+        "A:nu^c/singlet(5)": 5
+      },
+      "reading_B_kind": {
+        "other": 1,
+        "matter": 4
+      },
+      "reading_B_mult": {
+        "colour triplet, weak doublet, hypercharge 1/6": 4,
+        "colour anti-triplet, weak singlet, hypercharge -2/3": 1
+      }
+    },
+    {
+      "idx": 8,
+      "L": 5,
+      "empty": 3,
+      "marks": 2,
+      "regime": "cold",
+      "Tc_plain": "+2.4663",
+      "reading_A": {
+        "A:nu^c/singlet(5)": 5
+      },
+      "reading_B_kind": {
+        "matter": 2,
+        "other": 3
+      },
+      "reading_B_mult": {
+        "colour anti-triplet, weak singlet, hypercharge 1/3": 3,
+        "colour singlet, weak doublet, hypercharge -1/2": 2
+      }
+    },
+    {
+      "idx": 9,
+      "L": 6,
+      "empty": 3,
+      "marks": 3,
+      "regime": "equator",
+      "Tc_plain": "inf",
+      "reading_A": {
+        "A:X_leptoquark(2,3)": 6
+      },
+      "reading_B_kind": {
+        "other": 2,
+        "matter": 4
+      },
+      "reading_B_mult": {
+        "colour anti-triplet, weak doublet, hypercharge -1/6": 1,
+        "colour singlet, weak singlet, hypercharge 1": 1,
+        "colour triplet, weak doublet, hypercharge 1/6": 1,
+        "colour anti-triplet, weak singlet, hypercharge 1/3": 1,
+        "colour singlet, weak doublet, hypercharge 1/2": 1,
+        "colour triplet, weak singlet, hypercharge 2/3": 1
+      }
+    },
+    {
+      "idx": 10,
+      "L": 6,
+      "empty": 3,
+      "marks": 3,
+      "regime": "equator",
+      "Tc_plain": "inf",
+      "reading_A": {
+        "A:X_leptoquark(2,3)": 6
+      },
+      "reading_B_kind": {
+        "other": 2,
+        "matter": 4
+      },
+      "reading_B_mult": {
+        "colour triplet, weak doublet, hypercharge 1/6": 1,
+        "colour singlet, weak singlet, hypercharge -1": 1,
+        "colour anti-triplet, weak doublet, hypercharge -1/6": 1,
+        "colour triplet, weak singlet, hypercharge -1/3": 1,
+        "colour singlet, weak doublet, hypercharge -1/2": 1,
+        "colour anti-triplet, weak singlet, hypercharge -2/3": 1
+      }
+    },
+    {
+      "idx": 11,
+      "L": 10,
+      "empty": 5,
+      "marks": 5,
+      "regime": "equator",
+      "Tc_plain": "inf",
+      "reading_A": {
+        "A:L_doublet(2,5)": 10
+      },
+      "reading_B_kind": {
+        "matter": 8,
+        "other": 2
+      },
+      "reading_B_mult": {
+        "colour singlet, weak doublet, hypercharge 1/2": 2,
+        "colour triplet, weak singlet, hypercharge 2/3": 1,
+        "colour anti-triplet, weak doublet, hypercharge -1/6": 1,
+        "colour singlet, weak singlet, hypercharge 0": 2,
+        "colour singlet, weak singlet, hypercharge 1": 1,
+        "colour triplet, weak doublet, hypercharge 1/6": 1,
+        "colour anti-triplet, weak singlet, hypercharge 1/3": 1,
+        "colour singlet, weak doublet, hypercharge -1/2": 1
+      }
+    },
+    {
+      "idx": 12,
+      "L": 10,
+      "empty": 5,
+      "marks": 5,
+      "regime": "equator",
+      "Tc_plain": "inf",
+      "reading_A": {
+        "A:L_doublet(2,5)": 10
+      },
+      "reading_B_kind": {
+        "matter": 8,
+        "other": 2
+      },
+      "reading_B_mult": {
+        "colour anti-triplet, weak doublet, hypercharge -1/6": 1,
+        "colour triplet, weak singlet, hypercharge -1/3": 1,
+        "colour singlet, weak doublet, hypercharge 1/2": 1,
+        "colour singlet, weak doublet, hypercharge -1/2": 2,
+        "colour anti-triplet, weak singlet, hypercharge -2/3": 1,
+        "colour triplet, weak doublet, hypercharge 1/6": 1,
+        "colour singlet, weak singlet, hypercharge 0": 2,
+        "colour singlet, weak singlet, hypercharge -1": 1
+      }
+    },
+    {
+      "idx": 13,
+      "L": 10,
+      "empty": 5,
+      "marks": 5,
+      "regime": "equator",
+      "Tc_plain": "inf",
+      "reading_A": {
+        "A:L_doublet(2,5)": 10
+      },
+      "reading_B_kind": {
+        "carrier": 1,
+        "matter": 4,
+        "other": 5
+      },
+      "reading_B_mult": {
+        "colour singlet, weak triplet, hypercharge 0": 1,
+        "colour anti-triplet, weak doublet, hypercharge -1/6": 2,
+        "colour triplet, weak singlet, hypercharge -1/3": 2,
+        "colour singlet, weak doublet, hypercharge -1/2": 1,
+        "colour anti-triplet, weak singlet, hypercharge 1/3": 1,
+        "colour anti-triplet, weak singlet, hypercharge -2/3": 1,
+        "colour triplet, weak doublet, hypercharge 1/6": 1,
+        "colour triplet, weak doublet, hypercharge -5/6": 1
+      }
+    },
+    {
+      "idx": 14,
+      "L": 10,
+      "empty": 5,
+      "marks": 5,
+      "regime": "equator",
+      "Tc_plain": "inf",
+      "reading_A": {
+        "A:L_doublet(2,5)": 10
+      },
+      "reading_B_kind": {
+        "carrier": 1,
+        "matter": 4,
+        "other": 5
+      },
+      "reading_B_mult": {
+        "colour singlet, weak triplet, hypercharge 0": 1,
+        "colour triplet, weak doublet, hypercharge 1/6": 2,
+        "colour anti-triplet, weak singlet, hypercharge 1/3": 2,
+        "colour singlet, weak doublet, hypercharge 1/2": 1,
+        "colour triplet, weak singlet, hypercharge -1/3": 1,
+        "colour triplet, weak singlet, hypercharge 2/3": 1,
+        "colour anti-triplet, weak doublet, hypercharge -1/6": 1,
+        "colour anti-triplet, weak doublet, hypercharge 5/6": 1
+      }
+    },
+    {
+      "idx": 15,
+      "L": 15,
+      "empty": 8,
+      "marks": 7,
+      "regime": "cold",
+      "Tc_plain": "+7.4889",
+      "reading_A": {
+        "A:u^c/d^c(3,5)": 15
+      },
+      "reading_B_kind": {
+        "other": 9,
+        "matter": 6
+      },
+      "reading_B_mult": {
+        "colour triplet, weak singlet, hypercharge 2/3": 2,
+        "colour anti-triplet, weak doublet, hypercharge -1/6": 1,
+        "colour singlet, weak singlet, hypercharge 0": 3,
+        "colour singlet, weak singlet, hypercharge 1": 1,
+        "colour triplet, weak doublet, hypercharge 1/6": 1,
+        "colour anti-triplet, weak singlet, hypercharge -2/3": 1,
+        "colour anti-triplet, weak singlet, hypercharge 1/3": 3,
+        "colour singlet, weak doublet, hypercharge 1/2": 1,
+        "colour triplet, weak singlet, hypercharge -1/3": 2
+      }
+    },
+    {
+      "idx": 16,
+      "L": 15,
+      "empty": 8,
+      "marks": 7,
+      "regime": "cold",
+      "Tc_plain": "+7.4889",
+      "reading_A": {
+        "A:u^c/d^c(3,5)": 15
+      },
+      "reading_B_kind": {
+        "other": 9,
+        "matter": 6
+      },
+      "reading_B_mult": {
+        "colour anti-triplet, weak doublet, hypercharge -1/6": 1,
+        "colour triplet, weak singlet, hypercharge 2/3": 1,
+        "colour triplet, weak singlet, hypercharge -1/3": 3,
+        "colour singlet, weak doublet, hypercharge -1/2": 1,
+        "colour anti-triplet, weak singlet, hypercharge 1/3": 2,
+        "colour anti-triplet, weak singlet, hypercharge -2/3": 2,
+        "colour triplet, weak doublet, hypercharge 1/6": 1,
+        "colour singlet, weak singlet, hypercharge 0": 3,
+        "colour singlet, weak singlet, hypercharge -1": 1
+      }
+    },
+    {
+      "idx": 17,
+      "L": 15,
+      "empty": 9,
+      "marks": 6,
+      "regime": "cold",
+      "Tc_plain": "+2.4663",
+      "reading_A": {
+        "A:u^c/d^c(3,5)": 15
+      },
+      "reading_B_kind": {
+        "carrier": 1,
+        "matter": 8,
+        "other": 6
+      },
+      "reading_B_mult": {
+        "colour octet, weak singlet, hypercharge 0": 1,
+        "colour anti-triplet, weak doublet, hypercharge -1/6": 2,
+        "colour triplet, weak singlet, hypercharge -1/3": 3,
+        "colour singlet, weak doublet, hypercharge -1/2": 2,
+        "colour anti-triplet, weak singlet, hypercharge -2/3": 2,
+        "colour triplet, weak doublet, hypercharge 1/6": 1,
+        "colour singlet, weak singlet, hypercharge 0": 1,
+        "colour singlet, weak singlet, hypercharge -1": 1,
+        "colour anti-triplet, weak singlet, hypercharge 1/3": 1,
+        "colour triplet, weak doublet, hypercharge -5/6": 1
+      }
+    },
+    {
+      "idx": 18,
+      "L": 15,
+      "empty": 8,
+      "marks": 7,
+      "regime": "cold",
+      "Tc_plain": "+7.4889",
+      "reading_A": {
+        "A:u^c/d^c(3,5)": 15
+      },
+      "reading_B_kind": {
+        "carrier": 2,
+        "matter": 8,
+        "other": 5
+      },
+      "reading_B_mult": {
+        "colour octet, weak singlet, hypercharge 0": 2,
+        "colour anti-triplet, weak doublet, hypercharge -1/6": 3,
+        "colour triplet, weak singlet, hypercharge -1/3": 2,
+        "colour singlet, weak doublet, hypercharge 1/2": 1,
+        "colour singlet, weak doublet, hypercharge -1/2": 2,
+        "colour anti-triplet, weak singlet, hypercharge 1/3": 1,
+        "colour anti-triplet, weak singlet, hypercharge -2/3": 1,
+        "colour triplet, weak doublet, hypercharge 1/6": 2,
+        "colour triplet, weak doublet, hypercharge -5/6": 1
+      }
+    },
+    {
+      "idx": 19,
+      "L": 15,
+      "empty": 8,
+      "marks": 7,
+      "regime": "cold",
+      "Tc_plain": "+7.4889",
+      "reading_A": {
+        "A:u^c/d^c(3,5)": 15
+      },
+      "reading_B_kind": {
+        "carrier": 2,
+        "matter": 8,
+        "other": 5
+      },
+      "reading_B_mult": {
+        "colour octet, weak singlet, hypercharge 0": 2,
+        "colour triplet, weak doublet, hypercharge 1/6": 3,
+        "colour anti-triplet, weak singlet, hypercharge 1/3": 2,
+        "colour singlet, weak doublet, hypercharge -1/2": 1,
+        "colour singlet, weak doublet, hypercharge 1/2": 2,
+        "colour triplet, weak singlet, hypercharge -1/3": 1,
+        "colour triplet, weak singlet, hypercharge 2/3": 1,
+        "colour anti-triplet, weak doublet, hypercharge -1/6": 2,
+        "colour anti-triplet, weak doublet, hypercharge 5/6": 1
+      }
+    },
+    {
+      "idx": 20,
+      "L": 15,
+      "empty": 9,
+      "marks": 6,
+      "regime": "cold",
+      "Tc_plain": "+2.4663",
+      "reading_A": {
+        "A:u^c/d^c(3,5)": 15
+      },
+      "reading_B_kind": {
+        "carrier": 1,
+        "matter": 8,
+        "other": 6
+      },
+      "reading_B_mult": {
+        "colour octet, weak singlet, hypercharge 0": 1,
+        "colour triplet, weak doublet, hypercharge 1/6": 2,
+        "colour anti-triplet, weak singlet, hypercharge 1/3": 3,
+        "colour singlet, weak doublet, hypercharge 1/2": 2,
+        "colour triplet, weak singlet, hypercharge 2/3": 2,
+        "colour anti-triplet, weak doublet, hypercharge -1/6": 1,
+        "colour singlet, weak singlet, hypercharge 0": 1,
+        "colour singlet, weak singlet, hypercharge 1": 1,
+        "colour triplet, weak singlet, hypercharge -1/3": 1,
+        "colour anti-triplet, weak doublet, hypercharge 5/6": 1
+      }
+    },
+    {
+      "idx": 21,
+      "L": 30,
+      "empty": 14,
+      "marks": 16,
+      "regime": "hot",
+      "Tc_plain": "-7.4889",
+      "reading_A": {
+        "A:Q_doublet(2,3,5)": 30
+      },
+      "reading_B_kind": {
+        "other": 14,
+        "matter": 16
+      },
+      "reading_B_mult": {
+        "colour anti-triplet, weak doublet, hypercharge 5/6": 1,
+        "colour anti-triplet, weak doublet, hypercharge -1/6": 4,
+        "colour triplet, weak singlet, hypercharge -1/3": 4,
+        "colour triplet, weak singlet, hypercharge 2/3": 1,
+        "colour singlet, weak doublet, hypercharge 1/2": 2,
+        "colour singlet, weak doublet, hypercharge -1/2": 3,
+        "colour anti-triplet, weak singlet, hypercharge 1/3": 3,
+        "colour anti-triplet, weak singlet, hypercharge -2/3": 2,
+        "colour triplet, weak doublet, hypercharge 1/6": 4,
+        "colour triplet, weak doublet, hypercharge -5/6": 1,
+        "colour singlet, weak singlet, hypercharge 0": 4,
+        "colour singlet, weak singlet, hypercharge -1": 1
+      }
+    },
+    {
+      "idx": 22,
+      "L": 30,
+      "empty": 14,
+      "marks": 16,
+      "regime": "hot",
+      "Tc_plain": "-7.4889",
+      "reading_A": {
+        "A:Q_doublet(2,3,5)": 30
+      },
+      "reading_B_kind": {
+        "other": 14,
+        "matter": 16
+      },
+      "reading_B_mult": {
+        "colour anti-triplet, weak doublet, hypercharge 5/6": 1,
+        "colour anti-triplet, weak doublet, hypercharge -1/6": 4,
+        "colour singlet, weak singlet, hypercharge 0": 4,
+        "colour singlet, weak singlet, hypercharge 1": 1,
+        "colour triplet, weak doublet, hypercharge -5/6": 1,
+        "colour triplet, weak doublet, hypercharge 1/6": 4,
+        "colour anti-triplet, weak singlet, hypercharge 1/3": 4,
+        "colour anti-triplet, weak singlet, hypercharge -2/3": 1,
+        "colour singlet, weak doublet, hypercharge -1/2": 2,
+        "colour singlet, weak doublet, hypercharge 1/2": 3,
+        "colour triplet, weak singlet, hypercharge -1/3": 3,
+        "colour triplet, weak singlet, hypercharge 2/3": 2
+      }
+    }
+  ]
+}

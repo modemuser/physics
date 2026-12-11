@@ -1,0 +1,285 @@
+OK   0 setup as run 2177: five places, 10 + 10 nucleon roots, changer, 20 movers, 6 gluons; Y = <x, s5>/6, T3 = <x, c>/2 on all 240
+OK   0 quark roots: 75 = 15 u_L + 15 d_L + 15 u_R (one ring place) + 30 d_R (a pair of places), each (kind, places, colour) once
+OK   0 convention C1 is a sixteen: for each place k0 left out and each j != k0 the 15 roots Q(j), u^c(j), e^c(j), d^c({j,k0}), L({j,k0}) have products 0 or 1, and exactly one mover completes them to sixteen roots each with product 1 with ten and 0 with five of the others (a sixteen; 20 of them, CRY-978) | the singlet is the mover (from j to k0, from k0 to j): {(False, True): 20}
+
+== 1. S1: THE HAND.  grade(x) = 5 <x, P_k> mod 5
+OK   1 the grade 5<x, P_k> mod 5 is the same for every place k, and adds: grade(a + b) = grade(a) + grade(b) mod 5 on all pairs of roots whose sum is a root
+   grades of the quark roots: {'uL': [4], 'dL': [4], 'uR': [1], 'dR': [2]}
+   sizes by grade: {0: 40, 1: 50, 2: 50, 3: 50, 4: 50} | by hand: {'L': 100, 'R': 100, '0': 40}
+   hand L {'Q': 30, 'd^c': 30, 'place': 5, 'e': 10, 'u^c': 15, 'nu': 10}
+   hand 0 {'X': 12, 'gluon': 6, 'mover': 20, '-c': 1, 'c': 1}
+   hand R {'n': 10, 'ubar(u)': 15, 'Qbar': 30, 'dbar': 30, 'p': 10, '-place': 5}
+OK   1 the hand is a class of the grade: L = grades [3, 4], R = [1, 2], 0 = the 40 roots of the two sl(5) (20 still: gluons, W, X; 20 movers); 100 L, 100 R; every quark root as run 2177 named it; ALL 20 nucleon roots are R, the places L, electron and neutrino roots L, opposites of places R
+OK   1 no helicity that adds: two L roots sum to an L root in 300 cases and to an R root in 900 (so no linear function is -1/2 on every L root); three L quark roots u_L u_L d_L of three colours sum to a root in 60 cases, always a proton root (hand R), the same root that u_L u_R d_R gives | {('p', 'R'): 60}
+   partner of a nucleon root a: roots x with the same Q, colourless, a - x a root; by (kind of x, hand of x, kind of a - x):
+     proton root: {('c', '0', 'n', 'R'): 1, ('p', 'R', 'mover', '0'): 6, ('place', 'L', 'nu', 'L'): 3}  (the same for each of the ten: True)
+     neutron root: {('mover', '0', 'n', 'R'): 6, ('n', 'R', 'mover', '0'): 6}  (the same for each of the ten: True)
+OK   1 a proton root (R) has exactly three L partners of its charge: the three places outside its slot, joined by a neutrino root (a Higgs-type direction); (place, proton root) has the charges of the positron (e^c, and the opposite of the electron root): 30 such pairs = the 30 mass triangles of CRY-1886
+OK   1 a neutron root has NO L partner: the neutral colourless roots that differ from it by a root are movers (grade 0), other neutron roots (R) and none of hand L | {('n', 'R'): 60, ('mover', '0'): 60}
+   S1 count: (100 L roots) x (2,1) + (100 R roots) x (1,2) = 400 states = 100 four-component particles with antiparticles; the 40 roots of grade 0 and the 8 Cartan directions carry no hand.
+
+== 2. S2: sl(2) IN THE COMMUTANT.  The standard model is in the still sl(5); what commutes with it in E8:
+OK   2 the roots at right angles to the six gluons, the changer and Y (s5) are exactly the 20 movers: the commutant of su(3) x su(2) x u(1) in E8 is the places' sl(5) (rank 4) plus Y and the Cartan directions
+   class    | J of the five places | J of the ten slots (nucleon roots; also d^c, L) | half-whole slots | J of the 24 (movers + 4) | roots with half-whole m (of 240)
+   [5]      | 2                    | 1 + 3                                          | 0 | 1 + 2 + 3 + 4                      | 0
+   [4, 1]   | 0 + 3/2              | 0 + 3/2 + 2                                    | 4 | 0 + 1 + 2 x 3/2 + 2 + 3            | 128
+   [3, 2]   | 1/2 + 1              | 0 + 1/2 + 1 + 3/2                              | 6 | 0 + 2 x 1/2 + 2 x 1 + 2 x 3/2 + 2  | 112
+   [3, 1, 1]| 2 x 0 + 1            | 0 + 3 x 1                                      | 0 | 4 x 0 + 5 x 1 + 2                  | 0
+   [2, 2, 1]| 0 + 2 x 1/2          | 3 x 0 + 2 x 1/2 + 1                            | 4 | 4 x 0 + 4 x 1/2 + 4 x 1            | 128
+   [2, 1, 1, 1]| 3 x 0 + 1/2          | 4 x 0 + 3 x 1/2                                | 6 | 9 x 0 + 6 x 1/2 + 1                | 112
+   [1, 1, 1, 1, 1]| 5 x 0                | 10 x 0                                         | 0 | 24 x 0                             | 0
+OK   2 only two kinds of set of roots get half-whole spin under an sl(2) of the commutant: the 128 of a D8 (one place left out: classes [4,1], [2,2,1]) or 112 roots = the (56, 2) of an E7 x sl(2) (classes [2,1,1,1]: the roots with an odd product with one mover; [3,2]: 112 as well); in neither are all 20 nucleon roots (8 and 12 of them) | [8, 8, 12, 12]
+OK   2 THEOREM (spin and statistics fail inside): for every J_z = diag(h), 2h whole, sum 0 (6561 scanned; by hand: the number t of half-whole h_k is even, and the half-whole slots are t (5 - t)), the number of the ten slots with half-whole m is 0, 6 or 4 and never 10; over the seven classes: {'[5]': 0, '[4, 1]': 4, '[3, 2]': 6, '[3, 1, 1]': 0, '[2, 2, 1]': 4, '[2, 1, 1, 1]': 6, '[1, 1, 1, 1, 1]': 0} | [0, 4, 6]
+OK   2 contents of the ten slots as predicted (P2): [5]: 1 + 3; [4,1]: 0 + 3/2 + 2; [3,2]: 0 + 1/2 + 1 + 3/2; [3,1,1]: 0 + 3 x 1; [2,2,1]: 3 x 0 + 2 x 1/2 + 1; [2,1,1,1]: 4 x 0 + 3 x 1/2
+   two commuting sl(2) (dimensions (2j1+1, 2j2+1)):
+     (2,1)+(1,2)+(1,1)  places: (1,1) + (1,2) + (2,1) | slots: 2 x (1,1) + (1,2) + (2,1) + (2,2) | the 24: 2 x (1,1) + 2 x (1,2) + (1,3) + 2 x (2,1) + 2 x (2,2) + (3,1)
+     (2,2)+(1,1)        places: (1,1) + (2,2) | slots: (1,3) + (2,2) + (3,1) | the 24: (1,1) + (1,3) + 2 x (2,2) + (3,1) + (3,3)
+     (3,1)+(1,2)        places: (1,2) + (3,1) | slots: (1,1) + (3,1) + (3,2) | the 24: (1,1) + (1,3) + (3,1) + 2 x (3,2) + (5,1)
+OK   2 the brief's line: under 5 = (2,1) + (1,2) + (1,1) the ten slots are (1,1) + (1,1) + (2,2) + (2,1) + (1,2): two scalars, a four-vector and two Weyl spinors (four of ten slots are spinors)
+
+== 3. S3: THE HALF-SPINOR FRAME.  D8(k0) = roots with (5/2) <x, P_k0> whole
+   k0 = 0: the 112 whole roots by kind: {'Q': 6, 'n': 6, 'X': 12, 'dbar': 18, 'gluon': 6, 'd^c': 18, 'place': 1, 'mover': 12, '-c': 1, 'p': 6, 'u^c': 3, 'ubar(u)': 3, 'e': 6, 'Qbar': 6, 'nu': 6, 'c': 1, '-place': 1}
+           the 128 half-whole roots by kind: {'d^c': 12, 'ubar(u)': 12, 'Qbar': 24, 'Q': 24, 'mover': 8, 'place': 4, 'e': 4, 'n': 4, 'u^c': 12, 'dbar': 12, 'nu': 4, 'p': 4, '-place': 4} | by hand: {'L': 60, 'R': 60, '0': 8}
+           J content of the 112 under the diagonal so(3) (with 8 zeros): 78 x 0 + 14 x 1 | under the two sl(2): 66 x (1,1) + (1,3) + 12 x (2,2) + (3,1)
+           sixteen (k0 = 0, j = 1): m under the first sl(2) ['1/2'], under the second ['0'], hands ['L']
+           sixteen (k0 = 0, j = 2): m under the first sl(2) ['-1/2'], under the second ['0'], hands ['L']
+           sixteen (k0 = 0, j = 3): m under the first sl(2) ['0'], under the second ['1/2'], hands ['L']
+           sixteen (k0 = 0, j = 4): m under the first sl(2) ['0'], under the second ['-1/2'], hands ['L']
+OK   3 for each of the five places k0: the roots with (5/2)<x, P_k0> whole are 112 of rank 8, each with products (+-2: 1, +-1: 24, 0: 62) inside the set (a D8: CRY-978's SO(10) x SU(4) with k0 left out); with so(4) in its SU(4), 4 = (2,1) + (1,2), ALL 128 others have m = +-1/2 under exactly one of the two sl(2) and all 112 whole m
+OK   3 nucleon roots in this frame: 8 of 20 are in the 128 (slot holds k0: the lepton doublets of the sixteens), 12 are in the 112 (Higgs-type, part of a (2,2) and two scalars): {(8, 12): 5}
+OK   3 the price: the four sixteens of one k0 are all of hand L (grade); two of them are the m = +1/2 and m = -1/2 states of ONE family under the first sl(2), the other two the same under the second: (16, (2,1)) + (16, (1,2)), one family and one mirror family; the four copies are spent on spin and the Lorentz hand is not the grade's hand
+
+== 4. CLUSTERS.  states of (Z, N) = Lambda^Z(10 slots) x Lambda^N(10 slots);  gl(5) weight o_k = slots holding place k
+   MEASURED (registry/data/iaea_ground_states.csv, column jp; isospin column where given):
+     n-1 1/2+   H-1 1/2+   H-2 1+   H-3 1/2+   He-3 1/2+   He-4 0+   Li-6 1+   Li-7 3/2-   Be-9 3/2-   B-10 3+   C-12 0+   N-14 1+   O-16 0+   O-17 5/2+
+   He-4: sl(5) irreps of T = 0 (highest weight less its last entry | Casimir | dimension | how many):
+      (2, 2, 2, 2, 0) | 56/5 | 15 | 1
+      (2, 1, 0, 0, 0) | 66/5 | 40 | 1
+      (3, 3, 1, 1, 0) | 116/5 | 210 | 1
+      (4, 2, 2, 0, 0) | 156/5 | 560 | 1
+OK   4 He-4 has no sl(5) singlet (2A = 8 boxes, not a multiple of 5); its T = 0 states (825) are four irreps, 15 + 40 + 210 + 560, once each; the one of LOWEST Casimir is the fifteen (2,2,2,2,0), the symmetric square of the places, and its five extreme weights are exactly the weights of the 30 closed fours (6 for each place left empty, among 21 sets of that weight; the irrep holds that weight once). PREDICTED WRONGLY: I had the ten (2,2,2,1,1) lowest; it is not among the T = 0 irreps
+   the fifteen that holds the closed fours, J content by class: {'[5]': '0 + 2 + 4', '[4, 1]': '0 + 1 + 3/2 + 3', '[3, 2]': '0 + 1/2 + 1 + 3/2 + 2', '[3, 1, 1]': '4 x 0 + 2 x 1 + 2', '[2, 2, 1]': '2 x 0 + 2 x 1/2 + 3 x 1', '[2, 1, 1, 1]': '6 x 0 + 3 x 1/2 + 1', '(2,1)+(1,2)+(1,1) with the swap, fifth place even': '0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+', '(2,1)+(1,2)+(1,1) with the swap, fifth place odd': '0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+', '(2,2)+(1,1): [3,1,1] with the vector odd': '4 x 0+ + 2 x 1- + 2+'}
+   singlets of sl(5) (PREDICTED WRONGLY for B-10: I expected one): B-10 (T = 0): 0;  A = 5 (T = 1/2): 0
+   n-1    measured 1/2+  T = |T_z| irreps: 1 kinds, 1 in all | lowest Casimir 36/5: (1, 1, 0, 0, 0) dim 10 x 1 | highest 36/5: (1, 1, 0, 0, 0) dim 10 x 1
+        [5]                                                  lowest: 1 + 3                                        miss | highest: 1 + 3 miss | anywhere: NO | every J of the right class: no
+        [4, 1]                                               lowest: 0 + 3/2 + 2                                  miss | highest: 0 + 3/2 + 2 miss | anywhere: NO | every J of the right class: no
+        [3, 2]                                               lowest: 0 + 1/2 + 1 + 3/2                            HIT | highest: 0 + 1/2 + 1 + 3/2 HIT | anywhere: yes | every J of the right class: no
+        [3, 1, 1]                                            lowest: 0 + 3 x 1                                    miss | highest: 0 + 3 x 1 miss | anywhere: NO | every J of the right class: no
+        [2, 2, 1]                                            lowest: 3 x 0 + 2 x 1/2 + 1                          HIT | highest: 3 x 0 + 2 x 1/2 + 1 HIT | anywhere: yes | every J of the right class: no
+        [2, 1, 1, 1]                                         lowest: 4 x 0 + 3 x 1/2                              HIT | highest: 4 x 0 + 3 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place even    lowest: 0- + 2 x 0+ + 1/2- + 1/2+ + 1-               HIT | highest: 0- + 2 x 0+ + 1/2- + 1/2+ + 1- HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place odd     lowest: 0- + 2 x 0+ + 1/2- + 1/2+ + 1-               HIT | highest: 0- + 2 x 0+ + 1/2- + 1/2+ + 1- HIT | anywhere: yes | every J of the right class: no
+        (2,2)+(1,1): [3,1,1] with the vector odd             lowest: 0+ + 2 x 1- + 1+                             miss | highest: 0+ + 2 x 1- + 1+ miss | anywhere: NO | every J of the right class: no
+   H-1    measured 1/2+  T = |T_z| irreps: 1 kinds, 1 in all | lowest Casimir 36/5: (1, 1, 0, 0, 0) dim 10 x 1 | highest 36/5: (1, 1, 0, 0, 0) dim 10 x 1
+        [5]                                                  lowest: 1 + 3                                        miss | highest: 1 + 3 miss | anywhere: NO | every J of the right class: no
+        [4, 1]                                               lowest: 0 + 3/2 + 2                                  miss | highest: 0 + 3/2 + 2 miss | anywhere: NO | every J of the right class: no
+        [3, 2]                                               lowest: 0 + 1/2 + 1 + 3/2                            HIT | highest: 0 + 1/2 + 1 + 3/2 HIT | anywhere: yes | every J of the right class: no
+        [3, 1, 1]                                            lowest: 0 + 3 x 1                                    miss | highest: 0 + 3 x 1 miss | anywhere: NO | every J of the right class: no
+        [2, 2, 1]                                            lowest: 3 x 0 + 2 x 1/2 + 1                          HIT | highest: 3 x 0 + 2 x 1/2 + 1 HIT | anywhere: yes | every J of the right class: no
+        [2, 1, 1, 1]                                         lowest: 4 x 0 + 3 x 1/2                              HIT | highest: 4 x 0 + 3 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place even    lowest: 0- + 2 x 0+ + 1/2- + 1/2+ + 1-               HIT | highest: 0- + 2 x 0+ + 1/2- + 1/2+ + 1- HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place odd     lowest: 0- + 2 x 0+ + 1/2- + 1/2+ + 1-               HIT | highest: 0- + 2 x 0+ + 1/2- + 1/2+ + 1- HIT | anywhere: yes | every J of the right class: no
+        (2,2)+(1,1): [3,1,1] with the vector odd             lowest: 0+ + 2 x 1- + 1+                             miss | highest: 0+ + 2 x 1- + 1+ miss | anywhere: NO | every J of the right class: no
+   H-2    measured 1+    T = |T_z| irreps: 2 kinds, 2 in all | lowest Casimir 24/5: (1, 1, 1, 1, 0) dim 5 x 1 | highest 84/5: (2, 2, 0, 0, 0) dim 50 x 1
+        [5]                                                  lowest: 2                                            miss | highest: 2 x 0 + 2 x 2 + 3 + 2 x 4 + 6 miss | anywhere: NO | every J of the right class: yes
+        [4, 1]                                               lowest: 0 + 3/2                                      miss | highest: 0 + 1/2 + 1 + 3/2 + 2 x 2 + 5/2 + 3 + 7/ HIT | anywhere: yes | every J of the right class: no
+        [3, 2]                                               lowest: 1/2 + 1                                      HIT | highest: 2 x 0 + 2 x 1/2 + 3 x 1 + 3 x 3/2 + 2 x  HIT | anywhere: yes | every J of the right class: no
+        [3, 1, 1]                                            lowest: 2 x 0 + 1                                    HIT | highest: 5 x 0 + 5 x 1 + 6 x 2 HIT | anywhere: yes | every J of the right class: yes
+        [2, 2, 1]                                            lowest: 0 + 2 x 1/2                                  miss | highest: 7 x 0 + 6 x 1/2 + 6 x 1 + 2 x 3/2 + 2 HIT | anywhere: yes | every J of the right class: no
+        [2, 1, 1, 1]                                         lowest: 3 x 0 + 1/2                                  miss | highest: 10 x 0 + 11 x 1/2 + 6 x 1 HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place even    lowest: 0+ + 1/2- + 1/2+                             miss | highest: 3 x 0- + 4 x 0+ + 3 x 1/2- + 3 x 1/2+ +  HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place odd     lowest: 0+ + 1/2- + 1/2+                             miss | highest: 3 x 0- + 4 x 0+ + 3 x 1/2- + 3 x 1/2+ +  HIT | anywhere: yes | every J of the right class: no
+        (2,2)+(1,1): [3,1,1] with the vector odd             lowest: 2 x 0- + 1+                                  HIT | highest: 5 x 0+ + 4 x 1- + 1+ + 2 x 2- + 4 x 2+ HIT | anywhere: yes | every J of the right class: yes
+   H-3    measured 1/2+  T = |T_z| irreps: 3 kinds, 3 in all | lowest Casimir 24/5: (1, 0, 0, 0, 0) dim 5 x 1 | highest 114/5: (3, 2, 1, 0, 0) dim 280 x 1
+        [5]                                                  lowest: 2                                            miss | highest: 0 + 4 x 1 + 6 x 2 + 6 x 3 + 6 x 4 + 5 x  miss | anywhere: NO | every J of the right class: no
+        [4, 1]                                               lowest: 0 + 3/2                                      miss | highest: 0 + 4 x 1/2 + 5 x 1 + 5 x 3/2 + 7 x 2 +  HIT | anywhere: yes | every J of the right class: no
+        [3, 2]                                               lowest: 1/2 + 1                                      HIT | highest: 5 x 0 + 10 x 1/2 + 12 x 1 + 12 x 3/2 + 1 HIT | anywhere: yes | every J of the right class: no
+        [3, 1, 1]                                            lowest: 2 x 0 + 1                                    miss | highest: 12 x 0 + 29 x 1 + 25 x 2 + 8 x 3 miss | anywhere: NO | every J of the right class: no
+        [2, 2, 1]                                            lowest: 0 + 2 x 1/2                                  HIT | highest: 20 x 0 + 30 x 1/2 + 28 x 1 + 16 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        [2, 1, 1, 1]                                         lowest: 3 x 0 + 1/2                                  HIT | highest: 41 x 0 + 54 x 1/2 + 33 x 1 + 8 x 3/2 HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place even    lowest: 0+ + 1/2- + 1/2+                             HIT | highest: 10 x 0- + 10 x 0+ + 15 x 1/2- + 15 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place odd     lowest: 0- + 1/2- + 1/2+                             HIT | highest: 10 x 0- + 10 x 0+ + 15 x 1/2- + 15 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,2)+(1,1): [3,1,1] with the vector odd             lowest: 2 x 0+ + 1-                                  miss | highest: 4 x 0- + 8 x 0+ + 16 x 1- + 13 x 1+ + 12 miss | anywhere: NO | every J of the right class: no
+   He-3   measured 1/2+  T = |T_z| irreps: 3 kinds, 3 in all | lowest Casimir 24/5: (1, 0, 0, 0, 0) dim 5 x 1 | highest 114/5: (3, 2, 1, 0, 0) dim 280 x 1
+        [5]                                                  lowest: 2                                            miss | highest: 0 + 4 x 1 + 6 x 2 + 6 x 3 + 6 x 4 + 5 x  miss | anywhere: NO | every J of the right class: no
+        [4, 1]                                               lowest: 0 + 3/2                                      miss | highest: 0 + 4 x 1/2 + 5 x 1 + 5 x 3/2 + 7 x 2 +  HIT | anywhere: yes | every J of the right class: no
+        [3, 2]                                               lowest: 1/2 + 1                                      HIT | highest: 5 x 0 + 10 x 1/2 + 12 x 1 + 12 x 3/2 + 1 HIT | anywhere: yes | every J of the right class: no
+        [3, 1, 1]                                            lowest: 2 x 0 + 1                                    miss | highest: 12 x 0 + 29 x 1 + 25 x 2 + 8 x 3 miss | anywhere: NO | every J of the right class: no
+        [2, 2, 1]                                            lowest: 0 + 2 x 1/2                                  HIT | highest: 20 x 0 + 30 x 1/2 + 28 x 1 + 16 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        [2, 1, 1, 1]                                         lowest: 3 x 0 + 1/2                                  HIT | highest: 41 x 0 + 54 x 1/2 + 33 x 1 + 8 x 3/2 HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place even    lowest: 0+ + 1/2- + 1/2+                             HIT | highest: 10 x 0- + 10 x 0+ + 15 x 1/2- + 15 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place odd     lowest: 0- + 1/2- + 1/2+                             HIT | highest: 10 x 0- + 10 x 0+ + 15 x 1/2- + 15 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,2)+(1,1): [3,1,1] with the vector odd             lowest: 2 x 0+ + 1-                                  miss | highest: 4 x 0- + 8 x 0+ + 16 x 1- + 13 x 1+ + 12 miss | anywhere: NO | every J of the right class: no
+   He-4   measured 0+    T = |T_z| irreps: 4 kinds, 4 in all | lowest Casimir 56/5: (2, 2, 2, 2, 0) dim 15 x 1 | highest 156/5: (4, 2, 2, 0, 0) dim 560 x 1
+        [5]                                                  lowest: 0 + 2 + 4                                    HIT | highest: 4 x 0 + 3 x 1 + 10 x 2 + 7 x 3 + 11 x 4  HIT | anywhere: yes | every J of the right class: yes
+        [4, 1]                                               lowest: 0 + 1 + 3/2 + 3                              HIT | highest: 2 x 0 + 5 x 1/2 + 7 x 1 + 7 x 3/2 + 10 x HIT | anywhere: yes | every J of the right class: no
+        [3, 2]                                               lowest: 0 + 1/2 + 1 + 3/2 + 2                        HIT | highest: 7 x 0 + 13 x 1/2 + 17 x 1 + 18 x 3/2 + 1 HIT | anywhere: yes | every J of the right class: no
+        [3, 1, 1]                                            lowest: 4 x 0 + 2 x 1 + 2                            HIT | highest: 22 x 0 + 38 x 1 + 46 x 2 + 20 x 3 + 6 x  HIT | anywhere: yes | every J of the right class: yes
+        [2, 2, 1]                                            lowest: 2 x 0 + 2 x 1/2 + 3 x 1                      HIT | highest: 27 x 0 + 40 x 1/2 + 47 x 1 + 32 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        [2, 1, 1, 1]                                         lowest: 6 x 0 + 3 x 1/2 + 1                          HIT | highest: 60 x 0 + 84 x 1/2 + 66 x 1 + 26 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place even    lowest: 0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+          HIT | highest: 13 x 0- + 14 x 0+ + 20 x 1/2- + 20 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place odd     lowest: 0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+          HIT | highest: 13 x 0- + 14 x 0+ + 20 x 1/2- + 20 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,2)+(1,1): [3,1,1] with the vector odd             lowest: 4 x 0+ + 2 x 1- + 2+                         HIT | highest: 2 x 0- + 20 x 0+ + 26 x 1- + 12 x 1+ + 1 HIT | anywhere: yes | every J of the right class: yes
+   Li-6   measured 1+    T = |T_z| irreps: 9 kinds, 9 in all | lowest Casimir 56/5: (2, 0, 0, 0, 0) dim 15 x 1 | highest 216/5: (6, 2, 2, 2, 0) dim 875 x 1, (4, 4, 4, 0, 0) dim 490 x 1
+        [5]                                                  lowest: 0 + 2 + 4                                    miss | highest: 8 x 0 + 4 x 1 + 15 x 2 + 12 x 3 + 20 x 4 HIT | anywhere: yes | every J of the right class: yes
+        [4, 1]                                               lowest: 0 + 1 + 3/2 + 3                              HIT | highest: 7 x 0 + 6 x 1/2 + 11 x 1 + 15 x 3/2 + 16 HIT | anywhere: yes | every J of the right class: no
+        [3, 2]                                               lowest: 0 + 1/2 + 1 + 3/2 + 2                        HIT | highest: 12 x 0 + 19 x 1/2 + 27 x 1 + 32 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        [3, 1, 1]                                            lowest: 4 x 0 + 2 x 1 + 2                            HIT | highest: 50 x 0 + 75 x 1 + 80 x 2 + 49 x 3 + 31 x HIT | anywhere: yes | every J of the right class: yes
+        [2, 2, 1]                                            lowest: 2 x 0 + 2 x 1/2 + 3 x 1                      HIT | highest: 44 x 0 + 62 x 1/2 + 82 x 1 + 68 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        [2, 1, 1, 1]                                         lowest: 6 x 0 + 3 x 1/2 + 1                          HIT | highest: 125 x 0 + 155 x 1/2 + 129 x 1 + 80 x 3/2 HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place even    lowest: 0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+          HIT | highest: 21 x 0- + 23 x 0+ + 31 x 1/2- + 31 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place odd     lowest: 0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+          HIT | highest: 21 x 0- + 23 x 0+ + 31 x 1/2- + 31 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,2)+(1,1): [3,1,1] with the vector odd             lowest: 4 x 0+ + 2 x 1- + 2+                         miss | highest: 50 x 0+ + 58 x 1- + 17 x 1+ + 24 x 2- +  HIT | anywhere: yes | every J of the right class: yes
+   Li-7   measured 3/2-  T = |T_z| irreps: 16 kinds, 17 in all | lowest Casimir 64/5: (2, 1, 1, 0, 0) dim 45 x 1 | highest 234/5: (6, 1, 1, 1, 0) dim 560 x 1
+        [5]                                                  lowest: 2 x 1 + 2 + 2 x 3 + 4 + 5                    miss | highest: 0 + 3 x 1 + 4 x 2 + 6 x 3 + 6 x 4 + 6 x  miss | anywhere: NO | every J of the right class: no
+        [4, 1]                                               lowest: 0 + 1/2 + 1 + 2 x 3/2 + 2 x 2 + 5/2 + 3 + 7/ HIT | highest: 3 x 0 + 2 x 1/2 + 5 x 1 + 7 x 3/2 + 6 x  HIT | anywhere: yes | every J of the right class: no
+        [3, 2]                                               lowest: 2 x 0 + 3 x 1/2 + 3 x 1 + 3 x 3/2 + 2 x 2 +  HIT | highest: 4 x 0 + 7 x 1/2 + 10 x 1 + 12 x 3/2 + 12 HIT | anywhere: yes | every J of the right class: no
+        [3, 1, 1]                                            lowest: 3 x 0 + 9 x 1 + 3 x 2                        miss | highest: 24 x 0 + 39 x 1 + 27 x 2 + 18 x 3 + 10 x miss | anywhere: NO | every J of the right class: no
+        [2, 2, 1]                                            lowest: 6 x 0 + 8 x 1/2 + 5 x 1 + 2 x 3/2            HIT | highest: 12 x 0 + 20 x 1/2 + 28 x 1 + 26 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        [2, 1, 1, 1]                                         lowest: 12 x 0 + 12 x 1/2 + 3 x 1                    miss | highest: 63 x 0 + 66 x 1/2 + 45 x 1 + 28 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place even    lowest: 3 x 0- + 3 x 0+ + 4 x 1/2- + 4 x 1/2+ + 3 x  HIT | highest: 6 x 0- + 6 x 0+ + 10 x 1/2- + 10 x 1/2+  HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place odd     lowest: 3 x 0- + 3 x 0+ + 4 x 1/2- + 4 x 1/2+ + 3 x  HIT | highest: 6 x 0- + 6 x 0+ + 10 x 1/2- + 10 x 1/2+  HIT | anywhere: yes | every J of the right class: no
+        (2,2)+(1,1): [3,1,1] with the vector odd             lowest: 2 x 0- + 0+ + 4 x 1- + 5 x 1+ + 2 x 2- + 2+  miss | highest: 24 x 0- + 9 x 1- + 30 x 1+ + 21 x 2- + 6 miss | anywhere: NO | every J of the right class: no
+   Be-9   measured 3/2-  T = |T_z| irreps: 20 kinds, 23 in all | lowest Casimir 66/5: (2, 1, 0, 0, 0) dim 40 x 1 | highest 256/5: (6, 1, 1, 0, 0) dim 945 x 1
+        [5]                                                  lowest: 1 + 2 x 2 + 3 + 4 + 5                        miss | highest: 6 x 1 + 5 x 2 + 10 x 3 + 8 x 4 + 11 x 5  miss | anywhere: NO | every J of the right class: no
+        [4, 1]                                               lowest: 0 + 1/2 + 1 + 2 x 3/2 + 2 + 5/2 + 3 + 7/2    HIT | highest: 3 x 0 + 5 x 1/2 + 7 x 1 + 9 x 3/2 + 10 x HIT | anywhere: yes | every J of the right class: no
+        [3, 2]                                               lowest: 0 + 3 x 1/2 + 3 x 1 + 2 x 3/2 + 2 x 2 + 5/2  HIT | highest: 6 x 0 + 11 x 1/2 + 15 x 1 + 18 x 3/2 + 1 HIT | anywhere: yes | every J of the right class: no
+        [3, 1, 1]                                            lowest: 4 x 0 + 7 x 1 + 3 x 2                        miss | highest: 21 x 0 + 63 x 1 + 45 x 2 + 30 x 3 + 18 x miss | anywhere: NO | every J of the right class: no
+        [2, 2, 1]                                            lowest: 4 x 0 + 8 x 1/2 + 4 x 1 + 2 x 3/2            HIT | highest: 18 x 0 + 32 x 1/2 + 41 x 1 + 44 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        [2, 1, 1, 1]                                         lowest: 11 x 0 + 10 x 1/2 + 3 x 1                    miss | highest: 84 x 0 + 108 x 1/2 + 75 x 1 + 48 x 3/2 + HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place even    lowest: 2 x 0- + 2 x 0+ + 4 x 1/2- + 4 x 1/2+ + 2 x  HIT | highest: 9 x 0- + 9 x 0+ + 16 x 1/2- + 16 x 1/2+  HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place odd     lowest: 2 x 0- + 2 x 0+ + 4 x 1/2- + 4 x 1/2+ + 2 x  HIT | highest: 9 x 0- + 9 x 0+ + 16 x 1/2- + 16 x 1/2+  HIT | anywhere: yes | every J of the right class: no
+        (2,2)+(1,1): [3,1,1] with the vector odd             lowest: 4 x 0+ + 5 x 1- + 2 x 1+ + 2- + 2 x 2+       miss | highest: 12 x 0- + 9 x 0+ + 30 x 1- + 33 x 1+ + 2 miss | anywhere: NO | every J of the right class: no
+   B-10   measured 3+    T = |T_z| irreps: 15 kinds, 16 in all | lowest Casimir 16: (2, 2, 1, 0, 0) dim 75 x 1 | highest 52: (6, 2, 2, 0, 0) dim 2250 x 1, (6, 6, 4, 4, 0) dim 2250 x 1
+        [5]                                                  lowest: 0 + 1 + 3 x 2 + 2 x 3 + 2 x 4 + 5 + 6        HIT | highest: 14 x 0 + 14 x 1 + 38 x 2 + 34 x 3 + 50 x HIT | anywhere: yes | every J of the right class: yes
+        [4, 1]                                               lowest: 0 + 2 x 1/2 + 1 + 2 x 3/2 + 3 x 2 + 2 x 5/2  HIT | highest: 10 x 0 + 22 x 1/2 + 30 x 1 + 34 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        [3, 2]                                               lowest: 2 x 0 + 4 x 1/2 + 5 x 1 + 4 x 3/2 + 3 x 2 +  HIT | highest: 28 x 0 + 52 x 1/2 + 72 x 1 + 84 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        [3, 1, 1]                                            lowest: 5 x 0 + 10 x 1 + 8 x 2                       miss | highest: 102 x 0 + 198 x 1 + 252 x 2 + 160 x 3 +  HIT | anywhere: yes | every J of the right class: yes
+        [2, 2, 1]                                            lowest: 9 x 0 + 12 x 1/2 + 7 x 1 + 4 x 3/2 + 2       miss | highest: 94 x 0 + 160 x 1/2 + 214 x 1 + 208 x 3/2 HIT | anywhere: yes | every J of the right class: no
+        [2, 1, 1, 1]                                         lowest: 15 x 0 + 18 x 1/2 + 8 x 1                    miss | highest: 300 x 0 + 450 x 1/2 + 412 x 1 + 252 x 3/ HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place even    lowest: 4 x 0- + 5 x 0+ + 6 x 1/2- + 6 x 1/2+ + 4 x  miss | highest: 46 x 0- + 48 x 0+ + 80 x 1/2- + 80 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place odd     lowest: 5 x 0- + 4 x 0+ + 6 x 1/2- + 6 x 1/2+ + 3 x  miss | highest: 46 x 0- + 48 x 0+ + 80 x 1/2- + 80 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,2)+(1,1): [3,1,1] with the vector odd             lowest: 0- + 4 x 0+ + 6 x 1- + 4 x 1+ + 4 x 2- + 4 x miss | highest: 12 x 0- + 90 x 0+ + 132 x 1- + 66 x 1+ + HIT | anywhere: yes | every J of the right class: yes
+   C-12   measured 0+    T = |T_z| irreps: 14 kinds, 14 in all | lowest Casimir 84/5: (2, 2, 0, 0, 0) dim 50 x 1, (3, 2, 2, 2, 0) dim 70 x 1 | highest 264/5: (6, 6, 6, 6, 0) dim 210 x 1
+        [5]                                                  lowest: 3 x 0 + 1 + 4 x 2 + 3 x 3 + 4 x 4 + 5 + 2 x  HIT | highest: 2 x 0 + 2 x 2 + 3 + 3 x 4 + 5 + 3 x 6 +  HIT | anywhere: yes | every J of the right class: yes
+        [4, 1]                                               lowest: 2 x 0 + 2 x 1/2 + 3 x 1 + 4 x 3/2 + 3 x 2 +  HIT | highest: 2 x 0 + 2 x 1 + 3 x 3/2 + 2 + 2 x 5/2 +  HIT | anywhere: yes | every J of the right class: no
+        [3, 2]                                               lowest: 4 x 0 + 5 x 1/2 + 7 x 1 + 7 x 3/2 + 5 x 2 +  HIT | highest: 2 x 0 + 2 x 1/2 + 3 x 1 + 4 x 3/2 + 4 x  HIT | anywhere: yes | every J of the right class: no
+        [3, 1, 1]                                            lowest: 13 x 0 + 15 x 1 + 11 x 2 + 3                 HIT | highest: 16 x 0 + 12 x 1 + 9 x 2 + 6 x 3 + 4 x 4  HIT | anywhere: yes | every J of the right class: yes
+        [2, 2, 1]                                            lowest: 12 x 0 + 16 x 1/2 + 13 x 1 + 8 x 3/2 + 2     HIT | highest: 4 x 0 + 6 x 1/2 + 9 x 1 + 8 x 3/2 + 10 x HIT | anywhere: yes | every J of the right class: no
+        [2, 1, 1, 1]                                         lowest: 28 x 0 + 26 x 1/2 + 12 x 1 + 3/2             HIT | highest: 28 x 0 + 21 x 1/2 + 15 x 1 + 10 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place even    lowest: 6 x 0- + 6 x 0+ + 8 x 1/2- + 8 x 1/2+ + 6 x  HIT | highest: 2 x 0- + 2 x 0+ + 3 x 1/2- + 3 x 1/2+ +  HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place odd     lowest: 5 x 0- + 7 x 0+ + 8 x 1/2- + 8 x 1/2+ + 7 x  HIT | highest: 2 x 0- + 2 x 0+ + 3 x 1/2- + 3 x 1/2+ +  HIT | anywhere: yes | every J of the right class: no
+        (2,2)+(1,1): [3,1,1] with the vector odd             lowest: 13 x 0+ + 12 x 1- + 3 x 1+ + 3 x 2- + 8 x 2+ HIT | highest: 16 x 0+ + 12 x 1- + 9 x 2+ + 6 x 3- + 4  HIT | anywhere: yes | every J of the right class: yes
+   N-14   measured 1+    T = |T_z| irreps: 9 kinds, 9 in all | lowest Casimir 56/5: (2, 2, 2, 2, 0) dim 15 x 1 | highest 216/5: (6, 4, 4, 4, 0) dim 875 x 1, (4, 4, 0, 0, 0) dim 490 x 1
+        [5]                                                  lowest: 0 + 2 + 4                                    miss | highest: 8 x 0 + 4 x 1 + 15 x 2 + 12 x 3 + 20 x 4 HIT | anywhere: yes | every J of the right class: yes
+        [4, 1]                                               lowest: 0 + 1 + 3/2 + 3                              HIT | highest: 7 x 0 + 6 x 1/2 + 11 x 1 + 15 x 3/2 + 16 HIT | anywhere: yes | every J of the right class: no
+        [3, 2]                                               lowest: 0 + 1/2 + 1 + 3/2 + 2                        HIT | highest: 12 x 0 + 19 x 1/2 + 27 x 1 + 32 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        [3, 1, 1]                                            lowest: 4 x 0 + 2 x 1 + 2                            HIT | highest: 50 x 0 + 75 x 1 + 80 x 2 + 49 x 3 + 31 x HIT | anywhere: yes | every J of the right class: yes
+        [2, 2, 1]                                            lowest: 2 x 0 + 2 x 1/2 + 3 x 1                      HIT | highest: 44 x 0 + 62 x 1/2 + 82 x 1 + 68 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        [2, 1, 1, 1]                                         lowest: 6 x 0 + 3 x 1/2 + 1                          HIT | highest: 125 x 0 + 155 x 1/2 + 129 x 1 + 80 x 3/2 HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place even    lowest: 0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+          HIT | highest: 21 x 0- + 23 x 0+ + 31 x 1/2- + 31 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place odd     lowest: 0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+          HIT | highest: 21 x 0- + 23 x 0+ + 31 x 1/2- + 31 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,2)+(1,1): [3,1,1] with the vector odd             lowest: 4 x 0+ + 2 x 1- + 2+                         miss | highest: 50 x 0+ + 58 x 1- + 17 x 1+ + 24 x 2- +  HIT | anywhere: yes | every J of the right class: yes
+   O-16   measured 0+    T = |T_z| irreps: 4 kinds, 4 in all | lowest Casimir 56/5: (2, 0, 0, 0, 0) dim 15 x 1 | highest 156/5: (4, 4, 2, 2, 0) dim 560 x 1
+        [5]                                                  lowest: 0 + 2 + 4                                    HIT | highest: 4 x 0 + 3 x 1 + 10 x 2 + 7 x 3 + 11 x 4  HIT | anywhere: yes | every J of the right class: yes
+        [4, 1]                                               lowest: 0 + 1 + 3/2 + 3                              HIT | highest: 2 x 0 + 5 x 1/2 + 7 x 1 + 7 x 3/2 + 10 x HIT | anywhere: yes | every J of the right class: no
+        [3, 2]                                               lowest: 0 + 1/2 + 1 + 3/2 + 2                        HIT | highest: 7 x 0 + 13 x 1/2 + 17 x 1 + 18 x 3/2 + 1 HIT | anywhere: yes | every J of the right class: no
+        [3, 1, 1]                                            lowest: 4 x 0 + 2 x 1 + 2                            HIT | highest: 22 x 0 + 38 x 1 + 46 x 2 + 20 x 3 + 6 x  HIT | anywhere: yes | every J of the right class: yes
+        [2, 2, 1]                                            lowest: 2 x 0 + 2 x 1/2 + 3 x 1                      HIT | highest: 27 x 0 + 40 x 1/2 + 47 x 1 + 32 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        [2, 1, 1, 1]                                         lowest: 6 x 0 + 3 x 1/2 + 1                          HIT | highest: 60 x 0 + 84 x 1/2 + 66 x 1 + 26 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place even    lowest: 0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+          HIT | highest: 13 x 0- + 14 x 0+ + 20 x 1/2- + 20 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place odd     lowest: 0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+          HIT | highest: 13 x 0- + 14 x 0+ + 20 x 1/2- + 20 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,2)+(1,1): [3,1,1] with the vector odd             lowest: 4 x 0+ + 2 x 1- + 2+                         HIT | highest: 2 x 0- + 20 x 0+ + 26 x 1- + 12 x 1+ + 1 HIT | anywhere: yes | every J of the right class: yes
+   O-17   measured 5/2+  T = |T_z| irreps: 3 kinds, 3 in all | lowest Casimir 24/5: (1, 1, 1, 1, 0) dim 5 x 1 | highest 114/5: (3, 3, 2, 1, 0) dim 280 x 1
+        [5]                                                  lowest: 2                                            miss | highest: 0 + 4 x 1 + 6 x 2 + 6 x 3 + 6 x 4 + 5 x  miss | anywhere: NO | every J of the right class: no
+        [4, 1]                                               lowest: 0 + 3/2                                      miss | highest: 0 + 4 x 1/2 + 5 x 1 + 5 x 3/2 + 7 x 2 +  HIT | anywhere: yes | every J of the right class: no
+        [3, 2]                                               lowest: 1/2 + 1                                      miss | highest: 5 x 0 + 10 x 1/2 + 12 x 1 + 12 x 3/2 + 1 HIT | anywhere: yes | every J of the right class: no
+        [3, 1, 1]                                            lowest: 2 x 0 + 1                                    miss | highest: 12 x 0 + 29 x 1 + 25 x 2 + 8 x 3 miss | anywhere: NO | every J of the right class: no
+        [2, 2, 1]                                            lowest: 0 + 2 x 1/2                                  miss | highest: 20 x 0 + 30 x 1/2 + 28 x 1 + 16 x 3/2 +  HIT | anywhere: yes | every J of the right class: no
+        [2, 1, 1, 1]                                         lowest: 3 x 0 + 1/2                                  miss | highest: 41 x 0 + 54 x 1/2 + 33 x 1 + 8 x 3/2 miss | anywhere: NO | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place even    lowest: 0+ + 1/2- + 1/2+                             miss | highest: 10 x 0- + 10 x 0+ + 15 x 1/2- + 15 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,1)+(1,2)+(1,1) with the swap, fifth place odd     lowest: 0+ + 1/2- + 1/2+                             miss | highest: 10 x 0- + 10 x 0+ + 15 x 1/2- + 15 x 1/2 HIT | anywhere: yes | every J of the right class: no
+        (2,2)+(1,1): [3,1,1] with the vector odd             lowest: 2 x 0- + 1+                                  miss | highest: 8 x 0- + 4 x 0+ + 13 x 1- + 16 x 1+ + 13 miss | anywhere: NO | every J of the right class: no
+
+   SCORE of S2 (14 nuclides; J alone for the first six classes, J and parity for the three with a swap):
+   class                                                | lowest Casimir: holds the measured J | is the only J | highest Casimir | anywhere in T = |T_z| | nuclides where every J has the right class | different J in the lowest irreps, mean | misses (lowest)
+   [5]                                                  |  4 |  0 |  6 |  6 |  7 | 3.1 | n-1 H-1 H-2 H-3 He-3 Li-6 Li-7 Be-9 N-14 O-17
+   [4, 1]                                               |  8 |  0 | 12 | 12 |  0 | 4.6 | n-1 H-1 H-2 H-3 He-3 O-17
+   [3, 2]                                               | 13 |  0 | 14 | 14 |  0 | 4.4 | O-17
+   [3, 1, 1]                                            |  6 |  0 |  7 |  7 |  7 | 2.6 | n-1 H-1 H-3 He-3 Li-7 Be-9 B-10 O-17
+   [2, 2, 1]                                            | 11 |  0 | 14 | 14 |  0 | 3.1 | H-2 B-10 O-17
+   [2, 1, 1, 1]                                         |  9 |  0 | 13 | 13 |  0 | 2.6 | H-2 Li-7 Be-9 B-10 O-17
+   (2,1)+(1,2)+(1,1) with the swap, fifth place even    | 11 |  0 | 14 | 14 |  0 | 5.7 | H-2 B-10 O-17
+   (2,1)+(1,2)+(1,1) with the swap, fifth place odd     | 11 |  0 | 14 | 14 |  0 | 5.7 | H-2 B-10 O-17
+   (2,2)+(1,1): [3,1,1] with the vector odd             |  4 |  0 |  7 |  7 |  7 | 3.5 | n-1 H-1 H-3 He-3 Li-6 Li-7 Be-9 B-10 N-14 O-17
+OK   4 no class of sl(2) in the commutant has the right class (whole for even A, half-whole for odd A) on every state of every nuclide; best count of nuclides with it: 7 of 14
+OK   4 no class gives the measured J as the only J of the lowest-Casimir irreps for ANY of the 14 (P5 said at most 3) | {'[5]': 0, '[4, 1]': 0, '[3, 2]': 0, '[3, 1, 1]': 0, '[2, 2, 1]': 0, '[2, 1, 1, 1]': 0, '(2,1)+(1,2)+(1,1) with the swap, fifth place even': 0, '(2,1)+(1,2)+(1,1) with the swap, fifth place odd': 0, '(2,2)+(1,1): [3,1,1] with the vector odd': 0}
+
+== 5. S1 WITH THE SLOTS CARRYING NO J: J = total spin.  Rule (fixed before): like pairs 0; the odd one 1/2; odd p with odd n, T = 0: 1; parity +
+   right class (whole / half-whole): 14 of 14 | J: 10 of 14 | J and parity: 10 of 14 | misses: Li-7 (rule 1/2+, measured 3/2-); Be-9 (rule 1/2+, measured 3/2-); B-10 (rule 1+, measured 3+); O-17 (rule 1/2+, measured 5/2+)
+OK   5 S1 x pairing: class 14 of 14 (forced once each nucleon root has spin 1/2); J and parity 10 of 14; the misses are Li-7, Be-9 (3/2-), B-10 (3+), O-17 (5/2+) (P6)
+   scalar slots under the classes with whole J only (where a spin put in from outside could add to an orbital J): [5]: 0, [3,1,1]: 1, [1^5]: 10
+
+== 6. THE PHOTON AND THE MULTIPOLES AS OPERATORS
+OK   6a Qdir, s5 and c have product 0 with all 20 movers: under EVERY so(3) in the commutant they are J = 0; on a cluster Qdir is diagonal (it counts Z = sum of Q). A Cartan direction of the still five is no J = 1 operator
+   J = 1 triples in the 24 of the places (the only one-body operators of E8 that turn a slot and keep the kind): [5]: 1, [4, 1]: 1, [3, 2]: 2, [3, 1, 1]: 5, [2, 2, 1]: 4, [2, 1, 1, 1]: 1, [1, 1, 1, 1, 1]: 0
+   J = 2 in the 24: [5]: 1, [4, 1]: 1, [3, 2]: 1, [3, 1, 1]: 1, [2, 2, 1]: 0, [2, 1, 1, 1]: 0, [1, 1, 1, 1, 1]: 0
+   every one of them is the same on a proton root and a neutron root of one slot (isoscalar): E8 itself holds no operator (T = 1) x (J = 1); it is a product, T3 times a mover.
+OK   6b the identity: Y = 1/2 on all 20 nucleon roots, so for every cluster and place  sum_a Q_a <a, P_k> = (1/2) n_k + sum_a T3_a <a, P_k>: charge-weighted position = half the TOTAL position (the s5/6 part: a generator of the places' sl(5) acting on the whole cluster) + an isovector (the c/2 part)
+OK   6b on the deuteron's 55 states of T = 0 (10 in one slot, 45 antisymmetric in the slots) the isovector part sum_a T3_a <a, P_k> has NO matrix element between any two (it maps T = 0 into T = 1): E1 between T = 0 states of N = Z rests on the total-position part alone, which is a generator of sl(5) and cannot leave an sl(5) irrep
+   mirror ratio of one nucleon outside a closed N = Z core, B(odd proton) / B(odd neutron) = ((e_s + e_v) / (e_s - e_v))^2 with e_s, e_v the two parts:
+     bare (e_s = e_v = 1/2):                      infinite
+     the two parts added as intensities:          1
+     parts weighted by |s5/6|^2 = 5/6, |c/2|^2 = 1/2 (GUIDE, k = 5/3):  16
+     measured F-17 / O-17, 1/2+ -> 5/2+:          10.314 (sims/run2181/out.txt, section A2c, from registry/data); it needs k = e_s/e_v = 1.904
+     textbook effective charges 3/2 and 1/2 (from memory; k = 2): 9
+OK   6c a like pair: Lambda^2 of the ten slots is ONE sl(5) irrep, (2,1,1,0,0) of dimension 45: nothing sl(5)-invariant splits its J = 0 from its J = 2 | {(2, 1, 1, 0, 0): 1}
+     like pair, [5]                                                  2 x 1 + 2 + 2 x 3 + 4 + 5
+     like pair, [4, 1]                                               0 + 1/2 + 1 + 2 x 3/2 + 2 x 2 + 5/2 + 3 + 7/2
+     like pair, [3, 2]                                               2 x 0 + 3 x 1/2 + 3 x 1 + 3 x 3/2 + 2 x 2 + 5/2
+     like pair, [3, 1, 1]                                            3 x 0 + 9 x 1 + 3 x 2
+     like pair, [2, 2, 1]                                            6 x 0 + 8 x 1/2 + 5 x 1 + 2 x 3/2
+     like pair, [2, 1, 1, 1]                                         12 x 0 + 12 x 1/2 + 3 x 1
+     like pair, (2,1)+(1,2)+(1,1) with the swap, fifth place even    3 x 0- + 3 x 0+ + 4 x 1/2- + 4 x 1/2+ + 3 x 1- + 2 x 1+ + 3/2- + 3/2+
+     like pair, (2,1)+(1,2)+(1,1) with the swap, fifth place odd     3 x 0- + 3 x 0+ + 4 x 1/2- + 4 x 1/2+ + 3 x 1- + 2 x 1+ + 3/2- + 3/2+
+     like pair, (2,2)+(1,1): [3,1,1] with the vector odd             2 x 0- + 0+ + 4 x 1- + 5 x 1+ + 2 x 2- + 2+
+     like pairs on disjoint slots: 15 sets, weight (1,1,1,1,0): m = -h_e of the place left out; 3 sets for each place = the whole weight space (3) of the 45
+     J = 0 in the 45 by class: [5]: 0, [4, 1]: 1, [3, 2]: 2, [3, 1, 1]: 3, [2, 2, 1]: 6, [2, 1, 1,: 12
+
+== 7. THE 56.  C1: k0 left out, generations j (u, d) and j' (s); per colour six quark roots {u, d, s} x {L, R}
+   over the 60 (k0, j, j'): (multisets, distinct sums, sums that are roots, squared lengths, J = 3/2 multiplets, J = 1/2 multiplets, colour order irrelevant): count
+      (56, 50, 10, ((2, 10), (4, 22), (6, 2), (8, 16), (12, 6)), 10, 8, True) : 60
+   by content, hand read as helicity (n_R - n_L)/2: {'ddd': '3/2', 'dds': '1/2 + 3/2', 'ddu': '1/2 + 3/2', 'dss': '1/2 + 3/2', 'dsu': '2 x 1/2 + 3/2', 'duu': '1/2 + 3/2', 'sss': '3/2', 'ssu': '1/2 + 3/2', 'suu': '1/2 + 3/2', 'uuu': '3/2'}
+   uud (k0 = 0, j = 1):
+      d_L u_L u_L  helicity  -3/2   |v|^2=8, no two roots (three or more)
+      d_L u_L u_R  helicity  -1/2   ROOT place1
+      d_L u_R u_R  helicity   1/2   |v|^2=4, two roots in 7 ways
+      d_R u_L u_L  helicity  -1/2   |v|^2=4, two roots in 7 ways
+      d_R u_L u_R  helicity   1/2   ROOT p01
+      d_R u_R u_R  helicity   3/2   |v|^2=8, no two roots (three or more)
+OK   7 the 56 as a count: three quark roots of three colours drawn from six (three flavours x two hands) are 56 multisets, the sum does not depend on which colour carries which, and with the hand read as helicity the ten flavour contents give ten J = 3/2 and eight J = 1/2: 10 x 4 + 8 x 2 = 56, for all 60 conventions
+   distinct sums: 50 of 56; roots among the sums: 10; so the sums alone do not carry the 56
+OK   7 proton against Delta+: uud has 6 hand patterns = helicities (3/2, 1/2, 1/2, -1/2, -1/2, -3/2) = J 3/2 + J 1/2; at helicity +-3/2 (all R or all L) there is only the Delta; at +-1/2 there are two different vectors and the proton is one combination of the two patterns, the Delta+ the other: the vectors do not say which | {'duu': '1/2 + 3/2'}
+   mesons q + qbar' of one colour, 6 x 6 = 36; an antiquark has the opposite helicity of its hand:
+       ('flips the hand', 'helicity -1', 'root: e') 1
+       ('flips the hand', 'helicity -1', 'root: n') 2
+       ('flips the hand', 'helicity -1', 'root: p') 1
+       ('flips the hand', 'helicity -1', '|v|^2 = 4') 5
+       ('flips the hand', 'helicity 1', 'root: e') 1
+       ('flips the hand', 'helicity 1', 'root: nu') 2
+       ('flips the hand', 'helicity 1', 'root: p') 1
+       ('flips the hand', 'helicity 1', '|v|^2 = 4') 5
+       ('keeps the hand', 'helicity 0', 'root: -c') 1
+       ('keeps the hand', 'helicity 0', 'root: -place') 1
+       ('keeps the hand', 'helicity 0', 'root: c') 1
+       ('keeps the hand', 'helicity 0', 'root: mover') 4
+       ('keeps the hand', 'helicity 0', 'root: place') 1
+       ('keeps the hand', 'helicity 0', 'zero') 6
+       ('keeps the hand', 'helicity 0', '|v|^2 = 4') 4
+OK   7 mesons: 9 flavour pairs x 4 hand patterns = 36 = 9 x (J = 0 + J = 1): the sums that keep the hand have helicity 0 (pion and the rho's middle state), those that flip it have helicity +-1 (rho only). So run 2177's split (32 joining roots keep the hand, 40 doublet roots flip it) is helicity 0 against +-1
+
+== 8. S1 COUNTS (the put-in: a state = a root x a two-component spinor of E12's C^4, the root's hand its chirality)
+   nucleon roots: 20 (all R) x 2 spin states = 40 single-nucleon states in one E8: 20 protons and 20 neutrons (GUIDE: N = Z = 20).
+   their L partners: proton root -> 3 places; neutron root -> none of hand L (movers, grade 0).
+
+checks: 27, failing: 0 []

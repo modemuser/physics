@@ -1,0 +1,78 @@
+{
+ "N1": {
+  "anticommute": 0.0,
+  "with_phase": {
+   "l": [
+    0.0,
+    2.0
+   ],
+   "il": [
+    0.0,
+    2.0
+   ],
+   "jl": [
+    2.0,
+    0.0
+   ],
+   "kl": [
+    2.0,
+    0.0
+   ]
+  }
+ },
+ "N2: flip along jl alone": {
+  "miss": {
+   "cos(a)(ccc+sss)": 0.9985323465191753,
+   "cos(a)(ccc-sss)": 1.0005150270950378,
+   "cos(a) ccc": 1.07165566210656,
+   "cos(a) sqrt(ccc^2+sss^2)": 0.999532929294582
+  },
+  "distinct": [
+   2
+  ]
+ },
+ "flip along kl alone": {
+  "miss": {
+   "cos(a)(ccc+sss)": 0.9287388462689369,
+   "cos(a)(ccc-sss)": 0.9315295440102951,
+   "cos(a) ccc": 1.3413053783468334,
+   "cos(a) sqrt(ccc^2+sss^2)": 0.9442850670254309
+  },
+  "distinct": [
+   2
+  ]
+ },
+ "N3: mass along l and flip along jl": {
+  "miss": {
+   "cos(a)(ccc+sss)": 1.2986598502612998,
+   "cos(a)(ccc-sss)": 1.2993867759053612,
+   "cos(a) ccc": 1.2990233124479376,
+   "cos(a) sqrt(ccc^2+sss^2)": 1.2990301765329852
+  },
+  "distinct": [
+   2
+  ]
+ },
+ "flips along il and jl": {
+  "miss": {
+   "cos(a)(ccc+sss)": 0.9353142422217982,
+   "cos(a)(ccc-sss)": 0.9336654151211292,
+   "cos(a) ccc": 1.241711212031577,
+   "cos(a) sqrt(ccc^2+sss^2)": 0.9360480934600239
+  },
+  "distinct": [
+   2
+  ]
+ },
+ "all four": {
+  "miss": {
+   "cos(a)(ccc+sss)": 1.0646413838805047,
+   "cos(a)(ccc-sss)": 1.062561146790512,
+   "cos(a) ccc": 1.080263250610728,
+   "cos(a) sqrt(ccc^2+sss^2)": 1.06051442976258
+  },
+  "distinct": [
+   2
+  ]
+ }
+}

@@ -1,0 +1,373 @@
+{
+ "k15": {
+  "p": 2,
+  "ord_a": 2,
+  "ord_b": 2,
+  "aba=bab": true,
+  "a b^-1": true,
+  "a^-1 b": true,
+  "a^-1 b^-1": true,
+  "order": 6,
+  "centre_order": 1,
+  "centre_cyclic": true,
+  "derived_order": 3,
+  "derived2_order": 1,
+  "derived_element_orders": {
+   "1": 1,
+   "3": 2
+  },
+  "element_orders": {
+   "1": 1,
+   "2": 3,
+   "3": 2
+  },
+  "class_a_size": 3,
+  "braiding_pairs_in_class_a": 6,
+  "braiding_pairs_generating_G": 6,
+  "B3/a^p order (coset enumeration)": 6,
+  "geometry": {
+   "dim_nontrivial_subspace": 2,
+   "dim_joint_fixed": 6,
+   "rank_a_minus_1": 1,
+   "commutant_dim_over_Q_on_U": 1,
+   "commutant_dim_over_Q_on_R8": 37,
+   "charpoly_a_on_U": "(x - 1)*(x + 1)",
+   "charpoly_b_on_U": "(x - 1)*(x + 1)"
+  }
+ },
+ "k10": {
+  "p": 3,
+  "ord_a": 3,
+  "ord_b": 3,
+  "aba=bab": true,
+  "a b^-1": false,
+  "a^-1 b": false,
+  "a^-1 b^-1": true,
+  "order": 24,
+  "centre_order": 2,
+  "centre_cyclic": true,
+  "derived_order": 8,
+  "derived2_order": 2,
+  "derived_element_orders": {
+   "1": 1,
+   "2": 1,
+   "4": 6
+  },
+  "element_orders": {
+   "1": 1,
+   "2": 1,
+   "3": 8,
+   "4": 6,
+   "6": 8
+  },
+  "class_a_size": 4,
+  "braiding_pairs_in_class_a": 12,
+  "braiding_pairs_generating_G": 12,
+  "B3/a^p order (coset enumeration)": 24,
+  "geometry": {
+   "dim_nontrivial_subspace": 4,
+   "dim_joint_fixed": 4,
+   "rank_a_minus_1": 2,
+   "commutant_dim_over_Q_on_U": 2,
+   "commutant_dim_over_Q_on_R8": 18,
+   "charpoly_a_on_U": "(x - 1)**2*(x**2 + x + 1)",
+   "charpoly_b_on_U": "(x - 1)**2*(x**2 + x + 1)"
+  },
+  "omega_in_commutant": true,
+  "a_complex_rank_a_minus_1": 1,
+  "so4_split": {
+   "ok": true,
+   "left_pm_count": 3,
+   "right_pm_count": 12,
+   "digits": true
+  },
+  "a_left_right_angles_deg": [
+   119.99999999999999,
+   120.00000000000001
+  ],
+  "b_left_right_angles_deg": [
+   119.99999999999999,
+   119.99999999999999
+  ]
+ },
+ "k6": {
+  "p": 5,
+  "ord_a": 5,
+  "ord_b": 5,
+  "aba=bab": true,
+  "a b^-1": false,
+  "a^-1 b": false,
+  "a^-1 b^-1": true,
+  "order": 600,
+  "centre_order": 10,
+  "centre_cyclic": true,
+  "derived_order": 120,
+  "derived2_order": 120,
+  "derived_element_orders": {
+   "1": 1,
+   "2": 1,
+   "3": 20,
+   "4": 30,
+   "5": 24,
+   "6": 20,
+   "10": 24
+  },
+  "element_orders": {
+   "1": 1,
+   "2": 1,
+   "3": 20,
+   "4": 30,
+   "5": 124,
+   "6": 20,
+   "10": 124,
+   "15": 80,
+   "20": 120,
+   "30": 80
+  },
+  "class_a_size": 12,
+  "braiding_pairs_in_class_a": 60,
+  "braiding_pairs_generating_G": 60,
+  "B3/a^p order (coset enumeration)": 600,
+  "geometry": {
+   "dim_nontrivial_subspace": 8,
+   "dim_joint_fixed": 0,
+   "rank_a_minus_1": 4,
+   "commutant_dim_over_Q_on_U": 4,
+   "commutant_dim_over_Q_on_R8": 4,
+   "charpoly_a_on_U": "(x - 1)**4*(x**4 + x**3 + x**2 + x + 1)",
+   "charpoly_b_on_U": "(x - 1)**4*(x**4 + x**3 + x**2 + x + 1)"
+  },
+  "icos": {
+   "D_orbits_on_roots": [
+    120,
+    120
+   ],
+   "G_orbits_on_roots": [
+    120,
+    120
+   ],
+   "stabiliser_order": 5,
+   "span_rank_D": 8,
+   "commutant_dim_D_sample": 8,
+   "z_char_poly": "(x**4 + x**3 + x**2 + x + 1)**2"
+  },
+  "a_decomposition_(ord z, ord d)": [
+   [
+    10,
+    10
+   ],
+   [
+    5,
+    5
+   ]
+  ],
+  "commutant_dim_G": 4
+ },
+ "nine_orders": {
+  "W^15,H^15": {
+   "order": 6,
+   "ord_comm": 3,
+   "commute": false,
+   "ord_WiHj": 3,
+   "braid_ab": true,
+   "braid_ab^-1": true,
+   "secs": 0.0
+  },
+  "W^15,H^10": {
+   "order": 6,
+   "ord_comm": 1,
+   "commute": true,
+   "ord_WiHj": 6,
+   "braid_ab": false,
+   "braid_ab^-1": false,
+   "secs": 0.0
+  },
+  "W^15,H^6": {
+   "order": 1920,
+   "ord_comm": 2,
+   "commute": false,
+   "ord_WiHj": 12,
+   "braid_ab": false,
+   "braid_ab^-1": false,
+   "secs": 0.0
+  },
+  "W^10,H^15": {
+   "order": 6,
+   "ord_comm": 1,
+   "commute": true,
+   "ord_WiHj": 6,
+   "braid_ab": false,
+   "braid_ab^-1": false,
+   "secs": 0.0
+  },
+  "W^10,H^10": {
+   "order": 24,
+   "ord_comm": 4,
+   "commute": false,
+   "ord_WiHj": 6,
+   "braid_ab": true,
+   "braid_ab^-1": false,
+   "secs": 0.0
+  },
+  "W^10,H^6": {
+   "order": 25920,
+   "ord_comm": 5,
+   "commute": false,
+   "ord_WiHj": 9,
+   "braid_ab": false,
+   "braid_ab^-1": false,
+   "secs": 0.0
+  },
+  "W^6,H^15": {
+   "order": 1920,
+   "ord_comm": 2,
+   "commute": false,
+   "ord_WiHj": 12,
+   "braid_ab": false,
+   "braid_ab^-1": false,
+   "secs": 0.0
+  },
+  "W^6,H^10": {
+   "order": 25920,
+   "ord_comm": 5,
+   "commute": false,
+   "ord_WiHj": 9,
+   "braid_ab": false,
+   "braid_ab^-1": false,
+   "secs": 0.0
+  },
+  "W^6,H^6": {
+   "order": 600,
+   "ord_comm": 10,
+   "commute": false,
+   "ord_WiHj": 30,
+   "braid_ab": true,
+   "braid_ab^-1": false,
+   "secs": 0.0
+  }
+ },
+ "k5": {
+  "order": 144,
+  "centre": 2,
+  "derived": 24,
+  "derived2": 2,
+  "A_inter_B": 1,
+  "element_orders": {
+   "1": 1,
+   "2": 7,
+   "3": 26,
+   "4": 24,
+   "6": 74,
+   "12": 12
+  },
+  "A_normal_in_G": true,
+  "B_normal_in_G": true,
+  "normal_closure_of_A_order": 6,
+  "normal_closure_of_B_order": 24,
+  "abelianisation_order": 6
+ },
+ "item5_60_conjugators_give_H": true,
+ "centraliser_order": 60,
+ "item5_random": {
+  "k15_braid_ab": 1192,
+  "k15_braid_ab^-1": 1192,
+  "k15_braid_a^-1b": 1192,
+  "k15_commute": 1342,
+  "k15_braid_any": 1158,
+  "k10_braid_ab": 381,
+  "k10_braid_ab^-1": 372,
+  "k10_braid_a^-1b": 372,
+  "k10_commute": 280,
+  "k10_braid_any": 749,
+  "k6_braid_ab": 6,
+  "k6_braid_ab^-1": 3,
+  "k6_braid_a^-1b": 3,
+  "k6_commute": 0,
+  "k6_braid_any": 9,
+  "pair_hist": {
+   "-1": 276,
+   "0": 1308,
+   "1": 882,
+   "2": 34
+  },
+  "all3_braid_any": 2,
+  "n": 2500
+ },
+ "item5_pair_vs_braid15_10_6": {
+  "(-1, (True, False, False))": 195,
+  "(-1, (True, False, True))": 1,
+  "(-1, (True, True, False))": 79,
+  "(-1, (True, True, True))": 1,
+  "(0, (False, False, False))": 927,
+  "(0, (False, False, True))": 3,
+  "(0, (False, True, False))": 378,
+  "(1, (True, False, False))": 606,
+  "(1, (True, False, True))": 3,
+  "(1, (True, True, False))": 272,
+  "(1, (True, True, True))": 1,
+  "(2, (False, False, False))": 16,
+  "(2, (False, True, False))": 18
+ },
+ "item5_reflection_conjugates": {
+  "k15_braid_ab": 120,
+  "k15_braid_ab^-1": 120,
+  "k15_braid_a^-1b": 120,
+  "k15_commute": 64,
+  "k15_braid_any": 56,
+  "k10_braid_ab": 36,
+  "k10_braid_ab^-1": 84,
+  "k10_braid_a^-1b": 84,
+  "k10_commute": 39,
+  "k10_braid_any": 81,
+  "k6_braid_ab": 10,
+  "k6_braid_ab^-1": 0,
+  "k6_braid_a^-1b": 0,
+  "k6_commute": 10,
+  "k6_braid_any": 0,
+  "pair_hist": {
+   "-2": 1,
+   "1": 56,
+   "2": 63
+  },
+  "all3_braid_any": 0,
+  "n": 120
+ },
+ "item5_H": {
+  "15": [
+   true,
+   true,
+   true,
+   false
+  ],
+  "10": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "6": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "pair": 1
+ },
+ "item5_big_sample": {
+  "n": 60000,
+  "flags": {
+   "(False, False, False)": 28159,
+   "(True, False, False)": 22642,
+   "(True, True, False)": 4261,
+   "(False, True, False)": 4869,
+   "(True, False, True)": 30,
+   "(False, True, True)": 6,
+   "(False, False, True)": 26,
+   "(True, True, True)": 7
+  },
+  "triple_orders": {
+   "((6, 24, 600), 1)": 5,
+   "((6, 12, 60), 1)": 2
+  }
+ }
+}

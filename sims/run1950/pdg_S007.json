@@ -1,0 +1,49 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-12-05 13:01:52 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S007",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S007",
+  "description": "Number of Neutrino Types",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "S007NE",
+        "description": "Number of Light nu Types",
+        "pdg_values": [
+          {
+            "value": 2.9963,
+            "error_positive": 0.0074,
+            "error_negative": 0.0074,
+            "value_text": "2.996+-0.007",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S007NI",
+        "description": "Number of Light nu Types from Direct Measurement of Invisible Z Width",
+        "pdg_values": [
+          {
+            "value": 2.924311348253774,
+            "error_positive": 0.05292751590865721,
+            "error_negative": 0.05292751590865721,
+            "value_text": "2.92+-0.05",
+            "scale_factor": 1.163727,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S007N",
+        "description": "Effective Number of Light nu Types"
+      },
+      {
+        "pdgid": "S007NSW",
+        "description": "Number Coupling with Less Than Full Weak Strength"
+      }
+    ]
+  }
+}

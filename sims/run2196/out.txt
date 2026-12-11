@@ -1,0 +1,100 @@
+
+======== PART A: the square of a chronon, (|q|^2; q i conj q), against the Hopf / KS map
+q i conj q = [0, a**2 + b**2 - c**2 - d**2, 2*a*d + 2*b*c, -2*a*c + 2*b*d]
+  i-part  = a**2 + b**2 - c**2 - d**2  = |z1|^2 - |z2|^2 : True
+  j-part + i k-part = -2*I*a*c + 2*a*d + 2*b*c + 2*I*b*d ; equals -2 i z1 z2 : True
+  null: |x|^2 - |q|^4 = 0
+  phase-blind: q e^{i phi} i conj(q e^{i phi}) - q i conj q = [0, 0, 0, 0]
+  Hopf(psi = (z1, conj z2)) = (sx, sy, sz) = (2*a*c - 2*b*d, -2*a*d - 2*b*c, a**2 + b**2 - c**2 - d**2)
+  x_i = sz : True ; x_j = -sy : True ; x_k = -sx : True
+  under the phase: z1 conj z2 -> exp(2*I*phi)  ; z1 z2 -> 1
+  omega = (t + x_i)/2 : True  alpha = (t - x_i)/2 : True
+  u = omega - alpha = x_i / t (unit q): sin(latitude) of the Hopf image;  cos(latitude)^2 = (x_j^2 + x_k^2)/t^2 = 4 alpha omega : True
+  right j turn by phi changes x: True
+  right k turn by phi changes x: True
+  left turn: |x'|^2 = |a|^4 |x|^2 : True (a rotation of x times |a|^2)
+
+======== PART B1: the KS Laplacian identity
+  grad x_i . grad x_j = [[4*(a**2 + b**2 + c**2 + d**2), 0, 0], [0, 4*(a**2 + b**2 + c**2 + d**2), 0], [0, 0, 4*(a**2 + b**2 + c**2 + d**2)]]
+  = 4 |q|^2 delta_ij : True
+  Lap_4 x_i = [0, 0, 0]
+  => Lap_4 f(x(q)) = 4 |q|^2 (Lap_3 f)(x(q)) for every f (chain rule; proven by hand from the two lines)
+  fibre generator q i = (-b, a, d, -c) ; annihilates every f(x(q)): True
+
+======== PART B2/B6: hydrogen states as 4D oscillator states (m = k = hbar = 1, a_B = 1)
+  1s: hydrogen eq. (E = -1/2) True; 4D oscillator eq. with W^2 = -8E = 4, eigenvalue 4k: True; shell N = 4k/W - 2 = 0 (2(n-1) = 0)
+  2s: hydrogen eq. (E = -1/8) True; 4D oscillator eq. with W^2 = -8E = 1, eigenvalue 4k: True; shell N = 4k/W - 2 = 2 (2(n-1) = 2)
+  2p_x: hydrogen eq. (E = -1/8) True; 4D oscillator eq. with W^2 = -8E = 1, eigenvalue 4k: True; shell N = 4k/W - 2 = 2 (2(n-1) = 2)
+  3s: hydrogen eq. (E = -1/18) True; 4D oscillator eq. with W^2 = -8E = 4/9, eigenvalue 4k: True; shell N = 4k/W - 2 = 4 (2(n-1) = 4)
+  3p_y: hydrogen eq. (E = -1/18) True; 4D oscillator eq. with W^2 = -8E = 4/9, eigenvalue 4k: True; shell N = 4k/W - 2 = 4 (2(n-1) = 4)
+  3d_xy: hydrogen eq. (E = -1/18) True; 4D oscillator eq. with W^2 = -8E = 4/9, eigenvalue 4k: True; shell N = 4k/W - 2 = 4 (2(n-1) = 4)
+  4f_xyz: hydrogen eq. (E = -1/32) True; 4D oscillator eq. with W^2 = -8E = 1/4, eigenvalue 4k: True; shell N = 4k/W - 2 = 6 (2(n-1) = 6)
+  energy map: W (N+2) = 4k, W^2 = -8E/m  =>  E = -2*k**2*m/(N + 2)**2 ; at N = 2(n-1): -k**2*m/(2*n**2)
+
+======== PART B3/B4/B5: counting the 4D shells
+  N | C(N+3,3) | Q=0 states (N_a = N_b) | n^2 | point-SO(4) content | m_R=0 slice as SU(2)_L spins
+   0 |    1 |   1 |   1 | [('0', '0', 1)] | l = ['0']
+   1 |    4 |   0 |   0 | [('1/2', '1/2', 1)] | l = -
+   2 |   10 |   4 |   4 | [('1', '1', 1), ('0', '0', 1)] | l = ['1', '0']
+   3 |   20 |   0 |   0 | [('3/2', '3/2', 1), ('1/2', '1/2', 1)] | l = -
+   4 |   35 |   9 |   9 | [('2', '2', 1), ('1', '1', 1), ('0', '0', 1)] | l = ['2', '1', '0']
+   5 |   56 |   0 |   0 | [('5/2', '5/2', 1), ('3/2', '3/2', 1), ('1/2', '1/2', 1)] | l = -
+   6 |   84 |  16 |  16 | [('3', '3', 1), ('2', '2', 1), ('1', '1', 1), ('0', '0', 1)] | l = ['3', '2', '1', '0']
+   7 |  120 |   0 |   0 | [('7/2', '7/2', 1), ('5/2', '5/2', 1), ('3/2', '3/2', 1), ('1/2', '1/2', 1)] | l = -
+   8 |  165 |  25 |  25 | [('4', '4', 1), ('3', '3', 1), ('2', '2', 1), ('1', '1', 1), ('0', '0', 1)] | l = ['4', '3', '2', '1', '0']
+   9 |  220 |   0 |   0 | [('9/2', '9/2', 1), ('7/2', '7/2', 1), ('5/2', '5/2', 1), ('3/2', '3/2', 1), ('1/2', '1/2', 1)] | l = -
+  10 |  286 |  36 |  36 | [('5', '5', 1), ('4', '4', 1), ('3', '3', 1), ('2', '2', 1), ('1', '1', 1), ('0', '0', 1)] | l = ['5', '4', '3', '2', '1', '0']
+  CRY-1986's 248 under the four's so(4), m_R = 0 slice: (1,0): 3, (0,1): 1, 12 (1/2,1/2): 0, 32 (1/2,0): 64, 32 (0,1/2): 0, 66 (0,0): 66; of these only (j,j) are functions on R^4: 66 states, all N = 0 (n = 1).
+
+======== PART C: oscillator closures and Kepler shells
+  3D oscillator shells (spin 2): [2, 6, 12, 20, 30, 42, 56, 72, 90, 110]
+  cumulative: [2, 8, 20, 40, 70, 112, 168, 240, 330, 440]
+  2 C(N+3,3): [2, 8, 20, 40, 70, 112, 168, 240, 330, 440]  equal: True
+  2 (n^2 + (n-2)^2 + ...), n = N+1: [2, 8, 20, 40, 70, 112, 168, 240, 330, 440]  equal: True
+  hydrogen cumulative 2 sum n^2: [2, 10, 28, 60, 110, 182, 280, 408]
+  common values of the two sequences up to 10^4: [2]
+  4D shell N=2(n-1) holds n^2 hydrogen states out of C(2n+1,3): [(1, 1, 1), (2, 4, 10), (3, 9, 35), (4, 16, 84), (5, 25, 165), (6, 36, 286)]
+  nuclear (2, 8, 20, 28, 50, 82, 126) vs oscillator (2, 8, 20, 40, 70, 112, 168): the spin-orbit series departs from 28 on (textbook, from memory)
+
+======== PART D1: the 16 oscillator bilinears as sp(8,R); real form
+  number of generators: 16 ['aa00+', 'bb00+', 'ab00+', 'ab00-', 'aa01+', 'aa01-', 'bb01+', 'bb01-', 'ab01+', 'ab01-', 'ab10+', 'ab10-', 'aa11+', 'bb11+', 'ab11+', 'ab11-']
+  rank of the 16 (over C): 16
+  closes under commutators: True
+  Q central: True
+  dimension of the derived algebra [g, g]: 15
+  trace form real: True
+  trace form on the 16: 8 positive (noncompact), 8 negative (compact), 0 zero; eigenvalues {-8: 4, 4: 8, -4: 4}
+  Q's direction is in the 16; removing the centre (one compact direction) leaves compact 7, noncompact 8 if the line above reads 8 / 8 -> so(4,2) = su(2,2)
+
+======== PART D2: the ladder on Q = 0 Fock states
+  n = 1: 1 states (n^2 = 1), 2 m_a range 0..0 -> (j, j) with j = 0; raisers a_i^dag b_j^dag reach all 1 from the vacuum: monomials a^alpha b^beta, |alpha| = |beta| = 0
+  n = 2: 4 states (n^2 = 4), 2 m_a range -1..1 -> (j, j) with j = 1/2; raisers a_i^dag b_j^dag reach all 4 from the vacuum: monomials a^alpha b^beta, |alpha| = |beta| = 1
+  n = 3: 9 states (n^2 = 9), 2 m_a range -2..2 -> (j, j) with j = 1; raisers a_i^dag b_j^dag reach all 9 from the vacuum: monomials a^alpha b^beta, |alpha| = |beta| = 2
+  n = 4: 16 states (n^2 = 16), 2 m_a range -3..3 -> (j, j) with j = 3/2; raisers a_i^dag b_j^dag reach all 16 from the vacuum: monomials a^alpha b^beta, |alpha| = |beta| = 3
+  n = 5: 25 states (n^2 = 25), 2 m_a range -4..4 -> (j, j) with j = 2; raisers a_i^dag b_j^dag reach all 25 from the vacuum: monomials a^alpha b^beta, |alpha| = |beta| = 4
+  raisers a_i^dag b_j^dag: 2 m_a = +-1, 2 m_b = +-1 -> (1/2, 1/2) of hydrogen's SO(4); Q-charge 0; N -> N + 2
+
+======== PART D3/D4: so(4) + a conjugate pair of copies + H_b inside E8 (so(16) coordinates)
+  b = 2: roots in span(e0, e1, e2): 12 (so(4): 4, V_(b,+): 4, V_(b,-): 4); closed in E8: True; dim = 12 + 3 Cartan = 15; Cartan matrix [[2, -1, -1], [-1, 2, 0], [-1, 0, 2]] (D3 = A3 = sl(4))
+    theta = exp(i pi ad h_v), v = e2 + e3 (a root): fixed dim in E8 = 136 (e7 + su(2) = 136?), on the D3: compact 7, noncompact 8 -> so(p,q) with p(p-1)/2 + q(q-1)/2 = 7
+  b = 5: roots in span(e0, e1, e5): 12 (so(4): 4, V_(b,+): 4, V_(b,-): 4); closed in E8: True; dim = 12 + 3 Cartan = 15; Cartan matrix [[2, -1, -1], [-1, 2, 0], [-1, 0, 2]] (D3 = A3 = sl(4))
+    theta = exp(i pi ad h_v), v = e5 + e3 (a root): fixed dim in E8 = 136 (e7 + su(2) = 136?), on the D3: compact 7, noncompact 8 -> so(p,q) with p(p-1)/2 + q(q-1)/2 = 7
+    so(6,0) compact dim 15;    so(5,1) compact dim 10;    so(4,2) compact dim 7;    so(3,3) compact dim 6;    so(2,4) compact dim 7;    so(1,5) compact dim 10;    so(0,6) compact dim 15;
+  six such D3 (b = 2..7); the 12 copies of CRY-1986 are the 6 conjugate pairs; so(4,2) under so(4)+so(2): (1,0)+(0,1)+(0,0) + (1/2,1/2)_{+1} + (1/2,1/2)_{-1}: the two copies are the ladder (raise / lower).
+
+======== PART D5: the complement of E8 in E_n, n = 10..14
+  E10: det(E_n) = -1; complement M rank 2, Gram [[0, -1], [-1, 2]], det -1, signature (1,1)
+  E11: det(E_n) = -2; complement M rank 3, Gram [[0, -1, 0], [-1, 2, -1], [0, -1, 2]], det -2, signature (2,1)
+    U found: x = [-1, -1, -1], y = [1, 0, 0]; complement of U: Gram [[2]], det 2 (A_1 has det 2)
+  E12: det(E_n) = -3; complement M rank 4, Gram [[0, -1, 0, 0], [-1, 2, -1, 0], [0, -1, 2, -1], [0, 0, -1, 2]], det -3, signature (3,1)
+    U found: x = [-2, -1, -2, -1], y = [1, 0, 0, 0]; complement of U: Gram [[6, -3], [-3, 2]], det 3 (A_2 has det 3)
+  E13: det(E_n) = -4; complement M rank 5, Gram [[0, -1, 0, 0, 0], [-1, 2, -1, 0, 0], [0, -1, 2, -1, 0], [0, 0, -1, 2, -1], [0, 0, 0, -1, 2]], det -4, signature (4,1)
+    U found: x = [-2, -2, -1, -2, -1], y = [1, 1, 0, 0, 0]; complement of U: Gram [[4, 4, -2], [4, 6, -3], [-2, -3, 2]], det 4 (A_3 has det 4)
+  E14: det(E_n) = -5; complement M rank 6, Gram [[0, -1, 0, 0, 0, 0], [-1, 2, -1, 0, 0, 0], [0, -1, 2, -1, 0, 0], [0, 0, -1, 2, -1, 0], [0, 0, 0, -1, 2, -1], [0, 0, 0, 0, -1, 2]], det -5, signature (5,1)
+    U found: x = [-2, -2, -2, -1, -2, -1], y = [1, 1, 1, 0, 0, 0]; complement of U: Gram [[4, -1, 4, -2], [-1, 2, 0, 0], [4, 0, 6, -3], [-2, 0, -3, 2]], det 5 (A_4 has det 5)
+  signature of E_n's complement of E8 is (n-9, 1): one negative direction at every storey; (4,2) never.
+
+======== PART D6: the commutant of the D3 and an involution that keeps it compact
+  roots: D3 12, commutant D5 40 (so(10), dim 45), mixed integer 60 (= (6,10) = 60), spinor 128 (= (4,16) + (4bar,16bar) = 128); 15 + 45 + 60 + 128 = 248
+  h = [0, 0, 1, 1, 0, 0, 0, 0]: fixed dim 136 -> E8(-24): e7 + su(2); D3 compact part 7 (7 -> so(4,2)); D5 compact part 29 (45 -> so(10) compact, 29 -> so(8,2), 36 -> so(9,1))
+  h = [0, 0, 1, 1, 1, 1, 1, 1]: fixed dim 136 -> E8(-24): e7 + su(2); D3 compact part 7 (7 -> so(4,2)); D5 compact part 45 (45 -> so(10) compact, 29 -> so(8,2), 36 -> so(9,1))

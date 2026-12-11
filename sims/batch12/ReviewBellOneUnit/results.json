@@ -1,0 +1,52 @@
+{
+  "num_rings": 23,
+  "max_res_J_vs_JW_x_C_all_23_rings": 1.3877787807814457e-15,
+  "two_rings_check": [
+    {
+      "ring": 2,
+      "L": 10,
+      "res_J_vs_JW_x_C": 8.326672684688674e-16,
+      "undefined_dims": 16,
+      "expected_undef": 16
+    },
+    {
+      "ring": 8,
+      "L": 5,
+      "res_J_vs_JW_x_C": 8.326672684688674e-16,
+      "undefined_dims": 8,
+      "expected_undef": 8
+    }
+  ],
+  "pair_one_sign_lt_pi_checks": [
+    {
+      "ring": 8,
+      "L": 5,
+      "q": [
+        0.05,
+        0.020000000000000004,
+        -0.015
+      ],
+      "dim_Pid_lt_pi": 319.999999999995,
+      "res_Jtot_minus_J1_on_Pid_lt_pi": 1.5941337751270004e-11
+    },
+    {
+      "ring": 2,
+      "L": 10,
+      "q": [
+        0.05,
+        0.020000000000000004,
+        -0.015
+      ],
+      "dim_Pid_lt_pi": 1559.9999999755883,
+      "res_Jtot_minus_J1_on_Pid_lt_pi": 7.765019004887745e-12
+    }
+  ],
+  "constants": {
+    "6sqrt2": 8.485281374238571,
+    "3sqrt2": 4.242640687119286,
+    "4sqrt3": 6.928203230275509,
+    "4+2sqrt2": 6.82842712474619,
+    "2sqrt2": 2.8284271247461903
+  },
+  "light_band_pauli_res": 1.6653345369377348e-15
+}

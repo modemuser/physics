@@ -1,0 +1,222 @@
+{
+  "ord4_A3": [
+    {
+      "copy_map": [
+        4,
+        1,
+        2,
+        3
+      ],
+      "is_coxeter": true,
+      "orders": [
+        [
+          7,
+          8,
+          0
+        ]
+      ],
+      "gram_row0": [
+        30,
+        24,
+        22,
+        24
+      ],
+      "rank": 4,
+      "nfix": 40
+    },
+    {
+      "copy_map": [
+        3,
+        1,
+        4,
+        2
+      ],
+      "is_coxeter": true,
+      "orders": [
+        [
+          0,
+          7,
+          8
+        ],
+        [
+          7,
+          0,
+          8
+        ]
+      ],
+      "gram_row0": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "rank": 3,
+      "nfix": 40
+    },
+    {
+      "copy_map": [
+        2,
+        4,
+        1,
+        3
+      ],
+      "is_coxeter": true,
+      "orders": [
+        [
+          8,
+          0,
+          7
+        ],
+        [
+          8,
+          7,
+          0
+        ]
+      ],
+      "gram_row0": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "rank": 3,
+      "nfix": 40
+    },
+    {
+      "copy_map": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "is_coxeter": true,
+      "orders": [
+        [
+          0,
+          8,
+          7
+        ]
+      ],
+      "gram_row0": [
+        30,
+        24,
+        22,
+        24
+      ],
+      "rank": 4,
+      "nfix": 40
+    },
+    {
+      "copy_map": [
+        4,
+        3,
+        1,
+        2
+      ],
+      "is_coxeter": false,
+      "orders": [],
+      "gram_row0": [
+        30,
+        21,
+        28,
+        21
+      ],
+      "rank": 4,
+      "nfix": 40
+    },
+    {
+      "copy_map": [
+        3,
+        4,
+        2,
+        1
+      ],
+      "is_coxeter": false,
+      "orders": [],
+      "gram_row0": [
+        30,
+        21,
+        28,
+        21
+      ],
+      "rank": 4,
+      "nfix": 40
+    }
+  ],
+  "rel_780_256": {
+    "(0, 8, 7)": 64,
+    "(7, 0, 8)": 64,
+    "(8, 7, 0)": 64,
+    "(7, 8, 0)": 64
+  },
+  "d6_order": 23040,
+  "centralizer_order": 92160,
+  "centralizer_ord4_count": 18240,
+  "d6_ord4_count": 4560,
+  "keeps_labels_count": 6,
+  "ladder_count": 6,
+  "keeps_labels_and_ladder": 6,
+  "keeps_labels_and_ladder_rank4": 4,
+  "keeps_labels_profiles": [
+    {
+      "h": "1",
+      "sct": "((1, 1), (1, 1), (4, 1))",
+      "evals": [
+        5,
+        1,
+        1
+      ],
+      "gram": [
+        30,
+        21,
+        28,
+        21
+      ],
+      "rank": 4,
+      "nfix": 40,
+      "keeps_labels": true,
+      "ladder": true,
+      "count": 2
+    },
+    {
+      "h": "1",
+      "sct": "((1, 1), (1, 1), (4, 1))",
+      "evals": [
+        5,
+        1,
+        1
+      ],
+      "gram": [
+        30,
+        24,
+        22,
+        24
+      ],
+      "rank": 4,
+      "nfix": 40,
+      "keeps_labels": true,
+      "ladder": true,
+      "count": 2
+    },
+    {
+      "h": "1",
+      "sct": "((1, 1), (1, 1), (4, 1))",
+      "evals": [
+        5,
+        1,
+        1
+      ],
+      "gram": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "rank": 3,
+      "nfix": 40,
+      "keeps_labels": true,
+      "ladder": true,
+      "count": 2
+    }
+  ]
+}

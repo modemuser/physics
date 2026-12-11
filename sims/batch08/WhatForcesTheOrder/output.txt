@@ -1,0 +1,62 @@
+1. Named orientations (bits A..H = (4,3),(3,1),(4,2),(4,5),(5,6),(6,7),(7,8),(8,9)):
+   outward (ours)      : bits=11111111, in_32=True, in_8=True
+   inward (c^-1)       : bits=00000000, in_32=False, in_8=False
+   storey (1..9)       : bits=00011111, in_32=True, in_8=False
+   storey_rev (9..1)   : bits=11100000, in_32=False, in_8=False
+   bipartite_even      : bits=10110101, in_32=False, in_8=False
+   bipartite_odd       : bits=01001010, in_32=False, in_8=False
+
+2. (a) Seat-free invariants across 256 orientations:
+   ell(W) histogram (all 256): {49: 2, 51: 4, 53: 6, 55: 4, 57: 16, 59: 32, 61: 64, 63: 128}
+   ell(W) on 32 (FGH=111):     {49: 1, 51: 2, 53: 3, 55: 2, 57: 8, 59: 16}
+   ell(W) on 8:                {51: 1, 53: 1, 55: 2, 57: 4}
+   ell(W) on ours (11111111):  55 ; on inverse (00000000): 55
+   |ht(b)| histogram (256):    {1: 10, 2: 6, 3: 4, 4: 8, 5: 8, 6: 4, 7: 8, 8: 10, 9: 4, 10: 12, 11: 8, 12: 6, 13: 10, 14: 8, 15: 4, 16: 10, 17: 6, 18: 4, 19: 10, 20: 2, 21: 4, 22: 4, 23: 4, 24: 2, 25: 6, 26: 4, 27: 2, 28: 8, 29: 2, 30: 4, 31: 6, 32: 4, 33: 4, 34: 8, 35: 2, 36: 4, 37: 6, 38: 2, 39: 4, 40: 4, 41: 2, 42: 2, 43: 4, 45: 2, 46: 2, 48: 2, 52: 2, 54: 2, 55: 2, 57: 2, 58: 2, 60: 2, 61: 2, 63: 2}
+   |ht(b)| on 32:              {17: 1, 19: 1, 20: 1, 22: 1, 23: 1, 25: 1, 26: 1, 28: 1, 32: 1, 34: 1, 35: 1, 37: 2, 38: 1, 39: 1, 40: 2, 41: 1, 42: 1, 43: 2, 45: 1, 46: 1, 48: 1, 52: 1, 54: 1, 55: 1, 57: 1, 58: 1, 60: 1, 61: 1, 63: 1}
+   |ht(b)| on 8:               {40: 1, 42: 1, 46: 1, 48: 1, 52: 1, 54: 1, 58: 1, 60: 1}
+   ||b||_1 histogram (256):    {7: 16, 10: 24, 11: 8, 12: 8, 13: 16, 14: 12, 15: 12, 16: 16, 17: 4, 18: 8, 19: 14, 21: 6, 22: 6, 23: 2, 24: 2, 25: 6, 26: 2, 27: 4, 28: 8, 30: 6, 31: 6, 32: 2, 33: 6, 34: 8, 35: 2, 36: 6, 37: 6, 38: 2, 39: 4, 40: 4, 41: 2, 42: 2, 43: 4, 45: 2, 46: 2, 48: 2, 52: 2, 54: 2, 55: 2, 57: 2, 58: 2, 60: 2, 61: 2, 63: 2}
+   ||b||_1 on 8:               {40: 1, 42: 1, 46: 1, 48: 1, 52: 1, 54: 1, 58: 1, 60: 1}
+   ht(b) for ours: 52 storey: 63
+   ht(beta_1) on 256:          {21: 1, 22: 2, 23: 3, 24: 2, 25: 8, 26: 16, 27: 32, 28: 64, 29: 128}
+   ht(beta_1) on 8:            {29: 8}
+   Unique source = {4} count:  1
+   Unique sink = {4} count:    1
+   Number of sources histogram (256): {1: 9, 2: 74, 3: 116, 4: 54, 5: 3}
+   Number of sources on 8:     {1: 3, 2: 2, 3: 3}
+   Details of the 8 orientations (C=D, EFGH=1111):
+     bits=00001111 ell_W=57 ht_b= 48 l1_b=48 ht_beta1= 29 srcs=[1, 2, 5] snks=[4, 9] readings=['1', '0', '-1', '-2', '-2', '-2', '-2']
+     bits=00111111 ell_W=51 ht_b= 60 l1_b=60 ht_beta1= 29 srcs=[1] snks=[2, 9] readings=['1', '0', '-1', '-2', '-2', '-2', '-2']
+     bits=01001111 ell_W=57 ht_b= 46 l1_b=46 ht_beta1= 29 srcs=[2, 3, 5] snks=[1, 4, 9] readings=['1', '0', '-1', '-2', '-2', '-2', '-2']
+     bits=01111111 ell_W=53 ht_b= 58 l1_b=58 ht_beta1= 29 srcs=[3] snks=[1, 2, 9] readings=['1', '0', '-1', '-2', '-2', '-2', '-2']
+     bits=10001111 ell_W=57 ht_b= 42 l1_b=42 ht_beta1= 29 srcs=[1, 2, 5] snks=[3, 9] readings=['1', '0', '-1', '-2', '-2', '-2', '-2']
+     bits=10111111 ell_W=55 ht_b= 54 l1_b=54 ht_beta1= 29 srcs=[1, 4] snks=[2, 3, 9] readings=['1', '0', '-1', '-2', '-2', '-2', '-2']
+     bits=11001111 ell_W=57 ht_b= 40 l1_b=40 ht_beta1= 29 srcs=[2, 5] snks=[1, 9] readings=['1', '0', '-1', '-2', '-2', '-2', '-2']
+     bits=11111111 ell_W=55 ht_b= 52 l1_b=52 ht_beta1= 29 srcs=[4] snks=[1, 2, 9] readings=['1', '0', '-1', '-2', '-2', '-2', '-2']
+   Readings across all 256: unique tuple count = 48
+   Orientations giving (1,0,-1,-2,-2,-2,-2): ['00001111', '00111111', '01001111', '01111111', '10001111', '10111111', '11001111', '11111111']
+   Orientations giving progression (s, s-1, s-2, s-3, s-3, s-3, s-3): 32/256; all in 32? True
+   Readings on 32 (FGH=111): [['-1/2', '-3/2', '-5/2', '-7/2', '-7/2', '-7/2', '-7/2'], ['1/2', '-1/2', '-3/2', '-5/2', '-5/2', '-5/2', '-5/2'], ['1', '0', '-1', '-2', '-2', '-2', '-2'], ['2', '1', '0', '-1', '-1', '-1', '-1'], ['5/2', '3/2', '1/2', '-1/2', '-1/2', '-1/2', '-1/2'], ['7/2', '5/2', '3/2', '1/2', '1/2', '1/2', '1/2']]
+   Distinct s values on 32: ['-1/2', '1/2', '1', '2', '5/2', '7/2']
+   H bit vs ell_W == 63: Counter({('0', False): 64, ('1', True): 64, ('0', True): 64, ('1', False): 64})
+   Unique (ell_W, |ht_b|, l1_b) on 8 vs 256:
+     (ell_W, |ht_b|, l1_b) signatures in the 8 match 16/256 orientations (outside 8: 8)
+   Minimum ||b||_1 across all 256: 7 (achieved by 16 orientations: ['00000101', '00000110', '00001001', '00001010', '01000101', '01000110', '01001001', '01001010', '10110101', '10110110', '10111001', '10111010', '11110101', '11110110', '11111001', '11111010'])
+
+3. (b) Fixing tick c (11111111) and varying (E8, seats) = U_o^{-1}(E8, seats):
+   Distinct E8_o root sets among 256: 3
+   Distinct (E8_o, seats_o) among 256:60
+   E8_o equals our E8:              239/256
+   E8_o is one of the 35 cuts' E8s: 239/256
+   Orientations where U_bt^(-1) preserves E8 (16 expected from CRY-255? Wait: E8_o = E8 iff s_9 not needed in U_bt, i.e. node 9 stays last?):
+   Count = 239 -> H=1 (node 9 applied last? Check H bit!): {0, 1}
+   Wait: let's check which orientations share the EXACT same E8_o (histogram of E8_o multiplicities):
+   Multiplicities of distinct E8_o sets: Counter({239: 1, 15: 1, 2: 1})
+   Every E8_o among the 3 distinct sets projects onto E8 (is a translation t_v(E8) along n_1): True
+   Note: the 17 orientations with E8_o != E8 are those whose BFS conjugation word from 11111111 hits node 9:
+   Count E8_o != E8: 17 bits: ['00001111', '00010111', '00011011', '00011101', '00011110', '00011111', '00101111', '00110111', '00111011', '00111101', '00111110', '00111111', '01011111', '01111111', '10011111', '10111111', '11011111']
+
+   Intrinsic W(E8)-only (<s_1..s_8>) conjugators across 256 orientations:
+     Distinct E8_o root sets: 1 (E8_o == E8 for 1 -> 256/256!)
+     Distinct (E8_o, seats_o) pairs: 48
+     Hits on ANY of the other 34 cuts (0-based S != (3,4,5,6), 1-based {4,5,6,7}): E8 hits=0, pair hits=0
+     Distinct seats_o among the 8 orientations under W(E8) conj8: 1 (conjugating words: {'00001111': [4, 1], '00111111': [1, 3, 1], '01001111': [4], '01111111': [3, 1], '10001111': [3, 4], '10111111': [1], '11001111': [1, 3, 4], '11111111': []})

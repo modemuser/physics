@@ -1,0 +1,14 @@
+box                    places  inner outer Q  hidden sums-zero  2(inner-pl)   hid/pl    hid/Q
+two                         2      1     14       0         0           -2     0.00     0.00
+loop of four                4      4     24       2         2            0     0.50     0.08
+ball, radius^2 <= 3         9      8     56       0         0           -2     0.00     0.00
+ball, radius^2 <= 4        15     32     56      36        36           34     2.40     0.64
+ball, radius^2 <= 8        27     56    104      60        60           58     2.22     0.58
+ball, radius^2 <= 11       51    128    152     156       156          154     3.06     1.03
+ball, radius^2 <= 12       59    160    152     204       204          202     3.46     1.34
+ball, radius^2 <= 16       65    184    152     240       240          238     3.69     1.58
+ball, radius^2 <= 19       89    232    248     288       288          286     3.24     1.16
+ball, radius^2 <= 24      137    400    296     528       528          526     3.85     1.78
+cube, side 2                9      8     56       0         0           -2     0.00     0.00
+cube, side 4               35     64    152      60        60           58     1.71     0.39
+cube, side 6               91    216    296     252       252          250     2.77     0.85

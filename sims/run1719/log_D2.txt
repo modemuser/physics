@@ -1,0 +1,9 @@
+orbit 0 abs 8x8 minors of the first 10 links equal to hub's, subset by subset: True
+orbit 1 abs 8x8 minors of the first 10 links equal to hub's, subset by subset: True
+orbit 2 abs 8x8 minors of the first 10 links equal to hub's, subset by subset: True
+orbit 3 abs 8x8 minors of the first 10 links equal to hub's, subset by subset: True
+orbit 4 abs 8x8 minors of the first 10 links equal to hub's, subset by subset: True
+orbit 5 abs 8x8 minors of the first 10 links equal to hub's, subset by subset: True
+orbit 6 abs 8x8 minors of the first 10 links equal to hub's, subset by subset: True
+orbit 7 abs 8x8 minors of the first 10 links equal to hub's, subset by subset: True
+distinct |minors| of the hub window of 10: [0, 1]

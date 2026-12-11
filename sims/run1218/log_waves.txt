@@ -1,0 +1,5 @@
+n = 5 ticks, bodies 3 apart, 4096 histories
+k=0.05  count only: budget-1 +1.425e-05   with overlap: budget-1 +0.000e+00 (imag +2.8e-17)   fields as marks: +0.0e+00   smallest overlap 0.8152
+k=0.10  count only: budget-1 +5.646e-05   with overlap: budget-1 +2.220e-16 (imag +0.0e+00)   fields as marks: +0.0e+00   smallest overlap 0.6645
+k=0.20  count only: budget-1 +2.195e-04   with overlap: budget-1 +4.441e-16 (imag -5.6e-17)   fields as marks: +0.0e+00   smallest overlap 0.4416
+k=0.40  count only: budget-1 +8.157e-04   with overlap: budget-1 +2.220e-16 (imag +0.0e+00)   fields as marks: +0.0e+00   smallest overlap 0.1950

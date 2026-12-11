@@ -1,0 +1,60 @@
+=== B2: The E8 part of a body ===
+Do all 6 turns of four give the SAME (e8_sq, link_sq, tot_sq)?
+  Number of distinct (e8_sq, link_sq, tot_sq) across 6 turns per root: {3: Counter({'Q': 10, 'd^c': 10, 'dbar': 10, 'Qbar': 10, 'nu^c/singlet': 6, 'Lbar': 5, 'L': 5, 'ubar(u)': 4, 'u^c': 4, 'gluon': 2, 'X': 2, 'W': 2, 'e^c': 1, 'ebar': 1}), 1: Counter({'Qbar': 20, 'Q': 20, 'd^c': 20, 'dbar': 20, 'Lbar': 15, 'L': 15, 'nu^c/singlet': 14, 'ubar(u)': 11, 'u^c': 11, 'X': 10, 'e^c': 4, 'gluon': 4, 'ebar': 4})}
+
+-- Spectrum of (E8_part, link_part, total_E12 = E8 + link) for standard C4 across all 240 roots --
+  E8= 0  links=  12  E12_tot=  12 (SPACE-LIKE)  T=   0 :   8 roots
+  E8= 0  links=  16  E12_tot=  16 (SPACE-LIKE)  T=   0 :   4 roots
+  E8=16  links=-188  E12_tot=-172 (TIME-LIKE )  T= -16 :   2 roots
+  E8=16  links=-188  E12_tot=-172 (TIME-LIKE )  T=  16 :   2 roots
+  E8=16  links=-184  E12_tot=-168 (TIME-LIKE )  T= -16 :   4 roots
+  E8=16  links=-184  E12_tot=-168 (TIME-LIKE )  T=  16 :   4 roots
+  E8=16  links= -44  E12_tot= -28 (TIME-LIKE )  T=  -8 :   4 roots
+  E8=16  links= -44  E12_tot= -28 (TIME-LIKE )  T=   8 :   4 roots
+  E8=16  links= -40  E12_tot= -24 (TIME-LIKE )  T=  -8 :   8 roots
+  E8=16  links= -40  E12_tot= -24 (TIME-LIKE )  T=   8 :   8 roots
+  E8=16  links=  -8  E12_tot=   8 (SPACE-LIKE)  T=  -4 :   2 roots
+  E8=16  links=  -8  E12_tot=   8 (SPACE-LIKE)  T=   4 :   2 roots
+  E8=16  links=  -4  E12_tot=  12 (SPACE-LIKE)  T=  -4 :   4 roots
+  E8=16  links=  -4  E12_tot=  12 (SPACE-LIKE)  T=   4 :   4 roots
+  E8=16  links=   4  E12_tot=  20 (SPACE-LIKE)  T=   0 :   4 roots
+  E8=16  links=   8  E12_tot=  24 (SPACE-LIKE)  T=   0 :   8 roots
+  E8=20  links=-238  E12_tot=-218 (TIME-LIKE )  T= -18 :   8 roots
+  E8=20  links=-238  E12_tot=-218 (TIME-LIKE )  T=  18 :   8 roots
+  E8=20  links=-142  E12_tot=-122 (TIME-LIKE )  T= -14 :   8 roots
+  E8=20  links=-142  E12_tot=-122 (TIME-LIKE )  T=  14 :   8 roots
+  E8=20  links= -70  E12_tot= -50 (TIME-LIKE )  T= -10 :  16 roots
+  E8=20  links= -70  E12_tot= -50 (TIME-LIKE )  T=  10 :  16 roots
+  E8=20  links= -22  E12_tot=  -2 (TIME-LIKE )  T=  -6 :  16 roots
+  E8=20  links= -22  E12_tot=  -2 (TIME-LIKE )  T=   6 :  16 roots
+  E8=20  links=   2  E12_tot=  22 (SPACE-LIKE)  T=  -2 :  16 roots
+  E8=20  links=   2  E12_tot=  22 (SPACE-LIKE)  T=   2 :  16 roots
+  E8=32  links=-432  E12_tot=-400 (TIME-LIKE )  T= -24 :   2 roots
+  E8=32  links=-432  E12_tot=-400 (TIME-LIKE )  T=  24 :   2 roots
+  E8=32  links=-300  E12_tot=-268 (TIME-LIKE )  T= -20 :   1 roots
+  E8=32  links=-300  E12_tot=-268 (TIME-LIKE )  T=  20 :   1 roots
+  E8=32  links=-192  E12_tot=-160 (TIME-LIKE )  T= -16 :   3 roots
+  E8=32  links=-192  E12_tot=-160 (TIME-LIKE )  T=  16 :   3 roots
+  E8=32  links=-108  E12_tot= -76 (TIME-LIKE )  T= -12 :   3 roots
+  E8=32  links=-108  E12_tot= -76 (TIME-LIKE )  T=  12 :   3 roots
+  E8=32  links= -48  E12_tot= -16 (TIME-LIKE )  T=  -8 :   6 roots
+  E8=32  links= -48  E12_tot= -16 (TIME-LIKE )  T=   8 :   6 roots
+  E8=32  links= -12  E12_tot=  20 (SPACE-LIKE)  T=  -4 :   4 roots
+  E8=32  links= -12  E12_tot=  20 (SPACE-LIKE)  T=   4 :   4 roots
+  E8=32  links=   0  E12_tot=  32 (SPACE-LIKE)  T=   0 :   2 roots
+
+-- Summary of signs of E12_tot vs link_sq --
+  Total time-like in link_sq (<0): 182
+  Total time-like in E12_tot (<0): 162
+  Total null in E12_tot (==0):      0
+  Total space-like in E12_tot (>0): 78
+
+-- By raw OL kind (checking whether E8_sq separates copies/kinds) --
+  OL e   : {1: [(20, -238, -218)], 2: [(20, -238, -218)], 3: [(20, -238, -218)], 4: [(20, -238, -218)]}
+  OL e^c : {1: [(20, -142, -122)], 2: [(20, -142, -122)], 3: [(20, -142, -122)], 4: [(20, -142, -122)]}
+  OL nu  : {1: [(20, -22, -2)], 2: [(20, -22, -2)], 3: [(20, -22, -2)], 4: [(20, -22, -2)]}
+  OL nu^c: {1: [(20, -70, -50)], 2: [(20, -70, -50)], 3: [(20, -70, -50)], 4: [(20, -70, -50)]}
+  OL u   : {1: [(20, -238, -218), (20, -70, -50), (20, 2, 22)], 2: [(20, -238, -218), (20, -70, -50), (20, 2, 22)], 3: [(20, -238, -218), (20, -70, -50), (20, 2, 22)], 4: [(20, -238, -218), (20, -70, -50), (20, 2, 22)]}
+  OL u^c : {1: [(20, -142, -122), (20, -22, -2), (20, 2, 22)], 2: [(20, -142, -122), (20, -22, -2), (20, 2, 22)], 3: [(20, -142, -122), (20, -22, -2), (20, 2, 22)], 4: [(20, -142, -122), (20, -22, -2), (20, 2, 22)]}
+  OL d   : {1: [(20, -70, -50), (20, -22, -2), (20, 2, 22)], 2: [(20, -70, -50), (20, -22, -2), (20, 2, 22)], 3: [(20, -70, -50), (20, -22, -2), (20, 2, 22)], 4: [(20, -70, -50), (20, -22, -2), (20, 2, 22)]}
+  OL d^c : {1: [(20, -70, -50), (20, -22, -2), (20, 2, 22)], 2: [(20, -70, -50), (20, -22, -2), (20, 2, 22)], 3: [(20, -70, -50), (20, -22, -2), (20, 2, 22)], 4: [(20, -70, -50), (20, -22, -2), (20, 2, 22)]}

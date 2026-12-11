@@ -1,0 +1,4451 @@
+{
+  "A_W15_H6": {
+    "name": "A_W15_H6",
+    "order": 1920,
+    "centre_order": 1,
+    "derived_order": 960,
+    "derived2_order": 960,
+    "simple": false,
+    "abelian": false,
+    "fix_dim": 3,
+    "move_dim": 5,
+    "fix_roots_count": 12,
+    "fix_type": "A3",
+    "move_roots_count": 40,
+    "move_type": "D5",
+    "fix_overlaps": {
+      "CA": 0,
+      "CB": 6
+    },
+    "orbit_sizes": {
+      "1": 12,
+      "10": 6,
+      "16": 8,
+      "40": 1
+    },
+    "orbits": [
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1
+        },
+        "classesB": {
+          "gluon": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1
+        },
+        "classesB": {
+          "gluon": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "u^c": 1
+        },
+        "classesB": {
+          "gluon": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1
+        },
+        "classesB": {
+          "gluon": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1
+        },
+        "classesB": {
+          "gluon": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "gluon": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1
+        },
+        "classesB": {
+          "matter(u[4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "matter(u[4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "e^c": 1
+        },
+        "classesB": {
+          "matter(u[4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "ebar": 1
+        },
+        "classesB": {
+          "matter(-u[-4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "u^c": 1
+        },
+        "classesB": {
+          "matter(-u[-4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1
+        },
+        "classesB": {
+          "matter(-u[-4])": 1
+        }
+      },
+      {
+        "size": 10,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 2,
+          "Qbar": 2,
+          "d^c": 2,
+          "dbar": 2,
+          "gluon": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "leptoquark_3_2": 1,
+          "matter(-d[-1])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-d[-3])": 1,
+          "matter(d^c[4])": 1,
+          "matter(u^c[4])": 1,
+          "other_triplet_or_10_6": 4
+        }
+      },
+      {
+        "size": 10,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 2,
+          "Q": 2,
+          "d^c": 2,
+          "nu^c/singlet": 2,
+          "ubar(u)": 2
+        },
+        "classesB": {
+          "leptoquark_3_2": 1,
+          "matter(-d[-1])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-d[-3])": 1,
+          "matter(d^c[4])": 1,
+          "matter(u^c[4])": 1,
+          "other_triplet_or_10_6": 4
+        }
+      },
+      {
+        "size": 10,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 2,
+          "X": 2,
+          "d^c": 2,
+          "e^c": 2,
+          "ubar(u)": 2
+        },
+        "classesB": {
+          "leptoquark_3_2": 1,
+          "matter(-d[-1])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-d[-3])": 1,
+          "matter(d^c[4])": 1,
+          "matter(u^c[4])": 1,
+          "other_triplet_or_10_6": 4
+        }
+      },
+      {
+        "size": 10,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 2,
+          "X": 2,
+          "dbar": 2,
+          "ebar": 2,
+          "u^c": 2
+        },
+        "classesB": {
+          "leptoquark_3_2": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-u^c[-4])": 1,
+          "matter(d[1])": 1,
+          "matter(d[2])": 1,
+          "matter(d[3])": 1,
+          "other_triplet_or_10_6": 4
+        }
+      },
+      {
+        "size": 10,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 2,
+          "Qbar": 2,
+          "dbar": 2,
+          "nu^c/singlet": 2,
+          "u^c": 2
+        },
+        "classesB": {
+          "leptoquark_3_2": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-u^c[-4])": 1,
+          "matter(d[1])": 1,
+          "matter(d[2])": 1,
+          "matter(d[3])": 1,
+          "other_triplet_or_10_6": 4
+        }
+      },
+      {
+        "size": 10,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 2,
+          "Qbar": 2,
+          "d^c": 2,
+          "dbar": 2,
+          "gluon": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "leptoquark_3_2": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-u^c[-4])": 1,
+          "matter(d[1])": 1,
+          "matter(d[2])": 1,
+          "matter(d[3])": 1,
+          "other_triplet_or_10_6": 4
+        }
+      },
+      {
+        "size": 16,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 4,
+          "Qbar": 2,
+          "X": 2,
+          "dbar": 3,
+          "ebar": 1,
+          "nu^c/singlet": 1,
+          "u^c": 3
+        },
+        "classesB": {
+          "Higgs_10_6": 6,
+          "W_boson": 1,
+          "matter(-e^c[-4])": 1,
+          "matter(-nu[-4])": 1,
+          "matter(-nu^c[-4])": 1,
+          "matter(e[1])": 1,
+          "matter(e[2])": 1,
+          "matter(e[3])": 1,
+          "room_carrier": 3
+        }
+      },
+      {
+        "size": 16,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 4,
+          "Q": 2,
+          "X": 2,
+          "d^c": 3,
+          "e^c": 1,
+          "nu^c/singlet": 1,
+          "ubar(u)": 3
+        },
+        "classesB": {
+          "Higgs_10_6": 6,
+          "W_boson": 1,
+          "matter(-e[-1])": 1,
+          "matter(-e[-2])": 1,
+          "matter(-e[-3])": 1,
+          "matter(e^c[4])": 1,
+          "matter(nu[4])": 1,
+          "matter(nu^c[4])": 1,
+          "room_carrier": 3
+        }
+      },
+      {
+        "size": 16,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 4,
+          "Qbar": 2,
+          "X": 2,
+          "dbar": 3,
+          "ebar": 1,
+          "nu^c/singlet": 1,
+          "u^c": 3
+        },
+        "classesB": {
+          "leptoquark_3_2": 1,
+          "matter(-d[-4])": 1,
+          "matter(-u[-1])": 1,
+          "matter(-u[-2])": 1,
+          "matter(-u[-3])": 1,
+          "matter(d^c[1])": 1,
+          "matter(d^c[2])": 1,
+          "matter(d^c[3])": 1,
+          "matter(u^c[1])": 1,
+          "matter(u^c[2])": 1,
+          "matter(u^c[3])": 1,
+          "other_triplet_or_10_6": 5
+        }
+      },
+      {
+        "size": 16,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 2,
+          "Q": 2,
+          "Qbar": 4,
+          "d^c": 1,
+          "dbar": 3,
+          "gluon": 1,
+          "nu^c/singlet": 2,
+          "u^c": 1
+        },
+        "classesB": {
+          "leptoquark_3_2": 1,
+          "matter(-d[-4])": 1,
+          "matter(-u[-1])": 1,
+          "matter(-u[-2])": 1,
+          "matter(-u[-3])": 1,
+          "matter(d^c[1])": 1,
+          "matter(d^c[2])": 1,
+          "matter(d^c[3])": 1,
+          "matter(u^c[1])": 1,
+          "matter(u^c[2])": 1,
+          "matter(u^c[3])": 1,
+          "other_triplet_or_10_6": 5
+        }
+      },
+      {
+        "size": 16,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 2,
+          "Q": 4,
+          "Qbar": 2,
+          "d^c": 3,
+          "dbar": 1,
+          "gluon": 1,
+          "nu^c/singlet": 2,
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "leptoquark_3_2": 1,
+          "matter(-d[-4])": 1,
+          "matter(-u[-1])": 1,
+          "matter(-u[-2])": 1,
+          "matter(-u[-3])": 1,
+          "matter(d^c[1])": 1,
+          "matter(d^c[2])": 1,
+          "matter(d^c[3])": 1,
+          "matter(u^c[1])": 1,
+          "matter(u^c[2])": 1,
+          "matter(u^c[3])": 1,
+          "other_triplet_or_10_6": 5
+        }
+      },
+      {
+        "size": 16,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 2,
+          "Q": 2,
+          "Qbar": 4,
+          "d^c": 1,
+          "dbar": 3,
+          "gluon": 1,
+          "nu^c/singlet": 2,
+          "u^c": 1
+        },
+        "classesB": {
+          "leptoquark_3_2": 1,
+          "matter(-d^c[-1])": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-d^c[-3])": 1,
+          "matter(-u^c[-1])": 1,
+          "matter(-u^c[-2])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(d[4])": 1,
+          "matter(u[1])": 1,
+          "matter(u[2])": 1,
+          "matter(u[3])": 1,
+          "other_triplet_or_10_6": 5
+        }
+      },
+      {
+        "size": 16,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 2,
+          "Q": 4,
+          "Qbar": 2,
+          "d^c": 3,
+          "dbar": 1,
+          "gluon": 1,
+          "nu^c/singlet": 2,
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "leptoquark_3_2": 1,
+          "matter(-d^c[-1])": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-d^c[-3])": 1,
+          "matter(-u^c[-1])": 1,
+          "matter(-u^c[-2])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(d[4])": 1,
+          "matter(u[1])": 1,
+          "matter(u[2])": 1,
+          "matter(u[3])": 1,
+          "other_triplet_or_10_6": 5
+        }
+      },
+      {
+        "size": 16,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 4,
+          "Q": 2,
+          "X": 2,
+          "d^c": 3,
+          "e^c": 1,
+          "nu^c/singlet": 1,
+          "ubar(u)": 3
+        },
+        "classesB": {
+          "leptoquark_3_2": 1,
+          "matter(-d^c[-1])": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-d^c[-3])": 1,
+          "matter(-u^c[-1])": 1,
+          "matter(-u^c[-2])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(d[4])": 1,
+          "matter(u[1])": 1,
+          "matter(u[2])": 1,
+          "matter(u[3])": 1,
+          "other_triplet_or_10_6": 5
+        }
+      },
+      {
+        "size": 40,
+        "in_fix": false,
+        "in_move": true,
+        "kindsA": {
+          "L": 4,
+          "Lbar": 4,
+          "Q": 8,
+          "Qbar": 8,
+          "W": 2,
+          "d^c": 5,
+          "dbar": 5,
+          "nu^c/singlet": 2,
+          "u^c": 1,
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 12,
+          "matter(-e[-4])": 1,
+          "matter(-e^c[-1])": 1,
+          "matter(-e^c[-2])": 1,
+          "matter(-e^c[-3])": 1,
+          "matter(-nu[-1])": 1,
+          "matter(-nu[-2])": 1,
+          "matter(-nu[-3])": 1,
+          "matter(-nu^c[-1])": 1,
+          "matter(-nu^c[-2])": 1,
+          "matter(-nu^c[-3])": 1,
+          "matter(e[4])": 1,
+          "matter(e^c[1])": 1,
+          "matter(e^c[2])": 1,
+          "matter(e^c[3])": 1,
+          "matter(nu[1])": 1,
+          "matter(nu[2])": 1,
+          "matter(nu[3])": 1,
+          "matter(nu^c[1])": 1,
+          "matter(nu^c[2])": 1,
+          "matter(nu^c[3])": 1,
+          "other_triplet_or_10_6": 2,
+          "room_carrier": 6
+        }
+      }
+    ],
+    "isomorphism": {
+      "method": "explicit isomorphism onto W(D_5) <= O(5) via D_5 simple system (a4=e4-e5, a5=e4+e5, ...) inside moved 5-space, faithful on +-e_1..+-e_5 (order 1920)",
+      "group": "W(D_5) ~= C_2^4 : S_5",
+      "normal_2_4_order": 16,
+      "quotient_S5_order": 120,
+      "composition_factors": [
+        "C_2 (index 2 sign-parity / det_S5)",
+        "A_5 (60)",
+        "C_2^4 (16 normal elementary abelian)"
+      ],
+      "A5_matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "B5_matrix": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        [
+          -1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "B_H15_W6": {
+    "name": "B_H15_W6",
+    "order": 1920,
+    "centre_order": 1,
+    "derived_order": 960,
+    "derived2_order": 960,
+    "simple": false,
+    "abelian": false,
+    "fix_dim": 3,
+    "move_dim": 5,
+    "fix_roots_count": 12,
+    "fix_type": "A3",
+    "move_roots_count": 40,
+    "move_type": "D5",
+    "fix_overlaps": {
+      "CA": 6,
+      "CB": 0
+    },
+    "orbit_sizes": {
+      "1": 12,
+      "10": 6,
+      "16": 8,
+      "40": 1
+    },
+    "orbits": [
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "X": 1
+        },
+        "classesB": {
+          "matter(-u^c[-1])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "X": 1
+        },
+        "classesB": {
+          "matter(u^c[1])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "gluon": 1
+        },
+        "classesB": {
+          "matter(-u^c[-2])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "gluon": 1
+        },
+        "classesB": {
+          "matter(u^c[2])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "X": 1
+        },
+        "classesB": {
+          "matter(e^c[4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "gluon": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "X": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "gluon": 1
+        },
+        "classesB": {
+          "matter(-d^c[-3])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "gluon": 1
+        },
+        "classesB": {
+          "matter(d^c[3])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "X": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "gluon": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "X": 1
+        },
+        "classesB": {
+          "matter(-e^c[-4])": 1
+        }
+      },
+      {
+        "size": 10,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 5,
+          "u^c": 5
+        },
+        "classesB": {
+          "gluon": 1,
+          "matter(-d[-2])": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-u[-2])": 1,
+          "matter(d[1])": 1,
+          "matter(d^c[1])": 1,
+          "matter(u[1])": 1,
+          "other_triplet_or_10_6": 2,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 10,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 5,
+          "ubar(u)": 5
+        },
+        "classesB": {
+          "gluon": 1,
+          "matter(-d[-1])": 1,
+          "matter(-d^c[-1])": 1,
+          "matter(-u[-1])": 1,
+          "matter(d[2])": 1,
+          "matter(d^c[2])": 1,
+          "matter(u[2])": 1,
+          "other_triplet_or_10_6": 2,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 10,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 5,
+          "ubar(u)": 5
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "leptoquark_3_2": 2,
+          "matter(-u^c[-1])": 1,
+          "matter(-u^c[-2])": 1,
+          "matter(d^c[4])": 1,
+          "matter(e^c[3])": 1,
+          "other_triplet_or_10_6": 2
+        }
+      },
+      {
+        "size": 10,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 5,
+          "u^c": 5
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "leptoquark_3_2": 2,
+          "matter(-d^c[-4])": 1,
+          "matter(-e^c[-3])": 1,
+          "matter(u^c[1])": 1,
+          "matter(u^c[2])": 1,
+          "other_triplet_or_10_6": 2
+        }
+      },
+      {
+        "size": 10,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 5,
+          "ubar(u)": 5
+        },
+        "classesB": {
+          "matter(-e[-3])": 1,
+          "matter(-nu[-3])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(d[4])": 1,
+          "matter(nu^c[4])": 1,
+          "matter(u[4])": 1,
+          "other_triplet_or_10_6": 3,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 10,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 5,
+          "u^c": 5
+        },
+        "classesB": {
+          "matter(-d[-4])": 1,
+          "matter(-nu^c[-4])": 1,
+          "matter(-u[-4])": 1,
+          "matter(e[3])": 1,
+          "matter(nu[3])": 1,
+          "matter(u^c[3])": 1,
+          "other_triplet_or_10_6": 3,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 16,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 5,
+          "X": 1,
+          "dbar": 10
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "gluon": 1,
+          "matter(-d[-3])": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-d^c[-3])": 1,
+          "matter(-u[-3])": 1,
+          "matter(d[1])": 1,
+          "matter(nu^c[1])": 1,
+          "matter(u[1])": 1,
+          "matter(u^c[4])": 1,
+          "other_triplet_or_10_6": 4,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 16,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 5,
+          "X": 1,
+          "d^c": 10
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "gluon": 1,
+          "matter(-d[-1])": 1,
+          "matter(-nu^c[-1])": 1,
+          "matter(-u[-1])": 1,
+          "matter(-u^c[-4])": 1,
+          "matter(d[3])": 1,
+          "matter(d^c[2])": 1,
+          "matter(d^c[3])": 1,
+          "matter(u[3])": 1,
+          "other_triplet_or_10_6": 4,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 16,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 5,
+          "X": 1,
+          "dbar": 10
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "gluon": 1,
+          "matter(-d[-2])": 1,
+          "matter(-nu^c[-2])": 1,
+          "matter(-u[-2])": 1,
+          "matter(-u^c[-4])": 1,
+          "matter(d[3])": 1,
+          "matter(d^c[1])": 1,
+          "matter(d^c[3])": 1,
+          "matter(u[3])": 1,
+          "other_triplet_or_10_6": 4,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 16,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 5,
+          "X": 1,
+          "d^c": 10
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "gluon": 1,
+          "matter(-d[-3])": 1,
+          "matter(-d^c[-1])": 1,
+          "matter(-d^c[-3])": 1,
+          "matter(-u[-3])": 1,
+          "matter(d[2])": 1,
+          "matter(nu^c[2])": 1,
+          "matter(u[2])": 1,
+          "matter(u^c[4])": 1,
+          "other_triplet_or_10_6": 4,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 16,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 5,
+          "X": 1,
+          "d^c": 10
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "leptoquark_3_2": 2,
+          "matter(-e[-2])": 1,
+          "matter(-nu[-2])": 1,
+          "matter(-u^c[-2])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(d[4])": 1,
+          "matter(d^c[4])": 1,
+          "matter(e^c[1])": 1,
+          "matter(u[4])": 1,
+          "other_triplet_or_10_6": 3,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 16,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 10,
+          "W": 1,
+          "e^c": 5
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "leptoquark_3_2": 2,
+          "matter(-e[-1])": 1,
+          "matter(-nu[-1])": 1,
+          "matter(-u^c[-1])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(d[4])": 1,
+          "matter(d^c[4])": 1,
+          "matter(e^c[2])": 1,
+          "matter(u[4])": 1,
+          "other_triplet_or_10_6": 3,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 16,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 10,
+          "W": 1,
+          "ebar": 5
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "leptoquark_3_2": 2,
+          "matter(-d[-4])": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-e^c[-2])": 1,
+          "matter(-u[-4])": 1,
+          "matter(e[1])": 1,
+          "matter(nu[1])": 1,
+          "matter(u^c[1])": 1,
+          "matter(u^c[3])": 1,
+          "other_triplet_or_10_6": 3,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 16,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 5,
+          "X": 1,
+          "dbar": 10
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "leptoquark_3_2": 2,
+          "matter(-d[-4])": 1,
+          "matter(-d^c[-4])": 1,
+          "matter(-e^c[-1])": 1,
+          "matter(-u[-4])": 1,
+          "matter(e[2])": 1,
+          "matter(nu[2])": 1,
+          "matter(u^c[2])": 1,
+          "matter(u^c[3])": 1,
+          "other_triplet_or_10_6": 3,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 40,
+        "in_fix": false,
+        "in_move": true,
+        "kindsA": {
+          "L": 10,
+          "Lbar": 10,
+          "nu^c/singlet": 20
+        },
+        "classesB": {
+          "Higgs_10_6": 4,
+          "W_boson": 2,
+          "matter(-d[-1])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-d[-3])": 1,
+          "matter(-d^c[-1])": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-e[-4])": 1,
+          "matter(-nu[-4])": 1,
+          "matter(-nu^c[-3])": 1,
+          "matter(-u[-1])": 1,
+          "matter(-u[-2])": 1,
+          "matter(-u[-3])": 1,
+          "matter(-u^c[-4])": 1,
+          "matter(d[1])": 1,
+          "matter(d[2])": 1,
+          "matter(d[3])": 1,
+          "matter(d^c[1])": 1,
+          "matter(d^c[2])": 1,
+          "matter(e[4])": 1,
+          "matter(nu[4])": 1,
+          "matter(nu^c[3])": 1,
+          "matter(u[1])": 1,
+          "matter(u[2])": 1,
+          "matter(u[3])": 1,
+          "matter(u^c[4])": 1,
+          "other_triplet_or_10_6": 10
+        }
+      }
+    ],
+    "isomorphism": {
+      "method": "explicit isomorphism onto W(D_5) <= O(5) via D_5 simple system (a4=e4-e5, a5=e4+e5, ...) inside moved 5-space, faithful on +-e_1..+-e_5 (order 1920)",
+      "group": "W(D_5) ~= C_2^4 : S_5",
+      "normal_2_4_order": 16,
+      "quotient_S5_order": 120,
+      "composition_factors": [
+        "C_2 (index 2 sign-parity / det_S5)",
+        "A_5 (60)",
+        "C_2^4 (16 normal elementary abelian)"
+      ],
+      "A5_matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "B5_matrix": [
+        [
+          0,
+          -1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "A_W10_H6": {
+    "name": "A_W10_H6",
+    "order": 25920,
+    "centre_order": 1,
+    "derived_order": 25920,
+    "derived2_order": 25920,
+    "simple": true,
+    "abelian": false,
+    "fix_dim": 2,
+    "move_dim": 6,
+    "fix_roots_count": 6,
+    "fix_type": "A2",
+    "move_roots_count": 72,
+    "move_type": "E6",
+    "fix_overlaps": {
+      "CA": 0,
+      "CB": 0
+    },
+    "orbit_sizes": {
+      "1": 6,
+      "27": 6,
+      "72": 1
+    },
+    "orbits": [
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "L": 1
+        },
+        "classesB": {
+          "W_boson": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1
+        },
+        "classesB": {
+          "W_boson": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1
+        },
+        "classesB": {
+          "matter(d[4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "e^c": 1
+        },
+        "classesB": {
+          "matter(u[4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "ebar": 1
+        },
+        "classesB": {
+          "matter(-u[-4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "L": 1
+        },
+        "classesB": {
+          "matter(-d[-4])": 1
+        }
+      },
+      {
+        "size": 27,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 5,
+          "Qbar": 3,
+          "X": 3,
+          "dbar": 6,
+          "ebar": 2,
+          "nu^c/singlet": 2,
+          "u^c": 6
+        },
+        "classesB": {
+          "gluon": 2,
+          "matter(-d^c[-4])": 2,
+          "matter(-e^c[-4])": 1,
+          "matter(-nu^c[-4])": 1,
+          "matter(-u^c[-4])": 2,
+          "matter(d^c[1])": 1,
+          "matter(d^c[2])": 1,
+          "matter(d^c[3])": 1,
+          "matter(u^c[1])": 1,
+          "matter(u^c[2])": 1,
+          "matter(u^c[3])": 1,
+          "other_triplet_or_10_6": 10,
+          "room_carrier": 3
+        }
+      },
+      {
+        "size": 27,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 5,
+          "Q": 3,
+          "X": 3,
+          "d^c": 6,
+          "e^c": 2,
+          "nu^c/singlet": 2,
+          "ubar(u)": 6
+        },
+        "classesB": {
+          "gluon": 2,
+          "matter(-d^c[-1])": 1,
+          "matter(-d^c[-2])": 1,
+          "matter(-d^c[-3])": 1,
+          "matter(-u^c[-1])": 1,
+          "matter(-u^c[-2])": 1,
+          "matter(-u^c[-3])": 1,
+          "matter(d^c[4])": 2,
+          "matter(e^c[4])": 1,
+          "matter(nu^c[4])": 1,
+          "matter(u^c[4])": 2,
+          "other_triplet_or_10_6": 10,
+          "room_carrier": 3
+        }
+      },
+      {
+        "size": 27,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 5,
+          "Qbar": 3,
+          "X": 3,
+          "dbar": 6,
+          "ebar": 2,
+          "nu^c/singlet": 2,
+          "u^c": 6
+        },
+        "classesB": {
+          "Higgs_10_6": 6,
+          "leptoquark_3_2": 3,
+          "matter(-nu[-4])": 1,
+          "matter(-u[-1])": 1,
+          "matter(-u[-2])": 1,
+          "matter(-u[-3])": 1,
+          "matter(-u[-4])": 2,
+          "matter(d[1])": 2,
+          "matter(d[2])": 2,
+          "matter(d[3])": 2,
+          "matter(e[1])": 1,
+          "matter(e[2])": 1,
+          "matter(e[3])": 1,
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 27,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 2,
+          "Lbar": 2,
+          "Q": 6,
+          "Qbar": 6,
+          "W": 1,
+          "d^c": 3,
+          "dbar": 3,
+          "nu^c/singlet": 4
+        },
+        "classesB": {
+          "Higgs_10_6": 6,
+          "leptoquark_3_2": 3,
+          "matter(-d[-1])": 1,
+          "matter(-d[-2])": 1,
+          "matter(-d[-3])": 1,
+          "matter(-d[-4])": 2,
+          "matter(-e[-4])": 1,
+          "matter(nu[1])": 1,
+          "matter(nu[2])": 1,
+          "matter(nu[3])": 1,
+          "matter(u[1])": 2,
+          "matter(u[2])": 2,
+          "matter(u[3])": 2,
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 27,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 2,
+          "Lbar": 2,
+          "Q": 6,
+          "Qbar": 6,
+          "W": 1,
+          "d^c": 3,
+          "dbar": 3,
+          "nu^c/singlet": 4
+        },
+        "classesB": {
+          "Higgs_10_6": 6,
+          "leptoquark_3_2": 3,
+          "matter(-nu[-1])": 1,
+          "matter(-nu[-2])": 1,
+          "matter(-nu[-3])": 1,
+          "matter(-u[-1])": 2,
+          "matter(-u[-2])": 2,
+          "matter(-u[-3])": 2,
+          "matter(d[1])": 1,
+          "matter(d[2])": 1,
+          "matter(d[3])": 1,
+          "matter(d[4])": 2,
+          "matter(e[4])": 1,
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 27,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 5,
+          "Q": 3,
+          "X": 3,
+          "d^c": 6,
+          "e^c": 2,
+          "nu^c/singlet": 2,
+          "ubar(u)": 6
+        },
+        "classesB": {
+          "Higgs_10_6": 6,
+          "leptoquark_3_2": 3,
+          "matter(-d[-1])": 2,
+          "matter(-d[-2])": 2,
+          "matter(-d[-3])": 2,
+          "matter(-e[-1])": 1,
+          "matter(-e[-2])": 1,
+          "matter(-e[-3])": 1,
+          "matter(nu[4])": 1,
+          "matter(u[1])": 1,
+          "matter(u[2])": 1,
+          "matter(u[3])": 1,
+          "matter(u[4])": 2,
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 72,
+        "in_fix": false,
+        "in_move": true,
+        "kindsA": {
+          "L": 4,
+          "Lbar": 4,
+          "Q": 12,
+          "Qbar": 12,
+          "d^c": 12,
+          "dbar": 12,
+          "gluon": 6,
+          "nu^c/singlet": 4,
+          "u^c": 3,
+          "ubar(u)": 3
+        },
+        "classesB": {
+          "gluon": 2,
+          "matter(-d^c[-1])": 2,
+          "matter(-d^c[-2])": 2,
+          "matter(-d^c[-3])": 2,
+          "matter(-d^c[-4])": 1,
+          "matter(-e^c[-1])": 1,
+          "matter(-e^c[-2])": 1,
+          "matter(-e^c[-3])": 1,
+          "matter(-nu^c[-1])": 1,
+          "matter(-nu^c[-2])": 1,
+          "matter(-nu^c[-3])": 1,
+          "matter(-u^c[-1])": 2,
+          "matter(-u^c[-2])": 2,
+          "matter(-u^c[-3])": 2,
+          "matter(-u^c[-4])": 1,
+          "matter(d^c[1])": 2,
+          "matter(d^c[2])": 2,
+          "matter(d^c[3])": 2,
+          "matter(d^c[4])": 1,
+          "matter(e^c[1])": 1,
+          "matter(e^c[2])": 1,
+          "matter(e^c[3])": 1,
+          "matter(nu^c[1])": 1,
+          "matter(nu^c[2])": 1,
+          "matter(nu^c[3])": 1,
+          "matter(u^c[1])": 2,
+          "matter(u^c[2])": 2,
+          "matter(u^c[3])": 2,
+          "matter(u^c[4])": 1,
+          "other_triplet_or_10_6": 24,
+          "room_carrier": 6
+        }
+      }
+    ],
+    "isomorphism": {
+      "method": "explicit isomorphism onto W(E_6)^+ (= derived subgroup of W(E_6), simple group PSU(4,2) ~= PSp(4,3)) via exact equality of permutation groups on the 72 E_6 roots in V_move",
+      "group": "W(E_6)^+ ~= PSU(4,2) ~= PSp(4,3)",
+      "WE6_order": 51840,
+      "WE6_plus_order": 25920,
+      "exact_subgroup_match_G72_eq_WE6_plus": true,
+      "composition_factors": [
+        "W(E_6)^+ (simple, order 25920)"
+      ]
+    }
+  },
+  "B_H10_W6": {
+    "name": "B_H10_W6",
+    "order": 25920,
+    "centre_order": 1,
+    "derived_order": 25920,
+    "derived2_order": 25920,
+    "simple": true,
+    "abelian": false,
+    "fix_dim": 2,
+    "move_dim": 6,
+    "fix_roots_count": 6,
+    "fix_type": "A2",
+    "move_roots_count": 72,
+    "move_type": "E6",
+    "fix_overlaps": {
+      "CA": 0,
+      "CB": 0
+    },
+    "orbit_sizes": {
+      "1": 6,
+      "27": 6,
+      "72": 1
+    },
+    "orbits": [
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "X": 1
+        },
+        "classesB": {
+          "matter(-e[-2])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "X": 1
+        },
+        "classesB": {
+          "matter(e[2])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "X": 1
+        },
+        "classesB": {
+          "matter(e^c[4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "W": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "W": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "X": 1
+        },
+        "classesB": {
+          "matter(-e^c[-4])": 1
+        }
+      },
+      {
+        "size": 27,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 10,
+          "Q": 5,
+          "Qbar": 10,
+          "X": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 3,
+          "W_boson": 1,
+          "matter(-nu^c[-1])": 1,
+          "matter(-nu^c[-3])": 1,
+          "matter(-u[-1])": 3,
+          "matter(-u[-3])": 3,
+          "matter(d[2])": 3,
+          "matter(d^c[2])": 3,
+          "matter(e[4])": 1,
+          "other_triplet_or_10_6": 6,
+          "room_carrier": 2
+        }
+      },
+      {
+        "size": 27,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 10,
+          "Q": 10,
+          "Qbar": 5,
+          "X": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 3,
+          "W_boson": 1,
+          "matter(-d[-2])": 3,
+          "matter(-d^c[-2])": 3,
+          "matter(-e[-4])": 1,
+          "matter(nu^c[1])": 1,
+          "matter(nu^c[3])": 1,
+          "matter(u[1])": 3,
+          "matter(u[3])": 3,
+          "other_triplet_or_10_6": 6,
+          "room_carrier": 2
+        }
+      },
+      {
+        "size": 27,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 10,
+          "Q": 10,
+          "Qbar": 5,
+          "X": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 3,
+          "leptoquark_3_2": 3,
+          "matter(-nu[-1])": 1,
+          "matter(-nu[-3])": 1,
+          "matter(-u^c[-1])": 3,
+          "matter(-u^c[-3])": 3,
+          "matter(d[4])": 3,
+          "matter(d^c[4])": 3,
+          "matter(e^c[2])": 1,
+          "other_triplet_or_10_6": 4,
+          "room_carrier": 2
+        }
+      },
+      {
+        "size": 27,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 10,
+          "e^c": 5,
+          "gluon": 2,
+          "ubar(u)": 10
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "leptoquark_3_2": 3,
+          "matter(-e[-1])": 1,
+          "matter(-e[-3])": 1,
+          "matter(-nu[-2])": 1,
+          "matter(-u^c[-2])": 3,
+          "matter(e^c[1])": 1,
+          "matter(e^c[3])": 1,
+          "matter(nu^c[4])": 1,
+          "matter(u[4])": 3,
+          "other_triplet_or_10_6": 9,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 27,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 10,
+          "ebar": 5,
+          "gluon": 2,
+          "u^c": 10
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "leptoquark_3_2": 3,
+          "matter(-e^c[-1])": 1,
+          "matter(-e^c[-3])": 1,
+          "matter(-nu^c[-4])": 1,
+          "matter(-u[-4])": 3,
+          "matter(e[1])": 1,
+          "matter(e[3])": 1,
+          "matter(nu[2])": 1,
+          "matter(u^c[2])": 3,
+          "other_triplet_or_10_6": 9,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 27,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 10,
+          "Q": 5,
+          "Qbar": 10,
+          "X": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 3,
+          "leptoquark_3_2": 3,
+          "matter(-d[-4])": 3,
+          "matter(-d^c[-4])": 3,
+          "matter(-e^c[-2])": 1,
+          "matter(nu[1])": 1,
+          "matter(nu[3])": 1,
+          "matter(u^c[1])": 3,
+          "matter(u^c[3])": 3,
+          "other_triplet_or_10_6": 4,
+          "room_carrier": 2
+        }
+      },
+      {
+        "size": 72,
+        "in_fix": false,
+        "in_move": true,
+        "kindsA": {
+          "d^c": 20,
+          "dbar": 20,
+          "gluon": 2,
+          "nu^c/singlet": 20,
+          "u^c": 5,
+          "ubar(u)": 5
+        },
+        "classesB": {
+          "Higgs_10_6": 6,
+          "gluon": 6,
+          "matter(-d[-1])": 3,
+          "matter(-d[-3])": 3,
+          "matter(-d^c[-1])": 3,
+          "matter(-d^c[-3])": 3,
+          "matter(-nu[-4])": 1,
+          "matter(-nu^c[-2])": 1,
+          "matter(-u[-2])": 3,
+          "matter(-u^c[-4])": 3,
+          "matter(d[1])": 3,
+          "matter(d[3])": 3,
+          "matter(d^c[1])": 3,
+          "matter(d^c[3])": 3,
+          "matter(nu[4])": 1,
+          "matter(nu^c[2])": 1,
+          "matter(u[2])": 3,
+          "matter(u^c[4])": 3,
+          "other_triplet_or_10_6": 18,
+          "room_carrier": 2
+        }
+      }
+    ],
+    "isomorphism": {
+      "method": "explicit isomorphism onto W(E_6)^+ (= derived subgroup of W(E_6), simple group PSU(4,2) ~= PSp(4,3)) via exact equality of permutation groups on the 72 E_6 roots in V_move",
+      "group": "W(E_6)^+ ~= PSU(4,2) ~= PSp(4,3)",
+      "WE6_order": 51840,
+      "WE6_plus_order": 25920,
+      "exact_subgroup_match_G72_eq_WE6_plus": true,
+      "composition_factors": [
+        "W(E_6)^+ (simple, order 25920)"
+      ]
+    }
+  },
+  "A_W15_H10": {
+    "name": "A_W15_H10",
+    "order": 6,
+    "centre_order": 6,
+    "derived_order": 1,
+    "derived2_order": 1,
+    "simple": false,
+    "abelian": true,
+    "fix_dim": 5,
+    "move_dim": 3,
+    "fix_roots_count": 30,
+    "fix_type": "A5",
+    "move_roots_count": 8,
+    "move_type": "A1 + A2",
+    "fix_overlaps": {
+      "CA": 0,
+      "CB": 0
+    },
+    "orbit_sizes": {
+      "1": 30,
+      "2": 21,
+      "3": 32,
+      "6": 12
+    },
+    "orbits": [
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "e^c": 1
+        },
+        "classesB": {
+          "matter(-e[-1])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1
+        },
+        "classesB": {
+          "matter(-e^c[-1])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1
+        },
+        "classesB": {
+          "matter(e^c[1])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "ebar": 1
+        },
+        "classesB": {
+          "matter(e[1])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1
+        },
+        "classesB": {
+          "matter(-nu[-2])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1
+        },
+        "classesB": {
+          "matter(-nu^c[-2])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1
+        },
+        "classesB": {
+          "matter(nu^c[2])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "u^c": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1
+        },
+        "classesB": {
+          "matter(nu[2])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1
+        },
+        "classesB": {
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "matter(nu^c[4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(nu[4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "matter(-e[-3])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "u^c": 1
+        },
+        "classesB": {
+          "matter(-e^c[-3])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1
+        },
+        "classesB": {
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1
+        },
+        "classesB": {
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "matter(e^c[3])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "u^c": 1
+        },
+        "classesB": {
+          "matter(e[3])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(-nu[-4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "u^c": 1
+        },
+        "classesB": {
+          "matter(-nu^c[-4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1
+        },
+        "classesB": {
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 1,
+          "W_boson": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 1,
+          "W_boson": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 2
+        },
+        "classesB": {
+          "matter(-nu[-1])": 1,
+          "matter(nu^c[3])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 2
+        },
+        "classesB": {
+          "matter(-nu^c[-1])": 1,
+          "matter(nu[3])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 2
+        },
+        "classesB": {
+          "matter(-nu[-3])": 1,
+          "matter(nu^c[1])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 2
+        },
+        "classesB": {
+          "matter(-nu^c[-3])": 1,
+          "matter(nu[1])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "X": 2
+        },
+        "classesB": {
+          "matter(-e[-2])": 1,
+          "matter(e^c[4])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 2
+        },
+        "classesB": {
+          "matter(-e^c[-2])": 1,
+          "matter(e[4])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 2
+        },
+        "classesB": {
+          "matter(-e[-4])": 1,
+          "matter(e^c[2])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "X": 2
+        },
+        "classesB": {
+          "matter(-e^c[-4])": 1,
+          "matter(e[2])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": true,
+        "kindsA": {
+          "W": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 2
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 2
+        },
+        "classesB": {
+          "Higgs_10_6": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": true,
+        "kindsA": {
+          "dbar": 2,
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "gluon": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": true,
+        "kindsA": {
+          "d^c": 2,
+          "u^c": 1
+        },
+        "classesB": {
+          "gluon": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "e^c": 1,
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "leptoquark_3_2": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1,
+          "ebar": 1,
+          "u^c": 1
+        },
+        "classesB": {
+          "leptoquark_3_2": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "e^c": 1,
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "dbar": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "dbar": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1,
+          "ebar": 1,
+          "u^c": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "nu^c/singlet": 1,
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "matter(-d^c[-1])": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "nu^c/singlet": 1,
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "matter(-d[-1])": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1,
+          "nu^c/singlet": 1,
+          "u^c": 1
+        },
+        "classesB": {
+          "matter(d[1])": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1,
+          "nu^c/singlet": 1,
+          "u^c": 1
+        },
+        "classesB": {
+          "matter(d^c[1])": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "e^c": 1,
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "dbar": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "gluon": 1,
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "matter(-u^c[-2])": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1,
+          "nu^c/singlet": 1,
+          "u^c": 1
+        },
+        "classesB": {
+          "matter(-u[-2])": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "nu^c/singlet": 1,
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "matter(u[2])": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1,
+          "gluon": 1,
+          "u^c": 1
+        },
+        "classesB": {
+          "matter(u^c[2])": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "dbar": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1,
+          "ebar": 1,
+          "u^c": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "e^c": 1,
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "matter(u[4])": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "dbar": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(u^c[4])": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "gluon": 1,
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1,
+          "nu^c/singlet": 1,
+          "u^c": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "dbar": 1,
+          "gluon": 1
+        },
+        "classesB": {
+          "matter(-d^c[-3])": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "dbar": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(-d[-3])": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "dbar": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(d[3])": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "dbar": 1,
+          "gluon": 1
+        },
+        "classesB": {
+          "matter(d^c[3])": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "nu^c/singlet": 1,
+          "ubar(u)": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1,
+          "gluon": 1,
+          "u^c": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 1,
+          "dbar": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(-u^c[-4])": 3
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 1,
+          "ebar": 1,
+          "u^c": 1
+        },
+        "classesB": {
+          "matter(-u[-4])": 3
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 2,
+          "Q": 2,
+          "Qbar": 2
+        },
+        "classesB": {
+          "leptoquark_3_2": 3,
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 2,
+          "Q": 2,
+          "Qbar": 2
+        },
+        "classesB": {
+          "leptoquark_3_2": 3,
+          "other_triplet_or_10_6": 3
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 2,
+          "Q": 2,
+          "X": 2
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 6
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 2,
+          "Qbar": 2,
+          "X": 2
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 6
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 2,
+          "Q": 2,
+          "X": 2
+        },
+        "classesB": {
+          "matter(-u^c[-1])": 3,
+          "matter(u[3])": 3
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 2,
+          "Q": 2,
+          "Qbar": 2
+        },
+        "classesB": {
+          "matter(-u[-1])": 3,
+          "matter(u^c[3])": 3
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 2,
+          "Q": 2,
+          "Qbar": 2
+        },
+        "classesB": {
+          "matter(-u^c[-3])": 3,
+          "matter(u[1])": 3
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 2,
+          "Qbar": 2,
+          "X": 2
+        },
+        "classesB": {
+          "matter(-u[-3])": 3,
+          "matter(u^c[1])": 3
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 2,
+          "Q": 2,
+          "Qbar": 2
+        },
+        "classesB": {
+          "matter(-d^c[-2])": 3,
+          "matter(d[4])": 3
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 2,
+          "Q": 2,
+          "Qbar": 2
+        },
+        "classesB": {
+          "matter(-d[-2])": 3,
+          "matter(d^c[4])": 3
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 2,
+          "Q": 2,
+          "Qbar": 2
+        },
+        "classesB": {
+          "matter(-d^c[-4])": 3,
+          "matter(d[2])": 3
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 2,
+          "Q": 2,
+          "Qbar": 2
+        },
+        "classesB": {
+          "matter(-d[-4])": 3,
+          "matter(d^c[2])": 3
+        }
+      }
+    ],
+    "isomorphism": {
+      "method": "explicit cyclic generator x = A * B of order 6 (x^3 = A, x^4 = B, G == <x>)",
+      "group": "C_6",
+      "generator_matrix": [
+        [
+          0,
+          -1,
+          -1,
+          1,
+          1,
+          -1,
+          1,
+          -1
+        ],
+        [
+          0,
+          -1,
+          0,
+          0,
+          2,
+          -2,
+          2,
+          -2
+        ],
+        [
+          1,
+          -2,
+          -1,
+          1,
+          2,
+          -2,
+          2,
+          -2
+        ],
+        [
+          0,
+          -3,
+          0,
+          1,
+          3,
+          -3,
+          3,
+          -3
+        ],
+        [
+          0,
+          -2,
+          0,
+          0,
+          3,
+          -2,
+          2,
+          -2
+        ],
+        [
+          0,
+          -2,
+          0,
+          0,
+          2,
+          -1,
+          2,
+          -2
+        ],
+        [
+          0,
+          -1,
+          0,
+          0,
+          1,
+          -1,
+          2,
+          -1
+        ],
+        [
+          0,
+          -1,
+          0,
+          0,
+          1,
+          -1,
+          1,
+          0
+        ]
+      ],
+      "composition_factors": [
+        "C_2",
+        "C_3"
+      ]
+    }
+  },
+  "B_H15_W10": {
+    "name": "B_H15_W10",
+    "order": 6,
+    "centre_order": 6,
+    "derived_order": 1,
+    "derived2_order": 1,
+    "simple": false,
+    "abelian": true,
+    "fix_dim": 5,
+    "move_dim": 3,
+    "fix_roots_count": 30,
+    "fix_type": "A5",
+    "move_roots_count": 8,
+    "move_type": "A1 + A2",
+    "fix_overlaps": {
+      "CA": 0,
+      "CB": 0
+    },
+    "orbit_sizes": {
+      "1": 30,
+      "2": 21,
+      "3": 32,
+      "6": 12
+    },
+    "orbits": [
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "e^c": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "ebar": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(-d^c[-1])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1
+        },
+        "classesB": {
+          "matter(-u^c[-1])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "L": 1
+        },
+        "classesB": {
+          "matter(u^c[1])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(d^c[1])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "e^c": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1
+        },
+        "classesB": {
+          "matter(-d^c[-2])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "L": 1
+        },
+        "classesB": {
+          "matter(-e^c[-2])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1
+        },
+        "classesB": {
+          "matter(e^c[2])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "L": 1
+        },
+        "classesB": {
+          "matter(d^c[2])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "ebar": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1
+        },
+        "classesB": {
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(u^c[4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1
+        },
+        "classesB": {
+          "matter(d^c[4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "L": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1
+        },
+        "classesB": {
+          "matter(-u^c[-3])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "L": 1
+        },
+        "classesB": {
+          "matter(-nu^c[-3])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1
+        },
+        "classesB": {
+          "matter(nu^c[3])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "L": 1
+        },
+        "classesB": {
+          "matter(u^c[3])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "L": 1
+        },
+        "classesB": {
+          "matter(-d^c[-4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "L": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(-u^c[-4])": 1
+        }
+      },
+      {
+        "size": 1,
+        "in_fix": true,
+        "in_move": false,
+        "kindsA": {
+          "L": 1
+        },
+        "classesB": {
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": true,
+        "kindsA": {
+          "L": 1,
+          "Lbar": 1
+        },
+        "classesB": {
+          "W_boson": 2
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1,
+          "e^c": 1
+        },
+        "classesB": {
+          "leptoquark_3_2": 2
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 1,
+          "ebar": 1
+        },
+        "classesB": {
+          "leptoquark_3_2": 2
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 2
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "other_triplet_or_10_6": 2
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1,
+          "e^c": 1
+        },
+        "classesB": {
+          "matter(-e[-1])": 1,
+          "matter(-nu[-1])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(-d[-1])": 1,
+          "matter(-u[-1])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(d[1])": 1,
+          "matter(u[1])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 1,
+          "ebar": 1
+        },
+        "classesB": {
+          "matter(e[1])": 1,
+          "matter(nu[1])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 2
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(-d[-2])": 1,
+          "matter(-u[-2])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(d[2])": 1,
+          "matter(u[2])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 2
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1,
+          "e^c": 1
+        },
+        "classesB": {
+          "matter(d[4])": 1,
+          "matter(u[4])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(e[4])": 1,
+          "matter(nu[4])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1,
+          "W": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 2
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(-d[-3])": 1,
+          "matter(-u[-3])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(d[3])": 1,
+          "matter(u[3])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 1,
+          "W": 1
+        },
+        "classesB": {
+          "Higgs_10_6": 2
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Lbar": 1,
+          "nu^c/singlet": 1
+        },
+        "classesB": {
+          "matter(-e[-4])": 1,
+          "matter(-nu[-4])": 1
+        }
+      },
+      {
+        "size": 2,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "L": 1,
+          "ebar": 1
+        },
+        "classesB": {
+          "matter(-d[-4])": 1,
+          "matter(-u[-4])": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 3
+        },
+        "classesB": {
+          "gluon": 1,
+          "matter(d^c[3])": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 3
+        },
+        "classesB": {
+          "gluon": 1,
+          "matter(-d^c[-3])": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "u^c": 3
+        },
+        "classesB": {
+          "gluon": 1,
+          "matter(u^c[2])": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 3
+        },
+        "classesB": {
+          "gluon": 1,
+          "matter(-d^c[-3])": 1,
+          "matter(u^c[2])": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 3
+        },
+        "classesB": {
+          "gluon": 1,
+          "matter(-u^c[-2])": 1,
+          "matter(d^c[3])": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "ubar(u)": 3
+        },
+        "classesB": {
+          "gluon": 1,
+          "matter(-u^c[-2])": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 3
+        },
+        "classesB": {
+          "matter(nu^c[2])": 1,
+          "other_triplet_or_10_6": 2
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "ubar(u)": 3
+        },
+        "classesB": {
+          "matter(e^c[3])": 1,
+          "other_triplet_or_10_6": 2
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 3
+        },
+        "classesB": {
+          "matter(-d^c[-2])": 1,
+          "matter(u^c[3])": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 3
+        },
+        "classesB": {
+          "matter(-u^c[-3])": 1,
+          "matter(d^c[2])": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "u^c": 3
+        },
+        "classesB": {
+          "matter(-e^c[-3])": 1,
+          "other_triplet_or_10_6": 2
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 3
+        },
+        "classesB": {
+          "matter(-nu^c[-2])": 1,
+          "other_triplet_or_10_6": 2
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 3
+        },
+        "classesB": {
+          "matter(-u^c[-1])": 1,
+          "other_triplet_or_10_6": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 3
+        },
+        "classesB": {
+          "matter(-d^c[-1])": 1,
+          "other_triplet_or_10_6": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "ubar(u)": 3
+        },
+        "classesB": {
+          "matter(-d^c[-1])": 1,
+          "matter(nu^c[4])": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "X": 3
+        },
+        "classesB": {
+          "matter(-u^c[-1])": 1,
+          "matter(e^c[4])": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 3
+        },
+        "classesB": {
+          "matter(-e^c[-1])": 1,
+          "matter(u^c[4])": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 3
+        },
+        "classesB": {
+          "matter(-nu^c[-1])": 1,
+          "matter(d^c[4])": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 3
+        },
+        "classesB": {
+          "matter(-d^c[-4])": 1,
+          "matter(nu^c[1])": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 3
+        },
+        "classesB": {
+          "matter(-u^c[-4])": 1,
+          "matter(e^c[1])": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "X": 3
+        },
+        "classesB": {
+          "matter(-e^c[-4])": 1,
+          "matter(u^c[1])": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "u^c": 3
+        },
+        "classesB": {
+          "matter(-nu^c[-4])": 1,
+          "matter(d^c[1])": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 3
+        },
+        "classesB": {
+          "matter(d^c[1])": 1,
+          "other_triplet_or_10_6": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 3
+        },
+        "classesB": {
+          "matter(u^c[1])": 1,
+          "other_triplet_or_10_6": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": true,
+        "kindsA": {
+          "gluon": 3
+        },
+        "classesB": {
+          "matter(-d^c[-3])": 1,
+          "matter(-u^c[-2])": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 3
+        },
+        "classesB": {
+          "matter(-d^c[-2])": 1,
+          "matter(u^c[3])": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "d^c": 3
+        },
+        "classesB": {
+          "matter(u^c[4])": 1,
+          "other_triplet_or_10_6": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "dbar": 3
+        },
+        "classesB": {
+          "matter(-u^c[-4])": 1,
+          "other_triplet_or_10_6": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 3
+        },
+        "classesB": {
+          "matter(-u^c[-3])": 1,
+          "matter(d^c[2])": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": true,
+        "kindsA": {
+          "gluon": 3
+        },
+        "classesB": {
+          "matter(d^c[3])": 1,
+          "matter(u^c[2])": 1,
+          "other_triplet_or_10_6": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 3
+        },
+        "classesB": {
+          "matter(d^c[4])": 1,
+          "other_triplet_or_10_6": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 3,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 3
+        },
+        "classesB": {
+          "matter(-d^c[-4])": 1,
+          "other_triplet_or_10_6": 1,
+          "room_carrier": 1
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 3,
+          "d^c": 3
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "leptoquark_3_2": 2,
+          "matter(d[2])": 1,
+          "matter(u[2])": 1
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 3,
+          "ubar(u)": 3
+        },
+        "classesB": {
+          "leptoquark_3_2": 2,
+          "matter(-e[-3])": 1,
+          "matter(-nu[-3])": 1,
+          "matter(d[2])": 1,
+          "matter(u[2])": 1
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 3,
+          "u^c": 3
+        },
+        "classesB": {
+          "leptoquark_3_2": 2,
+          "matter(-d[-2])": 1,
+          "matter(-u[-2])": 1,
+          "matter(e[3])": 1,
+          "matter(nu[3])": 1
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 3,
+          "dbar": 3
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "leptoquark_3_2": 2,
+          "matter(-d[-2])": 1,
+          "matter(-u[-2])": 1
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 3,
+          "dbar": 3
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "matter(d[3])": 1,
+          "matter(u[3])": 1,
+          "other_triplet_or_10_6": 2
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "X": 3,
+          "d^c": 3
+        },
+        "classesB": {
+          "matter(-e[-2])": 1,
+          "matter(-nu[-2])": 1,
+          "matter(d[3])": 1,
+          "matter(u[3])": 1,
+          "other_triplet_or_10_6": 2
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "X": 3,
+          "dbar": 3
+        },
+        "classesB": {
+          "matter(-d[-3])": 1,
+          "matter(-u[-3])": 1,
+          "matter(e[2])": 1,
+          "matter(nu[2])": 1,
+          "other_triplet_or_10_6": 2
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 3,
+          "d^c": 3
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "matter(-d[-3])": 1,
+          "matter(-u[-3])": 1,
+          "other_triplet_or_10_6": 2
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 3,
+          "d^c": 3
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "matter(-d[-1])": 1,
+          "matter(-u[-1])": 1,
+          "matter(d[4])": 1,
+          "matter(u[4])": 1
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 3,
+          "ubar(u)": 3
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "matter(-d[-1])": 1,
+          "matter(-u[-1])": 1,
+          "matter(d[4])": 1,
+          "matter(u[4])": 1
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Qbar": 3,
+          "u^c": 3
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "matter(-d[-4])": 1,
+          "matter(-u[-4])": 1,
+          "matter(d[1])": 1,
+          "matter(u[1])": 1
+        }
+      },
+      {
+        "size": 6,
+        "in_fix": false,
+        "in_move": false,
+        "kindsA": {
+          "Q": 3,
+          "dbar": 3
+        },
+        "classesB": {
+          "Higgs_10_6": 2,
+          "matter(-d[-4])": 1,
+          "matter(-u[-4])": 1,
+          "matter(d[1])": 1,
+          "matter(u[1])": 1
+        }
+      }
+    ],
+    "isomorphism": {
+      "method": "explicit cyclic generator x = A * B of order 6 (x^3 = A, x^4 = B, G == <x>)",
+      "group": "C_6",
+      "generator_matrix": [
+        [
+          0,
+          0,
+          -1,
+          0,
+          1,
+          1,
+          -2,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          -2,
+          1
+        ],
+        [
+          -1,
+          0,
+          -1,
+          0,
+          2,
+          1,
+          -3,
+          2
+        ],
+        [
+          -2,
+          0,
+          -2,
+          1,
+          2,
+          2,
+          -4,
+          2
+        ],
+        [
+          -2,
+          0,
+          -1,
+          0,
+          2,
+          2,
+          -3,
+          1
+        ],
+        [
+          -1,
+          0,
+          -1,
+          0,
+          1,
+          2,
+          -2,
+          1
+        ],
+        [
+          -1,
+          0,
+          -1,
+          0,
+          1,
+          1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          -1,
+          1
+        ]
+      ],
+      "composition_factors": [
+        "C_2",
+        "C_3"
+      ]
+    }
+  },
+  "subsystem_comparison": {
+    "A2_W10_H6": [
+      2,
+      3,
+      139,
+      140,
+      225,
+      226
+    ],
+    "A2_H10_W6": [
+      80,
+      117,
+      130,
+      153,
+      212,
+      235
+    ],
+    "g8_maps_A2A_to_A2B": false,
+    "overlap_g8A2A_A2B": 0
+  }
+}

@@ -1,0 +1,4826 @@
+{
+ "B_table": [
+  {
+   "L": 1,
+   "gcd6": 1,
+   "law": "forgets its start; entry on at (t+s) mod 6 in {0,4}: thirds at every gate",
+   "law_share_of_starts_with_a_third": "3/4",
+   "slot_count": "3/4",
+   "exhaustive": {
+    "gcd6": 1,
+    "starts": 16,
+    "some_gate_third": "3/4",
+    "every_loop_gate_third": "3/4",
+    "loop_cycles_per_driver_start": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "loop_shares": [
+     "1/3",
+     "1/2"
+    ],
+    "periods": [
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "L": 2,
+   "gcd6": 2,
+   "law": "freezes when the triangle ticks (RingLinks.return_even_freezes); keeps one parity of slots on 000/111",
+   "law_share_of_starts_with_a_third": "0",
+   "slot_count": "0",
+   "exhaustive": {
+    "gcd6": 2,
+    "starts": 32,
+    "some_gate_third": "0",
+    "every_loop_gate_third": "0",
+    "loop_cycles_per_driver_start": [
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    "loop_shares": [
+     "0",
+     "1/2",
+     "1"
+    ],
+    "periods": [
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "L": 3,
+   "gcd6": 3,
+   "law": "forgets its start; entry = NOT of the stream one tick back: halves",
+   "law_share_of_starts_with_a_third": "0",
+   "slot_count": "0",
+   "exhaustive": {
+    "gcd6": 3,
+    "starts": 64,
+    "some_gate_third": "0",
+    "every_loop_gate_third": "0",
+    "loop_cycles_per_driver_start": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "loop_shares": [
+     "1/2"
+    ],
+    "periods": [
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "L": 4,
+   "gcd6": 2,
+   "law": "freezes when the triangle ticks (RingLinks.return_even_freezes); keeps one parity of slots on 000/111",
+   "law_share_of_starts_with_a_third": "0",
+   "slot_count": "0",
+   "exhaustive": {
+    "gcd6": 2,
+    "starts": 128,
+    "some_gate_third": "0",
+    "every_loop_gate_third": "0",
+    "loop_cycles_per_driver_start": [
+     3,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     3
+    ],
+    "loop_shares": [
+     "0",
+     "1/4",
+     "1/2",
+     "3/4",
+     "1"
+    ],
+    "periods": [
+     2,
+     4,
+     6
+    ]
+   }
+  },
+  {
+   "L": 5,
+   "gcd6": 1,
+   "law": "forgets its start; entry on at (t+s) mod 6 in {0,4}: thirds at every gate",
+   "law_share_of_starts_with_a_third": "3/4",
+   "slot_count": "3/4",
+   "exhaustive": {
+    "gcd6": 1,
+    "starts": 256,
+    "some_gate_third": "3/4",
+    "every_loop_gate_third": "3/4",
+    "loop_cycles_per_driver_start": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "loop_shares": [
+     "1/3",
+     "1/2",
+     "2/3"
+    ],
+    "periods": [
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "L": 6,
+   "gcd6": 6,
+   "law": "keeps the quiet half of its slots: thirds when L/3 of them are 1",
+   "law_share_of_starts_with_a_third": "3/8",
+   "slot_count": "3/8",
+   "exhaustive": {
+    "gcd6": 6,
+    "starts": 512,
+    "some_gate_third": "3/8",
+    "every_loop_gate_third": "3/8",
+    "loop_cycles_per_driver_start": [
+     4,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     4
+    ],
+    "loop_shares": [
+     "0",
+     "1/6",
+     "1/3",
+     "1/2",
+     "2/3",
+     "5/6",
+     "1"
+    ],
+    "periods": [
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "L": 7,
+   "gcd6": 1,
+   "law": "forgets its start; entry on at (t+s) mod 6 in {0,4}: thirds at every gate",
+   "law_share_of_starts_with_a_third": "3/4",
+   "slot_count": "3/4",
+   "exhaustive": {
+    "gcd6": 1,
+    "starts": 1024,
+    "some_gate_third": "3/4",
+    "every_loop_gate_third": "3/4",
+    "loop_cycles_per_driver_start": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "loop_shares": [
+     "1/3",
+     "1/2",
+     "2/3"
+    ],
+    "periods": [
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "L": 8,
+   "gcd6": 2,
+   "law": "freezes when the triangle ticks (RingLinks.return_even_freezes); keeps one parity of slots on 000/111",
+   "law_share_of_starts_with_a_third": "0",
+   "slot_count": "0",
+   "exhaustive": {
+    "gcd6": 2,
+    "starts": 2048,
+    "some_gate_third": "0",
+    "every_loop_gate_third": "0",
+    "loop_cycles_per_driver_start": [
+     6,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     6
+    ],
+    "loop_shares": [
+     "0",
+     "1/8",
+     "1/4",
+     "3/8",
+     "1/2",
+     "5/8",
+     "3/4",
+     "7/8",
+     "1"
+    ],
+    "periods": [
+     2,
+     4,
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "L": 9,
+   "gcd6": 3,
+   "law": "forgets its start; entry = NOT of the stream one tick back: halves",
+   "law_share_of_starts_with_a_third": "0",
+   "slot_count": "0",
+   "exhaustive": {
+    "gcd6": 3,
+    "starts": 4096,
+    "some_gate_third": "0",
+    "every_loop_gate_third": "0",
+    "loop_cycles_per_driver_start": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "loop_shares": [
+     "1/2"
+    ],
+    "periods": [
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "L": 10,
+   "gcd6": 2,
+   "law": "freezes when the triangle ticks (RingLinks.return_even_freezes); keeps one parity of slots on 000/111",
+   "law_share_of_starts_with_a_third": "0",
+   "slot_count": "0",
+   "exhaustive": {
+    "gcd6": 2,
+    "starts": 8192,
+    "some_gate_third": "0",
+    "every_loop_gate_third": "0",
+    "loop_cycles_per_driver_start": [
+     8,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     8
+    ],
+    "loop_shares": [
+     "0",
+     "1/10",
+     "1/5",
+     "3/10",
+     "2/5",
+     "1/2",
+     "3/5",
+     "7/10",
+     "4/5",
+     "9/10",
+     "1"
+    ],
+    "periods": [
+     2,
+     6,
+     10
+    ]
+   }
+  },
+  {
+   "L": 11,
+   "gcd6": 1,
+   "law": "forgets its start; entry on at (t+s) mod 6 in {0,4}: thirds at every gate",
+   "law_share_of_starts_with_a_third": "3/4",
+   "slot_count": "3/4",
+   "exhaustive": {
+    "gcd6": 1,
+    "starts": 16384,
+    "some_gate_third": "3/4",
+    "every_loop_gate_third": "3/4",
+    "loop_cycles_per_driver_start": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "loop_shares": [
+     "1/3",
+     "1/2",
+     "2/3"
+    ],
+    "periods": [
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "L": 12,
+   "gcd6": 6,
+   "law": "keeps the quiet half of its slots: thirds when L/3 of them are 1",
+   "law_share_of_starts_with_a_third": "15/64",
+   "slot_count": "15/64",
+   "exhaustive": {
+    "gcd6": 6,
+    "starts": 32768,
+    "some_gate_third": "15/64",
+    "every_loop_gate_third": "15/64",
+    "loop_cycles_per_driver_start": [
+     14,
+     36,
+     36,
+     36,
+     36,
+     36,
+     36,
+     14
+    ],
+    "loop_shares": [
+     "0",
+     "1/12",
+     "1/6",
+     "1/4",
+     "1/3",
+     "5/12",
+     "1/2",
+     "7/12",
+     "2/3",
+     "3/4",
+     "5/6",
+     "11/12",
+     "1"
+    ],
+    "periods": [
+     2,
+     4,
+     6,
+     12
+    ]
+   }
+  },
+  {
+   "L": 13,
+   "gcd6": 1,
+   "law": "forgets its start; entry on at (t+s) mod 6 in {0,4}: thirds at every gate",
+   "law_share_of_starts_with_a_third": "3/4",
+   "slot_count": "3/4",
+   "exhaustive": {
+    "gcd6": 1,
+    "starts": 65536,
+    "some_gate_third": "3/4",
+    "every_loop_gate_third": "3/4",
+    "loop_cycles_per_driver_start": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "loop_shares": [
+     "1/3",
+     "1/2",
+     "2/3"
+    ],
+    "periods": [
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "L": 14,
+   "gcd6": 2,
+   "law": "freezes when the triangle ticks (RingLinks.return_even_freezes); keeps one parity of slots on 000/111",
+   "law_share_of_starts_with_a_third": "0",
+   "slot_count": "0",
+   "exhaustive": {
+    "gcd6": 2,
+    "starts": 131072,
+    "some_gate_third": "0",
+    "every_loop_gate_third": "0",
+    "loop_cycles_per_driver_start": [
+     20,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     20
+    ],
+    "loop_shares": [
+     "0",
+     "1/14",
+     "1/7",
+     "3/14",
+     "2/7",
+     "5/14",
+     "3/7",
+     "1/2",
+     "4/7",
+     "9/14",
+     "5/7",
+     "11/14",
+     "6/7",
+     "13/14",
+     "1"
+    ],
+    "periods": [
+     2,
+     6,
+     14
+    ]
+   }
+  },
+  {
+   "L": 15,
+   "gcd6": 3,
+   "law": "forgets its start; entry = NOT of the stream one tick back: halves",
+   "law_share_of_starts_with_a_third": "0",
+   "slot_count": "0",
+   "exhaustive": {
+    "gcd6": 3,
+    "starts": 262144,
+    "some_gate_third": "0",
+    "every_loop_gate_third": "0",
+    "loop_cycles_per_driver_start": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "loop_shares": [
+     "1/2"
+    ],
+    "periods": [
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "L": 16,
+   "gcd6": 2,
+   "law": "freezes when the triangle ticks (RingLinks.return_even_freezes); keeps one parity of slots on 000/111",
+   "law_share_of_starts_with_a_third": "0",
+   "slot_count": "0",
+   "exhaustive": {
+    "gcd6": 2,
+    "starts": 524288,
+    "some_gate_third": "0",
+    "every_loop_gate_third": "0",
+    "loop_cycles_per_driver_start": [
+     36,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     36
+    ],
+    "loop_shares": [
+     "0",
+     "1/16",
+     "1/8",
+     "3/16",
+     "1/4",
+     "5/16",
+     "3/8",
+     "7/16",
+     "1/2",
+     "9/16",
+     "5/8",
+     "11/16",
+     "3/4",
+     "13/16",
+     "7/8",
+     "15/16",
+     "1"
+    ],
+    "periods": [
+     2,
+     4,
+     6,
+     8,
+     16
+    ]
+   }
+  },
+  {
+   "L": 17,
+   "gcd6": 1,
+   "law": "forgets its start; entry on at (t+s) mod 6 in {0,4}: thirds at every gate",
+   "law_share_of_starts_with_a_third": "3/4",
+   "slot_count": "3/4"
+  },
+  {
+   "L": 18,
+   "gcd6": 6,
+   "law": "keeps the quiet half of its slots: thirds when L/3 of them are 1",
+   "law_share_of_starts_with_a_third": "21/128",
+   "slot_count": "21/128"
+  },
+  {
+   "L": 19,
+   "gcd6": 1,
+   "law": "forgets its start; entry on at (t+s) mod 6 in {0,4}: thirds at every gate",
+   "law_share_of_starts_with_a_third": "3/4",
+   "slot_count": "3/4"
+  },
+  {
+   "L": 20,
+   "gcd6": 2,
+   "law": "freezes when the triangle ticks (RingLinks.return_even_freezes); keeps one parity of slots on 000/111",
+   "law_share_of_starts_with_a_third": "0",
+   "slot_count": "0"
+  },
+  {
+   "L": 21,
+   "gcd6": 3,
+   "law": "forgets its start; entry = NOT of the stream one tick back: halves",
+   "law_share_of_starts_with_a_third": "0",
+   "slot_count": "0"
+  },
+  {
+   "L": 22,
+   "gcd6": 2,
+   "law": "freezes when the triangle ticks (RingLinks.return_even_freezes); keeps one parity of slots on 000/111",
+   "law_share_of_starts_with_a_third": "0",
+   "slot_count": "0"
+  },
+  {
+   "L": 23,
+   "gcd6": 1,
+   "law": "forgets its start; entry on at (t+s) mod 6 in {0,4}: thirds at every gate",
+   "law_share_of_starts_with_a_third": "3/4",
+   "slot_count": "3/4"
+  },
+  {
+   "L": 24,
+   "gcd6": 6,
+   "law": "keeps the quiet half of its slots: thirds when L/3 of them are 1",
+   "law_share_of_starts_with_a_third": "495/4096",
+   "slot_count": "495/4096"
+  }
+ ],
+ "B_entry_kinds": [
+  {
+   "entry": "nor",
+   "L": 1,
+   "some_gate_third": "3/4",
+   "loop_shares": [
+    "1/3",
+    "1/2"
+   ]
+  },
+  {
+   "entry": "nor",
+   "L": 2,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "0",
+    "1/2",
+    "1"
+   ]
+  },
+  {
+   "entry": "nor",
+   "L": 3,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "1/2"
+   ]
+  },
+  {
+   "entry": "nor",
+   "L": 4,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "0",
+    "1/4",
+    "1/2",
+    "3/4",
+    "1"
+   ]
+  },
+  {
+   "entry": "nor",
+   "L": 5,
+   "some_gate_third": "3/4",
+   "loop_shares": [
+    "1/3",
+    "1/2",
+    "2/3"
+   ]
+  },
+  {
+   "entry": "nor",
+   "L": 6,
+   "some_gate_third": "3/8",
+   "loop_shares": [
+    "0",
+    "1/6",
+    "1/3",
+    "1/2",
+    "2/3",
+    "5/6",
+    "1"
+   ]
+  },
+  {
+   "entry": "nor",
+   "L": 7,
+   "some_gate_third": "3/4",
+   "loop_shares": [
+    "1/3",
+    "1/2",
+    "2/3"
+   ]
+  },
+  {
+   "entry": "nor",
+   "L": 8,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "0",
+    "1/8",
+    "1/4",
+    "3/8",
+    "1/2",
+    "5/8",
+    "3/4",
+    "7/8",
+    "1"
+   ]
+  },
+  {
+   "entry": "nor",
+   "L": 9,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "1/2"
+   ]
+  },
+  {
+   "entry": "nor",
+   "L": 10,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "0",
+    "1/10",
+    "1/5",
+    "3/10",
+    "2/5",
+    "1/2",
+    "3/5",
+    "7/10",
+    "4/5",
+    "9/10",
+    "1"
+   ]
+  },
+  {
+   "entry": "nor",
+   "L": 11,
+   "some_gate_third": "3/4",
+   "loop_shares": [
+    "1/3",
+    "1/2",
+    "2/3"
+   ]
+  },
+  {
+   "entry": "nor",
+   "L": 12,
+   "some_gate_third": "15/64",
+   "loop_shares": [
+    "0",
+    "1/12",
+    "1/6",
+    "1/4",
+    "1/3",
+    "5/12",
+    "1/2",
+    "7/12",
+    "2/3",
+    "3/4",
+    "5/6",
+    "11/12",
+    "1"
+   ]
+  },
+  {
+   "entry": "nor",
+   "L": 13,
+   "some_gate_third": "3/4",
+   "loop_shares": [
+    "1/3",
+    "1/2",
+    "2/3"
+   ]
+  },
+  {
+   "entry": "nand",
+   "L": 1,
+   "some_gate_third": "3/4",
+   "loop_shares": [
+    "1/2",
+    "2/3"
+   ]
+  },
+  {
+   "entry": "nand",
+   "L": 2,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "0",
+    "1/2",
+    "1"
+   ]
+  },
+  {
+   "entry": "nand",
+   "L": 3,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "1/2"
+   ]
+  },
+  {
+   "entry": "nand",
+   "L": 4,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "0",
+    "1/4",
+    "1/2",
+    "3/4",
+    "1"
+   ]
+  },
+  {
+   "entry": "nand",
+   "L": 5,
+   "some_gate_third": "3/4",
+   "loop_shares": [
+    "1/3",
+    "1/2",
+    "2/3"
+   ]
+  },
+  {
+   "entry": "nand",
+   "L": 6,
+   "some_gate_third": "3/8",
+   "loop_shares": [
+    "0",
+    "1/6",
+    "1/3",
+    "1/2",
+    "2/3",
+    "5/6",
+    "1"
+   ]
+  },
+  {
+   "entry": "nand",
+   "L": 7,
+   "some_gate_third": "3/4",
+   "loop_shares": [
+    "1/3",
+    "1/2",
+    "2/3"
+   ]
+  },
+  {
+   "entry": "nand",
+   "L": 8,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "0",
+    "1/8",
+    "1/4",
+    "3/8",
+    "1/2",
+    "5/8",
+    "3/4",
+    "7/8",
+    "1"
+   ]
+  },
+  {
+   "entry": "nand",
+   "L": 9,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "1/2"
+   ]
+  },
+  {
+   "entry": "nand",
+   "L": 10,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "0",
+    "1/10",
+    "1/5",
+    "3/10",
+    "2/5",
+    "1/2",
+    "3/5",
+    "7/10",
+    "4/5",
+    "9/10",
+    "1"
+   ]
+  },
+  {
+   "entry": "nand",
+   "L": 11,
+   "some_gate_third": "3/4",
+   "loop_shares": [
+    "1/3",
+    "1/2",
+    "2/3"
+   ]
+  },
+  {
+   "entry": "nand",
+   "L": 12,
+   "some_gate_third": "15/64",
+   "loop_shares": [
+    "0",
+    "1/12",
+    "1/6",
+    "1/4",
+    "1/3",
+    "5/12",
+    "1/2",
+    "7/12",
+    "2/3",
+    "3/4",
+    "5/6",
+    "11/12",
+    "1"
+   ]
+  },
+  {
+   "entry": "nand",
+   "L": 13,
+   "some_gate_third": "3/4",
+   "loop_shares": [
+    "1/3",
+    "1/2",
+    "2/3"
+   ]
+  },
+  {
+   "entry": "xnor",
+   "L": 1,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "1/2"
+   ]
+  },
+  {
+   "entry": "xnor",
+   "L": 2,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "1/4",
+    "5/12",
+    "7/12",
+    "3/4"
+   ]
+  },
+  {
+   "entry": "xnor",
+   "L": 3,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "1/2"
+   ]
+  },
+  {
+   "entry": "xnor",
+   "L": 4,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "1/4",
+    "5/12",
+    "1/2",
+    "7/12",
+    "3/4"
+   ]
+  },
+  {
+   "entry": "xnor",
+   "L": 5,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "1/2"
+   ]
+  },
+  {
+   "entry": "xnor",
+   "L": 6,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "1/4",
+    "5/12",
+    "7/12",
+    "3/4"
+   ]
+  },
+  {
+   "entry": "xnor",
+   "L": 7,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "1/2"
+   ]
+  },
+  {
+   "entry": "xnor",
+   "L": 8,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "1/4",
+    "3/8",
+    "5/12",
+    "11/24",
+    "1/2",
+    "13/24",
+    "7/12",
+    "5/8",
+    "3/4"
+   ]
+  },
+  {
+   "entry": "xnor",
+   "L": 9,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "1/2"
+   ]
+  },
+  {
+   "entry": "xnor",
+   "L": 10,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "1/4",
+    "7/20",
+    "5/12",
+    "9/20",
+    "29/60",
+    "31/60",
+    "11/20",
+    "7/12",
+    "13/20",
+    "3/4"
+   ]
+  },
+  {
+   "entry": "xnor",
+   "L": 11,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "1/2"
+   ]
+  },
+  {
+   "entry": "xnor",
+   "L": 12,
+   "some_gate_third": "3/16",
+   "loop_shares": [
+    "1/4",
+    "1/3",
+    "5/12",
+    "1/2",
+    "7/12",
+    "2/3",
+    "3/4"
+   ]
+  },
+  {
+   "entry": "xnor",
+   "L": 13,
+   "some_gate_third": "0",
+   "loop_shares": [
+    "1/2"
+   ]
+  }
+ ],
+ "A_storeys": [
+  {
+   "storey": "E5 = D5",
+   "arms": [
+    1,
+    1,
+    2
+   ],
+   "reading": "own",
+   "talk_back": false,
+   "gates": 7,
+   "starts": 128,
+   "thirds_share": "0",
+   "periods": {
+    "2": "1/4",
+    "6": "3/4"
+   },
+   "joint_period": 6,
+   "n_cycles": 5,
+   "loop_shares": {
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "3d": [
+     "1/2"
+    ]
+   },
+   "listener_shares_triangle_ticking": {
+    "2": [
+     "0",
+     "1"
+    ]
+   },
+   "listener_shares_triangle_000_111": {
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ]
+   }
+  },
+  {
+   "storey": "E5 = D5",
+   "arms": [
+    1,
+    1,
+    2
+   ],
+   "reading": "own",
+   "talk_back": true,
+   "gates": 7,
+   "starts": 128,
+   "thirds_share": "0",
+   "periods": {
+    "1": "37/128",
+    "2": "91/128"
+   },
+   "joint_period": 2,
+   "n_cycles": 7,
+   "loop_shares": {
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "3d": [
+     "0",
+     "1",
+     "1/2"
+    ]
+   }
+  },
+  {
+   "storey": "E5 = D5",
+   "arms": [
+    1,
+    1,
+    2
+   ],
+   "reading": "shared",
+   "talk_back": false,
+   "gates": 5,
+   "starts": 32,
+   "thirds_share": "3/4",
+   "periods": {
+    "2": "1/4",
+    "6": "3/4"
+   },
+   "joint_period": 6,
+   "n_cycles": 2,
+   "loop_shares": {
+    "1": [
+     "1/2",
+     "1/3"
+    ],
+    "3d": [
+     "1/2"
+    ]
+   }
+  },
+  {
+   "storey": "E5 = D5",
+   "arms": [
+    1,
+    1,
+    2
+   ],
+   "reading": "shared",
+   "talk_back": true,
+   "gates": 5,
+   "starts": 32,
+   "thirds_share": "3/4",
+   "periods": {
+    "2": "1/4",
+    "6": "3/4"
+   },
+   "joint_period": 6,
+   "n_cycles": 2,
+   "loop_shares": {
+    "1": [
+     "1/2",
+     "1/3"
+    ],
+    "3d": [
+     "1/2"
+    ]
+   }
+  },
+  {
+   "storey": "E6",
+   "arms": [
+    1,
+    2,
+    2
+   ],
+   "reading": "own",
+   "talk_back": false,
+   "gates": 8,
+   "starts": 256,
+   "thirds_share": "0",
+   "periods": {
+    "2": "1/4",
+    "6": "3/4"
+   },
+   "joint_period": 6,
+   "n_cycles": 3,
+   "loop_shares": {
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "3d": [
+     "1/2"
+    ],
+    "3": [
+     "1/2"
+    ]
+   },
+   "listener_shares_triangle_ticking": {
+    "2": [
+     "0",
+     "1"
+    ],
+    "3": [
+     "1/2"
+    ]
+   },
+   "listener_shares_triangle_000_111": {
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "3": [
+     "1/2"
+    ]
+   }
+  },
+  {
+   "storey": "E6",
+   "arms": [
+    1,
+    2,
+    2
+   ],
+   "reading": "own",
+   "talk_back": true,
+   "gates": 8,
+   "starts": 256,
+   "thirds_share": "0",
+   "periods": {
+    "2": "39/64",
+    "6": "25/64"
+   },
+   "joint_period": 6,
+   "n_cycles": 4,
+   "loop_shares": {
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "3d": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "3": [
+     "1/2"
+    ]
+   }
+  },
+  {
+   "storey": "E6",
+   "arms": [
+    1,
+    2,
+    2
+   ],
+   "reading": "shared",
+   "talk_back": false,
+   "gates": 6,
+   "starts": 64,
+   "thirds_share": "3/4",
+   "periods": {
+    "2": "1/4",
+    "6": "3/4"
+   },
+   "joint_period": 6,
+   "n_cycles": 3,
+   "loop_shares": {
+    "1": [
+     "1/2",
+     "1/3"
+    ],
+    "3d": [
+     "1/2"
+    ],
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ]
+   }
+  },
+  {
+   "storey": "E6",
+   "arms": [
+    1,
+    2,
+    2
+   ],
+   "reading": "shared",
+   "talk_back": true,
+   "gates": 6,
+   "starts": 64,
+   "thirds_share": "3/4",
+   "periods": {
+    "2": "1/4",
+    "6": "3/4"
+   },
+   "joint_period": 6,
+   "n_cycles": 3,
+   "loop_shares": {
+    "1": [
+     "1/2",
+     "1/3"
+    ],
+    "3d": [
+     "1/2"
+    ],
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ]
+   }
+  },
+  {
+   "storey": "E7",
+   "arms": [
+    1,
+    2,
+    3
+   ],
+   "reading": "own",
+   "talk_back": false,
+   "gates": 9,
+   "starts": 512,
+   "thirds_share": "0",
+   "periods": {
+    "2": "1/8",
+    "4": "1/8",
+    "6": "3/4"
+   },
+   "joint_period": 12,
+   "n_cycles": 7,
+   "loop_shares": {
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "3d": [
+     "1/2"
+    ],
+    "4": [
+     "0",
+     "1",
+     "1/2",
+     "1/4",
+     "3/4"
+    ]
+   },
+   "listener_shares_triangle_ticking": {
+    "2": [
+     "0",
+     "1"
+    ],
+    "4": [
+     "0",
+     "1"
+    ]
+   },
+   "listener_shares_triangle_000_111": {
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "4": [
+     "0",
+     "1",
+     "1/2",
+     "1/4",
+     "3/4"
+    ]
+   }
+  },
+  {
+   "storey": "E7",
+   "arms": [
+    1,
+    2,
+    3
+   ],
+   "reading": "own",
+   "talk_back": true,
+   "gates": 9,
+   "starts": 512,
+   "thirds_share": "0",
+   "periods": {
+    "1": "35/512",
+    "2": "63/256",
+    "4": "351/512"
+   },
+   "joint_period": 4,
+   "n_cycles": 13,
+   "loop_shares": {
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "3d": [
+     "0",
+     "1",
+     "1/2",
+     "1/4",
+     "3/4"
+    ],
+    "4": [
+     "0",
+     "1",
+     "1/2",
+     "1/4",
+     "3/4"
+    ]
+   }
+  },
+  {
+   "storey": "E7",
+   "arms": [
+    1,
+    2,
+    3
+   ],
+   "reading": "shared",
+   "talk_back": false,
+   "gates": 7,
+   "starts": 128,
+   "thirds_share": "3/4",
+   "periods": {
+    "2": "1/4",
+    "6": "3/4"
+   },
+   "joint_period": 6,
+   "n_cycles": 2,
+   "loop_shares": {
+    "1": [
+     "1/2",
+     "1/3"
+    ],
+    "3d": [
+     "1/2"
+    ],
+    "3": [
+     "1/2"
+    ]
+   }
+  },
+  {
+   "storey": "E7",
+   "arms": [
+    1,
+    2,
+    3
+   ],
+   "reading": "shared",
+   "talk_back": true,
+   "gates": 7,
+   "starts": 128,
+   "thirds_share": "3/4",
+   "periods": {
+    "2": "1/4",
+    "6": "3/4"
+   },
+   "joint_period": 6,
+   "n_cycles": 2,
+   "loop_shares": {
+    "1": [
+     "1/2",
+     "1/3"
+    ],
+    "3d": [
+     "1/2"
+    ],
+    "3": [
+     "1/2"
+    ]
+   }
+  },
+  {
+   "storey": "E8",
+   "arms": [
+    1,
+    2,
+    4
+   ],
+   "reading": "own",
+   "talk_back": false,
+   "gates": 10,
+   "starts": 1024,
+   "thirds_share": "3/4",
+   "periods": {
+    "2": "1/4",
+    "6": "3/4"
+   },
+   "joint_period": 6,
+   "n_cycles": 3,
+   "loop_shares": {
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "3d": [
+     "1/2"
+    ],
+    "5": [
+     "1/2",
+     "1/3",
+     "2/3"
+    ]
+   },
+   "listener_shares_triangle_ticking": {
+    "2": [
+     "0",
+     "1"
+    ],
+    "5": [
+     "1/3",
+     "2/3"
+    ]
+   },
+   "listener_shares_triangle_000_111": {
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "5": [
+     "1/2"
+    ]
+   }
+  },
+  {
+   "storey": "E8",
+   "arms": [
+    1,
+    2,
+    4
+   ],
+   "reading": "own",
+   "talk_back": true,
+   "gates": 10,
+   "starts": 1024,
+   "thirds_share": "0",
+   "periods": {
+    "2": "285/512",
+    "10": "227/512"
+   },
+   "joint_period": 10,
+   "n_cycles": 6,
+   "loop_shares": {
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "3d": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "5": [
+     "1/2"
+    ]
+   }
+  },
+  {
+   "storey": "E8",
+   "arms": [
+    1,
+    2,
+    4
+   ],
+   "reading": "shared",
+   "talk_back": false,
+   "gates": 8,
+   "starts": 256,
+   "thirds_share": "3/4",
+   "periods": {
+    "2": "1/8",
+    "4": "1/8",
+    "6": "3/4"
+   },
+   "joint_period": 12,
+   "n_cycles": 4,
+   "loop_shares": {
+    "1": [
+     "1/2",
+     "1/3"
+    ],
+    "3d": [
+     "1/2"
+    ],
+    "4": [
+     "0",
+     "1",
+     "1/2",
+     "1/4",
+     "3/4"
+    ]
+   }
+  },
+  {
+   "storey": "E8",
+   "arms": [
+    1,
+    2,
+    4
+   ],
+   "reading": "shared",
+   "talk_back": true,
+   "gates": 8,
+   "starts": 256,
+   "thirds_share": "3/4",
+   "periods": {
+    "2": "1/8",
+    "4": "1/8",
+    "6": "3/4"
+   },
+   "joint_period": 12,
+   "n_cycles": 4,
+   "loop_shares": {
+    "1": [
+     "1/2",
+     "1/3"
+    ],
+    "3d": [
+     "1/2"
+    ],
+    "4": [
+     "0",
+     "1",
+     "1/2",
+     "1/4",
+     "3/4"
+    ]
+   }
+  },
+  {
+   "storey": "closing (affine E8)",
+   "arms": [
+    1,
+    2,
+    5
+   ],
+   "reading": "own",
+   "talk_back": false,
+   "gates": 11,
+   "starts": 2048,
+   "thirds_share": "3/8",
+   "periods": {
+    "2": "1/16",
+    "6": "15/16"
+   },
+   "joint_period": 6,
+   "n_cycles": 16,
+   "loop_shares": {
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "3d": [
+     "1/2"
+    ],
+    "6": [
+     "0",
+     "1",
+     "1/2",
+     "1/3",
+     "1/6",
+     "2/3",
+     "5/6"
+    ]
+   },
+   "listener_shares_triangle_ticking": {
+    "2": [
+     "0",
+     "1"
+    ],
+    "6": [
+     "0",
+     "1",
+     "1/2",
+     "1/3",
+     "1/6",
+     "2/3",
+     "5/6"
+    ]
+   },
+   "listener_shares_triangle_000_111": {
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "6": [
+     "0",
+     "1",
+     "1/2",
+     "1/3",
+     "1/6",
+     "2/3",
+     "5/6"
+    ]
+   }
+  },
+  {
+   "storey": "closing (affine E8)",
+   "arms": [
+    1,
+    2,
+    5
+   ],
+   "reading": "own",
+   "talk_back": true,
+   "gates": 11,
+   "starts": 2048,
+   "thirds_share": "137/256",
+   "periods": {
+    "1": "35/2048",
+    "2": "199/2048",
+    "3": "21/512",
+    "6": "865/1024"
+   },
+   "joint_period": 6,
+   "n_cycles": 26,
+   "loop_shares": {
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "3d": [
+     "0",
+     "1",
+     "1/2",
+     "1/3",
+     "1/6",
+     "2/3",
+     "5/6"
+    ],
+    "6": [
+     "0",
+     "1",
+     "1/2",
+     "1/3",
+     "1/6",
+     "2/3",
+     "5/6"
+    ]
+   }
+  },
+  {
+   "storey": "closing (affine E8)",
+   "arms": [
+    1,
+    2,
+    5
+   ],
+   "reading": "shared",
+   "talk_back": false,
+   "gates": 9,
+   "starts": 512,
+   "thirds_share": "3/4",
+   "periods": {
+    "2": "1/4",
+    "6": "3/4"
+   },
+   "joint_period": 6,
+   "n_cycles": 2,
+   "loop_shares": {
+    "1": [
+     "1/2",
+     "1/3"
+    ],
+    "3d": [
+     "1/2"
+    ],
+    "5": [
+     "1/2",
+     "1/3",
+     "2/3"
+    ]
+   }
+  },
+  {
+   "storey": "closing (affine E8)",
+   "arms": [
+    1,
+    2,
+    5
+   ],
+   "reading": "shared",
+   "talk_back": true,
+   "gates": 9,
+   "starts": 512,
+   "thirds_share": "3/4",
+   "periods": {
+    "2": "1/4",
+    "6": "3/4"
+   },
+   "joint_period": 6,
+   "n_cycles": 2,
+   "loop_shares": {
+    "1": [
+     "1/2",
+     "1/3"
+    ],
+    "3d": [
+     "1/2"
+    ],
+    "5": [
+     "1/2",
+     "1/3",
+     "2/3"
+    ]
+   }
+  }
+ ],
+ "A_low_storeys": [
+  {
+   "drawing": "triangle + hanging node",
+   "gates": 4,
+   "starts": 16,
+   "thirds_share": "0",
+   "periods": {
+    "2": "1/4",
+    "6": "3/4"
+   },
+   "joint_period": 6,
+   "n_cycles": 2,
+   "loop_shares": {
+    "3d": [
+     "1/2"
+    ],
+    "1": [
+     "1/2"
+    ]
+   }
+  },
+  {
+   "drawing": "triangle + latch (node 4 closed anyway: arms 2 and 1)",
+   "gates": 5,
+   "starts": 32,
+   "thirds_share": "0",
+   "periods": {
+    "2": "1/4",
+    "6": "3/4"
+   },
+   "joint_period": 6,
+   "n_cycles": 3,
+   "loop_shares": {
+    "2": [
+     "0",
+     "1",
+     "1/2"
+    ],
+    "3d": [
+     "1/2"
+    ]
+   }
+  },
+  {
+   "drawing": "square alone",
+   "gates": 4,
+   "starts": 16,
+   "thirds_share": "0",
+   "periods": {
+    "1": "1/8",
+    "2": "1/8",
+    "4": "3/4"
+   },
+   "joint_period": 4,
+   "n_cycles": 6,
+   "loop_shares": {
+    "4d": [
+     "0",
+     "1",
+     "1/2",
+     "1/4",
+     "3/4"
+    ]
+   }
+  },
+  {
+   "drawing": "E3: triangle alone",
+   "gates": 3,
+   "starts": 8,
+   "thirds_share": "0",
+   "periods": {
+    "2": "1/4",
+    "6": "3/4"
+   },
+   "joint_period": 6,
+   "n_cycles": 2,
+   "loop_shares": {
+    "3d": [
+     "1/2"
+    ]
+   }
+  }
+ ],
+ "C_trees": [
+  {
+   "n": 4,
+   "arms": [
+    1,
+    1,
+    1
+   ],
+   "name": "D4",
+   "loops": [
+    2,
+    2,
+    2
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "3/2",
+   "finite_type": true,
+   "pairwise_coprime": false,
+   "free_joint_period": 2,
+   "coxeter": 6,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 5,
+   "arms": [
+    1,
+    1,
+    2
+   ],
+   "name": "D5",
+   "loops": [
+    2,
+    2,
+    3
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "4/3",
+   "finite_type": true,
+   "pairwise_coprime": false,
+   "free_joint_period": 6,
+   "coxeter": 8,
+   "listen": {
+    "thirds_share": "0",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/4",
+     "6": "3/4"
+    },
+    "n_cycles": 5
+   },
+   "law_listeners": {
+    "2": 2
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 6,
+   "arms": [
+    1,
+    1,
+    3
+   ],
+   "name": "D6",
+   "loops": [
+    2,
+    2,
+    4
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "5/4",
+   "finite_type": true,
+   "pairwise_coprime": false,
+   "free_joint_period": 4,
+   "coxeter": 10,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 6,
+   "arms": [
+    1,
+    2,
+    2
+   ],
+   "name": "E6",
+   "loops": [
+    2,
+    3,
+    3
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "7/6",
+   "finite_type": true,
+   "pairwise_coprime": false,
+   "free_joint_period": 6,
+   "coxeter": 12,
+   "listen": {
+    "thirds_share": "0",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/4",
+     "6": "3/4"
+    },
+    "n_cycles": 3
+   },
+   "law_listeners": {
+    "2": 2,
+    "3": 3
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 7,
+   "arms": [
+    1,
+    1,
+    4
+   ],
+   "name": "D7",
+   "loops": [
+    2,
+    2,
+    5
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "6/5",
+   "finite_type": true,
+   "pairwise_coprime": false,
+   "free_joint_period": 10,
+   "coxeter": 12,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 7,
+   "arms": [
+    1,
+    2,
+    3
+   ],
+   "name": "E7",
+   "loops": [
+    2,
+    3,
+    4
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "13/12",
+   "finite_type": true,
+   "pairwise_coprime": false,
+   "free_joint_period": 12,
+   "coxeter": 18,
+   "listen": {
+    "thirds_share": "0",
+    "joint_period": 12,
+    "periods": {
+     "2": "1/8",
+     "4": "1/8",
+     "6": "3/4"
+    },
+    "n_cycles": 7
+   },
+   "law_listeners": {
+    "2": 2,
+    "4": 2
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 7,
+   "arms": [
+    2,
+    2,
+    2
+   ],
+   "name": "affine E6",
+   "loops": [
+    3,
+    3,
+    3
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "1",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 6,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "0",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/4",
+     "6": "3/4"
+    },
+    "n_cycles": 2
+   },
+   "law_listeners": {
+    "3": 3
+   },
+   "shared_hub_thirds_share": "0"
+  },
+  {
+   "n": 8,
+   "arms": [
+    1,
+    1,
+    5
+   ],
+   "name": "D8",
+   "loops": [
+    2,
+    2,
+    6
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "7/6",
+   "finite_type": true,
+   "pairwise_coprime": false,
+   "free_joint_period": 6,
+   "coxeter": 14,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "15/32"
+  },
+  {
+   "n": 8,
+   "arms": [
+    1,
+    2,
+    4
+   ],
+   "name": "E8",
+   "loops": [
+    2,
+    3,
+    5
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "31/30",
+   "finite_type": true,
+   "pairwise_coprime": true,
+   "free_joint_period": 30,
+   "coxeter": 30,
+   "listen": {
+    "thirds_share": "3/4",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/4",
+     "6": "3/4"
+    },
+    "n_cycles": 3
+   },
+   "law_listeners": {
+    "2": 2,
+    "5": 1
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 8,
+   "arms": [
+    1,
+    3,
+    3
+   ],
+   "name": "affine E7",
+   "loops": [
+    2,
+    4,
+    4
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "1",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 4,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 8,
+   "arms": [
+    2,
+    2,
+    3
+   ],
+   "name": "",
+   "loops": [
+    3,
+    3,
+    4
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "11/12",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 12,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "0",
+    "joint_period": 12,
+    "periods": {
+     "2": "1/8",
+     "4": "1/8",
+     "6": "3/4"
+    },
+    "n_cycles": 4
+   },
+   "law_listeners": {
+    "3": 3,
+    "4": 2
+   },
+   "shared_hub_thirds_share": "0"
+  },
+  {
+   "n": 9,
+   "arms": [
+    1,
+    1,
+    6
+   ],
+   "name": "D9",
+   "loops": [
+    2,
+    2,
+    7
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "8/7",
+   "finite_type": true,
+   "pairwise_coprime": false,
+   "free_joint_period": 14,
+   "coxeter": 16,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 9,
+   "arms": [
+    1,
+    2,
+    5
+   ],
+   "name": "affine E8 (E9)",
+   "loops": [
+    2,
+    3,
+    6
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "1",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 6,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "3/8",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/16",
+     "6": "15/16"
+    },
+    "n_cycles": 16
+   },
+   "law_listeners": {
+    "2": 2,
+    "6": 6
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 9,
+   "arms": [
+    1,
+    3,
+    4
+   ],
+   "name": "",
+   "loops": [
+    2,
+    4,
+    5
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "19/20",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 20,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 9,
+   "arms": [
+    2,
+    2,
+    4
+   ],
+   "name": "",
+   "loops": [
+    3,
+    3,
+    5
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "13/15",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 30,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "3/4",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/4",
+     "6": "3/4"
+    },
+    "n_cycles": 2
+   },
+   "law_listeners": {
+    "3": 3,
+    "5": 1
+   },
+   "shared_hub_thirds_share": "0"
+  },
+  {
+   "n": 9,
+   "arms": [
+    2,
+    3,
+    3
+   ],
+   "name": "",
+   "loops": [
+    3,
+    4,
+    4
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "5/6",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 12,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "0",
+    "joint_period": 12,
+    "periods": {
+     "2": "1/16",
+     "4": "3/16",
+     "6": "3/4"
+    },
+    "n_cycles": 11
+   },
+   "law_listeners": {
+    "4": 2
+   },
+   "shared_hub_thirds_share": "0"
+  },
+  {
+   "n": 10,
+   "arms": [
+    1,
+    1,
+    7
+   ],
+   "name": "D10",
+   "loops": [
+    2,
+    2,
+    8
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "9/8",
+   "finite_type": true,
+   "pairwise_coprime": false,
+   "free_joint_period": 8,
+   "coxeter": 18,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 10,
+   "arms": [
+    1,
+    2,
+    6
+   ],
+   "name": "E10",
+   "loops": [
+    2,
+    3,
+    7
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "41/42",
+   "finite_type": false,
+   "pairwise_coprime": true,
+   "free_joint_period": 42,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "3/4",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/4",
+     "6": "3/4"
+    },
+    "n_cycles": 3
+   },
+   "law_listeners": {
+    "2": 2,
+    "7": 1
+   },
+   "shared_hub_thirds_share": "27/32"
+  },
+  {
+   "n": 10,
+   "arms": [
+    1,
+    3,
+    5
+   ],
+   "name": "",
+   "loops": [
+    2,
+    4,
+    6
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "11/12",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 12,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "15/32"
+  },
+  {
+   "n": 10,
+   "arms": [
+    1,
+    4,
+    4
+   ],
+   "name": "",
+   "loops": [
+    2,
+    5,
+    5
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "9/10",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 10,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 10,
+   "arms": [
+    2,
+    2,
+    5
+   ],
+   "name": "",
+   "loops": [
+    3,
+    3,
+    6
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "5/6",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 6,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "3/8",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/16",
+     "6": "15/16"
+    },
+    "n_cycles": 12
+   },
+   "law_listeners": {
+    "3": 3,
+    "6": 6
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 10,
+   "arms": [
+    2,
+    3,
+    4
+   ],
+   "name": "",
+   "loops": [
+    3,
+    4,
+    5
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "47/60",
+   "finite_type": false,
+   "pairwise_coprime": true,
+   "free_joint_period": 60,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "3/4",
+    "joint_period": 12,
+    "periods": {
+     "2": "1/8",
+     "4": "1/8",
+     "6": "3/4"
+    },
+    "n_cycles": 4
+   },
+   "law_listeners": {
+    "4": 2,
+    "5": 1
+   },
+   "shared_hub_thirds_share": "0"
+  },
+  {
+   "n": 10,
+   "arms": [
+    3,
+    3,
+    3
+   ],
+   "name": "",
+   "loops": [
+    4,
+    4,
+    4
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "3/4",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 4,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 11,
+   "arms": [
+    1,
+    1,
+    8
+   ],
+   "name": "D11",
+   "loops": [
+    2,
+    2,
+    9
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "10/9",
+   "finite_type": true,
+   "pairwise_coprime": false,
+   "free_joint_period": 18,
+   "coxeter": 20,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 11,
+   "arms": [
+    1,
+    2,
+    7
+   ],
+   "name": "E11",
+   "loops": [
+    2,
+    3,
+    8
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "23/24",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 24,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "0",
+    "joint_period": 24,
+    "periods": {
+     "2": "1/32",
+     "4": "1/32",
+     "6": "3/4",
+     "8": "3/16"
+    },
+    "n_cycles": 13
+   },
+   "law_listeners": {
+    "2": 2,
+    "8": 2
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 11,
+   "arms": [
+    1,
+    3,
+    6
+   ],
+   "name": "",
+   "loops": [
+    2,
+    4,
+    7
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "25/28",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 28,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 11,
+   "arms": [
+    1,
+    4,
+    5
+   ],
+   "name": "",
+   "loops": [
+    2,
+    5,
+    6
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "13/15",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 30,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "3/4"
+  },
+  {
+   "n": 11,
+   "arms": [
+    2,
+    2,
+    6
+   ],
+   "name": "",
+   "loops": [
+    3,
+    3,
+    7
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "17/21",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 42,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "3/4",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/4",
+     "6": "3/4"
+    },
+    "n_cycles": 2
+   },
+   "law_listeners": {
+    "3": 3,
+    "7": 1
+   },
+   "shared_hub_thirds_share": "3/8"
+  },
+  {
+   "n": 11,
+   "arms": [
+    2,
+    3,
+    5
+   ],
+   "name": "",
+   "loops": [
+    3,
+    4,
+    6
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "3/4",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 12,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "3/8",
+    "joint_period": 12,
+    "periods": {
+     "2": "1/32",
+     "4": "1/32",
+     "6": "27/32",
+     "12": "3/32"
+    },
+    "n_cycles": 20
+   },
+   "law_listeners": {
+    "4": 2,
+    "6": 6
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 11,
+   "arms": [
+    2,
+    4,
+    4
+   ],
+   "name": "",
+   "loops": [
+    3,
+    5,
+    5
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "11/15",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 30,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "3/4",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/4",
+     "6": "3/4"
+    },
+    "n_cycles": 2
+   },
+   "law_listeners": {
+    "5": 1
+   },
+   "shared_hub_thirds_share": "0"
+  },
+  {
+   "n": 11,
+   "arms": [
+    3,
+    3,
+    4
+   ],
+   "name": "",
+   "loops": [
+    4,
+    4,
+    5
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "7/10",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 20,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 12,
+   "arms": [
+    1,
+    1,
+    9
+   ],
+   "name": "D12",
+   "loops": [
+    2,
+    2,
+    10
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "11/10",
+   "finite_type": true,
+   "pairwise_coprime": false,
+   "free_joint_period": 10,
+   "coxeter": 22,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 12,
+   "arms": [
+    1,
+    2,
+    8
+   ],
+   "name": "E12",
+   "loops": [
+    2,
+    3,
+    9
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "17/18",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 18,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "0",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/4",
+     "6": "3/4"
+    },
+    "n_cycles": 3
+   },
+   "law_listeners": {
+    "2": 2,
+    "9": 3
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 12,
+   "arms": [
+    1,
+    3,
+    7
+   ],
+   "name": "",
+   "loops": [
+    2,
+    4,
+    8
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "7/8",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 8,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 12,
+   "arms": [
+    1,
+    4,
+    6
+   ],
+   "name": "",
+   "loops": [
+    2,
+    5,
+    7
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "59/70",
+   "finite_type": false,
+   "pairwise_coprime": true,
+   "free_joint_period": 70,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 12,
+   "arms": [
+    1,
+    5,
+    5
+   ],
+   "name": "",
+   "loops": [
+    2,
+    6,
+    6
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "5/6",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 6,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "1305/2048"
+  },
+  {
+   "n": 12,
+   "arms": [
+    2,
+    2,
+    7
+   ],
+   "name": "",
+   "loops": [
+    3,
+    3,
+    8
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "19/24",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 24,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "0",
+    "joint_period": 24,
+    "periods": {
+     "2": "1/32",
+     "4": "1/32",
+     "6": "3/4",
+     "8": "3/16"
+    },
+    "n_cycles": 7
+   },
+   "law_listeners": {
+    "3": 3,
+    "8": 2
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 12,
+   "arms": [
+    2,
+    3,
+    6
+   ],
+   "name": "",
+   "loops": [
+    3,
+    4,
+    7
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "61/84",
+   "finite_type": false,
+   "pairwise_coprime": true,
+   "free_joint_period": 84,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "3/4",
+    "joint_period": 12,
+    "periods": {
+     "2": "1/8",
+     "4": "1/8",
+     "6": "3/4"
+    },
+    "n_cycles": 4
+   },
+   "law_listeners": {
+    "4": 2,
+    "7": 1
+   },
+   "shared_hub_thirds_share": "3/8"
+  },
+  {
+   "n": 12,
+   "arms": [
+    2,
+    4,
+    5
+   ],
+   "name": "",
+   "loops": [
+    3,
+    5,
+    6
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "7/10",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 30,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "27/32",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/16",
+     "6": "15/16"
+    },
+    "n_cycles": 12
+   },
+   "law_listeners": {
+    "5": 1,
+    "6": 6
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 12,
+   "arms": [
+    3,
+    3,
+    5
+   ],
+   "name": "",
+   "loops": [
+    4,
+    4,
+    6
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "2/3",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 12,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "15/32"
+  },
+  {
+   "n": 12,
+   "arms": [
+    3,
+    4,
+    4
+   ],
+   "name": "",
+   "loops": [
+    4,
+    5,
+    5
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "13/20",
+   "finite_type": false,
+   "pairwise_coprime": false,
+   "free_joint_period": 20,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 5,
+   "arms": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "name": "affine D4",
+   "loops": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "2",
+   "finite_type": null,
+   "pairwise_coprime": false,
+   "free_joint_period": 2,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 6,
+   "arms": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "name": "",
+   "loops": [
+    2,
+    2,
+    2,
+    3
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "11/6",
+   "finite_type": null,
+   "pairwise_coprime": false,
+   "free_joint_period": 6,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "0",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/4",
+     "6": "3/4"
+    },
+    "n_cycles": 9
+   },
+   "law_listeners": {
+    "2": 2
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 7,
+   "arms": [
+    1,
+    1,
+    1,
+    3
+   ],
+   "name": "",
+   "loops": [
+    2,
+    2,
+    2,
+    4
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "7/4",
+   "finite_type": null,
+   "pairwise_coprime": false,
+   "free_joint_period": 4,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 7,
+   "arms": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "name": "",
+   "loops": [
+    2,
+    2,
+    3,
+    3
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "5/3",
+   "finite_type": null,
+   "pairwise_coprime": false,
+   "free_joint_period": 6,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "0",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/4",
+     "6": "3/4"
+    },
+    "n_cycles": 5
+   },
+   "law_listeners": {
+    "2": 2,
+    "3": 3
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 8,
+   "arms": [
+    1,
+    1,
+    1,
+    4
+   ],
+   "name": "",
+   "loops": [
+    2,
+    2,
+    2,
+    5
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "17/10",
+   "finite_type": null,
+   "pairwise_coprime": false,
+   "free_joint_period": 10,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 8,
+   "arms": [
+    1,
+    1,
+    2,
+    3
+   ],
+   "name": "",
+   "loops": [
+    2,
+    2,
+    3,
+    4
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "19/12",
+   "finite_type": null,
+   "pairwise_coprime": false,
+   "free_joint_period": 12,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "0",
+    "joint_period": 12,
+    "periods": {
+     "2": "1/8",
+     "4": "1/8",
+     "6": "3/4"
+    },
+    "n_cycles": 13
+   },
+   "law_listeners": {
+    "2": 2,
+    "4": 2
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 8,
+   "arms": [
+    1,
+    2,
+    2,
+    2
+   ],
+   "name": "",
+   "loops": [
+    2,
+    3,
+    3,
+    3
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "3/2",
+   "finite_type": null,
+   "pairwise_coprime": false,
+   "free_joint_period": 6,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "0",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/4",
+     "6": "3/4"
+    },
+    "n_cycles": 3
+   },
+   "law_listeners": {
+    "2": 2,
+    "3": 3
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 9,
+   "arms": [
+    1,
+    1,
+    1,
+    5
+   ],
+   "name": "",
+   "loops": [
+    2,
+    2,
+    2,
+    6
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "5/3",
+   "finite_type": null,
+   "pairwise_coprime": false,
+   "free_joint_period": 6,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "15/32"
+  },
+  {
+   "n": 9,
+   "arms": [
+    1,
+    1,
+    2,
+    4
+   ],
+   "name": "",
+   "loops": [
+    2,
+    2,
+    3,
+    5
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "23/15",
+   "finite_type": null,
+   "pairwise_coprime": false,
+   "free_joint_period": 30,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "3/4",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/4",
+     "6": "3/4"
+    },
+    "n_cycles": 5
+   },
+   "law_listeners": {
+    "2": 2,
+    "5": 1
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 9,
+   "arms": [
+    1,
+    1,
+    3,
+    3
+   ],
+   "name": "",
+   "loops": [
+    2,
+    2,
+    4,
+    4
+   ],
+   "triangle": false,
+   "sum_inverse_loops": "3/2",
+   "finite_type": null,
+   "pairwise_coprime": false,
+   "free_joint_period": 4,
+   "coxeter": null,
+   "listen": "no triangle: rule undefined",
+   "any_driver_best_thirds": "0"
+  },
+  {
+   "n": 9,
+   "arms": [
+    1,
+    2,
+    2,
+    3
+   ],
+   "name": "",
+   "loops": [
+    2,
+    3,
+    3,
+    4
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "17/12",
+   "finite_type": null,
+   "pairwise_coprime": false,
+   "free_joint_period": 12,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "0",
+    "joint_period": 12,
+    "periods": {
+     "2": "1/8",
+     "4": "1/8",
+     "6": "3/4"
+    },
+    "n_cycles": 7
+   },
+   "law_listeners": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "shared_hub_thirds_share": "3/4"
+  },
+  {
+   "n": 9,
+   "arms": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "name": "",
+   "loops": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "triangle": true,
+   "sum_inverse_loops": "4/3",
+   "finite_type": null,
+   "pairwise_coprime": false,
+   "free_joint_period": 6,
+   "coxeter": null,
+   "listen": {
+    "thirds_share": "0",
+    "joint_period": 6,
+    "periods": {
+     "2": "1/4",
+     "6": "3/4"
+    },
+    "n_cycles": 2
+   },
+   "law_listeners": {
+    "3": 3
+   },
+   "shared_hub_thirds_share": "0"
+  }
+ ],
+ "C_properties": [
+  {
+   "property": "listen thirds share > 0",
+   "trees": [
+    [
+     1,
+     2,
+     4
+    ],
+    [
+     1,
+     2,
+     5
+    ],
+    [
+     1,
+     2,
+     6
+    ],
+    [
+     2,
+     2,
+     4
+    ],
+    [
+     2,
+     2,
+     5
+    ],
+    [
+     2,
+     2,
+     6
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     2,
+     3,
+     5
+    ],
+    [
+     2,
+     3,
+     6
+    ],
+    [
+     2,
+     4,
+     4
+    ],
+    [
+     2,
+     4,
+     5
+    ]
+   ],
+   "equals_finite_type_set": false,
+   "equals_E8_alone": false,
+   "holds_for_E8": true
+  },
+  {
+   "property": "listen thirds share = 3/4",
+   "trees": [
+    [
+     1,
+     2,
+     4
+    ],
+    [
+     1,
+     2,
+     6
+    ],
+    [
+     2,
+     2,
+     4
+    ],
+    [
+     2,
+     2,
+     6
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     2,
+     3,
+     6
+    ],
+    [
+     2,
+     4,
+     4
+    ]
+   ],
+   "equals_finite_type_set": false,
+   "equals_E8_alone": false,
+   "holds_for_E8": true
+  },
+  {
+   "property": "listen joint period = 6",
+   "trees": [
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     2
+    ],
+    [
+     1,
+     2,
+     4
+    ],
+    [
+     1,
+     2,
+     5
+    ],
+    [
+     1,
+     2,
+     6
+    ],
+    [
+     1,
+     2,
+     8
+    ],
+    [
+     2,
+     2,
+     2
+    ],
+    [
+     2,
+     2,
+     4
+    ],
+    [
+     2,
+     2,
+     5
+    ],
+    [
+     2,
+     2,
+     6
+    ],
+    [
+     2,
+     4,
+     4
+    ],
+    [
+     2,
+     4,
+     5
+    ]
+   ],
+   "equals_finite_type_set": false,
+   "equals_E8_alone": false,
+   "holds_for_E8": true
+  },
+  {
+   "property": "listen summary equal to E8 (thirds share, joint period, periods)",
+   "trees": [
+    [
+     1,
+     2,
+     4
+    ],
+    [
+     1,
+     2,
+     6
+    ],
+    [
+     2,
+     2,
+     4
+    ],
+    [
+     2,
+     2,
+     6
+    ],
+    [
+     2,
+     4,
+     4
+    ]
+   ],
+   "equals_finite_type_set": false,
+   "equals_E8_alone": false,
+   "holds_for_E8": true
+  },
+  {
+   "property": "triangle present",
+   "trees": [
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     2
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     1,
+     2,
+     4
+    ],
+    [
+     1,
+     2,
+     5
+    ],
+    [
+     1,
+     2,
+     6
+    ],
+    [
+     1,
+     2,
+     7
+    ],
+    [
+     1,
+     2,
+     8
+    ],
+    [
+     2,
+     2,
+     2
+    ],
+    [
+     2,
+     2,
+     3
+    ],
+    [
+     2,
+     2,
+     4
+    ],
+    [
+     2,
+     2,
+     5
+    ],
+    [
+     2,
+     2,
+     6
+    ],
+    [
+     2,
+     2,
+     7
+    ],
+    [
+     2,
+     3,
+     3
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     2,
+     3,
+     5
+    ],
+    [
+     2,
+     3,
+     6
+    ],
+    [
+     2,
+     4,
+     4
+    ],
+    [
+     2,
+     4,
+     5
+    ]
+   ],
+   "equals_finite_type_set": false,
+   "equals_E8_alone": false,
+   "holds_for_E8": true
+  },
+  {
+   "property": "loops pairwise coprime",
+   "trees": [
+    [
+     1,
+     2,
+     4
+    ],
+    [
+     1,
+     2,
+     6
+    ],
+    [
+     1,
+     4,
+     6
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     2,
+     3,
+     6
+    ]
+   ],
+   "equals_finite_type_set": false,
+   "equals_E8_alone": false,
+   "holds_for_E8": true
+  },
+  {
+   "property": "free joint period = Coxeter number",
+   "trees": [
+    [
+     1,
+     2,
+     4
+    ]
+   ],
+   "equals_finite_type_set": false,
+   "equals_E8_alone": true,
+   "holds_for_E8": true
+  },
+  {
+   "property": "no listen thirds and triangle present",
+   "trees": [
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     2
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     1,
+     2,
+     7
+    ],
+    [
+     1,
+     2,
+     8
+    ],
+    [
+     2,
+     2,
+     2
+    ],
+    [
+     2,
+     2,
+     3
+    ],
+    [
+     2,
+     2,
+     7
+    ],
+    [
+     2,
+     3,
+     3
+    ]
+   ],
+   "equals_finite_type_set": false,
+   "equals_E8_alone": false,
+   "holds_for_E8": false
+  }
+ ],
+ "C_finite_type_set": [
+  [
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   1,
+   2
+  ],
+  [
+   1,
+   1,
+   3
+  ],
+  [
+   1,
+   1,
+   4
+  ],
+  [
+   1,
+   1,
+   5
+  ],
+  [
+   1,
+   1,
+   6
+  ],
+  [
+   1,
+   1,
+   7
+  ],
+  [
+   1,
+   1,
+   8
+  ],
+  [
+   1,
+   1,
+   9
+  ],
+  [
+   1,
+   2,
+   2
+  ],
+  [
+   1,
+   2,
+   3
+  ],
+  [
+   1,
+   2,
+   4
+  ]
+ ],
+ "D_hub": [
+  {
+   "gen": 3,
+   "hub": 1,
+   "distinct_boxes": 3,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 9
+  },
+  {
+   "gen": 3,
+   "hub": 2,
+   "distinct_boxes": 2,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 18
+  },
+  {
+   "gen": 3,
+   "hub": 3,
+   "distinct_boxes": 3,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 9
+  },
+  {
+   "gen": 3,
+   "hub": 4,
+   "distinct_boxes": 2,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 18
+  },
+  {
+   "gen": 3,
+   "hub": 5,
+   "distinct_boxes": 9,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 0
+  },
+  {
+   "gen": 3,
+   "hub": 6,
+   "distinct_boxes": 6,
+   "attractors_per_box": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "pairs_sharing_an_attractor": 24
+  },
+  {
+   "gen": 3,
+   "hub": 7,
+   "distinct_boxes": 9,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 0
+  },
+  {
+   "gen": 3,
+   "hub": 8,
+   "distinct_boxes": 2,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 18
+  },
+  {
+   "gen": 3,
+   "hub": 9,
+   "distinct_boxes": 3,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 9
+  },
+  {
+   "gen": 3,
+   "hub": 10,
+   "distinct_boxes": 2,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 18
+  },
+  {
+   "gen": 3,
+   "hub": 11,
+   "distinct_boxes": 9,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 0
+  },
+  {
+   "gen": 3,
+   "hub": 12,
+   "distinct_boxes": 6,
+   "attractors_per_box": [
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36
+   ],
+   "pairs_sharing_an_attractor": 24
+  },
+  {
+   "gen": 3,
+   "hub": 13,
+   "distinct_boxes": 9,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 0
+  },
+  {
+   "gen": 3,
+   "hub": 14,
+   "distinct_boxes": 2,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 18
+  },
+  {
+   "gen": 3,
+   "hub": 15,
+   "distinct_boxes": 3,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 9
+  },
+  {
+   "gen": 5,
+   "hub": 1,
+   "distinct_boxes": 3,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 9
+  },
+  {
+   "gen": 5,
+   "hub": 2,
+   "distinct_boxes": 2,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 18
+  },
+  {
+   "gen": 5,
+   "hub": 3,
+   "distinct_boxes": 9,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 0
+  },
+  {
+   "gen": 5,
+   "hub": 4,
+   "distinct_boxes": 2,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 18
+  },
+  {
+   "gen": 5,
+   "hub": 5,
+   "distinct_boxes": 5,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 5
+  },
+  {
+   "gen": 5,
+   "hub": 6,
+   "distinct_boxes": 2,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 18
+  },
+  {
+   "gen": 5,
+   "hub": 7,
+   "distinct_boxes": 9,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 0
+  },
+  {
+   "gen": 5,
+   "hub": 8,
+   "distinct_boxes": 2,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 18
+  },
+  {
+   "gen": 5,
+   "hub": 9,
+   "distinct_boxes": 9,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 0
+  },
+  {
+   "gen": 5,
+   "hub": 10,
+   "distinct_boxes": 8,
+   "attractors_per_box": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "pairs_sharing_an_attractor": 22
+  },
+  {
+   "gen": 5,
+   "hub": 11,
+   "distinct_boxes": 9,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 0
+  },
+  {
+   "gen": 5,
+   "hub": 12,
+   "distinct_boxes": 2,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 18
+  },
+  {
+   "gen": 5,
+   "hub": 13,
+   "distinct_boxes": 9,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 0
+  },
+  {
+   "gen": 5,
+   "hub": 14,
+   "distinct_boxes": 2,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 18
+  },
+  {
+   "gen": 5,
+   "hub": 15,
+   "distinct_boxes": 5,
+   "attractors_per_box": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pairs_sharing_an_attractor": 5
+  }
+ ],
+ "E_closed_machine": {
+  "nand": [
+   {
+    "case": [
+     "triangle period 6",
+     "latch pinned",
+     "pentagon shares 1/3, 2/3"
+    ],
+    "starts": 600
+   },
+   {
+    "case": [
+     "triangle period 2",
+     "latch pinned",
+     "pentagon shares 1/2"
+    ],
+    "starts": 412
+   },
+   {
+    "case": [
+     "triangle period 2",
+     "latch not pinned",
+     "pentagon shares 1/2"
+    ],
+    "starts": 12
+   }
+  ],
+  "nor": [
+   {
+    "case": [
+     "triangle period 1",
+     "latch not pinned",
+     "pentagon shares 1/2"
+    ],
+    "starts": 945
+   },
+   {
+    "case": [
+     "triangle period 2",
+     "latch not pinned",
+     "pentagon shares 1/2"
+    ],
+    "starts": 79
+   }
+  ]
+ },
+ "E_side_fifths_wirings": [
+  {
+   "wires": [
+    0,
+    0,
+    0,
+    2
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    0,
+    1,
+    1,
+    2
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    0,
+    1,
+    2,
+    0
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    0,
+    2,
+    2,
+    2
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    1,
+    1,
+    2,
+    1
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    1,
+    2,
+    0,
+    1
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    1,
+    2,
+    2,
+    0
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    2,
+    0,
+    0,
+    1
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    2,
+    0,
+    1,
+    2
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    2,
+    1,
+    2,
+    2
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    2,
+    2,
+    0,
+    2
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "wires": [
+    2,
+    2,
+    2,
+    1
+   ],
+   "rule": "triangle A entry i reads (A i-1, B j); triangle B entry k reads (B k-1, A l)",
+   "periods": [
+    2,
+    5,
+    10
+   ]
+  }
+ ],
+ "E_side_two_triangles_talking": {
+  "any_fifths": true,
+  "share_sets": [
+   [
+    "0",
+    "1",
+    "1/2",
+    "1/4",
+    "3/4"
+   ],
+   [
+    "1/2"
+   ],
+   [
+    "1/2",
+    "2/5",
+    "3/5"
+   ],
+   [
+    "1/2",
+    "3/8",
+    "5/8"
+   ]
+  ],
+  "period_sets": [
+   [
+    1,
+    2,
+    4
+   ],
+   [
+    2,
+    5,
+    10
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    8
+   ]
+  ]
+ },
+ "variables_used": {
+  "E8_ARMS": [
+   1,
+   2,
+   4
+  ],
+  "LISTEN_WIRING": "triangle drives, nothing writes back",
+  "FLOOR_RING": 3,
+  "FLOOR_CLOCK": 6,
+  "GEN_RING": 3,
+  "HUB_RING": 5,
+  "E8_RANK": 8,
+  "ON_SHARE": "1/3",
+  "SHARE_PRODUCT": "2/9",
+  "_file": "registry/variables.json"
+ },
+ "seconds": 4.3
+}

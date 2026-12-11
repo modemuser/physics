@@ -1,0 +1,6 @@
+=== T6: AnyBoxTurnedInsideOut ===
+N_inv - Mobius(N) = 0
+(R/rho)*(1 + u_inv) - (1 + u) = -M/(2*rho) + M/(2*R) + R/rho - 1  (vanishes identically iff R = M/2)
+3D multi-source Kelvin vs method of images max_err (20 random pts): 2.220e-16
+BCC lattice under inversion R=3.0: 75/1456 inverted points lie on BCC
+BCC link lengths preserved under inversion: 2/1455

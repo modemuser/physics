@@ -1,0 +1,68 @@
+{
+ "(1, 2, 3)": {
+  "odds_float_of_exact": [
+   0.728553,
+   0.125,
+   0.125,
+   0.021447
+  ],
+  "same_for_4_chords": true,
+  "exact_p2_pq": true
+ },
+ "(1, 2)": {
+  "odds_float_of_exact": [
+   0.728553,
+   0.125,
+   0.125,
+   0.021447
+  ],
+  "same_for_4_chords": true,
+  "exact_p2_pq": true
+ },
+ "(2, 3)": {
+  "odds_float_of_exact": [
+   0.853553,
+   0.146447
+  ],
+  "same_for_4_chords": true,
+  "exact_p2_pq": false
+ },
+ "(1, 3)": {
+  "odds_float_of_exact": [
+   0.853553,
+   0.146447
+  ],
+  "same_for_4_chords": true,
+  "exact_p2_pq": false
+ },
+ "(1,)": {
+  "odds_float_of_exact": [
+   0.853553,
+   0.146447
+  ],
+  "same_for_4_chords": true,
+  "exact_p2_pq": false
+ },
+ "(2,)": {
+  "odds_float_of_exact": [
+   0.853553,
+   0.146447
+  ],
+  "same_for_4_chords": true,
+  "exact_p2_pq": false
+ },
+ "(3,)": {
+  "odds_float_of_exact": [
+   1.0
+  ],
+  "same_for_4_chords": true,
+  "exact_p2_pq": false
+ },
+ "()": {
+  "odds_float_of_exact": [
+   1.0
+  ],
+  "same_for_4_chords": true,
+  "exact_p2_pq": false
+ }
+}

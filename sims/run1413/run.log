@@ -1,0 +1,33 @@
+det {8: '1', 9: '0', 10: '-1', 11: '-2'} {'plus': 10, 'minus': 1, 'zero': 0}
+omega [[0, 0, 0, 0, 0, 0, 0, 0], 0, -1] sq 0 v sq 2 pairings [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2]
+forms True True True True
+E8 listed to half-square 10 True 35.1
+reduction self-test ok
+HIGH disagree {'k': 2, 'level': 3, 'frame': 4, 'h': 9, 'square_two': 181680, 'real_roots': 181440, 'rule_predicts': 181680, 'disagree': 240}
+HIGH disagree {'k': 2, 'level': 4, 'frame': 3, 'h': 9, 'square_two': 181680, 'real_roots': 181440, 'rule_predicts': 181680, 'disagree': 240}
+high cells 30 total disagreements 480
+k -3 480 240 218.2
+k -2 148324 74160 219.5
+k -1 676333 337682 225.5
+k 0 1039442 1039442 248.9
+k 1 676333 337682 255.0
+k 2 148324 74160 256.2
+k 3 480 240 256.2
+by k {'-3': {'square_two_in_box': 480, 'real_roots_in_box': 240}, '-2': {'square_two_in_box': 148324, 'real_roots_in_box': 74160}, '-1': {'square_two_in_box': 676333, 'real_roots_in_box': 337682}, '0': {'square_two_in_box': 1039442, 'real_roots_in_box': 1039442}, '1': {'square_two_in_box': 676333, 'real_roots_in_box': 337682}, '2': {'square_two_in_box': 148324, 'real_roots_in_box': 74160}, '3': {'square_two_in_box': 480, 'real_roots_in_box': 240}}
+extension 87 True
+rule test 4234854 0
+walk {'walk_never_exceeds': True, 'cells_where_walk_found_fewer': 0, 'walked_vectors': 1863606} 502.3
+light 1 {('x!=0', 'multiple', 'level!=0', False): 960, ('x!=0', 'primitive', 'level!=0', False): 337680, ('x=0', 'multiple', 'level!=0', False): 4, ('x=0', 'primitive', 'level!=0', False): 1, ('x=0', 'multiple', 'level=0', False): 4, ('x=0', 'primitive', 'level=0', False): 1, ('x=0', 'y=0', 'level=0', False): 1, ('x=0', 'primitive', 'level=0', True): 1, ('x=0', 'primitive', 'level!=0', True): 1, ('x!=0', 'primitive', 'level!=0', True): 337680}
+light -1 {('x!=0', 'multiple', 'level!=0', False): 960, ('x!=0', 'primitive', 'level!=0', True): 337680, ('x=0', 'multiple', 'level!=0', False): 4, ('x=0', 'primitive', 'level!=0', True): 1, ('x=0', 'multiple', 'level=0', False): 4, ('x=0', 'primitive', 'level=0', True): 1, ('x=0', 'y=0', 'level=0', False): 1, ('x=0', 'primitive', 'level=0', False): 1, ('x=0', 'primitive', 'level!=0', False): 1, ('x!=0', 'primitive', 'level!=0', False): 337680}
+omit {'left_out_node': 1, 'pieces': [{'nodes': [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 'det': '4', 'kind': 'finite', 'roots': 180}]}
+omit {'left_out_node': 2, 'pieces': [{'nodes': [1, 3, 4, 5, 6, 7, 8, 9, 10, 11], 'det': '11', 'kind': 'finite', 'roots': 110}]}
+omit {'left_out_node': 3, 'pieces': [{'nodes': [1], 'det': '2', 'kind': 'finite', 'roots': 2}, {'nodes': [2, 4, 5, 6, 7, 8, 9, 10, 11], 'det': '10', 'kind': 'finite', 'roots': 90}]}
+omit {'left_out_node': 4, 'pieces': [{'nodes': [1, 3], 'det': '3', 'kind': 'finite', 'roots': 6}, {'nodes': [2], 'det': '2', 'kind': 'finite', 'roots': 2}, {'nodes': [5, 6, 7, 8, 9, 10, 11], 'det': '8', 'kind': 'finite', 'roots': 56}]}
+omit {'left_out_node': 5, 'pieces': [{'nodes': [1, 2, 3, 4], 'det': '5', 'kind': 'finite', 'roots': 20}, {'nodes': [6, 7, 8, 9, 10, 11], 'det': '7', 'kind': 'finite', 'roots': 42}]}
+omit {'left_out_node': 6, 'pieces': [{'nodes': [1, 2, 3, 4, 5], 'det': '4', 'kind': 'finite', 'roots': 40}, {'nodes': [7, 8, 9, 10, 11], 'det': '6', 'kind': 'finite', 'roots': 30}]}
+omit {'left_out_node': 7, 'pieces': [{'nodes': [1, 2, 3, 4, 5, 6], 'det': '3', 'kind': 'finite', 'roots': 72}, {'nodes': [8, 9, 10, 11], 'det': '5', 'kind': 'finite', 'roots': 20}]}
+omit {'left_out_node': 8, 'pieces': [{'nodes': [1, 2, 3, 4, 5, 6, 7], 'det': '2', 'kind': 'finite', 'roots': 126}, {'nodes': [9, 10, 11], 'det': '4', 'kind': 'finite', 'roots': 12}]}
+omit {'left_out_node': 9, 'pieces': [{'nodes': [1, 2, 3, 4, 5, 6, 7, 8], 'det': '1', 'kind': 'finite', 'roots': 240}, {'nodes': [10, 11], 'det': '3', 'kind': 'finite', 'roots': 6}]}
+omit {'left_out_node': 10, 'pieces': [{'nodes': [1, 2, 3, 4, 5, 6, 7, 8, 9], 'det': '0', 'kind': 'affine (one direction of nought)', 'roots': None}, {'nodes': [11], 'det': '2', 'kind': 'finite', 'roots': 2}]}
+omit {'left_out_node': 11, 'pieces': [{'nodes': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'det': '-1', 'kind': 'indefinite', 'roots': None}]}
+done 516.0

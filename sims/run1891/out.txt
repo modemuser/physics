@@ -1,0 +1,118 @@
+=== S1 ===
+N = (1 - u)/(u + 1)  psi^2 = (u + 1)**2
+a = -16*M*rho**2/((M - 2*rho)*(M + 2*rho)**3) ; N a = 16*M*rho**2/(M + 2*rho)**4 ; M/R^2 = 16*M*rho**2/(M + 2*rho)**4  equal: True
+kappa = lim N a = 1/(4*M)
+N/s limit at sphere: 1/(4*M)
+d ln T_loc/ds + a = 0 (0 means T N = const is 'grad ln T = -a')
+T_loc/a with T_inf = kappa/2pi: (M + 2*rho)**4/(128*pi*M**2*rho**2)  = (1/2pi) (R/2M)^2: True  limit at sphere: 1/(2*pi)
+N a/(2pi) varies, 1/(4M)-N a = -16*M*rho**2/(M + 2*rho)**4 + 1/(4*M)
+exp(-N)=N at N = 0.567143290409784  = Lambert W(1) = 0.567143290409784
+ln(1/N) = 2*u + 2*u**3/3 + O(u**4) ; 1/N - 1 = 2*u + 2*u**2 + 2*u**3 + O(u**4)
+1/T_c = ln N = -2 artanh u: True
+H(w) - [w ln((1-w)/w) - ln(1-w)] = 0
+exp(-1/T_c) - Theta/Theta_inf = 0
+E9 step on E8 part differs from E8 turn Mt on 114 of 240 roots
+=== S2 ===
+tick orbits (lengths): [2, 3, 3, 5, 5, 5, 5, 5, 5, 6, 6, 10, 10, 10, 10, 15, 15, 15, 15, 15, 15, 30, 30]  bijection of 240: True  order 30: True
+f distribution: [(-6, 5), (-5, 6), (-4, 15), (-3, 20), (-2, 30), (-1, 30), (0, 28), (1, 30), (2, 30), (3, 20), (4, 15), (5, 6), (6, 5)]   f=0: 28  f!=0: 212
+roots whose level never decreases within the day: 5  never increases: 5  both (g==0 all day): 0
+f!=0 roots with a level that goes both up and down inside a day: 202
+sum over roots of bit-carrying ticks after t ticks (t: total, share of 240 t): {1: (114, 0.475), 2: (228, 0.475), 5: (570, 0.475), 10: (1140, 0.475), 30: (3420, 0.475), 60: (6840, 0.475)}
+omega = share of roots with g!=0: 114 /240 = 0.475  alpha = 0.525
+Q_t nondecreasing for all roots, t<=60: True ; Q_{30k} = k Q_30 (exact omega x time per day): True
+ring omega values (value: roots): {0.5333333333333333: 60, 0.4666666666666667: 60, 0.5: 52, 0.4: 50, 0.2: 10, 0.6666666666666666: 6, 1.0: 2}
+net |f|/30 <= gross mean|g|; equality roots: 10 of 240; (f=0 roots gross>0 on 28 of 28)
+exists Phi(r, level) = level + psi(r) with exactly +f/30 per tick on every ring (closing checked): True
+no state function can rise on the 28 f=0 roots: their (r, level) orbit is periodic (returns within the ring length): True
+[all240; record=bit carried] |S|=240 refinement each tick=True S_wall nondecreasing=True; S_wall at t=0,1,2,5,10,30,60: [-0.0, 0.6919, 1.379, 3.3833, 4.7875, 4.7875, 4.7875]  ln|S|= 5.4806  first t with S_wall=ln|S| (record fully separates): None  S_joint const: True  joint states = |S| always: True
+[all240; record=signed level step] |S|=240 refinement each tick=True S_wall nondecreasing=True; S_wall at t=0,1,2,5,10,30,60: [-0.0, 1.0631, 1.9729, 4.3463, 5.4806, 5.4806, 5.4806]  ln|S|= 5.4806  first t with S_wall=ln|S| (record fully separates): 8  S_joint const: True  joint states = |S| always: True
+[one ring of 30 with f!=0; record=bit carried] |S|=30 refinement each tick=True S_wall nondecreasing=True; S_wall at t=0,1,2,5,10,30,60: [-0.0, 0.6909, 1.3624, 2.8467, 3.4012, 3.4012, 3.4012]  ln|S|= 3.4012  first t with S_wall=ln|S| (record fully separates): 9  S_joint const: True  joint states = |S| always: True
+[one ring of 30 with f!=0; record=signed level step] |S|=30 refinement each tick=True S_wall nondecreasing=True; S_wall at t=0,1,2,5,10,30,60: [-0.0, 1.1611, 2.0376, 3.4012, 3.4012, 3.4012, 3.4012]  ln|S|= 3.4012  first t with S_wall=ln|S| (record fully separates): 5  S_joint const: True  joint states = |S| always: True
+[the 28 f=0 roots; record=bit carried] |S|=28 refinement each tick=True S_wall nondecreasing=True; S_wall at t=0,1,2,5,10,30,60: [-0.0, 0.6931, 1.3761, 2.6391, 2.6391, 2.6391, 2.6391]  ln|S|= 3.3322  first t with S_wall=ln|S| (record fully separates): None  S_joint const: True  joint states = |S| always: True
+[the 28 f=0 roots; record=signed level step] |S|=28 refinement each tick=True S_wall nondecreasing=True; S_wall at t=0,1,2,5,10,30,60: [-0.0, 1.0397, 1.9207, 3.3322, 3.3322, 3.3322, 3.3322]  ln|S|= 3.3322  first t with S_wall=ln|S| (record fully separates): 5  S_joint const: True  joint states = |S| always: True
+random append-only models (300): decreases of record entropy: 0
+constant record entry: H(record)=0 at all t (no increase): by definition one class.
+=== S3 ===
+B=30: Q, omega, s1=lnC(B,Q), s2=Q (marks, nats = Q ln2 -> 0.693 per mark), 1/T_c=ln((B-Q)/Q), B H(omega), s1 - Q/T_c, -B ln alpha (=lnZ), surprisal -ln P(Q)=B ln2 - s1
+  Q=  15 w=0.500 s1=  18.8597 s2=  15 1/Tc=  0.0000 BH=  20.7944 s1-Q/Tc=  18.8597  BH-Q/Tc=  20.7944 lnZ=  20.7944 surprisal=  1.9347
+  Q=  16 w=0.533 s1=  18.7952 s2=  16 1/Tc= -0.1335 BH=  20.7277 s1-Q/Tc=  20.9317  BH-Q/Tc=  22.8642 lnZ=  22.8642 surprisal=  1.9993
+  Q=  18 w=0.600 s1=  18.2756 s2=  18 1/Tc= -0.4055 BH=  20.1904 s1-Q/Tc=  25.5739  BH-Q/Tc=  27.4887 lnZ=  27.4887 surprisal=  2.5188
+  Q=  20 w=0.667 s1=  17.2182 s2=  20 1/Tc= -0.6931 BH=  19.0954 s1-Q/Tc=  31.0812  BH-Q/Tc=  32.9584 lnZ=  32.9584 surprisal=  3.5762
+  Q=  22 w=0.733 s1=  15.5825 s2=  22 1/Tc= -1.0116 BH=  17.3975 s1-Q/Tc=  37.8377  BH-Q/Tc=  39.6527 lnZ=  39.6527 surprisal=  5.2120
+  Q=  27 w=0.900 s1=   8.3089 s2=  27 1/Tc= -2.1972 BH=   9.7525 s1-Q/Tc=  67.6340  BH-Q/Tc=  69.0776 lnZ=  69.0776 surprisal= 12.4855
+  Q=  28 w=0.933 s1=   6.0753 s2=  28 1/Tc= -2.6391 BH=   7.3479 s1-Q/Tc=  79.9690  BH-Q/Tc=  81.2415 lnZ=  81.2415 surprisal= 14.7191
+  Q=  29 w=0.967 s1=   3.4012 s2=  29 1/Tc= -3.3673 BH=   4.3843 s1-Q/Tc= 101.0528  BH-Q/Tc= 102.0359 lnZ= 102.0359 surprisal= 17.3932
+  Q=  30 w=1.000 s1=   0.0000 s2=  30 1/Tc=-inf  BH=0 surprisal= 20.7944
+B=120: Q, omega, s1=lnC(B,Q), s2=Q (marks, nats = Q ln2 -> 0.693 per mark), 1/T_c=ln((B-Q)/Q), B H(omega), s1 - Q/T_c, -B ln alpha (=lnZ), surprisal -ln P(Q)=B ln2 - s1
+  Q=  60 w=0.500 s1=  80.5560 s2=  60 1/Tc=  0.0000 BH=  83.1777 s1-Q/Tc=  80.5560  BH-Q/Tc=  83.1777 lnZ=  83.1777 surprisal=  2.6216
+  Q=  61 w=0.508 s1=  80.5395 s2=  61 1/Tc= -0.0333 BH=  83.1610 s1-Q/Tc=  82.5730  BH-Q/Tc=  85.1945 lnZ=  85.1945 surprisal=  2.6381
+  Q=  72 w=0.600 s1=  78.1601 s2=  72 1/Tc= -0.4055 BH=  80.7614 s1-Q/Tc= 107.3536  BH-Q/Tc= 109.9549 lnZ= 109.9549 surprisal=  5.0176
+  Q=  80 w=0.667 s1=  73.8186 s2=  80 1/Tc= -0.6931 BH=  76.3817 s1-Q/Tc= 129.2704  BH-Q/Tc= 131.8335 lnZ= 131.8335 surprisal=  9.3590
+  Q=  90 w=0.750 s1=  65.0015 s2=  90 1/Tc= -1.0986 BH=  67.4802 s1-Q/Tc= 163.8766  BH-Q/Tc= 166.3553 lnZ= 166.3553 surprisal= 18.1761
+  Q= 108 w=0.900 s1=  36.8942 s2= 108 1/Tc= -2.1972 BH=  39.0100 s1-Q/Tc= 274.1945  BH-Q/Tc= 276.3102 lnZ= 276.3102 surprisal= 46.2834
+  Q= 118 w=0.983 s1=   8.8735 s2= 118 1/Tc= -4.0775 BH=  10.1719 s1-Q/Tc= 490.0229  BH-Q/Tc= 491.3213 lnZ= 491.3213 surprisal= 74.3042
+  Q= 119 w=0.992 s1=   4.7875 s2= 119 1/Tc= -4.7791 BH=   5.7833 s1-Q/Tc= 573.5032  BH-Q/Tc= 574.4990 lnZ= 574.4990 surprisal= 78.3902
+  Q= 120 w=1.000 s1=   0.0000 s2= 120 1/Tc=-inf  BH=0 surprisal= 83.1777
+Legendre: B H(Q/B) = Q ln((B-Q)/Q) - B ln((B-Q)/B): diff = 0
+d s1/dQ = ln((B-Q)/(Q+1)) (exact for whole counts: C(B,Q+1)/C(B,Q) = (B-Q)/(Q+1)); i.e. 1/T_c up to the +1
+s1+Q ln2 for B=30, Q=15..30: [29.257, 29.886, 30.385, 30.752, 30.986, 31.081, 31.032, 30.832, 30.469, 29.93, 29.196, 28.24, 27.024, 25.483, 23.502, 20.794] (not constant)
+Stirling bracket B H - 1/2 ln(8 B w alpha) <= lnC <= B H violations (B<=300): 0
+x_m = B*M/(2*(B - 2*m))  R_m/(2M) = (B - m)**2/(B*(B - 2*m)) ; A_m = 4 pi R_m^2 / 16 pi M^2 = (B - m)**4/(B**2*(B - 2*m)**2)
+R_m/M is independent of M: True  -> S_shell/A at fixed B is independent of M iff places per area is; coefficient needs places per area (not given by the counts)
+B=30: (m, ln C(B,m), A_m/A_sphere - 1): [(1, 3.401, 0.002382369614512472), (2, 6.075, 0.010282708744247205), (3, 8.309, 0.02515625), (5, 11.867, 0.08506944444444445)]
+B=120: (m, ln C(B,m), A_m/A_sphere - 1): [(1, 4.787, 0.0001412479252449807), (2, 8.873, 0.0005747952173338618), (3, 12.546, 0.001316222299168975), (5, 19.066, 0.0037914657943067032)]
+B=1000: (m, ln C(B,m), A_m/A_sphere - 1): [(1, 6.908, 2.004009020044096e-06), (2, 13.121, 8.032144642828341e-06), (3, 18.929, 1.8108733892287324e-05), (5, 29.741, 5.050568819508214e-05)]
+ring table over a day (length p, f, Q/30, N=(30-Q)/Q, s1=lnC(30,Q), s2=Q, 1/Tc):
+   (5, 6, 6, 13.294, 1.3863) roots 5
+   (5, -6, 6, 13.294, 1.3863) roots 5
+   (5, 0, 12, 18.276, 0.4055) roots 5
+   (5, 0, 12, 18.276, 0.4055) roots 5
+   (5, 0, 12, 18.276, 0.4055) roots 5
+   (5, 0, 12, 18.276, 0.4055) roots 5
+   (15, 4, 12, 18.276, 0.4055) roots 15
+   (15, -4, 12, 18.276, 0.4055) roots 15
+   (15, 2, 14, 18.795, 0.1335) roots 15
+   (15, 2, 14, 18.795, 0.1335) roots 15
+   (15, -2, 14, 18.795, 0.1335) roots 15
+   (15, -2, 14, 18.795, 0.1335) roots 15
+   (6, 5, 15, 18.86, 0.0) roots 6
+   (6, -5, 15, 18.86, 0.0) roots 6
+   (10, 3, 15, 18.86, 0.0) roots 10
+   (10, 3, 15, 18.86, 0.0) roots 10
+   (10, -3, 15, 18.86, 0.0) roots 10
+   (10, -3, 15, 18.86, 0.0) roots 10
+   (30, 1, 16, 18.795, -0.1335) roots 30
+   (30, -1, 16, 18.795, -0.1335) roots 30
+   (3, 0, 20, 17.218, -0.6931) roots 3
+   (3, 0, 20, 17.218, -0.6931) roots 3
+   (2, 0, 30, 0.0, '-inf') roots 2
+ring with every tick carrying a bit (alpha=0 over the day): [(2, [-1, 1], 0)]
+Q=B: s1 = ln C(B,B) = 0.0  (one arrangement); s2 = B max; Q=B/2: s1 = 18.8597  B ln2 = 20.7944
+=== ADDITION (a): the two weights ===
+(ii) N^q - exp(q ln N) = 0  (one weight, two notations)
+(i) relative to flat space exp(-f(N-1)) vs (ii) exp(-q ln N) [removing q bits, CRY-858 sign]; with f = q the exponents are (N-1) and ln N:
+   series of ln N - (N-1) at N=1: -(Nn - 1)**2/2 + (Nn - 1)**3/3 + O((Nn - 1)**4, (Nn, 1))
+   exact: (i) = (ii) only if -N f = q ln N (as written in WAL-015); f=q gives N = W(1) = 0.5671432904097838
+   WAL-212 exact: C(B,Q+1)/C(B,Q) = (B-Q)/(Q+1) = N * Q/(Q+1) with N=(B-Q)/Q: yes (sympy): True
+frame crowd Z(beta) matches CRY-922's cosh form at beta=0.37: True
+at the tick crowd's own beta = ln N_bg = ln(21/19) = 0.10008345855698263 : <f> = 0 by the +-f symmetry; <f^2> = 7.889533834239866
+=== ADDITION (b): the stack's direction ===
+labels by direction: f>0 (level climbs): 106  f<0 (falls): 106  f=0 (returns): 28
+antipode r -> -r: T9 linear so T9(-r) = -T9(r) and g(-r) = -g(r), f(-r) = -f(r): True True True
+isometries c of the 240 roots with c T c^-1 = T^-1 (cyclic-vector search over 240 images): 60
+  of these: with f(c r) = -f(r): 30 ; with f(c r) = +f(r): 30 ; among the f-negating ones, g(c s) = -g(s) for all s: 1
+image of c: level after k forward ticks == original's level after k backward ticks (k<=60, all 240): True
+per day: frames written = 1 for every root; ticks carrying a bit Q_30 range: 6 .. 30  (>=1 for every root: True )  gross level moved sum|g| range: 6 .. 30
+example root with f != 0: (-2, -3, -4, -6, -5, -4, -3, -2)  f = 1  level over first 12 ticks: [0, -1, -1, -1, -1, -1, 0, -1, -1, -1, 0, -1, 0]  (|level| goes up and down)
+state function sgn(f)*Phi: strictly up |f|/30 per tick for 212 roots, flat for 28: sums |f|/30 over roots = 18.0
+(root, level) states reached with two different bit-counts Q (so Q is not a state function; it needs the record): 1250 of 1492
+=== ADDITION (c): storey by storey ===
+{'n': 8, 'max_abs_eig': 1.0000000000000004, 'ln': 4.440892098500625e-16, 'orders': [1]}
+{'n': 9, 'max_abs_eig': 1.0000000007027683, 'ln': 7.027682877609184e-10, 'jordan': 'rank(M-1)=8, rank((M-1)^2)=7, eig(1) alg mult=2'}
+{'n': 10, 'max_abs_eig': 1.176280818259916, 'ln': 0.16235761200773688}
+{'n': 11, 'max_abs_eig': 1.2303914344072227, 'ln': 0.20733235811238881}
+{'n': 12, 'max_abs_eig': 1.2612309611371402, 'ln': 0.23208819733855832}
+{'n': 13, 'max_abs_eig': 1.2806381562677545, 'ln': 0.24735851327617164}
+{'n': 14, 'max_abs_eig': 1.2934859531254532, 'ln': 0.25734086299893794}
+M9^30 - I has rank 1  ((M9^30-I)^2 = 0: True ) : a translation, additive
+ln of the multiplicative per-turn factor: E10 ln rho = 0.16235761200773688  E12: 0.23208819733855832 (additive per turn: rapidity of the boost, CRY-781)

@@ -1,0 +1,13 @@
+P1: roots perpendicular to alpha_7, alpha_8, theta: 40 ; kinds (older labels): [('W_boson', 2), ('gluon', 6), ('leptoquark_3_2', 12), ('other_triplet_or_10_6', 20)]
+    their frames are f w in 40 of 40 ; day sums: [(-6, 2), (-5, 1), (-4, 3), (-3, 3), (-2, 6), (-1, 4), (0, 2), (1, 4), (2, 6), (3, 3), (4, 3), (5, 1), (6, 2)]
+    v(s_g a) = v(a) - <a,g> f(g) w fails on 0 of 9600
+    rank 5 ; 40 roots of rank 5: D5
+P2: matter roots 128 ; distinct spatial parts (times 4): [((-6, -2, 2, 6), 16), ((-6, 6, 2, -2), 16), ((-2, -6, 6, 2), 16), ((-2, 2, 6, -6), 16), ((2, -2, -6, 6), 16), ((2, 6, -6, -2), 16), ((6, -6, -2, 2), 16), ((6, 2, -2, -6), 16)]
+    generations (older labels) on each spatial part: {(-6, -2, 2, 6): ['4'], (2, -2, -6, 6): ['-3'], (-2, -6, 6, 2): ['-2'], (-6, 6, 2, -2): ['-1'], (6, -6, -2, 2): ['1'], (2, 6, -6, -2): ['2'], (-2, 2, 6, -6): ['3'], (6, 2, -2, -6): ['-4']}
+    squared length of the spatial part: {(-6, -2, 2, 6): Fraction(5, 1), (2, -2, -6, 6): Fraction(5, 1), (-2, -6, 6, 2): Fraction(5, 1), (-6, 6, 2, -2): Fraction(5, 1), (6, -6, -2, 2): Fraction(5, 1), (2, 6, -6, -2): Fraction(5, 1), (-2, 2, 6, -6): Fraction(5, 1), (6, 2, -2, -6): Fraction(5, 1)}
+P3: kinds among the matter roots: [('-d', 12), ('-d^c', 12), ('-e', 4), ('-e^c', 4), ('-nu', 4), ('-nu^c', 4), ('-u', 12), ('-u^c', 12), ('d', 12), ('d^c', 12), ('e', 4), ('e^c', 4), ('nu', 4), ('nu^c', 4), ('u', 12), ('u^c', 12)] ; with B - L known: 128
+    T = a Y + b T3 + c1 w1 + c2 w2 + d (B - L) + k(generation): [{a: -4, b: -12, c1: -8, c2: -8, d: -10, k0: 0, k1: 0, k2: 0, k3: 0, k4: 0, k5: 0, k6: 0, k7: 0}]
+    free parameters left: []  (a combination of the charges that vanishes on these states)
+    own times in generation -1 : [('-d', '(-1, 0)', 6), ('-d', '(0, 1)', -10), ('-d', '(1, -1)', -2), ('-d^c', '(-1, 1)', -2), ('-d^c', '(0, -1)', 6), ('-d^c', '(1, 0)', -10), ('-e', '(0, 0)', -18), ('-e^c', '(0, 0)', 14), ('-nu', '(0, 0)', -6), ('-nu^c', '(0, 0)', 10), ('-u', '(-1, 0)', 18), ('-u', '(0, 1)', 2), ('-u', '(1, -1)', 10), ('-u^c', '(-1, 1)', -6), ('-u^c', '(0, -1)', 2), ('-u^c', '(1, 0)', -14)]
+P4: day sums of the 40: [(0, 2), (1, 8), (2, 12), (3, 6), (4, 6), (5, 2), (6, 4)]
+P5: weak isospin (node 2): frame of alpha_2 (-3, -3, -3, -3)  in D: True ; change of own time under its reflection on doublet members: [(-12, 32), (12, 32)]

@@ -1,0 +1,9 @@
+=== U2: TheCrowdsTemperatureIsTheChart ===
+max |H_legendre - (-phi sin theta - ln cos theta + ln 2)|: 1.665e-15
+
+phi, theta, N=e^-2phi, 1/T_c=-2phi, H(omega), N^1, exp(-N), exp(-theta):
+  phi=0.10, th=0.0998: N=0.81873, 1/Tc=-0.2000, H=0.68817 | N^1=0.81873, exp(-N)=0.44099, exp(-th)=0.90499
+  phi=0.30, th=0.2956: N=0.54881, 1/Tc=-0.6000, H=0.65009 | N^1=0.54881, exp(-N)=0.57764, exp(-th)=0.74409
+  phi=0.70, th=0.6490: N=0.24660, 1/Tc=-1.4000, H=0.49736 | N^1=0.24660, exp(-N)=0.78146, exp(-th)=0.52258
+  phi=1.50, th=1.1317: N=0.04979, 1/Tc=-3.0000, H=0.19086 | N^1=0.04979, exp(-N)=0.95143, exp(-th)=0.32248
+  phi=3.00, th=1.4713: N=0.00248, 1/Tc=-6.0000, H=0.01731 | N^1=0.00248, exp(-N)=0.99752, exp(-th)=0.22963

@@ -1,0 +1,8 @@
+# Run 2099: Stage 3 Action/Spectral Anatomy (0p Locked, 0.08s)
+- **Setup & Baseline**: `10^16` GeV `0p` locked (`g1,g2,g3`=`0.57725,0.52490,0.52832`; `delta=0.069330 rad=3.9723 deg`; `B=10.024081`, `c25=0.539062`, `M2=21.18716`, `M1=1175.2241`, `chi2=7.3759`, `max17=1.0178x`).
+- **Pre-run Predictions & Failures**:
+  - P1 (Partial fail): `M3` & `M_sch` are NOT at quadrature intrinsically—raw `argTr(M3^H M_sch)/pi = (+0.875, -0.917, +0.991)` (near `+-pi`); `Phi0=pi/2` rotates them into quadrature (`chi2=796.42`, `d_ckm=65.77 deg`), while `delta=+3.972 deg` tunes `c/u` (`613.6->512.4`) & `t/c` (`265.4->303.8`) to `chi2=7.38` (`Phi=0,pi` give `chi2=126888, 34737`).
+  - P2 (Confirmed): `C2(d^c)/C2(L)=1.536819` (`C2_dc=0.031384, C2_L=0.020421`) vs 3:2-weighted `w_d/w_l=1.388656`; using `C2(d^c):C2(L)` in `0p` worsens `chi2` from `7.3759` to `66.1021` (`max17=1.0167x`); `gam_D/gam_E(1L)=2.143757`, `C2_10/C2_5b=1.576956`.
+  - P3 (Confirmed): `W` eigenplanes in `E8` are `|angle|/pi=[0, 0.4, 2/3, 0.8, 1]`. In `EC`, `u=+0.6442`, `Hdiag`, `W=[0.6,0.2,0,0.2,0]` are gen-invariant (`mir=(18,13,9)`, `DIST=4.88,1.28,1.00`). In `DCc0,LM`, `g1,g2` tie at `mir=(18,25)` vs `g3=(13,25)` and split via swapped `(W_0.4,W_0.8)=(0.524,0.076)` vs `(0.076,0.524)` and `rC8^-1r` (`34,480,1652`; `242,1010,2552`).
+  - P4 (Major fail on raw `U/D`): Raw `sv3(U3)/sv3(D3)=46.0945` (NOT `O(1)`: `0.58408/0.01267`); Schur sub lifts `U/D` to `232.67` (`3.1192/0.01341`), `s10,sdc` drop `U/D` to `23.3303` (`0.22614/0.00969`) and set `L/D=1.5725` (SM `1.5758`); `tan(beta)=pi` gives `U/D=73.2944` (SM `72.8876`).
+- **Overall Normalization**: `sc = y_t(10^16)/(pi*sv3(Uc)) = 0.599941`, `sc*pi = 1.884771`, `1/sc = 1.6668`.

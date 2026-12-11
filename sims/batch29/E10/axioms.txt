@@ -1,0 +1,6 @@
+'Physics.Attach.Batch29.ADoubletHasAnOddDaySum.doublet_iff_odd_daySum_iff_odd_meet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch29.ADoubletHasAnOddDaySum.witness_doublet_in_rl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

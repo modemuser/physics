@@ -1,0 +1,1 @@
+'Physics.Attach.Batch27.AChiAndItsOpposite.a_chi_and_its_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]

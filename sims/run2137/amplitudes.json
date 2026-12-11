@@ -1,0 +1,6454 @@
+{
+"n3 equal (a,a,c), <a,c>=1 | maximal | meeting": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+]
+],
+"products": [
+[
+2,
+2,
+1
+],
+[
+2,
+2,
+1
+],
+[
+1,
+1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 2,
+"support": 2,
+"sym": 4,
+"anti": 0,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 4,
+"support": 4,
+"sym": 8,
+"anti": 0,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 2
+},
+{
+"t": 3,
+"total": 8,
+"support": 7,
+"sym": 16,
+"anti": 0,
+"equal_diag": 2,
+"equal_diag_signed": -2,
+"opposite_diag": 0
+},
+{
+"t": 4,
+"total": 16,
+"support": 10,
+"sym": 32,
+"anti": 0,
+"equal_diag": 4,
+"equal_diag_signed": 4,
+"opposite_diag": 2
+},
+{
+"t": 5,
+"total": 32,
+"support": 11,
+"sym": 64,
+"anti": 0,
+"equal_diag": 2,
+"equal_diag_signed": -2,
+"opposite_diag": 8
+},
+{
+"t": 6,
+"total": 64,
+"support": 12,
+"sym": 128,
+"anti": 0,
+"equal_diag": 12,
+"equal_diag_signed": 12,
+"opposite_diag": 10
+},
+{
+"t": 7,
+"total": 128,
+"support": 12,
+"sym": 256,
+"anti": 0,
+"equal_diag": 26,
+"equal_diag_signed": -26,
+"opposite_diag": 16
+},
+{
+"t": 8,
+"total": 256,
+"support": 12,
+"sym": 512,
+"anti": 0,
+"equal_diag": 36,
+"equal_diag_signed": 36,
+"opposite_diag": 50
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+}
+]
+},
+"n3 equal (a,a,c), <a,c>=1 | maximal | reflection": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+]
+],
+"products": [
+[
+2,
+2,
+1
+],
+[
+2,
+2,
+1
+],
+[
+1,
+1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 2,
+"support": 2,
+"sym": 4,
+"anti": 0,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 4,
+"support": 4,
+"sym": 8,
+"anti": 0,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 2
+},
+{
+"t": 3,
+"total": 8,
+"support": 7,
+"sym": 16,
+"anti": 0,
+"equal_diag": 2,
+"equal_diag_signed": 2,
+"opposite_diag": 0
+},
+{
+"t": 4,
+"total": 16,
+"support": 10,
+"sym": 32,
+"anti": 0,
+"equal_diag": 4,
+"equal_diag_signed": 4,
+"opposite_diag": 2
+},
+{
+"t": 5,
+"total": 32,
+"support": 11,
+"sym": 64,
+"anti": 0,
+"equal_diag": 2,
+"equal_diag_signed": 2,
+"opposite_diag": 8
+},
+{
+"t": 6,
+"total": 64,
+"support": 12,
+"sym": 128,
+"anti": 0,
+"equal_diag": 12,
+"equal_diag_signed": 12,
+"opposite_diag": 10
+},
+{
+"t": 7,
+"total": 128,
+"support": 12,
+"sym": 256,
+"anti": 0,
+"equal_diag": 26,
+"equal_diag_signed": 26,
+"opposite_diag": 16
+},
+{
+"t": 8,
+"total": 256,
+"support": 12,
+"sym": 512,
+"anti": 0,
+"equal_diag": 36,
+"equal_diag_signed": 36,
+"opposite_diag": 50
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+}
+]
+},
+"n3 equal (a,a,c), <a,c>=1 | all | meeting": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+]
+],
+"products": [
+[
+2,
+2,
+1
+],
+[
+2,
+2,
+1
+],
+[
+1,
+1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 0,
+"equal_diag": 1,
+"equal_diag_signed": 1,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 9,
+"support": 7,
+"sym": 18,
+"anti": 0,
+"equal_diag": 1,
+"equal_diag_signed": 1,
+"opposite_diag": 2
+},
+{
+"t": 3,
+"total": 25,
+"support": 13,
+"sym": 50,
+"anti": 0,
+"equal_diag": 1,
+"equal_diag_signed": -1,
+"opposite_diag": 6
+},
+{
+"t": 4,
+"total": 67,
+"support": 21,
+"sym": 134,
+"anti": 0,
+"equal_diag": 11,
+"equal_diag_signed": -3,
+"opposite_diag": 14
+},
+{
+"t": 5,
+"total": 189,
+"support": 28,
+"sym": 378,
+"anti": 0,
+"equal_diag": 41,
+"equal_diag_signed": -1,
+"opposite_diag": 22
+},
+{
+"t": 6,
+"total": 491,
+"support": 33,
+"sym": 982,
+"anti": 0,
+"equal_diag": 107,
+"equal_diag_signed": 21,
+"opposite_diag": 58
+},
+{
+"t": 7,
+"total": 1229,
+"support": 35,
+"sym": 2458,
+"anti": 0,
+"equal_diag": 197,
+"equal_diag_signed": 87,
+"opposite_diag": 250
+},
+{
+"t": 8,
+"total": 3245,
+"support": 36,
+"sym": 6490,
+"anti": 0,
+"equal_diag": 401,
+"equal_diag_signed": 221,
+"opposite_diag": 634
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+}
+]
+},
+"n3 equal (a,a,c), <a,c>=1 | all | reflection": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+]
+],
+"products": [
+[
+2,
+2,
+1
+],
+[
+2,
+2,
+1
+],
+[
+1,
+1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 0,
+"equal_diag": 1,
+"equal_diag_signed": 1,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 9,
+"support": 7,
+"sym": 18,
+"anti": 0,
+"equal_diag": 1,
+"equal_diag_signed": 1,
+"opposite_diag": 2
+},
+{
+"t": 3,
+"total": 27,
+"support": 13,
+"sym": 54,
+"anti": 0,
+"equal_diag": 3,
+"equal_diag_signed": 3,
+"opposite_diag": 6
+},
+{
+"t": 4,
+"total": 81,
+"support": 21,
+"sym": 162,
+"anti": 0,
+"equal_diag": 13,
+"equal_diag_signed": 13,
+"opposite_diag": 14
+},
+{
+"t": 5,
+"total": 243,
+"support": 28,
+"sym": 486,
+"anti": 0,
+"equal_diag": 43,
+"equal_diag_signed": 43,
+"opposite_diag": 38
+},
+{
+"t": 6,
+"total": 729,
+"support": 33,
+"sym": 1458,
+"anti": 0,
+"equal_diag": 125,
+"equal_diag_signed": 125,
+"opposite_diag": 118
+},
+{
+"t": 7,
+"total": 2187,
+"support": 35,
+"sym": 4374,
+"anti": 0,
+"equal_diag": 363,
+"equal_diag_signed": 363,
+"opposite_diag": 366
+},
+{
+"t": 8,
+"total": 6561,
+"support": 36,
+"sym": 13122,
+"anti": 0,
+"equal_diag": 1085,
+"equal_diag_signed": 1085,
+"opposite_diag": 1102
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+}
+]
+},
+"n3 opposite (a,-a,c), <a,c>=1 | maximal | meeting": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+2,
+3,
+4,
+6,
+5,
+4,
+3,
+2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+]
+],
+"products": [
+[
+2,
+-2,
+1
+],
+[
+-2,
+2,
+-1
+],
+[
+1,
+-1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 2,
+"support": 2,
+"sym": 4,
+"anti": 4,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 4,
+"support": 4,
+"sym": 8,
+"anti": 4,
+"equal_diag": 2,
+"equal_diag_signed": 2,
+"opposite_diag": 0
+},
+{
+"t": 3,
+"total": 8,
+"support": 7,
+"sym": 16,
+"anti": 8,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 2
+},
+{
+"t": 4,
+"total": 16,
+"support": 10,
+"sym": 32,
+"anti": 12,
+"equal_diag": 2,
+"equal_diag_signed": 2,
+"opposite_diag": 4
+},
+{
+"t": 5,
+"total": 32,
+"support": 11,
+"sym": 64,
+"anti": 16,
+"equal_diag": 8,
+"equal_diag_signed": -8,
+"opposite_diag": 2
+},
+{
+"t": 6,
+"total": 64,
+"support": 12,
+"sym": 128,
+"anti": 28,
+"equal_diag": 10,
+"equal_diag_signed": 10,
+"opposite_diag": 12
+},
+{
+"t": 7,
+"total": 128,
+"support": 12,
+"sym": 256,
+"anti": 32,
+"equal_diag": 16,
+"equal_diag_signed": -16,
+"opposite_diag": 26
+},
+{
+"t": 8,
+"total": 256,
+"support": 12,
+"sym": 512,
+"anti": 52,
+"equal_diag": 50,
+"equal_diag_signed": 50,
+"opposite_diag": 36
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 4
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 4
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 8
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 12
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 16
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 28
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 32
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 52
+}
+]
+},
+"n3 opposite (a,-a,c), <a,c>=1 | maximal | reflection": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+2,
+3,
+4,
+6,
+5,
+4,
+3,
+2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+]
+],
+"products": [
+[
+2,
+-2,
+1
+],
+[
+-2,
+2,
+-1
+],
+[
+1,
+-1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 2,
+"support": 2,
+"sym": 4,
+"anti": 4,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 4,
+"support": 4,
+"sym": 8,
+"anti": 4,
+"equal_diag": 2,
+"equal_diag_signed": 2,
+"opposite_diag": 0
+},
+{
+"t": 3,
+"total": 8,
+"support": 7,
+"sym": 16,
+"anti": 8,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 2
+},
+{
+"t": 4,
+"total": 16,
+"support": 10,
+"sym": 32,
+"anti": 12,
+"equal_diag": 2,
+"equal_diag_signed": 2,
+"opposite_diag": 4
+},
+{
+"t": 5,
+"total": 32,
+"support": 11,
+"sym": 64,
+"anti": 16,
+"equal_diag": 8,
+"equal_diag_signed": 8,
+"opposite_diag": 2
+},
+{
+"t": 6,
+"total": 64,
+"support": 12,
+"sym": 128,
+"anti": 28,
+"equal_diag": 10,
+"equal_diag_signed": 10,
+"opposite_diag": 12
+},
+{
+"t": 7,
+"total": 128,
+"support": 12,
+"sym": 256,
+"anti": 32,
+"equal_diag": 16,
+"equal_diag_signed": 16,
+"opposite_diag": 26
+},
+{
+"t": 8,
+"total": 256,
+"support": 12,
+"sym": 512,
+"anti": 52,
+"equal_diag": 50,
+"equal_diag_signed": 50,
+"opposite_diag": 36
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 4
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 4
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 8
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 12
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 16
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 28
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 32
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 52
+}
+]
+},
+"n3 opposite (a,-a,c), <a,c>=1 | all | meeting": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+2,
+3,
+4,
+6,
+5,
+4,
+3,
+2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+]
+],
+"products": [
+[
+2,
+-2,
+1
+],
+[
+-2,
+2,
+-1
+],
+[
+1,
+-1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 2,
+"total": 9,
+"support": 7,
+"sym": 18,
+"anti": 14,
+"equal_diag": 2,
+"equal_diag_signed": 2,
+"opposite_diag": 1
+},
+{
+"t": 3,
+"total": 25,
+"support": 13,
+"sym": 50,
+"anti": 30,
+"equal_diag": 6,
+"equal_diag_signed": 6,
+"opposite_diag": 1
+},
+{
+"t": 4,
+"total": 67,
+"support": 21,
+"sym": 126,
+"anti": 66,
+"equal_diag": 14,
+"equal_diag_signed": 14,
+"opposite_diag": 11
+},
+{
+"t": 5,
+"total": 189,
+"support": 28,
+"sym": 362,
+"anti": 158,
+"equal_diag": 22,
+"equal_diag_signed": 22,
+"opposite_diag": 41
+},
+{
+"t": 6,
+"total": 491,
+"support": 33,
+"sym": 950,
+"anti": 354,
+"equal_diag": 58,
+"equal_diag_signed": 22,
+"opposite_diag": 107
+},
+{
+"t": 7,
+"total": 1229,
+"support": 35,
+"sym": 2350,
+"anti": 758,
+"equal_diag": 250,
+"equal_diag_signed": -2,
+"opposite_diag": 197
+},
+{
+"t": 8,
+"total": 3245,
+"support": 36,
+"sym": 6290,
+"anti": 1686,
+"equal_diag": 634,
+"equal_diag_signed": -50,
+"opposite_diag": 401
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 14
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 30
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 66
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 158
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 354
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 758
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 1686
+}
+]
+},
+"n3 opposite (a,-a,c), <a,c>=1 | all | reflection": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+2,
+3,
+4,
+6,
+5,
+4,
+3,
+2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+]
+],
+"products": [
+[
+2,
+-2,
+1
+],
+[
+-2,
+2,
+-1
+],
+[
+1,
+-1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 2,
+"total": 9,
+"support": 7,
+"sym": 18,
+"anti": 14,
+"equal_diag": 2,
+"equal_diag_signed": 2,
+"opposite_diag": 1
+},
+{
+"t": 3,
+"total": 27,
+"support": 13,
+"sym": 54,
+"anti": 34,
+"equal_diag": 6,
+"equal_diag_signed": 6,
+"opposite_diag": 3
+},
+{
+"t": 4,
+"total": 81,
+"support": 21,
+"sym": 162,
+"anti": 86,
+"equal_diag": 14,
+"equal_diag_signed": 14,
+"opposite_diag": 13
+},
+{
+"t": 5,
+"total": 243,
+"support": 28,
+"sym": 486,
+"anti": 218,
+"equal_diag": 38,
+"equal_diag_signed": 38,
+"opposite_diag": 43
+},
+{
+"t": 6,
+"total": 729,
+"support": 33,
+"sym": 1458,
+"anti": 550,
+"equal_diag": 118,
+"equal_diag_signed": 118,
+"opposite_diag": 125
+},
+{
+"t": 7,
+"total": 2187,
+"support": 35,
+"sym": 4374,
+"anti": 1378,
+"equal_diag": 366,
+"equal_diag_signed": 366,
+"opposite_diag": 363
+},
+{
+"t": 8,
+"total": 6561,
+"support": 36,
+"sym": 13122,
+"anti": 3422,
+"equal_diag": 1102,
+"equal_diag_signed": 1102,
+"opposite_diag": 1085
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 14
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 34
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 86
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 218
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 550
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 1378
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 3422
+}
+]
+},
+"n3 (a,b,c) all meet, rank 3 | maximal | meeting": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-2,
+-1
+]
+],
+"products": [
+[
+2,
+1,
+1
+],
+[
+1,
+2,
+1
+],
+[
+1,
+1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 2,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 3,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 4,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 5,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 6,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 7,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 8,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+}
+]
+},
+"n3 (a,b,c) all meet, rank 3 | maximal | reflection": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-2,
+-1
+]
+],
+"products": [
+[
+2,
+1,
+1
+],
+[
+1,
+2,
+1
+],
+[
+1,
+1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 2,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 3,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 4,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 5,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 6,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 7,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 8,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+}
+]
+},
+"n3 (a,b,c) all meet, rank 3 | all | meeting": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-2,
+-1
+]
+],
+"products": [
+[
+2,
+1,
+1
+],
+[
+1,
+2,
+1
+],
+[
+1,
+1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 4,
+"support": 4,
+"sym": 8,
+"anti": 8,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 2,
+"total": 7,
+"support": 4,
+"sym": 14,
+"anti": 14,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 2
+},
+{
+"t": 3,
+"total": 10,
+"support": 4,
+"sym": 20,
+"anti": 20,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 3
+},
+{
+"t": 4,
+"total": 13,
+"support": 4,
+"sym": 26,
+"anti": 26,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 4
+},
+{
+"t": 5,
+"total": 16,
+"support": 4,
+"sym": 32,
+"anti": 32,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 5
+},
+{
+"t": 6,
+"total": 19,
+"support": 4,
+"sym": 38,
+"anti": 38,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 6
+},
+{
+"t": 7,
+"total": 22,
+"support": 4,
+"sym": 44,
+"anti": 44,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 7
+},
+{
+"t": 8,
+"total": 25,
+"support": 4,
+"sym": 50,
+"anti": 50,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 8
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 8
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 14
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 20
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 26
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 32
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 38
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 44
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 50
+}
+]
+},
+"n3 (a,b,c) all meet, rank 3 | all | reflection": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-2,
+-1
+]
+],
+"products": [
+[
+2,
+1,
+1
+],
+[
+1,
+2,
+1
+],
+[
+1,
+1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 4,
+"support": 4,
+"sym": 8,
+"anti": 8,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 2,
+"total": 7,
+"support": 4,
+"sym": 14,
+"anti": 14,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 2
+},
+{
+"t": 3,
+"total": 10,
+"support": 4,
+"sym": 20,
+"anti": 20,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 3
+},
+{
+"t": 4,
+"total": 13,
+"support": 4,
+"sym": 26,
+"anti": 26,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 4
+},
+{
+"t": 5,
+"total": 16,
+"support": 4,
+"sym": 32,
+"anti": 32,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 5
+},
+{
+"t": 6,
+"total": 19,
+"support": 4,
+"sym": 38,
+"anti": 38,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 6
+},
+{
+"t": 7,
+"total": 22,
+"support": 4,
+"sym": 44,
+"anti": 44,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 7
+},
+{
+"t": 8,
+"total": 25,
+"support": 4,
+"sym": 50,
+"anti": 50,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 8
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 8
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 14
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 20
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 26
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 32
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 38
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 44
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 50
+}
+]
+},
+"n3 (a,b,a) b at +1 | maximal | meeting": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+]
+],
+"products": [
+[
+2,
+1,
+2
+],
+[
+1,
+2,
+1
+],
+[
+2,
+1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 2,
+"support": 2,
+"sym": 4,
+"anti": 4,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 2,
+"total": 4,
+"support": 4,
+"sym": 8,
+"anti": 6,
+"equal_diag": 1,
+"equal_diag_signed": 1,
+"opposite_diag": 0
+},
+{
+"t": 3,
+"total": 8,
+"support": 7,
+"sym": 16,
+"anti": 8,
+"equal_diag": 2,
+"equal_diag_signed": -2,
+"opposite_diag": 1
+},
+{
+"t": 4,
+"total": 16,
+"support": 10,
+"sym": 32,
+"anti": 14,
+"equal_diag": 1,
+"equal_diag_signed": 1,
+"opposite_diag": 4
+},
+{
+"t": 5,
+"total": 32,
+"support": 11,
+"sym": 64,
+"anti": 16,
+"equal_diag": 6,
+"equal_diag_signed": -6,
+"opposite_diag": 5
+},
+{
+"t": 6,
+"total": 64,
+"support": 12,
+"sym": 128,
+"anti": 26,
+"equal_diag": 13,
+"equal_diag_signed": 13,
+"opposite_diag": 8
+},
+{
+"t": 7,
+"total": 128,
+"support": 12,
+"sym": 256,
+"anti": 40,
+"equal_diag": 18,
+"equal_diag_signed": -18,
+"opposite_diag": 25
+},
+{
+"t": 8,
+"total": 256,
+"support": 12,
+"sym": 512,
+"anti": 34,
+"equal_diag": 41,
+"equal_diag_signed": 41,
+"opposite_diag": 44
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 4
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 8
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 14
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 16
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 26
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 40
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 34
+}
+]
+},
+"n3 (a,b,a) b at +1 | maximal | reflection": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+]
+],
+"products": [
+[
+2,
+1,
+2
+],
+[
+1,
+2,
+1
+],
+[
+2,
+1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 2,
+"support": 2,
+"sym": 4,
+"anti": 4,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 2,
+"total": 4,
+"support": 4,
+"sym": 8,
+"anti": 6,
+"equal_diag": 1,
+"equal_diag_signed": 1,
+"opposite_diag": 0
+},
+{
+"t": 3,
+"total": 8,
+"support": 7,
+"sym": 16,
+"anti": 8,
+"equal_diag": 2,
+"equal_diag_signed": 2,
+"opposite_diag": 1
+},
+{
+"t": 4,
+"total": 16,
+"support": 10,
+"sym": 32,
+"anti": 14,
+"equal_diag": 1,
+"equal_diag_signed": 1,
+"opposite_diag": 4
+},
+{
+"t": 5,
+"total": 32,
+"support": 11,
+"sym": 64,
+"anti": 16,
+"equal_diag": 6,
+"equal_diag_signed": 6,
+"opposite_diag": 5
+},
+{
+"t": 6,
+"total": 64,
+"support": 12,
+"sym": 128,
+"anti": 26,
+"equal_diag": 13,
+"equal_diag_signed": 13,
+"opposite_diag": 8
+},
+{
+"t": 7,
+"total": 128,
+"support": 12,
+"sym": 256,
+"anti": 40,
+"equal_diag": 18,
+"equal_diag_signed": 18,
+"opposite_diag": 25
+},
+{
+"t": 8,
+"total": 256,
+"support": 12,
+"sym": 512,
+"anti": 34,
+"equal_diag": 41,
+"equal_diag_signed": 41,
+"opposite_diag": 44
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 4
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 8
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 14
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 16
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 26
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 40
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 34
+}
+]
+},
+"n3 (a,b,a) b at +1 | all | meeting": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+]
+],
+"products": [
+[
+2,
+1,
+2
+],
+[
+1,
+2,
+1
+],
+[
+2,
+1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 2,
+"total": 9,
+"support": 7,
+"sym": 18,
+"anti": 16,
+"equal_diag": 1,
+"equal_diag_signed": 1,
+"opposite_diag": 2
+},
+{
+"t": 3,
+"total": 25,
+"support": 13,
+"sym": 50,
+"anti": 36,
+"equal_diag": 5,
+"equal_diag_signed": 1,
+"opposite_diag": 4
+},
+{
+"t": 4,
+"total": 67,
+"support": 21,
+"sym": 126,
+"anti": 80,
+"equal_diag": 15,
+"equal_diag_signed": -1,
+"opposite_diag": 6
+},
+{
+"t": 5,
+"total": 189,
+"support": 28,
+"sym": 350,
+"anti": 184,
+"equal_diag": 33,
+"equal_diag_signed": -11,
+"opposite_diag": 30
+},
+{
+"t": 6,
+"total": 491,
+"support": 33,
+"sym": 938,
+"anti": 396,
+"equal_diag": 63,
+"equal_diag_signed": -33,
+"opposite_diag": 100
+},
+{
+"t": 7,
+"total": 1229,
+"support": 35,
+"sym": 2402,
+"anti": 824,
+"equal_diag": 157,
+"equal_diag_signed": -67,
+"opposite_diag": 234
+},
+{
+"t": 8,
+"total": 3245,
+"support": 36,
+"sym": 6090,
+"anti": 1812,
+"equal_diag": 593,
+"equal_diag_signed": -89,
+"opposite_diag": 512
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 16
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 36
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 80
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 184
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 396
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 824
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 1812
+}
+]
+},
+"n3 (a,b,a) b at +1 | all | reflection": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+]
+],
+"products": [
+[
+2,
+1,
+2
+],
+[
+1,
+2,
+1
+],
+[
+2,
+1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 2,
+"total": 9,
+"support": 7,
+"sym": 18,
+"anti": 16,
+"equal_diag": 1,
+"equal_diag_signed": 1,
+"opposite_diag": 2
+},
+{
+"t": 3,
+"total": 27,
+"support": 13,
+"sym": 54,
+"anti": 40,
+"equal_diag": 5,
+"equal_diag_signed": 5,
+"opposite_diag": 4
+},
+{
+"t": 4,
+"total": 81,
+"support": 21,
+"sym": 162,
+"anti": 100,
+"equal_diag": 15,
+"equal_diag_signed": 15,
+"opposite_diag": 12
+},
+{
+"t": 5,
+"total": 243,
+"support": 28,
+"sym": 486,
+"anti": 248,
+"equal_diag": 41,
+"equal_diag_signed": 41,
+"opposite_diag": 40
+},
+{
+"t": 6,
+"total": 729,
+"support": 33,
+"sym": 1458,
+"anti": 608,
+"equal_diag": 119,
+"equal_diag_signed": 119,
+"opposite_diag": 124
+},
+{
+"t": 7,
+"total": 2187,
+"support": 35,
+"sym": 4374,
+"anti": 1484,
+"equal_diag": 361,
+"equal_diag_signed": 361,
+"opposite_diag": 368
+},
+{
+"t": 8,
+"total": 6561,
+"support": 36,
+"sym": 13122,
+"anti": 3608,
+"equal_diag": 1095,
+"equal_diag_signed": 1095,
+"opposite_diag": 1092
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 16
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 40
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 100
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 248
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 608
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 1484
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 3608
+}
+]
+},
+"n3 (a,b,c) b at -1, c orth a | maximal | meeting": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+],
+[
+-2,
+-2,
+-3,
+-4,
+-3,
+-2,
+-1,
+0
+]
+],
+"products": [
+[
+2,
+-1,
+0
+],
+[
+-1,
+2,
+1
+],
+[
+0,
+1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 2,
+"support": 2,
+"sym": 4,
+"anti": 2,
+"equal_diag": 1,
+"equal_diag_signed": -1,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 4,
+"support": 4,
+"sym": 8,
+"anti": 2,
+"equal_diag": 1,
+"equal_diag_signed": 1,
+"opposite_diag": 0
+},
+{
+"t": 3,
+"total": 8,
+"support": 8,
+"sym": 16,
+"anti": 4,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 3
+},
+{
+"t": 4,
+"total": 16,
+"support": 14,
+"sym": 32,
+"anti": 6,
+"equal_diag": 3,
+"equal_diag_signed": 3,
+"opposite_diag": 2
+},
+{
+"t": 5,
+"total": 32,
+"support": 20,
+"sym": 64,
+"anti": 8,
+"equal_diag": 8,
+"equal_diag_signed": -8,
+"opposite_diag": 3
+},
+{
+"t": 6,
+"total": 64,
+"support": 22,
+"sym": 128,
+"anti": 14,
+"equal_diag": 7,
+"equal_diag_signed": 7,
+"opposite_diag": 14
+},
+{
+"t": 7,
+"total": 128,
+"support": 24,
+"sym": 256,
+"anti": 16,
+"equal_diag": 20,
+"equal_diag_signed": -20,
+"opposite_diag": 23
+},
+{
+"t": 8,
+"total": 256,
+"support": 24,
+"sym": 512,
+"anti": 26,
+"equal_diag": 51,
+"equal_diag_signed": 51,
+"opposite_diag": 34
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 2
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 2
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 4
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 8
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 14
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 16
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 26
+}
+]
+},
+"n3 (a,b,c) b at -1, c orth a | maximal | reflection": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+],
+[
+-2,
+-2,
+-3,
+-4,
+-3,
+-2,
+-1,
+0
+]
+],
+"products": [
+[
+2,
+-1,
+0
+],
+[
+-1,
+2,
+1
+],
+[
+0,
+1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 2,
+"support": 2,
+"sym": 4,
+"anti": 2,
+"equal_diag": 1,
+"equal_diag_signed": 1,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 4,
+"support": 4,
+"sym": 8,
+"anti": 2,
+"equal_diag": 1,
+"equal_diag_signed": 1,
+"opposite_diag": 0
+},
+{
+"t": 3,
+"total": 8,
+"support": 8,
+"sym": 16,
+"anti": 4,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 3
+},
+{
+"t": 4,
+"total": 16,
+"support": 14,
+"sym": 32,
+"anti": 6,
+"equal_diag": 3,
+"equal_diag_signed": 3,
+"opposite_diag": 2
+},
+{
+"t": 5,
+"total": 32,
+"support": 20,
+"sym": 64,
+"anti": 8,
+"equal_diag": 8,
+"equal_diag_signed": 8,
+"opposite_diag": 3
+},
+{
+"t": 6,
+"total": 64,
+"support": 22,
+"sym": 128,
+"anti": 14,
+"equal_diag": 7,
+"equal_diag_signed": 7,
+"opposite_diag": 14
+},
+{
+"t": 7,
+"total": 128,
+"support": 24,
+"sym": 256,
+"anti": 16,
+"equal_diag": 20,
+"equal_diag_signed": 20,
+"opposite_diag": 23
+},
+{
+"t": 8,
+"total": 256,
+"support": 24,
+"sym": 512,
+"anti": 26,
+"equal_diag": 51,
+"equal_diag_signed": 51,
+"opposite_diag": 34
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 2
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 2
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 4
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 8
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 14
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 16
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 26
+}
+]
+},
+"n3 (a,b,c) b at -1, c orth a | all | meeting": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+],
+[
+-2,
+-2,
+-3,
+-4,
+-3,
+-2,
+-1,
+0
+]
+],
+"products": [
+[
+2,
+-1,
+0
+],
+[
+-1,
+2,
+1
+],
+[
+0,
+1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 4,
+"equal_diag": 1,
+"equal_diag_signed": -1,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 9,
+"support": 7,
+"sym": 18,
+"anti": 8,
+"equal_diag": 3,
+"equal_diag_signed": -1,
+"opposite_diag": 0
+},
+{
+"t": 3,
+"total": 27,
+"support": 15,
+"sym": 54,
+"anti": 18,
+"equal_diag": 6,
+"equal_diag_signed": 0,
+"opposite_diag": 3
+},
+{
+"t": 4,
+"total": 73,
+"support": 27,
+"sym": 142,
+"anti": 40,
+"equal_diag": 9,
+"equal_diag_signed": 5,
+"opposite_diag": 14
+},
+{
+"t": 5,
+"total": 199,
+"support": 43,
+"sym": 390,
+"anti": 86,
+"equal_diag": 22,
+"equal_diag_signed": 12,
+"opposite_diag": 43
+},
+{
+"t": 6,
+"total": 521,
+"support": 57,
+"sym": 1026,
+"anti": 212,
+"equal_diag": 79,
+"equal_diag_signed": 13,
+"opposite_diag": 98
+},
+{
+"t": 7,
+"total": 1359,
+"support": 67,
+"sym": 2622,
+"anti": 446,
+"equal_diag": 286,
+"equal_diag_signed": -20,
+"opposite_diag": 165
+},
+{
+"t": 8,
+"total": 3481,
+"support": 71,
+"sym": 6762,
+"anti": 920,
+"equal_diag": 703,
+"equal_diag_signed": -131,
+"opposite_diag": 488
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 4
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 8
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 18
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 40
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 86
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 212
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 446
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 920
+}
+]
+},
+"n3 (a,b,c) b at -1, c orth a | all | reflection": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+],
+[
+-2,
+-2,
+-3,
+-4,
+-3,
+-2,
+-1,
+0
+]
+],
+"products": [
+[
+2,
+-1,
+0
+],
+[
+-1,
+2,
+1
+],
+[
+0,
+1,
+2
+]
+],
+"T": 8,
+"rows": [
+{
+"t": 1,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 4,
+"equal_diag": 1,
+"equal_diag_signed": 1,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 9,
+"support": 7,
+"sym": 18,
+"anti": 8,
+"equal_diag": 3,
+"equal_diag_signed": 3,
+"opposite_diag": 0
+},
+{
+"t": 3,
+"total": 27,
+"support": 15,
+"sym": 54,
+"anti": 18,
+"equal_diag": 6,
+"equal_diag_signed": 6,
+"opposite_diag": 3
+},
+{
+"t": 4,
+"total": 81,
+"support": 27,
+"sym": 162,
+"anti": 44,
+"equal_diag": 13,
+"equal_diag_signed": 13,
+"opposite_diag": 14
+},
+{
+"t": 5,
+"total": 243,
+"support": 43,
+"sym": 486,
+"anti": 110,
+"equal_diag": 38,
+"equal_diag_signed": 38,
+"opposite_diag": 43
+},
+{
+"t": 6,
+"total": 729,
+"support": 57,
+"sym": 1458,
+"anti": 276,
+"equal_diag": 121,
+"equal_diag_signed": 121,
+"opposite_diag": 122
+},
+{
+"t": 7,
+"total": 2187,
+"support": 67,
+"sym": 4374,
+"anti": 690,
+"equal_diag": 370,
+"equal_diag_signed": 370,
+"opposite_diag": 359
+},
+{
+"t": 8,
+"total": 6561,
+"support": 71,
+"sym": 13122,
+"anti": 1712,
+"equal_diag": 1101,
+"equal_diag_signed": 1101,
+"opposite_diag": 1086
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 4
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 8
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 18
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 44
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 110
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 276
+},
+{
+"t": 7,
+"sym": 0,
+"equal_diag": 0,
+"total": 690
+},
+{
+"t": 8,
+"sym": 0,
+"equal_diag": 0,
+"total": 1712
+}
+]
+},
+"n4 body of four | maximal | meeting": {
+"start": [
+[
+0,
+-1,
+-1,
+-2,
+-2,
+-1,
+-1,
+0
+],
+[
+-1,
+-1,
+-2,
+-3,
+-2,
+-1,
+-1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+-1,
+0,
+0
+],
+[
+-1,
+-2,
+-2,
+-3,
+-2,
+-2,
+-1,
+-1
+]
+],
+"products": [
+[
+2,
+1,
+-1,
+-1
+],
+[
+1,
+2,
+-1,
+-1
+],
+[
+-1,
+-1,
+2,
+1
+],
+[
+-1,
+-1,
+1,
+2
+]
+],
+"T": 6,
+"rows": [
+{
+"t": 1,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 2,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 3,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 4,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 5,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 6,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+}
+]
+},
+"n4 body of four | maximal | reflection": {
+"start": [
+[
+0,
+-1,
+-1,
+-2,
+-2,
+-1,
+-1,
+0
+],
+[
+-1,
+-1,
+-2,
+-3,
+-2,
+-1,
+-1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+-1,
+0,
+0
+],
+[
+-1,
+-2,
+-2,
+-3,
+-2,
+-2,
+-1,
+-1
+]
+],
+"products": [
+[
+2,
+1,
+-1,
+-1
+],
+[
+1,
+2,
+-1,
+-1
+],
+[
+-1,
+-1,
+2,
+1
+],
+[
+-1,
+-1,
+1,
+2
+]
+],
+"T": 6,
+"rows": [
+{
+"t": 1,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 2,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 3,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 4,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 5,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 6,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+}
+]
+},
+"n4 body of four | all | meeting": {
+"start": [
+[
+0,
+-1,
+-1,
+-2,
+-2,
+-1,
+-1,
+0
+],
+[
+-1,
+-1,
+-2,
+-3,
+-2,
+-1,
+-1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+-1,
+0,
+0
+],
+[
+-1,
+-2,
+-2,
+-3,
+-2,
+-2,
+-1,
+-1
+]
+],
+"products": [
+[
+2,
+1,
+-1,
+-1
+],
+[
+1,
+2,
+-1,
+-1
+],
+[
+-1,
+-1,
+2,
+1
+],
+[
+-1,
+-1,
+1,
+2
+]
+],
+"T": 6,
+"rows": [
+{
+"t": 1,
+"total": 10,
+"support": 10,
+"sym": 20,
+"anti": 20,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 2
+},
+{
+"t": 2,
+"total": 25,
+"support": 10,
+"sym": 50,
+"anti": 50,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 6
+},
+{
+"t": 3,
+"total": 46,
+"support": 10,
+"sym": 92,
+"anti": 92,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 12
+},
+{
+"t": 4,
+"total": 73,
+"support": 10,
+"sym": 146,
+"anti": 146,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 20
+},
+{
+"t": 5,
+"total": 106,
+"support": 10,
+"sym": 212,
+"anti": 212,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 30
+},
+{
+"t": 6,
+"total": 145,
+"support": 10,
+"sym": 290,
+"anti": 290,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 42
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 20
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 50
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 92
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 146
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 212
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 290
+}
+]
+},
+"n4 body of four | all | reflection": {
+"start": [
+[
+0,
+-1,
+-1,
+-2,
+-2,
+-1,
+-1,
+0
+],
+[
+-1,
+-1,
+-2,
+-3,
+-2,
+-1,
+-1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+-1,
+0,
+0
+],
+[
+-1,
+-2,
+-2,
+-3,
+-2,
+-2,
+-1,
+-1
+]
+],
+"products": [
+[
+2,
+1,
+-1,
+-1
+],
+[
+1,
+2,
+-1,
+-1
+],
+[
+-1,
+-1,
+2,
+1
+],
+[
+-1,
+-1,
+1,
+2
+]
+],
+"T": 6,
+"rows": [
+{
+"t": 1,
+"total": 10,
+"support": 10,
+"sym": 20,
+"anti": 20,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 2
+},
+{
+"t": 2,
+"total": 25,
+"support": 10,
+"sym": 50,
+"anti": 50,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 6
+},
+{
+"t": 3,
+"total": 46,
+"support": 10,
+"sym": 92,
+"anti": 92,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 12
+},
+{
+"t": 4,
+"total": 73,
+"support": 10,
+"sym": 146,
+"anti": 146,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 20
+},
+{
+"t": 5,
+"total": 106,
+"support": 10,
+"sym": 212,
+"anti": 212,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 30
+},
+{
+"t": 6,
+"total": 145,
+"support": 10,
+"sym": 290,
+"anti": 290,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 42
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 20
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 50
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 92
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 146
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 212
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 290
+}
+]
+},
+"n4 equal pair + two | maximal | meeting": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+],
+"products": [
+[
+2,
+2,
+1,
+-1
+],
+[
+2,
+2,
+1,
+-1
+],
+[
+1,
+1,
+2,
+1
+],
+[
+-1,
+-1,
+1,
+2
+]
+],
+"T": 6,
+"rows": [
+{
+"t": 1,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 0,
+"equal_diag": 1,
+"equal_diag_signed": -1,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 0,
+"equal_diag": 5,
+"equal_diag_signed": 3,
+"opposite_diag": 0
+},
+{
+"t": 3,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 0,
+"equal_diag": 5,
+"equal_diag_signed": 3,
+"opposite_diag": 0
+},
+{
+"t": 4,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 0,
+"equal_diag": 5,
+"equal_diag_signed": 3,
+"opposite_diag": 0
+},
+{
+"t": 5,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 0,
+"equal_diag": 5,
+"equal_diag_signed": 3,
+"opposite_diag": 0
+},
+{
+"t": 6,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 0,
+"equal_diag": 5,
+"equal_diag_signed": 3,
+"opposite_diag": 0
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+}
+]
+},
+"n4 equal pair + two | maximal | reflection": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+],
+"products": [
+[
+2,
+2,
+1,
+-1
+],
+[
+2,
+2,
+1,
+-1
+],
+[
+1,
+1,
+2,
+1
+],
+[
+-1,
+-1,
+1,
+2
+]
+],
+"T": 6,
+"rows": [
+{
+"t": 1,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 0,
+"equal_diag": 1,
+"equal_diag_signed": 1,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 0,
+"equal_diag": 5,
+"equal_diag_signed": 5,
+"opposite_diag": 0
+},
+{
+"t": 3,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 0,
+"equal_diag": 5,
+"equal_diag_signed": 5,
+"opposite_diag": 0
+},
+{
+"t": 4,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 0,
+"equal_diag": 5,
+"equal_diag_signed": 5,
+"opposite_diag": 0
+},
+{
+"t": 5,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 0,
+"equal_diag": 5,
+"equal_diag_signed": 5,
+"opposite_diag": 0
+},
+{
+"t": 6,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 0,
+"equal_diag": 5,
+"equal_diag_signed": 5,
+"opposite_diag": 0
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+}
+]
+},
+"n4 equal pair + two | all | meeting": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+],
+"products": [
+[
+2,
+2,
+1,
+-1
+],
+[
+2,
+2,
+1,
+-1
+],
+[
+1,
+1,
+2,
+1
+],
+[
+-1,
+-1,
+1,
+2
+]
+],
+"T": 6,
+"rows": [
+{
+"t": 1,
+"total": 8,
+"support": 8,
+"sym": 16,
+"anti": 0,
+"equal_diag": 2,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 39,
+"support": 22,
+"sym": 78,
+"anti": 0,
+"equal_diag": 9,
+"equal_diag_signed": 1,
+"opposite_diag": 4
+},
+{
+"t": 3,
+"total": 174,
+"support": 66,
+"sym": 348,
+"anti": 0,
+"equal_diag": 50,
+"equal_diag_signed": 24,
+"opposite_diag": 28
+},
+{
+"t": 4,
+"total": 891,
+"support": 149,
+"sym": 1782,
+"anti": 0,
+"equal_diag": 263,
+"equal_diag_signed": 121,
+"opposite_diag": 180
+},
+{
+"t": 5,
+"total": 3670,
+"support": 207,
+"sym": 7340,
+"anti": 0,
+"equal_diag": 800,
+"equal_diag_signed": 104,
+"opposite_diag": 828
+},
+{
+"t": 6,
+"total": 15219,
+"support": 216,
+"sym": 30438,
+"anti": 0,
+"equal_diag": 3293,
+"equal_diag_signed": -1791,
+"opposite_diag": 3008
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+}
+]
+},
+"n4 equal pair + two | all | reflection": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+],
+"products": [
+[
+2,
+2,
+1,
+-1
+],
+[
+2,
+2,
+1,
+-1
+],
+[
+1,
+1,
+2,
+1
+],
+[
+-1,
+-1,
+1,
+2
+]
+],
+"T": 6,
+"rows": [
+{
+"t": 1,
+"total": 8,
+"support": 8,
+"sym": 16,
+"anti": 0,
+"equal_diag": 2,
+"equal_diag_signed": 2,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 39,
+"support": 22,
+"sym": 78,
+"anti": 0,
+"equal_diag": 9,
+"equal_diag_signed": 9,
+"opposite_diag": 4
+},
+{
+"t": 3,
+"total": 222,
+"support": 70,
+"sym": 444,
+"anti": 0,
+"equal_diag": 58,
+"equal_diag_signed": 58,
+"opposite_diag": 36
+},
+{
+"t": 4,
+"total": 1213,
+"support": 151,
+"sym": 2426,
+"anti": 0,
+"equal_diag": 297,
+"equal_diag_signed": 297,
+"opposite_diag": 260
+},
+{
+"t": 5,
+"total": 6372,
+"support": 207,
+"sym": 12744,
+"anti": 0,
+"equal_diag": 1498,
+"equal_diag_signed": 1498,
+"opposite_diag": 1404
+},
+{
+"t": 6,
+"total": 34307,
+"support": 216,
+"sym": 68614,
+"anti": 0,
+"equal_diag": 8137,
+"equal_diag_signed": 8137,
+"opposite_diag": 7568
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 0
+}
+]
+},
+"n4 random | maximal | meeting": {
+"start": [
+[
+-1,
+-2,
+-3,
+-4,
+-3,
+-2,
+-2,
+-1
+],
+[
+1,
+2,
+2,
+3,
+3,
+2,
+1,
+0
+],
+[
+0,
+0,
+1,
+1,
+1,
+0,
+0,
+0
+],
+[
+-1,
+-2,
+-2,
+-4,
+-3,
+-2,
+-1,
+-1
+]
+],
+"products": [
+[
+2,
+0,
+-1,
+0
+],
+[
+0,
+2,
+0,
+0
+],
+[
+-1,
+0,
+2,
+0
+],
+[
+0,
+0,
+0,
+2
+]
+],
+"T": 6,
+"rows": [
+{
+"t": 1,
+"total": 1,
+"support": 1,
+"sym": 2,
+"anti": 2,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 1,
+"support": 1,
+"sym": 2,
+"anti": 2,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 3,
+"total": 1,
+"support": 1,
+"sym": 2,
+"anti": 2,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 4,
+"total": 1,
+"support": 1,
+"sym": 2,
+"anti": 2,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 5,
+"total": 1,
+"support": 1,
+"sym": 2,
+"anti": 2,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 6,
+"total": 1,
+"support": 1,
+"sym": 2,
+"anti": 2,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 2
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 2
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 2
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 2
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 2
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 2
+}
+]
+},
+"n4 random | maximal | reflection": {
+"start": [
+[
+-1,
+-2,
+-3,
+-4,
+-3,
+-2,
+-2,
+-1
+],
+[
+1,
+2,
+2,
+3,
+3,
+2,
+1,
+0
+],
+[
+0,
+0,
+1,
+1,
+1,
+0,
+0,
+0
+],
+[
+-1,
+-2,
+-2,
+-4,
+-3,
+-2,
+-1,
+-1
+]
+],
+"products": [
+[
+2,
+0,
+-1,
+0
+],
+[
+0,
+2,
+0,
+0
+],
+[
+-1,
+0,
+2,
+0
+],
+[
+0,
+0,
+0,
+2
+]
+],
+"T": 6,
+"rows": [
+{
+"t": 1,
+"total": 1,
+"support": 1,
+"sym": 2,
+"anti": 2,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 1,
+"support": 1,
+"sym": 2,
+"anti": 2,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 3,
+"total": 1,
+"support": 1,
+"sym": 2,
+"anti": 2,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 4,
+"total": 1,
+"support": 1,
+"sym": 2,
+"anti": 2,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 5,
+"total": 1,
+"support": 1,
+"sym": 2,
+"anti": 2,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 6,
+"total": 1,
+"support": 1,
+"sym": 2,
+"anti": 2,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 2
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 2
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 2
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 2
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 2
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 2
+}
+]
+},
+"n4 random | all | meeting": {
+"start": [
+[
+-1,
+-2,
+-3,
+-4,
+-3,
+-2,
+-2,
+-1
+],
+[
+1,
+2,
+2,
+3,
+3,
+2,
+1,
+0
+],
+[
+0,
+0,
+1,
+1,
+1,
+0,
+0,
+0
+],
+[
+-1,
+-2,
+-2,
+-4,
+-3,
+-2,
+-1,
+-1
+]
+],
+"products": [
+[
+2,
+0,
+-1,
+0
+],
+[
+0,
+2,
+0,
+0
+],
+[
+-1,
+0,
+2,
+0
+],
+[
+0,
+0,
+0,
+2
+]
+],
+"T": 6,
+"rows": [
+{
+"t": 1,
+"total": 2,
+"support": 2,
+"sym": 4,
+"anti": 4,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 3,
+"support": 2,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 3,
+"total": 4,
+"support": 2,
+"sym": 8,
+"anti": 8,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 4,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 10,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 5,
+"total": 6,
+"support": 2,
+"sym": 12,
+"anti": 12,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 6,
+"total": 7,
+"support": 2,
+"sym": 14,
+"anti": 14,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 4
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 8
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 10
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 12
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 14
+}
+]
+},
+"n4 random | all | reflection": {
+"start": [
+[
+-1,
+-2,
+-3,
+-4,
+-3,
+-2,
+-2,
+-1
+],
+[
+1,
+2,
+2,
+3,
+3,
+2,
+1,
+0
+],
+[
+0,
+0,
+1,
+1,
+1,
+0,
+0,
+0
+],
+[
+-1,
+-2,
+-2,
+-4,
+-3,
+-2,
+-1,
+-1
+]
+],
+"products": [
+[
+2,
+0,
+-1,
+0
+],
+[
+0,
+2,
+0,
+0
+],
+[
+-1,
+0,
+2,
+0
+],
+[
+0,
+0,
+0,
+2
+]
+],
+"T": 6,
+"rows": [
+{
+"t": 1,
+"total": 2,
+"support": 2,
+"sym": 4,
+"anti": 4,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 2,
+"total": 3,
+"support": 2,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 3,
+"total": 4,
+"support": 2,
+"sym": 8,
+"anti": 8,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 4,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 10,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 5,
+"total": 6,
+"support": 2,
+"sym": 12,
+"anti": 12,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+},
+{
+"t": 6,
+"total": 7,
+"support": 2,
+"sym": 14,
+"anti": 14,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 0
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 4
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 8
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 10
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 12
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 14
+}
+]
+},
+"n4 opposite pair + two | maximal | meeting": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+2,
+3,
+4,
+6,
+5,
+4,
+3,
+2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+],
+"products": [
+[
+2,
+-2,
+1,
+-1
+],
+[
+-2,
+2,
+-1,
+1
+],
+[
+1,
+-1,
+2,
+1
+],
+[
+-1,
+1,
+1,
+2
+]
+],
+"T": 6,
+"rows": [
+{
+"t": 1,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 2,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 10,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 5
+},
+{
+"t": 3,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 10,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 5
+},
+{
+"t": 4,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 10,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 5
+},
+{
+"t": 5,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 10,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 5
+},
+{
+"t": 6,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 10,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 5
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 10
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 10
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 10
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 10
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 10
+}
+]
+},
+"n4 opposite pair + two | maximal | reflection": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+2,
+3,
+4,
+6,
+5,
+4,
+3,
+2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+],
+"products": [
+[
+2,
+-2,
+1,
+-1
+],
+[
+-2,
+2,
+-1,
+1
+],
+[
+1,
+-1,
+2,
+1
+],
+[
+-1,
+1,
+1,
+2
+]
+],
+"T": 6,
+"rows": [
+{
+"t": 1,
+"total": 3,
+"support": 3,
+"sym": 6,
+"anti": 6,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 1
+},
+{
+"t": 2,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 10,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 5
+},
+{
+"t": 3,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 10,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 5
+},
+{
+"t": 4,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 10,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 5
+},
+{
+"t": 5,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 10,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 5
+},
+{
+"t": 6,
+"total": 5,
+"support": 2,
+"sym": 10,
+"anti": 10,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 5
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 6
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 10
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 10
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 10
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 10
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 10
+}
+]
+},
+"n4 opposite pair + two | all | meeting": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+2,
+3,
+4,
+6,
+5,
+4,
+3,
+2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+],
+"products": [
+[
+2,
+-2,
+1,
+-1
+],
+[
+-2,
+2,
+-1,
+1
+],
+[
+1,
+-1,
+2,
+1
+],
+[
+-1,
+1,
+1,
+2
+]
+],
+"T": 6,
+"rows": [
+{
+"t": 1,
+"total": 8,
+"support": 8,
+"sym": 16,
+"anti": 16,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 2
+},
+{
+"t": 2,
+"total": 39,
+"support": 22,
+"sym": 78,
+"anti": 70,
+"equal_diag": 4,
+"equal_diag_signed": 4,
+"opposite_diag": 9
+},
+{
+"t": 3,
+"total": 174,
+"support": 66,
+"sym": 340,
+"anti": 260,
+"equal_diag": 28,
+"equal_diag_signed": 28,
+"opposite_diag": 50
+},
+{
+"t": 4,
+"total": 891,
+"support": 149,
+"sym": 1710,
+"anti": 1150,
+"equal_diag": 180,
+"equal_diag_signed": 116,
+"opposite_diag": 263
+},
+{
+"t": 5,
+"total": 3670,
+"support": 207,
+"sym": 6436,
+"anti": 3664,
+"equal_diag": 828,
+"equal_diag_signed": 12,
+"opposite_diag": 800
+},
+{
+"t": 6,
+"total": 15219,
+"support": 216,
+"sym": 29270,
+"anti": 10150,
+"equal_diag": 3008,
+"equal_diag_signed": -2240,
+"opposite_diag": 3293
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 16
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 70
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 260
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 1150
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 3664
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 10150
+}
+]
+},
+"n4 opposite pair + two | all | reflection": {
+"start": [
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-2
+],
+[
+2,
+3,
+4,
+6,
+5,
+4,
+3,
+2
+],
+[
+-2,
+-3,
+-4,
+-6,
+-5,
+-4,
+-3,
+-1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+],
+"products": [
+[
+2,
+-2,
+1,
+-1
+],
+[
+-2,
+2,
+-1,
+1
+],
+[
+1,
+-1,
+2,
+1
+],
+[
+-1,
+1,
+1,
+2
+]
+],
+"T": 6,
+"rows": [
+{
+"t": 1,
+"total": 8,
+"support": 8,
+"sym": 16,
+"anti": 16,
+"equal_diag": 0,
+"equal_diag_signed": 0,
+"opposite_diag": 2
+},
+{
+"t": 2,
+"total": 39,
+"support": 22,
+"sym": 78,
+"anti": 70,
+"equal_diag": 4,
+"equal_diag_signed": 4,
+"opposite_diag": 9
+},
+{
+"t": 3,
+"total": 222,
+"support": 70,
+"sym": 444,
+"anti": 332,
+"equal_diag": 36,
+"equal_diag_signed": 36,
+"opposite_diag": 58
+},
+{
+"t": 4,
+"total": 1213,
+"support": 151,
+"sym": 2426,
+"anti": 1386,
+"equal_diag": 260,
+"equal_diag_signed": 260,
+"opposite_diag": 297
+},
+{
+"t": 5,
+"total": 6372,
+"support": 207,
+"sym": 12744,
+"anti": 5304,
+"equal_diag": 1404,
+"equal_diag_signed": 1404,
+"opposite_diag": 1498
+},
+{
+"t": 6,
+"total": 34307,
+"support": 216,
+"sym": 68614,
+"anti": 20734,
+"equal_diag": 7568,
+"equal_diag_signed": 7568,
+"opposite_diag": 8137
+}
+],
+"equivariant": true,
+"put_in_antisym": [
+{
+"t": 1,
+"sym": 0,
+"equal_diag": 0,
+"total": 16
+},
+{
+"t": 2,
+"sym": 0,
+"equal_diag": 0,
+"total": 70
+},
+{
+"t": 3,
+"sym": 0,
+"equal_diag": 0,
+"total": 332
+},
+{
+"t": 4,
+"sym": 0,
+"equal_diag": 0,
+"total": 1386
+},
+{
+"t": 5,
+"sym": 0,
+"equal_diag": 0,
+"total": 5304
+},
+{
+"t": 6,
+"sym": 0,
+"equal_diag": 0,
+"total": 20734
+}
+]
+}
+}

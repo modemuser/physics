@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>run2144: E8's addition as a Life rule</title>
+<style>body{font:14px/1.4 system-ui;margin:20px;max-width:1150px;color:#222}table{border-collapse:collapse;margin:8px 0}
+td,th{border:1px solid #ccc;padding:2px 8px;text-align:right}th{background:#f3f3f3}h2{margin-top:26px}
+canvas{border:1px solid #ccc;margin:4px}.s{color:#666;font-size:12px}</style>
+<h1>run2144: E8's own addition as a Life rule</h1>
+<p class="s">Reads <code>progress.js</code> (written beside <code>progress.json</code> by the scripts), every 2 s. Local page.
+The player is <a href="play.html">play.html</a>. <span id="upd"></span></p>
+<h2>Addition: ordered k-tuples of roots (exact)</h2><div id="add"></div>
+<h2>A lone root: population against the tick</h2><div id="lone"></div>
+<h2>Soups: occupied share against the tick (first seed; 200 ticks)</h2>
+<p class="s">One curve per starting density (1, 2, 5, 10, 20, 50, 100 per cent). All meet at one share.</p><div id="soups"></div>
+<h2>Soups: outcome table</h2><div id="souptab"></div>
+<h2>Zoo of finite seeds</h2><div id="zoo"></div>
+<h2>Wallpapers on small tori</h2><div id="wall"></div>
+<h2>Runtime (s)</h2><div id="rt"></div>
+<script>
+function tab(h,rows){return '<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'}
+function plot(id,series,ymax,w,h,title){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+ g.font='12px system-ui';g.fillText(title,6,14);const cols=['#1b9e77','#d95f02','#7570b3','#e7298a','#66a61e','#e6ab02','#a6761d'];
+ series.forEach((s,i)=>{g.strokeStyle=cols[i%7];g.beginPath();s.forEach((y,t)=>{const X=30+t*(w-40)/(s.length-1),Y=h-15-(h-35)*Math.min(y/ymax,1);t?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke()});
+ g.strokeStyle='#999';g.strokeRect(30,20,w-40,h-35);g.fillStyle='#444';g.fillText(ymax,2,26);g.fillText('0',14,h-14);return c}
+function draw(){const P=window.PROGRESS;if(!P)return;document.getElementById('upd').textContent='updated '+P.updated;
+ if(P.addition){document.getElementById('add').innerHTML=tab(['k','root','zero','neither','share root','share zero'],P.addition.table.map(r=>[r.k,r.root,r.zero,r.neither,r.share_root.toFixed(6),r.share_zero.toExponential(3)]))
+  +tab(['neighbourhood','share of all configurations giving a root','mean-field iterate'],Object.entries(P.addition.neighbourhoods).map(([k,v])=>[k,v.share_root.toFixed(5),v.fixed.toFixed(4)+' / '+v.nxt.toFixed(4)]))}
+ if(P.lone){const d=document.getElementById('lone');d.innerHTML='';for(const[k,v]of Object.entries(P.lone)){d.appendChild(plot('',[v.population.slice(0,65),v.parity.slice(0,65)],Math.max(...v.population),270,170,k+' (green: rule, orange: parity)'))}}
+ if(P.soups){const d=document.getElementById('soups');d.innerHTML='';const groups={};for(const[k,v]of Object.entries(P.soups)){const g=k.split(' d=')[0];(groups[g]=groups[g]||[]).push(v.series)}
+  for(const[g,s]of Object.entries(groups))d.appendChild(plot('',s,0.6,270,170,g));
+  document.getElementById('souptab').innerHTML=tab(['soup','outcomes (3 seeds)','period','share at t=1','share, last 200 ticks'],Object.entries(P.soups).map(([k,v])=>[k,v.outcomes.join(', '),v.periods.join(', '),v.t1.join(', '),v.tail.join(', ')]))}
+ if(P.zoo_finite){let h='';for(const[k,v]of Object.entries(P.zoo_finite)){h+='<p>'+k+'</p>'+tab(['nb','seeds','dies','bounded','grows 1 pixel a tick on every side','other','pop at t=6 (min/median/max)'],Object.entries(v).map(([nb,c])=>[nb,c.seeds,c.dies,c.bounded,c.grows_one_pixel_a_tick_on_every_side,c.other,c.population_at_T.min+' / '+c.population_at_T.median+' / '+c.population_at_T.max]))}document.getElementById('zoo').innerHTML=h}
+ if(P.zoo_wallpapers){document.getElementById('wall').innerHTML=tab(['L','alphabet','nb','seeds','dead','still','oscillator','periods','shifted copy','no return in 64'],P.zoo_wallpapers.map(r=>[r.L,r.alphabet,r.nb,r.seeds,r.dead,r.still,r.oscillator,JSON.stringify(r.oscillator_periods),r.travelling,r.no_return_within_64]))}
+ document.getElementById('rt').innerHTML=tab(['part','seconds'],Object.entries(P).filter(([k])=>k.startsWith('runtime_')).map(([k,v])=>[k.slice(8),v]))}
+function load(){const s=document.createElement('script');s.src='progress.js?'+Date.now();s.onload=()=>{draw();s.remove()};document.body.appendChild(s)}
+load();setInterval(load,2000);
+</script>

@@ -1,0 +1,81 @@
+=== B3: TheRulesBehindTwoNinths ===
+
+=== 1. Empirical Koide numbers from cached PDG (sims/run1877/pdg_raw.json) ===
+  m_e   = 0.51099895069 MeV
+  m_mu  = 105.6583755 MeV
+  m_tau = 1776.93247 +0.0849/-0.0876 MeV
+  Q = (m_e+m_mu+m_tau)/(sqrt m_e+sqrt m_mu+sqrt m_tau)^2 = 0.6666646026  (2/3 = 0.6666666667, diff = -2.064e-06)
+  Amplitude ratio r = 1.4142091838  (sqrt(2) = 1.4142135624, diff = -4.379e-06)
+  Phase delta_meas (rad, in (0, pi/3)) = 0.2222245904
+  Target 2/9 radians                   = 0.2222222222
+  Diff (delta_meas - 2/9)              = +2.368e-06 rad (+0.39 sigma via m_tau error +- 5.91e-06 rad)
+  Compare 2/9 TURN = 4*pi/9 rad        = 1.3962634016 rad  (outside positivity bound |delta| <= pi/12 = 0.261799!)
+  At (r=sqrt(2), delta=2/9 rad):
+    predicted m_mu/m_e = 206.770316 (measured = 206.768283, rel diff = +9.834e-06)
+    predicted m_tau from m_mu + delta=2/9 = 1776.9675 MeV (measured = 1776.9325 MeV)
+    predicted m_e from m_mu + delta=2/9   = 0.51099393 MeV (measured = 0.51099895 MeV, rel diff = -9.833e-06)
+    Compare Koide Q=2/3 alone from (e,mu): m_tau = 1776.9690 MeV
+
+=== 2. Share-product identity alpha * omega = 2/9 (BOT-126 / BOT-343) ===
+  For normalized shares alpha + omega = 1 (0 <= p <= 1), f(p) = p(1 - p):
+    p = 1/2 , 1-p = 1/2  => alpha*omega = 1/4    = 0.250000
+    p = 1/3 , 1-p = 2/3  => alpha*omega = 2/9    = 0.222222
+    p = 1/4 , 1-p = 3/4  => alpha*omega = 3/16   = 0.187500
+    p = 1/5 , 1-p = 4/5  => alpha*omega = 4/25   = 0.160000
+    p = 1/6 , 1-p = 5/6  => alpha*omega = 5/36   = 0.138889
+    p = 2/5 , 1-p = 3/5  => alpha*omega = 6/25   = 0.240000
+    p = 3/8 , 1-p = 5/8  => alpha*omega = 15/64  = 0.234375
+  Exact: alpha*omega = 2/9 iff {alpha, omega} = {1/3, 2/3} (count ratio 1 : 2).
+  Check unit conventions converting share product s = 2/9 to phase delta:
+    radians  delta = s          = 0.22222222 rad -> matches delta_meas (0.22222459)!
+    turns    delta = 2*pi * s   = 1.39626340 rad -> FAILS (outside |delta|<=pi/12 = 0.2618)
+    asin     delta = asin(s)    = 0.22409309 rad -> 0.2241 (pull vs delta_meas)
+    sqrt     delta = sqrt(s)    = 0.47140452 rad -> FAILS (outside positivity window)
+    s/2      delta = 1/9        = 0.11111111 rad -> FAILS m_mu/m_e by huge margin
+
+=== 3. E_n (n = 9..13) ||eps_5 - theta||^2 and 9-ring Schur complement ===
+  E_ 9 (ring of  6): <eps_5, eps_5> = 5/6   , <eps_5, theta> = 1    , ||eps_5 - theta||^2 = 5/6    = 0.833333
+  E_10 (ring of  7): <eps_5, eps_5> = 6/7   , <eps_5, theta> = 8/7  , ||eps_5 - theta||^2 = 4/7    = 0.571429
+  E_11 (ring of  8): <eps_5, eps_5> = 7/8   , <eps_5, theta> = 5/4  , ||eps_5 - theta||^2 = 3/8    = 0.375000
+  E_12 (ring of  9): <eps_5, eps_5> = 8/9   , <eps_5, theta> = 4/3  , ||eps_5 - theta||^2 = 2/9    = 0.222222
+  E_13 (ring of 10): <eps_5, eps_5> = 9/10  , <eps_5, theta> = 7/5  , ||eps_5 - theta||^2 = 1/10   = 0.100000
+  Exact formula along ring m = n - 3: <eps_5, eps_5> = (m-1)/m, <eps_5, theta> = (2m-6)/m,
+    so ||eps_5 - theta||^2 = (11 - m)/m = (14 - n)/(n - 3) (which equals 2/9 at n=12 and 1/10 at n=13!).
+
+  9-ring Schur complement test (tight-binding phi = 2*pi*k/9 and phi = 2/9):
+  phi = 9-ring eigen k=1 (2pi/9)   (0.698132 rad):
+    open 3-hop path (0, 3): arg(-S_01) = +2.094395 rad, 3*phi mod [-pi,pi] = +2.094395 rad
+    closed 9-ring (0, 3):   arg(-S_01) = +2.094395 rad  (combines +3*phi and -6*phi paths!)
+  phi = 2/9 rad put-in             (0.222222 rad):
+    open 3-hop path (0, 3): arg(-S_01) = +0.666667 rad, 3*phi mod [-pi,pi] = +0.666667 rad
+    closed 9-ring (0, 3):   arg(-S_01) = +0.549254 rad  (combines +3*phi and -6*phi paths!)
+  phi = k=2 (4pi/9)                (1.396263 rad):
+    open 3-hop path (0, 3): arg(-S_01) = -2.094395 rad, 3*phi mod [-pi,pi] = -2.094395 rad
+    closed 9-ring (0, 3):   arg(-S_01) = -2.094395 rad  (combines +3*phi and -6*phi paths!)
+
+=== 3b. Operator phase candidates at shares (1/3, 2/3) & 9-ring hop decomposition ===
+  bits=(1, 0, -1): mean=0.0000, var=0.6667 (2/9=0.2222), var/2=0.3333, k3/6=0.0000 | at x=1: arg<e^ix>=+0.000000, -ln|<e^ix>|=+0.365954
+  bits=(1, 0, 0) : mean=0.3333, var=0.2222 (2/9=0.2222), var/2=0.1111, k3/6=0.0123 | at x=1: arg<e^ix>=+0.319873, -ln|<e^ix>|=+0.114273
+  bits=(1, 1, 0) : mean=0.6667, var=0.2222 (2/9=0.2222), var/2=0.1111, k3/6=-0.0123 | at x=1: arg<e^ix>=+0.680127, -ln|<e^ix>|=+0.114273
+  Berry phase (Bloch cap cos theta = 1/3): pi*(1 - 1/3) = 2*pi/3 = 2.094395 rad (1/3 turn; NOT 2/9 rad)
+  Unit-circle triangle area: turns (0, 2pi/3, 4pi/3) = 1.299038; rad arcs (1/3, 2/3) = 0.052047 (neither is 2/9 = 0.222222!)
+  E12 H_12 action on eps_0..eps_8:    [8, 0, 1, 2, 3, 4, 5, 6, 7] (shift -1 mod 9)
+  E12 H_12^2 (tick) action on ring:   [7, 8, 0, 1, 2, 3, 4, 5, 6] (shift -2 mod 9 = 2 hops, NOT 3 hops!)
+  3 pieces of H_12 on eps_0..eps_8: P_arm=[8, 0, 1, 2, 3, 4, 5, 6, 7], P_13=[0, 1, 2, 3, 4, 5, 6, 7, 8], P_2=[0, 1, 2, 3, 4, 5, 6, 7, 8] (ONLY P_arm moves eps_a -> eps_{a-1}; P_13 & P_2 act trivially on ALL eps_a!)
+  => H_12^2 (one tick on 9-ring) moves 2 hops, NOT 3, and cannot split into 3 parts each moving 1 hop of the 9-ring.
+
+=== 4. Summary Table: Derived vs Put-in vs Observed ===
+  [DERIVED           ] alpha * omega = 2/9 iff {alpha, omega} = {1/3, 2/3}
+                       -> Quadratic p(1-p) = 2/9
+  [PUT IN            ] Why the share split is {1/3, 2/3} (not balanced {1/2, 1/2})
+                       -> Unexplained third/two-thirds horizon/day split choice
+  [PUT IN            ] Why alpha*omega reads as RADIANS delta = 2/9 (not turns 4pi/9)
+                       -> Observer-angle unit convention (BOT-126); pi is transcendental so exact 2/9 rad cannot be a finite lattice/group angle
+  [MIXED             ] Observer moves by 2/9 rad per tick vs 3 hops between generations
+                       -> 3-hop path on circle picks up phase 3*phi mod pi (DERIVED, A6); setting phi = (2/9)/3 or delta = alpha*omega per generation step is PUT IN
+  [DERIVED (given E12)] ||eps_5 - theta||^2 = 2/9 at E12 (ring of 9)
+                       -> Exact Gram geometry at n=12 (becomes 1/10 at E13; picking n=12 & connecting norm^2 to Koide phase in rad is PUT IN / AFTER THE FACT)
+  [OBSERVED / GUIDE  ] delta_meas = 0.222225 rad matches 2/9 = 0.222222 to +2.37e-06 rad (+0.39 sigma)
+                       -> Matches measured m_mu/m_e (+9.83e-06 rel diff) & m_tau (1776.97 vs 1776.93 MeV) ONLY when 2/9 is taken in radians with r = sqrt(2)
+
+Wrote out.txt and results.json.

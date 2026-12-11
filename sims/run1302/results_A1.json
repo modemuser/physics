@@ -1,0 +1,223 @@
+{
+ "hall_ring_3dp": {
+  "R": 16,
+  "sizes": [
+   [
+    16,
+    16
+   ]
+  ],
+  "class_of_empty_chord_size": 16,
+  "linear_subspace": true
+ },
+ "hall_ring_6dp": {
+  "R": 16,
+  "sizes": [
+   [
+    16,
+    16
+   ]
+  ],
+  "class_of_empty_chord_size": 16,
+  "linear_subspace": true
+ },
+ "hall_outputs_per_render": [
+  [
+   4,
+   16
+  ]
+ ],
+ "render_is_function_of_key_bits": true,
+ "sixteen_charges": [
+  "-1",
+  "-1/3",
+  "-1/3",
+  "-1/3",
+  "-2/3",
+  "-2/3",
+  "-2/3",
+  "0",
+  "0",
+  "1",
+  "1/3",
+  "1/3",
+  "1/3",
+  "2/3",
+  "2/3",
+  "2/3"
+ ],
+ "charge_multiset": [
+  [
+   "-1",
+   1
+  ],
+  [
+   "-1/3",
+   3
+  ],
+  [
+   "-2/3",
+   3
+  ],
+  [
+   "0",
+   2
+  ],
+  [
+   "1",
+   1
+  ],
+  [
+   "1/3",
+   3
+  ],
+  [
+   "2/3",
+   3
+  ]
+ ],
+ "complement_flips_charge": true,
+ "graphs_R_by_round": {
+  "circulant[]": {
+   "3": 1,
+   "6": 2
+  },
+  "circulant[1]": {
+   "3": 16,
+   "6": 4,
+   "round3_class_of_empty_is_slot_k_equals_k_plus_4": true
+  },
+  "circulant[2]": {
+   "3": 1,
+   "6": 2
+  },
+  "circulant[3]": {
+   "3": 16,
+   "6": 4,
+   "round3_class_of_empty_is_slot_k_equals_k_plus_4": true
+  },
+  "circulant[4]": {
+   "3": 1,
+   "6": 16
+  },
+  "circulant[1, 2]": {
+   "3": 16,
+   "6": 4,
+   "round3_class_of_empty_is_slot_k_equals_k_plus_4": true
+  },
+  "circulant[1, 3]": {
+   "3": 1,
+   "6": 2
+  },
+  "circulant[1, 4]": {
+   "3": 1,
+   "6": 24
+  },
+  "circulant[2, 3]": {
+   "3": 16,
+   "6": 4,
+   "round3_class_of_empty_is_slot_k_equals_k_plus_4": true
+  },
+  "circulant[2, 4]": {
+   "3": 1,
+   "6": 4
+  },
+  "circulant[3, 4]": {
+   "3": 1,
+   "6": 24
+  },
+  "circulant[1, 2, 3]": {
+   "3": 1,
+   "6": 2
+  },
+  "circulant[1, 2, 4]": {
+   "3": 1,
+   "6": 24
+  },
+  "circulant[1, 3, 4]": {
+   "3": 1,
+   "6": 16
+  },
+  "circulant[2, 3, 4]": {
+   "3": 1,
+   "6": 24
+  },
+  "circulant[1, 2, 3, 4]": {
+   "3": 1,
+   "6": 2
+  },
+  "cube": {
+   "3": 1,
+   "6": 16
+  },
+  "two squares": {
+   "3": 1,
+   "6": 2
+  },
+  "path": {
+   "3": 2,
+   "6": 8
+  },
+  "star": {
+   "3": 2,
+   "6": 4
+  },
+  "K8": {
+   "3": 1,
+   "6": 2
+  }
+ },
+ "random_graphs_R_round3": [
+  [
+   1,
+   115
+  ],
+  [
+   2,
+   137
+  ],
+  [
+   4,
+   43
+  ],
+  [
+   8,
+   4
+  ],
+  [
+   16,
+   1
+  ]
+ ],
+ "random_graphs_R_round6": [
+  [
+   2,
+   22
+  ],
+  [
+   4,
+   126
+  ],
+  [
+   8,
+   102
+  ],
+  [
+   12,
+   4
+  ],
+  [
+   16,
+   38
+  ],
+  [
+   24,
+   3
+  ],
+  [
+   32,
+   5
+  ]
+ ],
+ "random_graphs_with_16_linear_round3": 1
+}

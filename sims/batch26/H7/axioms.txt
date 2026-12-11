@@ -1,0 +1,4 @@
+'Physics.Attach.Batch26.NeverAPhase.rational_plane_tan_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.NeverAPhase.no_rational_phase_two_ninths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

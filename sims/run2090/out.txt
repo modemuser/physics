@@ -1,0 +1,102 @@
+=== SETUP CONSTANTS ===
+LAM38=1.32468895, LAM25=1.32357620, LAM18=1.31591443, 1+LAM18=2.31591443, LAM38^6=5.40360362
+Phase Gauge-1.389 : wd=0.581354, wl=0.418646, wd/wl=1.388656
+Phase E8-4:3      : wd=0.571429, wl=0.428571, wd/wl=1.333333
+
+=== MAIN 2-PARAMETER MODELS (dof = 15, M2 = B^lam38) ===
+
+[2p(Std, Gauge-1.389)] chi2=5.6112, chi2/15=0.3741, max17=1.0172x, worst=Vus(+1.42s)
+  Mt_pole=173.560 GeV (+0.57%), v_H=248.19 GeV (+0.80%), Q_L(pole)=0.666692
+  c25=0.538899, B=10.02711, M2=21.19563, M1=1176.165, xi_u=14.20072, Phi/pi=0.521527 (93.875 deg)
+  c/u   : pred=    514.78  tgt=    508.78  ratio=1.0118x  pull= +0.36s
+  t/c   : pred=    303.15  tgt=    303.12  ratio=1.0001x  pull= +0.01s
+  s/d   : pred=    19.553  tgt=    19.889  ratio=1.0172x  pull= -0.85s
+  b/s   : pred=    46.917  tgt=    47.104  ratio=1.0040x  pull= -0.44s
+  mu/e  : pred=    211.07  tgt=    211.11  ratio=1.0002x  pull= -0.33s
+  tau/mu: pred=    17.006  tgt=    17.001  ratio=1.0003x  pull= +0.58s
+  b/t   : pred=   0.01364  tgt=   0.01372  ratio=1.0059x  pull= -0.98s
+  tau/b : pred=    1.5725  tgt=    1.5758  ratio=1.0021x  pull= -0.42s
+  Vus   : pred=     0.226  tgt=   0.22504  ratio=1.0043x  pull= +1.42s
+  Vcb   : pred=  0.047366  tgt=  0.046934  ratio=1.0092x  pull= +0.48s
+  Vub   : pred= 0.0041351  tgt= 0.0041874  ratio=1.0126x  pull= -0.52s
+  |J_CKM|: pred=3.9144e-05  tgt=3.9185e-05  ratio=1.0011x  pull= -0.04s
+  s2_12 : pred=     0.304  tgt=   0.30701  ratio=1.0099x  pull= -0.25s
+  s2_23 : pred=   0.55461  tgt=   0.56102  ratio=1.0116x  pull= -0.43s
+  s2_13 : pred=  0.021809  tgt=   0.02203  ratio=1.0101x  pull= -0.38s
+  r21/31: pred=  0.029724  tgt=   0.02951  ratio=1.0072x  pull= +0.24s
+  d_ckm : pred=    65.339  tgt=     65.55  ratio=1.0032x  pull= -0.14s
+
+[2p(E18, Gauge-1.389)] chi2=8.9127, chi2/15=0.5942, max17=1.0170x, worst=tau/mu(-1.55s)
+  Mt_pole=173.442 GeV (+0.51%), v_H=247.95 GeV (+0.70%), Q_L(pole)=0.666593
+  c25=0.539336, B=10.01899, M2=21.17291, M1=1175.965, xi_u=14.20524, Phi/pi=0.521825 (93.928 deg)
+  c/u   : pred=    515.32  tgt=    508.78  ratio=1.0129x  pull= +0.39s
+  t/c   : pred=    302.57  tgt=    303.12  ratio=1.0018x  pull= -0.36s
+  s/d   : pred=    19.557  tgt=    19.889  ratio=1.0170x  pull= -0.84s
+  b/s   : pred=    46.858  tgt=    47.104  ratio=1.0053x  pull= -0.58s
+  mu/e  : pred=    211.25  tgt=    211.11  ratio=1.0007x  pull= +1.37s
+  tau/mu: pred=    16.988  tgt=    17.001  ratio=1.0008x  pull= -1.55s
+  b/t   : pred=  0.013651  tgt=   0.01372  ratio=1.0050x  pull= -0.84s
+  tau/b : pred=    1.5727  tgt=    1.5758  ratio=1.0020x  pull= -0.40s
+  Vus   : pred=   0.22583  tgt=   0.22504  ratio=1.0035x  pull= +1.16s
+  Vcb   : pred=  0.047401  tgt=  0.046934  ratio=1.0099x  pull= +0.52s
+  Vub   : pred= 0.0041288  tgt= 0.0041874  ratio=1.0142x  pull= -0.58s
+  |J_CKM|: pred=3.9093e-05  tgt=3.9185e-05  ratio=1.0024x  pull= -0.08s
+  s2_12 : pred=   0.30396  tgt=   0.30701  ratio=1.0100x  pull= -0.26s
+  s2_23 : pred=   0.55465  tgt=   0.56102  ratio=1.0115x  pull= -0.43s
+  s2_13 : pred=  0.021801  tgt=   0.02203  ratio=1.0105x  pull= -0.40s
+  r21/31: pred=  0.029704  tgt=   0.02951  ratio=1.0066x  pull= +0.22s
+  d_ckm : pred=    65.368  tgt=     65.55  ratio=1.0028x  pull= -0.12s
+
+[2p(Std, E8-4:3)] chi2=7.0810, chi2/15=0.4721, max17=1.0167x, worst=mu/e(+1.17s)
+  Mt_pole=173.832 GeV (+0.73%), v_H=248.73 GeV (+1.02%), Q_L(pole)=0.666614
+  c25=0.538623, B=10.03226, M2=21.21006, M1=1177.766, xi_u=14.19786, Phi/pi=0.520978 (93.776 deg)
+  c/u   : pred=    517.29  tgt=    508.78  ratio=1.0167x  pull= +0.51s
+  t/c   : pred=    302.82  tgt=    303.12  ratio=1.0010x  pull= -0.20s
+  s/d   : pred=    19.563  tgt=    19.889  ratio=1.0167x  pull= -0.83s
+  b/s   : pred=    46.964  tgt=    47.104  ratio=1.0030x  pull= -0.33s
+  mu/e  : pred=    211.23  tgt=    211.11  ratio=1.0006x  pull= +1.17s
+  tau/mu: pred=    16.991  tgt=    17.001  ratio=1.0006x  pull= -1.10s
+  b/t   : pred=  0.013642  tgt=   0.01372  ratio=1.0057x  pull= -0.94s
+  tau/b : pred=    1.5687  tgt=    1.5758  ratio=1.0045x  pull= -0.89s
+  Vus   : pred=   0.22558  tgt=   0.22504  ratio=1.0024x  pull= +0.79s
+  Vcb   : pred=  0.047368  tgt=  0.046934  ratio=1.0092x  pull= +0.49s
+  Vub   : pred= 0.0041265  tgt= 0.0041874  ratio=1.0148x  pull= -0.61s
+  |J_CKM|: pred= 3.897e-05  tgt=3.9185e-05  ratio=1.0055x  pull= -0.19s
+  s2_12 : pred=   0.30368  tgt=   0.30701  ratio=1.0109x  pull= -0.28s
+  s2_23 : pred=   0.55498  tgt=   0.56102  ratio=1.0109x  pull= -0.41s
+  s2_13 : pred=  0.021841  tgt=   0.02203  ratio=1.0087x  pull= -0.33s
+  r21/31: pred=  0.029736  tgt=   0.02951  ratio=1.0077x  pull= +0.25s
+  d_ckm : pred=    65.262  tgt=     65.55  ratio=1.0044x  pull= -0.19s
+
+[2p(E18, E8-4:3)] chi2=25.2449, chi2/15=1.6830, max17=1.0177x, worst=tau/mu(-3.61s)
+  Mt_pole=173.693 GeV (+0.65%), v_H=248.45 GeV (+0.91%), Q_L(pole)=0.666496
+  c25=0.539135, B=10.02272, M2=21.18336, M1=1177.309, xi_u=14.20316, Phi/pi=0.521312 (93.836 deg)
+  c/u   : pred=     517.8  tgt=    508.78  ratio=1.0177x  pull= +0.54s
+  t/c   : pred=    302.12  tgt=    303.12  ratio=1.0033x  pull= -0.67s
+  s/d   : pred=    19.565  tgt=    19.889  ratio=1.0166x  pull= -0.82s
+  b/s   : pred=    46.894  tgt=    47.104  ratio=1.0045x  pull= -0.50s
+  mu/e  : pred=     211.4  tgt=    211.11  ratio=1.0014x  pull= +2.77s
+  tau/mu: pred=     16.97  tgt=    17.001  ratio=1.0018x  pull= -3.61s
+  b/t   : pred=  0.013656  tgt=   0.01372  ratio=1.0047x  pull= -0.78s
+  tau/b : pred=     1.569  tgt=    1.5758  ratio=1.0043x  pull= -0.87s
+  Vus   : pred=   0.22541  tgt=   0.22504  ratio=1.0016x  pull= +0.54s
+  Vcb   : pred=  0.047411  tgt=  0.046934  ratio=1.0102x  pull= +0.53s
+  Vub   : pred= 0.0041198  tgt= 0.0041874  ratio=1.0164x  pull= -0.68s
+  |J_CKM|: pred=3.8925e-05  tgt=3.9185e-05  ratio=1.0067x  pull= -0.23s
+  s2_12 : pred=   0.30364  tgt=   0.30701  ratio=1.0111x  pull= -0.28s
+  s2_23 : pred=   0.55503  tgt=   0.56102  ratio=1.0108x  pull= -0.40s
+  s2_13 : pred=  0.021831  tgt=   0.02203  ratio=1.0092x  pull= -0.35s
+  r21/31: pred=  0.029713  tgt=   0.02951  ratio=1.0069x  pull= +0.23s
+  d_ckm : pred=    65.296  tgt=     65.55  ratio=1.0039x  pull= -0.16s
+
+=== LAM25 VARIANTS (M2 = B^lam25, dof = 15) ===
+  2p_lam25(Std, Gauge-1.389): chi2= 5.822 (/15=0.388) max17=1.0158x wp=Vus(+1.38s) Mt=173.84 vH=248.74 QL=0.66668 | c25=0.53788 B=10.046 M2=21.1943 M1=1176.0 xiu=14.1902 Phi/pi=0.52092(93.77d)
+  2p_lam25(E18, Gauge-1.389): chi2=10.144 (/15=0.676) max17=1.0156x wp=tau/mu(-1.73s) Mt=173.72 vH=248.51 QL=0.66658 | c25=0.53832 B=10.038 M2=21.1716 M1=1175.8 xiu=14.1947 Phi/pi=0.52122(93.82d)
+  2p_lam25(Std, E8-4:3     ): chi2= 8.362 (/15=0.557) max17=1.0176x wp=mu/e(+1.31s) Mt=174.11 vH=249.29 QL=0.66661 | c25=0.53761 B=10.051 M2=21.2087 M1=1177.6 xiu=14.1873 Phi/pi=0.52037(93.67d)
+  2p_lam25(E18, E8-4:3     ): chi2=27.525 (/15=1.835) max17=1.0186x wp=tau/mu(-3.78s) Mt=173.97 vH=249.01 QL=0.66649 | c25=0.53812 B=10.042 M2=21.1820 M1=1177.1 xiu=14.1926 Phi/pi=0.52070(93.73d)
+
+=== 50-TRIAL +-15% SCRAMBLED-UNIVERSE NULL CONTROL (seed=42, max_nfev=35) ===
+  2p(Std, Gauge-1.389)    : real(chi2=5.611, m17=1.0172) | null chi2[min=832.02, p10=4758.57, med=19985.11, max=150987.93] | hits(chi2<=real)=0/50, hits(m17<=real)=0/50
+  2p(Std, E8-4:3)         : real(chi2=7.081, m17=1.0167) | null chi2[min=838.47, p10=4591.17, med=19700.43, max=149144.21] | hits(chi2<=real)=0/50, hits(m17<=real)=0/50
+
+Null elapsed: 2.14s | Total elapsed: 3.24s

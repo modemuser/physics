@@ -1,0 +1,42 @@
+{
+ "newton_V2_factor": "n*(2 - n)",
+ "newton_stable_iff": "n<2",
+ "d3": {
+  "L2_positive_range": [
+   3.747762462707712,
+   1000.0
+  ],
+  "stable_orbit_rho_range": [
+   9.912648544142403,
+   1000.0
+  ],
+  "L2": "2*m*(m**4 + 4*m**3*rho + 6*m**2*rho**2 + 4*m*rho**3 + rho**4)/(rho*(m**2 - 4*m*rho + rho**2))"
+ },
+ "d3_roots": [
+  "1",
+  "5 - 2*sqrt(6)",
+  "2*sqrt(6) + 5"
+ ],
+ "d3_isco_rho_R_(m=1,M=2)": [
+  [
+   9.898979485566356,
+   11.999999999999998
+  ]
+ ],
+ "d3_R_over_M": [
+  5.999999999999999
+ ],
+ "d7": {
+  "L2_positive_range": [
+   1.8121062651044184,
+   1000.0
+  ],
+  "stable_orbit_rho_range": null,
+  "L2": "10*m*(m**4 + 4*m**3*rho**5 + 6*m**2*rho**10 + 4*m*rho**15 + rho**20)/(rho**13*(9*m**2 - 20*m*rho**5 + rho**10))"
+ },
+ "d7_V2_numerator_poly_in_rho(m=1)": "60*rho**3*(rho - 1)*(rho**15 + 21*rho**10 - 141*rho**5 + 39)*(rho**4 + rho**3 + rho**2 + rho + 1)",
+ "d7_real_roots_rho>1": [
+  "1.38564884307436"
+ ],
+ "d7_denominator_factor": "-(rho + 1)**4*(rho**10 - 20*rho**5 + 9)*(rho**4 - rho**3 + rho**2 - rho + 1)**4"
+}

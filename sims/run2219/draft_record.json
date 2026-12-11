@@ -1,0 +1,57 @@
+[
+ {
+  "title": "Z0L of the Born derivation without the continuum: a meeting of the far chronon with an ancilla chronon and a reading of the ancilla (repeat until success) realises every far turn run 2218 found missing; all 4,329 split groups join, and Z0L follows from Z0, QUA-089 (widened to readings at B that write nothing of the pair), counting and the state update",
+  "statement": "Computed exactly (run 2219; integer arithmetic in Z[zeta8] and Z[sqrt2], Fractions in Q(zeta8)); the general steps by hand. Protocol: B the far chronon, E a fresh ancilla chronon at B in |0>; one meeting W on their 4 joint lines, W = [[M, -conj(n) I], [n I, M^+]], M = c V / sqrt2^k with c real in Z[sqrt2], c V integral, n in R = Z[zeta8, 1/2] with n conj(n) = 1 - c^2/2^k (W unitary by hand); read E. Outcome 0: B turned by V, branch (c/sqrt2^k)(1 x V) psi, normalised exactly the target state; outcome 1: B untouched (failure turn = identity), repeat with a fresh E. Success chance per meeting p = c^2/2^k. (a) 2218's denominator-3 joiner V3 = diag((-1 + 2i sqrt2)/3, 1) = diag(pi/conj(pi), 1), pi = 1 + i sqrt2: c = 3 needs 2^k - 9 a norm; k = 4, 5 fail (7, 23 inert), k = 6 (55 = 5 x 11) gives p = 9/64; with c = 3 lambda^3 = 21 + 15 sqrt2, k = 11, p = 0.870 (1.15 meetings), W a word of 42 H, 84 eighth turns, 1 swap; complex c = conj(pi) gives p = 3/4 (a turn of E controlled by B's line) but leaves a phase conj(pi)/sqrt3 outside the machine's. (c) The 4,329 split groups of 2218's T1b rebuilt identically; all 4,635 transitions between orbit representatives realised (W unitary over R, reduced to the machine's gates by an exact column reduction and rebuilt, mean 39 H and 84 eighth turns; success branch = target; rho_A of branch m = p_m rho_A): 4,635 of 4,635, so all 4,329 groups are one orbit each. All 52 odd primes (3 to 105,913) realised; p per meeting min 0.10, median 0.83, max 0.994 (with the unit lambda^m; plain c0 gives 8e-9 to 0.92). The completion's norm equation fails only at inert primes above p = 7 mod 8 to odd power. No signalling, exactly: each branch's rho_A equals the original, and the outcome chance p_m is the same for every state of the pair, so the reading at B writes nothing of the pair (unlike the steering reading of CRY-2029 (C), whose blocks are not proportional to unitaries). Z0L by hand from one meeting: p_A(psi) = (1 - p) p_A(psi) + p p_A(phi) (QUA-089 widened, additivity over B's outcome by counting, X on E), so p_A(phi) = p_A(psi) whenever p > 0; only p > 0 is used, so it holds for the Galois-twisted chances of CRY-2030 too (sigma(p) > 0). Not postselection: no branch is discarded. Verdict: on two chronons over R, Z0L follows from Z0, QUA-089 read as covering readings that write nothing of the pair, counting (CRY-2028) and the state update, with no continuum; the continuum is needed only for Z4 / the Galois twist (CRY-2030), in its minimal form. NEW relative to CRY-2034 (its split groups all join; 'a far ancilla does not help' holds for unitaries only; continuity in psi no longer needed for Z0L), CRY-2029 (C) (the non-steering far reading characterised), CRY-2030 (its continuum premise carries only Z4), CRY-2028 (additivity used at B's reading), QUA-089 (widened by reading, counted).",
+  "open": "Put in, counted: a fresh chronon at B in the start state; the post-reading state is the normalised branch; QUA-089 read as covering a reading at B whose record is independent of the pair (the adopted text says 'only turn'); for the deterministic repeat only, acting on the mark. That the norm equation (or a sum of two norms) is solvable for every far turn: computed in every case met, by hand only from memory (quaternion algebra (-1,-1) over Q(sqrt2), class number one). Tested on A, B one chronon each, reach capped at depth 7; only representative transitions built; unit power m capped at 8 (higher p exists). Mixed global states not covered. No Lean; a draft (rus_block_unitary, z0l_of_reading) in sims/run2219/lab_notes.md.",
+  "open_class": "assumption",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "see": [
+   "CRY-2034",
+   "CRY-2028",
+   "CRY-2029",
+   "CRY-2030",
+   "CRY-2031",
+   "CRY-2026",
+   "CRY-2027",
+   "QUA-089",
+   "QUA-096"
+  ],
+  "rung": "Quantum equations",
+  "runs": [
+   2219
+  ],
+  "rope": "crystal",
+  "date": "2026-12-10",
+  "origin": "ours",
+  "rests": [
+   "MATH"
+  ]
+ },
+ {
+  "title": "Lead: the primes of the far turns: a far turn between two-chronon states over Z[zeta8, 1/2] needs only the primes p = 2 and p not 7 mod 8 (p = x^2 + y^2 or x^2 + 2y^2), each giving a turn by an angle that is no rational part of a turn; the first is the tetrahedral angle arccos(-1/3); 7 mod 8 is reachable but never needed",
+  "statement": "By hand, checked on the data of runs 2218 and 2219. Needed: at a prime Q above p = 7 mod 8, Q = conj(Q) and unramified; the rows of Psi span a lattice L with Gram matrix rho_A (trace 1, primitive), so L#/L is cyclic and L has at most one unimodular overlattice; O^2 and V(O^2) both are, so the joiner V is integral at Q. At a split pair q != conj(q) (p = 1, 3, 5 mod 8) L#/L has several self-dual submodules and V can be non-integral. Data: 52 primes in 4,635 transitions, 34 = 1, 7 = 3, 11 = 5 mod 8, none 7. One-line phases diag(u, 1), |u| = 1: u = z/conj(z) (Hilbert 90) needs q != conj(q); for p = 7, 23, 31, 47, 71, 79, 103 the prime above is real and pi/conj(pi) = 1 (computed). Reachable: the repeat-until-success meeting realises SU(2) turns with denominator 7, 23, 31, 47, 71, 79, 103 (x^2 + y^2 + z^2 + w^2 = p^2, e.g. (3, 2, 0, 6)/7, p = 0.863), so the brief's 'reachable = not 7 mod 8' fails; 7 mod 8 returns as the only obstruction of the completion's norm equation (inert primes above 7, 23, 47, ... to odd power). Angles: (-1 + 2i sqrt2)/3 has cosine -1/3, the tetrahedral angle 109.47 degrees; (-3 + 4i)/5 has cosine -3/5, the 3-4-5 angle. In the tower (guides, not results): the day's primes 2, 3, 5 (30 = 2 x 3 x 5; CRY-1829's hidden period-3 and period-5 clocks) are all needed ones and 3, 5 the smallest; 7, the first excluded, is also absent from the tick's normaliser (|N| = 2^5 3 5, CRY-2031). NEW relative to CRY-2034 (its 'none 7 mod 8' proven, and shown to be need, not reach) and CRY-2031 (the two 7s side by side).",
+  "open": "A lead: which tower object carries the needed primes, and whether the tetrahedral angle of the 3 is the triangle storey's or the row-of-seven tetrahedron's, is open. The lattice argument is by hand for dim B = rank = 2. The link of the two 7s (here and CRY-2031) has no mechanism; kept as an open lead, not a coincidence.",
+  "open_class": "lead",
+  "status": "lead",
+  "kind": "lead",
+  "weight": "minor",
+  "see": [
+   "CRY-2034",
+   "CRY-2031",
+   "CRY-1829",
+   "CRY-2030"
+  ],
+  "rung": "Quantum equations",
+  "runs": [
+   2219
+  ],
+  "rope": "crystal",
+  "date": "2026-12-10",
+  "origin": "ours",
+  "rests": [
+   "MATH"
+  ]
+ }
+]

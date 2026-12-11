@@ -1,0 +1,19 @@
+[  18.5s] SQ3b carrier roots: <a,c>=-2: 1 roots, differing chronons take values [(0,)], one pixel at (1+2k, 2k) every 4 ticks: False; <a,c>=-1: 56 roots, differing chronons take values [(1, 2, 4)], one pixel at (1+2k, 2k) every 4 ticks: True; <a,c>=0: 126 roots, differing chronons take values [(1,)], one pixel at (1+2k, 2k) every 4 ticks: False; <a,c>=1: 56 roots, differing chronons take values [(1, 2, 4)], one pixel at (1+2k, 2k) every 4 ticks: True; <a,c>=2: 1 roots, differing chronons take values [(0,)], one pixel at (1+2k, 2k) every 4 ticks: False
+[  19.9s] SQ3b carrier disorder: random plate: differing 11, 96, 431 at ticks 4, 12, 24 (a wake); sprinkle: {'0.001': {'plates': 16, 'still_at_most_4_differing_at_tick_40': 13, 'at_tick_100': 9, 'at_tick_200': 5, 'mean_differing_at_tick_200': 2219.75}, '0.01': {'plates': 16, 'still_at_most_4_differing_at_tick_40': 0, 'at_tick_100': 0, 'at_tick_200': 0, 'mean_differing_at_tick_200': 4060.3125}, '0.05': {'plates': 16, 'still_at_most_4_differing_at_tick_40': 0, 'at_tick_100': 0, 'at_tick_200': 0, 'mean_differing_at_tick_200': 4061.5}}
+[  19.9s] SQ3b carrier four directions: (+,+): 1 pixels at phase 0, through a period [2, 4, 2, 1], exact True; (-,+): 4 pixels at phase 0, through a period [3, 6, 8, 4], exact True; (+,-): 4 pixels at phase 0, through a period [8, 6, 3, 4], exact True; (-,-): 16 pixels at phase 0, through a period [12, 9, 12, 16], exact True
+[  35.2s] SQ3b carrier meet (+,+) meets (-,-), <c1,c2>=2: exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none
+[  35.2s] SQ3b carrier meet (+,+) meets (-,-), <c1,c2>=1: exactly as alone at offsets [-3, -2, -1, 0, 2, 3]; touch: offset 1: carriers go on unchanged False (same places True), mark left 2 pixels, still True
+[  35.2s] SQ3b carrier meet (+,+) meets (-,-), <c1,c2>=0: exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none
+[  35.2s] SQ3b carrier meet (+,+) meets (-,-), <c1,c2>=-1: exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none
+[  35.2s] SQ3b carrier meet (+,+) meets (-,+), <c1,c2>=2: exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none
+[  35.2s] SQ3b carrier meet (+,+) meets (-,+), <c1,c2>=1: exactly as alone at offsets [-3, -2, -1, 1, 2, 3]; touch: offset 0: carriers go on unchanged True (same places True), mark left 2 pixels, still True
+[  35.2s] SQ3b carrier meet (+,+) meets (-,+), <c1,c2>=0: exactly as alone at offsets [-3, -2, -1, 1, 2, 3]; touch: offset 0: carriers go on unchanged True (same places True), mark left 4 pixels, still True
+[  35.2s] SQ3b carrier meet (+,+) meets (-,+), <c1,c2>=-1: exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none
+[  35.2s] SQ3b carrier meet (+,+) meets (+,-), <c1,c2>=2: exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none
+[  35.2s] SQ3b carrier meet (+,+) meets (+,-), <c1,c2>=1: exactly as alone at offsets [-3, -2, -1, 0, 2, 3]; touch: offset 1: carriers go on unchanged False (same places True), mark left 2 pixels, still True
+[  35.2s] SQ3b carrier meet (+,+) meets (+,-), <c1,c2>=0: exactly as alone at offsets [-3, -2, -1, 0, 2, 3]; touch: offset 1: carriers go on unchanged False (same places True), mark left 5 pixels, still True
+[  35.2s] SQ3b carrier meet (+,+) meets (+,-), <c1,c2>=-1: exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none
+[  35.2s] SQ3b carrier meet (+,+) meets (+,+), <c1,c2>=2: exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none
+[  35.2s] SQ3b carrier meet (+,+) meets (+,+), <c1,c2>=1: exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none
+[  35.2s] SQ3b carrier meet (+,+) meets (+,+), <c1,c2>=0: exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none
+[  35.2s] SQ3b carrier meet (+,+) meets (+,+), <c1,c2>=-1: exactly as alone at offsets [-3, -2, -1, 0, 1, 2, 3]; touch: none

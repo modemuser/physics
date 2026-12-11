@@ -1,0 +1,2 @@
+import Physics.Attach.Batch27.TheBoundOrbitExists
+#print axioms Physics.Attach.Batch27.TheBoundOrbitExists.bound_orbit_exists_for_geodesic4

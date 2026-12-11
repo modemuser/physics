@@ -1,0 +1,5 @@
+'Physics.Attach.Batch25.TheSquareOnTheStack.C4_E9_ofPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOnTheStack.C4_E9_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOnTheStack.C4_E9_pow_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOnTheStack.C4_E9_matter_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOnTheStack.latch_E9_fixes_n' depends on axioms: [propext, Classical.choice, Quot.sound]

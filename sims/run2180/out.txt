@@ -1,0 +1,352 @@
+OK   0 setup as run 2177: five places, 10 + 10 nucleon roots, changer, 20 movers, 6 gluons; Y = <x, s5>/6, T3 = <x, c>/2 on all 240
+OK   0 quark roots: 75 = 15 u_L + 15 d_L + 15 u_R (one ring place) + 30 d_R (a pair of places), each (kind, places, colour) once
+OK   0 convention C1 is a sixteen: for each place k0 left out and each j != k0 the 15 roots Q(j), u^c(j), e^c(j), d^c({j,k0}), L({j,k0}) have products 0 or 1, and exactly one mover completes them to sixteen roots each with product 1 with ten and 0 with five of the others (a sixteen; 20 of them, CRY-978) | the singlet is the mover (from j to k0, from k0 to j): {(False, True): 20}
+
+== 1. MESONS: q + qbar' of one colour, reading A.  v = q - q'
+OK   1 for each (quark kind, antiquark kind, how their ring places overlap) the sum is ONE kind of object (the places' S_5): 33 patterns | 33
+   quark  antiquark  places (n, n', shared)  ->  object  (Q, Y, T3)   [number of ordered pairs of one colour, x3 colours]
+   dL  dL~  (1, 1, 0)  LL  -> ROOT mover   (Q 0, Y 0, T3 0)  [20]
+   dL  dL~  (1, 1, 1)  LL  -> zero (weight 0: a Cartan direction)   (Q 0, Y 0, T3 0)  [5]
+   dL  uL~  (1, 1, 0)  LL  -> |v|^2=4, two roots in 7 ways [(('-c', 'mover'), 1), (('Q', 'Qbar'), 3), (('e', 'n'), 3)]   (Q -1, Y 0, T3 -1)  [20]
+   dL  uL~  (1, 1, 1)  LL  -> ROOT -c   (Q -1, Y 0, T3 -1)  [5]
+   uL  dL~  (1, 1, 0)  LL  -> |v|^2=4, two roots in 7 ways [(('Q', 'Qbar'), 3), (('c', 'mover'), 1), (('nu', 'p'), 3)]   (Q 1, Y 0, T3 1)  [20]
+   uL  dL~  (1, 1, 1)  LL  -> ROOT c   (Q 1, Y 0, T3 1)  [5]
+   uL  uL~  (1, 1, 0)  LL  -> ROOT mover   (Q 0, Y 0, T3 0)  [20]
+   uL  uL~  (1, 1, 1)  LL  -> zero (weight 0: a Cartan direction)   (Q 0, Y 0, T3 0)  [5]
+   dL  dR~  (1, 2, 0)  LR  -> ROOT n   (Q 0, Y 1/2, T3 -1/2)  [30]
+   dL  dR~  (1, 2, 1)  LR  -> |v|^2=4, two roots in 7 ways [(('Q', 'd^c'), 3), (('e', 'place'), 1), (('mover', 'n'), 3)]   (Q 0, Y 1/2, T3 -1/2)  [20]
+   dL  uR~  (1, 1, 0)  LR  -> ROOT e   (Q -1, Y -1/2, T3 -1/2)  [20]
+   dL  uR~  (1, 1, 1)  LR  -> |v|^2=4, two roots in 7 ways [(('Q', 'u^c'), 3), (('e', 'mover'), 4)]   (Q -1, Y -1/2, T3 -1/2)  [5]
+   uL  dR~  (1, 2, 0)  LR  -> ROOT p   (Q 1, Y 1/2, T3 1/2)  [30]
+   uL  dR~  (1, 2, 1)  LR  -> |v|^2=4, two roots in 7 ways [(('Q', 'd^c'), 3), (('mover', 'p'), 3), (('nu', 'place'), 1)]   (Q 1, Y 1/2, T3 1/2)  [20]
+   uL  uR~  (1, 1, 0)  LR  -> ROOT nu   (Q 0, Y -1/2, T3 1/2)  [20]
+   uL  uR~  (1, 1, 1)  LR  -> |v|^2=4, two roots in 7 ways [(('Q', 'u^c'), 3), (('mover', 'nu'), 4)]   (Q 0, Y -1/2, T3 1/2)  [5]
+   dR  dL~  (2, 1, 0)  RL  -> ROOT nu   (Q 0, Y -1/2, T3 1/2)  [30]
+   dR  dL~  (2, 1, 1)  RL  -> |v|^2=4, two roots in 7 ways [(('-place', 'p'), 1), (('Qbar', 'dbar'), 3), (('mover', 'nu'), 3)]   (Q 0, Y -1/2, T3 1/2)  [20]
+   dR  uL~  (2, 1, 0)  RL  -> ROOT e   (Q -1, Y -1/2, T3 -1/2)  [30]
+   dR  uL~  (2, 1, 1)  RL  -> |v|^2=4, two roots in 7 ways [(('-place', 'n'), 1), (('Qbar', 'dbar'), 3), (('e', 'mover'), 3)]   (Q -1, Y -1/2, T3 -1/2)  [20]
+   uR  dL~  (1, 1, 0)  RL  -> ROOT p   (Q 1, Y 1/2, T3 1/2)  [20]
+   uR  dL~  (1, 1, 1)  RL  -> |v|^2=4, two roots in 7 ways [(('Qbar', 'ubar(u)'), 3), (('mover', 'p'), 4)]   (Q 1, Y 1/2, T3 1/2)  [5]
+   uR  uL~  (1, 1, 0)  RL  -> ROOT n   (Q 0, Y 1/2, T3 -1/2)  [20]
+   uR  uL~  (1, 1, 1)  RL  -> |v|^2=4, two roots in 7 ways [(('Qbar', 'ubar(u)'), 3), (('mover', 'n'), 4)]   (Q 0, Y 1/2, T3 -1/2)  [5]
+   dR  dR~  (2, 2, 0)  RR  -> |v|^2=4, two roots in 7 ways [(('d^c', 'dbar'), 3), (('e', 'p'), 1), (('mover', 'mover'), 2), (('n', 'nu'), 1)]   (Q 0, Y 0, T3 0)  [30]
+   dR  dR~  (2, 2, 1)  RR  -> ROOT mover   (Q 0, Y 0, T3 0)  [60]
+   dR  dR~  (2, 2, 2)  RR  -> zero (weight 0: a Cartan direction)   (Q 0, Y 0, T3 0)  [10]
+   dR  uR~  (2, 1, 0)  RR  -> |v|^2=4, two roots in 7 ways [(('-place', 'mover'), 2), (('dbar', 'u^c'), 3), (('e', 'nu'), 2)]   (Q -1, Y -1, T3 0)  [30]
+   dR  uR~  (2, 1, 1)  RR  -> ROOT -place   (Q -1, Y -1, T3 0)  [20]
+   uR  dR~  (1, 2, 0)  RR  -> |v|^2=4, two roots in 7 ways [(('d^c', 'ubar(u)'), 3), (('mover', 'place'), 2), (('n', 'p'), 2)]   (Q 1, Y 1, T3 0)  [30]
+   uR  dR~  (1, 2, 1)  RR  -> ROOT place   (Q 1, Y 1, T3 0)  [20]
+   uR  uR~  (1, 1, 0)  RR  -> ROOT mover   (Q 0, Y 0, T3 0)  [20]
+   uR  uR~  (1, 1, 1)  RR  -> zero (weight 0: a Cartan direction)   (Q 0, Y 0, T3 0)  [5]
+OK   1 kaons, convention C1, all 60 (k0, j, j'): HAND-KEEPING pi+ = one root (changer on the left hand, the place h_k0 on the right), K0 = d sbar = a mover between the two generations (a root; on the right hand the OPPOSITE mover, the one K0bar is on the left: right-handed quarks carry -f), K+ = u sbar = pi+'s root + that mover at right angles, |v|^2 = 4, no root; HAND-FLIPPING reversed: one-generation u dbar, u ubar, d dbar have |v|^2 = 4 and are no roots, K+ = a proton root, K0 = a neutron root (or the opposite: a neutrino root) | ways K+ (left, right) is a sum of two roots: {(7, 7): 60}
+   K+ on the left hand, v = c + mover: its 7 ways as two roots by kinds: {('Q', 'Qbar'): 3, ('c', 'mover'): 1, ('nu', 'p'): 3}
+   K+ on the right hand, v = h_k0 + mover: {('mover', 'place'): 2, ('d^c', 'ubar(u)'): 3, ('n', 'p'): 2}
+   pi+ flipping, u_L(j) + dbar_R(j): {('nu', 'place'): 1, ('mover', 'p'): 3, ('Q', 'd^c'): 3} | u_L(j) + ubar_R(j): {('mover', 'nu'): 4, ('Q', 'u^c'): 3}
+OK   1 a vector of squared length 4 is a sum of two roots at right angles in exactly 7 ways (E8 has 2160 of them) | 2160
+
+   neutral, flavour-diagonal, hand-keeping: weight 0; the Cartan direction sum_colours (h_q - ...):
+     pi0 / rho0  L: u ubar - d dbar                   |v|^2 18   shares Y 0      T3 1      places 0      colour 0   | along Q 3/8
+     pi0 / rho0  R                                    |v|^2 18   shares Y 3/5    T3 0      places 2/5    colour 0   | along Q 3/8
+     rho0 vector  L + R                               |v|^2 36   shares Y 3/10   T3 1/2    places 1/5    colour 0   | along Q 3/4
+     pi0 axial  R - L                                 |v|^2 36   shares Y 3/10   T3 1/2    places 1/5    colour 0   | along Q 0
+     eta8 / omega8  L: u ubar + d dbar - 2 s sbar     |v|^2 90   shares Y 0      T3 1/5    places 4/5    colour 0   | along Q 3/40
+     eta8  R                                          |v|^2 90   shares Y 3/25   T3 0      places 22/25  colour 0   | along Q 3/40
+     eta1  L: u ubar + d dbar + s sbar                |v|^2 36   shares Y 3/40   T3 1/8    places 4/5    colour 0   | along Q 0
+     eta1  R                                          |v|^2 36   shares Y 0      T3 0      places 1      colour 0   | along Q 0
+     phi  L: s sbar                                   |v|^2 12   shares Y 1/40   T3 3/8    places 3/5    colour 0   | along Q 1/16
+     phi  R                                           |v|^2 12   shares Y 1/10   T3 0      places 9/10   colour 0   | along Q 1/16
+     omega  L: u ubar + d dbar                        |v|^2 30   shares Y 1/25   T3 0      places 24/25  colour 0   | along Q 1/40
+     omega  R                                         |v|^2 30   shares Y 1/25   T3 0      places 24/25  colour 0   | along Q 1/40
+     omega vector L + R                               |v|^2 12   shares Y 2/5    T3 0      places 3/5    colour 0   | along Q 1/4
+     phi vector L + R                                 |v|^2 12   shares Y 1/40   T3 3/8    places 3/5    colour 0   | along Q 1/4
+OK   1 pi0 on the left hand = 3 h_c (T3 only); on the right hand = 3 h_k0 (the left-out place); the octet direction u ubar + d dbar - 2 s sbar on the left hand = 3 h_c + 6 (h_j - h_j') (PREDICTED 6 x the mover alone: WRONG, that is the two whole doublets, u ubar + d dbar - c cbar - s sbar); on the right hand 3 h_k0 - 6 x the mover | right hand: True
+
+   TEXTBOOK TABLE (content and masses from memory; C1 with k0 = 4, u, d at place 0, s = d-type at place 1)
+   particle | content | hand-keeping LL | RR | hand-flipping LR | RL | Q | masses MeV (memory, guide)
+   pi+ / rho+ | u dbar | ROOT c | ROOT place4 | |v|^2=4, two roots in 7 ways | |v|^2=4, two roots in 7 ways | 1 | 139.57 / 775.1
+   K+ / K*+ | u sbar | |v|^2=4, two roots in 7 ways | |v|^2=4, two roots in 7 ways | ROOT p23 | ROOT p01 | 1 | 493.68 / 891.7
+   K0 / K*0 | d sbar | ROOT mover1>0 | ROOT mover0>1 | ROOT n23 | ROOT nu23 | 0 | 497.61 / 895.6
+   K0bar | s dbar | ROOT mover0>1 | ROOT mover1>0 | ROOT n23 | ROOT nu23 | 0 | 497.61
+   K- | s ubar | |v|^2=4, two roots in 7 ways | |v|^2=4, two roots in 7 ways | ROOT e01 | ROOT e23 | -1 | 493.68
+   pi- | d ubar | ROOT -c | ROOT -place4 | |v|^2=4, two roots in 7 ways | |v|^2=4, two roots in 7 ways | -1 | 139.57
+   u ubar (pi0, eta, eta', rho0, omega, sigma) | u ubar | zero (weight 0: a Cartan direction) | zero (weight 0: a Cartan direction) | |v|^2=4, two roots in 7 ways | |v|^2=4, two roots in 7 ways | 0 | 134.98, 547.86, 957.78 / 775.3, 782.7 / ~500
+   d dbar (same) | d dbar | zero (weight 0: a Cartan direction) | zero (weight 0: a Cartan direction) | |v|^2=4, two roots in 7 ways | |v|^2=4, two roots in 7 ways | 0 | 
+   s sbar (eta, eta', phi) | s sbar | zero (weight 0: a Cartan direction) | zero (weight 0: a Cartan direction) | |v|^2=4, two roots in 7 ways | |v|^2=4, two roots in 7 ways | 0 | 547.86, 957.78 / 1019.46
+
+== 2. BARYONS: three quark roots, one of each colour, reading A.  v = q0 + q1 + q2
+OK   2 every pattern (kinds and ring places up to the places' S_5) gives one kind of object | 99
+   25^3 = 15625 threes (colour-ordered): {'ROOT -c': 60, 'ROOT -place': 180, 'ROOT c': 60, 'ROOT e': 540, 'ROOT mover': 1560, 'ROOT n': 840, 'ROOT nu': 540, 'ROOT p': 840, 'ROOT place': 450, '|v|^2=0': 210, '|v|^2=12': 25, '|v|^2=4': 5790, '|v|^2=6': 3420, '|v|^2=8': 1110}
+   by (flavours, hands): what the sum is, counts
+     ddd LLL  {'|v|^2=12': 5, '|v|^2=6': 60, '|v|^2=8': 60}
+     ddd LLR  {'ROOT -c': 60, '|v|^2=4': 420, '|v|^2=6': 180, '|v|^2=8': 90}
+     ddd LRR  {'ROOT e': 540, '|v|^2=4': 510, '|v|^2=6': 360, '|v|^2=8': 90}
+     ddd RRR  {'ROOT -place': 180, '|v|^2=12': 10, '|v|^2=4': 450, '|v|^2=6': 180, '|v|^2=8': 180}
+     ddu LLL  {'ROOT n': 180, '|v|^2=4': 180, '|v|^2=8': 15}
+     ddu LLR  {'ROOT mover': 840, '|v|^2=0': 120, '|v|^2=4': 495, '|v|^2=6': 360, '|v|^2=8': 60}
+     ddu LRR  {'ROOT n': 660, 'ROOT nu': 540, '|v|^2=4': 990, '|v|^2=6': 720, '|v|^2=8': 90}
+     ddu RRR  {'ROOT mover': 720, '|v|^2=0': 90, '|v|^2=4': 450, '|v|^2=6': 180, '|v|^2=8': 60}
+     duu LLL  {'ROOT p': 180, '|v|^2=4': 180, '|v|^2=8': 15}
+     duu LLR  {'ROOT c': 60, 'ROOT place': 270, '|v|^2=4': 780, '|v|^2=6': 300, '|v|^2=8': 90}
+     duu LRR  {'ROOT p': 660, '|v|^2=4': 615, '|v|^2=6': 540, '|v|^2=8': 60}
+     duu RRR  {'ROOT place': 180, '|v|^2=4': 450, '|v|^2=6': 60, '|v|^2=8': 60}
+     uuu LLL  {'|v|^2=12': 5, '|v|^2=6': 60, '|v|^2=8': 60}
+     uuu LLR  {'|v|^2=4': 135, '|v|^2=6': 180, '|v|^2=8': 60}
+     uuu LRR  {'|v|^2=4': 135, '|v|^2=6': 180, '|v|^2=8': 60}
+     uuu RRR  {'|v|^2=12': 5, '|v|^2=6': 60, '|v|^2=8': 60}
+OK   2 the sums of three quark roots that are roots are ALL 72 colourless roots | {'n': 10, 'place': 5, '-c': 1, 'mover': 20, 'e': 10, 'p': 10, 'nu': 10, '-place': 5, 'c': 1}
+   ways one root of each kind is a sum of three quark roots (colour-ordered), by the three quark kinds:
+     proton root    p34       ways  84  {'dL uL uL': 18, 'dR uL uR': 66}
+     neutron root   n34       ways  84  {'dL dR uR': 66, 'dL dL uL': 18}
+     place          place0    ways  90  {'dL uL uR': 54, 'dR uR uR': 36}
+     changer        c         ways  60  {'dR uL uL': 60}
+     mover          mover4>0  ways  78  {'dL dR uL': 42, 'dR dR uR': 36}
+     -changer       -c        ways  60  {'dL dL dR': 60}
+     electron root  e34       ways  54  {'dL dR dR': 54}
+     neutrino root  nu34      ways  54  {'dR dR uL': 54}
+     -place         -place0   ways  36  {'dR dR dR': 36}
+OK   2 the number of ways is the same for every root of a kind | {'n': [84], 'place': [90], '-c': [60], 'mover': [78], 'e': [54], 'p': [84], 'nu': [54], '-place': [36], 'c': [60]}
+OK   2 three left-handed: u_L u_L d_L is a root exactly when the three ring places are different, and then it is the proton root whose slot is the two places NOT used (u_L d_L d_L: the neutron root); with a place used twice it is no root (|v|^2 = 4), with one place three times |v|^2 = 8
+
+   TEXTBOOK TABLE (content and masses from memory; C1 with k0 = 4, u, d at place 0, s = d-type at place 1; hands in the order of the content)
+   p / Delta+                 uud  Q 1  masses 938.27 / 1232 (memory, guide)
+        hands LLL -> |v|^2=8, no two roots (three or more)    (Y 1/2, T3 1/2)
+        hands LLR -> |v|^2=4, two roots in 7 ways             (Y 0, T3 1)
+        hands LRL -> ROOT place0                              (Y 1, T3 0)
+        hands LRR -> ROOT p04                                 (Y 1/2, T3 1/2)
+        hands RRL -> |v|^2=4, two roots in 7 ways             (Y 3/2, T3 -1/2)
+        hands RRR -> |v|^2=8, no two roots (three or more)    (Y 1, T3 0)
+   n / Delta0                 udd  Q 0  masses 939.57 / 1232 (memory, guide)
+        hands LLL -> |v|^2=8, no two roots (three or more)    (Y 1/2, T3 -1/2)
+        hands LLR -> ROOT mover4>0                            (Y 0, T3 0)
+        hands LRR -> |v|^2=4, two roots in 7 ways             (Y -1/2, T3 1/2)
+        hands RLL -> |v|^2=4, two roots in 7 ways             (Y 1, T3 -1)
+        hands RLR -> ROOT n04                                 (Y 1/2, T3 -1/2)
+        hands RRR -> |v|^2=8, no two roots (three or more)    (Y 0, T3 0)
+   Delta++                    uuu  Q 2  masses 1232 (memory, guide)
+        hands LLL -> |v|^2=12, no two roots (three or more)   (Y 1/2, T3 3/2)
+        hands LLR -> |v|^2=4, two roots in 7 ways             (Y 1, T3 1)
+        hands LRR -> |v|^2=4, two roots in 7 ways             (Y 3/2, T3 1/2)
+        hands RRR -> |v|^2=12, no two roots (three or more)   (Y 2, T3 0)
+   Delta-                     ddd  Q -1  masses 1232 (memory, guide)
+        hands LLL -> |v|^2=12, no two roots (three or more)   (Y 1/2, T3 -3/2)
+        hands LLR -> |v|^2=4, two roots in 7 ways             (Y 0, T3 -1)
+        hands LRR -> |v|^2=4, two roots in 7 ways             (Y -1/2, T3 -1/2)
+        hands RRR -> |v|^2=12, no two roots (three or more)   (Y -1, T3 0)
+   Lambda / Sigma0 / Sigma*0  uds  Q 0  masses 1115.68 / 1192.64 / 1383.7 (memory, guide)
+        hands LLL -> |v|^2=4, two roots in 7 ways             (Y 1/2, T3 -1/2)
+        hands LLR -> |v|^2=6, two roots in 1 ways             (Y 0, T3 0)
+        hands LRL -> ROOT mover4>1                            (Y 0, T3 0)
+        hands LRR -> |v|^2=4, two roots in 7 ways             (Y -1/2, T3 1/2)
+        hands RLL -> |v|^2=4, two roots in 7 ways             (Y 1, T3 -1)
+        hands RLR -> ROOT n14                                 (Y 1/2, T3 -1/2)
+        hands RRL -> |v|^2=6, two roots in 1 ways             (Y 1/2, T3 -1/2)
+        hands RRR -> |v|^2=4, two roots in 7 ways             (Y 0, T3 0)
+   Sigma+ / Sigma*+           uus  Q 1  masses 1189.37 / 1382.8 (memory, guide)
+        hands LLL -> |v|^2=4, two roots in 7 ways             (Y 1/2, T3 1/2)
+        hands LLR -> |v|^2=8, no two roots (three or more)    (Y 0, T3 1)
+        hands LRL -> ROOT place1                              (Y 1, T3 0)
+        hands LRR -> ROOT p14                                 (Y 1/2, T3 1/2)
+        hands RRL -> |v|^2=8, no two roots (three or more)    (Y 3/2, T3 -1/2)
+        hands RRR -> |v|^2=4, two roots in 7 ways             (Y 1, T3 0)
+   Sigma- / Sigma*-           dds  Q -1  masses 1197.45 / 1387.2 (memory, guide)
+        hands LLL -> |v|^2=8, no two roots (three or more)    (Y 1/2, T3 -3/2)
+        hands LLR -> |v|^2=8, no two roots (three or more)    (Y 0, T3 -1)
+        hands LRL -> |v|^2=4, two roots in 7 ways             (Y 0, T3 -1)
+        hands LRR -> |v|^2=4, two roots in 7 ways             (Y -1/2, T3 -1/2)
+        hands RRL -> |v|^2=8, no two roots (three or more)    (Y -1/2, T3 -1/2)
+        hands RRR -> |v|^2=8, no two roots (three or more)    (Y -1, T3 0)
+   Xi0 / Xi*0                 uss  Q 0  masses 1314.86 / 1531.8 (memory, guide)
+        hands LLL -> |v|^2=4, two roots in 7 ways             (Y 1/2, T3 -1/2)
+        hands LLR -> ROOT mover4>0                            (Y 0, T3 0)
+        hands LRR -> |v|^2=8, no two roots (three or more)    (Y -1/2, T3 1/2)
+        hands RLL -> |v|^2=8, no two roots (three or more)    (Y 1, T3 -1)
+        hands RLR -> ROOT n04                                 (Y 1/2, T3 -1/2)
+        hands RRR -> |v|^2=4, two roots in 7 ways             (Y 0, T3 0)
+   Xi- / Xi*-                 dss  Q -1  masses 1321.71 / 1535.0 (memory, guide)
+        hands LLL -> |v|^2=8, no two roots (three or more)    (Y 1/2, T3 -3/2)
+        hands LLR -> |v|^2=4, two roots in 7 ways             (Y 0, T3 -1)
+        hands LRR -> |v|^2=8, no two roots (three or more)    (Y -1/2, T3 -1/2)
+        hands RLL -> |v|^2=8, no two roots (three or more)    (Y 0, T3 -1)
+        hands RLR -> |v|^2=4, two roots in 7 ways             (Y -1/2, T3 -1/2)
+        hands RRR -> |v|^2=8, no two roots (three or more)    (Y -1, T3 0)
+   Omega-                     sss  Q -1  masses 1672.45 (memory, guide)
+        hands LLL -> |v|^2=12, no two roots (three or more)   (Y 1/2, T3 -3/2)
+        hands LLR -> |v|^2=4, two roots in 7 ways             (Y 0, T3 -1)
+        hands LRR -> |v|^2=4, two roots in 7 ways             (Y -1/2, T3 -1/2)
+        hands RRR -> |v|^2=12, no two roots (three or more)   (Y -1, T3 0)
+OK   2 one generation (C1), all 60 (k0, j, j'): which contents are roots on some hands: uud, udd, uds, uus, uss (Q = 1 or 0) yes; uuu, ddd, dds, dss, sss (Q = 2 or -1) on NO hands; so the line runs by charge, not by octet against decuplet | {'uud': ['LLR:place', 'RLR:p'], 'udd': ['LRL:mover', 'LRR:n'], 'uuu': [], 'ddd': [], 'uds': ['LRR:n', 'RLL:mover'], 'uus': ['LLR:place', 'RLR:p'], 'dds': [], 'uss': ['LRL:mover', 'LRR:n'], 'dss': [], 'sss': []}
+OK   2 one generation (C1): p = u_L u_R d_R = the proton root of slot {j, k0}; n = u_R d_L d_R = the neutron root of {j, k0}; Xi0 = u_R s_L s_R = the SAME root as the neutron; Sigma+ = u_L u_R s_R = the proton root of {j', k0}; Lambda / Sigma0 = u_R d_L s_R = the neutron root of {j', k0}; u_L u_R d_L = the place h_j, u_L u_R s_L = h_j'; u_L d_L d_R = u_L s_L s_R = the mover h_j - h_k0; u_L d_R s_L = h_j' - h_k0: a left and a right quark at one ring place cancel the place, so the sum keeps the name of one quark only
+OK   2 Delta++ (uuu, Q = 2) is never a root (no root has |Q| > 4/3); least |v|^2 is 4: u_L u_L u_R = 2 e_3 + f = a place + the changer at right angles | {'uuu RRR': {'|v|^2=12': 5, '|v|^2=8': 60, '|v|^2=6': 60}, 'uuu LRR': {'|v|^2=8': 60, '|v|^2=4': 135, '|v|^2=6': 180}, 'uuu LLR': {'|v|^2=8': 60, '|v|^2=6': 180, '|v|^2=4': 135}, 'uuu LLL': {'|v|^2=12': 5, '|v|^2=8': 60, '|v|^2=6': 60}}
+OK   2 Delta- (ddd, Q = -1) with the three d at DIFFERENT ring places (not one generation) is a root on three of the four hand contents: d_L d_L d_R = -changer, d_L d_R d_R = an electron root, d_R d_R d_R = the opposite of a place; d_L d_L d_L never | {'ddd LLL': {'|v|^2=12': 5, '|v|^2=8': 60, '|v|^2=6': 60}, 'ddd LLR': {'|v|^2=8': 90, '|v|^2=4': 420, '|v|^2=6': 180, 'ROOT -c': 60}, 'ddd LRR': {'|v|^2=8': 90, '|v|^2=6': 360, '|v|^2=4': 510, 'ROOT e': 540}, 'ddd RRR': {'|v|^2=12': 10, '|v|^2=8': 180, '|v|^2=4': 450, '|v|^2=6': 180, 'ROOT -place': 180}}
+   uud by hands (all places): {'duu LRR': {'|v|^2=8': 60, '|v|^2=6': 540, '|v|^2=4': 615, 'ROOT p': 660}, 'duu LLR': {'|v|^2=6': 300, '|v|^2=4': 780, 'ROOT place': 270, '|v|^2=8': 90, 'ROOT c': 60}, 'duu LLL': {'|v|^2=8': 15, '|v|^2=4': 180, 'ROOT p': 180}, 'duu RRR': {'|v|^2=8': 60, '|v|^2=4': 450, '|v|^2=6': 60, 'ROOT place': 180}}
+   udd by hands (all places): {'ddu LLR': {'|v|^2=8': 60, '|v|^2=4': 495, '|v|^2=6': 360, 'ROOT mover': 840, '|v|^2=0': 120}, 'ddu LLL': {'|v|^2=8': 15, '|v|^2=4': 180, 'ROOT n': 180}, 'ddu LRR': {'|v|^2=6': 720, '|v|^2=4': 990, 'ROOT n': 660, '|v|^2=8': 90, 'ROOT nu': 540}, 'ddu RRR': {'|v|^2=8': 60, '|v|^2=6': 180, '|v|^2=4': 450, 'ROOT mover': 720, '|v|^2=0': 90}}
+
+== reading B
+OK   B via g: g of CRY-1567 is an isometry of the roots carrying A's T3, Y onto the older ones on 240: every sum, length and 'root or not' above is unchanged; only the generation's name changes
+   A's quark (kind, ring places) -> older label of g q (kind, copy):
+     dL  (0,)    -> {('d', 4): 3}
+     dL  (1,)    -> {('other_triplet_or_10_6', None): 3}
+     dL  (2,)    -> {('d', 1): 3}
+     dL  (3,)    -> {('d', 2): 3}
+     dL  (4,)    -> {('d', 3): 3}
+     dR  (0, 1)  -> {('-d^c', -4): 3}
+     dR  (0, 2)  -> {('other_triplet_or_10_6', None): 3}
+     dR  (0, 3)  -> {('other_triplet_or_10_6', None): 3}
+     dR  (0, 4)  -> {('other_triplet_or_10_6', None): 3}
+     dR  (1, 2)  -> {('-d^c', -1): 3}
+     dR  (1, 3)  -> {('-d^c', -2): 3}
+     dR  (1, 4)  -> {('-d^c', -3): 3}
+     dR  (2, 3)  -> {('other_triplet_or_10_6', None): 3}
+     dR  (2, 4)  -> {('other_triplet_or_10_6', None): 3}
+     dR  (3, 4)  -> {('other_triplet_or_10_6', None): 3}
+     uL  (0,)    -> {('u', 4): 3}
+     uL  (1,)    -> {('other_triplet_or_10_6', None): 3}
+     uL  (2,)    -> {('u', 1): 3}
+     uL  (3,)    -> {('u', 2): 3}
+     uL  (4,)    -> {('u', 3): 3}
+     uR  (0,)    -> {('-u^c', -4): 3}
+     uR  (1,)    -> {('other_triplet_or_10_6', None): 3}
+     uR  (2,)    -> {('-u^c', -1): 3}
+     uR  (3,)    -> {('-u^c', -2): 3}
+     uR  (4,)    -> {('-u^c', -3): 3}
+   the ring place g sends to no matter (X): [1]
+OK   B via g: convention C1 with k0 = the place g sends to no matter IS the older labels' copy: u_L, d_L, u_R at place j and d_R at {j, k0} are the twelve quark roots of one copy, for the four j
+   B as it is (old_label, CRY-213): 48 quark roots = 4 copies x (u_L, d_L, u_R, d_R) x 3 colours
+OK   B raw: 48 quark roots, three colour labels | [(-1, 1), (0, -1), (1, 0)]
+     dL  dL~  same copy  -> {'zero': 12}
+     dL  dL~  two copies -> {'ROOT room_carrier': 36}
+     dL  uL~  same copy  -> {'ROOT W_boson': 12}
+     dL  uL~  two copies -> {'|v|^2=4': 36}
+     uL  dL~  same copy  -> {'ROOT W_boson': 12}
+     uL  dL~  two copies -> {'|v|^2=4': 36}
+     uL  uL~  same copy  -> {'zero': 12}
+     uL  uL~  two copies -> {'ROOT room_carrier': 36}
+     dL  dR~  same copy  -> {'|v|^2=4': 12}
+     dL  dR~  two copies -> {'ROOT Higgs_10_6': 36}
+     dL  uR~  same copy  -> {'|v|^2=4': 12}
+     dL  uR~  two copies -> {'ROOT Higgs_10_6': 36}
+     uL  dR~  same copy  -> {'|v|^2=4': 12}
+     uL  dR~  two copies -> {'ROOT Higgs_10_6': 36}
+     uL  uR~  same copy  -> {'|v|^2=4': 12}
+     uL  uR~  two copies -> {'ROOT Higgs_10_6': 36}
+     dR  dL~  same copy  -> {'|v|^2=4': 12}
+     dR  dL~  two copies -> {'ROOT Higgs_10_6': 36}
+     dR  uL~  same copy  -> {'|v|^2=4': 12}
+     dR  uL~  two copies -> {'ROOT Higgs_10_6': 36}
+     uR  dL~  same copy  -> {'|v|^2=4': 12}
+     uR  dL~  two copies -> {'ROOT Higgs_10_6': 36}
+     uR  uL~  same copy  -> {'|v|^2=4': 12}
+     uR  uL~  two copies -> {'ROOT Higgs_10_6': 36}
+     dR  dR~  same copy  -> {'zero': 12}
+     dR  dR~  two copies -> {'ROOT room_carrier': 36}
+     dR  uR~  same copy  -> {'ROOT other_triplet_or_10_6': 12}
+     dR  uR~  two copies -> {'|v|^2=4': 36}
+     uR  dR~  same copy  -> {'ROOT other_triplet_or_10_6': 12}
+     uR  dR~  two copies -> {'|v|^2=4': 36}
+     uR  uR~  same copy  -> {'zero': 12}
+     uR  uR~  two copies -> {'ROOT room_carrier': 36}
+OK   B raw: the same headlines: pi+ = u dbar of one copy is one root on each hand (the W on the left); K0 = d sbar a root on both hands for all pairs of copies; K+ = u sbar across copies |v|^2 = 4, no root; hand-flipping: one copy never a root (|v|^2 = 4), two copies always a root
+   B raw, three quark roots of three colours: (flavours hands, number of different copies) -> what the sum is
+     ddd LLL  copies 1 -> {'|v|^2=12': 4}
+     ddd LLL  copies 2 -> {'|v|^2=8': 36}
+     ddd LLL  copies 3 -> {'|v|^2=6': 24}
+     ddd LLR  copies 1 -> {'|v|^2=4': 12}
+     ddd LLR  copies 2 -> {'|v|^2=4': 72, '|v|^2=8': 36}
+     ddd LLR  copies 3 -> {'|v|^2=6': 72}
+     ddd LRR  copies 1 -> {'|v|^2=4': 12}
+     ddd LRR  copies 2 -> {'|v|^2=4': 72, '|v|^2=8': 36}
+     ddd LRR  copies 3 -> {'|v|^2=6': 72}
+     ddd RRR  copies 1 -> {'|v|^2=12': 4}
+     ddd RRR  copies 2 -> {'|v|^2=8': 36}
+     ddd RRR  copies 3 -> {'|v|^2=6': 24}
+     ddu LLL  copies 1 -> {'|v|^2=8': 12}
+     ddu LLL  copies 2 -> {'|v|^2=4': 108}
+     ddu LLL  copies 3 -> {'ROOT -nu': 72}
+     ddu LLR  copies 1 -> {'ROOT nu^c': 24, '|v|^2=4': 12}
+     ddu LLR  copies 2 -> {'ROOT nu^c': 144, '|v|^2=4': 72, '|v|^2=6': 72, '|v|^2=8': 36}
+     ddu LLR  copies 3 -> {'|v|^2=4': 144, '|v|^2=6': 72}
+     ddu LRR  copies 1 -> {'ROOT -nu': 24, '|v|^2=4': 12}
+     ddu LRR  copies 2 -> {'ROOT -nu': 144, '|v|^2=4': 72, '|v|^2=6': 72, '|v|^2=8': 36}
+     ddu LRR  copies 3 -> {'|v|^2=4': 144, '|v|^2=6': 72}
+     ddu RRR  copies 1 -> {'|v|^2=8': 12}
+     ddu RRR  copies 2 -> {'|v|^2=4': 108}
+     ddu RRR  copies 3 -> {'ROOT nu^c': 72}
+     duu LLL  copies 1 -> {'|v|^2=8': 12}
+     duu LLL  copies 2 -> {'|v|^2=4': 108}
+     duu LLL  copies 3 -> {'ROOT -e': 72}
+     duu LLR  copies 1 -> {'ROOT e^c': 24, '|v|^2=4': 12}
+     duu LLR  copies 2 -> {'ROOT e^c': 144, '|v|^2=4': 72, '|v|^2=6': 72, '|v|^2=8': 36}
+     duu LLR  copies 3 -> {'|v|^2=4': 144, '|v|^2=6': 72}
+     duu LRR  copies 1 -> {'ROOT -e': 24, '|v|^2=4': 12}
+     duu LRR  copies 2 -> {'ROOT -e': 144, '|v|^2=4': 72, '|v|^2=6': 72, '|v|^2=8': 36}
+     duu LRR  copies 3 -> {'|v|^2=4': 144, '|v|^2=6': 72}
+     duu RRR  copies 1 -> {'|v|^2=8': 12}
+     duu RRR  copies 2 -> {'|v|^2=4': 108}
+     duu RRR  copies 3 -> {'ROOT e^c': 72}
+     uuu LLL  copies 1 -> {'|v|^2=12': 4}
+     uuu LLL  copies 2 -> {'|v|^2=8': 36}
+     uuu LLL  copies 3 -> {'|v|^2=6': 24}
+     uuu LLR  copies 1 -> {'|v|^2=4': 12}
+     uuu LLR  copies 2 -> {'|v|^2=4': 72, '|v|^2=8': 36}
+     uuu LLR  copies 3 -> {'|v|^2=6': 72}
+     uuu LRR  copies 1 -> {'|v|^2=4': 12}
+     uuu LRR  copies 2 -> {'|v|^2=4': 72, '|v|^2=8': 36}
+     uuu LRR  copies 3 -> {'|v|^2=6': 72}
+     uuu RRR  copies 1 -> {'|v|^2=12': 4}
+     uuu RRR  copies 2 -> {'|v|^2=8': 36}
+     uuu RRR  copies 3 -> {'|v|^2=6': 24}
+   B raw, one copy: the hand contents that give a root: {'ddu LLR': ['ROOT nu^c'], 'duu LLR': ['ROOT e^c'], 'ddu LRR': ['ROOT -nu'], 'duu LRR': ['ROOT -e']}
+OK   B raw, as in A: a one-copy uud is a root on the hand contents L L R (B's e^c = a place) and L R R (B's positron-type doublet member = a proton root), udd on L L R (nu^c = a mover) and L R R; three left-handed of ONE copy never a root, of three different copies a root; uuu never; one-copy ddd never | {('duu LLL', 1): {'|v|^2=8': 12}, ('duu LLR', 1): {'ROOT e^c': 24, '|v|^2=4': 12}, ('duu LRR', 1): {'|v|^2=4': 12, 'ROOT -e': 24}, ('duu RRR', 1): {'|v|^2=8': 12}}
+
+== 3. THE 248 DIRECTIONS BY CLASS (reading A), with charges, and what nucleon and lepton roots feel
+   class: count | colour, Y, T3, Q | places' charges P_k (sorted) | products with the 20 nucleon roots {value: count over (root, nucleon root)} | what a nucleon root becomes when the root is added | observed (textbook, memory)
+   p         10 | {('1', '1/2', '1/2', '1'): 10} | P_k {('-3/5', '-3/5', '2/5', '2/5', '2/5'): 10} | <r, nucleon> {-1: 30, 0: 90, 1: 70, 2: 10} | nucleon + r -> {'place': 30} | lepton + r -> {'mover': 60, 'c': 10} | READING-dependent: lepton anti-doublet member Q=+1 (5 ring pairs x2: observed 3 + Higgs-type; surplus 6 pairs) / nucleus picture: proton root
+   n         10 | {('1', '1/2', '-1/2', '0'): 10} | P_k {('-3/5', '-3/5', '2/5', '2/5', '2/5'): 10} | <r, nucleon> {-1: 30, 0: 90, 1: 70, 2: 10} | nucleon + r -> {'place': 30} | lepton + r -> {'-c': 10, 'mover': 60} | anti-doublet member Q=0 (antineutrino / Higgs-type slot) / neutron root
+   e         10 | {('1', '-1/2', '-1/2', '-1'): 10} | P_k {('-2/5', '-2/5', '-2/5', '3/5', '3/5'): 10} | <r, nucleon> {-2: 10, -1: 70, 0: 90, 1: 30} | nucleon + r -> {'mover': 60, '-c': 10} | lepton + r -> {'-place': 30} | left electron-type (observed: e, mu, tau; 10 pairs here)
+   nu        10 | {('1', '-1/2', '1/2', '0'): 10} | P_k {('-2/5', '-2/5', '-2/5', '3/5', '3/5'): 10} | <r, nucleon> {-2: 10, -1: 70, 0: 90, 1: 30} | nucleon + r -> {'c': 10, 'mover': 60} | lepton + r -> {'-place': 30} | neutrino / neutral Higgs-type slot
+   place      5 | {('1', '1', '0', '1'): 5} | P_k {('-1/5', '-1/5', '-1/5', '-1/5', '4/5'): 5} | <r, nucleon> {0: 40, 1: 60} | nucleon + r -> {} | lepton + r -> {'n': 30, 'p': 30} | e^c right-handed positron-type (observed 3; 5 here)
+   -place     5 | {('1', '-1', '0', '-1'): 5} | P_k {('-4/5', '1/5', '1/5', '1/5', '1/5'): 5} | <r, nucleon> {-1: 60, 0: 40} | nucleon + r -> {'nu': 30, 'e': 30} | lepton + r -> {} | right-handed electron-type
+   mover     20 | {('1', '0', '0', '0'): 20} | P_k {('-1', '0', '0', '0', '1'): 20} | <r, nucleon> {-1: 120, 0: 160, 1: 120} | nucleon + r -> {'p': 60, 'n': 60} | lepton + r -> {'e': 60, 'nu': 60} | NONE OBSERVED as a particle (nu^c / sterile-neutrino type; neutral under Y, T3, colour)
+   c          1 | {('1', '0', '1', '1'): 1} | P_k {('0', '0', '0', '0', '0'): 1} | <r, nucleon> {-1: 10, 1: 10} | nucleon + r -> {'p': 10} | lepton + r -> {'nu': 10} | W+
+   -c         1 | {('1', '0', '-1', '-1'): 1} | P_k {('0', '0', '0', '0', '0'): 1} | <r, nucleon> {-1: 10, 1: 10} | nucleon + r -> {'n': 10} | lepton + r -> {'e': 10} | W-
+   Q         30 | {('3', '1/6', '-1/2', '-1/3'): 15, ('3', '1/6', '1/2', '2/3'): 15} | P_k {('-1/5', '-1/5', '-1/5', '-1/5', '4/5'): 30} | <r, nucleon> {-1: 120, 0: 300, 1: 180} | nucleon + r -> {'ubar(u)': 120} | lepton + r -> {'dbar': 180} | left quarks (observed 3 generations x 6; 5 ring places here)
+   Qbar      30 | {('3b', '-1/6', '-1/2', '-2/3'): 15, ('3b', '-1/6', '1/2', '1/3'): 15} | P_k {('-4/5', '1/5', '1/5', '1/5', '1/5'): 30} | <r, nucleon> {-1: 180, 0: 300, 1: 120} | nucleon + r -> {'d^c': 180} | lepton + r -> {'u^c': 120} | their antiquarks
+   ubar(u)   15 | {('3', '2/3', '0', '2/3'): 15} | P_k {('-4/5', '1/5', '1/5', '1/5', '1/5'): 15} | <r, nucleon> {0: 180, 1: 120} | nucleon + r -> {} | lepton + r -> {'Q': 120} | right up-type quarks (3 observed; 5 here)
+   u^c       15 | {('3b', '-2/3', '0', '-2/3'): 15} | P_k {('-1/5', '-1/5', '-1/5', '-1/5', '4/5'): 15} | <r, nucleon> {-1: 120, 0: 180} | nucleon + r -> {'Qbar': 120} | lepton + r -> {} | their antiquarks
+   dbar      30 | {('3', '-1/3', '0', '-1/3'): 30} | P_k {('-3/5', '-3/5', '2/5', '2/5', '2/5'): 30} | <r, nucleon> {-1: 180, 0: 360, 1: 60} | nucleon + r -> {'Q': 180} | lepton + r -> {'X': 60} | right down-type quarks (3 observed; 10 pairs here)
+   d^c       30 | {('3b', '1/3', '0', '1/3'): 30} | P_k {('-2/5', '-2/5', '-2/5', '3/5', '3/5'): 30} | <r, nucleon> {-1: 60, 0: 360, 1: 180} | nucleon + r -> {'X': 60} | lepton + r -> {'Qbar': 180} | their antiquarks
+   gluon      6 | {('8', '0', '0', '0'): 6} | P_k {('0', '0', '0', '0', '0'): 6} | <r, nucleon> {0: 120} | nucleon + r -> {} | lepton + r -> {} | gluons (6 of 8; 2 in the Cartan part)
+   X         12 | {('3b', '5/6', '-1/2', '1/3'): 3, ('3b', '5/6', '1/2', '4/3'): 3, ('3', '-5/6', '-1/2', '-4/3'): 3, ('3', '-5/6', '1/2', '-1/3'): 3} | P_k {('0', '0', '0', '0', '0'): 12} | <r, nucleon> {-1: 60, 0: 120, 1: 60} | nucleon + r -> {'dbar': 60} | lepton + r -> {'d^c': 60} | NONE OBSERVED (the (3, 2, 5/6) leptoquark carriers of SU(5), textbook from memory)
+OK   3 counts: 72 colourless = 20 + 20 doublet roots + 10 places and opposites + 20 movers + 2 changer; 168 coloured = 150 quark type (30 + 30 + 15 + 15 + 30 + 30) + 6 gluons + 12 X; 240 + 8 = 248
+   X added to a nucleon, lepton or place root: {('nu', 'd^c'): 30, ('e', 'd^c'): 30, ('p', 'dbar'): 30, ('place', 'Q'): 30, ('n', 'dbar'): 30}
+OK   3 X roots: colour 3 or 3bar, Y = +-5/6, Q = +-4/3 or +-1/3, no places' charge (P_k = 0); each has product +-1 with 10 of the 20 nucleon roots and turns a nucleon root into a right-handed down-type quark root (or antiquark), a lepton root likewise: ordinary matter of the nucleus picture is charged under it, and it is coloured | {('3b', '5/6', '-1/2', '1/3'): 3, ('3b', '5/6', '1/2', '4/3'): 3, ('3', '-5/6', '-1/2', '-4/3'): 3, ('3', '-5/6', '1/2', '-1/3'): 3}
+   a mover added to a root: (kind -> kind): count {('Q', 'Q'): 120, ('d^c', 'd^c'): 180, ('n', 'n'): 60, ('ubar(u)', 'ubar(u)'): 60, ('Qbar', 'Qbar'): 120, ('dbar', 'dbar'): 180, ('place', 'place'): 20, ('e', 'e'): 60, ('mover', 'mover'): 120, ('p', 'p'): 60, ('u^c', 'u^c'): 60, ('nu', 'nu'): 60, ('-place', '-place'): 20}
+OK   3 movers: every charge 0 but the places' (P_k = +1, -1, 0, 0, 0); a mover keeps the kind of every root it can be added to (it only changes ring places): it has product +-1 with 112 roots (114 with itself and its opposite, CRY-1933), all matter kinds, quarks included, never the changer, gluons, X | roots a mover can be added to or has product +-1 with: 112
+   the eight weight-0 directions: Y (s5), T3 (c), colour two, the places' four P_k.  Which classes carry each (number of roots with charge != 0):
+     Y                212 roots: {'Q': 30, 'd^c': 30, 'n': 10, 'ubar(u)': 15, 'X': 12, 'Qbar': 30, 'dbar': 30, 'place': 5, 'e': 10, 'p': 10, 'u^c': 15, 'nu': 10, '-place': 5}
+     T3               114 roots: {'Q': 30, 'n': 10, 'X': 12, 'Qbar': 30, 'e': 10, '-c': 1, 'p': 10, 'nu': 10, 'c': 1}
+     Q (photon)       194 roots: {'Q': 30, 'd^c': 30, 'ubar(u)': 15, 'X': 12, 'Qbar': 30, 'dbar': 30, 'place': 5, 'e': 10, '-c': 1, 'p': 10, 'u^c': 15, '-place': 5, 'c': 1}
+     Z (6Y - 10 T3)   208 roots: {'Q': 30, 'd^c': 30, 'n': 10, 'ubar(u)': 15, 'X': 6, 'Qbar': 30, 'dbar': 30, 'place': 5, 'e': 10, '-c': 1, 'p': 10, 'u^c': 15, 'nu': 10, '-place': 5, 'c': 1}
+     colour           168 roots: {'Q': 30, 'd^c': 30, 'ubar(u)': 15, 'X': 12, 'Qbar': 30, 'dbar': 30, 'gluon': 6, 'u^c': 15}
+     places' four     220 roots: {'Q': 30, 'd^c': 30, 'n': 10, 'ubar(u)': 15, 'Qbar': 30, 'dbar': 30, 'place': 5, 'mover': 20, 'e': 10, 'p': 10, 'u^c': 15, 'nu': 10, '-place': 5}
+OK   3 the places' four directions are carried by 220 roots: all but the changer, the gluons and X; every matter root, nucleon roots (2/5 x3, -3/5 x2), places, movers, quarks
+   five ring places against three observed generations (C1: four copies per left-out place, CRY-978; B: three copies and a fourth): per class, roots in three generations of C1 / all:
+     left quarks Q      18 of 30
+     right up-type      9 of 15
+     right down-type    9 of 30
+     lepton doublets L  6 of 20
+     e^c                3 of 5
+
+== 4. NUCLEI: three one-liners
+OK   4 holes: the 20 nucleon roots sum to 2 s5, so the complement of a set S (Z, N) is (10 - Z, 10 - N) with sum 2 s5 - S (run 2174)
+OK   4 slot twins: W^5 a is the nucleon root of the OTHER kind in the same slot (p_S, n_S): product +1, sum of |v|^2 = 6 with (Y, T3, Q) = (1, 0, 1), not a closed object; two LIKE nucleon roots never share a slot | two roots: {('n', 'p'): 1}
+OK   4 pairing: two like nucleon roots on disjoint slots (15 pairs a kind) sum to h_e +- c, e the fifth place: |v|^2 = 4, the same vector for all three ways of pairing the four places, its places' charge that of the place e alone; p p gives (Y, T3, Q) = (1, 1, 2) (the Delta++ vector), n n (1, -1, 0); a p p pair and an n n pair at one e sum to 2 h_e (the closed four, CRY-1886) | {'share a place: product 1, |sum|^2 = 6': 60, 'disjoint slots: product 0, sum = place +- changer': 30} | two roots: {('c', 'place'): 1, ('Q', 'X'): 3, ('p', 'p'): 3}
+OK   4 the changer on a whole set: sum over members <a, c> = Z - N (2000 random sets); -c can be added to exactly the proton roots whose slot twin is absent (each to its twin n_S), so the changer's collective sum is the neutron excess and nothing of the slots
+
+== 5. even-even ground states in registry/data/iaea_ground_states.csv
+   rows 3386 | even-even (Z, N > 0): 859 | jp values: {'0+': 849, '': 9, '(0+)': 1}
+   with Z = 0 or N = 0 allowed: 861 {'0+': 850, '': 10, '(0+)': 1}
+OK   5 every even-even ground state with a spin and parity in the file is 0+: 849 firm and 1 in brackets (850 of 850); 9 more rows have no entry | {'0+': 849, '(0+)': 1, '': 9}
+   the one in brackets and the nine without: [('2', '8', 'He', '(0+)'), ('4', '10', 'Be', ''), ('16', '32', 'S', ''), ('22', '16', 'Ti', ''), ('28', '54', 'Ni', ''), ('80', '94', 'Hg', ''), ('86', '144', 'Rn', ''), ('94', '136', 'Pu', ''), ('98', '138', 'Cf', ''), ('102', '146', 'No', '')]
+
+checks: 41, failing: 0 []

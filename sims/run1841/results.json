@@ -1,0 +1,1570 @@
+{
+ "L_x L_y = L_z, R_x R_y = -R_z, L_a^2=-1 resid": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "item1_commutant_dims_on_R8:{L}": 16,
+ "item1_commutant_dims_on_R8:{L,Rev}": 8,
+ "item1_commutant_dims_on_R8:{L,S8}": 5,
+ "item1_commutant_dims_on_R8:{L,Rev,S8}": 5,
+ "item1_commutant_dims_on_R8:{Rev,S8}": 26,
+ "item1_algebra_dims_generated:{L},{L,Rev},{L,Rev,S8}": [
+  "4",
+  "8",
+  "20"
+ ],
+ "item1_Rdiag_in_commutant_of_L_resid": 0.0,
+ "item1_{L,Rev}_commutant_is_{R_a x (1,Rev)}_(8 dim)_resid": 0.0,
+ "item1_{L,Rev}_commutant_in_span{1,R_a,Rev,Rev R_a}_resid_(so_it_is_H^op x {1,Rev})": 1.0268183812981352e-15,
+ "item1_commutant_of_step_V_L(q)_(8_random_q)_dim": 1,
+ "item1_det_of_step_V_L,hop,coin,Rev": [
+  -1.0,
+  1.0000000000000004,
+  -0.9999999999999998,
+  1.0
+ ],
+ "item1_coin_equals_2uu^T-1_resid_and_u_in_H^2_is_(h,h)_with_h=1+i+j+k": [
+  5.551115123125783e-17,
+  0.7071067811865475
+ ],
+ "item3a_walk_Bell_J(q)_vs_the_units_L_a": [
+  {
+   "q": [
+    0.7,
+    0.4,
+    1.1
+   ],
+   "J^2+P": "kerA=2",
+   "kerA": 2,
+   "|J|": 2.449489742783178,
+   "rel_norm_of_H-linear_part_(commutes_with_L)": 0.4228446297589052,
+   "resid_to_span{1,L_a}": 0.9625151412753022,
+   "best_unit_a_for_-L_a J": [],
+   "M_a=-L_aJ:_[M_a,L]_max_and_M_a^2-1": [
+    [
+     1.450731095651461,
+     1.218855476238364
+    ],
+    [
+     1.450731095651461,
+     1.56748090436669
+    ],
+    [
+     0.8394489670176296,
+     0.8226706885646395
+    ]
+   ]
+  },
+  {
+   "q": [
+    1.3,
+    0.2,
+    0.5
+   ],
+   "J^2+P": "kerA=2",
+   "kerA": 2,
+   "|J|": 2.449489742783178,
+   "rel_norm_of_H-linear_part_(commutes_with_L)": 0.4152611932445149,
+   "resid_to_span{1,L_a}": 0.9602008207467342,
+   "best_unit_a_for_-L_a J": [],
+   "M_a=-L_aJ:_[M_a,L]_max_and_M_a^2-1": [
+    [
+     0.924199322355197,
+     0.5803568978379214
+    ],
+    [
+     1.4520559550476966,
+     1.5255004249519755
+    ],
+    [
+     1.4520559550476966,
+     1.4850993736220195
+    ]
+   ]
+  },
+  {
+   "q": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "J^2+P": "kerA=2",
+   "kerA": 2,
+   "|J|": 2.4494897427831783,
+   "rel_norm_of_H-linear_part_(commutes_with_L)": 0.4194775835255223,
+   "resid_to_span{1,L_a}": 0.9613301303572529,
+   "best_unit_a_for_-L_a J": [],
+   "M_a=-L_aJ:_[M_a,L]_max_and_M_a^2-1": [
+    [
+     1.135826391573363,
+     1.1737839141572306
+    ],
+    [
+     1.135826391573363,
+     1.2142861890631718
+    ],
+    [
+     1.1358263915733626,
+     1.2397976664302002
+    ]
+   ]
+  }
+ ],
+ "item3b_hop_part_eigenphases_deg_(q=0.7,0.4,1.1)": [
+  -144.3177,
+  -144.3177,
+  -35.6823,
+  -35.6823,
+  35.6823,
+  35.6823,
+  144.3177,
+  144.3177
+ ],
+ "item3b_step_with_coin_eigenphases_deg_(same_q)": [
+  -144.3177,
+  -38.2909,
+  -35.6823,
+  0.0,
+  35.6823,
+  38.2909,
+  144.3177,
+  180.0
+ ],
+ "item2_28_lines_(quaternion_lines)_each_2_planes": [
+  28,
+  {
+   "2": 28
+  }
+ ],
+ "item2_line_types_by_tick-frame_kind_(4_roots_each)": {
+  "L+Lbar": 10,
+  "Q+Qbar": 15,
+  "X": 3
+ },
+ "item2_W_orbits_on_lines:_length,type": [
+  [
+   5,
+   "L+Lbar",
+   1
+  ],
+  [
+   15,
+   "Q+Qbar",
+   1
+  ],
+  [
+   3,
+   "X",
+   1
+  ],
+  [
+   5,
+   "L+Lbar",
+   1
+  ]
+ ],
+ "item2_W_orbits_on_56_odd_planes_(roots_with_opposite)_lengths": [
+  [
+   6,
+   1
+  ],
+  [
+   10,
+   2
+  ],
+  [
+   30,
+   1
+  ]
+ ],
+ "item2_W_orbits_on_112_odd_roots_(lengths)": "ring of n roots = n/2... planes ring n gives 2n real dims at most: see lengths of planes: 6,10,10,30",
+ "item2_AdW_on_(I,J,K)_coords: I->I,J->-J,K->-K (resid)": 0.0,
+ "item2_E=-I*W|odd_commutes_with_I,J,K_resid_and_order": [
+  0.0,
+  15
+ ],
+ "item2_E_in_compact_E7_(Wk_part_E_acts_as_E7_group_element): E_commutes_with_gens_not_required;_E_equals_Wk*exp(-pi/2 I)": "E commutes with the su(2); as an automorphism of e8 commuting with the su(2) it is in E7 (reading, not checked as an element of the group)",
+ "item2_E_isotypic_real_dims_m=0..7_(pair_+-m)": {
+  "0": 16,
+  "1": 8,
+  "2": 8,
+  "3": 24,
+  "4": 8,
+  "5": 16,
+  "6": 24,
+  "7": 8
+ },
+ "item2_E_isotypic_dims_by_tick-frame_line_type": {
+  "0": {
+   "L+Lbar": 8.0,
+   "Q+Qbar": 4.0,
+   "X": 4.0
+  },
+  "1": {
+   "Q+Qbar": 8.0
+  },
+  "2": {
+   "Q+Qbar": 8.0
+  },
+  "3": {
+   "L+Lbar": 16.0,
+   "Q+Qbar": 8.0
+  },
+  "4": {
+   "Q+Qbar": 8.0
+  },
+  "5": {
+   "Q+Qbar": 8.0,
+   "X": 8.0
+  },
+  "6": {
+   "L+Lbar": 16.0,
+   "Q+Qbar": 8.0
+  },
+  "7": {
+   "Q+Qbar": 8.0
+  }
+ },
+ "item2_W_eigenphase_k_(units_6deg)_multiplicities_complex": [
+  [
+   "1",
+   2
+  ],
+  [
+   "3",
+   6
+  ],
+  [
+   "5",
+   4
+  ],
+  [
+   "7",
+   2
+  ],
+  [
+   "9",
+   6
+  ],
+  [
+   "11",
+   2
+  ],
+  [
+   "13",
+   2
+  ],
+  [
+   "15",
+   8
+  ],
+  [
+   "17",
+   2
+  ],
+  [
+   "19",
+   2
+  ],
+  [
+   "21",
+   6
+  ],
+  [
+   "23",
+   2
+  ],
+  [
+   "25",
+   4
+  ],
+  [
+   "27",
+   6
+  ],
+  [
+   "29",
+   2
+  ],
+  [
+   "31",
+   2
+  ],
+  [
+   "33",
+   6
+  ],
+  [
+   "35",
+   4
+  ],
+  [
+   "37",
+   2
+  ],
+  [
+   "39",
+   6
+  ],
+  [
+   "41",
+   2
+  ],
+  [
+   "43",
+   2
+  ],
+  [
+   "45",
+   8
+  ],
+  [
+   "47",
+   2
+  ],
+  [
+   "49",
+   2
+  ],
+  [
+   "51",
+   6
+  ],
+  [
+   "53",
+   2
+  ],
+  [
+   "55",
+   4
+  ],
+  [
+   "57",
+   6
+  ],
+  [
+   "59",
+   2
+  ]
+ ],
+ "item2_Jcan|odd_+I*S_(S_involution)_resid": [
+  0.0,
+  3.552713678800501e-15
+ ],
+ "item2_S_on_E_isotypic_(trace(S P_m)/dim)": {
+  "0": -1.0,
+  "1": -1.0,
+  "2": -1.0,
+  "3": -1.0,
+  "4": 1.0,
+  "5": 1.0,
+  "6": 1.0,
+  "7": 1.0
+ },
+ "item2_old_labels:_the_four_sixteens_(copies)_odd_content_and_their_H-span": {
+  "1": {
+   "matter_roots": 16,
+   "odd": 8,
+   "odd_names": {
+    "nu^c": 1,
+    "u": 3,
+    "u^c": 3,
+    "nu": 1
+   },
+   "planes": 8,
+   "H_lines_touched": 8,
+   "H-span_real_dim": 32,
+   "lines_types": {
+    "Q+Qbar": 4,
+    "X": 1,
+    "L+Lbar": 3
+   },
+   "lines_W-orbits_touched": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "2": {
+   "matter_roots": 16,
+   "odd": 8,
+   "odd_names": {
+    "e^c": 1,
+    "d": 3,
+    "d^c": 3,
+    "e": 1
+   },
+   "planes": 8,
+   "H_lines_touched": 8,
+   "H-span_real_dim": 32,
+   "lines_types": {
+    "L+Lbar": 3,
+    "Q+Qbar": 4,
+    "X": 1
+   },
+   "lines_W-orbits_touched": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "3": {
+   "matter_roots": 16,
+   "odd": 8,
+   "odd_names": {
+    "nu^c": 1,
+    "u": 3,
+    "u^c": 3,
+    "nu": 1
+   },
+   "planes": 8,
+   "H_lines_touched": 8,
+   "H-span_real_dim": 32,
+   "lines_types": {
+    "Q+Qbar": 4,
+    "X": 1,
+    "L+Lbar": 3
+   },
+   "lines_W-orbits_touched": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "4": {
+   "matter_roots": 16,
+   "odd": 8,
+   "odd_names": {
+    "e^c": 1,
+    "d": 3,
+    "d^c": 3,
+    "e": 1
+   },
+   "planes": 8,
+   "H_lines_touched": 8,
+   "H-span_real_dim": 32,
+   "lines_types": {
+    "L+Lbar": 3,
+    "Q+Qbar": 4,
+    "X": 1
+   },
+   "lines_W-orbits_touched": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ "item2_lepton_line_orbits_(L,Lbar)": [
+  [
+   5,
+   "L+Lbar"
+  ],
+  [
+   5,
+   "L+Lbar"
+  ]
+ ],
+ "cand:C1_E-isotypic_m=+-1_(order_15)": {
+  "dim_real": 8,
+  "invariant_under_I,J,K_resid": 5.079968873428596e-16,
+  "invariant_under_W_resid": 4.3561046121081374e-16,
+  "H_basis_dim": 8,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 6.661338147750939e-16,
+  "tick_on_U_eigenphases_deg_(k*6,mult)": [
+   [
+    -114.0,
+    2
+   ],
+   [
+    -66.0,
+    2
+   ],
+   [
+    66.0,
+    2
+   ],
+   [
+    114.0,
+    2
+   ]
+  ],
+  "E_on_U_eigenphases_deg": [
+   [
+    -24.0,
+    4
+   ],
+   [
+    24.0,
+    4
+   ]
+  ],
+  "half_day_W^15_on_U_equals_-I(resid)": 1.6436957491890398e-15,
+  "S_on_U_(trace/dim)": -1.0000000000000004,
+  "Jcan_on_U_equals_+I_resid,_-I_resid": [
+   1.2212453270876722e-15,
+   2.0000000000000018
+  ],
+  "E=cos(phi)+sin(phi)xi_with_xi^2=-1_(phi_deg,resid)": [
+   23.99999999999999,
+   1.3322676295501878e-15,
+   2.7755575615628914e-16
+  ],
+  "xi_commutes_with_L_(H-linear_complex_structure)_resid": 2.7755575615628914e-16,
+  "identity_check_(phi_is_H-linear_isometry)": 6.661338147750939e-16,
+  "stabiliser_dim_in_even_part_136": 52,
+  "image_in_End(U)_dim_(antisym,_max_28)": 7,
+  "H-linear_part_of_image_dim_(sp(2)_=_10)": 4,
+  "stabiliser_part_commuting_with_I,J,K_dim": 49,
+  "its_image_in_End(U)_dim": 4,
+  "walk_ops_relative_residual_in_Lie_image:_L_x,L_y,L_z,Rev,S8": [
+   3.9379290343119646e-16,
+   5.956770162069388e-16,
+   5.050796636015381e-16,
+   1.0,
+   1.0
+  ],
+  "Rev_is_symmetric,S8_is_symmetric_(antisym_Lie_image_is_orthogonal_to_them)": [
+   0.0,
+   0.0
+  ]
+ },
+ "cand:C1_E-isotypic_m=+-2_(order_15)": {
+  "dim_real": 8,
+  "invariant_under_I,J,K_resid": 6.009668620376184e-16,
+  "invariant_under_W_resid": 6.101887067235394e-16,
+  "H_basis_dim": 8,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 3.3306690738754696e-16,
+  "tick_on_U_eigenphases_deg_(k*6,mult)": [
+   [
+    -138.0,
+    2
+   ],
+   [
+    -42.0,
+    2
+   ],
+   [
+    42.0,
+    2
+   ],
+   [
+    138.0,
+    2
+   ]
+  ],
+  "E_on_U_eigenphases_deg": [
+   [
+    -48.0,
+    4
+   ],
+   [
+    48.0,
+    4
+   ]
+  ],
+  "half_day_W^15_on_U_equals_-I(resid)": 1.9328668773238647e-15,
+  "S_on_U_(trace/dim)": -0.9999999999999996,
+  "Jcan_on_U_equals_+I_resid,_-I_resid": [
+   1.4432899320127035e-15,
+   2.0
+  ],
+  "E=cos(phi)+sin(phi)xi_with_xi^2=-1_(phi_deg,resid)": [
+   48.0,
+   6.661338147750939e-16,
+   3.3306690738754696e-16
+  ],
+  "xi_commutes_with_L_(H-linear_complex_structure)_resid": 3.3306690738754696e-16,
+  "identity_check_(phi_is_H-linear_isometry)": 3.3306690738754696e-16,
+  "stabiliser_dim_in_even_part_136": 52,
+  "image_in_End(U)_dim_(antisym,_max_28)": 7,
+  "H-linear_part_of_image_dim_(sp(2)_=_10)": 4,
+  "stabiliser_part_commuting_with_I,J,K_dim": 49,
+  "its_image_in_End(U)_dim": 4,
+  "walk_ops_relative_residual_in_Lie_image:_L_x,L_y,L_z,Rev,S8": [
+   9.329590367832564e-16,
+   8.22451443357038e-16,
+   2.368348423260188e-16,
+   1.0,
+   1.0
+  ],
+  "Rev_is_symmetric,S8_is_symmetric_(antisym_Lie_image_is_orthogonal_to_them)": [
+   0.0,
+   0.0
+  ]
+ },
+ "cand:C1_E-isotypic_m=+-4_(order_15)": {
+  "dim_real": 8,
+  "invariant_under_I,J,K_resid": 4.3956732995723807e-16,
+  "invariant_under_W_resid": 3.3922887763763433e-16,
+  "H_basis_dim": 8,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 4.440892098500626e-16,
+  "tick_on_U_eigenphases_deg_(k*6,mult)": [
+   [
+    -174.0,
+    2
+   ],
+   [
+    -6.0,
+    2
+   ],
+   [
+    6.0,
+    2
+   ],
+   [
+    174.0,
+    2
+   ]
+  ],
+  "E_on_U_eigenphases_deg": [
+   [
+    -96.0,
+    4
+   ],
+   [
+    96.0,
+    4
+   ]
+  ],
+  "half_day_W^15_on_U_equals_-I(resid)": 5.773159728050814e-15,
+  "S_on_U_(trace/dim)": 1.0000000000000018,
+  "Jcan_on_U_equals_+I_resid,_-I_resid": [
+   2.0000000000000044,
+   3.9968028886505635e-15
+  ],
+  "E=cos(phi)+sin(phi)xi_with_xi^2=-1_(phi_deg,resid)": [
+   96.00000000000001,
+   8.881784197001252e-16,
+   6.245004513516506e-17
+  ],
+  "xi_commutes_with_L_(H-linear_complex_structure)_resid": 6.245004513516506e-17,
+  "identity_check_(phi_is_H-linear_isometry)": 4.440892098500626e-16,
+  "stabiliser_dim_in_even_part_136": 52,
+  "image_in_End(U)_dim_(antisym,_max_28)": 7,
+  "H-linear_part_of_image_dim_(sp(2)_=_10)": 4,
+  "stabiliser_part_commuting_with_I,J,K_dim": 49,
+  "its_image_in_End(U)_dim": 4,
+  "walk_ops_relative_residual_in_Lie_image:_L_x,L_y,L_z,Rev,S8": [
+   1.1307123150850131e-15,
+   1.1550740817747514e-15,
+   3.301020983048046e-16,
+   1.0,
+   1.0
+  ],
+  "Rev_is_symmetric,S8_is_symmetric_(antisym_Lie_image_is_orthogonal_to_them)": [
+   0.0,
+   0.0
+  ]
+ },
+ "cand:C1_E-isotypic_m=+-7_(order_15)": {
+  "dim_real": 8,
+  "invariant_under_I,J,K_resid": 4.7237624932349545e-16,
+  "invariant_under_W_resid": 4.810154048978055e-16,
+  "H_basis_dim": 8,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 2.220446049250313e-16,
+  "tick_on_U_eigenphases_deg_(k*6,mult)": [
+   [
+    -102.0,
+    2
+   ],
+   [
+    -78.0,
+    2
+   ],
+   [
+    78.0,
+    2
+   ],
+   [
+    102.0,
+    2
+   ]
+  ],
+  "E_on_U_eigenphases_deg": [
+   [
+    -168.0,
+    4
+   ],
+   [
+    168.0,
+    4
+   ]
+  ],
+  "half_day_W^15_on_U_equals_-I(resid)": 8.881784197001252e-16,
+  "S_on_U_(trace/dim)": 1.0000000000000002,
+  "Jcan_on_U_equals_+I_resid,_-I_resid": [
+   2.0000000000000018,
+   1.1102230246251565e-15
+  ],
+  "E=cos(phi)+sin(phi)xi_with_xi^2=-1_(phi_deg,resid)": [
+   168.0,
+   6.661338147750939e-16,
+   2.220446049250313e-16
+  ],
+  "xi_commutes_with_L_(H-linear_complex_structure)_resid": 2.220446049250313e-16,
+  "identity_check_(phi_is_H-linear_isometry)": 2.220446049250313e-16,
+  "stabiliser_dim_in_even_part_136": 52,
+  "image_in_End(U)_dim_(antisym,_max_28)": 7,
+  "H-linear_part_of_image_dim_(sp(2)_=_10)": 4,
+  "stabiliser_part_commuting_with_I,J,K_dim": 49,
+  "its_image_in_End(U)_dim": 4,
+  "walk_ops_relative_residual_in_Lie_image:_L_x,L_y,L_z,Rev,S8": [
+   1.3296493085001105e-15,
+   1.0514415459275128e-15,
+   7.350262855303238e-16,
+   1.0,
+   1.0
+  ],
+  "Rev_is_symmetric,S8_is_symmetric_(antisym_Lie_image_is_orthogonal_to_them)": [
+   0.0,
+   0.0
+  ]
+ },
+ "cand:C2_E-isotypic_m=0_(E=1:_W=I)": {
+  "dim_real": 16,
+  "invariant_under_I,J,K_resid": 9.889122436018522e-16,
+  "invariant_under_W_resid": 8.542066586876825e-16,
+  "H_basis_dim": 16,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 4.980017207947397e-16,
+  "tick_on_U_eigenphases_deg_(k*6,mult)": [
+   [
+    -90.0,
+    8
+   ],
+   [
+    90.0,
+    8
+   ]
+  ],
+  "E_on_U_eigenphases_deg": [
+   [
+    0.0,
+    16
+   ]
+  ],
+  "half_day_W^15_on_U_equals_-I(resid)": 6.932955512343569e-15,
+  "S_on_U_(trace/dim)": -0.9999999999999998,
+  "Jcan_on_U_equals_+I_resid,_-I_resid": [
+   9.992007221626409e-16,
+   2.0000000000000004
+  ],
+  "identity_check_(phi_is_H-linear_isometry)": 4.980017207947397e-16,
+  "stabiliser_dim_in_even_part_136": 40,
+  "image_in_End(U)_dim_(antisym,_max_120)": 12,
+  "H-linear_part_of_image_dim_(sp(4)_=_36)": 9,
+  "stabiliser_part_commuting_with_I,J,K_dim": 37,
+  "its_image_in_End(U)_dim": 9
+ },
+ "cand:C3_E-isotypic_m=+-5_(order_3)": {
+  "dim_real": 16,
+  "invariant_under_I,J,K_resid": 6.956351541531094e-16,
+  "invariant_under_W_resid": 6.72037952164717e-16,
+  "H_basis_dim": 16,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 1.875291100456866e-15,
+  "tick_on_U_eigenphases_deg_(k*6,mult)": [
+   [
+    -150.0,
+    4
+   ],
+   [
+    -30.0,
+    4
+   ],
+   [
+    30.0,
+    4
+   ],
+   [
+    150.0,
+    4
+   ]
+  ],
+  "E_on_U_eigenphases_deg": [
+   [
+    -120.0,
+    8
+   ],
+   [
+    120.0,
+    8
+   ]
+  ],
+  "half_day_W^15_on_U_equals_-I(resid)": 1.6474869794561898e-14,
+  "S_on_U_(trace/dim)": 1.0,
+  "Jcan_on_U_equals_+I_resid,_-I_resid": [
+   2.000000000000001,
+   6.661338147750939e-16
+  ],
+  "identity_check_(phi_is_H-linear_isometry)": 1.875291100456866e-15,
+  "stabiliser_dim_in_even_part_136": 40,
+  "image_in_End(U)_dim_(antisym,_max_120)": 12,
+  "H-linear_part_of_image_dim_(sp(4)_=_36)": 9,
+  "stabiliser_part_commuting_with_I,J,K_dim": 37,
+  "its_image_in_End(U)_dim": 9
+ },
+ "cand:C4_E-isotypic_m=+-3_(order_5)": {
+  "dim_real": 24,
+  "invariant_under_I,J,K_resid": 5.848060815117441e-16,
+  "invariant_under_W_resid": 4.818343277404134e-16,
+  "H_basis_dim": 24,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 8.881784197001252e-16,
+  "tick_on_U_eigenphases_deg_(k*6,mult)": [
+   [
+    -162.0,
+    6
+   ],
+   [
+    -18.0,
+    6
+   ],
+   [
+    18.0,
+    6
+   ],
+   [
+    162.0,
+    6
+   ]
+  ],
+  "E_on_U_eigenphases_deg": [
+   [
+    -72.0,
+    12
+   ],
+   [
+    72.0,
+    12
+   ]
+  ],
+  "half_day_W^15_on_U_equals_-I(resid)": 6.774646612701715e-15,
+  "S_on_U_(trace/dim)": -1.0000000000000007,
+  "Jcan_on_U_equals_+I_resid,_-I_resid": [
+   1.5543122344752192e-15,
+   2.0000000000000036
+  ],
+  "identity_check_(phi_is_H-linear_isometry)": 8.881784197001252e-16
+ },
+ "cand:C4b_E-isotypic_m=+-6_(order_5)": {
+  "dim_real": 24,
+  "invariant_under_I,J,K_resid": 8.357807117560315e-16,
+  "invariant_under_W_resid": 4.690595091787382e-16,
+  "H_basis_dim": 24,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 8.881784197001252e-16,
+  "tick_on_U_eigenphases_deg_(k*6,mult)": [
+   [
+    -126.0,
+    6
+   ],
+   [
+    -54.0,
+    6
+   ],
+   [
+    54.0,
+    6
+   ],
+   [
+    126.0,
+    6
+   ]
+  ],
+  "E_on_U_eigenphases_deg": [
+   [
+    -144.0,
+    12
+   ],
+   [
+    144.0,
+    12
+   ]
+  ],
+  "half_day_W^15_on_U_equals_-I(resid)": 6.160987697919954e-15,
+  "S_on_U_(trace/dim)": 1.0000000000000002,
+  "Jcan_on_U_equals_+I_resid,_-I_resid": [
+   2.0000000000000013,
+   8.881784197001252e-16
+  ],
+  "identity_check_(phi_is_H-linear_isometry)": 8.881784197001252e-16
+ },
+ "cand:C5_one_ring_of_lepton_lines_(W-orbit)": {
+  "dim_real": 20,
+  "invariant_under_I,J,K_resid": 0.0,
+  "invariant_under_W_resid": 0.0,
+  "H_basis_dim": 20,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 0.0,
+  "tick_on_U_eigenphases_deg_(k*6,mult)": [
+   [
+    -162.0,
+    2
+   ],
+   [
+    -126.0,
+    2
+   ],
+   [
+    -90.0,
+    2
+   ],
+   [
+    -54.0,
+    2
+   ],
+   [
+    -18.0,
+    2
+   ],
+   [
+    18.0,
+    2
+   ],
+   [
+    54.0,
+    2
+   ],
+   [
+    90.0,
+    2
+   ],
+   [
+    126.0,
+    2
+   ],
+   [
+    162.0,
+    2
+   ]
+  ],
+  "E_on_U_eigenphases_deg": [
+   [
+    -144.0,
+    4
+   ],
+   [
+    -72.0,
+    4
+   ],
+   [
+    0.0,
+    4
+   ],
+   [
+    72.0,
+    4
+   ],
+   [
+    144.0,
+    4
+   ]
+  ],
+  "half_day_W^15_on_U_equals_-I(resid)": 0.0,
+  "S_on_U_(trace/dim)": -0.19999999999999998,
+  "Jcan_on_U_equals_+I_resid,_-I_resid": [
+   0.8000000000000004,
+   1.2000000000000004
+  ],
+  "identity_check_(phi_is_H-linear_isometry)": 0.0
+ },
+ "cand:C7_lepton_ring_0_cap_E-isotypic_m=+-0": {
+  "dim_real": 4,
+  "invariant_under_I,J,K_resid": 2.7534991577648653e-16,
+  "invariant_under_W_resid": 2.1983876454522868e-16,
+  "H_basis_dim": 4,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 2.220446049250313e-16,
+  "tick_on_U_eigenphases_deg_(k*6,mult)": [
+   [
+    -90.0,
+    2
+   ],
+   [
+    90.0,
+    2
+   ]
+  ],
+  "E_on_U_eigenphases_deg": [
+   [
+    0.0,
+    4
+   ]
+  ],
+  "half_day_W^15_on_U_equals_-I(resid)": 3.1086244689504383e-15,
+  "S_on_U_(trace/dim)": -1.0000000000000007,
+  "Jcan_on_U_equals_+I_resid,_-I_resid": [
+   6.661338147750939e-16,
+   2.000000000000001
+  ],
+  "identity_check_(phi_is_H-linear_isometry)": 5.171817515390147e-34,
+  "stabiliser_dim_in_even_part_136": 49,
+  "image_in_End(U)_dim_(antisym,_max_6)": 4,
+  "H-linear_part_of_image_dim_(sp(1)_=_3)": 1,
+  "stabiliser_part_commuting_with_I,J,K_dim": 46,
+  "its_image_in_End(U)_dim": 1
+ },
+ "cand:C7_lepton_ring_0_cap_E-isotypic_m=+-3": {
+  "dim_real": 8,
+  "invariant_under_I,J,K_resid": 5.842216574666465e-16,
+  "invariant_under_W_resid": 3.5957512196187775e-16,
+  "H_basis_dim": 8,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 8.728759114833918e-16,
+  "tick_on_U_eigenphases_deg_(k*6,mult)": [
+   [
+    -162.0,
+    2
+   ],
+   [
+    -18.0,
+    2
+   ],
+   [
+    18.0,
+    2
+   ],
+   [
+    162.0,
+    2
+   ]
+  ],
+  "E_on_U_eigenphases_deg": [
+   [
+    -72.0,
+    4
+   ],
+   [
+    72.0,
+    4
+   ]
+  ],
+  "half_day_W^15_on_U_equals_-I(resid)": 1.2702362820365026e-14,
+  "S_on_U_(trace/dim)": -1.0000000000000004,
+  "Jcan_on_U_equals_+I_resid,_-I_resid": [
+   7.083485223198698e-16,
+   2.0000000000000013
+  ],
+  "E=cos(phi)+sin(phi)xi_with_xi^2=-1_(phi_deg,resid)": [
+   71.99999999999999,
+   1.784961767357511e-15,
+   5.551115123125783e-17
+  ],
+  "xi_commutes_with_L_(H-linear_complex_structure)_resid": 5.551115123125783e-17,
+  "identity_check_(phi_is_H-linear_isometry)": 8.728759114833918e-16,
+  "stabiliser_dim_in_even_part_136": 20,
+  "image_in_End(U)_dim_(antisym,_max_28)": 5,
+  "H-linear_part_of_image_dim_(sp(2)_=_10)": 2,
+  "stabiliser_part_commuting_with_I,J,K_dim": 17,
+  "its_image_in_End(U)_dim": 2,
+  "walk_ops_relative_residual_in_Lie_image:_L_x,L_y,L_z,Rev,S8": [
+   1.1716812465902303e-15,
+   1.336768538607442e-15,
+   1.1149186379273648e-15,
+   1.0,
+   1.0
+  ],
+  "Rev_is_symmetric,S8_is_symmetric_(antisym_Lie_image_is_orthogonal_to_them)": [
+   0.0,
+   0.0
+  ]
+ },
+ "cand:C7_lepton_ring_0_cap_E-isotypic_m=+-6": {
+  "dim_real": 8,
+  "invariant_under_I,J,K_resid": 5.309910711772736e-16,
+  "invariant_under_W_resid": 4.613201738950854e-16,
+  "H_basis_dim": 8,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 1.308407383817606e-16,
+  "tick_on_U_eigenphases_deg_(k*6,mult)": [
+   [
+    -126.0,
+    2
+   ],
+   [
+    -54.0,
+    2
+   ],
+   [
+    54.0,
+    2
+   ],
+   [
+    126.0,
+    2
+   ]
+  ],
+  "E_on_U_eigenphases_deg": [
+   [
+    -144.0,
+    4
+   ],
+   [
+    144.0,
+    4
+   ]
+  ],
+  "half_day_W^15_on_U_equals_-I(resid)": 1.950827432790408e-15,
+  "S_on_U_(trace/dim)": 1.0000000000000004,
+  "Jcan_on_U_equals_+I_resid,_-I_resid": [
+   2.0000000000000004,
+   7.771561172376096e-16
+  ],
+  "E=cos(phi)+sin(phi)xi_with_xi^2=-1_(phi_deg,resid)": [
+   144.0,
+   6.661338147750939e-16,
+   2.220446049250313e-16
+  ],
+  "xi_commutes_with_L_(H-linear_complex_structure)_resid": 2.220446049250313e-16,
+  "identity_check_(phi_is_H-linear_isometry)": 1.308407383817606e-16,
+  "stabiliser_dim_in_even_part_136": 20,
+  "image_in_End(U)_dim_(antisym,_max_28)": 5,
+  "H-linear_part_of_image_dim_(sp(2)_=_10)": 2,
+  "stabiliser_part_commuting_with_I,J,K_dim": 17,
+  "its_image_in_End(U)_dim": 2,
+  "walk_ops_relative_residual_in_Lie_image:_L_x,L_y,L_z,Rev,S8": [
+   6.8659146909303284e-15,
+   2.8009818249141326e-15,
+   5.468318388443485e-16,
+   1.0,
+   1.0
+  ],
+  "Rev_is_symmetric,S8_is_symmetric_(antisym_Lie_image_is_orthogonal_to_them)": [
+   0.0,
+   0.0
+  ]
+ },
+ "cand:C7_lepton_ring_1_cap_E-isotypic_m=+-0": {
+  "dim_real": 4,
+  "invariant_under_I,J,K_resid": 3.558410850618104e-16,
+  "invariant_under_W_resid": 2.1983876454522868e-16,
+  "H_basis_dim": 4,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 1.1102230246251565e-16,
+  "tick_on_U_eigenphases_deg_(k*6,mult)": [
+   [
+    -90.0,
+    2
+   ],
+   [
+    90.0,
+    2
+   ]
+  ],
+  "E_on_U_eigenphases_deg": [
+   [
+    0.0,
+    4
+   ]
+  ],
+  "half_day_W^15_on_U_equals_-I(resid)": 1.5543122344752192e-15,
+  "S_on_U_(trace/dim)": -0.9999999999999993,
+  "Jcan_on_U_equals_+I_resid,_-I_resid": [
+   7.771561172376096e-16,
+   2.0
+  ],
+  "identity_check_(phi_is_H-linear_isometry)": 1.1102230246251565e-16,
+  "stabiliser_dim_in_even_part_136": 49,
+  "image_in_End(U)_dim_(antisym,_max_6)": 4,
+  "H-linear_part_of_image_dim_(sp(1)_=_3)": 1,
+  "stabiliser_part_commuting_with_I,J,K_dim": 46,
+  "its_image_in_End(U)_dim": 1
+ },
+ "cand:C7_lepton_ring_1_cap_E-isotypic_m=+-3": {
+  "dim_real": 8,
+  "invariant_under_I,J,K_resid": 5.807567579765893e-16,
+  "invariant_under_W_resid": 4.585612033245879e-16,
+  "H_basis_dim": 8,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 4.440892098500626e-16,
+  "tick_on_U_eigenphases_deg_(k*6,mult)": [
+   [
+    -162.0,
+    2
+   ],
+   [
+    -18.0,
+    2
+   ],
+   [
+    18.0,
+    2
+   ],
+   [
+    162.0,
+    2
+   ]
+  ],
+  "E_on_U_eigenphases_deg": [
+   [
+    -72.0,
+    4
+   ],
+   [
+    72.0,
+    4
+   ]
+  ],
+  "half_day_W^15_on_U_equals_-I(resid)": 1.7763568394002505e-15,
+  "S_on_U_(trace/dim)": -1.0000000000000007,
+  "Jcan_on_U_equals_+I_resid,_-I_resid": [
+   1.7763568394002505e-15,
+   2.0000000000000018
+  ],
+  "E=cos(phi)+sin(phi)xi_with_xi^2=-1_(phi_deg,resid)": [
+   72.0,
+   4.440892098500626e-16,
+   5.551115123125783e-17
+  ],
+  "xi_commutes_with_L_(H-linear_complex_structure)_resid": 5.551115123125783e-17,
+  "identity_check_(phi_is_H-linear_isometry)": 4.440892098500626e-16,
+  "stabiliser_dim_in_even_part_136": 20,
+  "image_in_End(U)_dim_(antisym,_max_28)": 5,
+  "H-linear_part_of_image_dim_(sp(2)_=_10)": 2,
+  "stabiliser_part_commuting_with_I,J,K_dim": 17,
+  "its_image_in_End(U)_dim": 2,
+  "walk_ops_relative_residual_in_Lie_image:_L_x,L_y,L_z,Rev,S8": [
+   8.379561895657815e-16,
+   6.723206574582549e-16,
+   4.892387973487127e-16,
+   1.0,
+   1.0
+  ],
+  "Rev_is_symmetric,S8_is_symmetric_(antisym_Lie_image_is_orthogonal_to_them)": [
+   0.0,
+   0.0
+  ]
+ },
+ "cand:C7_lepton_ring_1_cap_E-isotypic_m=+-6": {
+  "dim_real": 8,
+  "invariant_under_I,J,K_resid": 4.382156507308412e-16,
+  "invariant_under_W_resid": 3.0758886836333864e-16,
+  "H_basis_dim": 8,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 2.220446049250313e-16,
+  "tick_on_U_eigenphases_deg_(k*6,mult)": [
+   [
+    -126.0,
+    2
+   ],
+   [
+    -54.0,
+    2
+   ],
+   [
+    54.0,
+    2
+   ],
+   [
+    126.0,
+    2
+   ]
+  ],
+  "E_on_U_eigenphases_deg": [
+   [
+    -144.0,
+    4
+   ],
+   [
+    144.0,
+    4
+   ]
+  ],
+  "half_day_W^15_on_U_equals_-I(resid)": 3.774758283725532e-15,
+  "S_on_U_(trace/dim)": 1.0,
+  "Jcan_on_U_equals_+I_resid,_-I_resid": [
+   2.000000000000001,
+   6.661338147750939e-16
+  ],
+  "E=cos(phi)+sin(phi)xi_with_xi^2=-1_(phi_deg,resid)": [
+   144.00000000000003,
+   1.5543122344752192e-15,
+   1.1102230246251565e-16
+  ],
+  "xi_commutes_with_L_(H-linear_complex_structure)_resid": 1.1102230246251565e-16,
+  "identity_check_(phi_is_H-linear_isometry)": 2.220446049250313e-16,
+  "stabiliser_dim_in_even_part_136": 20,
+  "image_in_End(U)_dim_(antisym,_max_28)": 5,
+  "H-linear_part_of_image_dim_(sp(2)_=_10)": 2,
+  "stabiliser_part_commuting_with_I,J,K_dim": 17,
+  "its_image_in_End(U)_dim": 2,
+  "walk_ops_relative_residual_in_Lie_image:_L_x,L_y,L_z,Rev,S8": [
+   8.561860843095113e-16,
+   3.4895424409518596e-16,
+   3.607570074523335e-16,
+   1.0,
+   1.0
+  ],
+  "Rev_is_symmetric,S8_is_symmetric_(antisym_Lie_image_is_orthogonal_to_them)": [
+   0.0,
+   0.0
+  ]
+ },
+ "cand:C6_two_lepton_lines_(one_per_ring)": {
+  "dim_real": 8,
+  "invariant_under_I,J,K_resid": 0.0,
+  "invariant_under_W_resid": 1.0,
+  "smallest_W-invariant_H-submodule_dim": 40,
+  "H_basis_dim": 8,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 0.0,
+  "identity_check_(phi_is_H-linear_isometry)": 0.0,
+  "stabiliser_dim_in_even_part_136": 52,
+  "image_in_End(U)_dim_(antisym,_max_28)": 7,
+  "H-linear_part_of_image_dim_(sp(2)_=_10)": 4,
+  "stabiliser_part_commuting_with_I,J,K_dim": 49,
+  "its_image_in_End(U)_dim": 4,
+  "walk_ops_relative_residual_in_Lie_image:_L_x,L_y,L_z,Rev,S8": [
+   1.1136687986048134e-16,
+   2.31187294681788e-16,
+   3.331036939322934e-16,
+   1.0,
+   1.0
+  ],
+  "Rev_is_symmetric,S8_is_symmetric_(antisym_Lie_image_is_orthogonal_to_them)": [
+   0.0,
+   0.0
+  ]
+ },
+ "cand:C6b_two_adjacent_lepton_lines_(same_ring)": {
+  "dim_real": 8,
+  "invariant_under_I,J,K_resid": 0.0,
+  "invariant_under_W_resid": 1.0,
+  "smallest_W-invariant_H-submodule_dim": 20,
+  "H_basis_dim": 8,
+  "phi:_I,J,K_on_H-basis_equal_L_x,L_y,L_z_(blockdiag)_resid": 0.0,
+  "identity_check_(phi_is_H-linear_isometry)": 0.0,
+  "stabiliser_dim_in_even_part_136": 52,
+  "image_in_End(U)_dim_(antisym,_max_28)": 7,
+  "H-linear_part_of_image_dim_(sp(2)_=_10)": 4,
+  "stabiliser_part_commuting_with_I,J,K_dim": 49,
+  "its_image_in_End(U)_dim": 4,
+  "walk_ops_relative_residual_in_Lie_image:_L_x,L_y,L_z,Rev,S8": [
+   1.1394964604615225e-16,
+   6.7225535730543226e-18,
+   5.251624537309952e-16,
+   1.0,
+   1.0
+  ],
+  "Rev_is_symmetric,S8_is_symmetric_(antisym_Lie_image_is_orthogonal_to_them)": [
+   0.0,
+   0.0
+  ]
+ },
+ "item4_e7_positive_roots_count_and_su(2)_p_fixed_dims_(expect_64)": [
+  63,
+  {
+   "64": 63
+  }
+ ],
+ "item4_root_kinds_of_the_63_e7_positive_roots_old_labels": {
+  "gluon": 3,
+  "leptoquark_3_2": 3,
+  "other_triplet_or_10_6": 18,
+  "matter_lepton": 8,
+  "matter_quark": 24,
+  "Higgs_10_6": 5,
+  "room_carrier": 2
+ },
+ "item4_root_kinds_of_the_63_e7_positive_roots_tick_frame": {
+  "d^c": 13,
+  "ubar(u)": 4,
+  "ebar": 5,
+  "u^c": 11,
+  "dbar": 17,
+  "nu^c/singlet": 10,
+  "gluon": 3
+ },
+ "item4_candidate_U_under_each_root_su(2)_p_of_E7": {
+  "C1_E-isotypic_m=+-1_(order_15)": {
+   "fraction_in_su2_p-fixed_space_min,max": [
+    0.3333333333333333,
+    0.8
+   ],
+   "su2_p-invariance_leak_min,max": [
+    0.3274737450062038,
+    0.41383482122612547
+   ],
+   "n_roots_with_leak<1e-8": 0
+  },
+  "C2_E-isotypic_m=0_(E=1:_W=I)": {
+   "fraction_in_su2_p-fixed_space_min,max": [
+    0.39999999999999974,
+    0.6666666666666665
+   ],
+   "su2_p-invariance_leak_min,max": [
+    0.4338852540063188,
+    0.5423565675078985
+   ],
+   "n_roots_with_leak<1e-8": 0
+  },
+  "C3_E-isotypic_m=+-5_(order_3)": {
+   "fraction_in_su2_p-fixed_space_min,max": [
+    0.3333333333333333,
+    0.7999999999999999
+   ],
+   "su2_p-invariance_leak_min,max": [
+    0.3651483716701109,
+    0.7993173055636433
+   ],
+   "n_roots_with_leak<1e-8": 0
+  }
+ },
+ "item4_closure_of_lepton_lines_under_su(2)_p_x_su(2)_gamma": {
+  "one_lepton_line": {
+   "start_real_dim": 4,
+   "smallest_closures_(real_dim,old_kind,tick_kind,p)": [
+    [
+     4,
+     "gluon",
+     "d^c",
+     1
+    ],
+    [
+     4,
+     "gluon",
+     "d^c",
+     6
+    ],
+    [
+     4,
+     "gluon",
+     "ubar(u)",
+     7
+    ],
+    [
+     4,
+     "matter_lepton",
+     "d^c",
+     57
+    ],
+    [
+     4,
+     "matter_lepton",
+     "d^c",
+     100
+    ],
+    [
+     4,
+     "matter_lepton",
+     "u^c",
+     236
+    ]
+   ],
+   "closure_dim_histogram": {
+    "4": 36,
+    "8": 27
+   }
+  },
+  "two_lepton_lines_(one_per_ring)": {
+   "start_real_dim": 8,
+   "smallest_closures_(real_dim,old_kind,tick_kind,p)": [
+    [
+     8,
+     "gluon",
+     "d^c",
+     6
+    ],
+    [
+     8,
+     "matter_lepton",
+     "d^c",
+     100
+    ],
+    [
+     8,
+     "matter_lepton",
+     "u^c",
+     236
+    ],
+    [
+     8,
+     "matter_lepton",
+     "ubar(u)",
+     186
+    ],
+    [
+     8,
+     "matter_quark",
+     "d^c",
+     202
+    ],
+    [
+     8,
+     "matter_quark",
+     "dbar",
+     111
+    ]
+   ],
+   "closure_dim_histogram": {
+    "8": 21,
+    "12": 32,
+    "16": 10
+   }
+  }
+ },
+ "item4_g(run1804)_sends_how_many_of_the_63_E7_positive_roots_to_steps_n_i-n_j": [
+  {
+   "false": 61,
+   "true": 2
+  },
+  [
+   [
+    "room_carrier",
+    "d^c"
+   ],
+   [
+    "room_carrier",
+    "dbar"
+   ]
+  ]
+ ],
+ "_gstep_p": [
+  184,
+  238
+ ],
+ "item4b_bimodule_su(2)_p_x_su(2)_gamma_on_the_48-dim_(2,2)_part_(3_roots)": {
+  "1": {
+   "D_p_dim": 48,
+   "[su2_p,su2_gamma]_resid": 0.0,
+   "commutant_dim_of_all_six_ops_on_D_p_(144=M_12(R))": 144
+  },
+  "6": {
+   "D_p_dim": 48,
+   "[su2_p,su2_gamma]_resid": 0.0,
+   "commutant_dim_of_all_six_ops_on_D_p_(144=M_12(R))": 144
+  },
+  "7": {
+   "D_p_dim": 48,
+   "[su2_p,su2_gamma]_resid": 0.0,
+   "commutant_dim_of_all_six_ops_on_D_p_(144=M_12(R))": 144
+  }
+ },
+ "item4b_roots_p_with_E_commuting_with_su(2)_p_(resid,p)_best5_and_count_exact": [
+  [
+   [
+    1.0,
+    14
+   ],
+   [
+    1.0,
+    35
+   ],
+   [
+    1.0,
+    70
+   ],
+   [
+    1.0,
+    123
+   ],
+   [
+    1.0,
+    225
+   ]
+  ],
+  0
+ ],
+ "item4b_for_each_such_p:_dim_of_(2,2)_part_inside_each_E-isotypic_m": {},
+ "item3_freedom_of_the_H-linear_isometry_U->R^8_(units_I,J,K->L_x,L_y,L_z)": "Sp(2) (dim 10) of H-linear isometries, times SO(3) (dim 3) rotating the unit triple (an automorphism of H): 13 parameters; for (2,2)x R^2 additionally the choice of the 2-plane Lambda in R^12: Gr(2,12), 20 parameters",
+ "item4_walk_mass_swap_T1:_T1_L_a_T1^T_vs_R_a_and_vs_L_a_resid": [
+  0.5000000000000009,
+  1.500000000000001,
+  -1.0000000000000016
+ ]
+}

@@ -1,0 +1,12 @@
+17:10:13   heat b=1 gamma=0.0 m=1.0: lambda_ray = 0.9966 ± 0.0180; g/gN 0.969 ± 0.016; end spread 20.5; 150s
+17:12:45   heat b=1 gamma=0.0 m=2.0: lambda_ray = 1.0036 ± 0.0109; g/gN 0.970 ± 0.012; end spread 11.1; 152s
+17:15:41   heat b=1 gamma=0.003 m=1.0: lambda_ray = 0.4997 ± 0.0326; g/gN 0.340 ± 0.024; end spread 24.6; 176s
+17:18:34   heat b=1 gamma=0.003 m=2.0: lambda_ray = 0.5741 ± 0.0211; g/gN 0.418 ± 0.018; end spread 14.7; 173s
+17:21:32   heat b=1 gamma=0.03 m=1.0: lambda_ray = -0.0277 ± 0.0276; g/gN -0.065 ± 0.021; end spread 17.7; 178s
+17:24:23   heat b=1 gamma=0.03 m=2.0: lambda_ray = 0.0197 ± 0.0262; g/gN -0.027 ± 0.020; end spread 11.4; 170s
+17:27:05   heat b=1 gamma=0.3 m=1.0: lambda_ray = -0.0444 ± 0.0265; g/gN -0.042 ± 0.019; end spread 8.0; 163s
+17:29:52   heat b=1 gamma=0.3 m=2.0: lambda_ray = -0.0210 ± 0.0266; g/gN 0.019 ± 0.021; end spread 5.9; 167s
+17:32:53   heat b=4 gamma=0.03 m=2.0: lambda_ray = 0.1553 ± 0.0362; g/gN 0.023 ± 0.027; end spread 14.8; 181s
+17:36:01   heat b=4 gamma=0.3 m=2.0: lambda_ray = 0.0448 ± 0.0272; g/gN 0.062 ± 0.023; end spread 6.9; 188s
+17:39:01   heat b=8 gamma=0.03 m=2.0: lambda_ray = 0.3443 ± 0.0268; g/gN 0.125 ± 0.024; end spread 16.1; 179s
+17:42:03   heat b=8 gamma=0.3 m=2.0: lambda_ray = 0.1071 ± 0.0381; g/gN -0.017 ± 0.024; end spread 8.9; 182s

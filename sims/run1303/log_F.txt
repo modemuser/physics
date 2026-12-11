@@ -1,0 +1,12 @@
+F 805_windows 5 (0, 1, 3) 0 {'clock not clean': 25.0, 'not on 24-day / roof not clean 8': 4.688, 'window not once per 8': 53.906, 'clean, hub dead': 2.344, 'ALIVE: 3 distinct hub windows': 14.062}
+F 805_windows 5 (0, 1, 3) 3 {'clock not clean': 25.0, 'not on 24-day / roof not clean 8': 4.688, 'window not once per 8': 53.906, 'clean, hub dead': 2.344, 'ALIVE: 3 distinct hub windows': 14.062}
+F 805_windows 5 (0, 2, 4) 0 {'clock not clean': 25.0, 'not on 24-day / roof not clean 8': 4.688, 'window not once per 8': 53.906, 'clean, hub dead': 2.344, 'ALIVE: 3 distinct hub windows': 14.062}
+F 805_windows 5 (0, 2, 4) 3 {'clock not clean': 25.0, 'not on 24-day / roof not clean 8': 4.688, 'window not once per 8': 53.906, 'clean, hub dead': 2.344, 'ALIVE: 3 distinct hub windows': 14.062}
+F 805_windows 7 (0, 2, 4) 0 {'clock not clean': 25.0, 'not on 24-day / roof not clean 8': 4.688, 'window not once per 8': 53.906, 'clean, hub dead': 2.344, 'ALIVE: 3 distinct hub windows': 14.062}
+F 805_windows 7 (0, 2, 4) 3 {'clock not clean': 25.0, 'not on 24-day / roof not clean 8': 4.688, 'window not once per 8': 53.906, 'clean, hub dead': 2.344, 'ALIVE: 3 distinct hub windows': 14.062}
+F 804_pulses 5 (0, 1, 3) (0, 1) {'clock not clean': 25.0, 'not on 24-day / roof not clean 8': 4.688, 'beat not 1 in 8': 53.906, 'clean, hub dead': 16.406}
+F 804_pulses 5 (0, 1, 3) (1, 3) {'clock not clean': 25.0, 'not on 24-day / roof not clean 8': 4.688, 'beat not 1 in 8': 53.906, 'clean, hub dead': 16.406}
+F 804_pulses 5 (0, 2, 4) (0, 1) {'clock not clean': 25.0, 'not on 24-day / roof not clean 8': 4.688, 'beat not 1 in 8': 53.906, 'clean, hub dead': 16.406}
+F 804_pulses 5 (0, 2, 4) (1, 3) {'clock not clean': 25.0, 'not on 24-day / roof not clean 8': 4.688, 'beat not 1 in 8': 53.906, 'clean, hub dead': 16.406}
+F 804_pulses 7 (0, 2, 4) (0, 1) {'clock not clean': 25.0, 'not on 24-day / roof not clean 8': 4.688, 'beat not 1 in 8': 53.906, 'clean, hub dead': 16.406}
+F 804_pulses 7 (0, 2, 4) (1, 3) {'clock not clean': 25.0, 'not on 24-day / roof not clean 8': 4.688, 'beat not 1 in 8': 53.906, 'clean, hub dead': 16.406}

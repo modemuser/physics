@@ -1,0 +1,6733 @@
+{
+  "meta": {
+    "run": 1557,
+    "runtime_sec": 22.2112,
+    "setup_sec": 2.7663,
+    "part1_sec": 5.6991,
+    "part2_sec": 3.633,
+    "part3_sec": 10.1127
+  },
+  "part1": {
+    "m2_max": 29,
+    "q_deg": 30,
+    "coset_eq_checks_orb0_vs_orb2": [
+      {
+        "m": 0,
+        "orbs": [
+          0,
+          2
+        ],
+        "mult": 8
+      },
+      {
+        "m": 2,
+        "orbs": [
+          0,
+          2
+        ],
+        "mult": 192
+      },
+      {
+        "m": 4,
+        "orbs": [
+          0,
+          2
+        ],
+        "mult": 2472
+      },
+      {
+        "m": 6,
+        "orbs": [
+          0,
+          2
+        ],
+        "mult": 22712
+      },
+      {
+        "m": 8,
+        "orbs": [
+          0,
+          2
+        ],
+        "mult": 166840
+      },
+      {
+        "m": 10,
+        "orbs": [
+          0,
+          2
+        ],
+        "mult": 1040664
+      },
+      {
+        "m": 12,
+        "orbs": [
+          0,
+          2
+        ],
+        "mult": 5717880
+      },
+      {
+        "m": 14,
+        "orbs": [
+          0,
+          2
+        ],
+        "mult": 28360256
+      },
+      {
+        "m": 16,
+        "orbs": [
+          0,
+          2
+        ],
+        "mult": 129203160
+      },
+      {
+        "m": 18,
+        "orbs": [
+          0,
+          2
+        ],
+        "mult": 547655840
+      },
+      {
+        "m": 20,
+        "orbs": [
+          0,
+          2
+        ],
+        "mult": 2181190680
+      },
+      {
+        "m": 22,
+        "orbs": [
+          0,
+          2
+        ],
+        "mult": 8226227888
+      },
+      {
+        "m": 24,
+        "orbs": [
+          0,
+          2
+        ],
+        "mult": 29562504608
+      },
+      {
+        "m": 26,
+        "orbs": [
+          0,
+          2
+        ],
+        "mult": 101750832496
+      },
+      {
+        "m": 28,
+        "orbs": [
+          0,
+          2
+        ],
+        "mult": 336853378248
+      }
+    ],
+    "mult_L2_neg1_to_29": {
+      "-1": 1,
+      "0": 8,
+      "1": 44,
+      "2": 192,
+      "3": 727,
+      "4": 2472,
+      "5": 7747,
+      "6": 22712,
+      "7": 63020,
+      "8": 166840,
+      "9": 424161,
+      "10": 1040664,
+      "11": 2474026,
+      "12": 5717880,
+      "13": 12882567,
+      "14": 28360256,
+      "15": 61125215,
+      "16": 129203160,
+      "17": 268234139,
+      "18": 547655840,
+      "19": 1100913857,
+      "20": 2181190680,
+      "21": 4263089173,
+      "22": 8226227888,
+      "23": 15683499812,
+      "24": 29562504608,
+      "25": 55126359357,
+      "26": 101750832496,
+      "27": 185993460987,
+      "28": 336853378248,
+      "29": 604719831341
+    },
+    "F_L2_q0_to_q30": [
+      1,
+      8,
+      44,
+      192,
+      727,
+      2472,
+      7747,
+      22712,
+      63020,
+      166840,
+      424161,
+      1040664,
+      2474026,
+      5717880,
+      12882567,
+      28360256,
+      61125215,
+      129203160,
+      268234139,
+      547655840,
+      1100913857,
+      2181190680,
+      4263089173,
+      8226227888,
+      15683499812,
+      29562504608,
+      55126359357,
+      101750832496,
+      185993460987,
+      336853378248,
+      604719831341
+    ],
+    "G_q_times_phi8_q0_to_q30": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      -2,
+      0,
+      2,
+      0,
+      -2,
+      0,
+      2,
+      0,
+      -3,
+      0,
+      3,
+      0,
+      -3,
+      0,
+      4,
+      0,
+      -5
+    ],
+    "all_odd_powers_zero": true,
+    "G_even_x0_to_x15": [
+      1,
+      0,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -2,
+      2,
+      -2,
+      2,
+      -3,
+      3,
+      -3,
+      4,
+      -5
+    ],
+    "one_plus_x_times_G": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      1,
+      -1
+    ],
+    "inv_G_x": [
+      1,
+      0,
+      -1,
+      1,
+      0,
+      -1,
+      1,
+      1,
+      -2,
+      0,
+      3,
+      -2,
+      -2,
+      4,
+      -1,
+      -4
+    ],
+    "G_mul_phi_x": [
+      1,
+      -1,
+      0,
+      -2,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      -1,
+      -2
+    ],
+    "G_div_phi_x": [
+      1,
+      1,
+      3,
+      3,
+      7,
+      8,
+      15,
+      17,
+      30,
+      35,
+      56,
+      66,
+      101,
+      120,
+      176,
+      209
+    ],
+    "G_mul_phi_x2": [
+      1,
+      0,
+      0,
+      -1,
+      -1,
+      0,
+      -1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "G_div_phi_x2": [
+      1,
+      0,
+      2,
+      -1,
+      4,
+      -2,
+      7,
+      -5,
+      13,
+      -9,
+      21,
+      -17,
+      35,
+      -28,
+      55,
+      -48
+    ],
+    "euler_exps_a1_to_a15": [
+      0,
+      -1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      -1,
+      0,
+      1,
+      0,
+      -1,
+      1,
+      -1,
+      0
+    ],
+    "F_L2_minus_inv_phi8": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      8,
+      43,
+      184,
+      683,
+      2280,
+      7021,
+      20248,
+      55316,
+      144312,
+      361823,
+      876096,
+      2056843,
+      4697280,
+      10463175,
+      22784416,
+      48597493,
+      101698936,
+      209111133,
+      423007920,
+      842788047,
+      1655463216,
+      3208770557,
+      6142180720,
+      11619412761,
+      21737353992,
+      40239045373
+    ]
+  },
+  "part2": {
+    "f3_max": 7,
+    "q3_deg": 22,
+    "f2_coset_checks_f0_to_f3_count": 27,
+    "orb3_h_mod3": {
+      "0": [
+        0
+      ],
+      "1": [
+        1
+      ],
+      "2": [
+        2
+      ],
+      "3": [
+        0
+      ],
+      "4": [
+        1
+      ]
+    },
+    "first_orb3_split_m": 3,
+    "orb3_split_table": [
+      {
+        "m": -1,
+        "by_orb3": {
+          "1": 1,
+          "4": 1
+        },
+        "splits": false
+      },
+      {
+        "m": 0,
+        "by_orb3": {
+          "0": 8,
+          "3": 8
+        },
+        "splits": false
+      },
+      {
+        "m": 2,
+        "by_orb3": {
+          "1": 192,
+          "4": 192
+        },
+        "splits": false
+      },
+      {
+        "m": 3,
+        "by_orb3": {
+          "0": 726,
+          "3": 727
+        },
+        "splits": true
+      },
+      {
+        "m": 5,
+        "by_orb3": {
+          "1": 7747,
+          "4": 7749
+        },
+        "splits": true
+      },
+      {
+        "m": 6,
+        "by_orb3": {
+          "0": 22712,
+          "3": 22725
+        },
+        "splits": true
+      },
+      {
+        "m": 8,
+        "by_orb3": {
+          "1": 167099,
+          "4": 167116
+        },
+        "splits": true
+      },
+      {
+        "m": 9,
+        "by_orb3": {
+          "0": 425058,
+          "3": 425156
+        },
+        "splits": true
+      },
+      {
+        "m": 11,
+        "by_orb3": {
+          "1": 2483871,
+          "4": 2483970
+        },
+        "splits": true
+      },
+      {
+        "m": 12,
+        "by_orb3": {
+          "0": 5745720,
+          "3": 5746226
+        },
+        "splits": true
+      },
+      {
+        "m": 14,
+        "by_orb3": {
+          "1": 28558597,
+          "4": 28559052
+        },
+        "splits": true
+      },
+      {
+        "m": 15,
+        "by_orb3": {
+          "0": 61618101,
+          "3": 61620301
+        },
+        "splits": true
+      },
+      {
+        "m": 17,
+        "by_orb3": {
+          "1": 271017466,
+          "4": 271019272
+        },
+        "splits": true
+      },
+      {
+        "m": 18,
+        "by_orb3": {
+          "0": 553980032,
+          "3": 553988407
+        },
+        "splits": true
+      }
+    ],
+    "mult3_vs_mult2": [
+      {
+        "m": -1,
+        "mult1": 1,
+        "mult_L2": 1,
+        "mult_L3_by_orb3": {
+          "1": 1,
+          "4": 1
+        }
+      },
+      {
+        "m": 0,
+        "mult1": 8,
+        "mult_L2": 8,
+        "mult_L3_by_orb3": {
+          "0": 8,
+          "3": 8
+        }
+      },
+      {
+        "m": 1,
+        "mult1": 44,
+        "mult_L2": 44,
+        "mult_L3_by_orb3": {
+          "2": 44
+        }
+      },
+      {
+        "m": 2,
+        "mult1": 192,
+        "mult_L2": 192,
+        "mult_L3_by_orb3": {
+          "1": 192,
+          "4": 192
+        }
+      },
+      {
+        "m": 3,
+        "mult1": 726,
+        "mult_L2": 727,
+        "mult_L3_by_orb3": {
+          "0": 726,
+          "3": 727
+        }
+      },
+      {
+        "m": 4,
+        "mult1": 2464,
+        "mult_L2": 2472,
+        "mult_L3_by_orb3": {
+          "2": 2472
+        }
+      },
+      {
+        "m": 5,
+        "mult1": 7704,
+        "mult_L2": 7747,
+        "mult_L3_by_orb3": {
+          "1": 7747,
+          "4": 7749
+        }
+      },
+      {
+        "m": 6,
+        "mult1": 22528,
+        "mult_L2": 22712,
+        "mult_L3_by_orb3": {
+          "0": 22712,
+          "3": 22725
+        }
+      },
+      {
+        "m": 7,
+        "mult1": 62337,
+        "mult_L2": 63020,
+        "mult_L3_by_orb3": {
+          "2": 63085
+        }
+      },
+      {
+        "m": 8,
+        "mult1": 164560,
+        "mult_L2": 166840,
+        "mult_L3_by_orb3": {
+          "1": 167099,
+          "4": 167116
+        }
+      },
+      {
+        "m": 9,
+        "mult1": 417140,
+        "mult_L2": 424161,
+        "mult_L3_by_orb3": {
+          "0": 425058,
+          "3": 425156
+        }
+      },
+      {
+        "m": 10,
+        "mult1": 1020416,
+        "mult_L2": 1040664,
+        "mult_L3_by_orb3": {
+          "2": 1043926
+        }
+      },
+      {
+        "m": 11,
+        "mult1": 2418710,
+        "mult_L2": 2474026,
+        "mult_L3_by_orb3": {
+          "1": 2483871,
+          "4": 2483970
+        }
+      },
+      {
+        "m": 12,
+        "mult1": 5573568,
+        "mult_L2": 5717880,
+        "mult_L3_by_orb3": {
+          "0": 5745720,
+          "3": 5746226
+        }
+      },
+      {
+        "m": 13,
+        "mult1": 12520744,
+        "mult_L2": 12882567,
+        "mult_L3_by_orb3": {
+          "2": 12959290
+        }
+      },
+      {
+        "m": 14,
+        "mult1": 27484160,
+        "mult_L2": 28360256,
+        "mult_L3_by_orb3": {
+          "1": 28558597,
+          "4": 28559052
+        }
+      },
+      {
+        "m": 15,
+        "mult1": 59068372,
+        "mult_L2": 61125215,
+        "mult_L3_by_orb3": {
+          "0": 61618101,
+          "3": 61620301
+        }
+      },
+      {
+        "m": 16,
+        "mult1": 124505880,
+        "mult_L2": 129203160,
+        "mult_L3_by_orb3": {
+          "2": 130395100
+        }
+      },
+      {
+        "m": 17,
+        "mult1": 257770964,
+        "mult_L2": 268234139,
+        "mult_L3_by_orb3": {
+          "1": 271017466,
+          "4": 271019272
+        }
+      },
+      {
+        "m": 18,
+        "mult1": 524871424,
+        "mult_L2": 547655840,
+        "mult_L3_by_orb3": {
+          "0": 553980032,
+          "3": 553988407
+        }
+      },
+      {
+        "m": 19,
+        "mult1": 1052316364,
+        "mult_L2": 1100913857,
+        "mult_L3_by_orb3": {
+          "2": 1114965106
+        }
+      },
+      {
+        "m": 20,
+        "mult1": 2079491744,
+        "mult_L2": 2181190680,
+        "mult_L3_by_orb3": {
+          "1": 2211679445
+        }
+      },
+      {
+        "m": 21,
+        "mult1": 4053978040,
+        "mult_L2": 4263089173,
+        "mult_L3_by_orb3": {
+          "0": 4327904708
+        }
+      }
+    ],
+    "mult3": {
+      "0_-9": 0,
+      "0_0": 8,
+      "0_3": 726,
+      "0_6": 22712,
+      "0_9": 425058,
+      "0_12": 5745720,
+      "0_15": 61618101,
+      "0_18": 553980032,
+      "0_21": 4327904708,
+      "1_-1": 1,
+      "1_2": 192,
+      "1_5": 7747,
+      "1_8": 167099,
+      "1_11": 2483871,
+      "1_14": 28558597,
+      "1_17": 271017466,
+      "1_20": 2211679445,
+      "2_1": 44,
+      "2_4": 2472,
+      "2_7": 63085,
+      "2_10": 1043926,
+      "2_13": 12959290,
+      "2_16": 130395100,
+      "2_19": 1114965106,
+      "3_0": 8,
+      "3_3": 727,
+      "3_6": 22725,
+      "3_9": 425156,
+      "3_12": 5746226,
+      "3_15": 61620301,
+      "3_18": 553988407,
+      "4_-1": 1,
+      "4_2": 192,
+      "4_5": 7749,
+      "4_8": 167116,
+      "4_11": 2483970,
+      "4_14": 28559052,
+      "4_17": 271019272
+    },
+    "G_L3_common_up_to_q_split": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "theta_orb3": {
+      "dim": {
+        "0": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          240,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2160,
+          0,
+          0,
+          0,
+          0
+        ],
+        "1": [
+          0,
+          240,
+          0,
+          0,
+          240,
+          0,
+          0,
+          13440,
+          0,
+          0,
+          30240,
+          0,
+          0,
+          43680,
+          0,
+          0,
+          138480,
+          0,
+          0,
+          194880,
+          0,
+          0,
+          319680
+        ],
+        "2": [
+          0,
+          0,
+          2160,
+          0,
+          0,
+          30240,
+          0,
+          0,
+          140400,
+          0,
+          0,
+          319680,
+          0,
+          0,
+          743040,
+          0,
+          0,
+          1179360,
+          0,
+          0,
+          2207520,
+          0,
+          0
+        ],
+        "3": [
+          0,
+          0,
+          0,
+          6720,
+          0,
+          0,
+          60480,
+          0,
+          0,
+          181440,
+          0,
+          0,
+          490560,
+          0,
+          0,
+          846720,
+          0,
+          0,
+          1632960,
+          0,
+          0,
+          2311680,
+          0
+        ],
+        "4": [
+          0,
+          0,
+          0,
+          0,
+          17280,
+          0,
+          0,
+          69120,
+          0,
+          0,
+          241920,
+          0,
+          0,
+          483840,
+          0,
+          0,
+          984960,
+          0,
+          0,
+          1451520,
+          0,
+          0,
+          2557440
+        ]
+      },
+      "P_F": {
+        "0": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          112,
+          0,
+          0,
+          0,
+          0
+        ],
+        "1": [
+          0,
+          -16,
+          0,
+          0,
+          240,
+          0,
+          0,
+          -896,
+          0,
+          0,
+          1568,
+          0,
+          0,
+          -2912,
+          0,
+          0,
+          7408,
+          0,
+          0,
+          -12992,
+          0,
+          0,
+          16576
+        ],
+        "2": [
+          0,
+          0,
+          112,
+          0,
+          0,
+          -2016,
+          0,
+          0,
+          9328,
+          0,
+          0,
+          -21312,
+          0,
+          0,
+          38528,
+          0,
+          0,
+          -78624,
+          0,
+          0,
+          143136,
+          0,
+          0
+        ],
+        "3": [
+          0,
+          0,
+          0,
+          -448,
+          0,
+          0,
+          3136,
+          0,
+          0,
+          -12096,
+          0,
+          0,
+          31808,
+          0,
+          0,
+          -56448,
+          0,
+          0,
+          84672,
+          0,
+          0,
+          -154112,
+          0
+        ],
+        "4": [
+          0,
+          0,
+          0,
+          0,
+          896,
+          0,
+          0,
+          -4608,
+          0,
+          0,
+          12544,
+          0,
+          0,
+          -32256,
+          0,
+          0,
+          67456,
+          0,
+          0,
+          -96768,
+          0,
+          0,
+          132608
+        ]
+      },
+      "weak": {
+        "0": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -144,
+          0,
+          0,
+          0,
+          0
+        ],
+        "1": [
+          0,
+          16,
+          0,
+          0,
+          240,
+          0,
+          0,
+          896,
+          0,
+          0,
+          -2016,
+          0,
+          0,
+          2912,
+          0,
+          0,
+          -8976,
+          0,
+          0,
+          12992,
+          0,
+          0,
+          -21312
+        ],
+        "2": [
+          0,
+          0,
+          -144,
+          0,
+          0,
+          2016,
+          0,
+          0,
+          -7056,
+          0,
+          0,
+          21312,
+          0,
+          0,
+          -49536,
+          0,
+          0,
+          78624,
+          0,
+          0,
+          -114912,
+          0,
+          0
+        ],
+        "3": [
+          0,
+          0,
+          0,
+          448,
+          0,
+          0,
+          -4032,
+          0,
+          0,
+          12096,
+          0,
+          0,
+          -25536,
+          0,
+          0,
+          56448,
+          0,
+          0,
+          -108864,
+          0,
+          0,
+          154112,
+          0
+        ],
+        "4": [
+          0,
+          0,
+          0,
+          0,
+          -1152,
+          0,
+          0,
+          4608,
+          0,
+          0,
+          -16128,
+          0,
+          0,
+          32256,
+          0,
+          0,
+          -47232,
+          0,
+          0,
+          96768,
+          0,
+          0,
+          -170496
+        ]
+      }
+    },
+    "l3_parity_rows": [
+      {
+        "f": 0,
+        "h_max_all": 1,
+        "all_roots_m_ge_neg1": {
+          "dim": 248,
+          "Tr_PF": -8,
+          "Tr_weak": 24,
+          "diff_weak_minus_PF": 32,
+          "ratio_weak_over_PF": "-3",
+          "matches_plus1_or_minus3": true,
+          "by_orb3": {
+            "0": {
+              "dim": 8,
+              "Tr_PF": 8,
+              "Tr_weak": 8
+            },
+            "1": {
+              "dim": 240,
+              "Tr_PF": -16,
+              "Tr_weak": 16
+            },
+            "2": {
+              "dim": 0,
+              "Tr_PF": 0,
+              "Tr_weak": 0
+            },
+            "3": {
+              "dim": 0,
+              "Tr_PF": 0,
+              "Tr_weak": 0
+            },
+            "4": {
+              "dim": 0,
+              "Tr_PF": 0,
+              "Tr_weak": 0
+            }
+          }
+        },
+        "imag_roots_m_ge_0": {
+          "dim": 8,
+          "Tr_PF": 8,
+          "Tr_weak": 8,
+          "ratio_weak_over_PF": "1"
+        }
+      },
+      {
+        "f": 1,
+        "h_max_all": 4,
+        "all_roots_m_ge_neg1": {
+          "dim": 213126,
+          "Tr_PF": 134,
+          "Tr_weak": 134,
+          "diff_weak_minus_PF": 0,
+          "ratio_weak_over_PF": "1",
+          "matches_plus1_or_minus3": true,
+          "by_orb3": {
+            "0": {
+              "dim": 726,
+              "Tr_PF": 726,
+              "Tr_weak": 726
+            },
+            "1": {
+              "dim": 46320,
+              "Tr_PF": -2832,
+              "Tr_weak": 3312
+            },
+            "2": {
+              "dim": 95040,
+              "Tr_PF": 4928,
+              "Tr_weak": -6336
+            },
+            "3": {
+              "dim": 53760,
+              "Tr_PF": -3584,
+              "Tr_weak": 3584
+            },
+            "4": {
+              "dim": 17280,
+              "Tr_PF": 896,
+              "Tr_weak": -1152
+            }
+          }
+        },
+        "imag_roots_m_ge_0": {
+          "dim": 195606,
+          "Tr_PF": -1002,
+          "Tr_weak": 1046,
+          "ratio_weak_over_PF": "-523/501"
+        }
+      },
+      {
+        "f": 2,
+        "h_max_all": 7,
+        "all_roots_m_ge_neg1": {
+          "dim": 17367752,
+          "Tr_PF": -1080,
+          "Tr_weak": 3240,
+          "diff_weak_minus_PF": 4320,
+          "ratio_weak_over_PF": "-3",
+          "matches_plus1_or_minus3": true,
+          "by_orb3": {
+            "0": {
+              "dim": 22712,
+              "Tr_PF": 22712,
+              "Tr_weak": 22712
+            },
+            "1": {
+              "dim": 1918800,
+              "Tr_PF": -78768,
+              "Tr_weak": 170928
+            },
+            "2": {
+              "dim": 6670080,
+              "Tr_PF": 188160,
+              "Tr_weak": -267264
+            },
+            "3": {
+              "dim": 5369280,
+              "Tr_PF": -300608,
+              "Tr_weak": 293440
+            },
+            "4": {
+              "dim": 3386880,
+              "Tr_PF": 167424,
+              "Tr_weak": -216576
+            }
+          }
+        },
+        "imag_roots_m_ge_0": {
+          "dim": 17285192,
+          "Tr_PF": 4424,
+          "Tr_weak": -2264,
+          "ratio_weak_over_PF": "-283/553"
+        }
+      },
+      {
+        "f": 3,
+        "h_max_all": 10,
+        "all_roots_m_ge_neg1": {
+          "dim": 607743378,
+          "Tr_PF": 5778,
+          "Tr_weak": 4978,
+          "diff_weak_minus_PF": -800,
+          "ratio_weak_over_PF": "2489/2889",
+          "matches_plus1_or_minus3": false,
+          "by_orb3": {
+            "0": {
+              "dim": 426978,
+              "Tr_PF": 424930,
+              "Tr_weak": 425186
+            },
+            "1": {
+              "dim": 44573760,
+              "Tr_PF": -984768,
+              "Tr_weak": 4702880
+            },
+            "2": {
+              "dim": 217194480,
+              "Tr_PF": 2492400,
+              "Tr_weak": -4411152
+            },
+            "3": {
+              "dim": 198132480,
+              "Tr_PF": -7997696,
+              "Tr_weak": 7346304
+            },
+            "4": {
+              "dim": 147415680,
+              "Tr_PF": 6070912,
+              "Tr_weak": -8058240
+            }
+          }
+        },
+        "imag_roots_m_ge_0": {
+          "dim": 607471218,
+          "Tr_PF": -8334,
+          "Tr_weak": 23122,
+          "ratio_weak_over_PF": "-11561/4167"
+        }
+      },
+      {
+        "f": 4,
+        "h_max_all": 13,
+        "all_roots_m_ge_neg1": {
+          "dim": 13113423000,
+          "Tr_PF": -24680,
+          "Tr_weak": 67128,
+          "diff_weak_minus_PF": 91808,
+          "ratio_weak_over_PF": "-8391/3085",
+          "matches_plus1_or_minus3": false,
+          "by_orb3": {
+            "0": {
+              "dim": 5919960,
+              "Tr_PF": 5734104,
+              "Tr_weak": 5757336
+            },
+            "1": {
+              "dim": 746202240,
+              "Tr_PF": -6281344,
+              "Tr_weak": 86402848
+            },
+            "2": {
+              "dim": 4523705280,
+              "Tr_PF": 11861440,
+              "Tr_weak": -39650688
+            },
+            "3": {
+              "dim": 4367287680,
+              "Tr_PF": -127743616,
+              "Tr_weak": 107432192
+            },
+            "4": {
+              "dim": 3470307840,
+              "Tr_PF": 116404736,
+              "Tr_weak": -159874560
+            }
+          }
+        },
+        "imag_roots_m_ge_0": {
+          "dim": 13112895480,
+          "Tr_PF": 10488,
+          "Tr_weak": 31960,
+          "ratio_weak_over_PF": "3995/1311"
+        }
+      },
+      {
+        "f": 5,
+        "h_max_all": 16,
+        "all_roots_m_ge_neg1": {
+          "dim": 204503619861,
+          "Tr_PF": 91157,
+          "Tr_weak": 49845,
+          "diff_weak_minus_PF": -41312,
+          "ratio_weak_over_PF": "49845/91157",
+          "matches_plus1_or_minus3": false,
+          "by_orb3": {
+            "0": {
+              "dim": 67068981,
+              "Tr_PF": 61254709,
+              "Tr_weak": 61981493
+            },
+            "1": {
+              "dim": 9938797200,
+              "Tr_PF": 1066384,
+              "Tr_weak": 1187719472
+            },
+            "2": {
+              "dim": 69240465360,
+              "Tr_PF": -115645488,
+              "Tr_weak": -156207024
+            },
+            "3": {
+              "dim": 68814708480,
+              "Tr_PF": -1493228800,
+              "Tr_weak": 1116848768
+            },
+            "4": {
+              "dim": 56442579840,
+              "Tr_PF": 1546644352,
+              "Tr_weak": -2210292864
+            }
+          }
+        },
+        "imag_roots_m_ge_0": {
+          "dim": 204502496421,
+          "Tr_PF": 16293,
+          "Tr_weak": 106053,
+          "ratio_weak_over_PF": "35351/5431"
+        }
+      },
+      {
+        "f": 6,
+        "h_max_all": 19,
+        "all_roots_m_ge_neg1": {
+          "dim": 2513619042512,
+          "Tr_PF": -302384,
+          "Tr_weak": 713360,
+          "diff_weak_minus_PF": 1015744,
+          "ratio_weak_over_PF": "-44585/18899",
+          "matches_plus1_or_minus3": false,
+          "by_orb3": {
+            "0": {
+              "dim": 656011232,
+              "Tr_PF": 547180000,
+              "Tr_weak": 560779808
+            },
+            "1": {
+              "dim": 110699727120,
+              "Tr_PF": 533096720,
+              "Tr_weak": 13099868432
+            },
+            "2": {
+              "dim": 842165255520,
+              "Tr_PF": -3036621472,
+              "Tr_weak": 1208566368
+            },
+            "3": {
+              "dim": 850537080960,
+              "Tr_PF": -14045940608,
+              "Tr_weak": 9039659776
+            },
+            "4": {
+              "dim": 709560967680,
+              "Tr_PF": 16001982976,
+              "Tr_weak": -23908161024
+            }
+          }
+        },
+        "imag_roots_m_ge_0": {
+          "dim": 2513617396112,
+          "Tr_PF": -192624,
+          "Tr_weak": 603600,
+          "ratio_weak_over_PF": "-12575/4013"
+        }
+      },
+      {
+        "f": 7,
+        "h_max_all": 22,
+        "all_roots_m_ge_neg1": {
+          "dim": 25691584018628,
+          "Tr_PF": 921028,
+          "Tr_weak": 145188,
+          "diff_weak_minus_PF": -775840,
+          "ratio_weak_over_PF": "36297/230257",
+          "matches_plus1_or_minus3": false,
+          "by_orb3": {
+            "0": {
+              "dim": 5708445668,
+              "Tr_PF": 4236054500,
+              "Tr_weak": 4419731684
+            },
+            "1": {
+              "dim": 1063196486880,
+              "Tr_PF": 7531847136,
+              "Tr_weak": 121431610304
+            },
+            "2": {
+              "dim": 8554566219840,
+              "Tr_PF": -37121845184,
+              "Tr_weak": 30193270848
+            },
+            "3": {
+              "dim": 8721205039680,
+              "Tr_PF": -112150987200,
+              "Tr_weak": 59588188352
+            },
+            "4": {
+              "dim": 7346907826560,
+              "Tr_PF": 137505851776,
+              "Tr_weak": -215632656000
+            }
+          }
+        },
+        "imag_roots_m_ge_0": {
+          "dim": 25691581141508,
+          "Tr_PF": 771844,
+          "Tr_weak": 336996,
+          "ratio_weak_over_PF": "84249/192961"
+        }
+      }
+    ]
+  },
+  "part3": {
+    "m_range": [
+      1,
+      16
+    ],
+    "all_m13_16_saturated_100pct": true,
+    "all_m1_16_saturated_100pct": true,
+    "all_m1_16_excess_half_sigma4": true,
+    "e11_m1_to_16_saturation": [
+      {
+        "m": 1,
+        "M2": 2,
+        "k11_y_ge_0_total": 2,
+        "k11_y_ge_0_k0": 1,
+        "k11_y_ge_0_kpos": 1,
+        "k11_by_k1": {
+          "0": 1,
+          "1": 1
+        },
+        "prim_orbits_y_ge_0": 2,
+        "nonprim_orbits_y_ge_0": 0,
+        "div1_classes": 2,
+        "div2_classes": 0,
+        "h_2d_genus": 1,
+        "mass_2d_genus": "1/8",
+        "forms_2d_genus": [
+          {
+            "G": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "aut": 8
+          }
+        ],
+        "O_D_div1": 2,
+        "O_D_div2": 0,
+        "div1_saturated": true,
+        "div2_saturated": true,
+        "saturated_100pct": true,
+        "dup_Op_in_y_ge_0": [],
+        "op_tot_cnt_matches_y_ge_0": true,
+        "seen_Op_prim_mass_times_WE8": "5/8",
+        "exact_Op_prim_mass_times_WE8": "5/8",
+        "missing_Op_prim_mass_times_WE8": "0",
+        "omega_E11_plus_over_E11_1": "1",
+        "omega_E11_plus_over_E10_1": "7/4",
+        "omega_10D_prim_over_E10_1": "5/4",
+        "omega_10D_tot_over_E10_1": "5/4",
+        "excess_E11_plus_minus_10D_over_E10_1": "1/2",
+        "half_sigma_4": "1/2",
+        "excess_matches_half_sigma4": true,
+        "orbits_prim": null,
+        "orbits_nonprim": null
+      },
+      {
+        "m": 2,
+        "M2": 4,
+        "k11_y_ge_0_total": 3,
+        "k11_y_ge_0_k0": 2,
+        "k11_y_ge_0_kpos": 1,
+        "k11_by_k1": {
+          "0": 2,
+          "1": 1
+        },
+        "prim_orbits_y_ge_0": 3,
+        "nonprim_orbits_y_ge_0": 0,
+        "div1_classes": 3,
+        "div2_classes": 0,
+        "h_2d_genus": 1,
+        "mass_2d_genus": "1/4",
+        "forms_2d_genus": [
+          {
+            "G": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                4
+              ]
+            ],
+            "aut": 4
+          }
+        ],
+        "O_D_div1": 2,
+        "O_D_div2": 0,
+        "div1_saturated": true,
+        "div2_saturated": true,
+        "saturated_100pct": true,
+        "dup_Op_in_y_ge_0": [],
+        "op_tot_cnt_matches_y_ge_0": true,
+        "seen_Op_prim_mass_times_WE8": "57/4",
+        "exact_Op_prim_mass_times_WE8": "57/4",
+        "missing_Op_prim_mass_times_WE8": "0",
+        "omega_E11_plus_over_E11_1": "148/7",
+        "omega_E11_plus_over_E10_1": "37",
+        "omega_10D_prim_over_E10_1": "57/2",
+        "omega_10D_tot_over_E10_1": "57/2",
+        "excess_E11_plus_minus_10D_over_E10_1": "17/2",
+        "half_sigma_4": "17/2",
+        "excess_matches_half_sigma4": true,
+        "orbits_prim": null,
+        "orbits_nonprim": null
+      },
+      {
+        "m": 3,
+        "M2": 6,
+        "k11_y_ge_0_total": 4,
+        "k11_y_ge_0_k0": 2,
+        "k11_y_ge_0_kpos": 2,
+        "k11_by_k1": {
+          "0": 2,
+          "1": 2
+        },
+        "prim_orbits_y_ge_0": 4,
+        "nonprim_orbits_y_ge_0": 0,
+        "div1_classes": 3,
+        "div2_classes": 1,
+        "h_2d_genus": 1,
+        "mass_2d_genus": "1/4",
+        "forms_2d_genus": [
+          {
+            "G": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                6
+              ]
+            ],
+            "aut": 4
+          }
+        ],
+        "O_D_div1": 2,
+        "O_D_div2": 2,
+        "div1_saturated": true,
+        "div2_saturated": true,
+        "saturated_100pct": true,
+        "dup_Op_in_y_ge_0": [],
+        "op_tot_cnt_matches_y_ge_0": true,
+        "seen_Op_prim_mass_times_WE8": "529/6",
+        "exact_Op_prim_mass_times_WE8": "529/6",
+        "missing_Op_prim_mass_times_WE8": "0",
+        "omega_E11_plus_over_E11_1": "2608/21",
+        "omega_E11_plus_over_E10_1": "652/3",
+        "omega_10D_prim_over_E10_1": "529/3",
+        "omega_10D_tot_over_E10_1": "529/3",
+        "excess_E11_plus_minus_10D_over_E10_1": "41",
+        "half_sigma_4": "41",
+        "excess_matches_half_sigma4": true,
+        "orbits_prim": null,
+        "orbits_nonprim": null
+      },
+      {
+        "m": 4,
+        "M2": 8,
+        "k11_y_ge_0_total": 6,
+        "k11_y_ge_0_k0": 3,
+        "k11_y_ge_0_kpos": 3,
+        "k11_by_k1": {
+          "0": 3,
+          "1": 2,
+          "2": 1
+        },
+        "prim_orbits_y_ge_0": 4,
+        "nonprim_orbits_y_ge_0": 2,
+        "div1_classes": 4,
+        "div2_classes": 0,
+        "h_2d_genus": 1,
+        "mass_2d_genus": "1/4",
+        "forms_2d_genus": [
+          {
+            "G": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                8
+              ]
+            ],
+            "aut": 4
+          }
+        ],
+        "O_D_div1": 2,
+        "O_D_div2": 0,
+        "div1_saturated": true,
+        "div2_saturated": true,
+        "saturated_100pct": true,
+        "dup_Op_in_y_ge_0": [],
+        "op_tot_cnt_matches_y_ge_0": true,
+        "seen_Op_prim_mass_times_WE8": "320",
+        "exact_Op_prim_mass_times_WE8": "320",
+        "missing_Op_prim_mass_times_WE8": "0",
+        "omega_E11_plus_over_E11_1": "3111/7",
+        "omega_E11_plus_over_E10_1": "3111/4",
+        "omega_10D_prim_over_E10_1": "640",
+        "omega_10D_tot_over_E10_1": "2565/4",
+        "excess_E11_plus_minus_10D_over_E10_1": "273/2",
+        "half_sigma_4": "273/2",
+        "excess_matches_half_sigma4": true,
+        "orbits_prim": null,
+        "orbits_nonprim": null
+      },
+      {
+        "m": 5,
+        "M2": 10,
+        "k11_y_ge_0_total": 7,
+        "k11_y_ge_0_k0": 3,
+        "k11_y_ge_0_kpos": 4,
+        "k11_by_k1": {
+          "0": 3,
+          "1": 3,
+          "2": 1
+        },
+        "prim_orbits_y_ge_0": 7,
+        "nonprim_orbits_y_ge_0": 0,
+        "div1_classes": 5,
+        "div2_classes": 0,
+        "h_2d_genus": 1,
+        "mass_2d_genus": "1/4",
+        "forms_2d_genus": [
+          {
+            "G": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                10
+              ]
+            ],
+            "aut": 4
+          }
+        ],
+        "O_D_div1": 4,
+        "O_D_div2": 0,
+        "div1_saturated": true,
+        "div2_saturated": true,
+        "saturated_100pct": true,
+        "dup_Op_in_y_ge_0": [],
+        "op_tot_cnt_matches_y_ge_0": true,
+        "seen_Op_prim_mass_times_WE8": "1761/2",
+        "exact_Op_prim_mass_times_WE8": "1761/2",
+        "missing_Op_prim_mass_times_WE8": "0",
+        "omega_E11_plus_over_E11_1": "8296/7",
+        "omega_E11_plus_over_E10_1": "2074",
+        "omega_10D_prim_over_E10_1": "1761",
+        "omega_10D_tot_over_E10_1": "1761",
+        "excess_E11_plus_minus_10D_over_E10_1": "313",
+        "half_sigma_4": "313",
+        "excess_matches_half_sigma4": true,
+        "orbits_prim": null,
+        "orbits_nonprim": null
+      },
+      {
+        "m": 6,
+        "M2": 12,
+        "k11_y_ge_0_total": 7,
+        "k11_y_ge_0_k0": 4,
+        "k11_y_ge_0_kpos": 3,
+        "k11_by_k1": {
+          "0": 4,
+          "1": 2,
+          "2": 1
+        },
+        "prim_orbits_y_ge_0": 7,
+        "nonprim_orbits_y_ge_0": 0,
+        "div1_classes": 6,
+        "div2_classes": 0,
+        "h_2d_genus": 1,
+        "mass_2d_genus": "1/4",
+        "forms_2d_genus": [
+          {
+            "G": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                12
+              ]
+            ],
+            "aut": 4
+          }
+        ],
+        "O_D_div1": 4,
+        "O_D_div2": 0,
+        "div1_saturated": true,
+        "div2_saturated": true,
+        "saturated_100pct": true,
+        "dup_Op_in_y_ge_0": [],
+        "op_tot_cnt_matches_y_ge_0": true,
+        "seen_Op_prim_mass_times_WE8": "3985/2",
+        "exact_Op_prim_mass_times_WE8": "3985/2",
+        "missing_Op_prim_mass_times_WE8": "0",
+        "omega_E11_plus_over_E11_1": "18728/7",
+        "omega_E11_plus_over_E10_1": "4682",
+        "omega_10D_prim_over_E10_1": "3985",
+        "omega_10D_tot_over_E10_1": "3985",
+        "excess_E11_plus_minus_10D_over_E10_1": "697",
+        "half_sigma_4": "697",
+        "excess_matches_half_sigma4": true,
+        "orbits_prim": null,
+        "orbits_nonprim": null
+      },
+      {
+        "m": 7,
+        "M2": 14,
+        "k11_y_ge_0_total": 9,
+        "k11_y_ge_0_k0": 3,
+        "k11_y_ge_0_kpos": 6,
+        "k11_by_k1": {
+          "0": 3,
+          "1": 5,
+          "2": 1
+        },
+        "prim_orbits_y_ge_0": 9,
+        "nonprim_orbits_y_ge_0": 0,
+        "div1_classes": 7,
+        "div2_classes": 2,
+        "h_2d_genus": 1,
+        "mass_2d_genus": "1/4",
+        "forms_2d_genus": [
+          {
+            "G": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                14
+              ]
+            ],
+            "aut": 4
+          }
+        ],
+        "O_D_div1": 2,
+        "O_D_div2": 2,
+        "div1_saturated": true,
+        "div2_saturated": true,
+        "saturated_100pct": true,
+        "dup_Op_in_y_ge_0": [],
+        "op_tot_cnt_matches_y_ge_0": true,
+        "seen_Op_prim_mass_times_WE8": "3976",
+        "exact_Op_prim_mass_times_WE8": "3976",
+        "missing_Op_prim_mass_times_WE8": "0",
+        "omega_E11_plus_over_E11_1": "36612/7",
+        "omega_E11_plus_over_E10_1": "9153",
+        "omega_10D_prim_over_E10_1": "7952",
+        "omega_10D_tot_over_E10_1": "7952",
+        "excess_E11_plus_minus_10D_over_E10_1": "1201",
+        "half_sigma_4": "1201",
+        "excess_matches_half_sigma4": true,
+        "orbits_prim": null,
+        "orbits_nonprim": null
+      },
+      {
+        "m": 8,
+        "M2": 16,
+        "k11_y_ge_0_total": 13,
+        "k11_y_ge_0_k0": 6,
+        "k11_y_ge_0_kpos": 7,
+        "k11_by_k1": {
+          "0": 6,
+          "1": 4,
+          "2": 3
+        },
+        "prim_orbits_y_ge_0": 10,
+        "nonprim_orbits_y_ge_0": 3,
+        "div1_classes": 6,
+        "div2_classes": 0,
+        "h_2d_genus": 1,
+        "mass_2d_genus": "1/4",
+        "forms_2d_genus": [
+          {
+            "G": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                16
+              ]
+            ],
+            "aut": 4
+          }
+        ],
+        "O_D_div1": 4,
+        "O_D_div2": 0,
+        "div1_saturated": true,
+        "div2_saturated": true,
+        "saturated_100pct": true,
+        "dup_Op_in_y_ge_0": [],
+        "op_tot_cnt_matches_y_ge_0": true,
+        "seen_Op_prim_mass_times_WE8": "7296",
+        "exact_Op_prim_mass_times_WE8": "7296",
+        "missing_Op_prim_mass_times_WE8": "0",
+        "omega_E11_plus_over_E11_1": "67220/7",
+        "omega_E11_plus_over_E10_1": "16805",
+        "omega_10D_prim_over_E10_1": "14592",
+        "omega_10D_tot_over_E10_1": "29241/2",
+        "excess_E11_plus_minus_10D_over_E10_1": "4369/2",
+        "half_sigma_4": "4369/2",
+        "excess_matches_half_sigma4": true,
+        "orbits_prim": null,
+        "orbits_nonprim": null
+      },
+      {
+        "m": 9,
+        "M2": 18,
+        "k11_y_ge_0_total": 12,
+        "k11_y_ge_0_k0": 5,
+        "k11_y_ge_0_kpos": 7,
+        "k11_by_k1": {
+          "0": 5,
+          "1": 4,
+          "2": 2,
+          "3": 1
+        },
+        "prim_orbits_y_ge_0": 10,
+        "nonprim_orbits_y_ge_0": 2,
+        "div1_classes": 8,
+        "div2_classes": 0,
+        "h_2d_genus": 1,
+        "mass_2d_genus": "1/4",
+        "forms_2d_genus": [
+          {
+            "G": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                18
+              ]
+            ],
+            "aut": 4
+          }
+        ],
+        "O_D_div1": 4,
+        "O_D_div2": 0,
+        "div1_saturated": true,
+        "div2_saturated": true,
+        "saturated_100pct": true,
+        "dup_Op_in_y_ge_0": [],
+        "op_tot_cnt_matches_y_ge_0": true,
+        "seen_Op_prim_mass_times_WE8": "24705/2",
+        "exact_Op_prim_mass_times_WE8": "24705/2",
+        "missing_Op_prim_mass_times_WE8": "0",
+        "omega_E11_plus_over_E11_1": "112111/7",
+        "omega_E11_plus_over_E10_1": "112111/4",
+        "omega_10D_prim_over_E10_1": "24705",
+        "omega_10D_tot_over_E10_1": "98825/4",
+        "excess_E11_plus_minus_10D_over_E10_1": "6643/2",
+        "half_sigma_4": "6643/2",
+        "excess_matches_half_sigma4": true,
+        "orbits_prim": null,
+        "orbits_nonprim": null
+      },
+      {
+        "m": 10,
+        "M2": 20,
+        "k11_y_ge_0_total": 12,
+        "k11_y_ge_0_k0": 5,
+        "k11_y_ge_0_kpos": 7,
+        "k11_by_k1": {
+          "0": 5,
+          "1": 4,
+          "2": 3
+        },
+        "prim_orbits_y_ge_0": 12,
+        "nonprim_orbits_y_ge_0": 0,
+        "div1_classes": 10,
+        "div2_classes": 0,
+        "h_2d_genus": 1,
+        "mass_2d_genus": "1/4",
+        "forms_2d_genus": [
+          {
+            "G": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                20
+              ]
+            ],
+            "aut": 4
+          }
+        ],
+        "O_D_div1": 4,
+        "O_D_div2": 0,
+        "div1_saturated": true,
+        "div2_saturated": true,
+        "saturated_100pct": true,
+        "dup_Op_in_y_ge_0": [],
+        "op_tot_cnt_matches_y_ge_0": true,
+        "seen_Op_prim_mass_times_WE8": "39521/2",
+        "exact_Op_prim_mass_times_WE8": "39521/2",
+        "missing_Op_prim_mass_times_WE8": "0",
+        "omega_E11_plus_over_E11_1": "25624",
+        "omega_E11_plus_over_E10_1": "44842",
+        "omega_10D_prim_over_E10_1": "39521",
+        "omega_10D_tot_over_E10_1": "39521",
+        "excess_E11_plus_minus_10D_over_E10_1": "5321",
+        "half_sigma_4": "5321",
+        "excess_matches_half_sigma4": true,
+        "orbits_prim": null,
+        "orbits_nonprim": null
+      },
+      {
+        "m": 11,
+        "M2": 22,
+        "k11_y_ge_0_total": 17,
+        "k11_y_ge_0_k0": 5,
+        "k11_y_ge_0_kpos": 12,
+        "k11_by_k1": {
+          "0": 5,
+          "1": 7,
+          "2": 3,
+          "3": 2
+        },
+        "prim_orbits_y_ge_0": 17,
+        "nonprim_orbits_y_ge_0": 0,
+        "div1_classes": 14,
+        "div2_classes": 3,
+        "h_2d_genus": 2,
+        "mass_2d_genus": "3/4",
+        "forms_2d_genus": [
+          {
+            "G": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                22
+              ]
+            ],
+            "aut": 4
+          },
+          {
+            "G": [
+              [
+                6,
+                2
+              ],
+              [
+                2,
+                8
+              ]
+            ],
+            "aut": 2
+          }
+        ],
+        "O_D_div1": 2,
+        "O_D_div2": 2,
+        "div1_saturated": true,
+        "div2_saturated": true,
+        "saturated_100pct": true,
+        "dup_Op_in_y_ge_0": [],
+        "op_tot_cnt_matches_y_ge_0": true,
+        "seen_Op_prim_mass_times_WE8": "674475/22",
+        "exact_Op_prim_mass_times_WE8": "674475/22",
+        "missing_Op_prim_mass_times_WE8": "0",
+        "omega_E11_plus_over_E11_1": "431432/11",
+        "omega_E11_plus_over_E10_1": "755006/11",
+        "omega_10D_prim_over_E10_1": "674475/11",
+        "omega_10D_tot_over_E10_1": "674475/11",
+        "excess_E11_plus_minus_10D_over_E10_1": "7321",
+        "half_sigma_4": "7321",
+        "excess_matches_half_sigma4": true,
+        "orbits_prim": null,
+        "orbits_nonprim": null
+      },
+      {
+        "m": 12,
+        "M2": 24,
+        "k11_y_ge_0_total": 18,
+        "k11_y_ge_0_k0": 8,
+        "k11_y_ge_0_kpos": 10,
+        "k11_by_k1": {
+          "0": 8,
+          "1": 4,
+          "2": 5,
+          "3": 1
+        },
+        "prim_orbits_y_ge_0": 14,
+        "nonprim_orbits_y_ge_0": 4,
+        "div1_classes": 10,
+        "div2_classes": 0,
+        "h_2d_genus": 1,
+        "mass_2d_genus": "1/4",
+        "forms_2d_genus": [
+          {
+            "G": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                24
+              ]
+            ],
+            "aut": 4
+          }
+        ],
+        "O_D_div1": 4,
+        "O_D_div2": 0,
+        "div1_saturated": true,
+        "div2_saturated": true,
+        "saturated_100pct": true,
+        "dup_Op_in_y_ge_0": [],
+        "op_tot_cnt_matches_y_ge_0": true,
+        "seen_Op_prim_mass_times_WE8": "45056",
+        "exact_Op_prim_mass_times_WE8": "45056",
+        "missing_Op_prim_mass_times_WE8": "0",
+        "omega_E11_plus_over_E11_1": "173968/3",
+        "omega_E11_plus_over_E10_1": "304444/3",
+        "omega_10D_prim_over_E10_1": "90112",
+        "omega_10D_tot_over_E10_1": "270865/3",
+        "excess_E11_plus_minus_10D_over_E10_1": "11193",
+        "half_sigma_4": "11193",
+        "excess_matches_half_sigma4": true,
+        "orbits_prim": null,
+        "orbits_nonprim": null
+      },
+      {
+        "m": 13,
+        "M2": 26,
+        "k11_y_ge_0_total": 17,
+        "k11_y_ge_0_k0": 5,
+        "k11_y_ge_0_kpos": 12,
+        "k11_by_k1": {
+          "0": 5,
+          "1": 7,
+          "2": 4,
+          "3": 1
+        },
+        "prim_orbits_y_ge_0": 17,
+        "nonprim_orbits_y_ge_0": 0,
+        "div1_classes": 13,
+        "div2_classes": 0,
+        "h_2d_genus": 1,
+        "mass_2d_genus": "1/4",
+        "forms_2d_genus": [
+          {
+            "G": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                26
+              ]
+            ],
+            "aut": 4
+          }
+        ],
+        "O_D_div1": 4,
+        "O_D_div2": 0,
+        "div1_saturated": true,
+        "div2_saturated": true,
+        "saturated_100pct": true,
+        "dup_Op_in_y_ge_0": [],
+        "op_tot_cnt_matches_y_ge_0": true,
+        "seen_Op_prim_mass_times_WE8": "128657/2",
+        "exact_Op_prim_mass_times_WE8": "128657/2",
+        "missing_Op_prim_mass_times_WE8": "0",
+        "omega_E11_plus_over_E11_1": "571752/7",
+        "omega_E11_plus_over_E10_1": "142938",
+        "omega_10D_prim_over_E10_1": "128657",
+        "omega_10D_tot_over_E10_1": "128657",
+        "excess_E11_plus_minus_10D_over_E10_1": "14281",
+        "half_sigma_4": "14281",
+        "excess_matches_half_sigma4": true,
+        "orbits_prim": [
+          {
+            "orbit_id": "E11_M26_1",
+            "m": 13,
+            "M2": 26,
+            "k1": 0,
+            "v10_orbit": "M26_1",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "E8",
+            "W_J_order": 696729600,
+            "R_Lv_dynkin": "E8 + A1",
+            "R_Lv_weyl_order": 1393459200,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 26,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1/2",
+              "1/26"
+            ],
+            "w_L_coords": [
+              0,
+              1
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 2786918400,
+            "O_sharp_order": 1393459200,
+            "Stab_Op_order": 1393459200,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 5,
+                "oddity": 6
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M26_2",
+            "m": 13,
+            "M2": 26,
+            "k1": 0,
+            "v10_orbit": "M26_2",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "E7 + A1",
+            "W_J_order": 5806080,
+            "R_Lv_dynkin": "E7 + A1 + A1",
+            "R_Lv_weyl_order": 11612160,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 26,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1/2",
+              "1/26"
+            ],
+            "w_L_coords": [
+              0,
+              25
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 46448640,
+            "O_sharp_order": 11612160,
+            "Stab_Op_order": 11612160,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 5,
+                "oddity": 4
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 2
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M26_3",
+            "m": 13,
+            "M2": 26,
+            "k1": 0,
+            "v10_orbit": "M26_3",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "D7",
+            "W_J_order": 322560,
+            "R_Lv_dynkin": "D7 + A1",
+            "R_Lv_weyl_order": 645120,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 104,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1",
+              "17/26"
+            ],
+            "w_L_coords": [
+              1,
+              19
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 1290240,
+            "O_sharp_order": 645120,
+            "Stab_Op_order": 645120,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 5,
+                "oddity": 6
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M26_4",
+            "m": 13,
+            "M2": 26,
+            "k1": 0,
+            "v10_orbit": "M26_4",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "E6 + A1 + A1",
+            "W_J_order": 207360,
+            "R_Lv_dynkin": "E6 + A1 + A1 + A1",
+            "R_Lv_weyl_order": 414720,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 78,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1",
+              "17/26"
+            ],
+            "w_L_coords": [
+              0,
+              7
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 1658880,
+            "O_sharp_order": 414720,
+            "Stab_Op_order": 414720,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 5,
+                "oddity": 4
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 2
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M26_5",
+            "m": 13,
+            "M2": 26,
+            "k1": 0,
+            "v10_orbit": "M26_5",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "A1 + A7",
+            "W_J_order": 80640,
+            "R_Lv_dynkin": "A7 + A1 + A1",
+            "R_Lv_weyl_order": 161280,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 104,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1",
+              "9/26"
+            ],
+            "w_L_coords": [
+              0,
+              17
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 322560,
+            "O_sharp_order": 161280,
+            "Stab_Op_order": 161280,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 5,
+                "oddity": 4
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 2
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M26_6",
+            "m": 13,
+            "M2": 26,
+            "k1": 1,
+            "v10_orbit": "M28_2",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "E8 + A1",
+            "W_J_order": 1393459200,
+            "R_Lv_dynkin": "E8 + A1",
+            "R_Lv_weyl_order": 1393459200,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 26,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1/2",
+              "7/13"
+            ],
+            "w_L_coords": [
+              1,
+              12
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 2786918400,
+            "O_sharp_order": 1393459200,
+            "Stab_Op_order": 1393459200,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 5,
+                "oddity": 6
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M26_7",
+            "m": 13,
+            "M2": 26,
+            "k1": 1,
+            "v10_orbit": "M28_3",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "D8 + A1",
+            "W_J_order": 10321920,
+            "R_Lv_dynkin": "D8 + A1",
+            "R_Lv_weyl_order": 10321920,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 26,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1",
+              "49/26"
+            ],
+            "w_L_coords": [
+              0,
+              11
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 41287680,
+            "O_sharp_order": 10321920,
+            "Stab_Op_order": 10321920,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 5,
+                "oddity": 6
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M26_8",
+            "m": 13,
+            "M2": 26,
+            "k1": 1,
+            "v10_orbit": "M28_4",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "E7",
+            "W_J_order": 2903040,
+            "R_Lv_dynkin": "E7",
+            "R_Lv_weyl_order": 2903040,
+            "rkR": 7,
+            "rkM": 3,
+            "det_M": 104,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1/2",
+              "17/26"
+            ],
+            "w_L_coords": [
+              1,
+              20
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 11612160,
+            "O_sharp_order": 2903040,
+            "Stab_Op_order": 2903040,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 5,
+                "oddity": 6
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M26_9",
+            "m": 13,
+            "M2": 26,
+            "k1": 1,
+            "v10_orbit": "M28_5",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "A8",
+            "W_J_order": 362880,
+            "R_Lv_dynkin": "A8",
+            "R_Lv_weyl_order": 362880,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 468,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1/2",
+              "29/26"
+            ],
+            "w_L_coords": [
+              0,
+              3
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 725760,
+            "O_sharp_order": 362880,
+            "Stab_Op_order": 362880,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 5,
+                "oddity": 6
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M26_10",
+            "m": 13,
+            "M2": 26,
+            "k1": 1,
+            "v10_orbit": "M28_6",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "D5 + A3",
+            "W_J_order": 46080,
+            "R_Lv_dynkin": "D5 + A3",
+            "R_Lv_weyl_order": 46080,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 208,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1",
+              "1/26"
+            ],
+            "w_L_coords": [
+              1,
+              1
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 184320,
+            "O_sharp_order": 46080,
+            "Stab_Op_order": 46080,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 5,
+                "oddity": 6
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M26_11",
+            "m": 13,
+            "M2": 26,
+            "k1": 1,
+            "v10_orbit": "M28_7",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "D7 + A1",
+            "W_J_order": 645120,
+            "R_Lv_dynkin": "D7 + A1",
+            "R_Lv_weyl_order": 645120,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 104,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1/2",
+              "21/13"
+            ],
+            "w_L_coords": [
+              1,
+              16
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 2580480,
+            "O_sharp_order": 645120,
+            "Stab_Op_order": 645120,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 5,
+                "oddity": 6
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M26_12",
+            "m": 13,
+            "M2": 26,
+            "k1": 1,
+            "v10_orbit": "M28_8",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "A8",
+            "W_J_order": 362880,
+            "R_Lv_dynkin": "A8",
+            "R_Lv_weyl_order": 362880,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 468,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1",
+              "1/26"
+            ],
+            "w_L_coords": [
+              1,
+              1
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 725760,
+            "O_sharp_order": 362880,
+            "Stab_Op_order": 362880,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 5,
+                "oddity": 6
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M26_13",
+            "m": 13,
+            "M2": 26,
+            "k1": 2,
+            "v10_orbit": "M34_5",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "E6 + A1 + A1",
+            "W_J_order": 207360,
+            "R_Lv_dynkin": "E6 + A1 + A1",
+            "R_Lv_weyl_order": 207360,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 156,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1/2",
+              "5/13"
+            ],
+            "w_L_coords": [
+              1,
+              2
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 829440,
+            "O_sharp_order": 207360,
+            "Stab_Op_order": 207360,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 5,
+                "oddity": 4
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 2
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M26_14",
+            "m": 13,
+            "M2": 26,
+            "k1": 2,
+            "v10_orbit": "M34_6",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "A1 + A7 + A1",
+            "W_J_order": 161280,
+            "R_Lv_dynkin": "A7 + A1 + A1",
+            "R_Lv_weyl_order": 161280,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 104,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1/2",
+              "1/26"
+            ],
+            "w_L_coords": [
+              1,
+              14
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 322560,
+            "O_sharp_order": 161280,
+            "Stab_Op_order": 161280,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 5,
+                "oddity": 6
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M26_15",
+            "m": 13,
+            "M2": 26,
+            "k1": 2,
+            "v10_orbit": "M34_7",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "A6 + A2",
+            "W_J_order": 30240,
+            "R_Lv_dynkin": "A6 + A2",
+            "R_Lv_weyl_order": 30240,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 1092,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1/2",
+              "49/26"
+            ],
+            "w_L_coords": [
+              1,
+              2
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 120960,
+            "O_sharp_order": 30240,
+            "Stab_Op_order": 30240,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 5,
+                "oddity": 6
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M26_16",
+            "m": 13,
+            "M2": 26,
+            "k1": 2,
+            "v10_orbit": "M34_8",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "D7 + A1",
+            "W_J_order": 645120,
+            "R_Lv_dynkin": "D7 + A1",
+            "R_Lv_weyl_order": 645120,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 104,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1/2",
+              "49/26"
+            ],
+            "w_L_coords": [
+              1,
+              2
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 1290240,
+            "O_sharp_order": 645120,
+            "Stab_Op_order": 645120,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 5,
+                "oddity": 6
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M26_17",
+            "m": 13,
+            "M2": 26,
+            "k1": 3,
+            "v10_orbit": "M44_10",
+            "div_v": 1,
+            "det_Lv": 52,
+            "W_J_dynkin": "D4 + A5",
+            "W_J_order": 138240,
+            "R_Lv_dynkin": "D4 + A5",
+            "R_Lv_weyl_order": 138240,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 78,
+            "D_inv_factors": [
+              2,
+              26
+            ],
+            "D_q_gens": [
+              "1/2",
+              "11/13"
+            ],
+            "w_L_coords": [
+              1,
+              17
+            ],
+            "glue_order": 26,
+            "O_Lv_order": 552960,
+            "O_sharp_order": 138240,
+            "Stab_Op_order": 138240,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 5,
+                "oddity": 6
+              }
+            }
+          }
+        ],
+        "orbits_nonprim": []
+      },
+      {
+        "m": 14,
+        "M2": 28,
+        "k11_y_ge_0_total": 21,
+        "k11_y_ge_0_k0": 8,
+        "k11_y_ge_0_kpos": 13,
+        "k11_by_k1": {
+          "0": 8,
+          "1": 6,
+          "2": 5,
+          "3": 2
+        },
+        "prim_orbits_y_ge_0": 21,
+        "nonprim_orbits_y_ge_0": 0,
+        "div1_classes": 17,
+        "div2_classes": 0,
+        "h_2d_genus": 2,
+        "mass_2d_genus": "1/2",
+        "forms_2d_genus": [
+          {
+            "G": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                28
+              ]
+            ],
+            "aut": 4
+          },
+          {
+            "G": [
+              [
+                4,
+                0
+              ],
+              [
+                0,
+                14
+              ]
+            ],
+            "aut": 4
+          }
+        ],
+        "O_D_div1": 4,
+        "O_D_div2": 0,
+        "div1_saturated": true,
+        "div2_saturated": true,
+        "saturated_100pct": true,
+        "dup_Op_in_y_ge_0": [],
+        "op_tot_cnt_matches_y_ge_0": true,
+        "seen_Op_prim_mass_times_WE8": "90585",
+        "exact_Op_prim_mass_times_WE8": "90585",
+        "missing_Op_prim_mass_times_WE8": "0",
+        "omega_E11_plus_over_E11_1": "806348/7",
+        "omega_E11_plus_over_E10_1": "201587",
+        "omega_10D_prim_over_E10_1": "181170",
+        "omega_10D_tot_over_E10_1": "181170",
+        "excess_E11_plus_minus_10D_over_E10_1": "20417",
+        "half_sigma_4": "20417",
+        "excess_matches_half_sigma4": true,
+        "orbits_prim": [
+          {
+            "orbit_id": "E11_M28_1",
+            "m": 14,
+            "M2": 28,
+            "k1": 0,
+            "v10_orbit": "M28_1",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "E8",
+            "W_J_order": 696729600,
+            "R_Lv_dynkin": "E8 + A1",
+            "R_Lv_weyl_order": 1393459200,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 28,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "1/2",
+              "1/28"
+            ],
+            "w_L_coords": [
+              0,
+              1
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 2786918400,
+            "O_sharp_order": 1393459200,
+            "Stab_Op_order": 1393459200,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_2",
+            "m": 14,
+            "M2": 28,
+            "k1": 0,
+            "v10_orbit": "M28_2",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "E8",
+            "W_J_order": 696729600,
+            "R_Lv_dynkin": "E8 + A1",
+            "R_Lv_weyl_order": 1393459200,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 28,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "1/2",
+              "1/28"
+            ],
+            "w_L_coords": [
+              0,
+              13
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 2786918400,
+            "O_sharp_order": 1393459200,
+            "Stab_Op_order": 1393459200,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_3",
+            "m": 14,
+            "M2": 28,
+            "k1": 0,
+            "v10_orbit": "M28_3",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "D8",
+            "W_J_order": 5160960,
+            "R_Lv_dynkin": "D8 + A1",
+            "R_Lv_weyl_order": 10321920,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 28,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "3/2",
+              "39/28"
+            ],
+            "w_L_coords": [
+              1,
+              25
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 41287680,
+            "O_sharp_order": 10321920,
+            "Stab_Op_order": 10321920,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_4",
+            "m": 14,
+            "M2": 28,
+            "k1": 0,
+            "v10_orbit": "M28_4",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "E7",
+            "W_J_order": 2903040,
+            "R_Lv_dynkin": "E7 + A1",
+            "R_Lv_weyl_order": 5806080,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 56,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "1/2",
+              "25/28"
+            ],
+            "w_L_coords": [
+              0,
+              3
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 23224320,
+            "O_sharp_order": 5806080,
+            "Stab_Op_order": 5806080,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_5",
+            "m": 14,
+            "M2": 28,
+            "k1": 0,
+            "v10_orbit": "M28_5",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "A8",
+            "W_J_order": 362880,
+            "R_Lv_dynkin": "A8 + A1",
+            "R_Lv_weyl_order": 725760,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 252,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "1/2",
+              "39/28"
+            ],
+            "w_L_coords": [
+              1,
+              3
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 1451520,
+            "O_sharp_order": 725760,
+            "Stab_Op_order": 725760,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_6",
+            "m": 14,
+            "M2": 28,
+            "k1": 0,
+            "v10_orbit": "M28_6",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "D5 + A3",
+            "W_J_order": 46080,
+            "R_Lv_dynkin": "D5 + A3 + A1",
+            "R_Lv_weyl_order": 92160,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 28,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "3/2",
+              "9/28"
+            ],
+            "w_L_coords": [
+              0,
+              19
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 368640,
+            "O_sharp_order": 92160,
+            "Stab_Op_order": 92160,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_7",
+            "m": 14,
+            "M2": 28,
+            "k1": 0,
+            "v10_orbit": "M28_7",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "D7 + A1",
+            "W_J_order": 645120,
+            "R_Lv_dynkin": "D7 + A1 + A1",
+            "R_Lv_weyl_order": 1290240,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 14,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "3/2",
+              "23/28"
+            ],
+            "w_L_coords": [
+              1,
+              19
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 5160960,
+            "O_sharp_order": 1290240,
+            "Stab_Op_order": 1290240,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_8",
+            "m": 14,
+            "M2": 28,
+            "k1": 0,
+            "v10_orbit": "M28_8",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "A8",
+            "W_J_order": 362880,
+            "R_Lv_dynkin": "A8 + A1",
+            "R_Lv_weyl_order": 725760,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 252,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "3/2",
+              "25/28"
+            ],
+            "w_L_coords": [
+              0,
+              17
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 1451520,
+            "O_sharp_order": 725760,
+            "Stab_Op_order": 725760,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_9",
+            "m": 14,
+            "M2": 28,
+            "k1": 1,
+            "v10_orbit": "M30_2",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "E7 + A1 + A1",
+            "W_J_order": 11612160,
+            "R_Lv_dynkin": "E7 + A1 + A1",
+            "R_Lv_weyl_order": 11612160,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 28,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "3/2",
+              "15/28"
+            ],
+            "w_L_coords": [
+              1,
+              13
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 46448640,
+            "O_sharp_order": 11612160,
+            "Stab_Op_order": 11612160,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_10",
+            "m": 14,
+            "M2": 28,
+            "k1": 1,
+            "v10_orbit": "M30_3",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "E8",
+            "W_J_order": 696729600,
+            "R_Lv_dynkin": "E8",
+            "R_Lv_weyl_order": 696729600,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 56,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "1/2",
+              "25/28"
+            ],
+            "w_L_coords": [
+              0,
+              17
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 2786918400,
+            "O_sharp_order": 696729600,
+            "Stab_Op_order": 696729600,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_11",
+            "m": 14,
+            "M2": 28,
+            "k1": 1,
+            "v10_orbit": "M30_4",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "E6 + A2",
+            "W_J_order": 311040,
+            "R_Lv_dynkin": "E6 + A2",
+            "R_Lv_weyl_order": 311040,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 504,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "1/2",
+              "25/28"
+            ],
+            "w_L_coords": [
+              0,
+              17
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 622080,
+            "O_sharp_order": 311040,
+            "Stab_Op_order": 311040,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_12",
+            "m": 14,
+            "M2": 28,
+            "k1": 1,
+            "v10_orbit": "M30_5",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "E7 + A1",
+            "W_J_order": 5806080,
+            "R_Lv_dynkin": "E7 + A1",
+            "R_Lv_weyl_order": 5806080,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 56,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "3/2",
+              "15/28"
+            ],
+            "w_L_coords": [
+              1,
+              1
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 23224320,
+            "O_sharp_order": 5806080,
+            "Stab_Op_order": 5806080,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_13",
+            "m": 14,
+            "M2": 28,
+            "k1": 1,
+            "v10_orbit": "M30_6",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "D6 + A1",
+            "W_J_order": 46080,
+            "R_Lv_dynkin": "D6 + A1",
+            "R_Lv_weyl_order": 46080,
+            "rkR": 7,
+            "rkM": 3,
+            "det_M": 112,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "1/2",
+              "15/28"
+            ],
+            "w_L_coords": [
+              1,
+              13
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 184320,
+            "O_sharp_order": 46080,
+            "Stab_Op_order": 46080,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 5,
+                "oddity": 4
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 3,
+                "oddity": 3
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_14",
+            "m": 14,
+            "M2": 28,
+            "k1": 1,
+            "v10_orbit": "M30_7",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "A4 + A5",
+            "W_J_order": 86400,
+            "R_Lv_dynkin": "A4 + A5",
+            "R_Lv_weyl_order": 86400,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 420,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "1/2",
+              "23/28"
+            ],
+            "w_L_coords": [
+              1,
+              23
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 172800,
+            "O_sharp_order": 86400,
+            "Stab_Op_order": 86400,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_15",
+            "m": 14,
+            "M2": 28,
+            "k1": 2,
+            "v10_orbit": "M36_10",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "D9",
+            "W_J_order": 92897280,
+            "R_Lv_dynkin": "D9",
+            "R_Lv_weyl_order": 92897280,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 14,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "1/2",
+              "9/28"
+            ],
+            "w_L_coords": [
+              0,
+              9
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 371589120,
+            "O_sharp_order": 92897280,
+            "Stab_Op_order": 92897280,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_16",
+            "m": 14,
+            "M2": 28,
+            "k1": 2,
+            "v10_orbit": "M36_6",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "D5 + A3 + A1",
+            "W_J_order": 92160,
+            "R_Lv_dynkin": "D5 + A1 + A3",
+            "R_Lv_weyl_order": 92160,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 28,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "3/2",
+              "1/28"
+            ],
+            "w_L_coords": [
+              0,
+              27
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 368640,
+            "O_sharp_order": 92160,
+            "Stab_Op_order": 92160,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_17",
+            "m": 14,
+            "M2": 28,
+            "k1": 2,
+            "v10_orbit": "M36_7",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "D7 + A1",
+            "W_J_order": 645120,
+            "R_Lv_dynkin": "D7 + A1",
+            "R_Lv_weyl_order": 645120,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 112,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "1/2",
+              "15/28"
+            ],
+            "w_L_coords": [
+              1,
+              13
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 2580480,
+            "O_sharp_order": 645120,
+            "Stab_Op_order": 645120,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_18",
+            "m": 14,
+            "M2": 28,
+            "k1": 2,
+            "v10_orbit": "M36_8",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "E6 + A2",
+            "W_J_order": 311040,
+            "R_Lv_dynkin": "E6 + A2",
+            "R_Lv_weyl_order": 311040,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 504,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "3/2",
+              "23/28"
+            ],
+            "w_L_coords": [
+              1,
+              23
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 622080,
+            "O_sharp_order": 311040,
+            "Stab_Op_order": 311040,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_19",
+            "m": 14,
+            "M2": 28,
+            "k1": 2,
+            "v10_orbit": "M36_9",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "A1 + A6 + A1",
+            "W_J_order": 20160,
+            "R_Lv_dynkin": "A6 + A1 + A1",
+            "R_Lv_weyl_order": 20160,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 392,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "1/2",
+              "23/28"
+            ],
+            "w_L_coords": [
+              1,
+              9
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 80640,
+            "O_sharp_order": 20160,
+            "Stab_Op_order": 20160,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_20",
+            "m": 14,
+            "M2": 28,
+            "k1": 3,
+            "v10_orbit": "M46_10",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "A5 + A4",
+            "W_J_order": 86400,
+            "R_Lv_dynkin": "A5 + A4",
+            "R_Lv_weyl_order": 86400,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 420,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "1/2",
+              "23/28"
+            ],
+            "w_L_coords": [
+              1,
+              9
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 172800,
+            "O_sharp_order": 86400,
+            "Stab_Op_order": 86400,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M28_21",
+            "m": 14,
+            "M2": 28,
+            "k1": 3,
+            "v10_orbit": "M46_11",
+            "div_v": 1,
+            "det_Lv": 56,
+            "W_J_dynkin": "D6 + A3",
+            "W_J_order": 552960,
+            "R_Lv_dynkin": "D6 + A3",
+            "R_Lv_weyl_order": 552960,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 14,
+            "D_inv_factors": [
+              2,
+              28
+            ],
+            "D_q_gens": [
+              "1/2",
+              "23/28"
+            ],
+            "w_L_coords": [
+              1,
+              9
+            ],
+            "glue_order": 28,
+            "O_Lv_order": 2211840,
+            "O_sharp_order": 552960,
+            "Stab_Op_order": 552960,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 7
+              },
+              "2": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          }
+        ],
+        "orbits_nonprim": []
+      },
+      {
+        "m": 15,
+        "M2": 30,
+        "k11_y_ge_0_total": 22,
+        "k11_y_ge_0_k0": 7,
+        "k11_y_ge_0_kpos": 15,
+        "k11_by_k1": {
+          "0": 7,
+          "1": 8,
+          "2": 4,
+          "3": 3
+        },
+        "prim_orbits_y_ge_0": 22,
+        "nonprim_orbits_y_ge_0": 0,
+        "div1_classes": 13,
+        "div2_classes": 3,
+        "h_2d_genus": 1,
+        "mass_2d_genus": "1/4",
+        "forms_2d_genus": [
+          {
+            "G": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                30
+              ]
+            ],
+            "aut": 4
+          }
+        ],
+        "O_D_div1": 4,
+        "O_D_div2": 4,
+        "div1_saturated": true,
+        "div2_saturated": true,
+        "saturated_100pct": true,
+        "dup_Op_in_y_ge_0": [],
+        "op_tot_cnt_matches_y_ge_0": true,
+        "seen_Op_prim_mass_times_WE8": "123256",
+        "exact_Op_prim_mass_times_WE8": "123256",
+        "missing_Op_prim_mass_times_WE8": "0",
+        "omega_E11_plus_over_E11_1": "1088712/7",
+        "omega_E11_plus_over_E10_1": "272178",
+        "omega_10D_prim_over_E10_1": "246512",
+        "omega_10D_tot_over_E10_1": "246512",
+        "excess_E11_plus_minus_10D_over_E10_1": "25666",
+        "half_sigma_4": "25666",
+        "excess_matches_half_sigma4": true,
+        "orbits_prim": [
+          {
+            "orbit_id": "E11_M30_1",
+            "m": 15,
+            "M2": 30,
+            "k1": 0,
+            "v10_orbit": "M30_1",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "E8",
+            "W_J_order": 696729600,
+            "R_Lv_dynkin": "E8 + A1",
+            "R_Lv_weyl_order": 1393459200,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 30,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "1/2",
+              "1/30"
+            ],
+            "w_L_coords": [
+              0,
+              1
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 2786918400,
+            "O_sharp_order": 1393459200,
+            "Stab_Op_order": 1393459200,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_2",
+            "m": 15,
+            "M2": 30,
+            "k1": 0,
+            "v10_orbit": "M30_2",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "E7 + A1",
+            "W_J_order": 5806080,
+            "R_Lv_dynkin": "E7 + A1 + A1",
+            "R_Lv_weyl_order": 11612160,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 30,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "1/2",
+              "1/30"
+            ],
+            "w_L_coords": [
+              0,
+              29
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 23224320,
+            "O_sharp_order": 11612160,
+            "Stab_Op_order": 11612160,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_3",
+            "m": 15,
+            "M2": 30,
+            "k1": 0,
+            "v10_orbit": "M30_3",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "E8",
+            "W_J_order": 696729600,
+            "R_Lv_dynkin": "E8 + A1",
+            "R_Lv_weyl_order": 1393459200,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 30,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "1/2",
+              "1/30"
+            ],
+            "w_L_coords": [
+              0,
+              11
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 2786918400,
+            "O_sharp_order": 1393459200,
+            "Stab_Op_order": 1393459200,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_4",
+            "m": 15,
+            "M2": 30,
+            "k1": 0,
+            "v10_orbit": "M30_4",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "E6 + A2",
+            "W_J_order": 311040,
+            "R_Lv_dynkin": "E6 + A2 + A1",
+            "R_Lv_weyl_order": 622080,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 30,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "0",
+              "49/30"
+            ],
+            "w_L_coords": [
+              0,
+              23
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 2488320,
+            "O_sharp_order": 622080,
+            "Stab_Op_order": 622080,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_5",
+            "m": 15,
+            "M2": 30,
+            "k1": 0,
+            "v10_orbit": "M30_5",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "E7 + A1",
+            "W_J_order": 5806080,
+            "R_Lv_dynkin": "E7 + A1 + A1",
+            "R_Lv_weyl_order": 11612160,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 30,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "0",
+              "49/30"
+            ],
+            "w_L_coords": [
+              0,
+              23
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 23224320,
+            "O_sharp_order": 11612160,
+            "Stab_Op_order": 11612160,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_6",
+            "m": 15,
+            "M2": 30,
+            "k1": 0,
+            "v10_orbit": "M30_6",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "D6 + A1",
+            "W_J_order": 46080,
+            "R_Lv_dynkin": "D6 + A1 + A1",
+            "R_Lv_weyl_order": 92160,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 60,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "0",
+              "1/30"
+            ],
+            "w_L_coords": [
+              0,
+              19
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 368640,
+            "O_sharp_order": 92160,
+            "Stab_Op_order": 92160,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 5,
+                "oddity": 4
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 3,
+                "oddity": 4
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_7",
+            "m": 15,
+            "M2": 30,
+            "k1": 0,
+            "v10_orbit": "M30_7",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "A4 + A5",
+            "W_J_order": 86400,
+            "R_Lv_dynkin": "A4 + A5 + A1",
+            "R_Lv_weyl_order": 172800,
+            "rkR": 10,
+            "rkM": 0,
+            "det_M": 1,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "1/2",
+              "49/30"
+            ],
+            "w_L_coords": [
+              0,
+              7
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 691200,
+            "O_sharp_order": 172800,
+            "Stab_Op_order": 172800,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_8",
+            "m": 15,
+            "M2": 30,
+            "k1": 1,
+            "v10_orbit": "M32_2",
+            "div_v": 2,
+            "det_Lv": 15,
+            "W_J_dynkin": "E8 + A1",
+            "W_J_order": 1393459200,
+            "R_Lv_dynkin": "E8 + A1",
+            "R_Lv_weyl_order": 1393459200,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 30,
+            "D_inv_factors": [
+              15
+            ],
+            "D_q_gens": [
+              "8/15"
+            ],
+            "w_L_coords": [
+              2
+            ],
+            "glue_order": 15,
+            "O_Lv_order": 2786918400,
+            "O_sharp_order": 1393459200,
+            "Stab_Op_order": 1393459200,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 10,
+                "type": "II",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_9",
+            "m": 15,
+            "M2": 30,
+            "k1": 1,
+            "v10_orbit": "M32_3",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "D8 + A1",
+            "W_J_order": 10321920,
+            "R_Lv_dynkin": "D8 + A1",
+            "R_Lv_weyl_order": 10321920,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 30,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "3/2",
+              "19/30"
+            ],
+            "w_L_coords": [
+              1,
+              22
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 20643840,
+            "O_sharp_order": 10321920,
+            "Stab_Op_order": 10321920,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_10",
+            "m": 15,
+            "M2": 30,
+            "k1": 1,
+            "v10_orbit": "M32_4",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "D7",
+            "W_J_order": 322560,
+            "R_Lv_dynkin": "D7",
+            "R_Lv_weyl_order": 322560,
+            "rkR": 7,
+            "rkM": 3,
+            "det_M": 240,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "0",
+              "1/30"
+            ],
+            "w_L_coords": [
+              0,
+              19
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 1290240,
+            "O_sharp_order": 322560,
+            "Stab_Op_order": 322560,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_11",
+            "m": 15,
+            "M2": 30,
+            "k1": 1,
+            "v10_orbit": "M32_5",
+            "div_v": 2,
+            "det_Lv": 15,
+            "W_J_dynkin": "E8 + A1",
+            "W_J_order": 1393459200,
+            "R_Lv_dynkin": "E8 + A1",
+            "R_Lv_weyl_order": 1393459200,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 30,
+            "D_inv_factors": [
+              15
+            ],
+            "D_q_gens": [
+              "2/15"
+            ],
+            "w_L_coords": [
+              14
+            ],
+            "glue_order": 15,
+            "O_Lv_order": 2786918400,
+            "O_sharp_order": 1393459200,
+            "Stab_Op_order": 1393459200,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 10,
+                "type": "II",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_12",
+            "m": 15,
+            "M2": 30,
+            "k1": 1,
+            "v10_orbit": "M32_6",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "E7 + A1",
+            "W_J_order": 5806080,
+            "R_Lv_dynkin": "E7 + A1",
+            "R_Lv_weyl_order": 5806080,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 60,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "1/2",
+              "8/15"
+            ],
+            "w_L_coords": [
+              1,
+              19
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 11612160,
+            "O_sharp_order": 5806080,
+            "Stab_Op_order": 5806080,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_13",
+            "m": 15,
+            "M2": 30,
+            "k1": 1,
+            "v10_orbit": "M32_7",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "A7",
+            "W_J_order": 40320,
+            "R_Lv_dynkin": "A7",
+            "R_Lv_weyl_order": 40320,
+            "rkR": 7,
+            "rkM": 3,
+            "det_M": 480,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "0",
+              "19/30"
+            ],
+            "w_L_coords": [
+              1,
+              13
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 80640,
+            "O_sharp_order": 40320,
+            "Stab_Op_order": 40320,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_14",
+            "m": 15,
+            "M2": 30,
+            "k1": 1,
+            "v10_orbit": "M32_8",
+            "div_v": 2,
+            "det_Lv": 15,
+            "W_J_dynkin": "D8",
+            "W_J_order": 5160960,
+            "R_Lv_dynkin": "D8",
+            "R_Lv_weyl_order": 5160960,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 60,
+            "D_inv_factors": [
+              15
+            ],
+            "D_q_gens": [
+              "8/15"
+            ],
+            "w_L_coords": [
+              2
+            ],
+            "glue_order": 15,
+            "O_Lv_order": 20643840,
+            "O_sharp_order": 5160960,
+            "Stab_Op_order": 5160960,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 10,
+                "type": "II",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_15",
+            "m": 15,
+            "M2": 30,
+            "k1": 1,
+            "v10_orbit": "M32_9",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "D5 + A3",
+            "W_J_order": 46080,
+            "R_Lv_dynkin": "D5 + A3",
+            "R_Lv_weyl_order": 46080,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 240,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "0",
+              "31/30"
+            ],
+            "w_L_coords": [
+              1,
+              1
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 184320,
+            "O_sharp_order": 46080,
+            "Stab_Op_order": 46080,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_16",
+            "m": 15,
+            "M2": 30,
+            "k1": 2,
+            "v10_orbit": "M38_4",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "E7 + A1",
+            "W_J_order": 5806080,
+            "R_Lv_dynkin": "E7 + A1",
+            "R_Lv_weyl_order": 5806080,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 60,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "0",
+              "19/30"
+            ],
+            "w_L_coords": [
+              1,
+              7
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 11612160,
+            "O_sharp_order": 5806080,
+            "Stab_Op_order": 5806080,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 5,
+                "oddity": 4
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 3,
+                "oddity": 4
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_17",
+            "m": 15,
+            "M2": 30,
+            "k1": 2,
+            "v10_orbit": "M38_5",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "D6 + A1 + A1",
+            "W_J_order": 92160,
+            "R_Lv_dynkin": "D6 + A1 + A1",
+            "R_Lv_weyl_order": 92160,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 60,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "3/2",
+              "31/30"
+            ],
+            "w_L_coords": [
+              1,
+              16
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 368640,
+            "O_sharp_order": 92160,
+            "Stab_Op_order": 92160,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 5,
+                "oddity": 4
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 3,
+                "oddity": 4
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_18",
+            "m": 15,
+            "M2": 30,
+            "k1": 2,
+            "v10_orbit": "M38_6",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "D5 + A2 + A1",
+            "W_J_order": 23040,
+            "R_Lv_dynkin": "D5 + A1 + A2",
+            "R_Lv_weyl_order": 23040,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 360,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "1/2",
+              "8/15"
+            ],
+            "w_L_coords": [
+              1,
+              1
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 92160,
+            "O_sharp_order": 23040,
+            "Stab_Op_order": 23040,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_19",
+            "m": 15,
+            "M2": 30,
+            "k1": 2,
+            "v10_orbit": "M38_7",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "A7",
+            "W_J_order": 40320,
+            "R_Lv_dynkin": "A7",
+            "R_Lv_weyl_order": 40320,
+            "rkR": 7,
+            "rkM": 3,
+            "det_M": 480,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "3/2",
+              "19/30"
+            ],
+            "w_L_coords": [
+              1,
+              2
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 80640,
+            "O_sharp_order": 40320,
+            "Stab_Op_order": 40320,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_20",
+            "m": 15,
+            "M2": 30,
+            "k1": 3,
+            "v10_orbit": "M48_13",
+            "div_v": 2,
+            "det_Lv": 15,
+            "W_J_dynkin": "E6 + A4",
+            "W_J_order": 6220800,
+            "R_Lv_dynkin": "E6 + A4",
+            "R_Lv_weyl_order": 6220800,
+            "rkR": 10,
+            "rkM": 0,
+            "det_M": 1,
+            "D_inv_factors": [
+              15
+            ],
+            "D_q_gens": [
+              "8/15"
+            ],
+            "w_L_coords": [
+              7
+            ],
+            "glue_order": 15,
+            "O_Lv_order": 24883200,
+            "O_sharp_order": 6220800,
+            "Stab_Op_order": 6220800,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 10,
+                "type": "II",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_21",
+            "m": 15,
+            "M2": 30,
+            "k1": 3,
+            "v10_orbit": "M48_14",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "A1 + A5 + A3",
+            "W_J_order": 34560,
+            "R_Lv_dynkin": "A5 + A1 + A3",
+            "R_Lv_weyl_order": 34560,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 20,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "3/2",
+              "31/30"
+            ],
+            "w_L_coords": [
+              1,
+              14
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 138240,
+            "O_sharp_order": 34560,
+            "Stab_Op_order": 34560,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M30_22",
+            "m": 15,
+            "M2": 30,
+            "k1": 3,
+            "v10_orbit": "M48_15",
+            "div_v": 1,
+            "det_Lv": 60,
+            "W_J_dynkin": "D8 + A1",
+            "W_J_order": 10321920,
+            "R_Lv_dynkin": "D8 + A1",
+            "R_Lv_weyl_order": 10321920,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 30,
+            "D_inv_factors": [
+              2,
+              30
+            ],
+            "D_q_gens": [
+              "0",
+              "1/30"
+            ],
+            "w_L_coords": [
+              0,
+              11
+            ],
+            "glue_order": 30,
+            "O_Lv_order": 20643840,
+            "O_sharp_order": 10321920,
+            "Stab_Op_order": 10321920,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 2,
+                "type": "I",
+                "det_mod8": 7,
+                "oddity": 0
+              }
+            }
+          }
+        ],
+        "orbits_nonprim": []
+      },
+      {
+        "m": 16,
+        "M2": 32,
+        "k11_y_ge_0_total": 27,
+        "k11_y_ge_0_k0": 9,
+        "k11_y_ge_0_kpos": 18,
+        "k11_by_k1": {
+          "0": 9,
+          "1": 7,
+          "2": 8,
+          "3": 2,
+          "4": 1
+        },
+        "prim_orbits_y_ge_0": 21,
+        "nonprim_orbits_y_ge_0": 6,
+        "div1_classes": 13,
+        "div2_classes": 0,
+        "h_2d_genus": 1,
+        "mass_2d_genus": "1/4",
+        "forms_2d_genus": [
+          {
+            "G": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                32
+              ]
+            ],
+            "aut": 4
+          }
+        ],
+        "O_D_div1": 4,
+        "O_D_div2": 0,
+        "div1_saturated": true,
+        "div2_saturated": true,
+        "saturated_100pct": true,
+        "dup_Op_in_y_ge_0": [],
+        "op_tot_cnt_matches_y_ge_0": true,
+        "seen_Op_prim_mass_times_WE8": "163840",
+        "exact_Op_prim_mass_times_WE8": "163840",
+        "missing_Op_prim_mass_times_WE8": "0",
+        "omega_E11_plus_over_E11_1": "207585",
+        "omega_E11_plus_over_E10_1": "1453095/4",
+        "omega_10D_prim_over_E10_1": "327680",
+        "omega_10D_tot_over_E10_1": "1313285/4",
+        "excess_E11_plus_minus_10D_over_E10_1": "69905/2",
+        "half_sigma_4": "69905/2",
+        "excess_matches_half_sigma4": true,
+        "orbits_prim": [
+          {
+            "orbit_id": "E11_M32_1",
+            "m": 16,
+            "M2": 32,
+            "k1": 0,
+            "v10_orbit": "M32_1",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "E8",
+            "W_J_order": 696729600,
+            "R_Lv_dynkin": "E8 + A1",
+            "R_Lv_weyl_order": 1393459200,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 32,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "1/32"
+            ],
+            "w_L_coords": [
+              0,
+              1
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 2786918400,
+            "O_sharp_order": 1393459200,
+            "Stab_Op_order": 1393459200,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_3",
+            "m": 16,
+            "M2": 32,
+            "k1": 0,
+            "v10_orbit": "M32_3",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "D8",
+            "W_J_order": 5160960,
+            "R_Lv_dynkin": "D8 + A1",
+            "R_Lv_weyl_order": 10321920,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 32,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "49/32"
+            ],
+            "w_L_coords": [
+              0,
+              23
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 20643840,
+            "O_sharp_order": 10321920,
+            "Stab_Op_order": 10321920,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_4",
+            "m": 16,
+            "M2": 32,
+            "k1": 0,
+            "v10_orbit": "M32_4",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "D7",
+            "W_J_order": 322560,
+            "R_Lv_dynkin": "D7 + A1",
+            "R_Lv_weyl_order": 645120,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 128,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "9/32"
+            ],
+            "w_L_coords": [
+              1,
+              29
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 1290240,
+            "O_sharp_order": 645120,
+            "Stab_Op_order": 645120,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_6",
+            "m": 16,
+            "M2": 32,
+            "k1": 0,
+            "v10_orbit": "M32_6",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "E7 + A1",
+            "W_J_order": 5806080,
+            "R_Lv_dynkin": "E7 + A1 + A1",
+            "R_Lv_weyl_order": 11612160,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 32,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "17/32"
+            ],
+            "w_L_coords": [
+              0,
+              25
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 23224320,
+            "O_sharp_order": 11612160,
+            "Stab_Op_order": 11612160,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_7",
+            "m": 16,
+            "M2": 32,
+            "k1": 0,
+            "v10_orbit": "M32_7",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "A7",
+            "W_J_order": 40320,
+            "R_Lv_dynkin": "A7 + A1",
+            "R_Lv_weyl_order": 80640,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 256,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "25/32"
+            ],
+            "w_L_coords": [
+              0,
+              13
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 161280,
+            "O_sharp_order": 80640,
+            "Stab_Op_order": 80640,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_9",
+            "m": 16,
+            "M2": 32,
+            "k1": 0,
+            "v10_orbit": "M32_9",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "D5 + A3",
+            "W_J_order": 46080,
+            "R_Lv_dynkin": "D5 + A3 + A1",
+            "R_Lv_weyl_order": 92160,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 32,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "25/32"
+            ],
+            "w_L_coords": [
+              0,
+              19
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 184320,
+            "O_sharp_order": 92160,
+            "Stab_Op_order": 92160,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 2,
+            "index_StabOp_over_WJ": 2,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_10",
+            "m": 16,
+            "M2": 32,
+            "k1": 1,
+            "v10_orbit": "M34_2",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "E7 + A1 + A1",
+            "W_J_order": 11612160,
+            "R_Lv_dynkin": "E7 + A1 + A1",
+            "R_Lv_weyl_order": 11612160,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 32,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "17/32"
+            ],
+            "w_L_coords": [
+              1,
+              31
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 23224320,
+            "O_sharp_order": 11612160,
+            "Stab_Op_order": 11612160,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 5,
+                "oddity": 4
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 5,
+                "oddity": 5
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_11",
+            "m": 16,
+            "M2": 32,
+            "k1": 1,
+            "v10_orbit": "M34_3",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "E7",
+            "W_J_order": 2903040,
+            "R_Lv_dynkin": "E7",
+            "R_Lv_weyl_order": 2903040,
+            "rkR": 7,
+            "rkM": 3,
+            "det_M": 128,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "9/32"
+            ],
+            "w_L_coords": [
+              1,
+              3
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 11612160,
+            "O_sharp_order": 2903040,
+            "Stab_Op_order": 2903040,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_12",
+            "m": 16,
+            "M2": 32,
+            "k1": 1,
+            "v10_orbit": "M34_4",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "A8",
+            "W_J_order": 362880,
+            "R_Lv_dynkin": "A8",
+            "R_Lv_weyl_order": 362880,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 576,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "57/32"
+            ],
+            "w_L_coords": [
+              0,
+              29
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 725760,
+            "O_sharp_order": 362880,
+            "Stab_Op_order": 362880,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_13",
+            "m": 16,
+            "M2": 32,
+            "k1": 1,
+            "v10_orbit": "M34_5",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "E6 + A1",
+            "W_J_order": 103680,
+            "R_Lv_dynkin": "E6 + A1",
+            "R_Lv_weyl_order": 103680,
+            "rkR": 7,
+            "rkM": 3,
+            "det_M": 384,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "49/32"
+            ],
+            "w_L_coords": [
+              1,
+              1
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 414720,
+            "O_sharp_order": 103680,
+            "Stab_Op_order": 103680,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 5,
+                "oddity": 4
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 5,
+                "oddity": 5
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_14",
+            "m": 16,
+            "M2": 32,
+            "k1": 1,
+            "v10_orbit": "M34_6",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "A1 + A7",
+            "W_J_order": 80640,
+            "R_Lv_dynkin": "A7 + A1",
+            "R_Lv_weyl_order": 80640,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 256,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "49/32"
+            ],
+            "w_L_coords": [
+              1,
+              1
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 161280,
+            "O_sharp_order": 80640,
+            "Stab_Op_order": 80640,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_15",
+            "m": 16,
+            "M2": 32,
+            "k1": 1,
+            "v10_orbit": "M34_7",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "A6 + A2",
+            "W_J_order": 30240,
+            "R_Lv_dynkin": "A6 + A2",
+            "R_Lv_weyl_order": 30240,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 1344,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "49/32"
+            ],
+            "w_L_coords": [
+              1,
+              1
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 60480,
+            "O_sharp_order": 30240,
+            "Stab_Op_order": 30240,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_16",
+            "m": 16,
+            "M2": 32,
+            "k1": 1,
+            "v10_orbit": "M34_8",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "D7 + A1",
+            "W_J_order": 645120,
+            "R_Lv_dynkin": "D7 + A1",
+            "R_Lv_weyl_order": 645120,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 128,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "57/32"
+            ],
+            "w_L_coords": [
+              1,
+              5
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 1290240,
+            "O_sharp_order": 645120,
+            "Stab_Op_order": 645120,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_17",
+            "m": 16,
+            "M2": 32,
+            "k1": 2,
+            "v10_orbit": "M40_10",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "A4 + A4",
+            "W_J_order": 14400,
+            "R_Lv_dynkin": "A4 + A4",
+            "R_Lv_weyl_order": 14400,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 1600,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "25/32"
+            ],
+            "w_L_coords": [
+              1,
+              27
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 57600,
+            "O_sharp_order": 14400,
+            "Stab_Op_order": 14400,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_18",
+            "m": 16,
+            "M2": 32,
+            "k1": 2,
+            "v10_orbit": "M40_11",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "D6 + A1",
+            "W_J_order": 46080,
+            "R_Lv_dynkin": "D6 + A1",
+            "R_Lv_weyl_order": 46080,
+            "rkR": 7,
+            "rkM": 3,
+            "det_M": 128,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "25/32"
+            ],
+            "w_L_coords": [
+              1,
+              21
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 184320,
+            "O_sharp_order": 46080,
+            "Stab_Op_order": 46080,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_20",
+            "m": 16,
+            "M2": 32,
+            "k1": 2,
+            "v10_orbit": "M40_13",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "A8",
+            "W_J_order": 362880,
+            "R_Lv_dynkin": "A8",
+            "R_Lv_weyl_order": 362880,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 576,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "25/32"
+            ],
+            "w_L_coords": [
+              1,
+              27
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 725760,
+            "O_sharp_order": 362880,
+            "Stab_Op_order": 362880,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_21",
+            "m": 16,
+            "M2": 32,
+            "k1": 2,
+            "v10_orbit": "M40_6",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "E8 + A1",
+            "W_J_order": 1393459200,
+            "R_Lv_dynkin": "E8 + A1",
+            "R_Lv_weyl_order": 1393459200,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 32,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "1/32"
+            ],
+            "w_L_coords": [
+              1,
+              25
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 2786918400,
+            "O_sharp_order": 1393459200,
+            "Stab_Op_order": 1393459200,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_23",
+            "m": 16,
+            "M2": 32,
+            "k1": 2,
+            "v10_orbit": "M40_8",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "A7 + A1",
+            "W_J_order": 80640,
+            "R_Lv_dynkin": "A7 + A1",
+            "R_Lv_weyl_order": 80640,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 64,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "49/32"
+            ],
+            "w_L_coords": [
+              1,
+              15
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 322560,
+            "O_sharp_order": 80640,
+            "Stab_Op_order": 80640,
+            "Im_O_D_order": 4,
+            "glue_orbit_size": 4,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_24",
+            "m": 16,
+            "M2": 32,
+            "k1": 2,
+            "v10_orbit": "M40_9",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "D8 + A1",
+            "W_J_order": 10321920,
+            "R_Lv_dynkin": "D8 + A1",
+            "R_Lv_weyl_order": 10321920,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 32,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "33/32"
+            ],
+            "w_L_coords": [
+              1,
+              9
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 20643840,
+            "O_sharp_order": 10321920,
+            "Stab_Op_order": 10321920,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_25",
+            "m": 16,
+            "M2": 32,
+            "k1": 3,
+            "v10_orbit": "M50_10",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "A6 + A2",
+            "W_J_order": 30240,
+            "R_Lv_dynkin": "A6 + A2",
+            "R_Lv_weyl_order": 30240,
+            "rkR": 8,
+            "rkM": 2,
+            "det_M": 1344,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "49/32"
+            ],
+            "w_L_coords": [
+              0,
+              9
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 60480,
+            "O_sharp_order": 30240,
+            "Stab_Op_order": 30240,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 5,
+                "oddity": 4
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 5,
+                "oddity": 5
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          },
+          {
+            "orbit_id": "E11_M32_26",
+            "m": 16,
+            "M2": 32,
+            "k1": 3,
+            "v10_orbit": "M50_9",
+            "div_v": 1,
+            "det_Lv": 64,
+            "W_J_dynkin": "D5 + A1 + A3",
+            "W_J_order": 92160,
+            "R_Lv_dynkin": "D5 + A3 + A1",
+            "R_Lv_weyl_order": 92160,
+            "rkR": 9,
+            "rkM": 1,
+            "det_M": 32,
+            "D_inv_factors": [
+              2,
+              32
+            ],
+            "D_q_gens": [
+              "1/2",
+              "25/32"
+            ],
+            "w_L_coords": [
+              1,
+              11
+            ],
+            "glue_order": 32,
+            "O_Lv_order": 184320,
+            "O_sharp_order": 92160,
+            "Stab_Op_order": 92160,
+            "Im_O_D_order": 2,
+            "glue_orbit_size": 2,
+            "index_Osharp_over_WJ": 1,
+            "index_StabOp_over_WJ": 1,
+            "jordan_2": {
+              "0": {
+                "rank": 8,
+                "type": "II",
+                "det_mod8": 1,
+                "oddity": 0
+              },
+              "1": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              },
+              "5": {
+                "rank": 1,
+                "type": "I",
+                "det_mod8": 1,
+                "oddity": 1
+              }
+            }
+          }
+        ],
+        "orbits_nonprim": [
+          {
+            "orbit_id": "E11_M32_2",
+            "gcd": 2,
+            "div_v": 2,
+            "k1": 0,
+            "W_J_dynkin": "E8",
+            "W_J_order": 696729600
+          },
+          {
+            "orbit_id": "E11_M32_5",
+            "gcd": 4,
+            "div_v": 4,
+            "k1": 0,
+            "W_J_dynkin": "E8 + A1",
+            "W_J_order": 1393459200
+          },
+          {
+            "orbit_id": "E11_M32_8",
+            "gcd": 2,
+            "div_v": 2,
+            "k1": 0,
+            "W_J_dynkin": "D8",
+            "W_J_order": 5160960
+          },
+          {
+            "orbit_id": "E11_M32_19",
+            "gcd": 2,
+            "div_v": 2,
+            "k1": 2,
+            "W_J_dynkin": "A9",
+            "W_J_order": 3628800
+          },
+          {
+            "orbit_id": "E11_M32_22",
+            "gcd": 2,
+            "div_v": 2,
+            "k1": 2,
+            "W_J_dynkin": "E7 + A1 + A1",
+            "W_J_order": 11612160
+          },
+          {
+            "orbit_id": "E11_M32_27",
+            "gcd": 4,
+            "div_v": 4,
+            "k1": 4,
+            "W_J_dynkin": "D10",
+            "W_J_order": 1857945600
+          }
+        ]
+      }
+    ]
+  }
+}

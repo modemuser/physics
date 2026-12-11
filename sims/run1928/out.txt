@@ -1,0 +1,268 @@
+run 1928. E8 roots 240 ; class sizes {(14, 16): 60, (16, 14): 60, (15, 15): 52, (18, 12): 50, (10, 20): 6, (24, 6): 10, (0, 30): 2}
+
+== base rates over all 28680 unordered root pairs: pooled E=40: 600 E=20: 15 either: 615 fraction 0.021443514644351465
+   among 8128 pairs of the 128 matter roots: E in {20,40}: 118 fraction 0.014517716535433071
+
+== (1) READING B (old labels): every kind with a mass pair, every copy, every colour pairing
+columns: pair | roots | ip(L,R) | L+R root? (class of joiner h=-(L+R) cls, in Higgs-12 / Higgs-24) | L-R root? | pooled (E,Q) of 60 | aw | u=w-a | N=a/w | signed g_L+g_R (E0,Q,sq) | g_L-g_R
+ e1[(24, 6)]+e^c1[(16, 14)] | col_w (0, 0),(0, 0) | ip 0 | no-sum-root | diffroot no | (40, 20) | aw 2/9 | u -1/3 | N 2 | sum(12, 18, 24) | diff(14, 16, 16)
+ e2[(15, 15)]+e^c2[(15, 15)] | col_w (0, 0),(0, 0) | ip 0 | no-sum-root | diffroot no | (30, 30) | aw 1/4 | u 0 | N 1 | sum(7, 23, 44) | diff(14, 16, 16)
+ e3[(18, 12)]+e^c3[(18, 12)] | col_w (0, 0),(0, 0) | ip 0 | no-sum-root | diffroot no | (36, 24) | aw 6/25 | u -1/5 | N 3/2 | sum(10, 20, 32) | diff(14, 16, 16)
+ e4[(15, 15)]+e^c4[(15, 15)] | col_w (0, 0),(0, 0) | ip 0 | no-sum-root | diffroot no | (30, 30) | aw 1/4 | u 0 | N 1 | sum(7, 23, 44) | diff(14, 16, 16)
+ nu1[(15, 15)]+nu^c1[(14, 16)] | col_w (0, 0),(0, 0) | ip 0 | no-sum-root | diffroot no | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(7, 23, 44) | diff(12, 18, 24)
+ nu2[(16, 14)]+nu^c2[(16, 14)] | col_w (0, 0),(0, 0) | ip 0 | no-sum-root | diffroot no | (32, 28) | aw 56/225 | u -1/15 | N 8/7 | sum(10, 20, 32) | diff(12, 18, 24)
+ nu3[(14, 16)]+nu^c3[(15, 15)] | col_w (0, 0),(0, 0) | ip 0 | no-sum-root | diffroot no | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(7, 23, 44) | diff(12, 18, 24)
+ nu4[(18, 12)]+nu^c4[(18, 12)] | col_w (0, 0),(0, 0) | ip 0 | no-sum-root | diffroot no | (36, 24) | aw 6/25 | u -1/5 | N 3/2 | sum(12, 18, 24) | diff(12, 18, 24)
+ u1[(14, 16)]+u^c1[(15, 15)] | col_w (0, -1),(-1, 0) | ip 1 | no-sum-root | diffroot yes (18, 12) | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(9, 21, 56) | diff(18, 12, 12)
+ u1[(14, 16)]+u^c1[(15, 15)] | col_w (0, -1),(1, -1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(8, 22, 54) | diff(16, 14, 14)
+ u1[(14, 16)]+u^c1[(14, 16)] | col_w (0, -1),(0, 1) | ip 0 | no-sum-root | diffroot no | (28, 32) | aw 56/225 | u 1/15 | N 7/8 | sum(7, 23, 44) | diff(10, 20, 32)
+ u1[(14, 16)]+u^c1[(15, 15)] | col_w (-1, 1),(-1, 0) | ip 1 | no-sum-root | diffroot yes (24, 6) | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(12, 18, 62) | diff(24, 6, 6)
+ u1[(14, 16)]+u^c1[(15, 15)] | col_w (-1, 1),(1, -1) | ip 0 | no-sum-root | diffroot no | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(7, 23, 44) | diff(12, 18, 24)
+ u1[(14, 16)]+u^c1[(14, 16)] | col_w (-1, 1),(0, 1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (28, 32) | aw 56/225 | u 1/15 | N 7/8 | sum(8, 22, 62) | diff(16, 14, 14)
+ u1[(15, 15)]+u^c1[(15, 15)] | col_w (1, 0),(-1, 0) | ip 0 | no-sum-root | diffroot no | (30, 30) | aw 1/4 | u 0 | N 1 | sum(7, 23, 44) | diff(14, 16, 16)
+ u1[(15, 15)]+u^c1[(15, 15)] | col_w (1, 0),(1, -1) | ip 1 | no-sum-root | diffroot yes (24, 6) | (30, 30) | aw 1/4 | u 0 | N 1 | sum(12, 18, 54) | diff(24, 6, 6)
+ u1[(15, 15)]+u^c1[(14, 16)] | col_w (1, 0),(0, 1) | ip 1 | no-sum-root | diffroot yes (18, 12) | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(9, 21, 56) | diff(18, 12, 12)
+ u2[(18, 12)]+u^c2[(18, 12)] | col_w (0, -1),(-1, 0) | ip 1 | no-sum-root | diffroot yes (18, 12) | (36, 24) | aw 6/25 | u -1/5 | N 3/2 | sum(12, 18, 36) | diff(18, 12, 12)
+ u2[(18, 12)]+u^c2[(16, 14)] | col_w (0, -1),(1, -1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (34, 26) | aw 221/900 | u -2/15 | N 17/13 | sum(10, 20, 38) | diff(16, 14, 14)
+ u2[(18, 12)]+u^c2[(10, 20)] | col_w (0, -1),(0, 1) | ip 0 | no-sum-root | diffroot no | (28, 32) | aw 56/225 | u 1/15 | N 7/8 | sum(10, 20, 32) | diff(10, 20, 32)
+ u2[(16, 14)]+u^c2[(18, 12)] | col_w (-1, 1),(-1, 0) | ip 1 | no-sum-root | diffroot yes (24, 6) | (34, 26) | aw 221/900 | u -2/15 | N 17/13 | sum(14, 16, 46) | diff(24, 6, 6)
+ u2[(16, 14)]+u^c2[(16, 14)] | col_w (-1, 1),(1, -1) | ip 0 | no-sum-root | diffroot no | (32, 28) | aw 56/225 | u -1/15 | N 8/7 | sum(10, 20, 32) | diff(12, 18, 24)
+ u2[(16, 14)]+u^c2[(10, 20)] | col_w (-1, 1),(0, 1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (26, 34) | aw 221/900 | u 2/15 | N 13/17 | sum(6, 24, 54) | diff(16, 14, 14)
+ u2[(18, 12)]+u^c2[(18, 12)] | col_w (1, 0),(-1, 0) | ip 0 | no-sum-root | diffroot no | (36, 24) | aw 6/25 | u -1/5 | N 3/2 | sum(10, 20, 32) | diff(14, 16, 16)
+ u2[(18, 12)]+u^c2[(16, 14)] | col_w (1, 0),(1, -1) | ip 1 | no-sum-root | diffroot yes (24, 6) | (34, 26) | aw 221/900 | u -2/15 | N 17/13 | sum(14, 16, 46) | diff(24, 6, 6)
+ u2[(18, 12)]+u^c2[(10, 20)] | col_w (1, 0),(0, 1) | ip 1 | no-sum-root | diffroot yes (18, 12) | (28, 32) | aw 56/225 | u 1/15 | N 7/8 | sum(8, 22, 52) | diff(18, 12, 12)
+ u3[(14, 16)]+u^c3[(15, 15)] | col_w (0, -1),(-1, 0) | ip 1 | no-sum-root | diffroot yes (18, 12) | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(9, 21, 56) | diff(18, 12, 12)
+ u3[(14, 16)]+u^c3[(14, 16)] | col_w (0, -1),(1, -1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (28, 32) | aw 56/225 | u 1/15 | N 7/8 | sum(8, 22, 62) | diff(16, 14, 14)
+ u3[(14, 16)]+u^c3[(14, 16)] | col_w (0, -1),(0, 1) | ip 0 | no-sum-root | diffroot no | (28, 32) | aw 56/225 | u 1/15 | N 7/8 | sum(7, 23, 44) | diff(10, 20, 32)
+ u3[(15, 15)]+u^c3[(15, 15)] | col_w (-1, 1),(-1, 0) | ip 1 | no-sum-root | diffroot yes (24, 6) | (30, 30) | aw 1/4 | u 0 | N 1 | sum(12, 18, 54) | diff(24, 6, 6)
+ u3[(15, 15)]+u^c3[(14, 16)] | col_w (-1, 1),(1, -1) | ip 0 | no-sum-root | diffroot no | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(7, 23, 44) | diff(12, 18, 24)
+ u3[(15, 15)]+u^c3[(14, 16)] | col_w (-1, 1),(0, 1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(8, 22, 54) | diff(16, 14, 14)
+ u3[(15, 15)]+u^c3[(15, 15)] | col_w (1, 0),(-1, 0) | ip 0 | no-sum-root | diffroot no | (30, 30) | aw 1/4 | u 0 | N 1 | sum(7, 23, 44) | diff(14, 16, 16)
+ u3[(15, 15)]+u^c3[(14, 16)] | col_w (1, 0),(1, -1) | ip 1 | no-sum-root | diffroot yes (24, 6) | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(12, 18, 62) | diff(24, 6, 6)
+ u3[(15, 15)]+u^c3[(14, 16)] | col_w (1, 0),(0, 1) | ip 1 | no-sum-root | diffroot yes (18, 12) | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(9, 21, 56) | diff(18, 12, 12)
+ u4[(16, 14)]+u^c4[(16, 14)] | col_w (0, -1),(-1, 0) | ip 1 | no-sum-root | diffroot yes (18, 12) | (32, 28) | aw 56/225 | u -1/15 | N 8/7 | sum(10, 20, 44) | diff(18, 12, 12)
+ u4[(16, 14)]+u^c4[(18, 12)] | col_w (0, -1),(1, -1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (34, 26) | aw 221/900 | u -2/15 | N 17/13 | sum(10, 20, 38) | diff(16, 14, 14)
+ u4[(16, 14)]+u^c4[(16, 14)] | col_w (0, -1),(0, 1) | ip 0 | no-sum-root | diffroot no | (32, 28) | aw 56/225 | u -1/15 | N 8/7 | sum(12, 18, 24) | diff(10, 20, 32)
+ u4[(18, 12)]+u^c4[(16, 14)] | col_w (-1, 1),(-1, 0) | ip 1 | no-sum-root | diffroot yes (24, 6) | (34, 26) | aw 221/900 | u -2/15 | N 17/13 | sum(14, 16, 46) | diff(24, 6, 6)
+ u4[(18, 12)]+u^c4[(18, 12)] | col_w (-1, 1),(1, -1) | ip 0 | no-sum-root | diffroot no | (36, 24) | aw 6/25 | u -1/5 | N 3/2 | sum(12, 18, 24) | diff(12, 18, 24)
+ u4[(18, 12)]+u^c4[(16, 14)] | col_w (-1, 1),(0, 1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (34, 26) | aw 221/900 | u -2/15 | N 17/13 | sum(10, 20, 38) | diff(16, 14, 14)
+ u4[(24, 6)]+u^c4[(16, 14)] | col_w (1, 0),(-1, 0) | ip 0 | no-sum-root | diffroot no | (40, 20) | aw 2/9 | u -1/3 | N 2 | sum(12, 18, 24) | diff(14, 16, 16)
+ u4[(24, 6)]+u^c4[(18, 12)] | col_w (1, 0),(1, -1) | ip 1 | no-sum-root | diffroot yes (24, 6) | (42, 18) | aw 21/100 | u -2/5 | N 7/3 | sum(18, 12, 30) | diff(24, 6, 6)
+ u4[(24, 6)]+u^c4[(16, 14)] | col_w (1, 0),(0, 1) | ip 1 | no-sum-root | diffroot yes (18, 12) | (40, 20) | aw 2/9 | u -1/3 | N 2 | sum(14, 16, 28) | diff(18, 12, 12)
+ d1[(18, 12)]+d^c1[(18, 12)] | col_w (0, -1),(-1, 0) | ip 1 | no-sum-root | diffroot yes (18, 12) | (36, 24) | aw 6/25 | u -1/5 | N 3/2 | sum(12, 18, 36) | diff(18, 12, 12)
+ d1[(18, 12)]+d^c1[(16, 14)] | col_w (0, -1),(1, -1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (34, 26) | aw 221/900 | u -2/15 | N 17/13 | sum(10, 20, 38) | diff(16, 14, 14)
+ d1[(18, 12)]+d^c1[(18, 12)] | col_w (0, -1),(0, 1) | ip 0 | no-sum-root | diffroot no | (36, 24) | aw 6/25 | u -1/5 | N 3/2 | sum(12, 18, 24) | diff(12, 18, 24)
+ d1[(16, 14)]+d^c1[(18, 12)] | col_w (-1, 1),(-1, 0) | ip 1 | no-sum-root | diffroot yes (16, 14) | (34, 26) | aw 221/900 | u -2/15 | N 17/13 | sum(10, 20, 38) | diff(16, 14, 14)
+ d1[(16, 14)]+d^c1[(16, 14)] | col_w (-1, 1),(1, -1) | ip 0 | no-sum-root | diffroot no | (32, 28) | aw 56/225 | u -1/15 | N 8/7 | sum(12, 18, 24) | diff(10, 20, 32)
+ d1[(16, 14)]+d^c1[(18, 12)] | col_w (-1, 1),(0, 1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (34, 26) | aw 221/900 | u -2/15 | N 17/13 | sum(10, 20, 38) | diff(16, 14, 14)
+ d1[(18, 12)]+d^c1[(18, 12)] | col_w (1, 0),(-1, 0) | ip 0 | no-sum-root | diffroot no | (36, 24) | aw 6/25 | u -1/5 | N 3/2 | sum(12, 18, 24) | diff(12, 18, 24)
+ d1[(18, 12)]+d^c1[(16, 14)] | col_w (1, 0),(1, -1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (34, 26) | aw 221/900 | u -2/15 | N 17/13 | sum(10, 20, 38) | diff(16, 14, 14)
+ d1[(18, 12)]+d^c1[(18, 12)] | col_w (1, 0),(0, 1) | ip 1 | no-sum-root | diffroot yes (18, 12) | (36, 24) | aw 6/25 | u -1/5 | N 3/2 | sum(12, 18, 36) | diff(18, 12, 12)
+ d2[(15, 15)]+d^c2[(15, 15)] | col_w (0, -1),(-1, 0) | ip 1 | no-sum-root | diffroot yes (18, 12) | (30, 30) | aw 1/4 | u 0 | N 1 | sum(9, 21, 48) | diff(18, 12, 12)
+ d2[(15, 15)]+d^c2[(14, 16)] | col_w (0, -1),(1, -1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(8, 22, 54) | diff(16, 14, 14)
+ d2[(15, 15)]+d^c2[(14, 16)] | col_w (0, -1),(0, 1) | ip 0 | no-sum-root | diffroot no | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(7, 23, 44) | diff(12, 18, 24)
+ d2[(14, 16)]+d^c2[(15, 15)] | col_w (-1, 1),(-1, 0) | ip 1 | no-sum-root | diffroot yes (16, 14) | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(8, 22, 54) | diff(16, 14, 14)
+ d2[(14, 16)]+d^c2[(14, 16)] | col_w (-1, 1),(1, -1) | ip 0 | no-sum-root | diffroot no | (28, 32) | aw 56/225 | u 1/15 | N 7/8 | sum(7, 23, 44) | diff(10, 20, 32)
+ d2[(14, 16)]+d^c2[(14, 16)] | col_w (-1, 1),(0, 1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (28, 32) | aw 56/225 | u 1/15 | N 7/8 | sum(8, 22, 62) | diff(16, 14, 14)
+ d2[(14, 16)]+d^c2[(15, 15)] | col_w (1, 0),(-1, 0) | ip 0 | no-sum-root | diffroot no | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(7, 23, 44) | diff(12, 18, 24)
+ d2[(14, 16)]+d^c2[(14, 16)] | col_w (1, 0),(1, -1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (28, 32) | aw 56/225 | u 1/15 | N 7/8 | sum(8, 22, 62) | diff(16, 14, 14)
+ d2[(14, 16)]+d^c2[(14, 16)] | col_w (1, 0),(0, 1) | ip 1 | no-sum-root | diffroot yes (18, 12) | (28, 32) | aw 56/225 | u 1/15 | N 7/8 | sum(9, 21, 64) | diff(18, 12, 12)
+ d3[(16, 14)]+d^c3[(16, 14)] | col_w (0, -1),(-1, 0) | ip 1 | no-sum-root | diffroot yes (18, 12) | (32, 28) | aw 56/225 | u -1/15 | N 8/7 | sum(10, 20, 44) | diff(18, 12, 12)
+ d3[(16, 14)]+d^c3[(10, 20)] | col_w (0, -1),(1, -1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (26, 34) | aw 221/900 | u 2/15 | N 13/17 | sum(6, 24, 54) | diff(16, 14, 14)
+ d3[(16, 14)]+d^c3[(16, 14)] | col_w (0, -1),(0, 1) | ip 0 | no-sum-root | diffroot no | (32, 28) | aw 56/225 | u -1/15 | N 8/7 | sum(10, 20, 32) | diff(12, 18, 24)
+ d3[(18, 12)]+d^c3[(16, 14)] | col_w (-1, 1),(-1, 0) | ip 1 | no-sum-root | diffroot yes (16, 14) | (34, 26) | aw 221/900 | u -2/15 | N 17/13 | sum(10, 20, 38) | diff(16, 14, 14)
+ d3[(18, 12)]+d^c3[(10, 20)] | col_w (-1, 1),(1, -1) | ip 0 | no-sum-root | diffroot no | (28, 32) | aw 56/225 | u 1/15 | N 7/8 | sum(10, 20, 32) | diff(10, 20, 32)
+ d3[(18, 12)]+d^c3[(16, 14)] | col_w (-1, 1),(0, 1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (34, 26) | aw 221/900 | u -2/15 | N 17/13 | sum(10, 20, 38) | diff(16, 14, 14)
+ d3[(16, 14)]+d^c3[(16, 14)] | col_w (1, 0),(-1, 0) | ip 0 | no-sum-root | diffroot no | (32, 28) | aw 56/225 | u -1/15 | N 8/7 | sum(10, 20, 32) | diff(12, 18, 24)
+ d3[(16, 14)]+d^c3[(10, 20)] | col_w (1, 0),(1, -1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (26, 34) | aw 221/900 | u 2/15 | N 13/17 | sum(6, 24, 54) | diff(16, 14, 14)
+ d3[(16, 14)]+d^c3[(16, 14)] | col_w (1, 0),(0, 1) | ip 1 | no-sum-root | diffroot yes (18, 12) | (32, 28) | aw 56/225 | u -1/15 | N 8/7 | sum(10, 20, 44) | diff(18, 12, 12)
+ d4[(14, 16)]+d^c4[(14, 16)] | col_w (0, -1),(-1, 0) | ip 1 | no-sum-root | diffroot yes (18, 12) | (28, 32) | aw 56/225 | u 1/15 | N 7/8 | sum(9, 21, 64) | diff(18, 12, 12)
+ d4[(14, 16)]+d^c4[(14, 16)] | col_w (0, -1),(1, -1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (28, 32) | aw 56/225 | u 1/15 | N 7/8 | sum(8, 22, 62) | diff(16, 14, 14)
+ d4[(14, 16)]+d^c4[(15, 15)] | col_w (0, -1),(0, 1) | ip 0 | no-sum-root | diffroot no | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(7, 23, 44) | diff(12, 18, 24)
+ d4[(14, 16)]+d^c4[(14, 16)] | col_w (-1, 1),(-1, 0) | ip 1 | no-sum-root | diffroot yes (16, 14) | (28, 32) | aw 56/225 | u 1/15 | N 7/8 | sum(8, 22, 62) | diff(16, 14, 14)
+ d4[(14, 16)]+d^c4[(14, 16)] | col_w (-1, 1),(1, -1) | ip 0 | no-sum-root | diffroot no | (28, 32) | aw 56/225 | u 1/15 | N 7/8 | sum(7, 23, 44) | diff(10, 20, 32)
+ d4[(14, 16)]+d^c4[(15, 15)] | col_w (-1, 1),(0, 1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(8, 22, 54) | diff(16, 14, 14)
+ d4[(15, 15)]+d^c4[(14, 16)] | col_w (1, 0),(-1, 0) | ip 0 | no-sum-root | diffroot no | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(7, 23, 44) | diff(12, 18, 24)
+ d4[(15, 15)]+d^c4[(14, 16)] | col_w (1, 0),(1, -1) | ip 1 | no-sum-root | diffroot yes (16, 14) | (29, 31) | aw 899/3600 | u 1/30 | N 29/31 | sum(8, 22, 54) | diff(16, 14, 14)
+ d4[(15, 15)]+d^c4[(15, 15)] | col_w (1, 0),(0, 1) | ip 1 | no-sum-root | diffroot yes (18, 12) | (30, 30) | aw 1/4 | u 0 | N 1 | sum(9, 21, 48) | diff(18, 12, 12)
+
+   diagonal-copy pairs total 80 ; with L+R a root: 0 ; with L+R root AND joiner in the neutral Higgs 12: 0 ; in Higgs 24: 0
+   by kind and copy: joined pairs / pairs: {}
+   {('d', 1): (9, 0), ('d', 2): (9, 0), ('d', 3): (9, 0), ('d', 4): (9, 0), ('e', 1): (1, 0), ('e', 2): (1, 0), ('e', 3): (1, 0), ('e', 4): (1, 0), ('nu', 1): (1, 0), ('nu', 2): (1, 0), ('nu', 3): (1, 0), ('nu', 4): (1, 0), ('u', 1): (9, 0), ('u', 2): (9, 0), ('u', 3): (9, 0), ('u', 4): (9, 0)}
+
+== (1b) all copy pairings cL, cR (16 per kind): number of root pairs, joined by a root, pooled (E,Q) in {(40,20),(20,40)}
+ e1 with e^c: R1: n1 joined0 hit1(joined0) | R2: n1 joined1 hit0(joined0) | R3: n1 joined1 hit0(joined0) | R4: n1 joined1 hit0(joined0)
+ e2 with e^c: R1: n1 joined1 hit0(joined0) | R2: n1 joined0 hit0(joined0) | R3: n1 joined1 hit0(joined0) | R4: n1 joined1 hit0(joined0)
+ e3 with e^c: R1: n1 joined1 hit0(joined0) | R2: n1 joined1 hit0(joined0) | R3: n1 joined0 hit0(joined0) | R4: n1 joined1 hit0(joined0)
+ e4 with e^c: R1: n1 joined1 hit0(joined0) | R2: n1 joined1 hit0(joined0) | R3: n1 joined1 hit0(joined0) | R4: n1 joined0 hit0(joined0)
+ nu1 with nu^c: R1: n1 joined0 hit0(joined0) | R2: n1 joined1 hit0(joined0) | R3: n1 joined1 hit0(joined0) | R4: n1 joined1 hit0(joined0)
+ nu2 with nu^c: R1: n1 joined1 hit0(joined0) | R2: n1 joined0 hit0(joined0) | R3: n1 joined1 hit0(joined0) | R4: n1 joined1 hit0(joined0)
+ nu3 with nu^c: R1: n1 joined1 hit0(joined0) | R2: n1 joined1 hit0(joined0) | R3: n1 joined0 hit0(joined0) | R4: n1 joined1 hit0(joined0)
+ nu4 with nu^c: R1: n1 joined1 hit0(joined0) | R2: n1 joined1 hit0(joined0) | R3: n1 joined1 hit0(joined0) | R4: n1 joined0 hit0(joined0)
+ u1 with u^c: R1: n9 joined0 hit0(joined0) | R2: n9 joined3 hit0(joined0) | R3: n9 joined3 hit0(joined0) | R4: n9 joined3 hit0(joined0)
+ u2 with u^c: R1: n9 joined3 hit0(joined0) | R2: n9 joined0 hit0(joined0) | R3: n9 joined3 hit0(joined0) | R4: n9 joined3 hit0(joined0)
+ u3 with u^c: R1: n9 joined3 hit0(joined0) | R2: n9 joined3 hit0(joined0) | R3: n9 joined0 hit0(joined0) | R4: n9 joined3 hit0(joined0)
+ u4 with u^c: R1: n9 joined3 hit0(joined0) | R2: n9 joined3 hit1(joined0) | R3: n9 joined3 hit0(joined0) | R4: n9 joined0 hit2(joined0)
+ d1 with d^c: R1: n9 joined0 hit0(joined0) | R2: n9 joined3 hit0(joined0) | R3: n9 joined3 hit0(joined0) | R4: n9 joined3 hit0(joined0)
+ d2 with d^c: R1: n9 joined3 hit0(joined0) | R2: n9 joined0 hit0(joined0) | R3: n9 joined3 hit0(joined0) | R4: n9 joined3 hit0(joined0)
+ d3 with d^c: R1: n9 joined3 hit0(joined0) | R2: n9 joined3 hit0(joined0) | R3: n9 joined0 hit0(joined0) | R4: n9 joined3 hit0(joined0)
+ d4 with d^c: R1: n9 joined3 hit0(joined0) | R2: n9 joined3 hit0(joined0) | R3: n9 joined3 hit0(joined0) | R4: n9 joined0 hit0(joined0)
+
+== (2) diagonal pairs pooling to (40,20)/(20,40): 3 of 80
+    e e^c copy 1 roots 194 127 pooled (40, 20) ip 0 not joined
+    u u^c copy 4 roots 15 9 pooled (40, 20) ip 0 not joined
+    u u^c copy 4 roots 15 21 pooled (40, 20) ip 1 not joined
+   hits by (kind, copy): {('e', 1): 1, ('u', 4): 2} ; cells (kind,copy) total 16 (4 kinds x 4 copies); cells with a hit: 2
+   off-diagonal copy pairings: pairs 240 hits 1 fraction 1/240 0.004166666666666667 ; diagonal: pairs 80 hits 3 fraction 0.0375
+   matter-matter base rate: 0.014517716535433071 ; expected hits among 80 diag pairs at that rate: 1.1614173228346456
+   P(>= 3 hits in 80 pairs at the matter base rate) = 0.1110
+   permutation null (R copy relabelled by any permutation per kind, 24^4 = 331776 ): observed cells with a hit (diag) = 2 ; null distribution of that count: {0: 124416, 1: 165888, 2: 41472} ; P(>= obs) = 1/8 0.125
+
+== (2b) the square C4 and the family cycle P on the diagonal pairs
+   P=s7s8: hit e1+e^c1 -> e2 + e^c2 pooled (30, 30) 
+   P=s7s8: hit u4+u^c4 -> u4 + u^c4 pooled (40, 20) HIT
+   P=s7s8: hit u4+u^c4 -> u4 + u^c4 pooled (40, 20) HIT
+   P=s7s8: diagonal pairs mapped to a diagonal pair of the same kinds: 80 of 80; pooled counts unchanged: 31 of 80
+   P^-1: hit e1+e^c1 -> e3 + e^c3 pooled (36, 24) 
+   P^-1: hit u4+u^c4 -> u4 + u^c4 pooled (40, 20) HIT
+   P^-1: hit u4+u^c4 -> u4 + u^c4 pooled (40, 20) HIT
+   P^-1: diagonal pairs mapped to a diagonal pair of the same kinds: 80 of 80; pooled counts unchanged: 31 of 80
+   C4: hit e1+e^c1 -> e4 + e^c4 pooled (30, 30) 
+   C4: hit u4+u^c4 -> u3 + u^c3 pooled (30, 30) 
+   C4: hit u4+u^c4 -> u3 + u^c3 pooled (29, 31) 
+   C4: diagonal pairs mapped to a diagonal pair of the same kinds: 80 of 80; pooled counts unchanged: 4 of 80
+
+== (3) alpha*omega per copy of the pooled pair (60 ticks); per kind over copies; sum/mean over copies 1-3 and 1-4
+  e+e^c: {1: ['2/9'], 2: ['1/4'], 3: ['6/25'], 4: ['1/4']}
+     joined only: {1: [], 2: [], 3: [], 4: []}
+     all roots of e,e^c over copies (1, 2, 3): n=6 E=106 Q=74 of 180 aw=1961/8100 alpha=53/90
+     all roots of e,e^c over copies (1, 2, 3, 4): n=8 E=136 Q=104 of 240 aw=221/900 alpha=17/30
+     per-copy pooled (all roots of e,e^c of the copy): [((40, 20), '2/9'), ((30, 30), '1/4'), ((36, 24), '6/25'), ((30, 30), '1/4')]; sum aw 1-3 641/900; sum 1-4 433/450; mean 1-3 641/2700; mean 1-4 433/1800
+  nu+nu^c: {1: ['899/3600'], 2: ['56/225'], 3: ['899/3600'], 4: ['6/25']}
+     joined only: {1: [], 2: [], 3: [], 4: []}
+     all roots of nu,nu^c over copies (1, 2, 3): n=6 E=90 Q=90 of 180 aw=1/4 alpha=1/2
+     all roots of nu,nu^c over copies (1, 2, 3, 4): n=8 E=126 Q=114 of 240 aw=399/1600 alpha=21/40
+     per-copy pooled (all roots of nu,nu^c of the copy): [((29, 31), '899/3600'), ((32, 28), '56/225'), ((29, 31), '899/3600'), ((36, 24), '6/25')]; sum aw 1-3 449/600; sum 1-4 593/600; mean 1-3 449/1800; mean 1-4 593/2400
+  u+u^c: {1: ['56/225', '899/3600', '1/4'], 2: ['6/25', '221/900', '56/225'], 3: ['56/225', '899/3600', '1/4'], 4: ['21/100', '2/9', '6/25', '221/900', '56/225']}
+     joined only: {1: [], 2: [], 3: [], 4: []}
+     all roots of u,u^c over copies (1, 2, 3): n=18 E=270 Q=270 of 540 aw=1/4 alpha=1/2
+     all roots of u,u^c over copies (1, 2, 3, 4): n=24 E=378 Q=342 of 720 aw=399/1600 alpha=21/40
+     per-copy pooled (all roots of u,u^c of the copy): [((87, 93), '899/3600'), ((96, 84), '56/225'), ((87, 93), '899/3600'), ((108, 72), '6/25')]; sum aw 1-3 449/600; sum 1-4 593/600; mean 1-3 449/1800; mean 1-4 593/2400
+  d+d^c: {1: ['6/25', '221/900', '56/225'], 2: ['56/225', '899/3600', '1/4'], 3: ['221/900', '56/225'], 4: ['56/225', '899/3600', '1/4']}
+     joined only: {1: [], 2: [], 3: [], 4: []}
+     all roots of d,d^c over copies (1, 2, 3): n=18 E=282 Q=258 of 540 aw=2021/8100 alpha=47/90
+     all roots of d,d^c over copies (1, 2, 3, 4): n=24 E=368 Q=352 of 720 aw=506/2025 alpha=23/45
+     per-copy pooled (all roots of d,d^c of the copy): [((104, 76), '494/2025'), ((86, 94), '2021/8100'), ((92, 88), '506/2025'), ((86, 94), '2021/8100')]; sum aw 1-3 223/300; sum 1-4 4021/4050; mean 1-3 223/900; mean 1-4 4021/16200
+
+== (4) a generation pooled (reading B): all 16 roots of copy k (and with the opposites)
+   copy 1: 16 roots E=260 Q=220 of 480: alpha=13/24 omega=11/24 aw=143/576; with opposites (32 roots) E=520 Q=440 aw=143/576; kinds Counter({'d': 3, 'u': 3, 'u^c': 3, 'd^c': 3, 'nu^c': 1, 'e^c': 1, 'e': 1, 'nu': 1})
+   copy 2: 16 roots E=244 Q=236 of 480: alpha=61/120 omega=59/120 aw=3599/14400; with opposites (32 roots) E=488 Q=472 aw=3599/14400; kinds Counter({'d': 3, 'u': 3, 'u^c': 3, 'd^c': 3, 'nu^c': 1, 'e^c': 1, 'e': 1, 'nu': 1})
+   copy 3: 16 roots E=244 Q=236 of 480: alpha=61/120 omega=59/120 aw=3599/14400; with opposites (32 roots) E=488 Q=472 aw=3599/14400; kinds Counter({'d': 3, 'u': 3, 'u^c': 3, 'd^c': 3, 'nu^c': 1, 'e^c': 1, 'e': 1, 'nu': 1})
+   copy 4: 16 roots E=260 Q=220 of 480: alpha=13/24 omega=11/24 aw=143/576; with opposites (32 roots) E=520 Q=440 aw=143/576; kinds Counter({'d': 3, 'u': 3, 'u^c': 3, 'd^c': 3, 'nu^c': 1, 'e^c': 1, 'e': 1, 'nu': 1})
+   four copies (64 roots, 1920 ticks): E=1008 Q=912 alpha=21/40 aw=399/1600
+   copies 1-3 (48 roots): E=748 Q=692 alpha=187/360 aw=32351/129600
+   128 matter roots: E=2016 Q=1824 alpha=21/40 aw=399/1600
+   240 roots: E=3780 Q=3420 alpha=21/40 aw=399/1600
+   by class of ring: the matter kinds in each copy (E,Q) per kind over 30 ticks: {('e', 1): (24, 6), ('nu', 1): (15, 15), ('u', 1): (43, 47), ('d', 1): (52, 38), ('e^c', 1): (16, 14), ('nu^c', 1): (14, 16), ('u^c', 1): (44, 46), ('d^c', 1): (52, 38)}
+   per (kind, copy) pooled over its roots [(E,Q), n roots]:
+      e [((24, 6), 1), ((15, 15), 1), ((18, 12), 1), ((15, 15), 1)]
+      e^c [((16, 14), 1), ((15, 15), 1), ((18, 12), 1), ((15, 15), 1)]
+      nu [((15, 15), 1), ((16, 14), 1), ((14, 16), 1), ((18, 12), 1)]
+      nu^c [((14, 16), 1), ((16, 14), 1), ((15, 15), 1), ((18, 12), 1)]
+      u [((43, 47), 3), ((52, 38), 3), ((44, 46), 3), ((58, 32), 3)]
+      u^c [((44, 46), 3), ((44, 46), 3), ((43, 47), 3), ((50, 40), 3)]
+      d [((52, 38), 3), ((43, 47), 3), ((50, 40), 3), ((43, 47), 3)]
+      d^c [((52, 38), 3), ((43, 47), 3), ((42, 48), 3), ((43, 47), 3)]
+
+== (4A) reading A: the twenty sixteens (A4's 20 ordered place pairs), pooled counts of each 16 roots
+   pooled (E,Q) over 16 roots (480 ticks), count of sixteens: {(262, 218): 2, (265, 215): 1, (266, 214): 1, (277, 203): 1, (255, 225): 2, (263, 217): 1, (259, 221): 2, (271, 209): 2, (257, 223): 2, (256, 224): 1, (260, 220): 1, (253, 227): 3, (276, 204): 1} ; aw: {'14279/57600': 2, '2279/9216': 1, '14231/57600': 1, '56231/230400': 1, '255/1024': 2, '57071/230400': 1, '57239/230400': 2, '56639/230400': 2, '57311/230400': 2, '56/225': 1, '143/576': 1, '57431/230400': 3, '391/1600': 1}
+   kinds in a sixteen: {'Qbar': 2, 'X': 1, 'dbar': 2, 'nu^c/singlet': 1, 'e^c': 1, 'u^c': 3, 'Q': 2, 'ubar(u)': 1, 'Lbar': 1, 'L': 2}
+   kind classes in A: {'L': [(15, 15)], 'Lbar': [(15, 15)], 'Q': [(14, 16)], 'Qbar': [(14, 16)], 'W': [(0, 30)], 'X': [(15, 15)], 'd^c': [(16, 14)], 'dbar': [(16, 14)], 'e^c': [(24, 6)], 'ebar': [(24, 6)], 'gluon': [(10, 20)], 'nu^c/singlet': [(18, 12)], 'u^c': [(18, 12)], 'ubar(u)': [(18, 12)]}
+
+== (1A) READING A (tick's frame): mass pairs = (doublet member x, singlet y) with x+y a root whose negative is a Higgs-type root (the 20 L/Lbar neutral)
+   joined pairs (x+y root) by kinds: count, pooled (E,Q) values, signed-sum (E0,Q,sq,class of joiner):
+     ('L(Q=-1)', 'd^c(Q=1/3)', 'h in Higgs20') 6 [(31, 29)] [(14, 16, 19, (14, 16))]
+     ('L(Q=-1)', 'd^c(Q=1/3)', 'h=Q(14, 16)') 84 [(31, 29)] [(14, 16, 19, (14, 16))]
+     ('L(Q=-1)', 'e^c(Q=1)', 'h in Higgs20') 3 [(39, 21)] [(15, 15, 15, (15, 15))]
+     ('L(Q=-1)', 'e^c(Q=1)', 'h=L(15, 15)') 27 [(39, 21)] [(15, 15, 15, (15, 15))]
+     ('L(Q=-1)', 'nu^c/singlet(Q=0)', 'h=Lbar(15, 15)') 60 [(33, 27)] [(15, 15, 15, (15, 15))]
+     ('L(Q=0)', 'd^c(Q=1/3)', 'h=Q(14, 16)') 90 [(31, 29)] [(14, 16, 19, (14, 16))]
+     ('L(Q=0)', 'e^c(Q=1)', 'h=L(15, 15)') 30 [(39, 21)] [(15, 15, 15, (15, 15))]
+     ('L(Q=0)', 'nu^c/singlet(Q=0)', 'h in Higgs20') 6 [(33, 27)] [(15, 15, 15, (15, 15))]
+     ('L(Q=0)', 'nu^c/singlet(Q=0)', 'h=Lbar(15, 15)') 54 [(33, 27)] [(15, 15, 15, (15, 15))]
+     ('Q(Q=-1/3)', 'd^c(Q=1/3)', 'h in Higgs20') 9 [(30, 30)] [(15, 15, 15, (15, 15))]
+     ('Q(Q=-1/3)', 'd^c(Q=1/3)', 'h=L(15, 15)') 81 [(30, 30)] [(15, 15, 15, (15, 15))]
+     ('Q(Q=-1/3)', 'nu^c/singlet(Q=0)', 'h in Higgs20') 8 [(32, 28)] [(14, 16, 19, (14, 16))]
+     ('Q(Q=-1/3)', 'nu^c/singlet(Q=0)', 'h=Qbar(14, 16)') 52 [(32, 28)] [(14, 16, 19, (14, 16))]
+     ('Q(Q=-1/3)', 'u^c(Q=-2/3)', 'h=Lbar(15, 15)') 60 [(32, 28)] [(15, 15, 15, (15, 15))]
+     ('Q(Q=2/3)', 'd^c(Q=1/3)', 'h=L(15, 15)') 90 [(30, 30)] [(15, 15, 15, (15, 15))]
+     ('Q(Q=2/3)', 'nu^c/singlet(Q=0)', 'h in Higgs20') 4 [(32, 28)] [(14, 16, 19, (14, 16))]
+     ('Q(Q=2/3)', 'nu^c/singlet(Q=0)', 'h=Qbar(14, 16)') 56 [(32, 28)] [(14, 16, 19, (14, 16))]
+     ('Q(Q=2/3)', 'u^c(Q=-2/3)', 'h in Higgs20') 6 [(32, 28)] [(15, 15, 15, (15, 15))]
+     ('Q(Q=2/3)', 'u^c(Q=-2/3)', 'h=Lbar(15, 15)') 54 [(32, 28)] [(15, 15, 15, (15, 15))]
+   any A pair pooling to (40,20)/(20,40) among ALL doublet x singlet pairs?: 0
+   count of doublet-singlet pairs (all 3500 ) with pooled E in {20,40}: 0
+   inner product histogram of (doublet kind, singlet kind) pairs:
+     ('L(Q=-1)', 'd^c(Q=1/3)', -1) 90
+     ('L(Q=-1)', 'd^c(Q=1/3)', 0) 180
+     ('L(Q=-1)', 'd^c(Q=1/3)', 1) 30
+     ('L(Q=-1)', 'e^c(Q=1)', -1) 30
+     ('L(Q=-1)', 'e^c(Q=1)', 0) 20
+     ('L(Q=-1)', 'nu^c/singlet(Q=0)', -1) 60
+     ('L(Q=-1)', 'nu^c/singlet(Q=0)', 0) 80
+     ('L(Q=-1)', 'nu^c/singlet(Q=0)', 1) 60
+     ('L(Q=-1)', 'u^c(Q=-2/3)', 0) 90
+     ('L(Q=-1)', 'u^c(Q=-2/3)', 1) 60
+     ('L(Q=0)', 'd^c(Q=1/3)', -1) 90
+     ('L(Q=0)', 'd^c(Q=1/3)', 0) 180
+     ('L(Q=0)', 'd^c(Q=1/3)', 1) 30
+     ('L(Q=0)', 'e^c(Q=1)', -1) 30
+     ('L(Q=0)', 'e^c(Q=1)', 0) 20
+     ('L(Q=0)', 'nu^c/singlet(Q=0)', -1) 60
+     ('L(Q=0)', 'nu^c/singlet(Q=0)', 0) 80
+     ('L(Q=0)', 'nu^c/singlet(Q=0)', 1) 60
+     ('L(Q=0)', 'u^c(Q=-2/3)', 0) 90
+     ('L(Q=0)', 'u^c(Q=-2/3)', 1) 60
+     ('Q(Q=-1/3)', 'd^c(Q=1/3)', -1) 90
+     ('Q(Q=-1/3)', 'd^c(Q=1/3)', 0) 240
+     ('Q(Q=-1/3)', 'd^c(Q=1/3)', 1) 120
+     ('Q(Q=-1/3)', 'e^c(Q=1)', 0) 60
+     ('Q(Q=-1/3)', 'e^c(Q=1)', 1) 15
+     ('Q(Q=-1/3)', 'nu^c/singlet(Q=0)', -1) 60
+     ('Q(Q=-1/3)', 'nu^c/singlet(Q=0)', 0) 180
+     ('Q(Q=-1/3)', 'nu^c/singlet(Q=0)', 1) 60
+     ('Q(Q=-1/3)', 'u^c(Q=-2/3)', -1) 60
+     ('Q(Q=-1/3)', 'u^c(Q=-2/3)', 0) 135
+     ('Q(Q=-1/3)', 'u^c(Q=-2/3)', 1) 30
+     ('Q(Q=2/3)', 'd^c(Q=1/3)', -1) 90
+     ('Q(Q=2/3)', 'd^c(Q=1/3)', 0) 240
+     ('Q(Q=2/3)', 'd^c(Q=1/3)', 1) 120
+     ('Q(Q=2/3)', 'e^c(Q=1)', 0) 60
+     ('Q(Q=2/3)', 'e^c(Q=1)', 1) 15
+     ('Q(Q=2/3)', 'nu^c/singlet(Q=0)', -1) 60
+     ('Q(Q=2/3)', 'nu^c/singlet(Q=0)', 0) 180
+     ('Q(Q=2/3)', 'nu^c/singlet(Q=0)', 1) 60
+     ('Q(Q=2/3)', 'u^c(Q=-2/3)', -1) 60
+     ('Q(Q=2/3)', 'u^c(Q=-2/3)', 0) 135
+     ('Q(Q=2/3)', 'u^c(Q=-2/3)', 1) 30
+
+== (5) closed Yukawa triples (L, R, h), L+R+h = 0, B, diagonal copies, h in the neutral Higgs 12 (H12) or the 24 (H24)
+   triples with Higgs-type joiner: 0 ; by kind and copy: Counter()
+   triples pooling to a third (E=30 or 60 of 90): []
+     e1: 0 Higgs-type triples, pooled triple (E,Q) values [], aw []
+     e2: 0 Higgs-type triples, pooled triple (E,Q) values [], aw []
+     e3: 0 Higgs-type triples, pooled triple (E,Q) values [], aw []
+     e4: 0 Higgs-type triples, pooled triple (E,Q) values [], aw []
+     nu1: 0 Higgs-type triples, pooled triple (E,Q) values [], aw []
+     nu2: 0 Higgs-type triples, pooled triple (E,Q) values [], aw []
+     nu3: 0 Higgs-type triples, pooled triple (E,Q) values [], aw []
+     nu4: 0 Higgs-type triples, pooled triple (E,Q) values [], aw []
+     u1: 0 Higgs-type triples, pooled triple (E,Q) values [], aw []
+     u2: 0 Higgs-type triples, pooled triple (E,Q) values [], aw []
+     u3: 0 Higgs-type triples, pooled triple (E,Q) values [], aw []
+     u4: 0 Higgs-type triples, pooled triple (E,Q) values [], aw []
+     d1: 0 Higgs-type triples, pooled triple (E,Q) values [], aw []
+     d2: 0 Higgs-type triples, pooled triple (E,Q) values [], aw []
+     d3: 0 Higgs-type triples, pooled triple (E,Q) values [], aw []
+     d4: 0 Higgs-type triples, pooled triple (E,Q) values [], aw []
+   (E,Q) pooled of the three roots over all joined pairs incl. non-Higgs joiner: Counter()

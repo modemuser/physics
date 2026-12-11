@@ -1,0 +1,384 @@
+==============================================================================================================
+ITEM 1 (plain mathematics, verified exactly): two mirrors; the nine; three mirrors in a closed triple; E12
+==============================================================================================================
+(1a) order of s_a s_b by the product <a, b> (pairs checked: 2018):
+     <a,b> = -2: order 1   (9 pairs)
+     <a,b> = -1: order 3   (475 pairs)
+     <a,b> = +0: order 2   (1056 pairs)
+     <a,b> = +1: order 3   (470 pairs)
+     <a,b> = +2: order 1   (8 pairs)
+(1a) the triangle's turn: for all 13440 ordered pairs with <a,b> = -1 and c = -(a+b): s_a s_b sends a -> b -> c -> a (a third
+     of a turn in the triangle's plane, the other six directions untouched); s_b s_a is the inverse turn a -> c -> b -> a.
+     So the order of ONE meeting of two non-perpendicular mirrors is a hand (the sense of the turn) and nothing more. P2 HOLDS (inside E8).
+(1b) the nine: 256 orders give 256 distinct matrices; joined by conjugation with single node reflections
+     (s_k M s_k again one of them): one connected family of 256: all conjugate, constructively (reproduces CRY-1039, CRY-1560).
+(1c) three mirrors in a closed triple a + b + c = 0 inside E8 (1960 triples checked): s_a s_b s_c = s_b: the product of the
+     three is ONE reflection, the middle one (order 2, fixed space of dimension 7). The six orders give s_a, s_b, s_c, each for an
+     order and its reverse: no winding, no translation; the three are conjugate. A cycle of three mirrors in E8 collapses to a mirror.
+
+(1d) E12 (E8 + the four null links): the continued tick W_12: characteristic polynomial (x**2 + x + 1)*(x**10 - x**8 - x**5 - x**2 + 1)
+     growth factor of the empty pixel: 1.26123096114
+     three roots of E12 with sum ZERO:
+       (a,0), (b,0), (-a-b,0): sum zero True; products [-1, -1, -1]; order of the product 2; equals the middle reflection: True
+       (a,n_1), (b,-n_1), (-a-b,0): sum zero True; products [-1, -1, -1]; order of the product 2; equals the middle reflection: True
+       (a,n_1), (b,n_2 - n_1), (-a-b,-n_2): not three roots (norms [2, 4, 2])
+     by hand: three vectors of norm 2 with sum zero have mutual products -1 and span a positive plane (A2) in ANY lattice:
+     their reflections generate a group of six; the product of the three is a reflection. A closed triple never translates.
+     three roots, all products -1, INDEPENDENT (Gram determinant 0: their sum is a null vector): 'closed up to one link':
+       (a,0), (b,0), (-a-b, n_1): sum = n_1; order of the product: None (None = not finite up to 400); char. poly as cyclotomics 1.1.1.1.1.1.1.1.1.1.1.2; (G^k - 1) nilpotent first at k = 2 with index 3; same char. poly for the reversed order: True; G Gr = 1: True
+         G^2 on (a_4, 0): moved by (2, 3, 4, 6, 5, 4, 3, 2, 1, 0, 0, 0); is a multiple of n_1: True; <moved, n_1> = 0
+         G^2 on (a_1, 0): moved by (-6, -9, -12, -18, -15, -12, -9, -6, -3, 0, 0, 0); is a multiple of n_1: True; <moved, n_1> = 0
+         G^2 on (a_2, 0): moved by (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0); is a multiple of n_1: True; <moved, n_1> = 0
+         G^2 on n_2: moved by (-4, -9, -11, -18, -15, -12, -9, -6, -3, 0, 0, 0); is a multiple of n_1: False; <moved, n_1> = 0
+       (a,0), (b,0), (-a-b, n_2): sum = n_2; order of the product: None (None = not finite up to 400); char. poly as cyclotomics 1.1.1.1.1.1.1.1.1.1.1.2; (G^k - 1) nilpotent first at k = 2 with index 3; same char. poly for the reversed order: True; G Gr = 1: True
+       (a,0), (b,0), (-a-b, n_3): sum = n_3; order of the product: None (None = not finite up to 400); char. poly as cyclotomics 1.1.1.1.1.1.1.1.1.1.1.2; (G^k - 1) nilpotent first at k = 2 with index 3; same char. poly for the reversed order: True; G Gr = 1: True
+       (a,0), (b,0), (-a-b, n_4): sum = n_4; order of the product: None (None = not finite up to 400); char. poly as cyclotomics 1.1.1.1.1.1.1.1.1.1.1.2; (G^k - 1) nilpotent first at k = 2 with index 3; same char. poly for the reversed order: True; G Gr = 1: True
+     So with the third root one link away the three mirrors form an affine triangle: the product has infinite order (a reflection
+     with a slide along its mirror; its square is a translation: something moves along the link). The reversed order is its inverse:
+     inside the group of these three mirrors (affine A2) the two are NOT conjugate (the slide's direction is no root direction and
+     the group of six has no -1): two classes, the two windings: a hand. (Whether E12's larger group joins them: not decided here.)
+     pairs of roots at E12 beyond products 0, +-1:
+       (a,0), (-a,n_1): product -2; order None; largest eigenvalue modulus 1.0; unipotent: (1, 3)
+       (a,n_1), (-a,n_2): product -3; order None; largest eigenvalue modulus 6.854101966  (phi^4 = 6.854101966); unipotent: None
+       (a,n_1), (b,n_2): product -2; order None; largest eigenvalue modulus 1.0; unipotent: (1, 3)
+       (a,0), (b,n_1): product -1; order 3; largest eigenvalue modulus 1.0; unipotent: (3, 1)
+     So at E12 two mirrors at different pixels need not be 'perpendicular or a triangle': product -2 is a translation (infinite
+     order, no growth), product of size 3 a boost. P2 as stated (a hand, nothing more) is E8's; between pixels more happens.
+
+==============================================================================================================
+ITEM 2: one more mirror inside E8: W_b = W s_b for each of the 240 roots b (machine side, exact)
+==============================================================================================================
+By hand: inserting b before letter i of the word gives W s_(A_i^-1 b) (A_i = the first i letters): a position only renames the root.
+By hand: W s_(W b) = W (W s_b) W^-1 and s_(-b) = s_b: the class of W_b depends only on b's ring under W, up to sign.
+   (insertion identity checked on 4 roots x 10 positions.)
+   rings of W: 23; up to sign: 12 families of mirrors
+   number of the nine nodes a root b does NOT commute with (products nonzero): count of roots: [(2, 12), (3, 46), (4, 82), (5, 66), (6, 32), (7, 2)]
+   b is plus or minus one of the nine (the same mirror twice): 18 roots; enlarged diagram a TREE (b joined to exactly one node, not itself a node): 0 roots
+     tree cases by (node joined, kind, class): []
+   by kind (tick's frame): {number of nodes not commuted with: roots}:
+     L              {2: 2, 3: 3, 4: 4, 5: 7, 6: 3, 7: 1}
+     Lbar           {2: 2, 3: 3, 4: 4, 5: 7, 6: 3, 7: 1}
+     Q              {2: 1, 3: 5, 4: 14, 5: 4, 6: 6}
+     Qbar           {2: 1, 3: 5, 4: 14, 5: 4, 6: 6}
+     W              {6: 2}
+     X              {3: 2, 5: 10}
+     d^c            {2: 3, 3: 5, 4: 11, 5: 7, 6: 4}
+     dbar           {2: 3, 3: 5, 4: 11, 5: 7, 6: 4}
+     e^c            {3: 3, 4: 2}
+     ebar           {3: 3, 4: 2}
+     gluon          {4: 4, 6: 2}
+     nu^c/singlet   {3: 4, 4: 10, 5: 4, 6: 2}
+     u^c            {3: 4, 4: 3, 5: 8}
+     ubar(u)        {3: 4, 4: 3, 5: 8}
+
+   CHECK (predicted): the mean share of dots over the 240 roots is 19/40 for every b (alpha 21/40): the pixel's mean clock
+   N = 21/19 is UNCHANGED by any chi present. (Any step permutes the 240; 114 of them have a nonzero product with theta.)
+   empty pixel: order 30, classes of dot share [(Fraction(1, 5), 10), (Fraction(2, 5), 50), (Fraction(7, 15), 60), (Fraction(1, 2), 52), (Fraction(8, 15), 60), (Fraction(2, 3), 6), (Fraction(1, 1), 2)]; spread (variance of omega over the 240) = 41/4800 = 0.00854; mean over roots of the root's own clock E/Q = 815/672 = 1.2128
+
+   TABLE by family of mirrors (a ring of W with its opposite). Columns: roots | kinds | class (E,Q) of b | |f(b)| | nodes not commuted with |
+   order of W_b | char. poly (cyclotomic indices) | fixed dim | rings of W_b on roots | all day sums zero | spread of omega (min..max over the family)
+   | distinct class distributions in the family | omega of b itself | omega of theta
+    10 | {'nu^c/singlet': 10} | [(18, 12)] | [0] | [3, 4] | order 6 | 1.1.2.2.3.3 | fix 2 | {2: 6, 3: 20, 6: 28} | zero [False] | var 0.04521..0.05354 | 2 dist. | om_b ['1/3', '1/2'] | om_theta ['2/3', '5/6']
+     6 | {'gluon': 6} | [(10, 20)] | [0] | [4, 6] | order 10 | 1.1.2.2.5 | fix 2 | {2: 10, 5: 12, 10: 16} | zero [False] | var 0.02687..0.04188 | 2 dist. | om_b ['1/2', '1'] | om_theta ['3/5', '9/10']
+    10 | {'nu^c/singlet': 10} | [(18, 12)] | [0] | [4, 5, 6] | order 12 | 1.1.2.2.3.4 | fix 2 | {1: 2, 2: 5, 3: 4, 4: 15, 6: 6, 12: 10} | zero [False] | var 0.02646..0.04521 | 2 dist. | om_b ['1/4', '1'] | om_theta ['2/3']
+     2 | {'W': 2} | [(0, 30)] | [0] | [6] | order 15 | 1.1.3.5 | fix 2 | {1: 2, 3: 6, 5: 14, 15: 10} | zero [False] | var 0.01271..0.01271 | 1 dist. | om_b ['1'] | om_theta ['7/15']
+    60 | {'Q': 30, 'Qbar': 30} | [(14, 16)] | [1] | [2, 3, 4, 5, 6] | order 30 | 30 | fix 0 | {30: 8} | zero [True] | var 0.01271..0.02604 | 2 dist. | om_b ['4/15', '2/5', '8/15', '2/3', '11/15'] | om_theta ['7/15', '11/15']  [contains a node]
+    30 | {'d^c': 15, 'dbar': 15} | [(16, 14)] | [2] | [2, 3, 4, 5, 6] | order 14 | 2.2.14 | fix 0 | {2: 1, 14: 17} | zero [True] | var 0.02795..0.05652 | 2 dist. | om_b ['1/7', '3/7', '5/7'] | om_theta ['3/7', '1']  [contains a node]
+    30 | {'d^c': 15, 'dbar': 15} | [(16, 14)] | [2] | [2, 3, 4, 5] | order 18 | 2.2.18 | fix 0 | {2: 3, 18: 13} | zero [True] | var 0.02715..0.24938 | 2 dist. | om_b ['1/3', '5/9', '1'] | om_theta ['5/9', '1']
+    20 | {'Lbar': 10, 'L': 10} | [(15, 15)] | [3] | [2, 3, 4, 5, 6, 7] | order 9 | 3.9 | fix 0 | {3: 2, 9: 26} | zero [True] | var 0.01604..0.01604 | 1 dist. | om_b ['2/9', '4/9', '2/3'] | om_theta ['1/3']  [contains a node]
+    20 | {'Lbar': 10, 'L': 10} | [(15, 15)] | [3] | [2, 3, 4, 5] | order 12 | 3.3.12 | fix 0 | {3: 8, 12: 18} | zero [True] | var 0.02229..0.09938 | 2 dist. | om_b ['1/3', '1/2', '2/3'] | om_theta ['7/12', '1']
+    30 | {'ubar(u)': 15, 'u^c': 15} | [(18, 12)] | [4] | [3, 4, 5] | order 8 | 2.2.4.8 | fix 0 | {2: 2, 4: 5, 8: 27} | zero [True] | var 0.02125..0.06813 | 3 dist. | om_b ['1/4', '1/2'] | om_theta ['3/8', '3/4', '7/8']
+    12 | {'X': 12} | [(15, 15)] | [5] | [3, 5] | order 5 | 5.5 | fix 0 | {5: 48} | zero [True] | var 0.04938..0.04938 | 1 dist. | om_b ['2/5', '4/5'] | om_theta ['3/5']
+    10 | {'e^c': 5, 'ebar': 5} | [(24, 6)] | [6] | [3, 4] | order 6 | 2.2.3.3.6 | fix 0 | {2: 3, 3: 8, 6: 35} | zero [True] | var 0.03687..0.03687 | 1 dist. | om_b ['1/3'] | om_theta ['1/2']  [contains a node]
+
+   distinct (order, char. poly, fixed dim, rings on roots) over the 12 families: 12
+   orders that occur: (order, char. poly, fixed dim): number of roots b
+     order   5  cyclotomics 5.5                    fix 0    12 roots
+     order   6  cyclotomics 1.1.2.2.3.3            fix 2    10 roots
+     order   6  cyclotomics 2.2.3.3.6              fix 0    10 roots
+     order   8  cyclotomics 2.2.4.8                fix 0    30 roots
+     order   9  cyclotomics 3.9                    fix 0    20 roots
+     order  10  cyclotomics 1.1.2.2.5              fix 2     6 roots
+     order  12  cyclotomics 1.1.2.2.3.4            fix 2    10 roots
+     order  12  cyclotomics 3.3.12                 fix 0    20 roots
+     order  14  cyclotomics 2.2.14                 fix 0    30 roots
+     order  15  cyclotomics 1.1.3.5                fix 2     2 roots
+     order  18  cyclotomics 2.2.18                 fix 0    30 roots
+     order  30  cyclotomics 30                     fix 0    60 roots
+   fixed dimension is 2 exactly when f(b) = 0, else 0 (predicted): True
+   b = theta gives order 30, cyclotomics 30 (predicted: E8's Coxeter element, 30)
+   all day sums zero under W_b, against f(b) = 0: {(f(b)=0, all day sums zero): roots} = {(False, True): 212, (True, False): 28}
+   for f(b) = 0: (order, roots with a nonzero day sum, largest |day sum|): {(10, 216, 10): 2, (12, 212, 12): 2, (6, 194, 4): 4, (15, 214, 15): 2, (6, 166, 3): 6, (10, 208, 5): 4, (12, 194, 4): 8}
+   order of W_b by kind of b:
+     L              {9: 10, 12: 10}
+     Lbar           {9: 10, 12: 10}
+     Q              {30: 30}
+     Qbar           {30: 30}
+     W              {15: 2}
+     X              {5: 12}
+     d^c            {14: 15, 18: 15}
+     dbar           {14: 15, 18: 15}
+     e^c            {6: 5}
+     ebar           {6: 5}
+     gluon          {10: 6}
+     nu^c/singlet   {6: 10, 12: 10}
+     u^c            {8: 15}
+     ubar(u)        {8: 15}
+   order of W_b by class of counts of b:
+     (0, 30)  {15: 2}
+     (10, 20)  {10: 6}
+     (14, 16)  {30: 60}
+     (15, 15)  {5: 12, 9: 20, 12: 20}
+     (16, 14)  {14: 30, 18: 30}
+     (18, 12)  {6: 10, 8: 30, 12: 10}
+     (24, 6)  {6: 10}
+   order of W_b by the number of nodes b does not commute with:
+     2  {9: 2, 12: 2, 14: 2, 18: 4, 30: 2}
+     3  {5: 2, 6: 10, 8: 8, 9: 2, 12: 4, 14: 4, 18: 6, 30: 10}
+     4  {6: 10, 8: 6, 9: 2, 10: 4, 12: 10, 14: 8, 18: 14, 30: 28}
+     5  {5: 10, 8: 16, 9: 6, 12: 12, 14: 8, 18: 6, 30: 8}
+     6  {9: 6, 10: 2, 12: 2, 14: 8, 15: 2, 30: 12}
+     7  {9: 2}
+   order of W_b by |f(b)|:
+     |f| = 0  {6: 10, 10: 6, 12: 10, 15: 2}
+     |f| = 1  {30: 60}
+     |f| = 2  {14: 30, 18: 30}
+     |f| = 3  {9: 20, 12: 20}
+     |f| = 4  {8: 30}
+     |f| = 5  {5: 12}
+     |f| = 6  {6: 10}
+   spread of omega over the 240 under W_b (empty pixel 0.00854): by kind of b: min, mean, max; share of b with a larger spread
+     L              0.01604 0.02687 0.09938   larger: 20/20  equal: 0
+     Lbar           0.01604 0.02687 0.09938   larger: 20/20  equal: 0
+     Q              0.01271 0.01893 0.02604   larger: 30/30  equal: 0
+     Qbar           0.01271 0.01893 0.02604   larger: 30/30  equal: 0
+     W              0.01271 0.01271 0.01271   larger: 2/2  equal: 0
+     X              0.04938 0.04938 0.04938   larger: 12/12  equal: 0
+     d^c            0.02715 0.03877 0.24938   larger: 30/30  equal: 0
+     dbar           0.02715 0.03877 0.24938   larger: 30/30  equal: 0
+     e^c            0.03687 0.03687 0.03687   larger: 5/5  equal: 0
+     ebar           0.03687 0.03687 0.03687   larger: 5/5  equal: 0
+     gluon          0.02687 0.03687 0.04188   larger: 6/6  equal: 0
+     nu^c/singlet   0.02646 0.03938 0.05354   larger: 20/20  equal: 0
+     u^c            0.02125 0.03729 0.06813   larger: 15/15  equal: 0
+     ubar(u)        0.02125 0.03729 0.06813   larger: 15/15  equal: 0
+   mean over the 240 roots of each root's own clock E/Q under W_b (empty pixel 1.2128; roots with no dot left out): by kind of b: min, mean, max; roots with no dot at all
+     L              0.3375 1.1511 1.2875   roots with omega = 0: [0, 6, 72]
+     Lbar           0.3375 1.1511 1.2875   roots with omega = 0: [0, 6, 72]
+     Q              1.2522 1.3162 1.3892   roots with omega = 0: [0]
+     Qbar           1.2522 1.3162 1.3892   roots with omega = 0: [0]
+     W              1.2466 1.2466 1.2466   roots with omega = 0: [0]
+     X              1.0278 1.0278 1.0278   roots with omega = 0: [20]
+     d^c            0.0000 1.4020 1.6936   roots with omega = 0: [0, 2, 126]
+     dbar           0.0000 1.4020 1.6936   roots with omega = 0: [0, 2, 126]
+     e^c            1.2500 1.2500 1.2500   roots with omega = 0: [8]
+     ebar           1.2500 1.2500 1.2500   roots with omega = 0: [8]
+     gluon          1.3799 1.4328 1.4593   roots with omega = 0: [2, 4]
+     nu^c/singlet   0.9417 1.0619 1.2103   roots with omega = 0: [6, 20, 24]
+     u^c            0.7111 1.1640 1.2944   roots with omega = 0: [2, 12, 40]
+     ubar(u)        0.7111 1.1640 1.2944   roots with omega = 0: [2, 12, 40]
+   omega of the chi b itself under W_b against its empty-pixel share Q/30: (kind, Q/30) -> set of new shares
+     ('L', '1/2'): ['1/2', '1/3', '2/3', '2/9', '4/9']
+     ('Lbar', '1/2'): ['1/2', '1/3', '2/3', '2/9', '4/9']
+     ('Q', '8/15'): ['11/15', '2/3', '2/5', '4/15', '8/15']
+     ('Qbar', '8/15'): ['11/15', '2/3', '2/5', '4/15', '8/15']
+     ('W', '1'): ['1']
+     ('X', '1/2'): ['2/5', '4/5']
+     ('d^c', '7/15'): ['1', '1/3', '1/7', '3/7', '5/7', '5/9']
+     ('dbar', '7/15'): ['1', '1/3', '1/7', '3/7', '5/7', '5/9']
+     ('e^c', '1/5'): ['1/3']
+     ('ebar', '1/5'): ['1/3']
+     ('gluon', '2/3'): ['1', '1/2']
+     ('nu^c/singlet', '2/5'): ['1', '1/2', '1/3', '1/4']
+     ('u^c', '2/5'): ['1/2', '1/4']
+     ('ubar(u)', '2/5'): ['1/2', '1/4']
+   omega of the reader's root theta under W_b (empty pixel 8/15): values over all b: [('1', 14), ('1/2', 10), ('1/3', 20), ('11/15', 28), ('2/3', 16), ('3/4', 6), ('3/5', 14), ('3/7', 22), ('3/8', 16), ('5/6', 4), ('5/9', 28), ('7/12', 16), ('7/15', 34), ('7/8', 8), ('9/10', 4)]
+
+==============================================================================================================
+ITEM 3: two more mirrors b and c inside E8
+==============================================================================================================
+   <b,c> = +0 (400 random pairs): (W s_b s_c = W s_c s_b, same char. poly and rings): {(True, True): 400}; orders of W s_b s_c: {4: 7, 6: 33, 8: 41, 10: 10, 12: 85, 14: 50, 18: 35, 20: 28, 24: 49, 30: 62}
+   <b,c> = -1 (400 random pairs): (W s_b s_c = W s_c s_b, same char. poly and rings): {(False, False): 325, (False, True): 75}; orders of W s_b s_c: {4: 5, 6: 35, 8: 34, 10: 7, 12: 63, 14: 63, 18: 13, 20: 50, 24: 47, 30: 83}
+   <b,c> = +1 (400 random pairs): (W s_b s_c = W s_c s_b, same char. poly and rings): {(False, False): 341, (False, True): 59}; orders of W s_b s_c: {4: 3, 6: 32, 8: 34, 10: 6, 12: 63, 14: 58, 18: 15, 20: 62, 24: 36, 30: 91}
+   (odd elements again: three mirrors past... W s_b s_c has the parity of W: fixed space of odd dimension.)
+   a left and right partner with the root joining them: L = (-1, -2, -2, -3, -3, -3, -2, -1), e^c = (-1, -1, -2, -3, -2, -1, 0, 0), third = -(L + e^c) = (2, 3, 4, 6, 5, 4, 2, 1): kind L, class (15, 15), f = 3
+   kinds of the third root over all (L, e^c) with product -1: {'L': 60}
+   L_and_ec: L and e^c (product -1): 110 placements give 26 distinct steps; (order, cyclotomics): placements:
+        order   6 1.2.2.2.3.6          x 3
+        order   6 1.2.3.3.3            x 22
+        order  12 1.2.2.2.3.4          x 19
+        order  24 1.2.3.8              x 16
+        order  30 1.2.3.5              x 50
+   L_and_Q_perp: L and a perpendicular Q (product 0): 110 placements give 25 distinct steps; (order, cyclotomics): placements:
+        order   6 1.2.2.2.3.6          x 8
+        order   6 1.2.3.3.3            x 2
+        order  12 1.2.3.12             x 27
+        order  14 1.2.7                x 7
+        order  24 1.2.3.8              x 50
+        order  30 1.2.3.5              x 16
+   L_and_Q_plus: L and a Q with product +1: 110 placements give 14 distinct steps; (order, cyclotomics): placements:
+        order  12 1.2.3.12             x 18
+        order  20 1.2.4.5              x 3
+        order  24 1.2.3.8              x 55
+        order  30 1.2.3.5              x 34
+   L_and_minusL: a chi with its opposite (the same mirror twice): 110 placements give 11 distinct steps; (order, cyclotomics): placements:
+        order   6 1.2.2.2.3.6          x 24
+        order  24 1.2.3.8              x 28
+        order  30 1.2.3.5              x 58
+   the closed triple L, e^c, third all present, in this order: W s_L s_ec s_third = W s_ec: True: order 6: three mirrors closing a triangle act as ONE mirror (the middle one in the order).
+   the six orders of the triple (adjacent, before the nine): (order, cyclotomics): {(6, '2.2.3.3.6'): 2, (12, '3.3.12'): 4}
+
+==============================================================================================================
+ITEM 4: at E12 (the tick carried there through the wall, CRY-1572): the step W_12 with one more mirror (b, x)
+==============================================================================================================
+   mirror r = (b, 0) at the origin pixel, or (b, n_i) at the neighbouring pixel x = n_i; step G = W_12 s_r; growth factor = largest
+   eigenvalue modulus (floats from the exact characteristic polynomial); the empty pixel: 1.261230961.
+   distinct characteristic polynomials over the 5 x 240 mirrors: 273
+   mirror at pixel 0   : larger 112, smaller 128, equal 0; no growth (factor 1): 92; min 1.0, max 2.5707971, distinct values 21; mean of ln 0.286275 (empty 0.232088)
+   mirror at pixel n_1 : larger 217, smaller 23, equal 0; no growth (factor 1): 17; min 1.0, max 5.8109141, distinct values 128; mean of ln 0.941764 (empty 0.232088)
+   mirror at pixel n_2 : larger 221, smaller 19, equal 0; no growth (factor 1): 15; min 1.0, max 7.3045962, distinct values 167; mean of ln 1.10974 (empty 0.232088)
+   mirror at pixel n_3 : larger 221, smaller 19, equal 0; no growth (factor 1): 15; min 1.0, max 7.3045962, distinct values 167; mean of ln 1.10974 (empty 0.232088)
+   mirror at pixel n_4 : larger 217, smaller 23, equal 0; no growth (factor 1): 17; min 1.0, max 5.8109141, distinct values 128; mean of ln 0.941764 (empty 0.232088)
+   by kind of b: pixel: min / mean / max of the growth factor; (larger, smaller, equal, no growth)
+     L              at 0   : 1.0 / 1.21298 / 1.94686   (6, 14, 0, 14)
+     L              at n_1 : 1.0 / 2.85141 / 4.59217   (19, 1, 0, 1)
+     Lbar           at 0   : 1.0 / 1.21298 / 1.94686   (6, 14, 0, 14)
+     Lbar           at n_1 : 1.0 / 2.56418 / 4.43513   (17, 3, 0, 3)
+     Q              at 0   : 1.23039 / 1.63825 / 2.5708   (20, 10, 0, 0)
+     Q              at n_1 : 1.0 / 3.07356 / 5.13644   (28, 2, 0, 1)
+     Qbar           at 0   : 1.23039 / 1.63825 / 2.5708   (20, 10, 0, 0)
+     Qbar           at n_1 : 1.23039 / 3.16567 / 5.81091   (29, 1, 0, 0)
+     W              at 0   : 2.08102 / 2.08102 / 2.08102   (2, 0, 0, 0)
+     W              at n_1 : 2.08102 / 3.53353 / 4.98604   (2, 0, 0, 0)
+     X              at 0   : 1.0 / 1.0 / 1.0   (0, 12, 0, 12)
+     X              at n_1 : 1.0 / 2.22513 / 3.89991   (9, 3, 0, 3)
+     d^c            at 0   : 1.0 / 1.40276 / 2.16306   (14, 16, 0, 8)
+     d^c            at n_1 : 1.0 / 2.76878 / 4.74357   (27, 3, 0, 2)
+     dbar           at 0   : 1.0 / 1.40276 / 2.16306   (14, 16, 0, 8)
+     dbar           at n_1 : 1.17628 / 2.96342 / 4.77421   (29, 1, 0, 0)
+     e^c            at 0   : 1.0 / 1.0 / 1.0   (0, 5, 0, 5)
+     e^c            at n_1 : 1.0 / 1.55427 / 2.26844   (3, 2, 0, 2)
+     ebar           at 0   : 1.0 / 1.0 / 1.0   (0, 5, 0, 5)
+     ebar           at n_1 : 1.0 / 1.93622 / 2.90975   (4, 1, 0, 1)
+     gluon          at 0   : 1.64003 / 1.82981 / 2.20936   (6, 0, 0, 0)
+     gluon          at n_1 : 1.64003 / 3.21362 / 4.843   (6, 0, 0, 0)
+     nu^c/singlet   at 0   : 1.40127 / 1.61049 / 2.26844   (20, 0, 0, 0)
+     nu^c/singlet   at n_1 : 1.40127 / 2.92274 / 4.81502   (20, 0, 0, 0)
+     u^c            at 0   : 1.0 / 1.08765 / 1.6574   (2, 13, 0, 13)
+     u^c            at n_1 : 1.0 / 2.57676 / 4.15596   (13, 2, 0, 1)
+     ubar(u)        at 0   : 1.0 / 1.08765 / 1.6574   (2, 13, 0, 13)
+     ubar(u)        at n_1 : 1.0 / 2.22988 / 4.10377   (11, 4, 0, 3)
+   by day sum f(b), mirror at the origin pixel: f: roots, min / mean / max, values
+     f = -6:   5 roots: 1.0 / 1.0 / 1.0   1 values ['1.0']
+     f = -5:   6 roots: 1.0 / 1.0 / 1.0   1 values ['1.0']
+     f = -4:  15 roots: 1.0 / 1.08765 / 1.6574   2 values ['1.0', '1.657404']
+     f = -3:  20 roots: 1.0 / 1.21298 / 1.94686   4 values ['1.0', '1.401268', '1.781644', '1.946856']
+     f = -2:  30 roots: 1.0 / 1.40276 / 2.16306   7 values ['1.0', '1.176281', '1.457987', '1.657404', '1.823835', '2.118541', '2.163058']
+     f = -1:  30 roots: 1.23039 / 1.63825 / 2.5708   7 values ['1.230391', '1.457987', '1.722084', '2.006245', '2.065577', '2.238895', '2.570797']
+     f = +0:  28 roots: 1.40127 / 1.6911 / 2.26844   7 values ['1.401268', '1.55603', '1.640034', '1.781644', '2.081019', '2.209357', '2.268445']
+     f = +1:  30 roots: 1.23039 / 1.63825 / 2.5708   7 values ['1.230391', '1.457987', '1.722084', '2.006245', '2.065577', '2.238895', '2.570797']
+     f = +2:  30 roots: 1.0 / 1.40276 / 2.16306   7 values ['1.0', '1.176281', '1.457987', '1.657404', '1.823835', '2.118541', '2.163058']
+     f = +3:  20 roots: 1.0 / 1.21298 / 1.94686   4 values ['1.0', '1.401268', '1.781644', '1.946856']
+     f = +4:  15 roots: 1.0 / 1.08765 / 1.6574   2 values ['1.0', '1.657404']
+     f = +5:   6 roots: 1.0 / 1.0 / 1.0   1 values ['1.0']
+     f = +6:   5 roots: 1.0 / 1.0 / 1.0   1 values ['1.0']
+   is the growth factor (mirror at the origin) a function of f(b): (False, 13); at n_1: (False, 13)
+   is the growth factor (mirror at the origin) a function of class of counts: (False, 7); at n_1: (False, 7)
+   is the growth factor (mirror at the origin) a function of the bit <b, theta>: (False, 5); at n_1: (False, 5)
+   is the growth factor (mirror at the origin) a function of ring of W: (False, 23); at n_1: (False, 23)
+   is the growth factor (mirror at the origin) a function of ring up to sign: (False, 12); at n_1: (False, 12)
+   is the growth factor (mirror at the origin) a function of products with nodes 8 and 0 (p_8, <b,theta>): (False, 13); at n_1: (False, 13)
+   is the growth factor (mirror at the origin) a function of products with the nine nodes: (True, 240); at n_1: (True, 240)
+   correlation of ln(growth factor) with f (mirror at 0): -0.000
+   correlation of ln(growth factor) with |f| (mirror at 0): -0.601
+   correlation of ln(growth factor) with Q/30 of b (mirror at 0): +0.359
+   correlation of ln(growth factor) with <b,theta> (mirror at 0): +0.000
+   correlation of ln(growth factor) with f (mirror at n_1): +0.134
+   correlation of ln(growth factor) with |f| (mirror at n_1): -0.316
+   correlation of ln(growth factor) with Q/30 of b (mirror at n_1): +0.232
+   correlation of ln(growth factor) with <b,theta> (mirror at n_1): -0.662
+   (s_r = s_(-r): at the origin b and -b give the same step; at n_i the mirrors (b, n_i) and (-b, n_i) differ.)
+     theta      kind Qbar      : 0: 2.5707971, n_1: 1.2303914, n_2: 1.1762808, n_3: 1.0, n_4: 1.0
+     -theta     kind Q         : 0: 2.5707971, n_1: 5.1364416, n_2: 7.2063973, n_3: 7.3045962, n_4: 5.8109141
+     a_1        kind d^c       : 0: 1.0, n_1: 2.7016516, n_2: 3.4044285, n_3: 3.4563166, n_4: 2.9455925
+     a_4 (hub)  kind ebar      : 0: 1.0, n_1: 2.9097454, n_2: 3.3397836, n_3: 3.1456685, n_4: 2.2684447
+     a_8        kind Q         : 0: 1.2303914, n_1: 2.8900536, n_2: 3.1779791, n_3: 3.0827925, n_4: 2.5707971
+     u_2 (W)    kind W         : 0: 2.081019, n_1: 2.081019, n_2: 2.2670551, n_3: 2.2670551, n_4: 2.081019
+   largest at the origin: [((-2, -3, -4, -6, -5, -4, -3, -2), 'Q', -1, '2.5707971'), ((-2, -3, -4, -5, -4, -3, -2, -1), 'Qbar', 1, '2.5707971'), ((2, 3, 4, 5, 4, 3, 2, 1), 'Q', -1, '2.5707971'), ((2, 3, 4, 6, 5, 4, 3, 2), 'Qbar', 1, '2.5707971'), ((-1, -2, -3, -4, -4, -3, -2, -1), 'nu^c/singlet', 0, '2.2684447')]
+   smallest at the origin: [((-2, -3, -4, -6, -4, -3, -2, -1), 'X', -5, '1.0'), ((-2, -2, -3, -5, -4, -3, -2, -1), 'ubar(u)', -4, '1.0'), ((-1, -2, -3, -5, -4, -3, -2, -1), 'e^c', -6, '1.0'), ((-1, -2, -3, -4, -3, -2, -1, 0), 'ubar(u)', -4, '1.0'), ((-1, -2, -2, -4, -3, -3, -2, -1), 'Lbar', -3, '1.0')]
+
+==============================================================================================================
+ITEM 5: which mirrors are 'present'; a play of R-a and R-b for 60 ticks (whole numbers; an exploration)
+==============================================================================================================
+   (R-c) roots by the number of the nine nodes they are perpendicular to: 
+         [(2, 2), (3, 32), (4, 66), (5, 82), (6, 46), (7, 12)] ; perpendicular to all nine: 0 (the nine span the eight directions)
+
+   cast: lone a_1 (1 chi)
+     R-a V1: count of chi 1 -> 1; chi-ticks with a non-perpendicular mirror at its pixel: 0 of 60; turned: 60; at ticks 1,2,3,4,5,10,30,60: [0, 0, 0, 0, 0, 0, 0, 0]; kinds at tick 60: 1; pixels: 1; distinct outcomes over 5 orders: 1; same as with no mirrors: False
+     R-a V2: count of chi 1 -> 1; chi-ticks with a non-perpendicular mirror at its pixel: 0 of 60; turned: 0; at ticks 1,2,3,4,5,10,30,60: [0, 0, 0, 0, 0, 0, 0, 0]; kinds at tick 60: 1; pixels: 1; distinct outcomes over 5 orders: 1; same as with no mirrors: True
+     R-b V1: count of chi 1 -> 1; chi-ticks with a non-perpendicular mirror at its pixel: 0 of 60; turned: 32; at ticks 1,2,3,4,5,10,30,60: [0, 0, 0, 0, 0, 0, 0, 0]; kinds at tick 60: 1; pixels: 1; distinct outcomes over 5 orders: 1; same as with no mirrors: False
+     R-b V2: count of chi 1 -> 1; chi-ticks with a non-perpendicular mirror at its pixel: 0 of 60; turned: 0; at ticks 1,2,3,4,5,10,30,60: [0, 0, 0, 0, 0, 0, 0, 0]; kinds at tick 60: 1; pixels: 1; distinct outcomes over 5 orders: 1; same as with no mirrors: True
+
+   cast: pair a_1, a_3 (product -1) (2 chi)
+     R-a V1: count of chi 2 -> 2; chi-ticks with a non-perpendicular mirror at its pixel: 4 of 120; turned: 120; at ticks 1,2,3,4,5,10,30,60: [2, 2, 0, 0, 0, 0, 0, 0]; kinds at tick 60: 2; pixels: 2; distinct outcomes over 5 orders: 3; same as with no mirrors: False
+     R-a V2: count of chi 2 -> 2; chi-ticks with a non-perpendicular mirror at its pixel: 120 of 120; turned: 120; at ticks 1,2,3,4,5,10,30,60: [2, 2, 2, 2, 2, 2, 2, 2]; kinds at tick 60: 1; pixels: 1; distinct outcomes over 5 orders: 1; same as with no mirrors: False
+     R-b V1: count of chi 2 -> 2; chi-ticks with a non-perpendicular mirror at its pixel: 11 of 120; turned: 65; at ticks 1,2,3,4,5,10,30,60: [2, 1, 0, 0, 0, 0, 0, 2]; kinds at tick 60: 2; pixels: 1; distinct outcomes over 5 orders: 2; same as with no mirrors: False
+     R-b V2: count of chi 2 -> 2; chi-ticks with a non-perpendicular mirror at its pixel: 72 of 120; turned: 72; at ticks 1,2,3,4,5,10,30,60: [2, 0, 2, 0, 0, 2, 2, 2]; kinds at tick 60: 1; pixels: 1; distinct outcomes over 5 orders: 1; same as with no mirrors: False
+
+   cast: pair a_1, a_2 (product 0) (2 chi)
+     R-a V1: count of chi 2 -> 2; chi-ticks with a non-perpendicular mirror at its pixel: 0 of 120; turned: 120; at ticks 1,2,3,4,5,10,30,60: [0, 0, 0, 0, 0, 0, 0, 0]; kinds at tick 60: 2; pixels: 2; distinct outcomes over 5 orders: 1; same as with no mirrors: False
+     R-a V2: count of chi 2 -> 2; chi-ticks with a non-perpendicular mirror at its pixel: 0 of 120; turned: 0; at ticks 1,2,3,4,5,10,30,60: [0, 0, 0, 0, 0, 0, 0, 0]; kinds at tick 60: 2; pixels: 2; distinct outcomes over 5 orders: 1; same as with no mirrors: True
+     R-b V1: count of chi 2 -> 2; chi-ticks with a non-perpendicular mirror at its pixel: 0 of 120; turned: 62; at ticks 1,2,3,4,5,10,30,60: [0, 0, 0, 0, 0, 0, 0, 0]; kinds at tick 60: 2; pixels: 2; distinct outcomes over 5 orders: 1; same as with no mirrors: False
+     R-b V2: count of chi 2 -> 2; chi-ticks with a non-perpendicular mirror at its pixel: 0 of 120; turned: 0; at ticks 1,2,3,4,5,10,30,60: [0, 0, 0, 0, 0, 0, 0, 0]; kinds at tick 60: 2; pixels: 2; distinct outcomes over 5 orders: 1; same as with no mirrors: True
+
+   cast: closed triple a_1, a_3, -(a_1+a_3) (3 chi)
+     R-a V1: count of chi 3 -> 3; chi-ticks with a non-perpendicular mirror at its pixel: 14 of 180; turned: 180; at ticks 1,2,3,4,5,10,30,60: [3, 3, 0, 0, 0, 0, 0, 2]; kinds at tick 60: 2; pixels: 2; distinct outcomes over 5 orders: 3; same as with no mirrors: False
+     R-a V2: count of chi 3 -> 3; chi-ticks with a non-perpendicular mirror at its pixel: 122 of 180; turned: 121; at ticks 1,2,3,4,5,10,30,60: [3, 3, 2, 2, 2, 2, 2, 2]; kinds at tick 60: 2; pixels: 2; distinct outcomes over 5 orders: 4; same as with no mirrors: False
+     R-b V1: count of chi 3 -> 3; chi-ticks with a non-perpendicular mirror at its pixel: 13 of 180; turned: 102; at ticks 1,2,3,4,5,10,30,60: [3, 2, 0, 0, 0, 0, 0, 2]; kinds at tick 60: 2; pixels: 2; distinct outcomes over 5 orders: 3; same as with no mirrors: False
+     R-b V2: count of chi 3 -> 3; chi-ticks with a non-perpendicular mirror at its pixel: 73 of 180; turned: 73; at ticks 1,2,3,4,5,10,30,60: [3, 0, 2, 0, 0, 2, 2, 2]; kinds at tick 60: 2; pixels: 2; distinct outcomes over 5 orders: 3; same as with no mirrors: False
+
+   cast: the nine nodes' roots (9 chi)
+     R-a V1: count of chi 9 -> 9; chi-ticks with a non-perpendicular mirror at its pixel: 15 of 540; turned: 540; at ticks 1,2,3,4,5,10,30,60: [9, 4, 2, 0, 0, 0, 0, 0]; kinds at tick 60: 9; pixels: 8; distinct outcomes over 5 orders: 5; same as with no mirrors: False
+     R-a V2: count of chi 9 -> 9; chi-ticks with a non-perpendicular mirror at its pixel: 367 of 540; turned: 367; at ticks 1,2,3,4,5,10,30,60: [9, 8, 8, 6, 6, 6, 6, 6]; kinds at tick 60: 5; pixels: 5; distinct outcomes over 5 orders: 5; same as with no mirrors: False
+     R-b V1: count of chi 9 -> 9; chi-ticks with a non-perpendicular mirror at its pixel: 17 of 540; turned: 292; at ticks 1,2,3,4,5,10,30,60: [8, 6, 1, 0, 0, 0, 0, 2]; kinds at tick 60: 9; pixels: 7; distinct outcomes over 5 orders: 5; same as with no mirrors: False
+     R-b V2: count of chi 9 -> 9; chi-ticks with a non-perpendicular mirror at its pixel: 96 of 540; turned: 95; at ticks 1,2,3,4,5,10,30,60: [8, 7, 5, 2, 0, 2, 2, 4]; kinds at tick 60: 8; pixels: 5; distinct outcomes over 5 orders: 5; same as with no mirrors: False
+
+   cast: all 240 at one pixel (240 chi)
+     R-a V1: count of chi 240 -> 240; chi-ticks with a non-perpendicular mirror at its pixel: 3395 of 14400; turned: 13896; at ticks 1,2,3,4,5,10,30,60: [240, 238, 234, 228, 224, 97, 18, 5]; kinds at tick 60: 147; pixels: 231; distinct outcomes over 5 orders: 5; same as with no mirrors: False
+     R-a V2: count of chi 240 -> 240; chi-ticks with a non-perpendicular mirror at its pixel: 12109 of 14400; turned: 8904; at ticks 1,2,3,4,5,10,30,60: [240, 240, 238, 234, 220, 200, 201, 195]; kinds at tick 60: 81; pixels: 102; distinct outcomes over 5 orders: 5; same as with no mirrors: False
+     R-b V1: count of chi 240 -> 240; chi-ticks with a non-perpendicular mirror at its pixel: 2267 of 14400; turned: 8005; at ticks 1,2,3,4,5,10,30,60: [238, 236, 230, 220, 198, 66, 8, 2]; kinds at tick 60: 134; pixels: 232; distinct outcomes over 5 orders: 5; same as with no mirrors: False
+     R-b V2: count of chi 240 -> 240; chi-ticks with a non-perpendicular mirror at its pixel: 5700 of 14400; turned: 3976; at ticks 1,2,3,4,5,10,30,60: [238, 236, 230, 222, 188, 90, 72, 72]; kinds at tick 60: 93; pixels: 140; distinct outcomes over 5 orders: 5; same as with no mirrors: False
+
+   cast: all 240 at each of five pixels (0 and the four links) (1200 chi)
+     R-a V1: count of chi 1200 -> 1200; chi-ticks with a non-perpendicular mirror at its pixel: 26591 of 72000; turned: 69857; at ticks 1,2,3,4,5,10,30,60: [1200, 1192, 1180, 1163, 1150, 918, 317, 113]; kinds at tick 60: 237; pixels: 1101; distinct outcomes over 5 orders: 5; same as with no mirrors: False
+     R-a V2: count of chi 1200 -> 1200; chi-ticks with a non-perpendicular mirror at its pixel: 64168 of 72000; turned: 48366; at ticks 1,2,3,4,5,10,30,60: [1200, 1200, 1193, 1182, 1164, 1062, 1057, 1052]; kinds at tick 60: 193; pixels: 438; distinct outcomes over 5 orders: 5; same as with no mirrors: False
+     R-b V1: count of chi 1200 -> 1200; chi-ticks with a non-perpendicular mirror at its pixel: 19944 of 72000; turned: 44777; at ticks 1,2,3,4,5,10,30,60: [1190, 1182, 1163, 1140, 1099, 759, 156, 27]; kinds at tick 60: 240; pixels: 1137; distinct outcomes over 5 orders: 5; same as with no mirrors: False
+     R-b V2: count of chi 1200 -> 1200; chi-ticks with a non-perpendicular mirror at its pixel: 37631 of 72000; turned: 27196; at ticks 1,2,3,4,5,10,30,60: [1190, 1182, 1163, 1148, 1080, 738, 591, 528]; kinds at tick 60: 213; pixels: 571; distinct outcomes over 5 orders: 5; same as with no mirrors: False
+
+   one application of the mirrors at one pixel (no W, no hop), all orders of the list:
+     pair a_1, a_3 (product -1), V1: 2 orders -> 2 outcomes
+         [(1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0)] -> [(-1, 0, -1, 0, 0, 0, 0, 0), (1, 0, 0, 0, 0, 0, 0, 0)]   kinds ['u^c', 'd^c']
+         [(1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0)] -> [(0, 0, 1, 0, 0, 0, 0, 0), (-1, 0, -1, 0, 0, 0, 0, 0)]   kinds ['d^c', 'u^c']
+     pair a_1, a_3 (product -1), V2: 2 orders -> 1 outcomes
+         [(1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0)] -> [(1, 0, 1, 0, 0, 0, 0, 0), (1, 0, 1, 0, 0, 0, 0, 0)]   kinds ['ubar(u)', 'ubar(u)']
+     pair a_1, a_2 (product 0), V1: 2 orders -> 1 outcomes
+         [(1, 0, 0, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0, 0)] -> [(-1, 0, 0, 0, 0, 0, 0, 0), (0, -1, 0, 0, 0, 0, 0, 0)]   kinds ['dbar', 'L']
+     pair a_1, a_2 (product 0), V2: 2 orders -> 1 outcomes
+         [(1, 0, 0, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0, 0)] -> [(1, 0, 0, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0, 0)]   kinds ['d^c', 'Lbar']
+     closed triple a_1, a_3, -(a_1+a_3), V1: 6 orders -> 3 outcomes
+         [(1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0), (-1, 0, -1, 0, 0, 0, 0, 0)] -> [(-1, 0, 0, 0, 0, 0, 0, 0), (1, 0, 1, 0, 0, 0, 0, 0), (0, 0, -1, 0, 0, 0, 0, 0)]   kinds ['dbar', 'ubar(u)', 'dbar']
+         [(1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0), (-1, 0, -1, 0, 0, 0, 0, 0)] -> [(0, 0, -1, 0, 0, 0, 0, 0), (-1, 0, 0, 0, 0, 0, 0, 0), (1, 0, 1, 0, 0, 0, 0, 0)]   kinds ['dbar', 'dbar', 'ubar(u)']
+         [(1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0), (-1, 0, -1, 0, 0, 0, 0, 0)] -> [(1, 0, 1, 0, 0, 0, 0, 0), (0, 0, -1, 0, 0, 0, 0, 0), (-1, 0, 0, 0, 0, 0, 0, 0)]   kinds ['ubar(u)', 'dbar', 'dbar']
+     closed triple a_1, a_3, -(a_1+a_3), V2: 6 orders -> 6 outcomes
+         [(1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0), (-1, 0, -1, 0, 0, 0, 0, 0)] -> [(-1, 0, -1, 0, 0, 0, 0, 0), (-1, 0, -1, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0)]   kinds ['u^c', 'u^c', 'd^c']
+         [(1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0), (-1, 0, -1, 0, 0, 0, 0, 0)] -> [(-1, 0, -1, 0, 0, 0, 0, 0), (-1, 0, -1, 0, 0, 0, 0, 0), (1, 0, 0, 0, 0, 0, 0, 0)]   kinds ['u^c', 'u^c', 'd^c']
+         [(1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0), (-1, 0, -1, 0, 0, 0, 0, 0)] -> [(-1, 0, -1, 0, 0, 0, 0, 0), (1, 0, 0, 0, 0, 0, 0, 0), (1, 0, 0, 0, 0, 0, 0, 0)]   kinds ['u^c', 'd^c', 'd^c']
+         [(1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0), (-1, 0, -1, 0, 0, 0, 0, 0)] -> [(0, 0, 1, 0, 0, 0, 0, 0), (-1, 0, -1, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0)]   kinds ['d^c', 'u^c', 'd^c']
+         [(1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0), (-1, 0, -1, 0, 0, 0, 0, 0)] -> [(0, 0, 1, 0, 0, 0, 0, 0), (1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0)]   kinds ['d^c', 'd^c', 'd^c']
+         [(1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0), (-1, 0, -1, 0, 0, 0, 0, 0)] -> [(0, 0, 1, 0, 0, 0, 0, 0), (1, 0, 0, 0, 0, 0, 0, 0), (1, 0, 0, 0, 0, 0, 0, 0)]   kinds ['d^c', 'd^c', 'd^c']
+     chain a_1 - a_3 - a_4 (a forest), V1: 6 orders -> 4 outcomes as sets of roots
+     chain a_1 - a_3 - a_4 (a forest), V2: 6 orders -> 4 outcomes as sets of roots
+     the nine nodes' roots as chi and mirrors (V1), 300 random orders: 140 distinct outcomes as sets (the nine form a tree: the
+     256 products are conjugate, but the cast is not carried along by the conjugation: the outcome differs).
+
+written: out.txt, results.json

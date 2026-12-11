@@ -1,0 +1,30 @@
+box L = 64, a_B = 4.0, g = 0.785398, m = pi/4; continuum ground level E1c = -0.031250; 10 s
+levels (E, E/E1c): [(-0.046917, 1.5013), (-0.010493, 0.3358), (-0.007552, 0.2417), (-0.007552, 0.2417), (-0.007552, 0.2417), (-0.004557, 0.1458), (-0.003917, 0.1253), (-0.003917, 0.1253), (-0.001009, 0.0323), (-0.001009, 0.0323)]
+parity of the first six: [1.0, 1.0, -1.0, -1.0, -1.0, 1.0]
+2s is state 1: E = -0.010493; 2p are states [2, 3, 4]: E = [-0.007552, -0.007552, -0.007552]
+level differences: 2p - 1s = 0.039365 = 1.2597 |E1c| = 0.8390 of the net's ground level; 2s - 1s = 0.036424; 2p - 2s = 0.002941
+run 1933 (L = 192): 2p - 1s = 0.038988 = (1.5013 - 0.2537) |E1c| = 1.2476 |E1c| = 0.8310 of its ground level; here/there = 1.0097
+matrix elements <n=2 | v_z | 1s>: 2p: [ 0.-0.007033j -0.+0.009904j  0.-0.063664j]; |M| = 0.064812; 2s: 1.12e-17+2.94e-16j
+<2p|z|1s> = 1.6473 = 0.4118 a_B (hydrogen 0.7449 a_B); |M| / (w0 <2p|z|1s>) = 0.9995 (1 if v = i[H, z]); <2s|z|1s> = 1.93e-04
+so the Rabi frequency is Omega_R = A0 |M|, and the selection: the 2s matrix element is 4.5e-15 of the 2p's
+
+reduced model, 18 states, A0 = 0.06172 (Omega_R = 0.004), 2400 ticks, with the A^2 term: largest occupation of the 2p shell and of the 2s against the driving frequency
+   Omega/w0 = 0.70: max P(2p) = 0.0932  (two-level formula 0.1029), max P(2s) = 6.24e-05, least P(1s) = 0.8930, max outside n = 1, 2: 0.0207
+   Omega/w0 = 0.80: max P(2p) = 0.1835  (two-level formula 0.2052), max P(2s) = 8.13e-05, least P(1s) = 0.7920, max outside n = 1, 2: 0.0311
+   Omega/w0 = 0.90: max P(2p) = 0.4301  (two-level formula 0.5080), max P(2s) = 2.21e-04, least P(1s) = 0.5672, max outside n = 1, 2: 0.0456
+   Omega/w0 = 0.94: max P(2p) = 0.6424  (two-level formula 0.7415), max P(2s) = 3.42e-04, least P(1s) = 0.3283, max outside n = 1, 2: 0.0712
+   Omega/w0 = 0.97: max P(2p) = 0.8310  (two-level formula 0.9198), max P(2s) = 5.17e-04, least P(1s) = 0.1370, max outside n = 1, 2: 0.0976
+   Omega/w0 = 0.98: max P(2p) = 0.8894  (two-level formula 0.9627), max P(2s) = 5.73e-04, least P(1s) = 0.0817, max outside n = 1, 2: 0.1098
+   Omega/w0 = 0.99: max P(2p) = 0.9343  (two-level formula 0.9904), max P(2s) = 6.27e-04, least P(1s) = 0.0393, max outside n = 1, 2: 0.1214
+   Omega/w0 = 1.00: max P(2p) = 0.9579  (two-level formula 1.0000), max P(2s) = 6.76e-04, least P(1s) = 0.0182, max outside n = 1, 2: 0.1328
+   Omega/w0 = 1.01: max P(2p) = 0.9661  (two-level formula 0.9904), max P(2s) = 7.19e-04, least P(1s) = 0.0055, max outside n = 1, 2: 0.1436
+   Omega/w0 = 1.02: max P(2p) = 0.9567  (two-level formula 0.9627), max P(2s) = 7.69e-04, least P(1s) = 0.0001, max outside n = 1, 2: 0.1555
+   Omega/w0 = 1.03: max P(2p) = 0.9185  (two-level formula 0.9198), max P(2s) = 8.38e-04, least P(1s) = 0.0052, max outside n = 1, 2: 0.1639
+   Omega/w0 = 1.06: max P(2p) = 0.7515  (two-level formula 0.7415), max P(2s) = 9.74e-04, least P(1s) = 0.0566, max outside n = 1, 2: 0.2144
+   Omega/w0 = 1.10: max P(2p) = 0.6006  (two-level formula 0.5080), max P(2s) = 1.05e-03, least P(1s) = 0.1833, max outside n = 1, 2: 0.5216
+   Omega/w0 = 1.20: max P(2p) = 0.2454  (two-level formula 0.2052), max P(2s) = 5.89e-04, least P(1s) = 0.1910, max outside n = 1, 2: 0.6810
+   Omega/w0 = 1.30: max P(2p) = 0.1337  (two-level formula 0.1029), max P(2s) = 1.27e-04, least P(1s) = 0.7227, max outside n = 1, 2: 0.1856
+   peak at Omega/w0 = 1.01
+   at resonance: first maximum of P(2p) = 0.9343 at tick 836; pi/Omega_R = 785
+   weak drive (Omega_R = 0.0004) at the 1s-2s difference for 7853 ticks: max P(2s) = 7.01e-08, max P(2p) = 0.0181 (off resonance by 0.00294: two-level 0.0182)
+   the same drive at the 1s-2p difference: max P(2p) = 0.9995, max P(2s) = 3.90e-06

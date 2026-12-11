@@ -1,0 +1,13 @@
+cl4 slice 0 2
+cl4 slice 4 6
+cl4 slice 8 12
+cl4 slice 12 18
+cl4 slice 16 23
+cl4 slice 20 28
+cl4 slice 24 32
+cl4 slice 28 36
+cl4 slice 32 40
+cl4 slice 36 45
+cl4 slice 40 50
+cl4 slice 44 54
+done cl4 57.32626795768738

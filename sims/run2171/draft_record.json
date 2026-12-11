@@ -1,0 +1,81 @@
+[
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "origin": "ours",
+  "rung": "The turn above E8",
+  "status": "computed",
+  "weight": "major",
+  "runs": [
+   2171
+  ],
+  "title": "Angle and rapidity are one function of the storey: sin((n+1)z/2) = sin((n-3)z/2) + sin((n-5)z/2) for every Coxeter angle of E4 to E8, the same with sinh for the boost of E10 and above; n = 9 + 30 z^2 + .., 30 = 2 x 3 x 5; the continuation is theta -> i eta, not the modem's map",
+  "statement": "Computed (run 2171, a subagent's run; the Coxeter polynomial [x^(n-2)(x^3 - x - 1) + x^3 + x^2 - 1]/(x - 1) checked exactly against the product of the n reflections for n = 4..16; identities at 40 digits; series by sympy). STRUCTURE. Dividing the polynomial by x^((n+1)/2): S((n+1)z/2) = S((n-3)z/2) + S((n-5)z/2), with S = sin and z = 2 pi m/h for every exponent of E4..E8 (h = 5, 8, 12, 18, 30; E8: sin 54 = sin 30 + sin 18 degrees), and S = sinh, z = eta_n = ln lambda_n for n = 10..24. As one function: n(z) = 5 + (1/z) ln[(e^(-3z) - e^(-z) - 1)/(e^(3z) - e^z - 1)] = 9 + 30 z^2 + (455/2) z^4 + (24661/12) z^6 + .., even in z; z^2 = -(2 pi/h)^2 below nine, 0 at E9, eta^2 above. The slope 30 is Phi_2 Phi_3 Phi_5 at x = 1 (E9's polynomial is (x-1)^2 Phi_2 Phi_3 Phi_5). 9 - n = 4 sin^2(theta/2) R_n below and n - 9 = 4 sinh^2(eta/2) R_n above, R_n the product of (1 - x) over the other roots, R_9 = 30. Under the modem's map u = sin theta = tanh phi the Coxeter angles give: E6 u = 1/2 (N = 1/3) and sqrt3/2; E7 u = sin 20, 40, 80 degrees; E8 u = sin 12, 24, 48, 84 degrees; none equals a boost on file (3/13, sqrt3/7, 1/5 of CRY-1518; 4 sqrt7/11 at E17; tanh ln lambda_n). NOT shown: a meaning for z between storeys; that the quarter turn theta -> i eta and the modem's map are one statement (artanh sin(2 pi/30) = 0.2110 against eta_10 = 0.1624); Niven and the Galois argument are by hand. READING: the modem is the zero of one function whose two sides are a turn and a boost.",
+  "open": "Whether theta -> i eta and u = sin theta = tanh phi can be made one statement; whether 30 here is the product of the three periods or E8's Coxeter number (they coincide).",
+  "open_class": "lead",
+  "see": [
+   "CRY-1753",
+   "CRY-1757",
+   "CRY-1281",
+   "CRY-1312",
+   "CRY-1518",
+   "CRY-1907"
+  ],
+  "rests": []
+ },
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "origin": "ours",
+  "rung": "The turn above E8",
+  "status": "computed",
+  "weight": "major",
+  "runs": [
+   2171
+  ],
+  "title": "Every Lorentzian storey holds nine finite crystals of rank n - 1 with nine clocks, one per node of E9; N-perp = E8 + the steps is the only one holding E8 whole; neither the tick nor the turn keeps any; lattice roots add E8 + D_(n-9) and, at E19 to E24, E8 + E8 + D_(n-17) (E20: two E8s and an A3)",
+  "statement": "Computed, exact (run 2171; n = 9..24; observer's side for the crystals, the tick and turn above the stack are a probe). STRUCTURE. Leaving out node j = 1..9 of E_n (n >= 10) the real roots are D_(n-1), A_(n-1), A_(n-2)+A1, A_(n-4)+A2+A1, A_(n-5)+A4, D5+A_(n-6), E6+A_(n-7), E7+A_(n-8), E8+A_(n-9), each of rank n - 1 and orthogonal to the weight w_j with <w_j,w_j> = det(R_j)/(9 - n) < 0 (node 9: N/(n-9)); nodes >= 10 give null or space-like lines; at n = 9 no time-like line. That these are all maximal finite systems of real roots is a textbook theorem, from memory. The tick fixes exactly delta and alpha_11..alpha_n (signature (n-10,0) + a null line): W n_1 = n_1, W n_j = n_j + n_1 + theta; the turn fixes nothing; so no time-like line and no maximal definite crystal is kept. Of the node-9 crystal the tick fixes pointwise the steps among links 2..k and sends 126 roots of E8 (an E7) to roots of E8; at E12 six of the twelve steps of space are fixed, six leave. The Weyl vector is time-like and orthogonal to no real root; the clock nearest it is node 5, 6, 7 (n = 10..13, 14..19, 20..24). Norm-2 vectors that are not real roots (time axes inside M_n, weights <= 6): E8 + D_(n-9) (n = 13..24), E8 + A_(n-10) + A1 with a clock of norm -2 at every n >= 11, CRY-1902's series, and E8 + E8 + D_(n-17) at n = 19..24 (A1+A1, A3, D4..D7). NOT shown: a complete list of lattice-root crystals (axes with a part in E8 not searched); non-reality of the extra roots is by hand. READING: discreteness above nine is a choice of clock; the observer's clock gives space as the crystal A_(n-9).",
+  "open": "Other time axes; E20 = E8 + E8 + A3 + line placed explicitly against N and E17's t.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1902",
+   "CRY-1907",
+   "CRY-1757",
+   "CRY-1759",
+   "CRY-1896",
+   "CRY-951"
+  ],
+  "rests": []
+ },
+ {
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "kind": "result",
+  "origin": "ours",
+  "rung": "Eight links",
+  "status": "computed",
+  "weight": "major",
+  "runs": [
+   2171
+  ],
+  "title": "The complement of E_k in E_n is (E_k-perp in E8) + M_n: Lorentzian for every k once n >= 10; (3,1) at (6,10), (7,11), (8,12); E6-perp in E10 is isometric to E12's space-time with four null links, E7-perp in E11 is not; a worth for clusters kept apart on the links gives 0 : 2 : 4",
+  "statement": "Computed, exact (run 2171; k = 1..8, n <= 16; observer's side). STRUCTURE. Q_k = E_k-perp in E8 = E7, D6, A5, A4, A3, A2, A1, 0; E_k-perp in E_n = Q_k + M_n as lattices for n >= 9, determinant det(Q_k)(9 - n), signature (n-k-1, 1) for n >= 10, (8-k, 0) plus a null line at n = 9, definite below. (5,9) is A3 + Z delta. E6-perp in E10 = A2 + U has the null links n_1, n_2, n_1+n_2+x, n_1+n_2+y (x, y roots of the A2, <x,y> = 1) with Gram 1 - J, a basis: isometric to M_12; the tick fixes one of them and no step and does not keep the lattice. E7-perp in E11 = A1 + M_11 (determinant -4) has no such four (box search; index^2 = 3/4 by hand). In E10, E_k-perp = M_(18-k) for k = 3..8 (by determinant and Q_k = A_(8-k); explicit for k = 6). Worth with nucleon roots (runs 2156 to 2168, tick's frame) each on its own link of E12: -|sum (a_i + n_j(i))|^2 = A(A-1) - |sum a_i|^2 = 0 (deuteron, a null vector), 2 (triton), 4 (closed four, whose links part is N); on the definite side 3, 19/4, 8; the occupation term is twice the number of pairs apart and saturates at four. As a guide only against 1 : 3.813 : 12.720 (as quoted in CRY-1898): no match. NOT shown: any quantity that gives the measured ratios; M_(18-k) explicitly for k other than 6. READING: E10 already holds the space-times of E11 to E15 as complements of E7 to E3.",
+  "open": "Whether the space-time inside E10 (complement of the sixteen's storey) is used by anything; no worth found.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1902",
+   "CRY-1901",
+   "CRY-410",
+   "CRY-407",
+   "CRY-1898",
+   "CRY-1899",
+   "CRY-1897"
+  ],
+  "rests": []
+ }
+]

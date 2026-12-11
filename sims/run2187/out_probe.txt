@@ -1,0 +1,7 @@
+base [0.7 0.  0. ] eps 0.01 max ||P_w(dir1) - P_w(dir2)|| 0.007585544694482874  w-t gap 2.2807468347263438e-05
+base [0.7 0.  0. ] eps 0.001 max ||P_w(dir1) - P_w(dir2)|| 0.0007582410564151015  w-t gap 2.2807761390630787e-07
+base [0 0 0] eps 0.01 max ||P_w(dir1) - P_w(dir2)|| 0.21289528727126883  w-t gap 1.4084184929430421e-09
+base [0 0 0] eps 0.001 max ||P_w(dir1) - P_w(dir2)|| 0.21071351676284003  w-t gap 1.4099832412739488e-13
+base [0.7     3.14159 0.     ] eps 0.01 max ||P_w(dir1) - P_w(dir2)|| 0.007585544687780277  w-t gap 1.1427939788654755
+base [0.7     3.14159 0.     ] eps 0.001 max ||P_w(dir1) - P_w(dir2)|| 0.0007582401365197333  w-t gap 1.1428350519590236
+share of q where w_w > pi - w_t (w above the heavy band; 2185's sorted pick 9:13 takes a heavy state): 0.0

@@ -1,0 +1,1301 @@
+{
+ "W_commutes_with_minus1": true,
+ "kinds": {
+  "dbar": 30,
+  "d^c": 30,
+  "L": 20,
+  "Lbar": 20,
+  "u^c": 15,
+  "ubar(u)": 15,
+  "Qbar": 30,
+  "Q": 30,
+  "e^c": 5,
+  "ebar": 5,
+  "nu^c/singlet": 20,
+  "X": 12,
+  "gluon": 6,
+  "W": 2
+ },
+ "n_matter_particle_roots": 100,
+ "n_singlet_roots": 20,
+ "singlets_closed_under_minus": true,
+ "matter_by_kind": {
+  "d^c": 30,
+  "L": 20,
+  "u^c": 15,
+  "Q": 30,
+  "e^c": 5
+ },
+ "mirror_by_kind": {
+  "dbar": 30,
+  "Lbar": 20,
+  "ubar(u)": 15,
+  "Qbar": 30,
+  "ebar": 5
+ },
+ "rep_multiplicity_closed_under_conj": true,
+ "anomaly_matter_half_100": {
+  "sum_Y": "0",
+  "sum_Y3": "-25/36",
+  "SU2sq_Y": "-5/2",
+  "SU3sq_Y": "5/6",
+  "SU3sq_Y_triplet_states_sumY_over3": "5/3",
+  "SU3_cubed": -5
+ },
+ "anomaly_matter_plus_mirror_200": {
+  "sum_Y": "0",
+  "sum_Y3": "0",
+  "SU2sq_Y": "0",
+  "SU3sq_Y": "0",
+  "SU3sq_Y_triplet_states_sumY_over3": "0",
+  "SU3_cubed": 0
+ },
+ "anomaly_all_240": {
+  "sum_Y": "0",
+  "sum_Y3": "0",
+  "SU2sq_Y": "0",
+  "SU3sq_Y": "0",
+  "SU3sq_Y_triplet_states_sumY_over3": "0",
+  "SU3_cubed": 0
+ },
+ "still_ring_types_by_kind": {
+  "('0', 'root/other', 'nu^c/singlet')": 20,
+  "('10', '5', 'Qbar')": 30,
+  "('10', '5', 'ebar')": 5,
+  "('10', '5', 'ubar(u)')": 15,
+  "('10bar', '5bar', 'Q')": 30,
+  "('10bar', '5bar', 'e^c')": 5,
+  "('10bar', '5bar', 'u^c')": 15,
+  "('5', '10bar', 'L')": 20,
+  "('5', '10bar', 'd^c')": 30,
+  "('5bar', '10', 'Lbar')": 20,
+  "('5bar', '10', 'dbar')": 30,
+  "('root/other', '0', 'W')": 2,
+  "('root/other', '0', 'X')": 12,
+  "('root/other', '0', 'gluon')": 6
+ },
+ "n_tens_objects": 5,
+ "ten_states_each": [
+  10
+ ],
+ "n_fivebar_pairs": 10,
+ "fivebar_states_each": [
+  5
+ ],
+ "n_singlet_ordered": 20,
+ "sixteens_all_16_roots": true,
+ "sixteen_content": {
+  "Q": 6,
+  "e^c": 1,
+  "u^c": 3,
+  "d^c": 3,
+  "L": 2,
+  "nu^c/singlet": 1
+ },
+ "sixteens_contents_equal": true,
+ "union_size": 120,
+ "tick_shifts_ring_label_by_plus1": {
+  "ok": 220,
+  "none": 20
+ },
+ "tick_sends_kj_to_k1_j1": [
+  20,
+  20
+ ],
+ "chiral_counts_equal": null,
+ "three_of_five": {
+  "sixteens_ring_distance_of_j_from_k": {
+   "1": 10,
+   "2": 10
+  },
+  "sixteens_forward_distance_j_minus_k": {
+   "1": 5,
+   "2": 5,
+   "3": 5,
+   "4": 5
+  },
+  "phase_left_out_object_at_tick_t": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    5,
+    0
+   ]
+  ],
+  "node_turning_labels": {
+   "1": "('2', (1, 3), -1)",
+   "2": "('2', (1, 4), 1)",
+   "3": "('2', (2, 4), -1)",
+   "4": "('1', 2, 1)",
+   "5": "('1', 2, -1)",
+   "6": "('1', 1, -1)",
+   "7": "('1', 0, -1)",
+   "8": "('1', 4, -1)"
+  },
+  "theta": "('1', 3, 1)",
+  "alpha7": "('1', 0, -1)",
+  "alpha8": "('1', 4, -1)",
+  "beta_k": {
+   "1": [
+    "Q",
+    "('1', 3, -1)",
+    1
+   ],
+   "2": [
+    "d^c",
+    "('2', (3, 4), -1)",
+    2
+   ],
+   "3": [
+    "Lbar",
+    "('2', (1, 2), 1)",
+    3
+   ]
+  },
+  "stack_root_X": "('1', 3, 1)",
+  "objects_touched_by_beta_1_2_3": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "objects_by_beta": {
+   "1": [
+    3
+   ],
+   "2": [
+    3,
+    4
+   ],
+   "3": [
+    1,
+    2
+   ]
+  },
+  "objects_touched_by_nodes_5_to_8_and_theta": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "objects_by_node": {
+   "1": [
+    1,
+    3
+   ],
+   "2": [
+    1,
+    4
+   ],
+   "3": [
+    2,
+    4
+   ],
+   "4": [
+    2
+   ],
+   "5": [
+    2
+   ],
+   "6": [
+    1
+   ],
+   "7": [
+    0
+   ],
+   "8": [
+    4
+   ]
+  },
+  "seat_turning_coefficients_on_c_prime": {
+   "E1": [
+    "3/10",
+    "-1/5",
+    "-1/5",
+    "-1/5",
+    "3/10"
+   ],
+   "E2": [
+    "-1/2",
+    "0",
+    "0",
+    "0",
+    "1/2"
+   ],
+   "E3": [
+    "-3/10",
+    "1/5",
+    "1/5",
+    "1/5",
+    "-3/10"
+   ],
+   "E4": [
+    "-1/10",
+    "2/5",
+    "2/5",
+    "-3/5",
+    "-1/10"
+   ],
+   "E5": [
+    "-1/10",
+    "2/5",
+    "2/5",
+    "-3/5",
+    "-1/10"
+   ],
+   "E6": [
+    "-1/10",
+    "2/5",
+    "2/5",
+    "-3/5",
+    "-1/10"
+   ],
+   "E7": [
+    "-1/10",
+    "2/5",
+    "2/5",
+    "-3/5",
+    "-1/10"
+   ]
+  },
+  "seat_objects_nonzero": {
+   "E1": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "E2": [
+    0,
+    4
+   ],
+   "E3": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "E4": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "E5": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "E6": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "E7": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "seat_still_coefficients": {
+   "E1": [
+    "1/10",
+    "1/10",
+    "-2/5",
+    "3/5",
+    "-2/5"
+   ],
+   "E2": [
+    "1/2",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "E3": [
+    "-1/10",
+    "-1/10",
+    "2/5",
+    "2/5",
+    "-3/5"
+   ],
+   "E4": [
+    "3/10",
+    "3/10",
+    "-1/5",
+    "-1/5",
+    "-1/5"
+   ],
+   "E5": [
+    "3/10",
+    "3/10",
+    "-1/5",
+    "-1/5",
+    "-1/5"
+   ],
+   "E6": [
+    "3/10",
+    "3/10",
+    "-1/5",
+    "-1/5",
+    "-1/5"
+   ],
+   "E7": [
+    "3/10",
+    "3/10",
+    "-1/5",
+    "-1/5",
+    "-1/5"
+   ]
+  },
+  "seat_decomposition_check": {
+   "E1": true,
+   "E2": true,
+   "E3": true
+  }
+ },
+ "tens_in_sixteens": {
+  "4": 50
+ },
+ "fivebars_in_sixteens": {
+  "2": 50
+ },
+ "singlets_in_sixteens": {
+  "1": 20
+ },
+ "ring_group_note": "Z5 rotations; reflection about k swaps distance-1 pair and distance-2 pair separately: 2+2, never 3+1 (by hand)",
+ "n_higgs_shaped": [
+  10,
+  10
+ ],
+ "higgs_pairs_plus": true,
+ "higgs_plus_tl": [
+  "('2', (0, 1), 1)",
+  "('2', (0, 2), 1)",
+  "('2', (0, 3), 1)",
+  "('2', (0, 4), 1)",
+  "('2', (1, 2), 1)",
+  "('2', (1, 3), 1)",
+  "('2', (1, 4), 1)",
+  "('2', (2, 3), 1)",
+  "('2', (2, 4), 1)",
+  "('2', (3, 4), 1)"
+ ],
+ "higgs_minus_are_negatives": true,
+ "mass": {
+  "lepton_5x10 (ebar <- L_{Q=-1} by H- = L neutral)": {
+   "shape": [
+    5,
+    10
+   ],
+   "entries_nonzero": 30,
+   "max_higgs_per_entry": 1,
+   "nonzero_per_column": [
+    [
+     3,
+     10
+    ]
+   ],
+   "nonzero_per_row": [
+    [
+     6,
+     5
+    ]
+   ],
+   "spectra": {
+    "uniform": [
+     3.162278,
+     2.645751,
+     2.645751,
+     1.732051,
+     1.732051
+    ],
+    "single_root_distinct_spectra": [
+     [
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "generic_real": [
+     2.690992,
+     2.533972,
+     2.533972,
+     0.905773,
+     0.905773
+    ],
+    "generic_complex": [
+     4.861586,
+     4.6101,
+     4.6101,
+     1.543373,
+     1.543373
+    ]
+   }
+  },
+  "lepton_with_H+": 0,
+  "up_all_colours (H+)": 60,
+  "up_all_colours (H-)": 0,
+  "up_one_colour (H+): Q(Q=2/3) -> ubar": {
+   "shape": [
+    5,
+    5
+   ],
+   "entries_nonzero": 20,
+   "max_higgs_per_entry": 1,
+   "nonzero_per_column": [
+    [
+     4,
+     5
+    ]
+   ],
+   "nonzero_per_row": [
+    [
+     4,
+     5
+    ]
+   ],
+   "spectra": {
+    "uniform": [
+     2.645751,
+     2.645751,
+     1.732051,
+     1.732051,
+     0.0
+    ],
+    "single_root_distinct_spectra": [
+     [
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "generic_real": [
+     2.705851,
+     2.705851,
+     1.008306,
+     1.008306,
+     0.0
+    ],
+    "generic_complex": [
+     5.487429,
+     5.487429,
+     1.20331,
+     1.20331,
+     0.0
+    ]
+   }
+  },
+  "down_one_colour (H-): Q(Q=-1/3) -> dbar": {
+   "shape": [
+    10,
+    5
+   ],
+   "entries_nonzero": 30,
+   "max_higgs_per_entry": 1,
+   "nonzero_per_column": [
+    [
+     6,
+     5
+    ]
+   ],
+   "nonzero_per_row": [
+    [
+     3,
+     10
+    ]
+   ],
+   "spectra": {
+    "uniform": [
+     3.162278,
+     2.645751,
+     2.645751,
+     1.732051,
+     1.732051
+    ],
+    "single_root_distinct_spectra": [
+     [
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "generic_real": [
+     3.454991,
+     3.19879,
+     3.19879,
+     1.305645,
+     1.305645
+    ],
+    "generic_complex": [
+     4.515048,
+     4.293037,
+     4.293037,
+     1.398389,
+     1.398389
+    ]
+   }
+  },
+  "down_with_H+ entries": 0,
+  "up_three_colours_same_spectrum": true,
+  "down_three_colours_same_spectrum": true,
+  "up_5x5_entries (source object, target object): [(Higgs tl, N)]": {
+   "(1, 0)": [
+    [
+     "('2', (0, 1), 1)",
+     -1
+    ]
+   ],
+   "(2, 0)": [
+    [
+     "('2', (0, 2), 1)",
+     1
+    ]
+   ],
+   "(3, 0)": [
+    [
+     "('2', (0, 3), 1)",
+     -1
+    ]
+   ],
+   "(4, 0)": [
+    [
+     "('2', (0, 4), 1)",
+     -1
+    ]
+   ],
+   "(0, 1)": [
+    [
+     "('2', (0, 1), 1)",
+     1
+    ]
+   ],
+   "(2, 1)": [
+    [
+     "('2', (1, 2), 1)",
+     1
+    ]
+   ],
+   "(3, 1)": [
+    [
+     "('2', (1, 3), 1)",
+     1
+    ]
+   ],
+   "(4, 1)": [
+    [
+     "('2', (1, 4), 1)",
+     -1
+    ]
+   ],
+   "(0, 2)": [
+    [
+     "('2', (0, 2), 1)",
+     -1
+    ]
+   ],
+   "(1, 2)": [
+    [
+     "('2', (1, 2), 1)",
+     -1
+    ]
+   ],
+   "(3, 2)": [
+    [
+     "('2', (2, 3), 1)",
+     -1
+    ]
+   ],
+   "(4, 2)": [
+    [
+     "('2', (2, 4), 1)",
+     -1
+    ]
+   ],
+   "(0, 3)": [
+    [
+     "('2', (0, 3), 1)",
+     1
+    ]
+   ],
+   "(1, 3)": [
+    [
+     "('2', (1, 3), 1)",
+     -1
+    ]
+   ],
+   "(2, 3)": [
+    [
+     "('2', (2, 3), 1)",
+     1
+    ]
+   ],
+   "(4, 3)": [
+    [
+     "('2', (3, 4), 1)",
+     1
+    ]
+   ],
+   "(0, 4)": [
+    [
+     "('2', (0, 4), 1)",
+     -1
+    ]
+   ],
+   "(1, 4)": [
+    [
+     "('2', (1, 4), 1)",
+     -1
+    ]
+   ],
+   "(2, 4)": [
+    [
+     "('2', (2, 4), 1)",
+     -1
+    ]
+   ],
+   "(3, 4)": [
+    [
+     "('2', (3, 4), 1)",
+     1
+    ]
+   ]
+  },
+  "up_diag_zero": true,
+  "up_pair_sign_products_s_ab_s_ba": {
+   "-1": 6,
+   "1": 4
+  },
+  "up_source_target_objects": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    -1
+   ],
+   [
+    1
+   ]
+  ],
+  "hermitian_background_up_5x5": [
+   2.984466,
+   2.984466,
+   1.256997,
+   1.256997,
+   0.0
+  ],
+  "hermitian_background_down_10x5": [
+   3.238376,
+   2.984466,
+   2.984466,
+   1.256997,
+   1.256997
+  ],
+  "hermitian_background_lepton_5x10": [
+   3.238376,
+   2.984466,
+   2.984466,
+   1.256997,
+   1.256997
+  ],
+  "lepton_same_c_not_conj_spectrum": [
+   3.238376,
+   2.984466,
+   2.984466,
+   1.256997,
+   1.256997
+  ],
+  "lepton_entry_rule_a_notin_pair_and_higgs_is_complement_violations": 0,
+  "lepton_rank_uniform": 5,
+  "lepton_massless_left_states": 5,
+  "distinct_nonzero_generic_hermitian_lepton": [
+   5,
+   3,
+   0
+  ],
+  "distinct_nonzero_generic_hermitian_down": [
+   5,
+   3,
+   0
+  ],
+  "distinct_nonzero_generic_hermitian_up": [
+   4,
+   2,
+   1
+  ],
+  "up_generic_real_spectrum": [
+   1.951071,
+   1.951071,
+   1.007621,
+   1.007621,
+   0.0
+  ],
+  "up_sign_matrix_rows_target_cols_source": [
+   [
+    0,
+    -1,
+    1,
+    -1,
+    -1
+   ],
+   [
+    1,
+    0,
+    1,
+    1,
+    -1
+   ],
+   [
+    -1,
+    -1,
+    0,
+    -1,
+    -1
+   ],
+   [
+    1,
+    -1,
+    1,
+    0,
+    1
+   ],
+   [
+    -1,
+    -1,
+    -1,
+    1,
+    0
+   ]
+  ],
+  "up_uniform_sign_matrix_singular": [
+   2.645751,
+   2.645751,
+   1.732051,
+   1.732051,
+   0.0
+  ]
+ },
+ "tick": {
+  "kept_of_240_by_power": {
+   "f(=6Y)": [
+    240,
+    240,
+    240,
+    240,
+    240,
+    240,
+    240,
+    240
+   ],
+   "colour_weights": [
+    72,
+    72,
+    240,
+    72,
+    240,
+    72,
+    240,
+    240
+   ],
+   "T3": [
+    126,
+    240,
+    126,
+    126,
+    240,
+    240,
+    126,
+    240
+   ],
+   "Q": [
+    126,
+    240,
+    126,
+    126,
+    240,
+    240,
+    126,
+    240
+   ],
+   "colour_dim": [
+    240,
+    240,
+    240,
+    240,
+    240,
+    240,
+    240,
+    240
+   ],
+   "weak_dim": [
+    240,
+    240,
+    240,
+    240,
+    240,
+    240,
+    240,
+    240
+   ],
+   "|T3|": [
+    240,
+    240,
+    240,
+    240,
+    240,
+    240,
+    240,
+    240
+   ],
+   "ring_label": [
+    20,
+    20,
+    20,
+    240,
+    20,
+    240,
+    240,
+    240
+   ],
+   "kind": [
+    240,
+    240,
+    240,
+    240,
+    240,
+    240,
+    240,
+    240
+   ]
+  },
+  "powers": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   10,
+   15,
+   30
+  ],
+  "orbit_length_hist": {
+   "15": 90,
+   "10": 40,
+   "30": 60,
+   "5": 30,
+   "6": 12,
+   "3": 6,
+   "2": 2
+  },
+  "orbit_length_by_kind": {
+   "dbar": {
+    "15": 30
+   },
+   "d^c": {
+    "15": 30
+   },
+   "L": {
+    "10": 20
+   },
+   "Lbar": {
+    "10": 20
+   },
+   "u^c": {
+    "15": 15
+   },
+   "ubar(u)": {
+    "15": 15
+   },
+   "Qbar": {
+    "30": 30
+   },
+   "Q": {
+    "30": 30
+   },
+   "e^c": {
+    "5": 5
+   },
+   "ebar": {
+    "5": 5
+   },
+   "nu^c/singlet": {
+    "5": 20
+   },
+   "X": {
+    "6": 12
+   },
+   "gluon": {
+    "3": 6
+   },
+   "W": {
+    "2": 2
+   }
+  },
+  "first_power_label_kept_for_all": {
+   "f(=6Y)": 1,
+   "colour_weights": 3,
+   "T3": 2,
+   "Q": 2,
+   "colour_dim": 1,
+   "weak_dim": 1,
+   "|T3|": 1,
+   "ring_label": 5,
+   "kind": 1
+  },
+  "dim_fixed_space_of_W": 1,
+  "electron_orbit_len": 10,
+  "electron_orbit_Q": [
+   "-1",
+   "0",
+   "-1",
+   "0",
+   "-1",
+   "0",
+   "-1",
+   "0",
+   "-1",
+   "0"
+  ],
+  "electron_orbit_T3": [
+   "-1/2",
+   "1/2",
+   "-1/2",
+   "1/2",
+   "-1/2",
+   "1/2",
+   "-1/2",
+   "1/2",
+   "-1/2",
+   "1/2"
+  ],
+  "electron_orbit_tl": [
+   "('2', (1, 4), -1)",
+   "('2', (0, 2), -1)",
+   "('2', (1, 3), -1)",
+   "('2', (2, 4), -1)",
+   "('2', (0, 3), -1)",
+   "('2', (1, 4), -1)",
+   "('2', (0, 2), -1)",
+   "('2', (1, 3), -1)",
+   "('2', (2, 4), -1)",
+   "('2', (0, 3), -1)"
+  ],
+  "electron_orbit_eigenstates": [
+   {
+    "m": 0,
+    "phase_over_2pi": "0",
+    "ring_momentum_mod5": 0,
+    "weak_parity": 0,
+    "Q_expect": -0.5,
+    "Q_var": 0.25,
+    "T3_expect": -0.0,
+    "electron_prob": 0.5
+   },
+   {
+    "m": 1,
+    "phase_over_2pi": "1/10",
+    "ring_momentum_mod5": 1,
+    "weak_parity": 1,
+    "Q_expect": -0.5,
+    "Q_var": 0.25,
+    "T3_expect": 0.0,
+    "electron_prob": 0.5
+   },
+   {
+    "m": 2,
+    "phase_over_2pi": "1/5",
+    "ring_momentum_mod5": 2,
+    "weak_parity": 0,
+    "Q_expect": -0.5,
+    "Q_var": 0.25,
+    "T3_expect": -0.0,
+    "electron_prob": 0.5
+   },
+   {
+    "m": 3,
+    "phase_over_2pi": "3/10",
+    "ring_momentum_mod5": 3,
+    "weak_parity": 1,
+    "Q_expect": -0.5,
+    "Q_var": 0.25,
+    "T3_expect": 0.0,
+    "electron_prob": 0.5
+   },
+   {
+    "m": 4,
+    "phase_over_2pi": "2/5",
+    "ring_momentum_mod5": 4,
+    "weak_parity": 0,
+    "Q_expect": -0.5,
+    "Q_var": 0.25,
+    "T3_expect": 0.0,
+    "electron_prob": 0.5
+   },
+   {
+    "m": 5,
+    "phase_over_2pi": "1/2",
+    "ring_momentum_mod5": 0,
+    "weak_parity": 1,
+    "Q_expect": -0.5,
+    "Q_var": 0.25,
+    "T3_expect": -0.0,
+    "electron_prob": 0.5
+   },
+   {
+    "m": 6,
+    "phase_over_2pi": "3/5",
+    "ring_momentum_mod5": 1,
+    "weak_parity": 0,
+    "Q_expect": -0.5,
+    "Q_var": 0.25,
+    "T3_expect": 0.0,
+    "electron_prob": 0.5
+   },
+   {
+    "m": 7,
+    "phase_over_2pi": "7/10",
+    "ring_momentum_mod5": 2,
+    "weak_parity": 1,
+    "Q_expect": -0.5,
+    "Q_var": 0.25,
+    "T3_expect": -0.0,
+    "electron_prob": 0.5
+   },
+   {
+    "m": 8,
+    "phase_over_2pi": "4/5",
+    "ring_momentum_mod5": 3,
+    "weak_parity": 0,
+    "Q_expect": -0.5,
+    "Q_var": 0.25,
+    "T3_expect": -0.0,
+    "electron_prob": 0.5
+   },
+   {
+    "m": 9,
+    "phase_over_2pi": "9/10",
+    "ring_momentum_mod5": 4,
+    "weak_parity": 1,
+    "Q_expect": -0.5,
+    "Q_var": 0.25,
+    "T3_expect": 0.0,
+    "electron_prob": 0.5
+   }
+  ],
+  "Q_commutes_with_W_on_orbit": false,
+  "Q_commutes_with_W^2": true,
+  "W2_orbits_Q": [
+   [
+    "-1"
+   ],
+   [
+    "0"
+   ]
+  ]
+ },
+ "dark": {
+  "carrier_roots": 20,
+  "carriers_equal_singlet_kind": true,
+  "all_labels_zero": true,
+  "roots_with_zero_still_part": 20,
+  "tick_orbits_on_carriers": [
+   5,
+   5,
+   5,
+   5
+  ],
+  "carrier_acting_on_matter_pairs": 500,
+  "kind_and_all_force_labels_kept": {
+   "(True, True)": 500
+  },
+  "ten_at_b_to_ten_at_a_by_carrier_ab": {
+   "(0, 1, (0, 1))": 10,
+   "(0, 2, (0, 2))": 10,
+   "(0, 3, (0, 3))": 10,
+   "(0, 4, (0, 4))": 10,
+   "(1, 0, (1, 0))": 10,
+   "(1, 2, (1, 2))": 10,
+   "(1, 3, (1, 3))": 10,
+   "(1, 4, (1, 4))": 10,
+   "(2, 0, (2, 0))": 10,
+   "(2, 1, (2, 1))": 10,
+   "(2, 3, (2, 3))": 10,
+   "(2, 4, (2, 4))": 10
+  },
+  "ten_move_n_distinct": 20,
+  "ten_move_consistent_with_a_to_b_rule": true,
+  "carrier_pairs_connect_all_ordered_object_pairs": true
+ }
+}
+{
+ "s0^2 = s1^2 + s2^2 = sum |c|^2 ; up (s1,s1,s2,s2,0) shares s1,s2 with lepton (s0,s1,s1,s2,s2)": [
+  {
+   "lep": [
+    3.687421,
+    3.625015,
+    3.625015,
+    0.675532,
+    0.675532
+   ],
+   "up": [
+    3.625015,
+    3.625015,
+    0.675532,
+    0.675532,
+    0.0
+   ],
+   "sum_abs_c2": 13.597074,
+   "s0sq": 13.597074,
+   "s1sq_plus_s2sq": 13.597074,
+   "up_pairs_equal_lepton_pairs": true
+  },
+  {
+   "lep": [
+    4.349874,
+    3.598362,
+    3.598362,
+    2.444012,
+    2.444012
+   ],
+   "up": [
+    3.598362,
+    3.598362,
+    2.444012,
+    2.444012,
+    0.0
+   ],
+   "sum_abs_c2": 18.921405,
+   "s0sq": 18.921405,
+   "s1sq_plus_s2sq": 18.921405,
+   "up_pairs_equal_lepton_pairs": true
+  },
+  {
+   "lep": [
+    4.094361,
+    3.653179,
+    3.653179,
+    1.848805,
+    1.848805
+   ],
+   "up": [
+    3.653179,
+    3.653179,
+    1.848805,
+    1.848805,
+    0.0
+   ],
+   "sum_abs_c2": 16.763795,
+   "s0sq": 16.763795,
+   "s1sq_plus_s2sq": 16.763795,
+   "up_pairs_equal_lepton_pairs": true
+  },
+  {
+   "lep": [
+    3.981502,
+    3.735467,
+    3.735467,
+    1.377911,
+    1.377911
+   ],
+   "up": [
+    3.735467,
+    3.735467,
+    1.377911,
+    1.377911,
+    0.0
+   ],
+   "sum_abs_c2": 15.852355,
+   "s0sq": 15.852355,
+   "s1sq_plus_s2sq": 15.852355,
+   "up_pairs_equal_lepton_pairs": true
+  },
+  {
+   "lep": [
+    3.803554,
+    3.681302,
+    3.681302,
+    0.956577,
+    0.956577
+   ],
+   "up": [
+    3.681302,
+    3.681302,
+    0.956577,
+    0.956577,
+    0.0
+   ],
+   "sum_abs_c2": 14.467025,
+   "s0sq": 14.467025,
+   "s1sq_plus_s2sq": 14.467025,
+   "up_pairs_equal_lepton_pairs": true
+  },
+  {
+   "lep": [
+    3.485059,
+    3.151453,
+    3.151453,
+    1.487944,
+    1.487944
+   ],
+   "up": [
+    3.151453,
+    3.151453,
+    1.487944,
+    1.487944,
+    0.0
+   ],
+   "sum_abs_c2": 12.145637,
+   "s0sq": 12.145637,
+   "s1sq_plus_s2sq": 12.145637,
+   "up_pairs_equal_lepton_pairs": true
+  }
+ ],
+ "up_sign_matrix_skew_after_signs_D1_S_D2": 64,
+ "up_sign_matrix_sym_after_signs": 0,
+ "up_skew_with_D1=D2": 0
+}

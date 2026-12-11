@@ -1,0 +1,250 @@
+
+==============================================================================================================
+0. The tick, the five places, the kinds (standard order); the engine is core
+==============================================================================================================
+holodeck/engine.py: WPERM, BIT and the order of the roots are core's: True
+rings of the tick on the 240 roots (length: roots): [(2, 2), (3, 6), (5, 30), (6, 12), (10, 40), (15, 90), (30, 60)]
+rings of five: 6 | with product +1 two by two: 2 | their day sums: [[-6], [6]]
+the five places (day sum -6 each; the other such ring is their opposites):
+    (-1, -2, -3, -5, -4, -3, -2, -1)
+    (-1, -2, -2, -4, -3, -2, -1, 0)
+    (-1, -1, -2, -3, -2, -1, 0, 0)
+    (0, -1, -1, -2, -1, 0, 0, 0)
+    (0, 0, 0, -1, 0, 0, 0, 0)
+the 20 roots that fill three of the five: (bits on even, on odd ticks, counted from the tick after): {(6, -9): 10, (-9, 6): 10}
+sigma = <a, u2> (u2 the root the tick reverses): proton roots [1] | neutron roots [-1] | day sums: protons [-3] neutrons [-3]
+closed fours: 30 | half their sum is a root, the roots: 5 | fours a root: [6] | they are the five places: True
+changer c = proton root - neutron root of the same slot (product +1): distinct roots 1 | it is +-u2: True
+   c = p - n is +u2 | its product with every proton root: [1] | with every neutron root: [-1] | (the write-up has these two signs the other way round)
+
+==============================================================================================================
+1. Which roots can join the five places
+==============================================================================================================
+5 places: 1 sets; roots that can join one set: (how many: sets) [(6, 1)]
+6 places: 6 sets; roots that can join one set: (how many: sets) [(3, 6)]
+7 places: 9 sets; roots that can join one set: (how many: sets) [(0, 3), (1, 6)]
+8 places: 2 sets; roots that can join one set: (how many: sets) [(0, 2)]
+sets of nine: 0
+
+==============================================================================================================
+2. Three-fillers and all classes, for EVERY set of 5, 6, 7, 8 places grown from the five
+==============================================================================================================
+5 places, C(5,3) = 10: distinct profiles over the 1 sets: 1
+    1 set(s): three-fillers 20 | (0, 0): 8, (0, 1): 30, (0, 2): 30, (0, 3): 20, (0, 4): 15, (0, 5): 6, (1, 0): 30, (1, 1): 20, (2, 0): 30, (3, 0): 20, (4, 0): 15, (5, 0): 6, opp: 5, place: 5
+6 places, C(6,3) = 20: distinct profiles over the 6 sets: 1
+    6 set(s): three-fillers 20 | (0, 0): 2, (0, 1): 18, (0, 2): 30, (0, 3): 20, (0, 4): 15, (0, 5): 12, (0, 6): 3, (1, 0): 18, (1, 1): 30, (2, 0): 30, (3, 0): 20, (4, 0): 15, (5, 0): 12, (6, 0): 3, opp: 6, place: 6
+7 places, C(7,3) = 35: distinct profiles over the 9 sets: 2
+    6 set(s): three-fillers 35 | (0, 1): 7, (0, 2): 21, (0, 3): 35, (0, 5): 21, (0, 6): 7, (0, 7): 1, (1, 0): 7, (1, 1): 42, (2, 0): 21, (3, 0): 35, (5, 0): 21, (6, 0): 7, (7, 0): 1, opp: 7, place: 7
+    3 set(s): three-fillers 0 | (0, 0): 2, (0, 2): 42, (0, 4): 35, (0, 6): 14, (1, 1): 42, (2, 0): 42, (4, 0): 35, (6, 0): 14, opp: 7, place: 7
+8 places, C(8,3) = 56: distinct profiles over the 2 sets: 1
+    2 set(s): three-fillers 56 | (0, 3): 56, (0, 6): 28, (1, 1): 56, (3, 0): 56, (6, 0): 28, opp: 8, place: 8
+three-fillers by number of places: {5: [20], 6: [20], 7: [0, 35], 8: [56]}
+   seven places: 35 on the six sevens that take an eighth place; NONE on the three sevens that take no eighth
+   a seven with no eighth adds two joiners 3 apart on the ring of six; their difference is +-u2: True
+   a seven with no eighth adds two joiners 3 apart on the ring of six; their difference is +-u2: True
+   a seven with no eighth adds two joiners 3 apart on the ring of six; their difference is +-u2: True
+on both sets of eight: 8 places, 8 opposites, 56 fill three, 56 against three, 28 fill six, 28 against six, 56 with +1 on one and -1 on another: True
+the 56 with one each way are exactly the 56 movers h_i - h_j; grade (1/3) sum_k <a, h_k> = 3, 2, 1, 0, -1, -2, -3 on 8, 28, 56, 56, 56, 28, 8 roots
+   (with the 8 of the rank at grade 0: 8 + 28 + 56 + 64 + 56 + 28 + 8 = 248)
+   w = (1/3)(sum of the eight): norm 8; moved into the dominant chamber its products with the simple roots 1..8 are [0, 1, 0, 0, 0, 0, 0, 0]
+   w = (1/3)(sum of the eight): norm 8; moved into the dominant chamber its products with the simple roots 1..8 are [0, 1, 0, 0, 0, 0, 0, 0]
+   so grade = <a, w> with w a Weyl image of the fundamental weight of node 2 (the node off the chain; removing it leaves A7; its mark in the highest root is 3)
+two three-fillers with product -1 add to: {'(6, 0)': 280}
+three three-fillers (unordered) adding to a root: the root is {'place': 840} | their products two by two: {(-1, -1, 0): 840}
+   the probe e9places.py counts only triples a < b < c with <a,b> = -1 (its loop order): 529
+
+==============================================================================================================
+3. What the three-fillers reach by brackets
+==============================================================================================================
+5 places: (roots reached, roots orthogonal to all of them, the reached are ALL roots orthogonal to those): sets {(72, 6, True): 1}
+6 places: (roots reached, roots orthogonal to all of them, the reached are ALL roots orthogonal to those): sets {(72, 6, True): 6}
+7 places: (roots reached, roots orthogonal to all of them, the reached are ALL roots orthogonal to those): sets {(126, 2, True): 6, (0, 0, False): 3}
+8 places: (roots reached, roots orthogonal to all of them, the reached are ALL roots orthogonal to those): sets {(240, 0, True): 2}
+the 72 on five places: orthogonal roots [(-2, -2, -3, -4, -3, -2, -2, -1), (-1, -1, -2, -2, -1, -1, -1, 0), (-1, -1, -1, -2, -2, -1, -1, -1)] ... (6: an A2); the same 72 as on a six: [False, False, False, False, False, False]
+   a seven: the 126 are the roots orthogonal to one root; that root is the eighth place or its opposite: True | sigma, f of it: -1 -5
+   a seven: the 126 are the roots orthogonal to one root; that root is the eighth place or its opposite: True | sigma, f of it: -1 -5
+   a seven: the 126 are the roots orthogonal to one root; that root is the eighth place or its opposite: True | sigma, f of it: 1 -5
+   a seven: the 126 are the roots orthogonal to one root; that root is the eighth place or its opposite: True | sigma, f of it: -1 -5
+   a seven: the 126 are the roots orthogonal to one root; that root is the eighth place or its opposite: True | sigma, f of it: 1 -5
+   a seven: the 126 are the roots orthogonal to one root; that root is the eighth place or its opposite: True | sigma, f of it: -1 5
+the 72 = places 5 + opposites 5 + 20 nucleon roots + 20 opposites + 20 movers + 2 (the changer +-u2): True
+
+==============================================================================================================
+4. The tick on the joiners and on the two sets of eight; frames a day
+==============================================================================================================
+the six joiners are one ring of the tick, length 6
+   products with the next [0, 0, 0, 0, 0, 0] | next but one [1, 1, 1, 1, 1, 1] | the opposite one [1, 1, 1]
+   a set of eight adds the joiners at ring positions [0, 2, 4] | one tick sends it to the other set: True | two ticks keep it: True | two ticks turn its three added places in a ring of 3
+   a set of eight adds the joiners at ring positions [1, 3, 5] | one tick sends it to the other set: True | two ticks keep it: True | two ticks turn its three added places in a ring of 3
+frames moved in a day (day sum f): the five places [-6, -6, -6, -6, -6] | the six joiners [-5, -5, -5, -5, -5, -5] | sigma of the joiners round the ring [-1, 1, -1, 1, -1, 1]
+recheck of CRY-1834: sum of the eight = -(3/2)(b +- u2); grade = -(f +- sigma)/2 on the two sets: True
+
+==============================================================================================================
+5. The kinds as levels
+==============================================================================================================
+   a set of eight (sign of sigma of its three added places: [-1] ): {'proton': {'(3, 0)': 10}, 'neutron': {'(6, 0)': 10}, 'electron': {'(0, 3)': 10}, 'neutrino': {'(0, 6)': 10}, 'changer': {'(0, 3)': 1, '(3, 0)': 1}}
+   a set of eight (sign of sigma of its three added places: [1] ): {'proton': {'(6, 0)': 10}, 'neutron': {'(3, 0)': 10}, 'electron': {'(0, 6)': 10}, 'neutrino': {'(0, 3)': 10}, 'changer': {'(3, 0)': 1, '(0, 3)': 1}}
+a proton root and a neutron root with product -1 add to a place: True | ways a place: [6]
+
+==============================================================================================================
+6. The closure series: what is counted
+==============================================================================================================
+2 [C(m,3) + m - 1], m = 2..10: [2, 6, 14, 28, 50, 82, 126, 184, 258] | n (n^2 + 5) / 3, n = 1..9: [2, 6, 14, 28, 50, 82, 126, 184, 258]
+2 [C(n,1) + C(n,2) + C(n,3)], n = 1..9: [2, 6, 14, 28, 50, 82, 126, 184, 258]
+measured magic numbers (from the write-up; not fitted to): 2, 8, 20, 28, 50, 82, 126; the series has 6 and 14 where the table has 8 and 20
+
+(a) three-fillers on m places against C(m,3):
+    m = 2: C(m,3) =   0, m - 1 = 1, series   2 | on m of the five: neutron roots with all three filled places among the m: [0]; proton roots the same: [0]
+    m = 3: C(m,3) =   1, m - 1 = 2, series   6 | on m of the five: neutron roots with all three filled places among the m: [1]; proton roots the same: [1]
+    m = 4: C(m,3) =   4, m - 1 = 3, series  14 | on m of the five: neutron roots with all three filled places among the m: [4]; proton roots the same: [4]
+    m = 5: C(m,3) =  10, m - 1 = 4, series  28 | three-fillers 20 = 2 C(5,3), ten of each kind
+    m = 6: C(m,3) =  20, m - 1 = 5, series  50 | three-fillers 20
+    m = 7: C(m,3) =  35, m - 1 = 6, series  82 | three-fillers 35 on the six sevens inside an eight, 0 on the three others
+    m = 8: C(m,3) =  56, m - 1 = 7, series 126 | three-fillers 56
+    m = 9: C(m,3) =  84, m - 1 = 8, series 184 | no set of nine places exists; C(9,3) = 84 is not a count of three-fillers on places
+
+(b) roots named by one, two or three places:
+   a set of eight: roots whose places all lie in a chosen n of the eight, n = 1..8 (the same for every choice): [2, 6, 14, 28, 50, 82, 126, 184]
+      n = 5, the five places of the tick: 50 roots = {'neutron': 10, 'place': 5, 'electron': 10, 'proton': 10, 'neutrino': 10, 'opposite of a place': 5}
+   a set of eight: roots whose places all lie in a chosen n of the eight, n = 1..8 (the same for every choice): [2, 6, 14, 28, 50, 82, 126, 184]
+      n = 5, the five places of the tick: 50 roots = {'neutron': 10, 'place': 5, 'electron': 10, 'proton': 10, 'neutrino': 10, 'opposite of a place': 5}
+   every pair of the eight is the empty pair of exactly one six-filler, every triple the filled triple of exactly one three-filler;
+   root = h_i | +-(h_i + h_j - s/3) | +-(h_i + h_j + h_k - s/3), s = the sum of the eight places: asserted for all 184
+   steps of the series: [2, 4, 8, 14, 22, 32, 44, 58] = N (N + 1) + 2, N = 0..7 = [2, 4, 8, 14, 22, 32, 44, 58] (by hand: the textbook shell with spin-orbit, an oscillator shell N (N+1) less its 2N plus the 2N + 2 from above)
+   on the eight: the roots named with the n-th place in the name: 2 [1 + (n - 1) + C(n - 1, 2)]
+   so 2 [C(n,1) + C(n,2) + C(n,3)] is an exact count for n = 1..8 and 184 = 240 - 56 is every root that is not a mover; 258 > 240
+
+(c) seven of the eight: the 126 named by them and the 126 reached by brackets (an E7) share 70 roots; the E7 is, by class on the eight: {'(3, 0)': 35, '(6, 0)': 7, '(1, 1)': 42, '(0, 3)': 35, '(0, 6)': 7}
+
+(d) what could count m - 1 on m places (m = 5..8): looked for the values m - 1 and 2 (m - 1)
+  m = 5: looking for 4 or 8
+      class sizes by (fill, against): [5, 6, 8, 15, 20, 30]   <-- holds the value
+      rank of the movers: 4   <-- holds the value
+      rank of the places: 5
+      rank of the three-fillers: 6
+      joiners left: 6
+      rings of the tick met by the places: 1
+      roots that fill exactly 1, 2, 3, ... places (none against): [30, 30, 20, 15, 6]
+      rings met by the three-fillers: 2
+      rings met by the movers: 4   <-- holds the value
+      distinct day sums f of the three-fillers: [-3]
+      distinct f of the movers: [0]
+      sum of f over the places: -30
+      sum of f over the three-fillers: -60
+      three-fillers with f = 0, -1, -2, -3: [0, 0, 0, 20]
+      three-fillers kept as three-fillers by one tick: 20
+      three-fillers with product 0 with every joiner left: 0
+      three-fillers by sigma -2..2: [0, 10, 0, 10, 0]
+      ring-of-six members that are places: 0
+      ring-of-six members with product 0 with some added place: 0
+      frames of the stack a day crossed by the places, |f| distinct: [6]
+      places stepping a frame on a given tick (min, max over the 30): [1, 1]
+  m = 6: looking for 5 or 10
+      class sizes by (fill, against): [2, 3, 6, 12, 15, 18, 20, 30]
+      rank of the movers: 5   <-- holds the value
+      rank of the places: 6
+      rank of the three-fillers: 6
+      joiners left: 3
+      rings of the tick met by the places: 2
+      roots that fill exactly 1, 2, 3, ... places (none against): [18, 30, 20, 15, 12, 3]
+      rings met by the three-fillers: 4
+      rings met by the movers: 6
+      distinct day sums f of the three-fillers: [-3, -2]
+      distinct f of the movers: [-1, 0, 1]
+      sum of f over the places: -35
+      sum of f over the three-fillers: -50
+      three-fillers with f = 0, -1, -2, -3: [0, 0, 10, 10]   <-- holds the value
+      three-fillers kept as three-fillers by one tick: 0
+      three-fillers with product 0 with every joiner left: 0
+      three-fillers by sigma -2..2: [0, 0, 10, 10, 0]   <-- holds the value
+      ring-of-six members that are places: 1
+      ring-of-six members with product 0 with some added place: 2
+      frames of the stack a day crossed by the places, |f| distinct: [5, 6]   <-- holds the value
+      places stepping a frame on a given tick (min, max over the 30): [1, 2]
+  m = 7: looking for 6 or 12
+      class sizes by (fill, against): [1, 7, 21, 35, 42]
+      rank of the movers: 6   <-- holds the value
+      rank of the places: 7
+      rank of the three-fillers: 7
+      joiners left: 1
+      rings of the tick met by the places: 2
+      roots that fill exactly 1, 2, 3, ... places (none against): [7, 21, 35, 0, 21, 7, 1]
+      rings met by the three-fillers: 5
+      rings met by the movers: 8
+      distinct day sums f of the three-fillers: [-3, -2, -1]
+      distinct f of the movers: [-1, 0, 1]
+      sum of f over the places: -40
+      sum of f over the three-fillers: -75
+      three-fillers with f = 0, -1, -2, -3: [0, 5, 20, 10]
+      three-fillers kept as three-fillers by one tick: 10
+      three-fillers with product 0 with every joiner left: 35
+      three-fillers by sigma -2..2: [0, 5, 20, 10, 0]
+      ring-of-six members that are places: 2
+      ring-of-six members with product 0 with some added place: 3
+      frames of the stack a day crossed by the places, |f| distinct: [5, 6]   <-- holds the value
+      places stepping a frame on a given tick (min, max over the 30): [1, 3]
+  m = 7 (a seven with no eighth): looking for 6 or 12
+      class sizes by (fill, against): [2, 7, 14, 35, 42]
+      rank of the movers: 6   <-- holds the value
+      rank of the places: 7
+      rank of the three-fillers: 0
+      joiners left: 0
+      rings of the tick met by the places: 2
+      roots that fill exactly 1, 2, 3, ... places (none against): [0, 42, 0, 35, 0, 14, 0]
+      rings met by the three-fillers: 0
+      rings met by the movers: 7
+      distinct day sums f of the three-fillers: []
+      distinct f of the movers: [-1, 0, 1]
+      sum of f over the places: -40
+      sum of f over the three-fillers: 0
+      three-fillers with f = 0, -1, -2, -3: [0, 0, 0, 0]
+      three-fillers kept as three-fillers by one tick: 0
+      three-fillers with product 0 with every joiner left: 0
+      three-fillers by sigma -2..2: [0, 0, 0, 0, 0]
+      ring-of-six members that are places: 2
+      ring-of-six members with product 0 with some added place: 4
+      frames of the stack a day crossed by the places, |f| distinct: [5, 6]   <-- holds the value
+      places stepping a frame on a given tick (min, max over the 30): [2, 2]
+  m = 8: looking for 7 or 14
+      class sizes by (fill, against): [8, 28, 56]
+      rank of the movers: 7   <-- holds the value
+      rank of the places: 8
+      rank of the three-fillers: 8
+      joiners left: 0
+      rings of the tick met by the places: 2
+      roots that fill exactly 1, 2, 3, ... places (none against): [0, 0, 56, 0, 0, 28, 0, 0]
+      rings met by the three-fillers: 6
+      rings met by the movers: 8
+      distinct day sums f of the three-fillers: [-3, -2, -1, 0]
+      distinct f of the movers: [-1, 0, 1]
+      sum of f over the places: -45
+      sum of f over the three-fillers: -105
+      three-fillers with f = 0, -1, -2, -3: [1, 15, 30, 10]
+      three-fillers kept as three-fillers by one tick: 30
+      three-fillers with product 0 with every joiner left: 56
+      three-fillers by sigma -2..2: [1, 15, 30, 10, 0]
+      ring-of-six members that are places: 3
+      ring-of-six members with product 0 with some added place: 3
+      frames of the stack a day crossed by the places, |f| distinct: [5, 6]
+      places stepping a frame on a given tick (min, max over the 30): [2, 3]
+  candidates holding m - 1 (or twice it) at EVERY m = 5..8: ['rank of the movers']
+
+==============================================================================================================
+7. Is the set of five places unique up to symmetry?
+==============================================================================================================
+sets of five roots with product +1 two by two in all of E8: 483840
+roots that can join a five (how many: fives): {6: 483840}
+the orbit of the five places under the Weyl group of E8: 483840 | it is every five: True | 696729600 / 483840 = 1440 = 5! x 12
+roots orthogonal to the five places: 8 (A2 + A1 has 8; its Weyl group has order 12)
+sets of eight in all of E8: 17280 | 696729600 / 8! = 17280 | sets of nine: 0
+sets of eight that contain a given five (how many: fives): {2: 483840}
+fives kept (as a set) by the tick: 2 (the five places and their opposites)
+another five, not kept by the tick: sets of 6, 7, 8, 9: [6, 9, 2, 0] | three-fillers: [[20], [20], [0, 35], [56]] | reached by brackets: [[72], [72], [0, 126], [240]] | its six joiners: one ring of the tick? False | day sums of its members [-5, -4, -3, -2, -1]
+the opposite five: joiners 6 | they are the opposites of the six: True | day sums [6] [5]
+
+==============================================================================================================
+8. The other order of the nine reflections (core.tick.LITERAL_ORDER): the tick statements again
+==============================================================================================================
+{'rings_of_five_with_product_1': 2, 'day_sum_five': [-6], 'day_sum_six': [-5], 'six_one_ring': True, 'neighbours_0': True, 'others_1': True, 'sets': [6, 9, 2, 0], 'eights_exchanged': True, 'same_five_as_standard': False}
+
+all assertions passed; 4.9 s

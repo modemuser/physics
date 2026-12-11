@@ -1,0 +1,10 @@
+GR 1PN periastron advance 6 pi M/(a(1-e^2)) = 0.20714 rad/orbit  (M/a=0.01)
+   [timing] 1000 steps 0.14s -> run est 17s
+q=0.0001 vboost=0.0  eih  : adv/orbit = 0.20774 (spread 6.1e-10)  ratio to GR 1.0029   CM x-drift +2.58e-08
+q=0.0001 vboost=0.0  modem: adv/orbit = 0.21393 (spread 2.5e-06)  ratio to GR 1.0328   CM x-drift +5.28e-07
+q=0.25   vboost=0.0  eih  : adv/orbit = 0.20644 (spread 3.8e-07)  ratio to GR 0.9966   CM x-drift +2.33e-05
+q=0.25   vboost=0.0  modem: adv/orbit = 0.11939 (spread 5.9e-04)  ratio to GR 0.5764   CM x-drift +5.35e-04
+q=1.0    vboost=0.0  eih  : adv/orbit = 0.20577 (spread 3.3e-11)  ratio to GR 0.9934   CM x-drift +0.00e+00
+q=1.0    vboost=0.0  modem: adv/orbit = 0.06933 (spread 3.6e-11)  ratio to GR 0.3347   CM x-drift +0.00e+00
+q=1.0    vboost=0.3  eih  : adv/orbit = 0.08375 (spread 3.9e-03)  ratio to GR 0.4043   CM x-drift -5.72e-04
+q=1.0    vboost=0.3  modem: adv/orbit = 0.11483 (spread 9.2e-03)  ratio to GR 0.5544   CM x-drift -3.01e-03

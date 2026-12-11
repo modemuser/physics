@@ -1,0 +1,4 @@
+q=1.0 vboost=0.3 modem comoving: adv/orbit=0.14944 (spread 2.4e-02, n=8) ratio to GR 0.7214
+q=1.0 vboost=0.0 modem comoving: adv/orbit=0.06933 (spread 8.0e-11, n=6) ratio to GR 0.3347
+q=1.0 vboost=0.0 eih   comoving: adv/orbit=0.20577 (spread 7.4e-12, n=6) ratio to GR 0.9934
+q=1.0 vboost=0.3 eih   comoving: adv/orbit=0.16793 (spread 1.9e-02, n=6) ratio to GR 0.8107

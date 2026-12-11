@@ -1,0 +1,66 @@
+{
+ "n_steps": 12,
+ "e8_orbit_of_gamma_hits_steps": 0,
+ "g1804_orbit_of_gamma_hits_steps": 12,
+ "g1804_inv_steps_in_E8": 12,
+ "g1804_inv_steps_odd_in_Reading_A": 8,
+ "g1804_inv_steps_odd_in_Reading_B": 0,
+ "bfs_W_E12_distinct_elements": 100000,
+ "bfs_W_E12_max_length_L": 8,
+ "bfs_W_E12_counts_by_L": {
+  "0": 1,
+  "1": 12,
+  "2": 77,
+  "3": 352,
+  "4": 1287,
+  "5": 4004,
+  "6": 11011,
+  "7": 27457,
+  "8": 55799
+ },
+ "bfs_W_E12_distinct_gamma_images": 262,
+ "bfs_W_E12_hits_steps": [],
+ "explicit_W_E12_word_gamma_to_n1_minus_n2_len": 18,
+ "explicit_W_E12_word_gamma_to_n1_minus_n2": [
+  2,
+  4,
+  3,
+  1,
+  6,
+  5,
+  4,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  8,
+  10,
+  9
+ ],
+ "reflection_graph_dist_steps_to_E8": 4,
+ "reflection_graph_dist_steps_to_gamma": null,
+ "reflection_graph_dist_steps_to_g1804_gamma": null,
+ "inner_products_steps_with_E8": [
+  0
+ ],
+ "inner_products_steps_with_g1804_E8": [
+  -2,
+  -1,
+  0,
+  1,
+  2
+ ],
+ "s_n1_minus_n2_perm_on_links": [
+  1,
+  0,
+  2,
+  3
+ ],
+ "s_n1_minus_n2_acts_as_id_on_E8": true,
+ "is_single_step_reflection_a_cube_SO3_half_turn": false,
+ "cube_SO3_half_turn_is_double_transposition": "(i j)(k l) = s_{n_i - n_j} s_{n_k - n_l} (product of 2 commuting mirrors, det +1)"
+}

@@ -1,0 +1,22 @@
+check of the code: 'instant' is a step on the grid of places, the budget must be one
+  k= 0.05  budget 1.000000000000000   purity of A alone 0.980109
+  k= 0.20  budget 1.000000000000000   purity of A alone 0.606997
+nothing has arrived (bodies 2n+2 apart): must be a product with budget one
+  budget 1.000000000000009   purity 1.000000000000000   largest reading 0.0
+with the delay, bodies 2 apart
+  k=0.0000  budget 1.000000000000  budget-1 +9.326e-15  (budget-1)/k +0.0000e+00  (budget-1)/k^2 +0.0000e+00  purity 1.000000  largest reading 0
+  k=0.0125  budget 1.000000000000  budget-1 +9.326e-15  (budget-1)/k +7.4607e-13  (budget-1)/k^2 +5.9686e-11  purity 1.000000  largest reading 0
+  k=0.0250  budget 1.000000000000  budget-1 +9.326e-15  (budget-1)/k +3.7303e-13  (budget-1)/k^2 +1.4921e-11  purity 1.000000  largest reading 0
+  k=0.0500  budget 1.000000000000  budget-1 +9.326e-15  (budget-1)/k +1.8652e-13  (budget-1)/k^2 +3.7303e-12  purity 1.000000  largest reading 0
+  k=0.1000  budget 1.000000000000  budget-1 +9.326e-15  (budget-1)/k +9.3259e-14  (budget-1)/k^2 +9.3259e-13  purity 1.000000  largest reading 0
+  k=0.2000  budget 1.000000000000  budget-1 +9.326e-15  (budget-1)/k +4.6629e-14  (budget-1)/k^2 +2.3315e-13  purity 1.000000  largest reading 0
+budget against the number of ticks, k = 0.05, bodies 2 apart
+  n=3  budget-1 +0.000e+00
+  n=5  budget-1 +4.441e-16
+  n=7  budget-1 -8.882e-16
+  n=9  budget-1 +9.326e-15
+one walker alone and its own field
+  own reading, tick by tick: smallest and largest over all paths
+   [(0.0, 0.0), (0.0, 0.0), (0.0, 0.0), (0.0, 0.0), (0.0, 0.0), (0.0, 0.0), (0.0, 0.0), (0.0, 0.0), (0.0, 0.0)]
+  k= 0.05  budget of one walker reading its own field: 1.000000000000
+  k= 0.20  budget of one walker reading its own field: 1.000000000000

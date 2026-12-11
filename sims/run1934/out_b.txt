@@ -1,0 +1,195 @@
+5. Data (guide). From the PDG service (plain GET, cached in pdg/): M_Z = 91.18787 +- 0.00197 GeV; sin^2 theta_eff = 0.23148 +- 0.00012; M_W = 80.3625 +- 0.0077 GeV.
+   From the repo (the service had no node for them; status "from memory, to be checked" in batch 3): alpha_em^-1(M_Z) = 127.951 +- 0.02, sin^2 theta_W(M_Z) MS-bar = 0.23122 +- 0.00004, alpha_s(M_Z) = 0.1180 +- 0.0009; alpha_em^-1(0) = 137.035999 (the target for the run down).
+   scheme caution: the service value of sin^2 theta_eff (0.23148) differs from the MS-bar value (0.23122) by 0.00026: a scheme difference, not an error.
+
+6. Content. Counted among the 240 roots by the tick-frame labels (core/labels.py), one walker per root pair {e,-e}, a multiplet = dim roots:
+   Q (3,2,1/6): 30 roots = 5 multiplets; u^c (3b,1,-2/3): 15 = 5; d^c (3b,1,1/3): 30 = 10; L (1,2,-1/2): 20 = 10 doublets; e^c (1,1,1): 5; X (3,2,-5/6): 6 = 1 multiplet (the leptoquark pair);
+   gluons 6 roots (3 pairs), W 2 roots (1 pair), singlets 20 roots = 10 (no gauge charge). Opposites (Qbar, ubar, dbar, Lbar, ebar: 30, 15, 30, 20, 5 roots) are the same walkers, not extra fields.
+   Which of these are LIGHT (below M_U, running in the loop) is NOT known; nor whether the extra L-type doublets are fermions or the Higgs-shaped scalars (same quantum numbers); nor whether X is a fermion or a vector (only the fermion is modelled).
+   conventions: alpha_i^-1(M_Z) = a + b_i t, t = ln(M_U/M_Z)/(2 pi), a = 1/alpha_U; b = gauge(0,-22/3,-11) + (2/3) sum_Weyl T + (1/3) sum_scalars T; hypercharge Y with Q = T3 + Y, b_1 uses (3/5) Y^2;
+   alpha_1^-1 = (3/5)(1-s) A, alpha_2^-1 = s A, alpha_3^-1 = 1/alpha_s, A = alpha_em^-1 = (5/3) alpha_1^-1 + alpha_2^-1 = (8/3) a + ((5/3) b_1 + b_2) t. Tree level: sin^2 = 3/8 at the top gives alpha_em = (3/8) alpha_U.
+   b per Weyl multiplet: Q (1/15, 1, 2/3); u^c (8/15, 0, 1/3); d^c (2/15, 0, 1/3); L (1/5, 1/3, 0)?? computed by code: see table.
+     one Q: db = (1/15, 1, 2/3)
+     one u: db = (8/15, 0, 1/3)
+     one d: db = (2/15, 0, 1/3)
+     one L: db = (1/5, 1/3, 0)
+     one e: db = (2/5, 0, 0)
+     one X: db = (5/3, 1, 2/3)
+   1 Higgs doublet: db = (1/10, 1/6, 0).  One full generation (Q,u,d,L,e): (4/3, 4/3, 4/3).
+   content                                                        b = (b1, b2, b3)
+   SM3 (3 gen + 1 Higgs doublet)                                  (41/10, -19/6, -7) = (4.1000, -3.1667, -7.0000)
+   SM4 (4 gen + 1 Higgs doublet)                                  (163/30, -11/6, -17/3) = (5.4333, -1.8333, -5.6667)
+   F5ring (Q,u^c,e^c x5; d^c x5; L x5; 1 Higgs)                   (203/30, -1/2, -13/3) = (6.7667, -0.5000, -4.3333)
+   F5all (Q5,u^c5,d^c10,L10,e^c5,X1 all light; 1 Higgs)           (101/10, 13/6, -2) = (10.1000, 2.1667, -2.0000)
+   F3+ (3 gen + 5 extra d^c + 5 extra L light, no X; 1 Higgs)     (173/30, -3/2, -16/3) = (5.7667, -1.5000, -5.3333)
+
+7. THE INVERSE: the alpha_U^-1 each content needs (a = 1/alpha_U), from each two of the three numbers; the third is then predicted (one check).
+   content                                              pair used              a=1/aU   M_U/GeV A predicted s predicted a_s predicted
+   SM3 (3 gen + 1 Higgs doublet)                        M1 (A, a_s) -> s        41.50    1e14.8    127.951    0.20756     0.1180
+   SM3 (3 gen + 1 Higgs doublet)                        M2 (A, s) -> a_s        42.41    1e13.0    127.951    0.23122     0.0711
+   SM3 (3 gen + 1 Higgs doublet)                        M3 (s, a_s) -> A        25.57     1e8.6     77.137    0.23122     0.1180
+   SM3 (3 gen + 1 Higgs doublet)                        LS3                     41.44    1e14.2    126.949    0.21445     0.0998
+                                                        spread of a over the three pairs: 25.57 to 42.41 (46 per cent of the mean)
+   SM4 (4 gen + 1 Higgs doublet)                        M1 (A, a_s) -> s        35.21    1e14.8    127.951    0.20756     0.1180
+   SM4 (4 gen + 1 Higgs doublet)                        M2 (A, s) -> a_s        37.01    1e13.0    127.951    0.23122     0.0711
+   SM4 (4 gen + 1 Higgs doublet)                        M3 (s, a_s) -> A        22.31     1e8.6     77.137    0.23122     0.1180
+   SM4 (4 gen + 1 Higgs doublet)                        LS3                     35.45    1e14.2    126.949    0.21445     0.0998
+                                                        spread of a over the three pairs: 22.31 to 37.01 (47 per cent of the mean)
+   F5ring (Q,u^c,e^c x5; d^c x5; L x5; 1 Higgs)         M1 (A, a_s) -> s        28.92    1e14.8    127.951    0.20756     0.1180
+   F5ring (Q,u^c,e^c x5; d^c x5; L x5; 1 Higgs)         M2 (A, s) -> a_s        31.61    1e13.0    127.951    0.23122     0.0711
+   F5ring (Q,u^c,e^c x5; d^c x5; L x5; 1 Higgs)         M3 (s, a_s) -> A        19.06     1e8.6     77.137    0.23122     0.1180
+   F5ring (Q,u^c,e^c x5; d^c x5; L x5; 1 Higgs)         LS3                     29.47    1e14.2    126.949    0.21445     0.0998
+                                                        spread of a over the three pairs: 19.06 to 31.61 (47 per cent of the mean)
+   F5all (Q5,u^c5,d^c10,L10,e^c5,X1 all light; 1 Higgs) M1 (A, a_s) -> s        17.13    1e13.8    127.951    0.20722     0.1180
+   F5all (Q5,u^c5,d^c10,L10,e^c5,X1 all light; 1 Higgs) M2 (A, s) -> a_s        21.55    1e12.1    127.951    0.23122     0.0708
+   F5all (Q5,u^c5,d^c10,L10,e^c5,X1 all light; 1 Higgs) M3 (s, a_s) -> A        12.93     1e8.0     76.765    0.23122     0.1180
+   F5all (Q5,u^c5,d^c10,L10,e^c5,X1 all light; 1 Higgs) LS3                     18.27    1e13.2    126.932    0.21423     0.0996
+                                                        spread of a over the three pairs: 12.93 to 21.55 (50 per cent of the mean)
+   F3+ (3 gen + 5 extra d^c + 5 extra L light, no X; 1  M1 (A, a_s) -> s        33.63    1e14.8    127.951    0.20756     0.1180
+   F3+ (3 gen + 5 extra d^c + 5 extra L light, no X; 1  M2 (A, s) -> a_s        35.66    1e13.0    127.951    0.23122     0.0711
+   F3+ (3 gen + 5 extra d^c + 5 extra L light, no X; 1  M3 (s, a_s) -> A        21.50     1e8.6     77.137    0.23122     0.1180
+   F3+ (3 gen + 5 extra d^c + 5 extra L light, no X; 1  LS3                     33.96    1e14.2    126.949    0.21445     0.0998
+                                                        spread of a over the three pairs: 21.50 to 35.66 (47 per cent of the mean)
+
+6b. TABLE (candidate alpha_U^-1 x content). Fit ln(M_U/M_Z) to alpha_s (columns a-d) and to alpha_em(M_Z) (columns e-h); the other two are predicted. GUIDE: measured A=127.951, s=0.23122, alpha_s=0.1180; sigma from the repo values (so sigma counts are huge).
+   lnR = ln(M_U/M_Z) (Planck mass is lnR = 39.4); a negative or > 39 lnR is marked.
+   1/aU=30.0    1/30 (one dot in a day)      SM3    fit a_s: lnR= 19.32 -> 1/aem=   91.28 ( -28.7%) s=0.2220 (  -4.0%) | fit aem: lnR= 82.17 -> s=-0.0892 (-138.6%) a_s=pole [fit_A: M_U > M_Planck]
+   1/aU=30.0    1/30 (one dot in a day)      SM4    fit a_s: lnR= 23.87 -> 1/aem=  107.43 ( -16.0%) s=0.2144 (  -7.3%) | fit aem: lnR= 41.72 -> s=0.1393 ( -39.7%) a_s=pole [fit_A: M_U > M_Planck]
+   1/aU=30.0    1/30 (one dot in a day)      F5ring fit a_s: lnR= 31.21 -> 1/aem=  133.54 (  +4.4%) s=0.2061 ( -10.9%) | fit aem: lnR= 27.95 -> s=0.2171 (  -6.1%) a_s=0.0933 (-21%)
+   1/aU=30.0    1/30 (one dot in a day)      F5all  fit a_s: lnR= 67.62 -> 1/aem=  284.49 (+122.3%) s=0.1874 ( -18.9%) | fit aem: lnR= 15.86 -> s=0.2772 ( +19.9%) a_s=0.0401 (-66%) [fit_as: M_U > M_Planck]
+   1/aU=60.0    1/60                         SM3    fit a_s: lnR= 46.25 -> 1/aem=  186.99 ( +46.1%) s=0.1962 ( -15.1%) | fit aem: lnR=-54.92 -> s=0.6853 (+196.4%) a_s=0.0083 (-93%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=60.0    1/60                         SM4    fit a_s: lnR= 57.13 -> 1/aem=  225.67 ( +76.4%) s=0.1920 ( -17.0%) | fit aem: lnR=-27.88 -> s=0.5325 (+130.3%) a_s=0.0117 (-90%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=60.0    1/60                         F5ring fit a_s: lnR= 74.71 -> 1/aem=  288.15 (+125.2%) s=0.1876 ( -18.9%) | fit aem: lnR=-18.68 -> s=0.4805 (+107.8%) a_s=0.0137 (-88%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=60.0    1/60                         F5all  fit a_s: lnR=161.87 -> 1/aem=  649.49 (+407.6%) s=0.1783 ( -22.9%) | fit aem: lnR=-10.60 -> s=0.4404 ( +90.5%) a_s=0.0158 (-87%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=120.0   1/120 (one dot in a frame)   SM3    fit a_s: lnR=100.10 -> 1/aem=  378.42 (+195.8%) s=0.1838 ( -20.5%) | fit aem: lnR=-329.09 -> s=2.2341 (+866.2%) a_s=0.0021 (-98%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=120.0   1/120 (one dot in a frame)   SM4    fit a_s: lnR=123.66 -> 1/aem=  462.14 (+261.2%) s=0.1816 ( -21.5%) | fit aem: lnR=-167.08 -> s=1.3189 (+470.4%) a_s=0.0037 (-97%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=120.0   1/120 (one dot in a frame)   F5ring fit a_s: lnR=161.71 -> 1/aem=  597.38 (+366.9%) s=0.1793 ( -22.4%) | fit aem: lnR=-111.96 -> s=1.0075 (+335.7%) a_s=0.0051 (-96%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=120.0   1/120 (one dot in a frame)   F5all  fit a_s: lnR=350.37 -> 1/aem= 1379.49 (+978.1%) s=0.1746 ( -24.5%) | fit aem: lnR=-63.51 -> s=0.7667 (+231.6%) a_s=0.0071 (-94%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=15.0    1/15 (step of u)             SM3    fit a_s: lnR=  5.86 -> 1/aem=   43.42 ( -66.1%) s=0.2775 ( +20.0%) | fit aem: lnR=150.71 -> s=-0.4764 (-306.0%) a_s=pole [fit_A: M_U > M_Planck]
+   1/aU=15.0    1/15 (step of u)             SM4    fit a_s: lnR=  7.24 -> 1/aem=   48.32 ( -62.2%) s=0.2668 ( +15.4%) | fit aem: lnR= 76.52 -> s=-0.0573 (-124.8%) a_s=pole [fit_A: M_U > M_Planck]
+   1/aU=15.0    1/15 (step of u)             F5ring fit a_s: lnR=  9.46 -> 1/aem=   56.23 ( -56.1%) s=0.2534 (  +9.6%) | fit aem: lnR= 51.27 -> s=0.0853 ( -63.1%) a_s=pole [fit_A: M_U > M_Planck]
+   1/aU=15.0    1/15 (step of u)             F5all  fit a_s: lnR= 20.50 -> 1/aem=  101.99 ( -20.3%) s=0.2164 (  -6.4%) | fit aem: lnR= 29.08 -> s=0.1956 ( -15.4%) a_s=0.1742 (+48%)
+   1/aU=377.0   (1/30)/4pi                   SM3    fit a_s: lnR=330.78 -> 1/aem= 1198.34 (+836.6%) s=0.1755 ( -24.1%) | fit aem: lnR=-1503.44 -> s=8.8683 (+3735.4%) a_s=0.0005 (-100%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=377.0   (1/30)/4pi                   SM4    fit a_s: lnR=408.61 -> 1/aem= 1474.99 (+1052.8%) s=0.1748 ( -24.4%) | fit aem: lnR=-763.28 -> s=4.6870 (+1927.1%) a_s=0.0009 (-99%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=377.0   (1/30)/4pi                   F5ring fit a_s: lnR=534.34 -> 1/aem= 1921.88 (+1402.0%) s=0.1740 ( -24.7%) | fit aem: lnR=-511.48 -> s=3.2645 (+1311.8%) a_s=0.0014 (-99%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=377.0   (1/30)/4pi                   F5all  fit a_s: lnR=1157.73 -> 1/aem= 4506.22 (+3421.8%) s=0.1723 ( -25.5%) | fit aem: lnR=-290.14 -> s=2.1644 (+836.1%) a_s=0.0021 (-98%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=754.0   (1/60)/4pi                   SM3    fit a_s: lnR=669.17 -> 1/aem= 2401.12 (+1776.6%) s=0.1736 ( -24.9%) | fit aem: lnR=-3226.13 -> s=18.6003 (+7944.4%) a_s=0.0002 (-100%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=754.0   (1/60)/4pi                   SM4    fit a_s: lnR=826.62 -> 1/aem= 2960.78 (+2214.0%) s=0.1732 ( -25.1%) | fit aem: lnR=-1637.88 -> s=9.6278 (+4063.9%) a_s=0.0004 (-100%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=754.0   (1/60)/4pi                   F5ring fit a_s: lnR=1080.96 -> 1/aem= 3864.83 (+2920.6%) s=0.1728 ( -25.3%) | fit aem: lnR=-1097.55 -> s=6.5753 (+2743.8%) a_s=0.0007 (-99%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=754.0   (1/60)/4pi                   F5all  fit a_s: lnR=2342.08 -> 1/aem= 9092.94 (+7006.6%) s=0.1717 ( -25.7%) | fit aem: lnR=-622.59 -> s=4.2148 (+1722.9%) a_s=0.0011 (-99%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=1508.0  (1/120)/4pi                  SM3    fit a_s: lnR=1345.94 -> 1/aem= 4806.69 (+3656.7%) s=0.1726 ( -25.4%) | fit aem: lnR=-6671.52 -> s=38.0642 (+16362.3%) a_s=0.0001 (-100%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=1508.0  (1/120)/4pi                  SM4    fit a_s: lnR=1662.63 -> 1/aem= 5932.35 (+4536.4%) s=0.1724 ( -25.4%) | fit aem: lnR=-3387.08 -> s=19.5095 (+8337.6%) a_s=0.0002 (-100%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=1508.0  (1/120)/4pi                  F5ring fit a_s: lnR=2174.21 -> 1/aem= 7750.74 (+5957.6%) s=0.1722 ( -25.5%) | fit aem: lnR=-2269.69 -> s=13.1971 (+5607.6%) a_s=0.0003 (-100%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=1508.0  (1/120)/4pi                  F5all  fit a_s: lnR=4710.79 -> 1/aem=18266.39 (+14176.1%) s=0.1715 ( -25.8%) | fit aem: lnR=-1287.49 -> s=8.3156 (+3496.4%) a_s=0.0005 (-100%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=188.5   (1/15)/4pi                   SM3    fit a_s: lnR=161.59 -> 1/aem=  596.95 (+366.5%) s=0.1793 ( -22.4%) | fit aem: lnR=-642.09 -> s=4.0023 (+1631.0%) a_s=0.0011 (-99%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=188.5   (1/15)/4pi                   SM4    fit a_s: lnR=199.61 -> 1/aem=  732.09 (+472.2%) s=0.1779 ( -23.1%) | fit aem: lnR=-325.98 -> s=2.2166 (+858.6%) a_s=0.0021 (-98%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=188.5   (1/15)/4pi                   F5ring fit a_s: lnR=261.02 -> 1/aem=  950.40 (+642.8%) s=0.1765 ( -23.7%) | fit aem: lnR=-218.44 -> s=1.6090 (+595.9%) a_s=0.0029 (-98%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=188.5   (1/15)/4pi                   F5all  fit a_s: lnR=565.55 -> 1/aem= 2212.85 (+1629.5%) s=0.1733 ( -25.0%) | fit aem: lnR=-123.91 -> s=1.1392 (+392.7%) a_s=0.0044 (-96%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=56.5    (2/9)/4pi                    SM3    fit a_s: lnR= 43.15 -> 1/aem=  175.98 ( +37.5%) s=0.1978 ( -14.5%) | fit aem: lnR=-39.15 -> s=0.5962 (+157.8%) a_s=0.0100 (-92%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=56.5    (2/9)/4pi                    SM4    fit a_s: lnR= 53.30 -> 1/aem=  212.07 ( +65.7%) s=0.1933 ( -16.4%) | fit aem: lnR=-19.88 -> s=0.4873 (+110.7%) a_s=0.0134 (-89%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=56.5    (2/9)/4pi                    F5ring fit a_s: lnR= 69.71 -> 1/aem=  270.37 (+111.3%) s=0.1886 ( -18.4%) | fit aem: lnR=-13.32 -> s=0.4502 ( +94.7%) a_s=0.0152 (-87%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=56.5    (2/9)/4pi                    F5all  fit a_s: lnR=151.03 -> 1/aem=  607.50 (+374.8%) s=0.1788 ( -22.7%) | fit aem: lnR= -7.55 -> s=0.4216 ( +82.3%) a_s=0.0170 (-86%) [t<0] [fit_as: M_U > M_Planck]
+   1/aU=26.5    (19/40)/4pi                  SM3    fit a_s: lnR= 16.14 -> 1/aem=   79.97 ( -37.5%) s=0.2291 (  -0.9%) | fit aem: lnR= 98.37 -> s=-0.1807 (-178.1%) a_s=pole [fit_A: M_U > M_Planck]
+   1/aU=26.5    (19/40)/4pi                  SM4    fit a_s: lnR= 19.94 -> 1/aem=   93.46 ( -27.0%) s=0.2208 (  -4.5%) | fit aem: lnR= 49.94 -> s=0.0929 ( -59.8%) a_s=pole [fit_A: M_U > M_Planck]
+   1/aU=26.5    (19/40)/4pi                  F5ring fit a_s: lnR= 26.07 -> 1/aem=  115.27 (  -9.9%) s=0.2115 (  -8.5%) | fit aem: lnR= 33.46 -> s=0.1860 ( -19.6%) a_s=0.2962 (+151%)
+   1/aU=26.5    (19/40)/4pi                  F5all  fit a_s: lnR= 56.49 -> 1/aem=  241.37 ( +88.6%) s=0.1903 ( -17.7%) | fit aem: lnR= 18.98 -> s=0.2579 ( +11.5%) a_s=0.0490 (-58%) [fit_as: M_U > M_Planck]
+   1/aU=25.1    (1/2)/4pi (mean sq. dot)     SM3    fit a_s: lnR= 14.95 -> 1/aem=   75.75 ( -40.8%) s=0.2323 (  +0.5%) | fit aem: lnR=104.41 -> s=-0.2148 (-192.9%) a_s=pole [fit_A: M_U > M_Planck]
+   1/aU=25.1    (1/2)/4pi (mean sq. dot)     SM4    fit a_s: lnR= 18.47 -> 1/aem=   88.25 ( -31.0%) s=0.2237 (  -3.2%) | fit aem: lnR= 53.01 -> s=0.0755 ( -67.3%) a_s=pole [fit_A: M_U > M_Planck]
+   1/aU=25.1    (1/2)/4pi (mean sq. dot)     F5ring fit a_s: lnR= 24.15 -> 1/aem=  108.45 ( -15.2%) s=0.2140 (  -7.4%) | fit aem: lnR= 35.52 -> s=0.1743 ( -24.6%) a_s=1.5749 (+1235%)
+   1/aU=25.1    (1/2)/4pi (mean sq. dot)     F5all  fit a_s: lnR= 52.33 -> 1/aem=  225.27 ( +76.1%) s=0.1917 ( -17.1%) | fit aem: lnR= 20.15 -> s=0.2507 (  +8.4%) a_s=0.0534 (-55%) [fit_as: M_U > M_Planck]
+   1/aU=4.5     2/9                          SM3    fit a_s: lnR= -3.57 -> 1/aem=    9.92 ( -92.2%) s=0.6350 (+174.6%) | fit aem: lnR=198.69 -> s=-0.7475 (-423.3%) a_s=pole [t<0] [fit_A: M_U > M_Planck]
+   1/aU=4.5     2/9                          SM4    fit a_s: lnR= -4.41 -> 1/aem=    6.93 ( -94.6%) s=0.8344 (+260.9%) | fit aem: lnR=100.87 -> s=-0.1949 (-184.3%) a_s=pole [t<0] [fit_A: M_U > M_Planck]
+   1/aU=4.5     2/9                          F5ring fit a_s: lnR= -5.76 -> 1/aem=    2.11 ( -98.3%) s=2.3450 (+914.2%) | fit aem: lnR= 67.60 -> s=-0.0069 (-103.0%) a_s=pole [t<0] [fit_A: M_U > M_Planck]
+   1/aU=4.5     2/9                          F5all  fit a_s: lnR=-12.49 -> 1/aem=  -25.76 (-120.1%) s=-0.0075 (-103.3%) | fit aem: lnR= 38.34 -> s=0.1385 ( -40.1%) a_s=pole [t<0]
+   1/aU=2.1     19/40                        SM3    fit a_s: lnR= -5.72 -> 1/aem=    2.28 ( -98.2%) s=2.1893 (+846.8%) | fit aem: lnR=209.64 -> s=-0.8093 (-450.0%) a_s=pole [t<0] [fit_A: M_U > M_Planck]
+   1/aU=2.1     19/40                        SM4    fit a_s: lnR= -7.06 -> 1/aem=   -2.50 (-102.0%) s=-1.6639 (-819.6%) | fit aem: lnR=106.43 -> s=-0.2263 (-197.9%) a_s=pole [t<0] [fit_A: M_U > M_Planck]
+   1/aU=2.1     19/40                        F5ring fit a_s: lnR= -9.24 -> 1/aem=  -10.23 (-108.0%) s=-0.2777 (-220.1%) | fit aem: lnR= 71.32 -> s=-0.0279 (-112.1%) a_s=pole [t<0] [fit_A: M_U > M_Planck]
+   1/aU=2.1     19/40                        F5all  fit a_s: lnR=-20.01 -> 1/aem=  -54.89 (-142.9%) s=0.0873 ( -62.2%) | fit aem: lnR= 40.46 -> s=0.1255 ( -45.7%) a_s=pole [t<0] [fit_A: M_U > M_Planck]
+   Reading: a pairing that works would show all of 1/aem, s, a_s within a few per cent of the measured values at one lnR. None is expected: see the verdict.
+
+6c. SENSITIVITY: the content scan. g = number of (Q,u^c,e^c) multiplets (3,4,5), d^c = g + dd, L-type doublets = g + ll (as fermions, or as scalar doublets in the loop), X as a Weyl fermion 0 or 1, one Higgs doublet always.
+   396 variants. Required 1/alpha_U: over pair M1 (A, a_s): min 17.13 max 41.50; M2 (A, s): min 20.81 max 42.41; M3 (s, a_s): min 11.23 max 60.80
+   396 variants with every pair giving positive 1/alpha_U and ln(M_U/M_Z) > 0.
+   consistent (the three pairs agree within 10 per cent of their mean, i.e. the one check is passed): 15 of 396.
+     g=5 dd=1 ll=5(f) X=1 b=(9.567,2.167,-3.333) 1/aU = 21.48 / 20.97 / 23.05  lnR = 24.5 / 25.0 / 27.5  s(M1)=0.2340 a_s(M2)=0.1297 A(M3)=140.68
+     g=5 dd=0 ll=4(f) X=1 b=(9.233,1.833,-3.667) 1/aU = 22.78 / 22.29 / 24.51  lnR = 24.5 / 25.0 / 27.5  s(M1)=0.2340 a_s(M2)=0.1297 A(M3)=140.68
+     g=5 dd=2 ll=5(f) X=0 b=(8.033,1.167,-3.667) 1/aU = 24.35 / 24.58 / 23.50  lnR = 27.2 / 26.9 / 25.7  s(M1)=0.2298 a_s(M2)=0.1128 A(M3)=122.30
+     g=5 dd=1 ll=4(f) X=0 b=(7.700,0.833,-4.000) 1/aU = 25.79 / 26.01 / 24.86  lnR = 27.2 / 26.9 / 25.7  s(M1)=0.2298 a_s(M2)=0.1128 A(M3)=122.30
+     g=5 dd=0 ll=3(f) X=0 b=(7.367,0.500,-4.333) 1/aU = 27.24 / 27.44 / 26.23  lnR = 27.2 / 26.9 / 25.7  s(M1)=0.2298 a_s(M2)=0.1128 A(M3)=122.30
+     g=4 dd=1 ll=5(f) X=1 b=(8.233,0.833,-4.667) 1/aU = 26.68 / 26.27 / 28.88  lnR = 24.5 / 25.0 / 27.5  s(M1)=0.2340 a_s(M2)=0.1297 A(M3)=140.68
+     g=4 dd=0 ll=4(f) X=1 b=(7.900,0.500,-5.000) 1/aU = 27.98 / 27.60 / 30.34  lnR = 24.5 / 25.0 / 27.5  s(M1)=0.2340 a_s(M2)=0.1297 A(M3)=140.68
+     g=4 dd=2 ll=5(f) X=0 b=(6.700,-0.167,-5.000) 1/aU = 30.12 / 30.30 / 28.96  lnR = 27.2 / 26.9 / 25.7  s(M1)=0.2298 a_s(M2)=0.1128 A(M3)=122.30
+     g=4 dd=1 ll=4(f) X=0 b=(6.367,-0.500,-5.333) 1/aU = 31.57 / 31.73 / 30.33  lnR = 27.2 / 26.9 / 25.7  s(M1)=0.2298 a_s(M2)=0.1128 A(M3)=122.30
+     g=4 dd=0 ll=3(f) X=0 b=(6.033,-0.833,-5.667) 1/aU = 33.01 / 33.16 / 31.69  lnR = 27.2 / 26.9 / 25.7  s(M1)=0.2298 a_s(M2)=0.1128 A(M3)=122.30
+     g=3 dd=1 ll=5(f) X=1 b=(6.900,-0.500,-6.000) 1/aU = 31.89 / 31.57 / 34.72  lnR = 24.5 / 25.0 / 27.5  s(M1)=0.2340 a_s(M2)=0.1297 A(M3)=140.68
+     g=3 dd=0 ll=4(f) X=1 b=(6.567,-0.833,-6.333) 1/aU = 33.19 / 32.90 / 36.17  lnR = 24.5 / 25.0 / 27.5  s(M1)=0.2340 a_s(M2)=0.1297 A(M3)=140.68
+   1/alpha_U =  15 within 10%: all three pairs: 0 variants; at least one pair: 94 variants
+   1/alpha_U =  30 within 10%: all three pairs: 5 variants; at least one pair: 239 variants
+        g=3 dd=1 ll=4(f) X=1: 1/aU 32.5/32.8/29.6; lnR 25.1/24.6/22.1; s=0.2278 a_s=0.1064 A=115.4
+        g=3 dd=2 ll=5(f) X=1: 1/aU 31.1/31.5/28.4; lnR 25.1/24.6/22.1; s=0.2278 a_s=0.1064 A=115.4
+        g=4 dd=0 ll=4(f) X=1: 1/aU 28.0/27.6/30.3; lnR 24.5/25.0/27.5; s=0.2340 a_s=0.1297 A=140.7
+        g=4 dd=1 ll=4(f) X=0: 1/aU 31.6/31.7/30.3; lnR 27.2/26.9/25.7; s=0.2298 a_s=0.1128 A=122.3
+        g=4 dd=2 ll=5(f) X=0: 1/aU 30.1/30.3/29.0; lnR 27.2/26.9/25.7; s=0.2298 a_s=0.1128 A=122.3
+   1/alpha_U =  60 within 10%: all three pairs: 0 variants; at least one pair: 1 variants
+   1/alpha_U = 120 within 10%: all three pairs: 0 variants; at least one pair: 0 variants
+   whole numbers nearest the mean of the three pairs for the consistent variants: [22, 23, 24, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38]
+   range of the mean required 1/alpha_U over valid variants: 17.2 to 44.8
+   framework all light (g=5, dd=5, ll=5 fermions, X=1): b=(10.100, 2.167, -2.000); 1/aU = 17.13 / 21.55 / 12.93; t = 4.330 / 3.710 / 2.226
+
+6e. LOOK-ELSEWHERE. For a fixed 1/alpha_U = a, choose ln(M_U/M_Z) on a fine grid to minimise the largest relative miss of (1/aem(M_Z), s, alpha_s) and take the best of the 396 contents. If 30 were singled out the best miss would dip there and not at its neighbours.
+   a=1/aU : best max-miss (per cent)  [content g,dd,ll,mode,X; lnR]
+     10 :  47.59   (5, 5, 5, 'f', 1) lnR=13.4
+     12 :  33.15   (5, 5, 5, 'f', 1) lnR=17.7
+     15 :  13.08   (5, 5, 5, 'f', 1) lnR=23.6
+     18 :   5.52   (5, 4, 5, 'f', 1) lnR=24.4
+     20 :   2.38   (5, 2, 5, 'f', 1) lnR=24.6
+     22 :   1.39   (5, 1, 4, 'f', 1) lnR=25.3
+     24 :   1.45   (5, 2, 5, 'f', 0) lnR=26.8
+     25 :   2.15   (5, 1, 5, 'f', 0) lnR=26.2
+     26 :   0.82   (5, 1, 4, 'f', 0) lnR=27.4
+     27 :   0.88   (5, 0, 3, 'f', 0) lnR=27.0
+     28 :   1.04   (4, 0, 4, 'f', 1) lnR=24.6
+     29 :   1.86   (4, 0, 3, 'f', 1) lnR=25.6
+     30 :   0.52   (4, 2, 5, 'f', 0) lnR=27.0
+     31 :   1.23   (3, 2, 5, 'f', 1) lnR=24.9
+     32 :   1.01   (3, 1, 5, 'f', 1) lnR=24.7
+     33 :   0.55   (4, 0, 3, 'f', 0) lnR=27.1
+     34 :   1.37   (3, 0, 3, 'f', 1) lnR=25.2
+     35 :   2.52   (3, 2, 5, 'f', 0) lnR=26.5
+     36 :   0.61   (3, 2, 5, 'f', 0) lnR=27.3
+     38 :   1.79   (3, 1, 4, 'f', 0) lnR=27.7
+     40 :   2.12   (3, 0, 5, 's', 0) lnR=28.1
+     42 :   5.13   (3, 0, 3, 's', 0) lnR=29.7
+     45 :   9.71   (3, 0, 1, 's', 0) lnR=32.0
+     50 :  20.33   (3, 0, 0, 'f', 0) lnR=35.3
+     60 :  43.48   (3, 0, 0, 'f', 0) lnR=40.4
+     70 :  64.72   (3, 0, 0, 'f', 0) lnR=41.3
+     90 :  89.94   (3, 0, 0, 'f', 0) lnR=5.2
+    120 : 150.24   (3, 0, 0, 'f', 0) lnR=0.3
+   the smallest best-miss over all a is 0.52 per cent at a = 30; at a = 30 it is 0.52 per cent; at a = 60: 43.48; at 120: 150.24.
+   rank of a = 30 among the integers 15..45 by best miss: 1 of 31 (1 = best). Integers 15..45 doing better than 5 per cent: [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41]
+   best content at a=30: g=4 (Q,u^c,e^c), d^c=6, L=9 (f), X=0: b=(6.700,-0.167,-5.000), lnR=27.02 (M_U = 1e13.7 GeV): 1/aem(M_Z)=127.31 (-0.50%), s=0.23002 (-0.52%), a_s=0.1177 (-0.25%)  [guide]
+   best content at a=33: g=4 (Q,u^c,e^c), d^c=4, L=7 (f), X=0: b=(6.033,-0.833,-5.667), lnR=27.15 (M_U = 1e13.8 GeV): 1/aem(M_Z)=127.85 (-0.08%), s=0.22996 (-0.55%), a_s=0.1174 (-0.49%)  [guide]
+   best content at a=26: g=5 (Q,u^c,e^c), d^c=6, L=9 (f), X=0: b=(7.700,0.833,-4.000), lnR=27.43 (M_U = 1e13.9 GeV): 1/aem(M_Z)=128.99 (+0.82%), s=0.22976 (-0.63%), a_s=0.1171 (-0.74%)  [guide]
+   the contents that fit 30 are not the natural ones: they need extra light d^c and L-type multiplets beyond the standard model, in numbers the machine has not been shown to supply; and 26, 33, 36 fit as well (0.8, 0.55, 0.61 per cent).
+
+6d. alpha_em run from M_Z down to zero with thresholds (leading log, one loop): 1/aem(0) = 1/aem(M_Z) + (2/3pi) sum_f N_c Q_f^2 ln(M_Z/m_f) (m_f < M_Z). Leptons from the PDG service cache (run 1926); c and b MS-bar masses from the cache; u, d, s at an effective 0.3 GeV (a GUIDE: the hadronic part is not perturbative).
+   masses (GeV): e 0.000511, mu 0.10566, tau 1.7769, c 1.273 (c-QUARK MASS), b 4.186 (b-QUARK MASS)
+   from the measured 1/aem(M_Z) = 127.951: 1/aem(0) = 136.640 (shift 8.689), against 137.036: -0.29%  [routine test; PB3 predicted within 1 per cent]
+   leptons only: shift 4.836; quarks (hadronic, crude): 3.853
+   1/30 (one dot in a day)    SM3, fit a_s: 1/aem(M_Z) =    91.28 -> 1/aem(0) =    99.96 (-27% against 137.036)
+   1/60                       SM3, fit a_s: 1/aem(M_Z) =   186.99 -> 1/aem(0) =   195.68 (+43% against 137.036)
+   1/120 (one dot in a frame) SM3, fit a_s: 1/aem(M_Z) =   378.42 -> 1/aem(0) =   387.11 (+182% against 137.036)
+   1/15 (step of u)           SM3, fit a_s: 1/aem(M_Z) =    43.42 -> 1/aem(0) =    52.11 (-62% against 137.036)
+   (1/30)/4pi                 SM3, fit a_s: 1/aem(M_Z) =  1198.34 -> 1/aem(0) =  1207.03 (+781% against 137.036)
+   (1/60)/4pi                 SM3, fit a_s: 1/aem(M_Z) =  2401.12 -> 1/aem(0) =  2409.81 (+1659% against 137.036)
+   (1/120)/4pi                SM3, fit a_s: 1/aem(M_Z) =  4806.69 -> 1/aem(0) =  4815.37 (+3414% against 137.036)
+   (1/15)/4pi                 SM3, fit a_s: 1/aem(M_Z) =   596.95 -> 1/aem(0) =   605.64 (+342% against 137.036)
+   (2/9)/4pi                  SM3, fit a_s: 1/aem(M_Z) =   175.98 -> 1/aem(0) =   184.67 (+35% against 137.036)
+   (19/40)/4pi                SM3, fit a_s: 1/aem(M_Z) =    79.97 -> 1/aem(0) =    88.66 (-35% against 137.036)
+   (1/2)/4pi (mean sq. dot)   SM3, fit a_s: 1/aem(M_Z) =    75.75 -> 1/aem(0) =    84.44 (-38% against 137.036)
+   2/9                        SM3, fit a_s: 1/aem(M_Z) =     9.92 -> 1/aem(0) =    18.61 (-86% against 137.036)
+   19/40                      SM3, fit a_s: 1/aem(M_Z) =     2.28 -> 1/aem(0) =    10.97 (-92% against 137.036)
+   1/30                       SM4    fit a_s: 1/aem(M_Z) =   107.43 -> 1/aem(0) =   116.12 (-15% against 137.036)
+   1/30                       F5ring fit a_s: 1/aem(M_Z) =   133.54 -> 1/aem(0) =   142.23 (+4% against 137.036)
+   1/30                       F5all  fit a_s: 1/aem(M_Z) =   284.49 -> 1/aem(0) =   293.18 (+114% against 137.036)

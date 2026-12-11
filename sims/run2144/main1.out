@@ -1,0 +1,19 @@
+== w done in 0.1s
+lone N4 pop [1, 4, 4, 16, 4, 16, 16, 64, 4, 16, 16, 64, 16, 64, 64, 256, 4] first diff from parity None B1: True copies at 2^n: {1: (4, True), 2: (4, True), 4: (4, True), 8: (4, True), 16: (4, True), 32: (4, True), 64: (4, True)}
+lone N4+ pop [1, 5, 4, 20, 4, 20, 16, 80, 4, 20, 16, 80, 16, 80, 64, 320, 4] first diff from parity 2 B1: True copies at 2^n: {1: (5, True), 2: (4, False), 4: (4, False), 8: (4, False), 16: (4, False), 32: (4, False), 64: (4, False)}
+lone N8 pop [1, 8, 4, 32, 4, 32, 16, 128, 4, 32, 16, 128, 16, 128, 64, 512, 4] first diff from parity 2 B1: True copies at 2^n: {1: (8, True), 2: (4, False), 4: (4, False), 8: (4, False), 16: (4, False), 32: (4, False), 64: (4, False)}
+lone N8+ pop [1, 9, 4, 36, 4, 36, 16, 144, 4, 36, 16, 144, 16, 144, 64, 576, 4] first diff from parity 2 B1: True copies at 2^n: {1: (9, True), 2: (4, False), 4: (4, False), 8: (4, False), 16: (4, False), 32: (4, False), 64: (4, False)}
+== lone done in 1.0s
+order N4 {'synchronous_any_order_equals_vectorised': True, 'synchronous_population': 4, 'in_place_raster_population': 128, 'in_place_reverse_raster_population': 128, 'in_place_random_order_populations': [9, 8, 10], 'raster_equals_reverse': False}
+order N8 {'synchronous_any_order_equals_vectorised': True, 'synchronous_population': 8, 'in_place_raster_population': 211, 'in_place_reverse_raster_population': 211, 'in_place_random_order_populations': [9, 10, 12], 'raster_equals_reverse': False}
+== order done in 0.1s
+kept? N4 {'ticks': 300, 'total_times_n': 0, 'total_same': 0, 'mod2_same': 1, 'mod2_times_n': 0, 'mod3_times_n': 0, 'theta_same': 6, 'height_same': 0, 'height_parity_same': 163, 'count_same': 3, 'count_parity_same': 148}
+kept? N4+ {'ticks': 300, 'total_times_n': 0, 'total_same': 0, 'mod2_same': 1, 'mod2_times_n': 1, 'mod3_times_n': 0, 'theta_same': 7, 'height_same': 1, 'height_parity_same': 163, 'count_same': 4, 'count_parity_same': 146}
+kept? N8 {'ticks': 300, 'total_times_n': 0, 'total_same': 0, 'mod2_same': 4, 'mod2_times_n': 6, 'mod3_times_n': 1, 'theta_same': 5, 'height_same': 2, 'height_parity_same': 150, 'count_same': 1, 'count_parity_same': 157}
+kept? N8+ {'ticks': 300, 'total_times_n': 0, 'total_same': 0, 'mod2_same': 20, 'mod2_times_n': 20, 'mod3_times_n': 8, 'theta_same': 164, 'height_same': 0, 'height_parity_same': 148, 'count_same': 2, 'count_parity_same': 149}
+symmetry N4 {'weyl_reflection_commutes': True, 'minus_one_commutes': True, 'shift_commutes': True, 'transpose_commutes': True, 'new_colour0_blind_to_old_colour0': True}
+symmetry N4+ {'weyl_reflection_commutes': True, 'minus_one_commutes': True, 'shift_commutes': True, 'transpose_commutes': True, 'new_colour0_blind_to_old_colour0': False}
+symmetry N8 {'weyl_reflection_commutes': True, 'minus_one_commutes': True, 'shift_commutes': True, 'transpose_commutes': True, 'new_colour0_blind_to_old_colour0': False}
+symmetry N8+ {'weyl_reflection_commutes': True, 'minus_one_commutes': True, 'shift_commutes': True, 'transpose_commutes': True, 'new_colour0_blind_to_old_colour0': False}
+same Gram, different roots: same occupied pictures for 20 ticks: {'N4': True, 'N4+': True, 'N8': True, 'N8+': True}
+== kept done in 0.3s

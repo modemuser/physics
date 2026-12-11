@@ -1,0 +1,46 @@
+{
+ "EZ": "[[sqrt(2)/2, -sqrt(2)/2], [sqrt(2)/2, sqrt(2)/2]]",
+ "ZE": "[[sqrt(2)/2, sqrt(2)/2], [-sqrt(2)/2, sqrt(2)/2]]",
+ "EZ^2==J": true,
+ "ZE^2==-J": true,
+ "EZ^4==-1": true,
+ "EZ^8==1": true,
+ "E^2==1": true,
+ "(1+J)/sqrt2==EZ": true,
+ "EZE": "[[0, 1], [1, 0]]",
+ "E*swap": "[[sqrt(2)/2, sqrt(2)/2], [-sqrt(2)/2, sqrt(2)/2]]",
+ "(E swap)^2": "[[0, 1], [-1, 0]]",
+ "Hreal symmetric": 0.0,
+ "Hreal^2-1": 2.220446049250313e-16,
+ "Hreal==realify(Hc)": 0.0,
+ "(Jcopy x Jint) symmetric,square": [
+  0.0,
+  0.0
+ ],
+ "sum events == Mfam": 0.0,
+ "M^R eigenvalues": [
+  0.040349908219207455,
+  0.04034990821920764,
+  0.5802119201475372,
+  0.5802119201475373,
+  2.379438171633256,
+  2.379438171633256
+ ],
+ "M^R eig dev from 1+sqrt2cos(delta+2pi n/3) twice": 6.661338147750939e-16,
+ "sum of real events==M^R": 0.0,
+ "[M^R,Jint]": 0.0,
+ "spectrum delta vs -delta equal": 0.0,
+ "J=+i sector spectrum": [
+  0.0403499082192073,
+  0.5802119201475368,
+  2.3794381716332573
+ ],
+ "J=-i sector spectrum": [
+  0.0403499082192073,
+  0.5802119201475368,
+  2.3794381716332573
+ ],
+ "Z Jint Z=-Jint": 0.0,
+ "Z M^R(delta) Z - M^R(-delta)": 0.0,
+ "mass pair (particle, antiparticle) = delta and -delta halves swapped by Z (internal reflection, K)": true
+}

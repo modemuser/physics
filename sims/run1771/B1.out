@@ -1,0 +1,40 @@
+<local-path>:10: RuntimeWarning: divide by zero encountered in log
+  f=lambda x: x + s.M*np.log(x) - s.M**2/(4*x)
+<local-path>:10: RuntimeWarning: invalid value encountered in log
+  f=lambda x: x + s.M*np.log(x) - s.M**2/(4*x)
+<local-path>:10: RuntimeWarning: divide by zero encountered in divide
+  f=lambda x: x + s.M*np.log(x) - s.M**2/(4*x)
+<local-path>:15: RuntimeWarning: divide by zero encountered in divide
+  f=s.y_of_x(x)-y; df=(1+0.5*s.M/x)**2
+<local-path>:16: RuntimeWarning: invalid value encountered in divide
+  x=x-f/df
+M=100 x0=500 m=0.3 sig=40 q0=0.0 T=500: walk dy=-16.5728 ens dy=-27.5102 point dy=-27.2234 walk/ens=0.6024 walk/pt=0.6088 norm=1.000000000000 edge=4.8e-07
+    t=100: walk -0.0371 ens -1.1266 ratio 0.0329
+    t=200: walk -1.7918 ens -4.4316 ratio 0.4043
+    t=300: walk -4.8705 ens -9.9221 ratio 0.4909
+    t=400: walk -9.5950 ens -17.6097 ratio 0.5449
+    t=500: walk -16.5728 ens -27.5102 ratio 0.6024
+M=100 x0=500 m=0.6 sig=40 q0=0.0 T=500: walk dy=-4.8741 ens dy=-24.8427 point dy=-24.6063 walk/ens=0.1962 walk/pt=0.1981 norm=1.000000000000 edge=1.0e-12
+    t=100: walk 1.5910 ens -1.0039 ratio -1.5849
+    t=200: walk 2.2444 ens -3.9825 ratio -0.5636
+    t=300: walk 1.4024 ens -8.9415 ratio -0.1568
+    t=400: walk -1.0250 ens -15.8906 ratio 0.0645
+    t=500: walk -4.8741 ens -24.8427 ratio 0.1962
+M=100 x0=500 m=0.1 sig=60 q0=0.0 T=500: walk dy=-18.5893 ens dy=-28.3970 point dy=-27.9806 walk/ens=0.6546 walk/pt=0.6644 norm=1.000000000000 edge=1.9e-10
+    t=100: walk -0.6207 ens -1.1946 ratio 0.5196
+    t=200: walk -2.4822 ens -4.6228 ratio 0.5369
+    t=300: walk -6.2435 ens -10.2914 ratio 0.6067
+    t=400: walk -11.5907 ens -18.2113 ratio 0.6365
+    t=500: walk -18.5893 ens -28.3970 ratio 0.6546
+M=200 x0=500 m=0.3 sig=40 q0=0.0 T=500: walk dy=-19.8857 ens dy=-31.0815 point dy=-31.0031 walk/ens=0.6398 walk/pt=0.6414 norm=1.000000000000 edge=5.4e-11
+    t=100: walk -0.3356 ens -1.2759 ratio 0.2630
+    t=200: walk -2.2404 ens -5.0367 ratio 0.4448
+    t=300: walk -6.4327 ens -11.2717 ratio 0.5707
+    t=400: walk -12.3980 ens -19.9624 ratio 0.6211
+    t=500: walk -19.8857 ens -31.0815 ratio 0.6398
+M=100 x0=500 m=0.3 sig=40 q0=0.1 T=500: walk dy=87.1661 ens dy=103.9360 point dy=104.6100 walk/ens=0.8387 walk/pt=0.8332 norm=1.000000000000 edge=7.4e-07
+    t=100: walk 21.6771 ens 24.1522 ratio 0.8975
+    t=200: walk 40.3967 ens 46.5860 ratio 0.8671
+    t=300: walk 57.8231 ens 67.3381 ratio 0.8587
+    t=400: walk 73.2532 ens 86.4436 ratio 0.8474
+    t=500: walk 87.1661 ens 103.9360 ratio 0.8387

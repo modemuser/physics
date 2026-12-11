@@ -1,0 +1,45 @@
+Q1_order_swaps_pairNOTs : 5160960
+Q2_single_NOT_keeps : {'roots_kept': 112, 'pairs_kept': 112, 'halves_kept': 0}
+Q3_scatter_keeps : 240
+Q3_scatter_is_minus_reflection_in_all_halves : True
+Q3_mirror_keeps : 240
+Q3_mirror_is_reflection_in_half_par : True
+Q3_half_par_is_root : True
+Q3_scatter_kinds : {'pair': 56, 'half': 56}
+Q4_order_swaps_pairNOTs_scatter : 696729600
+Q4_order_swaps_pairNOTs_mirror : 696729600
+Q5_one_round_image_nonzero_for_all_roots : True
+Q5_two_rounds_keep : {'12': 240, '13': 240, '23': 240}
+Q5_two_rounds_pairs_to_halves : {'12': 64, '13': 64, '23': 64}
+Q5_order_swaps_pairNOTs_two_rounds : 696729600
+Q5_order_two_rounds_alone_three_choices : 4
+Q5_order_swaps_and_two_rounds_no_NOT : 696729600
+Q5_three_rounds_times_root2_shapes : {"pair -> ['1', '1', '1', '1']": 112, "half -> ['2']": 16, "half -> ['1', '1', '1', '1']": 112}
+Q5_four_supports : 14
+Q5_supports_with_empty_and_full_are_a_code_of_16_closed_under_sum : True
+Q5_three_rounds_images_that_are_rational_roots : 0
+Q5_image_distinct : True
+Q5_scatter_is_rounds_NOTs_rounds : True
+Q5_reflection_is_rounds_oneNOT_rounds : True
+Q6_one_four_keeps : 112
+Q6_both_fours_keep : 240
+Q6_order_swaps_bothfours : 2903040
+Q6_order_swaps_pairNOTs_bothfours : 696729600
+Q8_order_swaps_scatter_noNOT : 80640
+Q8_order_swaps_scatter_mirror_noNOT : 2903040
+Q8_order_swaps_scatter_bothfours_noNOT : 2903040
+Q7_traces : {2: {'trace_pairreflection_times_rule': '-2', 'whole': True, 'trace_singleNOT_times_rule': '0', 'whole_single': True}, 3: {'trace_pairreflection_times_rule': '-5/3', 'whole': False, 'trace_singleNOT_times_rule': '-1/3', 'whole_single': False}, 4: {'trace_pairreflection_times_rule': '-2', 'whole': True, 'trace_singleNOT_times_rule': '-1', 'whole_single': True}, 5: {'trace_pairreflection_times_rule': '-13/5', 'whole': False, 'trace_singleNOT_times_rule': '-9/5', 'whole_single': False}, 6: {'trace_pairreflection_times_rule': '-10/3', 'whole': False, 'trace_singleNOT_times_rule': '-8/3', 'whole_single': False}, 7: {'trace_pairreflection_times_rule': '-29/7', 'whole': False, 'trace_singleNOT_times_rule': '-25/7', 'whole_single': False}, 8: {'trace_pairreflection_times_rule': '-5', 'whole': True, 'trace_singleNOT_times_rule': '-9/2', 'whole_single': False}, 9: {'trace_pairreflection_times_rule': '-53/9', 'whole': False, 'trace_singleNOT_times_rule': '-49/9', 'whole_single': False}, 10: {'trace_pairreflection_times_rule': '-34/5', 'whole': False, 'trace_singleNOT_times_rule': '-32/5', 'whole_single': False}, 11: {'trace_pairreflection_times_rule': '-85/11', 'whole': False, 'trace_singleNOT_times_rule': '-81/11', 'whole_single': False}, 12: {'trace_pairreflection_times_rule': '-26/3', 'whole': False, 'trace_singleNOT_times_rule': '-25/3', 'whole_single': False}, 13: {'trace_pairreflection_times_rule': '-125/13', 'whole': False, 'trace_singleNOT_times_rule': '-121/13', 'whole_single': False}, 14: {'trace_pairreflection_times_rule': '-74/7', 'whole': False, 'trace_singleNOT_times_rule': '-72/7', 'whole_single': False}, 15: {'trace_pairreflection_times_rule': '-173/15', 'whole': False, 'trace_singleNOT_times_rule': '-169/15', 'whole_single': False}, 16: {'trace_pairreflection_times_rule': '-25/2', 'whole': False, 'trace_singleNOT_times_rule': '-49/4', 'whole_single': False}}
+Q7_n_with_whole_trace_pair : [2, 4, 8]
+Q7_n_with_whole_trace_single : [2, 4]
+Q7_n2_pairNOTs : (4, 6)
+Q7_n2_singleNOTs : (8, 8)
+Q7_n4_pairNOTs : (384, 40)
+Q7_n4_singleNOTs : (1152, 48)
+Q7_n8_pairNOTs : (696729600, 2400)
+Q7_n8_singleNOTs : (None, 6388)
+Q7_n3_pairNOTs : (None, 6145)
+Q7_n5_pairNOTs : (None, 8881)
+Q7_n6_pairNOTs : (None, 5932)
+Q7_n16_pairNOTs : (None, 6843)
+Q7_n8_singleNOT_times_reflection : {'trace': '9/2'}
+.venv/bin/python sims/run1431/run.py  36.78s user 0.26s system 99% cpu 37.402 total

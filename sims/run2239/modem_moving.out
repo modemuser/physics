@@ -1,0 +1,32 @@
+(1) max |phi_link - (psi - C/2)| over 30 ticks, moving source, 64^3: 1.5543122344752192e-15
+  run beta=0.0 axis: 7.1s
+  run beta=0.3 axis: 7.3s
+  axis ahead            off (0, 0, 8): phi0 +1.23102 phiV +1.25367 trail -C/2 -2.605e-04 ratio 1.01840 ratio of far parts 1.00512 continuum boosted 1.00572 rem -5.9e-04
+  axis ahead            off (0, 0, 12): phi0 +0.83321 phiV +0.83512 trail -C/2 -6.767e-09 ratio 1.00229 ratio of far parts 1.00229 continuum boosted 1.00252 rem -2.3e-04
+  axis ahead            off (0, 0, 16): phi0 +0.62557 phiV +0.62639 trail -C/2 -0.000e+00 ratio 1.00130 ratio of far parts 1.00130 continuum boosted 1.00141 rem -1.1e-04
+  axis behind_on_tube   off (0, 0, -8): phi0 +1.23102 phiV -7.10123 trail -C/2 -8.355e+00 ratio -5.76857 ratio of far parts 1.00512 continuum boosted 1.00572 rem -5.9e-04
+  axis behind_on_tube   off (0, 0, -12): phi0 +0.83321 phiV -7.52031 trail -C/2 -8.355e+00 ratio -9.02571 ratio of far parts 1.00229 continuum boosted 1.00252 rem -2.3e-04
+  axis behind_on_tube   off (0, 0, -16): phi0 +0.62557 phiV -7.72904 trail -C/2 -8.355e+00 ratio -12.35515 ratio of far parts 1.00130 continuum boosted 1.00141 rem -1.1e-04
+  axis beside           off (8, 0, 0): phi0 +1.23102 phiV +1.30249 trail -C/2 -1.401e-03 ratio 1.05806 ratio of far parts 1.04517 continuum boosted 1.04509 rem +8.0e-05
+  axis beside           off (12, 0, 0): phi0 +0.83321 phiV +0.87223 trail -C/2 -6.363e-08 ratio 1.04684 ratio of far parts 1.04684 continuum boosted 1.04685 rem -1.7e-05
+  axis beside           off (16, 0, 0): phi0 +0.62557 phiV +0.65526 trail -C/2 -0.000e+00 ratio 1.04745 ratio of far parts 1.04745 continuum boosted 1.04748 rem -2.4e-05
+  axis behind_off_tube  off (8, 0, -8): phi0 +0.88693 phiV +0.90558 trail -C/2 -2.803e-03 ratio 1.02103 ratio of far parts 1.02419 continuum boosted 1.02414 rem +4.8e-05
+  axis behind_off_tube  off (8, 0, -12): phi0 +0.69531 phiV +0.70297 trail -C/2 -2.803e-03 ratio 1.01102 ratio of far parts 1.01506 continuum boosted 1.01517 rem -1.1e-04
+  axis behind_off_tube  off (8, 0, -16): phi0 +0.56034 phiV +0.56305 trail -C/2 -2.803e-03 ratio 1.00485 ratio of far parts 1.00985 continuum boosted 1.00996 rem -1.1e-04
+  axis ahead_off_tube   off (8, 0, 8): phi0 +0.88693 phiV +0.90839 trail -C/2 -8.738e-08 ratio 1.02419 ratio of far parts 1.02419 continuum boosted 1.02414 rem +4.9e-05
+  axis ahead_off_tube   off (8, 0, 12): phi0 +0.69531 phiV +0.70578 trail -C/2 -2.270e-12 ratio 1.01506 ratio of far parts 1.01506 continuum boosted 1.01517 rem -1.1e-04
+  axis ahead_off_tube   off (8, 0, 16): phi0 +0.56034 phiV +0.56585 trail -C/2 -0.000e+00 ratio 1.00985 ratio of far parts 1.00985 continuum boosted 1.00996 rem -1.1e-04
+  run beta=0.0 diag: 7.3s
+  run beta=0.3 diag: 7.0s
+  diag ahead            off (4, 4, 4): phi0 +1.32952 phiV +1.45959 trail -C/2 -2.196e-03 ratio 1.09783 ratio of far parts 1.00702 continuum boosted 1.00762 rem -6.0e-04
+  diag ahead            off (6, 6, 6): phi0 +0.96703 phiV +0.97008 trail -C/2 -8.281e-07 ratio 1.00315 ratio of far parts 1.00308 continuum boosted 1.00337 rem -2.8e-04
+  diag ahead            off (8, 8, 8): phi0 +0.72470 phiV +0.72594 trail -C/2 -1.701e-11 ratio 1.00171 ratio of far parts 1.00171 continuum boosted 1.00189 rem -1.7e-04
+  diag behind_on_tube   off (-4, -4, -4): phi0 +1.32952 phiV -6.89144 trail -C/2 -8.353e+00 ratio -5.18339 ratio of far parts 1.00702 continuum boosted 1.00762 rem -6.0e-04
+  diag behind_on_tube   off (-6, -6, -6): phi0 +0.96703 phiV -7.38534 trail -C/2 -8.355e+00 ratio -7.63710 ratio of far parts 1.00308 continuum boosted 1.00337 rem -2.8e-04
+  diag behind_on_tube   off (-8, -8, -8): phi0 +0.72470 phiV -7.62949 trail -C/2 -8.355e+00 ratio -10.52777 ratio of far parts 1.00171 continuum boosted 1.00189 rem -1.7e-04
+  diag beside           off (6, -6, 0): phi0 +1.17688 phiV +1.23670 trail -C/2 -5.156e-04 ratio 1.05083 ratio of far parts 1.04587 continuum boosted 1.04544 rem +4.2e-04
+  diag beside           off (8, -8, 0): phi0 +0.88693 phiV +0.92857 trail -C/2 -4.701e-07 ratio 1.04695 ratio of far parts 1.04695 continuum boosted 1.04668 rem +2.7e-04
+  diag beside           off (10, -10, 0): phi0 +0.70938 phiV +0.74303 trail -C/2 -5.596e-11 ratio 1.04744 ratio of far parts 1.04744 continuum boosted 1.04725 rem +1.8e-04
+  diag behind_off_tube  off (-2, -10, 8): phi0 +0.77405 phiV +0.80944 trail -C/2 -1.077e-08 ratio 1.04572 ratio of far parts 1.04572 continuum boosted 1.04555 rem +1.7e-04
+  diag behind_off_tube  off (0, -12, 6): phi0 +0.74697 phiV +0.77984 trail -C/2 -6.072e-09 ratio 1.04401 ratio of far parts 1.04401 continuum boosted 1.04396 rem +4.9e-05
+  diag behind_off_tube  off (2, -14, 4): phi0 +0.68142 phiV +0.71040 trail -C/2 -1.879e-10 ratio 1.04253 ratio of far parts 1.04253 continuum boosted 1.04256 rem -2.7e-05

@@ -1,0 +1,89 @@
+LIGHT Q=0.6 mode=A: walker deflection max 0.0e+00 rad, dir changes 0 -> walker bending coefficient 0 vs pred 4 (fails); front kappa (stat+b-range) = 4.0006 +- 0.0004 (leading-only 4.0399) vs 4: match; local tilt kappa (b>=16) mean 4.053 sd 0.030
+   delay vs discrete-sum prediction: max |diff| 0.0110 steps (delays up to 6.43)
+LIGHT Q=0.6 mode=Ap: walker deflection max 0.0e+00 rad, dir changes 0 -> walker bending coefficient 0 vs pred 4 (fails); front kappa (stat+b-range) = 2.0003 +- 0.0002 (leading-only 2.0114) vs 2: match; local tilt kappa (b>=16) mean 2.016 sd 0.010
+   delay vs discrete-sum prediction: max |diff| 0.0048 steps (delays up to 3.18)
+LIGHT Q=1.2 mode=A: walker deflection max 0.0e+00 rad, dir changes 0 -> walker bending coefficient 0 vs pred 4 (fails); front kappa (stat+b-range) = 3.9989 +- 0.0009 (leading-only 4.0818) vs 4: match; local tilt kappa (b>=16) mean 4.103 sd 0.059
+   delay vs discrete-sum prediction: max |diff| 0.0407 steps (delays up to 13.22)
+LIGHT Q=1.2 mode=Ap: walker deflection max 0.0e+00 rad, dir changes 0 -> walker bending coefficient 0 vs pred 4 (fails); front kappa (stat+b-range) = 1.9998 +- 0.0003 (leading-only 2.0237) vs 2: match; local tilt kappa (b>=16) mean 2.030 sd 0.018
+   delay vs discrete-sum prediction: max |diff| 0.0151 steps (delays up to 6.46)
+FALL (inward-positive g_eff/g_N; GR +1, prior -2/3 at m->0):
+  Q=0.6 axis a=16.0: m=0.0: +nan+-nan  m=0.01: +nan+-nan  m=0.03: +nan+-nan  m=0.1: +nan+-nan  m=0.3: +nan+-nan
+  Q=0.6 axis a=24.0: m=0.0: -0.597+-0.073  m=0.01: -0.426+-0.077  m=0.03: -0.432+-0.080  m=0.1: -0.108+-0.130  m=0.3: -0.054+-0.109
+  Q=0.6 axis a=32.0: m=0.0: -0.529+-0.038  m=0.01: -0.494+-0.072  m=0.03: -0.307+-0.042  m=0.1: -0.157+-0.046  m=0.3: -0.097+-0.069
+  Q=0.6 axis a=48.0: m=0.0: -0.569+-0.026  m=0.01: -0.515+-0.028  m=0.03: -0.267+-0.035  m=0.1: -0.080+-0.033  m=0.3: -0.022+-0.043
+  Q=0.6 axis a=64.0: m=0.0: -0.560+-0.022  m=0.01: -0.427+-0.019  m=0.03: -0.272+-0.021  m=0.1: -0.020+-0.028  m=0.3: +0.063+-0.031
+  Q=0.6 diag a=15.6: m=0.0: +nan+-nan  m=0.01: +nan+-nan  m=0.03: +nan+-nan  m=0.1: +nan+-nan  m=0.3: +nan+-nan
+  Q=0.6 diag a=24.2: m=0.0: -0.742+-0.068  m=0.01: -0.566+-0.065  m=0.03: -0.634+-0.062  m=0.1: -0.146+-0.063  m=0.3: -0.092+-0.070
+  Q=0.6 diag a=31.2: m=0.0: -0.733+-0.049  m=0.01: -0.659+-0.046  m=0.03: -0.415+-0.046  m=0.1: -0.147+-0.044  m=0.3: +0.051+-0.054
+  Q=0.6 diag a=48.5: m=0.0: -0.707+-0.029  m=0.01: -0.618+-0.029  m=0.03: -0.370+-0.034  m=0.1: -0.065+-0.028  m=0.3: -0.023+-0.038
+  Q=0.6 diag a=64.1: m=0.0: -0.724+-0.026  m=0.01: -0.577+-0.025  m=0.03: -0.357+-0.024  m=0.1: -0.037+-0.024  m=0.3: +0.032+-0.030
+  Q=1.2 axis a=16.0: m=0.0: +nan+-nan  m=0.01: +nan+-nan  m=0.03: +nan+-nan  m=0.1: +nan+-nan  m=0.3: +nan+-nan
+  Q=1.2 axis a=24.0: m=0.0: -0.615+-0.051  m=0.01: -0.426+-0.080  m=0.03: -0.286+-0.057  m=0.1: -0.283+-0.062  m=0.3: -0.114+-0.074
+  Q=1.2 axis a=32.0: m=0.0: -0.554+-0.026  m=0.01: -0.501+-0.040  m=0.03: -0.342+-0.032  m=0.1: -0.127+-0.033  m=0.3: -0.023+-0.041
+  Q=1.2 axis a=48.0: m=0.0: -0.584+-0.018  m=0.01: -0.475+-0.020  m=0.03: -0.360+-0.038  m=0.1: -0.121+-0.025  m=0.3: +0.024+-0.029
+  Q=1.2 axis a=64.0: m=0.0: -0.570+-0.020  m=0.01: -0.459+-0.014  m=0.03: -0.315+-0.017  m=0.1: -0.079+-0.017  m=0.3: +0.027+-0.020
+  Q=1.2 diag a=15.6: m=0.0: +nan+-nan  m=0.01: +nan+-nan  m=0.03: +nan+-nan  m=0.1: +nan+-nan  m=0.3: +nan+-nan
+  Q=1.2 diag a=24.2: m=0.0: -0.633+-0.045  m=0.01: -0.542+-0.045  m=0.03: -0.431+-0.052  m=0.1: -0.230+-0.044  m=0.3: +0.041+-0.062
+  Q=1.2 diag a=31.2: m=0.0: -0.661+-0.032  m=0.01: -0.586+-0.032  m=0.03: -0.423+-0.032  m=0.1: -0.141+-0.033  m=0.3: -0.014+-0.037
+  Q=1.2 diag a=48.5: m=0.0: -0.694+-0.021  m=0.01: -0.550+-0.021  m=0.03: -0.377+-0.020  m=0.1: -0.065+-0.021  m=0.3: -0.013+-0.025
+  Q=1.2 diag a=64.1: m=0.0: -0.680+-0.016  m=0.01: -0.487+-0.017  m=0.03: -0.360+-0.019  m=0.1: -0.055+-0.017  m=0.3: -0.038+-0.020
+EQUIVALENCE (ratio_m - ratio_0 in sigma; 0 = equal fall):
+  Q=0.6 axis a=16.0: m=0.01: +nans  m=0.03: +nans  m=0.1: +nans  m=0.3: +nans
+  Q=0.6 axis a=24.0: m=0.01: +1.6s  m=0.03: +1.5s  m=0.1: +3.3s  m=0.3: +4.1s
+  Q=0.6 axis a=32.0: m=0.01: +0.4s  m=0.03: +4.0s  m=0.1: +6.3s  m=0.3: +5.5s
+  Q=0.6 axis a=48.0: m=0.01: +1.4s  m=0.03: +7.0s  m=0.1: +11.7s  m=0.3: +10.9s
+  Q=0.6 axis a=64.0: m=0.01: +4.6s  m=0.03: +9.4s  m=0.1: +15.1s  m=0.3: +16.4s
+  Q=0.6 diag a=15.6: m=0.01: +nans  m=0.03: +nans  m=0.1: +nans  m=0.3: +nans
+  Q=0.6 diag a=24.2: m=0.01: +1.9s  m=0.03: +1.2s  m=0.1: +6.4s  m=0.3: +6.7s
+  Q=0.6 diag a=31.2: m=0.01: +1.1s  m=0.03: +4.7s  m=0.1: +8.9s  m=0.3: +10.7s
+  Q=0.6 diag a=48.5: m=0.01: +2.2s  m=0.03: +7.5s  m=0.1: +16.0s  m=0.3: +14.3s
+  Q=0.6 diag a=64.1: m=0.01: +4.1s  m=0.03: +10.4s  m=0.1: +19.5s  m=0.3: +19.1s
+  Q=1.2 axis a=16.0: m=0.01: +nans  m=0.03: +nans  m=0.1: +nans  m=0.3: +nans
+  Q=1.2 axis a=24.0: m=0.01: +2.0s  m=0.03: +4.3s  m=0.1: +4.1s  m=0.3: +5.6s
+  Q=1.2 axis a=32.0: m=0.01: +1.1s  m=0.03: +5.1s  m=0.1: +10.2s  m=0.3: +10.9s
+  Q=1.2 axis a=48.0: m=0.01: +4.1s  m=0.03: +5.4s  m=0.1: +15.2s  m=0.3: +17.9s
+  Q=1.2 axis a=64.0: m=0.01: +4.6s  m=0.03: +9.7s  m=0.1: +18.8s  m=0.3: +21.3s
+  Q=1.2 diag a=15.6: m=0.01: +nans  m=0.03: +nans  m=0.1: +nans  m=0.3: +nans
+  Q=1.2 diag a=24.2: m=0.01: +1.4s  m=0.03: +2.9s  m=0.1: +6.4s  m=0.3: +8.8s
+  Q=1.2 diag a=31.2: m=0.01: +1.7s  m=0.03: +5.3s  m=0.1: +11.2s  m=0.3: +13.2s
+  Q=1.2 diag a=48.5: m=0.01: +4.9s  m=0.03: +11.0s  m=0.1: +21.5s  m=0.3: +21.2s
+  Q=1.2 diag a=64.1: m=0.01: +8.2s  m=0.03: +12.7s  m=0.1: +26.2s  m=0.3: +25.0s
+m=0 pooled ratio -0.6273 +- 0.0066 (prior -0.667; per-a values above)
+LATE DRIFT (outward +, per step) and drift*m:
+  a=16 m=0.01: v=+4.69e-03+-2.4e-04  v*m=+4.69e-05  (|grad U| = 2.98e-03)
+  a=16 m=0.03: v=+2.24e-03+-3.5e-04  v*m=+6.72e-05  (|grad U| = 2.98e-03)
+  a=16 m=0.1: v=+2.56e-03+-4.7e-04  v*m=+2.56e-04  (|grad U| = 2.98e-03)
+  a=16 m=0.3: v=+1.70e-03+-5.2e-04  v*m=+5.11e-04  (|grad U| = 2.98e-03)
+  a=24 m=0.01: v=+2.32e-03+-1.9e-04  v*m=+2.32e-05  (|grad U| = 1.33e-03)
+  a=24 m=0.03: v=+9.48e-04+-2.6e-04  v*m=+2.84e-05  (|grad U| = 1.33e-03)
+  a=24 m=0.1: v=+1.69e-03+-3.3e-04  v*m=+1.69e-04  (|grad U| = 1.33e-03)
+  a=24 m=0.3: v=+6.28e-04+-3.5e-04  v*m=+1.88e-04  (|grad U| = 1.33e-03)
+  a=32 m=0.01: v=+1.28e-03+-1.5e-04  v*m=+1.28e-05  (|grad U| = 7.46e-04)
+  a=32 m=0.03: v=+7.29e-04+-2.1e-04  v*m=+2.19e-05  (|grad U| = 7.46e-04)
+  a=32 m=0.1: v=+1.37e-03+-2.6e-04  v*m=+1.37e-04  (|grad U| = 7.46e-04)
+  a=32 m=0.3: v=+2.92e-04+-2.7e-04  v*m=+8.75e-05  (|grad U| = 7.46e-04)
+  a=48 m=0.01: v=+4.01e-04+-1.1e-04  v*m=+4.01e-06  (|grad U| = 3.32e-04)
+  a=48 m=0.03: v=+6.10e-04+-1.5e-04  v*m=+1.83e-05  (|grad U| = 3.32e-04)
+  a=48 m=0.1: v=+8.50e-04+-1.8e-04  v*m=+8.50e-05  (|grad U| = 3.32e-04)
+  a=48 m=0.3: v=+2.09e-04+-2.2e-04  v*m=+6.28e-05  (|grad U| = 3.32e-04)
+  a=64 m=0.01: v=+3.48e-04+-9.0e-05  v*m=+3.48e-06  (|grad U| = 1.87e-04)
+  a=64 m=0.03: v=+7.33e-04+-1.2e-04  v*m=+2.20e-05  (|grad U| = 1.87e-04)
+  a=64 m=0.1: v=+7.35e-04+-1.3e-04  v*m=+7.35e-05  (|grad U| = 1.87e-04)
+  a=64 m=0.3: v=-5.27e-05+-1.8e-04  v*m=-1.58e-05  (|grad U| = 1.87e-04)
+ORBITS (tangential launch, Q=1.2):
+  a=17.0 m=0.0: bound field 0.000 ctrl 0.000; <dr> at t=100: -4.711, end -9.942+-0.006; min r field 17.0
+  a=17.0 m=0.01: bound field 0.000 ctrl 0.000; <dr> at t=100: -3.344, end -2.857+-0.077; min r field 0.6
+  a=17.0 m=0.03: bound field 0.000 ctrl 0.000; <dr> at t=100: -2.562, end -2.759+-0.112; min r field 0.1
+  a=17.0 m=0.1: bound field 0.002 ctrl 0.002; <dr> at t=100: -1.940, end -2.611+-0.132; min r field 0.1
+  a=17.0 m=0.3: bound field 0.018 ctrl 0.016; <dr> at t=100: -1.088, end -2.197+-0.114; min r field 0.0
+  a=31.1 m=0.0: bound field 0.000 ctrl 0.000; <dr> at t=100: -3.695, end -8.969+-0.008; min r field 31.1
+  a=31.1 m=0.01: bound field 0.000 ctrl 0.000; <dr> at t=100: -2.704, end -2.747+-0.074; min r field 0.3
+  a=31.1 m=0.03: bound field 0.001 ctrl 0.002; <dr> at t=100: -2.029, end -2.645+-0.108; min r field 0.2
+  a=31.1 m=0.1: bound field 0.013 ctrl 0.014; <dr> at t=100: -1.264, end -2.401+-0.128; min r field 0.1
+  a=31.1 m=0.3: bound field 0.095 ctrl 0.089; <dr> at t=100: -0.439, end -1.868+-0.107; min r field 0.0
+VARIANT Ap/F1 m=0.0: ratio -0.303+-0.027, drift +6.25e-03
+VARIANT Ap/F1 m=0.03: ratio -0.130+-0.031, drift -8.36e-04
+VARIANT Ap/F1 m=0.1: ratio -0.020+-0.028, drift -1.13e-04
+VARIANT A/F2 m=0.0: ratio -0.554+-0.026, drift +1.23e-02
+VARIANT A/F2 m=0.03: ratio -0.498+-0.053, drift +3.21e-03
+VARIANT A/F2 m=0.1: ratio -0.331+-0.089, drift +2.24e-03

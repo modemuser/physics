@@ -1,0 +1,740 @@
+== 0. setup: roots 240, labels from run 1826 (lib_batch9.RA), places from Y_prime = 5*yp (one place: |4|, pair: |3|, step: |5|)
+cocycle check eps(a,b)eps(b,a) = (-1)^<a,b> on a sample: True
+Jacobi (e_d coefficient) on 4000 random triples a+b+c = d root: failures 0
+Higgs-type roots (colourless, weak doublet, Y = +-1/2): 40 ; other colourless doublets: none: True
+colourless roots by kind: {'L': 20, 'Lbar': 20, 'e^c': 5, 'ebar': 5, 'nu^c/singlet': 20, 'W': 2}
+
+== 1. Higgs-type roots: L (Y=-1/2) and Lbar (Y=+1/2) sit on pairs of places
+each pair of places: roots by (kind, electric charge)   [adjacent pairs: [(0, 1), (0, 4), (1, 2), (2, 3), (3, 4)] ]
+   (0, 1) adjacent {('Lbar', '1'): 1, ('L', '-1'): 1, ('Lbar', '0'): 1, ('L', '0'): 1}
+   (0, 2) non-adj {('Lbar', '1'): 1, ('L', '-1'): 1, ('Lbar', '0'): 1, ('L', '0'): 1}
+   (0, 3) non-adj {('Lbar', '0'): 1, ('L', '0'): 1, ('L', '-1'): 1, ('Lbar', '1'): 1}
+   (0, 4) adjacent {('L', '-1'): 1, ('Lbar', '1'): 1, ('Lbar', '0'): 1, ('L', '0'): 1}
+   (1, 2) adjacent {('Lbar', '1'): 1, ('L', '-1'): 1, ('Lbar', '0'): 1, ('L', '0'): 1}
+   (1, 3) non-adj {('Lbar', '0'): 1, ('L', '0'): 1, ('L', '-1'): 1, ('Lbar', '1'): 1}
+   (1, 4) non-adj {('L', '-1'): 1, ('Lbar', '1'): 1, ('Lbar', '0'): 1, ('L', '0'): 1}
+   (2, 3) adjacent {('Lbar', '0'): 1, ('L', '0'): 1, ('L', '-1'): 1, ('Lbar', '1'): 1}
+   (2, 4) non-adj {('Lbar', '1'): 1, ('L', '-1'): 1, ('Lbar', '0'): 1, ('L', '0'): 1}
+   (3, 4) adjacent {('L', '0'): 1, ('Lbar', '0'): 1, ('L', '-1'): 1, ('Lbar', '1'): 1}
+one neutral L root (h_down) and its opposite, a neutral Lbar root (h_up), on every pair: confirmed (opposites)
+the two W roots (colourless triplet, Y=0), places: [(), ()] ; they and gluons, X carry no place (X, W, gluon: places ()): {'W': Counter({(): 2}), 'gluon': Counter({(): 6}), 'X': Counter({(): 12})}
+
+== 2. all triples a + b + h = 0 with a, b matter roots (Q, u^c, d^c, L, e^c) and h Higgs-type
+   ('L', 'e^c', 'L') 60
+       places (a, b, h) up to relabelling ((0, 1), (2,), (3, 4)) 13
+       places (a, b, h) up to relabelling ((1, 2), (0,), (3, 4)) 47
+   ('Q', 'd^c', 'L') 180
+       places (a, b, h) up to relabelling ((0,), (1, 2), (3, 4)) 81
+       places (a, b, h) up to relabelling ((2,), (0, 1), (3, 4)) 99
+   ('Q', 'u^c', 'Lbar') 120
+       places (a, b, h) up to relabelling ((0,), (1,), (0, 1)) 59
+       places (a, b, h) up to relabelling ((1,), (0,), (0, 1)) 61
+
+Rule checks (counts), p, q, r, s, t places:
+  up (Q_p u^c_q h): triples with a Q(2/3) and a u^c: (count, with Higgs not on {p,q}): (60, 0)
+
+== 3. mass matrices: member-level, one colour; links = neutral Higgs roots on a pair; equal strength
+  up: 15 rows x 15 cols, 60 non-zero entries (complete graph)
+  down: 15 rows x 30 cols, 90 non-zero entries (complete graph)
+  lept: 5 rows x 10 cols, 30 non-zero entries (complete graph)
+  nu: 10 rows x 20 cols, 60 non-zero entries (complete graph)
+  up: connected colour blocks of the complete graph: 3, sizes [(5, 5), (5, 5), (5, 5)]
+  down: connected colour blocks of the complete graph: 3, sizes [(5, 10), (5, 10), (5, 10)]
+  up: rows (places/sets) [(3,), (4,), (0,), (1,), (2,)]  cols [(0,), (1,), (2,), (4,), (3,)]
+      unsigned complete-graph matrix:
+        -1  1 -1  1  0
+         1  1  1  0  1
+         0  1 -1  1  1
+        -1  0 -1  1 -1
+         1  1  0  1  1
+  down: rows (places/sets) [(1,), (2,), (0,), (4,), (3,)]  cols [(2, 4), (1, 4), (0, 4), (0, 1), (0, 2), (1, 2), (3, 4), (0, 3), (1, 3), (2, 3)]
+      unsigned complete-graph matrix:
+        -1  0  1  0  1  0  1 -1  0  1
+         0 -1 -1 -1  0  0 -1 -1 -1  0
+        -1 -1  0  0  0 -1 -1  0 -1 -1
+         0  0  0 -1  1  1  0 -1 -1  1
+         1  1 -1 -1 -1  1  0  0  0  0
+  lept: rows (places/sets) [(2,), (1,), (0,), (4,), (3,)]  cols [(1, 4), (2, 4), (0, 4), (0, 1), (0, 2), (1, 2), (3, 4), (0, 3), (1, 3), (2, 3)]
+      unsigned complete-graph matrix:
+         1  0  1  1  0  0  1  1  1  0
+         0  1  1  0 -1  0  1 -1  0 -1
+        -1  1  0  0  0  1 -1  0 -1  1
+         0  0  0 -1 -1 -1  0 -1 -1 -1
+         1 -1 -1 -1  1 -1  0  0  0  0
+
+  subsets of the 10 pairs up to the dihedral group D5 (order 10): 136 classes (of 1024 subsets)
+
+  NAMED graphs. For each: rank and non-zero singular values (all 2^k vev signs tried: distinct spectra listed; unsigned = all entries +1)
+
+  -- one edge {3,4}: links [(3, 4)]
+    up  : shape 5x5; unsigned rank 2, sv (1.0, 1.0); signed ranks [2], 1 distinct spectra: [(1.0, 1.0)]
+          massless rows [(0,), (1,), (2,)]   massless cols [(0,), (1,), (2,)]
+          unsigned: left nullity 3 (rows involved [(0,), (1,), (2,)]), right nullity 3 (cols involved [(0,), (1,), (2,)]);  eps-signed (last sign vector): left nullity 3 (rows [(0,), (1,), (2,)]), right nullity 3
+    down: shape 5x10; unsigned rank 3, sv (1.0, 1.0, 1.0); signed ranks [3], 1 distinct spectra: [(1.0, 1.0, 1.0)]
+          massless rows [(4,), (3,)]   massless cols [(2, 4), (1, 4), (0, 4), (3, 4), (0, 3), (1, 3), (2, 3)]
+          unsigned: left nullity 2 (rows involved [(4,), (3,)]), right nullity 7 (cols involved [(2, 4), (1, 4), (0, 4), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 2 (rows [(4,), (3,)]), right nullity 7
+    lept: shape 5x10; unsigned rank 3, sv (1.0, 1.0, 1.0); signed ranks [3], 1 distinct spectra: [(1.0, 1.0, 1.0)]
+          massless rows [(4,), (3,)]   massless cols [(1, 4), (2, 4), (0, 4), (3, 4), (0, 3), (1, 3), (2, 3)]
+          unsigned: left nullity 2 (rows involved [(4,), (3,)]), right nullity 7 (cols involved [(1, 4), (2, 4), (0, 4), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 2 (rows [(4,), (3,)]), right nullity 7
+    nu  : shape 10x20; unsigned rank 6, sv (1.0, 1.0, 1.0, 1.0, 1.0, 1.0); signed ranks [6], 1 distinct spectra: [(1.0, 1.0, 1.0, 1.0, 1.0, 1.0)]
+          massless rows [(3, 4), (0, 1), (0, 2), (1, 2)]   massless cols [(1, 2), (1, 2), (0, 2), (0, 1), (0, 1), (0, 2), (0, 4), (1, 4), (2, 4), (3, 4), (3, 4), (0, 3), (1, 3), (2, 3)]
+          unsigned: left nullity 4 (rows involved [(3, 4), (0, 1), (0, 2), (1, 2)]), right nullity 14 (cols involved [(1, 2), (1, 2), (0, 2), (0, 1), (0, 1), (0, 2), (0, 4), (1, 4), (2, 4), (3, 4), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 4 (rows [(3, 4), (0, 1), (0, 2), (1, 2)]), right nullity 14
+
+  -- one diagonal {0,2}: links [(0, 2)]
+    up  : shape 5x5; unsigned rank 2, sv (1.0, 1.0); signed ranks [2], 1 distinct spectra: [(1.0, 1.0)]
+          massless rows [(3,), (4,), (1,)]   massless cols [(1,), (4,), (3,)]
+          unsigned: left nullity 3 (rows involved [(3,), (4,), (1,)]), right nullity 3 (cols involved [(1,), (4,), (3,)]);  eps-signed (last sign vector): left nullity 3 (rows [(3,), (4,), (1,)]), right nullity 3
+    down: shape 5x10; unsigned rank 3, sv (1.0, 1.0, 1.0); signed ranks [3], 1 distinct spectra: [(1.0, 1.0, 1.0)]
+          massless rows [(2,), (0,)]   massless cols [(2, 4), (0, 4), (0, 1), (0, 2), (1, 2), (0, 3), (2, 3)]
+          unsigned: left nullity 2 (rows involved [(2,), (0,)]), right nullity 7 (cols involved [(2, 4), (0, 4), (0, 1), (0, 2), (1, 2), (0, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 2 (rows [(2,), (0,)]), right nullity 7
+    lept: shape 5x10; unsigned rank 3, sv (1.0, 1.0, 1.0); signed ranks [3], 1 distinct spectra: [(1.0, 1.0, 1.0)]
+          massless rows [(2,), (0,)]   massless cols [(2, 4), (0, 4), (0, 1), (0, 2), (1, 2), (0, 3), (2, 3)]
+          unsigned: left nullity 2 (rows involved [(2,), (0,)]), right nullity 7 (cols involved [(2, 4), (0, 4), (0, 1), (0, 2), (1, 2), (0, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 2 (rows [(2,), (0,)]), right nullity 7
+    nu  : shape 10x20; unsigned rank 6, sv (1.0, 1.0, 1.0, 1.0, 1.0, 1.0); signed ranks [6], 1 distinct spectra: [(1.0, 1.0, 1.0, 1.0, 1.0, 1.0)]
+          massless rows [(1, 3), (3, 4), (1, 4), (0, 2)]   massless cols [(1, 2), (0, 2), (0, 1), (0, 2), (2, 4), (1, 4), (0, 4), (1, 4), (2, 3), (1, 3), (0, 3), (3, 4), (3, 4), (1, 3)]
+          unsigned: left nullity 4 (rows involved [(1, 3), (3, 4), (1, 4), (0, 2)]), right nullity 14 (cols involved [(1, 2), (0, 2), (0, 1), (0, 2), (2, 4), (1, 4), (0, 4), (1, 4), (2, 3), (1, 3), (0, 3), (3, 4), (3, 4), (1, 3)]);  eps-signed (last sign vector): left nullity 4 (rows [(1, 3), (3, 4), (1, 4), (0, 2)]), right nullity 14
+
+  -- two edges, a path: links [(0, 1), (1, 2)]
+    up  : shape 5x5; unsigned rank 2, sv (1.414214, 1.414214); signed ranks [2], 1 distinct spectra: [(1.414214, 1.414214)]
+          massless rows [(3,), (4,)]   massless cols [(4,), (3,)]
+          unsigned: left nullity 3 (rows involved [(3,), (4,), (0,), (2,)]), right nullity 3 (cols involved [(0,), (2,), (4,), (3,)]);  eps-signed (last sign vector): left nullity 3 (rows [(3,), (4,), (0,), (2,)]), right nullity 3
+    down: shape 5x10; unsigned rank 3, sv (1.414214, 1.414214, 1.414214); signed ranks [3], 1 distinct spectra: [(1.414214, 1.414214, 1.414214)]
+          massless rows [(1,)]   massless cols [(1, 4), (0, 1), (0, 2), (1, 2), (1, 3)]
+          unsigned: left nullity 2 (rows involved [(1,), (2,), (0,)]), right nullity 7 (cols involved [(2, 4), (1, 4), (0, 4), (0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 2 (rows [(1,), (2,), (0,)]), right nullity 7
+    lept: shape 5x10; unsigned rank 3, sv (1.414214, 1.414214, 1.414214); signed ranks [3], 1 distinct spectra: [(1.414214, 1.414214, 1.414214)]
+          massless rows [(1,)]   massless cols [(1, 4), (0, 1), (0, 2), (1, 2), (1, 3)]
+          unsigned: left nullity 2 (rows involved [(2,), (1,), (0,)]), right nullity 7 (cols involved [(1, 4), (2, 4), (0, 4), (0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 2 (rows [(2,), (1,), (0,)]), right nullity 7
+    nu  : shape 10x20; unsigned rank 7, sv (1.414214, 1.414214, 1.414214, 1.414214, 1.414214, 1.0, 1.0); signed ranks [7], 1 distinct spectra: [(1.414214, 1.414214, 1.414214, 1.414214, 1.414214, 1.0, 1.0)]
+          massless rows [(3, 4)]   massless cols [(1, 2), (0, 1), (2, 4), (1, 4), (0, 4), (2, 3), (1, 3), (0, 3), (3, 4), (3, 4)]
+          unsigned: left nullity 3 (rows involved [(0, 3), (2, 3), (3, 4), (0, 4), (2, 4)]), right nullity 13 (cols involved [(1, 2), (1, 2), (0, 1), (0, 1), (2, 4), (1, 4), (0, 4), (0, 4), (2, 4), (2, 3), (1, 3), (0, 3), (3, 4), (3, 4), (0, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 3 (rows [(0, 3), (2, 3), (3, 4), (0, 4), (2, 4)]), right nullity 13
+
+  -- two disjoint edges: links [(0, 1), (2, 3)]
+    up  : shape 5x5; unsigned rank 4, sv (1.0, 1.0, 1.0, 1.0); signed ranks [4], 1 distinct spectra: [(1.0, 1.0, 1.0, 1.0)]
+          massless rows [(4,)]   massless cols [(4,)]
+          unsigned: left nullity 1 (rows involved [(4,)]), right nullity 1 (cols involved [(4,)]);  eps-signed (last sign vector): left nullity 1 (rows [(4,)]), right nullity 1
+    down: shape 5x10; unsigned rank 5, sv (1.414214, 1.0, 1.0, 1.0, 1.0); signed ranks [5], 1 distinct spectra: [(1.414214, 1.0, 1.0, 1.0, 1.0)]
+          massless rows []   massless cols [(0, 2), (1, 2), (0, 3), (1, 3)]
+          unsigned: left nullity 0 (rows involved []), right nullity 5 (cols involved [(0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 0 (rows []), right nullity 5
+    lept: shape 5x10; unsigned rank 5, sv (1.414214, 1.0, 1.0, 1.0, 1.0); signed ranks [5], 1 distinct spectra: [(1.414214, 1.0, 1.0, 1.0, 1.0)]
+          massless rows []   massless cols [(0, 2), (1, 2), (0, 3), (1, 3)]
+          unsigned: left nullity 0 (rows involved []), right nullity 5 (cols involved [(0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 0 (rows []), right nullity 5
+    nu  : shape 10x20; unsigned rank 8, sv (1.414214, 1.414214, 1.414214, 1.414214, 1.0, 1.0, 1.0, 1.0); signed ranks [8], 1 distinct spectra: [(1.414214, 1.414214, 1.414214, 1.414214, 1.0, 1.0, 1.0, 1.0)]
+          massless rows [(2, 3), (0, 1)]   massless cols [(0, 1), (0, 1), (2, 4), (1, 4), (0, 4), (2, 3), (3, 4), (2, 3)]
+          unsigned: left nullity 2 (rows involved [(2, 3), (0, 1)]), right nullity 12 (cols involved [(1, 2), (1, 2), (0, 2), (0, 1), (0, 1), (0, 2), (2, 4), (1, 4), (0, 4), (2, 3), (1, 3), (0, 3), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 2 (rows [(2, 3), (0, 1)]), right nullity 12
+
+  -- triangle {0,1,2}: links [(0, 1), (1, 2), (0, 2)]
+    up  : shape 5x5; unsigned rank 3, sv (2.0, 1.0, 1.0); signed ranks [2], 1 distinct spectra: [(1.732051, 1.732051)]
+          massless rows [(3,), (4,)]   massless cols [(4,), (3,)]
+          unsigned: left nullity 2 (rows involved [(3,), (4,)]), right nullity 2 (cols involved [(4,), (3,)]);  eps-signed (last sign vector): left nullity 3 (rows [(3,), (4,), (0,), (1,), (2,)]), right nullity 3
+    down: shape 5x10; unsigned rank 3, sv (1.732051, 1.732051, 1.732051); signed ranks [3], 1 distinct spectra: [(1.732051, 1.732051, 1.732051)]
+          massless rows []   massless cols [(0, 1), (0, 2), (1, 2)]
+          unsigned: left nullity 2 (rows involved [(1,), (2,), (0,)]), right nullity 7 (cols involved [(2, 4), (1, 4), (0, 4), (0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 2 (rows [(1,), (2,), (0,)]), right nullity 7
+    lept: shape 5x10; unsigned rank 3, sv (1.732051, 1.732051, 1.732051); signed ranks [3], 1 distinct spectra: [(1.732051, 1.732051, 1.732051)]
+          massless rows []   massless cols [(0, 1), (0, 2), (1, 2)]
+          unsigned: left nullity 2 (rows involved [(2,), (1,), (0,)]), right nullity 7 (cols involved [(1, 4), (2, 4), (0, 4), (0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 2 (rows [(2,), (1,), (0,)]), right nullity 7
+    nu  : shape 10x20; unsigned rank 9, sv (2.0, 2.0, 1.414214, 1.414214, 1.414214, 1.0, 1.0, 1.0, 1.0); signed ranks [7], 1 distinct spectra: [(1.732051, 1.732051, 1.732051, 1.732051, 1.414214, 1.414214, 1.414214)]
+          massless rows [(3, 4)]   massless cols [(2, 4), (1, 4), (0, 4), (2, 3), (1, 3), (0, 3), (3, 4), (3, 4)]
+          unsigned: left nullity 1 (rows involved [(3, 4)]), right nullity 11 (cols involved [(1, 2), (1, 2), (0, 2), (0, 1), (0, 1), (0, 2), (2, 4), (1, 4), (0, 4), (2, 3), (1, 3), (0, 3), (3, 4), (3, 4)]);  eps-signed (last sign vector): left nullity 3 (rows [(0, 3), (1, 3), (2, 3), (3, 4), (0, 4), (1, 4), (2, 4)]), right nullity 13
+
+  -- square 0123 (path 01,12,23 closed by diagonal 03): links [(0, 1), (1, 2), (2, 3), (0, 3)]
+    up  : shape 5x5; unsigned rank 2, sv (2.0, 2.0); signed ranks [2, 4], 2 distinct spectra: [(1.414214, 1.414214, 1.414214, 1.414214), (2.0, 2.0)]
+          massless rows [(4,)]   massless cols [(4,)]
+          unsigned: left nullity 3 (rows involved [(3,), (4,), (0,), (1,), (2,)]), right nullity 3 (cols involved [(0,), (1,), (2,), (4,), (3,)]);  eps-signed (last sign vector): left nullity 3 (rows [(3,), (4,), (0,), (1,), (2,)]), right nullity 3
+    down: shape 5x10; unsigned rank 3, sv (2.0, 2.0, 2.0); signed ranks [3, 5], 2 distinct spectra: [(2.0, 1.414214, 1.414214, 1.414214, 1.414214), (2.0, 2.0, 2.0)]
+          massless rows []   massless cols [(0, 2), (1, 3)]
+          unsigned: left nullity 2 (rows involved [(1,), (2,), (0,), (3,)]), right nullity 7 (cols involved [(2, 4), (1, 4), (0, 4), (0, 1), (0, 2), (1, 2), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 2 (rows [(1,), (2,), (0,), (3,)]), right nullity 7
+    lept: shape 5x10; unsigned rank 3, sv (2.0, 2.0, 2.0); signed ranks [3, 5], 2 distinct spectra: [(2.0, 1.414214, 1.414214, 1.414214, 1.414214), (2.0, 2.0, 2.0)]
+          massless rows []   massless cols [(0, 2), (1, 3)]
+          unsigned: left nullity 2 (rows involved [(2,), (1,), (0,), (3,)]), right nullity 7 (cols involved [(1, 4), (2, 4), (0, 4), (0, 1), (0, 2), (1, 2), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 2 (rows [(2,), (1,), (0,), (3,)]), right nullity 7
+    nu  : shape 10x20; unsigned rank 7, sv (2.0, 2.0, 2.0, 2.0, 2.0, 1.414214, 1.414214); signed ranks [7, 9], 2 distinct spectra: [(2.0, 2.0, 2.0, 1.414214, 1.414214, 1.414214, 1.414214, 1.414214, 1.414214), (2.0, 2.0, 2.0, 2.0, 2.0, 1.414214, 1.414214)]
+          massless rows []   massless cols [(2, 4), (1, 4), (0, 4), (3, 4)]
+          unsigned: left nullity 3 (rows involved [(0, 3), (2, 3), (3, 4), (0, 4), (1, 4), (0, 1), (2, 4), (1, 2)]), right nullity 13 (cols involved [(1, 2), (1, 2), (0, 2), (0, 1), (0, 1), (0, 2), (2, 4), (1, 4), (0, 4), (0, 4), (1, 4), (2, 4), (2, 3), (1, 3), (0, 3), (3, 4), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 3 (rows [(0, 3), (2, 3), (3, 4), (0, 4), (1, 4), (0, 1), (2, 4), (1, 2)]), right nullity 13
+
+  -- pentagon (5 edges): links [(0, 1), (1, 2), (2, 3), (3, 4), (0, 4)]
+    up  : shape 5x5; unsigned rank 5, sv (2.0, 1.618034, 1.618034, 0.618034, 0.618034); signed ranks [4], 1 distinct spectra: [(1.902113, 1.902113, 1.175571, 1.175571)]
+          massless rows []   massless cols []
+          unsigned: left nullity 0 (rows involved []), right nullity 0 (cols involved []);  eps-signed (last sign vector): left nullity 1 (rows [(3,), (4,), (0,), (1,), (2,)]), right nullity 1
+    down: shape 5x10; unsigned rank 5, sv (2.236068, 1.902113, 1.902113, 1.175571, 1.175571); signed ranks [5], 1 distinct spectra: [(2.236068, 1.902113, 1.902113, 1.175571, 1.175571)]
+          massless rows []   massless cols []
+          unsigned: left nullity 0 (rows involved []), right nullity 5 (cols involved [(2, 4), (1, 4), (0, 4), (0, 1), (0, 2), (1, 2), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 0 (rows []), right nullity 5
+    lept: shape 5x10; unsigned rank 5, sv (2.236068, 1.902113, 1.902113, 1.175571, 1.175571); signed ranks [5], 1 distinct spectra: [(2.236068, 1.902113, 1.902113, 1.175571, 1.175571)]
+          massless rows []   massless cols []
+          unsigned: left nullity 0 (rows involved []), right nullity 5 (cols involved [(1, 4), (2, 4), (0, 4), (0, 1), (0, 2), (1, 2), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 0 (rows []), right nullity 5
+    nu  : shape 10x20; unsigned rank 10, sv (2.288246, 2.214072, 2.214072, 2.043421, 2.043421, 1.350714, 1.350714, 1.047801, 1.047801, 0.874032); signed ranks [10], 1 distinct spectra: [(2.288246, 2.214072, 2.214072, 2.043421, 2.043421, 1.350714, 1.350714, 1.047801, 1.047801, 0.874032)]
+          massless rows []   massless cols []
+          unsigned: left nullity 0 (rows involved []), right nullity 10 (cols involved [(1, 2), (1, 2), (0, 2), (0, 1), (0, 1), (0, 2), (2, 4), (1, 4), (0, 4), (0, 4), (1, 4), (2, 4), (2, 3), (1, 3), (0, 3), (3, 4), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 0 (rows []), right nullity 10
+
+  -- pentagram (5 diagonals): links [(0, 2), (2, 4), (1, 4), (1, 3), (0, 3)]
+    up  : shape 5x5; unsigned rank 5, sv (2.0, 1.618034, 1.618034, 0.618034, 0.618034); signed ranks [4], 1 distinct spectra: [(1.902113, 1.902113, 1.175571, 1.175571)]
+          massless rows []   massless cols []
+          unsigned: left nullity 0 (rows involved []), right nullity 0 (cols involved []);  eps-signed (last sign vector): left nullity 1 (rows [(3,), (4,), (0,), (1,), (2,)]), right nullity 1
+    down: shape 5x10; unsigned rank 5, sv (2.236068, 1.902113, 1.902113, 1.175571, 1.175571); signed ranks [5], 1 distinct spectra: [(2.236068, 1.902113, 1.902113, 1.175571, 1.175571)]
+          massless rows []   massless cols []
+          unsigned: left nullity 0 (rows involved []), right nullity 5 (cols involved [(2, 4), (1, 4), (0, 4), (0, 1), (0, 2), (1, 2), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 0 (rows []), right nullity 5
+    lept: shape 5x10; unsigned rank 5, sv (2.236068, 1.902113, 1.902113, 1.175571, 1.175571); signed ranks [5], 1 distinct spectra: [(2.236068, 1.902113, 1.902113, 1.175571, 1.175571)]
+          massless rows []   massless cols []
+          unsigned: left nullity 0 (rows involved []), right nullity 5 (cols involved [(1, 4), (2, 4), (0, 4), (0, 1), (0, 2), (1, 2), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 0 (rows []), right nullity 5
+    nu  : shape 10x20; unsigned rank 10, sv (2.288246, 2.214072, 2.214072, 2.043421, 2.043421, 1.350714, 1.350714, 1.047801, 1.047801, 0.874032); signed ranks [10], 1 distinct spectra: [(2.288246, 2.214072, 2.214072, 2.043421, 2.043421, 1.350714, 1.350714, 1.047801, 1.047801, 0.874032)]
+          massless rows []   massless cols []
+          unsigned: left nullity 0 (rows involved []), right nullity 10 (cols involved [(1, 2), (1, 2), (0, 2), (0, 1), (0, 1), (0, 2), (2, 4), (1, 4), (0, 4), (0, 4), (1, 4), (2, 4), (2, 3), (1, 3), (0, 3), (3, 4), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 0 (rows []), right nullity 10
+
+  -- complete graph (10): links [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]
+    up  : shape 5x5; unsigned rank 5, sv (4.0, 1.0, 1.0, 1.0, 1.0); signed ranks [4], 2 distinct spectra: [(2.645751, 2.645751, 1.732051, 1.732051), (3.077684, 3.077684, 0.726543, 0.726543)]
+          massless rows []   massless cols []
+          unsigned: left nullity 0 (rows involved []), right nullity 0 (cols involved []);  eps-signed (last sign vector): left nullity 1 (rows [(3,), (4,), (0,), (1,), (2,)]), right nullity 1
+    down: shape 5x10; unsigned rank 5, sv (4.242641, 1.732051, 1.732051, 1.732051, 1.732051); signed ranks [5], 2 distinct spectra: [(3.162278, 2.645751, 2.645751, 1.732051, 1.732051), (3.162278, 3.077684, 3.077684, 0.726543, 0.726543)]
+          massless rows []   massless cols []
+          unsigned: left nullity 0 (rows involved []), right nullity 5 (cols involved [(2, 4), (1, 4), (0, 4), (0, 1), (0, 2), (1, 2), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 0 (rows []), right nullity 5
+    lept: shape 5x10; unsigned rank 5, sv (4.242641, 1.732051, 1.732051, 1.732051, 1.732051); signed ranks [5], 2 distinct spectra: [(3.162278, 2.645751, 2.645751, 1.732051, 1.732051), (3.162278, 3.077684, 3.077684, 0.726543, 0.726543)]
+          massless rows []   massless cols []
+          unsigned: left nullity 0 (rows involved []), right nullity 5 (cols involved [(1, 4), (2, 4), (0, 4), (0, 1), (0, 2), (1, 2), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 0 (rows []), right nullity 5
+    nu  : shape 10x20; unsigned rank 10, sv (4.242641, 2.828427, 2.828427, 2.828427, 2.828427, 1.414214, 1.414214, 1.414214, 1.414214, 1.414214); signed ranks [10], 2 distinct spectra: [(3.162278, 3.162278, 3.020448, 2.689994, 2.689994, 2.44949, 2.0, 1.662508, 1.662508, 0.936426), (3.414214, 3.134644, 3.134644, 2.674133, 2.674133, 2.578011, 2.578011, 0.613904, 0.613904, 0.585786)]
+          massless rows []   massless cols []
+          unsigned: left nullity 0 (rows involved []), right nullity 10 (cols involved [(1, 2), (1, 2), (0, 2), (0, 1), (0, 1), (0, 2), (2, 4), (1, 4), (0, 4), (0, 4), (1, 4), (2, 4), (2, 3), (1, 3), (0, 3), (3, 4), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 0 (rows []), right nullity 10
+
+  -- triangle {0,1,2} + far link {3,4}: links [(0, 1), (1, 2), (0, 2), (3, 4)]
+    up  : shape 5x5; unsigned rank 5, sv (2.0, 1.0, 1.0, 1.0, 1.0); signed ranks [4], 1 distinct spectra: [(1.732051, 1.732051, 1.0, 1.0)]
+          massless rows []   massless cols []
+          unsigned: left nullity 0 (rows involved []), right nullity 0 (cols involved []);  eps-signed (last sign vector): left nullity 1 (rows [(0,), (1,), (2,)]), right nullity 1
+    down: shape 5x10; unsigned rank 5, sv (2.0, 1.732051, 1.732051, 1.0, 1.0); signed ranks [5], 1 distinct spectra: [(2.0, 1.732051, 1.732051, 1.0, 1.0)]
+          massless rows []   massless cols []
+          unsigned: left nullity 0 (rows involved []), right nullity 5 (cols involved [(2, 4), (1, 4), (0, 4), (0, 1), (0, 2), (1, 2), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 0 (rows []), right nullity 5
+    lept: shape 5x10; unsigned rank 5, sv (2.0, 1.732051, 1.732051, 1.0, 1.0); signed ranks [5], 1 distinct spectra: [(2.0, 1.732051, 1.732051, 1.0, 1.0)]
+          massless rows []   massless cols []
+          unsigned: left nullity 0 (rows involved []), right nullity 5 (cols involved [(1, 4), (2, 4), (0, 4), (0, 1), (0, 2), (1, 2), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 0 (rows []), right nullity 5
+    nu  : shape 10x20; unsigned rank 9, sv (2.236068, 2.236068, 1.414214, 1.414214, 1.414214, 1.414214, 1.414214, 1.414214, 1.414214); signed ranks [9], 1 distinct spectra: [(2.0, 2.0, 2.0, 2.0, 1.414214, 1.414214, 1.414214, 1.0, 1.0)]
+          massless rows [(3, 4)]   massless cols [(3, 4), (3, 4)]
+          unsigned: left nullity 1 (rows involved [(3, 4)]), right nullity 11 (cols involved [(1, 2), (1, 2), (0, 2), (0, 1), (0, 1), (0, 2), (2, 4), (1, 4), (0, 4), (0, 4), (1, 4), (2, 4), (2, 3), (1, 3), (0, 3), (3, 4), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 1 (rows [(3, 4)]), right nullity 11
+
+  -- two diagonals sharing a place: links [(0, 2), (0, 3)]
+    up  : shape 5x5; unsigned rank 2, sv (1.414214, 1.414214); signed ranks [2], 1 distinct spectra: [(1.414214, 1.414214)]
+          massless rows [(4,), (1,)]   massless cols [(1,), (4,)]
+          unsigned: left nullity 3 (rows involved [(3,), (4,), (1,), (2,)]), right nullity 3 (cols involved [(1,), (2,), (4,), (3,)]);  eps-signed (last sign vector): left nullity 3 (rows [(3,), (4,), (1,), (2,)]), right nullity 3
+    down: shape 5x10; unsigned rank 3, sv (1.414214, 1.414214, 1.414214); signed ranks [3], 1 distinct spectra: [(1.414214, 1.414214, 1.414214)]
+          massless rows [(0,)]   massless cols [(0, 4), (0, 1), (0, 2), (0, 3), (2, 3)]
+          unsigned: left nullity 2 (rows involved [(2,), (0,), (3,)]), right nullity 7 (cols involved [(2, 4), (0, 4), (0, 1), (0, 2), (1, 2), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 2 (rows [(2,), (0,), (3,)]), right nullity 7
+    lept: shape 5x10; unsigned rank 3, sv (1.414214, 1.414214, 1.414214); signed ranks [3], 1 distinct spectra: [(1.414214, 1.414214, 1.414214)]
+          massless rows [(0,)]   massless cols [(0, 4), (0, 1), (0, 2), (0, 3), (2, 3)]
+          unsigned: left nullity 2 (rows involved [(2,), (0,), (3,)]), right nullity 7 (cols involved [(2, 4), (0, 4), (0, 1), (0, 2), (1, 2), (3, 4), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 2 (rows [(2,), (0,), (3,)]), right nullity 7
+    nu  : shape 10x20; unsigned rank 7, sv (1.414214, 1.414214, 1.414214, 1.414214, 1.414214, 1.0, 1.0); signed ranks [7], 1 distinct spectra: [(1.414214, 1.414214, 1.414214, 1.414214, 1.414214, 1.0, 1.0)]
+          massless rows [(1, 4)]   massless cols [(1, 2), (0, 1), (0, 2), (2, 4), (1, 4), (0, 4), (1, 4), (0, 3), (3, 4), (1, 3)]
+          unsigned: left nullity 3 (rows involved [(1, 3), (3, 4), (1, 4), (2, 4), (1, 2)]), right nullity 13 (cols involved [(1, 2), (1, 2), (0, 2), (0, 1), (0, 2), (2, 4), (1, 4), (0, 4), (1, 4), (2, 4), (1, 3), (0, 3), (3, 4), (3, 4), (0, 3), (1, 3)]);  eps-signed (last sign vector): left nullity 3 (rows [(1, 3), (3, 4), (1, 4), (2, 4), (1, 2)]), right nullity 13
+
+  -- edge + diagonal crossing: links [(0, 1), (0, 2)]
+    up  : shape 5x5; unsigned rank 2, sv (1.414214, 1.414214); signed ranks [2], 1 distinct spectra: [(1.414214, 1.414214)]
+          massless rows [(3,), (4,)]   massless cols [(4,), (3,)]
+          unsigned: left nullity 3 (rows involved [(3,), (4,), (1,), (2,)]), right nullity 3 (cols involved [(1,), (2,), (4,), (3,)]);  eps-signed (last sign vector): left nullity 3 (rows [(3,), (4,), (1,), (2,)]), right nullity 3
+    down: shape 5x10; unsigned rank 3, sv (1.414214, 1.414214, 1.414214); signed ranks [3], 1 distinct spectra: [(1.414214, 1.414214, 1.414214)]
+          massless rows [(0,)]   massless cols [(0, 4), (0, 1), (0, 2), (1, 2), (0, 3)]
+          unsigned: left nullity 2 (rows involved [(1,), (2,), (0,)]), right nullity 7 (cols involved [(2, 4), (1, 4), (0, 4), (0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 2 (rows [(1,), (2,), (0,)]), right nullity 7
+    lept: shape 5x10; unsigned rank 3, sv (1.414214, 1.414214, 1.414214); signed ranks [3], 1 distinct spectra: [(1.414214, 1.414214, 1.414214)]
+          massless rows [(0,)]   massless cols [(0, 4), (0, 1), (0, 2), (1, 2), (0, 3)]
+          unsigned: left nullity 2 (rows involved [(2,), (1,), (0,)]), right nullity 7 (cols involved [(1, 4), (2, 4), (0, 4), (0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 2 (rows [(2,), (1,), (0,)]), right nullity 7
+    nu  : shape 10x20; unsigned rank 7, sv (1.414214, 1.414214, 1.414214, 1.414214, 1.414214, 1.0, 1.0); signed ranks [7], 1 distinct spectra: [(1.414214, 1.414214, 1.414214, 1.414214, 1.414214, 1.0, 1.0)]
+          massless rows [(3, 4)]   massless cols [(0, 1), (0, 2), (2, 4), (1, 4), (0, 4), (2, 3), (1, 3), (0, 3), (3, 4), (3, 4)]
+          unsigned: left nullity 3 (rows involved [(1, 3), (2, 3), (3, 4), (1, 4), (2, 4)]), right nullity 13 (cols involved [(0, 2), (0, 1), (0, 1), (0, 2), (2, 4), (1, 4), (0, 4), (1, 4), (2, 4), (2, 3), (1, 3), (0, 3), (3, 4), (3, 4), (1, 3), (2, 3)]);  eps-signed (last sign vector): left nullity 3 (rows [(1, 3), (2, 3), (3, 4), (1, 4), (2, 4)]), right nullity 13
+
+  exact characteristic polynomials of M M^T (up type), unsigned adjacency and eps-signed with all vevs +1:
+    triangle {0,1,2}: unsigned x**2*(x - 4)*(x - 1)**2 ; signed x**3*(x - 3)**2
+    pentagon (5 edges): unsigned (x - 4)*(x**2 - 3*x + 1)**2 ; signed x*(x**2 - 5*x + 5)**2
+    pentagram (5 diagonals): unsigned (x - 4)*(x**2 - 3*x + 1)**2 ; signed x*(x**2 - 5*x + 5)**2
+    complete graph (10): unsigned (x - 16)*(x - 1)**4 ; signed x*(x**2 - 10*x + 5)**2
+    square 0123 (path 01,12,23 closed by diagonal 03): unsigned x**3*(x - 4)**2 ; signed x**3*(x - 4)**2
+    triangle {0,1,2} + far link {3,4}: unsigned (x - 4)*(x - 1)**4 ; signed x*(x - 3)**2*(x - 1)**2
+  up complete matrix: rows' places [(3,), (4,), (0,), (1,), (2,)] cols' places [(0,), (1,), (2,), (4,), (3,)]
+  up-type bracket signs: cycle invariant M_pq M_qr M_rp / (M_pr M_rq M_qp) over the 10 triples of places (rows Q_p, cols u^c_q; invariant under independent sign flips of rows, columns and links): {-1: 10} (+1 = symmetric class, -1 = antisymmetric class)
+
+  triangle with a phase on one link (hand, from the symmetric part of the matrix): matrix A = [[0,1,1],[1,0,1],[1,1,0]] with entry e^{i phi} on one link (and its conjugate): eigenvalues 2cos((phi + 2 pi n)/3)
+     phi=0.0000: |eig| [np.float64(2.0), np.float64(1.0), np.float64(1.0)]  formula [np.float64(2.0), np.float64(1.0), np.float64(1.0)]
+     phi=0.3000: |eig| [np.float64(1.990008), np.float64(1.167921), np.float64(0.822088)]  formula [np.float64(1.990008), np.float64(1.167921), np.float64(0.822088)]
+     phi=1.0000: |eig| [np.float64(1.889914), np.float64(1.511675), np.float64(0.378239)]  formula [np.float64(1.889914), np.float64(1.511675), np.float64(0.378239)]
+     phi=2.0944: |eig| [np.float64(1.879385), np.float64(1.532089), np.float64(0.347296)]  formula [np.float64(1.532089), np.float64(1.879385), np.float64(0.347296)]
+
+== 3d. complex vevs v_link = exp(i phi_link) of unit size on the triangle {0,1,2} and on the pentagon, bracket signs: do phases change the spectrum?
+  triangle {0,1,2}: distinct non-zero spectra over 6 random sets of unit-size complex vevs: up [(1.73205, 1.73205)]; down [(1.73205, 1.73205, 1.73205)]; lept [(1.73205, 1.73205, 1.73205)]
+  pentagon (5 edges): distinct non-zero spectra over 6 random sets of unit-size complex vevs: up [(1.90211, 1.90211, 1.17557, 1.17557)]; down [(2.23607, 1.90211, 1.90211, 1.17557, 1.17557)]; lept [(2.23607, 1.90211, 1.90211, 1.17557, 1.17557)]
+  one edge {3,4}: distinct non-zero spectra over 6 random sets of unit-size complex vevs: up [(1.0, 1.0)]; down [(1.0, 1.0, 1.0)]; lept [(1.0, 1.0, 1.0)]
+  up triangle, vevs 1, 2, 3 on the three links: singular values [3.741657, 3.741657, 0.0, 0.0, 0.0] ; sqrt(1+4+9) = 3.741657
+
+== 3c. all 136 classes of link graphs: (rank up, rank down, rank lept, rank nu), unsigned, with number of links
+   links 0  ranks (up, down, lept, nu) (0, 0, 0, 0) : classes 1
+   links 1  ranks (up, down, lept, nu) (2, 3, 3, 6) : classes 2
+   links 2  ranks (up, down, lept, nu) (2, 3, 3, 7) : classes 4
+   links 2  ranks (up, down, lept, nu) (4, 5, 5, 8) : classes 3
+   links 3  ranks (up, down, lept, nu) (2, 4, 4, 8) : classes 2
+   links 3  ranks (up, down, lept, nu) (3, 3, 3, 9) : classes 2
+   links 3  ranks (up, down, lept, nu) (4, 5, 5, 9) : classes 12
+   links 4  ranks (up, down, lept, nu) (2, 3, 3, 7) : classes 3
+   links 4  ranks (up, down, lept, nu) (2, 4, 4, 8) : classes 1
+   links 4  ranks (up, down, lept, nu) (4, 5, 5, 10) : classes 20
+   links 4  ranks (up, down, lept, nu) (5, 5, 5, 9) : classes 2
+   links 5  ranks (up, down, lept, nu) (3, 4, 4, 9) : classes 4
+   links 5  ranks (up, down, lept, nu) (4, 5, 5, 10) : classes 18
+   links 5  ranks (up, down, lept, nu) (5, 5, 5, 10) : classes 10
+   links 6  ranks (up, down, lept, nu) (2, 4, 4, 8) : classes 2
+   links 6  ranks (up, down, lept, nu) (4, 5, 5, 10) : classes 15
+   links 6  ranks (up, down, lept, nu) (5, 5, 5, 10) : classes 9
+   links 7  ranks (up, down, lept, nu) (3, 4, 4, 10) : classes 2
+   links 7  ranks (up, down, lept, nu) (4, 5, 5, 10) : classes 4
+   links 7  ranks (up, down, lept, nu) (5, 5, 5, 10) : classes 10
+   links 8  ranks (up, down, lept, nu) (3, 5, 5, 9) : classes 3
+   links 8  ranks (up, down, lept, nu) (5, 5, 5, 10) : classes 4
+   links 9  ranks (up, down, lept, nu) (4, 5, 5, 10) : classes 2
+   links 10  ranks (up, down, lept, nu) (5, 5, 5, 10) : classes 1
+
+  graphs (D5 classes) whose up-type matrix has rank 2 (exactly three generations of tens massless):
+      ((0, 1),) unsigned up sv (1.0, 1.0)
+      ((0, 2),) unsigned up sv (1.0, 1.0)
+      ((0, 1), (0, 2)) unsigned up sv (1.414214, 1.414214)
+      ((0, 1), (0, 3)) unsigned up sv (1.414214, 1.414214)
+      ((0, 1), (0, 4)) unsigned up sv (1.414214, 1.414214)
+      ((0, 2), (0, 3)) unsigned up sv (1.414214, 1.414214)
+      ((0, 1), (0, 2), (0, 3)) unsigned up sv (1.732051, 1.732051)
+      ((0, 1), (0, 2), (0, 4)) unsigned up sv (1.732051, 1.732051)
+      ((0, 1), (0, 2), (0, 3), (0, 4)) unsigned up sv (2.0, 2.0)
+      ((0, 1), (0, 2), (1, 3), (2, 3)) unsigned up sv (2.0, 2.0)
+      ((0, 1), (0, 2), (1, 4), (2, 4)) unsigned up sv (2.0, 2.0)
+      ((0, 1), (0, 3), (1, 2), (2, 3)) unsigned up sv (2.0, 2.0)
+      ((0, 1), (0, 2), (0, 3), (1, 4), (2, 4), (3, 4)) unsigned up sv (2.44949, 2.44949)
+      ((0, 1), (0, 2), (0, 4), (1, 3), (2, 3), (3, 4)) unsigned up sv (2.44949, 2.44949)
+
+== 4. the structure's own symmetries on the links
+  W (the tick): Higgs-pair sets permuted as sets: True; images of the 4 Higgs roots of each pair (kinds; places):
+        (0, 1) -> ['L', 'L', 'Lbar', 'Lbar'] [(1, 2)]
+        (0, 2) -> ['L', 'L', 'Lbar', 'Lbar'] [(1, 3)]
+        (0, 3) -> ['L', 'L', 'Lbar', 'Lbar'] [(1, 4)]
+        (0, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 1)]
+        (1, 2) -> ['L', 'L', 'Lbar', 'Lbar'] [(2, 3)]
+        (1, 3) -> ['L', 'L', 'Lbar', 'Lbar'] [(2, 4)]
+        (1, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 2)]
+        (2, 3) -> ['L', 'L', 'Lbar', 'Lbar'] [(3, 4)]
+        (2, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 3)]
+        (3, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 4)]
+      Q at place q goes to places: {0: {(1,): 6}, 1: {(2,): 6}, 2: {(3,): 6}, 3: {(4,): 6}, 4: {(0,): 6}}
+  W^5: Higgs-pair sets permuted as sets: True; images of the 4 Higgs roots of each pair (kinds; places):
+        (0, 1) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 1)]
+        (0, 2) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 2)]
+        (0, 3) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 3)]
+        (0, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 4)]
+        (1, 2) -> ['L', 'L', 'Lbar', 'Lbar'] [(1, 2)]
+        (1, 3) -> ['L', 'L', 'Lbar', 'Lbar'] [(1, 3)]
+        (1, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(1, 4)]
+        (2, 3) -> ['L', 'L', 'Lbar', 'Lbar'] [(2, 3)]
+        (2, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(2, 4)]
+        (3, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(3, 4)]
+      Q at place q goes to places: {0: {(0,): 6}, 1: {(1,): 6}, 2: {(2,): 6}, 3: {(3,): 6}, 4: {(4,): 6}}
+  W^6: Higgs-pair sets permuted as sets: True; images of the 4 Higgs roots of each pair (kinds; places):
+        (0, 1) -> ['L', 'L', 'Lbar', 'Lbar'] [(1, 2)]
+        (0, 2) -> ['L', 'L', 'Lbar', 'Lbar'] [(1, 3)]
+        (0, 3) -> ['L', 'L', 'Lbar', 'Lbar'] [(1, 4)]
+        (0, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 1)]
+        (1, 2) -> ['L', 'L', 'Lbar', 'Lbar'] [(2, 3)]
+        (1, 3) -> ['L', 'L', 'Lbar', 'Lbar'] [(2, 4)]
+        (1, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 2)]
+        (2, 3) -> ['L', 'L', 'Lbar', 'Lbar'] [(3, 4)]
+        (2, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 3)]
+        (3, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 4)]
+      Q at place q goes to places: {0: {(1,): 6}, 1: {(2,): 6}, 2: {(3,): 6}, 3: {(4,): 6}, 4: {(0,): 6}}
+  E7's clock of three W7^4: Higgs-pair sets permuted as sets: True; images of the 4 Higgs roots of each pair (kinds; places):
+        (0, 1) -> ['L', 'L', 'Lbar', 'Lbar'] [(1, 2)]
+        (0, 2) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 1)]
+        (0, 3) -> ['L', 'L', 'Lbar', 'Lbar'] [(1, 3)]
+        (0, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(1, 4)]
+        (1, 2) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 2)]
+        (1, 3) -> ['L', 'L', 'Lbar', 'Lbar'] [(2, 3)]
+        (1, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(2, 4)]
+        (2, 3) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 3)]
+        (2, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 4)]
+        (3, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(3, 4)]
+      Q at place q goes to places: {0: {(1,): 6}, 1: {(2,): 6}, 2: {(0,): 6}, 3: {(3,): 6}, 4: {(4,): 6}}
+  E6's clock of two W6^3: Higgs-pair sets permuted as sets: True; images of the 4 Higgs roots of each pair (kinds; places):
+        (0, 1) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 2)]
+        (0, 2) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 1)]
+        (0, 3) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 3)]
+        (0, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(0, 4)]
+        (1, 2) -> ['L', 'L', 'Lbar', 'Lbar'] [(1, 2)]
+        (1, 3) -> ['L', 'L', 'Lbar', 'Lbar'] [(2, 3)]
+        (1, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(2, 4)]
+        (2, 3) -> ['L', 'L', 'Lbar', 'Lbar'] [(1, 3)]
+        (2, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(1, 4)]
+        (3, 4) -> ['L', 'L', 'Lbar', 'Lbar'] [(3, 4)]
+      Q at place q goes to places: {0: {(0,): 6}, 1: {(2,): 6}, 2: {(1,): 6}, 3: {(3,): 6}, 4: {(4,): 6}}
+  gamma (W gamma = -gamma, the half-day root): [('W', (), '-1', '1', '3', '0'), ('W', (), '1', '1', '3', '0')]
+
+  link orbits and invariant link sets under place permutations (links = pairs of places):
+   tick W: (0 1 2 3 4): group order 5; orbits of links: [[(0, 1), (0, 4), (1, 2), (2, 3), (3, 4)], [(0, 2), (0, 3), (1, 3), (1, 4), (2, 4)]]
+      invariant set [(0, 1), (0, 4), (1, 2), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.0, 1.618034, 1.618034, 0.618034, 0.618034); down sv (2.236068, 1.902113, 1.902113, 1.175571, 1.175571)
+      invariant set [(0, 2), (0, 3), (1, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.0, 1.618034, 1.618034, 0.618034, 0.618034); down sv (2.236068, 1.902113, 1.902113, 1.175571, 1.175571)
+      invariant set [(0, 1), (0, 4), (1, 2), (2, 3), (3, 4), (0, 2), (0, 3), (1, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (4.0, 1.0, 1.0, 1.0, 1.0); down sv (4.242641, 1.732051, 1.732051, 1.732051, 1.732051)
+   W^5, W^6 etc: rotations of the same group: group order 5; orbits of links: [[(0, 1), (0, 4), (1, 2), (2, 3), (3, 4)], [(0, 2), (0, 3), (1, 3), (1, 4), (2, 4)]]
+      invariant set [(0, 1), (0, 4), (1, 2), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.0, 1.618034, 1.618034, 0.618034, 0.618034); down sv (2.236068, 1.902113, 1.902113, 1.175571, 1.175571)
+      invariant set [(0, 2), (0, 3), (1, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.0, 1.618034, 1.618034, 0.618034, 0.618034); down sv (2.236068, 1.902113, 1.902113, 1.175571, 1.175571)
+      invariant set [(0, 1), (0, 4), (1, 2), (2, 3), (3, 4), (0, 2), (0, 3), (1, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (4.0, 1.0, 1.0, 1.0, 1.0); down sv (4.242641, 1.732051, 1.732051, 1.732051, 1.732051)
+   E7's clock of three (0 1 2): group order 3; orbits of links: [[(0, 1), (0, 2), (1, 2)], [(0, 3), (1, 3), (2, 3)], [(0, 4), (1, 4), (2, 4)], [(3, 4)]]
+      invariant set [(0, 1), (0, 2), (1, 2)]: ranks(up,down,lept,nu) (3, 3, 3, 9); up sv (2.0, 1.0, 1.0); down sv (1.732051, 1.732051, 1.732051)
+      invariant set [(0, 3), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (1.732051, 1.732051); down sv (2.0, 1.732051, 1.0, 1.0)
+      invariant set [(0, 4), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (1.732051, 1.732051); down sv (2.0, 1.732051, 1.0, 1.0)
+      invariant set [(3, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 6); up sv (1.0, 1.0); down sv (1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.0, 1.0, 1.0, 1.0); down sv (3.0, 2.44949, 1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 2), (1, 2), (0, 4), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.0, 1.0, 1.0, 1.0); down sv (3.0, 2.44949, 1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 2), (1, 2), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 9); up sv (2.0, 1.0, 1.0, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(0, 3), (1, 3), (2, 3), (0, 4), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.44949, 2.44949); down sv (2.828427, 2.44949, 1.414214, 1.414214)
+      invariant set [(0, 3), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.0, 2.0); down sv (2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 4), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.0, 2.0); down sv (2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3), (0, 4), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.645751, 1.645751, 1.0, 1.0); down sv (3.872983, 2.236068, 1.732051, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.08613, 1.514137, 1.0, 1.0, 0.428007); down sv (3.214026, 2.361431, 1.414214, 1.414214, 1.045793)
+      invariant set [(0, 1), (0, 2), (1, 2), (0, 4), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.08613, 1.514137, 1.0, 1.0, 0.428007); down sv (3.214026, 2.361431, 1.414214, 1.414214, 1.045793)
+      invariant set [(0, 3), (1, 3), (2, 3), (0, 4), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 10); up sv (3.0, 2.0, 1.0); down sv (3.220603, 2.151213, 1.732051, 1.732051)
+      invariant set [(0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3), (0, 4), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (4.0, 1.0, 1.0, 1.0, 1.0); down sv (4.242641, 1.732051, 1.732051, 1.732051, 1.732051)
+   E6's clock of two (1 2): group order 2; orbits of links: [[(0, 1), (0, 2)], [(0, 3)], [(0, 4)], [(1, 2)], [(1, 3), (2, 3)], [(1, 4), (2, 4)], [(3, 4)]]
+      invariant set [(0, 1), (0, 2)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (1.414214, 1.414214); down sv (1.414214, 1.414214, 1.414214)
+      invariant set [(0, 3)]: ranks(up,down,lept,nu) (2, 3, 3, 6); up sv (1.0, 1.0); down sv (1.0, 1.0, 1.0)
+      invariant set [(0, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 6); up sv (1.0, 1.0); down sv (1.0, 1.0, 1.0)
+      invariant set [(1, 2)]: ranks(up,down,lept,nu) (2, 3, 3, 6); up sv (1.0, 1.0); down sv (1.0, 1.0, 1.0)
+      invariant set [(1, 3), (2, 3)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (1.414214, 1.414214); down sv (1.414214, 1.414214, 1.414214)
+      invariant set [(1, 4), (2, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (1.414214, 1.414214); down sv (1.414214, 1.414214, 1.414214)
+      invariant set [(3, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 6); up sv (1.0, 1.0); down sv (1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 3)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (1.732051, 1.732051); down sv (2.0, 1.732051, 1.0, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (1.732051, 1.732051); down sv (2.0, 1.732051, 1.0, 1.0)
+      invariant set [(0, 1), (0, 2), (1, 2)]: ranks(up,down,lept,nu) (3, 3, 3, 9); up sv (2.0, 1.0, 1.0); down sv (1.732051, 1.732051, 1.732051)
+      invariant set [(0, 1), (0, 2), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (2.0, 2.0); down sv (2.0, 2.0, 2.0)
+      invariant set [(0, 1), (0, 2), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (2.0, 2.0); down sv (2.0, 2.0, 2.0)
+      invariant set [(0, 1), (0, 2), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.414214, 1.414214, 1.0, 1.0); down sv (1.732051, 1.414214, 1.414214, 1.0, 1.0)
+      invariant set [(0, 3), (0, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (1.414214, 1.414214); down sv (1.414214, 1.414214, 1.414214)
+      invariant set [(0, 3), (1, 2)]: ranks(up,down,lept,nu) (4, 5, 5, 8); up sv (1.0, 1.0, 1.0, 1.0); down sv (1.414214, 1.0, 1.0, 1.0, 1.0)
+      invariant set [(0, 3), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (1.732051, 1.732051); down sv (2.0, 1.732051, 1.0, 1.0)
+      invariant set [(0, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.414214, 1.414214, 1.0, 1.0); down sv (1.732051, 1.414214, 1.414214, 1.0, 1.0)
+      invariant set [(0, 3), (3, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (1.414214, 1.414214); down sv (1.414214, 1.414214, 1.414214)
+      invariant set [(0, 4), (1, 2)]: ranks(up,down,lept,nu) (4, 5, 5, 8); up sv (1.0, 1.0, 1.0, 1.0); down sv (1.414214, 1.0, 1.0, 1.0, 1.0)
+      invariant set [(0, 4), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.414214, 1.414214, 1.0, 1.0); down sv (1.732051, 1.414214, 1.414214, 1.0, 1.0)
+      invariant set [(0, 4), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (1.732051, 1.732051); down sv (2.0, 1.732051, 1.0, 1.0)
+      invariant set [(0, 4), (3, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (1.414214, 1.414214); down sv (1.414214, 1.414214, 1.414214)
+      invariant set [(1, 2), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (3, 3, 3, 9); up sv (2.0, 1.0, 1.0); down sv (1.732051, 1.732051, 1.732051)
+      invariant set [(1, 2), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (3, 3, 3, 9); up sv (2.0, 1.0, 1.0); down sv (1.732051, 1.732051, 1.732051)
+      invariant set [(1, 2), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 8); up sv (1.0, 1.0, 1.0, 1.0); down sv (1.414214, 1.0, 1.0, 1.0, 1.0)
+      invariant set [(1, 3), (2, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (2.0, 2.0); down sv (2.0, 2.0, 2.0)
+      invariant set [(1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (1.732051, 1.732051); down sv (2.0, 1.732051, 1.0, 1.0)
+      invariant set [(1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (1.732051, 1.732051); down sv (2.0, 1.732051, 1.0, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 3), (0, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.0, 2.0); down sv (2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 2), (0, 3), (1, 2)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.170086, 1.481194, 1.0, 0.311108); down sv (2.170086, 2.0, 1.481194, 1.0, 0.311108)
+      invariant set [(0, 1), (0, 2), (0, 3), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (3, 4, 4, 9); up sv (2.561553, 1.561553, 1.0); down sv (2.561553, 2.236068, 1.561553, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.135779, 2.135779, 0.662153, 0.662153); down sv (2.44949, 2.135779, 1.732051, 1.0, 0.662153)
+      invariant set [(0, 1), (0, 2), (0, 3), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (1.847759, 1.847759, 0.765367, 0.765367); down sv (2.175328, 1.847759, 1.414214, 1.126033, 0.765367)
+      invariant set [(0, 1), (0, 2), (0, 4), (1, 2)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.170086, 1.481194, 1.0, 0.311108); down sv (2.170086, 2.0, 1.481194, 1.0, 0.311108)
+      invariant set [(0, 1), (0, 2), (0, 4), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.135779, 2.135779, 0.662153, 0.662153); down sv (2.44949, 2.135779, 1.732051, 1.0, 0.662153)
+      invariant set [(0, 1), (0, 2), (0, 4), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 9); up sv (2.561553, 1.561553, 1.0); down sv (2.561553, 2.236068, 1.561553, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 4), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (1.847759, 1.847759, 0.765367, 0.765367); down sv (2.175328, 1.847759, 1.414214, 1.126033, 0.765367)
+      invariant set [(0, 1), (0, 2), (1, 2), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (3, 4, 4, 9); up sv (2.561553, 1.561553, 1.0); down sv (2.561553, 2.236068, 1.561553, 1.0)
+      invariant set [(0, 1), (0, 2), (1, 2), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 9); up sv (2.561553, 1.561553, 1.0); down sv (2.561553, 2.236068, 1.561553, 1.0)
+      invariant set [(0, 1), (0, 2), (1, 2), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 9); up sv (2.0, 1.0, 1.0, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(0, 1), (0, 2), (1, 3), (2, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.44949, 2.44949); down sv (2.828427, 2.44949, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 2), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.135779, 2.135779, 0.662153, 0.662153); down sv (2.44949, 2.135779, 1.732051, 1.0, 0.662153)
+      invariant set [(0, 1), (0, 2), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.135779, 2.135779, 0.662153, 0.662153); down sv (2.44949, 2.135779, 1.732051, 1.0, 0.662153)
+      invariant set [(0, 3), (0, 4), (1, 2)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.414214, 1.414214, 1.0, 1.0); down sv (1.732051, 1.414214, 1.414214, 1.0, 1.0)
+      invariant set [(0, 3), (0, 4), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (1.847759, 1.847759, 0.765367, 0.765367); down sv (2.175328, 1.847759, 1.414214, 1.126033, 0.765367)
+      invariant set [(0, 3), (0, 4), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (1.847759, 1.847759, 0.765367, 0.765367); down sv (2.175328, 1.847759, 1.414214, 1.126033, 0.765367)
+      invariant set [(0, 3), (0, 4), (3, 4)]: ranks(up,down,lept,nu) (3, 3, 3, 9); up sv (2.0, 1.0, 1.0); down sv (1.732051, 1.732051, 1.732051)
+      invariant set [(0, 3), (1, 2), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.170086, 1.481194, 1.0, 0.311108); down sv (2.170086, 2.0, 1.481194, 1.0, 0.311108)
+      invariant set [(0, 3), (1, 2), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 9); up sv (2.0, 1.0, 1.0, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(0, 3), (1, 2), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.414214, 1.414214, 1.0, 1.0); down sv (1.732051, 1.414214, 1.414214, 1.0, 1.0)
+      invariant set [(0, 3), (1, 3), (2, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.135779, 2.135779, 0.662153, 0.662153); down sv (2.44949, 2.135779, 1.732051, 1.0, 0.662153)
+      invariant set [(0, 3), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.0, 2.0); down sv (2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (1.847759, 1.847759, 0.765367, 0.765367); down sv (2.175328, 1.847759, 1.414214, 1.126033, 0.765367)
+      invariant set [(0, 4), (1, 2), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 9); up sv (2.0, 1.0, 1.0, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(0, 4), (1, 2), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.170086, 1.481194, 1.0, 0.311108); down sv (2.170086, 2.0, 1.481194, 1.0, 0.311108)
+      invariant set [(0, 4), (1, 2), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.414214, 1.414214, 1.0, 1.0); down sv (1.732051, 1.414214, 1.414214, 1.0, 1.0)
+      invariant set [(0, 4), (1, 3), (2, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.135779, 2.135779, 0.662153, 0.662153); down sv (2.44949, 2.135779, 1.732051, 1.0, 0.662153)
+      invariant set [(0, 4), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (1.847759, 1.847759, 0.765367, 0.765367); down sv (2.175328, 1.847759, 1.414214, 1.126033, 0.765367)
+      invariant set [(0, 4), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.0, 2.0); down sv (2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(1, 2), (1, 3), (2, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 9); up sv (2.561553, 1.561553, 1.0); down sv (2.561553, 2.236068, 1.561553, 1.0)
+      invariant set [(1, 2), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.170086, 1.481194, 1.0, 0.311108); down sv (2.170086, 2.0, 1.481194, 1.0, 0.311108)
+      invariant set [(1, 2), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.170086, 1.481194, 1.0, 0.311108); down sv (2.170086, 2.0, 1.481194, 1.0, 0.311108)
+      invariant set [(1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 9); up sv (2.561553, 1.561553, 1.0); down sv (2.561553, 2.236068, 1.561553, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.342923, 1.813607, 1.0, 0.470683); down sv (2.588738, 1.732051, 1.732051, 1.414214, 0.546295)
+      invariant set [(0, 1), (0, 2), (0, 3), (0, 4), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.685544, 1.749118, 1.27133, 0.334904); down sv (2.864323, 2.075941, 1.778864, 1.414214, 0.567246)
+      invariant set [(0, 1), (0, 2), (0, 3), (0, 4), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.685544, 1.749118, 1.27133, 0.334904); down sv (2.864323, 2.075941, 1.778864, 1.414214, 0.567246)
+      invariant set [(0, 1), (0, 2), (0, 3), (0, 4), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.342923, 1.813607, 1.0, 0.470683); down sv (2.588738, 1.732051, 1.732051, 1.414214, 0.546295)
+      invariant set [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.0, 1.0, 1.0, 1.0); down sv (3.0, 2.44949, 1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.641186, 1.775713, 1.0, 0.723742, 0.589216); down sv (2.765949, 2.277509, 1.659122, 1.187348, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 3), (1, 2), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.21432, 1.675131, 1.0, 1.0, 0.539189); down sv (2.345955, 2.065037, 1.556691, 1.414214, 0.899351)
+      invariant set [(0, 1), (0, 2), (0, 3), (1, 3), (2, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.855773, 2.17741, 1.0, 0.321637); down sv (3.072548, 2.511968, 1.499822, 1.414214, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 3), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.685544, 1.749118, 1.27133, 0.334904); down sv (2.864323, 2.075941, 1.778864, 1.414214, 0.567246)
+      invariant set [(0, 1), (0, 2), (0, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.44949, 2.44949); down sv (2.828427, 2.44949, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 2), (0, 4), (1, 2), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.641186, 1.775713, 1.0, 0.723742, 0.589216); down sv (2.765949, 2.277509, 1.659122, 1.187348, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 4), (1, 2), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.0, 1.0, 1.0, 1.0); down sv (3.0, 2.44949, 1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 4), (1, 2), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.21432, 1.675131, 1.0, 1.0, 0.539189); down sv (2.345955, 2.065037, 1.556691, 1.414214, 0.899351)
+      invariant set [(0, 1), (0, 2), (0, 4), (1, 3), (2, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.855773, 2.17741, 1.0, 0.321637); down sv (3.072548, 2.511968, 1.499822, 1.414214, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 4), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.44949, 2.44949); down sv (2.828427, 2.44949, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 2), (0, 4), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.685544, 1.749118, 1.27133, 0.334904); down sv (2.864323, 2.075941, 1.778864, 1.414214, 0.567246)
+      invariant set [(0, 1), (0, 2), (1, 2), (1, 3), (2, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 10); up sv (3.0, 2.0, 1.0); down sv (3.220603, 2.151213, 1.732051, 1.732051)
+      invariant set [(0, 1), (0, 2), (1, 2), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.641186, 1.775713, 1.0, 0.723742, 0.589216); down sv (2.765949, 2.277509, 1.659122, 1.187348, 1.0)
+      invariant set [(0, 1), (0, 2), (1, 2), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.641186, 1.775713, 1.0, 0.723742, 0.589216); down sv (2.765949, 2.277509, 1.659122, 1.187348, 1.0)
+      invariant set [(0, 1), (0, 2), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.855773, 2.17741, 1.0, 0.321637); down sv (3.072548, 2.511968, 1.499822, 1.414214, 1.0)
+      invariant set [(0, 3), (0, 4), (1, 2), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.21432, 1.675131, 1.0, 1.0, 0.539189); down sv (2.345955, 2.065037, 1.556691, 1.414214, 0.899351)
+      invariant set [(0, 3), (0, 4), (1, 2), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.21432, 1.675131, 1.0, 1.0, 0.539189); down sv (2.345955, 2.065037, 1.556691, 1.414214, 0.899351)
+      invariant set [(0, 3), (0, 4), (1, 2), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 9); up sv (2.0, 1.0, 1.0, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(0, 3), (0, 4), (1, 3), (2, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.44949, 2.44949); down sv (2.828427, 2.44949, 1.414214, 1.414214)
+      invariant set [(0, 3), (0, 4), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.342923, 1.813607, 1.0, 0.470683); down sv (2.588738, 1.732051, 1.732051, 1.414214, 0.546295)
+      invariant set [(0, 3), (0, 4), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.342923, 1.813607, 1.0, 0.470683); down sv (2.588738, 1.732051, 1.732051, 1.414214, 0.546295)
+      invariant set [(0, 3), (1, 2), (1, 3), (2, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.641186, 1.775713, 1.0, 0.723742, 0.589216); down sv (2.765949, 2.277509, 1.659122, 1.187348, 1.0)
+      invariant set [(0, 3), (1, 2), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.342923, 1.813607, 1.0, 0.470683); down sv (2.588738, 1.732051, 1.732051, 1.414214, 0.546295)
+      invariant set [(0, 3), (1, 2), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.21432, 1.675131, 1.0, 1.0, 0.539189); down sv (2.345955, 2.065037, 1.556691, 1.414214, 0.899351)
+      invariant set [(0, 3), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.685544, 1.749118, 1.27133, 0.334904); down sv (2.864323, 2.075941, 1.778864, 1.414214, 0.567246)
+      invariant set [(0, 4), (1, 2), (1, 3), (2, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.641186, 1.775713, 1.0, 0.723742, 0.589216); down sv (2.765949, 2.277509, 1.659122, 1.187348, 1.0)
+      invariant set [(0, 4), (1, 2), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.21432, 1.675131, 1.0, 1.0, 0.539189); down sv (2.345955, 2.065037, 1.556691, 1.414214, 0.899351)
+      invariant set [(0, 4), (1, 2), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.342923, 1.813607, 1.0, 0.470683); down sv (2.588738, 1.732051, 1.732051, 1.414214, 0.546295)
+      invariant set [(0, 4), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.685544, 1.749118, 1.27133, 0.334904); down sv (2.864323, 2.075941, 1.778864, 1.414214, 0.567246)
+      invariant set [(1, 2), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.0, 1.0, 1.0, 1.0); down sv (3.0, 2.44949, 1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.08613, 1.514137, 1.0, 1.0, 0.428007); down sv (3.214026, 2.361431, 1.414214, 1.414214, 1.045793)
+      invariant set [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.08613, 1.514137, 1.0, 1.0, 0.428007); down sv (3.214026, 2.361431, 1.414214, 1.414214, 1.045793)
+      invariant set [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.561553, 1.561553, 1.0, 1.0, 1.0); down sv (2.775169, 1.732051, 1.732051, 1.732051, 1.13949)
+      invariant set [(0, 1), (0, 2), (0, 3), (0, 4), (1, 3), (2, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (3, 5, 5, 9); up sv (3.236068, 2.0, 1.236068); down sv (3.464102, 2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 2), (0, 3), (0, 4), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 10); up sv (3.0, 2.0, 1.0); down sv (3.220603, 2.151213, 1.732051, 1.732051)
+      invariant set [(0, 1), (0, 2), (0, 3), (0, 4), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 10); up sv (3.0, 2.0, 1.0); down sv (3.220603, 2.151213, 1.732051, 1.732051)
+      invariant set [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.323404, 1.681331, 1.0, 1.0, 0.357926); down sv (3.52483, 2.236068, 1.732051, 1.604859, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.08613, 1.514137, 1.0, 1.0, 0.428007); down sv (3.214026, 2.361431, 1.414214, 1.414214, 1.045793)
+      invariant set [(0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.855773, 2.17741, 1.0, 0.321637); down sv (3.072548, 2.511968, 1.499822, 1.414214, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 3), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (3, 5, 5, 9); up sv (3.236068, 2.0, 1.236068); down sv (3.464102, 2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 2), (0, 4), (1, 2), (1, 3), (2, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.323404, 1.681331, 1.0, 1.0, 0.357926); down sv (3.52483, 2.236068, 1.732051, 1.604859, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 4), (1, 2), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.855773, 2.17741, 1.0, 0.321637); down sv (3.072548, 2.511968, 1.499822, 1.414214, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 4), (1, 2), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.08613, 1.514137, 1.0, 1.0, 0.428007); down sv (3.214026, 2.361431, 1.414214, 1.414214, 1.045793)
+      invariant set [(0, 1), (0, 2), (0, 4), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (3, 5, 5, 9); up sv (3.236068, 2.0, 1.236068); down sv (3.464102, 2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 2), (1, 2), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.323404, 1.681331, 1.0, 1.0, 0.357926); down sv (3.52483, 2.236068, 1.732051, 1.604859, 1.0)
+      invariant set [(0, 3), (0, 4), (1, 2), (1, 3), (2, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.855773, 2.17741, 1.0, 0.321637); down sv (3.072548, 2.511968, 1.499822, 1.414214, 1.0)
+      invariant set [(0, 3), (0, 4), (1, 2), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.561553, 1.561553, 1.0, 1.0, 1.0); down sv (2.775169, 1.732051, 1.732051, 1.732051, 1.13949)
+      invariant set [(0, 3), (0, 4), (1, 2), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.561553, 1.561553, 1.0, 1.0, 1.0); down sv (2.775169, 1.732051, 1.732051, 1.732051, 1.13949)
+      invariant set [(0, 3), (0, 4), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 10); up sv (3.0, 2.0, 1.0); down sv (3.220603, 2.151213, 1.732051, 1.732051)
+      invariant set [(0, 3), (1, 2), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.08613, 1.514137, 1.0, 1.0, 0.428007); down sv (3.214026, 2.361431, 1.414214, 1.414214, 1.045793)
+      invariant set [(0, 4), (1, 2), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.08613, 1.514137, 1.0, 1.0, 0.428007); down sv (3.214026, 2.361431, 1.414214, 1.414214, 1.045793)
+      invariant set [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (2, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.645751, 1.645751, 1.0, 1.0); down sv (3.872983, 2.236068, 1.732051, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.323404, 1.681331, 1.0, 1.0, 0.357926); down sv (3.52483, 2.236068, 1.732051, 1.604859, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.323404, 1.681331, 1.0, 1.0, 0.357926); down sv (3.52483, 2.236068, 1.732051, 1.604859, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 3), (0, 4), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.645751, 1.645751, 1.0, 1.0); down sv (3.872983, 2.236068, 1.732051, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.645751, 1.645751, 1.0, 1.0); down sv (3.872983, 2.236068, 1.732051, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 2), (0, 4), (1, 2), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.645751, 1.645751, 1.0, 1.0); down sv (3.872983, 2.236068, 1.732051, 1.414214, 1.414214)
+      invariant set [(0, 3), (0, 4), (1, 2), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.323404, 1.681331, 1.0, 1.0, 0.357926); down sv (3.52483, 2.236068, 1.732051, 1.604859, 1.0)
+      invariant set [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (4.0, 1.0, 1.0, 1.0, 1.0); down sv (4.242641, 1.732051, 1.732051, 1.732051, 1.732051)
+   E7's clock of two (1 4): group order 2; orbits of links: [[(0, 1), (0, 4)], [(0, 2)], [(0, 3)], [(1, 2), (2, 4)], [(1, 3), (3, 4)], [(1, 4)], [(2, 3)]]
+      invariant set [(0, 1), (0, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (1.414214, 1.414214); down sv (1.414214, 1.414214, 1.414214)
+      invariant set [(0, 2)]: ranks(up,down,lept,nu) (2, 3, 3, 6); up sv (1.0, 1.0); down sv (1.0, 1.0, 1.0)
+      invariant set [(0, 3)]: ranks(up,down,lept,nu) (2, 3, 3, 6); up sv (1.0, 1.0); down sv (1.0, 1.0, 1.0)
+      invariant set [(1, 2), (2, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (1.414214, 1.414214); down sv (1.414214, 1.414214, 1.414214)
+      invariant set [(1, 3), (3, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (1.414214, 1.414214); down sv (1.414214, 1.414214, 1.414214)
+      invariant set [(1, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 6); up sv (1.0, 1.0); down sv (1.0, 1.0, 1.0)
+      invariant set [(2, 3)]: ranks(up,down,lept,nu) (2, 3, 3, 6); up sv (1.0, 1.0); down sv (1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 2)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (1.732051, 1.732051); down sv (2.0, 1.732051, 1.0, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 3)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (1.732051, 1.732051); down sv (2.0, 1.732051, 1.0, 1.0)
+      invariant set [(0, 1), (0, 4), (1, 2), (2, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (2.0, 2.0); down sv (2.0, 2.0, 2.0)
+      invariant set [(0, 1), (0, 4), (1, 3), (3, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (2.0, 2.0); down sv (2.0, 2.0, 2.0)
+      invariant set [(0, 1), (0, 4), (1, 4)]: ranks(up,down,lept,nu) (3, 3, 3, 9); up sv (2.0, 1.0, 1.0); down sv (1.732051, 1.732051, 1.732051)
+      invariant set [(0, 1), (0, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.414214, 1.414214, 1.0, 1.0); down sv (1.732051, 1.414214, 1.414214, 1.0, 1.0)
+      invariant set [(0, 2), (0, 3)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (1.414214, 1.414214); down sv (1.414214, 1.414214, 1.414214)
+      invariant set [(0, 2), (1, 2), (2, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (1.732051, 1.732051); down sv (2.0, 1.732051, 1.0, 1.0)
+      invariant set [(0, 2), (1, 3), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.414214, 1.414214, 1.0, 1.0); down sv (1.732051, 1.414214, 1.414214, 1.0, 1.0)
+      invariant set [(0, 2), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 8); up sv (1.0, 1.0, 1.0, 1.0); down sv (1.414214, 1.0, 1.0, 1.0, 1.0)
+      invariant set [(0, 2), (2, 3)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (1.414214, 1.414214); down sv (1.414214, 1.414214, 1.414214)
+      invariant set [(0, 3), (1, 2), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.414214, 1.414214, 1.0, 1.0); down sv (1.732051, 1.414214, 1.414214, 1.0, 1.0)
+      invariant set [(0, 3), (1, 3), (3, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (1.732051, 1.732051); down sv (2.0, 1.732051, 1.0, 1.0)
+      invariant set [(0, 3), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 8); up sv (1.0, 1.0, 1.0, 1.0); down sv (1.414214, 1.0, 1.0, 1.0, 1.0)
+      invariant set [(0, 3), (2, 3)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (1.414214, 1.414214); down sv (1.414214, 1.414214, 1.414214)
+      invariant set [(1, 2), (2, 4), (1, 3), (3, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (2.0, 2.0); down sv (2.0, 2.0, 2.0)
+      invariant set [(1, 2), (2, 4), (1, 4)]: ranks(up,down,lept,nu) (3, 3, 3, 9); up sv (2.0, 1.0, 1.0); down sv (1.732051, 1.732051, 1.732051)
+      invariant set [(1, 2), (2, 4), (2, 3)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (1.732051, 1.732051); down sv (2.0, 1.732051, 1.0, 1.0)
+      invariant set [(1, 3), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (3, 3, 3, 9); up sv (2.0, 1.0, 1.0); down sv (1.732051, 1.732051, 1.732051)
+      invariant set [(1, 3), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (1.732051, 1.732051); down sv (2.0, 1.732051, 1.0, 1.0)
+      invariant set [(1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 8); up sv (1.0, 1.0, 1.0, 1.0); down sv (1.414214, 1.0, 1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.0, 2.0); down sv (2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (0, 2), (1, 2), (2, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 9); up sv (2.561553, 1.561553, 1.0); down sv (2.561553, 2.236068, 1.561553, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 2), (1, 3), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.135779, 2.135779, 0.662153, 0.662153); down sv (2.44949, 2.135779, 1.732051, 1.0, 0.662153)
+      invariant set [(0, 1), (0, 4), (0, 2), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.170086, 1.481194, 1.0, 0.311108); down sv (2.170086, 2.0, 1.481194, 1.0, 0.311108)
+      invariant set [(0, 1), (0, 4), (0, 2), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (1.847759, 1.847759, 0.765367, 0.765367); down sv (2.175328, 1.847759, 1.414214, 1.126033, 0.765367)
+      invariant set [(0, 1), (0, 4), (0, 3), (1, 2), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.135779, 2.135779, 0.662153, 0.662153); down sv (2.44949, 2.135779, 1.732051, 1.0, 0.662153)
+      invariant set [(0, 1), (0, 4), (0, 3), (1, 3), (3, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 9); up sv (2.561553, 1.561553, 1.0); down sv (2.561553, 2.236068, 1.561553, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 3), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.170086, 1.481194, 1.0, 0.311108); down sv (2.170086, 2.0, 1.481194, 1.0, 0.311108)
+      invariant set [(0, 1), (0, 4), (0, 3), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (1.847759, 1.847759, 0.765367, 0.765367); down sv (2.175328, 1.847759, 1.414214, 1.126033, 0.765367)
+      invariant set [(0, 1), (0, 4), (1, 2), (2, 4), (1, 3), (3, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.44949, 2.44949); down sv (2.828427, 2.44949, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (1, 2), (2, 4), (1, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 9); up sv (2.561553, 1.561553, 1.0); down sv (2.561553, 2.236068, 1.561553, 1.0)
+      invariant set [(0, 1), (0, 4), (1, 2), (2, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.135779, 2.135779, 0.662153, 0.662153); down sv (2.44949, 2.135779, 1.732051, 1.0, 0.662153)
+      invariant set [(0, 1), (0, 4), (1, 3), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 9); up sv (2.561553, 1.561553, 1.0); down sv (2.561553, 2.236068, 1.561553, 1.0)
+      invariant set [(0, 1), (0, 4), (1, 3), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.135779, 2.135779, 0.662153, 0.662153); down sv (2.44949, 2.135779, 1.732051, 1.0, 0.662153)
+      invariant set [(0, 1), (0, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 9); up sv (2.0, 1.0, 1.0, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(0, 2), (0, 3), (1, 2), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (1.847759, 1.847759, 0.765367, 0.765367); down sv (2.175328, 1.847759, 1.414214, 1.126033, 0.765367)
+      invariant set [(0, 2), (0, 3), (1, 3), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (1.847759, 1.847759, 0.765367, 0.765367); down sv (2.175328, 1.847759, 1.414214, 1.126033, 0.765367)
+      invariant set [(0, 2), (0, 3), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.414214, 1.414214, 1.0, 1.0); down sv (1.732051, 1.414214, 1.414214, 1.0, 1.0)
+      invariant set [(0, 2), (0, 3), (2, 3)]: ranks(up,down,lept,nu) (3, 3, 3, 9); up sv (2.0, 1.0, 1.0); down sv (1.732051, 1.732051, 1.732051)
+      invariant set [(0, 2), (1, 2), (2, 4), (1, 3), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.135779, 2.135779, 0.662153, 0.662153); down sv (2.44949, 2.135779, 1.732051, 1.0, 0.662153)
+      invariant set [(0, 2), (1, 2), (2, 4), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.170086, 1.481194, 1.0, 0.311108); down sv (2.170086, 2.0, 1.481194, 1.0, 0.311108)
+      invariant set [(0, 2), (1, 2), (2, 4), (2, 3)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.0, 2.0); down sv (2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 2), (1, 3), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 9); up sv (2.0, 1.0, 1.0, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(0, 2), (1, 3), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (1.847759, 1.847759, 0.765367, 0.765367); down sv (2.175328, 1.847759, 1.414214, 1.126033, 0.765367)
+      invariant set [(0, 2), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.414214, 1.414214, 1.0, 1.0); down sv (1.732051, 1.414214, 1.414214, 1.0, 1.0)
+      invariant set [(0, 3), (1, 2), (2, 4), (1, 3), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.135779, 2.135779, 0.662153, 0.662153); down sv (2.44949, 2.135779, 1.732051, 1.0, 0.662153)
+      invariant set [(0, 3), (1, 2), (2, 4), (1, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 9); up sv (2.0, 1.0, 1.0, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(0, 3), (1, 2), (2, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (1.847759, 1.847759, 0.765367, 0.765367); down sv (2.175328, 1.847759, 1.414214, 1.126033, 0.765367)
+      invariant set [(0, 3), (1, 3), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.170086, 1.481194, 1.0, 0.311108); down sv (2.170086, 2.0, 1.481194, 1.0, 0.311108)
+      invariant set [(0, 3), (1, 3), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.0, 2.0); down sv (2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 3), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.414214, 1.414214, 1.0, 1.0); down sv (1.732051, 1.414214, 1.414214, 1.0, 1.0)
+      invariant set [(1, 2), (2, 4), (1, 3), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 9); up sv (2.561553, 1.561553, 1.0); down sv (2.561553, 2.236068, 1.561553, 1.0)
+      invariant set [(1, 2), (2, 4), (1, 3), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (3, 4, 4, 9); up sv (2.561553, 1.561553, 1.0); down sv (2.561553, 2.236068, 1.561553, 1.0)
+      invariant set [(1, 2), (2, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.170086, 1.481194, 1.0, 0.311108); down sv (2.170086, 2.0, 1.481194, 1.0, 0.311108)
+      invariant set [(1, 3), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.170086, 1.481194, 1.0, 0.311108); down sv (2.170086, 2.0, 1.481194, 1.0, 0.311108)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 2), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.685544, 1.749118, 1.27133, 0.334904); down sv (2.864323, 2.075941, 1.778864, 1.414214, 0.567246)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 3), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.685544, 1.749118, 1.27133, 0.334904); down sv (2.864323, 2.075941, 1.778864, 1.414214, 0.567246)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.342923, 1.813607, 1.0, 0.470683); down sv (2.588738, 1.732051, 1.732051, 1.414214, 0.546295)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.342923, 1.813607, 1.0, 0.470683); down sv (2.588738, 1.732051, 1.732051, 1.414214, 0.546295)
+      invariant set [(0, 1), (0, 4), (0, 2), (1, 2), (2, 4), (1, 3), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.855773, 2.17741, 1.0, 0.321637); down sv (3.072548, 2.511968, 1.499822, 1.414214, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 2), (1, 2), (2, 4), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.0, 1.0, 1.0, 1.0); down sv (3.0, 2.44949, 1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 2), (1, 2), (2, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.685544, 1.749118, 1.27133, 0.334904); down sv (2.864323, 2.075941, 1.778864, 1.414214, 0.567246)
+      invariant set [(0, 1), (0, 4), (0, 2), (1, 3), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.641186, 1.775713, 1.0, 0.723742, 0.589216); down sv (2.765949, 2.277509, 1.659122, 1.187348, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 2), (1, 3), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.44949, 2.44949); down sv (2.828427, 2.44949, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (0, 2), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.21432, 1.675131, 1.0, 1.0, 0.539189); down sv (2.345955, 2.065037, 1.556691, 1.414214, 0.899351)
+      invariant set [(0, 1), (0, 4), (0, 3), (1, 2), (2, 4), (1, 3), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.855773, 2.17741, 1.0, 0.321637); down sv (3.072548, 2.511968, 1.499822, 1.414214, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 3), (1, 2), (2, 4), (1, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.641186, 1.775713, 1.0, 0.723742, 0.589216); down sv (2.765949, 2.277509, 1.659122, 1.187348, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 3), (1, 2), (2, 4), (2, 3)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.44949, 2.44949); down sv (2.828427, 2.44949, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (0, 3), (1, 3), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.0, 1.0, 1.0, 1.0); down sv (3.0, 2.44949, 1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 3), (1, 3), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.685544, 1.749118, 1.27133, 0.334904); down sv (2.864323, 2.075941, 1.778864, 1.414214, 0.567246)
+      invariant set [(0, 1), (0, 4), (0, 3), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.21432, 1.675131, 1.0, 1.0, 0.539189); down sv (2.345955, 2.065037, 1.556691, 1.414214, 0.899351)
+      invariant set [(0, 1), (0, 4), (1, 2), (2, 4), (1, 3), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 10); up sv (3.0, 2.0, 1.0); down sv (3.220603, 2.151213, 1.732051, 1.732051)
+      invariant set [(0, 1), (0, 4), (1, 2), (2, 4), (1, 3), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.855773, 2.17741, 1.0, 0.321637); down sv (3.072548, 2.511968, 1.499822, 1.414214, 1.0)
+      invariant set [(0, 1), (0, 4), (1, 2), (2, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.641186, 1.775713, 1.0, 0.723742, 0.589216); down sv (2.765949, 2.277509, 1.659122, 1.187348, 1.0)
+      invariant set [(0, 1), (0, 4), (1, 3), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.641186, 1.775713, 1.0, 0.723742, 0.589216); down sv (2.765949, 2.277509, 1.659122, 1.187348, 1.0)
+      invariant set [(0, 2), (0, 3), (1, 2), (2, 4), (1, 3), (3, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.44949, 2.44949); down sv (2.828427, 2.44949, 1.414214, 1.414214)
+      invariant set [(0, 2), (0, 3), (1, 2), (2, 4), (1, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.21432, 1.675131, 1.0, 1.0, 0.539189); down sv (2.345955, 2.065037, 1.556691, 1.414214, 0.899351)
+      invariant set [(0, 2), (0, 3), (1, 2), (2, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.342923, 1.813607, 1.0, 0.470683); down sv (2.588738, 1.732051, 1.732051, 1.414214, 0.546295)
+      invariant set [(0, 2), (0, 3), (1, 3), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.21432, 1.675131, 1.0, 1.0, 0.539189); down sv (2.345955, 2.065037, 1.556691, 1.414214, 0.899351)
+      invariant set [(0, 2), (0, 3), (1, 3), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.342923, 1.813607, 1.0, 0.470683); down sv (2.588738, 1.732051, 1.732051, 1.414214, 0.546295)
+      invariant set [(0, 2), (0, 3), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 9); up sv (2.0, 1.0, 1.0, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(0, 2), (1, 2), (2, 4), (1, 3), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.641186, 1.775713, 1.0, 0.723742, 0.589216); down sv (2.765949, 2.277509, 1.659122, 1.187348, 1.0)
+      invariant set [(0, 2), (1, 2), (2, 4), (1, 3), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.685544, 1.749118, 1.27133, 0.334904); down sv (2.864323, 2.075941, 1.778864, 1.414214, 0.567246)
+      invariant set [(0, 2), (1, 2), (2, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.342923, 1.813607, 1.0, 0.470683); down sv (2.588738, 1.732051, 1.732051, 1.414214, 0.546295)
+      invariant set [(0, 2), (1, 3), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.21432, 1.675131, 1.0, 1.0, 0.539189); down sv (2.345955, 2.065037, 1.556691, 1.414214, 0.899351)
+      invariant set [(0, 3), (1, 2), (2, 4), (1, 3), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.641186, 1.775713, 1.0, 0.723742, 0.589216); down sv (2.765949, 2.277509, 1.659122, 1.187348, 1.0)
+      invariant set [(0, 3), (1, 2), (2, 4), (1, 3), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.685544, 1.749118, 1.27133, 0.334904); down sv (2.864323, 2.075941, 1.778864, 1.414214, 0.567246)
+      invariant set [(0, 3), (1, 2), (2, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.21432, 1.675131, 1.0, 1.0, 0.539189); down sv (2.345955, 2.065037, 1.556691, 1.414214, 0.899351)
+      invariant set [(0, 3), (1, 3), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.342923, 1.813607, 1.0, 0.470683); down sv (2.588738, 1.732051, 1.732051, 1.414214, 0.546295)
+      invariant set [(1, 2), (2, 4), (1, 3), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.0, 1.0, 1.0, 1.0); down sv (3.0, 2.44949, 1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 2), (2, 4), (1, 3), (3, 4)]: ranks(up,down,lept,nu) (3, 5, 5, 9); up sv (3.236068, 2.0, 1.236068); down sv (3.464102, 2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 2), (2, 4), (1, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.08613, 1.514137, 1.0, 1.0, 0.428007); down sv (3.214026, 2.361431, 1.414214, 1.414214, 1.045793)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 2), (2, 4), (2, 3)]: ranks(up,down,lept,nu) (3, 4, 4, 10); up sv (3.0, 2.0, 1.0); down sv (3.220603, 2.151213, 1.732051, 1.732051)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 3), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.08613, 1.514137, 1.0, 1.0, 0.428007); down sv (3.214026, 2.361431, 1.414214, 1.414214, 1.045793)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 3), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (3, 4, 4, 10); up sv (3.0, 2.0, 1.0); down sv (3.220603, 2.151213, 1.732051, 1.732051)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.561553, 1.561553, 1.0, 1.0, 1.0); down sv (2.775169, 1.732051, 1.732051, 1.732051, 1.13949)
+      invariant set [(0, 1), (0, 4), (0, 2), (1, 2), (2, 4), (1, 3), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.323404, 1.681331, 1.0, 1.0, 0.357926); down sv (3.52483, 2.236068, 1.732051, 1.604859, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 2), (1, 2), (2, 4), (1, 3), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (3, 5, 5, 9); up sv (3.236068, 2.0, 1.236068); down sv (3.464102, 2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (0, 2), (1, 2), (2, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.08613, 1.514137, 1.0, 1.0, 0.428007); down sv (3.214026, 2.361431, 1.414214, 1.414214, 1.045793)
+      invariant set [(0, 1), (0, 4), (0, 2), (1, 3), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.855773, 2.17741, 1.0, 0.321637); down sv (3.072548, 2.511968, 1.499822, 1.414214, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 3), (1, 2), (2, 4), (1, 3), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.323404, 1.681331, 1.0, 1.0, 0.357926); down sv (3.52483, 2.236068, 1.732051, 1.604859, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 3), (1, 2), (2, 4), (1, 3), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (3, 5, 5, 9); up sv (3.236068, 2.0, 1.236068); down sv (3.464102, 2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (0, 3), (1, 2), (2, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.855773, 2.17741, 1.0, 0.321637); down sv (3.072548, 2.511968, 1.499822, 1.414214, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 3), (1, 3), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.08613, 1.514137, 1.0, 1.0, 0.428007); down sv (3.214026, 2.361431, 1.414214, 1.414214, 1.045793)
+      invariant set [(0, 1), (0, 4), (1, 2), (2, 4), (1, 3), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.323404, 1.681331, 1.0, 1.0, 0.357926); down sv (3.52483, 2.236068, 1.732051, 1.604859, 1.0)
+      invariant set [(0, 2), (0, 3), (1, 2), (2, 4), (1, 3), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.855773, 2.17741, 1.0, 0.321637); down sv (3.072548, 2.511968, 1.499822, 1.414214, 1.0)
+      invariant set [(0, 2), (0, 3), (1, 2), (2, 4), (1, 3), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (3, 4, 4, 10); up sv (3.0, 2.0, 1.0); down sv (3.220603, 2.151213, 1.732051, 1.732051)
+      invariant set [(0, 2), (0, 3), (1, 2), (2, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.561553, 1.561553, 1.0, 1.0, 1.0); down sv (2.775169, 1.732051, 1.732051, 1.732051, 1.13949)
+      invariant set [(0, 2), (0, 3), (1, 3), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.561553, 1.561553, 1.0, 1.0, 1.0); down sv (2.775169, 1.732051, 1.732051, 1.732051, 1.13949)
+      invariant set [(0, 2), (1, 2), (2, 4), (1, 3), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.08613, 1.514137, 1.0, 1.0, 0.428007); down sv (3.214026, 2.361431, 1.414214, 1.414214, 1.045793)
+      invariant set [(0, 3), (1, 2), (2, 4), (1, 3), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.08613, 1.514137, 1.0, 1.0, 0.428007); down sv (3.214026, 2.361431, 1.414214, 1.414214, 1.045793)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 2), (2, 4), (1, 3), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.645751, 1.645751, 1.0, 1.0); down sv (3.872983, 2.236068, 1.732051, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 2), (2, 4), (1, 3), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.645751, 1.645751, 1.0, 1.0); down sv (3.872983, 2.236068, 1.732051, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 2), (2, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.323404, 1.681331, 1.0, 1.0, 0.357926); down sv (3.52483, 2.236068, 1.732051, 1.604859, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 3), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.323404, 1.681331, 1.0, 1.0, 0.357926); down sv (3.52483, 2.236068, 1.732051, 1.604859, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 2), (1, 2), (2, 4), (1, 3), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.645751, 1.645751, 1.0, 1.0); down sv (3.872983, 2.236068, 1.732051, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (0, 3), (1, 2), (2, 4), (1, 3), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.645751, 1.645751, 1.0, 1.0); down sv (3.872983, 2.236068, 1.732051, 1.414214, 1.414214)
+      invariant set [(0, 2), (0, 3), (1, 2), (2, 4), (1, 3), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.323404, 1.681331, 1.0, 1.0, 0.357926); down sv (3.52483, 2.236068, 1.732051, 1.604859, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 2), (2, 4), (1, 3), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (4.0, 1.0, 1.0, 1.0, 1.0); down sv (4.242641, 1.732051, 1.732051, 1.732051, 1.732051)
+   pentagon reflection a->-a: group order 2; orbits of links: [[(0, 1), (0, 4)], [(0, 2), (0, 3)], [(1, 2), (3, 4)], [(1, 3), (2, 4)], [(1, 4)], [(2, 3)]]
+      invariant set [(0, 1), (0, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (1.414214, 1.414214); down sv (1.414214, 1.414214, 1.414214)
+      invariant set [(0, 2), (0, 3)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (1.414214, 1.414214); down sv (1.414214, 1.414214, 1.414214)
+      invariant set [(1, 2), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 8); up sv (1.0, 1.0, 1.0, 1.0); down sv (1.414214, 1.0, 1.0, 1.0, 1.0)
+      invariant set [(1, 3), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 8); up sv (1.0, 1.0, 1.0, 1.0); down sv (1.414214, 1.0, 1.0, 1.0, 1.0)
+      invariant set [(1, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 6); up sv (1.0, 1.0); down sv (1.0, 1.0, 1.0)
+      invariant set [(2, 3)]: ranks(up,down,lept,nu) (2, 3, 3, 6); up sv (1.0, 1.0); down sv (1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.0, 2.0); down sv (2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (1, 2), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (1.732051, 1.732051, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(0, 1), (0, 4), (1, 3), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (1.732051, 1.732051, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(0, 1), (0, 4), (1, 4)]: ranks(up,down,lept,nu) (3, 3, 3, 9); up sv (2.0, 1.0, 1.0); down sv (1.732051, 1.732051, 1.732051)
+      invariant set [(0, 1), (0, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.414214, 1.414214, 1.0, 1.0); down sv (1.732051, 1.414214, 1.414214, 1.0, 1.0)
+      invariant set [(0, 2), (0, 3), (1, 2), (3, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (1.732051, 1.732051, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(0, 2), (0, 3), (1, 3), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (1.732051, 1.732051, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(0, 2), (0, 3), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.414214, 1.414214, 1.0, 1.0); down sv (1.732051, 1.414214, 1.414214, 1.0, 1.0)
+      invariant set [(0, 2), (0, 3), (2, 3)]: ranks(up,down,lept,nu) (3, 3, 3, 9); up sv (2.0, 1.0, 1.0); down sv (1.732051, 1.732051, 1.732051)
+      invariant set [(1, 2), (3, 4), (1, 3), (2, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (2.0, 2.0); down sv (2.0, 2.0, 2.0)
+      invariant set [(1, 2), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.618034, 1.618034, 0.618034, 0.618034); down sv (1.732051, 1.618034, 1.618034, 0.618034, 0.618034)
+      invariant set [(1, 2), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.618034, 1.618034, 0.618034, 0.618034); down sv (1.732051, 1.618034, 1.618034, 0.618034, 0.618034)
+      invariant set [(1, 3), (2, 4), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.618034, 1.618034, 0.618034, 0.618034); down sv (1.732051, 1.618034, 1.618034, 0.618034, 0.618034)
+      invariant set [(1, 3), (2, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 9); up sv (1.618034, 1.618034, 0.618034, 0.618034); down sv (1.732051, 1.618034, 1.618034, 0.618034, 0.618034)
+      invariant set [(1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 8); up sv (1.0, 1.0, 1.0, 1.0); down sv (1.414214, 1.0, 1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 2), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.561553, 1.561553, 1.0, 1.0, 1.0); down sv (2.775169, 1.732051, 1.732051, 1.732051, 1.13949)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 3), (2, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.561553, 1.561553, 1.0, 1.0, 1.0); down sv (2.775169, 1.732051, 1.732051, 1.732051, 1.13949)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.342923, 1.813607, 1.0, 0.470683); down sv (2.588738, 1.732051, 1.732051, 1.414214, 0.546295)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.342923, 1.813607, 1.0, 0.470683); down sv (2.588738, 1.732051, 1.732051, 1.414214, 0.546295)
+      invariant set [(0, 1), (0, 4), (1, 2), (3, 4), (1, 3), (2, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.44949, 2.44949); down sv (2.828427, 2.44949, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (1, 2), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.302776, 1.618034, 1.302776, 0.618034); down sv (2.436274, 2.074313, 1.592922, 1.235786, 0.835)
+      invariant set [(0, 1), (0, 4), (1, 2), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.0, 1.618034, 1.618034, 0.618034, 0.618034); down sv (2.236068, 1.902113, 1.902113, 1.175571, 1.175571)
+      invariant set [(0, 1), (0, 4), (1, 3), (2, 4), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.302776, 1.618034, 1.302776, 0.618034); down sv (2.436274, 2.074313, 1.592922, 1.235786, 0.835)
+      invariant set [(0, 1), (0, 4), (1, 3), (2, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.0, 1.618034, 1.618034, 0.618034, 0.618034); down sv (2.236068, 1.902113, 1.902113, 1.175571, 1.175571)
+      invariant set [(0, 1), (0, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 9); up sv (2.0, 1.0, 1.0, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(0, 2), (0, 3), (1, 2), (3, 4), (1, 3), (2, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.44949, 2.44949); down sv (2.828427, 2.44949, 1.414214, 1.414214)
+      invariant set [(0, 2), (0, 3), (1, 2), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.0, 1.618034, 1.618034, 0.618034, 0.618034); down sv (2.236068, 1.902113, 1.902113, 1.175571, 1.175571)
+      invariant set [(0, 2), (0, 3), (1, 2), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.302776, 1.618034, 1.302776, 0.618034); down sv (2.436274, 2.074313, 1.592922, 1.235786, 0.835)
+      invariant set [(0, 2), (0, 3), (1, 3), (2, 4), (1, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.0, 1.618034, 1.618034, 0.618034, 0.618034); down sv (2.236068, 1.902113, 1.902113, 1.175571, 1.175571)
+      invariant set [(0, 2), (0, 3), (1, 3), (2, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.302776, 1.618034, 1.302776, 0.618034); down sv (2.436274, 2.074313, 1.592922, 1.235786, 0.835)
+      invariant set [(0, 2), (0, 3), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 9); up sv (2.0, 1.0, 1.0, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(1, 2), (3, 4), (1, 3), (2, 4), (1, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 9); up sv (2.561553, 1.561553, 1.0); down sv (2.561553, 2.236068, 1.561553, 1.0)
+      invariant set [(1, 2), (3, 4), (1, 3), (2, 4), (2, 3)]: ranks(up,down,lept,nu) (3, 4, 4, 9); up sv (2.561553, 1.561553, 1.0); down sv (2.561553, 2.236068, 1.561553, 1.0)
+      invariant set [(1, 2), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (2.0, 2.0); down sv (2.0, 2.0, 2.0)
+      invariant set [(1, 3), (2, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (2, 3, 3, 7); up sv (2.0, 2.0); down sv (2.0, 2.0, 2.0)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 2), (3, 4), (1, 3), (2, 4)]: ranks(up,down,lept,nu) (3, 5, 5, 9); up sv (3.236068, 2.0, 1.236068); down sv (3.464102, 2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 2), (3, 4), (1, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.935432, 1.618034, 1.472834, 0.618034, 0.462598); down sv (3.133708, 2.148961, 1.810899, 1.543362, 0.948956)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 2), (3, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.935432, 1.618034, 1.472834, 0.618034, 0.462598); down sv (3.133708, 2.148961, 1.810899, 1.543362, 0.948956)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 3), (2, 4), (1, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.935432, 1.618034, 1.472834, 0.618034, 0.462598); down sv (3.133708, 2.148961, 1.810899, 1.543362, 0.948956)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 3), (2, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.935432, 1.618034, 1.472834, 0.618034, 0.462598); down sv (3.133708, 2.148961, 1.810899, 1.543362, 0.948956)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.561553, 1.561553, 1.0, 1.0, 1.0); down sv (2.775169, 1.732051, 1.732051, 1.732051, 1.13949)
+      invariant set [(0, 1), (0, 4), (1, 2), (3, 4), (1, 3), (2, 4), (1, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 10); up sv (3.0, 2.0, 1.0); down sv (3.220603, 2.151213, 1.732051, 1.732051)
+      invariant set [(0, 1), (0, 4), (1, 2), (3, 4), (1, 3), (2, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.855773, 2.17741, 1.0, 0.321637); down sv (3.072548, 2.511968, 1.499822, 1.414214, 1.0)
+      invariant set [(0, 1), (0, 4), (1, 2), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.481194, 2.0, 1.170086, 0.688892); down sv (2.689994, 2.288246, 1.662508, 1.414214, 0.874032)
+      invariant set [(0, 1), (0, 4), (1, 3), (2, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.481194, 2.0, 1.170086, 0.688892); down sv (2.689994, 2.288246, 1.662508, 1.414214, 0.874032)
+      invariant set [(0, 2), (0, 3), (1, 2), (3, 4), (1, 3), (2, 4), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.855773, 2.17741, 1.0, 0.321637); down sv (3.072548, 2.511968, 1.499822, 1.414214, 1.0)
+      invariant set [(0, 2), (0, 3), (1, 2), (3, 4), (1, 3), (2, 4), (2, 3)]: ranks(up,down,lept,nu) (3, 4, 4, 10); up sv (3.0, 2.0, 1.0); down sv (3.220603, 2.151213, 1.732051, 1.732051)
+      invariant set [(0, 2), (0, 3), (1, 2), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.481194, 2.0, 1.170086, 0.688892); down sv (2.689994, 2.288246, 1.662508, 1.414214, 0.874032)
+      invariant set [(0, 2), (0, 3), (1, 3), (2, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (2.481194, 2.0, 1.170086, 0.688892); down sv (2.689994, 2.288246, 1.662508, 1.414214, 0.874032)
+      invariant set [(1, 2), (3, 4), (1, 3), (2, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.0, 1.0, 1.0, 1.0); down sv (3.0, 2.44949, 1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 2), (3, 4), (1, 3), (2, 4), (1, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.645751, 1.645751, 1.0, 1.0); down sv (3.872983, 2.236068, 1.732051, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 2), (3, 4), (1, 3), (2, 4), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.645751, 1.645751, 1.0, 1.0); down sv (3.872983, 2.236068, 1.732051, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 2), (3, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (3, 5, 5, 9); up sv (3.236068, 2.0, 1.236068); down sv (3.464102, 2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 3), (2, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (3, 5, 5, 9); up sv (3.236068, 2.0, 1.236068); down sv (3.464102, 2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 4), (1, 2), (3, 4), (1, 3), (2, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.323404, 1.681331, 1.0, 1.0, 0.357926); down sv (3.52483, 2.236068, 1.732051, 1.604859, 1.0)
+      invariant set [(0, 2), (0, 3), (1, 2), (3, 4), (1, 3), (2, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.323404, 1.681331, 1.0, 1.0, 0.357926); down sv (3.52483, 2.236068, 1.732051, 1.604859, 1.0)
+      invariant set [(0, 1), (0, 4), (0, 2), (0, 3), (1, 2), (3, 4), (1, 3), (2, 4), (1, 4), (2, 3)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (4.0, 1.0, 1.0, 1.0, 1.0); down sv (4.242641, 1.732051, 1.732051, 1.732051, 1.732051)
+   D5 (tick + reflection): group order 10; orbits of links: [[(0, 1), (0, 4), (1, 2), (2, 3), (3, 4)], [(0, 2), (0, 3), (1, 3), (1, 4), (2, 4)]]
+      invariant set [(0, 1), (0, 4), (1, 2), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.0, 1.618034, 1.618034, 0.618034, 0.618034); down sv (2.236068, 1.902113, 1.902113, 1.175571, 1.175571)
+      invariant set [(0, 2), (0, 3), (1, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (2.0, 1.618034, 1.618034, 0.618034, 0.618034); down sv (2.236068, 1.902113, 1.902113, 1.175571, 1.175571)
+      invariant set [(0, 1), (0, 4), (1, 2), (2, 3), (3, 4), (0, 2), (0, 3), (1, 3), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (4.0, 1.0, 1.0, 1.0, 1.0); down sv (4.242641, 1.732051, 1.732051, 1.732051, 1.732051)
+   (0 1 2) and (1 2)  [full S3 on the triple]: group order 6; orbits of links: [[(0, 1), (0, 2), (1, 2)], [(0, 3), (1, 3), (2, 3)], [(0, 4), (1, 4), (2, 4)], [(3, 4)]]
+      invariant set [(0, 1), (0, 2), (1, 2)]: ranks(up,down,lept,nu) (3, 3, 3, 9); up sv (2.0, 1.0, 1.0); down sv (1.732051, 1.732051, 1.732051)
+      invariant set [(0, 3), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (1.732051, 1.732051); down sv (2.0, 1.732051, 1.0, 1.0)
+      invariant set [(0, 4), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (1.732051, 1.732051); down sv (2.0, 1.732051, 1.0, 1.0)
+      invariant set [(3, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 6); up sv (1.0, 1.0); down sv (1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.0, 1.0, 1.0, 1.0); down sv (3.0, 2.44949, 1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 2), (1, 2), (0, 4), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.0, 1.0, 1.0, 1.0); down sv (3.0, 2.44949, 1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 2), (1, 2), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 9); up sv (2.0, 1.0, 1.0, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(0, 3), (1, 3), (2, 3), (0, 4), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.44949, 2.44949); down sv (2.828427, 2.44949, 1.414214, 1.414214)
+      invariant set [(0, 3), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.0, 2.0); down sv (2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 4), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.0, 2.0); down sv (2.44949, 1.414214, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3), (0, 4), (1, 4), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.645751, 1.645751, 1.0, 1.0); down sv (3.872983, 2.236068, 1.732051, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.08613, 1.514137, 1.0, 1.0, 0.428007); down sv (3.214026, 2.361431, 1.414214, 1.414214, 1.045793)
+      invariant set [(0, 1), (0, 2), (1, 2), (0, 4), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (3.08613, 1.514137, 1.0, 1.0, 0.428007); down sv (3.214026, 2.361431, 1.414214, 1.414214, 1.045793)
+      invariant set [(0, 3), (1, 3), (2, 3), (0, 4), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 10); up sv (3.0, 2.0, 1.0); down sv (3.220603, 2.151213, 1.732051, 1.732051)
+      invariant set [(0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3), (0, 4), (1, 4), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (4.0, 1.0, 1.0, 1.0, 1.0); down sv (4.242641, 1.732051, 1.732051, 1.732051, 1.732051)
+   (0 1 2) and (3 4): group order 6; orbits of links: [[(0, 1), (0, 2), (1, 2)], [(0, 3), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4)], [(3, 4)]]
+      invariant set [(0, 1), (0, 2), (1, 2)]: ranks(up,down,lept,nu) (3, 3, 3, 9); up sv (2.0, 1.0, 1.0); down sv (1.732051, 1.732051, 1.732051)
+      invariant set [(0, 3), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4)]: ranks(up,down,lept,nu) (2, 4, 4, 8); up sv (2.44949, 2.44949); down sv (2.828427, 2.44949, 1.414214, 1.414214)
+      invariant set [(3, 4)]: ranks(up,down,lept,nu) (2, 3, 3, 6); up sv (1.0, 1.0); down sv (1.0, 1.0, 1.0)
+      invariant set [(0, 1), (0, 2), (1, 2), (0, 3), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4)]: ranks(up,down,lept,nu) (4, 5, 5, 10); up sv (3.645751, 1.645751, 1.0, 1.0); down sv (3.872983, 2.236068, 1.732051, 1.414214, 1.414214)
+      invariant set [(0, 1), (0, 2), (1, 2), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 9); up sv (2.0, 1.0, 1.0, 1.0, 1.0); down sv (2.0, 1.732051, 1.732051, 1.0, 1.0)
+      invariant set [(0, 3), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (3, 4, 4, 10); up sv (3.0, 2.0, 1.0); down sv (3.220603, 2.151213, 1.732051, 1.732051)
+      invariant set [(0, 1), (0, 2), (1, 2), (0, 3), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]: ranks(up,down,lept,nu) (5, 5, 5, 10); up sv (4.0, 1.0, 1.0, 1.0, 1.0); down sv (4.242641, 1.732051, 1.732051, 1.732051, 1.732051)
+
+  ring (E7 clock of three) acts as a permutation of the 5 places on the mass terms: check that the up rule is covariant under every S5 place permutation (labels still: turning S5 commutes with the still labels): the rule 'Higgs on the pair {p,q}' is symmetric, so every link set maps to its image: true by the rule of section 2.
+
+time 1796368382 done

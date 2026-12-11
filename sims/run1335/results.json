@@ -1,0 +1,618 @@
+{
+ "a": {
+  "cubic_period2": {
+   "places": 8,
+   "links": 32,
+   "R1_each_link_minus": {
+    "V": 8,
+    "E": 32,
+    "C": 4,
+    "loops": 28,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "R2_each_link_plus": {
+    "V": 8,
+    "E": 32,
+    "C": 4,
+    "loops": 28,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "R3_reversal_minus": {
+    "V": 64,
+    "E": 512,
+    "C": 4,
+    "loops": 452,
+    "odd_fund": 336,
+    "class_nonzero": true
+   },
+   "R4_eight_nots_a_place": {
+    "V": 8,
+    "E": 32,
+    "C": 4,
+    "loops": 28,
+    "odd_fund": 0,
+    "class_nonzero": false
+   }
+  },
+  "cubic_period3": {
+   "places": 27,
+   "links": 108,
+   "R1_each_link_minus": {
+    "V": 27,
+    "E": 108,
+    "C": 1,
+    "loops": 82,
+    "odd_fund": 52,
+    "class_nonzero": true
+   },
+   "R2_each_link_plus": {
+    "V": 27,
+    "E": 108,
+    "C": 1,
+    "loops": 82,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "R3_reversal_minus": {
+    "V": 216,
+    "E": 1728,
+    "C": 1,
+    "loops": 1513,
+    "odd_fund": 858,
+    "class_nonzero": true
+   },
+   "R4_eight_nots_a_place": {
+    "V": 27,
+    "E": 108,
+    "C": 1,
+    "loops": 82,
+    "odd_fund": 0,
+    "class_nonzero": false
+   }
+  },
+  "cubic_period4": {
+   "places": 64,
+   "links": 256,
+   "R1_each_link_minus": {
+    "V": 64,
+    "E": 256,
+    "C": 4,
+    "loops": 196,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "R2_each_link_plus": {
+    "V": 64,
+    "E": 256,
+    "C": 4,
+    "loops": 196,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "R3_reversal_minus": {
+    "V": 512,
+    "E": 4096,
+    "C": 4,
+    "loops": 3588,
+    "odd_fund": 2688,
+    "class_nonzero": true
+   },
+   "R4_eight_nots_a_place": {
+    "V": 64,
+    "E": 256,
+    "C": 4,
+    "loops": 196,
+    "odd_fund": 0,
+    "class_nonzero": false
+   }
+  },
+  "cubic_period5": {
+   "places": 125,
+   "links": 500,
+   "R1_each_link_minus": {
+    "V": 125,
+    "E": 500,
+    "C": 1,
+    "loops": 376,
+    "odd_fund": 148,
+    "class_nonzero": true
+   },
+   "R2_each_link_plus": {
+    "V": 125,
+    "E": 500,
+    "C": 1,
+    "loops": 376,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "R3_reversal_minus": {
+    "V": 1000,
+    "E": 8000,
+    "C": 1,
+    "loops": 7001,
+    "odd_fund": 3714,
+    "class_nonzero": true
+   },
+   "R4_eight_nots_a_place": {
+    "V": 125,
+    "E": 500,
+    "C": 1,
+    "loops": 376,
+    "odd_fund": 0,
+    "class_nonzero": false
+   }
+  },
+  "bcc_period4": {
+   "places": 16,
+   "links": 64,
+   "R1_each_link_minus": {
+    "V": 16,
+    "E": 64,
+    "C": 1,
+    "loops": 49,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "R2_each_link_plus": {
+    "V": 16,
+    "E": 64,
+    "C": 1,
+    "loops": 49,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "R3_reversal_minus": {
+    "V": 128,
+    "E": 1024,
+    "C": 1,
+    "loops": 897,
+    "odd_fund": 672,
+    "class_nonzero": true
+   },
+   "R4_eight_nots_a_place": {
+    "V": 16,
+    "E": 64,
+    "C": 1,
+    "loops": 49,
+    "odd_fund": 0,
+    "class_nonzero": false
+   }
+  },
+  "bcc_period6": {
+   "places": 54,
+   "links": 216,
+   "R1_each_link_minus": {
+    "V": 54,
+    "E": 216,
+    "C": 1,
+    "loops": 163,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "R2_each_link_plus": {
+    "V": 54,
+    "E": 216,
+    "C": 1,
+    "loops": 163,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "R3_reversal_minus": {
+    "V": 432,
+    "E": 3456,
+    "C": 1,
+    "loops": 3025,
+    "odd_fund": 1980,
+    "class_nonzero": true
+   },
+   "R4_eight_nots_a_place": {
+    "V": 54,
+    "E": 216,
+    "C": 1,
+    "loops": 163,
+    "odd_fund": 0,
+    "class_nonzero": false
+   }
+  },
+  "bcc_period8": {
+   "places": 128,
+   "links": 512,
+   "R1_each_link_minus": {
+    "V": 128,
+    "E": 512,
+    "C": 1,
+    "loops": 385,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "R2_each_link_plus": {
+    "V": 128,
+    "E": 512,
+    "C": 1,
+    "loops": 385,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "R3_reversal_minus": {
+    "V": 1024,
+    "E": 8192,
+    "C": 1,
+    "loops": 7169,
+    "odd_fund": 4296,
+    "class_nonzero": true
+   },
+   "R4_eight_nots_a_place": {
+    "V": 128,
+    "E": 512,
+    "C": 1,
+    "loops": 385,
+    "odd_fund": 0,
+    "class_nonzero": false
+   }
+  }
+ },
+ "b": {
+  "ring_of_NOTs": {
+   "2": {
+    "V": 2,
+    "E": 2,
+    "C": 1,
+    "loops": 1,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "3": {
+    "V": 3,
+    "E": 3,
+    "C": 1,
+    "loops": 1,
+    "odd_fund": 1,
+    "class_nonzero": true
+   },
+   "4": {
+    "V": 4,
+    "E": 4,
+    "C": 1,
+    "loops": 1,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "5": {
+    "V": 5,
+    "E": 5,
+    "C": 1,
+    "loops": 1,
+    "odd_fund": 1,
+    "class_nonzero": true
+   },
+   "6": {
+    "V": 6,
+    "E": 6,
+    "C": 1,
+    "loops": 1,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "7": {
+    "V": 7,
+    "E": 7,
+    "C": 1,
+    "loops": 1,
+    "odd_fund": 1,
+    "class_nonzero": true
+   },
+   "8": {
+    "V": 8,
+    "E": 8,
+    "C": 1,
+    "loops": 1,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "9": {
+    "V": 9,
+    "E": 9,
+    "C": 1,
+    "loops": 1,
+    "odd_fund": 1,
+    "class_nonzero": true
+   },
+   "10": {
+    "V": 10,
+    "E": 10,
+    "C": 1,
+    "loops": 1,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "11": {
+    "V": 11,
+    "E": 11,
+    "C": 1,
+    "loops": 1,
+    "odd_fund": 1,
+    "class_nonzero": true
+   },
+   "12": {
+    "V": 12,
+    "E": 12,
+    "C": 1,
+    "loops": 1,
+    "odd_fund": 0,
+    "class_nonzero": false
+   }
+  },
+  "two_slit_wires": {
+   "dark": {
+    "holonomy": {
+     "V": 6,
+     "E": 10,
+     "C": 1,
+     "loops": 5,
+     "odd_fund": 3,
+     "class_nonzero": true
+    },
+    "per_wire": [
+     {
+      "wire": "S0",
+      "loop": "odd",
+      "coefficient_in_count": 0
+     },
+     {
+      "wire": "S1",
+      "loop": "odd",
+      "coefficient_in_count": 0
+     },
+     {
+      "wire": "S2",
+      "loop": "odd",
+      "coefficient_in_count": 0
+     },
+     {
+      "wire": "V0",
+      "loop": "even",
+      "coefficient_in_count": 2
+     },
+     {
+      "wire": "V1",
+      "loop": "even",
+      "coefficient_in_count": 2
+     }
+    ],
+    "odd_iff_coefficient_zero": true
+   },
+   "bright": {
+    "holonomy": {
+     "V": 6,
+     "E": 10,
+     "C": 1,
+     "loops": 5,
+     "odd_fund": 2,
+     "class_nonzero": true
+    },
+    "per_wire": [
+     {
+      "wire": "S0",
+      "loop": "even",
+      "coefficient_in_count": 2
+     },
+     {
+      "wire": "S1",
+      "loop": "even",
+      "coefficient_in_count": 2
+     },
+     {
+      "wire": "S2",
+      "loop": "even",
+      "coefficient_in_count": 2
+     },
+     {
+      "wire": "V0",
+      "loop": "odd",
+      "coefficient_in_count": 0
+     },
+     {
+      "wire": "V1",
+      "loop": "odd",
+      "coefficient_in_count": 0
+     }
+    ],
+    "odd_iff_coefficient_zero": true
+   }
+  },
+  "gate_nets_NOR_wires_minus": {
+   "W-a1_T8": {
+    "V": 511,
+    "E": 1020,
+    "C": 1,
+    "loops": 510,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "W-a2_T8": {
+    "V": 511,
+    "E": 1020,
+    "C": 1,
+    "loops": 510,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "W-a3_T8": {
+    "V": 511,
+    "E": 1020,
+    "C": 1,
+    "loops": 510,
+    "odd_fund": 340,
+    "class_nonzero": true
+   },
+   "W-a4_T8": {
+    "V": 511,
+    "E": 1020,
+    "C": 1,
+    "loops": 510,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "W-b_carry_consecutive_T9": {
+    "V": 92,
+    "E": 182,
+    "C": 1,
+    "loops": 91,
+    "odd_fund": 10,
+    "class_nonzero": true
+   },
+   "W-b_fresh_consecutive_T9": {
+    "V": 179,
+    "E": 351,
+    "C": 1,
+    "loops": 173,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "W-b_carry_halves_T9": {
+    "V": 92,
+    "E": 182,
+    "C": 1,
+    "loops": 91,
+    "odd_fund": 38,
+    "class_nonzero": true
+   },
+   "W-b_fresh_halves_T9": {
+    "V": 179,
+    "E": 351,
+    "C": 1,
+    "loops": 173,
+    "odd_fund": 0,
+    "class_nonzero": false
+   },
+   "W-b_carry_fold_T9": {
+    "V": 92,
+    "E": 182,
+    "C": 1,
+    "loops": 91,
+    "odd_fund": 30,
+    "class_nonzero": true
+   },
+   "W-b_fresh_fold_T9": {
+    "V": 179,
+    "E": 351,
+    "C": 1,
+    "loops": 173,
+    "odd_fund": 0,
+    "class_nonzero": false
+   }
+  },
+  "fourier": {
+   "NOR": {
+    "const": 0.5,
+    "first_a": -0.5,
+    "first_b": -0.5,
+    "product": -0.5
+   },
+   "NAND": {
+    "const": -0.5,
+    "first_a": -0.5,
+    "first_b": -0.5,
+    "product": 0.5
+   }
+  }
+ },
+ "c": {
+  "ring12_stretch_edge_flips": {
+   "V": 12,
+   "E": 12,
+   "C": 1,
+   "loops": 1,
+   "odd_fund": 0,
+   "class_nonzero": false,
+   "by_crossings_and_sign": {
+    "cross=2,sign=even": 1
+   }
+  },
+  "ring12_one_seam": {
+   "V": 12,
+   "E": 12,
+   "C": 1,
+   "loops": 1,
+   "odd_fund": 1,
+   "class_nonzero": true,
+   "by_crossings_and_sign": {
+    "cross=1,sign=odd": 1
+   }
+  },
+  "torus4^3_slab_x<2_edge_flips": {
+   "V": 64,
+   "E": 192,
+   "C": 1,
+   "loops": 129,
+   "odd_fund": 0,
+   "class_nonzero": false,
+   "by_crossings_and_sign": {
+    "cross=0,sign=even": 66,
+    "cross=2,sign=even": 63
+   }
+  },
+  "torus4^3_ball_one_place_edge_flips": {
+   "V": 64,
+   "E": 192,
+   "C": 1,
+   "loops": 129,
+   "odd_fund": 0,
+   "class_nonzero": false,
+   "by_crossings_and_sign": {
+    "cross=0,sign=even": 72,
+    "cross=2,sign=even": 57
+   }
+  },
+  "torus4^3_block_2x2x2_edge_flips": {
+   "V": 64,
+   "E": 192,
+   "C": 1,
+   "loops": 129,
+   "odd_fund": 0,
+   "class_nonzero": false,
+   "by_crossings_and_sign": {
+    "cross=0,sign=even": 30,
+    "cross=2,sign=even": 99
+   }
+  },
+  "torus4^3_one_seam_plane": {
+   "V": 64,
+   "E": 192,
+   "C": 1,
+   "loops": 129,
+   "odd_fund": 16,
+   "class_nonzero": true,
+   "by_crossings_and_sign": {
+    "cross=0,sign=even": 81,
+    "cross=1,sign=odd": 16,
+    "cross=2,sign=even": 32
+   }
+  },
+  "bcc6_R1_slab_edge_flips": {
+   "V": 54,
+   "E": 216,
+   "C": 1,
+   "loops": 163,
+   "odd_fund": 0,
+   "class_nonzero": false,
+   "by_crossings_and_sign": {
+    "cross=0,sign=even": 46,
+    "cross=2,sign=even": 117
+   }
+  },
+  "bcc6_R1_no_horizon": {
+   "V": 54,
+   "E": 216,
+   "C": 1,
+   "loops": 163,
+   "odd_fund": 0,
+   "class_nonzero": false,
+   "by_crossings_and_sign": {
+    "cross=0,sign=even": 163
+   }
+  }
+ }
+}

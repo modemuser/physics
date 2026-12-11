@@ -1,0 +1,1030 @@
+{
+ "candidates": [
+  {
+   "pair": false,
+   "even": false,
+   "n_linear": 6,
+   "n_flat": 2,
+   "speeds_mean": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "iso_spread": 8.213032106041407e-05,
+   "six_at_c": true,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "A(k)"
+  },
+  {
+   "pair": true,
+   "even": true,
+   "n_linear": 2,
+   "n_flat": [
+    6,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "speeds_mean": [
+    0.5,
+    0.5
+   ],
+   "iso_spread": 6.944408159625937e-09,
+   "six_at_c": false,
+   "inv": [
+    1,
+    "True"
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    1,
+    "True"
+   ],
+   "name": "A(-k) [probe]"
+  },
+  {
+   "pair": true,
+   "even": true,
+   "n_linear": 6,
+   "n_flat": 2,
+   "speeds_mean": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "iso_spread": 1.8518770406039664e-08,
+   "six_at_c": true,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "ord021 s+1"
+  },
+  {
+   "pair": false,
+   "even": false,
+   "n_linear": 2,
+   "n_flat": [
+    6,
+    2,
+    2,
+    2,
+    2,
+    6,
+    2,
+    2
+   ],
+   "speeds_mean": [
+    0.5,
+    0.5
+   ],
+   "iso_spread": 8.213032102194484e-05,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "ord021 s-1"
+  },
+  {
+   "pair": true,
+   "even": true,
+   "n_linear": 6,
+   "n_flat": 2,
+   "speeds_mean": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "iso_spread": 2.083344408099208e-08,
+   "six_at_c": true,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "ord102 s+1"
+  },
+  {
+   "pair": false,
+   "even": false,
+   "n_linear": 2,
+   "n_flat": [
+    6,
+    6,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "speeds_mean": [
+    0.5,
+    0.5
+   ],
+   "iso_spread": 8.213032115528263e-05,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "ord102 s-1"
+  },
+  {
+   "pair": false,
+   "even": false,
+   "n_linear": 6,
+   "n_flat": 2,
+   "speeds_mean": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "iso_spread": 8.213032124904096e-05,
+   "six_at_c": true,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "ord120 s+1"
+  },
+  {
+   "pair": true,
+   "even": true,
+   "n_linear": 2,
+   "n_flat": [
+    6,
+    6,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "speeds_mean": [
+    0.5,
+    0.5
+   ],
+   "iso_spread": 6.9444899275517e-09,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "ord120 s-1"
+  },
+  {
+   "pair": false,
+   "even": false,
+   "n_linear": 6,
+   "n_flat": 2,
+   "speeds_mean": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "iso_spread": 8.21303234310733e-05,
+   "six_at_c": true,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "ord201 s+1"
+  },
+  {
+   "pair": true,
+   "even": true,
+   "n_linear": 2,
+   "n_flat": [
+    6,
+    2,
+    2,
+    2,
+    2,
+    6,
+    2,
+    2
+   ],
+   "speeds_mean": [
+    0.5,
+    0.5
+   ],
+   "iso_spread": 6.9441316030705025e-09,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "ord201 s-1"
+  },
+  {
+   "pair": true,
+   "even": true,
+   "n_linear": 6,
+   "n_flat": 2,
+   "speeds_mean": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "iso_spread": 2.777803043141347e-08,
+   "six_at_c": true,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    1,
+    "True"
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    1,
+    "True"
+   ],
+   "Tanti": [
+    1,
+    "True"
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "A(-k)^T=A(-k)^-1 [V*]"
+  },
+  {
+   "pair": false,
+   "even": false,
+   "n_linear": 2,
+   "n_flat": 6,
+   "speeds_mean": [
+    0.5,
+    0.5
+   ],
+   "iso_spread": 8.213032128118192e-05,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    1,
+    "True"
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "A(k)^T=A(k)^-1"
+  },
+  {
+   "pair": true,
+   "even": false,
+   "n_linear": [
+    6,
+    6,
+    2,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "n_flat": 2,
+   "speeds_mean": null,
+   "iso_spread": null,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "R-type ord012 s+1"
+  },
+  {
+   "pair": false,
+   "even": false,
+   "n_linear": 6,
+   "n_flat": 2,
+   "speeds_mean": [
+    0.3922,
+    0.3922,
+    0.3922,
+    0.3922,
+    0.5,
+    0.5
+   ],
+   "iso_spread": 0.2165579041651473,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "R-type ord012 s-1"
+  },
+  {
+   "pair": false,
+   "even": false,
+   "n_linear": [
+    6,
+    6,
+    2,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "n_flat": 2,
+   "speeds_mean": null,
+   "iso_spread": null,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "R-type ord021 s+1"
+  },
+  {
+   "pair": true,
+   "even": false,
+   "n_linear": 6,
+   "n_flat": 2,
+   "speeds_mean": [
+    0.3921,
+    0.3921,
+    0.3921,
+    0.3921,
+    0.5,
+    0.5
+   ],
+   "iso_spread": 0.21647612640258906,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "R-type ord021 s-1"
+  },
+  {
+   "pair": false,
+   "even": false,
+   "n_linear": [
+    6,
+    6,
+    2,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "n_flat": [
+    2,
+    2,
+    6,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "speeds_mean": null,
+   "iso_spread": null,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "R-type ord102 s+1"
+  },
+  {
+   "pair": true,
+   "even": false,
+   "n_linear": 6,
+   "n_flat": 2,
+   "speeds_mean": [
+    0.3921,
+    0.3921,
+    0.3921,
+    0.3921,
+    0.5,
+    0.5
+   ],
+   "iso_spread": 0.21652241007422124,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "R-type ord102 s-1"
+  },
+  {
+   "pair": true,
+   "even": false,
+   "n_linear": [
+    6,
+    6,
+    2,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "n_flat": 2,
+   "speeds_mean": null,
+   "iso_spread": null,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "R-type ord120 s+1"
+  },
+  {
+   "pair": false,
+   "even": false,
+   "n_linear": 6,
+   "n_flat": 2,
+   "speeds_mean": [
+    0.3922,
+    0.3922,
+    0.3922,
+    0.3922,
+    0.5,
+    0.5
+   ],
+   "iso_spread": 0.21654528503937515,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "R-type ord120 s-1"
+  },
+  {
+   "pair": true,
+   "even": false,
+   "n_linear": [
+    6,
+    6,
+    2,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "n_flat": 2,
+   "speeds_mean": null,
+   "iso_spread": null,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "R-type ord201 s+1"
+  },
+  {
+   "pair": false,
+   "even": false,
+   "n_linear": 6,
+   "n_flat": 2,
+   "speeds_mean": [
+    0.3922,
+    0.3922,
+    0.3922,
+    0.3922,
+    0.5,
+    0.5
+   ],
+   "iso_spread": 0.2164990054878475,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "R-type ord201 s-1"
+  },
+  {
+   "pair": false,
+   "even": false,
+   "n_linear": [
+    6,
+    6,
+    2,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "n_flat": 2,
+   "speeds_mean": null,
+   "iso_spread": null,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "R-type ord210 s+1"
+  },
+  {
+   "pair": true,
+   "even": false,
+   "n_linear": 6,
+   "n_flat": 2,
+   "speeds_mean": [
+    0.3922,
+    0.3922,
+    0.3922,
+    0.3922,
+    0.5,
+    0.5
+   ],
+   "iso_spread": 0.21646350877570064,
+   "six_at_c": false,
+   "inv": [
+    0,
+    false
+   ],
+   "invT": [
+    0,
+    false
+   ],
+   "T1": [
+    0,
+    false
+   ],
+   "T2": [
+    0,
+    false
+   ],
+   "Tanti": [
+    0,
+    false
+   ],
+   "real": [
+    0,
+    false
+   ],
+   "name": "R-type ord210 s-1"
+  }
+ ]
+}

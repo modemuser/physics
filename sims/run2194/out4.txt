@@ -1,0 +1,31 @@
+# A4 L=80 qc=0.8 shape=ws:24:2.4 f(0)=0.999955 D=0.1: nq=4385 dim=17540 N=42 (0s)
+== A4 L=80 qc=0.8 shape=ws:24:2.4 D=0.1 rv=0.85 g_s=0.66670 g_v=0.56669 herm=4.6e-15 t=178s levels=90 unfinished=8
+   1s1/2   Ec=-0.082474 sp=5.7e-05 r= 13.3 L2=  0.02 J2=  0.75 cum   2  gap above +0.01541
+   1p3/2   Ec=-0.066995 sp=1.1e-04 r= 16.4 L2=  2.02 J2=  3.71 cum   6  gap above +0.00238
+   1p1/2   Ec=-0.064454 sp=1.4e-04 r= 15.9 L2=  1.95 J2=  0.74 cum   8  gap above +0.01419
+   1d5/2   Ec=-0.050058 sp=2.3e-04 r= 18.6 L2=  5.95 J2=  8.57 cum  14  gap above +0.00569
+   1d3/2   Ec=-0.044205 sp=1.9e-04 r= 17.9 L2=  5.76 J2=  3.63 cum  18  gap above +0.00333
+   2s1/2   Ec=-0.040575 sp=3.1e-04 r= 15.7 L2=  0.06 J2=  0.77 cum  20  gap above +0.00763
+   1f7/2   Ec=-0.032647 sp=3.4e-04 r= 20.6 L2= 11.75 J2= 15.26 cum  28  gap above +0.00963
+   1f5/2   Ec=-0.022593 sp=4.5e-04 r= 19.8 L2= 11.35 J2=  8.36 cum  34  gap above +0.00235
+   2p3/2   Ec=-0.019898 sp=3.0e-04 r= 18.7 L2=  2.14 J2=  3.72 cum  38  gap above +0.00295
+   2p1/2   Ec=-0.016477 sp=4.9e-04 r= 18.8 L2=  1.91 J2=  0.76 cum  40  gap above +0.00052
+   1g9/2   Ec=-0.015612 sp=3.4e-04 r= 22.5 L2= 19.39 J2= 23.75 cum  50  gap above +0.01228
+   2d5/2   Ec=-0.003020 sp=3.7e-04 r= 24.3 L2=  6.63 J2=  8.94 cum  56  gap above   --
+   mean centroid spacing 0.00722; gaps > 1.5 x mean (cum: gap/mean): 2 (2.1), 8 (2.0), 50 (1.7)
+   ranked gaps (cum: gap/mean): 2 (2.1), 8 (2.0), 50 (1.7), 28 (1.3), 20 (1.1), 14 (0.8)
+   shell centroids N: 0:-0.08247, 1:-0.06615, 2:-0.04653, 3:-0.02546 | hw: 0->1:0.01633, 1->2:0.01962, 2->3:0.02106
+   spin-orbit Delta_l = E(j=l-1/2) - E(j=l+1/2): p:+0.00254 (0.134 hw) /(2l+1)=+0.000847, d:+0.00585 (0.308 hw) /(2l+1)=+0.001171, f:+0.01005 (0.529 hw) /(2l+1)=+0.001436
+== A4 L=80 qc=0.8 shape=ws:24:2.4 D=0.1 rv=0.9 g_s=1.00005 g_v=0.90004 herm=3.7e-15 t=210s levels=90 unfinished=12
+   1s1/2   Ec=-0.079616 sp=5.8e-05 r= 13.9 L2=  0.01 J2=  0.75 cum   2  gap above +0.01735
+   1p3/2   Ec=-0.062191 sp=1.1e-04 r= 17.2 L2=  2.02 J2=  3.72 cum   6  gap above +0.00433
+   1p1/2   Ec=-0.057703 sp=1.5e-04 r= 16.5 L2=  1.95 J2=  0.74 cum   8  gap above +0.01371
+   1d5/2   Ec=-0.043794 sp=2.1e-04 r= 19.7 L2=  5.96 J2=  8.59 cum  14  gap above +0.00995
+   1d3/2   Ec=-0.033688 sp=2.0e-04 r= 18.8 L2=  5.78 J2=  3.64 cum  18  gap above +0.00245
+   2s1/2   Ec=-0.030937 sp=3.0e-04 r= 16.8 L2=  0.07 J2=  0.77 cum  20  gap above +0.00498
+   1f7/2   Ec=-0.025688 sp=3.0e-04 r= 21.9 L2= 11.78 J2= 15.32 cum  28  gap above   --
+   mean centroid spacing 0.00899; gaps > 1.5 x mean (cum: gap/mean): 2 (1.9), 8 (1.5)
+   ranked gaps (cum: gap/mean): 2 (1.9), 8 (1.5), 14 (1.1), 20 (0.6), 6 (0.5), 18 (0.3)
+   shell centroids N: 0:-0.07962, 1:-0.06069, 2:-0.03828 | hw: 0->1:0.01892, 1->2:0.02241
+   spin-orbit Delta_l = E(j=l-1/2) - E(j=l+1/2): p:+0.00449 (0.217 hw) /(2l+1)=+0.001496, d:+0.01011 (0.489 hw) /(2l+1)=+0.002021
+BATCH4 DONE

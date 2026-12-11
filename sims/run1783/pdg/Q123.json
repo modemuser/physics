@@ -1,0 +1,117 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-12-02 04:00:14 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/Q123",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "Q123",
+  "description": "Light Quarks (u, d, s)",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "Q123UM",
+        "description": "u-QUARK MASS",
+        "pdg_values": [
+          {
+            "value": 2.16,
+            "error_positive": 0.07,
+            "error_negative": 0.07,
+            "value_text": "2.16+-0.07",
+            "unit": "MeV",
+            "confidence_level": 90.0,
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "Q123DM",
+        "description": "d-QUARK MASS",
+        "pdg_values": [
+          {
+            "value": 4.7,
+            "error_positive": 0.07,
+            "error_negative": 0.07,
+            "value_text": "4.70+-0.07",
+            "unit": "MeV",
+            "confidence_level": 90.0,
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "Q123MR4",
+        "description": "mbar = (mass(u)+mass(d))/2",
+        "pdg_values": [
+          {
+            "value": 3.49,
+            "error_positive": 0.07,
+            "error_negative": 0.07,
+            "value_text": "3.49+-0.07",
+            "unit": "MeV",
+            "confidence_level": 90.0,
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "Q123MR0",
+        "description": "mass(u)/mass(d) MASS RATIO",
+        "pdg_values": [
+          {
+            "value": 0.462,
+            "error_positive": 0.02,
+            "error_negative": 0.02,
+            "value_text": "0.462+-0.020",
+            "confidence_level": 90.0,
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "Q123SM",
+        "description": "s-QUARK MASS",
+        "pdg_values": [
+          {
+            "value": 92.9,
+            "error_positive": 0.7,
+            "error_negative": 0.7,
+            "value_text": "92.9+-0.7",
+            "unit": "MeV",
+            "confidence_level": 90.0,
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "Q123MR1",
+        "description": "mass(s)/mass(d) MASS RATIO",
+        "pdg_values": [
+          {
+            "value_text": "17 -- 22",
+            "is_limit": true,
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "Q123MR5",
+        "description": "mass(s)/mbar MASS RATIO",
+        "pdg_values": [
+          {
+            "value": 27.33,
+            "error_positive": 0.18,
+            "error_negative": 0.14,
+            "value_text": "27.33+0.18-0.14",
+            "confidence_level": 90.0,
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "Q123MR3",
+        "description": "Q MASS RATIO"
+      }
+    ]
+  }
+}

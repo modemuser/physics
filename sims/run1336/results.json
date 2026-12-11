@@ -1,0 +1,662 @@
+{
+ "classes": {
+  "ring n=3 q=4": {
+   "minus per turning back (the rule)": [
+    18,
+    48
+   ],
+   "minus per link (every step)": [
+    16,
+    48
+   ],
+   "minus per transmission (-U)": [
+    22,
+    48
+   ],
+   "all plus": [
+    0,
+    48
+   ],
+   "rule vs minus-per-link: odd of tot": [
+    22,
+    48
+   ],
+   "bipartite places": false
+  },
+  "ring n=4 q=4": {
+   "minus per turning back (the rule)": [
+    22,
+    64
+   ],
+   "minus per link (every step)": [
+    0,
+    64
+   ],
+   "minus per transmission (-U)": [
+    22,
+    64
+   ],
+   "all plus": [
+    0,
+    64
+   ],
+   "rule vs minus-per-link: odd of tot": [
+    22,
+    64
+   ],
+   "bipartite places": true
+  },
+  "ring n=5 q=4": {
+   "minus per turning back (the rule)": [
+    30,
+    80
+   ],
+   "minus per link (every step)": [
+    16,
+    80
+   ],
+   "minus per transmission (-U)": [
+    30,
+    80
+   ],
+   "all plus": [
+    0,
+    80
+   ],
+   "rule vs minus-per-link: odd of tot": [
+    30,
+    80
+   ],
+   "bipartite places": false
+  },
+  "ring n=5 q=8": {
+   "minus per turning back (the rule)": [
+    138,
+    320
+   ],
+   "minus per link (every step)": [
+    64,
+    320
+   ],
+   "minus per transmission (-U)": [
+    106,
+    320
+   ],
+   "all plus": [
+    0,
+    320
+   ],
+   "rule vs minus-per-link: odd of tot": [
+    106,
+    320
+   ],
+   "bipartite places": false
+  },
+  "torus 2x2 q=4": {
+   "minus per turning back (the rule)": [
+    22,
+    64
+   ],
+   "minus per link (every step)": [
+    0,
+    64
+   ],
+   "minus per transmission (-U)": [
+    22,
+    64
+   ],
+   "all plus": [
+    0,
+    64
+   ],
+   "rule vs minus-per-link: odd of tot": [
+    22,
+    64
+   ],
+   "bipartite places": true
+  },
+  "torus 3x3 q=4": {
+   "minus per turning back (the rule)": [
+    62,
+    144
+   ],
+   "minus per link (every step)": [
+    36,
+    144
+   ],
+   "minus per transmission (-U)": [
+    62,
+    144
+   ],
+   "all plus": [
+    0,
+    144
+   ],
+   "rule vs minus-per-link: odd of tot": [
+    62,
+    144
+   ],
+   "bipartite places": false
+  },
+  "torus 4x4 q=4": {
+   "minus per turning back (the rule)": [
+    102,
+    256
+   ],
+   "minus per link (every step)": [
+    0,
+    256
+   ],
+   "minus per transmission (-U)": [
+    102,
+    256
+   ],
+   "all plus": [
+    0,
+    256
+   ],
+   "rule vs minus-per-link: odd of tot": [
+    102,
+    256
+   ],
+   "bipartite places": true
+  },
+  "bcc P=2 q=8": {
+   "minus per turning back (the rule)": [
+    144,
+    512
+   ],
+   "minus per link (every step)": [
+    0,
+    512
+   ],
+   "minus per transmission (-U)": [
+    144,
+    512
+   ],
+   "all plus": [
+    0,
+    512
+   ],
+   "rule vs minus-per-link: odd of tot": [
+    144,
+    512
+   ],
+   "bipartite places": true
+  },
+  "bcc P=3 q=8": {
+   "minus per turning back (the rule)": [
+    762,
+    1728
+   ],
+   "minus per link (every step)": [
+    344,
+    1728
+   ],
+   "minus per transmission (-U)": [
+    788,
+    1728
+   ],
+   "all plus": [
+    0,
+    1728
+   ],
+   "rule vs minus-per-link: odd of tot": [
+    788,
+    1728
+   ],
+   "bipartite places": false
+  }
+ },
+ "gauge": {
+  "ring n=3 q=4": {
+   "DUD amplitudes equal diag, off-diag by D[b]D[a] (all checked)": true,
+   "nonzero diag returns": 24,
+   "offdiag entries that change sign": 44
+  },
+  "torus 3x3 q=4": {
+   "DUD amplitudes equal diag, off-diag by D[b]D[a] (all checked)": true,
+   "nonzero diag returns": 30,
+   "offdiag entries that change sign": 390
+  },
+  "torus 2x2 q=4": {
+   "DUD amplitudes equal diag, off-diag by D[b]D[a] (all checked)": true,
+   "nonzero diag returns": 18,
+   "offdiag entries that change sign": 61
+  },
+  "bcc P=2 q=8": {
+   "DUD amplitudes equal diag, off-diag by D[b]D[a] (all checked)": true,
+   "nonzero diag returns": 18,
+   "offdiag entries that change sign": 78
+  }
+ },
+ "lap": {
+  "ring n=3 q=4": {
+   "plain": {
+    "W=1": {
+     "3": {
+      "amplitude": "1/2",
+      "by_reversals(unsigned weight sums)": {
+       "0": "1/2"
+      }
+     },
+     "5": {
+      "amplitude": "0",
+      "by_reversals(unsigned weight sums)": {
+       "0": "1/2",
+       "1": "1",
+       "2": "1/2"
+      }
+     },
+     "7": {
+      "amplitude": "0",
+      "by_reversals(unsigned weight sums)": {
+       "0": "15/16",
+       "1": "5/2",
+       "2": "5/2",
+       "3": "5/4",
+       "4": "5/16"
+      }
+     },
+     "9": {
+      "amplitude": "0",
+      "by_reversals(unsigned weight sums)": {
+       "0": "59/32",
+       "1": "99/16",
+       "2": "279/32",
+       "3": "55/8",
+       "4": "105/32",
+       "5": "15/16",
+       "6": "5/32"
+      }
+     }
+    }
+   },
+   "seam": {
+    "W=1": {
+     "3": {
+      "amplitude": "-1/2",
+      "by_reversals(unsigned weight sums)": {
+       "0": "1/2"
+      }
+     },
+     "5": {
+      "amplitude": "0",
+      "by_reversals(unsigned weight sums)": {
+       "0": "1/2",
+       "1": "1",
+       "2": "1/2"
+      }
+     },
+     "7": {
+      "amplitude": "0",
+      "by_reversals(unsigned weight sums)": {
+       "0": "15/16",
+       "1": "5/2",
+       "2": "5/2",
+       "3": "5/4",
+       "4": "5/16"
+      }
+     },
+     "9": {
+      "amplitude": "0",
+      "by_reversals(unsigned weight sums)": {
+       "0": "59/32",
+       "1": "99/16",
+       "2": "279/32",
+       "3": "55/8",
+       "4": "105/32",
+       "5": "15/16",
+       "6": "5/32"
+      }
+     }
+    }
+   }
+  },
+  "ring n=4 q=4": {
+   "plain": {
+    "W=1": {
+     "4": {
+      "amplitude": "1/2",
+      "by_reversals(unsigned weight sums)": {
+       "0": "1/2"
+      }
+     },
+     "6": {
+      "amplitude": "0",
+      "by_reversals(unsigned weight sums)": {
+       "0": "5/8",
+       "1": "5/4",
+       "2": "5/8"
+      }
+     },
+     "8": {
+      "amplitude": "0",
+      "by_reversals(unsigned weight sums)": {
+       "0": "39/32",
+       "1": "27/8",
+       "2": "57/16",
+       "3": "15/8",
+       "4": "15/32"
+      }
+     },
+     "10": {
+      "amplitude": "0",
+      "by_reversals(unsigned weight sums)": {
+       "0": "315/128",
+       "1": "553/64",
+       "2": "1645/128",
+       "3": "343/32",
+       "4": "693/128",
+       "5": "105/64",
+       "6": "35/128"
+      }
+     }
+    }
+   },
+   "seam": {
+    "W=1": {
+     "4": {
+      "amplitude": "-1/2",
+      "by_reversals(unsigned weight sums)": {
+       "0": "1/2"
+      }
+     },
+     "6": {
+      "amplitude": "0",
+      "by_reversals(unsigned weight sums)": {
+       "0": "5/8",
+       "1": "5/4",
+       "2": "5/8"
+      }
+     },
+     "8": {
+      "amplitude": "0",
+      "by_reversals(unsigned weight sums)": {
+       "0": "39/32",
+       "1": "27/8",
+       "2": "57/16",
+       "3": "15/8",
+       "4": "15/32"
+      }
+     },
+     "10": {
+      "amplitude": "0",
+      "by_reversals(unsigned weight sums)": {
+       "0": "315/128",
+       "1": "553/64",
+       "2": "1645/128",
+       "3": "343/32",
+       "4": "693/128",
+       "5": "105/64",
+       "6": "35/128"
+      }
+     }
+    }
+   }
+  },
+  "ring n=5 q=4": {
+   "plain": {
+    "W=1": {
+     "5": {
+      "amplitude": "1/2",
+      "by_reversals(unsigned weight sums)": {
+       "0": "1/2"
+      }
+     },
+     "7": {
+      "amplitude": "0",
+      "by_reversals(unsigned weight sums)": {
+       "0": "3/4",
+       "1": "3/2",
+       "2": "3/4"
+      }
+     },
+     "9": {
+      "amplitude": "0",
+      "by_reversals(unsigned weight sums)": {
+       "0": "49/32",
+       "1": "35/8",
+       "2": "77/16",
+       "3": "21/8",
+       "4": "21/32"
+      }
+     }
+    }
+   },
+   "seam": {
+    "W=1": {
+     "5": {
+      "amplitude": "-1/2",
+      "by_reversals(unsigned weight sums)": {
+       "0": "1/2"
+      }
+     },
+     "7": {
+      "amplitude": "0",
+      "by_reversals(unsigned weight sums)": {
+       "0": "3/4",
+       "1": "3/2",
+       "2": "3/4"
+      }
+     },
+     "9": {
+      "amplitude": "0",
+      "by_reversals(unsigned weight sums)": {
+       "0": "49/32",
+       "1": "35/8",
+       "2": "77/16",
+       "3": "21/8",
+       "4": "21/32"
+      }
+     }
+    }
+   }
+  }
+ },
+ "seam_literal": {
+  "ring n=3 q=4": {
+   "cut links": 2,
+   "first m where trace differs": 3,
+   "trace plain": [
+    "0",
+    "6",
+    "6",
+    "6",
+    "0",
+    "12",
+    "0",
+    "6",
+    "6",
+    "6"
+   ],
+   "trace seam": [
+    "0",
+    "6",
+    "-6",
+    "6",
+    "0",
+    "12",
+    "0",
+    "6",
+    "-6",
+    "6"
+   ]
+  },
+  "ring n=4 q=4": {
+   "cut links": 2,
+   "first m where trace differs": 4,
+   "trace plain": [
+    "0",
+    "8",
+    "0",
+    "16",
+    "0",
+    "8",
+    "0",
+    "16",
+    "0",
+    "8"
+   ],
+   "trace seam": [
+    "0",
+    "8",
+    "0",
+    "0",
+    "0",
+    "8",
+    "0",
+    "16",
+    "0",
+    "8"
+   ]
+  },
+  "torus 3x3 q=4": {
+   "cut links": 3,
+   "first m where trace differs": 3,
+   "trace plain": [
+    "0",
+    "9",
+    "9/2",
+    "81/4",
+    "45/8",
+    "441/16",
+    "-315/32",
+    "801/64",
+    "2061/128",
+    "5769/256"
+   ],
+   "trace seam": [
+    "0",
+    "9",
+    "0",
+    "81/4",
+    "0",
+    "81/16",
+    "0",
+    "2241/64",
+    "0",
+    "3249/256"
+   ]
+  },
+  "torus 4x4 q=4": {
+   "cut links": 4,
+   "first m where trace differs": 4,
+   "trace plain": [
+    "0",
+    "16",
+    "0",
+    "40",
+    "0",
+    "40",
+    "0",
+    "40",
+    "0",
+    "16"
+   ],
+   "trace seam": [
+    "0",
+    "16",
+    "0",
+    "36",
+    "0",
+    "28",
+    "0",
+    "17",
+    "0",
+    "51"
+   ]
+  }
+ },
+ "edge": {
+  "ring 12 q=4, S=places 0..5": {
+   "links cut (crossing the edge)": 4,
+   "outside->outside amplitudes identical (exact)": true,
+   "every amplitude = plain * D[b]D[a] (exact)": true,
+   "entries checked": 192
+  },
+  "torus 4x4 q=4, S=2x2 block": {
+   "links cut (crossing the edge)": 8,
+   "outside->outside amplitudes identical (exact)": true,
+   "every amplitude = plain * D[b]D[a] (exact)": true,
+   "entries checked": 880
+  },
+  "torus 4x4 q=4, S=one place": {
+   "links cut (crossing the edge)": 4,
+   "outside->outside amplitudes identical (exact)": true,
+   "every amplitude = plain * D[b]D[a] (exact)": true,
+   "entries checked": 880
+  },
+  "bcc P=3 q=8, S=one place": {
+   "links cut (crossing the edge)": 8,
+   "outside->outside amplitudes identical (exact)": true,
+   "every amplitude = plain * D[b]D[a] (exact)": true,
+   "entries checked": 3584
+  }
+ },
+ "every_link_twist": {
+  "ring n=3 q=4": {
+   "bipartite places": false,
+   "diagonal return amplitudes equal for all m<=7": false,
+   "m where a diagonal differs": [
+    3
+   ]
+  },
+  "ring n=4 q=4": {
+   "bipartite places": true,
+   "diagonal return amplitudes equal for all m<=7": true,
+   "m where a diagonal differs": [],
+   "off-diag amplitude = plain * (+1 same colour of heads, -1 different) exact": true
+  },
+  "ring n=5 q=4": {
+   "bipartite places": false,
+   "diagonal return amplitudes equal for all m<=7": false,
+   "m where a diagonal differs": [
+    5
+   ]
+  },
+  "ring n=5 q=8": {
+   "bipartite places": false,
+   "diagonal return amplitudes equal for all m<=7": false,
+   "m where a diagonal differs": [
+    5
+   ]
+  },
+  "torus 2x2 q=4": {
+   "bipartite places": true,
+   "diagonal return amplitudes equal for all m<=7": true,
+   "m where a diagonal differs": [],
+   "off-diag amplitude = plain * (+1 same colour of heads, -1 different) exact": true
+  },
+  "torus 3x3 q=4": {
+   "bipartite places": false,
+   "diagonal return amplitudes equal for all m<=7": false,
+   "m where a diagonal differs": [
+    3,
+    5,
+    7
+   ]
+  },
+  "torus 4x4 q=4": {
+   "bipartite places": true,
+   "diagonal return amplitudes equal for all m<=7": true,
+   "m where a diagonal differs": [],
+   "off-diag amplitude = plain * (+1 same colour of heads, -1 different) exact": true
+  },
+  "bcc P=2 q=8": {
+   "bipartite places": true,
+   "diagonal return amplitudes equal for all m<=7": true,
+   "m where a diagonal differs": [],
+   "off-diag amplitude = plain * (+1 same colour of heads, -1 different) exact": true
+  },
+  "bcc P=3 q=8": {
+   "bipartite places": false,
+   "diagonal return amplitudes equal for all m<=7": false,
+   "m where a diagonal differs": [
+    3,
+    5,
+    7
+   ]
+  }
+ }
+}

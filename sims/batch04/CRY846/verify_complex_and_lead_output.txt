@@ -1,0 +1,39 @@
+=== 1. Complex quark manifold & nearest-to-equal ===
+  Complex random starts solved: 104 / 150
+  Jacobian singular values at sol 0 (8x12): [4156.8433 3715.1742  986.8151  543.8682  302.449   197.9309  152.0014
+   58.2126] (rank 8 -> 4D nullspace = 2 rephasing + 2 family)
+  Minimum U found: 0.013708, J=+1, branches=(-++, -++)
+  Spreads: up=0.0445, down=0.0476, phase=0.0686 rad, g'_d=0.99656 (cos(2/3)=0.78589)
+  Electron (+++) roots on zd0: 6; neutrino roots on zu0: 6
+    e root sgn=+1, k3=0: s_d=0.8561, psi=+0.3850, Q=0.6666666667, ratio_err=[ 5.04929432e-13 -8.88178420e-16]
+    e root sgn=-1, k3=0: s_d=0.8561, psi=-0.0565, Q=0.6666666667, ratio_err=[3.95017352e-13 1.33226763e-15]
+  Across all 36 (6x6) root pairs at U_min: unique (s12, s23, s13) rounded to 4 decimals:
+    sin^2 = (np.float64(0.0), np.float64(0.9992), np.float64(0.0064))
+    sin^2 = (np.float64(0.0017), np.float64(0.9998), np.float64(0.0017))
+    sin^2 = (np.float64(0.0044), np.float64(0.0027), np.float64(0.0003))
+    sin^2 = (np.float64(0.007), np.float64(0.9973), np.float64(0.9934))
+    sin^2 = (np.float64(0.0113), np.float64(0.0002), np.float64(0.0006))
+    sin^2 = (np.float64(0.4242), np.float64(0.5822), np.float64(0.9969))
+    sin^2 = (np.float64(0.9126), np.float64(0.9402), np.float64(0.9959))
+    sin^2 = (np.float64(0.9541), np.float64(0.9469), np.float64(0.9891))
+    sin^2 = (np.float64(0.9969), np.float64(0.0), np.float64(0.002))
+    sin^2 = (np.float64(0.9975), np.float64(0.9999), np.float64(0.0037))
+    sin^2 = (np.float64(0.9997), np.float64(0.0011), np.float64(0.0))
+    sin^2 = (np.float64(0.9999), np.float64(0.999), np.float64(0.0004))
+
+=== 2. 12-for-12 shared complex leptons (all 6 psi roots for e) ===
+  k3=0 (100 starts): min chi2=218.42, PMNS=(s12=0.3099, s23=0.9933, s13=0.02206)
+  k3=1 (100 starts): min chi2=220.45, PMNS=(s12=0.3100, s23=0.9961, s13=0.02202)
+  k3=2 (100 starts): min chi2=218.91, PMNS=(s12=0.3099, s23=0.9940, s13=0.02205)
+
+=== 3. The h = p(1 + c F) lead and mechanism ablation ===
+  [full 1 + cF (6 params)] (300 starts): min chi2 = 2.704, x[:nc]=[-0.0115  0.2526], J=-1
+      sub-10 min: chi2=2.704, c=[-0.0115  0.2526], A_u^2=2.968, A_d^2=2.319, J=-1
+  [imag-only 1 + i k F (5 params, even |h|^2)] (200 starts): min chi2 = 64.086, x[:nc]=[0.2382], J=-1
+  [modulus-only |1 + cF| (6 params, real)] (200 starts): min chi2 = 354.613, x[:nc]=[0.0261 0.2381], J=-1
+  [phase-only exp(i arg(1 + cF)) (6 params)] (200 starts): min chi2 = 9055.721, x[:nc]=[-0.5332  0.2662], J=-1
+
+  Lead + electron (7 unknowns, 10 targets):
+    mass-ratios 1e-4 (unrestricted): min chi2=2.810, c=-0.0118+0.2531j, p=0.9423, J=-1, e_eigvals=[-0.0415  0.5963  2.4452]
+    SR 1e-5 branch +++: min chi2=52.358, c=+0.0030+0.2423j, p=0.8818, J=+1, e_eigvals=[0.0403 0.5802 2.3794]
+    SR 1e-5 branch -++: min chi2=2.810, c=-0.0118+0.2531j, p=0.9423, J=-1, e_eigvals=[-0.0415  0.5963  2.4452]

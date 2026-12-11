@@ -1,0 +1,199 @@
+RUN 1953: events cause events. AN EXPLORATION (a play-through; rules in lab_notes.md).  Exact integers.
+
+FACTS
+(F1) products of one root with the 240: {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}; the same for every root: True
+     product -1: the sum is a root: True; +1: the difference is a root: True; 0: the sum is no root: True
+     unordered pairs with product -1: 6720 (= 240 x 56 / 2); closed triples a + b + c = 0: 2240
+(F2) the tick as nine meetings in a row gives W on all 240: True; the ninth product is d = <L a, theta> = -<W a, theta>: True
+     products met along the word, all roots x nine nodes: {-2: 9, -1: 504, 0: 1134, 1: 504, 2: 9}
+(F3) marks [1, 2, 3, 4, 5, 6, 4, 2, 3]: sum 30, squares 120
+     theta's own dots along its ring, d_s (age s = 0..29): [1, 0, 0, 0, 0, -1, 1, 0, 0, -1, 1, -1, 1, 0, -1, 0, 1, -1, 1, -1, 0, 0, 1, -1, 0, 0, 0, 0, 1, -2]
+     number of dots 16, sum |d| = 17, sum d = -1 (= -f(theta) = -1); theta is of kind Qbar, class (14, 16)
+     -theta on theta's ring: False
+
+RULE SET 1 (joining only, parents stay)
+  1a (by kind), start {c, -c}, c = alpha_1 = (1, 0, 0, 0, 0, 0, 0, 0):
+    first event at tick 2; all 240 kinds present at tick None; distinct roots by tick: [2, 3, 5, 8, 12, 19, 29, 41, 50, 67, 95, 117, 119, 127, 129, 129]
+      tick  2: born 1: {'Q': 1}  first: (0, 1, 0, 1, 1, 1, 1, 1)
+      tick  3: born 2: {'L': 1, 'Qbar': 1}  first: (0, 0, 0, 0, 0, 0, 0, -1)
+      tick  4: born 2: {'dbar': 1, 'u^c': 1}  first: (0, 0, 0, 0, 0, 0, -1, -1)
+      tick  5: born 3: {'L': 1, 'Q': 1, 'gluon': 1}
+      tick  6: born 5: {'L': 1, 'X': 1, 'dbar': 1, 'u^c': 2}
+      tick  7: born 7: {'L': 1, 'Q': 1, 'Qbar': 1, 'W': 1, 'X': 1, 'ebar': 1, 'nu^c/singlet': 1}
+      tick  8: born 8: {'Q': 1, 'Qbar': 2, 'X': 1, 'dbar': 1, 'ebar': 1, 'nu^c/singlet': 1, 'u^c': 1}
+      tick  9: born 5: {'L': 2, 'dbar': 2, 'u^c': 1}
+      tick 10: born 8: {'L': 2, 'Q': 1, 'Qbar': 2, 'dbar': 2, 'gluon': 1}
+      tick 11: born 17: {'Q': 3, 'Qbar': 4, 'X': 1, 'dbar': 4, 'ebar': 1, 'nu^c/singlet': 2, 'u^c': 2}
+      tick 12: born 8: {'L': 2, 'Qbar': 1, 'X': 1, 'ebar': 1, 'nu^c/singlet': 1, 'u^c': 2}
+    count N by tick: [2, 3, 5, 10, 20, 39, 77, 155, 284, 456, 848, 1620, 2762, 3950] ...; events a tick late: pairs 1406, reader 28; N(t) - N(t-1) at t = 40..60 constant: False (1434 a tick)
+    omega_w late (ticks 31..60, exact): ['11991/26827', '13184/28259', '13663/29697', '13817/31125', '15161/32557', '16492/35423'] mean 0.454234
+  1b (by head), start {c, -c}, c = alpha_1 = (1, 0, 0, 0, 0, 0, 0, 0):
+    first event at tick 2; all 240 kinds present at tick None; distinct roots by tick: [2, 3, 5, 8, 12, 19, 29, 41, 50, 67, 95, 117, 119, 127, 129]
+    log10 N by tick: [0.3, 0.48, 0.7, 1.0, 1.41, 1.9, 2.52, 3.32, 4.44, 5.93, 8.57, 13.58, 23.04, 41.89, 79.15]
+    N passes 10^6 at tick 11; the last ratios ln N(t)/ln N(t-1): [1.585, 1.696, 1.818, 1.889]
+  1a (by kind), start {c, -c}, c = theta = (2, 3, 4, 6, 5, 4, 3, 2):
+    first event at tick 1; all 240 kinds present at tick None; distinct roots by tick: [3, 5, 7, 9, 11, 13, 16, 21, 29, 38, 44, 48, 53, 68, 77, 79]
+      tick  1: born 1: {'dbar': 1}  first: (2, 3, 4, 6, 5, 4, 3, 1)
+      tick  2: born 2: {'L': 1, 'Qbar': 1}  first: (0, 0, 0, 0, 0, 0, 0, -1)
+      tick  3: born 2: {'dbar': 1, 'u^c': 1}  first: (0, 0, 0, 0, 0, 0, -1, -1)
+      tick  4: born 2: {'L': 1, 'X': 1}  first: (0, 0, 0, 0, 0, -1, -1, -1)
+      tick  5: born 2: {'ebar': 1, 'u^c': 1}  first: (0, 0, 0, 0, -1, -1, -1, -1)
+      tick  6: born 2: {'X': 1, 'nu^c/singlet': 1}  first: (-1, -1, -1, -1, -1, -1, -1, -1)
+      tick  7: born 2: {'dbar': 1, 'ebar': 1}  first: (1, 2, 2, 4, 3, 2, 1, 0)
+      tick  8: born 2: {'L': 2}  first: (1, 2, 3, 4, 3, 2, 1, 1)
+      tick  9: born 4: {'u^c': 4}
+      tick 10: born 5: {'Qbar': 1, 'X': 1, 'ebar': 2, 'gluon': 1}
+      tick 11: born 3: {'L': 1, 'X': 1, 'dbar': 1}
+      tick 12: born 2: {'Qbar': 1, 'nu^c/singlet': 1}  first: (0, 1, 1, 2, 2, 2, 1, 1)
+    count N by tick: [3, 5, 9, 15, 23, 33, 46, 65, 95, 147, 213, 300, 409, 549] ...; events a tick late: pairs 960, reader 28; N(t) - N(t-1) at t = 40..60 constant: False (988 a tick)
+    omega_w late (ticks 31..60, exact): ['10325/23514', '10937/25477', '12709/29413', '13600/31381', '14071/32364', '14409/33346'] mean 0.430615
+  1b (by head), start {c, -c}, c = theta = (2, 3, 4, 6, 5, 4, 3, 2):
+    first event at tick 1; all 240 kinds present at tick None; distinct roots by tick: [3, 5, 7, 9, 11, 13, 16, 21, 29, 38, 44, 48, 53, 68, 77, 79]
+    log10 N by tick: [0.48, 0.7, 0.95, 1.23, 1.52, 1.81, 2.11, 2.51, 2.97, 4.05, 4.7, 5.31, 5.91, 6.52, 7.36, 8.46, 9.68, 10.86, 12.08, 13.39, 15.77, 18.51, 20.99, 23.43, 28.22, 32.46, 36.28, 39.93, 43.53, 47.13, 50.75, 54.44, 58.31, 62.29]
+    N passes 10^6 at tick 14; the last ratios ln N(t)/ln N(t-1): [1.077, 1.073, 1.071, 1.068]
+  1a (by kind), start {c, -c}, c = u2 = (1, 2, 2, 3, 2, 2, 1, 1):
+    first event at tick 1; all 240 kinds present at tick None; distinct roots by tick: [3, 5, 9, 15, 25, 40, 57, 75, 85, 92, 97, 101, 103, 105, 107, 108]
+      tick  1: born 1: {'Qbar': 1}  first: (1, 1, 2, 3, 3, 2, 2, 1)
+      tick  2: born 1: {'Qbar': 1}  first: (0, 0, 0, 0, 0, 0, 0, -1)
+      tick  3: born 2: {'dbar': 2}  first: (0, 0, 0, 0, 0, 0, -1, -1)
+      tick  4: born 2: {'L': 2}  first: (0, 0, 0, 0, 0, -1, -1, -1)
+      tick  5: born 4: {'L': 1, 'dbar': 1, 'u^c': 2}
+      tick  6: born 5: {'L': 1, 'X': 2, 'ebar': 1, 'u^c': 1}
+      tick  7: born 2: {'ebar': 1, 'u^c': 1}  first: (1, 2, 2, 4, 3, 2, 1, 0)
+      tick  8: born 1: {'dbar': 1}  first: (2, 2, 4, 5, 4, 3, 2, 1)
+    count N by tick: [3, 5, 11, 25, 58, 133, 284, 524, 864, 1305, 1842, 2455, 3134, 3854] ...; events a tick late: pairs 806, reader 22; N(t) - N(t-1) at t = 40..60 constant: True (828 a tick)
+    omega_w late (ticks 31..60, exact): ['10046/23637', '10373/24465', '10739/25293', '11449/26949', '116/271', '12941/30261'] mean 0.425611
+  1b (by head), start {c, -c}, c = u2 = (1, 2, 2, 3, 2, 2, 1, 1):
+    first event at tick 1; all 240 kinds present at tick None; distinct roots by tick: [3, 5, 9, 15, 25, 40, 57, 75, 85, 92, 97, 101, 103, 105, 107, 108]
+    log10 N by tick: [0.48, 0.7, 1.04, 1.48, 2.11, 2.96, 4.13, 5.66, 7.36, 9.15, 10.96, 12.76, 14.56, 16.36, 18.17, 19.98, 21.78, 23.59, 25.39, 27.2, 29.01, 30.81, 32.62, 34.42, 36.23, 38.04, 39.84, 41.65, 43.46, 45.26, 47.07, 48.87, 50.68, 52.49, 54.29, 56.1, 57.9, 59.71, 61.52]
+    N passes 10^6 at tick 9; the last ratios ln N(t)/ln N(t-1): [1.033, 1.032, 1.031, 1.03]
+
+RULE SET 2a (every dot emits a theta; nothing else): N(t) = N(t-1) + sum |d|
+  the factor per tick: largest root of x^30 - 1 = sum_s |d_s| x^(29-s): lambda = 1.420459016800; ln lambda = 0.3509800706; doubling time 1.974890 ticks; next root in size 1.127434
+  limiting share of chi with a dot omega_w = 0.420447774012; share at a dot of size two 1.124e-05; lambda - 1 = omega_w + that = 0.420459016800
+  against 19/40 = 0.475, 16/30 = 0.533333, 17/30 = 0.566667
+  start c = alpha_1: first dot in tick 2; N at ticks 0..24: [2, 2, 4, 8, 12, 18, 26, 36, 48, 68, 98, 138, 194, 274, 386, 546, 778, 1112, 1584, 2248, 3190, 4526, 6428, 9136, 12988]
+    distinct roots in the world: tick 30: 60, tick 300: 62 (kinds at 300: {'Q': 30, 'Qbar': 30, 'd^c': 1, 'dbar': 1}; classes {(14, 16): 60, (16, 14): 2})
+    N(t)/N(t-1) at t = 5, 10, 20, 30, 60, 120, 300: [1.5, 1.441176471, 1.419039146, 1.420634709, 1.420458784, 1.420459017, 1.420459017]
+    omega_w at t = 1..12: ['0', '1', '1', '1/2', '1/2', '4/9', '5/13', '1/3', '5/12', '15/34', '20/49', '28/69']
+    omega_w at t = 20, 30, 60, 120, 300: [0.419039146, 0.420634709, 0.420447539, 0.420447774, 0.420447774]; alpha_w at 300: 0.579552226
+    theta against -theta just made, (n_theta - n_-theta)/(n_theta + n_-theta) at 30, 60, 120, 300: [0.0, 0.0, 0.0, 0.0]
+    N passes 3 million in tick 40; log10 N(300) = 46.184; N(613) would be 10^93.4; 10^61 at tick 400.2; 10^183 (a volume of 10^61 cubed) at tick 1200.6
+  start c = theta: first dot in tick 1; N at ticks 0..24: [2, 4, 6, 8, 10, 12, 16, 24, 36, 52, 74, 104, 146, 208, 298, 426, 604, 854, 1208, 1714, 2440, 3476, 4944, 7020, 9960]
+    distinct roots in the world: tick 30: 60, tick 300: 60 (kinds at 300: {'Q': 30, 'Qbar': 30}; classes {(14, 16): 60})
+    N(t)/N(t-1) at t = 5, 10, 20, 30, 60, 120, 300: [1.2, 1.423076923, 1.423570595, 1.420339689, 1.420459339, 1.420459017, 1.420459017]
+    omega_w at t = 1..12: ['1', '1/2', '1/3', '1/4', '1/5', '1/3', '1/2', '1/2', '4/9', '11/26', '15/37', '21/52']
+    omega_w at t = 20, 30, 60, 120, 300: [0.423570595, 0.420304956, 0.420448097, 0.420447774, 0.420447774]; alpha_w at 300: 0.579552226
+    theta against -theta just made, (n_theta - n_-theta)/(n_theta + n_-theta) at 30, 60, 120, 300: [0.0, 0.0, 0.0, 0.0]
+    N passes 3 million in tick 41; log10 N(300) = 46.068; N(613) would be 10^93.4; 10^61 at tick 400.2; 10^183 (a volume of 10^61 cubed) at tick 1200.6
+  start c = u2: first dot in tick 1; N at ticks 0..24: [2, 4, 8, 14, 22, 32, 44, 60, 84, 120, 172, 246, 350, 496, 704, 1002, 1428, 2032, 2886, 4094, 5808, 8248, 11724, 16668, 23688]
+    distinct roots in the world: tick 30: 62, tick 300: 62 (kinds at 300: {'Q': 30, 'Qbar': 30, 'W': 2}; classes {(14, 16): 60, (0, 30): 2})
+    N(t)/N(t-1) at t = 5, 10, 20, 30, 60, 120, 300: [1.454545455, 1.433333333, 1.418661456, 1.420589009, 1.420458865, 1.420459017, 1.420459017]
+    omega_w at t = 1..12: ['1', '1', '3/4', '4/7', '5/11', '3/8', '4/11', '2/5', '3/7', '13/30', '37/86', '52/123']
+    omega_w at t = 20, 30, 60, 120, 300: [0.418661456, 0.420589009, 0.420447621, 0.420447774, 0.420447774]; alpha_w at 300: 0.579552226
+    theta against -theta just made, (n_theta - n_-theta)/(n_theta + n_-theta) at 30, 60, 120, 300: [0.0, 0.0, 0.0, 0.0]
+    N passes 3 million in tick 38; log10 N(300) = 46.445; N(613) would be 10^93.4; 10^61 at tick 400.2; 10^183 (a volume of 10^61 cubed) at tick 1200.6
+
+RULE SET 3 (each of the nine reflections emits its node's root)
+  chi emitted per tick by a root, sum_k |<a_(k-1), r_k>|: distribution over the 240: {2: 22, 3: 62, 4: 54, 5: 50, 6: 30, 7: 14, 8: 4, 9: 2, 10: 2}; mean 87/20 = 4.3500
+  by kind (tick's-frame labels): L: mean 22/5; Lbar: mean 22/5; Q: mean 4; Qbar: mean 4; W: mean 4; X: mean 16/3; d^c: mean 62/15; dbar: mean 62/15; e^c: mean 6; ebar: mean 6; gluon: mean 4; nu^c/singlet: mean 4; u^c: mean 24/5; ubar(u): mean 24/5
+  per day along a root's ring: {120: 88, 124: 60, 132: 40, 144: 30, 160: 12, 180: 10}
+  the factor per tick (largest eigenvalue of the 240 x 240 table): lambda_3 = 5.6395044088; doubling time 0.40071 ticks; against 1 + 87/20 = 5.35
+  roots that can ever be present from emission (rings of the plus and minus node roots): 120 of 240; kinds: {'L': 10, 'Lbar': 10, 'Q': 30, 'Qbar': 30, 'd^c': 15, 'dbar': 15, 'e^c': 5, 'ebar': 5}
+    missing kinds: {'L': 10, 'Lbar': 10, 'W': 2, 'X': 12, 'd^c': 15, 'dbar': 15, 'gluon': 6, 'nu^c/singlet': 20, 'u^c': 15, 'ubar(u)': 15}
+  start alpha_1: N at ticks 0..8: [2, 6, 42, 254, 1434, 8014, 44866, 252110, 1420018]; N(t)/N(t-1) at 10, 30, 60: [5.64025511, 5.63950441, 5.63950441]; distinct roots at 60: 120; omega_w at 60: 0.428319; passes 3 million in tick 9
+    the six most numerous at 60 (share, root, kind): [(0.0623, (0, 0, 0, 0, -1, 0, 0, 0), 'Qbar'), (0.0623, (0, 0, 0, 0, 1, 0, 0, 0), 'Q'), (0.0611, (0, 0, 0, 0, 0, -1, 0, 0), 'Qbar'), (0.0611, (0, 0, 0, 0, 0, 1, 0, 0), 'Q'), (0.0584, (0, 0, 0, 0, 0, 0, -1, 0), 'Qbar'), (0.0584, (0, 0, 0, 0, 0, 0, 1, 0), 'Q')]
+    share of the world that is a plus or minus node root just made or passing: 0.9111; share by kind: Q: 0.285, Qbar: 0.285, dbar: 0.106, d^c: 0.106, ebar: 0.057, e^c: 0.057, L: 0.052, Lbar: 0.052, u^c: 0.000, ubar(u): 0.000, W: 0.000, X: 0.000, nu^c/singlet: 0.000, gluon: 0.000
+  start theta: N at ticks 0..8: [2, 6, 18, 54, 162, 582, 3058, 18294, 108226]; N(t)/N(t-1) at 10, 30, 60: [5.66763406, 5.63950441, 5.63950441]; distinct roots at 60: 120; omega_w at 60: 0.428319; passes 3 million in tick 10
+    the six most numerous at 60 (share, root, kind): [(0.0623, (0, 0, 0, 0, -1, 0, 0, 0), 'Qbar'), (0.0623, (0, 0, 0, 0, 1, 0, 0, 0), 'Q'), (0.0611, (0, 0, 0, 0, 0, -1, 0, 0), 'Qbar'), (0.0611, (0, 0, 0, 0, 0, 1, 0, 0), 'Q'), (0.0584, (0, 0, 0, 0, 0, 0, -1, 0), 'Qbar'), (0.0584, (0, 0, 0, 0, 0, 0, 1, 0), 'Q')]
+    share of the world that is a plus or minus node root just made or passing: 0.9111; share by kind: Q: 0.285, Qbar: 0.285, dbar: 0.106, d^c: 0.106, ebar: 0.057, e^c: 0.057, L: 0.052, Lbar: 0.052, u^c: 0.000, ubar(u): 0.000, W: 0.000, X: 0.000, nu^c/singlet: 0.000, gluon: 0.000
+  start u2: N at ticks 0..8: [2, 10, 54, 294, 1606, 8942, 50142, 282222, 1591034]; N(t)/N(t-1) at 10, 30, 60: [5.64006178, 5.63950441, 5.63950441]; distinct roots at 60: 122; omega_w at 60: 0.428319; passes 3 million in tick 9
+    the six most numerous at 60 (share, root, kind): [(0.0623, (0, 0, 0, 0, -1, 0, 0, 0), 'Qbar'), (0.0623, (0, 0, 0, 0, 1, 0, 0, 0), 'Q'), (0.0611, (0, 0, 0, 0, 0, -1, 0, 0), 'Qbar'), (0.0611, (0, 0, 0, 0, 0, 1, 0, 0), 'Q'), (0.0584, (0, 0, 0, 0, 0, 0, -1, 0), 'Qbar'), (0.0584, (0, 0, 0, 0, 0, 0, 1, 0), 'Q')]
+    share of the world that is a plus or minus node root just made or passing: 0.9111; share by kind: Q: 0.285, Qbar: 0.285, dbar: 0.106, d^c: 0.106, ebar: 0.057, e^c: 0.057, L: 0.052, Lbar: 0.052, W: 0.000, u^c: 0.000, ubar(u): 0.000, X: 0.000, nu^c/singlet: 0.000, gluon: 0.000
+
+THE CAUSAL GRAPH (rule set 2a, start {alpha_1, -alpha_1}; a node is an event; an edge is a chi going from one event to its next)
+  events per tick (layers by tick), ticks 1..22: [0, 2, 4, 4, 6, 8, 10, 12, 20, 30, 40, 56, 80, 112, 160, 232, 334, 472, 664, 942, 1336, 1902]
+    ratio of consecutive layers at ticks 12..22: [1.4, 1.429, 1.4, 1.429, 1.45, 1.44, 1.413, 1.407, 1.419, 1.418, 1.424] (lambda = 1.4205; not 2)
+  events by depth (longest path from the start), depth 0..: [2, 2, 4, 8, 16, 32, 64, 128, 256, 502, 750, 1142, 1094, 1058, 534, 424, 244, 126, 14, 14, 10, 4]
+    depth of the deepest event after 22 ticks: 21; the longest chain can gain at most one event a tick; theta's ring has 16 events in 30 ticks, its longest run of ticks without one: 4
+  in-degree of every event: 1 (the chi; 2 if the reader's root is counted as coming in). out-degree of events at ticks 1..14 (all their chi have reached a next event): {2: 384}; equal to 1 + |d| for each: True
+    so with the reader counted: two in (the chi, the reader's root), two out (the chi turned, the root set free); three out at a dot of size two
+  chi at tick 22: 6428 (the count law gives 6428); events so far 6426; events = chi - 2 - (extra chi of size-two dots 0)
+  as a family tree: each chi sets free sum |d| = 17 chi a day, for ever; the tree has no layers that double: a mother keeps bearing
+  for the page: events of depth 0..6 up to tick 14: 116 nodes, 114 edges
+
+PIXELS (rule set 2; reading (S): the dot is a hop of -d along link (t - 1) mod 4; a theta set free stays at the pixel of the meeting)
+  2a on pixels, exact, start alpha_1: carried to tick 82 (N = 8999111410812, 626002 occupied (pixel, root) pairs; 7 s)
+    the count agrees with the count law at every tick: True; N passes 3 million in tick 40
+    tick: N, occupied pixels (3 + 1), occupied points of space, rms radius (half cube sides), sd of each space axis, principal sd, centre, lattice time T mean and sd
+      5: N = 18, pixels 17, points 17, rms 2.2852, axes sd [1.528, 1.202, 1.202], principal sd [0.943, 1.224, 1.684], centre [0.0, 0.0, 0.0], T 0.000 +- 0.745
+     10: N = 98, pixels 47, points 47, rms 2.8785, axes sd [1.863, 1.578, 1.525], principal sd [1.315, 1.606, 1.995], centre [0.0, 0.0, 0.0], T 0.000 +- 0.728
+     15: N = 546, pixels 147, points 147, rms 3.6665, axes sd [2.18, 2.352, 1.777], principal sd [1.708, 2.009, 2.547], centre [0.0, 0.0, 0.0], T 0.000 +- 0.711
+     20: N = 3190, pixels 319, points 317, rms 4.3772, axes sd [2.373, 3.028, 2.088], principal sd [2.081, 2.308, 3.083], centre [0.0, 0.0, 0.0], T 0.000 +- 0.715
+     30: N = 106630, pixels 1017, points 995, rms 5.4844, axes sd [2.789, 3.974, 2.55], principal sd [2.546, 2.774, 3.988], centre [0.0, 0.0, 0.0], T 0.000 +- 0.714
+     40: N = 3566114, pixels 2525, points 2349, rms 6.4018, axes sd [3.149, 4.736, 2.939], principal sd [2.937, 3.134, 4.747], centre [0.0, 0.0, 0.0], T 0.000 +- 0.715
+     50: N = 119256218, pixels 5233, points 4609, rms 7.2031, axes sd [3.471, 5.392, 3.281], principal sd [3.28, 3.465, 5.396], centre [0.0, 0.0, 0.0], T 0.000 +- 0.715
+     60: N = 3988118402, pixels 9803, points 7961, rms 7.9238, axes sd [3.766, 5.975, 3.592], principal sd [3.591, 3.759, 5.98], centre [0.0, 0.0, 0.0], T 0.000 +- 0.715
+     80: N = 4460075523030, pixels 26407, points 18595, rms 9.1973, axes sd [4.295, 6.998, 4.143], principal sd [4.143, 4.291, 7.001], centre [0.0, 0.0, 0.0], T 0.000 +- 0.715
+     82: N = 8999111410812, pixels 28499, points 19903, rms 9.3151, axes sd [4.344, 7.093, 4.194], principal sd [4.194, 4.342, 7.095], centre [0.0, 0.0, 0.0], T 0.000 +- 0.715
+  the same rule as exact moments (count, sum of positions, sum of squares per root), to tick 300:
+    agrees exactly with the pixel play at every tick it reached: True
+    tick  30: rms radius 5.4844; r^2/t = 1.00263; principal variances over their mean [np.float64(0.6467), np.float64(0.7674), np.float64(1.5859)]; centre [0.0, 0.0, 0.0]; T mean 0.000, sd 0.714
+    tick  60: rms radius 7.9238; r^2/t = 1.04644; principal variances over their mean [np.float64(0.6162), np.float64(0.675), np.float64(1.7087)]; centre [0.0, 0.0, 0.0]; T mean 0.000, sd 0.715
+    tick 120: rms radius 11.3224; r^2/t = 1.06830; principal variances over their mean [np.float64(0.6013), np.float64(0.6308), np.float64(1.7679)]; centre [0.0, 0.0, 0.0]; T mean 0.000, sd 0.715
+    tick 180: rms radius 13.9143; r^2/t = 1.07559; principal variances over their mean [np.float64(0.5965), np.float64(0.6161), np.float64(1.7875)]; centre [0.0, 0.0, 0.0]; T mean 0.000, sd 0.715
+    tick 240: rms radius 16.0940; r^2/t = 1.07924; principal variances over their mean [np.float64(0.5941), np.float64(0.6088), np.float64(1.7972)]; centre [0.0, 0.0, 0.0]; T mean 0.000, sd 0.716
+    tick 300: rms radius 18.0119; r^2/t = 1.08142; principal variances over their mean [np.float64(0.5926), np.float64(0.6044), np.float64(1.803)]; centre [0.0, 0.0, 0.0]; T mean 0.000, sd 0.716
+    rms radius ~ t^p over ticks 60..300: p = 0.5090; r^2 = 1.09017 t + -2.6235 (a diffusion: the squared radius grows by a fixed amount a tick)
+  density profile at tick 82 (space; about the centre): <r^4>/<r^2>^2 = 1.8007 (a Gaussian ball: 5/3 = 1.6667; a uniform ball 25/21 = 1.19; a thin shell 1)
+    share of the chi between a and b sigma (found, Gaussian ball): [(0, 0.5, 0.0176, 0.0309), (0.5, 1, 0.2107, 0.1679), (1, 1.5, 0.2801, 0.2791), (1.5, 2, 0.2419, 0.2607), (2, 2.5, 0.1466, 0.1614), (2.5, 3, 0.0646, 0.0708), (3, 4, 0.0353, 0.0282), (4, 99, 0.0032, 0.0011)]
+    the farthest occupied point is at 40.14 half cube sides (7.5 sigma); the hull grows by hops (at most one a tick), the bulk by diffusion
+    lattice time T = sum c: share with T > 0: 0.2513, T < 0: 0.2513, T = 0: 0.4973
+    the fullest point of space holds 0.0038 of all chi; the origin holds 0.00375
+
+RULE SET 2b (2a on pixels, and chi at one pixel with product -1 are replaced by their sum; greedy in the root list's order: an added choice)
+  start alpha_1: carried to tick 55 (N = 3713473; 33499 (pixel, root) pairs; 1 s)
+    N by tick: [2, 2, 4, 8, 12, 18, 24, 32, 44, 60, 74, 98, 128, 176, 228, 324, 442, 586, 731, 996, 1290, 1663, 2106, 2754, 3551, 4541]
+    joins by tick: [0, 0, 0, 0, 0, 0, 2, 2, 0, 4, 12, 8, 10, 12, 36, 28, 42, 74, 147, 115, 182, 281, 419, 448, 615, 876]
+    N(t)/N(t-1) over the last ten ticks: [1.2163, 1.278, 1.2389, 1.2242, 1.2159, 1.2711, 1.2358, 1.2207, 1.2152, 1.2649]; mean factor over the last 20: 1.24308
+    joins/dots over the last ten ticks: [0.6124, 0.5056, 0.5662, 0.5966, 0.6148, 0.5181, 0.5738, 0.6035, 0.617, 0.5299]; omega_w: [0.559, 0.5501, 0.5527, 0.5581, 0.5603]
+    distinct roots at the end: 238; share by kind: Qbar: 0.3738, Q: 0.3456, d^c: 0.0848, dbar: 0.0780, L: 0.0305, Lbar: 0.0298, X: 0.0177, ubar(u): 0.0136, u^c: 0.0136, nu^c/singlet: 0.0051, W: 0.0041, gluon: 0.0033, e^c: 0.0002, ebar: 0.0001
+    rms radius at ticks 10, 20, 30, last: [3.071, 5.051, 6.813, 10.602]; occupied pixels at last: 6747; principal sd [4.922, 5.445, 7.649]
+  start theta: carried to tick 55 (N = 3409133; 31315 (pixel, root) pairs; 1 s)
+    N by tick: [2, 4, 6, 8, 10, 12, 16, 24, 36, 48, 66, 90, 126, 166, 227, 305, 401, 506, 680, 891, 1145, 1426, 1877, 2403, 3065, 3817]
+    joins by tick: [0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 6, 6, 22, 21, 30, 44, 85, 84, 135, 198, 303, 315, 452, 598, 894]
+    N(t)/N(t-1) over the last ten ticks: [1.286, 1.2444, 1.2274, 1.2182, 1.2801, 1.239, 1.2237, 1.2164, 1.276, 1.2347]; mean factor over the last 20: 1.24632
+    joins/dots over the last ten ticks: [0.4875, 0.554, 0.5842, 0.6062, 0.499, 0.5653, 0.5928, 0.6114, 0.5102, 0.5764]; omega_w: [0.5468, 0.5451, 0.5528, 0.5604, 0.5502]
+    distinct roots at the end: 237; share by kind: Qbar: 0.3658, Q: 0.3383, d^c: 0.0955, dbar: 0.0870, Lbar: 0.0278, L: 0.0274, X: 0.0161, ubar(u): 0.0140, u^c: 0.0137, nu^c/singlet: 0.0070, W: 0.0038, gluon: 0.0032, e^c: 0.0003, ebar: 0.0002
+    rms radius at ticks 10, 20, 30, last: [2.807, 4.955, 6.639, 10.32]; occupied pixels at last: 6332; principal sd [4.775, 5.019, 7.649]
+  start u2: carried to tick 53 (N = 3546002; 32199 (pixel, root) pairs; 1 s)
+    N by tick: [2, 4, 8, 14, 22, 30, 40, 54, 76, 98, 134, 174, 236, 304, 426, 563, 734, 927, 1236, 1588, 2062, 2550, 3382, 4286, 5511, 6816]
+    joins by tick: [0, 0, 0, 0, 0, 2, 2, 2, 2, 14, 12, 18, 20, 52, 38, 67, 107, 173, 175, 262, 340, 570, 514, 804, 1017, 1589]
+    N(t)/N(t-1) over the last ten ticks: [1.2389, 1.2154, 1.2774, 1.2311, 1.2332, 1.2152, 1.27, 1.2299, 1.2281, 1.2117]; mean factor over the last 20: 1.24439
+    joins/dots over the last ten ticks: [0.5646, 0.6101, 0.5052, 0.578, 0.5774, 0.613, 0.5198, 0.5828, 0.5887, 0.6208]; omega_w: [0.5508, 0.559, 0.548, 0.5509, 0.5538]
+    distinct roots at the end: 239; share by kind: Qbar: 0.3625, Q: 0.3328, d^c: 0.0961, dbar: 0.0899, Lbar: 0.0307, L: 0.0281, X: 0.0172, u^c: 0.0149, ubar(u): 0.0143, nu^c/singlet: 0.0069, gluon: 0.0037, W: 0.0026, e^c: 0.0002, ebar: 0.0001
+    rms radius at ticks 10, 20, 30, last: [4.437, 6.448, 8.078, 11.421]; occupied pixels at last: 6287; principal sd [4.849, 5.127, 8.98]
+
+THROUGH THE WALL (rule set 2a, start alpha_1; a reading: the world's shares as one place's shares)
+  tick   5: omega_w = 0.500000, alpha_w = 0.500000, u = +0.000000, clock N = alpha/omega = 1.000000, ruler (2 omega)^2 = 1.000000
+  tick  10: omega_w = 0.441176, alpha_w = 0.558824, u = -0.117647, clock N = alpha/omega = 1.266667, ruler (2 omega)^2 = 0.778547
+  tick  20: omega_w = 0.419039, alpha_w = 0.580961, u = -0.161922, clock N = alpha/omega = 1.386412, ruler (2 omega)^2 = 0.702375
+  tick  30: omega_w = 0.420635, alpha_w = 0.579365, u = -0.158731, clock N = alpha/omega = 1.377360, ruler (2 omega)^2 = 0.707734
+  tick  60: omega_w = 0.420448, alpha_w = 0.579552, u = -0.159105, clock N = alpha/omega = 1.378418, ruler (2 omega)^2 = 0.707105
+  tick 120: omega_w = 0.420448, alpha_w = 0.579552, u = -0.159104, clock N = alpha/omega = 1.378417, ruler (2 omega)^2 = 0.707105
+  tick 300: omega_w = 0.420448, alpha_w = 0.579552, u = -0.159104, clock N = alpha/omega = 1.378417, ruler (2 omega)^2 = 0.707105
+  the shares settle (limit omega_w = 0.420448): the ruler and the clock stop changing: by the ruler there is no expansion after the first day
+  time: ticks; scale: count^(1/3): D = (dH/dtau)/H^2 at ticks 34..60: +0.0000, 100..140: +0.0000, 240..296: +0.0000; k in H ~ T^k (T ~ 1/scale): -0.000, -0.000, -0.000
+  time: ticks; scale: count: D = (dH/dtau)/H^2 at ticks 34..60: +0.0000, 100..140: +0.0000, 240..296: +0.0000; k in H ~ T^k (T ~ 1/scale): -0.000, -0.000, +0.000
+  time: ticks; scale: cloud's rms radius: D = (dH/dtau)/H^2 at ticks 34..60: -1.9984, 100..140: -2.0002, 240..296: -2.0000; k in H ~ T^k (T ~ 1/scale): +1.998, +2.000, +2.000
+  time: events per chi (d tau = omega_w dt); scale: count^(1/3): D = (dH/dtau)/H^2 at ticks 34..60: -0.0000, 100..140: -0.0000, 240..296: -0.0000; k in H ~ T^k (T ~ 1/scale): +0.000, +0.000, +0.000
+  time: events per chi (d tau = omega_w dt); scale: count: D = (dH/dtau)/H^2 at ticks 34..60: -0.0000, 100..140: -0.0000, 240..296: +0.0000; k in H ~ T^k (T ~ 1/scale): +0.000, +0.000, +0.000
+  time: events per chi (d tau = omega_w dt); scale: cloud's rms radius: D = (dH/dtau)/H^2 at ticks 34..60: -1.9987, 100..140: -2.0002, 240..296: -2.0000; k in H ~ T^k (T ~ 1/scale): +1.998, +2.000, +2.000
+  time: all events of the world (d tau = events dt); scale: count^(1/3): D = (dH/dtau)/H^2 at ticks 34..60: -3.0620, 100..140: -3.0620, 240..296: -3.0620; k in H ~ T^k (T ~ 1/scale): +3.000, +3.000, +3.000
+  time: all events of the world (d tau = events dt); scale: count: D = (dH/dtau)/H^2 at ticks 34..60: -1.0207, 100..140: -1.0207, 240..296: -1.0207; k in H ~ T^k (T ~ 1/scale): +1.000, +1.000, +1.000
+  time: all events of the world (d tau = events dt); scale: cloud's rms radius: D = (dH/dtau)/H^2 at ticks 34..60: -34.0815, 100..140: -86.3799, 240..296: -192.4137; k in H ~ T^k (T ~ 1/scale): +33.294, +84.544, +188.435
+  needed (CRY-1570): D = -2 early (k = 2), -3/2 later, about -0.47 now (a change from slowing to speeding up).
+  the observer's time in events per chi: tau = sum omega_w: at tick 300: 126.912; N(tau) = exp(0.83478 tau) late: exponential; per world event the count gains 1.000027 chi
+  doublings: 10^61 = 2^202.6; the count doubles every 1.9749 ticks: 2^203 after 400.9 ticks = 13.36 days
+
+wrote page_data.json (475117 bytes), results.json

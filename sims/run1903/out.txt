@@ -1,0 +1,146 @@
+run 1903: four chi fed to the E8 tick. machine side only (no E12, no position).
+standard tick: order of W = 30 ; bits range -2 2 ; final state == W^30 alpha: True
+day's shift f linear? f = <alpha,b>: True b = (np.int64(3), np.int64(6), np.int64(8), np.int64(15), np.int64(10), np.int64(6), np.int64(3), np.int64(1)) <b,b> = 30  (file: B_A=(-3,-6,-8,-15,-10,-6,-3,-1), <b,b>=30)
+
+(a) feed a root alpha, 30 ticks: bit sequence, net, ring
+rings of W on the 240 roots (length: count): {30: 2, 15: 6, 10: 4, 6: 2, 3: 2, 5: 6, 2: 1}
+example: alpha_1 bits [0, -1, 1, 0, -1, 1, -1, 0, 1, -1, 0, 0, 0, 0, 0, 0, -1, 1, 0, -1, 1, -1, 0, 1, -1, 0, 0, 0, 0, 0] net -2
+distribution of net f over 240 roots: {-6: 5, -5: 6, -4: 15, -3: 20, -2: 30, -1: 30, 0: 28, 1: 30, 2: 30, 3: 20, 4: 15, 5: 6, 6: 5}
+bits take values [-2, -1, 0, 1, 2] ; roots with a bit sequence different from every other: 240
+
+(b) reading root chi replaces theta: W_chi = s_chi c8
+order of W_chi over the 240 chi (order: count): {8: 30, 12: 60, 14: 30, 18: 30, 20: 30, 24: 30, 30: 30}
+f_chi linear in alpha for 240 of 240; <b_chi,b_chi> (value: count): {30: 30, 46: 30, 68: 30, 78: 30, 118: 30, 162: 30, 244: 30, 472: 30}
+chi = theta reproduces the standard day: True
+chi of order 30: 30 ; their <chi,theta> values: {-2: 1, -1: 10, 0: 8, 1: 10, 2: 1}
+distinct rows F_chi: 240 of 240; rank of F (240x240) = 8
+  <chi,theta>=-2: n=1 orders {30: 1} bnorms {30: 1}
+  <chi,theta>=-1: n=56 orders {8: 6, 12: 10, 14: 8, 18: 4, 20: 10, 24: 8, 30: 10} bnorms {30: 10, 46: 10, 68: 8, 78: 8, 118: 6, 162: 6, 244: 4, 472: 4}
+  <chi,theta>=0: n=126 orders {8: 18, 12: 40, 14: 14, 18: 22, 20: 10, 24: 14, 30: 8} bnorms {30: 8, 46: 10, 68: 14, 78: 14, 118: 18, 162: 18, 244: 22, 472: 22}
+  <chi,theta>=1: n=56 orders {8: 6, 12: 10, 14: 8, 18: 4, 20: 10, 24: 8, 30: 10} bnorms {30: 10, 46: 10, 68: 8, 78: 8, 118: 6, 162: 6, 244: 4, 472: 4}
+  <chi,theta>=2: n=1 orders {30: 1} bnorms {30: 1}
+
+(c) the 256 orientations of the nine reflections (theta reading)
+order of the Coxeter product over 256 orientations: {30: 256} ; <b,b> over 256: {30: 256}
+distinct b over 256: 256 ; distinct f-rows: 256
+mutual products <b_i,b_j> over 256 (value:count): {-30: 128, -29: 128, -27: 128, -26: 256, -25: 128, -24: 128, -23: 256, -22: 128, -21: 256, -20: 512, -19: 256, -18: 256, -17: 640, -16: 512, -15: 512, -14: 768, -13: 512, -12: 512, -11: 1024, -10: 768, -9: 512, -8: 1024, -7: 896, -6: 640, -5: 1152, -4: 1024, -3: 640, -2: 1152, -1: 1152, 0: 768, 1: 1152, 2: 1152, 3: 640, 4: 1024, 5: 1152, 6: 640, 7: 896, 8: 1024, 9: 512, 10: 768, 11: 1024, 12: 512, 13: 512, 14: 768, 15: 512, 16: 512, 17: 640, 18: 256, 19: 256, 20: 512, 21: 256, 22: 128, 23: 256, 24: 128, 25: 128, 26: 256, 27: 128, 29: 128}
+
+(2i) fours of chi with equal mutual product <chi_i,chi_j> = p, i != j
+  p=-1: unordered fours of roots: 0
+  p=1: unordered fours of roots: 241920
+  p=0: unordered fours of roots: 1965600
+  p=0 line-quadruples (signs aside): 122850 (x16 sign choices)
+  orthogonal frames of 8 (line sets): 2025 (file: 2025)
+  line-quadruples lying inside some frame: 122850 of 122850
+  orthogonal line-fours by roots in their span (count of roots: fours): {8: 113400, 24: 9450} ; frame-fours: Counter({8: 113400, 24: 9450})
+
+(3) the four days of each natural four; f_j(alpha) = day net with chi chi_j; quadruple per root
+  p=1: 4000 fours (sample) (distinct quadruples, rank) -> count: {(117, 4): 2, (125, 4): 1, (127, 4): 2, (135, 4): 1, (137, 4): 4, (147, 4): 2, (149, 4): 1, (151, 4): 1, (153, 4): 1, (155, 4): 1, (159, 4): 12, (165, 4): 1, (167, 4): 5, (169, 4): 13, (171, 4): 27, (174, 4): 1, (177, 4): 6, (179, 4): 3, (181, 4): 10, (183, 4): 60, (184, 4): 3, (190, 4): 15, (192, 4): 1, (196, 4): 2, (198, 4): 2, (200, 4): 7, (202, 4): 4, (204, 4): 14, (206, 4): 23, (208, 4): 18, (210, 4): 23, (212, 4): 46, (214, 4): 1, (216, 4): 28, (218, 4): 6, (220, 4): 40, (222, 4): 163, (224, 4): 181, (226, 4): 451, (228, 4): 21, (232, 4): 26, (234, 4): 218, (236, 4): 173, (238, 4): 1205, (240, 4): 1175}
+  p=0 (all orthogonal fours of roots): 4000 fours (sample) (distinct quadruples, rank) -> count: {(105, 4): 2, (155, 4): 1, (167, 4): 5, (168, 4): 1, (169, 4): 3, (171, 4): 5, (179, 4): 1, (181, 4): 16, (182, 4): 2, (183, 4): 61, (190, 4): 2, (194, 4): 1, (200, 4): 6, (204, 4): 9, (206, 4): 4, (208, 4): 5, (210, 4): 16, (212, 4): 29, (214, 4): 1, (216, 4): 1, (220, 4): 1, (222, 4): 31, (224, 4): 139, (226, 4): 473, (228, 4): 1, (234, 4): 37, (236, 4): 113, (238, 4): 932, (240, 4): 2102}
+  p=0 inside frames (root fours, signs of the first line only: + ): 4000 fours (sample) (distinct quadruples, rank) -> count: {(135, 4): 1, (149, 4): 1, (171, 4): 6, (179, 4): 3, (181, 4): 6, (183, 4): 42, (194, 4): 1, (200, 4): 2, (204, 4): 3, (206, 4): 4, (208, 4): 2, (210, 4): 16, (212, 4): 35, (214, 4): 1, (216, 4): 1, (222, 4): 33, (224, 4): 172, (226, 4): 504, (228, 4): 2, (234, 4): 38, (236, 4): 109, (238, 4): 869, (240, 4): 2149}
+  p=-1: none (Gram 3I-J has eigenvalue -1: not positive); computed count above: 0
+
+(2ii) fours related by the tick: 30 is not divisible by 4, so no closed orbit of 4 under W (order 30).
+  chi, W^1chi, W^2chi, W^3chi: 232 fours; (distinct,rank): {(240, 4): 66, (238, 4): 76, (212, 4): 4, (236, 4): 14, (147, 4): 4, (183, 4): 4, (226, 4): 16, (222, 4): 4, (224, 4): 30, (234, 4): 4, (190, 4): 6, (220, 4): 2, (181, 4): 2} ; mutual products: 8 patterns, e.g. [((np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0)), 80), ((np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0)), 30)]
+  chi, W^2chi, W^4chi, W^6chi: 220 fours; (distinct,rank): {(222, 4): 12, (238, 4): 40, (232, 4): 2, (234, 4): 12, (226, 4): 26, (240, 4): 84, (228, 4): 4, (190, 4): 6, (206, 4): 2, (147, 4): 4, (153, 4): 2, (212, 4): 4, (224, 4): 4, (236, 4): 12, (216, 4): 2, (198, 4): 2, (183, 4): 2} ; mutual products: 6 patterns, e.g. [((np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1)), 90), ((np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(1)), 30)]
+  chi, W^3chi, W^6chi, W^9chi: 220 fours; (distinct,rank): {(240, 4): 94, (183, 4): 6, (224, 4): 8, (238, 4): 40, (226, 4): 30, (190, 4): 6, (228, 4): 2, (218, 4): 2, (234, 4): 20, (147, 4): 4, (212, 4): 2, (222, 4): 2, (169, 4): 2, (236, 4): 2} ; mutual products: 6 patterns, e.g. [((np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1)), 60), ((np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1)), 60)]
+  chi, W^5chi, W^10chi, W^15chi: 72 fours; (distinct,rank): {(181, 4): 2, (224, 4): 6, (240, 4): 28, (226, 4): 10, (238, 4): 22, (212, 4): 4} ; mutual products: 1 patterns, e.g. [((np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1)), 72)]
+  chi, W^6chi, W^12chi, W^18chi: 220 fours; (distinct,rank): {(181, 4): 2, (238, 4): 56, (236, 4): 8, (234, 4): 18, (222, 4): 4, (212, 4): 6, (240, 4): 72, (226, 4): 22, (147, 4): 4, (183, 4): 6, (224, 4): 8, (232, 4): 2, (190, 4): 6, (169, 4): 4, (153, 4): 2} ; mutual products: 3 patterns, e.g. [((np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)), 100), ((np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1)), 100)]
+  chi, W^7chi, W^14chi, W^21chi: 232 fours; (distinct,rank): {(226, 4): 34, (204, 4): 2, (234, 4): 12, (238, 4): 50, (212, 4): 4, (240, 4): 100, (190, 4): 6, (147, 4): 4, (181, 4): 6, (218, 4): 2, (224, 4): 4, (167, 4): 2, (236, 4): 2, (228, 4): 2, (183, 4): 2} ; mutual products: 8 patterns, e.g. [((np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0)), 80), ((np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(1)), 30)]
+  chi, W^8chi, W^16chi, W^24chi: 220 fours; (distinct,rank): {(226, 4): 34, (238, 4): 56, (222, 4): 2, (212, 4): 2, (240, 4): 92, (204, 4): 2, (190, 4): 6, (234, 4): 4, (232, 4): 2, (181, 4): 4, (147, 4): 4, (153, 4): 2, (236, 4): 6, (183, 4): 2, (224, 4): 2} ; mutual products: 6 patterns, e.g. [((np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1)), 90), ((np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(1)), 30)]
+  order-4 Weyl element (Coxeter of A3 on nodes 1,3,4): order 4
+  4-orbits of that C4 acting on chi: 180 fours; (distinct,rank): {(218, 4): 8, (216, 4): 8, (238, 4): 96, (171, 4): 8, (226, 4): 16, (240, 4): 24, (222, 4): 8, (198, 4): 8, (99, 2): 4} ; mutual-product patterns: {(np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)): 128, (np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1), np.int64(1)): 40, (np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0)): 8, (np.int64(-2), np.int64(-2), np.int64(0), np.int64(0), np.int64(0), np.int64(0)): 4}
+
+(2iii) four orientations (chi fixed = theta): four days b_j
+  mutual <b_i,b_j>=-30: 0 fours
+  mutual <b_i,b_j>=-29: 0 fours
+  mutual <b_i,b_j>=-27: 0 fours
+  mutual <b_i,b_j>=-26: 0 fours
+  mutual <b_i,b_j>=-25: 0 fours
+  mutual <b_i,b_j>=-24: 0 fours
+  mutual <b_i,b_j>=-23: 0 fours
+  mutual <b_i,b_j>=-22: 0 fours
+  mutual <b_i,b_j>=-21: 0 fours
+  mutual <b_i,b_j>=-20: 0 fours
+  mutual <b_i,b_j>=-19: 0 fours
+  mutual <b_i,b_j>=-18: 0 fours
+  mutual <b_i,b_j>=-17: 0 fours
+  mutual <b_i,b_j>=-16: 0 fours
+  mutual <b_i,b_j>=-15: 0 fours
+  mutual <b_i,b_j>=-14: 0 fours
+  mutual <b_i,b_j>=-13: 0 fours
+  mutual <b_i,b_j>=-12: 0 fours
+  mutual <b_i,b_j>=-11: 0 fours
+  mutual <b_i,b_j>=-10: 0 fours
+  mutual <b_i,b_j>=-9: 0 fours
+  mutual <b_i,b_j>=-8: 64 fours of orientations; (distinct,rank) of 240 quadruples: {(240, 4): 64}
+  mutual <b_i,b_j>=-7: 0 fours
+  mutual <b_i,b_j>=-6: 0 fours
+  mutual <b_i,b_j>=-5: 0 fours
+  mutual <b_i,b_j>=-4: 0 fours
+  mutual <b_i,b_j>=-3: 0 fours
+  mutual <b_i,b_j>=-2: 128 fours of orientations; (distinct,rank) of 240 quadruples: {(238, 4): 32, (240, 4): 64, (222, 4): 32}
+  mutual <b_i,b_j>=-1: 0 fours
+  mutual <b_i,b_j>=0: 512 fours of orientations; (distinct,rank) of 240 quadruples: {(240, 4): 512}
+  mutual <b_i,b_j>=1: 0 fours
+  mutual <b_i,b_j>=2: 0 fours
+  mutual <b_i,b_j>=3: 0 fours
+  mutual <b_i,b_j>=4: 64 fours of orientations; (distinct,rank) of 240 quadruples: {(240, 4): 64}
+  mutual <b_i,b_j>=5: 0 fours
+  mutual <b_i,b_j>=6: 0 fours
+  mutual <b_i,b_j>=7: 0 fours
+  mutual <b_i,b_j>=8: 0 fours
+  mutual <b_i,b_j>=9: 0 fours
+  mutual <b_i,b_j>=10: 64 fours of orientations; (distinct,rank) of 240 quadruples: {(240, 4): 64}
+  mutual <b_i,b_j>=11: 0 fours
+  mutual <b_i,b_j>=12: 0 fours
+  mutual <b_i,b_j>=13: 0 fours
+  mutual <b_i,b_j>=14: 0 fours
+  mutual <b_i,b_j>=15: 0 fours
+  mutual <b_i,b_j>=16: 0 fours
+  mutual <b_i,b_j>=17: 0 fours
+  mutual <b_i,b_j>=18: 0 fours
+  mutual <b_i,b_j>=19: 0 fours
+  mutual <b_i,b_j>=20: 0 fours
+  mutual <b_i,b_j>=21: 0 fours
+  mutual <b_i,b_j>=22: 0 fours
+  mutual <b_i,b_j>=23: 0 fours
+  mutual <b_i,b_j>=24: 0 fours
+  mutual <b_i,b_j>=25: 0 fours
+  mutual <b_i,b_j>=26: 0 fours
+  mutual <b_i,b_j>=27: 0 fours
+  mutual <b_i,b_j>=29: 0 fours
+
+all four chi = theta (same four times): {'distinct': 13, 'rank': 1, 'e2>0': 212, 'e2=0': 28, 'e2<0': 0, 'rest(all equal)': 240, 'zero(all 0)': 28, 'spanZ_index': None} -> every root: four equal numbers; sum_{i<j}f_if_j = 6 f^2 >= 0 for all; no spread
+
+best fours (by distinct quadruples, then rank):
+  best of p=1: chi [(np.int64(-1), np.int64(-2), np.int64(-3), np.int64(-4), np.int64(-3), np.int64(-3), np.int64(-2), np.int64(-1)), (np.int64(-1), np.int64(-2), np.int64(-3), np.int64(-4), np.int64(-3), np.int64(-2), np.int64(-1), np.int64(-1)), (np.int64(-1), np.int64(-2), np.int64(-3), np.int64(-4), np.int64(-3), np.int64(-2), np.int64(-1), np.int64(0)), (np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0))] mutual [np.int64(1)] {'distinct': 240, 'rank': 4, 'e2>0': 148, 'e2=0': 0, 'e2<0': 92, 'rest(all equal)': 6, 'zero(all 0)': 0, 'spanZ_index': None}
+  best of p=0: chi [(np.int64(-1), np.int64(-1), np.int64(-2), np.int64(-2), np.int64(-1), np.int64(0), np.int64(0), np.int64(0)), (np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-2), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0)), (np.int64(0), np.int64(-1), np.int64(-1), np.int64(-2), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0)), (np.int64(0), np.int64(-1), np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0))] mutual [np.int64(0)] {'distinct': 240, 'rank': 4, 'e2>0': 200, 'e2=0': 2, 'e2<0': 38, 'rest(all equal)': 4, 'zero(all 0)': 0, 'spanZ_index': None}
+  best of p=0 in frames: chi [(np.int64(-2), np.int64(-3), np.int64(-4), np.int64(-6), np.int64(-5), np.int64(-3), np.int64(-2), np.int64(-1)), (np.int64(-1), np.int64(0), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0)), (np.int64(0), np.int64(-1), np.int64(-1), np.int64(-2), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0)), (np.int64(0), np.int64(0), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1))] mutual [np.int64(0)] {'distinct': 240, 'rank': 4, 'e2>0': 168, 'e2=0': 2, 'e2<0': 70, 'rest(all equal)': 6, 'zero(all 0)': 0, 'spanZ_index': None}
+  p=1: fours with 240 distinct quadruples: 1175 of 4000 ; with rank 4: 4000
+  p=0: fours with 240 distinct quadruples: 2102 of 4000 ; with rank 4: 4000
+  p=0 in frames: fours with 240 distinct quadruples: 2149 of 4000 ; with rank 4: 4000
+
+(3b) for the best four of each kind: lattice, sum, differences, forms
+  p=1: distinct 240; span rank 4; gcd of sampled 4x4 minors (lattice index) 1
+    sum T=f1+..+f4 hist: {-34: 1, -30: 4, -29: 1, -28: 1, -26: 1, -25: 1, -24: 1, -23: 4, -22: 1, -21: 4, -20: 4, -19: 7, -17: 1, -16: 1, -15: 10, -14: 4, -13: 4, -12: 1, -11: 8, -10: 7, -9: 7, -8: 5, -7: 6, -6: 5, -5: 5, -4: 9, -3: 1, -2: 5, -1: 5, 0: 12, 1: 5, 2: 5, 3: 1, 4: 9, 5: 5, 6: 5, 7: 6, 8: 5, 9: 7, 10: 7, 11: 8, 12: 1, 13: 4, 14: 4, 15: 10, 16: 1, 17: 1, 19: 7, 20: 4, 21: 4, 22: 1, 23: 4, 24: 1, 25: 1, 26: 1, 28: 1, 29: 1, 30: 4, 34: 1}
+    e2=sum_{i<j} f_i f_j hist: {-121: 2, -117: 2, -110: 2, -108: 2, -83: 2, -72: 2, -46: 2, -41: 2, -38: 2, -36: 2, -35: 4, -34: 2, -32: 2, -31: 2, -27: 2, -26: 2, -25: 6, -24: 2, -22: 2, -20: 2, -19: 8, -17: 4, -15: 2, -11: 2, -7: 4, -6: 2, -5: 2, -4: 2, -3: 4, -2: 2, -1: 14, 1: 4, 2: 2, 3: 2, 6: 6, 8: 2, 11: 2, 13: 2, 14: 2, 15: 2, 16: 2, 17: 2, 21: 2, 24: 4, 25: 2, 26: 2, 28: 2, 29: 2, 33: 2, 34: 2, 35: 2, 37: 2, 39: 2, 41: 2, 43: 2, 44: 2, 52: 2, 53: 2, 54: 2, 60: 2, 62: 4, 63: 2, 72: 2, 73: 2, 77: 2, 81: 2, 82: 2, 83: 2, 86: 2, 89: 2, 91: 4, 92: 2, 95: 2, 105: 2, 107: 2, 113: 2, 116: 2, 131: 2, 134: 2, 137: 2, 145: 2, 146: 4, 149: 2, 150: 2, 161: 2, 168: 2, 172: 2, 177: 2, 196: 2, 201: 2, 247: 2, 251: 2, 289: 2, 296: 2, 323: 2, 328: 2, 331: 2, 424: 2}
+    p2=sum f_i^2 hist: {2: 2, 3: 2, 4: 2, 6: 4, 7: 2, 9: 2, 10: 4, 12: 2, 13: 2, 14: 2, 15: 2, 16: 2, 21: 2, 22: 2, 23: 2, 26: 2, 30: 2, 31: 2, 34: 2, 35: 2, 36: 2, 39: 2, 42: 2, 44: 2, 45: 2, 49: 4, 50: 8, 51: 2, 53: 2, 54: 6, 57: 2, 59: 2, 61: 2, 63: 4, 66: 8, 68: 4, 69: 4, 70: 2, 71: 4, 73: 2, 74: 2, 79: 2, 81: 2, 82: 2, 85: 4, 86: 2, 89: 2, 90: 2, 91: 6, 92: 2, 93: 6, 98: 2, 99: 4, 101: 4, 102: 2, 103: 2, 108: 2, 110: 2, 111: 2, 113: 2, 119: 4, 126: 2, 129: 2, 135: 2, 137: 4, 140: 2, 141: 2, 149: 2, 151: 2, 171: 2, 174: 2, 175: 2, 179: 2, 182: 2, 193: 2, 206: 2, 213: 2, 216: 2, 220: 2, 227: 2, 234: 2, 238: 2, 239: 2, 244: 4, 245: 2, 249: 2, 254: 2, 258: 2, 266: 2, 268: 2, 269: 2, 308: 2, 315: 2, 327: 2, 398: 2}
+    spatial spread max|f_i - mean| hist (f_i*4 - T abs max): {0: 6, 2: 8, 5: 14, 6: 6, 7: 14, 8: 16, 9: 8, 10: 6, 11: 2, 13: 4, 14: 8, 16: 4, 17: 2, 19: 8, 21: 24, 22: 12, 23: 8, 24: 16, 26: 6, 27: 2, 28: 8, 29: 16, 31: 12, 36: 2, 42: 2, 43: 4, 45: 8, 50: 8, 52: 4, 53: 2}
+    reading (observer side, labelled): at rest (all equal): 6; light-like (e2=0): 0 (of which all zero: 0); time-like (e2>0): 148; space-like (e2<0): 92
+    b_j Gram (the four fixed vectors): [[68, 50, 39, 63], [50, 68, 54, 1], [39, 54, 46, -12], [63, 1, -12, 244]]
+  p=0: distinct 240; span rank 4; gcd of sampled 4x4 minors (lattice index) 1
+    sum T=f1+..+f4 hist: {-54: 1, -52: 1, -50: 1, -49: 4, -41: 4, -40: 1, -38: 1, -37: 4, -36: 2, -34: 1, -32: 1, -29: 4, -28: 6, -26: 6, -25: 4, -24: 6, -23: 4, -21: 4, -20: 2, -18: 1, -17: 4, -16: 2, -15: 4, -14: 1, -13: 8, -12: 7, -11: 4, -9: 4, -8: 6, -5: 4, -4: 2, -3: 4, -2: 2, -1: 4, 0: 12, 1: 4, 2: 2, 3: 4, 4: 2, 5: 4, 8: 6, 9: 4, 11: 4, 12: 7, 13: 8, 14: 1, 15: 4, 16: 2, 17: 4, 18: 1, 20: 2, 21: 4, 23: 4, 24: 6, 25: 4, 26: 6, 28: 6, 29: 4, 32: 1, 34: 1, 36: 2, 37: 4, 38: 1, 40: 1, 41: 4, 49: 4, 50: 1, 52: 1, 54: 1}
+    e2=sum_{i<j} f_i f_j hist: {-24: 2, -22: 2, -20: 2, -19: 6, -15: 2, -14: 2, -13: 2, -12: 4, -11: 2, -10: 2, -7: 4, -5: 2, -3: 6, 0: 2, 3: 2, 4: 2, 5: 2, 6: 2, 8: 2, 9: 2, 11: 2, 12: 4, 13: 2, 21: 2, 24: 2, 27: 2, 29: 4, 30: 2, 35: 2, 37: 6, 38: 2, 39: 2, 41: 6, 45: 2, 47: 4, 52: 2, 59: 2, 62: 2, 63: 2, 67: 2, 71: 2, 75: 2, 77: 2, 79: 2, 86: 4, 91: 2, 92: 2, 101: 2, 104: 2, 131: 2, 143: 2, 145: 2, 149: 2, 151: 2, 161: 2, 167: 2, 181: 4, 185: 2, 189: 2, 201: 4, 203: 2, 209: 2, 211: 2, 212: 2, 215: 2, 218: 2, 220: 2, 221: 2, 230: 2, 233: 4, 243: 2, 251: 2, 263: 2, 274: 2, 279: 4, 281: 2, 287: 2, 288: 2, 289: 2, 304: 2, 312: 2, 371: 2, 423: 2, 460: 2, 473: 2, 474: 2, 486: 2, 502: 2, 504: 2, 507: 2, 574: 2, 593: 2, 595: 2, 609: 2, 612: 2, 864: 2, 865: 2, 873: 2, 879: 2, 908: 2, 989: 2, 1064: 2}
+    p2=sum f_i^2 hist: {1: 2, 3: 2, 4: 2, 6: 2, 7: 2, 16: 2, 18: 4, 19: 2, 21: 2, 22: 2, 23: 2, 24: 2, 25: 2, 31: 2, 37: 2, 38: 8, 39: 4, 40: 4, 43: 2, 45: 8, 47: 2, 48: 2, 50: 2, 51: 4, 54: 2, 56: 2, 57: 2, 65: 2, 66: 2, 67: 2, 70: 4, 71: 2, 74: 4, 75: 4, 79: 2, 81: 2, 83: 2, 86: 2, 87: 6, 91: 2, 92: 2, 98: 2, 99: 2, 105: 2, 110: 2, 117: 4, 119: 2, 122: 2, 138: 2, 139: 2, 143: 2, 150: 2, 151: 2, 154: 2, 155: 2, 158: 2, 165: 2, 167: 4, 170: 2, 174: 6, 185: 2, 189: 2, 190: 2, 195: 2, 201: 2, 206: 4, 210: 6, 217: 2, 222: 2, 226: 4, 233: 2, 234: 2, 246: 2, 258: 2, 265: 2, 282: 2, 293: 2, 310: 2, 350: 2, 361: 2, 365: 2, 376: 2, 397: 2, 421: 2, 430: 2, 452: 2, 457: 2, 463: 2, 491: 2, 495: 2, 643: 2, 655: 2, 671: 2, 673: 2, 684: 2, 726: 2, 788: 2}
+    spatial spread max|f_i - mean| hist (f_i*4 - T abs max): {0: 4, 3: 10, 5: 4, 6: 2, 7: 2, 8: 12, 9: 8, 11: 2, 12: 6, 13: 16, 14: 8, 15: 6, 16: 36, 17: 26, 18: 6, 19: 16, 20: 14, 21: 2, 22: 8, 23: 22, 24: 10, 25: 8, 26: 2, 27: 4, 30: 2, 31: 2, 32: 2}
+    reading (observer side, labelled): at rest (all equal): 4; light-like (e2=0): 2 (of which all zero: 0); time-like (e2>0): 200; space-like (e2<0): 38
+    b_j Gram (the four fixed vectors): [[162, 162, 76, 164], [162, 244, 91, 186], [76, 91, 46, 95], [164, 186, 95, 244]]
+  p=0 in frames: distinct 240; span rank 4; gcd of sampled 4x4 minors (lattice index) 1
+    sum T=f1+..+f4 hist: {-45: 1, -43: 1, -41: 2, -38: 1, -37: 2, -36: 1, -33: 2, -32: 2, -31: 2, -29: 2, -28: 4, -27: 3, -26: 2, -25: 2, -24: 3, -23: 3, -22: 2, -21: 1, -20: 3, -19: 3, -18: 4, -17: 4, -16: 4, -15: 4, -14: 5, -13: 4, -12: 5, -11: 2, -10: 6, -9: 5, -8: 6, -7: 2, -6: 3, -5: 5, -4: 7, -3: 2, -2: 4, -1: 4, 0: 4, 1: 4, 2: 4, 3: 2, 4: 7, 5: 5, 6: 3, 7: 2, 8: 6, 9: 5, 10: 6, 11: 2, 12: 5, 13: 4, 14: 5, 15: 4, 16: 4, 17: 4, 18: 4, 19: 3, 20: 3, 21: 1, 22: 2, 23: 3, 24: 3, 25: 2, 26: 2, 27: 3, 28: 4, 29: 2, 31: 2, 32: 2, 33: 2, 36: 1, 37: 2, 38: 1, 41: 2, 43: 1, 45: 1}
+    e2=sum_{i<j} f_i f_j hist: {-121: 2, -102: 2, -97: 2, -79: 2, -76: 2, -71: 2, -64: 2, -61: 2, -58: 2, -57: 2, -49: 2, -43: 2, -41: 2, -36: 2, -31: 4, -29: 2, -28: 2, -26: 4, -25: 4, -23: 4, -21: 4, -17: 4, -16: 2, -12: 2, -7: 4, -3: 2, -1: 4, 0: 2, 1: 2, 2: 4, 4: 2, 5: 2, 6: 2, 7: 4, 8: 4, 9: 4, 12: 4, 14: 2, 15: 2, 23: 2, 24: 2, 27: 2, 29: 4, 31: 4, 33: 2, 36: 2, 37: 6, 40: 2, 47: 2, 51: 2, 53: 4, 54: 2, 56: 2, 61: 2, 65: 2, 66: 2, 69: 2, 71: 4, 72: 2, 73: 2, 77: 2, 81: 2, 83: 2, 91: 2, 95: 2, 96: 2, 104: 2, 119: 2, 131: 2, 132: 4, 140: 2, 141: 2, 144: 2, 147: 2, 163: 2, 170: 2, 180: 2, 202: 2, 209: 2, 213: 2, 215: 2, 219: 4, 227: 2, 239: 2, 247: 2, 252: 2, 281: 2, 296: 2, 317: 2, 324: 2, 340: 2, 368: 2, 387: 2, 411: 2, 422: 2, 461: 2, 485: 2, 562: 2, 636: 2}
+    p2=sum f_i^2 hist: {2: 4, 4: 4, 5: 2, 6: 2, 7: 4, 9: 2, 16: 2, 17: 2, 18: 2, 19: 2, 23: 2, 26: 4, 28: 2, 34: 2, 36: 2, 38: 2, 42: 2, 47: 2, 50: 2, 52: 2, 53: 4, 57: 2, 58: 4, 59: 4, 60: 2, 62: 2, 63: 2, 66: 4, 67: 4, 70: 2, 71: 2, 76: 2, 77: 2, 78: 2, 82: 2, 86: 4, 89: 2, 93: 2, 94: 2, 95: 4, 97: 2, 105: 2, 106: 2, 132: 2, 134: 2, 136: 2, 138: 2, 146: 2, 150: 6, 169: 2, 180: 2, 187: 2, 191: 2, 198: 2, 201: 2, 202: 2, 206: 2, 209: 2, 210: 2, 219: 2, 227: 2, 230: 4, 233: 2, 234: 2, 242: 2, 246: 2, 249: 4, 261: 2, 268: 2, 270: 2, 291: 2, 294: 2, 299: 2, 300: 2, 302: 2, 306: 2, 311: 2, 330: 2, 346: 2, 347: 2, 350: 2, 369: 2, 373: 2, 380: 2, 388: 2, 390: 2, 399: 2, 403: 2, 409: 2, 441: 2, 447: 2, 467: 2, 474: 2, 486: 2, 487: 2, 501: 2, 520: 2, 521: 2, 522: 2, 557: 2, 577: 2, 595: 2, 633: 2, 711: 2, 1181: 2}
+    spatial spread max|f_i - mean| hist (f_i*4 - T abs max): {0: 6, 2: 8, 3: 4, 4: 12, 5: 6, 6: 6, 8: 6, 9: 6, 10: 2, 11: 2, 13: 2, 19: 2, 20: 2, 21: 8, 22: 8, 23: 12, 24: 12, 25: 8, 26: 8, 27: 2, 28: 2, 33: 8, 35: 8, 36: 10, 37: 10, 38: 10, 39: 8, 40: 22, 41: 2, 42: 10, 43: 4, 44: 2, 45: 6, 47: 2, 49: 6, 51: 2, 53: 2, 54: 2, 75: 2}
+    reading (observer side, labelled): at rest (all equal): 6; light-like (e2=0): 2 (of which all zero: 0); time-like (e2>0): 168; space-like (e2<0): 70
+    b_j Gram (the four fixed vectors): [[30, 45, 27, 68], [45, 244, -45, 266], [27, -45, 78, -34], [68, 266, -34, 472]]
+done

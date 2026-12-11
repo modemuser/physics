@@ -1,0 +1,13 @@
+{
+  "tanh(phi + i*pi/2) - 1/tanh(phi)": "0",
+  "exp(-2(phi + i*pi/2)) + exp(-2*phi)": "0",
+  "u' - 1/u": "0",
+  "N' + N": "0",
+  "alpha' + alpha/u": "0",
+  "omega' - omega/u": "0",
+  "alpha' + omega' - 1": "0",
+  "psi' - psi/u": "0",
+  "radial metric: psi'^4 (drho'/drho)^2 - psi^4": "0",
+  "angular metric: psi'^4 rho'^2 - psi^4 rho^2": "0",
+  "discrete shell mirror: rho_k' - (M/2 - k*M/B)": "0"
+}

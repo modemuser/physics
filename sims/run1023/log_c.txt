@@ -1,0 +1,8 @@
+lone body, uniform field 0.02: writes 0.37849 per step (between 0.37826 and 0.37879; largest change from step to step 1.4e-03 of it); over the forced amount of the law averaged over the packet, at the field read 0.9988; field read, mean over the body, at the end 0.02058
+   site by site: the negative amounts add up to -0.1279 per step; 7 sites from the centre along the spin the field read alternates by 1.04e-06 (field there 0.02064)
+lone body, uniform field 0.005: writes 0.38717 per step (between 0.38542 and 0.38955; largest change from step to step 1.1e-02 of it); over the forced amount of the law averaged over the packet, at the field read 1.0002; field read, mean over the body, at the end 0.00558
+   site by site: the negative amounts add up to -0.3576 per step; 7 sites from the centre along the spin the field read alternates by 1.85e-06 (field there 0.00563)
+lone body, uniform field 0.001: writes 0.39068 per step (between 0.36892 and 0.41687; largest change from step to step 1.3e-01 of it); over the forced amount of the law averaged over the packet, at the field read 1.0183; field read, mean over the body, at the end 0.00160
+   site by site: the negative amounts add up to -0.7908 per step; 7 sites from the centre along the spin the field read alternates by 2.99e-06 (field there 0.00163)
+lone body, uniform field 0.0003: writes 0.39005 per step (between 0.26232 and 0.54110; largest change from step to step 9.9e-01 of it); over the forced amount of the law averaged over the packet, at the field read 1.1653; field read, mean over the body, at the end 0.00090
+   site by site: the negative amounts add up to -1.1352 per step; 7 sites from the centre along the spin the field read alternates by 3.62e-05 (field there 0.00091)

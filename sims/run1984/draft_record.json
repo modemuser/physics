@@ -1,0 +1,23 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-07",
+ "kind": "result",
+ "rung": "The up type",
+ "rests": [],
+ "origin": "ours",
+ "status": "computed",
+ "open_class": "lead",
+ "weight": "major",
+ "see": [
+  "CRY-1745",
+  "CRY-1730",
+  "CRY-1626",
+  "CRY-1629",
+  "CRY-1704",
+  "CRY-1742"
+ ],
+ "title": "The ring of five as a complex number Z_m is a clock: for single-place states Z = 30 e^(i(36 - 72 k) degrees); its Re(Z conj Z) table is rank 2 per character (third mass 0), the sum over both characters rank 3 and always lifts the up type's zero, and the join-root table has three nonzero masses",
+ "statement": "Observer side; tick's own labels; Frenkel-Kac sign of run 1966/1968; one colour. Computed exactly (run 1984; sympy, Q(sqrt5); core/). Objects: Z_m(a) = sum_j exp(2 pi i m j/5) f5_j(a), f5_j(a) = <a, B5_j> the scalar ring-of-five components (not the frames of run 1981), m = 1, 2. STRUCTURE: (1) Z_m(W a) = exp(-2 pi i m/5) Z_m(a); Q, u^c, Q(-1/3), e^c at one place have the same Z, modulus 30, phase 36 - 72 k degrees on places 1, 2, 3, 4, X; pair states have |Z_1|^2 = 1350 +- 450 sqrt5; |Z_2|^2 is the Galois conjugate. (2) H = Z(a) conj Z(b) is an outer product (a factor, rank 1); S = Re H has rank 2 per character: three generations get masses (s1, s2, 0): up places 1,2,3: (1628.1, 1071.9, 0) for m = 1, (2078.1, 621.9, 0) for m = 2; lepton and down (three generations left by {1,X}): (1917.0, 1628.1, 0) and (2243.4, 621.9, 0); the sum over both characters (rational) has rank 3: up S_sum = 900 (5/2 I - 1/2 J): (2250, 2250, 900); lepton and down (2250, 2250, 1800) for every pair {i, X}. (3) With M of CRY-1626 (v = (-a, b, c)): det(M + eps S) = eps v^T S v + ..., v^T S_1 v = 900 |sum v_i e^(-i phi_i)|^2 (zero on a cone), v^T S_sum v = 2250 r^2 - 450 (-a + b + c)^2 >= 900 r^2: the character-summed ring of five always lifts the zero. (4) T = Re(Z(a) Z(b) Z(h)) on closed triples is not real (Im != 0), symmetric with zero diagonal for the up type, a function of the pair of places there: T_sum = 13500 [[0,-2,3],[-2,0,3],[3,3,0]], masses 13500 (2, sqrt19 - 1, sqrt19 + 1); it has three different nonzero masses with no amount put in. (5) Class C (lifted mirrors 1~4, 2~3): all three kept states carry the term and the singular values equal the unprojected ones. (6) m = 2 is m = 1 with the places renamed by k -> 2k mod 5; the day vector has Z = 0; nothing found picks a character. (7) Ratios of order one (smallest nonzero 0.056); phi occurs inside mass^2 only. NOT shown: that a mass is Re(Z conj Z) or Re(Z Z Z(h)) (both candidates); any value of the amounts a, b, c, kappa (free); the frame version of Z; the colour-0 generation of the down type beyond one colour; Lean. Measured ratios (PDG files of the repo) were read after the computation as a guide: up 1.25e-5 : 7.4e-3 : 1, down 1.1e-3 : 2.2e-2 : 1, lepton 2.9e-4 : 6.0e-2 : 1; none of the tables has a small ratio.",
+ "open": "A lead. STRUCTURE: the formulas above. READING (not claimed): the ring of five as the symmetric term that lifts the up type's zero, and the join-root table T as the one with no free number. Next: the frame version Z_frame(a) and its product with the joining root's frame; and why the T table's scale (10^4) is 10 times the S table's (10^3)."
+}

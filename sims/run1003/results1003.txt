@@ -1,0 +1,13 @@
+kmax=0.50  wave-rule residual 1.11e-15  norm drift 2.22e-16  max a^2/((1-k)N) 1.609e-03  max|a| first 1.659 last 1.494
+kmax=0.95  wave-rule residual 1.78e-15  norm drift 4.44e-16  max a^2/((1-k)N) 1.765e-02  max|a| first 2.243 last 2.127
+kmax=0.00  wave-rule residual 9.99e-16  norm drift 2.22e-16  max a^2/((1-k)N) 1.777e-03  max|a| first 1.167 last 1.254
+one cell k=0.5
+  t=  100  three-term max|a| so far     15.177   walk max|a| so far   0.500  norm drift 0.0e+00
+  t= 1000  three-term max|a| so far    149.253   walk max|a| so far   0.533  norm drift -3.3e-16
+  t= 2000  three-term max|a| so far    299.989   walk max|a| so far   0.541  norm drift -2.2e-16
+  t= 4000  three-term max|a| so far    598.808   walk max|a| so far   0.541  norm drift -1.1e-15
+blob K=0.5 width 1
+  t=  100  three-term max|a| so far      4.087   walk max|a| so far   0.749  norm drift -1.1e-15
+  t= 1000  three-term max|a| so far     39.614   walk max|a| so far   0.766  norm drift -1.4e-14
+  t= 2000  three-term max|a| so far     79.441   walk max|a| so far   0.775  norm drift -2.8e-14
+  t= 4000  three-term max|a| so far    158.708   walk max|a| so far   0.792  norm drift -5.5e-14

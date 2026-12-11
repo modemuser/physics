@@ -1,0 +1,40 @@
+=== B11: TheUniversalMark ===
+1. Exact closed form for Batch 17 B1's M = 0.456947 (has_mpmath=True):
+   Watson BCC G_0 = Gamma(1/4)^4 / (4 pi^3) = (4/pi^2) K(1/sqrt(2))^2
+   G_0 (Gamma)  = 1.3932039296856768591842462603253682426574812175156
+   G_0 (EllipK) = 1.3932039296856768591842462603253682426574812175156  (|diff|=1.5558e-61)
+   G_0 (N=128 Fourier sum) = 1.38885821
+   Batch 17 B1 formula: J(q) = q / (1 + q*(G_0 - 1)), M(q) = (2 / pi) * J(q).
+   At q = 1 (universal per-tick shear X_tick^2 / 2 = 1):
+     J(1) = 1 / (1 + 1*(G_0 - 1)) = 1 / G_0 = 0.717770011046
+     M    = 2 / (pi * G_0) = 8 * pi^2 / Gamma(1/4)^4 = 0.45694658104446362537496662254768333661176773001483
+     (matches Batch 17 B1's M_universal_X2 = 0.456947 to all 6 reported digits!)
+   Where are 15 and 2?
+     - Factor 2 comes from continuum BCC Green asymptotics u = M / (2 rho) with G_BCC(rho) ~ 1 / (pi rho), giving M = (2 / pi) * J.
+     - Number 15 (X_day^2 / 2 = 15 per 15-tick day) is NOT in M = 2/(pi G_0)! Batch 17 B1 divided per-day 15 by 15 ticks to get q = 1.
+     - If instead one puts q = 15 into J(q): J(15) = 2.174524763992130250495269, giving (2/pi)*J(15) = 1.384345460260338503163839, or per tick /15 = 0.09228969735068923354425593 (neither equals 0.456947).
+     - Compare CRY-582's 3-visit formula 2 / (pi * (3 G_0 - 1)) = 0.2002193395302456272610383.
+
+2. Equivalence check: G_eff = M / m across labels & walk mass shell:
+   Rule (f) (X_tick^2 / 2 = 1 per tick for all 240 E8 roots) gives:
+     M = 0.4569465810 IDENTICAL for every root label (all leptons, quarks, bosons, any ring).
+   Meanwhile on the stack / walk mass shell (TheFallOnTheWalk, N_0/N = (pi - m)/m):
+     m_small (0.05)  : m=0.0500, N_turn/N_0=0.016173, u_turn=0.968169, G_eff=M/m=9.138932
+     m_med (0.50)    : m=0.5000, N_turn/N_0=0.189280, u_turn=0.681690, G_eff=M/m=0.913893
+     m_large (1.00)  : m=1.0000, N_turn/N_0=0.466942, u_turn=0.363380, G_eff=M/m=0.456947
+   Conflict stated plainly:
+     - If inertia uses the walk rest-mass angle m (which differs across families/rings) while active mass M uses X^2/2 = 1 (constant), then G_eff = M/m differs by species: EQUIVALENCE FAILS.
+     - For G = M/m to be universal, either (i) inertial rest mass m must ALSO be proportional to the universal second-order term X^2/2 (forcing every species' bare m equal -> conflicts with distinct fermion masses), OR (ii) active gravity must source on m (rest energy), not on raw X^2/2 alone (breaking rule (f)).
+
+3. Comparison with 1/2 (CRY-1208) and 19/40 = 0.475:
+   19/40                = 0.4750000000  (diff from M = +1.805342e-02, rel=+3.9509%)
+   1/2                  = 0.5000000000  (diff from M = +4.305342e-02, rel=+9.4220%)
+   2/(pi*G_0)           = 0.4569465810  (diff from M = +0.000000e+00, rel=+0.0000%)
+   2/pi                 = 0.6366197724  (diff from M = +1.796732e-01, rel=+39.3204%)
+   (19/40)*(2/pi)*1.5   = 0.4535915878  (diff from M = -3.354993e-03, rel=-0.7342%)
+   1 / sqrt(5)          = 0.4472135955  (diff from M = -9.732986e-03, rel=-2.1300%)
+   1 / (1 + 3*(G0-1))   = 0.4587972982  (diff from M = +1.850717e-03, rel=+0.4050%)
+   Result: M = 8 pi^2 / Gamma(1/4)^4 is transcendental; it is NOT 19/40 (off by 3.95%) and NOT an algebraic function of 1/2.
+   Where 1/2 enters: only linearly as a factor (1/2 in X^2/2 = 1 sets q = 1 instead of q = 2; and 1/2 in u = M/(2 rho) sets the 2 in M = 2/(pi G_0)).
+
+Done B11.

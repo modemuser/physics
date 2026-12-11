@@ -1,0 +1,25 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-07",
+ "kind": "result",
+ "rung": "Two places as one",
+ "rests": [],
+ "origin": "ours",
+ "status": "computed",
+ "open_class": "lead",
+ "weight": "major",
+ "see": [
+  "CRY-1704",
+  "CRY-1632",
+  "CRY-1739",
+  "CRY-1733",
+  "CRY-1695",
+  "CRY-1576",
+  "CRY-1735",
+  "CRY-1611"
+ ],
+ "title": "The frame's two pairs {1,4}, {2,3} taken as the two mirrors: a joining root on any pair holding X gives class C, rank three, with run 1968's closed forms; the mirror 2~3 identifies equal frames, 1~4 shifts a frame along n_1 - n_3; (1 4)(2 3) inverts W^6, not the turn of four",
+ "statement": "Tick's own labels, standard order, one colour, bracket sign standard. Computed exactly (run 1979; run 1968's code and core/). (1) Mirrors on {1,4} and {2,3} (lifts of the reflections in the movers 1>4, 2>3), X left over: J = {1,4},{2,3} class A (ranks 2,3,3), J = {1,X},{4,X},{2,X},{3,X} class C, J = {1,2},{1,3},{2,4},{3,4} class B. In class C, with the kept sectors Q: i, u^c: -i (or both conjugated), ranks (3,3,3), lepton = down, up m^2 = (x-B^2)(x^2-(A^2+v^2)x+v^4/4), down = lepton m^2 = (x-A^2)(x-B^2)(x-(A^2+B^2+v^2/2)), A the amount on the mirror pair sharing a place with J, B on the other, identical for the four J up to a <-> b; same-sign kept sectors give ranks (2,2,2) and run 1968's forms fail. (2) Frames are linear: v(s_b a) = v(a) - <a,b> v(b); v(b_23) = 0, v(b_14) = (0,-2,0,2) (T = 0, m^2 = -8). All 57 pairs identified by 2~3 have identical frames; the 57 of 1~4 have equal own time, spatial parts not opposite, differing by +-(0,2,0,-2). (3) R = s_{1>4} s_{2>3} is the Weyl element of (1 4)(2 3) fixing the 20 gauge roots (CRY-1733); R^2 = 1; R W^6 R = W^-6 as matrices (W the tick, ring 1,2,3,4,X); R is the reflection of the ring of five fixing X; no element of the mirror group inverts C4 and C4 does not permute the five chi; v(R a) = v(a) - <a,b_14>(0,-2,0,2), a link reversal on 126 of 240 roots only. (4) With a^2:b^2:v^2 set by |m^2|, T^2 or |s|^2 of the frame (a guess, not a result) the class-C masses are within a factor 4.4 of each other or contain a zero. (5) Ten neutral doublet members: 4 kept by the mirrors; one without a mass in class C, two in A and B. NOT shown: that the frame's pairs are the mirrors, which J, the kept sectors, any amount, a hierarchy, Lean.",
+ "open": "A lead. STRUCTURE: the class-C tables on the frame's own pairs; v(b_23) = 0; R inverts W^6. READING (not claimed): the frame's pairs are the mirrors. By hand: the mirror choice, J among four, the conjugate kept sectors, the amounts. Next: the same with the pentagon reflection built from W^6 and the ring, and what fixes a, b, v."
+}

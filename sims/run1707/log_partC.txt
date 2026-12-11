@@ -1,0 +1,52 @@
+c^1 from planes equals Ce: True
+g_j: {1: np.float64(19.479362636440637), 7: np.float64(4.9236373032060055), 11: np.float64(2.228841296058524), 13: np.float64(3.368158764294624)}  eig M: [ 2.22884  3.36816  4.92364 19.47936]
+60 PF_a^2 by node: {1: np.float64(2.228841), 2: np.float64(4.923637), 3: np.float64(8.817954), 4: np.float64(19.479363), 5: np.float64(12.89025), 6: np.float64(7.440454), 7: np.float64(3.368159), 8: np.float64(0.851342)}
+pocket step length^2 |rho_0|^2_G = 29.999999999999496   |rho_1|^2_G: 29.9999999999995  (exact: 2 + sum_l <rho_0,rho_l>^2, integers)
+integer inner products <theta, c^l theta>, l=0..29: [2, 1, 1, 1, 1, 1, 0, 0, 0, 0, -1, -1, -1, -1, -1, -2, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 1]  sum squares: 28 -> |rho|^2_G = 30
+pocket-metric cos(angle between link 0 and link 1) = 0.8333333333333305  angle rad 0.5856855434571561  Euclid cos 0.49999999999999367 angle 1.047197551196605
+W1: flat bands (phase 0 or pi) = 28  dispersive phases [np.float64(-0.23948529943293373), np.float64(0.23948529943293378)]  mean-cos mu = 0.23948529943293365
+W1 cone: v_j^2 = g_j/30: {1: np.float64(0.6493120878813545), 7: np.float64(0.16412124344020018), 11: np.float64(0.07429470986861747), 13: np.float64(0.1122719588098208)}   = 2 PF_a^2: {4: np.float64(0.649312), 2: np.float64(0.164121), 1: np.float64(0.074295), 7: np.float64(0.112272)}
+   in the pocket metric (xi norm^2 = |xi_j|^2/(1+g_j)): v_j^2 = g_j(1+g_j)/30: {1: np.float64(13.297497711946672), 7: np.float64(0.9721947198909238), 11: np.float64(0.23988582730247882), 13: np.float64(0.49042174085964363)}
+W2 (tick hop): bands at xi=0 are -exp(2 pi i n/30): phases [-14, -13, -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] (units 2pi/30)
+  plane m= 1: dispersive band at +14 (units 2pi/30 = pi -/+ 2 pi m/30), shift = -/+ kappa |xi|^2, kappa numeric 1.560923, R^2/(4 sin(2 pi m/30)) = 1.561509, rel diff 3.8e-04
+  plane m= 7: dispersive band at +8 (units 2pi/30 = pi -/+ 2 pi m/30), shift = -/+ kappa |xi|^2, kappa numeric 0.082512, R^2/(4 sin(2 pi m/30)) = 0.082513, rel diff 4.1e-06
+  plane m=11: dispersive band at -4 (units 2pi/30 = pi -/+ 2 pi m/30), shift = -/+ kappa |xi|^2, kappa numeric 0.049987, R^2/(4 sin(2 pi m/30)) = 0.049987, rel diff 3.4e-06
+  plane m=13: dispersive band at -2 (units 2pi/30 = pi -/+ 2 pi m/30), shift = -/+ kappa |xi|^2, kappa numeric 0.138013, R^2/(4 sin(2 pi m/30)) = 0.138016, rel diff 1.7e-05
+  kappa_j = PF_a^2 / sin(2 pi m_j/30) with a = 4,2,1,7 : {1: np.float64(1.5615093247702516), 7: np.float64(0.08251263456569034), 11: np.float64(0.04998669661791061), 13: np.float64(0.13801554485084536)}
+  per-band exponent p in shift ~ |xi|^p (generic xi), band index in units of 2pi/30:
+    [(-14, 2.0), (-13, 4.0), (-12, 6.0), (-11, 4.0), (-10, 6.0), (-9, 4.0), (-8, 1.99), (-7, 4.0), (-6, 6.0), (-5, 4.0), (-4, 1.99), (-3, 4.0), (-2, 1.99), (-1, 3.99), (0, 3.0), (0, 3.0), (1, 3.99), (2, 1.99), (3, 4.0), (4, 1.99), (5, 4.0), (6, 6.0), (7, 4.0), (8, 1.99), (9, 4.0), (10, 6.0), (11, 4.0), (12, 6.0), (13, 4.0), (14, 2.0)]
+  bands with quadratic (p~2) dispersion: 8  bands with shift < 1e-12 (frozen to numerical zero): 0
+
+C(i) quarter turn
+J = c^{15/2}: J^2 = -1: True  commutes with c: True  preserves 1+M: True  orthogonal: True
+   J rho_0 a root of E8? False   fraction of the 240 roots sent to roots by J: 0.0
+   root-preserving isometries commuting with c (g theta = r): 30 ; of them with r in theta's orbit: 30  (expected: the 30 powers of c)
+   dispersion test: max over 40 random xi (|xi| ~ 0.5 and ~2) of |cos mu(J xi) - cos mu(xi)|, and of band phases of U2 (sorted) differences
+   eps (1, 1, 1, 1)  |xi|=0.5: cos-mu 2.19e-04 bands 3.43e-02 | |xi|=2: cos-mu 4.85e-02 bands 1.56e-01
+   eps (1, 1, 1, -1)  |xi|=0.5: cos-mu 1.51e-04 bands 2.54e-02 | |xi|=2: cos-mu 2.69e-02 bands 1.66e-01
+   eps (1, 1, -1, 1)  |xi|=0.5: cos-mu 1.52e-06 bands 2.78e-02 | |xi|=2: cos-mu 4.13e-03 bands 1.43e-01
+   eps (1, 1, -1, -1)  |xi|=0.5: cos-mu 2.34e-04 bands 3.83e-02 | |xi|=2: cos-mu 3.36e-02 bands 1.60e-01
+   eps (1, -1, 1, 1)  |xi|=0.5: cos-mu 1.23e-04 bands 3.48e-02 | |xi|=2: cos-mu 3.73e-02 bands 1.77e-01
+   eps (1, -1, 1, -1)  |xi|=0.5: cos-mu 1.67e-04 bands 3.12e-02 | |xi|=2: cos-mu 2.86e-02 bands 1.74e-01
+   eps (1, -1, -1, 1)  |xi|=0.5: cos-mu 1.12e-04 bands 4.51e-02 | |xi|=2: cos-mu 2.46e-02 bands 1.95e-01
+   eps (1, -1, -1, -1)  |xi|=0.5: cos-mu 1.61e-04 bands 4.27e-02 | |xi|=2: cos-mu 4.27e-02 bands 1.48e-01
+   eps (-1, 1, 1, 1)  |xi|=0.5: cos-mu 2.63e-04 bands 4.37e-02 | |xi|=2: cos-mu 3.49e-02 bands 1.46e-01
+   eps (-1, 1, 1, -1)  |xi|=0.5: cos-mu 1.36e-04 bands 4.34e-02 | |xi|=2: cos-mu 2.42e-02 bands 1.75e-01
+   eps (-1, 1, -1, 1)  |xi|=0.5: cos-mu 1.74e-04 bands 2.98e-02 | |xi|=2: cos-mu 3.79e-02 bands 1.55e-01
+   eps (-1, 1, -1, -1)  |xi|=0.5: cos-mu 1.45e-04 bands 3.25e-02 | |xi|=2: cos-mu 3.58e-02 bands 1.63e-01
+   eps (-1, -1, 1, 1)  |xi|=0.5: cos-mu 2.53e-04 bands 4.86e-02 | |xi|=2: cos-mu 4.72e-02 bands 1.75e-01
+   eps (-1, -1, 1, -1)  |xi|=0.5: cos-mu 1.16e-06 bands 3.82e-02 | |xi|=2: cos-mu 2.69e-03 bands 1.69e-01
+   eps (-1, -1, -1, 1)  |xi|=0.5: cos-mu 1.22e-04 bands 3.47e-02 | |xi|=2: cos-mu 2.47e-02 bands 1.92e-01
+   eps (-1, -1, -1, -1)  |xi|=0.5: cos-mu 2.19e-04 bands 4.44e-02 | |xi|=2: cos-mu 4.35e-02 bands 1.73e-01
+   exact: sign choices with eps.n = 0 mod 4 on the generators (-7,1,0,0),(-11,0,1,0),(-13,0,0,1): [(1, -1, -1, 1), (-1, 1, 1, -1)]  (the generator (30,0,0,0) always gives 30 eps_1 = 2 mod 4: broken at harmonic order 30 only)
+   lowest harmonic order (|n|_1, n_j <= 6) breaking J_eps: {(1, 1, 1, 1): 4, (1, 1, 1, -1): 4, (1, 1, -1, 1): 6, (1, 1, -1, -1): 4, (1, -1, 1, 1): 4, (1, -1, 1, -1): 4, (1, -1, -1, 1): 4, (1, -1, -1, -1): 4, (-1, 1, 1, 1): 4, (-1, 1, 1, -1): 4, (-1, 1, -1, 1): 4, (-1, 1, -1, -1): 4, (-1, -1, 1, 1): 4, (-1, -1, 1, -1): 6, (-1, -1, -1, 1): 4, (-1, -1, -1, -1): 4}
+
+C(ii) angle search; target 2/9 = 0.222222222 (guide; fitted value 0.222222047)
+   7/30 turn                                0.233333  rel diff from 2/9 = 0.050
+   2 pi 1/30 rad                            0.209440  rel diff from 2/9 = 0.058
+   pi/15                                    0.209440  rel diff from 2/9 = 0.058
+   R_7^2/2                                  0.164121  rel diff from 2/9 = 0.261
+   kappa_13                                 0.138013  rel diff from 2/9 = 0.379
+   PF_a^2 (plane 1)                         0.324656  rel diff from 2/9 = 0.461
+   R_13^2/2                                 0.112272  rel diff from 2/9 = 0.495
+   kappa_7                                  0.082512  rel diff from 2/9 = 0.629

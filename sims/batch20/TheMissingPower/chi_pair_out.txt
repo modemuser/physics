@@ -1,0 +1,29 @@
+J1 Extended: One chi (4 numbers) vs Pair of chi (10 numbers = 4x4 link table)
+======================================================================================
+1) Exact SymPy identities (4 null links G = J - I <-> Minkowski eta = diag(1,-1,-1,-1)):
+   V^T eta V - (J - I)         = Matrix([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])
+   Tr(G^-1 h) - Tr(eta Psi)    = 0
+   Tr(G^-1 h G^-1 h) - Tr(...) = 0
+
+2) Exact BCC O_h averages over symmetric A (arbitrary trace T; GR exact = 1/5 (AA - T^2/3)):
+   Target P_GR                 = 2*(a00**2 - a00*a11 - a00*a22 + 3*a01**2 + 3*a02**2 + a11**2 - a11*a22 + 3*a12**2 + a22**2)/15
+   -- Candidate 1: One chi at a place (A_0, A_vec) --
+   chi Minkowski det (T=0)     = -(a00**2 + a00*a11 + a01**2 + a02**2 + a11**2 + a12**2)/10   (WRONG SIGN: -1/4 P_GR)
+   chi Maxwell perp  (T=0)     = (a00**2 + a00*a11 + a01**2 + a02**2 + a11**2 + a12**2)/10   (spin-1 vector only: +1/4 P_GR, ZERO TT)
+   chi with w=-4     (T=0)     = -3*(a00**2 + a00*a11 + a01**2 + a02**2 + a11**2 + a12**2)/5   (-3/2 P_GR)
+   -- Candidate 2: Pair of chi at a place (symmetric 4x4 table Psi_{mu nu}, 10 entries) --
+   Raw Frobenius 2 Tr(eta dPsi eta dPsi) [automatic -4 on (0,i)!]:
+     General T                 = (4*a00**2 + a00*a11 + a00*a22 + 7*a01**2 + 7*a02**2 + 4*a11**2 + a11*a22 + 7*a12**2 + 4*a22**2)/15
+     T = 0 circular            = 7*(a00**2 + a00*a11 + a01**2 + a02**2 + a11**2 + a12**2)/15   (7/6 P_GR: (0,0) gets +2 instead of +1!)
+   Trace-reversed PF: 2 Tr(eta dPsi eta dPsi) - (Tr(eta dPsi))^2:
+     General T                 = 2*(a00**2 - a00*a11 - a00*a22 + 3*a01**2 + 3*a02**2 + a11**2 - a11*a22 + 3*a12**2 + a22**2)/15
+     Diff from exact GR (T!=0) = 0
+     Diff from TT proj  (T!=0) = 0
+
+3) 3D BCC 6-component numeric check (L=40 Sommerfeld, r_det=10.5, sigma=0.55):
+   omega   scalar(1/6)  flow_raw(1/12?->5/12)  chi_Maxw(1/4)  pair_raw(7/6)  pair_PF(1.00)
+    0.12     0.1364          0.4367             0.2626        0.7819        0.6481
+    0.16     0.1816          0.3591             0.2155        1.5432        1.3677
+    0.22     0.1475          0.4076             0.2440        0.7172        0.5791
+
+Runtime: 68.2 s

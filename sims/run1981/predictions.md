@@ -1,0 +1,9 @@
+# Run 1981: the ring of three and the ring of five in the frame (predictions, closed before any computation)
+
+Searched first (registry find, seen.py; words: ring of three frame / ring of five frame generations / golden ratio mass ratio / fifth root clock places): no record. Context: CRY-1649, CRY-1739, CRY-1742, CRY-1743, CRY-1734.
+
+1. Ring of three (f3c, f3s) and ring of five (four real forms, Q(sqrt5)): frames are C4-split with fixed parts 325/275 and 405/315, so own time T is nonzero for them. I expect the ring-of-three frame to be zero or pure-spatial on colourless roots only partly: I GUESS f3 vanishes on all roots with colour class 1 (colourless) since the colour clock is the ring of three; I do not know. I expect the ring of five's frame to depend on the place (yes), with own times of one pattern shifted by place. Ladders: I expect none of the new frames to be ladders (ladder is a property of the day sum).
+2. Three generations: I expect that no single product of the left or right state with h separates all three places for every kind, but that a PAIR of products (ring two and ring five, say) does for some kinds; with three distinct values for the lepton but degenerate for up (as the mirrors suggest). Ratios: O(1) to O(10), not the measured hierarchy. Do not know.
+3. Clock-and-shift on five states: certain in form (f5_j(W^6 a) = f5_(j-1)(a) since 6 = 1 mod 5), so N = 5; the question is whether the own-time vector has a nontrivial pattern; I do not know.
+4. Gram: all entries are invariant over generations (certain, cyclic permutation of links); entries that differ between places are expected to be exactly those involving the ring of five (and ring of three on coloured roots).
+5. Geometric growth: I expect none; Q(sqrt5) numbers will occur, golden-ratio powers perhaps as accidents; I report only what is there.

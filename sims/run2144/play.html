@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>run2144: player</title>
+<style>body{font:14px system-ui;margin:20px}canvas{border:1px solid #999;image-rendering:pixelated;width:576px;height:576px}</style>
+<h1>run2144: one soup and one lone root</h1>
+<p><select id="sel"></select> <button id="pp">pause</button> tick <span id="t"></span>
+ <input id="sp" type="range" min="1" max="30" value="8"> speed</p>
+<canvas id="c"></canvas>
+<p style="color:#666;font-size:12px">Each colour is one E8 root (hue by the root's index in core/e8.py's list); white is empty. Local page; data in frames.js.</p>
+<script src="frames.js"></script>
+<script>
+const sel=document.getElementById('sel'),c=document.getElementById('c'),g=c.getContext('2d');let F,buf,t=0,run=true,last=0;
+for(const k of Object.keys(FRAMES)){const o=document.createElement('option');o.textContent=k;sel.appendChild(o)}
+function pick(){F=FRAMES[sel.value];const s=atob(F.data);buf=new Uint8Array(s.length);for(let i=0;i<s.length;i++)buf[i]=s.charCodeAt(i);c.width=c.height=F.L;t=0}
+function hsl(i){const h=(i*137.5)%360,s=1,l=0.45,k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return[255*f(0),255*f(8),255*f(4)]}
+function draw(){const im=g.createImageData(F.L,F.L),n=F.L*F.L;for(let i=0;i<n;i++){const v=buf[t*n+i];const[r,gg,b]=v?hsl(v):[255,255,255];im.data.set([r,gg,b,255],4*i)}g.putImageData(im,0,0);document.getElementById('t').textContent=t}
+function loop(ts){if(run&&ts-last>1000/document.getElementById('sp').value){last=ts;draw();t=(t+1)%F.n}requestAnimationFrame(loop)}
+sel.onchange=pick;document.getElementById('pp').onclick=e=>{run=!run;e.target.textContent=run?'pause':'play'};pick();requestAnimationFrame(loop);
+</script>

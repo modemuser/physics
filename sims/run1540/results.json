@@ -1,0 +1,7829 @@
+{
+  "meta": {
+    "run": 1540,
+    "runtime_sec": 3.719,
+    "part1_sec": 2.558,
+    "part2_sec": 1.1578
+  },
+  "part1": {
+    "total_orbits_1_60": 1015,
+    "total_orbits_51_60": 331,
+    "sigma4_all_match_1_60": true,
+    "euler_prim_all_match_1_60": true,
+    "strictly_inc_omega": true,
+    "strictly_inc_omega_prim": true,
+    "raw_drops_1_60": [
+      {
+        "m": 7,
+        "M2": 14,
+        "prev": 4,
+        "cur": 3
+      },
+      {
+        "m": 9,
+        "M2": 18,
+        "prev": 6,
+        "cur": 5
+      },
+      {
+        "m": 13,
+        "M2": 26,
+        "prev": 8,
+        "cur": 5
+      },
+      {
+        "m": 15,
+        "M2": 30,
+        "prev": 8,
+        "cur": 7
+      },
+      {
+        "m": 17,
+        "M2": 34,
+        "prev": 9,
+        "cur": 8
+      },
+      {
+        "m": 19,
+        "M2": 38,
+        "prev": 10,
+        "cur": 7
+      },
+      {
+        "m": 21,
+        "M2": 42,
+        "prev": 13,
+        "cur": 10
+      },
+      {
+        "m": 25,
+        "M2": 50,
+        "prev": 15,
+        "cur": 10
+      },
+      {
+        "m": 27,
+        "M2": 54,
+        "prev": 14,
+        "cur": 13
+      },
+      {
+        "m": 29,
+        "M2": 58,
+        "prev": 15,
+        "cur": 14
+      },
+      {
+        "m": 31,
+        "M2": 62,
+        "prev": 16,
+        "cur": 13
+      },
+      {
+        "m": 33,
+        "M2": 66,
+        "prev": 21,
+        "cur": 16
+      },
+      {
+        "m": 37,
+        "M2": 74,
+        "prev": 23,
+        "cur": 16
+      },
+      {
+        "m": 39,
+        "M2": 78,
+        "prev": 22,
+        "cur": 19
+      },
+      {
+        "m": 41,
+        "M2": 82,
+        "prev": 23,
+        "cur": 22
+      },
+      {
+        "m": 43,
+        "M2": 86,
+        "prev": 23,
+        "cur": 19
+      },
+      {
+        "m": 45,
+        "M2": 90,
+        "prev": 29,
+        "cur": 25
+      },
+      {
+        "m": 46,
+        "M2": 92,
+        "prev": 25,
+        "cur": 24
+      },
+      {
+        "m": 49,
+        "M2": 98,
+        "prev": 32,
+        "cur": 24
+      },
+      {
+        "m": 51,
+        "M2": 102,
+        "prev": 30,
+        "cur": 26
+      },
+      {
+        "m": 55,
+        "M2": 110,
+        "prev": 34,
+        "cur": 28
+      },
+      {
+        "m": 57,
+        "M2": 114,
+        "prev": 41,
+        "cur": 32
+      }
+    ],
+    "census_51_60": [
+      {
+        "m": 51,
+        "M2": 102,
+        "raw_orbits": 26,
+        "prim_orbits": 26,
+        "omega_exact": "1712201/348364800",
+        "omega_over_omega1": "6848804",
+        "sigma_4": 6848804,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "6848804",
+        "euler_prim": 6848804,
+        "min_stab": 768,
+        "min_stab_orbit": "M102_22",
+        "min_stab_ade": "D4 + A1 + A1"
+      },
+      {
+        "m": 52,
+        "M2": 104,
+        "raw_orbits": 31,
+        "prim_orbits": 26,
+        "omega_exact": "185653/33177600",
+        "omega_over_omega1": "7797426",
+        "sigma_4": 7797426,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "7768864",
+        "euler_prim": 7768864,
+        "min_stab": 576,
+        "min_stab_orbit": "M104_26",
+        "min_stab_ade": "A3 + A3"
+      },
+      {
+        "m": 53,
+        "M2": 106,
+        "raw_orbits": 31,
+        "prim_orbits": 31,
+        "omega_exact": "3945241/696729600",
+        "omega_over_omega1": "7890482",
+        "sigma_4": 7890482,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "7890482",
+        "euler_prim": 7890482,
+        "min_stab": 720,
+        "min_stab_orbit": "M106_23",
+        "min_stab_ade": "A4 + A2"
+      },
+      {
+        "m": 54,
+        "M2": 108,
+        "raw_orbits": 34,
+        "prim_orbits": 30,
+        "omega_exact": "2286857/348364800",
+        "omega_over_omega1": "9147428",
+        "sigma_4": 9147428,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "9146034",
+        "euler_prim": 9146034,
+        "min_stab": 480,
+        "min_stab_orbit": "M108_24",
+        "min_stab_ade": "A1 + A4 + A1"
+      },
+      {
+        "m": 55,
+        "M2": 110,
+        "raw_orbits": 28,
+        "prim_orbits": 28,
+        "omega_exact": "2291473/348364800",
+        "omega_over_omega1": "9165892",
+        "sigma_4": 9165892,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "9165892",
+        "euler_prim": 9165892,
+        "min_stab": 720,
+        "min_stab_orbit": "M110_23",
+        "min_stab_ade": "A5"
+      },
+      {
+        "m": 56,
+        "M2": 112,
+        "raw_orbits": 41,
+        "prim_orbits": 33,
+        "omega_exact": "5247169/696729600",
+        "omega_over_omega1": "10494338",
+        "sigma_4": 10494338,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "10453504",
+        "euler_prim": 10453504,
+        "min_stab": 576,
+        "min_stab_orbit": "M112_35",
+        "min_stab_ade": "A1 + A3 + A2 + A1"
+      },
+      {
+        "m": 57,
+        "M2": 114,
+        "raw_orbits": 32,
+        "prim_orbits": 32,
+        "omega_exact": "2671601/348364800",
+        "omega_over_omega1": "10686404",
+        "sigma_4": 10686404,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "10686404",
+        "euler_prim": 10686404,
+        "min_stab": 480,
+        "min_stab_orbit": "M114_29",
+        "min_stab_ade": "A4 + A1 + A1"
+      },
+      {
+        "m": 58,
+        "M2": 116,
+        "raw_orbits": 32,
+        "prim_orbits": 32,
+        "omega_exact": "6011897/696729600",
+        "omega_over_omega1": "12023794",
+        "sigma_4": 12023794,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "12023794",
+        "euler_prim": 12023794,
+        "min_stab": 576,
+        "min_stab_orbit": "M116_20",
+        "min_stab_ade": "A2 + A1 + A3 + A1"
+      },
+      {
+        "m": 59,
+        "M2": 118,
+        "raw_orbits": 36,
+        "prim_orbits": 36,
+        "omega_exact": "6058681/696729600",
+        "omega_over_omega1": "12117362",
+        "sigma_4": 12117362,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "12117362",
+        "euler_prim": 12117362,
+        "min_stab": 576,
+        "min_stab_orbit": "M118_29",
+        "min_stab_ade": "A2 + A1 + A3 + A1"
+      },
+      {
+        "m": 60,
+        "M2": 120,
+        "raw_orbits": 40,
+        "prim_orbits": 33,
+        "omega_exact": "166829/16588800",
+        "omega_over_omega1": "14013636",
+        "sigma_4": 14013636,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "13962304",
+        "euler_prim": 13962304,
+        "min_stab": 432,
+        "min_stab_orbit": "M120_33",
+        "min_stab_ade": "A2 + A1 + A2 + A2"
+      }
+    ],
+    "census_summary_1_60": [
+      {
+        "m": 1,
+        "M2": 2,
+        "raw_orbits": 1,
+        "prim_orbits": 1,
+        "omega_exact": "1/1393459200",
+        "omega_over_omega1": "1",
+        "sigma_4": 1,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "1",
+        "euler_prim": 1,
+        "min_stab": 1393459200,
+        "min_stab_orbit": "M2_1",
+        "min_stab_ade": "E8 + A1"
+      },
+      {
+        "m": 2,
+        "M2": 4,
+        "raw_orbits": 2,
+        "prim_orbits": 2,
+        "omega_exact": "17/1393459200",
+        "omega_over_omega1": "17",
+        "sigma_4": 17,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "17",
+        "euler_prim": 17,
+        "min_stab": 92897280,
+        "min_stab_orbit": "M4_2",
+        "min_stab_ade": "D9"
+      },
+      {
+        "m": 3,
+        "M2": 6,
+        "raw_orbits": 2,
+        "prim_orbits": 2,
+        "omega_exact": "41/696729600",
+        "omega_over_omega1": "82",
+        "sigma_4": 82,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "82",
+        "euler_prim": 82,
+        "min_stab": 17418240,
+        "min_stab_orbit": "M6_2",
+        "min_stab_ade": "E7 + A2"
+      },
+      {
+        "m": 4,
+        "M2": 8,
+        "raw_orbits": 3,
+        "prim_orbits": 2,
+        "omega_exact": "13/66355200",
+        "omega_over_omega1": "273",
+        "sigma_4": 273,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "272",
+        "euler_prim": 272,
+        "min_stab": 5160960,
+        "min_stab_orbit": "M8_3",
+        "min_stab_ade": "D8"
+      },
+      {
+        "m": 5,
+        "M2": 10,
+        "raw_orbits": 3,
+        "prim_orbits": 3,
+        "omega_exact": "313/696729600",
+        "omega_over_omega1": "626",
+        "sigma_4": 626,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "626",
+        "euler_prim": 626,
+        "min_stab": 3628800,
+        "min_stab_orbit": "M10_3",
+        "min_stab_ade": "A9"
+      },
+      {
+        "m": 6,
+        "M2": 12,
+        "raw_orbits": 4,
+        "prim_orbits": 4,
+        "omega_exact": "697/696729600",
+        "omega_over_omega1": "1394",
+        "sigma_4": 1394,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "1394",
+        "euler_prim": 1394,
+        "min_stab": 1244160,
+        "min_stab_orbit": "M12_4",
+        "min_stab_ade": "E6 + A3"
+      },
+      {
+        "m": 7,
+        "M2": 14,
+        "raw_orbits": 3,
+        "prim_orbits": 3,
+        "omega_exact": "1201/696729600",
+        "omega_over_omega1": "2402",
+        "sigma_4": 2402,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "2402",
+        "euler_prim": 2402,
+        "min_stab": 645120,
+        "min_stab_orbit": "M14_3",
+        "min_stab_ade": "D7 + A1"
+      },
+      {
+        "m": 8,
+        "M2": 16,
+        "raw_orbits": 6,
+        "prim_orbits": 4,
+        "omega_exact": "4369/1393459200",
+        "omega_over_omega1": "4369",
+        "sigma_4": 4369,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "4352",
+        "euler_prim": 4352,
+        "min_stab": 362880,
+        "min_stab_orbit": "M16_5",
+        "min_stab_ade": "A8"
+      },
+      {
+        "m": 9,
+        "M2": 18,
+        "raw_orbits": 5,
+        "prim_orbits": 4,
+        "omega_exact": "949/199065600",
+        "omega_over_omega1": "6643",
+        "sigma_4": 6643,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "6642",
+        "euler_prim": 6642,
+        "min_stab": 311040,
+        "min_stab_orbit": "M18_4",
+        "min_stab_ade": "E6 + A2"
+      },
+      {
+        "m": 10,
+        "M2": 20,
+        "raw_orbits": 5,
+        "prim_orbits": 5,
+        "omega_exact": "5321/696729600",
+        "omega_over_omega1": "10642",
+        "sigma_4": 10642,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "10642",
+        "euler_prim": 10642,
+        "min_stab": 230400,
+        "min_stab_orbit": "M20_5",
+        "min_stab_ade": "D5 + A4"
+      },
+      {
+        "m": 11,
+        "M2": 22,
+        "raw_orbits": 5,
+        "prim_orbits": 5,
+        "omega_exact": "7321/696729600",
+        "omega_over_omega1": "14642",
+        "sigma_4": 14642,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "14642",
+        "euler_prim": 14642,
+        "min_stab": 138240,
+        "min_stab_orbit": "M22_5",
+        "min_stab_ade": "D6 + A2"
+      },
+      {
+        "m": 12,
+        "M2": 24,
+        "raw_orbits": 8,
+        "prim_orbits": 6,
+        "omega_exact": "533/33177600",
+        "omega_over_omega1": "22386",
+        "sigma_4": 22386,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "22304",
+        "euler_prim": 22304,
+        "min_stab": 80640,
+        "min_stab_orbit": "M24_7",
+        "min_stab_ade": "A7 + A1"
+      },
+      {
+        "m": 13,
+        "M2": 26,
+        "raw_orbits": 5,
+        "prim_orbits": 5,
+        "omega_exact": "14281/696729600",
+        "omega_over_omega1": "28562",
+        "sigma_4": 28562,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "28562",
+        "euler_prim": 28562,
+        "min_stab": 80640,
+        "min_stab_orbit": "M26_5",
+        "min_stab_ade": "A1 + A7"
+      },
+      {
+        "m": 14,
+        "M2": 28,
+        "raw_orbits": 8,
+        "prim_orbits": 8,
+        "omega_exact": "20417/696729600",
+        "omega_over_omega1": "40834",
+        "sigma_4": 40834,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "40834",
+        "euler_prim": 40834,
+        "min_stab": 46080,
+        "min_stab_orbit": "M28_6",
+        "min_stab_ade": "D5 + A3"
+      },
+      {
+        "m": 15,
+        "M2": 30,
+        "raw_orbits": 7,
+        "prim_orbits": 7,
+        "omega_exact": "12833/348364800",
+        "omega_over_omega1": "51332",
+        "sigma_4": 51332,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "51332",
+        "euler_prim": 51332,
+        "min_stab": 46080,
+        "min_stab_orbit": "M30_6",
+        "min_stab_ade": "D6 + A1"
+      },
+      {
+        "m": 16,
+        "M2": 32,
+        "raw_orbits": 9,
+        "prim_orbits": 6,
+        "omega_exact": "13981/278691840",
+        "omega_over_omega1": "69905",
+        "sigma_4": 69905,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "69632",
+        "euler_prim": 69632,
+        "min_stab": 40320,
+        "min_stab_orbit": "M32_7",
+        "min_stab_ade": "A7"
+      },
+      {
+        "m": 17,
+        "M2": 34,
+        "raw_orbits": 8,
+        "prim_orbits": 8,
+        "omega_exact": "41761/696729600",
+        "omega_over_omega1": "83522",
+        "sigma_4": 83522,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "83522",
+        "euler_prim": 83522,
+        "min_stab": 30240,
+        "min_stab_orbit": "M34_7",
+        "min_stab_ade": "A6 + A2"
+      },
+      {
+        "m": 18,
+        "M2": 36,
+        "raw_orbits": 10,
+        "prim_orbits": 8,
+        "omega_exact": "16133/199065600",
+        "omega_over_omega1": "112931",
+        "sigma_4": 112931,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "112914",
+        "euler_prim": 112914,
+        "min_stab": 20160,
+        "min_stab_orbit": "M36_9",
+        "min_stab_ade": "A1 + A6 + A1"
+      },
+      {
+        "m": 19,
+        "M2": 38,
+        "raw_orbits": 7,
+        "prim_orbits": 7,
+        "omega_exact": "65161/696729600",
+        "omega_over_omega1": "130322",
+        "sigma_4": 130322,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "130322",
+        "euler_prim": 130322,
+        "min_stab": 23040,
+        "min_stab_orbit": "M38_6",
+        "min_stab_ade": "D5 + A2 + A1"
+      },
+      {
+        "m": 20,
+        "M2": 40,
+        "raw_orbits": 13,
+        "prim_orbits": 10,
+        "omega_exact": "4069/33177600",
+        "omega_over_omega1": "170898",
+        "sigma_4": 170898,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "170272",
+        "euler_prim": 170272,
+        "min_stab": 14400,
+        "min_stab_orbit": "M40_10",
+        "min_stab_ade": "A4 + A4"
+      },
+      {
+        "m": 21,
+        "M2": 42,
+        "raw_orbits": 10,
+        "prim_orbits": 10,
+        "omega_exact": "49241/348364800",
+        "omega_over_omega1": "196964",
+        "sigma_4": 196964,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "196964",
+        "euler_prim": 196964,
+        "min_stab": 11520,
+        "min_stab_orbit": "M42_9",
+        "min_stab_ade": "D5 + A2"
+      },
+      {
+        "m": 22,
+        "M2": 44,
+        "raw_orbits": 10,
+        "prim_orbits": 10,
+        "omega_exact": "124457/696729600",
+        "omega_over_omega1": "248914",
+        "sigma_4": 248914,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "248914",
+        "euler_prim": 248914,
+        "min_stab": 10080,
+        "min_stab_orbit": "M44_8",
+        "min_stab_ade": "A6 + A1"
+      },
+      {
+        "m": 23,
+        "M2": 46,
+        "raw_orbits": 11,
+        "prim_orbits": 11,
+        "omega_exact": "139921/696729600",
+        "omega_over_omega1": "279842",
+        "sigma_4": 279842,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "279842",
+        "euler_prim": 279842,
+        "min_stab": 10080,
+        "min_stab_orbit": "M46_8",
+        "min_stab_ade": "A1 + A6"
+      },
+      {
+        "m": 24,
+        "M2": 48,
+        "raw_orbits": 15,
+        "prim_orbits": 11,
+        "omega_exact": "179129/696729600",
+        "omega_over_omega1": "358258",
+        "sigma_4": 358258,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "356864",
+        "euler_prim": 356864,
+        "min_stab": 8640,
+        "min_stab_orbit": "M48_14",
+        "min_stab_ade": "A1 + A5 + A2"
+      },
+      {
+        "m": 25,
+        "M2": 50,
+        "raw_orbits": 10,
+        "prim_orbits": 9,
+        "omega_exact": "18631/66355200",
+        "omega_over_omega1": "391251",
+        "sigma_4": 391251,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "391250",
+        "euler_prim": 391250,
+        "min_stab": 10080,
+        "min_stab_orbit": "M50_10",
+        "min_stab_ade": "A6 + A1"
+      },
+      {
+        "m": 26,
+        "M2": 52,
+        "raw_orbits": 14,
+        "prim_orbits": 14,
+        "omega_exact": "242777/696729600",
+        "omega_over_omega1": "485554",
+        "sigma_4": 485554,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "485554",
+        "euler_prim": 485554,
+        "min_stab": 5760,
+        "min_stab_orbit": "M52_11",
+        "min_stab_ade": "A4 + A3 + A1"
+      },
+      {
+        "m": 27,
+        "M2": 54,
+        "raw_orbits": 13,
+        "prim_orbits": 11,
+        "omega_exact": "134521/348364800",
+        "omega_over_omega1": "538084",
+        "sigma_4": 538084,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "538002",
+        "euler_prim": 538002,
+        "min_stab": 7680,
+        "min_stab_orbit": "M54_12",
+        "min_stab_ade": "D5 + A1 + A1"
+      },
+      {
+        "m": 28,
+        "M2": 56,
+        "raw_orbits": 15,
+        "prim_orbits": 12,
+        "omega_exact": "15613/33177600",
+        "omega_over_omega1": "655746",
+        "sigma_4": 655746,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "653344",
+        "euler_prim": 653344,
+        "min_stab": 4608,
+        "min_stab_orbit": "M56_13",
+        "min_stab_ade": "D4 + A3"
+      },
+      {
+        "m": 29,
+        "M2": 58,
+        "raw_orbits": 14,
+        "prim_orbits": 14,
+        "omega_exact": "353641/696729600",
+        "omega_over_omega1": "707282",
+        "sigma_4": 707282,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "707282",
+        "euler_prim": 707282,
+        "min_stab": 4320,
+        "min_stab_orbit": "M58_12",
+        "min_stab_ade": "A5 + A2"
+      },
+      {
+        "m": 30,
+        "M2": 60,
+        "raw_orbits": 16,
+        "prim_orbits": 16,
+        "omega_exact": "218161/348364800",
+        "omega_over_omega1": "872644",
+        "sigma_4": 872644,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "872644",
+        "euler_prim": 872644,
+        "min_stab": 2880,
+        "min_stab_orbit": "M60_13",
+        "min_stab_ade": "A1 + A5 + A1"
+      },
+      {
+        "m": 31,
+        "M2": 62,
+        "raw_orbits": 13,
+        "prim_orbits": 13,
+        "omega_exact": "461761/696729600",
+        "omega_over_omega1": "923522",
+        "sigma_4": 923522,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "923522",
+        "euler_prim": 923522,
+        "min_stab": 5040,
+        "min_stab_orbit": "M62_11",
+        "min_stab_ade": "A6"
+      },
+      {
+        "m": 32,
+        "M2": 64,
+        "raw_orbits": 21,
+        "prim_orbits": 15,
+        "omega_exact": "53261/66355200",
+        "omega_over_omega1": "1118481",
+        "sigma_4": 1118481,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "1114112",
+        "euler_prim": 1114112,
+        "min_stab": 2880,
+        "min_stab_orbit": "M64_14",
+        "min_stab_ade": "A4 + A3"
+      },
+      {
+        "m": 33,
+        "M2": 66,
+        "raw_orbits": 16,
+        "prim_orbits": 16,
+        "omega_exact": "300161/348364800",
+        "omega_over_omega1": "1200644",
+        "sigma_4": 1200644,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "1200644",
+        "euler_prim": 1200644,
+        "min_stab": 3840,
+        "min_stab_orbit": "M66_13",
+        "min_stab_ade": "D5 + A1"
+      },
+      {
+        "m": 34,
+        "M2": 68,
+        "raw_orbits": 16,
+        "prim_orbits": 16,
+        "omega_exact": "709937/696729600",
+        "omega_over_omega1": "1419874",
+        "sigma_4": 1419874,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "1419874",
+        "euler_prim": 1419874,
+        "min_stab": 2880,
+        "min_stab_orbit": "M68_14",
+        "min_stab_ade": "A2 + A1 + A4 + A1"
+      },
+      {
+        "m": 35,
+        "M2": 70,
+        "raw_orbits": 18,
+        "prim_orbits": 18,
+        "omega_exact": "375913/348364800",
+        "omega_over_omega1": "1503652",
+        "sigma_4": 1503652,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "1503652",
+        "euler_prim": 1503652,
+        "min_stab": 2304,
+        "min_stab_orbit": "M70_17",
+        "min_stab_ade": "D4 + A2 + A1"
+      },
+      {
+        "m": 36,
+        "M2": 72,
+        "raw_orbits": 23,
+        "prim_orbits": 16,
+        "omega_exact": "86359/66355200",
+        "omega_over_omega1": "1813539",
+        "sigma_4": 1813539,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "1806624",
+        "euler_prim": 1806624,
+        "min_stab": 2880,
+        "min_stab_orbit": "M72_16",
+        "min_stab_ade": "A1 + A5 + A1"
+      },
+      {
+        "m": 37,
+        "M2": 74,
+        "raw_orbits": 16,
+        "prim_orbits": 16,
+        "omega_exact": "937081/696729600",
+        "omega_over_omega1": "1874162",
+        "sigma_4": 1874162,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "1874162",
+        "euler_prim": 1874162,
+        "min_stab": 2880,
+        "min_stab_orbit": "M74_13",
+        "min_stab_ade": "A1 + A5 + A1"
+      },
+      {
+        "m": 38,
+        "M2": 76,
+        "raw_orbits": 22,
+        "prim_orbits": 22,
+        "omega_exact": "1107737/696729600",
+        "omega_over_omega1": "2215474",
+        "sigma_4": 2215474,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "2215474",
+        "euler_prim": 2215474,
+        "min_stab": 1440,
+        "min_stab_orbit": "M76_18",
+        "min_stab_ade": "A1 + A4 + A2"
+      },
+      {
+        "m": 39,
+        "M2": 78,
+        "raw_orbits": 19,
+        "prim_orbits": 19,
+        "omega_exact": "585521/348364800",
+        "omega_over_omega1": "2342084",
+        "sigma_4": 2342084,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "2342084",
+        "euler_prim": 2342084,
+        "min_stab": 1440,
+        "min_stab_orbit": "M78_17",
+        "min_stab_ade": "A5 + A1"
+      },
+      {
+        "m": 40,
+        "M2": 80,
+        "raw_orbits": 23,
+        "prim_orbits": 18,
+        "omega_exact": "1367497/696729600",
+        "omega_over_omega1": "2734994",
+        "sigma_4": 2734994,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "2724352",
+        "euler_prim": 2724352,
+        "min_stab": 1440,
+        "min_stab_orbit": "M80_17",
+        "min_stab_ade": "A4 + A2 + A1"
+      },
+      {
+        "m": 41,
+        "M2": 82,
+        "raw_orbits": 22,
+        "prim_orbits": 22,
+        "omega_exact": "1412881/696729600",
+        "omega_over_omega1": "2825762",
+        "sigma_4": 2825762,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "2825762",
+        "euler_prim": 2825762,
+        "min_stab": 1440,
+        "min_stab_orbit": "M82_15",
+        "min_stab_ade": "A2 + A1 + A4"
+      },
+      {
+        "m": 42,
+        "M2": 84,
+        "raw_orbits": 23,
+        "prim_orbits": 23,
+        "omega_exact": "837097/348364800",
+        "omega_over_omega1": "3348388",
+        "sigma_4": 3348388,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "3348388",
+        "euler_prim": 3348388,
+        "min_stab": 1152,
+        "min_stab_orbit": "M84_20",
+        "min_stab_ade": "D4 + A2"
+      },
+      {
+        "m": 43,
+        "M2": 86,
+        "raw_orbits": 19,
+        "prim_orbits": 19,
+        "omega_exact": "1709401/696729600",
+        "omega_over_omega1": "3418802",
+        "sigma_4": 3418802,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "3418802",
+        "euler_prim": 3418802,
+        "min_stab": 1440,
+        "min_stab_orbit": "M86_14",
+        "min_stab_ade": "A5 + A1"
+      },
+      {
+        "m": 44,
+        "M2": 88,
+        "raw_orbits": 29,
+        "prim_orbits": 24,
+        "omega_exact": "95173/33177600",
+        "omega_over_omega1": "3997266",
+        "sigma_4": 3997266,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "3982624",
+        "euler_prim": 3982624,
+        "min_stab": 1152,
+        "min_stab_orbit": "M88_26",
+        "min_stab_ade": "A3 + A3 + A1"
+      },
+      {
+        "m": 45,
+        "M2": 90,
+        "raw_orbits": 25,
+        "prim_orbits": 22,
+        "omega_exact": "297037/99532800",
+        "omega_over_omega1": "4158518",
+        "sigma_4": 4158518,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "4157892",
+        "euler_prim": 4157892,
+        "min_stab": 1440,
+        "min_stab_orbit": "M90_16",
+        "min_stab_ade": "A1 + A4 + A2"
+      },
+      {
+        "m": 46,
+        "M2": 92,
+        "raw_orbits": 24,
+        "prim_orbits": 24,
+        "omega_exact": "2378657/696729600",
+        "omega_over_omega1": "4757314",
+        "sigma_4": 4757314,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "4757314",
+        "euler_prim": 4757314,
+        "min_stab": 960,
+        "min_stab_orbit": "M92_20",
+        "min_stab_ade": "A1 + A4 + A1 + A1"
+      },
+      {
+        "m": 47,
+        "M2": 94,
+        "raw_orbits": 27,
+        "prim_orbits": 27,
+        "omega_exact": "2439841/696729600",
+        "omega_over_omega1": "4879682",
+        "sigma_4": 4879682,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "4879682",
+        "euler_prim": 4879682,
+        "min_stab": 1152,
+        "min_stab_orbit": "M94_22",
+        "min_stab_ade": "A1 + A3 + A3"
+      },
+      {
+        "m": 48,
+        "M2": 96,
+        "raw_orbits": 32,
+        "prim_orbits": 24,
+        "omega_exact": "573221/139345920",
+        "omega_over_omega1": "5732210",
+        "sigma_4": 5732210,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "5709824",
+        "euler_prim": 5709824,
+        "min_stab": 720,
+        "min_stab_orbit": "M96_29",
+        "min_stab_ade": "A4 + A2"
+      },
+      {
+        "m": 49,
+        "M2": 98,
+        "raw_orbits": 24,
+        "prim_orbits": 23,
+        "omega_exact": "1922401/464486400",
+        "omega_over_omega1": "5767203",
+        "sigma_4": 5767203,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "5767202",
+        "euler_prim": 5767202,
+        "min_stab": 1152,
+        "min_stab_orbit": "M98_17",
+        "min_stab_ade": "D4 + A2"
+      },
+      {
+        "m": 50,
+        "M2": 100,
+        "raw_orbits": 30,
+        "prim_orbits": 28,
+        "omega_exact": "316727/66355200",
+        "omega_over_omega1": "6651267",
+        "sigma_4": 6651267,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "6651250",
+        "euler_prim": 6651250,
+        "min_stab": 576,
+        "min_stab_orbit": "M100_22",
+        "min_stab_ade": "A2 + A1 + A3 + A1"
+      },
+      {
+        "m": 51,
+        "M2": 102,
+        "raw_orbits": 26,
+        "prim_orbits": 26,
+        "omega_exact": "1712201/348364800",
+        "omega_over_omega1": "6848804",
+        "sigma_4": 6848804,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "6848804",
+        "euler_prim": 6848804,
+        "min_stab": 768,
+        "min_stab_orbit": "M102_22",
+        "min_stab_ade": "D4 + A1 + A1"
+      },
+      {
+        "m": 52,
+        "M2": 104,
+        "raw_orbits": 31,
+        "prim_orbits": 26,
+        "omega_exact": "185653/33177600",
+        "omega_over_omega1": "7797426",
+        "sigma_4": 7797426,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "7768864",
+        "euler_prim": 7768864,
+        "min_stab": 576,
+        "min_stab_orbit": "M104_26",
+        "min_stab_ade": "A3 + A3"
+      },
+      {
+        "m": 53,
+        "M2": 106,
+        "raw_orbits": 31,
+        "prim_orbits": 31,
+        "omega_exact": "3945241/696729600",
+        "omega_over_omega1": "7890482",
+        "sigma_4": 7890482,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "7890482",
+        "euler_prim": 7890482,
+        "min_stab": 720,
+        "min_stab_orbit": "M106_23",
+        "min_stab_ade": "A4 + A2"
+      },
+      {
+        "m": 54,
+        "M2": 108,
+        "raw_orbits": 34,
+        "prim_orbits": 30,
+        "omega_exact": "2286857/348364800",
+        "omega_over_omega1": "9147428",
+        "sigma_4": 9147428,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "9146034",
+        "euler_prim": 9146034,
+        "min_stab": 480,
+        "min_stab_orbit": "M108_24",
+        "min_stab_ade": "A1 + A4 + A1"
+      },
+      {
+        "m": 55,
+        "M2": 110,
+        "raw_orbits": 28,
+        "prim_orbits": 28,
+        "omega_exact": "2291473/348364800",
+        "omega_over_omega1": "9165892",
+        "sigma_4": 9165892,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "9165892",
+        "euler_prim": 9165892,
+        "min_stab": 720,
+        "min_stab_orbit": "M110_23",
+        "min_stab_ade": "A5"
+      },
+      {
+        "m": 56,
+        "M2": 112,
+        "raw_orbits": 41,
+        "prim_orbits": 33,
+        "omega_exact": "5247169/696729600",
+        "omega_over_omega1": "10494338",
+        "sigma_4": 10494338,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "10453504",
+        "euler_prim": 10453504,
+        "min_stab": 576,
+        "min_stab_orbit": "M112_35",
+        "min_stab_ade": "A1 + A3 + A2 + A1"
+      },
+      {
+        "m": 57,
+        "M2": 114,
+        "raw_orbits": 32,
+        "prim_orbits": 32,
+        "omega_exact": "2671601/348364800",
+        "omega_over_omega1": "10686404",
+        "sigma_4": 10686404,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "10686404",
+        "euler_prim": 10686404,
+        "min_stab": 480,
+        "min_stab_orbit": "M114_29",
+        "min_stab_ade": "A4 + A1 + A1"
+      },
+      {
+        "m": 58,
+        "M2": 116,
+        "raw_orbits": 32,
+        "prim_orbits": 32,
+        "omega_exact": "6011897/696729600",
+        "omega_over_omega1": "12023794",
+        "sigma_4": 12023794,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "12023794",
+        "euler_prim": 12023794,
+        "min_stab": 576,
+        "min_stab_orbit": "M116_20",
+        "min_stab_ade": "A2 + A1 + A3 + A1"
+      },
+      {
+        "m": 59,
+        "M2": 118,
+        "raw_orbits": 36,
+        "prim_orbits": 36,
+        "omega_exact": "6058681/696729600",
+        "omega_over_omega1": "12117362",
+        "sigma_4": 12117362,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "12117362",
+        "euler_prim": 12117362,
+        "min_stab": 576,
+        "min_stab_orbit": "M118_29",
+        "min_stab_ade": "A2 + A1 + A3 + A1"
+      },
+      {
+        "m": 60,
+        "M2": 120,
+        "raw_orbits": 40,
+        "prim_orbits": 33,
+        "omega_exact": "166829/16588800",
+        "omega_over_omega1": "14013636",
+        "sigma_4": 14013636,
+        "matches_sigma_4": true,
+        "omega_prim_over_omega1": "13962304",
+        "euler_prim": 13962304,
+        "min_stab": 432,
+        "min_stab_orbit": "M120_33",
+        "min_stab_ade": "A2 + A1 + A2 + A2"
+      }
+    ],
+    "taxonomy_1_60": {
+      "no_partition": 29,
+      "L_lt_min_k1": 756,
+      "enters": 191,
+      "exceptional_descent_fail": 39
+    },
+    "taxonomy_102_120": {
+      "L_lt_min_k1": 261,
+      "enters": 57,
+      "exceptional_descent_fail": 13
+    },
+    "m_web_class_51_60": [
+      {
+        "m_web": 51,
+        "M2": 102,
+        "total": 26,
+        "entering": 7,
+        "locked": 19,
+        "min_k1": 8,
+        "partition_count": 3
+      },
+      {
+        "m_web": 52,
+        "M2": 104,
+        "total": 31,
+        "entering": 2,
+        "locked": 29,
+        "min_k1": 9,
+        "partition_count": 1
+      },
+      {
+        "m_web": 53,
+        "M2": 106,
+        "total": 31,
+        "entering": 5,
+        "locked": 26,
+        "min_k1": 9,
+        "partition_count": 2
+      },
+      {
+        "m_web": 54,
+        "M2": 108,
+        "total": 34,
+        "entering": 6,
+        "locked": 28,
+        "min_k1": 9,
+        "partition_count": 3
+      },
+      {
+        "m_web": 55,
+        "M2": 110,
+        "total": 28,
+        "entering": 2,
+        "locked": 26,
+        "min_k1": 9,
+        "partition_count": 2
+      },
+      {
+        "m_web": 56,
+        "M2": 112,
+        "total": 41,
+        "entering": 14,
+        "locked": 27,
+        "min_k1": 8,
+        "partition_count": 4
+      },
+      {
+        "m_web": 57,
+        "M2": 114,
+        "total": 32,
+        "entering": 5,
+        "locked": 27,
+        "min_k1": 9,
+        "partition_count": 3
+      },
+      {
+        "m_web": 58,
+        "M2": 116,
+        "total": 32,
+        "entering": 2,
+        "locked": 30,
+        "min_k1": 10,
+        "partition_count": 2
+      },
+      {
+        "m_web": 59,
+        "M2": 118,
+        "total": 36,
+        "entering": 6,
+        "locked": 30,
+        "min_k1": 9,
+        "partition_count": 3
+      },
+      {
+        "m_web": 60,
+        "M2": 120,
+        "total": 40,
+        "entering": 8,
+        "locked": 32,
+        "min_k1": 9,
+        "partition_count": 5
+      }
+    ],
+    "max_N_min_all": 20,
+    "max_N_any_witness": 20,
+    "e20_min_entering": [
+      {
+        "orbit_id": "M108_34",
+        "M2": 108,
+        "m_web": 54,
+        "a": [
+          3,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "3*w_1 + w_3",
+        "v10": [
+          21,
+          35,
+          45,
+          70,
+          60,
+          50,
+          40,
+          30,
+          20,
+          10
+        ],
+        "L": 10,
+        "f": 10,
+        "h_x": 46,
+        "gcd": 1,
+        "u_min": 10,
+        "stab_order": 362880,
+        "ade": "A8",
+        "witnesses": [
+          {
+            "N": 20,
+            "d": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "e20_any_witness": [
+      {
+        "orbit_id": "M108_34",
+        "M2": 108,
+        "m_web": 54,
+        "a": [
+          3,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "3*w_1 + w_3",
+        "L": 10,
+        "f": 10,
+        "N_min": 20,
+        "stab_order": 362880,
+        "ade": "A8",
+        "e20_witnesses": [
+          {
+            "N": 20,
+            "d": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "entering_102_120": [
+      {
+        "orbit_id": "M102_19",
+        "M2": 102,
+        "m_web": 51,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "w_expansion": "w_7 + 2*w_8 + w_9",
+        "L": 8,
+        "f": 8,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 12,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              6,
+              2
+            ],
+            "k": [
+              8,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M102_20",
+        "M2": 102,
+        "m_web": 51,
+        "a": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          0
+        ],
+        "w_expansion": "w_2 + w_7 + 2*w_9",
+        "L": 8,
+        "f": 8,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 12,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              6,
+              2
+            ],
+            "k": [
+              8,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M102_21",
+        "M2": 102,
+        "m_web": 51,
+        "a": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "w_expansion": "w_2 + w_3 + w_9 + w_10",
+        "L": 8,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 12,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              6,
+              2
+            ],
+            "k": [
+              8,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M102_22",
+        "M2": 102,
+        "m_web": 51,
+        "a": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "w_expansion": "w_1 + w_6 + w_8 + w_10",
+        "L": 8,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 12,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              6,
+              2
+            ],
+            "k": [
+              8,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M102_23",
+        "M2": 102,
+        "m_web": 51,
+        "a": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          0
+        ],
+        "w_expansion": "2*w_1 + w_8 + 2*w_9",
+        "L": 8,
+        "f": 8,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 12,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              6,
+              2
+            ],
+            "k": [
+              8,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M102_25",
+        "M2": 102,
+        "m_web": 51,
+        "a": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "w_4 + w_7",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 15,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              6,
+              2
+            ],
+            "k": [
+              8,
+              2
+            ]
+          },
+          {
+            "N": 14,
+            "d": [
+              3,
+              3,
+              2,
+              1
+            ],
+            "k": [
+              9,
+              6,
+              3,
+              1
+            ]
+          },
+          {
+            "N": 15,
+            "d": [
+              4,
+              2,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M102_26",
+        "M2": 102,
+        "m_web": 51,
+        "a": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "w_expansion": "2*w_1 + w_2 + w_8",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 14,
+        "N_max": 14,
+        "witnesses": [
+          {
+            "N": 14,
+            "d": [
+              3,
+              3,
+              2,
+              1
+            ],
+            "k": [
+              9,
+              6,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M104_29",
+        "M2": 104,
+        "m_web": 52,
+        "a": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "w_expansion": "w_2 + w_3 + w_8",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 14,
+        "N_max": 14,
+        "witnesses": [
+          {
+            "N": 14,
+            "d": [
+              4,
+              2,
+              2,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M104_30",
+        "M2": 104,
+        "m_web": 52,
+        "a": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "w_1 + w_6 + w_7",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 14,
+        "N_max": 14,
+        "witnesses": [
+          {
+            "N": 14,
+            "d": [
+              4,
+              2,
+              2,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M106_27",
+        "M2": 106,
+        "m_web": 53,
+        "a": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "w_expansion": "2*w_3 + w_9",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 14,
+        "N_max": 14,
+        "witnesses": [
+          {
+            "N": 14,
+            "d": [
+              4,
+              3,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M106_28",
+        "M2": 106,
+        "m_web": 53,
+        "a": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "w_2 + 2*w_7",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 13,
+        "N_max": 14,
+        "witnesses": [
+          {
+            "N": 13,
+            "d": [
+              3,
+              3,
+              3
+            ],
+            "k": [
+              9,
+              6,
+              3
+            ]
+          },
+          {
+            "N": 14,
+            "d": [
+              4,
+              3,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M106_29",
+        "M2": 106,
+        "m_web": 53,
+        "a": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "w_expansion": "w_1 + w_5 + w_8",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 13,
+        "N_max": 14,
+        "witnesses": [
+          {
+            "N": 13,
+            "d": [
+              3,
+              3,
+              3
+            ],
+            "k": [
+              9,
+              6,
+              3
+            ]
+          },
+          {
+            "N": 14,
+            "d": [
+              4,
+              3,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M106_30",
+        "M2": 106,
+        "m_web": 53,
+        "a": [
+          1,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "w_expansion": "w_1 + 2*w_2 + w_9",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 13,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 13,
+            "d": [
+              3,
+              3,
+              3
+            ],
+            "k": [
+              9,
+              6,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M106_31",
+        "M2": 106,
+        "m_web": 53,
+        "a": [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "w_expansion": "3*w_1 + w_2 + w_10",
+        "L": 9,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 13,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 13,
+            "d": [
+              3,
+              3,
+              3
+            ],
+            "k": [
+              9,
+              6,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M108_29",
+        "M2": 108,
+        "m_web": 54,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "3*w_7",
+        "L": 9,
+        "f": 9,
+        "gcd": 3,
+        "N_min": 13,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 13,
+            "d": [
+              4,
+              3,
+              2
+            ],
+            "k": [
+              9,
+              5,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M108_30",
+        "M2": 108,
+        "m_web": 54,
+        "a": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "w_expansion": "w_2 + w_6 + w_8",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 13,
+        "N_max": 15,
+        "witnesses": [
+          {
+            "N": 13,
+            "d": [
+              4,
+              3,
+              2
+            ],
+            "k": [
+              9,
+              5,
+              2
+            ]
+          },
+          {
+            "N": 15,
+            "d": [
+              5,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M108_31",
+        "M2": 108,
+        "m_web": 54,
+        "a": [
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "w_expansion": "3*w_2 + w_10",
+        "L": 9,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 15,
+        "N_max": 15,
+        "witnesses": [
+          {
+            "N": 15,
+            "d": [
+              5,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M108_32",
+        "M2": 108,
+        "m_web": 54,
+        "a": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "w_expansion": "w_1 + w_4 + w_9",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 13,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 13,
+            "d": [
+              4,
+              3,
+              2
+            ],
+            "k": [
+              9,
+              5,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M108_33",
+        "M2": 108,
+        "m_web": 54,
+        "a": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "w_expansion": "2*w_1 + w_7 + w_8",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 13,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 13,
+            "d": [
+              4,
+              3,
+              2
+            ],
+            "k": [
+              9,
+              5,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M108_34",
+        "M2": 108,
+        "m_web": 54,
+        "a": [
+          3,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "3*w_1 + w_3",
+        "L": 10,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 20,
+        "N_max": 20,
+        "witnesses": [
+          {
+            "N": 20,
+            "d": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M110_25",
+        "M2": 110,
+        "m_web": 55,
+        "a": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "w_expansion": "w_3 + w_7 + w_8",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 14,
+        "N_max": 14,
+        "witnesses": [
+          {
+            "N": 14,
+            "d": [
+              5,
+              2,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              4,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M110_26",
+        "M2": 110,
+        "m_web": 55,
+        "a": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "w_expansion": "w_2 + w_5 + w_9",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 14,
+        "N_max": 14,
+        "witnesses": [
+          {
+            "N": 14,
+            "d": [
+              5,
+              2,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              4,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_26",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          2
+        ],
+        "w_expansion": "2*w_6 + 2*w_10",
+        "L": 8,
+        "f": 10,
+        "gcd": 2,
+        "N_min": 12,
+        "N_max": 12,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              7,
+              1
+            ],
+            "k": [
+              8,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_27",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "w_expansion": "w_5 + w_8 + w_9 + w_10",
+        "L": 8,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 12,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              7,
+              1
+            ],
+            "k": [
+              8,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_28",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0
+        ],
+        "w_expansion": "w_2 + w_8 + 3*w_9",
+        "L": 8,
+        "f": 8,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 12,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              7,
+              1
+            ],
+            "k": [
+              8,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_30",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        "w_expansion": "w_1 + w_3 + 2*w_9 + w_10",
+        "L": 8,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 12,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              7,
+              1
+            ],
+            "k": [
+              8,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_31",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2
+        ],
+        "w_expansion": "w_1 + w_2 + w_7 + 2*w_10",
+        "L": 8,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 12,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              7,
+              1
+            ],
+            "k": [
+              8,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_32",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        "w_expansion": "2*w_1 + 4*w_9",
+        "L": 8,
+        "f": 8,
+        "gcd": 2,
+        "N_min": 12,
+        "N_max": 12,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              7,
+              1
+            ],
+            "k": [
+              8,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_34",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "w_expansion": "w_6 + w_7 + w_8",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 13,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 13,
+            "d": [
+              5,
+              2,
+              2
+            ],
+            "k": [
+              9,
+              4,
+              2
+            ]
+          },
+          {
+            "N": 13,
+            "d": [
+              4,
+              4,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_35",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "w_expansion": "w_3 + w_6 + w_9",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              7,
+              1
+            ],
+            "k": [
+              8,
+              1
+            ]
+          },
+          {
+            "N": 13,
+            "d": [
+              5,
+              2,
+              2
+            ],
+            "k": [
+              9,
+              4,
+              2
+            ]
+          },
+          {
+            "N": 13,
+            "d": [
+              4,
+              4,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_36",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "w_expansion": "w_2 + w_4 + w_10",
+        "L": 9,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              7,
+              1
+            ],
+            "k": [
+              8,
+              1
+            ]
+          },
+          {
+            "N": 13,
+            "d": [
+              5,
+              2,
+              2
+            ],
+            "k": [
+              9,
+              4,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_37",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "w_expansion": "w_1 + w_2 + 2*w_8",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              7,
+              1
+            ],
+            "k": [
+              8,
+              1
+            ]
+          },
+          {
+            "N": 13,
+            "d": [
+              5,
+              2,
+              2
+            ],
+            "k": [
+              9,
+              4,
+              2
+            ]
+          },
+          {
+            "N": 13,
+            "d": [
+              4,
+              4,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_38",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "w_expansion": "2*w_1 + w_5 + w_10",
+        "L": 9,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 13,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 13,
+            "d": [
+              4,
+              4,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_39",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "w_expansion": "3*w_1 + w_8 + w_9",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 13,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 13,
+            "d": [
+              4,
+              4,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_40",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "w_1 + 2*w_3",
+        "L": 10,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 13,
+        "N_max": 18,
+        "witnesses": [
+          {
+            "N": 13,
+            "d": [
+              4,
+              4,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              1
+            ]
+          },
+          {
+            "N": 18,
+            "d": [
+              2,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              8,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_41",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "2*w_1 + 2*w_2",
+        "L": 10,
+        "f": 10,
+        "gcd": 2,
+        "N_min": 18,
+        "N_max": 18,
+        "witnesses": [
+          {
+            "N": 18,
+            "d": [
+              2,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              8,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M114_27",
+        "M2": 114,
+        "m_web": 57,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "w_expansion": "w_5 + 2*w_8",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 13,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 13,
+            "d": [
+              5,
+              3,
+              1
+            ],
+            "k": [
+              9,
+              4,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M114_28",
+        "M2": 114,
+        "m_web": 57,
+        "a": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "w_expansion": "w_3 + w_5 + w_10",
+        "L": 9,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 13,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 13,
+            "d": [
+              5,
+              3,
+              1
+            ],
+            "k": [
+              9,
+              4,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M114_29",
+        "M2": 114,
+        "m_web": 57,
+        "a": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "w_expansion": "w_1 + w_2 + w_7 + w_9",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 13,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 13,
+            "d": [
+              5,
+              3,
+              1
+            ],
+            "k": [
+              9,
+              4,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M114_31",
+        "M2": 114,
+        "m_web": 57,
+        "a": [
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "2*w_2 + w_3",
+        "L": 10,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 17,
+        "N_max": 18,
+        "witnesses": [
+          {
+            "N": 17,
+            "d": [
+              2,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              8,
+              6,
+              4,
+              3,
+              2,
+              1
+            ]
+          },
+          {
+            "N": 18,
+            "d": [
+              3,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M114_32",
+        "M2": 114,
+        "m_web": 57,
+        "a": [
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "2*w_1 + w_4",
+        "L": 10,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 17,
+        "N_max": 17,
+        "witnesses": [
+          {
+            "N": 17,
+            "d": [
+              2,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              8,
+              6,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M116_31",
+        "M2": 116,
+        "m_web": 58,
+        "a": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "w_3 + w_4",
+        "L": 10,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 16,
+        "N_max": 17,
+        "witnesses": [
+          {
+            "N": 16,
+            "d": [
+              2,
+              2,
+              2,
+              2,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              8,
+              6,
+              4,
+              2,
+              1
+            ]
+          },
+          {
+            "N": 17,
+            "d": [
+              3,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              7,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M116_32",
+        "M2": 116,
+        "m_web": 58,
+        "a": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "3*w_1 + w_6",
+        "L": 10,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 16,
+        "N_max": 16,
+        "witnesses": [
+          {
+            "N": 16,
+            "d": [
+              2,
+              2,
+              2,
+              2,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              8,
+              6,
+              4,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M118_28",
+        "M2": 118,
+        "m_web": 59,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "w_expansion": "w_5 + w_6 + w_10",
+        "L": 9,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 14,
+        "N_max": 14,
+        "witnesses": [
+          {
+            "N": 14,
+            "d": [
+              6,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M118_29",
+        "M2": 118,
+        "m_web": 59,
+        "a": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "w_expansion": "w_4 + w_8 + w_9",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 14,
+        "N_max": 14,
+        "witnesses": [
+          {
+            "N": 14,
+            "d": [
+              6,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M118_30",
+        "M2": 118,
+        "m_web": 59,
+        "a": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        "w_expansion": "w_2 + 3*w_8",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 14,
+        "N_max": 14,
+        "witnesses": [
+          {
+            "N": 14,
+            "d": [
+              6,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M118_31",
+        "M2": 118,
+        "m_web": 59,
+        "a": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "w_expansion": "2*w_2 + w_7 + w_10",
+        "L": 9,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 14,
+        "N_max": 14,
+        "witnesses": [
+          {
+            "N": 14,
+            "d": [
+              6,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M118_35",
+        "M2": 118,
+        "m_web": 59,
+        "a": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "w_1 + w_2 + w_5",
+        "L": 10,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 15,
+        "N_max": 16,
+        "witnesses": [
+          {
+            "N": 15,
+            "d": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "k": [
+              10,
+              8,
+              6,
+              4,
+              2
+            ]
+          },
+          {
+            "N": 16,
+            "d": [
+              3,
+              2,
+              2,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              7,
+              5,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M118_36",
+        "M2": 118,
+        "m_web": 59,
+        "a": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "w_expansion": "4*w_1 + w_8",
+        "L": 10,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 15,
+        "N_max": 15,
+        "witnesses": [
+          {
+            "N": 15,
+            "d": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "k": [
+              10,
+              8,
+              6,
+              4,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M120_32",
+        "M2": 120,
+        "m_web": 60,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0
+        ],
+        "w_expansion": "w_7 + 3*w_8",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              5,
+              4
+            ],
+            "k": [
+              9,
+              4
+            ]
+          },
+          {
+            "N": 13,
+            "d": [
+              6,
+              2,
+              1
+            ],
+            "k": [
+              9,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M120_33",
+        "M2": 120,
+        "m_web": 60,
+        "a": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "w_expansion": "w_4 + w_7 + w_10",
+        "L": 9,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              5,
+              4
+            ],
+            "k": [
+              9,
+              4
+            ]
+          },
+          {
+            "N": 13,
+            "d": [
+              6,
+              2,
+              1
+            ],
+            "k": [
+              9,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M120_34",
+        "M2": 120,
+        "m_web": 60,
+        "a": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "w_expansion": "w_2 + w_3 + 2*w_9",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              5,
+              4
+            ],
+            "k": [
+              9,
+              4
+            ]
+          },
+          {
+            "N": 13,
+            "d": [
+              6,
+              2,
+              1
+            ],
+            "k": [
+              9,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M120_35",
+        "M2": 120,
+        "m_web": 60,
+        "a": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "w_expansion": "w_1 + w_6 + w_8 + w_9",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 13,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              5,
+              4
+            ],
+            "k": [
+              9,
+              4
+            ]
+          },
+          {
+            "N": 13,
+            "d": [
+              6,
+              2,
+              1
+            ],
+            "k": [
+              9,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M120_36",
+        "M2": 120,
+        "m_web": 60,
+        "a": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "w_expansion": "2*w_1 + w_2 + w_8 + w_10",
+        "L": 9,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 12,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              5,
+              4
+            ],
+            "k": [
+              9,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M120_37",
+        "M2": 120,
+        "m_web": 60,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "2*w_5",
+        "L": 10,
+        "f": 10,
+        "gcd": 2,
+        "N_min": 12,
+        "N_max": 17,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              5,
+              4
+            ],
+            "k": [
+              9,
+              4
+            ]
+          },
+          {
+            "N": 13,
+            "d": [
+              6,
+              2,
+              1
+            ],
+            "k": [
+              9,
+              3,
+              1
+            ]
+          },
+          {
+            "N": 15,
+            "d": [
+              3,
+              2,
+              2,
+              2,
+              1
+            ],
+            "k": [
+              10,
+              7,
+              5,
+              3,
+              1
+            ]
+          },
+          {
+            "N": 16,
+            "d": [
+              3,
+              3,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              7,
+              4,
+              3,
+              2,
+              1
+            ]
+          },
+          {
+            "N": 17,
+            "d": [
+              4,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M120_38",
+        "M2": 120,
+        "m_web": 60,
+        "a": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "2*w_2 + w_6",
+        "L": 10,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 13,
+        "N_max": 17,
+        "witnesses": [
+          {
+            "N": 13,
+            "d": [
+              6,
+              2,
+              1
+            ],
+            "k": [
+              9,
+              3,
+              1
+            ]
+          },
+          {
+            "N": 15,
+            "d": [
+              3,
+              2,
+              2,
+              2,
+              1
+            ],
+            "k": [
+              10,
+              7,
+              5,
+              3,
+              1
+            ]
+          },
+          {
+            "N": 17,
+            "d": [
+              4,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "orbit_id": "M120_39",
+        "M2": 120,
+        "m_web": 60,
+        "a": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "w_expansion": "w_1 + w_3 + w_6",
+        "L": 10,
+        "f": 10,
+        "gcd": 1,
+        "N_min": 12,
+        "N_max": 16,
+        "witnesses": [
+          {
+            "N": 12,
+            "d": [
+              5,
+              4
+            ],
+            "k": [
+              9,
+              4
+            ]
+          },
+          {
+            "N": 15,
+            "d": [
+              3,
+              2,
+              2,
+              2,
+              1
+            ],
+            "k": [
+              10,
+              7,
+              5,
+              3,
+              1
+            ]
+          },
+          {
+            "N": 16,
+            "d": [
+              3,
+              3,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              7,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "exceptional_count_1_60": 39,
+    "exceptional_count_102_120": 13,
+    "mechanism_counts_all_1_60": {
+      "mech1_null_wall_gcd_ge_2": 9,
+      "mech2_drops_to_locked_orbit": 65,
+      "mech3_drops_to_entering_nonmonotonic_tail": 19
+    },
+    "mechanism_counts_102_120": {
+      "mech2_drops_to_locked_orbit": 29,
+      "mech3_drops_to_entering_nonmonotonic_tail": 8,
+      "mech1_null_wall_gcd_ge_2": 3
+    },
+    "fourth_mechanism_cases": [],
+    "exceptional_traces_102_120": [
+      {
+        "orbit_id": "M102_24",
+        "M2": 102,
+        "m_web": 51,
+        "a": [
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "w_expansion": "2*w_1 + w_3 + 2*w_10",
+        "L": 8,
+        "f": 10,
+        "gcd": 1,
+        "u_min": 10,
+        "tails": [
+          {
+            "N": 12,
+            "d": [
+              6,
+              2
+            ],
+            "k": [
+              8,
+              2
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 6,
+            "nrm_y10_step1": -6,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              2,
+              2
+            ],
+            "y10_step1_K10_orbit": "M6_1",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 12,
+            "num_steps": 27,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 14,
+            "d": [
+              3,
+              3,
+              2,
+              1
+            ],
+            "k": [
+              9,
+              6,
+              3,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 4,
+            "nrm_y10_step1": -38,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              5,
+              6,
+              3,
+              1
+            ],
+            "y10_step1_K10_orbit": "M38_7",
+            "y10_step1_orbit_status": "no_partition",
+            "fail_status": "mixed_sign",
+            "fail_node": 14,
+            "num_steps": 56,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 15,
+            "d": [
+              4,
+              2,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 5,
+            "nrm_y10_step1": -22,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              4,
+              5,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M22_4",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 13,
+            "num_steps": 32,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          }
+        ]
+      },
+      {
+        "orbit_id": "M104_31",
+        "M2": 104,
+        "m_web": 52,
+        "a": [
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "w_expansion": "2*w_1 + w_3 + w_9",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "u_min": 10,
+        "tails": [
+          {
+            "N": 14,
+            "d": [
+              4,
+              2,
+              2,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              3,
+              1
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 4,
+            "nrm_y10_step1": -32,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              5,
+              5,
+              3,
+              1
+            ],
+            "y10_step1_K10_orbit": "M32_7",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 14,
+            "num_steps": 49,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          }
+        ]
+      },
+      {
+        "orbit_id": "M110_27",
+        "M2": 110,
+        "m_web": 55,
+        "a": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "w_expansion": "w_1 + w_2 + w_3 + w_10",
+        "L": 9,
+        "f": 10,
+        "gcd": 1,
+        "u_min": 11,
+        "tails": [
+          {
+            "N": 14,
+            "d": [
+              5,
+              2,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              4,
+              2,
+              1
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 5,
+            "nrm_y10_step1": -20,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              4,
+              4,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M20_4",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 14,
+            "num_steps": 48,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 19,
+            "d": [
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 3,
+            "nrm_y10_step1": -56,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              7,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M56_15",
+            "y10_step1_orbit_status": "enters",
+            "fail_status": "mixed_sign",
+            "fail_node": 19,
+            "num_steps": 74,
+            "mechanism": "mech3_drops_to_entering_nonmonotonic_tail"
+          }
+        ]
+      },
+      {
+        "orbit_id": "M110_28",
+        "M2": 110,
+        "m_web": 55,
+        "a": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "w_expansion": "2*w_1 + w_6 + w_9",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "u_min": 11,
+        "tails": [
+          {
+            "N": 14,
+            "d": [
+              5,
+              2,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              4,
+              2,
+              1
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 5,
+            "nrm_y10_step1": -20,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              4,
+              4,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M20_4",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 14,
+            "num_steps": 48,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 19,
+            "d": [
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 3,
+            "nrm_y10_step1": -56,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              7,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M56_13",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 17,
+            "num_steps": 51,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_25",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          1
+        ],
+        "w_expansion": "4*w_8 + w_10",
+        "L": 8,
+        "f": 9,
+        "gcd": 1,
+        "u_min": 13,
+        "tails": [
+          {
+            "N": 12,
+            "d": [
+              7,
+              1
+            ],
+            "k": [
+              8,
+              1
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 7,
+            "nrm_y10_step1": 0,
+            "gcd_y10_step1": 2,
+            "k_after_1": [
+              1,
+              1
+            ],
+            "y10_step1_K10_orbit": "2*DELTA10",
+            "y10_step1_orbit_status": null,
+            "fail_status": "mixed_sign",
+            "fail_node": 12,
+            "num_steps": 64,
+            "mechanism": "mech1_null_wall_gcd_ge_2"
+          },
+          {
+            "N": 13,
+            "d": [
+              5,
+              2,
+              2
+            ],
+            "k": [
+              9,
+              4,
+              2
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 6,
+            "nrm_y10_step1": -16,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              3,
+              4,
+              2
+            ],
+            "y10_step1_K10_orbit": "M16_4",
+            "y10_step1_orbit_status": "enters",
+            "fail_status": "mixed_sign",
+            "fail_node": 13,
+            "num_steps": 65,
+            "mechanism": "mech3_drops_to_entering_nonmonotonic_tail"
+          },
+          {
+            "N": 13,
+            "d": [
+              4,
+              4,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 5,
+            "nrm_y10_step1": -32,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              4,
+              5,
+              1
+            ],
+            "y10_step1_K10_orbit": "M32_5",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 13,
+            "num_steps": 7,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 18,
+            "d": [
+              2,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              8,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 4,
+            "nrm_y10_step1": -48,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              6,
+              8,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M48_10",
+            "y10_step1_orbit_status": "enters",
+            "fail_status": "mixed_sign",
+            "fail_node": 13,
+            "num_steps": 15,
+            "mechanism": "mech3_drops_to_entering_nonmonotonic_tail"
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_29",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        "w_expansion": "2*w_2 + 2*w_9 + w_10",
+        "L": 8,
+        "f": 9,
+        "gcd": 1,
+        "u_min": 11,
+        "tails": [
+          {
+            "N": 12,
+            "d": [
+              7,
+              1
+            ],
+            "k": [
+              8,
+              1
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 7,
+            "nrm_y10_step1": 0,
+            "gcd_y10_step1": 2,
+            "k_after_1": [
+              1,
+              1
+            ],
+            "y10_step1_K10_orbit": "2*DELTA10",
+            "y10_step1_orbit_status": null,
+            "fail_status": "mixed_sign",
+            "fail_node": 12,
+            "num_steps": 49,
+            "mechanism": "mech1_null_wall_gcd_ge_2"
+          },
+          {
+            "N": 13,
+            "d": [
+              5,
+              2,
+              2
+            ],
+            "k": [
+              9,
+              4,
+              2
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 6,
+            "nrm_y10_step1": -16,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              3,
+              4,
+              2
+            ],
+            "y10_step1_K10_orbit": "M16_5",
+            "y10_step1_orbit_status": "enters",
+            "fail_status": "mixed_sign",
+            "fail_node": 13,
+            "num_steps": 50,
+            "mechanism": "mech3_drops_to_entering_nonmonotonic_tail"
+          },
+          {
+            "N": 13,
+            "d": [
+              4,
+              4,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 5,
+            "nrm_y10_step1": -32,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              4,
+              5,
+              1
+            ],
+            "y10_step1_K10_orbit": "M32_8",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 13,
+            "num_steps": 29,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 18,
+            "d": [
+              2,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              8,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 4,
+            "nrm_y10_step1": -48,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              6,
+              8,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M48_12",
+            "y10_step1_orbit_status": "enters",
+            "fail_status": "mixed_sign",
+            "fail_node": 15,
+            "num_steps": 28,
+            "mechanism": "mech3_drops_to_entering_nonmonotonic_tail"
+          }
+        ]
+      },
+      {
+        "orbit_id": "M112_33",
+        "M2": 112,
+        "m_web": 56,
+        "a": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        "w_expansion": "4*w_1 + 3*w_10",
+        "L": 8,
+        "f": 11,
+        "gcd": 1,
+        "u_min": 11,
+        "tails": [
+          {
+            "N": 12,
+            "d": [
+              7,
+              1
+            ],
+            "k": [
+              8,
+              1
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 7,
+            "nrm_y10_step1": 0,
+            "gcd_y10_step1": 4,
+            "k_after_1": [
+              1,
+              1
+            ],
+            "y10_step1_K10_orbit": "4*DELTA10",
+            "y10_step1_orbit_status": null,
+            "fail_status": "mixed_sign",
+            "fail_node": 12,
+            "num_steps": 19,
+            "mechanism": "mech1_null_wall_gcd_ge_2"
+          },
+          {
+            "N": 13,
+            "d": [
+              5,
+              2,
+              2
+            ],
+            "k": [
+              9,
+              4,
+              2
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 6,
+            "nrm_y10_step1": -16,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              3,
+              4,
+              2
+            ],
+            "y10_step1_K10_orbit": "M16_3",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 13,
+            "num_steps": 20,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 13,
+            "d": [
+              4,
+              4,
+              1
+            ],
+            "k": [
+              9,
+              5,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 5,
+            "nrm_y10_step1": -32,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              4,
+              5,
+              1
+            ],
+            "y10_step1_K10_orbit": "M32_8",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 13,
+            "num_steps": 36,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 18,
+            "d": [
+              2,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              8,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 4,
+            "nrm_y10_step1": -48,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              6,
+              8,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M48_15",
+            "y10_step1_orbit_status": "exceptional_descent_fail",
+            "fail_status": "mixed_sign",
+            "fail_node": 17,
+            "num_steps": 48,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          }
+        ]
+      },
+      {
+        "orbit_id": "M114_26",
+        "M2": 114,
+        "m_web": 57,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0
+        ],
+        "w_expansion": "2*w_6 + w_9",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "u_min": 12,
+        "tails": [
+          {
+            "N": 13,
+            "d": [
+              5,
+              3,
+              1
+            ],
+            "k": [
+              9,
+              4,
+              1
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 5,
+            "nrm_y10_step1": -24,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              4,
+              4,
+              1
+            ],
+            "y10_step1_K10_orbit": "M24_8",
+            "y10_step1_orbit_status": "exceptional_descent_fail",
+            "fail_status": "mixed_sign",
+            "fail_node": 13,
+            "num_steps": 42,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 17,
+            "d": [
+              2,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              8,
+              6,
+              4,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 3,
+            "nrm_y10_step1": -60,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              7,
+              8,
+              6,
+              4,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M60_11",
+            "y10_step1_orbit_status": "exceptional_descent_fail",
+            "fail_status": "mixed_sign",
+            "fail_node": 15,
+            "num_steps": 27,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 18,
+            "d": [
+              3,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 4,
+            "nrm_y10_step1": -42,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              6,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M42_9",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 16,
+            "num_steps": 48,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          }
+        ]
+      },
+      {
+        "orbit_id": "M114_30",
+        "M2": 114,
+        "m_web": 57,
+        "a": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "w_expansion": "3*w_1 + w_7 + w_10",
+        "L": 9,
+        "f": 10,
+        "gcd": 1,
+        "u_min": 11,
+        "tails": [
+          {
+            "N": 13,
+            "d": [
+              5,
+              3,
+              1
+            ],
+            "k": [
+              9,
+              4,
+              1
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 5,
+            "nrm_y10_step1": -24,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              4,
+              4,
+              1
+            ],
+            "y10_step1_K10_orbit": "M24_5",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 13,
+            "num_steps": 54,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 17,
+            "d": [
+              2,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              8,
+              6,
+              4,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 3,
+            "nrm_y10_step1": -60,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              7,
+              8,
+              6,
+              4,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M60_16",
+            "y10_step1_orbit_status": "enters",
+            "fail_status": "mixed_sign",
+            "fail_node": 17,
+            "num_steps": 67,
+            "mechanism": "mech3_drops_to_entering_nonmonotonic_tail"
+          },
+          {
+            "N": 18,
+            "d": [
+              3,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 4,
+            "nrm_y10_step1": -42,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              6,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M42_9",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 16,
+            "num_steps": 44,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          }
+        ]
+      },
+      {
+        "orbit_id": "M118_32",
+        "M2": 118,
+        "m_web": 59,
+        "a": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          0
+        ],
+        "w_expansion": "w_1 + 2*w_7 + w_9",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "u_min": 12,
+        "tails": [
+          {
+            "N": 14,
+            "d": [
+              6,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 6,
+            "nrm_y10_step1": -10,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              3,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M10_2",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 14,
+            "num_steps": 46,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 15,
+            "d": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "k": [
+              10,
+              8,
+              6,
+              4,
+              2
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 3,
+            "nrm_y10_step1": -64,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              7,
+              8,
+              6,
+              4,
+              2
+            ],
+            "y10_step1_K10_orbit": "M64_17",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 15,
+            "num_steps": 17,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 16,
+            "d": [
+              3,
+              2,
+              2,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              7,
+              5,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 4,
+            "nrm_y10_step1": -46,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              6,
+              7,
+              5,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M46_7",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 14,
+            "num_steps": 30,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          }
+        ]
+      },
+      {
+        "orbit_id": "M118_33",
+        "M2": 118,
+        "m_web": 59,
+        "a": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "w_expansion": "w_1 + w_3 + w_7 + w_10",
+        "L": 9,
+        "f": 10,
+        "gcd": 1,
+        "u_min": 11,
+        "tails": [
+          {
+            "N": 14,
+            "d": [
+              6,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 6,
+            "nrm_y10_step1": -10,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              3,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M10_2",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 14,
+            "num_steps": 48,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 15,
+            "d": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "k": [
+              10,
+              8,
+              6,
+              4,
+              2
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 3,
+            "nrm_y10_step1": -64,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              7,
+              8,
+              6,
+              4,
+              2
+            ],
+            "y10_step1_K10_orbit": "M64_20",
+            "y10_step1_orbit_status": "enters",
+            "fail_status": "mixed_sign",
+            "fail_node": 15,
+            "num_steps": 44,
+            "mechanism": "mech3_drops_to_entering_nonmonotonic_tail"
+          },
+          {
+            "N": 16,
+            "d": [
+              3,
+              2,
+              2,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              7,
+              5,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 4,
+            "nrm_y10_step1": -46,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              6,
+              7,
+              5,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M46_10",
+            "y10_step1_orbit_status": "enters",
+            "fail_status": "mixed_sign",
+            "fail_node": 16,
+            "num_steps": 55,
+            "mechanism": "mech3_drops_to_entering_nonmonotonic_tail"
+          }
+        ]
+      },
+      {
+        "orbit_id": "M118_34",
+        "M2": 118,
+        "m_web": 59,
+        "a": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "w_expansion": "2*w_1 + w_2 + 2*w_9",
+        "L": 9,
+        "f": 9,
+        "gcd": 1,
+        "u_min": 11,
+        "tails": [
+          {
+            "N": 14,
+            "d": [
+              6,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              9,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 6,
+            "nrm_y10_step1": -10,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              3,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M10_2",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 14,
+            "num_steps": 56,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 15,
+            "d": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "k": [
+              10,
+              8,
+              6,
+              4,
+              2
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 3,
+            "nrm_y10_step1": -64,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              7,
+              8,
+              6,
+              4,
+              2
+            ],
+            "y10_step1_K10_orbit": "M64_18",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 15,
+            "num_steps": 43,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 16,
+            "d": [
+              3,
+              2,
+              2,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              7,
+              5,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": true,
+            "step1_node": 11,
+            "p11_init": 4,
+            "nrm_y10_step1": -46,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              6,
+              7,
+              5,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M46_8",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 14,
+            "num_steps": 43,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          }
+        ]
+      },
+      {
+        "orbit_id": "M120_40",
+        "M2": 120,
+        "m_web": 60,
+        "a": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "w_expansion": "5*w_1 + w_10",
+        "L": 10,
+        "f": 11,
+        "gcd": 1,
+        "u_min": 11,
+        "tails": [
+          {
+            "N": 12,
+            "d": [
+              5,
+              4
+            ],
+            "k": [
+              9,
+              4
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 4,
+            "nrm_y10_step1": -40,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              5,
+              4
+            ],
+            "y10_step1_K10_orbit": "M40_9",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 12,
+            "num_steps": 19,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 13,
+            "d": [
+              6,
+              2,
+              1
+            ],
+            "k": [
+              9,
+              3,
+              1
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 5,
+            "nrm_y10_step1": -20,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              4,
+              3,
+              1
+            ],
+            "y10_step1_K10_orbit": "M20_3",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 12,
+            "num_steps": 19,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 15,
+            "d": [
+              3,
+              2,
+              2,
+              2,
+              1
+            ],
+            "k": [
+              10,
+              7,
+              5,
+              3,
+              1
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 3,
+            "nrm_y10_step1": -60,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              7,
+              7,
+              5,
+              3,
+              1
+            ],
+            "y10_step1_K10_orbit": "M60_14",
+            "y10_step1_orbit_status": "exceptional_descent_fail",
+            "fail_status": "mixed_sign",
+            "fail_node": 15,
+            "num_steps": 76,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 16,
+            "d": [
+              3,
+              3,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              7,
+              4,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 3,
+            "nrm_y10_step1": -60,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              7,
+              7,
+              4,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M60_14",
+            "y10_step1_orbit_status": "exceptional_descent_fail",
+            "fail_status": "mixed_sign",
+            "fail_node": 14,
+            "num_steps": 45,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          },
+          {
+            "N": 17,
+            "d": [
+              4,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": [
+              10,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "k1_gt_L": false,
+            "step1_node": 11,
+            "p11_init": 4,
+            "nrm_y10_step1": -40,
+            "gcd_y10_step1": null,
+            "k_after_1": [
+              6,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "y10_step1_K10_orbit": "M40_9",
+            "y10_step1_orbit_status": "L_lt_min_k1",
+            "fail_status": "mixed_sign",
+            "fail_node": 16,
+            "num_steps": 27,
+            "mechanism": "mech2_drops_to_locked_orbit"
+          }
+        ]
+      }
+    ]
+  },
+  "part2": {
+    "Aut_Dynkin_E10_order": 1,
+    "C_9_exact": "1/43545600",
+    "mass_G2_exact": "1/1393459200",
+    "C_9_over_mass_G2": "32",
+    "all_Lv_stab_match_1_15": true,
+    "all_genus_mass_match_1_15": true,
+    "all_local_euler_match_1_15": true,
+    "genus_bridge_1_15": [
+      {
+        "m": 1,
+        "M2": 2,
+        "O_q_order": 1,
+        "prim_orbits": 1,
+        "genus_class_number": 1,
+        "mass_G2m_exact": "1/1393459200",
+        "mass_ratio_over_G2": "1",
+        "local_euler_ratio": "1",
+        "omega_prim_over_omega1": "1",
+        "matches_siegel_vinberg": true,
+        "nonprim_dets": [],
+        "isometry_classes": [
+          {
+            "class_idx": 1,
+            "ade": "E8 + A1",
+            "rkR": 9,
+            "rkM": 0,
+            "det_M": 1,
+            "W_J_order": 1393459200,
+            "O_Lv_order": 1393459200,
+            "index_O_over_WJ": 1,
+            "im_O_q": [
+              1
+            ],
+            "im_order": 1,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M2_1"
+            ]
+          }
+        ]
+      },
+      {
+        "m": 2,
+        "M2": 4,
+        "O_q_order": 2,
+        "prim_orbits": 2,
+        "genus_class_number": 2,
+        "mass_G2m_exact": "17/2786918400",
+        "mass_ratio_over_G2": "17/2",
+        "local_euler_ratio": "17/2",
+        "omega_prim_over_omega1": "17",
+        "matches_siegel_vinberg": true,
+        "nonprim_dets": [],
+        "isometry_classes": [
+          {
+            "class_idx": 1,
+            "ade": "E8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 4,
+            "W_J_order": 696729600,
+            "O_Lv_order": 1393459200,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              3
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M4_1"
+            ]
+          },
+          {
+            "class_idx": 2,
+            "ade": "D9",
+            "rkR": 9,
+            "rkM": 0,
+            "det_M": 1,
+            "W_J_order": 92897280,
+            "O_Lv_order": 185794560,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              3
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M4_2"
+            ]
+          }
+        ]
+      },
+      {
+        "m": 3,
+        "M2": 6,
+        "O_q_order": 2,
+        "prim_orbits": 2,
+        "genus_class_number": 2,
+        "mass_G2m_exact": "41/1393459200",
+        "mass_ratio_over_G2": "41",
+        "local_euler_ratio": "41",
+        "omega_prim_over_omega1": "82",
+        "matches_siegel_vinberg": true,
+        "nonprim_dets": [],
+        "isometry_classes": [
+          {
+            "class_idx": 1,
+            "ade": "E8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 6,
+            "W_J_order": 696729600,
+            "O_Lv_order": 1393459200,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              5
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M6_1"
+            ]
+          },
+          {
+            "class_idx": 2,
+            "ade": "E7 + A2",
+            "rkR": 9,
+            "rkM": 0,
+            "det_M": 1,
+            "W_J_order": 17418240,
+            "O_Lv_order": 34836480,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              5
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M6_2"
+            ]
+          }
+        ]
+      },
+      {
+        "m": 4,
+        "M2": 8,
+        "O_q_order": 2,
+        "prim_orbits": 2,
+        "genus_class_number": 2,
+        "mass_G2m_exact": "17/174182400",
+        "mass_ratio_over_G2": "136",
+        "local_euler_ratio": "136",
+        "omega_prim_over_omega1": "272",
+        "matches_siegel_vinberg": true,
+        "nonprim_dets": [
+          {
+            "orbit_id": "M8_2",
+            "gcd": 2,
+            "det_Lv": 2
+          }
+        ],
+        "isometry_classes": [
+          {
+            "class_idx": 1,
+            "ade": "E8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 8,
+            "W_J_order": 696729600,
+            "O_Lv_order": 1393459200,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              7
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M8_1"
+            ]
+          },
+          {
+            "class_idx": 2,
+            "ade": "D8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 8,
+            "W_J_order": 5160960,
+            "O_Lv_order": 10321920,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              7
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M8_3"
+            ]
+          }
+        ]
+      },
+      {
+        "m": 5,
+        "M2": 10,
+        "O_q_order": 2,
+        "prim_orbits": 3,
+        "genus_class_number": 3,
+        "mass_G2m_exact": "313/1393459200",
+        "mass_ratio_over_G2": "313",
+        "local_euler_ratio": "313",
+        "omega_prim_over_omega1": "626",
+        "matches_siegel_vinberg": true,
+        "nonprim_dets": [],
+        "isometry_classes": [
+          {
+            "class_idx": 1,
+            "ade": "E8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 10,
+            "W_J_order": 696729600,
+            "O_Lv_order": 1393459200,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              9
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M10_1"
+            ]
+          },
+          {
+            "class_idx": 2,
+            "ade": "E7 + A1",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 10,
+            "W_J_order": 5806080,
+            "O_Lv_order": 11612160,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              9
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M10_2"
+            ]
+          },
+          {
+            "class_idx": 3,
+            "ade": "A9",
+            "rkR": 9,
+            "rkM": 0,
+            "det_M": 1,
+            "W_J_order": 3628800,
+            "O_Lv_order": 7257600,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              9
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M10_3"
+            ]
+          }
+        ]
+      },
+      {
+        "m": 6,
+        "M2": 12,
+        "O_q_order": 4,
+        "prim_orbits": 4,
+        "genus_class_number": 3,
+        "mass_G2m_exact": "697/2786918400",
+        "mass_ratio_over_G2": "697/2",
+        "local_euler_ratio": "697/2",
+        "omega_prim_over_omega1": "1394",
+        "matches_siegel_vinberg": true,
+        "nonprim_dets": [],
+        "isometry_classes": [
+          {
+            "class_idx": 1,
+            "ade": "E8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 12,
+            "W_J_order": 696729600,
+            "O_Lv_order": 1393459200,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              11
+            ],
+            "im_order": 2,
+            "orbit_count": 2,
+            "orbit_ids": [
+              "M12_1",
+              "M12_2"
+            ]
+          },
+          {
+            "class_idx": 2,
+            "ade": "D8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 12,
+            "W_J_order": 5160960,
+            "O_Lv_order": 20643840,
+            "index_O_over_WJ": 4,
+            "im_O_q": [
+              1,
+              5,
+              7,
+              11
+            ],
+            "im_order": 4,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M12_3"
+            ]
+          },
+          {
+            "class_idx": 3,
+            "ade": "E6 + A3",
+            "rkR": 9,
+            "rkM": 0,
+            "det_M": 1,
+            "W_J_order": 1244160,
+            "O_Lv_order": 4976640,
+            "index_O_over_WJ": 4,
+            "im_O_q": [
+              1,
+              5,
+              7,
+              11
+            ],
+            "im_order": 4,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M12_4"
+            ]
+          }
+        ]
+      },
+      {
+        "m": 7,
+        "M2": 14,
+        "O_q_order": 2,
+        "prim_orbits": 3,
+        "genus_class_number": 3,
+        "mass_G2m_exact": "1201/1393459200",
+        "mass_ratio_over_G2": "1201",
+        "local_euler_ratio": "1201",
+        "omega_prim_over_omega1": "2402",
+        "matches_siegel_vinberg": true,
+        "nonprim_dets": [],
+        "isometry_classes": [
+          {
+            "class_idx": 1,
+            "ade": "E8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 14,
+            "W_J_order": 696729600,
+            "O_Lv_order": 1393459200,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              13
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M14_1"
+            ]
+          },
+          {
+            "class_idx": 2,
+            "ade": "E7 + A1",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 14,
+            "W_J_order": 5806080,
+            "O_Lv_order": 11612160,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              13
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M14_2"
+            ]
+          },
+          {
+            "class_idx": 3,
+            "ade": "D7 + A1",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 28,
+            "W_J_order": 645120,
+            "O_Lv_order": 1290240,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              13
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M14_3"
+            ]
+          }
+        ]
+      },
+      {
+        "m": 8,
+        "M2": 16,
+        "O_q_order": 2,
+        "prim_orbits": 4,
+        "genus_class_number": 4,
+        "mass_G2m_exact": "17/10886400",
+        "mass_ratio_over_G2": "2176",
+        "local_euler_ratio": "2176",
+        "omega_prim_over_omega1": "4352",
+        "matches_siegel_vinberg": true,
+        "nonprim_dets": [
+          {
+            "orbit_id": "M16_2",
+            "gcd": 2,
+            "det_Lv": 4
+          },
+          {
+            "orbit_id": "M16_6",
+            "gcd": 2,
+            "det_Lv": 4
+          }
+        ],
+        "isometry_classes": [
+          {
+            "class_idx": 1,
+            "ade": "E8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 16,
+            "W_J_order": 696729600,
+            "O_Lv_order": 1393459200,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              15
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M16_1"
+            ]
+          },
+          {
+            "class_idx": 2,
+            "ade": "D8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 16,
+            "W_J_order": 5160960,
+            "O_Lv_order": 10321920,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              15
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M16_3"
+            ]
+          },
+          {
+            "class_idx": 3,
+            "ade": "E7 + A1",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 16,
+            "W_J_order": 5806080,
+            "O_Lv_order": 11612160,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              15
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M16_4"
+            ]
+          },
+          {
+            "class_idx": 4,
+            "ade": "A8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 144,
+            "W_J_order": 362880,
+            "O_Lv_order": 725760,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              15
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M16_5"
+            ]
+          }
+        ]
+      },
+      {
+        "m": 9,
+        "M2": 18,
+        "O_q_order": 2,
+        "prim_orbits": 4,
+        "genus_class_number": 4,
+        "mass_G2m_exact": "41/17203200",
+        "mass_ratio_over_G2": "3321",
+        "local_euler_ratio": "3321",
+        "omega_prim_over_omega1": "6642",
+        "matches_siegel_vinberg": true,
+        "nonprim_dets": [
+          {
+            "orbit_id": "M18_3",
+            "gcd": 3,
+            "det_Lv": 2
+          }
+        ],
+        "isometry_classes": [
+          {
+            "class_idx": 1,
+            "ade": "E8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 18,
+            "W_J_order": 696729600,
+            "O_Lv_order": 1393459200,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              17
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M18_1"
+            ]
+          },
+          {
+            "class_idx": 2,
+            "ade": "E7 + A1",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 18,
+            "W_J_order": 5806080,
+            "O_Lv_order": 11612160,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              17
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M18_2"
+            ]
+          },
+          {
+            "class_idx": 3,
+            "ade": "E6 + A2",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 18,
+            "W_J_order": 311040,
+            "O_Lv_order": 622080,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              17
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M18_4"
+            ]
+          },
+          {
+            "class_idx": 4,
+            "ade": "A1 + A8",
+            "rkR": 9,
+            "rkM": 0,
+            "det_M": 1,
+            "W_J_order": 725760,
+            "O_Lv_order": 1451520,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              17
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M18_5"
+            ]
+          }
+        ]
+      },
+      {
+        "m": 10,
+        "M2": 20,
+        "O_q_order": 4,
+        "prim_orbits": 5,
+        "genus_class_number": 4,
+        "mass_G2m_exact": "5321/2786918400",
+        "mass_ratio_over_G2": "5321/2",
+        "local_euler_ratio": "5321/2",
+        "omega_prim_over_omega1": "10642",
+        "matches_siegel_vinberg": true,
+        "nonprim_dets": [],
+        "isometry_classes": [
+          {
+            "class_idx": 1,
+            "ade": "E8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 20,
+            "W_J_order": 696729600,
+            "O_Lv_order": 1393459200,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              19
+            ],
+            "im_order": 2,
+            "orbit_count": 2,
+            "orbit_ids": [
+              "M20_1",
+              "M20_2"
+            ]
+          },
+          {
+            "class_idx": 2,
+            "ade": "D8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 20,
+            "W_J_order": 5160960,
+            "O_Lv_order": 20643840,
+            "index_O_over_WJ": 4,
+            "im_O_q": [
+              1,
+              9,
+              11,
+              19
+            ],
+            "im_order": 4,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M20_3"
+            ]
+          },
+          {
+            "class_idx": 3,
+            "ade": "D7",
+            "rkR": 7,
+            "rkM": 2,
+            "det_M": 80,
+            "W_J_order": 322560,
+            "O_Lv_order": 1290240,
+            "index_O_over_WJ": 4,
+            "im_O_q": [
+              1,
+              9,
+              11,
+              19
+            ],
+            "im_order": 4,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M20_4"
+            ]
+          },
+          {
+            "class_idx": 4,
+            "ade": "D5 + A4",
+            "rkR": 9,
+            "rkM": 0,
+            "det_M": 1,
+            "W_J_order": 230400,
+            "O_Lv_order": 921600,
+            "index_O_over_WJ": 4,
+            "im_O_q": [
+              1,
+              9,
+              11,
+              19
+            ],
+            "im_order": 4,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M20_5"
+            ]
+          }
+        ]
+      },
+      {
+        "m": 11,
+        "M2": 22,
+        "O_q_order": 2,
+        "prim_orbits": 5,
+        "genus_class_number": 5,
+        "mass_G2m_exact": "7321/1393459200",
+        "mass_ratio_over_G2": "7321",
+        "local_euler_ratio": "7321",
+        "omega_prim_over_omega1": "14642",
+        "matches_siegel_vinberg": true,
+        "nonprim_dets": [],
+        "isometry_classes": [
+          {
+            "class_idx": 1,
+            "ade": "E8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 22,
+            "W_J_order": 696729600,
+            "O_Lv_order": 1393459200,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              21
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M22_1"
+            ]
+          },
+          {
+            "class_idx": 2,
+            "ade": "E7 + A1",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 22,
+            "W_J_order": 5806080,
+            "O_Lv_order": 11612160,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              21
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M22_2"
+            ]
+          },
+          {
+            "class_idx": 3,
+            "ade": "E7",
+            "rkR": 7,
+            "rkM": 2,
+            "det_M": 44,
+            "W_J_order": 2903040,
+            "O_Lv_order": 5806080,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              21
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M22_3"
+            ]
+          },
+          {
+            "class_idx": 4,
+            "ade": "A8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 198,
+            "W_J_order": 362880,
+            "O_Lv_order": 725760,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              21
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M22_4"
+            ]
+          },
+          {
+            "class_idx": 5,
+            "ade": "D6 + A2",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 66,
+            "W_J_order": 138240,
+            "O_Lv_order": 276480,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              21
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M22_5"
+            ]
+          }
+        ]
+      },
+      {
+        "m": 12,
+        "M2": 24,
+        "O_q_order": 4,
+        "prim_orbits": 6,
+        "genus_class_number": 4,
+        "mass_G2m_exact": "697/174182400",
+        "mass_ratio_over_G2": "5576",
+        "local_euler_ratio": "5576",
+        "omega_prim_over_omega1": "22304",
+        "matches_siegel_vinberg": true,
+        "nonprim_dets": [
+          {
+            "orbit_id": "M24_2",
+            "gcd": 2,
+            "det_Lv": 6
+          },
+          {
+            "orbit_id": "M24_6",
+            "gcd": 2,
+            "det_Lv": 6
+          }
+        ],
+        "isometry_classes": [
+          {
+            "class_idx": 1,
+            "ade": "E8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 24,
+            "W_J_order": 696729600,
+            "O_Lv_order": 1393459200,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              23
+            ],
+            "im_order": 2,
+            "orbit_count": 2,
+            "orbit_ids": [
+              "M24_1",
+              "M24_4"
+            ]
+          },
+          {
+            "class_idx": 2,
+            "ade": "D8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 24,
+            "W_J_order": 5160960,
+            "O_Lv_order": 10321920,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              23
+            ],
+            "im_order": 2,
+            "orbit_count": 2,
+            "orbit_ids": [
+              "M24_3",
+              "M24_8"
+            ]
+          },
+          {
+            "class_idx": 3,
+            "ade": "E6 + A2",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 24,
+            "W_J_order": 311040,
+            "O_Lv_order": 1244160,
+            "index_O_over_WJ": 4,
+            "im_O_q": [
+              1,
+              7,
+              17,
+              23
+            ],
+            "im_order": 4,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M24_5"
+            ]
+          },
+          {
+            "class_idx": 4,
+            "ade": "A7 + A1",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 6,
+            "W_J_order": 80640,
+            "O_Lv_order": 322560,
+            "index_O_over_WJ": 4,
+            "im_O_q": [
+              1,
+              7,
+              17,
+              23
+            ],
+            "im_order": 4,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M24_7"
+            ]
+          }
+        ]
+      },
+      {
+        "m": 13,
+        "M2": 26,
+        "O_q_order": 2,
+        "prim_orbits": 5,
+        "genus_class_number": 5,
+        "mass_G2m_exact": "14281/1393459200",
+        "mass_ratio_over_G2": "14281",
+        "local_euler_ratio": "14281",
+        "omega_prim_over_omega1": "28562",
+        "matches_siegel_vinberg": true,
+        "nonprim_dets": [],
+        "isometry_classes": [
+          {
+            "class_idx": 1,
+            "ade": "E8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 26,
+            "W_J_order": 696729600,
+            "O_Lv_order": 1393459200,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              25
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M26_1"
+            ]
+          },
+          {
+            "class_idx": 2,
+            "ade": "E7 + A1",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 26,
+            "W_J_order": 5806080,
+            "O_Lv_order": 11612160,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              25
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M26_2"
+            ]
+          },
+          {
+            "class_idx": 3,
+            "ade": "D7",
+            "rkR": 7,
+            "rkM": 2,
+            "det_M": 104,
+            "W_J_order": 322560,
+            "O_Lv_order": 645120,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              25
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M26_3"
+            ]
+          },
+          {
+            "class_idx": 4,
+            "ade": "E6 + A1 + A1",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 78,
+            "W_J_order": 207360,
+            "O_Lv_order": 414720,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              25
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M26_4"
+            ]
+          },
+          {
+            "class_idx": 5,
+            "ade": "A1 + A7",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 104,
+            "W_J_order": 80640,
+            "O_Lv_order": 161280,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              25
+            ],
+            "im_order": 2,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M26_5"
+            ]
+          }
+        ]
+      },
+      {
+        "m": 14,
+        "M2": 28,
+        "O_q_order": 4,
+        "prim_orbits": 8,
+        "genus_class_number": 6,
+        "mass_G2m_exact": "20417/2786918400",
+        "mass_ratio_over_G2": "20417/2",
+        "local_euler_ratio": "20417/2",
+        "omega_prim_over_omega1": "40834",
+        "matches_siegel_vinberg": true,
+        "nonprim_dets": [],
+        "isometry_classes": [
+          {
+            "class_idx": 1,
+            "ade": "E8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 28,
+            "W_J_order": 696729600,
+            "O_Lv_order": 1393459200,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              27
+            ],
+            "im_order": 2,
+            "orbit_count": 2,
+            "orbit_ids": [
+              "M28_1",
+              "M28_2"
+            ]
+          },
+          {
+            "class_idx": 2,
+            "ade": "D8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 28,
+            "W_J_order": 5160960,
+            "O_Lv_order": 20643840,
+            "index_O_over_WJ": 4,
+            "im_O_q": [
+              1,
+              13,
+              15,
+              27
+            ],
+            "im_order": 4,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M28_3"
+            ]
+          },
+          {
+            "class_idx": 3,
+            "ade": "E7",
+            "rkR": 7,
+            "rkM": 2,
+            "det_M": 56,
+            "W_J_order": 2903040,
+            "O_Lv_order": 11612160,
+            "index_O_over_WJ": 4,
+            "im_O_q": [
+              1,
+              13,
+              15,
+              27
+            ],
+            "im_order": 4,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M28_4"
+            ]
+          },
+          {
+            "class_idx": 4,
+            "ade": "A8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 252,
+            "W_J_order": 362880,
+            "O_Lv_order": 725760,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              27
+            ],
+            "im_order": 2,
+            "orbit_count": 2,
+            "orbit_ids": [
+              "M28_5",
+              "M28_8"
+            ]
+          },
+          {
+            "class_idx": 5,
+            "ade": "D5 + A3",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 28,
+            "W_J_order": 46080,
+            "O_Lv_order": 184320,
+            "index_O_over_WJ": 4,
+            "im_O_q": [
+              1,
+              13,
+              15,
+              27
+            ],
+            "im_order": 4,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M28_6"
+            ]
+          },
+          {
+            "class_idx": 6,
+            "ade": "D7 + A1",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 14,
+            "W_J_order": 645120,
+            "O_Lv_order": 2580480,
+            "index_O_over_WJ": 4,
+            "im_O_q": [
+              1,
+              13,
+              15,
+              27
+            ],
+            "im_order": 4,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M28_7"
+            ]
+          }
+        ]
+      },
+      {
+        "m": 15,
+        "M2": 30,
+        "O_q_order": 4,
+        "prim_orbits": 7,
+        "genus_class_number": 5,
+        "mass_G2m_exact": "12833/1393459200",
+        "mass_ratio_over_G2": "12833",
+        "local_euler_ratio": "12833",
+        "omega_prim_over_omega1": "51332",
+        "matches_siegel_vinberg": true,
+        "nonprim_dets": [],
+        "isometry_classes": [
+          {
+            "class_idx": 1,
+            "ade": "E8",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 30,
+            "W_J_order": 696729600,
+            "O_Lv_order": 1393459200,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              29
+            ],
+            "im_order": 2,
+            "orbit_count": 2,
+            "orbit_ids": [
+              "M30_1",
+              "M30_3"
+            ]
+          },
+          {
+            "class_idx": 2,
+            "ade": "E7 + A1",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 30,
+            "W_J_order": 5806080,
+            "O_Lv_order": 11612160,
+            "index_O_over_WJ": 2,
+            "im_O_q": [
+              1,
+              29
+            ],
+            "im_order": 2,
+            "orbit_count": 2,
+            "orbit_ids": [
+              "M30_2",
+              "M30_5"
+            ]
+          },
+          {
+            "class_idx": 3,
+            "ade": "E6 + A2",
+            "rkR": 8,
+            "rkM": 1,
+            "det_M": 30,
+            "W_J_order": 311040,
+            "O_Lv_order": 1244160,
+            "index_O_over_WJ": 4,
+            "im_O_q": [
+              1,
+              11,
+              19,
+              29
+            ],
+            "im_order": 4,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M30_4"
+            ]
+          },
+          {
+            "class_idx": 4,
+            "ade": "D6 + A1",
+            "rkR": 7,
+            "rkM": 2,
+            "det_M": 60,
+            "W_J_order": 46080,
+            "O_Lv_order": 184320,
+            "index_O_over_WJ": 4,
+            "im_O_q": [
+              1,
+              11,
+              19,
+              29
+            ],
+            "im_order": 4,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M30_6"
+            ]
+          },
+          {
+            "class_idx": 5,
+            "ade": "A4 + A5",
+            "rkR": 9,
+            "rkM": 0,
+            "det_M": 1,
+            "W_J_order": 86400,
+            "O_Lv_order": 345600,
+            "index_O_over_WJ": 4,
+            "im_O_q": [
+              1,
+              11,
+              19,
+              29
+            ],
+            "im_order": 4,
+            "orbit_count": 1,
+            "orbit_ids": [
+              "M30_7"
+            ]
+          }
+        ]
+      }
+    ],
+    "e8_splitting_1_15": [
+      {
+        "m": 1,
+        "e8_orbit_ids": [
+          "M2_1"
+        ],
+        "e8_L_f_pairs": [
+          [
+            1,
+            1
+          ]
+        ],
+        "coprime_factorizations": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "m": 2,
+        "e8_orbit_ids": [
+          "M4_1"
+        ],
+        "e8_L_f_pairs": [
+          [
+            1,
+            2
+          ]
+        ],
+        "coprime_factorizations": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "m": 3,
+        "e8_orbit_ids": [
+          "M6_1"
+        ],
+        "e8_L_f_pairs": [
+          [
+            1,
+            3
+          ]
+        ],
+        "coprime_factorizations": [
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "m": 4,
+        "e8_orbit_ids": [
+          "M8_1"
+        ],
+        "e8_L_f_pairs": [
+          [
+            1,
+            4
+          ]
+        ],
+        "coprime_factorizations": [
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      {
+        "m": 5,
+        "e8_orbit_ids": [
+          "M10_1"
+        ],
+        "e8_L_f_pairs": [
+          [
+            1,
+            5
+          ]
+        ],
+        "coprime_factorizations": [
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      {
+        "m": 6,
+        "e8_orbit_ids": [
+          "M12_1",
+          "M12_2"
+        ],
+        "e8_L_f_pairs": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "coprime_factorizations": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "m": 7,
+        "e8_orbit_ids": [
+          "M14_1"
+        ],
+        "e8_L_f_pairs": [
+          [
+            1,
+            7
+          ]
+        ],
+        "coprime_factorizations": [
+          [
+            1,
+            7
+          ]
+        ]
+      },
+      {
+        "m": 8,
+        "e8_orbit_ids": [
+          "M16_1"
+        ],
+        "e8_L_f_pairs": [
+          [
+            1,
+            8
+          ]
+        ],
+        "coprime_factorizations": [
+          [
+            1,
+            8
+          ]
+        ]
+      },
+      {
+        "m": 9,
+        "e8_orbit_ids": [
+          "M18_1"
+        ],
+        "e8_L_f_pairs": [
+          [
+            1,
+            9
+          ]
+        ],
+        "coprime_factorizations": [
+          [
+            1,
+            9
+          ]
+        ]
+      },
+      {
+        "m": 10,
+        "e8_orbit_ids": [
+          "M20_1",
+          "M20_2"
+        ],
+        "e8_L_f_pairs": [
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "coprime_factorizations": [
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      {
+        "m": 11,
+        "e8_orbit_ids": [
+          "M22_1"
+        ],
+        "e8_L_f_pairs": [
+          [
+            1,
+            11
+          ]
+        ],
+        "coprime_factorizations": [
+          [
+            1,
+            11
+          ]
+        ]
+      },
+      {
+        "m": 12,
+        "e8_orbit_ids": [
+          "M24_1",
+          "M24_4"
+        ],
+        "e8_L_f_pairs": [
+          [
+            1,
+            12
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "coprime_factorizations": [
+          [
+            1,
+            12
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      {
+        "m": 13,
+        "e8_orbit_ids": [
+          "M26_1"
+        ],
+        "e8_L_f_pairs": [
+          [
+            1,
+            13
+          ]
+        ],
+        "coprime_factorizations": [
+          [
+            1,
+            13
+          ]
+        ]
+      },
+      {
+        "m": 14,
+        "e8_orbit_ids": [
+          "M28_1",
+          "M28_2"
+        ],
+        "e8_L_f_pairs": [
+          [
+            1,
+            14
+          ],
+          [
+            2,
+            7
+          ]
+        ],
+        "coprime_factorizations": [
+          [
+            1,
+            14
+          ],
+          [
+            2,
+            7
+          ]
+        ]
+      },
+      {
+        "m": 15,
+        "e8_orbit_ids": [
+          "M30_1",
+          "M30_3"
+        ],
+        "e8_L_f_pairs": [
+          [
+            1,
+            15
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "coprime_factorizations": [
+          [
+            1,
+            15
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      }
+    ],
+    "oq_table_1_60": [
+      {
+        "m": 1,
+        "omega_primes": 0,
+        "O_q_order": 1,
+        "O_q_elements": [
+          1
+        ]
+      },
+      {
+        "m": 2,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": [
+          1,
+          3
+        ]
+      },
+      {
+        "m": 3,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": [
+          1,
+          5
+        ]
+      },
+      {
+        "m": 4,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": [
+          1,
+          7
+        ]
+      },
+      {
+        "m": 5,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": [
+          1,
+          9
+        ]
+      },
+      {
+        "m": 6,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": [
+          1,
+          5,
+          7,
+          11
+        ]
+      },
+      {
+        "m": 7,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": [
+          1,
+          13
+        ]
+      },
+      {
+        "m": 8,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": [
+          1,
+          15
+        ]
+      },
+      {
+        "m": 9,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": [
+          1,
+          17
+        ]
+      },
+      {
+        "m": 10,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": [
+          1,
+          9,
+          11,
+          19
+        ]
+      },
+      {
+        "m": 11,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": [
+          1,
+          21
+        ]
+      },
+      {
+        "m": 12,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": [
+          1,
+          7,
+          17,
+          23
+        ]
+      },
+      {
+        "m": 13,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": [
+          1,
+          25
+        ]
+      },
+      {
+        "m": 14,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": [
+          1,
+          13,
+          15,
+          27
+        ]
+      },
+      {
+        "m": 15,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": [
+          1,
+          11,
+          19,
+          29
+        ]
+      },
+      {
+        "m": 16,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": null
+      },
+      {
+        "m": 17,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": null
+      },
+      {
+        "m": 18,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 19,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": null
+      },
+      {
+        "m": 20,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 21,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 22,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 23,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": null
+      },
+      {
+        "m": 24,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 25,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": null
+      },
+      {
+        "m": 26,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 27,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": null
+      },
+      {
+        "m": 28,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 29,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": null
+      },
+      {
+        "m": 30,
+        "omega_primes": 3,
+        "O_q_order": 8,
+        "O_q_elements": null
+      },
+      {
+        "m": 31,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": null
+      },
+      {
+        "m": 32,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": null
+      },
+      {
+        "m": 33,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 34,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 35,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 36,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 37,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": null
+      },
+      {
+        "m": 38,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 39,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 40,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 41,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": null
+      },
+      {
+        "m": 42,
+        "omega_primes": 3,
+        "O_q_order": 8,
+        "O_q_elements": null
+      },
+      {
+        "m": 43,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": null
+      },
+      {
+        "m": 44,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 45,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 46,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 47,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": null
+      },
+      {
+        "m": 48,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 49,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": null
+      },
+      {
+        "m": 50,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 51,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 52,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 53,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": null
+      },
+      {
+        "m": 54,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 55,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 56,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 57,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 58,
+        "omega_primes": 2,
+        "O_q_order": 4,
+        "O_q_elements": null
+      },
+      {
+        "m": 59,
+        "omega_primes": 1,
+        "O_q_order": 2,
+        "O_q_elements": null
+      },
+      {
+        "m": 60,
+        "omega_primes": 3,
+        "O_q_order": 8,
+        "O_q_elements": null
+      }
+    ]
+  }
+}

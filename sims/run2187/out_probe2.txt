@@ -1,0 +1,5 @@
+commutant dimension (F U(q) = U(q) F, 10 random q): 1
+3-fold turn on the 4-band projector: null dim 0 (any D, incl. non-unitary / rank-deficient)
+3-fold max difference of overlap singular values <u(q1)|1 or X|u(q2)> vs rotated: 0.11422415847486156
+C4y max difference of overlap singular values <u(q1)|1 or X|u(q2)> vs rotated: 2.9976021664879227e-15
+C4z max difference of overlap singular values <u(q1)|1 or X|u(q2)> vs rotated: 0.06626242902166357

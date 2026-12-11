@@ -1,0 +1,30 @@
+{
+ "commutant real dim: V* real line": 1,
+ "commutant real dim: V'_x (u orig)": 2,
+ "commutant real dim: V' generic n": 2,
+ "commutant real dim: quaternionic line (diag(B,A))": 8,
+ "[J_both,V]": 1.1102230246251565e-16,
+ "[J_f only,V]": 0.5286585259738146,
+ "[J_f - J_b,V]": 1.0573170519476291,
+ "[R_y,V'_x]": 0.8232061370030124,
+ "[R_z,V'_x]": 0.8232061370030124,
+ "complex phases at k": [
+  -2.58821,
+  -0.61678,
+  -0.58182,
+  0.64521
+ ],
+ "complex phases at -k": [
+  -0.64521,
+  0.58182,
+  0.61678,
+  2.58821
+ ],
+ "complex phases at k negated sorted": [
+  -0.64521,
+  0.58182,
+  0.61678,
+  2.58821
+ ],
+ "tr Vc = 2C - 2i n.g check": null
+}

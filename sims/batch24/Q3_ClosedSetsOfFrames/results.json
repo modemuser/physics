@@ -1,0 +1,15 @@
+{
+  "triangles_count": 2240,
+  "ordered_closed_triples": 13440,
+  "all_triangles_frame_sum_zero": true,
+  "all_opposite_pairs_sum_zero": true,
+  "zero_frame_vertices_per_triangle": {
+    "0": 2128,
+    "1": 112
+  },
+  "distinct_frames_per_triangle": {
+    "2": 44,
+    "3": 2196
+  },
+  "all_three_frames_zero_triangles": 0
+}

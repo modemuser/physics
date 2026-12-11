@@ -1,0 +1,46 @@
+A: char poly lambda^4 + e1/2 l^3 - e3/2 l - e4 : True
+A: real form residual 1.3600232051658168e-15
+B: leading eps^3 term near pi: nx**2*u/8 + nx*ny*nz/8 + ny**2*u/8 + nz**2*u/8 - u**3/2
+B: near 0, eps^3 coeff: -nx*ny*nz/8 + 2*v   -> v = [nx*ny*nz/16]
+B: {'dir': 'x', 'nxnynz': 0.0, 'cubic_roots': [-0.4999999999999999, 0.0, 0.5000000000000001], 'numeric_u': [-0.4999999999997229, 0.0, 0.4999999999997229], 'w0_over_eps3': 0.0, 'pred_w0': 0.0}
+B: {'dir': 'xy', 'nxnynz': 0.0, 'cubic_roots': [-0.4999999999999999, 0.0, 0.5000000000000001], 'numeric_u': [-0.49999999479144464, 0.0, 0.49999999479144464], 'w0_over_eps3': 1.0842021724855048e-10, 'pred_w0': 0.0}
+B: {'dir': 'xyz', 'nxnynz': 0.19245008972987535, 'cubic_roots': [-0.28867513459481287, -0.28867513459481287, 0.5773502691896261], 'numeric_u': [-0.28867513459474026, -0.28867513459474026, 0.5773502571613243], 'w0_over_eps3': 0.012028130858129314, 'pred_w0': 0.012028130608117209}
+B: {'dir': '(1,2,3)', 'nxnynz': 0.1145405322481819, 'cubic_roots': [-0.42787345896458434, -0.12176138986790849, 0.5496348488324925], 'numeric_u': [-0.42787345789063735, -0.12176138953412519, 0.5496348402660445], 'w0_over_eps3': 0.007158783657014443, 'pred_w0': 0.007158783265511369}
+B: {'dir': '(1,1,-1)', 'nxnynz': -0.19245008972987535, 'cubic_roots': [-0.5773502691896261, 0.28867513459481287, 0.28867513459481287], 'numeric_u': [-0.5773502571613243, 0.28867513459474026, 0.28867513459474026], 'w0_over_eps3': -0.012028130932668227, 'pred_w0': -0.012028130608117209}
+B: {'dir': '(1,-1,-1)', 'nxnynz': 0.19245008972987535, 'cubic_roots': [-0.28867513459481287, -0.28867513459481287, 0.5773502691896261], 'numeric_u': [-0.28867513459474026, -0.28867513459474026, 0.5773502571613243], 'w0_over_eps3': 0.012028130824248013, 'pred_w0': 0.012028130608117209}
+B: min |w| on planes kz=0 (should be 0): 5.551115123125782e-16
+B: sorted-band ranges [[-3.141588127218394, -0.13006518467284695], [-3.005420897092444, 1.459697246716167], [-1.443948749606131, 2.9970531385666392], [0.19344855856600568, 3.141591635424061]]
+B: on planes eigenphases = {0, pi, +-arccos(-C)}, resid 7.771561172376099e-16
+C: 8-link phases contain +-arccos(C): 8.881784197001252e-16
+C: 8-link phases at small k [-3.141593 -0.186809  0.        0.        0.        0.186809  3.141593  3.141593]
+C: 8-link k=0 phases [-3.1416 -0.      0.      0.      0.      0.      3.1416  3.1416]
+C: 8-link sorted band ranges [(np.float64(-3.142), np.float64(-0.448)), (np.float64(-3.142), np.float64(0.0)), (np.float64(-3.142), np.float64(0.0)), (np.float64(-2.899), np.float64(0.0)), (np.float64(-0.0), np.float64(2.748)), (np.float64(-0.0), np.float64(3.142)), (np.float64(-0.0), np.float64(3.142)), (np.float64(0.542), np.float64(3.142))]
+C: fraction at pi 0.375  at 0 0.375
+C: w^2 = (kx**2 + ky**2 + kz**2)/4 *eps^2 + -(kx**2*ky**2 + kx**2*kz**2 + ky**2*kz**2)/48 *eps^4
+D: body law 2 sin(2E-th)+2 Im(a e1 e^{iE}) + sin th e2 = 0, resid 7.549516567451064e-15
+D: min_band |cosE - cos th C|: generic max 0.8297308414885574  on coordinate planes 0.9901005039509195
+D: 8-link: cosE = cos th C resid 2.914335439641036e-16
+D: k=0 phases theta 0.3 [-2.841593 -2.841593 -2.841593 -0.3     ]
+D: k=0 phases theta 0.8 [-2.341593 -2.341593 -2.341593 -0.8     ]
+D: 4-link body branch near -theta: theta=0.05 dir=x  c^2=(E^2-m^2)/k^2=-0.000626   theta*cot(theta)/4=0.249792
+D: 4-link body branch near -theta: theta=0.05 dir=xyz  c^2=(E^2-m^2)/k^2=-0.000627   theta*cot(theta)/4=0.249792
+D: 4-link body branch near -theta: theta=0.05 dir=(1,2,3)  c^2=(E^2-m^2)/k^2=-0.000626   theta*cot(theta)/4=0.249792
+D: 4-link body branch near -theta: theta=0.05 dir=(1,-1,-1)  c^2=(E^2-m^2)/k^2=-0.000627   theta*cot(theta)/4=0.249792
+D: 4-link body branch near -theta: theta=0.30 dir=x  c^2=(E^2-m^2)/k^2=-0.023200   theta*cot(theta)/4=0.242455
+D: 4-link body branch near -theta: theta=0.30 dir=xyz  c^2=(E^2-m^2)/k^2=-0.023210   theta*cot(theta)/4=0.242455
+D: 4-link body branch near -theta: theta=0.30 dir=(1,2,3)  c^2=(E^2-m^2)/k^2=-0.023206   theta*cot(theta)/4=0.242455
+D: 4-link body branch near -theta: theta=0.30 dir=(1,-1,-1)  c^2=(E^2-m^2)/k^2=-0.023210   theta*cot(theta)/4=0.242455
+D: 4-link body branch near -theta: theta=0.80 dir=x  c^2=(E^2-m^2)/k^2=-0.205928   theta*cot(theta)/4=0.194243
+D: 4-link body branch near -theta: theta=0.80 dir=xyz  c^2=(E^2-m^2)/k^2=-0.206008   theta*cot(theta)/4=0.194243
+D: 4-link body branch near -theta: theta=0.80 dir=(1,2,3)  c^2=(E^2-m^2)/k^2=-0.205976   theta*cot(theta)/4=0.194243
+D: 4-link body branch near -theta: theta=0.80 dir=(1,-1,-1)  c^2=(E^2-m^2)/k^2=-0.206008   theta*cot(theta)/4=0.194243
+D: 4-link body branch near -theta: theta=1.20 dir=x  c^2=(E^2-m^2)/k^2=-0.771645   theta*cot(theta)/4=0.116634
+D: 4-link body branch near -theta: theta=1.20 dir=xyz  c^2=(E^2-m^2)/k^2=-0.772247   theta*cot(theta)/4=0.116634
+D: 4-link body branch near -theta: theta=1.20 dir=(1,2,3)  c^2=(E^2-m^2)/k^2=-0.772004   theta*cot(theta)/4=0.116634
+D: 4-link body branch near -theta: theta=1.20 dir=(1,-1,-1)  c^2=(E^2-m^2)/k^2=-0.772247   theta*cot(theta)/4=0.116634
+D: eps^2 eq: (-nx**2*sin(T) - ny**2*sin(T) - nz**2*sin(T) + 8*x*cos(T))*cos(T)**2
+D: x = [(nx**2 + ny**2 + nz**2)*tan(T)/8]
+D: pi+theta cluster offsets theta=0.3 dir=x  eps=1e-2: [-0.005    -0.000004  0.005   ]   eps=1e-3: [-0.0005 -0.      0.0005]
+D: pi+theta cluster offsets theta=0.3 dir=xyz  eps=1e-2: [-0.002887 -0.002887  0.00577 ]   eps=1e-3: [-0.000289 -0.000289  0.000577]
+D: pi+theta cluster offsets theta=0.8 dir=x  eps=1e-2: [-0.005    -0.000013  0.005   ]   eps=1e-3: [-0.0005 -0.      0.0005]
+D: pi+theta cluster offsets theta=0.8 dir=xyz  eps=1e-2: [-0.002887 -0.002887  0.005761]   eps=1e-3: [-0.000289 -0.000289  0.000577]

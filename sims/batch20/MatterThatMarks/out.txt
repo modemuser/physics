@@ -1,0 +1,23 @@
+J2 MatterThatMarks (S7 unitary mark register + 2-body collision + thermal crowd)
+================================================================================
+
+1) Coherent elastic control: y0=541.1, y_turn=173.3, outer_rec=0.9989, E_end/E0=1.0000
+
+2) Unitary S7 system + 2-level mark register (Delta=0: pure phase-loss vs Delta>0: energy-absorbing):
+   Delta=0.00: p_reg1=0.4961, S_vN=0.6929, outer_rec=0.9968, trapped=0.0000, E_sys/E0=1.0006, y_mean=528.5
+   Delta=0.25: p_reg1=0.0314, S_vN=0.0984, outer_rec=0.9922, trapped=0.0052, E_sys/E0=0.9981, y_mean=532.3
+   Delta=0.50: p_reg1=0.0112, S_vN=0.0176, outer_rec=0.9982, trapped=0.0000, E_sys/E0=1.0002, y_mean=535.4
+   Delta=0.70: p_reg1=0.0060, S_vN=0.0082, outer_rec=0.9981, trapped=0.0004, E_sys/E0=0.9997, y_mean=535.6
+
+3) Two-body collision sweep (equal mass m_A=m_B=0.7; then unequal m_A=0.7, m_B=0.5):
+   eq U=0.00: rec_A=0.9050, rec_B=0.7385, E_A=0.4660, E_B=0.3387, S_AB=-0.0000
+   eq U=0.25: rec_A=0.5435, rec_B=0.8758, E_A=0.4347, E_B=0.4130, S_AB=0.9527
+   eq U=0.45: rec_A=0.5080, rec_B=0.8307, E_A=0.4543, E_B=0.3903, S_AB=1.3190
+   eq U=0.75: rec_A=0.7666, rec_B=0.3898, E_A=0.5298, E_B=0.2618, S_AB=1.8050
+   un U=0.00: rec_A=0.9050, rec_B=0.5534, E_A=0.4660, E_B=0.1674, S_AB=-0.0000
+   un U=0.45: rec_A=0.5067, rec_B=0.6104, E_A=0.4303, E_B=0.1158, S_AB=1.9005
+
+4) Thermal crowd (coherent U=0 vs collisional U=0.45 on 2-walker chain):
+   T=0.05: U=0 rec_A=0.8376 vs U=0.45 collisional rec_A=0.5856 (S_AB=1.5431)
+   T=0.15: U=0 rec_A=0.7625 vs U=0.45 collisional rec_A=0.5797 (S_AB=1.6087)
+   T=0.40: U=0 rec_A=0.7238 vs U=0.45 collisional rec_A=0.5750 (S_AB=1.6454)

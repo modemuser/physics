@@ -1,0 +1,72 @@
+lib96 L == tower L: True
+
+=== 1. the left walker on a cube axis, k = (kx,0,0) ===
+ |k| = 0.3: eigenphases [-2.9916 -0.15   -0.15    0.      0.15    0.15    2.9916  3.1416]; moving rank 6
+   |J - P J_L P| = 3.3e-16; |J - J_L| = 2.50e-01; |(1-P) e0| = 0.500; |(1-P) J_L e0| = 0.500
+   Z J + J Z = 5.0e-01 (Z antilinear for the time i);  Z J - J Z = 1.50
+   positive frequencies and complex multiplicities: {0.15: 2, 2.99159265: 1}
+ |k| = 1.0: eigenphases [-2.6416 -0.5    -0.5     0.      0.5     0.5     2.6416  3.1416]; moving rank 6
+   |J - P J_L P| = 4.4e-16; |J - J_L| = 2.50e-01; |(1-P) e0| = 0.500; |(1-P) J_L e0| = 0.500
+   Z J + J Z = 5.0e-01 (Z antilinear for the time i);  Z J - J Z = 1.50
+   positive frequencies and complex multiplicities: {0.5: 2, 2.64159265: 1}
+ |k| = 2.0: eigenphases [-2.1416 -1.     -1.      0.      1.      1.      2.1416  3.1416]; moving rank 6
+   |J - P J_L P| = 5.6e-16; |J - J_L| = 2.50e-01; |(1-P) e0| = 0.500; |(1-P) J_L e0| = 0.500
+   Z J + J Z = 5.0e-01 (Z antilinear for the time i);  Z J - J Z = 1.50
+   positive frequencies and complex multiplicities: {1.0: 2, 2.14159265: 1}
+ |k| = 2.9: eigenphases [-1.6916 -1.45   -1.45    0.      1.45    1.45    1.6916  3.1416]; moving rank 6
+   |J - P J_L P| = 8.3e-16; |J - J_L| = 2.50e-01; |(1-P) e0| = 0.500; |(1-P) J_L e0| = 0.500
+   Z J + J Z = 5.0e-01 (Z antilinear for the time i);  Z J - J Z = 1.50
+   positive frequencies and complex multiplicities: {1.45: 2, 1.69159265: 1}
+
+=== 2. the left walker at generic k ===
+ k = [ 2.427  0.216 -0.203]: |J - P J_L P| = 0.03; |ZJ + JZ| = 0.58; |ZJ - JZ| = 1.56
+ k = [-0.326  0.816 -2.216]: |J - P J_L P| = 0.89; |ZJ + JZ| = 0.69; |ZJ - JZ| = 1.50
+ k = [ 2.36  -0.298  1.321]: |J - P J_L P| = 0.31; |ZJ + JZ| = 0.76; |ZJ - JZ| = 1.41
+
+=== 3. the right walker on the axis: J(V_R) against J_R ===
+ |k| = 0.3: |J(V_R) - P J_R P| = 4.2e-16; |J(V_R) + P J_R P| = 1.5e+00; |(1-P)e0| = 0.500
+ |k| = 1.0: |J(V_R) - P J_R P| = 3.3e-16; |J(V_R) + P J_R P| = 1.5e+00; |(1-P)e0| = 0.500
+ |k| = 2.0: |J(V_R) - P J_R P| = 3.3e-16; |J(V_R) + P J_R P| = 1.5e+00; |(1-P)e0| = 0.500
+
+=== 4. the tower's pair psi = (e0 e0 + J_L e0 J_R e0)/sqrt2 against the two walkers' time quarter turns ===
+ (J1 x 1 - 1 x J2) psi = 1.06e+00;  (J1 x 1 + 1 x J2) psi = 1.77e-01
+ (J_L x 1 + 1 x J_R) psi = 0.0e+00  (run 1790's relation)
+ joint step V1 x V2: |(1 - P_pair) psi| = 0.612  (part of psi where the pair's phase does not turn)
+   |J_pair psi - (J1 x 1) psi| = 1.173;  |J_pair psi + (J1 x 1) psi| = 1.173
+ the pair's weight on (frequency of walker L, frequency of walker R) [eigenphase of the step; angle(e^{-i w}) convention of numpy]:
+    (-2.6416, 0.0): 0.0156
+    (-2.6416, 0.5): 0.0625
+    (-2.6416, 2.6416): 0.0312
+    (-2.6416, 3.1416): 0.0156
+    (-0.5, 0.0): 0.0312
+    (-0.5, 0.5): 0.1250
+    (-0.5, 2.6416): 0.0625
+    (-0.5, 3.1416): 0.0313
+    (0.0, -2.6416): 0.0156
+    (0.0, -0.5): 0.0312
+    (0.0, 0.0): 0.0313
+    (0.0, 0.5): 0.0312
+    (0.0, 2.6416): 0.0156
+    (0.5, -2.6416): 0.0625
+    (0.5, -0.5): 0.1250
+    (0.5, 0.0): 0.0313
+    (0.5, 3.1416): 0.0313
+    (2.6416, -2.6416): 0.0312
+    (2.6416, -0.5): 0.0625
+    (2.6416, 0.0): 0.0156
+    (2.6416, 3.1416): 0.0156
+    (3.1416, -2.6416): 0.0156
+    (3.1416, -0.5): 0.0313
+    (3.1416, 0.5): 0.0313
+    (3.1416, 2.6416): 0.0156
+    (3.1416, 3.1416): 0.0312
+
+=== 5. the central i of run 1741 / 1790 in time terms: I_c J_time = S, the sign of frequency ===
+    eigenphase +0.5000: <i J> = -1.000
+    eigenphase -0.5000: <i J> = +1.000
+    eigenphase +0.0000: <i J> = +0.000
+    eigenphase +2.6416: <i J> = -1.000
+    eigenphase -2.6416: <i J> = +1.000
+    eigenphase +3.1416: <i J> = +0.000
+    eigenphase +0.5000: <i J> = -1.000
+    eigenphase -0.5000: <i J> = +1.000

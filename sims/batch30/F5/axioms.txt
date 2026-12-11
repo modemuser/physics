@@ -1,0 +1,15 @@
+'Physics.Attach.Batch30.ColourFreeExactlyWhenColourless.frame_unchanged_by_perp_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.ColourFreeExactlyWhenColourless.colour_free_iff_colourless' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.ColourFreeExactlyWhenColourless.colourTurn_leaves_colourless_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.ColourFreeExactlyWhenColourless.forty_daySum_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.ColourFreeExactlyWhenColourless.witness_colourless_and_coloured' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

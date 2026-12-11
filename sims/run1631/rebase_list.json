@@ -1,0 +1,528 @@
+{
+ "RULE": {
+  "all": 102,
+  "named": [
+   {
+    "id": "BOT-113",
+    "name": "the light cone (Lieb-Robinson)",
+    "title": "One link a tick as a cone: a change at one place is not seen where the links have not yet "
+   },
+   {
+    "id": "EIN-059",
+    "name": "Einstein's equations, first order",
+    "title": "The one rule is linearised general relativity"
+   },
+   {
+    "id": "EIN-078",
+    "name": "Fresnel's drag",
+    "title": "The field of a moving body and Fresnel's share"
+   },
+   {
+    "id": "EIN-079",
+    "name": "Lense-Thirring",
+    "title": "A slowly turning body drags space at 2J/r\u00b3"
+   },
+   {
+    "id": "EIN-129",
+    "name": "the geodesic equation",
+    "title": "The body's rays are the geodesics of clock and ruler (the textbook Hamiltonian of a static"
+   },
+   {
+    "id": "WAL-064",
+    "name": "Friedmann",
+    "title": "A closed world: Friedmann is the sum of second differences"
+   },
+   {
+    "id": "COS-059",
+    "name": "cosmological redshift",
+    "title": "Under the swelling rule with links of length s^2, far places part at 2h times their distan"
+   },
+   {
+    "id": "STA-020",
+    "name": "Schwarzschild",
+    "title": "The rule is Schwarzschild"
+   },
+   {
+    "id": "STA-022",
+    "name": "Hawking temperature",
+    "title": "Horizon, surface gravity, temperature"
+   },
+   {
+    "id": "STA-035",
+    "name": "Newton's gravity",
+    "title": "Newton: falling alike, at the level of rays"
+   },
+   {
+    "id": "STA-037",
+    "name": "gravitational redshift",
+    "title": "Redshift at any strength"
+   },
+   {
+    "id": "STA-039",
+    "name": "Shapiro delay",
+    "title": "The delay of light"
+   },
+   {
+    "id": "STA-041",
+    "name": "light bending",
+    "title": "Light bends: half from the clock, all from both"
+   },
+   {
+    "id": "STA-059",
+    "name": "the post-Newtonian parameters",
+    "title": "Post-Newtonian parameters"
+   },
+   {
+    "id": "STA-077",
+    "name": "TwoBodiesInRange",
+    "title": "Two bodies: the writings are unique outside each other's horizon"
+   },
+   {
+    "id": "QUA-042",
+    "name": "gravity entangles two bodies",
+    "title": "Gravity entangles two bodies at rest"
+   },
+   {
+    "id": "QUA-088",
+    "name": "Bell's inequality",
+    "title": "Gathering in place of chance: each place on its own gives at most 2; one counter with both"
+   },
+   {
+    "id": "MAT-010",
+    "name": "Coulomb",
+    "title": "Newton and Coulomb as one exact statement"
+   },
+   {
+    "id": "WAL-030",
+    "name": "the first law of a horizon",
+    "title": "Pull, sum and first law at the horizon"
+   },
+   {
+    "id": "WAL-143",
+    "name": "reversible computation (Toffoli, Fredkin, Bennett)",
+    "title": "What one NOR must keep: the three inputs that hand on a tick told apart; no two-wire gate "
+   },
+   {
+    "id": "WAL-211",
+    "name": "Maxwell's demon",
+    "title": "A sorter that keeps what it sees pays in room (Maxwell's demon, textbook counting): a gain"
+   }
+  ],
+  "n_named": 21
+ },
+ "COUNTS": {
+  "all": 111,
+  "named": [
+   {
+    "id": "BOT-113",
+    "name": "the light cone (Lieb-Robinson)",
+    "title": "One link a tick as a cone: a change at one place is not seen where the links have not yet "
+   },
+   {
+    "id": "BOT-269",
+    "name": "Landauer's principle",
+    "title": "Bookkeeping of a ring with a wall (textbook): a one-to-one ring never forgets a flip; a wa"
+   },
+   {
+    "id": "EIN-127",
+    "name": "Lorentz transformations",
+    "title": "In one space direction, the linear maps that keep the product of the two light-cone coordi"
+   },
+   {
+    "id": "EIN-129",
+    "name": "the geodesic equation",
+    "title": "The body's rays are the geodesics of clock and ruler (the textbook Hamiltonian of a static"
+   },
+   {
+    "id": "EIN-131",
+    "name": "proper time as the boost invariant",
+    "title": "A clock unchanged by the boost (which keeps u v) and scaling with the path by every real f"
+   },
+   {
+    "id": "WAL-064",
+    "name": "Friedmann",
+    "title": "A closed world: Friedmann is the sum of second differences"
+   },
+   {
+    "id": "COS-057",
+    "name": "recurrence and Loschmidt's paradox",
+    "title": "Recurrence and its escape: a finite one-to-one machine returns every state; a state that c"
+   },
+   {
+    "id": "COS-059",
+    "name": "cosmological redshift",
+    "title": "Under the swelling rule with links of length s^2, far places part at 2h times their distan"
+   },
+   {
+    "id": "STA-020",
+    "name": "Schwarzschild",
+    "title": "The rule is Schwarzschild"
+   },
+   {
+    "id": "STA-022",
+    "name": "Hawking temperature",
+    "title": "Horizon, surface gravity, temperature"
+   },
+   {
+    "id": "QUA-028",
+    "name": "Bell's value 2\u221a2",
+    "title": "Bell's value from the shared grid"
+   },
+   {
+    "id": "QUA-035",
+    "name": "no signalling",
+    "title": "A horizon is the cut of a grid"
+   },
+   {
+    "id": "QUA-088",
+    "name": "Bell's inequality",
+    "title": "Gathering in place of chance: each place on its own gives at most 2; one counter with both"
+   },
+   {
+    "id": "QUA-136",
+    "name": "weight against inertia",
+    "title": "Weight against inertia for every turn rule: the slope is forced at rest, and no rule remov"
+   },
+   {
+    "id": "WAL-009",
+    "name": "the laws of thermodynamics",
+    "title": "The laws of heat off the steady counts"
+   },
+   {
+    "id": "WAL-143",
+    "name": "reversible computation (Toffoli, Fredkin, Bennett)",
+    "title": "What one NOR must keep: the three inputs that hand on a tick told apart; no two-wire gate "
+   },
+   {
+    "id": "WAL-211",
+    "name": "Maxwell's demon",
+    "title": "A sorter that keeps what it sees pays in room (Maxwell's demon, textbook counting): a gain"
+   }
+  ],
+  "n_named": 17
+ },
+ "both_named": [
+  "BOT-113",
+  "BOT-269",
+  "COS-057",
+  "COS-059",
+  "EIN-059",
+  "EIN-078",
+  "EIN-079",
+  "EIN-127",
+  "EIN-129",
+  "EIN-131",
+  "MAT-010",
+  "QUA-028",
+  "QUA-035",
+  "QUA-042",
+  "QUA-088",
+  "QUA-136",
+  "STA-020",
+  "STA-022",
+  "STA-035",
+  "STA-037",
+  "STA-039",
+  "STA-041",
+  "STA-059",
+  "STA-077",
+  "WAL-009",
+  "WAL-030",
+  "WAL-064",
+  "WAL-143",
+  "WAL-211"
+ ],
+ "n_tag_files": 496,
+ "tags": [
+  [
+   "BOT-113",
+   "the light cone (Lieb-Robinson)",
+   [
+    "BOUNCE",
+    "COUNTS",
+    "FOURLINKS",
+    "LINKS",
+    "MARK",
+    "MATH",
+    "MEET",
+    "NET",
+    "RULE",
+    "SCATTER",
+    "TURN",
+    "UNDO",
+    "WRITES"
+   ]
+  ],
+  [
+   "BOT-269",
+   "Landauer's principle",
+   [
+    "COUNTS",
+    "MATH"
+   ]
+  ],
+  [
+   "COS-057",
+   "recurrence and Loschmidt's paradox",
+   [
+    "COUNTS",
+    "MATH"
+   ]
+  ],
+  [
+   "COS-059",
+   "cosmological redshift",
+   [
+    "COUNTS",
+    "RULE",
+    "STEADY"
+   ]
+  ],
+  [
+   "EIN-059",
+   "Einstein's equations, first order",
+   [
+    "FLOW",
+    "RULE"
+   ]
+  ],
+  [
+   "EIN-078",
+   "Fresnel's drag",
+   [
+    "BOOST",
+    "FLOW",
+    "LINKS",
+    "RULE"
+   ]
+  ],
+  [
+   "EIN-079",
+   "Lense-Thirring",
+   [
+    "FLOW",
+    "MATH",
+    "RULE"
+   ]
+  ],
+  [
+   "EIN-127",
+   "Lorentz transformations",
+   [
+    "AXES",
+    "COUNTS",
+    "LATTICE",
+    "LINKS",
+    "MATH",
+    "PARITY",
+    "STEADY",
+    "TURN",
+    "WRITES"
+   ]
+  ],
+  [
+   "EIN-129",
+   "the geodesic equation",
+   [
+    "COUNTS",
+    "RULE"
+   ]
+  ],
+  [
+   "EIN-131",
+   "proper time as the boost invariant",
+   [
+    "COUNTS",
+    "MATH"
+   ]
+  ],
+  [
+   "MAT-010",
+   "Coulomb",
+   [
+    "RULE",
+    "TABLES"
+   ]
+  ],
+  [
+   "QUA-028",
+   "Bell's value 2\u221a2",
+   [
+    "COUNTS"
+   ]
+  ],
+  [
+   "QUA-035",
+   "no signalling",
+   [
+    "CHI",
+    "COUNTS",
+    "MATH"
+   ]
+  ],
+  [
+   "QUA-042",
+   "gravity entangles two bodies",
+   [
+    "GRID",
+    "MATH",
+    "RULE",
+    "TURN"
+   ]
+  ],
+  [
+   "QUA-088",
+   "Bell's inequality",
+   [
+    "BOUNCE",
+    "COUNTS",
+    "FOURLINKS",
+    "MARK",
+    "MATH",
+    "RULE",
+    "TURN",
+    "UNDO",
+    "WRITES"
+   ]
+  ],
+  [
+   "QUA-136",
+   "weight against inertia",
+   [
+    "AXES",
+    "COUNTS",
+    "LATTICE",
+    "LINKS",
+    "MATH",
+    "PARITY",
+    "SCATTER",
+    "TURN",
+    "TWOANGLES",
+    "WRITES"
+   ]
+  ],
+  [
+   "STA-020",
+   "Schwarzschild",
+   [
+    "COUNTS",
+    "RULE"
+   ]
+  ],
+  [
+   "STA-022",
+   "Hawking temperature",
+   [
+    "COUNTS",
+    "RULE"
+   ]
+  ],
+  [
+   "STA-035",
+   "Newton's gravity",
+   [
+    "RULE",
+    "STEP"
+   ]
+  ],
+  [
+   "STA-037",
+   "gravitational redshift",
+   [
+    "RULE",
+    "STEADY"
+   ]
+  ],
+  [
+   "STA-039",
+   "Shapiro delay",
+   [
+    "RULE",
+    "STEADY"
+   ]
+  ],
+  [
+   "STA-041",
+   "light bending",
+   [
+    "RULE",
+    "STEP"
+   ]
+  ],
+  [
+   "STA-059",
+   "the post-Newtonian parameters",
+   [
+    "MATH",
+    "RULE"
+   ]
+  ],
+  [
+   "STA-077",
+   "TwoBodiesInRange",
+   [
+    "LATTICE",
+    "RULE"
+   ]
+  ],
+  [
+   "WAL-009",
+   "the laws of thermodynamics",
+   [
+    "COUNTS",
+    "MARK"
+   ]
+  ],
+  [
+   "WAL-030",
+   "the first law of a horizon",
+   [
+    "MARK",
+    "RULE",
+    "WAYS",
+    "WRITES"
+   ]
+  ],
+  [
+   "WAL-064",
+   "Friedmann",
+   [
+    "COUNTS",
+    "RULE"
+   ]
+  ],
+  [
+   "WAL-143",
+   "reversible computation (Toffoli, Fredkin, Bennett)",
+   [
+    "BOUNCE",
+    "COUNTS",
+    "FOURLINKS",
+    "HEATMARK",
+    "MARK",
+    "MATH",
+    "RULE",
+    "TURN",
+    "UNDO",
+    "WRITES"
+   ]
+  ],
+  [
+   "WAL-211",
+   "Maxwell's demon",
+   [
+    "COUNTS",
+    "FOURLINKS",
+    "MARK",
+    "MATH",
+    "RULE",
+    "SHOWS",
+    "STEP",
+    "TURN",
+    "UNDO",
+    "WAYS",
+    "WRITES"
+   ]
+  ]
+ ]
+}

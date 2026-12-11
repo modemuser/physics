@@ -1,0 +1,12 @@
+W_order_nodes: [4, 2, 3, 5, 1, 6, 7, 8, 0]
+F6_commutes_W: {'I': False, 'J': False, 'K': False}
+F6_permutes_W: {'I': False, 'J': False, 'K': False}
+F6_V4_rank: 4
+F6_V4_plus_WV4_rank: 7
+F6_W_maps_V4_to_itself: False
+class_size: 362880
+distinct_sum_e2_histograms: 16
+histogram_counts: [34560, 34560, 34560, 34560, 34560, 34560, 17280, 17280, 17280, 17280, 17280, 17280, 17280, 17280, 11520, 5760]
+class_w_maps_span_count: 0
+class_w_fixes_basis_count: 0
+class_w_commutes_count: 0

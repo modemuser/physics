@@ -1,0 +1,213 @@
+{
+ "a_turn_back": [
+  {
+   "theta": 0.1,
+   "unit4": 4.8378406899704634e-20,
+   "unit8": 2.220446049250313e-16,
+   "back4": 0.2574750333095344,
+   "back4_formula": 0.25747503330953436,
+   "back8": 0.5668604360972285,
+   "back8_formula": 0.5668604360972284,
+   "excess4": 0.007475033309534418,
+   "excess8": 0.004360436097228471,
+   "excess4_formula": 0.007475033309534388,
+   "excess8_formula": 0.004360436097228393,
+   "rest_state_exit_weight_4": 0.25,
+   "rest_state_exit_weight_8": 0.12499999999999997,
+   "normalised_excess4": 0.009966711079379223,
+   "normalised_excess8": 0.009966711079379362,
+   "sin2": 0.009966711079379185
+  },
+  {
+   "theta": 0.5,
+   "unit4": 2.220446049250313e-16,
+   "unit8": 2.220446049250313e-16,
+   "back4": 0.42238663529944764,
+   "back4_formula": 0.42238663529944764,
+   "back8": 0.6630588705913445,
+   "back8_formula": 0.6630588705913445,
+   "excess4": 0.17238663529944764,
+   "excess8": 0.1005588705913445,
+   "excess4_formula": 0.17238663529944762,
+   "excess8_formula": 0.10055887059134444,
+   "rest_state_exit_weight_4": 0.25,
+   "rest_state_exit_weight_8": 0.12499999999999997,
+   "normalised_excess4": 0.2298488470659302,
+   "normalised_excess8": 0.22984884706593028,
+   "sin2": 0.22984884706593015
+  },
+  {
+   "theta": 1.0,
+   "unit4": 8.411125371408254e-18,
+   "unit8": 1.4508337683165494e-17,
+   "back4": 0.7810550637051784,
+   "back4_formula": 0.7810550637051783,
+   "back8": 0.8722821204946873,
+   "back8_formula": 0.8722821204946873,
+   "excess4": 0.5310550637051784,
+   "excess8": 0.30978212049468734,
+   "excess4_formula": 0.5310550637051784,
+   "excess8_formula": 0.3097821204946874,
+   "rest_state_exit_weight_4": 0.25,
+   "rest_state_exit_weight_8": 0.12500000000000003,
+   "normalised_excess4": 0.7080734182735712,
+   "normalised_excess8": 0.7080734182735711,
+   "sin2": 0.7080734182735712
+  },
+  {
+   "theta": 1.5707963267948966,
+   "unit4": 3.760097361064762e-50,
+   "unit8": 1.0449941935048191e-49,
+   "back4": 1.0,
+   "back4_formula": 1.0,
+   "back8": 1.0,
+   "back8_formula": 1.0,
+   "excess4": 0.75,
+   "excess8": 0.4375,
+   "excess4_formula": 0.75,
+   "excess8_formula": 0.4375,
+   "rest_state_exit_weight_4": 0.25,
+   "rest_state_exit_weight_8": 0.12499999999999997,
+   "normalised_excess4": 1.0,
+   "normalised_excess8": 1.0,
+   "sin2": 1.0
+  }
+ ],
+ "a_run1628_walk_rest": [
+  {
+   "nu": 0.1,
+   "back_prob_single_link": 0.5625,
+   "P_fwd_band_e_minus_iw": 1.0,
+   "P_bwd_band_e_minus_iw": 1.1544317500471975e-29,
+   "P_fwd_other_band": 5.606215426796874e-30,
+   "omega": 0.09999999999999945
+  },
+  {
+   "nu": 0.3,
+   "back_prob_single_link": 0.5625,
+   "P_fwd_band_e_minus_iw": 0.9999999999999999,
+   "P_bwd_band_e_minus_iw": 1.2340339474369131e-30,
+   "P_fwd_other_band": 1.2671383127320567e-31,
+   "omega": 0.30000000000000016
+  },
+  {
+   "nu": 0.6,
+   "back_prob_single_link": 0.5625,
+   "P_fwd_band_e_minus_iw": 1.0,
+   "P_bwd_band_e_minus_iw": 1.9263188360022753e-31,
+   "P_fwd_other_band": 2.455745896099243e-31,
+   "omega": 0.6
+  },
+  {
+   "nu": 1.0,
+   "back_prob_single_link": 0.5625,
+   "P_fwd_band_e_minus_iw": 1.0,
+   "P_bwd_band_e_minus_iw": 2.600359504465286e-32,
+   "P_fwd_other_band": 7.31767143786364e-32,
+   "omega": 0.9999999999999999
+  },
+  {
+   "nu": 1.5707963267948966,
+   "back_prob_single_link": 0.5625,
+   "P_fwd_band_e_minus_iw": 1.0000000000000004,
+   "P_bwd_band_e_minus_iw": 2.282816090877334e-32,
+   "P_fwd_other_band": 4.229972952148576e-32,
+   "omega": 1.5707963267948966
+  }
+ ],
+ "b_beat": [
+  {
+   "theta": 0.1,
+   "relative_phase_space_over_time": 3.341592653589793,
+   "minus_pi": 0.19999999999999973,
+   "two_theta": 0.2
+  },
+  {
+   "theta": 0.3,
+   "relative_phase_space_over_time": 3.7415926535897928,
+   "minus_pi": 0.5999999999999996,
+   "two_theta": 0.6
+  },
+  {
+   "theta": 0.7853981633974483,
+   "relative_phase_space_over_time": 4.71238898038469,
+   "minus_pi": 1.5707963267948966,
+   "two_theta": 1.5707963267948966
+  },
+  {
+   "theta": 1.5707963267948966,
+   "relative_phase_space_over_time": 6.283185307179586,
+   "minus_pi": 3.141592653589793,
+   "two_theta": 3.141592653589793
+  }
+ ],
+ "G_table": [
+  {
+   "nu": 0.01,
+   "q=sin^2 nu (turn-back excess, normalised)": 0.038187589984797266,
+   "q=2nu/pi (one mark per beat, per arriving tick)": 2.398428202364023,
+   "q=sin nu (amplitude)": 3.738178550128182,
+   "q=nu/(pi/2)... same as beat": 2.398428202364023,
+   "q*(nu) of run1641 (universal G=(d))": 0.0020109692739180606,
+   "M_ax/nu for q*": 0.7647815421319947
+  },
+  {
+   "nu": 0.05,
+   "q=sin^2 nu (turn-back excess, normalised)": 0.189793500966966,
+   "q=2nu/pi (one mark per beat, per arriving tick)": 2.2739439965265738,
+   "q=sin nu (amplitude)": 3.443057204800371,
+   "q=nu/(pi/2)... same as beat": 2.2739439965265738,
+   "q*(nu) of run1641 (universal G=(d))": 0.010234279169479225,
+   "M_ax/nu for q*": 0.7647815421319946
+  },
+  {
+   "nu": 0.1,
+   "q=sin^2 nu (turn-back excess, normalised)": 0.3726059913468732,
+   "q=2nu/pi (one mark per beat, per arriving tick)": 2.1354032740784645,
+   "q=sin nu (amplitude)": 3.1318672756632884,
+   "q=nu/(pi/2)... same as beat": 2.1354032740784645,
+   "q*(nu) of run1641 (universal G=(d))": 0.020935562820688744,
+   "M_ax/nu for q*": 0.7647815421319948
+  },
+  {
+   "nu": 0.3,
+   "q=sin^2 nu (turn-back excess, normalised)": 0.9341351304582748,
+   "q=2nu/pi (one mark per beat, per arriving tick)": 1.7169745170325155,
+   "q=sin nu (amplitude)": 2.2885687635964453,
+   "q=nu/(pi/2)... same as beat": 1.7169745170325155,
+   "q*(nu) of run1641 (universal G=(d))": 0.06911424820918881,
+   "M_ax/nu for q*": 0.7647815421319947
+  },
+  {
+   "nu": 0.6,
+   "q=sin^2 nu (turn-back excess, normalised)": 1.1975165427161374,
+   "q=2nu/pi (one mark per beat, per arriving tick)": 1.326953102336208,
+   "q=sin nu (amplitude)": 1.6114329073050326,
+   "q=nu/(pi/2)... same as beat": 1.326953102336208,
+   "q*(nu) of run1641 (universal G=(d))": 0.16274472469836243,
+   "M_ax/nu for q*": 0.7647815421319948
+  },
+  {
+   "nu": 1.0,
+   "q=sin^2 nu (turn-back excess, normalised)": 1.0634272259331183,
+   "q=2nu/pi (one mark per beat, per arriving tick)": 1.0184807936129951,
+   "q=sin nu (amplitude)": 1.1341184128996402,
+   "q=nu/(pi/2)... same as beat": 1.0184807936129951,
+   "q*(nu) of run1641 (universal G=(d))": 0.35525105269014334,
+   "M_ax/nu for q*": 0.7647815421319947
+  },
+  {
+   "nu": 1.5707963267948966,
+   "q=sin^2 nu (turn-back excess, normalised)": 0.7647815421319947,
+   "q=2nu/pi (one mark per beat, per arriving tick)": 0.7647815421319947,
+   "q=sin nu (amplitude)": 0.7647815421319947,
+   "q=nu/(pi/2)... same as beat": 0.7647815421319947,
+   "q*(nu) of run1641 (universal G=(d))": 0.9999999999999999,
+   "M_ax/nu for q*": 0.7647815421319947
+  }
+ ],
+ "G0": 1.3932039296856769,
+ "kappa": 2.179611789057031,
+ "G_d": 0.7647815421319947,
+ "G_a2_small": 2.4317084074161066
+}

@@ -1,0 +1,80 @@
+slabs: [2, 2, 4, 12, 20, 32, 54, 114] storeys: [2, 4, 8, 20, 40, 72, 126, 240] sum 240
+diagram edges (node numbers): [(1, 3), (3, 4), (4, 2), (4, 5), (5, 6), (6, 7), (7, 8)] ; storey n = first n nodes
+components of the first n nodes: {1: [[1]], 2: [[1], [2]], 3: [[1, 3], [2]], 4: [[1, 2, 3, 4]], 5: [[1, 2, 3, 4, 5]], 6: [[1, 2, 3, 4, 5, 6]], 7: [[1, 2, 3, 4, 5, 6, 7]], 8: [[1, 2, 3, 4, 5, 6, 7, 8]]}
+
+== 1. the turn c_n = s_n ... s_1 (s_1 applied first)
+n=1 A1     order c_n=2 (outward-restricted 2); charpoly (x - 1)**7*(x + 1); cyclotomic (m,mult) [(1, 7), (2, 1)]; cycles on the 2 storey roots [(2, 1)] (outward-order c: [(2, 1)]); on all 240 [(1, 126), (2, 57)]; fixed dim 7 orth to storey True
+n=2 A1xA1  order c_n=2 (outward-restricted 2); charpoly (x - 1)**6*(x + 1)**2; cyclotomic (m,mult) [(1, 6), (2, 2)]; cycles on the 4 storey roots [(2, 2)] (outward-order c: [(2, 2)]); on all 240 [(1, 60), (2, 90)]; fixed dim 6 orth to storey True
+n=3 A2xA1  order c_n=6 (outward-restricted 6); charpoly (x - 1)**5*(x + 1)*(x**2 + x + 1); cyclotomic (m,mult) [(1, 5), (2, 1), (3, 1)]; cycles on the 8 storey roots [(2, 1), (3, 2)] (outward-order c: [(2, 1), (3, 2)]); on all 240 [(1, 30), (2, 21), (3, 32), (6, 12)]; fixed dim 5 orth to storey True
+n=4 A4     order c_n=5 (outward-restricted 5); charpoly (x - 1)**4*(x**4 + x**3 + x**2 + x + 1); cyclotomic (m,mult) [(1, 4), (5, 1)]; cycles on the 20 storey roots [(5, 4)] (outward-order c: [(5, 4)]); on all 240 [(1, 20), (5, 44)]; fixed dim 4 orth to storey True
+n=5 D5     order c_n=8 (outward-restricted 8); charpoly (x - 1)**3*(x + 1)*(x**4 + 1); cyclotomic (m,mult) [(1, 3), (2, 1), (8, 1)]; cycles on the 40 storey roots [(8, 5)] (outward-order c: [(8, 5)]); on all 240 [(1, 12), (2, 6), (8, 27)]; fixed dim 3 orth to storey True
+n=6 E6     order c_n=12 (outward-restricted 12); charpoly (x - 1)**2*(x**2 + x + 1)*(x**4 - x**2 + 1); cyclotomic (m,mult) [(1, 2), (3, 1), (12, 1)]; cycles on the 72 storey roots [(12, 6)] (outward-order c: [(12, 6)]); on all 240 [(1, 6), (3, 6), (12, 18)]; fixed dim 2 orth to storey True
+n=7 E7     order c_n=18 (outward-restricted 18); charpoly (x - 1)*(x + 1)*(x**6 - x**3 + 1); cyclotomic (m,mult) [(1, 1), (2, 1), (18, 1)]; cycles on the 126 storey roots [(18, 7)] (outward-order c: [(18, 7)]); on all 240 [(1, 2), (2, 2), (18, 13)]; fixed dim 1 orth to storey True
+n=8 E8     order c_n=30 (outward-restricted 30); charpoly x**8 + x**7 - x**5 - x**4 - x**3 + x + 1; cyclotomic (m,mult) [(30, 1)]; cycles on the 240 storey roots [(30, 8)] (outward-order c: [(30, 8)]); on all 240 [(30, 8)]; fixed dim 0 orth to storey True
+n=9 tick, storey order 1..9: charpoly 9x9 (x - 1)**2*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1); W order 30, charpoly (x - 1)*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1); cyclo [(1, 1), (2, 1), (3, 1), (5, 1)]; fixed of T (9-dim) [(2, 3, 4, 6, 5, 4, 3, 2, 1)]; fixed of W [(7, 9, 12, 15, 10, 6, 3, 1)]; rank(T^30-1)=1
+n=9 tick, outward (project): charpoly 9x9 (x - 1)**2*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1); W order 30, charpoly (x - 1)*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1); cyclo [(1, 1), (2, 1), (3, 1), (5, 1)]; fixed of T (9-dim) [(2, 3, 4, 6, 5, 4, 3, 2, 1)]; fixed of W [(3, 6, 8, 15, 10, 6, 3, 1)]; rank(T^30-1)=1
+orientation bits A..H (run 1816 convention): storey order 00011111 ; outward 11111111 ; reverse of storey 11100000
+run 1816 row storey 00011111: readings on tau_1..4 ['5/2', '3/2', '1/2', '-1/2'], on E_1..E_7 ['5/2', '3/2', '1/2', '-1/2', '-1/2', '-1/2', '-1/2']; cuts (tick, set) ((1, (3, 5, 6, 7)), (2, (2, 5, 6, 7)), (3, (1, 5, 6, 7))); c^15 on seats (None, None, None, None); X' of form tau_a-tau_4+n1 for a=[3]; b (E8 coords of 1816) [7, 9, 12, 15, 10, 6, 3, 1]
+run 1816 row outward 11111111: readings on tau_1..4 ['1', '0', '-1', '-2'], on E_1..E_7 ['1', '0', '-1', '-2', '-2', '-2', '-2']; cuts (tick, set) ((1, (3, 5, 6, 7)), (2, (2, 5, 6, 7)), (3, (1, 5, 6, 7))); c^15 on seats ((3, -1, 0), (2, 1, 0), (1, -1, 1), (4, 1, 1)); X' of form tau_a-tau_4+n1 for a=[3]; b (E8 coords of 1816) [3, 6, 8, 15, 10, 6, 3, 1]
+run 1816 row reverse storey 11100000: readings on tau_1..4 ['-5/2', '-3/2', '-1/2', '1/2'], on E_1..E_7 ['-5/2', '-3/2', '-1/2', '1/2', '1/2', '1/2', '1/2']; cuts (tick, set) (); c^15 on seats (None, None, None, None); X' of form tau_a-tau_4+n1 for a=[]; b (E8 coords of 1816) [-7, -9, -12, -15, -10, -6, -3, -1]
+
+== 2. nesting: the action of c_(n+1) on storey n
+c_2 on the 2 roots of E1: 2 stay in E1; images by first storey {1: 2}; least k with c_2^k preserving E1: 1; (m, j) with c_2^m = c_1^j on E1: [(1, 1), (2, 0)]
+c_3 on the 4 roots of E2: 2 stay in E2; images by first storey {2: 2, 3: 2}; least k with c_3^k preserving E2: 3; (m, j) with c_3^m = c_2^j on E2: [(6, 0)]
+c_4 on the 8 roots of E3: 2 stay in E3; images by first storey {1: 2, 4: 6}; least k with c_4^k preserving E3: 5; (m, j) with c_4^m = c_3^j on E3: [(5, 0)]
+c_5 on the 20 roots of E4: 8 stay in E4; images by first storey {1: 2, 2: 2, 3: 4, 5: 12}; least k with c_5^k preserving E4: 8; (m, j) with c_5^m = c_4^j on E4: [(8, 0)]
+c_6 on the 40 roots of E5: 20 stay in E5; images by first storey {1: 2, 2: 2, 3: 4, 4: 12, 6: 20}; least k with c_6^k preserving E5: 12; (m, j) with c_6^m = c_5^j on E5: [(12, 0)]
+c_7 on the 72 roots of E6: 40 stay in E6; images by first storey {1: 2, 2: 2, 3: 4, 4: 12, 5: 20, 7: 32}; least k with c_7^k preserving E6: 9; (m, j) with c_7^m = c_6^j on E6: [(18, 0)]
+c_8 on the 126 roots of E7: 72 stay in E7; images by first storey {1: 2, 2: 2, 3: 4, 4: 12, 5: 20, 6: 32, 8: 54}; least k with c_8^k preserving E7: 15; (m, j) with c_8^m = c_7^j on E7: [(15, 9), (30, 0)]
+pairs (n, n', m, j) with c_n'^m = c_n^j (nontrivially) on E_n: [(1, 2, 1, 1), (1, 5, 4, 1), (1, 7, 9, 1), (1, 8, 15, 1), (2, 7, 9, 1), (2, 8, 15, 1), (7, 8, 15, 9)]
+c_3^3 == s_2 (as 8x8 matrices): True
+
+== 3. W and c_8
+storey order: W == s_theta . c8 (c8 first): True; W == c8 . s_theta: False
+outward: W == s_theta . c8 (c8 first): True; W == c8 . s_theta: False
+c_8 char poly cyclotomic index: [30] (Phi_30 has primitive 30th roots m/30, m in 1,7,11,13,17,19,23,29); phi(30) = 8
+cycle type of c_8 on roots: [(30, 8)] ; W (storey order): [(2, 1), (3, 2), (5, 6), (6, 2), (10, 4), (15, 6), (30, 2)] ; W (outward): [(2, 1), (3, 2), (5, 6), (6, 2), (10, 4), (15, 6), (30, 2)]
+s_theta (c8 s_theta) s_theta == s_theta c8: True ; rank(W-1) = 1 = dim fixed(W) ; fixed dim c_8 = 0
+sentence check: s_theta is a reflection, fix(W) = fix(s_theta c8) has dim <= dim fix(c8) + 1 = 1; here 1, spanned by b. c8 has eigenvalues Phi_30 (no rest), W has Phi_1 Phi_2 Phi_3 Phi_5.
+
+== 4. the day's reading f, cycles of W, slabs, b
+rho_E8 (root coords): ['46', '68', '91', '135', '110', '84', '57', '29'] ; rho_L, L = A1xA2xA4 (hub removed), positive roots 14 : ['1', '1/2', '1', '0', '2', '3', '3', '2']
+omega_4 (hub fundamental weight, root coords): ['10', '15', '20', '30', '24', '18', '12', '6'] norm 30
+rho - rho_L == (9/2) omega_4: True ; so omega_4 = (2/9)(rho - rho_L); norms 620 25/2
+
+[storey order] b (root coords) = ['-7', '-9', '-12', '-15', '-10', '-6', '-3', '-1'], <b,b> = 30; f(node i) = <alpha_i,b> = [-2, -3, -2, 1, 1, 1, 1, 1] (so f(alpha) = sum_i alpha_i f_i, a weighted height with weights f_i, sum of f_i * m_i (marks) = -1)
+   f histogram {-6: 5, -5: 6, -4: 15, -3: 20, -2: 30, -1: 30, 0: 28, 1: 30, 2: 30, 3: 20, 4: 15, 5: 6, 6: 5}; hub-coefficient histogram of the 240 roots {-6: 5, -5: 6, -4: 15, -3: 20, -2: 30, -1: 30, 0: 28, 1: 30, 2: 30, 3: 20, 4: 15, 5: 6, 6: 5}; equal: True
+   roots with f = 0: 28, components sizes [2, 6, 20] (A1:2, A2:6, A4:20); b primitive (gcd of root coords): 1
+   reflecting b to dominant: word (node numbers) [1, 2, 3, 1, 4, 2, 3, 1, 4, 5, 4, 2, 3, 1, 4, 5, 6, 5, 4, 2, 3, 1, 4, 3, 5, 6, 7, 6, 5, 4, 2, 3, 1, 4, 3, 5, 4, 2, 6, 5, 7, 8, 7, 6, 5, 4, 2, 3, 1, 4, 3, 5, 4, 2, 6, 5, 4, 3, 1, 7, 6, 5, 4, 2, 3, 8, 7, 6, 5, 4], length 70; dominant vector's f_i = ['0', '0', '0', '1', '0', '0', '0', '0']; equals omega_4: True
+   cycles of W on the 240 roots [(2, 1), (3, 2), (5, 6), (6, 2), (10, 4), (15, 6), (30, 2)]
+   slab x f:  {1: {-2: 1, 2: 1}, 2: {-3: 1, 3: 1}, 3: {-4: 1, -2: 1, 2: 1, 4: 1}, 4: {-6: 1, -4: 1, -3: 1, -2: 1, -1: 2, 1: 2, 2: 1, 3: 1, 4: 1, 6: 1}, 5: {-6: 1, -5: 1, -4: 1, -3: 1, -2: 3, -1: 2, 0: 2, 1: 2, 2: 3, 3: 1, 4: 1, 5: 1, 6: 1}, 6: {-6: 1, -5: 1, -4: 2, -3: 3, -2: 3, -1: 4, 0: 4, 1: 4, 2: 3, 3: 3, 4: 2, 5: 1, 6: 1}, 7: {-6: 1, -5: 1, -4: 4, -3: 4, -2: 7, -1: 6, 0: 8, 1: 6, 2: 7, 3: 4, 4: 4, 5: 1, 6: 1}, 8: {-6: 1, -5: 3, -4: 6, -3: 10, -2: 14, -1: 16, 0: 14, 1: 16, 2: 14, 3: 10, 4: 6, 5: 3, 6: 1}}
+   slab x cycle length:  {1: {15: 2}, 2: {10: 2}, 3: {15: 4}, 4: {5: 2, 10: 2, 15: 4, 30: 4}, 5: {5: 4, 6: 2, 10: 2, 15: 8, 30: 4}, 6: {5: 6, 6: 2, 10: 6, 15: 10, 30: 8}, 7: {3: 2, 5: 8, 6: 2, 10: 8, 15: 22, 30: 12}, 8: {2: 2, 3: 4, 5: 10, 6: 6, 10: 20, 15: 40, 30: 32}}
+   copies by first storey {1: {6: 16}, 2: {7: 16}, 3: {8: 16}, 4: {8: 16}}; f on copies {1: {-6: 1, -5: 1, -4: 2, -3: 2, -2: 2, -1: 2, 0: 2, 1: 2, 2: 1, 3: 1}, 2: {-5: 1, -4: 1, -3: 2, -2: 2, -1: 2, 0: 2, 1: 2, 2: 2, 3: 1, 4: 1}, 3: {-4: 1, -3: 1, -2: 2, -1: 2, 0: 2, 1: 2, 2: 2, 3: 2, 4: 1, 5: 1}, 4: {-3: 1, -2: 1, -1: 2, 0: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 1, 6: 1}}; mean f {1: '-3/2', 2: '-1/2', 3: '1/2', 4: '3/2'}
+
+[outward (project)] b (root coords) = ['-3', '-6', '-8', '-15', '-10', '-6', '-3', '-1'], <b,b> = 30; f(node i) = <alpha_i,b> = [2, 3, 2, -6, 1, 1, 1, 1] (so f(alpha) = sum_i alpha_i f_i, a weighted height with weights f_i, sum of f_i * m_i (marks) = -1)
+   f histogram {-6: 5, -5: 6, -4: 15, -3: 20, -2: 30, -1: 30, 0: 28, 1: 30, 2: 30, 3: 20, 4: 15, 5: 6, 6: 5}; hub-coefficient histogram of the 240 roots {-6: 5, -5: 6, -4: 15, -3: 20, -2: 30, -1: 30, 0: 28, 1: 30, 2: 30, 3: 20, 4: 15, 5: 6, 6: 5}; equal: True
+   roots with f = 0: 28, components sizes [2, 6, 20] (A1:2, A2:6, A4:20); b primitive (gcd of root coords): 1
+   reflecting b to dominant: word (node numbers) [4, 2, 3, 1, 4, 5, 4, 2, 3, 1, 4, 5, 6, 5, 4, 2, 3, 1, 4, 3, 5, 6, 7, 6, 5, 4, 2, 3, 1, 4, 3, 5, 4, 2, 6, 5, 7, 8, 7, 6, 5, 4, 2, 3, 1, 4, 3, 5, 4, 2, 6, 5, 4, 3, 1, 7, 6, 5, 4, 2, 3, 8, 7, 6, 5, 4], length 66; dominant vector's f_i = ['0', '0', '0', '1', '0', '0', '0', '0']; equals omega_4: True
+   cycles of W on the 240 roots [(2, 1), (3, 2), (5, 6), (6, 2), (10, 4), (15, 6), (30, 2)]
+   slab x f:  {1: {-2: 1, 2: 1}, 2: {-3: 1, 3: 1}, 3: {-4: 1, -2: 1, 2: 1, 4: 1}, 4: {-6: 1, -4: 1, -3: 1, -2: 1, -1: 2, 1: 2, 2: 1, 3: 1, 4: 1, 6: 1}, 5: {-6: 1, -5: 1, -4: 1, -3: 1, -2: 3, -1: 2, 0: 2, 1: 2, 2: 3, 3: 1, 4: 1, 5: 1, 6: 1}, 6: {-6: 1, -5: 1, -4: 2, -3: 3, -2: 3, -1: 4, 0: 4, 1: 4, 2: 3, 3: 3, 4: 2, 5: 1, 6: 1}, 7: {-6: 1, -5: 1, -4: 4, -3: 4, -2: 7, -1: 6, 0: 8, 1: 6, 2: 7, 3: 4, 4: 4, 5: 1, 6: 1}, 8: {-6: 1, -5: 3, -4: 6, -3: 10, -2: 14, -1: 16, 0: 14, 1: 16, 2: 14, 3: 10, 4: 6, 5: 3, 6: 1}}
+   slab x cycle length:  {1: {15: 2}, 2: {10: 2}, 3: {15: 4}, 4: {5: 2, 10: 2, 15: 4, 30: 4}, 5: {5: 4, 6: 2, 10: 2, 15: 8, 30: 4}, 6: {5: 6, 6: 2, 10: 6, 15: 10, 30: 8}, 7: {3: 2, 5: 8, 6: 2, 10: 8, 15: 22, 30: 12}, 8: {2: 2, 3: 4, 5: 10, 6: 6, 10: 20, 15: 40, 30: 32}}
+   copies by first storey {1: {6: 16}, 2: {7: 16}, 3: {8: 16}, 4: {8: 16}}; f on copies {1: {-6: 1, -5: 1, -4: 2, -3: 2, -2: 2, -1: 2, 0: 2, 1: 2, 2: 1, 3: 1}, 2: {-5: 1, -4: 1, -3: 2, -2: 2, -1: 2, 0: 2, 1: 2, 2: 2, 3: 1, 4: 1}, 3: {-4: 1, -3: 1, -2: 2, -1: 2, 0: 2, 1: 2, 2: 2, 3: 2, 4: 1, 5: 1}, 4: {-3: 1, -2: 1, -1: 2, 0: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 1, 6: 1}}; mean f {1: '-3/2', 2: '-1/2', 3: '1/2', 4: '3/2'}
+
+E8 marks (2,3,4,6,5,4,3,2); inverse Cartan rows (root coords):
+  row 1 ['4', '5', '7', '10', '8', '6', '4', '2']
+  row 2 ['5', '8', '10', '15', '12', '9', '6', '3']
+  row 3 ['7', '10', '14', '20', '16', '12', '8', '4']
+  row 4 ['10', '15', '20', '30', '24', '18', '12', '6']
+  row 5 ['8', '12', '16', '24', '20', '15', '10', '5']
+  row 6 ['6', '9', '12', '18', '15', '12', '8', '4']
+  row 7 ['4', '6', '8', '12', '10', '8', '6', '3']
+  row 8 ['2', '3', '4', '6', '5', '4', '3', '2']
+b outward: [-3, -6, -8, -15, -10, -6, -3, -1]  b storey: [-7, -9, -12, -15, -10, -6, -3, -1] ; b.theta (outward, storey) = -1 -1
+
+== 5. which root subsystems does W fix setwise; storeys and arms
+[storey order] orthogonal-to-b components [2, 6, 20], each W-stable: True; cycles of W on each: [[(2, 1)], [(3, 2)], [(5, 4)]]; standard parabolic subsystems (sets of nodes) fixed setwise by W: [[1, 2, 3, 4, 5, 6, 7, 8]]; positive roots with f<0: 70
+   overlaps {'A1': {'by_slab': {8: 2}, 'in_E4': 0, 'in_E5': 0, 'in_arm': {'A1 arm {2}': 0, 'A2 arm {1,3}': 0, 'A4 arm {5,6,7,8}': 0}}, 'A2': {'by_slab': {7: 2, 8: 4}, 'in_E4': 0, 'in_E5': 0, 'in_arm': {'A1 arm {2}': 0, 'A2 arm {1,3}': 0, 'A4 arm {5,6,7,8}': 0}}, 'A4': {'by_slab': {5: 2, 6: 4, 7: 6, 8: 8}, 'in_E4': 0, 'in_E5': 2, 'in_arm': {'A1 arm {2}': 0, 'A2 arm {1,3}': 0, 'A4 arm {5,6,7,8}': 0}}}
+   storey n stable under W (n=1..8): {1: False, 2: False, 3: False, 4: False, 5: False, 6: False, 7: False, 8: True}
+[outward (project)] orthogonal-to-b components [2, 6, 20], each W-stable: True; cycles of W on each: [[(2, 1)], [(3, 2)], [(5, 4)]]; standard parabolic subsystems (sets of nodes) fixed setwise by W: [[1, 2, 3, 4, 5, 6, 7, 8]]; positive roots with f<0: 66
+   overlaps {'A1': {'by_slab': {8: 2}, 'in_E4': 0, 'in_E5': 0, 'in_arm': {'A1 arm {2}': 0, 'A2 arm {1,3}': 0, 'A4 arm {5,6,7,8}': 0}}, 'A2': {'by_slab': {7: 2, 8: 4}, 'in_E4': 0, 'in_E5': 0, 'in_arm': {'A1 arm {2}': 0, 'A2 arm {1,3}': 0, 'A4 arm {5,6,7,8}': 0}}, 'A4': {'by_slab': {5: 2, 6: 4, 7: 6, 8: 8}, 'in_E4': 0, 'in_E5': 2, 'in_arm': {'A1 arm {2}': 0, 'A2 arm {1,3}': 0, 'A4 arm {5,6,7,8}': 0}}}
+   storey n stable under W (n=1..8): {1: False, 2: False, 3: False, 4: False, 5: False, 6: False, 7: False, 8: True}

@@ -1,0 +1,54 @@
+=== B6: A place's shares from roots ===
+
+-- 1. Bodies of 4 frames (OL C4 orbits by kind, and TL under gN^{-1} C4 gN) --
+[Raw OL under C4]
+  OL e    col=(0, 0)  : u_counts=-1/5    (72, 48), u_bits=3/5     (6, 24)
+  OL e^c  col=(0, 0)  : u_counts=-1/15   (64, 56), u_bits=11/15   (4, 26)
+  OL nu   col=(0, 0)  : u_counts=-1/20   (63, 57), u_bits=2/3     (5, 25)
+  OL nu^c col=(0, 0)  : u_counts=-1/20   (63, 57), u_bits=2/3     (5, 25)
+  OL u    col=(0, -1) : u_counts=-1/30   (62, 58), u_bits=3/5     (6, 24)
+  OL u    col=(-1, 1) : u_counts=-1/20   (63, 57), u_bits=2/3     (5, 25)
+  OL u    col=(1, 0)  : u_counts=-1/5    (72, 48), u_bits=3/5     (6, 24)
+  OL u^c  col=(-1, 0) : u_counts=-1/15   (64, 56), u_bits=11/15   (4, 26)
+  OL u^c  col=(1, -1) : u_counts=-1/20   (63, 57), u_bits=2/3     (5, 25)
+  OL u^c  col=(0, 1)  : u_counts=1/10    (54, 66), u_bits=11/15   (4, 26)
+  OL d    col=(0, -1) : u_counts=-1/20   (63, 57), u_bits=2/3     (5, 25)
+  OL d    col=(-1, 1) : u_counts=-1/30   (62, 58), u_bits=3/5     (6, 24)
+  OL d    col=(1, 0)  : u_counts=-1/20   (63, 57), u_bits=2/3     (5, 25)
+  OL d^c  col=(-1, 0) : u_counts=-1/20   (63, 57), u_bits=2/3     (5, 25)
+  OL d^c  col=(1, -1) : u_counts=1/10    (54, 66), u_bits=11/15   (4, 26)
+  OL d^c  col=(0, 1)  : u_counts=-1/20   (63, 57), u_bits=2/3     (5, 25)
+
+[Tick-frame TL under gN^-1 C4 gN (one orbit per kind, or 4-place {1,2,3,4})]
+  TL e^c     : (u_counts, u_bits) = [(Fraction(-3, 5), Fraction(-3, 5)), (Fraction(-3, 5), Fraction(3, 5))]
+  TL u^c     : (u_counts, u_bits) = [(Fraction(-1, 5), Fraction(-1, 5)), (Fraction(-1, 5), Fraction(11, 15))]
+  TL d^c     : (u_counts, u_bits) = [(Fraction(-1, 15), Fraction(11, 15)), (Fraction(-1, 15), Fraction(13, 15))]
+  TL L       : (u_counts, u_bits) = [(Fraction(0, 1), Fraction(4, 5))]
+  TL Q       : (u_counts, u_bits) = [(Fraction(1, 15), Fraction(1, 15)), (Fraction(1, 15), Fraction(4, 5))]
+  TL X       : (u_counts, u_bits) = [(Fraction(0, 1), Fraction(0, 1))]
+  TL W       : (u_counts, u_bits) = [(Fraction(1, 1), Fraction(1, 1))]
+  TL gluon   : (u_counts, u_bits) = [(Fraction(1, 3), Fraction(1, 3))]
+
+-- 2. A generation's 16 together: OL copies 1..4 --
+  OL copy 1: u_counts=-1/12    (-0.083333) (260, 220), u_bits=3/5     (+0.600000) (6, 24)
+  OL copy 2: u_counts=-1/60    (-0.016667) (244, 236), u_bits=2/3     (+0.666667) (5, 25)
+  OL copy 3: u_counts=-1/60    (-0.016667) (244, 236), u_bits=2/3     (+0.666667) (5, 25)
+  OL copy 4: u_counts=-1/12    (-0.083333) (260, 220), u_bits=3/5     (+0.600000) (6, 24)
+
+-- 3. Tick's-frame generations (1, 2, 3 under {4,X} Higgs, plus 5 places) --
+  TL gen k=1 (ten@1 + 5bar@('2', '3')): ten(u_c=-2/25, u_b=1) | 5bar(u_c=-1/25, u_b=1) | 15(u_c=-1/15, u_b=1 (0, 30)) | 15+N1>4(u_c=-3/40, u_b=1 (0, 30))
+  TL gen k=2 (ten@2 + 5bar@('1', '3')): ten(u_c=-2/25, u_b=1) | 5bar(u_c=-1/25, u_b=1) | 15(u_c=-1/15, u_b=1 (0, 30)) | 15+N2>4(u_c=-3/40, u_b=1 (0, 30))
+  TL gen k=3 (ten@3 + 5bar@('1', '2')): ten(u_c=-2/25, u_b=1) | 5bar(u_c=-1/25, u_b=1) | 15(u_c=-1/15, u_b=1 (0, 30)) | 15+N3>4(u_c=-3/40, u_b=1 (0, 30))
+
+-- 4. Each of the 5 places (10-multiplet at {p}) --
+  TL place 1 (10 roots): u_counts=-2/25 (162, 138), u_bits=1 (0, 30)
+  TL place 2 (10 roots): u_counts=-2/25 (162, 138), u_bits=1 (0, 30)
+  TL place 3 (10 roots): u_counts=-2/25 (162, 138), u_bits=1 (0, 30)
+  TL place 4 (10 roots): u_counts=-2/25 (162, 138), u_bits=1 (0, 30)
+  TL place X (10 roots): u_counts=-2/25 (162, 138), u_bits=1 (0, 30)
+
+-- 5. All 16 via gN (OLD copies 1..4) --
+  OLD (gN) copy 1: u_counts=-3/40 (258, 222), u_bits=3/5 (6, 24)
+  OLD (gN) copy 2: u_counts=-3/40 (258, 222), u_bits=3/5 (6, 24)
+  OLD (gN) copy 3: u_counts=-3/40 (258, 222), u_bits=3/5 (6, 24)
+  OLD (gN) copy 4: u_counts=-3/40 (258, 222), u_bits=3/5 (6, 24)

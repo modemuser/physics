@@ -1,0 +1,2289 @@
+{
+ "_about": "The register of variables (26 Nov 2026): numbers the machine uses as settings, each a presumption that can be tweaked to see how a change cascades. Every free number is a defect; a registered variable is a free number carried in plain sight on the way to being forced. role: put in by hand, came out of a run, counted, textbook, from measured values (not used on the map yet), proven (a theorem: not really a variable). status: tower (a sandbox setting) or map (a setting or fact on the map). follows_from names what a variable is said to follow from; rule, where given, is an expression that scripts/variables.py check evaluates. used_by: records (NEW-nnn are tower records waiting for their registry ids), map ids, lean:File.theorem, run:NNNN. Edit with scripts/variables.py; see registry/README.md, section Variables.",
+ "variables": [
+  {
+   "name": "FLOOR_RING",
+   "value": 3,
+   "unit": "gates (NOR nodes in a ring)",
+   "meaning": "the floor's colour ring: a triangle of three NORs",
+   "role": "put in by hand",
+   "from": "tower runs 619, 662-669",
+   "follows_from": [],
+   "varied": "yes: rings of 4 (latch), 5 (period 10), 7 (period 14) and 8 (period 8) were drawn and run as other storeys (665-669, 692-693)",
+   "measured": "'three can never settle' (619), proven for every odd ring in RING_WIRING (TopDown/Floor/RingClocks.oddRing_no_fixed); the colour clock in 75% of starts of E3 (692-693) = 6/8 exactly",
+   "used_by": [
+    "BOT-190",
+    "BOT-197",
+    "BOT-154: Each storey drawn as loops of NOR gates: nodes less the colour pair",
+    "BOT-164: A ring of three NORs is a rotor: six states, a sixth of a turn a tick"
+   ],
+   "status": "tower",
+   "tweak": "try 5 or 7: odd rings still tick, so DAY becomes lcm(10, 8) = 40 or lcm(14, 8) = 56 and GEN_SPACING stops being whole for 40; an even ring of NOT gates also ticks (period N from most starts) but has two still states (run 1265)",
+   "used_in_files": [
+    "TopDown/Floor/ArmLoops.lean",
+    "sims/run1268"
+   ]
+  },
+  {
+   "name": "FLOOR_CLOCK",
+   "value": 6,
+   "unit": "ticks",
+   "meaning": "period of the floor's colour clock (the triangle of NORs)",
+   "role": "proven",
+   "from": "tower runs 619, 665-669, 679-680, 716",
+   "follows_from": [
+    "FLOOR_RING",
+    "RING_WIRING"
+   ],
+   "follows_rule": "least period of the one-bit start of a ring of N NOT gates is lcm(2, N): 2N for odd N (TopDown/Floor/RingClocks.oneBit_period, every N >= 3); the period of most starts (6 of 8 for N = 3), not all",
+   "rule": "lcm(2, FLOOR_RING)",
+   "varied": "yes: other shapes give 4, 5, 8, 10, 14; a generation clock with the same period 6 cannot walk against it (801-802)",
+   "measured": "period 6 survives the closed loop in 600 of 1,024 starts with a NAND valve (921)",
+   "used_by": [
+    "BOT-191",
+    "BOT-155: A storey's rank as the sum of its loop lengths, and how many starts tick or hold",
+    "BOT-161: A return wire is safe when it is odd or a whole number of the clock's 6-tick days long",
+    "BOT-162: The NAND valve: the clock survives in one basin of 600 starts of 1,024, and the valve read as the seam",
+    "BOT-163: Clock fractions per storey: fifths only at E6, quarters at E7, thirds only at E8",
+    "BOT-164: A ring of three NORs is a rotor: six states, a sixth of a turn a tick",
+    "BOT-165: The scheduler is the clock, read in thirds",
+    "BOT-168: Each clock node read as a χ: colour turning is the clock ticking",
+    "BOT-169: The floor's clock of 6 and the roof's of 8, side by side, tick a day of 24",
+    "BOT-170: Strong bridges between the two clocks kill the day of 24; weak or one-way links keep it",
+    "BOT-175: The single pulse falls one tick before the colour clock rises; a background loop splits the pulses only with a factor 3",
+    "BOT-178: The neutrino row walks its generation; the roof's beat does the walking",
+    "MAT-090: One combined hub carries both mixing tables; heat marks mixing, not mass",
+    "EIN-107: Ticks and beats, and why gravity cannot sit inside a ring of locked clocks"
+   ],
+   "status": "tower",
+   "tweak": "set through FLOOR_RING; a change reruns the day, the return-wire scan and the neutrino walk",
+   "note_used_by": "add lean:TopDown/Floor/RingClocks.oneBit_period, run:1265",
+   "used_in_files": [
+    "lean:TopDown/Floor/RingLinks.return_even_freezes",
+    "run:1266"
+   ]
+  },
+  {
+   "name": "ROOF_RING",
+   "value": 8,
+   "unit": "gates (NOR nodes in a ring)",
+   "meaning": "the roof's ring: an octagon of NORs at E8",
+   "role": "put in by hand",
+   "from": "tower runs 665-669, 692-693",
+   "follows_from": [
+    "E8_RANK"
+   ],
+   "follows_rule": "a storey's rank is the sum of its loop lengths, so E8 drawn as one ring is an octagon (692-693)",
+   "rule": "E8_RANK",
+   "varied": "yes: the 3 + 5 and 4 + 4 drawings of rank 8 were run (692-693)",
+   "measured": "run 1265: any even ring ticks at its length; nothing in the clocks forces 8; it comes from E8_RANK",
+   "used_by": [
+    "BOT-190",
+    "BOT-197",
+    "MAT-090: One combined hub carries both mixing tables; heat marks mixing, not mass"
+   ],
+   "status": "tower",
+   "tweak": "7 (heptagon, period 14) gives DAY 42; 9 is past the roof (rank 9 ticks with colour one way); expect the neutrino walk to need a period that lands on three phases"
+  },
+  {
+   "name": "ROOF_CLOCK",
+   "value": 8,
+   "unit": "ticks",
+   "meaning": "period of the roof's octagon",
+   "role": "proven",
+   "from": "tower runs 665-669, 692-693, 716",
+   "follows_from": [
+    "ROOF_RING",
+    "RING_WIRING"
+   ],
+   "follows_rule": "least period of the one-bit start is lcm(2, N) = N for even N (TopDown/Floor/RingClocks.oneBit_period); ring 8: 240 of 256 starts at 8, 12 at 4, 2 at 2, 2 fixed",
+   "varied": "yes: heptagon 14, hexagon 10, 3 + 4 shapes 8 and 4",
+   "measured": "tower 98% of starts tick (692-693) = 252/256 with period above 2 (run 1265, second read); 240/256 at exactly 8",
+   "used_by": [
+    "BOT-191",
+    "BOT-155: A storey's rank as the sum of its loop lengths, and how many starts tick or hold",
+    "BOT-163: Clock fractions per storey: fifths only at E6, quarters at E7, thirds only at E8",
+    "BOT-169: The floor's clock of 6 and the roof's of 8, side by side, tick a day of 24",
+    "BOT-170: Strong bridges between the two clocks kill the day of 24; weak or one-way links keep it",
+    "BOT-178: The neutrino row walks its generation; the roof's beat does the walking",
+    "MAT-104: E7 holds no memory: its clock ticks in quarters, so the extra matter of E6's 27 is fleeting"
+   ],
+   "status": "tower",
+   "tweak": "set through ROOF_RING",
+   "rule": "lcm(2, ROOF_RING)"
+  },
+  {
+   "name": "DAY",
+   "value": 24,
+   "unit": "ticks",
+   "meaning": "the tower's day: the joint period of the floor's clock and the roof's beside it",
+   "role": "proven",
+   "from": "tower runs 716, 725, 752, 803",
+   "follows_from": [
+    "FLOOR_CLOCK",
+    "ROOF_CLOCK"
+   ],
+   "follows_rule": "their least common multiple",
+   "rule": "lcm(FLOOR_CLOCK, ROOF_CLOCK)",
+   "varied": "append: run 1265 C1, 12 pairs of ring sizes: the day is lcm(2a, b) for each; nothing singles out (3, 8)",
+   "measured": "side by side 1440/2048 = 45/64 exactly (TopDown/Floor/RingClocks.day_share_three_eight), the product (6/8)(240/256); five-ring up 55.5/52.7/47.9% from taps 0/2/4 (run 1265, exact; tower 54%, 47%); plain wires and NOT chains 0 (links enter a NOR's spare input); ladder (18%) and the looped neutrino (69%) not redone",
+   "used_by": [
+    "BOT-193",
+    "BOT-169: The floor's clock of 6 and the roof's of 8, side by side, tick a day of 24",
+    "BOT-170: Strong bridges between the two clocks kill the day of 24; weak or one-way links keep it",
+    "BOT-171: 2/9 on the day of 24 is 0.85 of a tick, and no standard angle at speed a third equals 2/9",
+    "BOT-172: Only a one-way link from floor up to roof keeps the day: the neutrino as an arrow",
+    "BOT-173: The looped neutrino: the hub fires once a day",
+    "BOT-174: Three pulses 8 ticks apart, and their counts 2, -1, -1",
+    "BOT-175: The single pulse falls one tick before the colour clock rises; a background loop splits the pulses only with a factor 3",
+    "BOT-176: Withdrawn in the tower: the neutrino one tick off the three-generation grid",
+    "BOT-177: Where the neutrino sits: a colourless loop from hub to roof, touched only at even distance",
+    "BOT-178: The neutrino row walks its generation; the roof's beat does the walking",
+    "BOT-179: The photon as the plain closing wire, and mass as what a link leaves out (hypothesis)",
+    "BOT-182: Hypothesis: each flush adds one layer to the growing graph, one a day",
+    "QUA-112: In whole ticks ties are thrown away: Born bends by about one over the ticks a mark takes"
+   ],
+   "status": "tower",
+   "tweak": "change FLOOR_RING or ROOF_RING; a day not divisible by GENERATIONS breaks the three pulses; a day equal to FLOOR_CLOCK stops the neutrino walk (801-802)"
+  },
+  {
+   "name": "GENERATIONS",
+   "value": 3,
+   "unit": "a count",
+   "meaning": "generations of matter",
+   "role": "put in by hand",
+   "from": "MAT-053 (put in from the tower); tower runs 701-709, 784-794",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "a wheel and its mirror hold one of three phases, basins 4 : 2 : 1 with one latch (701-706); the E8 cycles fall in three classes 1/4, 2/9, 5/36, which failed as generations (709)",
+   "used_by": [
+    "MAT-053",
+    "BOT-060",
+    "BOT-159: A wheel and its mirror hold one of three phases; one latch makes the basins 4 : 2 : 1",
+    "BOT-160: Odd loops tick, even loops remember; a ring of five fed by a ring of three holds nine boxes apart",
+    "BOT-166: The lock is the E8 shape: its cycles run in thirds, with three classes of spread",
+    "MAT-089: A single NOR hub reading a memory sees one bit of four",
+    "MAT-090: One combined hub carries both mixing tables; heat marks mixing, not mass"
+   ],
+   "status": "map",
+   "tweak": "the map counts generations and does not build them (MAT-053); with 4, GEN_SPACING = 6 = FLOOR_CLOCK and the walk lands on one phase; with 2, HUB_BOXES = 6",
+   "used_in_files": [
+    "run:1267"
+   ]
+  },
+  {
+   "name": "GEN_SPACING",
+   "value": 8,
+   "unit": "ticks",
+   "meaning": "ticks between the three neutrino pulses, a third of the day",
+   "role": "counted",
+   "from": "tower runs 725, 753-756, 803",
+   "follows_from": [
+    "DAY",
+    "GENERATIONS"
+   ],
+   "follows_rule": "the day divided by the generations; here it equals ROOF_CLOCK, which is why a beat every 8 ticks lands on three phases",
+   "rule": "DAY / GENERATIONS",
+   "varied": "no",
+   "measured": "three pulses 8 ticks apart in about 1% of starts with colour, about 16% without (753-756, 762-769)",
+   "used_by": [
+    "BOT-169: The floor's clock of 6 and the roof's of 8, side by side, tick a day of 24",
+    "BOT-174: Three pulses 8 ticks apart, and their counts 2, -1, -1",
+    "BOT-177: Where the neutrino sits: a colourless loop from hub to roof, touched only at even distance"
+   ],
+   "status": "tower",
+   "tweak": "set through DAY and GENERATIONS"
+  },
+  {
+   "name": "NEUTRINO_SHIFT",
+   "value": "1/24",
+   "unit": "a turn",
+   "meaning": "one tick of the day as a turn (π/12), read into a fitted neutrino phase",
+   "role": "from measured values",
+   "from": "tower runs 715, 725, 758-761",
+   "follows_from": [
+    "DAY"
+   ],
+   "follows_rule": "one over the day; the tower read the π/12 of a fitted phase as one tick",
+   "rule": "1 / DAY",
+   "varied": "the one-tick count was withdrawn by run 761; the pinned offset came out even, zero ticks (747-748)",
+   "measured": "",
+   "used_by": [
+    "BOT-176: Withdrawn in the tower: the neutrino one tick off the three-generation grid",
+    "MAT-112: Pointer: the mass wheel for the generations and its phase 2/9"
+   ],
+   "status": "tower",
+   "tweak": "the map does not use it (no comparison with measurements yet)"
+  },
+  {
+   "name": "GEN_RING",
+   "value": 3,
+   "unit": "gates",
+   "meaning": "the generation clock that feeds the hub: a ring of three NORs",
+   "role": "put in by hand",
+   "from": "tower runs 794, 801-802",
+   "follows_from": [
+    "FLOOR_RING"
+   ],
+   "follows_rule": "the colour clock's shape (794)",
+   "rule": "FLOOR_RING",
+   "varied": "a ticking 3-ring of period 6 as the neutrino's generation clock cannot walk (801-802)",
+   "measured": "run 1266, guessed hub wiring: with GEN_RING 5, hub 5 gives 5 boxes (collapse, as the tweak expected), hubs 3, 7, 9 give 9.",
+   "used_by": [
+    "BOT-160: Odd loops tick, even loops remember; a ring of five fed by a ring of three holds nine boxes apart",
+    "BOT-178: The neutrino row walks its generation; the roof's beat does the walking"
+   ],
+   "status": "tower",
+   "tweak": "5: then HUB_RING 5 shares a factor with it; expect the nine boxes to collapse",
+   "used_in_files": [
+    "run:1266",
+    "sims/run1268"
+   ]
+  },
+  {
+   "name": "HUB_RING",
+   "value": 5,
+   "unit": "gates",
+   "meaning": "the hub ring of the mixer: the smallest that holds the nine charged boxes apart",
+   "role": "came out of a run",
+   "from": "tower runs 791-794, 805-827",
+   "follows_from": [
+    "GEN_RING"
+   ],
+   "follows_rule": "lengths 3, 5, 7 tried: 3 collapses nine to three, 5 and 7 hold them, even rings muddle; 'once the lengths share no factor, nine follows almost by arithmetic' (794)",
+   "varied": "yes: 3, 5, 7 and even rings (791-794)",
+   "measured": "run 1268 (Lean ArmLoops.nine_boxes_five, three_boxes_three): the hub is the listening loop; gen 3: nine boxes at 5, 7, 11, 13; three at 1, 3, 9, 15; even hubs two, or six at 6 and 12. Nine iff gcd(H, 6) = 1 and H >= 3; 5 is the only such hub with no two gates repeating",
+   "used_by": [
+    "BOT-160: Odd loops tick, even loops remember; a ring of five fed by a ring of three holds nine boxes apart",
+    "BOT-161: A return wire is safe when it is odd or a whole number of the clock's 6-tick days long",
+    "MAT-090: One combined hub carries both mixing tables; heat marks mixing, not mass"
+   ],
+   "status": "tower",
+   "tweak": "scan 3 to 15: expect 3, 9, 15 (sharing a factor with GEN_RING) to collapse, even lengths to muddle, 7, 11, 13 to hold nine",
+   "used_in_files": [
+    "run:1266",
+    "TopDown/Floor/ArmLoops.lean",
+    "sims/run1268"
+   ]
+  },
+  {
+   "name": "CHARGED_ROWS",
+   "value": 3,
+   "unit": "a count",
+   "meaning": "the memory three below the hub: up, down, electron",
+   "role": "put in by hand",
+   "from": "tower runs 794",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "BOT-160: Odd loops tick, even loops remember; a ring of five fed by a ring of three holds nine boxes apart"
+   ],
+   "status": "tower",
+   "tweak": "4 would bring the neutrino row in, which the tower leaves out of the charged hub"
+  },
+  {
+   "name": "HUB_BOXES",
+   "value": 9,
+   "unit": "a count",
+   "meaning": "boxes of the charged table, generations times charged rows",
+   "role": "counted",
+   "from": "tower run 794",
+   "follows_from": [
+    "GENERATIONS",
+    "CHARGED_ROWS"
+   ],
+   "follows_rule": "their product",
+   "rule": "GENERATIONS * CHARGED_ROWS",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "BOT-160: Odd loops tick, even loops remember; a ring of five fed by a ring of three holds nine boxes apart"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "TABLE_ROWS",
+   "value": 4,
+   "unit": "a count",
+   "meaning": "rows of the table of matter: up, down, charged lepton, neutrino",
+   "role": "put in by hand",
+   "from": "tower runs 784-790",
+   "follows_from": [
+    "CHARGED_ROWS"
+   ],
+   "follows_rule": "the charged rows and the neutrino row",
+   "rule": "CHARGED_ROWS + 1",
+   "varied": "no",
+   "measured": "a single NOR hub reading a memory sees one bit of the four (790)",
+   "used_by": [
+    "BOT-157: Which NOR shapes hold which label: latch, mutual four, triangle with latch, two squares",
+    "MAT-089: A single NOR hub reading a memory sees one bit of four"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "MUTUAL_FOUR",
+   "value": 4,
+   "unit": "gates",
+   "meaning": "nodes of the memory where every node reads the other three (colour or lepton)",
+   "role": "came out of a run",
+   "from": "tower run 697",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "run 1267: the mutual n holds one of n for every n (3, 4, 5); still states are kernels (Lean NorNets.mutualFour_still); 12 of 16 starts blink. Four is not singled out.",
+   "used_by": [
+    "BOT-157: Which NOR shapes hold which label: latch, mutual four, triangle with latch, two squares",
+    "BOT-158: Antimatter is not a stored bit: NOR holds the four, NAND holds their complements",
+    "MAT-089: A single NOR hub reading a memory sees one bit of four"
+   ],
+   "status": "tower",
+   "tweak": "3 gives the mutual three (one of three); 5 is not a memory of one of five in the tower",
+   "used_in_files": [
+    "lean:TopDown/Floor/NorNets.mutualFour_still"
+   ]
+  },
+  {
+   "name": "RETURN_LENGTHS_KEPT",
+   "value": [
+    3,
+    5,
+    6,
+    7,
+    9,
+    11,
+    12,
+    13,
+    15,
+    17,
+    18
+   ],
+   "unit": "gates (length of the return wire)",
+   "meaning": "return-wire lengths that keep their row, in the scan 3 to 18",
+   "role": "came out of a run",
+   "from": "tower runs 797-800",
+   "follows_from": [
+    "FLOOR_CLOCK",
+    "LINK_ENTRY"
+   ],
+   "follows_rule": "a loop of L NOT gates closed through one erase entry fed by a clock stream of period P (half ones, half zeros) freezes from every start exactly when L is even and P does not divide L; odd L never stands still; at multiples of P most starts keep ticking (all but 1/8, 1/64, 1/512 at L = 6, 12, 18). Proven for P = 6 and every L (TopDown/Floor/RingLinks.return_even_freezes, return_odd_never_still, return_six_steady); by hand for any P (shift-register arithmetic: a slot meets the stream at t, t + L, t + 2L, ...); computed for P = 10 and 14. That the tower's hub return is this loop is a guess: it holds only when the return and the clock enter the same gate.",
+   "varied": "yes: scanned 3 to 18; 'multiples of four' ruled out by 10, 12 and 14",
+   "measured": "append: run 1265, a different setting (return closed on the clock ring itself, observable the ring's clock): kept only for multiples of the ring length; the tower's hub setting not rebuilt, so the tower's rule is untested, not refuted run 1266: the tower's list for 3 to 18 comes out exactly in a guessed hub rebuild (288 of 288 frozen at 4, 8, 10, 14, 16; 0 elsewhere); in that rebuild the hub ring is cut and the setting is the plain loop; with the return on the gate before the entry nothing freezes. The tweak's prediction for P = 10 holds in the plain loop: 6, 12 frozen from every start, 10 not.",
+   "used_by": [
+    "BOT-161: A return wire is safe when it is odd or a whole number of the clock's 6-tick days long"
+   ],
+   "status": "tower",
+   "tweak": "with FLOOR_CLOCK 10 the rule predicts 10 and 20 kept and 6, 12, 18 frozen: a clean test",
+   "role_note": "follows by a rule since stage 2 of the tower's redo (see follows_rule); the rule is proven or computed for the wiring named there, which is put in",
+   "used_in_files": [
+    "lean:TopDown/Floor/RingLinks.return_even_freezes",
+    "lean:TopDown/Floor/RingLinks.return_six_steady",
+    "lean:TopDown/Floor/RingLinks.return_odd_never_still",
+    "run:1266"
+   ]
+  },
+  {
+   "name": "BRIDGE_LENGTHS_DAY",
+   "value": [
+    3,
+    4,
+    8
+   ],
+   "unit": "gates",
+   "meaning": "bridge lengths from hub to roof that carry the day",
+   "role": "came out of a run",
+   "from": "tower runs 762-769",
+   "follows_from": [
+    "DAY"
+   ],
+   "varied": "yes: 3 to 8 scanned",
+   "measured": "append: run 1265: NOT chains of 1 to 8 from floor ring to roof ring keep no day (links that only erase); the tower's hub-to-roof loop not rebuilt: untested run 1266: in a guessed hub-to-roof loop (bridge from hub gate 2 into roof gate 0, back through a NAND valve latch into hub gate 3) the length rule is parity only (erase entry: even lengths carry the day, odd none; NAND entry the opposite); 3, 4, 8 against 5, 6, 7 not reproduced; the tower's wiring is not on disk, so untested, not refuted.",
+   "used_by": [
+    "BOT-177: Where the neutrino sits: a colourless loop from hub to roof, touched only at even distance"
+   ],
+   "status": "tower",
+   "tweak": "",
+   "used_in_files": [
+    "run:1266"
+   ]
+  },
+  {
+   "name": "ONE_WAY_BRIDGES",
+   "value": [
+    5,
+    7
+   ],
+   "unit": "gates",
+   "meaning": "bridge lengths that carry the day one way, floor up to roof",
+   "role": "came out of a run",
+   "from": "tower runs 747-748",
+   "follows_from": [
+    "FLOOR_RING",
+    "RING_WIRING",
+    "LINK_ENTRY"
+   ],
+   "varied": "yes: run 1265 ring bridges of 3, 5, 7 over 12 pairs of ring sizes",
+   "measured": "47% through a five-ring upward, 0% downward (747-748); run 1265 exact: ring 5 up 36352, 34560, 31360 of 65536 from taps 0, 2, 4, 0 from odd taps, ring 7 53.1% to 40.5%, ring 3 0, downward 0",
+   "used_by": [
+    "BOT-172: Only a one-way link from floor up to roof keeps the day: the neutrino as an arrow"
+   ],
+   "status": "tower",
+   "tweak": "",
+   "follows_rule": "computed (run 1265, 12 pairs): an odd ring bridge carries the day upward from even taps exactly when its length differs from FLOOR_RING; the surviving roof is partly erased; not proven"
+  },
+  {
+   "name": "TOUCH_DISTANCES",
+   "value": [
+    0,
+    2,
+    4
+   ],
+   "unit": "steps from the roof",
+   "meaning": "where one touch of the background is allowed on the neutrino loop",
+   "role": "came out of a run",
+   "from": "tower runs 762-769",
+   "follows_from": [],
+   "follows_rule": "even distance, where two NOTs cancel; odd freezes",
+   "varied": "yes: storeys swapped, bridges 4, 5, 6",
+   "measured": "an allowed touch loses about half the pulses run 1266, guessed wiring (the roof's top gate on the spare input of the bridge gate d steps from the roof): day kept at d = 0, 2, 4 for every bridge length 1 to 8 and 0 at d = 1, 3, 5; the touching signal was chosen as the roof's own, which makes the even-distance rule a polarity count by construction.",
+   "used_by": [
+    "BOT-177: Where the neutrino sits: a colourless loop from hub to roof, touched only at even distance"
+   ],
+   "status": "tower",
+   "tweak": "",
+   "used_in_files": [
+    "run:1266"
+   ]
+  },
+  {
+   "name": "NEUTRINO_ONE_WAY",
+   "value": true,
+   "unit": "a rule (true or false)",
+   "meaning": "the neutrino link is read, never written back: a one-way arrow from floor to roof",
+   "role": "put in by hand",
+   "from": "tower runs 747-748",
+   "follows_from": [],
+   "varied": "yes: a NOR and NAND mirror pair feeding back kills the day; downward keeps 0%",
+   "measured": "47% of starts keep the day upward",
+   "used_by": [
+    "MAT-052",
+    "MAT-037",
+    "BOT-172: Only a one-way link from floor up to roof keeps the day: the neutrino as an arrow",
+    "BOT-173: The looped neutrino: the hub fires once a day",
+    "BOT-179: The photon as the plain closing wire, and mass as what a link leaves out (hypothesis)"
+   ],
+   "status": "tower",
+   "tweak": "false: the tower found every link that feeds back kills the day"
+  },
+  {
+   "name": "WINDOW_GATES",
+   "value": 3,
+   "unit": "gates",
+   "meaning": "gates the roof holds open for several ticks to let the neutrino row walk",
+   "role": "put in by hand",
+   "from": "tower run 805",
+   "follows_from": [
+    "GENERATIONS"
+   ],
+   "follows_rule": "one window a generation (no rule given)",
+   "varied": "single-tick pulses fail: the hub falls into the blink (804)",
+   "measured": "",
+   "used_by": [
+    "BOT-178: The neutrino row walks its generation; the roof's beat does the walking"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "THREE_PULSE_ANTHROPIC",
+   "value": true,
+   "unit": "an assumption (true or false)",
+   "meaning": "the 1% of starts that reach three pulses are kept by the anthropic principle",
+   "role": "put in by hand",
+   "from": "tower runs 753-756",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "BOT-174: Three pulses 8 ticks apart, and their counts 2, -1, -1"
+   ],
+   "status": "tower",
+   "tweak": "false: then three pulses with colour are a 1% basin and nothing more"
+  },
+  {
+   "name": "HUB_LOOPS",
+   "value": [
+    2,
+    3,
+    5
+   ],
+   "unit": "gates",
+   "meaning": "loop lengths on the scheduler hub, the legs of E8's diagram T(2,3,5)",
+   "role": "put in by hand",
+   "from": "tower runs 650-652",
+   "follows_from": [],
+   "follows_rule": "the shape of E8's diagram (textbook)",
+   "varied": "open trees cannot tick (650); the loop of two only holds or blocks (652)",
+   "measured": "",
+   "used_by": [
+    "BOT-165: The scheduler is the clock, read in thirds"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "COLOUR_PAIR",
+   "value": 2,
+   "unit": "a count",
+   "meaning": "nodes taken off a storey's drawing to leave its neutral directions",
+   "role": "put in by hand",
+   "from": "tower runs 580, 662-669",
+   "follows_from": [],
+   "follows_rule": "colour has rank 2 (textbook)",
+   "varied": "no",
+   "measured": "run 1267: in the chorded drawings a + b - 2 gates is the chord arithmetic; in the arm rule, rank - 2. Neutral counts 1, 2, 1, 2, 3, 4, 5, 6 follow by arithmetic.",
+   "used_by": [
+    "BOT-154: Each storey drawn as loops of NOR gates: nodes less the colour pair",
+    "MAT-100: The shape on every storey: point, segment, triangle, tetrahedron, simplices; both hands only from E5"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "E8_CHORD_SKIP",
+   "value": 1,
+   "unit": "nodes skipped",
+   "meaning": "the chord of E8's hexagon skips one node, making a triangle and a pentagon",
+   "role": "put in by hand",
+   "from": "tower runs 680-682, 696, 707-708",
+   "follows_from": [],
+   "varied": "yes: a chord straight across gives two squares that only latch (682); both chord directions run",
+   "measured": "run 1267 and its second read: in the rim reading, skip 1 gives 35/64 (27/64 reversed) of starts on cycles with every gate on 1/3 or 2/3, classes 1/4, 2/9, 5/36 and one still state (Lean NorNets.hexE8_*); skip 2 gives two still states with basins 49 and 1 of 64 (Lean squares_basins). The classes are the six-gate rim's (a plain ring of six NOTs keeps each start's share; 30 of 64 on thirds). In the tower's table the hexagon is read as 3 + 5 with 'the chord is the latch', the same loops 2, 3, 5 as E8's arms.",
+   "used_by": [
+    "BOT-154: Each storey drawn as loops of NOR gates: nodes less the colour pair",
+    "BOT-158: Antimatter is not a stored bit: NOR holds the four, NAND holds their complements",
+    "BOT-166: The lock is the E8 shape: its cycles run in thirds, with three classes of spread"
+   ],
+   "status": "tower",
+   "tweak": "",
+   "used_in_files": [
+    "run:1267",
+    "lean:TopDown/Floor/NorNets.hexE8_thirds_basins",
+    "lean:TopDown/Floor/NorNets.squares_basins"
+   ]
+  },
+  {
+   "name": "ON_SHARE",
+   "value": "1/3",
+   "unit": "a share",
+   "meaning": "share of time a node of the E8 shape is on (its pair is off two thirds)",
+   "role": "came out of a run",
+   "from": "tower runs 707-708, 729",
+   "follows_from": [],
+   "varied": "3-rings and latches only give halves",
+   "measured": "run 1268 (Lean ArmLoops.coprime_settles, thirdPat_window_flip, closed_pentagon_thirds): every gate of a loop coprime to 6 listening to the ticking triangle is on 1/3 or 2/3 from every start; so is NandLoop's pentagon on its 600 pinned ticking starts; multiples of 6 give thirds from some starts (24 of 64 at 6)",
+   "used_by": [
+    "BOT-147",
+    "BOT-163: Clock fractions per storey: fifths only at E6, quarters at E7, thirds only at E8",
+    "BOT-166: The lock is the E8 shape: its cycles run in thirds, with three classes of spread",
+    "BOT-167: 2/9 as the product of the shares of a node on a three-beat, and all of it in the fundamental",
+    "BOT-168: Each clock node read as a χ: colour turning is the clock ticking",
+    "WAL-157: The two faces of the horizon: overlaps 2, -1, -1 in ninths are the wheel's cosine as counts",
+    "EIN-108: our picture: the bubble moving through a fixed background at a tilt"
+   ],
+   "status": "tower",
+   "tweak": "",
+   "used_in_files": [
+    "lean:TopDown/Floor/NorNets.third_net_cycle",
+    "lean:TopDown/Floor/NorNets.ringSix_third",
+    "run:1267",
+    "TopDown/Floor/ArmLoops.lean",
+    "sims/run1268"
+   ]
+  },
+  {
+   "name": "SHARE_PRODUCT",
+   "value": "2/9",
+   "unit": "a share",
+   "meaning": "the product of the on- and off-share, p(1 - p) at a third: the tower's 2/9",
+   "role": "proven",
+   "from": "tower runs 707-708, 728-729; BOT-135 (Lean, any stream)",
+   "follows_from": [
+    "ON_SHARE"
+   ],
+   "follows_rule": "p(1 - p); proven for any stream of ones and zeros (BOT-135)",
+   "rule": "ON_SHARE * (1 - ON_SHARE)",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "BOT-135",
+    "BOT-147",
+    "BOT-126",
+    "BOT-119",
+    "BOT-125",
+    "BOT-163: Clock fractions per storey: fifths only at E6, quarters at E7, thirds only at E8",
+    "BOT-166: The lock is the E8 shape: its cycles run in thirds, with three classes of spread",
+    "BOT-167: 2/9 as the product of the shares of a node on a three-beat, and all of it in the fundamental",
+    "BOT-168: Each clock node read as a χ: colour turning is the clock ticking",
+    "BOT-171: 2/9 on the day of 24 is 0.85 of a tick, and no standard angle at speed a third equals 2/9",
+    "BOT-180: The tower's day: E8's 240 roots split 80 and 160, a third and two thirds",
+    "WAL-157: The two faces of the horizon: overlaps 2, -1, -1 in ninths are the wheel's cosine as counts",
+    "MAT-112: Pointer: the mass wheel for the generations and its phase 2/9",
+    "EIN-108: our picture: the bubble moving through a fixed background at a tilt"
+   ],
+   "status": "tower",
+   "tweak": "not a free number: change ON_SHARE (a half gives 1/4, the largest)",
+   "used_in_files": [
+    "lean:TopDown/Floor/StreamSpread.spread_frac",
+    "run:1263"
+   ]
+  },
+  {
+   "name": "WHEEL_DELTA",
+   "value": "2/9",
+   "unit": "radians",
+   "meaning": "the phase of the fitted mass wheel, read by the tower as the share product",
+   "role": "from measured values",
+   "from": "tower runs 631-641, 701-709, 728-730, 746",
+   "follows_from": [
+    "SHARE_PRODUCT"
+   ],
+   "follows_rule": "read as the share product; 'as radians' is open (726, 746)",
+   "rule": "SHARE_PRODUCT",
+   "varied": "'varying the background length leaves the wheel phase at 2/9' (774)",
+   "measured": "",
+   "used_by": [
+    "BOT-119",
+    "MAT-112: Pointer: the mass wheel for the generations and its phase 2/9",
+    "MAT-113: Pointer: the mass ledger, one row per particle"
+   ],
+   "status": "tower",
+   "tweak": "the map does not use it; it waits for the share-to-radians step (BOT-125)"
+  },
+  {
+   "name": "WHEEL_SWING",
+   "value": 1.4142135623730951,
+   "unit": "a number (√2)",
+   "meaning": "the swing of the fitted mass wheel, read as the diagonal of two unit latches",
+   "role": "from measured values",
+   "from": "tower runs 631-641, 709",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-112: Pointer: the mass wheel for the generations and its phase 2/9"
+   ],
+   "status": "tower",
+   "tweak": "the map does not use it"
+  },
+  {
+   "name": "KOIDE_RATIO",
+   "value": "2/3",
+   "unit": "a share",
+   "meaning": "the ratio of the fitted wheel (textbook Koide)",
+   "role": "from measured values",
+   "from": "tower runs 631-641; 788 (rows give 0.63, not 2/3)",
+   "follows_from": [
+    "WHEEL_SWING"
+   ],
+   "follows_rule": "for the wheel (1 + s cos(...))² the ratio is (1 + s²/2)/3",
+   "rule": "(1 + pow(WHEEL_SWING, 2) / 2) / 3",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-112: Pointer: the mass wheel for the generations and its phase 2/9"
+   ],
+   "status": "tower",
+   "tweak": "the map does not use it"
+  },
+  {
+   "name": "OBSERVER_PHASE",
+   "value": 0.4714045207910317,
+   "unit": "radians",
+   "meaning": "the observer's reading of the phase, the root of the share product",
+   "role": "from measured values",
+   "from": "tower run 730",
+   "follows_from": [
+    "SHARE_PRODUCT"
+   ],
+   "follows_rule": "its square root",
+   "rule": "pow(SHARE_PRODUCT, 1/2)",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-112: Pointer: the mass wheel for the generations and its phase 2/9"
+   ],
+   "status": "tower",
+   "tweak": "the map does not use it; BOT-126 has the same split (machine reads the product, the observer's clock its root)"
+  },
+  {
+   "name": "WEINBERG_LEAD",
+   "value": "2/9",
+   "unit": "a share",
+   "meaning": "a lead: the weak mixing on shell read as 2/9; under pressure by the tower's own word",
+   "role": "from measured values",
+   "from": "tower runs 583, 89",
+   "follows_from": [
+    "SHARE_PRODUCT"
+   ],
+   "rule": "SHARE_PRODUCT",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-114: Pointer: the chain for the fine-structure number on the E3 to E4 slab"
+   ],
+   "status": "tower",
+   "tweak": "the map does not use it"
+  },
+  {
+   "name": "TOP_YUKAWA",
+   "value": 1,
+   "unit": "a number",
+   "meaning": "a lead in the mass ledger: the top quark's coupling exactly one",
+   "role": "from measured values",
+   "from": "tower mass ledger (709-730)",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-113: Pointer: the mass ledger, one row per particle"
+   ],
+   "status": "tower",
+   "tweak": "the map does not use it"
+  },
+  {
+   "name": "VALVE_NAND",
+   "value": true,
+   "unit": "a choice (true: NAND, false: NOR)",
+   "meaning": "the gate that closes the roof onto the floor's latch",
+   "role": "put in by hand",
+   "from": "tower runs 679-680, Lean 921",
+   "follows_from": [
+    "LINK_ENTRY"
+   ],
+   "varied": "yes: a NOR valve kills colour when the floor talks back",
+   "measured": "BOT-066's loop, 1024 starts: 600 with the latch silent for good (l1 = 0) and the floor on its 6-tick cycle; 412 with the latch silent and the floor on its 2-tick cycle (000 and 111); 12 with the latch never silent and the floor on its 2-tick cycle. The NOR valve also pins its latch, at l1 = 1, in 945 of 1024, and that pin freezes the floor (run 1266, second read).",
+   "used_by": [
+    "BOT-066",
+    "BOT-162: The NAND valve: the clock survives in one basin of 600 starts of 1,024, and the valve read as the seam",
+    "QUA-115: The cut and the knot cannot be told apart from inside: the building closes on itself"
+   ],
+   "status": "tower",
+   "tweak": "pentagon replaced by a ring of 7, 11, 13: the clock survives on 2376/4096, 37896/65536, 151560/262144 starts; NOR valve kills it at every length (run 1268, second read)",
+   "follows_rule": "the floor keeps its clock only while the latch sends the rest value of the entry it feeds (0 for a NOR entry, 1 for a NAND entry): a NAND valve's pin sends 0, a NOR valve's pin sends 1 (TopDown/Floor/NandLoop.pinned_forever, TopDown/Floor/RingLinks.nor_pin_freezes_floor; the swap of both is TopDown/Floor/RingLinks.loop_dual); computed over 117 gate choices and 20 ring sizes each way (run 1266). So the valve is fixed by LINK_ENTRY, not chosen.",
+   "role_note": "follows by a rule since stage 2 of the tower's redo (see follows_rule); the rule is proven or computed for the wiring named there, which is put in",
+   "used_in_files": [
+    "lean:TopDown/Floor/NandValve.nand_full_survives",
+    "lean:TopDown/Floor/NorValve.nor_full_dies",
+    "lean:TopDown/Floor/RingLinks.loop_dual",
+    "lean:TopDown/Floor/RingLinks.nor_pin_freezes_floor",
+    "run:1266",
+    "TopDown/Floor/ArmLoops.lean"
+   ]
+  },
+  {
+   "name": "ROOT_SLABS_ON",
+   "value": [
+    2,
+    4,
+    20,
+    54
+   ],
+   "unit": "roots",
+   "meaning": "E1's own 2 and the slabs of the steps to E3, E5, E7: the 'on' group of the tower's day",
+   "role": "textbook",
+   "from": "tower run 735",
+   "follows_from": [],
+   "follows_rule": "slab sizes textbook; which group is 'on' is a sign choice (put in)",
+   "varied": "no",
+   "measured": "without E1's own 2 the split is 78 : 160",
+   "used_by": [
+    "BOT-180: The tower's day: E8's 240 roots split 80 and 160, a third and two thirds"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "ROOT_SLABS_OFF",
+   "value": [
+    2,
+    12,
+    32,
+    114
+   ],
+   "unit": "roots",
+   "meaning": "the slabs of the steps to E2, E4, E6, E8: the 'off' group",
+   "role": "textbook",
+   "from": "tower run 735",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "BOT-180: The tower's day: E8's 240 roots split 80 and 160, a third and two thirds"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "ROOTS",
+   "value": 240,
+   "unit": "roots",
+   "meaning": "the roots of E8",
+   "role": "proven",
+   "from": "MAT-046 (Lean)",
+   "follows_from": [
+    "ROOT_SLABS_ON",
+    "ROOT_SLABS_OFF"
+   ],
+   "follows_rule": "the slabs add to 240",
+   "rule": "sum(ROOT_SLABS_ON) + sum(ROOT_SLABS_OFF)",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-046",
+    "BOT-180: The tower's day: E8's 240 roots split 80 and 160, a third and two thirds",
+    "MAT-101: One U(1) in each ceiling, the slab's own charge, read as a latch whose sign is the direction",
+    "MAT-103: The crystal table: every whole number should form by itself",
+    "MAT-105: The roof holds a copy of E1: E8 contains E7 x SU(2), and the tower closes on itself",
+    "QUA-113: ρ on the roof: a holon as a vector of 248, pure, or mixed with eigenvalues 1/248 ± α(h)"
+   ],
+   "status": "map",
+   "tweak": "a fact of E8, not a setting",
+   "used_in_files": [
+    "lean:Physics/E8/Storeys.roots_storey_card",
+    "lean:Physics/E8/Storeys.roots_plus_rank"
+   ]
+  },
+  {
+   "name": "E8_RANK",
+   "value": 8,
+   "unit": "a count",
+   "meaning": "the rank of E8 (commuting directions)",
+   "role": "proven",
+   "from": "MAT-046 (Lean)",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "run 1267, second read: under the tower's arm rule E8's diagram gives loops 2, 3, 5; with the triangle driving, only E8 among eight-node trees ticks in thirds (counted; the reason is the fed loop of 5 being coprime to 6)",
+   "used_by": [
+    "MAT-046",
+    "BOT-154: Each storey drawn as loops of NOR gates: nodes less the colour pair",
+    "BOT-156: Where each node hangs in E8's diagram; the diagram itself never ticks in thirds",
+    "MAT-100: The shape on every storey: point, segment, triangle, tetrahedron, simplices; both hands only from E5",
+    "MAT-101: One U(1) in each ceiling, the slab's own charge, read as a latch whose sign is the direction",
+    "MAT-105: The roof holds a copy of E1: E8 contains E7 x SU(2), and the tower closes on itself",
+    "QUA-113: ρ on the roof: a holon as a vector of 248, pure, or mixed with eigenvalues 1/248 ± α(h)"
+   ],
+   "status": "map",
+   "tweak": "a fact of E8, not a setting",
+   "used_in_files": [
+    "lean:Physics/E8/Storeys.roots_plus_rank",
+    "run:1267",
+    "sims/run1268"
+   ]
+  },
+  {
+   "name": "E8_DIM",
+   "value": 248,
+   "unit": "a count",
+   "meaning": "the dimension of E8",
+   "role": "proven",
+   "from": "MAT-046 (Lean)",
+   "follows_from": [
+    "ROOTS",
+    "E8_RANK"
+   ],
+   "follows_rule": "roots plus rank",
+   "rule": "ROOTS + E8_RANK",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-046",
+    "MAT-101: One U(1) in each ceiling, the slab's own charge, read as a latch whose sign is the direction",
+    "MAT-103: The crystal table: every whole number should form by itself",
+    "MAT-105: The roof holds a copy of E1: E8 contains E7 x SU(2), and the tower closes on itself",
+    "QUA-113: ρ on the roof: a holon as a vector of 248, pure, or mixed with eigenvalues 1/248 ± α(h)",
+    "QUA-114: Two ladders: storeys add looking in, slabs multiply looking out",
+    "QUA-115: The cut and the knot cannot be told apart from inside: the building closes on itself"
+   ],
+   "status": "map",
+   "tweak": "a fact of E8, not a setting",
+   "used_in_files": [
+    "lean:Physics/E8/Storeys.e7_su2_dims"
+   ]
+  },
+  {
+   "name": "DAY_ON_SHARE",
+   "value": "1/3",
+   "unit": "a share",
+   "meaning": "the 'on' share of the tower's closed day, 80 of 240 roots",
+   "role": "counted",
+   "from": "tower run 735",
+   "follows_from": [
+    "ROOT_SLABS_ON",
+    "ROOTS"
+   ],
+   "follows_rule": "the on group over all roots",
+   "rule": "sum(ROOT_SLABS_ON) / ROOTS",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "BOT-180: The tower's day: E8's 240 roots split 80 and 160, a third and two thirds",
+    "WAL-156: The seam flush and the bit loop: render a day, flush to bits at the horizon, feed the bits back"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "SEAM_OPEN",
+   "value": "1/3",
+   "unit": "a share",
+   "meaning": "the share of each day the seam (roof onto floor) is open for the flush",
+   "role": "put in by hand",
+   "from": "tower runs 894-895 (from run 735's split)",
+   "follows_from": [
+    "DAY_ON_SHARE"
+   ],
+   "follows_rule": "taken from the day's 1 : 2 split",
+   "rule": "DAY_ON_SHARE",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "WAL-156: The seam flush and the bit loop: render a day, flush to bits at the horizon, feed the bits back"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "BOX_SLOTS",
+   "value": 8,
+   "unit": "slots",
+   "meaning": "slots (keys) of the box behind the horizon",
+   "role": "put in by hand",
+   "from": "tower runs 833-895",
+   "follows_from": [
+    "E8_RANK"
+   ],
+   "follows_rule": "read as E8's rank 8; on the map the same eight are the eight links a place in MAT-048's resemblance",
+   "rule": "E8_RANK",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "WAL-153: The box behind the horizon: eight slots, quarter turns inside, a rhythm of 12 and one sector six times",
+    "WAL-154: The flush: the box refocuses every third round onto four outputs with odds 73, 12, 12 and 2",
+    "WAL-155: Box and horizon in the wiring: 424 NOR gates a block inside, a NAND skin outside",
+    "MAT-094: The piano: eight keys are four, and 256 chords render exactly 16 particles",
+    "MAT-095: The box without physics: swapping only opposite slots keeps charge exactly"
+   ],
+   "status": "tower",
+   "tweak": "6 or 10: the even-parity count gives 8 or 32 particles instead of 16; expect the one-generation reading to break"
+  },
+  {
+   "name": "BOX_AMPLITUDES",
+   "value": 256,
+   "unit": "amplitudes",
+   "meaning": "amplitudes of the box, two to the slots",
+   "role": "counted",
+   "from": "tower runs 833-845",
+   "follows_from": [
+    "BOX_SLOTS"
+   ],
+   "rule": "pow(2, BOX_SLOTS)",
+   "varied": "no",
+   "measured": "flushed every round all 256 outputs come out alike, 8 bits of heat (841)",
+   "used_by": [
+    "WAL-153: The box behind the horizon: eight slots, quarter turns inside, a rhythm of 12 and one sector six times",
+    "MAT-094: The piano: eight keys are four, and 256 chords render exactly 16 particles"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "BOX_KEYS",
+   "value": 4,
+   "unit": "keys",
+   "meaning": "the box's real keys: opposite slots cancel, so eight are four",
+   "role": "counted",
+   "from": "tower run 845",
+   "follows_from": [
+    "BOX_SLOTS"
+   ],
+   "follows_rule": "opposite keys are the two faces of one",
+   "rule": "BOX_SLOTS / 2",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-048",
+    "MAT-093: The weak flip as a three-input reversible gate; the four operations not found in the carriers",
+    "MAT-094: The piano: eight keys are four, and 256 chords render exactly 16 particles",
+    "MAT-095: The box without physics: swapping only opposite slots keeps charge exactly",
+    "MAT-096: The tetrahedron of keys: symmetric in the colours, and placing the latch is choosing the masses"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "BOX_PARTICLES",
+   "value": 16,
+   "unit": "a count",
+   "meaning": "particles the 256 chords render: one generation with the right-handed neutrino",
+   "role": "came out of a run",
+   "from": "tower run 845",
+   "follows_from": [
+    "BOX_KEYS"
+   ],
+   "follows_rule": "two to the keys; reproduced exactly for the mixer of runs 833-845 at eight slots only (one render at 6, 7, 9, 10, 12); 2 to the n over 2 at every even n for the count-keeping mixers up to flipping an opposite pair (run 1269)",
+   "rule": "pow(2, BOX_KEYS)",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-048",
+    "MAT-051",
+    "MAT-094: The piano: eight keys are four, and 256 chords render exactly 16 particles"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "COLOUR_KEYS",
+   "value": 3,
+   "unit": "keys",
+   "meaning": "keys that carry colour",
+   "role": "put in by hand",
+   "from": "tower runs 859, 866",
+   "follows_from": [],
+   "varied": "on fewer than three different keys the colours cancel (859)",
+   "measured": "",
+   "used_by": [
+    "MAT-094: The piano: eight keys are four, and 256 chords render exactly 16 particles",
+    "MAT-096: The tetrahedron of keys: symmetric in the colours, and placing the latch is choosing the masses"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "WEAK_KEYS",
+   "value": 1,
+   "unit": "keys",
+   "meaning": "the key that carries the weak bit, with the latch on its back face",
+   "role": "counted",
+   "from": "tower runs 859-873",
+   "follows_from": [
+    "BOX_KEYS",
+    "COLOUR_KEYS"
+   ],
+   "rule": "BOX_KEYS - COLOUR_KEYS",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-094: The piano: eight keys are four, and 256 chords render exactly 16 particles"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "BOX_INNER_TURN",
+   "value": "1/4",
+   "unit": "a turn",
+   "meaning": "the phase turn used inside the box",
+   "role": "put in by hand",
+   "from": "tower runs 833-835",
+   "follows_from": [],
+   "varied": "yes: eighth turns everywhere make 'a generic scrambler' (833); a quarter-turn latch imposes period 4 (891-893)",
+   "measured": "",
+   "used_by": [
+    "WAL-153: The box behind the horizon: eight slots, quarter turns inside, a rhythm of 12 and one sector six times",
+    "MAT-097: Exact structure is fragile: the three-beat refocus and exact charge live only in a one-way box"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "EIGHTH_TURN",
+   "value": "1/8",
+   "unit": "a turn",
+   "meaning": "the turn allowed only where a bit crosses the horizon into the box",
+   "role": "put in by hand",
+   "from": "tower runs 834-842",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "outputs tilted 85 : 15 = cos²(22.5 degrees); odds at the focus 73%, 12%, 12%, 2%; fed back and forth, 24 beats instead of 160 (838)",
+   "used_by": [
+    "WAL-153: The box behind the horizon: eight slots, quarter turns inside, a rhythm of 12 and one sector six times",
+    "WAL-154: The flush: the box refocuses every third round onto four outputs with odds 73, 12, 12 and 2",
+    "MAT-091: Mass as how often a zigzag flips, switched by one bit set by hand",
+    "MAT-097: Exact structure is fragile: the three-beat refocus and exact charge live only in a one-way box"
+   ],
+   "status": "tower",
+   "tweak": "other angles change the 85 : 15 tilt; the tower says the eighth turn is what makes the set universal and scrambles every rhythm"
+  },
+  {
+   "name": "REFOCUS_ORDER",
+   "value": 3,
+   "unit": "rounds",
+   "meaning": "the box refocuses every third round: quarter turn then Hadamard has order three ((HS)^3 a phase, tick 3 with no links); the eight-ring's links double it to six ticks (U_6 = (A + 1) A^4 = 0 over two values); two ticks a round make it three rounds (run 1269); for H.S on each diameter, (HS)^3 directly",
+   "role": "counted",
+   "from": "tower runs 841-842, 891-893",
+   "follows_from": [
+    "BOX_INNER_TURN",
+    "BOX_MIXER",
+    "BOX_SLOTS",
+    "BOX_ROUND_TICKS"
+   ],
+   "varied": "run 1269: rings 3, 4, 8 refocus at three rounds among 2 to 16; no quarter turn, an eighth turn in its place, or one or three ticks a round remove or move it; the latch angle does not; H.S on each diameter keeps the key counts and still refocuses every third round",
+   "measured": "refocus at rounds 3, 6, 9, 12; flushes itself every sixth round; its own rhythm is 12 ticks (837)",
+   "used_by": [
+    "WAL-154: The flush: the box refocuses every third round onto four outputs with odds 73, 12, 12 and 2",
+    "MAT-097: Exact structure is fragile: the three-beat refocus and exact charge live only in a one-way box"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "BOX_DAY",
+   "value": 3,
+   "unit": "beats",
+   "meaning": "the box's day in the bit loop",
+   "role": "put in by hand",
+   "from": "tower runs 894-895",
+   "follows_from": [
+    "REFOCUS_ORDER"
+   ],
+   "follows_rule": "chosen to fit the refocus",
+   "rule": "REFOCUS_ORDER",
+   "varied": "no",
+   "measured": "with a 3-beat day every particle refocuses perfectly to itself",
+   "used_by": [
+    "BOT-182: Hypothesis: each flush adds one layer to the growing graph, one a day",
+    "WAL-156: The seam flush and the bit loop: render a day, flush to bits at the horizon, feed the bits back",
+    "MAT-091: Mass as how often a zigzag flips, switched by one bit set by hand"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "HIGGS_BIT",
+   "value": [
+    0,
+    1
+   ],
+   "unit": "a bit",
+   "meaning": "the bit that switches the latch in the bit loop, set by hand",
+   "role": "put in by hand",
+   "from": "tower runs 894-895",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "with 1 the up quark zigzags between u and d + W+ on about half the days; with 0 u, d, e, ν are stable",
+   "used_by": [
+    "WAL-156: The seam flush and the bit loop: render a day, flush to bits at the horizon, feed the bits back",
+    "MAT-091: Mass as how often a zigzag flips, switched by one bit set by hand",
+    "MAT-096: The tetrahedron of keys: symmetric in the colours, and placing the latch is choosing the masses",
+    "MAT-097: Exact structure is fragile: the three-beat refocus and exact charge live only in a one-way box"
+   ],
+   "status": "tower",
+   "tweak": "feeding it from below is the open step the tower names"
+  },
+  {
+   "name": "ONE_WAY_BOX",
+   "value": true,
+   "unit": "a rule (true or false)",
+   "meaning": "the box is one-way by rule (W+ only)",
+   "role": "put in by hand",
+   "from": "tower runs 891-893",
+   "follows_from": [],
+   "varied": "with W+ and W- both the order-3 step is gone (891-893)",
+   "measured": "",
+   "used_by": [
+    "MAT-074",
+    "MAT-097: Exact structure is fragile: the three-beat refocus and exact charge live only in a one-way box"
+   ],
+   "status": "tower",
+   "tweak": "false: the tower lost the refocus; MAT-074 asks whether P4 forces it"
+  },
+  {
+   "name": "MIX_OPPOSITE",
+   "value": true,
+   "unit": "a rule (true or false)",
+   "meaning": "each slot swaps only with the slot opposite it",
+   "role": "put in by hand",
+   "from": "tower run 874",
+   "follows_from": [],
+   "varied": "every other ring pattern tried lets charge drift by more than a whole unit",
+   "measured": "charge kept exactly, all 16 distinct",
+   "used_by": [
+    "MAT-095: The box without physics: swapping only opposite slots keeps charge exactly"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "KEY_LINKS",
+   "value": 6,
+   "unit": "links",
+   "meaning": "links between the four keys when every key is wired to every other (a tetrahedron)",
+   "role": "put in by hand",
+   "from": "tower runs 876-879",
+   "follows_from": [
+    "BOX_KEYS"
+   ],
+   "follows_rule": "every pair of keys",
+   "rule": "BOX_KEYS * (BOX_KEYS - 1) / 2",
+   "varied": "a square (4 links) always splits the colours two plus one (875)",
+   "measured": "",
+   "used_by": [
+    "MAT-048",
+    "MAT-096: The tetrahedron of keys: symmetric in the colours, and placing the latch is choosing the masses"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "RUN_DAYS",
+   "value": 30,
+   "unit": "days",
+   "meaning": "length of the bit-loop run (a run setting only)",
+   "role": "put in by hand",
+   "from": "tower runs 894-895",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "WAL-156: The seam flush and the bit loop: render a day, flush to bits at the horizon, feed the bits back",
+    "MAT-091: Mass as how often a zigzag flips, switched by one bit set by hand"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "FAN_OUT",
+   "value": 2,
+   "unit": "wires",
+   "meaning": "each NOR firing feeds two later gates, doubling the network a tick",
+   "role": "put in by hand",
+   "from": "tower run 613",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "growth settles at 0.52 e-folds a tick, heat share 0.594 (614)",
+   "used_by": [
+    "BOT-181: Growth by counting: fan-out two, 0.81 bits kept and 1.19 made heat a firing, settling at 0.52 e-folds a tick"
+   ],
+   "status": "tower",
+   "tweak": "the map's counterpart is GATE_WIRES_OUT: a doubling needs four wires out or copies (BOT-121)"
+  },
+  {
+   "name": "BITS_KEPT",
+   "value": 0.81,
+   "unit": "bits",
+   "meaning": "bits a NOR firing keeps readable; the other 1.19 of two go to heat",
+   "role": "counted",
+   "from": "tower run 613",
+   "follows_from": [],
+   "follows_rule": "matches the entropy of a NOR's answer on fair inputs, H(1/4) = 0.811 (the register's check, not the tower's words)",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "BOT-181: Growth by counting: fan-out two, 0.81 bits kept and 1.19 made heat a firing, settling at 0.52 e-folds a tick"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "T_PER_MARK",
+   "value": [
+    24,
+    72,
+    300,
+    4560
+   ],
+   "unit": "ticks",
+   "meaning": "ticks a mark takes; sets how far Born bends (about 1/T); not tied down, these are candidates",
+   "role": "put in by hand",
+   "from": "tower runs 936-940, 557-558, 932",
+   "follows_from": [
+    "DAY",
+    "FORGETTING_TICKS"
+   ],
+   "follows_rule": "24 the day; 72 three days; about 300 marks slower than forgetting; about 4,560 a day with a box on every storey",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "QUA-112: In whole ticks ties are thrown away: Born bends by about one over the ticks a mark takes"
+   ],
+   "status": "tower",
+   "tweak": "each candidate gives a different size of departure; the tower ties none down"
+  },
+  {
+   "name": "FORGETTING_TICKS",
+   "value": 300,
+   "unit": "ticks",
+   "meaning": "about 300 ticks: how long a mark must outlast forgetting in E8",
+   "role": "came out of a run",
+   "from": "tower runs 557-558",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "QUA-112: In whole ticks ties are thrown away: Born bends by about one over the ticks a mark takes"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "FLOW_POWER",
+   "value": "-1/2",
+   "unit": "a power",
+   "meaning": "the inward flow of the background angle goes as x to this power, √(2M/x)",
+   "role": "put in by hand",
+   "from": "tower run 782 (the river model, textbook)",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "walkers counting its light fall as Newton within about 1% (782)",
+   "used_by": [
+    "EIN-110: A clock that counts light on a random background; falling as Newton from a flow put in; heat only where two meet"
+   ],
+   "status": "tower",
+   "tweak": "other powers: the fall would not match Newton; the tower says the profile is put in by hand"
+  },
+  {
+   "name": "K_PRODUCT_RULE",
+   "value": true,
+   "unit": "a rule (true or false)",
+   "meaning": "a change of motion multiplies one light stream by k and the other by 1/k",
+   "role": "put in by hand",
+   "from": "tower run 778 (Bondi, textbook)",
+   "follows_from": [],
+   "varied": "adding and subtracting instead gives 1 - v², not √(1 - v²) (778)",
+   "measured": "",
+   "used_by": [
+    "EIN-109: The slowing of a moving clock comes from counting the background's two light streams, not from NOR rings"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "WILSON_COEFF",
+   "value": 1,
+   "unit": "a number",
+   "meaning": "the weight of the latch-disagreement term that makes the doubler heavy",
+   "role": "counted",
+   "from": "tower run 602",
+   "follows_from": [
+    "NET_NEIGHBOURS"
+   ],
+   "follows_rule": "'a Wilson term with coefficient one, no new number': d(k) = (1 - cx cy cz)/2 over the eight neighbours",
+   "varied": "yes: run 1282 over every r (threshold)",
+   "measured": "on the slab rule (put in) one is the least value that keeps the doubler off every slab with m0 > 0; any value >= 1 does; with one the doubler binds for no m0; the particle binds for 0 < m0 < 2 (Lean, Mixed/Particles/HandedSlab.threshold, physical_binds)",
+   "used_by": [
+    "MAT-108: A latch-disagreement count is a Wilson term of coefficient one, and patches the doubling",
+    "MAT-122",
+    "MAT-123"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "LAZY_STEP",
+   "value": [
+    "1/4",
+    "1/2",
+    "1/4"
+   ],
+   "unit": "shares",
+   "meaning": "the lazy walk on each axis: forward, stay, back",
+   "role": "put in by hand",
+   "from": "tower runs 942, 950",
+   "follows_from": [],
+   "follows_rule": "'nothing forces a move'",
+   "varied": "no",
+   "measured": "",
+   "used_by": [],
+   "status": "tower",
+   "tweak": "the map redid the walk in its own way (the statics and einstein ropes)"
+  },
+  {
+   "name": "BIT_PER_SQUARE",
+   "value": 1,
+   "unit": "bits",
+   "meaning": "one bit for each flat square of horizon (the tower's scale)",
+   "role": "put in by hand",
+   "from": "tower runs 190, 346, 594",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "STA-067",
+    "WAL-037",
+    "MAT-103: The crystal table: every whole number should form by itself"
+   ],
+   "status": "tower",
+   "tweak": "withdrawn on the map (STA-067, WAL-037); the map's scale is WAL-058"
+  },
+  {
+   "name": "STRANDS",
+   "value": 3,
+   "unit": "a count",
+   "meaning": "strands in a baryon (the triple helix)",
+   "role": "put in by hand",
+   "from": "tower run 82",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "one strand alone holds log2 3 = 1.58 bits",
+   "used_by": [
+    "MAT-110: The triple helix: colour as three strands 120 degrees apart, one trit a strand",
+    "MAT-111: Confinement as bookkeeping: no cut that makes heat from nothing"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "NODE_INPUTS",
+   "value": 3,
+   "unit": "wires",
+   "meaning": "the 137 chain's axiom: a node has three inputs",
+   "role": "put in by hand",
+   "from": "tower runs 309-326",
+   "follows_from": [],
+   "varied": "a fourth input adding turns would break the 137 (the tower's prediction 10)",
+   "measured": "",
+   "used_by": [
+    "MAT-114: Pointer: the chain for the fine-structure number on the E3 to E4 slab"
+   ],
+   "status": "tower",
+   "tweak": "the map has a different three: three wires out of a lossless NOR (WIRES_OUT_LOSSLESS_NOR)"
+  },
+  {
+   "name": "TURNS_PER_SPLIT",
+   "value": 8,
+   "unit": "turns",
+   "meaning": "turns per split in the 137 chain",
+   "role": "counted",
+   "from": "tower runs 309-326",
+   "follows_from": [
+    "NODE_INPUTS"
+   ],
+   "rule": "pow(2, NODE_INPUTS)",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-114: Pointer: the chain for the fine-structure number on the E3 to E4 slab"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "CELL_FACTOR",
+   "value": 4,
+   "unit": "a number",
+   "meaning": "the geometric factor in the cascade (4 m_e)",
+   "role": "from measured values",
+   "from": "tower runs 586-588, 594",
+   "follows_from": [],
+   "varied": "each doubling moves the result by 0.75 (587); other sums miss (588)",
+   "measured": "",
+   "used_by": [
+    "MAT-114: Pointer: the chain for the fine-structure number on the E3 to E4 slab"
+   ],
+   "status": "tower",
+   "tweak": "the map does not use it"
+  },
+  {
+   "name": "STOREY_WEIGHT_POWER",
+   "value": 3,
+   "unit": "a power",
+   "meaning": "storeys weighted 1/n³ in the climb (summing to ζ(3)), picked after seeing the number",
+   "role": "from measured values",
+   "from": "tower runs 588-592",
+   "follows_from": [],
+   "varied": "1/n, 1/n², halving and a Pauli count tried and miss (590-592)",
+   "measured": "",
+   "used_by": [
+    "MAT-114: Pointer: the chain for the fine-structure number on the E3 to E4 slab"
+   ],
+   "status": "tower",
+   "tweak": "the map does not use it"
+  },
+  {
+   "name": "HIERARCHY",
+   "value": 1e-22,
+   "unit": "a ratio",
+   "meaning": "the electron mass in cells, borrowed in the 137 chain and the scale table",
+   "role": "from measured values",
+   "from": "tower runs 297-305, 594",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-114: Pointer: the chain for the fine-structure number on the E3 to E4 slab",
+    "MAT-118: Pointer: scales as exponentials across storeys"
+   ],
+   "status": "tower",
+   "tweak": "the map does not use it"
+  },
+  {
+   "name": "LADDER_DEPTH",
+   "value": 202,
+   "unit": "halvings",
+   "meaning": "halvings from the age of the world down to a tick, the log of a measured age",
+   "role": "from measured values",
+   "from": "tower runs 945-946",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "BOT-118",
+    "MAT-116: Pointer: the ladder of about 202 levels from the age of the world"
+   ],
+   "status": "tower",
+   "tweak": "the map does not use it; we read it as about 2^202 ticks (BOT-118)"
+  },
+  {
+   "name": "GROWTH_DRIVE_GEV",
+   "value": 2400000000000000.0,
+   "unit": "GeV",
+   "meaning": "the energy that drives growth in the tower's story of the start",
+   "role": "from measured values",
+   "from": "tower run 615",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-117: Pointer: when each storey switches off, and the first neutrinos"
+   ],
+   "status": "tower",
+   "tweak": "the map does not use it"
+  },
+  {
+   "name": "NEUTRINO_MASSES_MEV",
+   "value": [
+    0.36,
+    8.6,
+    50
+   ],
+   "unit": "meV",
+   "meaning": "neutrino masses used in the tower's story of the first neutrinos",
+   "role": "from measured values",
+   "from": "tower run 616",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-117: Pointer: when each storey switches off, and the first neutrinos"
+   ],
+   "status": "tower",
+   "tweak": "the map does not use it"
+  },
+  {
+   "name": "LINES_A_PLACE",
+   "value": 4,
+   "unit": "lines",
+   "meaning": "four lines (links) a place; the tick is events of two",
+   "role": "put in by hand",
+   "from": "BOT-048 (adopted 25 Nov)",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "BOT-048",
+    "BOT-086"
+   ],
+   "status": "map",
+   "tweak": "adopted, not derived; five would bring BOT-078's five lines, where amounts equal meetings"
+  },
+  {
+   "name": "LINKS_A_PLACE",
+   "value": 8,
+   "unit": "links",
+   "meaning": "the four lines forward and backward: two fours joined by one event of two",
+   "role": "put in by hand",
+   "from": "BOT-086 (adopted 25 Nov)",
+   "follows_from": [
+    "LINES_A_PLACE"
+   ],
+   "follows_rule": "each line forward and backward",
+   "rule": "2 * LINES_A_PLACE",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "BOT-086",
+    "MAT-048"
+   ],
+   "status": "map",
+   "tweak": "",
+   "used_in_files": [
+    "lean:TopDown/Rule/FourLinks.tick8_is_rule",
+    "lean:TopDown/Rule/Bottom.corners_are_two_fours"
+   ]
+  },
+  {
+   "name": "NET_NEIGHBOURS",
+   "value": 8,
+   "unit": "links",
+   "meaning": "neighbours of a place on the body-centred net we calculate on (also the tower's walk)",
+   "role": "put in by hand",
+   "from": "STA-003, BOT-052 (the net, housekeeping)",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "STA-003",
+    "BOT-052",
+    "MAT-106: The tower's own walk doubles handed particles (Nielsen-Ninomiya)",
+    "MAT-108: A latch-disagreement count is a Wilson term of coefficient one, and patches the doubling",
+    "MAT-119",
+    "MAT-123"
+   ],
+   "status": "map",
+   "tweak": "belongs to the net, not the model; results should hold for any net"
+  },
+  {
+   "name": "BOUNCE_N",
+   "value": "free",
+   "unit": "ticks",
+   "meaning": "a body bounces once every n ticks; n is free for each body",
+   "role": "put in by hand",
+   "from": "BOD-005 (adopted), BOD-012 (put in, a debt)",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "BOD-005",
+    "BOD-012"
+   ],
+   "status": "map",
+   "tweak": "a parameter for each body, not one number",
+   "used_in_files": [
+    "lean:TopDown/Body/TurnFromBounce.bounce"
+   ]
+  },
+  {
+   "name": "MATTER_K",
+   "value": "free",
+   "unit": "a share (0 to 1)",
+   "meaning": "matter's chance k of marking an arriving tick; free for each cell",
+   "role": "put in by hand",
+   "from": "STA-004 (put in)",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "STA-004"
+   ],
+   "status": "map",
+   "tweak": "a parameter for each cell; read as a ratio of sizes (share_is_scale)",
+   "used_in_files": [
+    "lean:TopDown/Horizon/Membrane.share_is_scale"
+   ]
+  },
+  {
+   "name": "WALL_K",
+   "value": 1,
+   "unit": "a share",
+   "meaning": "a wall writes every tick",
+   "role": "put in by hand",
+   "from": "PREMISES.md (put in)",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "STA-004"
+   ],
+   "status": "map",
+   "tweak": ""
+  },
+  {
+   "name": "TABLES_A_CELL",
+   "value": 2,
+   "unit": "tables",
+   "meaning": "two tables a cell (charge)",
+   "role": "put in by hand",
+   "from": "MAT-001 (adopted)",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-001"
+   ],
+   "status": "map",
+   "tweak": ""
+  },
+  {
+   "name": "CHI_MATTER",
+   "value": 5,
+   "unit": "χ",
+   "meaning": "a cell of matter holds five χ",
+   "role": "put in by hand",
+   "from": "MAT-049 (put in from the tower's five-ring hub)",
+   "follows_from": [
+    "LINES_EQUAL_MEETINGS"
+   ],
+   "follows_rule": "suggested by, not derived from: five is the last number of lines with every meeting free (BOT-078, run 1193); that matter needs all five is not shown",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-049",
+    "MAT-048",
+    "MAT-055",
+    "MAT-092: The scale 5/6 behind the 5/3 is not counted; the ring ladder"
+   ],
+   "status": "map",
+   "tweak": "4 gives 8 kinds, 6 gives 32 (KINDS); the charges of one generation need five"
+  },
+  {
+   "name": "LINES_EQUAL_MEETINGS",
+   "value": 5,
+   "unit": "lines",
+   "meaning": "n lines carry 2n amounts and n(n-1)/2 meetings; equal only at five",
+   "role": "proven",
+   "from": "BOT-078 (Lean)",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "BOT-078"
+   ],
+   "status": "map",
+   "tweak": "a theorem, not a setting",
+   "used_in_files": [
+    "lean:TopDown/Chi/ChiAsLines.amounts_equal_meetings_iff",
+    "run:1194"
+   ]
+  },
+  {
+   "name": "ALIKE_OF_FIVE",
+   "value": 3,
+   "unit": "χ",
+   "meaning": "three of the five are alike, two apart",
+   "role": "put in by hand",
+   "from": "MAT-050 (put in from the tower)",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-050",
+    "MAT-055",
+    "MAT-092: The scale 5/6 behind the 5/3 is not counted; the ring ladder"
+   ],
+   "status": "map",
+   "tweak": "the thirds of charge come from this three (MAT-055)"
+  },
+  {
+   "name": "APART_OF_FIVE",
+   "value": 2,
+   "unit": "χ",
+   "meaning": "the two of the five that stand apart",
+   "role": "counted",
+   "from": "MAT-050",
+   "follows_from": [
+    "CHI_MATTER",
+    "ALIKE_OF_FIVE"
+   ],
+   "rule": "CHI_MATTER - ALIKE_OF_FIVE",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-050"
+   ],
+   "status": "map",
+   "tweak": ""
+  },
+  {
+   "name": "KINDS",
+   "value": 16,
+   "unit": "kinds",
+   "meaning": "kinds of matter: even choices among the five",
+   "role": "proven",
+   "from": "MAT-048 (Lean even_of_five), given MAT-051 (put in)",
+   "follows_from": [
+    "CHI_MATTER"
+   ],
+   "follows_rule": "even subsets of five are two to the four",
+   "rule": "pow(2, CHI_MATTER - 1)",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-051",
+    "MAT-048",
+    "MAT-094: The piano: eight keys are four, and 256 chords render exactly 16 particles"
+   ],
+   "status": "map",
+   "tweak": "",
+   "used_in_files": [
+    "lean:TopDown/Matter/HubCount.even_of_five"
+   ]
+  },
+  {
+   "name": "CHARGE_UNIT",
+   "value": 1,
+   "unit": "a unit of charge",
+   "meaning": "one unit of charge",
+   "role": "put in by hand",
+   "from": "MAT-053 (put in)",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-053"
+   ],
+   "status": "map",
+   "tweak": ""
+  },
+  {
+   "name": "COLOUR_CHARGE_STEP",
+   "value": "-1/3",
+   "unit": "a unit of charge",
+   "meaning": "the charge on each of the three alike χ",
+   "role": "proven",
+   "from": "MAT-055 (Lean), given the put-in inputs",
+   "follows_from": [
+    "CHARGE_UNIT",
+    "ALIKE_OF_FIVE"
+   ],
+   "follows_rule": "the charges add to nothing over the five, alike on the three: the thirds come from three being alike",
+   "rule": "-CHARGE_UNIT / ALIKE_OF_FIVE",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-055",
+    "MAT-095: The box without physics: swapping only opposite slots keeps charge exactly"
+   ],
+   "status": "map",
+   "tweak": "",
+   "used_in_files": [
+    "lean:TopDown/Matter/MatterNumbers.electric_unique"
+   ]
+  },
+  {
+   "name": "HYPERCHARGE_RATIO",
+   "value": "5/3",
+   "unit": "a ratio",
+   "meaning": "the tower's 5/3: squares of the charge between three and two over squares within the two",
+   "role": "proven",
+   "from": "MAT-056 (Lean)",
+   "follows_from": [
+    "CHI_MATTER",
+    "ALIKE_OF_FIVE"
+   ],
+   "follows_rule": "from the charges of the five (MAT-055); not a free number",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-056",
+    "MAT-092: The scale 5/6 behind the 5/3 is not counted; the ring ladder",
+    "MAT-103: The crystal table: every whole number should form by itself"
+   ],
+   "status": "map",
+   "tweak": "",
+   "used_in_files": [
+    "lean:TopDown/Matter/MatterNumbers.five_thirds"
+   ]
+  },
+  {
+   "name": "WEINBERG_UNIFIED",
+   "value": "3/8",
+   "unit": "a share",
+   "meaning": "the mixing of light where all five are alike (textbook 3/8)",
+   "role": "proven",
+   "from": "MAT-056 (Lean); the tower's box trace gives the same (884-887)",
+   "follows_from": [
+    "HYPERCHARGE_RATIO"
+   ],
+   "follows_rule": "one over one plus the 5/3",
+   "rule": "1 / (1 + HYPERCHARGE_RATIO)",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "MAT-056",
+    "MAT-093: The weak flip as a three-input reversible gate; the four operations not found in the carriers",
+    "MAT-103: The crystal table: every whole number should form by itself"
+   ],
+   "status": "map",
+   "tweak": "",
+   "used_in_files": [
+    "lean:TopDown/Matter/MatterNumbers.three_eighths"
+   ]
+  },
+  {
+   "name": "WIRES_OUT_LOSSLESS_NOR",
+   "value": 3,
+   "unit": "wires",
+   "meaning": "a NOR that loses nothing needs a third wire: no two-wire gate does it",
+   "role": "proven",
+   "from": "WAL-143 (Lean)",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "WAL-143"
+   ],
+   "status": "map",
+   "tweak": "a theorem, not a setting",
+   "used_in_files": [
+    "lean:TopDown/Horizon/GateHeat.keep_lossless_iff",
+    "lean:TopDown/Horizon/GateHeat.one_bit_keep_fails"
+   ]
+  },
+  {
+   "name": "GATE_WIRES_OUT",
+   "value": 3,
+   "unit": "wires",
+   "meaning": "wires out of each gate in the growing gate graph: one of four choices that set its growth",
+   "role": "put in by hand",
+   "from": "BOT-121 (run 1257)",
+   "follows_from": [
+    "WIRES_OUT_LOSSLESS_NOR"
+   ],
+   "follows_rule": "at least the three a lossless NOR needs",
+   "varied": "yes: 3 out gives at most half again a layer, 4 out exactly double (BOT-121)",
+   "measured": "",
+   "used_by": [
+    "BOT-121",
+    "BOT-118",
+    "BOT-181: Growth by counting: fan-out two, 0.81 bits kept and 1.19 made heat a firing, settling at 0.52 e-folds a tick"
+   ],
+   "status": "map",
+   "tweak": "4 gives the doubling we pictured (BOT-118) and the tower's fan-out two",
+   "used_in_files": [
+    "run:1257"
+   ]
+  },
+  {
+   "name": "LAYER_GROWTH_MAX",
+   "value": "3/2",
+   "unit": "a ratio",
+   "meaning": "the most a layer of the gate graph can grow",
+   "role": "came out of a run",
+   "from": "BOT-121 (counted, run 1257)",
+   "follows_from": [
+    "GATE_WIRES_OUT"
+   ],
+   "follows_rule": "wires out over the two wires in",
+   "rule": "GATE_WIRES_OUT / 2",
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "BOT-121",
+    "BOT-181: Growth by counting: fan-out two, 0.81 bits kept and 1.19 made heat a firing, settling at 0.52 e-folds a tick"
+   ],
+   "status": "map",
+   "tweak": "",
+   "used_in_files": [
+    "run:1257"
+   ]
+  },
+  {
+   "name": "SWELL_H",
+   "value": "free",
+   "unit": "a share a tick",
+   "meaning": "in a swelling world each tick is marked with chance h",
+   "role": "put in by hand",
+   "from": "WAL-116 (put in, not adopted)",
+   "follows_from": [],
+   "varied": "no",
+   "measured": "",
+   "used_by": [
+    "WAL-116",
+    "WAL-062",
+    "COS-001"
+   ],
+   "status": "map",
+   "tweak": "'h must be something obvious' (decisions of 25 Nov); COS-001 asks if it is P1's growing count"
+  },
+  {
+   "name": "RING_WIRING",
+   "value": "W1",
+   "unit": "a choice of wiring",
+   "meaning": "how a ring's gates read each other: each gate is the NOT of the one before (a one-input NOR, NOR(x_{i-1}, x_{i-1})); other wirings W2 both neighbours, W3 predecessor and itself, W4 two predecessors",
+   "role": "put in by hand",
+   "status": "tower",
+   "from": "We, 12 Nov (TopDown/Floor/NandLoop.lean, runs 679-680 recalled); supported by the tower's tick shares of runs 692-693, which are exactly W1's (run 1265, second read)",
+   "follows_from": [],
+   "follows_rule": "",
+   "varied": "yes: W1 to W4 for rings of 1 to 16 (run 1265): only W1 gives 6, 8, 24 and 70%; W2 rings of three settle; W3 no ring settles; W4 settles exactly when 3 divides the ring",
+   "measured": "",
+   "used_by": [
+    "BOT-190",
+    "BOT-191",
+    "BOT-192",
+    "BOT-193",
+    "BOT-198",
+    "BOT-164: A ring of three NORs is a rotor: six states, a sixth of a turn a tick",
+    "BOT-169: The floor's clock of 6 and the roof's of 8, side by side, tick a day of 24",
+    "BOT-066: The NAND valve keeps the colour clock, the NOR kills it (a result about bit networks alone)",
+    "BOT-223"
+   ],
+   "tweak": "W2 makes the ring of three settle (no floor clock); W3 doubles the even roof's clock to 2N; every clock number rests on this",
+   "used_in_files": [
+    "lean:TopDown/Floor/RingClocks.ringStep_iterate",
+    "lean:TopDown/Floor/RingClocks.oneBit_period",
+    "lean:TopDown/Floor/RingClocks.day_share_three_eight",
+    "run:1265",
+    "lean:TopDown/Floor/RingLinks.entry_lap",
+    "run:1266"
+   ]
+  },
+  {
+   "name": "LINK_ENTRY",
+   "value": "NOR second input",
+   "unit": "a choice of gate",
+   "meaning": "how a link from one ring enters a gate of another: as the second input of that gate's NOR, so the gate becomes NOR(own predecessor, link), which can only write zeros",
+   "role": "put in by hand",
+   "status": "tower",
+   "from": "We, 12 Nov (TopDown/Floor/NandLoop.lean: b0 = NOR(b4, a2)); used for every link in run 1265",
+   "follows_from": [],
+   "follows_rule": "",
+   "varied": "yes (run 1266): erase (NOR spare input), NAND, OR and XOR entries, a valve into a latch, chains of 0 to 8, up, down, both, rings 3 and 8. Erase, NAND and OR are one machine: a NAND or OR entry is an erase entry with the target's ones and zeros swapped (TopDown/Floor/RingLinks.nand_entry_is_erase, or_entry_is_erase), so their one-way counts are identical. Any two-input entry acts on the passing bit alone: keep, clear, set or flip (TopDown/Floor/RingLinks.entry_lap).",
+   "measured": "run 1265: with this entry a plain wire or NOT chain keeps the day of rings 3 and 8 in 0 starts; an even ring fed this way only loses ones (TopDown/Floor/RingClocks.fed_lap) run 1266: one-way, every entry kind, roof of 8 as target: phase moved with pattern kept in 0 starts; erase, NAND, OR: day 0 in every case; XOR: day 0, roof runs 48 or 16; NAND valve: day 5696, 4440, 17560 (up, down, both) with the latch silent on every day cycle.",
+   "used_by": [
+    "BOT-194",
+    "BOT-195",
+    "BOT-196",
+    "BOT-170: Strong bridges between the two clocks kill the day of 24; weak or one-way links keep it",
+    "BOT-172: Only a one-way link from floor up to roof keeps the day: the neutrino as an arrow",
+    "BOT-223"
+   ],
+   "tweak": "none left among two-input entries: a write entry is the same machine as the erase entry; a flip entry keeps every bit and sets nothing; a valve into a latch keeps the day only by falling silent. A link that passes a phase without content does not exist in this machine (every gate fires every tick, no ring can wait); a different machine would be the tweak.",
+   "used_in_files": [
+    "lean:TopDown/Floor/RingClocks.fed_lap",
+    "run:1265",
+    "lean:TopDown/Floor/RingLinks.entry_lap",
+    "lean:TopDown/Floor/RingLinks.nand_entry_is_erase",
+    "lean:TopDown/Floor/RingLinks.or_entry_is_erase",
+    "run:1266"
+   ]
+  },
+  {
+   "name": "E8_ARMS",
+   "value": [
+    1,
+    2,
+    4
+   ],
+   "unit": "nodes per arm of the branch node",
+   "meaning": "arms of E8's diagram at node 4; closed into loops of arm + 1 they give the storey drawings (latch, triangle, pentagon)",
+   "role": "textbook",
+   "from": "E8's Dynkin diagram; tower runs 650-652, 662-669 (arm rule identified in the second read of run 1267)",
+   "follows_from": [
+    "E8_RANK"
+   ],
+   "varied": "yes: all three-arm trees on eight nodes (second read)",
+   "measured": "run 1268 (Lean TopDown/Floor/ArmLoops): arms read from Mathlib's E8 diagram; under the arm rule with own copies, the triangle driving and listening, E8 is the smallest one-branch tree with thirds, the only one on eight nodes and the only finite-type one (proven arithmetic); E10, (2,2,4) and others tick in thirds too; under shared hub, talk back, other drivers or the diagram as a NOR net this fails (second read)",
+   "used_by": [
+    "BOT-154",
+    "BOT-163",
+    "BOT-165"
+   ],
+   "status": "map",
+   "tweak": "arms 1, 2, 3 (E7): the square freezes when the triangle ticks, quarters only on 000/111; 1, 1, 5 (D8): no triangle; 1, 2, 6 (E10): thirds again but a reader of several gates sees the repeat; any arm a with gcd(a + 1, 6) = 1 beside an arm of 2 gives thirds",
+   "used_in_files": [
+    "TopDown/Floor/ArmLoops.lean",
+    "sims/run1268"
+   ]
+  },
+  {
+   "name": "LISTEN_WIRING",
+   "value": "triangle drives, nothing writes back",
+   "unit": "a wiring",
+   "meaning": "how the added loops are joined to the colour triangle in the storey drawings (runs 665-669) Exactly: the triangle drives; each other loop's first gate is NOR(own last, triangle gate); nothing writes back",
+   "role": "put in by hand",
+   "from": "tower runs 665-669, 679-680 (NandLoop: b0 = NOR(b4, a2))",
+   "follows_from": [],
+   "varied": "yes: talk back kills the thirds at E8; full talk back through a shared hub gives no thirds anywhere",
+   "measured": "run 1268: reproduces the listen column E5 to the closing node with each loop its own copy of the branch node (E7 quarters only on 000/111); with one shared hub gate every tree with an arm of 1 and an arm of 2 ticks in thirds; NandLoop's pentagon and the hub of run 794 are this wiring, NandLoop's latch is not",
+   "used_by": [
+    "BOT-163",
+    "BOT-166"
+   ],
+   "status": "tower",
+   "tweak": "talk back: no thirds at E8",
+   "used_in_files": [
+    "TopDown/Floor/ArmLoops.lean",
+    "sims/run1268"
+   ]
+  },
+  {
+   "name": "ARM_LOOP_RULE",
+   "value": "arm plus one, each loop its own copy of the branch node",
+   "unit": "a wiring",
+   "meaning": "how a diagram becomes a gate net in the tower's storey drawings: each arm of the branch node closed through its own copy of the branch node into a ring of arm + 1 NOT gates; the triangle drives, the others listen",
+   "role": "put in by hand",
+   "status": "tower",
+   "from": "tower runs 662-669 (storey drawings), read in the second read of run 1267; run 1268",
+   "varied": "yes: shared hub gate, a hub that hears every arm, talk back, other drivers, flip entry, the diagram as a NOR net (second read of run 1268)",
+   "measured": "run 1268: reproduces the drawings E5 to the closing node; it is the only one of nine wirings tried under which E8 is alone and smallest with thirds",
+   "tweak": "shared hub: D5, E6, E7 tick in thirds; hub hears all or diagram as NOR net: no thirds anywhere up to 9 nodes"
+  },
+  {
+   "name": "HUB_TAP_FORM",
+   "value": "AND of clock gate and memory gate",
+   "unit": "a gate form",
+   "role": "put in by hand",
+   "meaning": "how a memory three picks a clock gate onto the bus; the AND with the clock inverted gives the same counts, the literal NOR of clock and memory gate changes them (nine at every odd hub, or one)",
+   "from": "run 1269 (one of three tap forms tried, of ten two-input gates)",
+   "used_by": [
+    "BOT-160",
+    "BOT-214"
+   ],
+   "status": "tower",
+   "follows_from": []
+  },
+  {
+   "name": "BOX_MIXER",
+   "value": "H on every slot",
+   "unit": "a gate",
+   "role": "put in by hand",
+   "meaning": "the mixer of the eight-slot box that gives the sixteen renders, the odds and the three-round refocus; the two count-keeping mixers do not give sixteen literal renders",
+   "from": "tower runs 833-845; picked in run 1269 among three mixers because it gives the tower numbers",
+   "used_by": [
+    "MAT-094",
+    "WAL-154",
+    "MAT-097"
+   ],
+   "status": "tower",
+   "follows_from": []
+  },
+  {
+   "name": "BOX_ROUND_TICKS",
+   "value": 2,
+   "unit": "ticks",
+   "role": "put in by hand",
+   "meaning": "ticks in one round of the box: one for the chord, one for the latch; turns the layer's six-tick refocus into three rounds",
+   "from": "tower run 838; run 1269 (one or three ticks a round remove or move the three)",
+   "used_by": [
+    "WAL-154",
+    "MAT-097"
+   ],
+   "status": "tower",
+   "follows_from": []
+  },
+  {
+   "name": "SLAB_MASS",
+   "value": "free",
+   "unit": "a number",
+   "meaning": "the size m0 of the mass across storeys that changes sign at the slab The tower used 0.1, 0.5, 0.9, 1, 1.5.",
+   "role": "put in by hand",
+   "from": "tower runs 601, 602",
+   "follows_from": [],
+   "varied": "yes: runs 601, 602 and 1282 (49 values)",
+   "measured": "the particle binds exactly for 0 < m0 < 2 (Lean, Mixed/Particles/HandedSlab.physical_binds)",
+   "used_by": [
+    "MAT-107",
+    "MAT-108",
+    "MAT-122"
+   ],
+   "status": "tower",
+   "tweak": "the bound range is proven for every value"
+  },
+  {
+   "name": "DOUBLER_SHIFT",
+   "value": 1,
+   "unit": "a number",
+   "meaning": "the shift W the body-centred walk's one doubler feels on the slab",
+   "role": "counted",
+   "from": "tower run 602; run 1282",
+   "follows_from": [
+    "WILSON_COEFF"
+   ],
+   "follows_rule": "W = 2 r d with d = 1/2 at the doubler, so W = r",
+   "rule": "WILSON_COEFF",
+   "varied": "yes: run 1282 over r",
+   "measured": "binds for no m0 when W >= 1 (Lean, threshold)",
+   "used_by": [
+    "MAT-108",
+    "MAT-122",
+    "MAT-123"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "SCHEDULE_THIRDS",
+   "value": "3",
+   "unit": "ticks per round",
+   "meaning": "the hub reads loop order[t mod 3]; t is a counter in the state, started at 0",
+   "role": "put in by hand",
+   "from": "put in by run 651",
+   "follows_from": [],
+   "used_by": [
+    "BOT-165"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "TIE_RULE",
+   "value": "thrown away (the NOR loop)",
+   "unit": "a setting",
+   "meaning": "what happens when two clocks fire on one tick",
+   "role": "put in by hand",
+   "from": "the wiring of run 937's loop",
+   "follows_from": [],
+   "used_by": [
+    "QUA-112"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "E8_CLOCK_RING",
+   "value": 6,
+   "unit": "gates",
+   "meaning": "the ring of six NORs (third gate also reads the first) beside the octagon in runs 754 to 761; its clock sets the 24 of the three-pulse cycles",
+   "role": "put in by hand",
+   "from": "put in (tower run 754)",
+   "follows_from": [],
+   "used_by": [
+    "BOT-174",
+    "BOT-175"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "HUB_RETURN_NODE",
+   "value": 3,
+   "unit": "octagon gate index",
+   "meaning": "which roof gate the return wire reads into the hub",
+   "role": "put in by hand",
+   "from": "put in (tower run 752)",
+   "follows_from": [],
+   "used_by": [
+    "BOT-173",
+    "BOT-174",
+    "BOT-175"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "BRIDGE_LENGTH_HUB",
+   "value": 4,
+   "unit": "gates",
+   "meaning": "NOT gates in the hub-to-roof bridge of runs 752 to 758; its parity decides whether the day survives",
+   "role": "put in by hand",
+   "from": "put in (tower run 752)",
+   "follows_from": [],
+   "used_by": [
+    "BOT-173",
+    "BOT-174",
+    "BOT-177"
+   ],
+   "status": "tower",
+   "tweak": ""
+  },
+  {
+   "name": "PACKET_TOTAL_SQUARES",
+   "value": 1,
+   "unit": "squares",
+   "meaning": "the unit a packet's squares are normalised to; the carry rule's whole marks depend on it",
+   "role": "put in by hand",
+   "from": "chosen by runs 1286 and 1317",
+   "follows_from": [],
+   "used_by": [
+    "WAL-181"
+   ],
+   "status": "tower",
+   "tweak": ""
+  }
+ ]
+}

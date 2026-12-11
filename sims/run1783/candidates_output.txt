@@ -1,0 +1,207 @@
+candidates evaluated: 286 (L 52, R 28, E 55, Q 7, S 144)
+hits (all eight within 2 tolerances): 0
+
+== category L: 52 candidates; best ten by chi^2 (4 fitted numbers: (A, delta) per sector):
+  chi^2    106.65 max|res|   9.57 | 1 + cF, c = i/4 = 0.0000+0.2500j
+      |V| 0.2234 0.0407 0.00616 J +3.48e-05; branches +-+,-++; residuals [ 0.15  0.84 -0.68 -2.68 -0.79 -0.1   9.57  2.46]
+      amounts/mean up [(1+0.25j), (1+0j), (1-0.25j)] down [(1.1+0.2j), (1+0j), (0.9-0.2j)]
+      electron: p = 1 log errors [ 1.799 -0.277]; p from Q (0.880) log errors [-0.865  0.067]
+  chi^2    106.65 max|res|   9.57 | 1 - cF, c = i/4
+      |V| 0.2234 0.0407 0.00616 J -3.48e-05; branches +-+,-++; residuals [ 0.15  0.84 -0.68 -2.68 -0.79 -0.1   9.57  2.46]
+      amounts/mean up [(1-0.25j), (1+0j), (1+0.25j)] down [(1.1-0.2j), (1+0j), (0.9+0.2j)]
+      electron: p = 1 log errors [5.114 1.613]; p from Q (0.880) log errors [4.35  1.705]
+  chi^2    109.07 max|res|   9.71 | 1 + cF, c = e^{i kappa/3} - 1 = -0.0246+0.2204j
+      |V| 0.2243 0.0305 0.00428 J +2.78e-05; branches +++,-++; residuals [ 0.1  -0.62  0.47  2.21 -0.02 -9.71  2.28 -2.02]
+      amounts/mean up [(0.975+0.22j), (1+0j), (1.025-0.22j)] down [(1.067+0.201j), (1+0j), (0.933-0.201j)]
+      electron: p = 1 log errors [-4.688 -0.249]; p from Q (0.940) log errors [ 0.651 -0.074]
+  chi^2    118.54 max|res|   8.88 | 1 - cF, c = i 2/9
+      |V| 0.2243 0.0313 0.00504 J -2.80e-05; branches +-+,+++; residuals [-0.04 -0.2  -0.47  2.17  0.04 -8.88  5.56 -1.94]
+      amounts/mean up [(1-0.222j), (1+0j), (1+0.222j)] down [(1.082-0.186j), (1+0j), (0.918+0.186j)]
+      electron: p = 1 log errors [4.845 1.49 ]; p from Q (0.902) log errors [4.17  1.575]
+  chi^2    118.54 max|res|   8.88 | 1 + cF, c = i 2/9 = 0.0000+0.2222j
+      |V| 0.2243 0.0313 0.00504 J +2.80e-05; branches +-+,+++; residuals [-0.04 -0.2  -0.47  2.17  0.04 -8.88  5.56 -1.94]
+      amounts/mean up [(1+0.222j), (1+0j), (1-0.222j)] down [(1.082+0.186j), (1+0j), (0.918-0.186j)]
+      electron: p = 1 log errors [-0.71  -0.466]; p from Q (0.902) log errors [ 1.131 -0.148]
+  chi^2    126.81 max|res|   9.46 | 1 - cF, c = i sin(2/9)
+      |V| 0.2242 0.0307 0.00503 J -2.86e-05; branches --+,+++; residuals [ 0.01 -0.03 -0.46  2.08 -0.07 -9.46  5.51 -1.51]
+      amounts/mean up [(1-0.22j), (1+0j), (1+0.22j)] down [(1.081-0.185j), (1-0j), (0.919+0.185j)]
+      electron: p = 1 log errors [4.826 1.482]; p from Q (0.903) log errors [4.157 1.566]
+  chi^2    126.81 max|res|   9.46 | 1 + cF, c = i sin(2/9) = 0.0000+0.2204j
+      |V| 0.2242 0.0307 0.00503 J +2.86e-05; branches --+,+++; residuals [ 0.01 -0.03 -0.46  2.08 -0.07 -9.46  5.51 -1.51]
+      amounts/mean up [(1+0.22j), (1+0j), (1-0.22j)] down [(1.081+0.185j), (1+0j), (0.919-0.185j)]
+      electron: p = 1 log errors [-1.073 -0.479]; p from Q (0.903) log errors [ 1.216 -0.163]
+  chi^2    211.20 max|res|  13.30 | 1 + cF, c = i 2pi/30 = 0.0000+0.2094j
+      |V| 0.2243 0.0274 0.00475 J +2.54e-05; branches --+,+++; residuals [  0.1   -0.53  -0.13   0.56  -0.   -13.3    4.37  -3.83]
+      amounts/mean up [(1+0.209j), (1+0j), (1-0.209j)] down [(1.075+0.178j), (1+0j), (0.925-0.178j)]
+      electron: p = 1 log errors [-4.301 -0.562]; p from Q (0.911) log errors [ 1.668 -0.257]
+  chi^2    211.20 max|res|  13.30 | 1 - cF, c = i 2pi/30
+      |V| 0.2243 0.0274 0.00475 J -2.54e-05; branches --+,+++; residuals [  0.1   -0.53  -0.13   0.56  -0.   -13.3    4.37  -3.83]
+      amounts/mean up [(1-0.209j), (1+0j), (1+0.209j)] down [(1.075-0.178j), (1+0j), (0.925+0.178j)]
+      electron: p = 1 log errors [4.708 1.43 ]; p from Q (0.911) log errors [4.074 1.511]
+  chi^2    230.14 max|res|  10.52 | 1 - cF, c = e^{2 pi i/30} - 1
+      |V| 0.2272 0.0351 0.00646 J +4.55e-05; branches +-+,-++; residuals [ 0.55  3.13  0.8   4.02  2.6  -5.   10.52  7.8 ]
+      amounts/mean up [(1.022-0.208j), (1+0j), (0.978+0.208j)] down [(1.087-0.165j), (1+0j), (0.913+0.165j)]
+      electron: p = 1 log errors [4.829 1.333]; p from Q (0.880) log errors [3.979 1.451]
+   distribution of chi^2 in L: min 106.65, median 1634.2
+
+== category R: 28 candidates; best ten by chi^2 (4 fitted numbers: (A, delta) per sector):
+  chi^2    807.03 max|res|  18.33 | (1-rho)/(1 - rho e^(i 2pi/30 F)), rho = 0.500
+      |V| 0.2280 0.0569 0.00955 J -7.70e-05; branches -++,-++; residuals [ 0.04  0.27  0.29  1.32  3.31 11.07 18.32 18.33]
+      amounts/mean up [(0.979+0.199j), (1.042+0j), (0.979-0.199j)] down [(0.875+0.114j), (1.01+0.03j), (1.115-0.144j)]
+      electron: p = 1 log errors [3.785 0.023]; p from Q (1.160) log errors [ 2.295 -0.432]
+  chi^2   1128.33 max|res|  31.32 | (1-rho)/(1 - rho e^(i 2pi/30 F)), rho = 0.333
+      |V| 0.2260 0.0159 0.00614 J -2.13e-05; branches -++,--+; residuals [  0.09   0.62   0.21  -0.64   1.55 -31.32   9.49  -7.34]
+      amounts/mean up [(0.993+0.102j), (1.014+0j), (0.993-0.102j)] down [(0.941+0.075j), (1.008+0.01j), (1.051-0.085j)]
+      electron: p = 1 log errors [ 3.919 -0.706]; p from Q (1.068) log errors [ 3.458 -0.998]
+  chi^2   2280.53 max|res|  38.12 | per return: (1-rho)/(1 - rho e^(i 2pi/30 (frames on))), rho = 0.333
+      |V| 0.2256 0.0409 0.02569 J +3.67e-05; branches --+,+++; residuals [27.11 -8.9   0.    0.    1.11  0.09 38.12  3.5 ]
+      amounts/mean up [(0.993+0.102j), (1.014+0j), (0.993-0.102j)] down [(1+0j), (1+0j), (1+0j)]
+      electron: p = 1 log errors [ 2.817 -0.496]; p from Q (1.016) log errors [ 2.627 -0.555]
+  chi^2   6093.00 max|res|  60.75 | per return: (1-rho)/(1 - rho e^(i 2pi/30 (frames on))), rho = 0.500
+      |V| 0.2223 0.0508 0.07965 J +2.81e-04; branches --+,+++; residuals [ 13.95 -14.11   0.     0.    -1.77   7.32  60.75  44.19]
+      amounts/mean up [(0.979+0.199j), (1.042+0j), (0.979-0.199j)] down [(1+0j), (1+0j), (1+0j)]
+      electron: p = 1 log errors [ 4.011 -1.006]; p from Q (1.043) log errors [ 3.749 -1.223]
+  chi^2   7998.81 max|res|  78.03 | (1 + e^(i 2pi/30 F))/2
+      |V| 0.2294 0.0039 0.00464 J -4.01e-06; branches +++,--+; residuals [ -0.24   1.68   8.39 -11.77   4.47 -78.03   3.91 -40.77]
+      amounts/mean up [(0.996+0.105j), (1.007+0j), (0.996-0.105j)] down [(0.974+0.104j), (1.007+0.002j), (1.019-0.105j)]
+      electron: p = 1 log errors [ 3.927 -1.101]; p from Q (1.026) log errors [ 3.765 -1.237]
+  chi^2   9204.00 max|res|  66.11 | per return: (1-rho)/(1 - rho e^(i kappa=2/3 (frames on))), rho = 0.333
+      |V| 0.2325 0.1090 0.06927 J +8.40e-04; branches -++,+++; residuals [ 2.03 18.61  0.   -0.    7.17 32.75 57.96 66.11]
+      amounts/mean up [(0.939+0.262j), (1.121+0j), (0.939-0.262j)] down [(1-0j), (1-0j), (1-0j)]
+      electron: p = 1 log errors [ 4.347 -0.427]; p from Q (1.149) log errors [ 3.474 -1.009]
+  chi^2  13022.22 max|res|  85.02 | mean over one ring of e^(-+i kappa=2/3 n), sign +1
+      |V| 0.2161 0.1145 0.10628 J -2.16e-03; branches +++,--+; residuals [ 0.3  -1.86  5.65 -9.73 -7.42 34.4  66.52 85.02]
+      amounts/mean up [(0.977-0.284j), (1.034+0.006j), (0.988+0.277j)] down [(0.986+0.053j), (1.013+0.006j), (1-0.059j)]
+      electron: p = 1 log errors [3.063 1.062]; p from Q (1.069) log errors [4.822 2.126]
+  chi^2  13022.22 max|res|  85.02 | mean over one ring of e^(-+i kappa=2/3 n), sign -1
+      |V| 0.2161 0.1145 0.10628 J +2.16e-03; branches +++,--+; residuals [ 0.3  -1.86  5.65 -9.73 -7.42 34.4  66.52 85.02]
+      amounts/mean up [(0.977+0.284j), (1.034-0.006j), (0.988-0.277j)] down [(0.986-0.053j), (1.013-0.006j), (1+0.059j)]
+      electron: p = 1 log errors [ 3.733 -1.095]; p from Q (1.069) log errors [1.786 0.626]
+  chi^2  13275.86 max|res|  83.14 | per return: (1-rho)/(1 - rho e^(i 2pi/30 (frames on))), rho = 0.667
+      |V| 0.2330 0.1474 0.09889 J +1.97e-03; branches -++,+++; residuals [ 1.79 15.31 -0.   -0.    7.61 42.81 65.08 83.14]
+      amounts/mean up [(0.935+0.372j), (1.13+0j), (0.935-0.372j)] down [(1-0j), (1-0j), (1-0j)]
+      electron: p = 1 log errors [3.398 0.006]; p from Q (1.123) log errors [ 1.995 -0.34 ]
+  chi^2  15296.91 max|res| 110.86 | (1-rho)/(1 - rho e^(i 2pi/30 F)), rho = 0.667
+      |V| 0.2182 0.1894 0.97580 J +3.07e-05; branches -++,-++; residuals [ 2.0300e+00  1.8640e+01  5.5000e-01  2.6200e+00 -5.4900e+00  5.1170e+01
+  1.1086e+02 -9.0000e-02]
+      amounts/mean up [(0.935+0.372j), (1.13+0j), (0.935-0.372j)] down [(0.769+0.13j), (0.988+0.068j), (1.243-0.198j)]
+      electron: p = 1 log errors [3.62  1.114]; p from Q (1.375) log errors [1.771 0.623]
+   distribution of chi^2 in R: min 807.03, median 25516.5
+
+== category E: 55 candidates; best ten by chi^2 (4 fitted numbers: (A, delta) per sector):
+  chi^2    106.65 max|res|   9.57 | |phi| = sqrt(1 + F^2/16), arg = arctan(F/4)
+      |V| 0.2234 0.0407 0.00616 J +3.48e-05; branches +-+,-++; residuals [ 0.15  0.84 -0.68 -2.68 -0.79 -0.1   9.57  2.46]
+      amounts/mean up [(1+0.25j), (1+0j), (1-0.25j)] down [(1.1+0.2j), (1+0j), (0.9-0.2j)]
+      electron: p = 1 log errors [ 1.799 -0.277]; p from Q (0.880) log errors [-0.865  0.067]
+  chi^2    249.95 max|res|  15.12 | |phi| = 1 + (2/9) F^2/... = 1 + 2F^2/81, arg = arctan(kappa F/2)
+      |V| 0.2225 0.0429 0.00814 J +3.59e-05; branches --+,+-+; residuals [ 0.39 -2.    0.49  1.52 -1.61  1.64 15.12  3.06]
+      amounts/mean up [(0.991+0.33j), (1.019+0j), (0.991-0.33j)] down [(1.092+0.229j), (1.003+0.009j), (0.905-0.238j)]
+      electron: p = 1 log errors [3.193 0.344]; p from Q (0.894) log errors [1.424 0.555]
+  chi^2    252.57 max|res|  11.32 | |phi| = sqrt(1 + F^2/16), arg = arctan(2F/9)
+      |V| 0.2217 0.0366 0.00673 J +5.03e-05; branches +-+,-++; residuals [ 0.39  2.19 -0.53 -2.13 -2.33 -3.59 11.32  9.81]
+      amounts/mean up [(1.002+0.223j), (0.996+0j), (1.002-0.223j)] down [(1.1+0.186j), (0.998-0.002j), (0.902-0.184j)]
+      electron: p = 1 log errors [ 0.605 -0.528]; p from Q (0.880) log errors [ 1.04  -0.133]
+  chi^2    314.58 max|res|  12.56 | |phi| = 1 + (2/9) F^2/... = 1 + 2F^2/81, arg = arctan(F/4)
+      |V| 0.2267 0.0280 0.00662 J -4.03e-05; branches +++,+-+; residuals [  0.13  -0.84   0.41   1.25   2.13 -12.56  11.01   5.36]
+      amounts/mean up [(0.998+0.25j), (1.004+0j), (0.998-0.25j)] down [(1.092+0.2j), (0.998+0.001j), (0.909-0.201j)]
+      electron: p = 1 log errors [ 1.423 -0.237]; p from Q (0.894) log errors [-0.777  0.061]
+  chi^2    435.10 max|res|  14.74 | |phi| = cos(2 pi F/30), arg = arctan(F/4)
+      |V| 0.2266 0.0283 0.00798 J -4.46e-05; branches --+,+-+; residuals [  0.6   -2.96   0.23   0.69   2.02 -12.21  14.74   7.42]
+      amounts/mean up [(0.982+0.246j), (1.035+0j), (0.982-0.246j)] down [(0.892+0.186j), (1.028+0.026j), (1.08-0.212j)]
+      electron: p = 1 log errors [2.315 0.307]; p from Q (1.108) log errors [-0.843  0.066]
+  chi^2    468.66 max|res|  16.48 | |phi| = cos(2 pi F/30), arg = arctan(kappa F/2)
+      |V| 0.2196 0.0418 0.00871 J +5.67e-05; branches +-+,+-+; residuals [ 0.69  3.91  1.14  3.64 -4.19  0.81 16.48 12.19]
+      amounts/mean up [(0.975+0.325j), (1.05+0j), (0.975-0.325j)] down [(0.89+0.213j), (1.033+0.038j), (1.077-0.251j)]
+      electron: p = 1 log errors [-0.885  0.735]; p from Q (1.108) log errors [1.434 0.557]
+  chi^2    507.22 max|res|  15.81 | |phi| = sqrt(1 + F^2/16), arg = arctan(kappa F/2)
+      |V| 0.2331 0.0435 0.00842 J +1.59e-05; branches +-+,+-+; residuals [  0.55   3.13   0.86   2.7    7.67   2.16  15.81 -13.26]
+      amounts/mean up [(0.993+0.331j), (1.015+0j), (0.993-0.331j)] down [(1.1+0.229j), (1.005+0.008j), (0.896-0.237j)]
+      electron: p = 1 log errors [3.361 0.315]; p from Q (0.880) log errors [1.437 0.558]
+  chi^2    532.81 max|res|  17.46 | |phi| = 1 + (kappa F)^2/8, arg = arctan(2F/9)
+      |V| 0.2272 0.0689 0.00276 J -3.77e-05; branches -++,-++; residuals [ 0.37  2.56  1.68 12.37  2.58 17.46 -6.53  4.03]
+      amounts/mean up [(1.01+0.224j), (0.98+0j), (1.01-0.224j)] down [(1.19+0.189j), (0.981-0.012j), (0.829-0.178j)]
+      electron: p = 1 log errors [ 3.037 -0.778]; p from Q (0.786) log errors [ 0.278 -0.029]
+  chi^2    723.05 max|res|  17.32 | |phi| = 1 + (kappa F)^2/8, arg = 0
+      |V| 0.2233 0.0660 0.00340 J -4.68e-05; branches -++,-++; residuals [-1.52 -9.17  1.81 17.32 -0.91 16.05 -2.31  8.35]
+      amounts/mean up [(1.018+0j), (0.964+0j), (1.018+0j)] down [(1.191+0j), (0.971+0j), (0.838+0j)]
+      electron: p = 1 log errors [ 3.389 -0.55 ]; p from Q (0.786) log errors [-1.968  0.119]
+  chi^2    744.94 max|res|  18.03 | |phi| = 1 + (kappa F)^2/8, arg = arctan(F/4)
+      |V| 0.2328 0.0701 0.00369 J -4.63e-05; branches -++,-++; residuals [ 1.65 13.63  1.55 10.31  7.46 18.03 -0.68  8.17]
+      amounts/mean up [(1.008+0.252j), (0.984+0j), (1.008-0.252j)] down [(1.19+0.203j), (0.983-0.01j), (0.827-0.193j)]
+      electron: p = 1 log errors [ 3.445 -0.512]; p from Q (0.786) log errors [-2.872  0.144]
+   distribution of chi^2 in E: min 106.65, median 12706.2
+
+== category Q: 7 candidates; best ten by chi^2 (4 fitted numbers: (A, delta) per sector):
+  chi^2    106.65 max|res|   9.57 | Grover coin on 8 links: 1 + (i/4) F (= L i/4)
+      |V| 0.2234 0.0407 0.00616 J +3.48e-05; branches +-+,-++; residuals [ 0.15  0.84 -0.68 -2.68 -0.79 -0.1   9.57  2.46]
+      amounts/mean up [(1+0.25j), (1+0j), (1-0.25j)] down [(1.1+0.2j), (1+0j), (0.9-0.2j)]
+      electron: p = 1 log errors [ 1.799 -0.277]; p from Q (0.880) log errors [-0.865  0.067]
+  chi^2    118.54 max|res|   8.88 | 1 + 4 alpha omega i F/4 at (1/3,2/3) = 1 + 2iF/9
+      |V| 0.2243 0.0313 0.00504 J +2.80e-05; branches +-+,+++; residuals [-0.04 -0.2  -0.47  2.17  0.04 -8.88  5.56 -1.94]
+      amounts/mean up [(1+0.222j), (1+0j), (1-0.222j)] down [(1.082+0.186j), (1+0j), (0.918-0.186j)]
+      electron: p = 1 log errors [-0.71  -0.466]; p from Q (0.902) log errors [ 1.131 -0.148]
+  chi^2   2254.86 max|res|  36.48 | Grover: (1 - i/4)^(-F)  [geometric]
+      |V| 0.2208 0.0221 0.00934 J +4.00e-05; branches --+,-++; residuals [  4.03 -11.56   0.86  36.48  -3.17 -20.41  17.88   5.24]
+      amounts/mean up [(0.959+0.245j), (1.02+0.005j), (1.021-0.25j)] down [(0.959+0.245j), (1.02+0.005j), (1.021-0.25j)]
+      electron: p = 1 log errors [0.594 0.351]; p from Q (1.062) log errors [-3.638  0.219]
+  chi^2   2254.86 max|res|  36.48 | (1 + i/4)^F  [geometric]
+      |V| 0.2208 0.0221 0.00934 J +4.00e-05; branches --+,-++; residuals [  4.03 -11.56   0.86  36.48  -3.17 -20.41  17.88   5.24]
+      amounts/mean up [(1.021+0.25j), (1.02-0.005j), (0.959-0.245j)] down [(1.021+0.25j), (1.02-0.005j), (0.959-0.245j)]
+      electron: p = 1 log errors [1.045 0.076]; p from Q (0.941) log errors [-3.638  0.219]
+  chi^2   2590.07 max|res|  40.76 | 1 + i F/4 + (i F/4)^2/2 (2nd order of e^{iF/4})
+      |V| 0.2268 0.0120 0.00438 J -8.32e-06; branches -++,--+; residuals [ 1.000e-02  5.000e-02  9.100e+00 -1.217e+01  2.190e+00 -4.076e+01
+  2.750e+00 -2.618e+01]
+      amounts/mean up [(0.989+0.255j), (1.021+0j), (0.989-0.255j)] down [(1.01+0.287j), (1.018-0.011j), (0.972-0.276j)]
+      electron: p = 1 log errors [0.729 0.346]; p from Q (0.984) log errors [0.077 0.378]
+  chi^2  91115.05 max|res| 298.76 | (1 + i F/4)/(1 - i F/4) (pure phase, non-linear)
+      |V| 0.9990 0.0317 0.03104 J -2.32e-05; branches --+,--+; residuals [  0.     0.     0.     0.   298.76  -8.42  41.9   -5.7 ]
+      amounts/mean up [(0.957+0.511j), (1.085+0j), (0.957-0.511j)] down [(0.978+0.396j), (1.055+0.027j), (0.967-0.423j)]
+      electron: p = 1 log errors [4.388 1.735]; p from Q (1.000) log errors [4.388 1.735]
+  chi^2 594741.52 max|res| 510.58 | e^{(i/4) F} (pure phase)
+      |V| 1.0000 1.0000 0.00000 J -1.62e-30; branches +++,--+; residuals [  -0.     -0.     -0.     -0.    298.95  106.64 -510.58 -483.02]
+      amounts/mean up [(0.989+0.253j), (1.021+0j), (0.989-0.253j)] down [(0.989+0.253j), (1.021-0j), (0.989-0.253j)]
+      electron: p = 1 log errors [-1.852  0.261]; p from Q (1.000) log errors [-1.853  0.261]
+   distribution of chi^2 in Q: min 106.65, median 2254.9
+
+== category S: 144 candidates; best ten by chi^2 (4 fitted numbers: (A, delta) per sector):
+  chi^2    634.60 max|res|  20.85 | stack rule iia, source Snu, raw, modulus
+      |V| 0.2266 0.0340 0.01084 J +2.16e-05; branches -++,-++; residuals [ 1.22  9.36  0.84  4.29  2.01 -6.04 20.85 -7.14]
+      amounts/mean up [(1.021+0j), (0.959+0j), (1.021+0j)] down [(1.11+0j), (1.004+0j), (0.886+0j)]
+      electron: p = 1 log errors [ 3.361 -0.428]; p from Q (56.881) log errors [-0.611  0.05 ]
+  chi^2    634.86 max|res|  17.92 | stack rule iii, source Se, raw, complex
+      |V| 0.2217 0.0292 0.00936 J -5.84e-05; branches --+,+-+; residuals [  0.48  -2.44   1.15   3.66  -2.34 -11.14  17.92  12.78]
+      amounts/mean up [(1.074+0.212j), (0.957-0.014j), (0.969-0.197j)] down [(1.107+0.131j), (0.96-0.012j), (0.933-0.119j)]
+      electron: p = 1 log errors [-5.323 -1.127]; p from Q (28.777) log errors [-0.52   0.044]
+  chi^2    680.45 max|res|  18.52 | stack rule iii, source Snu, raw, complex
+      |V| 0.2260 0.0234 0.00282 J -1.42e-05; branches -++,-++; residuals [  0.27   1.85   1.26   7.27   1.54 -18.52  -6.06 -15.51]
+      amounts/mean up [(0.974+0.09j), (1.065+0.011j), (0.962-0.1j)] down [(1.014+0.114j), (0.989-0.011j), (0.997-0.103j)]
+      electron: p = 1 log errors [ 4.33 -0.8 ]; p from Q (18.294) log errors [1.388 0.549]
+  chi^2    754.97 max|res|  15.35 | stack rule i, source Se, raw, modulus
+      |V| 0.2268 0.0257 0.00630 J -2.32e-05; branches -++,+++; residuals [  1.72  14.39   6.63 -11.33   2.21 -15.35   9.99  -5.68]
+      amounts/mean up [(0.972+0j), (0.9+0j), (1.127+0j)] down [(1.024+0j), (0.952+0j), (1.024+0j)]
+      electron: p = 1 log errors [ 3.214 -0.754]; p from Q (6.241) log errors [-0.078  0.007]
+  chi^2    770.85 max|res|  17.23 | stack rule i, source Snu, raw, real
+      |V| 0.2261 0.0270 0.00560 J -2.67e-05; branches +++,-++; residuals [  1.94  17.23   1.76  14.42   1.58 -13.78   7.65  -2.86]
+      amounts/mean up [(1.049+0j), (1.11+0j), (0.84+0j)] down [(1.041+0j), (1.149+0j), (0.81+0j)]
+      electron: p = 1 log errors [3.554 0.595]; p from Q (7.105) log errors [-1.884  0.116]
+  chi^2    781.10 max|res|  18.52 | stack rule i, source Sd, raw, modulus
+      |V| 0.2267 0.0234 0.00738 J +2.13e-05; branches -++,+++; residuals [  1.49  11.94   2.9   -7.23   2.11 -18.52  13.18  -7.38]
+      amounts/mean up [(0.972+0j), (0.9+0j), (1.128+0j)] down [(1.009+0j), (0.959+0j), (1.031+0j)]
+      electron: p = 1 log errors [ 3.143 -0.731]; p from Q (2.096) log errors [-0.06   0.006]
+  chi^2    785.03 max|res|  18.54 | stack rule i, source Snu, raw, modulus
+      |V| 0.2266 0.0273 0.00492 J -2.61e-05; branches +++,-++; residuals [  2.02  18.54   1.77  14.67   2.06 -13.36   5.05  -3.29]
+      amounts/mean up [(1.057+0j), (1.109+0j), (0.834+0j)] down [(1.041+0j), (1.15+0j), (0.81+0j)]
+      electron: p = 1 log errors [4.972 1.018]; p from Q (7.086) log errors [-1.915  0.117]
+  chi^2    833.72 max|res|  19.92 | stack rule iib, source S3, mean-free, complex
+      |V| 0.2295 0.0742 0.00800 J -2.51e-05; branches +++,-++; residuals [  3.75 -12.23   0.8    4.04   4.59  19.92  14.78  -4.09]
+      amounts/mean up [(0.969-0.136j), (1.031+0.001j), (1+0.135j)] down [(0.811-0.036j), (1.016-0.038j), (1.173+0.074j)]
+      electron: p = 1 log errors [0.603 1.148]; p from Q (4.852) log errors [3.797 1.344]
+  chi^2    888.38 max|res|  18.00 | stack rule iia, source Sd, raw, modulus
+      |V| 0.2251 0.0241 0.00811 J -3.01e-05; branches +-+,-++; residuals [  0.92   5.25   1.8   18.     0.69 -17.48  15.05  -0.45]
+      amounts/mean up [(1.034+0j), (1.009+0j), (0.957+0j)] down [(1.089+0j), (0.969+0j), (0.942+0j)]
+      electron: p = 1 log errors [5.947 1.392]; p from Q (25.206) log errors [-0.278  0.025]
+  chi^2    909.94 max|res|  19.47 | stack rule iii, source Sd, raw, modulus
+      |V| 0.2284 0.0253 0.01011 J +3.38e-05; branches +-+,-++; residuals [  1.38   8.05   1.75  13.86   3.67 -15.87  19.47   1.85]
+      amounts/mean up [(1.003+0j), (0.937+0j), (1.06+0j)] down [(0.938+0j), (1.04+0j), (1.022+0j)]
+      electron: p = 1 log errors [-1.934 -0.132]; p from Q (5.638) log errors [-0.133  0.012]
+   distribution of chi^2 in S: min 634.60, median 5339.9

@@ -1,0 +1,14 @@
+{
+ "id": "CRY-XXXX (draft; take the next free id)",
+ "rope": "crystal",
+ "rung": "no section yet: the doublers of the walk",
+ "kind": "result",
+ "status": "computed",
+ "date": "2026-12-10",
+ "title": "The walk's seven doublers are spin-1 nodes of the walker's own field that weigh exactly the particle's mass; no meeting placement and no day of the turn lifts them cleanly: C-03 stands, narrowed",
+ "statement": "Computed (run 2243; single k points to 1e-12; not Lean). New relative to CRY-636 (node count of the massless one-hand tick) and CRY-623/726 (mass law). (1) With the mass meeting W = (cos m - sin m K) U every omega = 0 class (the k = 0 cones and the seven corner classes, multiplicities 10 and 6 for the pair) goes whole to omega = m: m_doubler = m, as the Lean law cos omega = cos m cos phi forces at a node; the touchings at phi = +-pi/2 stay at +-pi/2 for every m. (2) Each corner class of one hand is a spin-1 triple point: V(k0 + q) ~ V(k0)(1 - i q.G), G_a = (1/2) S_a, [G_0, G_1] = +-(i/2) G_2, H = +-(1/2) q.S, isotropic at light's speed, Berry charge -2 at (0,0,2), (1,0,1), (1,0,3) and +2 at (0,1,1), (0,1,3), (1,1,0), (1,1,2) (k/pi), the k = 0 cones -1 each: net 0. With both hands each class is a Riemann-Silberstein pair (both helicities) plus the longitudinal state. (3) For the forward block (the published walk) net chirality at 0 and at pi each equals deg(W: T^3 -> SU(2)) = 0 (computed -3e-11; by hand): no Floquet escape. (4) The meeting at the five seams of the tick: at front, after Rev and before S8 all classes get m; inside the hops the four k_y = pi classes become exactly massless; two meetings at any seams and any angles (2250 cases): the lightest corner class is never heavier than the particle. (5) The day of the turn (lagged combined step, CRY-1104): on rings 2, 3, 6, 7, 13, 14, 16, 18 the corner classes leave zero (phases +-pi/2 a day; (0,0,2) at pi), on the other fifteen they stay with rest 30 m; but every multi-tick cycle tested has zero quasi-energy on surfaces at generic momenta, with the mass on too. (6) The covering-map cure of Bakircioglu, Arnault, Arrighi relabels copies as flavours; here 1 + 7 classes match their 8 sheets in number but the seven are not copies (spin 1, multiplicity 3, against spin 1/2, multiplicity 5).",
+ "open": "Put in: nothing new (the pair, K, m, the lagged hands and the gains are earlier put-ins). Not shown: a k-dependent meeting of another form; meetings inside a single hop; whether the day's label-Fourier sectors are physical; the flat zero bands of the A = B rings with the mass on. Decoupling excluded by hand (link-phase charge is the walker number, the same at every node); identification as gauge bosons excluded as a reading (seven classes, the walker's charge and statistics). C-03 stands; H-004 stays not_evaded; H-077 can be set 'different' (the cure's hypothesis, doublers as copies, fails on the tick).",
+ "runs": [
+  2243
+ ]
+}

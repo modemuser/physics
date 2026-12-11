@@ -1,0 +1,17 @@
+15:29:25 probe: fall from rest (2D plane)
+  fall a=24 axis m=2.0 w=4 eps=0.05: lambda_lat = 1.0007 ± 0.0008 [match] (lambda 0.9699, cw 0.9692, chi2 1.83); g/gN = 0.9566 ± 0.0013, g/gGR = 1.0193, 1-4U = 0.9364; clock-only lambda_lat 1.0036 ± 0.0010; 8.7s
+  fall a=24 diag m=2.0 w=4 eps=0.05: lambda_lat = 1.0255 ± 0.0071 [fails] (lambda 0.9940, cw 0.9692, chi2 0.79); g/gN = 0.9799 ± 0.0067, g/gGR = 1.0441, 1-4U = 0.9363; clock-only lambda_lat 1.0240 ± 0.0066; 9.3s
+  fall a=32 axis m=2.0 w=4 eps=0.05: lambda_lat = 1.0025 ± 0.0011 [inconclusive] (lambda 0.9717, cw 0.9692, chi2 5.05); g/gN = 0.9587 ± 0.0018, g/gGR = 1.0055, 1-4U = 0.9523; clock-only lambda_lat 1.0050 ± 0.0013; 11.4s
+  fall a=32 diag m=2.0 w=4 eps=0.05: lambda_lat = 1.0227 ± 0.0075 [fails] (lambda 0.9913, cw 0.9692, chi2 1.86); g/gN = 0.9781 ± 0.0071, g/gGR = 1.0258, 1-4U = 0.9522; clock-only lambda_lat 1.0252 ± 0.0064; 11.7s
+  fall a=48 axis m=2.0 w=4 eps=0.05: lambda_lat = 1.0038 ± 0.0011 [fails] (lambda 0.9729, cw 0.9692, chi2 12.05); g/gN = 0.9708 ± 0.0023, g/gGR = 1.0021, 1-4U = 0.9682; clock-only lambda_lat 1.0051 ± 0.0013; 18.1s
+  fall a=48 diag m=2.0 w=4 eps=0.05: lambda_lat = 1.0042 ± 0.0057 [match] (lambda 0.9733, cw 0.9692, chi2 0.86); g/gN = 0.9662 ± 0.0055, g/gGR = 0.9974, 1-4U = 0.9682; clock-only lambda_lat 1.0081 ± 0.0062; 21.4s
+  fall a=64 axis m=2.0 w=4 eps=0.05: lambda_lat = 1.0000 ± 0.0007 [match] (lambda 0.9692, cw 0.9692, chi2 7.16); g/gN = 0.9752 ± 0.0023, g/gGR = 0.9987, 1-4U = 0.9761; clock-only lambda_lat 1.0011 ± 0.0009; 28.0s
+  fall a=64 diag m=2.0 w=4 eps=0.05: lambda_lat = 1.0050 ± 0.0056 [match] (lambda 0.9741, cw 0.9692, chi2 1.02); g/gN = 0.9762 ± 0.0063, g/gGR = 0.9997, 1-4U = 0.9761; clock-only lambda_lat 1.0046 ± 0.0054; 21.8s
+  fall a=48 axis m=2.0 w=3 eps=0.05: lambda_lat = 0.9858 ± 0.0005 [fails] (lambda 0.9325, cw 0.9460, chi2 2.05); g/gN = 0.9368 ± 0.0025, g/gGR = 0.9671, 1-4U = 0.9682; clock-only lambda_lat 0.9884 ± 0.0006; 18.1s
+  fall a=48 axis m=2.0 w=6 eps=0.05: lambda_lat = 1.0152 ± 0.0016 [fails] (lambda 1.0012, cw 0.9862, chi2 16.48); g/gN = 1.0008 ± 0.0022, g/gGR = 1.0331, 1-4U = 0.9682; clock-only lambda_lat 1.0164 ± 0.0018; 21.7s
+  fall a=48 axis m=2.0 w=8 eps=0.05: lambda_lat = 1.0218 ± 0.0022 [fails] (lambda 1.0139, cw 0.9922, chi2 21.52); g/gN = 1.0306 ± 0.0026, g/gGR = 1.0638, 1-4U = 0.9682; clock-only lambda_lat 1.0231 ± 0.0024; 20.5s
+  fall a=32 axis m=1.0 w=4 eps=0.05: lambda_lat = 0.9643 ± 0.0014 [fails] (lambda 0.9346, cw 0.9692, chi2 10.53); g/gN = 0.9571 ± 0.0025, g/gGR = 1.0038, 1-4U = 0.9523; clock-only lambda_lat 0.9709 ± 0.0010; 14.7s
+15:32:52 probe: light (2D plane)
+  light b=24 k0=0.8 w=8: v=0.6929 kappa*v^2 = 2.524 ± 0.112 [fails], clock-only 1.333 ± 0.060 [fails]; 79.4s
+  light b=32 k0=0.8 w=8: v=0.6929 kappa*v^2 = 3.254 ± 0.056 [fails], clock-only 1.693 ± 0.030 [fails]; 55.3s
+  light b=48 k0=0.8 w=8: v=0.6929 kappa*v^2 = 3.906 ± 0.041 [inconclusive], clock-only 1.913 ± 0.033 [inconclusive]; 46.0s

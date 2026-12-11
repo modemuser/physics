@@ -1,0 +1,26 @@
+matrix built; rank 240
+source u on copies (1, 2, 3) (18 roots): on X's own triangle roots (root, its opposite): [('-1241/10800', '359/10800'), ('-1241/10800', '359/10800'), ('-1241/10800', '359/10800')]
+     on X's roots to the fourth: [('-1471/10800', '-671/10800'), ('-1471/10800', '-671/10800'), ('-1471/10800', '-671/10800')]; on the d triangle's roots: ['-671/10800', '-671/10800', '-671/10800']
+     equal on the three sides: True
+source u on copies (1, 2, 3, 4) (24 roots): on X's own triangle roots (root, its opposite): [('-113/675', '-13/675'), ('-113/675', '-13/675'), ('-113/675', '-13/675')]
+     on X's roots to the fourth: [('-113/675', '-13/675'), ('-113/675', '-13/675'), ('-113/675', '-13/675')]; on the d triangle's roots: ['-13/675', '-13/675', '-13/675']
+     equal on the three sides: True
+source d on copies (1, 2, 3) (18 roots): on X's own triangle roots (root, its opposite): [('-1241/10800', '359/10800'), ('-1241/10800', '359/10800'), ('-1241/10800', '359/10800')]
+     on X's roots to the fourth: [('-1471/10800', '-671/10800'), ('-1471/10800', '-671/10800'), ('-1471/10800', '-671/10800')]; on the u triangle's roots: ['-671/10800', '-671/10800', '-671/10800']
+     equal on the three sides: True
+source d on copies (1, 2, 3, 4) (24 roots): on X's own triangle roots (root, its opposite): [('-113/675', '-13/675'), ('-113/675', '-13/675'), ('-113/675', '-13/675')]
+     on X's roots to the fourth: [('-113/675', '-13/675'), ('-113/675', '-13/675'), ('-113/675', '-13/675')]; on the u triangle's roots: ['-13/675', '-13/675', '-13/675']
+     equal on the three sides: True
+source e on copies (1, 2, 3) (6 roots): on X's own triangle roots (root, its opposite): [('-1241/32400', '359/32400'), ('-1241/32400', '359/32400'), ('-1241/32400', '359/32400')]
+     on X's roots to the fourth: [('-1471/32400', '-671/32400'), ('-1471/32400', '-671/32400'), ('-1471/32400', '-671/32400')]; on the nu triangle's roots: ['-671/32400', '-671/32400', '-671/32400']
+     equal on the three sides: True
+source e on copies (1, 2, 3, 4) (8 roots): on X's own triangle roots (root, its opposite): [('-113/2025', '-13/2025'), ('-113/2025', '-13/2025'), ('-113/2025', '-13/2025')]
+     on X's roots to the fourth: [('-113/2025', '-13/2025'), ('-113/2025', '-13/2025'), ('-113/2025', '-13/2025')]; on the nu triangle's roots: ['-13/2025', '-13/2025', '-13/2025']
+     equal on the three sides: True
+source nu on copies (1, 2, 3) (6 roots): on X's own triangle roots (root, its opposite): [('-1241/32400', '359/32400'), ('-1241/32400', '359/32400'), ('-1241/32400', '359/32400')]
+     on X's roots to the fourth: [('-1471/32400', '-671/32400'), ('-1471/32400', '-671/32400'), ('-1471/32400', '-671/32400')]; on the e triangle's roots: ['-671/32400', '-671/32400', '-671/32400']
+     equal on the three sides: True
+source nu on copies (1, 2, 3, 4) (8 roots): on X's own triangle roots (root, its opposite): [('-113/2025', '-13/2025'), ('-113/2025', '-13/2025'), ('-113/2025', '-13/2025')]
+     on X's roots to the fourth: [('-113/2025', '-13/2025'), ('-113/2025', '-13/2025'), ('-113/2025', '-13/2025')]; on the e triangle's roots: ['-13/2025', '-13/2025', '-13/2025']
+     equal on the three sides: True
+contrast, u source on copy 1 only: amounts on u sides (12),(13),(23): ['-337/10800', '-337/10800', '-21/400']

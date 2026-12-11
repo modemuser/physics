@@ -1,0 +1,13377 @@
+{
+ "R3 (ii) same pixel, periodic with meetings": {
+  "classes (-1, -1): sum moves (-10.0, -10.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 16,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     2,
+     3,
+     4,
+     6,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     44,
+     235
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (-10.0, -14.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 6,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     57,
+     92
+    ],
+    "day sums": [
+     1,
+     -1
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (-10.0, -30.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     66,
+     86
+    ],
+    "day sums": [
+     5,
+     -5
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (-10.0, -6.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 8,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     -1,
+     0,
+     -1,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     52,
+     95
+    ],
+    "day sums": [
+     1,
+     -1
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (-10.0, 10.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -4,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     24,
+     131
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (-14.0, -10.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 6,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     57,
+     92
+    ],
+    "day sums": [
+     1,
+     -1
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (-18.0, -18.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 16,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     3,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     102,
+     220
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (-18.0, -6.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "index": [
+     64,
+     88
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (-30.0, -10.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     66,
+     86
+    ],
+    "day sums": [
+     5,
+     -5
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (-30.0, -6.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 2,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -3,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     26,
+     128
+    ],
+    "day sums": [
+     3,
+     -3
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (-6.0, -10.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 8,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     -1,
+     0,
+     -1,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     52,
+     95
+    ],
+    "day sums": [
+     1,
+     -1
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (-6.0, -18.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "index": [
+     64,
+     88
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (-6.0, -30.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -3,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     26,
+     128
+    ],
+    "day sums": [
+     3,
+     -3
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (-6.0, -6.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     0,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     1,
+     3,
+     3,
+     5,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     82,
+     225
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (-6.0, 6.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 26,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -1,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     -1
+    ],
+    "index": [
+     35,
+     114
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (0.0, 0.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 32,
+   "smallest": {
+    "period": 24,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     4,
+     3,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     108,
+     215
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (10.0, -10.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -4,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     24,
+     131
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (10.0, 10.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 16,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     153,
+     173
+    ],
+    "day sums": [
+     5,
+     -5
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (10.0, 14.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 6,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1
+    ],
+    "index": [
+     32,
+     119
+    ],
+    "day sums": [
+     -1,
+     1
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (10.0, 30.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     4,
+     195
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (10.0, 6.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 8,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     33,
+     116
+    ],
+    "day sums": [
+     -1,
+     1
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (14.0, 10.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 6,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1
+    ],
+    "index": [
+     32,
+     119
+    ],
+    "day sums": [
+     -1,
+     1
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (18.0, 18.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 16,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     151,
+     175
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (18.0, 6.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     19,
+     137
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (30.0, 10.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     4,
+     195
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (30.0, 6.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     3,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     2,
+     200
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (6.0, -6.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 26,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -1,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     -1
+    ],
+    "index": [
+     35,
+     114
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (6.0, 10.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 8,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     33,
+     116
+    ],
+    "day sums": [
+     -1,
+     1
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (6.0, 18.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     19,
+     137
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (6.0, 30.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 2,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     3,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     2,
+     200
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (-1, -1): sum moves (6.0, 6.0) per 60 ticks (free: (30, 30))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     4,
+     2,
+     1
+    ],
+    "index": [
+     39,
+     237
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (-12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     16,
+     148
+    ],
+    "day sums": [
+     0,
+     0
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (-12.0, 12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 64,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -2,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     87,
+     214
+    ],
+    "day sums": [
+     -6,
+     6
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (-20.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 3,
+    "a": [
+     -2,
+     -2,
+     -3,
+     -4,
+     -3,
+     -2,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     11,
+     180
+    ],
+    "day sums": [
+     0,
+     0
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (-20.0, 20.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     180,
+     186
+    ],
+    "day sums": [
+     0,
+     0
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (-4.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 256,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 2,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     15,
+     219
+    ],
+    "day sums": [
+     -6,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (-4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 496,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -2,
+     -2,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     8,
+     236
+    ],
+    "day sums": [
+     -4,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (-4.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 332,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 3,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -4,
+     -3,
+     -2,
+     -2,
+     -1
+    ],
+    "b": [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     23,
+     76
+    ],
+    "day sums": [
+     -4,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (-8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 88,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     42,
+     219
+    ],
+    "day sums": [
+     -4,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (-8.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 16,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 6,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     4,
+     3,
+     1
+    ],
+    "index": [
+     80,
+     238
+    ],
+    "day sums": [
+     -2,
+     2
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (0.0, -12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     99,
+     223
+    ],
+    "day sums": [
+     0,
+     0
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (0.0, -20.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     -2,
+     -2,
+     -3,
+     -4,
+     -3,
+     -2,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     11,
+     180
+    ],
+    "day sums": [
+     0,
+     0
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (0.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 496,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 10,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     3,
+     219
+    ],
+    "day sums": [
+     -4,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (0.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 88,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     85,
+     136
+    ],
+    "day sums": [
+     -4,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (0.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12320,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     15,
+     130
+    ],
+    "day sums": [
+     -6,
+     6
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (0.0, 12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     16,
+     140
+    ],
+    "day sums": [
+     0,
+     0
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (0.0, 20.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     -2,
+     -2,
+     -3,
+     -4,
+     -3,
+     -2,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     11,
+     186
+    ],
+    "day sums": [
+     0,
+     0
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (0.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 496,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -3,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     4,
+     3,
+     2,
+     2,
+     1
+    ],
+    "index": [
+     1,
+     216
+    ],
+    "day sums": [
+     -2,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (0.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 88,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     103,
+     154
+    ],
+    "day sums": [
+     -4,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (12.0, -12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 64,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -4,
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     25,
+     152
+    ],
+    "day sums": [
+     -6,
+     6
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     91,
+     223
+    ],
+    "day sums": [
+     0,
+     0
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (20.0, -20.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     -1
+    ],
+    "index": [
+     53,
+     59
+    ],
+    "day sums": [
+     0,
+     0
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (20.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 3,
+    "a": [
+     -2,
+     -2,
+     -3,
+     -4,
+     -3,
+     -2,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     11,
+     186
+    ],
+    "day sums": [
+     0,
+     0
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (4.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 332,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 3,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     2,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     3,
+     156
+    ],
+    "day sums": [
+     -4,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 496,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     2,
+     2,
+     3,
+     5,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     3,
+     231
+    ],
+    "day sums": [
+     -4,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (4.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 256,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 2,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     5,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     20,
+     224
+    ],
+    "day sums": [
+     -4,
+     6
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (8.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 16,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 6,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -3,
+     -1
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     2,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     1,
+     159
+    ],
+    "day sums": [
+     -2,
+     2
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 88,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     20,
+     197
+    ],
+    "day sums": [
+     -4,
+     4
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (-10.0, -10.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 16,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     66,
+     86
+    ],
+    "day sums": [
+     5,
+     -5
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (-10.0, -14.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 6,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     120,
+     207
+    ],
+    "day sums": [
+     -1,
+     1
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (-10.0, -30.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     2,
+     3,
+     4,
+     6,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     44,
+     235
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (-10.0, -6.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 8,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     123,
+     206
+    ],
+    "day sums": [
+     -1,
+     1
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (-10.0, 10.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     4,
+     3,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     108,
+     215
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (-14.0, -10.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 6,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     120,
+     207
+    ],
+    "day sums": [
+     -1,
+     1
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (-18.0, -18.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 16,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "index": [
+     64,
+     88
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (-18.0, -6.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     3,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     102,
+     220
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (-30.0, -10.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     2,
+     3,
+     4,
+     6,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     44,
+     235
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (-30.0, -6.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     4,
+     2,
+     1
+    ],
+    "index": [
+     39,
+     237
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (-6.0, -10.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 8,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     123,
+     206
+    ],
+    "day sums": [
+     -1,
+     1
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (-6.0, -18.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     3,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     102,
+     220
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (-6.0, -30.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 2,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     4,
+     2,
+     1
+    ],
+    "index": [
+     39,
+     237
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (-6.0, -6.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     3,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     2,
+     200
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (-6.0, 6.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 26,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     125,
+     204
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (0.0, 0.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 32,
+   "smallest": {
+    "period": 24,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -4,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     24,
+     131
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (10.0, -10.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     4,
+     3,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     108,
+     215
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (10.0, 10.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 16,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     4,
+     195
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (10.0, 14.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 6,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     147,
+     182
+    ],
+    "day sums": [
+     1,
+     -1
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (10.0, 30.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     153,
+     173
+    ],
+    "day sums": [
+     5,
+     -5
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (10.0, 6.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 8,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     144,
+     187
+    ],
+    "day sums": [
+     1,
+     -1
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (14.0, 10.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 6,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     147,
+     182
+    ],
+    "day sums": [
+     1,
+     -1
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (18.0, 18.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 16,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     19,
+     137
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (18.0, 6.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     151,
+     175
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (30.0, 10.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     153,
+     173
+    ],
+    "day sums": [
+     5,
+     -5
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (30.0, 6.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 2,
+    "a": [
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     111,
+     213
+    ],
+    "day sums": [
+     3,
+     -3
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (6.0, -6.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 26,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     125,
+     204
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (6.0, 10.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 8,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     144,
+     187
+    ],
+    "day sums": [
+     1,
+     -1
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (6.0, 18.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     151,
+     175
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (6.0, 30.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     111,
+     213
+    ],
+    "day sums": [
+     3,
+     -3
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (6.0, 6.0) per 60 ticks (free: (-30, -30))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     -1,
+     -3,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     14,
+     157
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  }
+ },
+ "R3 (i) same pixel, periodic with meetings": {
+  "classes (-1, -1): sum moves (0.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 224,
+   "smallest": {
+    "period": 24,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -4,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     24,
+     131
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (-12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "index": [
+     137,
+     15
+    ],
+    "day sums": [
+     3,
+     -6
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (-4.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "b": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "index": [
+     62,
+     16
+    ],
+    "day sums": [
+     -1,
+     0
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (-4.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -3,
+     -2,
+     -2,
+     -1
+    ],
+    "index": [
+     41,
+     27
+    ],
+    "day sums": [
+     -3,
+     2
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (-4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 184,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -4,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     2,
+     2,
+     3,
+     5,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     24,
+     231
+    ],
+    "day sums": [
+     -5,
+     4
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (-4.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -3,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     17,
+     223
+    ],
+    "day sums": [
+     -1,
+     0
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (-4.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     64,
+     164
+    ],
+    "day sums": [
+     -3,
+     2
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (-8.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "b": [
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     88,
+     75
+    ],
+    "day sums": [
+     3,
+     -2
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (-8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 84,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -2,
+     -2,
+     -3,
+     -4,
+     -3,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     10,
+     162
+    ],
+    "day sums": [
+     1,
+     -2
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (-8.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     137,
+     101
+    ],
+    "day sums": [
+     3,
+     -2
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (0.0, -12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     41,
+     194
+    ],
+    "day sums": [
+     -3,
+     6
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (0.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 184,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     4,
+     194
+    ],
+    "day sums": [
+     -5,
+     6
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (0.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 84,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "index": [
+     4,
+     110
+    ],
+    "day sums": [
+     -5,
+     4
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (0.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 4752,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 5,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -4,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     24,
+     180
+    ],
+    "day sums": [
+     -5,
+     0
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (0.0, 12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     64,
+     130
+    ],
+    "day sums": [
+     -3,
+     6
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (0.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 184,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     86,
+     130
+    ],
+    "day sums": [
+     -5,
+     6
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (0.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 84,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -2,
+     -1
+    ],
+    "b": [
+     2,
+     2,
+     4,
+     5,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     2,
+     232
+    ],
+    "day sums": [
+     -3,
+     2
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     98,
+     45
+    ],
+    "day sums": [
+     3,
+     -6
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (4.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "index": [
+     6,
+     99
+    ],
+    "day sums": [
+     -1,
+     0
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (4.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -3,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     -1,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "index": [
+     14,
+     71
+    ],
+    "day sums": [
+     -3,
+     2
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 184,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     6,
+     214
+    ],
+    "day sums": [
+     -1,
+     6
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (4.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "index": [
+     70,
+     16
+    ],
+    "day sums": [
+     1,
+     0
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (4.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     19,
+     138
+    ],
+    "day sums": [
+     -3,
+     2
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (8.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "index": [
+     47,
+     34
+    ],
+    "day sums": [
+     3,
+     -2
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 84,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     47,
+     65
+    ],
+    "day sums": [
+     3,
+     -4
+    ]
+   }
+  },
+  "classes (-1, 0): sum moves (8.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     -2,
+     -2,
+     -4,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "index": [
+     98,
+     7
+    ],
+    "day sums": [
+     3,
+     -2
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (-12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 20,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -3,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     26,
+     141
+    ],
+    "day sums": [
+     3,
+     -3
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (-20.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     195,
+     173
+    ],
+    "day sums": [
+     5,
+     -5
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (-4.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 96,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     4,
+     3,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     2,
+     215
+    ],
+    "day sums": [
+     -3,
+     5
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (-4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 208,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 10,
+    "phase": 0,
+    "a": [
+     -1,
+     -3,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     -1,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "index": [
+     14,
+     72
+    ],
+    "day sums": [
+     -3,
+     1
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (-4.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 96,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     2,
+     153
+    ],
+    "day sums": [
+     -3,
+     5
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (-8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 40,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "index": [
+     57,
+     120
+    ],
+    "day sums": [
+     1,
+     -1
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (0.0, -12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 20,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -3,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     4,
+     2,
+     1
+    ],
+    "index": [
+     14,
+     237
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (0.0, -20.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     4,
+     153
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (0.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 208,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 10,
+    "phase": 0,
+    "a": [
+     -2,
+     -2,
+     -3,
+     -4,
+     -3,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "index": [
+     10,
+     82
+    ],
+    "day sums": [
+     1,
+     -3
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (0.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 40,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -3,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     17,
+     185
+    ],
+    "day sums": [
+     -1,
+     1
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (0.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 4576,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 2,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -4,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     24,
+     153
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (0.0, 12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 20,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     2,
+     198
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (0.0, 20.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "b": [
+     2,
+     3,
+     4,
+     6,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     86,
+     235
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (0.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 208,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -2,
+     -1
+    ],
+    "b": [
+     2,
+     2,
+     3,
+     4,
+     3,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     2,
+     229
+    ],
+    "day sums": [
+     -3,
+     -1
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (0.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 40,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     32,
+     147
+    ],
+    "day sums": [
+     -1,
+     1
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 20,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     47,
+     213
+    ],
+    "day sums": [
+     3,
+     -3
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (20.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "b": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "index": [
+     66,
+     44
+    ],
+    "day sums": [
+     5,
+     -5
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (4.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 96,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 10,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     4,
+     175
+    ],
+    "day sums": [
+     -5,
+     3
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 208,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 10,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     6,
+     142
+    ],
+    "day sums": [
+     -1,
+     3
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (4.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 96,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 10,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -4,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     24,
+     175
+    ],
+    "day sums": [
+     -5,
+     3
+    ]
+   }
+  },
+  "classes (-1, 1): sum moves (8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 40,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     28,
+     146
+    ],
+    "day sums": [
+     1,
+     -1
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (-12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 6,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -3,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     26,
+     208
+    ],
+    "day sums": [
+     3,
+     0
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (-20.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     86,
+     208
+    ],
+    "day sums": [
+     -5,
+     0
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (-4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -2,
+     -2,
+     -3,
+     -4,
+     -3,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     10,
+     208
+    ],
+    "day sums": [
+     1,
+     0
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (-8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     79,
+     208
+    ],
+    "day sums": [
+     -1,
+     0
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (0.0, -12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 6,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     2,
+     208
+    ],
+    "day sums": [
+     -3,
+     0
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (0.0, -20.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     195,
+     208
+    ],
+    "day sums": [
+     5,
+     0
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (0.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     54,
+     208
+    ],
+    "day sums": [
+     -1,
+     0
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (0.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     57,
+     208
+    ],
+    "day sums": [
+     1,
+     0
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (0.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 112,
+   "smallest": {
+    "period": 24,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -4,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     24,
+     208
+    ],
+    "day sums": [
+     -5,
+     0
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (0.0, 12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 6,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     2,
+     208
+    ],
+    "day sums": [
+     -3,
+     0
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (0.0, 20.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     195,
+     208
+    ],
+    "day sums": [
+     5,
+     0
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (0.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     6,
+     208
+    ],
+    "day sums": [
+     -1,
+     0
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (0.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     90,
+     208
+    ],
+    "day sums": [
+     1,
+     0
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 6,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     175,
+     31
+    ],
+    "day sums": [
+     3,
+     0
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (20.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     44,
+     31
+    ],
+    "day sums": [
+     -5,
+     0
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     93,
+     208
+    ],
+    "day sums": [
+     1,
+     0
+    ]
+   }
+  },
+  "classes (-1, 2): sum moves (8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     32,
+     208
+    ],
+    "day sums": [
+     -1,
+     0
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (-12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 6,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -2,
+     -1
+    ],
+    "index": [
+     208,
+     2
+    ],
+    "day sums": [
+     0,
+     -3
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (-20.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     208,
+     195
+    ],
+    "day sums": [
+     0,
+     5
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (-4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     31,
+     146
+    ],
+    "day sums": [
+     0,
+     -1
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (-8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     31,
+     207
+    ],
+    "day sums": [
+     0,
+     1
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (0.0, -12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 6,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     31,
+     175
+    ],
+    "day sums": [
+     0,
+     3
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (0.0, -20.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "index": [
+     31,
+     44
+    ],
+    "day sums": [
+     0,
+     -5
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (0.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     -1,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "index": [
+     31,
+     72
+    ],
+    "day sums": [
+     0,
+     1
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (0.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -3,
+     -2,
+     -2,
+     -1
+    ],
+    "index": [
+     31,
+     37
+    ],
+    "day sums": [
+     0,
+     -1
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (0.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 112,
+   "smallest": {
+    "period": 24,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     31,
+     108
+    ],
+    "day sums": [
+     0,
+     -5
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (0.0, 12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 6,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     31,
+     175
+    ],
+    "day sums": [
+     0,
+     3
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (0.0, 20.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "index": [
+     31,
+     44
+    ],
+    "day sums": [
+     0,
+     -5
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (0.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     31,
+     185
+    ],
+    "day sums": [
+     0,
+     1
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (0.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     31,
+     182
+    ],
+    "day sums": [
+     0,
+     -1
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 6,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     31,
+     102
+    ],
+    "day sums": [
+     0,
+     -3
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (20.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     31,
+     153
+    ],
+    "day sums": [
+     0,
+     5
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "index": [
+     31,
+     60
+    ],
+    "day sums": [
+     0,
+     -1
+    ]
+   }
+  },
+  "classes (-2, 1): sum moves (8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "index": [
+     31,
+     50
+    ],
+    "day sums": [
+     0,
+     1
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (-12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     15,
+     137
+    ],
+    "day sums": [
+     -6,
+     3
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (-4.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "index": [
+     16,
+     62
+    ],
+    "day sums": [
+     0,
+     -1
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (-4.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -3,
+     -2,
+     -2,
+     -1
+    ],
+    "b": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     27,
+     41
+    ],
+    "day sums": [
+     2,
+     -3
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (-4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 184,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     15,
+     195
+    ],
+    "day sums": [
+     -6,
+     5
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (-4.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     3,
+     4,
+     4,
+     3,
+     2,
+     1
+    ],
+    "b": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -3,
+     -3,
+     -2,
+     -1
+    ],
+    "index": [
+     223,
+     17
+    ],
+    "day sums": [
+     0,
+     -1
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (-4.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     164,
+     64
+    ],
+    "day sums": [
+     2,
+     -3
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (-8.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     34,
+     157
+    ],
+    "day sums": [
+     -2,
+     3
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (-8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 84,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     20,
+     157
+    ],
+    "day sums": [
+     -4,
+     3
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (-8.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     101,
+     137
+    ],
+    "day sums": [
+     -2,
+     3
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (0.0, -12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     194,
+     41
+    ],
+    "day sums": [
+     6,
+     -3
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (0.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 184,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -2,
+     -2,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     8,
+     131
+    ],
+    "day sums": [
+     -4,
+     5
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (0.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 84,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -3,
+     -2,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     27,
+     128
+    ],
+    "day sums": [
+     2,
+     -3
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (0.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 4752,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 5,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     53,
+     195
+    ],
+    "day sums": [
+     0,
+     5
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (0.0, 12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     130,
+     64
+    ],
+    "day sums": [
+     6,
+     -3
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (0.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 184,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -2,
+     -2,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     8,
+     195
+    ],
+    "day sums": [
+     -4,
+     5
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (0.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 84,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     2,
+     2,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     89,
+     189
+    ],
+    "day sums": [
+     2,
+     -1
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     45,
+     98
+    ],
+    "day sums": [
+     -6,
+     3
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (4.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     -2,
+     -2,
+     -3,
+     -4,
+     -3,
+     -3,
+     -2,
+     -1
+    ],
+    "index": [
+     91,
+     10
+    ],
+    "day sums": [
+     0,
+     1
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (4.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "b": [
+     -1,
+     -3,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "index": [
+     71,
+     14
+    ],
+    "day sums": [
+     2,
+     -3
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 184,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -4,
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     25,
+     131
+    ],
+    "day sums": [
+     -6,
+     5
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (4.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     16,
+     70
+    ],
+    "day sums": [
+     0,
+     1
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (4.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "b": [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     71,
+     97
+    ],
+    "day sums": [
+     2,
+     -3
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (8.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     34,
+     47
+    ],
+    "day sums": [
+     -2,
+     3
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 84,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     3,
+     131
+    ],
+    "day sums": [
+     -4,
+     5
+    ]
+   }
+  },
+  "classes (0, -1): sum moves (8.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -2,
+     -2,
+     -4,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     7,
+     98
+    ],
+    "day sums": [
+     -2,
+     3
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (-12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     16,
+     148
+    ],
+    "day sums": [
+     0,
+     0
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (-4.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 48,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     34,
+     219
+    ],
+    "day sums": [
+     -2,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (-4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 264,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -2,
+     -2,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     8,
+     197
+    ],
+    "day sums": [
+     -4,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (-4.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 48,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     2,
+     2,
+     3,
+     5,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     38,
+     231
+    ],
+    "day sums": [
+     -2,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (-8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 16,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 6,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     4,
+     3,
+     1
+    ],
+    "index": [
+     80,
+     238
+    ],
+    "day sums": [
+     -2,
+     2
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (0.0, -12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     99,
+     223
+    ],
+    "day sums": [
+     0,
+     0
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (0.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 264,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     2,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     20,
+     156
+    ],
+    "day sums": [
+     -4,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (0.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 16,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 6,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -2,
+     -2,
+     -3,
+     -4,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     9,
+     127
+    ],
+    "day sums": [
+     2,
+     -2
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (0.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 14784,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 1,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     15,
+     194
+    ],
+    "day sums": [
+     -6,
+     6
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (0.0, 12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     16,
+     140
+    ],
+    "day sums": [
+     0,
+     0
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (0.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 264,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -2,
+     -2,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     4,
+     3,
+     2,
+     2,
+     1
+    ],
+    "index": [
+     8,
+     216
+    ],
+    "day sums": [
+     -4,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (0.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 16,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 6,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "b": [
+     2,
+     2,
+     3,
+     4,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     112,
+     230
+    ],
+    "day sums": [
+     2,
+     -2
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     91,
+     223
+    ],
+    "day sums": [
+     0,
+     0
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (4.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 48,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -2,
+     -2,
+     -4,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     7,
+     197
+    ],
+    "day sums": [
+     -2,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 264,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     3,
+     219
+    ],
+    "day sums": [
+     -4,
+     4
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (4.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 48,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     20,
+     138
+    ],
+    "day sums": [
+     -4,
+     2
+    ]
+   }
+  },
+  "classes (0, 0): sum moves (8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 16,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 6,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -3,
+     -1
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     2,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     1,
+     159
+    ],
+    "day sums": [
+     -2,
+     2
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (-12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     194,
+     141
+    ],
+    "day sums": [
+     6,
+     -3
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (-4.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     3,
+     4,
+     4,
+     3,
+     2,
+     1
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     223,
+     169
+    ],
+    "day sums": [
+     0,
+     -1
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (-4.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     96,
+     142
+    ],
+    "day sums": [
+     -2,
+     3
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (-4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 184,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     20,
+     153
+    ],
+    "day sums": [
+     -4,
+     5
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (-4.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     140,
+     169
+    ],
+    "day sums": [
+     0,
+     -1
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (-4.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     38,
+     198
+    ],
+    "day sums": [
+     -2,
+     3
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (-8.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     77,
+     102
+    ],
+    "day sums": [
+     2,
+     -3
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (-8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 84,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     67,
+     141
+    ],
+    "day sums": [
+     4,
+     -3
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (-8.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     89,
+     141
+    ],
+    "day sums": [
+     2,
+     -3
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (0.0, -12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -4,
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     25,
+     142
+    ],
+    "day sums": [
+     -6,
+     3
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (0.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 184,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     15,
+     153
+    ],
+    "day sums": [
+     -6,
+     5
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (0.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 84,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -2,
+     -2,
+     -4,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     4,
+     2,
+     1
+    ],
+    "index": [
+     7,
+     237
+    ],
+    "day sums": [
+     -2,
+     3
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (0.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 4752,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 5,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     53,
+     108
+    ],
+    "day sums": [
+     0,
+     -5
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (0.0, 12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     45,
+     198
+    ],
+    "day sums": [
+     -6,
+     3
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (0.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 184,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -4,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     3,
+     3,
+     5,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     21,
+     225
+    ],
+    "day sums": [
+     -2,
+     3
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (0.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 84,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -2,
+     -2,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     8,
+     198
+    ],
+    "day sums": [
+     -4,
+     3
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "index": [
+     152,
+     82
+    ],
+    "day sums": [
+     6,
+     -3
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (4.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     16,
+     211
+    ],
+    "day sums": [
+     0,
+     -1
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (4.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     75,
+     175
+    ],
+    "day sums": [
+     -2,
+     3
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 184,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -2,
+     -2,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     4,
+     3,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     8,
+     215
+    ],
+    "day sums": [
+     -4,
+     5
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (4.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     3,
+     4,
+     4,
+     3,
+     2,
+     1
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     223,
+     177
+    ],
+    "day sums": [
+     0,
+     1
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (4.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     63,
+     175
+    ],
+    "day sums": [
+     -2,
+     3
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (8.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     138,
+     102
+    ],
+    "day sums": [
+     2,
+     -3
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 84,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -3,
+     -2,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     27,
+     213
+    ],
+    "day sums": [
+     2,
+     -3
+    ]
+   }
+  },
+  "classes (0, 1): sum moves (8.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "index": [
+     143,
+     82
+    ],
+    "day sums": [
+     2,
+     -3
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (-12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 20,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -3,
+     -3,
+     -2,
+     -1
+    ],
+    "index": [
+     141,
+     26
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (-20.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     173,
+     195
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (-4.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 96,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     -1
+    ],
+    "index": [
+     44,
+     114
+    ],
+    "day sums": [
+     -5,
+     3
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (-4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 208,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 10,
+    "phase": 0,
+    "a": [
+     -1,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     -1,
+     -3,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "index": [
+     72,
+     14
+    ],
+    "day sums": [
+     1,
+     -3
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (-4.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 96,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -3,
+     -3,
+     -2,
+     -1
+    ],
+    "index": [
+     44,
+     26
+    ],
+    "day sums": [
+     -5,
+     3
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (-8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 40,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     0,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     3,
+     2,
+     2,
+     1
+    ],
+    "index": [
+     74,
+     202
+    ],
+    "day sums": [
+     -1,
+     1
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (0.0, -12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 20,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     4,
+     2,
+     1
+    ],
+    "b": [
+     -1,
+     -3,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "index": [
+     237,
+     14
+    ],
+    "day sums": [
+     3,
+     -3
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (0.0, -20.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "index": [
+     153,
+     4
+    ],
+    "day sums": [
+     5,
+     -5
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (0.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 208,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 10,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -3,
+     -2,
+     -2,
+     -1
+    ],
+    "b": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     37,
+     137
+    ],
+    "day sums": [
+     -1,
+     3
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (0.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 40,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "index": [
+     50,
+     121
+    ],
+    "day sums": [
+     1,
+     -1
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (0.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 4576,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 2,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     44,
+     131
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (0.0, 12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 20,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -2,
+     -1
+    ],
+    "index": [
+     198,
+     2
+    ],
+    "day sums": [
+     3,
+     -3
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (0.0, 20.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     2,
+     3,
+     4,
+     6,
+     4,
+     3,
+     2,
+     1
+    ],
+    "b": [
+     0,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     235,
+     86
+    ],
+    "day sums": [
+     5,
+     -5
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (0.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 208,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 10,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     60,
+     47
+    ],
+    "day sums": [
+     -1,
+     3
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (0.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 40,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     0,
+     0,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     113,
+     54
+    ],
+    "day sums": [
+     1,
+     -1
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 20,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     2,
+     1
+    ],
+    "b": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     213,
+     47
+    ],
+    "day sums": [
+     -3,
+     3
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (20.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 4,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "index": [
+     44,
+     66
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (4.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 96,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     39,
+     195
+    ],
+    "day sums": [
+     -3,
+     5
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 208,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 10,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     50,
+     64
+    ],
+    "day sums": [
+     1,
+     -3
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (4.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 96,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 10,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     44,
+     47
+    ],
+    "day sums": [
+     -5,
+     3
+    ]
+   }
+  },
+  "classes (1, -1): sum moves (8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 40,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -3,
+     -2,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     37,
+     165
+    ],
+    "day sums": [
+     -1,
+     1
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (-12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 6,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     2,
+     208
+    ],
+    "day sums": [
+     -3,
+     0
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (-20.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     195,
+     208
+    ],
+    "day sums": [
+     5,
+     0
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (-4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     146,
+     31
+    ],
+    "day sums": [
+     -1,
+     0
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (-8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     207,
+     31
+    ],
+    "day sums": [
+     1,
+     0
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (0.0, -12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 6,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     175,
+     31
+    ],
+    "day sums": [
+     3,
+     0
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (0.0, -20.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     44,
+     31
+    ],
+    "day sums": [
+     -5,
+     0
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (0.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     72,
+     31
+    ],
+    "day sums": [
+     1,
+     0
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (0.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -3,
+     -2,
+     -2,
+     -1
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     37,
+     31
+    ],
+    "day sums": [
+     -1,
+     0
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (0.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 112,
+   "smallest": {
+    "period": 24,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     108,
+     31
+    ],
+    "day sums": [
+     -5,
+     0
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (0.0, 12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 6,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     175,
+     31
+    ],
+    "day sums": [
+     3,
+     0
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (0.0, 20.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     44,
+     31
+    ],
+    "day sums": [
+     -5,
+     0
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (0.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     185,
+     31
+    ],
+    "day sums": [
+     1,
+     0
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (0.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     182,
+     31
+    ],
+    "day sums": [
+     -1,
+     0
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 6,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     102,
+     31
+    ],
+    "day sums": [
+     -3,
+     0
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (20.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     153,
+     31
+    ],
+    "day sums": [
+     5,
+     0
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     60,
+     31
+    ],
+    "day sums": [
+     -1,
+     0
+    ]
+   }
+  },
+  "classes (1, -2): sum moves (8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     50,
+     31
+    ],
+    "day sums": [
+     1,
+     0
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (-12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     141,
+     194
+    ],
+    "day sums": [
+     -3,
+     6
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (-4.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     169,
+     223
+    ],
+    "day sums": [
+     -1,
+     0
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (-4.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     142,
+     96
+    ],
+    "day sums": [
+     3,
+     -2
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (-4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 184,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     108,
+     194
+    ],
+    "day sums": [
+     -5,
+     6
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (-4.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     169,
+     140
+    ],
+    "day sums": [
+     -1,
+     0
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (-4.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     142,
+     135
+    ],
+    "day sums": [
+     3,
+     -2
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (-8.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     102,
+     77
+    ],
+    "day sums": [
+     -3,
+     2
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (-8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 84,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "b": [
+     2,
+     2,
+     4,
+     5,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     39,
+     232
+    ],
+    "day sums": [
+     -3,
+     2
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (-8.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "index": [
+     82,
+     158
+    ],
+    "day sums": [
+     -3,
+     2
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (0.0, -12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -4,
+     -3,
+     -2,
+     -1,
+     0
+    ],
+    "index": [
+     142,
+     25
+    ],
+    "day sums": [
+     3,
+     -6
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (0.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 184,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "index": [
+     44,
+     219
+    ],
+    "day sums": [
+     -5,
+     4
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (0.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 84,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     50,
+     150
+    ],
+    "day sums": [
+     1,
+     -2
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (0.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 4752,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 5,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     44,
+     186
+    ],
+    "day sums": [
+     -5,
+     0
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (0.0, 12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     198,
+     45
+    ],
+    "day sums": [
+     3,
+     -6
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (0.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 184,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "index": [
+     44,
+     110
+    ],
+    "day sums": [
+     -5,
+     4
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (0.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 84,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -1,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     72,
+     162
+    ],
+    "day sums": [
+     1,
+     -2
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 24,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 2,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     1,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     82,
+     152
+    ],
+    "day sums": [
+     -3,
+     6
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (4.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     -1,
+     -2,
+     -3,
+     -4,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "index": [
+     211,
+     16
+    ],
+    "day sums": [
+     -1,
+     0
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (4.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     175,
+     75
+    ],
+    "day sums": [
+     3,
+     -2
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 184,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 6,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     44,
+     130
+    ],
+    "day sums": [
+     -5,
+     6
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (4.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     4,
+     3,
+     2,
+     1
+    ],
+    "index": [
+     177,
+     223
+    ],
+    "day sums": [
+     1,
+     0
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (4.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "b": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    "index": [
+     175,
+     63
+    ],
+    "day sums": [
+     3,
+     -2
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (8.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     102,
+     138
+    ],
+    "day sums": [
+     -3,
+     2
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 84,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -3,
+     -2,
+     -2,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     3,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     37,
+     201
+    ],
+    "day sums": [
+     -1,
+     2
+    ]
+   }
+  },
+  "classes (1, 0): sum moves (8.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 12,
+    "phase": 0,
+    "a": [
+     0,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "index": [
+     82,
+     143
+    ],
+    "day sums": [
+     -3,
+     2
+    ]
+   }
+  },
+  "classes (1, 1): sum moves (0.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 224,
+   "smallest": {
+    "period": 24,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0
+    ],
+    "b": [
+     1,
+     2,
+     2,
+     4,
+     3,
+     2,
+     1,
+     1
+    ],
+    "index": [
+     108,
+     215
+    ],
+    "day sums": [
+     -5,
+     5
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (-12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 6,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -3,
+     -3,
+     -2,
+     -1
+    ],
+    "index": [
+     208,
+     26
+    ],
+    "day sums": [
+     0,
+     3
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (-20.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     0,
+     -1,
+     -1,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     208,
+     86
+    ],
+    "day sums": [
+     0,
+     -5
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (-4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     -2,
+     -2,
+     -3,
+     -4,
+     -3,
+     -3,
+     -2,
+     -1
+    ],
+    "index": [
+     208,
+     10
+    ],
+    "day sums": [
+     0,
+     1
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (-8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     0,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     208,
+     79
+    ],
+    "day sums": [
+     0,
+     -1
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (0.0, -12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 6,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -2,
+     -1
+    ],
+    "index": [
+     208,
+     2
+    ],
+    "day sums": [
+     0,
+     -3
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (0.0, -20.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 2,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     208,
+     195
+    ],
+    "day sums": [
+     0,
+     5
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (0.0, -4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     208,
+     54
+    ],
+    "day sums": [
+     0,
+     -1
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (0.0, -8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     -1,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     208,
+     57
+    ],
+    "day sums": [
+     0,
+     1
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (0.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 112,
+   "smallest": {
+    "period": 24,
+    "largest separation L1": 4,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -4,
+     -3,
+     -2,
+     -1,
+     -1
+    ],
+    "index": [
+     208,
+     24
+    ],
+    "day sums": [
+     0,
+     -5
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (0.0, 12.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 6,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -2,
+     -1
+    ],
+    "index": [
+     208,
+     2
+    ],
+    "day sums": [
+     0,
+     -3
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (0.0, 20.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0
+    ],
+    "index": [
+     208,
+     195
+    ],
+    "day sums": [
+     0,
+     5
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (0.0, 4.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     -2,
+     -3,
+     -3,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1
+    ],
+    "index": [
+     208,
+     6
+    ],
+    "day sums": [
+     0,
+     -1
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (0.0, 8.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "index": [
+     208,
+     90
+    ],
+    "day sums": [
+     0,
+     1
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (12.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 6,
+   "smallest": {
+    "period": 20,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "index": [
+     31,
+     175
+    ],
+    "day sums": [
+     0,
+     3
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (20.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 2,
+   "smallest": {
+    "period": 12,
+    "largest separation L1": 3,
+    "meetings per period": 2,
+    "phase": 1,
+    "a": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "b": [
+     -1,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1,
+     -1,
+     0
+    ],
+    "index": [
+     31,
+     44
+    ],
+    "day sums": [
+     0,
+     -5
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (4.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 8,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 5,
+    "meetings per period": 4,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     0,
+     -1,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "index": [
+     208,
+     93
+    ],
+    "day sums": [
+     0,
+     1
+    ]
+   }
+  },
+  "classes (2, -1): sum moves (8.0, 0.0) per 60 ticks (free: (0, 0))": {
+   "pairs": 12,
+   "smallest": {
+    "period": 60,
+    "largest separation L1": 4,
+    "meetings per period": 8,
+    "phase": 0,
+    "a": [
+     1,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "b": [
+     -1,
+     -2,
+     -2,
+     -3,
+     -2,
+     -2,
+     -1,
+     0
+    ],
+    "index": [
+     208,
+     32
+    ],
+    "day sums": [
+     0,
+     -1
+    ]
+   }
+  }
+ },
+ "R3 (ii), 3 random roots, one pixel": {
+  "counts": {
+   "sets x phases": 160000,
+   "returned": 22802,
+   "free periodic": 27312,
+   "returned though the classes differ": 52,
+   "class patterns of those": {
+    "[0, 1, 1]": 30,
+    "[-1, -1, 0]": 20,
+    "[-1, 0, 1]": 2
+   }
+  },
+  "cases": [
+   {
+    "phase": 1,
+    "classes": [
+     0,
+     1,
+     1
+    ],
+    "period": 80,
+    "meetings per period": 2,
+    "largest diameter L1": 11,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     [
+      -1,
+      -2,
+      -2,
+      -3,
+      -2,
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      -1
+     ]
+    ],
+    "index": [
+     145,
+     35,
+     114
+    ],
+    "products": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "phase": 1,
+    "classes": [
+     1,
+     0,
+     1
+    ],
+    "period": 80,
+    "meetings per period": 2,
+    "largest diameter L1": 11,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      -1,
+      -1,
+      -2,
+      -3,
+      -2,
+      -2,
+      -1,
+      -1
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "index": [
+     41,
+     152,
+     98
+    ],
+    "products": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "phase": 1,
+    "classes": [
+     0,
+     -1,
+     -1
+    ],
+    "period": 80,
+    "meetings per period": 2,
+    "largest diameter L1": 11,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      1,
+      2,
+      3,
+      4,
+      4,
+      3,
+      2,
+      1
+     ],
+     [
+      1,
+      1,
+      2,
+      3,
+      2,
+      2,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "index": [
+     223,
+     198,
+     141
+    ],
+    "products": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "phase": 3,
+    "classes": [
+     0,
+     1,
+     1
+    ],
+    "period": 80,
+    "meetings per period": 2,
+    "largest diameter L1": 11,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     [
+      -1,
+      -2,
+      -2,
+      -3,
+      -2,
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      -1
+     ]
+    ],
+    "index": [
+     145,
+     35,
+     114
+    ],
+    "products": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "phase": 3,
+    "classes": [
+     1,
+     0,
+     1
+    ],
+    "period": 80,
+    "meetings per period": 2,
+    "largest diameter L1": 11,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      -1,
+      -1,
+      -2,
+      -3,
+      -2,
+      -2,
+      -1,
+      -1
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "index": [
+     41,
+     152,
+     98
+    ],
+    "products": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "phase": 3,
+    "classes": [
+     0,
+     -1,
+     -1
+    ],
+    "period": 80,
+    "meetings per period": 2,
+    "largest diameter L1": 11,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      1,
+      2,
+      3,
+      4,
+      4,
+      3,
+      2,
+      1
+     ],
+     [
+      1,
+      1,
+      2,
+      3,
+      2,
+      2,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "index": [
+     223,
+     198,
+     141
+    ],
+    "products": [
+     0,
+     0,
+     -1
+    ]
+   }
+  ]
+ },
+ "R3 (ii), 3 random roots, block": {
+  "counts": {
+   "sets x phases": 160000,
+   "returned": 24432,
+   "free periodic": 27312,
+   "returned though the classes differ": 20,
+   "class patterns of those": {
+    "[0, 1, 1]": 10,
+    "[-1, -1, 0]": 10
+   }
+  },
+  "cases": [
+   {
+    "phase": 1,
+    "classes": [
+     0,
+     -1,
+     -1
+    ],
+    "period": 40,
+    "meetings per period": 2,
+    "largest diameter L1": 7,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      1,
+      2,
+      3,
+      4,
+      4,
+      3,
+      2,
+      1
+     ],
+     [
+      1,
+      1,
+      2,
+      3,
+      2,
+      2,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "index": [
+     223,
+     198,
+     141
+    ],
+    "products": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "phase": 0,
+    "classes": [
+     1,
+     0,
+     1
+    ],
+    "period": 40,
+    "meetings per period": 2,
+    "largest diameter L1": 9,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      -1,
+      -2,
+      -3,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+     ],
+     [
+      0,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "index": [
+     171,
+     15,
+     155
+    ],
+    "products": [
+     1,
+     -1,
+     -1
+    ]
+   },
+   {
+    "phase": 0,
+    "classes": [
+     -1,
+     -1,
+     0
+    ],
+    "period": 40,
+    "meetings per period": 2,
+    "largest diameter L1": 11,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      -2,
+      -3,
+      -4,
+      -6,
+      -5,
+      -4,
+      -2,
+      -1
+     ],
+     [
+      1,
+      1,
+      2,
+      3,
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      1,
+      2,
+      3,
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ],
+    "index": [
+     2,
+     200,
+     224
+    ],
+    "products": [
+     -1,
+     -1,
+     1
+    ]
+   },
+   {
+    "phase": 0,
+    "classes": [
+     -1,
+     -1,
+     0
+    ],
+    "period": 120,
+    "meetings per period": 10,
+    "largest diameter L1": 6,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      0,
+      -1,
+      -1,
+      -2,
+      -1,
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    ],
+    "index": [
+     66,
+     86,
+     148
+    ],
+    "products": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "phase": 0,
+    "classes": [
+     1,
+     0,
+     1
+    ],
+    "period": 120,
+    "meetings per period": 10,
+    "largest diameter L1": 8,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      2,
+      2,
+      3,
+      4,
+      3,
+      2,
+      1,
+      1
+     ],
+     [
+      0,
+      -1,
+      -1,
+      -2,
+      -1,
+      0,
+      0,
+      0
+     ],
+     [
+      -1,
+      0,
+      -1,
+      -1,
+      -1,
+      0,
+      0,
+      0
+     ]
+    ],
+    "index": [
+     227,
+     87,
+     74
+    ],
+    "products": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "phase": 0,
+    "classes": [
+     1,
+     1,
+     0
+    ],
+    "period": 120,
+    "meetings per period": 6,
+    "largest diameter L1": 9,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      -1,
+      -1,
+      0
+     ],
+     [
+      1,
+      2,
+      2,
+      4,
+      3,
+      3,
+      2,
+      1
+     ],
+     [
+      0,
+      -1,
+      -1,
+      -2,
+      -2,
+      -1,
+      -1,
+      -1
+     ]
+    ],
+    "index": [
+     106,
+     217,
+     81
+    ],
+    "products": [
+     -1,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "R3 (ii), 4 random roots, one pixel": {
+  "counts": {
+   "sets x phases": 160000,
+   "returned": 9072,
+   "free periodic": 13376,
+   "returned though the classes differ": 12,
+   "class patterns of those": {
+    "[0, 0, 1, 1]": 8,
+    "[-1, -1, 0, 0]": 4
+   }
+  },
+  "cases": [
+   {
+    "phase": 1,
+    "classes": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "period": 120,
+    "meetings per period": 8,
+    "largest diameter L1": 9,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      -1,
+      -1,
+      -1,
+      -2,
+      -2,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      0,
+      -1,
+      -1,
+      -2,
+      -2,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      -1,
+      -1,
+      -2,
+      -2,
+      -1,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      0,
+      -1,
+      0,
+      -1,
+      -1,
+      -1,
+      0,
+      0
+     ]
+    ],
+    "index": [
+     59,
+     81,
+     52,
+     95
+    ],
+    "products": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "phase": 3,
+    "classes": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "period": 120,
+    "meetings per period": 8,
+    "largest diameter L1": 9,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      -1,
+      -1,
+      -1,
+      -2,
+      -2,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      0,
+      -1,
+      -1,
+      -2,
+      -2,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      -1,
+      -1,
+      -2,
+      -2,
+      -1,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      0,
+      -1,
+      0,
+      -1,
+      -1,
+      -1,
+      0,
+      0
+     ]
+    ],
+    "index": [
+     59,
+     81,
+     52,
+     95
+    ],
+    "products": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "phase": 1,
+    "classes": [
+     -1,
+     0,
+     0,
+     -1
+    ],
+    "period": 240,
+    "meetings per period": 34,
+    "largest diameter L1": 8,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      1,
+      2,
+      2,
+      4,
+      3,
+      2,
+      1,
+      1
+     ],
+     [
+      2,
+      3,
+      4,
+      6,
+      5,
+      4,
+      3,
+      1
+     ],
+     [
+      -1,
+      -2,
+      -3,
+      -4,
+      -4,
+      -3,
+      -2,
+      -1
+     ],
+     [
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      0,
+      0,
+      0
+     ]
+    ],
+    "index": [
+     215,
+     238,
+     16,
+     108
+    ],
+    "products": [
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "phase": 3,
+    "classes": [
+     -1,
+     0,
+     0,
+     -1
+    ],
+    "period": 240,
+    "meetings per period": 34,
+    "largest diameter L1": 8,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      1,
+      2,
+      2,
+      4,
+      3,
+      2,
+      1,
+      1
+     ],
+     [
+      2,
+      3,
+      4,
+      6,
+      5,
+      4,
+      3,
+      1
+     ],
+     [
+      -1,
+      -2,
+      -3,
+      -4,
+      -4,
+      -3,
+      -2,
+      -1
+     ],
+     [
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      0,
+      0,
+      0
+     ]
+    ],
+    "index": [
+     215,
+     238,
+     16,
+     108
+    ],
+    "products": [
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "phase": 1,
+    "classes": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "period": 240,
+    "meetings per period": 6,
+    "largest diameter L1": 11,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      -1,
+      -1,
+      -2,
+      -3,
+      -2,
+      -2,
+      -1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      -1,
+      -2,
+      -2,
+      -3,
+      -2,
+      -1,
+      0,
+      0
+     ],
+     [
+      -1,
+      -2,
+      -3,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+     ]
+    ],
+    "index": [
+     42,
+     114,
+     35,
+     15
+    ],
+    "products": [
+     0,
+     0,
+     1,
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "phase": 3,
+    "classes": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "period": 240,
+    "meetings per period": 6,
+    "largest diameter L1": 11,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      -1,
+      -1,
+      -2,
+      -3,
+      -2,
+      -2,
+      -1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      -1,
+      -2,
+      -2,
+      -3,
+      -2,
+      -1,
+      0,
+      0
+     ],
+     [
+      -1,
+      -2,
+      -3,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+     ]
+    ],
+    "index": [
+     42,
+     114,
+     35,
+     15
+    ],
+    "products": [
+     0,
+     0,
+     1,
+     -1,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "R3 (ii), 4 random roots, block": {
+  "counts": {
+   "sets x phases": 160000,
+   "returned": 10281,
+   "free periodic": 13376,
+   "returned though the classes differ": 19,
+   "class patterns of those": {
+    "[0, 0, 1, 1]": 9,
+    "[-1, -1, 0, 0]": 10
+   }
+  },
+  "cases": [
+   {
+    "phase": 1,
+    "classes": [
+     -1,
+     0,
+     0,
+     -1
+    ],
+    "period": 40,
+    "meetings per period": 2,
+    "largest diameter L1": 10,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      -1,
+      -1,
+      -2,
+      -2,
+      -2,
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      -1,
+      -2,
+      -2,
+      -2,
+      -2,
+      -1
+     ],
+     [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "index": [
+     175,
+     51,
+     78,
+     151
+    ],
+    "products": [
+     0,
+     1,
+     -1,
+     -1,
+     0,
+     -1
+    ]
+   },
+   {
+    "phase": 3,
+    "classes": [
+     -1,
+     0,
+     0,
+     -1
+    ],
+    "period": 40,
+    "meetings per period": 2,
+    "largest diameter L1": 10,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      -1,
+      -1,
+      -2,
+      -2,
+      -2,
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      -1,
+      -2,
+      -2,
+      -2,
+      -2,
+      -1
+     ],
+     [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "index": [
+     175,
+     51,
+     78,
+     151
+    ],
+    "products": [
+     0,
+     1,
+     -1,
+     -1,
+     0,
+     -1
+    ]
+   },
+   {
+    "phase": 0,
+    "classes": [
+     0,
+     0,
+     -1,
+     -1
+    ],
+    "period": 120,
+    "meetings per period": 10,
+    "largest diameter L1": 7,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      -1,
+      -1,
+      -2,
+      -2,
+      -2,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+     ],
+     [
+      0,
+      -1,
+      -1,
+      -2,
+      -1,
+      -1,
+      0,
+      0
+     ]
+    ],
+    "index": [
+     104,
+     49,
+     66,
+     86
+    ],
+    "products": [
+     1,
+     0,
+     0,
+     1,
+     -1,
+     -1
+    ]
+   },
+   {
+    "phase": 0,
+    "classes": [
+     1,
+     0,
+     1,
+     0
+    ],
+    "period": 120,
+    "meetings per period": 16,
+    "largest diameter L1": 9,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      -2,
+      -2,
+      -3,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+     ],
+     [
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    "index": [
+     142,
+     13,
+     192,
+     219
+    ],
+    "products": [
+     0,
+     -1,
+     0,
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "phase": 2,
+    "classes": [
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "period": 120,
+    "meetings per period": 10,
+    "largest diameter L1": 9,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      1,
+      1,
+      2,
+      3,
+      3,
+      2,
+      2,
+      1
+     ],
+     [
+      -2,
+      -3,
+      -4,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2
+     ],
+     [
+      -1,
+      -1,
+      -2,
+      -2,
+      -1,
+      -1,
+      -1,
+      0
+     ],
+     [
+      -1,
+      -1,
+      -1,
+      -2,
+      -1,
+      0,
+      0,
+      0
+     ]
+    ],
+    "index": [
+     202,
+     0,
+     53,
+     65
+    ],
+    "products": [
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "phase": 0,
+    "classes": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "period": 120,
+    "meetings per period": 10,
+    "largest diameter L1": 10,
+    "sum moved per period": [
+     0,
+     0
+    ],
+    "roots": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      -1,
+      -2,
+      -3,
+      -4,
+      -4,
+      -3,
+      -2,
+      -1
+     ],
+     [
+      2,
+      2,
+      3,
+      4,
+      3,
+      3,
+      2,
+      1
+     ],
+     [
+      -1,
+      0,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      0
+     ]
+    ],
+    "index": [
+     170,
+     16,
+     229,
+     72
+    ],
+    "products": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+# M4 Predictions (`TheMoversPermuteTheFive`)
+
+Written before running `sims/batch30/M4/run.py`.
+
+1. **Mover count and pairings:** Among the `240` E8 roots (`rl`), exactly `20` have `tickKind r = .nuCSinglet` (`10` opposite root pairs `{±m_0, ..., ±m_9}`). Exactly `6` have `tickKind = .gluon`, `2` have `tickKind = .W`, and `5` are `chiFive` (`tickKind = .eC`).
+2. **Orthogonality to gauge sector:** Every mover root `m` has `pair m g = 0` for all `6` gluon roots (`tickKind = .gluon`) and all `2` W roots (`tickKind = .W`). Therefore all `10` mover reflections fix all `6` gluons and both W roots pointwise.
+3. **Permutation action on `chiFive` (`S₅`):** For each of the `10` unordered pairs `{j, k} ⊂ Fin 5` (`j < k`), `chiFive j - chiFive k` (or `chiFive k - chiFive j`) IS a mover root in `rl` (wait — let's check both possibilities: either `m = ±(chiFive j - chiFive k)` directly because `pair (chiFive j) (chiFive k) = 1` so `(chiFive j - chiFive k)² = 2 + 2 - 2 = 2`! Let's predict verbatim: each difference `chiFive j - chiFive k` has norm `2`, lies in `rl` with `tickKind = .nuCSinglet`, and its reflection swaps `chiFive j ↔ chiFive k` while fixing the other three `chiFive` roots!).
+4. **Group order and `W^6`:** The `4` adjacent-transposition reflections `s_{chiFive k - chiFive (k+1)}` (`k = 0, 1, 2, 3`) generate a Weyl subgroup of order **exact `120 = 5!`** (`8 × 8` integer matrices), faithful on `chiFive` (`S₅`), and `W^6` (`Batch9.TickIsThreeClocks.W6`) equals one of those `120` elements (`(0 1 2 3 4)` 5-cycle on `chiFive`!).
+5. **What I do not know before running:** Exact maximal word length needed to list all `120` elements from the `4` generators (at most `10`, since Coxeter length in `S₅` is `≤ C(5,2) = 10`), and which signed order `(k+1, k)` vs `(k, k+1)` gives `W^6` directly vs `W^-6`.

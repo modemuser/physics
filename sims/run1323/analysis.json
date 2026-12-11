@@ -1,0 +1,38 @@
+{
+ "map xyz m=0.4": {
+  "C_avg": 2.029756038313854,
+  "C_one_momentum_m_cot_m_over_m": 2.3652224200391103,
+  "fall_law_avg_over_momenta": 1.153745955719053,
+  "fall_measured": 1.1890640667249093,
+  "relative_gap": 0.03061168780768971
+ },
+ "palindrome xyz,zyx m=0.4": {
+  "C_avg": 2.0003882455544546,
+  "C_one_momentum_m_cot_m_over_m": 2.3652224200391103,
+  "fall_law_avg_over_momenta": 1.1386669240203149,
+  "fall_measured": 1.171964363297713,
+  "relative_gap": 0.029242475191809548
+ },
+ "map xyz m=0.8": {
+  "C_avg": 0.9279252587473834,
+  "C_one_momentum_m_cot_m_over_m": 0.9712146006504743,
+  "fall_law_avg_over_momenta": 1.0889317334202013,
+  "fall_measured": 1.0803989277026695,
+  "relative_gap": -0.00783594182780521
+ },
+ "palindrome xyz,zyx m=0.8": {
+  "C_avg": 0.9017070216097981,
+  "C_one_momentum_m_cot_m_over_m": 0.9712146006504743,
+  "fall_law_avg_over_momenta": 1.0586999709871667,
+  "fall_measured": 1.0500222130426258,
+  "relative_gap": -0.008196616777508292
+ },
+ "ratio map xyz": {
+  "law_avg_over_momenta": 0.9438227956704236,
+  "measured": 0.9086128812877671
+ },
+ "ratio palindrome xyz,zyx": {
+  "law_avg_over_momenta": 0.9297714271432359,
+  "measured": 0.8959506329083571
+ }
+}

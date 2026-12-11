@@ -1,0 +1,692 @@
+{
+ "total": {
+  "machines": 54,
+  "with_reversing": 22,
+  "with_flip": 0,
+  "with_mirror_only": 16,
+  "without_mirror_only": 4,
+  "both": 2,
+  "nand": 0,
+  "with_symmetry_flip": 0
+ },
+ "detail": {
+  "p<-q,q<-r,r<-p s=(-1, -1, -1) sum=-3": {
+   "n": 8,
+   "mirror": [
+    1
+   ],
+   "wires": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-q,q<-r,r<-p s=(-1, -1, 0) sum=-2": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-q,q<-r,r<-p s=(-1, -1, 1) sum=-1": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-q,q<-r,r<-p s=(-1, 0, -1) sum=-2": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-q,q<-r,r<-p s=(-1, 0, 0) sum=-1": {
+   "n": 8,
+   "mirror": [
+    1
+   ],
+   "wires": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-q,q<-r,r<-p s=(-1, 0, 1) sum=0": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-q,q<-r,r<-p s=(-1, 1, -1) sum=-1": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-q,q<-r,r<-p s=(-1, 1, 0) sum=0": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-q,q<-r,r<-p s=(-1, 1, 1) sum=1": {
+   "n": 8,
+   "mirror": [
+    1
+   ],
+   "wires": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-q,q<-r,r<-p s=(0, -1, -1) sum=-2": {
+   "n": 8,
+   "mirror": [
+    1
+   ],
+   "wires": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-q,q<-r,r<-p s=(0, -1, 0) sum=-1": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-q,q<-r,r<-p s=(0, -1, 1) sum=0": {
+   "n": 8,
+   "mirror": [
+    0
+   ],
+   "wires": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-q,q<-r,r<-p s=(0, 0, -1) sum=-1": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-q,q<-r,r<-p s=(0, 0, 0) sum=0": {
+   "n": 16,
+   "mirror": [
+    0,
+    1
+   ],
+   "wires": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-q,q<-r,r<-p s=(0, 0, 1) sum=1": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-q,q<-r,r<-p s=(0, 1, -1) sum=0": {
+   "n": 8,
+   "mirror": [
+    0
+   ],
+   "wires": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-q,q<-r,r<-p s=(0, 1, 0) sum=1": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-q,q<-r,r<-p s=(0, 1, 1) sum=2": {
+   "n": 8,
+   "mirror": [
+    1
+   ],
+   "wires": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-q,q<-r,r<-p s=(1, -1, -1) sum=-1": {
+   "n": 8,
+   "mirror": [
+    1
+   ],
+   "wires": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-q,q<-r,r<-p s=(1, -1, 0) sum=0": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-q,q<-r,r<-p s=(1, -1, 1) sum=1": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-q,q<-r,r<-p s=(1, 0, -1) sum=0": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-q,q<-r,r<-p s=(1, 0, 0) sum=1": {
+   "n": 8,
+   "mirror": [
+    1
+   ],
+   "wires": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-q,q<-r,r<-p s=(1, 0, 1) sum=2": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-q,q<-r,r<-p s=(1, 1, -1) sum=1": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-q,q<-r,r<-p s=(1, 1, 0) sum=2": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-q,q<-r,r<-p s=(1, 1, 1) sum=3": {
+   "n": 8,
+   "mirror": [
+    1
+   ],
+   "wires": [
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-r,q<-p,r<-q s=(-1, -1, -1) sum=-3": {
+   "n": 8,
+   "mirror": [
+    1
+   ],
+   "wires": [
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-r,q<-p,r<-q s=(-1, -1, 0) sum=-2": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-r,q<-p,r<-q s=(-1, -1, 1) sum=-1": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-r,q<-p,r<-q s=(-1, 0, -1) sum=-2": {
+   "n": 8,
+   "mirror": [
+    1
+   ],
+   "wires": [
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-r,q<-p,r<-q s=(-1, 0, 0) sum=-1": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-r,q<-p,r<-q s=(-1, 0, 1) sum=0": {
+   "n": 8,
+   "mirror": [
+    0
+   ],
+   "wires": [
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-r,q<-p,r<-q s=(-1, 1, -1) sum=-1": {
+   "n": 8,
+   "mirror": [
+    1
+   ],
+   "wires": [
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-r,q<-p,r<-q s=(-1, 1, 0) sum=0": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-r,q<-p,r<-q s=(-1, 1, 1) sum=1": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-r,q<-p,r<-q s=(0, -1, -1) sum=-2": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-r,q<-p,r<-q s=(0, -1, 0) sum=-1": {
+   "n": 8,
+   "mirror": [
+    1
+   ],
+   "wires": [
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-r,q<-p,r<-q s=(0, -1, 1) sum=0": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-r,q<-p,r<-q s=(0, 0, -1) sum=-1": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-r,q<-p,r<-q s=(0, 0, 0) sum=0": {
+   "n": 16,
+   "mirror": [
+    0,
+    1
+   ],
+   "wires": [
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-r,q<-p,r<-q s=(0, 0, 1) sum=1": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-r,q<-p,r<-q s=(0, 1, -1) sum=0": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-r,q<-p,r<-q s=(0, 1, 0) sum=1": {
+   "n": 8,
+   "mirror": [
+    1
+   ],
+   "wires": [
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-r,q<-p,r<-q s=(0, 1, 1) sum=2": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-r,q<-p,r<-q s=(1, -1, -1) sum=-1": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-r,q<-p,r<-q s=(1, -1, 0) sum=0": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-r,q<-p,r<-q s=(1, -1, 1) sum=1": {
+   "n": 8,
+   "mirror": [
+    1
+   ],
+   "wires": [
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-r,q<-p,r<-q s=(1, 0, -1) sum=0": {
+   "n": 8,
+   "mirror": [
+    0
+   ],
+   "wires": [
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-r,q<-p,r<-q s=(1, 0, 0) sum=1": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-r,q<-p,r<-q s=(1, 0, 1) sum=2": {
+   "n": 8,
+   "mirror": [
+    1
+   ],
+   "wires": [
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  },
+  "p<-r,q<-p,r<-q s=(1, 1, -1) sum=1": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-r,q<-p,r<-q s=(1, 1, 0) sum=2": {
+   "n": 0,
+   "mirror": [],
+   "wires": [],
+   "via_gate": []
+  },
+  "p<-r,q<-p,r<-q s=(1, 1, 1) sum=3": {
+   "n": 8,
+   "mirror": [
+    1
+   ],
+   "wires": [
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "via_gate": [
+    0,
+    1
+   ]
+  }
+ }
+}

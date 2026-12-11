@@ -1,0 +1,106 @@
+{
+ "X1_s1": {
+  "ticks": 16,
+  "members": 16,
+  "inside_incidences": 256,
+  "outside_incidences": 0,
+  "member_meetings_per_tick": 1.0,
+  "final_body_spans": []
+ },
+ "X1_s2": {
+  "ticks": 16,
+  "members": 16,
+  "inside_incidences": 256,
+  "outside_incidences": 0,
+  "member_meetings_per_tick": 1.0,
+  "final_body_spans": []
+ },
+ "X1_s3": {
+  "ticks": 16,
+  "members": 16,
+  "inside_incidences": 256,
+  "outside_incidences": 0,
+  "member_meetings_per_tick": 1.0,
+  "final_body_spans": []
+ },
+ "X2_s1": {
+  "ticks": 220,
+  "members": 64,
+  "inside_incidences": 7338,
+  "outside_incidences": 6612,
+  "member_meetings_per_tick": 0.9907670454545454,
+  "final_body_spans": [
+   3,
+   3,
+   1,
+   1,
+   3,
+   4,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   3,
+   4,
+   2,
+   3
+  ]
+ },
+ "X2_s2": {
+  "ticks": 220,
+  "members": 64,
+  "inside_incidences": 7296,
+  "outside_incidences": 6654,
+  "member_meetings_per_tick": 0.9907670454545454,
+  "final_body_spans": [
+   3,
+   3,
+   4,
+   3,
+   2,
+   3,
+   3,
+   2,
+   4,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   3
+  ]
+ },
+ "X2_s3": {
+  "ticks": 220,
+  "members": 64,
+  "inside_incidences": 7310,
+  "outside_incidences": 6645,
+  "member_meetings_per_tick": 0.9911221590909091,
+  "final_body_spans": [
+   4,
+   4,
+   3,
+   2,
+   2,
+   3,
+   1,
+   2,
+   4,
+   2,
+   3,
+   3,
+   2,
+   3,
+   4,
+   3
+  ]
+ },
+ "lone_X2_body_first_matching_rule": {
+  "trials": 200,
+  "stuck": 200,
+  "mean_steps": 1.0
+ }
+}

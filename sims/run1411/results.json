@@ -1,0 +1,2051 @@
+{
+ "0_counts_by_half_square": {
+  "0": 1,
+  "1": 240,
+  "2": 2160,
+  "3": 6720,
+  "4": 17520
+ },
+ "1_whole_against_ratios": {
+  "by_level": [
+   {
+    "level": 1,
+    "least_tilt_change_squared": "2",
+    "least_change_of_frame_over_level": "1",
+    "bottom_of_bowl_frame_over_level": "-1",
+    "tilts_of_square_at_most_2": 241,
+    "a_root_with_whole_tilt": true
+   },
+   {
+    "level": 2,
+    "least_tilt_change_squared": "1/2",
+    "least_change_of_frame_over_level": "1/2",
+    "bottom_of_bowl_frame_over_level": "-1/4",
+    "tilts_of_square_at_most_2": 6960,
+    "a_root_with_whole_tilt": false
+   },
+   {
+    "level": 3,
+    "least_tilt_change_squared": "2/9",
+    "least_change_of_frame_over_level": "1/3",
+    "bottom_of_bowl_frame_over_level": "-1/9",
+    "tilts_of_square_at_most_2": 100320,
+    "a_root_with_whole_tilt": false
+   },
+   {
+    "level": 4,
+    "least_tilt_change_squared": "1/8",
+    "least_change_of_frame_over_level": "1/4",
+    "bottom_of_bowl_frame_over_level": "-1/16",
+    "tilts_of_square_at_most_2": 739680,
+    "a_root_with_whole_tilt": false
+   },
+   {
+    "level": 5,
+    "least_tilt_change_squared": "2/25",
+    "least_change_of_frame_over_level": "1/5",
+    "bottom_of_bowl_frame_over_level": "-1/25",
+    "tilts_of_square_at_most_2": 3815520,
+    "a_root_with_whole_tilt": false
+   },
+   {
+    "level": 6,
+    "least_tilt_change_squared": "1/18",
+    "least_change_of_frame_over_level": "1/6",
+    "bottom_of_bowl_frame_over_level": "-1/36",
+    "tilts_of_square_at_most_2": 13187040,
+    "a_root_with_whole_tilt": false
+   },
+   {
+    "level": 7,
+    "least_tilt_change_squared": "2/49",
+    "least_change_of_frame_over_level": "1/7",
+    "bottom_of_bowl_frame_over_level": "-1/49",
+    "tilts_of_square_at_most_2": 42062640,
+    "a_root_with_whole_tilt": false
+   },
+   {
+    "level": 8,
+    "least_tilt_change_squared": "1/32",
+    "least_change_of_frame_over_level": "1/8",
+    "bottom_of_bowl_frame_over_level": "-1/64",
+    "tilts_of_square_at_most_2": 105051360,
+    "a_root_with_whole_tilt": false
+   }
+  ],
+  "checks": {
+   "1": {
+    "the_240_at_frame_nought_are_roots": true,
+    "frame_one_occurs": true,
+    "roots_with_whole_tilt_among_half_square_up_to_4": 26641
+   },
+   "2": {
+    "the_240_at_frame_nought_are_roots": true,
+    "frame_one_occurs": true,
+    "roots_with_whole_tilt_among_half_square_up_to_4": 0
+   },
+   "3": {
+    "the_240_at_frame_nought_are_roots": true,
+    "frame_one_occurs": true,
+    "roots_with_whole_tilt_among_half_square_up_to_4": 0
+   }
+  },
+  "quantities": {
+   "whole_and_kept": [
+    "the ten counts on the nodes",
+    "the level",
+    "the frame",
+    "the E8 part (eight whole numbers)",
+    "every pairing of two things",
+    "the form (x squared less twice level times frame)",
+    "frames a day of a stack thing (x along T)",
+    "the whole number for how far from a root (level*frame - half-square + 1)",
+    "the frame moved by a shift (pairing with the shift vector)"
+   ],
+   "ratios": [
+    "frames a turn of a ring of names on the stack (1/30 .. 1/5): a ratio at level nought, in time only",
+    "tilts read off the shifts on the stack (1/2, 2/3, 1, 3/2, 2, 3): ratios of two counts of a move",
+    "the tilt: E8 part over level (first not whole at level two: halves)",
+    "frame over level = half the tilt squared less 1 / level squared",
+    "the three squared radii about the centre line (1/8, 2/9, 2/5 for the nought place; 1/2, 2/3, 4/5 on the stack)",
+    "the centre line pairings: marks over 60"
+   ],
+   "not_fractions": [
+    "with all ten on: the stretch 1.17628 and four turns that never close (what-moves 2.3)"
+   ]
+  }
+ },
+ "2_wave": {
+  "stack_thing_pairs_to_a_dot_x_less_level_times_frame": true,
+  "general_pairing_x_y_less_L_n2_less_L2_n": true,
+  "shift_of_place_changes_pairing_by_a_dot_u__and_shift_of_place_x_is_place_x_plus_u": true,
+  "example_row": {
+   "thing": "top root at frame m",
+   "row_of_places": "k times a root b, k = 0..6",
+   "a_dot_b": 1,
+   "pairing_m0": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "pairing_m2": [
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "frame_of_the_place": [
+    -1,
+    0,
+    3,
+    8,
+    15,
+    24,
+    35
+   ]
+  },
+  "level_L_root_against_place_is_L_plus_1_over_L_less_half_L_times_squared_distance_to_tilt": true,
+  "example_level_two_row": {
+   "thing": "(root b, level 2, frame 0)",
+   "row_of_places": "k times b, k = -2..4",
+   "pairing": [
+    -10,
+    -2,
+    2,
+    2,
+    -2,
+    -10,
+    -22
+   ]
+  },
+  "in_time_both_carried": [
+   {
+    "frames_a_day": 1,
+    "by_day": [
+     {
+      "day": 0,
+      "E8_part_of_pairing": -2,
+      "frame_part": 0,
+      "pairing": -2,
+      "thing_E8_part_back": true,
+      "place_at_x0_plus_d_T": true
+     },
+     {
+      "day": 1,
+      "E8_part_of_pairing": -1,
+      "frame_part": 1,
+      "pairing": -2,
+      "thing_E8_part_back": true,
+      "place_at_x0_plus_d_T": true
+     },
+     {
+      "day": 2,
+      "E8_part_of_pairing": 0,
+      "frame_part": 2,
+      "pairing": -2,
+      "thing_E8_part_back": true,
+      "place_at_x0_plus_d_T": true
+     },
+     {
+      "day": 3,
+      "E8_part_of_pairing": 1,
+      "frame_part": 3,
+      "pairing": -2,
+      "thing_E8_part_back": true,
+      "place_at_x0_plus_d_T": true
+     }
+    ]
+   },
+   {
+    "frames_a_day": 0,
+    "by_day": [
+     {
+      "day": 0,
+      "E8_part_of_pairing": 1,
+      "frame_part": 0,
+      "pairing": 1,
+      "thing_E8_part_back": true,
+      "place_at_x0_plus_d_T": true
+     },
+     {
+      "day": 1,
+      "E8_part_of_pairing": 1,
+      "frame_part": 0,
+      "pairing": 1,
+      "thing_E8_part_back": true,
+      "place_at_x0_plus_d_T": true
+     },
+     {
+      "day": 2,
+      "E8_part_of_pairing": 1,
+      "frame_part": 0,
+      "pairing": 1,
+      "thing_E8_part_back": true,
+      "place_at_x0_plus_d_T": true
+     },
+     {
+      "day": 3,
+      "E8_part_of_pairing": 1,
+      "frame_part": 0,
+      "pairing": 1,
+      "thing_E8_part_back": true,
+      "place_at_x0_plus_d_T": true
+     }
+    ]
+   },
+   {
+    "frames_a_day": 5,
+    "by_day": [
+     {
+      "day": 0,
+      "E8_part_of_pairing": 2,
+      "frame_part": 0,
+      "pairing": 2,
+      "thing_E8_part_back": true,
+      "place_at_x0_plus_d_T": true
+     },
+     {
+      "day": 1,
+      "E8_part_of_pairing": 7,
+      "frame_part": 5,
+      "pairing": 2,
+      "thing_E8_part_back": true,
+      "place_at_x0_plus_d_T": true
+     },
+     {
+      "day": 2,
+      "E8_part_of_pairing": 12,
+      "frame_part": 10,
+      "pairing": 2,
+      "thing_E8_part_back": true,
+      "place_at_x0_plus_d_T": true
+     },
+     {
+      "day": 3,
+      "E8_part_of_pairing": 17,
+      "frame_part": 15,
+      "pairing": 2,
+      "thing_E8_part_back": true,
+      "place_at_x0_plus_d_T": true
+     }
+    ]
+   }
+  ],
+  "in_time_reads": "E8 part = a.(x0 + d T) = a.x0 + d f ; frame part = m + d f ; pairing kept",
+  "carriers": {
+   "a sign": "every mirror (order two); the pairing counted modulo two",
+   "rings of names": "lengths 2, 3, 5, 6, 10, 15, 30: n names in turn, not n numbers",
+   "planes that turn (stack, the nine)": "exact turns by 1/2, 1/3, 1/5, 2/5 of a full turn; squared radii kept",
+   "turns that never close (all ten)": "0.17449, 0.29722, 0.38128, 0.44615 of a full turn a double half-step"
+  }
+ },
+ "3_commuting": {
+  "shifts_commute_on_all_samples": true,
+  "shift_u_then_w_is_shift_u_plus_w": true,
+  "shift_keeps_form": true,
+  "shift_by_root_is_two_mirrors": {
+   "frame0_first_then_frame1": true,
+   "frame1_first_then_frame0": false
+  },
+  "cross_term_example": {
+   "u_dot_w": -1,
+   "frame_after_u": 0,
+   "frame_after_w": 2,
+   "frame_after_u_then_w": 1,
+   "frame_after_w_then_u": 1
+  },
+  "frame_change_rule_holds": true,
+  "shift_commutes_with_adding_frame_steps": true,
+  "shift_keeps_the_frame_step": true,
+  "shift_against_mirror_in_stack_root": {
+   "difference_is_a_shift_by_pairing_times_the_root": true,
+   "sign_seen": {
+    "0": 153,
+    "1": 246
+   },
+   "shifted_mirror_root": "(a, m + a.u): the mirror moved a.u frames"
+  },
+  "shift_mirror_example": {
+   "a_dot_u": -1,
+   "place": [
+    -3,
+    -5,
+    -6,
+    -9,
+    -8,
+    -6,
+    -4,
+    -2
+   ],
+   "u_then_mirror": [
+    [
+     -3,
+     -4,
+     -6,
+     -9,
+     -8,
+     -6,
+     -4,
+     -2
+    ],
+    1
+   ],
+   "mirror_then_u": [
+    [
+     -2,
+     -2,
+     -4,
+     -6,
+     -6,
+     -5,
+     -3,
+     -2
+    ],
+    2
+   ]
+  },
+  "double_half_step_carries_shift_u_to_shift_W_u": true,
+  "F_carries_shift_u_to_shift_F_u": true,
+  "G_carries_shift_u_to_shift_G_u": true,
+  "shift_by_T_commutes_with_double_half_step": true,
+  "day_is_shift_by_T_on_samples": true,
+  "F_G_commute_on_samples": false,
+  "tenth_against_shift_example": {
+   "a_dot_u": -1,
+   "shift_then_tenth (level, frame)": [
+    -1,
+    0
+   ],
+   "tenth_then_shift (level, frame)": [
+    0,
+    -1
+   ]
+  },
+  "tenth_shift_commutator_keeps_level": false,
+  "tenth_shift_commutator_keeps_frame_step": false,
+  "tenth_shift_commutator_on_frame_step (x squared, level, frame)": [
+   2,
+   1,
+   1
+  ]
+ },
+ "4_opposite": {
+  "uncut_run_by_thing": [
+   {
+    "frames_a_day_size": 0,
+    "round_in_half_steps": 4,
+    "first_back_as_itself_at_half_step": 3,
+    "stands_as_its_opposite_at_half_steps": [
+     1,
+     2
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 0,
+    "round_in_half_steps": 6,
+    "first_back_as_itself_at_half_step": 1,
+    "stands_as_its_opposite_at_half_steps": [],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 0,
+    "round_in_half_steps": 6,
+    "first_back_as_itself_at_half_step": 3,
+    "stands_as_its_opposite_at_half_steps": [],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 0,
+    "round_in_half_steps": 6,
+    "first_back_as_itself_at_half_step": 5,
+    "stands_as_its_opposite_at_half_steps": [],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 0,
+    "round_in_half_steps": 10,
+    "first_back_as_itself_at_half_step": 1,
+    "stands_as_its_opposite_at_half_steps": [],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 0,
+    "round_in_half_steps": 10,
+    "first_back_as_itself_at_half_step": 3,
+    "stands_as_its_opposite_at_half_steps": [],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 0,
+    "round_in_half_steps": 10,
+    "first_back_as_itself_at_half_step": 5,
+    "stands_as_its_opposite_at_half_steps": [],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 0,
+    "round_in_half_steps": 10,
+    "first_back_as_itself_at_half_step": 7,
+    "stands_as_its_opposite_at_half_steps": [],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 0,
+    "round_in_half_steps": 10,
+    "first_back_as_itself_at_half_step": 9,
+    "stands_as_its_opposite_at_half_steps": [],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 1,
+    "round_in_half_steps": 60,
+    "first_back_as_itself_at_half_step": 60,
+    "stands_as_its_opposite_at_half_steps": [
+     1
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 1,
+    "round_in_half_steps": 60,
+    "first_back_as_itself_at_half_step": 60,
+    "stands_as_its_opposite_at_half_steps": [
+     5
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 1,
+    "round_in_half_steps": 60,
+    "first_back_as_itself_at_half_step": 60,
+    "stands_as_its_opposite_at_half_steps": [
+     9
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 1,
+    "round_in_half_steps": 60,
+    "first_back_as_itself_at_half_step": 60,
+    "stands_as_its_opposite_at_half_steps": [
+     13
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 1,
+    "round_in_half_steps": 60,
+    "first_back_as_itself_at_half_step": 60,
+    "stands_as_its_opposite_at_half_steps": [
+     17
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 1,
+    "round_in_half_steps": 60,
+    "first_back_as_itself_at_half_step": 60,
+    "stands_as_its_opposite_at_half_steps": [
+     21
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 1,
+    "round_in_half_steps": 60,
+    "first_back_as_itself_at_half_step": 60,
+    "stands_as_its_opposite_at_half_steps": [
+     25
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 1,
+    "round_in_half_steps": 60,
+    "first_back_as_itself_at_half_step": 60,
+    "stands_as_its_opposite_at_half_steps": [
+     29
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 1,
+    "round_in_half_steps": 60,
+    "first_back_as_itself_at_half_step": 60,
+    "stands_as_its_opposite_at_half_steps": [
+     33
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 1,
+    "round_in_half_steps": 60,
+    "first_back_as_itself_at_half_step": 60,
+    "stands_as_its_opposite_at_half_steps": [
+     37
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 1,
+    "round_in_half_steps": 60,
+    "first_back_as_itself_at_half_step": 60,
+    "stands_as_its_opposite_at_half_steps": [
+     41
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 1,
+    "round_in_half_steps": 60,
+    "first_back_as_itself_at_half_step": 60,
+    "stands_as_its_opposite_at_half_steps": [
+     45
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 1,
+    "round_in_half_steps": 60,
+    "first_back_as_itself_at_half_step": 60,
+    "stands_as_its_opposite_at_half_steps": [
+     49
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 1,
+    "round_in_half_steps": 60,
+    "first_back_as_itself_at_half_step": 60,
+    "stands_as_its_opposite_at_half_steps": [
+     53
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 1,
+    "round_in_half_steps": 60,
+    "first_back_as_itself_at_half_step": 60,
+    "stands_as_its_opposite_at_half_steps": [
+     57
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 2,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     1
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 2,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     3
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 2,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     5
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 2,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     7
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 2,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     9
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 2,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     11
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 2,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     13
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 2,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     15
+    ],
+    "opposite_at_the_middle_of_the_round": true,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 2,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     17
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 2,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     19
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 2,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     21
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 2,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     23
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 2,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     25
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 2,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     27
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 2,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     29
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 3,
+    "round_in_half_steps": 20,
+    "first_back_as_itself_at_half_step": 20,
+    "stands_as_its_opposite_at_half_steps": [
+     1
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 8
+   },
+   {
+    "frames_a_day_size": 3,
+    "round_in_half_steps": 20,
+    "first_back_as_itself_at_half_step": 20,
+    "stands_as_its_opposite_at_half_steps": [
+     5
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 8
+   },
+   {
+    "frames_a_day_size": 3,
+    "round_in_half_steps": 20,
+    "first_back_as_itself_at_half_step": 20,
+    "stands_as_its_opposite_at_half_steps": [
+     9
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 8
+   },
+   {
+    "frames_a_day_size": 3,
+    "round_in_half_steps": 20,
+    "first_back_as_itself_at_half_step": 20,
+    "stands_as_its_opposite_at_half_steps": [
+     13
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 8
+   },
+   {
+    "frames_a_day_size": 3,
+    "round_in_half_steps": 20,
+    "first_back_as_itself_at_half_step": 20,
+    "stands_as_its_opposite_at_half_steps": [
+     17
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 8
+   },
+   {
+    "frames_a_day_size": 4,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     1
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 4,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     3
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 4,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     5
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 4,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     7
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 4,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     9
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 4,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     11
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 4,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     13
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 4,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     15
+    ],
+    "opposite_at_the_middle_of_the_round": true,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 4,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     17
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 4,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     19
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 4,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     21
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 4,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     23
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 4,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     25
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 4,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     27
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 4,
+    "round_in_half_steps": 30,
+    "first_back_as_itself_at_half_step": 30,
+    "stands_as_its_opposite_at_half_steps": [
+     29
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 5,
+    "round_in_half_steps": 12,
+    "first_back_as_itself_at_half_step": 12,
+    "stands_as_its_opposite_at_half_steps": [
+     1
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 5,
+    "round_in_half_steps": 12,
+    "first_back_as_itself_at_half_step": 12,
+    "stands_as_its_opposite_at_half_steps": [
+     5
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 5,
+    "round_in_half_steps": 12,
+    "first_back_as_itself_at_half_step": 12,
+    "stands_as_its_opposite_at_half_steps": [
+     9
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 4
+   },
+   {
+    "frames_a_day_size": 6,
+    "round_in_half_steps": 10,
+    "first_back_as_itself_at_half_step": 10,
+    "stands_as_its_opposite_at_half_steps": [
+     1
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 6,
+    "round_in_half_steps": 10,
+    "first_back_as_itself_at_half_step": 10,
+    "stands_as_its_opposite_at_half_steps": [
+     3
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 6,
+    "round_in_half_steps": 10,
+    "first_back_as_itself_at_half_step": 10,
+    "stands_as_its_opposite_at_half_steps": [
+     5
+    ],
+    "opposite_at_the_middle_of_the_round": true,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 6,
+    "round_in_half_steps": 10,
+    "first_back_as_itself_at_half_step": 10,
+    "stands_as_its_opposite_at_half_steps": [
+     7
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   },
+   {
+    "frames_a_day_size": 6,
+    "round_in_half_steps": 10,
+    "first_back_as_itself_at_half_step": 10,
+    "stands_as_its_opposite_at_half_steps": [
+     9
+    ],
+    "opposite_at_the_middle_of_the_round": false,
+    "things": 2
+   }
+  ],
+  "uncut_run_summary": [
+   {
+    "round_in_half_steps": 4,
+    "times_as_its_opposite_in_a_round": 2,
+    "at_the_middle": false,
+    "at_rest": true,
+    "things": 2
+   },
+   {
+    "round_in_half_steps": 6,
+    "times_as_its_opposite_in_a_round": 0,
+    "at_the_middle": false,
+    "at_rest": true,
+    "things": 6
+   },
+   {
+    "round_in_half_steps": 10,
+    "times_as_its_opposite_in_a_round": 0,
+    "at_the_middle": false,
+    "at_rest": true,
+    "things": 20
+   },
+   {
+    "round_in_half_steps": 10,
+    "times_as_its_opposite_in_a_round": 1,
+    "at_the_middle": false,
+    "at_rest": false,
+    "things": 8
+   },
+   {
+    "round_in_half_steps": 10,
+    "times_as_its_opposite_in_a_round": 1,
+    "at_the_middle": true,
+    "at_rest": false,
+    "things": 2
+   },
+   {
+    "round_in_half_steps": 12,
+    "times_as_its_opposite_in_a_round": 1,
+    "at_the_middle": false,
+    "at_rest": false,
+    "things": 12
+   },
+   {
+    "round_in_half_steps": 20,
+    "times_as_its_opposite_in_a_round": 1,
+    "at_the_middle": false,
+    "at_rest": false,
+    "things": 40
+   },
+   {
+    "round_in_half_steps": 30,
+    "times_as_its_opposite_in_a_round": 1,
+    "at_the_middle": false,
+    "at_rest": false,
+    "things": 84
+   },
+   {
+    "round_in_half_steps": 30,
+    "times_as_its_opposite_in_a_round": 1,
+    "at_the_middle": true,
+    "at_rest": false,
+    "things": 6
+   },
+   {
+    "round_in_half_steps": 60,
+    "times_as_its_opposite_in_a_round": 1,
+    "at_the_middle": false,
+    "at_rest": false,
+    "things": 60
+   }
+  ],
+  "double_half_steps_only (ring, first time as opposite)": [
+   {
+    "ring": 2,
+    "opposite_at": 1,
+    "things": 2
+   },
+   {
+    "ring": 3,
+    "opposite_at": null,
+    "things": 6
+   },
+   {
+    "ring": 5,
+    "opposite_at": null,
+    "things": 30
+   },
+   {
+    "ring": 6,
+    "opposite_at": null,
+    "things": 12
+   },
+   {
+    "ring": 10,
+    "opposite_at": null,
+    "things": 40
+   },
+   {
+    "ring": 15,
+    "opposite_at": null,
+    "things": 90
+   },
+   {
+    "ring": 30,
+    "opposite_at": null,
+    "things": 60
+   }
+  ],
+  "half_a_day": {
+   "things_turned_over_by_one_double_half_step": 2,
+   "fifteen_doubles_is_the_mirror_in_that_root": true,
+   "kept_by_fifteen": 126,
+   "moved_not_to_opposite": 112,
+   "to_opposite": 2
+  },
+  "uncut_round_and_half_step_as_opposite": [
+   {
+    "round": 4,
+    "half_step": 1,
+    "things": 2
+   },
+   {
+    "round": 4,
+    "half_step": 2,
+    "things": 2
+   },
+   {
+    "round": 10,
+    "half_step": 1,
+    "things": 2
+   },
+   {
+    "round": 10,
+    "half_step": 3,
+    "things": 2
+   },
+   {
+    "round": 10,
+    "half_step": 5,
+    "things": 2
+   },
+   {
+    "round": 10,
+    "half_step": 7,
+    "things": 2
+   },
+   {
+    "round": 10,
+    "half_step": 9,
+    "things": 2
+   },
+   {
+    "round": 12,
+    "half_step": 1,
+    "things": 4
+   },
+   {
+    "round": 12,
+    "half_step": 5,
+    "things": 4
+   },
+   {
+    "round": 12,
+    "half_step": 9,
+    "things": 4
+   },
+   {
+    "round": 20,
+    "half_step": 1,
+    "things": 8
+   },
+   {
+    "round": 20,
+    "half_step": 5,
+    "things": 8
+   },
+   {
+    "round": 20,
+    "half_step": 9,
+    "things": 8
+   },
+   {
+    "round": 20,
+    "half_step": 13,
+    "things": 8
+   },
+   {
+    "round": 20,
+    "half_step": 17,
+    "things": 8
+   },
+   {
+    "round": 30,
+    "half_step": 1,
+    "things": 6
+   },
+   {
+    "round": 30,
+    "half_step": 3,
+    "things": 6
+   },
+   {
+    "round": 30,
+    "half_step": 5,
+    "things": 6
+   },
+   {
+    "round": 30,
+    "half_step": 7,
+    "things": 6
+   },
+   {
+    "round": 30,
+    "half_step": 9,
+    "things": 6
+   },
+   {
+    "round": 30,
+    "half_step": 11,
+    "things": 6
+   },
+   {
+    "round": 30,
+    "half_step": 13,
+    "things": 6
+   },
+   {
+    "round": 30,
+    "half_step": 15,
+    "things": 6
+   },
+   {
+    "round": 30,
+    "half_step": 17,
+    "things": 6
+   },
+   {
+    "round": 30,
+    "half_step": 19,
+    "things": 6
+   },
+   {
+    "round": 30,
+    "half_step": 21,
+    "things": 6
+   },
+   {
+    "round": 30,
+    "half_step": 23,
+    "things": 6
+   },
+   {
+    "round": 30,
+    "half_step": 25,
+    "things": 6
+   },
+   {
+    "round": 30,
+    "half_step": 27,
+    "things": 6
+   },
+   {
+    "round": 30,
+    "half_step": 29,
+    "things": 6
+   },
+   {
+    "round": 60,
+    "half_step": 1,
+    "things": 4
+   },
+   {
+    "round": 60,
+    "half_step": 5,
+    "things": 4
+   },
+   {
+    "round": 60,
+    "half_step": 9,
+    "things": 4
+   },
+   {
+    "round": 60,
+    "half_step": 13,
+    "things": 4
+   },
+   {
+    "round": 60,
+    "half_step": 17,
+    "things": 4
+   },
+   {
+    "round": 60,
+    "half_step": 21,
+    "things": 4
+   },
+   {
+    "round": 60,
+    "half_step": 25,
+    "things": 4
+   },
+   {
+    "round": 60,
+    "half_step": 29,
+    "things": 4
+   },
+   {
+    "round": 60,
+    "half_step": 33,
+    "things": 4
+   },
+   {
+    "round": 60,
+    "half_step": 37,
+    "things": 4
+   },
+   {
+    "round": 60,
+    "half_step": 41,
+    "things": 4
+   },
+   {
+    "round": 60,
+    "half_step": 45,
+    "things": 4
+   },
+   {
+    "round": 60,
+    "half_step": 49,
+    "things": 4
+   },
+   {
+    "round": 60,
+    "half_step": 53,
+    "things": 4
+   },
+   {
+    "round": 60,
+    "half_step": 57,
+    "things": 4
+   }
+  ],
+  "tower_numbering (ring, frames a round, opposite at whole turns, opposite at any single mirror)": [
+   {
+    "ring": 2,
+    "frames_a_round": 0,
+    "times_opposite_at_whole_turns": 1,
+    "opposite_at_some_single_mirror": true,
+    "things": 2
+   },
+   {
+    "ring": 3,
+    "frames_a_round": 0,
+    "times_opposite_at_whole_turns": 0,
+    "opposite_at_some_single_mirror": false,
+    "things": 6
+   },
+   {
+    "ring": 5,
+    "frames_a_round": 0,
+    "times_opposite_at_whole_turns": 0,
+    "opposite_at_some_single_mirror": false,
+    "things": 20
+   },
+   {
+    "ring": 5,
+    "frames_a_round": 1,
+    "times_opposite_at_whole_turns": 0,
+    "opposite_at_some_single_mirror": false,
+    "things": 10
+   },
+   {
+    "ring": 6,
+    "frames_a_round": 1,
+    "times_opposite_at_whole_turns": 0,
+    "opposite_at_some_single_mirror": false,
+    "things": 12
+   },
+   {
+    "ring": 10,
+    "frames_a_round": 1,
+    "times_opposite_at_whole_turns": 0,
+    "opposite_at_some_single_mirror": false,
+    "things": 36
+   },
+   {
+    "ring": 10,
+    "frames_a_round": 1,
+    "times_opposite_at_whole_turns": 0,
+    "opposite_at_some_single_mirror": true,
+    "things": 4
+   },
+   {
+    "ring": 15,
+    "frames_a_round": 1,
+    "times_opposite_at_whole_turns": 0,
+    "opposite_at_some_single_mirror": false,
+    "things": 44
+   },
+   {
+    "ring": 15,
+    "frames_a_round": 1,
+    "times_opposite_at_whole_turns": 0,
+    "opposite_at_some_single_mirror": true,
+    "things": 16
+   },
+   {
+    "ring": 15,
+    "frames_a_round": 2,
+    "times_opposite_at_whole_turns": 0,
+    "opposite_at_some_single_mirror": false,
+    "things": 30
+   },
+   {
+    "ring": 30,
+    "frames_a_round": 1,
+    "times_opposite_at_whole_turns": 0,
+    "opposite_at_some_single_mirror": false,
+    "things": 26
+   },
+   {
+    "ring": 30,
+    "frames_a_round": 1,
+    "times_opposite_at_whole_turns": 0,
+    "opposite_at_some_single_mirror": true,
+    "things": 34
+   }
+  ],
+  "all_ten_sixty_half_steps (level, half-steps as own opposite)": [
+   {
+    "level": 0,
+    "as_opposite_at": [],
+    "things": 172
+   },
+   {
+    "level": 0,
+    "as_opposite_at": [
+     1
+    ],
+    "things": 8
+   },
+   {
+    "level": 0,
+    "as_opposite_at": [
+     3
+    ],
+    "things": 6
+   },
+   {
+    "level": 0,
+    "as_opposite_at": [
+     5
+    ],
+    "things": 6
+   },
+   {
+    "level": 0,
+    "as_opposite_at": [
+     7
+    ],
+    "things": 6
+   },
+   {
+    "level": 0,
+    "as_opposite_at": [
+     9
+    ],
+    "things": 6
+   },
+   {
+    "level": 0,
+    "as_opposite_at": [
+     11
+    ],
+    "things": 6
+   },
+   {
+    "level": 0,
+    "as_opposite_at": [
+     13
+    ],
+    "things": 4
+   },
+   {
+    "level": 0,
+    "as_opposite_at": [
+     15
+    ],
+    "things": 6
+   },
+   {
+    "level": 0,
+    "as_opposite_at": [
+     17
+    ],
+    "things": 4
+   },
+   {
+    "level": 0,
+    "as_opposite_at": [
+     19
+    ],
+    "things": 4
+   },
+   {
+    "level": 0,
+    "as_opposite_at": [
+     21
+    ],
+    "things": 2
+   },
+   {
+    "level": 0,
+    "as_opposite_at": [
+     23
+    ],
+    "things": 4
+   },
+   {
+    "level": 0,
+    "as_opposite_at": [
+     35
+    ],
+    "things": 2
+   },
+   {
+    "level": 0,
+    "as_opposite_at": [
+     37
+    ],
+    "things": 2
+   },
+   {
+    "level": 0,
+    "as_opposite_at": [
+     39
+    ],
+    "things": 2
+   },
+   {
+    "level": 1,
+    "as_opposite_at": [],
+    "things": 225
+   },
+   {
+    "level": 1,
+    "as_opposite_at": [
+     3
+    ],
+    "things": 1
+   },
+   {
+    "level": 1,
+    "as_opposite_at": [
+     5
+    ],
+    "things": 1
+   },
+   {
+    "level": 1,
+    "as_opposite_at": [
+     7
+    ],
+    "things": 1
+   },
+   {
+    "level": 1,
+    "as_opposite_at": [
+     9
+    ],
+    "things": 1
+   },
+   {
+    "level": 1,
+    "as_opposite_at": [
+     11
+    ],
+    "things": 1
+   },
+   {
+    "level": 1,
+    "as_opposite_at": [
+     13
+    ],
+    "things": 1
+   },
+   {
+    "level": 1,
+    "as_opposite_at": [
+     17
+    ],
+    "things": 1
+   },
+   {
+    "level": 1,
+    "as_opposite_at": [
+     19
+    ],
+    "things": 1
+   },
+   {
+    "level": 1,
+    "as_opposite_at": [
+     21
+    ],
+    "things": 1
+   },
+   {
+    "level": 1,
+    "as_opposite_at": [
+     25
+    ],
+    "things": 1
+   },
+   {
+    "level": 1,
+    "as_opposite_at": [
+     31
+    ],
+    "things": 2
+   },
+   {
+    "level": 1,
+    "as_opposite_at": [
+     33
+    ],
+    "things": 1
+   },
+   {
+    "level": 1,
+    "as_opposite_at": [
+     35
+    ],
+    "things": 1
+   },
+   {
+    "level": 1,
+    "as_opposite_at": [
+     47
+    ],
+    "things": 1
+   },
+   {
+    "level": 1,
+    "as_opposite_at": [
+     59
+    ],
+    "things": 1
+   }
+  ],
+  "thing_plus_opposite_on_stack": "pure frame step m + n: True",
+  "tenth_sends_nought_place_to_its_opposite": true
+ },
+ "5_shares": {
+  "four_shares_of_a_thing (frames a day; share along the day; two-fold; three-fold; five-fold; things)": [
+   [
+    0,
+    "0",
+    "0",
+    "0",
+    "1",
+    20
+   ],
+   [
+    0,
+    "0",
+    "0",
+    "1",
+    "0",
+    6
+   ],
+   [
+    0,
+    "0",
+    "1",
+    "0",
+    "0",
+    2
+   ],
+   [
+    1,
+    "1/60",
+    "1/4",
+    "1/3",
+    "2/5",
+    60
+   ],
+   [
+    2,
+    "1/15",
+    "0",
+    "1/3",
+    "3/5",
+    60
+   ],
+   [
+    3,
+    "3/20",
+    "1/4",
+    "0",
+    "3/5",
+    40
+   ],
+   [
+    4,
+    "4/15",
+    "0",
+    "1/3",
+    "2/5",
+    30
+   ],
+   [
+    5,
+    "5/12",
+    "1/4",
+    "1/3",
+    "0",
+    12
+   ],
+   [
+    6,
+    "3/5",
+    "0",
+    "0",
+    "2/5",
+    10
+   ]
+  ],
+  "four_shares_add_to_one": true,
+  "over_120_pairs_pairing_squared_over_60_adds_to_one (1/15 once, 1/60 for 56, 0 for 63)": true,
+  "for_any_whole_vector_sum_of_pairing_squared_over_240_roots_is_60_times_its_square": true,
+  "count_shares_of_the_240_seen_from_one_thing": {
+   "same": "1/240",
+   "pair to 1": "7/30",
+   "right angles": "21/40",
+   "meet": "7/30",
+   "opposite": "1/240",
+   "any_a_square_of_a_fraction": false
+  },
+  "frame_steps_in_a_day (size of frames a day; F half-steps of 30 at which the frame changes; of those by two; things)": [
+   [
+    0,
+    12,
+    0,
+    20
+   ],
+   [
+    0,
+    20,
+    0,
+    6
+   ],
+   [
+    0,
+    30,
+    0,
+    2
+   ],
+   [
+    1,
+    16,
+    1,
+    60
+   ],
+   [
+    2,
+    14,
+    0,
+    60
+   ],
+   [
+    3,
+    15,
+    0,
+    40
+   ],
+   [
+    4,
+    12,
+    0,
+    30
+   ],
+   [
+    5,
+    15,
+    0,
+    12
+   ],
+   [
+    6,
+    6,
+    0,
+    10
+   ]
+  ],
+  "sum_of_squared_frame_steps_in_a_day_is_2_day_share_plus_30_twofold_plus_20_threefold_plus_12_fivefold": true,
+  "sum_of_squared_frame_steps_in_a_day (size of frames a day; sum; things)": [
+   [
+    0,
+    12,
+    20
+   ],
+   [
+    0,
+    20,
+    6
+   ],
+   [
+    0,
+    30,
+    2
+   ],
+   [
+    1,
+    19,
+    60
+   ],
+   [
+    2,
+    14,
+    60
+   ],
+   [
+    3,
+    15,
+    40
+   ],
+   [
+    4,
+    12,
+    30
+   ],
+   [
+    5,
+    15,
+    12
+   ],
+   [
+    6,
+    6,
+    10
+   ]
+  ],
+  "top_root_squared_parts (day, two-fold, three-fold, five-fold)": [
+   "1/30",
+   "1/2",
+   "2/3",
+   "4/5"
+  ],
+  "day_shares_of_the_240_by_frames_a_day": {
+   "-6": "1/48",
+   "-5": "1/40",
+   "-4": "1/16",
+   "-3": "1/12",
+   "-2": "1/8",
+   "-1": "1/8",
+   "0": "7/60",
+   "1": "1/8",
+   "2": "1/8",
+   "3": "1/12",
+   "4": "1/16",
+   "5": "1/40",
+   "6": "1/48"
+  },
+  "ring_shares": "a thing in a ring of n names stands under each name for 1/n of the turns: 1/2, 1/3, 1/5, 1/6, 1/10, 1/15, 1/30",
+  "member_against_mirror_member": "one half, for each of the 56 moving members of the four copies (CRY-262; not recomputed here)"
+ },
+ "6_same_place_twice": {
+  "twice_a_place": [
+   {
+    "half_square_of_x": 0,
+    "level": 2,
+    "frame": -2,
+    "square": 8,
+    "how_far_from_a_root": -3
+   },
+   {
+    "half_square_of_x": 1,
+    "level": 2,
+    "frame": 0,
+    "square": 8,
+    "how_far_from_a_root": -3
+   },
+   {
+    "half_square_of_x": 2,
+    "level": 2,
+    "frame": 2,
+    "square": 8,
+    "how_far_from_a_root": -3
+   },
+   {
+    "half_square_of_x": 3,
+    "level": 2,
+    "frame": 4,
+    "square": 8,
+    "how_far_from_a_root": -3
+   },
+   {
+    "half_square_of_x": 9,
+    "level": 2,
+    "frame": 16,
+    "square": 8,
+    "how_far_from_a_root": -3
+   }
+  ],
+  "sum_of_two_places_by_squared_distance (square, kind, how far from a root, pairing of the two): count over three centres": {
+   "0": [
+    [
+     8,
+     "beside",
+     -3,
+     2,
+     3
+    ]
+   ],
+   "2": [
+    [
+     6,
+     "beside",
+     -2,
+     1,
+     720
+    ]
+   ],
+   "4": [
+    [
+     4,
+     "beside",
+     -1,
+     0,
+     6480
+    ]
+   ],
+   "6": [
+    [
+     2,
+     "a root",
+     0,
+     -1,
+     20160
+    ]
+   ],
+   "8": [
+    [
+     0,
+     "on the light line",
+     1,
+     -2,
+     52560
+    ]
+   ]
+  },
+  "along_a_row": [
+   {
+    "squared_distance": 0,
+    "square_of_sum": 8,
+    "kind": "beside",
+    "how_far": -3
+   },
+   {
+    "squared_distance": 2,
+    "square_of_sum": 6,
+    "kind": "beside",
+    "how_far": -2
+   },
+   {
+    "squared_distance": 8,
+    "square_of_sum": 0,
+    "kind": "on the light line",
+    "how_far": 1
+   },
+   {
+    "squared_distance": 18,
+    "square_of_sum": -10,
+    "kind": "inside",
+    "how_far": 6
+   },
+   {
+    "squared_distance": 32,
+    "square_of_sum": -24,
+    "kind": "inside",
+    "how_far": 13
+   }
+  ],
+  "ways_a_sum_of_two_places_is_a_sum_of_two_places_by_squared_distance": {
+   "0": {
+    "ordered": 1,
+    "pairs": 1
+   },
+   "2": {
+    "ordered": 2,
+    "pairs": 1
+   },
+   "4": {
+    "ordered": 16,
+    "pairs": 8
+   },
+   "6": {
+    "ordered": 56,
+    "pairs": 28
+   },
+   "8": {
+    "ordered": 128,
+    "pairs": 64
+   }
+  },
+  "twice_a_stack_thing": {
+   "square": 8,
+   "kind": "beside"
+  },
+  "three_times_a_place_square": 18,
+  "mirror_in_the_place_sends_twice_the_place_to_its_opposite": true
+ }
+}

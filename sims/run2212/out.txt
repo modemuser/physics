@@ -1,0 +1,71 @@
+== A. The singlet from P3's difference channel, and its envariance under every turn
+event of two on a = |0>|1>, b = SWAP a: sum = [0, sqrt(2)/2, sqrt(2)/2, 0]  difference S = [0, sqrt(2)/2, -sqrt(2)/2, 0]
+det U = w**2 + x**2 + y**2 + z**2  ;  (U x U) S - det(U) S = [0, 0, 0, 0]   -> (U x U) S = S on |q| = 1, for ALL U in SU(2)
+(U x 1) S - (1 x U^dagger) S on |q| = 1: [0, 0, 0, 0]
+half turn m (CRY-2007): m|0> = |1>, m|1> = -|0>: [0, 1] [-1, 0]  m^2 = [-1, 0, 0, -1]
+(m x m) S - S = [0, 0, 0, 0]   (no phase left)
+(m x 1) S = [sqrt(2)/2, 0, 0, sqrt(2)/2]  = (1 x m^-1) S = [sqrt(2)/2, 0, 0, sqrt(2)/2]
+CHAIN (Z0, Z1, Z2): p_S(0) =[Z2, far turn m^-1]= p_{(1 x m^-1)S}(0) = p_{(m x 1)S}(0) =[Z1, m sends label 1 to 0]= p_S(1);
+                    with p_S(0) + p_S(1) = 1:  p_S(0) = p_S(1) = 1/2.   [the swap is m, a turn of one chronon]
+
+== B. Phases: the chronon (sqrt(alpha) e^{ia}, sqrt(omega) e^{ib}) entangled with a partner
+diag(e^-ia, e^-ib) on A gives the phase-free state: True
+and diag(e^ia, e^ib) on the partner undoes it: True
+=> by Z1-type covariance (a diagonal turn keeps every label) and Z2: p depends on (alpha, omega) only.
+   (Z1 for a diagonal turn: the outcome labels are fixed; Z2 then says the A-side phase turn is invisible.)
+   Strictly: D_A Psi = (1 x D_B^-1) Psi, so p_{D_A Psi} = p_Psi by Z2 alone (no covariance needed for phases).
+
+== C. Unequal weights: is the swap still undone by a far turn?
+rho_A(Psi) = [[alpha, 0], [0, omega]]  rho_A((X x 1)Psi) = [[omega, 0], [0, alpha]]
+a far turn V leaves rho_A fixed, so (X x 1)Psi = (1 x V)Psi forces {alpha: 1/2, omega: 1/2} -> alpha = 1/2 only
+
+== D. Fine-graining (Zurek's step) for alpha = m/M
+m/M = 1/2: rho_A = diag(m/M, 1 - m/M): True;  every AC swap of pointer states undone by an E swap: True
+m/M = 1/3: rho_A = diag(m/M, 1 - m/M): True;  every AC swap of pointer states undone by an E swap: True
+m/M = 2/3: rho_A = diag(m/M, 1 - m/M): True;  every AC swap of pointer states undone by an E swap: True
+m/M = 1/4: rho_A = diag(m/M, 1 - m/M): True;  every AC swap of pointer states undone by an E swap: True
+m/M = 2/4: rho_A = diag(m/M, 1 - m/M): True;  every AC swap of pointer states undone by an E swap: True
+m/M = 3/4: rho_A = diag(m/M, 1 - m/M): True;  every AC swap of pointer states undone by an E swap: True
+m/M = 1/5: rho_A = diag(m/M, 1 - m/M): True;  every AC swap of pointer states undone by an E swap: True
+m/M = 2/5: rho_A = diag(m/M, 1 - m/M): True;  every AC swap of pointer states undone by an E swap: True
+m/M = 3/5: rho_A = diag(m/M, 1 - m/M): True;  every AC swap of pointer states undone by an E swap: True
+m/M = 4/5: rho_A = diag(m/M, 1 - m/M): True;  every AC swap of pointer states undone by an E swap: True
+m/M = 1/6: rho_A = diag(m/M, 1 - m/M): True;  every AC swap of pointer states undone by an E swap: True
+m/M = 2/6: rho_A = diag(m/M, 1 - m/M): True;  every AC swap of pointer states undone by an E swap: True
+m/M = 3/6: rho_A = diag(m/M, 1 - m/M): True;  every AC swap of pointer states undone by an E swap: True
+m/M = 4/6: rho_A = diag(m/M, 1 - m/M): True;  every AC swap of pointer states undone by an E swap: True
+m/M = 5/6: rho_A = diag(m/M, 1 - m/M): True;  every AC swap of pointer states undone by an E swap: True
+all (m, M), M <= 6: True  => each of the M fine outcomes has 1/M (Z0-Z2), p(A=0) = m/M by Z3
+far-side unitary for 1/3: unitary True, carries the plain Schmidt state to the fine-grained one True; |entries| used: [sqrt(2)/2, 1]
+far-side unitary for 3/4: unitary True, carries the plain Schmidt state to the fine-grained one True; |entries| used: [sqrt(6)/6, sqrt(3)/3, sqrt(2)/2, sqrt(6)/3, 1]
+note: for 3/4 the far-side map needs 1/sqrt3 (one branch split three ways); the fine-grained state itself has entries 1/2 only
+
+== E. What P3 alone reaches: exact arithmetic in Z[zeta8, 1/2]
+N = 2 lines, depth 12, eighth turns True: 2344 states; distinct line weights 29, bundle weights 29; rational bundle weights 7, non-dyadic among them: 0; 1/3 reached: False; irrational ones 22, e.g. ['3/8 + -1/4 sqrt2', '1/8 + -1/16 sqrt2', '1/4 + -1/8 sqrt2']
+   dyadic rational bundle weights reached (first 20): ['0', '1/4', '3/8', '1/2', '5/8', '3/4', '1']
+N = 3 lines, depth 7, eighth turns True: 57117 states; distinct line weights 258, bundle weights 419; rational bundle weights 49, non-dyadic among them: 0; 1/3 reached: False; irrational ones 370, e.g. ['17/64 + -3/16 sqrt2', '5/16 + -7/32 sqrt2', '3/32 + -1/16 sqrt2']
+   dyadic rational bundle weights reached (first 20): ['0', '1/32', '1/16', '5/64', '3/32', '1/8', '9/64', '5/32', '3/16', '13/64', '7/32', '15/64', '1/4', '17/64', '9/32', '19/64', '5/16', '11/32', '3/8', '25/64']
+N = 4 lines, depth 6, eighth turns False: 46456 states; distinct line weights 77, bundle weights 345; rational bundle weights 53, non-dyadic among them: 0; 1/3 reached: False; irrational ones 292, e.g. ['17/64 + -3/16 sqrt2', '3/64 + -1/32 sqrt2', '3/32 + -1/16 sqrt2']
+   dyadic rational bundle weights reached (first 20): ['0', '1/64', '1/32', '3/64', '1/16', '5/64', '3/32', '1/8', '9/64', '5/32', '11/64', '3/16', '13/64', '7/32', '15/64', '1/4', '9/32', '19/64', '5/16', '11/32']
+overlapping halves (1,0,0) -H01-> -H12-> -H01->: weights ['3/8 + 1/4 sqrt2', '3/8 + -1/4 sqrt2', '1/4 + 0 sqrt2']
+BY HAND: every reached amplitude is (algebraic integer)/2^k, so every rational weight n/2^k has n in Z: dyadic.
+
+== F. E8's own turns: the 120 icosians acting on one chronon
+group generated: 120 unit quaternions (binary icosahedral 2I expected 120)
+weights |z1|^2 of icosian turns of |0>: ['0', '1', '1/2', '1/4', '3/4', '3/8 + -1/8 sqrt5', '3/8 + 1/8 sqrt5', '5/8 + -1/8 sqrt5', '5/8 + 1/8 sqrt5']
+rational ones: ['0', '1', '1/2', '1/4', '3/4']  -> dyadic; the rest in Q(sqrt5), reached only by continuity
+
+== G. The race of forgetting clocks (QUA-023) under fine-graining, exact series in the step s
+m/M = 1/3, clock lin, ties drop: fine-grained = 1/3;  coarse = -8*s**2/243 - 2*s/27 + 1/3 + O(s^3)
+m/M = 1/3, clock lin, ties split: fine-grained = 1/3;  coarse = -2*s**2/243 - s/27 + 1/3 + O(s^3)
+m/M = 1/3, clock exp, ties drop: fine-grained = 1/3;  coarse = -s**2/486 - s/27 + 1/3 + O(s^3)
+m/M = 1/3, clock exp, ties split: fine-grained = 1/3;  coarse = s**2/162 + 1/3 + O(s^3)
+m/M = 1/4, clock lin, ties drop: fine-grained = 1/4;  coarse = -9*s**2/256 - 3*s/32 + 1/4 + O(s^3)
+m/M = 1/4, clock lin, ties split: fine-grained = 1/4;  coarse = -9*s**2/1024 - 3*s/64 + 1/4 + O(s^3)
+m/M = 1/4, clock exp, ties drop: fine-grained = 1/4;  coarse = -s**2/1024 - 3*s/64 + 1/4 + O(s^3)
+m/M = 1/4, clock exp, ties split: fine-grained = 1/4;  coarse = s**2/128 + 1/4 + O(s^3)
+m/M = 2/5, clock lin, ties drop: fine-grained = 2/5;  coarse = -72*s**2/3125 - 6*s/125 + 2/5 + O(s^3)
+m/M = 2/5, clock lin, ties split: fine-grained = 2/5;  coarse = -18*s**2/3125 - 3*s/125 + 2/5 + O(s^3)
+m/M = 2/5, clock exp, ties drop: fine-grained = 2/5;  coarse = -11*s**2/6250 - 3*s/125 + 2/5 + O(s^3)
+m/M = 2/5, clock exp, ties split: fine-grained = 2/5;  coarse = s**2/250 + 2/5 + O(s^3)
+BY HAND: the fine race of M equal clocks gives m/M exactly at every step (symmetry); the coarse race gives m/M only as s -> 0.

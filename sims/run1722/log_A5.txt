@@ -1,0 +1,55 @@
+0 22 holds on 13 extra: True
+1 21 holds on 12 extra: True
+2 21 holds on 12 extra: True
+3 21 holds on 12 extra: True
+4 21 holds on 12 extra: True
+5 21 holds on 12 extra: True
+6 21 holds on 12 extra: True
+7 21 holds on 12 extra: True
+8 22 holds on 13 extra: True
+9 22 holds on 13 extra: True
+10 22 holds on 13 extra: True
+11 22 holds on 13 extra: True
+12 22 holds on 13 extra: True
+13 22 holds on 13 extra: True
+14 22 holds on 13 extra: True
+15 22 holds on 13 extra: True
+16 22 holds on 13 extra: True
+17 22 holds on 13 extra: True
+18 22 holds on 13 extra: True
+19 22 holds on 13 extra: True
+20 22 holds on 13 extra: True
+21 22 holds on 13 extra: True
+22 22 holds on 13 extra: True
+23 22 holds on 13 extra: True
+24 22 holds on 13 extra: True
+25 22 holds on 13 extra: True
+26 22 holds on 13 extra: True
+27 22 holds on 13 extra: True
+28 22 holds on 13 extra: True
+29 22 holds on 13 extra: True
+ALL True
+P_11(k) = (k - 6)**2*(k - 3)*(k - 1)*(k + 4)**4/1265625
+   leading coeff 1/1265625 = 518400 /30^8
+P_20(k) = (k - 5)**3*(k - 1)*(k + 1)*(k + 5)**3/1265625
+   leading coeff 1/1265625 = 518400 /30^8
+P_28(k) = (k - 7)*(k - 5)*(k + 2)**6/1265625
+   leading coeff 1/1265625 = 518400 /30^8
+P_0(k) = k**8/1265625
+   leading coeff 1/1265625 = 518400 /30^8
+P_15(k) = k**8/1265625
+   leading coeff 1/1265625 = 518400 /30^8
+k 1 Gram det 2 P_r(t=0) 0
+k 2 Gram det 3 P_r(t=0) 0
+k 3 Gram det 4 P_r(t=0) 0
+k 4 Gram det 5 P_r(t=0) 0
+k 5 Gram det 6 P_r(t=0) 0
+k 6 Gram det 7 P_r(t=0) 0
+k 7 Gram det 4 P_r(t=0) 0
+w_m [np.float64(0.649312), np.float64(0.164121), np.float64(0.074295), np.float64(0.112272), np.float64(0.112272), np.float64(0.074295), np.float64(0.164121), np.float64(0.649312)] prod 7.901234567901278e-07 720^2/30^8 7.901234567901235e-07
+8 1.000000000000011 1
+11 80.00000000000071 80
+20 16625.00000000006 16625
+28 278208.0000000013 278208
+30 518400.0000000014 518400
+45 13286024.999999965 13286025

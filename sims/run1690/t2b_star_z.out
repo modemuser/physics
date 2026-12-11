@@ -1,0 +1,19 @@
+built 1728 0.47237205505371094
+eps 0.08 free mean 1.0000
+   SWAP mean 1.0000 max|gate-free| 0.6306 at phi=0.087 (free 1.7698 gate 2.4003); max gate 3.127  max free 2.631
+   sqrtSWAP mean 1.0000 max|gate-free| 0.6320 at phi=-3.142 (free 2.2084 gate 1.5764); max gate 2.277  max free 2.631
+   pairS64 mean 1.0000 max|gate-free| 1.2003 at phi=-3.142 (free 2.2084 gate 1.0080); max gate 1.635  max free 2.631
+   sym36flat_alt1 mean 1.0000 max|gate-free| 1.4965 at phi=0.000 (free 2.6305 gate 1.1340); max gate 1.563  max free 2.631
+   sign-1 mean 1.0000 max|gate-free| 1.1903 at phi=-3.142 (free 2.2084 gate 1.0181); max gate 1.592  max free 2.631
+eps 0.03 free mean 1.0000
+   SWAP mean 1.0000 max|gate-free| 1.6460 at phi=-3.142 (free 4.7002 gate 3.0542); max gate 5.473  max free 5.490
+   sqrtSWAP mean 1.0000 max|gate-free| 1.7758 at phi=-3.142 (free 4.7002 gate 2.9244); max gate 4.565  max free 5.490
+   pairS64 mean 1.0000 max|gate-free| 3.8236 at phi=-3.142 (free 4.7002 gate 0.8767); max gate 2.061  max free 5.490
+   sym36flat_alt1 mean 1.0000 max|gate-free| 3.7691 at phi=0.000 (free 5.4896 gate 1.7205); max gate 2.535  max free 5.490
+   sign-1 mean 1.0000 max|gate-free| 3.8356 at phi=-3.142 (free 4.7002 gate 0.8647); max gate 1.989  max free 5.490
+delta-like phases (phi, d@.08, d@.03) for free : [(-3.142, 2.21, 4.7), (-1.571, 1.75, 3.47), (0.0, 2.63, 5.49), (1.571, 1.75, 3.47)]
+delta-like phases (phi, d@.08, d@.03) for SWAP : [(-3.142, 1.66, 3.05)]
+delta-like phases (phi, d@.08, d@.03) for sqrtSWAP : [(-3.142, 1.58, 2.92), (0.0, 2.28, 4.56)]
+delta-like phases (phi, d@.08, d@.03) for pairS64 : []
+delta-like phases (phi, d@.08, d@.03) for sym36flat_alt1 : []
+delta-like phases (phi, d@.08, d@.03) for sign-1 : []

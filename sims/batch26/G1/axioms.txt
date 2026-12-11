@@ -1,0 +1,3 @@
+'Physics.Attach.Batch26.ChainToSchwarzschild.radial_harmonic_to_vacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

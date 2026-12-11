@@ -1,0 +1,6 @@
+|k|=0.3: weight moving x moving 0.5625; identified (transported i) 0.5625; anti 0.0000; complex Schmidt values [0.75 0.   0.  ] (|Zc|^2 0.5625)
+   weight static x static 0.0625; moving x static 0.1875; static x moving 0.1875
+|k|=1.0: weight moving x moving 0.5625; identified (transported i) 0.5625; anti 0.0000; complex Schmidt values [0.75 0.   0.  ] (|Zc|^2 0.5625)
+   weight static x static 0.0625; moving x static 0.1875; static x moving 0.1875
+|k|=2.0: weight moving x moving 0.5625; identified (transported i) 0.5625; anti 0.0000; complex Schmidt values [0.75 0.   0.  ] (|Zc|^2 0.5625)
+   weight static x static 0.0625; moving x static 0.1875; static x moving 0.1875

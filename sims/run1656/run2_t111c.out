@@ -1,0 +1,16 @@
+t111c {'name': '(111) lam~12 circular', '|k0|': 0.5101310711908738, 'wavelength': 12.316805742712017, 'weight_in_forward_bands_at_launch': np.float64(0.9999505631593008), 'tick_vs_eigen_check_240ticks': np.float64(9.225023196238e-14), 'v_meas': [0.27303741700556944, 0.2730386380585594, 0.27303740140516586], 'v_pred_avg_grad_theta': [0.2730089903328958, 0.27301025774037124, 0.2730089903328958], 'speed_over_c': 0.9458307491809131, 'speed_rel_err': 0.00010404777151520163, 'dir_angle_meas_vs_k0_rad': 2.121780941769602e-06, 'seconds': 6.854469060897827}
+ t 0 leak 1.809110413803883e-30 static 4.524089458478343e-31 cov [100.1  102.96 102.96] pred [100. 100. 100.]
+    dressed {'median|E.B|/(|E||B|)': 0.00568, 'max': 0.02949, 'median |E|/|B|': 1.0, 'pol_minor/major': 0.99999, 'pol_angle_rad': 0.5236, 'E.k0 frac': 0.00948, 'B.k0 frac': 0.00948}
+    local   {'median|E.B|/(|E||B|)': 0.00568, 'max': 0.02949, 'median |E|/|B|': 1.0, 'pol_minor/major': 0.99999, 'pol_angle_rad': 0.5236, 'E.k0 frac': 0.00948, 'B.k0 frac': 0.00948}
+ t 60 leak 1.8190196950847047e-30 static 4.637538935935379e-31 cov [100.37 111.63 111.63] pred [100.07 108.88 108.88]
+    dressed {'median|E.B|/(|E||B|)': 9e-05, 'max': 0.00114, 'median |E|/|B|': 1.0, 'pol_minor/major': 0.99999, 'pol_angle_rad': 0.52351, 'E.k0 frac': 0.00967, 'B.k0 frac': 0.00967}
+    local   {'median|E.B|/(|E||B|)': 9e-05, 'max': 0.00114, 'median |E|/|B|': 1.0, 'pol_minor/major': 0.99999, 'pol_angle_rad': 0.52352, 'E.k0 frac': 0.00967, 'B.k0 frac': 0.00967}
+ t 120 leak 1.8026309695680232e-30 static 4.054875129387958e-31 cov [100.65 137.75 137.75] pred [100.28 135.51 135.51]
+    dressed {'median|E.B|/(|E||B|)': 8e-05, 'max': 0.0003, 'median |E|/|B|': 1.0, 'pol_minor/major': 0.99999, 'pol_angle_rad': 0.52363, 'E.k0 frac': 0.00967, 'B.k0 frac': 0.00967}
+    local   {'median|E.B|/(|E||B|)': 8e-05, 'max': 0.0003, 'median |E|/|B|': 1.0, 'pol_minor/major': 0.99999, 'pol_angle_rad': 0.52363, 'E.k0 frac': 0.00967, 'B.k0 frac': 0.00967}
+ t 180 leak 1.860022671021726e-30 static 4.40330119454235e-31 cov [101.33 180.94 180.94] pred [100.64 179.9  179.9 ]
+    dressed {'median|E.B|/(|E||B|)': 9e-05, 'max': 0.00193, 'median |E|/|B|': 1.0, 'pol_minor/major': 0.99999, 'pol_angle_rad': 0.52396, 'E.k0 frac': 0.00967, 'B.k0 frac': 0.00967}
+    local   {'median|E.B|/(|E||B|)': 9e-05, 'max': 0.00193, 'median |E|/|B|': 1.0, 'pol_minor/major': 0.99999, 'pol_angle_rad': 0.52396, 'E.k0 frac': 0.00967, 'B.k0 frac': 0.00967}
+ t 240 leak 1.8109165315757838e-30 static 4.757842164835777e-31 cov [102.11 241.55 241.56] pred [101.13 242.04 242.04]
+    dressed {'median|E.B|/(|E||B|)': 0.00545, 'max': 0.029, 'median |E|/|B|': 1.0, 'pol_minor/major': 1.0, 'pol_angle_rad': 0.45832, 'E.k0 frac': 0.00971, 'B.k0 frac': 0.00971}
+    local   {'median|E.B|/(|E||B|)': 0.00545, 'max': 0.029, 'median |E|/|B|': 1.0, 'pol_minor/major': 1.0, 'pol_angle_rad': 0.45932, 'E.k0 frac': 0.00971, 'B.k0 frac': 0.00971}

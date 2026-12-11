@@ -1,0 +1,10 @@
+'Physics.Attach.Batch27.ClockCountsEvents.cry1563_algebraic_identities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch27.ClockCountsEvents.cry1563_on_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch27.ClockCountsEvents.clock_deriv_for_gamma_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch27.ClockCountsEvents.clock_candidates_and_bending' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

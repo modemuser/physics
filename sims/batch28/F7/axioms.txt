@@ -1,0 +1,3 @@
+'Physics.Attach.Batch28.TheFiveInTheOlderLabels.the_five_in_the_older_labels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

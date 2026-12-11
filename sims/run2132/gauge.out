@@ -1,0 +1,16 @@
+gauge  delta x_1 = alpha m2 n:  delta c / alpha = {'a1': -1, 'a2': 2, 'a3': -1, 'a4': 3, 'a5': -6, 'a6': 3, 'a7': -2, 'a8': -2, 'b1': -2, 'b2': 2, 'b3': 2, 'b4': -2}
+Lorentz: rank of conditions 7 -> invariant family dim 5
+Lorentz conditions (each = 0):
+   c1 - c3 - 1
+   c2 + 2*c3
+   c4 - c6 + 3/2
+   c5 + 2*c6 - 3
+   -c12 + c9 - 1
+   c10 + c12
+   c11 + c12 + 1
+Lagrangian column d c/dk: [4, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0]
+Lagrangian column d c/dA: [-1, 0, -1, 0, 0, 0, 0, 2, 2, -2, 0, 0]
+Lagrangian column d c/dB: [0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 1, -1]
+Lagrangian column d c/dC: [0, -1, 1, 0, 0, -3, -1, 0, 0, 0, 1, 1]
+Lagrangian column d c/dE: [-2, 2, 0, 3, -6, -3, 0, 2, 0, 0, 2, 2]
+Lagrangian column d c/dD: [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0]

@@ -1,0 +1,106 @@
+ring 3 max |z(Ts)+w z(s)| 5.768888059150692e-16 step deg 300.0 |z| values [0.0, 2.0]
+ring 5 max |z(Ts)+w z(s)| 7.021666937153402e-16 step deg 252.0 |z| values [0.0, 1.236068, 2.0, 3.236068]
+ring 7 max |z(Ts)+w z(s)| 1.4043333874306805e-15 step deg 231.429 |z| values [0.0, 0.890084, 1.109916, 1.603875, 2.0, 2.493959]
+ring 9 max |z(Ts)+w z(s)| 2.220446049250313e-15 step deg 220.0 |z| values [0.0, 0.694593, 1.064178, 1.305407, 1.368081, 1.75877]
+3-ring: starts by cycle length {2: 2, 6: 6}
+orbit of 6: ((1, 1, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1), (0, 1, 1), (0, 1, 0))
+0 (1, 1, 0) phase 60.0 |z| 2.000
+1 (1, 0, 0) phase 360.0 |z| 2.000
+2 (1, 0, 1) phase 300.0 |z| 2.000
+3 (0, 0, 1) phase 240.0 |z| 2.000
+4 (0, 1, 1) phase 180.0 |z| 2.000
+5 (0, 1, 0) phase 120.0 |z| 2.000
+z(t+3)==-z(t): True ; all-on/off z: 3.3306690738754696e-16j -3.3306690738754696e-16j
+distinct phases on orbit: 6
+integer rotation identity 2u'=u+3v, 2v'=v-u on all 8 starts: True
+sched (2, 3, 5) 1 [(256, 6, ['1/2', '1/2', '1/2'])]
+sched (2, 5, 3) 1 [(256, 6, ['1/2', '1/2', '1/2'])]
+sched (3, 5) 6 [(64, 8, ['1/2', '1/2', '1/2']), (64, 8, ['1/2', '1/2', '1/2']), (64, 8, ['1/2', '1/2', '1/2'])]
+sched (3, 2) 2 [(128, 2, ['1/2', '1/2', '1/2']), (128, 2, ['1/2', '1/2', '1/2'])]
+sched (5, 3) 6 [(64, 8, ['1/2', '1/2', '1/2']), (64, 8, ['1/2', '1/2', '1/2']), (64, 8, ['1/2', '1/2', '1/2'])]
+sched (2, 3) 2 [(128, 2, ['1/2', '1/2', '1/2']), (128, 2, ['1/2', '1/2', '1/2'])]
+sched (3,) 2 [(192, 6, ['1/2', '1/2', '1/2']), (64, 2, ['1/2', '1/2', '1/2'])]
+sched (5,) 4 [(80, 10, ['1/2', '1/2', '1/2']), (80, 10, ['1/2', '1/2', '1/2']), (80, 10, ['1/2', '1/2', '1/2'])]
+no schedule (hub = NOR of three loop ends): 2 [(234, 1, ['0', '1', '0']), (22, 2, ['1/2', '1/2', '1/2'])]
+schedule by a ring of 3 NOTs (gates only, 11 nodes): attractors 7 [(768, 12), (384, 6), (384, 6), (128, 2), (128, 2), (128, 2)]
+chord (0, 2)
+  period 6 starts 25 shares ('1/6', '5/6', '1/6', '5/6', '1/6', '5/6') p(1-p) ['5/36']
+  period 6 starts 21 shares ('1/3', '2/3', '1/3', '2/3', '1/3', '2/3') p(1-p) ['2/9']
+  period 3 starts 14 shares ('1/3', '2/3', '1/3', '2/3', '1/3', '2/3') p(1-p) ['2/9']
+  period 2 starts 3 shares ('1/2', '1/2', '1/2', '1/2', '1/2', '1/2') p(1-p) ['1/4']
+  period 1 starts 1 shares ('0', '1', '0', '1', '0', '1') p(1-p) ['0']
+chord (2, 0)
+  period 6 starts 27 shares ('1/3', '2/3', '1/3', '2/3', '1/3', '2/3') p(1-p) ['2/9']
+  period 6 starts 21 shares ('1/2', '1/2', '1/2', '1/2', '1/2', '1/2') p(1-p) ['1/4']
+  period 6 starts 9 shares ('1/6', '5/6', '1/6', '5/6', '1/6', '5/6') p(1-p) ['5/36']
+  period 2 starts 6 shares ('1/2', '1/2', '1/2', '1/2', '1/2', '1/2') p(1-p) ['1/4']
+  period 1 starts 1 shares ('0', '1', '0', '1', '0', '1') p(1-p) ['0']
+least-period binary streams with ALL spread in the fundamental (P<=12), one per rotation class: [(2, 1, '01'), (3, 1, '001'), (3, 2, '011'), (4, 2, '0011')]
+chord (0, 2) cycle P 2 node 0 p 1/2 spread 1/4 in fundamental (exact) 1/4 = fraction 1
+chord (0, 2) cycle P 2 node 1 p 1/2 spread 1/4 in fundamental (exact) 1/4 = fraction 1
+chord (0, 2) cycle P 2 node 2 p 1/2 spread 1/4 in fundamental (exact) 1/4 = fraction 1
+chord (0, 2) cycle P 2 node 3 p 1/2 spread 1/4 in fundamental (exact) 1/4 = fraction 1
+chord (0, 2) cycle P 2 node 4 p 1/2 spread 1/4 in fundamental (exact) 1/4 = fraction 1
+chord (0, 2) cycle P 2 node 5 p 1/2 spread 1/4 in fundamental (exact) 1/4 = fraction 1
+chord (0, 2) cycle P 6 node 0 p 1/3 spread 2/9 in fundamental (exact) 1/18 = fraction 1/4
+chord (0, 2) cycle P 6 node 1 p 2/3 spread 2/9 in fundamental (exact) 1/18 = fraction 1/4
+chord (0, 2) cycle P 6 node 2 p 1/3 spread 2/9 in fundamental (exact) 1/18 = fraction 1/4
+chord (0, 2) cycle P 6 node 3 p 2/3 spread 2/9 in fundamental (exact) 1/18 = fraction 1/4
+chord (0, 2) cycle P 6 node 4 p 1/3 spread 2/9 in fundamental (exact) 1/18 = fraction 1/4
+chord (0, 2) cycle P 6 node 5 p 2/3 spread 2/9 in fundamental (exact) 1/18 = fraction 1/4
+chord (0, 2) cycle P 6 node 0 p 1/6 spread 5/36 in fundamental (exact) 1/18 = fraction 2/5
+chord (0, 2) cycle P 6 node 1 p 5/6 spread 5/36 in fundamental (exact) 1/18 = fraction 2/5
+chord (0, 2) cycle P 6 node 2 p 1/6 spread 5/36 in fundamental (exact) 1/18 = fraction 2/5
+chord (0, 2) cycle P 6 node 3 p 5/6 spread 5/36 in fundamental (exact) 1/18 = fraction 2/5
+chord (0, 2) cycle P 6 node 4 p 1/6 spread 5/36 in fundamental (exact) 1/18 = fraction 2/5
+chord (0, 2) cycle P 6 node 5 p 5/6 spread 5/36 in fundamental (exact) 1/18 = fraction 2/5
+chord (0, 2) cycle P 3 node 0 p 1/3 spread 2/9 in fundamental (exact) 2/9 = fraction 1
+chord (0, 2) cycle P 3 node 1 p 2/3 spread 2/9 in fundamental (exact) 2/9 = fraction 1
+chord (0, 2) cycle P 3 node 2 p 1/3 spread 2/9 in fundamental (exact) 2/9 = fraction 1
+chord (0, 2) cycle P 3 node 3 p 2/3 spread 2/9 in fundamental (exact) 2/9 = fraction 1
+chord (0, 2) cycle P 3 node 4 p 1/3 spread 2/9 in fundamental (exact) 2/9 = fraction 1
+chord (0, 2) cycle P 3 node 5 p 2/3 spread 2/9 in fundamental (exact) 2/9 = fraction 1
+chord (2, 0) cycle P 2 node 0 p 1/2 spread 1/4 in fundamental (exact) 1/4 = fraction 1
+chord (2, 0) cycle P 2 node 1 p 1/2 spread 1/4 in fundamental (exact) 1/4 = fraction 1
+chord (2, 0) cycle P 2 node 2 p 1/2 spread 1/4 in fundamental (exact) 1/4 = fraction 1
+chord (2, 0) cycle P 2 node 3 p 1/2 spread 1/4 in fundamental (exact) 1/4 = fraction 1
+chord (2, 0) cycle P 2 node 4 p 1/2 spread 1/4 in fundamental (exact) 1/4 = fraction 1
+chord (2, 0) cycle P 2 node 5 p 1/2 spread 1/4 in fundamental (exact) 1/4 = fraction 1
+chord (2, 0) cycle P 6 node 0 p 1/3 spread 2/9 in fundamental (exact) 1/18 = fraction 1/4
+chord (2, 0) cycle P 6 node 1 p 2/3 spread 2/9 in fundamental (exact) 1/18 = fraction 1/4
+chord (2, 0) cycle P 6 node 2 p 1/3 spread 2/9 in fundamental (exact) 1/18 = fraction 1/4
+chord (2, 0) cycle P 6 node 3 p 2/3 spread 2/9 in fundamental (exact) 1/18 = fraction 1/4
+chord (2, 0) cycle P 6 node 4 p 1/3 spread 2/9 in fundamental (exact) 1/18 = fraction 1/4
+chord (2, 0) cycle P 6 node 5 p 2/3 spread 2/9 in fundamental (exact) 1/18 = fraction 1/4
+chord (2, 0) cycle P 6 node 0 p 1/6 spread 5/36 in fundamental (exact) 1/18 = fraction 2/5
+chord (2, 0) cycle P 6 node 1 p 5/6 spread 5/36 in fundamental (exact) 1/18 = fraction 2/5
+chord (2, 0) cycle P 6 node 2 p 1/6 spread 5/36 in fundamental (exact) 1/18 = fraction 2/5
+chord (2, 0) cycle P 6 node 3 p 5/6 spread 5/36 in fundamental (exact) 1/18 = fraction 2/5
+chord (2, 0) cycle P 6 node 4 p 1/6 spread 5/36 in fundamental (exact) 1/18 = fraction 2/5
+chord (2, 0) cycle P 6 node 5 p 5/6 spread 5/36 in fundamental (exact) 1/18 = fraction 2/5
+chord (2, 0) cycle P 6 node 0 p 1/2 spread 1/4 in fundamental (exact) 2/9 = fraction 8/9
+chord (2, 0) cycle P 6 node 1 p 1/2 spread 1/4 in fundamental (exact) 2/9 = fraction 8/9
+chord (2, 0) cycle P 6 node 2 p 1/2 spread 1/4 in fundamental (exact) 2/9 = fraction 8/9
+chord (2, 0) cycle P 6 node 3 p 1/2 spread 1/4 in fundamental (exact) 2/9 = fraction 8/9
+chord (2, 0) cycle P 6 node 4 p 1/2 spread 1/4 in fundamental (exact) 2/9 = fraction 8/9
+chord (2, 0) cycle P 6 node 5 p 1/2 spread 1/4 in fundamental (exact) 2/9 = fraction 8/9
+chord (2, 0) cycle P 6 node 0 p 1/3 spread 2/9 in fundamental (exact) 1/6 = fraction 3/4
+chord (2, 0) cycle P 6 node 1 p 2/3 spread 2/9 in fundamental (exact) 1/6 = fraction 3/4
+chord (2, 0) cycle P 6 node 2 p 1/3 spread 2/9 in fundamental (exact) 1/6 = fraction 3/4
+chord (2, 0) cycle P 6 node 3 p 2/3 spread 2/9 in fundamental (exact) 1/6 = fraction 3/4
+chord (2, 0) cycle P 6 node 4 p 1/3 spread 2/9 in fundamental (exact) 1/6 = fraction 3/4
+chord (2, 0) cycle P 6 node 5 p 2/3 spread 2/9 in fundamental (exact) 1/6 = fraction 3/4
+floor with arm 5 cycles (basin,period): [(192, 6), (64, 2)]
+ period-6 cycle basin 192
+   node (0, '1/2', 0.222222, 0.027778)
+   node (1, '1/2', 0.222222, 0.027778)
+   node (2, '1/2', 0.222222, 0.027778)
+   node (3, '1/3', 0.055556, 0.166667)
+   node (4, '2/3', 0.055556, 0.166667)
+   node (5, '1/3', 0.055556, 0.166667)
+   node (6, '2/3', 0.055556, 0.166667)
+   node (7, '1/3', 0.055556, 0.166667)
+floor with arm 4 cycles (basin,period): [(96, 6), (16, 4), (8, 2), (8, 2)]
+floor with arm 6 cycles (basin,period): [(48, 6), (48, 6), (48, 6), (48, 6), (48, 6), (48, 6), (48, 6), (48, 6), (48, 6), (48, 6), (16, 2), (16, 2)]
+floor with arm 7 cycles (basin,period): [(768, 6), (256, 2)]
+max fraction of spread in the fundamental over all streams P<=12: 1.0000000000000004 (<=1: |c|^2<=alpha*omega)

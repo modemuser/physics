@@ -1,0 +1,95 @@
+L,R commute: True
+RxRy= [np.False_, np.True_]  LxLy=Lz: True
+Ss,Sf swaps (involutions): True True
+SWAP == Ss.Sf : True  Ss,Sf commute: True
+E_a == Ss kr(L_a) . Sf : True
+--- decomposition of C^4(x)C^4 (16) ---
+ spin singlet x factor singlet: dim 1, swap sign +1
+ spin singlet x factor triplet: dim 3, swap sign -1
+ spin triplet x factor singlet: dim 3, swap sign -1
+ spin triplet x factor triplet: dim 9, swap sign +1
+--- joint E_a eigenspaces ---
+ signs (1, 1, 1): dim 1; 1 in (spin S, factor S)
+ signs (1, 1, -1): dim 1; 1 in (spin T, factor S)
+ signs (1, -1, 1): dim 1; 1 in (spin T, factor S)
+ signs (1, -1, -1): dim 3; 3 in (spin T, factor T)
+ signs (-1, 1, 1): dim 1; 1 in (spin T, factor S)
+ signs (-1, 1, -1): dim 3; 3 in (spin T, factor T)
+ signs (-1, -1, 1): dim 3; 3 in (spin T, factor T)
+ signs (-1, -1, -1): dim 3; 3 in (spin S, factor T)
+--- E_a restricted to spin triplet x factor singlet/triplet (eigenvalues) ---
+  (ss=-1,sf=-1) E_x nonzero-subspace eigs: +1:1 -1:0 (of dim 1; zeros counted out)
+  (ss=-1,sf=-1) E_y nonzero-subspace eigs: +1:1 -1:0 (of dim 1; zeros counted out)
+  (ss=-1,sf=-1) E_z nonzero-subspace eigs: +1:1 -1:0 (of dim 1; zeros counted out)
+  (ss=-1,sf=+1) E_x nonzero-subspace eigs: +1:0 -1:3 (of dim 3; zeros counted out)
+  (ss=-1,sf=+1) E_y nonzero-subspace eigs: +1:0 -1:3 (of dim 3; zeros counted out)
+  (ss=-1,sf=+1) E_z nonzero-subspace eigs: +1:0 -1:3 (of dim 3; zeros counted out)
+  (ss=+1,sf=-1) E_x nonzero-subspace eigs: +1:2 -1:1 (of dim 3; zeros counted out)
+  (ss=+1,sf=-1) E_y nonzero-subspace eigs: +1:2 -1:1 (of dim 3; zeros counted out)
+  (ss=+1,sf=-1) E_z nonzero-subspace eigs: +1:2 -1:1 (of dim 3; zeros counted out)
+  (ss=+1,sf=+1) E_x nonzero-subspace eigs: +1:3 -1:6 (of dim 9; zeros counted out)
+  (ss=+1,sf=+1) E_y nonzero-subspace eigs: +1:3 -1:6 (of dim 9; zeros counted out)
+  (ss=+1,sf=+1) E_z nonzero-subspace eigs: +1:3 -1:6 (of dim 9; zeros counted out)
+ first 3 axes: states with E_n psi = +-psi for each, signs and dim: [((1, 1, 1), np.int64(1)), ((1, 1, -1), np.int64(1)), ((1, -1, 1), np.int64(1)), ((1, -1, -1), np.int64(3)), ((-1, 1, 1), np.int64(1)), ((-1, 1, -1), np.int64(3)), ((-1, -1, 1), np.int64(3)), ((-1, -1, -1), np.int64(3))]
+ first 4 axes: states with E_n psi = +-psi for each, signs and dim: [((1, 1, 1, 1), np.int64(1)), ((1, 1, -1, 1), np.int64(1)), ((-1, -1, 1, -1), np.int64(3)), ((-1, -1, -1, -1), np.int64(3))]
+ first 5 axes: states with E_n psi = +-psi for each, signs and dim: [((1, 1, 1, 1, 1), np.int64(1)), ((-1, -1, -1, -1, -1), np.int64(3))]
+ first 6 axes: states with E_n psi = +-psi for each, signs and dim: [((1, 1, 1, 1, 1, 1), np.int64(1)), ((-1, -1, -1, -1, -1, -1), np.int64(3))]
+ first 7 axes: states with E_n psi = +-psi for each, signs and dim: [((1, 1, 1, 1, 1, 1, 1), np.int64(1)), ((-1, -1, -1, -1, -1, -1, -1), np.int64(3))]
+ E_n^2=1 for random n: True
+ on spin singlet: E_n = -SWAP_f for every n: True
+--- H = Rz=+i eigenspace, dim 2 ; L_a preserve H: True
+ H(x)H dim 4 ; Sf = identity on it: True
+  in H(x)H signs (1, -1, -1): dim 1; swap sign on it: +1
+  in H(x)H signs (-1, 1, -1): dim 1; swap sign on it: +1
+  in H(x)H signs (-1, -1, 1): dim 1; swap sign on it: +1
+  in H(x)H signs (-1, -1, -1): dim 1; swap sign on it: -1
+ Rz u1=i u1, Rz u2 = i u2: True True
+ psi = u1(x)u2-u2(x)u1: E_a psi = -psi: [True, True, True]  swap psi=-psi: True
+=== (3) which tower operators are blind to the second factor (commute with R_b on hand 1; with L_b on hand 2) ===
+ b=x: hop F_a[L] blind to R_b: True; D2(A,B) blind: True-by-block; Rev blind: True; S8 blind to D2(R_b,R_b): False; V*[L] blind: False; V_R[R] blind to D2(L_b,L_b): False
+ b=y: hop F_a[L] blind to R_b: True; D2(A,B) blind: True-by-block; Rev blind: True; S8 blind to D2(R_b,R_b): False; V*[L] blind: False; V_R[R] blind to D2(L_b,L_b): False
+ b=z: hop F_a[L] blind to R_b: True; D2(A,B) blind: True-by-block; Rev blind: True; S8 blind to D2(R_b,R_b): False; V*[L] blind: False; V_R[R] blind to D2(L_b,L_b): False
+ dim of {D2(X,Y): X,Y in span(1,Rx,Ry,Rz)} commuting with V*(generic k): 10 of 16 (the scalars D2(1,1) always do)
+ Mm L_a Mm^T = -R_a (swaps the roles): [True, True, True]
+ T2 blind to D2(R_b,R_b)? [False, False, False]  T1 blind? [False, False, False]
+ Gamma^(1)_a (from L) blind to D2(R_b,R_b)? (conjugated by S8:) [False, False, True]
+ K commutes with diag(second-factor-x of hand1, of hand2) =diag(D2(R,R),D2(L,L)): False
+ K commutes with diag(D2(R,R),D2(R,R)): False
+=== commutant details ===
+ null space dim 10  (X=sum a_i basis_i in hand-block 1, Y in block 2; coefficient 4x4 matrices a_ij)
+  D2(1,1) commutes with V*: True
+  D2(1,-1) commutes with V*: False
+  D2(Rx,Rx) commutes with V*: False
+  D2(Rx,-Rx) commutes with V*: False
+  D2(Rx,Ry) commutes with V*: False
+ R_x as signed permutation matrix, entries: [[0, -1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, -1, 0]]
+ R_x (1,1,1,1) = [-1.  1.  1. -1.]  (not proportional -> S8 sees it)
+ b=x: Rb q == q Rb: True;  on octet, V* Rb vs Rb V* (acting on q-subspace): True; S8 Rb q: True
+ b=y: Rb q == q Rb: True;  on octet, V* Rb vs Rb V* (acting on q-subspace): True; S8 Rb q: True
+ b=z: Rb q == q Rb: True;  on octet, V* Rb vs Rb V* (acting on q-subspace): True; S8 Rb q: True
+ S8 q = -q: True
+ hence on the octet the tick is Rev D2(A,B)(-1): blind to D2(R,R): True
+=== commutant (corrected: the 16 products were linearly dependent; true space is 8-dim: D2(X,Y), X,Y in span(1,Rx,Ry,Rz)) ===
+ k-angles [0.31 0.47 0.83] : rank 7 commutant dim (of 8) 1
+ k-angles [1.1 0.2 0.9] : rank 7 commutant dim (of 8) 1
+ k-angles [0.5 0.5 0.5] : rank 7 commutant dim (of 8) 1
+ k-angles [0. 0. 0.] : rank 7 commutant dim (of 8) 1
+   (x:1,Rx,Ry,Rz | y:1,Rx,Ry,Rz) = [-0.707 -0.    -0.    -0.    -0.707 -0.    -0.    -0.   ]
+  (the commutant is exactly D2(1,1): only the scalar; so NO R-turn of either hand/block is a symmetry of V*[L])
+ mirror: V_R[R] vs span(1,L): commutant dim 1
+=== (3b) Dirac octet: is the second factor a spectator? ===
+ Mm R_b Mm^T =  [[], [], []] (sign of L_b) ; Mm L_b Mm^T = -R_b
+ Phi_b commutes with Q: [True, True, True]
+ b=x: [K,Phi_b]Q=0 True; [Gamma_a,Phi_b]Q=0 for a=x,y,z: [True, True, True]; Phi_b commutes with K on whole 16: False, with Gamma_a whole: [False, True, False]
+ b=y: [K,Phi_b]Q=0 True; [Gamma_a,Phi_b]Q=0 for a=x,y,z: [True, True, True]; Phi_b commutes with K on whole 16: False, with Gamma_a whole: [False, False, True]
+ b=z: [K,Phi_b]Q=0 True; [Gamma_a,Phi_b]Q=0 for a=x,y,z: [True, True, True]; Phi_b commutes with K on whole 16: False, with Gamma_a whole: [True, False, False]
+ Phi_x Phi_y = +-Phi_z on 16: False True  Phi^2=-1: True
+ U0=diag(Rev S8, Rev S8) commutes with Phi_b: [False, False, False]
+ hand label H commutes with Phi_b: [True, True, True] ; with Gamma_a: [True, True, True]  anticommutes with K: True
+ octet dim 8 ; commutant of {K,Gamma_a} on octet has dim (should be 4 = 2x2 matrices of the Phi factor):
+   commutant dim: 4
+   Phi_b restricted are in commutant: [True, True, True]
+=== what is Mm R_b Mm^T ? ===
+ b= x coefficients on (1,Lx,Ly,Lz,Rx,Ry,Rz): [ 0.  0.  0. -1.  0.  0.  0.]
+ b= y coefficients on (1,Lx,Ly,Lz,Rx,Ry,Rz): [ 0. -1.  0.  0.  0.  0.  0.]
+ b= z coefficients on (1,Lx,Ly,Lz,Rx,Ry,Rz): [ 0.  0. -1.  0.  0.  0.  0.]

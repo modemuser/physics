@@ -1,0 +1,42 @@
+[  0.00s] Loading run 1841 head.py (248 e8, 112 odd states)...
+[ 23.50s] Walk operator dets: det(S8)=-1.0, det(Rev)=1.0, det(S8*Rev)=-1.0
+[ 23.50s] Walk swap T1 det=-1.0, T1 L_a T1^T == +-R_a check: [0.5000000000000006, 0.5000000000000009, 0.5000000000000006]
+[ 23.50s] 
+== 1. Exact commutant dimensions on all 112 odd states (all 63 root su(2) of E7) ==
+[ 40.29s] Root p=1 (first): dim(D_p)=48 comm=144, dim(F_p)=64 comm=1024, total_comm_112=1168, cross_min_sv=1.000
+[ 40.42s] Checking Xp orientation vs Lw and Rw:
+[ 40.42s]   ||x0@x1 - x2||= 0.0 ||x0@x1 + x2||= 2.0
+[ 40.42s]   ||iD@jD - kD||= 0.0
+[ 40.42s] Aligned su(2)_p -> L_a (xp_sgn=+1), su(2)_gamma (I,J,-K) -> R_a
+[ 67.18s] Processed all 63 root su(2) of E7!
+[ 67.18s] Summary over all 63 p (coord_01 2-plane): keep_dims= {52: 63} img_dims= {7: 63} alg_dims= {35: 3, 32: 41, 34: 3, 38: 1, 33: 8, 44: 2, 37: 1, 36: 2, 41: 1, 39: 1}
+[ 67.18s] Minimum relative residuals in Alg(g_keep|_U) across ALL 63 p: coin(S8)=0.500000, Rev=1.000000, S8*Rev=0.866025, T1_swap=0.500000
+[ 67.18s] Sample pi=0 across all tested 2-planes (coord_01, coord_23, rand_0..2):
+[ 67.18s]   {'plane': 'coord_01', 'keep_dim': 52, 'img_dim': 7, 'alg_dim': 35, 'res_coin_alg': 0.5, 'res_Rev_alg': 1.0, 'res_coinRev_alg': 0.8660254037844385, 'res_swap_alg': 0.49999999999999994}
+[ 67.18s]   {'plane': 'coord_23', 'keep_dim': 52, 'img_dim': 7, 'alg_dim': 32, 'res_coin_alg': 0.5, 'res_Rev_alg': 1.0, 'res_coinRev_alg': 0.8660254037844385, 'res_swap_alg': 0.5}
+[ 67.18s]   {'plane': 'rand_0', 'keep_dim': 52, 'img_dim': 7, 'alg_dim': 32, 'res_coin_alg': 0.5000000000000594, 'res_Rev_alg': 1.0, 'res_coinRev_alg': 0.8660254037843053, 'res_swap_alg': 0.5000000000000304}
+[ 67.18s]   {'plane': 'rand_1', 'keep_dim': 52, 'img_dim': 7, 'alg_dim': 32, 'res_coin_alg': 0.4999999999998792, 'res_Rev_alg': 1.0, 'res_coinRev_alg': 0.8660254037848281, 'res_swap_alg': 0.5000000000003908}
+[ 67.18s]   {'plane': 'rand_2', 'keep_dim': 52, 'img_dim': 7, 'alg_dim': 32, 'res_coin_alg': 0.5000000000000181, 'res_Rev_alg': 1.0, 'res_coinRev_alg': 0.8660254037847103, 'res_swap_alg': 0.499999999999984}
+[ 67.18s] 
+Checking exact relation of T1_swap, S8_coin, Rev to L_a, R_a, eps_8 on R^8:
+[ 67.18s]   S8_coin : det=-1.0, ||[M, eps_8]||=0.5000, ||{M, eps_8}||=1.5000, dist_to_M4(C)=0.500000
+[ 67.18s]   Rev_w   : det=+1.0, ||[M, eps_8]||=2.0000, ||{M, eps_8}||=0.0000, dist_to_M4(C)=1.000000
+[ 67.18s]   S8_Rev  : det=-1.0, ||[M, eps_8]||=1.5000, ||{M, eps_8}||=0.5000, dist_to_M4(C)=0.866025
+[ 67.18s]   T1_swap : det=-1.0, ||[M, eps_8]||=0.5000, ||{M, eps_8}||=1.5000, dist_to_M4(C)=0.500000
+[ 67.18s] 
+Checking discrete Weyl elements (order-2 root reflections of E8) preserving U = H x Lambda:
+[ 67.18s] Note on determinants:
+[ 67.18s]   S8 = 2 u u^T - I_8 has eigs (+1 x 1, -1 x 7) -> det = -1.0
+[ 67.18s]   Rev = I_4 x Z_2 has eigs (+1 x 4, -1 x 4) -> det = +1.0
+[ 67.18s]   S8 @ Rev has det = -1.0 (NOT +1!)
+[ 67.18s] 
+Frame A vs Frame B kinds of the 63 roots p and their 48-dim (2, 2) pieces:
+[ 67.18s] 63 roots p in Frame A: {'d^c': 13, 'ubar(u)': 4, 'ebar': 5, 'u^c': 11, 'dbar': 17, 'nu^c/singlet': 10, 'gluon': 3}
+[ 67.18s] 63 roots p in Frame B: {'gluon': 3, 'leptoquark_3_2': 3, 'other_triplet_or_10_6': 18, 'matter(e^c[1])': 1, 'matter(d[1])': 3, 'matter(d^c[1])': 3, 'matter(e[1])': 1, 'matter(nu^c[2])': 1, 'matter(u[2])': 3, 'matter(u^c[2])': 3, 'Higgs_10_6': 5, 'matter(nu[2])': 1, 'room_carrier': 2, 'matter(e^c[3])': 1, 'matter(d[3])': 3, 'matter(d^c[3])': 3, 'matter(e[3])': 1, 'matter(-nu[-4])': 1, 'matter(-u^c[-4])': 3, 'matter(-u[-4])': 3, 'matter(-nu^c[-4])': 1}
+[ 67.39s] On U(p0, coord_01): total e8 stabiliser dim=52, image in End(U) dim=7, part commuting with {su(2)_p, su(2)_gamma} has dim=46 (and image on U dim=1)!
+[ 67.39s] Does that 1-dim commuting image equal +-eps_8 = I_4 x [[0,-1],[1,0]]? 7.414867576263735e-13
+[ 67.39s] 
+== 3b. Disconnected O(2) subset SO(12) (E7) for Rev, and W(E8) p<->gamma swap for T1 ==
+[ 67.53s] Rotation E_{0,2} - E_{2,0} (Lambda_0 <-> Lambda^perp_2) inside so(12) subset E7 residual: 9.618e-16
+[ 67.53s] G_rev = exp(pi X_{1,2}) in SO(12) subset E7: keeps U resid=1.491e-15, min(||U_Grev_U +- Rev_w||)=1.000e+00 (U_Grev_U diag=[1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0])!
+[ 67.53s] E7 roots congruent to gamma mod 2*Q(E8) (so w(gamma)=p could preserve V_odd): 0 / 63

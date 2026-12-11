@@ -1,0 +1,12 @@
+built 2744 0.7839260101318359
+eps 0.08 done 190.98803186416626
+eps 0.03 done 377.99874091148376
+free delta-like phases [-3.142, 0.0]
+SWAPlab delta-like (phi,d.08,d.03): []
+sqrtSWAPlab delta-like (phi,d.08,d.03): []
+HOP delta-like (phi,d.08,d.03): []
+sqrtHOP delta-like (phi,d.08,d.03): []
+S64 delta-like (phi,d.08,d.03): []
+S8xS8 delta-like (phi,d.08,d.03): []
+sign-1 delta-like (phi,d.08,d.03): []
+HOPthenS64 delta-like (phi,d.08,d.03): []

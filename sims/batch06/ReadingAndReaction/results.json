@@ -1,0 +1,24 @@
+{
+  "unweighted_momentum_rate": "Matrix([[mA*mB*(-wAB + wBA)*(xA1 - xB1)/((xA1 - xB1)**2 + (xA2 - xB2)**2 + (xA3 - xB3)**2)**(3/2)], [mA*mB*(-wAB + wBA)*(xA2 - xB2)/((xA1 - xB1)**2 + (xA2 - xB2)**2 + (xA3 - xB3)**2)**(3/2)], [mA*mB*(-wAB + wBA)*(xA3 - xB3)/((xA1 - xB1)**2 + (xA2 - xB2)**2 + (xA3 - xB3)**2)**(3/2)]])",
+  "unweighted_momentum_conserved_iff": "wAB == wBA",
+  "weighted_momentum_rate": "0 (exact for wBA * P_A + wAB * P_B)",
+  "weighted_energy_rate": "0 (exact for wBA * E_A + wAB * E_B - wAB*wBA*mA*mB/r)",
+  "unweighted_energy_rate": "mA*mB*(-vA1*wAB*(xA1 - xB1) - vA2*wAB*(xA2 - xB2) - vA3*wAB*(xA3 - xB3) + vB1*wBA*(xA1 - xB1) + vB2*wBA*(xA2 - xB2) + vB3*wBA*(xA3 - xB3) + w_eff*((vA1 - vB1)*(xA1 - xB1) + (vA2 - vB2)*(xA2 - xB2) + (vA3 - vB3)*(xA3 - xB3)))/((xA1 - xB1)**2 + (xA2 - xB2)**2 + (xA3 - xB3)**2)**(3/2)",
+  "midplane_stress_flux_exact": "MA*MB*w/(4*a**2)",
+  "light_vs_orbits": {
+    "Case_I_clock_and_ruler": {
+      "n_eff_u_o_0": "1 + 4*u_s + O(u_s**2)",
+      "gamma_shadow": 1,
+      "bending_over_Newton": 2
+    },
+    "Case_II_clock_only_no_ruler": {
+      "n_eff_u_o_0": "1 + 2*u_s + O(u_s**2)",
+      "gamma_shadow": 0,
+      "bending_over_Newton": 1
+    },
+    "Case_III_rest_phase_only_run1643": {
+      "n_eff_u_o_0": "1",
+      "bending_over_Newton": 0
+    }
+  }
+}

@@ -1,0 +1,31 @@
+(S, R) for each branch (exact given the ratios; the ratios are the guide values):
+   up   +++: S = 2.317485, R = 0.662070, eigenvalues [0.01021 0.23683 2.75296]; g = R/(cos-free) |prod| bound: needs |R| <= (S/3)^1.5 = 0.67896
+   up   -++: S = 2.369980, R = 0.681593, eigenvalues [-0.01028  0.23846  2.77182]; g = R/(cos-free) |prod| bound: needs |R| <= (S/3)^1.5 = 0.70216
+   up   +-+: S = 3.883184, R = 1.436019, eigenvalues [ 0.01212 -0.28124  3.26912]; g = R/(cos-free) |prod| bound: needs |R| <= (S/3)^1.5 = 1.47265
+   up   --+: S = 3.971258, R = 1.491339, eigenvalues [-0.01222 -0.28353  3.29575]; g = R/(cos-free) |prod| bound: needs |R| <= (S/3)^1.5 = 1.52304
+   down +++: S = 1.792597, R = 0.436976, eigenvalues [0.0847  0.37863 2.53666]; g = R/(cos-free) |prod| bound: needs |R| <= (S/3)^1.5 = 0.46189
+   down -++: S = 2.198504, R = 0.550825, eigenvalues [-0.08977  0.4013   2.68848]; g = R/(cos-free) |prod| bound: needs |R| <= (S/3)^1.5 = 0.62735
+   down +-+: S = 4.391512, R = 1.598395, eigenvalues [ 0.1133  -0.50648  3.39318]; g = R/(cos-free) |prod| bound: needs |R| <= (S/3)^1.5 = 1.77108
+   down --+: S = 5.393608, R = 2.320033, eigenvalues [-0.12256 -0.54787  3.67043]; g = R/(cos-free) |prod| bound: needs |R| <= (S/3)^1.5 = 2.41067
+   e    +++: S = 1.500000, R = 0.277853, eigenvalues [0.04035 0.58021 2.37944]; g = R/(cos-free) |prod| bound: needs |R| <= (S/3)^1.5 = 0.35355
+   e    -++: S = 1.668154, R = 0.303849, eigenvalues [-0.04147  0.59625  2.44521]; g = R/(cos-free) |prod| bound: needs |R| <= (S/3)^1.5 = 0.41464
+   e    +-+: S = 6.478628, R = 2.618509, eigenvalues [ 0.0658  -0.94622  3.88041]; g = R/(cos-free) |prod| bound: needs |R| <= (S/3)^1.5 = 3.17353
+   e    --+: S = 7.227566, R = 3.251991, eigenvalues [-0.06882 -0.98963  4.05845]; g = R/(cos-free) |prod| bound: needs |R| <= (S/3)^1.5 = 3.73944
+   check: e (+++) gives S = 3/2, R = R_E0 = 0.277853: True
+up +++ down +++: real: 0 solutions (min chi^2 101) | complex: 60 of 60 starts solved; nearest to equal: U = 0.0245, moduli spread up 0.052 down 0.085, phase spread 0.072
+up +++ down -++: real: 4 solutions (min chi^2 1.13e-24); spreads (up, down) (0.095, 0.223), (0.107, 0.247), (0.110, 0.252), (0.089, 0.222) | complex: 60 of 60 starts solved; nearest to equal: U = 0.0138, moduli spread up 0.038 down 0.055, phase spread 0.067
+up +++ down +-+: real: 0 solutions (min chi^2 313) | complex: 49 of 60 starts solved; nearest to equal: U = 0.0184, moduli spread up 0.067 down 0.013, phase spread 0.087
+up +++ down --+: real: 0 solutions (min chi^2 145) | complex: 60 of 60 starts solved; nearest to equal: U = 0.0184, moduli spread up 0.069 down 0.010, phase spread 0.086
+up -++ down +++: real: 0 solutions (min chi^2 133) | complex: 60 of 60 starts solved; nearest to equal: U = 0.0240, moduli spread up 0.057 down 0.079, phase spread 0.073
+up -++ down -++: real: 4 solutions (min chi^2 2.45e-24); spreads (up, down) (0.119, 0.262), (0.099, 0.230), (0.105, 0.230), (0.117, 0.257) | complex: 60 of 60 starts solved; nearest to equal: U = 0.0137, moduli spread up 0.045 down 0.048, phase spread 0.069
+up -++ down +-+: real: 0 solutions (min chi^2 428) | complex: 59 of 60 starts solved; nearest to equal: U = 0.0187, moduli spread up 0.071 down 0.009, phase spread 0.085
+up -++ down --+: real: 0 solutions (min chi^2 196) | complex: 60 of 60 starts solved; nearest to equal: U = 0.0187, moduli spread up 0.072 down 0.008, phase spread 0.084
+up +-+ down +++: real: 0 solutions (min chi^2 195) | complex: 60 of 60 starts solved; nearest to equal: U = 0.0187, moduli spread up 0.060 down 0.023, phase spread 0.088
+up +-+ down -++: real: 0 solutions (min chi^2 417) | complex: 60 of 60 starts solved; nearest to equal: U = 0.0176, moduli spread up 0.056 down 0.034, phase spread 0.080
+up +-+ down +-+: real: 0 solutions (min chi^2 76.5) | complex: 60 of 60 starts solved; nearest to equal: U = 0.0281, moduli spread up 0.036 down 0.084, phase spread 0.089
+up +-+ down --+: real: 0 solutions (min chi^2 956) | complex: 60 of 60 starts solved; nearest to equal: U = 0.0351, moduli spread up 0.078 down 0.075, phase spread 0.089
+up --+ down +++: real: 0 solutions (min chi^2 156) | complex: 60 of 60 starts solved; nearest to equal: U = 0.0180, moduli spread up 0.057 down 0.024, phase spread 0.088
+up --+ down -++: real: 0 solutions (min chi^2 338) | complex: 59 of 60 starts solved; nearest to equal: U = 0.0169, moduli spread up 0.058 down 0.035, phase spread 0.080
+up --+ down +-+: real: 0 solutions (min chi^2 47.9) | complex: 60 of 60 starts solved; nearest to equal: U = 0.0282, moduli spread up 0.034 down 0.086, phase spread 0.088
+up --+ down --+: real: 0 solutions (min chi^2 771) | complex: 60 of 60 starts solved; nearest to equal: U = 0.0345, moduli spread up 0.073 down 0.081, phase spread 0.087
+branches of solve_real's R8h solutions (up, down): [('-++', '-++'), ('+++', '-++'), ('-++', '-++'), ('-++', '-++'), ('+++', '-++'), ('+++', '-++'), ('+++', '-++'), ('-++', '-++')]

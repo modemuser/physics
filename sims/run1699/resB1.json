@@ -1,0 +1,896 @@
+{
+ "closure_error_doubled_space": 5.3475422218306674e-15,
+ "rule_in_x_error": 3.66205343881779e-15,
+ "equal_time_rule_residual_rel": 1.0787229899785011,
+ "density_rule_residual_rel": 0.7798858669613493,
+ "product_of_two_solutions_rule_residual_rel": 0.7625408057339483,
+ "product_table": [
+  {
+   "dir": "z",
+   "K": 0.1,
+   "sharing": "q=0 (equal sharing)",
+   "band": "scalar net",
+   "res_pp": 1.1102230246251565e-16,
+   "omega_pair": 0.049999999999996846,
+   "omega_s_K": 0.049999999999999274
+  },
+  {
+   "dir": "z",
+   "K": 0.1,
+   "sharing": "q=0 (equal sharing)",
+   "band": "V* light theta",
+   "res_pp": 0.0,
+   "omega_pair": 0.049999999999999274,
+   "omega_s_K": 0.049999999999999274
+  },
+  {
+   "dir": "z",
+   "K": 0.1,
+   "sharing": "collinear q=0.1K",
+   "band": "scalar net",
+   "res_pp": 0.0,
+   "omega_pair": 0.05000000000000021,
+   "omega_s_K": 0.049999999999999274
+  },
+  {
+   "dir": "z",
+   "K": 0.1,
+   "sharing": "collinear q=0.1K",
+   "band": "V* light theta",
+   "res_pp": 0.0,
+   "omega_pair": 0.0500000000000001,
+   "omega_s_K": 0.049999999999999274
+  },
+  {
+   "dir": "z",
+   "K": 0.1,
+   "sharing": "collinear q=0.25K",
+   "band": "scalar net",
+   "res_pp": 2.220446049250313e-16,
+   "omega_pair": 0.04999999999999478,
+   "omega_s_K": 0.049999999999999274
+  },
+  {
+   "dir": "z",
+   "K": 0.1,
+   "sharing": "collinear q=0.25K",
+   "band": "V* light theta",
+   "res_pp": 0.0,
+   "omega_pair": 0.049999999999998865,
+   "omega_s_K": 0.049999999999999274
+  },
+  {
+   "dir": "z",
+   "K": 0.1,
+   "sharing": "transverse |q|=0.1K",
+   "band": "scalar net",
+   "res_pp": -4.99682590584527e-05,
+   "omega_pair": 0.05098998924887515,
+   "omega_s_K": 0.049999999999999274
+  },
+  {
+   "dir": "z",
+   "K": 0.1,
+   "sharing": "transverse |q|=0.1K",
+   "band": "V* light theta",
+   "res_pp": -4.993677288933629e-05,
+   "omega_pair": 0.05098937148040288,
+   "omega_s_K": 0.049999999999999274
+  },
+  {
+   "dir": "z",
+   "K": 0.1,
+   "sharing": "transverse |q|=0.3K",
+   "band": "scalar net",
+   "res_pp": -0.00044967851669275305,
+   "omega_pair": 0.05830779839728381,
+   "omega_s_K": 0.049999999999999274
+  },
+  {
+   "dir": "z",
+   "K": 0.1,
+   "sharing": "transverse |q|=0.3K",
+   "band": "V* light theta",
+   "res_pp": -0.00044937766961605785,
+   "omega_pair": 0.058302635607149114,
+   "omega_s_K": 0.049999999999999274
+  },
+  {
+   "dir": "z",
+   "K": 0.3,
+   "sharing": "q=0 (equal sharing)",
+   "band": "scalar net",
+   "res_pp": 2.220446049250313e-16,
+   "omega_pair": 0.1499999999999986,
+   "omega_s_K": 0.1500000000000003
+  },
+  {
+   "dir": "z",
+   "K": 0.3,
+   "sharing": "q=0 (equal sharing)",
+   "band": "V* light theta",
+   "res_pp": 0.0,
+   "omega_pair": 0.1500000000000003,
+   "omega_s_K": 0.1500000000000003
+  },
+  {
+   "dir": "z",
+   "K": 0.3,
+   "sharing": "collinear q=0.1K",
+   "band": "scalar net",
+   "res_pp": 1.1102230246251565e-16,
+   "omega_pair": 0.14999999999999936,
+   "omega_s_K": 0.1500000000000003
+  },
+  {
+   "dir": "z",
+   "K": 0.3,
+   "sharing": "collinear q=0.1K",
+   "band": "V* light theta",
+   "res_pp": 1.1102230246251565e-16,
+   "omega_pair": 0.1499999999999999,
+   "omega_s_K": 0.1500000000000003
+  },
+  {
+   "dir": "z",
+   "K": 0.3,
+   "sharing": "collinear q=0.25K",
+   "band": "scalar net",
+   "res_pp": 1.1102230246251565e-16,
+   "omega_pair": 0.1499999999999993,
+   "omega_s_K": 0.1500000000000003
+  },
+  {
+   "dir": "z",
+   "K": 0.3,
+   "sharing": "collinear q=0.25K",
+   "band": "V* light theta",
+   "res_pp": 1.1102230246251565e-16,
+   "omega_pair": 0.14999999999999958,
+   "omega_s_K": 0.1500000000000003
+  },
+  {
+   "dir": "z",
+   "K": 0.3,
+   "sharing": "transverse |q|=0.1K",
+   "band": "scalar net",
+   "res_pp": -0.00044743340180497526,
+   "omega_pair": 0.15296502452532176,
+   "omega_s_K": 0.1500000000000003
+  },
+  {
+   "dir": "z",
+   "K": 0.3,
+   "sharing": "transverse |q|=0.1K",
+   "band": "V* light theta",
+   "res_pp": -0.0004448876364857579,
+   "omega_pair": 0.15294831574657158,
+   "omega_s_K": 0.1500000000000003
+  },
+  {
+   "dir": "z",
+   "K": 0.3,
+   "sharing": "transverse |q|=0.3K",
+   "band": "scalar net",
+   "res_pp": -0.004024015307198536,
+   "omega_pair": 0.17488208150152706,
+   "omega_s_K": 0.1500000000000003
+  },
+  {
+   "dir": "z",
+   "K": 0.3,
+   "sharing": "transverse |q|=0.3K",
+   "band": "V* light theta",
+   "res_pp": -0.003999717793498725,
+   "omega_pair": 0.17474237898250333,
+   "omega_s_K": 0.1500000000000003
+  },
+  {
+   "dir": "z",
+   "K": 1.0,
+   "sharing": "q=0 (equal sharing)",
+   "band": "scalar net",
+   "res_pp": -2.220446049250313e-16,
+   "omega_pair": 0.5000000000000004,
+   "omega_s_K": 0.4999999999999999
+  },
+  {
+   "dir": "z",
+   "K": 1.0,
+   "sharing": "q=0 (equal sharing)",
+   "band": "V* light theta",
+   "res_pp": 0.0,
+   "omega_pair": 0.4999999999999999,
+   "omega_s_K": 0.4999999999999999
+  },
+  {
+   "dir": "z",
+   "K": 1.0,
+   "sharing": "collinear q=0.1K",
+   "band": "scalar net",
+   "res_pp": -1.1102230246251565e-16,
+   "omega_pair": 0.5000000000000002,
+   "omega_s_K": 0.4999999999999999
+  },
+  {
+   "dir": "z",
+   "K": 1.0,
+   "sharing": "collinear q=0.1K",
+   "band": "V* light theta",
+   "res_pp": 0.0,
+   "omega_pair": 0.5,
+   "omega_s_K": 0.4999999999999999
+  },
+  {
+   "dir": "z",
+   "K": 1.0,
+   "sharing": "collinear q=0.25K",
+   "band": "scalar net",
+   "res_pp": -2.220446049250313e-16,
+   "omega_pair": 0.5000000000000004,
+   "omega_s_K": 0.4999999999999999
+  },
+  {
+   "dir": "z",
+   "K": 1.0,
+   "sharing": "collinear q=0.25K",
+   "band": "V* light theta",
+   "res_pp": -1.1102230246251565e-16,
+   "omega_pair": 0.5000000000000001,
+   "omega_s_K": 0.4999999999999999
+  },
+  {
+   "dir": "z",
+   "K": 1.0,
+   "sharing": "transverse |q|=0.1K",
+   "band": "scalar net",
+   "res_pp": -0.004689285872785387,
+   "omega_pair": 0.5096951744019019,
+   "omega_s_K": 0.4999999999999999
+  },
+  {
+   "dir": "z",
+   "K": 1.0,
+   "sharing": "transverse |q|=0.1K",
+   "band": "V* light theta",
+   "res_pp": -0.004381413450527005,
+   "omega_pair": 0.5090638168465238,
+   "omega_s_K": 0.4999999999999999
+  },
+  {
+   "dir": "z",
+   "K": 1.0,
+   "sharing": "transverse |q|=0.3K",
+   "band": "scalar net",
+   "res_pp": -0.041868874545859636,
+   "omega_pair": 0.5813652383076872,
+   "omega_s_K": 0.4999999999999999
+  },
+  {
+   "dir": "z",
+   "K": 1.0,
+   "sharing": "transverse |q|=0.3K",
+   "band": "V* light theta",
+   "res_pp": -0.03896739294496776,
+   "omega_pair": 0.5760603621041488,
+   "omega_s_K": 0.4999999999999999
+  },
+  {
+   "dir": "111",
+   "K": 0.1,
+   "sharing": "q=0 (equal sharing)",
+   "band": "scalar net",
+   "res_pp": -2.603262583278365e-07,
+   "omega_pair": 0.049998263834642856,
+   "omega_s_K": 0.049993054687604815
+  },
+  {
+   "dir": "111",
+   "K": 0.1,
+   "sharing": "q=0 (equal sharing)",
+   "band": "V* light theta",
+   "res_pp": 0.0,
+   "omega_pair": 0.049993054687604815,
+   "omega_s_K": 0.049993054687604815
+  },
+  {
+   "dir": "111",
+   "K": 0.1,
+   "sharing": "collinear q=0.1K",
+   "band": "scalar net",
+   "res_pp": -2.499132079059052e-07,
+   "omega_pair": 0.049998055479172035,
+   "omega_s_K": 0.049993054687604815
+  },
+  {
+   "dir": "111",
+   "K": 0.1,
+   "sharing": "collinear q=0.1K",
+   "band": "V* light theta",
+   "res_pp": 4.1660873528748255e-08,
+   "omega_pair": 0.04999222100020725,
+   "omega_s_K": 0.049993054687604815
+  },
+  {
+   "dir": "111",
+   "K": 0.1,
+   "sharing": "collinear q=0.25K",
+   "band": "scalar net",
+   "res_pp": -1.952446941899666e-07,
+   "omega_pair": 0.04999696159873176,
+   "omega_s_K": 0.049993054687604815
+  },
+  {
+   "dir": "111",
+   "K": 0.1,
+   "sharing": "collinear q=0.25K",
+   "band": "V* light theta",
+   "res_pp": 2.6038044687037853e-07,
+   "omega_pair": 0.049987843913695554,
+   "omega_s_K": 0.049993054687604815
+  },
+  {
+   "dir": "111",
+   "K": 0.1,
+   "sharing": "transverse |q|=0.1K",
+   "band": "scalar net",
+   "res_pp": -5.023897586253767e-05,
+   "omega_pair": 0.050988490635481706,
+   "omega_s_K": 0.049993054687604815
+  },
+  {
+   "dir": "111",
+   "K": 0.1,
+   "sharing": "transverse |q|=0.1K",
+   "band": "V* light theta",
+   "res_pp": -4.9978335131317664e-05,
+   "omega_pair": 0.05098337640743915,
+   "omega_s_K": 0.049993054687604815
+  },
+  {
+   "dir": "111",
+   "K": 0.1,
+   "sharing": "transverse |q|=0.3K",
+   "band": "scalar net",
+   "res_pp": -0.00045003068571403126,
+   "omega_pair": 0.05830788543602709,
+   "omega_s_K": 0.049993054687604815
+  },
+  {
+   "dir": "111",
+   "K": 0.1,
+   "sharing": "transverse |q|=0.3K",
+   "band": "V* light theta",
+   "res_pp": -0.0004497450444385098,
+   "omega_pair": 0.0583029836085594,
+   "omega_s_K": 0.049993054687604815
+  },
+  {
+   "dir": "111",
+   "K": 0.3,
+   "sharing": "q=0 (equal sharing)",
+   "band": "scalar net",
+   "res_pp": -2.10279209508224e-05,
+   "omega_pair": 0.14995311182013935,
+   "omega_s_K": 0.14981228930260018
+  },
+  {
+   "dir": "111",
+   "K": 0.3,
+   "sharing": "q=0 (equal sharing)",
+   "band": "V* light theta",
+   "res_pp": 0.0,
+   "omega_pair": 0.14981228930260018,
+   "omega_s_K": 0.14981228930260018
+  },
+  {
+   "dir": "111",
+   "K": 0.3,
+   "sharing": "collinear q=0.1K",
+   "band": "scalar net",
+   "res_pp": -2.0186804849942064e-05,
+   "omega_pair": 0.14994748144458397,
+   "omega_s_K": 0.14981228930260018
+  },
+  {
+   "dir": "111",
+   "K": 0.3,
+   "sharing": "collinear q=0.1K",
+   "band": "V* light theta",
+   "res_pp": 3.370742400088389e-06,
+   "omega_pair": 0.14978970345649806,
+   "omega_s_K": 0.14981228930260018
+  },
+  {
+   "dir": "111",
+   "K": 0.3,
+   "sharing": "collinear q=0.25K",
+   "band": "scalar net",
+   "res_pp": -1.5770943792459136e-05,
+   "omega_pair": 0.1499179185195197,
+   "omega_s_K": 0.14981228930260018
+  },
+  {
+   "dir": "111",
+   "K": 0.3,
+   "sharing": "collinear q=0.25K",
+   "band": "V* light theta",
+   "res_pp": 2.106705007498544e-05,
+   "omega_pair": 0.14967107286939094,
+   "omega_s_K": 0.14981228930260018
+  },
+  {
+   "dir": "111",
+   "K": 0.3,
+   "sharing": "transverse |q|=0.1K",
+   "band": "scalar net",
+   "res_pp": -0.00046930098061148673,
+   "omega_pair": 0.15292455081610784,
+   "omega_s_K": 0.14981228930260018
+  },
+  {
+   "dir": "111",
+   "K": 0.3,
+   "sharing": "transverse |q|=0.1K",
+   "band": "V* light theta",
+   "res_pp": -0.00044824631016793237,
+   "omega_pair": 0.1527862705679755,
+   "omega_s_K": 0.14981228930260018
+  },
+  {
+   "dir": "111",
+   "K": 0.3,
+   "sharing": "transverse |q|=0.3K",
+   "band": "scalar net",
+   "res_pp": -0.004052457434111534,
+   "omega_pair": 0.17488442878232957,
+   "omega_s_K": 0.14981228930260018
+  },
+  {
+   "dir": "111",
+   "K": 0.3,
+   "sharing": "transverse |q|=0.3K",
+   "band": "V* light theta",
+   "res_pp": -0.004029377377746002,
+   "omega_pair": 0.17475173062782312,
+   "omega_s_K": 0.14981228930260018
+  },
+  {
+   "dir": "111",
+   "K": 1.0,
+   "sharing": "q=0 (equal sharing)",
+   "band": "scalar net",
+   "res_pp": -0.002515088782025998,
+   "omega_pair": 0.4982584808920216,
+   "omega_s_K": 0.49296991994242473
+  },
+  {
+   "dir": "111",
+   "K": 1.0,
+   "sharing": "q=0 (equal sharing)",
+   "band": "V* light theta",
+   "res_pp": 0.0,
+   "omega_pair": 0.49296991994242473,
+   "omega_s_K": 0.49296991994242473
+  },
+  {
+   "dir": "111",
+   "K": 1.0,
+   "sharing": "collinear q=0.1K",
+   "band": "scalar net",
+   "res_pp": -0.0024144961817890165,
+   "omega_pair": 0.4980479498017324,
+   "omega_s_K": 0.49296991994242473
+  },
+  {
+   "dir": "111",
+   "K": 1.0,
+   "sharing": "collinear q=0.1K",
+   "band": "V* light theta",
+   "res_pp": 0.00041027443239460837,
+   "omega_pair": 0.49210227907365467,
+   "omega_s_K": 0.49296991994242473
+  },
+  {
+   "dir": "111",
+   "K": 1.0,
+   "sharing": "collinear q=0.25K",
+   "band": "scalar net",
+   "res_pp": -0.001886361985587226,
+   "omega_pair": 0.49694127300393337,
+   "omega_s_K": 0.49296991994242473
+  },
+  {
+   "dir": "111",
+   "K": 1.0,
+   "sharing": "collinear q=0.25K",
+   "band": "V* light theta",
+   "res_pp": 0.0025627035961665046,
+   "omega_pair": 0.4875271396420735,
+   "omega_s_K": 0.49296991994242473
+  },
+  {
+   "dir": "111",
+   "K": 1.0,
+   "sharing": "transverse |q|=0.1K",
+   "band": "scalar net",
+   "res_pp": -0.007305282792373413,
+   "omega_pair": 0.5081914652603536,
+   "omega_s_K": 0.49296991994242473
+  },
+  {
+   "dir": "111",
+   "K": 1.0,
+   "sharing": "transverse |q|=0.1K",
+   "band": "V* light theta",
+   "res_pp": -0.004785124583563505,
+   "omega_pair": 0.5029879986008061,
+   "omega_s_K": 0.49296991994242473
+  },
+  {
+   "dir": "111",
+   "K": 1.0,
+   "sharing": "transverse |q|=0.3K",
+   "band": "scalar net",
+   "res_pp": -0.04526465932553925,
+   "omega_pair": 0.5814509964698532,
+   "omega_s_K": 0.49296991994242473
+  },
+  {
+   "dir": "111",
+   "K": 1.0,
+   "sharing": "transverse |q|=0.3K",
+   "band": "V* light theta",
+   "res_pp": -0.04249414180264377,
+   "omega_pair": 0.5763871655466959,
+   "omega_s_K": 0.49296991994242473
+  },
+  {
+   "dir": "123",
+   "K": 0.1,
+   "sharing": "q=0 (equal sharing)",
+   "band": "scalar net",
+   "res_pp": -1.952590048537317e-07,
+   "omega_pair": 0.049998697862544864,
+   "omega_s_K": 0.04999479080062548
+  },
+  {
+   "dir": "123",
+   "K": 0.1,
+   "sharing": "q=0 (equal sharing)",
+   "band": "V* light theta",
+   "res_pp": 0.0,
+   "omega_pair": 0.04999479080062548,
+   "omega_s_K": 0.04999479080062548
+  },
+  {
+   "dir": "123",
+   "K": 0.1,
+   "sharing": "collinear q=0.1K",
+   "band": "scalar net",
+   "res_pp": -1.8744887109178876e-07,
+   "omega_pair": 0.0499985415904573,
+   "omega_s_K": 0.04999479080062548
+  },
+  {
+   "dir": "123",
+   "K": 0.1,
+   "sharing": "collinear q=0.1K",
+   "band": "V* light theta",
+   "res_pp": 3.1251192855741294e-08,
+   "omega_pair": 0.04999416544726047,
+   "omega_s_K": 0.04999479080062548
+  },
+  {
+   "dir": "123",
+   "K": 0.1,
+   "sharing": "collinear q=0.25K",
+   "band": "scalar net",
+   "res_pp": -1.4644536006080955e-07,
+   "omega_pair": 0.049997721147804666,
+   "omega_s_K": 0.04999479080062548
+  },
+  {
+   "dir": "123",
+   "K": 0.1,
+   "sharing": "collinear q=0.25K",
+   "band": "V* light theta",
+   "res_pp": 1.9532491080109793e-07,
+   "omega_pair": 0.04999088211469199,
+   "omega_s_K": 0.04999479080062548
+  },
+  {
+   "dir": "123",
+   "K": 0.1,
+   "sharing": "transverse |q|=0.1K",
+   "band": "scalar net",
+   "res_pp": -5.01731646472825e-05,
+   "omega_pair": 0.05098890164448472,
+   "omega_s_K": 0.04999479080062548
+  },
+  {
+   "dir": "123",
+   "K": 0.1,
+   "sharing": "transverse |q|=0.1K",
+   "band": "V* light theta",
+   "res_pp": -4.9975360783216516e-05,
+   "omega_pair": 0.050985020464079475,
+   "omega_s_K": 0.04999479080062548
+  },
+  {
+   "dir": "123",
+   "K": 0.1,
+   "sharing": "transverse |q|=0.3K",
+   "band": "scalar net",
+   "res_pp": -0.00044995892363197676,
+   "omega_pair": 0.0583081427826069,
+   "omega_s_K": 0.04999479080062548
+  },
+  {
+   "dir": "123",
+   "K": 0.1,
+   "sharing": "transverse |q|=0.3K",
+   "band": "V* light theta",
+   "res_pp": -0.00044971827785067475,
+   "omega_pair": 0.05830401315849851,
+   "omega_s_K": 0.04999479080062548
+  },
+  {
+   "dir": "123",
+   "K": 0.3,
+   "sharing": "q=0 (equal sharing)",
+   "band": "scalar net",
+   "res_pp": -1.5781353695509814e-05,
+   "omega_pair": 0.14996483059622312,
+   "omega_s_K": 0.14985916447228498
+  },
+  {
+   "dir": "123",
+   "K": 0.3,
+   "sharing": "q=0 (equal sharing)",
+   "band": "V* light theta",
+   "res_pp": 0.0,
+   "omega_pair": 0.14985916447228498,
+   "omega_s_K": 0.14985916447228498
+  },
+  {
+   "dir": "123",
+   "K": 0.3,
+   "sharing": "collinear q=0.1K",
+   "band": "scalar net",
+   "res_pp": -1.5150265189167733e-05,
+   "omega_pair": 0.14996060647879544,
+   "omega_s_K": 0.14985916447228498
+  },
+  {
+   "dir": "123",
+   "K": 0.3,
+   "sharing": "collinear q=0.1K",
+   "band": "V* light theta",
+   "res_pp": 2.532106876729223e-06,
+   "omega_pair": 0.1498422035335688,
+   "omega_s_K": 0.14985916447228498
+  },
+  {
+   "dir": "123",
+   "K": 0.3,
+   "sharing": "collinear q=0.25K",
+   "band": "scalar net",
+   "res_pp": -1.1836823852306999e-05,
+   "omega_pair": 0.14993842640707086,
+   "omega_s_K": 0.14985916447228498
+  },
+  {
+   "dir": "123",
+   "K": 0.3,
+   "sharing": "collinear q=0.25K",
+   "band": "V* light theta",
+   "res_pp": 1.5829268150691078e-05,
+   "omega_pair": 0.1497531031946101,
+   "omega_s_K": 0.14985916447228498
+  },
+  {
+   "dir": "123",
+   "K": 0.3,
+   "sharing": "transverse |q|=0.1K",
+   "band": "scalar net",
+   "res_pp": -0.00046399420799669855,
+   "omega_pair": 0.1529356484282379,
+   "omega_s_K": 0.14985916447228498
+  },
+  {
+   "dir": "123",
+   "K": 0.3,
+   "sharing": "transverse |q|=0.1K",
+   "band": "V* light theta",
+   "res_pp": -0.000448006581382665,
+   "omega_pair": 0.15283066578876608,
+   "omega_s_K": 0.14985916447228498
+  },
+  {
+   "dir": "123",
+   "K": 0.3,
+   "sharing": "transverse |q|=0.3K",
+   "band": "scalar net",
+   "res_pp": -0.004046669621221466,
+   "omega_pair": 0.1748913800845574,
+   "omega_s_K": 0.14985916447228498
+  },
+  {
+   "dir": "123",
+   "K": 0.3,
+   "sharing": "transverse |q|=0.3K",
+   "band": "V* light theta",
+   "res_pp": -0.0040272216545397255,
+   "omega_pair": 0.1747795755439619,
+   "omega_s_K": 0.14985916447228498
+  },
+  {
+   "dir": "123",
+   "K": 1.0,
+   "sharing": "q=0 (equal sharing)",
+   "band": "scalar net",
+   "res_pp": -0.0019002928722019474,
+   "omega_pair": 0.4986924978335072,
+   "omega_s_K": 0.4947046872351749
+  },
+  {
+   "dir": "123",
+   "K": 1.0,
+   "sharing": "q=0 (equal sharing)",
+   "band": "V* light theta",
+   "res_pp": 0.0,
+   "omega_pair": 0.4947046872351749,
+   "omega_s_K": 0.4947046872351749
+  },
+  {
+   "dir": "123",
+   "K": 1.0,
+   "sharing": "collinear q=0.1K",
+   "band": "scalar net",
+   "res_pp": -0.0018245141607852178,
+   "omega_pair": 0.49853403395385576,
+   "omega_s_K": 0.4947046872351749
+  },
+  {
+   "dir": "123",
+   "K": 1.0,
+   "sharing": "collinear q=0.1K",
+   "band": "V* light theta",
+   "res_pp": 0.00031346386214092803,
+   "omega_pair": 0.49404404148627235,
+   "omega_s_K": 0.4947046872351749
+  },
+  {
+   "dir": "123",
+   "K": 1.0,
+   "sharing": "collinear q=0.25K",
+   "band": "scalar net",
+   "res_pp": -0.001426354012676323,
+   "omega_pair": 0.49770066629053294,
+   "omega_s_K": 0.4947046872351749
+  },
+  {
+   "dir": "123",
+   "K": 1.0,
+   "sharing": "collinear q=0.25K",
+   "band": "V* light theta",
+   "res_pp": 0.001963792080752369,
+   "omega_pair": 0.49055240808360606,
+   "omega_s_K": 0.4947046872351749
+  },
+  {
+   "dir": "123",
+   "K": 1.0,
+   "sharing": "transverse |q|=0.1K",
+   "band": "scalar net",
+   "res_pp": -0.006683132262253699,
+   "omega_pair": 0.5086026248102559,
+   "omega_s_K": 0.4947046872351749
+  },
+  {
+   "dir": "123",
+   "K": 1.0,
+   "sharing": "transverse |q|=0.1K",
+   "band": "V* light theta",
+   "res_pp": -0.004757195317893537,
+   "omega_pair": 0.5046334421197918,
+   "omega_s_K": 0.4947046872351749
+  },
+  {
+   "dir": "123",
+   "K": 1.0,
+   "sharing": "transverse |q|=0.3K",
+   "band": "scalar net",
+   "res_pp": -0.04458447680819555,
+   "omega_pair": 0.5817096886444452,
+   "omega_s_K": 0.4947046872351749
+  },
+  {
+   "dir": "123",
+   "K": 1.0,
+   "sharing": "transverse |q|=0.3K",
+   "band": "V* light theta",
+   "res_pp": -0.04224500899192518,
+   "omega_pair": 0.5774379910601314,
+   "omega_s_K": 0.4947046872351749
+  }
+ ],
+ "collinear_q0.25K_exponent_scalar_net_z": [
+  -0.29999999999999655,
+  [
+   2.220446049250313e-16,
+   2.220446049250313e-16,
+   2.220446049250313e-16,
+   1.1102230246251565e-16
+  ]
+ ],
+ "transverse_q0.25K_exponent_scalar_net_z": [
+  1.995010603842172,
+  [
+   7.81115785568609e-05,
+   0.0003122852970158796,
+   0.0012465673177110004,
+   0.004945240981198862
+  ]
+ ],
+ "collinear_q0.25K_exponent_scalar_net_111": [
+  3.9974821461357894,
+  [
+   1.2205971566814355e-08,
+   1.952446941899666e-07,
+   3.120662446232103e-06,
+   4.972291864324685e-05
+  ]
+ ],
+ "transverse_q0.25K_exponent_scalar_net_111": [
+  2.00251978404569,
+  [
+   7.813186549943119e-05,
+   0.00031260980211045286,
+   0.0012517538995915345,
+   0.0050278750886013635
+  ]
+ ],
+ "collinear_q0.25K_exponent_V*_light_theta_z": [
+  2.7017654137279986e-14,
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "transverse_q0.25K_exponent_V*_light_theta_z": [
+  1.990207004602346,
+  [
+   7.809877856079783e-05,
+   0.00031208054597964274,
+   0.0012432944292982695,
+   0.004893074535706199
+  ]
+ ],
+ "collinear_q0.25K_exponent_V*_light_theta_111": [
+  3.9989699093978377,
+  [
+   1.6275476411031775e-08,
+   2.6038044687037853e-07,
+   4.1643389016021715e-06,
+   6.651518330613726e-05
+  ]
+ ],
+ "transverse_q0.25K_exponent_V*_light_theta_111": [
+  1.9962174073822019,
+  [
+   7.811482784347845e-05,
+   0.00031233726324264577,
+   0.0012473973472332256,
+   0.004958430151134285
+  ]
+ ],
+ "density_type_pm_residual_examples": [
+  0.00040122595030922525,
+  0.0035993912167771036,
+  0.038538642625630004
+ ]
+}

@@ -1,0 +1,155 @@
+\section{A light walker bound to a fixed heavy one has hydrogen's shells and the dipole rule}\label{first-atom}
+A free body gives off no light; a bound one does. The simplest bound thing on the lattice of the four links is a light walker held by a fixed heavy one through the net's own kernel, $V = -gK$ with $K = (-\Delta_{\rm net})^{-1}\delta$, the same $1/r$ as the modem's harmonic $u$. This section shows that such an atom has, in the limit of a large atom, hydrogen's levels, lines, states and symmetry, and says where it departs from hydrogen.
+
+Its motion is Schrödinger's: with $V$ applied as a phase per tick, the envelope obeys
+
+\[i\big(\varphi(t+1) - \varphi(t)\big) = -\frac{\Delta_{\rm net}\varphi}{2M} + V\varphi + R\]
+
+with $M = \tan m$ and the remainder bounded (by hand) \mk{CRY-2070}. In the limit of a large atom it has hydrogen's levels and lines \mk{CRY-2071}:
+
+\begin{center}\begin{tabular}{p{0.5\linewidth}ll}\hline
+level or line & the walk, in the limit & hydrogen \\ \hline
+1s & $0.9998 \pm 0.0011$ & 1 \\
+2p & $0.25000 \pm 0.0001$ & 1/4 \\
+3p, 3d & $0.1111$, $0.11112$ & 1/9 \\
+Lyman $\alpha$ / limit & $0.7500 \pm 0.0003$ & 3/4 \\
+Balmer $\alpha$ / limit & $0.5554 \pm 0.0002$ & 5/9 \\
+$\langle 2p|z|1s\rangle$ & $0.743 \pm 0.007\,a_B$ & $0.7449\,a_B$ \\
+\hline\end{tabular}\end{center}
+
+All $n^2$ states a level were found to $n = 4$ (the 2s, the 3s and $n = 4$ limited by the box), and every departure falls as $a_B^{-2}$ with a coefficient predicted with no fit. Fourier transformed, the states sit on Fock's sphere, whose fourth coordinate is the modem's $u$, to overlaps of $0.998$ to $0.9999$, and Pauli's Runge–Lenz vector written with the net's differences turns 2s into 2p: the $n^2$ states of a level are one $SO(4)$ multiplet on that sphere (only $K_z$ at $n = 2$ checked) \mk{CRY-2077, CRY-2078}. Driven by a given field at the difference of its 1s and 2p levels, the atom swings to 2p, whose occupation reaches $0.99$, and back; three widths off resonance it reaches $0.09$; driven at the 1s to 2s difference the 2s stays below $10^{-4}$: the dipole rule \mk{CRY-1631}. Fine structure is different: the 2p split has Dirac's order and scales as $\alpha^2$, but is $2.2$ times Dirac's at $m = \pi/4$ and about $1.1\sec^2 m$ at three mass angles, a difference from Dirac's exact levels, not a hit \mk{CRY-2072}. All of this is computed in digits.
+
+The $1/n^2$ law is what any $1/r$ field with Schrödinger's motion gives. What the machine supplies is the $1/r$, the motion and the corrections, which are measured here and vanish as the atom grows against a link. Put in, each counted once in our ledger: the coupling $g$, which stands for the strength of the charge; the mass angle; and the heavy body as a fixed place.
+
+\paragraph{The set-up}
+The light walker has the walk's own dispersion $\cos\Omega = \cos m\,c_xc_yc_z$, with $c_xc_yc_z$ the symbol of the average over the eight hops, with mass angle $m = \pi/4$, applied on the places of the body-centred cubic lattice in a periodic box of up to 448 a side \mk{CRY-726, CRY-2071}. The heavy body is a fixed place. The net's Laplacian is $(\Delta_{\rm net} f)(x) = \tfrac14\sum_{8\ \text{hops}}\big(f(x+e) - f(x)\big)$, with symbol $-2\lambda$, $\lambda = 1 - c_xc_yc_z$, and the binding is its Green function, the lattice's own kernel $K$, with $K(0) = 0.696603$ against half the steady count at a source of the chapter on gravity, $0.696602$, and $K(0) - K(\text{nearest}) = \tfrac12$ exactly \mk{CRY-1569, CRY-2070}:
+
+\[H = \big[\Omega(k) - m\big] - g\,K, \qquad g = \frac{\pi}{a_B} ,\]
+
+with $a_B$ the Bohr radius in links, from 3 to 32. The levels were found sector by sector under the net's three mirrors \mk{CRY-2071}.
+
+\paragraph{Schrödinger's equation with a potential}
+The kinetic phase per tick is a function of the net's Laplacian alone. With $p^2 = -\Delta_{\rm net}$,
+
+\[T = \arccos\big(\cos m\,(1 - \lambda)\big) - m = \lambda\cot m - \tfrac12\cot^3 m\,\lambda^2 + \dots = \frac{p^2}{2M} - \frac{p^4}{8M^3} + \Big(\frac{1}{16M^5} + \frac{1}{48M^3}\Big)p^6 + \dots, \qquad M = \tan m :\]
+
+Lorentz's shell (with $c = 1$) to fourth order, left at $p^6$ by $p^6/48M^3$. Globally $0 \le T \le \lambda\cot m$ and $|T - \lambda\cot m| \le \tfrac12\cot^3 m\,\lambda^2$ on $[0, 2]$. With a real potential applied as a phase per tick, $\varphi(t+1) = e^{-iV}e^{-iT}\varphi(t)$, the remainder of Schrödinger's equation is bounded in the state's own differences, $D = \Delta_{\rm net}$:
+
+\[\|R\| \le \|D^2\varphi\|\Big(\frac1{8M^3} + \frac1{8M^2}\Big) + \frac{\sup|V|\,\|D\varphi\|}{2M} + \frac{\|V^2\varphi\|}{2} ,\]
+
+and in the weak form $|\langle\chi, R\rangle| \le \|D\chi\|\|D\varphi\|(\tfrac1{8M^3} + \tfrac1{8M^2}) + \|V\chi\|\|D\varphi\|/2M + \|V\chi\|\|V\varphi\|/2$. On hydrogen-shaped states every bound holds with room of 3 to 10, and the weak relative remainder falls as $a_B^{-1.65}$ to $a_B^{-1.9}$. This is proven by hand and checked in sympy; a Lean draft is written, not built. What is new against the free equation of the section on the walk is the potential, the operator form on the net's Laplacian, the global bound and the exact relativistic $p^4$ term. Assumed: the state lies in one band of the two-handed walk, and the field enters as a phase per tick. The strong form is slow for the cusped s and p states of a $1/r$ field; the weak form is what the levels need \mk{CRY-2070}.
+
+\paragraph{The levels}
+In units of the ground level of the continuum, where hydrogen has $1, \tfrac14, \tfrac14, \tfrac19$ for 1s, 2s, 2p, 3d, the first runs gave at three Bohr radii \mk{CRY-1569}:
+
+\begin{center}\begin{tabular}{llp{0.5\linewidth}ll}\hline
+$a_B$ & 1s & 2s & 2p & 3d \\ \hline
+4 & 1.501 & 0.319 & 0.2537 & 0.1118 \\
+6 & 1.138 & 0.270 & 0.2516 &  \\
+8 & 1.065 & not converged & 0.2501 &  \\
+\hline\end{tabular}\end{center}
+
+The second shell is the representations $A_{1g} + T_{1u}$ of the cube's group, four states; the third is $A_{1g} + T_{1u} + E_g + T_{2g}$, nine states, all found. The net's three mirrors $x \to -x$, $y \to -y$, $z \to -z$ sort them as s, p and d states: shells of $1$, $1 + 3$ and $3 + 3 + 3$ \mk{CRY-1569, CRY-1706}.
+
+Carried to Bohr radii of 32 links in boxes up to 448, the levels reach hydrogen's \mk{CRY-2071}. The 1s runs $2.270, 1.501, 1.237, 1.138, 1.065, 1.038, 1.025, 1.0136, 1.0059, 1.0033$ at $a_B = 3, 4, 5, 6, 8, 10, 12, 16, 24, 32$; the 2p runs $0.25670$ to $0.25037$ from $a_B = 3$ to 12; the 3p and the two cubic parts of 3d lie within $2.6$ per cent of $\tfrac19$ at $a_B = 3$ and within $0.9$ per cent at 5; every $l > 0$ state of $n = 4$ lies within $1.1$ per cent of $\tfrac1{16}$; the counts are $1, 4, 9, 16$. Every departure falls as $a_B^{-2}$ (exponents $1.94$ to $2.07$), and to first order its coefficient follows with no fit from the walk's $p^4$ term, the net's Laplacian and, for s states, one contact constant of the kernel, $C = 0.607$:
+
+\begin{center}\begin{tabular}{llp{0.5\linewidth}}\hline
+state & predicted $\delta\,a_B^2$ & measured \\ \hline
+1s & 3.21 & 3.4 to 3.5 at $a_B$ = 16 to 32 (a fit gives 3.0) \\
+2p & 0.233 & 0.237 to 0.241 \\
+3p & 0.222 & 0.226 to 0.232 \\
+3d & 0.080 & 0.082 \\
+\hline\end{tabular}\end{center}
+
+The s states that reach the centre are the slow ones: the ground state was too deep by 50, 14 and 6.5 per cent at $a_B = 4$, 6 and 8, and it converges as $a_B^{-2}$ with a coefficient fourteen times larger than the p states'. The 2s lies below the 2p by $0.065$ and $0.018$ of the ground level at $a_B = 4$ and 6, shrinking about as $a_B^{-3}$; the 2s and 3s stay box-limited ($0.2526$ at $a_B = 16$) \mk{CRY-1569, CRY-2071}.
+
+The lines in units of their series limit: Lyman $\alpha$ $0.8310, 0.7789, 0.7644, 0.7587, 0.7558$ at $a_B = 4, 6, 8, 10, 12$, extrapolated $0.7500 \pm 0.0003$; Balmer $\alpha$, 3d to 2p, $0.5637, 0.5601, 0.5585$ at $a_B = 3, 4, 5$, extrapolated $0.5554 \pm 0.0002$. The dipole $\langle 2p_z|z|1s\rangle$ is $0.383, 0.611, 0.677, 0.718\,a_B$ at $a_B = 4, 6, 8, 12$, extrapolated $0.743 \pm 0.007\,a_B$ against hydrogen's $128\sqrt2/243 = 0.7449$; the $0.412$ of the first states is the same quantity on a box too small for the 2p \mk{CRY-1706, CRY-2071}.
+
+\paragraph{The atom takes light in and gives it back}
+The atom of Bohr radius 4, in a box of 64, is driven by a classical uniform field of one mode through the walk's own minimal coupling. The field is added by hand; it is not the pair of Weyl walkers of the section on a band of light.
+
+\begin{center}\begin{tabular}{lp{0.5\linewidth}}\hline
+drive & what happens \\ \hline
+at the 1s to 2p difference & the occupation of 2p reaches 0.951 at tick 2075 and returns to 0.003 \\
+the same, weak & it reaches 0.9932 at tick 7825 \\
+three widths off resonance & at most 0.092 (the two-level formula gives 0.100) \\
+at the 1s to 2s difference & the occupation of 2s stays below $8\times10^{-5}$ \\
+\hline\end{tabular}\end{center}
+
+The half-periods agree with $\pi/\Omega_R$ of a two-level atom, 2094 and 7854 ticks. The last row is the dipole rule \mk{CRY-1631}. A mix of 1s and 2p beats with the period of their difference, 159.6 steps at $a_B = 4$; that this is the frequency of the frame a body sheds is a reading \mk{CRY-1706}.
+
+\paragraph{Fine structure}
+Dirac's exact Coulomb levels are one angle addition and one projection. With $n_r$ the radial count and $\kappa = j + \tfrac12$,
+
+\[\frac{E}{m} = \Big[1 + \frac{(Z\alpha)^2}{(n - \delta_j)^2}\Big]^{-1/2} = \cos\theta, \qquad \theta = \arg\big(n_r + \kappa\,e^{i\psi}\big), \quad \sin\psi = \frac{Z\alpha}{\kappa} :\]
+
+whole counts $n_r$ and $\kappa$, an angle $\psi$ between them, read back by the projection $\cos$. This is a rewrite, almost immediate by hand, and a target shape for the walk's levels, not a derivation; $\alpha$ is put in \mk{CRY-1985}.
+
+The walk with spin, bound the same way, does not reach it at a fixed mass angle \mk{CRY-2072}. Against Dirac's levels with $M = \tan m$ and $\alpha = 1/(a_B\tan m)$, the 2p split has Dirac's order, $j = \tfrac12$ below $\tfrac32$, and scales as $\alpha^2$ ($a_B^{-4.16}$ and $a_B^{-4.25}$ against Dirac's $a_B^{-4.25}$ and $a_B^{-4.11}$ at the same $\alpha$), but its size is $2.20$, $2.29$, $2.20$ times Dirac's at $m = \pi/4$, $a_B = 2, 3, 4$, $1.47$ at $m = 0.5$ and $5.68$ at $m = 1.1$; times $\cos^2 m$ these are $1.10, 1.14, 1.10, 1.13, 1.17$, about $1.1\sec^2 m$. With the field in the mass angle in place of the phase the sign flips, as for a scalar potential ($-0.47$, $-0.69$, $-0.81$ times $\sec^2 m$). And $2s_{1/2}$ is not degenerate with $2p_{1/2}$: it lies $+0.894$, $+0.411$, $+0.027$ of the p split above it at $a_B = 2, 3, 4$, crossing near 4. At a fixed mass angle the net's grain and the relativistic corrections are of the same order, since $a_B = 1/(M\alpha)$ links. A lead: $\sec^2 m = 1 + M^2$ in link units goes to one where the mass is small against a link. This is a re-analysis of the spin-orbit splittings of the section on the nucleus; the factor $1.1$ includes a momentum cut of that run, the $n = 3$ run was stopped twice at the memory cap, and which way the field enters, as a phase or in the mass angle, the walk does not decide \mk{CRY-2072}.
+
+\paragraph{Pauli's symmetry and Fock's sphere, on the net}
+Hydrogen's level $n$ is the multiplet $(j, j)$, $j = (n-1)/2$, of the hidden symmetry $SO(4)$ behind Pauli's solution of 1926 (made explicit by Fock and by Bargmann); its size $(2j+1)^2 = n^2$ is the level's count, and with Pauli's identity of the $1/r$ field the energy is $E_n = -E_0/(1 + 4j(j+1)) = -E_0/n^2$. The multiplets fix every level's labels and count, not its energy: $1/n^2$ needs the $1/r$ field, and $m$ and $Z\alpha$ are put in \mk{CRY-1989}.
+
+Fock (1935) put hydrogen's momenta on a three-sphere by stereographic projection, and any stereographic sphere can be read on the modem. With $\varphi = \ln(p_0/p)$ for a level of momentum scale $p_0$, the modem's projection is his fourth coordinate,
+
+\[u = \tanh\varphi = \frac{p_0^2 - p^2}{p_0^2 + p^2} = \xi_4, \qquad \cos\theta = \operatorname{sech}\varphi = |\vec\xi| ,\]
+
+and level $n$ is level 1 moved by $\ln n$ along Mercator's cylinder \mk{CRY-1989}. The identities are exact.
+
+The machine's own states sit on this sphere \mk{CRY-2077}. Fourier transformed on the body-centred net and compared with Fock's forms, $(p_0^2 + p^2)^{-2}$ for 1s, $(p^2 - p_0^2)/(p_0^2 + p^2)^3$ for 2s ($Y = -\xi_4$) and $p_z/(p_0^2 + p^2)^3$ for $2p_z$ ($Y = \xi_z$), the overlaps at $a_B = 8$ are
+
+\begin{center}\begin{tabular}{llp{0.5\linewidth}ll}\hline
+state & $p_0 = 1/na_B$ & $p_0$ from the net's own level & best $p_0$ & hydrogen sampled on the net \\ \hline
+1s & 0.99784 & 0.99909 & 0.99963 & 0.99999 \\
+2s & 0.99778 & 0.99908 & 0.99963 & 0.9999 \\
+$2p_z$ & 0.99988 & 0.99990 & 0.99992 & 0.99996 \\
+\hline\end{tabular}\end{center}
+
+and at $a_B = 4$ the s states are at $0.91$ to $0.92$ and the $2p_z$ at $0.9996$. For the s states $1 -$ overlap falls as $a_B^{-4.9}$, the square of the level's $a_B^{-2}$ shift. What is left is derived: the s states have extra amplitude at the nucleus's place, $f(0)/f_H(0) = 2.71, 1.74, 1.44$ at $a_B = 4, 6, 8$, and with it the net's own tail $g f(0)/\big(2\lambda(q)(T(q) - E)\big)$, the kernel's symbol over the walk's kinetic phase, gives $0.96$ to $1.00$ of the state at momentum $pa = 1$. On $S^3$ the missing part sits at the south pole, $\xi_4 = u \to -1$. The best $p_0$ of the 1s, $1.07/a_B$, is its radius's, not its energy's: the net's 1s is more compact than its level says, by the contact spike. Only the s and $p_z$ sectors were done, and the 2s and 2p at $a_B = 6$ and 8 touch their box \mk{CRY-2077}.
+
+Pauli's Runge–Lenz vector, written with the net's differences ($D_i$ with symbol $i\sin q_i\prod_{j\ne i}\cos q_j$) and the continuum tail $\alpha/r$, $A_z = (\mathbf p\times\mathbf L - \mathbf L\times\mathbf p)_z/2M - \alpha z/r$, $K_z = A_z/p_0$, acts on the machine's states as on hydrogen's \mk{CRY-2078}:
+
+\begin{center}\begin{tabular}{lp{0.5\linewidth}lll}\hline
+$a_B$ & $|\langle 2p_z|K_z|2s\rangle|$ & hydrogen sampled on the net & $\| K_z\,1s\|^2$ & hydrogen sampled \\ \hline
+4 & 0.916 & 0.994 & 0.057 & 0.010 \\
+6 & 0.989 & 0.997 & 0.0072 & 0.0041 \\
+8 & 0.997 & 0.9986 & 0.0019 & 0.0020 \\
+\hline\end{tabular}\end{center}
+
+The net's own breaking, beyond the sampling's, falls as $a_B^{-5.7}$ and then $a_B^{-5.3}$, about the square of the 2s to 2p split. On Fock's sphere, with one $p_0$ for both, the net's 2s is $-\xi_4$ and its $2p_z$ is $\xi_z$ with coefficients equal to $2.4$ per cent at $a_B = 8$: a quarter turn in the $(\xi_4, \xi_z)$ plane of $S^3$ carries one into the other. The operator is Pauli's continuum form, not derived from the net's kernel or the walk; the full algebra $[K_i, K_j] = i\epsilon_{ijk}L_k$ and $n = 3$ were not checked. That the machine has $SO(4)$ is shown in the limit, with its breaking measured \mk{CRY-2078}.
+
+On the sphere the probability carries a weight. Fock's harmonics are orthonormal with the flat measure, but $d^3p = \big((p_0^2 + p^2)/2p_0\big)^3 d\Omega_3$ gives
+
+\[|\phi|^2\,d^3p = |Y|^2\,(1 + \xi_4)\,d\Omega_3 = |Y|^2\cdot 2\omega\;d\Omega_3 ,\]
+
+since $1 + u = 2\omega$ when $\alpha + \omega = 1$. So $\langle u\rangle = \tfrac14$ for 1s, $\tfrac12$ for 2s and $\tfrac16$ for 2p, not 0 as a flat sphere would give; the machine's states give $0.247$, $0.509$, $0.169$ at their best sphere ($a_B = 8$), the 1s pulled down by its contact tail; at the sphere of its own energy the 1s gives $0.220$, twelve per cent low. The prediction that the 1s is flat on $S^3$ failed, already in the continuum. That the weight is $2\omega$, the root of the ruler $\psi^2 = (2\omega)^2$, is a reading: whether the share of bits is the $\omega$ that weighs the atom's probability is not shown \mk{CRY-2079}.
+
+\paragraph{Fock's point as chronons}
+Which chronon makes Fock's point: read as a time part and a space part, $\eta = (p_0; \vec p)/|p_0 + \vec p|$ with shares $\omega = \eta_0^2$, $\alpha = |\vec\eta|^2$, the chronon's plain square $\eta^2 = (p_0 + \vec p)/(p_0 - \vec p)$ is Fock's point for every direction, with $u = \omega - \alpha$ its fourth coordinate \mk{CRY-1995}. This is the half-angle form of stereographic projection; what is ours is the reading of the shares. In general Fock's point is the relative turn of two chronons, $\xi = \chi_1\bar\chi_2$, the atom's $SO(4)$ turning each on its own; hydrogen's level $n$ is spanned by the entries of $D^j(\chi_1)D^j(\chi_2)^\dagger$, $j = (n-1)/2$, $n^2$ states, checked on 1s to 3d: of degree $n - 1$ in the pair's relative turn, one degree more for each level \mk{CRY-1996}. The phase a chronon's square forgets acts on the atom: $\chi_1 \to \chi_1 e^{i\phi}$ sends $\xi$ to $(\cos\phi + \sin\phi\,X_1)\,\xi$ with $X_1 = \chi_1 i\bar\chi_1$, a left turn about that chronon's own light-like direction, half rotation and half Runge–Lenz; only the relative phase of the two is seen (computed exactly; that this is the atom's Runge–Lenz motion is a reading) \mk{CRY-1997}.
+
+The split that gives Fock is time against space, not Hopf's $z_1|z_2$. As quadratic forms on the chronon the two latitudes have signature $(1,3)$ and $(2,2)$: the plain square is a mirror, Hopf's a half turn, and along one Hopf fibre $\operatorname{Re}\big((qe^{i\psi})^2\big) = \omega\cos 2(\psi + \phi_1) - \alpha$, so Hopf's latitude is the plain one maximised over the phase; they agree only on the slice $z_1$ real. E12's form is the plain square's, read on the four null links after the turn by $e = (1+i+j+k)/2$; $(2,2)$ is no storey's form, since every complement has signature $(n - 9, 1)$ \mk{CRY-2003}. Which square the atom uses is still a reading; that the pairs sit in different holons is a reading. Fock's $SO(4)$, the left turns of each chronon, is exactly the part of $Sp(2) = Spin(5)$ on a quaternionic pair that fixes the pair share $u = |\chi_1|^2 - |\chi_2|^2$; inside E8 it and the four's point $SO(4)$ give the same branching of the 248, so the counts below cannot tell them apart \mk{CRY-2005}.
+
+\paragraph{How many holons a level needs}
+Under $SO(4)$ the 248 is $(1,0) + (0,1) + 12\,(\tfrac12,\tfrac12) + 32\,(\tfrac12,0) + 32\,(0,\tfrac12) + 66\,(0,0)$, for the four's point $SO(4)$ and for Fock's alike: only levels 1 and 2 have hydrogen's form inside one E8 in this embedding \mk{CRY-1986, CRY-2005}. Every piece has $j_1 + j_2 \le 1$, so the $(j, j)$ of level $n$ first appears in $248^{\otimes(n-1)}$: level $n$ needs exactly $n - 1$ holons, attained for $n = 1$ to 7, as the symmetric traceless part of $n - 1$ four-vectors $(\tfrac12, \tfrac12)$, and a closed oscillator shell $N$ needs $N$ (proven by hand given the branching; computed for $k \le 6$) \mk{CRY-1987, CRY-2010}. Inside one holon the nine states of $n = 3$ are exactly what a four-vector's bracket with its dual leaves out \mk{CRY-1987}. Over all 1192 embeddings of $so(4)$ in $so(16) \subset E_8$ given by its 596 sixteen-dimensional representations, one holon holds hydrogen's levels 1 to 4 at most \mk{CRY-1988}. A higher level is spread over many holons; observed hydrogen reaches levels in the hundreds (from memory), so in this reading they live across many E8 \mk{CRY-1986}.
+
+This is a reading. Under the map of Kustaanheimo and Stiefel the four's $so(4)$ is the point group and its four-vectors are not hydrogen's states \mk{CRY-1990}; which $so(4)$ is the atom's is open, and the holons are combined by tensor product, not symmetrised. Under a chosen real form of E8 ($E_{8(-24)}$) the four's $so(4)$ with one pair of four-vectors closes into $so(4,2) = su(2,2)$, the conformal group that holds all hydrogen levels in one representation \mk{CRY-1991}; the real form is chosen, not forced.
+
+\paragraph{One lattice of squares: hydrogen, the nucleus, the periodic table}
+Hydrogen's orbitals are the points $(n_r, l)$, each with $2(2l+1)$ states. Graded three ways they give three series of closures \mk{CRY-1998}: by $n_r + l$, hydrogen's, $2(1 + 4 + \dots + n^2)$; by $2n_r + l$, the oscillator's, $2(n^2 + (n-2)^2 + \dots) = 2, 8, 20, 40, 70, 112$; by $n_r + 2l$, Madelung's groups of equal $n + l$, $2\lceil k/2\rceil^2$ each. Every square once, alternate squares, every square twice. Whole groups close at $A = 2, 4, 12, 20, 38, 56, 88, 120$; with the $s$ of each group filled last, the noble gases are $Z = A(P+1) - 2 = 2, 10, 18, 36, 54, 86, 118$. The spin-orbit series is no such grading; it needs $j$. The oscillator's closures are $2\dim\mathrm{Sym}^N$ of the four's $(\tfrac12,\tfrac12)$: a closed oscillator shell is the whole $\mathrm{Sym}^N$ of one copy, of which hydrogen's level is the trace-free part (a reading of counts) \mk{CRY-1992}.
+
+Which grading a field gives is known for lenses. In Mercator's coordinate $t = \ln r$ the zero-energy radial equation of Maxwell's fish-eye is a well $\operatorname{sech}^2 t$ and gives hydrogen's $n$; the well $\operatorname{sech}^2(t/2)$ has levels in $n + l$ alone, the potential of Demkov and Ostrovsky (1971); Kholodenko and Kauffman derive Madelung's rule from conformal invariance and Hopf's map (arXiv:1906.05278). We find the same \mk{CRY-1999} and read it through the modem: the well has the shape of the modem's $\cos^2\theta = 4\alpha\omega$, and the $n + l$ lens is the four-dimensional fish-eye pulled back through Hopf's square $r = |q|^2$, which doubles the angular degree. Obtained: Madelung's grouping and the order within a group at threshold. Not obtained: an atom's energies, the order across groups, why its field is this lens.
+
+The atom's own screened field comes near it. Take the nucleus's $1/r$ from the net's kernel, two states per orbital state (put in), and the Thomas–Fermi atom built on them, $\chi'' = \chi^{3/2}/\sqrt x$ (standard physics, used here: a local count of phase space, a mean field, no exchange). Its zero-energy thresholds fall in Madelung's order exactly, $n + l$ and then $n$, with no inversion among the twenty subshells to 8s, and filled in that order they give Madelung's configuration at every $Z$ to 120 and the noble-gas closures above \mk{CRY-2000}. The openings are off by up to 30 per cent in $Z$ (the first p, d, f at 6.6, 26, 66 against 5, 21, 57). Tietz's closed form of the same field is the lens exactly: in Mercator's coordinate $x\chi_T = \tfrac1{4a}\operatorname{sech}^2\big(\tfrac12\ln ax\big) = \alpha\omega/a$ with $\alpha = 1/(1 + ax)$, and the Thomas–Fermi well has that shape to within $4.6$ per cent of its peak (a fitted guide), with a faster far tail that splits each group the Madelung way, s last \mk{CRY-2000, CRY-2002}. That $\alpha$ and $\omega$ here are the modem's shares is an identification. Most likely this is a target hit: Klechkovskii justified the $n + l$ rule from the Thomas–Fermi atom in the 1950s (from memory, not opened); what is ours is the chain from the net's kernel and that Tietz's form is the lens. Filled by energy at fixed $Z$ in the same field, all seven noble-gas closures come out, but 57 of 120 configurations differ from Madelung's, because the d and f levels collapse late \mk{CRY-2001}.
+
+One dial places the atom and the nucleus \mk{CRY-2017}. The price of a radial node in units of $l$ is the classical frequency ratio $W = \omega_r/\omega_\phi = 2\pi/\Delta\phi$, near a torus the levels depending on $W(n_r + \tfrac12) + (l + \tfrac12)$. Hydrogen, the oscillator and Madelung's lens are its exact values $1$, $2$ and $\tfrac12$; Madelung's full order through $l \le l_{\max}$ is the window $\tfrac12 < W < l_{\max}/(2l_{\max} - 1)$. The Thomas–Fermi atom sits at $W = 0.52$ to $0.60$, just above the lens, and a Woods–Saxon nucleus and the walk's nuclear well of the section on the nucleus at $2.0$ to $2.7$, just above the oscillator. The chronon's square doubles the dial: $r = \rho^2$ sends $l + \tfrac12$ to $L_4 + 1$ with $L_4 = 2l$ for every potential, so the ladder $\tfrac12 \to 1 \to 2$ holds as values, one square a step, but not as one chain of maps: the middle rung is held by four-dimensional Maxwell and by hydrogen, two problems joined by Fock's identification, not by a square (proven by hand) \mk{CRY-2018}. No map of central problems sends $W$ to $1/W$: the physical duality of Newton and Hooke has $WW' = 2$ and pairs hydrogen with the oscillator; Kelvin's inversion, the modem's flip $\alpha \leftrightarrow \omega$, keeps $W$; and the real atom and nucleus both sit above their exact points, at different ends of the well (proven by hand) \mk{CRY-2023}.
+
+Two states per orbital state come from the event of two on two chronons \mk{CRY-2006}. The difference channel of the event, $(a - b)/\sqrt2$ on $a = \psi\otimes\phi$ and its swap, is empty for like chronons and in one orbital state carries $|D|^2 = 1 - |\langle s_1, s_2\rangle|^2 = \sin^2(\Theta/2)$, $\Theta$ the angle between the two spin axes: same spin empty, opposite spin full, so an orbital state holds 0, 1 or 2, a subshell $2(2l+1)$, a level $2n^2$, and a third chronon cannot join (computed exactly). Exchange of two orthogonal chronons is the $2\pi$ turn of one, sign $(-1)^{2j}$ \mk{CRY-2007}. Why matter takes the difference channel, and that exchange is this rigid half turn, are readings.
+
+\paragraph{The reading}
+We call this the first atom. It is a walker in a $1/r$ field on the lattice, and in the limit of a large atom it is Schrödinger's hydrogen, levels, lines, states and $SO(4)$ alike. It is not hydrogen: the heavy body is a place, not three quarks, there is no recoil, and with spin the fine structure is not Dirac's at any mass angle tried.
+
+\paragraph{What is open}
+Put in: the coupling $g$, which stands for the fine-structure constant and is not obtained; the heavy body as a fixed place; the mass angle; the kernel as the potential, entering as a phase per tick. Not there: recoil and the proton's structure, the Lamb shift, any scale; Dirac's fine structure at a fixed mass angle; the 16-component (Pauli) limit of Schrödinger's equation. The field that drives the atom is given, not counted, so the atom gives nothing off by itself. The 2s and 3s are box-limited, and $n = 3$ on Fock's sphere was not done. Predictions that failed are on record: before the first run, the 1s within two per cent, the 2s above the 2p, the virial ratio within a few per cent, and the driving frequency at $\tfrac34$ of the ground level \mk{CRY-1569, CRY-1631}; then, a 2p mostly within 16 links (it is 0.457) \mk{CRY-1706}; Lyman $\alpha$ to $0.1$ per cent by $a_B = 12$ (it is $0.78$ per cent off) and s states converging more slowly than $a_B^{-2}$ \mk{CRY-2071}; and a flat 1s on Fock's sphere \mk{CRY-2079}.
+
+\paragraph{The chain from the modem to Fock's sphere}
+The two splits are two jobs, not two readings to choose between. For any pair, $\mathrm{Re}(\chi_1\bar\chi_2) = \tfrac14|\chi_1 + \chi_2|^2 - \tfrac14|\chi_1 - \chi_2|^2$, unchanged by a common right turn, and in the gauge $\chi_1 = \eta$, $\chi_2 = \bar\eta$ the sum is $\eta$'s time part and the difference its space part: the time\textbar{}space split of the plain square is the split of the pair into the two channels of the event of two, $\omega = \tfrac14|\chi_1 + \chi_2|^2$, $\alpha = \tfrac14|\chi_1 - \chi_2|^2$; after any of Fock's turns a right turn of the pair restores the gauge \mk{CRY-2085}. Written in $z_1 = \xi_4 + i\xi_z$, $z_2 = \xi_x + i\xi_y$, the same point has Hopf's latitude $|z_1|^2 - |z_2|^2$, which is fixed by $L_z$ and by the Runge--Lenz $K_z$ while $\xi_4$ is fixed by $\mathbf L$ and moved by $\mathbf K$; level 2's harmonics $z_1, \bar z_1, z_2, \bar z_2$ and level 3's entries of $D^1(\xi)$ are joint eigenstates of $(L_z, K_z)$, the parabolic states; in position space the split is the parabolic coordinates, $|z_1|^2 = (r + x)/2$, $|z_2|^2 = (r - x)/2$, and no point turn of the one chronon is Runge--Lenz \mk{CRY-2086}. On Fock's sphere the momentum measure is the modem's: $d^3p = p_0^3\psi^{-3}\,d\Omega_3 = p_0^3N^{3/2}\,d\varphi\, d\Omega_2$, so $|\phi|^2 d^3p = \psi\,|\hat Y|^2 d\Omega_3$ with $\psi = 1 + u = 2\omega$ identically once $\xi_4 = u$; at $p = p_0$ the modem reads $u = 0$, $\alpha = \omega$, $N = \psi = 1$, and since $|Y|^2$ is even in $u$ the virial theorem is $\langle N\rangle = \langle p^2\rangle/p_0^2 = 1$ for every state (1s to 4f checked), while $\langle u\rangle = \tfrac14, \tfrac12, \tfrac16, \tfrac12, \tfrac38, \tfrac18$ for 1s to 3d \mk{CRY-2089}. On the machine the quarter turn of the sphere in the $(\xi_4, \xi_z)$ plane carries its 2s onto its 2p to $0.990$ ($0.994$ at a common best $p_0$) at a Bohr radius of eight links, the same turn about $x$ gives $0.0005$, its parabolic states are $z_1$ and $\bar z_1$ to $0.9998$, and $\langle N\rangle = 1.18, 1.10, 1.012$ for 1s, 2s, 2p, the s states lifted by the contact spike \mk{CRY-2087}. Over every subalgebra $sl_2 + sl_2$ of $E_8$ up to conjugacy, constructed root by root (189 characters of the 248), one holon holds levels 1 to $N$ together only for $N \le 4$, and no level above $n = 7$ (three copies of $(3,3)$); the maxima are already reached inside $so(16)$, so the ladder beyond $n = 4$ lives across holons whichever $SO(4)$ the atom's is \mk{CRY-2088}.

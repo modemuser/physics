@@ -1,0 +1,133 @@
+====================================================================================================
+(1) IDENTITIES AND BRANCHINGS
+====================================================================================================
+N:             [0, 1, 2, 3, 4, 5, 6, 7, 8]
+C(N+3,3):      [1, 4, 10, 20, 35, 56, 84, 120, 165]
+2 C(N+3,3):    [2, 8, 20, 40, 70, 112, 168, 240, 330]
+harmonic (N+1)^2: [1, 4, 9, 16, 25, 36, 49, 64, 81]
+2C(N+2,3)+2(N+1): [2, 6, 14, 28, 50, 82, 126, 184, 258]
+PASS 2 C(N+3,3) = textbook oscillator closures 2..240 for N = 0..7
+PASS 2 C(N+3,3) = 2 sum_{k=N,N-2,..} (k+1)^2 for N = 0..30
+PASS 2C(N+2,3) + 2(N+1) = 2, 6, 14, 28, 50, 82, 126, 184 (N = 0..7)
+PASS spin-orbit(N) = osc(N-1) + 2(N+1) for N = 1..30
+PASS Sym^7(R^4) = 120, 2 Sym^7 = 240
+   N=0: Sym^N = (0,0) ; diagonal SO(3) l: {'0': 1} ; with spin j: {'1/2': 1}
+   N=1: Sym^N = (1/2,1/2) ; diagonal SO(3) l: {'0': 1, '1': 1} ; with spin j: {'1/2': 2, '3/2': 1}
+   N=2: Sym^N = (1,1) + (0,0) ; diagonal SO(3) l: {'0': 2, '1': 1, '2': 1} ; with spin j: {'1/2': 3, '3/2': 2, '5/2': 1}
+   N=3: Sym^N = (3/2,3/2) + (1/2,1/2) ; diagonal SO(3) l: {'0': 2, '1': 2, '2': 1, '3': 1} ; with spin j: {'1/2': 4, '3/2': 3, '5/2': 2, '7/2': 1}
+   N=4: Sym^N = (2,2) + (1,1) + (0,0) ; diagonal SO(3) l: {'0': 3, '1': 2, '2': 2, '3': 1, '4': 1} ; with spin j: {'1/2': 5, '3/2': 4, '5/2': 3, '7/2': 2, '9/2': 1}
+   N=5: Sym^N = (5/2,5/2) + (3/2,3/2) + (1/2,1/2) ; diagonal SO(3) l: {'0': 3, '1': 3, '2': 2, '3': 2, '4': 1, '5': 1} ; with spin j: {'1/2': 6, '11/2': 1, '3/2': 5, '5/2': 4, '7/2': 3, '9/2': 2}
+PASS Sym^N(1/2,1/2) = sum_{k=N,N-2,..} (k/2,k/2), each once (N = 0..8, by characters)
+PASS with spin, j = N + 1/2 occurs once in Sym^N (x) spin and not in Sym^(N-2) (x) spin: the stretched state is in the harmonic only (N = 0..8)
+   So: spin-orbit closure at N = 2 dim Sym^(N-1) (all states of N - 1 holons, traces kept, with spin) + the 2N + 2 stretched
+   states j = N + 1/2, which live only in the harmonic (N/2,N/2) of N holons (the atom-type, trace-free top).
+   atom through level n = polynomials of degree <= n-1 on S^3 = Sym^(n-1) + Sym^(n-2) restricted (traces removed):
+PASS H(n) = 2 sum_{i<=n} i^2 = 2[C(n+2,3) + C(n+1,3)] for n = 1..30
+Madelung groups k=1..16: [2, 2, 8, 8, 18, 18, 32, 32, 50, 50, 72, 72, 98, 98, 128, 128]
+Madelung closures A(k): [2, 4, 12, 20, 38, 56, 88, 120, 170, 220, 292, 364, 462, 560, 688, 816]
+PASS A(2m) = C(2m+2,3) = dim Sym^(2m-1)(R^4), no spin (m = 1..8)
+PASS A(2m-1) = C(2m+1,3) + m = dim Sym^(2m-2)(R^4) + m (m = 1..8)
+PASS pair of groups (2m-1, 2m) with spin = 4 m^2 = (2m)^2 = dim of the odd harmonic ((2m-1)/2,(2m-1)/2), no spin
+   holons, harmonic reading (group k = level ceil(k/2)): [0, 0, 1, 1, 2, 2, 3, 3]
+   holons, traces-kept reading (groups through 2m = Sym^(2m-1), no spin): ['A(2): 1', 'A(4): 3', 'A(6): 5', 'A(8): 7']
+   A(8) = 120 = Sym^7(R^4) = one frame of E9 = osc(7)/2
+
+====================================================================================================
+(2) THE TRACE BETWEEN TWO HOLONS ON E8'S LATTICE
+====================================================================================================
+PASS 240 roots of norm 2 (doubled coordinates)
+PASS Bourbaki simple roots give E8's Cartan matrix
+PASS eps(a,b) eps(b,a) = (-1)^(a.b), eps(a,a) = -1 on all root pairs
+roots by SO(4) x SO(12) class: {'(6,1)': 4, '(4,12)': 48, '(1,66)': 60, 'spinor': 128}
+PASS 248 = (6,1) + (1,66) + (4,12) + spinors: roots 4 + 60 + 48 + 128
+PASS each (4,12) root is w + u, w in {+-e1,+-e2}, u in {+-e3..+-e8}
+
+Table A: ordered pairs r = w + u, r' = w' + u' of (4,12) roots (48 x 48 = 2304)
+   w' perp w        u' perp u          a.b= 0  r+r': norm 4                       channel: sum                      960
+   w' perp w        u'=-u              a.b=-1  r+r': ROOT: adjacent, class (6,1)  channel: difference (bracket)      96
+   w' perp w        u'=u (same copy)   a.b= 1  r+r': norm 6                       channel: difference (norm 6)       96
+   w'=-w (TRACE)    u' perp u          a.b=-1  r+r': ROOT: adjacent, class (1,66) channel: difference (bracket)     480
+   w'=-w (TRACE)    u'=-u              a.b=-2  r+r': zero (Cartan)                channel: sum                       48
+   w'=-w (TRACE)    u'=u (same copy)   a.b= 0  r+r': norm 4                       channel: sum                       48
+   w'=w             u' perp u          a.b= 1  r+r': norm 6                       channel: difference (norm 6)      480
+   w'=w             u'=-u              a.b= 0  r+r': norm 4                       channel: sum                       48
+   w'=w             u'=u (same copy)   a.b= 2  r+r': norm 8                       channel: sum                       48
+PASS the SO(4) trace (w' = -w) closes a triangle (r + r' a root) iff u' perp u, and then r + r' = u + u' in (1,66)
+PASS same copy (u' = u) and w' = -w: a.b = 0, r + r' = 2u of norm 4 (two apart), the sum channel
+PASS w' = w never closes a triangle (no root, no zero)
+
+Table B: V_u (x) V_u' = 4 (x) 4 under SO(4) (Casimir eigenspaces, exact), against the Lie bracket and the
+         lattice algebra e_a e_b = eps(a,b) e_(a+b) (sum channel e_a e_b + e_b e_a, difference e_a e_b - e_b e_a)
+PASS the so(4) Casimir (Cartan^2 + sum eps(a,-a) e_a e_-a) is a scalar on every copy V_u: 3
+   same copy u'=u: Casimir eigenvalues [('0', 1), ('4', 6), ('8', 9)]
+      eigenvalue 0     dim 1 (0,0) the SO(4) trace        Lie bracket rank 0 -> norms [] | sum channel rank 1 -> norms ['4'] | difference rank 0 -> norms []
+PASS same copy: the SO(4) trace has NO Lie bracket, lives in the sum channel and lands on e_(2u) (norm 4)
+      eigenvalue 4     dim 6 (1,0)+(0,1) antisymmetric    Lie bracket rank 0 -> norms [] | sum channel rank 0 -> norms [] | difference rank 4 -> norms ['6']
+      eigenvalue 8     dim 9 (1,1) harmonic               Lie bracket rank 0 -> norms [] | sum channel rank 4 -> norms ['8'] | difference rank 0 -> norms []
+PASS same copy: the harmonic (1,1) has no Lie bracket either
+PASS same copy u'=u: the bracket kills the harmonic (1,1)
+   perp copies: Casimir eigenvalues [('0', 1), ('4', 6), ('8', 9)]
+      eigenvalue 0     dim 1 (0,0) the SO(4) trace        Lie bracket rank 1 -> norms ['2'] | sum channel rank 0 -> norms [] | difference rank 1 -> norms ['2']
+PASS perpendicular copies: the Lie bracket sees the SO(4) trace and lands on a root (the triangle closes)
+      eigenvalue 4     dim 6 (1,0)+(0,1) antisymmetric    Lie bracket rank 0 -> norms [] | sum channel rank 4 -> norms ['4'] | difference rank 0 -> norms []
+PASS perpendicular copies: the bracket kills the antisymmetric (1,0)+(0,1)
+      eigenvalue 8     dim 9 (1,1) harmonic               Lie bracket rank 0 -> norms [] | sum channel rank 0 -> norms [] | difference rank 4 -> norms ['6']
+PASS perpendicular copies: the bracket kills the harmonic (1,1)
+   opposite u'=-u: Casimir eigenvalues [('0', 1), ('4', 6), ('8', 9)]
+      eigenvalue 0     dim 1 (0,0) the SO(4) trace        Lie bracket rank 1 -> norms ['Cartan'] | sum channel rank 1 -> norms ['0'] | difference rank 0 -> norms []
+      eigenvalue 4     dim 6 (1,0)+(0,1) antisymmetric    Lie bracket rank 6 -> norms ['2', 'Cartan'] | sum channel rank 0 -> norms [] | difference rank 4 -> norms ['2']
+      eigenvalue 8     dim 9 (1,1) harmonic               Lie bracket rank 0 -> norms [] | sum channel rank 4 -> norms ['4'] | difference rank 0 -> norms []
+PASS opposite u'=-u: the bracket kills the harmonic (1,1)
+
+A 9-clique of pixels (mutually adjacent) and the classes of its 36 edges
+PASS found 9 mutually adjacent pixels (0 and 8 roots with pairwise product 1)
+PASS no tenth pixel adjacent to all nine (CRY-1887 rechecked on this clique)
+   SO(4) on one of 28 coordinate pairs: clique edges by class {'(1,66)': 15, '(4,12)': 12, '(6,1)': 1, 'spinor': 8}
+
+====================================================================================================
+(3) THE CLIQUE BOUND
+====================================================================================================
+max clique = 9. Shell N (oscillator closure 2C(N+3,3); spin-orbit closure ending with j = N + 1/2):
+   counting of holons/pixels needed for shell N     last N       last osc       last spin-orbit
+   N holons (CRY-2010 tensor count)                 9            440            350           
+   N + 1 (with a centre holon)                      8            330            258           
+   N + 2 pixels (CRY-1887: osc(n) on n+1 pixels, n=N+1) 7            240            184           
+   observed: neutrons to 126 (N = 6), protons to 82 (N = 5); 184 (N = 7) predicted (island), not observed (from memory)
+PASS CRY-1887 count: 8 pixels give 126, 9 pixels give 184 and 240; nothing beyond on one clique
+   series n(n^2+5)/3 with n + 1 pixels (CRY-1887): [(2, 2), (3, 6), (4, 14), (5, 28), (6, 50), (7, 82), (8, 126), (9, 184)]
+
+Induced chains of pixels from the origin (the atom's holons need no clique)
+   induced chains of 1, 2, 3 steps: 240, 43920, 8007120 (ratios 183.00, 182.31)
+PASS induced 2-chains = 240 x 183 (183 = 1 + 56 + 126 roots with r.r' = 2, 1, 0)
+   straight chains x + k r (k = 0..m) are induced for every m (|k r|^2 = 2k^2 >= 8 for k >= 2): no bound for the atom
+
+====================================================================================================
+(4) A TINY SPECTRUM: k holons of a clique, one R^4 each, couplings on all pairs
+====================================================================================================
+   k=2  -sum P_sym (sum channel, attractive)           lowest   -1.0  dim   10   spectrum [(-1.0, 10), (0.0, 6)]
+   k=2  +sum P_anti (difference channel, repulsive)    lowest    0.0  dim   10   spectrum [(0.0, 10), (1.0, 6)]
+   k=2  -sum P_anti (difference channel, attractive)   lowest   -1.0  dim    6   spectrum [(-1.0, 6), (-0.0, 10)]
+   k=2  -sum P_sym + sum K (trace repelled)            lowest   -1.0  dim    9   spectrum [(-1.0, 9), (-0.0, 6), (3.0, 1)]
+   k=2  -sum P_sym - sum K (trace attracted)           lowest   -5.0  dim    1   spectrum [(-5.0, 1), (-1.0, 9), (-0.0, 6)]
+   k=3  -sum P_sym (sum channel, attractive)           lowest   -3.0  dim   20   spectrum [(-3.0, 20), (-1.5, 40), (0.0, 4)]
+   k=3  +sum P_anti (difference channel, repulsive)    lowest   -0.0  dim   20   spectrum [(-0.0, 20), (1.5, 40), (3.0, 4)]
+   k=3  -sum P_anti (difference channel, attractive)   lowest   -3.0  dim    4   spectrum [(-3.0, 4), (-1.5, 40), (-0.0, 20)]
+   k=3  -sum P_sym + sum K (trace repelled)            lowest   -3.0  dim   16   spectrum [(-3.0, 16), (-1.5, 32), (-0.0, 4), (1.5, 8), (3.0, 4)]
+   k=3  -sum P_sym - sum K (trace attracted)           lowest   -9.0  dim    4   spectrum [(-9.0, 4), (-4.5, 8), (-3.0, 16), (-1.5, 32), (-0.0, 4)]
+   k=4  -sum P_sym (sum channel, attractive)           lowest   -6.0  dim   35   spectrum ...
+   k=4  +sum P_anti (difference channel, repulsive)    lowest   -0.0  dim   35   spectrum ...
+   k=4  -sum P_anti (difference channel, attractive)   lowest   -6.0  dim    1   spectrum ...
+   k=4  -sum P_sym + sum K (trace repelled)            lowest   -6.0  dim   25   spectrum ...
+   k=4  -sum P_sym - sum K (trace attracted)           lowest  -18.0  dim    1   spectrum ...
+   k=5  -sum P_sym (sum channel, attractive)           lowest  -10.0  dim   56   spectrum ...
+   k=5  +sum P_anti (difference channel, repulsive)    lowest   -0.0  dim   56   spectrum ...
+   k=5  -sum P_anti (difference channel, attractive)   lowest   -7.5  dim   16   spectrum ...
+   k=5  -sum P_sym + sum K (trace repelled)            lowest  -10.0  dim   36   spectrum ...
+   k=5  -sum P_sym - sum K (trace attracted)           lowest  -26.0  dim    4   spectrum ...
+PASS sum channel: lowest band = Sym^k, dim C(k+3,3) = 10, 20, 35, 56 (k = 2..5)
+PASS difference channel repulsive: lowest band is Sym^k again, NOT the harmonic
+PASS difference channel attractive: lowest band Lambda^k, dims 6, 4, 1, and at k = 5 not Lambda^5 (= 0)
+PASS harmonic (k+1)^2 = 9, 16, 25, 36 is the lowest band only with the SO(4) trace repelled
+   trace attracted: lowest band dims [1, 4, 1, 4] (the most-traced part: singlet for even k, (1/2,1/2) for odd k)
+
+checks: 35 PASS, 0 FAIL; 4.1 s

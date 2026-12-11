@@ -1,0 +1,27 @@
+Tick frame: |L neutral|=10 (<r,z>=+1/2), |Lbar neutral|=10 (-1/2), |movers|=20 (0)
+Old frame: total neutral (T3=+1/2, Y=-1/2, colour=(0,0)) = 10: {('Higgs_10_6', None): 6, ('nu', 1): 1, ('nu', 2): 1, ('nu', 3): 1, ('nu', 4): 1}
+  of which kind=='nu': 4 (generations [4, 1, 2, 3]), remaining Higgs-type: 6
+
+CRY-1627 (Higgs slot {4,X}):
+  1 Higgs slot: ('4', 'X'), <z>=+1/2
+  3 disjoint (neutrino slots): [('1', '2'), ('1', '3'), ('2', '3')], all <z>=+1/2
+  6 sharing a place with Higgs: [('1', '4'), ('1', 'X'), ('2', '4'), ('2', 'X'), ('3', '4'), ('3', 'X')], all <z>=+1/2
+
+CRY-1632 (mirrors 1~2 and 3~4 acting on the 10 pairs):
+  orbit size 1: [('1', '2')]
+  orbit size 4: [('1', '3'), ('1', '4'), ('2', '3'), ('2', '4')]
+  orbit size 2: [('1', 'X'), ('2', 'X')]
+  orbit size 1: [('3', '4')]
+  orbit size 2: [('3', 'X'), ('4', 'X')]
+  Total orbits = 5 (fixed pairs (0, 1) and (2, 3) carry the 2 Higgs parameters a,b; remaining kept doublet combinations give 5 neutral modes total [CRY-1632: 2 without mass, 3 massive/paired]).
+
+PDG guide N_nu = 2.9963 +- 0.0074 (S007NE):
+  Old labels: nu only (all 4 light)                                | N_nu= 4 |   +135.6 sigma
+  Old labels: nu + 6 H (algebraic neutral doublets)                | N_nu=10 |   +946.4 sigma
+  Tick's frame: all L neutral doublets (all light)                 | N_nu=10 |   +946.4 sigma
+  Tick's frame: movers (nu^c/singlet, T3=Y=0)                      | N_nu= 0 |   -404.9 sigma
+  CRY-1627 one-slot: 3 disjoint neutrinos (only 3 light)           | N_nu= 3 |     +0.5 sigma
+  CRY-1627 one-slot: 3 disjoint + 6 sharing (all 9 light)          | N_nu= 9 |   +811.3 sigma
+  CRY-1632 two mirrors: 2 massless neutral kept (if others > M_Z/2) | N_nu= 2 |   -134.6 sigma
+  CRY-1632 two mirrors: all 5 kept doublet modes light             | N_nu= 5 |   +270.8 sigma
+  CRY-1576(b) 4 frames = 1 body (literal body count)               | N_nu= 1 |   -269.8 sigma

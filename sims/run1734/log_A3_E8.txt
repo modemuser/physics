@@ -1,0 +1,21 @@
+r= 0 mu-poly lam**8   even in k (mu -> 2r-mu symmetric): True
+r= 1 mu-poly lam**7*(lam - 8)   even in k (mu -> 2r-mu symmetric): False
+r= 2 mu-poly lam**6*(lam - 9)*(lam - 7)   even in k (mu -> 2r-mu symmetric): False
+r= 3 mu-poly lam**5*(lam - 10)*(lam - 7)**2   even in k (mu -> 2r-mu symmetric): False
+r= 4 mu-poly lam**4*(lam - 10)**2*(lam - 7)*(lam - 5)   even in k (mu -> 2r-mu symmetric): False
+r= 5 mu-poly lam**3*(lam - 10)**3*(lam - 6)*(lam - 4)   even in k (mu -> 2r-mu symmetric): True
+r= 6 mu-poly lam**2*(lam - 10)**2*(lam**2 - 19*lam + 75)*(lam**2 - 9*lam + 15)   even in k (mu -> 2r-mu symmetric): False
+r= 7 mu-poly lam*(lam - 10)*(lam**3 - 24*lam**2 + 155*lam - 225)*(lam**3 - 22*lam**2 + 135*lam - 225)   even in k (mu -> 2r-mu symmetric): False
+r= 8 mu-poly (lam - 15)*(lam - 5)*(lam**3 - 23*lam**2 + 150*lam - 225)*(lam**3 - 21*lam**2 + 110*lam - 75)   even in k (mu -> 2r-mu symmetric): False
+r= 9 mu-poly (lam - 15)**2*(lam - 5)**2*(lam**2 - 21*lam + 105)*(lam**2 - 11*lam + 15)   even in k (mu -> 2r-mu symmetric): False
+r=10 mu-poly (lam - 15)**3*(lam - 11)*(lam - 9)*(lam - 5)**3   even in k (mu -> 2r-mu symmetric): True
+r=11 mu-poly (lam - 15)**4*(lam - 10)*(lam - 8)*(lam - 5)**2   even in k (mu -> 2r-mu symmetric): False
+r=12 mu-poly (lam - 15)**5*(lam - 8)**2*(lam - 5)   even in k (mu -> 2r-mu symmetric): False
+r=13 mu-poly (lam - 15)**6*(lam - 8)*(lam - 6)   even in k (mu -> 2r-mu symmetric): False
+r=14 mu-poly (lam - 15)**7*(lam - 7)   even in k (mu -> 2r-mu symmetric): False
+mirror mu->15-mu, r->15-r checked for r=1..14 on the polynomials (all classes)
+S eigen: (z + 1)**5*(z**2 - z + 1)**5
+S eigenvalue exp(+i pi/3): eigenspace dim 5, Pi restricted: rank 4, trace 4
+S eigenvalue exp(-i pi/3): eigenspace dim 5, Pi restricted: rank 4, trace 4
+S eigenvalue -1: eigenspace dim 5, Pi restricted: rank 0, trace 0
+T_5/5 eigenvalues expected 2,2,2,0.8,1.2 -> from two rank-4 projections in C^5: intersection dim 2*4-5=3 gives the eigenvalue 2 (x3) = 10/5; the generic 2-dim: 1 +- 1/5 -> 4/5*5=4, 6

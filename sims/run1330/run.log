@@ -1,0 +1,23 @@
+{'unitary': 2.220446049250313e-16, 'eig_res': 3.1734293957013163e-13, 'dispersion_dev': 7.549516567451064e-15}
+equal angles 0.4 / -0.4 z particle exact {'face0': (2, [1.3575, 1.3575]), 'face1': (2, [1.3575, 1.3575])}
+equal angles 0.4 / -0.4 z particle q {'face0': (2, [1.3584, 1.3584]), 'face1': (2, [1.3584, 1.3584])}
+equal angles 0.4 / -0.4 z doubler exact {'face0': (2, [-1.3575, -1.3575]), 'face1': (2, [-1.3575, -1.3575])}
+equal angles 0.4 / -0.4 z doubler q {'face0': (2, [-1.3584, -1.3584]), 'face1': (2, [-1.3584, -1.3584])}
+equal angles 0.4 / -0.4 z doubler q reflected y (G image of particle q) {'face0': (2, [-1.3584, -1.3584]), 'face1': (2, [-1.3584, -1.3584])}
+equal angles 0.4 / -0.4 diag in-plane 0 exact {'face0': (4, [-1.0609, -1.0609, 1.0609, 1.0609]), 'face1': (4, [-1.0609, -1.0609, 1.0609, 1.0609])}
+equal angles 0.4 / -0.4 diag q {'face0': (4, [-1.061, -1.061, 1.0587, 1.0587]), 'face1': (4, [-1.061, -1.061, 1.0587, 1.0587])}
+equal angles 0.4 / -0.4 diag -q {'face0': (4, [-1.0587, -1.0587, 1.061, 1.061]), 'face1': (4, [-1.0587, -1.0587, 1.061, 1.061])}
+unequal 0.4 / -0.7 z particle exact {'face0': (2, [2.137, 2.137]), 'face1': (2, [0.7209, 0.7209])}
+unequal 0.4 / -0.7 z particle q {'face0': (2, [2.14, 2.14]), 'face1': (2, [0.7214, 0.7214])}
+unequal 0.4 / -0.7 z doubler exact {'face0': (2, [-2.137, -2.137]), 'face1': (2, [-0.7209, -0.7209])}
+unequal 0.4 / -0.7 z doubler q {'face0': (2, [-2.14, -2.14]), 'face1': (2, [-0.7214, -0.7214])}
+unequal 0.4 / -0.7 z doubler q reflected y (G image of particle q) {'face0': (2, [-2.14, -2.14]), 'face1': (2, [-0.7214, -0.7214])}
+unequal 0.4 / -0.7 diag in-plane 0 exact {'face0': (2, [-0.0, -0.0]), 'face1': (2, [-0.0, 0.0])}
+unequal 0.4 / -0.7 diag q {'face0': (2, [-0.0734, -0.0734]), 'face1': (2, [-0.0468, -0.0468])}
+unequal 0.4 / -0.7 diag -q {'face0': (2, [0.0734, 0.0734]), 'face1': (2, [0.0468, 0.0468])}
+hand equal angles 0.4 / -0.4 z 0.0 0.0 {'face0': {'n': 2, 'c': [1.358, 1.358], 'classes': {'c>0 (particle-like)': {'dim': 2, 'vx': 0.92106, 'vy': 0.92106, 's': 1.0, 'cross_block_Hx': 0.0}, 'c<0 (doubler-like)': {'dim': 0}}}, 'face1': {'n': 2, 'c': [1.358, 1.358], 'classes': {'c>0 (particle-like)': {'dim': 2, 'vx': 0.92106, 'vy': 0.92106, 's': -1.0, 'cross_block_Hx': 0.0}, 'c<0 (doubler-like)': {'dim': 0}}}}
+hand equal angles 0.4 / -0.4 z 1.5707963267948966 1.5707963267948966 {'face0': {'n': 2, 'c': [-1.358, -1.358], 'classes': {'c>0 (particle-like)': {'dim': 0}, 'c<0 (doubler-like)': {'dim': 2, 'vx': 0.92106, 'vy': 0.92106, 's': -1.0, 'cross_block_Hx': 0.0}}}, 'face1': {'n': 2, 'c': [-1.358, -1.358], 'classes': {'c>0 (particle-like)': {'dim': 0}, 'c<0 (doubler-like)': {'dim': 2, 'vx': 0.92106, 'vy': 0.92106, 's': 1.0, 'cross_block_Hx': 0.0}}}}
+hand equal angles 0.4 / -0.4 diag 0.0 0.0 {'face0': {'n': 0, 'c': [], 'classes': {'c>0 (particle-like)': {'dim': 0}, 'c<0 (doubler-like)': {'dim': 0}}}, 'face1': {'n': 0, 'c': [], 'classes': {'c>0 (particle-like)': {'dim': 0}, 'c<0 (doubler-like)': {'dim': 0}}}}
+hand unequal 0.4 / -0.7 z 0.0 0.0 {'face0': {'n': 2, 'c': [2.137, 2.137], 'classes': {'c>0 (particle-like)': {'dim': 2, 'vx': 0.86221, 'vy': 0.86221, 's': 1.0, 'cross_block_Hx': 0.0}, 'c<0 (doubler-like)': {'dim': 0}}}, 'face1': {'n': 2, 'c': [0.721, 0.721], 'classes': {'c>0 (particle-like)': {'dim': 2, 'vx': 0.86221, 'vy': 0.86221, 's': -1.0, 'cross_block_Hx': 0.0}, 'c<0 (doubler-like)': {'dim': 0}}}}
+hand unequal 0.4 / -0.7 z 1.5707963267948966 1.5707963267948966 {'face0': {'n': 2, 'c': [-2.137, -2.137], 'classes': {'c>0 (particle-like)': {'dim': 0}, 'c<0 (doubler-like)': {'dim': 2, 'vx': 0.86221, 'vy': 0.86221, 's': -1.0, 'cross_block_Hx': 0.0}}}, 'face1': {'n': 2, 'c': [-0.721, -0.721], 'classes': {'c>0 (particle-like)': {'dim': 0}, 'c<0 (doubler-like)': {'dim': 2, 'vx': 0.86221, 'vy': 0.86221, 's': 1.0, 'cross_block_Hx': 0.0}}}}
+hand unequal 0.4 / -0.7 diag 0.0 0.0 {'face0': {'n': 0, 'c': [], 'classes': {'c>0 (particle-like)': {'dim': 0}, 'c<0 (doubler-like)': {'dim': 0}}}, 'face1': {'n': 0, 'c': [], 'classes': {'c>0 (particle-like)': {'dim': 0}, 'c<0 (doubler-like)': {'dim': 0}}}}

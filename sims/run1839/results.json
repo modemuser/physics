@@ -1,0 +1,654 @@
+{
+ "order_P15": 4,
+ "P15_eigenvalue_multiplicities_(+1,+i,-1,-i)": [
+  134,
+  56,
+  2,
+  56
+ ],
+ "same_from_k_table": [
+  134,
+  56,
+  2,
+  56
+ ],
+ "P15_squared_equals_P30": true,
+ "P30_is_diagonal": true,
+ "dim_V_odd_dim_even": [
+  112,
+  136
+ ],
+ "odd_all_roots": true,
+ "Jtick_square_plus_1_residual": 0.0,
+ "even_part_involution": true,
+ "even_part_plus1_minus1_dims": [
+  134,
+  2
+ ],
+ "roots_with_W15_alpha_eq_minus_alpha": [
+  [
+   -1,
+   -2,
+   -2,
+   -3,
+   -2,
+   -2,
+   -1,
+   -1
+  ],
+  [
+   1,
+   2,
+   2,
+   3,
+   2,
+   2,
+   1,
+   1
+  ]
+ ],
+ "W15_equals_s_gamma_on_h_and_roots": true,
+ "<alpha,gamma>_histogram": {
+  "-2": 1,
+  "-1": 56,
+  "0": 126,
+  "1": 56,
+  "2": 1
+ },
+ "V_odd_equals_roots_with_<alpha,gamma>=+-1": true,
+ "[e,f]_equals_(+1,-1)_times_ad_gamma_check": 1.0,
+ "sl2_residuals_[h,e]-2e,[h,f]+2f": [
+  0.0,
+  0.0
+ ],
+ "n_gamma_integer_resid": 0.0,
+ "n_gamma_order": 4,
+ "n_gamma_acts_as_s_gamma_on_h": true,
+ "T=P15*n_gamma^-1_is_diagonal": true,
+ "T_on_h_is_identity": true,
+ "T_values_on_roots_(+1,-1)_counts": [
+  240,
+  0
+ ],
+ "T_on_V_odd_(+1,-1)": [
+  112,
+  0
+ ],
+ "T_on_roots_pm_gamma": [
+  1,
+  1
+ ],
+ "T_on_E7_roots_(+1,-1)": [
+  126,
+  0
+ ],
+ "T_as_sign_character_on_simple_roots": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "T_is_multiplicative_character": true,
+ "[P15,n_gamma]_commutator_norm": 0,
+ "ad(sl2)_leaves_V_odd_invariant_resid": 0.0,
+ "n_gamma_on_V_odd_minus_(e-f)_resid": 0.0,
+ "X1^2+1,X2^2-1,X3^2-1_residuals": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "anticommutators_X1X2,X1X3,X2X3": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "X1X2_vs_+-X3": [
+  0.0,
+  2.0
+ ],
+ "dim_E7_(roots+h_perp)": 133,
+ "dim_of_E7_commuting_with_Jtick_on_V_odd": 133,
+ "max_[ad E7, X1]_on_V_odd": 2.220446049250313e-16,
+ "dim_of_E7_fixed_by_Ad(P15)": 133,
+ "Jtick_coords_on_(X1,X2,X3)": [
+  1.0,
+  0.0,
+  0.0
+ ],
+ "Jtick_off_sl2_residual": 0.0,
+ "family_lifts_T_s=exp(s*ad gamma-check)": [
+  {
+   "s": 0.0,
+   "J2+1_resid": 0.0,
+   "coords_X1X2X3": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "cosh_s": 1.0,
+   "sinh_s": 0.0,
+   "(TW)^2_minus_W^2": 0.0,
+   "off_sl2": 0.0
+  },
+  {
+   "s": 0.3,
+   "J2+1_resid": 0.0,
+   "coords_X1X2X3": [
+    1.0453385141288605,
+    0.30452029344714265,
+    0.0
+   ],
+   "cosh_s": 1.0453385141288605,
+   "sinh_s": 0.3045202934471426,
+   "(TW)^2_minus_W^2": 1.1102230246251565e-16,
+   "off_sl2": 1.1102230246251565e-16
+  },
+  {
+   "s": 0.7,
+   "J2+1_resid": 0.0,
+   "coords_X1X2X3": [
+    1.2551690056309432,
+    0.7585837018395336,
+    0.0
+   ],
+   "cosh_s": 1.255169005630943,
+   "sinh_s": 0.7585837018395335,
+   "(TW)^2_minus_W^2": 0.0,
+   "off_sl2": 4.440892098500626e-16
+  },
+  {
+   "s": 1.0,
+   "J2+1_resid": 0.0,
+   "coords_X1X2X3": [
+    1.5430806348152437,
+    1.1752011936438012,
+    0.0
+   ],
+   "cosh_s": 1.5430806348152437,
+   "sinh_s": 1.1752011936438014,
+   "(TW)^2_minus_W^2": 0.0,
+   "off_sl2": 4.440892098500626e-16
+  }
+ ],
+ "256_sign_lifts_(order,odd_sign_of_M^30,J^2=-1,in_sl2,coords,=Jtick,=-Jtick)_count": {
+  "(30, (1, 1), False, False, None, False, False)": 128,
+  "(60, (-1, -1), True, True, (np.float64(-1.0), np.float64(0.0), np.float64(0.0)), False, True)": 64,
+  "(60, (-1, -1), True, True, (np.float64(1.0), np.float64(0.0), np.float64(0.0)), True, False)": 64
+ },
+ "Wo_orthogonal_residual": 6.878329314108852e-15,
+ "singular_dims_of_A_(+-1_eigenspaces)": 18,
+ "Jcan^2+Pi_residual": 3.219646771412954e-15,
+ "Jcan_commutes_with_Wo": 5.814793091474257e-15,
+ "Jcan_antisymmetric_residual": 3.065689444445158e-15,
+ "Jcan_formula_vs_eigen_sign_construction_residual": 3.121370857880295e-14,
+ "Jcan_is_integer_matrix?_max_dist_to_int": 0.4990226073012243,
+ "Jcan_distinct_nonzero_entries_(abs,3 digits)_count": 66,
+ "Jcan_preserves_V_odd": 1.0036678785002872e-15,
+ "odd:|Jcan-Jtick|,|Jcan+Jtick|": [
+  1.2000000000000008,
+  1.333333333333334
+ ],
+ "odd:dim_where_Jcan=Jtick_(trace of (1-JcJt)/2)": 55.999999999999986,
+ "odd:projector_idempotent_resid": 1.1102230246251565e-15,
+ "odd_k_table": {
+  "1": {
+   "mult": 2,
+   "i^k": "1j",
+   "Jcan": "1j",
+   "agree": true
+  },
+  "3": {
+   "mult": 6,
+   "i^k": "(-0-1j)",
+   "Jcan": "1j",
+   "agree": false
+  },
+  "5": {
+   "mult": 4,
+   "i^k": "1j",
+   "Jcan": "1j",
+   "agree": true
+  },
+  "7": {
+   "mult": 2,
+   "i^k": "(-0-1j)",
+   "Jcan": "1j",
+   "agree": false
+  },
+  "9": {
+   "mult": 6,
+   "i^k": "1j",
+   "Jcan": "1j",
+   "agree": true
+  },
+  "11": {
+   "mult": 2,
+   "i^k": "(-0-1j)",
+   "Jcan": "1j",
+   "agree": false
+  },
+  "13": {
+   "mult": 2,
+   "i^k": "1j",
+   "Jcan": "1j",
+   "agree": true
+  },
+  "15": {
+   "mult": 8,
+   "i^k": "(-0-1j)",
+   "Jcan": "1j",
+   "agree": false
+  },
+  "17": {
+   "mult": 2,
+   "i^k": "1j",
+   "Jcan": "1j",
+   "agree": true
+  },
+  "19": {
+   "mult": 2,
+   "i^k": "(-0-1j)",
+   "Jcan": "1j",
+   "agree": false
+  },
+  "21": {
+   "mult": 6,
+   "i^k": "1j",
+   "Jcan": "1j",
+   "agree": true
+  },
+  "23": {
+   "mult": 2,
+   "i^k": "(-0-1j)",
+   "Jcan": "1j",
+   "agree": false
+  },
+  "25": {
+   "mult": 4,
+   "i^k": "1j",
+   "Jcan": "1j",
+   "agree": true
+  },
+  "27": {
+   "mult": 6,
+   "i^k": "(-0-1j)",
+   "Jcan": "1j",
+   "agree": false
+  },
+  "29": {
+   "mult": 2,
+   "i^k": "1j",
+   "Jcan": "1j",
+   "agree": true
+  },
+  "31": {
+   "mult": 2,
+   "i^k": "(-0-1j)",
+   "Jcan": "(-0-1j)",
+   "agree": true
+  },
+  "33": {
+   "mult": 6,
+   "i^k": "1j",
+   "Jcan": "(-0-1j)",
+   "agree": false
+  },
+  "35": {
+   "mult": 4,
+   "i^k": "(-0-1j)",
+   "Jcan": "(-0-1j)",
+   "agree": true
+  },
+  "37": {
+   "mult": 2,
+   "i^k": "1j",
+   "Jcan": "(-0-1j)",
+   "agree": false
+  },
+  "39": {
+   "mult": 6,
+   "i^k": "(-0-1j)",
+   "Jcan": "(-0-1j)",
+   "agree": true
+  },
+  "41": {
+   "mult": 2,
+   "i^k": "1j",
+   "Jcan": "(-0-1j)",
+   "agree": false
+  },
+  "43": {
+   "mult": 2,
+   "i^k": "(-0-1j)",
+   "Jcan": "(-0-1j)",
+   "agree": true
+  },
+  "45": {
+   "mult": 8,
+   "i^k": "1j",
+   "Jcan": "(-0-1j)",
+   "agree": false
+  },
+  "47": {
+   "mult": 2,
+   "i^k": "(-0-1j)",
+   "Jcan": "(-0-1j)",
+   "agree": true
+  },
+  "49": {
+   "mult": 2,
+   "i^k": "1j",
+   "Jcan": "(-0-1j)",
+   "agree": false
+  },
+  "51": {
+   "mult": 6,
+   "i^k": "(-0-1j)",
+   "Jcan": "(-0-1j)",
+   "agree": true
+  },
+  "53": {
+   "mult": 2,
+   "i^k": "1j",
+   "Jcan": "(-0-1j)",
+   "agree": false
+  },
+  "55": {
+   "mult": 4,
+   "i^k": "(-0-1j)",
+   "Jcan": "(-0-1j)",
+   "agree": true
+  },
+  "57": {
+   "mult": 6,
+   "i^k": "1j",
+   "Jcan": "(-0-1j)",
+   "agree": false
+  },
+  "59": {
+   "mult": 2,
+   "i^k": "(-0-1j)",
+   "Jcan": "(-0-1j)",
+   "agree": true
+  }
+ },
+ "odd_agree_dim_from_table": 56,
+ "odd_total": 112,
+ "powers_of_tick_with_square_-1_on_even_states": [],
+ "orders_of_eigenvalues_on_odd_states": [
+  [
+   "4",
+   16
+  ],
+  [
+   "12",
+   16
+  ],
+  [
+   "20",
+   48
+  ],
+  [
+   "60",
+   32
+  ]
+ ],
+ "orders_of_eigenvalues_on_even_states": [
+  [
+   "1",
+   16
+  ],
+  [
+   "2",
+   2
+  ],
+  [
+   "3",
+   18
+  ],
+  [
+   "5",
+   52
+  ],
+  [
+   "15",
+   48
+  ]
+ ],
+ "real_eigenvalue_multiplicities_+1,-1": [
+  16,
+  2
+ ],
+ "real_commutant_dim_of_tick": 1930,
+ "central_complex_structures:_pairs_k,60-k_blocks_count": 22,
+ "all_real_eigenvalue_mults_even": true,
+ "walk_V*(q)_J_at_momenta": [
+  {
+   "hand": "L",
+   "q": [
+    0.31,
+    0.57,
+    0.83
+   ],
+   "orth_resid": 2.220446049250313e-16,
+   "real": 0.0,
+   "real_eigenvalues": [
+    -1.0,
+    1.0
+   ],
+   "dim_ker_A": 2,
+   "J2+P": 5.828670879282072e-16,
+   "[J,V]": 1.1102230246251565e-15,
+   "J_vs_eigen_sign": 1.4432899320127035e-15
+  },
+  {
+   "hand": "L",
+   "q": [
+    0.2,
+    0.9,
+    1.1
+   ],
+   "orth_resid": 2.220446049250313e-16,
+   "real": 0.0,
+   "real_eigenvalues": [
+    -1.0,
+    1.0
+   ],
+   "dim_ker_A": 2,
+   "J2+P": 4.85722573273506e-16,
+   "[J,V]": 4.996003610813204e-16,
+   "J_vs_eigen_sign": 1.0547118733938987e-15
+  },
+  {
+   "hand": "L",
+   "q": [
+    1.3,
+    0.4,
+    0.7
+   ],
+   "orth_resid": 2.220446049250313e-16,
+   "real": 0.0,
+   "real_eigenvalues": [
+    -1.0,
+    1.0
+   ],
+   "dim_ker_A": 2,
+   "J2+P": 6.314393452555578e-16,
+   "[J,V]": 6.106226635438361e-16,
+   "J_vs_eigen_sign": 1.0837684916165102e-15
+  },
+  {
+   "hand": "L",
+   "q": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "orth_resid": 0.0,
+   "real": 0.0,
+   "real_eigenvalues": [
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "dim_ker_A": 8,
+   "J2+P": 0.0,
+   "[J,V]": 0.0,
+   "J_vs_eigen_sign": 0.0
+  },
+  {
+   "hand": "L",
+   "q": [
+    1.5707963267948966,
+    0.3,
+    0.2
+   ],
+   "orth_resid": 2.220446049250313e-16,
+   "real": 0.0,
+   "real_eigenvalues": [
+    -1.0,
+    1.0
+   ],
+   "dim_ker_A": 2,
+   "J2+P": 4.440892098500626e-16,
+   "[J,V]": 5.551115123125783e-16,
+   "J_vs_eigen_sign": 6.661338147750939e-16
+  },
+  {
+   "hand": "R",
+   "q": [
+    0.31,
+    0.57,
+    0.83
+   ],
+   "orth_resid": 2.220446049250313e-16,
+   "real": 0.0,
+   "real_eigenvalues": [
+    -1.0,
+    1.0
+   ],
+   "dim_ker_A": 2,
+   "J2+P": 6.661338147750939e-16,
+   "[J,V]": 7.494005416219807e-16,
+   "J_vs_eigen_sign": 1.27675647831893e-15
+  },
+  {
+   "hand": "R",
+   "q": [
+    0.2,
+    0.9,
+    1.1
+   ],
+   "orth_resid": 2.220446049250313e-16,
+   "real": 0.0,
+   "real_eigenvalues": [
+    -1.0,
+    1.0
+   ],
+   "dim_ker_A": 2,
+   "J2+P": 4.718447854656915e-16,
+   "[J,V]": 7.632783294297951e-16,
+   "J_vs_eigen_sign": 1.5126788710517758e-15
+  },
+  {
+   "hand": "R",
+   "q": [
+    1.3,
+    0.4,
+    0.7
+   ],
+   "orth_resid": 1.1102230246251565e-16,
+   "real": 0.0,
+   "real_eigenvalues": [
+    -1.0,
+    1.0
+   ],
+   "dim_ker_A": 2,
+   "J2+P": 3.608224830031759e-16,
+   "[J,V]": 8.326672684688674e-16,
+   "J_vs_eigen_sign": 1.3461454173580023e-15
+  },
+  {
+   "hand": "R",
+   "q": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "orth_resid": 0.0,
+   "real": 0.0,
+   "real_eigenvalues": [
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "dim_ker_A": 8,
+   "J2+P": 0.0,
+   "[J,V]": 0.0,
+   "J_vs_eigen_sign": 0.0
+  },
+  {
+   "hand": "R",
+   "q": [
+    1.5707963267948966,
+    0.3,
+    0.2
+   ],
+   "orth_resid": 2.220446049250313e-16,
+   "real": 0.0,
+   "real_eigenvalues": [
+    -1.0,
+    1.0
+   ],
+   "dim_ker_A": 2,
+   "J2+P": 5.273559366969494e-16,
+   "[J,V]": 4.440892098500626e-16,
+   "J_vs_eigen_sign": 7.771561172376096e-16
+  }
+ ],
+ "second_roots_by_k": {
+  "k=0": 8,
+  "0<k<30": 115,
+  "k=30": 2,
+  "30<k<60": 115
+ },
+ "n_positive_roots_second_system": 120,
+ "x_alcove_values_a": [
+  "0",
+  "1/20",
+  "1/15",
+  "0",
+  "1/12",
+  "0",
+  "1/20",
+  "0"
+ ],
+ "beta(x)_of_positive_roots_in_[0,1]": true,
+ "positive_roots_by_k:_k=0": 4,
+ "positive_roots_0<k<30": 57,
+ "positive_roots_k=30": 1,
+ "positive_roots_30<k<60": 58,
+ "roots_in_(0,30)_that_are_negative_roots": 58,
+ "{0<k<30}_closed_under_addition_when_sum_is_a_root(no_wrap)": null,
+ "pairs_in_(0,30)_with_root_sum:_total,_sum_leaves_(0,30)": [
+  1592,
+  904
+ ],
+ "P15_equals_V_diag(i^k)_Vinv_resid": 3.531549490231029e-14,
+ "P30_equals_V_diag((-1)^k)_Vinv_resid": 3.685798433960136e-14,
+ "second_roots_with_k_odd": 112
+}

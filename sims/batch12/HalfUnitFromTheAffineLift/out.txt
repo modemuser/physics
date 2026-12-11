@@ -1,0 +1,42 @@
+[  2.33s] Extracting exact T_hat (Frame A), H8_hat (Frame B finite), H9_hat (Frame B + affine node 8)...
+[  2.35s] Verified exact group-law composition on g_hat!
+[  2.35s] 
+=== FrameA_W_aff: Weyl order on E8 = 30 ===
+[  2.35s]   untwisted: finite e8 order=60, E15 H_mat==-I? False, E15^2 is id on Weyl? 2, max |t_shift| in E30 = 6, t_shifts(E15) min/max = -3/3
+[  2.35s]   untwisted E30 acts on d -> d + [3, 6, 8, 15, 10, 6, 3, 1] . H + -15 c
+[  2.45s]   Across all 256 sign classes mu in (Z/2)^8:
+[  2.45s]     Finite e8 order distribution (T_mu): {60: 128, 30: 128}
+[  2.45s]     E15 finite order distribution: {4: 128, 2: 128}
+[  2.45s]     E30 finite order distribution (on e8): {2: 128, 1: 128}
+[  2.45s]     Count where E15 acts as -I_8 on torus H: 0 / 256
+[  2.45s]     Count where E15 sends c -> -c or t -> -1/t: 0 / 256 (all n_k fix c, d coefficient is +1, shift linear in +m)
+[  2.45s] 
+=== FrameB_H8_fin: Weyl order on E8 = 30 ===
+[  2.45s]   untwisted: finite e8 order=60, E15 H_mat==-I? False, E15^2 is id on Weyl? 2, max |t_shift| in E30 = 0, t_shifts(E15) min/max = 0/0
+[  2.45s]   untwisted E30 acts on d -> d + [0, 0, 0, 0, 0, 0, 0, 0] . H + 0 c
+[  2.55s]   Across all 256 sign classes mu in (Z/2)^8:
+[  2.55s]     Finite e8 order distribution (T_mu): {60: 128, 30: 128}
+[  2.55s]     E15 finite order distribution: {4: 128, 2: 128}
+[  2.55s]     E30 finite order distribution (on e8): {2: 128, 1: 128}
+[  2.55s]     Count where E15 acts as -I_8 on torus H: 0 / 256
+[  2.55s]     Count where E15 sends c -> -c or t -> -1/t: 0 / 256 (all n_k fix c, d coefficient is +1, shift linear in +m)
+[  2.55s] 
+=== FrameB_H9_aff: Weyl order on E8 = 6 ===
+[  2.55s]   untwisted: finite e8 order=6, E15 H_mat==-I? False, E15^2 is id on Weyl? 2, max |t_shift| in E30 = 0, t_shifts(E15) min/max = -2/2
+[  2.55s]   untwisted E30 acts on d -> d + [0, 0, 0, 0, 0, 0, 0, 0] . H + 0 c
+[  2.62s]   Across all 256 sign classes mu in (Z/2)^8:
+[  2.62s]     Finite e8 order distribution (T_mu): {6: 256}
+[  2.62s]     E15 finite order distribution: {2: 256}
+[  2.62s]     E30 finite order distribution (on e8): {1: 256}
+[  2.62s]     Count where E15 acts as -I_8 on torus H: 0 / 256
+[  2.62s]     Count where E15 sends c -> -c or t -> -1/t: 0 / 256 (all n_k fix c, d coefficient is +1, shift linear in +m)
+[  2.62s] 
+=== E12 (12x12) check of the four closing ticks T_1..T_4 ===
+[  2.62s]   T_1: (T^30 - I) top-left 8x8 max = 0, T^30 on theta = [2, 3, 4, 6, 5, 4, 3, 2], T^30[8+j,:8] = [-2, -3, -2, 6, -1, -1, -1, -1] (rank-1 gain along n_1)
+[  2.62s]        T_1^15 on E8 (top-left 8x8) == -I_8? False; trace = 6
+[  2.62s]   T_2: (T^30 - I) top-left 8x8 max = 0, T^30 on theta = [2, 3, 4, 6, 5, 4, 3, 2], T^30[8+j,:8] = [-2, -3, -2, 6, -1, -1, -1, -1] (rank-1 gain along n_2)
+[  2.62s]        T_2^15 on E8 (top-left 8x8) == -I_8? False; trace = 6
+[  2.62s]   T_3: (T^30 - I) top-left 8x8 max = 0, T^30 on theta = [2, 3, 4, 6, 5, 4, 3, 2], T^30[8+j,:8] = [-2, -3, -2, 6, -1, -1, -1, -1] (rank-1 gain along n_3)
+[  2.62s]        T_3^15 on E8 (top-left 8x8) == -I_8? False; trace = 6
+[  2.62s]   T_4: (T^30 - I) top-left 8x8 max = 0, T^30 on theta = [2, 3, 4, 6, 5, 4, 3, 2], T^30[8+j,:8] = [-2, -3, -2, 6, -1, -1, -1, -1] (rank-1 gain along n_4)
+[  2.62s]        T_4^15 on E8 (top-left 8x8) == -I_8? False; trace = 6

@@ -1,0 +1,70 @@
+\section{Counts of bases along the highest root's Coxeter orbit}\label{day-end-counts}
+
+This section reports a lead found by scanning. Its arithmetic is exact and partly a theorem; its tie to the masses is a comparison with measurement and nothing more.
+
+The lead starts from the orbit $c^k\theta$ of E8's highest root $\theta$ under its Coxeter element $c$, and from the determinants $V_k$ of the Gram form of its first $k$ vectors. The values $V_{11} = 80$, $V_{20} = 16625$ and $V_{28} = 278208$ turn out to be counts of bases (computed and checked for $k$ up to 660, not proven). Their ratio $278208/80 = 17388/5 = 3477.6$ lies $3.7\times10^{-5}$ from the ratio $m_\tau/m_e$ of the Koide triangle with $\delta = 2/9$, and of 234,136 triples of lengths up to 120 only $(11, 20, 28)$ is within one per cent of the measured ratios on both independent ratios. But the middle value corresponds to $k = 19.988$, which is not a whole number, and the triple was found by scanning; under Koide's $2/3$ the end ratio gives $m_\mu/m_e = 206.7786$, further from the measured value than $\delta = 2/9$ itself; no rule among 44 fixed in advance picks $(11, 20, 28)$; and the chance for the end pair is about 2 to 6 per cent, 6 to 18 per cent after allowing for the look-elsewhere effect. We keep it as a lead and say below how far it can be trusted.
+
+\paragraph{The orbit of the highest root}
+Let $c$ be E8's Coxeter element, of order 30 with $c^{15} = -1$, and $\theta$ the highest root. Its orbit
+
+\[\rho_k = c^k\theta, \qquad \rho_{k+15} = -\rho_k ,\]
+
+has fifteen lines. The first eight vectors are a basis of the root lattice. With $C$ the Cartan matrix write
+
+\[V_k = \det\Big(C \sum_{j<k} \rho_j\,\rho_j^{T}\Big).\]
+
+Then $V_{11} = 80$, $V_{20} = 16625$, $V_{28} = 278208$ and $V_{30} = 518400 = 720^2$, and $\det\sum_{j<15}\rho_j\rho_j^{T} = 2025$. With $n$ a whole number, on three residue classes mod 15,
+
+\[V_{15n+11} = 5(n+1)^4(3n+1)^2(3n+2)(15n+8),\]
+
+\[V_{15n+5} = n^3(3n+2)^3(5n+2)(15n+4), \qquad V_{15n+13} = 27(n+1)^6(5n+2)(15n+8),\]
+
+and $V_{15n} = 2025\,n^8$. All of this is a theorem \mk{CRY-716}.
+
+\paragraph{A count of bases}
+Computed over all 5,852,925 choices of eight of the thirty orbit vectors, every $8\times8$ minor is $0$ or $\pm1$. Since $\det C = 1$, the Cauchy–Binet formula then turns $V_k$ into a count,
+
+\[V_k = \sum_{|S| = 8,\ S \subset \{0,\dots,k-1\}} \det\big[\rho_j\big]_{j\in S}^{\,2} = \#\{\text{bases among } \rho_0, \dots, \rho_{k-1}\},\]
+
+the volume of the zonotope of the first $k$ vectors. On each class mod 15 it is a polynomial of degree 8 in $k$, checked for $k$ up to 660 \mk{CRY-704}. That the minors are $0$ or $\pm1$, and the polynomials on the other eleven classes, are computed and not proven \mk{CRY-716}. Every choice of orientation tried, and every orbit, gives the same sequence \mk{CRY-704}. Whether these counts are known in the literature on unimodular systems has not been searched.
+
+\paragraph{The comparison with measurement}
+The three values have the ratios
+
+\[\frac{16625}{80} = 207.8125, \qquad \frac{278208}{16625} = 16.7343, \qquad \frac{278208}{80} = \frac{17388}{5} = 3477.6 .\]
+
+Against the measured $m_\mu/m_e$, $m_\tau/m_\mu$ and $m_\tau/m_e$ these are off by $+5.05\times10^{-3}$, $-4.96\times10^{-3}$ and $+6.8\times10^{-5}$ with the masses of the section on the charged-lepton masses \mk{CRY-702, CRY-843}. The end ratio lies $3.7\times10^{-5}$ from the Koide triangle's $m_\tau/m_e = 3477.4728$ at $\delta = 2/9$ \mk{CRY-710}. That agreement is not an identity, and it does not explain the triangle's residual: with $Q = 2/3$ exact, the end ratio gives $\delta = 2/9 + 7.1\times10^{-7}$ and hence $m_\mu/m_e = 206.7786$, further from the measured ratio than $\delta = 2/9$ itself \mk{CRY-710, CRY-714}.
+
+The middle value does not fit. With the two ends fixed, Koide's $2/3$ puts the middle at $16542.29$; the count is $16625$, $0.50$ per cent higher \mk{CRY-704}. The value the measured $m_\mu/m_e$ asks for, $206.768283 \times 80 = 16541.46$, is taken by the polynomial of the class of 20 at $k = 19.988$, not at a whole number \mk{CRY-710}. Of 81 correction rules written before evaluation, none moves the middle to that value while keeping the end ratio within $10^{-4}$ \mk{CRY-714}.
+
+\paragraph{What the counts count}
+Further computations, kept as exploration with the measured ratios used as a guide only, say what the count is.
+
+\begin{itemize}
+\item One formula serves both counts along a day: the count of a turn of order 30 is a constant times $T_k(E) = \det\!\big[\sin(\pi d k/30)/\sin(\pi d/30)\big]$ over the differences $d$ of the eight exponents $E$ of the turn. For the Coxeter element $E$ is the units of $\mathbb Z/30$, non-zero in all three clocks; the tick's is zero; and the lepton ratios of the windows 11, 20, 28 depend on the units alone, not on the starting root \mk{CRY-1199}.
+\item Eight moments of the day are a basis exactly when the seven missing cells of the $3\times5$ table of (tick mod 3, tick mod 5) form a spanning tree of the complete bipartite graph $K_{3,5}$; there are 2025 trees, and $2025 \times 2^8 = 720^2$. A window and its complement are dual, $V_{30-k} = \det(30 - M_k)$, so the $\tau$'s window 28 is the complement of two ticks. Among all spectra of the Weyl group of E8 and of the simply laced root systems, only E8's Coxeter class has a near-triple for the leptons \mk{CRY-1200}.
+\item Along any line the count factors exactly as a seven-dimensional volume, a polynomial of degree exactly 7 on every class, times a rational height; none of the eight sides belongs to the line. Carried to the eight links the count is the seven-part again, and with the bit on the time-like direction it is exactly $-\tfrac34$ of the count; nothing moves the muon's middle by the needed amount \mk{CRY-1173}. In Lean, over any commutative ring, $\det\big((C + s\,C v v^T C^T)\,G\big) = (1 + s\langle v, Cv\rangle)\det(CG)$; at the highest root the factor is $-\tfrac34$ for $s = -\tfrac78$ and 1 for $s = 0$ \mk{CRY-1213}.
+\item The count is the squared covolume of the lattice of readings of E8 over the window. At twenty ticks $2^{16} = 4^5 \times 64$: the clock of five has turned exactly four times on the rank-five lattice it moves, and a rank-three remainder of determinant 64 is not identified. There is no doubling by storey, and no route to E16 in what was computed \mk{CRY-1201}. Closing any of the 21 smaller rings under conjugation, weak isospin or colour never reaches rank 8, and unions with the reflection in the highest root give powers of 2 at $k = 9$ to $14$ and 20 \mk{CRY-1224}.
+\item Above the stack, in the lattices of E10 to E13 the Gram determinant of the orbit vectors is $9 - n$ and turns negative once the links enter; no fixed E13 orbit returns to E8 at 10, 19, 27; no window triple in the sequences lies within 2 per cent of the lepton ratios (all four predictions confirmed) \mk{CRY-1223}.
+\item Within the day, line-bases saturate at 2025 ($k = 15$) and signed bases at 518,400 ($k = 30$); the second day's multiplicity is $V_{35} = 1{,}671{,}168$, $6.01\times V_{28}$. No cut-off at $k = 30$ is found and no count singles out three windows, so continuing the rule past 28 would predict a charged lepton at 10.7 GeV that nothing cuts off \mk{CRY-1231}.
+\item The tick's own count gives ratios 180 and 15.8; the two ends still agree with the lepton ratio to $6.6\times10^{-5}$; the muon's near-miss $V_{20} - V_{11}$ is at chance level; and nothing in the structure picks the three windows \mk{CRY-1172}.
+\item No ring of the tick closes a turn in a day: $30\alpha\omega$ is $20/3$, $24/5$, $36/5$, $15/2$, $112/15$, $209/30$ on the non-zero rings, never a whole number of turns and never $2\pi$ in radians (nearest $20/3 = 6.667$, $6.1$ per cent above); a step of $pr/(p+r)^2$ turns returns first after $(p+r)^2$ ticks, and no $(p+r)^2 > 1$ divides 30 \mk{CRY-1301}.
+\end{itemize}
+\paragraph{How it was found, and the odds}
+The triple $(11, 20, 28)$ was found by scanning the sequence against the measured ratios. No rule fixed in advance picks these lengths: of 44 rules written before evaluation, none gives them \mk{CRY-702}. Of all 234,136 triples of lengths up to 120, $(11, 20, 28)$ is the only one within one per cent of the measured ratios on both independent ratios, and none is within half a per cent \mk{CRY-710}. Our chance estimates:
+
+\begin{itemize}
+\item for a pair of ends as close as these, about 2 to 6 per cent \mk{CRY-710};
+\item for the middle as good as seen, about 0.6 per cent against a random target, and 6 to 18 per cent after allowing for the other places looked at \mk{CRY-710};
+\item for some triple within 2 per cent, given the number of sequences examined in the run that first saw it, about one in five \mk{CRY-702}.
+\end{itemize}
+It is kept as a lead because the two ends agree with the $\tau$ ratio to about the precision of the $\tau$ mass, and because the counts are exact integers with closed forms. What would select the lengths 11, 20 and 28 is not known, and the measured muon ratio does not fall at a whole length.
+
+The gaps $9$ and $8$ between the windows, after a start of $1 + 10$, are the exact return times of the highest root to E8 under the hub-less turns of E12 and E11, and the $10$ those of E13; no construction found makes them add, and the lead is neither established nor refuted \mk{CRY-1174}. The section on the ring above E8 states the return times with the rings they come from.
+
+\paragraph{What is shown, and what is not}
+Proved in Lean: the orbit satisfies $\rho_{k+15} = -\rho_k$, its first eight vectors are a basis, $\det\sum_{j<15}\rho_j\rho_j^T = 2025$, and $V_k$ at 11, 20, 28 and 30 vectors is $80$, $16625$, $278208$ and $720^2$, with exact class laws on three residue classes mod 15; the other eleven classes and the statement that the volume is a count of bases are not in Lean \mk{L CRY-716}. Computed, not proven: that every $8\times8$ minor is $0$ or $\pm1$ (among the fifteen vectors, 4410 vanish, 1035 are $+1$ and 990 are $-1$), so that $V_k$ counts bases, a polynomial of degree 8 on each class and checked for $k$ up to 660; the step to a count by the Cauchy--Binet formula needs $\det C = 1$, which is Lean \mk{C CRY-704, CRY-698}. The agreement of the end ratio with the triangle is computed in digits and is not an identity \mk{D CRY-710, CRY-714}. The uniqueness of $(11, 20, 28)$ among the triples is an exact enumeration against a measured guide, found by scanning; it is a reading and not a result, with a chance for the end pair of about 2 to 6 per cent and 6 to 18 per cent after the look-elsewhere effect \mk{R CRY-710, CRY-702}.
+
+Assumed, not derived here: the extension of E8 to $E_9$ through $E_{13}$ with the cut at the ninth node, and an imaginary unit put in by hand in the boosts of $\mathrm{Spin}(1,3)$ \mk{CRY-418}; and the physical readings of three generations against a fourth copy, the tree-level unification angle of the weak force with its running at one loop, the breaking by the Higgs with an unbroken quantized photon, the Peccei--Quinn anomaly, and confinement of colour \mk{CRY-438}.
+
+What stays open: what would select the lengths 11, 20 and 28, and where the muon sits.

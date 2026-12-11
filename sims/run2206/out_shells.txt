@@ -1,0 +1,13 @@
+  Z = 10 done, 59s
+  Z = 20 done, 102s
+  Z = 30 done, 166s
+  Z = 40 done, 216s
+  Z = 50 done, 286s
+  Z = 60 done, 341s
+  Z = 70 done, 417s
+  Z = 80 done, 477s
+  Z = 90 done, 556s
+  Z = 100 done, 615s
+  Z = 110 done, 694s
+  Z = 120 done, 750s
+shells.npz written: 12173 nuclei, failures 9128, 750s

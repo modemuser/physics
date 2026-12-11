@@ -1,0 +1,17 @@
+'Physics.Attach.Batch30.TheFarFieldOffTheAxes.ray_G_le_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheFarFieldOffTheAxes.nat_ray_far_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheFarFieldOffTheAxes.ray_far_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheFarFieldOffTheAxes.face_diagonal_far_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheFarFieldOffTheAxes.space_diagonal_far_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheFarFieldOffTheAxes.steady_count_ray_far_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheFarFieldOffTheAxes.witness_off_axis_far_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

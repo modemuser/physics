@@ -1,0 +1,61 @@
+{
+ "D": {
+  "NAND one-way": {
+   "attractors": 10,
+   "colour_clock_6_and_latch_pinned_starts": 768,
+   "by_period": {
+    "2": 256,
+    "6": 768
+   }
+  },
+  "NAND full loop": {
+   "attractors": 10,
+   "colour_clock_6_and_latch_pinned_starts": 600,
+   "by_period": {
+    "2": 424,
+    "6": 600
+   }
+  },
+  "NOR one-way": {
+   "attractors": 16,
+   "colour_clock_6_and_latch_pinned_starts": 0,
+   "by_period": {
+    "2": 256,
+    "6": 768
+   }
+  },
+  "NOR full loop": {
+   "attractors": 34,
+   "colour_clock_6_and_latch_pinned_starts": 0,
+   "by_period": {
+    "2": 96,
+    "10": 928
+   }
+  },
+  "four NORs one tick each (13 nodes), full loop": {
+   "attractors": 14,
+   "by_period": {
+    "2": 2916,
+    "4": 832,
+    "6": 4444
+   },
+   "colour_period_6_and_latch_pinned_starts": 4444,
+   "colour_period_by_attractor": [
+    [
+     2,
+     8
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "pinned_attractors": 8,
+   "pinned_starts": 7320,
+   "pinned_periods": [
+    2,
+    6
+   ]
+  }
+ }
+}

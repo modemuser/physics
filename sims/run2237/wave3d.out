@@ -1,0 +1,255 @@
+  run beta=0.0 sigma=1.5 axis: 7.5s
+  run beta=0.1 sigma=1.5 axis: 7.4s
+   axis b=0.1 s=1.5 ahead     r= 8.00 ratio lat 1.00026 cont 1.00035 rem -9.22e-05 static lat/cont 0.99408
+   axis b=0.1 s=1.5 ahead     r=12.00 ratio lat 1.00012 cont 1.00016 rem -3.30e-05 static lat/cont 0.99692
+   axis b=0.1 s=1.5 ahead     r=16.00 ratio lat 1.00008 cont 1.00009 rem -1.19e-05 static lat/cont 0.99816
+   axis b=0.1 s=1.5 behind    r= 8.00 ratio lat 1.00026 cont 1.00035 rem -9.24e-05 static lat/cont 0.99408
+   axis b=0.1 s=1.5 behind    r=12.00 ratio lat 1.00012 cont 1.00016 rem -3.22e-05 static lat/cont 0.99692
+   axis b=0.1 s=1.5 behind    r=16.00 ratio lat 1.00008 cont 1.00009 rem -8.41e-06 static lat/cont 0.99816
+   axis b=0.1 s=1.5 beside    r= 8.00 ratio lat 1.00488 cont 1.00486 rem +2.35e-05 static lat/cont 0.99408
+   axis b=0.1 s=1.5 beside    r=12.00 ratio lat 1.00497 cont 1.00496 rem +1.39e-05 static lat/cont 0.99692
+   axis b=0.1 s=1.5 beside    r=16.00 ratio lat 1.00501 cont 1.00499 rem +1.86e-05 static lat/cont 0.99816
+   axis b=0.1 s=1.5 beside_y  r= 8.00 ratio lat 1.00488 cont 1.00486 rem +2.42e-05 static lat/cont 0.99408
+   axis b=0.1 s=1.5 beside_y  r=12.00 ratio lat 1.00497 cont 1.00496 rem +1.38e-05 static lat/cont 0.99692
+   axis b=0.1 s=1.5 beside_y  r=16.00 ratio lat 1.00501 cont 1.00499 rem +1.79e-05 static lat/cont 0.99816
+   axis b=0.1 s=1.5 ahead45   r= 8.49 ratio lat 1.00260 cont 1.00259 rem +6.50e-06 static lat/cont 1.00147
+   axis b=0.1 s=1.5 ahead45   r=11.31 ratio lat 1.00256 cont 1.00255 rem +6.80e-06 static lat/cont 1.00091
+   axis b=0.1 s=1.5 ahead45   r=16.97 ratio lat 1.00253 cont 1.00253 rem +2.15e-06 static lat/cont 1.00043
+   axis b=0.1 s=1.5 behind45  r= 8.49 ratio lat 1.00259 cont 1.00259 rem +5.54e-06 static lat/cont 1.00147
+   axis b=0.1 s=1.5 behind45  r=11.31 ratio lat 1.00256 cont 1.00255 rem +1.87e-06 static lat/cont 1.00091
+   axis b=0.1 s=1.5 behind45  r=16.97 ratio lat 1.00252 cont 1.00253 rem -5.55e-06 static lat/cont 1.00043
+  run beta=0.2 sigma=1.5 axis: 7.7s
+   axis b=0.2 s=1.5 ahead     r= 8.00 ratio lat 1.00105 cont 1.00141 rem -3.64e-04 static lat/cont 0.99408
+   axis b=0.2 s=1.5 ahead     r=12.00 ratio lat 1.00050 cont 1.00063 rem -1.22e-04 static lat/cont 0.99692
+   axis b=0.2 s=1.5 ahead     r=16.00 ratio lat 1.00032 cont 1.00035 rem -3.38e-05 static lat/cont 0.99816
+   axis b=0.2 s=1.5 behind    r= 8.00 ratio lat 1.00104 cont 1.00141 rem -3.69e-04 static lat/cont 0.99408
+   axis b=0.2 s=1.5 behind    r=12.00 ratio lat 1.00049 cont 1.00063 rem -1.33e-04 static lat/cont 0.99692
+   axis b=0.2 s=1.5 behind    r=16.00 ratio lat 1.00030 cont 1.00035 rem -5.51e-05 static lat/cont 0.99816
+   axis b=0.2 s=1.5 beside    r= 8.00 ratio lat 1.01995 cont 1.01988 rem +7.52e-05 static lat/cont 0.99408
+   axis b=0.2 s=1.5 beside    r=12.00 ratio lat 1.02031 cont 1.02029 rem +2.26e-05 static lat/cont 0.99692
+   axis b=0.2 s=1.5 beside    r=16.00 ratio lat 1.02045 cont 1.02043 rem +1.94e-05 static lat/cont 0.99816
+   axis b=0.2 s=1.5 beside_y  r= 8.00 ratio lat 1.01995 cont 1.01988 rem +7.54e-05 static lat/cont 0.99408
+   axis b=0.2 s=1.5 beside_y  r=12.00 ratio lat 1.02031 cont 1.02029 rem +2.21e-05 static lat/cont 0.99692
+   axis b=0.2 s=1.5 beside_y  r=16.00 ratio lat 1.02045 cont 1.02043 rem +1.70e-05 static lat/cont 0.99816
+   axis b=0.2 s=1.5 ahead45   r= 8.49 ratio lat 1.01050 cont 1.01049 rem +1.14e-05 static lat/cont 1.00147
+   axis b=0.2 s=1.5 ahead45   r=11.31 ratio lat 1.01035 cont 1.01034 rem +6.14e-06 static lat/cont 1.00091
+   axis b=0.2 s=1.5 ahead45   r=16.97 ratio lat 1.01024 cont 1.01024 rem +4.43e-06 static lat/cont 1.00043
+   axis b=0.2 s=1.5 behind45  r= 8.49 ratio lat 1.01051 cont 1.01049 rem +1.61e-05 static lat/cont 1.00147
+   axis b=0.2 s=1.5 behind45  r=11.31 ratio lat 1.01036 cont 1.01034 rem +1.35e-05 static lat/cont 1.00091
+   axis b=0.2 s=1.5 behind45  r=16.97 ratio lat 1.01024 cont 1.01024 rem -3.46e-07 static lat/cont 1.00043
+  run beta=0.3 sigma=1.5 axis: 7.9s
+   axis b=0.3 s=1.5 ahead     r= 8.00 ratio lat 1.00235 cont 1.00319 rem -8.44e-04 static lat/cont 0.99408
+   axis b=0.3 s=1.5 ahead     r=12.00 ratio lat 1.00111 cont 1.00141 rem -3.01e-04 static lat/cont 0.99692
+   axis b=0.3 s=1.5 ahead     r=16.00 ratio lat 1.00068 cont 1.00079 rem -1.15e-04 static lat/cont 0.99816
+   axis b=0.3 s=1.5 behind    r= 8.00 ratio lat 1.00234 cont 1.00319 rem -8.53e-04 static lat/cont 0.99408
+   axis b=0.3 s=1.5 behind    r=12.00 ratio lat 1.00109 cont 1.00141 rem -3.21e-04 static lat/cont 0.99692
+   axis b=0.3 s=1.5 behind    r=16.00 ratio lat 1.00064 cont 1.00079 rem -1.50e-04 static lat/cont 0.99816
+   axis b=0.3 s=1.5 beside    r= 8.00 ratio lat 1.04665 cont 1.04648 rem +1.74e-04 static lat/cont 0.99408
+   axis b=0.3 s=1.5 beside    r=12.00 ratio lat 1.04753 cont 1.04748 rem +5.27e-05 static lat/cont 0.99692
+   axis b=0.3 s=1.5 beside    r=16.00 ratio lat 1.04787 cont 1.04783 rem +4.37e-05 static lat/cont 0.99816
+   axis b=0.3 s=1.5 beside_y  r= 8.00 ratio lat 1.04665 cont 1.04648 rem +1.74e-04 static lat/cont 0.99408
+   axis b=0.3 s=1.5 beside_y  r=12.00 ratio lat 1.04753 cont 1.04748 rem +5.26e-05 static lat/cont 0.99692
+   axis b=0.3 s=1.5 beside_y  r=16.00 ratio lat 1.04787 cont 1.04783 rem +4.28e-05 static lat/cont 0.99816
+   axis b=0.3 s=1.5 ahead45   r= 8.49 ratio lat 1.02414 cont 1.02414 rem +3.44e-06 static lat/cont 1.00147
+   axis b=0.3 s=1.5 ahead45   r=11.31 ratio lat 1.02378 cont 1.02377 rem +8.29e-06 static lat/cont 1.00091
+   axis b=0.3 s=1.5 ahead45   r=16.97 ratio lat 1.02353 cont 1.02350 rem +2.21e-05 static lat/cont 1.00043
+   axis b=0.3 s=1.5 behind45  r= 8.49 ratio lat 1.02415 cont 1.02414 rem +9.05e-06 static lat/cont 1.00147
+   axis b=0.3 s=1.5 behind45  r=11.31 ratio lat 1.02378 cont 1.02377 rem +9.24e-06 static lat/cont 1.00091
+   axis b=0.3 s=1.5 behind45  r=16.97 ratio lat 1.02350 cont 1.02350 rem -5.95e-06 static lat/cont 1.00043
+  run beta=0.0 sigma=2.0 axis: 7.9s
+  run beta=0.1 sigma=2.0 axis: 7.6s
+   axis b=0.1 s=2.0 ahead     r= 8.00 ratio lat 1.00052 cont 1.00063 rem -1.03e-04 static lat/cont 0.99546
+   axis b=0.1 s=2.0 ahead     r=12.00 ratio lat 1.00023 cont 1.00028 rem -4.39e-05 static lat/cont 0.99721
+   axis b=0.1 s=2.0 ahead     r=16.00 ratio lat 1.00014 cont 1.00016 rem -2.04e-05 static lat/cont 0.99827
+   axis b=0.1 s=2.0 behind    r= 8.00 ratio lat 1.00052 cont 1.00063 rem -1.02e-04 static lat/cont 0.99546
+   axis b=0.1 s=2.0 behind    r=12.00 ratio lat 1.00023 cont 1.00028 rem -4.32e-05 static lat/cont 0.99721
+   axis b=0.1 s=2.0 behind    r=16.00 ratio lat 1.00013 cont 1.00016 rem -2.19e-05 static lat/cont 0.99827
+   axis b=0.1 s=2.0 beside    r= 8.00 ratio lat 1.00475 cont 1.00472 rem +2.75e-05 static lat/cont 0.99546
+   axis b=0.1 s=2.0 beside    r=12.00 ratio lat 1.00490 cont 1.00490 rem +6.69e-06 static lat/cont 0.99721
+   axis b=0.1 s=2.0 beside    r=16.00 ratio lat 1.00496 cont 1.00496 rem +2.43e-06 static lat/cont 0.99827
+   axis b=0.1 s=2.0 beside_y  r= 8.00 ratio lat 1.00475 cont 1.00472 rem +2.67e-05 static lat/cont 0.99546
+   axis b=0.1 s=2.0 beside_y  r=12.00 ratio lat 1.00490 cont 1.00490 rem +5.83e-06 static lat/cont 0.99721
+   axis b=0.1 s=2.0 beside_y  r=16.00 ratio lat 1.00496 cont 1.00496 rem +2.81e-06 static lat/cont 0.99827
+   axis b=0.1 s=2.0 ahead45   r= 8.49 ratio lat 1.00265 cont 1.00265 rem -7.04e-07 static lat/cont 1.00114
+   axis b=0.1 s=2.0 ahead45   r=11.31 ratio lat 1.00259 cont 1.00259 rem +2.42e-06 static lat/cont 1.00080
+   axis b=0.1 s=2.0 ahead45   r=16.97 ratio lat 1.00255 cont 1.00254 rem +2.12e-06 static lat/cont 1.00040
+   axis b=0.1 s=2.0 behind45  r= 8.49 ratio lat 1.00265 cont 1.00265 rem -9.05e-07 static lat/cont 1.00114
+   axis b=0.1 s=2.0 behind45  r=11.31 ratio lat 1.00259 cont 1.00259 rem +2.22e-06 static lat/cont 1.00080
+   axis b=0.1 s=2.0 behind45  r=16.97 ratio lat 1.00255 cont 1.00254 rem +1.62e-06 static lat/cont 1.00040
+  run beta=0.2 sigma=2.0 axis: 8.3s
+   axis b=0.2 s=2.0 ahead     r= 8.00 ratio lat 1.00210 cont 1.00252 rem -4.14e-04 static lat/cont 0.99546
+   axis b=0.2 s=2.0 ahead     r=12.00 ratio lat 1.00094 cont 1.00111 rem -1.70e-04 static lat/cont 0.99721
+   axis b=0.2 s=2.0 ahead     r=16.00 ratio lat 1.00054 cont 1.00063 rem -8.51e-05 static lat/cont 0.99827
+   axis b=0.2 s=2.0 behind    r= 8.00 ratio lat 1.00210 cont 1.00252 rem -4.14e-04 static lat/cont 0.99546
+   axis b=0.2 s=2.0 behind    r=12.00 ratio lat 1.00095 cont 1.00111 rem -1.68e-04 static lat/cont 0.99721
+   axis b=0.2 s=2.0 behind    r=16.00 ratio lat 1.00054 cont 1.00063 rem -8.88e-05 static lat/cont 0.99827
+   axis b=0.2 s=2.0 beside    r= 8.00 ratio lat 1.01941 cont 1.01930 rem +1.11e-04 static lat/cont 0.99546
+   axis b=0.2 s=2.0 beside    r=12.00 ratio lat 1.02006 cont 1.02003 rem +2.93e-05 static lat/cont 0.99721
+   axis b=0.2 s=2.0 beside    r=16.00 ratio lat 1.02030 cont 1.02029 rem +9.62e-06 static lat/cont 0.99827
+   axis b=0.2 s=2.0 beside_y  r= 8.00 ratio lat 1.01941 cont 1.01930 rem +1.11e-04 static lat/cont 0.99546
+   axis b=0.2 s=2.0 beside_y  r=12.00 ratio lat 1.02006 cont 1.02003 rem +2.84e-05 static lat/cont 0.99721
+   axis b=0.2 s=2.0 beside_y  r=16.00 ratio lat 1.02030 cont 1.02029 rem +1.06e-05 static lat/cont 0.99827
+   axis b=0.2 s=2.0 ahead45   r= 8.49 ratio lat 1.01075 cont 1.01075 rem -8.08e-06 static lat/cont 1.00114
+   axis b=0.2 s=2.0 ahead45   r=11.31 ratio lat 1.01050 cont 1.01049 rem +3.84e-06 static lat/cont 1.00080
+   axis b=0.2 s=2.0 ahead45   r=16.97 ratio lat 1.01031 cont 1.01030 rem +3.83e-06 static lat/cont 1.00040
+   axis b=0.2 s=2.0 behind45  r= 8.49 ratio lat 1.01075 cont 1.01075 rem -7.58e-06 static lat/cont 1.00114
+   axis b=0.2 s=2.0 behind45  r=11.31 ratio lat 1.01050 cont 1.01049 rem +5.72e-06 static lat/cont 1.00080
+   axis b=0.2 s=2.0 behind45  r=16.97 ratio lat 1.01031 cont 1.01030 rem +3.93e-06 static lat/cont 1.00040
+  run beta=0.3 sigma=2.0 axis: 7.5s
+   axis b=0.3 s=2.0 ahead     r= 8.00 ratio lat 1.00476 cont 1.00572 rem -9.51e-04 static lat/cont 0.99546
+   axis b=0.3 s=2.0 ahead     r=12.00 ratio lat 1.00213 cont 1.00252 rem -3.85e-04 static lat/cont 0.99721
+   axis b=0.3 s=2.0 ahead     r=16.00 ratio lat 1.00121 cont 1.00141 rem -1.98e-04 static lat/cont 0.99827
+   axis b=0.3 s=2.0 behind    r= 8.00 ratio lat 1.00476 cont 1.00572 rem -9.53e-04 static lat/cont 0.99546
+   axis b=0.3 s=2.0 behind    r=12.00 ratio lat 1.00214 cont 1.00252 rem -3.83e-04 static lat/cont 0.99721
+   axis b=0.3 s=2.0 behind    r=16.00 ratio lat 1.00121 cont 1.00141 rem -1.98e-04 static lat/cont 0.99827
+   axis b=0.3 s=2.0 beside    r= 8.00 ratio lat 1.04536 cont 1.04509 rem +2.69e-04 static lat/cont 0.99546
+   axis b=0.3 s=2.0 beside    r=12.00 ratio lat 1.04692 cont 1.04685 rem +6.96e-05 static lat/cont 0.99721
+   axis b=0.3 s=2.0 beside    r=16.00 ratio lat 1.04750 cont 1.04748 rem +2.55e-05 static lat/cont 0.99827
+   axis b=0.3 s=2.0 beside_y  r= 8.00 ratio lat 1.04536 cont 1.04509 rem +2.69e-04 static lat/cont 0.99546
+   axis b=0.3 s=2.0 beside_y  r=12.00 ratio lat 1.04692 cont 1.04685 rem +6.96e-05 static lat/cont 0.99721
+   axis b=0.3 s=2.0 beside_y  r=16.00 ratio lat 1.04750 cont 1.04748 rem +2.57e-05 static lat/cont 0.99827
+   axis b=0.3 s=2.0 ahead45   r= 8.49 ratio lat 1.02475 cont 1.02478 rem -3.33e-05 static lat/cont 1.00114
+   axis b=0.3 s=2.0 ahead45   r=11.31 ratio lat 1.02414 cont 1.02414 rem -1.30e-06 static lat/cont 1.00080
+   axis b=0.3 s=2.0 ahead45   r=16.97 ratio lat 1.02367 cont 1.02367 rem +4.98e-06 static lat/cont 1.00040
+   axis b=0.3 s=2.0 behind45  r= 8.49 ratio lat 1.02475 cont 1.02478 rem -3.30e-05 static lat/cont 1.00114
+   axis b=0.3 s=2.0 behind45  r=11.31 ratio lat 1.02414 cont 1.02414 rem -8.89e-08 static lat/cont 1.00080
+   axis b=0.3 s=2.0 behind45  r=16.97 ratio lat 1.02367 cont 1.02367 rem +3.06e-06 static lat/cont 1.00040
+  run beta=0.0 sigma=2.0 diag: 7.8s
+  run beta=0.1 sigma=2.0 diag: 7.6s
+   diag b=0.1 s=2.0 ahead     r= 6.93 ratio lat 1.00072 cont 1.00083 rem -1.14e-04 static lat/cont 1.00357
+   diag b=0.1 s=2.0 ahead     r=10.39 ratio lat 1.00032 cont 1.00037 rem -5.19e-05 static lat/cont 1.00238
+   diag b=0.1 s=2.0 ahead     r=13.86 ratio lat 1.00018 cont 1.00021 rem -3.09e-05 static lat/cont 1.00152
+   diag b=0.1 s=2.0 behind    r= 6.93 ratio lat 1.00072 cont 1.00083 rem -1.13e-04 static lat/cont 1.00357
+   diag b=0.1 s=2.0 behind    r=10.39 ratio lat 1.00032 cont 1.00037 rem -5.28e-05 static lat/cont 1.00238
+   diag b=0.1 s=2.0 behind    r=13.86 ratio lat 1.00018 cont 1.00021 rem -3.03e-05 static lat/cont 1.00152
+   diag b=0.1 s=2.0 beside    r= 8.49 ratio lat 1.00482 cont 1.00476 rem +5.91e-05 static lat/cont 1.00114
+   diag b=0.1 s=2.0 beside    r=11.31 ratio lat 1.00492 cont 1.00488 rem +3.65e-05 static lat/cont 1.00080
+   diag b=0.1 s=2.0 beside    r=14.14 ratio lat 1.00496 cont 1.00494 rem +2.41e-05 static lat/cont 1.00056
+   diag b=0.1 s=2.0 beside2   r= 8.49 ratio lat 1.00482 cont 1.00476 rem +5.93e-05 static lat/cont 1.00114
+   diag b=0.1 s=2.0 beside2   r=11.31 ratio lat 1.00492 cont 1.00488 rem +3.61e-05 static lat/cont 1.00080
+   diag b=0.1 s=2.0 beside2   r=14.14 ratio lat 1.00496 cont 1.00494 rem +2.36e-05 static lat/cont 1.00056
+  run beta=0.2 sigma=2.0 diag: 8.0s
+   diag b=0.2 s=2.0 ahead     r= 6.93 ratio lat 1.00288 cont 1.00334 rem -4.62e-04 static lat/cont 1.00357
+   diag b=0.2 s=2.0 ahead     r=10.39 ratio lat 1.00127 cont 1.00149 rem -2.16e-04 static lat/cont 1.00238
+   diag b=0.2 s=2.0 ahead     r=13.86 ratio lat 1.00071 cont 1.00084 rem -1.26e-04 static lat/cont 1.00152
+   diag b=0.2 s=2.0 behind    r= 6.93 ratio lat 1.00288 cont 1.00334 rem -4.63e-04 static lat/cont 1.00357
+   diag b=0.2 s=2.0 behind    r=10.39 ratio lat 1.00127 cont 1.00149 rem -2.17e-04 static lat/cont 1.00238
+   diag b=0.2 s=2.0 behind    r=13.86 ratio lat 1.00071 cont 1.00084 rem -1.27e-04 static lat/cont 1.00152
+   diag b=0.2 s=2.0 beside    r= 8.49 ratio lat 1.01969 cont 1.01945 rem +2.48e-04 static lat/cont 1.00114
+   diag b=0.2 s=2.0 beside    r=11.31 ratio lat 1.02011 cont 1.01996 rem +1.52e-04 static lat/cont 1.00080
+   diag b=0.2 s=2.0 beside    r=14.14 ratio lat 1.02030 cont 1.02020 rem +1.01e-04 static lat/cont 1.00056
+   diag b=0.2 s=2.0 beside2   r= 8.49 ratio lat 1.01969 cont 1.01945 rem +2.48e-04 static lat/cont 1.00114
+   diag b=0.2 s=2.0 beside2   r=11.31 ratio lat 1.02011 cont 1.01996 rem +1.52e-04 static lat/cont 1.00080
+   diag b=0.2 s=2.0 beside2   r=14.14 ratio lat 1.02030 cont 1.02020 rem +1.00e-04 static lat/cont 1.00056
+  run beta=0.3 sigma=2.0 diag: 7.9s
+   diag b=0.3 s=2.0 ahead     r= 6.93 ratio lat 1.00655 cont 1.00762 rem -1.07e-03 static lat/cont 1.00357
+   diag b=0.3 s=2.0 ahead     r=10.39 ratio lat 1.00287 cont 1.00337 rem -4.95e-04 static lat/cont 1.00238
+   diag b=0.3 s=2.0 ahead     r=13.86 ratio lat 1.00160 cont 1.00189 rem -2.90e-04 static lat/cont 1.00152
+   diag b=0.3 s=2.0 behind    r= 6.93 ratio lat 1.00655 cont 1.00762 rem -1.07e-03 static lat/cont 1.00357
+   diag b=0.3 s=2.0 behind    r=10.39 ratio lat 1.00287 cont 1.00337 rem -4.95e-04 static lat/cont 1.00238
+   diag b=0.3 s=2.0 behind    r=13.86 ratio lat 1.00160 cont 1.00189 rem -2.89e-04 static lat/cont 1.00152
+   diag b=0.3 s=2.0 beside    r= 8.49 ratio lat 1.04605 cont 1.04544 rem +6.06e-04 static lat/cont 1.00114
+   diag b=0.3 s=2.0 beside    r=11.31 ratio lat 1.04705 cont 1.04668 rem +3.73e-04 static lat/cont 1.00080
+   diag b=0.3 s=2.0 beside    r=14.14 ratio lat 1.04750 cont 1.04725 rem +2.49e-04 static lat/cont 1.00056
+   diag b=0.3 s=2.0 beside2   r= 8.49 ratio lat 1.04605 cont 1.04544 rem +6.06e-04 static lat/cont 1.00114
+   diag b=0.3 s=2.0 beside2   r=11.31 ratio lat 1.04705 cont 1.04668 rem +3.73e-04 static lat/cont 1.00080
+   diag b=0.3 s=2.0 beside2   r=14.14 ratio lat 1.04750 cont 1.04725 rem +2.48e-04 static lat/cont 1.00056
+  run beta=0.0 sigma=3.0 axis: 7.5s
+  run beta=0.1 sigma=3.0 axis: 7.8s
+   axis b=0.1 s=3.0 ahead     r= 8.00 ratio lat 1.00125 cont 1.00132 rem -7.38e-05 static lat/cont 0.99921
+   axis b=0.1 s=3.0 ahead     r=12.00 ratio lat 1.00058 cont 1.00063 rem -4.63e-05 static lat/cont 0.99802
+   axis b=0.1 s=3.0 ahead     r=16.00 ratio lat 1.00033 cont 1.00035 rem -2.43e-05 static lat/cont 0.99852
+   axis b=0.1 s=3.0 behind    r= 8.00 ratio lat 1.00125 cont 1.00132 rem -7.45e-05 static lat/cont 0.99921
+   axis b=0.1 s=3.0 behind    r=12.00 ratio lat 1.00058 cont 1.00063 rem -4.64e-05 static lat/cont 0.99802
+   axis b=0.1 s=3.0 behind    r=16.00 ratio lat 1.00033 cont 1.00035 rem -2.46e-05 static lat/cont 0.99852
+   axis b=0.1 s=3.0 beside    r= 8.00 ratio lat 1.00440 cont 1.00437 rem +3.19e-05 static lat/cont 0.99921
+   axis b=0.1 s=3.0 beside    r=12.00 ratio lat 1.00473 cont 1.00472 rem +1.27e-05 static lat/cont 0.99802
+   axis b=0.1 s=3.0 beside    r=16.00 ratio lat 1.00487 cont 1.00486 rem +5.73e-06 static lat/cont 0.99853
+   axis b=0.1 s=3.0 beside_y  r= 8.00 ratio lat 1.00440 cont 1.00437 rem +3.24e-05 static lat/cont 0.99921
+   axis b=0.1 s=3.0 beside_y  r=12.00 ratio lat 1.00473 cont 1.00472 rem +1.06e-05 static lat/cont 0.99802
+   axis b=0.1 s=3.0 beside_y  r=16.00 ratio lat 1.00487 cont 1.00486 rem +5.74e-06 static lat/cont 0.99852
+   axis b=0.1 s=3.0 ahead45   r= 8.49 ratio lat 1.00281 cont 1.00281 rem -5.91e-06 static lat/cont 1.00113
+   axis b=0.1 s=3.0 ahead45   r=11.31 ratio lat 1.00268 cont 1.00269 rem -3.41e-06 static lat/cont 1.00056
+   axis b=0.1 s=3.0 ahead45   r=16.97 ratio lat 1.00259 cont 1.00259 rem +1.95e-06 static lat/cont 1.00035
+   axis b=0.1 s=3.0 behind45  r= 8.49 ratio lat 1.00281 cont 1.00281 rem -6.03e-06 static lat/cont 1.00113
+   axis b=0.1 s=3.0 behind45  r=11.31 ratio lat 1.00269 cont 1.00269 rem -1.97e-06 static lat/cont 1.00056
+   axis b=0.1 s=3.0 behind45  r=16.97 ratio lat 1.00259 cont 1.00259 rem -2.13e-08 static lat/cont 1.00035
+  run beta=0.2 sigma=3.0 axis: 7.7s
+   axis b=0.2 s=3.0 ahead     r= 8.00 ratio lat 1.00505 cont 1.00536 rem -3.03e-04 static lat/cont 0.99921
+   axis b=0.2 s=3.0 ahead     r=12.00 ratio lat 1.00233 cont 1.00252 rem -1.85e-04 static lat/cont 0.99802
+   axis b=0.2 s=3.0 ahead     r=16.00 ratio lat 1.00131 cont 1.00141 rem -9.77e-05 static lat/cont 0.99852
+   axis b=0.2 s=3.0 behind    r= 8.00 ratio lat 1.00505 cont 1.00536 rem -3.02e-04 static lat/cont 0.99921
+   axis b=0.2 s=3.0 behind    r=12.00 ratio lat 1.00233 cont 1.00252 rem -1.87e-04 static lat/cont 0.99802
+   axis b=0.2 s=3.0 behind    r=16.00 ratio lat 1.00131 cont 1.00141 rem -9.99e-05 static lat/cont 0.99852
+   axis b=0.2 s=3.0 beside    r= 8.00 ratio lat 1.01798 cont 1.01784 rem +1.32e-04 static lat/cont 0.99921
+   axis b=0.2 s=3.0 beside    r=12.00 ratio lat 1.01935 cont 1.01930 rem +5.14e-05 static lat/cont 0.99802
+   axis b=0.2 s=3.0 beside    r=16.00 ratio lat 1.01990 cont 1.01988 rem +2.00e-05 static lat/cont 0.99853
+   axis b=0.2 s=3.0 beside_y  r= 8.00 ratio lat 1.01798 cont 1.01784 rem +1.31e-04 static lat/cont 0.99921
+   axis b=0.2 s=3.0 beside_y  r=12.00 ratio lat 1.01935 cont 1.01930 rem +5.02e-05 static lat/cont 0.99802
+   axis b=0.2 s=3.0 beside_y  r=16.00 ratio lat 1.01990 cont 1.01988 rem +2.13e-05 static lat/cont 0.99852
+   axis b=0.2 s=3.0 ahead45   r= 8.49 ratio lat 1.01141 cont 1.01144 rem -2.90e-05 static lat/cont 1.00113
+   axis b=0.2 s=3.0 ahead45   r=11.31 ratio lat 1.01090 cont 1.01091 rem -1.25e-05 static lat/cont 1.00056
+   axis b=0.2 s=3.0 ahead45   r=16.97 ratio lat 1.01049 cont 1.01049 rem +7.29e-07 static lat/cont 1.00035
+   axis b=0.2 s=3.0 behind45  r= 8.49 ratio lat 1.01141 cont 1.01144 rem -2.83e-05 static lat/cont 1.00113
+   axis b=0.2 s=3.0 behind45  r=11.31 ratio lat 1.01090 cont 1.01091 rem -1.20e-05 static lat/cont 1.00056
+   axis b=0.2 s=3.0 behind45  r=16.97 ratio lat 1.01049 cont 1.01049 rem +1.69e-06 static lat/cont 1.00035
+  run beta=0.3 sigma=3.0 axis: 8.5s
+   axis b=0.3 s=3.0 ahead     r= 8.00 ratio lat 1.01157 cont 1.01228 rem -7.08e-04 static lat/cont 0.99921
+   axis b=0.3 s=3.0 ahead     r=12.00 ratio lat 1.00529 cont 1.00572 rem -4.27e-04 static lat/cont 0.99802
+   axis b=0.3 s=3.0 ahead     r=16.00 ratio lat 1.00297 cont 1.00319 rem -2.27e-04 static lat/cont 0.99852
+   axis b=0.3 s=3.0 behind    r= 8.00 ratio lat 1.01157 cont 1.01228 rem -7.08e-04 static lat/cont 0.99921
+   axis b=0.3 s=3.0 behind    r=12.00 ratio lat 1.00529 cont 1.00572 rem -4.25e-04 static lat/cont 0.99802
+   axis b=0.3 s=3.0 behind    r=16.00 ratio lat 1.00297 cont 1.00319 rem -2.25e-04 static lat/cont 0.99852
+   axis b=0.3 s=3.0 beside    r= 8.00 ratio lat 1.04193 cont 1.04162 rem +3.15e-04 static lat/cont 0.99921
+   axis b=0.3 s=3.0 beside    r=12.00 ratio lat 1.04522 cont 1.04509 rem +1.27e-04 static lat/cont 0.99802
+   axis b=0.3 s=3.0 beside    r=16.00 ratio lat 1.04653 cont 1.04648 rem +4.97e-05 static lat/cont 0.99853
+   axis b=0.3 s=3.0 beside_y  r= 8.00 ratio lat 1.04193 cont 1.04162 rem +3.14e-04 static lat/cont 0.99921
+   axis b=0.3 s=3.0 beside_y  r=12.00 ratio lat 1.04522 cont 1.04509 rem +1.25e-04 static lat/cont 0.99802
+   axis b=0.3 s=3.0 beside_y  r=16.00 ratio lat 1.04653 cont 1.04648 rem +5.08e-05 static lat/cont 0.99852
+   axis b=0.3 s=3.0 ahead45   r= 8.49 ratio lat 1.02637 cont 1.02644 rem -7.33e-05 static lat/cont 1.00113
+   axis b=0.3 s=3.0 ahead45   r=11.31 ratio lat 1.02513 cont 1.02517 rem -3.55e-05 static lat/cont 1.00056
+   axis b=0.3 s=3.0 ahead45   r=16.97 ratio lat 1.02414 cont 1.02414 rem -2.29e-06 static lat/cont 1.00035
+   axis b=0.3 s=3.0 behind45  r= 8.49 ratio lat 1.02637 cont 1.02644 rem -7.23e-05 static lat/cont 1.00113
+   axis b=0.3 s=3.0 behind45  r=11.31 ratio lat 1.02513 cont 1.02517 rem -3.48e-05 static lat/cont 1.00056
+   axis b=0.3 s=3.0 behind45  r=16.97 ratio lat 1.02414 cont 1.02414 rem -1.81e-06 static lat/cont 1.00035
+  run beta=0.0 sigma=3.0 diag: 8.3s
+  run beta=0.1 sigma=3.0 diag: 8.0s
+   diag b=0.1 s=3.0 ahead     r= 6.93 ratio lat 1.00156 cont 1.00164 rem -7.27e-05 static lat/cont 1.00307
+   diag b=0.1 s=3.0 ahead     r=10.39 ratio lat 1.00078 cont 1.00083 rem -5.11e-05 static lat/cont 1.00152
+   diag b=0.1 s=3.0 ahead     r=13.86 ratio lat 1.00044 cont 1.00047 rem -2.97e-05 static lat/cont 1.00120
+   diag b=0.1 s=3.0 behind    r= 6.93 ratio lat 1.00156 cont 1.00164 rem -7.23e-05 static lat/cont 1.00307
+   diag b=0.1 s=3.0 behind    r=10.39 ratio lat 1.00078 cont 1.00083 rem -5.07e-05 static lat/cont 1.00152
+   diag b=0.1 s=3.0 behind    r=13.86 ratio lat 1.00044 cont 1.00047 rem -2.94e-05 static lat/cont 1.00120
+   diag b=0.1 s=3.0 beside    r= 8.49 ratio lat 1.00448 cont 1.00443 rem +4.56e-05 static lat/cont 1.00113
+   diag b=0.1 s=3.0 beside    r=11.31 ratio lat 1.00471 cont 1.00468 rem +3.14e-05 static lat/cont 1.00056
+   diag b=0.1 s=3.0 beside    r=14.14 ratio lat 1.00483 cont 1.00481 rem +2.22e-05 static lat/cont 1.00044
+   diag b=0.1 s=3.0 beside2   r= 8.49 ratio lat 1.00448 cont 1.00443 rem +4.58e-05 static lat/cont 1.00113
+   diag b=0.1 s=3.0 beside2   r=11.31 ratio lat 1.00471 cont 1.00468 rem +3.10e-05 static lat/cont 1.00056
+   diag b=0.1 s=3.0 beside2   r=14.14 ratio lat 1.00483 cont 1.00481 rem +2.22e-05 static lat/cont 1.00044
+  run beta=0.2 sigma=3.0 diag: 8.4s
+   diag b=0.2 s=3.0 ahead     r= 6.93 ratio lat 1.00633 cont 1.00663 rem -2.99e-04 static lat/cont 1.00307
+   diag b=0.2 s=3.0 ahead     r=10.39 ratio lat 1.00314 cont 1.00334 rem -2.06e-04 static lat/cont 1.00152
+   diag b=0.2 s=3.0 ahead     r=13.86 ratio lat 1.00177 cont 1.00189 rem -1.20e-04 static lat/cont 1.00120
+   diag b=0.2 s=3.0 behind    r= 6.93 ratio lat 1.00633 cont 1.00663 rem -2.99e-04 static lat/cont 1.00307
+   diag b=0.2 s=3.0 behind    r=10.39 ratio lat 1.00314 cont 1.00334 rem -2.06e-04 static lat/cont 1.00152
+   diag b=0.2 s=3.0 behind    r=13.86 ratio lat 1.00177 cont 1.00189 rem -1.20e-04 static lat/cont 1.00120
+   diag b=0.2 s=3.0 beside    r= 8.49 ratio lat 1.01829 cont 1.01810 rem +1.88e-04 static lat/cont 1.00113
+   diag b=0.2 s=3.0 beside    r=11.31 ratio lat 1.01927 cont 1.01914 rem +1.29e-04 static lat/cont 1.00056
+   diag b=0.2 s=3.0 beside    r=14.14 ratio lat 1.01976 cont 1.01967 rem +9.03e-05 static lat/cont 1.00044
+   diag b=0.2 s=3.0 beside2   r= 8.49 ratio lat 1.01829 cont 1.01810 rem +1.88e-04 static lat/cont 1.00113
+   diag b=0.2 s=3.0 beside2   r=11.31 ratio lat 1.01927 cont 1.01914 rem +1.28e-04 static lat/cont 1.00056
+   diag b=0.2 s=3.0 beside2   r=14.14 ratio lat 1.01976 cont 1.01967 rem +9.02e-05 static lat/cont 1.00044
+  run beta=0.3 sigma=3.0 diag: 7.2s
+   diag b=0.3 s=3.0 ahead     r= 6.93 ratio lat 1.01454 cont 1.01524 rem -7.04e-04 static lat/cont 1.00307
+   diag b=0.3 s=3.0 ahead     r=10.39 ratio lat 1.00714 cont 1.00762 rem -4.76e-04 static lat/cont 1.00152
+   diag b=0.3 s=3.0 ahead     r=13.86 ratio lat 1.00400 cont 1.00427 rem -2.75e-04 static lat/cont 1.00120
+   diag b=0.3 s=3.0 behind    r= 6.93 ratio lat 1.01454 cont 1.01524 rem -7.05e-04 static lat/cont 1.00307
+   diag b=0.3 s=3.0 behind    r=10.39 ratio lat 1.00714 cont 1.00762 rem -4.75e-04 static lat/cont 1.00152
+   diag b=0.3 s=3.0 behind    r=13.86 ratio lat 1.00400 cont 1.00427 rem -2.74e-04 static lat/cont 1.00120
+   diag b=0.3 s=3.0 beside    r= 8.49 ratio lat 1.04268 cont 1.04222 rem +4.55e-04 static lat/cont 1.00113
+   diag b=0.3 s=3.0 beside    r=11.31 ratio lat 1.04502 cont 1.04470 rem +3.14e-04 static lat/cont 1.00056
+   diag b=0.3 s=3.0 beside    r=14.14 ratio lat 1.04620 cont 1.04598 rem +2.21e-04 static lat/cont 1.00044
+   diag b=0.3 s=3.0 beside2   r= 8.49 ratio lat 1.04268 cont 1.04222 rem +4.55e-04 static lat/cont 1.00113
+   diag b=0.3 s=3.0 beside2   r=11.31 ratio lat 1.04502 cont 1.04470 rem +3.14e-04 static lat/cont 1.00056
+   diag b=0.3 s=3.0 beside2   r=14.14 ratio lat 1.04620 cont 1.04598 rem +2.21e-04 static lat/cont 1.00044
+done

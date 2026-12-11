@@ -1,0 +1,105 @@
+rank 6 det 15987 {3: 1, 73: 2} sig (6, 0, 0) min 6 18
+T9=-1 True charpoly lambda**6 - lambda**3 + 1 T^3 Phi6: True
+b0 sq 6 E8part 2 compl 4 T 0 |x|^2 4
+b1 sq 6 E8part 2 compl 4 T 0 |x|^2 4
+b2 sq 6 E8part 2 compl 4 T 0 |x|^2 4
+b3 sq 6 E8part 2 compl 4 T 0 |x|^2 4
+b4 sq 6 E8part 2 compl 4 T 0 |x|^2 4
+b5 sq 6 E8part 4 compl 2 T -1 |x|^2 50/17
+E8part = b[:7] + b7 theta: [True, True, True, True, True, True]
+E8proj gram rank 6 det 11
+complement gram rank 6
+copy 1 211/438 {'52/219': 3, '88/219': 2, '30/73': 1, '34/73': 3, '112/219': 3, '42/73': 2, '62/73': 2}
+copy 2 211/438 {'52/219': 3, '88/219': 2, '30/73': 1, '34/73': 3, '112/219': 3, '42/73': 2, '62/73': 2}
+copy 3 211/438 {'52/219': 3, '88/219': 2, '30/73': 1, '34/73': 3, '112/219': 3, '42/73': 2, '62/73': 2}
+copy 4 331/438 {'106/219': 2, '118/219': 1, '40/73': 1, '142/219': 2, '154/219': 1, '52/73': 2, '56/73': 1, '178/219': 1, '202/219': 1, '72/73': 2, '76/73': 1, '80/73': 1}
+copy -3 211/438 {'52/219': 3, '88/219': 2, '30/73': 1, '34/73': 3, '112/219': 3, '42/73': 2, '62/73': 2}
+copy -4 331/438 {'106/219': 2, '118/219': 1, '40/73': 1, '142/219': 2, '154/219': 1, '52/73': 2, '56/73': 1, '178/219': 1, '202/219': 1, '72/73': 2, '76/73': 1, '80/73': 1}
+members copy 1 {'u': ['34/73', '62/73'], 'd': ['52/219', '88/219', '112/219'], 'u^c': ['30/73', '34/73', '42/73'], 'd^c': ['52/219', '112/219'], 'nu': ['42/73'], 'e': ['52/219'], 'e^c': ['88/219'], 'nu^c': ['34/73']}
+members copy 2 {'u': ['52/219', '88/219', '112/219'], 'd': ['34/73', '62/73'], 'u^c': ['52/219', '112/219'], 'd^c': ['30/73', '34/73', '42/73'], 'nu': ['52/219'], 'e': ['42/73'], 'e^c': ['34/73'], 'nu^c': ['88/219']}
+members copy 3 {'u': ['52/219', '88/219', '112/219'], 'd': ['34/73', '62/73'], 'u^c': ['52/219', '112/219'], 'd^c': ['30/73', '34/73', '42/73'], 'nu': ['52/219'], 'e': ['42/73'], 'e^c': ['34/73'], 'nu^c': ['88/219']}
+members copy 4 {'u': ['52/73', '72/73', '80/73'], 'd': ['106/219', '142/219'], 'u^c': ['52/73', '56/73', '72/73'], 'd^c': ['118/219', '178/219', '202/219'], 'nu': ['76/73'], 'e': ['154/219'], 'e^c': ['106/219'], 'nu^c': ['40/73']}
+quark/lepton {1: {'quarks': '110/219', 'leptons': '92/219', 'gap': '6/73'}, 2: {'quarks': '110/219', 'leptons': '92/219', 'gap': '6/73'}, 3: {'quarks': '110/219', 'leptons': '92/219', 'gap': '6/73'}, 4: {'quarks': '170/219', 'leptons': '152/219', 'gap': '6/73'}}
+by c6: {'-4': {'n': 3, 'mean': '536/657', 'min': '40/73', 'max': '208/219'}, '-3': {'n': 16, 'mean': '331/438', 'min': '106/219', 'max': '80/73'}, '-2': {'n': 30, 'mean': '1802/3285', 'min': '52/219', 'max': '238/219'}, '-1': {'n': 48, 'mean': '211/438', 'min': '52/219', 'max': '62/73'}, '0': {'n': 46, 'mean': '2608/5037', 'min': '0', 'max': '62/73'}, '1': {'n': 48, 'mean': '211/438', 'min': '52/219', 'max': '62/73'}, '2': {'n': 30, 'mean': '1802/3285', 'min': '52/219', 'max': '238/219'}, '3': {'n': 16, 'mean': '331/438', 'min': '106/219', 'max': '80/73'}, '4': {'n': 3, 'mean': '536/657', 'min': '40/73', 'max': '208/219'}}
+matter: #distinct proj values per c6 {'-1': 7, '1': 7, '-3': 12, '3': 12}
+P ok
+p injective on 240 roots: False #distinct 181
+k 0 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 126, 'eq_Pinv': 126, 'eq_id': 240, 'hit': 240, 'e8part_is_root': 240, 'e8part_is_P_image': 72}
+k 1 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 2, 'eq_Pinv': 2, 'eq_id': 2, 'hit': 186, 'e8part_is_root': 240, 'e8part_is_P_image': 0}
+k 2 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 0, 'eq_Pinv': 0, 'eq_id': 2, 'hit': 186, 'e8part_is_root': 180, 'e8part_is_P_image': 0}
+k 3 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 0, 'eq_Pinv': 0, 'eq_id': 2, 'hit': 186, 'e8part_is_root': 136, 'e8part_is_P_image': 0}
+k 4 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 0, 'eq_Pinv': 0, 'eq_id': 2, 'hit': 186, 'e8part_is_root': 100, 'e8part_is_P_image': 0}
+k 5 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 0, 'eq_Pinv': 0, 'eq_id': 2, 'hit': 186, 'e8part_is_root': 68, 'e8part_is_P_image': 0}
+k 6 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 0, 'eq_Pinv': 0, 'eq_id': 2, 'hit': 186, 'e8part_is_root': 38, 'e8part_is_P_image': 0}
+k 7 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 0, 'eq_Pinv': 0, 'eq_id': 2, 'hit': 186, 'e8part_is_root': 26, 'e8part_is_P_image': 0}
+k 8 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 0, 'eq_Pinv': 0, 'eq_id': 2, 'hit': 186, 'e8part_is_root': 14, 'e8part_is_P_image': 0}
+k 9 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 2, 'eq_Pinv': 2, 'eq_id': 2, 'hit': 240, 'e8part_is_root': 2, 'e8part_is_P_image': 0}
+k 10 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 0, 'eq_Pinv': 0, 'eq_id': 2, 'hit': 186, 'e8part_is_root': 0, 'e8part_is_P_image': 0}
+k 11 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 0, 'eq_Pinv': 0, 'eq_id': 2, 'hit': 186, 'e8part_is_root': 0, 'e8part_is_P_image': 0}
+k 12 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 0, 'eq_Pinv': 0, 'eq_id': 2, 'hit': 186, 'e8part_is_root': 0, 'e8part_is_P_image': 0}
+k 13 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 0, 'eq_Pinv': 0, 'eq_id': 2, 'hit': 186, 'e8part_is_root': 0, 'e8part_is_P_image': 0}
+k 14 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 0, 'eq_Pinv': 0, 'eq_id': 2, 'hit': 186, 'e8part_is_root': 0, 'e8part_is_P_image': 0}
+k 15 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 0, 'eq_Pinv': 0, 'eq_id': 2, 'hit': 186, 'e8part_is_root': 0, 'e8part_is_P_image': 0}
+k 16 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 0, 'eq_Pinv': 0, 'eq_id': 2, 'hit': 186, 'e8part_is_root': 0, 'e8part_is_P_image': 0}
+k 17 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 2, 'eq_Pinv': 2, 'eq_id': 2, 'hit': 186, 'e8part_is_root': 0, 'e8part_is_P_image': 0}
+k 18 {'lin_equals_P': False, 'lin_equals_Pinv': False, 'eq_P': 126, 'eq_Pinv': 126, 'eq_id': 240, 'hit': 240, 'e8part_is_root': 10, 'e8part_is_P_image': 0}
+set-level maps (copy -> copies with identical shadow set):
+0 {1: [1], 2: [2, 3], 3: [2, 3], 4: [4]}
+1 {1: [], 2: [], 3: [], 4: []}
+2 {1: [], 2: [], 3: [], 4: []}
+3 {1: [], 2: [], 3: [], 4: []}
+4 {1: [], 2: [], 3: [], 4: []}
+5 {1: [], 2: [], 3: [], 4: []}
+6 {1: [], 2: [], 3: [], 4: []}
+7 {1: [], 2: [], 3: [], 4: []}
+8 {1: [], 2: [], 3: [], 4: []}
+9 {1: [-1], 2: [-2, -3], 3: [-2, -3], 4: [-4]}
+10 {1: [], 2: [], 3: [], 4: []}
+11 {1: [], 2: [], 3: [], 4: []}
+12 {1: [], 2: [], 3: [], 4: []}
+13 {1: [], 2: [], 3: [], 4: []}
+14 {1: [], 2: [], 3: [], 4: []}
+15 {1: [], 2: [], 3: [], 4: []}
+16 {1: [], 2: [], 3: [], 4: []}
+17 {1: [], 2: [], 3: [], 4: []}
+s_theta copy map: {'-1': {'-1': 16}, '1': {'1': 16}, '-2': {'-2': 16}, '2': {'2': 16}, '4': {'3': 16}, '-3': {'-4': 16}, '3': {'4': 16}, '-4': {'-3': 16}}
+s_theta member map {'nu^c': {'nu^c': 2}, 'e^c': {'e^c': 2}, 'd': {'d': 6}, 'u': {'u': 6}, 'u^c': {'u^c': 6}, 'd^c': {'d^c': 6}, 'e': {'e': 2}, 'nu': {'nu': 2}}
+w0(E7)=-s_theta copy map: {'-1': {'1': 16}, '1': {'-1': 16}, '-2': {'2': 16}, '2': {'-2': 16}, '4': {'-3': 16}, '-3': {'4': 16}, '3': {'-4': 16}, '-4': {'3': 16}}
+J3 {'1': ['0'], '2': ['0'], '3': ['1/2'], '4': ['-1/2'], '-1': ['0'], '-2': ['0'], '-3': ['-1/2'], '-4': ['1/2']}
+E7x SU2: {'c_c8_counts': {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}, 'c_E7_nodes1to7_cartan_det': 2, 'c_theta_orth_nodes_1_to_7': True, 'c_theta_dot_r_is_c8': True, 'c_C4_equals_C3_minus_theta': True, 'c_w0E7_fixes_theta': True, 'c_56_distinct_E7_weights': 56, 'c_56_norm': '3/2', 'c_C3_C4_same_E7_weights': True, 'c_C3_weights_E6_charge': None}
+s_theta preserves M+: True w0(E7) maps M+ to M-: True
+Cox(E7 nodes 1..7) charpoly: (lambda + 1)*(lambda**6 - lambda**3 + 1)
+Cox(A17 nodes 9..25) charpoly: (lambda + 1)*(lambda**2 - lambda + 1)*(lambda**2 + lambda + 1)*(lambda**6 - lambda**3 + 1)*(lambda**6 + lambda**3 + 1)
+T on pocket = c(E7) + c(A17) coordinatewise: [True, True, True, True, True, True]
+dim ker p 2 P preserves ker p: False
+A2-plane equivariance: {0: {'equals_Weyl_A2_element': ['1', 's8'], 'T^k_preserves_kerQ': True}, 9: {'equals_Weyl_A2_element': [], 'T^k_preserves_kerQ': True}}
+copy 1 mean 0.48174 fractions planes {'1': 0.1216, '5': 0.293, '7': 0.5854}
+copy 2 mean 0.48174 fractions planes {'1': 0.1216, '5': 0.293, '7': 0.5854}
+copy 3 mean 0.48174 fractions planes {'1': 0.1216, '5': 0.293, '7': 0.5854}
+copy 4 mean 0.75571 fractions planes {'1': 0.3301, '5': 0.2801, '7': 0.3898}
+all 240 plane fractions {'1': 0.19318952286842253, '5': 0.2885800562882583, '7': 0.5182304208433196}
+cyclic generator norm 6 c_k = [6, -1, 0, 3, -1, 1, -3, 0, 1]
+plane weights of u: {1: 1.505181867354298, 5: 1.7367127709102004, 7: 2.758105361735506}
+shortest-vector plane fractions {'(0.2509, 0.2895, 0.4597)': 18}
+2/9 (adopted guide)                  delta=0.222222  mu/e=  206.770 tau/mu= 16.8180 Q=0.66667
+2pi/27                               delta=0.232711  mu/e=  405.773 tau/mu= 15.9798 Q=0.66667
+2pi/18 per T step                    delta=0.349066  mu/e=   81.925 tau/mu=  9.5297 Q=0.59833
+2pi/54                               delta=0.116355  mu/e=    8.002 tau/mu= 29.8867 Q=0.66667
+pi/27                                delta=0.116355  mu/e=    8.002 tau/mu= 29.8867 Q=0.66667
+2pi/9                                delta=0.698132  mu/e=   14.340 tau/mu=  2.7976 Q=0.44843
+2pi/36                               delta=0.174533  mu/e=   32.219 tau/mu= 21.4766 Q=0.66667
+2pi/45                               delta=0.139626  mu/e=   13.221 tau/mu= 26.0598 Q=0.66667
+delta=0.222222047 (measured mu/e)    delta=0.222222  mu/e=  206.768 tau/mu= 16.8181 Q=0.66667
+window 0.2617993877991494 delta(mu/e=206.768) 0.2222220227206988 dlog(mu/e)/ddelta 56.14388275354543 2pi/27 vs 2/9 % 4.719755119659785
+Q(weights as masses) 0.3392539098540817 Q(weights as sqrt masses) 0.3580246913580246
+copy 1 {'mean_E8part_sq': '9454/47961', 'mean_complement_Lorentz_sq': '27301/95922', 'mean_T': '7/219', 'mean_space_sq': '52589/181186', 'T_values': ['-19/219', '-7/219', '-1/219', '0', '2/73', '11/219', '6/73', '10/73', '12/73']}
+copy 2 {'mean_E8part_sq': '12094/47961', 'mean_complement_Lorentz_sq': '22021/95922', 'mean_T': '-37/219', 'mean_space_sq': '47309/181186', 'T_values': ['-21/73', '-17/73', '-15/73', '-44/219', '-38/219', '-11/73', '-26/219', '-14/219', '-8/219']}
+copy 3 {'mean_E8part_sq': '12094/47961', 'mean_complement_Lorentz_sq': '22021/95922', 'mean_T': '-37/219', 'mean_space_sq': '47309/181186', 'T_values': ['-21/73', '-17/73', '-15/73', '-44/219', '-38/219', '-11/73', '-26/219', '-14/219', '-8/219']}
+copy 4 {'mean_E8part_sq': '20476/47961', 'mean_complement_Lorentz_sq': '31537/95922', 'mean_T': '67/219', 'mean_space_sq': '76377/181186', 'T_values': ['41/219', '53/219', '59/219', '20/73', '22/73', '71/219', '26/73', '30/73', '32/73']}
+copy -3 {'mean_E8part_sq': '12094/47961', 'mean_complement_Lorentz_sq': '22021/95922', 'mean_T': '37/219', 'mean_space_sq': '47309/181186', 'T_values': ['8/219', '14/219', '26/219', '11/73', '38/219', '44/219', '15/73', '17/73', '21/73']}
+copy -4 {'mean_E8part_sq': '20476/47961', 'mean_complement_Lorentz_sq': '31537/95922', 'mean_T': '-67/219', 'mean_space_sq': '76377/181186', 'T_values': ['-32/73', '-30/73', '-26/73', '-71/219', '-22/73', '-20/73', '-59/219', '-53/219', '-41/219']}
+links involved by shortest vectors: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] T values {1: 2, 0: 14, -1: 2} {'(4, 2)': 4, '(2, 4)': 14}
+rank of the span of one copy's 16 roots: [6, 6, 6]
+shadow formula holds on all 240 roots: True
+112: {'M+': 32, 'M-': 32, 'other': 48} 126: {'M+ (copies 1,2)': 32, 'M- (copies 1,2)': 32, 'other': 62}
+DONE

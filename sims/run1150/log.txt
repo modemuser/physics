@@ -1,0 +1,14 @@
+A. O1 budget: largest departure from one 2.0e-15
+   O2 heat made in a step over ticks present (2000 cells): at steps 2000, 4000, 6000: 2.170263719e-04 2.170263719e-04 2.170263719e-04; from the open world's strengths 2.089253e-04 (ratio 1.0388)
+   O3 step 2000: omega-dot/alpha over the set's cells: least 2.170263719e-04, most 2.170263719e-04 (spread 4.2e-12 of itself); far cell 2.170263719e-04, two cells from matter 2.170263719e-04, on matter 2.170263719e-04
+   O3 step 4000: omega-dot/alpha over the set's cells: least 2.170263719e-04, most 2.170263719e-04 (spread 6.0e-12 of itself); far cell 2.170263719e-04, two cells from matter 2.170263719e-04, on matter 2.170263719e-04
+   O3 step 6000: omega-dot/alpha over the set's cells: least 2.170263719e-04, most 2.170263719e-04 (spread 1.2e-11 of itself); far cell 2.170263719e-04, two cells from matter 2.170263719e-04, on matter 2.170263719e-04
+   O4 ruler's rate by the cell's own clock, 2 omega-dot/alpha: 4.340527e-04; twice the rate of O2: 4.340527e-04
+   O5 time on the far cell's own clock, all steps: 3296.1; ln 2 / Gamma = 3193.8 (ratio 1.0320); free share left there at step 6000: 1.374e-01
+B. O1 budget: largest departure from one 8.9e-16
+   O2 heat made in a step over ticks present (2000 cells): at steps 2000, 4000, 6000: 1.060892179e-03 1.060892179e-03 1.060892179e-03; from the open world's strengths 1.018593e-03 (ratio 1.0415)
+   O3 step 2000: omega-dot/alpha over the set's cells: least 1.060333327e-03, most 1.060333327e-03 (spread 6.4e-12 of itself); far cell 1.060333327e-03, two cells from matter 1.060333327e-03, on matter 1.060333327e-03
+   O3 step 4000: omega-dot/alpha over the set's cells: least 1.060333327e-03, most 1.060333327e-03 (spread 1.7e-10 of itself); far cell 1.060333327e-03, two cells from matter 1.060333327e-03, on matter 1.060333327e-03
+   O3 step 6000: omega-dot/alpha over the set's cells: least 1.060333327e-03, most 1.060333328e-03 (spread 6.8e-10 of itself); far cell 1.060333327e-03, two cells from matter 1.060333327e-03, on matter 1.060333327e-03
+   O4 ruler's rate by the cell's own clock, 2 omega-dot/alpha: 2.120667e-03; twice the rate of O2: 2.121784e-03
+   O5 time on the far cell's own clock, all steps: 679.4; ln 2 / Gamma = 653.7 (ratio 1.0393); free share left there at step 6000: 8.805e-04

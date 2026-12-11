@@ -1,0 +1,69 @@
+n  det  9-n  (+,0,-)  roots  classes(SNF)
+0 1 9 (0, 0, 0) 0 []
+1 2 8 (1, 0, 0) 2 [2]
+2 4 7 (2, 0, 0) 4 [2, 2]
+3 6 6 (3, 0, 0) 8 [6]
+4 5 5 (4, 0, 0) 20 [5]
+5 4 4 (5, 0, 0) 40 [4]
+6 3 3 (6, 0, 0) 72 [3]
+7 2 2 (7, 0, 0) 126 [2]
+8 1 1 (8, 0, 0) 240 []
+9 0 0 (8, 1, 0) None None
+10 -1 -1 (9, 0, 1) None []
+11 -2 -2 (10, 0, 1) None [2]
+12 -3 -3 (11, 0, 1) None [3]
+13 -4 -4 (12, 0, 1) None [4]
+14 -5 -5 (13, 0, 1) None [5]
+15 -6 -6 (14, 0, 1) None [6]
+16 -7 -7 (15, 0, 1) None [7]
+17 -8 -8 (16, 0, 1) None [8]
+18 -9 -9 (17, 0, 1) None [9]
+roots equal the tower's slab sums for n=1..8: [2, 4, 8, 20, 40, 72, 126, 240]
+n=9 table has nought direction: 1
+
+textbook other definition:
+0 [] det 1 K.K = 9 disc []
+1 [[8]] det 8 K.K = 8 disc [8]
+2 [[8, 3], [3, 2]] det 7 K.K = 7 disc [7]
+3 [[8, 3, 3], [3, 2, 1], [3, 1, 2]] det 6 K.K = 6 disc [6]
+textbook simple roots reproduce det 9-n for n=3..18 (and are K-perp)
+
+mirror pairs: n and 18-n
+0 18 1 -9 plain opposite: False | textbook n-side: 1 opposite: False
+1 17 2 -8 plain opposite: False | textbook n-side: 8 opposite: True
+2 16 4 -7 plain opposite: False | textbook n-side: 7 opposite: True
+3 15 6 -6 plain opposite: True | textbook n-side: 6 opposite: True
+4 14 5 -5 plain opposite: True | textbook n-side: 5 opposite: True
+5 13 4 -4 plain opposite: True | textbook n-side: 4 opposite: True
+6 12 3 -3 plain opposite: True | textbook n-side: 3 opposite: True
+7 11 2 -2 plain opposite: True | textbook n-side: 2 opposite: True
+8 10 1 -1 plain opposite: True | textbook n-side: 1 opposite: True
+9 9 0 0 plain opposite: True | textbook n-side: 0 opposite: True
+
+the piece beside the web: E_(10+m) = web + piece
+m 1 gram diag [2] det 2 classes [2] norm-2 vectors 2 diagram A1 | storey 7 forms negatives: True
+   gram of piece, full: [[2]]
+m 2 gram diag [2, 2] det 3 classes [3] norm-2 vectors 6 diagram A2 | storey 6 forms negatives: True
+   gram of piece, full: [[2, -1], [-1, 2]]
+m 3 gram diag [2, 2, 2] det 4 classes [4] norm-2 vectors 12 diagram A3 | storey 5 forms negatives: True
+   gram of piece, full: [[2, -1, 0], [-1, 2, -1], [0, -1, 2]]
+m 4 gram diag [2, 2, 2, 2] det 5 classes [5] norm-2 vectors 20 diagram A4 | storey 4 forms negatives: True
+m 5 gram diag [2, 2, 2, 2, 2] det 6 classes [6] norm-2 vectors 30 diagram A5 | storey 3 forms negatives: True
+m 6 gram diag [2, 2, 2, 2, 2, 2] det 7 classes [7] norm-2 vectors 42 diagram A6 | storey 2 forms negatives: None
+m 7 gram diag [2, 2, 2, 2, 2, 2, 2] det 8 classes [8] norm-2 vectors 56 diagram A7 | storey 1 forms negatives: False
+m 8 gram diag [2, 2, 2, 2, 2, 2, 2, 2] det 9 classes [9] norm-2 vectors 72 diagram A8 | storey 0 forms negatives: None
+
+the complement of storey n inside E8 (the roots of E8 at right angles to nodes 1..n)
+1 roots 126 rank 7 det 2 BRANCHED name: branched, rank 7
+2 roots 60 rank 6 det 4 BRANCHED name: branched, rank 6
+3 roots 30 rank 5 det 6 chain name: A5
+4 roots 20 rank 4 det 5 chain name: A4
+5 roots 12 rank 3 det 4 chain name: A3
+6 roots 6 rank 2 det 3 chain name: A2
+7 roots 2 rank 1 det 2 chain name: A1
+
+textbook storeys 1,2 against the pieces A7, A6 (discriminant forms)
+1 textbook [8] piece A7 [8] forms negatives: True
+2 textbook [7] piece A6 [7] forms negatives: True
+1 plain classes [2] vs piece [8]
+2 plain classes [2, 2] vs piece [7]

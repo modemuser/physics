@@ -1,0 +1,15 @@
+=== 1. SYMPY CONFORMAL CHART (x_*, t) ===
+  Optical refractive index n(u) = psi^2/N = -(u + 1)**3/(u - 1)
+  Series n(u)    = 1 + 4*u + 7*u**2 + 8*u**3 + 8*u**4 + O(u**5)
+  Series ln n(u) = 4*u - u**2 + 4*u**3/3 - u**4/2 + O(u**5)
+  1+1D Dirac conformal rescaling (N^(1/2) psi) residual = 0
+  3D optical Ricci R_xx on axis (x=r, y=z=0) = -4*M/r**3 + 2*M**2/r**4 + O(M**3)
+  3D optical Ricci R_yy on axis (x=r, y=z=0) = 2*M/r**3 - 4*M**2/r**4 + O(M**3)
+  3D optical Ricci scalar R_opt              = -6*M**2/r**4 + 24*M**3/r**5 + O(M**4)
+
+=== 2. 1D UNIFORM WALK ON CHART (x_*, t) ===
+  Light (m=0)    : c_star = 1.00000000, (dx/dt)/(N/psi^2) = 0.999981
+  Mass m const   : dj=+4.0756e-08, dx=+3.1158e-01, v^2=1.034e-18 (pred=0)
+  Mass m * N(x_*): dj=-6.68, dx=-1.23, x_end=153.907, v^2=0.000516 vs pred (1-(N/N0)^2)=0.000513
+
+Elapsed: 2.85s

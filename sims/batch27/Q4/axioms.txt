@@ -1,0 +1,1 @@
+'Physics.Attach.Batch27.TheReadersRings.the_readers_rings' depends on axioms: [propext, Classical.choice, Quot.sound]

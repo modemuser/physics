@@ -1,0 +1,57 @@
+\section{The up-type mass table is antisymmetric}\label{up-type}
+
+We now turn to the up-type quarks. A quark doublet and a right-handed up quark both sit on one place. A quark doublet at place $i$ joins a right-handed up quark at place $j$ only for $j \ne i$, through the opposite of the neutral lepton-doublet root on $\{i, j\}$, the neutrino of the third generation, and never at one place. With amounts $a, b, c$ on the three such roots among places 1, 2, 3 the up-type table $M_u$, whose entry $(i, j)$ joins the quark doublet at place $i$ to the right-handed up quark at place $j$, is
+
+\[M_u = \begin{pmatrix} 0 & -c & b \\ c & 0 & a \\ -b & -a & 0\end{pmatrix}, \qquad \det\!\big(x - M_uM_u^{T}\big) = x\,(x - a^2 - b^2 - c^2)^2 .\]
+
+It is antisymmetric, so the up-type masses are $(r, r, 0)$ with $r^2 = a^2 + b^2 + c^2$: two equal and one zero, and the state without a mass has the shares $a^2 : b^2 : c^2$. The sign rule of the bracket that makes the table antisymmetric is a theorem in Lean; the joins, the table at every order and the masses are computed exactly.
+
+Measured up-type quarks are one heavy and two light. This form is not that, and it is rigid: no term of a generation with itself arises from amounts on roots, at any order. We state it as a failure of the form as it stands, not as a result to be fitted.
+
+\paragraph{The join}
+For two roots $a, b$ the bracket of their root vectors carries a sign $\varepsilon(a, b)$, bimultiplicative, with
+
+\[\varepsilon(a, b)\,\varepsilon(b, a) = (-1)^{\langle a, b\rangle}\]
+
+and the cocycle identity; for the ten roots $Q_p$, $u^c_q$ of one colour block, $\langle Q_p, u^c_q\rangle = -1$ for $p \ne q$ and $-(Q_p + u^c_q)$ is a root, so every pair of different places is joined; the table of signs $M_{pq} = \varepsilon(Q_p, u^c_q)$ has $M_{pq}M_{qr}M_{rp} = -M_{pr}M_{rq}M_{qp}$ on all ten triples of places and is antisymmetric after one change of sign of the $u^c$. These are theorems in Lean \mk{CRY-1182}. The Lean file has the signs, not the algebra: that $M_{pq}$ is the table of the bracket is computed \mk{CRY-1182, CRY-1626}.
+
+Computed exactly, in the tick's own labels \mk{CRY-1626}:
+
+\begin{itemize}
+\item there is no join of the two tens at one place: of 60 and 60 joins none is diagonal (predicted, held);
+\item for $i, j$ among 1, 2, 3 the joining root is the opposite of the neutral lepton-doublet root on $\{i, j\}$, that is of the neutrino of the third of the three generations: colourless, charge nought, day sum $-3$, counts $(15, 15)$; the same root for $Q_iu^c_j$ and $Q_ju^c_i$ and for all colours (predicted, held). The charged leptons and the down type use a neutral root on a pair; the up type uses its opposite;
+\item the table is antisymmetric, not symmetric (the prediction of a symmetric table failed): with the bracket's sign on all 13440 ordered closed triples the cycle invariant is $-1$, the same in 16 choices of the sign convention.
+\end{itemize}
+The state without a mass has the shares $a^2 : b^2 : c^2$ on the three generations \mk{CRY-1626}. Over a day the meetings of the up-type joins have the histogram $(8, 18, 4)$ of the section on a mass as a join, on all 225 pairs \mk{CRY-1666}.
+
+\paragraph{At every order}
+The joining root on $\{4, X\}$ of the section on five minus two gives the up type nothing at first order. A chain exists as roots: $Q_k$, the mover from $k$ to 4, the root on $\{4, X\}$, the mover from $X$ to $k$, $u^c_k$. Its two orders cancel exactly, so the term of a generation with itself is nought, and off the diagonal the chain's term is again antisymmetric. The whole up-type sector of one colour, with the movers and the left-over states, is one $10\times10$ table, antisymmetric up to signs of rows and columns: amounts on roots give no term of $Q_k$ with $u^c_k$ at any order. Over all 1023 sets of pairs of places that carry an amount, the rank of the up-type table on three generations is 0 or 2, never 3 (computed exactly) \mk{CRY-1626}.
+
+With amounts on all ten neutral roots the same holds over five places: the up type is $(s_1, s_1, s_2, s_2, 0)$, and the down type and the leptons are its complement, $m_u^2 + m_d^2 = S$ (the section on the Higgs and the neutrinos) \mk{CRY-1629}.
+
+Three small facts say why no number of a root repairs this (computed exactly \mk{CRY-1730}): $\det(D M D') = 0$ for diagonal $D$, $D'$, so a factor of the left state times a factor of the right state never lifts the zero; phases of that product form change no mass; and $\det(M + \varepsilon S) = \varepsilon\, v^T S v$ for $S$ symmetric, $v = (-a, b, c)$. The zero is lifted by an added symmetric term that does not vanish on the state without mass, and by nothing else at first order. The null vector and $U U^T = r^2 - v v^T$ are in Lean on the table as typed \mk{CRY-1707}.
+
+These small facts are now theorems in Lean over any commutative ring: the antisymmetric table $M(a,b,c)$ has $\det M = 0$, null vector $v = (-a, b, c)$, $M M^T = (a^2 + b^2 + c^2)\,1 - v v^T$, $\det(D M D') = 0$ for all diagonal $D$, $D'$, and $\det(M + \varepsilon S) = \varepsilon\, v^T S v + \varepsilon^3 \det S$ for symmetric $S$, so an added antisymmetric term never lifts the zero \mk{CRY-1847}. The table is tied to the bracket of E8: the five-by-five up-type table is the bracket on the project's roots, its entries $\epsilon(Q_p, u^c_q)$ times the sign of the joining root times the amount on it, equal entry by entry to the typed table, and its three-by-three part has determinant 0 under any diagonal factors; the Jacobi identity of the sign function holds on root triples (Lean) \mk{CRY-1848}. What is not shown is that the typed roots are the kinds $Q$ and $u^c$ at the five places \mk{CRY-1848}.
+
+An amount along the day vector cannot lift the zero. The product $\langle r, b\rangle$ of a root with the day vector is one number for each kind at all five places ($Q$ 1, $u^c$ $-4$, $e^c$ 6, $d^c$ 2, lepton doublet $-3$, neutral doublet root 3, movers 0): minus the day sum, six times the hypercharge. So it multiplies the whole table by one factor, $1 + 3y + \tfrac92 y^2 + \dots$, adds only antisymmetric multiples of $M$, and the determinant stays 0 at every order (computed exactly). The prediction that the product varies from place to place failed. A Cartan direction that tells the places apart is not tried \mk{CRY-1861}.
+
+One lead goes the other way. The ring of five as a complex number $Z_m = \sum_j e^{2\pi i m j/5} f_j$ is a clock: for a single-place state $Z = 30\, e^{i(36 - 72k)^\circ}$. The table $\mathrm{Re}(Z \bar Z)$ has rank 2 per character, so a third mass is 0; summed over both characters it has rank 3 and always lifts the zero, since $v^T S_{\rm sum} v = 2250\, r^2 - 450(-a + b + c)^2 \ge 900\, r^2$ (computed exactly, tick's labels). The join-root table has three different nonzero masses with no amount put in, $13500\,(2, \sqrt{19} - 1, \sqrt{19} + 1)$. That a mass is $\mathrm{Re}(Z\bar Z)$ is not shown; the amounts are free and nothing picks a character. A lead, not a result \mk{CRY-1747}.
+
+\paragraph{The reading}
+The structure is the support of the table (never on the diagonal), its antisymmetry and the masses $(r, r, 0)$. As a reading, the up-type masses of three generations hang on amounts on three neutral roots, the opposites of the three neutrinos, one for each generation; the mixing against a diagonal down-type table would be set by those amounts alone, through the shares $a^2 : b^2 : c^2$ \mk{CRY-1626}. An odd antisymmetric table has a zero only if the doublet and the singlet are distinct fields; everything here takes them so \mk{CRY-1182, CRY-1626}.
+
+\paragraph{What is in print}
+That the up-type term is forbidden on the diagonal is in print. In the F-theory models at a point of E8 the term of two tens with a five needs weights $t_i$ and $t_j$ with $i \ne j$, so without a monodromy that identifies two weights only off-diagonal terms arise; Heckman, Tavanfar and Vafa state that tens on distinct curves give at least two massive generations, and Dudas and Palti that a trivial monodromy gives off-diagonal terms only. The mechanism is theirs. What we did not find in those papers is the exact shape: that the table is antisymmetric, with two equal masses and a zero. Their 'at least two massive generations' is here made exact.
+
+\paragraph{What is open}
+\begin{itemize}
+\item What tells a quark doublet from a right-handed up quark at one place. Both sit on the same place; one meets one of the five $\chi$ and the other four. An amount along the hypercharge direction, which is not on a root, is the one candidate found: as an exploration it lifts the zero with the coefficient $5/6 = Y(Q) - Y(u^c)$, but only through other amounts and the movers, not directly \mk{CRY-1626, CRY-1629}.
+\item The movers tie $Q_k$ to the opposite roots at an order larger than any up-type term; this is not resolved \mk{CRY-1626}.
+\item A term of a generation with itself needs two places identified: the next section.
+\item Not in Lean beyond the signs.
+\end{itemize}
+
+\paragraph{What is shown, and what is not}
+Proved in Lean: the sign of the bracket is bimultiplicative with $\varepsilon(a, b)\,\varepsilon(b, a) = (-1)^{\langle a, b\rangle}$, which makes the table of a join antisymmetric \mk{L CRY-1182}. Computed exactly: that a quark doublet at place $i$ joins a right-handed up quark at place $j$ only through the opposite of the third generation's neutral lepton-doublet root, and that the whole up-type table, with the movers and the left-over states, is antisymmetric, so that the masses are $(r, r, 0)$ \mk{C CRY-1626}. A reading: that the up-type masses of three generations hang on amounts on three neutral roots; as it stands the form gives two equal masses and one zero, against one heavy and two light \mk{R CRY-1626}.
+
+What stays open: what tells a quark doublet from a right-handed up quark at one place, since one meets one of the five $\chi$ and the other four (blank 73); and a term of a generation with itself, which needs two places identified, the next section.

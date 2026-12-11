@@ -1,0 +1,5 @@
+'Physics.Attach.Batch28.OneSlot.neutralL_card_and_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.OneSlot.neutralL_pair_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.OneSlot.neutralL_yukawa_iff_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.OneSlot.neutralL_inner_and_mover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch28.OneSlot.neutralL_petersen_three' depends on axioms: [propext, Classical.choice, Quot.sound]

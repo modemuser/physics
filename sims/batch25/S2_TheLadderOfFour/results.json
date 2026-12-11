@@ -1,0 +1,14 @@
+{
+  "orbit_counts": {
+    "4": 180,
+    "2": 20,
+    "1": 40
+  },
+  "four_orbit_split": {
+    "ladder_fwd": 64,
+    "ladder_rev": 64,
+    "other_4": 52
+  },
+  "ladder_256_ok": 256,
+  "other4_256_ladder": 0
+}

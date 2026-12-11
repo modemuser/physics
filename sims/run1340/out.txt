@@ -1,0 +1,397 @@
+{
+ "n2_STRICT_total_rules": 4,
+ "n2_STRICT|ordered in, ordered out": {
+  "legal_rules": 4,
+  "handed": 2,
+  "handed_graph_iso_anyway": 0,
+  "handed_graph_iso_examples": [],
+  "unhanded_not_iso": 0
+ },
+ "n2_STRICT|unordered in, ordered out": {
+  "legal_rules": 1,
+  "handed": 0,
+  "handed_graph_iso_anyway": 0,
+  "handed_graph_iso_examples": [],
+  "unhanded_not_iso": 0
+ },
+ "n2_STRICT|ordered in, unordered out": {
+  "legal_rules": 2,
+  "handed": 2,
+  "handed_graph_iso_anyway": 0,
+  "handed_graph_iso_examples": [],
+  "unhanded_not_iso": 0
+ },
+ "n2_STRICT|unordered in, unordered out": {
+  "legal_rules": 1,
+  "handed": 0,
+  "handed_graph_iso_anyway": 0,
+  "handed_graph_iso_examples": [],
+  "unhanded_not_iso": 0
+ },
+ "n2_NOSKIP_total_rules": 24,
+ "n2_NOSKIP|ordered in, ordered out": {
+  "legal_rules": 24,
+  "handed": 18,
+  "handed_graph_iso_anyway": 0,
+  "handed_graph_iso_examples": [],
+  "unhanded_not_iso": 0
+ },
+ "n2_NOSKIP|unordered in, ordered out": {
+  "legal_rules": 9,
+  "handed": 6,
+  "handed_graph_iso_anyway": 0,
+  "handed_graph_iso_examples": [],
+  "unhanded_not_iso": 0
+ },
+ "n2_NOSKIP|ordered in, unordered out": {
+  "legal_rules": 4,
+  "handed": 2,
+  "handed_graph_iso_anyway": 0,
+  "handed_graph_iso_examples": [],
+  "unhanded_not_iso": 0
+ },
+ "n2_NOSKIP|unordered in, unordered out": {
+  "legal_rules": 3,
+  "handed": 0,
+  "handed_graph_iso_anyway": 0,
+  "handed_graph_iso_examples": [],
+  "unhanded_not_iso": 0
+ },
+ "n2_ALL_total_rules": 80,
+ "n2_ALL|ordered in, ordered out": {
+  "legal_rules": 80,
+  "handed": 70,
+  "handed_graph_iso_anyway": 0,
+  "handed_graph_iso_examples": [],
+  "unhanded_not_iso": 0
+ },
+ "n2_ALL|unordered in, ordered out": {
+  "legal_rules": 9,
+  "handed": 6,
+  "handed_graph_iso_anyway": 0,
+  "handed_graph_iso_examples": [],
+  "unhanded_not_iso": 0
+ },
+ "n2_ALL|ordered in, unordered out": {
+  "legal_rules": 8,
+  "handed": 6,
+  "handed_graph_iso_anyway": 0,
+  "handed_graph_iso_examples": [],
+  "unhanded_not_iso": 0
+ },
+ "n2_ALL|unordered in, unordered out": {
+  "legal_rules": 3,
+  "handed": 0,
+  "handed_graph_iso_anyway": 0,
+  "handed_graph_iso_examples": [],
+  "unhanded_not_iso": 0
+ },
+ "n2_STRICT_rings": {
+  "achiral | all straight": 1,
+  "achiral | both senses": 1,
+  "handed | negative only (+ straight)": 1,
+  "handed | positive only (+ straight)": 1
+ },
+ "n2_STRICT_rings_examples": {
+  "handed | positive only (+ straight)": [
+   "(('F', ('O', 0)), ('F', ('O', 1)))",
+   {
+    "pos": 7,
+    "neg": 0,
+    "zero": 1,
+    "total": 8
+   }
+  ],
+  "achiral | both senses": [
+   "(('F', ('O', 0)), (('O', 1), 'F'))",
+   {
+    "pos": 4,
+    "neg": 4,
+    "zero": 0,
+    "total": 8
+   }
+  ],
+  "achiral | all straight": [
+   "(('F', ('O', 1)), (('O', 0), 'F'))",
+   {
+    "pos": 0,
+    "neg": 0,
+    "zero": 8,
+    "total": 8
+   }
+  ],
+  "handed | negative only (+ straight)": [
+   "((('O', 0), 'F'), (('O', 1), 'F'))",
+   {
+    "pos": 0,
+    "neg": 7,
+    "zero": 1,
+    "total": 8
+   }
+  ]
+ },
+ "n2_NOSKIP_rings": {
+  "achiral | all straight": 2,
+  "achiral | both senses": 4,
+  "handed | all straight": 2,
+  "handed | both senses": 8,
+  "handed | negative only (+ straight)": 4,
+  "handed | positive only (+ straight)": 4
+ },
+ "n2_NOSKIP_rings_examples": {
+  "handed | positive only (+ straight)": [
+   "(('F', ('O', 0)), ('F', ('O', 1)))",
+   {
+    "pos": 7,
+    "neg": 0,
+    "zero": 1,
+    "total": 8
+   }
+  ],
+  "achiral | both senses": [
+   "(('F', ('O', 0)), (('O', 1), 'F'))",
+   {
+    "pos": 4,
+    "neg": 4,
+    "zero": 0,
+    "total": 8
+   }
+  ],
+  "handed | both senses": [
+   "(('F', ('O', 0)), (('O', 1), ('O', 0)))",
+   {
+    "pos": 4,
+    "neg": 4,
+    "zero": 0,
+    "total": 8
+   }
+  ],
+  "achiral | all straight": [
+   "(('F', ('O', 1)), (('O', 0), 'F'))",
+   {
+    "pos": 0,
+    "neg": 0,
+    "zero": 8,
+    "total": 8
+   }
+  ],
+  "handed | all straight": [
+   "(('F', ('O', 1)), (('O', 0), ('O', 1)))",
+   {
+    "pos": 0,
+    "neg": 0,
+    "zero": 8,
+    "total": 8
+   }
+  ],
+  "handed | negative only (+ straight)": [
+   "((('O', 0), 'F'), (('O', 1), 'F'))",
+   {
+    "pos": 0,
+    "neg": 7,
+    "zero": 1,
+    "total": 8
+   }
+  ]
+ },
+ "n2_ALL_rings": {
+  "achiral | all straight": 4,
+  "achiral | both senses": 6,
+  "handed | all straight": 12,
+  "handed | both senses": 26,
+  "handed | negative only (+ straight)": 16,
+  "handed | positive only (+ straight)": 16
+ },
+ "n2_ALL_rings_examples": {
+  "handed | positive only (+ straight)": [
+   "(('F', ('O', 0)), ('F', ('O', 1)))",
+   {
+    "pos": 7,
+    "neg": 0,
+    "zero": 1,
+    "total": 8
+   }
+  ],
+  "achiral | both senses": [
+   "(('F', ('O', 0)), (('O', 1), 'F'))",
+   {
+    "pos": 4,
+    "neg": 4,
+    "zero": 0,
+    "total": 8
+   }
+  ],
+  "handed | both senses": [
+   "(('F', ('O', 0)), (('O', 1), ('I', 0)))",
+   {
+    "pos": 4,
+    "neg": 4,
+    "zero": 0,
+    "total": 8
+   }
+  ],
+  "achiral | all straight": [
+   "(('F', ('O', 1)), (('O', 0), 'F'))",
+   {
+    "pos": 0,
+    "neg": 0,
+    "zero": 8,
+    "total": 8
+   }
+  ],
+  "handed | all straight": [
+   "(('F', ('O', 1)), (('O', 0), ('I', 0)))",
+   {
+    "pos": 0,
+    "neg": 0,
+    "zero": 8,
+    "total": 8
+   }
+  ],
+  "handed | negative only (+ straight)": [
+   "((('O', 0), 'F'), (('O', 1), 'F'))",
+   {
+    "pos": 0,
+    "neg": 7,
+    "zero": 1,
+    "total": 8
+   }
+  ]
+ },
+ "n2_ALL_triangles": {
+  "rules_with_triangles": 50,
+  "by": {
+   "achiral|src sense none": 4,
+   "handed|src sense none": 30,
+   "handed|src sense one": 16
+  },
+  "rules_where_source_and_sink_sense_disagree": 8
+ },
+ "n3_STRICT|ordered in, ordered out": {
+  "legal_rules": 27,
+  "handed_any_odd_pair": 18,
+  "handed_aligned": 20
+ },
+ "n3_STRICT|unordered in, ordered out": {
+  "legal_rules": 1,
+  "handed_any_odd_pair": 0,
+  "handed_aligned": 0
+ },
+ "n3_STRICT|ordered in, unordered out": {
+  "legal_rules": 3,
+  "handed_any_odd_pair": 0,
+  "handed_aligned": 0
+ },
+ "n3_STRICT|unordered in, unordered out": {
+  "legal_rules": 1,
+  "handed_any_odd_pair": 0,
+  "handed_aligned": 0
+ },
+ "n3_STRICT_shifts|ordered in, ordered out": {
+  "legal": 729,
+  "handed_planar_labels_only_any_odd_pair": 540,
+  "handed_planar_aligned": 654,
+  "handed_with_space_mirror_aligned": 704,
+  "handed_under_both": 636,
+  "shifts_all_zero_legal_and_unhanded": 7
+ },
+ "n3_STRICT_shifts|unordered in, ordered out": {
+  "legal": 27,
+  "handed_planar_labels_only_any_odd_pair": 6,
+  "handed_planar_aligned": 6,
+  "handed_with_space_mirror_aligned": 20,
+  "handed_under_both": 0,
+  "shifts_all_zero_legal_and_unhanded": 1
+ },
+ "n3_STRICT_shifts|ordered in, unordered out": {
+  "legal": 9,
+  "handed_planar_labels_only_any_odd_pair": 0,
+  "handed_planar_aligned": 0,
+  "handed_with_space_mirror_aligned": 6,
+  "handed_under_both": 0,
+  "shifts_all_zero_legal_and_unhanded": 3
+ },
+ "n3_graph_check": {
+  "disagreements_any_odd_pair": 0,
+  "disagreements_aligned": 0,
+  "rules": 27
+ },
+ "n3_STRICT_rings": {
+  "achiral | all straight": 1,
+  "achiral | both senses": 6,
+  "handed | both senses": 6,
+  "handed | negative only": 1,
+  "handed | negative only (+ straight)": 6,
+  "handed | positive only": 1,
+  "handed | positive only (+ straight)": 6
+ },
+ "n3_STRICT_rings_examples": {
+  "achiral | both senses": [
+   "(('F', 'F', ('O', 0)), ('F', 'F', ('O', 1)), ('F', 'F', ('O', 2)))",
+   {
+    "pos": 10,
+    "neg": 10,
+    "zero": 7,
+    "total": 27
+   }
+  ],
+  "handed | both senses": [
+   "(('F', 'F', ('O', 0)), ('F', 'F', ('O', 1)), ('F', ('O', 2), 'F'))",
+   {
+    "pos": 7,
+    "neg": 20,
+    "zero": 0,
+    "total": 27
+   }
+  ],
+  "handed | negative only (+ straight)": [
+   "(('F', 'F', ('O', 0)), ('F', 'F', ('O', 2)), ('F', ('O', 1), 'F'))",
+   {
+    "pos": 0,
+    "neg": 19,
+    "zero": 8,
+    "total": 27
+   }
+  ],
+  "handed | negative only": [
+   "(('F', 'F', ('O', 0)), ('F', ('O', 2), 'F'), (('O', 1), 'F', 'F'))",
+   {
+    "pos": 0,
+    "neg": 27,
+    "zero": 0,
+    "total": 27
+   }
+  ],
+  "handed | positive only (+ straight)": [
+   "(('F', 'F', ('O', 1)), ('F', 'F', ('O', 2)), ('F', ('O', 0), 'F'))",
+   {
+    "pos": 26,
+    "neg": 0,
+    "zero": 1,
+    "total": 27
+   }
+  ],
+  "handed | positive only": [
+   "(('F', 'F', ('O', 1)), ('F', ('O', 0), 'F'), (('O', 2), 'F', 'F'))",
+   {
+    "pos": 27,
+    "neg": 0,
+    "zero": 0,
+    "total": 27
+   }
+  ],
+  "achiral | all straight": [
+   "(('F', 'F', ('O', 2)), ('F', ('O', 1), 'F'), (('O', 0), 'F', 'F'))",
+   {
+    "pos": 0,
+    "neg": 0,
+    "zero": 27,
+    "total": 27
+   }
+  ]
+ },
+ "unlabelled_graph_not_iso_to_mirror": {
+  "checked": 107,
+  "not_iso": 0
+ }
+}

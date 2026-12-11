@@ -1,0 +1,3476 @@
+[
+ {
+  "id": "H-001",
+  "name": "Kochen-Specker sets on E8's 120 lines",
+  "tier": 1,
+  "source": "Waegell, Aravind, \"Parity proofs of the Kochen-Specker theorem based on the Lie algebra E8\", arXiv:1502.04350, J. Phys. A 48 (2015) 225301; Waegell, Aravind, Megill, Pavicic, \"Parity proofs of the Bell-Kochen-Specker theorem based on the 600-cell\", arXiv:1010.4353, Found. Phys. 41, 883 (2011).",
+  "statement": "The 240 roots of E8 give 120 rays in real dimension 8. The Kochen-Specker diagram has 2025 bases (each a set of 8 mutually orthogonal rays).",
+  "test": "Enumerate the 240 roots, build the orthogonal 8-sets (expect 2025), run SAT for a {0,1} colouring with exactly one 1 per basis (expect UNSAT), check the 9-basis, 34-ray core as a parity argument.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "waegell2015",
+   "waegell2011"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-635",
+   "CRY-627"
+  ],
+  "runs": [
+   1665
+  ],
+  "note": "The statement is the 120 rays, the 2025 orthogonal bases and their uncolourability: all reached on E8's own lines (CRY-635 computed: 2025 frames, each line in 135, no 0/1 colouring, a 9-frame 36-line parity set; CRY-627 Lean: an 11-frame 39-line parity proof). It was undecided over whether the framework carries such a table, which is a question about the framework, not about reaching the statement. Written on it: the literature's smallest core (9 bases, 34 rays) is not reproduced."
+ },
+ {
+  "id": "H-002",
+  "name": "Distler-Garibaldi: no theory of everything inside E8",
+  "tier": 1,
+  "source": "J. Distler, S. Garibaldi, \"There is no 'Theory of Everything' inside E8\", Commun. Math. Phys. 298 (2010) 419-436, arXiv:0905.2658 [math.RT], DOI 10.1007/s00220-010-1006-y (v1 May 2009, v3 Oct 2009; v3 adds a section answering Lisi). Merged from N1 item 1, N2 part 1a, N4 B9 and B3.",
+  "statement": "No ToE subgroup exists in the complex E8 nor in any real form of E8 (Theorem 1.3); still true with ToE2 weakened to ToE2' (Theorem 10.1). Even one generation fails: no candidate gives a chiral theory.",
+  "test": "(a) state in Lean or by hand that the framework's Lorentz part is not a subgroup of E8, so ToE1 has no content for it; the theorem is then not applicable, and that is a claim to prove, not assume (what the framework calls \"the Lorentz group\" must be written down first). Escaped (2 Dec, CRY-832): the theorem's first hypothesis is not met (the Lorentz group acts on the four null links, a (3,1) lattice orthogonal to E8, on which E8's Weyl group acts trivially; signature in Lean, CRY-130). What the theorem expresses (mirror families) is met by the framework's definition of a chi as a root with its opposite: one walker a pair, the opposite root its antiparticle (the walk's one conjugation takes left on e to right on -e). Written on it: that definition; first-quantised counts.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "distler2009"
+  ],
+  "state": "escaped",
+  "records": [
+   "CRY-633",
+   "CRY-641",
+   "CRY-643",
+   "CRY-683",
+   "CRY-684",
+   "CRY-832",
+   "CRY-838"
+  ],
+  "runs": [
+   1663,
+   1668,
+   1702,
+   1703
+  ]
+ },
+ {
+  "id": "H-003",
+  "name": "The mirror sixteens: 16 and 16-bar in E8 > D5 x A3",
+  "tier": 1,
+  "source": "not found on a page; memory (N1 item 19, N2 part 1a, N4 B3). Cited as the standard table of branchings: Slansky, Phys. Rep. 79, 1 (1981) (refs slansky1981, listing); that its E8 > SO(10) x SU(4) table has the 16 and 16-bar as stated was not checked. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "248 = (45,1) + (1,15) + (10,6) + (16,4) + (16-bar,4-bar) for so(10) x su(4); check 45 + 15 + 60 + 64 + 64 = 248. The \"four copies of 16\" come with four copies of 16-bar. 248 is real, so a chiral spectrum needs an extra choice (the Distler-Garibaldi anti-generation issue in a different embedding).",
+  "test": "Compute the decomposition of the 248 under D5 x A3 from the E8 roots and verify 45 + 15 + 60 + 64 + 64; check that the four 16 are paired with four 16-bar in the same 248, and decide what the walk assigns to the 16-bar (particle-antiparticle conjugates, which is fine, or separate mirror fermions, which is a problem). Escaped (2 Dec, CRY-832): the 16-bar are the antiparticles: one walker for each pair {e, -e}; a set with one of each pair that the gauge group maps to itself is the (16,4) or its opposite (two orbits of 64, CRY-633); a mass must then hop along a (10,6) root. Written on it: the chi as a root with its opposite; the root-level statements are in Lean (CRY-838).",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "slansky1981"
+  ],
+  "state": "escaped",
+  "records": [
+   "CRY-633",
+   "CRY-641",
+   "CRY-644",
+   "CRY-683",
+   "CRY-684",
+   "CRY-832",
+   "CRY-838"
+  ],
+  "runs": [
+   1663,
+   1668,
+   1670,
+   1702,
+   1703
+  ]
+ },
+ {
+  "id": "H-004",
+  "name": "Nielsen-Ninomiya, and the Weyl points of the BCC walk",
+  "tier": 1,
+  "source": "H. B. Nielsen, M. Ninomiya, Nucl. Phys. B185, 20 (1981) and B193, 173 (1981) (checked on Crossref, 10 Dec 2026; not opened). Merged with N1 items 2 and 9. Walk side: Bisio, D'Ariano, Perinotti (authors from memory in N1; named in N2), \"Quantum walks, Weyl equation and the Lorentz group\", arXiv:1707.08455.",
+  "statement": "Lattice systems cannot have net chirality: equal numbers of left- and right-handed fermions per charge. The Weyl walk on BCC reproduces the Weyl equation near four wave-vectors k0 = 0, k1 = (pi/2)(1,1,1), k2 = -(pi/2)(1,1,1), k3 = pi(1,0,0); k0 and k2 have one chirality, k1 and k3 the other: two left, two right massless particles from one walk.",
+  "test": "Find all zeros of cos w = 1 (the gap closing) over the BCC Brillouin zone for law S, law W and law D at m = 0; count them; compute the chirality (sign of det of the linearised map) at each; check sum of chiralities = 0 for each walk; compare with 4 (BCC Weyl) and 8 (naive cubic); compare with what the 4 + 4 links per place give.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "nielsen1981a",
+   "nielsen1981b",
+   "bisio2017"
+  ],
+  "state": "not_evaded",
+  "records": [
+   "CRY-636",
+   "CRY-2093"
+  ],
+  "runs": [
+   1662,
+   2243
+  ],
+  "note": "10 Dec (evening), run 2243 and its hostile read: stays not evaded. Per hand seven spin-1 triple points at zero quasi-energy and an exactly flat band at 0 (and pi) for every momentum; the mass meeting moves both whole to the particle's mass m. Meeting placements and the day sampled, not proven, to lift none cleanly; the covering map's relabelling does not apply (the seven are not copies)."
+ },
+ {
+  "id": "H-005",
+  "name": "Weinberg-Witten",
+  "tier": 1,
+  "source": "S. Weinberg and E. Witten, Phys. Lett. B 96, 59 (1980); F. Loebbert, Ann. Phys. 17, 803 (2008): both read in full, 1 Dec 2026 (notes/papers/fetched-papers-read-2026-12-01.md)",
+  "statement": "Theorem 1: a 3+1D QFT with a conserved Poincare-covariant 4-vector current J^mu (gauge-invariant if there is gauge freedom) has no massless particles with |helicity| > 1/2 charged under it. Theorem 2: with a nonzero, conserved, Poincare-covariant stress tensor T^{mu nu} (gauge-invariant), no massless particles with |helicity| > 1.",
+  "test": "Derive an emergent graviton from counts with a definite approximate stress tensor; estimate the deviation from covariance and from the equivalence principle (see H-013).",
+  "cost": "new structure (est.)",
+  "source_status": "checked",
+  "cites": [
+   "weinberg1980",
+   "loebbert2008"
+  ],
+  "state": "evaded",
+  "records": [
+   "CRY-646"
+  ],
+  "runs": []
+ },
+ {
+  "id": "H-006",
+  "name": "Coleman-Mandula (and Haag-Lopuszanski-Sohnius)",
+  "tier": 1,
+  "source": "S. Coleman, J. Mandula, Phys. Rev. 159, 1251 (1967); R. Haag, J. T. Lopuszanski, M. Sohnius, Nucl. Phys. B88, 257 (1975) (both checked on Crossref, 10 Dec 2026; not opened). Hypotheses read on the Wikipedia page.",
+  "statement": "Symmetries of the S-matrix combining spacetime and internal symmetries do so only trivially: the group is Poincare x internal, internal charges are Lorentz scalars.",
+  "test": "Show that in the continuum limit the E8 charges commute with the emergent boosts; test whether any lattice rotation mixes E8 labels with complement vectors.",
+  "cost": "a day (est.)",
+  "source_status": "checked",
+  "cites": [
+   "coleman1967",
+   "haag1975"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-831",
+   "CRY-832",
+   "CRY-836",
+   "CRY-856"
+  ],
+  "runs": [
+   1789
+  ],
+  "note": "Tested in part, both ways. For: every reflection of E8 fixes each null link and the boosts act on the complement only (CRY-832), so internal labels and space-time are apart, as the theorem requires. Against: the day on E10's lattice, (x, L, f) -> (x + L T, L, f + x.T + 15 L), is a light-front boost that mixes E8 coordinates with level and frame (CRY-831 computed, CRY-836 Lean). Whether that is a space-time symmetry acting on internal labels or a change of viewpoint (CRY-831's reading) is not decided, and the framework has no S-matrix. (10 Dec, hostile read and Questions and answers: dissolves at E12, not decided at E10; was escaped.)"
+ },
+ {
+  "id": "H-007",
+  "name": "BCC is the unique lattice for the two-mode walk",
+  "tier": 1,
+  "source": "Bisio, D'Ariano, Perinotti, Tosini, \"Weyl, Dirac and Maxwell Quantum Cellular Automata\", arXiv:1601.04842 (page); arXiv:1707.08455 (page); D'Ariano, Erba, Perinotti, \"Isotropic quantum walks on lattices and the Weyl equation\", arXiv:1708.00826 (abstract level, search).",
+  "statement": "For two modes per cell (s = 2) the only lattice which admits a nontrivial evolution is BCC (a footnote: this needs a stronger isotropy condition than the main text); in 2D the unique QCA on the square lattice. \"Locality, homogeneity and isotropy single out only one lattice, the body centered cubic one.\".",
+  "test": "Assert the published conditions and check that the framework's Grover and Weyl walks on BCC satisfy exactly these.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "bisio2015b",
+   "bisio2017",
+   "dariano2017"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-642"
+  ],
+  "runs": [
+   1669
+  ]
+ },
+ {
+  "id": "H-008",
+  "name": "Collins et al.: Lorentz violation fine-tuning",
+  "tier": 1,
+  "source": "J. Collins, A. Perez, D. Sudarsky, L. Urrutia, H. Vucetich, PRL 93, 191301 (2004), gr-qc/0403053. Merged from N2 part 1g and N3 item 2.",
+  "statement": "A Planck-scale Lorentz-violating cutoff on loop momenta, combined with known interactions, gives Lorentz violation at the percent level, about 20 orders above earlier estimates, unless bare parameters are finely tuned.",
+  "test": "Add an interaction (a Yukawa-type vertex or the count-marking vertex) between two walk species on the lattice and compute the one-loop shift of the relative maximum speeds; compare with the lattice spacing in Planck units.",
+  "cost": "minutes (free-theory version); a day (needs an interacting vertex, i.e. new structure)",
+  "source_status": "checked",
+  "cites": [
+   "collins2004"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-168",
+   "CRY-566",
+   "CRY-748",
+   "CRY-810"
+  ],
+  "runs": [],
+  "note": " (10 Dec: merged with the hostile read's entry for the same work: Collins-Perez-Sudarsky-Urrutia-Vucetich: Planck-scale Lorentz violation feeds dimension-four operators; its reading: undecided.)"
+ },
+ {
+  "id": "H-009",
+  "name": "Photon-speed bounds from gamma-ray bursts",
+  "tier": 1,
+  "source": "Vasileiou et al. (Fermi LAT/GBM), PRD 87, 122001 (2013), arXiv:1305.3463 (search snippet only; the PDF was binary).",
+  "statement": "For subluminal propagation, GRB 090510: E_QG,1 > 7.6 E_Planck (linear, 95% CL) and E_QG,2 > 1.3e11 GeV (quadratic), about 1e-8 E_Planck (my arithmetic in N1 and N2). Earlier: E_QG,1 > 1.2 E_Planck (Abdo 2009; N3 gives about 1 to 1.2 from memory).",
+  "test": "Write the framework's c(E) for the BCC walks as c = 1 + xi (E/E_P)^alpha and read xi and alpha; the linear coefficient of v(p) = dw/dp must vanish; compare with the bounds.",
+  "cost": "minutes once the lattice spacing is tied to a scale",
+  "source_status": "checked",
+  "cites": [
+   "vasileiou2013"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-634",
+   "CRY-603",
+   "CRY-636",
+   "CRY-820",
+   "CRY-748"
+  ],
+  "runs": [
+   1664
+  ],
+  "note": "Reached: no term linear in E (the full step's spectrum has no odd term, CRY-603, CRY-636) and both helicities alike. Missing: the quadratic bound. The transverse band's group speed is 1 - (1/2) Q(n) K^2 (CRY-820); against the quadratic limits of LHAASO 2024 and Vasileiou 2013 the spine's arithmetic (predictions-firm.md, no record) needs a cube side below about 1e-27 m in generic directions, and the spacing is not fixed (CRY-582: at least 1.14 Planck lengths)."
+ },
+ {
+  "id": "H-010",
+  "name": "Bell / CHSH, loophole-free tests, superdeterminism",
+  "tier": 1,
+  "source": "Hensen et al., Nature 526, 682 (2015), arXiv:1508.05949 (page): electron spins 1.3 km apart, 245 trials, S = 2.42 +- 0.20, p = 0.039, fidelity 0.92 +- 0.03, detection and locality loopholes closed. Giustina et al. and Shalm et al. (2015, photons): memory, not found by search. Hossenfelder, Palmer ...",
+  "statement": "CHSH for local variables with factorisable P(a,b|x,y,lambda) = P(a|x,lambda) P(b|y,lambda) and measurement independence P(lambda|x,y) = P(lambda): |S| <= 2; quantum 2 sqrt 2 (memory for the statement). Loopholes: detection, locality, freedom of choice, memory (memory).",
+  "test": "In the model, put in two settings chosen by processes that do not meet the source until the meeting; compute CHSH on machine-produced states.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "clauser1969",
+   "hensen2015",
+   "giustina2015",
+   "shalm2015",
+   "hossenfelder2020"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-650",
+   "CRY-666",
+   "CRY-724",
+   "CRY-735",
+   "CRY-740"
+  ],
+  "runs": [
+   1676,
+   1684,
+   1741,
+   1749,
+   1755
+  ],
+  "note": "Reached: S = 2 sqrt2 against the local bound 2, in Lean on the eight links (CRY-735, CRY-740), the pair's state selected by J_z = 0 and parity in a run (CRY-650). Missing: settings chosen by processes that do not meet the source, the loopholes and superdeterminism; the source state is put in."
+ },
+ {
+  "id": "H-011",
+  "name": "Tsirelson bound and information causality",
+  "tier": 1,
+  "source": "Pawlowski, Paterek, Kaszlikowski, Scarani, Winter, Zukowski, Nature 461, 1101 (2009), arXiv:0905.2292 (page).",
+  "statement": "Tsirelson bound 2 sqrt 2. Information causality: Bob's information gain about Alice's data from m classical bits is at most m bits (m = 0 is no-signalling); violated by all no-signalling theories with correlations beyond Tsirelson; quantum theory satisfies it.",
+  "test": "Same run as H-010; compute S for generic settings.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "tsirelson1980",
+   "pawlowski2009"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-740",
+   "CRY-735",
+   "CRY-650",
+   "CRY-642",
+   "CRY-724"
+  ],
+  "runs": [
+   1669,
+   1676,
+   1684,
+   1741,
+   1749,
+   1755
+  ],
+  "note": "Reached: Tsirelson's bound, as an upper bound for every symmetric involution on the links and saturated (CRY-740, Lean). Missing: information causality, not touched."
+ },
+ {
+  "id": "H-012",
+  "name": "Real versus complex quantum theory (Renou et al.), quaternionic tests",
+  "tier": 1,
+  "source": "Renou et al., \"Quantum theory based on real numbers can be experimentally falsified\", Nature 600, 625 (2021), arXiv:2101.10873 (page). Disputes: Hita et al.; Hoffreumon and Woods, arXiv:2603.19208 (2026), \"cannot be experimentally falsified\" (search snippets). Experiment: Chen et al., Phys. Rev. Lett. 128, 040403 (2022), arXiv:2103.08123; Li et al., Phys. Rev. Lett. 128, 040402 (2022), arXiv:2111.15128 (checked on Crossref and arXiv, 10 Dec 2026).",
+  "statement": "Scenario with two independent sources and three parties (Alice, Bob, Charlie); source 1 sends a two-qubit state to Alice and Bob, source 2 to Bob and Charlie; Bob does a four-outcome Bell-state measurement; Alice and Charlie run CHSH_3-type measurements. Real quantum theory is bounded by T <= 7.66 (7.6605; tightness open); complex quantum theory reaches 6 sqrt 2 = 8.485; visibility needed beyond about 0.95.",
+  "test": "Compute the Renou functional T on the framework's two-source swap scenario; compute the Peres phase non-commutativity if the quaternionic structure is observable. Owed: the published functional with the tower's own composition of two independent pairs.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "renou2021",
+   "chen2022",
+   "li2022",
+   "hoffreumon2026"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-724",
+   "CRY-735",
+   "CRY-740",
+   "CRY-854",
+   "CRY-857",
+   "CRY-860",
+   "CRY-875",
+   "CRY-866",
+   "CRY-2094"
+  ],
+  "runs": [
+   1741,
+   1790,
+   2244
+  ],
+  "note": "Run 1790's 6 sqrt2 used the charge's phase (CRY-860). With the one i as the quarter turn of time the present Bell instance is not a Bell test; the light band supplies a qubit on which 6 sqrt2 holds with a pair state put in. Owed: the Bell instance re-based there. After batch 4 (2 Dec): Reached: 6 sqrt2, the complex value, on the light band with the one i (computed on three axes; the two-party part in Lean). Assumptions written on it: the one i for all walkers is adopted (CRY-857), not derived; the pair state is put in. 10 Dec (evening), run 2244 and its hostile read: state kept. Without the one i (one per pair, or one per chronon) independent sources combine over the reals and T <= 7.6605, against Chen et al.'s 8.09(1): the one i is fixed against real quantum theory with the real tensor product; Hoffreumon and Woods' composition, the tick's own i (CRY-1090, CRY-1095) and the experiments' loopholes not treated. The one i stays a put-in that observation selects."
+ },
+ {
+  "id": "H-013",
+  "name": "Equivalence principle (MICROSCOPE)",
+  "tier": 1,
+  "source": "Touboul et al., arXiv:1712.01176 (abstract; page): Eotvos parameter delta(Ti,Pt) = [-1 +- 9(stat) +- 9(syst)] x 1e-15.",
+  "statement": "Composition-independent free fall to about 1e-15.",
+  "test": "Compute the acceleration of a test body against its marking structure; the ratio of gravitational to inertial mass must be composition independent to 1e-15.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "touboul2017",
+   "touboul2022"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-634",
+   "CRY-639",
+   "CRY-646",
+   "CRY-721",
+   "CRY-723",
+   "CRY-732",
+   "CRY-786",
+   "CRY-787",
+   "CRY-825",
+   "CRY-828",
+   "CRY-586"
+  ],
+  "runs": [
+   1664,
+   1667,
+   1672,
+   1739,
+   1742,
+   1750
+  ],
+  "note": "Reached: the mass scales out of the static-metric Hamiltonian and the fall from rest has no m (CRY-786, CRY-787, Lean); three sectors share one clock (CRY-732). Missing: the walk's own law departs by the inertia factor m cot m (CRY-825 computed, CRY-828 Lean), so free fall is universal to 1e-15 only if a walker's mass angle is below about 5e-8; the spacing is not fixed (CRY-646 estimates a < 1e-21 m, assuming walkers per nucleon). (10 Dec: merged with the hostile read's entry for the same work: MICROSCOPE: the weak equivalence principle to 1e-15; its reading: evaded.)"
+ },
+ {
+  "id": "H-014",
+  "name": "PPN gamma, beta, light bending, Shapiro delay",
+  "tier": 1,
+  "source": "Will's review as cited in search snippets: Cassini gamma - 1 = (2.1 +- 2.3) x 1e-5; lunar ranging beta - 1 = (0.9 +- 1.1) x 1e-4.",
+  "statement": "GR gives gamma = beta = 1. A pure scalar (conformally coupled only) result gives gamma = 0 (memory: Nordstrom-type).",
+  "test": "Pulse a packet through the count field and measure the delay against the formula; the factor (1 + gamma) = 2 is the sharp one; measure the bending angle. Filled (1 Dec, night): written on it: the two working rules; shares with a harmonic profile; counts on the joins.",
+  "cost": "a day, new structure (for beta)",
+  "source_status": "checked",
+  "cites": [
+   "will2014",
+   "bertotti2003"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-634",
+   "CRY-637",
+   "CRY-639",
+   "CRY-646",
+   "CRY-649",
+   "CRY-651",
+   "CRY-660",
+   "CRY-662",
+   "CRY-721",
+   "CRY-815",
+   "CRY-086",
+   "CRY-085",
+   "CRY-087",
+   "CRY-736"
+  ],
+  "runs": [
+   1664,
+   1666,
+   1667,
+   1672,
+   1675,
+   1683,
+   1686,
+   1739
+  ],
+  "note": "Records only: the Lean deflection, delay and PPN files."
+ },
+ {
+  "id": "H-015",
+  "name": "Cavity anisotropy of the speed of light",
+  "tier": 1,
+  "source": "Herrmann et al., arXiv:1002.1284 (search snippet): Delta c/c of order 1e-17 (one-year analysis); cryogenic cavities about 1e-15, sapphire about 1e-16 (snippet). Kostelecky, Russell, \"Data Tables for Lorentz and CPT Violation\", Rev. Mod. Phys. 83, 11 (2011), arXiv:0801.0287 (existence found.",
+  "statement": "Relative anisotropy of c below about 1e-17 in rotating cavities.",
+  "test": "Expand cos w = (1/4) sum cos p_i at small p; the leading term is isotropic; compute the first anisotropic term at order p^4 and its cubic-harmonic coefficient times (p a)^2 for photon-like modes at optical wavelengths.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "herrmann2009",
+   "kostelecky2011"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-634",
+   "CRY-820"
+  ],
+  "runs": [
+   1664
+  ],
+  "note": "Records only: the anisotropy is quadratic, (1/2) Q(n) K^2 (CRY-820)."
+ },
+ {
+  "id": "H-016",
+  "name": "Vacuum birefringence: helicity splitting",
+  "tier": 1,
+  "source": "Kostelecky-Russell tables, arXiv:0801.0287 (scale about 1e-32 or better for dimension-4 birefringence: memory, not seen on a page). [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "The two photon helicities propagate alike to very high precision.",
+  "test": "Do the two spin-1 helicities have identical dispersion? Compute.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "kostelecky2011"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-634",
+   "CRY-603",
+   "CRY-820"
+  ],
+  "runs": [
+   1664
+  ],
+  "note": "Records only: no first-order split of the two helicities on the full step (CRY-603, CRY-820)."
+ },
+ {
+  "id": "H-017",
+  "name": "Neutrino theory of light: Pryce's objections",
+  "tier": 1,
+  "source": "de Broglie, Jordan, Kronig, Born and others, 1930s; Pryce (1938): cannot have both Bose statistics and transverse polarisation from neutrino pairs; Kronig's spinor relation not rotation-invariant (Wikipedia.",
+  "statement": "A photon built from two fermions cannot be both Bose and exactly transverse (the 1938 objection); known failures of the QCA version (N5): only approximately Maxwell, non-Bose at high density, a longitudinal polarisation component, frequency-dependent speed of light.",
+  "test": "Compute, for the framework's pair, the commutation relations of the pair operators at finite density, the longitudinal fraction of E and B, and w(k) = 2|n_{k/2}| against |k|; check which of Pryce's two requirements the framework keeps and in what regime.",
+  "cost": "a day (est.)",
+  "source_status": "checked",
+  "cites": [
+   "pryce1938"
+  ],
+  "state": "hollow",
+  "records": [
+   "CRY-622",
+   "CRY-820"
+  ],
+  "runs": [],
+  "note": "Still hollow; the object changed: light is now read as the S8 = -1 three-vector band of one walker (CRY-820), and the pair of CRY-622 is marked not to be cited as light. Whether Pryce's objection applies depends on which reading stands; statistics at finite density are not computed."
+ },
+ {
+  "id": "H-018",
+  "name": "Marolf: emergent gravity requires kinematic non-locality",
+  "tier": 1,
+  "source": "D. Marolf, PRL 114, 031104 (2015), arXiv:1409.2509 (snippet); circumvention if gauge symmetries are emergent, arXiv:2108.06582 (snippet).",
+  "statement": "A kinematically local theory (all bosonic gauge-invariant local operators commute at spacelike separation) cannot give gravity with universal coupling to energy; the map must involve long-range non-locality; on shell the Hamiltonian reduces to boundary terms.",
+  "test": "Check the walk for kinematic locality, then the claim that Gauss-law counts give universal coupling; check whether the framework's energy is a local bulk integral or a boundary term.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "marolf2015"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-019",
+  "name": "Bombelli-Henson-Sorkin: discreteness without symmetry breaking",
+  "tier": 1,
+  "source": "Bombelli, Henson, Sorkin, gr-qc/0605006, Mod. Phys. Lett. A 24 (2009) (snippet); a later paper (arXiv:1803.11484, id from snippet) notes the argument is not sufficient for full Lorentz invariance.",
+  "statement": "For a sprinkling no finite-valency graph can be associated consistently with Lorentz invariance; no preferred frame or direction can be extracted. A lattice is a counterexample by construction.",
+  "test": "Measure how the walk's boost covariance degrades under a boost of rapidity eta with the lattice fixed (a packet at p against a boosted p' compared with an exact dispersion).",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "bombelli2009"
+  ],
+  "state": "not_evaded",
+  "records": [
+   "CRY-168",
+   "CRY-748",
+   "CRY-810"
+  ],
+  "runs": [],
+  "note": "The theorem bites, as for any lattice: the net has a frame. The test it asks is passed: a boosted wave is a wave of the same mass to fourth order (CRY-810, Lean), and the shell first departs at fourth order (CRY-168, CRY-748, Lean), that is at relative order (p a)^2."
+ },
+ {
+  "id": "H-020",
+  "name": "sin^2 theta_W = 3/8 and proton decay",
+  "tier": 1,
+  "source": "memory for so(10) facts: a 16 per family contains one generation plus a right-handed neutrino, anomaly-free; sin^2 theta_W = 3/8 = 0.375 at unification (hypercharge normalisation sqrt(5/3)) running to about 0.231 at M_Z; Georgi-Jarlskog relations m_mu = 3 m_s, m_e = m_d/3.",
+  "statement": "Memory for so(10) facts: a 16 per family contains one generation plus a right-handed neutrino, anomaly-free; sin^2 theta_W = 3/8 = 0.375 at unification (hypercharge normalisation sqrt(5/3)) running to about 0.231 at M_Z; Georgi-Jarlskog relations m_mu = 3 m_s, m_e = m_d/3; m_b = m_tau at unification works roughly.",
+  "test": "Derive 3/8 from the chain E8 > D5 x A3 without shifting by thresholds; the framework must explain the running to 0.231 or state a unification scale and a proton lifetime; check the Y normalisation given by the four 16.",
+  "cost": "a day (one-loop running with the framework's spectrum; needs the spectrum) to new structure",
+  "source_status": "checked",
+  "cites": [
+   "georgi1974",
+   "georgi1974b",
+   "georgi1979"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-642",
+   "CRY-436",
+   "CRY-624",
+   "CRY-837",
+   "CRY-840"
+  ],
+  "runs": [
+   1669
+  ],
+  "note": "Reached: sin^2 theta_W = 3/8 and k_Y = 5/3 at unification (CRY-436, CRY-624, Lean; a coupling read as a length). Missing: the running to 0.231 (with the standard model's fields alone it is 0.2076 at one loop, the desert's failure, CRY-837; an induced coupling is excluded, CRY-840), a unification scale and the proton lifetime."
+ },
+ {
+  "id": "H-021",
+  "name": "Number of light neutrino types",
+  "tier": 1,
+  "source": "PDG 2020 review: N_nu = 2.9963 +- 0.0074 from the invisible Z width (page); older LEP-combined 2.984 +- 0.008 (memory; not found on a page). A fourth sequential generation is excluded by Higgs production (gluon fusion up about 9x; memory).",
+  "statement": "Three light active neutrinos.",
+  "test": "The fourth copy must be heavy (a neutral above m_Z/2, about 45.6 GeV), non-sequential or sterile, and must not enhance Higgs production.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "schael2006",
+   "pdg2026"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-642",
+   "CRY-647",
+   "CRY-648",
+   "CRY-654",
+   "CRY-661",
+   "CRY-668",
+   "CRY-674",
+   "CRY-681",
+   "CRY-683",
+   "CRY-684",
+   "CRY-685",
+   "CRY-216",
+   "CRY-838",
+   "CRY-837"
+  ],
+  "runs": [
+   1669,
+   1673,
+   1674,
+   1678,
+   1685,
+   1689,
+   1694,
+   1700,
+   1702,
+   1703
+  ],
+  "note": "Reached: three copies alike and a fourth apart, one chiral set of four sixteens (CRY-216, CRY-838, Lean). Missing: that the fourth is heavy or sterile; it is put in (CRY-837)."
+ },
+ {
+  "id": "H-022",
+  "name": "Koide relation and Brannen's angle 2/9",
+  "tier": 1,
+  "source": "Koide Q = (m_e + m_mu + m_tau)/(sqrt m_e + sqrt m_mu + sqrt m_tau)^2 = 2/3. With PDG 2024 pole masses (m_e = 0.51099895000(15) MeV, m_mu = 105.6583755(23) MeV, m_tau = 1776.86(21) MeV) the ratio is Q = 0.666661 +- 0.000012, about 9 ppm from 2/3, about 0.5 sigma (arXiv:2605.09651, Eq. 55.",
+  "statement": "Koide Q = (m_e + m_mu + m_tau)/(sqrt m_e + sqrt m_mu + sqrt m_tau)^2 = 2/3. With PDG 2024 pole masses (m_e = 0.51099895000(15) MeV, m_mu = 105.6583755(23) MeV, m_tau = 1776.86(21) MeV) the ratio is Q = 0.666661 +- 0.000012, about 9 ppm from 2/3, about 0.5 sigma (arXiv:2605.09651, Eq. 55; page).",
+  "test": "Compute the framework's mass angle and compare delta with 2/9 for leptons (with Q = 2/3) and with the quark and neutrino values; the electron, muon and tau masses alone can say whether delta is exactly 2/9 (the tau uncertainty allows it).",
+  "cost": "minutes (arithmetic)",
+  "source_status": "checked",
+  "cites": [
+   "koide1982",
+   "koide1983",
+   "brannen2006",
+   "pdg2026"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-635",
+   "CRY-648",
+   "CRY-654",
+   "CRY-657",
+   "CRY-658",
+   "CRY-661",
+   "CRY-664",
+   "CRY-668",
+   "CRY-670",
+   "CRY-674",
+   "CRY-675",
+   "CRY-676",
+   "CRY-677",
+   "CRY-679",
+   "CRY-680",
+   "CRY-682",
+   "CRY-683",
+   "CRY-687",
+   "CRY-703",
+   "CRY-706",
+   "CRY-708",
+   "CRY-709",
+   "CRY-710",
+   "CRY-723",
+   "CRY-725",
+   "CRY-728",
+   "CRY-784",
+   "CRY-843"
+  ],
+  "runs": [
+   1665,
+   1674,
+   1678,
+   1680,
+   1681,
+   1685,
+   1689,
+   1691,
+   1694,
+   1695,
+   1696,
+   1697,
+   1698,
+   1701,
+   1702,
+   1704,
+   1723,
+   1724,
+   1726,
+   1727,
+   1728,
+   1742,
+   1745,
+   1747
+  ],
+  "note": "Stays: Koide's Q is carved out as H-089 (filled); what is left is Brannen's phase, and 2/9 is put in (CRY-708 gives 2/9 as a product of shares, not as the phase; CRY-784: no eigenphase equals 2/9). New with the 2026 tau: with the amplitude free the masses give delta = 2/9 + (2.5 +- 6.3)e-6; with the amplitude exactly sqrt2 the muon ratio puts delta 1.75e-7 below 2/9, some 440 of its standard deviations (CRY-843), as Brannen 2006 already noted. Pole against running masses is not decided."
+ },
+ {
+  "id": "H-023",
+  "name": "Collapse-model bounds and the \"mark needs a meeting\" claim",
+  "tier": 1,
+  "source": "Donadi, Piscicchia, Curceanu, Diosi, Laubenstein, Bassi, \"Underground test of gravity-related wave function collapse\", Nat. Phys. 17, 74 (2021): Gran Sasso, shielded Ge detector, spontaneous radiation; rules out the parameter-free Diosi-Penrose model.",
+  "statement": "No excess spontaneous radiation or heating beyond the stated bounds.",
+  "test": "Derive a marking rate for a macroscopic body (meetings per unit time times a coupling) and compare with the excess-radiation and heating bounds.",
+  "cost": "new structure",
+  "source_status": "checked",
+  "cites": [
+   "donadi2021"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-024",
+  "name": "PBR and Colbeck-Renner",
+  "tier": 1,
+  "source": "Pusey, Barrett, Rudolph, Nat. Phys. 8, 475 (2012), arXiv:1111.3328 (page, via secondary); Mansfield arXiv:1412.0669; arXiv:1312.1345; Colbeck, Renner, Nat. Commun. 2, 411 (2011), arXiv:1005.5173.",
+  "statement": "PBR: with preparation independence (independently prepared systems have uncorrelated ontic states, a product distribution), pure states cannot be merely epistemic. Colbeck-Renner: under free choice of measurements, no extension of quantum mechanics has better predictive power; contested.",
+  "test": "State the framework's ontic model explicitly and check which assumptions it keeps.",
+  "cost": "new structure",
+  "source_status": "checked",
+  "cites": [
+   "pusey2012",
+   "colbeck2011"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-025",
+  "name": "Gleason and the Born rule on 120 lines",
+  "tier": 1,
+  "source": "Gleason (dimension at least 3: a frame function on projectors is Tr(rho P)); Busch (POVM frame functions, dimension 2); Caves, Fuchs, Manne, Renes, quant-ph/0306179.",
+  "statement": "Gleason (dimension at least 3: a frame function on projectors is Tr(rho P)); Busch (POVM frame functions, dimension 2); Caves, Fuchs, Manne, Renes, quant-ph/0306179; Wright-Weigert (page). Masanes, Galley, Muller, Nat.",
+  "test": "Linear algebra on the 2025 bases: are the weights obtained from the 120-line count additive, summing to 1 per basis, and of the form Tr(rho P) for some rho on R^8?.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "gleason1957",
+   "busch2003",
+   "caves2004"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-642",
+   "CRY-627"
+  ],
+  "runs": [
+   1669
+  ],
+  "note": "Reached: Gleason's quadratic form on the 120 lines, a unique symmetric M of trace 1 (CRY-627, Lean). Missing: positivity of M (an indefinite M that is nonnegative on all 120 lines exists, CRY-642); the Born rule is put in (CRY-777)."
+ },
+ {
+  "id": "H-026",
+  "name": "Margolus-Levitin bound",
+  "tier": 1,
+  "source": "Margolus, Levitin, Physica D 120, 188 (1998), arXiv:quant-ph/9710043 (snippet); Bremermann and Lloyd, \"Ultimate physical limits to computation\" (2000): memory.",
+  "statement": "Orthogonalisation time tau_perp >= pi hbar/(2E), E measured above the ground state (E - E_0): at most 2E/(pi hbar) orthogonal transitions per second. N4 writes this as \"(4/pi)(E/h)\"; by my arithmetic 2E/(pi hbar) = 4E/h (see the end).",
+  "test": "Tick rate against 2E/(pi hbar) for the energy per tick once E and the tick are defined.",
+  "cost": "minutes (arithmetic)",
+  "source_status": "checked",
+  "cites": [
+   "margolus1998"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-635"
+  ],
+  "runs": [
+   1665
+  ]
+ },
+ {
+  "id": "H-027",
+  "name": "Landauer bound",
+  "tier": 1,
+  "source": "Landauer (erasing one bit costs at least kT ln 2); Berut et al., Nature 483, 187 (2012): colloidal particle, dissipated heat saturates at the bound for long cycles (page); later feedback-trap, single-electron and superconducting tests (memory).",
+  "statement": "Erasure of one bit dissipates at least kT ln 2.",
+  "test": "A bit erased in the framework must cost at least kT ln 2 in the heat written to the wall.",
+  "cost": "minutes (est.)",
+  "source_status": "checked",
+  "cites": [
+   "landauer1961",
+   "berut2012"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-642"
+  ],
+  "runs": [
+   1669
+  ]
+ },
+ {
+  "id": "H-028",
+  "name": "Hawking temperature and Bekenstein-Hawking entropy",
+  "tier": 1,
+  "source": "standard formulas S = A/4 (in l_P^2) and T = 1/(8 pi M) (N3 item 8: memory, unverified on pages). [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Standard formulas S = A/4 (in l_P^2) and T = 1/(8 pi M) (N3 item 8: memory, unverified on pages).",
+  "test": "Demand the first law dM = T dS together with the framework's own redshift and saturation horizon; this fixes the ratio; compare it with the ratio fixed by the Gauss-law G.",
+  "cost": "minutes to a day",
+  "source_status": "checked",
+  "cites": [
+   "bekenstein1973",
+   "hawking1975"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-791",
+   "CRY-739",
+   "CRY-790",
+   "WAL-050",
+   "WAL-051",
+   "CRY-642",
+   "CRY-646"
+  ],
+  "runs": [
+   1669,
+   1672
+  ],
+  "note": "Reached: the surface gravity kappa = 1/(4M) as a limit (CRY-791, Lean); S = A/4 with the first law on the earlier layer, given two put-in weights (WAL-050, WAL-051). Missing: the temperature kappa/(2 pi) (the 2 pi enters through the weight at the sphere), any thermal spectrum, the entropy rebuilt on the new crystal; and at finite counts the lapse never vanishes (CRY-739)."
+ },
+ {
+  "id": "H-029",
+  "name": "Bekenstein bound and Bousso's covariant bound",
+  "tier": 1,
+  "source": "Bekenstein bound S <= 2 pi R E (memory); Bousso, Rev. Mod. Phys. 74, 825 (2002), hep-th/0203101 (light-sheet form S[light-sheet] <= A/4 seen in a snippet; the 2 pi R E form not seen).",
+  "statement": "Bekenstein bound S <= 2 pi R E (memory); Bousso, Rev. Mod.",
+  "test": "Count the lattice dimension of the Hilbert space of marking configurations in a ball against area/4 in the framework's own units.",
+  "cost": "minutes (counting) to a day",
+  "source_status": "checked",
+  "cites": [
+   "bekenstein1981",
+   "bousso2002"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-030",
+  "name": "Witten on chiral fermions from Kaluza-Klein",
+  "tier": 1,
+  "source": "E. Witten, \"Search for a realistic Kaluza-Klein theory\", Nucl. Phys. B186 (1981) 412 (checked on Crossref, 10 Dec 2026; not opened) and the 1983 lectures (scanned copy). A 2023 summary: arXiv:2306.01049. Evasions: hep-ph/0111334 summary.",
+  "statement": "Without elementary higher-dimensional gauge fields, the Atiyah-Hirzebruch theorem makes the Dirac equation on 4 + n dimensions give vector-like fermion quantum numbers in 4D; for compact Riemannian internal manifolds with a continuous isometry group acting on zero modes (connected, even-dimensional K) there is no zero-mode chirality.",
+  "test": "None needed beyond the note that the hypotheses are absent.",
+  "cost": "none",
+  "source_status": "checked",
+  "cites": [
+   "witten1981"
+  ],
+  "state": "escaped",
+  "records": [
+   "CRY-838",
+   "CRY-832"
+  ],
+  "runs": [],
+  "note": "Does not apply, for a stated reason: the theorem concerns Dirac zero modes on a compact internal manifold; here the internal labels are roots of E8 and the content is chiral because one walker is carried by each chi (CRY-838, Lean; CRY-832), not by geometry. The hypothesis written on it is the chi's own definition. (E13's fifth link, H-086, is not used for chirality.)"
+ },
+ {
+  "id": "H-031",
+  "name": "The even Weyl law versus the published odd one",
+  "tier": 2,
+  "source": "Raynal, \"Simple derivation of the Weyl and Dirac quantum cellular automata\", arXiv:1703.05890; Bisio, D'Ariano, Perinotti, Tosini, arXiv:1601.04842 (both page via ar5iv). The odd term gives c(k) approx 1 +/- 3 kx ky kz/|k|^2 (page).",
+  "statement": "Cos w_+/- = cos kx cos ky cos kz +/- sin kx sin ky sin kz (k_j = k . h_j); in 1601.04842 w(k) = arccos(c_x c_y c_z - s_x s_y s_z), c = cos(k/sqrt 3), s = sin(k/sqrt 3). The two signs are the two inequivalent, opposite-handed walks.",
+  "test": "Put the framework's Weyl walk into the same variables and compare term by term; decide whether the framework's walk is a published one with the sss term removed by a change of variables, or a different walk (even in k means zero hand, so it cannot be a Weyl walk with one chirality at k0).",
+  "cost": "minutes to a day",
+  "source_status": "checked",
+  "cites": [
+   "raynal2017",
+   "bisio2015b"
+  ],
+  "state": "different",
+  "records": [
+   "CRY-636",
+   "CRY-643"
+  ],
+  "runs": [
+   1662
+  ]
+ },
+ {
+  "id": "H-032",
+  "name": "Zitterbewegung of the Dirac walk",
+  "tier": 2,
+  "source": "Bisio, D'Ariano, Tosini, \"The Dirac quantum cellular automaton in one dimension: Zitterbewegung and scattering from potential\", arXiv:1305.0461 (page).",
+  "statement": "Omega(k) = arccos(n cos k), n = sqrt(1 - m^2); a packet at k0 = 0 oscillates with frequency omega(0)/pi (omega(0) = arccos n = arcsin m); amplitude function z(k) = m cos w/(2 sin^2 w), maximum at k = 0, z(0) = sqrt(1 - m^2)/(2m) (the main text and the appendix differ by a factor 2 per the summary); bound |x_int(t)| <= 2/m + 2/m^2; the oscillating part decays as 1/sqrt t (in 3D a faster decay is expected, memory).",
+  "test": "Simulate the framework's Dirac walk on BCC (3D, law D), take a packet at k = 0 with positive and negative energy components, measure the oscillation frequency in <x>(t) and compare with omega(0)/pi (period 2 pi/(2 omega(0))); compare the amplitude decay.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "bisio2013"
+  ],
+  "state": "different",
+  "records": [
+   "CRY-636",
+   "CRY-643",
+   "CRY-894"
+  ],
+  "runs": [
+   1662
+  ],
+  "note": "Reached: the frequency 2m a tick and the bound (CRY-636). Missing: the amplitude: ours 1/(2 sin m) sites, the published z(0) = cos m/(2 sin m) with n = cos m, and the paper's main text and appendix differ by a factor 2 in the summary read. After batch 4 (2 Dec): Frequency agrees; amplitude 1/(2 sin m) against cos m/(2 sin m): a half-step change of gauge between the two ways of writing the step."
+ },
+ {
+  "id": "H-033",
+  "name": "Klein step: plateau width",
+  "tier": 2,
+  "source": "arXiv:1305.0461 (page); Kurzynski, quant-ph/0606171 (snippet); arXiv:2305.19568 (snippet: total reflection at a step height of order m c^2).",
+  "statement": "For a potential step phi theta(x), with energy matching w(k') = w(k) - phi, R = |beta|^2, T = |gamma~|^2, R + T = 1; for w(k) - arccos(n) < phi < w(k) + arccos(n) the transmitted wave is evanescent, R = 1, plateau width 2 arccos(n); above it a real transmitted wave reappears and R falls (Klein paradox). The Schrodinger limit k << m << 1 recovers the usual step.",
+  "test": "Scatter a plane wave off a step phase phi(x) = phi theta(x) on the framework's Dirac walk (BCC 3D, normal incidence), measure R(phi), and check R = 1 exactly for |phi - w| < arccos(n) = m in the cos m reading (plateau width 2m), then a reappearing transmission.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "bisio2013"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-636"
+  ],
+  "runs": [
+   1662
+  ]
+ },
+ {
+  "id": "H-034",
+  "name": "Grover walk on Z^2: trapping probability",
+  "tier": 2,
+  "source": "Inui, Konishi, Konno, \"Localization of two-dimensional quantum walks\", PRA 69 (2004) 052323, arXiv:quant-ph/0311118 (page via a summariser; recheck formulas).",
+  "statement": "For the Grover coin with entries +/- 1/2 on Z^2 started in |R> at the origin, the time-averaged origin probability for odd lattice size N is 1/8 + 5/(4N^2) - 2/N^3 + 5/(4N^4); as N -> infinity it is 1/2 + 3/pi^2 - 2/pi, about 0.167, for the initial state |R>; component limits R: 1/8, L: 1/8 + 2/pi^2 - 1/pi, U and D: 1/8 + 1/(2 pi^2) - 1/(2 pi) each. Initial states with no localisation: (1,1,-1,-1)/2 times a phase.",
+  "test": "(a) reproduce 0.167 and the component limits on Z^2 with the framework's Grover code (a calibration); (b) on the BCC graph compute the trapping probability and the non-trapping initial states; the flat bands (eigenvalue +/-1, see H-038) have a count the cycle space predicts.",
+  "cost": "minutes for (a); a day for (b)",
+  "source_status": "checked",
+  "cites": [
+   "inui2004"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-636"
+  ],
+  "runs": [
+   1662
+  ]
+ },
+ {
+  "id": "H-035",
+  "name": "Spectral dimension flow (CDT, asymptotic safety)",
+  "tier": 2,
+  "source": "Ambjorn, Jurkiewicz, Loll, hep-th/0505113 (abstract, page): 4 at large scales and 2 at short distances.",
+  "statement": "D_s(sigma) = -2 d ln P/d ln sigma with P the return probability of a diffusion started at a point after diffusion time sigma, averaged over start points (memory for the formula). Flat d-space: P ~ sigma^(-d/2), d_s = d.",
+  "test": "Compute the return probability of the classical random walk and of the quantum walk's return amplitude for sigma from 1 to 1e5; compare d_s at short and long diffusion time.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "ambjorn2005"
+  ],
+  "state": "different",
+  "records": [
+   "CRY-634"
+  ],
+  "runs": [
+   1664
+  ]
+ },
+ {
+  "id": "H-036",
+  "name": "Photon from two Weyl walkers: speed formula and tilt",
+  "tier": 2,
+  "source": "arXiv:1601.04842 (page); Bisio, D'Ariano, Perinotti, \"Quantum Cellular Automaton Theory of Light\", Ann. Phys. 368 (2016) 177, arXiv:1407.6928 (abstract only).",
+  "statement": "W(k) = 2|n_{k/2}|; E = |n_{k/2}|(F_T + F_T^dagger), B = i|n_{k/2}|(F_T^dagger - F_T); d_t F = 2 n_{k/2} x F; c(k) approx 1 +/- 3 kx ky kz/|k|^2, about 1 +/- k/sqrt 3 along (1,1,1) (the sign depends on the chirality of the pair); the polarisation plane is not exactly orthogonal to k nor to the group velocity, tilt about 1e-15 rad for gamma rays (stated as beyond technology); w(k) = |k| only for |k| << 1; the ...",
+  "test": "Compute w(k) for the pair, the group velocity and its direction dependence; check the longitudinal component of E and B at small k. In part (2 Dec): Maxwell's four vacuum equations for small k with proven bounds and a small longitudinal part are reached (CRY-805); the tick's speed law cos 2w = cos kx cos ky cos kz is even in each k_a, so the published odd term 3 kx ky kz/|k|^2 does not come out.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "bisio2015b",
+   "bisio2016a"
+  ],
+  "state": "different",
+  "records": [
+   "CRY-820",
+   "CRY-603",
+   "CRY-636",
+   "CRY-805",
+   "CRY-671",
+   "CRY-622"
+  ],
+  "runs": [],
+  "note": "A definite other answer. Published: c(k) = 1 +- 3 kx ky kz/|k|^2, linear and odd in helicity, a tilted polarisation, Maxwell at small k. Ours: the full step couples the two hands and its spectrum has no odd term (CRY-603, CRY-636); light's band has phase (K/2)(1 - K^2 Q/6), a quadratic correction only, helicities +-1 exactly transverse (CRY-820), Maxwell at leading order (CRY-805, Lean). Mlodinow and Brun's linear-term bound (mlodinow2025) therefore does not apply."
+ },
+ {
+  "id": "H-037",
+  "name": "Deformed Lorentz transformations and the invariant k = pi/2",
+  "tier": 2,
+  "source": "Bibeau-Delisle, Bisio, D'Ariano, Perinotti, Tosini, \"Doubly-special relativity from quantum cellular automata\", EPL 109 (2015) 50003, arXiv:1310.6760 (page); 3D version as a nonlinear representation semidirect with dilations in arXiv:1707.08455 (page). Merged from N1 items 6 and 24.",
+  "statement": "1D dispersion cos^2 w = (1 - m^2) cos^2 k. The map D(w,k) = (sin w/cos k, tan k) turns the standard boost L_beta into a nonlinear one: w' = arcsin[gamma (sin w/cos k - beta tan k) cos k'], k' = arctan[gamma (tan k - beta sin w/cos k)].",
+  "test": "Find a map D(w,k) for the BCC law that turns the law into w^2 = |k~|^2 + m~^2 exactly; compute the invariant momentum on BCC and compare with the 1D pi/2 in the chosen unit; in law D compute the maximum quasi-energy and the momentum at which the group velocity vanishes.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "bibeaudelisle2015",
+   "bisio2017"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-038",
+  "name": "Grover walk spectrum from the graph spectrum; flat bands",
+  "tier": 2,
+  "source": "Konno, Sato, Segawa, arXiv:1801.06209 (search snippet only; authors checked on arXiv, 10 Dec 2026); Emms, Hancock, Severini, Wilson; Konno-Sato (Ihara zeta); the relation itself is memory. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "On a k-regular graph the Grover walk eigenvalues e^{i theta} satisfy cos theta = lambda/k for adjacency eigenvalue lambda, plus eigenvalues +/-1 whose multiplicities are given by the cycle space: |E| - |V| + 1 for +1 or -1 depending on bipartiteness (BCC is bipartite, so the formula differs from the non-bipartite case; N1 writes the multiplicity as |E| - |V| + (1 or 2)).",
+  "test": "Compute the full spectrum of the framework's Grover walk on a finite BCC torus L^3 (vertex count 2 L^3) and compare with the spectral-mapping formula and the +/-1 multiplicity.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "konno2018"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-642"
+  ],
+  "runs": [
+   1669
+  ]
+ },
+ {
+  "id": "H-039",
+  "name": "Dirac walk in 3+1 with an EM field: error order",
+  "tier": 2,
+  "source": "Arrighi, Nesme, Forets, \"The Dirac equation as a quantum walk: higher dimensions, observational convergence\", J. Phys. A 47 (2014) 465302, arXiv:1307.3524 (page); with EM coupling arXiv:1812.06729 (page).",
+  "statement": "The walk converges to the Dirac equation with global error eps x0 C ||phi||_{H^{s+2}} (order eps; one-step error eps^2); discretisation error eps^2 (l C + C'), C' = pi^(-2); observational error bound eps^2 x0^2 C^2 ||psi(0)||^2. The 3+1 walk: W = C (Id x H) T1 (Id x HF) T2 (Id x F^dagger) T3, C = exp(-i eps m sigma2 x sigma0).",
+  "test": "Measure the convergence rate of the framework's Dirac walk toward the continuum Dirac solution (eps = 1/N): eps^1 in the H^s norm, eps^2 for the observation probability; then the same with a static link-phase field.",
+  "cost": "minutes to a day",
+  "source_status": "checked",
+  "cites": [
+   "arrighi2014",
+   "jay2018"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-040",
+  "name": "Landau levels and Hofstadter bands for a walk with link phases",
+  "tier": 2,
+  "source": "C. Cedzich, T. Geib, A. H. Werner, R. F. Werner, \"Quantum walks in external gauge fields\", J. Math. Phys. 60 (2019) 012107, arXiv:1808.10850 (authors checked on Crossref and arXiv, 10 Dec 2026; N1 had written the fourth as \"Alberti?\").",
+  "statement": "Theorem II.3: for the 2D magnetic walk W_Phi (Hadamard coin, magnetic translations) and Phi/(2 pi) irrational the spectrum is a zero-measure Cantor set; the pure-point spectrum is empty for any field; for Phi/(2 pi) = p/q the spectrum is absolutely continuous with 2q bands (a two-fold copy of Hofstadter). Landau levels: the continuum limit is the Dirac equation in a uniform field.",
+  "test": "Put a uniform flux through the framework's 2D sections (or 3D BCC with a field along z), compute the quasi-energy spectrum for flux p/q and count the bands (2q in the 2D walk of the paper); check the Cantor-like gap structure and the sqrt(B n) Landau scaling at small flux (E_n^2 ~ 2 n B).",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "cedzich2019"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-895"
+  ],
+  "runs": [],
+  "note": "After batch 4 (2 Dec): Band counts and Landau levels reproduced; the Cantor spectrum at irrational flux not tested; different coin."
+ },
+ {
+  "id": "H-041",
+  "name": "Thirring automaton: bound states at zero coupling",
+  "tier": 2,
+  "source": "Bisio, D'Ariano, Perinotti, Tosini, \"The Thirring quantum cellular automaton\", PRA 97 (2018) 032132, arXiv:1711.03920 (page).",
+  "statement": "The two-particle sector is solved exactly for U = W Vtilde(chi), V(chi) = e^{i chi n_up n_down}; the single-particle dispersion is arccos(nu cos p); quasi-energies w_sr(p,k) = s w(p+k) + r w(p-k); a bound state exists for every total momentum p, with a unique k~ with Im k~ < 0 for e^{i chi} not in {e^{+/-2ip}, 1, -1}; bound states exist even at chi = 0; for e^{i chi} = e^{+/-2ip} the bound state has eigenvalue ...",
+  "test": "Build a two-fermion interacting version of the framework's 1D Dirac walk (on-site phase chi) and check (a) bound states at chi = 0 (a nontrivial eigenvalue-1 eigenspace), (b) the bound-state quasi-energy condition A* + e^{-i chi} A = 0 at k_R = 0.",
+  "cost": "a day (needs a two-particle code)",
+  "source_status": "checked",
+  "cites": [
+   "bisio2018"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-042",
+  "name": "Zamolodchikov's eight E8 masses",
+  "tier": 2,
+  "source": "A. B. Zamolodchikov, 1989, Int. J. Mod. Phys. A4 (1989) 4235 (checked: refs zamolodchikov1989; not read); the list was seen in a search snippet of a later paper (arXiv:1204.4567). N4 B8 gives the same ratios from memory.",
+  "statement": "Critical Ising in a magnetic field has 8 particles with masses proportional to the Perron-Frobenius eigenvector of the E8 Cartan matrix: m2/m1 = 2 cos(pi/5) = 1.618034; m3/m1 = 2 cos(pi/30) = 1.989044; m4/m1 = 4 cos(pi/5) cos(7 pi/30) = 2.404867; m5/m1 = 4 cos(pi/5) cos(2 pi/15) = 2.956295; m6/m1 = 4 cos(pi/5) cos(pi/30) = 3.218340; m7/m1 = 8 cos^2(pi/5) cos(7 pi/30) = 3.891157; m8/m1 = 8 cos^2(pi/5) cos(2 pi/15) = ...",
+  "test": "Compute the Perron-Frobenius eigenvector of the E8 Cartan matrix and its ratios and compare with the list (calibration); compute the eigenvalues of the framework's Coxeter element action; check whether any eight-fold number of the framework (for example the slab sizes 2, 2, 4, 12, 20, 32, 54, 114) fits the ratios; a mechanism ...",
+  "cost": "minutes (calibration); open-ended for the mechanism",
+  "source_status": "checked",
+  "cites": [
+   "zamolodchikov1989"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-642",
+   "CRY-681",
+   "CRY-688",
+   "CRY-689",
+   "CRY-691",
+   "CRY-563",
+   "CRY-568"
+  ],
+  "runs": [
+   1669,
+   1700,
+   1705,
+   1706,
+   1707
+  ],
+  "note": "Records only."
+ },
+ {
+  "id": "H-043",
+  "name": "Experimental E8 mass ratios (Coldea, Amelin)",
+  "tier": 2,
+  "source": "R. Coldea et al., Science 327, 177 (2010), arXiv:1103.3694 (snippet: the golden mean for the two lowest modes, critical field 5.5 T in CoNb2O6; higher particles not resolved).",
+  "statement": "R. Coldea et al., Science 327, 177 (2010), arXiv:1103.3694 (snippet: the golden mean for the two lowest modes, critical field 5.5 T in CoNb2O6; higher particles not resolved); Amelin et al., arXiv:2006.12956 (page): at 4.75 T the measured ratios 1.63 (m2), 2.00 (m3), 2.50 (m4), 2.94 (m5), 3.19 (m6) against Zamolodchikov 1.618, 1.989, ..., the other predicted values in the paper's Fig. 4 (not read as numbers).",
+  "test": "As H-042.",
+  "cost": "minutes (list); no framework mechanism",
+  "source_status": "checked",
+  "cites": [
+   "coldea2010",
+   "amelin2020"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-642"
+  ],
+  "runs": [
+   1669
+  ]
+ },
+ {
+  "id": "H-044",
+  "name": "E8 root counts, theta series, Weyl group, H4 fold",
+  "tier": 2,
+  "source": "Conway, Sloane, Sphere Packings, Lattices and Groups (memory; no page): theta_{E8}(q) = 1 + 240 sum sigma_3(n) q^n (q^{norm/2}): 1, 240, 2160, 6720, 17520, 30240, 60480, ...; Weyl group order 696729600 (memory). N4 B7: 240 roots = 120 lines; Gosset polytope 4_21 has 240 vertices. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "240, 2160, 6720 vectors by norm; 120 lines; 2025 frames; 40 Witting rays; H4 fold with golden ratio.",
+  "test": "Enumerate the E8 lattice in the framework's coordinates by norm and check 240, 2160, 6720; compute the Weyl group order and the orbit sizes of the 240 roots under the Coxeter element (240/30 = 8 orbits of size 30); reproduce 240, 120, 2025, 40 and the H4 fold with the golden ratio in the framework's own code; then test whether ...",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "conway1999"
+  ],
+  "state": "filled",
+  "records": [
+   "BOT-334",
+   "CRY-563",
+   "CRY-635",
+   "CRY-642",
+   "CRY-855"
+  ],
+  "runs": [
+   1669,
+   1789
+  ],
+  "note": "Reached: shells 240, 2160, 6720, ... (CRY-642), 120 lines and 2025 frames (CRY-635), the Weyl group's 696729600 elements (BOT-334), eight orbits of thirty (CRY-563). Missing: the 40 Witting rays and the H4 fold with the golden ratio."
+ },
+ {
+  "id": "H-045",
+  "name": "E10 lattice II_{9,1}: Weyl vector norm",
+  "tier": 2,
+  "source": "an Enriques-surface paper, arXiv:2302.01679 (snippet; Conway-Sloane Ch. 27 cited, not checked); a 2026 preprint listing fundamental roots, arXiv:2601.07769 (snippet): i: (0|0^i,+1,-1,0^{7-i}) for 0 <= i <= 7; 8: (0|-1^2, 0^7); 9: (1/2|(1/2)^9) (not verified).",
+  "statement": "II_{9,1} is the root lattice of E10 = U + E8(-1); Vinberg's algorithm gives a simplicial fundamental domain with 10 walls; the Weyl vector h has h^2 = 1240 and (h, r) = 1 on every wall root.",
+  "test": "Compute the Weyl vector of the E10 root system in the framework's code (solve (h, alpha_i) = 1 for all 10 simple roots) and check |h^2| = 1240 (sign convention); the same for E11 and E12 (no Weyl vector with finite norm? memory); and for the (3,1) complement lattice, ask whether it contains a reflective subgroup of finite index ...",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "dutoursikiric2023",
+   "boyle2026",
+   "conway1999"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-642"
+  ],
+  "runs": [
+   1669
+  ]
+ },
+ {
+  "id": "H-046",
+  "name": "Cosmological billiards",
+  "tier": 2,
+  "source": "Damour, Henneaux, Nicolai, \"Cosmological billiards\", CQG 20 (2003) R145, arXiv:hep-th/0212256 (abstract page).",
+  "statement": "Near a spacelike singularity the dynamics of Einstein-dilaton-p-form systems is asymptotically billiard motion in a region of Lobachevskii space, for D >= 4, with off-diagonal and p-form degrees of freedom frozen; for Kac-Moody models, an asymptotically equivalent 1D sigma model invariant under the Kac-Moody group.",
+  "test": "With the framework's E10 Cartan matrix compute (a) the Gram matrix has signature (9,1), det = 1; (b) the fundamental Weyl chamber is a simplex of finite hyperbolic volume (Coxeter graph T_{2,3,7}); (c) the billiard on H^9 in this chamber: Lyapunov exponent or ergodicity numerically.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "damour2003"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-341"
+  ],
+  "runs": [],
+  "note": "Reached: the test's three parts on the framework's E10: signature (9,1) and det -1, a chamber of finite volume (nine time-like vertices, one cusp), billiards that never escape and are chaotic (numerical, Lyapunov exponent within one per cent of log(Lehmer)/10); E11 to E14 escape (CRY-341, computed). Missing: the published statement's physics, that any dynamics of the framework near a singularity is this billiard; the spine says no comparison is made."
+ },
+ {
+  "id": "H-047",
+  "name": "E10 level decomposition against 11D supergravity",
+  "tier": 2,
+  "source": "Damour, Henneaux, Nicolai, PRL 89 (2002) 221601, arXiv:hep-th/0207267 (abstract page): the formal small-tension expansion of D = 11 supergravity near a spacelike singularity equals null geodesic motion in E10/K(E10) at least up to the 30th order in height.",
+  "statement": "Damour, Henneaux, Nicolai, PRL 89 (2002) 221601, arXiv:hep-th/0207267 (abstract page): the formal small-tension expansion of D = 11 supergravity near a spacelike singularity equals null geodesic motion in E10/K(E10) at least up to the 30th order in height.",
+  "test": "Decompose the framework's E10 under A9 (SL(10)) by level: level 0 gl(10), level 1 an antisymmetric 3-form (120), level 2 a 6-form (210), level 3 the (8,1) mixed tensor (2640) (all memory) and compare with the 11D supergravity fields.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "damour2002"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-331",
+   "CRY-855"
+  ],
+  "runs": [
+   1789
+  ]
+ },
+ {
+  "id": "H-048",
+  "name": "Anomaly-derived hypercharges (Lohitsiri-Tong)",
+  "tier": 2,
+  "source": "Lohitsiri, Tong, \"Hypercharge quantisation and Fermat's last theorem\", SciPost Phys. 8, 009 (2020), arXiv:1907.00514 (page); Geng, Marshak, Phys. Rev. D 39, 693 (1989); Minahan, Ramond, Warner, Phys. Rev. D 41, 715 (1990) (checked on Crossref, 10 Dec 2026; not fetched).",
+  "statement": "Gauge anomaly cancellation becomes x^3 + y^3 = z^3; with quantised hypercharge the only solutions with x = 0 or y = 0 reproduce the Standard Model assignments; the mixed gravitational anomaly then vanishes automatically; a paragraph on the right-handed neutrino.",
+  "test": "Whether the framework's hypercharges for a single copy (not a complete 16) satisfy the cubic and mixed conditions.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "lohitsiri2020",
+   "geng1989",
+   "minahan1990"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-109",
+   "CRY-624",
+   "CRY-628",
+   "CRY-808",
+   "CRY-855",
+   "MAT-055"
+  ],
+  "runs": [
+   1789
+  ],
+  "note": "Reached: the anomaly sums vanish on each copy (CRY-109), and the charge on five slots is forced by four conditions (MAT-055). Missing: the published direction. On the complete sixteen the anomaly sums select nothing (CRY-808, Lean): hypercharge comes from colour and weak blindness; the per-multiplet setting of Lohitsiri and Tong is not done."
+ },
+ {
+  "id": "H-049",
+  "name": "Mixing angles and the neutrino mass sum",
+  "tier": 2,
+  "source": "memory (N4 B2, B9): tribimaximal mixing (excluded by nonzero theta_13 about 8.5 degrees); quark-lepton complementarity theta_C + theta_12 about 45 degrees; Gatto-Sartori-Tonin sin theta_C about sqrt(m_d/m_s); neutrino mass sum below about 0.12 eV (cosmology). [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Memory (N4 B2, B9): tribimaximal mixing (excluded by nonzero theta_13 about 8.5 degrees); quark-lepton complementarity theta_C + theta_12 about 45 degrees; Gatto-Sartori-Tonin sin theta_C about sqrt(m_d/m_s); neutrino mass sum below about 0.12 eV (cosmology).",
+  "test": "Compute the framework's mixing angles and mass sum from its structure; compare.",
+  "cost": "minutes to new structure (est.)",
+  "source_status": "checked",
+  "cites": [
+   "harrison2002",
+   "gatto1968",
+   "an2012",
+   "planck2020b"
+  ],
+  "state": "hollow",
+  "records": [
+   "CRY-837",
+   "CRY-839",
+   "CRY-842",
+   "CRY-845",
+   "CRY-846",
+   "CRY-847",
+   "CRY-848",
+   "CRY-849"
+  ],
+  "runs": [],
+  "note": "Stays hollow; tried, not reached. As long as the family cycle keeps every charge the mixing is a permutation (CRY-837). The lepton angles: no shared amount gives them (CRY-846). Tribimaximal, quark-lepton complementarity, Gatto-Sartori-Tonin and the neutrino mass sum are not computed. The quark side is H-097."
+ },
+ {
+  "id": "H-050",
+  "name": "Cosmological constant from counts (Sorkin; holographic count)",
+  "tier": 2,
+  "source": "Sorkin, \"everpresent Lambda\"; Ahmed, Dodelson, Greene, Sorkin, astro-ph/0209274; Sorkin, arXiv:0710.1675; Ahmed-Sorkin 1210.2589; causal set review 1903.11544; Zwane, Afshordi, Sorkin, arXiv:1703.06265 (fits observations about as well as LCDM) (all snippets).",
+  "statement": "Poisson fluctuations Delta V ~ sqrt V with a unimodular-gravity conjugacy Lambda V ~ 1 give Lambda ~ 1/sqrt V ~ H^2 in Planck units (heuristic, not a precise calculation).",
+  "test": "Count the framework's events in the observable volume in Planck 4-volumes N; compute N^(-1/2) and compare with 1e-120 as an order of magnitude (a guide only, not a result).",
+  "cost": "minutes (arithmetic); a day (growth law, and a scale put-in)",
+  "source_status": "checked",
+  "cites": [
+   "ahmed2004",
+   "sorkin2007",
+   "ahmed2013",
+   "zwane2018",
+   "surya2019"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-051",
+  "name": "Jacobson 1995: Einstein equation as an equation of state",
+  "tier": 2,
+  "source": "T. Jacobson, PRL 75, 1260 (1995), gr-qc/9504004 (abstract page).",
+  "statement": "Entropy proportional to area and dQ = T dS on every local Rindler horizon, T the Unruh temperature, imply the Einstein equation; matter-energy must bend causal structure so that the Einstein equation holds.",
+  "test": "Show the framework has (i) entropy = eta A with a fixed eta for every local horizon; (ii) Unruh temperature for an accelerated packet (the Bogoliubov or thermal spectrum of the lattice vacuum for a uniformly accelerated detector, T = a/(2 pi)); (iii) Raychaudhuri focusing from counts.",
+  "cost": "new structure (a day for the Unruh part; days for the rest)",
+  "source_status": "checked",
+  "cites": [
+   "jacobson1995"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-052",
+  "name": "Verlinde's entropic force",
+  "tier": 2,
+  "source": "E. Verlinde, arXiv:1001.0785 (abstract page); Kobakhidze, arXiv:1009.5414 and 1108.4161 (snippets: ultra-cold neutron bound-state and interference experiments disagree); Abreu, Ananias Neto, arXiv:1305.5825 (snippet: non-additive entropy removes the conflict).",
+  "statement": "Delta S = 2 pi k m c Delta x/hbar (memory), F Delta x = T Delta S with T = hbar a/(2 pi c k) gives F = m a; a holographic screen gives Newton's law.",
+  "test": "Check whether a coherent walker (neutron-like packet) in the count field gets a deterministic force (potential) or a decoherent noisy force.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "verlinde2011",
+   "kobakhidze2011"
+  ],
+  "state": "hollow",
+  "records": [
+   "CRY-737",
+   "CRY-833"
+  ],
+  "runs": [],
+  "note": "Still hollow. The test's fail condition is avoided: a coherent walker picks up the gravitational phase (CRY-737, Lean). Verlinde's derivation of F = m a from entropy is not reached; here Newton's force is carried by a stress (CRY-833)."
+ },
+ {
+  "id": "H-053",
+  "name": "Padmanabhan's equipartition",
+  "tier": 2,
+  "source": "memory; not searched. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "N = A/L_P^2 degrees of freedom on a horizon and E = (1/2) N k T give M.",
+  "test": "Count the marking sites; N per area must be a pure number times the lattice-cell area, and E = N T/2 with T from H-028.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "padmanabhan2010"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-054",
+  "name": "Logarithmic correction to area entropy",
+  "tier": 2,
+  "source": "Kaul, Majumdar, PRL 84, 5255 (2000), gr-qc/0002040 (the log term existence read; the coefficient -3/2 seen only through a citing paper's snippet); Carlip via Cardy, gr-qc/0005017 (snippet). Other values (-1/2 type) are memory.",
+  "statement": "S = A/4 - (3/2) ln A + ... in loop quantum gravity.",
+  "test": "Enumerate the horizon microstate count exactly at finite area and fit the ln A coefficient.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "kaul2000",
+   "carlip2000"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-055",
+  "name": "Quasi-normal-mode area quantum (Hod, Dreyer)",
+  "tier": 2,
+  "source": "Hod 1998, gr-qc/9812002 (snippet): area spacing 4 l_P^2 ln 3 from the asymptotic QNM frequency omega_R = ln 3/(8 pi); Dreyer 2002, gr-qc/0211076, Phys. Rev. Lett. 90, 081301 (2003) (id checked on arXiv, 10 Dec 2026; content snippet): SO(3) loop gravity gives a trit per area quantum, k = 3; Khriplovich objects (snippet).",
+  "statement": "Hod 1998, gr-qc/9812002 (snippet): area spacing 4 l_P^2 ln 3 from the asymptotic QNM frequency omega_R = ln 3/(8 pi); Dreyer 2002, gr-qc/0211076 (id memory; content snippet): SO(3) loop gravity gives a trit per area quantum, k = 3; Khriplovich objects (snippet); Bekenstein-Mukhanov A_n = 4 ln k n with k = 2: memory.",
+  "test": "The number of states per unit of area (ln of states per face) should be ln 3 / 4-type if A_n = 4 ln k n with k = 3, against ln 2 for k = 2.",
+  "cost": "minutes once the face state count is defined",
+  "source_status": "checked",
+  "cites": [
+   "hod1998",
+   "dreyer2003"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-056",
+  "name": "Immirzi parameter from entropy",
+  "tier": 2,
+  "source": "gr-qc/0409061 (Introduction to LQG and spin foams) and related (snippets).",
+  "statement": "Gamma = ln 2/(pi sqrt 3) with j_min = 1/2; in general gamma = ln(2 j_min + 1)/(2 pi sqrt(j_min(j_min + 1))); j_min = 1 gives ln 3/(2 pi sqrt 2); corrected-counting constant gamma_0 = 0.2375.",
+  "test": "Compare its value with these numbers as a coincidence check only: a guide, not a result.",
+  "cost": "minutes after the ratio is fixed",
+  "source_status": "checked",
+  "cites": [
+   "perez2004"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-057",
+  "name": "Black-hole evaporation time",
+  "tier": 2,
+  "source": "memory: t_evap about 5120 pi G^2 M^3/(hbar c^4) (photon-only Stefan-Boltzmann estimate). [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Memory: t_evap about 5120 pi G^2 M^3/(hbar c^4) (photon-only Stefan-Boltzmann estimate).",
+  "test": "Compare the framework's emission by swap rate with the M^3 law.",
+  "cost": "a day (needs an emission rule at saturation)",
+  "source_status": "checked",
+  "cites": [
+   "hawking1975",
+   "page1976"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-058",
+  "name": "Myrheim-Meyer dimension of the causal order",
+  "tier": 2,
+  "source": "memory (causal-set dimension estimator; the expected ordering fraction for d = 4 not computed). [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "For a Minkowski sprinkling in d dimensions the ordering fraction is a known function of d.",
+  "test": "Compute the Myrheim-Meyer ordering fraction on the lattice's causal order.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "myrheim1978"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-642"
+  ],
+  "runs": [
+   1669
+  ]
+ },
+ {
+  "id": "H-059",
+  "name": "Benincasa-Dowker action",
+  "tier": 2,
+  "source": "Benincasa, Dowker, arXiv:1001.2725 (snippet).",
+  "statement": "A retarded nonlocal d'Alembertian which in 4D approximates box - R/2 in expectation; the action sums element-count combinations (2D form S = 2(N - 2 N_1 + 4 N_2 - 2 N_3)); typical causal sets deviate far from the mean.",
+  "test": "Apply the same count of intervals to the lattice's causal order and see whether the action is stationary for the flat lattice; its variation under a mass insertion (marking) should give R proportional to the count density.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "benincasa2010"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-060",
+  "name": "Swerves",
+  "tier": 2,
+  "source": "Dowker, Henson, Sorkin, gr-qc/0311055; Philpott, Dowker, Sorkin, Phys. Rev. D 79, 124047 (2009), arXiv:0810.5591 (snippets; we order is the published one, checked on the APS page 10 Dec 2026; arXiv lists Dowker first).",
+  "statement": "Lorentz-invariant diffusion in momentum from discreteness, with one phenomenological parameter.",
+  "test": "Compute the diffusion tensor; it is Lorentz-invariant only if the noise is a boost-invariant Poisson.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "dowker2004",
+   "philpott2009"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-061",
+  "name": "Loop quantum cosmology bounce density",
+  "tier": 2,
+  "source": "Ashtekar, Pawlowski, Singh, gr-qc/0602086, gr-qc/0604013, gr-qc/0607039 (titles and the Planck-scale statement read). The value rho_c about 0.41 rho_Pl is memory and was not found on a page.",
+  "statement": "The big bang is replaced by a bounce at a critical density of the order of the Planck density.",
+  "test": "Compare the framework's saturation density with 0.41.",
+  "cost": "minutes once the saturation count is defined",
+  "source_status": "checked",
+  "cites": [
+   "ashtekar2006a",
+   "ashtekar2006b",
+   "ashtekar2006c"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-062",
+  "name": "LQG area gap and the graviton propagator limit",
+  "tier": 2,
+  "source": "memory: area spectrum 8 pi gamma l_P^2 sum sqrt(j(j+1)); the graviton propagator recovering 1/r^2 in spin foams (Bianchi, Modesto, Rovelli, Speziale 2006): not searched. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Memory: area spectrum 8 pi gamma l_P^2 sum sqrt(j(j+1)); the graviton propagator recovering 1/r^2 in spin foams (Bianchi, Modesto, Rovelli, Speziale 2006): not searched.",
+  "test": "The lattice Green's function on BCC: the leading cubic correction to 1/r should be quadrupolar cubic harmonic, about 1/r^3 relative.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "rovelli1995",
+   "bianchi2006"
+  ],
+  "state": "hollow",
+  "records": [
+   "CRY-826"
+  ],
+  "runs": [],
+  "note": "Still hollow: the LQG statements are not touched. The lattice part of its test is answered: the steady count is (1/(pi rho))[1 - (5/16) K_4/rho^2 + ...], no relative 1/rho term, a cubic harmonic at relative order 1/rho^2 (CRY-826). The test's own wording of the fail condition is ambiguous on this point."
+ },
+ {
+  "id": "H-063",
+  "name": "Regge calculus",
+  "tier": 2,
+  "source": "memory: Regge calculus converges to GR as the triangulation is refined (Cheeger-Muller-Schrader); not searched. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Memory: Regge calculus converges to GR as the triangulation is refined (Cheeger-Muller-Schrader); not searched.",
+  "test": "As stated; low priority.",
+  "cost": "low priority",
+  "source_status": "checked",
+  "cites": [
+   "regge1961",
+   "cheeger1984"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-064",
+  "name": "The Weyl walk on the body-centred cubic lattice",
+  "tier": 2,
+  "source": "Raynal, arXiv:1703.05890; Bisio, D'Ariano, Perinotti, Tosini, arXiv:1601.04842; D'Ariano, Perinotti, arXiv:1306.1934; Bialynicki-Birula, hep-th/9304070 (N5 section A).",
+  "statement": "The Weyl automaton on BCC with four neighbour directions j = 1..4 and transition matrices A_j fixed by a tetrahedral Gram matrix (N5: diagonal 1/3, off-diagonal -1/3 type; the page says \"diagonal 3, off-diagonal -1 up to normalisation\": the two forms differ by normalisation); small k: 1 + i k.sigma; exact dispersion cos w_+/- = cos kx cos ky cos kz +/- sin kx sin ky sin kz.",
+  "test": "Done: computed on the tower and set against the source; see the record.",
+  "cost": "done",
+  "source_status": "checked",
+  "cites": [
+   "raynal2017",
+   "bisio2015b",
+   "dariano2014",
+   "bialynickibirula1994"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-611",
+   "CRY-699",
+   "CRY-636"
+  ],
+  "runs": [
+   1653,
+   1717
+  ],
+  "note": "Records only: the forward block is exactly the published walk (CRY-636)."
+ },
+ {
+  "id": "H-065",
+  "name": "Dirac from a left and a right Weyl walk",
+  "tier": 2,
+  "source": "Raynal, arXiv:1703.05890; Bisio et al., arXiv:1601.04842 (N5 section B).",
+  "statement": "Dirac walk B(k,s) = [[s A(k), i sqrt(1-s^2)], [i sqrt(1-s^2), s A^dagger(k)]], with spectrum cos w_+/- = s (cos kx cos ky cos kz +/- sin kx sin ky sin kz); m = sqrt(1 - s^2); in 1601.04842 U_k = [[n A_k, i m 1], [i m 1, n A_k^dagger]], n^2 + m^2 = 1; in 1D w(k) = arccos(sqrt(1 - m^2) cos k), reducing to w^2 = k^2 + m^2.",
+  "test": "Done: computed on the tower and set against the source; see the record.",
+  "cost": "done",
+  "source_status": "checked",
+  "cites": [
+   "raynal2017",
+   "bisio2015b"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-617",
+   "CRY-623",
+   "CRY-726"
+  ],
+  "runs": [
+   1657
+  ],
+  "note": "Records only: the shell cos w = cos m cos phi in Lean (CRY-623, CRY-726)."
+ },
+ {
+  "id": "H-066",
+  "name": "The photon as a pair of Weyl fermions",
+  "tier": 2,
+  "source": "Bisio, D'Ariano, Perinotti, \"Quantum Cellular Automaton Theory of Light\", Ann. Phys. 368 (2016) 177, arXiv:1407.6928 (abstract); arXiv:1601.04842 (N5 section C).",
+  "statement": "The photon is a composite of two correlated massless fermions; Maxwell only for small k; dispersive propagation in vacuum, a small longitudinal polarisation, a saturation effect from the fermionic nature.",
+  "test": "Done: computed on the tower and set against the source; see the record.",
+  "cost": "done",
+  "source_status": "checked",
+  "cites": [
+   "bisio2016a",
+   "bisio2015b"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-622",
+   "CRY-669",
+   "CRY-671",
+   "CRY-805",
+   "CRY-820",
+   "CRY-876"
+  ],
+  "runs": [
+   1659
+  ],
+  "note": "Moved down, not for a put-in: CRY-622 (the left chi with the antiparticle of the right chi: neutral, massless, helicity +-1 on an axis) is now marked not to be cited as light, and Maxwell's equations are reached for another object, the S8 = -1 band of one walker (CRY-805, CRY-820). Reached: a pair of Weyl walkers with the photon's quantum numbers. Missing: Maxwell at small k for that pair, or a proof that the S8 = -1 band is that pair. After batch 4 (2 Dec): Maxwell on the pair at zero relative momentum in Lean; the walk's own three-vector band is a different object from the pair."
+ },
+ {
+  "id": "H-067",
+  "name": "Truini-Marrani-Rios-Irwin: e12 with e8 internal",
+  "tier": 3,
+  "source": "P. Truini, A. Marrani, M. Rios, K. Irwin, \"Space, Matter and Interactions in a Quantum Early Universe. Part I: Kac-Moody and Borcherds Algebras\", arXiv:2012.10227 (abstract found; N2 read the body from a local PDF text extraction.",
+  "statement": "An infinite-dimensional Lie algebra extending e8, the e8 roots representing charges and spin of elementary particles; its root lattice is Lorentzian; the subspace of the lattice complementary to e8 is interpreted as momentum space.",
+  "test": "Read the paper in full, section 2.3 first; compare their e8-inside-e12 charge assignment with the framework's, and their argument for why Distler-Garibaldi does not bite with H-002's test (a).",
+  "cost": "a day (comparison; reading)",
+  "source_status": "checked",
+  "cites": [
+   "truini2020"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-643",
+   "CRY-531",
+   "CRY-645",
+   "CRY-831"
+  ],
+  "runs": [],
+  "note": "Reached: the Lorentzian lattice of E12 and the complement of E8 with Gram 1 - J, det -3 (CRY-531, Lean); their paper read (CRY-643). Missing: the Lie algebra, their charge-and-spin assignment, and how their momentum reading of the complement relates to ours (a frame number along a link is minus the walk's coordinate, its Fourier partner the momentum, CRY-831)."
+ },
+ {
+  "id": "H-068",
+  "name": "E10 / E11 programmes and their open problems",
+  "tier": 3,
+  "source": "Damour, Henneaux, Nicolai, hep-th/0207267; West, \"E11 and M theory\", CQG 18 (2001) 4443, hep-th/0104081; Bergshoeff, Hohm, Kleinschmidt, Nicolai, Nutma, Palmkvist, arXiv:0810.5767; Kleinschmidt-Nicolai hep-th/0603205; Damour-Kleinschmidt-Nicolai hep-th/0606105, \"K(E10), supergravity and fermions\", JHEP 0608:046 (2006) (checked on arXiv and Crossref, 10 Dec 2026; abstract not opened); arXiv:1504.01586 (Kleinschmidt, Nicolai, \"Standard model fermions and K(E10)\").",
+  "statement": "E10: null geodesic motion on E10/K(E10) equals the small-tension expansion of 11D supergravity to at least height 30, mismatches above the lowest levels, gauge couplings and gradients speculative.",
+  "test": "Compare the E11 reading of space-time (a representation) with the complement reading; do not use the algebra beyond its root lattice without addressing the open problems.",
+  "cost": "new structure",
+  "source_status": "checked",
+  "cites": [
+   "damour2002",
+   "west2001",
+   "bergshoeff2009",
+   "kleinschmidt2006",
+   "damour2006",
+   "kleinschmidt2015"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-069",
+  "name": "U-duality groups E_n of 11D supergravity on T^n",
+  "tier": 3,
+  "source": "Cremmer-Julia 1978 (cited as Cremmer, Julia, \"The SO(8) supergravity\", Nucl. Phys. B159, 141 (1979), checked on Crossref); Cremmer, Julia, Lu, Pope, \"Dualisation of dualities\", hep-th/9710119 (search summary); Hull-Townsend hep-th/9410167 (found).",
+  "statement": "D = 4 maximal supergravity has global non-compact E7(7), 56 = 28 field strengths plus duals, scalar coset E7(7)/SU(8), 70 scalars; D = 5: E6(6)/USp(8), 27 vectors, 42 scalars; D = 3: E8(8)/SO(16). Type II on T^6 gives N = 8 supergravity with E7 symmetry, broken by quantum effects to E7(Z), conjectured as an exact U-duality.",
+  "test": "Set the table beside the framework's ladder of E_n storeys.",
+  "cost": "a day (est.)",
+  "source_status": "checked",
+  "cites": [
+   "cremmer1979",
+   "cremmer1998",
+   "hull1995"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-070",
+  "name": "Heterotic string: E8 x E8 and SO(32)",
+  "tier": 3,
+  "source": "Wikipedia (heterotic string page); arXiv:0909.1799 and Mourad hep-th/9709012, arXiv:1203.5789 (search summaries); Green, Schwarz, Phys. Lett. B 149, 117 (1984) and Gross, Harvey, Martinec, Rohm, Phys. Rev. Lett. 54, 502 (1985) (checked on Crossref, 10 Dec 2026; not opened).",
+  "statement": "The 16 extra left-moving bosonic dimensions (26 - 10) are compactified on an even self-dual lattice; there are two even self-dual lattices in 16 dimensions, giving the HE string (E8 x E8) and the HO string (Spin(32)/Z2, memory for the quotient); these are the only anomaly-free gauge groups coupling to 10D N = 1 supergravity; E8 x U(1)^248 and U(1)^496 are anomalous.",
+  "test": "State what the framework shares with the E8 lattice here (even self-dual rank 8) and what it does not.",
+  "cost": "a day (est.)",
+  "source_status": "checked",
+  "cites": [
+   "green1984",
+   "gross1985"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-071",
+  "name": "The two countings: 11 - n and n - 8",
+  "tier": 3,
+  "source": "N2 part 2.6 (my arithmetic, no source); the E_n lattice fact in H-067.",
+  "statement": "In U-duality, n torus directions leave 11 - n space-time dimensions with group E_n (n <= 8). In the framework, n labels E_n with the complement of E8 of rank n - 8 and signature (n - 9, 1); E12 gives 4.",
+  "test": "Examine whether the identity D_UD + rank(complement) = 3 means anything beyond arithmetic; compare with West's E11 space-time as the l1 representation.",
+  "cost": "a day (est.)",
+  "source_status": "checked",
+  "cites": [
+   "truini2020",
+   "cremmer1998"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-072",
+  "name": "Swampland, de Sitter conjecture, landscape",
+  "tier": 3,
+  "source": "Palti, arXiv:1903.06239 (abstract); Palti's CERN slides (search summary); Dasgupta et al. and lecture notes (summary).",
+  "statement": "The swampland programme asks which low-energy theories can be completed into quantum gravity (weak gravity conjecture, compactifications, de Sitter conjecture: no de Sitter vacua in string theory, so dark energy would not be a cosmological constant; the boundary of the conjecture is debated).",
+  "test": "State which swampland criteria the framework meets or is silent on.",
+  "cost": "new structure",
+  "source_status": "checked",
+  "cites": [
+   "palti2019",
+   "obied2018"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-073",
+  "name": "Axiomatic reconstructions of quantum theory",
+  "tier": 3,
+  "source": "Hardy, \"Quantum theory from five reasonable axioms\", quant-ph/0101012 (page): probabilities, simplicity (K = K(N)), subspaces, composite systems K = K_A K_B, continuity.",
+  "statement": "Hardy, \"Quantum theory from five reasonable axioms\", quant-ph/0101012 (page): probabilities, simplicity (K = K(N)), subspaces, composite systems K = K_A K_B, continuity.",
+  "test": "Check purification and tomographic locality on the view from inside.",
+  "cost": "new structure",
+  "source_status": "checked",
+  "cites": [
+   "hardy2001"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-074",
+  "name": "'t Hooft's cellular automaton",
+  "tier": 3,
+  "source": "'t Hooft, arXiv:1405.1548 (v3, Dec 2015; book, Springer 2016; page, abstract): quantum mechanics as a tool; models classical in essence but analysed with quantum techniques; claims to eliminate collapse and the measurement problem.",
+  "statement": "'t Hooft, arXiv:1405.1548 (v3, Dec 2015; book, Springer 2016; page, abstract): quantum mechanics as a tool; models classical in essence but analysed with quantum techniques; claims to eliminate collapse and the measurement problem.",
+  "test": "Reduce the walk to 1+1 and check it is exactly an automaton with ones and zeros (a unitary permutation of occupation numbers); then ask whether the (3,1) walk survives that (it is a quantum walk with amplitudes, so N3 expects no).",
+  "cost": "minutes in 1+1; new structure beyond",
+  "source_status": "checked",
+  "cites": [
+   "thooft2016"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-075",
+  "name": "Connes' spectral standard model",
+  "tier": 3,
+  "source": "Chamseddine, Connes, \"Resilience of the spectral standard model\", JHEP 09 (2012) 104, arXiv:1208.1030 (page); finite algebra C + H + M3(C), KO-dimension 6 (memory); the mass relation sum(m_e^2 + m_nu^2 + 3 m_u^2 + 3 m_d^2) = 8 M_W^2 at tree level at high scale (memory).",
+  "statement": "The first prediction, Higgs about 160 to 180 GeV, failed; repaired by a real scalar singlet sigma coupled to the Higgs and tied to the right-handed neutrino Majorana mass, Higgs mass compatible with 125.5 GeV.",
+  "test": "A comparison of how structures fail; if the framework adopts a Connes-like finite algebra, its predicted Higgs mass or mass-sum rule must be checked against data.",
+  "cost": "new structure",
+  "source_status": "checked",
+  "cites": [
+   "chamseddine2012"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": []
+ },
+ {
+  "id": "H-076",
+  "name": "Octonionic and E8 constructions of the Standard Model",
+  "tier": 3,
+  "source": "Manogue, Dray, Wilson, \"Octions: an E8 description of the Standard Model\", J. Math. Phys. 63, 081703 (2022), arXiv:2204.05310 (page): su(3)+su(2)+u(1) and Lorentz so(3,1) as elements of e8(-24); \"naturally contains\" SO(10), SU(5), SU(4) x SU(2) x SU(2); a mechanism for exactly three generations.",
+  "statement": "The published E8 constructions embed one generation of gauge content; none derives Yukawas or masses. The framework's D5 x A3 chain with 4 x 16 is in the same family and must meet the same criticisms (the 248 is real, so a chiral spectrum needs extra input).",
+  "test": "A root-system count check (minutes); whether the framework's chirality and family number are forced.",
+  "cost": "new structure (counts: minutes)",
+  "source_status": "checked",
+  "cites": [
+   "manogue2022"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-633",
+   "CRY-213",
+   "CRY-838",
+   "CRY-216"
+  ],
+  "runs": [],
+  "note": "Reached, the comparison it asks: the count (248 under SO(10) x SU(4): 45 + 15 + 60 + 64 + 64, CRY-633; 99 multiplets under the standard model, CRY-213); the extra input chirality needs, named (one walker for each chi, CRY-838, Lean); the family number as three alike and a fourth (CRY-216). Missing, as for every published construction: Yukawas and masses beyond Koide's form."
+ },
+ {
+  "id": "H-077",
+  "name": "Fermion-doubling cures in QCA",
+  "tier": 3,
+  "source": "Bakircioglu, Arnault, Arrighi, arXiv:2505.07900 (abstract and part of the body): QCAs suffer fermion doubling; a \"flavoring-without-staggering\" covering-map construction removes it without breaking chiral symmetry.",
+  "statement": "Bakircioglu, Arnault, Arrighi, arXiv:2505.07900 (abstract and part of the body): QCAs suffer fermion doubling; a \"flavoring-without-staggering\" covering-map construction removes it without breaking chiral symmetry.",
+  "test": "Apply the flavouring construction to the framework's walk; see what it does to the count in H-004.",
+  "cost": "a day (est.)",
+  "source_status": "checked",
+  "cites": [
+   "bakircioglu2025",
+   "nielsen1981a",
+   "nielsen1981b"
+  ],
+  "state": "hollow",
+  "records": [
+   "CRY-636"
+  ],
+  "runs": [],
+  "note": " (10 Dec: merged with the hostile read's entry for the same work: Fermion doubling in quantum cellular automata, and its covering-map cure; its reading: hollow.)"
+ },
+ {
+  "id": "H-078",
+  "name": "e12's tachyon-like simple roots",
+  "tier": 1,
+  "source": "Truini, Marrani, Rios, Irwin, arXiv:2012.10227 (Part I, Sec. 4, P.2 and P.3; read in full, CRY-643)",
+  "statement": "In e12 and de12 the three simple roots alpha_-1, alpha_000 and alpha_00 have positive norm and tachyon-like momenta; the authors leave e12 for a Borcherds algebra B12 for this reason (and for the Serre relations, H-081).",
+  "test": "Split the simple roots of E12 into E8 and complement parts and check what the tick uses of them (norm, momentum part, null links); whether the framework's tick meets the tachyon-like roots or the Serre-relation problem.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "truini2020"
+  ],
+  "state": "escaped",
+  "records": [
+   "CRY-645",
+   "CRY-652"
+  ],
+  "runs": [
+   1671
+  ]
+ },
+ {
+  "id": "H-079",
+  "name": "Bell violation by the framework's own light pair",
+  "tier": 1,
+  "source": "Pawlowski, Paterek, Kaszlikowski, Scarani, Winter, Zukowski, Nature 461, 1101 (2009), arXiv:0905.2292 (page).",
+  "statement": "Quantum correlations reach CHSH 2 sqrt 2 (Tsirelson); local variables give at most 2. The framework's light pair (CRY-622) should violate the local bound if it is to carry entanglement.",
+  "test": "Compute CHSH on the light pair as built (a product helicity state, value exactly 2 in run 1669) and on a pair after a meeting; a meeting for the light pair does not exist in 3D (CRY-631). Filled (1 Dec, night): E = cos 2(a - b) and S = 2 sqrt2 in Lean for the tower's helicity turns on the eight links; written on it: the source state is put in (forced in a run, not in Lean); the local bound is the older layer's theorem.",
+  "cost": "new structure",
+  "source_status": "checked",
+  "cites": [
+   "pawlowski2009",
+   "tsirelson1980"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-642",
+   "CRY-650",
+   "CRY-666",
+   "CRY-724",
+   "CRY-735",
+   "CRY-740"
+  ],
+  "runs": [
+   1669,
+   1676,
+   1684,
+   1741,
+   1749,
+   1755
+  ]
+ },
+ {
+  "id": "H-080",
+  "name": "The perihelion advance (PPN beta = 1)",
+  "tier": 1,
+  "source": "PPN formalism (Will); perihelion factor (2 + 2 gamma - beta)/3; as in the note on H-014 (memory) [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "GR has beta = 1, so the perihelion advance is (2 + 2 gamma - beta)/3 = 1 times the Newtonian-corrected value; beta = 1/2 would give the factor 7/6.",
+  "test": "Second order of the two working rules (CRY-640): whether the ruler feeds the counts (beta = 1/2, perihelion 7/6) or not (beta = 1), the second-order field equation of the counts on the stretched net. Filled (1 Dec, night): written on it: the two working rules; counts on the joins; the orbit's integral computed, not Lean.",
+  "cost": "a day, new structure",
+  "source_status": "checked",
+  "cites": [
+   "will2014",
+   "einstein1915"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-646",
+   "CRY-649",
+   "CRY-651",
+   "CRY-660",
+   "CRY-662",
+   "CRY-144",
+   "CRY-753"
+  ],
+  "runs": [
+   1672,
+   1675,
+   1683,
+   1686
+  ],
+  "note": "Records only: the perihelion for any eccentricity in Lean (CRY-144, CRY-753)."
+ },
+ {
+  "id": "H-081",
+  "name": "e12's Serre relations and opposite-momentum partners",
+  "tier": 1,
+  "source": "Truini, Marrani, Rios, Irwin, arXiv:2012.10227 (Part I, Sec. 4, P.2; read in full, CRY-643)",
+  "statement": "In e12 and de12 the Serre relations would need modifying so that roots of opposite 3-momentum can be paired (their auxiliary roots alpha + m delta~, not roots of e9).",
+  "test": "Check whether anything the tick computes uses a bracket or a root with the spatial direction of one link reversed at equal time (run 1671).",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "truini2020"
+  ],
+  "state": "evaded",
+  "records": [
+   "CRY-645"
+  ],
+  "runs": [
+   1671
+  ]
+ },
+ {
+  "id": "H-082",
+  "name": "Three different family masses",
+  "tier": 1,
+  "source": "Measured charged-lepton and quark masses: three distinct values per type (PDG)",
+  "statement": "Each of the charged leptons, the up-type and the down-type quarks has three generations with three distinct masses.",
+  "test": "The copy structure of the mass coupling: whether a mass coupling built from E8 roots can give three different values per type (run 1670: the (10,6) hop gives a skew copy block, singular values in equal pairs).",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "pdg2026"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-644",
+   "CRY-647",
+   "CRY-648",
+   "CRY-654",
+   "CRY-657",
+   "CRY-658",
+   "CRY-661",
+   "CRY-664",
+   "CRY-668",
+   "CRY-670",
+   "CRY-674",
+   "CRY-675",
+   "CRY-676",
+   "CRY-677",
+   "CRY-679",
+   "CRY-680",
+   "CRY-682",
+   "CRY-683",
+   "CRY-687",
+   "CRY-843",
+   "CRY-846"
+  ],
+  "runs": [
+   1670,
+   1673,
+   1674,
+   1678,
+   1680,
+   1681,
+   1685,
+   1689,
+   1691,
+   1694,
+   1695,
+   1696,
+   1697,
+   1698,
+   1701,
+   1702,
+   1704
+  ],
+  "note": "Reached: three different charged-lepton masses, with the phase 2/9 put in (CRY-843). Missing: the quarks. Three distinct up and down masses come only with amounts solved from the data (CRY-846); nothing fixes them."
+ },
+ {
+  "id": "H-083",
+  "name": "Gravitational waves: two tensor polarisations at the speed of light",
+  "tier": 1,
+  "source": "Measured (LIGO/Virgo; from memory, not read). Raised by the reading of Weinberg-Witten and Loebbert, notes/papers/fetched-papers-read-2026-12-01.md [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Gravitational waves are observed with two transverse tensor polarisations travelling at c. A metric set by one scalar count field through a clock and a ruler, diag(N^2, -psi^4 delta), has no transverse-traceless part: its waves, if any, would be a breathing mode.",
+  "test": "Find the equation for how the count field changes in time and what waves the two working rules carry; compare polarisation and speed.",
+  "cost": "needs new structure",
+  "source_status": "checked",
+  "cites": [
+   "abbott2016",
+   "abbott2017b"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-653",
+   "CRY-655",
+   "CRY-656",
+   "CRY-659",
+   "CRY-663",
+   "CRY-667",
+   "CRY-669",
+   "CRY-671",
+   "CRY-672",
+   "CRY-673",
+   "CRY-686",
+   "CRY-693",
+   "CRY-700",
+   "CRY-712",
+   "CRY-729",
+   "CRY-730"
+  ],
+  "runs": [
+   1677,
+   1679,
+   1682,
+   1687,
+   1688,
+   1690,
+   1692,
+   1693,
+   1699,
+   1709,
+   1715,
+   1725,
+   1746,
+   1748
+  ],
+  "note": "Reached: the shape of a helicity-2 carrier (a symmetric pair of triplet quanta, helicities +-2 at c, equal sharing put in, CRY-669). Missing: a wave law of its own; none found at E12 to E14, and the links' own rule radiates six states (CRY-730)."
+ },
+ {
+  "id": "H-084",
+  "name": "Jackiw-Rebbi zero modes at a sign flip of the mass",
+  "tier": 2,
+  "source": "R. Jackiw and C. Rebbi, Phys. Rev. D 13, 3398 (1976), Sec. II, Eqs. (2.3), (2.6), (2.8), (2.25): read in full",
+  "statement": "A Dirac field whose mass changes sign across a wall has a normalisable zero mode psi_0 = N exp[-G int_0^x V] s^+, amplitude e^{-m|x|}, density e^{-2m|x|}, one per two-component species, with fermion number +-1/2.",
+  "test": "A sign flip of the meeting angle on the walk: decay rate and number of zero modes.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "jackiw1976"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-631",
+   "CRY-666",
+   "CRY-855"
+  ],
+  "runs": [
+   1660,
+   1684,
+   1789
+  ],
+  "note": "Reached: zero modes at a sign flip of the mass, density decaying as e^{-2m|x|} (CRY-631), charge 1/2 per zero mode on a smooth wall with the sea filled (CRY-666; antisymmetry put in). Missing: the count of one zero mode per two-component species."
+ },
+ {
+  "id": "H-085",
+  "name": "Light and gravitational waves travel at the same speed",
+  "tier": 1,
+  "source": "Measured: the 2017 neutron-star merger with its gamma-ray burst, speeds equal to about one part in 10^15 (from memory, not read) [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Gravitational waves and light from the same event arrive together: their speeds are equal to about one part in 10^15.",
+  "test": "Which cone the framework's tensor waves live on: the null links' cone (speed sqrt3/2) or the net's light cone (1/2); see the cone finding of run 1677.",
+  "cost": "new structure",
+  "source_status": "checked",
+  "cites": [
+   "abbott2017"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-656",
+   "CRY-653",
+   "CRY-659",
+   "CRY-663",
+   "CRY-667",
+   "CRY-669",
+   "CRY-671",
+   "CRY-672",
+   "CRY-673",
+   "CRY-686",
+   "CRY-712",
+   "CRY-729",
+   "CRY-730"
+  ],
+  "runs": [
+   1677,
+   1679,
+   1682,
+   1687,
+   1688,
+   1690,
+   1692,
+   1693,
+   1699,
+   1725,
+   1746,
+   1748
+  ],
+  "note": "Reached: light and the put-in tensor band arrive together at every order at equal K (CRY-669). Missing: the tower's own tensor wave (H-083)."
+ },
+ {
+  "id": "H-086",
+  "name": "Kaluza-Klein: a metric with one hidden direction gives gravity, a vector field and a scalar",
+  "tier": 2,
+  "source": "Kaluza 1921, Klein 1926 (from memory, not read) [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "A metric on four space-time dimensions plus one hidden direction splits into the four-dimensional metric, a vector field (the Kaluza-Klein photon) and a scalar (g_yy).",
+  "test": "Whether the four pair counts of E13's fifth link (the scalar g_yy and the vector g_ya of run 1687) behave as an electromagnetic potential for the framework's charges.",
+  "cost": "new structure",
+  "source_status": "checked",
+  "cites": [
+   "kaluza1921",
+   "klein1926"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-663",
+   "CRY-673"
+  ],
+  "runs": [
+   1687,
+   1693
+  ],
+  "note": "Reached: E13's fifth link gives ten pair counts, 1 + 4 + 5, the Kaluza-Klein shape (CRY-663, CRY-673). Missing: that the vector part acts as an electromagnetic potential on the framework's charges."
+ },
+ {
+  "id": "H-087",
+  "name": "Pair creation at a supercritical step and in a field (Klein, Schwinger)",
+  "tier": 2,
+  "source": "Sauter 1931; Schwinger, Phys. Rev. 82, 664 (1951) (from memory, not read); the automaton's Klein step: Bisio, D'Ariano, Tosini, arXiv:1305.0461, Sec. IV (read through a summariser, notes/papers/walk-papers-read-2026-12-01.md) [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Above a step height 2m a Dirac field creates pairs at a rate given by the transmission formula, (1/2 pi) integral T d epsilon over the window; in a uniform field E the pair rate carries the factor exp(-pi m^2/(eE)) (c = 1).",
+  "test": "Many walkers with a filled sea on the walk: count pairs at a sharp step and in a uniform field, compare with the lattice transmission and the continuum exponent.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "klein1929",
+   "sauter1931",
+   "schwinger1951",
+   "bisio2013"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-666"
+  ],
+  "runs": [
+   1684
+  ],
+  "note": "Reached: Klein pair rates match the lattice transmission at both gaps (CRY-666; antisymmetry put in). Missing: the continuum factor exp(-pi m^2/(eE)); the walk's exponent is its own a(m); no interacting field."
+ },
+ {
+  "id": "H-088",
+  "name": "Radiation by an accelerated charge (Larmor)",
+  "tier": 2,
+  "source": "Larmor 1897 (from memory, not read) [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "An accelerated charge radiates with power P = (2/3) q^2 a^2 (Gaussian units, c = 1).",
+  "test": "Needs a dynamical field or an interaction between the walker and a field; free walkers in an external field cannot radiate.",
+  "cost": "new structure",
+  "source_status": "checked",
+  "cites": [
+   "larmor1897"
+  ],
+  "state": "hollow",
+  "records": [
+   "CRY-666"
+  ],
+  "runs": [
+   1684
+  ]
+ },
+ {
+  "id": "H-089",
+  "name": "Koide's relation Q = 2/3 alone",
+  "tier": 1,
+  "source": "Y. Koide, 1982 (memory; not read); the value as in H-022 [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "(m_e + m_mu + m_tau)/(sqrt m_e + sqrt m_mu + sqrt m_tau)^2 = 2/3 for the charged leptons, to about 1e-5 with pole masses.",
+  "test": "Three events of two round the families give Q = (1 + 2p)/3 for every phase (Lean FamilyTriangle; run 1745): 2/3 at hop share 1/2. Put in: the family coupling is a sum of three events of two in a fixed order; the mass is the square of the eigenvalue. Filled (1 Dec, night): written on it: three events of two in a fixed cyclic order, each of hop share one half; mass as the square of an eigenvalue; the angle free, up to pi/12.",
+  "cost": "small",
+  "source_status": "checked",
+  "cites": [
+   "koide1982",
+   "koide1983"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-664",
+   "CRY-725",
+   "CRY-728",
+   "CRY-731",
+   "CRY-843"
+  ],
+  "runs": [
+   1745,
+   1747,
+   1750
+  ],
+  "note": "Records only: the measured Q with the 2026 tau (CRY-843)."
+ },
+ {
+  "id": "H-090",
+  "name": "The quadrupole formula for gravitational radiation",
+  "tier": 1,
+  "source": "A. Einstein, 1918 (memory; not read) [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "A slowly moving source radiates P = (G/5c^5) <d^3 Q_ij/dt^3 d^3 Q_ij/dt^3>, in two polarisations of helicity 2.",
+  "test": "Run 1746: a conserved source (bodies' u_a u_b plus the field's stress) radiates 0.99 to 1.02 of the quadrupole power through a put-in tensor wave operator; run 1748: the links' own scattering rule radiates six states (2 : 2 : 1), not two. Owed: a two-state tensor wave of the tower's own.",
+  "cost": "small",
+  "source_status": "checked",
+  "cites": [
+   "einstein1918"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-729",
+   "CRY-730",
+   "CRY-712",
+   "EIN-086"
+  ],
+  "runs": [
+   1746,
+   1748
+  ],
+  "note": "Reached: the quadrupole formula (1/5)(A:A - (tr A)^2/3) from field, flow and tensor parts on the earlier layer (EIN-086, Lean), and 0.99 to 1.02 of it through a put-in tensor wave (run 1746). Missing: a two-state tensor wave of the tower's own; its own rule radiates six states (CRY-730)."
+ },
+ {
+  "id": "H-091",
+  "name": "Coxeter-plane theorem and affine Toda masses (Perron-Frobenius components)",
+  "tier": 3,
+  "source": "Kostant; Freeman, Dorey and others on affine Toda (memory; not searched); literature not searched [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "The radii of the Coxeter element's orbits in its first plane are the Perron-Frobenius components of the Cartan matrix; the affine Toda masses are the same numbers.",
+  "test": "Compare CRY-688 and CRY-691 (radii = 2 PF; the highest root in the orbit of the largest component) with the published statements.",
+  "cost": "small",
+  "source_status": "checked",
+  "cites": [
+   "kostant1959",
+   "kostant2010",
+   "freeman1991",
+   "dorey1991",
+   "fringliao1991"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-563",
+   "CRY-568",
+   "CRY-688",
+   "CRY-691"
+  ],
+  "runs": [
+   1705,
+   1707
+  ],
+  "note": "Reached: the radii of the eight orbits of thirty in the first Coxeter plane are the Perron-Frobenius components, r = 2|q_1(k)| (CRY-563, 40 digits; sqrt2 PF_a in eleven types, CRY-691), the square roots of 30 - sum n_i s_i are the same eight numbers (CRY-568), and these are the affine Toda masses (Kostant 2010; Fring, Liao, Olive 1991: refs kostant2010, fringliao1991). Computed, not Lean."
+ },
+ {
+  "id": "H-092",
+  "name": "Unimodular systems and zonotope counts of a Coxeter orbit",
+  "tier": 3,
+  "source": "literature not searched; a standard reference for zonotopes, bases of a list of vectors and box-spline quasi-polynomials is cited, De Concini, Procesi, Topics in Hyperplane Arrangements, Polytopes and Box-Splines (Springer, 2010) (refs deconcini2010, listing); whether it gives the counts asked was not checked. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Whether the count of bases of a Coxeter orbit's lines (2025 for E8's fifteen) and its quasi-polynomial in the window length are known.",
+  "test": "Search the literature on totally unimodular root subsystems and zonotopes; compare CRY-704, CRY-711, CRY-713, CRY-716.",
+  "cost": "small",
+  "source_status": "checked",
+  "cites": [
+   "deconcini2010"
+  ],
+  "state": "hollow",
+  "records": [
+   "CRY-704",
+   "CRY-711",
+   "CRY-713",
+   "CRY-716"
+  ],
+  "runs": [
+   1722,
+   1729,
+   1730,
+   1732
+  ]
+ },
+ {
+  "id": "H-093",
+  "name": "Neutron interference in the Earth's gravity (Colella, Overhauser, Werner)",
+  "tier": 1,
+  "source": "R. Colella, A. W. Overhauser, S. A. Werner, Phys. Rev. Lett. 34 (1975) 1472 (memory; not read) [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "A matter wave split over two paths at heights differing by h for a time T acquires a phase difference m g h T/hbar: a measured effect of gravity on a quantum phase.",
+  "test": "From the tower: a body's rest phase per tick is the mass angle times the local clock N (Physics/Masses/ThreeFamiliesOneClock); two paths at different potential for the same number of ticks differ in phase by m (N_1 - N_2) n; with N = 1 - Phi to first order this is m g h T. Owed: the Lean statement on the tower's objects. Filled (1 Dec, night): the rest-phase difference m g h T/hbar with an explicit remainder, the fringe 2(1 + cos Delta) and proportionality to the mass, in Lean; written on it: the meeting acts only at advancing events; exact dealing at the clock's rate; the two working rules; bodies at rest on each arm (the form with wavelength and loop area is not reached).",
+  "cost": "small",
+  "source_status": "checked",
+  "cites": [
+   "colella1975"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-737"
+  ],
+  "runs": [
+   1754
+  ]
+ },
+ {
+  "id": "H-094",
+  "name": "Light's circle at R = 3M",
+  "tier": 1,
+  "source": "Standard textbook result for Schwarzschild's solution, e.g. Misner, Thorne, Wheeler, Gravitation (1973), ch. 25 (memory; not opened). [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Light has a circular path only at areal radius R = 3M; the critical impact parameter is 3 sqrt(3) M.",
+  "test": "From the tower's Hamiltonian for light: where is a circle a solution. Listed after the night's file was written, before it was read (2 Dec).",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "misner1973"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-789",
+   "CRY-815"
+  ],
+  "runs": []
+ },
+ {
+  "id": "H-095",
+  "name": "Last stable circle at R = 6M",
+  "tier": 1,
+  "source": "Standard textbook result for Schwarzschild's solution, e.g. Misner, Thorne, Wheeler, Gravitation (1973), ch. 25 (memory; not opened). [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Circular motions of a body exist only for R > 3M and are stable only for R > 6M.",
+  "test": "From the motion in the shares: a circle forces V' = 0; stable iff V'' > 0. Filled (2 Dec): circles exist exactly for R > 3M and are stable exactly for R > 6M (CRY-823); written on it: stability of the effective potential; the two working rules and the harmonic profile.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "misner1973"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-789",
+   "CRY-823"
+  ],
+  "runs": []
+ },
+ {
+  "id": "H-096",
+  "name": "Koide's tau mass against the 2026 measurement",
+  "tier": 1,
+  "source": "Y. Koide, Lett. Nuovo Cimento 34, 201 (1982) and Phys. Lett. B 120, 161 (1983) (refs koide1982, koide1983; listed through Brannen's references); masses: Particle Data Group, 2026 listings (refs pdg2026).",
+  "statement": "Koide's relation Q = (m_e + m_mu + m_tau)/(sqrt m_e + sqrt m_mu + sqrt m_tau)^2 = 2/3, solved with m_e = 0.51099895069 MeV and m_mu = 105.6583755 MeV, gives m_tau = 1776.969 MeV; the 2026 measured value is 1776.93 +- 0.09 MeV.",
+  "test": "From the tower's Q = 2/3 (three events of two round the family triangle at hop share one half, mass as the square of an eigenvalue), solve for m_tau from m_e and m_mu and compare with the 2026 value.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "koide1982",
+   "koide1983",
+   "pdg2026"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-843",
+   "CRY-731",
+   "CRY-664",
+   "CRY-709"
+  ],
+  "runs": []
+ },
+ {
+  "id": "H-097",
+  "name": "Quark mixing: the 2026 CKM fit",
+  "tier": 2,
+  "source": "Particle Data Group, Review of Particle Physics 2026, review 12 'CKM Quark-Mixing Matrix' (1 June 2026), global fit eqs. 12.26 to 12.28, read in the PDF text on 2 Dec 2026 (notes/literature/pdg-ckm-2026.md; no key in spine/refs.json yet: pdg2026 there holds the lepton listings).",
+  "statement": "|V_us| = 0.22517(68), |V_cb| = 0.04189 +0.00081 -0.00069, |V_ub| = 0.003763 +0.000088 -0.000083, Jarlskog J = 3.16 +0.13 -0.11 e-5, CP phase delta = 1.154(25) rad.",
+  "test": "From E8 and the stack, with no number read off the mixing data: a mechanism (amounts on the Higgs-shaped roots of the family triangle or another) that gives these with the six quark masses kept.",
+  "cost": "new structure",
+  "source_status": "checked",
+  "cites": [
+   "pdg2026"
+  ],
+  "state": "hollow",
+  "records": [
+   "CRY-837",
+   "CRY-839",
+   "CRY-842",
+   "CRY-845",
+   "CRY-846",
+   "CRY-847",
+   "CRY-848",
+   "CRY-849",
+   "CRY-850",
+   "CRY-851"
+  ],
+  "runs": [
+   1782,
+   1783,
+   1784,
+   1785,
+   1786,
+   1787
+  ]
+ },
+ {
+  "id": "H-098",
+  "name": "Brill-Lindquist data for two bodies at rest",
+  "tier": 2,
+  "source": "D. R. Brill, R. W. Lindquist, 'Interaction Energy in Geometrostatics', Phys. Rev. 131, 471 (1963) (refs brill1963; abstract; the psi form from search summaries).",
+  "statement": "For bodies at rest on a slice of time symmetry the conformally flat metric psi^4 delta with psi = 1 + sum m_i/(2 r_i) solves the vacuum constraint; the interaction energy is negative and Newtonian at large separation.",
+  "test": "Whether the tower's two-body spatial factor psi = 1 + u, u the superposed excess, satisfies the time-symmetric constraint (G_00 = 0 for the static metric), and the total mass and interaction energy of that data.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "brill1963"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-775",
+   "CRY-793",
+   "CRY-855",
+   "CRY-896",
+   "CRY-916"
+  ],
+  "runs": [
+   1789
+  ],
+  "note": "After batch 4 (2 Dec): The spatial factor is theirs; the interaction coefficient is 1/4 against 1/2 for the tower's net-based own masses: a difference of definitions until the tower forces one. After batch 5 (3 Dec): a test body in the static metric gives their 1/2 to all orders; the 1/4 comes from the marking net's shielding rule; the layers disagree at second order (CRY-916)."
+ },
+ {
+  "id": "H-099",
+  "name": "The strut between two static masses",
+  "tier": 2,
+  "source": "P. S. Letelier, S. R. Oliveira, 'Superposition of Weyl solutions: the equilibrium forces', Class. Quantum Grav. 15, 421 (1998) (refs letelier1998; paper); S. Antoci, D.-E. Liebscher, L. Mihich, 'Revisiting Weyl's calculation of the gravitational pull in Bach's two-body solution' (2001) (refs antoci2001; paper).",
+  "statement": "In the static two-body solutions of Einstein's vacuum equations the bodies are held apart by a strut whose force is Newtonian only at leading order: F = (1/4)[exp(4 m1 m2/D^2) - 1] for two Chazy-Curzon particles; K = 2 pi ln[(d + l)(d + l')/(d (d + l + l'))] for the Bach-Weyl rods.",
+  "test": "The force carried by the stress that holds the tower's two bodies at rest, at every order in M/d, against the strut force.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "letelier1998",
+   "antoci2001"
+  ],
+  "state": "different",
+  "records": [
+   "CRY-793",
+   "CRY-818",
+   "CRY-822",
+   "CRY-833"
+  ],
+  "runs": [
+   1768
+  ]
+ },
+ {
+  "id": "H-100",
+  "name": "Tolman-Ehrenfest: temperature in a static field",
+  "tier": 2,
+  "source": "R. C. Tolman, P. Ehrenfest, 'Temperature equilibrium in a static gravitational field', Phys. Rev. 36, 1791 (1930) (refs tolman1930; listing). [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "In thermal equilibrium in a static gravitational field the local temperature satisfies T sqrt(g_00) = const.",
+  "test": "With the tower's clock N = alpha/omega and equilibrium read as one weight of the far frequency, find the condition on the local temperature.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "tolman1930"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-790",
+   "CRY-813",
+   "CRY-111"
+  ],
+  "runs": []
+ },
+ {
+  "id": "H-101",
+  "name": "Gravitational redshift between static clocks",
+  "tier": 1,
+  "source": "C. M. Will, 'The Confrontation between General Relativity and Experiment', Living Rev. Relativity 17, 4 (2014) (refs will2014; listing): the redshift tests of local position invariance (Pound-Rebka, Gravity Probe A); the measured precisions are memory. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Two clocks at rest at different potentials run in the ratio of their sqrt(g_00); to first order Delta nu/nu = Delta Phi.",
+  "test": "The ratio of the tower's clocks N = alpha/omega at two places of a static field, exactly and to first order.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "will2014",
+   "pound1960",
+   "vessot1980"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-084",
+   "CRY-087",
+   "CRY-651"
+  ],
+  "runs": []
+ },
+ {
+  "id": "H-102",
+  "name": "Frame dragging by a rotating body (Lense-Thirring)",
+  "tier": 1,
+  "source": "C. M. Will, Living Rev. Relativity 17, 4 (2014) (refs will2014; listing): frame dragging as measured by Gravity Probe B and LAGEOS; the numbers are memory. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Outside a slowly rotating body of angular momentum J, local inertial frames near the axis are dragged round at Omega = 2J/r^3.",
+  "test": "The first-order metric of a steadily turning source and its dragging rate; on the lattice, the field a steady loop of links lays down.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "will2014",
+   "lense1918",
+   "ciufolini2004",
+   "everitt2011"
+  ],
+  "state": "filled",
+  "records": [
+   "EIN-079",
+   "EIN-077"
+  ],
+  "runs": [
+   1116
+  ]
+ },
+ {
+  "id": "H-103",
+  "name": "Two-body motion at first post-Newtonian order (Einstein-Infeld-Hoffmann)",
+  "tier": 1,
+  "source": "A. Einstein, L. Infeld, B. Hoffmann, Ann. Math. 39, 65 (1938); PPN N-body form in S. A. Klioner, M. H. Soffel, arXiv:gr-qc/9906123 (abstract and search snippet; the coefficient 2 gamma + 2 beta + 1 checked against arXiv:2310.14612's equation).",
+  "statement": "Two point masses at first post-Newtonian order: periastron advance 6 pi M/(a(1 - e^2)) per orbit for any mass ratio; the m_A m_B/r^3 term has coefficient 2 gamma + 2 beta + 1 = 5.",
+  "test": "Integrate the framework's two-body rule against the EIH equations on the same data; compare the precession across eccentricity and mass ratio.",
+  "cost": "an afternoon",
+  "source_status": "checked",
+  "cites": [
+   "einstein1938",
+   "klioner2000"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-1794",
+   "CRY-1796",
+   "CRY-1797",
+   "CRY-1798",
+   "CRY-1800",
+   "CRY-1802",
+   "CRY-1803"
+  ],
+  "runs": [
+   2123,
+   2124,
+   2125,
+   2126,
+   2127,
+   2128,
+   2129,
+   2130,
+   2132
+  ],
+  "note": "Listed on 7 Dec after the first test (run 2123), not before. In part: reached with a rule of motion that is put in (CRY-1798). Runs 2129 to 2132: the force law is EIH term by term, momentum kept, no preferred frame; still a rule of motion put in."
+ },
+ {
+  "id": "H-104",
+  "name": "The nuclear magic numbers 2, 8, 20, 28, 50, 82, 126",
+  "tier": 1,
+  "source": "M. G. Mayer, 'On Closed Shells in Nuclei. II', Phys. Rev. 75, 1969 (1949); O. Haxel, J. H. D. Jensen, H. E. Suess, 'On the Magic Numbers in Nuclear Structure', Phys. Rev. 75, 1766 (1949) (both as cited on Wikipedia's 'Magic number (physics)' and on OEIS A033547; the papers themselves not opened); the series with spin-orbit: OEIS A033547 (page read)",
+  "statement": "Nuclei with 2, 8, 20, 28, 50, 82 or 126 protons or neutrons are more tightly bound than their neighbours. The shell model gives 2, 8, 20 from the oscillator and 28, 50, 82, 126 from spin-orbit coupling; the spin-orbit count alone is n (n^2 + 5)/3 = 2, 6, 14, 28, 50, 82, 126, 184.",
+  "test": "From E8 units alone, with no closure put in: derive which neutron and proton numbers close, as a gap in binding. Counted so far (run 2157): the roots named by up to three of n of the eight places number 2, 6, 14, 28, 50, 82, 126, 184 (the spin-orbit series, not the measured 8 and 20); on five places the raster gives 8, 20, 28 (discussion; run 2156). A fill needs one rule that gives 8 and 20 and 28 to 126.",
+  "cost": "new structure",
+  "source_status": "checked",
+  "cites": [
+   "mayer1949",
+   "haxel1949"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-1868",
+   "CRY-1977",
+   "CRY-1978",
+   "CRY-1993",
+   "CRY-1994"
+  ],
+  "runs": [
+   2157,
+   2187,
+   2188,
+   2194
+  ],
+  "note": "Listed 9 Dec 2026. The discussion of 7 to 9 Dec had already looked at the measured table (notes/NUCLEUS.md), so this is listed after a first look, not before. 9 Dec, evening: in part. All three ingredients of the spin-orbit shell model now stand on the tower, separately: the oscillator row 2, 8, 20, 40, ... and the spin-orbit row 2, 6, 14, 28, 50, 82, 126, 184 are exact counts on E8 (CRY-1868; the note's table), the closures 8 and 20 a kind also come from counting frames (run 2188, CRY-1977), and the walk itself splits a level by spin with the nuclear sign (j = l + 1/2 lowest) when the binding enters as a change of the mass angle, a scalar potential (run 2187, CRY-1978). Not reached: one rule that takes the first row up to 20 and the second from 28 on; for that the walk's split must be as large as the spacing between shells (it is a few per cent of the binding); the textbook way is a scalar and a vector potential together, not yet run. Run 2194 (CRY-1993, CRY-1994): on a short-range (Woods-Saxon) well, put in, the walk bound by an attractive scalar and a repulsive vector gives 2, 8, 20, 40 at g_v/g_s = 0 and, at g_v/g_s = 0.85, the five largest gaps at 2, 8, 20, 28, 50 (the 1f7/2 and 1g9/2 leave their shells); at 0.8 in a deeper well the level order is Mayer and Jensen's through 82, with 2, 8, 20, 50, 82 above the threshold and 28 just below it. Still in part: the well's shape, size and depth and the ratio g_v/g_s are put in (the window 0.8 to 0.85 is found, not forced), and no single setting clears all of 2 ... 82 at one threshold."
+ },
+ {
+  "id": "H-105",
+  "name": "A closure at 184 neutrons, or none",
+  "tier": 3,
+  "source": "M. Bender, K. Rutz, P.-G. Reinhard, J. A. Maruhn, W. Greiner, 'Shell structure of superheavy nuclei in self-consistent mean-field models', arXiv:nucl-th/9906030, Phys. Rev. C 60, 034304 (1999) (HTML rendering read): doubly magic at Z/N = 114/184, 120/172 or 126/184 by parametrization; M. Bhuyan, S. K. Patra, 'Magic nuclei in superheavy valley', arXiv:1111.6487, Mod. Phys. Lett. A 27, 1250173 (2012) (abstract read): Z = 120; N = 172, 182/184, 208, 258",
+  "statement": "Not measured. The shell model expects the next neutron closure after 126 at N = 184 (traditional macroscopic-microscopic models and most self-consistent ones; some put a closure at 172); for protons 114, 120 or 126 depending on the model. The heaviest nuclei made have fewer than 184 neutrons.",
+  "test": "Say from E8 units, before a measurement, whether a closed layer exists at 184 neutrons. Our prediction (9 Dec): none, because 184 needs a ninth place and there are eight. Run 2157: the series up to 184 is also an exact count on eight places (184 = 240 - 56), which would put the last closure AT 184 and none at 258; the two readings are not decided. A neck stuck out: it cannot be filled until measured; state which reading the paper stands on.",
+  "cost": "new structure",
+  "source_status": "checked",
+  "cites": [
+   "bender1999",
+   "bhuyan2012"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Listed 9 Dec 2026. The discussion of 7 to 9 Dec had already looked at the measured table (notes/NUCLEUS.md), so this is listed after a first look, not before."
+ },
+ {
+  "id": "H-106",
+  "name": "Shell gaps at the closures",
+  "tier": 2,
+  "source": "measured ground-state masses: registry/data/iaea_ground_states.csv (the IAEA table in the repo); the gaps as the discussion read them, notes/NUCLEUS.md section 5 (not recomputed in run 2157)",
+  "statement": "What two more neutrons are worth less than the last two, mean in MeV at the closures (discussion's reading of the table): 8: 8.6; 14: 5.2; 20: 4.4; 28: 5.2; 50: 4.7; 82: 4.5; 126: 3.6; elsewhere 0.9.",
+  "test": "Compute the gaps from E8 units with no closure and no fitted number put in and compare at each closure; the discussion's fitted formula (two fitted numbers, closures put in) gives 9.7, 7.7, 7.0, 6.1, 2.6, 2.4, 3.3: a flashlight, not a fill. The measured column should first be recomputed in a run from the table.",
+  "cost": "new structure",
+  "source_status": "checked",
+  "cites": [
+   "iaea2026",
+   "wang2021"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Listed 9 Dec 2026. The discussion of 7 to 9 Dec had already looked at the measured table (notes/NUCLEUS.md), so this is listed after a first look, not before."
+ },
+ {
+  "id": "H-107",
+  "name": "Nuclear binding energies (the measured mass table)",
+  "tier": 2,
+  "source": "IAEA Live Chart of Nuclides, ground states (nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=all), fetched 8 Dec 2026, kept as registry/data/iaea_ground_states.csv; the evaluation behind it is the Atomic Mass Evaluation (AME2020, Wang et al., Chin. Phys. C 45, 030003 (2021): refs wang2021, listing; not checked against the file).",
+  "statement": "The binding energy B(Z, N) of 2540 nuclides with Z, N >= 2 is measured, to a median 0.006 MeV a nucleus; B/A has its top at nickel-62 (8.795 MeV).",
+  "test": "A formula for B(Z, N) from the tower with every number counted, scored by mean absolute miss on the 2540 and set beside the semi-empirical formula fitted on the same table.",
+  "cost": "new structure",
+  "source_status": "checked",
+  "cites": [
+   "iaea2026",
+   "wang2021"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-1869",
+   "CRY-1870",
+   "CRY-1871"
+  ],
+  "runs": [
+   2158
+  ],
+  "note": "Listed on 9 Dec after the first test (the discussion of 7 to 9 Dec and run 2158), not before. In part: a formula from helium-4 units on a net with twelve neighbours reaches 1.69 MeV mean miss with two fitted numbers, two measured inputs, about seven things set with the table in view and the closures read off the table; the textbook's five fitted terms reach 2.51 on the same nuclei. Nothing in it is forced yet; it is a flashlight."
+ },
+ {
+  "id": "H-108",
+  "name": "The semi-empirical mass formula (Weizsaecker; Bethe and Bacher)",
+  "tier": 2,
+  "source": "C. F. von Weizsaecker, Z. Phys. 96, 431 (1935); H. A. Bethe, R. F. Bacher, Rev. Mod. Phys. 8, 82 (1936). From memory; not opened. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "B = a_V A - a_S A^(2/3) - a_C Z(Z-1)/A^(1/3) - a_A (N-Z)^2/A + pairing, with five fitted numbers (fitted here on the IAEA table: 15.29, 16.47, 0.687, 22.20, 12.59 MeV; mean miss 2.51 MeV on 2540 nuclei).",
+  "test": "Reach each of its five terms' form and number from counts: volume and surface from units and touching pairs, the push from the net's spread of counts, the asymmetry term from the changer's square, pairing from the odd nucleon.",
+  "cost": "new structure",
+  "source_status": "checked",
+  "cites": [
+   "weizsacker1935",
+   "bethe1936"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-1869",
+   "CRY-1870",
+   "CRY-1871"
+  ],
+  "runs": [
+   2158
+  ],
+  "note": "The published yardstick. In part: the asymmetry number is met to 0.2 to 3.5 per cent by 10 B(d) = 22.24 MeV with nothing fitted for it (a post hoc hit: the 20 and the sharing are a reading; with a surface part beside it the fitted number is 27.5). Volume, surface and push are carried by two fitted numbers; pairing by a put-in count."
+ },
+ {
+  "id": "H-109",
+  "name": "Nickel-56 and the iron peak",
+  "tier": 2,
+  "source": "The measured table (IAEA ground states, as above); that the most tightly bound nuclide is nickel-62: M. P. Fewell, Am. J. Phys. 63, 653 (1995), from memory, not opened. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "On the line N = Z the binding per nucleon has its top at nickel-56 (8.643 MeV) and a further alpha is worth 8.0 MeV beyond its own binding up to nickel-56 and 2.7 MeV behind it; on the whole table the top is nickel-62 (8.795 MeV), then iron-58 and iron-56.",
+  "test": "The exact count of how many closed fours fit on five places on the net (fourteen, 56 nucleons), and a binding surface from counts whose top is at Z = 28, N = 34.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "fewell1995",
+   "wang2021"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-1869",
+   "CRY-1870",
+   "CRY-1871",
+   "CRY-1874"
+  ],
+  "runs": [
+   2158,
+   2156
+  ],
+  "note": "In part: the measured break behind the fourteenth four is confirmed from the table (run 2158); the count of fourteen is in the notes (notes/NUCLEUS.md, section 3) and with runs 2156 and 2157, not yet a record; the formula puts the top of B/A at nickel-62 (8.822) where the five terms put it at iron-58, but 28 is in its list of closures. Run 2156 (CRY-1874): the stop at fourteen fours belongs to the pile a beam search chose, not to the raster: of 1,089 connected piles of fifteen around an inside four, 765 hold fifteen fours. So the count of fourteen is NOT yet ours; the measured break stands as a target."
+ },
+ {
+  "id": "H-110",
+  "name": "The neutron drip line",
+  "tier": 3,
+  "source": "The limit of bound nuclei on the neutron-rich side, measured for the lightest elements only (to neon: D. S. Ahn et al., Phys. Rev. Lett. 123, 212501 (2019), from memory, not opened); beyond that the known edge is what has been made. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "For each element there is a largest number of neutrons it holds; it is known by measurement from hydrogen to neon (oxygen holds 16, fluorine 22, neon 24: from memory) and predicted, not measured, above.",
+  "test": "The formula's own border (the rule that no nucleon is held at a loss) against the measured last bound isotope of each element up to neon, then its border for the heavier elements as a prediction, written down before the comparison.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "ahn2019"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Not tested in run 2158. On file in the notes only: the rule of no loss closes the largest misses on the neutron-rich light edge (boron-19, boron-21, carbon-22, helium-10 within 2 to 7 MeV), and notes/DECK-PLAN.md has an earlier scratch comparison (the bound e <= L against the drip line, 8 Dec)."
+ },
+ {
+  "id": "H-111",
+  "name": "One-pion exchange between nucleons",
+  "tier": 3,
+  "source": "Textbook, from memory, not opened. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "One-pion exchange carries the long-range part of the force between nucleons (Yukawa 1935; textbook, from memory, not opened)",
+  "test": "Charges and sums of roots in the tick's labels (run 2177).",
+  "state": "part",
+  "records": [
+   "CRY-1931"
+  ],
+  "note": "By charges: the charged pion on left-handed quarks (u dbar) is the changer, one of the 32 roots that can join nucleon roots in two pixels (CRY-1927), joining a proton and a neutron root of one slot; the neutral pion is the changer's Cartan direction. Not reached: the range (a mass), the potential e^(-m r)/r, spin and parity of the pion, the tensor part. The other 30 joining roots (movers, places) are not pions by charge.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "yukawa1935"
+  ],
+  "runs": [
+   2177
+  ]
+ },
+ {
+  "id": "H-112",
+  "name": "The neutral pion decays to two photons",
+  "tier": 3,
+  "source": "Textbook, from memory, not opened. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "The neutral pion decays to two photons (textbook, from memory)",
+  "test": "Charges and sums of roots in the tick's labels (run 2177).",
+  "state": "hollow",
+  "records": [],
+  "note": "Only the count behind it holds on the tick's labels: sum over colours of 2 T3 Q^2 on (u_L, d_L) = 3 (4/9 - 1/9) = 1, and <h_c, Qdir> = 1. Both the pi0 direction and the photon are weight-0 directions; no rate, no vertex.",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "adler1969",
+   "bell1969",
+   "pdg2026"
+  ],
+  "runs": [
+   2177
+  ]
+ },
+ {
+  "id": "H-113",
+  "name": "The charged pion decays to a muon and a neutrino",
+  "tier": 3,
+  "source": "Textbook, from memory, not opened. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "The charged pion decays to a muon and a neutrino, far more often than to an electron and a neutrino (textbook, from memory)",
+  "test": "Charges and sums of roots in the tick's labels (run 2177).",
+  "state": "part",
+  "records": [
+   "CRY-1931"
+  ],
+  "note": "By charges: the changer (u_L + dbar_L) is in ten closed threes c = p_S - n_S, a charged anti-doublet root and a neutrino root of one pair of ring places (CRY-1886's W vertices). Not reached: which pair is the muon's, and the suppression of the electron (it needs a mass and a handedness rule).",
+  "cost": "a day",
+  "source_status": "checked",
+  "cites": [
+   "lattes1947",
+   "pdg2026"
+  ],
+  "runs": [
+   2177
+  ]
+ },
+ {
+  "id": "H-114",
+  "name": "Kaons: strange mesons, charged and neutral",
+  "tier": 3,
+  "source": "Textbook, from memory, not opened (Rochester and Butler 1947; Gell-Mann, Nishijima: strangeness). [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "source_status": "checked",
+  "cites": [
+   "rochester1947",
+   "gellmann1956",
+   "nakano1953"
+  ],
+  "statement": "Four kaons K+, K0, K0bar, K- exist, a quark and a strange antiquark, carrying strangeness (textbook, from memory)",
+  "test": "Charges and sums of roots in the tick's labels and in the older labels (run 2180).",
+  "state": "part",
+  "records": [
+   "CRY-1938"
+  ],
+  "runs": [
+   2180
+  ],
+  "cost": "a day",
+  "note": "By charges, with strange = the d-type of another generation: keeping the hand, K0 = the mover between the two generations (a root) and K+ = the pion's root + that mover (two roots, squared length 4); flipping the hand, K+ is a proton root and K0 a neutron or neutrino root. The same in the older labels. Not reached: the mass, K0 - K0bar mixing, the long and short lifetimes, CP violation, spin and parity."
+ },
+ {
+  "id": "H-115",
+  "name": "The eightfold way: the baryon octet and decuplet",
+  "tier": 3,
+  "source": "Textbook, from memory, not opened (Gell-Mann 1961; Ne'eman 1961; the Omega- found 1964). Gell-Mann's 1961 report was not reached; cited instead Gell-Mann, Phys. Rev. 125, 1067 (1962); Ne'eman, Nucl. Phys. 26, 222 (1961); Barnes et al., Phys. Rev. Lett. 12, 204 (1964) (checked on Crossref). [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "source_status": "checked",
+  "cites": [
+   "gellmann1962",
+   "neeman1961",
+   "barnes1964"
+  ],
+  "statement": "The light baryons fall in an octet of spin 1/2 and a decuplet of spin 3/2 of flavour SU(3); the Omega- (sss) was predicted from the decuplet (textbook, from memory)",
+  "test": "Sums of three quark roots of three colours (run 2180).",
+  "state": "hollow",
+  "records": [],
+  "runs": [
+   2180
+  ],
+  "cost": "a day",
+  "note": "Only the quark contents and charges are on the roots: every colourless root is a sum of three quark roots; in one generation uud, udd, uds, uus, uss are roots on some hands and uuu, ddd, sss, dds, dss on none. That line runs by charge (1, 0 against 2, -1), not by multiplet; Delta+ and the proton are the same vectors. No flavour SU(3), no spin: the octet and the decuplet are not told apart."
+ },
+ {
+  "id": "H-116",
+  "name": "The Delta resonance, four charge states",
+  "tier": 3,
+  "source": "Textbook, from memory, not opened (Fermi and Anderson 1952). The paper is H. L. Anderson, E. Fermi, E. A. Long, D. E. Nagle, Phys. Rev. 85, 936 (1952) (checked on Crossref, 10 Dec 2026; four authors, Anderson first). [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "source_status": "checked",
+  "cites": [
+   "anderson1952"
+  ],
+  "statement": "The Delta(1232) has spin 3/2 and four charge states Delta++, Delta+, Delta0, Delta- (uuu, uud, udd, ddd) (textbook, from memory)",
+  "test": "Sums of three quark roots (run 2180).",
+  "state": "hollow",
+  "records": [],
+  "runs": [
+   2180
+  ],
+  "cost": "a day",
+  "note": "Charges only. Delta++ (Q = 2) is never a root: no root has |Q| above 4/3; its shortest vector is a place + the changer (squared length 4), the same vector as two proton roots on disjoint slots. One-generation ddd is no root either; with three different ring places it is (-changer, an electron root, the opposite of a place). Not reached: spin 3/2, the mass, the width."
+ },
+ {
+  "id": "H-117",
+  "name": "Hypernuclei exist",
+  "tier": 3,
+  "source": "Textbook, from memory, not opened (Danysz and Pniewski 1953). [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "source_status": "checked",
+  "cites": [
+   "danysz1953"
+  ],
+  "statement": "A Lambda can be bound in a nucleus: hypernuclei exist, the Lambda not excluded by the nucleons' Pauli principle (textbook, from memory)",
+  "test": "Sums of roots (run 2180).",
+  "state": "hollow",
+  "records": [],
+  "runs": [
+   2180
+  ],
+  "cost": "a day",
+  "note": "Only this: by charges the Lambda (u_R d_L s_R) is the neutron root of the slot {j', k0}, another slot than the neutron's {j, k0}, and Xi0 is the neutron's own root. So in the sums a Lambda is a neutron root on a slot named by the strange generation; whether a set with it is a state, and its binding, are not computed."
+ },
+ {
+  "id": "H-118",
+  "name": "Even-even nuclei have 0+ ground states",
+  "tier": 3,
+  "source": "registry/data/iaea_ground_states.csv (IAEA ground states, in the repo), column jp, recounted in run 2180. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "source_status": "checked",
+  "cites": [
+   "iaea2026"
+  ],
+  "statement": "Every even-even nucleus with a measured ground-state spin and parity has 0+: 850 of 850 in the file (849 firm, He-10 in brackets; nine more have no entry)",
+  "test": "Recount of the file; sums of like nucleon roots (run 2180).",
+  "state": "hollow",
+  "records": [],
+  "runs": [
+   2180
+  ],
+  "cost": "a day",
+  "note": "Structure now: two like nucleon roots on disjoint slots sum to a place +- the changer, the same vector for the three pairings and with the places' charge of one place: a like pair forgets its slots; a p p and an n n pair at one place are the closed four. No spin is in the roots (CRY-1921), so J = 0 is not reached."
+ },
+ {
+  "id": "H-119",
+  "name": "First 2+ energies and B(E2) of even-even nuclei",
+  "tier": 3,
+  "source": "Measured: registry/data/iaea_gammas.csv and iaea_levels.csv (IAEA Live Chart service); the rule as stated, textbook, from memory.",
+  "source_status": "checked",
+  "cites": [
+   "iaea2026",
+   "raman2001"
+  ],
+  "statement": "First 2+ energies and B(E2; 2+_1 -> 0+_1) of even-even nuclei: high energy and small strength at the closures 2, 8, 20, 28, 50, 82, 126, low energy and large strength at mid-shell; R42 = E(4+_1)/E(2+_1) from below 2 at closures to 10/3 for rotors (measured: IAEA adopted levels and gammas in registry/data; 673 nuclei with a 2+, 410 with the B(E2))",
+  "test": "Counts on the measured table and the two readings of a gamma (run 2181).",
+  "state": "hollow",
+  "records": [
+   "CRY-1943"
+  ],
+  "runs": [
+   2181
+  ],
+  "cost": "a day",
+  "note": "Measured in the repo's table (run 2181): median E(2+_1) 3973 keV doubly magic, 1333 one magic, 252 mid-shell; median B(E2) 4.3, 8.5, 78.7 W.u.; R42 1.26, 1.64, 2.66; higher at a closure than two away in 212 of 227 chains. The structure on five places: the least pair-breaking change of |S|^2 is 0 or 2 and does not follow the trend for Z, N <= 10 (rank correlation -0.16); the closures are not in the pair count; no energy, no spin."
+ },
+ {
+  "id": "H-120",
+  "name": "Mirror transitions",
+  "tier": 3,
+  "source": "Measured: registry/data/iaea_gammas.csv and iaea_levels.csv (IAEA Live Chart service); the rule as stated, textbook, from memory.",
+  "source_status": "checked",
+  "cites": [
+   "iaea2026"
+  ],
+  "statement": "Mirror transitions: reduced strengths of the same transition in mirror nuclei (Z, N) and (N, Z) are of the same order, not equal and not zero for neutrons; the textbook describes them with effective charges for protons and neutrons (measured: 77 E2, 55 M1, 28 E1 mirror pairs with both strengths in registry/data)",
+  "test": "Counts on the measured table and the two readings of a gamma (run 2181).",
+  "state": "different",
+  "records": [
+   "CRY-1943",
+   "CRY-1944"
+  ],
+  "runs": [
+   2181
+  ],
+  "cost": "a day",
+  "note": "Measured (run 2181): E2 ratio proton-rich over neutron-rich, quartiles 0.75, 1.52, 3.33; twelve even-even 2+_1 -> 0+_1 pairs median 1.27; nuclei with only neutrons outside closures shed E2 as strongly as those with only protons outside (9.0 against 8.45 W.u.). The structure's two readings on file both miss: bare charge (only proton roots shed, CRY-1932) gives 0 or infinity on 94 per cent of the transitions between orbits; the places' directions (CRY-1933) give exactly 1. Both parts of the charge direction (equal on both kinds; opposite) would have to act with different weights; nothing gives the weights."
+ },
+ {
+  "id": "H-121",
+  "name": "The E1 isospin rule in N = Z nuclei",
+  "tier": 3,
+  "source": "Measured: registry/data/iaea_gammas.csv and iaea_levels.csv (IAEA Live Chart service); the rule as stated, textbook, from memory.",
+  "source_status": "checked",
+  "cites": [
+   "iaea2026",
+   "trainor1952",
+   "radicati1952"
+  ],
+  "statement": "The E1 isospin rule: electric dipole transitions between T = 0 states of N = Z nuclei are forbidden to first order (textbook, from memory); measured: median B(E1) for T 0 -> 0 in N = Z nuclei 5.65e-5 W.u. (132 transitions) against 4.75e-4 for 0 -> 1 and 3.2e-3 for 1 -> 0 (registry/data)",
+  "test": "Counts on the measured table and the two readings of a gamma (run 2181).",
+  "state": "part",
+  "records": [
+   "CRY-1943",
+   "CRY-1944",
+   "CRY-1951"
+  ],
+  "runs": [
+   2181,
+   2183
+  ],
+  "cost": "a day",
+  "note": "By hand only (run 2181): the charge direction is s5/6 + c/2; the s5 part is Y = 1/2 on every nucleon root, the same for both kinds, so in a dipole it is the motion of the whole; what is left is the c part, opposite on proton and neutron roots, which is the textbook's isovector operator. Not computed: any matrix element; a mover does not change the changer's count, so what carries the isovector dipole is open. The reading with the places' directions (blind to the kind) cannot give the rule. Run 2183 (CRY-1951), computed exactly: with hypercharge 1/2 on every nucleon root, sum_a Q_a <a, P_k> = (1/2) n_k + sum_a T3_a <a, P_k> on every cluster; the first term cannot leave an sl(5) irrep and the isovector has no matrix element between T = 0 states, so the rule is exact once position is a places' operator (a reading). State kept at part."
+ },
+ {
+  "id": "H-122",
+  "name": "Ground-state spins and parities of light nuclei",
+  "tier": 3,
+  "source": "Measured: registry/data/iaea_ground_states.csv, iaea_gammas.csv (IAEA Live Chart service); the rule or count as stated, textbook, from memory. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "source_status": "checked",
+  "cites": [
+   "iaea2026",
+   "mayer1949",
+   "haxel1949"
+  ],
+  "statement": "The measured J-parity of the ground states of n, p, d, t, He-3, He-4, Li-6, Li-7, Be-9, B-10, C-12, N-14, O-16, O-17 (IAEA, registry/data/iaea_ground_states.csv, column jp).",
+  "test": "Spin seated three ways and scored (run 2183).",
+  "state": "part",
+  "records": [
+   "CRY-1949",
+   "CRY-1950",
+   "CRY-1982"
+  ],
+  "runs": [
+   2183,
+   2190
+  ],
+  "cost": "a day",
+  "note": "Run 2183. Inside E8 (any sl(2) commuting with the standard model): not reached, the measured J is the only J for 0 of 14 and whole / half-whole is wrong somewhere in every class. With two put-ins (spin 1/2 per nucleon root across the modem; the pairing rule): whole / half-whole 14 of 14, J and parity 10 of 14; missing Li-7, Be-9 (3/2-), B-10 (3+), O-17 (5/2+). If two put-ins are too many for \"part\", the state is hollow. Run 2190 (9 Dec): with the scalar sign of spin-orbit from the walk (CRY-1978: j = l + 1/2 below j = l - 1/2) and the l-shells s, p, d put in, J-parity 13 of 14 (was 10): Li-7 3/2-, Be-9 3/2-, O-17 5/2+ now right, nothing lost; the opposite order gives 11. B-10 (3+) is still missed; a coupling rule fitted to B-10 alone gives 14 of 14 and is not counted as reached."
+ },
+ {
+  "id": "H-123",
+  "name": "No single photon between two 0+ states",
+  "tier": 3,
+  "source": "Measured: registry/data/iaea_ground_states.csv, iaea_gammas.csv (IAEA Live Chart service); the rule or count as stated, textbook, from memory. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "source_status": "checked",
+  "cites": [
+   "iaea2026"
+  ],
+  "statement": "A transition between two J = 0 states does not go by one photon (E0 only: 357 rows of the IAEA gamma file with no E1, M1 or E2 label, run 2181).",
+  "test": "Spin seated three ways and scored (run 2183).",
+  "state": "hollow",
+  "records": [
+   "CRY-1951"
+  ],
+  "runs": [
+   2183
+  ],
+  "cost": "a day",
+  "note": "Run 2183. Inside E8 the photon direction Qdir is a scalar of every so(3) in the commutant and diagonal on a cluster: no J = 1 operator, the rule is not obtained. With spin put in at E12 it is the transversality of spin one (CRY-602, Lean) with the triangle rule: carried from the textbook, not derived on clusters. Hollow until a photon operator on a cluster exists."
+ },
+ {
+  "id": "H-124",
+  "name": "The 56 of the quark model",
+  "tier": 3,
+  "source": "Measured: registry/data/iaea_ground_states.csv, iaea_gammas.csv (IAEA Live Chart service); the rule or count as stated, textbook, from memory. The IAEA files are nuclear data and do not bear on the baryon 56; cited instead Gursey, Radicati, Phys. Rev. Lett. 13, 173 (1964) and Sakita, Phys. Rev. 136, B1756 (1964) (checked on Crossref, 10 Dec 2026). [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "source_status": "checked",
+  "cites": [
+   "gursey1964",
+   "sakita1964",
+   "gellmann1962"
+  ],
+  "statement": "The lightest baryons are an octet of spin 1/2 and a decuplet of spin 3/2: 8 x 2 + 10 x 4 = 56 states, the symmetric three-quark states of three flavours and two spin states with colour antisymmetric (textbook, from memory).",
+  "test": "Spin seated three ways and scored (run 2183).",
+  "state": "part",
+  "records": [
+   "CRY-1949",
+   "CRY-1950"
+  ],
+  "runs": [
+   2183
+  ],
+  "cost": "a day",
+  "note": "Run 2183. As a count: three quark roots of three colours from six (three flavours by C1 x two hands) are 56 multisets, and with the hand read as helicity the ten contents give ten J = 3/2 and eight J = 1/2, for all 60 conventions. Not reached: the su(2) that turns one hand into the other is not in E8 (the hand is a grade mod 5); the sums take 50 values and do not tell the proton from the Delta+ at helicity 1/2. Mesons likewise: 36 = 9 x (0 + 1)."
+ },
+ {
+  "id": "H-125",
+  "name": "Dirac's g = 2: a spin-1/2 particle's magnetic moment is twice the orbital value per unit angular momentum",
+  "tier": 1,
+  "source": "Dirac (1928), the Dirac equation; Gordon decomposition of the Dirac current (textbook) [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "source_status": "checked",
+  "cites": [
+   "dirac1928",
+   "gordon1928"
+  ],
+  "statement": "At tree level a Dirac particle has gyromagnetic ratio g = 2; the measured electron value is 2.00231930436... (the excess is the radiative correction alpha/2pi + ...; from memory).",
+  "test": "Does the walk's own conserved current carry spin with g = 2?",
+  "state": "part",
+  "records": [
+   "CRY-1975"
+  ],
+  "runs": [
+   2186
+  ],
+  "cost": "a day",
+  "note": "Run 2186: the 16-component pair step's link current gives sum x x j = 2S/tan m against L/tan m, g = 2 exactly, the only lattice change the inertial weight tan m in place of m. Part, not filled: that this current is the one light couples to is a reading; the radiative excess is not reached."
+ },
+ {
+  "id": "H-126",
+  "name": "Spin gravitates like orbital motion: the gravitomagnetic field of a body is sourced by J = L + S",
+  "tier": 1,
+  "source": "General relativity: the symmetric (Belinfante) energy-momentum tensor as source; the far field of a spinning body depends on its total angular momentum (textbook) [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "source_status": "checked",
+  "cites": [
+   "belinfante1940",
+   "lense1918",
+   "misner1973"
+  ],
+  "statement": "Frame dragging per unit angular momentum is the same for intrinsic spin and for orbital motion (gravitational spin ratio 1, against g = 2 for electromagnetism).",
+  "test": "Does the flow sourced by the walk drag a spin and an orbit equally per unit J?",
+  "state": "part",
+  "records": [
+   "CRY-1975"
+  ],
+  "runs": [
+   2186
+  ],
+  "cost": "a day",
+  "note": "Run 2186: with the walk's link current as source, spin drags twice (ratio 2.00): the electromagnetic g, not gravity's. With the symmetric mean of energy flux and momentum density the ratio is 2r/(1+r), r = m/tan m (0.985, 0.956, 0.874 at m = 0.3, 0.5, 0.8), exactly 1 only if weighted by tan m; the symmetric source and that weight are put in."
+ },
+ {
+  "id": "H-127",
+  "name": "The sign of spin-orbit: vector binding gives the atom's order, scalar binding the nucleus's",
+  "tier": 2,
+  "source": "The Dirac equation with a vector (time-component) and a scalar potential: to leading order the spin-orbit term is proportional to (1/r) d(V - S)/dr L.S, so an attractive vector potential puts j = l - 1/2 lowest (the hydrogen fine structure) and an attractive scalar potential puts j = l + 1/2 lowest (the nuclear order, e.g. lithium-7's 3/2- ground state); the basis of the relativistic mean-field picture of nuclear spin-orbit (Duerr 1956; Walecka 1974). Textbook, from memory: the papers were not opened, and the abstracts of Serot and Walecka, arXiv:nucl-th/9701058, do not state it. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "source_status": "checked",
+  "cites": [
+   "duerr1956",
+   "walecka1974",
+   "ginocchio2005"
+  ],
+  "statement": "A spin-1/2 particle bound by an attractive vector potential has its p1/2 level below p3/2; bound by an attractive scalar potential, p3/2 below p1/2.",
+  "test": "Bind the walk itself to a fixed centre both ways and read the order of the p levels by J^2.",
+  "state": "filled",
+  "records": [
+   "CRY-1978",
+   "CRY-1973",
+   "CRY-1974"
+  ],
+  "runs": [
+   2185,
+   2187
+  ],
+  "cost": "a day",
+  "note": "Listed 9 Dec 2026 after the test (runs 2185 and 2187 were run before this diamond was written). Run 2187: on the 16-component walk, read by its own Gamma valley, binding as a phase per tick puts p1/2 lowest and binding as a change of the mass angle puts p3/2 lowest, in all 51 settings (three boxes, three cuts, three couplings, three masses), J^2 near 3/4 and 15/4; the size is the four-component control's plus 3 to 10 per cent. Filled for the sign; the size of the split and which way a nucleus is bound are not part of this diamond. The source should be opened before it goes in a paper."
+ },
+ {
+  "id": "H-128",
+  "name": "The noble-gas closures 2, 10, 18, 36, 54, 86, 118 and Madelung's n + l rule",
+  "tier": 1,
+  "source": "The periodic table: noble gases at Z = 2, 10, 18, 36, 54, 86, 118; the filling order by n + l, then by n (Madelung's rule; textbook, from memory). That the rule is not derived from quantum mechanics is a known open problem of chemistry (from memory). A potential with exact n + l degeneracy at zero energy is attributed to Demkov and Ostrovsky (about 1971; from memory, not opened). Published relatives (hostile read of 9 Dec night): Demkov and Ostrovsky (1971), the n + l degeneracy of a fish-eye-type potential at zero energy (from a secondary source, primary not opened); Kitagawara and Barut (1983-84), the period doubling (secondary source); Kholodenko and Kauffman, arXiv:1906.05278 (abstract read: an analytical proof of the Madelung rule from conformal invariance and Hopf's map) and Kholodenko arXiv:2002.12128 (abstract read: the rule's exceptions in transition metals not yet described).",
+  "source_status": "checked",
+  "cites": [
+   "madelung1936",
+   "demkov1972",
+   "kholodenko2019"
+  ],
+  "statement": "Atoms are especially stable at Z = 2, 10, 18, 36, 54, 86, 118; electrons fill orbitals in order of n + l, and for equal n + l in order of n.",
+  "test": "From counts of hydrogen's orbitals and a field the tower supplies, obtain the closures and the filling order.",
+  "state": "filled",
+  "records": [
+   "CRY-1998",
+   "CRY-1999",
+   "CRY-2000",
+   "CRY-2001",
+   "CRY-2002"
+  ],
+  "runs": [
+   2198,
+   2199
+  ],
+  "cost": "a day",
+  "note": "Listed 9 Dec 2026, after run 2198. In part: grouped by k = n + l, hydrogen's orbitals number ceil(k/2)^2 a group (hydrogen's level ceil(k/2) twice), and the noble gases are Z(P) = A(P+1) - 2 with A the closures of whole groups, exactly. On a potential that is Maxwell's four-dimensional fish-eye pulled back through the chronon's square, the zero-energy states are degenerate in n + l, and within a group higher l binds first (Madelung's 'then by n'). Put in or read: that an atom's field is that potential (its strength and size are free); zero energy only; the literature not opened. After the hostile read: what is obtained is Madelung's grouping at zero energy and the order within a group from the slopes at threshold (s last is generic for short-range wells); not an atom's energies, the order across groups, or the exceptions (Cr, Cu). The grouping is a published result reached (Demkov and Ostrovsky), not a new one; the tower adds the reading of the well as the modem's cos^2 theta and of r = |q|^2 as Hopf's square of a chronon. Filled 9 Dec night (run 2199): Madelung's order from the atom's own screened field, nothing fitted. Assumed, written on the diamond: two states per orbital state (exclusion, put in), the Thomas-Fermi mean field without exchange (standard), Schrodinger's levels, Latter's tail for the fixed-Z filling. Not reached: the exceptions beyond Cu, Ag, Au, Lr; the threshold charges to better than 30 per cent. Source read: the Wikipedia page on the aufbau principle (9 Dec 2026): the rule approximate, with some theoretical justification from the Thomas-Fermi model (citing Jolly); Klechkovsky, JETP 14 (1962) 334, only in a summary of the page, not confirmed verbatim; primaries not opened.",
+  "target_hit": {
+   "source": "Madelung's n + l rule (Janet 1928, Madelung 1936); its justification from the Thomas-Fermi atom (Klechkovsky 1962, from a secondary source); the n + l lens (Demkov and Ostrovsky 1971)",
+   "match": "In the neutral Thomas-Fermi atom the zero-energy thresholds Z_c(n, l) fall in Madelung's order exactly (no inversion through n + l = 10), groups not overlapping, highest l first, s last; so the noble gases 2, 10, 18, 36, 54, 86, 118. Filled at fixed Z by energy (Latter's tail), all seven closures; 57 of 120 configurations differ from Madelung's (d and f late); 4 of the 20 textbook exceptions (Cu, Ag, Au, Lr). Threshold charges off by up to 30 per cent.",
+   "adds": "The nucleus's 1/r is the net's own kernel; Tietz's closed form of the screened field is exactly the n + l lens, and on Mercator's scale its zero-energy well is the modem's alpha omega / a with alpha = 1/(1 + a x) and the screening function alpha^2; the hydrogen, oscillator and Madelung closures are three gradings of one lattice of squares.",
+   "checked": "2026-12-09: run 2199 computed in digits (Thomas-Fermi slope -1.5880710 by two methods); Tietz identity by hand; hostile read pending"
+  }
+ },
+ {
+  "id": "H-129",
+  "name": "A spinor turned by a full turn changes sign: the 4 pi period in neutron interference (Rauch et al.; Werner et al., 1975)",
+  "tier": 1,
+  "source": "H. Rauch et al., Phys. Lett. A 54 (1975) 425; S. A. Werner et al., Phys. Rev. Lett. 35 (1975) 1053 (memory; not read) [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "A neutron's spin turned by an angle theta in one arm of an interferometer: the count in one exit goes as (1 + cos(theta/2))/2 up to visibility; a turn of 2 pi swaps the exits, 4 pi restores them (measured near 704 degrees, 4 pi within error).",
+  "test": "Turn one chronon by theta in one input of P3's event of two and read the channel weights (|a|^2+|b|^2)/2 +- Re<a,b>.",
+  "cost": "small",
+  "source_status": "checked",
+  "cites": [
+   "rauch1975",
+   "werner1975"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-2042"
+  ],
+  "runs": [
+   2224
+  ],
+  "note": "Listed 10 Dec 2026, before run 2224. Run 2224: filled: w = (1 +- cos(theta/2))/2 exact for every spin state; 2 pi swaps, 4 pi restores; rests on q = exp(theta n.L/2) and CRY-2041"
+ },
+ {
+  "id": "H-130",
+  "name": "Two photons on one beam splitter leave together: the Hong-Ou-Mandel dip",
+  "tier": 1,
+  "source": "C. K. Hong, Z. Y. Ou, L. Mandel, Phys. Rev. Lett. 59 (1987) 2044 (memory; not read) [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Two identical photons entering the two ports of a 50:50 beam splitter at once never leave by different ports: the coincidence count falls to zero (P_c = (1 - |<1|2>|^2)/2 for bosons); dips of visibility above 0.9 are routine.",
+  "test": "Two light quanta into P3's event of two; with the exchange sign the machine gives them (CRY-772, CRY-785; light as a pair of chronons or a lonely chronon), compute the coincidence and the visibility; a photon made of two chronons is a composite boson, so a visibility below one is a risk (H-017, Pryce).",
+  "cost": "small",
+  "source_status": "checked",
+  "cites": [
+   "hong1987"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-2044"
+  ],
+  "runs": [
+   2224
+  ],
+  "note": "Listed 10 Dec 2026, before run 2224. Tied to H-017. Run 2224: not decided: in part with light as CRY-820's spin-one band (V = 1, boson sign carried); broken with light as a lonely spin-1/2 chronon (V = -1); bound fermion pair V = -cos(pi sqrt(1-P)), P not fixed"
+ },
+ {
+  "id": "H-131",
+  "name": "Two electrons on one beam splitter leave apart: fermion antibunching",
+  "tier": 2,
+  "source": "E. Bocquillon et al., Science 339 (2013) 1054 (electronic Hong-Ou-Mandel; memory; not read); R. C. Liu et al., Nature 391 (1998) 263 (free-electron antibunching; memory; not read) [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Two identical electrons on a beam splitter: the coincidence rises, P_c = (1 + |<1|2>|^2)/2, to one for full overlap (a dip in the noise correlation in the electronic experiment).",
+  "test": "As H-130 with two electrons (CRY-785's singlet sign).",
+  "cost": "small",
+  "source_status": "checked",
+  "cites": [
+   "bocquillon2013",
+   "liu1998"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-2043"
+  ],
+  "runs": [
+   2224
+  ],
+  "note": "Listed 10 Dec 2026, before run 2224. Run 2224: in part: P_c = (1 + |<1|2>|^2)/2 exact with Pauli's sign carried to all states; CRY-785's own sign covers only spin singlets, which bunch"
+ },
+ {
+  "id": "H-132",
+  "name": "The horizon problem: the microwave sky is even across regions never in causal contact",
+  "tier": 1,
+  "source": "Cosmic microwave background: temperature the same in every direction to about one part in 10^5 (COBE, WMAP, Planck; memory); without inflation, points more than about two degrees apart on the sky at last scattering had no overlapping past light cones (the horizon problem; textbook, from memory). Cosmic Bell tests use the same fact to push a common cause of the settings back: Handsteiner et al., Phys. Rev. Lett. 118 (2017) 060401 (stars) and Rauch et al., Phys. Rev. Lett. 121 (2018) 080403 (quasars) (memory; not read). [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Regions of the sky that standard cosmology without inflation puts outside each other's past light cones nevertheless show the same temperature to 10^-5.",
+  "test": "Map the machine's adjacency (which roots and frames can meet within k ticks, on the stack E9) to E12 distance through the projection; for two E12 points outside each other's past light cones since the start, find whether they share a meeting in the machine's past and how far back; keep no signalling in E12.",
+  "cost": "a day (est.)",
+  "source_status": "checked",
+  "cites": [
+   "smoot1992",
+   "planck2020",
+   "guth1981",
+   "handsteiner2017"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-2047",
+   "CRY-2048"
+  ],
+  "runs": [
+   2227
+  ],
+  "note": "Listed 10 Dec 2026, before run 2227 (after the nuclear chart, run 2217). Related on the old map: COS-024 (the tower's bubble: the sky is even because the cone grows from one node's descendants), COS-029, BOT-268 (the holon: the whole sky). Run 2227: in the one-start reading every pair's common past is the start (all 240 chronons at one pixel at tick 0; every pair not sharing a day vector last meets by tick 62), so no causal-contact problem arises in the machine (COS-024's picture with exact numbers); the machine's reach stays inside a cone of 4 cube sides a day plus a wobble W = sqrt(1576)/15, so it is not a short cut. The 10^-5 evenness, the expansion history and last scattering are not reached."
+ },
+ {
+  "id": "H-133",
+  "name": "Hydrogen's levels and lines: E_n = -R/n^2, n^2 states a level, the Lyman and Balmer series",
+  "tier": 1,
+  "source": "Balmer (1885), Rydberg (1888), Bohr (1913), Schrödinger (1926); textbook, from memory [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "Hydrogen's bound levels are E_n = -R/n^2 with n^2 states each (spin aside); the lines are R(1/n1^2 - 1/n2^2): Lyman alpha / Lyman limit = 3/4, Balmer alpha / Balmer limit = 5/9, and the ratios of all lines follow.",
+  "test": "From the tower's walk with the net's own kernel (CRY-1569), take the continuum limit of the level ratios and the line ratios; give the error and its scaling with the Bohr radius in links.",
+  "cost": "small",
+  "source_status": "checked",
+  "cites": [
+   "balmer1885",
+   "rydberg1890",
+   "bohr1913",
+   "schrodinger1926"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-2071",
+   "CRY-2070"
+  ],
+  "runs": [
+   2230
+  ],
+  "note": "Listed 10 Dec 2026, before run 2230. CRY-1569 has 1/4 and 1/9 to about one per cent. filled: levels 1, 1/4, 1/9 in the limit to 0.1 per cent (1s) and 0.04 per cent (l > 0), n^2 states to n = 4, Lyman 0.7500 +- 0.0003 and Balmer 0.5554 +- 0.0002; put in: g, the mass angle, a fixed heavy site; n = 4 levels box-limited to 1 per cent"
+ },
+ {
+  "id": "H-134",
+  "name": "Hydrogen's fine structure (Dirac 1928): E_nj depends on n and j only, splitting of order alpha^2 R / n^3",
+  "tier": 1,
+  "source": "P. A. M. Dirac, Proc. R. Soc. A 117 (1928) 610; Sommerfeld (1916); textbook, from memory [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
+  "statement": "With spin, hydrogen's levels split by j: E_nj = mc^2[1 + (alpha/(n - j - 1/2 + sqrt((j+1/2)^2 - alpha^2)))^2]^(-1/2); to order alpha^4: 2p_3/2 - 2p_1/2 = alpha^2 R/16 (in units with R = alpha^2 mc^2/2: alpha^4 mc^2/32), and 2s_1/2 is degenerate with 2p_1/2 (before the Lamb shift).",
+  "test": "With the walk's 16-component step bound by the net's kernel (CRY-1978), compute the 2p splitting against the coupling g and n; check the g^2 scaling, the 1/n^3 law and the 2s_1/2 = 2p_1/2 degeneracy.",
+  "cost": "a day (est.)",
+  "source_status": "checked",
+  "cites": [
+   "dirac1928",
+   "sommerfeld1916"
+  ],
+  "state": "different",
+  "records": [
+   "CRY-2072"
+  ],
+  "runs": [
+   2230
+  ],
+  "note": "Listed 10 Dec 2026, before run 2230. different: Dirac's order and alpha^2 scaling held, but the 2p split is 2.2 times Dirac's at m = pi/4 (about 1.1 sec^2 m), 2s_1/2 is not degenerate with 2p_1/2 at fixed mass angle, and 1/n^3 was not tested"
+ },
+ {
+  "id": "H-135",
+  "name": "A sequential fourth generation is excluded by the Higgs signal strengths",
+  "tier": 1,
+  "source": "O. Eberhardt, G. Herbert, H. Lacker, A. Lenz, A. Menzel, U. Nierste, M. Wiebusch, Phys. Rev. Lett. 109, 241802 (2012), arXiv:1209.1101 (abstract read 10 Dec 2026) [10 Dec 2026: the works in cites checked at Crossref or the arXiv API (paper/refs.bib); content read only where an abstract is said to be read.]",
+  "statement": "A global fit of LHC and Tevatron Higgs data with LEP/SLD electroweak precision data excludes the Standard Model with a fourth sequential fermion generation at 5.3 sigma against three generations (4.8 sigma without the Tevatron H -> b bbar data). Heavy chiral quarks do not decouple from gg -> H.",
+  "test": "Say whether the fourth sixteen of CRY-809/CRY-838 couples to the Higgs-shaped roots as the other three do; if it does, the fourth is excluded at any mass; if not, give the rule that removes it.",
+  "cost": "a day (est.)",
+  "source_status": "checked",
+  "cites": [
+   "eberhardt2012"
+  ],
+  "state": "not_evaded",
+  "records": [
+   "CRY-809",
+   "CRY-838",
+   "CRY-1576",
+   "CRY-2090",
+   "CRY-2091"
+  ],
+  "runs": [
+   2241
+  ],
+  "note": "Proposed by the challenges read of 10 Dec 2026 (notes/open-source/CHALLENGES.md, C-01). Stronger than the Z count already on file: no mass for the fourth's neutrino rescues a chiral fourth. 10 Dec (evening), run 2241 and its hostile read: stays not evaded. In both readings every neutral Higgs-shaped amount reaches the fourth sixteen and its ten-part has no partner that is not an antiparticle (CRY-2090, computed from root incidence). The one way out found, Bars and Guenaydin's E6 x SU(3) split with the fourth in E6's adjoint (CRY-2091), is a lead: the only cubic invariant of (27,3) is d_abc eps_ijk, so masses are not shown (signed check owed); mirror families removed only by a put-in; proton decay and FCNC unaddressed. The 5.3 sigma is SM4's with one doublet; the structure has six neutral Higgs-shaped pairs."
+ },
+ {
+  "id": "H-136",
+  "name": "Bell's theorem: no local machine gives the singlet's law",
+  "tier": 1,
+  "source": "J. S. Bell, Physics 1, 195 (1964); loophole-free tests: Hensen et al., Nature 526, 682 (2015); Giustina et al., PRL 115, 250401 (2015); Shalm et al., PRL 115, 250402 (2015) (memory) [10 Dec 2026: the works in cites checked at Crossref or the arXiv API (paper/refs.bib); content read only where an abstract is said to be read.]",
+  "statement": "No model with local outcomes and measurement independence exceeds CHSH = 2; experiments exceed it with outcomes recorded at spacelike separation.",
+  "test": "Either derive the joint rule at the meeting and name the Bell hypothesis it drops (locality of the reading, or measurement independence through the one start), or state in the note and letter that the singlet's law is put in at the reading.",
+  "cost": "hours (wording) or open (derivation)",
+  "source_status": "checked",
+  "cites": [
+   "bell1964",
+   "hensen2015",
+   "giustina2015",
+   "shalm2015"
+  ],
+  "state": "not_evaded",
+  "records": [
+   "CRY-2037",
+   "CRY-2046",
+   "CRY-2047",
+   "CRY-2058",
+   "CRY-2059",
+   "CRY-2092",
+   "CRY-2094"
+  ],
+  "runs": [
+   2242,
+   2244
+  ],
+  "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-02). The article concedes the law is put in (L677, L705); the note (L97) and letter (L39) read as a derivation. 10 Dec (evening), run 2242 and its hostile read: stays not evaded (the proposal 'evaded' withdrawn); C-02 narrowed. With one i the difference channel is the singlet for any inputs (choosing that channel is choosing the singlet); with Born on the joint lines E = -a.b, and the machine violates Bell as quantum mechanics does, through outcome independence on the assumption that the reading is irreducibly random (with deterministic ticks: PI, MI or single outcomes, undecided). Born and the channel are put in. Without the one i: CHSH 2 sqrt2 under one i per pair; 2 sqrt(s1^2 + s2^2) in [sqrt2, 2 sqrt2] under one i per chronon with Hopf readings (CRY-2092, CRY-2094)."
+ },
+ {
+  "id": "H-137",
+  "name": "The photon's mass bound against light's band under the mass coupling",
+  "tier": 1,
+  "source": "Particle Data Group, photon mass < 1e-18 eV (D. D. Ryutov, Plasma Phys. Control. Fusion 49, B429 (2007)); checked through the PDG listing, 10 Dec 2026 [10 Dec 2026: the works in cites checked at Crossref or the arXiv API (paper/refs.bib); content read only where an abstract is said to be read.]",
+  "statement": "The photon mass is below 1e-18 eV (solar-wind MHD; model-dependent; laboratory Coulomb-law bounds near 1e-14 eV).",
+  "test": "Find one step that gives matter Dirac's exact shell (CRY-617) and leaves the spin-one band (CRY-820) massless; or state that light and matter run on different steps and give their coupling.",
+  "cost": "a day (est.)",
+  "source_status": "checked",
+  "cites": [
+   "ryutov2007",
+   "pdg2026"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-617",
+   "CRY-820"
+  ],
+  "runs": [],
+  "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-04). With the full coupling light takes the walker's mass angle, some 23 orders above the bound for an electron-like walker; spine/light.md L55 names the choice, the letter and article do not."
+ },
+ {
+  "id": "H-138",
+  "name": "No surface at Sgr A*: thermal, energy-balance and tidal-disruption arguments",
+  "tier": 1,
+  "source": "A. E. Broderick, A. Loeb, R. Narayan, ApJ 701, 1357 (2009), arXiv:0903.1105; EHT Collaboration, ApJL 930, L17 (2022), Sec. 4.1; R. Carballo-Rubio, F. Di Filippo, S. Liberati, M. Visser, JCAP 08 (2022) 055, arXiv:2205.13555; W. Lu, P. Kumar, R. Narayan, MNRAS 468, 910 (2017), arXiv:1703.00023 (abstracts or search, 10 Dec 2026) [10 Dec 2026: the works in cites checked at Crossref or the arXiv API (paper/refs.bib); content read only where an abstract is said to be read.]",
+  "statement": "A thermally re-emitting surface at Sgr A* would need radiative efficiency above 99.6 per cent to hide in the near infrared; the EHT bounds such a surface to mu = 1 - 2M/R < 1e-14 under perfect energy balance; with absorption kappa the bound is mu < 1e-16 for kappa -> 0, mu < 1e-7 for kappa = 1e-5, none for 1 - kappa ~ 1e-2; stars hitting a hard surface would give transients that surveys do not see.",
+  "test": "Compute the steady state of accretion onto the black sphere, which returns coherent matter (98 per cent, CRY-1254, CRY-1306) within about 2 ms per solar mass: where the returned energy is emitted and at what wavelength, against the Sgr A* near-infrared limits and the TDE rates.",
+  "cost": "days (est.)",
+  "source_status": "checked",
+  "cites": [
+   "broderick2009",
+   "eht2022",
+   "carballorubio2022",
+   "lu2017"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-739",
+   "CRY-1254",
+   "CRY-1264",
+   "CRY-1306",
+   "CRY-1593"
+  ],
+  "runs": [],
+  "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-05). Leaning not_evaded: the published constraints rest on matter not coming back, and this object returns it. The surface sits at mu ~ m^2 in lattice units, below every radius bound; the energy of returned matter is the open point. spine/dark-holes.md L45 cites the observations from memory."
+ },
+ {
+  "id": "H-139",
+  "name": "The couplings do not unify with Standard-Model content",
+  "tier": 2,
+  "source": "U. Amaldi, W. de Boer, H. Fuerstenau, Phys. Lett. B 260, 447 (1991) (search, 10 Dec 2026) [10 Dec 2026: the works in cites checked at Crossref or the arXiv API (paper/refs.bib); content read only where an abstract is said to be read.]",
+  "statement": "Evolved with the Standard-Model content (one Higgs doublet), the three gauge couplings measured at LEP do not meet at one scale; with minimal supersymmetric content they do. Running from sin^2 theta_W = 3/8 with Standard-Model content gives about 0.21 at m_Z against 0.2312 (textbook, memory).",
+  "test": "Say whether 3/8 (CRY-010) is a normalisation only; if it is a unification value, give the content between the weak and unification scales and run it.",
+  "cost": "hours",
+  "source_status": "checked",
+  "cites": [
+   "amaldi1991"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-009",
+   "CRY-010"
+  ],
+  "runs": [],
+  "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-07). Leaning not_evaded for the framework's content (Standard Model, a fourth generation, X, movers): whole generations shift all three slopes alike at one loop."
+ },
+ {
+  "id": "H-140",
+  "name": "Proton lifetime against the X roots",
+  "tier": 2,
+  "source": "Super-Kamiokande Collaboration (A. Takenaka et al.), Phys. Rev. D 102, 112011 (2020), arXiv:2010.16098 (search, 10 Dec 2026) [10 Dec 2026: the works in cites checked at Crossref or the arXiv API (paper/refs.bib); content read only where an abstract is said to be read.]",
+  "statement": "tau/B(p -> e+ pi0) > 2.4e34 yr and tau/B(p -> mu+ pi0) > 1.6e34 yr at 90 per cent confidence.",
+  "test": "Decide whether the twelve X roots (3bar, 2, 5/6), under which matter is charged (CRY-1940), are gauge directions with Standard-Model-size couplings; if so, their mass must exceed about 1e15.5 to 1e16 GeV; if not, give the selection rule that forbids the quark-lepton vertex.",
+  "cost": "hours",
+  "source_status": "checked",
+  "cites": [
+   "takenaka2020"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-1588",
+   "CRY-1940"
+  ],
+  "runs": [],
+  "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-08)."
+ },
+ {
+  "id": "H-141",
+  "name": "Mlodinow-Brun: no free-fermion QCA from the walk in two or more dimensions",
+  "tier": 2,
+  "source": "L. Mlodinow, T. A. Brun, PRA 102, 042211 (2020), arXiv:2006.08927 (abstract read 10 Dec 2026); the 3D evasion arXiv:2011.05597 (search) [10 Dec 2026: the works in cites checked at Crossref or the arXiv API (paper/refs.bib); content read only where an abstract is said to be read.]",
+  "statement": "A QCA that reproduces the single-particle Dirac or Weyl walk and approaches free-fermion quantum field theory at long wavelength exists in one spatial dimension; no construction with similar properties is possible in two or more.",
+  "test": "Build the many-fermion version of the E12 walk and name the hypothesis of the no-go it gives up.",
+  "cost": "days (est.)",
+  "source_status": "checked",
+  "cites": [
+   "mlodinow2020"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-088",
+   "CRY-617",
+   "CRY-636"
+  ],
+  "runs": [],
+  "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-09)."
+ },
+ {
+  "id": "H-142",
+  "name": "Ergoregion instability of spinning reflecting compact objects, and echo searches",
+  "tier": 2,
+  "source": "E. Maggio, P. Pani, V. Ferrari, PRD 96, 104047 (2017), arXiv:1703.03696; E. Maggio, V. Cardoso, S. Dolan, P. Pani, PRD 99, 064007 (2019); LVK, 'Tests of general relativity with GWTC-3', arXiv:2112.06861 (search, 10 Dec 2026) [10 Dec 2026: the works in cites checked at Crossref or the arXiv API (paper/refs.bib); content read only where an abstract is said to be read.]",
+  "statement": "Horizonless spinning objects with reflective surfaces are unstable unless they absorb: about 0.4 per cent (scalar) for any spin; for gravitational perturbations about 0.3 per cent at spin 0.7, 6 per cent at 0.9, about 60 per cent for any spin. No significant evidence for echoes in GWTC-3.",
+  "test": "A rotating black sphere: its absorption of gravitational perturbations and its echo delay ~ M ln(1/mu) for mu ~ m^2, against the LVK searches.",
+  "cost": "open",
+  "source_status": "checked",
+  "cites": [
+   "maggio2017",
+   "maggio2019",
+   "abbott2025"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-1254",
+   "CRY-1306"
+  ],
+  "runs": [],
+  "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-10). No rotating solution exists in the framework."
+ },
+ {
+  "id": "H-143",
+  "name": "Gravitational waves: speed (GW170817) and radiative loss (double pulsar)",
+  "tier": 1,
+  "source": "LIGO, Virgo, Fermi GBM, INTEGRAL, ApJL 848, L13 (2017), arXiv:1710.05834; M. Kramer et al., PRX 11, 041050 (2021), arXiv:2112.06795 (search, 10 Dec 2026) [10 Dec 2026: the works in cites checked at Crossref or the arXiv API (paper/refs.bib); content read only where an abstract is said to be read.]",
+  "statement": "-3e-15 <= (v_GW - c)/c <= 7e-16; the double pulsar confirms GR's radiative prediction at about 1.3e-4 (95 per cent).",
+  "test": "Fix one spreading law for the field (the counts' heat law, CRY-2075, or the walk's wave rule, CRY-2073) and compute the quadrupole loss of a binary on it.",
+  "cost": "days (est.)",
+  "source_status": "checked",
+  "cites": [
+   "abbott2017",
+   "kramer2021"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-669",
+   "CRY-2073",
+   "CRY-2075",
+   "CRY-2076"
+  ],
+  "runs": [],
+  "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-11). Under the counts' heat law there are no waves at all."
+ },
+ {
+  "id": "H-144",
+  "name": "Strong equivalence principle in the pulsar triple system",
+  "tier": 2,
+  "source": "A. M. Archibald et al., Nature 559, 73 (2018) (search, 10 Dec 2026); G. Voisin et al., A&A 638, A24 (2020) (number not confirmed) [10 Dec 2026: the works in cites checked at Crossref or the arXiv API (paper/refs.bib); content read only where an abstract is said to be read.]",
+  "statement": "A neutron star and a white dwarf in the field of an outer white dwarf fall alike to a fractional 2.6e-6.",
+  "test": "Compute the fall of a body of many walkers with its own gravitational binding, with the linear field and 'a body does not read its own field' (CRY-2069).",
+  "cost": "days (est.)",
+  "source_status": "checked",
+  "cites": [
+   "archibald2018"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-087",
+   "CRY-2066",
+   "CRY-2069"
+  ],
+  "runs": [],
+  "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-12). beta = 1 is a property of the metric read in, not of the linear dynamics."
+ },
+ {
+  "id": "H-145",
+  "name": "N_eff from the microwave background against extra light neutral states",
+  "tier": 2,
+  "source": "Planck Collaboration, Planck 2018 results VI, A&A 641, A6 (2020) (memory) [10 Dec 2026: the works in cites checked at Crossref or the arXiv API (paper/refs.bib); content read only where an abstract is said to be read.]",
+  "statement": "N_eff = 2.99 +- 0.17.",
+  "test": "Give masses or decoupling for the twenty movers, the ten neutral doublet members and the walk's doublers (CRY-636), and count what is light at recombination.",
+  "cost": "hours (count) to open (masses)",
+  "source_status": "checked",
+  "cites": [
+   "planck2020b"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-636",
+   "CRY-1576",
+   "CRY-1940"
+  ],
+  "runs": [],
+  "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-13)."
+ },
+ {
+  "id": "H-146",
+  "name": "Hardy: a qubit's ontological model needs infinitely many states",
+  "tier": 3,
+  "source": "L. Hardy, 'Quantum ontological excess baggage', Stud. Hist. Phil. Mod. Phys. 35, 267 (2004), DOI 10.1016/j.shpsb.2003.12.001 (search, 10 Dec 2026) [10 Dec 2026: the works in cites checked at Crossref or the arXiv API (paper/refs.bib); content read only where an abstract is said to be read.]",
+  "statement": "Any ontological model that reproduces the quantum probabilities of a single qubit has infinitely many ontic states.",
+  "test": "None needed: check that every quantum claim lists the continuum among its put-ins, and that no text says whole counts alone carry the quantum statistics.",
+  "cost": "minutes",
+  "source_status": "checked",
+  "cites": [
+   "hardy2004"
+  ],
+  "state": "evaded",
+  "records": [
+   "CRY-2030",
+   "CRY-2041"
+  ],
+  "runs": [],
+  "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-26). Evaded because the continuum is put in; the theorem says it cannot be removed later."
+ },
+ {
+  "id": "H-147",
+  "name": "Dark to ordinary matter: the measured ratio Omega_c / Omega_b",
+  "tier": 2,
+  "source": "Planck Collaboration, 'Planck 2018 results. VI. Cosmological parameters', Astron. Astrophys. 641, A6 (2020), arXiv:1807.06209, Table 2 (read at arXiv, 11 Dec 2026)",
+  "statement": "Base Lambda-CDM, TT,TE,EE+lowE+lensing: Omega_c h^2 = 0.1200 +- 0.0012, Omega_b h^2 = 0.02237 +- 0.00015; ratio 5.36 +- 0.07; ordinary matter is 0.157 of all matter.",
+  "test": "Derive the weight with which another stage's content is read in ours, and its pressure; compare the ratio and then the early-universe tests (extra radiation, acoustic peaks, galaxies, colliding clusters).",
+  "cost": "weeks (est.)",
+  "source_status": "checked",
+  "cites": [
+   "planck2020b"
+  ],
+  "state": "undecided",
+  "records": [
+   "CRY-2095",
+   "CRY-1518",
+   "CRY-930"
+  ],
+  "runs": [
+   2245,
+   1927
+  ],
+  "note": "Listed 11 Dec 2026 with the lead CRY-2095: the overlap of the other 69 stages gives 16/3 = 5.33, 0.5 sigma from the measured ratio, with a weight chosen after others had missed (CRY-1518) and the earlier failures of other worlds as dark matter (CRY-930, CRY-931, CRY-936, CRY-941) partly unanswered. Not filled: the weight and the reading are not forced."
+ }
+]

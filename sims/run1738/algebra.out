@@ -1,0 +1,7 @@
+n1 1/(a0*(a0 - 1)) beta a0 + 1/2 gamma 2*a0
+a0=1/2 1 1
+a0=1/3 5/6 2/3
+s per Phi Phi*a0*(1 - a0)  dln(aw)/dPhi Phi*(2*a0 - 1)  at 1/3: -Phi/3
+at 1/3 with s=Phi/4: -3/8
+N series a0=1/2 1 - Phi + Phi**2/2 + O(Phi**3)
+0

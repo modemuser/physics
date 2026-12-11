@@ -1,0 +1,295 @@
+{
+ "eta": {
+  "10": "0.16235761200774",
+  "11": "0.20733235811239",
+  "12": "0.23208819733856",
+  "13": "0.24735851327617",
+  "14": "0.25734086299894",
+  "15": "0.26410797800297",
+  "16": "0.26881190003753",
+  "17": "0.27214187631278",
+  "18": "0.27453180945628",
+  "19": "0.27626527647105",
+  "20": "0.2775329907257",
+  "21": "0.27846612193179",
+  "22": "0.2791565126405",
+  "23": "0.27966939998729",
+  "24": "0.28005166492987",
+  "25": "0.28033731688464",
+  "26": "0.28055121787296",
+  "27": "0.28071165668102",
+  "28": "0.28083215514094",
+  "29": "0.28092275182806",
+  "30": "0.28099092419969",
+  "31": "0.28104225699402",
+  "32": "0.28108093035941",
+  "33": "0.2811100785618",
+  "34": "0.28113205494469",
+  "35": "0.28114862847118",
+  "36": "0.28116113001933",
+  "37": "0.28117056158278",
+  "38": "0.28117767796801",
+  "39": "0.28118304802745",
+  "40": "0.28118710062206"
+ },
+ "nu": {
+  "10": 8.342188702462538,
+  "11": 8.026272467160686,
+  "12": 7.847954636939587,
+  "13": 7.738181817685027,
+  "14": 7.666848572063794,
+  "15": 7.618764119558846,
+  "16": 7.585492831638353,
+  "17": 7.56202264694215,
+  "18": 7.545222921161336,
+  "19": 7.533062088539945,
+  "20": 7.524181950525534,
+  "21": 7.517652812576752,
+  "22": 7.512826167987853,
+  "23": 7.509242721684651,
+  "24": 7.506573159745372,
+  "25": 7.504578998907747,
+  "26": 7.503086131495583,
+  "27": 7.501966611643112,
+  "28": 7.501125915349683,
+  "29": 7.500493909303826,
+  "30": 7.50001837633622,
+  "31": 7.4996603297854145,
+  "32": 7.4993905957662585,
+  "33": 7.499187303981409,
+  "34": 7.499034035652389,
+  "35": 7.498918450459063,
+  "36": 7.498831264944292,
+  "37": 7.498765490203605,
+  "38": 7.498715861712931,
+  "39": 7.498678412058407,
+  "40": 7.498650150266146
+ },
+ "nu_of_angle": {
+  "E5 m=4": "9.0",
+  "E7 m=9": "9.0",
+  "E8 m=1": "11.1180427398",
+  "E8 m=29": "11.1180427398"
+ },
+ "boost_hits": 0,
+ "boost_near_misses": 17,
+ "u_values": [
+  "-3/5",
+  "-1/5",
+  "-1/15",
+  "0",
+  "1/15",
+  "1/3",
+  "1"
+ ],
+ "beta_equals_u": 8,
+ "crystal_heights_E12": {
+  "1": {
+   "1": 112,
+   "0": 96,
+   "2": 12
+  },
+  "2": {
+   "0": 68,
+   "1": 64
+  },
+  "3": {
+   "0": 56,
+   "1": 56
+  },
+  "4": {
+   "0": 40,
+   "1": 40
+  },
+  "5": {
+   "0": 44,
+   "1": 32
+  },
+  "6": {
+   "0": 58,
+   "1": 24
+  },
+  "7": {
+   "0": 86,
+   "1": 16
+  },
+  "8": {
+   "0": 138,
+   "1": 8
+  },
+  "9": {
+   "0": 252
+  }
+ },
+ "crystal_heights_E21": {
+  "1": {
+   "1": 364,
+   "0": 240,
+   "2": 156
+  },
+  "2": {
+   "1": 208,
+   "0": 212
+  },
+  "3": {
+   "1": 182,
+   "0": 200
+  },
+  "4": {
+   "1": 130,
+   "0": 184
+  },
+  "5": {
+   "1": 104,
+   "0": 188
+  },
+  "6": {
+   "0": 202,
+   "1": 78
+  },
+  "7": {
+   "0": 230,
+   "1": 52
+  },
+  "8": {
+   "0": 282,
+   "1": 26
+  },
+  "9": {
+   "0": 396
+  }
+ },
+ "E21_steps_on_Mprime": {
+  "0|0": 44,
+  "-6|3": 16,
+  "-12|4": 28,
+  "2|0": 12,
+  "0|1": 56
+ },
+ "checks": [
+  [
+   "the storey function gives back n at z = eta_n, n = 10..40 (25 digits), in both forms (run 2171 form and the carriers form)",
+   true
+  ],
+  [
+   "sin((k+1)z/2) = sin((k-3)z/2) + sin((k-5)z/2) at z = 2 pi m/h for every exponent of E4..E8",
+   true
+  ],
+  [
+   "n(i 2 pi/30) = 8 and n(i 2 pi/18) = 7 on the principal branch",
+   true
+  ],
+  [
+   "P1 nu(n) is never within 0.01 of a whole number for n = 10..40",
+   true
+  ],
+  [
+   "P1 nu(n) lies between 7.5 and 9 for n = 10..40",
+   false
+  ],
+  [
+   "P1 no boost on file is a tower angle under M (exact, rational cosh^2), at eta or eta/2",
+   true
+  ],
+  [
+   "with u = sin theta = tanh phi: R(theta) = sqrt(1-u^2) 1 + u J, B(phi) = (1 + u sigma)/sqrt(1-u^2); det R = det B = 1; tr R tr B = 4 = (tr shear)^2",
+   true
+  ],
+  [
+   "B = (R + R^T)^(-1) (2 + (R - R^T) sigma_z)-form: the boost is the rotation's off-diagonal u kept and its diagonal inverted: B_11 R_11 = 1, B_12 = R_12 / R_11",
+   true
+  ],
+  [
+   "Cayley form: (2 - tr R)/(2 + tr R) = (tr B - 2)/(tr B + 2), i.e. tan^2(theta/2) = tanh^2(phi/2)",
+   true
+  ],
+  [
+   "x^7 F + G = (x - 1)^3 Phi_2 Phi_3 Phi_5  (E9), so chi_n = 0 reads x^(n-9) = 1 - (x-1)^3 Phi_2 Phi_3 Phi_5 / (x^7 F)",
+   true
+  ],
+  [
+   "(x-1)^3 Phi_2 Phi_3 Phi_5 / (x^7 F) = -8 sinh(z) sinh(3z/2) sinh(5z/2) / (e^(2z) + e^(3z) - e^(5z)) at x = e^z (exact, sympy)",
+   true
+  ],
+  [
+   "series 9 + 30 z^2 + (455/2) z^4 + (24661/12) z^6",
+   true
+  ],
+  [
+   "455/2 = 30 [(2^2 + 3^2 + 5^2)/24 + (5^2 - 3^2 - 2^2)/2] = 30 (19/12 + 6)",
+   true
+  ],
+  [
+   "the z^1 term of the denominator vanishes because 2 + 3 = 5, and (5^2 - 3^2 - 2^2)/2 = 2 x 3",
+   true
+  ],
+  [
+   "K = 8: common chord 24 (cosh eta - 1) = 2 (4 - k) = 2 |P|^2 (1 - cos theta): sinh^2(eta/2) = (|P|^2 / 12) sin^2(theta/2)",
+   true
+  ],
+  [
+   "K = 8: Mercator fails for every k < 4: cos theta cosh eta = 1 never",
+   true
+  ],
+  [
+   "E16 reproduces CRY-1518: E/m = (16-k)/12, (M/m)^2 = 10/9, 23/18, 3/2, 16/9, v = 3/13, sqrt3/7, 1/5, 0",
+   true
+  ],
+  [
+   "E16: discrete angles between two stages are 60, 90, 120, 180 degrees (cos = (k-2)/2) and E/m = 1 + (1 - cos theta)/6 = 1 + sin^2(theta/2)/3",
+   true
+  ],
+  [
+   "K = 9: common chord 24 (cosh eta - 1) = 2 (4 - k) = 2 |P|^2 (1 - cos theta): sinh^2(eta/2) = (|P|^2 / 12) sin^2(theta/2)",
+   true
+  ],
+  [
+   "K = 9: Mercator fails for every k < 4: cos theta cosh eta = 1 never",
+   true
+  ],
+  [
+   "K = 13: common chord 24 (cosh eta - 1) = 2 (4 - k) = 2 |P|^2 (1 - cos theta): sinh^2(eta/2) = (|P|^2 / 12) sin^2(theta/2)",
+   true
+  ],
+  [
+   "K = 13: Mercator fails for every k < 4: cos theta cosh eta = 1 never",
+   true
+  ],
+  [
+   "E16: the 70 stage clocks projected into the crystal, N_S - N/2, with the 56 steps are 126 vectors of norm 2 closed under their own reflections, rank 7: the roots of an E7 (126 roots)",
+   true
+  ],
+  [
+   "a link at E16 is null in 35 stages and at rest with m^2 = 4/3 in 35 (as on file)",
+   true
+  ],
+  [
+   "P4 no root of the 240 has frame speed^2 = u^2 of its day, except possibly at 0 (time-like frames: 182; equal: 8)",
+   true
+  ],
+  [
+   "E12: <alpha_i, N> = 0 except at node 9, where it is +-3; <N,N> = -12",
+   true
+  ],
+  [
+   "E21: <alpha_i, N> = 0 except at node 9, where it is +-12; <N,N> = -156",
+   true
+  ],
+  [
+   "E21: the second space-time's links n'_i are null with products -1",
+   true
+  ],
+  [
+   "E21 reproduces run 2170: <N',N'> = -12, cosh(N', stage 3456) = 5, cosh(N', stage 1234) = 13/2, cosh^2(N', N_13) = 256/13",
+   true
+  ],
+  [
+   "P2 exactly twelve steps of the crystal lie in M'_12 (its space, norm 2, T' = 0): the steps among our links 3, 4, 5, 6",
+   true
+  ],
+  [
+   "E21: every step of the crystal lands on a WHOLE vector of M'_12: 0 (44), +-a step' (12, one each), +-a link n'_i (8 images x 7), +-a sum of three links' (8 x 2), +-N' (2 x 14); never a sum of two links'",
+   true
+  ]
+ ]
+}

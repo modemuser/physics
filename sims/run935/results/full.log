@@ -1,0 +1,126 @@
+10:23:26 light Q=0.6 mode=A
+10:23:27 light Q=0.6 mode=Ap
+10:23:28 light Q=1.2 mode=A
+10:23:29 light Q=1.2 mode=Ap
+10:23:30 done light in 3s
+10:23:30 fall Q=0.6 axis a=16 m=0.0
+10:23:30 fall Q=0.6 axis a=16 m=0.01
+10:23:30 fall Q=0.6 axis a=16 m=0.03
+10:23:31 fall Q=0.6 axis a=16 m=0.1
+10:23:31 fall Q=0.6 axis a=16 m=0.3
+10:23:31 fall Q=0.6 axis a=24 m=0.0
+10:23:32 fall Q=0.6 axis a=24 m=0.01
+10:23:32 fall Q=0.6 axis a=24 m=0.03
+10:23:33 fall Q=0.6 axis a=24 m=0.1
+10:23:34 fall Q=0.6 axis a=24 m=0.3
+10:23:34 fall Q=0.6 axis a=32 m=0.0
+10:23:34 fall Q=0.6 axis a=32 m=0.01
+10:23:35 fall Q=0.6 axis a=32 m=0.03
+10:23:36 fall Q=0.6 axis a=32 m=0.1
+10:23:37 fall Q=0.6 axis a=32 m=0.3
+10:23:38 fall Q=0.6 axis a=48 m=0.0
+10:23:38 fall Q=0.6 axis a=48 m=0.01
+10:23:39 fall Q=0.6 axis a=48 m=0.03
+10:23:41 fall Q=0.6 axis a=48 m=0.1
+10:23:42 fall Q=0.6 axis a=48 m=0.3
+10:23:43 fall Q=0.6 axis a=64 m=0.0
+10:23:43 fall Q=0.6 axis a=64 m=0.01
+10:23:45 fall Q=0.6 axis a=64 m=0.03
+10:23:47 fall Q=0.6 axis a=64 m=0.1
+10:23:49 fall Q=0.6 axis a=64 m=0.3
+10:23:49 fall Q=0.6 diag a=16 m=0.0
+10:23:50 fall Q=0.6 diag a=16 m=0.01
+10:23:50 fall Q=0.6 diag a=16 m=0.03
+10:23:50 fall Q=0.6 diag a=16 m=0.1
+10:23:51 fall Q=0.6 diag a=16 m=0.3
+10:23:51 fall Q=0.6 diag a=24 m=0.0
+10:23:51 fall Q=0.6 diag a=24 m=0.01
+10:23:52 fall Q=0.6 diag a=24 m=0.03
+10:23:53 fall Q=0.6 diag a=24 m=0.1
+10:23:53 fall Q=0.6 diag a=24 m=0.3
+10:23:54 fall Q=0.6 diag a=32 m=0.0
+10:23:54 fall Q=0.6 diag a=32 m=0.01
+10:23:55 fall Q=0.6 diag a=32 m=0.03
+10:23:56 fall Q=0.6 diag a=32 m=0.1
+10:23:57 fall Q=0.6 diag a=32 m=0.3
+10:23:58 fall Q=0.6 diag a=48 m=0.0
+10:23:58 fall Q=0.6 diag a=48 m=0.01
+10:23:59 fall Q=0.6 diag a=48 m=0.03
+10:24:01 fall Q=0.6 diag a=48 m=0.1
+10:24:02 fall Q=0.6 diag a=48 m=0.3
+10:24:03 fall Q=0.6 diag a=64 m=0.0
+10:24:03 fall Q=0.6 diag a=64 m=0.01
+10:24:05 fall Q=0.6 diag a=64 m=0.03
+10:24:07 fall Q=0.6 diag a=64 m=0.1
+10:24:09 fall Q=0.6 diag a=64 m=0.3
+10:24:10 fall Q=1.2 axis a=16 m=0.0
+10:24:10 fall Q=1.2 axis a=16 m=0.01
+10:24:10 fall Q=1.2 axis a=16 m=0.03
+10:24:11 fall Q=1.2 axis a=16 m=0.1
+10:24:11 fall Q=1.2 axis a=16 m=0.3
+10:24:12 fall Q=1.2 axis a=24 m=0.0
+10:24:12 fall Q=1.2 axis a=24 m=0.01
+10:24:12 fall Q=1.2 axis a=24 m=0.03
+10:24:13 fall Q=1.2 axis a=24 m=0.1
+10:24:14 fall Q=1.2 axis a=24 m=0.3
+10:24:14 fall Q=1.2 axis a=32 m=0.0
+10:24:15 fall Q=1.2 axis a=32 m=0.01
+10:24:16 fall Q=1.2 axis a=32 m=0.03
+10:24:17 fall Q=1.2 axis a=32 m=0.1
+10:24:17 fall Q=1.2 axis a=32 m=0.3
+10:24:18 fall Q=1.2 axis a=48 m=0.0
+10:24:19 fall Q=1.2 axis a=48 m=0.01
+10:24:20 fall Q=1.2 axis a=48 m=0.03
+10:24:21 fall Q=1.2 axis a=48 m=0.1
+10:24:23 fall Q=1.2 axis a=48 m=0.3
+10:24:24 fall Q=1.2 axis a=64 m=0.0
+10:24:24 fall Q=1.2 axis a=64 m=0.01
+10:24:26 fall Q=1.2 axis a=64 m=0.03
+10:24:28 fall Q=1.2 axis a=64 m=0.1
+10:24:29 fall Q=1.2 axis a=64 m=0.3
+10:24:30 fall Q=1.2 diag a=16 m=0.0
+10:24:31 fall Q=1.2 diag a=16 m=0.01
+10:24:31 fall Q=1.2 diag a=16 m=0.03
+10:24:31 fall Q=1.2 diag a=16 m=0.1
+10:24:32 fall Q=1.2 diag a=16 m=0.3
+10:24:32 fall Q=1.2 diag a=24 m=0.0
+10:24:33 fall Q=1.2 diag a=24 m=0.01
+10:24:33 fall Q=1.2 diag a=24 m=0.03
+10:24:34 fall Q=1.2 diag a=24 m=0.1
+10:24:35 fall Q=1.2 diag a=24 m=0.3
+10:24:35 fall Q=1.2 diag a=32 m=0.0
+10:24:36 fall Q=1.2 diag a=32 m=0.01
+10:24:37 fall Q=1.2 diag a=32 m=0.03
+10:24:38 fall Q=1.2 diag a=32 m=0.1
+10:24:39 fall Q=1.2 diag a=32 m=0.3
+10:24:39 fall Q=1.2 diag a=48 m=0.0
+10:24:40 fall Q=1.2 diag a=48 m=0.01
+10:24:41 fall Q=1.2 diag a=48 m=0.03
+10:24:42 fall Q=1.2 diag a=48 m=0.1
+10:24:44 fall Q=1.2 diag a=48 m=0.3
+10:24:45 fall Q=1.2 diag a=64 m=0.0
+10:24:45 fall Q=1.2 diag a=64 m=0.01
+10:24:47 fall Q=1.2 diag a=64 m=0.03
+10:24:49 fall Q=1.2 diag a=64 m=0.1
+10:24:51 fall Q=1.2 diag a=64 m=0.3
+10:24:52 done fall in 82s
+10:24:52 orbit Q=1.2 a=16 m=0.0
+10:25:01 orbit Q=1.2 a=16 m=0.01
+10:25:16 orbit Q=1.2 a=16 m=0.03
+10:25:30 orbit Q=1.2 a=16 m=0.1
+10:25:46 orbit Q=1.2 a=16 m=0.3
+10:26:04 orbit Q=1.2 a=32 m=0.0
+10:26:14 orbit Q=1.2 a=32 m=0.01
+10:26:27 orbit Q=1.2 a=32 m=0.03
+10:26:41 orbit Q=1.2 a=32 m=0.1
+10:26:57 orbit Q=1.2 a=32 m=0.3
+10:27:14 done orbit in 142s
+10:27:14 variant Ap/F1 m=0.0
+10:27:14 variant Ap/F1 m=0.03
+10:27:15 variant Ap/F1 m=0.1
+10:27:16 variant A/F2 m=0.0
+10:27:16 variant A/F2 m=0.03
+10:27:17 variant A/F2 m=0.1
+10:27:17 done variants in 4s
+10:27:17 done all in 231s
+exit 0

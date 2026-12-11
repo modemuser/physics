@@ -1,0 +1,45 @@
+[  3.34s] 
+=== Analyzing two 16-state electron blocks: Frame A (W: e_A 10-cycle + 6-cycle) ===
+[  3.34s]   Verified Z16 (k<->-k on 16 states): ||Z16 V16 Z16 - V16^T|| = 1.23e-15, ||{Z16, J16}|| = 3.00e-15
+[  3.34s]   ||{Theta, J1}|| = 3.11e-15, ||{Theta, J2}|| = 3.11e-15
+[  3.36s]   SVD check on C^1xC^1 (R^4): comm{J1,J2}=4, {J1,J2,S}=3; on C^2xC^2 (R^16): {J1,J2}=64, {J1,J2,S}=36
+[  3.36s]   Exact on R^16 x R^16 = C^8 x_R C^8: comm{J1,J2} dim = 2*(2*64^2) = 16384; comm{J1,J2,S} dim = 2*(36^2+28^2) + 64^2 = 8256
+[  3.36s]   On V_+(Theta) (dim 128): ||P_+ J1 P_+||=1.33e-14, leak to V_-=1.0000 (J1 & J2 swap V_+ <-> V_-!)
+[  3.36s]   ||[P_eq, Theta]||=2.08e-15, dim(P_eq cap V_+)=64, dim(P_opp cap V_+)=64
+[  3.36s]   ||(J1 - J2) P_V+|| = 16.0000 (nonzero!), ||(J1 - J2) P_eq|| = 1.54e-14 (zero!), ||(J1 + J2) P_opp|| = 1.54e-14
+[  3.36s]   Per-walker (k <-> -k) invariant subspace (Z16=+1, dim 8): J16 vanishes identically (max=5.55e-16)!
+[  4.83s]   CHSH on P_eq (J1=J2): 2.828427 (exact 2 sqrt 2 = 2.828427), on P_opp (J1=-J2): 2.828427
+[  4.83s]   Symmetry under Z_4 (k<->-k) of qubit ops: [Z4, Z_q]=0.0e+00, [Z4, X_q]=0.0e+00, {Z4, Y_q}=0.0e+00!
+[  4.83s]   Renou triangle:
+[  4.83s]     - On P_eq (global shared J1=J2=J3 quotient = C^2 x_C C^2): T = 8.485281 (exact 6 sqrt 2 = 8.485281)
+[  4.83s]     - On V_+(Theta) real quotient / unprojected R^4 & R^8 real QM: best real seesaw = 6.828427 (R^4), 6.828427 (R^8) <= 4 sqrt 3 = 6.928203
+[  4.83s] 
+=== Analyzing two 16-state electron blocks: Frame B (H0: e_B 10-cycle + 6-cycle) ===
+[  4.83s]   Verified Z16 (k<->-k on 16 states): ||Z16 V16 Z16 - V16^T|| = 2.00e-15, ||{Z16, J16}|| = 2.89e-15
+[  4.84s]   ||{Theta, J1}|| = 3.00e-15, ||{Theta, J2}|| = 3.00e-15
+[  4.86s]   SVD check on C^1xC^1 (R^4): comm{J1,J2}=4, {J1,J2,S}=3; on C^2xC^2 (R^16): {J1,J2}=64, {J1,J2,S}=36
+[  4.86s]   Exact on R^16 x R^16 = C^8 x_R C^8: comm{J1,J2} dim = 2*(2*64^2) = 16384; comm{J1,J2,S} dim = 2*(36^2+28^2) + 64^2 = 8256
+[  4.86s]   On V_+(Theta) (dim 128): ||P_+ J1 P_+||=1.75e-14, leak to V_-=1.0000 (J1 & J2 swap V_+ <-> V_-!)
+[  4.86s]   ||[P_eq, Theta]||=1.94e-15, dim(P_eq cap V_+)=64, dim(P_opp cap V_+)=64
+[  4.86s]   ||(J1 - J2) P_V+|| = 16.0000 (nonzero!), ||(J1 - J2) P_eq|| = 1.79e-14 (zero!), ||(J1 + J2) P_opp|| = 1.79e-14
+[  4.86s]   Per-walker (k <-> -k) invariant subspace (Z16=+1, dim 8): J16 vanishes identically (max=1.11e-15)!
+[  6.27s]   CHSH on P_eq (J1=J2): 2.828427 (exact 2 sqrt 2 = 2.828427), on P_opp (J1=-J2): 2.828427
+[  6.27s]   Symmetry under Z_4 (k<->-k) of qubit ops: [Z4, Z_q]=0.0e+00, [Z4, X_q]=0.0e+00, {Z4, Y_q}=0.0e+00!
+[  6.27s]   Renou triangle:
+[  6.27s]     - On P_eq (global shared J1=J2=J3 quotient = C^2 x_C C^2): T = 8.485281 (exact 6 sqrt 2 = 8.485281)
+[  6.27s]     - On V_+(Theta) real quotient / unprojected R^4 & R^8 real QM: best real seesaw = 6.828427 (R^4), 6.828427 (R^8) <= 4 sqrt 3 = 6.928203
+[  6.27s] 
+=== Analyzing two 16-state electron blocks: Frame B (W: 10-cycle touching e + 6-cycle) ===
+[  6.27s]   Verified Z16 (k<->-k on 16 states): ||Z16 V16 Z16 - V16^T|| = 1.73e-15, ||{Z16, J16}|| = 3.00e-15
+[  6.27s]   ||{Theta, J1}|| = 3.11e-15, ||{Theta, J2}|| = 3.11e-15
+[  6.29s]   SVD check on C^1xC^1 (R^4): comm{J1,J2}=4, {J1,J2,S}=3; on C^2xC^2 (R^16): {J1,J2}=64, {J1,J2,S}=36
+[  6.29s]   Exact on R^16 x R^16 = C^8 x_R C^8: comm{J1,J2} dim = 2*(2*64^2) = 16384; comm{J1,J2,S} dim = 2*(36^2+28^2) + 64^2 = 8256
+[  6.30s]   On V_+(Theta) (dim 128): ||P_+ J1 P_+||=1.37e-14, leak to V_-=1.0000 (J1 & J2 swap V_+ <-> V_-!)
+[  6.30s]   ||[P_eq, Theta]||=2.08e-15, dim(P_eq cap V_+)=64, dim(P_opp cap V_+)=64
+[  6.30s]   ||(J1 - J2) P_V+|| = 16.0000 (nonzero!), ||(J1 - J2) P_eq|| = 1.41e-14 (zero!), ||(J1 + J2) P_opp|| = 1.41e-14
+[  6.30s]   Per-walker (k <-> -k) invariant subspace (Z16=+1, dim 8): J16 vanishes identically (max=7.26e-16)!
+[  7.67s]   CHSH on P_eq (J1=J2): 2.828427 (exact 2 sqrt 2 = 2.828427), on P_opp (J1=-J2): 2.828427
+[  7.67s]   Symmetry under Z_4 (k<->-k) of qubit ops: [Z4, Z_q]=0.0e+00, [Z4, X_q]=0.0e+00, {Z4, Y_q}=0.0e+00!
+[  7.67s]   Renou triangle:
+[  7.67s]     - On P_eq (global shared J1=J2=J3 quotient = C^2 x_C C^2): T = 8.485281 (exact 6 sqrt 2 = 8.485281)
+[  7.67s]     - On V_+(Theta) real quotient / unprojected R^4 & R^8 real QM: best real seesaw = 6.828427 (R^4), 6.828427 (R^8) <= 4 sqrt 3 = 6.928203

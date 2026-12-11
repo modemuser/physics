@@ -1,0 +1,54 @@
+[
+ {
+  "title": "The bracket of E8 is the difference channel of P3's event on the two orders of a product: in the twisted lattice algebra e_a e_b = eps(a,b) e_(a+b), (e_a e_b - e_b e_a)/sqrt2 = sqrt2 eps(a,b) e_(a+b) exactly when a.b is odd, and the bracket's sign is the cocycle's antisymmetric part; like roots have an empty difference channel",
+  "statement": "Computed exactly (run 2203; identities by hand). With the Frenkel-Kac sign eps(x,y) = (-1)^(sum x_i y_i + sum_{i<j adjacent} x_i y_j) on E8's root lattice, eps(a,b) eps(b,a) = (-1)^(a.b) on all 57,600 ordered root pairs and eps(a,a) = -1. On a.b = -1 (13,440 pairs, a + b a root) eps is antisymmetric, so the bracket sign eps(a,b) = (eps(a,b) - eps(b,a))/2 and the symmetric part is 0; on a.b even the antisymmetric part is 0. The event of two on (e_a e_b, e_b e_a) sorts root pairs by the parity of a.b: the difference channel carries a.b = -1 (E8's bracket, to a root) and a.b = +1 (to norm 6, no root); the sum channel carries a.b = 0 (norm 4), a = -b (to e_0) and a = b (e_a e_a = -e_(2a)). Like roots: difference empty, as for like chronons (CRY-2006). As a hop: L(e_a)|x> = eps(a,x)|x+a> summed over the 240 roots is real antisymmetric (eps(a,a) = -1), so K = i sum_a L(e_a) is the Hermitian hop, and its flux through every triangle x -> x+a -> x+a+b -> x is i eps(b,a) = -i eps(a,b): a quarter turn signed by the bracket. NEW relative to CRY-1182 (the cocycle's identities in Lean) and CRY-1888 (the bracket's signs on the raster's triangles): the event-of-two reading and the hop with quarter-turn fluxes.",
+  "open": "Identity versus reading: the commutator is the difference channel by definition; reading: that P3's event acts on the two orders of a product. Not covered: [e_a, e_-a] (Cartan part; a = -b is a symmetric pair in the sum channel), and the a.b = +1 half of the difference channel, which the Lie bracket drops (the vertex operator's z^(a.b), from memory). No Lean; a short file could hold the parity sorting and the antisymmetry of L(e_a).",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "see": [
+   "CRY-1182",
+   "CRY-1888",
+   "CRY-1887",
+   "CRY-2006",
+   "CRY-1010",
+   "CRY-969",
+   "CRY-991"
+  ],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2203
+  ],
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "open_class": "lead"
+ },
+ {
+  "title": "A walk on E8's lattice signed by the bracket: the unsigned hop on the ball of norm <= 4 has 16 levels, all W(E8) irreducibles (roots 1 + 8 + 35 + 84 + 112), the bracket-signed hop has no degeneracy at all and keeps only one Coxeter element of order 30, the one fixed by the cocycle's orientation of the diagram; no magic numbers in either",
+  "statement": "Computed in digits (run 2203; 2401 points, open boundary). Unsigned hop: multiplicities 1 (x3), 8 (x2), 35 (x2), 84 (x2), 112 (x2), 50, 210, 400, 560, 700, each eigenspace one W(E8) irreducible (characters of s_1, s_1 s_2, -1 and a Coxeter element integer): roots 240 = 1 + 8 + 35 + 84 + 112, norm-4 shell 2160 = 240 + 50 + 210 + 400 + 560 + 700. Signed hop K = i sum_a L(e_a): spectrum +-lambda, |lambda| <= 22.23 (unsigned 103.26: the quarter-turn fluxes frustrate the hop), every level simple except 19 zero modes. The same 2401 eigenvalues to 1e-12 for four orders of the Dynkin edges (cohomologous cocycles). No simple reflection, none of the 120 reflections and none of 300 random Weyl words lifts to a signed symmetry; -1 lifts, and the Coxeter element taken in the cocycle's own order of the nodes (and its inverse and powers) lifts, for all six orientations tested. So the bracket's signs split every W(E8) multiplet to single levels. That is a complete breaking, not a spin-orbit pairing. Hydrogen 2, 10, 28, 60; oscillator 2, 8, 20, 40, 70; spin-orbit 2, 6, 14, 28, 50, 82; Madelung 2, 10, 18, 36, 54: none is reached at the largest gaps. Unsigned 2N = 2, 18 is 2(1 + 8), by chance. As a guide, wells (-V0 on norm <= 2; V = w|x|^2/2): the unsigned multiplets reshuffle. The signed strong well gives 2N = 2, 6, 10, 14, 44 from N = 1, 3, 5, 7, 22 (chance in a spectrum with no degeneracy).",
+  "open": "Lead: the Coxeter element of order 30 as the one surviving symmetry of the bracket-signed walk (and whether orientation-independence of the spectrum is conjugacy of Coxeter elements; the conjugating lift was not built). Not done: the infinite lattice (right multiplications commute with the hop: a magnetic-translation group), the full stabiliser, irreducibles named from a character table (from dimension and four characters only). One hop convention. The bracket on the ball does not give shell closures: it stays a tool for counts and connections in this form.",
+  "status": "computed",
+  "kind": "lead",
+  "weight": "minor",
+  "see": [
+   "CRY-1888",
+   "CRY-1887",
+   "CRY-1867",
+   "CRY-1883",
+   "CRY-1010",
+   "CRY-991",
+   "CRY-2000"
+  ],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2203
+  ],
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "open_class": "lead"
+ }
+]

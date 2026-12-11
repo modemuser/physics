@@ -1,0 +1,3 @@
+18:02:36   ticked/random eps=0.00625: lambda_ray 0.9959 ± 0.0001; 167s
+18:05:46   ticked/zero eps=0.00625: lambda_ray 0.9980 ± 0.0001; 184s
+18:08:37   smooth eps=0.00625: lambda_ray 0.9979 ± 0.0001

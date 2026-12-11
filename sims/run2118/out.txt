@@ -1,0 +1,109 @@
+=== PRE-RUN PREDICTIONS (run2118) ===
+P1 (Part A): Exact 8-link c_cell = 1.31102878 gives M_cell = 9.3125e18 GeV and mu_lock = M_cell/M_1
+   ~ 7.92e15 GeV (log10 ~ 15.899), landing within |z_exp| < 0.2 sigma of mu_{3/5} and < 0.5 sigma of
+   mu_delta, while 10^16 GeV sits > 0.5 sigma away and mu_23 (~2.56e16) sits > 3 sigma above mu_lock.
+   Switching lam_Mt from 0.1260 to M_H^2/(2 v_H^2) ~ 0.1293 shifts mu_{3/5} by < 0.02 dex (< 0.5 sigma).
+P2 (Part B): Pure zero-scale fixed point mu_lock = M_cell/M_1(mu_lock) with ZERO 10^16 and ZERO M_t anchor
+   converges and predicts M_t(pole) = 172.6 +- 0.5 GeV (< 1 sigma from PDG 172.60 +- 0.27 GeV),
+   m_b(m_b) ~ 4.18 GeV (< 1 sigma), and inverse check predicts alpha_s(M_Z) within < 1.0 sigma of
+   0.1180 +- 0.0009. The -5% lepton offset persists, keeping 37-obs tally ~ 18/37, 27/37, 30/37.
+P3 (Part C): At mu_lock ~ 7.92e15 GeV, mu_lock / M_ss^eff ~ 37.85. Among the 10 named combinations,
+   mu_lock / rho^13 is closest (~ -2% miss), while D(25) misses by ~+10%, alpha_2/3 by ~-17%, and
+   B^2/M_2/B/(2pi^2) miss by >40%. ln(M_cell/v_H) ~ 38.17 and ln(mu_lock/v_H) ~ 31.10 show no <1% match.
+
+=== PART A.1: EXACT CRYSTAL LATTICE CELL SCALES (PDG 2026 M_P) ===
+  G_0 = 1.393203929685678 | c_cell = pi*sqrt(G_0/8) = 1.311028777146
+  M_P = 1.220890e+19 +- 1.40e+14 GeV | M_P^red = 2.43532e+18 GeV | M_cell = 9.312458e+18 GeV
+  c_cell (8-link)   : c = 1.31102878 | M_anchor = 9.312458e+18 GeV
+  STA-066 (14-link) : c = 1.33740000 | M_anchor = 9.128832e+18 GeV
+  CRY-582 (axis)    : c = 1.14350000 | M_anchor = 1.067678e+19 GeV
+  CRY-582 (cube)    : c = 1.31600000 | M_anchor = 9.277280e+18 GeV
+  rho (plastic)     : c = 1.32471796 | M_anchor = 9.216226e+18 GeV
+
+=== PART A.2: PDG 2026 1-SIGMA UNCERTAINTY BANDS ON (mu_{3/5}, mu_delta, mu_tanb, mu_23) ===
+  mu_{3/5} : log10=15.89750 +- 0.21712 (exp) +- 0.08537 (th) | mu=7.89777e+15 [4.79058e+15, 1.30203e+16] GeV | lam_tree shift=-0.00099 dex
+             top exp drivers (dex): alpha_s_MZ=0.19348, Mt=0.09850, s2w_ms_MZ=0.00111
+  mu_delta : log10=15.86424 +- 0.91188 (exp) +- 0.06925 (th) | mu=7.31540e+15 [8.96105e+14, 5.97196e+16] GeV | lam_tree shift=+0.00193 dex
+             top exp drivers (dex): alpha_s_MZ=0.89983, Mt=0.14777, s2w_ms_MZ=0.00073
+  mu_tanb  : log10=16.10835 +- 0.70220 (exp) +- 0.22629 (th) | mu=1.28336e+16 [2.54767e+15, 6.46473e+16] GeV | lam_tree shift=+0.00546 dex
+             top exp drivers (dex): alpha_s_MZ=0.51979, Mt=0.47213, MH=0.00157
+  mu_23    : log10=16.40753 +- 0.04377 (exp) +- 0.00032 (th) | mu=2.55582e+16 [2.31078e+16, 2.82685e+16] GeV | lam_tree shift=+0.00001 dex
+             top exp drivers (dex): alpha_s_MZ=0.04338, s2w_ms_MZ=0.00537, alpha_ms_inv_MZ=0.00227
+
+=== PART A.3: EXACT z-PULLS BETWEEN LATTICE ANCHORS AND SM SCALES (in exp sigma / tot sigma) ===
+  Anchor                log10 |     z(mu_3/5) |   z(mu_delta) |    z(mu_tanb) |      z(mu_23)
+  c_cell (8-link)    15.89886 |  +0.01/+0.01s |  +0.04/+0.04s |  -0.30/-0.28s | -11.62/-11.62s
+  STA-066 (14-link)  15.89021 |  -0.03/-0.03s |  +0.03/+0.03s |  -0.31/-0.30s | -11.82/-11.82s
+  CRY-582 (axis)     15.95824 |  +0.28/+0.26s |  +0.10/+0.10s |  -0.21/-0.20s | -10.26/-10.26s
+  CRY-582 (cube)     15.89722 |  -0.00/-0.00s |  +0.04/+0.04s |  -0.30/-0.29s | -11.66/-11.66s
+  rho (plastic)      15.89435 |  -0.01/-0.01s |  +0.03/+0.03s |  -0.30/-0.29s | -11.72/-11.72s
+  Fixed 10^16 GeV    16.00000 |  +0.47/+0.44s |  +0.15/+0.15s |  -0.15/-0.15s |  -9.31/-9.31s
+
+=== PART B: TRUE ZERO-SCALE CLOSURE (mu_lock = M_cell / M_1, ZERO 10^16 & ZERO M_t ANCHOR) ===
+  mu_lock (lam=0.1260)  = 7.922492e+15 GeV (log10=15.89886) | M1=1175.4455, M2=21.1892, B=10.02429
+  mu_lock (lam=MH^2/2v^2) = 7.922492e+15 GeV | M_t(pole): 172.6039 vs 172.6066 GeV
+  Zero-scale M_t(pole) = 172.6039 +- 0.5217 (exp) +- 0.2324 (th) GeV vs PDG 172.60 +- 0.27 (z_exp=+0.01, z_comb=+0.01)
+  Inverse alpha_s(M_Z) = 0.11799 +- 0.00046 (exp) +- 0.00040 (th) vs PDG 0.1180 +- 0.0009 (z_exp=-0.01s, z_comb=-0.01s)
+
+  37-obs PDG26 tally:
+    mu_lock (zero-scale): z_exp <=1/2/3s: 18/37, 27/37, 30/37 | z_comb: 19/37, 29/37, 30/37
+    mu_{3/5} (M_t-fixed): z_exp <=1/2/3s: 18/37, 28/37, 30/37 | z_comb: 19/37, 29/37, 30/37
+    10^16   (M_t-fixed): z_exp <=1/2/3s: 16/37, 27/37, 30/37 | z_comb: 19/37, 29/37, 30/37
+  All 37 PDG 2026 observables (true zero-scale mu_lock):
+    m_t (direct)      : pred=     172.6 +- 0.522    | PDG=     172.6 ( +0.00%, z_e= +0.00, z_c= +0.00)
+    m_b(m_b)          : pred=    4.1817 +- 0.0304   | PDG=     4.186 ( -0.10%, z_e= -0.72, z_c= -0.14)
+    m_c(m_c)          : pred=    1.2819 +- 0.0168   | PDG=    1.2729 ( +0.71%, z_e= +2.01, z_c= +0.52)
+    m_s(2 GeV)        : pred=    94.334 +- 1.21     | PDG=      92.9 ( +1.54%, z_e= +2.05, z_c= +1.03)
+    m_d(2 GeV)        : pred=    4.8253 +- 0.0617   | PDG=       4.7 ( +2.67%, z_e= +1.79, z_c= +1.34)
+    m_u(2 GeV)        : pred=    2.1598 +- 0.0277   | PDG=      2.16 ( -0.01%, z_e= -0.00, z_c= -0.00)
+    mbar(2 GeV)       : pred=    3.4925 +- 0.0447   | PDG=      3.49 ( +0.07%, z_e= +0.04, z_c= +0.03)
+    m_tau (pole)      : pred=    1685.1 +- 0.763    | PDG=    1776.9 ( -5.17%, z_e=-1048.64, z_c=-119.61)
+    m_mu (pole)       : pred=     100.1 +- 0.0505   | PDG=    105.66 ( -5.26%, z_e=-2415128.65, z_c=-110.07)
+    m_e (pole)        : pred=   0.48334 +- 0.000245 | PDG=     0.511 ( -5.41%, z_e=-172853203.70, z_c=-112.73)
+    m_u/m_d (2 GeV)   : pred=    0.4476 +- 3.01e-05 | PDG=     0.462 ( -3.12%, z_e= -0.72, z_c= -0.72)
+    m_s/mbar (2 GeV)  : pred=     27.01 +- 5.77e-05 | PDG=     27.33 ( -1.17%, z_e= -2.28, z_c= -2.28)
+    m_c/m_s (2 GeV)   : pred=    11.727 +- 0.00162  | PDG=    11.761 ( -0.28%, z_e= -0.71, z_c= -0.71)
+    m_b/m_c (m_b)     : pred=    4.4999 +- 0.00155  | PDG=      4.58 ( -1.75%, z_e= -8.01, z_c= -7.92)
+    m_b/m_s (m_b)     : pred=    52.719 +- 0.0131   | PDG=    53.877 ( -2.15%, z_e= -9.88, z_c= -9.82)
+    m_mu/m_e (pole)   : pred=    207.11 +- 0.000742 | PDG=    206.77 ( +0.16%, z_e=+75243.54, z_c=+456.18)
+    m_tau/m_mu (pole) : pred=    16.833 +- 0.000869 | PDG=    16.818 ( +0.09%, z_e=+19.62, z_c=+13.33)
+    |V_ud|            : pred=   0.97409 +- 1.79e-06 | PDG=   0.97431 ( -0.02%, z_e= -1.39, z_c= -1.39)
+    |V_us|            : pred=   0.22614 +- 7.72e-06 | PDG=   0.22517 ( +0.43%, z_e= +1.42, z_c= +1.42)
+    |V_ub|            : pred= 0.0036901 +- 6.04e-07 | PDG=  0.003763 ( -1.94%, z_e= -0.88, z_c= -0.88)
+    |V_cd|            : pred=     0.226 +- 7.78e-06 | PDG=   0.22503 ( +0.43%, z_e= +1.43, z_c= +1.43)
+    |V_cs|            : pred=   0.97321 +- 1.34e-06 | PDG=   0.97345 ( -0.02%, z_e= -1.49, z_c= -1.49)
+    |V_cb|            : pred=  0.042204 +- 1.09e-05 | PDG=   0.04189 ( +0.75%, z_e= +0.39, z_c= +0.39)
+    |V_td|            : pred= 0.0086829 +- 1.86e-06 | PDG=   0.00863 ( +0.61%, z_e= +0.28, z_c= +0.28)
+    |V_ts|            : pred=  0.041466 +- 1.08e-05 | PDG=   0.04117 ( +0.72%, z_e= +0.37, z_c= +0.37)
+    |V_tb|            : pred=    0.9991 +- 4.63e-07 | PDG=   0.99911 ( -0.00%, z_e= -0.38, z_c= -0.38)
+    J_CKM             : pred=3.1151e-05 +- 1.17e-08 | PDG=  3.16e-05 ( -1.42%, z_e= -0.41, z_c= -0.41)
+    delta_CKM(deg)    : pred=    65.348 +- 0.00164  | PDG=    66.119 ( -1.17%, z_e= -0.54, z_c= -0.54)
+    sin(2*beta)       : pred=   0.69754 +- 3.55e-05 | PDG=      0.71 ( -1.75%, z_e= -1.13, z_c= -1.13)
+    rhobar            : pred=    0.1574 +- 3.05e-06 | PDG=    0.1576 ( -0.13%, z_e= -0.02, z_c= -0.02)
+    etabar            : pred=    0.3424 +- 2.44e-05 | PDG=    0.3556 ( -3.71%, z_e= -1.91, z_c= -1.91)
+    sin^2(th12)       : pred=   0.30399 +- 1.09e-05 | PDG=     0.307 ( -0.98%, z_e= -0.25, z_c= -0.25)
+    sin^2(th23) NO    : pred=   0.55459 +- 1.31e-05 | PDG=   0.53328 ( +4.00%, z_e= +1.21, z_c= +1.21)
+    sin^2(th13)       : pred=  0.021803 +- 7.79e-07 | PDG=  0.021712 ( +0.42%, z_e= +0.12, z_c= +0.12)
+    r_21 = d21/d31    : pred=  0.029714 +- 8.38e-08 | PDG=  0.030135 ( -1.40%, z_e= -0.61, z_c= -0.61)
+    dm2_21 [eV^2]     : pred=7.4869e-05 +- 2.18e-10 | PDG=7.5964e-05 ( -1.44%, z_e= -0.67, z_c= -0.67)
+    delta_CP (deg)    : pred=    280.91 +- 0.00686  | PDG=    217.41 ( +0.00%, z_e= +1.82, z_c= +1.82)
+    gamma_CKM(deg)    : pred=65.313 +- 0.0017 | PDG=66.4+2.7-2.8
+    nu masses (meV)   : m1=1.0569, m2=8.7170, m3=50.2074, sum=59.9813 (DESI<64)
+
+=== PART C.1: M_ss^eff = 2.093e+14 GeV (exact @ mu_lock: 2.0937e+14 GeV) ===
+  mu_lock / rho^13     =  2.0477e+14 GeV | ratio/M_ss^eff =  0.9783 | miss =   -2.17% (vs exact lk:   -2.20%)
+  mu_lock*(3/5)/M_2    =  2.2434e+14 GeV | ratio/M_ss^eff =  1.0718 | miss =   +7.18% (vs exact lk:   +7.15%)
+  mu_lock / D(25)      =  2.3083e+14 GeV | ratio/M_ss^eff =  1.1029 | miss =  +10.29% (vs exact lk:  +10.25%)
+  mu_lock * alpha_3    =  1.7700e+14 GeV | ratio/M_ss^eff =  0.8457 | miss =  -15.43% (vs exact lk:  -15.46%)
+  mu_lock * alpha_2    =  1.7417e+14 GeV | ratio/M_ss^eff =  0.8322 | miss =  -16.78% (vs exact lk:  -16.81%)
+  mu_lock / rho^14     =  1.5457e+14 GeV | ratio/M_ss^eff =  0.7385 | miss =  -26.15% (vs exact lk:  -26.17%)
+  mu_lock / B^2        =  7.8841e+13 GeV | ratio/M_ss^eff =  0.3767 | miss =  -62.33% (vs exact lk:  -62.34%)
+  mu_lock / M_2        =  3.7389e+14 GeV | ratio/M_ss^eff =  1.7864 | miss =  +78.64% (vs exact lk:  +78.58%)
+  mu_lock / (2*pi^2)   =  4.0136e+14 GeV | ratio/M_ss^eff =  1.9176 | miss =  +91.76% (vs exact lk:  +91.70%)
+  mu_lock / B          =  7.9033e+14 GeV | ratio/M_ss^eff =  3.7761 | miss = +277.61% (vs exact lk: +277.48%)
+
+=== PART C.2: EW HIERARCHY ln(M_cell/v_H) = 38.17166 | ln(mu_lock/v_H) = 31.10226 ===
+  ln(M_cell/v_H)  : rho^13=38.691 (+1.36%) | D(25)=34.322 (-10.09%) | D(26)=45.437 (+19.03%) | rho^12=29.207 (-23.49%)
+  ln(mu_lock/v_H) : rho^12=29.207 (-6.09%) | D(25)=34.322 (+10.35%) | D(24)=25.931 (-16.63%) | rho^13=38.691 (+24.40%)
+
+Saved results.json | Runtime: 23.00s

@@ -1,0 +1,2627 @@
+{
+ "A_coordinates": {
+  "pairing_formula_holds_on_300_random_pairs": true,
+  "delta_is": true,
+  "tenth_node_is_(0,1,-1)": true,
+  "NEGVEC_is_tau_(0,1,1)": true,
+  "lengths": {
+   "delta": 0,
+   "lam": 0,
+   "tau": -2,
+   "tenth": 2
+  },
+  "delta.lam": -1,
+  "tau.tenth": 0,
+  "tenth_mirror_swaps_delta_and_lam": true,
+  "tenth_mirror_swaps_level_and_frame_keeps_E8_part": true
+ },
+ "B_lines_in_the_stack": {
+  "lengths_of_differences_of_two_roots_(counts over ordered pairs)": {
+   "0": 240,
+   "2": 13440,
+   "4": 30240,
+   "6": 13440,
+   "8": 240
+  },
+  "length_nought_only_when_E8_parts_agree": true,
+  "shift_keeps_the_form_(200 random, root shifts)": true,
+  "shift_by_beta_keeps_the_form": true,
+  "shift_by_a_root_is_two_mirrors_a_frame_apart": true,
+  "agrees_with_stack.shift_by_at_level_nought": true,
+  "what_a_shift_moves": "T_beta(w) - w = (l beta, 0, <x,beta> + l beta.beta/2): along delta only at level nought; at level l its length is l^2 beta.beta"
+ },
+ "C_between_two_frames": {
+  "lattice_points_by_length": {
+   "0": 1,
+   "2": 240,
+   "4": 2160,
+   "6": 6720
+  },
+  "level_one_roots_by_frame_(-1,0,1,2)": [
+   1,
+   240,
+   2160,
+   6720
+  ],
+  "run1346_formula_at_level_one_frames_-1..2": [
+   1,
+   240,
+   2160,
+   6720
+  ],
+  "each_is_a_root": true,
+  "each_is_the_tenth_node_shifted_by_x": true,
+  "a_level_one_root_is_at_right_angles_to_exactly_the_moved_frame_of_its_point": true,
+  "roots_with_level_plus_frame_=_t_(run 1346 formula)": {
+   "0": {
+    "by_(level,frame)": {
+     "(-1, 1)": 1,
+     "(0, 0)": 240,
+     "(1, -1)": 1
+    },
+    "total": 242
+   },
+   "1": {
+    "by_(level,frame)": {
+     "(0, 1)": 240,
+     "(1, 0)": 240
+    },
+    "total": 480
+   },
+   "2": {
+    "by_(level,frame)": {
+     "(0, 2)": 240,
+     "(1, 1)": 2160,
+     "(2, 0)": 240
+    },
+    "total": 2640
+   },
+   "3": {
+    "by_(level,frame)": {
+     "(0, 3)": 240,
+     "(1, 2)": 6720,
+     "(2, 1)": 6720,
+     "(3, 0)": 240
+    },
+    "total": 13920
+   }
+  },
+  "tenth_mirror_of_frame_n_is_E8_at_level_n_frame_nought": true,
+  "level_one_frame_nought": {
+   "all_roots": true,
+   "same_table_of_pairings_as_E8": true,
+   "frame_one_minus_it_is_minus_the_tenth_node": true,
+   "frame_nought_to_it_is_lam_(length nought)": true,
+   "closed_under_its_own_mirrors": false,
+   "share_of_mirror_images_staying_in_the_set": "21/40"
+  },
+  "length_of_(alpha, level 1, frame n)": {
+   "-1": 4,
+   "0": 2,
+   "1": 0,
+   "2": -2,
+   "3": -4
+  },
+  "frame_nought_moved_one_step_along_tau_is_240_vectors_of_length_nought": true,
+  "delta_is_primitive_(gcd of its ten numbers)": 1,
+  "roots_at_right_angles_to_tau_(window)": {
+   "(-1, 1)": 1,
+   "(0, 0)": 240,
+   "(1, -1)": 1
+  },
+  "roots_at_right_angles_to_delta+2lam_(window)": {
+   "(0, 0)": 240
+  }
+ },
+ "natural_directions": {
+  "nought": {
+   "vector": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "length": 0
+  },
+  "a root (the top root)": {
+   "vector": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "length": 2
+  },
+  "the place rule's root": {
+   "vector": [
+    1,
+    3,
+    3,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "length": 2
+  },
+  "a point of length 4": {
+   "vector": [
+    -4,
+    -5,
+    -7,
+    -10,
+    -8,
+    -6,
+    -4,
+    -2
+   ],
+   "length": 4
+  },
+  "beta (the day)": {
+   "vector": [
+    -7,
+    -9,
+    -12,
+    -15,
+    -10,
+    -6,
+    -3,
+    -1
+   ],
+   "length": 30
+  },
+  "h (the hub)": {
+   "vector": [
+    10,
+    15,
+    20,
+    30,
+    24,
+    18,
+    12,
+    6
+   ],
+   "length": 30
+  },
+  "q (three times the charge)": {
+   "vector": [
+    -1,
+    0,
+    -2,
+    -3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "length": 12
+  }
+ },
+ "pairings_of_natural_directions": {
+  "a root (the top root) . the place rule's root": 1,
+  "a root (the top root) . beta (the day)": -1,
+  "a root (the top root) . h (the hub)": 6,
+  "a root (the top root) . q (three times the charge)": 0,
+  "a point of length 4 . a root (the top root)": -2,
+  "a point of length 4 . the place rule's root": -1,
+  "a point of length 4 . beta (the day)": 7,
+  "a point of length 4 . h (the hub)": -10,
+  "a point of length 4 . q (three times the charge)": 1,
+  "beta (the day) . the place rule's root": -2,
+  "beta (the day) . h (the hub)": -15,
+  "beta (the day) . q (three times the charge)": 3,
+  "h (the hub) . the place rule's root": 5,
+  "h (the hub) . q (three times the charge)": -3,
+  "q (three times the charge) . the place rule's root": 1
+ },
+ "D_tilts": {
+  "nought": {
+   "length_of_v": 0,
+   "smallest_line_of_negative_length": {
+    "level": 1,
+    "frame": 1,
+    "length": "-2",
+    "speed_squared": "0",
+    "share_product": "1/4",
+    "sin2_half_sky_angle_between_delta_and_lam": "0"
+   },
+   "share_product_2/9_(speed 1/3)": [
+    {
+     "level": 1,
+     "frame": 2,
+     "share_product": "2/9",
+     "length": -4
+    },
+    {
+     "level": 2,
+     "frame": 1,
+     "share_product": "2/9",
+     "length": -4
+    },
+    {
+     "level": 2,
+     "frame": 4,
+     "share_product": "2/9",
+     "length": -16
+    },
+    {
+     "level": 4,
+     "frame": 2,
+     "share_product": "2/9",
+     "length": -16
+    },
+    {
+     "level": 3,
+     "frame": 6,
+     "share_product": "2/9",
+     "length": -36
+    },
+    {
+     "level": 6,
+     "frame": 3,
+     "share_product": "2/9",
+     "length": -36
+    }
+   ],
+   "speed_squared_2/9": [],
+   "sin2_half_angle_2/9": [],
+   "sin2_half_angle_1/9": []
+  },
+  "a root (the top root)": {
+   "length_of_v": 2,
+   "smallest_line_of_negative_length": {
+    "level": 1,
+    "frame": 2,
+    "length": "-2",
+    "speed_squared": "5/9",
+    "share_product": "1/9",
+    "sin2_half_sky_angle_between_delta_and_lam": "1/2"
+   },
+   "share_product_2/9_(speed 1/3)": [
+    {
+     "level": 3,
+     "frame": 3,
+     "share_product": "2/9",
+     "length": -16
+    }
+   ],
+   "speed_squared_2/9": [
+    {
+     "level": 2,
+     "frame": 4,
+     "speed_squared": "2/9",
+     "length": -14
+    },
+    {
+     "level": 4,
+     "frame": 2,
+     "speed_squared": "2/9",
+     "length": -14
+    },
+    {
+     "level": 8,
+     "frame": 22,
+     "speed_squared": "2/9",
+     "length": -350
+    },
+    {
+     "level": 22,
+     "frame": 8,
+     "speed_squared": "2/9",
+     "length": -350
+    }
+   ],
+   "sin2_half_angle_2/9": [],
+   "sin2_half_angle_1/9": [
+    {
+     "level": 3,
+     "frame": 3,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -16
+    },
+    {
+     "level": 1,
+     "frame": 9,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -16
+    },
+    {
+     "level": 9,
+     "frame": 1,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -16
+    }
+   ]
+  },
+  "the place rule's root": {
+   "length_of_v": 2,
+   "smallest_line_of_negative_length": {
+    "level": 1,
+    "frame": 2,
+    "length": "-2",
+    "speed_squared": "5/9",
+    "share_product": "1/9",
+    "sin2_half_sky_angle_between_delta_and_lam": "1/2"
+   },
+   "share_product_2/9_(speed 1/3)": [
+    {
+     "level": 3,
+     "frame": 3,
+     "share_product": "2/9",
+     "length": -16
+    }
+   ],
+   "speed_squared_2/9": [
+    {
+     "level": 2,
+     "frame": 4,
+     "speed_squared": "2/9",
+     "length": -14
+    },
+    {
+     "level": 4,
+     "frame": 2,
+     "speed_squared": "2/9",
+     "length": -14
+    },
+    {
+     "level": 8,
+     "frame": 22,
+     "speed_squared": "2/9",
+     "length": -350
+    },
+    {
+     "level": 22,
+     "frame": 8,
+     "speed_squared": "2/9",
+     "length": -350
+    }
+   ],
+   "sin2_half_angle_2/9": [],
+   "sin2_half_angle_1/9": [
+    {
+     "level": 3,
+     "frame": 3,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -16
+    },
+    {
+     "level": 1,
+     "frame": 9,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -16
+    },
+    {
+     "level": 9,
+     "frame": 1,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -16
+    }
+   ]
+  },
+  "a point of length 4": {
+   "length_of_v": 4,
+   "smallest_line_of_negative_length": {
+    "level": 1,
+    "frame": 3,
+    "length": "-2",
+    "speed_squared": "3/4",
+    "share_product": "1/16",
+    "sin2_half_sky_angle_between_delta_and_lam": "2/3"
+   },
+   "share_product_2/9_(speed 1/3)": [
+    {
+     "level": 4,
+     "frame": 5,
+     "share_product": "2/9",
+     "length": -36
+    },
+    {
+     "level": 5,
+     "frame": 4,
+     "share_product": "2/9",
+     "length": -36
+    }
+   ],
+   "speed_squared_2/9": [
+    {
+     "level": 3,
+     "frame": 3,
+     "speed_squared": "2/9",
+     "length": -14
+    },
+    {
+     "level": 5,
+     "frame": 13,
+     "speed_squared": "2/9",
+     "length": -126
+    },
+    {
+     "level": 13,
+     "frame": 5,
+     "speed_squared": "2/9",
+     "length": -126
+    }
+   ],
+   "sin2_half_angle_2/9": [
+    {
+     "level": 3,
+     "frame": 3,
+     "sin2_half_sky_angle_between_delta_and_lam": "2/9",
+     "length": -14
+    },
+    {
+     "level": 1,
+     "frame": 9,
+     "sin2_half_sky_angle_between_delta_and_lam": "2/9",
+     "length": -14
+    },
+    {
+     "level": 9,
+     "frame": 1,
+     "sin2_half_sky_angle_between_delta_and_lam": "2/9",
+     "length": -14
+    }
+   ],
+   "sin2_half_angle_1/9": [
+    {
+     "level": 3,
+     "frame": 6,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -32
+    },
+    {
+     "level": 6,
+     "frame": 3,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -32
+    },
+    {
+     "level": 2,
+     "frame": 9,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -32
+    },
+    {
+     "level": 9,
+     "frame": 2,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -32
+    }
+   ]
+  },
+  "beta (the day)": {
+   "length_of_v": 30,
+   "smallest_line_of_negative_length": {
+    "level": 4,
+    "frame": 4,
+    "length": "-2",
+    "speed_squared": "15/16",
+    "share_product": "1/64",
+    "sin2_half_sky_angle_between_delta_and_lam": "15/16"
+   },
+   "share_product_2/9_(speed 1/3)": [
+    {
+     "level": 11,
+     "frame": 13,
+     "share_product": "2/9",
+     "length": -256
+    },
+    {
+     "level": 13,
+     "frame": 11,
+     "share_product": "2/9",
+     "length": -256
+    },
+    {
+     "level": 17,
+     "frame": 31,
+     "share_product": "2/9",
+     "length": -1024
+    },
+    {
+     "level": 31,
+     "frame": 17,
+     "share_product": "2/9",
+     "length": -1024
+    }
+   ],
+   "speed_squared_2/9": [],
+   "sin2_half_angle_2/9": [],
+   "sin2_half_angle_1/9": [
+    {
+     "level": 9,
+     "frame": 15,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -240
+    },
+    {
+     "level": 15,
+     "frame": 9,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -240
+    },
+    {
+     "level": 5,
+     "frame": 27,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -240
+    },
+    {
+     "level": 27,
+     "frame": 5,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -240
+    }
+   ]
+  },
+  "h (the hub)": {
+   "length_of_v": 30,
+   "smallest_line_of_negative_length": {
+    "level": 4,
+    "frame": 4,
+    "length": "-2",
+    "speed_squared": "15/16",
+    "share_product": "1/64",
+    "sin2_half_sky_angle_between_delta_and_lam": "15/16"
+   },
+   "share_product_2/9_(speed 1/3)": [
+    {
+     "level": 11,
+     "frame": 13,
+     "share_product": "2/9",
+     "length": -256
+    },
+    {
+     "level": 13,
+     "frame": 11,
+     "share_product": "2/9",
+     "length": -256
+    },
+    {
+     "level": 17,
+     "frame": 31,
+     "share_product": "2/9",
+     "length": -1024
+    },
+    {
+     "level": 31,
+     "frame": 17,
+     "share_product": "2/9",
+     "length": -1024
+    }
+   ],
+   "speed_squared_2/9": [],
+   "sin2_half_angle_2/9": [],
+   "sin2_half_angle_1/9": [
+    {
+     "level": 9,
+     "frame": 15,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -240
+    },
+    {
+     "level": 15,
+     "frame": 9,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -240
+    },
+    {
+     "level": 5,
+     "frame": 27,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -240
+    },
+    {
+     "level": 27,
+     "frame": 5,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -240
+    }
+   ]
+  },
+  "q (three times the charge)": {
+   "length_of_v": 12,
+   "smallest_line_of_negative_length": {
+    "level": 2,
+    "frame": 4,
+    "length": "-4",
+    "speed_squared": "7/9",
+    "share_product": "1/18",
+    "sin2_half_sky_angle_between_delta_and_lam": "3/4"
+   },
+   "share_product_2/9_(speed 1/3)": [
+    {
+     "level": 7,
+     "frame": 8,
+     "share_product": "2/9",
+     "length": -100
+    },
+    {
+     "level": 8,
+     "frame": 7,
+     "share_product": "2/9",
+     "length": -100
+    },
+    {
+     "level": 8,
+     "frame": 13,
+     "share_product": "2/9",
+     "length": -196
+    },
+    {
+     "level": 13,
+     "frame": 8,
+     "share_product": "2/9",
+     "length": -196
+    }
+   ],
+   "speed_squared_2/9": [],
+   "sin2_half_angle_2/9": [
+    {
+     "level": 3,
+     "frame": 9,
+     "sin2_half_sky_angle_between_delta_and_lam": "2/9",
+     "length": -42
+    },
+    {
+     "level": 9,
+     "frame": 3,
+     "sin2_half_sky_angle_between_delta_and_lam": "2/9",
+     "length": -42
+    },
+    {
+     "level": 1,
+     "frame": 27,
+     "sin2_half_sky_angle_between_delta_and_lam": "2/9",
+     "length": -42
+    },
+    {
+     "level": 27,
+     "frame": 1,
+     "sin2_half_sky_angle_between_delta_and_lam": "2/9",
+     "length": -42
+    }
+   ],
+   "sin2_half_angle_1/9": [
+    {
+     "level": 6,
+     "frame": 9,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -96
+    },
+    {
+     "level": 9,
+     "frame": 6,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -96
+    },
+    {
+     "level": 3,
+     "frame": 18,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -96
+    },
+    {
+     "level": 18,
+     "frame": 3,
+     "sin2_half_sky_angle_between_delta_and_lam": "1/9",
+     "length": -96
+    }
+   ]
+  }
+ },
+ "D_m_tau_plus_v": {
+  "a root (the top root)": {
+   "2": "1/4",
+   "3": "1/9",
+   "4": "1/16",
+   "5": "1/25",
+   "6": "1/36",
+   "30": "1/900"
+  },
+  "the place rule's root": {
+   "2": "1/4",
+   "3": "1/9",
+   "4": "1/16",
+   "5": "1/25",
+   "6": "1/36",
+   "30": "1/900"
+  },
+  "a point of length 4": {
+   "2": "1/2",
+   "3": "2/9",
+   "4": "1/8",
+   "5": "2/25",
+   "6": "1/18",
+   "30": "1/450"
+  },
+  "beta (the day)": {
+   "4": "15/16",
+   "5": "3/5",
+   "6": "5/12",
+   "30": "1/60"
+  },
+  "h (the hub)": {
+   "4": "15/16",
+   "5": "3/5",
+   "6": "5/12",
+   "30": "1/60"
+  },
+  "q (three times the charge)": {
+   "3": "2/3",
+   "4": "3/8",
+   "5": "6/25",
+   "6": "1/6",
+   "30": "1/150"
+  }
+ },
+ "D_runs_of_E1_ticks": {
+  "length_is_minus_8_p_q_for_all_p_q_up_to_6": true,
+  "null_steps": [
+   0,
+   0
+  ],
+  "pairing_of_the_two_steps": -4,
+  "runs": {
+   "0 steps tau+alpha, 2 steps tau-alpha": {
+    "length": 0,
+    "speed": "-1",
+    "product_of_shares": "0"
+   },
+   "0 steps tau+alpha, 3 steps tau-alpha": {
+    "length": 0,
+    "speed": "-1",
+    "product_of_shares": "0"
+   },
+   "0 steps tau+alpha, 4 steps tau-alpha": {
+    "length": 0,
+    "speed": "-1",
+    "product_of_shares": "0"
+   },
+   "0 steps tau+alpha, 6 steps tau-alpha": {
+    "length": 0,
+    "speed": "-1",
+    "product_of_shares": "0"
+   },
+   "1 steps tau+alpha, 1 steps tau-alpha": {
+    "length": -8,
+    "speed": "0",
+    "product_of_shares": "1/4"
+   },
+   "1 steps tau+alpha, 2 steps tau-alpha": {
+    "length": -16,
+    "speed": "-1/3",
+    "product_of_shares": "2/9"
+   },
+   "1 steps tau+alpha, 3 steps tau-alpha": {
+    "length": -24,
+    "speed": "-1/2",
+    "product_of_shares": "3/16"
+   },
+   "1 steps tau+alpha, 5 steps tau-alpha": {
+    "length": -40,
+    "speed": "-2/3",
+    "product_of_shares": "5/36"
+   },
+   "2 steps tau+alpha, 0 steps tau-alpha": {
+    "length": 0,
+    "speed": "1",
+    "product_of_shares": "0"
+   },
+   "2 steps tau+alpha, 1 steps tau-alpha": {
+    "length": -16,
+    "speed": "1/3",
+    "product_of_shares": "2/9"
+   },
+   "2 steps tau+alpha, 2 steps tau-alpha": {
+    "length": -32,
+    "speed": "0",
+    "product_of_shares": "1/4"
+   },
+   "2 steps tau+alpha, 4 steps tau-alpha": {
+    "length": -64,
+    "speed": "-1/3",
+    "product_of_shares": "2/9"
+   },
+   "3 steps tau+alpha, 0 steps tau-alpha": {
+    "length": 0,
+    "speed": "1",
+    "product_of_shares": "0"
+   },
+   "3 steps tau+alpha, 1 steps tau-alpha": {
+    "length": -24,
+    "speed": "1/2",
+    "product_of_shares": "3/16"
+   },
+   "3 steps tau+alpha, 3 steps tau-alpha": {
+    "length": -72,
+    "speed": "0",
+    "product_of_shares": "1/4"
+   },
+   "4 steps tau+alpha, 0 steps tau-alpha": {
+    "length": 0,
+    "speed": "1",
+    "product_of_shares": "0"
+   },
+   "4 steps tau+alpha, 2 steps tau-alpha": {
+    "length": -64,
+    "speed": "1/3",
+    "product_of_shares": "2/9"
+   },
+   "5 steps tau+alpha, 1 steps tau-alpha": {
+    "length": -40,
+    "speed": "2/3",
+    "product_of_shares": "5/36"
+   },
+   "6 steps tau+alpha, 0 steps tau-alpha": {
+    "length": 0,
+    "speed": "1",
+    "product_of_shares": "0"
+   }
+  }
+ },
+ "D_runs_of_three_ticks_any_roots": {
+  "counts_by_length_of_the_sum_(first root fixed; of 57600)": {
+   "0": 56,
+   "2": 5253,
+   "4": 16632,
+   "6": 16800,
+   "8": 12264,
+   "10": 4914,
+   "12": 1512,
+   "14": 168,
+   "18": 1
+  },
+  "speed_squared_by_length": {
+   "0": "0",
+   "2": "1/9",
+   "4": "2/9",
+   "6": "1/3",
+   "8": "4/9",
+   "10": "5/9",
+   "12": "2/3",
+   "14": "7/9",
+   "18": "1"
+  },
+  "share_at_speed_one_third_(sum is a root)": "1751/19200",
+  "share_at_rest": "7/7200"
+ },
+ "D_sky_of_tau_angle_between_straight_and_place_of_length": {
+  "0": {
+   "cos": "-1",
+   "tan2_half": "infinite (straight behind)"
+  },
+  "2": {
+   "cos": "0",
+   "tan2_half": "1"
+  },
+  "4": {
+   "cos": "1/3",
+   "tan2_half": "1/2"
+  },
+  "6": {
+   "cos": "1/2",
+   "tan2_half": "1/3"
+  }
+ },
+ "E_thirds_and_two_ninths": {
+  "triangle_weights": {
+   "w1.w1": "2/3",
+   "w3.w3": "2/3",
+   "w1.w3": "1/3",
+   "the_three_slots_squares": [
+    "2/3",
+    "2/3",
+    "2/3"
+   ],
+   "the_three_slots_pairings": [
+    "-1/3",
+    "-1/3",
+    "-1/3"
+   ],
+   "sum_of_the_three": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  "a_unit_wire_among_n_alike": {
+   "2": [
+    "1/2",
+    "1/2"
+   ],
+   "3": [
+    "1/3",
+    "2/3"
+   ],
+   "5": [
+    "1/5",
+    "4/5"
+   ],
+   "8": [
+    "1/8",
+    "7/8"
+   ]
+  },
+  "counts": {
+   "roots_level0_frame1": 240,
+   "roots_level1_frame0": 240,
+   "roots_level1_frame1": 2160,
+   "(240+240)/2160": "2/9",
+   "sigma3(2)": 9,
+   "frames_of_eight_wires_at_the_roof": 135,
+   "beta.beta/frames": "2/9",
+   "points_of_length_4_over_16": "135"
+  },
+  "angles_between_natural_directions_with_cos2_sin2_or_tan2_a_target": [
+   "a root (the top root) ^ h (the hub): tan2 = 2/3",
+   "q (three times the charge) ^ node 4: cos2 = 2/3",
+   "q (three times the charge) ^ node 4: sin2 = 1/3"
+  ],
+  "pairing_counts beta (the day)": {
+   "-6": 5,
+   "-5": 6,
+   "-4": 15,
+   "-3": 20,
+   "-2": 30,
+   "-1": 30,
+   "0": 28,
+   "1": 30,
+   "2": 30,
+   "3": 20,
+   "4": 15,
+   "5": 6,
+   "6": 5
+  },
+  "shares_equal_to_a_target beta (the day)": [],
+  "pairing_counts h (the hub)": {
+   "-6": 5,
+   "-5": 6,
+   "-4": 15,
+   "-3": 20,
+   "-2": 30,
+   "-1": 30,
+   "0": 28,
+   "1": 30,
+   "2": 30,
+   "3": 20,
+   "4": 15,
+   "5": 6,
+   "6": 5
+  },
+  "shares_equal_to_a_target h (the hub)": [],
+  "pairing_counts q (three times the charge)": {
+   "-4": 3,
+   "-3": 16,
+   "-2": 30,
+   "-1": 48,
+   "0": 46,
+   "1": 48,
+   "2": 30,
+   "3": 16,
+   "4": 3
+  },
+  "shares_equal_to_a_target q (three times the charge)": [],
+  "pairing_counts a root (the top root)": {
+   "-2": 1,
+   "-1": 56,
+   "0": 126,
+   "1": 56,
+   "2": 1
+  },
+  "shares_equal_to_a_target a root (the top root)": [],
+  "charges_seen": [
+   "-1",
+   "-1/3",
+   "-2/3",
+   "-4/3",
+   "0",
+   "1",
+   "1/3",
+   "2/3",
+   "4/3"
+  ]
+ },
+ "F_focus": {
+  "h (the hub)": {
+   "sharp_for_a_line_of_places_along_v_(roots at right angles)": {
+    "count": 28,
+    "by_group": {
+     "carriers": 8,
+     "slab5": 2,
+     "matter": 12,
+     "nocharge": 6
+    },
+    "by_member_or_group": {
+     "carriers": 8,
+     "slab5": 2,
+     "e^c": 6,
+     "nu^c": 6,
+     "nocharge": 6
+    },
+    "by_slab": {
+     "1": 2,
+     "2": 2,
+     "3": 4,
+     "5": 2,
+     "6": 4,
+     "7": 6,
+     "8": 8
+    },
+    "in_run1376_68": 28,
+    "no_charge": 18
+   },
+   "riding_the_parallel_lines_(one frame a step: pairing 1)": {
+    "count": 30,
+    "by_group": {
+     "leptoquark": 6,
+     "slab5": 6,
+     "matter": 18
+    },
+    "by_member_or_group": {
+     "leptoquark": 6,
+     "slab5": 6,
+     "d": 9,
+     "u": 9
+    },
+    "by_slab": {
+     "4": 6,
+     "5": 6,
+     "6": 6,
+     "7": 6,
+     "8": 6
+    },
+    "in_run1376_68": 20,
+    "no_charge": 0
+   },
+   "sharp_for_one_place_at_v/m": {
+    "1": {
+     "count": 240,
+     "frames_used": {
+      "0": 28,
+      "-1": 30,
+      "1": 30,
+      "-2": 30,
+      "2": 30,
+      "-3": 20,
+      "3": 20,
+      "-4": 15,
+      "4": 15,
+      "-6": 5,
+      "-5": 6,
+      "5": 6,
+      "6": 5
+     }
+    },
+    "2": {
+     "count": 128,
+     "frames_used": {
+      "0": 28,
+      "-1": 30,
+      "1": 30,
+      "-2": 15,
+      "2": 15,
+      "-3": 5,
+      "3": 5
+     }
+    },
+    "3": {
+     "count": 78,
+     "frames_used": {
+      "0": 28,
+      "-1": 20,
+      "1": 20,
+      "-2": 5,
+      "2": 5
+     }
+    },
+    "4": {
+     "count": 58,
+     "frames_used": {
+      "0": 28,
+      "-1": 15,
+      "1": 15
+     }
+    },
+    "5": {
+     "count": 40,
+     "frames_used": {
+      "0": 28,
+      "-1": 6,
+      "1": 6
+     }
+    },
+    "6": {
+     "count": 38,
+     "frames_used": {
+      "0": 28,
+      "-1": 5,
+      "1": 5
+     }
+    },
+    "7": {
+     "count": 28,
+     "frames_used": {
+      "0": 28
+     }
+    },
+    "8": {
+     "count": 28,
+     "frames_used": {
+      "0": 28
+     }
+    }
+   }
+  },
+  "beta (the day)": {
+   "sharp_for_a_line_of_places_along_v_(roots at right angles)": {
+    "count": 28,
+    "by_group": {
+     "slab5": 2,
+     "matter": 16,
+     "weakpair": 4,
+     "coltrip": 6
+    },
+    "by_member_or_group": {
+     "slab5": 2,
+     "d^c": 4,
+     "u": 4,
+     "weakpair": 4,
+     "coltrip": 6,
+     "d": 2,
+     "u^c": 4,
+     "e": 2
+    },
+    "by_slab": {
+     "5": 2,
+     "6": 4,
+     "7": 8,
+     "8": 14
+    },
+    "in_run1376_68": 6,
+    "no_charge": 2
+   },
+   "riding_the_parallel_lines_(one frame a step: pairing 1)": {
+    "count": 30,
+    "by_group": {
+     "leptoquark": 2,
+     "slab5": 2,
+     "matter": 16,
+     "weakpair": 4,
+     "nocharge": 3,
+     "coltrip": 3
+    },
+    "by_member_or_group": {
+     "leptoquark": 2,
+     "slab5": 2,
+     "d": 3,
+     "u^c": 3,
+     "nu^c": 1,
+     "weakpair": 4,
+     "d^c": 4,
+     "u": 4,
+     "nocharge": 3,
+     "coltrip": 3,
+     "e": 1
+    },
+    "by_slab": {
+     "4": 2,
+     "5": 2,
+     "6": 4,
+     "7": 6,
+     "8": 16
+    },
+    "in_run1376_68": 11,
+    "no_charge": 5
+   },
+   "sharp_for_one_place_at_v/m": {
+    "1": {
+     "count": 240,
+     "frames_used": {
+      "2": 30,
+      "-2": 30,
+      "3": 20,
+      "-3": 20,
+      "4": 15,
+      "-4": 15,
+      "6": 5,
+      "1": 30,
+      "-1": 30,
+      "-6": 5,
+      "5": 6,
+      "0": 28,
+      "-5": 6
+     }
+    },
+    "2": {
+     "count": 128,
+     "frames_used": {
+      "1": 30,
+      "-1": 30,
+      "2": 15,
+      "-2": 15,
+      "3": 5,
+      "-3": 5,
+      "0": 28
+     }
+    },
+    "3": {
+     "count": 78,
+     "frames_used": {
+      "1": 20,
+      "-1": 20,
+      "2": 5,
+      "-2": 5,
+      "0": 28
+     }
+    },
+    "4": {
+     "count": 58,
+     "frames_used": {
+      "1": 15,
+      "-1": 15,
+      "0": 28
+     }
+    },
+    "5": {
+     "count": 40,
+     "frames_used": {
+      "1": 6,
+      "0": 28,
+      "-1": 6
+     }
+    },
+    "6": {
+     "count": 38,
+     "frames_used": {
+      "1": 5,
+      "-1": 5,
+      "0": 28
+     }
+    },
+    "7": {
+     "count": 28,
+     "frames_used": {
+      "0": 28
+     }
+    },
+    "8": {
+     "count": 28,
+     "frames_used": {
+      "0": 28
+     }
+    }
+   }
+  },
+  "a root (the top root)": {
+   "sharp_for_a_line_of_places_along_v_(roots at right angles)": {
+    "count": 126,
+    "by_group": {
+     "carriers": 8,
+     "leptoquark": 12,
+     "slab5": 20,
+     "matter": 64,
+     "coltrip": 12,
+     "weakpair": 8,
+     "nocharge": 2
+    },
+    "by_member_or_group": {
+     "carriers": 8,
+     "leptoquark": 12,
+     "slab5": 20,
+     "nu": 4,
+     "e": 4,
+     "d^c": 12,
+     "u^c": 12,
+     "u": 12,
+     "d": 12,
+     "e^c": 4,
+     "nu^c": 4,
+     "coltrip": 12,
+     "weakpair": 8,
+     "nocharge": 2
+    },
+    "by_slab": {
+     "1": 2,
+     "2": 2,
+     "3": 4,
+     "4": 12,
+     "5": 20,
+     "6": 32,
+     "7": 54
+    },
+    "in_run1376_68": 52,
+    "no_charge": 20
+   },
+   "riding_the_parallel_lines_(one frame a step: pairing 1)": {
+    "count": 56,
+    "by_group": {
+     "nocharge": 4,
+     "matter": 32,
+     "coltrip": 12,
+     "weakpair": 8
+    },
+    "by_member_or_group": {
+     "nocharge": 4,
+     "nu^c": 2,
+     "e^c": 2,
+     "d": 6,
+     "u": 6,
+     "u^c": 6,
+     "d^c": 6,
+     "coltrip": 12,
+     "e": 2,
+     "weakpair": 8,
+     "nu": 2
+    },
+    "by_slab": {
+     "8": 56
+    },
+    "in_run1376_68": 8,
+    "no_charge": 12
+   },
+   "sharp_for_one_place_at_v/m": {
+    "1": {
+     "count": 240,
+     "frames_used": {
+      "0": 126,
+      "-2": 1,
+      "-1": 56,
+      "1": 56,
+      "2": 1
+     }
+    },
+    "2": {
+     "count": 128,
+     "frames_used": {
+      "0": 126,
+      "-1": 1,
+      "1": 1
+     }
+    },
+    "3": {
+     "count": 126,
+     "frames_used": {
+      "0": 126
+     }
+    },
+    "4": {
+     "count": 126,
+     "frames_used": {
+      "0": 126
+     }
+    },
+    "5": {
+     "count": 126,
+     "frames_used": {
+      "0": 126
+     }
+    },
+    "6": {
+     "count": 126,
+     "frames_used": {
+      "0": 126
+     }
+    },
+    "7": {
+     "count": 126,
+     "frames_used": {
+      "0": 126
+     }
+    },
+    "8": {
+     "count": 126,
+     "frames_used": {
+      "0": 126
+     }
+    }
+   }
+  },
+  "the place rule's root": {
+   "sharp_for_a_line_of_places_along_v_(roots at right angles)": {
+    "count": 126,
+    "by_group": {
+     "carriers": 2,
+     "leptoquark": 6,
+     "slab5": 12,
+     "matter": 70,
+     "coltrip": 18,
+     "weakpair": 12,
+     "nocharge": 6
+    },
+    "by_member_or_group": {
+     "carriers": 2,
+     "leptoquark": 6,
+     "slab5": 12,
+     "e": 6,
+     "d^c": 14,
+     "u^c": 14,
+     "u": 10,
+     "d": 12,
+     "e^c": 6,
+     "nu^c": 6,
+     "coltrip": 18,
+     "weakpair": 12,
+     "nocharge": 6,
+     "nu": 2
+    },
+    "by_slab": {
+     "3": 2,
+     "4": 6,
+     "5": 12,
+     "6": 20,
+     "7": 32,
+     "8": 54
+    },
+    "in_run1376_68": 42,
+    "no_charge": 22
+   },
+   "riding_the_parallel_lines_(one frame a step: pairing 1)": {
+    "count": 56,
+    "by_group": {
+     "carriers": 3,
+     "leptoquark": 3,
+     "slab5": 4,
+     "matter": 28,
+     "coltrip": 9,
+     "weakpair": 6,
+     "nocharge": 3
+    },
+    "by_member_or_group": {
+     "carriers": 3,
+     "leptoquark": 3,
+     "slab5": 4,
+     "d": 5,
+     "u": 7,
+     "u^c": 5,
+     "d^c": 5,
+     "nu": 3,
+     "coltrip": 9,
+     "weakpair": 6,
+     "e": 1,
+     "e^c": 1,
+     "nu^c": 1,
+     "nocharge": 3
+    },
+    "by_slab": {
+     "1": 1,
+     "2": 1,
+     "3": 1,
+     "4": 3,
+     "5": 4,
+     "6": 6,
+     "7": 11,
+     "8": 29
+    },
+    "in_run1376_68": 13,
+    "no_charge": 12
+   },
+   "sharp_for_one_place_at_v/m": {
+    "1": {
+     "count": 240,
+     "frames_used": {
+      "1": 56,
+      "-1": 56,
+      "0": 126,
+      "-2": 1,
+      "2": 1
+     }
+    },
+    "2": {
+     "count": 128,
+     "frames_used": {
+      "0": 126,
+      "-1": 1,
+      "1": 1
+     }
+    },
+    "3": {
+     "count": 126,
+     "frames_used": {
+      "0": 126
+     }
+    },
+    "4": {
+     "count": 126,
+     "frames_used": {
+      "0": 126
+     }
+    },
+    "5": {
+     "count": 126,
+     "frames_used": {
+      "0": 126
+     }
+    },
+    "6": {
+     "count": 126,
+     "frames_used": {
+      "0": 126
+     }
+    },
+    "7": {
+     "count": 126,
+     "frames_used": {
+      "0": 126
+     }
+    },
+    "8": {
+     "count": 126,
+     "frames_used": {
+      "0": 126
+     }
+    }
+   }
+  },
+  "q (three times the charge)": {
+   "sharp_for_a_line_of_places_along_v_(roots at right angles)": {
+    "count": 46,
+    "by_group": {
+     "carriers": 6,
+     "matter": 16,
+     "weakpair": 12,
+     "nocharge": 12
+    },
+    "by_member_or_group": {
+     "carriers": 6,
+     "nu": 8,
+     "nu^c": 8,
+     "weakpair": 12,
+     "nocharge": 12
+    },
+    "by_slab": {
+     "1": 2,
+     "3": 4,
+     "6": 4,
+     "7": 10,
+     "8": 26
+    },
+    "in_run1376_68": 18,
+    "no_charge": 46
+   },
+   "riding_the_parallel_lines_(one frame a step: pairing 1)": {
+    "count": 48,
+    "by_group": {
+     "leptoquark": 3,
+     "slab5": 3,
+     "matter": 24,
+     "coltrip": 18
+    },
+    "by_member_or_group": {
+     "leptoquark": 3,
+     "slab5": 3,
+     "d": 12,
+     "d^c": 12,
+     "coltrip": 18
+    },
+    "by_slab": {
+     "4": 3,
+     "5": 3,
+     "6": 6,
+     "7": 12,
+     "8": 24
+    },
+    "in_run1376_68": 13,
+    "no_charge": 0
+   },
+   "sharp_for_one_place_at_v/m": {
+    "1": {
+     "count": 240,
+     "frames_used": {
+      "0": 46,
+      "-3": 16,
+      "3": 16,
+      "1": 48,
+      "4": 3,
+      "-4": 3,
+      "-1": 48,
+      "2": 30,
+      "-2": 30
+     }
+    },
+    "2": {
+     "count": 112,
+     "frames_used": {
+      "0": 46,
+      "2": 3,
+      "-2": 3,
+      "1": 30,
+      "-1": 30
+     }
+    },
+    "3": {
+     "count": 78,
+     "frames_used": {
+      "0": 46,
+      "-1": 16,
+      "1": 16
+     }
+    },
+    "4": {
+     "count": 52,
+     "frames_used": {
+      "0": 46,
+      "1": 3,
+      "-1": 3
+     }
+    },
+    "5": {
+     "count": 46,
+     "frames_used": {
+      "0": 46
+     }
+    },
+    "6": {
+     "count": 46,
+     "frames_used": {
+      "0": 46
+     }
+    },
+    "7": {
+     "count": 46,
+     "frames_used": {
+      "0": 46
+     }
+    },
+    "8": {
+     "count": 46,
+     "frames_used": {
+      "0": 46
+     }
+    }
+   }
+  },
+  "h/6 named": {
+   "count": 38,
+   "by_group": {
+    "carriers": 8,
+    "slab5": 2,
+    "matter": 16,
+    "nocharge": 12
+   },
+   "by_member_or_group": {
+    "carriers": 8,
+    "slab5": 2,
+    "e^c": 8,
+    "nu^c": 8,
+    "nocharge": 12
+   },
+   "by_slab": {
+    "1": 2,
+    "2": 2,
+    "3": 4,
+    "5": 2,
+    "6": 4,
+    "7": 6,
+    "8": 18
+   },
+   "in_run1376_68": 28,
+   "no_charge": 26
+  },
+  "h/6 at frame +-1 named": [
+   "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 1) onto (-3, -2, -1))",
+   "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (-3, -2, -1))",
+   "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (-3, -2, -1))",
+   "neutrino's conjugate, of the copy arriving at slab 8",
+   "electron's conjugate (positron), of the copy arriving at slab 8",
+   "electron's conjugate (positron) turned over, of the mirror of the copy arriving at slab 8",
+   "neutrino's conjugate turned over, of the mirror of the copy arriving at slab 8",
+   "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 0, 0))",
+   "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 1, 0))",
+   "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 1, 1))"
+  ],
+  "beta sharp 28 named": [
+   [
+    "down quark turned over, first anticolour, of the mirror of the copy arriving at slab 7",
+    1
+   ],
+   [
+    "down quark's conjugate turned over, first colour, of the mirror of the copy arriving at slab 6",
+    1
+   ],
+   [
+    "down quark's conjugate turned over, second colour, of the mirror of the copy arriving at slab 8",
+    1
+   ],
+   [
+    "down quark's conjugate, first anticolour, of the copy arriving at slab 6",
+    1
+   ],
+   [
+    "down quark's conjugate, second anticolour, of the copy arriving at slab 8",
+    1
+   ],
+   [
+    "down quark, first colour, of the copy arriving at slab 7",
+    1
+   ],
+   [
+    "electron turned over, of the mirror of the copy arriving at slab 8",
+    1
+   ],
+   [
+    "electron, of the copy arriving at slab 8",
+    1
+   ],
+   [
+    "in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour",
+    1
+   ],
+   [
+    "in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour",
+    2
+   ],
+   [
+    "in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour",
+    1
+   ],
+   [
+    "in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, third colour",
+    2
+   ],
+   [
+    "in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour",
+    1
+   ],
+   [
+    "in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, second anticolour",
+    1
+   ],
+   [
+    "in a weak pair with hypercharge minus a half, outside the copies",
+    2
+   ],
+   [
+    "in a weak pair with hypercharge plus a half, outside the copies",
+    2
+   ],
+   [
+    "up quark turned over, second anticolour, of the mirror of the copy arriving at slab 8",
+    1
+   ],
+   [
+    "up quark turned over, third anticolour, of the mirror of the copy arriving at slab 6",
+    1
+   ],
+   [
+    "up quark's conjugate turned over, first colour, of the mirror of the copy arriving at slab 7",
+    1
+   ],
+   [
+    "up quark's conjugate turned over, second colour, of the mirror of the copy arriving at slab 8",
+    1
+   ],
+   [
+    "up quark's conjugate, first anticolour, of the copy arriving at slab 7",
+    1
+   ],
+   [
+    "up quark's conjugate, second anticolour, of the copy arriving at slab 8",
+    1
+   ],
+   [
+    "up quark, second colour, of the copy arriving at slab 8",
+    1
+   ],
+   [
+    "up quark, third colour, of the copy arriving at slab 6",
+    1
+   ]
+  ],
+  "h sharp 28 named": [
+   [
+    "colour carrier (one of colour's eight)",
+    6
+   ],
+   [
+    "electron's conjugate (positron) turned over, of the mirror of the copy arriving at slab 6",
+    1
+   ],
+   [
+    "electron's conjugate (positron) turned over, of the mirror of the copy arriving at slab 7",
+    1
+   ],
+   [
+    "electron's conjugate (positron) turned over, of the mirror of the copy arriving at slab 8",
+    1
+   ],
+   [
+    "electron's conjugate (positron), of the copy arriving at slab 6",
+    1
+   ],
+   [
+    "electron's conjugate (positron), of the copy arriving at slab 7",
+    1
+   ],
+   [
+    "electron's conjugate (positron), of the copy arriving at slab 8",
+    1
+   ],
+   [
+    "in a matter-like set of slab 5 that belongs to no copy: shape (1,1)_{-1}",
+    1
+   ],
+   [
+    "in a matter-like set of slab 5 that belongs to no copy: shape (1,1)_{1}",
+    1
+   ],
+   [
+    "neutrino's conjugate turned over, of the mirror of the copy arriving at slab 6",
+    1
+   ],
+   [
+    "neutrino's conjugate turned over, of the mirror of the copy arriving at slab 7",
+    1
+   ],
+   [
+    "neutrino's conjugate turned over, of the mirror of the copy arriving at slab 8",
+    1
+   ],
+   [
+    "neutrino's conjugate, of the copy arriving at slab 6",
+    1
+   ],
+   [
+    "neutrino's conjugate, of the copy arriving at slab 7",
+    1
+   ],
+   [
+    "neutrino's conjugate, of the copy arriving at slab 8",
+    1
+   ],
+   [
+    "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (1, 1, 0))",
+    1
+   ],
+   [
+    "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (1, 1, 1))",
+    1
+   ],
+   [
+    "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (1, 0, 0))",
+    1
+   ],
+   [
+    "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (1, 1, 1))",
+    1
+   ],
+   [
+    "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 1) onto (1, 0, 0))",
+    1
+   ],
+   [
+    "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 1) onto (1, 1, 0))",
+    1
+   ],
+   [
+    "weak carrier (one of weak's three)",
+    2
+   ]
+  ],
+  "h sharp 28 not in the 68": [],
+  "a_sheet_of_places_at_right_angles_to_a_root": {
+   "places_used": 127,
+   "rank": 7,
+   "roots_at_one_frame_in_all_of_them": 2,
+   "they_are_the_root_and_its_opposite": true
+  },
+  "two_directions_together": {
+   "a root (the top root) & the place rule's root": 72,
+   "a root (the top root) & beta (the day)": 14,
+   "a root (the top root) & h (the hub)": 20,
+   "a root (the top root) & q (three times the charge)": 20,
+   "beta (the day) & the place rule's root": 12,
+   "beta (the day) & h (the hub)": 0,
+   "beta (the day) & q (three times the charge)": 2,
+   "h (the hub) & the place rule's root": 22,
+   "h (the hub) & q (three times the charge)": 18,
+   "q (three times the charge) & the place rule's root": 22
+  }
+ },
+ "G_clocks": {
+  "h (the hub)": {
+   "1": {
+    "directions_in_a_round": 1,
+    "cos_between_aim_and_aim_one_tick_on": "1",
+    "roots_sharp_at_some_tick": 28,
+    "roots_sharp_at_every_tick": 28,
+    "how_often_(ticks: roots)": {
+     "0": 212,
+     "1": 28
+    },
+    "sharp_at_some_tick_by_group": {
+     "carriers": 8,
+     "slab5": 2,
+     "matter": 12,
+     "nocharge": 6
+    },
+    "never_sharp_by_group": {
+     "leptoquark": 12,
+     "slab5": 18,
+     "matter": 116,
+     "coltrip": 36,
+     "weakpair": 24,
+     "nocharge": 6
+    },
+    "most_often": {
+     "ticks": 1,
+     "who": {
+      "carriers": 8,
+      "slab5": 2,
+      "e^c": 6,
+      "nu^c": 6,
+      "nocharge": 6
+     }
+    },
+    "always_sharp": {
+     "carriers": 8,
+     "slab5": 2,
+     "e^c": 6,
+     "nu^c": 6,
+     "nocharge": 6
+    },
+    "in_68_among_sharp_at_some_tick": 28
+   },
+   "2": {
+    "directions_in_a_round": 1,
+    "cos_between_aim_and_aim_one_tick_on": "1",
+    "roots_sharp_at_some_tick": 28,
+    "roots_sharp_at_every_tick": 28,
+    "how_often_(ticks: roots)": {
+     "0": 212,
+     "1": 28
+    },
+    "sharp_at_some_tick_by_group": {
+     "carriers": 8,
+     "slab5": 2,
+     "matter": 12,
+     "nocharge": 6
+    },
+    "never_sharp_by_group": {
+     "leptoquark": 12,
+     "slab5": 18,
+     "matter": 116,
+     "coltrip": 36,
+     "weakpair": 24,
+     "nocharge": 6
+    },
+    "most_often": {
+     "ticks": 1,
+     "who": {
+      "carriers": 8,
+      "slab5": 2,
+      "e^c": 6,
+      "nu^c": 6,
+      "nocharge": 6
+     }
+    },
+    "always_sharp": {
+     "carriers": 8,
+     "slab5": 2,
+     "e^c": 6,
+     "nu^c": 6,
+     "nocharge": 6
+    },
+    "in_68_among_sharp_at_some_tick": 28
+   },
+   "3": {
+    "directions_in_a_round": 1,
+    "cos_between_aim_and_aim_one_tick_on": "1",
+    "roots_sharp_at_some_tick": 28,
+    "roots_sharp_at_every_tick": 28,
+    "how_often_(ticks: roots)": {
+     "0": 212,
+     "1": 28
+    },
+    "sharp_at_some_tick_by_group": {
+     "carriers": 8,
+     "slab5": 2,
+     "matter": 12,
+     "nocharge": 6
+    },
+    "never_sharp_by_group": {
+     "leptoquark": 12,
+     "slab5": 18,
+     "matter": 116,
+     "coltrip": 36,
+     "weakpair": 24,
+     "nocharge": 6
+    },
+    "most_often": {
+     "ticks": 1,
+     "who": {
+      "carriers": 8,
+      "slab5": 2,
+      "e^c": 6,
+      "nu^c": 6,
+      "nocharge": 6
+     }
+    },
+    "always_sharp": {
+     "carriers": 8,
+     "slab5": 2,
+     "e^c": 6,
+     "nu^c": 6,
+     "nocharge": 6
+    },
+    "in_68_among_sharp_at_some_tick": 28
+   },
+   "4": {
+    "directions_in_a_round": 5,
+    "cos_between_aim_and_aim_one_tick_on": "29/30",
+    "roots_sharp_at_some_tick": 72,
+    "roots_sharp_at_every_tick": 12,
+    "how_often_(ticks: roots)": {
+     "0": 168,
+     "1": 50,
+     "3": 10,
+     "5": 12
+    },
+    "sharp_at_some_tick_by_group": {
+     "carriers": 8,
+     "slab5": 10,
+     "matter": 36,
+     "nocharge": 6,
+     "leptoquark": 12
+    },
+    "never_sharp_by_group": {
+     "slab5": 10,
+     "matter": 92,
+     "coltrip": 36,
+     "weakpair": 24,
+     "nocharge": 6
+    },
+    "most_often": {
+     "ticks": 5,
+     "who": {
+      "nu^c": 6,
+      "nocharge": 6
+     }
+    },
+    "always_sharp": {
+     "nu^c": 6,
+     "nocharge": 6
+    },
+    "in_68_among_sharp_at_some_tick": 44
+   },
+   "5": {
+    "directions_in_a_round": 8,
+    "cos_between_aim_and_aim_one_tick_on": "29/30",
+    "roots_sharp_at_some_tick": 86,
+    "roots_sharp_at_every_tick": 6,
+    "how_often_(ticks: roots)": {
+     "0": 154,
+     "2": 72,
+     "4": 8,
+     "8": 6
+    },
+    "sharp_at_some_tick_by_group": {
+     "carriers": 8,
+     "slab5": 14,
+     "matter": 48,
+     "nocharge": 6,
+     "leptoquark": 10
+    },
+    "never_sharp_by_group": {
+     "leptoquark": 2,
+     "slab5": 6,
+     "matter": 80,
+     "coltrip": 36,
+     "weakpair": 24,
+     "nocharge": 6
+    },
+    "most_often": {
+     "ticks": 8,
+     "who": {
+      "nocharge": 6
+     }
+    },
+    "always_sharp": {
+     "nocharge": 6
+    },
+    "in_68_among_sharp_at_some_tick": 48
+   },
+   "6": {
+    "directions_in_a_round": 12,
+    "cos_between_aim_and_aim_one_tick_on": "29/30",
+    "roots_sharp_at_some_tick": 110,
+    "roots_sharp_at_every_tick": 2,
+    "how_often_(ticks: roots)": {
+     "0": 130,
+     "2": 36,
+     "3": 48,
+     "4": 24,
+     "12": 2
+    },
+    "sharp_at_some_tick_by_group": {
+     "carriers": 8,
+     "slab5": 18,
+     "matter": 48,
+     "nocharge": 6,
+     "leptoquark": 10,
+     "coltrip": 16,
+     "weakpair": 4
+    },
+    "never_sharp_by_group": {
+     "leptoquark": 2,
+     "slab5": 2,
+     "matter": 80,
+     "weakpair": 20,
+     "coltrip": 20,
+     "nocharge": 6
+    },
+    "most_often": {
+     "ticks": 12,
+     "who": {
+      "nocharge": 2
+     }
+    },
+    "always_sharp": {
+     "nocharge": 2
+    },
+    "in_68_among_sharp_at_some_tick": 54
+   },
+   "7": {
+    "directions_in_a_round": 18,
+    "cos_between_aim_and_aim_one_tick_on": "29/30",
+    "roots_sharp_at_some_tick": 144,
+    "roots_sharp_at_every_tick": 0,
+    "how_often_(ticks: roots)": {
+     "0": 96,
+     "2": 54,
+     "4": 72,
+     "6": 18
+    },
+    "sharp_at_some_tick_by_group": {
+     "carriers": 8,
+     "slab5": 18,
+     "matter": 84,
+     "nocharge": 10,
+     "leptoquark": 10,
+     "coltrip": 8,
+     "weakpair": 6
+    },
+    "never_sharp_by_group": {
+     "leptoquark": 2,
+     "slab5": 2,
+     "matter": 44,
+     "coltrip": 28,
+     "weakpair": 18,
+     "nocharge": 2
+    },
+    "most_often": {
+     "ticks": 6,
+     "who": {
+      "leptoquark": 4,
+      "slab5": 4,
+      "d": 2,
+      "nu^c": 2,
+      "u": 4,
+      "nocharge": 2
+     }
+    },
+    "always_sharp": {},
+    "in_68_among_sharp_at_some_tick": 60
+   },
+   "8": {
+    "directions_in_a_round": 30,
+    "cos_between_aim_and_aim_one_tick_on": "29/30",
+    "roots_sharp_at_some_tick": 210,
+    "roots_sharp_at_every_tick": 0,
+    "how_often_(ticks: roots)": {
+     "0": 30,
+     "2": 90,
+     "4": 60,
+     "6": 30,
+     "8": 30
+    },
+    "sharp_at_some_tick_by_group": {
+     "carriers": 8,
+     "slab5": 18,
+     "matter": 112,
+     "nocharge": 6,
+     "leptoquark": 10,
+     "coltrip": 32,
+     "weakpair": 24
+    },
+    "never_sharp_by_group": {
+     "leptoquark": 2,
+     "slab5": 2,
+     "matter": 16,
+     "coltrip": 4,
+     "nocharge": 6
+    },
+    "most_often": {
+     "ticks": 8,
+     "who": {
+      "leptoquark": 4,
+      "slab5": 6,
+      "d": 4,
+      "u": 8,
+      "nu^c": 2,
+      "nocharge": 4,
+      "u^c": 2
+     }
+    },
+    "always_sharp": {},
+    "in_68_among_sharp_at_some_tick": 66
+   }
+  },
+  "beta (the day)": {
+   "1": {
+    "directions_in_a_round": 2,
+    "cos_between_aim_and_aim_one_tick_on": "13/15",
+    "roots_sharp_at_some_tick": 44,
+    "roots_sharp_at_every_tick": 12,
+    "how_often_(ticks: roots)": {
+     "0": 196,
+     "1": 32,
+     "2": 12
+    },
+    "sharp_at_some_tick_by_group": {
+     "slab5": 4,
+     "matter": 28,
+     "weakpair": 4,
+     "coltrip": 8
+    },
+    "never_sharp_by_group": {
+     "carriers": 8,
+     "leptoquark": 12,
+     "slab5": 16,
+     "matter": 100,
+     "coltrip": 28,
+     "weakpair": 20,
+     "nocharge": 12
+    },
+    "most_often": {
+     "ticks": 2,
+     "who": {
+      "u": 2,
+      "weakpair": 4,
+      "coltrip": 4,
+      "e": 2
+     }
+    },
+    "always_sharp": {
+     "u": 2,
+     "weakpair": 4,
+     "coltrip": 4,
+     "e": 2
+    },
+    "in_68_among_sharp_at_some_tick": 10
+   },
+   "2": {
+    "directions_in_a_round": 2,
+    "cos_between_aim_and_aim_one_tick_on": "17/30",
+    "roots_sharp_at_some_tick": 52,
+    "roots_sharp_at_every_tick": 4,
+    "how_often_(ticks: roots)": {
+     "0": 188,
+     "1": 48,
+     "2": 4
+    },
+    "sharp_at_some_tick_by_group": {
+     "slab5": 4,
+     "matter": 32,
+     "weakpair": 8,
+     "coltrip": 8
+    },
+    "never_sharp_by_group": {
+     "carriers": 8,
+     "leptoquark": 12,
+     "slab5": 16,
+     "matter": 96,
+     "coltrip": 28,
+     "weakpair": 16,
+     "nocharge": 12
+    },
+    "most_often": {
+     "ticks": 2,
+     "who": {
+      "coltrip": 4
+     }
+    },
+    "always_sharp": {
+     "coltrip": 4
+    },
+    "in_68_among_sharp_at_some_tick": 10
+   },
+   "3": {
+    "directions_in_a_round": 6,
+    "cos_between_aim_and_aim_one_tick_on": "3/10",
+    "roots_sharp_at_some_tick": 102,
+    "roots_sharp_at_every_tick": 0,
+    "how_often_(ticks: roots)": {
+     "0": 138,
+     "1": 48,
+     "2": 42,
+     "3": 12
+    },
+    "sharp_at_some_tick_by_group": {
+     "slab5": 12,
+     "matter": 64,
+     "weakpair": 8,
+     "coltrip": 18
+    },
+    "never_sharp_by_group": {
+     "carriers": 8,
+     "leptoquark": 12,
+     "slab5": 8,
+     "matter": 64,
+     "coltrip": 18,
+     "weakpair": 16,
+     "nocharge": 12
+    },
+    "most_often": {
+     "ticks": 3,
+     "who": {
+      "weakpair": 8,
+      "e": 2,
+      "nu": 2
+     }
+    },
+    "always_sharp": {},
+    "in_68_among_sharp_at_some_tick": 32
+   },
+   "4": {
+    "directions_in_a_round": 5,
+    "cos_between_aim_and_aim_one_tick_on": "1/2",
+    "roots_sharp_at_some_tick": 140,
+    "roots_sharp_at_every_tick": 0,
+    "how_often_(ticks: roots)": {
+     "0": 100,
+     "1": 140
+    },
+    "sharp_at_some_tick_by_group": {
+     "slab5": 10,
+     "matter": 80,
+     "weakpair": 20,
+     "coltrip": 30
+    },
+    "never_sharp_by_group": {
+     "carriers": 8,
+     "leptoquark": 12,
+     "slab5": 10,
+     "matter": 48,
+     "nocharge": 12,
+     "coltrip": 6,
+     "weakpair": 4
+    },
+    "most_often": {
+     "ticks": 1,
+     "who": {
+      "slab5": 10,
+      "nu": 6,
+      "e": 6,
+      "d^c": 18,
+      "u^c": 12,
+      "d": 18,
+      "u": 18,
+      "coltrip": 30,
+      "weakpair": 20,
+      "e^c": 2
+     }
+    },
+    "always_sharp": {},
+    "in_68_among_sharp_at_some_tick": 28
+   },
+   "5": {
+    "directions_in_a_round": 8,
+    "cos_between_aim_and_aim_one_tick_on": "2/3",
+    "roots_sharp_at_some_tick": 140,
+    "roots_sharp_at_every_tick": 0,
+    "how_often_(ticks: roots)": {
+     "0": 100,
+     "1": 64,
+     "2": 72,
+     "4": 4
+    },
+    "sharp_at_some_tick_by_group": {
+     "slab5": 4,
+     "matter": 96,
+     "weakpair": 12,
+     "coltrip": 24,
+     "leptoquark": 2,
+     "carriers": 2
+    },
+    "never_sharp_by_group": {
+     "carriers": 6,
+     "leptoquark": 10,
+     "slab5": 16,
+     "weakpair": 12,
+     "matter": 32,
+     "nocharge": 12,
+     "coltrip": 12
+    },
+    "most_often": {
+     "ticks": 4,
+     "who": {
+      "weakpair": 4
+     }
+    },
+    "always_sharp": {},
+    "in_68_among_sharp_at_some_tick": 28
+   },
+   "6": {
+    "directions_in_a_round": 12,
+    "cos_between_aim_and_aim_one_tick_on": "4/5",
+    "roots_sharp_at_some_tick": 162,
+    "roots_sharp_at_every_tick": 0,
+    "how_often_(ticks: roots)": {
+     "0": 78,
+     "1": 48,
+     "2": 84,
+     "4": 30
+    },
+    "sharp_at_some_tick_by_group": {
+     "slab5": 6,
+     "matter": 96,
+     "weakpair": 22,
+     "coltrip": 28,
+     "leptoquark": 4,
+     "carriers": 2,
+     "nocharge": 4
+    },
+    "never_sharp_by_group": {
+     "carriers": 6,
+     "leptoquark": 8,
+     "slab5": 14,
+     "matter": 32,
+     "nocharge": 8,
+     "coltrip": 8,
+     "weakpair": 2
+    },
+    "most_often": {
+     "ticks": 4,
+     "who": {
+      "carriers": 2,
+      "leptoquark": 2,
+      "slab5": 4,
+      "u^c": 8,
+      "u": 2,
+      "coltrip": 6,
+      "d^c": 6
+     }
+    },
+    "always_sharp": {},
+    "in_68_among_sharp_at_some_tick": 30
+   },
+   "7": {
+    "directions_in_a_round": 18,
+    "cos_between_aim_and_aim_one_tick_on": "9/10",
+    "roots_sharp_at_some_tick": 148,
+    "roots_sharp_at_every_tick": 0,
+    "how_often_(ticks: roots)": {
+     "0": 92,
+     "2": 72,
+     "4": 54,
+     "6": 18,
+     "9": 4
+    },
+    "sharp_at_some_tick_by_group": {
+     "slab5": 12,
+     "matter": 72,
+     "weakpair": 20,
+     "coltrip": 32,
+     "leptoquark": 6,
+     "carriers": 6
+    },
+    "never_sharp_by_group": {
+     "carriers": 2,
+     "leptoquark": 6,
+     "slab5": 8,
+     "matter": 56,
+     "weakpair": 4,
+     "nocharge": 12,
+     "coltrip": 4
+    },
+    "most_often": {
+     "ticks": 9,
+     "who": {
+      "weakpair": 4
+     }
+    },
+    "always_sharp": {},
+    "in_68_among_sharp_at_some_tick": 32
+   },
+   "8": {
+    "directions_in_a_round": 30,
+    "cos_between_aim_and_aim_one_tick_on": "29/30",
+    "roots_sharp_at_some_tick": 210,
+    "roots_sharp_at_every_tick": 0,
+    "how_often_(ticks: roots)": {
+     "0": 30,
+     "2": 90,
+     "4": 60,
+     "6": 30,
+     "8": 30
+    },
+    "sharp_at_some_tick_by_group": {
+     "slab5": 18,
+     "matter": 112,
+     "weakpair": 24,
+     "coltrip": 32,
+     "leptoquark": 10,
+     "nocharge": 6,
+     "carriers": 8
+    },
+    "never_sharp_by_group": {
+     "leptoquark": 2,
+     "slab5": 2,
+     "matter": 16,
+     "coltrip": 4,
+     "nocharge": 6
+    },
+    "most_often": {
+     "ticks": 8,
+     "who": {
+      "leptoquark": 4,
+      "slab5": 6,
+      "d": 4,
+      "u": 8,
+      "nu^c": 2,
+      "nocharge": 4,
+      "u^c": 2
+     }
+    },
+    "always_sharp": {},
+    "in_68_among_sharp_at_some_tick": 66
+   }
+  },
+  "hub_mirror_on_h": {
+   "h.h": 30,
+   "h.(mirror of node 4 on h)": 29,
+   "cos": "29/30",
+   "other_node_mirrors_keep_h": true
+  },
+  "nine_turn": {
+   "E8_part_keeps_beta": false,
+   "keeps_betas_28_as_a_set": false,
+   "moves_h": true,
+   "rings_on_betas_28": [
+    [
+     3,
+     2
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     10,
+     6
+    ],
+    [
+     15,
+     6
+    ],
+    [
+     30,
+     10
+    ]
+   ]
+  }
+ },
+ "H_ten_turn": {
+  "characteristic_polynomial": "x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1",
+  "is_Lehmers_polynomial": true,
+  "fixed_vectors_dimension": 0,
+  "largest_root_(float, for the eye only)": 1.1762808182599176,
+  "its_log_(float, for the eye only)": 0.1623576120077382
+ }
+}

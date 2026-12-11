@@ -1,0 +1,15 @@
+=== Consistent Lw Non-Monomial U_e vs Monomial Ls (3.97s) ===
+  Ls       #1: cont=1.6709x intPDG=1.6888x MZ=2.0277x | U_c0 K8inv+1/4*25 P=4X uniform/s20_bracket/Schur10_eig0 mod=N worst=b/s(1.69x) ex=[-24, -14, -18, -7, -32, -29, 2]
+    16-obs: {'c/u': '484.7(1.22x)', 't/c': '161.2(1.19x)', 's/d': '15.06(1.31x)', 'b/s': '26.68(1.69x)', 'mu/e': '132.9(1.56x)', 'tau/mu': '26.99(1.60x)', 'b/t': '0.02061(1.18x)', 'tau/b': '0.298(1.42x)', 'Vus': '0.1655(1.36x)', 'Vcb': '0.06459(1.54x)', 'Vub': '0.003512(1.07x)', '|J_CKM|': '3.47e-05(1.10x)', 's2_12': '0.3113(1.01x)', 's2_23': '0.3479(1.53x)', 's2_13': '0.02011(1.08x)', 'r21/31': '0.04103(1.36x)'}
+  Ls       #2: cont=2.0698x intPDG=2.0683x MZ=2.4119x | U_c0 K8inv+1/4*25 P=4X uniform/s20_bracket/Schur10_eig0 mod=sech2 worst=b/s(2.07x) ex=[-24, -14, -16, -4, -30, -27, 3]
+  Ls       #3: cont=2.5187x intPDG=2.6022x MZ=2.6719x | U_c0 I+13J13 P=4X h_mir_root/none/Schur10_eig0 mod=sech2 worst=tau/mu(2.60x) ex=[-22, -10, -5, 4, -5, -28, 3]
+  Lw_3x3   #1: cont=1.6709x intPDG=1.6888x MZ=2.0277x | U_c0 K8inv+1/4*25 P=4X uniform/s20_bracket/Schur10_eig0 mod=N worst=b/s(1.69x) ex=[-24, -14, -18, -7, -32, -29, 2]
+    16-obs: {'c/u': '484.7(1.22x)', 't/c': '161.2(1.19x)', 's/d': '15.06(1.31x)', 'b/s': '26.68(1.69x)', 'mu/e': '132.9(1.56x)', 'tau/mu': '26.99(1.60x)', 'b/t': '0.02061(1.18x)', 'tau/b': '0.298(1.42x)', 'Vus': '0.1655(1.36x)', 'Vcb': '0.06459(1.54x)', 'Vub': '0.003512(1.07x)', '|J_CKM|': '3.47e-05(1.10x)', 's2_12': '0.3113(1.01x)', 's2_23': '0.3479(1.53x)', 's2_13': '0.02011(1.08x)', 'r21/31': '0.04103(1.36x)'}
+  Lw_3x3   #2: cont=2.0698x intPDG=2.0683x MZ=2.4119x | U_c0 K8inv+1/4*25 P=4X uniform/s20_bracket/Schur10_eig0 mod=sech2 worst=b/s(2.07x) ex=[-24, -14, -16, -4, -30, -27, 3]
+  Lw_3x3   #3: cont=2.5187x intPDG=2.6022x MZ=2.6719x | U_c0 I+13J13 P=4X h_mir_root/none/Schur10_eig0 mod=sech2 worst=tau/mu(2.60x) ex=[-22, -10, -5, 4, -5, -28, 3]
+  Lw_polar #1: cont=1.6011x intPDG=1.6895x MZ=2.0288x | U_c0 K8inv+1/4*25 P=4X uniform/s20_bracket/Schur10_eig0 mod=N worst=b/s(1.69x) ex=[-24, -14, -19, -7, -46, -29, 2]
+    16-obs: {'c/u': '484.7(1.22x)', 't/c': '161.2(1.19x)', 's/d': '15.06(1.31x)', 'b/s': '26.67(1.69x)', 'mu/e': '175.9(1.18x)', 'tau/mu': '26.96(1.60x)', 'b/t': '0.0206(1.18x)', 'tau/b': '0.2978(1.43x)', 'Vus': '0.1655(1.36x)', 'Vcb': '0.06459(1.54x)', 'Vub': '0.003515(1.07x)', '|J_CKM|': '3.473e-05(1.10x)', 's2_12': '0.287(1.07x)', 's2_23': '0.366(1.46x)', 's2_13': '0.03301(1.52x)', 'r21/31': '0.04103(1.36x)'}
+  Lw_polar #2: cont=2.0487x intPDG=2.0699x MZ=2.4138x | U_c0 K8inv+1/4*25 P=4X uniform/s20_bracket/Schur10_eig0 mod=sech2 worst=b/s(2.07x) ex=[-24, -14, -18, -4, -38, -27, 3]
+  Lw_polar #3: cont=2.5304x intPDG=2.6022x MZ=2.6719x | U_c0 I+13J13 P=4X h_mir_root/none/Schur10_eig0 mod=sech2 worst=tau/mu(2.60x) ex=[-22, -10, -5, 4, -11, -28, 3]
+
+Elapsed: 3.99s

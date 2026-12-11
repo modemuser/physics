@@ -1,0 +1,33 @@
+INDEX CHECK
+one link, one tick: max |f - picture| = 0.0e+00; link back value -0.750; nonzero links 8
+
+S1, S2
+S1 random: max residual t=1..199 5.8e-15; t=0 with P(-1)=0: max|.| 10.6388, nonzero cells 13824, min -10.6388; t=0 with P(-1) backwards 3.1e-15
+S2 random, 200 ticks: max |sum P - sum P(0)| = 1.8e-12 (sum P(0) = -491.238); max |sum f^2/sum f^2(0) - 1| = 1.1e-16
+S1 single link: max residual t=1..199 2.8e-16; t=0 with P(-1)=0: max|.| 1.0000, nonzero cells 1, min -1.0000; t=0 with P(-1) backwards 0.0e+00
+   single link t=0 residual cell: [[6, 8, 10]] (x0 - d0 = [6, 8, 10])
+
+S3
+S3 forward 100, turn, forward 100, turn: max |f - f(0)| = 6.2e-15
+   (turning round in place instead: max |f - f(0)| = 2.350, not expected to return)
+
+S4
+S4 ring 64, 128 ticks: max |right-going - moved bump|, |left-going| = 0.0e+00
+
+S5
+S5 start min 1.0000; negatives at tick 1: 0; first negative tick: 2; smallest link amount over 200 ticks -0.3840 (tick 2)
+   negative links at ticks 1..10: [0, 15, 3, 0, 0, 11, 0, 0, 4, 5]; mean over ticks 101..200: 3.7; rms(f-1) start 0.2894, max rel drift of sum (f-1)^2 2.2e-16
+   min link at ticks 1..10: 0.003 -0.384 -0.131 0.072 0.004 -0.167 0.024 0.040 -0.202 -0.066
+   tick 200: (f-1) rms 0.2893, kurtosis 2.286 (Gaussian 3, uniform 1.8)
+
+S6
+S6 all positive over 200 ticks: True; smallest link amount 0.9486 (start 0.9559); rule in time on P - 8, t=1..199: 4.7e-15
+
+S7
+   P(1) at the eight neighbours: [np.float64(0.125)]
+S7 axis m=2: first tick 4 (predicted 4); |P| before: 0.0e+00; value at first tick 7.031250e-02
+S7 axis m=4: first tick 8 (predicted 8); |P| before: 0.0e+00; value at first tick 3.738403e-02
+S7 axis m=6: first tick 12 (predicted 12); |P| before: 0.0e+00; value at first tick 5.088902e-02
+S7 diag m=2: first tick 2 (predicted 2); |P| before: 0.0e+00; value at first tick 3.125000e-02
+S7 diag m=4: first tick 4 (predicted 4); |P| before: 0.0e+00; value at first tick 1.953125e-03
+S7 diag m=6: first tick 6 (predicted 6); |P| before: 0.0e+00; value at first tick 1.220703e-04

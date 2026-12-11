@@ -1,0 +1,143 @@
+{
+ "started": 1796655887.240465,
+ "arms": {
+  "X1_r8_b0_s1": {
+   "stage": "done",
+   "secs": 0.8
+  },
+  "X1_r8_b0_s2": {
+   "stage": "done",
+   "secs": 1.0
+  },
+  "X1_r8_b0_s3": {
+   "stage": "done",
+   "secs": 0.9
+  },
+  "X1_r8_b4_s1": {
+   "stage": "done",
+   "secs": 0.9
+  },
+  "X1_r8_b4_s2": {
+   "stage": "done",
+   "secs": 0.9
+  },
+  "X1_r8_b4_s3": {
+   "stage": "done",
+   "secs": 1.0
+  },
+  "X2_r8_b0_s1": {
+   "stage": "done",
+   "secs": 0.3
+  },
+  "X2_r8_b0_s2": {
+   "stage": "done",
+   "secs": 0.3
+  },
+  "X2_r8_b0_s3": {
+   "stage": "done",
+   "secs": 0.2
+  },
+  "X2_r64_b0_s1": {
+   "stage": "done",
+   "secs": 1.0
+  },
+  "X2_r64_b0_s2": {
+   "stage": "done",
+   "secs": 1.1
+  },
+  "X2_r64_b0_s3": {
+   "stage": "done",
+   "secs": 1.1
+  },
+  "X2_r32_b16_s1": {
+   "stage": "done",
+   "secs": 1.1
+  },
+  "X2_r32_b16_s2": {
+   "stage": "done",
+   "secs": 1.1
+  },
+  "X2_r32_b16_s3": {
+   "stage": "done",
+   "secs": 1.2
+  },
+  "X1m_r64_b0_s1": {
+   "stage": "done",
+   "secs": 0.2
+  },
+  "X1m_r64_b0_s2": {
+   "stage": "done",
+   "secs": 0.2
+  },
+  "X1m_r64_b0_s3": {
+   "stage": "done",
+   "secs": 0.2
+  },
+  "bodycheck_X1_1": {
+   "stage": "grow",
+   "tick": 15,
+   "events": 13255,
+   "live": 13255,
+   "meetings": 4418,
+   "secs": 0.1
+  },
+  "bodycheck_X1_2": {
+   "stage": "grow",
+   "tick": 15,
+   "events": 12966,
+   "live": 12966,
+   "meetings": 4322,
+   "secs": 0.1
+  },
+  "bodycheck_X1_3": {
+   "stage": "grow",
+   "tick": 15,
+   "events": 13476,
+   "live": 13476,
+   "meetings": 4491,
+   "secs": 0.1
+  },
+  "bodycheck_X2_1": {
+   "stage": "grow",
+   "tick": 220,
+   "events": 14038,
+   "live": 128,
+   "meetings": 64,
+   "secs": 0.1
+  },
+  "bodycheck_X2_2": {
+   "stage": "grow",
+   "tick": 220,
+   "events": 14015,
+   "live": 128,
+   "meetings": 63,
+   "secs": 0.1
+  },
+  "bodycheck_X2_3": {
+   "stage": "grow",
+   "tick": 220,
+   "events": 14032,
+   "live": 128,
+   "meetings": 63,
+   "secs": 0.1
+  },
+  "X2_r256_b0_s1": {
+   "stage": "done",
+   "secs": 0.9
+  },
+  "X2_r128_b64_s1": {
+   "stage": "done",
+   "secs": 1.1
+  },
+  "width_64": {
+   "stage": "balance"
+  },
+  "width_256": {
+   "stage": "balance"
+  },
+  "width_1024": {
+   "stage": "balance"
+  }
+ },
+ "now": 1796656005.2503061
+}

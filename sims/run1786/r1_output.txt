@@ -1,0 +1,47 @@
+=== the 24 Higgs-shaped roots and their sets of twelve ===
+all 24: 24 roots; Gram rank 5; eigenvalues {12: 2, 8: 3, 0: 19}; pairings [-2, -1, 0, 1]
+12 neutral: 12 roots; Gram rank 4; eigenvalues {12: 1, 4: 3, 0: 8}; pairings [-2, -1, 0, 1]
+12 charged: 12 roots; Gram rank 4; eigenvalues {12: 1, 4: 3, 0: 8}; pairings [-2, -1, 0, 1]
+12 neutral closed under their own reflections (a root system): False ; rank 4
+  12 neutral: eigenvalue 4 (x3); eigenvectors [[0, 0, -1, 0, 0, -1, 1, 0, 0, 1, 0, 0], [0, -1, 0, 0, -1, 0, 0, 1, 0, 0, 1, 0], [-1, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 1]]
+  12 neutral: eigenvalue 12 (x1); eigenvectors [[-1, -1, -1, 1, 1, 1, -1, -1, -1, 1, 1, 1]]
+  12 charged: eigenvalue 4 (x3); eigenvectors [[0, 0, -1, 0, 0, -1, 1, 0, 0, 1, 0, 0], [0, -1, 0, 0, -1, 0, 0, 1, 0, 0, 1, 0], [-1, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 1]]
+  12 charged: eigenvalue 12 (x1); eigenvectors [[-1, -1, -1, 1, 1, 1, -1, -1, -1, 1, 1, 1]]
+  6 r+: eigenvalue 2 (x3); eigenvectors [[0, 0, -1, 1, 0, 0], [0, -1, 0, 0, 1, 0], [-1, 0, 0, 0, 0, 1]]
+  6 r+: eigenvalue 6 (x1); eigenvectors [[1, 1, 1, 1, 1, 1]]
+sum of the six r+ = (0, 3, 0, 0, -3, 0, 0, 0) ; norm 36 ; f = -6 ; T3, Y, Q (x2, x6, x3): 6 -18 0
+the leading Gram eigenvector of the 12 neutral roots, normalised: +-1/sqrt12 on every root (r+ : +, r- : -)
+u = (sum r+)/6: <u,u> = 1 ; <r+, u> for every r+: [1]
+t_jk = r+_jk - u: Gram of the six t (order [(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] ): [[1, 0, 0, 0, 0, -1], [0, 1, 0, 0, -1, 0], [0, 0, 1, -1, 0, 0], [0, 0, -1, 1, 0, 0], [0, -1, 0, 0, 1, 0], [-1, 0, 0, 0, 0, 1]]
+so t_ab = -t_cd for complementary pairs, and the three partitions {12|34}, {13|24}, {14|23} give three orthonormal axes:
+  r+_jk = u +- e_a: the six r+ are the vertices of an octahedron (three axes) lifted by the unit vector u (norm 1 + 1 = 2)
+  axis 1: e = t_(1, 2) = -t_(3, 4); <e, b> = 2; f(r+_(1, 2)) = 1, f(r+_(3, 4)) = -3
+  axis 2: e = t_(1, 3) = -t_(2, 4); <e, b> = 1; f(r+_(1, 3)) = 0, f(r+_(2, 4)) = -2
+  axis 3: e = t_(1, 4) = -t_(2, 3); <e, b> = 0; f(r+_(1, 4)) = -1, f(r+_(2, 3)) = -1
+  <u, b> = -1 : f(r+_jk) = -1 + <+-e_a, b>, b's part in the three axes = (2, 1, 0), norm 5; along u: -1
+
+=== natural normalised states and operators on the twelve neutral roots ===
+uniform state: amplitude on each root = sqrt(3)/6 (= 1/sqrt12 exactly)
+G^2 = 8 G: False ; projector P = G/8: diagonal 1/4 off-diagonal values [-1/4, -1/8, 0, 1/8]
+Gram normalised to unit Frobenius norm: diagonal sqrt(3)/12 = 0.144337567297406
+adjacency (pairing +-1) eigenvalues: {8: 1, -4: 2, 0: 9} ; degree 8
+signed adjacency eigenvalues: {8: 1, -4: 2, 0: 9}
+<psi|P|psi> = 0 (sum of the twelve roots is (0, 0, 0, 0, 0, 0, 0, 0) )
+<f> = 0 ; <f^2> = 8/3 ; rms f = 2*sqrt(6)/3
+normalised f-vector (f/|f|) components: [-3*sqrt(2)/8, -sqrt(2)/4, -sqrt(2)/8, 0, sqrt(2)/8, sqrt(2)/4, 3*sqrt(2)/8]
+  per frame: 1/|f| = sqrt(2)/8 = 0.176776695296637
+up joining roots f: [Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1)] ; down: [Fraction(3, 1), Fraction(2, 1), Fraction(1, 1)]
+over the six joining roots: sum f^2 = 16 ; 1/|f| = 1/4
+Gram of the six joining roots: [[2, 1, 1, 0, -1, -1], [1, 2, 1, -1, 0, -1], [1, 1, 2, -1, -1, 0], [0, -1, -1, 2, 1, 1], [-1, 0, -1, 1, 2, 1], [-1, -1, 0, 1, 1, 2]] eigen {6: 1, 2: 3, 0: 2}
+
+=== other twelves ===
+6 pairs x 2 signs = the 12 neutral (as above). 4 copies x 3 sides: the triangle of copies {a,b,c} has sides = 3 pairs;
+  triangle without copy 1: sides [(2, 3), (2, 4), (3, 4)]; up roots f [Fraction(-1, 1), Fraction(-2, 1), Fraction(-3, 1)]; down roots (complement) f [Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1)]
+  triangle without copy 2: sides [(1, 3), (1, 4), (3, 4)]; up roots f [Fraction(0, 1), Fraction(-1, 1), Fraction(-3, 1)]; down roots (complement) f [Fraction(2, 1), Fraction(1, 1), Fraction(-1, 1)]
+  triangle without copy 3: sides [(1, 2), (1, 4), (2, 4)]; up roots f [Fraction(1, 1), Fraction(-1, 1), Fraction(-2, 1)]; down roots (complement) f [Fraction(3, 1), Fraction(1, 1), Fraction(0, 1)]
+  triangle without copy 4: sides [(1, 2), (1, 3), (2, 3)]; up roots f [Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1)]; down roots (complement) f [Fraction(3, 1), Fraction(2, 1), Fraction(1, 1)]
+  the 12 (triangle, side) incidences hit each of the 6 pairs twice: the uniform state on them is the uniform state on the 6 pairs with weight 2/sqrt12 = 1/sqrt3 per pair
+
+=== the same construction on one pair and on one triangle ===
+uniform on a pair {+r, -r}: amplitude 1/sqrt2 = sqrt(2)/2 ; on the three sides: 1/sqrt3; on the four copies: 1/2; on the 24: 1/sqrt24
+(The hop's balanced mixing s = 1/sqrt2 of CRY-664 is the uniform amplitude on two alternatives; the construction gives 1/sqrt N for any N.)

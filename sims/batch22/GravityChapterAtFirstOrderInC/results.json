@@ -1,0 +1,16 @@
+{
+  "N_inf": "-c*t + 1",
+  "psi2_inf": "c*t + 1",
+  "A": {
+    "N": "(-c*t + 1)*exp(-2*atanh(M/(2*rho)))",
+    "psi2": "(M + 2*rho)*(-c*t*(M**2 - 4*rho**2) + 2*rho*(M + 2*rho))/(8*rho**3)",
+    "c": "2*rho*(M*c*t - 4*c*rho*t + 2*rho)*exp(-2*atanh(M/(2*rho)))/(M**2 + 4*M*rho + 4*rho**2)",
+    "grad_lnN_shift": "0"
+  },
+  "B": {
+    "N": "(-4*c*rho**2*t + (-M + 2*rho)*(M + 2*rho))/(M + 2*rho)**2",
+    "psi2": "(M + 2*rho)*(M + 2*c*rho*t + 2*rho)/(4*rho**2)",
+    "c": "4*rho**2*(-2*c*rho*t*(-M + 4*rho) + (-M + 2*rho)*(M + 2*rho))/(M + 2*rho)**4",
+    "grad_lnN_shift": "8*M**2*c*rho*t/(M**4 - 8*M**2*rho**2 + 16*rho**4)"
+  }
+}

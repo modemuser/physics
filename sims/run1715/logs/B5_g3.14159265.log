@@ -1,0 +1,4 @@
+SYM sector (identical bosons, equal sharing) g=3.142 K=0.200 dir=[0, 0, 1] cK=0.1000
+  phi=+0.0010 phi/cK=+0.010 sigma 0.0099 0.0050 0.0025 ratios 0.50 0.51
+  phi=+0.0090 phi/cK=+0.090 sigma 0.0109 0.0067 0.0043 ratios 0.62 0.64
+  phi=-0.0090 phi/cK=-0.090 sigma 0.0109 0.0067 0.0043 ratios 0.62 0.64

@@ -1,0 +1,26 @@
+(a) s(x) around x = rho - M/2: -128*x**6/(3*M**5) + 112*x**5/(5*M**4) - 12*x**4/M**3 + 20*x**3/(3*M**2) - 4*x**2/M + 4*x + O(x**7)
+(a) Exact proper distance expansion N(s) = s/(4*M) - s**3/(96*M**3) + 11*s**5/(15360*M**5)
+    c_2 = 0 and c_4 = 0 identically! So N(s) = kappa*s - s^3/(96 M^3) + O(s^5): Rindler form holds through O(s^2).
+
+(b) Integrand of observer angle along light fall (alpha*omega * psi^2/N): (M + 2*rho)**3*(M**2 - 4*rho**2)/(64*rho**4*(M - 2*rho))
+    Total angle accumulated from M/2 to rho0: (-M**4 - 12*M**3*rho - 72*M**2*rho**2 + 16*rho**3*(11*M + 3*rho + log(rho**(6*M)/(M/2)**(6*M))))/(192*rho**3)
+    Angle from rho0 = 3M/2 to M/2: 1.561652 * M (proportional to M, NOT 2*pi!)
+    Angle over 8*pi*M ticks at rho1 with B = (8/sqrt3)*M/a: 5.441398 * a/l_P (vs 2*pi = 6.283185)
+    Equivalently: Delta_theta = 2*pi over 8*pi*M ticks iff B = 4*M (candidate d2), NOT B1's 8/sqrt3 M!
+
+(c) Mass M_n where kappa = 1/(4 M_n) equals ln(lambda_n) per turn:
+  E10: lambda=1.17628082, ln(lambda)=0.16235761 => M_10 = 1.539811 (limit radius M/2 = 0.769905)
+  E11: lambda=1.23039143, ln(lambda)=0.20733236 => M_11 = 1.205793 (limit radius M/2 = 0.602897)
+  E12: lambda=1.26123096, ln(lambda)=0.23208820 => M_12 = 1.077177 (limit radius M/2 = 0.538588)
+  E13: lambda=1.28063816, ln(lambda)=0.24735851 => M_13 = 1.010679 (limit radius M/2 = 0.505339)
+
+(d) Comparison of limit sphere's outgoing null vector vs v_+ of C_12:
+  v_+ link part (normalized link[0]=1): [1.0, 1.26123096, 1.59070354, 2.00624455]
+  Expected (1, lam, lam^2, lam^3):      [1.0, 1.26123096, 1.59070354, 2.00624455]
+  <v_+_E8, v_+_E8>   = +25.17220330 (positive!)
+  <v_+_link, v_+_link> = -25.17220330 (TIMELIKE! Sum = 7.11e-14)
+  Decomposing v_+_link = time + space in G_L: t_norm2 = -25.73869633, s_norm2 = +0.56649304
+  Spatial speed |v_space|/|v_time| of v_+_link = 0.14835562 (STRICTLY < 1, NOT null on links!)
+  Limit sphere outgoing null vector on links has E8 part = 0 and |v_space|/|v_time| = 1 (null in G_L alone).
+  Therefore v_+ is NOT the limit sphere's null generator: v_+ is half in E8 and timelike on the links.
+Saved results.json successfully.

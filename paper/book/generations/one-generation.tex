@@ -1,0 +1,49 @@
+\section{The spinor sixteen as one generation}\label{one-generation}
+
+One generation is the smallest family the standard model has: sixteen left-handed states, with their colour, weak isospin, hypercharge and electric charge, and with every gauge anomaly cancelling. This section shows that the sixteen are a counting fact about $E_8$, and then reads the standard charges off them. What is counted is a theorem; which nodes are colour and which are weak, and the left-handed convention, are assigned, and we say each time which of the two a statement is.
+
+By a generation we mean, in the standard model, the fifteen left-handed Weyl fields of one family together with a sixteenth, neutral under all its charges (a right-handed neutrino written as a left-handed conjugate). In $E_8$, with the older labels, a generation is one of the eight sets of sixteen roots on which the coefficients on nodes 6, 7 and 8 are fixed. The four with $(c_6, c_7, c_8) = (1,0,0), (1,1,0), (1,1,1), (-3,-2,-1)$ are the four generations, and the four with the opposite signs are their mirrors.
+
+\textbf{Five, six, and the spinor.} The fifth storey is $D_5$, the root system of SO(10), with 40 roots. The sixth adds node 6, and $E_6$ has 72. The 32 roots that are new at $E_6$ all have $c_6 = \pm 1$, sixteen of each sign. Those with $c_6 = +1$ are the spinor of SO(10):
+
+\[\{\, \beta \in \Phi(E_6) : c_6(\beta) = +1 \,\} \;\longleftrightarrow\; \{\, S \subseteq \{0,1,2,3,4\} : |S| \text{ even} \,\} .\]
+
+\textbf{The correspondence.} The correspondence is through the five signs of a root, twice its pairings with $D_5$ written in five orthonormal coordinates; $S$ is the set of plus signs. The sixteen with $c_6 = -1$ are their negatives, and they correspond to the odd sets, the complements \mk{CRY-625, CRY-013}. In the usual words, the first sixteen are the 16 of SO(10) and the second the $\overline{16}$. This counting is a theorem about E8. Naming the five signs as five slots is a reading.
+
+\textbf{The parity across E8.} Across all of E8 the same parity splits the 240 roots in two: the 128 with odd $c_6$ and the 112 with even $c_6$. Of the reflections in the eight simple roots and in the highest root, only $s_6$ crosses between the two, and it sends 56 roots each way \mk{CRY-629}.
+
+\paragraph{The charges of one generation}
+Give the five slots the charges of the previous section, with $q = (-\tfrac13, -\tfrac13, -\tfrac13, 1, 0)$ the electric charge on the slots, and give a member $S$ the sum over its plus signs:
+
+\[Q(S) = \sum_{a \in S} q_a , \qquad Y(S) = \sum_{a \in S} Y_a , \qquad Y = (-\tfrac13, -\tfrac13, -\tfrac13, \tfrac12, \tfrac12).\]
+
+The empty set has $Q = Y = 0$. The ten sets of two give $Q = -\tfrac23$ (two colour slots), $\tfrac23$ and $-\tfrac13$ (one colour slot and one weak slot) and $1$ (the two weak slots). The five sets of four give $\tfrac13$, $-1$ and $0$. Read with every member as a left-handed field, these are the charges of $u^c$, the quark doublet, $e^c$, $d^c$, the lepton doublet, and the neutral singlet: one generation \mk{CRY-013, CRY-205}. In the earlier line of work the electric charge itself is pinned by four conditions: a charge on five slots with zero sum, equal on three slots, nought on the fifth and one unit on the fourth is
+
+\[q = (-\tfrac13, -\tfrac13, -\tfrac13, 1, 0)\]
+
+and nothing else \mk{MAT-055}. The thirds are therefore a consequence of the four conditions (three slots being alike is one of them), not a further result. The conditions are the assumptions.
+
+Which nodes are colour and weak, the weights, and the left-handed convention are assigned, not derived \mk{CRY-027, CRY-028, CRY-205}. Without the convention the table of the sixteen does not match a generation's.
+
+\paragraph{The anomaly sums}
+E8 holds four sixteens of this kind, the four \textbf{generations}; their mirrors are the four $\overline{16}$. The next section sets them apart. With the standard weights, the anomaly conditions of the standard model, the traces
+
+\[\operatorname{Tr} Y,\quad \operatorname{Tr} Y^3,\quad \operatorname{Tr} T_3^2\, Y,\quad \operatorname{Tr} T_{\text{col}}^2\, Y,\quad \operatorname{Tr} T_{\text{col}}^3 ,\]
+
+and the other sums of the standard-model charges, fourteen in all, vanish on each generation, and so do ten further sums of the charges of $D_5$ and its Pati–Salam subgroup \mk{CRY-109, MAT-155}. Remove the neutral singlet and the fourteen stay at nought, since it carries none of those charges; of the ten further sums, six no longer vanish: they are $(-1, -1, \tfrac12, \tfrac18, -\tfrac14, \tfrac12, 0, 0, 0, 0)$, and four still vanish. The fourteen sums of the standard model and the seven anomaly sums below are two different lists.
+
+On the complete sixteen the sums select nothing. For any charge $w$ on the five slots, given to a member as $q_w(S) = \sum_{a \in S} w_a$, each of the seven anomaly sums is a polynomial in $w$ with the factor $\sum_a w_a$; for example
+
+\[\sum_S q_w(S) = 8 \sum_a w_a , \qquad \sum_S q_w(S)^3 = 2 \Big(\sum_a w_a\Big)\Big(3 \sum_a w_a^2 + \big(\textstyle\sum_a w_a\big)^2\Big) .\]
+
+So every traceless charge is anomaly free, the mixed charge $(-1,-1,-1,2,1)$ included \mk{CRY-808}; this is a standard fact about a complete sixteen of SO(10). Hypercharge is singled out by being blind to colour and weak isospin, as in the previous section, not by the anomaly sums.
+
+What would fix the charge weights and the left-handed convention is open. Nothing here picks the sixteen over its mirror. Only the four generations of the older labels are treated here; the tick's own labels, in which the kinds are told by the five $\chi$ (the sections above), are not.
+
+
+\paragraph{How each statement stands.}
+The sixteen roots of the sixth storey with coefficient $+1$ on node 6 are exactly the even sign choices among five, the $16$ of $SO(10)$, and those with $-1$ are their negatives; the parity of the node-6 coefficient splits the 240 roots into 128 and 112, and only $s_6$ crosses the split. These counts are proven in Lean \mk{L CRY-625, CRY-013, CRY-629}. That the anomaly sums of the standard model, with the standard weights put in, vanish on each of the four sixteens, and fail in part once the singlet is removed, is proven in Lean \mk{L CRY-109, MAT-155}. The uniqueness of the charge with the four conditions is proven on the earlier layer, and the four conditions are its assumptions \mk{L MAT-055}. That colour, weak isospin, hypercharge and electric charge are read off the coordinates of the sixteen is a reading, with the assignment and the left-handed convention put in \mk{R CRY-013, CRY-205, CRY-027}.
+
+\paragraph{What is put in.} Which nodes and storeys carry which forces \mk{CRY-027}; which combination is the electric charge, and its scale \mk{CRY-028}; the left-handed convention for the sixteen \mk{CRY-205}; and that a charge's strength is its length in the one form \mk{CRY-206}.
+
+\paragraph{What stays open.} What in the model would fix the charge weights and the left-handed convention.

@@ -1,0 +1,398 @@
+== run 1875 step 1 (main): the ladder's shape in E8, whole numbers only; no measured number. Date 4 Dec 2026.
+rung n(a,b): least number of S-steps (each a root of S, S = the neutral Higgs-type roots {L0, Lbar0} on the switched-on pairs / {+-(tau_j+tau_k)} on the copies) with every partial sum a root, from a to -b. '.' or '-' = never / massless.
+======================================================================
+READING A, the tick's frame: generations = places; triple {0,1,2}, fixed pair {3,4}
+
+[sanity, all ten links on, V0 all roots] up n(p,q) rows p, cols q: [31111 13111 11311 11131 11113]  down n(p,T) [3333111111 3111333111 1311311331 1131131313 1113113133]  lepton [3333111111 3111333111 1311311331 1131131313 1113113133]
+
+[sanity, all ten links on, V1 matter+Higgs only] up n(p,q) rows p, cols q: [31111 13111 11311 11131 11113]  down n(p,T) [3333111111 3111333111 1311311331 1131131313 1113113133]  lepton [3333111111 3111333111 1311311331 1131131313 1113113133]
+
+[sanity, all ten links on, V2 gauge free (cost 0)] up n(p,q) rows p, cols q: [11111 11111 11111 11111 11111]  down n(p,T) [1111111111 1111111111 1111111111 1111111111 1111111111]  lepton [1111111111 1111111111 1111111111 1111111111 1111111111]
+[V0 all roots] 1023 link sets done in 3s
+[V1 matter+Higgs only] 1023 link sets done in 2s
+[V2 gauge free (cost 0)] 1023 link sets done in 2s
+
+----------------------------------------------------------------------
+VARIANT V0 all roots: classification of all 1023 non-empty link sets of the ring of five
+link sets 1023; graph classes under S5 of the places: 33; D5 classes (ring symmetry): 135
+S5 classes whose five-place shape (up, down, lepton) is NOT the same for all members: 0 of 33
+DISTINCT five-place shapes (tropical orders of the 5 singular values of up (5x5), down (5x10), lepton (5x10); '-' = exactly massless): 7
+DISTINCT triple shapes (generations = places 0,1,2: up 3x3, down 3x3, lepton 3x3): 22
+five-place shapes: up | down | lepton ; #sets ; #S5 graph classes ; smallest example link set
+   (1,1,1,1,-) | (1,1,1,1,1) | (1,1,1,1,1) ;  405 sets ; 11 classes ; e.g. [(0, 1), (2, 3)]  [down=lepton]
+   (1,1,1,1,1) | (1,1,1,1,1) | (1,1,1,1,1) ;  383 sets ; 13 classes ; e.g. [(0, 1), (0, 2), (1, 2), (3, 4)]  [up=down=lepton]
+   (1,1,1,1,3) | (1,1,1,1,1) | (1,1,1,1,1) ;  130 sets ;  3 classes ; e.g. [(0, 1), (0, 2), (0, 3), (1, 2), (1, 4)]  [down=lepton]
+   (1,1,-,-,-) | (1,1,1,-,-) | (1,1,1,-,-) ;   40 sets ;  2 classes ; e.g. [(0, 1)]  [down=lepton]
+   (1,1,1,1,5) | (1,1,1,1,1) | (1,1,1,1,1) ;   30 sets ;  1 classes ; e.g. [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2)]  [down=lepton]
+   (1,1,-,-,-) | (1,1,1,1,-) | (1,1,1,1,-) ;   25 sets ;  2 classes ; e.g. [(0, 1), (0, 2), (0, 3)]  [down=lepton]
+   (1,1,1,-,-) | (1,1,1,-,-) | (1,1,1,-,-) ;   10 sets ;  1 classes ; e.g. [(0, 1), (0, 2), (1, 2)]  [up=down=lepton]
+
+----------------------------------------------------------------------
+VARIANT V1 matter+Higgs only: classification of all 1023 non-empty link sets of the ring of five
+link sets 1023; graph classes under S5 of the places: 33; D5 classes (ring symmetry): 135
+S5 classes whose five-place shape (up, down, lepton) is NOT the same for all members: 0 of 33
+DISTINCT five-place shapes (tropical orders of the 5 singular values of up (5x5), down (5x10), lepton (5x10); '-' = exactly massless): 7
+DISTINCT triple shapes (generations = places 0,1,2: up 3x3, down 3x3, lepton 3x3): 27
+five-place shapes: up | down | lepton ; #sets ; #S5 graph classes ; smallest example link set
+   (1,1,1,1,-) | (1,1,1,1,1) | (1,1,1,1,1) ;  405 sets ; 11 classes ; e.g. [(0, 1), (2, 3)]  [down=lepton]
+   (1,1,1,1,1) | (1,1,1,1,1) | (1,1,1,1,1) ;  383 sets ; 13 classes ; e.g. [(0, 1), (0, 2), (1, 2), (3, 4)]  [up=down=lepton]
+   (1,1,1,1,3) | (1,1,1,1,1) | (1,1,1,1,1) ;  130 sets ;  3 classes ; e.g. [(0, 1), (0, 2), (0, 3), (1, 2), (1, 4)]  [down=lepton]
+   (1,1,-,-,-) | (1,1,1,-,-) | (1,1,1,-,-) ;   40 sets ;  2 classes ; e.g. [(0, 1)]  [down=lepton]
+   (1,1,1,1,5) | (1,1,1,1,1) | (1,1,1,1,1) ;   30 sets ;  1 classes ; e.g. [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2)]  [down=lepton]
+   (1,1,-,-,-) | (1,1,1,1,-) | (1,1,1,1,-) ;   25 sets ;  2 classes ; e.g. [(0, 1), (0, 2), (0, 3)]  [down=lepton]
+   (1,1,1,-,-) | (1,1,1,-,-) | (1,1,1,-,-) ;   10 sets ;  1 classes ; e.g. [(0, 1), (0, 2), (1, 2)]  [up=down=lepton]
+
+----------------------------------------------------------------------
+VARIANT V2 gauge free (cost 0): classification of all 1023 non-empty link sets of the ring of five
+link sets 1023; graph classes under S5 of the places: 33; D5 classes (ring symmetry): 135
+S5 classes whose five-place shape (up, down, lepton) is NOT the same for all members: 0 of 33
+DISTINCT five-place shapes (tropical orders of the 5 singular values of up (5x5), down (5x10), lepton (5x10); '-' = exactly massless): 1
+DISTINCT triple shapes (generations = places 0,1,2: up 3x3, down 3x3, lepton 3x3): 1
+five-place shapes: up | down | lepton ; #sets ; #S5 graph classes ; smallest example link set
+   (1,1,1,1,1) | (1,1,1,1,1) | (1,1,1,1,1) ; 1023 sets ; 33 classes ; e.g. [(0, 1)]  [up=down=lepton]
+
+======================================================================
+TRIPLE SHAPES (V0): generations = places 0,1,2 (CRY-1109: ten at g, five-bar on T minus g); symmetry of the triple: S3 on {0,1,2} x S2 on {3,4}
+link-set orbits under S3 x S2: 147
+orbits whose triple shape is not constant: 0
+DISTINCT triple shapes: 22 (up | down | lepton: the three singular orders of the 3x3 rung tables)
+   (1,1,3) | (1,1,1) | (1,1,1) ;  192 sets ;  24 orbits ; e.g. [(0, 1), (2, 3), (2, 4), (3, 4)] [down=lepton] [some kind has three distinct rungs: ]
+   (1,1,-) | (1,1,1) | (1,1,1) ;  135 sets ;  17 orbits ; e.g. [(0, 1), (3, 4)] [down=lepton] [some kind has three distinct rungs: ]
+   (1,1,3) | (3,3,3) | (3,3,3) ;   99 sets ;  11 orbits ; e.g. [(0, 1), (0, 2), (0, 3), (0, 4), (1, 3)] [down=lepton] [some kind has three distinct rungs: ]
+   (1,1,-) | (3,-,-) | (3,-,-) ;   84 sets ;  11 orbits ; e.g. [(0, 1), (0, 3), (0, 4)] [down=lepton] [some kind has three distinct rungs: ]
+   (1,1,-) | (-,-,-) | (-,-,-) ;   69 sets ;  10 orbits ; e.g. [(0, 1)] [down=lepton] [some kind has three distinct rungs: ]
+   (1,1,1) | (1,1,1) | (1,1,1) ;   64 sets ;  13 orbits ; e.g. [(0, 1), (0, 2), (1, 2), (3, 4)] [up=down=lepton] [some kind has three distinct rungs: ]
+   (-,-,-) | (-,-,-) | (-,-,-) ;   63 sets ;  12 orbits ; e.g. [(0, 3)] [up=down=lepton] [some kind has three distinct rungs: ]
+   (1,1,5) | (1,1,1) | (1,1,1) ;   57 sets ;   7 orbits ; e.g. [(0, 1), (0, 2), (0, 3), (0, 4), (3, 4)] [down=lepton] [some kind has three distinct rungs: ]
+   (1,1,-) | (3,3,3) | (3,3,3) ;   51 sets ;   6 orbits ; e.g. [(0, 1), (0, 3), (1, 4)] [down=lepton] [some kind has three distinct rungs: ]
+   (1,1,1) | (3,3,3) | (3,3,3) ;   46 sets ;   8 orbits ; e.g. [(0, 1), (0, 2), (0, 3), (1, 2), (1, 4)] [down=lepton] [some kind has three distinct rungs: ]
+   (1,1,5) | (3,3,3) | (3,3,3) ;   39 sets ;   5 orbits ; e.g. [(0, 1), (0, 3), (0, 4), (1, 3), (2, 3)] [down=lepton] [some kind has three distinct rungs: ]
+   (3,3,-) | (1,1,1) | (1,1,1) ;   27 sets ;   4 orbits ; e.g. [(0, 3), (1, 4), (3, 4)] [down=lepton] [some kind has three distinct rungs: ]
+   (1,1,3) | (-,-,-) | (-,-,-) ;   18 sets ;   2 orbits ; e.g. [(0, 1), (0, 2), (0, 3), (1, 3)] [down=lepton] [some kind has three distinct rungs: ]
+   (1,1,1) | (-,-,-) | (-,-,-) ;   15 sets ;   4 orbits ; e.g. [(0, 1), (0, 2), (1, 2)] [down=lepton] [some kind has three distinct rungs: ]
+   (-,-,-) | (1,1,1) | (1,1,1) ;   15 sets ;   4 orbits ; e.g. [(3, 4)] [down=lepton] [some kind has three distinct rungs: ]
+   (3,3,3) | (1,1,1) | (1,1,1) ;   13 sets ;   3 orbits ; e.g. [(0, 3), (0, 4), (1, 3), (2, 4), (3, 4)] [down=lepton] [some kind has three distinct rungs: ]
+   (1,1,7) | (3,3,3) | (3,3,3) ;   12 sets ;   1 orbits ; e.g. [(0, 1), (0, 3), (0, 4), (1, 3), (2, 4)] [down=lepton] [some kind has three distinct rungs: ]
+   (1,1,5) | (-,-,-) | (-,-,-) ;    6 sets ;   1 orbits ; e.g. [(0, 1), (0, 3), (1, 3), (2, 3)] [down=lepton] [some kind has three distinct rungs: ]
+   (1,1,5) | (3,5,7) | (3,5,7) ;    6 sets ;   1 orbits ; e.g. [(0, 1), (0, 3), (1, 3), (2, 3), (2, 4)] [down=lepton] [some kind has three distinct rungs: down,lepton]
+   (3,3,5) | (1,1,1) | (1,1,1) ;    6 sets ;   1 orbits ; e.g. [(0, 3), (0, 4), (1, 3), (2, 3), (3, 4)] [down=lepton] [some kind has three distinct rungs: ]
+   (1,1,1) | (3,5,7) | (3,5,7) ;    3 sets ;   1 orbits ; e.g. [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2)] [down=lepton] [some kind has three distinct rungs: down,lepton]
+   (3,-,-) | (1,1,1) | (1,1,1) ;    3 sets ;   1 orbits ; e.g. [(0, 3), (0, 4), (3, 4)] [down=lepton] [some kind has three distinct rungs: ]
+
+======================================================================
+MARKS (reading A): link sets kept as a set by the structure's place permutations
+  kept by tick (0 1 2 3 4): 3 of 1023 link sets
+  kept by E7's clock of three (0 1 2): 15 of 1023 link sets
+  kept by E6's clock of two (1 2): 127 of 1023 link sets
+  kept by E7's other clock (1 4): 127 of 1023 link sets
+  kept by all pentagon reflections (D5): 3 of 1023 link sets
+  kept by at least one pentagon reflection (an inverter of the tick acts on the ring as a reflection; which reflection: from run 1863, not recomputed here): 303
+  E7's whole turn W7 and the 'inverters' as place permutations: see section W7 below.
+
+  Link sets kept by E7's clock of three (0 1 2), with their triple shape and five-place shape (V0):
+    [(0, 1), (0, 2), (1, 2)]: triple up (1,1,1) down (-,-,-) lepton (-,-,-) | five up (1,1,1,-,-) down (1,1,1,-,-) lepton (1,1,1,-,-)
+    [(0, 3), (1, 3), (2, 3)]: triple up (-,-,-) down (-,-,-) lepton (-,-,-) | five up (1,1,-,-,-) down (1,1,1,1,-) lepton (1,1,1,1,-)
+    [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]: triple up (1,1,1) down (-,-,-) lepton (-,-,-) | five up (1,1,1,1,-) down (1,1,1,1,1) lepton (1,1,1,1,1)
+    [(0, 4), (1, 4), (2, 4)]: triple up (-,-,-) down (-,-,-) lepton (-,-,-) | five up (1,1,-,-,-) down (1,1,1,1,-) lepton (1,1,1,1,-)
+    [(0, 1), (0, 2), (0, 4), (1, 2), (1, 4), (2, 4)]: triple up (1,1,1) down (-,-,-) lepton (-,-,-) | five up (1,1,1,1,-) down (1,1,1,1,1) lepton (1,1,1,1,1)
+    [(0, 3), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4)]: triple up (-,-,-) down (-,-,-) lepton (-,-,-) | five up (1,1,1,1,-) down (1,1,1,1,1) lepton (1,1,1,1,1)
+    [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4)]: triple up (1,1,1) down (3,3,3) lepton (3,3,3) | five up (1,1,1,1,1) down (1,1,1,1,1) lepton (1,1,1,1,1)
+    [(3, 4)]: triple up (-,-,-) down (1,1,1) lepton (1,1,1) | five up (1,1,-,-,-) down (1,1,1,-,-) lepton (1,1,1,-,-)
+    [(0, 1), (0, 2), (1, 2), (3, 4)]: triple up (1,1,1) down (1,1,1) lepton (1,1,1) | five up (1,1,1,1,1) down (1,1,1,1,1) lepton (1,1,1,1,1)
+    [(0, 3), (1, 3), (2, 3), (3, 4)]: triple up (-,-,-) down (1,1,1) lepton (1,1,1) | five up (1,1,-,-,-) down (1,1,1,1,-) lepton (1,1,1,1,-)
+    [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (3, 4)]: triple up (1,1,1) down (1,1,1) lepton (1,1,1) | five up (1,1,1,1,1) down (1,1,1,1,1) lepton (1,1,1,1,1)
+    [(0, 4), (1, 4), (2, 4), (3, 4)]: triple up (-,-,-) down (1,1,1) lepton (1,1,1) | five up (1,1,-,-,-) down (1,1,1,1,-) lepton (1,1,1,1,-)
+    [(0, 1), (0, 2), (0, 4), (1, 2), (1, 4), (2, 4), (3, 4)]: triple up (1,1,1) down (1,1,1) lepton (1,1,1) | five up (1,1,1,1,1) down (1,1,1,1,1) lepton (1,1,1,1,1)
+    [(0, 3), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]: triple up (3,3,3) down (1,1,1) lepton (1,1,1) | five up (1,1,1,1,3) down (1,1,1,1,1) lepton (1,1,1,1,1)
+    [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]: triple up (1,1,1) down (1,1,1) lepton (1,1,1) | five up (1,1,1,1,1) down (1,1,1,1,1) lepton (1,1,1,1,1)
+
+  Link sets kept by tick (0 1 2 3 4), with their triple shape and five-place shape (V0):
+    [(0, 2), (0, 3), (1, 3), (1, 4), (2, 4)]: triple up (1,1,5) down (3,3,3) lepton (3,3,3) | five up (1,1,1,1,1) down (1,1,1,1,1) lepton (1,1,1,1,1)
+    [(0, 1), (0, 4), (1, 2), (2, 3), (3, 4)]: triple up (1,1,3) down (1,1,1) lepton (1,1,1) | five up (1,1,1,1,1) down (1,1,1,1,1) lepton (1,1,1,1,1)
+    [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]: triple up (1,1,1) down (1,1,1) lepton (1,1,1) | five up (1,1,1,1,1) down (1,1,1,1,1) lepton (1,1,1,1,1)
+
+W7 (E7 whole turn): order 12
+  Q at place q goes to (kind, places): {0: {('Q', (1,)): 2, ('Lbar', (0, 2)): 1, ('d^c', (1, 3)): 1, ('d^c', (1, 4)): 1, ('nu^c/singlet', (1, 3)): 1}, 1: {('Lbar', (0, 1)): 1, ('Q', (2,)): 2, ('d^c', (2, 3)): 1, ('d^c', (2, 4)): 1, ('nu^c/singlet', (2, 3)): 1}, 2: {('Lbar', (1, 2)): 1, ('Q', (0,)): 2, ('d^c', (0, 3)): 1, ('d^c', (0, 4)): 1, ('nu^c/singlet', (0, 3)): 1}, 3: {('Qbar', (3,)): 1, ('Q', (4,)): 1, ('Q', (3,)): 1, ('d^c', (3, 4)): 1, ('W', ()): 1, ('gluon', ()): 1}, 4: {('Qbar', (4,)): 2, ('Q', (3,)): 1, ('nu^c/singlet', (3, 4)): 1, ('gluon', ()): 1, ('dbar', (3, 4)): 1}}
+  W7 maps the link {L0, Lbar0} of every pair onto the link of a pair: False; map {(0, 1): None, (0, 2): None, (0, 3): None, (0, 4): None, (1, 2): None, (1, 3): None, (1, 4): None, (2, 3): None, (2, 4): None, (3, 4): None}
+
+FIRST-ORDER LAYER with the bracket's signs (V0), one row per S5 class of the link set (33 classes): rank of the n=1 entries (up antisymmetric, down epsilon-signed): five places (up, down) | triple (up, down); tropical orders in front
+   S5 class [(0, 1)]: tropical up (1,1,-,-,-) down (1,1,1,-,-) | signed first-order ranks five (up 2, down 3) triple (up 2, down 0)
+   S5 class [(0, 1), (0, 2)]: tropical up (1,1,-,-,-) down (1,1,1,-,-) | signed first-order ranks five (up 2, down 3) triple (up 2, down 0)
+   S5 class [(0, 1), (2, 3)]: tropical up (1,1,1,1,-) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)
+   S5 class [(0, 1), (0, 2), (0, 3)]: tropical up (1,1,-,-,-) down (1,1,1,1,-) | signed first-order ranks five (up 2, down 3) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (1, 2)]: tropical up (1,1,1,-,-) down (1,1,1,-,-) | signed first-order ranks five (up 2, down 3) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (1, 3)]: tropical up (1,1,1,1,-) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)
+   S5 class [(0, 1), (0, 2), (3, 4)]: tropical up (1,1,1,1,-) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)
+   S5 class [(0, 1), (0, 2), (0, 3), (0, 4)]: tropical up (1,1,-,-,-) down (1,1,1,1,-) | signed first-order ranks five (up 2, down 3) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (0, 3), (1, 2)]: tropical up (1,1,1,1,-) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)
+   S5 class [(0, 1), (0, 2), (0, 3), (1, 4)]: tropical up (1,1,1,1,-) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)
+   S5 class [(0, 1), (0, 2), (1, 2), (3, 4)]: tropical up (1,1,1,1,1) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (1, 3), (2, 3)]: tropical up (1,1,1,1,-) down (1,1,1,1,1) | signed first-order ranks five (up 2, down 3) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (1, 3), (2, 4)]: tropical up (1,1,1,1,-) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)
+   S5 class [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2)]: tropical up (1,1,1,1,5) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)
+   S5 class [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3)]: tropical up (1,1,1,1,-) down (1,1,1,1,1) | signed first-order ranks five (up 2, down 3) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (0, 3), (1, 2), (1, 4)]: tropical up (1,1,1,1,3) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)
+   S5 class [(0, 1), (0, 2), (0, 3), (1, 2), (3, 4)]: tropical up (1,1,1,1,1) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (0, 3), (1, 4), (2, 4)]: tropical up (1,1,1,1,-) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)
+   S5 class [(0, 1), (0, 2), (1, 3), (2, 4), (3, 4)]: tropical up (1,1,1,1,1) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3)]: tropical up (1,1,1,1,3) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)
+   S5 class [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (3, 4)]: tropical up (1,1,1,1,1) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]: tropical up (1,1,1,1,-) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)
+   S5 class [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 4)]: tropical up (1,1,1,1,1) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (3, 4)]: tropical up (1,1,1,1,1) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (0, 3), (1, 4), (2, 4), (3, 4)]: tropical up (1,1,1,1,-) down (1,1,1,1,1) | signed first-order ranks five (up 2, down 3) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4)]: tropical up (1,1,1,1,3) down (1,1,1,1,1) | signed first-order ranks five (up 2, down 3) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (2, 3)]: tropical up (1,1,1,1,1) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (2, 4)]: tropical up (1,1,1,1,1) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 4), (3, 4)]: tropical up (1,1,1,1,1) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3)]: tropical up (1,1,1,1,1) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (2, 4), (3, 4)]: tropical up (1,1,1,1,1) down (1,1,1,1,1) | signed first-order ranks five (up 2, down 3) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4)]: tropical up (1,1,1,1,1) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 0)   <- cancellation
+   S5 class [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]: tropical up (1,1,1,1,1) down (1,1,1,1,1) | signed first-order ranks five (up 4, down 5) triple (up 2, down 3)   <- cancellation
+   (the triple ranks in these rows depend on how the class representative sits against the triple {0,1,2}; the full count over all 1023 sets follows)
+   first-order rank patterns (up5, down5, up3, down3) over all 1023 sets, with counts: [((2, 3, 0, 0), 21), ((2, 3, 0, 3), 22), ((2, 3, 2, 0), 61), ((2, 3, 2, 3), 16), ((4, 5, 0, 0), 42), ((4, 5, 0, 3), 42), ((4, 5, 2, 0), 387), ((4, 5, 2, 3), 432)]
+   the 15 sets kept by E7's clock of three: signed first-order ranks (up5, down5, up3, down3), tropical triple orders:
+      [(0, 1), (0, 2), (1, 2)]: (2, 3, 2, 0); triple tropical up (1,1,1) down (-,-,-)
+      [(0, 3), (1, 3), (2, 3)]: (2, 3, 0, 0); triple tropical up (-,-,-) down (-,-,-)
+      [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]: (4, 5, 2, 0); triple tropical up (1,1,1) down (-,-,-)
+      [(0, 4), (1, 4), (2, 4)]: (2, 3, 0, 0); triple tropical up (-,-,-) down (-,-,-)
+      [(0, 1), (0, 2), (0, 4), (1, 2), (1, 4), (2, 4)]: (4, 5, 2, 0); triple tropical up (1,1,1) down (-,-,-)
+      [(0, 3), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4)]: (2, 3, 0, 0); triple tropical up (-,-,-) down (-,-,-)
+      [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4)]: (4, 5, 2, 0); triple tropical up (1,1,1) down (3,3,3)
+      [(3, 4)]: (2, 3, 0, 3); triple tropical up (-,-,-) down (1,1,1)
+      [(0, 1), (0, 2), (1, 2), (3, 4)]: (4, 5, 2, 3); triple tropical up (1,1,1) down (1,1,1)
+      [(0, 3), (1, 3), (2, 3), (3, 4)]: (2, 3, 0, 3); triple tropical up (-,-,-) down (1,1,1)
+      [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (3, 4)]: (4, 5, 2, 3); triple tropical up (1,1,1) down (1,1,1)
+      [(0, 4), (1, 4), (2, 4), (3, 4)]: (2, 3, 0, 3); triple tropical up (-,-,-) down (1,1,1)
+      [(0, 1), (0, 2), (0, 4), (1, 2), (1, 4), (2, 4), (3, 4)]: (4, 5, 2, 3); triple tropical up (1,1,1) down (1,1,1)
+      [(0, 3), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]: (2, 3, 0, 3); triple tropical up (3,3,3) down (1,1,1)
+      [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]: (4, 5, 2, 3); triple tropical up (1,1,1) down (1,1,1)
+   sets with signed first-order rank 3 for BOTH the up 3x3 and the down 3x3 triple tables: 0
+   up 3x3 rank 3 (all three triple generations massive at first order): 0 sets; down 3x3 rank 3: 512 sets (the antisymmetric 3x3 up table has rank at most 2: a zero mode for odd size)
+
+======================================================================
+OLD LABELS (reading B, CRY-213/CRY-841): generations = the copies 1..4 of the sixteen; links = +-(tau_j + tau_k) on pairs of copies
+links {j,k} = roots tau_j + tau_k and opposite; neutral Higgs_10_6: True
+
+----------------------------------------------------------------------
+VARIANT V0 all roots: 63 link sets on the four copies
+[sanity all six links] up n(j,k) [3111 1311 1131 1113] down [3111 1311 1131 1113] lepton [3111 1311 1131 1113] neutrino [3111 1311 1131 1113]  (CRY-841: up needs the link {j,k}, down the complement)
+   single link (1, 2): up [.1.. 1... .... ....] down [.... .... ...1 ..1.] lepton [.... .... ...1 ..1.] nu [.1.. 1... .... ....]
+   single link (1, 3): up [..1. .... 1... ....] down [.... ...1 .... .1..] lepton [.... ...1 .... .1..] nu [..1. .... 1... ....]
+   single link (1, 4): up [...1 .... .... 1...] down [.... ..1. .1.. ....] lepton [.... ..1. .1.. ....] nu [...1 .... .... 1...]
+   single link (2, 3): up [.... ..1. .1.. ....] down [...1 .... .... 1...] lepton [...1 .... .... 1...] nu [.... ..1. .1.. ....]
+   single link (2, 4): up [.... ...1 .... .1..] down [..1. .... 1... ....] lepton [..1. .... 1... ....] nu [.... ...1 .... .1..]
+   single link (3, 4): up [.... .... ...1 ..1.] down [.1.. 1... .... ....] lepton [.1.. 1... .... ....] nu [.... .... ...1 ..1.]
+graph classes under S4 on the copies: 10; distinct four-copy shapes (up | down | lepton | neutrino tropical orders): 4
+S4 classes whose shape is not constant over the class: 0 of 10
+   up (1,1,1,1) down (1,1,1,1) lepton (1,1,1,1) nu (1,1,1,1) ; 37 sets ; 6 classes ; e.g. [(0, 1), (2, 3)] up=down=lepton=nu
+   up (1,1,-,-) down (1,1,-,-) lepton (1,1,-,-) nu (1,1,-,-) ; 18 sets ; 2 classes ; e.g. [(0, 1)] up=down=lepton=nu
+   up (1,1,-,-) down (1,1,1,-) lepton (1,1,1,-) nu (1,1,-,-) ;  4 sets ; 1 classes ; e.g. [(0, 1), (0, 2), (0, 3)] down=lepton
+   up (1,1,1,-) down (1,1,-,-) lepton (1,1,-,-) nu (1,1,1,-) ;  4 sets ; 1 classes ; e.g. [(0, 1), (0, 2), (1, 2)] down=lepton
+
+----------------------------------------------------------------------
+VARIANT V1 matter+Higgs only: 63 link sets on the four copies
+graph classes under S4 on the copies: 10; distinct four-copy shapes (up | down | lepton | neutrino tropical orders): 4
+S4 classes whose shape is not constant over the class: 0 of 10
+   up (1,1,1,1) down (1,1,1,1) lepton (1,1,1,1) nu (1,1,1,1) ; 37 sets ; 6 classes ; e.g. [(0, 1), (2, 3)] up=down=lepton=nu
+   up (1,1,-,-) down (1,1,-,-) lepton (1,1,-,-) nu (1,1,-,-) ; 18 sets ; 2 classes ; e.g. [(0, 1)] up=down=lepton=nu
+   up (1,1,-,-) down (1,1,1,-) lepton (1,1,1,-) nu (1,1,-,-) ;  4 sets ; 1 classes ; e.g. [(0, 1), (0, 2), (0, 3)] down=lepton
+   up (1,1,1,-) down (1,1,-,-) lepton (1,1,-,-) nu (1,1,1,-) ;  4 sets ; 1 classes ; e.g. [(0, 1), (0, 2), (1, 2)] down=lepton
+
+----------------------------------------------------------------------
+VARIANT V2 gauge free (cost 0): 63 link sets on the four copies
+graph classes under S4 on the copies: 10; distinct four-copy shapes (up | down | lepton | neutrino tropical orders): 1
+S4 classes whose shape is not constant over the class: 0 of 10
+   up (1,1,1,1) down (1,1,1,1) lepton (1,1,1,1) nu (1,1,1,1) ; 63 sets ; 10 classes ; e.g. [(0, 1)] up=down=lepton=nu
+
+Marks (old labels): link sets kept by the family cycle F = (1 2 3) on the copies (fixing copy 4), by S3 on copies 1-3, by all of S4:
+  kept by F (1 2 3): 3 of 63: [[(1, 2), (1, 3), (2, 3)], [(1, 4), (2, 4), (3, 4)], [(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]]
+  kept by S3 on 1,2,3: 3 of 63: [[(1, 2), (1, 3), (2, 3)], [(1, 4), (2, 4), (3, 4)], [(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]]
+  kept by S4: 1 of 63: [[(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]]
+
+total time 10s
+
+
+======================================================================
+APPENDIX (run.py: stage 1 tables, rule list, stage 2 measured-mass comparison; guide only)
+======================================================================
+== run 1875, stage 1: orders from the graph (no measured number touched)
+tree matrices: up M[p,q] (Q_p u^c_q, p!=q) = link {p,q}, antisymmetric (bracket) or symmetric variant; down/lepton M[p,T] (ten at p, five-bar on pair T) = eps(p,T,Tc) * link on Tc = complement of {p} u T. One colour block.
+lambda = t, mu = t^10 (decoded: exponent a + 10 b -> lambda^a mu^b); singular values; '0' = exactly zero.
+
+-- A. equal strength lambda on all links of S (tree level; 'integrating out' adds nothing: see lab notes)
+S = a {34}: up(antisym) [1.0, 1.0, '0', '0', '0'] | up(sym) [1.0, 1.0, '0', '0', '0'] | down=lepton [1.0, 1.0, 1.0, '0', '0']
+S = b {34}+{23}: up(antisym) [1.0, 1.0, '0', '0', '0'] | up(sym) [1.0, 1.0, '0', '0', '0'] | down=lepton [1.0, 1.0, 1.0, '0', '0']
+S = c {34}+{01}: up(antisym) [1.0, 1.0, 1.0, 1.0, '0'] | up(sym) [1.0, 1.0, 1.0, 1.0, '0'] | down=lepton [1.0, 1.0, 1.0, 1.0, 1.0]
+S = d path 0-1-2-3-4: up(antisym) [1.0, 1.0, 1.0, 1.0, '0'] | up(sym) [1.0, 1.0, 1.0, 1.0, '0'] | down=lepton [1.0, 1.0, 1.0, 1.0, 1.0]
+S = e star at 4: up(antisym) [1.0, 1.0, '0', '0', '0'] | up(sym) [1.0, 1.0, '0', '0', '0'] | down=lepton [1.0, 1.0, 1.0, '0', '0']
+S = f {34}+triangle: up(antisym) [1.0, 1.0, 1.0, 1.0, '0'] | up(sym) [1.0, 1.0, 1.0, 1.0, 1.0] | down=lepton [1.0, 1.0, 1.0, 1.0, 1.0]
+
+-- B. two strengths: {34} at lambda, the extra links at mu (mu << lambda): leading orders lambda^a mu^b, heaviest first
+S = b2 {34}@lam + {23}@mu: up(antisym) ['l^1', 'l^1', '0', '0', '0'] | up(sym) ['l^1', 'l^1', '0', '0', '0'] | down=lepton ['l^1', 'l^1', 'l^1', '0', '0']
+S = c2 {34}@lam + {01}@mu: up(antisym) ['l^1', 'l^1', 'u^1', 'u^1', '0'] | up(sym) ['l^1', 'l^1', 'u^1', 'u^1', '0'] | down=lepton ['l^1', 'l^1', 'l^1', 'u^1', 'u^1']
+S = f2 {34}@lam + triangle@mu: up(antisym) ['l^1', 'l^1', 'u^1', 'u^1', '0'] | up(sym) ['l^1', 'l^1', 'u^1', 'u^1', 'u^1'] | down=lepton ['l^1', 'l^1', 'l^1', 'u^1', 'u^1']
+
+-- C. chained ties: effective link {p,q} = lambda^(graph distance of p, q in S), 0 if not connected (a DEFINITION, a put-in: no intermediate state exists at tree level)
+S = a {34}: dist matrix row0 [0, 99, 99, 99, 99]; up(antisym) [1.0, 1.0, '0', '0', '0'] | up(sym) [1.0, 1.0, '0', '0', '0'] | down=lepton [1.0, 1.0, 1.0, '0', '0']
+S = b {34}+{23}: dist matrix row0 [0, 99, 99, 99, 99]; up(antisym) [1.0, 1.0, '0', '0', '0'] | up(sym) [1.0, 1.0, 2.0, '0', '0'] | down=lepton [1.0, 1.0, 1.0, '0', '0']
+S = c {34}+{01}: dist matrix row0 [0, 1, 99, 99, 99]; up(antisym) [1.0, 1.0, 1.0, 1.0, '0'] | up(sym) [1.0, 1.0, 1.0, 1.0, '0'] | down=lepton [1.0, 1.0, 1.0, 1.0, 1.0]
+S = d path 0-1-2-3-4: dist matrix row0 [0, 1, 2, 3, 4]; up(antisym) [1.0, 1.0, 1.0, 1.0, '0'] | up(sym) [1.0, 1.0, 1.0, 1.0, 2.0] | down=lepton [1.0, 1.0, 1.0, 1.0, 1.0]
+S = e star at 4: dist matrix row0 [0, 2, 2, 2, 1]; up(antisym) [1.0, 1.0, 2.0, 2.0, '0'] | up(sym) [1.0, 1.0, 2.0, 2.0, 2.0] | down=lepton [1.0, 1.0, 1.0, 2.0, 2.0]
+S = f {34}+triangle: dist matrix row0 [0, 1, 1, 99, 99]; up(antisym) [1.0, 1.0, 1.0, 1.0, '0'] | up(sym) [1.0, 1.0, 1.0, 1.0, 1.0] | down=lepton [1.0, 1.0, 1.0, 1.0, 1.0]
+
+== pre-registered candidate rules: 34 listed, 31 live (3 flat excluded), 17 give a finite exponent triple for all kinds, 14 fail by a massless observed state
+  i-a                      ring distance to nearest node of S = a {34} | up [4.0, 2.0, 2.0] down/lepton [3.0, 2.0, 2.0] 
+  i-b                      ring distance to nearest node of S = b {34}+{23} | up [2.0, 2.0, 0.0] down/lepton [1.0, 1.0, 1.0] 
+  i-c                      ring distance to nearest node of S = c {34}+{01} | up [2.0, 0.0, 0.0] down/lepton [1.0, 0.0, 0.0] 
+  i-d                      flat: every place touched by S = d path 0-1-2-3-4: n = 0 | up [0.0, 0.0, 0.0] down/lepton [0.0, 0.0, 0.0] excluded: no hierarchy by construction (not counted live)
+  i-e                      flat: every place touched by S = e star at 4: n = 0 | up [0.0, 0.0, 0.0] down/lepton [0.0, 0.0, 0.0] excluded: no hierarchy by construction (not counted live)
+  i-f                      flat: every place touched by S = f {34}+triangle: n = 0 | up [0.0, 0.0, 0.0] down/lepton [0.0, 0.0, 0.0] excluded: no hierarchy by construction (not counted live)
+  ii-Ca-antisym            chained ties, S = a {34}, up up_antisym | up None down/lepton None 
+  ii-Ca-sym                chained ties, S = a {34}, up up_sym | up None down/lepton None 
+  ii-Cb-antisym            chained ties, S = b {34}+{23}, up up_antisym | up None down/lepton None 
+  ii-Cb-sym                chained ties, S = b {34}+{23}, up up_sym | up None down/lepton None 
+  ii-Cc-antisym            chained ties, S = c {34}+{01}, up up_antisym | up None down/lepton [1.0, 1.0, 1.0] 
+  ii-Cc-sym                chained ties, S = c {34}+{01}, up up_sym | up None down/lepton [1.0, 1.0, 1.0] 
+  ii-Cd-antisym            chained ties, S = d path 0-1-2-3-4, up up_antisym | up None down/lepton [1.0, 1.0, 1.0] 
+  ii-Cd-sym                chained ties, S = d path 0-1-2-3-4, up up_sym | up [2.0, 1.000001, 1.000001] down/lepton [1.0, 1.0, 1.0] 
+  ii-Ce-antisym            chained ties, S = e star at 4, up up_antisym | up None down/lepton [2.0, 2.0, 1.0] 
+  ii-Ce-sym                chained ties, S = e star at 4, up up_sym | up [2.0, 2.0, 2.0] down/lepton [2.0, 2.0, 1.0] 
+  ii-Cf-antisym            chained ties, S = f {34}+triangle, up up_antisym | up None down/lepton [1.0, 1.0, 1.0] 
+  ii-Cf-sym                chained ties, S = f {34}+triangle, up up_sym | up [1.0, 1.0, 1.0] down/lepton [1.0, 1.0, 1.0] 
+  ii-Bb-antisym            two strengths mu = lambda^2, S = b2 {34}@lam + {23}@mu, up up_antisym | up None down/lepton None 
+  ii-Bb-sym                two strengths mu = lambda^2, S = b2 {34}@lam + {23}@mu, up up_sym | up None down/lepton None 
+  ii-Bc-antisym            two strengths mu = lambda^2, S = c2 {34}@lam + {01}@mu, up up_antisym | up None down/lepton [2.0, 2.0, 1.0] 
+  ii-Bc-sym                two strengths mu = lambda^2, S = c2 {34}@lam + {01}@mu, up up_sym | up None down/lepton [2.0, 2.0, 1.0] 
+  ii-Bf-antisym            two strengths mu = lambda^2, S = f2 {34}@lam + triangle@mu, up up_antisym | up None down/lepton [2.0, 2.0, 1.0] 
+  ii-Bf-sym                two strengths mu = lambda^2, S = f2 {34}@lam + triangle@mu, up up_sym | up [2.0, 2.0, 2.0] down/lepton [2.0, 2.0, 1.0] 
+  iii-012-sum-others       n10 = (0, 1, 2) on the triple, n5bar = sum-others; up eps^(2 n10), down/lepton eps^(n10+n5) | up [4.0, 2.0, 0.0] down/lepton [3.0, 3.0, 3.0] 
+  iii-012-const0           n10 = (0, 1, 2) on the triple, n5bar = const0; up eps^(2 n10), down/lepton eps^(n10+n5) | up [4.0, 2.0, 0.0] down/lepton [2.0, 1.0, 0.0] 
+  iii-013-sum-others       n10 = (0, 1, 3) on the triple, n5bar = sum-others; up eps^(2 n10), down/lepton eps^(n10+n5) | up [6.0, 2.0, 0.0] down/lepton [4.0, 4.0, 4.0] 
+  iii-013-const0           n10 = (0, 1, 3) on the triple, n5bar = const0; up eps^(2 n10), down/lepton eps^(n10+n5) | up [6.0, 2.0, 0.0] down/lepton [3.0, 1.0, 0.0] 
+  iii-023-sum-others       n10 = (0, 2, 3) on the triple, n5bar = sum-others; up eps^(2 n10), down/lepton eps^(n10+n5) | up [6.0, 4.0, 0.0] down/lepton [5.0, 5.0, 5.0] 
+  iii-023-const0           n10 = (0, 2, 3) on the triple, n5bar = const0; up eps^(2 n10), down/lepton eps^(n10+n5) | up [6.0, 4.0, 0.0] down/lepton [3.0, 2.0, 0.0] 
+  iii-024-sum-others       n10 = (0, 2, 4) on the triple, n5bar = sum-others; up eps^(2 n10), down/lepton eps^(n10+n5) | up [8.0, 4.0, 0.0] down/lepton [6.0, 6.0, 6.0] 
+  iii-024-const0           n10 = (0, 2, 4) on the triple, n5bar = const0; up eps^(2 n10), down/lepton eps^(n10+n5) | up [8.0, 4.0, 0.0] down/lepton [4.0, 2.0, 0.0] 
+  iii-124-sum-others       n10 = (1, 2, 4) on the triple, n5bar = sum-others; up eps^(2 n10), down/lepton eps^(n10+n5) | up [8.0, 4.0, 2.0] down/lepton [7.0, 7.0, 7.0] 
+  iii-124-const0           n10 = (1, 2, 4) on the triple, n5bar = const0; up eps^(2 n10), down/lepton eps^(n10+n5) | up [8.0, 4.0, 2.0] down/lepton [4.0, 2.0, 1.0] 
+
+
+== stage 2. rules loaded from rules.json (written before any fetch): 34 listed, 17 live with finite exponents
+
+-- measured masses (Particle Data Group, plain GET pdgapi.lbl.gov/summaries/<node>; a GUIDE), GeV, with the scale/scheme
+  u    Q002M   0.00216 GeV  [MSbar at 2 GeV]
+  c    Q004M   1.2729 GeV  [MSbar m_c(m_c)]
+  t    Q007TP  172.604 GeV  [direct measurement (pole-like, not MSbar)]
+  d    Q001M   0.0047 GeV  [MSbar at 2 GeV]
+  s    Q003M   0.0929 GeV  [MSbar at 2 GeV]
+  b    Q005M   4.186 GeV  [MSbar m_b(m_b)]
+  e    S003M   0.000510999 GeV  [pole]
+  mu   S004M   0.105658 GeV  [pole]
+  tau  S035M   1.77693 GeV  [pole]
+
+==== mass set: PDG as quoted
+-- S1 model-independent shape checks (stated before the fetch): spacing s1 = ln(m2/m1), s2 = ln(m3/m2) per kind
+   up      s1 = 6.379  s2 = 4.910  mean 5.644  curvature (s2-s1)/(s1+s2) = -0.130
+   down    s1 = 2.984  s2 = 3.808  mean 3.396  curvature (s2-s1)/(s1+s2) = +0.121
+   lepton  s1 = 5.332  s2 = 2.822  mean 4.077  curvature (s2-s1)/(s1+s2) = -0.308
+   mean spacing ratio up/down = 1.662 (about twice means 1.5 to 2.5); lepton/down = 1.201; lepton between down and up: True
+   log mass linear in generation within a kind (|curvature| < 0.2 for all three kinds)? False
+-- S3 whole-number scan, eps in [0.10, 0.60], six spacings: best eps = 0.272, rms distance to integers 0.178 (a random spacing gives about 0.29); next best (score, eps): [(0.1782326922085438, 0.272), (0.17852110288866732, 0.274), (0.18012314970553586, 0.27), (0.18100372702187492, 0.276)]; null (10,000 random log-uniform triples with the same per-kind range) P(score <= observed) = 0.5979
+-- S4 fits, mode perkind: rms residual (ln units; factor = exp) and best eps; all 17 live finite rules ranked
+     iii-012-const0           rms 0.684 (x1.98)  eps 0.044
+     iii-024-const0           rms 0.684 (x1.98)  eps 0.209
+     iii-013-const0           rms 0.766 (x2.15)  eps 0.130
+     iii-124-const0           rms 0.766 (x2.15)  eps 0.130
+     iii-023-const0           rms 1.130 (x3.09)  eps 0.138
+     i-a                      rms 1.715 (x5.56)  eps 0.010
+     i-c                      rms 1.715 (x5.56)  eps 0.010
+     iii-012-sum-others       rms 2.535 (x12.62)  eps 0.059
+     iii-024-sum-others       rms 2.535 (x12.62)  eps 0.244
+     iii-013-sum-others       rms 2.546 (x12.75)  eps 0.159
+     iii-124-sum-others       rms 2.546 (x12.75)  eps 0.159
+     iii-023-sum-others       rms 2.622 (x13.76)  eps 0.167
+     i-b                      rms 2.940 (x18.92)  eps 0.017
+     ii-Cd-sym                rms 3.008 (x20.25)  eps 0.010
+     ii-Bf-sym                rms 3.047 (x21.06)  eps 0.010
+     ii-Ce-sym                rms 3.047 (x21.06)  eps 0.010
+     ii-Cf-sym                rms 3.675 (x39.45)  eps 0.010
+   best rule iii-012-const0 rms 0.684; null (10,000 random log-uniform triples per kind, best over the same 17 rules): P(best <= observed) = 0.3983; null median best 0.758, 5th percentile 0.350
+   best of family (i): i-a rms 1.715
+   best of family (ii): ii-Cd-sym rms 3.008
+   best of family (iii): iii-012-const0 rms 0.684
+-- S4 fits, mode overall: rms residual (ln units; factor = exp) and best eps; all 17 live finite rules ranked
+     iii-013-const0           rms 2.408 (x11.11)  eps 0.200
+     iii-012-const0           rms 2.516 (x12.38)  eps 0.096
+     iii-024-const0           rms 2.516 (x12.38)  eps 0.310
+     i-a                      rms 2.528 (x12.53)  eps 0.014
+     i-c                      rms 2.528 (x12.53)  eps 0.014
+     iii-012-sum-others       rms 2.574 (x13.12)  eps 0.065
+     iii-024-sum-others       rms 2.574 (x13.12)  eps 0.256
+     iii-013-sum-others       rms 2.577 (x13.16)  eps 0.161
+     iii-023-sum-others       rms 2.665 (x14.37)  eps 0.183
+     iii-124-sum-others       rms 2.678 (x14.56)  eps 0.216
+     iii-023-const0           rms 2.712 (x15.06)  eps 0.241
+     iii-124-const0           rms 2.968 (x19.46)  eps 0.305
+     i-b                      rms 3.407 (x30.17)  eps 0.041
+     ii-Cd-sym                rms 3.543 (x34.58)  eps 0.010
+     ii-Bf-sym                rms 3.553 (x34.92)  eps 0.027
+     ii-Ce-sym                rms 3.553 (x34.92)  eps 0.027
+     ii-Cf-sym                rms 3.858 (x47.39)  eps 0.010
+   best rule iii-013-const0 rms 2.408; null (10,000 random log-uniform triples per kind, best over the same 17 rules): P(best <= observed) = 0.8994; null median best 1.722, 5th percentile 0.906
+   best of family (i): i-a rms 2.528
+   best of family (ii): ii-Cd-sym rms 3.543
+   best of family (iii): iii-013-const0 rms 2.408
+
+==== mass set: common scale M_Z (FROM MEMORY)
+-- S1 model-independent shape checks (stated before the fetch): spacing s1 = ln(m2/m1), s2 = ln(m3/m2) per kind
+   up      s1 = 6.189  s2 = 5.625  mean 5.907  curvature (s2-s1)/(s1+s2) = -0.048
+   down    s1 = 2.943  s2 = 3.962  mean 3.452  curvature (s2-s1)/(s1+s2) = +0.148
+   lepton  s1 = 5.352  s2 = 2.833  mean 4.093  curvature (s2-s1)/(s1+s2) = -0.308
+   mean spacing ratio up/down = 1.711 (about twice means 1.5 to 2.5); lepton/down = 1.186; lepton between down and up: True
+   log mass linear in generation within a kind (|curvature| < 0.2 for all three kinds)? False
+-- S3 whole-number scan, eps in [0.10, 0.60], six spacings: best eps = 0.564, rms distance to integers 0.190 (a random spacing gives about 0.29); next best (score, eps): [(0.1902028925576362, 0.564), (0.1930238076866594, 0.566), (0.1956868637393697, 0.502), (0.1969904083299831, 0.242)]; null (10,000 random log-uniform triples with the same per-kind range) P(score <= observed) = 0.7300
+-- S4 fits, mode perkind: rms residual (ln units; factor = exp) and best eps; all 17 live finite rules ranked
+     iii-012-const0           rms 0.622 (x1.86)  eps 0.040
+     iii-024-const0           rms 0.622 (x1.86)  eps 0.199
+     iii-013-const0           rms 0.825 (x2.28)  eps 0.124
+     iii-124-const0           rms 0.825 (x2.28)  eps 0.124
+     iii-023-const0           rms 1.041 (x2.83)  eps 0.128
+     i-a                      rms 1.853 (x6.38)  eps 0.010
+     i-c                      rms 1.853 (x6.38)  eps 0.010
+     iii-012-sum-others       rms 2.552 (x12.83)  eps 0.052
+     iii-024-sum-others       rms 2.552 (x12.83)  eps 0.228
+     iii-013-sum-others       rms 2.591 (x13.34)  eps 0.148
+     iii-124-sum-others       rms 2.591 (x13.34)  eps 0.148
+     iii-023-sum-others       rms 2.621 (x13.75)  eps 0.151
+     i-b                      rms 2.939 (x18.89)  eps 0.013
+     ii-Cd-sym                rms 3.114 (x22.51)  eps 0.010
+     ii-Bf-sym                rms 3.153 (x23.42)  eps 0.010
+     ii-Ce-sym                rms 3.153 (x23.42)  eps 0.010
+     ii-Cf-sym                rms 3.777 (x43.70)  eps 0.010
+   best rule iii-012-const0 rms 0.622; null (10,000 random log-uniform triples per kind, best over the same 17 rules): P(best <= observed) = 0.2928; null median best 0.778, 5th percentile 0.355
+   best of family (i): i-a rms 1.853
+   best of family (ii): ii-Cd-sym rms 3.114
+   best of family (iii): iii-012-const0 rms 0.622
+-- S4 fits, mode overall: rms residual (ln units; factor = exp) and best eps; all 17 live finite rules ranked
+     iii-013-const0           rms 2.361 (x10.61)  eps 0.188
+     iii-012-const0           rms 2.447 (x11.55)  eps 0.086
+     iii-024-const0           rms 2.447 (x11.55)  eps 0.293
+     i-a                      rms 2.550 (x12.81)  eps 0.013
+     i-c                      rms 2.550 (x12.81)  eps 0.013
+     iii-012-sum-others       rms 2.583 (x13.24)  eps 0.061
+     iii-024-sum-others       rms 2.583 (x13.24)  eps 0.247
+     iii-013-sum-others       rms 2.605 (x13.54)  eps 0.155
+     iii-023-const0           rms 2.637 (x13.97)  eps 0.223
+     iii-023-sum-others       rms 2.662 (x14.32)  eps 0.173
+     iii-124-sum-others       rms 2.737 (x15.45)  eps 0.213
+     iii-124-const0           rms 2.946 (x19.02)  eps 0.288
+     i-b                      rms 3.374 (x29.18)  eps 0.029
+     ii-Cd-sym                rms 3.578 (x35.79)  eps 0.010
+     ii-Bf-sym                rms 3.595 (x36.41)  eps 0.023
+     ii-Ce-sym                rms 3.595 (x36.41)  eps 0.023
+     ii-Cf-sym                rms 3.920 (x50.40)  eps 0.010
+   best rule iii-013-const0 rms 2.361; null (10,000 random log-uniform triples per kind, best over the same 17 rules): P(best <= observed) = 0.9095; null median best 1.687, 5th percentile 0.912
+   best of family (i): i-a rms 2.550
+   best of family (ii): ii-Cd-sym rms 3.578
+   best of family (iii): iii-013-const0 rms 2.361

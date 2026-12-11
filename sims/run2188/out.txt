@@ -1,0 +1,90 @@
+== 1. reproduced from run 2175 (CRY-1929)
+OK   1 B_same is never negative for like kinds, never positive for unlike
+OK   1 two nucleon roots d levels apart never share a frame when |d| >= 4 (so B_same = 0 there)
+   linked pair alternating up the levels, least B_same by A: {2: -6, 3: -12, 4: -18, 5: -24, 6: -30, 7: -36, 8: -42, 9: -48, 10: -54, 11: -60, 12: -66}
+OK   1 the chain reaches -6(A - 1) for A <= 6 (CRY-1929) | {2: -6, 3: -12, 4: -18, 5: -24, 6: -30, 7: -36, 8: -42, 9: -48, 10: -54, 11: -60, 12: -66}
+
+== 2. the unit: a closed four with its four members in one frame
+   internal B_same of the 30 closed fours (one frame): {-6: 12, -3: 4, 0: 14}
+   frames touched by a four over ticks 0..30: {6: 22, 5: 8} | over ticks 0..29 (30 states): {6: 22, 5: 8}
+   least internal value e_alpha = -6 | the free chain at A = 4: -18
+   two units, offset s = 0: bond values {12: 24, 15: 64, 18: 16, 21: 38, 24: 84, 27: 64, 30: 44, 33: 26, 36: 40, 39: 24, 48: 20, 60: 6} | least 12
+   two units, offset s = 1: bond values {-18: 20, -15: 80, -12: 108, -9: 176, -6: 100, -3: 164, 0: 88, 3: 96, 6: 24, 9: 28, 12: 12, 15: 4} | least -18
+   two units, offset s = 2: bond values {-18: 12, -15: 44, -12: 60, -9: 192, -6: 404, -3: 172, 0: 16} | least -18
+   two units, offset s = 3: bond values {-3: 180, 0: 720} | least -3
+   two units, offset s = 4: bond values {0: 900} | least 0
+   two units, offset s = 5: bond values {0: 900} | least 0
+   two units, offset s = 6: bond values {0: 900} | least 0
+   two units, offset s = 7: bond values {0: 900} | least 0
+   two units, offset s = 8: bond values {0: 900} | least 0
+OK   2 units 4 or more frames apart have bond exactly 0 (P1.1, P3.1)
+
+== 3. n units at bases 0, s, 2s, ...: least total B_same (internal + bonds), every choice of fours
+   s = 1: least total by n units (A = 4n): {1: -6, 2: -27, 3: -48, 4: -69, 5: -96, 6: -117, 7: -141, 8: -165, 9: -189, 10: -213, 11: -234, 12: -258, 13: -282, 14: -306, 15: -330, 16: -354}
+          increments: [-21, -21, -21, -27, -21, -24, -24, -24, -24, -21, -24, -24, -24, -24, -24] | per nucleon at n = 16: -5.5312 | free chain at A = 4n (-6(A-1)): [-18, -42, -66, -90]
+   s = 2: least total by n units (A = 4n): {1: -6, 2: -24, 3: -36, 4: -54, 5: -66, 6: -84, 7: -96, 8: -114, 9: -126, 10: -144, 11: -156, 12: -174, 13: -186, 14: -204, 15: -216, 16: -234}
+          increments: [-18, -12, -18, -12, -18, -12, -18, -12, -18, -12, -18, -12, -18, -12, -18] | per nucleon at n = 16: -3.6562 | free chain at A = 4n (-6(A-1)): [-18, -42, -66, -90]
+   s = 3: least total by n units (A = 4n): {1: -6, 2: -15, 3: -24, 4: -30, 5: -39, 6: -48, 7: -54, 8: -63, 9: -72, 10: -78, 11: -87, 12: -96, 13: -102, 14: -111, 15: -120, 16: -126}
+          increments: [-9, -9, -6, -9, -9, -6, -9, -9, -6, -9, -9, -6, -9, -9, -6] | per nucleon at n = 16: -1.9688 | free chain at A = 4n (-6(A-1)): [-18, -42, -66, -90]
+   s = 4: least total by n units (A = 4n): {1: -6, 2: -12, 3: -18, 4: -24, 5: -30, 6: -36, 7: -42, 8: -48, 9: -54, 10: -60, 11: -66, 12: -72, 13: -78, 14: -84, 15: -90, 16: -96}
+          increments: [-6, -6, -6, -6, -6, -6, -6, -6, -6, -6, -6, -6, -6, -6, -6] | per nucleon at n = 16: -1.5 | free chain at A = 4n (-6(A-1)): [-18, -42, -66, -90]
+   excess over the units (least total - n e_alpha) for n = 2..7: {1: [-15, -30, -45, -66, -81, -99], 2: [-12, -18, -30, -36, -48, -54], 3: [-3, -6, -6, -9, -12, -12], 4: [0, 0, 0, 0, 0, 0]}
+   (guide, not compared quantitatively: measured excess of Be-8, C-12, O-16, Ne-20, Mg-24, Si-28 over their alphas, MeV: {2: -0.092, 3: 7.275, 4: 14.437, 5: 19.17, 6: 24.2, 7: 32.0} )
+OK   3 the stacked units bind less than the free chain at A = 8 (s = 1 is the tightest spacing) | (-27, -42)
+
+== 4. a unit plus one nucleon; two units
+   least B_same between a unit (level 0) and one more nucleon at level d: {-6: 0, -5: 0, -4: 0, -3: -3, -2: -9, -1: -9, 0: -6, 1: -9, 2: -9, 3: -3, 4: 0, 5: 0, 6: 0}
+OK   4 A = 5: a unit plus a nucleon in its window binds (P1.5: bound, fails the measured A = 5 gap) | -9
+OK   4 A = 5: with the nucleon in its own window (|d| >= 4) it is exactly at threshold
+   Be-8 as two units at offset 0: least excess 12
+   Be-8 as two units at offset 1: least excess -18
+   Be-8 as two units at offset 2: least excess -18
+   Be-8 as two units at offset 3: least excess -3
+   Be-8 as two units at offset 4: least excess 0
+
+== 5. capacity of k frames (levels 0..k-1), k = 1..16
+   most disjoint closed fours on one level (brute force): 4
+OK   5 integer programme agrees at k = 1
+   frames a nucleon touches over ticks 0..29: p [4, 4, 4, 4, 5, 5, 5, 5, 5, 5] | n [4, 4, 4, 4, 4, 4, 5, 5, 5, 5]
+   frames a nucleon touches over ticks 0..30: p [4, 4, 4, 4, 5, 5, 5, 5, 5, 5] | n [4, 4, 4, 4, 5, 5, 5, 5, 5, 5]
+   k | R0 distinct | R1 fours in one frame | R2 fours across frames | R3 footprint 0..29 (p) | R3 footprint 0..30 (p) | R4 fours+footprint 0..29, 0..30
+   1 |   20 |   16 |   16 |    0 (  0) |    0 (  0) |    0    0
+   2 |   40 |   32 |   40 |    0 (  0) |    0 (  0) |    0    0
+   3 |   60 |   48 |   60 |    0 (  0) |    0 (  0) |    0    0
+   4 |   80 |   64 |   80 |   10 (  4) |    8 (  4) |    8    0
+   5 |  100 |   80 |  100 |   30 ( 14) |   28 ( 14) |   28   24
+   6 |  120 |   96 |  120 |   50 ( 24) |   48 ( 24) |   48   44
+   7 |  140 |  112 |  140 |   70 ( 34) |   68 ( 34) |   68   64
+   8 |  160 |  128 |  160 |   90 ( 44) |   88 ( 44) |   88   84
+   9 |  180 |  144 |  180 |  110 ( 54) |  108 ( 54) |  108  104
+  10 |  200 |  160 |  200 |  130 ( 64) |  128 ( 64) |  128  124
+  11 |  220 |  176 |  220 |  150 ( 74) |  148 ( 74) |  148  144
+  12 |  240 |  192 |  240 |  170 ( 84) |  168 ( 84) |  168  164
+  13 |  260 |  208 |  260 |  190 ( 94) |  188 ( 94) |  188  184
+  14 |  280 |  224 |  280 |  210 (104) |  208 (104) |  208  204
+  15 |  300 |  240 |  300 |  230 (114) |  228 (114) |  228  224
+  16 |  320 |  256 |  320 |  250 (124) |  248 (124) |  248  244
+   R0     a kind (half): [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160] | jumps: [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20] | magic numbers met: [20, 50]
+   R1     a kind (half): [8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128] | jumps: [16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16] | magic numbers met: [8]
+   R2     a kind (half): [8, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160] | jumps: [24, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20] | magic numbers met: [8, 20, 50]
+   R3     a kind (half): [0, 0, 0, 4, 14, 24, 34, 44, 54, 64, 74, 84, 94, 104, 114, 124] | jumps: [0, 0, 8, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20] | magic numbers met: []
+   R3_29  a kind (half): [0, 0, 0, 5, 15, 25, 35, 45, 55, 65, 75, 85, 95, 105, 115, 125] | jumps: [0, 0, 10, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20] | magic numbers met: []
+   R4     a kind (half): [0, 0, 0, 0, 12, 22, 32, 42, 52, 62, 72, 82, 92, 102, 112, 122] | jumps: [0, 0, 0, 24, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20] | magic numbers met: [82]
+   R4_29  a kind (half): [0, 0, 0, 4, 14, 24, 34, 44, 54, 64, 74, 84, 94, 104, 114, 124] | jumps: [0, 0, 8, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20] | magic numbers met: []
+   R3p    protons alone: [0, 0, 0, 4, 14, 24, 34, 44, 54, 64, 74, 84, 94, 104, 114, 124] | magic met: []
+   R3p_29 protons alone: [0, 0, 0, 4, 14, 24, 34, 44, 54, 64, 74, 84, 94, 104, 114, 124] | magic met: []
+FAIL 5 no capacity rule meets 28, 82 or 126 a kind (P2) | {'R0': [20, 50], 'R1': [8], 'R2': [8, 20, 50], 'R3': [], 'R3_29': [], 'R4': [82], 'R4_29': []}
+
+== 6. the 8-frame window as the unit (a place returns to itself in 8 frames, CRY-774)
+   capacity of one 8-frame window: {'R0': 160, 'R1': 128, 'R2': 160, 'R3': 88, 'R3p': 44, 'R3_29': 90, 'R3p_29': 44, 'R4': 84, 'R4_29': 88}
+OK   6 units 8 frames apart: bond 0 (same as s >= 4)
+   (a full 8-frame window holds R1 = 128 nucleons in one-frame fours, R2 = 160 across frames; a kind 64, 80)
+
+== 7. n units placed freely up the stack (one unit a level at most; each a closed four in one frame): least total B_same
+   least total by n units: {1: -6, 2: -27, 3: -48, 4: -69, 5: -96, 6: -117, 7: -141, 8: -165, 9: -189, 10: -213, 11: -234, 12: -258}
+   increments: [-21, -21, -21, -27, -21, -24, -24, -24, -24, -21, -24]
+   fewest frames (levels from the first unit's window start, counted as levels scanned) at which it is reached: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12}
+   against uniform spacing s = 1, 2: [-6, -27, -48, -69, -96, -117, -141, -165, -189, -213, -234, -258] [-6, -24, -36, -54, -66, -84, -96, -114, -126, -144, -156, -174]
+OK   7 free placement reaches no lower than the uniform s = 1 chain (the body packs one unit a frame) | [(-6, -6), (-27, -27), (-48, -48), (-69, -69), (-96, -96), (-117, -117), (-141, -141), (-165, -165), (-189, -189), (-213, -213), (-234, -234), (-258, -258)]
+
+FAILS: ['5 no capacity rule meets 28, 82 or 126 a kind (P2)']

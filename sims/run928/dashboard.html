@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run 928 live</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#6b6a66;--line:#e2dfd8;--ok:#2f7d4f;--bad:#b3402e;--acc:#2f5d8a;
+--s1:#2f5d8a;--s2:#b3402e;--s3:#2f7d4f;--s4:#8a5a2f;--s5:#6a3d8a;--s6:#2f8a85}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mut:#9a9893;--line:#33322f;--ok:#6cc08d;--bad:#e2806e;--acc:#7fb0e0;
+--s1:#7fb0e0;--s2:#e2806e;--s3:#6cc08d;--s4:#d6a46c;--s5:#b48fe0;--s6:#6cd0c8}}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,system-ui,sans-serif;margin:0;padding:16px;max-width:1240px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 6px}.mut{color:var(--mut)}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:12.5px}
+td,th{padding:3px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--mut);font-weight:500}
+td:first-child,th:first-child{text-align:left}.wrap{overflow-x:auto}
+.bar{height:6px;background:var(--line);border-radius:3px;width:140px;display:inline-block;vertical-align:middle}
+.bar i{display:block;height:6px;background:var(--acc);border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+svg text{fill:var(--mut);font-size:11px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+</style></head><body>
+<h1>Run 928: same coins, roof and floor?</h1>
+<div class="mut">E8 / so(8) / so(16) Euler tops (roof) vs the Critters box, read through NAND walls. <span id="upd"></span></div>
+<h2>Milestones</h2><ul id="ms"></ul>
+<div id="res"></div>
+<h2>Jobs</h2><div class="wrap"><table id="jobs"></table></div>
+<script>
+const COL=["var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)","var(--s6)"];
+function logplot(series,opt){
+  // series: [{name,pts:[[x,y]...],col,dash,floor}] ; log x, log y of |y|
+  const W=560,H=340,x0=58,y0=14,x1=W-14,y1=H-36;
+  const xs=series.flatMap(s=>s.pts.map(p=>p[0])).filter(v=>v>0);
+  const ys=series.flatMap(s=>s.pts.map(p=>p[1])).filter(v=>v>0);
+  if(!xs.length) return "";
+  const lx0=Math.floor(Math.log10(Math.min(...xs))),lx1=Math.ceil(Math.log10(Math.max(...xs)));
+  const ly1=Math.ceil(Math.log10(Math.max(...ys))),ly0=Math.max(opt.ymin??-7,Math.floor(Math.log10(Math.min(...ys))));
+  const X=v=>x0+(Math.log10(v)-lx0)/(lx1-lx0)*(x1-x0),Y=v=>y1-(Math.log10(Math.max(v,10**ly0))-ly0)/(ly1-ly0)*(y1-y0);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">`;
+  for(let p=ly0;p<=ly1;p++) s+=`<line x1="${x0}" x2="${x1}" y1="${Y(10**p)}" y2="${Y(10**p)}" stroke="var(--line)"/><text x="${x0-5}" y="${Y(10**p)+4}" text-anchor="end">1e${p}</text>`;
+  for(let p=lx0;p<=lx1;p++) s+=`<text x="${X(10**p)}" y="${y1+15}" text-anchor="middle">${10**p>=1?10**p:"1e"+p}</text>`;
+  s+=`<text x="${(x0+x1)/2}" y="${H-3}" text-anchor="middle">${opt.xlab}</text>`;
+  series.forEach((sr,i)=>{
+    const c=sr.col||COL[i%COL.length];
+    const pts=sr.pts.filter(p=>p[0]>0&&p[1]>0);
+    s+=`<polyline fill="none" stroke="${c}" stroke-width="1.7" ${sr.dash?'stroke-dasharray="5 3"':''} points="${pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")}"/>`;
+    pts.forEach(p=>{ if(p[2]===-1) s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="2.6" fill="none" stroke="${c}"/>`; else s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="2" fill="${c}"/>`;});
+    if(sr.floor>0) s+=`<line x1="${x0}" x2="${x1}" y1="${Y(sr.floor)}" y2="${Y(sr.floor)}" stroke="${c}" stroke-dasharray="3 4" opacity="0.7"/>`;
+    s+=`<text x="${x1-4}" y="${y0+12+13*i}" text-anchor="end" style="fill:${c}">${sr.name}</text>`;
+  });
+  return s+"</svg>";
+}
+function epsSeries(R,key,name,i){
+  // pts: [t, 2|c|, sign]; open circles = negative c
+  return {name, col:COL[i%COL.length], floor: R.floor_pred!=null? 2*Math.abs(R.floor_pred):0,
+    pts:R.lags.map((t,j)=>[t,2*Math.abs(R.c[j]),Math.sign(R.c[j])])};
+}
+function fmt(x,d=2){return x==null||isNaN(x)?"–":Number(x).toExponential(d)}
+function results(S){
+  let h="";
+  if(S.roof){
+    const rs=[];let i=0;
+    const PICK=[["e8","sign generic"],["e8","share"],["so16","sign generic"],["so16","share"],["so8","sign generic"],["so8","share"]];
+    for(const [alg,rd] of PICK){const R=(S.roof[alg]||{})[rd]; if(R) rs.push(epsSeries(R,0,`${alg} ${rd}`,i++));}
+    const bs=[];i=0;
+    if(S.box) for(const [L,R] of Object.entries(S.box)) bs.push(epsSeries(R,0,`box L=${L}`,i++));
+    h+=`<h2>ε(t) = 2|c(t)|; filled = c &gt; 0, open = c &lt; 0; dotted = predicted floor</h2><div class="grid"><div>${logplot(rs,{xlab:"roof lag t (time units)",ymin:-6})}</div><div>${logplot(bs,{xlab:"box lag k (steps)",ymin:-6})}</div></div>`;
+  }
+  if(S.shape){
+    const ss=S.shape.map((o,i)=>({name:o.name,col:COL[i%COL.length],dash:o.kind==="box",pts:o.x.map((x,j)=>[x,o.y[j]])}));
+    h+=`<h2>Shape: (ε − floor)/(peak − floor) against t / t½ (solid = roof, dashed = box)</h2>${logplot(ss,{xlab:"t / t½",ymin:-4})}`;
+  }
+  if(S.table){
+    h+=`<h2>Coins side by side</h2><div class="wrap"><table><tr>${S.table.cols.map(c=>`<th>${c}</th>`).join("")}</tr>${S.table.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+    if(S.table.note) h+=`<p class="mut">${S.table.note}</p>`;
+  }
+  if(S.verdict) h+=`<h2>Verdict</h2><ul>${S.verdict.map(v=>`<li>${v}</li>`).join("")}</ul>`;
+  return h;
+}
+async function load(){
+  const d=await (await fetch("results/live.json?"+Date.now())).json();
+  document.getElementById("upd").textContent=`· ${d.phase} · updated ${d.updated}`;
+  document.getElementById("ms").innerHTML=(d.milestones||[]).map(m=>`<li><span class="mut">${m.t}</span> ${m.text}</li>`).join("");
+  document.getElementById("res").innerHTML=d.summary?results(d.summary):"";
+  const J=d.jobs||[];
+  const done=J.filter(j=>j.status==="done").length;
+  document.getElementById("jobs").innerHTML=`<tr><th>job (${done}/${J.length} done)</th><th>progress</th><th>status</th><th>elapsed s</th><th>eta s</th></tr>`+
+    J.map(j=>`<tr><td>${j.id}</td><td><span class="bar"><i style="width:${Math.round(100*(j.done||0)/(j.total||1))}%"></i></span></td><td>${j.status}${j.phase?" · "+j.phase:""}</td><td>${j.elapsed!=null?j.elapsed.toFixed(0):""}</td><td>${j.eta!=null&&j.status!=="done"?j.eta.toFixed(0):""}</td></tr>`).join("");
+}
+load(); setInterval(load,4000);
+</script>
+</body></html>

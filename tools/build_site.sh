@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+# Build the web site into site/, exactly as GitHub Pages serves it. site/ is generated and not tracked.
+#
+#   tools/build_site.sh              run the generators, then assemble site/
+#   tools/build_site.sh --assemble   only copy the assets into an existing site/ (the generators already ran)
+#
+# The generators write their pages into site/ themselves:
+#   scripts/spine_index.py   docs/SPINE-INDEX.md (tracked, not a page; rebuilt so the indexes match the site)
+#   scripts/registry.py map  docs/MAP.md, docs/MAP-old.md, docs/ESTABLISHED.md; site/crystal.html,
+#                            site/crystal-old.html, site/one-map.html
+#   scripts/webbook.py       site/note.html, letter.html, article.html, article-illustrated.html (the article with the
+#                            holodeck's scenes beside it, beats in holodeck/article_beats.json; only with a holodeck/), book.html, questions.html
+#                            (needs pandoc)
+#   holodeck/build_index.py  holodeck/index.html, the holodeck's front page (only with a holodeck/; private until v0.2)
+#   tools/claim_pages.py     site/claims/<ID>.html, one page a record
+# This script then copies what the pages link to: the figures, the holodeck if present, the README,
+# the PDFs if they were built (CI's job papers puts them in paper/), and index.html (a copy of note.html).
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+if [ -z "${PYTHON:-}" ] && [ -x .venv/bin/python ]; then PYTHON=.venv/bin/python; fi
+PYTHON="${PYTHON:-python3}"
+SITE=site
+
+ASSEMBLE_ONLY=0
+for arg in "$@"; do
+  case "$arg" in
+    --assemble) ASSEMBLE_ONLY=1 ;;
+    *) echo "usage: tools/build_site.sh [--assemble]" >&2; exit 2 ;;
+  esac
+done
+
+if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
+  rm -rf "$SITE"
+  mkdir -p "$SITE"
+  echo "== the generators"
+  "$PYTHON" scripts/spine_index.py
+  "$PYTHON" scripts/registry.py map
+  if command -v pandoc >/dev/null 2>&1; then
+    "$PYTHON" scripts/webbook.py
+  else
+    echo "WARNING: pandoc not found: the web papers (note.html, letter.html, ...) are not built" >&2
+  fi
+  "$PYTHON" tools/claim_pages.py
+  [ -d holodeck ] && "$PYTHON" holodeck/build_index.py   # the holodeck, when it is in the tree (private until v0.2)
+fi
+
+echo "== the assets"
+mkdir -p "$SITE/paper/figures" "$SITE/sims/run1893"
+cp -f README.md "$SITE/"
+cp -f paper/figures/*.svg "$SITE/paper/figures/"
+if [ -d holodeck ]; then   # the holodeck, when it is in the tree (private until v0.2)
+  mkdir -p "$SITE/holodeck/scenes"
+  cp -f holodeck/index.html "$SITE/holodeck/"
+  for d in holodeck/lib registry/data; do
+    [ -d "$d" ] && cp -R "$d" "$SITE/holodeck/"
+  done
+  for d in holodeck/scenes/*/; do
+    name=$(basename "$d")
+    [ "$name" = "_template" ] && continue
+    rm -rf "$SITE/holodeck/scenes/$name"
+    cp -R "$d" "$SITE/holodeck/scenes/$name"
+  done
+fi
+cp -f sims/run1893/two_stars.html "$SITE/sims/run1893/two_stars.html"
+cp -f sims/run1893/two_stars.html "$SITE/two_stars.html"
+
+# The PDFs, if built: tectonic's paper/<level>.pdf (the pages link these), and the download names and their
+# listing (paper/Exceptional-Universe-*.pdf, paper/index.html), which CI's job papers makes.
+shopt -s nullglob
+pdfs=(paper/note.pdf paper/letter.pdf paper/article.pdf paper/book.pdf paper/questions.pdf)
+for f in "${pdfs[@]}"; do [ -f "$f" ] && cp -f "$f" "$SITE/paper/"; done
+named=(paper/Exceptional-Universe-*.pdf)
+if [ "${#named[@]}" -gt 0 ]; then
+  cp -f "${named[@]}" "$SITE/paper/"
+  [ -f paper/index.html ] && cp -f paper/index.html "$SITE/paper/"
+fi
+shopt -u nullglob
+
+if [ -f "$SITE/note.html" ]; then
+  cp -f "$SITE/note.html" "$SITE/index.html"
+else
+  echo "WARNING: no site/note.html, so no site/index.html" >&2
+fi
+
+echo "site/ built: $(find "$SITE" -type f | wc -l | tr -d ' ') files"

@@ -1,0 +1,748 @@
+
+====== 1. every root as a moving body: tanh^2 = |s|^2/((3/4)T^2) (time-like only)
+roots with |s|^2 = 5: 128 ; other |s|^2 values: [(Fraction(0, 1), 40), (Fraction(4, 1), 20), (Fraction(8, 1), 40), (Fraction(12, 1), 8), (Fraction(16, 1), 4)]
+time-like roots grouped by (|T|, |s|^2, tanh^2): count   cosh^2 = 1/(1-tanh^2)   v/c = sqrt(tanh^2)   Doppler e^(2eta) = (1+t)/(1-t)   eta = atanh(t)
+  |T|= 4 |s|^2=0 tanh^2=0 n=8  cosh^2=1  v/c=0  Doppler=1  eta=0.0/2 -> 0.0
+  |T|= 4 |s|^2=4 tanh^2=1/3 n=4  cosh^2=3/2  v/c=sqrt(3)/3  Doppler=(sqrt(3) + 3)**2/6  eta=1.31695789692/2 -> 0.658478948462
+  |T|= 4 |s|^2=8 tanh^2=2/3 n=8  cosh^2=3  v/c=sqrt(6)/3  Doppler=(sqrt(6) + 3)**2/3  eta=2.29243166956/2 -> 1.14621583478
+  |T|= 6 |s|^2=5 tanh^2=5/27 n=32  cosh^2=27/22  v/c=sqrt(15)/9  Doppler=(sqrt(15) + 9)**2/66  eta=0.920606859928/2 -> 0.460303429964
+  |T|= 8 |s|^2=0 tanh^2=0 n=12  cosh^2=1  v/c=0  Doppler=1  eta=0.0/2 -> 0.0
+  |T|= 8 |s|^2=4 tanh^2=1/12 n=8  cosh^2=12/11  v/c=sqrt(3)/6  Doppler=(sqrt(3) + 6)**2/33  eta=0.594240703337/2 -> 0.297120351668
+  |T|= 8 |s|^2=8 tanh^2=1/6 n=16  cosh^2=6/5  v/c=sqrt(6)/6  Doppler=(sqrt(6) + 6)**2/30  eta=0.867014726491/2 -> 0.433507363245
+  |T|=10 |s|^2=5 tanh^2=1/15 n=32  cosh^2=15/14  v/c=sqrt(15)/15  Doppler=(sqrt(15) + 15)**2/210  eta=0.528355362966/2 -> 0.264177681483
+  |T|=12 |s|^2=0 tanh^2=0 n=6  cosh^2=1  v/c=0  Doppler=1  eta=0.0/2 -> 0.0
+  |T|=14 |s|^2=5 tanh^2=5/147 n=16  cosh^2=147/142  v/c=sqrt(15)/21  Doppler=(sqrt(15) + 21)**2/426  eta=0.373125070228/2 -> 0.186562535114
+  |T|=16 |s|^2=0 tanh^2=0 n=6  cosh^2=1  v/c=0  Doppler=1  eta=0.0/2 -> 0.0
+  |T|=16 |s|^2=4 tanh^2=1/48 n=4  cosh^2=48/47  v/c=sqrt(3)/12  Doppler=(sqrt(3) + 12)**2/141  eta=0.290705260678/2 -> 0.145352630339
+  |T|=16 |s|^2=8 tanh^2=1/24 n=8  cosh^2=24/23  v/c=sqrt(6)/12  Doppler=(sqrt(6) + 12)**2/138  eta=0.414064518876/2 -> 0.207032259438
+  |T|=18 |s|^2=5 tanh^2=5/243 n=16  cosh^2=243/238  v/c=sqrt(15)/27  Doppler=(sqrt(15) + 27)**2/714  eta=0.288879989846/2 -> 0.144439994923
+  |T|=20 |s|^2=0 tanh^2=0 n=2  cosh^2=1  v/c=0  Doppler=1  eta=0.0/2 -> 0.0
+  |T|=24 |s|^2=0 tanh^2=0 n=4  cosh^2=1  v/c=0  Doppler=1  eta=0.0/2 -> 0.0
+space-like/null roots by (T, |s|^2, m^2): [((-2, Fraction(5, 1), -2), 16), ((0, Fraction(0, 1), 0), 2), ((0, Fraction(4, 1), -4), 4), ((0, Fraction(8, 1), -8), 8), ((0, Fraction(12, 1), -12), 8), ((0, Fraction(16, 1), -16), 4), ((2, Fraction(5, 1), -2), 16)]
+T=2 matter step: tanh^2 = 5/3 > 1: space-like
+speeds asked for, tanh^2 values: {'sqrt3/2': '3/4', '1/2': '1/4', '1/3': '1/9', '3/5': '9/25'}
+  roots with tanh^2 exactly in that set: {'sqrt3/2': 0, '1/2': 0, '1/3': 0, '3/5': 0}
+  all distinct tanh^2 among 240 roots: ['0', '1/12', '1/15', '1/24', '1/3', '1/48', '1/6', '2/3', '5/147', '5/243', '5/27', '5/3']
+  rational velocity (tanh^2 a rational square) among time-like roots: ['0']
+  by tick-label kind (matter, time-like):
+     L [(4, '2/3'), (6, '5/27'), (8, '1/12'), (10, '1/15'), (12, '0'), (14, '5/147'), (16, '1/48'), (18, '5/243')]
+     Lbar [(4, '2/3'), (6, '5/27'), (8, '1/12'), (10, '1/15'), (12, '0'), (14, '5/147'), (16, '1/48'), (18, '5/243')]
+     Q [(2, '5/3'), (4, '0'), (4, '2/3'), (6, '5/27'), (8, '1/12'), (10, '1/15')]
+     Qbar [(2, '5/3'), (4, '0'), (4, '2/3'), (6, '5/27'), (8, '1/12'), (10, '1/15')]
+     W [(4, '1/3')]
+     X [(14, '5/147'), (16, '1/48'), (18, '5/243'), (20, '0')]
+     d^c [(2, '5/3'), (4, '1/3'), (6, '5/27'), (8, '0'), (8, '1/6'), (10, '1/15'), (14, '5/147'), (16, '1/24')]
+     dbar [(2, '5/3'), (4, '1/3'), (6, '5/27'), (8, '0'), (8, '1/6'), (10, '1/15'), (14, '5/147'), (16, '1/24')]
+     e^c [(16, '1/24'), (18, '5/243'), (24, '0')]
+     ebar [(16, '1/24'), (18, '5/243'), (24, '0')]
+     gluon [(2, '5/3')]
+     nu^c/singlet [(2, '5/3'), (6, '5/27'), (8, '1/6')]
+     u^c [(8, '1/6'), (10, '1/15'), (14, '5/147'), (16, '0'), (16, '1/24'), (18, '5/243')]
+     ubar(u) [(8, '1/6'), (10, '1/15'), (14, '5/147'), (16, '0'), (16, '1/24'), (18, '5/243')]
+  older labels (kind, generation):
+     ('-d', -1) [(2, '5/3'), (6, '5/27'), (10, '1/15')]
+     ('-d', -2) [(2, '5/3'), (6, '5/27'), (10, '1/15')]
+     ('-d', -3) [(2, '5/3'), (6, '5/27'), (10, '1/15')]
+     ('-d', -4) [(2, '5/3'), (6, '5/27'), (10, '1/15')]
+     ('-d^c', -1) [(2, '5/3'), (6, '5/27'), (10, '1/15')]
+     ('-d^c', -2) [(2, '5/3'), (6, '5/27'), (10, '1/15')]
+     ('-d^c', -3) [(2, '5/3'), (6, '5/27'), (10, '1/15')]
+     ('-d^c', -4) [(2, '5/3'), (6, '5/27'), (10, '1/15')]
+     ('-e', -1) [(18, '5/243')]
+     ('-e', -2) [(18, '5/243')]
+     ('-e', -3) [(18, '5/243')]
+     ('-e', -4) [(18, '5/243')]
+     ('-e^c', -1) [(14, '5/147')]
+     ('-e^c', -2) [(14, '5/147')]
+     ('-e^c', -3) [(14, '5/147')]
+     ('-e^c', -4) [(14, '5/147')]
+     ('-nu', -1) [(6, '5/27')]
+     ('-nu', -2) [(6, '5/27')]
+     ('-nu', -3) [(6, '5/27')]
+     ('-nu', -4) [(6, '5/27')]
+     ('-nu^c', -1) [(10, '1/15')]
+     ('-nu^c', -2) [(10, '1/15')]
+     ('-nu^c', -3) [(10, '1/15')]
+     ('-nu^c', -4) [(10, '1/15')]
+     ('-u', -1) [(2, '5/3'), (10, '1/15'), (18, '5/243')]
+     ('-u', -2) [(2, '5/3'), (10, '1/15'), (18, '5/243')]
+     ('-u', -3) [(2, '5/3'), (10, '1/15'), (18, '5/243')]
+     ('-u', -4) [(2, '5/3'), (10, '1/15'), (18, '5/243')]
+     ('-u^c', -1) [(2, '5/3'), (6, '5/27'), (14, '5/147')]
+     ('-u^c', -2) [(2, '5/3'), (6, '5/27'), (14, '5/147')]
+     ('-u^c', -3) [(2, '5/3'), (6, '5/27'), (14, '5/147')]
+     ('-u^c', -4) [(2, '5/3'), (6, '5/27'), (14, '5/147')]
+     ('Higgs_10_6', None) [(4, '1/3'), (4, '2/3'), (8, '1/12'), (8, '1/6')]
+     ('W_boson', None) [(12, '0')]
+     ('d', 1) [(2, '5/3'), (6, '5/27'), (10, '1/15')]
+     ('d', 2) [(2, '5/3'), (6, '5/27'), (10, '1/15')]
+     ('d', 3) [(2, '5/3'), (6, '5/27'), (10, '1/15')]
+     ('d', 4) [(2, '5/3'), (6, '5/27'), (10, '1/15')]
+     ('d^c', 1) [(2, '5/3'), (6, '5/27'), (10, '1/15')]
+     ('d^c', 2) [(2, '5/3'), (6, '5/27'), (10, '1/15')]
+     ('d^c', 3) [(2, '5/3'), (6, '5/27'), (10, '1/15')]
+     ('d^c', 4) [(2, '5/3'), (6, '5/27'), (10, '1/15')]
+     ('e', 1) [(18, '5/243')]
+     ('e', 2) [(18, '5/243')]
+     ('e', 3) [(18, '5/243')]
+     ('e', 4) [(18, '5/243')]
+     ('e^c', 1) [(14, '5/147')]
+     ('e^c', 2) [(14, '5/147')]
+     ('e^c', 3) [(14, '5/147')]
+     ('e^c', 4) [(14, '5/147')]
+     ('gluon', None) [(8, '0'), (16, '0')]
+     ('leptoquark_3_2', None) [(4, '0'), (8, '0'), (12, '0'), (16, '0'), (24, '0')]
+     ('nu', 1) [(6, '5/27')]
+     ('nu', 2) [(6, '5/27')]
+     ('nu', 3) [(6, '5/27')]
+     ('nu', 4) [(6, '5/27')]
+     ('nu^c', 1) [(10, '1/15')]
+     ('nu^c', 2) [(10, '1/15')]
+     ('nu^c', 3) [(10, '1/15')]
+     ('nu^c', 4) [(10, '1/15')]
+     ('other_triplet_or_10_6', None) [(4, '0'), (8, '0'), (8, '1/12'), (8, '1/6'), (12, '0'), (16, '0'), (16, '1/24'), (16, '1/48'), (20, '0'), (24, '0')]
+     ('u', 1) [(2, '5/3'), (10, '1/15'), (18, '5/243')]
+     ('u', 2) [(2, '5/3'), (10, '1/15'), (18, '5/243')]
+     ('u', 3) [(2, '5/3'), (10, '1/15'), (18, '5/243')]
+     ('u', 4) [(2, '5/3'), (10, '1/15'), (18, '5/243')]
+     ('u^c', 1) [(2, '5/3'), (6, '5/27'), (14, '5/147')]
+     ('u^c', 2) [(2, '5/3'), (6, '5/27'), (14, '5/147')]
+     ('u^c', 3) [(2, '5/3'), (6, '5/27'), (14, '5/147')]
+     ('u^c', 4) [(2, '5/3'), (6, '5/27'), (14, '5/147')]
+
+====== 2. the mass triangle: tick labels. triples {'lepton': 30, 'down': 90, 'up': 60}
+law of cosines (m_h^2 = m_a^2 + m_b^2 - 2<v_a,v_b> and cyclic) and equal areas of the three side pairs, (ok1, ok2): {(True, True): 180}
+
+(term, types of a,b,h): number of triples
+   ('down', ('S', 'S', 'S')) 8
+   ('down', ('S', 'T', 'T')) 40
+   ('down', ('T', 'S', 'T')) 16
+   ('down', ('T', 'T', 'S')) 1
+   ('down', ('T', 'T', 'T')) 25
+   ('lepton', ('T', 'T', 'S')) 3
+   ('lepton', ('T', 'T', 'T')) 27
+   ('up', ('S', 'T', 'T')) 20
+   ('up', ('T', 'T', 'S')) 6
+   ('up', ('T', 'T', 'T')) 34
+
+all-time-like triples: is the largest relative rapidity the sum of the other two (the three frames lie in one 1+1 plane)?
+   lepton {True: 27}
+   down {True: 25}
+   up {True: 34}
+
+is the plane of the three frames of signature (1,1)? (area^2 = -G/4 > 0, Lorentzian plane) by term and types:
+   ('down', ('S', 'S', 'S')) G = m2a m2b - <a,b>^2 signs: Counter({1: 4, -1: 4})  distinct area^2 = -G/4: 3
+   ('down', ('S', 'T', 'T')) G = m2a m2b - <a,b>^2 signs: Counter({-1: 40})  distinct area^2 = -G/4: 11
+   ('down', ('T', 'S', 'T')) G = m2a m2b - <a,b>^2 signs: Counter({-1: 16})  distinct area^2 = -G/4: 4
+   ('down', ('T', 'T', 'S')) G = m2a m2b - <a,b>^2 signs: Counter({-1: 1})  distinct area^2 = -G/4: 1
+   ('down', ('T', 'T', 'T')) G = m2a m2b - <a,b>^2 signs: Counter({-1: 23, 0: 2})  distinct area^2 = -G/4: 8
+   ('lepton', ('T', 'T', 'S')) G = m2a m2b - <a,b>^2 signs: Counter({-1: 3})  distinct area^2 = -G/4: 2
+   ('lepton', ('T', 'T', 'T')) G = m2a m2b - <a,b>^2 signs: Counter({-1: 25, 0: 2})  distinct area^2 = -G/4: 8
+   ('up', ('S', 'T', 'T')) G = m2a m2b - <a,b>^2 signs: Counter({-1: 20})  distinct area^2 = -G/4: 7
+   ('up', ('T', 'T', 'S')) G = m2a m2b - <a,b>^2 signs: Counter({-1: 6})  distinct area^2 = -G/4: 2
+   ('up', ('T', 'T', 'T')) G = m2a m2b - <a,b>^2 signs: Counter({-1: 32, 0: 2})  distinct area^2 = -G/4: 10
+
+table: term | place triple (a,b,h pairs) | (T,m2) of a,b,h | cosh/sinh of (a,b),(a,h),(b,h) exact | rapidities | area^2 = -G/4 [one representative; colour/weak states with the same values merged]
+  down   a 1 b23 h4X n= 1 | (T,m2) ((0, -12), (-14, 142), (14, 142)) | TS sinh=-sqrt(426)/142 ; TS sinh=-sqrt(426)/142 ; TT cosh=74/71(opposed) | eta 0.144843482845,0.144843482845,0.289686965689 | A2=435
+  down   a 1 b23 h4X n= 1 | (T,m2) ((0, -4), (-14, 142), (14, 142)) | TS sinh=-sqrt(142)/142 ; TS sinh=-sqrt(142)/142 ; TT cosh=72/71(opposed) | eta 0.0838199511964,0.0838199511964,0.167639902393 | A2=143
+  down   a 1 b23 h4X n= 1 | (T,m2) ((2, -2), (-16, 184), (14, 142)) | TS sinh=5*sqrt(23)/23 ; TS sinh=-11*sqrt(71)/71 ; TT cosh=41*sqrt(1633)/1633(opposed) | eta 0.911158507438,1.08177558605,0.170617078612 | A2=192
+  down   a 1 b24 h3X n= 1 | (T,m2) ((0, -12), (-8, 40), (8, 44)) | TS sinh=-sqrt(30)/15 ; TS sinh=-sqrt(33)/33 ; TT cosh=6*sqrt(110)/55(opposed) | eta 0.357485382005,0.173210252808,0.530695634814 | A2=136
+  down   a 1 b24 h3X n= 1 | (T,m2) ((0, -4), (-8, 48), (8, 44)) | TS sinh=0 ; TS sinh=-sqrt(11)/11 ; TT cosh=2*sqrt(33)/11(opposed) | eta 0.0,0.297120351668,0.297120351668 | A2=48
+  down   a 1 b24 h3X n= 1 | (T,m2) ((2, -2), (-10, 70), (8, 44)) | TS sinh=6*sqrt(35)/35 ; TS sinh=-7*sqrt(22)/22 ; TT cosh=29*sqrt(770)/770(opposed) | eta 0.891368485452,1.19054287992,0.299174394472 | A2=71
+  down   a 1 b2X h34 n= 1 | (T,m2) ((0, -12), (-6, 22), (6, 22)) | TS sinh=-sqrt(66)/22 ; TS sinh=-sqrt(66)/22 ; TT cosh=14/11(opposed) | eta 0.361358596794,0.361358596794,0.722717193588 | A2=75
+  down   a 1 b2X h34 n= 1 | (T,m2) ((0, -4), (-6, 22), (6, 22)) | TS sinh=-sqrt(22)/22 ; TS sinh=-sqrt(22)/22 ; TT cosh=12/11(opposed) | eta 0.211617729605,0.211617729605,0.423235459211 | A2=23
+  down   a 1 b2X h34 n= 1 | (T,m2) ((2, -2), (-8, 48), (6, 22)) | TS sinh=sqrt(6)/2 ; TS sinh=-7*sqrt(11)/11 ; TT cosh=3*sqrt(66)/22(opposed) | eta 1.03171853445,1.49202196441,0.460303429964 | A2=60
+  down   a 1 b34 h2X n= 1 | (T,m2) ((0, -12), (-8, 40), (8, 44)) | TS sinh=-sqrt(30)/15 ; TS sinh=-sqrt(33)/33 ; TT cosh=6*sqrt(110)/55(opposed) | eta 0.357485382005,0.173210252808,0.530695634814 | A2=136
+  down   a 1 b34 h2X n= 1 | (T,m2) ((0, -4), (-8, 48), (8, 44)) | TS sinh=0 ; TS sinh=-sqrt(11)/11 ; TT cosh=2*sqrt(33)/11(opposed) | eta 0.0,0.297120351668,0.297120351668 | A2=48
+  down   a 1 b34 h2X n= 1 | (T,m2) ((2, -2), (-10, 70), (8, 44)) | TS sinh=6*sqrt(35)/35 ; TS sinh=-7*sqrt(22)/22 ; TT cosh=29*sqrt(770)/770(opposed) | eta 0.891368485452,1.19054287992,0.299174394472 | A2=71
+  down   a 1 b3X h24 n= 1 | (T,m2) ((0, -12), (-6, 22), (6, 22)) | TS sinh=-sqrt(66)/22 ; TS sinh=-sqrt(66)/22 ; TT cosh=14/11(opposed) | eta 0.361358596794,0.361358596794,0.722717193588 | A2=75
+  down   a 1 b3X h24 n= 1 | (T,m2) ((0, -4), (-6, 22), (6, 22)) | TS sinh=-sqrt(22)/22 ; TS sinh=-sqrt(22)/22 ; TT cosh=12/11(opposed) | eta 0.211617729605,0.211617729605,0.423235459211 | A2=23
+  down   a 1 b3X h24 n= 1 | (T,m2) ((2, -2), (-8, 48), (6, 22)) | TS sinh=sqrt(6)/2 ; TS sinh=-7*sqrt(11)/11 ; TT cosh=3*sqrt(66)/22(opposed) | eta 1.03171853445,1.49202196441,0.460303429964 | A2=60
+  down   a 1 b4X h23 n= 1 | (T,m2) ((0, -12), (0, -16), (0, -12)) | SS cosh=-sqrt(3)/3 ; SS cosh=-1/3 ; SS cosh=-sqrt(3)/3 | eta -,-,- | A2=-32
+  down   a 1 b4X h23 n= 1 | (T,m2) ((0, -4), (0, -8), (0, -12)) | SS cosh=0 ; SS cosh=-sqrt(3)/3 ; SS cosh=-sqrt(6)/3 | eta -,-,- | A2=-8
+  down   a 1 b4X h23 n= 1 | (T,m2) ((2, -2), (-2, -2), (0, -12)) | SS cosh=2 ; SS cosh=-sqrt(6)/2 ; SS cosh=-sqrt(6)/2 | eta 1.31695789692,0.658478948462,0.658478948462 | A2=3
+  down   a 2 b13 h4X n= 1 | (T,m2) ((-6, 22), (-8, 40), (14, 142)) | TT cosh=2*sqrt(55)/11(same time dir) ; TT cosh=31*sqrt(781)/781(opposed) ; TT cosh=4*sqrt(355)/71(opposed) | eta 0.812233259624,0.463321372762,0.348911886862 | A2=180
+  down   a 2 b13 h4X n= 1 | (T,m2) ((-6, 22), (-8, 48), (14, 142)) | TT cosh=3*sqrt(66)/22(same time dir) ; TT cosh=29*sqrt(781)/781(opposed) ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.460303429964,0.27374089485,0.186562535114 | A2=60
+  down   a 2 b13 h4X n= 1 | (T,m2) ((-4, 12), (-10, 70), (14, 142)) | TT cosh=sqrt(210)/14(same time dir) ; TT cosh=7*sqrt(426)/142(opposed) ; TT cosh=10*sqrt(2485)/497(opposed) | eta 0.264177681483,0.186562535114,0.077615146369 | A2=15
+  down   a 2 b14 h3X n= 2 | (T,m2) ((-6, 22), (-2, -2), (8, 44)) | TS sinh=-6*sqrt(11)/11 ; TT cosh=17*sqrt(2)/22(opposed) ; TS sinh=5*sqrt(22)/22 | eta 1.35483612487,0.427552416318,0.927283708556 | A2=47
+  down   a 2 b14 h3X n= 1 | (T,m2) ((-4, 12), (-4, 8), (8, 44)) | TT cosh=sqrt(6)/2(same time dir) ; TT cosh=2*sqrt(33)/11(opposed) ; TT cosh=5*sqrt(22)/22(opposed) | eta 0.658478948462,0.297120351668,0.361358596794 | A2=12
+  down   a 2 b1X h34 n= 1 | (T,m2) ((-6, 22), (0, -16), (6, 22)) | TS sinh=-sqrt(22)/11 ; TT cosh=15/11(opposed) ; TS sinh=-sqrt(22)/11 | eta 0.414435451155,0.82887090231,0.414435451155 | A2=104
+  down   a 2 b1X h34 n= 1 | (T,m2) ((-6, 22), (0, -8), (6, 22)) | TS sinh=-sqrt(11)/11 ; TT cosh=13/11(opposed) ; TS sinh=-sqrt(11)/11 | eta 0.297120351668,0.594240703337,0.297120351668 | A2=48
+  down   a 2 b1X h34 n= 1 | (T,m2) ((-4, 12), (-2, -2), (6, 22)) | TS sinh=-sqrt(6)/2 ; TT cosh=3*sqrt(66)/22(opposed) ; TS sinh=2*sqrt(11)/11 | eta 1.03171853445,0.460303429964,0.571415104484 | A2=15
+  down   a 2 b34 h1X n= 1 | (T,m2) ((-6, 22), (-8, 40), (14, 142)) | TT cosh=2*sqrt(55)/11(same time dir) ; TT cosh=31*sqrt(781)/781(opposed) ; TT cosh=4*sqrt(355)/71(opposed) | eta 0.812233259624,0.463321372762,0.348911886862 | A2=180
+  down   a 2 b34 h1X n= 1 | (T,m2) ((-6, 22), (-8, 48), (14, 142)) | TT cosh=3*sqrt(66)/22(same time dir) ; TT cosh=29*sqrt(781)/781(opposed) ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.460303429964,0.27374089485,0.186562535114 | A2=60
+  down   a 2 b34 h1X n= 1 | (T,m2) ((-4, 12), (-10, 70), (14, 142)) | TT cosh=sqrt(210)/14(same time dir) ; TT cosh=7*sqrt(426)/142(opposed) ; TT cosh=10*sqrt(2485)/497(opposed) | eta 0.264177681483,0.186562535114,0.077615146369 | A2=15
+  down   a 2 b3X h14 n= 2 | (T,m2) ((-6, 22), (-6, 22), (12, 108)) | TT cosh=16/11(same time dir) ; TT cosh=3*sqrt(66)/22(opposed) ; TT cosh=3*sqrt(66)/22(opposed) | eta 0.920606859928,0.460303429964,0.460303429964 | A2=135
+  down   a 2 b3X h14 n= 1 | (T,m2) ((-4, 12), (-8, 48), (12, 108)) | TT cosh=1(same time dir) ; TT cosh=1(opposed) ; TT cosh=1(opposed) | eta 0.0,0.0,0.0 | A2=0
+  down   a 2 b4X h13 n= 1 | (T,m2) ((-6, 22), (0, -16), (6, 22)) | TS sinh=-sqrt(22)/11 ; TT cosh=15/11(opposed) ; TS sinh=-sqrt(22)/11 | eta 0.414435451155,0.82887090231,0.414435451155 | A2=104
+  down   a 2 b4X h13 n= 1 | (T,m2) ((-6, 22), (0, -8), (6, 22)) | TS sinh=-sqrt(11)/11 ; TT cosh=13/11(opposed) ; TS sinh=-sqrt(11)/11 | eta 0.297120351668,0.594240703337,0.297120351668 | A2=48
+  down   a 2 b4X h13 n= 1 | (T,m2) ((-4, 12), (-2, -2), (6, 22)) | TS sinh=-sqrt(6)/2 ; TT cosh=3*sqrt(66)/22(opposed) ; TS sinh=2*sqrt(11)/11 | eta 1.03171853445,0.460303429964,0.571415104484 | A2=15
+  down   a 3 b12 h4X n= 1 | (T,m2) ((-6, 22), (-8, 40), (14, 142)) | TT cosh=2*sqrt(55)/11(same time dir) ; TT cosh=31*sqrt(781)/781(opposed) ; TT cosh=4*sqrt(355)/71(opposed) | eta 0.812233259624,0.463321372762,0.348911886862 | A2=180
+  down   a 3 b12 h4X n= 1 | (T,m2) ((-6, 22), (-8, 48), (14, 142)) | TT cosh=3*sqrt(66)/22(same time dir) ; TT cosh=29*sqrt(781)/781(opposed) ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.460303429964,0.27374089485,0.186562535114 | A2=60
+  down   a 3 b12 h4X n= 1 | (T,m2) ((-4, 12), (-10, 70), (14, 142)) | TT cosh=sqrt(210)/14(same time dir) ; TT cosh=7*sqrt(426)/142(opposed) ; TT cosh=10*sqrt(2485)/497(opposed) | eta 0.264177681483,0.186562535114,0.077615146369 | A2=15
+  down   a 3 b14 h2X n= 2 | (T,m2) ((-6, 22), (-2, -2), (8, 44)) | TS sinh=-6*sqrt(11)/11 ; TT cosh=17*sqrt(2)/22(opposed) ; TS sinh=5*sqrt(22)/22 | eta 1.35483612487,0.427552416318,0.927283708556 | A2=47
+  down   a 3 b14 h2X n= 1 | (T,m2) ((-4, 12), (-4, 8), (8, 44)) | TT cosh=sqrt(6)/2(same time dir) ; TT cosh=2*sqrt(33)/11(opposed) ; TT cosh=5*sqrt(22)/22(opposed) | eta 0.658478948462,0.297120351668,0.361358596794 | A2=12
+  down   a 3 b1X h24 n= 1 | (T,m2) ((-6, 22), (0, -16), (6, 22)) | TS sinh=-sqrt(22)/11 ; TT cosh=15/11(opposed) ; TS sinh=-sqrt(22)/11 | eta 0.414435451155,0.82887090231,0.414435451155 | A2=104
+  down   a 3 b1X h24 n= 1 | (T,m2) ((-6, 22), (0, -8), (6, 22)) | TS sinh=-sqrt(11)/11 ; TT cosh=13/11(opposed) ; TS sinh=-sqrt(11)/11 | eta 0.297120351668,0.594240703337,0.297120351668 | A2=48
+  down   a 3 b1X h24 n= 1 | (T,m2) ((-4, 12), (-2, -2), (6, 22)) | TS sinh=-sqrt(6)/2 ; TT cosh=3*sqrt(66)/22(opposed) ; TS sinh=2*sqrt(11)/11 | eta 1.03171853445,0.460303429964,0.571415104484 | A2=15
+  down   a 3 b24 h1X n= 1 | (T,m2) ((-6, 22), (-8, 40), (14, 142)) | TT cosh=2*sqrt(55)/11(same time dir) ; TT cosh=31*sqrt(781)/781(opposed) ; TT cosh=4*sqrt(355)/71(opposed) | eta 0.812233259624,0.463321372762,0.348911886862 | A2=180
+  down   a 3 b24 h1X n= 1 | (T,m2) ((-6, 22), (-8, 48), (14, 142)) | TT cosh=3*sqrt(66)/22(same time dir) ; TT cosh=29*sqrt(781)/781(opposed) ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.460303429964,0.27374089485,0.186562535114 | A2=60
+  down   a 3 b24 h1X n= 1 | (T,m2) ((-4, 12), (-10, 70), (14, 142)) | TT cosh=sqrt(210)/14(same time dir) ; TT cosh=7*sqrt(426)/142(opposed) ; TT cosh=10*sqrt(2485)/497(opposed) | eta 0.264177681483,0.186562535114,0.077615146369 | A2=15
+  down   a 3 b2X h14 n= 2 | (T,m2) ((-6, 22), (-6, 22), (12, 108)) | TT cosh=16/11(same time dir) ; TT cosh=3*sqrt(66)/22(opposed) ; TT cosh=3*sqrt(66)/22(opposed) | eta 0.920606859928,0.460303429964,0.460303429964 | A2=135
+  down   a 3 b2X h14 n= 1 | (T,m2) ((-4, 12), (-8, 48), (12, 108)) | TT cosh=1(same time dir) ; TT cosh=1(opposed) ; TT cosh=1(opposed) | eta 0.0,0.0,0.0 | A2=0
+  down   a 3 b4X h12 n= 1 | (T,m2) ((-6, 22), (0, -16), (6, 22)) | TS sinh=-sqrt(22)/11 ; TT cosh=15/11(opposed) ; TS sinh=-sqrt(22)/11 | eta 0.414435451155,0.82887090231,0.414435451155 | A2=104
+  down   a 3 b4X h12 n= 1 | (T,m2) ((-6, 22), (0, -8), (6, 22)) | TS sinh=-sqrt(11)/11 ; TT cosh=13/11(opposed) ; TS sinh=-sqrt(11)/11 | eta 0.297120351668,0.594240703337,0.297120351668 | A2=48
+  down   a 3 b4X h12 n= 1 | (T,m2) ((-4, 12), (-2, -2), (6, 22)) | TS sinh=-sqrt(6)/2 ; TT cosh=3*sqrt(66)/22(opposed) ; TS sinh=2*sqrt(11)/11 | eta 1.03171853445,0.460303429964,0.571415104484 | A2=15
+  down   a 4 b12 h3X n= 1 | (T,m2) ((0, -12), (-8, 40), (8, 44)) | TS sinh=-sqrt(30)/15 ; TS sinh=-sqrt(33)/33 ; TT cosh=6*sqrt(110)/55(opposed) | eta 0.357485382005,0.173210252808,0.530695634814 | A2=136
+  down   a 4 b12 h3X n= 1 | (T,m2) ((0, -4), (-8, 48), (8, 44)) | TS sinh=0 ; TS sinh=-sqrt(11)/11 ; TT cosh=2*sqrt(33)/11(opposed) | eta 0.0,0.297120351668,0.297120351668 | A2=48
+  down   a 4 b12 h3X n= 1 | (T,m2) ((2, -2), (-10, 70), (8, 44)) | TS sinh=6*sqrt(35)/35 ; TS sinh=-7*sqrt(22)/22 ; TT cosh=29*sqrt(770)/770(opposed) | eta 0.891368485452,1.19054287992,0.299174394472 | A2=71
+  down   a 4 b13 h2X n= 1 | (T,m2) ((0, -12), (-8, 40), (8, 44)) | TS sinh=-sqrt(30)/15 ; TS sinh=-sqrt(33)/33 ; TT cosh=6*sqrt(110)/55(opposed) | eta 0.357485382005,0.173210252808,0.530695634814 | A2=136
+  down   a 4 b13 h2X n= 1 | (T,m2) ((0, -4), (-8, 48), (8, 44)) | TS sinh=0 ; TS sinh=-sqrt(11)/11 ; TT cosh=2*sqrt(33)/11(opposed) | eta 0.0,0.297120351668,0.297120351668 | A2=48
+  down   a 4 b13 h2X n= 1 | (T,m2) ((2, -2), (-10, 70), (8, 44)) | TS sinh=6*sqrt(35)/35 ; TS sinh=-7*sqrt(22)/22 ; TT cosh=29*sqrt(770)/770(opposed) | eta 0.891368485452,1.19054287992,0.299174394472 | A2=71
+  down   a 4 b1X h23 n= 1 | (T,m2) ((0, -12), (0, -16), (0, -12)) | SS cosh=-sqrt(3)/3 ; SS cosh=-1/3 ; SS cosh=-sqrt(3)/3 | eta -,-,- | A2=-32
+  down   a 4 b1X h23 n= 1 | (T,m2) ((0, -4), (0, -8), (0, -12)) | SS cosh=0 ; SS cosh=-sqrt(3)/3 ; SS cosh=-sqrt(6)/3 | eta -,-,- | A2=-8
+  down   a 4 b1X h23 n= 1 | (T,m2) ((2, -2), (-2, -2), (0, -12)) | SS cosh=2 ; SS cosh=-sqrt(6)/2 ; SS cosh=-sqrt(6)/2 | eta 1.31695789692,0.658478948462,0.658478948462 | A2=3
+  down   a 4 b23 h1X n= 1 | (T,m2) ((0, -12), (-14, 142), (14, 142)) | TS sinh=-sqrt(426)/142 ; TS sinh=-sqrt(426)/142 ; TT cosh=74/71(opposed) | eta 0.144843482845,0.144843482845,0.289686965689 | A2=435
+  down   a 4 b23 h1X n= 1 | (T,m2) ((0, -4), (-14, 142), (14, 142)) | TS sinh=-sqrt(142)/142 ; TS sinh=-sqrt(142)/142 ; TT cosh=72/71(opposed) | eta 0.0838199511964,0.0838199511964,0.167639902393 | A2=143
+  down   a 4 b23 h1X n= 1 | (T,m2) ((2, -2), (-16, 184), (14, 142)) | TS sinh=5*sqrt(23)/23 ; TS sinh=-11*sqrt(71)/71 ; TT cosh=41*sqrt(1633)/1633(opposed) | eta 0.911158507438,1.08177558605,0.170617078612 | A2=192
+  down   a 4 b2X h13 n= 1 | (T,m2) ((0, -12), (-6, 22), (6, 22)) | TS sinh=-sqrt(66)/22 ; TS sinh=-sqrt(66)/22 ; TT cosh=14/11(opposed) | eta 0.361358596794,0.361358596794,0.722717193588 | A2=75
+  down   a 4 b2X h13 n= 1 | (T,m2) ((0, -4), (-6, 22), (6, 22)) | TS sinh=-sqrt(22)/22 ; TS sinh=-sqrt(22)/22 ; TT cosh=12/11(opposed) | eta 0.211617729605,0.211617729605,0.423235459211 | A2=23
+  down   a 4 b2X h13 n= 1 | (T,m2) ((2, -2), (-8, 48), (6, 22)) | TS sinh=sqrt(6)/2 ; TS sinh=-7*sqrt(11)/11 ; TT cosh=3*sqrt(66)/22(opposed) | eta 1.03171853445,1.49202196441,0.460303429964 | A2=60
+  down   a 4 b3X h12 n= 1 | (T,m2) ((0, -12), (-6, 22), (6, 22)) | TS sinh=-sqrt(66)/22 ; TS sinh=-sqrt(66)/22 ; TT cosh=14/11(opposed) | eta 0.361358596794,0.361358596794,0.722717193588 | A2=75
+  down   a 4 b3X h12 n= 1 | (T,m2) ((0, -4), (-6, 22), (6, 22)) | TS sinh=-sqrt(22)/22 ; TS sinh=-sqrt(22)/22 ; TT cosh=12/11(opposed) | eta 0.211617729605,0.211617729605,0.423235459211 | A2=23
+  down   a 4 b3X h12 n= 1 | (T,m2) ((2, -2), (-8, 48), (6, 22)) | TS sinh=sqrt(6)/2 ; TS sinh=-7*sqrt(11)/11 ; TT cosh=3*sqrt(66)/22(opposed) | eta 1.03171853445,1.49202196441,0.460303429964 | A2=60
+  down   a X b12 h34 n= 1 | (T,m2) ((2, -2), (-8, 40), (6, 22)) | TS sinh=2*sqrt(5)/5 ; TS sinh=-5*sqrt(11)/11 ; TT cosh=8*sqrt(55)/55(opposed) | eta 0.804718956217,1.1989476364,0.394228680182 | A2=36
+  down   a X b12 h34 n= 1 | (T,m2) ((2, -2), (-8, 48), (6, 22)) | TS sinh=sqrt(6)/2 ; TS sinh=-7*sqrt(11)/11 ; TT cosh=3*sqrt(66)/22(opposed) | eta 1.03171853445,1.49202196441,0.460303429964 | A2=60
+  down   a X b12 h34 n= 1 | (T,m2) ((4, 4), (-10, 70), (6, 22)) | TT cosh=13*sqrt(70)/70(opposed) ; TT cosh=sqrt(22)/2(same time dir) ; TT cosh=2*sqrt(385)/35(opposed) | eta 1.00906484144,1.49661142306,0.487546581624 | A2=99
+  down   a X b13 h24 n= 1 | (T,m2) ((2, -2), (-8, 40), (6, 22)) | TS sinh=2*sqrt(5)/5 ; TS sinh=-5*sqrt(11)/11 ; TT cosh=8*sqrt(55)/55(opposed) | eta 0.804718956217,1.1989476364,0.394228680182 | A2=36
+  down   a X b13 h24 n= 1 | (T,m2) ((2, -2), (-8, 48), (6, 22)) | TS sinh=sqrt(6)/2 ; TS sinh=-7*sqrt(11)/11 ; TT cosh=3*sqrt(66)/22(opposed) | eta 1.03171853445,1.49202196441,0.460303429964 | A2=60
+  down   a X b13 h24 n= 1 | (T,m2) ((4, 4), (-10, 70), (6, 22)) | TT cosh=13*sqrt(70)/70(opposed) ; TT cosh=sqrt(22)/2(same time dir) ; TT cosh=2*sqrt(385)/35(opposed) | eta 1.00906484144,1.49661142306,0.487546581624 | A2=99
+  down   a X b14 h23 n= 2 | (T,m2) ((2, -2), (-2, -2), (0, -12)) | SS cosh=2 ; SS cosh=-sqrt(6)/2 ; SS cosh=-sqrt(6)/2 | eta 1.31695789692,0.658478948462,0.658478948462 | A2=3
+  down   a X b14 h23 n= 1 | (T,m2) ((4, 4), (-4, 8), (0, -12)) | TT cosh=3*sqrt(2)/2(opposed) ; TS sinh=-2*sqrt(3)/3 ; TS sinh=-sqrt(6)/6 | eta 1.38432969166,0.986646961045,0.397682730612 | A2=28
+  down   a X b23 h14 n= 2 | (T,m2) ((2, -2), (-14, 142), (12, 108)) | TS sinh=8*sqrt(71)/71 ; TS sinh=-sqrt(6)/2 ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.845155999334,1.03171853445,0.186562535114 | A2=135
+  down   a X b23 h14 n= 1 | (T,m2) ((4, 4), (-16, 184), (12, 108)) | TT cosh=5*sqrt(46)/23(opposed) ; TT cosh=sqrt(3)(same time dir) ; TT cosh=2*sqrt(138)/23(opposed) | eta 0.939183575342,1.14621583478,0.207032259438 | A2=216
+  down   a X b24 h13 n= 1 | (T,m2) ((2, -2), (-8, 40), (6, 22)) | TS sinh=2*sqrt(5)/5 ; TS sinh=-5*sqrt(11)/11 ; TT cosh=8*sqrt(55)/55(opposed) | eta 0.804718956217,1.1989476364,0.394228680182 | A2=36
+  down   a X b24 h13 n= 1 | (T,m2) ((2, -2), (-8, 48), (6, 22)) | TS sinh=sqrt(6)/2 ; TS sinh=-7*sqrt(11)/11 ; TT cosh=3*sqrt(66)/22(opposed) | eta 1.03171853445,1.49202196441,0.460303429964 | A2=60
+  down   a X b24 h13 n= 1 | (T,m2) ((4, 4), (-10, 70), (6, 22)) | TT cosh=13*sqrt(70)/70(opposed) ; TT cosh=sqrt(22)/2(same time dir) ; TT cosh=2*sqrt(385)/35(opposed) | eta 1.00906484144,1.49661142306,0.487546581624 | A2=99
+  down   a X b34 h12 n= 1 | (T,m2) ((2, -2), (-8, 40), (6, 22)) | TS sinh=2*sqrt(5)/5 ; TS sinh=-5*sqrt(11)/11 ; TT cosh=8*sqrt(55)/55(opposed) | eta 0.804718956217,1.1989476364,0.394228680182 | A2=36
+  down   a X b34 h12 n= 1 | (T,m2) ((2, -2), (-8, 48), (6, 22)) | TS sinh=sqrt(6)/2 ; TS sinh=-7*sqrt(11)/11 ; TT cosh=3*sqrt(66)/22(opposed) | eta 1.03171853445,1.49202196441,0.460303429964 | A2=60
+  down   a X b34 h12 n= 1 | (T,m2) ((4, 4), (-10, 70), (6, 22)) | TT cosh=13*sqrt(70)/70(opposed) ; TT cosh=sqrt(22)/2(same time dir) ; TT cosh=2*sqrt(385)/35(opposed) | eta 1.00906484144,1.49661142306,0.487546581624 | A2=99
+  lepton a12 b 3 h4X n= 1 | (T,m2) ((10, 70), (-24, 432), (14, 142)) | TT cosh=sqrt(210)/14(opposed) ; TT cosh=11*sqrt(2485)/497(same time dir) ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.264177681483,0.450740216597,0.186562535114 | A2=540
+  lepton a12 b 4 h3X n= 1 | (T,m2) ((10, 70), (-18, 238), (8, 44)) | TT cosh=66*sqrt(85)/595(opposed) ; TT cosh=31*sqrt(770)/770(same time dir) ; TT cosh=53*sqrt(2618)/2618(opposed) | eta 0.212541767078,0.479465345716,0.266923578637 | A2=191
+  lepton a12 b X h34 n= 1 | (T,m2) ((10, 70), (-16, 184), (6, 22)) | TT cosh=29*sqrt(805)/805(opposed) ; TT cosh=23*sqrt(385)/385(same time dir) ; TT cosh=17*sqrt(253)/253(opposed) | eta 0.20992692278,0.578726394346,0.368799471565 | A2=144
+  lepton a13 b 2 h4X n= 1 | (T,m2) ((10, 70), (-24, 432), (14, 142)) | TT cosh=sqrt(210)/14(opposed) ; TT cosh=11*sqrt(2485)/497(same time dir) ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.264177681483,0.450740216597,0.186562535114 | A2=540
+  lepton a13 b 4 h2X n= 1 | (T,m2) ((10, 70), (-18, 238), (8, 44)) | TT cosh=66*sqrt(85)/595(opposed) ; TT cosh=31*sqrt(770)/770(same time dir) ; TT cosh=53*sqrt(2618)/2618(opposed) | eta 0.212541767078,0.479465345716,0.266923578637 | A2=191
+  lepton a13 b X h24 n= 1 | (T,m2) ((10, 70), (-16, 184), (6, 22)) | TT cosh=29*sqrt(805)/805(opposed) ; TT cosh=23*sqrt(385)/385(same time dir) ; TT cosh=17*sqrt(253)/253(opposed) | eta 0.20992692278,0.578726394346,0.368799471565 | A2=144
+  lepton a14 b 2 h3X n= 1 | (T,m2) ((16, 188), (-24, 432), (8, 44)) | TT cosh=4*sqrt(141)/47(opposed) ; TT cosh=25*sqrt(517)/517(same time dir) ; TT cosh=2*sqrt(33)/11(opposed) | eta 0.145352630339,0.442472982007,0.297120351668 | A2=432
+  lepton a14 b 3 h2X n= 1 | (T,m2) ((16, 188), (-24, 432), (8, 44)) | TT cosh=4*sqrt(141)/47(opposed) ; TT cosh=25*sqrt(517)/517(same time dir) ; TT cosh=2*sqrt(33)/11(opposed) | eta 0.145352630339,0.442472982007,0.297120351668 | A2=432
+  lepton a14 b X h23 n= 1 | (T,m2) ((16, 188), (-16, 184), (0, -12)) | TT cosh=24*sqrt(2162)/1081(opposed) ; TS sinh=-sqrt(141)/141 ; TS sinh=-sqrt(138)/69 | eta 0.253555345753,0.0841159633249,0.169439382428 | A2=568
+  lepton a1X b 2 h34 n= 1 | (T,m2) ((18, 238), (-24, 432), (6, 22)) | TT cosh=9*sqrt(714)/238(opposed) ; TT cosh=43*sqrt(1309)/1309(same time dir) ; TT cosh=3*sqrt(66)/22(opposed) | eta 0.144439994923,0.604743424887,0.460303429964 | A2=540
+  lepton a1X b 3 h24 n= 1 | (T,m2) ((18, 238), (-24, 432), (6, 22)) | TT cosh=9*sqrt(714)/238(opposed) ; TT cosh=43*sqrt(1309)/1309(same time dir) ; TT cosh=3*sqrt(66)/22(opposed) | eta 0.144439994923,0.604743424887,0.460303429964 | A2=540
+  lepton a1X b 4 h23 n= 1 | (T,m2) ((18, 238), (-18, 238), (0, -12)) | TT cosh=122/119(opposed) ; TS sinh=-sqrt(714)/238 ; TS sinh=-sqrt(714)/238 | eta 0.224075280612,0.112037640306,0.112037640306 | A2=723
+  lepton a23 b 1 h4X n= 1 | (T,m2) ((4, 4), (-18, 238), (14, 142)) | TT cosh=25*sqrt(238)/238(opposed) ; TT cosh=23*sqrt(142)/142(same time dir) ; TT cosh=94*sqrt(8449)/8449(opposed) | eta 1.0632186345,1.27563683393,0.212418199426 | A2=387
+  lepton a23 b 4 h1X n= 1 | (T,m2) ((4, 4), (-18, 238), (14, 142)) | TT cosh=25*sqrt(238)/238(opposed) ; TT cosh=23*sqrt(142)/142(same time dir) ; TT cosh=94*sqrt(8449)/8449(opposed) | eta 1.0632186345,1.27563683393,0.212418199426 | A2=387
+  lepton a23 b X h14 n= 1 | (T,m2) ((4, 4), (-16, 184), (12, 108)) | TT cosh=5*sqrt(46)/23(opposed) ; TT cosh=sqrt(3)(same time dir) ; TT cosh=2*sqrt(138)/23(opposed) | eta 0.939183575342,1.14621583478,0.207032259438 | A2=216
+  lepton a24 b 1 h3X n= 1 | (T,m2) ((10, 70), (-18, 238), (8, 44)) | TT cosh=66*sqrt(85)/595(opposed) ; TT cosh=31*sqrt(770)/770(same time dir) ; TT cosh=53*sqrt(2618)/2618(opposed) | eta 0.212541767078,0.479465345716,0.266923578637 | A2=191
+  lepton a24 b 3 h1X n= 1 | (T,m2) ((10, 70), (-24, 432), (14, 142)) | TT cosh=sqrt(210)/14(opposed) ; TT cosh=11*sqrt(2485)/497(same time dir) ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.264177681483,0.450740216597,0.186562535114 | A2=540
+  lepton a24 b X h13 n= 1 | (T,m2) ((10, 70), (-16, 184), (6, 22)) | TT cosh=29*sqrt(805)/805(opposed) ; TT cosh=23*sqrt(385)/385(same time dir) ; TT cosh=17*sqrt(253)/253(opposed) | eta 0.20992692278,0.578726394346,0.368799471565 | A2=144
+  lepton a2X b 1 h34 n= 1 | (T,m2) ((12, 108), (-18, 238), (6, 22)) | TT cosh=9*sqrt(714)/238(opposed) ; TT cosh=3*sqrt(66)/22(same time dir) ; TT cosh=38*sqrt(1309)/1309(opposed) | eta 0.144439994923,0.460303429964,0.315863435041 | A2=135
+  lepton a2X b 3 h14 n= 1 | (T,m2) ((12, 108), (-24, 432), (12, 108)) | TT cosh=1(opposed) ; TT cosh=1(same time dir) ; TT cosh=1(opposed) | eta 0.0,0.0,0.0 | A2=0
+  lepton a2X b 4 h13 n= 1 | (T,m2) ((12, 108), (-18, 238), (6, 22)) | TT cosh=9*sqrt(714)/238(opposed) ; TT cosh=3*sqrt(66)/22(same time dir) ; TT cosh=38*sqrt(1309)/1309(opposed) | eta 0.144439994923,0.460303429964,0.315863435041 | A2=135
+  lepton a34 b 1 h2X n= 1 | (T,m2) ((10, 70), (-18, 238), (8, 44)) | TT cosh=66*sqrt(85)/595(opposed) ; TT cosh=31*sqrt(770)/770(same time dir) ; TT cosh=53*sqrt(2618)/2618(opposed) | eta 0.212541767078,0.479465345716,0.266923578637 | A2=191
+  lepton a34 b 2 h1X n= 1 | (T,m2) ((10, 70), (-24, 432), (14, 142)) | TT cosh=sqrt(210)/14(opposed) ; TT cosh=11*sqrt(2485)/497(same time dir) ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.264177681483,0.450740216597,0.186562535114 | A2=540
+  lepton a34 b X h12 n= 1 | (T,m2) ((10, 70), (-16, 184), (6, 22)) | TT cosh=29*sqrt(805)/805(opposed) ; TT cosh=23*sqrt(385)/385(same time dir) ; TT cosh=17*sqrt(253)/253(opposed) | eta 0.20992692278,0.578726394346,0.368799471565 | A2=144
+  lepton a3X b 1 h24 n= 1 | (T,m2) ((12, 108), (-18, 238), (6, 22)) | TT cosh=9*sqrt(714)/238(opposed) ; TT cosh=3*sqrt(66)/22(same time dir) ; TT cosh=38*sqrt(1309)/1309(opposed) | eta 0.144439994923,0.460303429964,0.315863435041 | A2=135
+  lepton a3X b 2 h14 n= 1 | (T,m2) ((12, 108), (-24, 432), (12, 108)) | TT cosh=1(opposed) ; TT cosh=1(same time dir) ; TT cosh=1(opposed) | eta 0.0,0.0,0.0 | A2=0
+  lepton a3X b 4 h12 n= 1 | (T,m2) ((12, 108), (-18, 238), (6, 22)) | TT cosh=9*sqrt(714)/238(opposed) ; TT cosh=3*sqrt(66)/22(same time dir) ; TT cosh=38*sqrt(1309)/1309(opposed) | eta 0.144439994923,0.460303429964,0.315863435041 | A2=135
+  lepton a4X b 1 h23 n= 1 | (T,m2) ((18, 238), (-18, 238), (0, -12)) | TT cosh=122/119(opposed) ; TS sinh=-sqrt(714)/238 ; TS sinh=-sqrt(714)/238 | eta 0.224075280612,0.112037640306,0.112037640306 | A2=723
+  lepton a4X b 2 h13 n= 1 | (T,m2) ((18, 238), (-24, 432), (6, 22)) | TT cosh=9*sqrt(714)/238(opposed) ; TT cosh=43*sqrt(1309)/1309(same time dir) ; TT cosh=3*sqrt(66)/22(opposed) | eta 0.144439994923,0.604743424887,0.460303429964 | A2=540
+  lepton a4X b 3 h12 n= 1 | (T,m2) ((18, 238), (-24, 432), (6, 22)) | TT cosh=9*sqrt(714)/238(opposed) ; TT cosh=43*sqrt(1309)/1309(same time dir) ; TT cosh=3*sqrt(66)/22(opposed) | eta 0.144439994923,0.604743424887,0.460303429964 | A2=540
+  up     a 1 b 2 h12 n= 1 | (T,m2) ((-4, 4), (10, 70), (-6, 22)) | TT cosh=13*sqrt(70)/70(opposed) ; TT cosh=sqrt(22)/2(same time dir) ; TT cosh=2*sqrt(385)/35(opposed) | eta 1.00906484144,1.49661142306,0.487546581624 | A2=99
+  up     a 1 b 2 h12 n= 1 | (T,m2) ((-4, 12), (10, 70), (-6, 22)) | TT cosh=sqrt(210)/14(opposed) ; TT cosh=3*sqrt(66)/22(same time dir) ; TT cosh=4*sqrt(385)/77(opposed) | eta 0.264177681483,0.460303429964,0.196125748481 | A2=15
+  up     a 1 b 2 h12 n= 1 | (T,m2) ((-2, -2), (8, 40), (-6, 22)) | TS sinh=2*sqrt(5)/5 ; TS sinh=-5*sqrt(11)/11 ; TT cosh=8*sqrt(55)/55(opposed) | eta 0.804718956217,1.1989476364,0.394228680182 | A2=36
+  up     a 1 b 3 h13 n= 1 | (T,m2) ((-4, 4), (10, 70), (-6, 22)) | TT cosh=13*sqrt(70)/70(opposed) ; TT cosh=sqrt(22)/2(same time dir) ; TT cosh=2*sqrt(385)/35(opposed) | eta 1.00906484144,1.49661142306,0.487546581624 | A2=99
+  up     a 1 b 3 h13 n= 1 | (T,m2) ((-4, 12), (10, 70), (-6, 22)) | TT cosh=sqrt(210)/14(opposed) ; TT cosh=3*sqrt(66)/22(same time dir) ; TT cosh=4*sqrt(385)/77(opposed) | eta 0.264177681483,0.460303429964,0.196125748481 | A2=15
+  up     a 1 b 3 h13 n= 1 | (T,m2) ((-2, -2), (8, 40), (-6, 22)) | TS sinh=2*sqrt(5)/5 ; TS sinh=-5*sqrt(11)/11 ; TT cosh=8*sqrt(55)/55(opposed) | eta 0.804718956217,1.1989476364,0.394228680182 | A2=36
+  up     a 1 b 4 h14 n= 1 | (T,m2) ((-4, 4), (16, 184), (-12, 108)) | TT cosh=5*sqrt(46)/23(opposed) ; TT cosh=sqrt(3)(same time dir) ; TT cosh=2*sqrt(138)/23(opposed) | eta 0.939183575342,1.14621583478,0.207032259438 | A2=216
+  up     a 1 b 4 h14 n= 1 | (T,m2) ((-4, 12), (16, 192), (-12, 108)) | TT cosh=1(opposed) ; TT cosh=1(same time dir) ; TT cosh=1(opposed) | eta 0.0,0.0,0.0 | A2=0
+  up     a 1 b 4 h14 n= 1 | (T,m2) ((-2, -2), (14, 142), (-12, 108)) | TS sinh=8*sqrt(71)/71 ; TS sinh=-sqrt(6)/2 ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.845155999334,1.03171853445,0.186562535114 | A2=135
+  up     a 1 b X h1X n= 1 | (T,m2) ((-4, 4), (18, 238), (-14, 142)) | TT cosh=25*sqrt(238)/238(opposed) ; TT cosh=23*sqrt(142)/142(same time dir) ; TT cosh=94*sqrt(8449)/8449(opposed) | eta 1.0632186345,1.27563683393,0.212418199426 | A2=387
+  up     a 1 b X h1X n= 1 | (T,m2) ((-4, 12), (18, 238), (-14, 142)) | TT cosh=9*sqrt(714)/238(opposed) ; TT cosh=7*sqrt(426)/142(same time dir) ; TT cosh=92*sqrt(8449)/8449(opposed) | eta 0.144439994923,0.186562535114,0.0421225401912 | A2=15
+  up     a 1 b X h1X n= 1 | (T,m2) ((-2, -2), (16, 192), (-14, 142)) | TS sinh=sqrt(6)/2 ; TS sinh=-13*sqrt(71)/71 ; TT cosh=7*sqrt(426)/142(opposed) | eta 1.03171853445,1.21828106956,0.186562535114 | A2=240
+  up     a 2 b 1 h12 n= 1 | (T,m2) ((-10, 70), (16, 184), (-6, 22)) | TT cosh=29*sqrt(805)/805(opposed) ; TT cosh=23*sqrt(385)/385(same time dir) ; TT cosh=17*sqrt(253)/253(opposed) | eta 0.20992692278,0.578726394346,0.368799471565 | A2=144
+  up     a 2 b 1 h12 n= 1 | (T,m2) ((-10, 70), (16, 192), (-6, 22)) | TT cosh=sqrt(210)/14(opposed) ; TT cosh=5*sqrt(385)/77(same time dir) ; TT cosh=3*sqrt(66)/22(opposed) | eta 0.264177681483,0.724481111447,0.460303429964 | A2=240
+  up     a 2 b 1 h12 n= 1 | (T,m2) ((-8, 44), (14, 142), (-6, 22)) | TT cosh=41*sqrt(1562)/1562(opposed) ; TT cosh=19*sqrt(2)/22(same time dir) ; TT cosh=30*sqrt(781)/781(opposed) | eta 0.272625474365,0.653680949948,0.381055475583 | A2=119
+  up     a 2 b 3 h23 n= 2 | (T,m2) ((-10, 70), (10, 70), (0, -12)) | TT cosh=38/35(opposed) ; TS sinh=-sqrt(210)/70 ; TS sinh=-sqrt(210)/70 | eta 0.411137533951,0.205568766976,0.205568766976 | A2=219
+  up     a 2 b 3 h23 n= 1 | (T,m2) ((-8, 44), (8, 40), (0, -12)) | TT cosh=6*sqrt(110)/55(opposed) ; TS sinh=-sqrt(33)/33 ; TS sinh=-sqrt(30)/15 | eta 0.530695634814,0.173210252808,0.357485382005 | A2=136
+  up     a 2 b 4 h24 n= 1 | (T,m2) ((-10, 70), (16, 184), (-6, 22)) | TT cosh=29*sqrt(805)/805(opposed) ; TT cosh=23*sqrt(385)/385(same time dir) ; TT cosh=17*sqrt(253)/253(opposed) | eta 0.20992692278,0.578726394346,0.368799471565 | A2=144
+  up     a 2 b 4 h24 n= 1 | (T,m2) ((-10, 70), (16, 192), (-6, 22)) | TT cosh=sqrt(210)/14(opposed) ; TT cosh=5*sqrt(385)/77(same time dir) ; TT cosh=3*sqrt(66)/22(opposed) | eta 0.264177681483,0.724481111447,0.460303429964 | A2=240
+  up     a 2 b 4 h24 n= 1 | (T,m2) ((-8, 44), (14, 142), (-6, 22)) | TT cosh=41*sqrt(1562)/1562(opposed) ; TT cosh=19*sqrt(2)/22(same time dir) ; TT cosh=30*sqrt(781)/781(opposed) | eta 0.272625474365,0.653680949948,0.381055475583 | A2=119
+  up     a 2 b X h2X n= 2 | (T,m2) ((-10, 70), (18, 238), (-8, 44)) | TT cosh=66*sqrt(85)/595(opposed) ; TT cosh=31*sqrt(770)/770(same time dir) ; TT cosh=53*sqrt(2618)/2618(opposed) | eta 0.212541767078,0.479465345716,0.266923578637 | A2=191
+  up     a 2 b X h2X n= 1 | (T,m2) ((-8, 44), (16, 192), (-8, 44)) | TT cosh=2*sqrt(33)/11(opposed) ; TT cosh=13/11(same time dir) ; TT cosh=2*sqrt(33)/11(opposed) | eta 0.297120351668,0.594240703337,0.297120351668 | A2=192
+  up     a 3 b 1 h13 n= 1 | (T,m2) ((-10, 70), (16, 184), (-6, 22)) | TT cosh=29*sqrt(805)/805(opposed) ; TT cosh=23*sqrt(385)/385(same time dir) ; TT cosh=17*sqrt(253)/253(opposed) | eta 0.20992692278,0.578726394346,0.368799471565 | A2=144
+  up     a 3 b 1 h13 n= 1 | (T,m2) ((-10, 70), (16, 192), (-6, 22)) | TT cosh=sqrt(210)/14(opposed) ; TT cosh=5*sqrt(385)/77(same time dir) ; TT cosh=3*sqrt(66)/22(opposed) | eta 0.264177681483,0.724481111447,0.460303429964 | A2=240
+  up     a 3 b 1 h13 n= 1 | (T,m2) ((-8, 44), (14, 142), (-6, 22)) | TT cosh=41*sqrt(1562)/1562(opposed) ; TT cosh=19*sqrt(2)/22(same time dir) ; TT cosh=30*sqrt(781)/781(opposed) | eta 0.272625474365,0.653680949948,0.381055475583 | A2=119
+  up     a 3 b 2 h23 n= 2 | (T,m2) ((-10, 70), (10, 70), (0, -12)) | TT cosh=38/35(opposed) ; TS sinh=-sqrt(210)/70 ; TS sinh=-sqrt(210)/70 | eta 0.411137533951,0.205568766976,0.205568766976 | A2=219
+  up     a 3 b 2 h23 n= 1 | (T,m2) ((-8, 44), (8, 40), (0, -12)) | TT cosh=6*sqrt(110)/55(opposed) ; TS sinh=-sqrt(33)/33 ; TS sinh=-sqrt(30)/15 | eta 0.530695634814,0.173210252808,0.357485382005 | A2=136
+  up     a 3 b 4 h34 n= 1 | (T,m2) ((-10, 70), (16, 184), (-6, 22)) | TT cosh=29*sqrt(805)/805(opposed) ; TT cosh=23*sqrt(385)/385(same time dir) ; TT cosh=17*sqrt(253)/253(opposed) | eta 0.20992692278,0.578726394346,0.368799471565 | A2=144
+  up     a 3 b 4 h34 n= 1 | (T,m2) ((-10, 70), (16, 192), (-6, 22)) | TT cosh=sqrt(210)/14(opposed) ; TT cosh=5*sqrt(385)/77(same time dir) ; TT cosh=3*sqrt(66)/22(opposed) | eta 0.264177681483,0.724481111447,0.460303429964 | A2=240
+  up     a 3 b 4 h34 n= 1 | (T,m2) ((-8, 44), (14, 142), (-6, 22)) | TT cosh=41*sqrt(1562)/1562(opposed) ; TT cosh=19*sqrt(2)/22(same time dir) ; TT cosh=30*sqrt(781)/781(opposed) | eta 0.272625474365,0.653680949948,0.381055475583 | A2=119
+  up     a 3 b X h3X n= 2 | (T,m2) ((-10, 70), (18, 238), (-8, 44)) | TT cosh=66*sqrt(85)/595(opposed) ; TT cosh=31*sqrt(770)/770(same time dir) ; TT cosh=53*sqrt(2618)/2618(opposed) | eta 0.212541767078,0.479465345716,0.266923578637 | A2=191
+  up     a 3 b X h3X n= 1 | (T,m2) ((-8, 44), (16, 192), (-8, 44)) | TT cosh=2*sqrt(33)/11(opposed) ; TT cosh=13/11(same time dir) ; TT cosh=2*sqrt(33)/11(opposed) | eta 0.297120351668,0.594240703337,0.297120351668 | A2=192
+  up     a 4 b 1 h14 n= 1 | (T,m2) ((-4, 4), (16, 184), (-12, 108)) | TT cosh=5*sqrt(46)/23(opposed) ; TT cosh=sqrt(3)(same time dir) ; TT cosh=2*sqrt(138)/23(opposed) | eta 0.939183575342,1.14621583478,0.207032259438 | A2=216
+  up     a 4 b 1 h14 n= 1 | (T,m2) ((-4, 12), (16, 192), (-12, 108)) | TT cosh=1(opposed) ; TT cosh=1(same time dir) ; TT cosh=1(opposed) | eta 0.0,0.0,0.0 | A2=0
+  up     a 4 b 1 h14 n= 1 | (T,m2) ((-2, -2), (14, 142), (-12, 108)) | TS sinh=8*sqrt(71)/71 ; TS sinh=-sqrt(6)/2 ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.845155999334,1.03171853445,0.186562535114 | A2=135
+  up     a 4 b 2 h24 n= 1 | (T,m2) ((-4, 4), (10, 70), (-6, 22)) | TT cosh=13*sqrt(70)/70(opposed) ; TT cosh=sqrt(22)/2(same time dir) ; TT cosh=2*sqrt(385)/35(opposed) | eta 1.00906484144,1.49661142306,0.487546581624 | A2=99
+  up     a 4 b 2 h24 n= 1 | (T,m2) ((-4, 12), (10, 70), (-6, 22)) | TT cosh=sqrt(210)/14(opposed) ; TT cosh=3*sqrt(66)/22(same time dir) ; TT cosh=4*sqrt(385)/77(opposed) | eta 0.264177681483,0.460303429964,0.196125748481 | A2=15
+  up     a 4 b 2 h24 n= 1 | (T,m2) ((-2, -2), (8, 40), (-6, 22)) | TS sinh=2*sqrt(5)/5 ; TS sinh=-5*sqrt(11)/11 ; TT cosh=8*sqrt(55)/55(opposed) | eta 0.804718956217,1.1989476364,0.394228680182 | A2=36
+  up     a 4 b 3 h34 n= 1 | (T,m2) ((-4, 4), (10, 70), (-6, 22)) | TT cosh=13*sqrt(70)/70(opposed) ; TT cosh=sqrt(22)/2(same time dir) ; TT cosh=2*sqrt(385)/35(opposed) | eta 1.00906484144,1.49661142306,0.487546581624 | A2=99
+  up     a 4 b 3 h34 n= 1 | (T,m2) ((-4, 12), (10, 70), (-6, 22)) | TT cosh=sqrt(210)/14(opposed) ; TT cosh=3*sqrt(66)/22(same time dir) ; TT cosh=4*sqrt(385)/77(opposed) | eta 0.264177681483,0.460303429964,0.196125748481 | A2=15
+  up     a 4 b 3 h34 n= 1 | (T,m2) ((-2, -2), (8, 40), (-6, 22)) | TS sinh=2*sqrt(5)/5 ; TS sinh=-5*sqrt(11)/11 ; TT cosh=8*sqrt(55)/55(opposed) | eta 0.804718956217,1.1989476364,0.394228680182 | A2=36
+  up     a 4 b X h4X n= 1 | (T,m2) ((-4, 4), (18, 238), (-14, 142)) | TT cosh=25*sqrt(238)/238(opposed) ; TT cosh=23*sqrt(142)/142(same time dir) ; TT cosh=94*sqrt(8449)/8449(opposed) | eta 1.0632186345,1.27563683393,0.212418199426 | A2=387
+  up     a 4 b X h4X n= 1 | (T,m2) ((-4, 12), (18, 238), (-14, 142)) | TT cosh=9*sqrt(714)/238(opposed) ; TT cosh=7*sqrt(426)/142(same time dir) ; TT cosh=92*sqrt(8449)/8449(opposed) | eta 0.144439994923,0.186562535114,0.0421225401912 | A2=15
+  up     a 4 b X h4X n= 1 | (T,m2) ((-2, -2), (16, 192), (-14, 142)) | TS sinh=sqrt(6)/2 ; TS sinh=-13*sqrt(71)/71 ; TT cosh=7*sqrt(426)/142(opposed) | eta 1.03171853445,1.21828106956,0.186562535114 | A2=240
+  up     a X b 1 h1X n= 1 | (T,m2) ((-2, -2), (16, 184), (-14, 142)) | TS sinh=5*sqrt(23)/23 ; TS sinh=-11*sqrt(71)/71 ; TT cosh=41*sqrt(1633)/1633(opposed) | eta 0.911158507438,1.08177558605,0.170617078612 | A2=192
+  up     a X b 1 h1X n= 1 | (T,m2) ((-2, -2), (16, 192), (-14, 142)) | TS sinh=sqrt(6)/2 ; TS sinh=-13*sqrt(71)/71 ; TT cosh=7*sqrt(426)/142(opposed) | eta 1.03171853445,1.21828106956,0.186562535114 | A2=240
+  up     a X b 1 h1X n= 1 | (T,m2) ((0, -12), (14, 142), (-14, 142)) | TS sinh=-sqrt(426)/142 ; TS sinh=-sqrt(426)/142 ; TT cosh=74/71(opposed) | eta 0.144843482845,0.144843482845,0.289686965689 | A2=435
+  up     a X b 2 h2X n= 2 | (T,m2) ((-2, -2), (10, 70), (-8, 44)) | TS sinh=6*sqrt(35)/35 ; TS sinh=-7*sqrt(22)/22 ; TT cosh=29*sqrt(770)/770(opposed) | eta 0.891368485452,1.19054287992,0.299174394472 | A2=71
+  up     a X b 2 h2X n= 1 | (T,m2) ((0, -12), (8, 40), (-8, 44)) | TS sinh=-sqrt(30)/15 ; TS sinh=-sqrt(33)/33 ; TT cosh=6*sqrt(110)/55(opposed) | eta 0.357485382005,0.173210252808,0.530695634814 | A2=136
+  up     a X b 3 h3X n= 2 | (T,m2) ((-2, -2), (10, 70), (-8, 44)) | TS sinh=6*sqrt(35)/35 ; TS sinh=-7*sqrt(22)/22 ; TT cosh=29*sqrt(770)/770(opposed) | eta 0.891368485452,1.19054287992,0.299174394472 | A2=71
+  up     a X b 3 h3X n= 1 | (T,m2) ((0, -12), (8, 40), (-8, 44)) | TS sinh=-sqrt(30)/15 ; TS sinh=-sqrt(33)/33 ; TT cosh=6*sqrt(110)/55(opposed) | eta 0.357485382005,0.173210252808,0.530695634814 | A2=136
+  up     a X b 4 h4X n= 1 | (T,m2) ((-2, -2), (16, 184), (-14, 142)) | TS sinh=5*sqrt(23)/23 ; TS sinh=-11*sqrt(71)/71 ; TT cosh=41*sqrt(1633)/1633(opposed) | eta 0.911158507438,1.08177558605,0.170617078612 | A2=192
+  up     a X b 4 h4X n= 1 | (T,m2) ((-2, -2), (16, 192), (-14, 142)) | TS sinh=sqrt(6)/2 ; TS sinh=-13*sqrt(71)/71 ; TT cosh=7*sqrt(426)/142(opposed) | eta 1.03171853445,1.21828106956,0.186562535114 | A2=240
+  up     a X b 4 h4X n= 1 | (T,m2) ((0, -12), (14, 142), (-14, 142)) | TS sinh=-sqrt(426)/142 ; TS sinh=-sqrt(426)/142 ; TT cosh=74/71(opposed) | eta 0.144843482845,0.144843482845,0.289686965689 | A2=435
+
+====== 2b. the same with the older labels (run 1974 triples: left a, right b a conjugate of the same kind, h = -(a+b) a root)
+old-label triples: 96  law of cosines/equal areas: {(True, True): 96}
+(kind, gen a, gen b): n | types a,b,h | distinct (m2a,m2b,m2h) | cosh of (a,b) as exact set ; rapidities
+   ('d', 1, 2) 3 {('T', 'T', 'T'): 2, ('S', 'S', 'T'): 1} {(70, 22, 4): 1, (-2, -2, 4): 1, (22, 70, 4): 1}
+         ('SS cosh=-2', 'TS sinh=sqrt(2)/2', 'TS sinh=sqrt(2)/2') ['1.316957897', '0.6584789485', '0.6584789485']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=13*sqrt(70)/70(opposed)', 'TT cosh=sqrt(22)/2(same time dir)') ['0.4875465816', '1.009064841', '1.496611423']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=sqrt(22)/2(same time dir)', 'TT cosh=13*sqrt(70)/70(opposed)') ['0.4875465816', '1.496611423', '1.009064841']
+   ('d', 1, 3) 3 {('T', 'T', 'T'): 2, ('S', 'S', 'T'): 1} {(70, 22, 8): 1, (-2, -2, 8): 1, (22, 70, 8): 1}
+         ('SS cosh=-3', 'TS sinh=1', 'TS sinh=1') ['1.762747174', '0.881373587', '0.881373587']
+         ('TT cosh=3*sqrt(385)/55(opposed)', 'TT cosh=5*sqrt(11)/11(same time dir)', 'TT cosh=sqrt(35)/5(opposed)') ['0.3726968021', '0.9691521676', '0.5964553655']
+         ('TT cosh=3*sqrt(385)/55(opposed)', 'TT cosh=sqrt(35)/5(opposed)', 'TT cosh=5*sqrt(11)/11(same time dir)') ['0.3726968021', '0.5964553655', '0.9691521676']
+   ('d', 1, 4) 3 {('T', 'T', 'T'): 2, ('S', 'S', 'T'): 1} {(70, 22, 4): 1, (-2, -2, 4): 1, (22, 70, 4): 1}
+         ('SS cosh=-2', 'TS sinh=sqrt(2)/2', 'TS sinh=sqrt(2)/2') ['1.316957897', '0.6584789485', '0.6584789485']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=13*sqrt(70)/70(opposed)', 'TT cosh=sqrt(22)/2(same time dir)') ['0.4875465816', '1.009064841', '1.496611423']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=sqrt(22)/2(same time dir)', 'TT cosh=13*sqrt(70)/70(opposed)') ['0.4875465816', '1.496611423', '1.009064841']
+   ('d', 2, 1) 3 {('T', 'T', 'T'): 2, ('S', 'S', 'T'): 1} {(70, 22, 4): 1, (-2, -2, 4): 1, (22, 70, 4): 1}
+         ('SS cosh=-2', 'TS sinh=sqrt(2)/2', 'TS sinh=sqrt(2)/2') ['1.316957897', '0.6584789485', '0.6584789485']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=13*sqrt(70)/70(opposed)', 'TT cosh=sqrt(22)/2(same time dir)') ['0.4875465816', '1.009064841', '1.496611423']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=sqrt(22)/2(same time dir)', 'TT cosh=13*sqrt(70)/70(opposed)') ['0.4875465816', '1.496611423', '1.009064841']
+   ('d', 2, 3) 3 {('T', 'T', 'T'): 2, ('S', 'S', 'T'): 1} {(70, 22, 4): 1, (-2, -2, 4): 1, (22, 70, 4): 1}
+         ('SS cosh=-2', 'TS sinh=sqrt(2)/2', 'TS sinh=sqrt(2)/2') ['1.316957897', '0.6584789485', '0.6584789485']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=13*sqrt(70)/70(opposed)', 'TT cosh=sqrt(22)/2(same time dir)') ['0.4875465816', '1.009064841', '1.496611423']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=sqrt(22)/2(same time dir)', 'TT cosh=13*sqrt(70)/70(opposed)') ['0.4875465816', '1.496611423', '1.009064841']
+   ('d', 2, 4) 3 {('T', 'T', 'T'): 2, ('S', 'S', 'T'): 1} {(70, 22, 8): 1, (-2, -2, 8): 1, (22, 70, 8): 1}
+         ('SS cosh=-3', 'TS sinh=1', 'TS sinh=1') ['1.762747174', '0.881373587', '0.881373587']
+         ('TT cosh=3*sqrt(385)/55(opposed)', 'TT cosh=5*sqrt(11)/11(same time dir)', 'TT cosh=sqrt(35)/5(opposed)') ['0.3726968021', '0.9691521676', '0.5964553655']
+         ('TT cosh=3*sqrt(385)/55(opposed)', 'TT cosh=sqrt(35)/5(opposed)', 'TT cosh=5*sqrt(11)/11(same time dir)') ['0.3726968021', '0.5964553655', '0.9691521676']
+   ('d', 3, 1) 3 {('T', 'T', 'T'): 2, ('S', 'S', 'T'): 1} {(70, 22, 8): 1, (-2, -2, 8): 1, (22, 70, 8): 1}
+         ('SS cosh=-3', 'TS sinh=1', 'TS sinh=1') ['1.762747174', '0.881373587', '0.881373587']
+         ('TT cosh=3*sqrt(385)/55(opposed)', 'TT cosh=5*sqrt(11)/11(same time dir)', 'TT cosh=sqrt(35)/5(opposed)') ['0.3726968021', '0.9691521676', '0.5964553655']
+         ('TT cosh=3*sqrt(385)/55(opposed)', 'TT cosh=sqrt(35)/5(opposed)', 'TT cosh=5*sqrt(11)/11(same time dir)') ['0.3726968021', '0.5964553655', '0.9691521676']
+   ('d', 3, 2) 3 {('T', 'T', 'T'): 2, ('S', 'S', 'T'): 1} {(70, 22, 4): 1, (-2, -2, 4): 1, (22, 70, 4): 1}
+         ('SS cosh=-2', 'TS sinh=sqrt(2)/2', 'TS sinh=sqrt(2)/2') ['1.316957897', '0.6584789485', '0.6584789485']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=13*sqrt(70)/70(opposed)', 'TT cosh=sqrt(22)/2(same time dir)') ['0.4875465816', '1.009064841', '1.496611423']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=sqrt(22)/2(same time dir)', 'TT cosh=13*sqrt(70)/70(opposed)') ['0.4875465816', '1.496611423', '1.009064841']
+   ('d', 3, 4) 3 {('T', 'T', 'T'): 2, ('S', 'S', 'T'): 1} {(70, 22, 4): 1, (-2, -2, 4): 1, (22, 70, 4): 1}
+         ('SS cosh=-2', 'TS sinh=sqrt(2)/2', 'TS sinh=sqrt(2)/2') ['1.316957897', '0.6584789485', '0.6584789485']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=13*sqrt(70)/70(opposed)', 'TT cosh=sqrt(22)/2(same time dir)') ['0.4875465816', '1.009064841', '1.496611423']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=sqrt(22)/2(same time dir)', 'TT cosh=13*sqrt(70)/70(opposed)') ['0.4875465816', '1.496611423', '1.009064841']
+   ('d', 4, 1) 3 {('T', 'T', 'T'): 2, ('S', 'S', 'T'): 1} {(70, 22, 4): 1, (-2, -2, 4): 1, (22, 70, 4): 1}
+         ('SS cosh=-2', 'TS sinh=sqrt(2)/2', 'TS sinh=sqrt(2)/2') ['1.316957897', '0.6584789485', '0.6584789485']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=13*sqrt(70)/70(opposed)', 'TT cosh=sqrt(22)/2(same time dir)') ['0.4875465816', '1.009064841', '1.496611423']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=sqrt(22)/2(same time dir)', 'TT cosh=13*sqrt(70)/70(opposed)') ['0.4875465816', '1.496611423', '1.009064841']
+   ('d', 4, 2) 3 {('T', 'T', 'T'): 2, ('S', 'S', 'T'): 1} {(70, 22, 8): 1, (-2, -2, 8): 1, (22, 70, 8): 1}
+         ('SS cosh=-3', 'TS sinh=1', 'TS sinh=1') ['1.762747174', '0.881373587', '0.881373587']
+         ('TT cosh=3*sqrt(385)/55(opposed)', 'TT cosh=5*sqrt(11)/11(same time dir)', 'TT cosh=sqrt(35)/5(opposed)') ['0.3726968021', '0.9691521676', '0.5964553655']
+         ('TT cosh=3*sqrt(385)/55(opposed)', 'TT cosh=sqrt(35)/5(opposed)', 'TT cosh=5*sqrt(11)/11(same time dir)') ['0.3726968021', '0.5964553655', '0.9691521676']
+   ('d', 4, 3) 3 {('T', 'T', 'T'): 2, ('S', 'S', 'T'): 1} {(70, 22, 4): 1, (-2, -2, 4): 1, (22, 70, 4): 1}
+         ('SS cosh=-2', 'TS sinh=sqrt(2)/2', 'TS sinh=sqrt(2)/2') ['1.316957897', '0.6584789485', '0.6584789485']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=13*sqrt(70)/70(opposed)', 'TT cosh=sqrt(22)/2(same time dir)') ['0.4875465816', '1.009064841', '1.496611423']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=sqrt(22)/2(same time dir)', 'TT cosh=13*sqrt(70)/70(opposed)') ['0.4875465816', '1.496611423', '1.009064841']
+   ('e', 1, 2) 1 {('T', 'T', 'T'): 1} {(238, 142, 4): 1}
+         ('TT cosh=94*sqrt(8449)/8449(opposed)', 'TT cosh=25*sqrt(238)/238(opposed)', 'TT cosh=23*sqrt(142)/142(same time dir)') ['0.2124181994', '1.063218635', '1.275636834']
+   ('e', 1, 3) 1 {('T', 'T', 'T'): 1} {(238, 142, 8): 1}
+         ('TT cosh=93*sqrt(8449)/8449(opposed)', 'TT cosh=13*sqrt(119)/119(opposed)', 'TT cosh=11*sqrt(71)/71(same time dir)') ['0.1532546382', '0.6097176192', '0.7629722574']
+   ('e', 1, 4) 1 {('T', 'T', 'T'): 1} {(238, 142, 4): 1}
+         ('TT cosh=94*sqrt(8449)/8449(opposed)', 'TT cosh=25*sqrt(238)/238(opposed)', 'TT cosh=23*sqrt(142)/142(same time dir)') ['0.2124181994', '1.063218635', '1.275636834']
+   ('e', 2, 1) 1 {('T', 'T', 'T'): 1} {(238, 142, 4): 1}
+         ('TT cosh=94*sqrt(8449)/8449(opposed)', 'TT cosh=25*sqrt(238)/238(opposed)', 'TT cosh=23*sqrt(142)/142(same time dir)') ['0.2124181994', '1.063218635', '1.275636834']
+   ('e', 2, 3) 1 {('T', 'T', 'T'): 1} {(238, 142, 4): 1}
+         ('TT cosh=94*sqrt(8449)/8449(opposed)', 'TT cosh=25*sqrt(238)/238(opposed)', 'TT cosh=23*sqrt(142)/142(same time dir)') ['0.2124181994', '1.063218635', '1.275636834']
+   ('e', 2, 4) 1 {('T', 'T', 'T'): 1} {(238, 142, 8): 1}
+         ('TT cosh=93*sqrt(8449)/8449(opposed)', 'TT cosh=13*sqrt(119)/119(opposed)', 'TT cosh=11*sqrt(71)/71(same time dir)') ['0.1532546382', '0.6097176192', '0.7629722574']
+   ('e', 3, 1) 1 {('T', 'T', 'T'): 1} {(238, 142, 8): 1}
+         ('TT cosh=93*sqrt(8449)/8449(opposed)', 'TT cosh=13*sqrt(119)/119(opposed)', 'TT cosh=11*sqrt(71)/71(same time dir)') ['0.1532546382', '0.6097176192', '0.7629722574']
+   ('e', 3, 2) 1 {('T', 'T', 'T'): 1} {(238, 142, 4): 1}
+         ('TT cosh=94*sqrt(8449)/8449(opposed)', 'TT cosh=25*sqrt(238)/238(opposed)', 'TT cosh=23*sqrt(142)/142(same time dir)') ['0.2124181994', '1.063218635', '1.275636834']
+   ('e', 3, 4) 1 {('T', 'T', 'T'): 1} {(238, 142, 4): 1}
+         ('TT cosh=94*sqrt(8449)/8449(opposed)', 'TT cosh=25*sqrt(238)/238(opposed)', 'TT cosh=23*sqrt(142)/142(same time dir)') ['0.2124181994', '1.063218635', '1.275636834']
+   ('e', 4, 1) 1 {('T', 'T', 'T'): 1} {(238, 142, 4): 1}
+         ('TT cosh=94*sqrt(8449)/8449(opposed)', 'TT cosh=25*sqrt(238)/238(opposed)', 'TT cosh=23*sqrt(142)/142(same time dir)') ['0.2124181994', '1.063218635', '1.275636834']
+   ('e', 4, 2) 1 {('T', 'T', 'T'): 1} {(238, 142, 8): 1}
+         ('TT cosh=93*sqrt(8449)/8449(opposed)', 'TT cosh=13*sqrt(119)/119(opposed)', 'TT cosh=11*sqrt(71)/71(same time dir)') ['0.1532546382', '0.6097176192', '0.7629722574']
+   ('e', 4, 3) 1 {('T', 'T', 'T'): 1} {(238, 142, 4): 1}
+         ('TT cosh=94*sqrt(8449)/8449(opposed)', 'TT cosh=25*sqrt(238)/238(opposed)', 'TT cosh=23*sqrt(142)/142(same time dir)') ['0.2124181994', '1.063218635', '1.275636834']
+   ('nu', 1, 2) 1 {('T', 'T', 'T'): 1} {(22, 70, 4): 1}
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=sqrt(22)/2(same time dir)', 'TT cosh=13*sqrt(70)/70(opposed)') ['0.4875465816', '1.496611423', '1.009064841']
+   ('nu', 1, 3) 1 {('T', 'T', 'T'): 1} {(22, 70, 8): 1}
+         ('TT cosh=3*sqrt(385)/55(opposed)', 'TT cosh=5*sqrt(11)/11(same time dir)', 'TT cosh=sqrt(35)/5(opposed)') ['0.3726968021', '0.9691521676', '0.5964553655']
+   ('nu', 1, 4) 1 {('T', 'T', 'T'): 1} {(22, 70, 4): 1}
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=sqrt(22)/2(same time dir)', 'TT cosh=13*sqrt(70)/70(opposed)') ['0.4875465816', '1.496611423', '1.009064841']
+   ('nu', 2, 1) 1 {('T', 'T', 'T'): 1} {(22, 70, 4): 1}
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=sqrt(22)/2(same time dir)', 'TT cosh=13*sqrt(70)/70(opposed)') ['0.4875465816', '1.496611423', '1.009064841']
+   ('nu', 2, 3) 1 {('T', 'T', 'T'): 1} {(22, 70, 4): 1}
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=sqrt(22)/2(same time dir)', 'TT cosh=13*sqrt(70)/70(opposed)') ['0.4875465816', '1.496611423', '1.009064841']
+   ('nu', 2, 4) 1 {('T', 'T', 'T'): 1} {(22, 70, 8): 1}
+         ('TT cosh=3*sqrt(385)/55(opposed)', 'TT cosh=5*sqrt(11)/11(same time dir)', 'TT cosh=sqrt(35)/5(opposed)') ['0.3726968021', '0.9691521676', '0.5964553655']
+   ('nu', 3, 1) 1 {('T', 'T', 'T'): 1} {(22, 70, 8): 1}
+         ('TT cosh=3*sqrt(385)/55(opposed)', 'TT cosh=5*sqrt(11)/11(same time dir)', 'TT cosh=sqrt(35)/5(opposed)') ['0.3726968021', '0.9691521676', '0.5964553655']
+   ('nu', 3, 2) 1 {('T', 'T', 'T'): 1} {(22, 70, 4): 1}
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=sqrt(22)/2(same time dir)', 'TT cosh=13*sqrt(70)/70(opposed)') ['0.4875465816', '1.496611423', '1.009064841']
+   ('nu', 3, 4) 1 {('T', 'T', 'T'): 1} {(22, 70, 4): 1}
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=sqrt(22)/2(same time dir)', 'TT cosh=13*sqrt(70)/70(opposed)') ['0.4875465816', '1.496611423', '1.009064841']
+   ('nu', 4, 1) 1 {('T', 'T', 'T'): 1} {(22, 70, 4): 1}
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=sqrt(22)/2(same time dir)', 'TT cosh=13*sqrt(70)/70(opposed)') ['0.4875465816', '1.496611423', '1.009064841']
+   ('nu', 4, 2) 1 {('T', 'T', 'T'): 1} {(22, 70, 8): 1}
+         ('TT cosh=3*sqrt(385)/55(opposed)', 'TT cosh=5*sqrt(11)/11(same time dir)', 'TT cosh=sqrt(35)/5(opposed)') ['0.3726968021', '0.9691521676', '0.5964553655']
+   ('nu', 4, 3) 1 {('T', 'T', 'T'): 1} {(22, 70, 4): 1}
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=sqrt(22)/2(same time dir)', 'TT cosh=13*sqrt(70)/70(opposed)') ['0.4875465816', '1.496611423', '1.009064841']
+   ('u', 1, 2) 3 {('S', 'S', 'T'): 1, ('T', 'T', 'T'): 2} {(-2, -2, 4): 1, (70, 22, 4): 1, (238, 142, 4): 1}
+         ('SS cosh=-2', 'TS sinh=sqrt(2)/2', 'TS sinh=sqrt(2)/2') ['1.316957897', '0.6584789485', '0.6584789485']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=13*sqrt(70)/70(opposed)', 'TT cosh=sqrt(22)/2(same time dir)') ['0.4875465816', '1.009064841', '1.496611423']
+         ('TT cosh=94*sqrt(8449)/8449(opposed)', 'TT cosh=25*sqrt(238)/238(opposed)', 'TT cosh=23*sqrt(142)/142(same time dir)') ['0.2124181994', '1.063218635', '1.275636834']
+   ('u', 1, 3) 3 {('S', 'S', 'T'): 1, ('T', 'T', 'T'): 2} {(-2, -2, 8): 1, (70, 22, 8): 1, (238, 142, 8): 1}
+         ('SS cosh=-3', 'TS sinh=1', 'TS sinh=1') ['1.762747174', '0.881373587', '0.881373587']
+         ('TT cosh=3*sqrt(385)/55(opposed)', 'TT cosh=sqrt(35)/5(opposed)', 'TT cosh=5*sqrt(11)/11(same time dir)') ['0.3726968021', '0.5964553655', '0.9691521676']
+         ('TT cosh=93*sqrt(8449)/8449(opposed)', 'TT cosh=13*sqrt(119)/119(opposed)', 'TT cosh=11*sqrt(71)/71(same time dir)') ['0.1532546382', '0.6097176192', '0.7629722574']
+   ('u', 1, 4) 3 {('S', 'S', 'T'): 1, ('T', 'T', 'T'): 2} {(-2, -2, 4): 1, (70, 22, 4): 1, (238, 142, 4): 1}
+         ('SS cosh=-2', 'TS sinh=sqrt(2)/2', 'TS sinh=sqrt(2)/2') ['1.316957897', '0.6584789485', '0.6584789485']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=13*sqrt(70)/70(opposed)', 'TT cosh=sqrt(22)/2(same time dir)') ['0.4875465816', '1.009064841', '1.496611423']
+         ('TT cosh=94*sqrt(8449)/8449(opposed)', 'TT cosh=25*sqrt(238)/238(opposed)', 'TT cosh=23*sqrt(142)/142(same time dir)') ['0.2124181994', '1.063218635', '1.275636834']
+   ('u', 2, 1) 3 {('S', 'S', 'T'): 1, ('T', 'T', 'T'): 2} {(-2, -2, 4): 1, (70, 22, 4): 1, (238, 142, 4): 1}
+         ('SS cosh=-2', 'TS sinh=sqrt(2)/2', 'TS sinh=sqrt(2)/2') ['1.316957897', '0.6584789485', '0.6584789485']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=13*sqrt(70)/70(opposed)', 'TT cosh=sqrt(22)/2(same time dir)') ['0.4875465816', '1.009064841', '1.496611423']
+         ('TT cosh=94*sqrt(8449)/8449(opposed)', 'TT cosh=25*sqrt(238)/238(opposed)', 'TT cosh=23*sqrt(142)/142(same time dir)') ['0.2124181994', '1.063218635', '1.275636834']
+   ('u', 2, 3) 3 {('S', 'S', 'T'): 1, ('T', 'T', 'T'): 2} {(-2, -2, 4): 1, (70, 22, 4): 1, (238, 142, 4): 1}
+         ('SS cosh=-2', 'TS sinh=sqrt(2)/2', 'TS sinh=sqrt(2)/2') ['1.316957897', '0.6584789485', '0.6584789485']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=13*sqrt(70)/70(opposed)', 'TT cosh=sqrt(22)/2(same time dir)') ['0.4875465816', '1.009064841', '1.496611423']
+         ('TT cosh=94*sqrt(8449)/8449(opposed)', 'TT cosh=25*sqrt(238)/238(opposed)', 'TT cosh=23*sqrt(142)/142(same time dir)') ['0.2124181994', '1.063218635', '1.275636834']
+   ('u', 2, 4) 3 {('S', 'S', 'T'): 1, ('T', 'T', 'T'): 2} {(-2, -2, 8): 1, (70, 22, 8): 1, (238, 142, 8): 1}
+         ('SS cosh=-3', 'TS sinh=1', 'TS sinh=1') ['1.762747174', '0.881373587', '0.881373587']
+         ('TT cosh=3*sqrt(385)/55(opposed)', 'TT cosh=sqrt(35)/5(opposed)', 'TT cosh=5*sqrt(11)/11(same time dir)') ['0.3726968021', '0.5964553655', '0.9691521676']
+         ('TT cosh=93*sqrt(8449)/8449(opposed)', 'TT cosh=13*sqrt(119)/119(opposed)', 'TT cosh=11*sqrt(71)/71(same time dir)') ['0.1532546382', '0.6097176192', '0.7629722574']
+   ('u', 3, 1) 3 {('S', 'S', 'T'): 1, ('T', 'T', 'T'): 2} {(-2, -2, 8): 1, (70, 22, 8): 1, (238, 142, 8): 1}
+         ('SS cosh=-3', 'TS sinh=1', 'TS sinh=1') ['1.762747174', '0.881373587', '0.881373587']
+         ('TT cosh=3*sqrt(385)/55(opposed)', 'TT cosh=sqrt(35)/5(opposed)', 'TT cosh=5*sqrt(11)/11(same time dir)') ['0.3726968021', '0.5964553655', '0.9691521676']
+         ('TT cosh=93*sqrt(8449)/8449(opposed)', 'TT cosh=13*sqrt(119)/119(opposed)', 'TT cosh=11*sqrt(71)/71(same time dir)') ['0.1532546382', '0.6097176192', '0.7629722574']
+   ('u', 3, 2) 3 {('S', 'S', 'T'): 1, ('T', 'T', 'T'): 2} {(-2, -2, 4): 1, (70, 22, 4): 1, (238, 142, 4): 1}
+         ('SS cosh=-2', 'TS sinh=sqrt(2)/2', 'TS sinh=sqrt(2)/2') ['1.316957897', '0.6584789485', '0.6584789485']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=13*sqrt(70)/70(opposed)', 'TT cosh=sqrt(22)/2(same time dir)') ['0.4875465816', '1.009064841', '1.496611423']
+         ('TT cosh=94*sqrt(8449)/8449(opposed)', 'TT cosh=25*sqrt(238)/238(opposed)', 'TT cosh=23*sqrt(142)/142(same time dir)') ['0.2124181994', '1.063218635', '1.275636834']
+   ('u', 3, 4) 3 {('S', 'S', 'T'): 1, ('T', 'T', 'T'): 2} {(-2, -2, 4): 1, (70, 22, 4): 1, (238, 142, 4): 1}
+         ('SS cosh=-2', 'TS sinh=sqrt(2)/2', 'TS sinh=sqrt(2)/2') ['1.316957897', '0.6584789485', '0.6584789485']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=13*sqrt(70)/70(opposed)', 'TT cosh=sqrt(22)/2(same time dir)') ['0.4875465816', '1.009064841', '1.496611423']
+         ('TT cosh=94*sqrt(8449)/8449(opposed)', 'TT cosh=25*sqrt(238)/238(opposed)', 'TT cosh=23*sqrt(142)/142(same time dir)') ['0.2124181994', '1.063218635', '1.275636834']
+   ('u', 4, 1) 3 {('S', 'S', 'T'): 1, ('T', 'T', 'T'): 2} {(-2, -2, 4): 1, (70, 22, 4): 1, (238, 142, 4): 1}
+         ('SS cosh=-2', 'TS sinh=sqrt(2)/2', 'TS sinh=sqrt(2)/2') ['1.316957897', '0.6584789485', '0.6584789485']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=13*sqrt(70)/70(opposed)', 'TT cosh=sqrt(22)/2(same time dir)') ['0.4875465816', '1.009064841', '1.496611423']
+         ('TT cosh=94*sqrt(8449)/8449(opposed)', 'TT cosh=25*sqrt(238)/238(opposed)', 'TT cosh=23*sqrt(142)/142(same time dir)') ['0.2124181994', '1.063218635', '1.275636834']
+   ('u', 4, 2) 3 {('S', 'S', 'T'): 1, ('T', 'T', 'T'): 2} {(-2, -2, 8): 1, (70, 22, 8): 1, (238, 142, 8): 1}
+         ('SS cosh=-3', 'TS sinh=1', 'TS sinh=1') ['1.762747174', '0.881373587', '0.881373587']
+         ('TT cosh=3*sqrt(385)/55(opposed)', 'TT cosh=sqrt(35)/5(opposed)', 'TT cosh=5*sqrt(11)/11(same time dir)') ['0.3726968021', '0.5964553655', '0.9691521676']
+         ('TT cosh=93*sqrt(8449)/8449(opposed)', 'TT cosh=13*sqrt(119)/119(opposed)', 'TT cosh=11*sqrt(71)/71(same time dir)') ['0.1532546382', '0.6097176192', '0.7629722574']
+   ('u', 4, 3) 3 {('S', 'S', 'T'): 1, ('T', 'T', 'T'): 2} {(-2, -2, 4): 1, (70, 22, 4): 1, (238, 142, 4): 1}
+         ('SS cosh=-2', 'TS sinh=sqrt(2)/2', 'TS sinh=sqrt(2)/2') ['1.316957897', '0.6584789485', '0.6584789485']
+         ('TT cosh=2*sqrt(385)/35(opposed)', 'TT cosh=13*sqrt(70)/70(opposed)', 'TT cosh=sqrt(22)/2(same time dir)') ['0.4875465816', '1.009064841', '1.496611423']
+         ('TT cosh=94*sqrt(8449)/8449(opposed)', 'TT cosh=25*sqrt(238)/238(opposed)', 'TT cosh=23*sqrt(142)/142(same time dir)') ['0.2124181994', '1.063218635', '1.275636834']
+
+====== 3. sizes from rapidities (a guide only): joining root on a pair holding X (tick's labels), three generations = the places outside the pair
+  pair 1X gens ['2', '3', '4'] term lepton
+     gen 2 x1: (T,m2)=((10, 70), (-24, 432), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=sqrt(210)/14(opposed) ; TT cosh=11*sqrt(2485)/497(same time dir) ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.2641776815,0.4507402166,0.1865625351
+     gen 3 x1: (T,m2)=((10, 70), (-24, 432), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=sqrt(210)/14(opposed) ; TT cosh=11*sqrt(2485)/497(same time dir) ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.2641776815,0.4507402166,0.1865625351
+     gen 4 x1: (T,m2)=((4, 4), (-18, 238), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=25*sqrt(238)/238(opposed) ; TT cosh=23*sqrt(142)/142(same time dir) ; TT cosh=94*sqrt(8449)/8449(opposed) | eta 1.063218635,1.275636834,0.2124181994
+  pair 1X gens ['2', '3', '4'] term down
+     gen 2 x1: (T,m2)=((-6, 22), (-8, 48), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=3*sqrt(66)/22(same time dir) ; TT cosh=29*sqrt(781)/781(opposed) ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.46030343,0.2737408948,0.1865625351
+     gen 2 x1: (T,m2)=((-4, 12), (-10, 70), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=sqrt(210)/14(same time dir) ; TT cosh=7*sqrt(426)/142(opposed) ; TT cosh=10*sqrt(2485)/497(opposed) | eta 0.2641776815,0.1865625351,0.07761514637
+     gen 2 x1: (T,m2)=((-6, 22), (-8, 40), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=2*sqrt(55)/11(same time dir) ; TT cosh=31*sqrt(781)/781(opposed) ; TT cosh=4*sqrt(355)/71(opposed) | eta 0.8122332596,0.4633213728,0.3489118869
+     gen 3 x1: (T,m2)=((-6, 22), (-8, 48), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=3*sqrt(66)/22(same time dir) ; TT cosh=29*sqrt(781)/781(opposed) ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.46030343,0.2737408948,0.1865625351
+     gen 3 x1: (T,m2)=((-4, 12), (-10, 70), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=sqrt(210)/14(same time dir) ; TT cosh=7*sqrt(426)/142(opposed) ; TT cosh=10*sqrt(2485)/497(opposed) | eta 0.2641776815,0.1865625351,0.07761514637
+     gen 3 x1: (T,m2)=((-6, 22), (-8, 40), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=2*sqrt(55)/11(same time dir) ; TT cosh=31*sqrt(781)/781(opposed) ; TT cosh=4*sqrt(355)/71(opposed) | eta 0.8122332596,0.4633213728,0.3489118869
+     gen 4 x1: (T,m2)=((0, -12), (-14, 142), (14, 142))  types ('TS', 'TS', 'TT')  TS sinh=-sqrt(426)/142 ; TS sinh=-sqrt(426)/142 ; TT cosh=74/71(opposed) | eta 0.1448434828,0.1448434828,0.2896869657
+     gen 4 x1: (T,m2)=((2, -2), (-16, 184), (14, 142))  types ('TS', 'TS', 'TT')  TS sinh=5*sqrt(23)/23 ; TS sinh=-11*sqrt(71)/71 ; TT cosh=41*sqrt(1633)/1633(opposed) | eta 0.9111585074,1.081775586,0.1706170786
+     gen 4 x1: (T,m2)=((0, -4), (-14, 142), (14, 142))  types ('TS', 'TS', 'TT')  TS sinh=-sqrt(142)/142 ; TS sinh=-sqrt(142)/142 ; TT cosh=72/71(opposed) | eta 0.0838199512,0.0838199512,0.1676399024
+  pair 2X gens ['1', '3', '4'] term lepton
+     gen 1 x1: (T,m2)=((10, 70), (-18, 238), (8, 44))  types ('TT', 'TT', 'TT')  TT cosh=66*sqrt(85)/595(opposed) ; TT cosh=31*sqrt(770)/770(same time dir) ; TT cosh=53*sqrt(2618)/2618(opposed) | eta 0.2125417671,0.4794653457,0.2669235786
+     gen 3 x1: (T,m2)=((16, 188), (-24, 432), (8, 44))  types ('TT', 'TT', 'TT')  TT cosh=4*sqrt(141)/47(opposed) ; TT cosh=25*sqrt(517)/517(same time dir) ; TT cosh=2*sqrt(33)/11(opposed) | eta 0.1453526303,0.442472982,0.2971203517
+     gen 4 x1: (T,m2)=((10, 70), (-18, 238), (8, 44))  types ('TT', 'TT', 'TT')  TT cosh=66*sqrt(85)/595(opposed) ; TT cosh=31*sqrt(770)/770(same time dir) ; TT cosh=53*sqrt(2618)/2618(opposed) | eta 0.2125417671,0.4794653457,0.2669235786
+  pair 2X gens ['1', '3', '4'] term down
+     gen 1 x1: (T,m2)=((0, -4), (-8, 48), (8, 44))  types ('TS', 'TS', 'TT')  TS sinh=0 ; TS sinh=-sqrt(11)/11 ; TT cosh=2*sqrt(33)/11(opposed) | eta 0.0,0.2971203517,0.2971203517
+     gen 1 x1: (T,m2)=((2, -2), (-10, 70), (8, 44))  types ('TS', 'TS', 'TT')  TS sinh=6*sqrt(35)/35 ; TS sinh=-7*sqrt(22)/22 ; TT cosh=29*sqrt(770)/770(opposed) | eta 0.8913684855,1.19054288,0.2991743945
+     gen 1 x1: (T,m2)=((0, -12), (-8, 40), (8, 44))  types ('TS', 'TS', 'TT')  TS sinh=-sqrt(30)/15 ; TS sinh=-sqrt(33)/33 ; TT cosh=6*sqrt(110)/55(opposed) | eta 0.357485382,0.1732102528,0.5306956348
+     gen 3 x2: (T,m2)=((-6, 22), (-2, -2), (8, 44))  types ('TS', 'TT', 'TS')  TS sinh=-6*sqrt(11)/11 ; TT cosh=17*sqrt(2)/22(opposed) ; TS sinh=5*sqrt(22)/22 | eta 1.354836125,0.4275524163,0.9272837086
+     gen 3 x1: (T,m2)=((-4, 12), (-4, 8), (8, 44))  types ('TT', 'TT', 'TT')  TT cosh=sqrt(6)/2(same time dir) ; TT cosh=2*sqrt(33)/11(opposed) ; TT cosh=5*sqrt(22)/22(opposed) | eta 0.6584789485,0.2971203517,0.3613585968
+     gen 4 x1: (T,m2)=((0, -12), (-8, 40), (8, 44))  types ('TS', 'TS', 'TT')  TS sinh=-sqrt(30)/15 ; TS sinh=-sqrt(33)/33 ; TT cosh=6*sqrt(110)/55(opposed) | eta 0.357485382,0.1732102528,0.5306956348
+     gen 4 x1: (T,m2)=((2, -2), (-10, 70), (8, 44))  types ('TS', 'TS', 'TT')  TS sinh=6*sqrt(35)/35 ; TS sinh=-7*sqrt(22)/22 ; TT cosh=29*sqrt(770)/770(opposed) | eta 0.8913684855,1.19054288,0.2991743945
+     gen 4 x1: (T,m2)=((0, -4), (-8, 48), (8, 44))  types ('TS', 'TS', 'TT')  TS sinh=0 ; TS sinh=-sqrt(11)/11 ; TT cosh=2*sqrt(33)/11(opposed) | eta 0.0,0.2971203517,0.2971203517
+  pair 3X gens ['1', '2', '4'] term lepton
+     gen 1 x1: (T,m2)=((10, 70), (-18, 238), (8, 44))  types ('TT', 'TT', 'TT')  TT cosh=66*sqrt(85)/595(opposed) ; TT cosh=31*sqrt(770)/770(same time dir) ; TT cosh=53*sqrt(2618)/2618(opposed) | eta 0.2125417671,0.4794653457,0.2669235786
+     gen 2 x1: (T,m2)=((16, 188), (-24, 432), (8, 44))  types ('TT', 'TT', 'TT')  TT cosh=4*sqrt(141)/47(opposed) ; TT cosh=25*sqrt(517)/517(same time dir) ; TT cosh=2*sqrt(33)/11(opposed) | eta 0.1453526303,0.442472982,0.2971203517
+     gen 4 x1: (T,m2)=((10, 70), (-18, 238), (8, 44))  types ('TT', 'TT', 'TT')  TT cosh=66*sqrt(85)/595(opposed) ; TT cosh=31*sqrt(770)/770(same time dir) ; TT cosh=53*sqrt(2618)/2618(opposed) | eta 0.2125417671,0.4794653457,0.2669235786
+  pair 3X gens ['1', '2', '4'] term down
+     gen 1 x1: (T,m2)=((0, -4), (-8, 48), (8, 44))  types ('TS', 'TS', 'TT')  TS sinh=0 ; TS sinh=-sqrt(11)/11 ; TT cosh=2*sqrt(33)/11(opposed) | eta 0.0,0.2971203517,0.2971203517
+     gen 1 x1: (T,m2)=((2, -2), (-10, 70), (8, 44))  types ('TS', 'TS', 'TT')  TS sinh=6*sqrt(35)/35 ; TS sinh=-7*sqrt(22)/22 ; TT cosh=29*sqrt(770)/770(opposed) | eta 0.8913684855,1.19054288,0.2991743945
+     gen 1 x1: (T,m2)=((0, -12), (-8, 40), (8, 44))  types ('TS', 'TS', 'TT')  TS sinh=-sqrt(30)/15 ; TS sinh=-sqrt(33)/33 ; TT cosh=6*sqrt(110)/55(opposed) | eta 0.357485382,0.1732102528,0.5306956348
+     gen 2 x2: (T,m2)=((-6, 22), (-2, -2), (8, 44))  types ('TS', 'TT', 'TS')  TS sinh=-6*sqrt(11)/11 ; TT cosh=17*sqrt(2)/22(opposed) ; TS sinh=5*sqrt(22)/22 | eta 1.354836125,0.4275524163,0.9272837086
+     gen 2 x1: (T,m2)=((-4, 12), (-4, 8), (8, 44))  types ('TT', 'TT', 'TT')  TT cosh=sqrt(6)/2(same time dir) ; TT cosh=2*sqrt(33)/11(opposed) ; TT cosh=5*sqrt(22)/22(opposed) | eta 0.6584789485,0.2971203517,0.3613585968
+     gen 4 x1: (T,m2)=((0, -12), (-8, 40), (8, 44))  types ('TS', 'TS', 'TT')  TS sinh=-sqrt(30)/15 ; TS sinh=-sqrt(33)/33 ; TT cosh=6*sqrt(110)/55(opposed) | eta 0.357485382,0.1732102528,0.5306956348
+     gen 4 x1: (T,m2)=((2, -2), (-10, 70), (8, 44))  types ('TS', 'TS', 'TT')  TS sinh=6*sqrt(35)/35 ; TS sinh=-7*sqrt(22)/22 ; TT cosh=29*sqrt(770)/770(opposed) | eta 0.8913684855,1.19054288,0.2991743945
+     gen 4 x1: (T,m2)=((0, -4), (-8, 48), (8, 44))  types ('TS', 'TS', 'TT')  TS sinh=0 ; TS sinh=-sqrt(11)/11 ; TT cosh=2*sqrt(33)/11(opposed) | eta 0.0,0.2971203517,0.2971203517
+  pair 4X gens ['1', '2', '3'] term lepton
+     gen 1 x1: (T,m2)=((4, 4), (-18, 238), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=25*sqrt(238)/238(opposed) ; TT cosh=23*sqrt(142)/142(same time dir) ; TT cosh=94*sqrt(8449)/8449(opposed) | eta 1.063218635,1.275636834,0.2124181994
+     gen 2 x1: (T,m2)=((10, 70), (-24, 432), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=sqrt(210)/14(opposed) ; TT cosh=11*sqrt(2485)/497(same time dir) ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.2641776815,0.4507402166,0.1865625351
+     gen 3 x1: (T,m2)=((10, 70), (-24, 432), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=sqrt(210)/14(opposed) ; TT cosh=11*sqrt(2485)/497(same time dir) ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.2641776815,0.4507402166,0.1865625351
+  pair 4X gens ['1', '2', '3'] term down
+     gen 1 x1: (T,m2)=((0, -4), (-14, 142), (14, 142))  types ('TS', 'TS', 'TT')  TS sinh=-sqrt(142)/142 ; TS sinh=-sqrt(142)/142 ; TT cosh=72/71(opposed) | eta 0.0838199512,0.0838199512,0.1676399024
+     gen 1 x1: (T,m2)=((2, -2), (-16, 184), (14, 142))  types ('TS', 'TS', 'TT')  TS sinh=5*sqrt(23)/23 ; TS sinh=-11*sqrt(71)/71 ; TT cosh=41*sqrt(1633)/1633(opposed) | eta 0.9111585074,1.081775586,0.1706170786
+     gen 1 x1: (T,m2)=((0, -12), (-14, 142), (14, 142))  types ('TS', 'TS', 'TT')  TS sinh=-sqrt(426)/142 ; TS sinh=-sqrt(426)/142 ; TT cosh=74/71(opposed) | eta 0.1448434828,0.1448434828,0.2896869657
+     gen 2 x1: (T,m2)=((-6, 22), (-8, 40), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=2*sqrt(55)/11(same time dir) ; TT cosh=31*sqrt(781)/781(opposed) ; TT cosh=4*sqrt(355)/71(opposed) | eta 0.8122332596,0.4633213728,0.3489118869
+     gen 2 x1: (T,m2)=((-4, 12), (-10, 70), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=sqrt(210)/14(same time dir) ; TT cosh=7*sqrt(426)/142(opposed) ; TT cosh=10*sqrt(2485)/497(opposed) | eta 0.2641776815,0.1865625351,0.07761514637
+     gen 2 x1: (T,m2)=((-6, 22), (-8, 48), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=3*sqrt(66)/22(same time dir) ; TT cosh=29*sqrt(781)/781(opposed) ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.46030343,0.2737408948,0.1865625351
+     gen 3 x1: (T,m2)=((-6, 22), (-8, 40), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=2*sqrt(55)/11(same time dir) ; TT cosh=31*sqrt(781)/781(opposed) ; TT cosh=4*sqrt(355)/71(opposed) | eta 0.8122332596,0.4633213728,0.3489118869
+     gen 3 x1: (T,m2)=((-4, 12), (-10, 70), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=sqrt(210)/14(same time dir) ; TT cosh=7*sqrt(426)/142(opposed) ; TT cosh=10*sqrt(2485)/497(opposed) | eta 0.2641776815,0.1865625351,0.07761514637
+     gen 3 x1: (T,m2)=((-6, 22), (-8, 48), (14, 142))  types ('TT', 'TT', 'TT')  TT cosh=3*sqrt(66)/22(same time dir) ; TT cosh=29*sqrt(781)/781(opposed) ; TT cosh=7*sqrt(426)/142(opposed) | eta 0.46030343,0.2737408948,0.1865625351
+
+  per (pair, term, side pair): eta over the three generations (if one value each), e^eta, e^(2 eta), cosh, ratios; geometric progression test: r2/r1 vs r3/r2
+   1X lepton ab: eta ['0.26417768', '0.26417768', '1.0632186'] e^eta ['1.30236', '1.30236', '2.89568'] ratios ('1.0', '2.22341') | e^2eta ratios ('1.0', '4.94354') | cosh ratios ('1.0', '1.56556') | spread e^eta max/min 2.22341
+   1X lepton ah: eta ['0.45074022', '0.45074022', '1.2756368'] e^eta ['1.56947', '1.56947', '3.58098'] ratios ('1.0', '2.28164') | e^2eta ratios ('1.0', '5.2059') | cosh ratios ('1.0', '1.74938') | spread e^eta max/min 2.28164
+   1X lepton bh: eta ['0.18656254', '0.18656254', '0.2124182'] e^eta ['1.2051', '1.2051', '1.23666'] ratios ('1.0', '1.02619') | e^2eta ratios ('1.0', '1.05307') | cosh ratios ('1.0', '1.0051') | spread e^eta max/min 1.02619
+   1X down ab: not one value per generation (colour/weak states differ) or missing
+   1X down ah: not one value per generation (colour/weak states differ) or missing
+   1X down bh: not one value per generation (colour/weak states differ) or missing
+   2X lepton ab: eta ['0.21254177', '0.14535263', '0.21254177'] e^eta ['1.23682', '1.15645', '1.23682'] ratios ('0.935018', '1.0695') | e^2eta ratios ('0.874259', '1.14383') | cosh ratios ('0.988178', '1.01196') | spread e^eta max/min 1.0695
+   2X lepton ah: eta ['0.47946535', '0.44247298', '0.47946535'] e^eta ['1.61521', '1.55655', '1.61521'] ratios ('0.963683', '1.03769') | e^2eta ratios ('0.928686', '1.07679') | cosh ratios ('0.984189', '1.01607') | spread e^eta max/min 1.03769
+   2X lepton bh: eta ['0.26692358', '0.29712035', '0.26692358'] e^eta ['1.30594', '1.34598', '1.30594'] ratios ('1.03066', '0.970255') | e^2eta ratios ('1.06225', '0.941394') | cosh ratios ('1.00833', '0.991738') | spread e^eta max/min 1.03066
+   2X down ab: not one value per generation (colour/weak states differ) or missing
+   2X down ah: not one value per generation (colour/weak states differ) or missing
+   2X down bh: not one value per generation (colour/weak states differ) or missing
+   3X lepton ab: eta ['0.21254177', '0.14535263', '0.21254177'] e^eta ['1.23682', '1.15645', '1.23682'] ratios ('0.935018', '1.0695') | e^2eta ratios ('0.874259', '1.14383') | cosh ratios ('0.988178', '1.01196') | spread e^eta max/min 1.0695
+   3X lepton ah: eta ['0.47946535', '0.44247298', '0.47946535'] e^eta ['1.61521', '1.55655', '1.61521'] ratios ('0.963683', '1.03769') | e^2eta ratios ('0.928686', '1.07679') | cosh ratios ('0.984189', '1.01607') | spread e^eta max/min 1.03769
+   3X lepton bh: eta ['0.26692358', '0.29712035', '0.26692358'] e^eta ['1.30594', '1.34598', '1.30594'] ratios ('1.03066', '0.970255') | e^2eta ratios ('1.06225', '0.941394') | cosh ratios ('1.00833', '0.991738') | spread e^eta max/min 1.03066
+   3X down ab: not one value per generation (colour/weak states differ) or missing
+   3X down ah: not one value per generation (colour/weak states differ) or missing
+   3X down bh: not one value per generation (colour/weak states differ) or missing
+   4X lepton ab: eta ['1.0632186', '0.26417768', '0.26417768'] e^eta ['2.89568', '1.30236', '1.30236'] ratios ('0.44976', '1.0') | e^2eta ratios ('0.202284', '1.0') | cosh ratios ('0.638749', '1.0') | spread e^eta max/min 2.22341
+   4X lepton ah: eta ['1.2756368', '0.45074022', '0.45074022'] e^eta ['3.58098', '1.56947', '1.56947'] ratios ('0.43828', '1.0') | e^2eta ratios ('0.19209', '1.0') | cosh ratios ('0.571631', '1.0') | spread e^eta max/min 2.28164
+   4X lepton bh: eta ['0.2124182', '0.18656254', '0.18656254'] e^eta ['1.23666', '1.2051', '1.2051'] ratios ('0.974476', '1.0') | e^2eta ratios ('0.949603', '1.0') | cosh ratios ('0.994923', '1.0') | spread e^eta max/min 1.02619
+   4X down ab: not one value per generation (colour/weak states differ) or missing
+   4X down ah: not one value per generation (colour/weak states differ) or missing
+   4X down bh: not one value per generation (colour/weak states differ) or missing
+  widest spread (max/min) among all e^eta, e^2eta, cosh triples above: 5.20590331551952200184363014226
+  measured ratios from files (a guide, shown after the computation, not compared): {'lepton (e,mu,tau)': (1, 206.77, 3477), 'down': (1, 19.77, 890.6), 'up': (1, 589.3, 79909)}  spreads 3477 / 890.6 / 79909
+
+  up term (joining root = minus the neutral root on {i,j}); frames of Q_i u^c_j, i != j; the pairs {i,j} holding X:
+    Q1 u^c2: types ('TS', 'TS', 'TT') |c| ('2*sqrt(5)/5', '-5*sqrt(11)/11', '8*sqrt(55)/55') (T,m2) ((-2, -2), (8, 40), (-6, 22))
+    Q1 u^c2: types ('TT', 'TT', 'TT') |c| ('13*sqrt(70)/70', 'sqrt(22)/2', '2*sqrt(385)/35') (T,m2) ((-4, 4), (10, 70), (-6, 22))
+    Q1 u^c2: types ('TT', 'TT', 'TT') |c| ('sqrt(210)/14', '3*sqrt(66)/22', '4*sqrt(385)/77') (T,m2) ((-4, 12), (10, 70), (-6, 22))
+    Q1 u^c3: types ('TS', 'TS', 'TT') |c| ('2*sqrt(5)/5', '-5*sqrt(11)/11', '8*sqrt(55)/55') (T,m2) ((-2, -2), (8, 40), (-6, 22))
+    Q1 u^c3: types ('TT', 'TT', 'TT') |c| ('13*sqrt(70)/70', 'sqrt(22)/2', '2*sqrt(385)/35') (T,m2) ((-4, 4), (10, 70), (-6, 22))
+    Q1 u^c3: types ('TT', 'TT', 'TT') |c| ('sqrt(210)/14', '3*sqrt(66)/22', '4*sqrt(385)/77') (T,m2) ((-4, 12), (10, 70), (-6, 22))
+    Q1 u^c4: types ('TS', 'TS', 'TT') |c| ('8*sqrt(71)/71', '-sqrt(6)/2', '7*sqrt(426)/142') (T,m2) ((-2, -2), (14, 142), (-12, 108))
+    Q1 u^c4: types ('TT', 'TT', 'TT') |c| ('1', '1', '1') (T,m2) ((-4, 12), (16, 192), (-12, 108))
+    Q1 u^c4: types ('TT', 'TT', 'TT') |c| ('5*sqrt(46)/23', 'sqrt(3)', '2*sqrt(138)/23') (T,m2) ((-4, 4), (16, 184), (-12, 108))
+    Q1 u^cX: types ('TS', 'TS', 'TT') |c| ('sqrt(6)/2', '-13*sqrt(71)/71', '7*sqrt(426)/142') (T,m2) ((-2, -2), (16, 192), (-14, 142))
+    Q1 u^cX: types ('TT', 'TT', 'TT') |c| ('25*sqrt(238)/238', '23*sqrt(142)/142', '94*sqrt(8449)/8449') (T,m2) ((-4, 4), (18, 238), (-14, 142))
+    Q1 u^cX: types ('TT', 'TT', 'TT') |c| ('9*sqrt(714)/238', '7*sqrt(426)/142', '92*sqrt(8449)/8449') (T,m2) ((-4, 12), (18, 238), (-14, 142))
+    Q2 u^c1: types ('TT', 'TT', 'TT') |c| ('29*sqrt(805)/805', '23*sqrt(385)/385', '17*sqrt(253)/253') (T,m2) ((-10, 70), (16, 184), (-6, 22))
+    Q2 u^c1: types ('TT', 'TT', 'TT') |c| ('41*sqrt(1562)/1562', '19*sqrt(2)/22', '30*sqrt(781)/781') (T,m2) ((-8, 44), (14, 142), (-6, 22))
+    Q2 u^c1: types ('TT', 'TT', 'TT') |c| ('sqrt(210)/14', '5*sqrt(385)/77', '3*sqrt(66)/22') (T,m2) ((-10, 70), (16, 192), (-6, 22))
+    Q2 u^c3: types ('TT', 'TS', 'TS') |c| ('38/35', '-sqrt(210)/70', '-sqrt(210)/70') (T,m2) ((-10, 70), (10, 70), (0, -12))
+    Q2 u^c3: types ('TT', 'TS', 'TS') |c| ('6*sqrt(110)/55', '-sqrt(33)/33', '-sqrt(30)/15') (T,m2) ((-8, 44), (8, 40), (0, -12))
+    Q2 u^c4: types ('TT', 'TT', 'TT') |c| ('29*sqrt(805)/805', '23*sqrt(385)/385', '17*sqrt(253)/253') (T,m2) ((-10, 70), (16, 184), (-6, 22))
+    Q2 u^c4: types ('TT', 'TT', 'TT') |c| ('41*sqrt(1562)/1562', '19*sqrt(2)/22', '30*sqrt(781)/781') (T,m2) ((-8, 44), (14, 142), (-6, 22))
+    Q2 u^c4: types ('TT', 'TT', 'TT') |c| ('sqrt(210)/14', '5*sqrt(385)/77', '3*sqrt(66)/22') (T,m2) ((-10, 70), (16, 192), (-6, 22))
+    Q2 u^cX: types ('TT', 'TT', 'TT') |c| ('2*sqrt(33)/11', '13/11', '2*sqrt(33)/11') (T,m2) ((-8, 44), (16, 192), (-8, 44))
+    Q2 u^cX: types ('TT', 'TT', 'TT') |c| ('66*sqrt(85)/595', '31*sqrt(770)/770', '53*sqrt(2618)/2618') (T,m2) ((-10, 70), (18, 238), (-8, 44))
+    Q3 u^c1: types ('TT', 'TT', 'TT') |c| ('29*sqrt(805)/805', '23*sqrt(385)/385', '17*sqrt(253)/253') (T,m2) ((-10, 70), (16, 184), (-6, 22))
+    Q3 u^c1: types ('TT', 'TT', 'TT') |c| ('41*sqrt(1562)/1562', '19*sqrt(2)/22', '30*sqrt(781)/781') (T,m2) ((-8, 44), (14, 142), (-6, 22))
+    Q3 u^c1: types ('TT', 'TT', 'TT') |c| ('sqrt(210)/14', '5*sqrt(385)/77', '3*sqrt(66)/22') (T,m2) ((-10, 70), (16, 192), (-6, 22))
+    Q3 u^c2: types ('TT', 'TS', 'TS') |c| ('38/35', '-sqrt(210)/70', '-sqrt(210)/70') (T,m2) ((-10, 70), (10, 70), (0, -12))
+    Q3 u^c2: types ('TT', 'TS', 'TS') |c| ('6*sqrt(110)/55', '-sqrt(33)/33', '-sqrt(30)/15') (T,m2) ((-8, 44), (8, 40), (0, -12))
+    Q3 u^c4: types ('TT', 'TT', 'TT') |c| ('29*sqrt(805)/805', '23*sqrt(385)/385', '17*sqrt(253)/253') (T,m2) ((-10, 70), (16, 184), (-6, 22))
+    Q3 u^c4: types ('TT', 'TT', 'TT') |c| ('41*sqrt(1562)/1562', '19*sqrt(2)/22', '30*sqrt(781)/781') (T,m2) ((-8, 44), (14, 142), (-6, 22))
+    Q3 u^c4: types ('TT', 'TT', 'TT') |c| ('sqrt(210)/14', '5*sqrt(385)/77', '3*sqrt(66)/22') (T,m2) ((-10, 70), (16, 192), (-6, 22))
+    Q3 u^cX: types ('TT', 'TT', 'TT') |c| ('2*sqrt(33)/11', '13/11', '2*sqrt(33)/11') (T,m2) ((-8, 44), (16, 192), (-8, 44))
+    Q3 u^cX: types ('TT', 'TT', 'TT') |c| ('66*sqrt(85)/595', '31*sqrt(770)/770', '53*sqrt(2618)/2618') (T,m2) ((-10, 70), (18, 238), (-8, 44))
+    Q4 u^c1: types ('TS', 'TS', 'TT') |c| ('8*sqrt(71)/71', '-sqrt(6)/2', '7*sqrt(426)/142') (T,m2) ((-2, -2), (14, 142), (-12, 108))
+    Q4 u^c1: types ('TT', 'TT', 'TT') |c| ('1', '1', '1') (T,m2) ((-4, 12), (16, 192), (-12, 108))
+    Q4 u^c1: types ('TT', 'TT', 'TT') |c| ('5*sqrt(46)/23', 'sqrt(3)', '2*sqrt(138)/23') (T,m2) ((-4, 4), (16, 184), (-12, 108))
+    Q4 u^c2: types ('TS', 'TS', 'TT') |c| ('2*sqrt(5)/5', '-5*sqrt(11)/11', '8*sqrt(55)/55') (T,m2) ((-2, -2), (8, 40), (-6, 22))
+    Q4 u^c2: types ('TT', 'TT', 'TT') |c| ('13*sqrt(70)/70', 'sqrt(22)/2', '2*sqrt(385)/35') (T,m2) ((-4, 4), (10, 70), (-6, 22))
+    Q4 u^c2: types ('TT', 'TT', 'TT') |c| ('sqrt(210)/14', '3*sqrt(66)/22', '4*sqrt(385)/77') (T,m2) ((-4, 12), (10, 70), (-6, 22))
+    Q4 u^c3: types ('TS', 'TS', 'TT') |c| ('2*sqrt(5)/5', '-5*sqrt(11)/11', '8*sqrt(55)/55') (T,m2) ((-2, -2), (8, 40), (-6, 22))
+    Q4 u^c3: types ('TT', 'TT', 'TT') |c| ('13*sqrt(70)/70', 'sqrt(22)/2', '2*sqrt(385)/35') (T,m2) ((-4, 4), (10, 70), (-6, 22))
+    Q4 u^c3: types ('TT', 'TT', 'TT') |c| ('sqrt(210)/14', '3*sqrt(66)/22', '4*sqrt(385)/77') (T,m2) ((-4, 12), (10, 70), (-6, 22))
+    Q4 u^cX: types ('TS', 'TS', 'TT') |c| ('sqrt(6)/2', '-13*sqrt(71)/71', '7*sqrt(426)/142') (T,m2) ((-2, -2), (16, 192), (-14, 142))
+    Q4 u^cX: types ('TT', 'TT', 'TT') |c| ('25*sqrt(238)/238', '23*sqrt(142)/142', '94*sqrt(8449)/8449') (T,m2) ((-4, 4), (18, 238), (-14, 142))
+    Q4 u^cX: types ('TT', 'TT', 'TT') |c| ('9*sqrt(714)/238', '7*sqrt(426)/142', '92*sqrt(8449)/8449') (T,m2) ((-4, 12), (18, 238), (-14, 142))
+    QX u^c1: types ('TS', 'TS', 'TT') |c| ('-sqrt(426)/142', '-sqrt(426)/142', '74/71') (T,m2) ((0, -12), (14, 142), (-14, 142))
+    QX u^c1: types ('TS', 'TS', 'TT') |c| ('5*sqrt(23)/23', '-11*sqrt(71)/71', '41*sqrt(1633)/1633') (T,m2) ((-2, -2), (16, 184), (-14, 142))
+    QX u^c1: types ('TS', 'TS', 'TT') |c| ('sqrt(6)/2', '-13*sqrt(71)/71', '7*sqrt(426)/142') (T,m2) ((-2, -2), (16, 192), (-14, 142))
+    QX u^c2: types ('TS', 'TS', 'TT') |c| ('-sqrt(30)/15', '-sqrt(33)/33', '6*sqrt(110)/55') (T,m2) ((0, -12), (8, 40), (-8, 44))
+    QX u^c2: types ('TS', 'TS', 'TT') |c| ('6*sqrt(35)/35', '-7*sqrt(22)/22', '29*sqrt(770)/770') (T,m2) ((-2, -2), (10, 70), (-8, 44))
+    QX u^c3: types ('TS', 'TS', 'TT') |c| ('-sqrt(30)/15', '-sqrt(33)/33', '6*sqrt(110)/55') (T,m2) ((0, -12), (8, 40), (-8, 44))
+    QX u^c3: types ('TS', 'TS', 'TT') |c| ('6*sqrt(35)/35', '-7*sqrt(22)/22', '29*sqrt(770)/770') (T,m2) ((-2, -2), (10, 70), (-8, 44))
+    QX u^c4: types ('TS', 'TS', 'TT') |c| ('-sqrt(426)/142', '-sqrt(426)/142', '74/71') (T,m2) ((0, -12), (14, 142), (-14, 142))
+    QX u^c4: types ('TS', 'TS', 'TT') |c| ('5*sqrt(23)/23', '-11*sqrt(71)/71', '41*sqrt(1633)/1633') (T,m2) ((-2, -2), (16, 184), (-14, 142))
+    QX u^c4: types ('TS', 'TS', 'TT') |c| ('sqrt(6)/2', '-13*sqrt(71)/71', '7*sqrt(426)/142') (T,m2) ((-2, -2), (16, 192), (-14, 142))
+
+====== 4. many days: e^(n eta) with n = T, F (ladder base), place index; eta = own rapidity (tanh eta = |s|/((sqrt3/2)|T|)) of the frame, time-like matter roots, per kind and place (tick labels)
+kind, charge, place: {(T, F, eta, e^(|T| eta), e^(F eta))}  (F = smallest day sum; T = 4F + 6)
+   ('L', Fraction(-1, 1), '12') [(10, 1, '0.264177681483', '14.038125', '1.3023596')]
+   ('L', Fraction(-1, 1), '13') [(10, 1, '0.264177681483', '14.038125', '1.3023596')]
+   ('L', Fraction(-1, 1), '1X') [(18, 3, '0.144439994923', '13.46266', '1.5423697')]
+   ('L', Fraction(-1, 1), '24') [(10, 1, '0.264177681483', '14.038125', '1.3023596')]
+   ('L', Fraction(-1, 1), '34') [(10, 1, '0.264177681483', '14.038125', '1.3023596')]
+   ('L', Fraction(-1, 1), '4X') [(18, 3, '0.144439994923', '13.46266', '1.5423697')]
+   ('L', Fraction(0, 1), '12') [(6, 0, '0.460303429964', '15.828634', '1.0')]
+   ('L', Fraction(0, 1), '13') [(6, 0, '0.460303429964', '15.828634', '1.0')]
+   ('L', Fraction(0, 1), '1X') [(14, 2, '0.186562535114', '13.62458', '1.452266')]
+   ('L', Fraction(0, 1), '24') [(6, 0, '0.460303429964', '15.828634', '1.0')]
+   ('L', Fraction(0, 1), '34') [(6, 0, '0.460303429964', '15.828634', '1.0')]
+   ('L', Fraction(0, 1), '4X') [(14, 2, '0.186562535114', '13.62458', '1.452266')]
+   ('Q', Fraction(-1, 3), '2') [(-6, -3, '0.460303429964', '15.828634', '0.25134965')]
+   ('Q', Fraction(-1, 3), '3') [(-6, -3, '0.460303429964', '15.828634', '0.25134965')]
+   ('Q', Fraction(2, 3), '2') [(-10, -4, '0.264177681483', '14.038125', '0.34759727')]
+   ('Q', Fraction(2, 3), '3') [(-10, -4, '0.264177681483', '14.038125', '0.34759727')]
+   ('d^c', Fraction(1, 3), '12') [(-10, -4, '0.264177681483', '14.038125', '0.34759727')]
+   ('d^c', Fraction(1, 3), '13') [(-10, -4, '0.264177681483', '14.038125', '0.34759727')]
+   ('d^c', Fraction(1, 3), '23') [(-14, -5, '0.186562535114', '13.62458', '0.39344552')]
+   ('d^c', Fraction(1, 3), '24') [(-10, -4, '0.264177681483', '14.038125', '0.34759727')]
+   ('d^c', Fraction(1, 3), '2X') [(-6, -3, '0.460303429964', '15.828634', '0.25134965')]
+   ('d^c', Fraction(1, 3), '34') [(-10, -4, '0.264177681483', '14.038125', '0.34759727')]
+   ('d^c', Fraction(1, 3), '3X') [(-6, -3, '0.460303429964', '15.828634', '0.25134965')]
+   ('e^c', Fraction(1, 1), '1') [(-18, -6, '0.144439994923', '13.46266', '0.42036161')]
+   ('e^c', Fraction(1, 1), '4') [(-18, -6, '0.144439994923', '13.46266', '0.42036161')]
+   ('u^c', Fraction(-2, 3), '1') [(14, 2, '0.186562535114', '13.62458', '1.452266')]
+   ('u^c', Fraction(-2, 3), '2') [(10, 1, '0.264177681483', '14.038125', '1.3023596')]
+   ('u^c', Fraction(-2, 3), '3') [(10, 1, '0.264177681483', '14.038125', '1.3023596')]
+   ('u^c', Fraction(-2, 3), '4') [(14, 2, '0.186562535114', '13.62458', '1.452266')]
+   ('u^c', Fraction(-2, 3), 'X') [(18, 3, '0.144439994923', '13.46266', '1.5423697')]
+
+   triples of part 3 (pair holding X, lepton/down): the relative rapidity eta_ab of left and right, and e^(n eta_ab) for n = |T_a|, |T_b|, |T_h|, F_a, F_b, place index of the generation (1..5)
+   pair 1X lepton:
+       gen 2 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('0.26417768', ('14.038', '566.95', '40.386', '1.3024', '0.20493', '1.6961'))]
+       gen 3 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('0.26417768', ('14.038', '566.95', '40.386', '1.3024', '0.20493', '2.209'))]
+       gen 4 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('1.0632186', ('70.307', '2.0488e+8', '2.9141e+6', '0.34534', '0.0016963', '70.307'))]
+   pair 1X down:
+       gen 2 distinct 3  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('0.26417768', ('2.8769', '14.038', '40.386', '0.76784', '0.3476', '1.6961')), ('0.46030343', ('15.829', '39.743', '629.07', '0.25135', '0.39828', '2.5108')), ('0.81223326', ('130.76', '663.72', '86792.0', '0.087449', '0.038816', '5.0757'))]
+       gen 3 distinct 3  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('0.26417768', ('2.8769', '14.038', '40.386', '0.76784', '0.3476', '2.209')), ('0.46030343', ('15.829', '39.743', '629.07', '0.25135', '0.39828', '3.9785')), ('0.81223326', ('130.76', '663.72', '86792.0', '0.087449', '0.038816', '11.435'))]
+       gen 4 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('non-TT', 'S', 'T')]
+   pair 2X lepton:
+       gen 1 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('0.21254177', ('8.3764', '45.867', '5.4758', '1.2368', '0.27936', '1.2368'))]
+       gen 3 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('0.14535263', ('10.233', '32.736', '3.1989', '1.5466', '0.41807', '1.5466'))]
+       gen 4 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('0.21254177', ('8.3764', '45.867', '5.4758', '1.2368', '0.27936', '2.34'))]
+   pair 2X down:
+       gen 1 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('non-TT', 'S', 'T')]
+       gen 3 distinct 2  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('0.65847895', ('13.928', '13.928', '193.99', '0.51764', '0.26795', '7.2098')), ('non-TT', 'T', 'S')]
+       gen 4 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('non-TT', 'S', 'T')]
+   pair 3X lepton:
+       gen 1 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('0.21254177', ('8.3764', '45.867', '5.4758', '1.2368', '0.27936', '1.2368'))]
+       gen 2 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('0.14535263', ('10.233', '32.736', '3.1989', '1.5466', '0.41807', '1.3374'))]
+       gen 4 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('0.21254177', ('8.3764', '45.867', '5.4758', '1.2368', '0.27936', '2.34'))]
+   pair 3X down:
+       gen 1 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('non-TT', 'S', 'T')]
+       gen 2 distinct 2  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('0.65847895', ('13.928', '13.928', '193.99', '0.51764', '0.26795', '3.7321')), ('non-TT', 'T', 'S')]
+       gen 4 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('non-TT', 'S', 'T')]
+   pair 4X lepton:
+       gen 1 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('1.0632186', ('70.307', '2.0488e+8', '2.9141e+6', '0.34534', '0.0016963', '2.8957'))]
+       gen 2 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('0.26417768', ('14.038', '566.95', '40.386', '1.3024', '0.20493', '1.6961'))]
+       gen 3 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('0.26417768', ('14.038', '566.95', '40.386', '1.3024', '0.20493', '2.209'))]
+   pair 4X down:
+       gen 1 distinct 1  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('non-TT', 'S', 'T')]
+       gen 2 distinct 3  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('0.26417768', ('2.8769', '14.038', '40.386', '0.76784', '0.3476', '1.6961')), ('0.46030343', ('15.829', '39.743', '629.07', '0.25135', '0.39828', '2.5108')), ('0.81223326', ('130.76', '663.72', '86792.0', '0.087449', '0.038816', '5.0757'))]
+       gen 3 distinct 3  (eta_ab, [e^(|Ta|eta), e^(|Tb|eta), e^(|Th|eta), e^(Fa eta), e^(Fb eta), e^(idx eta)]): [('0.26417768', ('2.8769', '14.038', '40.386', '0.76784', '0.3476', '2.209')), ('0.46030343', ('15.829', '39.743', '629.07', '0.25135', '0.39828', '3.9785')), ('0.81223326', ('130.76', '663.72', '86792.0', '0.087449', '0.038816', '11.435'))]
+
+====== 5. shedding as a boost: v_A = v_B + c n_j; rapidity between A and B; Doppler factor of the shed frame
+sheddings between time-like frames (A heavier than B): 144  c values: Counter({-4: 72, 4: 72})
+(T_A -> T_B, m2_A -> m2_B, |s|^2 A,B): n | e^eta_AB = m_A/m_B (exact) | cosh eta_AB | eta_AB | c, j counts
+    18-> 14  m2 238->142  |s|^2 5,5: n=8 same D:True  D = m_A/m_B = sqrt(8449)/71  D^2 = 119/71  cosh = 95*sqrt(8449)/8449  eta = 0.258221808035  c={4: 8}
+    14-> 10  m2 142->70  |s|^2 5,5: n=16 same D:True  D = m_A/m_B = sqrt(2485)/35  D^2 = 71/35  cosh = 53*sqrt(2485)/2485  eta = 0.353665907776  c={4: 16}
+    10->  6  m2 70->22  |s|^2 5,5: n=32 same D:True  D = m_A/m_B = sqrt(385)/11  D^2 = 35/11  cosh = 23*sqrt(385)/385  eta = 0.578726394346  c={4: 32}
+     8->  4  m2 44->4  |s|^2 4,8: n=8 same D:True  D = m_A/m_B = sqrt(11)  D^2 = 11  cosh = 6*sqrt(11)/11  eta = 1.1989476364  c={4: 8}
+     8->  4  m2 40->8  |s|^2 8,4: n=8 same D:True  D = m_A/m_B = sqrt(5)  D^2 = 5  cosh = 3*sqrt(5)/5  eta = 0.804718956217  c={4: 8}
+    -8-> -4  m2 44->4  |s|^2 4,8: n=8 same D:True  D = m_A/m_B = sqrt(11)  D^2 = 11  cosh = 6*sqrt(11)/11  eta = 1.1989476364  c={-4: 8}
+    -8-> -4  m2 40->8  |s|^2 8,4: n=8 same D:True  D = m_A/m_B = sqrt(5)  D^2 = 5  cosh = 3*sqrt(5)/5  eta = 0.804718956217  c={-4: 8}
+   -10-> -6  m2 70->22  |s|^2 5,5: n=32 same D:True  D = m_A/m_B = sqrt(385)/11  D^2 = 35/11  cosh = 23*sqrt(385)/385  eta = 0.578726394346  c={-4: 32}
+   -14->-10  m2 142->70  |s|^2 5,5: n=16 same D:True  D = m_A/m_B = sqrt(2485)/35  D^2 = 71/35  cosh = 53*sqrt(2485)/2485  eta = 0.353665907776  c={-4: 16}
+   -18->-14  m2 238->142  |s|^2 5,5: n=8 same D:True  D = m_A/m_B = sqrt(8449)/71  D^2 = 119/71  cosh = 95*sqrt(8449)/8449  eta = 0.258221808035  c={-4: 8}
+matter-to-matter steps (|s|^2 = 5 both): D^2 = ['119/71', '71/35', '35/11', '35/11', '71/35', '119/71']
+   consecutive ratios of the D^2 (geometric progression needs these equal): ['5041/4165', '1225/781', '1', '781/1225', '4165/5041']  product of all D^2 = 14161/121
+   is D a function of the step alone (T_A -> T_B), over all sheddings? True  but distinct |s|^2 per T pair: Counter({(-8, -4): 2, (8, 4): 2, (-10, -6): 1, (-14, -10): 1, (10, 6): 1, (14, 10): 1, (-18, -14): 1, (18, 14): 1})
+   (the photon-carrying part: cosh eta_AB = (m_A^2 + m_B^2)/(2 m_A m_B), e^eta_AB = m_A/m_B, shown by sympy on every shedding)
+
+====== 3b. spreads over all time-like/time-like relative rapidities of the down and up terms with the joining pair holding X (colour/weak states not merged)
+  down n TT rapidities: 64  eta range 0.077615146 0.81223326  e^eta max/min 2.0846857  e^(2eta) max/min 4.3459146  (nonzero eta only: min eta 0.077615146 )
+  up n TT rapidities: 44  eta range 0.04212254 1.2756368  e^eta max/min 3.4332739  e^(2eta) max/min 11.78737  (nonzero eta only: min eta 0.04212254 )
+  all leptons (all 10 pairs, 30 triples): eta range over TT sides: 0.0
+
+====== 4b. |T| * eta of own rapidity is nearly constant: |T| atanh(sqrt(20/(3 T^2))) -> 2 sqrt(5/3) as |T| grows
+   |T|= 6  |T| eta = 2.76182058  e^(|T| eta) = 15.828634
+   |T|= 10  |T| eta = 2.641776815  e^(|T| eta) = 14.038125
+   |T|= 14  |T| eta = 2.611875492  e^(|T| eta) = 13.62458
+   |T|= 18  |T| eta = 2.599919909  e^(|T| eta) = 13.46266
+   |T|= 22  |T| eta = 2.593942708  e^(|T| eta) = 13.382431
+   |T|= 26  |T| eta = 2.590527278  e^(|T| eta) = 13.336802
+   |T|= 100  |T| eta = 2.582562902  e^(|T| eta) = 13.231005
+   limit 2 sqrt(5/3) = 2.581988897  e^limit = 13.223412
+
+====== 5b. the fourth step down the ladder, T = 6 -> 2: B is space-like (m^2 = -2): e^eta = m_A/m_B = sqrt(22/(-2)) = i sqrt(11): no real rapidity; the three real steps:
+   T 18->14: m_A^2 = 238, m_B^2 = 142, D^2 = m_A^2/m_B^2 = 119/71
+   T 14->10: m_A^2 = 142, m_B^2 = 70, D^2 = m_A^2/m_B^2 = 71/35
+   T 10->6: m_A^2 = 70, m_B^2 = 22, D^2 = m_A^2/m_B^2 = 35/11
+   T 6->2: m_A^2 = 22, m_B^2 = -2, D^2 = m_A^2/m_B^2 = -11
+   D^2 ratios 119/71, 71/35, 35/11: telescoping product (119/11); successive ratios 5041/4165 = (71^2)/(5 7^2 17) and 1225/781 differ: not geometric.
+
+====== 7. space-like frames as lengths: tanh eta_s = (sqrt3/2)|T|/|s|  (eta_s = rapidity of the observer for whom the frame is purely spatial)
+space-like roots: 56  by (T, |s|^2):  [((-2, Fraction(5, 1)), 16), ((0, Fraction(4, 1)), 4), ((0, Fraction(8, 1)), 8), ((0, Fraction(12, 1)), 8), ((0, Fraction(16, 1)), 4), ((2, Fraction(5, 1)), 16)]
+   |T|=0 |s|^2=4 tanh^2 eta_s=0 n=4  e^(2 eta_s)=1  = 1.00000000000  eta_s=0.0
+   |T|=0 |s|^2=8 tanh^2 eta_s=0 n=8  e^(2 eta_s)=1  = 1.00000000000  eta_s=0.0
+   |T|=0 |s|^2=12 tanh^2 eta_s=0 n=8  e^(2 eta_s)=1  = 1.00000000000  eta_s=0.0
+   |T|=0 |s|^2=16 tanh^2 eta_s=0 n=4  e^(2 eta_s)=1  = 1.00000000000  eta_s=0.0
+   |T|=2 |s|^2=5 tanh^2 eta_s=3/5 n=32  e^(2 eta_s)=sqrt(15) + 4  = 7.87298334621  eta_s=1.03171853445
+   check (sqrt5+sqrt3)/(sqrt5-sqrt3) - (4+sqrt15) = 0
+   null roots (T=0,s=0): 2  purely spatial space-like (T=0, eta_s=0): 24
+   space-like joining root of the slot (pair ['23'] ) T, |s|^2, m2: [(0, Fraction(12, 1), -12)]  eta_s = 0: T = 0
+(b) tanh(eta) tanh(eta_s) = [|s|/((sqrt3/2)|T|)] [(sqrt3/2)|T|/|s|] = 1 for every frame with T,s != 0; T=2 step: tanh^2 eta = 5/3  1/tanh^2 eta_s = 5/3 : equal. Identity, holds for every space-like root with T != 0; and the Doppler e^(2 eta) of the shifted (time-like) form is (1+t)/(1-t) with t>1 negative: e^(2 eta) = -(4+sqrt15)?  check: -(3 + sqrt(15))**2/6 = - sqrt(15) + 4 (i.e. u -> -u? the shift eta -> eta_s + i pi/2: e^(2 eta) = -e^(2 eta_s) with u = e^(2eta): u -> 1/u under coth)
+(c) base 4+sqrt15 = 7.87298334621  n=1..4 sheddings above T=2 (T=6,10,14,18): ['7.8729833', '61.983867', '487.99795', '3841.9997']  exact (4+sqrt15)^n: [sqrt(15) + 4, 8*sqrt(15) + 31, 63*sqrt(15) + 244, 496*sqrt(15) + 1921]
+   ln(measured ratio)/ln(4+sqrt15): {'lepton (e,mu,tau)': ['2.58385', '3.95162'], 'down': ['1.44621', '3.29154'], 'up': ['3.09141', '5.4708']}  (measured from files, shown after, a guide only)
+   own-time differences between the three generations a joining root leaves (tick labels, pair holding X); n = DT (own time difference) and DT/4 (shed steps); number = (4+sqrt15)^n relative to the lowest-T generation
+   lepton pair 1X left a: T per gen {'2': 10, '3': 10, '4': 4}  DT from lowest [6, 6, 0]  (4+sqrt15)^(DT/4) ['22.0907', '22.0907', '1.0']  ^DT ['238142.0', '238142.0', '1.0']
+   lepton pair 1X right b: T per gen {'2': -24, '3': -24, '4': -18}  DT from lowest [0, 0, 6]  (4+sqrt15)^(DT/4) ['1.0', '1.0', '22.0907']  ^DT ['1.0', '1.0', '238142.0']
+   lepton pair 2X left a: T per gen {'1': 10, '3': 16, '4': 10}  DT from lowest [0, 6, 0]  (4+sqrt15)^(DT/4) ['1.0', '22.0907', '1.0']  ^DT ['1.0', '238142.0', '1.0']
+   lepton pair 2X right b: T per gen {'1': -18, '3': -24, '4': -18}  DT from lowest [6, 0, 6]  (4+sqrt15)^(DT/4) ['22.0907', '1.0', '22.0907']  ^DT ['238142.0', '1.0', '238142.0']
+   lepton pair 3X left a: T per gen {'1': 10, '2': 16, '4': 10}  DT from lowest [0, 6, 0]  (4+sqrt15)^(DT/4) ['1.0', '22.0907', '1.0']  ^DT ['1.0', '238142.0', '1.0']
+   lepton pair 3X right b: T per gen {'1': -18, '2': -24, '4': -18}  DT from lowest [6, 0, 6]  (4+sqrt15)^(DT/4) ['22.0907', '1.0', '22.0907']  ^DT ['238142.0', '1.0', '238142.0']
+   lepton pair 4X left a: T per gen {'1': 4, '2': 10, '3': 10}  DT from lowest [0, 6, 6]  (4+sqrt15)^(DT/4) ['1.0', '22.0907', '22.0907']  ^DT ['1.0', '238142.0', '238142.0']
+   lepton pair 4X right b: T per gen {'1': -18, '2': -24, '3': -24}  DT from lowest [6, 0, 0]  (4+sqrt15)^(DT/4) ['22.0907', '1.0', '1.0']  ^DT ['238142.0', '1.0', '1.0']
+   down   pair 1X left a: T sets per gen (colour/weak states) {'2': [-6, -4], '3': [-6, -4], '4': [0, 2]}  max DT = 8
+   down   pair 1X right b: T sets per gen (colour/weak states) {'2': [-10, -8], '3': [-10, -8], '4': [-16, -14]}  max DT = 8
+   down   pair 2X left a: T sets per gen (colour/weak states) {'1': [0, 2], '3': [-6, -4], '4': [0, 2]}  max DT = 8
+   down   pair 2X right b: T sets per gen (colour/weak states) {'1': [-10, -8], '3': [-4, -2], '4': [-10, -8]}  max DT = 8
+   down   pair 3X left a: T sets per gen (colour/weak states) {'1': [0, 2], '2': [-6, -4], '4': [0, 2]}  max DT = 8
+   down   pair 3X right b: T sets per gen (colour/weak states) {'1': [-10, -8], '2': [-4, -2], '4': [-10, -8]}  max DT = 8
+   down   pair 4X left a: T sets per gen (colour/weak states) {'1': [0, 2], '2': [-6, -4], '3': [-6, -4]}  max DT = 8
+   down   pair 4X right b: T sets per gen (colour/weak states) {'1': [-16, -14], '2': [-10, -8], '3': [-10, -8]}  max DT = 8
+   up term: (i of Q, j of u^c): sets of (T_a, T_b) over colours: {('1', '2'): [(-4, 10), (-2, 8)], ('1', '3'): [(-4, 10), (-2, 8)], ('1', '4'): [(-4, 16), (-2, 14)], ('1', 'X'): [(-4, 18), (-2, 16)], ('2', '1'): [(-10, 16), (-8, 14)], ('2', '3'): [(-10, 10), (-8, 8)], ('2', '4'): [(-10, 16), (-8, 14)], ('2', 'X'): [(-10, 18), (-8, 16)], ('3', '1'): [(-10, 16), (-8, 14)], ('3', '2'): [(-10, 10), (-8, 8)], ('3', '4'): [(-10, 16), (-8, 14)], ('3', 'X'): [(-10, 18), (-8, 16)], ('4', '1'): [(-4, 16), (-2, 14)], ('4', '2'): [(-4, 10), (-2, 8)], ('4', '3'): [(-4, 10), (-2, 8)], ('4', 'X'): [(-4, 18), (-2, 16)], ('X', '1'): [(-2, 16), (0, 14)], ('X', '2'): [(-2, 10), (0, 8)], ('X', '3'): [(-2, 10), (0, 8)], ('X', '4'): [(-2, 16), (0, 14)]}
+(d) what is constant on the 32 space-like matter roots (T = +-2, |s|^2 = 5):
+   count 32  m2 = {-2}  |s|^2 = {Fraction(5, 1)}  |T| = {2}  T = Counter({2: 16, -2: 16})
+   <v,w> = sum f - T*4 = -3T: Counter({-6: 16, 6: 16})  (follows from T)
+   <v,n_j> = f_j - T by link j (sorted multiset per link): [[(-3, 4), (-2, 4), (-1, 4), (0, 8), (1, 4), (2, 4), (3, 4)], [(-3, 4), (-2, 4), (-1, 4), (0, 8), (1, 4), (2, 4), (3, 4)], [(-3, 4), (-2, 4), (-1, 4), (0, 8), (1, 4), (2, 4), (3, 4)], [(-3, 4), (-2, 4), (-1, 4), (0, 8), (1, 4), (2, 4), (3, 4)]]
+   days f_i (sorted) per root, counted: Counter({(-1, 0, 1, 2): 16, (-2, -1, 0, 1): 16})
+   same under sign (T=+2 vs -2): v -> -v is the opposite root; all pair inner products <v,v'> distribution: [(-8, 64), (-6, 64), (-4, 128), (-2, 192), (0, 128), (2, 192), (4, 128), (6, 64), (8, 64)]
+   kinds (tick labels): Counter({'Q': 8, 'Qbar': 8, 'd^c': 4, 'gluon': 4, 'nu^c/singlet': 4, 'dbar': 4})  old kinds: Counter({'d': 4, 'u': 4, 'd^c': 4, 'u^c': 4, '-u^c': 4, '-d^c': 4, '-u': 4, '-d': 4})
+   not constant: days f_i themselves, the link products, kind/charge; constant: m^2=-2, |s|^2=5, |T|=2, <v,w>=-+6, the ladder {F..F+3} with F=-2 or 0 (T=4F+6=-2 -> F=-2; T=2 -> F=-1)

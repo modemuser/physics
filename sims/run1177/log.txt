@@ -1,0 +1,61 @@
+budget: max |tau + eta - 1| over all tables 4.4e-16
+C1: A of each table (fit 4 <= r <= 10), estimate 4/pi * 0.5k/(1+0.393k)
+   table 0 k = 0.10: A = 0.061393  B = -0.003818  heat 0.048293  (pi A/4 0.048218)  estimate 0.061255  A/est 1.0023
+   table 1 k = 0.10: A = 0.061393  B = -0.003818  heat 0.048293  (pi A/4 0.048218)  estimate 0.061255  A/est 1.0023
+   table 2 k = 0.15: A = 0.090544  B = -0.005630  heat 0.071223  (pi A/4 0.071113)  estimate 0.090177  A/est 1.0041
+   table 3 k = 0.05: A = 0.031230  B = -0.001942  heat 0.024566  (pi A/4 0.024528)  estimate 0.031218  A/est 1.0004
+   table 4 k = 0.20: A = 0.118732  B = -0.007383  heat 0.093396  (pi A/4 0.093252)  estimate 0.118046  A/est 1.0058
+   table 5 k = 0.00: A = 0.000000  B = -0.000000  heat 0.000000  (pi A/4 0.000000)  estimate 0.000000  A/est nan
+   table 6 k = 0.05: A = 0.031230  B = -0.001942  heat 0.024566  (pi A/4 0.024528)  estimate 0.031218  A/est 1.0004
+   table 7 k = 0.15: A = 0.090544  B = -0.005630  heat 0.071223  (pi A/4 0.071113)  estimate 0.090177  A/est 1.0041
+   table 8 k = 0.15: A = 0.090544  B = -0.005630  heat 0.071223  (pi A/4 0.071113)  estimate 0.090177  A/est 1.0041
+   A+ (ii) - A(neutral k=0.15) = 0.0e+00;  A+(ii) - A-(iv) = 0.0e+00;  A-(ii) - A+(iv) = 0.0e+00;  max |table3 - table8| 0.0e+00
+   (i) neutral     M = 0.122787  Q = +0.000000
+   (ii) charged    M = 0.121774  Q = +0.059314
+   (iii) balanced  M = 0.118732  Q = +0.118732
+   (iv) opposite   M = 0.121774  Q = -0.059314
+   A-/A+ (ii) = 0.34491;  M(ii)/M(i) = 0.99175
+
+case (i) neutral  k+ = 0.10  k- = 0.10  M = 0.122787  Q = +0.000000
+   C2: 930 cells; identity max dev 5.6e-16;  from the fit: ruler 4.0e-04, clock 3.9e-04, potential 0.0e+00 (max dev)
+   axis r  6.00: neutral pull r^2/M 0.9283 | q=+m 3.166085e-03  q=0 3.166085e-03  q=-m 3.166085e-03 | (+m)/(-m) 1.000000, corrected - A-/A+ 0.0e+00 | Coulomb r^2/2Q nan | across/radial 6e-15 | (+m)/neutral 1.00e+00
+   axis r  8.00: neutral pull r^2/M 0.9807 | q=+m 1.881576e-03  q=0 1.881576e-03  q=-m 1.881576e-03 | (+m)/(-m) 1.000000, corrected - A-/A+ 0.0e+00 | Coulomb r^2/2Q nan | across/radial 3e-14 | (+m)/neutral 1.00e+00
+   axis r 10.00: neutral pull r^2/M 1.0568 | q=+m 1.297557e-03  q=0 1.297557e-03  q=-m 1.297557e-03 | (+m)/(-m) 1.000000, corrected - A-/A+ 0.0e+00 | Coulomb r^2/2Q nan | across/radial 6e-14 | (+m)/neutral 1.00e+00
+   face r  5.66: neutral pull r^2/M 1.0404 | q=+m 3.992263e-03  q=0 3.992263e-03  q=-m 3.992263e-03 | (+m)/(-m) 1.000000, corrected - A-/A+ 0.0e+00 | Coulomb r^2/2Q nan | across/radial 4e-15 | (+m)/neutral 1.00e+00
+   face r  8.49: neutral pull r^2/M 1.0050 | q=+m 1.713903e-03  q=0 1.713903e-03  q=-m 1.713903e-03 | (+m)/(-m) 1.000000, corrected - A-/A+ 0.0e+00 | Coulomb r^2/2Q nan | across/radial 7e-14 | (+m)/neutral 1.00e+00
+   body r  5.20: neutral pull r^2/M 1.1174 | q=+m 5.081567e-03  q=0 5.081567e-03  q=-m 5.081567e-03 | (+m)/(-m) 1.000000, corrected - A-/A+ 0.0e+00 | Coulomb r^2/2Q nan | across/radial 2e-14 | (+m)/neutral 1.00e+00
+   body r  6.93: neutral pull r^2/M 1.0517 | q=+m 2.690186e-03  q=0 2.690186e-03  q=-m 2.690186e-03 | (+m)/(-m) 1.000000, corrected - A-/A+ 0.0e+00 | Coulomb r^2/2Q nan | across/radial 3e-14 | (+m)/neutral 1.00e+00
+   body r  8.66: neutral pull r^2/M 1.0120 | q=+m 1.656856e-03  q=0 1.656856e-03  q=-m 1.656856e-03 | (+m)/(-m) 1.000000, corrected - A-/A+ 0.0e+00 | Coulomb r^2/2Q nan | across/radial 4e-14 | (+m)/neutral 1.00e+00
+
+case (ii) charged  k+ = 0.15  k- = 0.05  M = 0.121774  Q = +0.059314
+   C2: 930 cells; identity max dev 5.6e-16;  from the fit: ruler 3.9e-04, clock 3.8e-04, potential 1.8e-04 (max dev)
+   axis r  6.00: neutral pull r^2/M 0.9283 | q=+m 1.610494e-03  q=0 3.140055e-03  q=-m 4.669617e-03 | (+m)/(-m) 0.344888, corrected - A-/A+ 1.1e-15 | Coulomb r^2/2Q 0.9283 | across/radial 2e-14 | (+m)/neutral 5.13e-01
+   axis r  8.00: neutral pull r^2/M 0.9807 | q=+m 9.571204e-04  q=0 1.866075e-03  q=-m 2.775030e-03 | (+m)/(-m) 0.344905, corrected - A-/A+ -3.3e-14 | Coulomb r^2/2Q 0.9808 | across/radial 2e-14 | (+m)/neutral 5.13e-01
+   axis r 10.00: neutral pull r^2/M 1.0568 | q=+m 6.600459e-04  q=0 1.286859e-03  q=-m 1.913671e-03 | (+m)/(-m) 0.344911, corrected - A-/A+ -1.5e-13 | Coulomb r^2/2Q 1.0568 | across/radial 7e-14 | (+m)/neutral 5.13e-01
+   face r  5.66: neutral pull r^2/M 1.0405 | q=+m 2.030730e-03  q=0 3.959471e-03  q=-m 5.888213e-03 | (+m)/(-m) 0.344880, corrected - A-/A+ 4.7e-14 | Coulomb r^2/2Q 1.0406 | across/radial 2e-14 | (+m)/neutral 5.13e-01
+   face r  8.49: neutral pull r^2/M 1.0050 | q=+m 8.718299e-04  q=0 1.699781e-03  q=-m 2.527732e-03 | (+m)/(-m) 0.344906, corrected - A-/A+ -7.3e-14 | Coulomb r^2/2Q 1.0050 | across/radial 2e-14 | (+m)/neutral 5.13e-01
+   body r  5.20: neutral pull r^2/M 1.1175 | q=+m 2.584790e-03  q=0 5.039886e-03  q=-m 7.494982e-03 | (+m)/(-m) 0.344869, corrected - A-/A+ 2.7e-14 | Coulomb r^2/2Q 1.1176 | across/radial 2e-14 | (+m)/neutral 5.13e-01
+   body r  6.93: neutral pull r^2/M 1.0517 | q=+m 1.368432e-03  q=0 2.668046e-03  q=-m 3.967660e-03 | (+m)/(-m) 0.344896, corrected - A-/A+ 9.5e-15 | Coulomb r^2/2Q 1.0517 | across/radial 3e-14 | (+m)/neutral 5.13e-01
+   body r  8.66: neutral pull r^2/M 1.0120 | q=+m 8.428115e-04  q=0 1.643203e-03  q=-m 2.443595e-03 | (+m)/(-m) 0.344906, corrected - A-/A+ -4.9e-14 | Coulomb r^2/2Q 1.0121 | across/radial 5e-14 | (+m)/neutral 5.13e-01
+
+case (iii) balanced  k+ = 0.20  k- = 0.00  M = 0.118732  Q = +0.118732
+   C2: 930 cells; identity max dev 3.3e-16;  from the fit: ruler 3.8e-04, clock 3.7e-04, potential 3.7e-04 (max dev)
+   axis r  6.00: neutral pull r^2/M 0.9284 | q=+m -0.000000e+00  q=0 3.061868e-03  q=-m 6.123736e-03 | (+m)/(-m) -0.000000, corrected - A-/A+ -0.0e+00 | Coulomb r^2/2Q 0.9284 | across/radial 2e-14 | (+m)/neutral -0.00e+00
+   axis r  8.00: neutral pull r^2/M 0.9808 | q=+m -0.000000e+00  q=0 1.819515e-03  q=-m 3.639030e-03 | (+m)/(-m) -0.000000, corrected - A-/A+ -0.0e+00 | Coulomb r^2/2Q 0.9808 | across/radial 6e-14 | (+m)/neutral -0.00e+00
+   axis r 10.00: neutral pull r^2/M 1.0568 | q=+m -0.000000e+00  q=0 1.254726e-03  q=-m 2.509453e-03 | (+m)/(-m) -0.000000, corrected - A-/A+ -0.0e+00 | Coulomb r^2/2Q 1.0568 | across/radial 5e-14 | (+m)/neutral -0.00e+00
+   face r  5.66: neutral pull r^2/M 1.0406 | q=+m -0.000000e+00  q=0 3.860969e-03  q=-m 7.721939e-03 | (+m)/(-m) -0.000000, corrected - A-/A+ -0.0e+00 | Coulomb r^2/2Q 1.0406 | across/radial 3e-16 | (+m)/neutral -0.00e+00
+   face r  8.49: neutral pull r^2/M 1.0050 | q=+m -0.000000e+00  q=0 1.657363e-03  q=-m 3.314726e-03 | (+m)/(-m) -0.000000, corrected - A-/A+ -0.0e+00 | Coulomb r^2/2Q 1.0050 | across/radial 7e-14 | (+m)/neutral -0.00e+00
+   body r  5.20: neutral pull r^2/M 1.1176 | q=+m -0.000000e+00  q=0 4.914674e-03  q=-m 9.829349e-03 | (+m)/(-m) -0.000000, corrected - A-/A+ -0.0e+00 | Coulomb r^2/2Q 1.1176 | across/radial 8e-15 | (+m)/neutral -0.00e+00
+   body r  6.93: neutral pull r^2/M 1.0517 | q=+m -0.000000e+00  q=0 2.601542e-03  q=-m 5.203084e-03 | (+m)/(-m) -0.000000, corrected - A-/A+ -0.0e+00 | Coulomb r^2/2Q 1.0517 | across/radial 4e-14 | (+m)/neutral -0.00e+00
+   body r  8.66: neutral pull r^2/M 1.0121 | q=+m -0.000000e+00  q=0 1.602195e-03  q=-m 3.204389e-03 | (+m)/(-m) -0.000000, corrected - A-/A+ -0.0e+00 | Coulomb r^2/2Q 1.0121 | across/radial 3e-14 | (+m)/neutral -0.00e+00
+
+case (iv) opposite  k+ = 0.05  k- = 0.15  M = 0.121774  Q = -0.059314
+   C2: 930 cells; identity max dev 5.6e-16;  from the fit: ruler 3.9e-04, clock 3.8e-04, potential 1.8e-04 (max dev)
+   axis r  6.00: neutral pull r^2/M 0.9283 | q=+m 4.669617e-03  q=0 3.140055e-03  q=-m 1.610494e-03 | (+m)/(-m) 2.899493, corrected - A-/A+ -8.9e-15 | Coulomb r^2/2Q 0.9283 | across/radial 2e-14 | (+m)/neutral 1.49e+00
+   axis r  8.00: neutral pull r^2/M 0.9807 | q=+m 2.775030e-03  q=0 1.866075e-03  q=-m 9.571204e-04 | (+m)/(-m) 2.899353, corrected - A-/A+ 2.8e-13 | Coulomb r^2/2Q 0.9808 | across/radial 2e-14 | (+m)/neutral 1.49e+00
+   axis r 10.00: neutral pull r^2/M 1.0568 | q=+m 1.913671e-03  q=0 1.286859e-03  q=-m 6.600459e-04 | (+m)/(-m) 2.899301, corrected - A-/A+ 1.3e-12 | Coulomb r^2/2Q 1.0568 | across/radial 7e-14 | (+m)/neutral 1.49e+00
+   face r  5.66: neutral pull r^2/M 1.0405 | q=+m 5.888213e-03  q=0 3.959471e-03  q=-m 2.030730e-03 | (+m)/(-m) 2.899555, corrected - A-/A+ -4.0e-13 | Coulomb r^2/2Q 1.0406 | across/radial 2e-14 | (+m)/neutral 1.49e+00
+   face r  8.49: neutral pull r^2/M 1.0050 | q=+m 2.527732e-03  q=0 1.699781e-03  q=-m 8.718299e-04 | (+m)/(-m) 2.899341, corrected - A-/A+ 6.1e-13 | Coulomb r^2/2Q 1.0050 | across/radial 2e-14 | (+m)/neutral 1.49e+00
+   body r  5.20: neutral pull r^2/M 1.1175 | q=+m 7.494982e-03  q=0 5.039886e-03  q=-m 2.584790e-03 | (+m)/(-m) 2.899648, corrected - A-/A+ -2.3e-13 | Coulomb r^2/2Q 1.1176 | across/radial 2e-14 | (+m)/neutral 1.49e+00
+   body r  6.93: neutral pull r^2/M 1.0517 | q=+m 3.967660e-03  q=0 2.668046e-03  q=-m 1.368432e-03 | (+m)/(-m) 2.899421, corrected - A-/A+ -8.0e-14 | Coulomb r^2/2Q 1.0517 | across/radial 3e-14 | (+m)/neutral 1.49e+00
+   body r  8.66: neutral pull r^2/M 1.0120 | q=+m 2.443595e-03  q=0 1.643203e-03  q=-m 8.428115e-04 | (+m)/(-m) 2.899337, corrected - A-/A+ 4.1e-13 | Coulomb r^2/2Q 1.0121 | across/radial 5e-14 | (+m)/neutral 1.49e+00

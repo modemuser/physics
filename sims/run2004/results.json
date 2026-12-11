@@ -1,0 +1,205 @@
+{
+  "mirrors": {
+    "E9/E3": {
+      "N": 9,
+      "k": 3,
+      "h": 6,
+      "parts": [
+        2,
+        3
+      ],
+      "charpoly_Gk_inv_G": "(kappa - 4)*(kappa - 3)**2",
+      "same_for_standard_and_bipartite": true,
+      "kappa_exact": {
+        "Phi_3 (m=2,4)": "3",
+        "Phi_2 (m=3)": "4"
+      }
+    },
+    "E9/E4": {
+      "N": 9,
+      "k": 4,
+      "h": 5,
+      "parts": [
+        5
+      ],
+      "charpoly_Gk_inv_G": "(kappa**2 - 5*kappa + 5)**2",
+      "same_for_standard_and_bipartite": true
+    },
+    "E13": {
+      "N": 13,
+      "k": 5,
+      "h": 8,
+      "parts": [
+        8
+      ],
+      "charpoly_Gk_inv_G": "(kappa**2 - 6*kappa + 7)**2",
+      "same_for_standard_and_bipartite": true
+    },
+    "E13_full": {
+      "N": 13,
+      "k": 5,
+      "h": 8,
+      "parts": [
+        2,
+        8
+      ],
+      "charpoly_Gk_inv_G": "(kappa - 3)*(kappa**2 - 6*kappa + 7)**2",
+      "same_for_standard_and_bipartite": true
+    },
+    "E18": {
+      "N": 18,
+      "k": 6,
+      "h": 12,
+      "parts": [
+        12
+      ],
+      "charpoly_Gk_inv_G": "(kappa**2 - 8*kappa + 13)**2",
+      "same_for_standard_and_bipartite": true
+    },
+    "E18_full": {
+      "N": 18,
+      "k": 6,
+      "h": 12,
+      "parts": [
+        3,
+        12
+      ],
+      "charpoly_Gk_inv_G": "(kappa - 3)**2*(kappa**2 - 8*kappa + 13)**2",
+      "same_for_standard_and_bipartite": true
+    },
+    "E25": {
+      "N": 25,
+      "k": 7,
+      "h": 18,
+      "parts": [
+        18
+      ],
+      "charpoly_Gk_inv_G": "(kappa**3 - 15*kappa**2 + 63*kappa - 73)**2",
+      "same_for_standard_and_bipartite": true
+    },
+    "E25_full": {
+      "N": 25,
+      "k": 7,
+      "h": 18,
+      "parts": [
+        2,
+        18
+      ],
+      "charpoly_Gk_inv_G": "(kappa - 4)*(kappa**3 - 15*kappa**2 + 63*kappa - 73)**2",
+      "same_for_standard_and_bipartite": true
+    },
+    "E38": {
+      "N": 38,
+      "k": 8,
+      "h": 30,
+      "parts": [
+        30
+      ],
+      "charpoly_Gk_inv_G": "(kappa**4 - 34*kappa**3 + 336*kappa**2 - 1294*kappa + 1711)**2",
+      "same_for_standard_and_bipartite": true
+    }
+  },
+  "E38": {
+    "minpoly": "kappa**4 - 34*kappa**3 + 336*kappa**2 - 1294*kappa + 1711",
+    "discriminant": "373248000",
+    "discriminant_factors": {
+      "2": 12,
+      "3": 6,
+      "5": 3
+    },
+    "quadratic_factors_over_Q_phi": [
+      "kappa**2 + kappa*(-6*phi - 14) + 18*phi + 37",
+      "kappa**2 + kappa*(6*phi - 20) - 18*phi + 55"
+    ],
+    "roots_over_Q_phi": [
+      "3*phi + 7 + sqrt(132*phi + 84)/2",
+      "3*phi + 7 - sqrt(132*phi + 84)/2",
+      "10 - 3*phi + sqrt(216 - 132*phi)/2",
+      "10 - 3*phi - sqrt(216 - 132*phi)/2"
+    ],
+    "minpoly_t": "t**4 + t**3 - 4*t**2 - 4*t + 1",
+    "kappa_in_t": "2*t**2 + 4*t + 5",
+    "kappa_in_u": "8*u**2 + 8*u + 5",
+    "kappa_fourier": "(9) + (8)*cos(2*pi*m/30) + (4)*cos(4*pi*m/30) + (0)*cos(6*pi*m/30)",
+    "kappa_in_s_and_cos": "(7 + 2*s) + (4 + 4*s)*cos(2*pi*m/30)  [s = 2*cos(pi*m/5) in {phi, 1-phi}]",
+    "by_m": {
+      "1": {
+        "s": "phi",
+        "quadratic_factor_index": 1,
+        "numeric": "20.479362636440848685"
+      },
+      "7": {
+        "s": "1 - phi",
+        "quadratic_factor_index": 2,
+        "numeric": "5.9236373032060052195"
+      },
+      "11": {
+        "s": "phi",
+        "quadratic_factor_index": 1,
+        "numeric": "3.2288412960585204038"
+      },
+      "13": {
+        "s": "1 - phi",
+        "quadratic_factor_index": 2,
+        "numeric": "4.3681587642946256913"
+      }
+    }
+  },
+  "uniformity": {
+    "E4": {
+      "k": 4,
+      "r": 1,
+      "h": 5,
+      "minpoly_t": "t**2 + t - 1",
+      "kappa_mod_t": "t + 3",
+      "h_u_end_sq_mod_t": "t/2 + 3/2",
+      "h_u_hub_sq_mod_t": "t/2 + 3/2",
+      "u_end_over_u_hub_sq_mod_t": "1",
+      "two_sin_r_sq_mod_t": "1 - t/2"
+    },
+    "E5": {
+      "k": 5,
+      "r": 2,
+      "h": 8,
+      "minpoly_t": "t**2 - 2",
+      "kappa_mod_t": "t + 3",
+      "h_u_end_sq_mod_t": "1",
+      "h_u_hub_sq_mod_t": "t + 2",
+      "u_end_over_u_hub_sq_mod_t": "1 - t/2",
+      "two_sin_r_sq_mod_t": "1"
+    },
+    "E6": {
+      "k": 6,
+      "r": 3,
+      "h": 12,
+      "minpoly_t": "t**2 - 3",
+      "kappa_mod_t": "t + 4",
+      "h_u_end_sq_mod_t": "3/2 - t/2",
+      "h_u_hub_sq_mod_t": "t + 3",
+      "u_end_over_u_hub_sq_mod_t": "1 - t/2",
+      "two_sin_r_sq_mod_t": "1"
+    },
+    "E7": {
+      "k": 7,
+      "r": 4,
+      "h": 18,
+      "minpoly_t": "t**3 - 3*t - 1",
+      "kappa_mod_t": "2*t + 5",
+      "h_u_end_sq_mod_t": "4 - t**2",
+      "h_u_hub_sq_mod_t": "t**2 + t + 1",
+      "u_end_over_u_hub_sq_mod_t": "-5*t**2/3 + t/3 + 16/3",
+      "two_sin_r_sq_mod_t": "t**2/2 - t/2"
+    },
+    "E8": {
+      "k": 8,
+      "r": 5,
+      "h": 30,
+      "minpoly_t": "t**4 + t**3 - 4*t**2 - 4*t + 1",
+      "kappa_mod_t": "2*t**2 + 4*t + 5",
+      "h_u_end_sq_mod_t": "-t**3 + 2*t + 4",
+      "h_u_hub_sq_mod_t": "t**2 + 2*t + 2",
+      "u_end_over_u_hub_sq_mod_t": "2 - t",
+      "two_sin_r_sq_mod_t": "1/2"
+    }
+  }
+}

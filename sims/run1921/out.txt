@@ -1,0 +1,81 @@
+run 1921. E12: Bourbaki E8 on nodes 1..8, node 9 on 8, 10 on 9, 11 on 10, 12 on 11. det = -3
+delta = alpha_9 + theta, <delta,alpha_k> k<=8: [0, 0, 0, 0, 0, 0, 0, 0] ; <delta,delta> = 0 ; <delta,alpha_10> = -1
+
+1. THE A6 ON NODES 7..12 (E12)
+  Gram of e_1..e_7: [[6/7, -1/7, -1/7, -1/7, -1/7, -1/7, -1/7], [-1/7, 6/7, -1/7, -1/7, -1/7, -1/7, -1/7], [-1/7, -1/7, 6/7, -1/7, -1/7, -1/7, -1/7], [-1/7, -1/7, -1/7, 6/7, -1/7, -1/7, -1/7], [-1/7, -1/7, -1/7, -1/7, 6/7, -1/7, -1/7], [-1/7, -1/7, -1/7, -1/7, -1/7, 6/7, -1/7], [-1/7, -1/7, -1/7, -1/7, -1/7, -1/7, 6/7]] = delta_ij - 1/7: True
+  alpha_{6+a} = e_a - e_{a+1}: True ; e_a are in the span of alpha_7..alpha_12 (coords 1..6 zero): True
+  NOTE: the orthonormal row E_a = -e_a + z (CRY-852) needs a vector z, orthogonal to the A6 span, with <z,z> = 1/7; E12's lattice alone does not pick it (CRY-852 takes it from the labels, u = -e_4, CRY-950). Not reproduced here; everything below uses only the forced weights e_a.
+  null links n_j = -delta - alpha_10 - ... - alpha_(8+j) (so n_1 = -delta, n_j - n_(j+1) = alpha_(9+j)): Gram [[0, -1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, -1], [-1, -1, -1, 0]] ; orth to E8: True
+  n_i - n_j = e_{3+i} - e_{3+j} (all 6 pairs): True
+  kappa = n_j - e_{3+j} independent of j: True ; <kappa,kappa> = 0 ; <kappa, e_a>, a=1..7: [4/7, 4/7, 4/7, -3/7, -3/7, -3/7, -3/7] ; <kappa,delta> = 3/7
+  -> n_j = e_{3+j} + kappa : the link is the weight e_{3+j} of the A6 plus a COMMON null vector kappa (not orthogonal to the A6 span); copies: c_12 = alpha_7 = e_1-e_2, c_23 = alpha_8 = e_2-e_3 exactly; c_34 = -theta = (e_3 - e_4) - delta = e_3 - e_4 + n_1 = e_3 + kappa (E8 carrier = A6 difference + one link)
+  check c_34 = e_3 + kappa: True
+  w = sum n_j, <w,w> = -12 ; <w,E8> = 0: True
+  link tetrahedron s_j = n_j - w/4: Gram [[3/4, -1/4, -1/4, -1/4], [-1/4, 3/4, -1/4, -1/4], [-1/4, -1/4, 3/4, -1/4], [-1/4, -1/4, -1/4, 3/4]]
+  Gram of the E8 parts pi(e_a), a=1..4: [[54/49, 5/49, 5/49, -16/49], [5/49, 54/49, 5/49, -16/49], [5/49, 5/49, 54/49, -16/49], [-16/49, -16/49, -16/49, 12/49]] ; pi(e_4)=pi(e_5)=pi(e_6)=pi(e_7): True
+  pi(e_a) - pi(e_b) are the E8 carriers: pi(e_1)-pi(e_2)=alpha_7, pi(e_2)-pi(e_3)=alpha_8, pi(e_3)-pi(e_4)=-theta: True True True
+  copy weights g_a = pi(e_a) - mean (E8 side, A3 of the carriers) Gram = delta-1/4: True
+  pi(e_a) = g_a + s, s = pi(mean of e_1..e_4); s = (-3/7) g_4 ? True ; <s,s> = 27/196
+  flip w0 = longest element of W(A6), word of 21 reflections: [7, 8, 7, 9, 8, 7, 10, 9, 8, 7, 11, 10, 9, 8, 7, 12, 11, 10, 9, 8, 7]
+  w0 e_a = e_{8-a}: True
+  w0 n_j = w0(kappa) + e_{5-j}: True ; Gram of the flipped links: [[0, -1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, -1], [-1, -1, -1, 0]] ; flipped links orthogonal to our E8: [False, False, False, False] ; any flipped link equal to one of ours: False
+  w0 on the differences: w0(c) for the copy carriers c_12, c_23 (alpha_7, alpha_8) and for alpha_9 = e_3-e_4: [[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1]], [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0]], [[0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0]]]  = -(link roots) : alpha_7 -> -alpha_12? True True True
+  flip: E8 roots mapped into E8 tensor Q (the cut of seats 1..4 shares seat 4 only):  40 of 240 (CRY-952: 40 for one seat shared)
+  E12 diagram: node degrees {1: 1, 2: 1, 3: 2, 4: 3, 5: 2, 6: 2, 7: 2, 8: 2, 9: 2, 10: 2, 11: 2, 12: 1} ; only one end-node chain end at 12; node 7 has neighbours [6, 8] (node 6 hangs on 7), node 12 has [11]
+  leaves of the E12 diagram: [1, 2, 12] ; the branch node 4 has the three arms of lengths 2 (nodes 3,1), 1 (node 2), 8 (nodes 5..12): arms unequal, so the diagram has NO nontrivial automorphism
+
+2. TURNS ON E12
+  C4 lift = s9 s8 s7 (s7 first): permutation of E_1..E_7: [4, 1, 2, 3, 5, 6, 7] ; order 4
+  link turn s10 s11 s12 (s12 first): permutation of E_1..E_7: [1, 2, 3, 5, 6, 7, 4] ; on links n_1..n_4: [2, 3, 4, 1] ; order 4
+  family cycle P = s7 s8 (s7 first) on E: [3, 1, 2, 4, 5, 6, 7] ; fixes E_4 = copy 4 = link 1 and all of E8-complement: True
+  chain Coxeter, s7 first (s7 s8 ... s12 applied in this order) : order 7 ; permutation of E_1..E_7: [7, 1, 2, 3, 4, 5, 6]
+  chain Coxeter, s12 first : order 7 ; permutation of E_1..E_7: [2, 3, 4, 5, 6, 7, 1]
+  lift of C4 on the 240 E8 roots = (s_theta s_8 s_7 on E8) + k delta, k = <s8 s7 x, theta>; always a multiple of delta: True ; distribution of k: {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+
+3. FRAME READ ALONG THE LINKS (E8 for the day sums: machine side; v(alpha) lives above the stack, no tick there)
+  tick W order check: W^30 = 1: True ; b = [3, 6, 8, 15, 10, 6, 3, 1] <b,b> = 30
+  Gram of b_i = C4^-i b: [[30, 24, 22, 24], [24, 30, 24, 22], [22, 24, 30, 24], [24, 22, 24, 30]]
+  roots whose four day sums are a ladder F..F+3: 128 (matter 128 expected)
+  v(alpha) = sum f_i n_i, norm = -2 e2 (e2 = sum_{i<j} f_i f_j), counts by (pattern, sign): {('other', 'space-like'): 24, ('ladder', 'time-like'): 96, ('ladder', 'space-like'): 32, ('other', 'time-like'): 48, ('fixed (a,a,a,a)', 'time-like'): 38, ('fixed (a,a,a,a)', 'zero vector'): 2}
+  ladder roots by (F, T=4F+6, e2, norm): {(-6, -18, 119, -238): 8, (-5, -14, 71, -142): 8, (-4, -10, 35, -70): 16, (-3, -6, 11, -22): 16, (-2, -2, -1, 2): 16, (-1, 2, -1, 2): 16, (0, 6, 11, -22): 16, (1, 10, 35, -70): 16, (2, 14, 71, -142): 8, (3, 18, 119, -238): 8}
+  formula for a ladder: e2 = 6F^2 + 18F + 11, norm = -2 e2; never null (no integer F), negative for F not in {-2,-1}, = +2 (a real root of E12 orthogonal to E8) for F in {-2,-1}: [(-4, 35), (-3, 11), (-2, -1), (-1, -1), (0, 11), (1, 35), (2, 71)]
+  the four n_j span the complement lattice (delta, a10, a11, a12): index 1 (coordinates 9..12 of the n's, det = +-1)
+  link turn LK sends n_j to n_perm: [2, 3, 4, 1]
+  v(C4 alpha) = LK v(alpha) on 60 of 240; v(C4 alpha) = LK^-1 v(alpha) on 240 of 240
+  Phi (4x8, n-coordinates of Phi(alpha_k)): [[-2, -3, -2, 6, -1, -1, -1, -1], [-2, -3, -2, 6, -1, -4, 3, -1], [-2, -3, -2, 6, -1, -3, -1, 3], [-2, -3, -2, 6, -1, -2, -1, -1]] ; rank 4 ; image index in Z^4: [1, 1, 4, 4]
+  kernel dimension 4
+   Phi(c_12 = alpha_7) = [-1, 3, -1, -1] * (n_1..n_4), norm 12;  v is a difference of two links: False
+   Phi(c_23 = alpha_8) = [-1, -1, 3, -1] * (n_1..n_4), norm 12;  v is a difference of two links: False
+   Phi(c_34 = -theta) = [-1, -1, -1, 3] * (n_1..n_4), norm 12;  v is a difference of two links: False
+
+4. WHY (30,24,22,24): the day's A3 part is the ladder vector
+  b = m + y, m = projection of b on the C4-fixed space (orthogonal to the A3 of the carriers), |m|^2 = 25 ; |y|^2 = 5
+  y in the orthonormal coordinates of the four copies (l_{k+1}-l_k = <y, c_k,k+1>, sum 0): l = [3/2, 1/2, -1/2, -3/2] ; |y|^2 = sum l^2 = 5
+  Gram of the four shifts of l (cyclic order 1234): [[5, -1, -3, -1], [-1, 5, -1, -3], [-3, -1, 5, -1], [-1, -3, -1, 5]] ; plus |m|^2 J =  [[30, 24, 22, 24], [24, 30, 24, 22], [22, 24, 30, 24], [24, 22, 24, 30]] equals Gram of b_i: True
+  l is a regular vector (four different entries, stabiliser in S4 trivial), not a tetrahedron vertex (3/4,-1/4,-1/4,-1/4): 24 images, vs 4.
+  circulant row [30, 24, 22, 24] eigenvalues (k=0..3): [100, 8, 4, 8] -> k=0 is |sum b|^2/4 = 100, the rest are the varying part
+  the six 4-cycles acting on l: Gram rows (with |m|^2 = 25): {(30, 24, 22, 24): 2, (30, 25, 20, 25): 2, (30, 21, 28, 21): 2}   [run 1914 found (30,24,22,24), (30,21,28,21), (30,25,20,25), each twice]
+    Gram type: row [30, 24, 22, 24], varying eigenvalues (k=1,2,3) [8, 4, 8], trace 20, S4-average tetrahedron c = 20/3, leftover eigenvalues [4/3, -8/3, 4/3]; largest c with leftover >= 0: 4
+    Gram type: row [30, 25, 20, 25], varying eigenvalues (k=1,2,3) [10, 0, 10], trace 20, S4-average tetrahedron c = 20/3, leftover eigenvalues [10/3, -20/3, 10/3]; largest c with leftover >= 0: 0
+    Gram type: row [30, 21, 28, 21], varying eigenvalues (k=1,2,3) [2, 16, 2], trace 20, S4-average tetrahedron c = 20/3, leftover eigenvalues [-14/3, 28/3, -14/3]; largest c with leftover >= 0: 2
+  Tetrahedral Gram c(delta - 1/4) has the three nonzero eigenvalues equal (c); a circulant is a Z4 object, with k=1,3 equal (complex pair) and k=2 apart: the tetrahedron needs lambda_1 = lambda_2.
+  over the 256 orders: |m|^2 values: {25: 256} ; l vectors (copy coordinates) with counts: {(-3/2, -1/2, 1/2, 3/2): 32, (-3/2, -1/2, 3/2, 1/2): 32, (-3/2, 3/2, -1/2, 1/2): 32, (-3/2, 3/2, 1/2, -1/2): 32, (3/2, -3/2, -1/2, 1/2): 32, (3/2, -3/2, 1/2, -1/2): 32, (3/2, 1/2, -3/2, -1/2): 32, (3/2, 1/2, -1/2, -3/2): 32}
+  Gram first rows over the 256 orders: {(30, 24, 22, 24): 128, (30, 21, 28, 21): 64, (30, 25, 20, 25): 64}
+    l = (-3/2, -1/2, 1/2, 3/2) x32: |l|^2 = 5 ; sorted entries [-3/2, -1/2, 1/2, 3/2]
+    l = (3/2, -3/2, -1/2, 1/2) x32: |l|^2 = 5 ; sorted entries [-3/2, -1/2, 1/2, 3/2]
+    l = (-3/2, 3/2, -1/2, 1/2) x32: |l|^2 = 5 ; sorted entries [-3/2, -1/2, 1/2, 3/2]
+    l = (3/2, 1/2, -3/2, -1/2) x32: |l|^2 = 5 ; sorted entries [-3/2, -1/2, 1/2, 3/2]
+    l = (-3/2, -1/2, 3/2, 1/2) x32: |l|^2 = 5 ; sorted entries [-3/2, -1/2, 1/2, 3/2]
+    l = (3/2, -3/2, 1/2, -1/2) x32: |l|^2 = 5 ; sorted entries [-3/2, -1/2, 1/2, 3/2]
+    l = (-3/2, 3/2, 1/2, -1/2) x32: |l|^2 = 5 ; sorted entries [-3/2, -1/2, 1/2, 3/2]
+    l = (3/2, 1/2, -1/2, -3/2) x32: |l|^2 = 5 ; sorted entries [-3/2, -1/2, 1/2, 3/2]
+
+5. ABOVE TWELVE: chain 7..n, its weights, copies, links (lattices only; no tick)
+  n=10: det -1 sig (9, 1); chain 7..10 = A4; weights 5 (Gram delta-1/5: True); copies 4 (e_1..e_4), links 2 (e_4..e_5), shared 1, union 5; links null with mutual -1: True; n_j - e_{3+j} common: True; flip e_a <-> e_6-a sends the copy seats to [2, 3, 4, 5] : no
+  n=11: det -2 sig (10, 1); chain 7..11 = A5; weights 6 (Gram delta-1/6: True); copies 4 (e_1..e_4), links 3 (e_4..e_6), shared 1, union 6; links null with mutual -1: True; n_j - e_{3+j} common: True; flip e_a <-> e_7-a sends the copy seats to [3, 4, 5, 6] : no
+  n=12: det -3 sig (11, 1); chain 7..12 = A6; weights 7 (Gram delta-1/7: True); copies 4 (e_1..e_4), links 4 (e_4..e_7), shared 1, union 7; links null with mutual -1: True; n_j - e_{3+j} common: True; flip e_a <-> e_8-a sends the copy seats to [4, 5, 6, 7] : flip(copies)=links
+  n=13: det -4 sig (12, 1); chain 7..13 = A7; weights 8 (Gram delta-1/8: True); copies 4 (e_1..e_4), links 5 (e_4..e_8), shared 1, union 8; links null with mutual -1: True; n_j - e_{3+j} common: True; flip e_a <-> e_9-a sends the copy seats to [5, 6, 7, 8] : no
+  n=14: det -5 sig (13, 1); chain 7..14 = A8; weights 9 (Gram delta-1/9: True); copies 4 (e_1..e_4), links 6 (e_4..e_9), shared 1, union 9; links null with mutual -1: True; n_j - e_{3+j} common: True; flip e_a <-> e_10-a sends the copy seats to [6, 7, 8, 9] : no
+  n=15: det -6 sig (14, 1); chain 7..15 = A9; weights 10 (Gram delta-1/10: True); copies 4 (e_1..e_4), links 7 (e_4..e_10), shared 1, union 10; links null with mutual -1: True; n_j - e_{3+j} common: True; flip e_a <-> e_11-a sends the copy seats to [7, 8, 9, 10] : no
+  n=16: det -7 sig (15, 1); chain 7..16 = A10; weights 11 (Gram delta-1/11: True); copies 4 (e_1..e_4), links 8 (e_4..e_11), shared 1, union 11; links null with mutual -1: True; n_j - e_{3+j} common: True; flip e_a <-> e_12-a sends the copy seats to [8, 9, 10, 11] : no
+done

@@ -1,0 +1,62 @@
+Counts: matter=100, higgs=40, overlap=20, distinct union=120
+Safe SM singlets (8):
+  root 104: kind=nu^c/singlet places=(0, 4) W7^4-fixed=False W7^4->root 113
+  root 113: kind=nu^c/singlet places=(1, 4) W7^4-fixed=False W7^4->root 122
+  root 122: kind=nu^c/singlet places=(2, 4) W7^4-fixed=False W7^4->root 104
+  root 177: kind=nu^c/singlet places=(3, 4) W7^4-fixed=True W7^4->root 177
+  root 188: kind=nu^c/singlet places=(3, 4) W7^4-fixed=True W7^4->root 188
+  root 194: kind=nu^c/singlet places=(0, 3) W7^4-fixed=False W7^4->root 210
+  root 210: kind=nu^c/singlet places=(1, 3) W7^4-fixed=False W7^4->root 224
+  root 224: kind=nu^c/singlet places=(2, 3) W7^4-fixed=False W7^4->root 194
+
+h34 neutral (2): [(96, 'L'), (101, 'Lbar')]
+htri neutral (6): Lbar^0=3, L^0=3
+safe_w74 (2): [(177, 'nu^c/singlet', (3, 4)), (188, 'nu^c/singlet', (3, 4))]
+h34 couplings between MAT_A (100) and NEG_MA (-100): 0 []
+Is NEG[L^0_34] == Lbar^0_34? True
+
+--- Case 1: h34 only (v=0.1) ---
+  200x200 rank = 72/200; H (55+-55, 110x110) rank = 24/110; max|M_LH|=0, max|M_HL|=0
+  Zero rows in MAT_A: 64 (anomaly-free: False, sums={'su3_3': '5', 'su3_2_u1': '7/6', 'su2_2_u1': '-3', 'u1_3': '-35/18', 'grav': '-3', 'witten_odd': '0'}); massless in 55: 43
+  max|M_eff(45, -45)| = 0
+  Effective sv on 45: up (9x9)=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; down (9x9)=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; lept (3x3)=[0.1, 0.1, 0.1]
+
+--- Case 2: h34 (0.1) + W7^4-safe singlets (1.0) ---
+  200x200 rank = 148/200; H (55+-55, 110x110) rank = 100/110; max|M_LH|=0, max|M_HL|=0
+  Zero rows in MAT_A: 26 (anomaly-free: False, sums={'su3_3': '1', 'su3_2_u1': '-7/6', 'su2_2_u1': '-1/2', 'u1_3': '-113/36', 'grav': '-6', 'witten_odd': '1'}); massless in 55: 5
+  max|M_eff(45, -45)| = 0
+  Effective sv on 45: up (9x9)=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; down (9x9)=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; lept (3x3)=[0.1, 0.1, 0.1]
+
+--- Case 3: h34 (0.1) + all 8 safe singlets (~1.0) ---
+  200x200 rank = 160/200; H (55+-55, 110x110) rank = 100/110; max|M_LH|=2.19, max|M_HL|=2.19
+  Zero rows in MAT_A: 21 (anomaly-free: False, sums={'su3_3': '0', 'su3_2_u1': '-3/2', 'su2_2_u1': '0', 'u1_3': '-3', 'grav': '-6', 'witten_odd': '0'}); massless in 55: 0
+  max|M_eff(45, -45)| = 0
+  Effective sv on 45: up (9x9)=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; down (9x9)=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; lept (3x3)=[0.1, 0.1, 0.1]
+
+--- Case 4: h34 (0.1) + tri Lbar^0 (0.15) + all 8 safe singlets ---
+  200x200 rank = 172/200; H (55+-55, 110x110) rank = 100/110; max|M_LH|=2.19, max|M_HL|=2.19
+  Zero rows in MAT_A: 3 (anomaly-free: False, sums={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '-3/4', 'u1_3': '-3/8', 'grav': '-3/2', 'witten_odd': '1'}); massless in 55: 0
+  max|M_eff(45, -45)| = 0
+  Effective sv on 45: up (9x9)=[0.259808, 0.259808, 0.259808, 0.259808, 0.259808, 0.259808, 0.0, 0.0, 0.0]; down (9x9)=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; lept (3x3)=[0.1, 0.1, 0.1]
+
+--- Case 5: h34 (0.1) + all tri neutral H + all 8 safe singlets ---
+  200x200 rank = 172/200; H (55+-55, 110x110) rank = 100/110; max|M_LH|=2.19, max|M_HL|=2.19
+  Zero rows in MAT_A: 3 (anomaly-free: False, sums={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '-3/4', 'u1_3': '-3/8', 'grav': '-3/2', 'witten_odd': '1'}); massless in 55: 0
+  max|M_eff(45, -45)| = 0.005944
+  Effective sv on 45: up (9x9)=[0.150858, 0.150858, 0.150858, 0.150858, 0.150858, 0.150858, 0.0, 0.0, 0.0]; down (9x9)=[0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]; lept (3x3)=[0.1, 0.1, 0.1]
+
+--- Case 6: ALL 20 neutral H (34=0.1, tri=0.15, cross~0.05) + all 8 safe singlets ---
+  200x200 rank = 192/200; H (55+-55, 110x110) rank = 100/110; max|M_LH|=2.19, max|M_HL|=2.19
+  Zero rows in MAT_A: 3 (anomaly-free: False, sums={'su3_3': '0', 'su3_2_u1': '0', 'su2_2_u1': '-3/4', 'u1_3': '-3/8', 'grav': '-3/2', 'witten_odd': '1'}); massless in 55: 0
+  max|M_eff(45, -45)| = 0.0245
+  Effective sv on 45: up (9x9)=[0.259213, 0.259213, 0.259213, 0.259213, 0.259213, 0.259213, 0.0, 0.0, 0.0]; down (9x9)=[0.100017, 0.100017, 0.100017, 0.097939, 0.097939, 0.097939, 0.097892, 0.097892, 0.097892]; lept (3x3)=[0.100017, 0.097939, 0.097892]
+
+=== Exact cross-coupling check (45 union -45) <-> (55 union -55) ===
+  Cross couplings (45+-45) <-> (55+-55) via h34: 0 []
+  Cross couplings (45+-45) <-> (55+-55) via htri: 24 [('Q', (1,), 'd^c', (3, 4), 'L', (0, 2)), ('e^c', (2,), 'L', (3, 4), 'L', (0, 1)), ('e^c', (1,), 'L', (3, 4), 'L', (0, 2))]
+  Cross couplings (45+-45) <-> (55+-55) via all 8 safe singlets: 120 [('ubar(u)', (0,), 'u^c', (4,), 'nu^c/singlet', (0, 4)), ('ubar(u)', (0,), 'u^c', (3,), 'nu^c/singlet', (0, 3)), ('dbar', (0, 2), 'd^c', (0, 4), 'nu^c/singlet', (2, 4))]
+  Cross couplings (45+-45) <-> (55+-55) via cross-pair Higgs {0..2}x{3..4}: 216 [('u^c', (0,), 'Q', (3,), 'Lbar', (0, 3)), ('u^c', (0,), 'Q', (4,), 'Lbar', (0, 4)), ('d^c', (0, 2), 'Q', (4,), 'L', (1, 3))]
+
+Roots fixed by W_7 (all 240): 2 -> [(126, 'Q', (3,), '-1/3'), (239, 'Qbar', (3,), '1/3')]
+Neutral Higgs fixed by W_7: []
+Done in 4.6s

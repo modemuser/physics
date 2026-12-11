@@ -1,0 +1,14 @@
+grid Re c in [-0.06, 0.06], Im c in [0.22, 0.32], step 0.002 (3111 points), mode W: hits 15
+  c = +0.030+0.286i chi2 0.64 max 0.70 delta 1.167
+  c = +0.030+0.288i chi2 1.49 max 0.74 delta 1.146
+  c = +0.030+0.284i chi2 2.15 max 1.06 delta 1.190
+  c = -0.012+0.254i chi2 3.53 max 1.15 delta 2.173
+  c = +0.032+0.294i chi2 4.51 max 1.55 delta 1.223
+  c = +0.030+0.290i chi2 4.63 max 1.38 delta 1.126
+  c = +0.032+0.296i chi2 4.76 max 1.88 delta 1.192
+  c = -0.012+0.256i chi2 4.93 max 1.56 delta 2.238
+  c = +0.032+0.292i chi2 5.05 max 1.30 delta 1.349
+  c = +0.030+0.282i chi2 5.64 max 2.02 delta 1.303
+  c = +0.032+0.290i chi2 5.69 max 1.49 delta 1.389
+  c = -0.010+0.252i chi2 5.76 max 2.13 delta 2.209
+  best within 0.02 of c1: c = -0.012+0.254i chi2 3.5 max 1.15 delta 2.173

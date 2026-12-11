@@ -1,0 +1,172 @@
+Run 1880. Stage compute. Coxeter elements: bip = bipartite, out = outward (node order 4,2,3,5,1,6,7,8, the tick's c8).
+-- base counts (check): V_11, V_20, V_28 for both Coxeter elements
+  bip: V_11, V_20, V_28 = [80, 16625, 278208]
+  out: V_11, V_20, V_28 = [80, 16625, 278208]
+-- check of the 7-part by a second method (basis of theta-perp, k = 20): 5625/2 5625/2 equal: True
+  polynomial fits done for bip (40s)
+  polynomial fits done for out (77s)
+-- class polynomials in n (k = 15 n + r), 10 points each (degree <= 8 is then checked by the tenth point; a degree 9 would show):
+   (bip,theta): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 2/15 [0, 1] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,gamma): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 3/15 [0, 13, 14] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,b): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,alpha4): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 5/15 [0, 1, 2, 13, 14] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,weyl): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,rho1): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,rho2): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,rho3): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,rho4): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,rho5): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 5/15 [0, 11, 12, 13, 14] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,rho6): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 5/15 [0, 1, 12, 13, 14] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,rho7): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 5/15 [0, 1, 2, 13, 14] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,rho8): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 5/15 [0, 1, 2, 3, 14] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,rho9): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 5/15 [0, 1, 2, 3, 4] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,rho10): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,rho11): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,rho12): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,rho13): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,rho14): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 2/15 [0, 14] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,theta): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 2/15 [0, 1] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,gamma): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 3/15 [0, 4, 11] | deg Navoid [-1], Nsgn [8], Nsgnb [8], V [8]
+   (out,b): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,alpha4): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 5/15 [0, 1, 2, 3, 4] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,weyl): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,rho1): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,rho2): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,rho3): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,rho4): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,rho5): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 5/15 [0, 11, 12, 13, 14] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,rho6): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 5/15 [0, 1, 12, 13, 14] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,rho7): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 5/15 [0, 1, 2, 13, 14] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,rho8): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 5/15 [0, 1, 2, 3, 14] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,rho9): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 5/15 [0, 1, 2, 3, 4] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,rho10): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,rho11): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,rho12): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,rho13): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 1/15 [0] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (out,rho14): deg D7 over r=0..14 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] | D7 divides V in 2/15 [0, 14] | deg m1 [1], m1 divides V in 1/15 [0] | deg Navoid [8], Nsgn [8], Nsgnb [8], V [8]
+   (bip,theta) r=5: V = n**3*(3*n + 2)**3*(5*n + 2)*(15*n + 4);  D7 = n**3*(3*n + 2)**2*(120*n**2 + 89*n + 16)/2;  m1 = 7*n + 4
+   (bip,theta) r=11: V = 5*(n + 1)**4*(3*n + 1)**2*(3*n + 2)*(15*n + 8);  D7 = (n + 1)**3*(3*n + 1)**2*(120*n**2 + 151*n + 47)/2;  m1 = 7*n + 5
+   (bip,theta) r=13: V = 27*(n + 1)**6*(5*n + 2)*(15*n + 8);  D7 = 3*(n + 1)**5*(12*n + 5)*(15*n + 8);  m1 = 7*n + 6
+-- sides: eigenvalues of A^-1 B_r (A = sum over the fifteen lines, B_r over the first r); overlap of u with a side's eigenspace in the A-metric (1 = u lies in it)
+  bip r=5: sides lambda (multiplicity) [('0', 3), ('4/15', 1), ('2/5', 1), ('2/3', 3)]
+  bip r=11: sides lambda (multiplicity) [('1/3', 2), ('8/15', 1), ('2/3', 1), ('1', 4)]
+  bip r=13: sides lambda (multiplicity) [('2/5', 1), ('8/15', 1), ('1', 6)]
+  out r=5: sides lambda (multiplicity) [('0', 3), ('4/15', 1), ('2/5', 1), ('2/3', 3)]
+  out r=11: sides lambda (multiplicity) [('1/3', 2), ('8/15', 1), ('2/3', 1), ('1', 4)]
+  out r=13: sides lambda (multiplicity) [('2/5', 1), ('8/15', 1), ('1', 6)]
+   bip:theta:5: best side lambda = 2/3, overlap 183/224 (0.8170)
+   bip:gamma:5: best side lambda = 2/3, overlap 87/128 (0.6797)
+   bip:b:5: best side lambda = 2/3, overlap 879/2240 (0.3924)
+   bip:alpha4:5: best side lambda = 0, overlap 27/56 (0.4821)
+   bip:weyl:5: best side lambda = 2/3, overlap 867/1340 (0.6470)
+   bip:theta:11: best side lambda = 1, overlap 47/98 (0.4796)
+   bip:gamma:11: best side lambda = 1, overlap 211/280 (0.7536)
+   bip:b:11: best side lambda = 1, overlap 3271/4900 (0.6676)
+   bip:alpha4:11: best side lambda = 1, overlap 653/980 (0.6663)
+   bip:weyl:11: best side lambda = 8/15, overlap 625/1407 (0.4442)
+   bip:theta:13: best side lambda = 1, overlap 34/49 (0.6939)
+   bip:gamma:13: best side lambda = 1, overlap 1 (1.0000)
+   bip:b:13: best side lambda = 1, overlap 103/147 (0.7007)
+   bip:alpha4:13: best side lambda = 1, overlap 1 (1.0000)
+   bip:weyl:13: best side lambda = 8/15, overlap 243/469 (0.5181)
+   out:theta:5: best side lambda = 2/3, overlap 183/224 (0.8170)
+   out:gamma:5: best side lambda = 2/3, overlap 3/4 (0.7500)
+   out:b:5: best side lambda = 0, overlap 731/1160 (0.6302)
+   out:alpha4:5: best side lambda = 0, overlap 27/32 (0.8438)
+   out:weyl:5: best side lambda = 2/3, overlap 19689/23944 (0.8223)
+   out:theta:11: best side lambda = 1, overlap 47/98 (0.4796)
+   out:gamma:11: best side lambda = 1, overlap 59/140 (0.4214)
+   out:b:11: best side lambda = 1, overlap 16073/20300 (0.7918)
+   out:alpha4:11: best side lambda = 1, overlap 47/98 (0.4796)
+   out:weyl:11: best side lambda = 1, overlap 5477/10220 (0.5359)
+   out:theta:13: best side lambda = 1, overlap 34/49 (0.6939)
+   out:gamma:13: best side lambda = 1, overlap 43/63 (0.6825)
+   out:b:13: best side lambda = 1, overlap 587/609 (0.9639)
+   out:alpha4:13: best side lambda = 1, overlap 34/49 (0.6939)
+   out:weyl:13: best side lambda = 1, overlap 13331/20951 (0.6363)
+   overlap exactly 1 (u inside one side's eigenspace) for: ['bip:rho5:11', 'bip:gamma:13', 'bip:alpha4:13', 'bip:rho5:13', 'bip:rho6:13', 'bip:rho7:13', 'out:rho5:11', 'out:rho5:13', 'out:rho6:13', 'out:rho7:13'] ; largest overlap otherwise: ('out:b:13', 0.9638752052545156)
+-- window values: 7-part D7, 1-part H = V/D7 (and m1, S7 = V/m1) at k = 11, 20, 28 with ratios 20/11, 28/20, 28/11
+   (bip,theta) D7 : [23.5, 2812.5, 37536.0]   ratios = [119.68085106382979, 13.346133333333333, 1597.276595744681]
+   (bip,theta) H  : [3.404255319148936, 5.911111111111111, 7.411764705882353]   ratios = [1.736388888888889, 1.2538699690402477, 2.177205882352941]
+   (bip,theta) m1 : [5.0, 11.0, 13.0]   ratios = [2.2, 1.1818181818181819, 2.6]
+   (bip,theta) S7 : [16.0, 1511.3636363636363, 21400.615384615383]   ratios = [94.46022727272727, 14.159805668016194, 1337.5384615384614]
+   (bip,gamma) D7 : [56.0, 5362.5, 58272.0]   ratios = [95.75892857142857, 10.866573426573426, 1040.5714285714287]
+   (bip,gamma) H  : [1.4285714285714286, 3.1002331002331003, 4.774299835255354]   ratios = [2.1701631701631703, 1.5399809243041707, 3.342009884678748]
+   (bip,gamma) m1 : [3.5, 6.0, 8.0]   ratios = [1.7142857142857142, 1.3333333333333333, 2.2857142857142856]
+   (bip,gamma) S7 : [22.857142857142858, 2770.8333333333335, 34776.0]   ratios = [121.22395833333333, 12.550736842105263, 1521.45]
+   (bip,b) D7 : [67.73333333333333, 6727.5, 70086.4]   ratios = [99.32332677165354, 10.417896692679301, 1034.740157480315]
+   (bip,b) H  : [1.1811023622047243, 2.471200297287254, 3.9695005022372385]   ratios = [2.092282918369875, 1.6063046393263773, 3.360843758560862]
+   (bip,b) m1 : [3.966666666666667, 6.666666666666667, 8.666666666666666]   ratios = [1.680672268907563, 1.3, 2.1848739495798317]
+   (bip,b) S7 : [20.168067226890756, 2493.75, 32100.923076923078]   ratios = [123.6484375, 12.87255060728745, 1591.6707692307693]
+   (bip,alpha4) D7 : [30.0, 3775.0, 38112.0]   ratios = [125.83333333333333, 10.0958940397351, 1270.4]
+   (bip,alpha4) H  : [2.6666666666666665, 4.403973509933775, 7.299748110831234]   ratios = [1.6514900662251655, 1.6575367890759645, 2.7374055415617127]
+   (bip,alpha4) m1 : [6.0, 8.5, 14.0]   ratios = [1.4166666666666667, 1.6470588235294117, 2.3333333333333335]
+   (bip,alpha4) S7 : [13.333333333333334, 1955.8823529411766, 19872.0]   ratios = [146.69117647058823, 10.16012030075188, 1490.4]
+   (bip,weyl) D7 : [15.817741935483872, 1185.6451612903227, 16457.187096774192]   ratios = [74.9566636076272, 13.88036457624813, 1040.425818293056]
+   (bip,weyl) H  : [5.057611909860304, 14.021901782070467, 16.904954556573774]   ratios = [2.7724352979186504, 1.2056106810126006, 3.3424776075870763]
+   (bip,weyl) m1 : [5.796774193548387, 14.569354838709678, 17.096774193548388]   ratios = [2.513355592654424, 1.1734750359791875, 2.949360044518642]
+   (bip,weyl) S7 : [13.800779076238175, 1141.0937672976863, 16272.543396226414]   ratios = [82.6832862836267, 14.260478728897716, 1179.1032452830189]
+   (bip,rho1) D7 : [31.5, 2812.5, 38112.0]   ratios = [89.28571428571429, 13.550933333333333, 1209.904761904762]
+   (bip,rho1) H  : [2.5396825396825395, 5.911111111111111, 7.299748110831234]   ratios = [2.3275, 1.2349197931857352, 2.8742758186397985]
+   (bip,rho1) m1 : [5.0, 11.0, 13.0]   ratios = [2.2, 1.1818181818181819, 2.6]
+   (bip,rho1) S7 : [16.0, 1511.3636363636363, 21400.615384615383]   ratios = [94.46022727272727, 14.159805668016194, 1337.5384615384614]
+   (bip,rho7) D7 : [30.0, 3775.0, 38112.0]   ratios = [125.83333333333333, 10.0958940397351, 1270.4]
+   (bip,rho7) H  : [2.6666666666666665, 4.403973509933775, 7.299748110831234]   ratios = [1.6514900662251655, 1.6575367890759645, 2.7374055415617127]
+   (bip,rho7) m1 : [6.0, 8.5, 14.0]   ratios = [1.4166666666666667, 1.6470588235294117, 2.3333333333333335]
+   (bip,rho7) S7 : [13.333333333333334, 1955.8823529411766, 19872.0]   ratios = [146.69117647058823, 10.16012030075188, 1490.4]
+   (out,theta) D7 : [23.5, 2812.5, 37536.0]   ratios = [119.68085106382979, 13.346133333333333, 1597.276595744681]
+   (out,theta) H  : [3.404255319148936, 5.911111111111111, 7.411764705882353]   ratios = [1.736388888888889, 1.2538699690402477, 2.177205882352941]
+   (out,theta) m1 : [5.0, 11.0, 13.0]   ratios = [2.2, 1.1818181818181819, 2.6]
+   (out,theta) S7 : [16.0, 1511.3636363636363, 21400.615384615383]   ratios = [94.46022727272727, 14.159805668016194, 1337.5384615384614]
+   (out,gamma) D7 : [91.5, 6225.0, 83232.0]   ratios = [68.0327868852459, 13.370602409638554, 909.639344262295]
+   (out,gamma) H  : [0.8743169398907104, 2.6706827309236947, 3.342560553633218]   ratios = [3.054593373493976, 1.2515753050446186, 3.823053633217993]
+   (out,gamma) m1 : [2.0, 4.5, 5.5]   ratios = [2.25, 1.2222222222222223, 2.75]
+   (out,gamma) S7 : [40.0, 3694.4444444444443, 50583.27272727273]   ratios = [92.36111111111111, 13.691712918660286, 1264.581818181818]
+   (out,b) D7 : [10.9, 1581.6666666666667, 15174.4]   ratios = [145.10703363914374, 9.593930453108536, 1392.1467889908256]
+   (out,b) H  : [7.339449541284404, 10.511064278187567, 18.334036271615354]   ratios = [1.4321325079030558, 1.7442606939110745, 2.4980124420075915]
+   (out,b) m1 : [8.666666666666666, 11.5, 19.166666666666668]   ratios = [1.3269230769230769, 1.6666666666666667, 2.2115384615384617]
+   (out,b) S7 : [9.23076923076923, 1445.6521739130435, 14515.2]   ratios = [156.61231884057972, 10.04058947368421, 1572.48]
+   (out,alpha4) D7 : [31.5, 3812.5, 40608.0]   ratios = [121.03174603174604, 10.65127868852459, 1289.142857142857]
+   (out,alpha4) H  : [2.5396825396825395, 4.360655737704918, 6.851063829787234]   ratios = [1.7170081967213116, 1.5711086226203808, 2.6976063829787233]
+   (out,alpha4) m1 : [5.0, 7.5, 13.0]   ratios = [1.5, 1.7333333333333334, 2.6]
+   (out,alpha4) S7 : [16.0, 2216.6666666666665, 21400.615384615383]   ratios = [138.54166666666666, 9.654412955465586, 1337.5384615384614]
+   (out,weyl) D7 : [12.553225806451612, 1093.6290322580646, 16183.122580645162]   ratios = [87.11936271360658, 14.797634392743898, 1289.160477964795]
+   (out,weyl) H  : [6.372863934215598, 15.201681291940123, 17.191243445979563]   ratios = [2.385376723692943, 1.1308777704144015, 2.697569510888285]
+   (out,weyl) m1 : [7.275806451612903, 15.55, 17.669354838709676]   ratios = [2.1372201285745955, 1.136292915672648, 2.428508091332299]
+   (out,weyl) S7 : [10.995344712923963, 1069.1318327974277, 15745.226837060703]   ratios = [97.23495358365315, 14.727114425040236, 1431.9902875399362]
+-- the form with theta made time-like, C_u = C - 2 (Cu)(Cu)^T/<u,u>: det(C_u G_k)/det(C G_k) at k = 11, 20, 28: ['-1', '-1', '-1']
+
+== PART 2: the count carried to the eight links
+  phi from an A7 of theta-perp (126 roots): (k, rank, det((1-J) sum phi phi^T), D7, equal) = [(11, 7, '47/2', '47/2', True), (20, 7, '5625/2', '5625/2', True), (28, 7, '37536', '37536', True)]
+  phi from an A7 of gamma-perp (126 roots): (k, rank, det((1-J) sum phi phi^T), D7, equal) = [(11, 7, '56', '56', True), (20, 7, '10725/2', '10725/2', True), (28, 7, '58272', '58272', True)]
+  six more random A7s each for theta and gamma, k = 20: all equal to D7: True
+-- vectors (rho_j, g_j n_*) with g_j = <rho_j, theta>, the tick's bit sent to a link; pseudo-determinant in the form of E8 + links (rank, value)
+   bit on n1: {8: (8, '1'), 11: (8, '80'), 15: (8, '2025'), 20: (8, '16625'), 28: (8, '278208'), 30: (8, '518400')}
+   bit on cyc: {8: (8, '-240'), 11: (11, '-128'), 15: (13, '-4800'), 20: (15, '-458112'), 28: (15, '-95744256'), 30: (15, '-579230208')}
+   bit on N8: {8: (8, '-3/4'), 11: (8, '-60'), 15: (8, '-6075/4'), 20: (8, '-49875/4'), 28: (8, '-208656'), 30: (8, '-388800')}
+
+== PART 3: E16's own orbits
+  split basis (E8, n_1..n_8) of E16 is unimodular with Gram diag(C8, 1 - J): True
+  T_j (j = 1..8) are isometries of E16's form: True
+  E16 Coxeter element (bipartite): spectral radius 1.308409
+  T1_theta: first nonzero k: V16 None, V8 8, VL None; signs V16 [], V8 [1], VL []; V8 at 11,20,28 [364, 65536, 1036800]; VL at 11,20,28 [0, 0, 0]; V16 at 20,28,40 [0, 0, 0]
+  P8_theta: first nonzero k: V16 16, V8 8, VL 9; signs V16 [-1], V8 [1], VL [-1]; V8 at 11,20,28 [1100400409574724204, 38489592121898240716609968865883861200, 989489637220336123098130195523708567399103072517345040]; VL at 11,20,28 [-1080449417215625688, -737542320322463654653305499015204068276, -19924535922797447937534571724081443480839724287741616900]; V16 at 20,28,40 [-146417420076353615028246029511426048, -7880112990235478368580372130770855423667021489100554240, -2815796973033024825588282739342116627994662620084273460858996305072182743109840896]
+  T1_n1: first nonzero k: V16 None, V8 None, VL None; signs V16 [], V8 [], VL []; V8 at 11,20,28 [0, 0, 0]; VL at 11,20,28 [0, 0, 0]; V16 at 20,28,40 [0, 0, 0]
+  P8_n1: first nonzero k: V16 16, V8 9, VL 8; signs V16 [-1], V8 [1], VL [-1]; V8 at 11,20,28 [552969806900460, 64140363545599274366991171960446640, 1500348938998581964807881075872478625168041914912560]; VL at 11,20,28 [-42041938602658113, -1626831014311116976485847710754359291, -46180893679186750956605478513801780797170990469798420]; V16 at 20,28,40 [-18109568573196073711047895872, -974648006274012062715236901212869391042448015360, -348270501862058399948535764645993379686872158143982089668700606330141901819]
+  Cox16_theta: first nonzero k: V16 16, V8 8, VL 9; signs V16 [-1], V8 [1], VL [-1]; V8 at 11,20,28 [316731, 995735845, 484102262016]; VL at 11,20,28 [-329, -644671559, -837477402944]; V16 at 20,28,40 [-3372192366592, -50161183969247232, -6109777139526217543680]
+  Cox16_n1: first nonzero k: V16 16, V8 9, VL 8; signs V16 [-1], V8 [1], VL [-1]; V8 at 11,20,28 [19, 606740, 347765760]; VL at 11,20,28 [-147, -2735271, -2859509828]; V16 at 20,28,40 [-417088, -6204162048, -755684863300395]
+  (3s)
+   T1_theta V8: classes mod 30: degree of the polynomial through all points of a class (npts = 3-4; degree = npts-1 means NOT polynomial of lower degree): [3]
+   T1_theta V8: classes mod 15: degree of the polynomial through all points of a class (npts = 7-8; degree = npts-1 means NOT polynomial of lower degree): [6, 7]
+   T1_theta VL: classes mod 30: degree of the polynomial through all points of a class (npts = 3-4; degree = npts-1 means NOT polynomial of lower degree): [-1]
+   T1_theta VL: classes mod 15: degree of the polynomial through all points of a class (npts = 7-8; degree = npts-1 means NOT polynomial of lower degree): [-1]
+   P8_theta V8: classes mod 30: degree of the polynomial through all points of a class (npts = 3-4; degree = npts-1 means NOT polynomial of lower degree): [3]
+   P8_theta V8: classes mod 15: degree of the polynomial through all points of a class (npts = 7-8; degree = npts-1 means NOT polynomial of lower degree): [6, 7]
+   P8_theta VL: classes mod 30: degree of the polynomial through all points of a class (npts = 3-4; degree = npts-1 means NOT polynomial of lower degree): [3]
+   P8_theta VL: classes mod 15: degree of the polynomial through all points of a class (npts = 7-8; degree = npts-1 means NOT polynomial of lower degree): [6, 7]
+   null orbit 0 done (0s)
+   null orbit 50 done (21s)
+   null orbit 100 done (41s)
+   null orbit 150 done (60s)
+-- random-u null for the E8 family (windows only)
+   300 random u evaluated compute stage finished in 174s

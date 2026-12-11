@@ -1,0 +1,16 @@
+17:29:08 read 0/121 t=0 0s centroid (200.1,0.3) <r>=206.4 edge 0.0e+00
+17:36:43 read 10/121 t=433 454s centroid (179.3,68.1) <r>=197.2 edge 0.0e+00
+17:44:13 read 20/121 t=866 905s centroid (125.2,115.1) <r>=176.4 edge 0.0e+00
+17:51:34 read 30/121 t=1299 1346s centroid (61.2,132.4) <r>=159.2 edge 0.0e+00
+17:58:40 read 40/121 t=1732 1772s centroid (12.9,120.6) <r>=148.6 edge 0.0e+00
+18:06:03 read 50/121 t=2165 2215s centroid (-22.6,89.8) <r>=148.5 edge 0.0e+00
+18:13:16 read 60/121 t=2598 2648s centroid (-39.6,61.1) <r>=153.3 edge 1.1e-04
+18:20:33 read 70/121 t=3030 3085s centroid (-42.4,38.3) <r>=160.9 edge 3.8e-04
+18:27:47 read 80/121 t=3463 3519s centroid (-38.4,23.8) <r>=169.5 edge 8.6e-04
+18:34:56 read 90/121 t=3896 3948s centroid (-31.5,14.7) <r>=176.3 edge 8.6e-04
+18:42:08 read 100/121 t=4329 4380s centroid (-24.5,9.3) <r>=181.2 edge 8.6e-04
+18:49:20 read 110/121 t=4762 4812s centroid (-18.2,6.6) <r>=185.6 edge 8.6e-04
+18:56:32 read 120/121 t=5195 5244s centroid (-13.2,5.6) <r>=188.3 edge 8.6e-04
+  walk centroid vs rays_lat: max |d| 5.21, at end 3.45 cells
+  walk centroid vs rays_gr: max |d| 16.02, at end 8.62 cells
+  walk centroid vs ray_central: max |d| 2326.07, at end 2326.07 cells

@@ -1,0 +1,4426 @@
+{
+ "patterns": {
+  "fixed xyz": {
+   "ticks": [
+    "xyz"
+   ],
+   "period": 1,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "-2*x*y*z",
+    "E2_order4": "-(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 3: -2*x*y*z",
+    "zeros_E0_per_zone": 2,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      0.5
+     ]
+    ],
+    "grid_share_near_E0": 0.0013744212962962963,
+    "hands_of_E0_zeros": [
+     -1,
+     1
+    ],
+    "zeros_TEpi_per_zone": 2,
+    "grid_share_near_pi": 0.0013744212962962963,
+    "odd_part_max": 1.4379047635891846
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "-2*x*y*z",
+    "E2_order4": "-(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 3: -2*x*y*z",
+    "zeros_E0_per_zone": 2,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      0.5
+     ]
+    ],
+    "grid_share_near_E0": 0.0013744212962962963,
+    "hands_of_E0_zeros": [
+     1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": 2,
+    "grid_share_near_pi": 0.0013744212962962963,
+    "odd_part_max": 1.4807724427593638
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 0.0,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 2.220446049250313e-16
+  },
+  "fixed yzx": {
+   "ticks": [
+    "yzx"
+   ],
+   "period": 1,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "-2*x*y*z",
+    "E2_order4": "-(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 3: -2*x*y*z",
+    "zeros_E0_per_zone": 2,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      0.5
+     ]
+    ],
+    "grid_share_near_E0": 0.0013744212962962963,
+    "hands_of_E0_zeros": [
+     -1,
+     1
+    ],
+    "zeros_TEpi_per_zone": 2,
+    "grid_share_near_pi": 0.0013744212962962963,
+    "odd_part_max": 1.7348062894665142
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "-2*x*y*z",
+    "E2_order4": "-(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 3: -2*x*y*z",
+    "zeros_E0_per_zone": 2,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      0.5
+     ]
+    ],
+    "grid_share_near_E0": 0.0013744212962962963,
+    "hands_of_E0_zeros": [
+     1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": 2,
+    "grid_share_near_pi": 0.0013744212962962963,
+    "odd_part_max": 1.6753704378303722
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 0.0,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 4.440892098500626e-16
+  },
+  "fixed zxy": {
+   "ticks": [
+    "zxy"
+   ],
+   "period": 1,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "-2*x*y*z",
+    "E2_order4": "-(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 3: -2*x*y*z",
+    "zeros_E0_per_zone": 2,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      0.5
+     ]
+    ],
+    "grid_share_near_E0": 0.0013744212962962963,
+    "hands_of_E0_zeros": [
+     -1,
+     1
+    ],
+    "zeros_TEpi_per_zone": 2,
+    "grid_share_near_pi": 0.0013744212962962963,
+    "odd_part_max": 1.8151573331700275
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "-2*x*y*z",
+    "E2_order4": "-(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 3: -2*x*y*z",
+    "zeros_E0_per_zone": 2,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      0.5
+     ]
+    ],
+    "grid_share_near_E0": 0.0013744212962962963,
+    "hands_of_E0_zeros": [
+     1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": 2,
+    "grid_share_near_pi": 0.0013744212962962963,
+    "odd_part_max": 1.9640672337248948
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 0.0,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 2.220446049250313e-16
+  },
+  "fixed zyx": {
+   "ticks": [
+    "zyx"
+   ],
+   "period": 1,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "2*x*y*z",
+    "E2_order4": "-(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 3: 2*x*y*z",
+    "zeros_E0_per_zone": 2,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      1.5
+     ]
+    ],
+    "grid_share_near_E0": 0.0013744212962962963,
+    "hands_of_E0_zeros": [
+     -1,
+     1
+    ],
+    "zeros_TEpi_per_zone": 2,
+    "grid_share_near_pi": 0.0013744212962962963,
+    "odd_part_max": 1.6172172673322889
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "2*x*y*z",
+    "E2_order4": "-(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 3: 2*x*y*z",
+    "zeros_E0_per_zone": 2,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      1.5
+     ]
+    ],
+    "grid_share_near_E0": 0.0013744212962962963,
+    "hands_of_E0_zeros": [
+     1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": 2,
+    "grid_share_near_pi": 0.0013744212962962963,
+    "odd_part_max": 1.8041522307145732
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 0.0,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 2.220446049250313e-16
+  },
+  "fixed yxz": {
+   "ticks": [
+    "yxz"
+   ],
+   "period": 1,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "2*x*y*z",
+    "E2_order4": "-(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 3: 2*x*y*z",
+    "zeros_E0_per_zone": 2,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      1.5
+     ]
+    ],
+    "grid_share_near_E0": 0.0013744212962962963,
+    "hands_of_E0_zeros": [
+     -1,
+     1
+    ],
+    "zeros_TEpi_per_zone": 2,
+    "grid_share_near_pi": 0.0013744212962962963,
+    "odd_part_max": 1.6456491030877527
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "2*x*y*z",
+    "E2_order4": "-(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 3: 2*x*y*z",
+    "zeros_E0_per_zone": 2,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      1.5
+     ]
+    ],
+    "grid_share_near_E0": 0.0013744212962962963,
+    "hands_of_E0_zeros": [
+     1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": 2,
+    "grid_share_near_pi": 0.0013744212962962963,
+    "odd_part_max": 1.4173131154311869
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 0.0,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 2.220446049250313e-16
+  },
+  "fixed xzy": {
+   "ticks": [
+    "xzy"
+   ],
+   "period": 1,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "2*x*y*z",
+    "E2_order4": "-(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 3: 2*x*y*z",
+    "zeros_E0_per_zone": 2,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      1.5
+     ]
+    ],
+    "grid_share_near_E0": 0.0013744212962962963,
+    "hands_of_E0_zeros": [
+     -1,
+     1
+    ],
+    "zeros_TEpi_per_zone": 2,
+    "grid_share_near_pi": 0.0013744212962962963,
+    "odd_part_max": 1.6340166793892001
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "2*x*y*z",
+    "E2_order4": "-(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 3: 2*x*y*z",
+    "zeros_E0_per_zone": 2,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      1.5
+     ]
+    ],
+    "grid_share_near_E0": 0.0013744212962962963,
+    "hands_of_E0_zeros": [
+     1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": 2,
+    "grid_share_near_pi": 0.0013744212962962963,
+    "odd_part_max": 1.7149359586117516
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 0.0,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 2.220446049250313e-16
+  },
+  "alt xyz/zyx": {
+   "ticks": [
+    "xyz",
+    "zyx"
+   ],
+   "period": 2,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 8,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.5,
+      0.5
+     ],
+     [
+      1.0,
+      1.5,
+      1.5
+     ],
+     [
+      1.5,
+      1.0,
+      0.5
+     ],
+     [
+      1.5,
+      1.0,
+      1.5
+     ],
+     [
+      1.5,
+      1.5,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      1.0
+     ]
+    ],
+    "grid_share_near_E0": 0.00028935185185185184,
+    "hands_of_E0_zeros": [
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "zeros_TEpi_per_zone": 8,
+    "grid_share_near_pi": 0.00028935185185185184,
+    "odd_part_max": 2.220446049250313e-16
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 8,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.5,
+      0.5
+     ],
+     [
+      1.0,
+      1.5,
+      1.5
+     ],
+     [
+      1.5,
+      1.0,
+      0.5
+     ],
+     [
+      1.5,
+      1.0,
+      1.5
+     ],
+     [
+      1.5,
+      1.5,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      1.0
+     ]
+    ],
+    "grid_share_near_E0": 0.00028935185185185184,
+    "hands_of_E0_zeros": [
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": 8,
+    "grid_share_near_pi": 0.00028935185185185184,
+    "odd_part_max": 1.942890293094024e-16
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 2.220446049250313e-16,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 0.6156203950114445
+  },
+  "alt xyz/yxz": {
+   "ticks": [
+    "xyz",
+    "yxz"
+   ],
+   "period": 2,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-(4*x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 4: -(4*x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 4,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.5,
+      1.5,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      1.0
+     ]
+    ],
+    "grid_share_near_E0": 0.00014467592592592592,
+    "hands_of_E0_zeros": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.1127025462962963,
+    "odd_part_max": 2.220446049250313e-16
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-(4*x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 4: -(4*x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 4,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.5,
+      1.5,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      1.0
+     ]
+    ],
+    "grid_share_near_E0": 0.00014467592592592592,
+    "hands_of_E0_zeros": [
+     1,
+     1,
+     -1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.1127025462962963,
+    "odd_part_max": 2.220446049250313e-16
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 4.440892098500626e-16,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 0.5148628863197418
+  },
+  "alt xyz/xzy": {
+   "ticks": [
+    "xyz",
+    "xzy"
+   ],
+   "period": 2,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-(x**2*y**2 + x**2*z**2 + 4*y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -(x**2*y**2 + x**2*z**2 + 4*y**2*z**2)/3",
+    "zeros_E0_per_zone": 4,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.5,
+      0.5
+     ],
+     [
+      1.0,
+      1.5,
+      1.5
+     ]
+    ],
+    "grid_share_near_E0": 0.00014467592592592592,
+    "hands_of_E0_zeros": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.1127025462962963,
+    "odd_part_max": 1.6653345369377348e-16
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-(x**2*y**2 + x**2*z**2 + 4*y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -(x**2*y**2 + x**2*z**2 + 4*y**2*z**2)/3",
+    "zeros_E0_per_zone": 4,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.5,
+      0.5
+     ],
+     [
+      1.0,
+      1.5,
+      1.5
+     ]
+    ],
+    "grid_share_near_E0": 0.00014467592592592592,
+    "hands_of_E0_zeros": [
+     1,
+     1,
+     -1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.1127025462962963,
+    "odd_part_max": 2.220446049250313e-16
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 2.220446049250313e-16,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 0.7302487412622217
+  },
+  "alt yzx/zyx": {
+   "ticks": [
+    "yzx",
+    "zyx"
+   ],
+   "period": 2,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-(x**2*y**2 + x**2*z**2 + 4*y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -(x**2*y**2 + x**2*z**2 + 4*y**2*z**2)/3",
+    "zeros_E0_per_zone": 4,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.5,
+      0.5
+     ],
+     [
+      1.0,
+      1.5,
+      1.5
+     ]
+    ],
+    "grid_share_near_E0": 0.00014467592592592592,
+    "hands_of_E0_zeros": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.1127025462962963,
+    "odd_part_max": 2.220446049250313e-16
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-(x**2*y**2 + x**2*z**2 + 4*y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -(x**2*y**2 + x**2*z**2 + 4*y**2*z**2)/3",
+    "zeros_E0_per_zone": 4,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.5,
+      0.5
+     ],
+     [
+      1.0,
+      1.5,
+      1.5
+     ]
+    ],
+    "grid_share_near_E0": 0.00014467592592592592,
+    "hands_of_E0_zeros": [
+     1,
+     1,
+     -1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.1127025462962963,
+    "odd_part_max": 2.220446049250313e-16
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 2.220446049250313e-16,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 0.4644626782249407
+  },
+  "alt yzx/yxz": {
+   "ticks": [
+    "yzx",
+    "yxz"
+   ],
+   "period": 2,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-(x**2*y**2 + 4*x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - 4*x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 4: -(x**2*y**2 + 4*x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 4,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.5,
+      1.0,
+      0.5
+     ],
+     [
+      1.5,
+      1.0,
+      1.5
+     ]
+    ],
+    "grid_share_near_E0": 0.00014467592592592592,
+    "hands_of_E0_zeros": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.1127025462962963,
+    "odd_part_max": 2.220446049250313e-16
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-(x**2*y**2 + 4*x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - 4*x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 4: -(x**2*y**2 + 4*x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 4,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.5,
+      1.0,
+      0.5
+     ],
+     [
+      1.5,
+      1.0,
+      1.5
+     ]
+    ],
+    "grid_share_near_E0": 0.00014467592592592592,
+    "hands_of_E0_zeros": [
+     1,
+     1,
+     -1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.1127025462962963,
+    "odd_part_max": 2.220446049250313e-16
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 2.220446049250313e-16,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 0.6954067200280437
+  },
+  "alt yzx/xzy": {
+   "ticks": [
+    "yzx",
+    "xzy"
+   ],
+   "period": 2,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 8,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.5,
+      0.5
+     ],
+     [
+      1.0,
+      1.5,
+      1.5
+     ],
+     [
+      1.5,
+      1.0,
+      0.5
+     ],
+     [
+      1.5,
+      1.0,
+      1.5
+     ],
+     [
+      1.5,
+      1.5,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      1.0
+     ]
+    ],
+    "grid_share_near_E0": 0.00028935185185185184,
+    "hands_of_E0_zeros": [
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     -1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": 8,
+    "grid_share_near_pi": 0.00028935185185185184,
+    "odd_part_max": 1.1102230246251565e-16
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 8,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.5,
+      0.5
+     ],
+     [
+      1.0,
+      1.5,
+      1.5
+     ],
+     [
+      1.5,
+      1.0,
+      0.5
+     ],
+     [
+      1.5,
+      1.0,
+      1.5
+     ],
+     [
+      1.5,
+      1.5,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      1.0
+     ]
+    ],
+    "grid_share_near_E0": 0.00028935185185185184,
+    "hands_of_E0_zeros": [
+     1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "zeros_TEpi_per_zone": 8,
+    "grid_share_near_pi": 0.00028935185185185184,
+    "odd_part_max": 1.6653345369377348e-16
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 2.220446049250313e-16,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 0.7726796001483924
+  },
+  "alt zxy/zyx": {
+   "ticks": [
+    "zxy",
+    "zyx"
+   ],
+   "period": 2,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-(4*x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 4: -(4*x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 4,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.5,
+      1.5,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      1.0
+     ]
+    ],
+    "grid_share_near_E0": 0.00014467592592592592,
+    "hands_of_E0_zeros": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.1127025462962963,
+    "odd_part_max": 1.1102230246251565e-16
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-(4*x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 4: -(4*x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 4,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.5,
+      1.5,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      1.0
+     ]
+    ],
+    "grid_share_near_E0": 0.00014467592592592592,
+    "hands_of_E0_zeros": [
+     1,
+     1,
+     -1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.1127025462962963,
+    "odd_part_max": 2.220446049250313e-16
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 2.220446049250313e-16,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 0.6508881658157732
+  },
+  "alt zxy/yxz": {
+   "ticks": [
+    "zxy",
+    "yxz"
+   ],
+   "period": 2,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 8,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.5,
+      0.5
+     ],
+     [
+      1.0,
+      1.5,
+      1.5
+     ],
+     [
+      1.5,
+      1.0,
+      0.5
+     ],
+     [
+      1.5,
+      1.0,
+      1.5
+     ],
+     [
+      1.5,
+      1.5,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      1.0
+     ]
+    ],
+    "grid_share_near_E0": 0.00028935185185185184,
+    "hands_of_E0_zeros": [
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "zeros_TEpi_per_zone": 8,
+    "grid_share_near_pi": 0.00028935185185185184,
+    "odd_part_max": 1.3877787807814457e-16
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 8,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.5,
+      0.5
+     ],
+     [
+      1.0,
+      1.5,
+      1.5
+     ],
+     [
+      1.5,
+      1.0,
+      0.5
+     ],
+     [
+      1.5,
+      1.0,
+      1.5
+     ],
+     [
+      1.5,
+      1.5,
+      0.0
+     ],
+     [
+      1.5,
+      1.5,
+      1.0
+     ]
+    ],
+    "grid_share_near_E0": 0.00028935185185185184,
+    "hands_of_E0_zeros": [
+     1,
+     1,
+     1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": 8,
+    "grid_share_near_pi": 0.00028935185185185184,
+    "odd_part_max": 1.6653345369377348e-16
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 2.220446049250313e-16,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 0.7306787185869708
+  },
+  "alt zxy/xzy": {
+   "ticks": [
+    "zxy",
+    "xzy"
+   ],
+   "period": 2,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-(x**2*y**2 + 4*x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - 4*x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 4: -(x**2*y**2 + 4*x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 4,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.5,
+      1.0,
+      0.5
+     ],
+     [
+      1.5,
+      1.0,
+      1.5
+     ]
+    ],
+    "grid_share_near_E0": 0.00014467592592592592,
+    "hands_of_E0_zeros": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.1127025462962963,
+    "odd_part_max": 3.3306690738754696e-16
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-(x**2*y**2 + 4*x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-x**2*y**2/3 - 4*x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 4: -(x**2*y**2 + 4*x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 4,
+    "zeros_E0": [
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.5,
+      1.0,
+      0.5
+     ],
+     [
+      1.5,
+      1.0,
+      1.5
+     ]
+    ],
+    "grid_share_near_E0": 0.00014467592592592592,
+    "hands_of_E0_zeros": [
+     1,
+     1,
+     -1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.1127025462962963,
+    "odd_part_max": 2.220446049250313e-16
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 2.220446049250313e-16,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 0.3832914806654914
+  },
+  "alt xyz/yzx (both even)": {
+   "ticks": [
+    "xyz",
+    "yzx"
+   ],
+   "period": 2,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "-2*x*y*z",
+    "E2_order4": "-(4*x**2*y**2 + 4*x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 3: -2*x*y*z",
+    "zeros_E0_per_zone": -1,
+    "zeros_E0": [
+     "not isolated: 432 grid minima"
+    ],
+    "grid_share_near_E0": 0.01273148148148148,
+    "hands_of_E0_zeros": [],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.01273148148148148,
+    "odd_part_max": 0.8510633197634352
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "-2*x*y*z",
+    "E2_order4": "-(4*x**2*y**2 + 4*x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 3: -2*x*y*z",
+    "zeros_E0_per_zone": -1,
+    "zeros_E0": [
+     "not isolated: 432 grid minima"
+    ],
+    "grid_share_near_E0": 0.01273148148148148,
+    "hands_of_E0_zeros": [],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.01273148148148148,
+    "odd_part_max": 0.6359507503670251
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 2.220446049250313e-16,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 0.6563732951116145
+  },
+  "alt zyx/xzy (both odd)": {
+   "ticks": [
+    "zyx",
+    "xzy"
+   ],
+   "period": 2,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "2*x*y*z",
+    "E2_order4": "-(4*x**2*y**2 + 4*x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 3: 2*x*y*z",
+    "zeros_E0_per_zone": -1,
+    "zeros_E0": [
+     "not isolated: 432 grid minima"
+    ],
+    "grid_share_near_E0": 0.01273148148148148,
+    "hands_of_E0_zeros": [],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.01273148148148148,
+    "odd_part_max": 0.8730545390164375
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "2*x*y*z",
+    "E2_order4": "-(4*x**2*y**2 + 4*x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - y**2*z**2/3",
+    "first_departure": "order 3: 2*x*y*z",
+    "zeros_E0_per_zone": -1,
+    "zeros_E0": [
+     "not isolated: 432 grid minima"
+    ],
+    "grid_share_near_E0": 0.01273148148148148,
+    "hands_of_E0_zeros": [],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.01273148148148148,
+    "odd_part_max": 0.6938160633862415
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 2.220446049250313e-16,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 0.6399848622950547
+  },
+  "screw of orders xyz,yzx,zxy": {
+   "ticks": [
+    "xyz",
+    "yzx",
+    "zxy"
+   ],
+   "period": 3,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "-2*x*y*z",
+    "E2_order4": "-11*(x**2*y**2 + x**2*z**2 + y**2*z**2)/9",
+    "E2_order4_over_field_Q4": "-11*x**2*y**2/9 - 11*x**2*z**2/9 - 11*y**2*z**2/9",
+    "first_departure": "order 3: -2*x*y*z",
+    "zeros_E0_per_zone": 18,
+    "zeros_E0": [
+     [
+      0.0,
+      0.0,
+      1.3333
+     ],
+     [
+      0.0,
+      1.3333,
+      0.0
+     ],
+     [
+      0.0,
+      1.6667,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.6667,
+      0.0
+     ],
+     [
+      1.2909,
+      1.2909,
+      1.7091
+     ],
+     [
+      1.2909,
+      1.7091,
+      1.2909
+     ],
+     [
+      1.3333,
+      0.0,
+      0.0
+     ],
+     [
+      1.4271,
+      1.4271,
+      0.4271
+     ],
+     [
+      1.4271,
+      1.5729,
+      0.5729
+     ],
+     [
+      1.5,
+      1.5,
+      0.5
+     ],
+     [
+      1.5729,
+      1.4271,
+      0.5729
+     ],
+     [
+      1.5729,
+      1.5729,
+      0.4271
+     ],
+     [
+      1.6667,
+      2.0,
+      1.0
+     ],
+     [
+      1.7091,
+      1.2909,
+      1.2909
+     ],
+     [
+      1.7091,
+      1.7091,
+      1.7091
+     ],
+     [
+      2.0,
+      0.0,
+      0.6667
+     ],
+     [
+      2.0,
+      1.0,
+      1.6667
+     ]
+    ],
+    "grid_share_near_E0": 0.002242476851851852,
+    "hands_of_E0_zeros": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     1,
+     1,
+     -1,
+     1,
+     1,
+     -1,
+     1,
+     1,
+     -1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": 21,
+    "grid_share_near_pi": 0.002242476851851852,
+    "odd_part_max": 1.3315783426484713
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "-2*x*y*z",
+    "E2_order4": "-11*(x**2*y**2 + x**2*z**2 + y**2*z**2)/9",
+    "E2_order4_over_field_Q4": "-11*x**2*y**2/9 - 11*x**2*z**2/9 - 11*y**2*z**2/9",
+    "first_departure": "order 3: -2*x*y*z",
+    "zeros_E0_per_zone": 22,
+    "zeros_E0": [
+     [
+      0.0,
+      1.0,
+      0.3333
+     ],
+     [
+      0.0,
+      1.3333,
+      2.0
+     ],
+     [
+      0.0,
+      1.6667,
+      1.0
+     ],
+     [
+      0.6667,
+      2.0,
+      2.0
+     ],
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      0.6667
+     ],
+     [
+      1.0,
+      1.0,
+      1.3333
+     ],
+     [
+      1.0,
+      1.3333,
+      1.0
+     ],
+     [
+      1.0,
+      1.6667,
+      2.0
+     ],
+     [
+      1.1868,
+      1.1868,
+      0.8132
+     ],
+     [
+      1.1868,
+      1.8132,
+      0.1868
+     ],
+     [
+      1.3333,
+      0.0,
+      2.0
+     ],
+     [
+      1.3333,
+      2.0,
+      2.0
+     ],
+     [
+      1.3473,
+      1.3473,
+      0.3473
+     ],
+     [
+      1.3473,
+      1.6527,
+      0.6527
+     ],
+     [
+      1.5,
+      1.5,
+      0.5
+     ],
+     [
+      1.6527,
+      1.3473,
+      0.6527
+     ],
+     [
+      1.6527,
+      1.6527,
+      0.3473
+     ],
+     [
+      1.6667,
+      0.0,
+      1.0
+     ],
+     [
+      1.8132,
+      1.1868,
+      0.1868
+     ],
+     [
+      1.8132,
+      1.8132,
+      0.8132
+     ],
+     [
+      2.0,
+      2.0,
+      0.6667
+     ]
+    ],
+    "grid_share_near_E0": 0.0035445601851851853,
+    "hands_of_E0_zeros": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     1
+    ],
+    "zeros_TEpi_per_zone": 22,
+    "grid_share_near_pi": 0.0035445601851851853,
+    "odd_part_max": 1.1929486359516335
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 0.9836600329929917,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 1.8594205406757678
+  },
+  "screw of orders zyx,yxz,xzy": {
+   "ticks": [
+    "zyx",
+    "yxz",
+    "xzy"
+   ],
+   "period": 3,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "2*x*y*z",
+    "E2_order4": "-11*(x**2*y**2 + x**2*z**2 + y**2*z**2)/9",
+    "E2_order4_over_field_Q4": "-11*x**2*y**2/9 - 11*x**2*z**2/9 - 11*y**2*z**2/9",
+    "first_departure": "order 3: 2*x*y*z",
+    "zeros_E0_per_zone": 21,
+    "zeros_E0": [
+     [
+      0.0,
+      0.0,
+      0.6667
+     ],
+     [
+      0.0,
+      1.6667,
+      1.0
+     ],
+     [
+      0.6667,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.6667,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.3333
+     ],
+     [
+      1.0,
+      1.3333,
+      1.0
+     ],
+     [
+      1.2909,
+      1.2909,
+      0.2909
+     ],
+     [
+      1.2909,
+      1.7091,
+      0.7091
+     ],
+     [
+      1.3333,
+      1.0,
+      1.0
+     ],
+     [
+      1.3333,
+      2.0,
+      2.0
+     ],
+     [
+      1.4271,
+      1.4271,
+      1.5729
+     ],
+     [
+      1.4271,
+      1.5729,
+      1.4271
+     ],
+     [
+      1.5,
+      1.5,
+      1.5
+     ],
+     [
+      1.5729,
+      1.4271,
+      1.4271
+     ],
+     [
+      1.5729,
+      1.5729,
+      1.5729
+     ],
+     [
+      1.6667,
+      0.0,
+      1.0
+     ],
+     [
+      1.7091,
+      1.2909,
+      0.7091
+     ],
+     [
+      1.7091,
+      1.7091,
+      0.2909
+     ],
+     [
+      2.0,
+      1.0,
+      0.3333
+     ],
+     [
+      2.0,
+      1.3333,
+      2.0
+     ]
+    ],
+    "grid_share_near_E0": 0.002242476851851852,
+    "hands_of_E0_zeros": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     1,
+     1,
+     -1,
+     1,
+     1,
+     -1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": 22,
+    "grid_share_near_pi": 0.002242476851851852,
+    "odd_part_max": 1.3695087295912907
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "2*x*y*z",
+    "E2_order4": "-11*(x**2*y**2 + x**2*z**2 + y**2*z**2)/9",
+    "E2_order4_over_field_Q4": "-11*x**2*y**2/9 - 11*x**2*z**2/9 - 11*y**2*z**2/9",
+    "first_departure": "order 3: 2*x*y*z",
+    "zeros_E0_per_zone": 22,
+    "zeros_E0": [
+     [
+      0.0,
+      1.6667,
+      1.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.3333
+     ],
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.6667,
+      0.0
+     ],
+     [
+      1.1868,
+      1.1868,
+      1.1868
+     ],
+     [
+      1.1868,
+      1.8132,
+      1.8132
+     ],
+     [
+      1.3333,
+      2.0,
+      2.0
+     ],
+     [
+      1.3333,
+      2.0,
+      2.0
+     ],
+     [
+      1.3473,
+      1.3473,
+      1.6527
+     ],
+     [
+      1.3473,
+      1.6527,
+      1.3473
+     ],
+     [
+      1.5,
+      1.5,
+      1.5
+     ],
+     [
+      1.6527,
+      1.3473,
+      1.3473
+     ],
+     [
+      1.6527,
+      1.6527,
+      1.6527
+     ],
+     [
+      1.6667,
+      0.0,
+      1.0
+     ],
+     [
+      1.6667,
+      1.0,
+      2.0
+     ],
+     [
+      1.8132,
+      1.1868,
+      1.8132
+     ],
+     [
+      1.8132,
+      1.8132,
+      1.1868
+     ],
+     [
+      2.0,
+      0.0,
+      0.6667
+     ],
+     [
+      2.0,
+      1.0,
+      1.6667
+     ],
+     [
+      2.0,
+      1.3333,
+      2.0
+     ],
+     [
+      2.0,
+      1.3333,
+      2.0
+     ],
+     [
+      2.0,
+      2.0,
+      1.3333
+     ]
+    ],
+    "grid_share_near_E0": 0.0035445601851851853,
+    "hands_of_E0_zeros": [
+     1,
+     1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "zeros_TEpi_per_zone": 21,
+    "grid_share_near_pi": 0.0035445601851851853,
+    "odd_part_max": 1.8158704335239186
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 0.8878790275404111,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 1.5974424422162588
+  },
+  "palindrome of palindromes xyz,zyx,zyx,xyz": {
+   "ticks": [
+    "xyz",
+    "zyx",
+    "zyx",
+    "xyz"
+   ],
+   "period": 4,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": -1,
+    "zeros_E0": [
+     "not isolated: 814 grid minima"
+    ],
+    "grid_share_near_E0": 0.030960648148148147,
+    "hands_of_E0_zeros": [],
+    "zeros_TEpi_per_zone": 24,
+    "grid_share_near_pi": 0.0008680555555555555,
+    "odd_part_max": 4.440892098500626e-16
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": -1,
+    "zeros_E0": [
+     "not isolated: 814 grid minima"
+    ],
+    "grid_share_near_E0": 0.030960648148148147,
+    "hands_of_E0_zeros": [],
+    "zeros_TEpi_per_zone": 24,
+    "grid_share_near_pi": 0.0008680555555555555,
+    "odd_part_max": 1.1102230246251565e-16
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 3.3306690738754696e-16,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 4.440892098500626e-16
+  },
+  "all six, lexicographic": {
+   "ticks": [
+    "xyz",
+    "xzy",
+    "yxz",
+    "yzx",
+    "zxy",
+    "zyx"
+   ],
+   "period": 6,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 117,
+    "zeros_E0": [
+     [
+      0.0,
+      1.0,
+      0.3333
+     ],
+     [
+      0.0,
+      1.0,
+      0.6667
+     ],
+     [
+      0.0,
+      1.0,
+      1.3333
+     ],
+     [
+      0.0,
+      1.0,
+      1.6667
+     ],
+     [
+      0.0,
+      1.5,
+      1.5
+     ],
+     [
+      0.2074,
+      2.0,
+      1.7164
+     ],
+     [
+      0.2103,
+      2.0,
+      0.7183
+     ],
+     [
+      0.2127,
+      1.0,
+      1.2802
+     ],
+     [
+      0.2136,
+      1.0,
+      0.7204
+     ],
+     [
+      0.2144,
+      1.0,
+      0.2791
+     ],
+     [
+      0.2145,
+      0.0,
+      1.279
+     ],
+     [
+      0.2146,
+      1.0,
+      1.7211
+     ],
+     [
+      0.2178,
+      0.0,
+      0.2767
+     ],
+     [
+      0.25,
+      0.0,
+      0.25
+     ],
+     [
+      0.25,
+      1.0,
+      0.75
+     ],
+     [
+      0.2501,
+      0.0,
+      0.7501
+     ],
+     [
+      0.2755,
+      2.0,
+      0.2196
+     ],
+     [
+      0.2789,
+      1.0,
+      0.2146
+     ],
+     [
+      0.2896,
+      0.0,
+      1.8029
+     ],
+     [
+      0.2896,
+      2.0,
+      0.803
+     ],
+     [
+      0.2913,
+      2.0,
+      1.1939
+     ],
+     [
+      0.2931,
+      1.0,
+      1.8096
+     ],
+     [
+      0.294,
+      1.0,
+      0.8112
+     ],
+     [
+      0.2994,
+      1.0,
+      1.1776
+     ],
+     [
+      0.3333,
+      1.0,
+      0.0
+     ],
+     [
+      0.3333,
+      1.0,
+      1.0
+     ],
+     [
+      0.3333,
+      2.0,
+      1.0
+     ],
+     [
+      0.5,
+      0.5,
+      1.0
+     ],
+     [
+      0.6667,
+      1.0,
+      0.0
+     ],
+     [
+      0.6667,
+      1.0,
+      1.0001
+     ],
+     [
+      0.6667,
+      2.0,
+      0.9999
+     ],
+     [
+      0.7101,
+      1.0,
+      0.8034
+     ],
+     [
+      0.7133,
+      0.0,
+      1.798
+     ],
+     [
+      0.7157,
+      0.0,
+      0.7938
+     ],
+     [
+      0.7164,
+      1.0,
+      1.7927
+     ],
+     [
+      0.7168,
+      2.0,
+      1.2079
+     ],
+     [
+      0.7182,
+      2.0,
+      0.2102
+     ],
+     [
+      0.7187,
+      1.0,
+      1.211
+     ],
+     [
+      0.75,
+      0.0,
+      0.75
+     ],
+     [
+      0.75,
+      1.0,
+      1.25
+     ],
+     [
+      0.75,
+      1.0,
+      1.75
+     ],
+     [
+      0.7501,
+      0.0,
+      0.2501
+     ],
+     [
+      0.7983,
+      0.0,
+      0.713
+     ],
+     [
+      0.8014,
+      1.0,
+      0.2887
+     ],
+     [
+      0.8015,
+      0.0,
+      1.7112
+     ],
+     [
+      0.8038,
+      0.0,
+      1.2901
+     ],
+     [
+      0.8052,
+      0.0,
+      0.2908
+     ],
+     [
+      0.8077,
+      1.0,
+      0.7078
+     ],
+     [
+      0.8177,
+      1.0,
+      1.7028
+     ],
+     [
+      0.8198,
+      1.0,
+      1.2982
+     ],
+     [
+      0.9999,
+      2.0,
+      0.6667
+     ],
+     [
+      1.0,
+      0.3333,
+      2.0
+     ],
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      0.3333
+     ],
+     [
+      1.0,
+      1.0,
+      0.6667
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.3333
+     ],
+     [
+      1.0,
+      1.3333,
+      1.0
+     ],
+     [
+      1.0,
+      1.5,
+      1.5
+     ],
+     [
+      1.0,
+      1.6667,
+      1.0
+     ],
+     [
+      1.0,
+      1.6667,
+      2.0
+     ],
+     [
+      1.0,
+      2.0,
+      0.3333
+     ],
+     [
+      1.0,
+      2.0,
+      1.3333
+     ],
+     [
+      1.0001,
+      1.0,
+      1.6667
+     ],
+     [
+      1.1824,
+      1.0,
+      0.2972
+     ],
+     [
+      1.1955,
+      0.0,
+      0.2904
+     ],
+     [
+      1.2014,
+      0.0,
+      1.2871
+     ],
+     [
+      1.2069,
+      0.0,
+      0.7162
+     ],
+     [
+      1.2073,
+      1.0,
+      1.2836
+     ],
+     [
+      1.2147,
+      1.0,
+      0.7211
+     ],
+     [
+      1.2158,
+      2.0,
+      1.7218
+     ],
+     [
+      1.2368,
+      1.0,
+      1.7378
+     ],
+     [
+      1.2452,
+      1.0,
+      1.2547
+     ],
+     [
+      1.25,
+      0.0,
+      0.25
+     ],
+     [
+      1.25,
+      0.0,
+      1.75
+     ],
+     [
+      1.25,
+      1.0,
+      0.25
+     ],
+     [
+      1.25,
+      1.0,
+      0.75
+     ],
+     [
+      1.25,
+      1.0,
+      1.25
+     ],
+     [
+      1.25,
+      1.0,
+      1.75
+     ],
+     [
+      1.25,
+      2.0,
+      1.25
+     ],
+     [
+      1.2801,
+      1.0,
+      0.2127
+     ],
+     [
+      1.2809,
+      2.0,
+      0.2115
+     ],
+     [
+      1.2865,
+      0.0,
+      1.2025
+     ],
+     [
+      1.2887,
+      0.0,
+      1.8013
+     ],
+     [
+      1.2901,
+      2.0,
+      0.8039
+     ],
+     [
+      1.2948,
+      1.0,
+      1.8128
+     ],
+     [
+      1.297,
+      1.0,
+      0.8172
+     ],
+     [
+      1.3333,
+      1.0,
+      0.0
+     ],
+     [
+      1.3333,
+      1.0,
+      1.0
+     ],
+     [
+      1.5,
+      0.0,
+      0.5
+     ],
+     [
+      1.5,
+      1.0,
+      1.5
+     ],
+     [
+      1.5,
+      1.5,
+      1.0
+     ],
+     [
+      1.6667,
+      1.0,
+      0.0
+     ],
+     [
+      1.6667,
+      1.0,
+      1.0001
+     ],
+     [
+      1.7035,
+      1.0,
+      0.8164
+     ],
+     [
+      1.7079,
+      1.0,
+      1.8076
+     ],
+     [
+      1.7113,
+      2.0,
+      0.8013
+     ],
+     [
+      1.7153,
+      2.0,
+      1.7945
+     ],
+     [
+      1.7166,
+      0.0,
+      0.2076
+     ],
+     [
+      1.7168,
+      2.0,
+      1.208
+     ],
+     [
+      1.7199,
+      1.0,
+      0.2128
+     ],
+     [
+      1.7293,
+      1.0,
+      1.2262
+     ],
+     [
+      1.75,
+      0.0,
+      0.75
+     ],
+     [
+      1.75,
+      1.0,
+      0.25
+     ],
+     [
+      1.75,
+      1.0,
+      0.75
+     ],
+     [
+      1.75,
+      1.0,
+      1.25
+     ],
+     [
+      1.75,
+      1.0,
+      1.75
+     ],
+     [
+      1.75,
+      2.0,
+      1.25
+     ],
+     [
+      1.75,
+      2.0,
+      1.75
+     ],
+     [
+      1.7968,
+      1.0,
+      0.7139
+     ],
+     [
+      1.7995,
+      0.0,
+      0.7124
+     ],
+     [
+      1.802,
+      0.0,
+      1.289
+     ],
+     [
+      1.8029,
+      0.0,
+      1.7104
+     ],
+     [
+      1.8058,
+      0.0,
+      0.2911
+     ],
+     [
+      1.8128,
+      1.0,
+      0.2948
+     ],
+     [
+      1.8228,
+      1.0,
+      1.2995
+     ],
+     [
+      1.8259,
+      1.0,
+      1.6991
+     ]
+    ],
+    "grid_share_near_E0": 0.0033275462962962963,
+    "hands_of_E0_zeros": [
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     1,
+     -1,
+     1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     -1,
+     1,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     -1,
+     1,
+     1,
+     -1,
+     1,
+     -1,
+     -1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": 36,
+    "grid_share_near_pi": 0.003616898148148148,
+    "odd_part_max": 1.2862949189166415
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 111,
+    "zeros_E0": [
+     [
+      0.0,
+      1.0,
+      0.3333
+     ],
+     [
+      0.0,
+      1.0,
+      0.6667
+     ],
+     [
+      0.0,
+      1.0,
+      1.3333
+     ],
+     [
+      0.2075,
+      2.0,
+      1.7166
+     ],
+     [
+      0.2091,
+      1.0,
+      0.7175
+     ],
+     [
+      0.2094,
+      2.0,
+      1.2823
+     ],
+     [
+      0.2106,
+      1.0,
+      1.7185
+     ],
+     [
+      0.2158,
+      2.0,
+      0.7219
+     ],
+     [
+      0.2165,
+      1.0,
+      1.2777
+     ],
+     [
+      0.2178,
+      0.0,
+      0.2768
+     ],
+     [
+      0.2186,
+      1.0,
+      0.2762
+     ],
+     [
+      0.25,
+      0.0,
+      1.25
+     ],
+     [
+      0.2502,
+      1.0,
+      1.7502
+     ],
+     [
+      0.2792,
+      0.0,
+      0.2142
+     ],
+     [
+      0.2796,
+      1.0,
+      0.2136
+     ],
+     [
+      0.2918,
+      0.0,
+      0.807
+     ],
+     [
+      0.2922,
+      0.0,
+      1.8079
+     ],
+     [
+      0.2927,
+      0.0,
+      1.1913
+     ],
+     [
+      0.2927,
+      1.0,
+      0.8086
+     ],
+     [
+      0.2943,
+      1.0,
+      1.8118
+     ],
+     [
+      0.3045,
+      1.0,
+      1.1656
+     ],
+     [
+      0.3333,
+      1.0,
+      1.0
+     ],
+     [
+      0.5,
+      0.5,
+      1.0
+     ],
+     [
+      0.6667,
+      2.0,
+      0.9999
+     ],
+     [
+      0.708,
+      1.0,
+      0.8073
+     ],
+     [
+      0.711,
+      1.0,
+      1.8019
+     ],
+     [
+      0.7127,
+      0.0,
+      0.799
+     ],
+     [
+      0.7141,
+      0.0,
+      1.7966
+     ],
+     [
+      0.7166,
+      1.0,
+      1.2077
+     ],
+     [
+      0.7176,
+      1.0,
+      0.2093
+     ],
+     [
+      0.7196,
+      2.0,
+      1.2124
+     ],
+     [
+      0.7206,
+      0.0,
+      0.2139
+     ],
+     [
+      0.75,
+      1.0,
+      0.75
+     ],
+     [
+      0.75,
+      1.0,
+      1.75
+     ],
+     [
+      0.7984,
+      1.0,
+      0.713
+     ],
+     [
+      0.799,
+      2.0,
+      1.2873
+     ],
+     [
+      0.8017,
+      2.0,
+      1.7111
+     ],
+     [
+      0.8025,
+      0.0,
+      0.7106
+     ],
+     [
+      0.8027,
+      2.0,
+      0.2895
+     ],
+     [
+      0.8057,
+      1.0,
+      1.2911
+     ],
+     [
+      0.8111,
+      1.0,
+      0.2939
+     ],
+     [
+      0.8141,
+      1.0,
+      1.7046
+     ],
+     [
+      0.9999,
+      2.0,
+      0.6667
+     ],
+     [
+      1.0,
+      0.0,
+      1.3333
+     ],
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      0.3333
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.3333
+     ],
+     [
+      1.0,
+      1.0,
+      1.6667
+     ],
+     [
+      1.0,
+      1.3333,
+      1.0
+     ],
+     [
+      1.0,
+      1.3333,
+      2.0
+     ],
+     [
+      1.0,
+      1.5,
+      0.5
+     ],
+     [
+      1.0,
+      1.5,
+      1.5
+     ],
+     [
+      1.0,
+      1.6667,
+      0.0
+     ],
+     [
+      1.0,
+      1.6667,
+      1.0
+     ],
+     [
+      1.0,
+      2.0,
+      0.3333
+     ],
+     [
+      1.0001,
+      1.0,
+      0.6667
+     ],
+     [
+      1.1771,
+      1.0,
+      0.2996
+     ],
+     [
+      1.1875,
+      0.0,
+      0.2946
+     ],
+     [
+      1.2065,
+      2.0,
+      0.7159
+     ],
+     [
+      1.2141,
+      2.0,
+      1.7207
+     ],
+     [
+      1.2149,
+      1.0,
+      1.7213
+     ],
+     [
+      1.2161,
+      1.0,
+      0.7221
+     ],
+     [
+      1.2202,
+      2.0,
+      1.2751
+     ],
+     [
+      1.2288,
+      1.0,
+      1.2687
+     ],
+     [
+      1.2469,
+      1.0,
+      1.2531
+     ],
+     [
+      1.25,
+      0.0,
+      0.75
+     ],
+     [
+      1.25,
+      0.0,
+      1.75
+     ],
+     [
+      1.25,
+      1.0,
+      1.25
+     ],
+     [
+      1.25,
+      1.0,
+      1.75
+     ],
+     [
+      1.25,
+      2.0,
+      1.25
+     ],
+     [
+      1.2776,
+      1.0,
+      0.2165
+     ],
+     [
+      1.2806,
+      2.0,
+      1.212
+     ],
+     [
+      1.2816,
+      0.0,
+      0.2106
+     ],
+     [
+      1.2877,
+      2.0,
+      0.7996
+     ],
+     [
+      1.292,
+      1.0,
+      0.8074
+     ],
+     [
+      1.2927,
+      0.0,
+      1.8087
+     ],
+     [
+      1.302,
+      1.0,
+      1.8283
+     ],
+     [
+      1.3333,
+      0.0,
+      1.0
+     ],
+     [
+      1.3333,
+      0.0,
+      2.0
+     ],
+     [
+      1.3333,
+      1.0,
+      0.0
+     ],
+     [
+      1.3333,
+      1.0,
+      1.0001
+     ],
+     [
+      1.5,
+      0.0,
+      0.5
+     ],
+     [
+      1.5,
+      1.0,
+      1.5
+     ],
+     [
+      1.5,
+      1.5,
+      1.0
+     ],
+     [
+      1.6667,
+      0.0,
+      0.0
+     ],
+     [
+      1.6667,
+      1.0,
+      1.0
+     ],
+     [
+      1.6667,
+      2.0,
+      1.0
+     ],
+     [
+      1.695,
+      1.0,
+      1.8355
+     ],
+     [
+      1.7016,
+      1.0,
+      0.8203
+     ],
+     [
+      1.7091,
+      2.0,
+      1.8054
+     ],
+     [
+      1.711,
+      0.0,
+      0.802
+     ],
+     [
+      1.7165,
+      0.0,
+      0.2075
+     ],
+     [
+      1.7187,
+      1.0,
+      0.2109
+     ],
+     [
+      1.7192,
+      2.0,
+      1.2117
+     ],
+     [
+      1.7212,
+      1.0,
+      1.2149
+     ],
+     [
+      1.75,
+      0.0,
+      1.25
+     ],
+     [
+      1.75,
+      1.0,
+      0.75
+     ],
+     [
+      1.75,
+      1.0,
+      1.25
+     ],
+     [
+      1.75,
+      1.0,
+      1.75
+     ],
+     [
+      1.75,
+      2.0,
+      0.25
+     ],
+     [
+      1.75,
+      2.0,
+      0.75
+     ],
+     [
+      1.7502,
+      1.0,
+      0.2502
+     ],
+     [
+      1.7862,
+      1.0,
+      0.7206
+     ],
+     [
+      1.7998,
+      2.0,
+      0.7122
+     ],
+     [
+      1.8048,
+      1.0,
+      1.7094
+     ],
+     [
+      1.8052,
+      2.0,
+      1.7092
+     ],
+     [
+      1.8069,
+      0.0,
+      0.2917
+     ],
+     [
+      1.8095,
+      0.0,
+      1.2931
+     ],
+     [
+      1.8139,
+      1.0,
+      0.2953
+     ],
+     [
+      1.8148,
+      1.0,
+      1.2958
+     ]
+    ],
+    "grid_share_near_E0": 0.0033275462962962963,
+    "hands_of_E0_zeros": [
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     -1,
+     1,
+     1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     -1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     -1,
+     1,
+     1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1
+    ],
+    "zeros_TEpi_per_zone": 36,
+    "grid_share_near_pi": 0.003616898148148148,
+    "odd_part_max": 0.7154464221164719
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 0.8379697471635564,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 1.2466069957691674
+  },
+  "all six, adjacent swaps (SJT)": {
+   "ticks": [
+    "xyz",
+    "xzy",
+    "zxy",
+    "zyx",
+    "yzx",
+    "yxz"
+   ],
+   "period": 6,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": -1,
+    "zeros_E0": [
+     "not isolated: 1867 grid minima"
+    ],
+    "grid_share_near_E0": 0.048755787037037035,
+    "hands_of_E0_zeros": [],
+    "zeros_TEpi_per_zone": 28,
+    "grid_share_near_pi": 0.002459490740740741,
+    "odd_part_max": 0.7792764581662304
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": -1,
+    "zeros_E0": [
+     "not isolated: 1867 grid minima"
+    ],
+    "grid_share_near_E0": 0.048755787037037035,
+    "hands_of_E0_zeros": [],
+    "zeros_TEpi_per_zone": 28,
+    "grid_share_near_pi": 0.002459490740740741,
+    "odd_part_max": 1.3679744930839095
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 0.8603817237620588,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 1.3329068017309704
+  },
+  "all six, each cyclic order then its reverse": {
+   "ticks": [
+    "xyz",
+    "zyx",
+    "yzx",
+    "xzy",
+    "zxy",
+    "yxz"
+   ],
+   "period": 6,
+   "hand1": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 28,
+    "zeros_E0": [
+     [
+      0.0,
+      0.0,
+      1.6667
+     ],
+     [
+      0.0,
+      1.0,
+      0.3333
+     ],
+     [
+      0.0,
+      1.0,
+      1.3333
+     ],
+     [
+      0.0,
+      1.0,
+      1.6667
+     ],
+     [
+      0.0,
+      1.3333,
+      2.0
+     ],
+     [
+      0.0,
+      1.6667,
+      0.0
+     ],
+     [
+      0.5,
+      0.5,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.5,
+      0.5
+     ],
+     [
+      1.0,
+      1.5,
+      1.5
+     ],
+     [
+      1.25,
+      1.25,
+      0.75
+     ],
+     [
+      1.25,
+      1.25,
+      1.75
+     ],
+     [
+      1.25,
+      1.75,
+      0.25
+     ],
+     [
+      1.25,
+      1.75,
+      1.25
+     ],
+     [
+      1.3333,
+      0.0,
+      1.0
+     ],
+     [
+      1.3333,
+      0.0,
+      2.0
+     ],
+     [
+      1.5,
+      1.0,
+      0.5
+     ],
+     [
+      1.5,
+      1.0,
+      1.5
+     ],
+     [
+      1.5,
+      1.5,
+      1.0
+     ],
+     [
+      1.6667,
+      2.0,
+      1.0
+     ],
+     [
+      1.6667,
+      2.0,
+      2.0
+     ],
+     [
+      1.75,
+      1.25,
+      0.25
+     ],
+     [
+      1.75,
+      1.25,
+      1.25
+     ],
+     [
+      1.75,
+      1.75,
+      0.75
+     ],
+     [
+      1.75,
+      1.75,
+      1.75
+     ],
+     [
+      2.0,
+      1.3333,
+      1.0
+     ],
+     [
+      2.0,
+      1.6667,
+      1.0
+     ]
+    ],
+    "grid_share_near_E0": 0.001880787037037037,
+    "hands_of_E0_zeros": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     -1,
+     -1
+    ],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.006799768518518518,
+    "odd_part_max": 1.3873318478746741
+   },
+   "hand2": {
+    "E2_order2": "x**2 + y**2 + z**2",
+    "E2_order3": "0",
+    "E2_order4": "-4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "E2_order4_over_field_Q4": "-4*x**2*y**2/3 - 4*x**2*z**2/3 - 4*y**2*z**2/3",
+    "first_departure": "order 4: -4*(x**2*y**2 + x**2*z**2 + y**2*z**2)/3",
+    "zeros_E0_per_zone": 28,
+    "zeros_E0": [
+     [
+      0.0,
+      1.0,
+      0.3333
+     ],
+     [
+      0.0,
+      1.0,
+      1.6667
+     ],
+     [
+      0.0,
+      1.3333,
+      0.0
+     ],
+     [
+      0.0,
+      1.6667,
+      1.0
+     ],
+     [
+      0.5,
+      0.5,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.5,
+      0.5
+     ],
+     [
+      1.0,
+      1.5,
+      1.5
+     ],
+     [
+      1.25,
+      1.25,
+      0.25
+     ],
+     [
+      1.25,
+      1.25,
+      1.25
+     ],
+     [
+      1.25,
+      1.75,
+      0.75
+     ],
+     [
+      1.25,
+      1.75,
+      1.75
+     ],
+     [
+      1.3333,
+      0.0,
+      0.0
+     ],
+     [
+      1.3333,
+      0.0,
+      1.0
+     ],
+     [
+      1.5,
+      1.0,
+      0.5
+     ],
+     [
+      1.5,
+      1.0,
+      1.5
+     ],
+     [
+      1.5,
+      1.5,
+      1.0
+     ],
+     [
+      1.6667,
+      0.0,
+      1.0
+     ],
+     [
+      1.6667,
+      0.0,
+      2.0
+     ],
+     [
+      1.75,
+      1.25,
+      0.75
+     ],
+     [
+      1.75,
+      1.25,
+      1.75
+     ],
+     [
+      1.75,
+      1.75,
+      0.25
+     ],
+     [
+      1.75,
+      1.75,
+      1.25
+     ],
+     [
+      2.0,
+      1.3333,
+      1.0
+     ],
+     [
+      2.0,
+      1.6667,
+      0.0
+     ],
+     [
+      2.0,
+      2.0,
+      0.6667
+     ],
+     [
+      2.0,
+      2.0,
+      1.3333
+     ]
+    ],
+    "grid_share_near_E0": 0.001880787037037037,
+    "hands_of_E0_zeros": [
+     1,
+     1,
+     1,
+     1,
+     -1,
+     1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "zeros_TEpi_per_zone": -1,
+    "grid_share_near_pi": 0.006799768518518518,
+    "odd_part_max": 1.3363652715697887
+   },
+   "one_band_theta0_mu0.3_max_offscalar": 1.4553070349626123,
+   "one_band_mu0.3_theta0.2_alternating_max_offscalar": 1.6835333618060082
+  }
+ },
+ "palindrome_theta_period4_scan": [
+  {
+   "orders": [
+    "xyz",
+    "xyz",
+    "zyx",
+    "zyx"
+   ],
+   "flips": [
+    1,
+    1,
+    -1,
+    -1
+   ],
+   "max_offscalar": 0.3761592744807667
+  },
+  {
+   "orders": [
+    "xyz",
+    "xyz",
+    "zyx",
+    "zyx"
+   ],
+   "flips": [
+    1,
+    -1,
+    1,
+    -1
+   ],
+   "max_offscalar": 4.440892098500626e-16
+  },
+  {
+   "orders": [
+    "xyz",
+    "xyz",
+    "zyx",
+    "zyx"
+   ],
+   "flips": [
+    1,
+    -1,
+    -1,
+    1
+   ],
+   "max_offscalar": 0.28708598956187853
+  },
+  {
+   "orders": [
+    "xyz",
+    "xyz",
+    "zyx",
+    "zyx"
+   ],
+   "flips": [
+    -1,
+    1,
+    1,
+    -1
+   ],
+   "max_offscalar": 0.4273952780647291
+  },
+  {
+   "orders": [
+    "xyz",
+    "xyz",
+    "zyx",
+    "zyx"
+   ],
+   "flips": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "max_offscalar": 2.2247786310271853e-16
+  },
+  {
+   "orders": [
+    "xyz",
+    "xyz",
+    "zyx",
+    "zyx"
+   ],
+   "flips": [
+    -1,
+    -1,
+    1,
+    1
+   ],
+   "max_offscalar": 0.31683560896388113
+  },
+  {
+   "orders": [
+    "xyz",
+    "zyx",
+    "xyz",
+    "zyx"
+   ],
+   "flips": [
+    1,
+    1,
+    -1,
+    -1
+   ],
+   "max_offscalar": 4.440892098500626e-16
+  },
+  {
+   "orders": [
+    "xyz",
+    "zyx",
+    "xyz",
+    "zyx"
+   ],
+   "flips": [
+    1,
+    -1,
+    1,
+    -1
+   ],
+   "max_offscalar": 1.228022483158974
+  },
+  {
+   "orders": [
+    "xyz",
+    "zyx",
+    "xyz",
+    "zyx"
+   ],
+   "flips": [
+    1,
+    -1,
+    -1,
+    1
+   ],
+   "max_offscalar": 2.220446049250313e-16
+  },
+  {
+   "orders": [
+    "xyz",
+    "zyx",
+    "xyz",
+    "zyx"
+   ],
+   "flips": [
+    -1,
+    1,
+    1,
+    -1
+   ],
+   "max_offscalar": 4.440892098500626e-16
+  },
+  {
+   "orders": [
+    "xyz",
+    "zyx",
+    "xyz",
+    "zyx"
+   ],
+   "flips": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "max_offscalar": 0.6704646760648927
+  },
+  {
+   "orders": [
+    "xyz",
+    "zyx",
+    "xyz",
+    "zyx"
+   ],
+   "flips": [
+    -1,
+    -1,
+    1,
+    1
+   ],
+   "max_offscalar": 2.3263411494723067e-16
+  },
+  {
+   "orders": [
+    "xyz",
+    "zyx",
+    "zyx",
+    "xyz"
+   ],
+   "flips": [
+    1,
+    1,
+    -1,
+    -1
+   ],
+   "max_offscalar": 0.24129955370998205
+  },
+  {
+   "orders": [
+    "xyz",
+    "zyx",
+    "zyx",
+    "xyz"
+   ],
+   "flips": [
+    1,
+    -1,
+    1,
+    -1
+   ],
+   "max_offscalar": 4.440892098500626e-16
+  },
+  {
+   "orders": [
+    "xyz",
+    "zyx",
+    "zyx",
+    "xyz"
+   ],
+   "flips": [
+    1,
+    -1,
+    -1,
+    1
+   ],
+   "max_offscalar": 0.40478697608327774
+  },
+  {
+   "orders": [
+    "xyz",
+    "zyx",
+    "zyx",
+    "xyz"
+   ],
+   "flips": [
+    -1,
+    1,
+    1,
+    -1
+   ],
+   "max_offscalar": 0.2774028114546394
+  },
+  {
+   "orders": [
+    "xyz",
+    "zyx",
+    "zyx",
+    "xyz"
+   ],
+   "flips": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "max_offscalar": 4.440892098500626e-16
+  },
+  {
+   "orders": [
+    "xyz",
+    "zyx",
+    "zyx",
+    "xyz"
+   ],
+   "flips": [
+    -1,
+    -1,
+    1,
+    1
+   ],
+   "max_offscalar": 0.3635676622176827
+  },
+  {
+   "orders": [
+    "zyx",
+    "xyz",
+    "xyz",
+    "zyx"
+   ],
+   "flips": [
+    1,
+    1,
+    -1,
+    -1
+   ],
+   "max_offscalar": 0.5053861710237992
+  },
+  {
+   "orders": [
+    "zyx",
+    "xyz",
+    "xyz",
+    "zyx"
+   ],
+   "flips": [
+    1,
+    -1,
+    1,
+    -1
+   ],
+   "max_offscalar": 2.2887833992611187e-16
+  },
+  {
+   "orders": [
+    "zyx",
+    "xyz",
+    "xyz",
+    "zyx"
+   ],
+   "flips": [
+    1,
+    -1,
+    -1,
+    1
+   ],
+   "max_offscalar": 0.4110072948297485
+  },
+  {
+   "orders": [
+    "zyx",
+    "xyz",
+    "xyz",
+    "zyx"
+   ],
+   "flips": [
+    -1,
+    1,
+    1,
+    -1
+   ],
+   "max_offscalar": 0.45038042568273773
+  },
+  {
+   "orders": [
+    "zyx",
+    "xyz",
+    "xyz",
+    "zyx"
+   ],
+   "flips": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "max_offscalar": 4.440892098500626e-16
+  },
+  {
+   "orders": [
+    "zyx",
+    "xyz",
+    "xyz",
+    "zyx"
+   ],
+   "flips": [
+    -1,
+    -1,
+    1,
+    1
+   ],
+   "max_offscalar": 0.37657773457917093
+  },
+  {
+   "orders": [
+    "zyx",
+    "xyz",
+    "zyx",
+    "xyz"
+   ],
+   "flips": [
+    1,
+    1,
+    -1,
+    -1
+   ],
+   "max_offscalar": 4.440892098500626e-16
+  },
+  {
+   "orders": [
+    "zyx",
+    "xyz",
+    "zyx",
+    "xyz"
+   ],
+   "flips": [
+    1,
+    -1,
+    1,
+    -1
+   ],
+   "max_offscalar": 1.314487327678311
+  },
+  {
+   "orders": [
+    "zyx",
+    "xyz",
+    "zyx",
+    "xyz"
+   ],
+   "flips": [
+    1,
+    -1,
+    -1,
+    1
+   ],
+   "max_offscalar": 4.440892098500626e-16
+  },
+  {
+   "orders": [
+    "zyx",
+    "xyz",
+    "zyx",
+    "xyz"
+   ],
+   "flips": [
+    -1,
+    1,
+    1,
+    -1
+   ],
+   "max_offscalar": 2.220446049250313e-16
+  },
+  {
+   "orders": [
+    "zyx",
+    "xyz",
+    "zyx",
+    "xyz"
+   ],
+   "flips": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "max_offscalar": 0.9303479561814094
+  },
+  {
+   "orders": [
+    "zyx",
+    "xyz",
+    "zyx",
+    "xyz"
+   ],
+   "flips": [
+    -1,
+    -1,
+    1,
+    1
+   ],
+   "max_offscalar": 4.440892098500626e-16
+  },
+  {
+   "orders": [
+    "zyx",
+    "zyx",
+    "xyz",
+    "xyz"
+   ],
+   "flips": [
+    1,
+    1,
+    -1,
+    -1
+   ],
+   "max_offscalar": 0.3510483218674717
+  },
+  {
+   "orders": [
+    "zyx",
+    "zyx",
+    "xyz",
+    "xyz"
+   ],
+   "flips": [
+    1,
+    -1,
+    1,
+    -1
+   ],
+   "max_offscalar": 2.2887833992611187e-16
+  },
+  {
+   "orders": [
+    "zyx",
+    "zyx",
+    "xyz",
+    "xyz"
+   ],
+   "flips": [
+    1,
+    -1,
+    -1,
+    1
+   ],
+   "max_offscalar": 0.34048647710965985
+  },
+  {
+   "orders": [
+    "zyx",
+    "zyx",
+    "xyz",
+    "xyz"
+   ],
+   "flips": [
+    -1,
+    1,
+    1,
+    -1
+   ],
+   "max_offscalar": 0.42877196556782216
+  },
+  {
+   "orders": [
+    "zyx",
+    "zyx",
+    "xyz",
+    "xyz"
+   ],
+   "flips": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "max_offscalar": 4.440892098500626e-16
+  },
+  {
+   "orders": [
+    "zyx",
+    "zyx",
+    "xyz",
+    "xyz"
+   ],
+   "flips": [
+    -1,
+    -1,
+    1,
+    1
+   ],
+   "max_offscalar": 0.41130079226596017
+  }
+ ],
+ "mean_of_two_orders_normSq_at_(0.4,0.3,0.2)": 0.9783694293195591,
+ "field_thirds": {
+  "field_thirds_commute_max_commutator": 2.482534153247273e-16,
+  "walk_thirds_commutator_xy_at_(0.4,0.3,0.2)": 0.23016197799353733
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "started": 1796656923.03366,
+ "nets": {
+  "N16_s1": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 0.1,
+   "repeat_obs": 0.909,
+   "repeat_naive": 0.598
+  },
+  "N16_s2": {
+   "stage": "done",
+   "tick": 7,
+   "secs": 0.0,
+   "repeat_obs": 0.054,
+   "repeat_naive": 0.121
+  },
+  "N16_s3": {
+   "stage": "done",
+   "tick": 12,
+   "secs": 0.0,
+   "repeat_obs": 0.19,
+   "repeat_naive": 0.207
+  },
+  "N32_s1": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 0.1,
+   "repeat_obs": 0.835,
+   "repeat_naive": 0.831
+  },
+  "N32_s2": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 0.1,
+   "repeat_obs": 0.834,
+   "repeat_naive": 0.832
+  },
+  "N32_s3": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 0.1,
+   "repeat_obs": 0.831,
+   "repeat_naive": 0.837
+  },
+  "N64_s1": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 0.2,
+   "repeat_obs": 0.688,
+   "repeat_naive": 0.699
+  },
+  "N64_s2": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 0.2,
+   "repeat_obs": 0.692,
+   "repeat_naive": 0.696
+  },
+  "N64_s3": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 0.2,
+   "repeat_obs": 0.692,
+   "repeat_naive": 0.691
+  },
+  "N128_s1": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 0.5,
+   "repeat_obs": 0.492,
+   "repeat_naive": 0.491
+  },
+  "N128_s2": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 0.5,
+   "repeat_obs": 0.492,
+   "repeat_naive": 0.493
+  },
+  "N128_s3": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 0.5,
+   "repeat_obs": 0.493,
+   "repeat_naive": 0.493
+  },
+  "N256_s1": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 1.3,
+   "repeat_obs": 0.303,
+   "repeat_naive": 0.305
+  },
+  "N256_s2": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 1.4,
+   "repeat_obs": 0.301,
+   "repeat_naive": 0.305
+  },
+  "N256_s3": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 1.3,
+   "repeat_obs": 0.304,
+   "repeat_naive": 0.306
+  },
+  "N512_s1": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 4.4,
+   "repeat_obs": 0.172,
+   "repeat_naive": 0.171
+  },
+  "N512_s2": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 4.5,
+   "repeat_obs": 0.17,
+   "repeat_naive": 0.172
+  },
+  "N512_s3": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 4.6,
+   "repeat_obs": 0.168,
+   "repeat_naive": 0.172
+  },
+  "N1024_s1": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 16.6,
+   "repeat_obs": 0.09,
+   "repeat_naive": 0.091
+  },
+  "N1024_s2": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 16.8,
+   "repeat_obs": 0.091,
+   "repeat_naive": 0.091
+  },
+  "N1024_s3": {
+   "stage": "done",
+   "tick": 200,
+   "secs": 16.5,
+   "repeat_obs": 0.091,
+   "repeat_naive": 0.091
+  }
+ },
+ "now": 1796657193.5752451,
+ "done": 1796657193.5752451,
+ "summary": "21 nets (N = 16..1024, seeds 1-3, 200 ticks), about 70 s in all. Tables: tables.md; notes: lab_notes.md.\nRepeats = mean field (1024: observed 0.0907, naive 0.0912); eligibility 0 at lag 1 (exact), 0.50 at lag 2, 0.467 after = never met.\nHistory graph: an expander; spectral dimension at fixed walk length grows with N, no plateau; ball growth exponential; 3D MDS holds 1-6%.\nBalance: no eight-partner set balanced (0 of all); partners as balanced as the 8 nearest chi.\nLight: idle chi-links have empty intervals (89-100%), longest chain 1.\nPauli: like pairs are NEARER, not farther; only those made by their own meeting (10-63%); like pairs by other routes sit at the average."
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<local-path>", line 290, in <module>
+    out[w] = {'A': partA, 'B': partB, 'C': partC, 'D': partD}[w]()
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+KeyError: 'C7'

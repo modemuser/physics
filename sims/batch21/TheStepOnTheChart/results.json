@@ -1,0 +1,34 @@
+{
+  "sympy": {
+    "n_opt": "-(u + 1)**3/(u - 1)",
+    "n_opt_series": "1 + 4*u + 7*u**2 + 8*u**3 + 8*u**4 + O(u**5)",
+    "sigma_series": "4*u - u**2 + 4*u**3/3 - u**4/2 + O(u**5)",
+    "dirac_1d_conformal_residual": "0",
+    "Ric_opt_xx_axis": "-4*M/r**3 + 2*M**2/r**4 + O(M**3)",
+    "Ric_opt_yy_axis": "2*M/r**3 - 4*M**2/r**4 + O(M**3)",
+    "Ric_opt_scalar_axis": "-6*M**2/r**4 + 24*M**3/r**5 + O(M**4)"
+  },
+  "numerical_1d": {
+    "light_chart_speed_c_star": 1.0,
+    "light_phys_ratio_to_N_div_psi2": 0.9999808950228667,
+    "massive_uniform_on_chart": {
+      "dj": 4.0755821828497574e-08,
+      "dx_phys": 0.31157703795852854,
+      "x_end": 155.4440437508358,
+      "N_end": 0.968343219020733,
+      "v_star": 1.0167042319153552e-09,
+      "v2_walk": 1.0336874951945922e-18,
+      "v2_pred_1_minus_N2_N02": 0.0
+    },
+    "massive_m_times_N_on_chart": {
+      "dj": -6.680786719485695,
+      "dx_phys": -1.2258384493870835,
+      "x_end": 153.90662826349018,
+      "N_end": 0.9680320453454391,
+      "v_star": -0.022706175658782968,
+      "v2_walk": 0.0005155704130475081,
+      "v2_pred_1_minus_N2_N02": 0.0005127964897908566
+    }
+  },
+  "elapsed_s": 2.845101833343506
+}

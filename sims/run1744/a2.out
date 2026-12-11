@@ -1,0 +1,19 @@
+rest phases r*w mod 2pi (sorted, in units of pi) vs prediction; s=+1: nonevent Rev, s=-1: nonevent -Rev
+ s=+1 q=1/2  r=2  eigen(pi units) [0. 1. 1. 1. 1. 1. 1. 1.] | match to prediction True
+ s=+1 q=1/3  r=3  eigen(pi units) [0. 0. 0. 0. 0. 1. 1. 1.] | match to prediction True
+ s=+1 q=2/3  r=3  eigen(pi units) [0. 0. 0. 0. 1. 1. 1. 1.] | match to prediction True
+ s=+1 q=1/4  r=4  eigen(pi units) [0. 1. 1. 1. 1. 1. 1. 1.] | match to prediction True
+ s=+1 q=2/9  r=9  eigen(pi units) [0. 0. 0. 0. 1. 1. 1. 1.] | match to prediction True
+ s=+1 q=4/9  r=9  eigen(pi units) [0. 0. 0. 0. 1. 1. 1. 1.] | match to prediction True
+ s=+1 q=1/9  r=9  eigen(pi units) [0. 0. 0. 0. 0. 1. 1. 1.] | match to prediction True
+ s=+1 q=1/5  r=5  eigen(pi units) [0. 0. 0. 0. 0. 1. 1. 1.] | match to prediction True
+ s=+1 q=1    r=1  eigen(pi units) [0. 0. 0. 0. 0. 1. 1. 1.] | match to prediction True
+ s=-1 q=1/2  r=2  eigen(pi units) [0. 0. 0. 0. 0. 0. 0. 1.] | match to prediction True
+ s=-1 q=1/3  r=3  eigen(pi units) [0. 0. 0. 0. 0. 1. 1. 1.] | match to prediction True
+ s=-1 q=2/3  r=3  eigen(pi units) [0. 0. 0. 0. 1. 1. 1. 1.] | match to prediction True
+ s=-1 q=1/4  r=4  eigen(pi units) [0. 0. 0. 0. 0. 0. 0. 1.] | match to prediction True
+ s=-1 q=2/9  r=9  eigen(pi units) [0. 0. 0. 0. 1. 1. 1. 1.] | match to prediction True
+ s=-1 q=4/9  r=9  eigen(pi units) [0. 0. 0. 0. 1. 1. 1. 1.] | match to prediction True
+ s=-1 q=1/9  r=9  eigen(pi units) [0. 0. 0. 0. 0. 1. 1. 1.] | match to prediction True
+ s=-1 q=1/5  r=5  eigen(pi units) [0. 0. 0. 0. 0. 1. 1. 1.] | match to prediction True
+ s=-1 q=1    r=1  eigen(pi units) [0. 0. 0. 0. 0. 1. 1. 1.] | match to prediction True

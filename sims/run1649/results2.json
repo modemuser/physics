@@ -1,0 +1,7 @@
+{
+ "sympy_half_trace_minus_ccc": "0",
+ "numeric_cos_phi2_minus_prod_cos_k_half_max": 3.5388358909926865e-16,
+ "net_law_as_mixture_and_ReExpIvS_err": 2.220446049250313e-16,
+ "weyl_is_Re_1plus_i_S4_err": 3.677613769070831e-16,
+ "E_pal_quartic_matches_net": "both: omega^2 = k^2/4 - Q4(k)/48 in the net variable"
+}

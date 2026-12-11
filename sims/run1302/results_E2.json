@@ -1,0 +1,107 @@
+{
+ "eighth": {
+  "day of 1 beats: latch after beat j=0..1": [
+   0.5,
+   0.5
+  ],
+  "day of 2 beats: latch after beat j=0..2": [
+   0.5,
+   0.8536,
+   0.5
+  ],
+  "day of 3 beats: latch after beat j=0..3": [
+   0.0,
+   0.1464,
+   0.1464,
+   0.0
+  ],
+  "day of 4 beats: latch after beat j=0..4": [
+   0.5,
+   0.5,
+   0.1464,
+   0.5,
+   0.5
+  ],
+  "day of 5 beats: latch after beat j=0..5": [
+   0.5,
+   0.8536,
+   0.5,
+   0.5,
+   0.8536,
+   0.5
+  ],
+  "day of 6 beats: latch after beat j=0..6": [
+   0.0,
+   0.1464,
+   0.1464,
+   0.0,
+   0.1464,
+   0.1464,
+   0.0
+  ]
+ },
+ "quarter": {
+  "day of 1 beats: latch after beat j=0..1": [
+   0.5,
+   0.5
+  ],
+  "day of 2 beats: latch after beat j=0..2": [
+   0.5,
+   1.0,
+   0.5
+  ],
+  "day of 3 beats: latch after beat j=0..3": [
+   0.0,
+   0.5,
+   0.5,
+   0.0
+  ],
+  "day of 4 beats: latch after beat j=0..4": [
+   0.5,
+   0.5,
+   0.0,
+   0.5,
+   0.5
+  ],
+  "day of 5 beats: latch after beat j=0..5": [
+   0.5,
+   1.0,
+   0.5,
+   0.5,
+   1.0,
+   0.5
+  ],
+  "day of 6 beats: latch after beat j=0..6": [
+   0.0,
+   0.5,
+   0.5,
+   0.0,
+   0.5,
+   0.5,
+   0.0
+  ]
+ },
+ "Uf_cubed_is_a_phase_on_each_single_slot_state": true,
+ "Uf_cubed_phases_on_single_slots_as_multiples_of_2pi_over_24": [
+  21.0,
+  21.0,
+  21.0,
+  21.0,
+  18.0,
+  18.0,
+  18.0,
+  18.0,
+  0.0
+ ],
+ "block_u_dW_of_Uf_times_sqrt2_over_phase": [
+  [
+   "(1-6.123233995736766e-17j)",
+   "(6.123233995736766e-17+1j)"
+  ],
+  [
+   "(1-6.123233995736766e-17j)",
+   "(-6.123233995736766e-17-1j)"
+  ]
+ ],
+ "block_closed_on_u_dW": true
+}

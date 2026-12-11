@@ -1,0 +1,64 @@
+[
+ {
+  "title": "The plain geodesic of the first post-Newtonian link metric, exact: its twelve two-body coefficients are polynomials in the Doppler power k, the V^2 part lam of h_00, the rest-frame profile mu and the source factor c, and at (4, 4, 1, 2) they are Einstein-Infeld-Hoffmann's with no term added",
+  "statement": "Computed exactly (run 2236, family.py; sympy, rational field points, residual identically zero). Metric g_00 = -1 + 2U - 2U^2 + lam U V^2, g_0i = -k U V_i, g_ij = (1 + 2U) delta_ij, U = m_j(1 - c m_i/(2 r_ij))/r (1 - mu (n.V)^2/2), the source's position and velocity followed in time (dV/dt Newtonian, entering only through d_t g_0i). Coordinate-time geodesic to 1PN: a1 = -1, a2 = k, a3 = -lam/2, a4 = a5 = 0, a6 = 3 mu/2, a7 = c/2 + k, a8 = 4; b1 = 4, b2 = -3, b3 = -k, b4 = k - mu. At (4, 4, 1, 2) each equals EIH's exactly. The static modem metric fixes a1, a4, a5, a8, b1, b2; the source's acceleration is the k in a7, so 'followed in time' is the geodesic itself. The metric g_00 = -N^2 of the summed excess alone (lam = mu = 0) is not Einstein's (a3 = 0, a6 = 0, b4 = 4) and loses momentum. New relative to CRY-1800 (the same geodesic by central differences, floor 1e-8) and CRY-1803 (coefficients read numerically at the matching point only): exact, and over the whole family. By hand, textbook: the rule 'each body rides the other's field' is this geodesic with the body's own field left out (Infeld; Hadamard regularisation, Blanchet 2014); the retardation's acceleration part has zero gradient at the body.",
+  "open": "1PN, two bodies; source factor a number per step; momentum conditions taken from CRY-1803, Lorentz conditions from run 2132; Lean owed (draft in sims/run2236/lab_notes.md). Put in: a body does not read its own field.",
+  "status": "computed",
+  "kind": "result",
+  "see": [
+   "CRY-1798",
+   "CRY-1800",
+   "CRY-1803",
+   "CRY-1801",
+   "CRY-1795"
+  ],
+  "lean": []
+ },
+ {
+  "title": "Why the links carry the fourth power of the Doppler factor: a field of p light-like legs, isotropic in its source's frame, reaches fixed directions in d dimensions of space with weight D^(p + d - 1); for gravity 2 + 2 = 4",
+  "statement": "Computed exactly (run 2236, dfour.py). Lambda(1, s') = D(1, s) with D = 1/(gamma(1 - V.s)): one D per light-like leg; the aberration Jacobian dOmega'/dOmega = D^(d-1) (D^2 for three directions); exact bundle integrals for k = 0..6 give the boosted rest bundle only at k = p + d - 1: 4 for the dyad in 3D (gravity), 3 for one leg in 3D (a vector potential), 3 and 2 in 2D. So the four is the dyad n n of the static calibration (CRY-1795) times the crowding of directions in three dimensions of space. Count reading: D (arrivals per tick) x D (energy per arrival) x D^2 (crowding). The framework holds the rate: D = sqrt(1 - V^2)/(1 - V.s), the classical count (EIN-121) times the source's clock sqrt(N psi^2) at u = V (CRY-1583, EIN-124); along the line of motion D^2 = 1/N(u = V), the modem's clock (CRY-1510). New relative to CRY-1801 ('I_nu/nu^3 invariant, textbook'): the four taken apart into legs and dimensions.",
+  "open": "Put in: that a moving source's bundle is its rest bundle seen boosted (the relativity principle for the source); the crowding D^2 off the line of motion and the second leg's D are not held by the counts alone. On the eight links the result is a 3-design quadrature of the sphere (CRY-1801), exact to the order 1PN uses.",
+  "status": "computed",
+  "kind": "result",
+  "see": [
+   "CRY-1795",
+   "CRY-1801",
+   "CRY-1510",
+   "CRY-1583",
+   "EIN-121",
+   "EIN-124",
+   "CRY-1798"
+  ],
+  "lean": []
+ },
+ {
+  "title": "Conserved momentum does not see the links' Doppler power, but for weights that multiply as Doppler factors do it forces it: k(k - 2)/2 = 4, k = 4 (or -2, a weight falling with the arrival rate)",
+  "statement": "Computed exactly (run 2236, family.py, weightfn.py). CRY-1803's two momentum conditions on the family's coefficients reduce to lam - mu = 3 and c = 2; k drops out. For any weight f(D) on the eight links, h_0i = -f'(1) U V and h_00 = 2U + ((f''(1) - f'(1))/2) U V^2 to 1PN, so momentum with the rest-frame profile (mu = 1) fixes f''(1) - f'(1) = 8. With f = D^k (weights multiplicative under collinear boosts) k = 4 or -2; k > 0 (weight growing with the arrival rate) leaves 4. Lorentz invariance of the force law (run 2132) gives k = lam = 4, mu = 1 directly. mu = 1 is the retarded reading with one arrival-rate factor: 1/R_rest = D_ret/r_ret exactly for uniform motion (lw.py; Lienard-Wiechert, textbook).",
+  "open": "Taken: power-law weights, increasing in the arrival rate, and the profile read at the retarded place; momentum of bodies and field together is BOT-095 (old map, put in). Prediction failed: that momentum would leave the power free (true only for general weights).",
+  "status": "computed",
+  "kind": "result",
+  "see": [
+   "CRY-1803",
+   "CRY-1802",
+   "CRY-1801",
+   "BOT-095",
+   "QUA-017",
+   "CRY-1798"
+  ],
+  "lean": []
+ },
+ {
+  "title": "What stays put in for two bodies at first post-Newtonian order: a body does not read its own field, and a moving source's field is its rest field seen boosted (or: power-law link weights growing with arrivals, read at the retarded place, with momentum kept)",
+  "statement": "After run 2236, of CRY-1798's 'rule of motion put in': the geodesic is the rule (computed exactly); the source factor 1 - 2u is forced by momentum (CRY-1803); the fourth power is two legs times two crowding directions given the relativity principle for the source, or is forced by momentum given multiplicative positive weights; the rest-frame profile is the retarded reading. Two routes, each with one input beyond the counts.",
+  "open": "Open: derive the relativity principle for a source from the walk (CRY-094 is a target), or the multiplicativity of link weights from counting; that bodies and field keep momentum together (BOT-095); psi^-2 or N for the source factor at 2PN (CRY-1799).",
+  "status": "open",
+  "kind": "debt",
+  "see": [
+   "CRY-1798",
+   "CRY-1799",
+   "CRY-094",
+   "BOT-095"
+  ],
+  "lean": []
+ }
+]

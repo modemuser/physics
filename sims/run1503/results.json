@@ -1,0 +1,1902 @@
+{
+  "run": "1503",
+  "elapsed_seconds": 5.82,
+  "candidate_1": {
+    "colour_weak_complement": {
+      "label": "colour + weak (nodes 1,2,3)",
+      "constraint_rank": 3,
+      "orth_rank": 5,
+      "root_count": 30,
+      "simple_count": 5,
+      "simple_roots": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          4,
+          6,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "simple_gram": [
+        [
+          2,
+          -1,
+          0,
+          0,
+          -1
+        ],
+        [
+          -1,
+          2,
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          2,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          2,
+          0
+        ],
+        [
+          -1,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "simple_det": 6
+    },
+    "colour_weak_hyperA_complement": {
+      "label": "colour + weak + hyper_A (forms)",
+      "constraint_rank": 4,
+      "orth_rank": 4,
+      "root_count": 20,
+      "simple_count": 4,
+      "simple_roots": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          4,
+          6,
+          5,
+          3,
+          2,
+          1
+        ]
+      ],
+      "simple_gram": [
+        [
+          2,
+          -1,
+          0,
+          -1
+        ],
+        [
+          -1,
+          2,
+          -1,
+          0
+        ],
+        [
+          0,
+          -1,
+          2,
+          0
+        ],
+        [
+          -1,
+          0,
+          0,
+          2
+        ]
+      ],
+      "simple_det": 5
+    },
+    "matches_storey4_complement": true,
+    "D5_complement_blind5": {
+      "label": "storey 5 (D5, nodes 1..5)",
+      "constraint_rank": 5,
+      "orth_rank": 3,
+      "root_count": 12,
+      "simple_count": 3,
+      "simple_roots": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          4,
+          6,
+          5,
+          4,
+          2,
+          1
+        ]
+      ],
+      "simple_gram": [
+        [
+          2,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          2,
+          0
+        ],
+        [
+          -1,
+          0,
+          2
+        ]
+      ],
+      "simple_det": 4
+    },
+    "D5_complement_SM_groups": {
+      "nocharge": 12
+    },
+    "five_forms_with_bl3_complement": {
+      "label": "colour + weak + hyper_A + bl3 (5 forms)",
+      "constraint_rank": 5,
+      "orth_rank": 3,
+      "root_count": 12,
+      "simple_count": 3,
+      "simple_roots": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "simple_gram": [
+        [
+          2,
+          -1,
+          0
+        ],
+        [
+          -1,
+          2,
+          -1
+        ],
+        [
+          0,
+          -1,
+          2
+        ]
+      ],
+      "simple_det": 4
+    },
+    "five_forms_with_bl3_SM_groups": {
+      "matter": 6,
+      "nocharge": 6
+    },
+    "five_forms_with_bl3_members": {
+      "nu^c": 6,
+      "null": 6
+    },
+    "a3_simple_blind5": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        -2,
+        -3,
+        -4,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2
+      ]
+    ],
+    "a3_cartan": [
+      [
+        2,
+        -1,
+        0
+      ],
+      [
+        -1,
+        2,
+        -1
+      ],
+      [
+        0,
+        -1,
+        2
+      ]
+    ],
+    "d3_fcc_match": true,
+    "a3_places_shell_counts_h0_to_6": {
+      "0": 1,
+      "1": 12,
+      "2": 6,
+      "3": 24,
+      "4": 12,
+      "5": 24,
+      "6": 8
+    },
+    "a3_places_cum_h0_to_6": {
+      "0": 1,
+      "1": 13,
+      "2": 19,
+      "3": 43,
+      "4": 55,
+      "5": 79,
+      "6": 87
+    },
+    "a3_copy_permutations": [
+      {
+        "(1, 0, 0)": [
+          1,
+          1,
+          0
+        ],
+        "(1, 1, 0)": [
+          1,
+          0,
+          0
+        ],
+        "(1, 1, 1)": [
+          1,
+          1,
+          1
+        ],
+        "(-3, -2, -1)": [
+          -3,
+          -2,
+          -1
+        ]
+      },
+      {
+        "(1, 0, 0)": [
+          1,
+          0,
+          0
+        ],
+        "(1, 1, 0)": [
+          1,
+          1,
+          1
+        ],
+        "(1, 1, 1)": [
+          1,
+          1,
+          0
+        ],
+        "(-3, -2, -1)": [
+          -3,
+          -2,
+          -1
+        ]
+      },
+      {
+        "(1, 0, 0)": [
+          1,
+          0,
+          0
+        ],
+        "(1, 1, 0)": [
+          1,
+          1,
+          0
+        ],
+        "(1, 1, 1)": [
+          -3,
+          -2,
+          -1
+        ],
+        "(-3, -2, -1)": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "t8_preserves_a3": false,
+    "w_preserves_a3": false,
+    "s9_preserves_a3": true,
+    "T_day_pair_nodes_1_to_5": [
+      2,
+      -3,
+      -4,
+      6,
+      -5
+    ],
+    "T_day_pair_a3_simple": [
+      -3,
+      2,
+      -1
+    ]
+  },
+  "candidate_2": {
+    "T8_days_turn": {
+      "dim": 8,
+      "charpoly_str": "t^8 + t^7 - t^5 - t^4 - t^3 + t + 1",
+      "charpoly_coeffs": [
+        "1",
+        "1",
+        "0",
+        "-1",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "1"
+      ],
+      "cyclotomic_factors": [
+        30
+      ],
+      "remainder_poly_str": "1",
+      "remainder_degree": 0,
+      "remainder_real_roots": 0,
+      "real_irreducible_dims": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "W_E8_part_of_T9": {
+      "dim": 8,
+      "charpoly_str": "t^8 + 2t^7 + 2t^6 + t^5 - t^3 - 2t^2 - 2t - 1",
+      "charpoly_coeffs": [
+        "1",
+        "2",
+        "2",
+        "1",
+        "0",
+        "-1",
+        "-2",
+        "-2",
+        "-1"
+      ],
+      "cyclotomic_factors": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "remainder_poly_str": "1",
+      "remainder_degree": 0,
+      "remainder_real_roots": 0,
+      "real_irreducible_dims": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    "T9_on_E9": {
+      "dim": 9,
+      "charpoly_str": "t^9 + t^8 - t^6 - t^5 - t^4 - t^3 + t + 1",
+      "charpoly_coeffs": [
+        "1",
+        "1",
+        "0",
+        "-1",
+        "-1",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "1"
+      ],
+      "cyclotomic_factors": [
+        1,
+        1,
+        2,
+        3,
+        5
+      ],
+      "remainder_poly_str": "1",
+      "remainder_degree": 0,
+      "remainder_real_roots": 0,
+      "real_irreducible_dims": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    "T10_on_E10": {
+      "dim": 10,
+      "charpoly_str": "t^10 + t^9 - t^7 - t^6 - t^5 - t^4 - t^3 + t + 1",
+      "charpoly_coeffs": [
+        "1",
+        "1",
+        "0",
+        "-1",
+        "-1",
+        "-1",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "1"
+      ],
+      "cyclotomic_factors": [],
+      "remainder_poly_str": "t^10 + t^9 - t^7 - t^6 - t^5 - t^4 - t^3 + t + 1",
+      "remainder_degree": 10,
+      "remainder_real_roots": 2,
+      "real_irreducible_dims": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "T11_on_E11": {
+      "dim": 11,
+      "charpoly_str": "t^11 + t^10 - t^8 - t^7 - t^6 - t^5 - t^4 - t^3 + t + 1",
+      "charpoly_coeffs": [
+        "1",
+        "1",
+        "0",
+        "-1",
+        "-1",
+        "-1",
+        "-1",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "1"
+      ],
+      "cyclotomic_factors": [
+        2
+      ],
+      "remainder_poly_str": "t^10 - t^7 - t^5 - t^3 + 1",
+      "remainder_degree": 10,
+      "remainder_real_roots": 2,
+      "real_irreducible_dims": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "T9_jordan_at_1": {
+      "nullity_T9_minus_I": 1,
+      "nullity_T9_minus_I_sq": 2
+    },
+    "W_subspaces": {
+      "Phi_1": {
+        "dim": 1,
+        "poly": "t - 1"
+      },
+      "Phi_2": {
+        "dim": 1,
+        "poly": "t + 1"
+      },
+      "Phi_3": {
+        "dim": 2,
+        "poly": "t^2 + t + 1"
+      },
+      "Phi_5": {
+        "dim": 4,
+        "poly": "t^4 + t^3 + t^2 + t + 1"
+      }
+    },
+    "centre_line": {
+      "t_drift": [
+        -2,
+        -3,
+        -4,
+        -6,
+        -5,
+        -4,
+        -3,
+        -1
+      ],
+      "T_day": [
+        1,
+        0,
+        0,
+        3,
+        0,
+        2,
+        0,
+        1
+      ],
+      "t_dot_T": 1,
+      "p_centre": [
+        "-19/12",
+        "-71/30",
+        "-19/6",
+        "-281/60",
+        "-23/6",
+        "-29/10",
+        "-59/30",
+        "-59/60"
+      ],
+      "p_centre_node_pairings": [
+        "0",
+        "-1/20",
+        "-1/15",
+        "0",
+        "-1/12",
+        "0",
+        "-1/20",
+        "0"
+      ],
+      "radii_sq_by_Phi_k": {
+        "Phi_2": "1/8",
+        "Phi_3": "2/9",
+        "Phi_5": "2/5"
+      },
+      "total_dist_sq": "269/360"
+    }
+  },
+  "candidate_3": {
+    "total_frames": 135,
+    "aligned_count": 3,
+    "unique_matter_sign_key": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "aligned_frames": [
+      {
+        "mod2_key": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "is_matter_sign": false,
+        "is_wires_UP": false,
+        "f4_s4_counts": [
+          4,
+          4
+        ],
+        "sm_profile": {
+          "colour": 8
+        },
+        "wires": [
+          {
+            "idx": 0,
+            "u": [
+              0,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              0,
+              0
+            ],
+            "in_first_four": true,
+            "in_second_four": false,
+            "in_room_A4": false,
+            "in_D5": true,
+            "in_blind5_A3": false,
+            "colour": [
+              -1,
+              2
+            ],
+            "T3": "0",
+            "Y": "-1",
+            "Q": "-1",
+            "bl3": -3,
+            "trip678": [
+              0,
+              0,
+              0
+            ],
+            "hub": 0,
+            "node_pairs": [
+              -1,
+              0,
+              2,
+              0,
+              -2,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "idx": 1,
+            "u": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "in_first_four": true,
+            "in_second_four": false,
+            "in_room_A4": false,
+            "in_D5": true,
+            "in_blind5_A3": false,
+            "colour": [
+              -1,
+              2
+            ],
+            "T3": "0",
+            "Y": "1",
+            "Q": "1",
+            "bl3": 3,
+            "trip678": [
+              0,
+              0,
+              0
+            ],
+            "hub": 0,
+            "node_pairs": [
+              -1,
+              0,
+              2,
+              -2,
+              2,
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "idx": 2,
+            "u": [
+              0,
+              0,
+              1,
+              2,
+              1,
+              0,
+              0,
+              0
+            ],
+            "in_first_four": true,
+            "in_second_four": false,
+            "in_room_A4": false,
+            "in_D5": true,
+            "in_blind5_A3": false,
+            "colour": [
+              -1,
+              0
+            ],
+            "T3": "-1",
+            "Y": "-2/3",
+            "Q": "-5/3",
+            "bl3": -1,
+            "trip678": [
+              0,
+              0,
+              0
+            ],
+            "hub": 2,
+            "node_pairs": [
+              -1,
+              -2,
+              0,
+              2,
+              0,
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "idx": 3,
+            "u": [
+              0,
+              2,
+              1,
+              2,
+              1,
+              0,
+              0,
+              0
+            ],
+            "in_first_four": true,
+            "in_second_four": false,
+            "in_room_A4": false,
+            "in_D5": true,
+            "in_blind5_A3": false,
+            "colour": [
+              -1,
+              0
+            ],
+            "T3": "1",
+            "Y": "-2/3",
+            "Q": "1/3",
+            "bl3": -1,
+            "trip678": [
+              0,
+              0,
+              0
+            ],
+            "hub": 2,
+            "node_pairs": [
+              -1,
+              2,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "idx": 4,
+            "u": [
+              2,
+              2,
+              3,
+              4,
+              3,
+              2,
+              0,
+              0
+            ],
+            "in_first_four": false,
+            "in_second_four": true,
+            "in_room_A4": false,
+            "in_D5": false,
+            "in_blind5_A3": false,
+            "colour": [
+              1,
+              0
+            ],
+            "T3": "0",
+            "Y": "-1/3",
+            "Q": "-1/3",
+            "bl3": 1,
+            "trip678": [
+              2,
+              0,
+              0
+            ],
+            "hub": 4,
+            "node_pairs": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              -2,
+              0
+            ]
+          },
+          {
+            "idx": 5,
+            "u": [
+              2,
+              2,
+              3,
+              4,
+              3,
+              2,
+              2,
+              0
+            ],
+            "in_first_four": false,
+            "in_second_four": true,
+            "in_room_A4": false,
+            "in_D5": false,
+            "in_blind5_A3": false,
+            "colour": [
+              1,
+              0
+            ],
+            "T3": "0",
+            "Y": "-1/3",
+            "Q": "-1/3",
+            "bl3": 1,
+            "trip678": [
+              2,
+              2,
+              0
+            ],
+            "hub": 4,
+            "node_pairs": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              2,
+              -2
+            ]
+          },
+          {
+            "idx": 6,
+            "u": [
+              2,
+              2,
+              3,
+              4,
+              3,
+              2,
+              2,
+              2
+            ],
+            "in_first_four": false,
+            "in_second_four": true,
+            "in_room_A4": false,
+            "in_D5": false,
+            "in_blind5_A3": false,
+            "colour": [
+              1,
+              0
+            ],
+            "T3": "0",
+            "Y": "-1/3",
+            "Q": "-1/3",
+            "bl3": 1,
+            "trip678": [
+              2,
+              2,
+              2
+            ],
+            "hub": 4,
+            "node_pairs": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              2
+            ]
+          },
+          {
+            "idx": 7,
+            "u": [
+              2,
+              4,
+              5,
+              8,
+              7,
+              6,
+              4,
+              2
+            ],
+            "in_first_four": false,
+            "in_second_four": true,
+            "in_room_A4": false,
+            "in_D5": false,
+            "in_blind5_A3": false,
+            "colour": [
+              -1,
+              0
+            ],
+            "T3": "0",
+            "Y": "1/3",
+            "Q": "1/3",
+            "bl3": 5,
+            "trip678": [
+              6,
+              4,
+              2
+            ],
+            "hub": 8,
+            "node_pairs": [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "mod2_key": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "is_matter_sign": true,
+        "is_wires_UP": false,
+        "f4_s4_counts": [
+          4,
+          4
+        ],
+        "sm_profile": {
+          "weak_hyper": 2,
+          "colour": 3,
+          "room": 3
+        },
+        "wires": [
+          {
+            "idx": 0,
+            "u": [
+              0,
+              1,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0
+            ],
+            "in_first_four": true,
+            "in_second_four": false,
+            "in_room_A4": false,
+            "in_D5": true,
+            "in_blind5_A3": false,
+            "colour": [
+              0,
+              0
+            ],
+            "T3": "1",
+            "Y": "-1",
+            "Q": "0",
+            "bl3": -3,
+            "trip678": [
+              0,
+              0,
+              0
+            ],
+            "hub": 0,
+            "node_pairs": [
+              0,
+              2,
+              0,
+              0,
+              -2,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "idx": 1,
+            "u": [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "in_first_four": true,
+            "in_second_four": false,
+            "in_room_A4": false,
+            "in_D5": true,
+            "in_blind5_A3": false,
+            "colour": [
+              0,
+              0
+            ],
+            "T3": "1",
+            "Y": "1",
+            "Q": "2",
+            "bl3": 3,
+            "trip678": [
+              0,
+              0,
+              0
+            ],
+            "hub": 0,
+            "node_pairs": [
+              0,
+              2,
+              0,
+              -2,
+              2,
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "idx": 2,
+            "u": [
+              0,
+              1,
+              0,
+              2,
+              1,
+              0,
+              0,
+              0
+            ],
+            "in_first_four": true,
+            "in_second_four": false,
+            "in_room_A4": false,
+            "in_D5": true,
+            "in_blind5_A3": false,
+            "colour": [
+              0,
+              -2
+            ],
+            "T3": "0",
+            "Y": "-2/3",
+            "Q": "-2/3",
+            "bl3": -1,
+            "trip678": [
+              0,
+              0,
+              0
+            ],
+            "hub": 2,
+            "node_pairs": [
+              0,
+              0,
+              -2,
+              2,
+              0,
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "idx": 3,
+            "u": [
+              0,
+              1,
+              2,
+              2,
+              1,
+              0,
+              0,
+              0
+            ],
+            "in_first_four": true,
+            "in_second_four": false,
+            "in_room_A4": false,
+            "in_D5": true,
+            "in_blind5_A3": false,
+            "colour": [
+              -2,
+              2
+            ],
+            "T3": "0",
+            "Y": "-2/3",
+            "Q": "-2/3",
+            "bl3": -1,
+            "trip678": [
+              0,
+              0,
+              0
+            ],
+            "hub": 2,
+            "node_pairs": [
+              -2,
+              0,
+              2,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "idx": 4,
+            "u": [
+              2,
+              1,
+              2,
+              2,
+              1,
+              0,
+              0,
+              0
+            ],
+            "in_first_four": false,
+            "in_second_four": true,
+            "in_room_A4": false,
+            "in_D5": true,
+            "in_blind5_A3": false,
+            "colour": [
+              2,
+              0
+            ],
+            "T3": "0",
+            "Y": "-2/3",
+            "Q": "-2/3",
+            "bl3": -1,
+            "trip678": [
+              0,
+              0,
+              0
+            ],
+            "hub": 2,
+            "node_pairs": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "idx": 5,
+            "u": [
+              2,
+              3,
+              4,
+              6,
+              5,
+              4,
+              2,
+              0
+            ],
+            "in_first_four": false,
+            "in_second_four": true,
+            "in_room_A4": true,
+            "in_D5": false,
+            "in_blind5_A3": true,
+            "colour": [
+              0,
+              0
+            ],
+            "T3": "0",
+            "Y": "0",
+            "Q": "0",
+            "bl3": 3,
+            "trip678": [
+              4,
+              2,
+              0
+            ],
+            "hub": 6,
+            "node_pairs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              -2
+            ]
+          },
+          {
+            "idx": 6,
+            "u": [
+              2,
+              3,
+              4,
+              6,
+              5,
+              4,
+              2,
+              2
+            ],
+            "in_first_four": false,
+            "in_second_four": true,
+            "in_room_A4": true,
+            "in_D5": false,
+            "in_blind5_A3": true,
+            "colour": [
+              0,
+              0
+            ],
+            "T3": "0",
+            "Y": "0",
+            "Q": "0",
+            "bl3": 3,
+            "trip678": [
+              4,
+              2,
+              2
+            ],
+            "hub": 6,
+            "node_pairs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              -2,
+              2
+            ]
+          },
+          {
+            "idx": 7,
+            "u": [
+              2,
+              3,
+              4,
+              6,
+              5,
+              4,
+              4,
+              2
+            ],
+            "in_first_four": false,
+            "in_second_four": true,
+            "in_room_A4": true,
+            "in_D5": false,
+            "in_blind5_A3": true,
+            "colour": [
+              0,
+              0
+            ],
+            "T3": "0",
+            "Y": "0",
+            "Q": "0",
+            "bl3": 3,
+            "trip678": [
+              4,
+              4,
+              2
+            ],
+            "hub": 6,
+            "node_pairs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              2,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "mod2_key": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "is_matter_sign": false,
+        "is_wires_UP": true,
+        "f4_s4_counts": [
+          4,
+          4
+        ],
+        "sm_profile": {
+          "colour": 8
+        },
+        "wires": [
+          {
+            "idx": 0,
+            "u": [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "in_first_four": true,
+            "in_second_four": false,
+            "in_room_A4": false,
+            "in_D5": true,
+            "in_blind5_A3": false,
+            "colour": [
+              1,
+              -2
+            ],
+            "T3": "1",
+            "Y": "0",
+            "Q": "1",
+            "bl3": 0,
+            "trip678": [
+              0,
+              0,
+              0
+            ],
+            "hub": 0,
+            "node_pairs": [
+              1,
+              2,
+              -2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "idx": 1,
+            "u": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "in_first_four": true,
+            "in_second_four": false,
+            "in_room_A4": false,
+            "in_D5": true,
+            "in_blind5_A3": false,
+            "colour": [
+              -1,
+              2
+            ],
+            "T3": "1",
+            "Y": "0",
+            "Q": "1",
+            "bl3": 0,
+            "trip678": [
+              0,
+              0,
+              0
+            ],
+            "hub": 0,
+            "node_pairs": [
+              -1,
+              2,
+              2,
+              -2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "idx": 2,
+            "u": [
+              0,
+              1,
+              1,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "in_first_four": true,
+            "in_second_four": false,
+            "in_room_A4": false,
+            "in_D5": true,
+            "in_blind5_A3": false,
+            "colour": [
+              -1,
+              0
+            ],
+            "T3": "0",
+            "Y": "-5/3",
+            "Q": "-5/3",
+            "bl3": -4,
+            "trip678": [
+              0,
+              0,
+              0
+            ],
+            "hub": 2,
+            "node_pairs": [
+              -1,
+              0,
+              0,
+              2,
+              -2,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "idx": 3,
+            "u": [
+              0,
+              1,
+              1,
+              2,
+              2,
+              0,
+              0,
+              0
+            ],
+            "in_first_four": true,
+            "in_second_four": false,
+            "in_room_A4": false,
+            "in_D5": true,
+            "in_blind5_A3": false,
+            "colour": [
+              -1,
+              0
+            ],
+            "T3": "0",
+            "Y": "1/3",
+            "Q": "1/3",
+            "bl3": 2,
+            "trip678": [
+              0,
+              0,
+              0
+            ],
+            "hub": 2,
+            "node_pairs": [
+              -1,
+              0,
+              0,
+              0,
+              2,
+              -2,
+              0,
+              0
+            ]
+          },
+          {
+            "idx": 4,
+            "u": [
+              0,
+              1,
+              1,
+              2,
+              2,
+              2,
+              0,
+              0
+            ],
+            "in_first_four": false,
+            "in_second_four": true,
+            "in_room_A4": false,
+            "in_D5": false,
+            "in_blind5_A3": false,
+            "colour": [
+              -1,
+              0
+            ],
+            "T3": "0",
+            "Y": "1/3",
+            "Q": "1/3",
+            "bl3": 2,
+            "trip678": [
+              2,
+              0,
+              0
+            ],
+            "hub": 2,
+            "node_pairs": [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              2,
+              -2,
+              0
+            ]
+          },
+          {
+            "idx": 5,
+            "u": [
+              0,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              0
+            ],
+            "in_first_four": false,
+            "in_second_four": true,
+            "in_room_A4": false,
+            "in_D5": false,
+            "in_blind5_A3": false,
+            "colour": [
+              -1,
+              0
+            ],
+            "T3": "0",
+            "Y": "1/3",
+            "Q": "1/3",
+            "bl3": 2,
+            "trip678": [
+              2,
+              2,
+              0
+            ],
+            "hub": 2,
+            "node_pairs": [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              -2
+            ]
+          },
+          {
+            "idx": 6,
+            "u": [
+              0,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "in_first_four": false,
+            "in_second_four": true,
+            "in_room_A4": false,
+            "in_D5": false,
+            "in_blind5_A3": false,
+            "colour": [
+              -1,
+              0
+            ],
+            "T3": "0",
+            "Y": "1/3",
+            "Q": "1/3",
+            "bl3": 2,
+            "trip678": [
+              2,
+              2,
+              2
+            ],
+            "hub": 2,
+            "node_pairs": [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          },
+          {
+            "idx": 7,
+            "u": [
+              4,
+              5,
+              7,
+              10,
+              8,
+              6,
+              4,
+              2
+            ],
+            "in_first_four": false,
+            "in_second_four": true,
+            "in_room_A4": false,
+            "in_D5": false,
+            "in_blind5_A3": false,
+            "colour": [
+              1,
+              0
+            ],
+            "T3": "0",
+            "Y": "-1/3",
+            "Q": "-1/3",
+            "bl3": 4,
+            "trip678": [
+              6,
+              4,
+              2
+            ],
+            "hub": 10,
+            "node_pairs": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "room_1d_leftover_vector": [
+      2,
+      3,
+      4,
+      6,
+      5,
+      0,
+      0,
+      0
+    ],
+    "room_1d_leftover_square": 20,
+    "room_wires_in_blind5": [
+      true,
+      true,
+      true
+    ],
+    "room_wires_in_nodes678": [
+      false,
+      false,
+      false
+    ],
+    "w_e8_orbit_size": 135,
+    "stabilizing_node_mirrors": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8
+    ],
+    "stabilizing_a3_mirrors": [
+      1,
+      2,
+      3
+    ],
+    "t8_preserves_matter_sign_frame": false,
+    "t8_image_key": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "w_t9_preserves_matter_sign_frame": false,
+    "w_t9_image_key": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  "candidate_4": {
+    "ordered_rhombus_pairs": 26880,
+    "distinct_4d_lorentzian_slices": 1120,
+    "w_e8_orbit_of_4d_slice": 1120,
+    "all_4d_slices_equivalent_under_WE8": true,
+    "rep_rhombus_inertia": [
+      3,
+      0,
+      1
+    ],
+    "rep_rhombus_gram_det": -3,
+    "ordered_square_pairs": 30240,
+    "distinct_3d_euclidean_slices": 3780,
+    "rep_square_inertia": [
+      3,
+      0,
+      0
+    ],
+    "rep_square_gram_det": 4
+  },
+  "candidate_5": {
+    "det_C13": -4,
+    "inertia_C13": [
+      12,
+      0,
+      1
+    ],
+    "plus_count": 12,
+    "minus_count": 1,
+    "web_plus_count": 9,
+    "chain_plus_count": 3,
+    "a3_gram_beside_web": [
+      [
+        2,
+        -1,
+        0
+      ],
+      [
+        -1,
+        2,
+        -1
+      ],
+      [
+        0,
+        -1,
+        2
+      ]
+    ],
+    "a3_sq_counts": {
+      "0": 1,
+      "2": 12,
+      "4": 6,
+      "6": 24,
+      "8": 12,
+      "10": 24
+    },
+    "s12_s13_fix_web_and_k1": true,
+    "s12_s13_rank": 2
+  },
+  "verdicts": {
+    "candidate_1_SM_complements_A4_A3": "IN PART (exact rank-3 A3 = D3 FCC lattice left by D5, or by 5 SM+bl3 forms; but it is internal copy-shuffling under SM readings and not preserved by T8 or W)",
+    "candidate_2_bipartite_turn_and_3_radii": "NO (W splits 1 + 1 + 2 + 4 over Q and 1 + 1 + 2 + 2 + 2 over R; the 3 radii sit in dimensions 1, 2, 4, not 3 space axes; T8, T9, T10, T11 have no 3D irreducible invariant subspace)",
+    "candidate_3_matter_sign_frame_3_3_1_1": "IN PART (unique matter-sign frame (0,1,0,0,1,0,0,0) splits its 8 orthogonal wires as 3 neutral room + 3 coloured + 2 weak/hypercharge; but it is 1 of 135 W(E8)-equivalent frames selected by nodes 2,5 and SM labels)",
+    "candidate_4_place_mirror_3plus1_slices": "NO (every d=2 rhombus spans a (3+1) Lorentzian subspace, but there are 1120 W(E8)-equivalent slices through p(0), none singled out)",
+    "candidate_5_A3_chain_at_E13": "NO (E13 = E10 + A3 has signature (12, 0, 1) with 12 plus directions, not 3; s_12, s_13 fix y and k_1 as a rank-2 internal A2)"
+  }
+}

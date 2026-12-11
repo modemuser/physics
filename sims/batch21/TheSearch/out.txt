@@ -1,0 +1,23 @@
+=== W6 THE SEARCH: SEQUENTIAL FILTERING ===
+  0. Total O_h-commuting W4 words enumerated   :  41544
+  1. One link a step                           :  41496
+  2. Unitary                                   :  29304
+  3. Mass shell cos w = cos m cos phi          :      8
+      -> ['weyl4d(fixed,conjugate,Cm)', 'weyl4d(fixed,conjugate,Cpm)', 'weyl4d(fixed,conjugate,Ym)', "link16(conjugate,('Cm', 'Cm', 'Cm', 'Cm'))", "link16(conjugate,('Cpm', 'Cpm', 'Cpm', 'Cpm'))", "link16(conjugate,('Ym', 'Ym', 'Ym', 'Ym'))", "link16(same,('Cm', 'Cpm', 'Cm', 'Cpm'))", "link16(same,('Cpm', 'Cm', 'Cpm', 'Cm'))"]
+  4. O(p^2) massive isotropy                   :      0
+  5. Forward block = published Weyl walk       :      0
+  6. One closed set of wires (C_1)             :      0
+
+=== SINGLE-REQUIREMENT DROP ANALYSIS (keep 5 of 6) ===
+  Drop [F1: One link a step                     ]:    0 survivors | []
+  Drop [F2: Unitary                             ]:    0 survivors | []
+  Drop [F3: Mass shell cos w = cos m cos phi    ]:    0 survivors | []
+  Drop [F4: O(p^2) massive isotropy             ]:    0 survivors | []
+  Drop [F5: Forward block = published Weyl walk ]:    0 survivors | []
+  Drop [F6: One closed set of wires             ]:    0 survivors | []
+
+=== TWO-REQUIREMENT RELAXATIONS (FOR CONTEXT) ===
+  Keep F1,F2,F3,F4 (drop Weyl fwd + one hand)    :    0 survivors []
+  Keep F2,F3,F4 (allow Strang/sim + two hands)    :    6 survivors ['weyl4d(strang,conjugate,Cm)', 'weyl4d(strang,conjugate,Cpm)', 'weyl4d(strang,conjugate,Ym)', 'weyl4d(sim,conjugate,Cm)', 'weyl4d(sim,conjugate,Cpm)', 'weyl4d(sim,conjugate,Ym)']
+
+Elapsed: 0.49s

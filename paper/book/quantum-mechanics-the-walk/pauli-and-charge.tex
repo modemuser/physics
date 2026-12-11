@@ -1,0 +1,83 @@
+\section{Exchange sign from the second factor, and no conserved charge}\label{pauli-and-charge}
+
+This section asks two things of the walk that every quantum theory of matter must answer. Why do two alike walkers change sign when exchanged, as fermions do? And what is conserved: is there a charge? The answer to the first comes from a factor of the walk that has so far gone unused, and it needs one thing put in. The answer to the second is negative for the massive pair taken alone, and positive once the walkers carry a root of E8 as a label. We then follow what labelled walkers do, and what the hops tell of colour.
+
+\paragraph{Two sets of operators}
+A walker carries four complex numbers, the four forward links read as a quaternion. Two sets of operators act on them. The left multiplications $L_a$ by the quaternion units are the rotations in the walk's hops and carry its spin; the right multiplications $R_a$ satisfy $R_a^2 = -1$ and commute with every $L_b$. So the four components split as
+
+\[\mathbb{C}^4 = (\text{spin one half}) \otimes (\text{a second factor of two}),\]
+
+the $L_a$ acting on the first factor and the $R_a$ on the second \mk{CRY-785}.
+
+The second factor is not new: carried across to the walk's mirror, the same step with right multiplications, it is that hand's spin, $M L_a M^{\mathsf T} = -R_a$ for the map $M$ between the two hands. One hand's second factor is the other hand's spin.
+
+\paragraph{The exchange sign}
+For two walkers, the swap of the two spins and the swap of the two second factors are
+
+\[k_S = \tfrac12\Big(1 - \sum_a L_a \otimes L_a\Big), \qquad k_F = \tfrac12\Big(1 - \sum_a R_a \otimes R_a\Big),\]
+
+Dirac's identity $\mathrm{swap} = \tfrac12(1 + \vec\sigma\cdot\vec\sigma)$ read off the quaternion units, and the exchange of the two walkers is their product, $\mathrm{swap} = k_S\,k_F$. The exchange about axis $a$ is $E_a = \mathrm{swap}\circ(L_a \otimes L_a)$: a rotation of the pair by $\pi$ about that axis and a swap of the two places. If a nonzero state $\psi$ has $k_F\psi = f\psi$ and the same sign $s$ under all three exchanges, then
+
+\[s = -f, \qquad (L_a \otimes L_a)\,\psi = \psi \ \text{ for each } a, \qquad \mathrm{swap}\,\psi = s\,\psi :\]
+
+the spins form the singlet, and the exchange sign is minus the swap sign of the second factor \mk{CRY-785}. This is a theorem.
+
+Now let both walkers carry the same value of the second factor, $(R_z \otimes R_z)\,\psi = -\psi$, both in the $+i$ line of $R_z$ or both in the $-i$ line. Then the second factor is symmetric, $f = +1$, and
+
+\[s = -1, \qquad \mathrm{swap}\,\psi = -\psi :\]
+
+the pair is the spin singlet and changes sign under exchange, as fermions do \mk{CRY-785}. That both carry the same value is assumed; why two alike walkers must agree in the second factor is not reached. Nor are the spin triplets, states with different signs about the three axes, or more than two walkers.
+
+The walk's hops see nothing of the second factor: every hop, the forward and backward blocks, the exchange of forward and backward links and one step on the spin-one-half states commute with it. The coin $S_8$ does not, so over many steps the second factor is seen through the coin; what that does to a pair is not computed.
+
+\paragraph{Two on one event of two}
+Send two particles, one into each input of an event of two, with internal states of overlap $|\langle u|v\rangle|^2 = c^2$. Bosons leave together and fermions apart:
+
+\[P(1,1) = \tfrac12\big(1 - c^2\big) \ \text{for bosons}, \qquad P(1,1) = \tfrac12\big(1 + c^2\big) \ \text{for fermions}, \qquad P(1,1) = \tfrac12 \ \text{for particles told apart}\]
+
+(computed exactly \mk{CRY-2043}). Carry the exchange rule above to two places, with $X_a = \mathrm{swap}\,(L_a \otimes L_a)$ on a line of four numbers. The states with one particle a line and one sign $s$ under all three exchanges have dimension 4 for each $s$, and all have their spins in the singlet: the rule pins only the spin part. With the same second factor, $s = -1$ gives $P(1,1) = 0$ (fermions in the singlet leave together) and $s = +1$ gives $P(1,1) = 1$. The measured case, two electrons with the same spin and the same second factor, is not a state of the rule; with Pauli's sign carried to every state it gives $P(1,1) = 1$, the antibunching that is measured (computed exactly \mk{CRY-2043}). For spin one, half turns squaring to $+1$, only $s = +1$ is forced internally \mk{CRY-2043}. So the statistics of two alike walkers needs one more thing put in: the exchange sign of their internal states carried to the whole state, the line included. What might force it, exchange as a full turn of one frame against the other, is named and not done \mk{CRY-772, CRY-2043}. The same test decides what light is when it crosses an event (the section "A band of light" \mk{CRY-2044}).
+
+\paragraph{No charge on the massive pair}
+With the two hands coupled at mass angle $m$, the pair's step is
+
+\[W_m(\vec k) = (\cos m - \sin m\,K)\,U(\vec k),\]
+
+with $U = \mathrm{diag}(V_L, V_R)$ the two hands side by side and $K$ the operator that joins them in the section on the quantum equations. Ask which momentum-independent linear operators $Q$ commute with it, the candidates for a conserved charge. If $\sin 2m \neq 0$, a matrix that commutes with $W_m(\vec k)$ at three chosen momenta is a multiple of the identity: no linear charge independent of momentum is kept \mk{CRY-812}. Without mass, $\sin m = 0$, exactly the matrices
+
+\[Q = a\,1 + b\,Z, \qquad Z = \mathrm{diag}(1, -1),\]
+
+commute at every momentum: the hand is kept, and nothing else. Both are theorems.
+
+At the other special mass, $\cos m = 0$, the step squares to $-1$ at every momentum: a flat band, with group speed nought. There the commuting matrices form an algebra of dimension exactly eight, two copies of the quaternions, one built from $1, R_x, R_y, R_z$ on the forward links and one on the backward links; its rotation generators, the skew elements of square $-1$, make up
+
+\[SU(2) \times SU(2),\]
+
+not a single $U(1)$ \mk{CRY-819}. That eight is the whole is computed exactly over the rationals; that eight at least commute is a theorem \mk{CRY-812}. The kept generators act on the second factor again. Away from $\cos m = 0$ they are lost at first order. Among linear charges independent of momentum, a conserved rotation generator exists only where nothing moves.
+
+\paragraph{Two labelled walkers}
+Give each walker a root $\alpha$ of E8 as a label, and join the left and right members through a neutral colourless root $h$ of Higgs shape, as a constant background in the Lie bracket. The state space is the amplitude on a place, on sixteen wires and on 248 labels, 3968 numbers a place. For the left member of the electron on the eight left wires and minus the mass partner of another generation on the eight right wires, a 16-dimensional subspace of this step is invariant with no leakage and equals the walk of the earlier section coupled at a mass angle, to $6\times10^{-17}$ in three dimensions \mk{CRY-959}. This is computed in digits. On it electric charge, colour and $B - L$ are conserved exactly; weak isospin and hypercharge are not, $[\text{step}, T_3] \ne 0$ \mk{CRY-959}. A background on three pairs of roots leaks 22 per cent of the amplitude between the copies \mk{CRY-959}.
+
+Let labels combine by E8's bracket where two walkers meet, with the signs of a consistent set of structure constants (all 823,680 Jacobi identities hold) \mk{CRY-962}. Computed in digits:
+
+\begin{itemize}
+\item An electron and a positron give two photons at fourth order in the coupling and never one. The photon's Cartan direction commutes with every neutral root of Higgs shape, so that wire is massless, and a single photon is suppressed \mk{CRY-964}.
+\item Above twice the mass of a second copy's electron a pair of that copy appears; below it, a pair does not. The mass is typed in \mk{CRY-964}.
+\item Exchange of a $W$ root changes $e_L$ to $\nu_L$ and leaves right-handed members unchanged: $2.7\times10^{-3}$ against $1.7\times10^{-9}$ for the right-handed controls \mk{CRY-965}.
+\item An electron meeting the positron of another copy makes the root with every label nought, which decays to an electron and an antimuon or to neutrino pairs \mk{CRY-965}.
+\end{itemize}
+For two like charges, no repulsion came out of the rules as they stand. With a contact rule the sign of the force is the sign given to the coupling. With a travelling mode of the photon's Cartan direction and of positive norm, the leading term cancels between the two directions of exchange, by more than a factor 89, and a blocking effect of fourth order is left \mk{CRY-963}.
+
+With a mode of negative norm on the exchanged wire, coupled to electric charge, like charges repel and unlike charges attract, with no sign of the force typed in, and the effect is proportional to the product of the charges: for $e^-e^-$ and $e^-e^+$ the energies are $+0.0020$ to $+0.0002$ and $-0.0020$ to $-0.0002$ over the couplings tried, and $e^-\nu$ shows none; unitarity holds in the indefinite form to $4\times10^{-14}$ \mk{CRY-994}. In three dimensions, two packets at impact parameters of 3, 5 and 7 hops deflect outward for like charges and inward for unlike, by equal and opposite amounts to within $0.3$ per cent of the effect \mk{CRY-1013}; this deflection is the static potential integrated out, not the dynamical three-body walk. The coupling of this mode to charge is assumed, and so is the cut-off in particle number; the three-particle state in three dimensions was out of reach in memory \mk{CRY-963}.
+
+A candidate for the mode inside the structure is the antisymmetric combination \[A_1 = \tfrac{1}{\sqrt2}\big(H_Q\,t - H_Q\,t^{-1}\big)\] of the first raising and lowering modes of the photon's Cartan element $H_Q$ in the affine algebra. It has norm $-4/3$ under the split form $(x\,t^m \,|\, y\,t^n) = \langle x, y\rangle\,\delta_{m+n,0}$, but $+4/3$ under the compact involution, so its negative norm is a choice of real form. The symmetric combination cancels it exactly at equal frequency, and the force survives only when the two are detuned (computed) \mk{CRY-1011}. The time-like direction of the lattice is not this mode: the vector $w = n_1 + n_2 + n_3 + n_4$ with $\langle w, w\rangle = -12$ pairs to nought with all 240 roots of E8, so a coupling through it shifts $e^-e^-$, $e^-e^+$ and $e^-\nu$ alike, by nothing \mk{CRY-994, CRY-1011}. Between vectors that have link parts, with time components $T = \langle v, w\rangle$, the same coupling gives a force proportional to $T_1 T_2$: repulsive for like signs with the lattice's sign of norm, attractive for unlike, and about twice as strong for $(2n_1, n_1)$ as for $(n_1, n_1)$ \mk{CRY-1011}. This is computed in digits on a lattice of 16 places and on a Fock walk of 6.
+
+The bracket also gives mass matrices across the four generations. For each kind of particle the matrix is skew in a fixed gauge, so its singular values come in equal pairs $(\sigma_1, \sigma_1, \sigma_2, \sigma_2)$, and on three generations $(0, \sigma, \sigma)$; the photon and the eight gluons stay exactly massless \mk{CRY-960}. With the roots of E12 that join a member to its mass partner in the same generation, the matrices gain a part diagonal in the generations; a uniform diagonal keeps the pairs, and a diagonal that follows the readings of the day's vector, $(-4, -2, 0, 2)$, splits all four. On three generations a Hermitian circulant then forces the phase of the lepton triangle to be $\pm\pi/2$, and with a heavy fourth generation it is $\operatorname{atan2}(b, c^2/d_4)$, so the phase $2/9$ of the chapter on the lepton masses needs $d_4 b/c^2 = \tan(2/9)$, which is not fixed \mk{CRY-995}. Computed in digits.
+
+\paragraph{Colour on the turn's hops}
+A walker with label $\alpha$ in the tick's own frame hops at the speed that its gain sequence gives (the section on what the turn gives the walk). In that frame $f = \langle\alpha, b\rangle$ is congruent to colour's triality modulo $3$ on all $240$ roots \mk{CRY-1051}. So a coloured label is told by its speed: singlets move at nought, $0.1$ or $0.2$ of light and triplets at $0.033$ to $0.167$, two disjoint sets; at rest, to first order, only the six gluons and the twenty singlets $\nu^c$ stand, and the $W$ pair has one branch at light's speed. Rest is not a property of colour. In the earlier labels triality is not related to $f \bmod 3$ and the old gluons move.
+
+Gains are linear in the label, so a set of labels that hops as one moves as the summed label would: $f$, $A$ and $B$ add. This is a definition of how a set hops, not derived. Three quark doublets, one of each colour, have $f = 3$ always, and in $360$ of the $1000$ triples the sum is a root and its whole gain sequence is that of the conjugate lepton doublet's ring: a colour-neutral triple of quark doublets hops exactly as a lepton doublet's ring. Over all $19\,683$ triples of triplets $f$ is nought modulo $3$; a triplet with an antitriplet sums to nought, and stands, in $81$ of $6561$ pairs; and when the sum is not a root one branch can reach $1.5$ of light ($432$ of $19\,683$ triples). The tick permutes the three colour objects, $y_i(W\alpha) = y_{i-1}(\alpha)$ on all $240$ roots: a coloured label's colour steps by one every tick, ten visits to each in a day, singlets keep theirs, and a ring is coloured exactly when $3$ divides its length (exact; the shift of the spectrum by a third of a turn is invariant exactly then, in digits). Taking a label to its opposite together with $q$ to $-q$ is an identity on the day's operators on all walks tried, and on four forward links the spectrum is not even in $q$ for $16$ of $23$ rings (by up to $2.8$ a day, in digits to $10^{-14}$), so the hand breaks the two separately there; on eight links and on the combined step the spectrum is exactly even on every ring \mk{CRY-1051}.
+
+All of this is kinematics only: no force, no binding, no mass. The reading that a baryon-like triple moves as a lepton is a statement about gain sequences. Not examined: eigenvectors, so whether one hand of the combined step breaks parity; any force.
+
+Put in throughout this section: the sizes of the masses, the background on the neutral roots, the vertex and the cut-off in particle number, and the coupling of the negative-norm mode to electric charge. Put in for two alike walkers at one event: their exchange sign carried to the whole state, the line included \mk{CRY-2043}. We read $\nu$ as the mass, the tick count as the observer's time and the lattice's own time as proper time \mk{CRY-780}. Not shown, and open: why identical walkers share the value of the second factor; that the negative-norm mode exists in the structure (in the compact real form its norm is positive \mk{CRY-1011}); where the sign of the force comes from other than that coupling; radiation; charges that depend on momentum, antilinear symmetries, and operators on more than one pair.

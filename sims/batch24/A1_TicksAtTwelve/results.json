@@ -1,0 +1,864 @@
+{
+  "lean_files_with_hits": [
+    {
+      "file": "Physics/SpaceTime/FourTicksOnTheRoots.lean",
+      "hit_count": 5,
+      "samples": [
+        {
+          "line": 7,
+          "text": "# Four ticks on the roots in E12 (`A1 FourTicksOnTheRoots`)"
+        },
+        {
+          "line": 10,
+          "text": "`T_j = s_(beta_j) s_8 s_7 s_6 s_1 s_5 s_3 s_2 s_4` (rightmost applied first, matching"
+        },
+        {
+          "line": 43,
+          "text": "namespace Physics.Attach.Batch11.FourTicksOnTheRoots"
+        },
+        {
+          "line": 114,
+          "text": "/-- The `j`-th per-link tick `T_{j+1} = s_(beta_j) s_8 s_7 s_6 s_1 s_5 s_3 s_2 s_4`. -/"
+        },
+        {
+          "line": 246,
+          "text": "end Physics.Attach.Batch11.FourTicksOnTheRoots"
+        }
+      ]
+    },
+    {
+      "file": "Physics/SpaceTime/LinksSymmetryPermutesTicks.lean",
+      "hit_count": 5,
+      "samples": [
+        {
+          "line": 7,
+          "text": "# Symmetry of the links permutes the four ticks (`A3 LinksSymmetryPermutesTicks`)"
+        },
+        {
+          "line": 12,
+          "text": "identity `(K T_1)^4 = T_4 T_3 T_2 T_1` (`T_1` applied first, matching `CRY-1022` / `run 1842`)."
+        },
+        {
+          "line": 16,
+          "text": "(`j = 0..3`, representing `T_1..T_4`) copied standalone from `FourTicksOnTheRoots`."
+        },
+        {
+          "line": 37,
+          "text": "namespace Physics.Attach.Batch11.LinksSymmetryPermutesTicks"
+        },
+        {
+          "line": 261,
+          "text": "end Physics.Attach.Batch11.LinksSymmetryPermutesTicks"
+        }
+      ]
+    },
+    {
+      "file": "Physics/SpaceTime/NoTickTreatsLinksAlike.lean",
+      "hit_count": 5,
+      "samples": [
+        {
+          "line": 7,
+          "text": "# No tick with a gain treats the four links alike (`A5 NoTickTreatsLinksAlike`)"
+        },
+        {
+          "line": 39,
+          "text": "entering the E8 block). Note that the actual `T_j` of `FourTicksOnTheRoots` have this form on"
+        },
+        {
+          "line": 40,
+          "text": "the `240` E8 roots, while their `L`-block alone is not an isometry of `L` (`T_j n_k = n_k + n_j + theta`,"
+        },
+        {
+          "line": 45,
+          "text": "namespace Physics.Attach.Batch11.NoTickTreatsLinksAlike"
+        },
+        {
+          "line": 324,
+          "text": "end Physics.Attach.Batch11.NoTickTreatsLinksAlike"
+        }
+      ]
+    },
+    {
+      "file": "Physics/SpaceTime/TheCoins.lean",
+      "hit_count": 1,
+      "samples": [
+        {
+          "line": 32,
+          "text": "* Embedding of `G4` and `G8` inside `E12` and `E16` (see `FourTicksOnTheRoots` and `E8k_UnimodularBasis`)."
+        }
+      ]
+    },
+    {
+      "file": "Physics/SpaceTime/TheDayIsAShear.lean",
+      "hit_count": 8,
+      "samples": [
+        {
+          "line": 7,
+          "text": "# A day of each tick is a shear along its link (`A2 TheDayIsAShear`)"
+        },
+        {
+          "line": 9,
+          "text": "File of `Physics/Attach/Batch11/`. Formalises the 30-tick day `T_j^30 = E(n_j, -b_pos)` as an"
+        },
+        {
+          "line": 18,
+          "text": "`\u27e8v, v\u27e9 = 30`), `T_j^30 = E(n_j, -bPos) = E(n_j, b)` (`vDay = embedE8 b`)."
+        },
+        {
+          "line": 19,
+          "text": "* This yields `T_j^30 \u03b1 = \u03b1 - f(\u03b1) n_j` on E8 roots, `T_j^30 n_j = n_j`, and"
+        },
+        {
+          "line": 20,
+          "text": "`T_j^30 n_k = n_k + bPos + 15 n_j` for `k \u2260 j`, matching `CRY-1022` / `sims/run1842/run.py`."
+        },
+        {
+          "line": 24,
+          "text": "* Split-basis `E12 = E8 + L` and outward ticks `T_j` (same definitions as `FourTicksOnTheRoots`,"
+        },
+        {
+          "line": 42,
+          "text": "namespace Physics.Attach.Batch11.TheDayIsAShear"
+        },
+        {
+          "line": 199,
+          "text": "end Physics.Attach.Batch11.TheDayIsAShear"
+        }
+      ]
+    },
+    {
+      "file": "Physics/SpaceTime/ShearsAboutALink.lean",
+      "hit_count": 1,
+      "samples": [
+        {
+          "line": 16,
+          "text": "3. `12 \u00d7 12` matrix instance on `E12 = E8 + L` (`TheDayIsAShear.eichler12`): composition"
+        }
+      ]
+    },
+    {
+      "file": "Physics/World/StretchIsNull.lean",
+      "hit_count": 2,
+      "samples": [
+        {
+          "line": 193,
+          "text": "theorem link_part_geometric_12 (v : Fin 12 \u2192 \u211d) (\u03c1 : \u211d)"
+        },
+        {
+          "line": 621,
+          "text": "#print axioms Physics.Attach.Batch17.TheStretchIsNull.link_part_geometric_12"
+        }
+      ]
+    },
+    {
+      "file": "Physics/Stack/TicksShear.lean",
+      "hit_count": 19,
+      "samples": [
+        {
+          "line": 8,
+          "text": "# The tick's shear (`A6 TheTicksShear`)"
+        },
+        {
+          "line": 11,
+          "text": "(`Batch11/TheDayIsAShear`): both the day of link `j`, `T_j^30 = E(n_j, -bPos)`, and the"
+        },
+        {
+          "line": 12,
+          "text": "single tick `T_j = E(n_j, -theta) * diag(W, I_4)` satisfy `E = 1 + X + X^2 / 2` with"
+        },
+        {
+          "line": 20,
+          "text": "(copied from `Batch11/TheDayIsAShear.lean`)."
+        },
+        {
+          "line": 41,
+          "text": "namespace Physics.Attach.Batch17.TheTicksShear"
+        },
+        {
+          "line": 275,
+          "text": "end Physics.Attach.Batch17.TheTicksShear"
+        },
+        {
+          "line": 277,
+          "text": "#print axioms Physics.Attach.Batch17.TheTicksShear.T_pow_30_eq_eichler"
+        },
+        {
+          "line": 278,
+          "text": "#print axioms Physics.Attach.Batch17.TheTicksShear.T_eq_Etick_mul_W12"
+        }
+      ]
+    },
+    {
+      "file": "Physics/Gravity/TheUniversalSecondOrder.lean",
+      "hit_count": 1,
+      "samples": [
+        {
+          "line": 10,
+          "text": "Formalizes the algebraic core of Batch 17 B1 (`TheTicksShear` / `TheMarkLivesOnTheStack`) and"
+        }
+      ]
+    },
+    {
+      "file": "Physics/Stack/HundredAndTwenty.lean",
+      "hit_count": 1,
+      "samples": [
+        {
+          "line": 85,
+          "text": "theorem sjt_orbit_dayVec_120_distinct :"
+        }
+      ]
+    },
+    {
+      "file": "Physics/Billiard/E10E15CyclotomicSubspaces.lean",
+      "hit_count": 2,
+      "samples": [
+        {
+          "line": 418,
+          "text": "theorem levelNQ_castQVec_12 (v : Fin 12 \u2192 \u2124) :"
+        },
+        {
+          "line": 421,
+          "text": "theorem frameNQ_castQVec_12 (v : Fin 12 \u2192 \u2124) :"
+        }
+      ]
+    },
+    {
+      "file": "Physics/SpaceTime/TickOnTheLinks.lean",
+      "hit_count": 3,
+      "samples": [
+        {
+          "line": 10,
+          "text": "# The tick on the links (`A6 TickOnTheLinks`)"
+        },
+        {
+          "line": 33,
+          "text": "namespace Physics.Attach.Batch8.TickOnTheLinks"
+        },
+        {
+          "line": 103,
+          "text": "end Physics.Attach.Batch8.TickOnTheLinks"
+        }
+      ]
+    },
+    {
+      "file": "Physics/Billiard/AtlasE8ToE12FormsAndThetaQCDNoGo.lean",
+      "hit_count": 2,
+      "samples": [
+        {
+          "line": 4453,
+          "text": "/-- Scaled dual fundamental weights `3 * w_11`, `3 * w_12` for `C_12`. -/"
+        },
+        {
+          "line": 4552,
+          "text": "/-- **CRY-276 (Twelve nodes: `det(C_12) = -3`, `qA 2 k \u2260 4` exclusion, `((0,1,3), 2)` step-1 fail,"
+        }
+      ]
+    },
+    {
+      "file": "Physics/Particles/FourthIsThree.lean",
+      "hit_count": 2,
+      "samples": [
+        {
+          "line": 336,
+          "text": "theorem sa_ABC_12 : cntA B C (A.getD 12 0) = 60 := by decide +kernel"
+        },
+        {
+          "line": 588,
+          "text": "\u00b7 exact sa_ABC_12"
+        }
+      ]
+    },
+    {
+      "file": "Reached/MaxwellsDemonAndTolman.lean",
+      "hit_count": 12,
+      "samples": [
+        {
+          "line": 42,
+          "text": "- Proves all 4 independent clean-crystal derivations of Tolman's law `T_1 * N_1 = T_2 * N_2`"
+        },
+        {
+          "line": 45,
+          "text": "Stefan-Boltzmann `(\u03c0^2/15) T^4` energy flux balance `u_rad(T_1) N_1^4 = u_rad(T_2) N_2^4`,"
+        },
+        {
+          "line": 48,
+          "text": "iff `T_1 N_1 = T_2 N_2`, and spontaneous heat flow from higher `T N` to lower `T N`);"
+        },
+        {
+          "line": 1449,
+          "text": "All four independent clean-crystal derivations of Tolman's law `T_1 * N_1 = T_2 * N_2`"
+        },
+        {
+          "line": 1452,
+          "text": "`nBose (1/T_1) \u03c9_1 = nBose (1/T_2) ((N_1/N_2) \u03c9_1)` iff `T_1 N_1 = T_2 N_2`; `uPlanck / \u03c9^3`"
+        },
+        {
+          "line": 1453,
+          "text": "invariance iff `T_1 N_1 = T_2 N_2`; `u_rad(T_1) N_1^4 = u_rad(T_2) N_2^4` iff `T_1 N_1 = T_2 N_2`;"
+        },
+        {
+          "line": 1454,
+          "text": "`T_1^2 (e1AlphaShare N_1 / e1OmegaShare N_1) = T_2^2 (e1AlphaShare N_2 / e1OmegaShare N_2)` iff"
+        },
+        {
+          "line": 1455,
+          "text": "`T_1 N_1 = T_2 N_2`; and Schwarzschild deep-well heating `T_loc(r_2) < T_loc(r_1)` (`r_1 < r_2`)."
+        }
+      ]
+    },
+    {
+      "file": "Reached/PutInReductionsPart3DerivativesIntegralsAndAlgebra.lean",
+      "hit_count": 2,
+      "samples": [
+        {
+          "line": 3624,
+          "text": "have hc_123 : HiggsAndPhoton.e8Coeff"
+        },
+        {
+          "line": 3645,
+          "text": "rw [hc_add, hc_add, hc_123, hc_231, hc_312, hc_zero]"
+        }
+      ]
+    }
+  ],
+  "spine_and_paper_hits": [
+    {
+      "file": "spine/eight-links.md",
+      "hit_count": 1,
+      "samples": [
+        {
+          "line": 9,
+          "text": "At E16, $E_{16} = E_8 \\oplus L_8$ with eight null links of determinant $-7$ and signature $(7,1)$. The splitting is a unimodular isomorphism, Lean: an explicit $B \\in GL(16, \\mathb"
+        }
+      ]
+    },
+    {
+      "file": "spine/hub-is-the-charge.md",
+      "hit_count": 1,
+      "samples": [
+        {
+          "line": 19,
+          "text": "the three bits sum to $-3Q$ and their colour-blind average is $-Q$ (Lean) [CRY-1178]. By computation on all $240$ roots, with $Q = T_3 + Y$ in both readings and the colour charges "
+        }
+      ]
+    },
+    {
+      "file": "spine/interactions.md",
+      "hit_count": 1,
+      "samples": [
+        {
+          "line": 41,
+          "text": "Three things are put in, and the lead stands or falls with them: the strength $g_c$; the reading that a mode's norm is the sign of the links' form (the previous record calls the ne"
+        }
+      ]
+    },
+    {
+      "file": "spine/pauli-and-charge.md",
+      "hit_count": 1,
+      "samples": [
+        {
+          "line": 63,
+          "text": "of the first raising and lowering modes of the photon's Cartan element $H_Q$ in the affine algebra. It has norm $-4/3$ under the split form $(x\\,t^m \\,|\\, y\\,t^n) = \\langle x, y\\ra"
+        }
+      ]
+    },
+    {
+      "file": "spine/row-of-seven.md",
+      "hit_count": 1,
+      "samples": [
+        {
+          "line": 29,
+          "text": "Each copy splits as $\\tau_j = \\tfrac12 u + t_j$ with $u$ a unit vector common to the four, and each link as $n_j = \\tfrac14 w + s_j$ with $\\langle w, w\\rangle = -12$. The parts of "
+        }
+      ]
+    },
+    {
+      "file": "spine/stretch-above-the-stack.md",
+      "hit_count": 1,
+      "samples": [
+        {
+          "line": 30,
+          "text": "Two further limits. A turn of all the reflections is not a tick: at E12 it contains one tick and the link cycle, it is not the walk's step, and whether the tick at E12 is nine refl"
+        }
+      ]
+    },
+    {
+      "file": "spine/turn-above-e8.md",
+      "hit_count": 8,
+      "samples": [
+        {
+          "line": 16,
+          "text": "$$T_j\\,\\alpha = W\\alpha + g(\\alpha)\\,n_j, \\qquad g(\\alpha) = \\langle W\\alpha, \\theta\\rangle,$$"
+        },
+        {
+          "line": 20,
+          "text": "## A day is a shear"
+        },
+        {
+          "line": 24,
+          "text": "$$T_j^{30} = E(n_j, -b), \\qquad \\alpha \\mapsto \\alpha + f(\\alpha)\\,n_j, \\qquad n_k \\mapsto n_k + b + 15\\,n_j \\quad (k \\ne j),$$"
+        },
+        {
+          "line": 30,
+          "text": "For every permutation $\\sigma$ of the four links, $\\sigma T_j\\sigma^{-1} = T_{\\sigma(j)}$ (all $24$ permutations conjugate the four turns by matrices that fix E8: Lean for the outw"
+        },
+        {
+          "line": 32,
+          "text": "$$(K T_1)^4 = T_4 T_3 T_2 T_1$$"
+        },
+        {
+          "line": 40,
+          "text": "An isometry of $E_8 \\oplus L$ with label part $W$ has its gain along one null direction of $L$, so it is $E(n, v)(W + M)$ with $n$ a primitive null vector. If it commutes with the "
+        },
+        {
+          "line": 42,
+          "text": "A turn does not keep E8 either. $T_1^k(E_8)$ and $T_1^k(L)$ for $k = 1, 2, 3$ are three of the $35$ decompositions of the row of seven, $T_2$ gives another, and after a day the ima"
+        },
+        {
+          "line": 68,
+          "text": "Not shown: the full group of the four beyond the even permutations; which interleaving of the four a walker sees (the twelve-turn's cycle is one); how $T_i T_j^{-1}$ and the $S_5$ "
+        }
+      ]
+    },
+    {
+      "file": "paper/spine.tex",
+      "hit_count": 21,
+      "samples": [
+        {
+          "line": 1191,
+          "text": "Let $Q_6 = 3\\alpha_2 + Y_{v6}$ be the charge axis of the old labels, so that $6Q = 3(2T_3) + 6Y$; the identity $\\langle r, Q_6\\rangle = 3\\langle r, \\alpha_2\\rangle + \\langle r, Y_{"
+        },
+        {
+          "line": 1853,
+          "text": "Each copy splits as $\\tau_j = \\tfrac12 u + t_j$ with $u$ a unit vector common to the four, and each link as $n_j = \\tfrac14 w + s_j$ with $\\langle w, w\\rangle = -12$. The parts of "
+        },
+        {
+          "line": 1926,
+          "text": "\\item \\lev{Lean} The turn c fixes n\\_1, shifts n\\_2, n\\_3, n\\_4 by tau\\_3 - tau\\_4 + n\\_1, and c, c\\textasciicircum{}2, c\\textasciicircum{}3 carry the links onto decompositions \\{3"
+        },
+        {
+          "line": 1994,
+          "text": "\\[T_j\\,\\alpha = W\\alpha + g(\\alpha)\\,n_j, \\qquad g(\\alpha) = \\langle W\\alpha, \\theta\\rangle,\\]"
+        },
+        {
+          "line": 1998,
+          "text": "\\paragraph{A day is a shear}"
+        },
+        {
+          "line": 2001,
+          "text": "\\[T_j^{30} = E(n_j, -b), \\qquad \\alpha \\mapsto \\alpha + f(\\alpha)\\,n_j, \\qquad n_k \\mapsto n_k + b + 15\\,n_j \\quad (k \\ne j),\\]"
+        },
+        {
+          "line": 2006,
+          "text": "For every permutation $\\sigma$ of the four links, $\\sigma T_j\\sigma^{-1} = T_{\\sigma(j)}$ (all $24$ permutations conjugate the four turns by matrices that fix E8: Lean for the outw"
+        },
+        {
+          "line": 2008,
+          "text": "\\[(K T_1)^4 = T_4 T_3 T_2 T_1\\]"
+        }
+      ]
+    }
+  ],
+  "registry_hits": [
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 249,
+      "id": "CRY-276",
+      "rung": "E12: twelve nodes and first pairs",
+      "status": "proven",
+      "title": "Twelve nodes (6/12, classes of three) and why E11 excluded the first body kind: the twelfth mirror makes a genuine same-y pair on light and m=3 bodies, while m="
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 525,
+      "id": "CRY-552",
+      "rung": "E9: the stack",
+      "status": "computed",
+      "title": "Complex time made exact: the day is an Eichler transformation, T_9^30 x = x - (x.b) delta with delta = -n_1, and no periodic tick above E9"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 529,
+      "id": "CRY-556",
+      "rung": "Coxeter element above E8",
+      "status": "computed",
+      "title": "Smooth above E9, in exactly what sense: irrational turns and dense null directions, with the error terms; velocities fill a tetrahedron, not a ball"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 657,
+      "id": "CRY-684",
+      "rung": "E18 to E38: the pocket ladder",
+      "status": "computed",
+      "title": "The islands E38_Phi30 and E61: the E38 pocket is {(a, c(a)) : a in E8} with c_k(a) = <a, T^k theta>, every E8 vector once with the record of what the top root r"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 824,
+      "id": "CRY-851",
+      "rung": "A row of seven",
+      "status": "computed",
+      "title": "The four copies are four orthonormal vectors tau_j whose common part is a unit vector u and whose differences are a regular tetrahedron, the same tetrahedron as"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 826,
+      "id": "CRY-853",
+      "rung": "A row of seven",
+      "status": "proven",
+      "title": "In Lean: the four copies are four orthonormal vectors whose sums in pairs are the twelve neutral Higgs-shaped roots; their parts apart from a common unit vector"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 945,
+      "id": "CRY-972",
+      "rung": "Two walks",
+      "status": "computed",
+      "title": "The turn of all twelve reflections at E12 (run 1821): it is the tick followed by a cycle of the four links; it carries a link through n_1, n_4, n_3 + n_4, n_2 +"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 960,
+      "id": "CRY-987",
+      "rung": "A row of seven",
+      "status": "proven",
+      "title": "In Lean: the tick on the links. It fixes the first link, shifts the other three by tau_3 - tau_4 + n_1, and in one, two and three ticks carries the link set {4,"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 983,
+      "id": "CRY-1010",
+      "rung": "Three clocks",
+      "status": "computed",
+      "title": "The tick acts on the lattice's shifts: exact lifts of c and of the twelve-turn to C[E8 + L] (10,000 of 10,000 random cocycle checks), link 1 fixed and links 2, "
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 985,
+      "id": "CRY-1012",
+      "rung": "Coxeter element above E8",
+      "status": "computed",
+      "title": "The twelve-turn's stretch: lambda = 1.261230961 is the real root of (x^2 + x + 1)(x^10 - x^8 - x^5 - x^2 + 1), lambda^3 = 2.00624 and not 2 (x^3 - 2 leaves the "
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 994,
+      "id": "CRY-1021",
+      "rung": "Two walks",
+      "status": "proven",
+      "title": "In Lean: the shifts along the links come from the lattice and anticommute. The sign eps(x, y) = (-1)^B(x, y) on Z^12 obeys the cocycle identity and eps(x, y) ep"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 995,
+      "id": "CRY-1022",
+      "rung": "The turn above E8",
+      "status": "computed",
+      "title": "The tick in E12: four ticks, one for each link, permuted by the symmetry of the links; a day of each is a shear along its link by the day's vector; no tick with"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 998,
+      "id": "CRY-1025",
+      "rung": "The turn above E8",
+      "status": "computed",
+      "title": "The glue between E8 and the links: the four ticks' closing roots are the tail A4 of E12's diagram, the twelve steps of space plus eight roots carrying theta; be"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1000,
+      "id": "CRY-1027",
+      "rung": "The turn above E8",
+      "status": "computed",
+      "title": "The time-like vector beside the tail: u_k = (k-1) theta + 2 N_k of norm -2(k^2 - 1), the stack's null direction grown to k links; its -30 at four links matches "
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1002,
+      "id": "CRY-1029",
+      "rung": "Eight links",
+      "status": "computed",
+      "title": "The tick in the 7+1 space: E16 is E8 and eight null links with eight ticks; the walk's coin is exactly minus the reflection in its time direction; the paper's w"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1015,
+      "id": "CRY-1042",
+      "rung": "Three clocks",
+      "status": "computed",
+      "title": "The affine lift with centre and derivation (batch 10, run C2): over the loop algebra T^30 of the lifted tick is E_alpha t^n -> (-1)^f E_alpha t^(n+f), H_i t^n -"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1030,
+      "id": "CRY-1057",
+      "rung": "The turn above E8",
+      "status": "proven",
+      "title": "In Lean: the four ticks of E12, T_j = s_(beta_j) s8 s7 s6 s1 s5 s3 s2 s4 with beta_j = -n_j - theta, are isometries of E8 + L_4 and act on all 240 roots as T_j "
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1031,
+      "id": "CRY-1058",
+      "rung": "The turn above E8",
+      "status": "proven",
+      "title": "In Lean: the day of each link's tick is a shear, T_j^30 = E(n_j, v) with v = b (= -b_pos of run 1842): alpha -> alpha - f(alpha) n_j on all 240 roots, n_j fixed"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1032,
+      "id": "CRY-1059",
+      "rung": "The turn above E8",
+      "status": "proven",
+      "title": "In Lean: the symmetry of the four links, S_4 generated by s_10, s_11, s_12, fixes E8 pointwise and permutes the four ticks, M T_j M^-1 = T_sigma(j) for all 24 p"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1033,
+      "id": "CRY-1060",
+      "rung": "The turn above E8",
+      "status": "proven",
+      "title": "In Lean: the closing roots of the four ticks are the tail A4 of E12 (beta_j = alpha_9 + ... + alpha_(8+j), Gram I + J, twenty roots: +-beta_j and the twelve ste"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1034,
+      "id": "CRY-1061",
+      "rung": "The turn above E8",
+      "status": "proven",
+      "title": "In Lean: no tick of the form alpha -> W alpha + g(alpha) x with a gain vector x in the links, fixed by the 4-cycle of the links, preserves the E12 form on the r"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1038,
+      "id": "CRY-1065",
+      "rung": "Two walks",
+      "status": "computed",
+      "title": "The tick-walk with the lattice's own tilt kept (batch 11, run B1): on the real roots of E12 the tilted four-link walk washes the weight out of E8 within half a "
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1042,
+      "id": "CRY-1069",
+      "rung": "The turn above E8",
+      "status": "computed",
+      "title": "The group G of the four ticks (batch 11, run B5): its smallest translation lattice is all of E12, G mod m grows without bound for m = 2..11, the pure link permu"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1061,
+      "id": "CRY-1088",
+      "rung": "Bell",
+      "status": "computed",
+      "title": "The half unit stays external (batch 12, run B3): in the affine Tits group over all 2^8 torus sign classes no lift of W^15 or H^15 acts on the loop variable as t"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1065,
+      "id": "CRY-1092",
+      "rung": "Eight links",
+      "status": "computed",
+      "title": "Eight ticks at E16 with the true closing root (batch 12, run B6): T'_j = S(gamma', e_j) o diag(s_gamma' M, 1), gamma' = +-[1,2,2,3,2,2,1,1] (not lib_batch9's GA"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1075,
+      "id": "CRY-1102",
+      "rung": "Two turns braid",
+      "status": "computed",
+      "title": "The two turns' clocks of the same prime braid: a b a = b a b for the clocks of two, three and five of the tick W and the hub-less turn H, generating S_3, SL(2,3"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1112,
+      "id": "CRY-1139",
+      "rung": "Hub is the charge",
+      "status": "computed",
+      "title": "The tick's bit is minus an integer electric charge: in the old labels g(a) = <a, alpha_4> = -(Q_em - w_3), the Han-Nambu form with one colour singled out; for e"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1133,
+      "id": "CRY-1160",
+      "rung": "Two counts",
+      "status": "computed",
+      "title": "The sharing of the turn's bit against gravity (batch 14, run B7): alpha = 126/240 over all roots, not 1/2; exactly 1/2 only on six rings (52 roots); N = alpha/o"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1167,
+      "id": "CRY-1194",
+      "rung": "Two counts",
+      "status": "computed",
+      "title": "Shares at a place (batch 15, run B10): a uniform 240-root background has (alpha, omega, u, N) = (126/240, 114/240, -0.05, 21/19) at every place; a resting walke"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1175,
+      "id": "CRY-1202",
+      "rung": "Interactions",
+      "status": "computed",
+      "title": "Coulomb's sign and form from the tick's bit: with the four null links read as the modes that a walker's bit excites and each mode's norm taken as the sign of th"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1177,
+      "id": "CRY-1204",
+      "rung": "Interactions",
+      "status": "computed",
+      "title": "Newton and Coulomb from one link space: a source of rank k on the four links gives E = -2 g_k^2 c_a c_b <s_a, s_b>^k K(r), like sources repelling for odd k and "
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1179,
+      "id": "CRY-1206",
+      "rung": "The stretch above the stack",
+      "status": "computed",
+      "title": "Where the full turn's stretch points: the expanding eigenvector is null, half in E8 and half on the links in the form's sense; its link part is the run (1, rho,"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1195,
+      "id": "CRY-1222",
+      "rung": "Arm ring above E8",
+      "status": "computed",
+      "title": "The rules behind 2/9 (batch 16, run B3): at E_n the arm's fifth object minus the highest root has squared length (14 - n)/(n - 3), exactly 2/9 at E12 and 1/10 a"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1212,
+      "id": "CRY-1239",
+      "rung": "The turn above E8",
+      "status": "proven",
+      "title": "In Lean: at E12 the tick is T_j = E_tick(n_j, -theta) W12 and its day T_j^30 = E(n_j, -b), shears with X^3 = 0 and E = 1 + X + X^2/2; on a label the first-order"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1215,
+      "id": "CRY-1242",
+      "rung": "The stretch above the stack",
+      "status": "proven",
+      "title": "In Lean: the turns C_10..C_13 preserve the Cartan form; an eigenvector of an isometry with rho^2 != 1 is null and its link part is a geometric run a_(j+1) = rho"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1221,
+      "id": "CRY-1248",
+      "rung": "Two counts",
+      "status": "computed",
+      "title": "Weighting the bit by its square gives each ring's excess u = 2 mean g^2 - 1 exactly and the rings sum to zero (the plain bit: -12); a rational fit in f^2, Q^2 a"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1223,
+      "id": "CRY-1250",
+      "rung": "Bridges to the walk",
+      "status": "computed",
+      "title": "Fed the tick's own bit stream on the 23 rings, the one-link process gives the clock alpha/omega and light's time 4 omega^3/alpha only if the two slots of an eve"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1224,
+      "id": "CRY-1251",
+      "rung": "The stretch above the stack",
+      "status": "computed",
+      "title": "Of the 24 orders of the link-cycled ticks A_j = K T_j at E12, 4 (the cyclic-backward ones) are parabolic with a Jordan block of size 3, 4 stretch by 1.914450 an"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1228,
+      "id": "CRY-1255",
+      "rung": "Two counts",
+      "status": "computed",
+      "title": "At E12 in one table: closing root of norm 2, det C_12 = -3, hub-less turn of order 18 shifting the nine, ||eps_5 - theta||^2 = 2/9 = 10/27 (E8) - 4/27 (links), "
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1243,
+      "id": "CRY-1270",
+      "rung": "The limit u to 1",
+      "status": "computed",
+      "title": "Near the limit N = s/(4M) - s^3/(96 M^3) + 11 s^5/(15360 M^5), a Rindler boost of rapidity 1/(4M) a tick; the observer's angle alpha omega is 2 pi over 8 pi M t"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1371,
+      "id": "CRY-1398",
+      "rung": "The hinge",
+      "status": "by-hand",
+      "title": "Redshift of light from an early time on the cold-start history is the ratio of rulers psi^2(now)/psi^2(then), not the ratio of clocks, so radiation emitted hot "
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1386,
+      "id": "CRY-1413",
+      "rung": "The turn above E8",
+      "status": "computed",
+      "title": "The lifted E12 turns T_j preserve the indefinite form diag(C8, 1 - J_4) of signature (1, 3), so they are not unitary on l^2 (norms 11.4, 25.6, 71.2 at 1, 30, 60"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1389,
+      "id": "CRY-1416",
+      "rung": "Coxeter element above E8",
+      "status": "computed",
+      "title": "The classification of the turns: E8's W is a rotation (|lambda| = 1, order 30), E9's T_9 a parabolic shear of rank 1, and at E12 T_1 a shear while T_1 T_2, T_1."
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1407,
+      "id": "CRY-1434",
+      "rung": "The frames stack",
+      "status": "computed",
+      "title": "One chi turned four times: a chi and its opposite are one calculation; two such pairs give a plane; quaternion turns of E8 give four perpendicular renderings wi"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1408,
+      "id": "CRY-1435",
+      "rung": "The frames stack",
+      "status": "computed",
+      "title": "The latch turns the chi: the second storey E2 is two perpendicular roots whose Weyl group has four elements, a cycle of four sign flips; rendered by the same to"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1435,
+      "id": "CRY-1462",
+      "rung": "The turn above E8",
+      "status": "computed",
+      "title": "E12's Cartan form has det -3 and signature (11, 1) and its turn T12 has rho = 1.26123; a positive norm exists only on the 10-dimensional complement of the boost"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1438,
+      "id": "CRY-1465",
+      "rung": "The frames stack",
+      "status": "computed",
+      "title": "The latch's frame in plain form: a root's two products with the latch's two roots and the day sum of the part the latch does not move; at storey n a frame is th"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1439,
+      "id": "CRY-1466",
+      "rung": "The frames stack",
+      "status": "computed",
+      "title": "At every storey a frame is n products and one remainder, ending with no remainder at E8; the plain tower and three single flips of E3's nodes give four renderin"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1441,
+      "id": "CRY-1468",
+      "rung": "Three and a fourth",
+      "status": "computed",
+      "title": "The four copies of every kind of matter differ by exactly one in their day sum, in all 256 orders of the nine reflections; the remainder at E3 adds nothing to t"
+    },
+    {
+      "file": "registry/results/crystal.jsonl",
+      "line": 1443,
+      "id": "CRY-1470",
+      "rung": "Three and a fourth",
+      "status": "computed",
+      "title": "The square of the four copies as the maker of a frame: its three reflections are in node 7, node 8 and the highest root (the node E9 adds), so it is the turn of"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run 225 dashboard</title>
+<style>
+  :root { --bg:#fbfaf7; --fg:#1f2328; --mute:#6b7280; --line:#e5e2da; --ok:#1a7f37; --bad:#b42318; --acc:#2f5fb3; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16181d; --fg:#e6e6e6; --mute:#9aa0a6; --line:#2c2f36; --ok:#4ac26b; --bad:#ff7b72; --acc:#7aa2f7; } }
+  body { background:var(--bg); color:var(--fg); font:14px/1.45 -apple-system, system-ui, sans-serif; margin:0; padding:16px; }
+  h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:16px; margin:24px 0 6px; }
+  .mute { color:var(--mute); } table { border-collapse:collapse; font-variant-numeric:tabular-nums; margin:6px 0; }
+  td, th { padding:3px 8px; border-bottom:1px solid var(--line); text-align:right; } th { color:var(--mute); font-weight:500; }
+  .wrap { overflow-x:auto; } .ok { color:var(--ok); } .bad { color:var(--bad); }
+</style>
+</head>
+<body>
+<h1>Run 225: is the merge factorization (F) exact?</h1>
+<div class="mute" id="stamp">waiting for results/live.json …</div>
+<div id="out"></div>
+<script>
+const fmt = (v, d = 5) => (typeof v === 'number' ? (Math.abs(v) < 1e-3 && v !== 0 ? v.toExponential(2) : v.toFixed(d)) : v);
+function table(rows, cols) {
+  if (!rows || !rows.length) return '<p class="mute">no rows yet</p>';
+  cols = cols || Object.keys(rows[0]);
+  return '<div class="wrap"><table><tr>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr>' +
+    rows.map(r => '<tr>' + cols.map(c => `<td>${fmt(r[c])}</td>`).join('') + '</tr>').join('') + '</table></div>';
+}
+async function load() {
+  try {
+    const d = await (await fetch('results/live.json?' + Date.now())).json();
+    document.getElementById('stamp').textContent = 'updated ' + (d.updated || '?');
+    let h = '';
+    for (const [lab, R] of Object.entries(d.runs || {})) {
+      const S = R.stats, rows = S.f.map((x, i) => {
+        const g = (k) => (S[k] && S[k][i]) ? S[k][i] : [x[0], NaN, NaN];
+        return { r: x[0], U: g('U')[1], f: x[1], f_err: x[2], 'f-1 / err': (x[1] - 1) / x[2],
+                 't2 fact': g('fact_t2')[1], 'h2 fact': g('fact_h2')[1], 'th': g('th')[1], 't3 fact': g('t3')[1],
+                 'nb cov/mean': g('nb_cov_rel')[1], 'Cov(P,P+2)': g('covPP2')[1], 'Cov(Z,P+2)': g('covZP2')[1], 'Z err': g('covZP2')[2] };
+      });
+      h += `<h2>${lab}: k = ${R.k}, heat speed ${R.heat_speed} (${R.ms_per_step.toFixed(1)} ms/step, ${R.steps} steps) — global f = ${R.f_global[0].toFixed(6)} ± ${R.f_global[1].toFixed(6)}</h2>` + table(rows);
+    }
+    document.getElementById('out').innerHTML = h;
+  } catch (e) { document.getElementById('stamp').textContent = 'no live.json yet'; }
+}
+load(); setInterval(load, 5000);
+</script>
+</body>
+</html>

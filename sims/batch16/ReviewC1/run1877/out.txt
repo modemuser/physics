@@ -1,0 +1,722 @@
+======================================================================
+PART 1. The table up the tower: E_n = T_(2,3,n-3); H_n hub-less turn; C_n full turn (sequential and bipartite orders)
+plastic number (real root of x^3 - x - 1), 40 digits: 1.324717957244746025960908854478097340734
+E8: sig (8, 0); order H_n 30 (= lcm(2,3,5)); ring 5 = 5 + 0; det Gram 1; closed form holds: sequential True, bipartite True
+     charpoly C_n = Phi30 | Salem-type factors (degree, mult) []; rho_n = 1.0; rho - plastic = -0.324718; fixed space of H_n dim 1 [('norm', 30)], vector [10, 15, 20, 30, 24, 18, 12, 6]
+E9: sig (8, 0); order H_n 6 (= lcm(2,3,6)); ring 6 = 5 + 1; det Gram 0; closed form holds: sequential True, bipartite True
+     charpoly C_n = Phi1^2 Phi2 Phi3 Phi5 | Salem-type factors (degree, mult) []; rho_n = 1.0; rho - plastic = -0.324718; fixed space of H_n dim 1 [('norm', 0)], vector [2, 3, 4, 6, 5, 4, 3, 2, 1]
+E10: sig (9, 1); order H_n 42 (= lcm(2,3,7)); ring 7 = 5 + 2; det Gram -1; closed form holds: sequential True, bipartite True
+     charpoly C_n = - | Salem-type factors (degree, mult) [(10, 1)]; rho_n = 1.17628081825991750654407033847; rho - plastic = -0.148437; fixed space of H_n dim 1 [('norm', -42)], vector [14, 21, 28, 42, 36, 30, 24, 18, 12, 6]
+E11: sig (10, 1); order H_n 24 (= lcm(2,3,8)); ring 8 = 5 + 3; det Gram -2; closed form holds: sequential True, bipartite True
+     charpoly C_n = Phi2 | Salem-type factors (degree, mult) [(10, 1)]; rho_n = 1.23039143440722470279017793898; rho - plastic = -0.0943265; fixed space of H_n dim 1 [('norm', -24)], vector [8, 12, 16, 24, 21, 18, 15, 12, 9, 6, 3]
+E12: sig (11, 1); order H_n 18 (= lcm(2,3,9)); ring 9 = 5 + 4; det Gram -3; closed form holds: sequential True, bipartite True
+     charpoly C_n = Phi3 | Salem-type factors (degree, mult) [(10, 1)]; rho_n = 1.26123096113713885194667150307; rho - plastic = -0.063487; fixed space of H_n dim 1 [('norm', -18)], vector [6, 9, 12, 18, 16, 14, 12, 10, 8, 6, 4, 2]
+E13: sig (12, 1); order H_n 30 (= lcm(2,3,10)); ring 10 = 5 + 5; det Gram -4; closed form holds: sequential True, bipartite True
+     charpoly C_n = Phi2 Phi8 | Salem-type factors (degree, mult) [(8, 1)]; rho_n = 1.28063815626775759670190253271; rho - plastic = -0.0440798; fixed space of H_n dim 1 [('norm', -60)], vector [10, 15, 20, 30, 27, 24, 21, 18, 15, 12, 9, 6, 3]
+E14: sig (13, 1); order H_n 66 (= lcm(2,3,11)); ring 11 = 5 + 6; det Gram -5; closed form holds: sequential True, bipartite True
+     charpoly C_n = Phi5 | Salem-type factors (degree, mult) [(10, 1)]; rho_n = 1.29348595312545410651990988379; rho - plastic = -0.031232; fixed space of H_n dim 1 [('norm', -330)]
+E15: sig (14, 1); order H_n 12 (= lcm(2,3,12)); ring 12 = 5 + 7; det Gram -6; closed form holds: sequential True, bipartite True
+     charpoly C_n = Phi2 Phi3 | Salem-type factors (degree, mult) [(12, 1)]; rho_n = 1.30226880509433446296424086463; rho - plastic = -0.0224492; fixed space of H_n dim 1 [('norm', -12)]
+E16: sig (15, 1); order H_n 78 (= lcm(2,3,13)); ring 13 = 5 + 8; det Gram -7; closed form holds: sequential True, bipartite True
+     charpoly C_n = - | Salem-type factors (degree, mult) [(16, 1)]; rho_n = 1.3084090062132574786389043186; rho - plastic = -0.016309; fixed space of H_n dim 1 [('norm', -546)]
+E17: sig (16, 1); order H_n 42 (= lcm(2,3,14)); ring 14 = 5 + 9; det Gram -8; closed form holds: sequential True, bipartite True
+     charpoly C_n = Phi2 | Salem-type factors (degree, mult) [(16, 1)]; rho_n = 1.31277323952613836021354433461; rho - plastic = -0.0119447; fixed space of H_n dim 1 [('norm', -168)]
+E18: sig (17, 1); order H_n 30 (= lcm(2,3,15)); ring 15 = 5 + 10; det Gram -9; closed form holds: sequential True, bipartite True
+     charpoly C_n = Phi3 Phi12 | Salem-type factors (degree, mult) [(12, 1)]; rho_n = 1.31591443192594722666059677036; rho - plastic = -0.00880353; fixed space of H_n dim 1 [('norm', -90)]
+E19: sig (18, 1); order H_n 48 (= lcm(2,3,16)); ring 16 = 5 + 11; det Gram -10; closed form holds: sequential True, bipartite True
+     charpoly C_n = Phi2 Phi5 | Salem-type factors (degree, mult) [(14, 1)]; rho_n = 1.3181975044316906975361527973; rho - plastic = -0.00652045; fixed space of H_n dim 1 [('norm', -240)]
+E20: sig (19, 1); order H_n 102 (= lcm(2,3,17)); ring 17 = 5 + 12; det Gram -11; closed form holds: sequential True, bipartite True
+     charpoly C_n = - | Salem-type factors (degree, mult) [(20, 1)]; rho_n = 1.31986966188347058216393347939; rho - plastic = -0.0048483; fixed space of H_n dim 1 [('norm', -1122)]
+E21: sig (20, 1); order H_n 18 (= lcm(2,3,18)); ring 18 = 5 + 13; det Gram -12; closed form holds: sequential True, bipartite True
+     charpoly C_n = Phi2 Phi3 Phi8 | Salem-type factors (degree, mult) [(14, 1)]; rho_n = 1.32110184825931608766933697213; rho - plastic = -0.00361611; fixed space of H_n dim 1 [('norm', -36)]
+E22: sig (21, 1); order H_n 114 (= lcm(2,3,19)); ring 19 = 5 + 14; det Gram -13; closed form holds: sequential True, bipartite True
+     charpoly C_n = - | Salem-type factors (degree, mult) [(22, 1)]; rho_n = 1.32201423961763679668484054363; rho - plastic = -0.00270372; fixed space of H_n dim 1 [('norm', -1482)]
+E23: sig (22, 1); order H_n 60 (= lcm(2,3,20)); ring 20 = 5 + 15; det Gram -14; closed form holds: sequential True, bipartite True
+     charpoly C_n = Phi2 | Salem-type factors (degree, mult) [(22, 1)]; rho_n = 1.32269245790333023668758392558; rho - plastic = -0.0020255; fixed space of H_n dim 1 [('norm', -420)]
+E24: sig (23, 1); order H_n 42 (= lcm(2,3,21)); ring 21 = 5 + 16; det Gram -15; closed form holds: sequential True, bipartite True
+     charpoly C_n = Phi3 Phi5 | Salem-type factors (degree, mult) [(18, 1)]; rho_n = 1.32319817351232324384260102442; rho - plastic = -0.00151978; fixed space of H_n dim 1 [('norm', -210)]
+E33: sig (32, 1); order H_n 30 (= lcm(2,3,30)); ring 30 = 5 + 25; det Gram -24; closed form holds: sequential True, bipartite True
+     charpoly C_n = Phi2 Phi3 | Salem-type factors (degree, mult) [(30, 1)]; rho_n = 1.32459940590783775091104216621; rho - plastic = -0.000118551; fixed space of H_n dim 1 [('norm', -120)]
+E38: sig (37, 1); order H_n 210 (= lcm(2,3,35)); ring 35 = 5 + 30; det Gram -29; closed form holds: sequential True, bipartite True
+     charpoly C_n = Phi30 | Salem-type factors (degree, mult) [(30, 1)]; rho_n = 1.32468895106770641367719235918; rho - plastic = -2.90062e-5; fixed space of H_n dim 1 [('norm', -6090)]
+n in 8..60 with order(H_n) = 30: [8, 13, 18, 33] ; with order <= 24: [(9, 6), (11, 24), (12, 18), (15, 12), (21, 18), (27, 24)]
+rho_n - plastic for n = 10..24 and the ratio of successive differences (expect -> 1/plastic = 0.75487767): [(10, '-0.14844', '0.635464'), (11, '-0.094327', '0.673056'), (12, '-0.063487', '0.694312'), (13, '-0.04408', '0.708533'), (14, '-0.031232', '0.718787'), (15, '-0.022449', '0.726484')] ...
+rho_n monotone increasing for n = 10..24, 33, 38: True ; rho_38 = 1.3246889510677064136771923591811
+======================================================================
+PART 2. E13: the arm's 10 objects as five and 5; the splitting E8 + links; H_13
+objects eps_1..eps_10: Gram delta_ab - 1/10: True
+links n_j = -(theta + alpha_9 + .. + alpha_(8+j)), j = 1..5: Gram [[0, -1, -1, -1, -1], [-1, 0, -1, -1, -1], [-1, -1, 0, -1, -1], [-1, -1, -1, 0, -1], [-1, -1, -1, -1, 0]] ; each orthogonal to E8 (alpha_1..alpha_8): True
+  eps_a = e8-part (simple-root coordinates, over alpha_1..alpha_8)  +  sum_j l_j n_j:
+   eps_1: E8 part ['1', '3/2', '2', '3', '8/5', '6/5', '4/5', '2/5']  links ['1/10', '1/10', '1/10', '1/10', '1/10']
+   eps_2: E8 part ['1', '3/2', '2', '3', '13/5', '6/5', '4/5', '2/5']  links ['1/10', '1/10', '1/10', '1/10', '1/10']
+   eps_3: E8 part ['1', '3/2', '2', '3', '13/5', '11/5', '4/5', '2/5']  links ['1/10', '1/10', '1/10', '1/10', '1/10']
+   eps_4: E8 part ['1', '3/2', '2', '3', '13/5', '11/5', '9/5', '2/5']  links ['1/10', '1/10', '1/10', '1/10', '1/10']
+   eps_5: E8 part ['1', '3/2', '2', '3', '13/5', '11/5', '9/5', '7/5']  links ['1/10', '1/10', '1/10', '1/10', '1/10']
+   eps_6: E8 part ['-1', '-3/2', '-2', '-3', '-12/5', '-9/5', '-6/5', '-3/5']  links ['-9/10', '1/10', '1/10', '1/10', '1/10']
+   eps_7: E8 part ['-1', '-3/2', '-2', '-3', '-12/5', '-9/5', '-6/5', '-3/5']  links ['1/10', '-9/10', '1/10', '1/10', '1/10']
+   eps_8: E8 part ['-1', '-3/2', '-2', '-3', '-12/5', '-9/5', '-6/5', '-3/5']  links ['1/10', '1/10', '-9/10', '1/10', '1/10']
+   eps_9: E8 part ['-1', '-3/2', '-2', '-3', '-12/5', '-9/5', '-6/5', '-3/5']  links ['1/10', '1/10', '1/10', '-9/10', '1/10']
+   eps_10: E8 part ['-1', '-3/2', '-2', '-3', '-12/5', '-9/5', '-6/5', '-3/5']  links ['1/10', '1/10', '1/10', '1/10', '-9/10']
+  the five E8 objects share one link part: True ; the displaced ones share one E8 part: True
+  eps_(5+k) = (eps_5 - theta) - n_k for k = 1..5: True
+  Gram of the E8 parts of the five E8 objects (5x5): [['11/10', '1/10', '1/10', '1/10', '1/10'], ['1/10', '11/10', '1/10', '1/10', '1/10'], ['1/10', '1/10', '11/10', '1/10', '1/10'], ['1/10', '1/10', '1/10', '11/10', '1/10'], ['1/10', '1/10', '1/10', '1/10', '11/10']]
+  squared length of the E8 part of eps_5 - theta (the common E8 part of the displaced objects): 3/10
+  Gram of the five E8 objects == Gram of the first five displaced: True ; both delta - 1/10
+  A4 on alpha_5..8 and A4 on alpha_10..13 mutually orthogonal: True ; alpha_9 joins them (E13's A9 = A4 + node 9 + A4)
+  the A4 + A4 (alpha_5..8, alpha_10..13) is a primitive sublattice of the root lattice (Smith invariants all 1): True
+  H_13 order 30; on the 10 objects (index -> index, 0-based): [9, 0, 1, 2, 3, 4, 5, 6, 7, 8]
+   H^2: order 15; objects -> [8, 9, 0, 1, 2, 3, 4, 5, 6, 7]; cycles [[0, 8, 6, 4, 2], [1, 9, 7, 5, 3]]
+   H^3: order 10; objects -> [7, 8, 9, 0, 1, 2, 3, 4, 5, 6]; cycles [[0, 7, 4, 1, 8, 5, 2, 9, 6, 3]]
+   H^5: order 6; objects -> [5, 6, 7, 8, 9, 0, 1, 2, 3, 4]; cycles [[0, 5], [1, 6], [2, 7], [3, 8], [4, 9]]
+   H^6: order 5; objects -> [4, 5, 6, 7, 8, 9, 0, 1, 2, 3]; cycles [[0, 4, 8, 2, 6], [1, 5, 9, 3, 7]]
+  H_13^5 exchanges the two fives (a -> a + 5): True (so a Weyl element of E13 exchanges the E8 five and the displaced five)
+  H_13^2 orbits: [[0, 8, 6, 4, 2], [1, 9, 7, 5, 3]] ; each orbit mixes the fives: True
+   H_13^1 (order 30): E8 roots staying in E8: 126; fixed: 0
+   H_13^2 (order 15): E8 roots staying in E8: 72; fixed: 2
+   H_13^3 (order 10): E8 roots staying in E8: 40; fixed: 6
+   H_13^5 (order 6): E8 roots staying in E8: 8; fixed: 0
+   H_13^6 (order 5): E8 roots staying in E8: 20; fixed: 8
+   H_13^10 (order 3): E8 roots staying in E8: 240; fixed: 72
+   H_13^15 (order 2): E8 roots staying in E8: 8; fixed: 6
+   H_13^1 on the 5 links n_j: images that are again some n_i: [1, 0, 0, 0, 0]; images orthogonal to E8: [True, False, False, False, False]
+   H_13^2 on the 5 links n_j: images that are again some n_i: [0, 0, 0, 0, 0]; images orthogonal to E8: [False, False, False, False, False]
+   H_13^3 on the 5 links n_j: images that are again some n_i: [0, 0, 0, 0, 0]; images orthogonal to E8: [False, False, False, False, False]
+   H_13^5 on the 5 links n_j: images that are again some n_i: [0, 0, 0, 0, 0]; images orthogonal to E8: [False, False, False, False, False]
+   H_13^6 on the 5 links n_j: images that are again some n_i: [0, 0, 0, 0, 0]; images orthogonal to E8: [False, False, False, False, False]
+  the tick W (order 30) and the hub-less H_8 (order 30) on the 240 roots: cycle types
+   W^3: {1: 6, 2: 7, 5: 24, 10: 10}   H_8^3: {1: 6, 2: 7, 5: 24, 10: 10}
+   W^6: {1: 20, 5: 44}   H_8^6: {1: 20, 5: 44}
+   W^15: {1: 126, 2: 57}   H_8^15: {1: 126, 2: 57}
+   W^10: {1: 72, 3: 56}   H_8^10: {1: 72, 3: 56}
+  H_13^6 versus H_8^6 (= the arm's A4 Coxeter element): staying roots 20; of them equal under both: 20
+  H_13^3 versus H_8^3: staying 40; equal 40
+  roots from the tick's still five: 20; turning five: 20; the arm's five (eps_1..5 differences = A4 on alpha_5..8): 20; commutant of the arm's A4 inside E8: 20 roots
+  literal overlaps (number of common roots): arm & still 0, arm & turning 0, commutant & still 0, commutant & turning 0; arm == commutant? False; still == turning? False
+  g8 W g8^-1 == H0: True
+  under g8: image of the tick's turning A4 roots == arm A4: True; == commutant A4: False; image of still == arm: False; == commutant: True
+======================================================================
+PART 2e. The same, briefly, at E12 (five and four) and E18 (five and ten)
+E12: ring 9 = 5 + 4; eps_(5+k) = (eps_5 - theta) - n_k for k = 1..4: True; the displaced objects share one E8 part: True; the five share one link part: True
+   H_12 order 18; on the 9 objects: [8, 0, 1, 2, 3, 4, 5, 6, 7] (a single 9-cycle: True)
+   powers k of H_12 (k <= 18) mapping the five E8 objects onto themselves: [9, 18]
+E18: ring 15 = 5 + 10; eps_(5+k) = (eps_5 - theta) - n_k for k = 1..10: True; the displaced objects share one E8 part: True; the five share one link part: True
+   H_18 order 30; on the 15 objects: [14, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] (a single 15-cycle: True)
+   powers k of H_18 (k <= 30) mapping the five E8 objects onto themselves: [15, 30]
+  E12 and CRY-852: the four displaced eps_(5+k) = (eps_5 - theta) - n_k, k = 1..4, have the form X - n_j of CRY-852's E_(3+j) = tau_4 - n_j with one common X; so the last four of the row are the four displaced objects up to one common shift (algebraic; CRY-852's tau_4 itself was not rebuilt). The arm's ring of nine = five (E8's A4) + four, whereas CRY-852's row of eight orthonormal vectors E_0..E_7 uses nodes 6..12 and breaks at node 5 (CRY-852).
+======================================================================
+PART 3. The stretching turn as a ladder: v_+ (eigenvalue rho_n), v_- (1/rho_n), pairings with the arm's objects
+--- E10, bipartite G F: expanding eigenvalue 1.17628081825991750654407033847; product with contracting 1.0
+  v_+: <v_+, eps_a>/<v_+, eps_1> a=1..7: ['1.0', '-1.30719698782', '0.753342361183', '-0.751741010324', '0.463203711966', '-0.279527259259', '0.121919184255']
+      consecutive ratios: ['-1.30719698782', '-0.576303623863', '-0.997874338493', '-0.616174594181', '-0.603465067396', '-0.436162056532']
+      (s_(a+1)+s_(a-1))/s_a: ['-1.34129926669011599', '-2.73307078459130965', '-1.61830478375003118', '-2.22638170408281384', '-2.09325880335008619']   [sqrt(rho)+1/sqrt(rho) = 2.00659361834601673; rho^(1/2)-ish t for v_-: same]
+      constant-t test: spread 1.3918; t = -1.3412992666901159899; mu = None; mu^2 = None
+  v_-: <v_-, eps_a>/<v_-, eps_1> a=1..7: ['1.0', '-0.764995642828', '0.575078597433', '-0.576303623863', '0.213837135385', '-0.354348821395', '-0.0932676447324']
+      consecutive ratios: ['-0.764995642828', '-0.751741010324', '-1.00213018957', '-0.371049437364', '-1.65709674682', '0.263208564841']
+      (s_(a+1)+s_(a-1))/s_a: ['-2.05893799814478944', '-2.33237556166697225', '-1.36892377585662576', '-4.35215540828568402', '-0.340256502555290399']   [sqrt(rho)+1/sqrt(rho) = 2.00659361834601673; rho^(1/2)-ish t for v_-: same]
+  x_k (coordinate on alpha_k) along the arm alpha_4..alpha_10: ['1.0', '0.916685738', '0.695994321', '0.597993352', '0.410375384', '0.295098725', '0.135597723']; (q_(k-1)+q_(k+1))/q_k: ['1.85013713093', '2.17628081826', '1.85013713093', '2.17628081826', '1.85013713093']
+  y_k = <v_+, alpha_k> along the arm alpha_4..alpha_10: ['-0.176280818', '0.137377155', '-0.122690448', '0.0896169994', '-0.0723413085', '0.0442243415', '-0.0239032776']; (q_(k-1)+q_(k+1))/q_k: ['-2.17628081826', '-1.85013713093', '-2.17628081826', '-1.85013713093', '-2.17628081826']
+  step-two test (s_(a+2)+s_(a-2))/s_a, a = 3..5: ['1.9422825362795', '2.1107325864734', '1.8895823216186'];  rho + 1/rho = 2.026417949187
+  odd a: subsequence recurrence constants ['1.9422825362795', '1.8895823216186']
+  even a: subsequence recurrence constants ['2.1107325864734']
+  v_+ coordinates (alpha_1..alpha_10) / hub: ['0.3304236285', '0.540500476', '0.7190946045', '1.0', '0.9166857377', '0.6959943207', '0.5979933521', '0.4103753841', '0.2950987245', '0.1355977234']
+  short arms: arm of 2 (alpha_2) = 0.540500476037; arm of 3 (alpha_3, alpha_1) = 0.719094604512, 0.330423628458; ratios along the arm of 3: 0.459499523963
+  <v_+, r> for the 240 roots of E8: 240 distinct values (scale: largest = 1); max 1.0, min -1.0; sum -1.8709e-50; sum of squares 43.6257475503; lead values [('0.238808106982', 1), ('-0.238808106982', 1), ('-0.332095534417', 1), ('0.332095534417', 1), ('-0.203019638912', 1), ('-0.441827745893', 1)]
+  reading A (tick's frame), mean/sd of <v_+, r> by kind (and place for Q, u^c, e^c):
+    L: n=20 mean -0.26103 sd 0.42797
+    Lbar: n=20 mean +0.26103 sd 0.42797
+    Q@0: n=6 mean +0.13275 sd 0.35247
+    Q@1: n=6 mean -0.32675 sd 0.35247
+    Q@2: n=6 mean +0.28768 sd 0.35247
+    Q@3: n=6 mean +0.24562 sd 0.35247
+    Q@4: n=6 mean +0.09576 sd 0.35247
+    Qbar: n=30 mean -0.08701 sd 0.41472
+    W: n=2 mean +0.00000 sd 0.66790
+    X: n=12 mean +0.00000 sd 0.55992
+    d^c: n=30 mean +0.17402 sd 0.29042
+    dbar: n=30 mean -0.17402 sd 0.29042
+    e^c@0: n=1 mean +0.56781 sd 0.00000
+    e^c@1: n=1 mean +0.10831 sd 0.00000
+    e^c@2: n=1 mean +0.72273 sd 0.00000
+    e^c@3: n=1 mean +0.68068 sd 0.00000
+    e^c@4: n=1 mean +0.53081 sd 0.00000
+    ebar: n=5 mean -0.52207 sd 0.21853
+    gluon: n=6 mean +0.00000 sd 0.19527
+    nu^c/singlet: n=20 mean -0.00000 sd 0.34553
+    u^c@0: n=3 mean -0.30230 sd 0.11274
+    u^c@1: n=3 mean -0.76180 sd 0.11274
+    u^c@2: n=3 mean -0.14738 sd 0.11274
+    u^c@3: n=3 mean -0.18944 sd 0.11274
+    u^c@4: n=3 mean -0.33930 sd 0.11274
+    ubar(u): n=15 mean +0.34805 sd 0.24590
+  reading B (old labels), mean/sd by name and copy:
+    -d@-1: n=3 mean +0.44757 sd 0.18057
+    -d@-2: n=3 mean +0.08015 sd 0.18057
+    -d@-3: n=3 mean +0.37674 sd 0.18057
+    -d@-4: n=3 mean -0.36051 sd 0.18057
+    -d^c@-1: n=3 mean +0.06003 sd 0.18057
+    -d^c@-2: n=3 mean -0.30739 sd 0.18057
+    -d^c@-3: n=3 mean -0.01080 sd 0.18057
+    -d^c@-4: n=3 mean -0.74805 sd 0.18057
+    -e@-1: n=1 mean +0.56781 sd 0.00000
+    -e@-2: n=1 mean +0.20039 sd 0.00000
+    -e@-3: n=1 mean +0.49698 sd 0.00000
+    -e@-4: n=1 mean -0.24027 sd 0.00000
+    -e^c@-1: n=1 mean -0.06021 sd 0.00000
+    -e^c@-2: n=1 mean -0.42763 sd 0.00000
+    -e^c@-3: n=1 mean -0.13104 sd 0.00000
+    -e^c@-4: n=1 mean -0.86829 sd 0.00000
+    -nu@-1: n=1 mean +0.23571 sd 0.00000
+    -nu@-2: n=1 mean -0.13171 sd 0.00000
+    -nu@-3: n=1 mean +0.16489 sd 0.00000
+    -nu@-4: n=1 mean -0.57237 sd 0.00000
+    -nu^c@-1: n=1 mean +0.50302 sd 0.00000
+    -nu^c@-2: n=1 mean +0.13560 sd 0.00000
+    -nu^c@-3: n=1 mean +0.43219 sd 0.00000
+    -nu^c@-4: n=1 mean -0.30506 sd 0.00000
+    -u@-1: n=3 mean +0.11547 sd 0.18057
+    -u@-2: n=3 mean -0.25195 sd 0.18057
+    -u@-3: n=3 mean +0.04465 sd 0.18057
+    -u@-4: n=3 mean -0.69261 sd 0.18057
+    -u^c@-1: n=3 mean +0.62326 sd 0.18057
+    -u^c@-2: n=3 mean +0.25584 sd 0.18057
+    -u^c@-3: n=3 mean +0.55243 sd 0.18057
+    -u^c@-4: n=3 mean -0.18482 sd 0.18057
+    Higgs_10_6: n=24 mean +0.00000 sd 0.49170
+    W_boson: n=2 mean +0.00000 sd 0.33210
+    d@1: n=3 mean -0.44757 sd 0.18057
+    d@2: n=3 mean -0.08015 sd 0.18057
+    d@3: n=3 mean -0.37674 sd 0.18057
+    d@4: n=3 mean +0.36051 sd 0.18057
+    d^c@1: n=3 mean -0.06003 sd 0.18057
+    d^c@2: n=3 mean +0.30739 sd 0.18057
+    d^c@3: n=3 mean +0.01080 sd 0.18057
+    d^c@4: n=3 mean +0.74805 sd 0.18057
+    e@1: n=1 mean -0.56781 sd 0.00000
+    e@2: n=1 mean -0.20039 sd 0.00000
+    e@3: n=1 mean -0.49698 sd 0.00000
+    e@4: n=1 mean +0.24027 sd 0.00000
+    e^c@1: n=1 mean +0.06021 sd 0.00000
+    e^c@2: n=1 mean +0.42763 sd 0.00000
+    e^c@3: n=1 mean +0.13104 sd 0.00000
+    e^c@4: n=1 mean +0.86829 sd 0.00000
+    gluon: n=6 mean +0.00000 sd 0.31276
+    leptoquark_3_2: n=12 mean +0.00000 sd 0.42067
+    nu@1: n=1 mean -0.23571 sd 0.00000
+    nu@2: n=1 mean +0.13171 sd 0.00000
+    nu@3: n=1 mean -0.16489 sd 0.00000
+    nu@4: n=1 mean +0.57237 sd 0.00000
+    nu^c@1: n=1 mean -0.50302 sd 0.00000
+    nu^c@2: n=1 mean -0.13560 sd 0.00000
+    nu^c@3: n=1 mean -0.43219 sd 0.00000
+    nu^c@4: n=1 mean +0.30506 sd 0.00000
+    other_triplet_or_10_6: n=56 mean +0.00000 sd 0.38702
+    room_carrier: n=12 mean +0.00000 sd 0.51941
+    u@1: n=3 mean -0.11547 sd 0.18057
+    u@2: n=3 mean +0.25195 sd 0.18057
+    u@3: n=3 mean -0.04465 sd 0.18057
+    u@4: n=3 mean +0.69261 sd 0.18057
+    u^c@1: n=3 mean -0.62326 sd 0.18057
+    u^c@2: n=3 mean -0.25584 sd 0.18057
+    u^c@3: n=3 mean -0.55243 sd 0.18057
+    u^c@4: n=3 mean +0.18482 sd 0.18057
+  E8 part of v_+ (simple-root coordinates, hub-normalised = 1 at alpha_4): ['0.3371092661', '0.4474424108', '0.5986307745', '1.0', '0.7251666682', '0.628608082', '0.372833733', '0.233355633']; squared length/(E8 part's) 0.04325594526
+     cosines (E8 inner product): b (3,6,8,15,10,6,3,1): cos -0.55890934; omega_4: cos -0.6764585; theta: cos -0.61137134; rho_Weyl (sum of fundamental weights): cos -0.64626469; PF (as root coordinates): cos -0.64612632; PF (as pairings, coordinates over fundamental weights): cos -0.64612632
+  E8 part of v_- (simple-root coordinates, hub-normalised = 1 at alpha_4): ['0.3390923164', '0.580159867', '0.7761927393', '1.0', '0.9402608864', '0.6086204144', '0.4834212488', '0.1808491864']; squared length/(E8 part's) 0.0312625052
+     cosines (E8 inner product): b (3,6,8,15,10,6,3,1): cos 0.096100061; omega_4: cos -0.52171176; theta: cos -0.36542042; rho_Weyl (sum of fundamental weights): cos -0.56331687; PF (as root coordinates): cos -0.56384506; PF (as pairings, coordinates over fundamental weights): cos -0.56384506
+--- E10, sequential (4,2,3,5,1,6,..,n): expanding eigenvalue 1.17628081825991750654407033847; product with contracting 1.0
+  v_+: <v_+, eps_a>/<v_+, eps_1> a=1..7: ['1.0', '0.753342361183', '0.463203711966', '0.121919184255', '-0.279527259259', '-0.751741010324', '-1.30719698782']
+      consecutive ratios: ['0.753342361183', '0.614864815564', '0.263208564841', '-2.29272580002', '2.68932987901', '1.73889274347']
+      (s_(a+1)+s_(a-1))/s_a: ['1.94228253627952427', '1.88958232161861648', '1.50654266453860747', '2.25316782247928775', '2.11073258647336815']   [sqrt(rho)+1/sqrt(rho) = 2.00659361834601673; rho^(1/2)-ish t for v_-: same]
+  v_-: <v_-, eps_a>/<v_-, eps_1> a=1..7: ['1.0', '0.575078597433', '0.213837135385', '-0.0932676447324', '-0.354348821395', '-0.576303623863', '-0.764995642828']
+      consecutive ratios: ['0.575078597433', '0.371839843005', '-0.436162056532', '3.79926846456', '1.62637375678', '1.32741772072']
+      (s_(a+1)+s_(a-1))/s_a: ['2.11073258647336815', '2.25316782247928775', '1.50654266453860747', '1.88958232161861648', '1.94228253627952427']   [sqrt(rho)+1/sqrt(rho) = 2.00659361834601673; rho^(1/2)-ish t for v_-: same]
+  v_+ coordinates (alpha_1..alpha_10) / hub: ['0.3886709761', '0.540500476', '0.7190946045', '1.0', '0.9166857377', '0.8186847691', '0.7034081095', '0.5678103861', '0.408309385', '0.220691417']
+--- E11, bipartite G F: expanding eigenvalue 1.23039143440722470279017793898; product with contracting 1.0
+  v_+: <v_+, eps_a>/<v_+, eps_1> a=1..8: ['1.0', '-1.50081040081', '0.823736539861', '-0.889274320078', '0.606863488307', '-0.392248687723', '0.340024743321', '0.0117086371219']
+      consecutive ratios: ['-1.50081040081', '-0.548861161554', '-1.07956157952', '-0.682425517756', '-0.646354073496', '-0.866860116969', '0.0344346620412']
+      (s_(a+1)+s_(a-1))/s_a: ['-1.2151678445711095', '-2.90151596442575361', '-1.60872747122813792', '-2.11171545577245038', '-2.41399974369331965', '-1.119153997102551']   [sqrt(rho)+1/sqrt(rho) = 2.01075630438337028; rho^(1/2)-ish t for v_-: same]
+      constant-t test: spread 1.6863; t = -1.2151678445711094981; mu = None; mu^2 = None
+  v_-: <v_-, eps_a>/<v_-, eps_1> a=1..8: ['1.0', '-0.666306683017', '0.592529422503', '-0.548861161554', '0.261357922034', '-0.404357197938', '-0.00780154316334', '-0.226560758866']
+      consecutive ratios: ['-0.666306683017', '-0.889274320078', '-0.926301953472', '-0.476182212081', '-1.54713962672', '0.0192936918228', '29.0405057207']
+      (s_(a+1)+s_(a-1))/s_a: ['-2.39008472088711734', '-2.05081435355117622', '-1.55574379159831016', '-3.64717607207861169', '-0.627060381673160471', '80.870917918894205']   [sqrt(rho)+1/sqrt(rho) = 2.01075630438337028; rho^(1/2)-ish t for v_-: same]
+  x_k (coordinate on alpha_k) along the arm alpha_4..alpha_11: ['1.0', '0.945819089', '0.714533063', '0.647869335', '0.459891738', '0.377869257', '0.225090562', '0.124170805']; (q_(k-1)+q_(k+1))/q_k: ['1.81274948121', '2.23039143441', '1.81274948121', '2.23039143441', '1.81274948121', '2.23039143441']
+  y_k = <v_+, alpha_k> along the arm alpha_4..alpha_11: ['-0.230391434', '0.177105115', '-0.164622297', '0.121313869', '-0.105955117', '0.0707562144', '-0.0518589375', '0.0232510477']; (q_(k-1)+q_(k+1))/q_k: ['-2.23039143441', '-1.81274948121', '-2.23039143441', '-1.81274948121', '-2.23039143441', '-1.81274948121']
+  step-two test (s_(a+2)+s_(a-2))/s_a, a = 3..6: ['1.950700752668', '2.1287684191369', '1.9176656786994', '2.237268626826'];  rho + 1/rho = 2.0431409156175
+  odd a: subsequence recurrence constants ['1.950700752668', '1.9176656786994']
+  even a: subsequence recurrence constants ['2.1287684191369', '2.237268626826']
+  v_+ coordinates (alpha_1..alpha_11) / hub: ['0.3286078521', '0.5516482064', '0.7329241387', '1.0', '0.9458190893', '0.7145330635', '0.6478693351', '0.4598917376', '0.3778692572', '0.2250905623', '0.124170805']
+  short arms: arm of 2 (alpha_2) = 0.551648206421; arm of 3 (alpha_3, alpha_1) = 0.732924138662, 0.328607852127; ratios along the arm of 3: 0.448351793579
+  <v_+, r> for the 240 roots of E8: 240 distinct values (scale: largest = 1); max 1.0, min -1.0; sum -1.2027e-50; sum of squares 46.2845929825; lead values [('0.217065767746', 1), ('-0.217065767746', 1), ('-0.296164031576', 1), ('0.296164031576', 1), ('-0.176420090124', 1), ('-0.39348585787', 1)]
+  reading A (tick's frame), mean/sd of <v_+, r> by kind (and place for Q, u^c, e^c):
+    L: n=20 mean -0.26492 sd 0.43865
+    Lbar: n=20 mean +0.26492 sd 0.43865
+    Q@0: n=6 mean +0.13051 sd 0.37981
+    Q@1: n=6 mean -0.31784 sd 0.37981
+    Q@2: n=6 mean +0.21903 sd 0.37981
+    Q@3: n=6 mean +0.29854 sd 0.37981
+    Q@4: n=6 mean +0.11129 sd 0.37981
+    Qbar: n=30 mean -0.08831 sd 0.43585
+    W: n=2 mean +0.00000 sd 0.70384
+    X: n=12 mean +0.00000 sd 0.58241
+    d^c: n=30 mean +0.17661 sd 0.29828
+    dbar: n=30 mean -0.17661 sd 0.29828
+    e^c@0: n=1 mean +0.57204 sd 0.00000
+    e^c@1: n=1 mean +0.12369 sd 0.00000
+    e^c@2: n=1 mean +0.66056 sd 0.00000
+    e^c@3: n=1 mean +0.74008 sd 0.00000
+    e^c@4: n=1 mean +0.55283 sd 0.00000
+    ebar: n=5 mean -0.52984 sd 0.21380
+    gluon: n=6 mean +0.00000 sd 0.24743
+    nu^c/singlet: n=20 mean +0.00000 sd 0.33805
+    u^c@0: n=3 mean -0.31102 sd 0.14285
+    u^c@1: n=3 mean -0.75938 sd 0.14285
+    u^c@2: n=3 mean -0.22251 sd 0.14285
+    u^c@3: n=3 mean -0.14299 sd 0.14285
+    u^c@4: n=3 mean -0.33024 sd 0.14285
+    ubar(u): n=15 mean +0.35323 sd 0.25713
+  reading B (old labels), mean/sd by name and copy:
+    -d@-1: n=3 mean +0.43480 sd 0.16093
+    -d@-2: n=3 mean +0.08698 sd 0.16093
+    -d@-3: n=3 mean +0.39077 sd 0.16093
+    -d@-4: n=3 mean -0.45746 sd 0.16093
+    -d^c@-1: n=3 mean +0.10145 sd 0.16093
+    -d^c@-2: n=3 mean -0.24637 sd 0.16093
+    -d^c@-3: n=3 mean +0.05741 sd 0.16093
+    -d^c@-4: n=3 mean -0.79082 sd 0.16093
+    -e@-1: n=1 mean +0.57204 sd 0.00000
+    -e@-2: n=1 mean +0.22422 sd 0.00000
+    -e@-3: n=1 mean +0.52801 sd 0.00000
+    -e@-4: n=1 mean -0.32022 sd 0.00000
+    -e^c@-1: n=1 mean -0.03579 sd 0.00000
+    -e^c@-2: n=1 mean -0.38361 sd 0.00000
+    -e^c@-3: n=1 mean -0.07983 sd 0.00000
+    -e^c@-4: n=1 mean -0.92806 sd 0.00000
+    -nu@-1: n=1 mean +0.27588 sd 0.00000
+    -nu@-2: n=1 mean -0.07194 sd 0.00000
+    -nu@-3: n=1 mean +0.23184 sd 0.00000
+    -nu@-4: n=1 mean -0.61639 sd 0.00000
+    -nu^c@-1: n=1 mean +0.47199 sd 0.00000
+    -nu^c@-2: n=1 mean +0.12417 sd 0.00000
+    -nu^c@-3: n=1 mean +0.42796 sd 0.00000
+    -nu^c@-4: n=1 mean -0.42027 sd 0.00000
+    -u@-1: n=3 mean +0.13864 sd 0.16093
+    -u@-2: n=3 mean -0.20918 sd 0.16093
+    -u@-3: n=3 mean +0.09460 sd 0.16093
+    -u@-4: n=3 mean -0.75363 sd 0.16093
+    -u^c@-1: n=3 mean +0.60923 sd 0.16093
+    -u^c@-2: n=3 mean +0.26141 sd 0.16093
+    -u^c@-3: n=3 mean +0.56520 sd 0.16093
+    -u^c@-4: n=3 mean -0.28303 sd 0.16093
+    Higgs_10_6: n=24 mean +0.00000 sd 0.50530
+    W_boson: n=2 mean +0.00000 sd 0.29616
+    d@1: n=3 mean -0.43480 sd 0.16093
+    d@2: n=3 mean -0.08698 sd 0.16093
+    d@3: n=3 mean -0.39077 sd 0.16093
+    d@4: n=3 mean +0.45746 sd 0.16093
+    d^c@1: n=3 mean -0.10145 sd 0.16093
+    d^c@2: n=3 mean +0.24637 sd 0.16093
+    d^c@3: n=3 mean -0.05741 sd 0.16093
+    d^c@4: n=3 mean +0.79082 sd 0.16093
+    e@1: n=1 mean -0.57204 sd 0.00000
+    e@2: n=1 mean -0.22422 sd 0.00000
+    e@3: n=1 mean -0.52801 sd 0.00000
+    e@4: n=1 mean +0.32022 sd 0.00000
+    e^c@1: n=1 mean +0.03579 sd 0.00000
+    e^c@2: n=1 mean +0.38361 sd 0.00000
+    e^c@3: n=1 mean +0.07983 sd 0.00000
+    e^c@4: n=1 mean +0.92806 sd 0.00000
+    gluon: n=6 mean +0.00000 sd 0.27873
+    leptoquark_3_2: n=12 mean -0.00000 sd 0.38966
+    nu@1: n=1 mean -0.27588 sd 0.00000
+    nu@2: n=1 mean +0.07194 sd 0.00000
+    nu@3: n=1 mean -0.23184 sd 0.00000
+    nu@4: n=1 mean +0.61639 sd 0.00000
+    nu^c@1: n=1 mean -0.47199 sd 0.00000
+    nu^c@2: n=1 mean -0.12417 sd 0.00000
+    nu^c@3: n=1 mean -0.42796 sd 0.00000
+    nu^c@4: n=1 mean +0.42027 sd 0.00000
+    other_triplet_or_10_6: n=56 mean +0.00000 sd 0.39985
+    room_carrier: n=12 mean +0.00000 sd 0.58127
+    u@1: n=3 mean -0.13864 sd 0.16093
+    u@2: n=3 mean +0.20918 sd 0.16093
+    u@3: n=3 mean -0.09460 sd 0.16093
+    u@4: n=3 mean +0.75363 sd 0.16093
+    u^c@1: n=3 mean -0.60923 sd 0.16093
+    u^c@2: n=3 mean -0.26141 sd 0.16093
+    u^c@3: n=3 mean -0.56520 sd 0.16093
+    u^c@4: n=3 mean +0.28303 sd 0.16093
+  E8 part of v_+ (simple-root coordinates, hub-normalised = 1 at alpha_4): ['0.3370623605', '0.4592427613', '0.6143807928', '1.0', '0.7445672536', '0.6288937739', '0.3833116151', '0.2334620802']; squared length/(E8 part's) 0.09384065968
+     cosines (E8 inner product): b (3,6,8,15,10,6,3,1): cos -0.55069563; omega_4: cos -0.75525627; theta: cos -0.68289875; rho_Weyl (sum of fundamental weights): cos -0.73114356; PF (as root coordinates): cos -0.73048261; PF (as pairings, coordinates over fundamental weights): cos -0.73048261
+  E8 part of v_- (simple-root coordinates, hub-normalised = 1 at alpha_4): ['0.3389410266', '0.5612905412', '0.7509016077', '1.0', '0.9100166448', '0.6098639707', '0.4684868266', '0.1831474192']; squared length/(E8 part's) 0.06198754749
+     cosines (E8 inner product): b (3,6,8,15,10,6,3,1): cos 0.02167237; omega_4: cos -0.61794374; theta: cos -0.43832412; rho_Weyl (sum of fundamental weights): cos -0.65554013; PF (as root coordinates): cos -0.65652069; PF (as pairings, coordinates over fundamental weights): cos -0.65652069
+--- E11, sequential (4,2,3,5,1,6,..,n): expanding eigenvalue 1.23039143440722470279017793898; product with contracting 1.0
+  v_+: <v_+, eps_a>/<v_+, eps_1> a=1..8: ['1.0', '0.823736539861', '0.606863488307', '0.340024743321', '0.0117086371219', '-0.392248687723', '-0.889274320078', '-1.50081040081']
+      consecutive ratios: ['0.823736539861', '0.736720369852', '0.560298567754', '0.0344346620412', '-33.5007980552', '2.26711866199', '1.68767990588']
+      (s_(a+1)+s_(a-1))/s_a: ['1.95070075266796281', '1.91766567869941091', '1.81919738954181301', '-4.46029233450608861', '2.23726862682596239', '2.12876841913685877']   [sqrt(rho)+1/sqrt(rho) = 2.01075630438337028; rho^(1/2)-ish t for v_-: same]
+  v_-: <v_-, eps_a>/<v_-, eps_1> a=1..8: ['1.0', '0.592529422503', '0.261357922034', '-0.00780154316334', '-0.226560758866', '-0.404357197938', '-0.548861161554', '-0.666306683017']
+      consecutive ratios: ['0.592529422503', '0.441088513259', '-0.0298500351649', '29.0405057207', '1.7847627275', '1.35736711095', '1.21398038282']
+      (s_(a+1)+s_(a-1))/s_a: ['2.12876841913685877', '2.23726862682596239', '-4.46029233450608861', '1.81919738954181301', '1.91766567869941091', '1.95070075266796281']   [sqrt(rho)+1/sqrt(rho) = 2.01075630438337028; rho^(1/2)-ish t for v_-: same]
+  v_+ coordinates (alpha_1..alpha_11) / hub: ['0.4043162865', '0.5516482064', '0.7329241387', '1.0', '0.9458190893', '0.8791553609', '0.7971328805', '0.6962131232', '0.5720423182', '0.4192636233', '0.2312860258']
+--- E12, bipartite G F: expanding eigenvalue 1.26123096113713885194667150307; product with contracting 1.0
+  v_+: <v_+, eps_a>/<v_+, eps_1> a=1..9: ['1.0', '-1.68876300685', '0.869990937355', '-1.0287750801', '0.706019482319', '-0.505486366858', '0.499213606484', '-0.0905832052941', '0.238383632937']
+      consecutive ratios: ['-1.68876300685', '-0.515164610918', '-1.1825124101', '-0.686271951934', '-0.715966597973', '-0.987590643813', '-0.181451795619', '-2.63165376145']
+      (s_(a+1)+s_(a-1))/s_a: ['-1.10731401018043794', '-3.12363953491786631', '-1.53192903887807228', '-2.17311488617235744', '-2.38430384640063417', '-1.19401707888161938', '-8.14275932305597422']   [sqrt(rho)+1/sqrt(rho) = 2.01348135123971533; rho^(1/2)-ish t for v_-: same]
+      constant-t test: spread 7.0354; t = -1.1073140101804379383; mu = None; mu^2 = None
+  v_-: <v_-, eps_a>/<v_-, eps_1> a=1..9: ['1.0', '-0.592149399262', '0.609188545655', '-0.515164610918', '0.29932344847', '-0.418069012322', '0.0536387905981', '-0.295609037183', '-0.141158725037']
+      consecutive ratios: ['-0.592149399262', '-1.0287750801', '-0.845657086944', '-0.58102486492', '-1.39671320259', '-0.128301282844', '-5.5111055616', '0.477518300464']
+      (s_(a+1)+s_(a-1))/s_a: ['-2.71753808694229893', '-1.81768685258190858', '-1.76353727501922053', '-3.1178099410860221', '-0.844267880816292882', '-13.3052598976795154', '0.296066504844403099']   [sqrt(rho)+1/sqrt(rho) = 2.01348135123971533; rho^(1/2)-ish t for v_-: same]
+  x_k (coordinate on alpha_k) along the arm alpha_4..alpha_12: ['1.0', '0.963077777', '0.726679216', '0.680111765', '0.492676975', '0.433944664', '0.285332082', '0.211257073', '0.0934256944']; (q_(k-1)+q_(k+1))/q_k: ['1.79287619065', '2.26123096114', '1.79287619065', '2.26123096114', '1.79287619065', '2.26123096114', '1.79287619065']
+  y_k = <v_+, alpha_k> along the arm alpha_4..alpha_12: ['-0.261230961', '0.199476338', '-0.18983111', '0.14086734', '-0.12870248', '0.0898802719', '-0.0745375739', '0.0437563697', '-0.024405684']; (q_(k-1)+q_(k+1))/q_k: ['-2.26123096114', '-1.79287619065', '-2.26123096114', '-1.79287619065', '-2.26123096114', '-1.79287619065', '-2.26123096114']
+  step-two test (s_(a+2)+s_(a-2))/s_a, a = 3..7: ['1.9609623607177', '2.1328757044724', '1.9393296900852', '2.2144183479129', '1.8917816000779'];  rho + 1/rho = 2.0541071517901
+  odd a: subsequence recurrence constants ['1.9609623607177', '1.9393296900852', '1.8917816000779']
+  even a: subsequence recurrence constants ['2.1328757044724', '2.2144183479129']
+  v_+ coordinates (alpha_1..alpha_12) / hub: ['0.3274279357', '0.5577629985', '0.7403901857', '1.0', '0.963077777', '0.7266792161', '0.6801117653', '0.4926769749', '0.4339446642', '0.2853320815', '0.2112570728', '0.09342569444']
+  short arms: arm of 2 (alpha_2) = 0.557762998479; arm of 3 (alpha_3, alpha_1) = 0.740390185659, 0.327427935662; ratios along the arm of 3: 0.442237001521
+  <v_+, r> for the 240 roots of E8: 240 distinct values (scale: largest = 1); max 1.0, min -1.0; sum 7.6174e-50; sum of squares 47.9941288569; lead values [('0.205838440651', 1), ('-0.205838440651', 1), ('-0.278013464573', 1), ('0.278013464573', 1), ('-0.163204398713', 1), ('-0.369042839364', 1)]
+  reading A (tick's frame), mean/sd of <v_+, r> by kind (and place for Q, u^c, e^c):
+    L: n=20 mean -0.26602 sd 0.44609
+    Lbar: n=20 mean +0.26602 sd 0.44609
+    Q@0: n=6 mean +0.12908 sd 0.39386
+    Q@1: n=6 mean -0.31316 sd 0.39386
+    Q@2: n=6 mean +0.18529 sd 0.39386
+    Q@3: n=6 mean +0.32464 sd 0.39386
+    Q@4: n=6 mean +0.11751 sd 0.39386
+    Qbar: n=30 mean -0.08867 sd 0.44824
+    W: n=2 mean +0.00000 sd 0.72199
+    X: n=12 mean -0.00000 sd 0.59304
+    d^c: n=30 mean +0.17735 sd 0.30577
+    dbar: n=30 mean -0.17735 sd 0.30577
+    e^c@0: n=1 mean +0.57245 sd 0.00000
+    e^c@1: n=1 mean +0.13021 sd 0.00000
+    e^c@2: n=1 mean +0.62865 sd 0.00000
+    e^c@3: n=1 mean +0.76800 sd 0.00000
+    e^c@4: n=1 mean +0.56088 sd 0.00000
+    ebar: n=5 mean -0.53204 sd 0.21398
+    gluon: n=6 mean +0.00000 sd 0.27284
+    nu^c/singlet: n=20 mean -0.00000 sd 0.33834
+    u^c@0: n=3 mean -0.31428 sd 0.15752
+    u^c@1: n=3 mean -0.75652 sd 0.15752
+    u^c@2: n=3 mean -0.25808 sd 0.15752
+    u^c@3: n=3 mean -0.11873 sd 0.15752
+    u^c@4: n=3 mean -0.32585 sd 0.15752
+    ubar(u): n=15 mean +0.35469 sd 0.26571
+  reading B (old labels), mean/sd by name and copy:
+    -d@-1: n=3 mean +0.42803 sd 0.15100
+    -d@-2: n=3 mean +0.08903 sd 0.15100
+    -d@-3: n=3 mean +0.39875 sd 0.15100
+    -d@-4: n=3 mean -0.50420 sd 0.15100
+    -d^c@-1: n=3 mean +0.12121 sd 0.15100
+    -d^c@-2: n=3 mean -0.21779 sd 0.15100
+    -d^c@-3: n=3 mean +0.09193 sd 0.15100
+    -d^c@-4: n=3 mean -0.81101 sd 0.15100
+    -e@-1: n=1 mean +0.57245 sd 0.00000
+    -e@-2: n=1 mean +0.23345 sd 0.00000
+    -e@-3: n=1 mean +0.54317 sd 0.00000
+    -e@-4: n=1 mean -0.35978 sd 0.00000
+    -e^c@-1: n=1 mean -0.02321 sd 0.00000
+    -e^c@-2: n=1 mean -0.36221 sd 0.00000
+    -e^c@-3: n=1 mean -0.05249 sd 0.00000
+    -e^c@-4: n=1 mean -0.95544 sd 0.00000
+    -nu@-1: n=1 mean +0.29443 sd 0.00000
+    -nu@-2: n=1 mean -0.04456 sd 0.00000
+    -nu@-3: n=1 mean +0.26516 sd 0.00000
+    -nu@-4: n=1 mean -0.63779 sd 0.00000
+    -nu^c@-1: n=1 mean +0.45683 sd 0.00000
+    -nu^c@-2: n=1 mean +0.11783 sd 0.00000
+    -nu^c@-3: n=1 mean +0.42755 sd 0.00000
+    -nu^c@-4: n=1 mean -0.47539 sd 0.00000
+    -u@-1: n=3 mean +0.15001 sd 0.15100
+    -u@-2: n=3 mean -0.18899 sd 0.15100
+    -u@-3: n=3 mean +0.12074 sd 0.15100
+    -u@-4: n=3 mean -0.78221 sd 0.15100
+    -u^c@-1: n=3 mean +0.60125 sd 0.15100
+    -u^c@-2: n=3 mean +0.26225 sd 0.15100
+    -u^c@-3: n=3 mean +0.57197 sd 0.15100
+    -u^c@-4: n=3 mean -0.33097 sd 0.15100
+    Higgs_10_6: n=24 mean -0.00000 sd 0.51407
+    W_boson: n=2 mean +0.00000 sd 0.27801
+    d@1: n=3 mean -0.42803 sd 0.15100
+    d@2: n=3 mean -0.08903 sd 0.15100
+    d@3: n=3 mean -0.39875 sd 0.15100
+    d@4: n=3 mean +0.50420 sd 0.15100
+    d^c@1: n=3 mean -0.12121 sd 0.15100
+    d^c@2: n=3 mean +0.21779 sd 0.15100
+    d^c@3: n=3 mean -0.09193 sd 0.15100
+    d^c@4: n=3 mean +0.81101 sd 0.15100
+    e@1: n=1 mean -0.57245 sd 0.00000
+    e@2: n=1 mean -0.23345 sd 0.00000
+    e@3: n=1 mean -0.54317 sd 0.00000
+    e@4: n=1 mean +0.35978 sd 0.00000
+    e^c@1: n=1 mean +0.02321 sd 0.00000
+    e^c@2: n=1 mean +0.36221 sd 0.00000
+    e^c@3: n=1 mean +0.05249 sd 0.00000
+    e^c@4: n=1 mean +0.95544 sd 0.00000
+    gluon: n=6 mean +0.00000 sd 0.26153
+    leptoquark_3_2: n=12 mean +0.00000 sd 0.37364
+    nu@1: n=1 mean -0.29443 sd 0.00000
+    nu@2: n=1 mean +0.04456 sd 0.00000
+    nu@3: n=1 mean -0.26516 sd 0.00000
+    nu@4: n=1 mean +0.63779 sd 0.00000
+    nu^c@1: n=1 mean -0.45683 sd 0.00000
+    nu^c@2: n=1 mean -0.11783 sd 0.00000
+    nu^c@3: n=1 mean -0.42755 sd 0.00000
+    nu^c@4: n=1 mean +0.47539 sd 0.00000
+    other_triplet_or_10_6: n=56 mean -0.00000 sd 0.40793
+    room_carrier: n=12 mean +0.00000 sd 0.61210
+    u@1: n=3 mean -0.15001 sd 0.15100
+    u@2: n=3 mean +0.18899 sd 0.15100
+    u@3: n=3 mean -0.12074 sd 0.15100
+    u@4: n=3 mean +0.78221 sd 0.15100
+    u^c@1: n=3 mean -0.60125 sd 0.15100
+    u^c@2: n=3 mean -0.26225 sd 0.15100
+    u^c@3: n=3 mean -0.57197 sd 0.15100
+    u^c@4: n=3 mean +0.33097 sd 0.15100
+  E8 part of v_+ (simple-root coordinates, hub-normalised = 1 at alpha_4): ['0.3370157649', '0.4639806999', '0.6206948572', '1.0', '0.7524285295', '0.629244613', '0.3876876217', '0.2339713438']; squared length/(E8 part's) 0.1381225708
+     cosines (E8 inner product): b (3,6,8,15,10,6,3,1): cos -0.54304104; omega_4: cos -0.78781003; theta: cos -0.71388754; rho_Weyl (sum of fundamental weights): cos -0.76683489; PF (as root coordinates): cos -0.76586801; PF (as pairings, coordinates over fundamental weights): cos -0.76586801
+  E8 part of v_- (simple-root coordinates, hub-normalised = 1 at alpha_4): ['0.3388815045', '0.5542688266', '0.7414787087', '1.0', '0.8988470389', '0.6102843678', '0.4631295294', '0.1836286316']; squared length/(E8 part's) 0.08683112068
+     cosines (E8 inner product): b (3,6,8,15,10,6,3,1): cos -0.013574403; omega_4: cos -0.65947899; theta: cos -0.46901528; rho_Weyl (sum of fundamental weights): cos -0.69494155; PF (as root coordinates): cos -0.69615858; PF (as pairings, coordinates over fundamental weights): cos -0.69615858
+--- E12, sequential (4,2,3,5,1,6,..,n): expanding eigenvalue 1.26123096113713885194667150307; product with contracting 1.0
+  v_+: <v_+, eps_a>/<v_+, eps_1> a=1..9: ['1.0', '0.869990937355', '0.706019482319', '0.499213606484', '0.238383632937', '-0.0905832052941', '-0.505486366858', '-1.0287750801', '-1.68876300685']
+      consecutive ratios: ['0.869990937355', '0.811525099865', '0.707081913441', '0.477518300464', '-0.379989197153', '5.58035416407', '2.03521825226', '1.64152790976']
+      (s_(a+1)+s_(a-1))/s_a: ['1.96096236071774556', '1.93932969008516071', '1.89178160007791499', '1.7141713806278442', '2.94870040262154052', '2.21441834791288739', '2.13287570447238669']   [sqrt(rho)+1/sqrt(rho) = 2.01348135123971533; rho^(1/2)-ish t for v_-: same]
+  v_-: <v_-, eps_a>/<v_-, eps_1> a=1..9: ['1.0', '0.609188545655', '0.29932344847', '0.0536387905981', '-0.141158725037', '-0.295609037183', '-0.418069012322', '-0.515164610918', '-0.592149399262']
+      consecutive ratios: ['0.609188545655', '0.49134779471', '0.179200095657', '-2.63165376145', '2.09416057778', '1.41426329961', '1.23224777664', '1.14943726085']
+      (s_(a+1)+s_(a-1))/s_a: ['2.13287570447238669', '2.21441834791288739', '2.94870040262154052', '1.7141713806278442', '1.89178160007791499', '1.93932969008516071', '1.96096236071774556']   [sqrt(rho)+1/sqrt(rho) = 2.01348135123971533; rho^(1/2)-ish t for v_-: same]
+  v_+ coordinates (alpha_1..alpha_12) / hub: ['0.41296225', '0.5577629985', '0.7403901857', '1.0', '0.963077777', '0.9165103262', '0.8577780155', '0.7837030067', '0.6902773123', '0.5724459339', '0.4238333513', '0.2363985609']
+--- E13, bipartite G F: expanding eigenvalue 1.28063815626775759670190253271; product with contracting 1.0
+  v_+: <v_+, eps_a>/<v_+, eps_1> a=1..10: ['1.0', '-1.87823036172', '0.902267770992', '-1.17118170274', '0.777108149427', '-0.619075195894', '0.616823962426', '-0.187956925569', '0.411557916707', '0.148686386373']
+      consecutive ratios: ['-1.87823036172', '-0.480381847391', '-1.29804226682', '-0.663524837871', '-0.796639690822', '-0.996363554083', '-0.304717288916', '-2.18963954354', '0.361276943869']
+      (s_(a+1)+s_(a-1))/s_a: ['-1.01279790262011993', '-3.37971959378525696', '-1.43391577625664541', '-2.30374227828244233', '-2.25163618425849713', '-1.30836700683442744', '-5.47136997490585822', '-0.0954192292299302445']   [sqrt(rho)+1/sqrt(rho) = 2.01531606719259851; rho^(1/2)-ish t for v_-: same]
+      constant-t test: spread 4.4586; t = -1.0127979026201199301; mu = None; mu^2 = None
+  v_-: <v_-, eps_a>/<v_-, eps_1> a=1..10: ['1.0', '-0.532416055229', '0.623555942127', '-0.480381847391', '0.329605573688', '-0.413744855404', '0.100071284864', '-0.328406980846', '-0.0791630192991', '-0.219120042511']
+      consecutive ratios: ['-0.532416055229', '-1.17118170274', '-0.770390938385', '-0.686132449588', '-1.25527263018', '-0.241867139995', '-3.28173043137', '0.241051572945', '2.7679596414']
+      (s_(a+1)+s_(a-1))/s_a: ['-3.0494120644615693', '-1.62422941422800934', '-1.98417471640829106', '-2.71271718129811281', '-1.03850683081737417', '-7.41623171177924627', '-0.0636657159705840743', '6.91644947609317134']   [sqrt(rho)+1/sqrt(rho) = 2.01531606719259851; rho^(1/2)-ish t for v_-: same]
+  x_k (coordinate on alpha_k) along the arm alpha_4..alpha_13: ['1.0', '0.974170222', '0.734861459', '0.70178286', '0.514916053', '0.472554337', '0.326637392', '0.272387362', '0.158446555', '0.0889718977']; (q_(k-1)+q_(k+1))/q_k: ['1.78086069442', '2.28063815627', '1.78086069442', '2.28063815627', '1.78086069442', '2.28063815627', '1.78086069442', '2.28063815627']
+  y_k = <v_+, alpha_k> along the arm alpha_4..alpha_13: ['-0.280638156', '0.213478986', '-0.206230165', '0.153788209', '-0.144505092', '0.103555229', '-0.0916669154', '0.0596907774', '-0.0444661492', '0.0194972399']; (q_(k-1)+q_(k+1))/q_k: ['-2.28063815627', '-1.78086069442', '-2.28063815627', '-1.78086069442', '-2.28063815627', '-1.78086069442', '-2.28063815627', '-1.78086069442']
+  step-two test (s_(a+2)+s_(a-2))/s_a, a = 3..8: ['1.9696017153237', '2.1322955710303', '1.954800930268', '2.1954338298802', '1.9270750465956', '2.5026415392642'];  rho + 1/rho = 2.0614988506846
+  odd a: subsequence recurrence constants ['1.9696017153237', '1.954800930268', '1.9270750465956']
+  even a: subsequence recurrence constants ['2.1322955710303', '2.1954338298802', '2.5026415392642']
+  v_+ coordinates (alpha_1..alpha_13) / hub: ['0.3266373919', '0.5615262346', '0.7449416993', '1.0', '0.9741702224', '0.7348614587', '0.70178286', '0.5149160526', '0.4725543369', '0.3266373919', '0.2723873624', '0.1584465554', '0.08897189765']
+  short arms: arm of 2 (alpha_2) = 0.561526234553; arm of 3 (alpha_3, alpha_1) = 0.744941699311, 0.326637391935; ratios along the arm of 3: 0.438473765447
+  <v_+, r> for the 240 roots of E8: 240 distinct values (scale: largest = 1); max 1.0, min -1.0; sum 2.1382e-50; sum of squares 49.0986740191; lead values [('0.199165001793', 1), ('-0.199165001793', 1), ('-0.267356495115', 1), ('0.267356495115', 1), ('-0.155520121603', 1), ('-0.354685123396', 1)]
+  reading A (tick's frame), mean/sd of <v_+, r> by kind (and place for Q, u^c, e^c):
+    L: n=20 mean -0.26638 sd 0.45103
+    Lbar: n=20 mean +0.26638 sd 0.45103
+    Q@0: n=6 mean +0.12813 sd 0.40216
+    Q@1: n=6 mean -0.31034 sd 0.40216
+    Q@2: n=6 mean +0.16578 sd 0.40216
+    Q@3: n=6 mean +0.33977 sd 0.40216
+    Q@4: n=6 mean +0.12063 sd 0.40216
+    Qbar: n=30 mean -0.08879 sd 0.45595
+    W: n=2 mean +0.00000 sd 0.73264
+    X: n=12 mean +0.00000 sd 0.59903
+    d^c: n=30 mean +0.17759 sd 0.31109
+    dbar: n=30 mean -0.17759 sd 0.31109
+    e^c@0: n=1 mean +0.57209 sd 0.00000
+    e^c@1: n=1 mean +0.13362 sd 0.00000
+    e^c@2: n=1 mean +0.60974 sd 0.00000
+    e^c@3: n=1 mean +0.78373 sd 0.00000
+    e^c@4: n=1 mean +0.56459 sd 0.00000
+    ebar: n=5 mean -0.53276 sd 0.21484
+    gluon: n=6 mean -0.00000 sd 0.28743
+    nu^c/singlet: n=20 mean -0.00000 sd 0.33970
+    u^c@0: n=3 mean -0.31583 sd 0.16595
+    u^c@1: n=3 mean -0.75431 sd 0.16595
+    u^c@2: n=3 mean -0.27818 sd 0.16595
+    u^c@3: n=3 mean -0.10419 sd 0.16595
+    u^c@4: n=3 mean -0.32333 sd 0.16595
+    ubar(u): n=15 mean +0.35517 sd 0.27147
+  reading B (old labels), mean/sd by name and copy:
+    -d@-1: n=3 mean +0.42393 sd 0.14516
+    -d@-2: n=3 mean +0.08979 sd 0.14516
+    -d@-3: n=3 mean +0.40376 sd 0.14516
+    -d@-4: n=3 mean -0.53092 sd 0.14516
+    -d^c@-1: n=3 mean +0.13242 sd 0.14516
+    -d^c@-2: n=3 mean -0.20172 sd 0.14516
+    -d^c@-3: n=3 mean +0.11225 sd 0.14516
+    -d^c@-4: n=3 mean -0.82243 sd 0.14516
+    -e@-1: n=1 mean +0.57209 sd 0.00000
+    -e@-2: n=1 mean +0.23796 sd 0.00000
+    -e@-3: n=1 mean +0.55192 sd 0.00000
+    -e@-4: n=1 mean -0.38276 sd 0.00000
+    -e^c@-1: n=1 mean -0.01575 sd 0.00000
+    -e^c@-2: n=1 mean -0.34989 sd 0.00000
+    -e^c@-3: n=1 mean -0.03592 sd 0.00000
+    -e^c@-4: n=1 mean -0.97060 sd 0.00000
+    -nu@-1: n=1 mean +0.30474 sd 0.00000
+    -nu@-2: n=1 mean -0.02940 sd 0.00000
+    -nu@-3: n=1 mean +0.28457 sd 0.00000
+    -nu@-4: n=1 mean -0.65011 sd 0.00000
+    -nu^c@-1: n=1 mean +0.44808 sd 0.00000
+    -nu^c@-2: n=1 mean +0.11394 sd 0.00000
+    -nu^c@-3: n=1 mean +0.42791 sd 0.00000
+    -nu^c@-4: n=1 mean -0.50677 sd 0.00000
+    -u@-1: n=3 mean +0.15657 sd 0.14516
+    -u@-2: n=3 mean -0.17757 sd 0.14516
+    -u@-3: n=3 mean +0.13640 sd 0.14516
+    -u@-4: n=3 mean -0.79828 sd 0.14516
+    -u^c@-1: n=3 mean +0.59624 sd 0.14516
+    -u^c@-2: n=3 mean +0.26211 sd 0.14516
+    -u^c@-3: n=3 mean +0.57607 sd 0.14516
+    -u^c@-4: n=3 mean -0.35861 sd 0.14516
+    Higgs_10_6: n=24 mean +0.00000 sd 0.51971
+    W_boson: n=2 mean +0.00000 sd 0.26736
+    d@1: n=3 mean -0.42393 sd 0.14516
+    d@2: n=3 mean -0.08979 sd 0.14516
+    d@3: n=3 mean -0.40376 sd 0.14516
+    d@4: n=3 mean +0.53092 sd 0.14516
+    d^c@1: n=3 mean -0.13242 sd 0.14516
+    d^c@2: n=3 mean +0.20172 sd 0.14516
+    d^c@3: n=3 mean -0.11225 sd 0.14516
+    d^c@4: n=3 mean +0.82243 sd 0.14516
+    e@1: n=1 mean -0.57209 sd 0.00000
+    e@2: n=1 mean -0.23796 sd 0.00000
+    e@3: n=1 mean -0.55192 sd 0.00000
+    e@4: n=1 mean +0.38276 sd 0.00000
+    e^c@1: n=1 mean +0.01575 sd 0.00000
+    e^c@2: n=1 mean +0.34989 sd 0.00000
+    e^c@3: n=1 mean +0.03592 sd 0.00000
+    e^c@4: n=1 mean +0.97060 sd 0.00000
+    gluon: n=6 mean -0.00000 sd 0.25143
+    leptoquark_3_2: n=12 mean -0.00000 sd 0.36411
+    nu@1: n=1 mean -0.30474 sd 0.00000
+    nu@2: n=1 mean +0.02940 sd 0.00000
+    nu@3: n=1 mean -0.28457 sd 0.00000
+    nu@4: n=1 mean +0.65011 sd 0.00000
+    nu^c@1: n=1 mean -0.44808 sd 0.00000
+    nu^c@2: n=1 mean -0.11394 sd 0.00000
+    nu^c@3: n=1 mean -0.42791 sd 0.00000
+    nu^c@4: n=1 mean +0.50677 sd 0.00000
+    other_triplet_or_10_6: n=56 mean +0.00000 sd 0.41306
+    room_carrier: n=12 mean -0.00000 sd 0.62998
+    u@1: n=3 mean -0.15657 sd 0.14516
+    u@2: n=3 mean +0.17757 sd 0.14516
+    u@3: n=3 mean -0.13640 sd 0.14516
+    u@4: n=3 mean +0.79828 sd 0.14516
+    u^c@1: n=3 mean -0.59624 sd 0.14516
+    u^c@2: n=3 mean -0.26211 sd 0.14516
+    u^c@3: n=3 mean -0.57607 sd 0.14516
+    u^c@4: n=3 mean +0.35861 sd 0.14516
+  E8 part of v_+ (simple-root coordinates, hub-normalised = 1 at alpha_4): ['0.3369816995', '0.4664766729', '0.6240175505', '1.0', '0.7565966188', '0.6295098938', '0.3900561221', '0.234395751']; squared length/(E8 part's) 0.1733475467
+     cosines (E8 inner product): b (3,6,8,15,10,6,3,1): cos -0.53762409; omega_4: cos -0.80481071; theta: cos -0.73061588; rho_Weyl (sum of fundamental weights): cos -0.7856863; PF (as root coordinates): cos -0.78452657; PF (as pairings, coordinates over fundamental weights): cos -0.78452657
+  E8 part of v_- (simple-root coordinates, hub-normalised = 1 at alpha_4): ['0.3388489601', '0.5506808121', '0.7366595405', '1.0', '0.8931705799', '0.6104927846', '0.4604655164', '0.1837587698']; squared length/(E8 part's) 0.1056975267
+     cosines (E8 inner product): b (3,6,8,15,10,6,3,1): cos -0.033441714; omega_4: cos -0.68174778; theta: cos -0.48519625; rho_Weyl (sum of fundamental weights): cos -0.71594215; PF (as root coordinates): cos -0.71729934; PF (as pairings, coordinates over fundamental weights): cos -0.71729934
+--- E13, sequential (4,2,3,5,1,6,..,n): expanding eigenvalue 1.28063815626775759670190253271; product with contracting 1.0
+  v_+: <v_+, eps_a>/<v_+, eps_1> a=1..10: ['1.0', '0.902267770992', '0.777108149427', '0.616823962426', '0.411557916707', '0.148686386373', '-0.187956925569', '-0.619075195894', '-1.17118170274', '-1.87823036172']
+      consecutive ratios: ['0.902267770992', '0.861283284642', '0.793742753671', '0.66722102541', '0.361276943869', '-1.26411657552', '3.29370782173', '1.89182462891', '1.60370534934']
+      (s_(a+1)+s_(a-1))/s_a: ['1.96960171532372902', '1.95480093026803292', '1.92707504659559014', '1.86003067301961968', '1.50384306588083618', '2.50264153926415539', '2.19543382988021622', '2.13229557103026889']   [sqrt(rho)+1/sqrt(rho) = 2.01531606719259851; rho^(1/2)-ish t for v_-: same]
+  v_-: <v_-, eps_a>/<v_-, eps_1> a=1..10: ['1.0', '0.623555942127', '0.329605573688', '0.100071284864', '-0.0791630192991', '-0.219120042511', '-0.328406980846', '-0.413744855404', '-0.480381847391', '-0.532416055229']
+      consecutive ratios: ['0.623555942127', '0.528590221694', '0.303609200975', '-0.791066282464', '2.7679596414', '1.49875372915', '1.25985402119', '1.1610581766', '1.10831843068']
+      (s_(a+1)+s_(a-1))/s_a: ['2.13229557103026889', '2.19543382988021622', '2.50264153926415539', '1.50384306588083618', '1.86003067301961968', '1.92707504659559014', '1.95480093026803292', '1.96960171532372902']   [sqrt(rho)+1/sqrt(rho) = 2.01531606719259851; rho^(1/2)-ish t for v_-: same]
+  v_+ coordinates (alpha_1..alpha_13) / hub: ['0.4183043074', '0.5615262346', '0.7449416993', '1.0', '0.9741702224', '0.9410916236', '0.8987299079', '0.8444798784', '0.7750052206', '0.686033323', '0.572092516', '0.426175571', '0.2393087637']
+======================================================================
+PART 4. Polynomials from above: values at small whole numbers, traces of C_n^k
+E9: P_n(x) = (x^7(x^3-x-1)+(x^3+x^2-1))/(x-1); P_n(1) = 0, P_n(-1) = 0, P_n(2) = 651, P_n(3) = 25168, P_n(5) = 2324256, P_n(7) = 45981216; |P_n(1)| = 0 (the determinant of the Cartan matrix is 0; P_n(1) = det(1 - C) = det Cartan up to sign: True)
+     factored values: P(2) = {3: 1, 7: 1, 31: 1}; P(3) = {2: 4, 11: 2, 13: 1}; P(5) = {2: 5, 3: 1, 11: 1, 31: 1, 71: 1}; P(7) = {2: 5, 3: 3, 19: 1, 2801: 1}
+     Salem factor degree 0; S(1) = None, S(-1) = None, S(2) = None; cyclotomic part Phi1^2 Phi2 Phi3 Phi5
+     |P_n(e^(2 pi i m/30))| for the E8 exponents m = 1,7,11,13,17,19,23,29: [1.2293, 2.40487, 0.50275, 0.67282, 0.67282, 0.50275, 2.40487, 1.2293]
+E10: P_n(x) = (x^8(x^3-x-1)+(x^3+x^2-1))/(x-1); P_n(1) = -1, P_n(-1) = 1, P_n(2) = 1291, P_n(3) = 75469, P_n(5) = 11621131, P_n(7) = 321868121; |P_n(1)| = 1 (the determinant of the Cartan matrix is -1; P_n(1) = det(1 - C) = det Cartan up to sign: True)
+     factored values: P(2) = {1291: 1}; P(3) = {163: 1, 463: 1}; P(5) = {11621131: 1}; P(7) = {659: 1, 488419: 1}
+     Salem factor degree 10; S(1) = -1, S(-1) = 1, S(2) = 1291; cyclotomic part -
+     |P_n(e^(2 pi i m/30))| for the E8 exponents m = 1,7,11,13,17,19,23,29: [2.44512, 3.57433, 0.40898, 0.27977, 0.27977, 0.40898, 3.57433, 2.44512]
+E11: P_n(x) = (x^9(x^3-x-1)+(x^3+x^2-1))/(x-1); P_n(1) = -2, P_n(-1) = 0, P_n(2) = 2571, P_n(3) = 226372, P_n(5) = 58105506, P_n(7) = 2253076456; |P_n(1)| = 2 (the determinant of the Cartan matrix is -2; P_n(1) = det(1 - C) = det Cartan up to sign: True)
+     factored values: P(2) = {3: 1, 857: 1}; P(3) = {2: 2, 17: 1, 3329: 1}; P(5) = {2: 1, 3: 1, 1321: 1, 7331: 1}; P(7) = {2: 3, 563: 1, 500239: 1}
+     Salem factor degree 10; S(1) = -1, S(-1) = 5, S(2) = 857; cyclotomic part Phi2
+     |P_n(e^(2 pi i m/30))| for the E8 exponents m = 1,7,11,13,17,19,23,29: [3.63416, 2.90762, 0.17006, 0.55648, 0.55648, 0.17006, 2.90762, 3.63416]
+E12: P_n(x) = (x^10(x^3-x-1)+(x^3+x^2-1))/(x-1); P_n(1) = -3, P_n(-1) = 1, P_n(2) = 5131, P_n(3) = 679081, P_n(5) = 290527381, P_n(7) = 15771534801; |P_n(1)| = 3 (the determinant of the Cartan matrix is -3; P_n(1) = det(1 - C) = det Cartan up to sign: True)
+     factored values: P(2) = {7: 1, 733: 1}; P(3) = {13: 1, 52237: 1}; P(5) = {31: 1, 9371851: 1}; P(7) = {3: 1, 11: 1, 19: 1, 2411: 1, 10433: 1}
+     Salem factor degree 10; S(1) = -1, S(-1) = 1, S(2) = 733; cyclotomic part Phi3
+     |P_n(e^(2 pi i m/30))| for the E8 exponents m = 1,7,11,13,17,19,23,29: [4.78339, 0.74724, 0.54732, 0.51117, 0.51117, 0.54732, 0.74724, 4.78339]
+E13: P_n(x) = (x^11(x^3-x-1)+(x^3+x^2-1))/(x-1); P_n(1) = -4, P_n(-1) = 0, P_n(2) = 10251, P_n(3) = 2037208, P_n(5) = 1452636756, P_n(7) = 110400743216; |P_n(1)| = 4 (the determinant of the Cartan matrix is -4; P_n(1) = det(1 - C) = det Cartan up to sign: True)
+     factored values: P(2) = {3: 2, 17: 1, 67: 1}; P(3) = {2: 3, 41: 1, 6211: 1}; P(5) = {2: 2, 3: 2, 137: 1, 313: 1, 941: 1}; P(7) = {2: 4, 1201: 1, 5745251: 1}
+     Salem factor degree 8; S(1) = -1, S(-1) = 3, S(2) = 201; cyclotomic part Phi2 Phi8
+     |P_n(e^(2 pi i m/30))| for the E8 exponents m = 1,7,11,13,17,19,23,29: [5.8802, 1.79701, 0.27517, 0.34392, 0.34392, 0.27517, 1.79701, 5.8802]
+E10: tr C^k, k = 1..30: [-1, 1, 2, 1, 4, 4, 6, 1, 2, 6, 10, 4, 12, 8, 7, 17, 16, 22, 18, 26, 30, 34, 45, 52, 54, 66, 83, 92, 115, 129]
+     k = 31..60: [154, 177, 211, 256, 291, 346, 406, 476, 561, 666, 778, 914, 1074, 1266, 1492, 1749, 2067, 2420, 2848, 3356, 3946, 4642, 5458, 6421, 7550, 8884, 10452, 12297, 14454, 17009]
+     recurrence of the characteristic polynomial (order 10) holds: True; Hankel rank of the first 25x25 block (minimal recurrence order) 10; max |tr C^k - rho^k - rho^-k| over k <= 60: 6.32131; tr C^30 = 129; tr C^ord(H_n) (ord 42) = 914; tr C^(n-3) = 6
+E11: tr C^k, k = 1..30: [-1, 1, 2, 1, 4, 4, 6, 9, 2, 6, 10, 16, 12, 22, 22, 25, 33, 40, 56, 66, 72, 100, 114, 144, 179, 222, 272, 330, 405, 504]
+     k = 31..60: [619, 761, 937, 1157, 1411, 1744, 2145, 2642, 3252, 3994, 4919, 6052, 7438, 9164, 11272, 13870, 17060, 20992, 25829, 31781, 39102, 48114, 59200, 72832, 89610, 110266, 135662, 166925, 205378, 252696]
+     recurrence of the characteristic polynomial (order 11) holds: True; Hankel rank of the first 25x25 block (minimal recurrence order) 11; max |tr C^k - rho^k - rho^-k| over k <= 60: 6.9514; tr C^30 = 504; tr C^ord(H_n) (ord 24) = 144; tr C^(n-3) = 9
+E12: tr C^k, k = 1..30: [-1, 1, 2, 1, 4, 4, 6, 9, 11, 6, 10, 16, 25, 22, 37, 41, 50, 67, 75, 106, 135, 166, 206, 264, 329, 417, 524, 666, 840, 1059]
+     k = 31..60: [1332, 1673, 2125, 2670, 3371, 4255, 5364, 6765, 8530, 10754, 13570, 17119, 21585, 27226, 34336, 43310, 54613, 68888, 86883, 109581, 138212, 174305, 219843, 277276, 349705, 441058, 556284, 701598, 884881, 1116031]
+     recurrence of the characteristic polynomial (order 12) holds: True; Hankel rank of the first 25x25 block (minimal recurrence order) 12; max |tr C^k - rho^k - rho^-k| over k <= 60: 7.45971; tr C^30 = 1059; tr C^ord(H_n) (ord 18) = 67; tr C^(n-3) = 11
+E13: tr C^k, k = 1..30: [-1, 1, 2, 1, 4, 4, 6, 9, 11, 16, 10, 16, 25, 36, 37, 57, 67, 85, 113, 136, 177, 232, 298, 384, 479, 625, 794, 1016, 1304, 1669]
+     k = 31..60: [2138, 2745, 3511, 4489, 5751, 7369, 9434, 12085, 15472, 19824, 25378, 32505, 41623, 53296, 68266, 87424, 111953, 143376, 183609, 235141, 301123, 385633, 493853, 632452, 809945, 1037248, 1328330, 1701112, 2178515, 2789881]
+     recurrence of the characteristic polynomial (order 13) holds: True; Hankel rank of the first 25x25 block (minimal recurrence order) 13; max |tr C^k - rho^k - rho^-k| over k <= 60: 8.42272; tr C^30 = 1669; tr C^ord(H_n) (ord 30) = 1669; tr C^(n-3) = 16
+======================================================================
+PART 5a. Candidates, counted BEFORE any measured number is fetched
+candidate counts by class (C2 uses only the bipartite order's v_+ ratios in this build; the sequential order and v_- ratios are listed in part 3 but not counted): {'C1': 35, 'C2': 30, 'C3': 136, 'C4': 2196} ; total 2397
+targets: 6 ratios (m_mu/m_e, m_tau/m_mu, m_c/m_u, m_t/m_c, m_s/m_d, m_b/m_s) -> look-elsewhere count = candidates x targets = 14382
+======================================================================
+PART 5b. Measured values (PDG service; guide only) and the six target ratios
+PDG masses in MeV (value, error): {'e': (0.511, 1.6e-10), 'mu': (105.65838, 2.3e-06), 'tau': (1776.93247, 0.08758019173411406), 'u': (2.16, 0.07), 'd': (4.7, 0.07), 's': (92.9, 0.7), 'c': (1272.9, 4.5), 'b': (4186.0, 6.0), 't': (172603.55959, 273.04780674185605)}
+-- data side, PDG, as given (u, d, s at 2 GeV; c, b at their own mass; t direct)
+   lepton: ln(m2/m1) = 5.331599 +- 0.000000; ln(m3/m2) = 2.822433 +- 0.000049; ratio of the two logs = 0.52938 +- 0.00001 (errors independent: neighbouring ratios share a mass, correlation ignored)
+   up: ln(m2/m1) = 6.378945 +- 0.032600; ln(m3/m2) = 4.909700 +- 0.003873; ratio of the two logs = 0.76967 +- 0.00398 (errors independent: neighbouring ratios share a mass, correlation ignored)
+   down: ln(m2/m1) = 2.983961 +- 0.016691; ln(m3/m2) = 3.807977 +- 0.007670; ratio of the two logs = 1.27615 +- 0.00759 (errors independent: neighbouring ratios share a mass, correlation ignored)
+   generation 1st: ln(m_u/m_d) = -0.7775; ln(m_e/m_d) = -2.2190; ln(m_u/m_e) = 1.4415
+   generation 2nd: ln(m_c/m_s) = 2.6175; ln(m_mu/m_s) = 0.1287; ln(m_c/m_mu) = 2.4888
+   generation 3rd: ln(m_t/m_b) = 3.7193; ln(m_tau/m_b) = -0.8569; ln(m_t/m_tau) = 4.5761
+   Koide Q = (sum m)/(sum s_i sqrt m_i)^2, signed roots lepton: +++: 0.66666 +- 0.00000; -++: 0.70403 +- 0.00000; +-+: 1.77304 +- 0.00003; ++-: 1.93948 +- 0.00004  (2/3 = 0.66667)
+   Koide Q = (sum m)/(sum s_i sqrt m_i)^2, signed roots up: +++: 0.84881 +- 0.00025; -++: 0.85994 +- 0.00025; +-+: 1.19628 +- 0.00049; ++-: 1.21494 +- 0.00050  (2/3 = 0.66667)
+   Koide Q = (sum m)/(sum s_i sqrt m_i)^2, signed roots down: +++: 0.73185 +- 0.00066; -++: 0.82243 +- 0.00080; +-+: 1.30793 +- 0.00204; ++-: 1.53115 +- 0.00260  (2/3 = 0.66667)
+-- data side, FROM MEMORY, common scale M_Z (marked: guide only)
+   lepton: ln(m2/m1) = 5.352363 +- 0.000014; ln(m3/m2) = 2.833192 +- 0.000100; ratio of the two logs = 0.52933 +- 0.00002 (errors independent: neighbouring ratios share a mass, correlation ignored)
+   up: ln(m2/m1) = 6.189088 +- 0.384832; ln(m3/m2) = 5.625399 +- 0.137121; ratio of the two logs = 0.90892 +- 0.06070 (errors independent: neighbouring ratios share a mass, correlation ignored)
+   down: ln(m2/m1) = 2.942622 +- 0.504777; ln(m3/m2) = 3.961679 +- 0.281711; ratio of the two logs = 1.34631 +- 0.25000 (errors independent: neighbouring ratios share a mass, correlation ignored)
+   generation 1st: ln(m_u/m_d) = -0.8257; ln(m_e/m_d) = -1.7851; ln(m_u/m_e) = 0.9594
+   generation 2nd: ln(m_c/m_s) = 2.4208; ln(m_mu/m_s) = 0.6247; ln(m_c/m_mu) = 1.7961
+   generation 3rd: ln(m_t/m_b) = 4.0845; ln(m_tau/m_b) = -0.5038; ln(m_t/m_tau) = 4.5883
+   Koide Q = (sum m)/(sum s_i sqrt m_i)^2, signed roots lepton: +++: 0.66792 +- 0.00001; -++: 0.70480 +- 0.00001; +-+: 1.76719 +- 0.00006; ++-: 1.93007 +- 0.00008  (2/3 = 0.66667)
+   Koide Q = (sum m)/(sum s_i sqrt m_i)^2, signed roots up: +++: 0.88889 +- 0.00653; -++: 0.89791 +- 0.00664; +-+: 1.12927 +- 0.01050; ++-: 1.14220 +- 0.01067  (2/3 = 0.66667)
+   Koide Q = (sum m)/(sum s_i sqrt m_i)^2, signed roots down: +++: 0.74912 +- 0.02467; -++: 0.83512 +- 0.02959; +-+: 1.27819 +- 0.06788; ++-: 1.47500 +- 0.08356  (2/3 = 0.66667)
+Per family: the real statistic S (the larger log-distance of the two ratios to their nearest candidate; relative error = exp(S) - 1) and the share of 10,000 random triples (same spread m3/m1, middle mass log-uniform) with S at most as large; three candidate pools: all 2397, C1 only (35), C1 with the same n for both ratios
+   lepton: ratios 206.7683, 16.8177; all: S = 0.0010 (about 0.10% off), null chance 0.209; C1: S = 0.2385 (about 26.94% off), null chance 0.740; C1 same n: S = 0.4609 (about 58.55% off), null chance 0.897
+   up: ratios 589.3056, 135.5987; all: S = 0.0085 (about 0.86% off), null chance 0.257; C1: S = 0.1590 (about 17.23% off), null chance 0.355; C1 same n: S = 0.1590 (about 17.23% off), null chance 0.154
+   down: ratios 19.7660, 45.0592; all: S = 0.0028 (about 0.28% off), null chance 0.503; C1: S = 0.0760 (about 7.90% off), null chance 0.190; C1 same n: S = 0.0886 (about 9.26% off), null chance 0.152
+   target ln ratio lepton #1 = 5.3316 (ratio 206.768): nearest candidates rho10^12 rho11^4 rho12^11 (= 206.560, off by 0.10%); rho10^8 rho11^6 rho12^12 (= 206.008, off by 0.37%)
+   target ln ratio lepton #2 = 2.8224 (ratio 16.818): nearest candidates rho10^11 rho11^5 rho12^0 (= 16.820, off by 0.02%); rho10^4 rho11^6 rho12^4 (= 16.807, off by 0.07%)
+   target ln ratio up #1 = 6.3789 (ratio 589.306): nearest candidates rho10^11 rho11^11 rho12^10 (= 594.352, off by 0.86%); rho10^12 rho11^9 rho12^11 (= 582.455, off by 1.18%)
+   target ln ratio up #2 = 4.9097 (ratio 135.599): nearest candidates rho10^7 rho11^7 rho12^10 (= 135.465, off by 0.10%); rho10^11 rho11^5 rho12^9 (= 135.828, off by 0.17%)
+   target ln ratio down #1 = 2.9840 (ratio 19.766): nearest candidates rho10^5 rho11^6 rho12^4 (= 19.769, off by 0.02%); rho10^12 rho11^5 rho12^0 (= 19.786, off by 0.10%)
+   target ln ratio down #2 = 3.8080 (ratio 45.059): nearest candidates rho10^1 rho11^12 rho12^5 (= 45.186, off by 0.28%); rho10^12 rho11^0 rho12^8 (= 44.925, off by 0.30%)
+Look-elsewhere: 2397 candidates x 6 targets = 14382 comparisons; with candidates spread over a log-range of about 10.4 and 6 targets, the expected nearest-neighbour miss for random targets is the null above; a hit is a lead only.
+======================================================================
+STEP 6. Solving backwards: ln m(kind, g) = a_kind + sum_i x_i N_i(kind, g), tables N from the structure
+counts: M1 24 tables (4 shapes x 6 orders); M2 156 distinct non-flat (up, down) rung pairs from 1023 link sets x 6 orders = 936 tables; M3 pairs of M1 tables: 276
+tower list for the solved sizes: 113 numbers (k ln rho_n for n = 10..24 and k in {1, n-3, ord H_n, 30, 42, 24, 18}, k ln plastic for 15 k, ln 2, ln golden, pi/30); match = |x| within max(2 sigma_x, 1%) of an entry
+--- data set: PDG errors
+  L (eq 2, unknowns 1, dof 1), M1: 24 tables; chi2/dof of the best three: 1.01e+07 [(0,1,3) triangular; clocks 2,3,5; Coxeter numbers 12,18,30; rungs 1,3,7 -> (e,mu,tau)=(3, 1, 0), x = -2.66580 +- 0.00000]; 1.01e+07 [(0,2,3) rungs 1,5,7 -> (e,mu,tau)=(0, 2, 3), x = 2.66580 +- 0.00000]; 4.5e+08 [(0,1,4) squares -> (e,mu,tau)=(4, 1, 0), x = -1.77720 +- 0.00000]; tables with p > 0.05: 0
+  L (eq 2, unknowns 1, dof 1), M2: 936 tables; chi2/dof of the best three: 1.01e+07 [rowsum+rowsum set#116 up(5, 7, 9) dn(15, 11, 9), x = -1.33290 +- 0.00000]; 1.01e+07 [rowsum+rowsum set#142 up(5, 7, 9) dn(15, 11, 9), x = -1.33290 +- 0.00000]; 1.01e+07 [rowsum+rowsum set#184 up(9, 7, 5) dn(15, 11, 9), x = -1.33290 +- 0.00000]; tables with p > 0.05: 0
+  L with two unknowns: 2 equations, 2 unknowns: exact for any pair of tables with independent difference vectors (a definition, no test).
+  LD (eq 4, unknowns 1, dof 3), M1: 24 tables; chi2/dof of the best three: 3.38e+06 [(0,1,3) triangular; clocks 2,3,5; Coxeter numbers 12,18,30; rungs 1,3,7 -> (e,mu,tau)=(3, 1, 0), x = -2.66580 +- 0.00000]; 3.38e+06 [(0,2,3) rungs 1,5,7 -> (e,mu,tau)=(0, 2, 3), x = 2.66580 +- 0.00000]; 1.5e+08 [(0,1,4) squares -> (e,mu,tau)=(4, 1, 0), x = -1.77720 +- 0.00000]; tables with p > 0.05: 0
+  LD (eq 4, unknowns 1, dof 3), M2: 936 tables; chi2/dof of the best three: 3.38e+06 [rowsum+rowsum set#116 up(5, 7, 9) dn(15, 11, 9), x = -1.33290 +- 0.00000]; 3.38e+06 [rowsum+rowsum set#142 up(5, 7, 9) dn(15, 11, 9), x = -1.33290 +- 0.00000]; 3.38e+06 [rowsum+rowsum set#184 up(9, 7, 5) dn(15, 11, 9), x = -1.33290 +- 0.00000]; tables with p > 0.05: 0
+  LD, M3 two unknowns (dof 2): 267 pairs; best chi2/dof 1.81e+04; pairs with p > 0.05: 0
+  LDU (eq 6, unknowns 1, dof 5), M1: 24 tables; chi2/dof of the best three: 2.1e+06 [(0,1,3) triangular; clocks 2,3,5; Coxeter numbers 12,18,30; rungs 1,3,7 -> (e,mu,tau)=(3, 1, 0), x = -2.66580 +- 0.00000]; 2.1e+06 [(0,2,3) rungs 1,5,7 -> (e,mu,tau)=(0, 2, 3), x = 2.66580 +- 0.00000]; 9.01e+07 [(0,1,4) squares -> (e,mu,tau)=(4, 1, 0), x = -1.77720 +- 0.00000]; tables with p > 0.05: 0
+  LDU (eq 6, unknowns 1, dof 5), M2: 936 tables; chi2/dof of the best three: 2.1e+06 [rowsum+rowsum set#204 up(15, 9, 7) dn(15, 11, 9), x = -1.33290 +- 0.00000]; 2.1e+06 [rowsum+rowsum set#205 up(15, 9, 7) dn(15, 11, 9), x = -1.33290 +- 0.00000]; 2.1e+06 [rowsum+rowsum set#232 up(15, 9, 7) dn(15, 11, 9), x = -1.33290 +- 0.00000]; tables with p > 0.05: 0
+  LDU, M3 two unknowns (dof 4): 267 pairs; best chi2/dof 8.19e+04; pairs with p > 0.05: 0
+--- data set: PDG, quark mass floor 0.15 (my choice)
+  L (eq 2, unknowns 1, dof 1), M1: 24 tables; chi2/dof of the best three: 1.01e+07 [(0,1,3) triangular; clocks 2,3,5; Coxeter numbers 12,18,30; rungs 1,3,7 -> (e,mu,tau)=(3, 1, 0), x = -2.66580 +- 0.00000]; 1.01e+07 [(0,2,3) rungs 1,5,7 -> (e,mu,tau)=(0, 2, 3), x = 2.66580 +- 0.00000]; 4.5e+08 [(0,1,4) squares -> (e,mu,tau)=(4, 1, 0), x = -1.77720 +- 0.00000]; tables with p > 0.05: 0
+  L (eq 2, unknowns 1, dof 1), M2: 936 tables; chi2/dof of the best three: 1.01e+07 [rowsum+rowsum set#116 up(5, 7, 9) dn(15, 11, 9), x = -1.33290 +- 0.00000]; 1.01e+07 [rowsum+rowsum set#142 up(5, 7, 9) dn(15, 11, 9), x = -1.33290 +- 0.00000]; 1.01e+07 [rowsum+rowsum set#184 up(9, 7, 5) dn(15, 11, 9), x = -1.33290 +- 0.00000]; tables with p > 0.05: 0
+  L with two unknowns: 2 equations, 2 unknowns: exact for any pair of tables with independent difference vectors (a definition, no test).
+  LD (eq 4, unknowns 1, dof 3), M1: 24 tables; chi2/dof of the best three: 3.37e+06 [(0,1,3) triangular; clocks 2,3,5; Coxeter numbers 12,18,30; rungs 1,3,7 -> (e,mu,tau)=(3, 1, 0), x = -2.66580 +- 0.00000]; 3.37e+06 [(0,2,3) rungs 1,5,7 -> (e,mu,tau)=(0, 2, 3), x = 2.66580 +- 0.00000]; 1.5e+08 [(0,1,4) squares -> (e,mu,tau)=(4, 1, 0), x = -1.77720 +- 0.00000]; tables with p > 0.05: 0
+  LD (eq 4, unknowns 1, dof 3), M2: 936 tables; chi2/dof of the best three: 3.37e+06 [rowsum+rowsum set#116 up(5, 7, 9) dn(15, 11, 9), x = -1.33290 +- 0.00000]; 3.37e+06 [rowsum+rowsum set#142 up(5, 7, 9) dn(15, 11, 9), x = -1.33290 +- 0.00000]; 3.37e+06 [rowsum+rowsum set#184 up(9, 7, 5) dn(15, 11, 9), x = -1.33290 +- 0.00000]; tables with p > 0.05: 0
+  LD, M3 two unknowns (dof 2): 267 pairs; best chi2/dof 72; pairs with p > 0.05: 0
+  LDU (eq 6, unknowns 1, dof 5), M1: 24 tables; chi2/dof of the best three: 2.02e+06 [(0,1,3) triangular; clocks 2,3,5; Coxeter numbers 12,18,30; rungs 1,3,7 -> (e,mu,tau)=(3, 1, 0), x = -2.66580 +- 0.00000]; 2.02e+06 [(0,2,3) rungs 1,5,7 -> (e,mu,tau)=(0, 2, 3), x = 2.66580 +- 0.00000]; 8.99e+07 [(0,1,4) squares -> (e,mu,tau)=(4, 1, 0), x = -1.77720 +- 0.00000]; tables with p > 0.05: 0
+  LDU (eq 6, unknowns 1, dof 5), M2: 936 tables; chi2/dof of the best three: 2.02e+06 [rowsum+rowsum set#204 up(15, 9, 7) dn(15, 11, 9), x = -1.33290 +- 0.00000]; 2.02e+06 [rowsum+rowsum set#205 up(15, 9, 7) dn(15, 11, 9), x = -1.33290 +- 0.00000]; 2.02e+06 [rowsum+rowsum set#232 up(15, 9, 7) dn(15, 11, 9), x = -1.33290 +- 0.00000]; tables with p > 0.05: 0
+  LDU, M3 two unknowns (dof 4): 267 pairs; best chi2/dof 66.3; pairs with p > 0.05: 0
+--- data set: memory M_Z (marked)
+  L (eq 2, unknowns 1, dof 1), M1: 24 tables; chi2/dof of the best three: 2.43e+06 [(0,1,3) triangular; clocks 2,3,5; Coxeter numbers 12,18,30; rungs 1,3,7 -> (e,mu,tau)=(3, 1, 0), x = -2.67695 +- 0.00001]; 2.43e+06 [(0,2,3) rungs 1,5,7 -> (e,mu,tau)=(0, 2, 3), x = 2.67695 +- 0.00001]; 1.09e+08 [(0,1,4) squares -> (e,mu,tau)=(4, 1, 0), x = -1.78642 +- 0.00000]; tables with p > 0.05: 0
+  L (eq 2, unknowns 1, dof 1), M2: 936 tables; chi2/dof of the best three: 2.43e+06 [rowsum+rowsum set#116 up(5, 7, 9) dn(15, 11, 9), x = -1.33848 +- 0.00000]; 2.43e+06 [rowsum+rowsum set#142 up(5, 7, 9) dn(15, 11, 9), x = -1.33848 +- 0.00000]; 2.43e+06 [rowsum+rowsum set#184 up(9, 7, 5) dn(15, 11, 9), x = -1.33848 +- 0.00000]; tables with p > 0.05: 0
+  L with two unknowns: 2 equations, 2 unknowns: exact for any pair of tables with independent difference vectors (a definition, no test).
+  LD (eq 4, unknowns 1, dof 3), M1: 24 tables; chi2/dof of the best three: 8.1e+05 [(0,1,3) triangular; clocks 2,3,5; Coxeter numbers 12,18,30; rungs 1,3,7 -> (e,mu,tau)=(3, 1, 0), x = -2.67695 +- 0.00001]; 8.1e+05 [(0,2,3) rungs 1,5,7 -> (e,mu,tau)=(0, 2, 3), x = 2.67695 +- 0.00001]; 3.62e+07 [(0,1,4) squares -> (e,mu,tau)=(4, 1, 0), x = -1.78642 +- 0.00000]; tables with p > 0.05: 0
+  LD (eq 4, unknowns 1, dof 3), M2: 936 tables; chi2/dof of the best three: 8.1e+05 [rowsum+rowsum set#116 up(5, 7, 9) dn(15, 11, 9), x = -1.33848 +- 0.00000]; 8.1e+05 [rowsum+rowsum set#142 up(5, 7, 9) dn(15, 11, 9), x = -1.33848 +- 0.00000]; 8.1e+05 [rowsum+rowsum set#184 up(9, 7, 5) dn(15, 11, 9), x = -1.33848 +- 0.00000]; tables with p > 0.05: 0
+  LD, M3 two unknowns (dof 2): 267 pairs; best chi2/dof 19.4; pairs with p > 0.05: 0
+  LDU (eq 6, unknowns 1, dof 5), M1: 24 tables; chi2/dof of the best three: 4.86e+05 [(0,1,3) triangular; clocks 2,3,5; Coxeter numbers 12,18,30; rungs 1,3,7 -> (e,mu,tau)=(3, 1, 0), x = -2.67695 +- 0.00001]; 4.86e+05 [(0,2,3) rungs 1,5,7 -> (e,mu,tau)=(0, 2, 3), x = 2.67695 +- 0.00001]; 2.17e+07 [(0,1,4) squares -> (e,mu,tau)=(4, 1, 0), x = -1.78642 +- 0.00000]; tables with p > 0.05: 0
+  LDU (eq 6, unknowns 1, dof 5), M2: 936 tables; chi2/dof of the best three: 4.86e+05 [rowsum+rowsum set#204 up(15, 9, 7) dn(15, 11, 9), x = -1.33848 +- 0.00000]; 4.86e+05 [rowsum+rowsum set#205 up(15, 9, 7) dn(15, 11, 9), x = -1.33848 +- 0.00000]; 4.86e+05 [rowsum+rowsum set#232 up(15, 9, 7) dn(15, 11, 9), x = -1.33848 +- 0.00000]; tables with p > 0.05: 0
+  LDU, M3 two unknowns (dof 4): 267 pairs; best chi2/dof 115; pairs with p > 0.05: 0
+-- leptons alone (the only precise numbers): misfit of the log-ratio Delta_2/Delta_1 and match of x to the tower list; null of 10,000 random triples with the same spread m_tau/m_e
+   real data: R = ln(m_tau/m_mu)/ln(m_mu/m_e) = 0.52938; tables with a predicted n2/n1 within 1% of R: 0 ([]); of those with x matching a tower-list entry within 1%: 0
+   best relative misfit of R over all 960 tables: 5.55%
+   null (10,000): share with at least as many 1%-fitting tables as the real data (0): 1.000; with at least as many list matches (0): 1.000; with best misfit at most the real 5.55%: 0.116; mean number of 1%-fitting tables 0.42
+-- count: precise independent numbers the data supply: 2 (ln m_mu/m_e to 2e-08, ln m_tau/m_mu to 5e-05); the quark ratios carry 1 to 40% errors and scheme dependence (u, d, s at 2 GeV vs c, b, t at their own scales) so they constrain at most to the factor of two; unknowns per model: M1/M2 one x (plus three offsets a_kind absorbed by taking ratios); M3 two. So with leptons alone a one-unknown model is testable once (1 dof); a two-unknown model on leptons is a definition; a model is testable beyond leptons only to the quark precision.

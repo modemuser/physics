@@ -1,0 +1,5 @@
+root t_r = (V*X - sqrt(-V**2*Y**2 + X**2 + Y**2))/(V**2 - 1) 
+   D_ret/r_ret - 1/R_rest at three points: [-8*sqrt(89)/89, -8*sqrt(241)/241, -4*sqrt(5)/25]  (t_r at V=3/5, X=1, Y=2: 2.01061910376769 )
+root t_r = (V*X + sqrt(-V**2*Y**2 + X**2 + Y**2))/(V**2 - 1) 
+   D_ret/r_ret - 1/R_rest at three points: [0, 0, 0]  (t_r at V=3/5, X=1, Y=2: -3.88561910376769 )
+1/R_rest to V^2: (-V**2*c**2 + 2)/(2*r)  (c = n.V/|V|)

@@ -1,0 +1,2377 @@
+{
+  "trial": 24,
+  "wave": "28A",
+  "phase": "2G",
+  "open_debt_1": "Open Debt #1: The step from the One (1, 0, whole ticks) to E_8 / E_{10}..E_{13} is NOT solid; it is the biggest open debt of the entire project.",
+  "shape_not_a_result_warning": "All physics labels (gravity, graviton, dual graviton, Einstein, Weyl, spin-2, light bending, frame dragging, energy, momentum) describe structural shapes, not derived physics results. ZERO comparisons with measured physical constants.",
+  "total_runtime_s": 140.979,
+  "part_24a": {
+    "timing_s": 15.212,
+    "diagrams_E8_to_E13": {
+      "E_8": {
+        "rank": 8,
+        "det": 1,
+        "signature_pos_zero_neg": [
+          8,
+          0,
+          0
+        ]
+      },
+      "E_9": {
+        "rank": 9,
+        "det": 0,
+        "signature_pos_zero_neg": [
+          8,
+          1,
+          0
+        ]
+      },
+      "E_10": {
+        "rank": 10,
+        "det": -1,
+        "signature_pos_zero_neg": [
+          9,
+          0,
+          1
+        ]
+      },
+      "E_11": {
+        "rank": 11,
+        "det": -2,
+        "signature_pos_zero_neg": [
+          10,
+          0,
+          1
+        ]
+      },
+      "E_12": {
+        "rank": 12,
+        "det": -3,
+        "signature_pos_zero_neg": [
+          11,
+          0,
+          1
+        ]
+      },
+      "E_13": {
+        "rank": 13,
+        "det": -4,
+        "signature_pos_zero_neg": [
+          12,
+          0,
+          1
+        ]
+      }
+    },
+    "gravity_line_cuts": {
+      "E11_4D_E7xA3": {
+        "parent": "E_11",
+        "deleted_node_1based": 8,
+        "components": [
+          {
+            "name": "E7",
+            "nodes_1based": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "rank": 7,
+            "det": 2,
+            "signature": [
+              7,
+              0,
+              0
+            ],
+            "roots_total": 126,
+            "roots_pos": 63,
+            "lie_dim": 133
+          },
+          {
+            "name": "A3_SL4",
+            "nodes_1based": [
+              9,
+              10,
+              11
+            ],
+            "rank": 3,
+            "det": 4,
+            "signature": [
+              3,
+              0,
+              0
+            ],
+            "roots_total": 12,
+            "roots_pos": 6,
+            "lie_dim": 15
+          }
+        ]
+      },
+      "E12_4D_E8xA3": {
+        "parent": "E_12",
+        "deleted_node_1based": 9,
+        "components": [
+          {
+            "name": "E8",
+            "nodes_1based": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "rank": 8,
+            "det": 1,
+            "signature": [
+              8,
+              0,
+              0
+            ],
+            "roots_total": 240,
+            "roots_pos": 120,
+            "lie_dim": 248
+          },
+          {
+            "name": "A3_SL4",
+            "nodes_1based": [
+              10,
+              11,
+              12
+            ],
+            "rank": 3,
+            "det": 4,
+            "signature": [
+              3,
+              0,
+              0
+            ],
+            "roots_total": 12,
+            "roots_pos": 6,
+            "lie_dim": 15
+          }
+        ]
+      },
+      "E11_5D_E6xA4": {
+        "parent": "E_11",
+        "deleted_node_1based": 7,
+        "components": [
+          {
+            "name": "E6",
+            "nodes_1based": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "rank": 6,
+            "det": 3,
+            "signature": [
+              6,
+              0,
+              0
+            ],
+            "roots_total": 72,
+            "roots_pos": 36,
+            "lie_dim": 78
+          },
+          {
+            "name": "A4_SL5",
+            "nodes_1based": [
+              8,
+              9,
+              10,
+              11
+            ],
+            "rank": 4,
+            "det": 5,
+            "signature": [
+              4,
+              0,
+              0
+            ],
+            "roots_total": 20,
+            "roots_pos": 10,
+            "lie_dim": 24
+          }
+        ]
+      },
+      "E11_11D_A10": {
+        "parent": "E_11",
+        "deleted_node_1based": 2,
+        "components": [
+          {
+            "name": "A10_SL11",
+            "nodes_1based": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "rank": 10,
+            "det": 11,
+            "signature": [
+              10,
+              0,
+              0
+            ],
+            "roots_total": 110,
+            "roots_pos": 55,
+            "lie_dim": 120
+          }
+        ]
+      },
+      "E12_5D_E7xA4": {
+        "parent": "E_12",
+        "deleted_node_1based": 8,
+        "components": [
+          {
+            "name": "E7",
+            "nodes_1based": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "rank": 7,
+            "det": 2,
+            "signature": [
+              7,
+              0,
+              0
+            ],
+            "roots_total": 126,
+            "roots_pos": 63,
+            "lie_dim": 133
+          },
+          {
+            "name": "A4_SL5",
+            "nodes_1based": [
+              9,
+              10,
+              11,
+              12
+            ],
+            "rank": 4,
+            "det": 5,
+            "signature": [
+              4,
+              0,
+              0
+            ],
+            "roots_total": 20,
+            "roots_pos": 10,
+            "lie_dim": 24
+          }
+        ]
+      },
+      "E12_12D_A11": {
+        "parent": "E_12",
+        "deleted_node_1based": 2,
+        "components": [
+          {
+            "name": "A11_SL12",
+            "nodes_1based": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "rank": 11,
+            "det": 12,
+            "signature": [
+              11,
+              0,
+              0
+            ],
+            "roots_total": 132,
+            "roots_pos": 66,
+            "lie_dim": 143
+          }
+        ]
+      }
+    },
+    "peterson_validation": {
+      "E9_mult_delta": 8,
+      "E9_mult_2delta": 8,
+      "E10_L2_max_mult_by_M2": {
+        "-2": 1,
+        "0": 8,
+        "2": 44,
+        "4": 192
+      }
+    },
+    "E11_4D_E7xA3_levels_0_to_4": {
+      "l=0": {
+        "distinct_root_vectors": 69,
+        "positive_real_roots": 69,
+        "total_states_with_mult": 69,
+        "irreps": [
+          {
+            "note": "g_0 positive roots (E_7 Adj/2 + A_3 Adj/2)",
+            "E7_pos": 63,
+            "A3_pos": 6
+          }
+        ]
+      },
+      "l=1": {
+        "distinct_root_vectors": 224,
+        "positive_real_roots": 224,
+        "total_states_with_mult": 224,
+        "irreps": [
+          {
+            "lowest_root": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E7": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "A3": [
+                1,
+                0,
+                0
+              ]
+            },
+            "dim": 224,
+            "copies": 1,
+            "real_weights": 224,
+            "null_states": 0,
+            "imag_states": 0
+          }
+        ]
+      },
+      "l=2": {
+        "distinct_root_vectors": 766,
+        "positive_real_roots": 760,
+        "total_states_with_mult": 808,
+        "irreps": [
+          {
+            "lowest_root": [
+              0,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1,
+              0,
+              0
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E7": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                0,
+                1,
+                0
+              ]
+            },
+            "dim": 798,
+            "copies": 1,
+            "real_weights": 756,
+            "null_states": 42,
+            "imag_states": 0
+          },
+          {
+            "lowest_root": [
+              2,
+              3,
+              4,
+              6,
+              5,
+              4,
+              3,
+              2,
+              0,
+              0,
+              0
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E7": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dim": 10,
+            "copies": 1,
+            "real_weights": 4,
+            "null_states": 6,
+            "imag_states": 0
+          }
+        ]
+      },
+      "l=3": {
+        "distinct_root_vectors": 3200,
+        "positive_real_roots": 2976,
+        "total_states_with_mult": 4768,
+        "irreps": [
+          {
+            "lowest_root": [
+              1,
+              1,
+              2,
+              3,
+              3,
+              3,
+              3,
+              3,
+              2,
+              1,
+              0
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E7": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                0,
+                0,
+                1
+              ]
+            },
+            "dim": 3648,
+            "copies": 1,
+            "real_weights": 2304,
+            "null_states": 1344,
+            "imag_states": 0
+          },
+          {
+            "lowest_root": [
+              2,
+              3,
+              4,
+              6,
+              5,
+              4,
+              3,
+              3,
+              1,
+              0,
+              0
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E7": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "A3": [
+                1,
+                1,
+                0
+              ]
+            },
+            "dim": 1120,
+            "copies": 1,
+            "real_weights": 672,
+            "null_states": 448,
+            "imag_states": 0
+          }
+        ]
+      },
+      "l=4": {
+        "distinct_root_vectors": 14269,
+        "positive_real_roots": 11856,
+        "total_states_with_mult": 36578,
+        "irreps": [
+          {
+            "lowest_root": [
+              1,
+              2,
+              2,
+              4,
+              4,
+              4,
+              4,
+              4,
+              3,
+              2,
+              1
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E7": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                0,
+                0,
+                0
+              ]
+            },
+            "dim": 8645,
+            "copies": 1,
+            "real_weights": 2016,
+            "null_states": 3780,
+            "imag_states": 2849
+          },
+          {
+            "lowest_root": [
+              2,
+              3,
+              4,
+              6,
+              5,
+              4,
+              4,
+              4,
+              2,
+              1,
+              0
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E7": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "A3": [
+                1,
+                0,
+                1
+              ]
+            },
+            "dim": 23085,
+            "copies": 1,
+            "real_weights": 9072,
+            "null_states": 11340,
+            "imag_states": 2673
+          },
+          {
+            "lowest_root": [
+              2,
+              4,
+              5,
+              8,
+              7,
+              6,
+              5,
+              4,
+              2,
+              0,
+              0
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E7": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                0,
+                2,
+                0
+              ]
+            },
+            "dim": 2660,
+            "copies": 1,
+            "real_weights": 756,
+            "null_states": 1554,
+            "imag_states": 350
+          },
+          {
+            "lowest_root": [
+              2,
+              4,
+              5,
+              8,
+              7,
+              6,
+              5,
+              4,
+              2,
+              1,
+              0
+            ],
+            "alpha_sq": 0,
+            "labels": {
+              "E7": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                1,
+                0,
+                1
+              ]
+            },
+            "dim": 1995,
+            "copies": 1,
+            "real_weights": 0,
+            "null_states": 1512,
+            "imag_states": 483
+          },
+          {
+            "lowest_root": [
+              2,
+              4,
+              5,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "alpha_sq": -2,
+            "labels": {
+              "E7": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                0,
+                0,
+                0
+              ]
+            },
+            "dim": 133,
+            "copies": 1,
+            "real_weights": 0,
+            "null_states": 0,
+            "imag_states": 133
+          },
+          {
+            "lowest_root": [
+              4,
+              6,
+              8,
+              12,
+              10,
+              8,
+              6,
+              4,
+              1,
+              0,
+              0
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E7": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                2,
+                1,
+                0
+              ]
+            },
+            "dim": 45,
+            "copies": 1,
+            "real_weights": 12,
+            "null_states": 6,
+            "imag_states": 27
+          },
+          {
+            "lowest_root": [
+              4,
+              6,
+              8,
+              12,
+              10,
+              8,
+              6,
+              4,
+              2,
+              1,
+              0
+            ],
+            "alpha_sq": -2,
+            "labels": {
+              "E7": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                1,
+                0,
+                1
+              ]
+            },
+            "dim": 15,
+            "copies": 1,
+            "real_weights": 0,
+            "null_states": 0,
+            "imag_states": 15
+          }
+        ]
+      }
+    },
+    "E11_11D_A10_levels_0_to_3": {
+      "l=0": {
+        "distinct_root_vectors": 55,
+        "positive_real_roots": 55,
+        "total_states_with_mult": 55,
+        "irreps": [
+          {
+            "note": "g_0 positive roots (A_10 Adj/2)",
+            "A10_pos": 55
+          }
+        ]
+      },
+      "l=1": {
+        "distinct_root_vectors": 165,
+        "positive_real_roots": 165,
+        "total_states_with_mult": 165,
+        "irreps": [
+          {
+            "lowest_root": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "A10": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "dim": 165,
+            "copies": 1,
+            "real_weights": 165,
+            "null_states": 0,
+            "imag_states": 0
+          }
+        ]
+      },
+      "l=2": {
+        "distinct_root_vectors": 462,
+        "positive_real_roots": 462,
+        "total_states_with_mult": 462,
+        "irreps": [
+          {
+            "lowest_root": [
+              1,
+              2,
+              2,
+              3,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "A10": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "dim": 462,
+            "copies": 1,
+            "real_weights": 462,
+            "null_states": 0,
+            "imag_states": 0
+          }
+        ]
+      },
+      "l=3": {
+        "distinct_root_vectors": 1375,
+        "positive_real_roots": 1320,
+        "total_states_with_mult": 1760,
+        "irreps": [
+          {
+            "lowest_root": [
+              1,
+              3,
+              3,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0,
+              0,
+              0
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "A10": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ]
+            },
+            "dim": 1760,
+            "copies": 1,
+            "real_weights": 1320,
+            "null_states": 440,
+            "imag_states": 0
+          }
+        ]
+      }
+    },
+    "E11_11D_dual_graviton_lowest_eq_e8_RHO": true,
+    "E12_4D_E8xA3_levels_0_to_2": {
+      "l=0": {
+        "distinct_root_vectors": 126,
+        "positive_real_roots": 126,
+        "total_states_with_mult": 126,
+        "irreps": [
+          {
+            "note": "g_0 positive roots (E_8 Adj/2 + A_3 Adj/2)",
+            "E8_pos": 120,
+            "A3_pos": 6
+          }
+        ]
+      },
+      "l=1": {
+        "distinct_root_vectors": 964,
+        "positive_real_roots": 960,
+        "total_states_with_mult": 992,
+        "irreps": [
+          {
+            "lowest_root": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E8": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "A3": [
+                1,
+                0,
+                0
+              ]
+            },
+            "dim": 992,
+            "copies": 1,
+            "real_weights": 960,
+            "null_states": 32,
+            "imag_states": 0
+          }
+        ]
+      },
+      "l=2": {
+        "distinct_root_vectors": 15370,
+        "positive_real_roots": 13920,
+        "total_states_with_mult": 25736,
+        "irreps": [
+          {
+            "lowest_root": [
+              0,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1,
+              0,
+              0
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E8": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                0,
+                1,
+                0
+              ]
+            },
+            "dim": 23250,
+            "copies": 1,
+            "real_weights": 12960,
+            "null_states": 10080,
+            "imag_states": 210
+          },
+          {
+            "lowest_root": [
+              2,
+              3,
+              4,
+              6,
+              5,
+              4,
+              3,
+              2,
+              2,
+              0,
+              0,
+              0
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E8": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "A3": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dim": 2480,
+            "copies": 1,
+            "real_weights": 960,
+            "null_states": 1472,
+            "imag_states": 48
+          },
+          {
+            "lowest_root": [
+              4,
+              6,
+              8,
+              12,
+              10,
+              8,
+              6,
+              4,
+              2,
+              1,
+              0,
+              0
+            ],
+            "alpha_sq": -2,
+            "labels": {
+              "E8": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                0,
+                1,
+                0
+              ]
+            },
+            "dim": 6,
+            "copies": 1,
+            "real_weights": 0,
+            "null_states": 0,
+            "imag_states": 6
+          }
+        ]
+      }
+    },
+    "l1_E11_in_E12_4D_E7xA3": {
+      "n8=0": {
+        "positive_real_roots": 4,
+        "total_states_with_mult": 4,
+        "irreps": [
+          {
+            "lowest_root": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E7": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                0,
+                0,
+                1
+              ]
+            },
+            "dim": 4,
+            "copies": 1,
+            "real_weights": 4,
+            "null_states": 0,
+            "imag_states": 0
+          }
+        ]
+      },
+      "n8=1": {
+        "positive_real_roots": 56,
+        "total_states_with_mult": 56,
+        "irreps": [
+          {
+            "lowest_root": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E7": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "A3": [
+                0,
+                0,
+                0
+              ]
+            },
+            "dim": 56,
+            "copies": 1,
+            "real_weights": 56,
+            "null_states": 0,
+            "imag_states": 0
+          }
+        ]
+      },
+      "n8=2": {
+        "positive_real_roots": 504,
+        "total_states_with_mult": 536,
+        "irreps": [
+          {
+            "lowest_root": [
+              0,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E7": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                1,
+                0,
+                0
+              ]
+            },
+            "dim": 532,
+            "copies": 1,
+            "real_weights": 504,
+            "null_states": 28,
+            "imag_states": 0
+          },
+          {
+            "lowest_root": [
+              2,
+              3,
+              4,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "alpha_sq": 0,
+            "labels": {
+              "E7": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                1,
+                0,
+                0
+              ]
+            },
+            "dim": 4,
+            "copies": 1,
+            "real_weights": 0,
+            "null_states": 4,
+            "imag_states": 0
+          }
+        ]
+      }
+    },
+    "l1_E11_in_E12_11D_A10": {
+      "n2=0": {
+        "positive_real_roots": 11,
+        "total_states_with_mult": 11,
+        "irreps": [
+          {
+            "lowest_root": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "A10": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "dim": 11,
+            "copies": 1,
+            "real_weights": 11,
+            "null_states": 0,
+            "imag_states": 0
+          }
+        ]
+      },
+      "n2=1": {
+        "positive_real_roots": 55,
+        "total_states_with_mult": 55,
+        "irreps": [
+          {
+            "lowest_root": [
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "A10": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "dim": 55,
+            "copies": 1,
+            "real_weights": 55,
+            "null_states": 0,
+            "imag_states": 0
+          }
+        ]
+      },
+      "n2=2": {
+        "positive_real_roots": 462,
+        "total_states_with_mult": 462,
+        "irreps": [
+          {
+            "lowest_root": [
+              1,
+              2,
+              2,
+              3,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "A10": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "dim": 462,
+            "copies": 1,
+            "real_weights": 462,
+            "null_states": 0,
+            "imag_states": 0
+          }
+        ]
+      }
+    },
+    "l1_E12_in_E13_4D_E8xA3": {
+      "n9=0": {
+        "positive_real_roots": 4,
+        "total_states_with_mult": 4,
+        "irreps": [
+          {
+            "lowest_root": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E8": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                0,
+                0,
+                1
+              ]
+            },
+            "dim": 4,
+            "copies": 1,
+            "real_weights": 4,
+            "null_states": 0,
+            "imag_states": 0
+          }
+        ]
+      },
+      "n9=1": {
+        "positive_real_roots": 240,
+        "total_states_with_mult": 248,
+        "irreps": [
+          {
+            "lowest_root": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E8": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "A3": [
+                0,
+                0,
+                0
+              ]
+            },
+            "dim": 248,
+            "copies": 1,
+            "real_weights": 240,
+            "null_states": 8,
+            "imag_states": 0
+          }
+        ]
+      },
+      "n9=2": {
+        "positive_real_roots": 8640,
+        "total_states_with_mult": 16496,
+        "irreps": [
+          {
+            "lowest_root": [
+              0,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "alpha_sq": 2,
+            "labels": {
+              "E8": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                1,
+                0,
+                0
+              ]
+            },
+            "dim": 15500,
+            "copies": 1,
+            "real_weights": 8640,
+            "null_states": 6720,
+            "imag_states": 140
+          },
+          {
+            "lowest_root": [
+              2,
+              3,
+              4,
+              6,
+              5,
+              4,
+              3,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "alpha_sq": 0,
+            "labels": {
+              "E8": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "A3": [
+                1,
+                0,
+                0
+              ]
+            },
+            "dim": 992,
+            "copies": 1,
+            "real_weights": 0,
+            "null_states": 960,
+            "imag_states": 32
+          },
+          {
+            "lowest_root": [
+              4,
+              6,
+              8,
+              12,
+              10,
+              8,
+              6,
+              4,
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "alpha_sq": -2,
+            "labels": {
+              "E8": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "A3": [
+                1,
+                0,
+                0
+              ]
+            },
+            "dim": 4,
+            "copies": 1,
+            "real_weights": 0,
+            "null_states": 0,
+            "imag_states": 4
+          }
+        ]
+      }
+    },
+    "involution_temporal_audit": {
+      "standard_Ic_SO4": {
+        "dim": 6,
+        "killing_signature_pos_zero_neg": [
+          0,
+          0,
+          6
+        ],
+        "gen_square_traces": [
+          -2,
+          -2,
+          -2,
+          -2,
+          -2,
+          -2
+        ]
+      },
+      "temporal_Omega_t_SO1_3": {
+        "dim": 6,
+        "killing_signature_pos_zero_neg": [
+          3,
+          0,
+          3
+        ],
+        "gen_square_traces": [
+          2,
+          2,
+          2,
+          -2,
+          -2,
+          -2
+        ]
+      },
+      "temporal_sign_is_put_in": true
+    },
+    "e11_all_single_node_cuts": {
+      "del_1": [
+        {
+          "nodes_1b": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "det": 4,
+          "sig": [
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "del_2": [
+        {
+          "nodes_1b": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "det": 11,
+          "sig": [
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "del_3": [
+        {
+          "nodes_1b": [
+            1
+          ],
+          "det": 2,
+          "sig": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "nodes_1b": [
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "det": 10,
+          "sig": [
+            9,
+            0,
+            0
+          ]
+        }
+      ],
+      "del_4": [
+        {
+          "nodes_1b": [
+            1,
+            3
+          ],
+          "det": 3,
+          "sig": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "nodes_1b": [
+            2
+          ],
+          "det": 2,
+          "sig": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "nodes_1b": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "det": 8,
+          "sig": [
+            7,
+            0,
+            0
+          ]
+        }
+      ],
+      "del_5": [
+        {
+          "nodes_1b": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "det": 5,
+          "sig": [
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "nodes_1b": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "det": 7,
+          "sig": [
+            6,
+            0,
+            0
+          ]
+        }
+      ],
+      "del_6": [
+        {
+          "nodes_1b": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "det": 4,
+          "sig": [
+            5,
+            0,
+            0
+          ]
+        },
+        {
+          "nodes_1b": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "det": 6,
+          "sig": [
+            5,
+            0,
+            0
+          ]
+        }
+      ],
+      "del_7": [
+        {
+          "nodes_1b": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "det": 3,
+          "sig": [
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "nodes_1b": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "det": 5,
+          "sig": [
+            4,
+            0,
+            0
+          ]
+        }
+      ],
+      "del_8": [
+        {
+          "nodes_1b": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "det": 2,
+          "sig": [
+            7,
+            0,
+            0
+          ]
+        },
+        {
+          "nodes_1b": [
+            9,
+            10,
+            11
+          ],
+          "det": 4,
+          "sig": [
+            3,
+            0,
+            0
+          ]
+        }
+      ],
+      "del_9": [
+        {
+          "nodes_1b": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "det": 1,
+          "sig": [
+            8,
+            0,
+            0
+          ]
+        },
+        {
+          "nodes_1b": [
+            10,
+            11
+          ],
+          "det": 3,
+          "sig": [
+            2,
+            0,
+            0
+          ]
+        }
+      ],
+      "del_10": [
+        {
+          "nodes_1b": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "det": 0,
+          "sig": [
+            8,
+            1,
+            0
+          ]
+        },
+        {
+          "nodes_1b": [
+            11
+          ],
+          "det": 2,
+          "sig": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "del_11": [
+        {
+          "nodes_1b": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "det": -1,
+          "sig": [
+            9,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "honest_put_in_verdict": {
+      "cut_node_forced_by_E11_or_Ic": false,
+      "temporal_SO13_forced_by_Ic": false,
+      "l1_truncation_to_4_coords_forced": false
+    }
+  },
+  "part_24b_test1_weyl_duality": {
+    "timing_s": 47.249,
+    "bloch_curl_A3": {
+      "max_tt_err": 3.3306690738754696e-16,
+      "max_vec_err": 1.3877787807814457e-16,
+      "max_m0_err": 3.2416138150208676e-17,
+      "samples": [
+        {
+          "k": "z_0.1",
+          "K_norm": 0.09983342,
+          "eigs": [
+            -0.09983342,
+            -0.04991671,
+            0.0,
+            0.04991671,
+            0.09983342
+          ]
+        },
+        {
+          "k": "z_0.4",
+          "K_norm": 0.38941834,
+          "eigs": [
+            -0.38941834,
+            -0.19470917,
+            0.0,
+            0.19470917,
+            0.38941834
+          ]
+        },
+        {
+          "k": "110_0.3",
+          "K_norm": 0.29441786,
+          "eigs": [
+            -0.29441786,
+            -0.14720893,
+            0.0,
+            0.14720893,
+            0.29441786
+          ]
+        },
+        {
+          "k": "111_0.3",
+          "K_norm": 0.2940359,
+          "eigs": [
+            -0.2940359,
+            -0.14701795,
+            0.0,
+            0.14701795,
+            0.2940359
+          ]
+        },
+        {
+          "k": "gen_0.5",
+          "K_norm": 0.46788778,
+          "eigs": [
+            -0.46788778,
+            -0.23394389,
+            -0.0,
+            0.23394389,
+            0.46788778
+          ]
+        },
+        {
+          "k": "zb_pi_0_0",
+          "K_norm": 0.0,
+          "eigs": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "symplectic_leapfrog": {
+      "dt": 0.4,
+      "max_rel_energy_err": 2.0332656189787296e-15,
+      "max_trace_err": 2.220446049250313e-16,
+      "causal_cone_half_step_1hop_leak": 0.0,
+      "causal_cone_full_tick_2hop_leak": 0.0
+    },
+    "tt_plane_waves_z": {
+      "plus": {
+        "c_measured": 0.392214,
+        "c_theory_dt": 0.4,
+        "rel_err": 0.019466,
+        "max_div": 1.209078188213302e-17,
+        "max_tr": 0.0,
+        "max_ghost_vec_m0": 1.2130204609797735e-17
+      },
+      "cross": {
+        "c_measured": 0.392214,
+        "c_theory_dt": 0.4,
+        "rel_err": 0.019466,
+        "max_div": 1.209078188213302e-17,
+        "max_tr": 0.0,
+        "max_ghost_vec_m0": 1.2130204609797735e-17
+      }
+    },
+    "driven_ebv_weyl_tidal": {
+      "adjoint_gradS_div_err": 9.992007221626409e-16,
+      "point_source": {
+        "p_weyl_x": 3.877424,
+        "r2_weyl_x": 0.858735,
+        "x_axis_samples": [
+          {
+            "r": 4,
+            "Err": -83.57986105,
+            "Ett": 41.78993052,
+            "Epp": 41.78993052,
+            "ratio_Err_over_Ett": -2.0
+          },
+          {
+            "r": 6,
+            "Err": 62.80215825,
+            "Ett": -31.40107912,
+            "Epp": -31.40107912,
+            "ratio_Err_over_Ett": -2.0
+          },
+          {
+            "r": 8,
+            "Err": -11.29107212,
+            "Ett": 5.64553606,
+            "Epp": 5.64553606,
+            "ratio_Err_over_Ett": -2.0
+          },
+          {
+            "r": 10,
+            "Err": 2.37366785,
+            "Ett": -1.18683392,
+            "Epp": -1.18683392,
+            "ratio_Err_over_Ett": -2.0
+          }
+        ]
+      },
+      "smooth_gaussian_source_sig12": {
+        "p_weyl_x": 2.802691,
+        "r2_weyl_x": 0.935356,
+        "x_axis_samples": [
+          {
+            "r": 4,
+            "Err": 6.27333365,
+            "Ett": -3.13666682,
+            "Epp": -3.13666682,
+            "ratio_Err_over_Ett": -2.0
+          },
+          {
+            "r": 6,
+            "Err": 2.01729089,
+            "Ett": -1.00864544,
+            "Epp": -1.00864544,
+            "ratio_Err_over_Ett": -2.0
+          },
+          {
+            "r": 8,
+            "Err": 1.44396826,
+            "Ett": -0.72198413,
+            "Epp": -0.72198413,
+            "ratio_Err_over_Ett": -2.0
+          },
+          {
+            "r": 10,
+            "Err": -0.3871847,
+            "Ett": 0.19359235,
+            "Epp": 0.19359235,
+            "ratio_Err_over_Ett": -2.0
+          }
+        ]
+      }
+    }
+  },
+  "part_24b_test2_sl4_einstein": {
+    "timing_s": 78.483,
+    "d_dim_trace_reversal_table": {
+      "D=3": {
+        "D_spacetime": 3,
+        "D_space": 2,
+        "h00_over_hbar00": "0",
+        "h_spatial_over_hbar00": "1",
+        "h_spatial_over_h00": "singular (h00=0)",
+        "r_split_derived": "singular"
+      },
+      "D=4": {
+        "D_spacetime": 4,
+        "D_space": 3,
+        "h00_over_hbar00": "1/2",
+        "h_spatial_over_hbar00": "1/2",
+        "h_spatial_over_h00": "1",
+        "r_split_derived": "2"
+      },
+      "D=5": {
+        "D_spacetime": 5,
+        "D_space": 4,
+        "h00_over_hbar00": "2/3",
+        "h_spatial_over_hbar00": "1/3",
+        "h_spatial_over_h00": "1/2",
+        "r_split_derived": "3/2"
+      },
+      "D=6": {
+        "D_spacetime": 6,
+        "D_space": 5,
+        "h00_over_hbar00": "3/4",
+        "h_spatial_over_hbar00": "1/4",
+        "h_spatial_over_h00": "1/3",
+        "r_split_derived": "4/3"
+      },
+      "D=8": {
+        "D_spacetime": 8,
+        "D_space": 7,
+        "h00_over_hbar00": "5/6",
+        "h_spatial_over_hbar00": "1/6",
+        "h_spatial_over_h00": "1/5",
+        "r_split_derived": "6/5"
+      },
+      "D=9": {
+        "D_spacetime": 9,
+        "D_space": 8,
+        "h00_over_hbar00": "6/7",
+        "h_spatial_over_hbar00": "1/7",
+        "h_spatial_over_h00": "1/6",
+        "r_split_derived": "7/6"
+      },
+      "D=11": {
+        "D_spacetime": 11,
+        "D_space": 10,
+        "h00_over_hbar00": "8/9",
+        "h_spatial_over_hbar00": "1/9",
+        "h_spatial_over_h00": "1/8",
+        "r_split_derived": "9/8"
+      }
+    },
+    "ten_comp_s1_invariants": {
+      "energy_hbar_err": 4.5092898362296775e-15,
+      "energy_h_phys_err": 4.5092898362296775e-15,
+      "causal_cone_leak_t1_to_8": 0.0
+    },
+    "static_T00_sl4_stub": {
+      "p_h00": 1.000556,
+      "r2_h00": 0.999783,
+      "p_h_spatial": 1.000556,
+      "r2_h_spatial": 0.999783,
+      "max_abs_h_spatial_over_h00_minus_1": 0.0,
+      "weyl_tidal_p": 2.851985,
+      "weyl_tidal_r2": 0.995414,
+      "weyl_x_samples": [
+        {
+          "r": 4,
+          "Err": -0.00178086,
+          "Ett": 0.00089043,
+          "Epp": 0.00089043,
+          "ratio_Err_over_Ett": -2.0
+        },
+        {
+          "r": 6,
+          "Err": -0.00054431,
+          "Ett": 0.00027215,
+          "Epp": 0.00027215,
+          "ratio_Err_over_Ett": -2.0
+        },
+        {
+          "r": 8,
+          "Err": -0.00021668,
+          "Ett": 0.00010834,
+          "Epp": 0.00010834,
+          "ratio_Err_over_Ett": -2.0
+        },
+        {
+          "r": 10,
+          "Err": -0.00013758,
+          "Ett": 6.879e-05,
+          "Epp": 6.879e-05,
+          "ratio_Err_over_Ett": -2.0
+        }
+      ]
+    },
+    "derived_2x_light_bending_32d": {
+      "r_split_derived_from_sl4": 2.0,
+      "dth_light_newtonian_hs0": 0.011209,
+      "dth_light_sl4_derived": 0.024467,
+      "sl4_light_doubling_ratio": 2.18279,
+      "dth_slow_newtonian_hs0": 0.023149,
+      "dth_slow_sl4_derived": 0.038538,
+      "sl4_light_over_slow_ratio": 0.63488,
+      "norm_err_max": 6.439293542825908e-15,
+      "active_source_velocity_scaling": [
+        {
+          "v_over_c0": 0.0,
+          "src_ratio": 1.0,
+          "target_1pv2_gamma": 1.0,
+          "rel_err": 0.0
+        },
+        {
+          "v_over_c0": 0.2,
+          "src_ratio": 1.06295,
+          "target_1pv2_gamma": 1.06145,
+          "rel_err": 0.00141
+        },
+        {
+          "v_over_c0": 0.4,
+          "src_ratio": 1.27276,
+          "target_1pv2_gamma": 1.26566,
+          "rel_err": 0.0056
+        },
+        {
+          "v_over_c0": 0.6,
+          "src_ratio": 1.72281,
+          "target_1pv2_gamma": 1.7,
+          "rel_err": 0.01342
+        },
+        {
+          "v_over_c0": 0.8,
+          "src_ratio": 2.82718,
+          "target_1pv2_gamma": 2.73333,
+          "rel_err": 0.03434
+        }
+      ]
+    },
+    "spinning_T0i_frame_drag": {
+      "p_drag_h0phi": 2.041163,
+      "r2_drag": 0.994519,
+      "p_curl_polar": 2.87976,
+      "r2_curl": 0.998694
+    },
+    "oscillating_Tij_tt_radiation": {
+      "c_rad_theory": 0.752773,
+      "plus": {
+        "p_rad_1_over_r": 0.94699,
+        "r2_rad": 0.897075,
+        "c_rad_measured": 0.749162,
+        "c_rad_rel_err": 0.004796,
+        "max_trace": 0.0,
+        "max_kz_along_z": 0.0
+      },
+      "cross": {
+        "p_rad_1_over_r": 0.94699,
+        "r2_rad": 0.897075,
+        "c_rad_measured": 0.749162,
+        "c_rad_rel_err": 0.004796,
+        "max_trace": 0.0,
+        "max_kz_along_z": 0.0
+      }
+    },
+    "simultaneous_10comp_superposition_err": 0.0
+  }
+}

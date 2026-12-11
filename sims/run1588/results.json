@@ -1,0 +1,4687 @@
+{
+  "meta": {
+    "trial": 16,
+    "run": 1588,
+    "open_debt_1_status": "One -> E_8 is NOT solid",
+    "clean_crystal_only": true,
+    "comparisons_with_measured_constants": 0,
+    "elapsed_sec": 5.702
+  },
+  "part_16a1_mod2_e8_automaton": {
+    "ord_D8_mod2": 15,
+    "charpoly_D8_mod2": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "charpoly_factors_F2": [
+      "x^4 + x + 1",
+      "x^4 + x^3 + 1"
+    ],
+    "F8_cycle_lengths": {
+      "1": 16,
+      "2": 120
+    },
+    "G8_cycle_lengths": {
+      "1": 16,
+      "2": 120
+    },
+    "F8_fixed_q8": {
+      "0": 8,
+      "1": 8
+    },
+    "G8_fixed_q8": {
+      "0": 8,
+      "1": 8
+    },
+    "D8_cycle_lengths_all_256": {
+      "1": 1,
+      "15": 17
+    },
+    "D8_cycle_lengths_q8_0": {
+      "1": 1,
+      "15": 9
+    },
+    "D8_cycle_lengths_q8_1": {
+      "15": 8
+    },
+    "D8_alone_irreducible": false,
+    "FG_pair_irreducible": true,
+    "D8_invariant_4D_subspaces": {
+      "V1_basis": [
+        113,
+        194,
+        100,
+        72
+      ],
+      "V2_basis": [
+        17,
+        130,
+        52,
+        232
+      ],
+      "V1_q8": {
+        "0": 16
+      },
+      "V2_q8": {
+        "0": 16
+      },
+      "V1_omega8": {
+        "0": 256
+      },
+      "V2_omega8": {
+        "0": 256
+      },
+      "F8_swaps_V1_V2": true
+    },
+    "set_orbit_sizes_under_D8": {
+      "H8_16_orbit_size": 15,
+      "all1_perp_128_orbit_size": 15,
+      "2Z8_mod_2L_16_orbit_size": 15
+    },
+    "D8_cycle_intersections": [
+      {
+        "cycle_id": 0,
+        "length": 1,
+        "q8": 0,
+        "in_H8": 1,
+        "in_all1_perp": 1,
+        "in_2Z8_mod_2L": 1,
+        "in_V1": 1,
+        "in_V2": 1,
+        "contains_all1_coset": false
+      },
+      {
+        "cycle_id": 1,
+        "length": 15,
+        "q8": 0,
+        "in_H8": 0,
+        "in_all1_perp": 11,
+        "in_2Z8_mod_2L": 0,
+        "in_V1": 0,
+        "in_V2": 0,
+        "contains_all1_coset": false
+      },
+      {
+        "cycle_id": 2,
+        "length": 15,
+        "q8": 0,
+        "in_H8": 0,
+        "in_all1_perp": 5,
+        "in_2Z8_mod_2L": 3,
+        "in_V1": 0,
+        "in_V2": 0,
+        "contains_all1_coset": false
+      },
+      {
+        "cycle_id": 3,
+        "length": 15,
+        "q8": 0,
+        "in_H8": 0,
+        "in_all1_perp": 7,
+        "in_2Z8_mod_2L": 0,
+        "in_V1": 0,
+        "in_V2": 15,
+        "contains_all1_coset": false
+      },
+      {
+        "cycle_id": 4,
+        "length": 15,
+        "q8": 0,
+        "in_H8": 0,
+        "in_all1_perp": 9,
+        "in_2Z8_mod_2L": 1,
+        "in_V1": 0,
+        "in_V2": 0,
+        "contains_all1_coset": false
+      },
+      {
+        "cycle_id": 5,
+        "length": 15,
+        "q8": 0,
+        "in_H8": 0,
+        "in_all1_perp": 7,
+        "in_2Z8_mod_2L": 1,
+        "in_V1": 15,
+        "in_V2": 0,
+        "contains_all1_coset": false
+      },
+      {
+        "cycle_id": 6,
+        "length": 15,
+        "q8": 0,
+        "in_H8": 1,
+        "in_all1_perp": 7,
+        "in_2Z8_mod_2L": 0,
+        "in_V1": 0,
+        "in_V2": 0,
+        "contains_all1_coset": true
+      },
+      {
+        "cycle_id": 7,
+        "length": 15,
+        "q8": 0,
+        "in_H8": 0,
+        "in_all1_perp": 9,
+        "in_2Z8_mod_2L": 1,
+        "in_V1": 0,
+        "in_V2": 0,
+        "contains_all1_coset": false
+      },
+      {
+        "cycle_id": 8,
+        "length": 15,
+        "q8": 0,
+        "in_H8": 0,
+        "in_all1_perp": 7,
+        "in_2Z8_mod_2L": 0,
+        "in_V1": 0,
+        "in_V2": 0,
+        "contains_all1_coset": false
+      },
+      {
+        "cycle_id": 9,
+        "length": 15,
+        "q8": 0,
+        "in_H8": 0,
+        "in_all1_perp": 9,
+        "in_2Z8_mod_2L": 1,
+        "in_V1": 0,
+        "in_V2": 0,
+        "contains_all1_coset": false
+      },
+      {
+        "cycle_id": 10,
+        "length": 15,
+        "q8": 1,
+        "in_H8": 2,
+        "in_all1_perp": 9,
+        "in_2Z8_mod_2L": 2,
+        "in_V1": 0,
+        "in_V2": 0,
+        "contains_all1_coset": false
+      },
+      {
+        "cycle_id": 11,
+        "length": 15,
+        "q8": 1,
+        "in_H8": 1,
+        "in_all1_perp": 7,
+        "in_2Z8_mod_2L": 2,
+        "in_V1": 0,
+        "in_V2": 0,
+        "contains_all1_coset": false
+      },
+      {
+        "cycle_id": 12,
+        "length": 15,
+        "q8": 1,
+        "in_H8": 2,
+        "in_all1_perp": 7,
+        "in_2Z8_mod_2L": 0,
+        "in_V1": 0,
+        "in_V2": 0,
+        "contains_all1_coset": false
+      },
+      {
+        "cycle_id": 13,
+        "length": 15,
+        "q8": 1,
+        "in_H8": 2,
+        "in_all1_perp": 7,
+        "in_2Z8_mod_2L": 2,
+        "in_V1": 0,
+        "in_V2": 0,
+        "contains_all1_coset": false
+      },
+      {
+        "cycle_id": 14,
+        "length": 15,
+        "q8": 1,
+        "in_H8": 1,
+        "in_all1_perp": 5,
+        "in_2Z8_mod_2L": 0,
+        "in_V1": 0,
+        "in_V2": 0,
+        "contains_all1_coset": false
+      },
+      {
+        "cycle_id": 15,
+        "length": 15,
+        "q8": 1,
+        "in_H8": 1,
+        "in_all1_perp": 5,
+        "in_2Z8_mod_2L": 0,
+        "in_V1": 0,
+        "in_V2": 0,
+        "contains_all1_coset": false
+      },
+      {
+        "cycle_id": 16,
+        "length": 15,
+        "q8": 1,
+        "in_H8": 2,
+        "in_all1_perp": 5,
+        "in_2Z8_mod_2L": 2,
+        "in_V1": 0,
+        "in_V2": 0,
+        "contains_all1_coset": false
+      },
+      {
+        "cycle_id": 17,
+        "length": 15,
+        "q8": 1,
+        "in_H8": 3,
+        "in_all1_perp": 11,
+        "in_2Z8_mod_2L": 0,
+        "in_V1": 0,
+        "in_V2": 0,
+        "contains_all1_coset": false
+      }
+    ]
+  },
+  "part_16a2_code_forcing_and_tree_xor": {
+    "self_dual_codes_n1_to_8": {
+      "1": {
+        "total": 0,
+        "orbits": []
+      },
+      "2": {
+        "total": 1,
+        "d_min_2_count": 1,
+        "d_min_ge_4_count": 0,
+        "type_I_count": 1,
+        "type_II_count": 0,
+        "orbits": [
+          {
+            "orbit_size": 1,
+            "rep_basis_masks": [
+              3
+            ],
+            "weight_dist": {
+              "0": 1,
+              "2": 1
+            },
+            "d_min": 2,
+            "type_II_doubly_even": false,
+            "aut_group_size": 2,
+            "coord_orbits": [
+              [
+                0,
+                1
+              ]
+            ],
+            "coord_transitive": true,
+            "nonzero_cw_orbit_weights_and_sizes": [
+              [
+                2,
+                1
+              ]
+            ],
+            "all_nonzero_cw_transitive": true,
+            "min_weight_cw_transitive": true,
+            "PAut_or_dot_transvection_irreducible_on_F2n": false,
+            "L_of_C_even_unimodular_quadratic_space": false,
+            "admits_irreducible_F_G_on_L_mod_2L": false
+          }
+        ]
+      },
+      "3": {
+        "total": 0,
+        "orbits": []
+      },
+      "4": {
+        "total": 3,
+        "d_min_2_count": 3,
+        "d_min_ge_4_count": 0,
+        "type_I_count": 3,
+        "type_II_count": 0,
+        "orbits": [
+          {
+            "orbit_size": 3,
+            "rep_basis_masks": [
+              3,
+              12
+            ],
+            "weight_dist": {
+              "0": 1,
+              "2": 2,
+              "4": 1
+            },
+            "d_min": 2,
+            "type_II_doubly_even": false,
+            "aut_group_size": 8,
+            "coord_orbits": [
+              [
+                0,
+                1,
+                2,
+                3
+              ]
+            ],
+            "coord_transitive": true,
+            "nonzero_cw_orbit_weights_and_sizes": [
+              [
+                2,
+                2
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "all_nonzero_cw_transitive": false,
+            "min_weight_cw_transitive": true,
+            "PAut_or_dot_transvection_irreducible_on_F2n": false,
+            "L_of_C_even_unimodular_quadratic_space": false,
+            "admits_irreducible_F_G_on_L_mod_2L": false
+          }
+        ]
+      },
+      "5": {
+        "total": 0,
+        "orbits": []
+      },
+      "6": {
+        "total": 15,
+        "d_min_2_count": 15,
+        "d_min_ge_4_count": 0,
+        "type_I_count": 15,
+        "type_II_count": 0,
+        "orbits": [
+          {
+            "orbit_size": 15,
+            "rep_basis_masks": [
+              3,
+              12,
+              48
+            ],
+            "weight_dist": {
+              "0": 1,
+              "2": 3,
+              "4": 3,
+              "6": 1
+            },
+            "d_min": 2,
+            "type_II_doubly_even": false,
+            "aut_group_size": 48,
+            "coord_orbits": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            ],
+            "coord_transitive": true,
+            "nonzero_cw_orbit_weights_and_sizes": [
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            "all_nonzero_cw_transitive": false,
+            "min_weight_cw_transitive": true,
+            "PAut_or_dot_transvection_irreducible_on_F2n": false,
+            "L_of_C_even_unimodular_quadratic_space": false,
+            "admits_irreducible_F_G_on_L_mod_2L": false
+          }
+        ]
+      },
+      "7": {
+        "total": 0,
+        "orbits": []
+      },
+      "8": {
+        "total": 135,
+        "d_min_2_count": 105,
+        "d_min_ge_4_count": 30,
+        "type_I_count": 105,
+        "type_II_count": 30,
+        "orbits": [
+          {
+            "orbit_size": 105,
+            "rep_basis_masks": [
+              3,
+              12,
+              48,
+              192
+            ],
+            "weight_dist": {
+              "0": 1,
+              "2": 4,
+              "4": 6,
+              "6": 4,
+              "8": 1
+            },
+            "d_min": 2,
+            "type_II_doubly_even": false,
+            "aut_group_size": 384,
+            "coord_orbits": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "coord_transitive": true,
+            "nonzero_cw_orbit_weights_and_sizes": [
+              [
+                2,
+                4
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                6,
+                4
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "all_nonzero_cw_transitive": false,
+            "min_weight_cw_transitive": true,
+            "PAut_or_dot_transvection_irreducible_on_F2n": false,
+            "L_of_C_even_unimodular_quadratic_space": false,
+            "admits_irreducible_F_G_on_L_mod_2L": false
+          },
+          {
+            "orbit_size": 30,
+            "rep_basis_masks": [
+              105,
+              170,
+              204,
+              240
+            ],
+            "weight_dist": {
+              "0": 1,
+              "4": 14,
+              "8": 1
+            },
+            "d_min": 4,
+            "type_II_doubly_even": true,
+            "aut_group_size": 1344,
+            "coord_orbits": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "coord_transitive": true,
+            "nonzero_cw_orbit_weights_and_sizes": [
+              [
+                4,
+                14
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            "all_nonzero_cw_transitive": false,
+            "min_weight_cw_transitive": true,
+            "PAut_or_dot_transvection_irreducible_on_F2n": false,
+            "L_of_C_even_unimodular_quadratic_space": true,
+            "admits_irreducible_F_G_on_L_mod_2L": true
+          }
+        ]
+      }
+    },
+    "all_dmin_ge_4_n1_to_8": [
+      [
+        8,
+        30,
+        true,
+        {
+          "0": 1,
+          "4": 14,
+          "8": 1
+        }
+      ]
+    ],
+    "n10_self_dual_check": {
+      "total": 2295,
+      "d_min_counts": {
+        "2": 2295
+      },
+      "type_II_count": 0
+    },
+    "bipartite_trees_n1_to_8_F2_irreducibility": [
+      {
+        "n": 1,
+        "name": "A_1",
+        "edges": [],
+        "sig_kind": "pos_def",
+        "det": 2,
+        "rad_dim_F2": 1,
+        "ord_D_mod2": 1,
+        "charpoly_D_mod2": [
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": true,
+        "minimal_invariant_dims": []
+      },
+      {
+        "n": 2,
+        "name": "A_2",
+        "edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "sig_kind": "pos_def",
+        "det": 3,
+        "rad_dim_F2": 0,
+        "ord_D_mod2": 3,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": true,
+        "minimal_invariant_dims": []
+      },
+      {
+        "n": 3,
+        "name": "A_3",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "sig_kind": "pos_def",
+        "det": 4,
+        "rad_dim_F2": 1,
+        "ord_D_mod2": 4,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          2
+        ]
+      },
+      {
+        "n": 4,
+        "name": "A_4",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "sig_kind": "pos_def",
+        "det": 5,
+        "rad_dim_F2": 0,
+        "ord_D_mod2": 5,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": true,
+        "minimal_invariant_dims": []
+      },
+      {
+        "n": 4,
+        "name": "D_4",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "sig_kind": "pos_def",
+        "det": 4,
+        "rad_dim_F2": 2,
+        "ord_D_mod2": 3,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "n": 5,
+        "name": "A_5",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "sig_kind": "pos_def",
+        "det": 6,
+        "rad_dim_F2": 1,
+        "ord_D_mod2": 6,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          3,
+          4
+        ]
+      },
+      {
+        "n": 5,
+        "name": "D_5",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "sig_kind": "pos_def",
+        "det": 4,
+        "rad_dim_F2": 1,
+        "ord_D_mod2": 8,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          4
+        ]
+      },
+      {
+        "n": 5,
+        "name": "tilde_D_4",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "sig_kind": "affine",
+        "det": 0,
+        "rad_dim_F2": 3,
+        "ord_D_mod2": 4,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "n": 6,
+        "name": "A_6",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "sig_kind": "pos_def",
+        "det": 7,
+        "rad_dim_F2": 0,
+        "ord_D_mod2": 7,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": true,
+        "minimal_invariant_dims": []
+      },
+      {
+        "n": 6,
+        "name": "D_6",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "sig_kind": "pos_def",
+        "det": 4,
+        "rad_dim_F2": 2,
+        "ord_D_mod2": 5,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "n": 6,
+        "name": "E_6",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "sig_kind": "pos_def",
+        "det": 3,
+        "rad_dim_F2": 0,
+        "ord_D_mod2": 12,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          4
+        ]
+      },
+      {
+        "n": 6,
+        "name": "tree(n=6,maxd=4,d3=0,d4=1)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -4,
+        "rad_dim_F2": 2,
+        "ord_D_mod2": 5,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          4,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "n": 6,
+        "name": "tilde_D_5",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "sig_kind": "affine",
+        "det": 0,
+        "rad_dim_F2": 2,
+        "ord_D_mod2": 6,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          5
+        ]
+      },
+      {
+        "n": 6,
+        "name": "tree(n=6,maxd=5,d3=0,d4=0)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -16,
+        "rad_dim_F2": 4,
+        "ord_D_mod2": 3,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "n": 7,
+        "name": "A_7",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "sig_kind": "pos_def",
+        "det": 8,
+        "rad_dim_F2": 1,
+        "ord_D_mod2": 8,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          6
+        ]
+      },
+      {
+        "n": 7,
+        "name": "D_7",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "sig_kind": "pos_def",
+        "det": 4,
+        "rad_dim_F2": 1,
+        "ord_D_mod2": 12,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          3,
+          5,
+          6
+        ]
+      },
+      {
+        "n": 7,
+        "name": "E_7",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "sig_kind": "pos_def",
+        "det": 2,
+        "rad_dim_F2": 1,
+        "ord_D_mod2": 9,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          6
+        ]
+      },
+      {
+        "n": 7,
+        "name": "tree(n=7,maxd=4,d3=0,d4=1)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -8,
+        "rad_dim_F2": 3,
+        "ord_D_mod2": 6,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          3,
+          3,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "n": 7,
+        "name": "tree(n=7,maxd=3,d3=2,d4=0)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -4,
+        "rad_dim_F2": 1,
+        "ord_D_mod2": 8,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          5,
+          6
+        ]
+      },
+      {
+        "n": 7,
+        "name": "tilde_D_6",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "sig_kind": "affine",
+        "det": 0,
+        "rad_dim_F2": 3,
+        "ord_D_mod2": 8,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "n": 7,
+        "name": "tilde_E_6",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "sig_kind": "affine",
+        "det": 0,
+        "rad_dim_F2": 1,
+        "ord_D_mod2": 12,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          2,
+          4,
+          5,
+          5,
+          5,
+          6
+        ]
+      },
+      {
+        "n": 7,
+        "name": "tree(n=7,maxd=4,d3=0,d4=1)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -12,
+        "rad_dim_F2": 1,
+        "ord_D_mod2": 12,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          5,
+          6
+        ]
+      },
+      {
+        "n": 7,
+        "name": "tree(n=7,maxd=5,d3=0,d4=0)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -32,
+        "rad_dim_F2": 3,
+        "ord_D_mod2": 8,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "n": 7,
+        "name": "tree(n=7,maxd=4,d3=1,d4=1)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -16,
+        "rad_dim_F2": 3,
+        "ord_D_mod2": 8,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "n": 7,
+        "name": "tree(n=7,maxd=6,d3=0,d4=0)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -64,
+        "rad_dim_F2": 5,
+        "ord_D_mod2": 4,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "n": 8,
+        "name": "A_8",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "sig_kind": "pos_def",
+        "det": 9,
+        "rad_dim_F2": 0,
+        "ord_D_mod2": 9,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          2,
+          6
+        ]
+      },
+      {
+        "n": 8,
+        "name": "D_8",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "sig_kind": "pos_def",
+        "det": 4,
+        "rad_dim_F2": 2,
+        "ord_D_mod2": 7,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "n": 8,
+        "name": "E_8",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "sig_kind": "pos_def",
+        "det": 1,
+        "rad_dim_F2": 0,
+        "ord_D_mod2": 15,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": true,
+        "minimal_invariant_dims": []
+      },
+      {
+        "n": 8,
+        "name": "tilde_E_7",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "sig_kind": "affine",
+        "det": 0,
+        "rad_dim_F2": 2,
+        "ord_D_mod2": 24,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          3,
+          3,
+          3,
+          4,
+          5,
+          5,
+          6,
+          7,
+          7
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=4,d3=0,d4=1)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -12,
+        "rad_dim_F2": 2,
+        "ord_D_mod2": 7,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          6,
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=3,d3=2,d4=0)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -8,
+        "rad_dim_F2": 2,
+        "ord_D_mod2": 20,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          5,
+          5,
+          6,
+          6,
+          7,
+          7
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=3,d3=2,d4=0)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -4,
+        "rad_dim_F2": 2,
+        "ord_D_mod2": 12,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          5,
+          6,
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tilde_D_7",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "sig_kind": "affine",
+        "det": 0,
+        "rad_dim_F2": 2,
+        "ord_D_mod2": 10,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          7
+        ]
+      },
+      {
+        "n": 8,
+        "name": "T(2,2,3)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -3,
+        "rad_dim_F2": 0,
+        "ord_D_mod2": 30,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          4,
+          6
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=4,d3=0,d4=1)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -20,
+        "rad_dim_F2": 2,
+        "ord_D_mod2": 7,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=3,d3=2,d4=0)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -11,
+        "rad_dim_F2": 0,
+        "ord_D_mod2": 17,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": true,
+        "minimal_invariant_dims": []
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=5,d3=0,d4=0)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -48,
+        "rad_dim_F2": 4,
+        "ord_D_mod2": 5,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          1,
+          1,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=4,d3=1,d4=1)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -28,
+        "rad_dim_F2": 2,
+        "ord_D_mod2": 12,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          6,
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=4,d3=1,d4=1)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -16,
+        "rad_dim_F2": 4,
+        "ord_D_mod2": 5,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          1,
+          1,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=3,d3=2,d4=0)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -12,
+        "rad_dim_F2": 2,
+        "ord_D_mod2": 12,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          5,
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=4,d3=1,d4=1)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -32,
+        "rad_dim_F2": 2,
+        "ord_D_mod2": 10,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          2,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          7
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=3,d3=3,d4=0)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -16,
+        "rad_dim_F2": 2,
+        "ord_D_mod2": 12,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=4,d3=0,d4=1)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -27,
+        "rad_dim_F2": 0,
+        "ord_D_mod2": 15,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          2,
+          4,
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=5,d3=0,d4=0)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -60,
+        "rad_dim_F2": 2,
+        "ord_D_mod2": 12,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          5,
+          5,
+          6,
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=6,d3=0,d4=0)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -112,
+        "rad_dim_F2": 4,
+        "ord_D_mod2": 5,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=5,d3=1,d4=0)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -64,
+        "rad_dim_F2": 4,
+        "ord_D_mod2": 6,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=4,d3=0,d4=2)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -48,
+        "rad_dim_F2": 4,
+        "ord_D_mod2": 5,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          1,
+          1,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "n": 8,
+        "name": "tree(n=8,maxd=7,d3=0,d4=0)",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "sig_kind": "lorentzian",
+        "det": -192,
+        "rad_dim_F2": 6,
+        "ord_D_mod2": 3,
+        "charpoly_D_mod2": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "FG_irreducible_on_F2n": false,
+        "minimal_invariant_dims": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    ]
+  },
+  "part_16b_lifts_and_rank16": {
+    "L_H8_basis_det": 16,
+    "L_H8_diagonal_sign_twists_256": {
+      "sig=[0, 0, 8]_det=1_even=True_inH8=True": 1,
+      "sig=[1, 0, 7]_det=-1_even=False_inH8=False": 8,
+      "sig=[2, 0, 6]_det=1_even=False_inH8=False": 28,
+      "sig=[3, 0, 5]_det=-1_even=False_inH8=False": 56,
+      "sig=[4, 0, 4]_det=1_even=False_inH8=False": 56,
+      "sig=[4, 0, 4]_det=1_even=True_inH8=True": 14,
+      "sig=[5, 0, 3]_det=-1_even=False_inH8=False": 56,
+      "sig=[6, 0, 2]_det=1_even=False_inH8=False": 28,
+      "sig=[7, 0, 1]_det=-1_even=False_inH8=False": 8,
+      "sig=[8, 0, 0]_det=1_even=True_inH8=True": 1
+    },
+    "counterexamples_from_H8_or_F28_q8": {
+      "L_plus_E8": {
+        "sig": [
+          8,
+          0,
+          0
+        ],
+        "det": 1,
+        "even": true,
+        "min_norm": 2,
+        "roots": 240
+      },
+      "L_II44_twist_on_L_H8": {
+        "sign_mask": 15,
+        "sig": [
+          4,
+          0,
+          4
+        ],
+        "det": 1,
+        "even": true,
+        "gram": [
+          [
+            0,
+            0,
+            0,
+            1,
+            -1,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            -1,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            -1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            2,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            0,
+            -2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "L_II71_twist_on_L_H8": {
+        "sign_mask": 1,
+        "sig": [
+          7,
+          0,
+          1
+        ],
+        "det": -1,
+        "even": false,
+        "gram": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            2,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            2,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "U4_II44": {
+        "sig": [
+          4,
+          0,
+          4
+        ],
+        "det": 1,
+        "even": true,
+        "isometric_mod2_to_F28_q8": true,
+        "explicit_T_images_of_basis": [
+          3,
+          6,
+          18,
+          34,
+          76,
+          78,
+          130,
+          208
+        ]
+      },
+      "D8_sublattice": {
+        "sig": [
+          8,
+          0,
+          0
+        ],
+        "det": 4,
+        "even": true,
+        "roots": 112
+      },
+      "scaled_E8_2": {
+        "sig": [
+          8,
+          0,
+          0
+        ],
+        "det": 256,
+        "even": true,
+        "min_norm": 4,
+        "roots_at_norm2": 0
+      }
+    },
+    "rank_le_16_even_unimodular_posdef": {
+      "ranks_1_to_7": 0,
+      "rank_8": {
+        "count": 1,
+        "name": "E_8",
+        "det": 1,
+        "roots": 240,
+        "root_sublattice_det": 1
+      },
+      "ranks_9_to_15": 0,
+      "rank_16": {
+        "count": 2,
+        "E8_plus_E8": {
+          "sig": [
+            16,
+            0,
+            0
+          ],
+          "det": 1,
+          "even": true,
+          "roots": 480,
+          "root_sublattice_det": 1
+        },
+        "D16_plus": {
+          "sig": [
+            16,
+            0,
+            0
+          ],
+          "det": 1,
+          "even": true,
+          "roots": 480,
+          "root_sublattice_det": 4,
+          "root_sublattice_index": 2
+        }
+      }
+    }
+  },
+  "part_16c_32_permutations_audit": {
+    "total_slab_matching_perms": 32,
+    "aut_E8_size": 1,
+    "distinct_ordered_cartan_mats": 32,
+    "distinct_nested_filtrations": 32,
+    "p7_and_p8_always_fixed": true,
+    "p6_node_counts_1based": {
+      "6": 16,
+      "1": 16
+    },
+    "p6_connected_to_p7_count": 16,
+    "p6_disconnected_from_p7_count": 16,
+    "intrinsic_invariance_across_all_32": {
+      "distinct_E8_charpolys": [
+        [
+          1,
+          1,
+          0,
+          -1,
+          -1,
+          -1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "distinct_E9_charpolys": [
+        [
+          1,
+          1,
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "distinct_E10_charpolys": [
+        [
+          1,
+          1,
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "distinct_E10_chiW": [
+        "0"
+      ],
+      "lehmer_stretch_bracket": [
+        "10594995709596853/9007199254740992",
+        "42379982838387413/36028797018963968"
+      ],
+      "lehmer_stretch_approx": 1.1762808182599176,
+      "weil16_UW8_orders": [
+        15
+      ],
+      "weil16_UW9_orders": [
+        30
+      ],
+      "all_32_100pct_isomorphic_at_E8_E9_E10_Weil16": true
+    },
+    "positional_kMatter_p2_plus_p5_sensitivity": {
+      "mixer_count_distribution": {
+        "1": 14,
+        "5": 2,
+        "4": 5,
+        "3": 6,
+        "2": 5
+      },
+      "root_split_0_vs_1_distribution": {
+        "112/128": 28,
+        "128/112": 4
+      },
+      "sole_mixer_and_sq_plus1_count": 14,
+      "sole_mixer_and_sq_plus1_perms": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          1,
+          2,
+          4,
+          3,
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          1,
+          5,
+          3,
+          4,
+          2,
+          6,
+          7,
+          8
+        ],
+        [
+          1,
+          5,
+          4,
+          3,
+          2,
+          6,
+          7,
+          8
+        ],
+        [
+          3,
+          2,
+          1,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          3,
+          5,
+          1,
+          4,
+          2,
+          6,
+          7,
+          8
+        ],
+        [
+          3,
+          5,
+          6,
+          4,
+          2,
+          1,
+          7,
+          8
+        ],
+        [
+          5,
+          2,
+          6,
+          4,
+          3,
+          1,
+          7,
+          8
+        ],
+        [
+          5,
+          3,
+          1,
+          4,
+          2,
+          6,
+          7,
+          8
+        ],
+        [
+          5,
+          3,
+          6,
+          4,
+          2,
+          1,
+          7,
+          8
+        ],
+        [
+          6,
+          2,
+          4,
+          5,
+          3,
+          1,
+          7,
+          8
+        ],
+        [
+          6,
+          2,
+          5,
+          4,
+          3,
+          1,
+          7,
+          8
+        ],
+        [
+          6,
+          3,
+          4,
+          5,
+          2,
+          1,
+          7,
+          8
+        ],
+        [
+          6,
+          3,
+          5,
+          4,
+          2,
+          1,
+          7,
+          8
+        ]
+      ]
+    },
+    "all_32_details": [
+      {
+        "perm_1based": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": true,
+        "pos_2_5_nodes": [
+          2,
+          5
+        ],
+        "pos_num_mixers": 1,
+        "pos_mixers": [
+          6
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "0": 112,
+          "1": 128
+        }
+      },
+      {
+        "perm_1based": [
+          1,
+          2,
+          4,
+          3,
+          5,
+          6,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": true,
+        "pos_2_5_nodes": [
+          2,
+          5
+        ],
+        "pos_num_mixers": 1,
+        "pos_mixers": [
+          6
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "0": 112,
+          "1": 128
+        }
+      },
+      {
+        "perm_1based": [
+          1,
+          4,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": true,
+        "pos_2_5_nodes": [
+          4,
+          5
+        ],
+        "pos_num_mixers": 5,
+        "pos_mixers": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pos_PF_sq_plus1": false,
+        "pos_root_split": {
+          "0": 128,
+          "1": 112
+        }
+      },
+      {
+        "perm_1based": [
+          1,
+          4,
+          5,
+          3,
+          2,
+          6,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": true,
+        "pos_2_5_nodes": [
+          4,
+          2
+        ],
+        "pos_num_mixers": 4,
+        "pos_mixers": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pos_PF_sq_plus1": false,
+        "pos_root_split": {
+          "0": 128,
+          "1": 112
+        }
+      },
+      {
+        "perm_1based": [
+          1,
+          5,
+          3,
+          4,
+          2,
+          6,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": true,
+        "pos_2_5_nodes": [
+          5,
+          2
+        ],
+        "pos_num_mixers": 1,
+        "pos_mixers": [
+          6
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "0": 112,
+          "1": 128
+        }
+      },
+      {
+        "perm_1based": [
+          1,
+          5,
+          4,
+          3,
+          2,
+          6,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": true,
+        "pos_2_5_nodes": [
+          5,
+          2
+        ],
+        "pos_num_mixers": 1,
+        "pos_mixers": [
+          6
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "0": 112,
+          "1": 128
+        }
+      },
+      {
+        "perm_1based": [
+          2,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": true,
+        "pos_2_5_nodes": [
+          1,
+          5
+        ],
+        "pos_num_mixers": 3,
+        "pos_mixers": [
+          3,
+          4,
+          6
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "0": 112,
+          "1": 128
+        }
+      },
+      {
+        "perm_1based": [
+          2,
+          1,
+          4,
+          3,
+          5,
+          6,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": true,
+        "pos_2_5_nodes": [
+          1,
+          5
+        ],
+        "pos_num_mixers": 3,
+        "pos_mixers": [
+          3,
+          4,
+          6
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "0": 112,
+          "1": 128
+        }
+      },
+      {
+        "perm_1based": [
+          2,
+          3,
+          1,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": true,
+        "pos_2_5_nodes": [
+          3,
+          5
+        ],
+        "pos_num_mixers": 2,
+        "pos_mixers": [
+          1,
+          6
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "1": 128,
+          "0": 112
+        }
+      },
+      {
+        "perm_1based": [
+          2,
+          5,
+          6,
+          4,
+          3,
+          1,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": false,
+        "pos_2_5_nodes": [
+          5,
+          3
+        ],
+        "pos_num_mixers": 2,
+        "pos_mixers": [
+          1,
+          6
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "1": 128,
+          "0": 112
+        }
+      },
+      {
+        "perm_1based": [
+          2,
+          6,
+          4,
+          5,
+          3,
+          1,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": false,
+        "pos_2_5_nodes": [
+          6,
+          3
+        ],
+        "pos_num_mixers": 4,
+        "pos_mixers": [
+          1,
+          4,
+          5,
+          7
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "1": 128,
+          "0": 112
+        }
+      },
+      {
+        "perm_1based": [
+          2,
+          6,
+          5,
+          4,
+          3,
+          1,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": false,
+        "pos_2_5_nodes": [
+          6,
+          3
+        ],
+        "pos_num_mixers": 4,
+        "pos_mixers": [
+          1,
+          4,
+          5,
+          7
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "1": 128,
+          "0": 112
+        }
+      },
+      {
+        "perm_1based": [
+          3,
+          2,
+          1,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": true,
+        "pos_2_5_nodes": [
+          2,
+          5
+        ],
+        "pos_num_mixers": 1,
+        "pos_mixers": [
+          6
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "0": 112,
+          "1": 128
+        }
+      },
+      {
+        "perm_1based": [
+          3,
+          5,
+          1,
+          4,
+          2,
+          6,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": true,
+        "pos_2_5_nodes": [
+          5,
+          2
+        ],
+        "pos_num_mixers": 1,
+        "pos_mixers": [
+          6
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "0": 112,
+          "1": 128
+        }
+      },
+      {
+        "perm_1based": [
+          3,
+          5,
+          6,
+          4,
+          2,
+          1,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": false,
+        "pos_2_5_nodes": [
+          5,
+          2
+        ],
+        "pos_num_mixers": 1,
+        "pos_mixers": [
+          6
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "0": 112,
+          "1": 128
+        }
+      },
+      {
+        "perm_1based": [
+          3,
+          6,
+          4,
+          5,
+          2,
+          1,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": false,
+        "pos_2_5_nodes": [
+          6,
+          2
+        ],
+        "pos_num_mixers": 3,
+        "pos_mixers": [
+          4,
+          5,
+          7
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "0": 112,
+          "1": 128
+        }
+      },
+      {
+        "perm_1based": [
+          3,
+          6,
+          5,
+          4,
+          2,
+          1,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": false,
+        "pos_2_5_nodes": [
+          6,
+          2
+        ],
+        "pos_num_mixers": 3,
+        "pos_mixers": [
+          4,
+          5,
+          7
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "0": 112,
+          "1": 128
+        }
+      },
+      {
+        "perm_1based": [
+          4,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": true,
+        "pos_2_5_nodes": [
+          1,
+          5
+        ],
+        "pos_num_mixers": 3,
+        "pos_mixers": [
+          3,
+          4,
+          6
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "0": 112,
+          "1": 128
+        }
+      },
+      {
+        "perm_1based": [
+          4,
+          1,
+          5,
+          3,
+          2,
+          6,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": true,
+        "pos_2_5_nodes": [
+          1,
+          2
+        ],
+        "pos_num_mixers": 2,
+        "pos_mixers": [
+          3,
+          4
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "0": 112,
+          "1": 128
+        }
+      },
+      {
+        "perm_1based": [
+          4,
+          6,
+          2,
+          5,
+          3,
+          1,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": false,
+        "pos_2_5_nodes": [
+          6,
+          3
+        ],
+        "pos_num_mixers": 4,
+        "pos_mixers": [
+          1,
+          4,
+          5,
+          7
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "1": 128,
+          "0": 112
+        }
+      },
+      {
+        "perm_1based": [
+          4,
+          6,
+          3,
+          5,
+          2,
+          1,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": false,
+        "pos_2_5_nodes": [
+          6,
+          2
+        ],
+        "pos_num_mixers": 3,
+        "pos_mixers": [
+          4,
+          5,
+          7
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "0": 112,
+          "1": 128
+        }
+      },
+      {
+        "perm_1based": [
+          5,
+          1,
+          3,
+          4,
+          2,
+          6,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": true,
+        "pos_2_5_nodes": [
+          1,
+          2
+        ],
+        "pos_num_mixers": 2,
+        "pos_mixers": [
+          3,
+          4
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "0": 112,
+          "1": 128
+        }
+      },
+      {
+        "perm_1based": [
+          5,
+          1,
+          4,
+          3,
+          2,
+          6,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": true,
+        "pos_2_5_nodes": [
+          1,
+          2
+        ],
+        "pos_num_mixers": 2,
+        "pos_mixers": [
+          3,
+          4
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "0": 112,
+          "1": 128
+        }
+      },
+      {
+        "perm_1based": [
+          5,
+          2,
+          6,
+          4,
+          3,
+          1,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": false,
+        "pos_2_5_nodes": [
+          2,
+          3
+        ],
+        "pos_num_mixers": 1,
+        "pos_mixers": [
+          1
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "1": 128,
+          "0": 112
+        }
+      },
+      {
+        "perm_1based": [
+          5,
+          3,
+          1,
+          4,
+          2,
+          6,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": true,
+        "pos_2_5_nodes": [
+          3,
+          2
+        ],
+        "pos_num_mixers": 1,
+        "pos_mixers": [
+          1
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "1": 128,
+          "0": 112
+        }
+      },
+      {
+        "perm_1based": [
+          5,
+          3,
+          6,
+          4,
+          2,
+          1,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": false,
+        "pos_2_5_nodes": [
+          3,
+          2
+        ],
+        "pos_num_mixers": 1,
+        "pos_mixers": [
+          1
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "1": 128,
+          "0": 112
+        }
+      },
+      {
+        "perm_1based": [
+          6,
+          2,
+          4,
+          5,
+          3,
+          1,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": false,
+        "pos_2_5_nodes": [
+          2,
+          3
+        ],
+        "pos_num_mixers": 1,
+        "pos_mixers": [
+          1
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "1": 128,
+          "0": 112
+        }
+      },
+      {
+        "perm_1based": [
+          6,
+          2,
+          5,
+          4,
+          3,
+          1,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": false,
+        "pos_2_5_nodes": [
+          2,
+          3
+        ],
+        "pos_num_mixers": 1,
+        "pos_mixers": [
+          1
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "1": 128,
+          "0": 112
+        }
+      },
+      {
+        "perm_1based": [
+          6,
+          3,
+          4,
+          5,
+          2,
+          1,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": false,
+        "pos_2_5_nodes": [
+          3,
+          2
+        ],
+        "pos_num_mixers": 1,
+        "pos_mixers": [
+          1
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "1": 128,
+          "0": 112
+        }
+      },
+      {
+        "perm_1based": [
+          6,
+          3,
+          5,
+          4,
+          2,
+          1,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": false,
+        "pos_2_5_nodes": [
+          3,
+          2
+        ],
+        "pos_num_mixers": 1,
+        "pos_mixers": [
+          1
+        ],
+        "pos_PF_sq_plus1": true,
+        "pos_root_split": {
+          "1": 128,
+          "0": 112
+        }
+      },
+      {
+        "perm_1based": [
+          6,
+          4,
+          2,
+          5,
+          3,
+          1,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": false,
+        "pos_2_5_nodes": [
+          4,
+          3
+        ],
+        "pos_num_mixers": 5,
+        "pos_mixers": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pos_PF_sq_plus1": false,
+        "pos_root_split": {
+          "1": 112,
+          "0": 128
+        }
+      },
+      {
+        "perm_1based": [
+          6,
+          4,
+          3,
+          5,
+          2,
+          1,
+          7,
+          8
+        ],
+        "p6_adj_to_p7": false,
+        "pos_2_5_nodes": [
+          4,
+          2
+        ],
+        "pos_num_mixers": 4,
+        "pos_mixers": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pos_PF_sq_plus1": false,
+        "pos_root_split": {
+          "0": 128,
+          "1": 112
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-07",
+ "kind": "result",
+ "rung": "A mass joins left to right",
+ "rests": [],
+ "origin": "ours",
+ "status": "computed",
+ "open_class": "lead",
+ "weight": "major",
+ "see": [
+  "CRY-1626",
+  "CRY-1629",
+  "CRY-1622",
+  "CRY-1730",
+  "CRY-1732",
+  "CRY-1704",
+  "CRY-1742",
+  "CRY-1717",
+  "CRY-1733",
+  "CRY-1745"
+ ],
+ "title": "A joining amount and mover amounts as one operator: a heavy state's wave falls by eps_s/v per step round the pentagon, the light masses do not; hopping gives first-power energies, its left-right term is antisymmetric (r, r, 0) at eps^2/v; with the mirrors one up-type mass comes as 2 eps_s eps_d/v",
+ "statement": "Machine side; tick's own labels; one colour; exact (run 1985, sympy on core/; bracket sign of runs 1959/1968, antisymmetry and Jacobi checked on the 40 root vectors used). COMPUTED: the matrix of ad(Phi), Phi = v (E_h - E_-h) + eps_s (sum of the ten side movers) + eps_d (sum of the ten diagonal movers), movers normalised as matrix units on the five quark doublets (a hopping kept by a lift of the tick's turn of five), on all states of one charge and colour (up 10, down 15, lepton 15, neutral 48), as one Hermitian operator, and its Schur complement on the light states. (1) Movers act left-left and right-right, the joining root left-right. The characteristic polynomial is one for every side J and one for every diagonal J, exchanged by eps_s <-> eps_d; lepton = down: tick-kept hopping does not mark X. (2) J a side, small hopping: up 4 eigenvalues at +-v, six at power 1 with values -eps_d, (eps_d +- sqrt(eps_d^2 + 8 eps_s^2))/2 and their negatives (sides only: +-sqrt2 eps_s twice and +-eps_s^3/v^2); down and lepton: the three generations all at v, nine left-over states at power 1. No powers 0, p, q by distance. (3) Integrating out the marked places, the up type's left-right block is (v/(v^2 - eps_s^2)) times an antisymmetric table: masses (r, r, 0), r = v |eps_d - eps_s| sqrt(eps_s^2 + 2 eps_s eps_d + 3 eps_d^2)/(v^2 - eps_s^2). (4) The heavy state's wave: sides only, amplitude powers 1, 2, 3 at 1, 2, 3 steps, lambda the root of eps_s lambda^2 - E lambda + eps_s = 0; with diagonals every place at power 1. (5) Mirrors 1~4, 2~3 (kept sectors by hand, run 1979's): hopping 1-4 and 2-3 is projected out; with v alone the up type's zero (class {2,3}, J = {4,X}) gets a left-right mass 2 eps_s eps_d v (2 eps_s^2 + v^2)/(4 eps_s^4 + v^4): powers (0, 0, 2); down and lepton get none at that order. One mixing angle, tan 2 theta = -sqrt2 v^3/(a (2 a^2 + 3 v^2)), between the classes {1,4} and X; the third class unmixed. (6) Neutral: 8 of 48 without a mass, 14 at power 1, 26 at power 0. (7) Movers' ring-of-five amplitudes: side to diagonal 1/phi (first tone), phi (second). NOT SHOWN: any hierarchy of three; anything that fixes eps_s/v or eps_d/eps_s; complex amounts (a flux through the pentagon); Lean. READING: 'mark and hopping' is a picture; reading eigenvalues of ad(Phi) as masses is a choice (the Schur left-right block is the nearer one). Predictions failed: the chain's zero mode at power 2 (it is 3, or 1 with diagonals); the mixing angle's direction; the second-order up mass was not predicted.",
+ "open": "A lead. Real amounts only: a general tick-kept hopping has a phase per side (a flux through the pentagon), not run. The amounts v, eps_s, eps_d, the pair J, the mirrors and their kept sectors are by hand. Measured ratios (guide only, files in the repo) would need powers near 3 and 8 (up), 3 and 5 (down), 2 and 5 to 6 (lepton) of 0.225; the structure gave none of these. Next: the mirror case with v alone and hopping with flux, left-right Schur blocks to fourth order for all three kinds. Not in Lean."
+}

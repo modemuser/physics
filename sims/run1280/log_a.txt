@@ -1,0 +1,3 @@
+w=1,main,main {"stretch_0": [38, 16, 0, null], "left1": [0, null, 0, null], "left2": [18, 19, 0, null], "left3": [0, null, 0, null], "left6": [0, null, 0, null], "right1": [0, null, 0, null], "right2": [0, null, 0, null]}
+w=2,main,main {"stretch_0": [72, 16, 0, null], "stretch_1": [0, null, 0, null], "left1": [120, 18, 0, null], "left2": [195, 16, 0, null], "left3": [195, 30, 0, null], "left6": [195, 33, 0, null], "right1": [0, null, 0, null], "right2": [0, null, 0, null]}
+w=3,main,main {"stretch_0": [0, null, 0, null], "stretch_1": [0, null, 0, null], "stretch_2": [0, null, 0, null], "left1": [0, null, 33, 27], "left2": [0, null, 36, 26], "left3": [12, 30, 0, null], "left6": [0, null, 0, null], "right1": [0, null, 0, null], "right2": [0, null, 0, null]}

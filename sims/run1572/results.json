@@ -1,0 +1,2450 @@
+{
+  "meta": {
+    "run": 1572,
+    "date": "2026-11-28",
+    "elapsed_sec": 56.983,
+    "python_version": "3.9.6"
+  },
+  "part1_len13_structural_obstruction": {
+    "elapsed_sec": 29.34,
+    "total_irreducible_len13": 520,
+    "collection": {
+      "partition_3_2_1x8": {
+        "partition": "(3, 2, 1^8)",
+        "elapsed_sec": 8.745,
+        "sampled_words": 41854,
+        "shortlex_13_count": 3485,
+        "all_cyclic_shifts_13_count": 653,
+        "verified_irreducible_count": 260,
+        "distinct_charpolys_count": 3
+      },
+      "partition_2_2_2_1x7": {
+        "partition": "(2, 2, 2, 1^7)",
+        "elapsed_sec": 14.053,
+        "sampled_words": 40991,
+        "shortlex_13_count": 7314,
+        "all_cyclic_shifts_13_count": 1077,
+        "verified_irreducible_count": 260,
+        "distinct_charpolys_count": 4
+      },
+      "partition_hops_after_iterated_min": {
+        "(3, 2, 1^8) -> [2, 2, 2, 1, 1, 1, 1, 1, 1, 1]": 131,
+        "(3, 2, 1^8) -> [3, 2, 1, 1, 1, 1, 1, 1, 1, 1]": 129,
+        "(2, 2, 2, 1^7) -> [2, 2, 2, 1, 1, 1, 1, 1, 1, 1]": 205,
+        "(2, 2, 2, 1^7) -> [3, 2, 1, 1, 1, 1, 1, 1, 1, 1]": 55
+      }
+    },
+    "distinct_charpolys_count": 4,
+    "global_v_minus_norm_hist": {
+      "2": 220,
+      "6": 6,
+      "8": 58,
+      "16": 236
+    },
+    "global_root_node_hist": {
+      "4": 7,
+      "5": 48,
+      "6": 67,
+      "7": 67,
+      "8": 31
+    },
+    "global_w_conj_len_hist": {
+      "13": 220
+    },
+    "global_w_prime_len_hist": {
+      "12": 220
+    },
+    "global_w_prime_in_E10_minus_i": 0,
+    "global_parabolic_J_hist": {
+      "E_7 x A_2 (missing 8)": 6,
+      "E_8 x A_1 (missing 9)": 220,
+      "E_9 (missing 10)": 294
+    },
+    "global_parabolic_len_hist": {
+      "7": 6,
+      "9": 278,
+      "11": 236
+    },
+    "global_parabolic_shortened_below_13": 520,
+    "global_parabolic_support_inside_J": 520,
+    "classes": [
+      {
+        "count": 236,
+        "count_by_partition": {
+          "(3, 2, 1^8)": 81,
+          "(2, 2, 2, 1^7)": 155
+        },
+        "charpoly": [
+          1,
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          -1
+        ],
+        "cyclotomic": {
+          "Phi_1": 3,
+          "Phi_2": 1,
+          "Phi_4": 1,
+          "Phi_5": 1
+        },
+        "v_minus_norms": {
+          "16": 236
+        },
+        "root_nodes_alpha_i": {},
+        "w_conj_lengths": {},
+        "w_prime_lengths": {},
+        "w_prime_in_E10_minus_i_count": 0,
+        "parabolic_subgroups_J": {
+          "E_9 (missing 10)": 236
+        },
+        "w_parab_lengths": {
+          "11": 236
+        },
+        "root_examples": [],
+        "parabolic_examples": [
+          {
+            "orig_w_1based": [
+              3,
+              1,
+              4,
+              2,
+              5,
+              4,
+              2,
+              6,
+              7,
+              10,
+              9,
+              8,
+              7
+            ],
+            "v_ker_minus_I": [
+              2,
+              3,
+              4,
+              6,
+              5,
+              4,
+              3,
+              3,
+              2,
+              1
+            ],
+            "v_ker_norm": 0,
+            "descent_u0_1based": [
+              8,
+              9,
+              10
+            ],
+            "v_star_in_D0": [
+              2,
+              3,
+              4,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "parabolic_J_1based": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "parabolic_type": "E_9 (missing 10)",
+            "w_parab_1based": [
+              3,
+              1,
+              4,
+              2,
+              5,
+              4,
+              2,
+              6,
+              9,
+              8,
+              7
+            ],
+            "w_parab_len": 11
+          },
+          {
+            "orig_w_1based": [
+              1,
+              2,
+              5,
+              4,
+              2,
+              3,
+              4,
+              6,
+              7,
+              6,
+              8,
+              10,
+              9
+            ],
+            "v_ker_minus_I": [
+              2,
+              3,
+              4,
+              6,
+              5,
+              4,
+              4,
+              3,
+              2,
+              1
+            ],
+            "v_ker_norm": 0,
+            "descent_u0_1based": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "v_star_in_D0": [
+              2,
+              3,
+              4,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "parabolic_J_1based": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "parabolic_type": "E_9 (missing 10)",
+            "w_parab_1based": [
+              1,
+              2,
+              5,
+              4,
+              2,
+              3,
+              4,
+              6,
+              7,
+              9,
+              8
+            ],
+            "w_parab_len": 11
+          }
+        ]
+      },
+      {
+        "count": 220,
+        "count_by_partition": {
+          "(3, 2, 1^8)": 142,
+          "(2, 2, 2, 1^7)": 78
+        },
+        "charpoly": [
+          1,
+          1,
+          -1,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          1,
+          -1,
+          -1
+        ],
+        "cyclotomic": {
+          "Phi_1": 1,
+          "Phi_2": 1,
+          "Phi_30": 1
+        },
+        "v_minus_norms": {
+          "2": 220
+        },
+        "root_nodes_alpha_i": {
+          "4": 7,
+          "5": 48,
+          "6": 67,
+          "7": 67,
+          "8": 31
+        },
+        "w_conj_lengths": {
+          "13": 220
+        },
+        "w_prime_lengths": {
+          "12": 220
+        },
+        "w_prime_in_E10_minus_i_count": 0,
+        "parabolic_subgroups_J": {
+          "E_8 x A_1 (missing 9)": 220
+        },
+        "w_parab_lengths": {
+          "9": 220
+        },
+        "root_examples": [
+          {
+            "orig_w_1based": [
+              4,
+              5,
+              4,
+              2,
+              3,
+              1,
+              6,
+              5,
+              8,
+              7,
+              6,
+              10,
+              9
+            ],
+            "v_minus": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "descent_u_1based": [
+              5
+            ],
+            "simple_root_1based": 6,
+            "w_conj_1based": [
+              4,
+              2,
+              3,
+              1,
+              5,
+              6,
+              5,
+              8,
+              7,
+              6,
+              5,
+              10,
+              9
+            ],
+            "w_prime_1based": [
+              4,
+              2,
+              3,
+              1,
+              5,
+              6,
+              8,
+              7,
+              6,
+              5,
+              10,
+              9
+            ],
+            "w_prime_in_E10_minus_i": false
+          },
+          {
+            "orig_w_1based": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              5,
+              8,
+              7,
+              6,
+              5,
+              4,
+              9,
+              10
+            ],
+            "v_minus": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "descent_u_1based": [],
+            "simple_root_1based": 6,
+            "w_conj_1based": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              5,
+              8,
+              7,
+              6,
+              5,
+              4,
+              9,
+              10
+            ],
+            "w_prime_1based": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              8,
+              7,
+              6,
+              5,
+              4,
+              9,
+              10
+            ],
+            "w_prime_in_E10_minus_i": false
+          }
+        ],
+        "parabolic_examples": [
+          {
+            "orig_w_1based": [
+              4,
+              5,
+              4,
+              2,
+              3,
+              1,
+              6,
+              5,
+              8,
+              7,
+              6,
+              10,
+              9
+            ],
+            "v_ker_minus_I": [
+              4,
+              6,
+              8,
+              12,
+              11,
+              9,
+              8,
+              6,
+              4,
+              2
+            ],
+            "v_ker_norm": -2,
+            "descent_u0_1based": [
+              5,
+              7,
+              6,
+              8,
+              7,
+              9,
+              8,
+              10,
+              9
+            ],
+            "v_star_in_D0": [
+              4,
+              6,
+              8,
+              12,
+              10,
+              8,
+              6,
+              4,
+              2,
+              1
+            ],
+            "parabolic_J_1based": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10
+            ],
+            "parabolic_type": "E_8 x A_1 (missing 9)",
+            "w_parab_1based": [
+              4,
+              2,
+              3,
+              1,
+              6,
+              5,
+              8,
+              7,
+              10
+            ],
+            "w_parab_len": 9
+          },
+          {
+            "orig_w_1based": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              5,
+              8,
+              7,
+              6,
+              5,
+              4,
+              9,
+              10
+            ],
+            "v_ker_minus_I": [
+              4,
+              6,
+              8,
+              12,
+              10,
+              9,
+              8,
+              6,
+              4,
+              2
+            ],
+            "v_ker_norm": -2,
+            "descent_u0_1based": [
+              7,
+              6,
+              8,
+              7,
+              9,
+              8,
+              10,
+              9
+            ],
+            "v_star_in_D0": [
+              4,
+              6,
+              8,
+              12,
+              10,
+              8,
+              6,
+              4,
+              2,
+              1
+            ],
+            "parabolic_J_1based": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10
+            ],
+            "parabolic_type": "E_8 x A_1 (missing 9)",
+            "w_parab_1based": [
+              1,
+              2,
+              3,
+              6,
+              5,
+              4,
+              7,
+              8,
+              10
+            ],
+            "w_parab_len": 9
+          }
+        ]
+      },
+      {
+        "count": 58,
+        "count_by_partition": {
+          "(3, 2, 1^8)": 37,
+          "(2, 2, 2, 1^7)": 21
+        },
+        "charpoly": [
+          1,
+          0,
+          -1,
+          -1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          -1
+        ],
+        "cyclotomic": {
+          "Phi_1": 3,
+          "Phi_2": 1,
+          "Phi_3": 1,
+          "Phi_5": 1
+        },
+        "v_minus_norms": {
+          "8": 58
+        },
+        "root_nodes_alpha_i": {},
+        "w_conj_lengths": {},
+        "w_prime_lengths": {},
+        "w_prime_in_E10_minus_i_count": 0,
+        "parabolic_subgroups_J": {
+          "E_9 (missing 10)": 58
+        },
+        "w_parab_lengths": {
+          "9": 58
+        },
+        "root_examples": [],
+        "parabolic_examples": [
+          {
+            "orig_w_1based": [
+              1,
+              2,
+              3,
+              4,
+              3,
+              6,
+              5,
+              4,
+              3,
+              8,
+              7,
+              9,
+              10
+            ],
+            "v_ker_minus_I": [
+              3,
+              4,
+              6,
+              8,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "v_ker_norm": 0,
+            "descent_u0_1based": [
+              3,
+              1,
+              4,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "v_star_in_D0": [
+              2,
+              3,
+              4,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "parabolic_J_1based": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "parabolic_type": "E_9 (missing 10)",
+            "w_parab_1based": [
+              2,
+              3,
+              1,
+              5,
+              4,
+              7,
+              6,
+              8,
+              9
+            ],
+            "w_parab_len": 9
+          },
+          {
+            "orig_w_1based": [
+              1,
+              4,
+              2,
+              5,
+              4,
+              6,
+              5,
+              4,
+              3,
+              8,
+              7,
+              9,
+              10
+            ],
+            "v_ker_minus_I": [
+              3,
+              4,
+              6,
+              9,
+              7,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "v_ker_norm": 0,
+            "descent_u0_1based": [
+              4,
+              3,
+              1,
+              5,
+              4,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "v_star_in_D0": [
+              2,
+              3,
+              4,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "parabolic_J_1based": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "parabolic_type": "E_9 (missing 10)",
+            "w_parab_1based": [
+              2,
+              3,
+              1,
+              5,
+              4,
+              7,
+              6,
+              8,
+              9
+            ],
+            "w_parab_len": 9
+          }
+        ]
+      },
+      {
+        "count": 6,
+        "count_by_partition": {
+          "(2, 2, 2, 1^7)": 6
+        },
+        "charpoly": [
+          1,
+          -2,
+          0,
+          1,
+          1,
+          0,
+          -1,
+          -1,
+          0,
+          2,
+          -1
+        ],
+        "cyclotomic": {
+          "Phi_1": 3,
+          "Phi_2": 1,
+          "Phi_18": 1
+        },
+        "v_minus_norms": {
+          "6": 6
+        },
+        "root_nodes_alpha_i": {},
+        "w_conj_lengths": {},
+        "w_prime_lengths": {},
+        "w_prime_in_E10_minus_i_count": 0,
+        "parabolic_subgroups_J": {
+          "E_7 x A_2 (missing 8)": 6
+        },
+        "w_parab_lengths": {
+          "7": 6
+        },
+        "root_examples": [],
+        "parabolic_examples": [
+          {
+            "orig_w_1based": [
+              1,
+              4,
+              5,
+              6,
+              5,
+              4,
+              2,
+              3,
+              7,
+              9,
+              8,
+              7,
+              10
+            ],
+            "v_ker_minus_I": [
+              6,
+              9,
+              12,
+              18,
+              16,
+              14,
+              11,
+              9,
+              6,
+              3
+            ],
+            "v_ker_norm": -6,
+            "descent_u0_1based": [
+              6,
+              5,
+              8,
+              7,
+              6,
+              9,
+              8,
+              7,
+              10,
+              9,
+              8
+            ],
+            "v_star_in_D0": [
+              6,
+              9,
+              12,
+              18,
+              15,
+              12,
+              9,
+              6,
+              4,
+              2
+            ],
+            "parabolic_J_1based": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              9,
+              10
+            ],
+            "parabolic_type": "E_7 x A_2 (missing 8)",
+            "w_parab_1based": [
+              1,
+              4,
+              2,
+              3,
+              6,
+              5,
+              7
+            ],
+            "w_parab_len": 7
+          },
+          {
+            "orig_w_1based": [
+              1,
+              4,
+              5,
+              4,
+              2,
+              3,
+              6,
+              7,
+              9,
+              8,
+              7,
+              6,
+              10
+            ],
+            "v_ker_minus_I": [
+              6,
+              9,
+              12,
+              18,
+              16,
+              13,
+              11,
+              9,
+              6,
+              3
+            ],
+            "v_ker_norm": -6,
+            "descent_u0_1based": [
+              5,
+              8,
+              7,
+              6,
+              9,
+              8,
+              7,
+              10,
+              9,
+              8
+            ],
+            "v_star_in_D0": [
+              6,
+              9,
+              12,
+              18,
+              15,
+              12,
+              9,
+              6,
+              4,
+              2
+            ],
+            "parabolic_J_1based": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              9,
+              10
+            ],
+            "parabolic_type": "E_7 x A_2 (missing 8)",
+            "w_parab_1based": [
+              1,
+              4,
+              2,
+              3,
+              6,
+              5,
+              7
+            ],
+            "w_parab_len": 7
+          }
+        ]
+      }
+    ],
+    "odd_hyperbolic_v_minus_audit": [
+      {
+        "tag": "cmin15_mu1.280638",
+        "dim_ker_M_plus_I": 1,
+        "v_minus": [
+          -1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "norm_v_minus": 6,
+        "dim_ker_M_minus_I": 1,
+        "v_plus_if_1d": [
+          1,
+          1,
+          2,
+          3,
+          2,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        "norm_v_plus_if_1d": 2
+      },
+      {
+        "tag": "cmin19_mu1.360000",
+        "dim_ker_M_plus_I": 1,
+        "v_minus": [
+          1,
+          0,
+          2,
+          1,
+          0,
+          -2,
+          0,
+          -1,
+          0,
+          2
+        ],
+        "norm_v_minus": 22,
+        "dim_ker_M_minus_I": 1,
+        "v_plus_if_1d": [
+          1,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          1,
+          0,
+          0
+        ],
+        "norm_v_plus_if_1d": 2
+      },
+      {
+        "tag": "cmin21_deg6_Phi6_mu1.401268",
+        "dim_ker_M_plus_I": 1,
+        "v_minus": [
+          -1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "norm_v_minus": 6,
+        "dim_ker_M_minus_I": 1,
+        "v_plus_if_1d": [
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "norm_v_plus_if_1d": 2
+      },
+      {
+        "tag": "cmin21_deg6_Phi3_mu1.401268",
+        "dim_ker_M_plus_I": 1,
+        "v_minus": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "norm_v_minus": 2,
+        "dim_ker_M_minus_I": 1,
+        "v_plus_if_1d": [
+          0,
+          2,
+          2,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "norm_v_plus_if_1d": 6
+      },
+      {
+        "tag": "cmin21_deg8_mu1.425005",
+        "dim_ker_M_plus_I": 1,
+        "v_minus": [
+          0,
+          -2,
+          -1,
+          -2,
+          -2,
+          0,
+          2,
+          2,
+          2,
+          0
+        ],
+        "norm_v_minus": 14,
+        "dim_ker_M_minus_I": 1,
+        "v_plus_if_1d": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "norm_v_plus_if_1d": 2
+      },
+      {
+        "tag": "cmin23_deg8_mu1.457987",
+        "dim_ker_M_plus_I": 1,
+        "v_minus": [
+          0,
+          -1,
+          -1,
+          -2,
+          -1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "norm_v_minus": 4,
+        "dim_ker_M_minus_I": 1,
+        "v_plus_if_1d": [
+          0,
+          1,
+          1,
+          2,
+          1,
+          2,
+          1,
+          1,
+          0,
+          0
+        ],
+        "norm_v_plus_if_1d": 4
+      },
+      {
+        "tag": "cmin25_deg6_Phi4_mu1.506136",
+        "dim_ker_M_plus_I": 1,
+        "v_minus": [
+          2,
+          -2,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "norm_v_minus": 20,
+        "dim_ker_M_minus_I": 1,
+        "v_plus_if_1d": [
+          2,
+          2,
+          4,
+          4,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        "norm_v_plus_if_1d": 4
+      },
+      {
+        "tag": "cmin25_deg6_Phi3_mu1.506136",
+        "dim_ker_M_plus_I": 1,
+        "v_minus": [
+          0,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          2,
+          1
+        ],
+        "norm_v_minus": 10,
+        "dim_ker_M_minus_I": 1,
+        "v_plus_if_1d": [
+          0,
+          1,
+          0,
+          2,
+          2,
+          2,
+          2,
+          1,
+          0,
+          1
+        ],
+        "norm_v_plus_if_1d": 6
+      },
+      {
+        "tag": "cmin25_deg6_Phi6_mu1.506136",
+        "dim_ker_M_plus_I": 1,
+        "v_minus": [
+          -1,
+          -3,
+          -2,
+          -2,
+          1,
+          3,
+          3,
+          3,
+          0,
+          0
+        ],
+        "norm_v_minus": 30,
+        "dim_ker_M_minus_I": 1,
+        "v_plus_if_1d": [
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "norm_v_plus_if_1d": 2
+      },
+      {
+        "tag": "cmin25_deg8_mu1.523060",
+        "dim_ker_M_plus_I": 1,
+        "v_minus": [
+          0,
+          1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "norm_v_minus": 6,
+        "dim_ker_M_minus_I": 1,
+        "v_plus_if_1d": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "norm_v_plus_if_1d": 2
+      },
+      {
+        "tag": "cmin29_deg6_Phi1sq_mu1.582347",
+        "dim_ker_M_plus_I": 1,
+        "v_minus": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "norm_v_minus": 4,
+        "dim_ker_M_minus_I": 3,
+        "v_plus_if_1d": null,
+        "norm_v_plus_if_1d": null
+      }
+    ],
+    "even_sample_ker_M_plus_I_audit": [
+      {
+        "len": 12,
+        "is_hyperbolic": false,
+        "dim_ker_M_plus_I": 2,
+        "norm_first_vec": 2,
+        "sig_ker_M_plus_I": "purely_spacelike"
+      },
+      {
+        "len": 12,
+        "is_hyperbolic": false,
+        "dim_ker_M_plus_I": 2,
+        "norm_first_vec": 4,
+        "sig_ker_M_plus_I": "purely_spacelike"
+      },
+      {
+        "len": 12,
+        "is_hyperbolic": false,
+        "dim_ker_M_plus_I": 2,
+        "norm_first_vec": 2,
+        "sig_ker_M_plus_I": "purely_spacelike"
+      },
+      {
+        "len": 12,
+        "is_hyperbolic": false,
+        "dim_ker_M_plus_I": 2,
+        "norm_first_vec": 4,
+        "sig_ker_M_plus_I": "purely_spacelike"
+      },
+      {
+        "len": 12,
+        "is_hyperbolic": false,
+        "dim_ker_M_plus_I": 2,
+        "norm_first_vec": 6,
+        "sig_ker_M_plus_I": "purely_spacelike"
+      },
+      {
+        "len": 12,
+        "is_hyperbolic": false,
+        "dim_ker_M_plus_I": 2,
+        "norm_first_vec": 4,
+        "sig_ker_M_plus_I": "purely_spacelike"
+      },
+      {
+        "len": 12,
+        "is_hyperbolic": false,
+        "dim_ker_M_plus_I": 2,
+        "norm_first_vec": 4,
+        "sig_ker_M_plus_I": "purely_spacelike"
+      },
+      {
+        "len": 12,
+        "is_hyperbolic": false,
+        "dim_ker_M_plus_I": 2,
+        "norm_first_vec": 4,
+        "sig_ker_M_plus_I": "purely_spacelike"
+      },
+      {
+        "len": 12,
+        "is_hyperbolic": false,
+        "dim_ker_M_plus_I": 2,
+        "norm_first_vec": 6,
+        "sig_ker_M_plus_I": "purely_spacelike"
+      },
+      {
+        "len": 12,
+        "is_hyperbolic": false,
+        "dim_ker_M_plus_I": 2,
+        "norm_first_vec": 4,
+        "sig_ker_M_plus_I": "purely_spacelike"
+      },
+      {
+        "len": 12,
+        "is_hyperbolic": false,
+        "dim_ker_M_plus_I": 2,
+        "norm_first_vec": 2,
+        "sig_ker_M_plus_I": "purely_spacelike"
+      },
+      {
+        "len": 12,
+        "is_hyperbolic": false,
+        "dim_ker_M_plus_I": 2,
+        "norm_first_vec": 4,
+        "sig_ker_M_plus_I": "purely_spacelike"
+      }
+    ],
+    "exhaustive_3218_gram_census": {
+      "elapsed_sec": 0.27,
+      "total_local_configs_scanned": 3856,
+      "distinct_9root_sets": 685,
+      "gram_signature_counts": {
+        "(8+,10,0-)": 201,
+        "(9+,00,0-)": 484
+      },
+      "any_negative_eigenvalue_in_gram": false,
+      "neg_examples": []
+    }
+  },
+  "part2_orthochronous_and_min_odd_salem": {
+    "elapsed_sec": 24.712,
+    "orthochronous_checks": [
+      {
+        "gen_1based": 1,
+        "s_i_vin_dot_vin": -1241
+      },
+      {
+        "gen_1based": 2,
+        "s_i_vin_dot_vin": -1241
+      },
+      {
+        "gen_1based": 3,
+        "s_i_vin_dot_vin": -1241
+      },
+      {
+        "gen_1based": 4,
+        "s_i_vin_dot_vin": -1241
+      },
+      {
+        "gen_1based": 5,
+        "s_i_vin_dot_vin": -1241
+      },
+      {
+        "gen_1based": 6,
+        "s_i_vin_dot_vin": -1241
+      },
+      {
+        "gen_1based": 7,
+        "s_i_vin_dot_vin": -1241
+      },
+      {
+        "gen_1based": 8,
+        "s_i_vin_dot_vin": -1241
+      },
+      {
+        "gen_1based": 9,
+        "s_i_vin_dot_vin": -1241
+      },
+      {
+        "gen_1based": 10,
+        "s_i_vin_dot_vin": -1241
+      }
+    ],
+    "total_odd_words_tested": 100000,
+    "total_hyperbolic_hits": 7027,
+    "neg_sign_pair_hits": 0,
+    "sub_1_280638_hits": 0,
+    "distinct_charpolys_found": 13,
+    "distinct_salem_cores_found": 13,
+    "batch_stats": {
+      "si_W10k_and_conj": {
+        "tested": 15000,
+        "hits": 6197,
+        "distinct_cp": 9,
+        "min_mu": 1.2806381563
+      },
+      "si_and_sijk_w_even_ext": {
+        "tested": 25000,
+        "hits": 84,
+        "distinct_cp": 1,
+        "min_mu": 1.2806381563
+      },
+      "flat_15_2x5_1x5": {
+        "tested": 5000,
+        "hits": 1,
+        "distinct_cp": 1,
+        "min_mu": 1.2806381563
+      },
+      "flat_17_2x7_1x3": {
+        "tested": 5000,
+        "hits": 0,
+        "distinct_cp": 0,
+        "min_mu": null
+      },
+      "flat_19_2x9_1": {
+        "tested": 5000,
+        "hits": 3,
+        "distinct_cp": 2,
+        "min_mu": 1.2806381563
+      },
+      "flat_21_3_2x9": {
+        "tested": 5000,
+        "hits": 5,
+        "distinct_cp": 2,
+        "min_mu": 1.2806381563
+      },
+      "flat_23_3x3_2x7": {
+        "tested": 5000,
+        "hits": 15,
+        "distinct_cp": 3,
+        "min_mu": 1.2806381563
+      },
+      "flat_25_3x5_2x5": {
+        "tested": 5000,
+        "hits": 16,
+        "distinct_cp": 2,
+        "min_mu": 1.2806381563
+      },
+      "long_unif_31": {
+        "tested": 8000,
+        "hits": 37,
+        "distinct_cp": 3,
+        "min_mu": 1.2806381563
+      },
+      "long_unif_41": {
+        "tested": 8000,
+        "hits": 76,
+        "distinct_cp": 4,
+        "min_mu": 1.2806381563
+      },
+      "long_unif_61": {
+        "tested": 7000,
+        "hits": 152,
+        "distinct_cp": 10,
+        "min_mu": 1.2806381563
+      },
+      "small_mu_products": {
+        "tested": 7000,
+        "hits": 441,
+        "distinct_cp": 6,
+        "min_mu": 1.2806381563
+      }
+    },
+    "smallest_25_audited_by_mu": [
+      {
+        "charpoly_deg10": [
+          1,
+          0,
+          -1,
+          -1,
+          -1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          -1
+        ],
+        "salem_core": [
+          1,
+          0,
+          0,
+          -1,
+          -1,
+          -1,
+          0,
+          0,
+          1
+        ],
+        "core_degree": 8,
+        "cyclotomic_removed": [],
+        "mu": 1.280638156268,
+        "sign_pair": 1,
+        "first_seen_batch": "si_W10k_and_conj",
+        "total_hits": 392,
+        "iterated_min_odd_len": 15,
+        "min_witness_1based": [
+          3,
+          4,
+          3,
+          5,
+          4,
+          6,
+          5,
+          4,
+          2,
+          3,
+          1,
+          8,
+          7,
+          10,
+          9
+        ],
+        "ord_Oplus10_2": 34,
+        "ord_SO32": 68
+      },
+      {
+        "charpoly_deg10": [
+          1,
+          -1,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          -1
+        ],
+        "salem_core": [
+          1,
+          -1,
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -1,
+          1
+        ],
+        "core_degree": 8,
+        "cyclotomic_removed": [],
+        "mu": 1.359999711712,
+        "sign_pair": 1,
+        "first_seen_batch": "si_W10k_and_conj",
+        "total_hits": 1919,
+        "iterated_min_odd_len": 19,
+        "min_witness_1based": [
+          3,
+          1,
+          6,
+          5,
+          4,
+          2,
+          3,
+          1,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          2,
+          10,
+          9,
+          8,
+          7
+        ],
+        "ord_Oplus10_2": 34,
+        "ord_SO32": 136
+      },
+      {
+        "charpoly_deg10": [
+          1,
+          -1,
+          -1,
+          1,
+          -1,
+          0,
+          1,
+          -1,
+          1,
+          1,
+          -1
+        ],
+        "salem_core": [
+          1,
+          0,
+          -1,
+          -1,
+          -1,
+          0,
+          1
+        ],
+        "core_degree": 6,
+        "cyclotomic_removed": [
+          "Phi_6"
+        ],
+        "mu": 1.40126836794,
+        "sign_pair": 1,
+        "first_seen_batch": "long_unif_41",
+        "total_hits": 54,
+        "iterated_min_odd_len": 21,
+        "min_witness_1based": [
+          4,
+          2,
+          5,
+          4,
+          2,
+          3,
+          6,
+          7,
+          6,
+          5,
+          4,
+          2,
+          3,
+          1,
+          4,
+          3,
+          5,
+          6,
+          8,
+          10,
+          9
+        ],
+        "ord_Oplus10_2": 30,
+        "ord_SO32": 120
+      },
+      {
+        "charpoly_deg10": [
+          1,
+          -1,
+          -1,
+          0,
+          1,
+          0,
+          -1,
+          0,
+          1,
+          1,
+          -1
+        ],
+        "salem_core": [
+          1,
+          -1,
+          0,
+          -1,
+          1,
+          -1,
+          0,
+          -1,
+          1
+        ],
+        "core_degree": 8,
+        "cyclotomic_removed": [],
+        "mu": 1.425005267838,
+        "sign_pair": 1,
+        "first_seen_batch": "flat_23_3x3_2x7",
+        "total_hits": 149,
+        "iterated_min_odd_len": 23,
+        "min_witness_1based": [
+          1,
+          4,
+          3,
+          5,
+          4,
+          2,
+          3,
+          1,
+          4,
+          7,
+          6,
+          5,
+          4,
+          2,
+          3,
+          9,
+          8,
+          7,
+          10,
+          9,
+          8,
+          7,
+          6
+        ],
+        "ord_Oplus10_2": 30,
+        "ord_SO32": 30
+      },
+      {
+        "charpoly_deg10": [
+          1,
+          0,
+          -2,
+          -1,
+          1,
+          0,
+          -1,
+          1,
+          2,
+          0,
+          -1
+        ],
+        "salem_core": [
+          1,
+          0,
+          -1,
+          -1,
+          0,
+          -1,
+          -1,
+          0,
+          1
+        ],
+        "core_degree": 8,
+        "cyclotomic_removed": [],
+        "mu": 1.457987479648,
+        "sign_pair": 1,
+        "first_seen_batch": "long_unif_61",
+        "total_hits": 5,
+        "iterated_min_odd_len": 23,
+        "min_witness_1based": [
+          1,
+          4,
+          3,
+          5,
+          4,
+          2,
+          3,
+          1,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          2
+        ],
+        "ord_Oplus10_2": 36,
+        "ord_SO32": 72
+      },
+      {
+        "charpoly_deg10": [
+          1,
+          0,
+          -1,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          1,
+          0,
+          -1
+        ],
+        "salem_core": [
+          1,
+          -1,
+          0,
+          -1,
+          0,
+          -1,
+          1
+        ],
+        "core_degree": 6,
+        "cyclotomic_removed": [
+          "Phi_3"
+        ],
+        "mu": 1.506135679554,
+        "sign_pair": 1,
+        "first_seen_batch": "long_unif_61",
+        "total_hits": 2,
+        "iterated_min_odd_len": 25,
+        "min_witness_1based": [
+          3,
+          4,
+          2,
+          5,
+          4,
+          2,
+          3,
+          4,
+          5,
+          7,
+          6,
+          5,
+          4,
+          2,
+          3,
+          1,
+          4,
+          5,
+          9,
+          8,
+          7,
+          6,
+          10,
+          9,
+          8
+        ],
+        "ord_Oplus10_2": 12,
+        "ord_SO32": 24
+      },
+      {
+        "charpoly_deg10": [
+          1,
+          -1,
+          -2,
+          1,
+          2,
+          0,
+          -2,
+          -1,
+          2,
+          1,
+          -1
+        ],
+        "salem_core": [
+          1,
+          -1,
+          -1,
+          0,
+          1,
+          0,
+          -1,
+          -1,
+          1
+        ],
+        "core_degree": 8,
+        "cyclotomic_removed": [],
+        "mu": 1.523060248947,
+        "sign_pair": 1,
+        "first_seen_batch": "si_W10k_and_conj",
+        "total_hits": 726,
+        "iterated_min_odd_len": 25,
+        "min_witness_1based": [
+          1,
+          3,
+          5,
+          4,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          2,
+          3,
+          1,
+          4,
+          3,
+          5,
+          4,
+          2,
+          6,
+          5,
+          4,
+          3,
+          7,
+          6
+        ],
+        "ord_Oplus10_2": 34,
+        "ord_SO32": 68
+      },
+      {
+        "charpoly_deg10": [
+          1,
+          -2,
+          1,
+          -1,
+          1,
+          0,
+          -1,
+          1,
+          -1,
+          2,
+          -1
+        ],
+        "salem_core": [
+          1,
+          -2,
+          2,
+          -3,
+          3,
+          -3,
+          2,
+          -2,
+          1
+        ],
+        "core_degree": 8,
+        "cyclotomic_removed": [],
+        "mu": 1.547196965626,
+        "sign_pair": 1,
+        "first_seen_batch": "si_W10k_and_conj",
+        "total_hits": 339,
+        "iterated_min_odd_len": 27,
+        "min_witness_1based": [
+          2,
+          3,
+          1,
+          4,
+          2,
+          3,
+          1,
+          6,
+          5,
+          4,
+          2,
+          3,
+          1,
+          7,
+          6,
+          5,
+          4,
+          8,
+          7,
+          6,
+          5,
+          4,
+          9,
+          8,
+          7,
+          10,
+          9
+        ],
+        "ord_Oplus10_2": 34,
+        "ord_SO32": 136
+      },
+      {
+        "charpoly_deg10": [
+          1,
+          -1,
+          -1,
+          1,
+          -2,
+          0,
+          2,
+          -1,
+          1,
+          1,
+          -1
+        ],
+        "salem_core": [
+          1,
+          -1,
+          -1,
+          1,
+          -1,
+          -1,
+          1
+        ],
+        "core_degree": 6,
+        "cyclotomic_removed": [
+          "Phi_4"
+        ],
+        "mu": 1.556030191323,
+        "sign_pair": 1,
+        "first_seen_batch": "si_W10k_and_conj",
+        "total_hits": 187,
+        "iterated_min_odd_len": 27,
+        "min_witness_1based": [
+          6,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          2,
+          3,
+          1,
+          4,
+          3,
+          5,
+          4,
+          2,
+          6,
+          5,
+          4,
+          3,
+          7,
+          6,
+          5,
+          4,
+          2,
+          8,
+          7
+        ],
+        "ord_Oplus10_2": 28,
+        "ord_SO32": 28
+      },
+      {
+        "charpoly_deg10": [
+          1,
+          -2,
+          0,
+          2,
+          -2,
+          0,
+          2,
+          -2,
+          0,
+          2,
+          -1
+        ],
+        "salem_core": [
+          1,
+          -2,
+          1,
+          0,
+          -1,
+          0,
+          1,
+          -2,
+          1
+        ],
+        "core_degree": 8,
+        "cyclotomic_removed": [],
+        "mu": 1.605449828808,
+        "sign_pair": 1,
+        "first_seen_batch": "si_W10k_and_conj",
+        "total_hits": 1320,
+        "iterated_min_odd_len": 29,
+        "min_witness_1based": [
+          1,
+          4,
+          2,
+          3,
+          1,
+          5,
+          4,
+          2,
+          3,
+          1,
+          6,
+          8,
+          7,
+          6,
+          5,
+          4,
+          2,
+          3,
+          9,
+          8,
+          7,
+          6,
+          5,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5
+        ],
+        "ord_Oplus10_2": 10,
+        "ord_SO32": 40
+      },
+      {
+        "charpoly_deg10": [
+          1,
+          -2,
+          2,
+          -3,
+          1,
+          0,
+          -1,
+          3,
+          -2,
+          2,
+          -1
+        ],
+        "salem_core": [
+          1,
+          -2,
+          2,
+          -3,
+          2,
+          -2,
+          1
+        ],
+        "core_degree": 6,
+        "cyclotomic_removed": [
+          "Phi_4"
+        ],
+        "mu": 1.635573129922,
+        "sign_pair": 1,
+        "first_seen_batch": "si_W10k_and_conj",
+        "total_hits": 597,
+        "iterated_min_odd_len": 39,
+        "min_witness_1based": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          4,
+          2,
+          3,
+          1,
+          4,
+          5,
+          6,
+          5,
+          4,
+          2,
+          3,
+          1,
+          7,
+          6,
+          5,
+          4,
+          8,
+          7,
+          6,
+          5,
+          4,
+          2,
+          3,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          10,
+          9,
+          8,
+          7,
+          6
+        ],
+        "ord_Oplus10_2": 36,
+        "ord_SO32": 72
+      },
+      {
+        "charpoly_deg10": [
+          1,
+          -1,
+          -1,
+          0,
+          -2,
+          0,
+          2,
+          0,
+          1,
+          1,
+          -1
+        ],
+        "salem_core": [
+          1,
+          -1,
+          -1,
+          0,
+          -1,
+          -1,
+          1
+        ],
+        "core_degree": 6,
+        "cyclotomic_removed": [
+          "Phi_4"
+        ],
+        "mu": 1.781643598608,
+        "sign_pair": 1,
+        "first_seen_batch": "si_W10k_and_conj",
+        "total_hits": 281,
+        "iterated_min_odd_len": 37,
+        "min_witness_1based": [
+          3,
+          1,
+          5,
+          4,
+          2,
+          3,
+          1,
+          6,
+          5,
+          4,
+          2,
+          3,
+          1,
+          7,
+          6,
+          5,
+          4,
+          3,
+          8,
+          7,
+          6,
+          5,
+          9,
+          8,
+          7,
+          6,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          2,
+          3,
+          1,
+          4
+        ],
+        "ord_Oplus10_2": 24,
+        "ord_SO32": 48
+      },
+      {
+        "charpoly_deg10": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          -1
+        ],
+        "salem_core": [
+          1,
+          -2,
+          1,
+          -2,
+          1
+        ],
+        "core_degree": 4,
+        "cyclotomic_removed": [
+          "Phi_5"
+        ],
+        "mu": 1.883203505914,
+        "sign_pair": 1,
+        "first_seen_batch": "si_W10k_and_conj",
+        "total_hits": 1056,
+        "iterated_min_odd_len": 39,
+        "min_witness_1based": [
+          3,
+          1,
+          4,
+          2,
+          3,
+          1,
+          5,
+          4,
+          2,
+          3,
+          1,
+          6,
+          5,
+          7,
+          6,
+          5,
+          4,
+          8,
+          7,
+          6,
+          5,
+          4,
+          2,
+          3,
+          1,
+          4,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          2,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5
+        ],
+        "ord_Oplus10_2": 30,
+        "ord_SO32": 60
+      }
+    ],
+    "exhaustive_deg_le_8_salem_search": {
+      "elapsed_sec": 6.813,
+      "mu_cap": 1.41,
+      "total_Q_matches_including_cyclotomic_multiples": 8,
+      "distinct_irreducible_salem_cores": 3,
+      "cores_below_1_280638156268": [],
+      "smallest_cores": [
+        {
+          "orig_Q_deg": 8,
+          "core_deg": 8,
+          "salem_core": [
+            1,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            1
+          ],
+          "cyclotomic_removed": [],
+          "mu": 1.280638156268,
+          "R": [
+            1,
+            0,
+            -4,
+            -1,
+            1
+          ]
+        },
+        {
+          "orig_Q_deg": 8,
+          "core_deg": 8,
+          "salem_core": [
+            1,
+            -1,
+            1,
+            -2,
+            1,
+            -2,
+            1,
+            -1,
+            1
+          ],
+          "cyclotomic_removed": [],
+          "mu": 1.359999711712,
+          "R": [
+            1,
+            -1,
+            -3,
+            1,
+            1
+          ]
+        },
+        {
+          "orig_Q_deg": 6,
+          "core_deg": 6,
+          "salem_core": [
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            1
+          ],
+          "cyclotomic_removed": [],
+          "mu": 1.40126836794,
+          "R": [
+            1,
+            0,
+            -4,
+            -1
+          ]
+        }
+      ]
+    }
+  }
+}

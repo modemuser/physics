@@ -1,0 +1,159 @@
+{
+ "checks": {
+  "0 the still five: c1+..+c5 = 0, b = 5(c1+c2+c3), u2 = c4 - c5, all five null for q5, and c1, c2, c3, -c4 have the links' Gram (0, -1) [CRY-1836 re-derived from core]": {
+   "ok": true,
+   "detail": ""
+  },
+  "0 Phi_5: every root's image in V4 is a WHOLE combination of the four links, and the images generate all of M": {
+   "ok": true,
+   "detail": ""
+  },
+  "1 exactly 20 roots have NO part in V4 (b, u2, thirds): the movers among the five places (the moving A4); 20 lie wholly in V4 (the still A4)": {
+   "ok": true,
+   "detail": ""
+  },
+  "1T place = sum a_j s_j is the part perpendicular to tau for q5: |place|^2 = q5(v) + q5(v,tau)^2/12 (240 of 240)": {
+   "ok": true,
+   "detail": ""
+  },
+  "1T the image is the BODY-CENTRED lattice (A3*): every image has 2 x place all even or all odd, and the four s_j are images": {
+   "ok": true,
+   "detail": ""
+  },
+  "1T all twelve face-centred steps are images of roots, but unequally and among other steps": {
+   "ok": true,
+   "detail": "[(1, 6), (5, 6)]"
+  },
+  "1B thirty roots stay at one place in space when time is b: the 20 movers of the five and the five places with their opposites": {
+   "ok": true,
+   "detail": ""
+  },
+  "1B the image is a hexagonal prism lattice: (whole combinations of the three w_k, sum zero, |w_k|^2 = 2/3: A2*) + (whole multiples of u2/2), an orthogonal sum; parts occur independently": {
+   "ok": true,
+   "detail": ""
+  },
+  "1B with Phi_tau's form the face-centred twelve would be the six A2 steps in the plane (images of roots: 6) and six steps w +- 2 u2, which are NOT images of any root (a root's part along u2 is at most u2)": {
+   "ok": true,
+   "detail": ""
+  },
+  "2 E8 has 7560 subsystems of type A3 (twelve roots each)": {
+   "ok": true,
+   "detail": "7560"
+  },
+  "2 NO A3 is kept by the tick, and none by c": {
+   "ok": true,
+   "detail": ""
+  },
+  "2 the A3 on c1, c2, c3, c4 (twelve roots c_i - c_j) and the one on c1, c2, c3, c5 are exchanged by the tick and each kept by two ticks, which turn it by a third (cycle c1 -> c3 -> c2, the fourth fixed)": {
+   "ok": true,
+   "detail": ""
+  },
+  "2 these two are the ONLY A3 kept by W^2": {
+   "ok": true,
+   "detail": "2"
+  },
+  "2 the only rank-three root system the tick keeps is A2 + A1 (six roots in the plane of thirds and +-u2): eight neighbours, not twelve; b + thirds holds the same A2 only": {
+   "ok": true,
+   "detail": ""
+  },
+  "2 literal order of the reflections: the same orbit lengths, for W and for c": {
+   "ok": true,
+   "detail": ""
+  },
+  "3 with the tick's kinds the 30 closed fours give exactly five coarse steps 2h_k (six fours each); with opposites ten": {
+   "ok": true,
+   "detail": ""
+  },
+  "3 the five places have NO extension in space: one point when time is b; one and the same step when time is tau": {
+   "ok": true,
+   "detail": ""
+  },
+  "3 without the kinds: about EVERY root h there are 630 fours of mutually orthogonal roots with sum 2h (tested: a place, an added place, u2, a simple root): the net of such steps is 2 E8 itself, 240 neighbours": {
+   "ok": true,
+   "detail": "{15: 630, 4: 630, 31: 630, 0: 630}"
+  },
+  "3 the four pixels of a closed four are a regular tetrahedron of side 2: their twelve differences have squared length 4 and the products of A3 doubled (an A3 scaled by sqrt2), in the three directions perpendicular to h inside the four's own four-space (30 of 30)": {
+   "ok": true,
+   "detail": ""
+  },
+  "4 on an A3 sub-raster (twelve neighbours): from a pixel 12 links, 24 triangles, 8 tetrahedra, and NO five mutually adjacent pixels (the same for an A3 in the still A4 and one in the moving A4)": {
+   "ok": true,
+   "detail": "{0: 1, 1: 12, 2: 24, 3: 8}"
+  },
+  "4 a fifth pixel adjacent to all four of a tetrahedron: none in the A3 net, 16 in E8 for each of the eight tetrahedra (first written as 10, a slip by hand)": {
+   "ok": true,
+   "detail": "{16: 8}"
+  },
+  "4 in E8 the tetrahedron extends to nine mutually adjacent pixels (3 + 5 more steps from the origin pixel = 8 roots, 9 pixels)": {
+   "ok": true,
+   "detail": ""
+  },
+  "4 a closed four (four mutually ORTHOGONAL steps) fits in no A3: at most TWO mutually orthogonal roots there (predicted three: wrong, A3 holds A1 + A1 and no more); so the closed four is not the tetrahedron of the net of twelve": {
+   "ok": true,
+   "detail": ""
+  }
+ },
+ "notes": {
+  "0 tau = n1+n2+n3+n4 as a vector of V4 (b, u2 parts): <tau,b>/30, <tau,u2>/2, q5(tau)": "(3/10, -1/2, -12)",
+  "0 the tick on the links (g_5): images of n1..n4 in link coordinates; is tau kept": "([(0, 1, 0, 0), (0, 0, 1, 0), (1, 0, 0, 0), (1, 1, 1, -1)], False)",
+  "1 the 240 by their part in V4 (kind, squared length of the part)": "{('other', 6/5): 100, ('other', 4/5): 100, ('still A4', 2): 20, ('moving A4', 0): 20}",
+  "1T distinct space steps": "43",
+  "1T squared length -> (distinct steps, roots)": "{'0': (1, 20), '3/4': (8, 90), '1': (6, 36), '2': (12, 36), '11/4': (6, 30), '3': (2, 20), '19/4': (6, 6), '27/4': (2, 2)}",
+  "1T roots at one place in space (image 0)": "20",
+  "1T which: movers of the five / others (link coordinates of the others)": "(20, [])",
+  "1T the eight nearest steps +-s_j: roots on each": "{'(1, 1, 1)': 10, '(-1, -1, -1)': 10, '(1, -1, -1)': 10, '(-1, 1, 1)': 10, '(-1, 1, -1)': 10, '(1, -1, 1)': 10, '(-1, -1, 1)': 15, '(1, 1, -1)': 15}",
+  "1T the twelve face-centred steps s_i - s_j: roots on each": "{'(0, 2, 2)': 1, '(2, 0, 2)': 1, '(2, 2, 0)': 5, '(0, -2, -2)': 1, '(2, -2, 0)': 1, '(2, 0, -2)': 5, '(-2, 0, -2)': 1, '(-2, 2, 0)': 1, '(0, 2, -2)': 5, '(-2, -2, 0)': 5, '(-2, 0, 2)': 5, '(0, -2, 2)': 5}",
+  "1T the six cube-axis steps s_i + s_j: roots on each": "{'(2, 0, 0)': 6, '(0, 2, 0)': 6, '(0, 0, 2)': 6, '(0, 0, -2)': 6, '(0, -2, 0)': 6, '(-2, 0, 0)': 6}",
+  "1T images of the still five c1..c5 (2 x place)": "[(1, 1, 1), (1, -1, -1), (-1, 1, -1), (1, 1, -1), (-2, -2, 2)]",
+  "1T image set closed under the cube's 48 symmetries?": "False",
+  "1T steps by shape |2 x place| sorted -> distinct steps": "{(0, 0, 0): 1, (0, 0, 2): 6, (0, 2, 2): 12, (1, 1, 1): 8, (1, 1, 3): 6, (1, 3, 3): 6, (2, 2, 2): 2, (3, 3, 3): 2}",
+  "1B distinct space steps": "29",
+  "1B (sigma = <a,u2>, |a_3|^2) -> roots": "{'(-2, 0)': 1, '(-1, 0)': 20, '(-1, 2/3)': 36, '(0, 0)': 30, '(0, 2/3)': 90, '(0, 2)': 6, '(1, 0)': 20, '(1, 2/3)': 36, '(2, 0)': 1}",
+  "1B distinct parts in the plane of thirds, by squared length": "{'0': 1, '2': 6, '2/3': 6}",
+  "1B form q5 (3, 1): the four shortest squared lengths -> (distinct steps, roots)": "{'2/3': (6, 90), '3/2': (2, 40), '2': (6, 6), '13/6': (12, 72)}",
+  "1B form Phi_Z (1, 1): the four shortest squared lengths -> (distinct steps, roots)": "{'1/2': (2, 40), '2/3': (6, 90), '7/6': (12, 72), '2': (8, 8)}",
+  "1B form Phi_tau (1/6, 1): the four shortest squared lengths -> (distinct steps, roots)": "{'1/12': (2, 40), '1/3': (2, 2), '2/3': (6, 90), '3/4': (12, 72)}",
+  "1B form day map D4 (225, 100): the four shortest squared lengths -> (distinct steps, roots)": "{'200/3': (6, 90), '225/2': (2, 40), '1075/6': (12, 72), '200': (6, 6)}",
+  "1B a face-centred lattice sits inside the prism iff c2/c3 = 8/(3 m^2), a body-centred one iff c2/c3 = 1/(6 m^2) (by hand: layers along the cube diagonal)": "{'q5': '3: neither', 'Phi_Z': '1: neither', 'Phi_tau': '1/6: both (m = 4, m = 1)', 'D4': '9/4: neither'}",
+  "1B the nine pixels of S_a in space when time is b: six at one point (the origin and the five places) and the three added places at u2/2 - w_k: squared distances apex-to-added, added-to-added; regular tetrahedron iff c2/c3 =": "(c2/2 + 2*c3/3, 2*c3, 8/3)",
+  "1B at c2/c3 = 8/3 (m = 1; NOT a form on file, q5 has 3) the face-centred twelve would be the six A2 steps (1 root each) and six of the twelve steps +-u2/2 +- w_k (all twelve are images, roots on each:)": "(12, [(6, 12)], 'and they would not be the nearest: with c2 = 8, c3 = 3: a step w_k has 2 and a step u2/2 has 4, against 6')",
+  "1B the tick on space when time is b: -1 along u2 and a third of a turn in the plane (a turn by a sixth with a mirror); it permutes the image steps": "True",
+  "1 scan: number of nearest neighbours of M projected along t -> how many axes t (of 401)": "{2: 368, 6: 28, 8: 5}",
+  "1 scan: axes giving TWELVE (t, -q(t), nearest squared length, kept by the tick g_5)": "[]",
+  "1 scan: axes giving EIGHT": "[((1, -2, -2, -2), 12, '3/4', False), ((1, 1, 1, 1), 12, '3/4', False), ((2, -1, 2, 2), 12, '3/4', False), ((2, 2, -1, 2), 12, '3/4', False), ((2, 2, 2, -1), 12, '3/4', False)]",
+  "1 scan: the tick's fixed axis in M (kernel of g_5 - 1) and its nearest-neighbour number": "([(1, 1, 1, 0)],)",
+  "2 orbits of the 7560 under the tick W: length -> number of orbits": "{2: 1, 3: 1, 5: 15, 10: 22, 15: 104, 30: 190}",
+  "2 orbits of the 7560 under c (eight reflections): length -> number of orbits": "{15: 504}",
+  "2 short orbit under W, length 2": "inside the still A4; rank of part in V4 = 3; parts: b 1, u2 1, thirds 2, fifths 0",
+  "2 short orbit under W, length 3": "inside the still A4; rank of part in V4 = 3; parts: b 1, u2 1, thirds 2, fifths 0",
+  "2 short orbit under W, length 5": "rank of part in V4 = 2; parts: b 1, u2 1, thirds 0, fifths 2",
+  "2 A3 kept by W^k: k -> number": "{2: 2, 3: 3, 5: 75, 6: 5, 10: 297, 15: 1638}",
+  "2 the A3 kept by W^2": "['inside the still A4; rank of part in V4 = 3; parts: b 1, u2 1, thirds 2, fifths 0', 'inside the still A4; rank of part in V4 = 3; parts: b 1, u2 1, thirds 2, fifths 0']",
+  "2 the A3 on c1..c4 in link coordinates (n1..n4) with q5-length: n_i - n_j has +2, +-(n_k + n_4) has -2": "[(((-1, 0, 0, -1), -2), 1), (((-1, 0, 1, 0), 2), 1), (((-1, 1, 0, 0), 2), 1), (((0, -1, 0, -1), -2), 1), (((0, -1, 1, 0), 2), 1), (((0, 0, -1, -1), -2), 1), (((0, 0, 1, 1), -2), 1), (((0, 1, -1, 0), 2), 1), (((0, 1, 0, 1), -2), 1), (((1, -1, 0, 0), 2), 1), (((1, 0, -1, 0), 2), 1), (((1, 0, 0, 1), -2), 1)]",
+  "2 q5 on that A3's three-space: determinant of its Gram, and it holds vectors of q5-length +2 and -2: signature (2, 1), not space": "(-8,)",
+  "2 E12's own twelve, n_i - n_j for all four links: the six with n_4 are +-(c_k + c_4): images of how many roots each; are they roots": "([(5, 3)], 'not roots: |c_k + c_4|^2 = 6/5')",
+  "2 roots in the tick's two invariant three-spaces: b + thirds -> components by size; u2 + thirds -> components": "([6], [2, 6])",
+  "2 the tick's twelve pixels (S_a with S_b): neighbours of each within the twelve; roots among their differences; A3 inside those roots": "([9, 9, 9, 9, 9, 9, 11, 11, 11, 11, 11, 11], 110, 300)",
+  "2 A3 inside: the moving A4 (five places) / the still A4 / the movers of the eight places (A7) / the three added places' movers": "(5, 5, 70, [6])",
+  "2 the five A3 of four places: orbit under W, kept by W^5": "(5, True)",
+  "3 net of the ten steps +-2h_k: dimension spanned; pairs of neighbours of a coarse pixel that are neighbours of each other": "(5, 0)",
+  "3 Gram of the five places (2 on the diagonal, 1 off: with the origin a 5-simplex); h_i - h_j is a root: with these 20 the steps are A5's 30": "([(1, 20), (2, 5)], 30)",
+  "3 the five places in space: frame (B) (sigma, |a_3|^2); frame (T) 2 x place": "([(0, '0'), (0, '0'), (0, '0'), (0, '0'), (0, '0')], [(-1, -1, 1), (-1, -1, 1), (-1, -1, 1), (-1, -1, 1), (-1, -1, 1)])",
+  "3 the three added places (S_a; S_b) in space: frame (B) (sigma, |a_3|^2); frame (T)": "([(1, '2/3'), (1, '2/3'), (1, '2/3'), (-1, '2/3'), (-1, '2/3'), (-1, '2/3')], [(2, 0, 0), (0, 2, 0), (0, 0, -2), (-1, -3, 3), (-3, -1, 3), (-3, -3, 1)])",
+  "3 the eight places (S_a): rank of their space parts, frame (B) / frame (T); distinct space positions": "(3, 3, 4, 4)",
+  "3 closed fours of the tick's kinds (2 of P, 2 of N) with sum 2h for h among the three added places": "0",
+  "3 where that three-space lies: ranks of the twelve differences' parts along (b, u2, thirds, fifths) -> fours": "{(0, 1, 0, 2): 30}",
+  "3 the twelve differences projected to space, frame (T): (rank, {4|place|^2: count}) -> fours": "{(1, ((0, 4), (27, 8))): 30}",
+  "3 the kinds in space, frame (B): (sigma, |a_3|^2) for P; for N": "([((-1, '0'), 10)], [((1, '0'), 10)])",
+  "3 one closed four in space, frame (B): its four members (sigma, thirds part as multiples of w1, w2)": "[(-1, (0, 0)), (-1, (0, 0)), (1, (0, 0)), (1, (0, 0))]",
+  "3 distinct space positions of the four members, frame (B) -> fours; frame (T) -> fours": "({2: 30}, {2: 30})",
+  "4 largest set of mutually adjacent pixels on the sub-raster A2 + A1 (the tick's own rank three)": "3",
+  "4 largest set of mutually adjacent pixels on the sub-raster moving A4 (20)": "5",
+  "4 largest set of mutually adjacent pixels on the sub-raster still A4 (20)": "5",
+  "4 largest set of mutually adjacent pixels on the sub-raster A5 of the five places with the origin (30)": "6",
+  "4 largest set of mutually adjacent pixels on the sub-raster A7 movers of eight (56)": "8",
+  "4 roots orthogonal to all four members of a closed four -> fours (the rest of its frames)": "{24: 30}",
+  "4 roots inside a closed four's own four-space (a D4: 24), and how many of them are two apart from all four members -> fours": "{(24, 0): 30}"
+ },
+ "fails": []
+}

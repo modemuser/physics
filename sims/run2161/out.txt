@@ -1,0 +1,144 @@
+OK   0 five places (ring of the tick), six joiners, two sets of eight exchanged by the tick
+
+== 1. the nine-pixel simplex
+OK   1 nine pixels 0, h_1..h_8 mutually adjacent: every difference of two is a root (|p_i - p_j|^2 = 2)
+OK   1 maximal: no root has product +1 with all eight (no tenth pixel adjacent to all nine)
+OK   1 s/3 is a lattice vector, |s|^2 = 72, centre s/9 has squared distance 8/9 from each pixel (not a lattice point)
+OK   1 RULE: every root is one of the 72 directed edges p_j - p_i or one of the 84 triples with a sign, +-(p_i + p_j + p_k - s/3): 72 + 168 = 240, each once
+OK   1 -(triple) = (sum of the six other pixels) - 2 s/3: a signed triple is a triple (fills three) or its complementary six (fills six)
+OK   1 grade over the eight places in simplex words: +-3 edge out of / into the origin pixel, 0 edge not at the origin (mover), +-1 triple without the origin, -+2 triple with the origin | {-3: 8, -2: 28, -1: 56, 0: 56, 1: 56, 2: 28, 3: 8}
+   products <root, v_i> with the nine centred pixels v_i = p_i - s/9:
+      tri+ {('-1/3', '-1/3', '-1/3', '-1/3', '-1/3', '-1/3', '2/3', '2/3', '2/3'): 84}
+      tri- {('-2/3', '-2/3', '-2/3', '1/3', '1/3', '1/3', '1/3', '1/3', '1/3'): 84}
+      edge {('-1', '0', '0', '0', '0', '0', '0', '0', '1'): 72}
+OK   1 <a, v_i>: an edge i->j has -1 at i, +1 at j, 0 else; a + triple has 2/3 on its three, -1/3 on the six; no pixel is special
+OK   1 the nine are alike: x -> s_h(x) + h (a Weyl reflection and a lattice translation) swaps the origin with the pixel h and fixes the other seven; reflections in movers swap two places: S9 = W(A8) about the centre s/9
+OK   1 the 72 edges are closed under the bracket and span a sublattice of index 3 (det of the eight places = 9 = 3^2) | det of the eight places in simple-root coordinates = -3
+
+== 2. the two series on sub-simplices
+OK   2 oscillator numbers: the roots carried by ANY n+1 of the nine pixels = (n+1) n directed edges + 2 C(n+1,3) signed triangles = 2 C(n+2,3)
+OK   2 spin-orbit series: the same n+1 pixels with ONE of them chosen: the 2n edges at it + all 2 C(n+1,3) signed triangles = n(n^2+5)/3, for every choice of the pixel
+   n | pixels | directed edges | signed triangles | osc | edges at one pixel | series
+   1 | 2 |   2 |   0 |   2 |  2 |   2
+   2 | 3 |   6 |   2 |   8 |  4 |   6
+   3 | 4 |  12 |   8 |  20 |  6 |  14
+   4 | 5 |  20 |  20 |  40 |  8 |  28
+   5 | 6 |  30 |  40 |  70 | 10 |  50
+   6 | 7 |  42 |  70 | 112 | 12 |  82
+   7 | 8 |  56 | 112 | 168 | 14 | 126
+   8 | 9 |  72 | 168 | 240 | 16 | 184
+OK   2 chronons (root with its opposite): 36 undirected edges + 84 triangles = 120 = C(10,3) = the triples of ten points (nine pixels and one more, the edge {i,j} read as {i,j,X})
+OK   2 not one kind of sign: the reflection swapping pixels i, j reverses the edge i->j but keeps the triple {i,j,k} (so no symmetry treats edges as triples through a tenth point)
+   orders of 5000 elements along a random walk in the Weyl group: {2: 1, 4: 70, 6: 328, 8: 786, 10: 148, 12: 1134, 14: 722, 18: 570, 20: 515, 24: 401, 30: 325}
+OK   2 no element of order 21 met (S10 and A10 have one: a 7-cycle with a 3-cycle); by hand it cannot exist (lab notes)
+OK   2 240 = sum_{n=1..8} n(n+1): the pixel added to n pixels brings 2n edges and 2 C(n,2) triangles
+
+== 3. the tick
+OK   3 W fixes the origin pixel and carries simplex S_a onto S_b; they share six pixels (the origin and the five), a 5-simplex
+OK   3 two ticks keep S_a: on its nine pixels a 5-cycle, a 3-cycle and the fixed origin (order 15) | [3, 3, 3, 5, 5, 5, 5, 5]
+OK   3 a hop: a place pixel moves by a mover (W h - h is a root: to an ADJACENT pixel); an added pixel moves by a vector of norm 4 (to a pixel two apart, not adjacent) | {('added', 0): 6, ('place', 1): 5}
+   <W a, a> over the 240 neighbours of a pixel: {-2: 2, -1: 126, 0: 102, 1: 10}  (+1: hops to an adjacent pixel; 0: two apart; -1: sqrt6 apart)
+   the three new pixels of S_b named on S_a: {"tri-1 ['added', 'added', 'origin']": 3}
+   the triple of the three added pixels of S_a: root (-1, -2, -2, -3, -2, -2, -1, -1) label W ; W of it: ('tri', -1, (6, 7, 8))
+   sets of 1 roots with product +1 two by two: 240   (t = 0 s)
+   sets of 2 roots with product +1 two by two: 6720   (t = 0 s)
+   sets of 3 roots with product +1 two by two: 60480   (t = 0 s)
+   sets of 4 roots with product +1 two by two: 241920   (t = 0 s)
+   sets of 5 roots with product +1 two by two: 483840   (t = 1 s)
+   sets of 6 roots with product +1 two by two: 483840   (t = 1 s)
+   sets of 7 roots with product +1 two by two: 207360   (t = 1 s)
+   sets of 8 roots with product +1 two by two: 17280   (t = 2 s)
+   sets of 9 roots with product +1 two by two: 0   (t = 2 s)
+OK   3 17,280 nine-pixel simplices contain a given pixel; no ten mutually adjacent pixels
+   orbits of the tick on the 17,280 simplices at the origin, {length: number}: {2: 2, 3: 4, 5: 48, 6: 4, 10: 62, 15: 252, 30: 420}
+OK   3 the tick fixes no simplex; exactly 4 lie in orbits of length 2: S_a, S_b and their opposites | 4
+OK   3 affine tick A x = W x + theta: A^30 0 = -(sum of the five places) (CRY-1835), |b|^2 = 30 | (3, 6, 8, 15, 10, 6, 3, 1)
+OK   3 the origin pixel hops by ONE ROOT a tick: A^(t+1) 0 - A^t 0 = W^t theta (30 roots, the ring of theta) | theta named on S_a: ('tri', -1, (1, 6, 7)); <theta, places of S_a> = [-1, 0, 0, 0, 0, -1, -1, 0]
+   a day of the affine tick on S_a: 30 simplices; distinct pixels visited: 246 (of 270)
+   pixels shared by consecutive simplices {shared: how often}: {0: 30} ; two ticks apart: {0: 29} ; any two of the day: {0: 411, 1: 24}
+OK   3 A^30 S_a = S_a + b (the simplex comes back a day later, moved by b)
+   for a pixel of the simplex at tick t: how many pixels of the simplex at t+1 are adjacent to it {number: count over 30 x 9}: {0: 60, 1: 60, 2: 150}
+   |A p - p|^2 for the nine pixels of S_a: {2: 2, 6: 2, 4: 3, 10: 1, 8: 1}
+
+== 4. cliques, orbits, the sign
+OK   4 x~y by a, y~z by b: x~z iff <a,b> = -1 (a + b a root), all pairs of roots
+OK   4 closed threes: 2240 unordered triples of roots summing to zero; triangles of pixels at one pixel 6720 = 240 x 56 / 2; on one edge 56; per pixel of the raster 6720/3 = 2240
+   m mutually adjacent pixels | containing a given pixel | containing a given edge | per pixel of the raster
+   2 |     240 | 1 | 120
+   3 |    6720 | 56 | 2240
+   4 |   60480 | 756 | 15120
+   5 |  241920 | 4032 | 48384
+   6 |  483840 | 10080 | 80640
+   7 |  483840 | 12096 | 69120
+   8 |  207360 | 6048 | 25920
+   9 |   17280 | 576 | 1920
+   a set of 1 (that is 2 pixels): number of roots that can join {ways: sets}: {56: 240}
+   a set of 2 (that is 3 pixels): number of roots that can join {ways: sets}: {27: 6720}
+   a set of 3 (that is 4 pixels): number of roots that can join {ways: sets}: {16: 60480}
+   a set of 4 (that is 5 pixels): number of roots that can join {ways: sets}: {10: 241920}
+   a set of 5 (that is 6 pixels): number of roots that can join {ways: sets} (sample of 60,000): {6: 60000}
+   a set of 6 (that is 7 pixels): number of roots that can join {ways: sets} (sample of 60,000): {3: 60000}
+   a set of 7 (that is 8 pixels): number of roots that can join {ways: sets}: {0: 69120, 1: 138240}
+   a set of 8 (that is 9 pixels): number of roots that can join {ways: sets}: {0: 17280}
+OK   4 eight mutually adjacent pixels: 138,240 at a pixel lie in exactly one nine-simplex, 69,120 in none (maximal: the raster is not only simplices) | {1: 138240, 0: 69120}
+   a maximal eight: sum of its seven roots has norm 56; roots with product +1 with six of them and 0 with one: 14
+   Weyl orbits of sets of 1 (2 pixels with the origin): 1, sizes [240]   (t = 3 s)
+   Weyl orbits of sets of 2 (3 pixels with the origin): 1, sizes [6720]   (t = 3 s)
+   Weyl orbits of sets of 3 (4 pixels with the origin): 1, sizes [60480]   (t = 3 s)
+   Weyl orbits of sets of 4 (5 pixels with the origin): 1, sizes [241920]   (t = 5 s)
+   Weyl orbits of sets of 8 (9 pixels with the origin): 1, sizes [17280]   (t = 5 s)
+   Weyl orbits of sets of 7 (8 pixels with the origin): 2, sizes [69120, 138240]   (t = 7 s)
+OK   4 all nine-simplices at a pixel are one orbit of E8's Weyl group (stabiliser 8! = S8; with the translations S9)
+OK   4 960 systems A8 in E8; each gives 18 simplices at a pixel (9 choices of the origin, 2 signs): 17,280 = 960 x 18; 576 on an edge; 1920 per pixel of the raster
+   Frenkel-Kac, standard order                    cyclic N(a,b)=N(b,c): True; N(b,a)=-N(a,b): True; sign(triangle) x sign(reversed) {-1: 13440}; tetrahedra, faces as boundary: product {1: 181440}; N_ab N_cd + N_bc N_ad {0: 181440}; tetrahedra, corners in a fixed order: product {1: 60480}
+   Frenkel-Kac, order [5, 0, 3, 1, 4, 7, 6, 2]    cyclic N(a,b)=N(b,c): True; N(b,a)=-N(a,b): True; sign(triangle) x sign(reversed) {-1: 13440}; tetrahedra, faces as boundary: product {1: 181440}; N_ab N_cd + N_bc N_ad {0: 181440}; tetrahedra, corners in a fixed order: product {1: 60480}
+   Frenkel-Kac, order [1, 6, 4, 3, 7, 2, 5, 0]    cyclic N(a,b)=N(b,c): True; N(b,a)=-N(a,b): True; sign(triangle) x sign(reversed) {-1: 13440}; tetrahedra, faces as boundary: product {1: 181440}; N_ab N_cd + N_bc N_ad {0: 181440}; tetrahedra, corners in a fixed order: product {1: 60480}
+   Frenkel-Kac, order [2, 1, 3, 5, 7, 0, 6, 4]    cyclic N(a,b)=N(b,c): True; N(b,a)=-N(a,b): True; sign(triangle) x sign(reversed) {-1: 13440}; tetrahedra, faces as boundary: product {1: 181440}; N_ab N_cd + N_bc N_ad {0: 181440}; tetrahedra, corners in a fixed order: product {1: 60480}
+   Chevalley normalisation ([e_a, e_-a] = +h_a)   cyclic N(a,b)=N(b,c): True; N(b,a)=-N(a,b): True; sign(triangle) x sign(reversed) {1: 13440}; tetrahedra, faces as boundary: product {1: 181440}; N_ab N_cd + N_bc N_ad {0: 181440}; tetrahedra, corners in a fixed order: product {1: 60480}
+   arbitrary rephasing 0                          cyclic N(a,b)=N(b,c): False; N(b,a)=-N(a,b): True; sign(triangle) x sign(reversed) {1: 6624, -1: 6816}; tetrahedra, faces as boundary: product {-1: 91200, 1: 90240}; N_ab N_cd + N_bc N_ad {2: 45600, -2: 45600, 0: 90240}; tetrahedra, corners in a fixed order: product {1: 60480}
+   arbitrary rephasing 1                          cyclic N(a,b)=N(b,c): False; N(b,a)=-N(a,b): True; sign(triangle) x sign(reversed) {1: 6648, -1: 6792}; tetrahedra, faces as boundary: product {1: 92832, -1: 88608}; N_ab N_cd + N_bc N_ad {0: 92832, -2: 44304, 2: 44304}; tetrahedra, corners in a fixed order: product {1: 60480}
+   arbitrary rephasing 2                          cyclic N(a,b)=N(b,c): False; N(b,a)=-N(a,b): True; sign(triangle) x sign(reversed) {-1: 6744, 1: 6696}; tetrahedra, faces as boundary: product {1: 90144, -1: 91296}; N_ab N_cd + N_bc N_ad {0: 90144, -2: 45648, 2: 45648}; tetrahedra, corners in a fixed order: product {1: 60480}
+OK   4 corners in a fixed order, f(x<y<z) = N(y-x, z-y): the product of the four face signs of every tetrahedron of pixels is +1 in ALL eight conventions, arbitrary rephasings included (60,480 tetrahedra at a pixel): Jacobi, N_ab N_(a+b,c) = N_bc N_(a,b+c) when a + c is no root
+OK   4 with [e_a, e_-a] normalised alike for all roots (Frenkel-Kac in four orders, Chevalley): the sign N(a,b) of a triangle is the same from each corner, and round every tetrahedron the product of the four face signs is +1, N_ab N_cd + N_bc N_ad = 0 (181,440 closed paths)
+OK   4 orientation: Frenkel-Kac: the reversed triangle has the opposite sign (an oriented sign); Chevalley's normalisation: the same sign (a sign of the bare triangle, a Z/2 cocycle on the raster's tetrahedra)
+   under an arbitrary rephasing of the e_a the corner-to-corner equality and the boundary form are lost (they need the normalisation); the fixed-order form is not
+   octahedra (six pixels, three pairs two apart; not filled by tetrahedra): product of the eight face signs, outward, {value: count} over 6000:
+      Frenkel-Kac, standard order                    {1: 6000}
+      Frenkel-Kac, order [5, 0, 3, 1, 4, 7, 6, 2]    {1: 6000}
+      Frenkel-Kac, order [1, 6, 4, 3, 7, 2, 5, 0]    {1: 6000}
+      Frenkel-Kac, order [2, 1, 3, 5, 7, 0, 6, 4]    {1: 6000}
+      Chevalley normalisation ([e_a, e_-a] = +h_a)   {1: 6000}
+      arbitrary rephasing 0                          {1: 6000}
+      arbitrary rephasing 1                          {1: 6000}
+      arbitrary rephasing 2                          {1: 6000}
+
+== 4b. the closed four
+OK   4b 30 closed fours on the five places (CRY-1873)
+OK   4b a closed four in pixels: four pixels, each adjacent to both ends 0 and h of one edge, two apart from each other: a regular tetrahedron of side 2 about the edge's midpoint, at right angles to the edge
+   about one edge of the raster: 56 common neighbours (the 56 triangles on the edge); sets of four of them two apart: 630, all with sum 2h: True; of these on the tick's five places and of the two kinds: 6
+   Frenkel-Kac, standard order                    N_ab N_cd N_bc N_ad on (n, -n~, n', -n~'): {-1: 30}; A x B of the exchange: {1: 30}; N(p,n~) N(p',n~') alone: {1: 18, -1: 12}
+   Frenkel-Kac, order [5, 0, 3, 1, 4, 7, 6, 2]    N_ab N_cd N_bc N_ad on (n, -n~, n', -n~'): {-1: 30}; A x B of the exchange: {1: 30}; N(p,n~) N(p',n~') alone: {1: 18, -1: 12}
+   Frenkel-Kac, order [1, 6, 4, 3, 7, 2, 5, 0]    N_ab N_cd N_bc N_ad on (n, -n~, n', -n~'): {-1: 30}; A x B of the exchange: {1: 30}; N(p,n~) N(p',n~') alone: {1: 18, -1: 12}
+   Frenkel-Kac, order [2, 1, 3, 5, 7, 0, 6, 4]    N_ab N_cd N_bc N_ad on (n, -n~, n', -n~'): {-1: 30}; A x B of the exchange: {1: 30}; N(p,n~) N(p',n~') alone: {-1: 24, 1: 6}
+   Chevalley normalisation ([e_a, e_-a] = +h_a)   N_ab N_cd N_bc N_ad on (n, -n~, n', -n~'): {-1: 30}; A x B of the exchange: {1: 30}; N(p,n~) N(p',n~') alone: {-1: 18, 1: 12}
+   arbitrary rephasing 0                          N_ab N_cd N_bc N_ad on (n, -n~, n', -n~'): {1: 16, -1: 14}; A x B of the exchange: {1: 30}; N(p,n~) N(p',n~') alone: {1: 16, -1: 14}
+   arbitrary rephasing 1                          N_ab N_cd N_bc N_ad on (n, -n~, n', -n~'): {1: 14, -1: 16}; A x B of the exchange: {1: 30}; N(p,n~) N(p',n~') alone: {-1: 22, 1: 8}
+   arbitrary rephasing 2                          N_ab N_cd N_bc N_ad on (n, -n~, n', -n~'): {1: 6, -1: 24}; A x B of the exchange: {1: 30}; N(p,n~) N(p',n~') alone: {-1: 22, 1: 8}
+OK   4b the neutral legs n, -n~, n', -n~' of a closed four are a closed path round a tetrahedron of pixels (n + n' is no root); [[e_n, e_-n~], e_n'] = [e_n, [e_-n~, e_n']] on all 30 in ALL conventions (Jacobi): the two orders of joining give one and the same element
+OK   4b in the normalised conventions N_ab N_cd N_bc N_ad = -1 on all 30
+OK   4b under the invariant exchange sum_x e_x (x) e_-x / K(e_x, e_-x), e_n (x) e_n' goes to A e_n~ (x) e_n~' + B e_n~' (x) e_n~ with A = B on all 30 in every convention: the two re-pairings ADD on the symmetric pair and cancel on the antisymmetric one
+   the product of the two mass-triangle signs N(p,n~) N(p',n~') by itself depends on the convention: True
+
+== 5. charges of pixels (tick's-frame labels A; a charge of a root is a difference between two pixels)
+   Y(a) = +<a, sum of the five places>/6 on all 240: True
+OK   5 Y and T3 of the tick's frame are linear on the lattice: Y(x) = <x, sum of five>/den, T3(x) = +-<x, c>/2 with c the changer | ((1, 6), [1])
+   S_a: (Y, T3, Q) of the nine pixels from the origin pixel: [('0', '0', '0'), ('1', '0', '1'), ('1', '0', '1'), ('1', '0', '1'), ('1', '0', '1'), ('1', '0', '1'), ('5/6', '-1/2', '1/3'), ('5/6', '-1/2', '1/3'), ('5/6', '-1/2', '1/3')]
+   S_a: (Y, T3, Q) from the centre s/9: [('-5/6', '1/6', '-2/3'), ('1/6', '1/6', '1/3'), ('1/6', '1/6', '1/3'), ('1/6', '1/6', '1/3'), ('1/6', '1/6', '1/3'), ('1/6', '1/6', '1/3'), ('0', '-1/3', '-1/3'), ('0', '-1/3', '-1/3'), ('0', '-1/3', '-1/3')]  sums: 0 0
+   S_b: (Y, T3, Q) of the nine pixels from the origin pixel: [('0', '0', '0'), ('1', '0', '1'), ('1', '0', '1'), ('1', '0', '1'), ('1', '0', '1'), ('1', '0', '1'), ('5/6', '1/2', '4/3'), ('5/6', '1/2', '4/3'), ('5/6', '1/2', '4/3')]
+   S_b: (Y, T3, Q) from the centre s/9: [('-5/6', '-1/6', '-1'), ('1/6', '-1/6', '0'), ('1/6', '-1/6', '0'), ('1/6', '-1/6', '0'), ('1/6', '-1/6', '0'), ('1/6', '-1/6', '0'), ('0', '1/3', '1/3'), ('0', '1/3', '1/3'), ('0', '1/3', '1/3')]  sums: 0 0
+   parity of <p, c> on the nine pixels of S_a (origin first): [0, 0, 0, 0, 0, 0, 1, 1, 1]
+OK   5 with the changer c the nine pixels of the tick's simplex split 6 + 3 by the parity of <p, c> (origin and five even, the added three odd)
+OK   5 every one of the 256 assignments of a parity to the eight places is <., v> mod 2 for a lattice vector v: any split Z + N of the nine can be had; none is forced
+   with v a ROOT: number of odd pixels among the nine {odd: roots}: {2: 56, 3: 112, 6: 56, 7: 16}  (4 + 5 needs a vector of norm 4)
+
+checks: 70, failed: 0 []   (t = 19 s)

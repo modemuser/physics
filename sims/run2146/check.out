@@ -1,0 +1,25 @@
+smallest_freed_by_meetings ('R1', 'ii') [1, 140] run.py: 0 0 540 | slow: 0 1 1440 centre free: True 
+smallest_freed_by_meetings ('R1', 'ii') [1, 180] run.py: 0 0 540 | slow: 0 1 1440 centre free: True 
+smallest_freed_by_meetings ('R1', 'ii') [1, 190] run.py: 0 0 540 | slow: 0 1 1440 centre free: True 
+smallest_freed_by_meetings ('R1', 'ii') [1, 196] run.py: 0 0 540 | slow: 0 1 1440 centre free: True 
+smallest_freed_by_meetings ('R1', 'ii') [1, 199] run.py: 0 0 540 | slow: 0 1 1440 centre free: True 
+smallest_freed_by_meetings ('R1', 'ii') [1, 129] run.py: 0 0 540 | slow: 0 1 1440 centre free: True 
+smallest_periodic_with_meetings ('R1', 'i') [15, 224] run.py: 32 2 6 | slow: 32 2 6 centre free: True 
+smallest_periodic_with_meetings ('R1', 'i') [25, 214] run.py: 32 2 6 | slow: 32 2 6 centre free: True 
+smallest_periodic_with_meetings ('R1', 'i') [45, 194] run.py: 32 2 6 | slow: 32 2 6 centre free: True 
+smallest_periodic_with_meetings ('R1', 'i') [66, 173] run.py: 32 2 6 | slow: 32 2 6 centre free: True 
+smallest_periodic_with_meetings ('R1', 'i') [87, 152] run.py: 32 2 6 | slow: 32 2 6 centre free: True 
+smallest_periodic_with_meetings ('R1', 'i') [15, 224] run.py: 32 2 6 | slow: 32 2 6 centre free: True 
+smallest_periodic_with_meetings ('R3', 'i') [24, 153] run.py: 12 4 2 | slow: 12 4 2 centre free: False 
+smallest_periodic_with_meetings ('R3', 'i') [44, 131] run.py: 12 4 2 | slow: 12 4 2 centre free: True 
+smallest_periodic_with_meetings ('R3', 'i') [86, 215] run.py: 12 4 2 | slow: 12 4 2 centre free: False 
+smallest_periodic_with_meetings ('R3', 'i') [108, 195] run.py: 12 4 2 | slow: 12 4 2 centre free: True 
+smallest_periodic_with_meetings ('R3', 'i') [131, 44] run.py: 12 4 2 | slow: 12 4 2 centre free: True 
+smallest_periodic_with_meetings ('R3', 'i') [153, 4] run.py: 12 4 2 | slow: 12 4 2 centre free: True 
+smallest_periodic_with_meetings ('R3', 'ii') [24, 131] run.py: 12 2 3 | slow: 12 2 3 centre free: False 
+smallest_periodic_with_meetings ('R3', 'ii') [108, 215] run.py: 12 2 3 | slow: 12 2 3 centre free: False 
+smallest_periodic_with_meetings ('R3', 'ii') [131, 24] run.py: 12 2 3 | slow: 12 2 3 centre free: False 
+smallest_periodic_with_meetings ('R3', 'ii') [215, 108] run.py: 12 2 3 | slow: 12 2 3 centre free: False 
+smallest_periodic_with_meetings ('R3', 'ii') [86, 66] run.py: 12 2 3 | slow: 12 2 3 centre free: False 
+smallest_periodic_with_meetings ('R3', 'ii') [131, 24] run.py: 12 2 3 | slow: 12 2 3 centre free: False 
+24 cases, 0 differ

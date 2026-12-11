@@ -1,0 +1,1578 @@
+{
+ "W=2,A": {
+  "W": 2,
+  "gates": "A",
+  "linear_coefficients_all_in_half_integers": true,
+  "non_event_surviving_level2_reachable": 0,
+  "non_event_surviving_level2_all_counts": 0,
+  "sources": 70,
+  "distinct_count_functions": 1025,
+  "of_them_quadratic_polynomials": 1025,
+  "count_pairs_keeping_budget": 32,
+  "event_pairs": 8,
+  "non_event_pairs": 24,
+  "non_event_detail": [
+   {
+    "first": [
+     0,
+     -2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     -2,
+     0
+    ],
+    "second": [
+     -4,
+     -2,
+     -4,
+     -2,
+     0,
+     -2,
+     -4,
+     -2,
+     -4
+    ],
+    "coef_first": [
+     0.0,
+     -0.0,
+     -0.0,
+     -0.5,
+     0.5,
+     -0.0
+    ],
+    "coef_second": [
+     -0.0,
+     -0.0,
+     -0.0,
+     -0.5,
+     -0.5,
+     0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     0,
+     -2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     -2,
+     0
+    ],
+    "second": [
+     4,
+     2,
+     4,
+     2,
+     0,
+     2,
+     4,
+     2,
+     4
+    ],
+    "coef_first": [
+     0.0,
+     -0.0,
+     -0.0,
+     -0.5,
+     0.5,
+     -0.0
+    ],
+    "coef_second": [
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.5,
+     -0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     0,
+     2,
+     0,
+     -2,
+     0,
+     -2,
+     -4,
+     -2,
+     -4
+    ],
+    "second": [
+     4,
+     2,
+     4,
+     2,
+     0,
+     2,
+     0,
+     -2,
+     0
+    ],
+    "coef_first": [
+     -0.0,
+     -1.0,
+     0.0,
+     0.0,
+     -0.5,
+     -0.0
+    ],
+    "coef_second": [
+     0.0,
+     -1.0,
+     0.0,
+     -0.0,
+     0.5,
+     -0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     0,
+     2,
+     0,
+     -2,
+     0,
+     -2,
+     -4,
+     -2,
+     -4
+    ],
+    "second": [
+     -4,
+     -2,
+     -4,
+     -2,
+     0,
+     -2,
+     0,
+     2,
+     0
+    ],
+    "coef_first": [
+     -0.0,
+     -1.0,
+     0.0,
+     0.0,
+     -0.5,
+     -0.0
+    ],
+    "coef_second": [
+     -0.0,
+     1.0,
+     -0.0,
+     0.0,
+     -0.5,
+     0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     0,
+     -2,
+     0,
+     2,
+     0,
+     2,
+     4,
+     2,
+     4
+    ],
+    "second": [
+     4,
+     2,
+     4,
+     2,
+     0,
+     2,
+     0,
+     -2,
+     0
+    ],
+    "coef_first": [
+     0.0,
+     1.0,
+     -0.0,
+     -0.0,
+     0.5,
+     0.0
+    ],
+    "coef_second": [
+     0.0,
+     -1.0,
+     0.0,
+     -0.0,
+     0.5,
+     -0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     0,
+     -2,
+     0,
+     2,
+     0,
+     2,
+     4,
+     2,
+     4
+    ],
+    "second": [
+     -4,
+     -2,
+     -4,
+     -2,
+     0,
+     -2,
+     0,
+     2,
+     0
+    ],
+    "coef_first": [
+     0.0,
+     1.0,
+     -0.0,
+     -0.0,
+     0.5,
+     0.0
+    ],
+    "coef_second": [
+     -0.0,
+     1.0,
+     -0.0,
+     0.0,
+     -0.5,
+     0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   }
+  ],
+  "grid": [
+   [
+    -2,
+    -2
+   ],
+   [
+    -2,
+    0
+   ],
+   [
+    -2,
+    2
+   ],
+   [
+    0,
+    -2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    -2
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    2
+   ]
+  ]
+ },
+ "W=2,B": {
+  "W": 2,
+  "gates": "B",
+  "linear_coefficients_all_in_half_integers": true,
+  "non_event_surviving_level2_reachable": 0,
+  "non_event_surviving_level2_all_counts": 0,
+  "sources": 58,
+  "distinct_count_functions": 631,
+  "of_them_quadratic_polynomials": 631,
+  "count_pairs_keeping_budget": 32,
+  "event_pairs": 8,
+  "non_event_pairs": 24,
+  "non_event_detail": [
+   {
+    "first": [
+     0,
+     -2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     -2,
+     0
+    ],
+    "second": [
+     -4,
+     -2,
+     -4,
+     -2,
+     0,
+     -2,
+     -4,
+     -2,
+     -4
+    ],
+    "coef_first": [
+     0.0,
+     -0.0,
+     -0.0,
+     -0.5,
+     0.5,
+     -0.0
+    ],
+    "coef_second": [
+     -0.0,
+     -0.0,
+     -0.0,
+     -0.5,
+     -0.5,
+     0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     0,
+     -2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     -2,
+     0
+    ],
+    "second": [
+     4,
+     2,
+     4,
+     2,
+     0,
+     2,
+     4,
+     2,
+     4
+    ],
+    "coef_first": [
+     0.0,
+     -0.0,
+     -0.0,
+     -0.5,
+     0.5,
+     -0.0
+    ],
+    "coef_second": [
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.5,
+     -0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     0,
+     2,
+     0,
+     -2,
+     0,
+     -2,
+     -4,
+     -2,
+     -4
+    ],
+    "second": [
+     4,
+     2,
+     4,
+     2,
+     0,
+     2,
+     0,
+     -2,
+     0
+    ],
+    "coef_first": [
+     -0.0,
+     -1.0,
+     0.0,
+     0.0,
+     -0.5,
+     -0.0
+    ],
+    "coef_second": [
+     0.0,
+     -1.0,
+     0.0,
+     -0.0,
+     0.5,
+     -0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     0,
+     2,
+     0,
+     -2,
+     0,
+     -2,
+     -4,
+     -2,
+     -4
+    ],
+    "second": [
+     -4,
+     -2,
+     -4,
+     -2,
+     0,
+     -2,
+     0,
+     2,
+     0
+    ],
+    "coef_first": [
+     -0.0,
+     -1.0,
+     0.0,
+     0.0,
+     -0.5,
+     -0.0
+    ],
+    "coef_second": [
+     -0.0,
+     1.0,
+     -0.0,
+     0.0,
+     -0.5,
+     0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     0,
+     -2,
+     0,
+     2,
+     0,
+     2,
+     4,
+     2,
+     4
+    ],
+    "second": [
+     4,
+     2,
+     4,
+     2,
+     0,
+     2,
+     0,
+     -2,
+     0
+    ],
+    "coef_first": [
+     0.0,
+     1.0,
+     -0.0,
+     -0.0,
+     0.5,
+     0.0
+    ],
+    "coef_second": [
+     0.0,
+     -1.0,
+     0.0,
+     -0.0,
+     0.5,
+     -0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     0,
+     -2,
+     0,
+     2,
+     0,
+     2,
+     4,
+     2,
+     4
+    ],
+    "second": [
+     -4,
+     -2,
+     -4,
+     -2,
+     0,
+     -2,
+     0,
+     2,
+     0
+    ],
+    "coef_first": [
+     0.0,
+     1.0,
+     -0.0,
+     -0.0,
+     0.5,
+     0.0
+    ],
+    "coef_second": [
+     -0.0,
+     1.0,
+     -0.0,
+     0.0,
+     -0.5,
+     0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   }
+  ],
+  "grid": [
+   [
+    -2,
+    -2
+   ],
+   [
+    -2,
+    0
+   ],
+   [
+    -2,
+    2
+   ],
+   [
+    0,
+    -2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    -2
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    2
+   ]
+  ]
+ },
+ "W=2,C": {
+  "W": 2,
+  "gates": "C",
+  "linear_coefficients_all_in_half_integers": true,
+  "non_event_surviving_level2_reachable": 0,
+  "non_event_surviving_level2_all_counts": 0,
+  "sources": 22,
+  "distinct_count_functions": 171,
+  "of_them_quadratic_polynomials": 171,
+  "count_pairs_keeping_budget": 8,
+  "event_pairs": 8,
+  "non_event_pairs": 0,
+  "non_event_detail": [],
+  "grid": [
+   [
+    -2,
+    -2
+   ],
+   [
+    -2,
+    0
+   ],
+   [
+    -2,
+    2
+   ],
+   [
+    0,
+    -2
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    -2
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    2
+   ]
+  ]
+ },
+ "W=3,A": {
+  "W": 3,
+  "gates": "A",
+  "linear_coefficients_all_in_half_integers": true,
+  "non_event_surviving_level2_reachable": 0,
+  "non_event_surviving_level2_all_counts": 0,
+  "sources": 164,
+  "distinct_count_functions": 287,
+  "of_them_quadratic_polynomials": 287,
+  "count_pairs_keeping_budget": 72,
+  "event_pairs": 8,
+  "non_event_pairs": 64,
+  "non_event_detail": [
+   {
+    "first": [
+     6,
+     4,
+     4,
+     6,
+     4,
+     2,
+     2,
+     4,
+     2,
+     0,
+     0,
+     2,
+     0,
+     -2,
+     -2,
+     0
+    ],
+    "second": [
+     0,
+     2,
+     2,
+     0,
+     -2,
+     0,
+     0,
+     -2,
+     -4,
+     -2,
+     -2,
+     -4,
+     -6,
+     -4,
+     -4,
+     -6
+    ],
+    "coef_first": [
+     0.75,
+     -1.0,
+     -0.0,
+     0.0,
+     0.25,
+     0.0
+    ],
+    "coef_second": [
+     -0.75,
+     -1.0,
+     0.0,
+     0.0,
+     -0.25,
+     0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     6,
+     4,
+     4,
+     6,
+     4,
+     2,
+     2,
+     4,
+     2,
+     0,
+     0,
+     2,
+     0,
+     -2,
+     -2,
+     0
+    ],
+    "second": [
+     0,
+     -2,
+     -2,
+     0,
+     2,
+     0,
+     0,
+     2,
+     4,
+     2,
+     2,
+     4,
+     6,
+     4,
+     4,
+     6
+    ],
+    "coef_first": [
+     0.75,
+     -1.0,
+     -0.0,
+     0.0,
+     0.25,
+     0.0
+    ],
+    "coef_second": [
+     0.75,
+     1.0,
+     -0.0,
+     -0.0,
+     0.25,
+     -0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     0,
+     -2,
+     -4,
+     -6,
+     4,
+     2,
+     0,
+     -2,
+     4,
+     2,
+     0,
+     -2,
+     0,
+     -2,
+     -4,
+     -6
+    ],
+    "second": [
+     -6,
+     -4,
+     -2,
+     0,
+     -2,
+     0,
+     2,
+     4,
+     -2,
+     0,
+     2,
+     4,
+     -6,
+     -4,
+     -2,
+     0
+    ],
+    "coef_first": [
+     1.5,
+     -0.0,
+     -1.0,
+     -0.5,
+     -0.0,
+     0.0
+    ],
+    "coef_second": [
+     1.5,
+     0.0,
+     1.0,
+     -0.5,
+     -0.0,
+     -0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     0,
+     -2,
+     -4,
+     -6,
+     4,
+     2,
+     0,
+     -2,
+     4,
+     2,
+     0,
+     -2,
+     0,
+     -2,
+     -4,
+     -6
+    ],
+    "second": [
+     6,
+     4,
+     2,
+     0,
+     2,
+     0,
+     -2,
+     -4,
+     2,
+     0,
+     -2,
+     -4,
+     6,
+     4,
+     2,
+     0
+    ],
+    "coef_first": [
+     1.5,
+     -0.0,
+     -1.0,
+     -0.5,
+     -0.0,
+     0.0
+    ],
+    "coef_second": [
+     -1.5,
+     -0.0,
+     -1.0,
+     0.5,
+     0.0,
+     0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     0,
+     4,
+     4,
+     0,
+     -4,
+     0,
+     0,
+     -4,
+     -4,
+     0,
+     0,
+     -4,
+     0,
+     4,
+     4,
+     0
+    ],
+    "second": [
+     6,
+     2,
+     2,
+     6,
+     2,
+     -2,
+     -2,
+     2,
+     2,
+     -2,
+     -2,
+     2,
+     6,
+     2,
+     2,
+     6
+    ],
+    "coef_first": [
+     0.0,
+     -0.0,
+     0.0,
+     0.5,
+     -0.5,
+     0.0
+    ],
+    "coef_second": [
+     -3.0,
+     0.0,
+     0.0,
+     0.5,
+     0.5,
+     -0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     0,
+     4,
+     4,
+     0,
+     -4,
+     0,
+     0,
+     -4,
+     -4,
+     0,
+     0,
+     -4,
+     0,
+     4,
+     4,
+     0
+    ],
+    "second": [
+     -6,
+     -2,
+     -2,
+     -6,
+     -2,
+     2,
+     2,
+     -2,
+     -2,
+     2,
+     2,
+     -2,
+     -6,
+     -2,
+     -2,
+     -6
+    ],
+    "coef_first": [
+     0.0,
+     -0.0,
+     0.0,
+     0.5,
+     -0.5,
+     0.0
+    ],
+    "coef_second": [
+     3.0,
+     0.0,
+     -0.0,
+     -0.5,
+     -0.5,
+     0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   }
+  ],
+  "grid": [
+   [
+    -3,
+    -3
+   ],
+   [
+    -3,
+    -1
+   ],
+   [
+    -3,
+    1
+   ],
+   [
+    -3,
+    3
+   ],
+   [
+    -1,
+    -3
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    1,
+    -3
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    -3
+   ],
+   [
+    3,
+    -1
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "W=3,B": {
+  "W": 3,
+  "gates": "B",
+  "linear_coefficients_all_in_half_integers": true,
+  "non_event_surviving_level2_reachable": 0,
+  "non_event_surviving_level2_all_counts": 0,
+  "sources": 134,
+  "distinct_count_functions": 223,
+  "of_them_quadratic_polynomials": 223,
+  "count_pairs_keeping_budget": 32,
+  "event_pairs": 8,
+  "non_event_pairs": 24,
+  "non_event_detail": [
+   {
+    "first": [
+     6,
+     4,
+     4,
+     6,
+     4,
+     2,
+     2,
+     4,
+     2,
+     0,
+     0,
+     2,
+     0,
+     -2,
+     -2,
+     0
+    ],
+    "second": [
+     0,
+     2,
+     2,
+     0,
+     -2,
+     0,
+     0,
+     -2,
+     -4,
+     -2,
+     -2,
+     -4,
+     -6,
+     -4,
+     -4,
+     -6
+    ],
+    "coef_first": [
+     0.75,
+     -1.0,
+     -0.0,
+     0.0,
+     0.25,
+     0.0
+    ],
+    "coef_second": [
+     -0.75,
+     -1.0,
+     0.0,
+     0.0,
+     -0.25,
+     0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     6,
+     4,
+     4,
+     6,
+     4,
+     2,
+     2,
+     4,
+     2,
+     0,
+     0,
+     2,
+     0,
+     -2,
+     -2,
+     0
+    ],
+    "second": [
+     0,
+     -2,
+     -2,
+     0,
+     2,
+     0,
+     0,
+     2,
+     4,
+     2,
+     2,
+     4,
+     6,
+     4,
+     4,
+     6
+    ],
+    "coef_first": [
+     0.75,
+     -1.0,
+     -0.0,
+     0.0,
+     0.25,
+     0.0
+    ],
+    "coef_second": [
+     0.75,
+     1.0,
+     -0.0,
+     -0.0,
+     0.25,
+     -0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     6,
+     4,
+     2,
+     0,
+     4,
+     2,
+     0,
+     -2,
+     4,
+     2,
+     0,
+     -2,
+     6,
+     4,
+     2,
+     0
+    ],
+    "second": [
+     0,
+     -2,
+     -4,
+     -6,
+     2,
+     0,
+     -2,
+     -4,
+     2,
+     0,
+     -2,
+     -4,
+     0,
+     -2,
+     -4,
+     -6
+    ],
+    "coef_first": [
+     0.75,
+     -0.0,
+     -1.0,
+     0.25,
+     -0.0,
+     0.0
+    ],
+    "coef_second": [
+     -0.75,
+     -0.0,
+     -1.0,
+     -0.25,
+     -0.0,
+     0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     6,
+     4,
+     2,
+     0,
+     4,
+     2,
+     0,
+     -2,
+     4,
+     2,
+     0,
+     -2,
+     6,
+     4,
+     2,
+     0
+    ],
+    "second": [
+     0,
+     2,
+     4,
+     6,
+     -2,
+     0,
+     2,
+     4,
+     -2,
+     0,
+     2,
+     4,
+     0,
+     2,
+     4,
+     6
+    ],
+    "coef_first": [
+     0.75,
+     -0.0,
+     -1.0,
+     0.25,
+     -0.0,
+     0.0
+    ],
+    "coef_second": [
+     0.75,
+     0.0,
+     1.0,
+     0.25,
+     0.0,
+     -0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     0,
+     -2,
+     -4,
+     -6,
+     2,
+     0,
+     -2,
+     -4,
+     2,
+     0,
+     -2,
+     -4,
+     0,
+     -2,
+     -4,
+     -6
+    ],
+    "second": [
+     6,
+     4,
+     2,
+     0,
+     4,
+     2,
+     0,
+     -2,
+     4,
+     2,
+     0,
+     -2,
+     6,
+     4,
+     2,
+     0
+    ],
+    "coef_first": [
+     -0.75,
+     -0.0,
+     -1.0,
+     -0.25,
+     -0.0,
+     0.0
+    ],
+    "coef_second": [
+     0.75,
+     -0.0,
+     -1.0,
+     0.25,
+     -0.0,
+     0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   },
+   {
+    "first": [
+     0,
+     -2,
+     -4,
+     -6,
+     2,
+     0,
+     -2,
+     -4,
+     2,
+     0,
+     -2,
+     -4,
+     0,
+     -2,
+     -4,
+     -6
+    ],
+    "second": [
+     -6,
+     -4,
+     -2,
+     0,
+     -4,
+     -2,
+     0,
+     2,
+     -4,
+     -2,
+     0,
+     2,
+     -6,
+     -4,
+     -2,
+     0
+    ],
+    "coef_first": [
+     -0.75,
+     -0.0,
+     -1.0,
+     -0.25,
+     -0.0,
+     0.0
+    ],
+    "coef_second": [
+     -0.75,
+     0.0,
+     1.0,
+     -0.25,
+     0.0,
+     -0.0
+    ],
+    "level2_on_reachable_ok": false,
+    "level2_on_all_6wire_counts_ok": false
+   }
+  ],
+  "grid": [
+   [
+    -3,
+    -3
+   ],
+   [
+    -3,
+    -1
+   ],
+   [
+    -3,
+    1
+   ],
+   [
+    -3,
+    3
+   ],
+   [
+    -1,
+    -3
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    1,
+    -3
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    -3
+   ],
+   [
+    3,
+    -1
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "W=3,C": {
+  "W": 3,
+  "gates": "C",
+  "linear_coefficients_all_in_half_integers": true,
+  "non_event_surviving_level2_reachable": 0,
+  "non_event_surviving_level2_all_counts": 0,
+  "sources": 44,
+  "distinct_count_functions": 71,
+  "of_them_quadratic_polynomials": 71,
+  "count_pairs_keeping_budget": 8,
+  "event_pairs": 8,
+  "non_event_pairs": 0,
+  "non_event_detail": [],
+  "grid": [
+   [
+    -3,
+    -3
+   ],
+   [
+    -3,
+    -1
+   ],
+   [
+    -3,
+    1
+   ],
+   [
+    -3,
+    3
+   ],
+   [
+    -1,
+    -3
+   ],
+   [
+    -1,
+    -1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    3
+   ],
+   [
+    1,
+    -3
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    -3
+   ],
+   [
+    3,
+    -1
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ }
+}

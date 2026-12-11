@@ -1,0 +1,11 @@
+=== T6: MarksPerHeat ===
+T_obs (T_1 = kappa/(2*pi), kappa=0.08) = 0.01273240
+Packet energy E_in = 0.0600
+Exact formula from Batch 21 T7 code: (T_1 * ln 2) / E_in = 0.14709040 (matches T7's 0.14709!)
+
+Test against two-temperatures hypothesis:
+  - Crowd temperature T_c in empty space (alpha=omega=1/2): 1/T_c = 0 (T_c = +-inf), so dS_c / domega = 0 != 0.14709/T_1.
+  - In Batch 21 T7, the wall ancilla started in |0> (unexcited) and absorbed 1 bit (ln 2 nats) per E_in energy:
+    thus dS_bits / dQ = (ln 2) / E_in = 11.55245 is independent of BOTH T_obs and T_c!
+  - Multiplying by T_1 gives 0.14709 purely as (T_1 * ln 2) / E_in, NOT as T_1 / T_c.
+  - By contrast, the exact thermal Clausius control (reservoir already in Gibbs equilibrium at T_1) gives dS / (dQ/T_1) = 1.0000.

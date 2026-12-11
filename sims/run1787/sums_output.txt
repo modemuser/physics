@@ -1,0 +1,101 @@
+colour part removed: a, b = {a: -2, b: -2} ; T' = [5, 6, 10, 15, 10, 6, 3, 1]
+
+=== sums over the 12 boson-step paths per member, frames f (the day as it is) ===
+  u   (1, 2) F=+1: colour-blind per member: False;  f1=0, f1^2=74, f1*f2=-74, (f1-f2)=-12, (f1-f2)^2=308, f1^3=10
+       per colour: (0, -1): f1=8, f1^2=82; (-1, 1): f1=0, f1^2=74; (1, 0): f1=-8, f1^2=66
+  u   (1, 3) F=+0: colour-blind per member: False;  f1=-4, f1^2=68, f1*f2=-68, (f1-f2)=-8, (f1-f2)^2=272, f1^3=-60
+       per colour: (0, -1): f1=4, f1^2=68; (-1, 1): f1=-4, f1^2=68; (1, 0): f1=-12, f1^2=68
+  u   (2, 3) F=-1: colour-blind per member: False;  f1=-12, f1^2=70, f1*f2=-58, (f1-f2)=-12, (f1-f2)^2=244, f1^3=-152
+       per colour: (0, -1): f1=-4, f1^2=62; (-1, 1): f1=-12, f1^2=70; (1, 0): f1=-20, f1^2=78
+  d   (1, 2) F=+3: colour-blind per member: False;  f1=20, f1^2=86, f1*f2=-26, (f1-f2)=4, (f1-f2)^2=212, f1^3=264
+       per colour: (0, -1): f1=28, f1^2=110; (-1, 1): f1=20, f1^2=86; (1, 0): f1=12, f1^2=62
+  d   (1, 3) F=+2: colour-blind per member: False;  f1=16, f1^2=76, f1*f2=-44, (f1-f2)=8, (f1-f2)^2=224, f1^3=176
+       per colour: (0, -1): f1=24, f1^2=92; (-1, 1): f1=16, f1^2=76; (1, 0): f1=8, f1^2=60
+  d   (2, 3) F=+1: colour-blind per member: False;  f1=8, f1^2=66, f1*f2=-58, (f1-f2)=4, (f1-f2)^2=244, f1^3=78
+       per colour: (0, -1): f1=16, f1^2=74; (-1, 1): f1=8, f1^2=66; (1, 0): f1=0, f1^2=58
+  e   (1, 2) F=+3: colour-blind per member: True;  f1=36, f1^2=134, f1*f2=-26, (f1-f2)=36, (f1-f2)^2=212, f1^3=576
+  e   (1, 3) F=+2: colour-blind per member: True;  f1=32, f1^2=108, f1*f2=-44, (f1-f2)=40, (f1-f2)^2=224, f1^3=416
+  e   (2, 3) F=+1: colour-blind per member: True;  f1=24, f1^2=82, f1*f2=-58, (f1-f2)=36, (f1-f2)^2=244, f1^3=294
+  nu  (1, 2) F=+1: colour-blind per member: True;  f1=16, f1^2=90, f1*f2=-74, (f1-f2)=20, (f1-f2)^2=308, f1^3=322
+  nu  (1, 3) F=+0: colour-blind per member: True;  f1=12, f1^2=68, f1*f2=-68, (f1-f2)=24, (f1-f2)^2=272, f1^3=180
+  nu  (2, 3) F=-1: colour-blind per member: True;  f1=4, f1^2=54, f1*f2=-58, (f1-f2)=20, (f1-f2)^2=244, f1^3=64
+  quark (colour average) minus lepton, as functions of F:
+    u-nu f1        : values [-16, -16, -16] at F [1, 0, -1] -> -16
+    u-nu f1^2      : values [-16, 0, 16] at F [1, 0, -1] -> -16*F
+    u-nu f1*f2     : values [0, 0, 0] at F [1, 0, -1] -> 0
+    u-nu (f1-f2)   : values [-32, -32, -32] at F [1, 0, -1] -> -32
+    u-nu (f1-f2)^2 : values [0, 0, 0] at F [1, 0, -1] -> 0
+    u-nu f1^3      : values [-312, -240, -216] at F [1, 0, -1] -> -24*F**2 - 48*F - 240
+    d-e f1        : values [-16, -16, -16] at F [3, 2, 1] -> -16
+    d-e f1^2      : values [-48, -32, -16] at F [3, 2, 1] -> -16*F
+    d-e f1*f2     : values [0, 0, 0] at F [3, 2, 1] -> 0
+    d-e (f1-f2)   : values [-32, -32, -32] at F [3, 2, 1] -> -32
+    d-e (f1-f2)^2 : values [0, 0, 0] at F [3, 2, 1] -> 0
+    d-e f1^3      : values [-312, -240, -216] at F [3, 2, 1] -> -24*F**2 + 48*F - 240
+  lepton (and quark) sums as functions of F, the same polynomial for both sectors? (six points)
+    ('u', 'd') f1        : -2*F**2 + 6*F - 4 from u; holds for d: False
+    ('nu', 'e') f1        : -2*F**2 + 6*F + 12 from nu; holds for e: False
+    ('u', 'd') f1^2      : 4*F**2 + 2*F + 68 from u; holds for d: False
+    ('nu', 'e') f1^2      : 4*F**2 + 18*F + 68 from nu; holds for e: False
+    ('u', 'd') f1*f2     : 2*F**2 - 8*F - 68 from u; holds for d: False
+    ('nu', 'e') f1*f2     : 2*F**2 - 8*F - 68 from nu; holds for e: False
+    ('u', 'd') (f1-f2)   : -4*F**2 - 8 from u; holds for d: False
+    ('nu', 'e') (f1-f2)   : 24 - 4*F**2 from nu; holds for e: False
+    ('u', 'd') (f1-f2)^2 : 4*F**2 + 32*F + 272 from u; holds for d: False
+    ('nu', 'e') (f1-f2)^2 : 4*F**2 + 32*F + 272 from nu; holds for e: False
+    ('u', 'd') f1^3      : -11*F**2 + 81*F - 60 from u; holds for d: False
+    ('nu', 'e') f1^3      : 13*F**2 + 129*F + 180 from nu; holds for e: False
+
+=== sums over the 12 boson-step paths per member, frames f (colour-blind projection) ===
+  u   (1, 2) F=+1: colour-blind per member: True;  f1=0, f1^2=58, f1*f2=-58, (f1-f2)=-12, (f1-f2)^2=244, f1^3=18
+  u   (1, 3) F=+0: colour-blind per member: True;  f1=-4, f1^2=52, f1*f2=-52, (f1-f2)=-8, (f1-f2)^2=208, f1^3=-28
+  u   (2, 3) F=-1: colour-blind per member: True;  f1=-12, f1^2=54, f1*f2=-42, (f1-f2)=-12, (f1-f2)^2=180, f1^3=-96
+  d   (1, 2) F=+3: colour-blind per member: True;  f1=20, f1^2=70, f1*f2=-10, (f1-f2)=4, (f1-f2)^2=148, f1^3=224
+  d   (1, 3) F=+2: colour-blind per member: True;  f1=16, f1^2=60, f1*f2=-28, (f1-f2)=8, (f1-f2)^2=160, f1^3=160
+  d   (2, 3) F=+1: colour-blind per member: True;  f1=8, f1^2=50, f1*f2=-42, (f1-f2)=4, (f1-f2)^2=180, f1^3=86
+  e   (1, 2) F=+3: colour-blind per member: True;  f1=36, f1^2=118, f1*f2=-10, (f1-f2)=36, (f1-f2)^2=148, f1^3=408
+  e   (1, 3) F=+2: colour-blind per member: True;  f1=32, f1^2=92, f1*f2=-28, (f1-f2)=40, (f1-f2)^2=160, f1^3=272
+  e   (2, 3) F=+1: colour-blind per member: True;  f1=24, f1^2=66, f1*f2=-42, (f1-f2)=36, (f1-f2)^2=180, f1^3=174
+  nu  (1, 2) F=+1: colour-blind per member: True;  f1=16, f1^2=74, f1*f2=-58, (f1-f2)=20, (f1-f2)^2=244, f1^3=202
+  nu  (1, 3) F=+0: colour-blind per member: True;  f1=12, f1^2=52, f1*f2=-52, (f1-f2)=24, (f1-f2)^2=208, f1^3=84
+  nu  (2, 3) F=-1: colour-blind per member: True;  f1=4, f1^2=38, f1*f2=-42, (f1-f2)=20, (f1-f2)^2=180, f1^3=-8
+  quark (colour average) minus lepton, as functions of F:
+    u-nu f1        : values [-16, -16, -16] at F [1, 0, -1] -> -16
+    u-nu f1^2      : values [-16, 0, 16] at F [1, 0, -1] -> -16*F
+    u-nu f1*f2     : values [0, 0, 0] at F [1, 0, -1] -> 0
+    u-nu (f1-f2)   : values [-32, -32, -32] at F [1, 0, -1] -> -32
+    u-nu (f1-f2)^2 : values [0, 0, 0] at F [1, 0, -1] -> 0
+    u-nu f1^3      : values [-184, -112, -88] at F [1, 0, -1] -> -24*F**2 - 48*F - 112
+    d-e f1        : values [-16, -16, -16] at F [3, 2, 1] -> -16
+    d-e f1^2      : values [-48, -32, -16] at F [3, 2, 1] -> -16*F
+    d-e f1*f2     : values [0, 0, 0] at F [3, 2, 1] -> 0
+    d-e (f1-f2)   : values [-32, -32, -32] at F [3, 2, 1] -> -32
+    d-e (f1-f2)^2 : values [0, 0, 0] at F [3, 2, 1] -> 0
+    d-e f1^3      : values [-184, -112, -88] at F [3, 2, 1] -> -24*F**2 + 48*F - 112
+  lepton (and quark) sums as functions of F, the same polynomial for both sectors? (six points)
+    ('u', 'd') f1        : -2*F**2 + 6*F - 4 from u; holds for d: False
+    ('nu', 'e') f1        : -2*F**2 + 6*F + 12 from nu; holds for e: False
+    ('u', 'd') f1^2      : 4*F**2 + 2*F + 52 from u; holds for d: False
+    ('nu', 'e') f1^2      : 4*F**2 + 18*F + 52 from nu; holds for e: False
+    ('u', 'd') f1*f2     : 2*F**2 - 8*F - 52 from u; holds for d: False
+    ('nu', 'e') f1*f2     : 2*F**2 - 8*F - 52 from nu; holds for e: False
+    ('u', 'd') (f1-f2)   : -4*F**2 - 8 from u; holds for d: False
+    ('nu', 'e') (f1-f2)   : 24 - 4*F**2 from nu; holds for e: False
+    ('u', 'd') (f1-f2)^2 : 4*F**2 + 32*F + 208 from u; holds for d: False
+    ('nu', 'e') (f1-f2)^2 : 4*F**2 + 32*F + 208 from nu; holds for e: False
+    ('u', 'd') f1^3      : -11*F**2 + 57*F - 28 from u; holds for d: False
+    ('nu', 'e') f1^3      : 13*F**2 + 105*F + 84 from nu; holds for e: False
+
+=== which paths differ: quark (three colours) against lepton x3, ordered (f1,f2), kinds ===
+  u/nu (1, 2): quark-only [((-5, 6, 'leptoquark', 'triplet', 'dc'), 2), ((-3, 4, 'W_L', 'higgs+-', 'd'), 3), ((-3, 4, 'leptoquark', 'triplet', 'dc'), 2), ((-2, 3, 'triplet', 'leptoquark', '-d'), 2), ((-1, 2, 'higgs0', 'carrier', '-uc'), 3), ((-1, 2, 'leptoquark', 'triplet', 'ec'), 1), ((0, 1, 'higgs+-', 'colourless-other', '-dc'), 3), ((0, 1, 'higgs0', 'carrier', '-uc'), 3), ((0, 1, 'triplet', 'leptoquark', '-d'), 2), ((1, 0, 'leptoquark', 'triplet', 'ec'), 1), ((2, -1, 'carrier', 'higgs0', 'u'), 3), ((2, -1, 'triplet', 'leptoquark', '-e'), 1), ((3, -2, 'carrier', 'higgs0', 'u'), 3), ((3, -2, 'leptoquark', 'triplet', 'ec'), 1), ((4, -3, 'triplet', 'leptoquark', '-e'), 1), ((6, -5, 'triplet', 'leptoquark', '-e'), 1)]
+           lepton-only [((-3, 4, 'W_L', 'higgs+-', 'e'), 3), ((-1, 2, 'higgs0', 'carrier', '-nuc'), 3), ((-1, 2, 'leptoquark', 'triplet', 'dc'), 1), ((0, 1, 'higgs+-', 'colourless-other', '-ec'), 3), ((0, 1, 'higgs0', 'carrier', '-nuc'), 3), ((1, 0, 'leptoquark', 'triplet', 'dc'), 3), ((2, -1, 'carrier', 'higgs0', 'nu'), 3), ((2, -1, 'triplet', 'leptoquark', '-d'), 1), ((3, -2, 'carrier', 'higgs0', 'nu'), 3), ((3, -2, 'leptoquark', 'triplet', 'dc'), 3), ((4, -3, 'triplet', 'leptoquark', '-d'), 3), ((6, -5, 'triplet', 'leptoquark', '-d'), 3)]
+  u/nu (1, 3): quark-only [((-5, 5, 'leptoquark', 'triplet', 'dc'), 2), ((-3, 3, 'W_L', 'higgs+-', 'd'), 3), ((-3, 3, 'leptoquark', 'triplet', 'dc'), 2), ((-3, 3, 'triplet', 'leptoquark', '-d'), 2), ((-1, 1, 'higgs+-', 'colourless-other', '-dc'), 3), ((-1, 1, 'higgs0', 'carrier', '-uc'), 3), ((-1, 1, 'leptoquark', 'triplet', 'ec'), 1), ((-1, 1, 'triplet', 'leptoquark', '-d'), 2), ((1, -1, 'carrier', 'higgs0', 'u'), 3), ((1, -1, 'higgs0', 'carrier', '-uc'), 3), ((1, -1, 'leptoquark', 'triplet', 'ec'), 1), ((1, -1, 'triplet', 'leptoquark', '-e'), 1), ((3, -3, 'carrier', 'higgs0', 'u'), 3), ((3, -3, 'leptoquark', 'triplet', 'ec'), 1), ((3, -3, 'triplet', 'leptoquark', '-e'), 1), ((5, -5, 'triplet', 'leptoquark', '-e'), 1)]
+           lepton-only [((-3, 3, 'W_L', 'higgs+-', 'e'), 3), ((-1, 1, 'higgs+-', 'colourless-other', '-ec'), 3), ((-1, 1, 'higgs0', 'carrier', '-nuc'), 3), ((-1, 1, 'leptoquark', 'triplet', 'dc'), 1), ((1, -1, 'carrier', 'higgs0', 'nu'), 3), ((1, -1, 'higgs0', 'carrier', '-nuc'), 3), ((1, -1, 'leptoquark', 'triplet', 'dc'), 3), ((1, -1, 'triplet', 'leptoquark', '-d'), 1), ((3, -3, 'carrier', 'higgs0', 'nu'), 3), ((3, -3, 'leptoquark', 'triplet', 'dc'), 3), ((3, -3, 'triplet', 'leptoquark', '-d'), 3), ((5, -5, 'triplet', 'leptoquark', '-d'), 3)]
+  u/nu (2, 3): quark-only [((-5, 4, 'leptoquark', 'triplet', 'dc'), 2), ((-4, 3, 'triplet', 'leptoquark', '-d'), 2), ((-3, 2, 'W_L', 'higgs+-', 'd'), 3), ((-3, 2, 'leptoquark', 'triplet', 'dc'), 2), ((-2, 1, 'higgs+-', 'colourless-other', '-dc'), 3), ((-2, 1, 'higgs0', 'carrier', '-uc'), 3), ((-2, 1, 'triplet', 'leptoquark', '-d'), 2), ((-1, 0, 'carrier', 'higgs0', 'u'), 3), ((-1, 0, 'leptoquark', 'triplet', 'ec'), 1), ((0, -1, 'triplet', 'leptoquark', '-e'), 1), ((1, -2, 'higgs0', 'carrier', '-uc'), 3), ((1, -2, 'leptoquark', 'triplet', 'ec'), 1), ((2, -3, 'carrier', 'higgs0', 'u'), 3), ((2, -3, 'triplet', 'leptoquark', '-e'), 1), ((3, -4, 'leptoquark', 'triplet', 'ec'), 1), ((4, -5, 'triplet', 'leptoquark', '-e'), 1)]
+           lepton-only [((-3, 2, 'W_L', 'higgs+-', 'e'), 3), ((-2, 1, 'higgs+-', 'colourless-other', '-ec'), 3), ((-2, 1, 'higgs0', 'carrier', '-nuc'), 3), ((-1, 0, 'carrier', 'higgs0', 'nu'), 3), ((-1, 0, 'leptoquark', 'triplet', 'dc'), 1), ((0, -1, 'triplet', 'leptoquark', '-d'), 1), ((1, -2, 'higgs0', 'carrier', '-nuc'), 3), ((1, -2, 'leptoquark', 'triplet', 'dc'), 3), ((2, -3, 'carrier', 'higgs0', 'nu'), 3), ((2, -3, 'triplet', 'leptoquark', '-d'), 3), ((3, -4, 'leptoquark', 'triplet', 'dc'), 3), ((4, -5, 'triplet', 'leptoquark', '-d'), 3)]
+  d/e (1, 2): quark-only [((-3, 6, 'leptoquark', 'triplet', 'uc'), 2), ((-2, 5, 'triplet', 'leptoquark', '-u'), 2), ((-1, 4, 'leptoquark', 'triplet', 'uc'), 2), ((0, 3, 'triplet', 'leptoquark', '-u'), 2), ((1, 2, 'higgs0', 'carrier', '-dc'), 3), ((1, 2, 'leptoquark', 'triplet', 'nuc'), 1), ((2, 1, 'carrier', 'higgs0', 'd'), 3), ((2, 1, 'higgs0', 'carrier', '-dc'), 3), ((2, 1, 'triplet', 'leptoquark', '-nu'), 1), ((3, 0, 'W_L', 'higgs+-', 'u'), 3), ((3, 0, 'carrier', 'higgs0', 'd'), 3), ((3, 0, 'leptoquark', 'triplet', 'nuc'), 1), ((4, -1, 'higgs+-', 'colourless-other', '-uc'), 3), ((4, -1, 'triplet', 'leptoquark', '-nu'), 1), ((5, -2, 'leptoquark', 'triplet', 'nuc'), 1), ((6, -3, 'triplet', 'leptoquark', '-nu'), 1)]
+           lepton-only [((1, 2, 'higgs0', 'carrier', '-ec'), 3), ((1, 2, 'leptoquark', 'triplet', 'uc'), 1), ((2, 1, 'carrier', 'higgs0', 'e'), 3), ((2, 1, 'higgs0', 'carrier', '-ec'), 3), ((2, 1, 'triplet', 'leptoquark', '-u'), 1), ((3, 0, 'W_L', 'higgs+-', 'nu'), 3), ((3, 0, 'carrier', 'higgs0', 'e'), 3), ((3, 0, 'leptoquark', 'triplet', 'uc'), 3), ((4, -1, 'higgs+-', 'colourless-other', '-nuc'), 3), ((4, -1, 'triplet', 'leptoquark', '-u'), 3), ((5, -2, 'leptoquark', 'triplet', 'uc'), 3), ((6, -3, 'triplet', 'leptoquark', '-u'), 3)]
+  d/e (1, 3): quark-only [((-3, 5, 'leptoquark', 'triplet', 'uc'), 2), ((-3, 5, 'triplet', 'leptoquark', '-u'), 2), ((-1, 3, 'leptoquark', 'triplet', 'uc'), 2), ((-1, 3, 'triplet', 'leptoquark', '-u'), 2), ((1, 1, 'carrier', 'higgs0', 'd'), 3), ((1, 1, 'higgs0', 'carrier', '-dc'), 3), ((1, 1, 'leptoquark', 'triplet', 'nuc'), 1), ((1, 1, 'triplet', 'leptoquark', '-nu'), 1), ((3, -1, 'W_L', 'higgs+-', 'u'), 3), ((3, -1, 'carrier', 'higgs0', 'd'), 3), ((3, -1, 'higgs+-', 'colourless-other', '-uc'), 3), ((3, -1, 'higgs0', 'carrier', '-dc'), 3), ((3, -1, 'leptoquark', 'triplet', 'nuc'), 1), ((3, -1, 'triplet', 'leptoquark', '-nu'), 1), ((5, -3, 'leptoquark', 'triplet', 'nuc'), 1), ((5, -3, 'triplet', 'leptoquark', '-nu'), 1)]
+           lepton-only [((1, 1, 'carrier', 'higgs0', 'e'), 3), ((1, 1, 'higgs0', 'carrier', '-ec'), 3), ((1, 1, 'leptoquark', 'triplet', 'uc'), 1), ((1, 1, 'triplet', 'leptoquark', '-u'), 1), ((3, -1, 'W_L', 'higgs+-', 'nu'), 3), ((3, -1, 'carrier', 'higgs0', 'e'), 3), ((3, -1, 'higgs+-', 'colourless-other', '-nuc'), 3), ((3, -1, 'higgs0', 'carrier', '-ec'), 3), ((3, -1, 'leptoquark', 'triplet', 'uc'), 3), ((3, -1, 'triplet', 'leptoquark', '-u'), 3), ((5, -3, 'leptoquark', 'triplet', 'uc'), 3), ((5, -3, 'triplet', 'leptoquark', '-u'), 3)]
+  d/e (2, 3): quark-only [((-4, 5, 'triplet', 'leptoquark', '-u'), 2), ((-3, 4, 'leptoquark', 'triplet', 'uc'), 2), ((-2, 3, 'triplet', 'leptoquark', '-u'), 2), ((-1, 2, 'carrier', 'higgs0', 'd'), 3), ((-1, 2, 'leptoquark', 'triplet', 'uc'), 2), ((0, 1, 'higgs0', 'carrier', '-dc'), 3), ((0, 1, 'triplet', 'leptoquark', '-nu'), 1), ((1, 0, 'leptoquark', 'triplet', 'nuc'), 1), ((2, -1, 'carrier', 'higgs0', 'd'), 3), ((2, -1, 'higgs+-', 'colourless-other', '-uc'), 3), ((2, -1, 'triplet', 'leptoquark', '-nu'), 1), ((3, -2, 'W_L', 'higgs+-', 'u'), 3), ((3, -2, 'higgs0', 'carrier', '-dc'), 3), ((3, -2, 'leptoquark', 'triplet', 'nuc'), 1), ((4, -3, 'triplet', 'leptoquark', '-nu'), 1), ((5, -4, 'leptoquark', 'triplet', 'nuc'), 1)]
+           lepton-only [((-1, 2, 'carrier', 'higgs0', 'e'), 3), ((0, 1, 'higgs0', 'carrier', '-ec'), 3), ((0, 1, 'triplet', 'leptoquark', '-u'), 1), ((1, 0, 'leptoquark', 'triplet', 'uc'), 1), ((2, -1, 'carrier', 'higgs0', 'e'), 3), ((2, -1, 'higgs+-', 'colourless-other', '-nuc'), 3), ((2, -1, 'triplet', 'leptoquark', '-u'), 3), ((3, -2, 'W_L', 'higgs+-', 'nu'), 3), ((3, -2, 'higgs0', 'carrier', '-ec'), 3), ((3, -2, 'leptoquark', 'triplet', 'uc'), 3), ((4, -3, 'triplet', 'leptoquark', '-u'), 3), ((5, -4, 'leptoquark', 'triplet', 'uc'), 3)]

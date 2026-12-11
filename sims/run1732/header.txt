@@ -1,0 +1,37 @@
+import Mathlib
+import Physics.Storeys.IslandFromTodaMasses
+
+/-! **Rests on:** TOWER, MATH. (Names: `PREMISES.md`.) -/
+
+/-!
+# The day's volume: `Vp_k` as a finite determinant, and its class laws (run 1732; the statements of runs 1722, 1729, 1730)
+
+**Shown (exact integer arithmetic on root coordinates, `8 × 8` integer matrices; conventions of `FamilyHelix` and
+`IslandFromTodaMasses`: `c = G * F`, `ρ_k = c^k θ`).**
+* `rho_fifteen`, `rho_add_fifteen`: `ρ_15 = -ρ_0` and `ρ_{k+15} = -ρ_k` for every `k` (from `c¹⁵ = -1`); `rho_table`: the fifteen lines.
+* `det_R8`: the `8 × 8` matrix `R8` of the links `ρ_0 … ρ_7` has determinant `±1` (by an explicit integer inverse); `Vp_eight`: `Vp_8 = 1`.
+* With `G_k = Σ_{j<k} ρ_j ρ_jᵀ` and `Vp_k = det (C G_k)` (`= det G_k` since `det C = 1`, `det_C`):
+  `Gk_class`: `G_{15n+r} = n G_15 + G_r`; `det_A`, `Vp_fifteen`: `det (C A) = det A = 2025` for `A = G_15`.
+* `Vp_11_val`, `Vp_20_val`, `Vp_28_val`, `Vp_30_val`: `Vp_11 = 80`, `Vp_20 = 16625`, `Vp_28 = 278208`, `Vp_30 = 518400 = 720²`,
+  each a determinant of an explicit integer matrix.
+* The class laws, for EVERY `n`, as polynomial identities (degree bound `≤ 8` from `Polynomial.natDegree_det_X_add_C_le`, nine
+  values `n = 1 … 9` by certificate determinants, then `Polynomial.eq_of_degree_sub_lt_of_eval_finset_eq`):
+  `det (n G_15 + G_5)  = n³ (3n+2)³ (5n+2)(15n+4)`,
+  `det (n G_15 + G_11) = 5 (n+1)⁴ (3n+1)² (3n+2)(15n+8)`,
+  `det (n G_15 + G_13) = 27 (n+1)⁶ (5n+2)(15n+8)`,
+  hence `Vp_{15n+5}`, `Vp_{15n+11}`, `Vp_{15n+13}` as stated, and `Vp_{15n} = 2025 n⁸` (`Vp_class0`).
+  `class_values`: the laws at `(r, n) = (11, 0), (5, 1), (13, 1), (0, 2)` give `80, 16625, 278208, 518400` again.
+* Every determinant is a certificate (`det_cert`): `P * M = U` with `P` lower, `U` upper triangular, checked by `decide +kernel`.
+
+**NOT shown.** That `Vp_k` is the NUMBER OF BASES of the first `k` links, i.e. that all `C(15,8) = 6435` eight-minors of the
+fifteen lines are `0` or `±1` with exactly `2025` nonzero (run 1730 `check.py`: 4410 zeros, 1035 `+1`, 990 `-1`; the
+statement is not proved here: the Leibniz expansion of 6435 `8 × 8` determinants does not run in the kernel in a few minutes,
+and the Cauchy–Binet bridge is not built). The classes `r = 1, 2, 3, 4, 6 … 10, 12, 14` (including the irreducible quadratic
+and cubic factors), the eigenvalue reading of the linear factors as the sides of a box, the Toeplitz/Ramanujan-sum form,
+`Vp_{15n+r}` for `r` other than `0, 5, 11, 13`. That `det R8 = +1` rather than `-1` (only `±1`). NOTHING about masses, leptons,
+Koide or any measured number: the values `80, 16625, 278208` are determinants, not predictions.
+-/
+
+namespace Physics.Storeys.DayVolume
+
+open Matrix Physics.Storeys.FamilyHelix Physics.Storeys.IslandFromTodaMasses

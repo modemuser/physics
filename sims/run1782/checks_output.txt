@@ -1,0 +1,5 @@
+max difference lib vs mixlib (hop complex, whole real), 200 random: 3.703815032451985e-12
+quark fits unperturbed: m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.0000 0.0000 0.00000 J -1.344e-46
+Koide base: ratios (np.float64(0.0002875651505683666), np.float64(0.05945993704580282)) Q 0.6666666666666724 S, R = 1.4999999999999996 0.27785310567175037
+neutrino base: masses/m3 [0.00720618 0.17219692 1.        ] S, R = 1.5000000000000004 0.0478988576556648 splitting ratio (m2^2-m1^2)/(m3^2-m1^2) with m = sigma^2 read as mass: 0.029601386485014668
+uniform Z_E0 product |z0z1z2| = 0.3535533905932739 cos(2/3)/(2 sqrt2) = 0.2778531056717503

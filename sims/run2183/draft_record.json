@@ -1,0 +1,57 @@
+[
+ {
+  "kind": "result",
+  "status": "computed",
+  "rung": "The nucleus in units of E8",
+  "title": "No sl(2) that commutes with the standard model in E8 gives every nucleon root spin 1/2: of the ten slots 0, 4 or 6 are half-whole, never ten; the D8 half-spinor frame is 'one place left out', and its Lorentz algebra spends the four copies on spin",
+  "statement": "Computed exactly (run 2183, a sub-agent to a brief; tick's-frame labels, standard order; integers and Fractions). NEW relative to CRY-1921 (the principal so(3) of the places and a remark that other so(3) give other contents), CRY-978 / CRY-1055 / CRY-1083 (the D8 frame), CRY-633 (the no-go as recorded). STRUCTURE. (1) The roots at right angles to the six gluons, the changer and s5 are exactly the 20 movers: the commutant of su(3) x su(2) x u(1) in E8 is the places' sl(5) (with Y and Cartan directions). (2) An sl(2) there has J_z = diag(h_0..h_4), 2h_k whole, sum 0, m(x) = sum_k h_k <x, P_k>. The ten slots (nucleon roots; also d^c and L) by class: [5]: 1 + 3; [4,1]: 0 + 3/2 + 2; [3,2]: 0 + 1/2 + 1 + 3/2; [3,1,1]: 0 + 3 x 1; [2,2,1]: 3 x 0 + 2 x 1/2 + 1; [2,1,1,1]: 4 x 0 + 3 x 1/2; as sl(2) x sl(2) with 5 = (2,1) + (1,2) + (1,1): two scalars, a four-vector, two Weyl spinors. The number of half-whole slots is t (5 - t) with t even: 0, 6 or 4, never 10 (6561 J_z scanned). Half-whole roots are either the 128 of a D8 with one place left out ([4,1], [2,2,1]) or 112 = the (56, 2) of an E7 x sl(2) ([3,2], [2,1,1,1]); 8 or 12 of the 20 nucleon roots. (3) For each place k0 the roots with (5/2)<x, P_k0> whole are a D8 (112 roots, rank 8), CRY-978's SO(10) x SU(4); with so(4) in the SU(4), 4 = (2,1) + (1,2), all 128 half-spinor roots have m = +-1/2 under exactly one sl(2) and all 112 whole m; the 112 are (1,3) + (3,1) + 12 (2,2) + 66 scalars; the four sixteens of k0 (all of one hand by the grade) become (16, (2,1)) + (16, (1,2)), one family and one mirror, each copy pair being the two spin states. (4) Clusters: states of (Z, N) = Lambda^Z(10) x Lambda^N(10), decomposed under isospin and the places' sl(5). He-4, T = 0: 825 = 15 + 40 + 210 + 560; the irrep of lowest Casimir is the fifteen (symmetric square of the places) whose five extreme weights are the weights of the 30 closed fours; there is no sl(5) singlet for He-4, B-10 or A = 5. Lambda^2 of the slots (a like pair) is one irrep of dimension 45; it holds no J = 0 under the principal class and 1, 2, 3, 6, 12 under the others. SCORE against measured ground-state J (registry/data/iaea_ground_states.csv, column jp; n, p, d, t, He-3, He-4, Li-6, Li-7, Be-9, B-10, C-12, N-14, O-16, O-17), rule fixed before running (T = |T_z| irreps of lowest Casimir): the measured J is the only J for 0 of 14 in every class; it is among the J for 4 ([5]), 8 ([4,1]), 13 ([3,2]), 6 ([3,1,1]), 11 ([2,2,1], also with parity from the swap), 9 ([2,1,1,1]), with 2.6 to 5.7 different J per nuclide on offer; no class has whole J for even A and half-whole J for odd A on all 14. READING: spin does not sit inside E8 beside the charges.",
+  "open": "The rule 'lowest Casimir' is the run's own; the structure's ladder |S|^2 is a weight's length and not sl(5)-invariant. One E8, Z and N at most ten. CRY-1083's frame is in reading B; that it is the image of 'one place left out' under the Weyl element g was not checked. GUIDE: class [3,2] has the shape of the shell model's p shell on six of the ten slots (1 x 1/2 = 3/2 + 1/2).",
+  "open_class": "limit",
+  "see": [
+   "CRY-1921",
+   "CRY-978",
+   "CRY-1055",
+   "CRY-1083",
+   "CRY-633",
+   "CRY-1945",
+   "CRY-1936",
+   "sims/run2183/lab_notes.md"
+  ]
+ },
+ {
+  "kind": "result",
+  "status": "computed",
+  "rung": "The nucleus in units of E8",
+  "title": "The hand is a grade mod 5 and no helicity adds under sums of roots; with spin 1/2 put in across the modem (a state = a root times a two-component spinor, the hand its chirality) the class of every nuclear J is right, J-parity of 10 of 14 light ground states, and the 56 and the meson 36 are counts",
+  "statement": "Computed exactly (run 2183; tick's-frame labels). NEW relative to MAT-147 (no additive charge positive on all four 16s), CRY-1931 (sums that keep or flip the hand), CRY-1939 (proton and Delta+ the same vectors), CRY-1886 (mass triangles). STRUCTURE. (1) grade(x) = 5 <x, P_k> mod 5 is the same for every place k and adds under sums of roots; sizes 40, 50, 50, 50, 50. The hand is its class: L = {3, 4} (Q, u^c, d^c, places, electron and neutrino roots), R = {1, 2} (the opposites; all 20 nucleon roots), 0 = the 40 roots of the two sl(5). Two L roots sum to an L root in 300 cases and to an R root in 900, and u_L u_L d_L on three places sums to the same proton root as u_L u_R d_R (60 cases): no linear function is a helicity. (2) A proton root has exactly three L partners of its charge at a root's distance, the places outside its slot, joined by a neutrino root: 30 pairs, CRY-1886's mass triangles; by charges the pair is the positron's. A neutron root has none of hand L (movers only). (3) Convention C1 of CRY-1938: per colour six quark roots {u, d, s} x {L, R}; three roots of three colours are 56 multisets, the sum independent of the colour order; reading the hand as helicity (n_R - n_L)/2 the ten flavour contents give ten J = 3/2 and eight J = 1/2, 10 x 4 + 8 x 2 = 56, for all 60 conventions; the sums take 50 values, 10 of them roots. For uud the patterns of helicity +-3/2 are not roots (|v|^2 = 8) and at +-1/2 there are two different vectors (a proton root or a place, and a vector of squared length 4): the proton and the Delta+ are two combinations of the two, which the vectors do not tell apart. Mesons: 36 = 9 x (J = 0 + J = 1); sums that keep the hand have helicity 0, sums that flip it +-1 (so the 32 joining roots are helicity 0, the 40 doublet roots helicity 1). PUT IN, counted once: a state is a root times a two-component spinor of E12's C^4 (CRY-734, CRY-415: cited, not redone), the root's hand its chirality; for nuclei a second, the pairing rule (like pairs to 0, the odd one 1/2, an odd proton with an odd neutron in T = 0 to 1, parity +). SCORE (jp column of registry/data/iaea_ground_states.csv): whole or half-whole right for 14 of 14; J and parity right for 10 of 14; misses Li-7 and Be-9 (3/2-), B-10 (3+), O-17 (5/2+), the four that need a J carried by the slots.",
+  "open": "That E12's C^4 attaches to each root with the hand as chirality is put in, not derived. The orbital part is missing: which class of the places (if any) adds to the spin; a decomposition of Lambda^A(2 x 10 x 2) was not done. The su(2) that turns L into R is not in E8 (K at E12 swaps the hands, CRY-734). GUIDE: 20 nucleon roots x 2 spin states = 40 = N = Z = 20.",
+  "open_class": "assumption",
+  "see": [
+   "CRY-734",
+   "CRY-415",
+   "CRY-1931",
+   "CRY-1938",
+   "CRY-1939",
+   "CRY-1886",
+   "MAT-147",
+   "sims/run2183/lab_notes.md"
+  ]
+ },
+ {
+  "kind": "result",
+  "status": "computed",
+  "rung": "The nucleus in units of E8",
+  "title": "The photon and the multipoles as operators on a cluster: a Cartan direction of charge is a scalar of every so(3) in the commutant; charge times position = half the total position + an isovector, so E1 between T = 0 states of N = Z vanishes exactly; no forced mirror ratio",
+  "statement": "Computed exactly (run 2183; tick's-frame labels). NEW relative to CRY-1932, CRY-1933 (the photon as a Cartan direction; the places' four directions), CRY-1943, CRY-1944 (the measured tables; neither reading as stated). STRUCTURE. (a) Qdir = s5/6 + c/2, s5 and c have product 0 with all 20 movers: under every so(3) in the places' sl(5) they are J = 0, and on a cluster Qdir is diagonal (it counts Z). So inside E8 the photon direction is not a J = 1 operator, and 'no single photon between two 0+ states' is not obtained there; with spin put in at E12 it is the transversality of spin one (CRY-602), carried. (b) Y = 1/2 on all 20 nucleon roots, hence for every cluster and place sum_a Q_a <a, P_k> = (1/2) n_k + sum_a T3_a <a, P_k> (2000 random clusters): half the total position, a generator of the places' sl(5) on the whole cluster that cannot leave an sl(5) irrep, plus an isovector, which has no matrix element between any two of the deuteron's 55 states of T = 0 (asserted; in general by the triangle rule of isospin). This is the textbook rule for E1 in N = Z, exact once position is a places' operator. E8 itself holds no operator that is (T = 1) x (J = 1): it is a product, T3 times a mover. J = 1 triples in the places' 24 by class [5], [4,1], [3,2], [3,1,1], [2,2,1], [2,1,1,1]: 1, 1, 2, 5, 4, 1; J = 2: 1, 1, 1, 1, 0, 0. (c) A like pair is one sl(5) irrep (45): nothing sl(5)-invariant splits 0+ from 2+. MEASURED against: F-17 / O-17, B(E2; 1/2+ -> 5/2+) = 10.3 (run 2181, from registry/data). For one nucleon outside an N = Z core the ratio is ((e_s + e_v)/(e_s - e_v))^2: bare parts 1/2, 1/2 give infinity; the two parts as intensities 1; GUIDE: parts weighted by their squared lengths 5/6 and 1/2 give 16; the measured value needs e_s/e_v = 1.90 (textbook effective charges, from memory, 2).",
+  "open": "No forced number for the mirror ratio; the core's share (the half of the total position carried by the closed core) is not computed. Which so(3), if any, makes position a vector is open with the first draft of this run.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1932",
+   "CRY-1933",
+   "CRY-1943",
+   "CRY-1944",
+   "CRY-602",
+   "sims/run2183/lab_notes.md"
+  ]
+ }
+]

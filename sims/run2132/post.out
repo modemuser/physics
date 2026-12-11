@@ -1,0 +1,10 @@
+Lagrangian span rank 6 ; gauge direction in Lagrangian span: True
+gauge direction satisfies the homogeneous Lorentz conditions: True
+Lagrangian + Lorentz family dim 3 (PPN gamma, beta + gauge alpha = 3)
+EIH (control) | eps0=0.0001            |rule-EIH| 3.8e-12  off gauge line 2.7e-12  max|Lorentz| 2.4e-12  off Lagrangian 2.6e-12  PPN fit gamma +1.00000 beta +1.00000 alpha -0.00000 resid 2.7e-12
+D = B_acc(c=2, gm_dot) | eps0=0.0001   |rule-EIH| 4.7e-11  off gauge line 3.5e-11  max|Lorentz| 2.6e-11  off Lagrangian 2.0e-11  PPN fit gamma +1.00000 beta +1.00000 alpha -0.00000 resid 2.3e-11
+D0 = B_acc(c=0, gm_dot) | eps0=0.0001  |rule-EIH| 1.0e+00  off gauge line 9.8e-01  max|Lorentz| 1.2e-11  off Lagrangian 5.9e-01  PPN fit gamma +1.00000 beta +0.75000 alpha -0.00000 resid 7.1e-01
+A (c=2) | eps0=0.01                    |rule-EIH| 7.0e-06  off gauge line 7.0e-06  max|Lorentz| 5.8e-06  off Lagrangian 3.0e-06  PPN fit gamma +1.00000 beta +1.00000 alpha -0.00000 resid 4.2e-06
+B2 (c=2) | eps0=0.01                   |rule-EIH| 6.7e-06  off gauge line 6.7e-06  max|Lorentz| 8.0e-06  off Lagrangian 5.1e-06  PPN fit gamma +1.00000 beta +1.00000 alpha -0.00000 resid 5.4e-06
+B1 (c=2) | eps0=0.01                   |rule-EIH| 4.0e+00  off gauge line 4.0e+00  max|Lorentz| 8.0e+00  off Lagrangian 3.6e+00  PPN fit gamma +1.21883 beta +0.86258 alpha +0.08142 resid 3.8e+00
+B1 (c=10) | eps0=0.01                  |rule-EIH| 5.7e+00  off gauge line 5.6e+00  max|Lorentz| 8.0e+00  off Lagrangian 4.6e+00  PPN fit gamma +1.21883 beta +1.86259 alpha +0.08142 resid 4.8e+00

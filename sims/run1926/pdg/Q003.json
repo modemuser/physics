@@ -1,0 +1,29 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-12-05 09:49:53 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/Q003",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "Q003",
+  "description": "s",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "Q003M",
+        "description": "s-QUARK MASS",
+        "pdg_values": [
+          {
+            "value": 92.9,
+            "error_positive": 0.7,
+            "error_negative": 0.7,
+            "value_text": "92.9 +-0.7",
+            "unit": "MeV",
+            "confidence_level": 90.0,
+            "type": "OUR EVALUATION"
+          }
+        ]
+      }
+    ]
+  }
+}

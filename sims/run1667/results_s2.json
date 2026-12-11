@@ -1,0 +1,44 @@
+{
+ "s2": {
+  "th=0.2,h=0,k=0.0": {
+   "lowest_branch_phase": 0.19999999999999996,
+   "predicted_E_over_D": 0.2,
+   "max_dev_all_branches": 2.220446049250313e-16
+  },
+  "th=0.2,h=0,k=0.3": {
+   "lowest_branch_phase": 0.35887265467654117,
+   "predicted_E_over_D": 0.3588726546765412,
+   "max_dev_all_branches": 1.1102230246251565e-16
+  },
+  "th=0.2,h=2,k=0.0": {
+   "lowest_branch_phase": 0.0666666666666665,
+   "predicted_E_over_D": 0.06666666666666667,
+   "max_dev_all_branches": 8.881784197001252e-16
+  },
+  "th=0.2,h=2,k=0.3": {
+   "lowest_branch_phase": 0.11962421822551354,
+   "predicted_E_over_D": 0.11962421822551374,
+   "max_dev_all_branches": 4.440892098500626e-16
+  },
+  "th=0.5,h=3,k=0.0": {
+   "lowest_branch_phase": 0.12499999999999967,
+   "predicted_E_over_D": 0.12499999999999997,
+   "max_dev_all_branches": 4.440892098500626e-16
+  },
+  "th=0.5,h=3,k=0.3": {
+   "lowest_branch_phase": 0.14411993787419267,
+   "predicted_E_over_D": 0.14411993787419267,
+   "max_dev_all_branches": 6.661338147750939e-16
+  },
+  "th=0.1,h=1,k=0.0": {
+   "lowest_branch_phase": 0.05000000000000002,
+   "predicted_E_over_D": 0.049999999999999725,
+   "max_dev_all_branches": 1.942890293094024e-16
+  },
+  "th=0.1,h=1,k=0.3": {
+   "lowest_branch_phase": 0.15787494082506695,
+   "predicted_E_over_D": 0.15787494082506695,
+   "max_dev_all_branches": 4.440892098500626e-16
+  }
+ }
+}

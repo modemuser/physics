@@ -1,0 +1,12 @@
+fit eta - tau = 2.9379/r -0.1821; whole heat 2.31976 (pi A/4 = 2.30740)
+axis
+   r 6.00: pull r^2 (1-u^2)/2A = 0.9336, across 3.6e-16 of it, ticks' part over bits' 1.8630 (omega/alpha 1.8630)
+   r 8.00: pull r^2 (1-u^2)/2A = 0.9857, across 1.2e-15 of it, ticks' part over bits' 1.4390 (omega/alpha 1.4390)
+   r 10.00: pull r^2 (1-u^2)/2A = 1.0615, across 1.8e-15 of it, ticks' part over bits' 1.2310 (omega/alpha 1.2310)
+face diagonal
+   r 5.66: pull r^2 (1-u^2)/2A = 1.0645, across 4.9e-16 of it, ticks' part over bits' 2.0434 (omega/alpha 2.0434)
+   r 8.49: pull r^2 (1-u^2)/2A = 1.0102, across 7.6e-16 of it, ticks' part over bits' 1.3973 (omega/alpha 1.3973)
+body diagonal
+   r 5.20: pull r^2 (1-u^2)/2A = 0.9679, across 3.4e-16 of it, ticks' part over bits' 2.2428 (omega/alpha 2.2428)
+   r 6.93: pull r^2 (1-u^2)/2A = 1.0202, across 7.5e-16 of it, ticks' part over bits' 1.6489 (omega/alpha 1.6489)
+   r 8.66: pull r^2 (1-u^2)/2A = 1.0072, across 1.4e-15 of it, ticks' part over bits' 1.3822 (omega/alpha 1.3822)

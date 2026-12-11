@@ -1,0 +1,68 @@
+{
+ "mirrors_at_m_then_m_plus_k_shift_by_k_times_pairing": true,
+ "rule_with_minus_on_all_nine_same_as_mirrors": true,
+ "rule_with_minus_on_E8_part_only_moves_by_(m,k,multiple_of_pairing)": [
+  [
+   -2,
+   1,
+   3
+  ],
+  [
+   -2,
+   2,
+   2
+  ],
+  [
+   -2,
+   3,
+   1
+  ],
+  [
+   0,
+   1,
+   -1
+  ],
+  [
+   0,
+   2,
+   -2
+  ],
+  [
+   0,
+   3,
+   -3
+  ],
+  [
+   1,
+   1,
+   -3
+  ],
+  [
+   1,
+   2,
+   -4
+  ],
+  [
+   1,
+   3,
+   -5
+  ],
+  [
+   3,
+   1,
+   -7
+  ],
+  [
+   3,
+   2,
+   -8
+  ],
+  [
+   3,
+   3,
+   -9
+  ]
+ ],
+ "single_rule_with_minus_on_all_nine_sends_count_n_to": "minus n plus (rule's count) times pairing",
+ "check_single": true
+}

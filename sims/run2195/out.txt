@@ -1,0 +1,207 @@
+
+======== PART 1a: the 12 copies of (1/2,1/2) inside one E8 (so(4) on Cartan coords 0,1)
+roots with a 4-vector weight: 48  integer ones: 48
+half-integer roots with weights in the 4-vector set: 0 (these belong to (1/2,0)/(0,1/2)? check below)
+copies (b, sign) -> 4 roots each, each exactly one (1/2,1/2):
+  copy e_2 sign -1 : [(1, 0, -1, 0, 0, 0, 0, 0), (-1, 0, -1, 0, 0, 0, 0, 0), (0, 1, -1, 0, 0, 0, 0, 0), (0, -1, -1, 0, 0, 0, 0, 0)]
+  copy e_2 sign +1 : [(1, 0, 1, 0, 0, 0, 0, 0), (-1, 0, 1, 0, 0, 0, 0, 0), (0, 1, 1, 0, 0, 0, 0, 0), (0, -1, 1, 0, 0, 0, 0, 0)]
+  copy e_3 sign -1 : [(1, 0, 0, -1, 0, 0, 0, 0), (-1, 0, 0, -1, 0, 0, 0, 0), (0, 1, 0, -1, 0, 0, 0, 0), (0, -1, 0, -1, 0, 0, 0, 0)]
+  copy e_3 sign +1 : [(1, 0, 0, 1, 0, 0, 0, 0), (-1, 0, 0, 1, 0, 0, 0, 0), (0, 1, 0, 1, 0, 0, 0, 0), (0, -1, 0, 1, 0, 0, 0, 0)]
+  copy e_4 sign -1 : [(1, 0, 0, 0, -1, 0, 0, 0), (-1, 0, 0, 0, -1, 0, 0, 0), (0, 1, 0, 0, -1, 0, 0, 0), (0, -1, 0, 0, -1, 0, 0, 0)]
+  copy e_4 sign +1 : [(1, 0, 0, 0, 1, 0, 0, 0), (-1, 0, 0, 0, 1, 0, 0, 0), (0, 1, 0, 0, 1, 0, 0, 0), (0, -1, 0, 0, 1, 0, 0, 0)]
+  copy e_5 sign -1 : [(1, 0, 0, 0, 0, -1, 0, 0), (-1, 0, 0, 0, 0, -1, 0, 0), (0, 1, 0, 0, 0, -1, 0, 0), (0, -1, 0, 0, 0, -1, 0, 0)]
+  copy e_5 sign +1 : [(1, 0, 0, 0, 0, 1, 0, 0), (-1, 0, 0, 0, 0, 1, 0, 0), (0, 1, 0, 0, 0, 1, 0, 0), (0, -1, 0, 0, 0, 1, 0, 0)]
+  copy e_6 sign -1 : [(1, 0, 0, 0, 0, 0, -1, 0), (-1, 0, 0, 0, 0, 0, -1, 0), (0, 1, 0, 0, 0, 0, -1, 0), (0, -1, 0, 0, 0, 0, -1, 0)]
+  copy e_6 sign +1 : [(1, 0, 0, 0, 0, 0, 1, 0), (-1, 0, 0, 0, 0, 0, 1, 0), (0, 1, 0, 0, 0, 0, 1, 0), (0, -1, 0, 0, 0, 0, 1, 0)]
+  copy e_7 sign -1 : [(1, 0, 0, 0, 0, 0, 0, -1), (-1, 0, 0, 0, 0, 0, 0, -1), (0, 1, 0, 0, 0, 0, 0, -1), (0, -1, 0, 0, 0, 0, 0, -1)]
+  copy e_7 sign +1 : [(1, 0, 0, 0, 0, 0, 0, 1), (-1, 0, 0, 0, 0, 0, 0, 1), (0, 1, 0, 0, 0, 0, 0, 1), (0, -1, 0, 0, 0, 0, 0, 1)]
+number of copies: 12 ; conjugate pairs (b,+)/(b,-): 6
+
+======== PART 1b: the 12 copies under so(4)^4 (Cartan pairs (0,1),(2,3),(4,5),(6,7)): the 16 as four fours
+   (1/2,1/2,0,0,0,0,1/2,1/2) dim 16 x 1
+   (1/2,1/2,0,0,1/2,1/2,0,0) dim 16 x 1
+   (1/2,1/2,1/2,1/2,0,0,0,0) dim 16 x 1
+so the 12 copies = 3 sets of 4: each set is a 4-vector (1/2,1/2) of one of the other three fours
+  sets: {1: [(2, -1), (2, 1), (3, -1), (3, 1)], 2: [(4, -1), (4, 1), (5, -1), (5, 1)], 3: [(6, -1), (6, 1), (7, -1), (7, 1)]}
+whole 248 under so(4)^4 = su(2)^8:
+   (1/2,1/2,1/2,1/2,0,0,0,0) dim 16 x 1
+   (1/2,1/2,0,0,1/2,1/2,0,0) dim 16 x 1
+   (1/2,1/2,0,0,0,0,1/2,1/2) dim 16 x 1
+   (1/2,0,1/2,0,1/2,0,1/2,0) dim 16 x 1
+   (1/2,0,1/2,0,0,1/2,0,1/2) dim 16 x 1
+   (1/2,0,0,1/2,1/2,0,0,1/2) dim 16 x 1
+   (1/2,0,0,1/2,0,1/2,1/2,0) dim 16 x 1
+   (0,1/2,1/2,0,1/2,0,0,1/2) dim 16 x 1
+   (0,1/2,1/2,0,0,1/2,1/2,0) dim 16 x 1
+   (0,1/2,0,1/2,1/2,0,1/2,0) dim 16 x 1
+   (0,1/2,0,1/2,0,1/2,0,1/2) dim 16 x 1
+   (0,0,1/2,1/2,1/2,1/2,0,0) dim 16 x 1
+   (0,0,1/2,1/2,0,0,1/2,1/2) dim 16 x 1
+   (0,0,0,0,1/2,1/2,1/2,1/2) dim 16 x 1
+   (1,0,0,0,0,0,0,0) dim 3 x 1
+   (0,1,0,0,0,0,0,0) dim 3 x 1
+   (0,0,1,0,0,0,0,0) dim 3 x 1
+   (0,0,0,1,0,0,0,0) dim 3 x 1
+   (0,0,0,0,1,0,0,0) dim 3 x 1
+   (0,0,0,0,0,1,0,0) dim 3 x 1
+   (0,0,0,0,0,0,1,0) dim 3 x 1
+   (0,0,0,0,0,0,0,1) dim 3 x 1
+  check 248
+
+======== PART 1c: k copies of the 4-vector, one per pixel (k distinct pixels): V^(x)k, Sym^k V, harmonic part
+ k=1  V^(x)k: (k/2,k/2) x1 of 1 irreps, total dim 4;  Sym^k = (1/2,1/2);  harmonic (k/2,k/2) dim 4 = (k+1)^2 = 4
+        all (j,j) in V^(x)k with multiplicity: {'(1/2,1/2)': 1}
+ k=2  V^(x)k: (k/2,k/2) x1 of 4 irreps, total dim 16;  Sym^k = (1,1) + (0,0);  harmonic (k/2,k/2) dim 9 = (k+1)^2 = 9
+        all (j,j) in V^(x)k with multiplicity: {'(1,1)': 1, '(0,0)': 1}
+ k=3  V^(x)k: (k/2,k/2) x1 of 9 irreps, total dim 64;  Sym^k = (3/2,3/2) + (1/2,1/2);  harmonic (k/2,k/2) dim 16 = (k+1)^2 = 16
+        all (j,j) in V^(x)k with multiplicity: {'(3/2,3/2)': 1, '(1/2,1/2)': 4}
+ k=4  V^(x)k: (k/2,k/2) x1 of 36 irreps, total dim 256;  Sym^k = (2,2) + (1,1) + (0,0);  harmonic (k/2,k/2) dim 25 = (k+1)^2 = 25
+        all (j,j) in V^(x)k with multiplicity: {'(2,2)': 1, '(1,1)': 9, '(0,0)': 4}
+ k=5  V^(x)k: (k/2,k/2) x1 of 100 irreps, total dim 1024;  Sym^k = (5/2,5/2) + (3/2,3/2) + (1/2,1/2);  harmonic (k/2,k/2) dim 36 = (k+1)^2 = 36
+        all (j,j) in V^(x)k with multiplicity: {'(5/2,5/2)': 1, '(3/2,3/2)': 16, '(1/2,1/2)': 25}
+
+======== PART 1d: whole pixels: the (j,j) content of 248^(x)k, k = 1..5 (so(4) on coords 0,1)
+ k=1 pixels: levels n = [1, 2] ; multiplicities {'(0,0)': 66, '(1/2,1/2)': 12}
+        largest j_L in 248^(x)1: 1 ; total dim check True
+ k=2 pixels: levels n = [1, 2, 3] ; multiplicities {'(0,0)': 6550, '(1/2,1/2)': 3680, '(1,1)': 146}
+        largest j_L in 248^(x)2: 2 ; total dim check True
+ k=3 pixels: levels n = [1, 2, 3, 4] ; multiplicities {'(0,0)': 802646, '(1/2,1/2)': 738696, '(1,1)': 110514, '(3/2,3/2)': 1800}
+        largest j_L in 248^(x)3: 3 ; total dim check True
+ k=4 pixels: levels n = [1, 2, 3, 4, 5] ; multiplicities {'(0,0)': 112371484, '(1/2,1/2)': 138122368, '(1,1)': 38401278, '(3/2,3/2)': 2606208, '(2,2)': 22470}
+        largest j_L in 248^(x)4: 4 ; total dim check True
+ k=5 pixels: levels n = [1, 2, 3, 4, 5, 6] ; multiplicities {'(0,0)': 17233647528, '(1/2,1/2)': 25672182360, '(1,1)': 10386139380, '(3/2,3/2)': 1406395072, '(2,2)': 54043300, '(5/2,5/2)': 283752}
+        largest j_L in 248^(x)5: 5 ; total dim check True
+
+======== PART 1e: the pixel's own bracket on two copies: rank (sign-free: [E_a,E_b] = +-E_{a+b} if a+b a root, +-H_a if a+b=0)
+  V_(2,+) x V_(2,-)  (conjugate pair)    rank 7, image {'(1,0)': 1, '(0,1)': 1, '(0,0)': 1}, kernel {'(1,1)': 1}
+  V_(2,+) x V_(3,+)                      rank 1, image {'(0,0)': 1}, kernel {'(1,1)': 1, '(1,0)': 1, '(0,1)': 1}
+  V_(2,+) x V_(3,-)                      rank 1, image {'(0,0)': 1}, kernel {'(1,1)': 1, '(1,0)': 1, '(0,1)': 1}
+  V_(2,+) x V_(5,+)  (another four)      rank 1, image {'(0,0)': 1}, kernel {'(1,1)': 1, '(1,0)': 1, '(0,1)': 1}
+  V_(2,+) x V_(2,+)  (same copy)         rank 0, image {}, kernel {'(1,1)': 1, '(1,0)': 1, '(0,1)': 1, '(0,0)': 1}
+  ranks over all 144 ordered pairs: Counter({1: 120, 0: 12, 7: 12})
+
+======== PART 1f: other so(4) inside so(16) inside E8: every real 16-dim representation of so(4), both spinor chiralities
+  real 16-dim representations of so(4) (singlets filling the rest), nontrivial: 597
+  embeddings examined (rep x chirality): 1192
+  distribution of N = largest n with levels 1..N all present: Counter({1: 625, 2: 219, 3: 180, 0: 124, 4: 44})
+  distribution of the largest level present: Counter({1: 446, 3: 301, 2: 229, 4: 89, 0: 86, 5: 39, 7: 2})
+  the best ten:
+   N=4 max=4  16 = 2(3/2,1/2)  chir 1  (j,j): {'(0,0)': 1, '(1/2,1/2)': 2, '(1,1)': 1, '(3/2,3/2)': 2}
+   N=4 max=4  16 = 2(1,0) + 1(1,1) + 1(0,0)  chir 0  (j,j): {'(0,0)': 1, '(1/2,1/2)': 2, '(1,1)': 3, '(3/2,3/2)': 2}
+   N=4 max=4  16 = 2(1,0) + 1(1,1) + 1(0,0)  chir 1  (j,j): {'(0,0)': 1, '(1/2,1/2)': 2, '(1,1)': 3, '(3/2,3/2)': 2}
+   N=4 max=4  16 = 2(1/2,3/2)  chir 1  (j,j): {'(0,0)': 1, '(1/2,1/2)': 2, '(1,1)': 1, '(3/2,3/2)': 2}
+   N=4 max=4  16 = 1(1/2,1/2) + 1(1,1) + 3(0,0)  chir 0  (j,j): {'(0,0)': 3, '(1/2,1/2)': 4, '(1,1)': 3, '(3/2,3/2)': 1}
+   N=4 max=4  16 = 1(1/2,1/2) + 1(1,1) + 3(0,0)  chir 1  (j,j): {'(0,0)': 3, '(1/2,1/2)': 4, '(1,1)': 3, '(3/2,3/2)': 1}
+   N=4 max=4  16 = 1(1/2,1/2) + 1(1/2,3/2) + 1(1,0) + 1(0,0)  chir 0  (j,j): {'(0,0)': 1, '(1/2,1/2)': 3, '(1,1)': 2, '(3/2,3/2)': 2}
+   N=4 max=4  16 = 1(1/2,1/2) + 1(1/2,3/2) + 1(1,0) + 1(0,0)  chir 1  (j,j): {'(0,0)': 1, '(1/2,1/2)': 3, '(1,1)': 2, '(3/2,3/2)': 2}
+   N=4 max=4  16 = 2(1/2,1/2) + 1(3/2,1/2)  chir 1  (j,j): {'(0,0)': 1, '(1/2,1/2)': 3, '(1,1)': 3, '(3/2,3/2)': 1}
+   N=4 max=4  16 = 2(1/2,1/2) + 1(1/2,3/2)  chir 1  (j,j): {'(0,0)': 1, '(1/2,1/2)': 3, '(1,1)': 3, '(3/2,3/2)': 1}
+  the embeddings whose largest level is 5 or more:
+   N=1 max=7  16 = 1(0,3) + 1(3,0) + 2(0,0)  chir 0  (j,j): {'(0,0)': 3, '(3,3)': 3}
+   N=1 max=7  16 = 1(0,3) + 1(3,0) + 2(0,0)  chir 1  (j,j): {'(0,0)': 3, '(3,3)': 3}
+   N=2 max=5  16 = 1(0,2) + 1(1/2,1/2) + 1(2,0) + 2(0,0)  chir 0  (j,j): {'(0,0)': 1, '(1/2,1/2)': 2, '(2,2)': 1}
+   N=2 max=5  16 = 1(0,2) + 1(1/2,1/2) + 1(2,0) + 2(0,0)  chir 1  (j,j): {'(0,0)': 1, '(1/2,1/2)': 2, '(2,2)': 1}
+   N=1 max=5  16 = 1(1/2,3/2) + 2(3/2,0)  chir 0  (j,j): {'(0,0)': 3, '(2,2)': 1}
+   N=1 max=5  16 = 1(1/2,3/2) + 1(1,0) + 1(2,0)  chir 0  (j,j): {'(0,0)': 1, '(3/2,3/2)': 4, '(2,2)': 1}
+   N=1 max=5  16 = 1(1/2,3/2) + 1(1,0) + 1(2,0)  chir 1  (j,j): {'(0,0)': 1, '(3/2,3/2)': 4, '(2,2)': 1}
+   N=1 max=5  16 = 1(0,2) + 1(2,0) + 6(0,0)  chir 0  (j,j): {'(0,0)': 15, '(3/2,3/2)': 8, '(2,2)': 1}
+   N=1 max=5  16 = 1(0,2) + 1(2,0) + 6(0,0)  chir 1  (j,j): {'(0,0)': 15, '(3/2,3/2)': 8, '(2,2)': 1}
+   N=1 max=5  16 = 1(0,2) + 2(2,0) + 1(0,0)  chir 0  (j,j): {'(0,0)': 1, '(2,2)': 2}
+   N=1 max=5  16 = 1(0,2) + 2(2,0) + 1(0,0)  chir 1  (j,j): {'(0,0)': 1, '(2,2)': 2}
+   N=1 max=5  16 = 1(0,2) + 1(1,0) + 1(2,0) + 3(0,0)  chir 0  (j,j): {'(0,0)': 3, '(2,2)': 1}
+   N=1 max=5  16 = 1(0,2) + 1(1,0) + 1(2,0) + 3(0,0)  chir 1  (j,j): {'(0,0)': 3, '(2,2)': 1}
+   N=1 max=5  16 = 1(0,2) + 2(1,0) + 1(2,0)  chir 0  (j,j): {'(0,0)': 1, '(3/2,3/2)': 4, '(2,2)': 1}
+   N=1 max=5  16 = 1(0,2) + 2(1,0) + 1(2,0)  chir 1  (j,j): {'(0,0)': 1, '(3/2,3/2)': 4, '(2,2)': 1}
+   N=1 max=5  16 = 1(0,2) + 2(1/2,0) + 1(2,0) + 2(0,0)  chir 0  (j,j): {'(0,0)': 4, '(3/2,3/2)': 4, '(2,2)': 1}
+   N=1 max=5  16 = 1(0,2) + 2(1/2,0) + 1(2,0) + 2(0,0)  chir 1  (j,j): {'(0,0)': 4, '(3/2,3/2)': 4, '(2,2)': 1}
+   N=1 max=5  16 = 2(0,2) + 1(2,0) + 1(0,0)  chir 0  (j,j): {'(0,0)': 1, '(2,2)': 2}
+   N=1 max=5  16 = 2(0,2) + 1(2,0) + 1(0,0)  chir 1  (j,j): {'(0,0)': 1, '(2,2)': 2}
+   N=1 max=5  16 = 2(0,3/2) + 1(3/2,1/2)  chir 0  (j,j): {'(0,0)': 3, '(2,2)': 1}
+   N=1 max=5  16 = 2(0,3/2) + 2(3/2,0)  chir 0  (j,j): {'(0,0)': 15, '(3/2,3/2)': 8, '(2,2)': 1}
+   N=1 max=5  16 = 2(0,3/2) + 1(1,0) + 1(2,0)  chir 0  (j,j): {'(0,0)': 3, '(2,2)': 1}
+   N=1 max=5  16 = 2(0,3/2) + 1(1,0) + 1(2,0)  chir 1  (j,j): {'(0,0)': 3, '(2,2)': 1}
+   N=1 max=5  16 = 1(0,1) + 1(0,2) + 1(2,0) + 3(0,0)  chir 0  (j,j): {'(0,0)': 3, '(2,2)': 1}
+   N=1 max=5  16 = 1(0,1) + 1(0,2) + 1(2,0) + 3(0,0)  chir 1  (j,j): {'(0,0)': 3, '(2,2)': 1}
+   N=1 max=5  16 = 1(0,1) + 1(0,2) + 1(3/2,1/2)  chir 0  (j,j): {'(0,0)': 1, '(3/2,3/2)': 4, '(2,2)': 1}
+   N=1 max=5  16 = 1(0,1) + 1(0,2) + 1(3/2,1/2)  chir 1  (j,j): {'(0,0)': 1, '(3/2,3/2)': 4, '(2,2)': 1}
+   N=1 max=5  16 = 1(0,1) + 1(0,2) + 2(3/2,0)  chir 0  (j,j): {'(0,0)': 3, '(2,2)': 1}
+   N=1 max=5  16 = 1(0,1) + 1(0,2) + 2(3/2,0)  chir 1  (j,j): {'(0,0)': 3, '(2,2)': 1}
+   N=1 max=5  16 = 2(0,1) + 1(0,2) + 1(2,0)  chir 0  (j,j): {'(0,0)': 1, '(3/2,3/2)': 4, '(2,2)': 1}
+   N=1 max=5  16 = 2(0,1) + 1(0,2) + 1(2,0)  chir 1  (j,j): {'(0,0)': 1, '(3/2,3/2)': 4, '(2,2)': 1}
+   N=1 max=5  16 = 2(0,1/2) + 1(0,2) + 1(2,0) + 2(0,0)  chir 0  (j,j): {'(0,0)': 4, '(3/2,3/2)': 4, '(2,2)': 1}
+   N=1 max=5  16 = 2(0,1/2) + 1(0,2) + 1(2,0) + 2(0,0)  chir 1  (j,j): {'(0,0)': 4, '(3/2,3/2)': 4, '(2,2)': 1}
+   N=0 max=5  16 = 1(1/2,3/2) + 1(3/2,1/2)  chir 0  (j,j): {'(1,1)': 3, '(2,2)': 3}
+   N=0 max=5  16 = 1(1/2,3/2) + 1(3/2,1/2)  chir 1  (j,j): {'(1/2,1/2)': 2, '(1,1)': 1, '(3/2,3/2)': 2, '(2,2)': 1}
+   N=0 max=5  16 = 1(0,2) + 1(1,0) + 1(3/2,1/2)  chir 0  (j,j): {'(1/2,1/2)': 2, '(1,1)': 1, '(3/2,3/2)': 2, '(2,2)': 1}
+   N=0 max=5  16 = 1(0,2) + 1(1,0) + 1(3/2,1/2)  chir 1  (j,j): {'(1/2,1/2)': 2, '(1,1)': 1, '(3/2,3/2)': 2, '(2,2)': 1}
+   N=0 max=5  16 = 1(0,1) + 1(1/2,3/2) + 1(2,0)  chir 0  (j,j): {'(1/2,1/2)': 2, '(1,1)': 1, '(3/2,3/2)': 2, '(2,2)': 1}
+   N=0 max=5  16 = 1(0,1) + 1(1/2,3/2) + 1(2,0)  chir 1  (j,j): {'(1/2,1/2)': 2, '(1,1)': 1, '(3/2,3/2)': 2, '(2,2)': 1}
+   N=0 max=5  16 = 1(0,1) + 1(0,2) + 1(1,0) + 1(2,0)  chir 0  (j,j): {'(1,1)': 3, '(2,2)': 3}
+   N=0 max=5  16 = 1(0,1) + 1(0,2) + 1(1,0) + 1(2,0)  chir 1  (j,j): {'(1,1)': 3, '(2,2)': 3}
+  run 2193's embedding for comparison:
+   N=2 max=2 chir 0 (j,j): {'(0,0)': 66, '(1/2,1/2)': 12}
+   N=2 max=2 chir 1 (j,j): {'(0,0)': 66, '(1/2,1/2)': 12}
+   [1(1/2,1/2) + 1(1,1) + 3(0,0)] N=4 max=4 chir 0 (j,j): {'(0,0)': 3, '(1/2,1/2)': 4, '(1,1)': 3, '(3/2,3/2)': 1}
+   [1(1/2,1/2) + 1(1,1) + 3(0,0)] N=4 max=4 chir 1 (j,j): {'(0,0)': 3, '(1/2,1/2)': 4, '(1,1)': 3, '(3/2,3/2)': 1}
+   [1(3/2,3/2)] N=0 max=0 chir 0 (j,j): {}
+   [1(3/2,3/2)] N=0 max=0 chir 1 (j,j): {}
+   [1(1,1) + 7(0,0)] N=1 max=3 chir 0 (j,j): {'(0,0)': 21, '(1,1)': 7}
+   [1(1,1) + 7(0,0)] N=1 max=3 chir 1 (j,j): {'(0,0)': 21, '(1,1)': 7}
+
+======== PART 2a: Pauli's algebraic solution on (j,j)
+  from 2(C_L + C_R) hbar^2 = L^2 + A'^2 = -m k^2/(2E) - hbar^2 with C_L = C_R = j(j+1):  E = [-k**2*m/(2*hbar**2*(4*j**2 + 4*j + 1))]
+  minus -m k^2/(2 hbar^2 (2j+1)^2): 0
+  (2j+1)^2 - (1 + 4 j(j+1)) = 0
+
+======== PART 2b: Pauli's identity (the 1/r dynamics), classical exactly and quantum exactly at Pythagorean points
+  classical A.A - (m^2 k^2 + 2 m H L.L) = 0
+  quantum, test f = (x + 2*y*z + z**2 + 1)*exp(-sqrt(x**2 + y**2 + z**2)) : residual at [(1, 2, 2), (2, 3, 6), (1, 4, 8), (2, 6, 9)] = [0, 0, 0, 0]
+  quantum, test f = x*y*exp(-sqrt(x**2 + y**2 + z**2)/2) + z : residual at [(1, 2, 2), (2, 3, 6), (1, 4, 8), (2, 6, 9)] = [0, 0, 0, 0]
+  quantum, test f = (x**2 - y*z)*exp(-2*sqrt(x**2 + y**2 + z**2)) : residual at [(1, 2, 2), (2, 3, 6), (1, 4, 8), (2, 6, 9)] = [0, 0, 0, 0]
+
+======== PART 2c: Dirac's labels from the multiplet (J,J) (x) spin 1/2, J = (n-1)/2
+  n=1: l = [0] ; states by |kappa| {1: 2} ; total 2 = 2n^2: True
+        (l, j, kappa, n_r): [(0, '1/2', -1, 0)]
+  n=2: l = [0, 1] ; states by |kappa| {1: 4, 2: 4} ; total 8 = 2n^2: True
+        (l, j, kappa, n_r): [(0, '1/2', -1, 1), (1, '1/2', 1, 1), (1, '3/2', -2, 0)]
+  n=3: l = [0, 1, 2] ; states by |kappa| {1: 4, 2: 8, 3: 6} ; total 18 = 2n^2: True
+        (l, j, kappa, n_r): [(0, '1/2', -1, 2), (1, '1/2', 1, 2), (1, '3/2', -2, 1), (2, '3/2', 2, 1), (2, '5/2', -3, 0)]
+  n=4: l = [0, 1, 2, 3] ; states by |kappa| {1: 4, 2: 8, 3: 12, 4: 8} ; total 32 = 2n^2: True
+  n=5: l = [0, 1, 2, 3, 4] ; states by |kappa| {1: 4, 2: 8, 3: 12, 4: 16, 5: 10} ; total 50 = 2n^2: True
+  n=6: l = [0, 1, 2, 3, 4, 5] ; states by |kappa| {1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 12} ; total 72 = 2n^2: True
+  n=7: l = [0, 1, 2, 3, 4, 5, 6] ; states by |kappa| {1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 7: 14} ; total 98 = 2n^2: True
+  n=8: l = [0, 1, 2, 3, 4, 5, 6, 7] ; states by |kappa| {1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 7: 28, 8: 16} ; total 128 = 2n^2: True
+  E/m series to (Za)^4 minus [1 - (Za)^2/(2n^2) - (Za)^4/(2n^4)(n/|kappa| - 3/4)]: 0 0
+  (Za)^6 coefficient: -(5*K**3 - 12*K**2*n + 6*K*n**2 + 2*n**3)/(16*K**3*n**6)
+  K cos(psi) - sqrt(K^2 - Za^2) = 0
+  the (Za)^2 term depends on n only (SO(4) intact); |kappa| enters first at (Za)^4 through psi; +-kappa stay degenerate
+
+======== PART 3: Fock's stereographic sphere against the modem's Mercator projection
+  Fock: xi4^2 + |xi|^2 - 1 = 0
+  tan(chi/2) with cos chi = xi4: (1 - xi4)/|xi| = p/p_0
+  (a) phi = ln(p0/p):  tanh(phi) - xi4 = 0 ; sech(phi) - |xi| = 0
+      theta = gd(phi): tan(pi/4 - theta/2) - e^{-phi} = 0.e-165 (at phi = 1/3, 1, 2, 5; 30 digits)
+      symbolic: tan(pi/4 - gd(phi)/2) = (1 - sin th)/cos th = sech/(1 + tanh) -> 0
+      dchi/dphi + sin(chi) = 0 ; sin chi - sech phi = 0 ; check sin(2 atan t) - 2t/(1+t^2) = 0
+      so dchi^2 + sin^2chi dOmega^2 = sech^2(phi) (dphi^2 + dOmega^2): S^3 minus two poles is conformal to the cylinder R x S^2
+  (b) p/p0 = sinh(phi): tan(chi/2) = p/p0 = sinh phi = tan(gd phi) -> chi = 2 theta.  Then xi4 = cos 2theta = 1 - 2u^2: 0
+  n=1: S^3 Laplacian of sin(n chi)/sin chi + (n^2-1) f = 0 ; minus U_{n-1}(cos chi) = 0 ; U_{n-1}(u) = 1
+  n=2: S^3 Laplacian of sin(n chi)/sin chi + (n^2-1) f = 0 ; minus U_{n-1}(cos chi) = 0 ; U_{n-1}(u) = 2*u
+  n=3: S^3 Laplacian of sin(n chi)/sin chi + (n^2-1) f = 0 ; minus U_{n-1}(cos chi) = 0 ; U_{n-1}(u) = 4*u**2 - 1
+  n=4: S^3 Laplacian of sin(n chi)/sin chi + (n^2-1) f = 0 ; minus U_{n-1}(cos chi) = 0 ; U_{n-1}(u) = 8*u**3 - 4*u
+  n=5: S^3 Laplacian of sin(n chi)/sin chi + (n^2-1) f = 0 ; minus U_{n-1}(cos chi) = 0 ; U_{n-1}(u) = 16*u**4 - 12*u**2 + 1
+  n=6: S^3 Laplacian of sin(n chi)/sin chi + (n^2-1) f = 0 ; minus U_{n-1}(cos chi) = 0 ; U_{n-1}(u) = 32*u**5 - 32*u**3 + 6*u
+  Fock (from memory): the S^3 harmonic of degree n-1 (eigenvalue -(n^2-1), (n^2) states) is the level n; with (a) its s-wave is U_{n-1}(u),
+  u = tanh(ln(p0/p)) the modem's sin(theta); p0 = sqrt(-2mE) sets where u = 0 (the equator): p0 = m Z alpha / n, put in.
+  momentum p/p0 = e^{-phi}: the level's momentum scale is the modem's phi = 0; p = p0 e^{-phi}
+
+======== PART 4: the net (no new computation; CRY-1569 / run 1933, a_B = 4, L = 192, units of the continuum E_1)
+  1s       net 1.5013  hydrogen 1 = 1.0000  miss +50.1 %
+  2s       net 0.3190  hydrogen 1/4 = 0.2500  miss +27.6 %
+  2p       net 0.2537  hydrogen 1/4 = 0.2500  miss +1.5 %
+  3s       net 0.1316  hydrogen 1/9 = 0.1111  miss +18.4 %  (box not converged)
+  3p       net 0.1123  hydrogen 1/9 = 0.1111  miss +1.1 %  (box not converged)
+  3d(Eg)   net 0.1120  hydrogen 1/9 = 0.1111  miss +0.8 %
+  3d(T2g)  net 0.1116  hydrogen 1/9 = 0.1111  miss +0.4 %
+  n = 4, 5: not computed. 4f <r> = 18 a_B = 72 links at a_B = 4; run 1933 needed L/2 >~ 2.3 <r> -> L >~ 330,
+  i.e. >= 9 million BCC sites and >= 30 Lanczos-resolved states: several GB, far above the 500 MB allowed.

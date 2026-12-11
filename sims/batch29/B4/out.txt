@@ -1,0 +1,47 @@
+=== B4: Left and right as one body ===
+
+-- 1. TL joined triples (a_L, b_R, h): v(a_L), v(b_R), v(a_L)+v(b_R)=-v(h), averaged, and single-link --
+
+Channel e:
+  Distinct m^2(aligned L+R = -h): [-12, 22, 44, 108, 142]
+  Distinct m^2(averaged L+R):     [Fraction(-12, 1), Fraction(-10, 1), Fraction(14, 1), Fraction(22, 1), Fraction(38, 1), Fraction(44, 1), Fraction(92, 1), Fraction(108, 1), Fraction(134, 1), Fraction(142, 1)]
+  Single-link (3-link, alt):      [(-54, -54)]
+    h={4,X} L=('1', '2') R=('3',): m2_L= 70 m2_R=432 m2_aligned(=m2_h)=142 avg(L,R)=142    avg(L,R,h)=-10    1link3=-54 1link_alt=-54
+    h={4,X} L=('1', '3') R=('2',): m2_L= 70 m2_R=432 m2_aligned(=m2_h)=142 avg(L,R)=142    avg(L,R,h)=-10    1link3=-54 1link_alt=-54
+    h={4,X} L=('2', '3') R=('1',): m2_L=  4 m2_R=238 m2_aligned(=m2_h)=142 avg(L,R)=134    avg(L,R,h)=-18    1link3=-54 1link_alt=-54
+
+Channel d:
+  Distinct m^2(aligned L+R = -h): [-12, 22, 44, 108, 142]
+  Distinct m^2(averaged L+R):     [Fraction(-28, 1), Fraction(-12, 1), Fraction(-10, 1), Fraction(6, 1), Fraction(10, 1), Fraction(14, 1), Fraction(18, 1), Fraction(22, 1), Fraction(28, 1), Fraction(38, 1), Fraction(44, 1), Fraction(92, 1), Fraction(98, 1), Fraction(108, 1), Fraction(130, 1), Fraction(134, 1), Fraction(138, 1), Fraction(142, 1)]
+  Single-link (3-link, alt):      [(-14, 26)]
+    h={4,X} L=('1',) R=('2', '3'): m2_L=-12 m2_R=142 m2_aligned(=m2_h)=142 avg(L,R)=130    avg(L,R,h)=-22    1link3=-14 1link_alt=26
+    h={4,X} L=('1',) R=('2', '3'): m2_L= -4 m2_R=142 m2_aligned(=m2_h)=142 avg(L,R)=138    avg(L,R,h)=-14    1link3=-14 1link_alt=26
+    h={4,X} L=('1',) R=('2', '3'): m2_L= -2 m2_R=184 m2_aligned(=m2_h)=142 avg(L,R)=134    avg(L,R,h)=-18    1link3=-14 1link_alt=26
+    h={4,X} L=('2',) R=('1', '3'): m2_L= 12 m2_R= 70 m2_aligned(=m2_h)=142 avg(L,R)=142    avg(L,R,h)=-10    1link3=-14 1link_alt=26
+    h={4,X} L=('2',) R=('1', '3'): m2_L= 22 m2_R= 40 m2_aligned(=m2_h)=142 avg(L,R)=134    avg(L,R,h)=-18    1link3=-14 1link_alt=26
+    h={4,X} L=('2',) R=('1', '3'): m2_L= 22 m2_R= 48 m2_aligned(=m2_h)=142 avg(L,R)=142    avg(L,R,h)=-10    1link3=-14 1link_alt=26
+    h={4,X} L=('3',) R=('1', '2'): m2_L= 12 m2_R= 70 m2_aligned(=m2_h)=142 avg(L,R)=142    avg(L,R,h)=-10    1link3=-14 1link_alt=26
+    h={4,X} L=('3',) R=('1', '2'): m2_L= 22 m2_R= 40 m2_aligned(=m2_h)=142 avg(L,R)=134    avg(L,R,h)=-18    1link3=-14 1link_alt=26
+    h={4,X} L=('3',) R=('1', '2'): m2_L= 22 m2_R= 48 m2_aligned(=m2_h)=142 avg(L,R)=142    avg(L,R,h)=-10    1link3=-14 1link_alt=26
+
+Channel u:
+  Distinct m^2(aligned L+R = -h): [-12, 22, 44, 108, 142]
+  Distinct m^2(averaged L+R):     [Fraction(-12, 1), Fraction(-10, 1), Fraction(14, 1), Fraction(18, 1), Fraction(22, 1), Fraction(28, 1), Fraction(38, 1), Fraction(44, 1), Fraction(92, 1), Fraction(98, 1), Fraction(108, 1), Fraction(130, 1), Fraction(134, 1), Fraction(142, 1)]
+  Single-link (3-link, alt):      [(-26, 2)]
+    h={4,X} L=('4',) R=('X',): m2_L= -2 m2_R=192 m2_aligned(=m2_h)=142 avg(L,R)=142    avg(L,R,h)=-10    1link3=-26 1link_alt=2
+    h={4,X} L=('4',) R=('X',): m2_L=  4 m2_R=238 m2_aligned(=m2_h)=142 avg(L,R)=134    avg(L,R,h)=-18    1link3=-26 1link_alt=2
+    h={4,X} L=('4',) R=('X',): m2_L= 12 m2_R=238 m2_aligned(=m2_h)=142 avg(L,R)=142    avg(L,R,h)=-10    1link3=-26 1link_alt=2
+    h={4,X} L=('X',) R=('4',): m2_L=-12 m2_R=142 m2_aligned(=m2_h)=142 avg(L,R)=130    avg(L,R,h)=-22    1link3=-26 1link_alt=2
+    h={4,X} L=('X',) R=('4',): m2_L= -2 m2_R=184 m2_aligned(=m2_h)=142 avg(L,R)=134    avg(L,R,h)=-18    1link3=-26 1link_alt=2
+    h={4,X} L=('X',) R=('4',): m2_L= -2 m2_R=192 m2_aligned(=m2_h)=142 avg(L,R)=142    avg(L,R,h)=-10    1link3=-26 1link_alt=2
+
+-- 2. Raw OL left + right of same copy (CRY-1631: m^2(e_L)=238, m^2(e_R)=142) --
+  OL e gen=1: (m2_L, m2_R, avg(L+R), avg(L-R)) = [(238, 142, Fraction(2, 1), Fraction(758, 1))]
+  OL u gen=1: (m2_L, m2_R, avg(L+R), avg(L-R)) = [(-2, -2, Fraction(2, 1), Fraction(-10, 1)), (-2, 22, Fraction(2, 1), Fraction(38, 1)), (-2, 142, Fraction(98, 1), Fraction(182, 1)), (70, -2, Fraction(98, 1), Fraction(38, 1)), (70, 22, Fraction(2, 1), Fraction(182, 1)), (70, 142, Fraction(2, 1), Fraction(422, 1)), (238, -2, Fraction(290, 1), Fraction(182, 1)), (238, 22, Fraction(98, 1), Fraction(422, 1)), (238, 142, Fraction(2, 1), Fraction(758, 1))]
+  OL d gen=1: (m2_L, m2_R, avg(L+R), avg(L-R)) = [(-2, -2, Fraction(2, 1), Fraction(-10, 1)), (-2, 22, Fraction(2, 1), Fraction(38, 1)), (-2, 70, Fraction(98, 1), Fraction(38, 1)), (22, -2, Fraction(2, 1), Fraction(38, 1)), (22, 22, Fraction(98, 1), Fraction(-10, 1)), (22, 70, Fraction(2, 1), Fraction(182, 1)), (70, -2, Fraction(98, 1), Fraction(38, 1)), (70, 22, Fraction(2, 1), Fraction(182, 1)), (70, 70, Fraction(290, 1), Fraction(-10, 1))]
+  OL u gen=2: (m2_L, m2_R, avg(L+R), avg(L-R)) = [(-2, -2, Fraction(2, 1), Fraction(-10, 1)), (-2, 22, Fraction(2, 1), Fraction(38, 1)), (-2, 142, Fraction(98, 1), Fraction(182, 1)), (70, -2, Fraction(98, 1), Fraction(38, 1)), (70, 22, Fraction(2, 1), Fraction(182, 1)), (70, 142, Fraction(2, 1), Fraction(422, 1)), (238, -2, Fraction(290, 1), Fraction(182, 1)), (238, 22, Fraction(98, 1), Fraction(422, 1)), (238, 142, Fraction(2, 1), Fraction(758, 1))]
+  OL d gen=2: (m2_L, m2_R, avg(L+R), avg(L-R)) = [(-2, -2, Fraction(2, 1), Fraction(-10, 1)), (-2, 22, Fraction(2, 1), Fraction(38, 1)), (-2, 70, Fraction(98, 1), Fraction(38, 1)), (22, -2, Fraction(2, 1), Fraction(38, 1)), (22, 22, Fraction(98, 1), Fraction(-10, 1)), (22, 70, Fraction(2, 1), Fraction(182, 1)), (70, -2, Fraction(98, 1), Fraction(38, 1)), (70, 22, Fraction(2, 1), Fraction(182, 1)), (70, 70, Fraction(290, 1), Fraction(-10, 1))]
+  OL u gen=3: (m2_L, m2_R, avg(L+R), avg(L-R)) = [(-2, -2, Fraction(2, 1), Fraction(-10, 1)), (-2, 22, Fraction(2, 1), Fraction(38, 1)), (-2, 142, Fraction(98, 1), Fraction(182, 1)), (70, -2, Fraction(98, 1), Fraction(38, 1)), (70, 22, Fraction(2, 1), Fraction(182, 1)), (70, 142, Fraction(2, 1), Fraction(422, 1)), (238, -2, Fraction(290, 1), Fraction(182, 1)), (238, 22, Fraction(98, 1), Fraction(422, 1)), (238, 142, Fraction(2, 1), Fraction(758, 1))]
+  OL d gen=3: (m2_L, m2_R, avg(L+R), avg(L-R)) = [(-2, -2, Fraction(2, 1), Fraction(-10, 1)), (-2, 22, Fraction(2, 1), Fraction(38, 1)), (-2, 70, Fraction(98, 1), Fraction(38, 1)), (22, -2, Fraction(2, 1), Fraction(38, 1)), (22, 22, Fraction(98, 1), Fraction(-10, 1)), (22, 70, Fraction(2, 1), Fraction(182, 1)), (70, -2, Fraction(98, 1), Fraction(38, 1)), (70, 22, Fraction(2, 1), Fraction(182, 1)), (70, 70, Fraction(290, 1), Fraction(-10, 1))]
+  OL u gen=4: (m2_L, m2_R, avg(L+R), avg(L-R)) = [(-2, -2, Fraction(2, 1), Fraction(-10, 1)), (-2, 22, Fraction(2, 1), Fraction(38, 1)), (-2, 142, Fraction(98, 1), Fraction(182, 1)), (70, -2, Fraction(98, 1), Fraction(38, 1)), (70, 22, Fraction(2, 1), Fraction(182, 1)), (70, 142, Fraction(2, 1), Fraction(422, 1)), (238, -2, Fraction(290, 1), Fraction(182, 1)), (238, 22, Fraction(98, 1), Fraction(422, 1)), (238, 142, Fraction(2, 1), Fraction(758, 1))]
+  OL d gen=4: (m2_L, m2_R, avg(L+R), avg(L-R)) = [(-2, -2, Fraction(2, 1), Fraction(-10, 1)), (-2, 22, Fraction(2, 1), Fraction(38, 1)), (-2, 70, Fraction(98, 1), Fraction(38, 1)), (22, -2, Fraction(2, 1), Fraction(38, 1)), (22, 22, Fraction(98, 1), Fraction(-10, 1)), (22, 70, Fraction(2, 1), Fraction(182, 1)), (70, -2, Fraction(98, 1), Fraction(38, 1)), (70, 22, Fraction(2, 1), Fraction(182, 1)), (70, 70, Fraction(290, 1), Fraction(-10, 1))]

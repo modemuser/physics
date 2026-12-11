@@ -1,0 +1,35 @@
+[
+ {
+  "title": "Hydrogen's level n across pixels: k copies of the 4-vector (1/2,1/2) hold level n = k + 1 as their symmetric traceless part (n^2 states), whole pixels 248^(x)k hold levels up to n = k + 1 only (top-level multiplicities 12, 146, 1800, 22470, 283752 for k = 1..5); for a copy and its dual inside one E8 the pixel's own bracket absorbs exactly the rest, its kernel being exactly the 9 states of n = 3",
+  "statement": "Computed, exact (run 2195; Fractions and integer weight counts; run 2193's so(4) on Cartan coordinates 0, 1 of so(16) in E8). NEW relative to CRY-1986 (one E8: (0,0) x66, (1/2,1/2) x12): the 12 copies are the 48 roots s e_a + t e_b (a in {0,1}, b in {2..7}), labelled by the commutant so(12)'s vector, 6 Killing-dual pairs; under so(4)^4 (the sixteen as four fours) they are 3 sets of 4, each a 4-vector of one of the other three fours (248 = six (4,4) + eight 16-dim spinor pieces + eight triplets of su(2)^8). V^(x)k holds (k/2,k/2) once, Sym^k V = (k/2,k/2) + ((k-2)/2,(k-2)/2) + ..., the harmonic part (k/2,k/2) of dimension (k+1)^2 (k = 1..5). 248^(x)k holds (j,j) only for j <= k/2: level n first appears with n - 1 pixels. The bracket V_b (x) V_c -> e8 (rank counted sign-free): conjugate pair rank 7, image (1,0)+(0,1)+(0,0), kernel exactly (1,1); other pairs rank 1 (the trace into so(12)), kernel (1,1)+(1,0)+(0,1); same copy rank 0 (144 ordered pairs: 12, 120, 12). That (1,1) is in the kernel is Schur (no (1,1) in 248).",
+  "open": "Reading, not shown: that a level spread over pixels is k copies of the 4-vector, symmetrised (pixels identical) and trace-free; for k >= 3 copies only the Schur statement was checked, not whether nested brackets select the harmonic part. One embedding (the four's) for this record; see the next record for others.",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "see": ["CRY-1986", "CRY-192", "CRY-1569"],
+  "rung": "The first atom",
+  "runs": [2195]
+ },
+ {
+  "title": "One E8 holds hydrogen's levels n = 1 to 4 at most: over all 596 real 16-dimensional representations of so(4) inside so(16) inside E8 (1192 embeddings), 44 give levels 1, 2, 3, 4 at once and none 1 to 5; the largest single level is n = 7 ((3,3) x3, with nothing between 1 and 7); the four's embedding gives n = 1, 2 only",
+  "statement": "Computed, exact (run 2195; weights of so(16)'s 120 and one spinor 128 under each so(4), both chiralities, peeled into (j1,j2)). NEW relative to CRY-1986, whose open said other SU(2) x SU(2) were not searched: 16 = (1/2,1/2) + (1,1) + 3(0,0) gives (0,0) x3, (1/2,1/2) x4, (1,1) x3, (3/2,3/2) x1; 16 = 2(1,0) + (1,1) + (0,0) gives n = 1..4 with 1, 2, 3, 2; 16 = (3,0) + (0,3) + 2(0,0) gives (0,0) x3 and (3,3) x3 only; 16 = (3/2,3/2) gives no (j,j). Distribution of the largest N with levels 1..N present: N = 0: 124, 1: 625, 2: 219, 3: 180, 4: 44. Run 2193's 16 = (1/2,1/2) + 12(0,0): N = 2, reproduced.",
+  "open": "Only so(4) inside so(16) searched; other SU(2) x SU(2) in E8 (inside su(2) + e7, the principal SU(2) and others) not. Nothing says which so(4) the tower uses for the atom; the four's (CRY-192) is the one tied to the quaternion turns. Levels above 4 need several E8s in every embedding searched.",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "see": ["CRY-1986", "CRY-192"],
+  "rung": "The first atom",
+  "runs": [2195]
+ },
+ {
+  "title": "What the multiplets pin and what is put in: on (j,j) Pauli's algebra gives E = -E_0/(2j+1)^2 = -E_0/n^2 only through Pauli's identity A^2 = m^2 k^2 + 2mH(L^2 + hbar^2), which is the 1/r field's; Dirac's integers (n, |kappa|, n_r = n - |kappa|) come from (J,J) (x) spin 1/2 and only the turn psi (Z alpha) is put in; Fock's momentum sphere reads onto the modem's projection with u = tanh(ln(p0/p)) = xi_4 exactly, the levels being shifts by ln n along Mercator's cylinder",
+  "statement": "Computed exactly (run 2195; sympy). Pauli: 2(C_L + C_R) hbar^2 = -m k^2/(2E) - hbar^2 with C = j(j+1) gives E = -m k^2/(2 hbar^2 (2j+1)^2); the identity checked classically (0) and in quantum form at Pythagorean points on three test functions (0). Dirac: for n = 1..8, l = 0..n-1, states 4|kappa| (|kappa| < n) and 2n (|kappa| = n), total 2n^2; E/m = 1 - (Za)^2/(2n^2) - (Za)^4/(2n^4)(n/|kappa| - 3/4) - (Za)^6 (5K^3 - 12K^2 n + 6K n^2 + 2n^3)/(16 K^3 n^6) + ...; kappa cos psi = sqrt(kappa^2 - (Za)^2). Fock: with chi = pi/2 - theta, p/p0 = e^{-phi}, sin theta = tanh phi = (p0^2 - p^2)/(p0^2 + p^2) = xi_4, cos theta = sech phi = |xi|, dchi/dphi = -sin chi (S^3 minus poles conformal to R x S^2); the guess p/p0 = sinh phi gives chi = 2 theta, also exact, with xi_4 = 1 - 2u^2; s-states sin(n chi)/sin chi = U_{n-1}(u), eigenvalue -(n^2 - 1). NEW relative to CRY-1985 (Dirac as an angle) and CRY-1314 (Mercator = stereographic + log).",
+  "open": "Textbook (Pauli 1926, Fock 1935; from memory) checked here, not derived from the tower: the 1/r dynamics' identity, alpha and m are put in; the net has the 1/r (CRY-1204). The identification of Fock's polar angle with the modem's latitude is a reading (S^3 against the modem's S^2). The quantum identity is checked at points, not proven. The Johnson-Lippmann operator not written. No new net levels: n = 4, 5 on the net need boxes of several GB; CRY-1569's misses against -E_0/n^2 (2p +1.5 %, 3d +0.4 to 0.8 %, s states +18 to 50 %) reused.",
+  "status": "computed",
+  "kind": "lead",
+  "weight": "minor",
+  "see": ["CRY-1985", "CRY-1986", "CRY-1314", "CRY-1569", "CRY-1204"],
+  "rung": "The first atom",
+  "runs": [2195]
+ }
+]

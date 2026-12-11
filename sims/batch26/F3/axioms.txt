@@ -1,0 +1,8 @@
+'Physics.Attach.Batch26.NeverNull.single_root_never_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.NeverNull.multi_root_null_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.NeverNull.no_null_of_not_fifteen_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.NeverNull.fifteen_roots_null_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.NeverNull.latch_diophantine_only_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.NeverNull.no_nonzero_null_frames_240' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,58 @@
+  ra=  16 m=1.0   full /gr: k0=0.151 dphi=0.579008 pred 6piM/a(1-e^2)=0.527692 ratio=1.0972 (spread 2.0e-03); K=1.29054, K_az=1.08194, (K_az-1)a/M=2.99; M/a=0.0274; e=0.147; 17.2s
+  ra=  24 m=1.0   full /gr: k0=0.120 dphi=0.381702 pred 6piM/a(1-e^2)=0.358640 ratio=1.0643 (spread 5.7e-04); K=1.18597, K_az=1.05402, (K_az-1)a/M=2.92; M/a=0.0185; e=0.164; 19.2s
+  ra=  32 m=1.0   full /gr: k0=0.102 dphi=0.284410 pred 6piM/a(1-e^2)=0.271358 ratio=1.0481 (spread 1.8e-04); K=1.13655, K_az=1.04025, (K_az-1)a/M=2.88; M/a=0.0140; e=0.171; 19.7s
+  ra=  48 m=1.0   full /gr: k0=0.082 dphi=0.188179 pred 6piM/a(1-e^2)=0.182409 ratio=1.0316 (spread 6.5e-05); K=1.08907, K_az=1.02666, (K_az-1)a/M=2.84; M/a=0.0094; e=0.178; 14.5s
+  ra=  64 m=1.0   full /gr: k0=0.071 dphi=0.140576 pred 6piM/a(1-e^2)=0.137349 ratio=1.0235 (spread 2.2e-05); K=1.06608, K_az=1.01993, (K_az-1)a/M=2.83; M/a=0.0070; e=0.181; 16.1s
+  ra=  96 m=1.0   full /gr: k0=0.058 dphi=0.093347 pred 6piM/a(1-e^2)=0.091917 ratio=1.0156 (spread 3.7e-06); K=1.04357, K_az=1.01324, (K_az-1)a/M=2.81; M/a=0.0047; e=0.184; 14.4s
+  ra= 128 m=1.0   full /gr: k0=0.050 dphi=0.069871 pred 6piM/a(1-e^2)=0.069067 ratio=1.0116 (spread 8.7e-07); K=1.03250, K_az=1.00991, (K_az-1)a/M=2.80; M/a=0.0035; e=0.186; 15.5s
+  ra= 192 m=1.0   full /gr: k0=0.040 dphi=0.046487 pred 6piM/a(1-e^2)=0.046130 ratio=1.0078 (spread 3.6e-07); K=1.02155, K_az=1.00660, (K_az-1)a/M=2.79; M/a=0.0024; e=0.187; 7.6s
+  ra=  16 m=0.25  full /lat: k0=0.038 dphi=0.586520 pred 6piM/a(1-e^2)=0.527205 ratio=1.1125 (spread 3.1e-03); K=1.29448, K_az=1.08288, (K_az-1)a/M=3.03; M/a=0.0274; e=0.146; 15.9s
+  ra=  24 m=0.25  full /lat: k0=0.030 dphi=0.386249 pred 6piM/a(1-e^2)=0.358447 ratio=1.0776 (spread 2.1e-03); K=1.18824, K_az=1.05460, (K_az-1)a/M=2.95; M/a=0.0185; e=0.163; 19.0s
+  ra=  32 m=0.25  full /lat: k0=0.026 dphi=0.287037 pred 6piM/a(1-e^2)=0.271260 ratio=1.0582 (spread 9.0e-04); K=1.13802, K_az=1.04075, (K_az-1)a/M=2.92; M/a=0.0140; e=0.171; 19.1s
+  ra=  48 m=0.25  full /lat: k0=0.021 dphi=0.190101 pred 6piM/a(1-e^2)=0.182369 ratio=1.0424 (spread 5.2e-04); K=1.09005, K_az=1.02697, (K_az-1)a/M=2.88; M/a=0.0094; e=0.177; 14.7s
+  ra=  64 m=0.25  full /lat: k0=0.018 dphi=0.142187 pred 6piM/a(1-e^2)=0.137326 ratio=1.0354 (spread 2.5e-04); K=1.06682, K_az=1.02013, (K_az-1)a/M=2.86; M/a=0.0070; e=0.181; 16.0s
+  ra=  96 m=0.25  full /lat: k0=0.014 dphi=0.094472 pred 6piM/a(1-e^2)=0.091907 ratio=1.0279 (spread 6.6e-05); K=1.04405, K_az=1.01335, (K_az-1)a/M=2.83; M/a=0.0047; e=0.184; 14.1s
+  ra= 128 m=0.25  full /lat: k0=0.012 dphi=0.070705 pred 6piM/a(1-e^2)=0.069061 ratio=1.0238 (spread 2.3e-05); K=1.03284, K_az=1.00998, (K_az-1)a/M=2.82; M/a=0.0035; e=0.186; 14.2s
+  ra= 192 m=0.25  full /lat: k0=0.010 dphi=0.047025 pred 6piM/a(1-e^2)=0.046127 ratio=1.0195 (spread 4.4e-06); K=1.02177, K_az=1.00664, (K_az-1)a/M=2.81; M/a=0.0024; e=0.187; 6.7s
+  ra=  16 m=1.0   full /lat: k0=0.153 dphi=0.666035 pred 6piM/a(1-e^2)=0.519470 ratio=1.2821 (spread 1.2e-01); K=1.34542, K_az=1.09988, (K_az-1)a/M=3.69; M/a=0.0271; e=0.133; 16.3s
+  ra=  24 m=1.0   full /lat: k0=0.121 dphi=0.456742 pred 6piM/a(1-e^2)=0.355470 ratio=1.2849 (spread 4.4e-02); K=1.22378, K_az=1.06354, (K_az-1)a/M=3.45; M/a=0.0184; e=0.156; 17.9s
+  ra=  32 m=1.0   full /lat: k0=0.103 dphi=0.331014 pred 6piM/a(1-e^2)=0.269708 ratio=1.2273 (spread 2.3e-02); K=1.16112, K_az=1.04781, (K_az-1)a/M=3.44; M/a=0.0139; e=0.165; 20.2s
+  ra=  48 m=1.0   full /lat: k0=0.083 dphi=0.216602 pred 6piM/a(1-e^2)=0.181758 ratio=1.1917 (spread 1.0e-02); K=1.10440, K_az=1.03202, (K_az-1)a/M=3.42; M/a=0.0093; e=0.175; 17.1s
+  ra=  64 m=1.0   full /lat: k0=0.071 dphi=0.164943 pred 6piM/a(1-e^2)=0.136988 ratio=1.2041 (spread 5.8e-03); K=1.07788, K_az=1.02344, (K_az-1)a/M=3.33; M/a=0.0070; e=0.179; 17.5s
+  ra=  96 m=1.0   full /lat: k0=0.058 dphi=0.111168 pred 6piM/a(1-e^2)=0.091752 ratio=1.2116 (spread 1.7e-03); K=1.05131, K_az=1.01507, (K_az-1)a/M=3.20; M/a=0.0047; e=0.183; 15.6s
+  ra= 128 m=1.0   full /lat: k0=0.050 dphi=0.083300 pred 6piM/a(1-e^2)=0.068973 ratio=1.2077 (spread 6.0e-04); K=1.03811, K_az=1.01112, (K_az-1)a/M=3.15; M/a=0.0035; e=0.184; 15.4s
+  ra= 192 m=1.0   full /lat: k0=0.040 dphi=0.055201 pred 6piM/a(1-e^2)=0.046087 ratio=1.1978 (spread 1.2e-04); K=1.02511, K_az=1.00733, (K_az-1)a/M=3.11; M/a=0.0024; e=0.186; 7.8s
+  ra=16 m=4.0 full/lat: no bound orbit / unreachable
+  ra=  24 m=4.0   full /lat: k0=0.649 dphi=0.427500 pred 6piM/a(1-e^2)=0.253716 ratio=1.6850 (spread 0.0e+00); K=2.41496, K_az=2.11707, (K_az-1)a/M=86.76; M/a=0.0129; e=0.208; 5.9s
+  ra=  32 m=4.0   full /lat: k0=0.481 dphi=1.573213 pred 6piM/a(1-e^2)=0.223264 ratio=7.0464 (spread 7.4e-02); K=0.07319, K_az=0.04681, (K_az-1)a/M=-80.49; M/a=0.0118; e=0.012; 10.8s
+  ra=  48 m=4.0   full /lat: k0=0.361 dphi=-1.114128 pred 6piM/a(1-e^2)=0.163721 ratio=-6.8051 (spread 2.0e+00); K=0.72072, K_az=1.06488, (K_az-1)a/M=7.52; M/a=0.0086; e=0.079; 12.6s
+  ra=  64 m=4.0   full /lat: k0=0.302 dphi=0.556681 pred 6piM/a(1-e^2)=0.129989 ratio=4.2825 (spread 3.8e-01); K=1.28464, K_az=1.08404, (K_az-1)a/M=12.40; M/a=0.0068; e=0.132; 14.3s
+  ra=  96 m=4.0   full /lat: k0=0.239 dphi=0.370981 pred 6piM/a(1-e^2)=0.088987 ratio=4.1689 (spread 2.0e-01); K=1.17854, K_az=1.05079, (K_az-1)a/M=11.03; M/a=0.0046; e=0.156; 13.8s
+  ra= 128 m=4.0   full /lat: k0=0.204 dphi=0.219469 pred 6piM/a(1-e^2)=0.067573 ratio=3.2479 (spread 4.0e-02); K=1.11795, K_az=1.04376, (K_az-1)a/M=12.55; M/a=0.0035; e=0.166; 13.7s
+  ra= 192 m=4.0   full /lat: k0=0.165 dphi=0.168431 pred 6piM/a(1-e^2)=0.045497 ratio=3.7020 (spread 3.1e-02); K=1.08180, K_az=1.02605, (K_az-1)a/M=11.13; M/a=0.0023; e=0.175; 6.9s
+  ra=  32 m=0.5   full /lat: k0=0.051 dphi=0.295038 pred 6piM/a(1-e^2)=0.270961 ratio=1.0889 (spread 4.3e-03); K=1.14244, K_az=1.04226, (K_az-1)a/M=3.03; M/a=0.0140; e=0.170; 20.5s
+  ra=  64 m=0.5   full /lat: k0=0.036 dphi=0.146955 pred 6piM/a(1-e^2)=0.137258 ratio=1.0707 (spread 1.2e-03); K=1.06905, K_az=1.02074, (K_az-1)a/M=2.94; M/a=0.0070; e=0.180; 16.7s
+  ra= 128 m=0.5   full /lat: k0=0.025 dphi=0.073213 pred 6piM/a(1-e^2)=0.069043 ratio=1.0604 (spread 1.0e-04); K=1.03388, K_az=1.01020, (K_az-1)a/M=2.88; M/a=0.0035; e=0.185; 14.9s
+  ra=  32 m=2.0   full /lat: k0=0.211 dphi=0.509077 pred 6piM/a(1-e^2)=0.264099 ratio=1.9276 (spread 2.1e-01); K=1.24959, K_az=1.06930, (K_az-1)a/M=5.06; M/a=0.0137; e=0.147; 16.3s
+  ra=  64 m=2.0   full /lat: k0=0.144 dphi=0.221473 pred 6piM/a(1-e^2)=0.135878 ratio=1.6299 (spread 2.8e-02); K=1.11082, K_az=1.03647, (K_az-1)a/M=5.21; M/a=0.0070; e=0.171; 17.2s
+  ra= 128 m=2.0   full /lat: k0=0.100 dphi=0.122369 pred 6piM/a(1-e^2)=0.068701 ratio=1.7812 (spread 6.5e-03); K=1.05564, K_az=1.01569, (K_az-1)a/M=4.45; M/a=0.0035; e=0.181; 14.0s
+  ra=  16 m=1.0   clock/gr: k0=0.144 dphi=0.181822 pred 6piM/a(1-e^2)=0.533706 ratio=0.3407 (spread 6.3e-04); K=1.11790, K_az=1.05591, (K_az-1)a/M=2.02; M/a=0.0276; e=0.157; 17.3s
+  ra=  24 m=1.0   clock/gr: k0=0.116 dphi=0.122041 pred 6piM/a(1-e^2)=0.360890 ratio=0.3382 (spread 1.3e-04); K=1.07775, K_az=1.03708, (K_az-1)a/M=1.99; M/a=0.0186; e=0.169; 19.5s
+  ra=  32 m=1.0   clock/gr: k0=0.100 dphi=0.091808 pred 6piM/a(1-e^2)=0.272508 ratio=0.3369 (spread 1.7e-05); K=1.05796, K_az=1.02770, (K_az-1)a/M=1.98; M/a=0.0140; e=0.174; 18.9s
+  ra=  48 m=1.0   clock/gr: k0=0.081 dphi=0.061402 pred 6piM/a(1-e^2)=0.182872 ratio=0.3358 (spread 3.7e-06); K=1.03840, K_az=1.01840, (K_az-1)a/M=1.96; M/a=0.0094; e=0.180; 14.7s
+  ra=  64 m=1.0   clock/gr: k0=0.070 dphi=0.046119 pred 6piM/a(1-e^2)=0.137596 ratio=0.3352 (spread 1.1e-06); K=1.02870, K_az=1.01377, (K_az-1)a/M=1.95; M/a=0.0071; e=0.182; 15.3s
+  ra=  96 m=1.0   clock/gr: k0=0.057 dphi=0.030788 pred 6piM/a(1-e^2)=0.092021 ratio=0.3346 (spread 4.4e-07); K=1.01907, K_az=1.00916, (K_az-1)a/M=1.94; M/a=0.0047; e=0.185; 13.7s
+  ra= 128 m=1.0   clock/gr: k0=0.049 dphi=0.023106 pred 6piM/a(1-e^2)=0.069124 ratio=0.3343 (spread 9.8e-08); K=1.01428, K_az=1.00686, (K_az-1)a/M=1.94; M/a=0.0035; e=0.186; 13.5s
+  ra= 192 m=1.0   clock/gr: k0=0.040 dphi=0.015414 pred 6piM/a(1-e^2)=0.046154 ratio=0.3340 (spread 2.4e-07); K=1.00950, K_az=1.00457, (K_az-1)a/M=1.93; M/a=0.0024; e=0.188; 6.9s
+  ra=  16 m=1.0   clock/lat: k0=0.146 dphi=0.255874 pred 6piM/a(1-e^2)=0.527041 ratio=0.4855 (spread 2.8e-02); K=1.16147, K_az=1.07235, (K_az-1)a/M=2.64; M/a=0.0274; e=0.145; 16.0s
+  ra=  24 m=1.0   clock/lat: k0=0.117 dphi=0.181414 pred 6piM/a(1-e^2)=0.358180 ratio=0.5065 (spread 1.8e-02); K=1.10830, K_az=1.04697, (K_az-1)a/M=2.54; M/a=0.0185; e=0.162; 17.9s
+  ra=  32 m=1.0   clock/lat: k0=0.101 dphi=0.141876 pred 6piM/a(1-e^2)=0.270992 ratio=0.5235 (spread 9.0e-03); K=1.08117, K_az=1.03395, (K_az-1)a/M=2.43; M/a=0.0140; e=0.170; 17.2s
+  ra=  48 m=1.0   clock/lat: k0=0.082 dphi=0.096810 pred 6piM/a(1-e^2)=0.182190 ratio=0.5314 (spread 2.4e-03); K=1.05355, K_az=1.02182, (K_az-1)a/M=2.33; M/a=0.0094; e=0.177; 14.4s
+  ra=  64 m=1.0   clock/lat: k0=0.070 dphi=0.072545 pred 6piM/a(1-e^2)=0.137208 ratio=0.5287 (spread 8.4e-04); K=1.03969, K_az=1.01609, (K_az-1)a/M=2.29; M/a=0.0070; e=0.180; 16.6s
+  ra=  96 m=1.0   clock/lat: k0=0.057 dphi=0.047904 pred 6piM/a(1-e^2)=0.091848 ratio=0.5216 (spread 1.7e-04); K=1.02608, K_az=1.01061, (K_az-1)a/M=2.25; M/a=0.0047; e=0.183; 14.6s
+  ra= 128 m=1.0   clock/lat: k0=0.049 dphi=0.035662 pred 6piM/a(1-e^2)=0.069027 ratio=0.5166 (spread 5.2e-05); K=1.01941, K_az=1.00793, (K_az-1)a/M=2.24; M/a=0.0035; e=0.185; 14.3s
+  ra= 192 m=1.0   clock/lat: k0=0.040 dphi=0.023572 pred 6piM/a(1-e^2)=0.046111 ratio=0.5112 (spread 9.8e-06); K=1.01284, K_az=1.00528, (K_az-1)a/M=2.24; M/a=0.0024; e=0.187; 8.0s
+  ra=  48 m=1.0   full /gr: k0=0.082 dphi=0.188238 pred 6piM/a(1-e^2)=0.182424 ratio=1.0319 (spread 3.0e-05); K=1.08908, K_az=1.02665, (K_az-1)a/M=2.84; M/a=0.0094; e=0.178; 15.0s  [phi0=0.393]
+  ra=  48 m=1.0   full /lat: k0=0.083 dphi=0.214684 pred 6piM/a(1-e^2)=0.181701 ratio=1.1815 (spread 8.3e-03); K=1.10424, K_az=1.03247, (K_az-1)a/M=3.47; M/a=0.0093; e=0.174; 14.4s  [phi0=0.393]
+  ra=  48 m=1.0   full /gr: k0=0.082 dphi=0.188172 pred 6piM/a(1-e^2)=0.182440 ratio=1.0314 (spread 6.2e-05); K=1.08908, K_az=1.02666, (K_az-1)a/M=2.84; M/a=0.0094; e=0.178; 15.2s  [phi0=0.785]
+  ra=  48 m=1.0   full /lat: k0=0.083 dphi=0.228028 pred 6piM/a(1-e^2)=0.181580 ratio=1.2558 (spread 1.1e-02); K=1.10683, K_az=1.03066, (K_az-1)a/M=3.28; M/a=0.0093; e=0.174; 14.6s  [phi0=0.785]

@@ -1,0 +1,18 @@
+=== X2 WHY THE TRACE IS SUBTRACTED (SYMPY VERDICT) ===
+  1. Pair of trace-1 2x2 chi tables (alpha + omega = 1): Tr(rho1)=1, Tr(rho2)=1, Tr(rho_sym)=1
+     -> This fixes Euclidean Psi_00 = 1 (leaving 9 components free: dPsi_00 = 0),
+        NOT the Lorentz trace Tr(eta Psi) = -x1*x2 - y1*y2 - z1*z2 + 1!
+  2. Removing a non-propagating 4D Lorentz trace (M_hat = M - 1/4 eta Tr(eta M)):
+     2 Tr(eta M_hat eta M_hat) = 2 Tr(eta M eta M) - (1/2)(Tr(eta M))^2  [residual: 0] -> COEFFICIENT IS -1/2, NOT -1!
+  3. Only trace-reversal pairing (M_bar = M - 1/2 eta Tr(eta M)): 2 Tr(eta M eta M_bar)
+     gives 2 Tr(eta M eta M) - 1*(Tr(eta M))^2  [residual: 0]!
+
+=== QUADRUPOLE POWER IN (A:A, T^2) ACROSS ALL HYPOTHESES ===
+  GR Target (Fierz-Pauli c=1)            : (1/5)*(A:A) + (-1/15)*T^2
+  Raw contraction (c=0, 10 free)         : (7/30)*(A:A) + (1/30)*T^2
+  Drop 4D Lorentz trace (c=1/2, 9 free)  : (13/60)*(A:A) + (-1/60)*T^2   [!= GR!]
+  Drop Euclidean Psi_00 (d00=0, 9 free)  : (1/6)*(A:A) + (0)*T^2   [matches 1/5 at T=0 only; wrong sign +2/15 T^2!]
+  Trace-reversed / Fierz-Pauli (c=1)     : (1/5)*(A:A) + (-1/15)*T^2
+
+REFUTATION OF SPECIFIC DERIVATION: Removing a non-propagating trace gives -1/2 (4D Lorentz) or fails at T!=0 (Euclidean d00=0);
+alpha+omega=1 fixes Psi_00, not Tr(eta Psi). Coefficient -1 requires linearized GR's trace-reversal pairing 2 Tr(eta M eta M_bar).

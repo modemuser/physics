@@ -1,0 +1,127 @@
+check reading A: (kind, charge-name) pairs: {('dbar', 'd^cbar'): 30, ('d^c', 'd^c'): 30, ('L', 'L'): 20, ('Lbar', 'Lbar'): 20, ('u^c', 'u^c'): 15, ('ubar(u)', 'u^cbar'): 15, ('Qbar', 'Qbar'): 30, ('Q', 'Q'): 30, ('e^c', 'e^c'): 5, ('ebar', 'e^cbar'): 5, ('nu^c/singlet', 'nu^c/1'): 20, ('X', 'Xbar'): 6, ('X', 'X'): 6, ('gluon', 'gluon'): 6, ('W', 'W3'): 2}
+check reading B: M_B (64 roots) anomaly sums (su3^3, su3^2Y, su2^2Y, Y^3, grav): ['0', '0', '0', '0', '0'] ; doublet roots t^2/2 sum: 16
+   B key names on M_B: {'nu^c/1': 4, 'e^c': 4, 'Q': 24, 'u^c': 12, 'd^c': 12, 'L': 8}
+
+== 1. the rings of W: 23 rings; lengths [2, 3, 3, 5, 5, 5, 5, 5, 5, 6, 6, 10, 10, 10, 10, 15, 15, 15, 15, 15, 15, 30, 30]
+W shifts the place set by +1 (mod 5) on every root that has one: True ; roots with no place set: 20 {'X': 12, 'gluon': 6, 'W': 2}
+self-opposite rings: [22] ; opposite pairs: [(0, 1), (2, 3), (4, 5), (6, 7), (8, 9), (10, 11), (12, 15), (13, 14), (16, 18), (17, 19), (20, 21)]
+  ring  0 len 15 kinds {'dbar': 15} f {-2: 15} charges {'d^cbar': 15} opp  1 places(count) {0: 6, 1: 6, 2: 6, 3: 6, 4: 6} pairs {'nonadj': 15} first sets [(1, 3), (2, 4), (0, 3), (1, 4), (0, 2), (1, 3)]
+  ring  1 len 15 kinds {'d^c': 15} f {2: 15} charges {'d^c': 15} opp  0 places(count) {0: 6, 1: 6, 2: 6, 3: 6, 4: 6} pairs {'nonadj': 15} first sets [(1, 3), (2, 4), (0, 3), (1, 4), (0, 2), (1, 3)]
+  ring  2 len 10 kinds {'L': 10} f {-3: 10} charges {'L': 10} opp  3 places(count) {0: 4, 1: 4, 2: 4, 3: 4, 4: 4} pairs {'nonadj': 10} first sets [(1, 4), (0, 2), (1, 3), (2, 4), (0, 3), (1, 4)]
+  ring  3 len 10 kinds {'Lbar': 10} f {3: 10} charges {'Lbar': 10} opp  2 places(count) {0: 4, 1: 4, 2: 4, 3: 4, 4: 4} pairs {'nonadj': 10} first sets [(1, 4), (0, 2), (1, 3), (2, 4), (0, 3), (1, 4)]
+  ring  4 len 15 kinds {'u^c': 15} f {-4: 15} charges {'u^c': 15} opp  5 places(count) {0: 3, 1: 3, 2: 3, 3: 3, 4: 3} first sets [(0,), (1,), (2,), (3,), (4,), (0,)]
+  ring  5 len 15 kinds {'ubar(u)': 15} f {4: 15} charges {'u^cbar': 15} opp  4 places(count) {0: 3, 1: 3, 2: 3, 3: 3, 4: 3} first sets [(0,), (1,), (2,), (3,), (4,), (0,)]
+  ring  6 len 30 kinds {'Qbar': 30} f {-1: 30} charges {'Qbar': 30} opp  7 places(count) {0: 6, 1: 6, 2: 6, 3: 6, 4: 6} first sets [(3,), (4,), (0,), (1,), (2,), (3,)]
+  ring  7 len 30 kinds {'Q': 30} f {1: 30} charges {'Q': 30} opp  6 places(count) {0: 6, 1: 6, 2: 6, 3: 6, 4: 6} first sets [(1,), (2,), (3,), (4,), (0,), (1,)]
+  ring  8 len  5 kinds {'e^c': 5} f {6: 5} charges {'e^c': 5} opp  9 places(count) {0: 1, 1: 1, 2: 1, 3: 1, 4: 1} first sets [(2,), (3,), (4,), (0,), (1,)]
+  ring  9 len  5 kinds {'ebar': 5} f {-6: 5} charges {'e^cbar': 5} opp  8 places(count) {0: 1, 1: 1, 2: 1, 3: 1, 4: 1} first sets [(2,), (3,), (4,), (0,), (1,)]
+  ring 10 len 15 kinds {'d^c': 15} f {2: 15} charges {'d^c': 15} opp 11 places(count) {0: 6, 1: 6, 2: 6, 3: 6, 4: 6} pairs {'adj': 15} first sets [(0, 1), (1, 2), (2, 3), (3, 4), (0, 4), (0, 1)]
+  ring 11 len 15 kinds {'dbar': 15} f {-2: 15} charges {'d^cbar': 15} opp 10 places(count) {0: 6, 1: 6, 2: 6, 3: 6, 4: 6} pairs {'adj': 15} first sets [(2, 3), (3, 4), (0, 4), (0, 1), (1, 2), (2, 3)]
+  ring 12 len  5 kinds {'nu^c/singlet': 5} f {0: 5} charges {'nu^c/1': 5} opp 15 places(count) {0: 2, 1: 2, 2: 2, 3: 2, 4: 2} pairs {'adj': 5} first sets [(1, 2), (2, 3), (3, 4), (0, 4), (0, 1)]
+  ring 13 len  6 kinds {'X': 6} f {5: 6} charges {'Xbar': 6} opp 14 places(count) {} first sets [(), (), (), (), (), ()]
+  ring 14 len  6 kinds {'X': 6} f {-5: 6} charges {'X': 6} opp 13 places(count) {} first sets [(), (), (), (), (), ()]
+  ring 15 len  5 kinds {'nu^c/singlet': 5} f {0: 5} charges {'nu^c/1': 5} opp 12 places(count) {0: 2, 1: 2, 2: 2, 3: 2, 4: 2} pairs {'adj': 5} first sets [(1, 2), (2, 3), (3, 4), (0, 4), (0, 1)]
+  ring 16 len 10 kinds {'Lbar': 10} f {3: 10} charges {'Lbar': 10} opp 18 places(count) {0: 4, 1: 4, 2: 4, 3: 4, 4: 4} pairs {'adj': 10} first sets [(2, 3), (3, 4), (0, 4), (0, 1), (1, 2), (2, 3)]
+  ring 17 len  5 kinds {'nu^c/singlet': 5} f {0: 5} charges {'nu^c/1': 5} opp 19 places(count) {0: 2, 1: 2, 2: 2, 3: 2, 4: 2} pairs {'nonadj': 5} first sets [(0, 2), (1, 3), (2, 4), (0, 3), (1, 4)]
+  ring 18 len 10 kinds {'L': 10} f {-3: 10} charges {'L': 10} opp 16 places(count) {0: 4, 1: 4, 2: 4, 3: 4, 4: 4} pairs {'adj': 10} first sets [(0, 4), (0, 1), (1, 2), (2, 3), (3, 4), (0, 4)]
+  ring 19 len  5 kinds {'nu^c/singlet': 5} f {0: 5} charges {'nu^c/1': 5} opp 17 places(count) {0: 2, 1: 2, 2: 2, 3: 2, 4: 2} pairs {'nonadj': 5} first sets [(0, 2), (1, 3), (2, 4), (0, 3), (1, 4)]
+  ring 20 len  3 kinds {'gluon': 3} f {0: 3} charges {'gluon': 3} opp 21 places(count) {} first sets [(), (), ()]
+  ring 21 len  3 kinds {'gluon': 3} f {0: 3} charges {'gluon': 3} opp 20 places(count) {} first sets [(), (), ()]
+  ring 22 len  2 kinds {'W': 2} f {0: 2} charges {'W3': 2} opp 22 places(count) {} first sets [(), ()]
+orbits of the 5-cycle on 1-sets of places: [(5, (0,))]
+orbits of the 5-cycle on 2-sets of places: [(5, (0, 1)), (5, (0, 2))]
+orbits of the 5-cycle on 3-sets of places: [(5, (0, 1, 2)), (5, (0, 1, 3))]
+
+== 2. unions of W-rings, reading A (3 options per opposite pair)
+[W, A] 22 orbits, 10 opposite pairs, 2 self-opposite; 59049 assignments; anomaly-free: 153; anomaly-free with nonzero net content: 72
+[W, A (not SM-closed)] 23 orbits, 11 opposite pairs, 1 self-opposite; 177147 assignments; anomaly-free: 459; anomaly-free with nonzero net content: 216
+   net {'e^c': 5, 'L': 10, 'Q': 30, 'u^c': 15, 'd^c': 15}  #assign 36  min support (roots) 75
+   net {'e^c': -5, 'L': -10, 'Q': -30, 'u^c': -15, 'd^c': -15}  #assign 36  min support (roots) 75
+
+invariance of the anomaly-free chiral sets of W-rings under other clocks:
+  among 72 anomaly-free chiral assignments, invariant under: {}
+
+== 2b. unions of orbits of W^5: orbit lengths {3: 32, 2: 21, 6: 12, 1: 30}
+   [W^5, A] orbits 95 -> SM-closed blocks 94 (block lengths {1: 30, 2: 21, 3: 30, 6: 13})
+[W^5, A] 94 orbits, 46 opposite pairs in 11 identical-column groups, 2 self-opposite; DP states 1760913
+   anomaly-free assignments: 1533191943872989683; with nonzero SM net content: 905335661086785792 in 10 distinct net contents
+   of which SM-matter-only contents (Q, u^c, d^c, L, e^c, singlet; no X, gluon, W3, exotic): 10
+   contents that are g whole generations (6g Q, 3g u^c, 3g d^c, 2g L, g e^c, any singlets), by g: {1: 2, 2: 2, 3: 2, 4: 2, 5: 2}
+       {'e^c': -1, 'L': -2, 'Q': -6, 'u^c': -3, 'd^c': -3} #assign 375165625615312500 min roots 15
+       {'e^c': 1, 'L': 2, 'Q': 6, 'u^c': 3, 'd^c': 3} #assign 375165625615312500 min roots 15
+       {'e^c': -2, 'L': -4, 'Q': -12, 'u^c': -6, 'd^c': -6} #assign 72964550817675000 min roots 30
+       {'e^c': 2, 'L': 4, 'Q': 12, 'u^c': 6, 'd^c': 6} #assign 72964550817675000 min roots 30
+       {'e^c': -3, 'L': -6, 'Q': -18, 'u^c': -9, 'd^c': -9} #assign 4477576429350000 min roots 45
+       {'e^c': 3, 'L': 6, 'Q': 18, 'u^c': 9, 'd^c': 9} #assign 4477576429350000 min roots 45
+       {'e^c': -4, 'L': -8, 'Q': -24, 'u^c': -12, 'd^c': -12} #assign 59953187812500 min roots 60
+       {'e^c': 4, 'L': 8, 'Q': 24, 'u^c': 12, 'd^c': 12} #assign 59953187812500 min roots 60
+       {'e^c': -5, 'L': -10, 'Q': -30, 'u^c': -15, 'd^c': -15} #assign 124493242896 min roots 75
+       {'e^c': 5, 'L': 10, 'Q': 30, 'u^c': 15, 'd^c': 15} #assign 124493242896 min roots 75
+   a few other anomaly-free chiral contents (smallest first):
+
+== 2b. unions of orbits of W^6: orbit lengths {5: 44, 1: 20}
+   [W^6, A] orbits 64 -> SM-closed blocks 22 (block lengths {2: 1, 5: 6, 6: 3, 10: 4, 15: 6, 30: 2})
+[W^6, A] 22 orbits, 10 opposite pairs in 9 identical-column groups, 2 self-opposite; DP states 2025
+   anomaly-free assignments: 153; with nonzero SM net content: 72 in 2 distinct net contents
+   of which SM-matter-only contents (Q, u^c, d^c, L, e^c, singlet; no X, gluon, W3, exotic): 2
+   contents that are g whole generations (6g Q, 3g u^c, 3g d^c, 2g L, g e^c, any singlets), by g: {5: 2}
+       {'e^c': -5, 'L': -10, 'Q': -30, 'u^c': -15, 'd^c': -15} #assign 36 min roots 75
+       {'e^c': 5, 'L': 10, 'Q': 30, 'u^c': 15, 'd^c': 15} #assign 36 min roots 75
+   a few other anomaly-free chiral contents (smallest first):
+time 11.3 s
+
+== 3. Fourier modes of the ring of five
+  class k=0: tens (Q+u^c+e^c, 10 fermions per place) dim 1; five-bars (d^c + L, 5 fermions per pair): adjacent orbit dim 1, non-adjacent orbit dim 1; n_10 - n_5bar over both orbits = -1
+  class k=+-1: tens (Q+u^c+e^c, 10 fermions per place) dim 2; five-bars (d^c + L, 5 fermions per pair): adjacent orbit dim 2, non-adjacent orbit dim 2; n_10 - n_5bar over both orbits = -2
+  class k=+-2: tens (Q+u^c+e^c, 10 fermions per place) dim 2; five-bars (d^c + L, 5 fermions per pair): adjacent orbit dim 2, non-adjacent orbit dim 2; n_10 - n_5bar over both orbits = -2
+  a ten at one place: 10 roots, anomaly ['-1', '-1/3', '1/2', '5/36', '0'] ; a five-bar on adjacent pair (0,1): 5 ['1', '1/3', '-1/2', '-5/36', '0'] ; on non-adjacent (0,2): 5 ['1', '1/3', '-1/2', '-5/36', '0']
+  five-bar roots on adjacent pairs: 25 ; on non-adjacent: 25
+  anomaly (SU(3)^3,...) per mode class = (n_10 - n_5bar) x (anomaly of a ten): class sums: {'k=0': -1, 'k=+-1': -2, 'k=+-2': -2} ; total over the three classes: -5 (= 5 tens - 10 five-bars)
+  per class with tens + adjacent five-bars: n_10 - n_5bar = {'k=0': 0, 'k=+-1': 0, 'k=+-2': 0}
+  per class with tens + non-adjacent five-bars: n_10 - n_5bar = {'k=0': 0, 'k=+-1': 0, 'k=+-2': 0}
+  per class with tens + both five-bars: n_10 - n_5bar = {'k=0': -1, 'k=+-1': -2, 'k=+-2': -2}
+  a generation per class: class 0 holds one ten and (per orbit) one five-bar: ONE complete generation of 15 (the Z5-invariant combination); class +-1 and class +-2 each hold two tens and two five-bars per orbit: TWO generations each: 1 + 2 + 2 = 5, with five-bars of one orbit; the second orbit is the surplus of 5 five-bars
+
+== 4. reading B (old labels): rings of H, rings of W, under the old (colour, weak, Y); M_B
+H rings: 23 lengths [2, 3, 3, 5, 5, 5, 5, 5, 5, 6, 6, 10, 10, 10, 10, 15, 15, 15, 15, 15, 15, 30, 30]
+  H-rings: rings wholly inside M_B(64): 1 (roots 6); meeting M_B partly: 12; vs M_B u -M_B (128): inside 2 (12 roots), partly 18
+  W-rings: rings wholly inside M_B(64): 0 (roots 0); meeting M_B partly: 19; vs M_B u -M_B (128): inside 0 (0 roots), partly 22
+[H, B (SM_B-closed blocks)] 22 orbits, 10 opposite pairs, 2 self-opposite; 59049 assignments; anomaly-free: 81; anomaly-free with nonzero net content: 0
+[H, B (raw rings)] 23 orbits, 11 opposite pairs, 1 self-opposite; 177147 assignments; anomaly-free: 243; anomaly-free with nonzero net content: 0
+[W, B (SM_B-closed blocks)] 1 blocks after SM closure, no opposite pairs (everything merges into self-opposite blocks): no chiral set
+[W, B (raw rings)] 23 orbits, 11 opposite pairs, 1 self-opposite; 177147 assignments; anomaly-free: 45; anomaly-free with nonzero net content: 0
+[H, A] 1 blocks after SM closure, no opposite pairs (everything merges into self-opposite blocks): no chiral set
+H rings under B: (len, roots in the 128 matter roots, charge names): [(3, 0, {'gluon': 3}), (3, 0, {'gluon': 3}), (2, 0, {'W3': 2}), (30, 18, {'Xbar': 6, 'Qbar': 24}), (30, 18, {'X': 6, 'Q': 24}), (15, 6, {'u^cbar': 6, 'd^cbar': 9}), (5, 2, {'e^cbar': 1, 'e^c': 1, 'nu^c/1': 3}), (5, 2, {'e^c': 1, 'e^cbar': 1, 'nu^c/1': 3}), (15, 6, {'u^c': 6, 'd^c': 9}), (10, 6, {'Lbar': 6, 'L': 4}), (15, 12, {'u^cbar': 6, 'd^cbar': 9}), (5, 4, {'e^cbar': 1, 'nu^c/1': 3, 'e^c': 1}), (5, 4, {'e^c': 1, 'nu^c/1': 3, 'e^cbar': 1}), (15, 12, {'u^c': 6, 'd^c': 9}), (10, 6, {'L': 6, 'Lbar': 4}), (15, 6, {'d^c': 12, 'u^c': 3}), (10, 2, {'Lbar': 6, 'L': 4}), (10, 2, {'L': 6, 'Lbar': 4}), (15, 6, {'d^cbar': 12, 'u^cbar': 3}), (5, 2, {'nu^c/1': 4, 'e^c': 1}), (6, 6, {'Q': 6}), (6, 6, {'Qbar': 6}), (5, 2, {'e^cbar': 1, 'nu^c/1': 4})]
+H-ring x copy occupation of the 64 matter roots: {(4, 1): 6, (4, 2): 6, (4, 3): 6, (6, 3): 1, (7, 1): 1, (8, 1): 3, (8, 3): 3, (9, 4): 2, (11, 2): 1, (11, 3): 1, (12, 1): 1, (12, 2): 1, (13, 1): 3, (13, 2): 6, (13, 3): 3, (14, 1): 2, (14, 3): 2, (15, 4): 6, (17, 2): 2, (19, 4): 2, (20, 4): 6}
+
+== 5. leftovers of the 45 (three generations on the triple {0,1,2}, run 1866)
+chosen: 45 {'u^c': 9, 'd^c': 9, 'Q': 18, 'e^c': 3, 'L': 6}
+leftover (not chosen, not their conjugates): 150 ; closed under -1: True
+leftover multiplets (components under SM colour, weak, family and SU(2)' reflections):  22
+   {'size': 18, 'SM': {'d^c': 18}, 'fam_su3_weights_abs': {(1, 1): 6, (0, 1): 6, (1, 0): 6}, 'su2p': [1], 'Y': ['1/3'], 'Zp': ['1/5']}
+   {'size': 18, 'SM': {'d^cbar': 18}, 'fam_su3_weights_abs': {(1, 1): 6, (0, 1): 6, (1, 0): 6}, 'su2p': [1], 'Y': ['-1/3'], 'Zp': ['-1/5']}
+   {'size': 12, 'SM': {'L': 12}, 'fam_su3_weights_abs': {(1, 1): 4, (1, 0): 4, (0, 1): 4}, 'su2p': [1], 'Y': ['-1/2'], 'Zp': ['1/5']}
+   {'size': 12, 'SM': {'Lbar': 12}, 'fam_su3_weights_abs': {(1, 1): 4, (1, 0): 4, (0, 1): 4}, 'su2p': [1], 'Y': ['1/2'], 'Zp': ['-1/5']}
+   {'size': 12, 'SM': {'Q': 12}, 'fam_su3_weights_abs': {(0, 0): 12}, 'su2p': [1], 'Y': ['1/6'], 'Zp': ['3/5']}
+   {'size': 12, 'SM': {'Qbar': 12}, 'fam_su3_weights_abs': {(0, 0): 12}, 'su2p': [1], 'Y': ['-1/6'], 'Zp': ['-3/5']}
+   {'size': 6, 'SM': {'X': 6}, 'fam_su3_weights_abs': {(0, 0): 6}, 'su2p': [0], 'Y': ['-5/6'], 'Zp': ['0']}
+   {'size': 6, 'SM': {'Xbar': 6}, 'fam_su3_weights_abs': {(0, 0): 6}, 'su2p': [0], 'Y': ['5/6'], 'Zp': ['0']}
+   {'size': 6, 'SM': {'gluon': 6}, 'fam_su3_weights_abs': {(0, 0): 6}, 'su2p': [0], 'Y': ['0'], 'Zp': ['0']}
+   {'size': 6, 'SM': {'nu^c/1': 6}, 'fam_su3_weights_abs': {(0, 1): 2, (1, 1): 2, (1, 0): 2}, 'su2p': [1], 'Y': ['0'], 'Zp': ['1']}
+   {'size': 6, 'SM': {'nu^c/1': 6}, 'fam_su3_weights_abs': {(1, 0): 2, (1, 1): 2, (0, 1): 2}, 'su2p': [1], 'Y': ['0'], 'Zp': ['-1']}
+   {'size': 6, 'SM': {'nu^c/1': 6}, 'fam_su3_weights_abs': {(1, 2): 2, (1, 1): 2, (2, 1): 2}, 'su2p': [0], 'Y': ['0'], 'Zp': ['0']}
+   {'size': 6, 'SM': {'u^c': 6}, 'fam_su3_weights_abs': {(0, 0): 6}, 'su2p': [1], 'Y': ['-2/3'], 'Zp': ['3/5']}
+   {'size': 6, 'SM': {'u^cbar': 6}, 'fam_su3_weights_abs': {(0, 0): 6}, 'su2p': [1], 'Y': ['2/3'], 'Zp': ['-3/5']}
+   {'size': 3, 'SM': {'d^c': 3}, 'fam_su3_weights_abs': {(0, 0): 3}, 'su2p': [0], 'Y': ['1/3'], 'Zp': ['6/5']}
+   {'size': 3, 'SM': {'d^cbar': 3}, 'fam_su3_weights_abs': {(0, 0): 3}, 'su2p': [0], 'Y': ['-1/3'], 'Zp': ['-6/5']}
+   {'size': 2, 'SM': {'L': 2}, 'fam_su3_weights_abs': {(0, 0): 2}, 'su2p': [0], 'Y': ['-1/2'], 'Zp': ['6/5']}
+   {'size': 2, 'SM': {'Lbar': 2}, 'fam_su3_weights_abs': {(0, 0): 2}, 'su2p': [0], 'Y': ['1/2'], 'Zp': ['-6/5']}
+   {'size': 2, 'SM': {'W3': 2}, 'fam_su3_weights_abs': {(0, 0): 2}, 'su2p': [0], 'Y': ['0'], 'Zp': ['0']}
+   {'size': 2, 'SM': {'e^c': 2}, 'fam_su3_weights_abs': {(0, 0): 2}, 'su2p': [1], 'Y': ['1'], 'Zp': ['3/5']}
+   {'size': 2, 'SM': {'e^cbar': 2}, 'fam_su3_weights_abs': {(0, 0): 2}, 'su2p': [1], 'Y': ['-1'], 'Zp': ['-3/5']}
+   {'size': 2, 'SM': {'nu^c/1': 2}, 'fam_su3_weights_abs': {(0, 0): 2}, 'su2p': [2], 'Y': ['0'], 'Zp': ['0']}
+each leftover multiplet's conjugate multiplet is another (or the same) leftover multiplet: pairs (self-conjugate count / paired count): 4 18
+45: SM anomalies (su3^3, su3^2Y, su2^2Y, Y^3, grav): ['0', '0', '0', '0', '0'] ; doublets t^2/2: 12
+45: SU(3)_family^3 anomaly sum: -5 ; of the leftover 150: 0 ; of the 55 matter roots outside the triple: -10
+45 by (SM name, family SU(3) Dynkin labels): {('L', (-1, 1)): 2, ('L', (0, -1)): 2, ('L', (1, 0)): 2, ('Q', (-1, 0)): 6, ('Q', (0, 1)): 6, ('Q', (1, -1)): 6, ('d^c', (-1, 1)): 3, ('d^c', (0, -1)): 3, ('d^c', (1, 0)): 3, ('e^c', (-1, 0)): 1, ('e^c', (0, 1)): 1, ('e^c', (1, -1)): 1, ('u^c', (-1, 0)): 3, ('u^c', (0, 1)): 3, ('u^c', (1, -1)): 3}
+time 11.5 s

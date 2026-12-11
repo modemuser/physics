@@ -1,0 +1,81 @@
+{
+  "w_on_E8": [
+    0
+  ],
+  "w_on_links": [
+    -3,
+    -3,
+    -3,
+    -3
+  ],
+  "static_herm_ee_r0": -0.003957537637475379,
+  "static_herm_ep_r0": 0.0,
+  "static_candA_ee_r0": 0.004016675396843237,
+  "static_candA_ep_r0": 0.0,
+  "static_candA_enu_r0": 0.0009984961368009549,
+  "static_candB_fwd_diff_r0": 0.0,
+  "static_candB_mom_enu_r0": 0.0387867734213614,
+  "walk_herm_ee": {
+    "max_eig_modulus_err": 2.6867397195928788e-14,
+    "n_pos_branch": 6,
+    "min_dE": -0.0015438059999750564,
+    "max_dE": 0.12473540926288651,
+    "mean_dE": 0.08253682851356163,
+    "r0_max_prob_dE": 0.12407714292746075,
+    "rmid_max_prob_dE": 0.12473540926288251
+  },
+  "walk_herm_ep": {
+    "max_eig_modulus_err": 2.55351295663786e-14,
+    "n_pos_branch": 6,
+    "min_dE": -0.0009085503808274886,
+    "max_dE": 0.12539721403910598,
+    "mean_dE": 0.08317217423704586,
+    "r0_max_prob_dE": 0.12539721403910598,
+    "rmid_max_prob_dE": 0.12473540926288695
+  },
+  "walk_candA_ee": {
+    "max_eig_modulus_err": 3.219646771412954e-14,
+    "n_pos_branch": 6,
+    "min_dE": 0.0009128541329204154,
+    "max_dE": 0.12731281874296796,
+    "mean_dE": 0.0850552184279525,
+    "r0_max_prob_dE": 0.12731281874296796,
+    "rmid_max_prob_dE": 0.12664531139284207
+  },
+  "walk_candA_ep": {
+    "max_eig_modulus_err": 3.7969627442180354e-14,
+    "n_pos_branch": 6,
+    "min_dE": 0.0002724762907324596,
+    "max_dE": 0.12664531139284652,
+    "mean_dE": 0.08441460865760424,
+    "r0_max_prob_dE": 0.12598141302927868,
+    "rmid_max_prob_dE": 0.12664531139284652
+  },
+  "walk_candA_enu": {
+    "max_eig_modulus_err": 2.7977620220553945e-14,
+    "n_pos_branch": 6,
+    "min_dE": 0.000455886442813469,
+    "max_dE": 0.1261660838997587,
+    "mean_dE": 0.08426268474744207,
+    "r0_max_prob_dE": 0.12616608389975603,
+    "rmid_max_prob_dE": 0.12616608389975603
+  },
+  "walk_candB_fwd": {
+    "max_eig_modulus_err": 3.108624468950438e-14,
+    "n_pos_branch": 6,
+    "min_dE": 0.008375912031655552,
+    "max_dE": 0.140848887945904,
+    "mean_dE": 0.09546480944797213,
+    "r0_max_prob_dE": 0.140848887945904,
+    "rmid_max_prob_dE": 0.13447748143278382
+  },
+  "walk_candB_opp": {
+    "max_eig_modulus_err": 4.196643033083092e-14,
+    "n_pos_branch": 6,
+    "min_dE": 0.0024327432125912374,
+    "max_dE": 0.1344774814327856,
+    "mean_dE": 0.08949734474020898,
+    "r0_max_prob_dE": 0.12842375422942132,
+    "rmid_max_prob_dE": 0.1344774814327856
+  }
+}

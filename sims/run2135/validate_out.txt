@@ -1,0 +1,5 @@
+eps=0.01: max |a_C(ell=1e-4 r) - B_acc(point)| / (M/r^2) = 5.17e-09
+eps=0.005: max |a_C(ell=1e-4 r) - B_acc(point)| / (M/r^2) = 4.67e-09
+Part A smooth K=inf, T=20000, 8 orbits: adv/6pi = 1.02889 (run2131 RK4: 1.0289), sd/6pi 1.3e-03; 0.03 s, 0.16 us/tick
+   T=1000: adv/6pi = 1.02846
+   T=4000: adv/6pi = 1.02887

@@ -1,0 +1,4 @@
+matter's pair boosted with the rest: eta^2 - tau^2 departs by at most 9.5e-14 of its largest (near the matter, end over start: 1.0000); clock off the formula by 2.0e-15; rate of making bits off by 2.3e-13
+   matter's pair at the end: ticks 1.881098, bits 1.813430, bits over ticks 0.964028 (tanh 2 = 0.964028), size 0.500000000000
+matter's pair left at (k, 0): eta^2 - tau^2 departs by at most 5.3e+00 of its largest (near the matter, end over start: 2.5388); clock off the formula by 2.1e-01; rate of making bits off by 1.4e-01
+   matter's pair at the end: ticks 0.500000, bits 0.000000, bits over ticks 0.000000 (tanh 2 = 0.964028), size 0.500000000000

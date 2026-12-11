@@ -1,0 +1,28 @@
+{
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-06",
+  "kind": "result",
+  "rung": "The turn above E8",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "open_class": "lead",
+  "weight": "major",
+  "runs": [
+    2005
+  ],
+  "see": [
+    "CRY-1766",
+    "CRY-1764",
+    "CRY-1759",
+    "CRY-1556",
+    "CRY-1508",
+    "CRY-1633",
+    "CRY-1635",
+    "CRY-1761"
+  ],
+  "title": "E38's K_8 relates algebraically to E9's E3 + E4 operators via c_8 = c_8^6 c_8^-5; Pi_A aligns within 5.15 deg of E9's steady line b and splits the 240 roots 120 + 120",
+  "statement": "Mixed sides (E38 pocket vs E9 tick W subspaces, a probe). Computed exactly (run 2005; sympy rationals, integer matrices, Q(phi) with phi^2 = phi + 1, Q[t]/<t^4 + t^3 - 4t^2 - 4t + 1>; 70-dps mpmath only for display and principal angles; standard and bipartite orders, plus reverse bipartite check; not Lean). Objects: E38's four 2D Coxeter planes (m = 1, 11 in Pi_A carrying phi + 2; m = 7, 13 in Pi_B carrying 3 - phi) and K_8 = 5I + 4J_8 + 2J_8^2 in E8; E9's tick W subspaces (b, period-2, period-3, period-5 72 deg and 144 deg); Q(phi) pair weights S_A(r) = |r_1|^2 + |r_11|^2, S_B(r) = 2 - S_A(r), modem counts (E, Q, u, N, psi^2), older 4 copies & 16 states, tick's 5 places (1,2,3,4,X) & kinds, and CRY-1759's returned E12 frames (T, m^2) split onto P_1 + P_11 vs P_7 + P_13. STRUCTURE. (1) Subspace overlaps in E8 (identical in standard and bipartite orders): Tr(Pi_A Pi_b) = 7/25 + 11/25 phi (0.991935, angle 5.1524 deg; m=1 alone 0.990451, 5.6078 deg); Tr(Pi_A Pi_2) = 3/5 - 1/5 phi (58.2825 deg); Tr(Pi_A Pi_3) = 4/5 + 2/5 phi (both angles 31.7175 deg); Tr(Pi_A Pi_{5,72}) = 24/25 - 8/25 phi (0.442229) vs Tr(Pi_A Pi_{5,144}) = 34/25 - 8/25 phi (0.842229), so Pi_B takes 2.715542 of Pi_5 and Pi_A takes 1.284458. (2) Two-value split of all 240 roots: <r, c_8^3 r> in {0, 1} (120 roots each in both orders), so S_A(r) = 1 + (2<r, c_8^3 r> - 1)(2 phi - 1)/5 takes only two values: 6/5 - 2/5 phi (0.552786) and 4/5 + 2/5 phi (1.447214). S_A is constant on pure-tone classes (0,30) (6/5 - 2/5 phi), (10,20) and (24,6) (4/5 + 2/5 phi), not constant on W-rings or mixed classes; across 240 roots r(S_A, |P_{5,72}r|^2) = -0.3220, r(S_A, |P_5 r|^2) = -0.3578, r(S_A, |f|) = +0.3523. Copies 1,2,3 have mean S_A = 21/20 - 1/10 phi (6/16 at 1.4472) while Copy 4 has 17/20 + 3/10 phi (14/16 at 1.4472), with S_A(C4) >= S_A(C3) on 16/16 states in both orders. In standard order W, X, gluon, e^c, ebar have constant S_A; in bipartite X and e^c split. Returned E12 frames split with T = T_A + T_B, r(T_A, T_B) = 0, r(T_A, T) = +0.9446 on 128 matter roots (both orders). (3) Exact matrix identities (both orders): c_8 = c_8^6 c_8^-5 gives Z_3 := c_8^5 - c_8^-5 with Z_3^2 = -3I (matching E9/E3's kappa = 3), J_6 := c_8^6 + c_8^-6 with K_{E4} := 3I + J_6 = 2I + s_8 (eigenvalues phi+2, 3-phi) and Z_5^2 = (c_8^6 - c_8^-6)^2 = -K_{E4}, hence 2J_8 - J_6 = -Z_5 Z_3, K_8 = (3 K_{E4} + I) + s_8^2 (2J_8 - J_6), and (K_8 - (3 K_{E4} + I))^2 = 3 s_8^4 K_{E4}. NOT shown: Lean proof; check across all 256 orientations of E9; whether (c_8, W) pairs are conjugate across standard and bipartite orders. Failed predictions: Pi_A overlaps Pi_{5,144} more than Pi_{5,72}; S_A collapses to two values; Part 1 overlaps are identical in both orders.",
+  "open": "A lead. Check whether (c_8, W) in standard and bipartite orders are simultaneously conjugate in W(E8), classify the 120 + 120 split <r, c_8^3 r> in {0,1}, and test Pi_b's 5.15 deg alignment across all 256 E9 orientations. Not Lean."
+}

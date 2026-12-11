@@ -1,0 +1,21 @@
+=== (i) one time: the joint step's quarter turn on two walkers (real fields on two random 4-regular nets, 8 places each) ===
+ lapses N1=1, N2=1: dims 32x32; |J_pair - J1x1| on identified 1.1e-01, |J_pair - 1xJ2| on identified 1.1e-01; anti sector: (J_pair (J1x1))^2 = 1 to 3.6e-16 (so J_pair = +-J1x1 there, by the sign of Th1 - Th2)
+    anti sector, turning part: J_pair = +J1 on 40 dims, = -J1 on 40 dims; non-turning part of the anti sector (Th1 = Th2): 18 dims
+ lapses N1=1, N2=0.5: dims 32x32; |J_pair - J1x1| on identified 3.7e-02, |J_pair - 1xJ2| on identified 3.7e-02; anti sector: (J_pair (J1x1))^2 = 1 to 1.4e-14 (so J_pair = +-J1x1 there, by the sign of Th1 - Th2)
+    anti sector, turning part: J_pair = +J1 on 98 dims, = -J1 on 0 dims; non-turning part of the anti sector (Th1 = Th2): 0 dims
+ lapses N1=0.7, N2=0.3: dims 32x32; |J_pair - J1x1| on identified 2.8e-16, |J_pair - 1xJ2| on identified 4.8e-16; anti sector: (J_pair (J1x1))^2 = 1 to 5.4e-16 (so J_pair = +-J1x1 there, by the sign of Th1 - Th2)
+    anti sector, turning part: J_pair = +J1 on 98 dims, = -J1 on 0 dims; non-turning part of the anti sector (Th1 = Th2): 0 dims
+
+=== (ii) the massive pair W = (cos m - i sin m X) U0(k): the put-in I_c against J_time ===
+ |W orthogonal| 6.7e-16; turning rank 256 of 256
+ A'^2 + 1: 0.0e+00;  [A', W]: 2.2e-16;  {A', I_c}: 0.0e+00;  [A', J_time]: 1.1e-15
+ [I_c, J_time]: 1.8e-15;  S = I_c J_time: |S^2 - P| 1.4e-15; |S - S^T| 1.1e-15
+  so for I_c: {I_c, A', I_c A'} is a quaternion algebra commuting with the step (quaternionic in Peres' sense); for J_time: A' and I_c are J-linear symmetries (charge conjugation and the charge's U(1)), not phases.
+
+=== (iii) the chi's phase (right turns R_a) against J_time on the light band of a cube axis ===
+  D(Rx,Rx): |M - J| 1.47, |M + J| 1.47; <M,J>/4 = +0.000; |M^2+1| 6.7e-16; [M, V] on E: 1.0e-15
+  D(Ry,Ry): |M - J| 1.16, |M + J| 1.16; <M,J>/4 = -0.000; |M^2+1| 6.7e-16; [M, V] on E: 8.9e-16
+  D(Rz,Rz): |M - J| 1.43, |M + J| 1.43; <M,J>/4 = +0.000; |M^2+1| 4.4e-16; [M, V] on E: 8.6e-16
+  S8: |M - J| 1.00, |M + J| 1.00; <M,J>/4 = +0.000; |M^2+1| 2.0e+00; [M, V] on E: 5.6e-16
+  Rev: |M - J| 1.00, |M + J| 1.00; <M,J>/4 = +0.000; |M^2+1| 2.0e+00; [M, V] on E: 5.6e-16
+  sigma_a = -J D(Ra,Ra)|_E: symmetric [0.0, 0.0, 0.0]  square 1 [0.0, 0.0, 0.0]  pairwise anticommute [0.0, 0.0, 0.0]  sigma_x sigma_y = J sigma_z ? 0.0 or -J sigma_z: 1.479100024485

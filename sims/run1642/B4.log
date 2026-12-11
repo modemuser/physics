@@ -1,0 +1,3 @@
+{'depth': 1, 'N': 363, 'new': 359, 'maxT': 34, 'maxT_new': 34, 'medianT_new': 10.0, 'maxabs_k': 21, 'secs': 0.0}
+{'depth': 2, 'N': 29775, 'new': 29412, 'maxT': 1041, 'maxT_new': 1041, 'medianT_new': 109.0, 'maxabs_k': 660, 'secs': 0.0}
+{'depth': 3, 'N': 2511711, 'new': 2481936, 'maxT': 32249, 'maxT_new': 32249, 'medianT_new': 1214.0, 'maxabs_k': 20425, 'secs': 2.6}

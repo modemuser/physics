@@ -1,0 +1,3 @@
+'Physics.Attach.Batch27.TheBoundOrbitExists.bound_orbit_exists_for_geodesic4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,5 @@
+Predicted before the first run (27 Nov, run 1294). Brief's predictions plus mine.
+1. Small closed nets (i)-(iii): shares are fractions with cycle-length denominators; a third only where the cycle length is a multiple of 3. No independence.
+2. Chain (iii): counted shares do NOT follow m_k=(1-m_{k-1})/(2-m_{k-1}) (fixed point 0.382); NOR 0 is a square wave (1/2). Mine: NOR 1 (self + square wave) has cycle share from {1/4,1/2,...}, mean over starts about 1/3 only if the wave were free; it is not.
+3. Growing graph (iv) with feedforward NOR(parent, far) from one NOR: every gate is a function of one square wave, so every share is in {0,1/2,1}; no third, no limit to one (independence fails: all gates are one bit's shifted copies). With a self-hearing gate NOR(self,parent): shares move; I do not know where; a third is not expected exactly (cycle lengths power of two times small).
+4. Tools: exact cycle counts over all starts (<=20 bits); for bigger nets random starts with fixed seed, cycle found by state hash, said plainly.

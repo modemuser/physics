@@ -1,0 +1,50 @@
+[    0.0s] det E8, nine-node, ten-node: 1 0 -1
+[    0.0s] norms: delta 0  delta+tenth 0  2delta+tenth -2
+[    0.0s] P^T C P = E8 + [[0,1],[1,0]]: True  det P: -1
+[    0.0s] enumerating E8 vectors up to norm 14
+[    1.1s] E8 vectors by norm: {0: 1, 2: 240, 4: 2160, 6: 6720, 8: 17520, 10: 30240, 12: 60480, 14: 82560}  = 1, 240 sigma_3(m): True
+[    1.3s] lattice -> C10 norm mismatches in first 50 of each cell: 0
+[    1.3s] smallest height of a nonnegative vector of negative norm in the window: (61, -2, 1, 1, (4, 6, 8, 12, 10, 8, 6, 4, 2, 1))
+[    1.3s]   height 25: roots so far 347
+[    1.3s]   height 50: roots so far 1817
+[    1.4s]   height 75: roots so far 10138
+[    1.5s]   height 100: roots so far 48491
+[    2.0s]   height 125: roots so far 167826
+[    3.2s] positive roots with tenth coefficient <= 3 and height <= 150: 397416
+[    3.9s] BFS vs enumeration, mismatching cells: []
+[    3.9s] frame 0 roots: 240
+[    3.9s] from_frame0 E8 (8 mirrors): [240, 240, 240, 240, 240, 240, 240, 240]
+[    3.9s] from_frame0 E9 (9 mirrors) sizes at k=1..10: [354, 414, 452, 480, 502, 520, 550, 578, 600, 618] ... k=100: 2136
+[   58.9s] from_frame0 E10 (10 mirrors) sizes: [240, 354, 528, 626, 752, 840, 946, 1044, 1170, 1290, 1428, 1568, 1726, 1886] ... k=86: 6793220
+[   58.9s] from_one_simple_root E8 (8 mirrors): [1, 3, 6, 11, 19, 31, 49, 70]
+[   58.9s] from_one_simple_root E9 (9 mirrors) sizes at k=1..10: [3, 6, 11, 19, 31, 49, 71, 95, 121, 148] ... k=100: 1664
+[   66.7s] from_one_simple_root E10 (10 mirrors) sizes: [1, 3, 6, 11, 19, 31, 49, 71, 96, 125, 157, 190, 222, 253] ... k=100: 1156891
+[   66.7s] fits: {
+ "from_frame0": {
+  "E9_power_k10_to_end": 0.568103285178741,
+  "E9_power_k30_to_end": 0.6613017063877659,
+  "E9_new_roots_per_step_last5": [
+   16,
+   16,
+   18,
+   16,
+   18
+  ],
+  "E10_ratio_geomean_last10": 1.1327070442903386,
+  "E10_ratio_geomean_last5": 1.1331598368757625
+ },
+ "from_one_simple_root": {
+  "E9_power_k10_to_end": 1.0001604924391068,
+  "E9_power_k30_to_end": 0.9910392579381997,
+  "E9_new_roots_per_step_last5": [
+   16,
+   17,
+   17,
+   17,
+   17
+  ],
+  "E10_ratio_geomean_last10": 1.1287944364193139,
+  "E10_ratio_geomean_last5": 1.1296045321462642
+ }
+}
+[   66.7s] done; wrote results.json

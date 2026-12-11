@@ -1,0 +1,25 @@
+=== E6: TheEndAsALimitForEveryone ===
+
+--- L = 800 (c=0.05, T_target = c/(2pi) = 0.007958) ---
+  Window [mid_tau_-12_c]:
+    [all_k     ] T_obs=0.222220 (T_obs/target=27.9250), T_ctrl=0.005895, T_obs/Ctrl=37.6959, rms=0.488, r=[0.9206 0.4484 0.333  0.7898 1.0407 0.9941]
+    [low_k_0.1 ] T_obs=0.008339 (T_obs/target=1.0479), T_ctrl=0.010632, T_obs/Ctrl=0.7843, rms=3.286, r=[0.0019 0.0001 0.     0.0002 0.0011 0.0007]
+  Window [late_tau_-2_c]:
+    [all_k     ] T_obs=0.037852 (T_obs/target=4.7566), T_ctrl=0.010527, T_obs/Ctrl=3.5957, rms=0.705, r=[0.1257 0.0961 0.0855 0.0855 0.0914 0.0999]
+    [low_k_0.1 ] T_obs=0.009124 (T_obs/target=1.1465), T_ctrl=0.010527, T_obs/Ctrl=0.8667, rms=1.159, r=[0.0025 0.0006 0.0002 0.     0.     0.    ]
+
+--- L = 1600 (c=0.05, T_target = c/(2pi) = 0.007958) ---
+  Window [mid_tau_-12_c]:
+    [all_k     ] T_obs=0.288949 (T_obs/target=36.3104), T_ctrl=0.005550, T_obs/Ctrl=52.0615, rms=0.292, r=[0.958  0.6096 0.4879 0.8457 0.9402 0.9274]
+    [low_k_0.1 ] T_obs=0.008188 (T_obs/target=1.0290), T_ctrl=0.010490, T_obs/Ctrl=0.7806, rms=2.796, r=[0.0029 0.0001 0.     0.0003 0.0005 0.0004]
+  Window [late_tau_-2_c]:
+    [all_k     ] T_obs=0.037851 (T_obs/target=4.7565), T_ctrl=0.010526, T_obs/Ctrl=3.5959, rms=0.705, r=[0.1256 0.0961 0.0856 0.0855 0.0914 0.0998]
+    [low_k_0.1 ] T_obs=0.009141 (T_obs/target=1.1486), T_ctrl=0.010526, T_obs/Ctrl=0.8684, rms=1.167, r=[0.0025 0.0006 0.0002 0.     0.     0.    ]
+
+--- L = 3200 (c=0.05, T_target = c/(2pi) = 0.007958) ---
+  Window [mid_tau_-12_c]:
+    [all_k     ] T_obs=0.277641 (T_obs/target=34.8893), T_ctrl=0.005260, T_obs/Ctrl=52.7805, rms=0.159, r=[0.9827 0.7341 0.608  0.8052 0.8158 0.8342]
+    [low_k_0.1 ] T_obs=0.007939 (T_obs/target=0.9976), T_ctrl=0.008175, T_obs/Ctrl=0.9711, rms=2.295, r=[0.004  0.0002 0.0001 0.0002 0.0002 0.0002]
+  Window [late_tau_-2_c]:
+    [all_k     ] T_obs=0.037851 (T_obs/target=4.7565), T_ctrl=0.010526, T_obs/Ctrl=3.5959, rms=0.705, r=[0.1257 0.0961 0.0856 0.0855 0.0914 0.0998]
+    [low_k_0.1 ] T_obs=0.009129 (T_obs/target=1.1472), T_ctrl=0.010526, T_obs/Ctrl=0.8673, rms=1.163, r=[0.0025 0.0006 0.0001 0.     0.     0.    ]

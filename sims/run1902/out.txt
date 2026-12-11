@@ -1,0 +1,141 @@
+=== 1. Words in events of two (fixed H, 45 degrees) and single-wire sign turns ===
+S4 = H4 diag(1,-1,-1,-1) H4 : True (2 layers + sign turns on 3 wires + 2 layers = 4 layers)
+S8 = H8 diag(1,-1,..,-1) H8 : True (3 + 3 = 6 layers; support argument: every output of S8 depends on all 8 inputs, a layer at most doubles the support: >= 3 layers; entries 1/4, 3/4 need an even number of fixed events: >= 4 for full-matching layers)
+  S4 with 1 layers: signs-only word none; with a free wire permutation at the end none
+  S4 with 2 layers: signs-only word none; with a free wire permutation at the end FOUND
+  S4 with 3 layers: signs-only word none; with a free wire permutation at the end FOUND
+  S4 with 4 layers: signs-only word FOUND; with a free wire permutation at the end not searched
+    word: ['M[(0, 1), (2, 3)]', 'M[(0, 1), (2, 3)]', 'M[(0, 2), (1, 3)]', 'M[(0, 3), (1, 2)]'] signs between (index): (1, 0, 0)
+
+=== 2/3. Facts and observer-side checks per candidate ===
+-- G8  + fixed    (26s) unit err 2.2e-16/2.2e-16; step(0)^2=1: True (order 2); generic finite order<=60: False
+     period err (k_a -> k_a + n pi) {2: np.float64(3.3306690738754696e-16), 4: np.float64(4.996003610813204e-16), 8: np.float64(9.992007221626409e-16)}; O_h unitary intertwiners 8w: 8/48, 16w+mass: 16/48
+     massless: bands 4, rel spread over 13 dirs at kappa .02/.04 = 2.22e-05/8.89e-05, exponent p = 2.00
+     m=0.05: curvature spread q=1e-3: 8.292e-03 (max curv 2.506e+00); q=2e-3: 8.292e-03; ratio 1.00
+     m=0.3: curvature spread q=1e-3: 4.290e-02 (max curv 4.470e-01); q=2e-3: 4.290e-02; ratio 1.00
+     rest |gaps| (folded) m=0.05: [np.float64(0.05)]; shell (m=0.3): min hits of 16 (4 expected) within 1e-9 = 4, 4th-nearest worst 1.33e-15
+     spin: spin-1/2 sector dim 4, full turn eigenvalues [np.float64(-1.0)]
+-- G8  + strang   (25s) unit err 4.4e-16/4.4e-16; step(0)^2=1: True (order 2); generic finite order<=60: False
+     period err (k_a -> k_a + n pi) {2: np.float64(0.7725533746659017), 4: np.float64(3.885780586188048e-16), 8: np.float64(1.1032841307212493e-15)}; O_h unitary intertwiners 8w: 8/48, 16w+mass: 16/48
+     massless: bands 4, rel spread over 13 dirs at kappa .02/.04 = 5.56e-06/2.22e-05, exponent p = 2.00
+     m=0.05: curvature spread q=1e-3: 6.972e-08 (max curv 2.498e+00); q=2e-3: 2.776e-07; ratio 3.98
+     m=0.3: curvature spread q=1e-3: 1.199e-08 (max curv 4.041e-01); q=2e-3: 4.508e-08; ratio 3.76
+     rest |gaps| (folded) m=0.05: [np.float64(0.05)]; shell (m=0.3): min hits of 16 (4 expected) within 1e-9 = 0, 4th-nearest worst 5.19e-01
+     spin: spin-1/2 sector dim 4, full turn eigenvalues [np.float64(-1.0)]
+-- G8  + exp      (26s) unit err 2.2e-16/4.4e-16; step(0)^2=1: True (order 2); generic finite order<=60: False
+     period err (k_a -> k_a + n pi) {2: np.float64(0.39150995390526594), 4: np.float64(0.47258612133382627), 8: np.float64(0.3940414381265117)}; O_h unitary intertwiners 8w: 24/48, 16w+mass: 48/48
+     massless: bands 4, rel spread over 13 dirs at kappa .02/.04 = 4.44e-14/4.44e-14, exponent p = 0.00
+     m=0.05: curvature spread q=1e-3: 8.882e-10 (max curv 2.498e+00); q=2e-3: 1.110e-10; ratio 0.12
+     m=0.3: curvature spread q=1e-3: 8.882e-10 (max curv 4.041e-01); q=2e-3: 2.220e-10; ratio 0.25
+     rest |gaps| (folded) m=0.05: [np.float64(0.05)]; shell (m=0.3): min hits of 16 (4 expected) within 1e-9 = 0, 4th-nearest worst 7.26e-01
+     spin: spin-1/2 sector dim 4, full turn eigenvalues [np.float64(-1.0)]
+-- G8  + yoshida  (26s) unit err 5.6e-16/6.7e-16; step(0)^2=1: True (order 2); generic finite order<=60: False
+     period err (k_a -> k_a + n pi) {2: np.float64(0.5847017436910038), 4: np.float64(1.2219228731293588), 8: np.float64(1.0653022541967845)}; O_h unitary intertwiners 8w: 8/48, 16w+mass: 16/48
+     massless: bands 4, rel spread over 13 dirs at kappa .02/.04 = 6.37e-10/1.02e-08, exponent p = 4.00
+     m=0.05: curvature spread q=1e-3: 8.882e-10 (max curv 2.498e+00); q=2e-3: 2.220e-10; ratio 0.25
+     m=0.3: curvature spread q=1e-3: 1.332e-09 (max curv 4.041e-01); q=2e-3: 3.331e-10; ratio 0.25
+     rest |gaps| (folded) m=0.05: [np.float64(0.05)]; shell (m=0.3): min hits of 16 (4 expected) within 1e-9 = 0, 4th-nearest worst 7.16e-01
+     spin: spin-1/2 sector dim 4, full turn eigenvalues [np.float64(-1.0)]
+-- H8  + fixed    (25s) unit err 4.4e-16/1.9e-15; step(0)^2=1: False (order 8); generic finite order<=60: False
+     period err (k_a -> k_a + n pi) {2: np.float64(2.498001805406602e-16), 4: np.float64(4.440892098500626e-16), 8: np.float64(6.38378239159465e-16)}; O_h unitary intertwiners 8w: 2/48, 16w+mass: 1/48
+     massless: bands 4, rel spread over 13 dirs at kappa .02/.04 = 1.28e-02/2.58e-02, exponent p = 1.01
+     m=0.05: curvature spread q=1e-3: 4.490e+00 (max curv 4.487e+00); q=2e-3: 4.488e+00; ratio 1.00
+     m=0.3: curvature spread q=1e-3: 7.380e-01 (max curv 7.255e-01); q=2e-3: 7.380e-01; ratio 1.00
+     rest |gaps| (folded) m=0.05: [np.float64(0.747749), np.float64(0.77336), np.float64(0.784774), np.float64(0.798373), np.float64(0.822735)]; shell (m=0.3): min hits of 16 (4 expected) within 1e-9 = 0, 4th-nearest worst 6.41e-01
+     spin: no unit-eigenvalue space (dim 0)
+-- H8  + strang   (26s) unit err 4.4e-16/1.7e-15; step(0)^2=1: False (order 8); generic finite order<=60: False
+     period err (k_a -> k_a + n pi) {2: np.float64(0.4282201910738971), 4: np.float64(3.3306690738754696e-16), 8: np.float64(5.551115123125783e-16)}; O_h unitary intertwiners 8w: 2/48, 16w+mass: 1/48
+     massless: bands 4, rel spread over 13 dirs at kappa .02/.04 = 1.28e-02/2.58e-02, exponent p = 1.01
+     m=0.05: curvature spread q=1e-3: 4.490e+00 (max curv 4.487e+00); q=2e-3: 4.488e+00; ratio 1.00
+     m=0.3: curvature spread q=1e-3: 7.380e-01 (max curv 7.255e-01); q=2e-3: 7.380e-01; ratio 1.00
+     rest |gaps| (folded) m=0.05: [np.float64(0.747749), np.float64(0.77336), np.float64(0.784774), np.float64(0.798373), np.float64(0.822735)]; shell (m=0.3): min hits of 16 (4 expected) within 1e-9 = 0, 4th-nearest worst 5.45e-01
+     spin: no unit-eigenvalue space (dim 0)
+-- H8  + exp      (27s) unit err 7.8e-16/1.6e-15; step(0)^2=1: False (order 8); generic finite order<=60: False
+     period err (k_a -> k_a + n pi) {2: np.float64(0.3763484186243846), 4: np.float64(0.35700438604084345), 8: np.float64(0.28173604015645576)}; O_h unitary intertwiners 8w: 4/48, 16w+mass: 1/48
+     massless: bands 4, rel spread over 13 dirs at kappa .02/.04 = 1.28e-02/2.58e-02, exponent p = 1.01
+     m=0.05: curvature spread q=1e-3: 4.490e+00 (max curv 4.487e+00); q=2e-3: 4.488e+00; ratio 1.00
+     m=0.3: curvature spread q=1e-3: 7.380e-01 (max curv 7.255e-01); q=2e-3: 7.380e-01; ratio 1.00
+     rest |gaps| (folded) m=0.05: [np.float64(0.747749), np.float64(0.77336), np.float64(0.784774), np.float64(0.798373), np.float64(0.822735)]; shell (m=0.3): min hits of 16 (4 expected) within 1e-9 = 0, 4th-nearest worst 6.07e-01
+     spin: no unit-eigenvalue space (dim 0)
+-- H8  + yoshida  (26s) unit err 1.4e-15/2.6e-15; step(0)^2=1: False (order 8); generic finite order<=60: False
+     period err (k_a -> k_a + n pi) {2: np.float64(0.40722071406130317), 4: np.float64(0.9550834493571523), 8: np.float64(0.8861419792897446)}; O_h unitary intertwiners 8w: 2/48, 16w+mass: 1/48
+     massless: bands 4, rel spread over 13 dirs at kappa .02/.04 = 1.28e-02/2.58e-02, exponent p = 1.01
+     m=0.05: curvature spread q=1e-3: 4.490e+00 (max curv 4.487e+00); q=2e-3: 4.488e+00; ratio 1.00
+     m=0.3: curvature spread q=1e-3: 7.380e-01 (max curv 7.255e-01); q=2e-3: 7.380e-01; ratio 1.00
+     rest |gaps| (folded) m=0.05: [np.float64(0.747749), np.float64(0.77336), np.float64(0.784774), np.float64(0.798373), np.float64(0.822735)]; shell (m=0.3): min hits of 16 (4 expected) within 1e-9 = 0, 4th-nearest worst 5.47e-01
+     spin: no unit-eigenvalue space (dim 0)
+-- G4  + fixed    (25s) unit err 2.2e-16/3.3e-16; step(0)^2=1: True (order 2); generic finite order<=60: False
+     period err (k_a -> k_a + n pi) {2: np.float64(3.3306690738754696e-16), 4: np.float64(4.718447854656915e-16), 8: np.float64(1.0547118733938987e-15)}; O_h unitary intertwiners 8w: 8/48, 16w+mass: 16/48
+     massless: bands -1, rel spread over 13 dirs at kappa .02/.04 = nan/nan, exponent p = nan
+     m=0.05: curvature spread q=1e-3: 4.908e-02 (max curv 2.505e+00); q=2e-3: 4.908e-02; ratio 1.00
+     m=0.3: curvature spread q=1e-3: 6.022e-02 (max curv 4.430e-01); q=2e-3: 6.022e-02; ratio 1.00
+     rest |gaps| (folded) m=0.05: [np.float64(0.05)]; shell (m=0.3): min hits of 16 (4 expected) within 1e-9 = 0, 4th-nearest worst 5.39e-01
+     spin: generators do not close (dim 3)
+-- G4  + strang   (26s) unit err 3.3e-16/6.7e-16; step(0)^2=1: True (order 2); generic finite order<=60: False
+     period err (k_a -> k_a + n pi) {2: np.float64(0.8289276061355619), 4: np.float64(4.440892098500626e-16), 8: np.float64(1.0547118733938987e-15)}; O_h unitary intertwiners 8w: 8/48, 16w+mass: 16/48
+     massless: bands 2, rel spread over 13 dirs at kappa .02/.04 = 5.56e-06/2.22e-05, exponent p = 2.00
+     m=0.05: curvature spread q=1e-3: 7.017e-08 (max curv 2.498e+00); q=2e-3: 2.776e-07; ratio 3.96
+     m=0.3: curvature spread q=1e-3: 1.155e-08 (max curv 4.041e-01); q=2e-3: 4.496e-08; ratio 3.89
+     rest |gaps| (folded) m=0.05: [np.float64(0.05)]; shell (m=0.3): min hits of 16 (4 expected) within 1e-9 = 0, 4th-nearest worst 7.77e-01
+     spin: no spin-1/2 sector (Casimir max 0.500, dim 4)
+-- G4  + exp      (27s) unit err 4.4e-16/4.4e-16; step(0)^2=1: True (order 2); generic finite order<=60: False
+     period err (k_a -> k_a + n pi) {2: np.float64(0.39098721003051706), 4: np.float64(0.40318219597098076), 8: np.float64(0.35418902154779597)}; O_h unitary intertwiners 8w: 24/48, 16w+mass: 48/48
+     massless: bands 2, rel spread over 13 dirs at kappa .02/.04 = 4.44e-14/2.22e-14, exponent p = -1.00
+     m=0.05: curvature spread q=1e-3: 8.882e-10 (max curv 2.498e+00); q=2e-3: 3.331e-10; ratio 0.38
+     m=0.3: curvature spread q=1e-3: 1.332e-09 (max curv 4.041e-01); q=2e-3: 3.331e-10; ratio 0.25
+     rest |gaps| (folded) m=0.05: [np.float64(0.05)]; shell (m=0.3): min hits of 16 (4 expected) within 1e-9 = 0, 4th-nearest worst 8.89e-01
+     spin: generators do not close (dim 3)
+-- G4  + yoshida  (26s) unit err 6.7e-16/1.1e-15; step(0)^2=1: True (order 2); generic finite order<=60: False
+     period err (k_a -> k_a + n pi) {2: np.float64(0.8088519280415223), 4: np.float64(1.2353486101682898), 8: np.float64(1.3114628881586017)}; O_h unitary intertwiners 8w: 8/48, 16w+mass: 16/48
+     massless: bands 2, rel spread over 13 dirs at kappa .02/.04 = 6.37e-10/1.02e-08, exponent p = 4.00
+     m=0.05: curvature spread q=1e-3: 1.332e-09 (max curv 2.498e+00); q=2e-3: 3.331e-10; ratio 0.25
+     m=0.3: curvature spread q=1e-3: 1.332e-09 (max curv 4.041e-01); q=2e-3: 4.441e-10; ratio 0.33
+     rest |gaps| (folded) m=0.05: [np.float64(0.05)]; shell (m=0.3): min hits of 16 (4 expected) within 1e-9 = 0, 4th-nearest worst 7.34e-01
+     spin: no spin-1/2 sector (Casimir max 0.500, dim 4)
+-- H4  + fixed    (24s) unit err 5.6e-16/1.6e-15; step(0)^2=1: True (order 2); generic finite order<=60: False
+     period err (k_a -> k_a + n pi) {2: np.float64(2.220446049250313e-16), 4: np.float64(4.440892098500626e-16), 8: np.float64(4.440892098500626e-16)}; O_h unitary intertwiners 8w: 2/48, 16w+mass: 1/48
+     massless: bands -1, rel spread over 13 dirs at kappa .02/.04 = nan/nan, exponent p = nan
+     m=0.05: curvature spread q=1e-3: 4.078e+02 (max curv 4.079e+02); q=2e-3: 2.038e+02; ratio 0.50
+     m=0.3: curvature spread q=1e-3: 3.943e+02 (max curv 3.944e+02); q=2e-3: 1.971e+02; ratio 0.50
+     rest |gaps| (folded) m=0.05: [np.float64(0.024992), np.float64(0.05)]; shell (m=0.3): min hits of 16 (4 expected) within 1e-9 = 0, 4th-nearest worst 4.83e-01
+     spin: no spin-1/2 sector (Casimir max 0.250, dim 4)
+-- H4  + strang   (25s) unit err 6.7e-16/2.1e-15; step(0)^2=1: True (order 2); generic finite order<=60: False
+     period err (k_a -> k_a + n pi) {2: np.float64(0.6940718429309252), 4: np.float64(5.551115123125783e-16), 8: np.float64(8.881784197001252e-16)}; O_h unitary intertwiners 8w: 2/48, 16w+mass: 1/48
+     massless: bands -1, rel spread over 13 dirs at kappa .02/.04 = nan/nan, exponent p = nan
+     m=0.05: curvature spread q=1e-3: 4.079e+02 (max curv 4.079e+02); q=2e-3: 2.039e+02; ratio 0.50
+     m=0.3: curvature spread q=1e-3: 3.944e+02 (max curv 3.944e+02); q=2e-3: 1.972e+02; ratio 0.50
+     rest |gaps| (folded) m=0.05: [np.float64(0.024992), np.float64(0.05)]; shell (m=0.3): min hits of 16 (4 expected) within 1e-9 = 0, 4th-nearest worst 4.85e-01
+     spin: no spin-1/2 sector (Casimir max 0.250, dim 4)
+-- H4  + exp      (26s) unit err 4.4e-16/1.4e-15; step(0)^2=1: True (order 2); generic finite order<=60: False
+     period err (k_a -> k_a + n pi) {2: np.float64(0.3155870021641543), 4: np.float64(0.30786038389295256), 8: np.float64(0.3737630344867764)}; O_h unitary intertwiners 8w: 4/48, 16w+mass: 1/48
+     massless: bands -1, rel spread over 13 dirs at kappa .02/.04 = nan/nan, exponent p = nan
+     m=0.05: curvature spread q=1e-3: 4.079e+02 (max curv 4.079e+02); q=2e-3: 2.039e+02; ratio 0.50
+     m=0.3: curvature spread q=1e-3: 3.944e+02 (max curv 3.944e+02); q=2e-3: 1.972e+02; ratio 0.50
+     rest |gaps| (folded) m=0.05: [np.float64(0.024992), np.float64(0.05)]; shell (m=0.3): min hits of 16 (4 expected) within 1e-9 = 0, 4th-nearest worst 1.05e+00
+     spin: no spin-1/2 sector (Casimir max 0.250, dim 4)
+-- H4  + yoshida  (28s) unit err 1.2e-15/2.4e-15; step(0)^2=1: True (order 2); generic finite order<=60: False
+     period err (k_a -> k_a + n pi) {2: np.float64(0.9309814022325527), 4: np.float64(1.370182722010862), 8: np.float64(1.3137300630440412)}; O_h unitary intertwiners 8w: 2/48, 16w+mass: 1/48
+     massless: bands -1, rel spread over 13 dirs at kappa .02/.04 = nan/nan, exponent p = nan
+     m=0.05: curvature spread q=1e-3: 4.079e+02 (max curv 4.079e+02); q=2e-3: 2.039e+02; ratio 0.50
+     m=0.3: curvature spread q=1e-3: 3.944e+02 (max curv 3.944e+02); q=2e-3: 1.972e+02; ratio 0.50
+     rest |gaps| (folded) m=0.05: [np.float64(0.024992), np.float64(0.05)]; shell (m=0.3): min hits of 16 (4 expected) within 1e-9 = 0, 4th-nearest worst 5.09e-01
+     spin: no spin-1/2 sector (Casimir max 0.250, dim 4)
+
+=== forward block against the published Weyl walk (cos psi = c0c1c2 - s0s1s2), error vs |k| ===
+  fixed   : 0.05: 1.11e-16, 0.1: 1.11e-16, 0.2: 2.22e-16
+  strang  : 0.05: 6.33e-06, 0.1: 8.79e-05, 0.2: 5.24e-04
+  exp     : 0.05: 3.51e-06, 0.1: 5.31e-05, 0.2: 4.68e-04
+  yoshida : 0.05: 7.51e-06, 0.1: 6.76e-05, 0.2: 7.05e-04
+
+=== distance of finite words from exp(-1/2 k.G) (operator norm of the 4x4 turn, direction (1,1,1)/sqrt3) ===
+  fixed   : ['3.60e-04', '1.43e-03', '5.69e-03', '2.24e-02']  exponent(0.1->0.2) = 1.99
+  strang  : ['2.30e-06', '1.84e-05', '1.47e-04', '1.17e-03']  exponent(0.1->0.2) = 3.00
+  yoshida : ['1.04e-09', '3.34e-08', '1.07e-06', '3.37e-05']  exponent(0.1->0.2) = 5.00
+
+=== shell at small k (G8 scatter, m=0.3): 4th-nearest eigenphase to +-w, w = arccos(cos m cos theta(k)) ===
+  fixed   : ['8.88e-16', '4.44e-16', '8.88e-16', '8.88e-16']
+  strang  : ['4.63e-07', '1.57e-05', '2.54e-04', '2.90e-03']
+  exp     : ['7.41e-07', '4.78e-06', '4.51e-04', '5.80e-03']
+  yoshida : ['1.23e-06', '1.28e-05', '2.50e-04', '3.26e-03']
+
+Total 418 s

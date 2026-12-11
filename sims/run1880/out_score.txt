@@ -1,0 +1,55 @@
+measured (PDG API, 2026 edition: e 0.51099895069, mu 105.6583755, tau 1776.93246513409 MeV): mu/e = 206.768283, tau/e = 3477.3701, tau/mu = 16.8177
+-- E8-family candidates: 608 (look-elsewhere count; V itself: mu/e miss 5.050e-03, tau/e miss 6.612e-05, tau/mu miss 4.959e-03)
+   best 10 (max of the two relative misses; mixed: ends from V; for mixed the tau/e miss of V, 1.2e-4, is common to all):
+   miss 3.116e-03 (mu/e 3.116e-03, second 1.774e-03) bip,gamma,Ndiff,pure  X11,X20,X28 = [-80.0, -16593.0, -277696.0]
+   miss 5.050e-03 (mu/e 5.050e-03, second 6.612e-05) bip,alpha4,Nsgn,pure  X11,X20,X28 = [80.0, 16625.0, 278208.0]
+   miss 5.050e-03 (mu/e 5.050e-03, second 4.959e-03) bip,alpha4,Nsgn,mixed  X11,X20,X28 = [80.0, 16625.0, 278208.0]
+   miss 5.050e-03 (mu/e 5.050e-03, second 6.612e-05) bip,weyl,Nsgnb,pure  X11,X20,X28 = [80.0, 16625.0, 278208.0]
+   miss 5.050e-03 (mu/e 5.050e-03, second 4.959e-03) bip,weyl,Nsgnb,mixed  X11,X20,X28 = [80.0, 16625.0, 278208.0]
+   miss 5.050e-03 (mu/e 5.050e-03, second 6.612e-05) bip,weyl,Navoid,pure  X11,X20,X28 = [80.0, 16625.0, 278208.0]
+   miss 5.050e-03 (mu/e 5.050e-03, second 4.959e-03) bip,weyl,Navoid,mixed  X11,X20,X28 = [80.0, 16625.0, 278208.0]
+   miss 5.050e-03 (mu/e 5.050e-03, second 6.612e-05) bip,weyl,Ndiff,pure  X11,X20,X28 = [80.0, 16625.0, 278208.0]
+   miss 5.050e-03 (mu/e 5.050e-03, second 4.959e-03) bip,weyl,Ndiff,mixed  X11,X20,X28 = [80.0, 16625.0, 278208.0]
+   miss 5.050e-03 (mu/e 5.050e-03, second 6.612e-05) bip,rho5,Nsgn,pure  X11,X20,X28 = [80.0, 16625.0, 278208.0]
+   candidates with both misses <= 0.01: 46
+   candidates with both misses <= 0.005: 1
+   candidates with both misses <= 0.001: 0
+   those within 1e-2: [('bip', 'gamma', 'Ndiff', 'pure', '3.12e-03'), ('bip', 'alpha4', 'Nsgn', 'pure', '5.05e-03'), ('bip', 'alpha4', 'Nsgn', 'mixed', '5.05e-03'), ('bip', 'weyl', 'Nsgnb', 'pure', '5.05e-03'), ('bip', 'weyl', 'Nsgnb', 'mixed', '5.05e-03'), ('bip', 'weyl', 'Navoid', 'pure', '5.05e-03'), ('bip', 'weyl', 'Navoid', 'mixed', '5.05e-03'), ('bip', 'weyl', 'Ndiff', 'pure', '5.05e-03'), ('bip', 'weyl', 'Ndiff', 'mixed', '5.05e-03'), ('bip', 'rho5', 'Nsgn', 'pure', '5.05e-03'), ('bip', 'rho5', 'Nsgn', 'mixed', '5.05e-03'), ('bip', 'rho6', 'Nsgn', 'pure', '5.05e-03'), ('bip', 'rho6', 'Nsgn', 'mixed', '5.05e-03'), ('bip', 'rho7', 'Nsgn', 'pure', '5.05e-03'), ('bip', 'rho7', 'Nsgn', 'mixed', '5.05e-03'), ('bip', 'rho8', 'Nsgn', 'pure', '5.05e-03'), ('bip', 'rho8', 'Nsgn', 'mixed', '5.05e-03'), ('bip', 'rho9', 'Nsgn', 'pure', '5.05e-03'), ('bip', 'rho9', 'Nsgn', 'mixed', '5.05e-03'), ('out', 'gamma', 'Ndiff', 'pure', '5.05e-03')]
+   best five by mu/e alone, mixed mode (middle replaced, ends fixed): [('5.05e-03', 'bip', 'alpha4', 'Nsgn'), ('5.05e-03', 'bip', 'rho5', 'Nsgn'), ('5.05e-03', 'bip', 'rho6', 'Nsgn'), ('5.05e-03', 'bip', 'rho7', 'Nsgn'), ('5.05e-03', 'bip', 'rho8', 'Nsgn')]
+-- null: 300 random lines u; best-of-16 miss quantiles 1%, 10%, 50%: 5.050e-03, 5.050e-03, 1.602e-01
+   P(best of a random line's 16 <= 0.01) = 0.453; for the 38 lines tried at least one: 1.000; real lines with best <= 0.01: 17 of 38
+   P(best of a random line's 16 <= 0.005) = 0.003; for the 38 lines tried at least one: 0.119; real lines with best <= 0.005: 1 of 38
+   P(best of a random line's 16 <= 0.001) = 0.000; for the 38 lines tried at least one: 0.000; real lines with best <= 0.001: 0 of 38
+   link candidate bit on N8, pure: |X| at 11,20,28 = [60.0, 12468.75, 208656.0]; misses 5.050e-03, 6.612e-05
+   link candidate bit on N8, mixed: |X| at 11,20,28 = [60.0, 12468.75, 208656.0]; misses 2.462e-01, 3.267e-01
+   link candidate bit on cyc, pure: |X| at 11,20,28 = [128.0, 458112.0, 95744256.0]; misses 1.631e+01, 2.141e+02
+   link candidate bit on cyc, mixed: |X| at 11,20,28 = [128.0, 458112.0, 95744256.0]; misses 2.669e+01, 9.639e-01
+-- scan of the day's own V_k (k = 8..120) as a reference: 234136 triples; best five (miss, a, b, c): [(0.00505, 11, 20, 28), (0.01299, 33, 64, 91), (0.01777, 26, 50, 71), (0.02061, 21, 40, 57), (0.02278, 16, 31, 44)]
+   T1_theta V16: fewer than 3 nonzero values
+   T1_theta V8: 234136 triples; best five (miss, a, b, c): [(0.006, 26, 50, 71), (0.0139, 27, 52, 74), (0.0165, 33, 64, 91), (0.0217, 32, 62, 88), (0.0245, 31, 60, 86)]
+   T1_theta VL: fewer than 3 nonzero values
+   P8_theta V16: 187460 triples; best five (miss, a, b, c): [(1.115, 118, 119, 120), (1.1183, 117, 118, 119), (1.1237, 116, 117, 118), (1.1287, 115, 116, 117), (1.1401, 114, 115, 116)]
+   P8_theta V8: 234136 triples; best five (miss, a, b, c): [(0.6973, 118, 119, 120), (0.7727, 96, 97, 98), (0.7804, 113, 114, 115), (0.786, 109, 110, 111), (0.7975, 115, 116, 117)]
+   P8_theta VL: 227920 triples; best five (miss, a, b, c): [(0.7393, 117, 118, 119), (0.7463, 87, 88, 89), (0.7518, 114, 115, 116), (0.7615, 107, 108, 109), (0.7629, 94, 95, 96)]
+   T1_n1 V16: fewer than 3 nonzero values
+   T1_n1 V8: fewer than 3 nonzero values
+   T1_n1 VL: fewer than 3 nonzero values
+   P8_n1 V16: 187460 triples; best five (miss, a, b, c): [(1.115, 118, 119, 120), (1.1183, 117, 118, 119), (1.1237, 116, 117, 118), (1.1287, 115, 116, 117), (1.1401, 114, 115, 116)]
+   P8_n1 V8: 227920 triples; best five (miss, a, b, c): [(0.7023, 113, 114, 115), (0.7657, 117, 118, 119), (0.7829, 116, 117, 118), (0.7838, 107, 108, 109), (0.7887, 108, 109, 110)]
+   P8_n1 VL: 234136 triples; best five (miss, a, b, c): [(0.7358, 114, 115, 116), (0.7554, 117, 118, 119), (0.7626, 108, 109, 110), (0.7638, 109, 110, 111), (0.7646, 72, 73, 74)]
+   Cox16_theta V16: 187460 triples; best five (miss, a, b, c): [(0.0504, 65, 72, 76), (0.0588, 64, 71, 75), (0.0624, 27, 32, 35), (0.0826, 66, 73, 77), (0.0829, 99, 107, 111)]
+   Cox16_theta V8: 234136 triples; best five (miss, a, b, c): [(0.0174, 12, 18, 21), (0.019, 10, 16, 19), (0.0365, 30, 37, 41), (0.043, 51, 59, 63), (0.082, 59, 67, 72)]
+   Cox16_theta VL: 227920 triples; best five (miss, a, b, c): [(0.0504, 32, 39, 43), (0.0564, 14, 17, 20), (0.0622, 33, 40, 44), (0.0637, 20, 26, 29), (0.0848, 24, 30, 34)]
+   Cox16_n1 V16: 187460 triples; best five (miss, a, b, c): [(0.0504, 65, 72, 76), (0.0588, 64, 71, 75), (0.0624, 27, 32, 35), (0.0826, 66, 73, 77), (0.0829, 99, 107, 111)]
+   Cox16_n1 V8: 227920 triples; best five (miss, a, b, c): [(0.0458, 34, 41, 45), (0.0675, 33, 40, 44), (0.1, 32, 39, 43), (0.1172, 36, 43, 47), (0.1172, 29, 36, 40)]
+   Cox16_n1 VL: 234136 triples; best five (miss, a, b, c): [(0.0543, 30, 37, 41), (0.1125, 29, 36, 40), (0.1236, 38, 46, 50), (0.1291, 18, 24, 27), (0.1412, 13, 18, 21)]
+   total triples scanned in the real E16 sequences: 2832200 over 13 sequences
+   best miss per orbit (best of the three counts): {'T1_theta': 0.006, 'P8_theta': 0.6973, 'P8_n1': 0.7023, 'Cox16_theta': 0.0174, 'Cox16_n1': 0.0458}
+-- null A: 100 random Coxeter elements of E16 (one random ordering of the 16 reflections): orbit of (theta,0), best-of-three miss quantiles 1%, 10%, 50%, 90%: 0.0174, 0.0174, 0.0174, 0.0192; orbits with no triple (rank-deficient): 0
+-- null B: 100 products of three random orderings (length 48): orbit of (theta,0), best-of-three miss quantiles 1%, 10%, 50%, 90%: 0.0028, 0.0084, 0.0495, 9.0000; orbits with no triple (rank-deficient): 39
+-- null: 200 random isometries of E16 (40 reflections) acting on (theta, 0); best-of-three miss quantiles 1%, 10%, 50%, 90%: 0.0039, 0.0149, 0.0192, 9.0000
+   real T1_theta: best miss 0.0060; fraction of null orbits at least as good: 0.030
+   real P8_theta: best miss 0.6973; fraction of null orbits at least as good: 0.805
+   real P8_n1: best miss 0.7023; fraction of null orbits at least as good: 0.805
+   real Cox16_theta: best miss 0.0174; fraction of null orbits at least as good: 0.390
+   real Cox16_n1: best miss 0.0458; fraction of null orbits at least as good: 0.745

@@ -1,0 +1,37 @@
+A. continuous chi: unit spinor v=(z1,z2), table X=v v*, direction n = v* sigma v
+  v is an eigenvector of n.sigma: exp(-i beta/2 n.sigma) v = exp(-i beta/2) v : max err 5.978733960281817e-16
+  table X unchanged by any turn about n: max err 1.1109326170391581e-15 ; X = 1/2 + n.sigma/2 : max err 3.330778127991895e-16
+  quarter turns beta = pi/2 (phase e^{-i pi/4}) four times: spinor returns -1 at beta=2pi, +1 only at 4pi; exp(-i 4pi n.sigma/2)=1: max err 2.449293509575196e-16
+  reading I  m_k = Re<r, v_k>, v_k = exp(-i k pi n.sigma/2) v (k = 0..3, beta = k pi): (x', y', -x', -y') with c=<r,v>=x'+i y': T = 0, e2 = -(x'^2+y'^2): checked on 2000 random chi
+  reading II m_k = A + Re(...) with A = |<r,v>|^2 = Tr(R X) (phase-blind part): T = 4A, e2 = 6A^2 - |c|^2: checked
+  rest iff c = 0 (then all four numbers equal A = 0: nothing); light-like iff |c|^2 = 6A^2 = 6|c|^4 i.e. |c|^2 = 1/6 (reading II); reading I: e2 = -|c|^2 <= 0 never time-like, at best light-like only for c = 0
+  the other 'four': quarter turns of the chi, beta = k pi/2, k=0..3, phase e^{-i k pi/4}: amplitudes Re<r,v e^{-i k pi/4}> = Re(c e^{-ik pi/4}): 4 of them give 1,e^{-i pi/4},-i,e^{-3 i pi/4}: they do not close (4th step gives -1); closing needs 8 (two full turns of the chi)
+  what the frame recovers: |c| (= sqrt A) and arg c: TWO real numbers of the chi's three (latitude against r, phase against r); the azimuth of n about r is lost; so not three of four, but two of three: time (phase-blind, = |c|^2) is not independent of |c|
+
+B. E8
+W order 30 ; b = [3, 6, 8, 15, 10, 6, 3, 1]  <b,b> = 30 ; f(theta) = 1
+(i) rings of W on the 240 roots: length -> number of rings: {2: 1, 3: 2, 5: 6, 6: 2, 10: 4, 15: 6, 30: 2} ; no ring of length 4
+sanity: a root reflection through the same conversion is integral: True
+(ii) partner W chi:  {('not an automorphism', 'R chi not a root'): 136, ('not an automorphism', 'R chi a root'): 102, 'parallel': 2}
+(ii) partner theta:  {'parallel': 2, ('not an automorphism', 'R chi not a root'): 112, ('not an automorphism', 'R chi a root'): 126}
+(ii) partner b:  {('not an automorphism', 'R chi not a root'): 240}
+    <chi, W chi> values: {-2: 2, -1: 126, 0: 102, 1: 10}
+(iii) simple roots orthogonal to theta (E7): [1, 2, 3, 4, 5, 6, 7]
+  Coxeter element of E7 (nodes 1..7): order 18 ; its centraliser in W(E7) is <c7> x <-1>: no element of order 4 (orders divide 18 or 2)
+  order-4 elements of W(E7) sampled (4000 random words): classes by (trace, mult of eigenvalue i, cycle type on 240): 4
+    trace -2  mult(i) = 1  cycles ((1, 2), (2, 29), (4, 45))
+    trace 0  mult(i) = 2  cycles ((1, 4), (2, 10), (4, 54))
+    trace 2  mult(i) = 1  cycles ((1, 14), (2, 23), (4, 45))
+    trace 4  mult(i) = 2  cycles ((1, 24), (4, 54))
+  regular order-4 class (eigenvalue i of multiplicity 2 = number of degrees 8, 12 divisible by 4, Springer): found 2 class(es); W(E7) regular number 12 also gives it as the cube of the regular element of order 12
+  regular element of order 12 found; its cube has order 4 ; eigenvalue i multiplicity 2 (regular)
+  chi = theta, g = regular order 4 in W(E7): four towers g^k W g^-k fed theta: (1, 1, 1, 1) (all equal: g fixes the reading root theta)
+  all 240 chi, g = h g0 h^-1 (one element of the class in Stab(chi)): four numbers = f(chi) * f(g^-j theta) (law checked, also on 5 further conjugates for 30 chi): True ; towers g^k W g^-k of order 30: True
+  number of different four-tuples among 6 elements of the class in Stab(chi) (30 chi, histogram): {1: 3, 5: 7, 6: 19, 4: 1}
+  distinct four-tuples over 240 chi (one element each): 159 ; rank of the 240 x 4 matrix: 3 (for one fixed g it would be rank 1; g changes with chi)
+  reading (observer's side) over 240: {'rest': 6, 'time': 118, 'space': 88, 'zero': 28}
+  f(g^-j theta), j=0..3 (trivial for g fixing theta) [1, 1, 1, 1]
+  contrast: g regular order 4 fixing theta (a turn about the tower's own direction, chi turned): numbers f(g^k chi): distinct 171 ; rank 3 ; kinds {'rest': 22, 'time': 104, 'space': 112, 'zero': 2}
+  fixed vectors of the four towers g^k W g^-k: g^k b; Gram matrix of b, g b, g^2 b, g^3 b (chi=theta: g b = b so all equal; general chi g from Stab(chi)):
+[[30, 20, 10, 20], [20, 30, 20, 10], [10, 20, 30, 20], [20, 10, 20, 30]]  sum of squared lengths 120
+done

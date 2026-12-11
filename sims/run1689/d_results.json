@@ -1,0 +1,53 @@
+{
+ "s_alpha on n1+e (matter roots, link 1): (copy, link content after, E8 part unchanged)": {
+  "(0, (1, 0, 0, 0), True)": 16,
+  "(1, (1, 0, 0, 0), True)": 16,
+  "(2, (2, 0, 0, 0), False)": 16,
+  "(3, (0, 0, 0, 0), False)": 16
+ },
+ "E8-part change under s_alpha on n1+e, by copy": {
+  "(0, '(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0))')": 16,
+  "(1, '(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0))')": 16,
+  "(2, '(np.int64(-2), np.int64(-3), np.int64(-4), np.int64(-6), np.int64(-5), np.int64(-4), np.int64(-3), np.int64(-2))')": 16,
+  "(3, '(np.int64(2), np.int64(3), np.int64(4), np.int64(6), np.int64(5), np.int64(4), np.int64(3), np.int64(2))')": 16
+ },
+ "s_alpha on pure E8 roots of M+: (copy, link content after, E8 change)": {
+  "(0, (0, 0, 0, 0), '(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0))')": 16,
+  "(1, (0, 0, 0, 0), '(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0))')": 16,
+  "(2, (1, 0, 0, 0), '(np.int64(-2), np.int64(-3), np.int64(-4), np.int64(-6), np.int64(-5), np.int64(-4), np.int64(-3), np.int64(-2))')": 16,
+  "(3, (-1, 0, 0, 0), '(np.int64(2), np.int64(3), np.int64(4), np.int64(6), np.int64(5), np.int64(4), np.int64(3), np.int64(2))')": 16
+ },
+ "copy-3 roots: D5 weight (member, charges) of the image equals the original": true,
+ "theta orthogonal to the five D5 simple roots": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "M on {c1,c2,c3} and its affine image on {c1,c2,(n1,c4)}: commutator norm": 1.1426750243807293,
+ "[M, S M S] for M embedded; S M S == M ? (dev)": 1.0,
+ "M+SMS (two frames added) eigenvalues": [
+  0.06018,
+  0.92145,
+  1.0,
+  4.01837
+ ],
+ "M compressed to the S-even sector (c1,c2,(c3+c4)/sqrt2): eigenvalues vs lambda_n": [
+  [
+   0.03009,
+   0.46073,
+   2.00919
+  ],
+  [
+   0.04035,
+   0.58021,
+   2.37944
+  ]
+ ],
+ "quotient with the T-phase of the displaced state: spectrum of Dg M Dg^dag vs M (max dev)": 2.220446049250313e-16,
+ "loop product M10 M21 M02 (1->2->3->1) before and after the rephasing (gauge invariant)": [
+  0.6666666666666666,
+  0.6666666666666666
+ ]
+}

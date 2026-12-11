@@ -1,0 +1,9 @@
+# run 1895: the inversion of the limit sphere, the circle (tau, u), the unwrapping
+
+new: (relative to CRY-739, CRY-791, CRY-1233, batch 18 B1/B2/B5, BOT-245) exact residues of the inversion rho -> M^2/(4 rho) on the two rules (all zero, sympy); the exact far-time t(phi) = 8M phi + 2M ln(1-e^{-4phi}) - 2M/(1-e^{-4phi}) and its period under phi -> phi + i pi; theta-sheets; the closed relation angle(8 pi M ticks) = 2 pi s(rho_1)/a; the wrap table.
+reproduced: WAL-028 (old map, top-down: inside is the mirror, shares add to one, clock changes sign); BOT-245 (tau, u on the unit circle, quarter turn); B5 (B = 4M closes the angle); B2 (flat count, psi^4 = 16 at the limit); CRY-1233 c = sqrt3/4, a = 1.316.
+Searched: registry find inversion / "mirror of the horizon" / "quarter of the circle" / unwrap / "inside out": only WAL-028, BOT-245, BOT-268, WAL-122 are relevant (old map: consulted, not carried). No record states u -> 1/u, N -> -N as phi -> phi + i pi/2, nor that t(phi)'s correction terms are periodic.
+Known, from memory: the isotropic Schwarzschild form is invariant under rho -> M^2/(4 rho) (the Einstein-Rosen bridge isometry); regularity at the horizon requires period 2 pi/kappa = 8 pi M in Euclidean time.
+Put-ins: the two rules; harmonic u = M/(2 rho); for part 3 the BCC lattice constants of B2.
+Predictions (coordinator): P1 held (with reading (ii)); P2 failed in form (below); P3 held; P4 held as an equivalence. Mine: P5 the inversion is s -> -s near the limit (held: delta' = -u delta); P6 the sin theta-circle's second half is not the inverted side (held).
+Results: see out.txt. Slips: sympy would not simplify N(theta) - tan^2 and N - e^{-2phi} to 0; checked numerically (diff ~1e-17). Limits: the lattice parts rest on B2's numbers, not rerun; (i)/(ii) are tested on the counts, no dynamics.

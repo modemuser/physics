@@ -1,0 +1,185 @@
+{
+  "part1_3d_finite_b_deflection": {
+    "N": 16,
+    "T": 10,
+    "m_e": 0.25,
+    "v_rel": 0.72851,
+    "mu": 0.2,
+    "g": 0.35,
+    "summary_by_b": [
+      {
+        "b": 3,
+        "d_ky_e_minus_e_minus": 0.0019207,
+        "d_ky_e_minus_e_plus": -0.00192646,
+        "d_ky_e_minus_nu": 0.0,
+        "opp_charge_symmetry_sum": -5.76e-06
+      },
+      {
+        "b": 5,
+        "d_ky_e_minus_e_minus": 0.00132622,
+        "d_ky_e_minus_e_plus": -0.00132972,
+        "d_ky_e_minus_nu": 0.0,
+        "opp_charge_symmetry_sum": -3.5e-06
+      },
+      {
+        "b": 7,
+        "d_ky_e_minus_e_minus": 0.00059745,
+        "d_ky_e_minus_e_plus": -0.00059885,
+        "d_ky_e_minus_nu": 0.0,
+        "opp_charge_symmetry_sum": -1.4e-06
+      }
+    ]
+  },
+  "part2_e8_quartic_higgs": {
+    "A": {
+      "num_H_plus": 10,
+      "W_orbit_lengths_in_H_plus": [
+        5,
+        5
+      ],
+      "num_commuting_H_plus_pairs": 15,
+      "uniform_V_YM": 0.29,
+      "uniform_cartan_part": 0.8,
+      "uniform_root_part": 0.36,
+      "global_min_V_YM_unit": 0.25,
+      "orbit_harmonics": [
+        {
+          "orbit_idx": 0,
+          "orbit_len": 5,
+          "mode": 0,
+          "V_YM_unit": 0.3
+        },
+        {
+          "orbit_idx": 0,
+          "orbit_len": 5,
+          "mode": 1,
+          "V_YM_unit": 0.3
+        },
+        {
+          "orbit_idx": 0,
+          "orbit_len": 5,
+          "mode": 2,
+          "V_YM_unit": 0.3
+        },
+        {
+          "orbit_idx": 0,
+          "orbit_len": 5,
+          "mode": 3,
+          "V_YM_unit": 0.3
+        },
+        {
+          "orbit_idx": 0,
+          "orbit_len": 5,
+          "mode": 4,
+          "V_YM_unit": 0.3
+        },
+        {
+          "orbit_idx": 1,
+          "orbit_len": 5,
+          "mode": 0,
+          "V_YM_unit": 0.3
+        },
+        {
+          "orbit_idx": 1,
+          "orbit_len": 5,
+          "mode": 1,
+          "V_YM_unit": 0.3
+        },
+        {
+          "orbit_idx": 1,
+          "orbit_len": 5,
+          "mode": 2,
+          "V_YM_unit": 0.3
+        },
+        {
+          "orbit_idx": 1,
+          "orbit_len": 5,
+          "mode": 3,
+          "V_YM_unit": 0.3
+        },
+        {
+          "orbit_idx": 1,
+          "orbit_len": 5,
+          "mode": 4,
+          "V_YM_unit": 0.3
+        }
+      ],
+      "min_dist_to_2_over_9": 0.02777778,
+      "min_dist_to_1_over_9": 0.13888889
+    },
+    "B": {
+      "num_H_plus": 6,
+      "W_orbit_lengths_in_H_plus": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "num_commuting_H_plus_pairs": 3,
+      "uniform_V_YM": 0.25,
+      "uniform_cartan_part": 1.0,
+      "uniform_root_part": 0.0,
+      "global_min_V_YM_unit": 0.25,
+      "orbit_harmonics": [
+        {
+          "orbit_idx": 2,
+          "orbit_len": 2,
+          "mode": 0,
+          "V_YM_unit": 0.25
+        },
+        {
+          "orbit_idx": 2,
+          "orbit_len": 2,
+          "mode": 1,
+          "V_YM_unit": 0.25
+        }
+      ],
+      "min_dist_to_2_over_9": 0.02777778,
+      "min_dist_to_1_over_9": 0.13888889,
+      "H0_orbit_lengths_in_H_plus": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "F_Z3_orbit_lengths_in_H_plus": [
+        3,
+        3
+      ],
+      "Z3_copy_F_harmonics": [
+        {
+          "cycle_idx": 0,
+          "mode": 0,
+          "V_YM_unit": 0.5
+        },
+        {
+          "cycle_idx": 0,
+          "mode": 1,
+          "V_YM_unit": 0.5
+        },
+        {
+          "cycle_idx": 0,
+          "mode": 2,
+          "V_YM_unit": 0.5
+        },
+        {
+          "cycle_idx": 1,
+          "mode": 0,
+          "V_YM_unit": 0.5
+        },
+        {
+          "cycle_idx": 1,
+          "mode": 1,
+          "V_YM_unit": 0.5
+        },
+        {
+          "cycle_idx": 1,
+          "mode": 2,
+          "V_YM_unit": 0.5
+        }
+      ],
+      "min_dist_to_2_over_9_including_H0_Z3": 0.02777778
+    }
+  }
+}

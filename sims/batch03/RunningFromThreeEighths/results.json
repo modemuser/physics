@@ -1,0 +1,1567 @@
+{
+  "total_candidates_k": 30,
+  "threshold_free_count": 19,
+  "threshold_1scale_count": 11,
+  "pdg_memory": {
+    "note": "from memory, to be checked",
+    "M_Z_GeV": "91.1876",
+    "alpha_em_inv_MZ": "127.95",
+    "alpha_em_inv_MZ_unc": "0.02",
+    "sin2_thetaW_MZ": "0.23122",
+    "sin2_thetaW_MZ_unc": "0.00004",
+    "alpha_s_MZ": "0.118",
+    "alpha_s_MZ_unc": "0.0009"
+  },
+  "e8_census": {
+    "carriers": {
+      "instances": 3,
+      "roots": 8,
+      "wires": 4,
+      "states": 12,
+      "reps": {
+        "(8,1)_{0}": 1,
+        "(1,3)_{0}": 1,
+        "(1,1)_{0}": 1
+      },
+      "dynkin_roots_sum": [
+        "0",
+        "2",
+        "3"
+      ]
+    },
+    "coltrip": {
+      "instances": 12,
+      "roots": 36,
+      "wires": 0,
+      "states": 36,
+      "reps": {
+        "(3,1)_{-1/3}": 6,
+        "(3bar,1)_{1/3}": 6
+      },
+      "dynkin_roots_sum": [
+        "12/5",
+        "0",
+        "6"
+      ]
+    },
+    "leptoquark": {
+      "instances": 2,
+      "roots": 12,
+      "wires": 0,
+      "states": 12,
+      "reps": {
+        "(3,2)_{-5/6}": 1,
+        "(3bar,2)_{5/6}": 1
+      },
+      "dynkin_roots_sum": [
+        "5",
+        "3",
+        "2"
+      ]
+    },
+    "matter": {
+      "instances": 48,
+      "roots": 128,
+      "wires": 0,
+      "states": 128,
+      "reps": {
+        "(3,1)_{-1/3}": 4,
+        "(3bar,1)_{1/3}": 4,
+        "(1,1)_{0}": 8,
+        "(3,2)_{1/6}": 4,
+        "(3bar,2)_{-1/6}": 4,
+        "(1,2)_{1/2}": 4,
+        "(1,2)_{-1/2}": 4,
+        "(3,1)_{2/3}": 4,
+        "(3bar,1)_{-2/3}": 4,
+        "(1,1)_{1}": 4,
+        "(1,1)_{-1}": 4
+      },
+      "dynkin_roots_sum": [
+        "16",
+        "16",
+        "16"
+      ]
+    },
+    "nocharge": {
+      "instances": 16,
+      "roots": 12,
+      "wires": 4,
+      "states": 16,
+      "reps": {
+        "(1,1)_{0}": 16
+      },
+      "dynkin_roots_sum": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "slab5": {
+      "instances": 6,
+      "roots": 20,
+      "wires": 0,
+      "states": 20,
+      "reps": {
+        "(3,2)_{1/6}": 1,
+        "(3bar,2)_{-1/6}": 1,
+        "(3,1)_{2/3}": 1,
+        "(3bar,1)_{-2/3}": 1,
+        "(1,1)_{1}": 1,
+        "(1,1)_{-1}": 1
+      },
+      "dynkin_roots_sum": [
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    "weakpair": {
+      "instances": 12,
+      "roots": 24,
+      "wires": 0,
+      "states": 24,
+      "reps": {
+        "(1,2)_{1/2}": 6,
+        "(1,2)_{-1/2}": 6
+      },
+      "dynkin_roots_sum": [
+        "18/5",
+        "6",
+        "0"
+      ]
+    }
+  },
+  "catalogue": [
+    {
+      "id": "C01_SM",
+      "type": "threshold_free",
+      "description": "(i) SM only: 3 gen (copy1..3) + 1 Higgs doublet + SM gauge",
+      "1loop": {
+        "b": [
+          "41/10",
+          "-19/6",
+          "-7"
+        ],
+        "b_diff": [
+          "109/15",
+          "23/6",
+          "111/10"
+        ],
+        "B": "115/218",
+        "B_float": 0.5275229357798165,
+        "D_5b1_3b2_8b3": "67",
+        "sin2_pred": 0.20755945997092778,
+        "sin2_pred_unc_from_as": 0.0002739642596242173,
+        "sin2_diff_obs": -0.02366054002907222,
+        "sin2_rel_err_pct": -10.232912390395391,
+        "alpha_s_pred": 0.07113817295970053,
+        "alpha_s_rel_err_pct": -39.713412746016495,
+        "t_U": 4.717214773589679,
+        "log10_MU_GeV": 14.832048371660939,
+        "alpha_U_inv": 41.49507968631419,
+        "perturbative_unif": true,
+        "pair_log10_M12": 13.013127248672188,
+        "pair_log10_M13": 14.385511429305593,
+        "pair_log10_M23": 16.987074484767177,
+        "landau_log10_M1": 41.24015836908428,
+        "landau_log10_M2": null,
+        "landau_log10_M3": null
+      },
+      "2loop": {
+        "converged": true,
+        "sin2_pred_2loop": 0.21062662640446297,
+        "sin2_shift_2loop": 0.003067166433535186,
+        "log10_MU_2loop": 14.622024868053755,
+        "alpha_U_inv_2loop": 41.36017242591557,
+        "max_gap": 1.1884618230899442e-10
+      },
+      "bij": [
+        [
+          "199/50",
+          "27/10",
+          "44/5"
+        ],
+        [
+          "9/10",
+          "35/6",
+          "12"
+        ],
+        [
+          "11/10",
+          "9/2",
+          "-26"
+        ]
+      ]
+    },
+    {
+      "id": "C02_SM_copy4",
+      "type": "threshold_free",
+      "description": "(ii) SM + copy4 (4 gen at M_Z) + 1 Higgs",
+      "1loop": {
+        "b": [
+          "163/30",
+          "-11/6",
+          "-17/3"
+        ],
+        "b_diff": [
+          "109/15",
+          "23/6",
+          "111/10"
+        ],
+        "B": "115/218",
+        "B_float": 0.5275229357798165,
+        "D_5b1_3b2_8b3": "67",
+        "sin2_pred": 0.20755945997092778,
+        "sin2_pred_unc_from_as": 0.0002739642596242173,
+        "sin2_diff_obs": -0.02366054002907222,
+        "sin2_rel_err_pct": -10.232912390395391,
+        "alpha_s_pred": 0.07113817295970053,
+        "alpha_s_rel_err_pct": -39.713412746016495,
+        "t_U": 4.717214773589679,
+        "log10_MU_GeV": 14.832048371660939,
+        "alpha_U_inv": 35.20545998819462,
+        "perturbative_unif": true,
+        "pair_log10_M12": 13.013127248672188,
+        "pair_log10_M13": 14.385511429305593,
+        "pair_log10_M23": 16.987074484767177,
+        "landau_log10_M1": 31.60083994366547,
+        "landau_log10_M2": null,
+        "landau_log10_M3": null
+      },
+      "2loop": {
+        "converged": true,
+        "sin2_pred_2loop": 0.21041260950955235,
+        "sin2_shift_2loop": 0.002853149538624571,
+        "log10_MU_2loop": 14.71807155764802,
+        "alpha_U_inv_2loop": 34.89760733424003,
+        "max_gap": 2.7196662855167974e-11
+      },
+      "bij": [
+        [
+          "787/150",
+          "33/10",
+          "176/15"
+        ],
+        [
+          "11/10",
+          "133/6",
+          "16"
+        ],
+        [
+          "22/15",
+          "6",
+          "-2/3"
+        ]
+      ]
+    },
+    {
+      "id": "C03_SM_48_nat",
+      "type": "threshold_free",
+      "description": "(iii-a) SM + 48-rest [LQ=gauge@M_U, slab5=Weyl, (10,6)=6H+6T scalars] at M_Z",
+      "1loop": {
+        "b": [
+          "7",
+          "-1/3",
+          "-4"
+        ],
+        "b_diff": [
+          "22/3",
+          "11/3",
+          "11"
+        ],
+        "B": "1/2",
+        "B_float": 0.5,
+        "D_5b1_3b2_8b3": "66",
+        "sin2_pred": 0.20346305532189848,
+        "sin2_pred_unc_from_as": 0.0002806667491563082,
+        "sin2_diff_obs": -0.02775694467810151,
+        "sin2_rel_err_pct": -12.004560452426915,
+        "alpha_s_pred": 0.06726180720826223,
+        "alpha_s_rel_err_pct": -42.99846846757438,
+        "t_U": 4.7886877247046735,
+        "log10_MU_GeV": 15.027080380542126,
+        "alpha_U_inv": 27.629327170005137,
+        "perturbative_unif": true,
+        "pair_log10_M12": 12.9126436899161,
+        "pair_log10_M13": 14.49847120788562,
+        "pair_log10_M23": 17.670126243824654,
+        "landau_log10_M1": 24.96692329874331,
+        "landau_log10_M2": null,
+        "landau_log10_M3": null
+      },
+      "2loop": {
+        "converged": true,
+        "sin2_pred_2loop": 0.205063724529262,
+        "sin2_shift_2loop": 0.0016006692073635257,
+        "log10_MU_2loop": 15.06913441890253,
+        "alpha_U_inv_2loop": 26.737552983490968,
+        "max_gap": 7.51345304921178e-12
+      },
+      "bij": [
+        [
+          "15/2",
+          "15/2",
+          "20"
+        ],
+        [
+          "5/2",
+          "247/6",
+          "20"
+        ],
+        [
+          "5/2",
+          "15/2",
+          "34"
+        ]
+      ]
+    },
+    {
+      "id": "C04_SM_48_Weyl_noLQ",
+      "type": "threshold_free",
+      "description": "(iii-b) SM + 48-rest [LQ=gauge@M_U, slab5+(10,6)=Weyl, 1 Higgs] at M_Z",
+      "1loop": {
+        "b": [
+          "101/10",
+          "17/6",
+          "-1"
+        ],
+        "b_diff": [
+          "109/15",
+          "23/6",
+          "111/10"
+        ],
+        "B": "115/218",
+        "B_float": 0.5275229357798165,
+        "D_5b1_3b2_8b3": "67",
+        "sin2_pred": 0.20755945997092778,
+        "sin2_pred_unc_from_as": 0.0002739642596242173,
+        "sin2_diff_obs": -0.02366054002907222,
+        "sin2_rel_err_pct": -10.232912390395391,
+        "alpha_s_pred": 0.07113817295970053,
+        "alpha_s_rel_err_pct": -39.713412746016495,
+        "t_U": 4.717214773589679,
+        "log10_MU_GeV": 14.832048371660939,
+        "alpha_U_inv": 13.191791044776119,
+        "perturbative_unif": true,
+        "pair_log10_M12": 13.013127248672188,
+        "pair_log10_M13": 14.385511429305593,
+        "pair_log10_M23": 16.987074484767177,
+        "landau_log10_M1": 17.905372675867458,
+        "landau_log10_M2": 30.452543300909447,
+        "landau_log10_M3": null
+      },
+      "2loop": {
+        "converged": true,
+        "sin2_pred_2loop": 0.20564346808575862,
+        "sin2_shift_2loop": -0.0019159918851691543,
+        "log10_MU_2loop": 15.593285064068631,
+        "alpha_U_inv_2loop": 9.312555592115194,
+        "max_gap": 2.9473007272554635e-11
+      },
+      "bij": [
+        [
+          "192/25",
+          "42/5",
+          "20"
+        ],
+        [
+          "14/5",
+          "238/3",
+          "20"
+        ],
+        [
+          "5/2",
+          "15/2",
+          "88"
+        ]
+      ]
+    },
+    {
+      "id": "C05_SM_48_Weyl_withLQ",
+      "type": "threshold_free",
+      "description": "(iii-b+) SM + all 48-rest [incl. LQ as Weyl, 1 Higgs] at M_Z",
+      "1loop": {
+        "b": [
+          "403/30",
+          "29/6",
+          "1/3"
+        ],
+        "b_diff": [
+          "43/5",
+          "9/2",
+          "131/10"
+        ],
+        "B": "45/86",
+        "B_float": 0.5232558139534884,
+        "D_5b1_3b2_8b3": "79",
+        "sin2_pred": 0.20693722129006256,
+        "sin2_pred_unc_from_as": 0.00027498235929997796,
+        "sin2_diff_obs": -0.02428277870993743,
+        "sin2_rel_err_pct": -10.502023488425495,
+        "alpha_s_pred": 0.07050817955470677,
+        "alpha_s_rel_err_pct": -40.247305462112905,
+        "t_U": 4.000675820639348,
+        "log10_MU_GeV": 12.876790763636892,
+        "alpha_U_inv": 7.141017664306658,
+        "perturbative_unif": true,
+        "pair_log10_M12": 11.29945415360714,
+        "pair_log10_M13": 12.488476979870025,
+        "pair_log10_M23": 14.760831714505763,
+        "landau_log10_M1": 13.948688583965517,
+        "landau_log10_M2": 18.662498811775592,
+        "landau_log10_M3": 71.3350046249183
+      },
+      "2loop": null,
+      "bij": [
+        [
+          "1777/150",
+          "159/10",
+          "100/3"
+        ],
+        [
+          "53/10",
+          "623/6",
+          "28"
+        ],
+        [
+          "25/6",
+          "21/2",
+          "340/3"
+        ]
+      ]
+    },
+    {
+      "id": "C06_SM_48_scalar_noLQ",
+      "type": "threshold_free",
+      "description": "(iii-c) SM + 48-rest [LQ=gauge@M_U, slab5+(10,6)=complex scalars] at M_Z",
+      "1loop": {
+        "b": [
+          "11/2",
+          "-11/6",
+          "-11/2"
+        ],
+        "b_diff": [
+          "22/3",
+          "11/3",
+          "11"
+        ],
+        "B": "1/2",
+        "B_float": 0.5,
+        "D_5b1_3b2_8b3": "66",
+        "sin2_pred": 0.20346305532189848,
+        "sin2_pred_unc_from_as": 0.0002806667491563082,
+        "sin2_diff_obs": -0.02775694467810151,
+        "sin2_rel_err_pct": -12.004560452426915,
+        "alpha_s_pred": 0.06726180720826223,
+        "alpha_s_rel_err_pct": -42.99846846757438,
+        "t_U": 4.7886877247046735,
+        "log10_MU_GeV": 15.027080380542126,
+        "alpha_U_inv": 34.81235875706215,
+        "perturbative_unif": true,
+        "pair_log10_M12": 12.9126436899161,
+        "pair_log10_M13": 14.49847120788562,
+        "pair_log10_M23": 17.670126243824654,
+        "landau_log10_M1": 31.24155625689986,
+        "landau_log10_M2": null,
+        "landau_log10_M3": null
+      },
+      "2loop": null,
+      "bij": [
+        [
+          "15/2",
+          "15/2",
+          "20"
+        ],
+        [
+          "5/2",
+          "139/6",
+          "20"
+        ],
+        [
+          "5/2",
+          "15/2",
+          "7"
+        ]
+      ]
+    },
+    {
+      "id": "C07_SM_48_scalar_withLQ",
+      "type": "threshold_free",
+      "description": "(iii-c+) SM + all 48-rest [incl. LQ as complex scalar] at M_Z",
+      "1loop": {
+        "b": [
+          "19/3",
+          "-4/3",
+          "-31/6"
+        ],
+        "b_diff": [
+          "23/3",
+          "23/6",
+          "23/2"
+        ],
+        "B": "1/2",
+        "B_float": 0.5,
+        "D_5b1_3b2_8b3": "69",
+        "sin2_pred": 0.20346305532189848,
+        "sin2_pred_unc_from_as": 0.0002806667491563082,
+        "sin2_diff_obs": -0.02775694467810151,
+        "sin2_rel_err_pct": -12.004560452426915,
+        "alpha_s_pred": 0.06726180720826223,
+        "alpha_s_rel_err_pct": -42.99846846757438,
+        "t_U": 4.58048391058708,
+        "log10_MU_GeV": 14.458943659018669,
+        "alpha_U_inv": 32.14040980921968,
+        "perturbative_unif": true,
+        "pair_log10_M12": 12.436438998419863,
+        "pair_log10_M13": 13.953317493868967,
+        "pair_log10_M23": 16.987074484767177,
+        "landau_log10_M1": 27.388711458031803,
+        "landau_log10_M2": null,
+        "landau_log10_M3": null
+      },
+      "2loop": null,
+      "bij": [
+        [
+          "35/3",
+          "15",
+          "100/3"
+        ],
+        [
+          "5",
+          "89/3",
+          "28"
+        ],
+        [
+          "25/6",
+          "21/2",
+          "43/3"
+        ]
+      ]
+    },
+    {
+      "id": "C08_SM_48_LQvec",
+      "type": "threshold_free",
+      "description": "(iii-d) SM + 48-rest [LQ=massive gauge vectors at M_Z, slab5=Weyl, (10,6)=scalar]",
+      "1loop": {
+        "b": [
+          "-34/3",
+          "-34/3",
+          "-34/3"
+        ],
+        "b_diff": [
+          "0",
+          "0",
+          "0"
+        ],
+        "B": null,
+        "B_float": null,
+        "D_5b1_3b2_8b3": "0"
+      },
+      "2loop": null,
+      "bij": null
+    },
+    {
+      "id": "C09_SM_8copies",
+      "type": "threshold_free",
+      "description": "(iv) 8 copies (4 matter + 4 mirrors Weyl) at M_Z + 1 Higgs",
+      "1loop": {
+        "b": [
+          "323/30",
+          "7/2",
+          "-1/3"
+        ],
+        "b_diff": [
+          "109/15",
+          "23/6",
+          "111/10"
+        ],
+        "B": "115/218",
+        "B_float": 0.5275229357798165,
+        "D_5b1_3b2_8b3": "67",
+        "sin2_pred": 0.20755945997092778,
+        "sin2_pred_unc_from_as": 0.0002739642596242173,
+        "sin2_diff_obs": -0.02366054002907222,
+        "sin2_rel_err_pct": -10.232912390395391,
+        "alpha_s_pred": 0.07113817295970053,
+        "alpha_s_rel_err_pct": -39.713412746016495,
+        "t_U": 4.717214773589679,
+        "log10_MU_GeV": 14.832048371660939,
+        "alpha_U_inv": 10.046981195716334,
+        "perturbative_unif": true,
+        "pair_log10_M12": 13.013127248672188,
+        "pair_log10_M13": 14.385511429305593,
+        "pair_log10_M23": 16.987074484767177,
+        "landau_log10_M1": 16.918039122284497,
+        "landau_log10_M2": 25.02537996464148,
+        "landau_log10_M3": null
+      },
+      "2loop": {
+        "converged": true,
+        "sin2_pred_2loop": 0.2059766654132575,
+        "sin2_shift_2loop": -0.0015827945576703105,
+        "log10_MU_2loop": 16.360630871085224,
+        "alpha_U_inv_2loop": 1.8272581877156213,
+        "max_gap": 7.807794075565192e-08
+      },
+      "bij": [
+        [
+          "1547/150",
+          "57/10",
+          "352/15"
+        ],
+        [
+          "19/10",
+          "175/2",
+          "32"
+        ],
+        [
+          "44/15",
+          "12",
+          "302/3"
+        ]
+      ]
+    },
+    {
+      "id": "C10_allE8_nat",
+      "type": "threshold_free",
+      "description": "(iv+) All E8 at M_Z [8 copies=Weyl, slab5=Weyl, (10,6)=scalar, LQ=gauge@M_U]",
+      "1loop": {
+        "b": [
+          "41/3",
+          "19/3",
+          "8/3"
+        ],
+        "b_diff": [
+          "22/3",
+          "11/3",
+          "11"
+        ],
+        "B": "1/2",
+        "B_float": 0.5,
+        "D_5b1_3b2_8b3": "66",
+        "sin2_pred": 0.20346305532189848,
+        "sin2_pred_unc_from_as": 0.0002806667491563082,
+        "sin2_diff_obs": -0.02775694467810151,
+        "sin2_rel_err_pct": -12.004560452426915,
+        "alpha_s_pred": 0.06726180720826223,
+        "alpha_s_rel_err_pct": -42.99846846757438,
+        "t_U": 4.7886877247046735,
+        "log10_MU_GeV": 15.027080380542126,
+        "alpha_U_inv": -4.295257661359356,
+        "perturbative_unif": false,
+        "pair_log10_M12": 12.9126436899161,
+        "pair_log10_M13": 14.49847120788562,
+        "pair_log10_M23": 17.670126243824654,
+        "landau_log10_M1": 13.744002560577126,
+        "landau_log10_M2": 14.706628621342523,
+        "landau_log10_M3": 10.631819390429591
+      },
+      "2loop": null,
+      "bij": [
+        [
+          "83/6",
+          "21/2",
+          "104/3"
+        ],
+        [
+          "7/2",
+          "737/6",
+          "40"
+        ],
+        [
+          "13/3",
+          "15",
+          "482/3"
+        ]
+      ]
+    },
+    {
+      "id": "C11_allE8_Weyl",
+      "type": "threshold_free",
+      "description": "(iv++) All E8 at M_Z [8 copies+48-rest incl. LQ=Weyl, 1 Higgs]",
+      "1loop": {
+        "b": [
+          "201/10",
+          "23/2",
+          "7"
+        ],
+        "b_diff": [
+          "43/5",
+          "9/2",
+          "131/10"
+        ],
+        "B": "45/86",
+        "B_float": 0.5232558139534884,
+        "D_5b1_3b2_8b3": "79",
+        "sin2_pred": 0.20693722129006256,
+        "sin2_pred_unc_from_as": 0.00027498235929997796,
+        "sin2_diff_obs": -0.02428277870993743,
+        "sin2_rel_err_pct": -10.502023488425495,
+        "alpha_s_pred": 0.07050817955470677,
+        "alpha_s_rel_err_pct": -40.247305462112905,
+        "t_U": 4.000675820639348,
+        "log10_MU_GeV": 12.876790763636892,
+        "alpha_U_inv": -19.530154473288995,
+        "perturbative_unif": false,
+        "pair_log10_M12": 11.29945415360714,
+        "pair_log10_M13": 12.488476979870025,
+        "pair_log10_M23": 14.760831714505763,
+        "landau_log10_M1": 9.972319496581475,
+        "landau_log10_M2": 8.979853579153588,
+        "landau_log10_M3": 5.263510492141474
+      },
+      "2loop": null,
+      "bij": [
+        [
+          "909/50",
+          "189/10",
+          "48"
+        ],
+        [
+          "63/10",
+          "371/2",
+          "48"
+        ],
+        [
+          "6",
+          "18",
+          "240"
+        ]
+      ]
+    },
+    {
+      "id": "C12_E6_3x27",
+      "type": "threshold_free",
+      "description": "(v) 3 x 27 of E6 x A2 (3 gen + e8Exotic3x10 Weyl + 1 Higgs)",
+      "1loop": {
+        "b": [
+          "61/10",
+          "-7/6",
+          "-5"
+        ],
+        "b_diff": [
+          "109/15",
+          "23/6",
+          "111/10"
+        ],
+        "B": "115/218",
+        "B_float": 0.5275229357798165,
+        "D_5b1_3b2_8b3": "67",
+        "sin2_pred": 0.20755945997092778,
+        "sin2_pred_unc_from_as": 0.0002739642596242173,
+        "sin2_diff_obs": -0.02366054002907222,
+        "sin2_rel_err_pct": -10.232912390395391,
+        "alpha_s_pred": 0.07113817295970053,
+        "alpha_s_rel_err_pct": -39.713412746016495,
+        "t_U": 4.717214773589679,
+        "log10_MU_GeV": 14.832048371660939,
+        "alpha_U_inv": 32.060650139134836,
+        "perturbative_unif": true,
+        "pair_log10_M12": 13.013127248672188,
+        "pair_log10_M13": 14.385511429305593,
+        "pair_log10_M23": 16.987074484767177,
+        "landau_log10_M1": 28.361396866270624,
+        "landau_log10_M2": null,
+        "landau_log10_M3": null
+      },
+      "2loop": {
+        "converged": true,
+        "sin2_pred_2loop": 0.20963695099737642,
+        "sin2_shift_2loop": 0.0020774910264486413,
+        "log10_MU_2loop": 14.783441870725367,
+        "alpha_U_inv_2loop": 31.645638191396383,
+        "max_gap": 2.2299397618000438e-13
+      },
+      "bij": [
+        [
+          "117/25",
+          "27/5",
+          "12"
+        ],
+        [
+          "9/5",
+          "91/3",
+          "12"
+        ],
+        [
+          "3/2",
+          "9/2",
+          "12"
+        ]
+      ]
+    },
+    {
+      "id": "C13_SM_nH0",
+      "type": "threshold_free",
+      "description": "(v) 3 gen + n_H = 0 Higgs",
+      "1loop": {
+        "b": [
+          "4",
+          "-10/3",
+          "-7"
+        ],
+        "b_diff": [
+          "22/3",
+          "11/3",
+          "11"
+        ],
+        "B": "1/2",
+        "B_float": 0.5,
+        "D_5b1_3b2_8b3": "66",
+        "sin2_pred": 0.20346305532189848,
+        "sin2_pred_unc_from_as": 0.0002806667491563082,
+        "sin2_diff_obs": -0.02775694467810151,
+        "sin2_rel_err_pct": -12.004560452426915,
+        "alpha_s_pred": 0.06726180720826223,
+        "alpha_s_rel_err_pct": -42.99846846757438,
+        "t_U": 4.7886877247046735,
+        "log10_MU_GeV": 15.027080380542126,
+        "alpha_U_inv": 41.99539034411916,
+        "perturbative_unif": true,
+        "pair_log10_M12": 12.9126436899161,
+        "pair_log10_M13": 14.49847120788562,
+        "pair_log10_M23": 17.670126243824654,
+        "landau_log10_M1": 42.22216393367382,
+        "landau_log10_M2": null,
+        "landau_log10_M3": null
+      },
+      "2loop": null,
+      "bij": [
+        [
+          "19/5",
+          "9/5",
+          "44/5"
+        ],
+        [
+          "3/5",
+          "11/3",
+          "12"
+        ],
+        [
+          "11/10",
+          "9/2",
+          "-26"
+        ]
+      ]
+    },
+    {
+      "id": "C14_SM_nH2",
+      "type": "threshold_free",
+      "description": "(v) 3 gen + n_H = 2 Higgs doublets (from weakpair)",
+      "1loop": {
+        "b": [
+          "21/5",
+          "-3",
+          "-7"
+        ],
+        "b_diff": [
+          "36/5",
+          "4",
+          "56/5"
+        ],
+        "B": "5/9",
+        "B_float": 0.5555555555555556,
+        "D_5b1_3b2_8b3": "68",
+        "sin2_pred": 0.21153538213027973,
+        "sin2_pred_unc_from_as": 0.00026745890213718786,
+        "sin2_diff_obs": -0.019684617869720266,
+        "sin2_rel_err_pct": -8.51337162430597,
+        "alpha_s_pred": 0.07557424904198932,
+        "alpha_s_rel_err_pct": -35.954026235602264,
+        "t_U": 4.647843968095713,
+        "log10_MU_GeV": 14.64275259833508,
+        "alpha_U_inv": 41.00948404785643,
+        "perturbative_unif": true,
+        "pair_log10_M12": 13.115471614071906,
+        "pair_log10_M13": 14.27456878962878,
+        "pair_log10_M23": 16.360943705631154,
+        "landau_log10_M1": 40.30491497423709,
+        "landau_log10_M2": null,
+        "landau_log10_M3": null
+      },
+      "2loop": null,
+      "bij": [
+        [
+          "104/25",
+          "18/5",
+          "44/5"
+        ],
+        [
+          "6/5",
+          "8",
+          "12"
+        ],
+        [
+          "11/10",
+          "9/2",
+          "-26"
+        ]
+      ]
+    },
+    {
+      "id": "C15_SM_nH6",
+      "type": "threshold_free",
+      "description": "(v) 3 gen + n_H = 6 Higgs doublets (all 24 weakpair roots as scalars)",
+      "1loop": {
+        "b": [
+          "23/5",
+          "-7/3",
+          "-7"
+        ],
+        "b_diff": [
+          "104/15",
+          "14/3",
+          "58/5"
+        ],
+        "B": "35/52",
+        "B_float": 0.6730769230769231,
+        "D_5b1_3b2_8b3": "72",
+        "sin2_pred": 0.22633464794564537,
+        "sin2_pred_unc_from_as": 0.00024324451593546714,
+        "sin2_diff_obs": -0.004885352054354644,
+        "sin2_rel_err_pct": -2.1128587727509056,
+        "alpha_s_pred": 0.10232460003104528,
+        "alpha_s_rel_err_pct": -13.28423726182603,
+        "t_U": 4.3896304143126175,
+        "log10_MU_GeV": 13.938151664288835,
+        "alpha_U_inv": 39.20198917137476,
+        "perturbative_unif": true,
+        "pair_log10_M12": 13.544530684401494,
+        "pair_log10_M13": 13.84992627224512,
+        "pair_log10_M23": 14.303656859898508,
+        "landau_log10_M1": 36.9705689578254,
+        "landau_log10_M2": null,
+        "landau_log10_M3": null
+      },
+      "2loop": {
+        "converged": true,
+        "sin2_pred_2loop": 0.22961270645286513,
+        "sin2_shift_2loop": 0.0032780585072197787,
+        "log10_MU_2loop": 13.726290334112045,
+        "alpha_U_inv_2loop": 39.04968234580734,
+        "max_gap": 8.87980502272971e-11
+      },
+      "bij": [
+        [
+          "122/25",
+          "36/5",
+          "44/5"
+        ],
+        [
+          "12/5",
+          "50/3",
+          "12"
+        ],
+        [
+          "11/10",
+          "9/2",
+          "-26"
+        ]
+      ]
+    },
+    {
+      "id": "C16_SM_kL1",
+      "type": "threshold_free",
+      "description": "(v) 3 gen + 1 Higgs + 1 Weyl doublet pair (from weakpair)",
+      "1loop": {
+        "b": [
+          "9/2",
+          "-5/2",
+          "-7"
+        ],
+        "b_diff": [
+          "7",
+          "9/2",
+          "23/2"
+        ],
+        "B": "9/14",
+        "B_float": 0.6428571428571429,
+        "D_5b1_3b2_8b3": "71",
+        "sin2_pred": 0.22279116176450148,
+        "sin2_pred_unc_from_as": 0.00024904232671616084,
+        "sin2_diff_obs": -0.008428838235498524,
+        "sin2_rel_err_pct": -3.645375934390851,
+        "alpha_s_pred": 0.0937881360146311,
+        "alpha_s_rel_err_pct": -20.518528801160084,
+        "t_U": 4.451456194795894,
+        "log10_MU_GeV": 14.106858930187231,
+        "alpha_U_inv": 39.634769634757696,
+        "perturbative_unif": true,
+        "pair_log10_M12": 13.434201209173885,
+        "pair_log10_M13": 13.953317493868967,
+        "pair_log10_M23": 14.760831714505763,
+        "landau_log10_M1": 37.74858302832146,
+        "landau_log10_M2": null,
+        "landau_log10_M3": null
+      },
+      "2loop": {
+        "converged": true,
+        "sin2_pred_2loop": 0.2260403965118158,
+        "sin2_shift_2loop": 0.0032492347473143247,
+        "log10_MU_2loop": 13.902442487560112,
+        "alpha_U_inv_2loop": 39.504164496996104,
+        "max_gap": 9.419230992744606e-11
+      },
+      "bij": [
+        [
+          "104/25",
+          "18/5",
+          "44/5"
+        ],
+        [
+          "6/5",
+          "14",
+          "12"
+        ],
+        [
+          "11/10",
+          "9/2",
+          "-26"
+        ]
+      ]
+    },
+    {
+      "id": "C17_SM_kL2",
+      "type": "threshold_free",
+      "description": "(v) 3 gen + 1 Higgs + 2 Weyl doublet pairs (from weakpair)",
+      "1loop": {
+        "b": [
+          "49/10",
+          "-11/6",
+          "-7"
+        ],
+        "b_diff": [
+          "101/15",
+          "31/6",
+          "119/10"
+        ],
+        "B": "155/202",
+        "B_float": 0.7673267326732673,
+        "D_5b1_3b2_8b3": "75",
+        "sin2_pred": 0.23639814870009399,
+        "sin2_pred_unc_from_as": 0.00022677873331829705,
+        "sin2_diff_obs": 0.005178148700093978,
+        "sin2_rel_err_pct": 2.239489966306538,
+        "alpha_s_pred": 0.14288548248483937,
+        "alpha_s_rel_err_pct": 21.089391936304555,
+        "t_U": 4.214045197740113,
+        "log10_MU_GeV": 13.459023029137386,
+        "alpha_U_inv": 37.97289265536723,
+        "perturbative_unif": true,
+        "pair_log10_M12": 13.888627562586608,
+        "pair_log10_M13": 13.550178612915477,
+        "pair_log10_M23": 13.109103207537617,
+        "landau_log10_M1": 34.82706080441788,
+        "landau_log10_M2": null,
+        "landau_log10_M3": null
+      },
+      "2loop": {
+        "converged": true,
+        "sin2_pred_2loop": 0.2397890034552836,
+        "sin2_shift_2loop": 0.0033908547551896044,
+        "log10_MU_2loop": 13.26057097608826,
+        "alpha_U_inv_2loop": 37.847935508273565,
+        "max_gap": 7.560601076478736e-11
+      },
+      "bij": [
+        [
+          "217/50",
+          "9/2",
+          "44/5"
+        ],
+        [
+          "3/2",
+          "133/6",
+          "12"
+        ],
+        [
+          "11/10",
+          "9/2",
+          "-26"
+        ]
+      ]
+    },
+    {
+      "id": "C18_SM_kL6",
+      "type": "threshold_free",
+      "description": "(v) 3 gen + 1 Higgs + 6 Weyl doublet pairs (all 24 weakpair roots as Weyl)",
+      "1loop": {
+        "b": [
+          "13/2",
+          "5/6",
+          "-7"
+        ],
+        "b_diff": [
+          "17/3",
+          "47/6",
+          "27/2"
+        ],
+        "B": "47/34",
+        "B_float": 1.3823529411764706,
+        "D_5b1_3b2_8b3": "91",
+        "sin2_pred": 0.2788639101254596,
+        "sin2_pred_unc_from_as": 0.00015729674952716176,
+        "sin2_diff_obs": 0.04764391012545959,
+        "sin2_rel_err_pct": 20.605445084966522,
+        "alpha_s_pred": -0.09005387068100802,
+        "alpha_s_rel_err_pct": -176.31683956017628,
+        "t_U": 3.4731141739616316,
+        "log10_MU_GeV": 11.437205491795012,
+        "alpha_U_inv": 32.78637548891786,
+        "perturbative_unif": true,
+        "pair_log10_M12": 16.134028367684767,
+        "pair_log10_M13": 12.176520203740623,
+        "pair_log10_M23": 9.313641957483155,
+        "landau_log10_M1": 26.736691568992594,
+        "landau_log10_M2": 98.83480133788579,
+        "landau_log10_M3": null
+      },
+      "2loop": null,
+      "bij": [
+        [
+          "253/50",
+          "81/10",
+          "44/5"
+        ],
+        [
+          "27/10",
+          "329/6",
+          "12"
+        ],
+        [
+          "11/10",
+          "9/2",
+          "-26"
+        ]
+      ]
+    },
+    {
+      "id": "C19_copy4_nH6",
+      "type": "threshold_free",
+      "description": "(v) 4 gen (copy1..4) + n_H = 6 Higgs doublets",
+      "1loop": {
+        "b": [
+          "89/15",
+          "-1",
+          "-17/3"
+        ],
+        "b_diff": [
+          "104/15",
+          "14/3",
+          "58/5"
+        ],
+        "B": "35/52",
+        "B_float": 0.6730769230769231,
+        "D_5b1_3b2_8b3": "72",
+        "sin2_pred": 0.22633464794564537,
+        "sin2_pred_unc_from_as": 0.00024324451593546714,
+        "sin2_diff_obs": -0.004885352054354644,
+        "sin2_rel_err_pct": -2.1128587727509056,
+        "alpha_s_pred": 0.10232460003104528,
+        "alpha_s_rel_err_pct": -13.28423726182603,
+        "t_U": 4.3896304143126175,
+        "log10_MU_GeV": 13.938151664288835,
+        "alpha_U_inv": 33.34914861895794,
+        "perturbative_unif": true,
+        "pair_log10_M12": 13.544530684401494,
+        "pair_log10_M13": 13.84992627224512,
+        "pair_log10_M23": 14.303656859898508,
+        "landau_log10_M1": 29.103010941573096,
+        "landau_log10_M2": null,
+        "landau_log10_M3": null
+      },
+      "2loop": null,
+      "bij": [
+        [
+          "461/75",
+          "39/5",
+          "176/15"
+        ],
+        [
+          "13/5",
+          "33",
+          "16"
+        ],
+        [
+          "22/15",
+          "6",
+          "-2/3"
+        ]
+      ]
+    },
+    {
+      "id": "T20_copy4_M4",
+      "type": "threshold_1scale",
+      "description": "(ii-T) SM (M_Z..M_4) + copy4 (M_4..M_U)",
+      "1loop_threshold": {
+        "b_low": [
+          "41/10",
+          "-19/6",
+          "-7"
+        ],
+        "b_high": [
+          "163/30",
+          "-11/6",
+          "-17/3"
+        ],
+        "delta_b": [
+          "4/3",
+          "4/3",
+          "4/3"
+        ],
+        "universal_shift": true,
+        "D_low": "67",
+        "D_delta_b": "0",
+        "sin2_MZ_if_MI_eq_MZ": 0.20755945997092778,
+        "sin2_MZ_if_MI_eq_MU": 0.20755945997092778,
+        "log10_MU_GeV": 14.832048371660939,
+        "alpha_U_inv_if_MI_eq_MU": 41.49507968631419,
+        "alpha_U_inv_if_MI_eq_MZ": 35.20545998819462,
+        "min_log10_MI_GeV_for_perturbativity": 1.9599357855026331,
+        "matches_PDG_with_physical_threshold": false
+      }
+    },
+    {
+      "id": "T21_48nat_MX",
+      "type": "threshold_1scale",
+      "description": "(iii-aT) SM (M_Z..M_X) + 48-rest [LQ=gauge@M_U, slab5=Weyl, (10,6)=6H+6T scalars] (M_X..M_U)",
+      "1loop_threshold": {
+        "b_low": [
+          "41/10",
+          "-19/6",
+          "-7"
+        ],
+        "b_high": [
+          "7",
+          "-1/3",
+          "-4"
+        ],
+        "delta_b": [
+          "29/10",
+          "17/6",
+          "3"
+        ],
+        "universal_shift": false,
+        "D_low": "67",
+        "D_delta_b": "-1",
+        "det_zero_unifies_at_MI": false,
+        "sin2_MZ_if_MI_eq_MZ": 0.20346305532189848,
+        "sin2_MZ_if_MI_eq_MU": 0.20755945997092778,
+        "log10_MU_if_MI_eq_MZ": 15.027080380542126,
+        "log10_MU_if_MI_eq_MU": 14.832048371660939,
+        "req_log10_MI_GeV": 89.18044927382614,
+        "req_log10_MU_GeV": 13.70555744890086,
+        "req_alpha_U_inv": 121.58267369953775,
+        "min_log10_MI_GeV_for_perturbativity": 1.9599357855026331,
+        "matches_PDG_with_physical_threshold": false
+      }
+    },
+    {
+      "id": "T22_48Weyl_noLQ_MX",
+      "type": "threshold_1scale",
+      "description": "(iii-bT) SM (M_Z..M_X) + 48-rest [LQ=gauge@M_U, others=Weyl] (M_X..M_U)",
+      "1loop_threshold": {
+        "b_low": [
+          "41/10",
+          "-19/6",
+          "-7"
+        ],
+        "b_high": [
+          "101/10",
+          "17/6",
+          "-1"
+        ],
+        "delta_b": [
+          "6",
+          "6",
+          "6"
+        ],
+        "universal_shift": true,
+        "D_low": "67",
+        "D_delta_b": "0",
+        "sin2_MZ_if_MI_eq_MZ": 0.20755945997092778,
+        "sin2_MZ_if_MI_eq_MU": 0.20755945997092778,
+        "log10_MU_GeV": 14.832048371660939,
+        "alpha_U_inv_if_MI_eq_MU": 41.49507968631419,
+        "alpha_U_inv_if_MI_eq_MZ": 13.191791044776119,
+        "min_log10_MI_GeV_for_perturbativity": 1.9599357855026331,
+        "matches_PDG_with_physical_threshold": false
+      }
+    },
+    {
+      "id": "T23_48Weyl_withLQ_MX",
+      "type": "threshold_1scale",
+      "description": "(iii-b+T) SM (M_Z..M_X) + all 48-rest [incl. LQ=Weyl] (M_X..M_U)",
+      "1loop_threshold": {
+        "b_low": [
+          "41/10",
+          "-19/6",
+          "-7"
+        ],
+        "b_high": [
+          "403/30",
+          "29/6",
+          "1/3"
+        ],
+        "delta_b": [
+          "28/3",
+          "8",
+          "22/3"
+        ],
+        "universal_shift": false,
+        "D_low": "67",
+        "D_delta_b": "12",
+        "det_zero_unifies_at_MI": false,
+        "sin2_MZ_if_MI_eq_MZ": 0.20693722129006256,
+        "sin2_MZ_if_MI_eq_MU": 0.20755945997092778,
+        "log10_MU_if_MI_eq_MZ": 12.876790763636892,
+        "log10_MU_if_MI_eq_MU": 14.832048371660939,
+        "req_log10_MI_GeV": 504.2923543109152,
+        "req_log10_MU_GeV": 89.18044927382614,
+        "req_alpha_U_inv": 1347.803550420904,
+        "min_log10_MI_GeV_for_perturbativity": 1.9599357855026331,
+        "matches_PDG_with_physical_threshold": false
+      }
+    },
+    {
+      "id": "T24_48LQvec_MX",
+      "type": "threshold_1scale",
+      "description": "(iii-dT) SM (M_Z..M_X) + 48-rest [LQ=gauge vec, slab5=Weyl, (10,6)=scalar] (M_X..M_U)",
+      "1loop_threshold": {
+        "b_low": [
+          "41/10",
+          "-19/6",
+          "-7"
+        ],
+        "b_high": [
+          "-34/3",
+          "-34/3",
+          "-34/3"
+        ],
+        "delta_b": [
+          "-463/30",
+          "-49/6",
+          "-13/3"
+        ],
+        "universal_shift": false,
+        "D_low": "67",
+        "D_delta_b": "-67",
+        "det_zero_unifies_at_MI": true,
+        "sin2_MZ_if_MI_eq_MZ": null,
+        "sin2_MZ_if_MI_eq_MU": 0.20755945997092778,
+        "log10_MU_if_MI_eq_MZ": null,
+        "log10_MU_if_MI_eq_MU": 14.832048371660939,
+        "req_log10_MI_GeV": null,
+        "req_log10_MU_GeV": null,
+        "req_alpha_U_inv": null,
+        "min_log10_MI_GeV_for_perturbativity": null,
+        "matches_PDG_with_physical_threshold": false
+      }
+    },
+    {
+      "id": "T25_4mirrors_Mmir",
+      "type": "threshold_1scale",
+      "description": "(iv-T) SM + copy4 (M_Z..M_mir) + 4 mirrors (M_mir..M_U)",
+      "1loop_threshold": {
+        "b_low": [
+          "163/30",
+          "-11/6",
+          "-17/3"
+        ],
+        "b_high": [
+          "323/30",
+          "7/2",
+          "-1/3"
+        ],
+        "delta_b": [
+          "16/3",
+          "16/3",
+          "16/3"
+        ],
+        "universal_shift": true,
+        "D_low": "67",
+        "D_delta_b": "0",
+        "sin2_MZ_if_MI_eq_MZ": 0.20755945997092778,
+        "sin2_MZ_if_MI_eq_MU": 0.20755945997092778,
+        "log10_MU_GeV": 14.832048371660939,
+        "alpha_U_inv_if_MI_eq_MU": 35.20545998819462,
+        "alpha_U_inv_if_MI_eq_MZ": 10.046981195716333,
+        "min_log10_MI_GeV_for_perturbativity": 1.9599357855026331,
+        "matches_PDG_with_physical_threshold": false
+      }
+    },
+    {
+      "id": "T26_allE8nat_MX",
+      "type": "threshold_1scale",
+      "description": "(iv+T) SM (M_Z..M_X) + copy4 + 4 mirrors + 48-rest [LQ=gauge@M_U] (M_X..M_U)",
+      "1loop_threshold": {
+        "b_low": [
+          "41/10",
+          "-19/6",
+          "-7"
+        ],
+        "b_high": [
+          "41/3",
+          "19/3",
+          "8/3"
+        ],
+        "delta_b": [
+          "287/30",
+          "19/2",
+          "29/3"
+        ],
+        "universal_shift": false,
+        "D_low": "67",
+        "D_delta_b": "-1",
+        "det_zero_unifies_at_MI": false,
+        "sin2_MZ_if_MI_eq_MZ": 0.20346305532189848,
+        "sin2_MZ_if_MI_eq_MU": 0.20755945997092778,
+        "log10_MU_if_MI_eq_MZ": 15.027080380542126,
+        "log10_MU_if_MI_eq_MU": 14.832048371660939,
+        "req_log10_MI_GeV": 89.18044927382614,
+        "req_log10_MU_GeV": 13.70555744890086,
+        "req_alpha_U_inv": 305.9767904997432,
+        "min_log10_MI_GeV_for_perturbativity": 3.167374808800978,
+        "matches_PDG_with_physical_threshold": false
+      }
+    },
+    {
+      "id": "T27_5Higgs_MH",
+      "type": "threshold_1scale",
+      "description": "(v-T) SM (M_Z..M_H) + 5 extra Higgs doublets (M_H..M_U, coltrip@M_U)",
+      "1loop_threshold": {
+        "b_low": [
+          "41/10",
+          "-19/6",
+          "-7"
+        ],
+        "b_high": [
+          "23/5",
+          "-7/3",
+          "-7"
+        ],
+        "delta_b": [
+          "1/2",
+          "5/6",
+          "0"
+        ],
+        "universal_shift": false,
+        "D_low": "67",
+        "D_delta_b": "5",
+        "det_zero_unifies_at_MI": false,
+        "sin2_MZ_if_MI_eq_MZ": 0.22633464794564537,
+        "sin2_MZ_if_MI_eq_MU": 0.20755945997092778,
+        "log10_MU_if_MI_eq_MZ": 13.938151664288835,
+        "log10_MU_if_MI_eq_MU": 14.832048371660939,
+        "req_log10_MI_GeV": -1.3894209160841953,
+        "req_log10_MU_GeV": 13.70555744890086,
+        "req_alpha_U_inv": 38.6053211394453,
+        "min_log10_MI_GeV_for_perturbativity": 1.9599357855026331,
+        "matches_PDG_with_physical_threshold": false
+      }
+    },
+    {
+      "id": "T28_2WeylDoub_ML",
+      "type": "threshold_1scale",
+      "description": "(v-T) SM (M_Z..M_L) + 2 Weyl doublet pairs from weakpair (M_L..M_U)",
+      "1loop_threshold": {
+        "b_low": [
+          "41/10",
+          "-19/6",
+          "-7"
+        ],
+        "b_high": [
+          "49/10",
+          "-11/6",
+          "-7"
+        ],
+        "delta_b": [
+          "4/5",
+          "4/3",
+          "0"
+        ],
+        "universal_shift": false,
+        "D_low": "67",
+        "D_delta_b": "8",
+        "det_zero_unifies_at_MI": false,
+        "sin2_MZ_if_MI_eq_MZ": 0.23639814870009399,
+        "sin2_MZ_if_MI_eq_MU": 0.20755945997092778,
+        "log10_MU_if_MI_eq_MZ": 13.459023029137386,
+        "log10_MU_if_MI_eq_MU": 14.832048371660939,
+        "req_log10_MI_GeV": 4.2711959707852,
+        "req_log10_MU_GeV": 13.70555744890086,
+        "req_alpha_U_inv": 38.6053211394453,
+        "min_log10_MI_GeV_for_perturbativity": 1.9599357855026331,
+        "matches_PDG_with_physical_threshold": true
+      }
+    },
+    {
+      "id": "T29_6H_6T_MT",
+      "type": "threshold_1scale",
+      "description": "(v-T) SM+6H (M_Z..M_T) + 6 colour triplets (M_T..M_U)",
+      "1loop_threshold": {
+        "b_low": [
+          "23/5",
+          "-7/3",
+          "-7"
+        ],
+        "b_high": [
+          "5",
+          "-7/3",
+          "-6"
+        ],
+        "delta_b": [
+          "2/5",
+          "0",
+          "1"
+        ],
+        "universal_shift": false,
+        "D_low": "72",
+        "D_delta_b": "-6",
+        "det_zero_unifies_at_MI": false,
+        "sin2_MZ_if_MI_eq_MZ": 0.20346305532189848,
+        "sin2_MZ_if_MI_eq_MU": 0.22633464794564537,
+        "log10_MU_if_MI_eq_MZ": 15.027080380542126,
+        "log10_MU_if_MI_eq_MU": 13.938151664288835,
+        "req_log10_MI_GeV": 16.496688033556552,
+        "req_log10_MU_GeV": 13.70555744890086,
+        "req_alpha_U_inv": 39.62818062275295,
+        "min_log10_MI_GeV_for_perturbativity": 1.9599357855026331,
+        "matches_PDG_with_physical_threshold": false
+      }
+    },
+    {
+      "id": "T30_allE8_Weyl_noLQ_MX",
+      "type": "threshold_1scale",
+      "description": "(iv+T) SM (M_Z..M_X) + copy4 + 4 mirrors + 48-rest Weyl [LQ=gauge@M_U] (M_X..M_U)",
+      "1loop_threshold": {
+        "b_low": [
+          "41/10",
+          "-19/6",
+          "-7"
+        ],
+        "b_high": [
+          "503/30",
+          "19/2",
+          "17/3"
+        ],
+        "delta_b": [
+          "38/3",
+          "38/3",
+          "38/3"
+        ],
+        "universal_shift": true,
+        "D_low": "67",
+        "D_delta_b": "0",
+        "sin2_MZ_if_MI_eq_MZ": 0.20755945997092778,
+        "sin2_MZ_if_MI_eq_MU": 0.20755945997092778,
+        "log10_MU_GeV": 14.832048371660939,
+        "alpha_U_inv_if_MI_eq_MU": 41.49507968631419,
+        "alpha_U_inv_if_MI_eq_MZ": -18.25630744582174,
+        "min_log10_MI_GeV_for_perturbativity": 5.892852762483568,
+        "matches_PDG_with_physical_threshold": false
+      }
+    }
+  ]
+}

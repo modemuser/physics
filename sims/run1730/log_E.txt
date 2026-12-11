@@ -1,0 +1,43 @@
+electron k= 11 n,r= (0, 11) sides (n+lambda): ['1/3', '1/3', '8/15', '2/3', '1', '1', '1', '1']  2025*prod = 80
+muon k= 20 n,r= (1, 5) sides (n+lambda): ['1', '1', '1', '19/15', '7/5', '5/3', '5/3', '5/3']  2025*prod = 16625
+tau k= 28 n,r= (1, 13) sides (n+lambda): ['7/5', '23/15', '2', '2', '2', '2', '2', '2']  2025*prod = 278208
+ coordinator integer sides muon [1, 1, 1, 5, 5, 5, 7, 19] product 16625
+ coordinator integer sides electron [5, 1, 1, 2, 8] product 80
+ coordinator integer sides tau [27, 64, 7, 23] product 278208
+
+== E1 target (guide only): 206.768283*80 = 16541.4626; needed factor on Vp_20: 0.994975  (shortening 0.502480%)
+   side 1 = 1.00000 -> 0.99498  (shift 0.005025 in n+lambda = 0.07537/15 ; in k-units (15 n): 0.07537)
+   side 19/15 = 1.26667 -> 1.26030  (shift 0.006365 in n+lambda = 0.09547/15 ; in k-units (15 n): 0.09547)
+   side 7/5 = 1.40000 -> 1.39297  (shift 0.007035 in n+lambda = 0.10552/15 ; in k-units (15 n): 0.10552)
+   side 5/3 = 1.66667 -> 1.65829  (shift 0.008375 in n+lambda = 0.12562/15 ; in k-units (15 n): 0.12562)
+
+== E2 structural shifts fixed in advance: side shortened by a relative share 1/q, q in S1={8,15,16,30,60,120,200,240,248,256,450,720,1711}; or absolute shift in n+lambda of 1/q for same q; each applied to each distinct side type (4 types) -> hits within 1e-3 of target
+ tried 104 hits within 1e-3: [(120, '7/5', 'abs', 16526.041666666664), (120, '5/3', 'abs', 16541.875), (200, '1', 'rel', 16541.875), (200, '1', 'abs', 16541.875), (200, '19/15', 'rel', 16541.875), (200, '7/5', 'rel', 16541.875), (200, '5/3', 'rel', 16541.875), (240, '1', 'rel', 16555.729166666668), (240, '1', 'abs', 16555.729166666668), (240, '19/15', 'rel', 16555.729166666668), (240, '7/5', 'rel', 16555.729166666664), (240, '5/3', 'rel', 16555.729166666668), (248, '1', 'rel', 16557.96370967742), (248, '1', 'abs', 16557.96370967742), (248, '19/15', 'rel', 16557.963709677417), (248, '7/5', 'rel', 16557.96370967742), (248, '5/3', 'rel', 16557.96370967742)]
+
+== E3 fractional position
+ real n with 2025 prod (n+lambda_i(r=5)) = target: 0.999201142405614  -> k = 19.9880171360842
+ same with the side (k-1) only shifted: k-1 = 18.90452873142857
+
+== E4 sub-products of sides, 3 leptons (guide ratios: mu/e 206.768, tau/mu 16.817, tau/e 3477.2)
+  electron {3: ['1/3', '1/3', '2/3'], 15: ['8/15'], 1: ['1', '1', '1', '1']}
+  muon {1: ['1', '1', '1'], 15: ['19/15'], 5: ['7/5'], 3: ['5/3', '5/3', '5/3']}
+  tau {5: ['7/5'], 15: ['23/15'], 1: ['2', '2', '2', '2', '2', '2']}
+  fast(den15)      mu/e=2.3750 tau/mu=1.2105 tau/e=2.8750
+  slow(den 1,3,5)  mu/e=87.5000 tau/mu=13.8240 tau/e=1209.6000
+  den1             mu/e=1.0000 tau/mu=64.0000 tau/e=64.0000
+   den3 empty for some lepton {'electron': '2/27', 'muon': '125/27', 'tau': None}
+   den5 empty for some lepton {'electron': None, 'muon': '7/5', 'tau': '7/5'}
+  den3+5           mu/e=87.5000 tau/mu=0.2160 tau/e=18.9000
+
+== E5 fast sides across classes: mu values with gcd(mu,15)=1
+   r=0: fast mu [], offsets r-mu []
+   r=1: fast mu [8], offsets r-mu [-7]
+   r=2: fast mu [7], offsets r-mu [-5]
+   r=3: fast mu [7, 7], offsets r-mu [-4, -4]
+   r=4: fast mu [7], offsets r-mu [-3]
+   r=5: fast mu [4], offsets r-mu [1]
+   r=10: fast mu [11], offsets r-mu [-1]
+   r=11: fast mu [8], offsets r-mu [3]
+   r=12: fast mu [8, 8], offsets r-mu [4, 4]
+   r=13: fast mu [8], offsets r-mu [5]
+   r=14: fast mu [7], offsets r-mu [7]

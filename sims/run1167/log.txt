@@ -1,0 +1,2 @@
+ball r <= 4 (65 cells): whole heat 3.36006; fit eta - tau = 4.2831/r -0.2670; pi A/4 = 3.36393; ratio 0.9988
+ball r <= 6 (259 cells): whole heat 7.04438; fit eta - tau = 8.8867/r -0.5503; pi A/4 = 6.97956; ratio 1.0093

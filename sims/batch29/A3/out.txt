@@ -1,0 +1,59 @@
+=== A3: The three roots of a mass term as one object (a + b + h = 0) ===
+
+--- Channel e (30 triples) ---
+  Distinct invariant tuples across all 30 triples: 5
+  Class 1 (5 triples, place configs=5): f=(3, -6, 3) rk=3 ret=(0, 10, 20) det1=-1/3 tr1=-1/3 skew1=-1 tr(M1^T M1)=10/9 sum_det=4 sum_tr=18
+    sample places: [(('1', '3'), ('4',), ('2', 'X')), (('1', '4'), ('2',), ('3', 'X')), (('2', '4'), ('X',), ('1', '3')), (('2', 'X'), ('3',), ('1', '4'))]
+  Class 2 (5 triples, place configs=5): f=(3, -6, 3) rk=3 ret=(0, 10, 20) det1=-1/3 tr1=-1/3 skew1=1 tr(M1^T M1)=10/9 sum_det=4 sum_tr=18
+    sample places: [(('1', '3'), ('X',), ('2', '4')), (('1', '4'), ('3',), ('2', 'X')), (('2', '4'), ('1',), ('3', 'X')), (('2', 'X'), ('4',), ('1', '3'))]
+  Class 3 (10 triples, place configs=10): f=(3, -6, 3) rk=4 ret=(0, 10, 20) det1=-1/3 tr1=0 skew1=0 tr(M1^T M1)=2/3 sum_det=0 sum_tr=18
+    sample places: [(('1', '2'), ('4',), ('3', 'X')), (('1', '3'), ('2',), ('4', 'X')), (('1', '4'), ('X',), ('2', '3')), (('1', 'X'), ('3',), ('2', '4'))]
+  Class 4 (5 triples, place configs=5): f=(3, -6, 3) rk=4 ret=(0, 10, 20) det1=0 tr1=1/3 skew1=-1 tr(M1^T M1)=4/9 sum_det=4 sum_tr=18
+    sample places: [(('1', '2'), ('3',), ('4', 'X')), (('1', 'X'), ('2',), ('3', '4')), (('2', '3'), ('4',), ('1', 'X')), (('3', '4'), ('X',), ('1', '2'))]
+  Class 5 (5 triples, place configs=5): f=(3, -6, 3) rk=4 ret=(0, 10, 20) det1=0 tr1=1/3 skew1=1 tr(M1^T M1)=4/9 sum_det=4 sum_tr=18
+    sample places: [(('1', '2'), ('X',), ('3', '4')), (('1', 'X'), ('4',), ('2', '3')), (('2', '3'), ('1',), ('4', 'X')), (('3', '4'), ('2',), ('1', 'X'))]
+  For h on {4, X} (3 generations):
+    (('1', '2'), ('3',)): det1=0 tr1=1/3 skew1=-1 tr(M1^T M1)=4/9 sum_det=4 sum_tr=18
+      cos^2(principal angles at t=1) = [0, 4/9] (~[0.0, 0.4444444444444444])
+    (('1', '3'), ('2',)): det1=-1/3 tr1=0 skew1=0 tr(M1^T M1)=2/3 sum_det=0 sum_tr=18
+      cos^2(principal angles at t=1) = [1/3] (~[0.3333333333333333])
+    (('2', '3'), ('1',)): det1=0 tr1=1/3 skew1=1 tr(M1^T M1)=4/9 sum_det=4 sum_tr=18
+      cos^2(principal angles at t=1) = [0, 4/9] (~[0.0, 0.4444444444444444])
+
+--- Channel d (90 triples) ---
+  Distinct invariant tuples across all 90 triples: 6
+  Class 1 (15 triples, place configs=5): f=(-1, -2, 3) rk=4 ret=(0,) det1=0 tr1=-2/3 skew1=0 tr(M1^T M1)=4/9 sum_det=0 sum_tr=14/3
+    sample places: [(('1',), ('2', 'X'), ('3', '4')), (('2',), ('1', '3'), ('4', 'X')), (('3',), ('2', '4'), ('1', 'X')), (('4',), ('3', 'X'), ('1', '2'))]
+  Class 2 (15 triples, place configs=5): f=(-1, -2, 3) rk=4 ret=(0,) det1=0 tr1=-2/3 skew1=0 tr(M1^T M1)=4/9 sum_det=0 sum_tr=14/3
+    sample places: [(('1',), ('3', '4'), ('2', 'X')), (('2',), ('4', 'X'), ('1', '3')), (('3',), ('1', 'X'), ('2', '4')), (('4',), ('1', '2'), ('3', 'X'))]
+  Class 3 (15 triples, place configs=5): f=(-1, -2, 3) rk=4 ret=(0,) det1=0 tr1=-1/3 skew1=-1 tr(M1^T M1)=4/9 sum_det=4 sum_tr=14/3
+    sample places: [(('1',), ('2', '3'), ('4', 'X')), (('2',), ('3', '4'), ('1', 'X')), (('3',), ('4', 'X'), ('1', '2')), (('4',), ('1', 'X'), ('2', '3'))]
+  Class 4 (15 triples, place configs=5): f=(-1, -2, 3) rk=4 ret=(0,) det1=0 tr1=-1/3 skew1=1 tr(M1^T M1)=4/9 sum_det=4 sum_tr=14/3
+    sample places: [(('1',), ('4', 'X'), ('2', '3')), (('2',), ('1', 'X'), ('3', '4')), (('3',), ('1', '2'), ('4', 'X')), (('4',), ('2', '3'), ('1', 'X'))]
+  Class 5 (15 triples, place configs=5): f=(-1, -2, 3) rk=4 ret=(0,) det1=1/3 tr1=-1 skew1=-1 tr(M1^T M1)=2/3 sum_det=4 sum_tr=14/3
+    sample places: [(('1',), ('2', '4'), ('3', 'X')), (('2',), ('3', 'X'), ('1', '4')), (('3',), ('1', '4'), ('2', 'X')), (('4',), ('2', 'X'), ('1', '3'))]
+  Class 6 (15 triples, place configs=5): f=(-1, -2, 3) rk=4 ret=(0,) det1=1/3 tr1=-1 skew1=1 tr(M1^T M1)=2/3 sum_det=4 sum_tr=14/3
+    sample places: [(('1',), ('3', 'X'), ('2', '4')), (('2',), ('1', '4'), ('3', 'X')), (('3',), ('2', 'X'), ('1', '4')), (('4',), ('1', '3'), ('2', 'X'))]
+  For h on {4, X} (3 generations):
+    (('1',), ('2', '3')): det1=0 tr1=-1/3 skew1=-1 tr(M1^T M1)=4/9 sum_det=4 sum_tr=14/3
+      cos^2(principal angles at t=1) = [0, 4/9] (~[0.0, 0.4444444444444444])
+    (('2',), ('1', '3')): det1=0 tr1=-2/3 skew1=0 tr(M1^T M1)=4/9 sum_det=0 sum_tr=14/3
+      cos^2(principal angles at t=1) = [0, 4/9] (~[0.0, 0.4444444444444444])
+    (('3',), ('1', '2')): det1=0 tr1=-1/3 skew1=1 tr(M1^T M1)=4/9 sum_det=4 sum_tr=14/3
+      cos^2(principal angles at t=1) = [0, 4/9] (~[0.0, 0.4444444444444444])
+
+--- Channel u (60 triples) ---
+  Distinct invariant tuples across all 60 triples: 4
+  Class 1 (15 triples, place configs=5): f=(-1, 4, -3) rk=4 ret=(0,) det1=0 tr1=-2/3 skew1=0 tr(M1^T M1)=4/9 sum_det=2 sum_tr=26/3
+    sample places: [(('1',), ('3',), ('1', '3')), (('2',), ('4',), ('2', '4')), (('3',), ('X',), ('3', 'X')), (('4',), ('1',), ('1', '4'))]
+  Class 2 (15 triples, place configs=5): f=(-1, 4, -3) rk=4 ret=(0,) det1=0 tr1=-2/3 skew1=0 tr(M1^T M1)=4/9 sum_det=2 sum_tr=26/3
+    sample places: [(('1',), ('4',), ('1', '4')), (('2',), ('X',), ('2', 'X')), (('3',), ('1',), ('1', '3')), (('4',), ('2',), ('2', '4'))]
+  Class 3 (15 triples, place configs=5): f=(-1, 4, -3) rk=4 ret=(0,) det1=0 tr1=-1/3 skew1=-1 tr(M1^T M1)=4/9 sum_det=2 sum_tr=26/3
+    sample places: [(('1',), ('2',), ('1', '2')), (('2',), ('3',), ('2', '3')), (('3',), ('4',), ('3', '4')), (('4',), ('X',), ('4', 'X'))]
+  Class 4 (15 triples, place configs=5): f=(-1, 4, -3) rk=4 ret=(0,) det1=0 tr1=-1/3 skew1=1 tr(M1^T M1)=4/9 sum_det=2 sum_tr=26/3
+    sample places: [(('1',), ('X',), ('1', 'X')), (('2',), ('1',), ('1', '2')), (('3',), ('2',), ('2', '3')), (('4',), ('3',), ('3', '4'))]
+  For h on {4, X} (3 generations):
+    (('4',), ('X',)): det1=0 tr1=-1/3 skew1=-1 tr(M1^T M1)=4/9 sum_det=2 sum_tr=26/3
+      cos^2(principal angles at t=1) = [0, 4/9] (~[0.0, 0.4444444444444444])
+    (('X',), ('4',)): det1=0 tr1=-1/3 skew1=1 tr(M1^T M1)=4/9 sum_det=2 sum_tr=26/3
+      cos^2(principal angles at t=1) = [0, 4/9] (~[0.0, 0.4444444444444444])

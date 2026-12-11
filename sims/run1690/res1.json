@@ -1,0 +1,236 @@
+{
+ "z_K0.05": {
+  "net_pair64_moving_phase": 0.0176774393453811,
+  "net_pair64_theory": 0.017677439345373615,
+  "net_rigid_moving": 0.024999999999991765,
+  "sym36_restrict64_moving_speeds_phase_over_K": [
+   0.3535
+  ],
+  "sym36_flat_moving_speeds_phase_over_K": [
+   0.3727
+  ],
+  "alt28_restrict64_moving_speeds_phase_over_K": [],
+  "alt28_flat_moving_speeds_phase_over_K": [
+   34.282
+  ],
+  "Vstar_pair_S64_phase_over_K_histogram": {
+   "62.5": 2,
+   "0.5": 16,
+   "62.35": 14
+  },
+  "Vstar_pair_S64_n_at_c": 16,
+  "Vstar_rigid_S8xS8_phase_over_K_histogram": {
+   "0.5": 10,
+   "62.35": 8,
+   "62.6": 12,
+   "0.25": 12
+  },
+  "Vstar_rigid_S8xS8_n_at_c": 10,
+  "Vstar_pair_S64_sym_hist": {
+   "0.5": 8,
+   "62.5": 2,
+   "62.35": 10
+  },
+  "Vstar_pair_S64_sym_n_at_c": 8,
+  "Vstar_pair_S64_alt_hist": {
+   "62.35": 4,
+   "0.5": 8
+  },
+  "Vstar_pair_S64_alt_n_at_c": 8
+ },
+ "z_K0.2": {
+  "net_pair64_moving_phase": 0.07069594028105451,
+  "net_pair64_theory": 0.07069594028105317,
+  "net_rigid_moving": 0.09999999999999855,
+  "sym36_restrict64_moving_speeds_phase_over_K": [
+   0.3535
+  ],
+  "sym36_flat_moving_speeds_phase_over_K": [
+   0.3726
+  ],
+  "alt28_restrict64_moving_speeds_phase_over_K": [],
+  "alt28_flat_moving_speeds_phase_over_K": [
+   8.5671
+  ],
+  "Vstar_pair_S64_phase_over_K_histogram": {
+   "0.5": 16,
+   "15.35": 2,
+   "15.2": 14
+  },
+  "Vstar_pair_S64_n_at_c": 16,
+  "Vstar_rigid_S8xS8_phase_over_K_histogram": {
+   "0.5": 10,
+   "15.2": 8,
+   "0.25": 12,
+   "15.45": 12
+  },
+  "Vstar_rigid_S8xS8_n_at_c": 10,
+  "Vstar_pair_S64_sym_hist": {
+   "15.35": 2,
+   "15.2": 10,
+   "0.5": 8
+  },
+  "Vstar_pair_S64_sym_n_at_c": 8,
+  "Vstar_pair_S64_alt_hist": {
+   "15.2": 4,
+   "0.5": 8
+  },
+  "Vstar_pair_S64_alt_n_at_c": 8
+ },
+ "111_K0.05": {
+  "net_pair64_moving_phase": 0.017677285898184375,
+  "net_pair64_theory": 0.017677285898192466,
+  "net_rigid_moving": 0.02499978298442773,
+  "sym36_restrict64_moving_speeds_phase_over_K": [
+   0.3535
+  ],
+  "sym36_flat_moving_speeds_phase_over_K": [
+   0.3727
+  ],
+  "alt28_restrict64_moving_speeds_phase_over_K": [],
+  "alt28_flat_moving_speeds_phase_over_K": [
+   34.282
+  ],
+  "Vstar_pair_S64_phase_over_K_histogram": {
+   "62.5": 2,
+   "62.35": 14,
+   "0.5": 16
+  },
+  "Vstar_pair_S64_n_at_c": 16,
+  "Vstar_rigid_S8xS8_phase_over_K_histogram": {
+   "62.35": 8,
+   "62.6": 12,
+   "0.5": 10,
+   "0.25": 12
+  },
+  "Vstar_rigid_S8xS8_n_at_c": 10,
+  "Vstar_pair_S64_sym_hist": {
+   "62.5": 2,
+   "0.5": 8,
+   "62.35": 10
+  },
+  "Vstar_pair_S64_sym_n_at_c": 8,
+  "Vstar_pair_S64_alt_hist": {
+   "62.35": 4,
+   "0.5": 8
+  },
+  "Vstar_pair_S64_alt_n_at_c": 8
+ },
+ "111_K0.2": {
+  "net_pair64_moving_phase": 0.07068612426854673,
+  "net_pair64_theory": 0.07068612426854048,
+  "net_rigid_moving": 0.09998610937520963,
+  "sym36_restrict64_moving_speeds_phase_over_K": [
+   0.3534
+  ],
+  "sym36_flat_moving_speeds_phase_over_K": [
+   0.3725
+  ],
+  "alt28_restrict64_moving_speeds_phase_over_K": [],
+  "alt28_flat_moving_speeds_phase_over_K": [
+   8.5671
+  ],
+  "Vstar_pair_S64_phase_over_K_histogram": {
+   "15.35": 2,
+   "0.5": 16,
+   "15.2": 14
+  },
+  "Vstar_pair_S64_n_at_c": 16,
+  "Vstar_rigid_S8xS8_phase_over_K_histogram": {
+   "0.5": 10,
+   "15.2": 8,
+   "0.25": 12,
+   "15.45": 12
+  },
+  "Vstar_rigid_S8xS8_n_at_c": 10,
+  "Vstar_pair_S64_sym_hist": {
+   "15.35": 2,
+   "15.2": 10,
+   "0.5": 8
+  },
+  "Vstar_pair_S64_sym_n_at_c": 8,
+  "Vstar_pair_S64_alt_hist": {
+   "15.2": 4,
+   "0.5": 8
+  },
+  "Vstar_pair_S64_alt_n_at_c": 8
+ },
+ "123_K0.05": {
+  "net_pair64_moving_phase": 0.017677324259686593,
+  "net_pair64_theory": 0.01767732425967767,
+  "net_rigid_moving": 0.024999837237878034,
+  "sym36_restrict64_moving_speeds_phase_over_K": [
+   0.3535
+  ],
+  "sym36_flat_moving_speeds_phase_over_K": [
+   0.3727
+  ],
+  "alt28_restrict64_moving_speeds_phase_over_K": [],
+  "alt28_flat_moving_speeds_phase_over_K": [
+   34.282
+  ],
+  "Vstar_pair_S64_phase_over_K_histogram": {
+   "62.5": 2,
+   "0.5": 16,
+   "62.35": 14
+  },
+  "Vstar_pair_S64_n_at_c": 16,
+  "Vstar_rigid_S8xS8_phase_over_K_histogram": {
+   "62.35": 8,
+   "0.5": 10,
+   "62.6": 12,
+   "0.25": 12
+  },
+  "Vstar_rigid_S8xS8_n_at_c": 10,
+  "Vstar_pair_S64_sym_hist": {
+   "62.5": 2,
+   "0.5": 8,
+   "62.35": 10
+  },
+  "Vstar_pair_S64_sym_n_at_c": 8,
+  "Vstar_pair_S64_alt_hist": {
+   "62.35": 4,
+   "0.5": 8
+  },
+  "Vstar_pair_S64_alt_n_at_c": 8
+ },
+ "123_K0.2": {
+  "net_pair64_moving_phase": 0.07068857796785383,
+  "net_pair64_theory": 0.0706885779678531,
+  "net_rigid_moving": 0.09998958160125096,
+  "sym36_restrict64_moving_speeds_phase_over_K": [
+   0.3534
+  ],
+  "sym36_flat_moving_speeds_phase_over_K": [
+   0.3725
+  ],
+  "alt28_restrict64_moving_speeds_phase_over_K": [],
+  "alt28_flat_moving_speeds_phase_over_K": [
+   8.5671
+  ],
+  "Vstar_pair_S64_phase_over_K_histogram": {
+   "15.35": 2,
+   "15.2": 14,
+   "0.5": 16
+  },
+  "Vstar_pair_S64_n_at_c": 16,
+  "Vstar_rigid_S8xS8_phase_over_K_histogram": {
+   "15.2": 8,
+   "0.5": 10,
+   "0.25": 12,
+   "15.45": 12
+  },
+  "Vstar_rigid_S8xS8_n_at_c": 10,
+  "Vstar_pair_S64_sym_hist": {
+   "15.35": 2,
+   "15.2": 10,
+   "0.5": 8
+  },
+  "Vstar_pair_S64_sym_n_at_c": 8,
+  "Vstar_pair_S64_alt_hist": {
+   "0.5": 8,
+   "15.2": 4
+  },
+  "Vstar_pair_S64_alt_n_at_c": 8
+ }
+}

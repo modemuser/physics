@@ -1,0 +1,42 @@
+
+--- p = 2 (a=W^15, b=H^15) ---
+Orbits of <a_2, b_2> on 240 roots: count=127, size hist={1: 72, 6: 1, 3: 54}
+  non-fixed orbits count=55, sizes=[6, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  orbit size=6: A={'L': 2, 'Lbar': 2, 'W': 2} | B={'W_boson': 2, 'Higgs_10_6': 4}
+  orbit size=3: A={'Qbar': 2, 'd^c': 1} | B={'leptoquark_3_2': 2, 'other_triplet_or_10_6': 1}
+  orbit size=3: A={'Q': 2, 'ubar(u)': 1} | B={'leptoquark_3_2': 2, 'other_triplet_or_10_6': 1}
+  orbit size=3: A={'Lbar': 2, 'e^c': 1} | B={'leptoquark_3_2': 2, 'other_triplet_or_10_6': 1}
+Delta_2: order=2, fixed=126, moved=114; Delta^2: central=True, =I?True, =-I?False, eigs(+1:8,-1:0), (p=5: Delta^10=-I?False)
+Delta_2 on labels: A-kind->B-cls all=74/240, moved=32/114 (pure A kinds on moved: ['W']); B-cls->A-kind moved=46/114; T3_A->T3_B all=240/240, moved=114/114
+
+--- p = 3 (a=W^10, b=H^10) ---
+Orbits of <a_3, b_3> on 240 roots: count=49, size hist={24: 1, 1: 24, 8: 24}
+  non-fixed orbits count=25, sizes=[24, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+  orbit size=24: A={'dbar': 6, 'd^c': 6, 'u^c': 3, 'ubar(u)': 3, 'gluon': 6} | B={'gluon': 6, 'matter(-u^c[-2])': 3, 'matter(u^c[2])': 3, 'other_triplet_or_10_6': 6, 'matter(-d^c[-3])': 3, 'matter(d^c[3])': 3}
+  orbit size=8: A={'Qbar': 3, 'Q': 3, 'Lbar': 1, 'L': 1} | B={'leptoquark_3_2': 3, 'matter(d[2])': 3, 'matter(-nu[-3])': 1, 'Higgs_10_6': 1}
+  orbit size=8: A={'d^c': 3, 'ubar(u)': 3, 'e^c': 1, 'nu^c/singlet': 1} | B={'leptoquark_3_2': 3, 'matter(u[2])': 3, 'matter(-e[-3])': 1, 'Higgs_10_6': 1}
+  orbit size=8: A={'ebar': 1, 'u^c': 3, 'dbar': 3, 'nu^c/singlet': 1} | B={'leptoquark_3_2': 3, 'matter(-u[-2])': 3, 'Higgs_10_6': 1, 'matter(e[3])': 1}
+  orbit size=8: A={'L': 1, 'Qbar': 3, 'Q': 3, 'Lbar': 1} | B={'leptoquark_3_2': 3, 'matter(-d[-2])': 3, 'Higgs_10_6': 1, 'matter(nu[3])': 1}
+  orbit size=8: A={'d^c': 3, 'ubar(u)': 3, 'e^c': 1, 'nu^c/singlet': 1} | B={'other_triplet_or_10_6': 6, 'matter(nu^c[2])': 1, 'matter(e^c[3])': 1}
+Delta_3: order=4, fixed=24, moved=216; Delta^2: central=True, =I?False, =-I?False, eigs(+1:4,-1:4), (p=5: Delta^10=-I?False)
+Delta_3 on labels: A-kind->B-cls all=87/240, moved=79/216 (pure A kinds on moved: ['gluon']); B-cls->A-kind moved=150/216; T3_A->T3_B all=128/240, moved=120/216
+
+--- p = 5 (a=W^6, b=H^6) ---
+Orbits of <a_5, b_5> on 240 roots: count=2, size hist={120: 2}
+  non-fixed orbits count=2, sizes=[120, 120]
+  orbit size=120: A={'dbar': 15, 'd^c': 15, 'L': 10, 'Lbar': 10, 'Q': 20, 'ubar(u)': 5, 'u^c': 5, 'Qbar': 20, 'nu^c/singlet': 10, 'X': 4, 'gluon': 4, 'W': 2} | B={'gluon': 4, 'W_boson': 2, 'leptoquark_3_2': 8, 'other_triplet_or_10_6': 22, 'matter(-u^c[-1])': 3, 'matter(-d[-1])': 2, 'matter(-u[-1])': 2, 'matter(-nu^c[-1])': 1, 'matter(nu^c[1])': 1, 'matter(d[1])': 2, 'matter(u[1])': 2, 'matter(u^c[1])': 3, 'Higgs_10_6': 16, 'matter(-nu[-2])': 1, 'matter(-e[-2])': 1, 'matter(-d^c[-2])': 3, 'matter(-u^c[-2])': 3, 'matter(-d[-2])': 2, 'matter(-u[-2])': 2, 'room_carrier': 4, 'matter(d[2])': 2, 'matter(u[2])': 2, 'matter(u^c[2])': 3, 'matter(d^c[2])': 3, 'matter(e[2])': 1, 'matter(nu[2])': 1, 'matter(u[4])': 1, 'matter(d[4])': 1, 'matter(u^c[4])': 1, 'matter(d^c[4])': 1, 'matter(-d^c[-3])': 3, 'matter(-d[-3])': 2, 'matter(-u[-3])': 2, 'matter(-e^c[-3])': 1, 'matter(e^c[3])': 1, 'matter(d[3])': 2, 'matter(u[3])': 2, 'matter(d^c[3])': 3, 'matter(-d^c[-4])': 1, 'matter(-u^c[-4])': 1, 'matter(-d[-4])': 1, 'matter(-u[-4])': 1}
+  orbit size=120: A={'u^c': 10, 'ubar(u)': 10, 'Qbar': 10, 'e^c': 5, 'ebar': 5, 'Q': 10, 'd^c': 15, 'dbar': 15, 'X': 8, 'Lbar': 10, 'nu^c/singlet': 10, 'L': 10, 'gluon': 2} | B={'gluon': 2, 'leptoquark_3_2': 4, 'other_triplet_or_10_6': 34, 'matter(-nu[-1])': 1, 'matter(-e[-1])': 1, 'matter(-d^c[-1])': 3, 'matter(-u[-1])': 1, 'matter(-d[-1])': 1, 'matter(-e^c[-1])': 1, 'matter(e^c[1])': 1, 'matter(d[1])': 1, 'matter(d^c[1])': 3, 'matter(u[1])': 1, 'matter(e[1])': 1, 'matter(nu[1])': 1, 'Higgs_10_6': 8, 'matter(-u[-2])': 1, 'matter(-d[-2])': 1, 'matter(-e^c[-2])': 1, 'matter(-nu^c[-2])': 1, 'matter(nu^c[2])': 1, 'matter(e^c[2])': 1, 'matter(d[2])': 1, 'matter(u[2])': 1, 'room_carrier': 8, 'matter(nu^c[4])': 1, 'matter(e^c[4])': 1, 'matter(d[4])': 2, 'matter(u[4])': 2, 'matter(u^c[4])': 2, 'matter(d^c[4])': 2, 'matter(e[4])': 1, 'matter(-nu[-3])': 1, 'matter(nu[4])': 1, 'matter(-e[-3])': 1, 'matter(-u^c[-3])': 3, 'matter(-u[-3])': 1, 'matter(-d[-3])': 1, 'matter(-nu^c[-3])': 1, 'matter(nu^c[3])': 1, 'matter(d[3])': 1, 'matter(u^c[3])': 3, 'matter(u[3])': 1, 'matter(e[3])': 1, 'matter(-nu[-4])': 1, 'matter(nu[3])': 1, 'matter(-e[-4])': 1, 'matter(-d^c[-4])': 2, 'matter(-u^c[-4])': 2, 'matter(-u[-4])': 2, 'matter(-d[-4])': 2, 'matter(-e^c[-4])': 1, 'matter(-nu^c[-4])': 1}
+Delta_5: order=20, fixed=0, moved=240; Delta^2: central=True, =I?False, =-I?False, eigs(+1:0,-1:0), (p=5: Delta^10=-I?True)
+Delta_5 on labels: A-kind->B-cls all=86/240, moved=86/240 (pure A kinds on moved: ['W']); B-cls->A-kind moved=126/240; T3_A->T3_B all=126/240, moved=126/240
+
+=== Commutativity & bridges ===
+[D2,D3]=1: True, [D2,D5]=1: False, [D3,D5]=1: False
+6 ordered products of (D2, D3, D5): [{'order_perm': [2, 3, 5], 'elem_order': 8, 'W_to_H': False, 'W_to_Hinv': False}, {'order_perm': [2, 5, 3], 'elem_order': 8, 'W_to_H': False, 'W_to_Hinv': False}, {'order_perm': [3, 2, 5], 'elem_order': 8, 'W_to_H': False, 'W_to_Hinv': False}, {'order_perm': [3, 5, 2], 'elem_order': 8, 'W_to_H': False, 'W_to_Hinv': False}, {'order_perm': [5, 2, 3], 'elem_order': 8, 'W_to_H': False, 'W_to_Hinv': False}, {'order_perm': [5, 3, 2], 'elem_order': 8, 'W_to_H': False, 'W_to_Hinv': False}]
+Delta_5^m bridges (Delta_5^m W Delta_5^-m == H): [{'m': 3, 'coset_c': [1, 24]}, {'m': 13, 'coset_c': [-1, 24]}]
+Delta_5^3 transport of T3_A -> T3_B: exact match=240/240, negated=126/240
+All 60 conjugators tau in W(E8) with tau W tau^-1 = H: element orders = {6: 11, 3: 1, 12: 10, 18: 3, 9: 1, 5: 2, 10: 6, 20: 8, 24: 4, 8: 6, 14: 3, 7: 1, 15: 1, 30: 3}, involutions = []
+Linear space {X in M_8(Q) : X W = H^-1 X} has dim = 8
+Exact |{tau in W(E8) : tau W tau^-1 = H^-1}| = 60
+Involutions among all 60 W <-> H^-1 conjugators: 2
+  involution #0: dim(-1)=4, trace=0, roots negated=8
+  involution #1: dim(-1)=4, trace=0, roots negated=8

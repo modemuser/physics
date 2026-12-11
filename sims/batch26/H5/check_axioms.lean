@@ -1,0 +1,5 @@
+import Physics.Attach.Batch26.TurningGenerationsTurnsLinks
+
+#print axioms Physics.Attach.Batch26.TurningGenerationsTurnsLinks.frame4_C4
+#print axioms Physics.Attach.Batch26.TurningGenerationsTurnsLinks.vLink_C4_equivariant
+#print axioms Physics.Attach.Batch26.TurningGenerationsTurnsLinks.vLink_C4_all_240

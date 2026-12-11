@@ -1,0 +1,112 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-12-05 09:50:08 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S068",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S068",
+  "description": "Xi_cc()++",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "S068M",
+        "description": "Xi_cc++ MASS",
+        "pdg_values": [
+          {
+            "value": 3621.55,
+            "error_positive": 0.378021163428716,
+            "error_negative": 0.378021163428716,
+            "value_text": "3621.6+-0.4",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S068T",
+        "description": "Xi_cc++ MEAN LIFE",
+        "pdg_values": [
+          {
+            "value": 2.56E-13,
+            "error_positive": 2.778488797889961E-14,
+            "error_negative": 2.607680962081059E-14,
+            "value_text": "(2.56+-0.27)E-13",
+            "unit": "s",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ],
+    "branching_fractions": [
+      {
+        "pdgid": "S068.1",
+        "description": "Xi_cc()++ --> Lambda_c()+ K- pi+ pi+",
+        "mode_number": 1,
+        "pdg_values": [
+          {
+            "value_text": "DEFINED AS 1",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S068.2",
+        "description": "Xi_cc()++ --> Xi_c()+ pi+ , Xi_c()+ --> p K- pi+",
+        "mode_number": 2,
+        "pdg_values": [
+          {
+            "value": 0.002231165890005383,
+            "error_positive": 6.091516242660053E-4,
+            "error_negative": 6.09382578918274E-4,
+            "value_text": "0.0022+-0.0006",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S068.4",
+        "description": "Xi_cc()++ --> Xi_c^'()+ pi+ , Xi_c^'()+ --> Xi_c()+ gamma , Xi_c()+ --> p K- pi+",
+        "mode_number": 3,
+        "pdg_values": [
+          {
+            "value": 0.00314594390490759,
+            "error_positive": 9.650719448016055E-4,
+            "error_negative": 9.653617777591971E-4,
+            "value_text": "0.0031+-0.0010",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S068.5",
+        "description": "Xi_cc()++ --> Xi_c()0 pi+ pi+ , Xi_c()0 --> p K- K- pi+",
+        "mode_number": 4,
+        "pdg_values": [
+          {
+            "value": 0.006693497670016147,
+            "error_positive": 0.001021552305436573,
+            "error_negative": 0.001022791253399903,
+            "value_text": "0.0067+-0.0010",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S068.3",
+        "description": "Xi_cc()++ --> D+ p K- pi+",
+        "mode_number": 5,
+        "pdg_values": [
+          {
+            "value": 0.017,
+            "value_text": "<0.017",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ]
+  }
+}

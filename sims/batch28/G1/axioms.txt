@@ -1,0 +1,1 @@
+'Physics.Attach.Batch28.TheTestsForTheSlopesMetric.tests_for_the_slopes_metric' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1 @@
+.venv/bin/python sims/run1249/run.py $q > sims/run1249/results/$q.log 2>&1  63.90s user 5.24s system 99% cpu 1:09.74 total

@@ -1,0 +1,77 @@
+{
+  "symbolic": {
+    "N_pair_minus_N_two": "u**2/(u**2 + 2*u + 1)",
+    "N_pair_minus_N_two_series": "u**2 - 2*u**3 + 3*u**4 + O(u**5)",
+    "N_two_series": "1 - 2*u + 2*u**2 - 2*u**3 + 2*u**4 + O(u**5)",
+    "N_pair_series": "1 - 2*u + 3*u**2 - 4*u**3 + 5*u**4 + O(u**5)",
+    "models": {
+      "1_ruler_psi2_only": {
+        "g_tt_series": "1 - 2*U + 5*U**2/2 - 5*U**3/2 + O(U**4)",
+        "g_rr_series": "1",
+        "fall_factor": 1.0,
+        "redshift_factor": 1.0,
+        "gamma": 0.0,
+        "beta": 1.25,
+        "light_bending_factor": 0.5,
+        "shapiro_delay_factor": 0.5,
+        "perihelion_factor": 0.25,
+        "perihelion_exact_str": "1/4"
+      },
+      "2_light_psi4_body_psi2": {
+        "g_tt_series": "1 - 2*U + 5*U**2/2 - 5*U**3/2 + O(U**4)",
+        "g_rr_series": "1 + 2*U + 3*U**2/2 + U**3/2 + O(U**4)",
+        "fall_factor": 1.0,
+        "redshift_factor": 1.0,
+        "gamma": 1.0,
+        "beta": 1.25,
+        "light_bending_factor": 1.0,
+        "shapiro_delay_factor": 1.0,
+        "perihelion_factor": 0.9166666666666666,
+        "perihelion_exact_str": "11/12"
+      },
+      "3_both_psi4": {
+        "g_tt_series": "1 - 4*U + 9*U**2 - 15*U**3 + O(U**4)",
+        "g_rr_series": "1 + 2*U + 3*U**2/2 + U**3/2 + O(U**4)",
+        "fall_factor": 2.0,
+        "redshift_factor": 2.0,
+        "gamma": 1.0,
+        "beta": 4.5,
+        "light_bending_factor": 1.5,
+        "shapiro_delay_factor": 1.5,
+        "perihelion_factor": 1.25,
+        "perihelion_exact_str": "5/4"
+      },
+      "4_two_rule_schwarzschild": {
+        "g_tt_series": "1 - 2*U + 2*U**2 - 3*U**3/2 + O(U**4)",
+        "g_rr_series": "1 + 2*U + 3*U**2/2 + U**3/2 + O(U**4)",
+        "fall_factor": 1.0,
+        "redshift_factor": 1.0,
+        "gamma": 1.0,
+        "beta": 1.0,
+        "light_bending_factor": 1.0,
+        "shapiro_delay_factor": 1.0,
+        "perihelion_factor": 1.0,
+        "perihelion_exact_str": "1"
+      }
+    }
+  },
+  "numerical": {
+    "1_ruler_psi2_only": {
+      "bending_vs_Einstein_b1000": 0.5005898832463052,
+      "perihelion_vs_Einstein_p2000": 0.2500792756604855
+    },
+    "2_light_psi4_body_psi2": {
+      "bending_vs_Einstein_b1000": 1.0027580940012992,
+      "perihelion_vs_Einstein_p2000": 0.9179860341338665
+    },
+    "3_both_psi4": {
+      "bending_vs_Einstein_b1000": 1.506513731368786,
+      "perihelion_vs_Einstein_p2000": 1.2526881065036768
+    },
+    "4_two_rule_schwarzschild": {
+      "bending_vs_Einstein_b1000": 1.002955952349116,
+      "perihelion_vs_Einstein_p2000": 1.0017341157880522
+    }
+  },
+  "elapsed_s": 0.45163917541503906
+}

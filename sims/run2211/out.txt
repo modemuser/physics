@@ -1,0 +1,237 @@
+# run2211 out.txt
+measured even-even nuclei with B(E2; 2+_1 -> 0+) in the table: 401
+
+## (A) closest piles of helium-4 units on the raster with twelve neighbours
+beta2 = sqrt(5 pi) Q /(3 A R0^2), R0 = 1.2 A^(1/3), touching distance d = 3.447 fm from the density; gamma 0 prolate, 60 oblate
+known chart counts _PAIRS_COUNTED (src/python/physics/nucleus.py): [0, 0, 1, 3, 6, 8, 12, 15, 18, 21, 24]
+search lower bounds P(u), u = 1..60: [0, 1, 3, 6, 8, 12, 15, 18, 21, 25, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 81, 85, 89, 93, 97, 102, 106, 111, 115, 119, 124, 128, 133, 138, 144, 148, 152, 156, 160, 165, 169, 174, 178, 183, 187, 191, 196, 201, 207, 211, 216, 219, 225, 229, 233, 238, 241]
+time 3.4
+check u=2: all connected piles -> max 1, 1 optimal; pruned search -> 1, 1; same set: True
+check u=3: all connected piles -> max 3, 1 optimal; pruned search -> 3, 1; same set: True
+check u=4: all connected piles -> max 6, 1 optimal; pruned search -> 6, 1; same set: True
+check u=5: all connected piles -> max 8, 2 optimal; pruned search -> 8, 2; same set: True
+check u=6: all connected piles -> max 12, 1 optimal; pruned search -> 12, 1; same set: True
+check u=7: all connected piles -> max 15, 1 optimal; pruned search -> 15, 1; same set: True
+check u=8: all connected piles -> max 18, 3 optimal; pruned search -> 18, 3; same set: True
+u=2: exact max pairs 1 (search 1), optimal piles up to symmetry: 1  [0.0s]
+u=3: exact max pairs 3 (search 3), optimal piles up to symmetry: 1  [0.0s]
+u=4: exact max pairs 6 (search 6), optimal piles up to symmetry: 1  [0.0s]
+u=5: exact max pairs 8 (search 8), optimal piles up to symmetry: 2  [0.0s]
+u=6: exact max pairs 12 (search 12), optimal piles up to symmetry: 1  [0.0s]
+u=7: exact max pairs 15 (search 15), optimal piles up to symmetry: 1  [0.0s]
+u=8: exact max pairs 18 (search 18), optimal piles up to symmetry: 3  [0.0s]
+u=9: exact max pairs 21 (search 21), optimal piles up to symmetry: 4  [0.0s]
+u=10: exact max pairs 25 (search 25), optimal piles up to symmetry: 1  [0.1s]
+u=11: exact max pairs 28 (search 28), optimal piles up to symmetry: 3  [0.1s]
+u=12: exact max pairs 32 (search 32), optimal piles up to symmetry: 1  [0.2s]
+u=13: exact max pairs 36 (search 36), optimal piles up to symmetry: 2  [0.6s]
+u=14: exact max pairs 40 (search 40), optimal piles up to symmetry: 1  [1.4s]
+u=15: exact max pairs 44 (search 44), optimal piles up to symmetry: 2  [1.7s]
+u=16: exact max pairs 48 (search 48), optimal piles up to symmetry: 3  [7.3s]
+u=17: exact max pairs 52 (search 52), optimal piles up to symmetry: 2  [22.4s]
+u=18: exact max pairs 56 (search 56), optimal piles up to symmetry: 1  [79.2s]
+
+u  A   pairs  #opt  shapes of the optimal piles: beta2 (gamma deg) class ; beta_c (centres only)
+ 2   8    1     1  beta 1.362..1.362 mean 1.362  {'prol': 1}  e.g. [(1.362, 0)]
+ 3  12    3     1  beta 0.693..0.693 mean 0.693  {'obl': 1}  e.g. [(0.693, 60)]
+ 4  16    6     1  beta 0.000..0.000 mean 0.000  {'sph': 1}  e.g. [(0.0, 0)]
+ 5  20    8     2  beta 0.355..0.651 mean 0.503  {'prol': 1, 'obl': 1}  e.g. [(0.355, 60), (0.651, 0)]
+ 6  24   12     1  beta 0.000..0.000 mean 0.000  {'sph': 1}  e.g. [(0.0, 0)]
+ 7  28   15     1  beta 0.434..0.434 mean 0.434  {'prol': 1}  e.g. [(0.434, 0)]
+ 8  32   18     3  beta 0.358..0.811 mean 0.547  {'prol': 1, 'triax': 2}  e.g. [(0.358, 41), (0.473, 22), (0.811, 0)]
+ 9  36   21     4  beta 0.297..0.633 mean 0.467  {'triax': 3, 'obl': 1}  e.g. [(0.297, 38), (0.37, 60), (0.569, 17), (0.633, 20)]
+10  40   25     1  beta 0.611..0.611 mean 0.611  {'prol': 1}  e.g. [(0.611, 8)]
+11  44   28     3  beta 0.449..0.859 mean 0.603  {'prol': 1, 'triax': 2}  e.g. [(0.449, 36), (0.502, 19), (0.859, 7)]
+12  48   32     1  beta 0.446..0.446 mean 0.446  {'triax': 1}  e.g. [(0.446, 40)]
+13  52   36     2  beta 0.000..0.403 mean 0.201  {'sph': 1, 'obl': 1}  e.g. [(0.0, 0), (0.403, 60)]
+14  56   40     1  beta 0.198..0.198 mean 0.198  {'prol': 1}  e.g. [(0.198, 0)]
+15  60   44     2  beta 0.178..0.379 mean 0.279  {'prol': 1, 'obl': 1}  e.g. [(0.178, 53), (0.379, 0)]
+16  64   48     3  beta 0.000..0.295 mean 0.109  {'sph': 1, 'triax': 1, 'obl': 1}  e.g. [(0.0, 0), (0.032, 60), (0.295, 28)]
+17  68   52     2  beta 0.164..0.308 mean 0.236  {'prol': 1, 'obl': 1}  e.g. [(0.164, 5), (0.308, 60)]
+18  72   56     1  beta 0.148..0.148 mean 0.148  {'obl': 1}  e.g. [(0.148, 60)]
+19  76   60     1+  beta 0.000..0.000 mean 0.000  {'sph': 1}  e.g. [(0.0, 0)]
+20  80   64     1+  beta 0.350..0.350 mean 0.350  {'prol': 1}  e.g. [(0.35, 8)]
+21  84   68     1+  beta 0.350..0.350 mean 0.350  {'prol': 1}  e.g. [(0.35, 13)]
+22  88   72     1+  beta 0.321..0.321 mean 0.321  {'prol': 1}  e.g. [(0.321, 0)]
+23  92   76     3+  beta 0.299..0.389 mean 0.336  {'prol': 1, 'triax': 1, 'obl': 1}  e.g. [(0.299, 50), (0.321, 36), (0.389, 12)]
+24  96   81     1+  beta 0.327..0.327 mean 0.327  {'obl': 1}  e.g. [(0.327, 53)]
+25 100   85     1+  beta 0.343..0.343 mean 0.343  {'triax': 1}  e.g. [(0.343, 40)]
+26 104   89     3+  beta 0.333..0.397 mean 0.360  {'triax': 3}  e.g. [(0.333, 29), (0.35, 29), (0.397, 29)]
+27 108   93     1+  beta 0.310..0.310 mean 0.310  {'triax': 1}  e.g. [(0.31, 37)]
+28 112   97     1+  beta 0.395..0.395 mean 0.395  {'prol': 1}  e.g. [(0.395, 13)]
+29 116  102     1+  beta 0.309..0.309 mean 0.309  {'triax': 1}  e.g. [(0.309, 43)]
+30 120  106     3+  beta 0.271..0.355 mean 0.304  {'triax': 1, 'obl': 2}  e.g. [(0.271, 53), (0.286, 48), (0.355, 37)]
+31 124  111     1+  beta 0.279..0.279 mean 0.279  {'obl': 1}  e.g. [(0.279, 60)]
+32 128  115     1+  beta 0.298..0.298 mean 0.298  {'obl': 1}  e.g. [(0.298, 46)]
+33 132  119     1+  beta 0.300..0.300 mean 0.300  {'obl': 1}  e.g. [(0.3, 48)]
+34 136  124     1+  beta 0.193..0.193 mean 0.193  {'obl': 1}  e.g. [(0.193, 60)]
+35 140  128     4+  beta 0.098..0.250 mean 0.155  {'triax': 1, 'obl': 3}  e.g. [(0.098, 60), (0.131, 48), (0.14, 54), (0.25, 39)]
+36 144  133     2+  beta 0.100..0.100 mean 0.100  {'obl': 2}  e.g. [(0.1, 55)]
+37 148  138     1+  beta 0.054..0.054 mean 0.054  {'obl': 1}  e.g. [(0.054, 60)]
+38 152  144     1+  beta 0.000..0.000 mean 0.000  {'sph': 1}  e.g. [(0.0, 0)]
+39 156  148     1+  beta 0.085..0.085 mean 0.085  {'prol': 1}  e.g. [(0.085, 0)]
+40 160  152     2+  beta 0.081..0.166 mean 0.124  {'prol': 1, 'obl': 1}  e.g. [(0.081, 57), (0.166, 0)]
+41 164  156     1+  beta 0.197..0.197 mean 0.197  {'prol': 1}  e.g. [(0.197, 0)]
+42 168  160     4+  beta 0.196..0.246 mean 0.223  {'prol': 4}  e.g. [(0.196, 11), (0.212, 10), (0.238, 5), (0.246, 3)]
+43 172  165     1+  beta 0.254..0.254 mean 0.254  {'prol': 1}  e.g. [(0.254, 10)]
+44 176  169     4+  beta 0.230..0.299 mean 0.262  {'prol': 4}  e.g. [(0.23, 14), (0.247, 12), (0.274, 11), (0.299, 11)]
+45 180  174     1+  beta 0.262..0.262 mean 0.262  {'triax': 1}  e.g. [(0.262, 15)]
+46 184  178     4+  beta 0.224..0.288 mean 0.255  {'prol': 3, 'triax': 1}  e.g. [(0.224, 5), (0.243, 6), (0.267, 9), (0.288, 18)]
+47 188  183     1+  beta 0.242..0.242 mean 0.242  {'prol': 1}  e.g. [(0.242, 0)]
+48 192  187     1+  beta 0.256..0.256 mean 0.256  {'prol': 1}  e.g. [(0.256, 7)]
+49 196  191    14+  beta 0.226..0.363 mean 0.302  {'prol': 10, 'triax': 4}  e.g. [(0.226, 8), (0.242, 45), (0.272, 8), (0.285, 26), (0.288, 25), (0.291, 32)]
+50 200  196     1+  beta 0.279..0.279 mean 0.279  {'triax': 1}  e.g. [(0.279, 36)]
+51 204  201     4+  beta 0.279..0.332 mean 0.313  {'prol': 4}  e.g. [(0.279, 3), (0.311, 4), (0.33, 3), (0.332, 6)]
+52 208  207     1+  beta 0.317..0.317 mean 0.317  {'prol': 1}  e.g. [(0.317, 2)]
+53 212  211     2+  beta 0.290..0.344 mean 0.317  {'prol': 2}  e.g. [(0.29, 11), (0.344, 2)]
+54 216  216     1+  beta 0.271..0.271 mean 0.271  {'triax': 1}  e.g. [(0.271, 20)]
+55 220  220     2+  beta 0.262..0.291 mean 0.277  {'prol': 1, 'triax': 1}  e.g. [(0.262, 31), (0.291, 15)]
+56 224  225     1+  beta 0.261..0.261 mean 0.261  {'triax': 1}  e.g. [(0.261, 42)]
+57 228  229     1+  beta 0.251..0.251 mean 0.251  {'triax': 1}  e.g. [(0.251, 39)]
+58 232  233    12+  beta 0.196..0.304 mean 0.241  {'triax': 10, 'obl': 2}  e.g. [(0.196, 32), (0.203, 37), (0.219, 35), (0.222, 39), (0.226, 41), (0.241, 47)]
+59 236  238     6+  beta 0.200..0.243 mean 0.221  {'triax': 2, 'obl': 4}  e.g. [(0.2, 40), (0.2, 41), (0.222, 46), (0.222, 47), (0.242, 54), (0.243, 54)]
+60 240  243     4+  beta 0.204..0.226 mean 0.215  {'obl': 4}  e.g. [(0.204, 50), (0.205, 51), (0.226, 55)]
+("+" after the count: a sample of ties reached by single-site moves from the best pile found, capped; not all ties)
+time 174.3
+
+## (A) against measured |beta2| from B(E2) (A = 4u; N = Z where measured, else the most bound even-even isobar)
+ u   A  nucleus   meas|b2|  Q(2+) b   pile beta min..max (mean)  classes
+ 2   8  Z  4 N  4  0.106            1.362..1.362 (1.362)  {'prol': 1}
+ 3  12  Z  6 N  6  0.570     0.06   0.693..0.693 (0.693)  {'obl': 1}
+ 4  16  Z  8 N  8  0.349            0.000..0.000 (0.000)  {'sph': 1}
+ 5  20  Z 10 N 10  0.714    -0.23   0.355..0.651 (0.503)  {'prol': 1, 'obl': 1}
+ 6  24  Z 12 N 12  0.606    -0.29   0.000..0.000 (0.000)  {'sph': 1}
+ 7  28  Z 14 N 14  0.411     0.16   0.434..0.434 (0.434)  {'prol': 1}
+ 8  32  Z 16 N 16  0.312    -0.16   0.358..0.811 (0.547)  {'triax': 2, 'prol': 1}
+ 9  36  Z 18 N 18  0.252            0.297..0.633 (0.467)  {'triax': 3, 'obl': 1}
+10  40  Z 20 N 20  0.118            0.611..0.611 (0.611)  {'prol': 1}
+11  44  Z 22 N 22  0.288            0.449..0.859 (0.603)  {'triax': 2, 'prol': 1}
+12  48  Z 24 N 24  0.352            0.446..0.446 (0.446)  {'triax': 1}
+13  52  Z 26 N 26  0.230            0.000..0.403 (0.201)  {'sph': 1, 'obl': 1}
+14  56  Z 28 N 28  0.136            0.198..0.198 (0.198)  {'prol': 1}
+15  60  Z 28 N 32  0.205     -0.1   0.178..0.379 (0.279)  {'prol': 1, 'obl': 1}
+16  64  Z 32 N 32  0.257            0.000..0.295 (0.109)  {'triax': 1, 'sph': 1, 'obl': 1}
+17  68  Z 34 N 34  0.242            0.164..0.308 (0.236)  {'prol': 1, 'obl': 1}
+18  72  Z 36 N 36  0.332            0.148..0.148 (0.148)  {'obl': 1}
+19  76  Z 38 N 38  0.457            0.000..0.000 (0.000)  {'sph': 1}
+20  80  Z 34 N 46  0.232    -0.31   0.350..0.350 (0.350)  {'prol': 1}
+21  84  Z 36 N 48  0.153            0.350..0.350 (0.350)  {'prol': 1}
+22  88  Z 38 N 50  0.115            0.321..0.321 (0.321)  {'prol': 1}
+23  92  Z 40 N 52  0.100            0.299..0.389 (0.336)  {'triax': 1, 'prol': 1, 'obl': 1}
+24  96  Z 42 N 54  0.172     -0.2   0.327..0.327 (0.327)  {'obl': 1}
+25 100  Z 44 N 56  0.215    -0.44   0.343..0.343 (0.343)  {'triax': 1}
+26 104  Z 44 N 60  0.274    -0.78   0.333..0.397 (0.360)  {'triax': 3}
+27 108  Z 46 N 62  0.245    -0.58   0.310..0.310 (0.310)  {'triax': 1}
+28 112  Z 48 N 64  0.182    -0.37   0.395..0.395 (0.395)  {'prol': 1}
+29 116  Z 50 N 66  0.112     0.17   0.309..0.309 (0.309)  {'triax': 1}
+30 120  Z 50 N 70  0.107     0.02   0.271..0.355 (0.304)  {'triax': 1, 'obl': 2}
+31 124  Z 52 N 72  0.170    -0.45   0.279..0.279 (0.279)  {'obl': 1}
+32 128  Z 52 N 76  0.135    -0.22   0.298..0.298 (0.298)  {'obl': 1}
+33 132  Z 54 N 78  0.141            0.300..0.300 (0.300)  {'obl': 1}
+34 136  Z 56 N 80  0.125    -0.19   0.193..0.193 (0.193)  {'obl': 1}
+35 140  Z 58 N 82  0.102            0.098..0.250 (0.155)  {'triax': 1, 'obl': 3}
+36 144  Z 60 N 84  0.134    -0.15   0.100..0.100 (0.100)  {'obl': 2}
+37 148  Z 62 N 86  0.142     -1.0   0.054..0.054 (0.054)  {'obl': 1}
+38 152  Z 62 N 90  0.308   -1.666   0.000..0.000 (0.000)  {'sph': 1}
+39 156  Z 64 N 92  0.341    -1.93   0.085..0.085 (0.085)  {'prol': 1}
+40 160  Z 66 N 94  0.336      1.8   0.081..0.166 (0.124)  {'prol': 1, 'obl': 1}
+41 164  Z 66 N 98  0.349    -2.08   0.197..0.197 (0.197)  {'prol': 1}
+42 168  Z 68 N100  0.340            0.196..0.246 (0.223)  {'prol': 4}
+43 172  Z 70 N102  0.330    -2.22   0.254..0.254 (0.254)  {'prol': 1}
+44 176  Z 70 N106  0.306    -2.28   0.230..0.299 (0.262)  {'prol': 4}
+45 180  Z 72 N108  0.274     -2.0   0.262..0.262 (0.262)  {'triax': 1}
+46 184  Z 74 N110  0.234     -1.9   0.224..0.288 (0.255)  {'triax': 1, 'prol': 3}
+47 188  Z 76 N112  0.184    -1.46   0.242..0.242 (0.242)  {'prol': 1}
+48 192  Z 76 N116  0.164    -0.96   0.256..0.256 (0.256)  {'prol': 1}
+49 196  Z 78 N118  0.130     0.62   0.226..0.363 (0.302)  {'triax': 4, 'prol': 10}
+50 200  Z 80 N120  0.098     0.96   0.279..0.279 (0.279)  {'triax': 1}
+51 204  Z 80 N124  0.069      0.4   0.279..0.332 (0.313)  {'prol': 4}
+52 208  Z 82 N126  0.056     -0.7   0.317..0.317 (0.317)  {'prol': 1}
+53 212  Z 84 N128  0.030            0.290..0.344 (0.317)  {'prol': 2}
+54 216  Z 84 N132  0.068            0.271..0.271 (0.271)  {'triax': 1}
+55 220  Z 86 N134  0.127            0.262..0.291 (0.277)  {'triax': 1, 'prol': 1}
+56 224  Z 88 N136  0.179            0.261..0.261 (0.261)  {'triax': 1}
+57 228  Z 90 N138  0.228            0.251..0.251 (0.251)  {'triax': 1}
+58 232  Z 90 N142  0.248            0.196..0.304 (0.241)  {'triax': 10, 'obl': 2}
+59 236  Z 92 N144  0.271            0.200..0.243 (0.221)  {'triax': 2, 'obl': 4}
+60 240  Z 94 N146  0.290            0.204..0.226 (0.215)  {'obl': 4}
+correlation over u >= 5 of measured |beta2| with the pile mean beta: -0.097; with the pile min beta: -0.197; n = 56
+mean pile beta (u >= 20): 0.256; mean measured (same u): 0.191
+
+## (B) SU(3) of the oscillator shell (Sym^m(R^3) of the holons), exact plethysm
+four states per orbital state (two spins as the event of two x two kinds); spatial diagram [4,..,4,r];
+leading = largest C2 = l^2 + m^2 + l m + 3 l + 3 m; beta = sqrt(4 pi/5) sqrt(C2 + 3)/N0 (Draayer; classical in brackets)
+O-16   shell 1 n=12 [f]=[4, 4, 4] dim 1  leading [(0, 0)] C2=0  filling (0, 0)  beta 0.076 (0.000) gamma 30.0  | next [((0, 0), 1)]  | measured |b2| 0.349 Q(2+) None
+Ne-20  shell 2 n= 4 [f]=[4] dim 126  leading [(8, 0)] C2=88  filling (8, 0)  beta 0.302 (0.254) gamma 5.2  | next [((8, 0), 1), ((4, 2), 1), ((0, 4), 1), ((2, 0), 1)]  | measured |b2| 0.714 Q(2+) -0.23
+Mg-24  shell 2 n= 8 [f]=[4, 4] dim 1764  leading [(8, 4)] C2=148  filling (8, 4)  beta 0.304 (0.262) gamma 20.6  | next [((8, 4), 1), ((7, 3), 1), ((4, 6), 1), ((8, 1), 1)]  | measured |b2| 0.606 Q(2+) -0.29
+Si-28  shell 2 n=12 [f]=[4, 4, 4] dim 4116  leading [(12, 0), (0, 12)] C2=180  filling (12, 0)  beta 0.275 (0.244) gamma 3.7  | next [((12, 0), 1), ((0, 12), 1), ((9, 3), 1), ((3, 9), 1)]  | measured |b2| 0.411 Q(2+) 0.16
+S-32   shell 2 n=16 [f]=[4, 4, 4, 4] dim 1764  leading [(4, 8)] C2=148  filling (4, 8)  beta 0.212 (0.182) gamma 39.4  | next [((4, 8), 1), ((3, 7), 1), ((6, 4), 1), ((1, 8), 1)]  | measured |b2| 0.312 Q(2+) -0.16
+Ar-36  shell 2 n=20 [f]=[4, 4, 4, 4, 4] dim 126  leading [(0, 8)] C2=88  filling (0, 8)  beta 0.143 (0.120) gamma 54.8  | next [((0, 8), 1), ((2, 4), 1), ((4, 0), 1), ((0, 2), 1)]  | measured |b2| 0.252 Q(2+) None
+Ca-40  shell 2 n=24 [f]=[4, 4, 4, 4, 4, 4] dim 1  leading [(0, 0)] C2=0  filling (0, 0)  beta 0.023 (0.000) gamma 30.0  | next [((0, 0), 1)]  | measured |b2| 0.118 Q(2+) None
+Ti-44  shell 3 n= 4 [f]=[4] dim 715  leading [(12, 0)] C2=180  filling (12, 0)  beta 0.155 (0.138) gamma 3.7  | next [((12, 0), 1), ((8, 2), 1), ((6, 3), 1), ((4, 4), 1)]  | measured |b2| 0.288 Q(2+) None
+Cr-48  shell 3 n= 8 [f]=[4, 4] dim 70785  leading [(16, 4)] C2=396  filling (16, 4)  beta 0.203 (0.186) gamma 12.5  | next [((16, 4), 1), ((15, 3), 1), ((16, 1), 1), ((12, 6), 2)]  | measured |b2| 0.352 Q(2+) None
+Fe-52  shell 3 n=12 [f]=[4, 4, 4] dim 1557270  leading [(24, 0)] C2=648  filling (24, 0)  beta 0.232 (0.219) gamma 1.9  | next [((24, 0), 1), ((21, 3), 1), ((18, 6), 1), ((19, 4), 1)]  | measured |b2| 0.23 Q(2+) None
+Ni-56  shell 3 n=16 [f]=[4, 4, 4, 4] dim 9343620  leading [(20, 8)] C2=708  filling (20, 8)  beta 0.220 (0.206) gamma 17.0  | next [((20, 8), 1), ((22, 4), 1), ((24, 0), 1), ((18, 9), 1)]  | measured |b2| 0.136 Q(2+) None
+Zn-60  shell 3 n=20 [f]=[4, 4, 4, 4, 4] dim 16818516  leading [(20, 8), (8, 20)] C2=708  filling (20, 8)  beta 0.201 (0.189) gamma 17.0  | next [((20, 8), 1), ((8, 20), 1), ((17, 11), 1), ((11, 17), 1)]  | measured |b2| - Q(2+) -
+Ge-64  shell 3 n=24 [f]=[4, 4, 4, 4, 4, 4] dim 9343620  leading [(8, 20)] C2=708  filling (24, 0)  beta 0.185 (0.174) gamma 43.0  | next [((8, 20), 1), ((4, 22), 1), ((24, 0), 1), ((9, 18), 1)]  | measured |b2| 0.257 Q(2+) None
+Se-68  shell 3 n=28 [f]=[4, 4, 4, 4, 4, 4, 4] dim 1557270  leading [(0, 24)] C2=648  filling (12, 12)  beta 0.164 (0.155) gamma 58.1  | next [((0, 24), 1), ((3, 21), 1), ((6, 18), 1), ((4, 19), 1)]  | measured |b2| 0.242 Q(2+) None
+Kr-72  shell 3 n=32 [f]=[4, 4, 4, 4, 4, 4, 4, 4] dim 70785  leading [(4, 16)] C2=396  filling (4, 16)  beta 0.120 (0.110) gamma 47.5  | next [((4, 16), 1), ((3, 15), 1), ((1, 16), 1), ((6, 12), 2)]  | measured |b2| 0.332 Q(2+) None
+Sr-76  shell 3 n=36 [f]=[4, 4, 4, 4, 4, 4, 4, 4, 4] dim 715  leading [(0, 12)] C2=180  filling (0, 12)  beta 0.076 (0.067) gamma 56.3  | next [((0, 12), 1), ((2, 8), 1), ((3, 6), 1), ((4, 4), 1)]  | measured |b2| 0.457 Q(2+) None
+Zr-80  shell 4 n= 0 [f]=[] dim 1  leading [(0, 0)] C2=0  filling (0, 0)  beta 0.009 (0.000) gamma 30.0  | next [((0, 0), 1)]  | measured |b2| - Q(2+) -
+
+same nuclei, the pile (u = A/4):
+  O-16   pile beta 0.000..0.000 classes {'sph': 1}  | SU(3) [(0, 0)] beta 0.076  | meas 0.3488953664568781
+  Ne-20  pile beta 0.355..0.651 classes {'prol': 1, 'obl': 1}  | SU(3) [(8, 0)] beta 0.302  | meas 0.714253473066663
+  Mg-24  pile beta 0.000..0.000 classes {'sph': 1}  | SU(3) [(8, 4)] beta 0.304  | meas 0.6063946536358589
+  Si-28  pile beta 0.434..0.434 classes {'prol': 1}  | SU(3) [(12, 0), (0, 12)] beta 0.275  | meas 0.411399037970092
+  S-32   pile beta 0.358..0.811 classes {'triax': 2, 'prol': 1}  | SU(3) [(4, 8)] beta 0.212  | meas 0.31174676572775617
+  Ar-36  pile beta 0.297..0.633 classes {'triax': 3, 'obl': 1}  | SU(3) [(0, 8)] beta 0.143  | meas 0.252196330343641
+  Ca-40  pile beta 0.611..0.611 classes {'prol': 1}  | SU(3) [(0, 0)] beta 0.023  | meas 0.11756706776483755
+  Ti-44  pile beta 0.449..0.859 classes {'triax': 2, 'prol': 1}  | SU(3) [(12, 0)] beta 0.155  | meas 0.28823163969912774
+  Cr-48  pile beta 0.446..0.446 classes {'triax': 1}  | SU(3) [(16, 4)] beta 0.203  | meas 0.3520077864117344
+  Fe-52  pile beta 0.000..0.403 classes {'sph': 1, 'obl': 1}  | SU(3) [(24, 0)] beta 0.232  | meas 0.22976039335588
+  Ni-56  pile beta 0.198..0.198 classes {'prol': 1}  | SU(3) [(20, 8)] beta 0.220  | meas 0.13635162160861336
+  Zn-60  pile beta 0.178..0.379 classes {'prol': 1, 'obl': 1}  | SU(3) [(20, 8), (8, 20)] beta 0.201  | meas None
+  Ge-64  pile beta 0.000..0.295 classes {'triax': 1, 'sph': 1, 'obl': 1}  | SU(3) [(8, 20)] beta 0.185  | meas 0.25741641972119694
+  Se-68  pile beta 0.164..0.308 classes {'prol': 1, 'obl': 1}  | SU(3) [(0, 24)] beta 0.164  | meas 0.242274277384656
+  Kr-72  pile beta 0.148..0.148 classes {'obl': 1}  | SU(3) [(4, 16)] beta 0.120  | meas 0.33245989925118463
+  Sr-76  pile beta 0.000..0.000 classes {'sph': 1}  | SU(3) [(0, 12)] beta 0.076  | meas 0.45699491561817157
+  Zr-80  pile beta 0.350..0.350 classes {'prol': 1}  | SU(3) [(0, 0)] beta 0.009  | meas None
+
+## (B2) pseudo-SU(3) for heavy even-even nuclei (a reading): per kind, normal-parity valence in the pseudo shell,
+two states per pseudo-orbital (spin), share in normal parity = normal states / all states of the shell (uniform; put in);
+lambda scaled by (N~+1)/N~ per kind (Draayer, from memory); proton and neutron irreps added (stretched); beta as above.
+Sm-150  pi: N~=3 n=8 (10, 4)  nu: N~=4 n=4 (12, 2)  scaled (28.3,7.8)  beta 0.078 gamma 12.8  | measured 0.193
+Sm-152  pi: N~=3 n=8 (10, 4)  nu: N~=4 n=6 (18, 0)  scaled (35.8,5.3)  beta 0.089 gamma 7.8  | measured 0.308
+Sm-154  pi: N~=3 n=8 (10, 4)  nu: N~=4 n=6 (18, 0)  scaled (35.8,5.3)  beta 0.088 gamma 7.8  | measured 0.339
+Gd-156  pi: N~=3 n=8 (10, 4)  nu: N~=4 n=6 (18, 0)  scaled (35.8,5.3)  beta 0.086 gamma 7.8  | measured 0.341
+Gd-158  pi: N~=3 n=8 (10, 4)  nu: N~=4 n=8 (18, 4)  scaled (35.8,10.3)  beta 0.092 gamma 13.0  | measured 0.349
+Gd-160  pi: N~=3 n=8 (10, 4)  nu: N~=4 n=10 (20, 4)  scaled (38.3,10.3)  beta 0.095 gamma 12.3  | measured 0.351
+Dy-160  pi: N~=3 n=10 (10, 4)  nu: N~=4 n=8 (18, 4)  scaled (35.8,10.3)  beta 0.091 gamma 13.0  | measured 0.336
+Dy-162  pi: N~=3 n=10 (10, 4)  nu: N~=4 n=10 (20, 4)  scaled (38.3,10.3)  beta 0.094 gamma 12.3  | measured 0.341
+Dy-164  pi: N~=3 n=10 (10, 4)  nu: N~=4 n=10 (20, 4)  scaled (38.3,10.3)  beta 0.092 gamma 12.3  | measured 0.349
+Er-166  pi: N~=3 n=12 (4, 10)  nu: N~=4 n=10 (20, 4)  scaled (30.3,18.3)  beta 0.088 gamma 22.2  | measured 0.343
+Er-168  pi: N~=3 n=12 (4, 10)  nu: N~=4 n=12 (24, 0)  scaled (35.3,13.3)  beta 0.088 gamma 15.9  | measured 0.34
+Yb-172  pi: N~=3 n=12 (4, 10)  nu: N~=4 n=14 (20, 6)  scaled (30.3,20.8)  beta 0.088 gamma 24.1  | measured 0.33
+Yb-174  pi: N~=3 n=12 (4, 10)  nu: N~=4 n=16 (6, 20)  scaled (12.8,38.3)  beta 0.089 gamma 45.5  | measured 0.321
+Hf-178  pi: N~=3 n=14 (0, 12)  nu: N~=4 n=16 (6, 20)  scaled (7.5,41.0)  beta 0.085 gamma 51.0  | measured 0.279
+W-182   pi: N~=3 n=16 (2, 8)  nu: N~=4 n=18 (0, 24)  scaled (2.7,40.7)  beta 0.077 gamma 55.8  | measured 0.25
+W-186   pi: N~=3 n=16 (2, 8)  nu: N~=4 n=20 (4, 20)  scaled (7.7,35.7)  beta 0.071 gamma 49.6  | measured 0.227
+Os-190  pi: N~=3 n=16 (2, 8)  nu: N~=4 n=22 (4, 18)  scaled (7.7,33.2)  beta 0.065 gamma 49.0  | measured 0.178
+Pt-196  pi: N~=3 n=18 (0, 6)  nu: N~=4 n=24 (0, 18)  scaled (0.0,30.5)  beta 0.051 gamma 58.4  | measured 0.13
+Pb-208  pi: N~=4 n=0 (0, 0)  nu: N~=5 n=0 (0, 0)  scaled (0.0,0.0)  beta 0.000 gamma 30.0  | measured 0.056
+Ra-226  pi: N~=4 n=4 (12, 2)  nu: N~=5 n=8 (26, 4)  scaled (46.2,7.3)  beta 0.068 gamma 8.0  | measured 0.2
+Th-232  pi: N~=4 n=6 (18, 0)  nu: N~=5 n=12 (36, 0)  scaled (65.7,0.0)  beta 0.085 gamma 0.7  | measured 0.248
+U-234   pi: N~=4 n=6 (18, 0)  nu: N~=5 n=12 (36, 0)  scaled (65.7,0.0)  beta 0.084 gamma 0.7  | measured 0.265
+U-238   pi: N~=4 n=6 (18, 0)  nu: N~=5 n=14 (34, 6)  scaled (63.3,7.2)  beta 0.084 gamma 5.9  | measured 0.289
+Pu-240  pi: N~=4 n=8 (18, 4)  nu: N~=5 n=14 (34, 6)  scaled (63.3,12.2)  beta 0.087 gamma 9.2  | measured 0.29
+Pu-244  pi: N~=4 n=8 (18, 4)  nu: N~=5 n=18 (36, 6)  scaled (65.7,12.2)  beta 0.088 gamma 8.9  | measured 0.292
+Cm-248  pi: N~=4 n=10 (20, 4)  nu: N~=5 n=18 (36, 6)  scaled (68.2,12.2)  beta 0.089 gamma 8.6  | measured 0.297
+Sn-120  pi: N~=3 n=0 (0, 0)  nu: N~=3 n=12 (4, 10)  scaled (5.3,13.3)  beta 0.056 gamma 42.6  | measured 0.107
+Ba-140  pi: N~=3 n=4 (8, 2)  nu: N~=4 n=2 (8, 0)  scaled (20.7,2.7)  beta 0.058 gamma 7.7  | measured 0.135
+Nd-144  pi: N~=3 n=6 (12, 0)  nu: N~=4 n=2 (8, 0)  scaled (26.0,0.0)  beta 0.065 gamma 1.8  | measured 0.134
+Nd-150  pi: N~=3 n=6 (12, 0)  nu: N~=4 n=6 (18, 0)  scaled (38.5,0.0)  beta 0.090 gamma 1.2  | measured 0.285
+pseudo-SU(3) vs measured: correlation 0.886, mean ratio 0.31, n = 30
+pile (A divisible by 4) on the same heavy nuclei: [('Sm-152', np.float64(0.0), 0.308), ('Gd-156', np.float64(0.085), 0.341), ('Gd-160', np.float64(0.124), 0.351), ('Dy-160', np.float64(0.124), 0.336), ('Dy-164', np.float64(0.197), 0.349), ('Er-168', np.float64(0.223), 0.34), ('Yb-172', np.float64(0.254), 0.33), ('Pt-196', np.float64(0.302), 0.13), ('Pb-208', np.float64(0.317), 0.056), ('Th-232', np.float64(0.241), 0.248), ('Pu-240', np.float64(0.215), 0.29), ('Sn-120', np.float64(0.304), 0.107), ('Ba-140', np.float64(0.155), 0.135), ('Nd-144', np.float64(0.1), 0.134)]
+
+## (C) run 2209 out.txt present: False

@@ -1,0 +1,52 @@
+'Physics.Attach.Batch25.TheSquareOfTheCopies.pairD_eq_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.theta_eq_FourSeats' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.n7_eq_node6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.n8_eq_node7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.sMatVec_mulVec_eq_mir' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.sThetaMat_eq_sMatVec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.sThetaMat_mulVec_eq_mir' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4_eq_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4_2_eq_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4inv_eq_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4_mulVec_eq_mir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4_pow_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4_sq_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4_mul_C4inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4_preserves_E8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4_not_commute_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4_fixes_nodes_0_to_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4_eigenbasis_relations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4_charpoly_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4_charpoly_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4_fixes_40_roots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4_orbits_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.C4_sq_eq_commuting_refls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.c4FixedVecs_eq_C4inv_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.c4FixedVecs_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.c4FixedVecs_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.c4Gram_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.c4Frame_eq_C4_pow_daySum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch25.TheSquareOfTheCopies.c4_distinct_frames' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

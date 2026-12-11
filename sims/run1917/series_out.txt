@@ -1,0 +1,2 @@
+n(s) = 455*s**4/2 + 30*s**2 + 9   [s = i*theta (angle) or s = eta (rapidity)]
+in theta: n = 455*theta**4/2 - 30*theta**2 + 9

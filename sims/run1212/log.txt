@@ -1,0 +1,11 @@
+H1  phases on the four lines = a shift of the wave number + one hand angle (the mean): the law
+    cos E = cos th (cos b ccc - sin b sss) at the shifted wave number; smallest distance over 200 random cases
+    6.7e-16
+H2  three axis lines (six links): any three phases are a shift only; spectrum against the shifted one without phases
+    0.0e+00
+K   let fall from rest, turn th = 0.2 N; the hand angle 0.2
+    clock    hand angle fixed: speed, law     hand angle follows the clock: speed, law     Einstein sqrt(1-(N/N0)^2)     no hand angle: speed
+    0.97       0.17038  0.17059                 0.24166  0.24193                         0.24580                      0.24246
+    0.95       0.21864  0.21891                 0.30881  0.30907                         0.31382                      0.31073
+    0.92       0.27300  0.27329                 0.38894  0.38925                         0.39484                      0.39207
+    0.90       0.30476  0.30506                 0.43159  0.43192                         0.43786                      0.43527

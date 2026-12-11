@@ -1,0 +1,617 @@
+{
+ "rules": [
+  {
+   "id": "i-a",
+   "family": "i",
+   "desc": "ring distance to nearest node of S = a {34}",
+   "note": "",
+   "up": [
+    4.0,
+    2.0,
+    2.0
+   ],
+   "down": [
+    3.0,
+    2.0,
+    2.0
+   ],
+   "lepton": [
+    3.0,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "id": "i-b",
+   "family": "i",
+   "desc": "ring distance to nearest node of S = b {34}+{23}",
+   "note": "",
+   "up": [
+    2.0,
+    2.0,
+    0.0
+   ],
+   "down": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lepton": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "i-c",
+   "family": "i",
+   "desc": "ring distance to nearest node of S = c {34}+{01}",
+   "note": "",
+   "up": [
+    2.0,
+    0.0,
+    0.0
+   ],
+   "down": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lepton": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "i-d",
+   "family": "i",
+   "desc": "flat: every place touched by S = d path 0-1-2-3-4: n = 0",
+   "note": "excluded: no hierarchy by construction (not counted live)",
+   "up": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "down": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lepton": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "flat": true
+  },
+  {
+   "id": "i-e",
+   "family": "i",
+   "desc": "flat: every place touched by S = e star at 4: n = 0",
+   "note": "excluded: no hierarchy by construction (not counted live)",
+   "up": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "down": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lepton": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "flat": true
+  },
+  {
+   "id": "i-f",
+   "family": "i",
+   "desc": "flat: every place touched by S = f {34}+triangle: n = 0",
+   "note": "excluded: no hierarchy by construction (not counted live)",
+   "up": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "down": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lepton": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "flat": true
+  },
+  {
+   "id": "ii-Ca-antisym",
+   "family": "ii",
+   "desc": "chained ties, S = a {34}, up up_antisym",
+   "note": "",
+   "up": null,
+   "down": null,
+   "lepton": null
+  },
+  {
+   "id": "ii-Ca-sym",
+   "family": "ii",
+   "desc": "chained ties, S = a {34}, up up_sym",
+   "note": "",
+   "up": null,
+   "down": null,
+   "lepton": null
+  },
+  {
+   "id": "ii-Cb-antisym",
+   "family": "ii",
+   "desc": "chained ties, S = b {34}+{23}, up up_antisym",
+   "note": "",
+   "up": null,
+   "down": null,
+   "lepton": null
+  },
+  {
+   "id": "ii-Cb-sym",
+   "family": "ii",
+   "desc": "chained ties, S = b {34}+{23}, up up_sym",
+   "note": "",
+   "up": null,
+   "down": null,
+   "lepton": null
+  },
+  {
+   "id": "ii-Cc-antisym",
+   "family": "ii",
+   "desc": "chained ties, S = c {34}+{01}, up up_antisym",
+   "note": "",
+   "up": null,
+   "down": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lepton": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "ii-Cc-sym",
+   "family": "ii",
+   "desc": "chained ties, S = c {34}+{01}, up up_sym",
+   "note": "",
+   "up": null,
+   "down": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lepton": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "ii-Cd-antisym",
+   "family": "ii",
+   "desc": "chained ties, S = d path 0-1-2-3-4, up up_antisym",
+   "note": "",
+   "up": null,
+   "down": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lepton": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "ii-Cd-sym",
+   "family": "ii",
+   "desc": "chained ties, S = d path 0-1-2-3-4, up up_sym",
+   "note": "",
+   "up": [
+    2.0,
+    1.000001,
+    1.000001
+   ],
+   "down": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lepton": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "ii-Ce-antisym",
+   "family": "ii",
+   "desc": "chained ties, S = e star at 4, up up_antisym",
+   "note": "",
+   "up": null,
+   "down": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lepton": [
+    2.0,
+    2.0,
+    1.0
+   ]
+  },
+  {
+   "id": "ii-Ce-sym",
+   "family": "ii",
+   "desc": "chained ties, S = e star at 4, up up_sym",
+   "note": "",
+   "up": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "down": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lepton": [
+    2.0,
+    2.0,
+    1.0
+   ]
+  },
+  {
+   "id": "ii-Cf-antisym",
+   "family": "ii",
+   "desc": "chained ties, S = f {34}+triangle, up up_antisym",
+   "note": "",
+   "up": null,
+   "down": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lepton": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "ii-Cf-sym",
+   "family": "ii",
+   "desc": "chained ties, S = f {34}+triangle, up up_sym",
+   "note": "",
+   "up": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "down": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lepton": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "ii-Bb-antisym",
+   "family": "ii",
+   "desc": "two strengths mu = lambda^2, S = b2 {34}@lam + {23}@mu, up up_antisym",
+   "note": "",
+   "up": null,
+   "down": null,
+   "lepton": null
+  },
+  {
+   "id": "ii-Bb-sym",
+   "family": "ii",
+   "desc": "two strengths mu = lambda^2, S = b2 {34}@lam + {23}@mu, up up_sym",
+   "note": "",
+   "up": null,
+   "down": null,
+   "lepton": null
+  },
+  {
+   "id": "ii-Bc-antisym",
+   "family": "ii",
+   "desc": "two strengths mu = lambda^2, S = c2 {34}@lam + {01}@mu, up up_antisym",
+   "note": "",
+   "up": null,
+   "down": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lepton": [
+    2.0,
+    2.0,
+    1.0
+   ]
+  },
+  {
+   "id": "ii-Bc-sym",
+   "family": "ii",
+   "desc": "two strengths mu = lambda^2, S = c2 {34}@lam + {01}@mu, up up_sym",
+   "note": "",
+   "up": null,
+   "down": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lepton": [
+    2.0,
+    2.0,
+    1.0
+   ]
+  },
+  {
+   "id": "ii-Bf-antisym",
+   "family": "ii",
+   "desc": "two strengths mu = lambda^2, S = f2 {34}@lam + triangle@mu, up up_antisym",
+   "note": "",
+   "up": null,
+   "down": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lepton": [
+    2.0,
+    2.0,
+    1.0
+   ]
+  },
+  {
+   "id": "ii-Bf-sym",
+   "family": "ii",
+   "desc": "two strengths mu = lambda^2, S = f2 {34}@lam + triangle@mu, up up_sym",
+   "note": "",
+   "up": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "down": [
+    2.0,
+    2.0,
+    1.0
+   ],
+   "lepton": [
+    2.0,
+    2.0,
+    1.0
+   ]
+  },
+  {
+   "id": "iii-012-sum-others",
+   "family": "iii",
+   "desc": "n10 = (0, 1, 2) on the triple, n5bar = sum-others; up eps^(2 n10), down/lepton eps^(n10+n5)",
+   "note": "",
+   "up": [
+    4.0,
+    2.0,
+    0.0
+   ],
+   "down": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "lepton": [
+    3.0,
+    3.0,
+    3.0
+   ]
+  },
+  {
+   "id": "iii-012-const0",
+   "family": "iii",
+   "desc": "n10 = (0, 1, 2) on the triple, n5bar = const0; up eps^(2 n10), down/lepton eps^(n10+n5)",
+   "note": "",
+   "up": [
+    4.0,
+    2.0,
+    0.0
+   ],
+   "down": [
+    2.0,
+    1.0,
+    0.0
+   ],
+   "lepton": [
+    2.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "iii-013-sum-others",
+   "family": "iii",
+   "desc": "n10 = (0, 1, 3) on the triple, n5bar = sum-others; up eps^(2 n10), down/lepton eps^(n10+n5)",
+   "note": "",
+   "up": [
+    6.0,
+    2.0,
+    0.0
+   ],
+   "down": [
+    4.0,
+    4.0,
+    4.0
+   ],
+   "lepton": [
+    4.0,
+    4.0,
+    4.0
+   ]
+  },
+  {
+   "id": "iii-013-const0",
+   "family": "iii",
+   "desc": "n10 = (0, 1, 3) on the triple, n5bar = const0; up eps^(2 n10), down/lepton eps^(n10+n5)",
+   "note": "",
+   "up": [
+    6.0,
+    2.0,
+    0.0
+   ],
+   "down": [
+    3.0,
+    1.0,
+    0.0
+   ],
+   "lepton": [
+    3.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "iii-023-sum-others",
+   "family": "iii",
+   "desc": "n10 = (0, 2, 3) on the triple, n5bar = sum-others; up eps^(2 n10), down/lepton eps^(n10+n5)",
+   "note": "",
+   "up": [
+    6.0,
+    4.0,
+    0.0
+   ],
+   "down": [
+    5.0,
+    5.0,
+    5.0
+   ],
+   "lepton": [
+    5.0,
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "id": "iii-023-const0",
+   "family": "iii",
+   "desc": "n10 = (0, 2, 3) on the triple, n5bar = const0; up eps^(2 n10), down/lepton eps^(n10+n5)",
+   "note": "",
+   "up": [
+    6.0,
+    4.0,
+    0.0
+   ],
+   "down": [
+    3.0,
+    2.0,
+    0.0
+   ],
+   "lepton": [
+    3.0,
+    2.0,
+    0.0
+   ]
+  },
+  {
+   "id": "iii-024-sum-others",
+   "family": "iii",
+   "desc": "n10 = (0, 2, 4) on the triple, n5bar = sum-others; up eps^(2 n10), down/lepton eps^(n10+n5)",
+   "note": "",
+   "up": [
+    8.0,
+    4.0,
+    0.0
+   ],
+   "down": [
+    6.0,
+    6.0,
+    6.0
+   ],
+   "lepton": [
+    6.0,
+    6.0,
+    6.0
+   ]
+  },
+  {
+   "id": "iii-024-const0",
+   "family": "iii",
+   "desc": "n10 = (0, 2, 4) on the triple, n5bar = const0; up eps^(2 n10), down/lepton eps^(n10+n5)",
+   "note": "",
+   "up": [
+    8.0,
+    4.0,
+    0.0
+   ],
+   "down": [
+    4.0,
+    2.0,
+    0.0
+   ],
+   "lepton": [
+    4.0,
+    2.0,
+    0.0
+   ]
+  },
+  {
+   "id": "iii-124-sum-others",
+   "family": "iii",
+   "desc": "n10 = (1, 2, 4) on the triple, n5bar = sum-others; up eps^(2 n10), down/lepton eps^(n10+n5)",
+   "note": "",
+   "up": [
+    8.0,
+    4.0,
+    2.0
+   ],
+   "down": [
+    7.0,
+    7.0,
+    7.0
+   ],
+   "lepton": [
+    7.0,
+    7.0,
+    7.0
+   ]
+  },
+  {
+   "id": "iii-124-const0",
+   "family": "iii",
+   "desc": "n10 = (1, 2, 4) on the triple, n5bar = const0; up eps^(2 n10), down/lepton eps^(n10+n5)",
+   "note": "",
+   "up": [
+    8.0,
+    4.0,
+    2.0
+   ],
+   "down": [
+    4.0,
+    2.0,
+    1.0
+   ],
+   "lepton": [
+    4.0,
+    2.0,
+    1.0
+   ]
+  }
+ ]
+}

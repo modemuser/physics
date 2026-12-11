@@ -1,0 +1,19 @@
+=== T6 THE ENTROPY AND THE STEP (vs bound a <= 2.287 l_P, CRY-582) ===
+Prefactors c_0 per 2-comp Weyl mode (Batch 20 S6): {'W_wilson_r0.5': 0.19217, 'W_wilson_r1.0': 0.10229, 'W_local_r0.0': 0.40117}
+
+Species / Reading                                | N_2c | a/l_P(r=.5) | In <=2.287? | a/l_P(r=1) | B/M (4/a, r=.5)
+-------------------------------------------------------------------------------------------------------------------
+Bench: 1 Dirac (2 Weyl-2comp)                    |    2 |      1.2399 |        True |     0.9046 |          3.2261
+Bench: 16 Weyl-2comp (1 gen SO(10))              |   16 |      3.5070 |       False |     2.5586 |          1.1406
+ReadA: SM fermions 3x15 Weyl (no nu_R)           |   45 |      5.8814 |       False |     4.2909 |          0.6801
+ReadA: SM fermions 3x16 Weyl (with nu_R)         |   48 |      6.0743 |       False |     4.4317 |          0.6585
+ReadA: SM closed C_1 (128 wires / 2 = 64 pairs)  |   64 |      7.0140 |       False |     5.1172 |          0.5703
+ReadA: SM full (48 Weyl + 24 gauge hel + 2 Higgs) |   74 |      7.5420 |       False |     5.5025 |          0.5304
+ReadB: E8 root pairs (120 chi = 240/2)           |  120 |      9.6042 |       False |     7.0071 |          0.4165
+ReadB: E8 all 240 roots (240 2-comp)             |  240 |     13.5825 |       False |     9.9095 |          0.2945
+ReadB: E8 full 248 adjoint                       |  248 |     13.8070 |       False |    10.0733 |          0.2897
+
+Max 2-component modes inside a <= 2.287 l_P:
+  W_wilson_r0.5  : N_2comp <= 6 (Dirac <= 3)
+  W_wilson_r1.0  : N_2comp <= 12 (Dirac <= 6)
+  W_local_r0.0   : N_2comp <= 3 (Dirac <= 1)

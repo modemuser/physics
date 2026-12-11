@@ -1,0 +1,9 @@
+(a) links Gram (Lean convention): [[0, -1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, -1], [-1, -1, -1, 0]]  orthogonal to E8: True  embedding isometric: True
+    max |component| of the M-projection of the 240 roots (exact): 0
+    core convention: links orthogonal to E8: True ; max |<root, n_i>| over 240 roots x 4 links: 0
+(b) map F: zero-direction roots 40, distinct directions 26, rank 3, cube corners (+-s_i) among them 8/8
+(b) map E3: zero-direction roots 30, distinct directions 26, rank 3, cube corners (+-s_i) among them 0/8
+(b) map L: zero-direction roots 4, distinct directions 78, rank 3, cube corners (+-s_i) among them 8/8
+(b) map Lk: zero-direction roots 60, distinct directions 8, rank 2, cube corners (+-s_i) among them 0/8
+(c) frame-map vector of W^t a differs from that of a in 6246/6960 (root, t) cases
+(d) <W a, W b> = <a, b> on 60 x 60 roots: True

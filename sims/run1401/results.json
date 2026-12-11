@@ -1,0 +1,58 @@
+{
+ "a1": {
+  "sizes": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "patterns": 8188,
+  "every_wire_read_twice_each_way": true,
+  "T_new_is_N_minus_2T_minus_C_for_all": true,
+  "balanced_patterns": 1274,
+  "smallest_new_count_from_a_balanced_layer": 4,
+  "balanced_layers_handed_on_balanced": 0
+ },
+ "a2": {
+  "sizes": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "patterns": 8188,
+  "every_wire_read_twice_each_way": true,
+  "T_new_is_N_minus_2T_minus_C_for_all": true,
+  "balanced_patterns": 1274,
+  "smallest_new_count_from_a_balanced_layer": 4,
+  "balanced_layers_handed_on_balanced": 0
+ },
+ "a4": {
+  "sizes": [
+   2,
+   4,
+   8,
+   16
+  ],
+  "patterns": 65812,
+  "every_wire_read_twice_each_way": true,
+  "T_new_is_N_minus_2T_minus_C_for_all": true,
+  "balanced_patterns": 12948,
+  "smallest_new_count_from_a_balanced_layer": 0,
+  "balanced_layers_handed_on_balanced": 6
+ }
+}

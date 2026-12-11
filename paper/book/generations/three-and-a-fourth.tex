@@ -1,0 +1,142 @@
+\section{Three copies alike and a fourth apart}\label{three-and-a-fourth}
+
+The sixteen of the previous section is one generation. Here we ask how many such sixteens $E_8$ holds and whether its diagram treats them alike. It holds four, forming the $4$ of an $SU(4)$ on nodes 7, 8 and the node that affine $E_8$ adds, and it does not treat them alike: three are interchangeable and the fourth is set apart. We show this in the older labels, where a generation is a set of sixteen roots written $\mathbf{16}_1, \dots, \mathbf{16}_4$ and fixed by the coefficients on nodes 6, 7 and 8, and we follow it from $E_8$ up to $E_{13}$ and across to $E_{12}$. Whether the three are the three generations of the standard model, and the fourth something that must be heavy, is a reading, and we say what is against it.
+
+The element that does the work is the turn of three, $P = s_7 s_8$ of $E_8$'s Weyl group, which has order three.
+
+\textbf{Three alike, a fourth apart.} E8 holds four sixteens of one chirality, four generations, and its diagram does not treat them alike: three are alike and a fourth is apart. The trivalent node grades three of them at levels 0 to 3 and the fourth at $-6$ to $-3$; a root of the three uses node 6 once and a root of the fourth three times; and the turn of three carries the three round and fixes the fourth root by root:
+
+\[P = s_7 s_8, \qquad P^3 = 1, \qquad P:\ \mathbf{16}_1 \to \mathbf{16}_2 \to \mathbf{16}_3 \to \mathbf{16}_1, \qquad P\beta = \beta \ \text{ for every } \beta \in \mathbf{16}_4 .\]
+
+\textbf{In Lean.} These are theorems in Lean \mk{CRY-216, CRY-231, CRY-809, CRY-1540}.
+
+\textbf{The turn of four, and E12.} With the node that affine E8 adds, the $A_2$ of nodes 7 and 8 becomes an $A_3$ whose turn of four carries all four generations round (the section on the turn of four), and at E12 turning the generations turns the four null links:
+
+\[v(C_4\alpha) = (s_{10}s_{11}s_{12})^{-1}\,v(\alpha)\]
+
+for every vector of E8's lattice (Lean) \mk{CRY-1602}.
+
+\textbf{The fourth.} The fourth generation's weight is the link along the level (computed) \mk{CRY-1512}.
+
+\textbf{The reading.} That is the structure. The reading is that the three are the three generations of the standard model and the fourth something that must be heavy. Nothing in the charges makes it so: every generation's neutrino pairs with the Z's direction alike, the fourth as the three (the section on the fourth and the Z).
+
+\textbf{Labels.} The statements of this section are in the older labels, where a generation is a set of sixteen roots; in the tick's own labels the generations are places on a ring of five (the next section), and a word of 33 reflections carries the one set of labels onto the other.
+
+\paragraph{Four sixteens}
+The four generations of the sixteen are labelled by their coefficients on nodes 6, 7, 8:
+
+\[\mathbf{16}_1 = (1,0,0), \quad \mathbf{16}_2 = (1,1,0), \quad \mathbf{16}_3 = (1,1,1), \quad \mathbf{16}_4 = (-3,-2,-1) .\]
+
+The four labels add to nought, as the four weights of the fundamental representation of SU(4) do: in E8's decomposition under $\mathrm{SO}(10) \times \mathrm{SU}(4)$ the generations are the $(16, 4)$, their mirrors the $(\overline{16}, \bar 4)$, and the SU(4) has as its simple roots those of nodes 7, 8 and the extended node of affine E8. This is textbook. What the diagram adds is that it does not treat the four alike.
+
+\paragraph{The trivalent node sets one apart}
+Grade the roots by their coefficient $r_4$ on node 4, the trivalent node. The members of $\mathbf{16}_1, \mathbf{16}_2, \mathbf{16}_3$ sit at
+
+\[r_4 \in \{0, 1, 2, 3\} \quad (2, 6, 6, 2 \text{ members}), \qquad\text{and those of } \mathbf{16}_4 \text{ at}\quad r_4 \in \{-6, -5, -4, -3\} ,\]
+
+the mirrors at the negatives \mk{CRY-216}. Node 6 says the same thing in another way: every root of the three has $r_6 = 1$, every root of the fourth $r_6 = -3$ \mk{CRY-231, L CRY-679}. For each ordered pair of generations exactly one root of E8 carries the one onto the other, member by member; these twelve roots are the roots of the SU(4). Among the three they are $\pm\alpha_7$, $\pm\alpha_8$, $\pm(\alpha_7 + \alpha_8)$, all at $r_4 = 0$; into the fourth they sit at $r_4 = -6$ and out of it at $r_4 = 6$, and the one from $\mathbf{16}_3$ to $\mathbf{16}_4$ is minus the highest root \mk{CRY-216}.
+
+\paragraph{The three are alike}
+The reflections $s_7$ and $s_8$ swap $\mathbf{16}_1$ with $\mathbf{16}_2$ and $\mathbf{16}_2$ with $\mathbf{16}_3$, keep $r_4$ and every label of colour, weak isospin, hypercharge and electric charge, and fix $\mathbf{16}_4$; so the three can be permuted in all six ways with everything kept \mk{CRY-232, CRY-254}. The swaps are theorems in Lean; that the maps keeping the grading by node 4, the fifth storey and the fourth generation act on the three in all six ways is computed, not Lean \mk{CRY-232}. Their product $P = s_7 s_8$, the turn of three, has order 3, cycles the three, and fixes the fourth root by root \mk{CRY-809}. It fixes a root exactly when the root's products with $\alpha_7$ and $\alpha_8$ are both zero, which holds for 72 of the 240 roots, among them all sixteen of the fourth generation; and in affine E8 the reflections of nodes 7 and 8 do not change a root's level (Lean) \mk{CRY-1540}. What tells the three apart is only the coefficients on nodes 7 and 8.
+
+The fourth is the three together. Every member of the mirror of $\mathbf{16}_4$ is a sum of one member of each of $\mathbf{16}_1, \mathbf{16}_2, \mathbf{16}_3$,
+
+\[\beta = \beta_1 + \beta_2 + \beta_3, \qquad \beta_i \in \mathbf{16}_i ,\]
+
+in exactly 60 ways, the same number for every member, and in each way exactly two of the three pairs meet \mk{CRY-250}. The 60 is the form's own number; that the four weights of the SU(4) add to nought, which makes such sums possible, is textbook.
+
+\paragraph{One level on}
+In affine E8, whose roots are $\beta + n\delta$ with $\delta$ the null root and $n$ a whole number (the chapter on the frame returns to it), take the reflections in $\alpha_7$, $\alpha_8$ and the extended node. They swap $\mathbf{16}_1$ with $\mathbf{16}_2$, $\mathbf{16}_2$ with $\mathbf{16}_3$ and $\mathbf{16}_3$ with $\mathbf{16}_4$, keeping all labels. The orbit of a member of $\mathbf{16}_1$ at coefficient $n$ of $\delta$ is its four counterparts: in $\mathbf{16}_1, \mathbf{16}_2, \mathbf{16}_3$ at $n$, and in $\mathbf{16}_4$ at $n + 1$ \mk{CRY-254}. The quantity kept is
+
+\[4n + \langle \beta, \omega_6 \rangle ,\]
+
+with $\omega_6$ the fundamental weight of node 6. The pairing $\langle \beta, \omega_6\rangle$ is $1, 1, 1, -3$ on members of $\mathbf{16}_1, \mathbf{16}_2, \mathbf{16}_3, \mathbf{16}_4$, so the counterpart in $\mathbf{16}_4$ keeps the quantity only by standing one step on. Which generation stands one step on rests on two put-ins, the sign that tells matter from its mirror and the base, and the numbering of the generations is put in \mk{CRY-254}.
+
+On E8's own lattice the same split shows as a screw. Let $T x = P x + \theta$, with $\theta$ the highest root. Then
+
+\[T^3 x = x + \omega_6 , \qquad \theta + P\theta + P^2\theta = \omega_6 = (6, 9, 12, 18, 15, 12, 8, 4)\]
+
+in root coordinates, and the advance of a root along it, $\langle \beta, \omega_6\rangle = r_6(\beta)$, is $+1$ on $\mathbf{16}_1, \mathbf{16}_2, \mathbf{16}_3$, $-1$ on their mirrors, $-3$ on $\mathbf{16}_4$ and $0$ on the roots of the forces \mk{CRY-679}. These are theorems; the statement with the extended node built in, as a translation along $\delta$, is not.
+
+\paragraph{The turn of three inside the turn of four}
+The turn of three is the Coxeter element of the $A_2$ on nodes 7 and 8. Add the node that affine E8 brings, the reflection in the highest root $\theta$, and the $A_2$ becomes an $A_3$ whose Weyl group has order 24. Its turn of order four, $C_4 = s_\theta s_8 s_7$, carries all four generations round, and with the tick it gives a matter root four day sums one apart; that is the subject of the section on the turn of four \mk{CRY-1540}. Every element of that group fixes $\alpha_1$, $\alpha_3$ and $\alpha_4$, which are perpendicular to nodes 7, 8 and $\theta$. The statements above, the hub's levels, the swaps and the turn of three keeping every label, follow from the $A_2$ sitting inside this $A_3$ and fixing nodes 1 to 5 (computed; a sorting of the earlier records by hand) \mk{CRY-1546, CRY-1549}.
+
+At E12 the same four meet the four links. On the chain of nodes 7 to 12 the four generations and the four null links are weights of one $A_6$: the generations are $e_1, \dots, e_4$, the links $e_4, \dots, e_7$ shifted by one common null vector. They share exactly one weight, $e_4$: the fourth generation, the one the turn of three fixes, is the link along the level (computed) \mk{CRY-1512}. Lay a root's four day sums, one for each generation, on the four links, $v(\alpha) = \sum_i f_i\,n_i$. Then
+
+\[v(C_4\alpha) = (s_{10}s_{11}s_{12})^{-1}\,v(\alpha)\]
+
+for every vector of E8's lattice: turning the generations is the links' own turn of four (Lean) \mk{CRY-1602}. What carries the statement is that both turns have order four; which generation goes with which of the other three links is not fixed by it. The sections on the row of seven and on one frame and four take this up.
+
+\paragraph{The no-go theorem for E8}
+Lisi proposed placing gravity and the standard model together inside a real form of E8 \cite{lisi2007}. Distler and Garibaldi proved that this cannot work \cite{distler2009}. Their setting is a real Lie group $E$, a real form of E8 or complex E8 taken as a real group, with two subgroups: a generation of $SL(2, \mathbb C)$, the double cover of the Lorentz group, and a gauge group $G$. They ask three things: that $G$ is connected, compact and commutes with $SL(2, \mathbb C)$; that the Lie algebra of $E$, decomposed as $\bigoplus m \otimes n \otimes V_{m,n}$ under $SL(2, \mathbb C) \times G$, has $V_{m,n} = 0$ for $m + n > 4$, so that nothing of spin higher than gravity's appears; and that $V_{2,1}$, the left-handed fermions, is a complex representation of $G$, that is, the theory is chiral. Their theorem is that no such pair of subgroups exists in complex E8 or in any real form: wherever the first two conditions hold, $V_{2,1}$ has a self-conjugate structure. A separate count shows that the fermions of three generations, $2 \times 2 \times 45 = 180$ dimensions, do not fit in the $-1$ eigenspace of the centre of $SL(2, \mathbb C)$, which has dimension 112 or 128 in a real form of E8. Two things bear on it; the second is qualified by the later analysis of the walk's two hands in the section on the two chiralities \mk{CRY-1203}.
+
+First, the theorem's first hypothesis is not met. In the chapter on spacetime the directions of spacetime are four null vectors of E12 orthogonal to E8's lattice; every reflection of E8 fixes each of them, and the group of their span holds real boosts. No $SL(2, \mathbb C)$ sits inside E8 (computed) \mk{CRY-832}.
+
+Second, the mirrors. A $\chi$, in the reading of the chapter on the chronon, is a root together with its opposite: one object for each pair $\{e, -e\}$, and so, once walkers run on the roots, one walker for each pair. On the walk of the chapter on quantum mechanics the step's one local conjugation takes the left-handed walker on $e$ to the right-handed walker on $-e$ (computed) \mk{CRY-832}. So $\{L(e), R(-e)\}$ is one Weyl field with its antiparticle. It does not follow that the opposite root is no second field: the right hand of a root carries that root's own charges, a root's two hands $L(e)$, $R(e)$ are a vector-like Dirac pair, and the W's vertex acts on either hand, so the step does not force the hand of the weak force (computed) \mk{CRY-1203}. On the 256 wires over the 128 matter roots, in the older labels, the weak hops and the bracket hops with a hand flip leave two sets of $128$ closed, one with V $-$ A and its parity image with V $+$ A, which the swap $X_{16}$ exchanges; the walk's own mass coupling joins the two [CRY-1243, Lean; CRY-1203]. Keeping one closed set is therefore a choice made by hand, and it is what makes a root and its opposite one object and not two. What remains is a statement about the 128 matter roots, those with odd $r_6$, and it is a theorem \mk{CRY-838}. They are two sets of 64, $M_+$ (the four generations) and $M_- = -M_+$. If $S$ is a set of matter roots holding exactly one of $e$ and $-e$ for every matter root $e$, and every reflection in one of the 52 roots of $\mathrm{SO}(10) \times \mathrm{SU}(4)$ maps $S$ to itself, then
+
+\[S = M_+ \quad\text{or}\quad S = M_- :\]
+
+the content is one chiral set of four sixteens. For two members $e_1, e_2$ of $M_+$, the sum $e_1 + e_2$ is never nought and never a matter root; it is a root exactly when the two lie in different generations and pair to $-1$, and it is then one of the sixty roots of the $(10, 6)$, of Higgs shape; for each member and each other generation exactly one partner gives a sum with no colour and no electric charge \mk{CRY-838}. A mass then cannot join a member to itself and must join two members of different generations along a Higgs-shaped root; that step is argued in words, not in Lean \mk{CRY-832, CRY-838}. What is assumed is the definition of the $\chi$ as one object for a root with its opposite, which in the walk's terms is the keeping of one closed set of wires, and that the gauge symmetry maps the set of particles to itself; the walk's dynamics alone forces neither \mk{CRY-832, CRY-1203, CRY-1243}.
+
+\paragraph{The two sets of labels, scored side by side}
+Two sets of labels for the roots are carried, and neither is chosen. The tick's own labels are read off the tick itself (the section on the three clocks) and take the places of a ring of five as the generations. The older labels are those of the sections above, with the four generations fixed by nodes 6, 7, 8; with them go two conjugate elements, the tick and the turn $T_H$ with the hub left out. Both were put through one code with the same eight items (computed, with the spectra from singular values of random backgrounds in double precision) \mk{C CRY-1007}.
+
+\begin{center}\small\begin{tabular}{p{.2\linewidth}p{.38\linewidth}p{.38\linewidth}}\hline
+ & The tick's own labels & The older labels \\ \hline
+Sixteens & $20$ overlapping; $100$ matter roots, anomalous ($|SU(3)^3| = 5$, $\sum Y'^3 = -25/36$; the sign is the orientation of colour) & four disjoint, each anomaly free, split $3 + 1$ by hub level \\
+Generations & two and two on the ring, never three and one & three and one \\
+The turn of three $s_7 s_8$ keeps all labels & $72$ of $240$ roots & $240$ of $240$ \\
+Matter against mirror & not separated by any linear turn & not separated by any linear turn \\
+Mass matrices from the bracket & leptons and down $(s_0, s_1, s_1, s_2, s_2)$ with $s_0^2 = s_1^2 + s_2^2$, so Koide's $Q \le \tfrac12$ & $(s_1, s_1, s_2, s_2)$ in all four sectors; the diagonal of E12 splits them $3 + 1$ under $T_H$ \\
+Mixing & order one everywhere & the tri-bimaximal pattern with its zero on the heaviest mode; no mixing at zero twist \\
+Koide's ratio and phase & $Q \le \tfrac12$ for every background ($0.352$ for uniform backgrounds, $0.439$ the largest in $500$ draws), never $\tfrac23$ & a $3\times3$ circulant forces the phase $\pm\pi/2$; with a heavy fourth generation, $2/9$ needs $d_4 b/c^2 = \tan\tfrac29$ \\
+The tick applied & electron to neutrino, eigenstates half and half & $H_0$ carries the electron root to a neutrino, a Higgs-shaped root and others ($\langle Q\rangle = -0.1$) \\
+\hline\end{tabular}\end{center}
+
+Neither set of labels gives three generations, or the phase $2/9$, from the roots. The tick's own labels fail Koide's ratio by a bound ($Q \le \tfrac12$) and have twenty light neutral roots that change generation; the older labels have the three and one and the tri-bimaximal pattern, and need their triangle phase tuned. The forces of the tick's own labels together with the generations of the older ones are excluded in all $256$ orders \mk{CRY-979}. This scoring is an exploration from before the five were found, and the measured patterns it was set against are from memory, not fitted \mk{CRY-1007}; the mass tables in the tick's own labels are now those of the chapter on the masses.
+
+\paragraph{The two sets of labels against each other}
+Both were then set in one frame, by the word $g$ of $40$ reflections with $gWg^{-1} = H$ and $g\gamma = -\alpha_2$ (rebuilt from the Lean word and checked) \mk{CRY-1040, CRY-1054}. This $g$ carries the tick onto the turn with the hub left out. It is not the element that carries the labels: that is a different word, of 33 reflections, under which hypercharge, weak isospin and the colour class agree on all 240 roots, and no element does both (the next section) \mk{CRY-1580, CRY-1642}. What follows compares through $g$. Write $G_A$ for the group of the tick's own labels (its colour $C_A$, the $SU(2)$ of $\gamma$, $Y_A = f/6$) and $G_B$ for the group of the older labels (colour $C_B$, the $SU(2)$ of $\alpha_2$, $Y_{\rm old}$). The comparison is computed exactly, by count.
+
+\emph{The dictionaries agree in colour and weak isospin and differ in hypercharge.} On all $240$ roots the older labels give the colour and the weak isospin of the dictionary of the turn with the hub left out: its clock of three is the old gluons, $g(C_A) = C_B$. They differ in hypercharge: $Y_H = -h/6$ with $h = \langle\alpha, \omega_4\rangle$, $Y_{\rm old} = -\tfrac56 r_4 + r_5$ (Lean on all $240$ roots) \mk{CRY-1081}, and
+
+\[Y_H - Y_{\rm old} = \tfrac23 r_4 - r_5, \qquad \text{squared length } \tfrac43,\]
+
+which depends on the kind: $-\tfrac13, \tfrac13, -\tfrac23, 0, -1, 0$ for $Q, u^c, d^c, L, e^c, \nu^c$ in generations one to three and $\tfrac23, \tfrac43, \tfrac13, 1, 0, 1$ in generation four. So the kinds differ: $13$ of the $128$ matter and mirror roots of the older labels keep their kind. The six gluons of the tick's own labels are old quark colour states of generations two and three and two triplets, not carriers; its $W$ is two old Higgs-shaped roots; the old generation is a function of none of eleven features of the tick's dictionary that were tried, and an old sixteen overlaps a sixteen of the tick's own labels in at most three of its sixteen roots (four with a conjugate sixteen) \mk{CRY-1054}.
+
+*Four $SU(3)$s.* E8 contains $11\,200$ sets of four mutually orthogonal $A_2$, and the stabiliser of one, of order $62\,208$, permutes the four as $S_4$ ($11\,200 \times 62\,208 = |W(E_8)|$, so the sets form one orbit; the lattice sum of the four has index $9$ in E8, which for the unimodular E8 and four $A_2$ is $\sqrt{3^4}$, checked on a sample of $500$ sets). The two colours are not orthogonal: $C_A$ and $C_B$ together generate a $D_4$. Exactly one such set contains the old colour and the family $A_2$ (the carriers among the generations one to three); its other two contain $\alpha_2$ (left-like) and the roots $e^c$, $\nu^c$ of the fourth generation (right-like). So exactly one such set can be read as colour, family, left and right, and the $S_4$ of the generations keeps no set of four: it permutes four such sets, one for each generation left out, which share colour, left and right. Neither the tick nor the turn with the hub left out keeps any set of four. Colour and family are not exchanged between the two sets of labels. In each such set the $216$ non-adjoint roots are four conjugate pairs $27 + \overline{27}$, so $248 = 32 + 8\times27$ \mk{CRY-1098}.
+
+\emph{Anomalies.} The cubic and mixed anomalies, the gravitational one and Witten's are, in the order $SU(3)^3$, $SU(3)^2Y$, $SU(2)^2Y$, $Y^3$, gravitational, Witten:
+
+\begin{center}\begin{tabular}{p{0.5\linewidth}llllll}\hline
+group on & $SU(3)^3$ & $SU(3)^2Y$ & $SU(2)^2Y$ & $Y^3$ & grav. & Witten \\ \hline
+$G_B$, the old matter & 0 & 0 & 0 & 0 & 0 & 0 \\
+$G_A$, the $100$ matter roots of the tick's own labels & 5 & $5/3$ & $-5/2$ & $-25/36$ & 0 & odd \\
+$G_A$, the old matter & 3 & $1/3$ & 0 & 0 & 0 & 0 \\
+$H$ with $Y_H$, the old matter & 0 & 0 & 0 & 6 & 0 & 0 \\
+\hline\end{tabular}\end{center}
+
+The old matter is not closed under $G_A$. The image $g^{-1}(\text{old matter})$ under $G_A$ fails only in $Y^3$ and is anomaly free with a different $U(1)$, $Y_A/5 - c_m$, which marks two adjacent objects of the turning five, $m = 1$ and $2$ with sign $-$ (for a given $g$ the six sums vanish; the sign $+$ never works, and no object of the still five does): the centraliser of $W$ has order $60$, and over the $60$ conjugators each of the five objects is marked $24$ times \mk{CRY-1054, CRY-1093}. Nothing of the kind is found for the tail $A_4$: none of its objects is even a singlet \mk{CRY-1025}. The mark is a pair of neighbours in the ring of five, a new fact to understand; this is computed, and that the six sums vanish on the $64$ chiral roots exactly for $m \in \{1,2\}$ with the sign $-$, in both sets of labels, is a Lean theorem on integer data (outward order only). We also asked whether this gives three and a fourth, with an exact count over all subsets: summed over the five places, generations one, two and three each peak on one unmarked place ($0$, $4$, $3$) and generation four alone is positive on the marked pair and nowhere else, and $s_7s_8$ cycles the three unmarked places and fixes the two marked ones; so the marked pair does place the fourth generation against the other three. It does not count them: under the marking charge every single generation is anomaly free and so are all $15$ nonempty sets of generations, one to four, and a set of the ring of five made of tens at its places with a $\bar5$ on each pair of them is anomaly free under hypercharge for exactly the sets of three places ($10$ of $10$, $45$ roots) and under none of the $31$ sets for the marking charge. The two counts, three unmarked places and four generations, do not meet in one theorem. Computed exactly, not in Lean. No chiral set tried is free under both $G_A$ and $G_B$, and since the two do not commute they form no product group.
+
+\emph{The forces of the tick's own labels break the old matter.} The root steps of $G_A$ send the old matter to the mirror ($32$ of $88$ for $C_A$, all $32$ for $\gamma$) or to roots that are not matter, never to old matter. This is why the forces of the tick's own labels together with the generations of the older labels failed \mk{CRY-979, CRY-1054}.
+
+Both hold as one class related by $g$, with a conjugate dictionary, not as one set of labels at once; we carry both and choose neither. The failed guesses: hypercharge differing by a generation offset only; $C_A$ orthogonal to $C_B$; colour and family exchanged; $g^{-1}(\text{old matter})$ anomaly free under the tick's own hypercharge. Open: the $U(1)$ that makes four generations anomaly free in the tick's own labels marks two adjacent ones of the five turning objects, and why a pair, and whether the ring of five then gives the choice a meaning (the pair lines up with the fourth generation but does not select it by anomaly counting); the $D_4$ shared by the two colours. Conventions: $3$ against $\bar3$; the sign of every $SU(3)^3$ entry above and in the table of the two sets of labels is that choice (the table of anomalies counts a fundamental as $+1$, which gives $+5$ for the tick's own labels' hundred, and $-5$ when $3$ and $\bar3$ are exchanged).
+
+\emph{How far the two elements are from commuting.} The groups generated by matching powers of the tick $W$ and of the turn $H$ with the hub left out are those of the section on the two turns that braid: the two half days $W^{15}, H^{15}$ generate a group of order $6$, the two clocks of three $W^{10}, H^{10}$ one of order $24$, the two clocks of five $W^6, H^6$ one of order $600$, and $W^5, H^5$ one of order $144$; the closures for the powers $W^3, W^2, W$ with their partners exceed the search limit of $100\,000$ \mk{CRY-1099}. The identifications ($S_3$, $SL(2,3)$, $SL(2,5)\times C_5$, $SL(2,3)\times S_3$) are there by order and the profile of element orders, not proved isomorphisms, and only powers dividing $30$ were tried. In words of $W$ and $H$ the distance from $+\gamma$ to $\pm\alpha_2$ is $7$ and $6$, from $\alpha_5$ to $\gamma$ $5$, and from $\theta$ to $\alpha_2$ $4$, the least found with words up to length $8$. A prediction failed: the two clocks of three generate a group of order $24$, not $3$ or $12$ \mk{CRY-1099}. With nodes $3, 5, 6$ of the hub-less word inverted, the torus defect of the conjugator vanishes on all $248$ states and the table above is unchanged, which on the lattice part holds by construction \mk{CRY-1091}.
+
+\paragraph{Above E8}
+Continue the chain of nodes past 8. At $E_{13}$ the Coxeter element has a four-dimensional invariant subspace on which its eigenvalues are primitive eighth roots of unity. Projected onto it, the members of $\mathbf{16}_1, \mathbf{16}_2, \mathbf{16}_3$ have one and the same distribution of squared lengths and lie on one orbit, while $\mathbf{16}_4$ lies off it; the fifth power of $E_{10}$'s Coxeter element splits the four as three and one as well. Both hold for every bipartite ordering of the nodes \mk{CRY-295}. Other operators split the four otherwise: blindness to node 6 as one and three, the extended node as two and two, and the eigenvector of the largest eigenvalue of the Coxeter element of $E_{10}$ to $E_{13}$ into four, in an order that depends on the ordering. So there is no single three-and-one theorem for all operators. The rational statements (the pocket at $E_{13}$ for every power of either ordering, the fifth power at $E_{10}$, one and three, two and two) are theorems in Lean \mk{L CRY-928}; the split along the eigenvector of the largest eigenvalue is computed, the eigenvector to sixty digits, and is not in Lean \mk{D CRY-295}.
+
+\paragraph{What is open}
+That the three are the three generations of the standard model, and the fourth something else, is a reading \mk{CRY-438}. Not shown:
+
+\begin{itemize}
+\item What the fourth sixteen is. For the model to hold it must be heavy; the number of light neutrinos is measured to be three, and the fourth's neutrino pairs with the Z as the three do (the section on the fourth and the Z) \mk{CRY-1576}.
+\item Why the three are turned by the pair of nodes at the arm's end and not by another pair \mk{CRY-1540}.
+\item The screw of the three on the stack, with the closing node built in, as a shift along the null direction \mk{CRY-679}.
+\item That the four weights of E12's row of seven are the same four generations; one is shown to be shared, the fourth \mk{CRY-1546, CRY-1512}.
+\item The $U(1)$ that makes four generations anomaly free in the tick's own labels marks a pair of neighbours on the ring of five: why a pair, and whether the ring gives the choice a meaning; the $D_4$ shared by the two colours \mk{CRY-1093, CRY-1054}.
+\item A single statement of three and one for all operators above E8: there is none \mk{CRY-295}.
+\end{itemize}
+
+\paragraph{What is put in.} Which nodes carry which forces and carriers \mk{CRY-027}, and the physical readings of the older labels: three generations against a fourth copy, the Weinberg angle at tree level and its running at one loop, the Higgs and the unbroken photon, CP from the Chevalley basis and a Peccei–Quinn anomaly, and colour singlets, asymptotic freedom and confinement \mk{CRY-438}.

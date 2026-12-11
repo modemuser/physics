@@ -1,0 +1,25 @@
+S1  any signal in time: squares inside + squares sent out so far - squares put in so far (largest over 200 ticks); and the most the inside ever held of what was put in
+    two           9.1e-13 ; share of the squares put in held inside at most 0.072
+    loop of four  1.4e-12 ; share of the squares put in held inside at most 0.186
+    ball of 15    3.6e-12 ; share of the squares put in held inside at most 0.265
+    ball of 27    7.3e-12 ; share of the squares put in held inside at most 0.200
+    ball of 59    7.3e-12 ; share of the squares put in held inside at most 0.323
+    ball of 89    1.1e-11 ; share of the squares put in held inside at most 0.219
+S2  steady signal of size one on one outer link, every pitch, hidden fillings left out (the signal cannot reach them):
+      (check: step keeps the part that shows: 0.0e+00 ; signal enters only it: 0.0e+00)
+    two           largest size on an inner link 0.5714 (pitch 0.000 of a turn) ; squares held inside per unit signal 0.510 ; slowest leak 0.7500 a tick
+      (check: step keeps the part that shows: 9.4e-16 ; signal enters only it: 3.3e-16)
+    loop of four  largest size on an inner link 0.4167 (pitch 0.000 of a turn) ; squares held inside per unit signal 0.639 ; slowest leak 0.7071 a tick
+      (check: step keeps the part that shows: 4.5e-16 ; signal enters only it: 2.2e-16)
+    ball of 15    largest size on an inner link 0.3250 (pitch 0.750 of a turn) ; squares held inside per unit signal 0.700 ; slowest leak 0.8660 a tick
+      (check: step keeps the part that shows: 5.4e-16 ; signal enters only it: 3.3e-16)
+    ball of 27    largest size on an inner link 0.6719 (pitch 0.250 of a turn) ; squares held inside per unit signal 5.867 ; slowest leak 0.8660 a tick
+      (check: step keeps the part that shows: 8.0e-16 ; signal enters only it: 3.9e-16)
+    ball of 59    largest size on an inner link 0.4523 (pitch 0.750 of a turn) ; squares held inside per unit signal 5.033 ; slowest leak 0.9736 a tick
+      (check: step keeps the part that shows: 6.1e-16 ; signal enters only it: 5.0e-16)
+    ball of 89    largest size on an inner link 0.7964 (pitch 0.750 of a turn) ; squares held inside per unit signal 21.048 ; slowest leak 0.9917 a tick
+ball of  89 places, Q = 248: slowest leak 0.9917 a tick ; largest size on an inner link 0.7964 ; squares inside per unit signal 21.0
+ball of 137 places, Q = 296: slowest leak 0.9948 a tick ; largest size on an inner link 0.5772 ; squares inside per unit signal 19.0
+ball of 169 places, Q = 296: slowest leak 0.9938 a tick ; largest size on an inner link 0.4651 ; squares inside per unit signal 10.6
+ball of 229 places, Q = 440: slowest leak 0.9974 a tick ; largest size on an inner link 0.7414 ; squares inside per unit signal 32.5
+ball of 331 places, Q = 488: slowest leak 0.9981 a tick ; largest size on an inner link 0.6134 ; squares inside per unit signal 45.5

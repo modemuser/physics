@@ -1,0 +1,116 @@
+c0 = 0.0301747682028 + 0.287093742003*I ; c0^2 = (-1)**(14/15)/12 = -(1/12) e^{-i tau}: True
+<e^{-i tau u}> = 15*(-I + (-1)**(13/30))/pi = 0.992705199607 - 0.104337520849*I ; = e^{-i pi/30} sinc(pi/30): 0.e-125 + 0.e-125*I
+uniform on [0,1]: mean 1/2 variance 1/12 std sqrt(3)/6
+discrete thirty: mean 29/2 ticks, variance 899/12 ticks^2; std over range: sqrt(2697)/180 = 0.28851472
+A = e^{-i tau u}: |<A>| = 0.9981732974 + 0.e-16*I ; std(A) = 0.06041579608 + 0.e-19*I ; std(A)/tau = 0.2884641776 + 8.367605572e-21*I (1/sqrt12 = 0.2886751346 )
+Cov(u, A) = -0.001822365988 - 0.01733865418*I ; /(tau/12) = -0.10441388 - 0.99343171*I
+<m|x|m+k> (k != 0) = -I/(2*pi*k) ; diagonal 1/2; sum over k != 0 of |.|^2 = 1/12 = the variance 1/12
+
+--- 3a  <e^{-i tau F u}> (one instant for all frames)
+   h(0) = 1.000000+0.000000j; linear coefficient (h/h(0)) c = +0.000000-0.104720i (|c| = 0.104720, arg = -1.570796); |c - c0| = 0.392974; |c - fit| = 0.393213; |conj c - c0| = 0.184853
+   second order -0.007311+0.000000j; third order 0.000000+0.000383j
+   h(F)/h(0), F = -1..3: ['0.99817 e^+0.10472i', '1.00000 e^+0.00000i', '0.99817 e^-0.10472i', '0.99271 e^-0.20944i', '0.98363 e^-0.31416i']
+   W: chi2 15701.70 max 105.75 | P: chi2 37392.38 max 165.66 hit False; |V| 0.23007 0.99997 0.007235 |J| 1.322e-06 delta 0.6080
+   electron (size from h(0)): dS -0.0253 dR -0.1840; with Koide p = 1.0085: ln errors [2.7687 0.892 ], lowest eigenvalue -0.1547
+
+--- 3a* <e^{+i tau F u}>
+   h(0) = 1.000000+0.000000j; linear coefficient (h/h(0)) c = +0.000000+0.104720i (|c| = 0.104720, arg = +1.570796); |c - c0| = 0.184853; |c - fit| = 0.185094; |conj c - c0| = 0.392974
+   second order -0.007311+0.000000j; third order 0.000000-0.000383j
+   h(F)/h(0), F = -1..3: ['0.99817 e^-0.10472i', '1.00000 e^+0.00000i', '0.99817 e^+0.10472i', '0.99271 e^+0.20944i', '0.98363 e^+0.31416i']
+   W: chi2 15701.70 max 105.75 | P: chi2 37392.38 max 165.66 hit False; |V| 0.23007 0.99997 0.007236 |J| 1.322e-06 delta 0.6080
+   electron (size from h(0)): dS -0.0253 dR +0.0665; with Koide p = 1.0085: ln errors [ 3.818  -1.2842], lowest eigenvalue +0.2762
+
+--- 3b  <e^{-i tau u}>^F (independent instants)
+   h(0) = 1.000000+0.000000j; linear coefficient (h/h(0)) c = -0.001828-0.104720i (|c| = 0.104736, arg = -1.588254); |c - c0| = 0.393118; |c - fit| = 0.393357; |conj c - c0| = 0.185161
+   second order -0.005481+0.000191j; third order 0.000010+0.000191j
+   h(F)/h(0), F = -1..3: ['1.00183 e^+0.10472i', '1.00000 e^+0.00000i', '0.99817 e^-0.10472i', '0.99635 e^-0.20944i', '0.99453 e^-0.31416i']
+   W: chi2 15446.72 max 105.75 | P: chi2 36933.30 max 165.66 hit False; |V| 0.22967 0.99995 0.010289 |J| 1.733e-06 delta 1.5690
+   electron (size from h(0)): dS -0.0109 dR -0.1826; with Koide p = 1.0037: ln errors [2.7686 0.892 ], lowest eigenvalue -0.1547
+
+--- 3c  discrete: (1/30) sum_k e^{-i tau F k/30}
+   h(0) = 1.000000+0.000000j; linear coefficient (h/h(0)) c = +0.000000-0.101229i (|c| = 0.101229, arg = -1.570796); |c - c0| = 0.389493; |c - fit| = 0.389732; |conj c - c0| = 0.188298
+   second order -0.006949+0.000000j; third order 0.000000+0.000358j
+   h(F)/h(0), F = -1..3: ['0.99818 e^+0.10123i', '1.00000 e^+0.00000i', '0.99818 e^-0.10123i', '0.99271 e^-0.20246i', '0.98365 e^-0.30369i']
+   W: chi2 15704.24 max 105.75 | P: chi2 37400.86 max 165.66 hit False; |V| 0.23007 0.99997 0.007238 |J| 1.320e-06 delta 0.6077
+   electron (size from h(0)): dS -0.0253 dR -0.1771; with Koide p = 1.0085: ln errors [2.6896 0.8657], lowest eigenvalue -0.1489
+
+--- 3c2 discrete independent: [(1/30) sum_k e^{-i tau k/30}]^F
+   h(0) = 1.000000+0.000000j; linear coefficient (h/h(0)) c = -0.001826-0.101229i (|c| = 0.101246, arg = -1.588836); |c - c0| = 0.389639; |c - fit| = 0.389878; |conj c - c0| = 0.188599
+   second order -0.005122+0.000185j; third order 0.000009+0.000173j
+   h(F)/h(0), F = -1..3: ['1.00183 e^+0.10123i', '1.00000 e^+0.00000i', '0.99818 e^-0.10123i', '0.99635 e^-0.20246i', '0.99454 e^-0.30369i']
+   W: chi2 15450.41 max 105.75 | P: chi2 36939.42 max 165.66 hit False; |V| 0.22967 0.99995 0.010288 |J| 1.731e-06 delta 1.5690
+   electron (size from h(0)): dS -0.0109 dR -0.1756; with Koide p = 1.0037: ln errors [2.6895 0.8657], lowest eigenvalue -0.1489
+
+--- 3d  1 + i sigma F <e^{-i tau u}> (deviation as coupling)
+   h(0) = 1.000000+0.000000j; linear coefficient (h/h(0)) c = +0.030120+0.286569i (|c| = 0.288148, arg = +1.466077); |c - c0| = 0.000527; |c - fit| = 0.000767; |conj c - c0| = 0.573663
+   second order 0.000000+0.000000j; third order 0.000000+0.000000j
+   h(F)/h(0), F = -1..3: ['1.01133 e^-0.28729i', '1.00000 e^+0.00000i', '1.06924 e^+0.27133i', '1.20524 e^+0.49558i', '1.38852 e^+0.66767i']
+   W: chi2 0.52 max 0.64 | P: chi2 0.68 max 0.59 hit True; |V| 0.22514 0.04182 0.003761 |J| 3.161e-05 delta 1.1607
+   electron (size from h(0)): dS +0.7619 dR +0.1772; with Koide p = 0.8143: ln errors [-3.9442  0.2143], lowest eigenvalue -0.0056
+
+--- 3d* 1 - i sigma F <e^{+i tau u}> (same, other sense)
+   h(0) = 1.000000+0.000000j; linear coefficient (h/h(0)) c = +0.030120-0.286569i (|c| = 0.288148, arg = -1.466077); |c - c0| = 0.573663; |c - fit| = 0.573899; |conj c - c0| = 0.000527
+   second order 0.000000+0.000000j; third order 0.000000+0.000000j
+   h(F)/h(0), F = -1..3: ['1.01133 e^+0.28729i', '1.00000 e^+0.00000i', '1.06924 e^-0.27133i', '1.20524 e^-0.49558i', '1.38852 e^-0.66767i']
+   W: chi2 0.52 max 0.64 | P: chi2 0.68 max 0.59 hit True; |V| 0.22514 0.04182 0.003761 |J| 3.161e-05 delta 1.1607
+   electron (size from h(0)): dS +0.7619 dR -0.5979; with Koide p = 0.8143: ln errors [4.4458 1.7804], lowest eigenvalue -0.3268
+
+--- 6b  1 + i sigma F / <e^{+i tau u}> (sum/integral ratio)
+   h(0) = 1.000000+0.000000j; linear coefficient (h/h(0)) c = +0.030230+0.287619i (|c| = 0.289203, arg = +1.466077); |c - c0| = 0.000528; |c - fit| = 0.000289; |conj c - c0| = 0.574713
+   second order 0.000000+0.000000j; third order 0.000000+0.000000j
+   h(F)/h(0), F = -1..3: ['1.01152 e^-0.28832i', '1.00000 e^+0.00000i', '1.06963 e^+0.27225i', '1.20643 e^+0.49702i', '1.39073 e^+0.66930i']
+   W: chi2 0.48 max 0.49 | P: chi2 0.65 max 0.48 hit True; |V| 0.22519 0.04207 0.003781 |J| 3.193e-05 delta 1.1573
+   electron (size from h(0)): dS +0.7669 dR +0.1768; with Koide p = 0.8135: ln errors [-3.5141  0.2204], lowest eigenvalue -0.0069
+
+--- 3dd 1 + i sigma_30 F e^{-i pi/30} (discrete std)
+   h(0) = 1.000000+0.000000j; linear coefficient (h/h(0)) c = +0.030158+0.286934i (|c| = 0.288515, arg = +1.466077); |c - c0| = 0.000160; |c - fit| = 0.000401; |conj c - c0| = 0.574028
+   second order 0.000000+0.000000j; third order 0.000000+0.000000j
+   h(F)/h(0), F = -1..3: ['1.01140 e^-0.28765i', '1.00000 e^+0.00000i', '1.06937 e^+0.27165i', '1.20565 e^+0.49608i', '1.38929 e^+0.66823i']
+   W: chi2 0.48 max 0.59 | P: chi2 0.61 max 0.54 hit True; |V| 0.22516 0.04191 0.003768 |J| 3.172e-05 delta 1.1595
+   electron (size from h(0)): dS +0.7636 dR +0.1771; with Koide p = 0.8140: ln errors [-3.7838  0.2164], lowest eigenvalue -0.0060
+
+--- 3e  sinh(sF/2)/(sF/2), s = e^{-i pi/30} (uniform cumulants, centred)
+   h(0) = 1.000000+0.000000j; linear coefficient (h/h(0)) c = +0.000000+0.000000i (|c| = 0.000000, arg = +0.000000); |c - c0| = 0.288675; |c - fit| = 0.288915; |conj c - c0| = 0.288675
+   second order 0.040756-0.008663j; third order 0.000000+0.000000j
+   h(F)/h(0), F = -1..3: ['1.04127 e^-0.00852i', '1.00000 e^+0.00000i', '1.04127 e^-0.00852i', '1.17142 e^-0.03258i', '1.41053 e^-0.06847i']
+   W: chi2 172.98 max 9.67 | P: chi2 338.18 max 15.10 hit False; |V| 0.22627 0.05594 0.003454 |J| 3.867e-05 delta 1.1422
+   electron (size from h(0)): dS +0.7230 dR +0.1562; with Koide p = 0.8214: ln errors [-2.3677  0.245 ], lowest eigenvalue -0.0123
+
+--- 3e2 sinh(sF/2)/(sF/2), s = e^{+i pi/30}
+   h(0) = 1.000000+0.000000j; linear coefficient (h/h(0)) c = +0.000000+0.000000i (|c| = 0.000000, arg = +0.000000); |c - c0| = 0.288675; |c - fit| = 0.288915; |conj c - c0| = 0.288675
+   second order 0.040756+0.008663j; third order 0.000000+0.000000j
+   h(F)/h(0), F = -1..3: ['1.04127 e^+0.00852i', '1.00000 e^+0.00000i', '1.04127 e^+0.00852i', '1.17142 e^+0.03258i', '1.41053 e^+0.06847i']
+   W: chi2 172.98 max 9.67 | P: chi2 338.18 max 15.10 hit False; |V| 0.22627 0.05594 0.003454 |J| 3.867e-05 delta 1.1422
+   electron (size from h(0)): dS +0.7230 dR +0.2385; with Koide p = 0.8214: ln errors [ 0.5779 -0.0647], lowest eigenvalue +0.0540
+
+--- 3e3 (e^{sF}-1)/(sF), s = e^{-i pi/30} (uncentred)
+   h(0) = 1.000000+0.000000j; linear coefficient (h/h(0)) c = +0.497261-0.052264i (|c| = 0.500000, arg = -0.104720); |c - c0| = 0.577350; |c - fit| = 0.577453; |conj c - c0| = 0.522795
+   second order 0.163025-0.034652j; third order 0.039627-0.012876j
+   h(F)/h(0), F = -1..3: ['0.63330 e^+0.04374i', '1.00000 e^+0.00000i', '1.71207 e^-0.06079i', '3.16686 e^-0.13711i', '6.26981 e^-0.22527i']
+   W: chi2 36948.23 max 128.36 | P: chi2 82822.33 max 240.41 hit False; |V| 0.21131 0.21091 0.975146 |J| 6.841e-04 delta 2.9699
+   electron (size from h(0)): dS +24.6354 dR +5.2824; with Koide p = 0.2396: ln errors [2.9702 0.9637], lowest eigenvalue -0.1702
+
+--- 3h  e^{c0 F} (the slope as an exponent)
+   h(0) = 1.000000+0.000000j; linear coefficient (h/h(0)) c = +0.030175+0.287094i (|c| = 0.288675, arg = +1.466077); |c - c0| = 0.000000; |c - fit| = 0.000241; |conj c - c0| = 0.574187
+   second order -0.040756+0.008663j; third order -0.001239-0.003813j
+   h(F)/h(0), F = -1..3: ['0.97028 e^-0.28709i', '1.00000 e^+0.00000i', '1.03063 e^+0.28709i', '1.06221 e^+0.57419i', '1.09475 e^+0.86128i']
+   W: chi2 2306.37 max 36.74 | P: chi2 4431.12 max 42.92 hit False; |V| 0.22251 0.02601 0.010149 |J| 4.973e-05 delta 1.0529
+   electron (size from h(0)): dS +0.1945 dR -0.0692; with Koide p = 0.9409: ln errors [1.5645 0.5813], lowest eigenvalue -0.0863
+
+--- 6a  i tau F/(1 - e^{-i tau F}) (whole ticks against smooth)
+   h(0) = 1.000000+0.000000j; linear coefficient (h/h(0)) c = +0.000000+0.104720i (|c| = 0.104720, arg = +1.570796); |c - c0| = 0.184853; |c - fit| = 0.185094; |conj c - c0| = 0.392974
+   second order -0.003655+0.000000j; third order 0.000000+0.000000j
+   h(F)/h(0), F = -1..3: ['1.00183 e^-0.10472i', '1.00000 e^+0.00000i', '1.00183 e^+0.10472i', '1.00735 e^+0.20944i', '1.01664 e^+0.31416i']
+   W: chi2 15654.52 max 105.75 | P: chi2 39777.88 max 165.66 hit False; |V| 0.23012 0.99998 0.006564 |J| 1.258e-06 delta 2.5024
+   electron (size from h(0)): dS +0.0260 dR +0.0846; with Koide p = 0.9914: ln errors [ 3.818  -1.2842], lowest eigenvalue +0.2762
+
+--- L0  1 + c0 F (the lead itself)
+   h(0) = 1.000000+0.000000j; linear coefficient (h/h(0)) c = +0.030175+0.287094i (|c| = 0.288675, arg = +1.466077); |c - c0| = 0.000000; |c - fit| = 0.000241; |conj c - c0| = 0.574187
+   second order 0.000000+0.000000j; third order 0.000000+0.000000j
+   h(F)/h(0), F = -1..3: ['1.01143 e^-0.28781i', '1.00000 e^+0.00000i', '1.06943 e^+0.27179i', '1.20583 e^+0.49630i', '1.38962 e^+0.66848i']
+   W: chi2 0.47 max 0.57 | P: chi2 0.60 max 0.52 hit True; |V| 0.22516 0.04195 0.003771 |J| 3.177e-05 delta 1.1590
+   electron (size from h(0)): dS +0.7644 dR +0.1770; with Koide p = 0.8139: ln errors [-3.7176  0.2173], lowest eigenvalue -0.0062
+
+=== Euler-Maclaurin ratio (exact) ===
+sum_{n<F} e^{-i tau n} / int_0^F e^{-i tau x} dx = i tau/(1 - e^{-i tau}) = -(-1)**(17/30)*pi/(15 - 15*exp(I*pi/15)) = 0.996341915765 + 0.10471975512*I ; arg = 0.104719755120 = pi/30: 0.e-126 ; modulus (pi/30)/sin(pi/30) = 1.00183004558 - 2.37014703935e-24*I
+Bernoulli: x/(e^x - 1) = 1 - x/2 + x**2/12 - x**4/720 + O(x**5)

@@ -1,0 +1,133 @@
+=== PRE-RUN PREDICTIONS (run2114) ===
+P1: Upgrading PDG26 central values (4.186, 1.2729, 92.9 MeV) from 3L QCD (4.503, 53.22) to 4L QCD
+    + 3L decoupling closes >50% of the gap to lattice (4.54-4.55, 53.4-53.6 vs 4.58+-0.01, 53.88+-0.12),
+    and improves 0p m_b/m_c and m_b/m_s by ~+1% (~4.53, ~53.1).
+P2: Full 1L EW + 4L QCD + 2L QCDxEW at M_t gives y_t(M_t) within 0.3% of Buttazzo (~0.933-0.936),
+    y_b(M_t) ~ 0.01566 (-0.62% EW), y_tau(M_t) ~ 0.00999-0.01001 (-0.24% EW), shifting 0p m_b(m_b)
+    UP to ~4.190 GeV (<0.15% / <1s raw), tanb_opt(10^16) within 0.2% of pi, while the -0.7% lepton
+    offset shrinks by ~1/3 to ~-0.5% (a real residual ~0.4-0.5% tension remains).
+P3: Leading 3L SM RGE (M_t->10^16) shifts 10^16 Yukawas by <0.15% and chi2_17 by <0.5 vs 2L RGE.
+P4: Precision SM Ruler places mu_*=mu_{3/5} slightly above 10^16 (1.0e16-1.3e16), mu_23 near ~10^17 GeV,
+    and M_P^red/mu_* near 240 (or M_P/mu_* near M_1) within <15% (testing exact % misses honestly).
+
+=== PART A.1: 4-LOOP QCD + 3-LOOP DECOUPLING + 2-LOOP QED CHECK (PDG 2026 CENTRAL VALUES) ===
+  3L QCD + 2L dec (nf=4 ms)   : as(mb)=0.22424 | mb/mc(mb,5f)=4.5126 (4f=4.5078) | mb/ms(mb,5f)=53.298 (4f=53.242) | mc/ms=11.811
+  4L QCD + 3L dec (nf=4 ms)   : as(mb)=0.22452 | mb/mc(mb,5f)=4.5500 (4f=4.5424) | mb/ms(mb,5f)=53.469 (4f=53.379) | mc/ms=11.751
+  4L QCD + 3L dec (nf=3 ms)   : as(mb)=0.22452 | mb/mc(mb,5f)=4.5500 (4f=4.5424) | mb/ms(mb,5f)=53.600 (4f=53.510) | mc/ms=11.780
+  PDG 2026 direct lattice avgs: mb/mc = 4.58+-0.01 | mb/ms = 53.88+-0.12 | mc/ms = 11.761+-0.047
+
+=== PART A.2: FULL 1L EW (FJ) + 4L QCD + 2L QCDxEW MATCHING AT M_t ===
+  v_GF = 246.21967 GeV | v_MSbar(M_t) = 247.39316 GeV (-delta_v = -0.4766%)
+  1L EW shifts: dEW_t=+0.1211% (+dQCDxEW=-0.1100%), dEW_b=-0.6184%, dEW_l=-0.2378%
+  2L QED m_l(MZ) [MeV]: e=0.4873 (at Mt), MZ: e=0.48844, mu=102.8928, tau=1747.673 (mu/e=210.6559)
+  PDG26 @ Mt=172.60: y_t=0.93119 (bench 0.934-0.937: -0.461% vs mid), y_b=0.015518 (bench 0.0155-0.0158: -0.841%), y_tau=0.009990 (bench 0.01000-0.01007: -0.444%)
+  Buttazzo inputs (Mt=173.10, as=0.1184): y_t(M_t) = 0.93367 vs Buttazzo NNLO 0.93558 (diff = -0.204%)
+
+=== PART A.3: 2-LOOP vs 3-LOOP SM RGE (M_t -> 10^16 GeV) ===
+  2L SM RGE                 : g=(0.577173,0.524935,0.528319) yt=0.425857 | chi2_17=142.4712 | sc_yt=0.599477 | tanb_opt=3.14185
+  3L SM (g3^7,g3^5y^2,g3^6) : g=(0.577174,0.524935,0.528322) yt=0.424757 | chi2_17=147.4526 | sc_yt=0.597927 | tanb_opt=3.13969
+  3L SM (+g3^4*yt^2)        : g=(0.577173,0.524935,0.528322) yt=0.425338 | chi2_17=149.1002 | sc_yt=0.598746 | tanb_opt=3.14338
+  17-obs scorecard @ 10^16 (3L SM RGE):
+    c/u     : pred=    512.57 tgt=    507.12 miss= +1.08% pull24= +0.33s
+    t/c     : pred=    303.72 tgt=    307.07 miss= -1.09% pull24= -2.19s
+    s/d     : pred=    19.544 tgt=    19.762 miss= -1.10% pull24= -0.55s
+    b/s     : pred=    46.895 tgt=    47.661 miss= -1.61% pull24= -1.80s
+    mu/e    : pred=       211 tgt=    210.66 miss= +0.16% pull24= +3.22s
+    tau/mu  : pred=    16.999 tgt=    16.986 miss= +0.08% pull24= +1.57s
+    b/t     : pred=  0.013646 tgt=  0.013655 miss= -0.06% pull24= -0.10s
+    tau/b   : pred=    1.5724 tgt=    1.6611 miss= -5.34% pull24=-10.97s
+    Vus     : pred=   0.22615 tgt=    0.2252 miss= +0.42% pull24= +1.39s
+    Vcb     : pred=  0.047324 tgt=  0.046979 miss= +0.73% pull24= +0.39s
+    Vub     : pred= 0.0041359 tgt= 0.0042202 miss= -2.00% pull24= -0.84s
+    |J_CKM| : pred= 3.914e-05 tgt=3.9733e-05 miss= -1.49% pull24= -0.52s
+    s2_12   : pred=   0.30397 tgt=   0.30701 miss= -0.99% pull24= -0.25s
+    s2_23   : pred=   0.55465 tgt=    0.5333 miss= +4.00% pull24= +1.47s
+    s2_13   : pred=  0.021806 tgt=  0.021713 miss= +0.43% pull24= +0.16s
+    r21/31  : pred=  0.029714 tgt=  0.030135 miss= -1.40% pull24= -0.47s
+    d_ckm   : pred=    65.342 tgt=    66.119 miss= -1.18% pull24= -0.50s
+
+=== PART A.4: 37-OBSERVABLE PDG 2026 SCORECARD SIDE-BY-SIDE (run2113 vs run2114 @ 10^16) ===
+Observable               PDG26       r2113       r2114   Err%14  z_exp13  z_exp14  z_cmb13  z_cmb14
+m_t (direct)             172.6      172.57       172.9   +0.17%    -0.11    +1.10    -0.05    +0.47
+m_b(m_b)                 4.186      4.1643       4.194   +0.19%    -3.62    +1.33    -0.71    +0.26
+m_c(m_c)                1.2729      1.2703      1.2851   +0.96%    -0.59    +2.72    -0.15    +0.70
+m_s(2 GeV)                92.9      93.377      94.576   +1.80%    +0.68    +2.39    +0.34    +1.20
+m_d(2 GeV)                 4.7      4.7767       4.838   +2.94%    +1.10    +1.97    +0.82    +1.48
+m_u(2 GeV)                2.16      2.1389      2.1655   +0.26%    -0.30    +0.08    -0.28    +0.07
+mbar(2 GeV)               3.49      3.4578      3.5018   +0.34%    -0.46    +0.17    -0.39    +0.14
+m_tau (pole)            1776.9      1763.7      1684.9   -5.18%  -150.60 -1050.51   -38.26  -110.26
+m_mu (pole)             105.66      104.88      100.11   -5.25% -336753.53 -2412810.43   -32.07  -101.92
+m_e (pole)               0.511     0.50752     0.48338   -5.40% -21746532.47 -172617102.65   -29.40  -104.37
+m_u/m_d (2 GeV)          0.462     0.44777      0.4476   -3.12%    -0.71    -0.72    -0.71    -0.72
+m_s/mbar (2 GeV)         27.33      27.005      27.008   -1.18%    -2.32    -2.30    -2.32    -2.30
+m_c/m_s (2 GeV)         11.761      11.741      11.738   -0.19%    -0.43    -0.49    -0.43    -0.49
+m_b/m_c (m_b)             4.58      4.4838      4.5002   -1.74%    -9.62    -7.98    -9.50    -7.88
+m_b/m_s (m_b)           53.877      52.598      52.769   -2.06%   -10.91    -9.45   -10.84    -9.39
+m_mu/m_e (pole)         206.77      206.66       207.1   +0.16% -24118.23 +74098.25  -144.82  +443.89
+m_tau/m_mu (pole)       16.818      16.816      16.831   +0.08%    -1.88   +16.48    -1.30   +11.19
+|V_ud|                 0.97431     0.97409     0.97409   -0.02%    -1.35    -1.35    -1.35    -1.35
+|V_us|                 0.22517     0.22611     0.22611   +0.42%    +1.39    +1.39    +1.38    +1.38
+|V_ub|                0.003763    0.003686   0.0036857   -2.05%    -0.93    -0.93    -0.93    -0.93
+|V_cd|                 0.22503     0.22598     0.22598   +0.42%    +1.39    +1.39    +1.39    +1.39
+|V_cs|                 0.97345     0.97322     0.97322   -0.02%    -1.44    -1.44    -1.44    -1.44
+|V_cb|                 0.04189    0.042177    0.042174   +0.68%    +0.35    +0.35    +0.35    +0.35
+|V_td|                 0.00863   0.0086763   0.0086756   +0.53%    +0.24    +0.24    +0.24    +0.24
+|V_ts|                 0.04117     0.04144    0.041436   +0.65%    +0.34    +0.34    +0.34    +0.34
+|V_tb|                 0.99911      0.9991      0.9991   -0.00%    -0.34    -0.34    -0.34    -0.34
+J_CKM                 3.16e-05  3.1093e-05  3.1088e-05   -1.62%    -0.46    -0.47    -0.46    -0.47
+delta_CKM(deg)          66.119      65.345      65.345   -1.17%    -0.54    -0.54    -0.54    -0.54
+sin(2*beta)               0.71     0.69734     0.69734   -1.78%    -1.15    -1.15    -1.15    -1.15
+rhobar                  0.1576     0.15736     0.15736   -0.15%    -0.03    -0.03    -0.03    -0.03
+etabar                  0.3556     0.34228     0.34228   -3.74%    -1.93    -1.93    -1.93    -1.93
+sin^2(th12)              0.307     0.30396     0.30396   -0.99%    -0.25    -0.25    -0.25    -0.25
+sin^2(th23) NO         0.53328     0.55463     0.55463   +4.00%    +1.21    +1.21    +1.21    +1.21
+sin^2(th13)           0.021712    0.021805    0.021805   +0.43%    +0.12    +0.12    +0.12    +0.12
+r_21 = d21/d31        0.030135    0.029713    0.029713   -1.40%    -0.61    -0.61    -0.61    -0.61
+dm2_21 [eV^2]       7.5964e-05  7.4868e-05  7.4868e-05   -1.44%    -0.67    -0.67    -0.67    -0.67
+delta_CP (deg)          217.41      280.89      280.89   +0.00%    +1.82    +1.82    +1.82    +1.82
+  r2113 (2L/3L): z_exp <=1/2/3s: 19/37, 29/37, 30/37 | z_comb <=1/2/3s: 21/37, 30/37, 31/37
+  r2114 (1e16) : z_exp <=1/2/3s: 16/37, 27/37, 30/37 | z_comb <=1/2/3s: 19/37, 29/37, 30/37
+  Key checks @ 1e16: tanb_opt = 3.13969 (pi=3.14159, dev=-0.061% vs r2113 3.1248/-0.54%), m_b(m_b) = 4.19396 GeV, Q_L = 0.666758, m_s(2 GeV, 4f alt) = 94.35 MeV
+
+=== PART B.1: PRECISION SCALE PINPOINTING (log10(mu) in [15.0, 17.5]) ===
+  mu_{3/5} (kap0=3/5)   : log10(mu)=15.89895 (mu=7.92402e+15 GeV) | chi2_17=135.2808 | sc_yt=0.600000 | tb_opt=3.13776 | d_opt/d0=1.00261 | g2/g3=0.99197
+  mu_tanb (tb_opt=pi)   : log10(mu)=16.10131 (mu=1.26273e+16 GeV) | chi2_17=160.5618 | sc_yt=0.595864 | tb_opt=3.14159 | d_opt/d0=1.01699 | g2/g3=0.99520
+  mu_delta (d_opt=d0)   : log10(mu)=15.86215 (mu=7.28029e+15 GeV) | chi2_17=131.0785 | sc_yt=0.600758 | tb_opt=3.13705 | d_opt/d0=1.00000 | g2/g3=0.99138
+  mu_min (min chi2_17)  : log10(mu)=15.00001 (mu=1.00001e+15 GeV) | chi2_17=71.3286 | sc_yt=0.619095 | tb_opt=3.11959 | d_opt/d0=0.93895 | g2/g3=0.97709
+  mu_23 (g2 == g3)      : log10(mu)=16.40756 (mu=2.55601e+16 GeV) | chi2_17=205.4424 | sc_yt=0.589711 | tb_opt=3.14722 | d_opt/d0=1.03879 | g2/g3=1.00000
+
+=== PART B.2: FULLY SELF-CONSISTENT 0p SCALE mu_* = mu_{3/5} = 7.92402e+15 GeV (NO 10^16 BY HAND) ===
+  chi2_17(SIGMA17_PDG): 135.2808 (vs 1e16: 147.4526) | Pass-2 chi2_17 = 0.2494
+  max17 = 1.0532x | sc_yt_norm = 0.600000 | tanb_opt = 3.13776
+  Tally (mu_*): z_exp <=1/2/3s: 18/37, 27/37, 30/37 | z_comb <=1/2/3s: 19/37, 29/37, 30/37
+    m_t (direct)      : pred=     172.6 vs PDG=     172.6 ( +0.00%, z_exp=   +0.00, z_comb=  +0.00)
+    m_b(m_b)          : pred=    4.1817 vs PDG=     4.186 ( -0.10%, z_exp=   -0.72, z_comb=  -0.14)
+    m_c(m_c)          : pred=    1.2819 vs PDG=    1.2729 ( +0.71%, z_exp=   +2.01, z_comb=  +0.52)
+    m_s(2 GeV)        : pred=    94.335 vs PDG=      92.9 ( +1.54%, z_exp=   +2.05, z_comb=  +1.03)
+    m_tau (pole)      : pred=    1685.1 vs PDG=    1776.9 ( -5.17%, z_exp=-1048.63, z_comb=-110.88)
+    m_mu (pole)       : pred=     100.1 vs PDG=    105.66 ( -5.26%, z_exp=-2415093.09, z_comb=-102.65)
+    m_e (pole)        : pred=   0.48334 vs PDG=     0.511 ( -5.41%, z_exp=-172850657.50, z_comb=-105.17)
+    m_b/m_c (m_b)     : pred=    4.4999 vs PDG=      4.58 ( -1.75%, z_exp=   -8.01, z_comb=  -7.91)
+    m_b/m_s (m_b)     : pred=    52.719 vs PDG=    53.877 ( -2.15%, z_exp=   -9.88, z_comb=  -9.81)
+    m_mu/m_e (pole)   : pred=    207.11 vs PDG=    206.77 ( +0.16%, z_exp=+75242.36, z_comb=+450.10)
+
+=== PART B.3: STRUCTURAL E_8 / LATTICE / PLANCK ANCHORS FOR mu_* ===
+  mu_* = 7.92402e+15 GeV | M_P/mu_* = 1540.7466 | M_P^red/mu_* = 307.3391 | M_cell/mu_* = 1175.2453
+  Closest 15 structural ratios (honest % misses):
+    M_cell  /mu_* = 1175.2453  vs  M1              = 1175.4455  (miss =  +0.02%)
+    M_P     /mu_* = 1540.7466  vs  rho*M1          = 1557.1337  (miss =  +1.06%)
+    M_P     /mu_* = 1540.7466  vs  rho^26          = 1496.9559  (miss =  -2.84%)
+    M_P^red /mu_* =  307.3391  vs  240*rho         =  317.9323  (miss =  +3.45%)
+    M_cell  /mu_* = 1175.2453  vs  rho^25          = 1130.0186  (miss =  -3.85%)
+    M_P^red /mu_* =  307.3391  vs  248*rho         =  328.5301  (miss =  +6.89%)
+    M_cell  /mu_* = 1175.2453  vs  D(38)           = 1324.5185  (miss = +12.70%)
+    M_P     /mu_* = 1540.7466  vs  D(38)           = 1324.5185  (miss = -14.03%)
+    M_P^red /mu_* =  307.3391  vs  dim(E8) = 248   =  248.0000  (miss = -19.31%)
+    M_P^red /mu_* =  307.3391  vs  M1/pi           =  374.1559  (miss = +21.74%)
+    M_P^red /mu_* =  307.3391  vs  |roots(E8)| = 240 =  240.0000  (miss = -21.91%)
+    M_P     /mu_* = 1540.7466  vs  M1              = 1175.4455  (miss = -23.71%)
+    M_cell  /mu_* = 1175.2453  vs  M1/rho          =  887.3175  (miss = -24.50%)
+    M_P     /mu_* = 1540.7466  vs  rho^25          = 1130.0186  (miss = -26.66%)
+    M_cell  /mu_* = 1175.2453  vs  rho^26          = 1496.9559  (miss = +27.37%)
+
+Saved results.json | Runtime: 7.33s

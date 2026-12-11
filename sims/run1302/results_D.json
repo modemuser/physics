@@ -1,0 +1,270 @@
+{
+ "perms_of_3_wires_conserving[tower: front 2/3, back -1/3, W +1 (in thirds 2,-1,3)]": {
+  "count": 2,
+  "nontrivial": [
+   [
+    [
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      1
+     ]
+    ]
+   ]
+  ]
+ },
+ "perms_of_3_wires_conserving[front 1, back 0, W 1]": {
+  "count": 96,
+  "nontrivial": "many (95)"
+ },
+ "perms_of_3_wires_conserving[all weights 1 (a count)]": {
+  "count": 36,
+  "nontrivial": "many (35)"
+ },
+ "perms_of_3_wires_conserving[front 2, back -1, W 2 (W breaks a = b + c)]": {
+  "count": 4,
+  "nontrivial": [
+   [
+    [
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      1,
+      1
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      1,
+      1
+     ]
+    ]
+   ]
+  ]
+ },
+ "perms_of_2_wires_conserving_charge_2_minus1": 1,
+ "flip_is_bijection": true,
+ "flip_is_its_own_inverse": true,
+ "flip_keeps_count_front_plus_back": true,
+ "flip_keeps_charge_2_-1_3": true,
+ "run886_move_keeps_quantity": {
+  "photon": {
+   "sum N": true,
+   "diff Nf-Nb": true,
+   "product Nf*Nb": true,
+   "charge Q": true,
+   "red count": true,
+   "lepton count": true
+  },
+  "Z": {
+   "sum N": true,
+   "diff Nf-Nb": true,
+   "product Nf*Nb": true,
+   "charge Q": true,
+   "red count": true,
+   "lepton count": true
+  },
+  "gluon r<->g": {
+   "sum N": true,
+   "diff Nf-Nb": true,
+   "product Nf*Nb": true,
+   "charge Q": true,
+   "red count": false,
+   "lepton count": true
+  },
+  "W (lepton key 2,6)": {
+   "sum N": true,
+   "diff Nf-Nb": false,
+   "product Nf*Nb": false,
+   "charge Q": false,
+   "red count": true,
+   "lepton count": true
+  },
+  "W (red key 0,4)": {
+   "sum N": true,
+   "diff Nf-Nb": false,
+   "product Nf*Nb": false,
+   "charge Q": false,
+   "red count": true,
+   "lepton count": true
+  }
+ },
+ "run887_sum_T3sq_over_sum_Qsq_left_only_box": "3/4",
+ "run887_same_with_right_handed_partners_16": "3/8",
+ "n10_gate_set_unitary": true,
+ "n10_flip3_gates_are_bijective_on_basis_states": true,
+ "n10_flip3_at_pi_over_2_is_a_phased_permutation": true,
+ "run889_rows": {
+  "u": {
+   "fwd": 1.0000000000000062,
+   "bwd": 7.600303064925823e-29,
+   "still": -6.217248937900952e-15,
+   "sum": 1.0000000000000062,
+   "diff": 1.0000000000000062,
+   "product": 7.60030306492587e-29,
+   "box_mass": 0.5253653111183658
+  },
+  "d": {
+   "fwd": 0.6666666666666698,
+   "bwd": 3.7343142795299034e-29,
+   "still": 0.33333333333333015,
+   "sum": 0.6666666666666698,
+   "diff": 0.6666666666666698,
+   "product": 2.4895428530199476e-29,
+   "box_mass": 0.7246346888816398
+  },
+  "e": {
+   "fwd": 1.0000000000000029,
+   "bwd": 1.3322614676275434e-29,
+   "still": -2.8865798640254204e-15,
+   "sum": 1.0000000000000029,
+   "diff": 1.0000000000000029,
+   "product": 1.3322614676275473e-29,
+   "box_mass": 0.5000000000000012
+  },
+  "nu": {
+   "fwd": 0.9999999999999982,
+   "bwd": 9.824658069332412e-30,
+   "still": 1.7763568394002406e-15,
+   "sum": 0.9999999999999982,
+   "diff": 0.9999999999999982,
+   "product": 9.824658069332396e-30,
+   "box_mass": 0.49999999999999956
+  },
+  "proton": {
+   "fwd": 0.8127180720138782,
+   "bwd": 0.1872819279861196,
+   "still": 2.1649348980190553e-15,
+   "sum": 0.9999999999999978,
+   "diff": 0.6254361440277587,
+   "product": 0.1522074074359211,
+   "box_mass": 0.67893743702474
+  },
+  "neutron": {
+   "fwd": 0.3785935394861274,
+   "bwd": 0.6214064605138745,
+   "still": -1.887379141862766e-15,
+   "sum": 1.0000000000000018,
+   "diff": -0.2428129210277471,
+   "product": 0.23526047134549422,
+   "box_mass": 0.828433318246604
+  },
+  "hydrogen": {
+   "fwd": 0.8625747895160637,
+   "bwd": 0.13742521048393885,
+   "still": -2.55351295663786e-15,
+   "sum": 1.0000000000000027,
+   "diff": 0.7251495790321248,
+   "product": 0.11853952200738431,
+   "box_mass": 0.31542556299601043
+  }
+ },
+ "run889_spearman": {
+  "diff": -0.6071428571428572,
+  "product": 0.5,
+  "sum": -0.39285714285714296
+ }
+}

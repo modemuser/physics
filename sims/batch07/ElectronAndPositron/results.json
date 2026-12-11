@@ -1,0 +1,110 @@
+{
+  "a_scattering_vs_b3": {
+    "cand_i_e_e_gc_plus_0.2": {
+      "E_total": 1.288075402508851,
+      "v_rel": 1.8223268209629355,
+      "T_steps": 20,
+      "R_prob": 0.004656819903547573,
+      "T_prob": 0.9929163716103998,
+      "R_free_leak": 0.0005440847576720718,
+      "T_free": 0.9971315922258543,
+      "delta_T_rad": -0.23035793801324084,
+      "time_delay_steps": 0.06132853813315789,
+      "norm_err": 1.7763568394002505e-15
+    },
+    "cand_i_e_pos_all_gc_plus_0.2": {
+      "E_total": 1.288075402508851,
+      "v_rel": 1.8223268209629355,
+      "T_steps": 20,
+      "R_prob": 0.0014559666600214268,
+      "T_prob": 0.9962076658762115,
+      "R_free_leak": 0.0005440847576720718,
+      "T_free": 0.9971315922258543,
+      "delta_T_rad": 0.2158994192769106,
+      "time_delay_steps": -0.022599588532615216,
+      "norm_err": 1.7763568394002505e-15
+    },
+    "cand_i_e_pos_photon_gc_plus_0.2": {
+      "E_total": 1.288075402508851,
+      "v_rel": 1.8223268209629355,
+      "T_steps": 20,
+      "R_prob": 0.0007436562588207533,
+      "T_prob": 0.9969248266455044,
+      "R_free_leak": 0.0005440847576720718,
+      "T_free": 0.9971315922258543,
+      "delta_T_rad": 0.08205426287832561,
+      "time_delay_steps": -0.011143684153767694,
+      "norm_err": 1.6653345369377348e-15
+    },
+    "small_ring_E_shift_ee": {
+      "E0": 0.5,
+      "Eg": 0.5918993157291675,
+      "delta_E": 0.09189931572916754,
+      "first_order_pred": 0.06666666666666667,
+      "ref_overlap_int": 0.8753561472524015
+    },
+    "small_ring_E_shift_ep": {
+      "E0": 0.5,
+      "Eg": 0.4408607919031781,
+      "delta_E": -0.05913920809682188,
+      "first_order_pred": -0.06666666666666667,
+      "ref_overlap_int": 0.9659030396298377
+    }
+  },
+  "b_1photon_forbidden": {
+    "E_total": 1.288075402508851,
+    "T_overlap_step": 8,
+    "T_final_step": 15,
+    "peak_F1_weight_during_collision": 0.0012594238249104197,
+    "final_F1_weight_separated": 8.688556119166903e-06
+  },
+  "b_2photon_annihilation": {
+    "omega_e_initial": 0.6440377012544255,
+    "T_coll": 5,
+    "T_total": 13,
+    "runs": [
+      {
+        "g": 0.05,
+        "P_2gamma": 1.0465256042746458e-06,
+        "P_2gamma_over_g4": 0.16744409668394328,
+        "F1_end": 7.261271356775781e-06,
+        "F3_end": 0.24270622588444427,
+        "opp_chirality_frac": 0.6518217964430699,
+        "pos_energy_opp_moving_frac": 0.32591089822153496,
+        "photon_energy_target_omega_e": 0.6440377012544255,
+        "photon_q_peak": 0.471238898038469,
+        "photon_q_mean": 0.5448147233867457,
+        "rel_separation_speed_sites_per_step": 1.9425418577522096,
+        "norm_err": 1.1102230246251565e-15
+      },
+      {
+        "g": 0.1,
+        "P_2gamma": 1.5105469412494063e-05,
+        "P_2gamma_over_g4": 0.1510546941249406,
+        "F1_end": 2.4594886691855135e-05,
+        "F3_end": 0.7181443890483248,
+        "opp_chirality_frac": 0.6447788738193353,
+        "pos_energy_opp_moving_frac": 0.3223894369096677,
+        "photon_energy_target_omega_e": 0.6440377012544255,
+        "photon_q_peak": 0.471238898038469,
+        "photon_q_mean": 0.5631816471891928,
+        "rel_separation_speed_sites_per_step": 2.0760385068676968,
+        "norm_err": 8.881784197001252e-16
+      },
+      {
+        "g": 0.15,
+        "P_2gamma": 6.774146196002332e-05,
+        "P_2gamma_over_g4": 0.13381029522967572,
+        "F1_end": 4.161147594199762e-05,
+        "F3_end": 0.9688982613336983,
+        "opp_chirality_frac": 0.6461672691850986,
+        "pos_energy_opp_moving_frac": 0.32308363459254935,
+        "photon_energy_target_omega_e": 0.6440377012544255,
+        "photon_q_peak": 0.471238898038469,
+        "photon_q_mean": 0.5984202803785359,
+        "rel_separation_speed_sites_per_step": 2.259483427021631,
+        "norm_err": 8.881784197001252e-16
+      }
+    ]
+  }
+}

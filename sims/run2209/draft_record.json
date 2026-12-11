@@ -1,0 +1,40 @@
+[
+{
+ "kind": "result",
+ "status": "computed",
+ "weight": "major",
+ "rung": "The nucleus in units of E8",
+ "runs": [2209],
+ "see": ["CRY-2019", "CRY-2020", "CRY-2012", "CRY-2014", "CRY-1869"],
+ "title": "Deformed nuclei from the walk's control B: with the share well deformed (beta2, beta4) and a textbook liquid drop, the Strutinsky minimum puts the rare earths Gd-Yb at beta2 = 0.27-0.30 (mean 0.287), the actinides Th-Cm at 0.21-0.24 (mean 0.229), and O-16, Ca-40, Sn-132, Pb-208 at 0; all prolate, beta4 + to - across the rare earths and + in the actinides (textbook, from memory: about 0.28 and 0.23)",
+ "statement": "Computed in digits (run 2209; a GUIDE). Run 2206's well and solver unchanged, with radius R(theta) = c R0 (1 + beta2 Y20 + beta4 Y40) (volume kept). Basis: run 2206's spherical eigenstates per kappa (l <= 15) below 0.10 walk units; multipoles lambda <= 16; blocks of Omega and parity; the lower component's angular factor equals the upper one's, with the derived sign S_kappa S_kappa' (S = -1 for j = l + 1/2, +1 for j = l - 1/2, from sigma.p = -i sigma.rhat (d_r - sigma.L / r)). Checks: the spherical limit equals run 2206's levels to 6e-16 and its dE to every digit; Delta = 0 and Sigma = 0 give exact spin and pseudospin doublets (1e-17); the sign moves U-238's dE by 0.4 MeV at beta2 = 0.3. E(beta2, beta4) = c dE_shell + E_LD,def, sharp-surface Myers-Swiatecki surface and Coulomb (B_s, B_c exact for the shape), c = 490.7 MeV per walk unit (the well's hw matched to 41 A^(-1/3) MeV) or 938.92 (the tie; beta2 within 0.02 of the first for 19 of 21 deformed nuclei). Ground states (c_hw): Gd-156 0.269, Gd-158 0.278, Dy-162 0.271, Dy-164 0.299, Er-166 0.295, Er-168 0.299, Yb-172 0.292, Yb-174 0.295, Yb-176 0.286; Th-232 0.219, U-234 0.210, U-236 0.220, U-238 0.231, Pu-240 0.219, Pu-242 0.230, Pu-244 0.243, Cm-244 0.238, Cm-246 0.242, Cm-248 0.239; beta4 +0.08 (Gd) to -0.04 (Yb), +0.04 to +0.12 (actinides). Deformation gain E(0) - E(min): rare earths 9.8-18.0 MeV (mean 13.9), actinides 4.3-14.4 (mean 9.1) at c_hw, about twice at the tie; the shell energy at the minimum is -2.8 to +1.1 MeV against +6.6 to +19 spherical. Nilsson diagrams (beta4 = 0): the textbook fans of the high-j intruders; deformed gaps N = 152 (rank 1 of 140-160 at beta2 = 0.30, rank 6 at 0.25), N = 162 (rank 1 at 0.20-0.30), Z = 108 (rank 1 at 0.30), Z = 102 (0.20-0.25); NO Z = 100 gap. Failed predictions: N = 152 among the top three at beta2 = 0.25; Z = 100 likewise; the gain ranges at their top (Yb to 18 MeV, Cm to 14 MeV).",
+ "open": "PUT IN: the shape family and volume conservation, the spherical Coulomb in the well, the Myers-Swiatecki a_s, kappa_s, a_c (textbook, from memory), the unit 490.7 MeV (or the tie), the basis cut and lambda <= 16; everything run 2206 put in. LIMIT: no pairing (the deformation energies are high), no beta6, no triaxiality, no octupole, beta4 on a step of 0.04; textbook beta2 values from memory, not checked against a source; control B only. One round; not chased.",
+ "open_class": "limit",
+ "rope": "crystal",
+ "date": "2026-12-09",
+ "origin": "ours",
+ "rests": []
+},
+{
+ "kind": "result",
+ "status": "computed",
+ "weight": "minor",
+ "rung": "The nucleus in units of E8",
+ "runs": [
+  2209
+ ],
+ "see": [
+  "CRY-2019",
+  "CRY-1869",
+  "CRY-1912"
+ ],
+ "title": "Over the chart's 642 measured even-even nuclei, the deformed microscopic energy (walk's shells at the Strutinsky minimum plus the liquid drop's deformation) with one fitted scale takes the chart formula from 1.746 to 1.647 MeV and cuts its signed misses at N or Z = 50 (+2.72 -> +1.68) and 82 (+1.96 -> +0.94), but worsens N = 126 (-1.08 -> -3.04); the textbook five terms go 2.265 -> 1.511 (spherical: 1.811); 90 per cent of the nuclei come out deformed (no pairing)",
+ "statement": "Computed in digits (run 2209; a GUIDE). E_micro = c dE_shell(beta_min) + E_LD,def(beta_min), beta2 in {-0.2, ..., 0.4} (9 points), beta4 = 0, c = 490.7 MeV per walk unit, for all 642 measured even-even nuclei with Z, N >= 8. One scale s by linear least squares outside nucleus.py's no-loss rule: formula 1.746 -> 1.647 MeV (s = 0.290; at the tie 1.617, s = 0.172); by region (mean |miss|, signed): N or Z = 50 2.72 (+2.72) -> 1.70 (+1.68), 82 2.40 (+1.96) -> 2.15 (+0.94), A > 208 2.27 (-1.93) -> 2.07 (-1.66), 150-190 1.19 -> 1.28, N = 126 1.08 -> 3.04. Textbook five terms + s E_micro: 2.265 -> 1.511 (spherical E_micro of run 2206's kind: 1.811; formula with it 1.763). Correlations with the formula's residual (measured less formula): the deformation gain -0.02 overall, -0.61 (100-149), -0.50 (150-190), +0.61 (A > 208); E_micro +0.40 overall, +0.84 (100-149). Reading: once mid-shell nuclei deform their shell energy is near zero, so a fit can use the closed shells' negative shell energies, which the spherical term (CRY-2019) could not. Failed prediction: that the misses at 50 and 82 would not move. The chart is not updated.",
+ "open": "FITTED: s (one number). PUT IN: as the deformed-shapes record of run 2209 and run 2206. LIMIT: even-even only, beta4 = 0, a coarse beta2 grid, no pairing (90 per cent deformed: too many), outside the no-loss rule; half-lives not redone. A lead for the chart, not an update.",
+ "open_class": "lead",
+ "rope": "crystal",
+ "date": "2026-12-10",
+ "origin": "ours",
+ "rests": []
+}
+]

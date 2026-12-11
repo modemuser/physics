@@ -1,0 +1,11 @@
+5 {'coef_const_on_copy': False, 'coef_mean': ['5/4', '5/4', '5/4', '-15/4'], 'pair_const_on_copy': False, 'pair_mean': ['0', '0', '0', '0'], 'part_by_coef': [[1, 2, 3], [4]], 'part_by_pair': [[1, 2, 3, 4]], 'part_by_abs_pair': [[1, 2, 3, 4]], 'part_by_sq_pair': [[1, 2, 3, 4]]}
+6 {'coef_const_on_copy': True, 'coef_mean': ['1', '1', '1', '-3'], 'pair_const_on_copy': False, 'pair_mean': ['3/4', '-1/4', '-1/4', '-1/4'], 'part_by_coef': [[1, 2, 3], [4]], 'part_by_pair': [[1], [2, 3, 4]], 'part_by_abs_pair': [[1], [2, 3, 4]], 'part_by_sq_pair': [[1], [2, 3, 4]]}
+7 {'coef_const_on_copy': True, 'coef_mean': ['0', '1', '1', '-2'], 'pair_const_on_copy': True, 'pair_mean': ['-1', '1', '0', '0'], 'part_by_coef': [[1], [2, 3], [4]], 'part_by_pair': [[1], [2], [3, 4]], 'part_by_abs_pair': [[1, 2], [3, 4]], 'part_by_sq_pair': [[1, 2], [3, 4]]}
+8 {'coef_const_on_copy': True, 'coef_mean': ['0', '0', '1', '-1'], 'pair_const_on_copy': True, 'pair_mean': ['0', '-1', '1', '0'], 'part_by_coef': [[1, 2], [3], [4]], 'part_by_pair': [[1, 4], [2], [3]], 'part_by_abs_pair': [[1, 4], [2, 3]], 'part_by_sq_pair': [[1, 4], [2, 3]]}
+9 {'coef_const_on_copy': True, 'coef_mean': ['0', '0', '1', '-1'], 'pair_const_on_copy': True, 'pair_mean': ['0', '0', '-1', '1'], 'part_by_coef': [[1, 2], [3], [4]], 'part_by_pair': [[1, 2], [3], [4]], 'part_by_abs_pair': [[1, 2], [3, 4]], 'part_by_sq_pair': [[1, 2], [3, 4]]}
+
+9 zero node 5 observed [[1, 2], [3, 4]] coef [[1, 2, 3], [4]] match False | pair [[1, 2, 3, 4]] |pair| [[1, 2, 3, 4]] match False
+13 zero node 6 observed [[1, 2, 3], [4]] coef [[1, 2, 3], [4]] match True | pair [[1], [2, 3, 4]] |pair| [[1], [2, 3, 4]] match False
+18 zero node 7 observed [[1, 2], [3], [4]] coef [[1], [2, 3], [4]] match False | pair [[1], [2], [3, 4]] |pair| [[1, 2], [3, 4]] match False
+25 zero node 8 observed [[1, 2, 3], [4]] coef [[1, 2], [3], [4]] match False | pair [[1, 4], [2], [3]] |pair| [[1, 4], [2, 3]] match False
+38 zero node 9 observed [[1, 2], [3], [4]] coef [[1, 2], [3], [4]] match True | pair [[1, 2], [3], [4]] |pair| [[1, 2], [3, 4]] match False

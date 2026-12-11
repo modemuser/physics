@@ -1,0 +1,192 @@
+0. checks: Gram(E1..E7,rho) diag: [Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(-3, 1)] ; <E_a,rho>=0: True
+   |S7| = 5040
+
+1. readings <b,E_a> = ['1', '0', '-1', '-2', '-2', '-2', '-2'] ; <b,rho> = 6 ; <b,u> = -1 ; <b,w> = 0 ; <b,tau_j> = ['1', '0', '-1', '-2'] ; <b,n_j> = ['0', '0', '0', '0'] ; <b,delta> = 0 ; <b,b> = 30
+   sigma(b) = b for exactly 24 permutations; their action on the seats: all fix seats 1,2,3 pointwise: True ; all permute 4..7: True
+   sigma(b) = -b: 0 ; sigma(b) readings = lambda*readings + c: (lambda,c) values: [('1', '0')] count 24
+   readings equal up to affine shift, non-trivial (lambda,c) != (1,0): 0 ; lambda=-1 cases: 0
+   sigma(b) in span(b,rho,u,delta): 24 (of 5040)
+   sigma = (1 3): sigma(b) readings: ['-1', '0', '1', '-2', '-2', '-2', '-2'] ; sigma(b)-b = (0,0,0,0,0,0,2,2,0,0,0,0) ; <sigma b - b, sigma b - b> = 8
+
+2. tick c = s9 s8 s7 s6 s1 s5 s3 s2 s4 (node 4 applied first; DayOutFromHub.turn9c). det = -1 ; c^-1 check: True
+   c^30 = translation by beta = +b (x -> x + <x,beta>d - <x,d>beta - (|beta|^2/2)<x,d>d), on all 12 simple roots: False ; |beta|^2 = 30
+   c^30 = translation by beta = -b (x -> x + <x,beta>d - <x,d>beta - (|beta|^2/2)<x,d>d), on all 12 simple roots: True ; |beta|^2 = 30
+   c^30 order check: c(delta) = delta: True ; c(n_1) = n_1: True
+   c(x) decomposed as (coeffs on tau1..4, n1..4 | |Z-part|^2), Z = E8 directions orthogonal to tau,n:
+     c(E1) = None  coeffs ['-1/2', '-1/2', '-1/2', '0', '-1/2', '0', '0', '0']  |Z|^2 = 1/4; <c x,c x> = 1
+     c(E2) = None  coeffs ['1/2', '-1/2', '-1/2', '0', '-1/2', '0', '0', '0']  |Z|^2 = 1/4; <c x,c x> = 1
+     c(E3) = None  coeffs ['-1/2', '1/2', '-1/2', '0', '-1/2', '0', '0', '0']  |Z|^2 = 1/4; <c x,c x> = 1
+     c(E4) = None  coeffs ['-1/2', '-1/2', '1/2', '0', '-1/2', '0', '0', '0']  |Z|^2 = 1/4; <c x,c x> = 1
+     c(E5) = None  coeffs ['-1/2', '-1/2', '-1/2', '1', '-1/2', '-1', '0', '0']  |Z|^2 = 1/4; <c x,c x> = 1
+     c(E6) = None  coeffs ['-1/2', '-1/2', '-1/2', '1', '-1/2', '0', '-1', '0']  |Z|^2 = 1/4; <c x,c x> = 1
+     c(E7) = None  coeffs ['-1/2', '-1/2', '-1/2', '1', '-1/2', '0', '0', '-1']  |Z|^2 = 1/4; <c x,c x> = 1
+     c(rho) = None  coeffs ['3/2', '3/2', '3/2', '-3', '5/2', '1', '1', '1']  |Z|^2 = 9/4; <c x,c x> = -3
+     c(u) = None  coeffs ['-1/2', '-1/2', '-1/2', '0', '-1/2', '0', '0', '0']  |Z|^2 = 1/4; <c x,c x> = 1
+     c(w) = None  coeffs ['0', '0', '3', '-3', '4', '1', '1', '1']  |Z|^2 = 0; <c x,c x> = -12
+     c(tau1) = None  coeffs ['-1/2', '-1/2', '-1/2', '0', '-1/2', '0', '0', '0']  |Z|^2 = 1/4; <c x,c x> = 1
+     c(tau2) = None  coeffs ['1/2', '-1/2', '-1/2', '0', '-1/2', '0', '0', '0']  |Z|^2 = 1/4; <c x,c x> = 1
+     c(tau3) = None  coeffs ['-1/2', '1/2', '-1/2', '0', '-1/2', '0', '0', '0']  |Z|^2 = 1/4; <c x,c x> = 1
+     c(tau4) = None  coeffs ['-1/2', '-1/2', '1/2', '0', '1/2', '0', '0', '0']  |Z|^2 = 1/4; <c x,c x> = 1
+     c(n1) = n1  coeffs ['0', '0', '0', '0', '1', '0', '0', '0']  |Z|^2 = 0; <c x,c x> = 0
+     c(n2) = None  coeffs ['0', '0', '1', '-1', '1', '1', '0', '0']  |Z|^2 = 0; <c x,c x> = 0
+     c(n3) = None  coeffs ['0', '0', '1', '-1', '1', '0', '1', '0']  |Z|^2 = 0; <c x,c x> = 0
+     c(n4) = None  coeffs ['0', '0', '1', '-1', '1', '0', '0', '1']  |Z|^2 = 0; <c x,c x> = 0
+   fixed space of c: dimension 3 ; basis: ['(2,3,4,6,5,4,3,2,1,0,0,0)', '(0,0,0,0,0,0,0,0,0,0,1,0)', '(0,0,0,0,0,0,0,0,0,0,0,1)']
+   fixed space of c = vectors orthogonal to e1..e9 (E9's nodes): True ; rho, u fixed by c: False False
+   <rho, e_k> k=1..12: ['0', '-3/2', '0', '0', '3/2', '0', '0', '0', '0', '0', '0', '0']
+   k : #seats mapped to seats | c^k L in L | c^k rho = rho | c^k u = u | our cut -> itself | our cut -> a cut S | c^k(140 cut vectors) in 140 | c^k E8 = E8
+    1: 0 | False | False | False | False | [(3, 5, 6, 7)] | 20/140 | False
+    2: 0 | False | False | False | False | [(2, 5, 6, 7)] | 10/140 | False
+    3: 0 | False | False | False | False | [(1, 5, 6, 7)] | 4/140 | None
+    4: 0 | False | False | False | False | [] | 1/140 | None
+    5: 0 | False | False | False | False | [] | 1/140 | None
+    6: 0 | False | False | False | False | [] | 1/140 | None
+    7: 0 | False | False | False | False | [] | 1/140 | None
+    8: 0 | False | False | False | False | [] | 1/140 | None
+    9: 0 | False | False | False | False | [] | 1/140 | None
+   10: 0 | False | False | False | False | [] | 1/140 | None
+   11: 0 | False | False | False | False | [] | 1/140 | None
+   12: 0 | False | False | False | False | [] | 1/140 | None
+   13: 0 | False | False | False | False | [] | 1/140 | None
+   14: 0 | False | False | False | False | [] | 1/140 | None
+   15: 1 | False | False | False | False | [] | 1/140 | None
+   16: 0 | False | False | False | False | [] | 1/140 | None
+   17: 0 | False | False | False | False | [] | 1/140 | None
+   18: 0 | False | False | False | False | [] | 1/140 | None
+   19: 0 | False | False | False | False | [] | 1/140 | None
+   20: 0 | False | False | False | False | [] | 1/140 | None
+   21: 0 | False | False | False | False | [] | 1/140 | None
+   22: 0 | False | False | False | False | [] | 1/140 | None
+   23: 0 | False | False | False | False | [] | 1/140 | None
+   24: 0 | False | False | False | False | [] | 1/140 | None
+   25: 0 | False | False | False | False | [] | 1/140 | None
+   26: 0 | False | False | False | False | [] | 1/140 | None
+   27: 0 | False | False | False | False | [] | 1/140 | None
+   28: 0 | False | False | False | False | [] | 1/140 | None
+   29: 0 | False | False | False | False | [] | 1/140 | None
+   30: 1 | False | False | False | False | [] | 1/140 | False
+   seats mapped to seats by c^15: [2]
+   seats mapped to seats by c^30: [2]
+   c^30(E_a) = E_a + r_a n_1 (r_a = <b,E_a>) for all seats: False ; c^30(tau_j) = tau_j + <b,tau_j> n_1: True ; c^30(rho) = rho + 6 n_1: False ; c^30(u) = u - n_1: True
+   n_2,n_3,n_4 tick by tick: c^k(n_j) - n_j in terms of (coeffs on tau, n | |Z|^2) and <.,b>, <., delta>
+     k=1, n_2: shift ['0', '0', '1', '-1', '1', '0', '0', '0'] |Z|^2=0; <y,b>=1, <y,delta>=1
+     k=1, n_3: shift ['0', '0', '1', '-1', '1', '0', '0', '0'] |Z|^2=0; <y,b>=1, <y,delta>=1
+     k=1, n_4: shift ['0', '0', '1', '-1', '1', '0', '0', '0'] |Z|^2=0; <y,b>=1, <y,delta>=1
+     k=2, n_2: shift ['0', '1', '0', '-1', '1', '0', '0', '0'] |Z|^2=0; <y,b>=2, <y,delta>=1
+     k=2, n_3: shift ['0', '1', '0', '-1', '1', '0', '0', '0'] |Z|^2=0; <y,b>=2, <y,delta>=1
+     k=2, n_4: shift ['0', '1', '0', '-1', '1', '0', '0', '0'] |Z|^2=0; <y,b>=2, <y,delta>=1
+     k=3, n_2: shift ['1', '0', '0', '-1', '1', '0', '0', '0'] |Z|^2=0; <y,b>=3, <y,delta>=1
+     k=3, n_3: shift ['1', '0', '0', '-1', '1', '0', '0', '0'] |Z|^2=0; <y,b>=3, <y,delta>=1
+     k=3, n_4: shift ['1', '0', '0', '-1', '1', '0', '0', '0'] |Z|^2=0; <y,b>=3, <y,delta>=1
+     k=5, n_2: shift ['1/2', '1/2', '1/2', '-1/2', '1', '0', '0', '0'] |Z|^2=1; <y,b>=5, <y,delta>=1
+     k=5, n_3: shift ['1/2', '1/2', '1/2', '-1/2', '1', '0', '0', '0'] |Z|^2=1; <y,b>=5, <y,delta>=1
+     k=5, n_4: shift ['1/2', '1/2', '1/2', '-1/2', '1', '0', '0', '0'] |Z|^2=1; <y,b>=5, <y,delta>=1
+     k=10, n_2: shift ['0', '0', '0', '-1', '2', '0', '0', '0'] |Z|^2=3; <y,b>=10, <y,delta>=1
+     k=10, n_3: shift ['0', '0', '0', '-1', '2', '0', '0', '0'] |Z|^2=3; <y,b>=10, <y,delta>=1
+     k=10, n_4: shift ['0', '0', '0', '-1', '2', '0', '0', '0'] |Z|^2=3; <y,b>=10, <y,delta>=1
+     k=15, n_2: shift ['1', '0', '0', '-1', '4', '0', '0', '0'] |Z|^2=6; <y,b>=15, <y,delta>=1
+     k=15, n_3: shift ['1', '0', '0', '-1', '4', '0', '0', '0'] |Z|^2=6; <y,b>=15, <y,delta>=1
+     k=15, n_4: shift ['1', '0', '0', '-1', '4', '0', '0', '0'] |Z|^2=6; <y,b>=15, <y,delta>=1
+     k=30, n_2: shift ['1', '0', '-1', '-2', '15', '0', '0', '0'] |Z|^2=24; <y,b>=30, <y,delta>=1
+     k=30, n_3: shift ['1', '0', '-1', '-2', '15', '0', '0', '0'] |Z|^2=24; <y,b>=30, <y,delta>=1
+     k=30, n_4: shift ['1', '0', '-1', '-2', '15', '0', '0', '0'] |Z|^2=24; <y,b>=30, <y,delta>=1
+   c^30 on n_j: shift = <n,beta> delta - <n,delta> beta - 15 <n,delta> delta; n_1: (0,0,0,0,0,0,0,0,0,0,0,0) ; n_2 shift: (-27,-39,-52,-75,-65,-54,-42,-29,-15,0,0,0)
+
+3. F = s7 s8: F(tau1,tau2,tau3) = ['E2', 'E3', 'E1'] ; F(tau4) = tau4 ; F(n_j) fixed: True ; order of F: 3
+   [c^1, F] = 0: False; rank of commutator 2
+   [c^2, F] = 0: False; rank of commutator 4
+   [c^10, F] = 0: False; rank of commutator 4
+   [c^30, F] = 0: False; rank of commutator 2
+   c F c^-1 acts as:  {'c(tau1)': None, 'c(tau2)': None, 'c(tau3)': None}
+   the cycle c F c^-1 is on c(tau_1), c(tau_2), c(tau_3) (images of tau_1..3):
+      c(tau_1): coeffs ['-1/2', '-1/2', '-1/2', '0', '-1/2', '0', '0', '0'] |Z|^2=1/4; names None; <.,b> = 1
+      c(tau_2): coeffs ['1/2', '-1/2', '-1/2', '0', '-1/2', '0', '0', '0'] |Z|^2=1/4; names None; <.,b> = 0
+      c(tau_3): coeffs ['-1/2', '1/2', '-1/2', '0', '-1/2', '0', '0', '0'] |Z|^2=1/4; names None; <.,b> = -1
+   c F c^-1 (c tau_1) = c tau_2, etc: [True, True, True] ; c F c^-1 preserves the seven E_a: False ; equals F: False
+   outE orientation topological order: [4, 3, 2, 5, 1, 6, 7, 8, 9] (the project's order is 4,2,3,5,1,6,7,8,9; same element if same orientation)
+   matrix of topo(OUT) equals c: True
+   reorderings of mirrors 6,7,8,9 (orientations of joins 6-7,7-8,8-9; 5 before 6 and the rest as in c): 8 orientations -> 8 distinct matrices; all of order 30 on E12 translation part? (orders of the 9x9 projection below)
+      orient (6-7,7-8,8-9) = (0, 0, 0): order of the isometry modulo translations = 30
+      orient (6-7,7-8,8-9) = (0, 0, 1): order of the isometry modulo translations = 30
+      orient (6-7,7-8,8-9) = (0, 1, 0): order of the isometry modulo translations = 30
+      orient (6-7,7-8,8-9) = (0, 1, 1): order of the isometry modulo translations = 30
+      orient (6-7,7-8,8-9) = (1, 0, 0): order of the isometry modulo translations = 30
+      orient (6-7,7-8,8-9) = (1, 0, 1): order of the isometry modulo translations = 30
+      orient (6-7,7-8,8-9) = (1, 1, 0): order of the isometry modulo translations = 30
+      orient (6-7,7-8,8-9) = (1, 1, 1): order of the isometry modulo translations = 30
+      F c_(0, 0, 0) F^-1 is none of the 8
+      s7 c_(0, 0, 0) s7^-1 is none of the 8
+      s8 c_(0, 0, 0) s8^-1 is none of the 8
+      s9 c_(0, 0, 0) s9^-1 = c_[(0, 0, 1)]
+      F c_(0, 0, 1) F^-1 = c_[(1, 0, 0)]
+      s7 c_(0, 0, 1) s7^-1 is none of the 8
+      s8 c_(0, 0, 1) s8^-1 = c_[(0, 1, 0)]
+      s9 c_(0, 0, 1) s9^-1 = c_[(0, 0, 0)]
+      F c_(0, 1, 0) F^-1 is none of the 8
+      s7 c_(0, 1, 0) s7^-1 = c_[(1, 0, 0)]
+      s8 c_(0, 1, 0) s8^-1 = c_[(0, 0, 1)]
+      s9 c_(0, 1, 0) s9^-1 = c_[(0, 1, 1)]
+      F c_(0, 1, 1) F^-1 is none of the 8
+      s7 c_(0, 1, 1) s7^-1 = c_[(1, 0, 1)]
+      s8 c_(0, 1, 1) s8^-1 is none of the 8
+      s9 c_(0, 1, 1) s9^-1 = c_[(0, 1, 0)]
+      F c_(1, 0, 0) F^-1 is none of the 8
+      s7 c_(1, 0, 0) s7^-1 = c_[(0, 1, 0)]
+      s8 c_(1, 0, 0) s8^-1 is none of the 8
+      s9 c_(1, 0, 0) s9^-1 = c_[(1, 0, 1)]
+      F c_(1, 0, 1) F^-1 is none of the 8
+      s7 c_(1, 0, 1) s7^-1 = c_[(0, 1, 1)]
+      s8 c_(1, 0, 1) s8^-1 = c_[(1, 1, 0)]
+      s9 c_(1, 0, 1) s9^-1 = c_[(1, 0, 0)]
+      F c_(1, 1, 0) F^-1 = c_[(0, 1, 1)]
+      s7 c_(1, 1, 0) s7^-1 is none of the 8
+      s8 c_(1, 1, 0) s8^-1 = c_[(1, 0, 1)]
+      s9 c_(1, 1, 0) s9^-1 = c_[(1, 1, 1)]
+      F c_(1, 1, 1) F^-1 is none of the 8
+      s7 c_(1, 1, 1) s7^-1 is none of the 8
+      s8 c_(1, 1, 1) s8^-1 is none of the 8
+      s9 c_(1, 1, 1) s9^-1 = c_[(1, 1, 0)]
+   |<s7,s8>| = 6
+   orbit of the tick under conjugation by S3=<s7,s8>: size 6 ; members that are among the 8 variants: 1
+   all 256 orientations give 256 distinct matrices; orbit of c under S3 inside them: 1
+      conjugate is the Coxeter element of orientation [(0, 0, 1, 1, 1, 1, 1, 1)]
+      conjugate is the Coxeter element of orientation None
+      conjugate is the Coxeter element of orientation None
+      conjugate is the Coxeter element of orientation None
+      conjugate is the Coxeter element of orientation None
+      conjugate is the Coxeter element of orientation None
+   F c F^-1 = c ? False ; c F c^-1 F^-1 =  not identity
+   conjugation of the 8 variants by <F> stays inside the 8: False ; orbit sizes: 18
+
+4. every cut S: generation readings (complement seats), link readings (S seats), <b,n_{S,a}>, <delta,n_{S,a}>
+   k=1: gens readings ('-2', '-2', '-2'), links readings ('-2', '-1', '0', '1'), <b,n_Sa> ('3', '4', '5', '6'): 4 cuts, e.g. (1, 2, 3, 4)
+   k=2: gens readings ('-2', '-2', '-1'), links readings ('-2', '-2', '0', '1'), <b,n_Sa> ('2', '3', '5', '5'): 6 cuts, e.g. (1, 2, 4, 5)
+   k=2: gens readings ('-2', '-2', '0'), links readings ('-2', '-2', '-1', '1'), <b,n_Sa> ('1', '3', '4', '4'): 6 cuts, e.g. (1, 3, 4, 5)
+   k=2: gens readings ('-2', '-2', '1'), links readings ('-2', '-2', '-1', '0'), <b,n_Sa> ('1', '2', '3', '3'): 6 cuts, e.g. (2, 3, 4, 5)
+   k=3: gens readings ('-2', '-1', '0'), links readings ('-2', '-2', '-2', '1'), <b,n_Sa> ('0', '3', '3', '3'): 4 cuts, e.g. (1, 4, 5, 6)
+   k=3: gens readings ('-2', '-1', '1'), links readings ('-2', '-2', '-2', '0'), <b,n_Sa> ('0', '2', '2', '2'): 4 cuts, e.g. (2, 4, 5, 6)
+   k=3: gens readings ('-2', '0', '1'), links readings ('-2', '-2', '-2', '-1'), <b,n_Sa> ('0', '1', '1', '1'): 4 cuts, e.g. (3, 4, 5, 6)
+   k=4: gens readings ('-1', '0', '1'), links readings ('-2', '-2', '-2', '-2'), <b,n_Sa> ('0', '0', '0', '0'): 1 cuts, e.g. (4, 5, 6, 7)
+   <b,n_{S,a}> = sum_{b in S} r_b + 6 - r_a for all 140: True
+   c^30 n_{S,a} - n_{S,a} = <n,beta> delta - <n,delta> beta - 15<n,delta> delta; <n_{S,a},delta> values by k:
+   S=(1, 2, 3, 4): <n,delta> = ['3', '3', '3', '3'], <n,b> = ['3', '4', '5', '6']
+   S=(1, 2, 4, 5): <n,delta> = ['2', '2', '2', '3'], <n,b> = ['2', '3', '5', '5']
+   S=(1, 4, 5, 6): <n,delta> = ['1', '1', '2', '2'], <n,b> = ['0', '3', '3', '3']
+   S=(4, 5, 6, 7): <n,delta> = ['0', '1', '1', '1'], <n,b> = ['0', '0', '0', '0']
+
+5. extras
+   c(b) - b = (-2,-3,-4,-6,-5,-4,-3,-2,-1,0,0,0) ; <c b,b> = 30 ; c(b) = b + m delta for m: [-1]
+   c^30(E_1) - E_1: r_a n_1 form: True; = r_a n_1 + (-<E_a,delta>) beta' ... <E_a,delta> = 0; shift = (-2,-3,-4,-6,-5,-4,-3,-2,-1,0,0,0)
+   c^30(E_2) - E_2: r_a n_1 form: True; = r_a n_1 + (-<E_a,delta>) beta' ... <E_a,delta> = 0; shift = (0,0,0,0,0,0,0,0,0,0,0,0)
+   c^30(E_3) - E_3: r_a n_1 form: True; = r_a n_1 + (-<E_a,delta>) beta' ... <E_a,delta> = 0; shift = (2,3,4,6,5,4,3,2,1,0,0,0)
+   c^30(E_4) - E_4: r_a n_1 form: True; = r_a n_1 + (-<E_a,delta>) beta' ... <E_a,delta> = 0; shift = (4,6,8,12,10,8,6,4,2,0,0,0)
+   c^30(E_5) - E_5: r_a n_1 form: False; = r_a n_1 + (-<E_a,delta>) beta' ... <E_a,delta> = -1; shift = (31,45,60,87,75,62,48,33,17,0,0,0)
+   c^30(E_6) - E_6: r_a n_1 form: False; = r_a n_1 + (-<E_a,delta>) beta' ... <E_a,delta> = -1; shift = (31,45,60,87,75,62,48,33,17,0,0,0)
+   c^30(E_7) - E_7: r_a n_1 form: False; = r_a n_1 + (-<E_a,delta>) beta' ... <E_a,delta> = -1; shift = (31,45,60,87,75,62,48,33,17,0,0,0)
+   c^15(E_2) = E_2: True ; c^15(tau_2) = E2 ; c^15 on E8-roots mod delta: W^15 = -1? False
+   c(tau_2) - c(tau_1) = tau_1: False ; c(tau_3) - c(tau_1) = tau_2: False ; c(tau_1) - c(tau_3) = -tau_1-tau_2... : False
+   centraliser of c in S7 (sigma c = c sigma on all 12 simple roots): order 6 ; permutations (1-based images of seats): [(1, 2, 3, 4, 5, 6, 7), (1, 2, 3, 4, 6, 5, 7), (1, 2, 3, 4, 5, 7, 6), (1, 2, 3, 4, 7, 5, 6), (1, 2, 3, 4, 6, 7, 5), (1, 2, 3, 4, 7, 6, 5)]
+   all of S3 on seats 5,6,7 = <s11,s12> commute with c (nodes 11, 12 not adjacent to 1..9): True ; s10 commutes with c: False
+   centraliser of c inside the day's S4 (seats 4..7): 6
+   sigma in S4 with sigma c sigma^-1 a Coxeter element (one of the 256 products of the nine mirrors): 6 of 24
+   cuts along ticks 0,1,2,3: [(4, 5, 6, 7), (3, 5, 6, 7), (2, 5, 6, 7), (1, 5, 6, 7)] ; day readings of the leaving seat: [None]

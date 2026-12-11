@@ -1,0 +1,48 @@
+Precompute: 0.11s | B12 norms: |U|=0.506, |D|=17.142, |L|=3.33e-14
+Vanishing B2_MN (any |B2|,|U|,|D|,|L|<1e-10): NONE
+5p_A baseline: chi2=2.714, max17=1.0124x, cond=16.1 | (a_f=0, xi_u=5pA): chi2=126617.6, max17=8.73x
+
+=== TEST 1: DEGREE-2 B2_MN ON 2-HOP SCHUR PATH (a_u=a_d=a_l=0) ===
+  [Mode=3H] (a) Single B2_MN (xi_u=1 [dof=17] / xi_u free [dof=16]):
+    B2_12*13: xi=1 chi2=1305192.1 m=130.31x | xi=52.99 chi2= 292460.7 m=168.15x cond=1.6e+01 ind_a/pi=(-0.268,+0.191,+0.138)
+    B2_12*18: xi=1 chi2=1428352.7 m=164.97x | xi=113.56 chi2= 342176.9 m= 44.73x cond=1.6e+01 ind_a/pi=(-0.318,+0.099,-0.004)
+    B2_12*25: xi=1 chi2=1081648.5 m=142.29x | xi=31.60 chi2= 189228.8 m= 39.54x cond=1.6e+01 ind_a/pi=(-0.090,+0.018,+0.222)
+    B2_12*38: xi=1 chi2=1165905.2 m=143.50x | xi=43.95 chi2= 212696.2 m= 39.17x cond=1.6e+01 ind_a/pi=(-0.064,+0.021,-0.883)
+    B2_13*18: xi=1 chi2= 505288.5 m= 11.87x | xi= 3.38 chi2= 349063.7 m= 11.29x cond=1.6e+01 ind_a/pi=(+0.149,-0.124,+0.092)
+    B2_13*25: xi=1 chi2=1262940.9 m=151.19x | xi=54.97 chi2= 170279.1 m= 60.31x cond=1.6e+01 ind_a/pi=(+0.089,-0.138,+0.255)
+    B2_13*38: xi=1 chi2=1405579.5 m=166.43x | xi=74.66 chi2= 177607.7 m= 13.57x cond=1.6e+01 ind_a/pi=(-0.674,+0.069,+0.738)
+    B2_18*25: xi=1 chi2= 879594.5 m= 64.90x | xi=20.84 chi2=  98823.7 m= 12.48x cond=1.6e+01 ind_a/pi=(+0.127,-0.062,+0.068)
+    B2_18*38: xi=1 chi2=1269524.6 m=161.37x | xi=85.68 chi2= 143469.8 m= 17.15x cond=1.6e+01 ind_a/pi=(+0.059,-0.171,+0.028)
+    B2_25*38: xi=1 chi2=1245853.9 m=150.91x | xi=57.54 chi2= 165601.7 m=  7.69x cond=1.6e+01 ind_a/pi=(+0.037,+0.028,-0.086)
+  [Mode=3H] (b) 3-pair  xi=1    (dof=14): chi2=461214.73, max17=11.0475x, xi=1.000, cond=1.6e+01, ind_a/pi=(-0.165,-0.128,-0.115)
+  [Mode=3H] (b) 3-pair  xi=free (dof=13): chi2=28922.82, max17=1.9884x, xi=18.625, cond=1.6e+01, ind_a/pi=(-0.165,-0.048,-0.088)
+  [Mode=3H] (b) 10-pair xi=1    (dof= 7): chi2= 2148.89, max17=2.5722x, xi=1.000, cond=1.6e+01, ind_a/pi=(-0.074,+0.203,+0.079)
+  [Mode=3H] (b) 10-pair xi=free (dof= 6): chi2=  343.06, max17=1.4291x, xi=10.802, cond=1.6e+01, ind_a/pi=(-0.366,+0.317,-0.159)
+  [Mode=full] (a) Single B2_MN (xi_u=1 [dof=17] / xi_u free [dof=16]):
+    B2_12*13: xi=1 chi2=1288268.0 m=164.24x | xi=72.05 chi2= 480574.7 m=143.53x cond=1.6e+01 ind_a/pi=(+0.296,+0.098,-0.129)
+    B2_12*18: xi=1 chi2=1248782.9 m=142.69x | xi=55.12 chi2= 236115.5 m= 44.21x cond=1.6e+01 ind_a/pi=(+0.567,+0.183,+0.353)
+    B2_12*25: xi=1 chi2=1323441.8 m=184.27x | xi=98.53 chi2=1196219.4 m=475.18x cond=1.6e+01 ind_a/pi=(+0.307,+0.123,+0.317)
+    B2_12*38: xi=1 chi2=1316620.0 m=183.88x | xi=105.89 chi2=1097057.0 m=383.28x cond=1.6e+01 ind_a/pi=(+0.296,+0.124,-0.144)
+    B2_13*18: xi=1 chi2= 316343.2 m= 25.66x | xi= 1.00 chi2= 316338.6 m= 25.66x cond=5.8e+01 ind_a/pi=(+0.168,+0.859,-0.159)
+    B2_13*25: xi=1 chi2=1338239.7 m=151.91x | xi=22.15 chi2= 582148.2 m=124.38x cond=1.6e+01 ind_a/pi=(-0.045,-0.995,-0.035)
+    B2_13*38: xi=1 chi2=1305816.8 m=142.31x | xi=27.69 chi2= 136884.0 m= 16.99x cond=1.6e+01 ind_a/pi=(-0.726,+0.805,-0.793)
+    B2_18*25: xi=1 chi2= 813595.1 m= 50.38x | xi=15.20 chi2= 126806.4 m= 10.00x cond=1.7e+01 ind_a/pi=(-0.047,-0.208,-0.028)
+    B2_18*38: xi=1 chi2=1207988.2 m=133.31x | xi=51.30 chi2= 132423.7 m= 27.91x cond=1.6e+01 ind_a/pi=(-0.021,-0.209,-0.222)
+    B2_25*38: xi=1 chi2=1127604.0 m=124.89x | xi=38.71 chi2= 116730.5 m=  7.91x cond=1.6e+01 ind_a/pi=(+0.005,-0.084,-0.088)
+  [Mode=full] (b) 3-pair  xi=1    (dof=14): chi2=80197.85, max17=7.2863x, xi=1.000, cond=1.6e+01, ind_a/pi=(-0.099,-0.141,-0.459)
+  [Mode=full] (b) 3-pair  xi=free (dof=13): chi2=15608.92, max17=3.1482x, xi=2.455, cond=1.6e+01, ind_a/pi=(-0.092,-0.099,-0.422)
+  [Mode=full] (b) 10-pair xi=1    (dof= 7): chi2=  378.50, max17=1.3558x, xi=1.000, cond=1.6e+01, ind_a/pi=(+0.348,-0.273,-0.143)
+  [Mode=full] (b) 10-pair xi=free (dof= 6): chi2=  378.50, max17=1.3558x, xi=1.000, cond=1.6e+01, ind_a/pi=(+0.348,-0.273,-0.143)
+
+=== TEST 2: QUARK-ONLY E12/E13 REPLACING s_{d^c} = (1,1,1) ===
+  Baseline s_dc=(1,1,1) no-E12: chi2=364934.4, max17=40.25x | pulls[s/d,b/s,b/t,tau/b]=[ 85.6 -77.1  53.8 -65. ]
+  D5-only fixed(xi,a) (dof=11): chi2=  3795.57, max17= 1.993x, cond=1.6e+01 | pulls[s/d,b/s,b/t,tau/b]=[ 2.9  24.12  4.13 -5.39]
+  D5-only refit(xi,a) (dof= 8): chi2=  2512.83, max17= 1.732x, cond=1.6e+01 | pulls[s/d,b/s,b/t,tau/b]=[ 2.19 33.01  2.6  -2.84]
+  Shared  fixed(xi,a) (dof=11): chi2= 74926.63, max17=29.809x, cond=7.8e+00 | pulls[s/d,b/s,b/t,tau/b]=[ 95.5  -58.25  16.61 -70.15]
+  Shared  refit(xi,a) (dof= 8): chi2= 14076.91, max17= 4.954x, cond=7.7e+00 | pulls[s/d,b/s,b/t,tau/b]=[ 80.01 -38.53 -15.03 -35.88]
+
+=== TEST 3: SINGLE SHARED 15-TERM H_poly ACROSS U,D,L (s_dc=1, a_f=0, xi_u=1) ===
+  M1,M2 fixed (dof_nom=2, dof_eff=3): chi2=  8155.76, max17= 5.227x, cond=1.1e+01 | worst=c/u(-50.9s) | ind_a/pi=(-0.329,+0.042,+0.112)
+  M1,M2 free  (dof_nom=0, dof_eff=1): chi2=  7203.60, max17= 5.230x, cond=1.1e+01 | worst=c/u(-50.9s) | ind_a/pi=(-0.334,+0.081,+0.103)
+
+Total runtime: 14.76s

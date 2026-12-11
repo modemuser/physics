@@ -1,0 +1,13 @@
+light axis              : speed 0.9286, law 0.9453 (difference -1.7e-02), angle between 0.0000 rad; phase per step 0.476692, law 0.476692; kept by the projection 0.996
+light face              : speed 0.9271, law 0.9456 (difference -1.8e-02), angle between 0.0062 rad; phase per step 0.471659, law 0.471659; kept by the projection 0.996
+light body              : speed 1.0622, law 1.0784 (difference -1.6e-02), angle between 0.0001 rad; phase per step 0.514182, law 0.514182; kept by the projection 0.997
+light body, other sense : speed 0.6920, law 0.7065 (difference -1.5e-02), angle between 0.0001 rad; phase per step 0.421546, law 0.421546; kept by the projection 0.994
+body  axis              : speed 0.8496, law 0.8657 (difference -1.6e-02), angle between 0.0000 rad; phase per step 0.511514, law 0.511514; kept by the projection 0.996
+body  face              : speed 0.8471, law 0.8646 (difference -1.7e-02), angle between 0.0052 rad; phase per step 0.506909, law 0.506909; kept by the projection 0.996
+body  body              : speed 0.9813, law 0.9977 (difference -1.6e-02), angle between 0.0000 rad; phase per step 0.546027, law 0.546027; kept by the projection 0.997
+body  body, other sense : speed 0.6215, law 0.6343 (difference -1.3e-02), angle between 0.0001 rad; phase per step 0.461481, law 0.461481; kept by the projection 0.995
+fall: momentum gained in 60 steps [-2.50958529e-02 -2.52693608e-04 -1.46231723e-05]; mean of rays of the law [-2.50408438e-02  6.70636797e-05  3.49806749e-04]; ratio 1.0022
+   gain per step over the first ten steps -4.0835e-04; sum of weight x forced amount at rest x slope -3.3913e-04; -m M / r^2 = -3.3333e-04
+   written per step: mean 0.37225, between 0.33154 and 0.41803; forced amount at rest at the centre 0.30748; m / ruler there 0.29024
+bend: 108 steps, from [19.06 88.   64.  ] to [110.77  81.74  57.22] (rays [110.82  81.59  56.93]); change of p_y: walk -0.18258, rays of the law -0.18092, ratio 1.0092; the walk with two angles in run 1013: -0.18347 (ratio 0.9952)
+bend: 96 steps, from [19.06 88.   64.  ] to [110.98  86.44  62.37] (rays [111.01  86.41  62.28]); change of p_y: walk -0.03913, rays of the law -0.03895, ratio 1.0045; the walk with two angles in run 1013: -0.03919 (ratio 0.9983)

@@ -1,0 +1,12 @@
+'Physics.Attach.Batch26.FourGenerationsFourLinks.weightEQ_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.FourGenerationsFourLinks.negLinkQ_eq_weight_add_kappa' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.FourGenerationsFourLinks.chain_weights_and_kappa_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.FourGenerationsFourLinks.row_of_seven_join' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

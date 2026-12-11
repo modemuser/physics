@@ -1,0 +1,100 @@
+======================================================================
+PART 1  B80: which maps C^2 -> (alpha, omega) are equivariant
+======================================================================
+(1) Hopf h(chi) = chi^dag sigma chi is SU(2)-equivariant, h(U chi) = R(U) h(chi): True
+    h = [2*x1*x2 + 2*y1*y2, 2*x1*y2 - 2*x2*y1, x1**2 - x2**2 + y1**2 - y2**2]
+    h_3 = |z1|^2 - |z2|^2, |h| = |chi|^2: True
+(2) U U_chi = U_(U chi) (SU(2) acts simply transitively on S^3; no stabiliser): True
+    R(U_chi) e3 = h(chi): True
+    R(U_chi)(e1 + i e2) = [(x1 - x2 + I*y1 - I*y2)*(x1 + x2 + I*y1 + I*y2), I*(x1 - I*x2 + I*y1 + y2)*(x1 + I*x2 + I*y1 - y2), -2*(x1 + I*y1)*(x2 + I*y2)]  (holomorphic of degree 2: turns by e^{2i phi} with the phase)
+(3) x_v(e^{i phi} chi) = R(U_chi) R_3(-2 phi) v for every v: True
+    phase-blind (R_3(-2 phi) v = v at phi = pi/4) forces: [{v1: 0, v2: 0}]
+(4) commutant of two generic turns of SO(3): [{p0: p8, p1: 0, p2: 0, p3: 0, p4: p8, p5: 0, p6: 0, p7: 0}]  -> P = c 1; orthogonal, det 1: P = 1
+    v off the axis: the phase's turn of the sphere differs from chronon to chronon, |G_a - G_b| = 1.0115
+(5) R(diag(1, e^{i psi})) = [[cos(psi), -sin(psi), 0], [sin(psi), cos(psi), 0], [0, 0, 1]]
+    vectors fixed by the stabiliser: [{v1: 0, v2: 0}]  -> x(e1) = a0 e3, x(chi) = a0 h(chi) on the unit sphere
+(6) alpha = (1 - a0 h_3)/2 = (1 - a0)/2 + a0 |z2|^2 on |chi| = 1: True
+    min over the sphere: alpha >= 0 for all chi iff |a0| <= 1 (alpha at |z2| = 0 is (1 - a0)/2, at |z2| = 1 is (1 + a0)/2)
+    zero amplitude, zero share (alpha = 0 at z2 = 0): a0 = [1]
+    -> alpha = |z2|^2, omega = |z1|^2 (a0 = -1 swaps the labels: BOT-340)
+    the family is CRY-2041's g(x) = a0 x + (1 - a0)/2 on one line; g(0) = 0 gives g = x
+(7) T(x) = x^1/2 (degree d = 1): 2T((x+y)/2) - T(x) - T(y) = -sqrt(x) - sqrt(y) + sqrt(2*x + 2*y)
+(7) T(x) = x^1 (degree d = 2): 2T((x+y)/2) - T(x) - T(y) = 0
+(7) T(x) = x^3/2 (degree d = 3): 2T((x+y)/2) - T(x) - T(y) = -x**(3/2) - y**(3/2) + sqrt(2)*(x + y)**(3/2)/2
+(7) T(x) = x^2 (degree d = 4): 2T((x+y)/2) - T(x) - T(y) = -x**2/2 + x*y - y**2/2
+(7) T(x) = x^3 (degree d = 6): 2T((x+y)/2) - T(x) - T(y) = -x**3 - y**3 + (x + y)**3/4
+    |s|^2 + |d|^2 - |a|^2 - |b|^2 = 0
+    orthogonal a = sqrt(x) e1, b = sqrt(y) e2 gives |s|^2 = |d|^2 = (x+y)/2: Jensen's equation for T;
+    with T >= 0 (counts) and T(0) = 0 its only solutions are T(x) = c x (by hand; standard)
+    degree d, alpha + omega = |chi|^d: alpha = |chi|^(d-2) |z2|^2; alpha/(alpha + omega) = (x2**2 + y2**2)/(x1**2 + x2**2 + y1**2 + y2**2)  (independent of d)
+
+======================================================================
+PART 2  B81: a place's shares as its chronons' pooled, on the 240 roots with the tick
+======================================================================
+census of (E, Q) over the 240 roots: [((0, 30), 2), ((10, 20), 6), ((14, 16), 60), ((15, 15), 52), ((16, 14), 60), ((18, 12), 50), ((24, 6), 10)]
+values of the bits: [(-2, 30), (-1, 1680), (0, 3780), (1, 1680), (2, 30)]
+
+(a)-(c) crowds; each tick of the place is one tick of one visitor; visits in whole days
+-- all 240 roots, one day each | roots 240 | visits 240
+   alpha by counting the place's ticks = 21/40 ; sum w alpha_r = 21/40 ; equal: True
+   u_place = -1/20 ; mean of u_r = -1/20 ; equal: True
+   clock alpha/omega = 21/19 (1.10526) ; mean of the chronons' clocks = 815/672 (1.21280)
+   event ladder: (A) independent visitors 21/19 (1.10526) | (B) one visitor, free phases 289/281 (1.02847) | (C) one visitor, consecutive ticks 9/10 (0.90000)
+-- class (E, Q) = (0, 30) | roots 2 | visits 2
+   alpha by counting the place's ticks = 0 ; sum w alpha_r = 0 ; equal: True
+   u_place = 1 ; mean of u_r = 1 ; equal: True
+   clock alpha/omega = 0 (0.00000) ; mean of the chronons' clocks = 0 (0.00000)
+   event ladder: (A) independent visitors 0 (0.00000) | (B) one visitor, free phases 0 (0.00000) | (C) one visitor, consecutive ticks 0 (0.00000)
+-- class (E, Q) = (10, 20) | roots 6 | visits 6
+   alpha by counting the place's ticks = 1/3 ; sum w alpha_r = 1/3 ; equal: True
+   u_place = 1/3 ; mean of u_r = 1/3 ; equal: True
+   clock alpha/omega = 1/2 (0.50000) ; mean of the chronons' clocks = 1/2 (0.50000)
+   event ladder: (A) independent visitors 1/2 (0.50000) | (B) one visitor, free phases 1/2 (0.50000) | (C) one visitor, consecutive ticks 1 (1.00000)
+-- class (E, Q) = (14, 16) | roots 60 | visits 60
+   alpha by counting the place's ticks = 7/15 ; sum w alpha_r = 7/15 ; equal: True
+   u_place = 1/15 ; mean of u_r = 1/15 ; equal: True
+   clock alpha/omega = 7/8 (0.87500) ; mean of the chronons' clocks = 7/8 (0.87500)
+   event ladder: (A) independent visitors 7/8 (0.87500) | (B) one visitor, free phases 7/8 (0.87500) | (C) one visitor, consecutive ticks 3/5 (0.60000)
+-- class (E, Q) = (15, 15) | roots 52 | visits 52
+   alpha by counting the place's ticks = 1/2 ; sum w alpha_r = 1/2 ; equal: True
+   u_place = 0 ; mean of u_r = 0 ; equal: True
+   clock alpha/omega = 1 (1.00000) ; mean of the chronons' clocks = 1 (1.00000)
+   event ladder: (A) independent visitors 1 (1.00000) | (B) one visitor, free phases 1 (1.00000) | (C) one visitor, consecutive ticks 5/8 (0.62500)
+-- class (E, Q) = (16, 14) | roots 60 | visits 60
+   alpha by counting the place's ticks = 8/15 ; sum w alpha_r = 8/15 ; equal: True
+   u_place = -1/15 ; mean of u_r = -1/15 ; equal: True
+   clock alpha/omega = 8/7 (1.14286) ; mean of the chronons' clocks = 8/7 (1.14286)
+   event ladder: (A) independent visitors 8/7 (1.14286) | (B) one visitor, free phases 8/7 (1.14286) | (C) one visitor, consecutive ticks 1 (1.00000)
+-- class (E, Q) = (18, 12) | roots 50 | visits 50
+   alpha by counting the place's ticks = 3/5 ; sum w alpha_r = 3/5 ; equal: True
+   u_place = -1/5 ; mean of u_r = -1/5 ; equal: True
+   clock alpha/omega = 3/2 (1.50000) ; mean of the chronons' clocks = 3/2 (1.50000)
+   event ladder: (A) independent visitors 3/2 (1.50000) | (B) one visitor, free phases 3/2 (1.50000) | (C) one visitor, consecutive ticks 7/3 (2.33333)
+-- class (E, Q) = (24, 6) | roots 10 | visits 10
+   alpha by counting the place's ticks = 4/5 ; sum w alpha_r = 4/5 ; equal: True
+   u_place = -3/5 ; mean of u_r = -3/5 ; equal: True
+   clock alpha/omega = 4 (4.00000) ; mean of the chronons' clocks = 4 (4.00000)
+   event ladder: (A) independent visitors 4 (4.00000) | (B) one visitor, free phases 4 (4.00000) | (C) one visitor, consecutive ticks None
+rings of the tick: Counter({15: 6, 5: 6, 10: 4, 30: 2, 6: 2, 3: 2, 2: 1})
+
+300 random crowds (2 to 12 roots, 1 to 5 days each):
+   counting = pooled mean: 300/300 ; u = mean u_r: 300/300
+   clock from the ladder equals alpha/omega: (A) 300, (B) 2, (C) 0 of 300
+   relative departure of the clock: (B) median -0.0236, range [-0.7619, 0.0000]; (C) median -0.1826, range [-0.6875, 1.6250]
+
+(b) Born: chi_r = (sqrt(omega_r) e^{i b_r}, sqrt(alpha_r) e^{i a_r}); rho = sum w_r chi_r chi_r^dagger
+   crowd of 6 roots, (E,Q): [(16, 14), (15, 15), (14, 16), (15, 15), (0, 30), (16, 14)]
+   rho_22 (Born's chance of the alpha line, every phase) = 19/45 ; place's alpha by counting = 19/45 ; equal: True
+   rho_11 = 26/45 ; tr rho = 1
+   Bloch z of the crowd = rho_11 - rho_22 = u_place; the off-diagonal rho_12 depends on the phases (not a count)
+
+(d) all visitors present at once, one bit for the place each tick
+   k = 2: alpha(OR) - mean alpha: mean -0.2496, exact in 1/200; alpha(sum of bits = 0) - mean alpha: mean -0.1522, exact in 6/200
+   k = 3: alpha(OR) - mean alpha: mean -0.3772, exact in 0/200; alpha(sum of bits = 0) - mean alpha: mean -0.1967, exact in 0/200
+   k = 5: alpha(OR) - mean alpha: mean -0.4806, exact in 0/200; alpha(sum of bits = 0) - mean alpha: mean -0.2726, exact in 0/200
+   k = 8: alpha(OR) - mean alpha: mean -0.5231, exact in 0/200; alpha(sum of bits = 0) - mean alpha: mean -0.3213, exact in 0/200
+   all 240 at once: alpha(OR) = 0 ; alpha(sum = 0) = 1 ; pooled = 21/40
+
+(e) a visit of l ticks from phase s: E_r(s, l) - l alpha_r
+   largest |departure| in empty ticks over all roots, phases, lengths: -47/15 at (class, s, l) = ((14, 16), 10, 11)
+   mean over the 30 phases is exactly 0 for every root and length: True

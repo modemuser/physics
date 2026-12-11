@@ -1,0 +1,180 @@
+{
+  "num_rings": 23,
+  "ring30_count": 2,
+  "ring30_summaries": [
+    {
+      "ring_idx": 0,
+      "start_root": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "f_val": -1,
+      "period": 30,
+      "ring_sum": [
+        -30,
+        -26,
+        -17,
+        -21
+      ],
+      "first_5_frames": [
+        [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          4,
+          2
+        ],
+        [
+          -1,
+          -3,
+          -6,
+          -4
+        ],
+        [
+          -1,
+          -1,
+          2,
+          2
+        ],
+        [
+          -1,
+          1,
+          -2,
+          -4
+        ]
+      ],
+      "first_5_diffs": [
+        [
+          0,
+          2,
+          5,
+          3
+        ],
+        [
+          0,
+          -4,
+          -10,
+          -6
+        ],
+        [
+          0,
+          2,
+          8,
+          6
+        ],
+        [
+          0,
+          2,
+          -4,
+          -6
+        ],
+        [
+          0,
+          -4,
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "ring_idx": 1,
+      "start_root": [
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "f_val": 1,
+      "period": 30,
+      "ring_sum": [
+        30,
+        26,
+        17,
+        21
+      ],
+      "first_5_frames": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -4,
+          -2
+        ],
+        [
+          1,
+          3,
+          6,
+          4
+        ],
+        [
+          1,
+          1,
+          -2,
+          -2
+        ],
+        [
+          1,
+          -1,
+          2,
+          4
+        ]
+      ],
+      "first_5_diffs": [
+        [
+          0,
+          -2,
+          -5,
+          -3
+        ],
+        [
+          0,
+          4,
+          10,
+          6
+        ],
+        [
+          0,
+          -2,
+          -8,
+          -6
+        ],
+        [
+          0,
+          -2,
+          4,
+          6
+        ],
+        [
+          0,
+          4,
+          -2,
+          -6
+        ]
+      ]
+    }
+  ],
+  "all_rings_sum_formula_exact": true,
+  "stack_level_plus1_frame_change": "zero (same E8 root => identical latchFrame)",
+  "closed_triple_partners_per_chi": 56,
+  "closed_triple_choices": "56 partners (28 unordered triples) per chi; none singled out by W"
+}

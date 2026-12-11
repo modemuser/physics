@@ -1,0 +1,28 @@
+  edr = np.arange(0.5, r0 + 12, 1.0); mr = 0.5 * (edr[1:] + edr[:-1]); pr = np.array([N[(r >= a) & (r < b)].mean() for a, b in zip(edr[:-1], edr[1:])])
+  ret = ret.dtype.type(ret / rcount)
+  print(f"              {t:4d}          {vr / lawr:6.3f}                                {vt / lawt:6.3f}")
+lattice: 65536 places.  distance against arrival time: r = 1.088 * tau + -1.53;  spread of r at one tau: 1.067 spacings
+   the field at rest, shell by shell:   spread/slope by position   spread/slope by arrival time
+      distance   6:                       0.24                        1.20
+      distance   9:                       0.25                        1.13
+      distance  12:                       0.30                        1.84
+      distance  15:                       0.29                        1.08
+   the fall:  tick   speed/law by position (c from the fit)   speed/law by arrival time
+                10           0.639                                 0.416
+                20           0.872                                 0.821
+                30           0.870                                   inf
+                40           0.816                                   inf
+                50           0.792                                 4.210
+                60           0.820                                 0.780
+liquid: 175616 places.  distance against arrival time: r = 0.664 * tau + -5.62;  spread of r at one tau: 2.209 spacings
+   the field at rest, shell by shell:   spread/slope by position   spread/slope by arrival time
+      distance   6:                       0.72                        2.60
+      distance   9:                       0.71                        1.97
+      distance  12:                       0.67                        2.45
+      distance  15:                       0.64                        3.80
+   the fall:  tick   speed/law by position (c from the fit)   speed/law by arrival time
+                20           0.516                                 0.540
+                40           0.651                                 0.655
+                60           0.560                                 0.553
+                80           0.459                                 0.444
+               100           0.329                                 0.186

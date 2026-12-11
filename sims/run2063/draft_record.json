@@ -1,0 +1,17 @@
+{
+  "id": "DRAFT",
+  "rope": "crystal",
+  "kind": "result",
+  "status": "computed",
+  "date": "2026-12-06",
+  "rung": "A mass joins left to right",
+  "weight": "major",
+  "origin": "ours",
+  "rests": [],
+  "runs": [2063],
+  "see": ["CRY-1782", "CRY-1779", "CRY-1690", "CRY-1694", "CRY-1771"],
+  "open_class": "lead",
+  "title": "Exact E8 quantum-number audit of Part 2 and colour-only Z_{dc}/Z_L tests: threshold SM charges hit chi2 = 2.683 while smooth rules fail (>= 344.96), and unconstrained Z_{dc} is diagonal (< 0.008 off-diag) while u_orb/W^10/gluon dressings reach >= 4,005",
+  "statement": "Machine side and above (a probe). Computed in float64 (run 2063, sims/run2063/run.py, 7.25s; no sympy/mpmath; standard and bipartite Coxeter orders; both tick_frame_label and old_label; not Lean). STRUCTURE. (1) Under tick_frame_label, all 20 S20 roots share (E, Q) = (18, 12) and f = 0, while (Q_u, u^c, Q_d, d^c, e^c, L, L^0) separate cleanly in (C2_c, T3, Y, Q_em, (E, Q)); in particular 3 Y_a Y_b = -1/3 on U and C2_c*(1/2 - T3_h) = 4/3 uniquely on U. (2) Under W^{10} and the 6 gluon roots, colourless L has L_W10_exact_diff = 0.0 across Q_{38}, Q_{38}^2, Q_{25}, Q_{18}, Q_{13}, u_{orb} and <L, g> = 0 identically, whereas coloured d^c has sum_g T_g^H T_g = 2 I_9 and nonzero W^{10} Fourier k=1 amplitudes |F1(phi_orb)| = [0.044604, 0.040397, 0.068475]. (3) Bipartite u_{orb} equals standard u_{orb} identically under g_8 Weyl transport (max diff 0.0; fixed-label diff 0.212685). READING (against get_sm_3L_Mt(1e16, True) and SIGMA17_PDG guides, refitting [M2, xiu, au, ad]). (4) A threshold SM-charge rule for H(a,b) = c38 H38 + c25 H25 + c18 H18 with c25_nu = sqrt(3)/(2 phi), c38 = 1_{(|Q_em|<0.4)}, c18 = 3 Y_a Y_b on U, and c25(D) = 1/8 achieves chi2 = 2.683 (max17 = 1.0128x), whereas pure W^{10} singlet+triplet splitting without T3/Y gives chi2 = 8,130.16 and all smooth 2..4-parameter polynomial/exponential/EQ rules fail chi2 < 20 (best 4-param polynomial chi2 = 344.96). (5) Unconstrained 6-param symmetric Z_{dc} converges to chi2 = 0.690 with off-diagonal entries < 0.008 around diag(0.53245, 0.09798, 10.03416), whereas 1- and 2-parameter colour-only Mercator rapidity boosts, W^{10} k=1,2 norms, non-W^{10}-averaged per-colour D_5^{(c)}, and 36 gluon-exchange/W^{10}-breaking 3x3 dressings G_{col} reach at best chi2 = 4,005.29 (exp(c1*mean_dphi + c2*(|F1_phi|-mean))) and 21,911.08 (exp(a1*Q25_W10brk2 + a2*Q13_brk_c0)). NOT SHOWN: any smooth 2-parameter Part-2 rule or 1..2-parameter colour-only Z_{dc} reaching chi2 < 20; 70-dps mpmath; Lean.",
+  "open": "Why D selects c25/c38 = 1/8 and |Q_em| < 1/2 selects H38 while U selects H25 + 3 Y_a Y_b H18, and whether multi-step E9..E38 transfer operators or colour-dependent anomalous dimensions generate the diagonal boost diag(c25, 1/B, B) with B = 10.091."
+}

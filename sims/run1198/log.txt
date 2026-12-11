@@ -1,0 +1,14 @@
+P5  direction of line 0 (bits) at ticks 0..3 over (behind - ahead)/4:  [1. 3. 5. 7.]
+P1  gain of direction per tick against (behind - ahead)/2, all lines, ticks: 5.6e-16
+    gain of speed (direction over ticking) per tick against minus the slope of ln om along the line:
+      line 0: -5.187863e-03 .. -5.176462e-03   minus slope of ln om: -5.188726e-03
+      line 1: 1.716848e-03 .. 1.728201e-03   minus slope of ln om: 1.729018e-03
+      line 2: -1.371589e-02 .. -1.368570e-02   minus slope of ln om: -1.368440e-02
+      line 3: -6.813403e-03 .. -6.768455e-03   minus slope of ln om: -6.765364e-03
+P2  cell's direction gain per tick: [-0.0152  0.0108 -0.0088]  minus (4/3)*3 slopes (links have length sqrt3): [-0.0152  0.0108 -0.0088]  ticking gain: 0.0e+00
+P3  ticks' gain of speed less bits', against minus the slope of ln N along the line (N = al/om):
+      line 0: tick 1 1.425629e-02, tick 8 1.427987e-02   minus slope of ln N: 1.425491e-02
+      line 1: tick 1 -4.754334e-03, tick 8 -4.778222e-03   minus slope of ln N: -4.752666e-03
+      line 2: tick 1 3.756712e-02, tick 8 3.750576e-02   minus slope of ln N: 3.757692e-02
+      line 3: tick 1 1.855896e-02, tick 8 1.846918e-02   minus slope of ln N: 1.856613e-02
+P4  speed of the ticks against the bits on line 0 at ticks 0..8 (straight line, no bend): [0.00713 0.02138 0.03564 0.04991 0.06417 0.07844 0.09272 0.10699 0.12127]

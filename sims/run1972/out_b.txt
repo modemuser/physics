@@ -1,0 +1,5 @@
+quark roots 96 ; change of own time under the colour cycle: [(-16, 16), (-8, 32), (8, 32), (16, 16)]
+so exp(2 pi i T/24) is multiplied by exp(2 pi i x) with x = [(Fraction(1, 3), 48), (Fraction(2, 3), 48)] : a cube root of one on 48 roots and its conjugate on the other 48 (quarks and antiquarks)
+spatial part unchanged by the cycle on 96 of 96
+roots fixed by the colour cycle: 72 (the colourless ones); their own time is then unchanged
+variance of own time over the three colours: 128/3  (standard deviation 8 sqrt(2/3))

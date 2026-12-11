@@ -1,0 +1,200 @@
+=== A1: The ripple energy as a rest mass (all 240 roots) ===
+
+-- By tick's-frame kind (TL) --
+TL kind=L              count=20 distinct_tuples=1
+   (E,Q)=(15,15) |f|=3 v^2=1/100  r=49/100   (r2=1/4 , r3=0    , r5=6/25    ) w=1/2   w-v^2=49/100   w^2-v^2=6/25     
+TL kind=Lbar           count=20 distinct_tuples=1
+   (E,Q)=(15,15) |f|=3 v^2=1/100  r=49/100   (r2=1/4 , r3=0    , r5=6/25    ) w=1/2   w-v^2=49/100   w^2-v^2=6/25     
+TL kind=Q              count=30 distinct_tuples=1
+   (E,Q)=(14,16) |f|=1 v^2=1/900  r=569/900  (r2=1/4 , r3=2/9  , r5=4/25    ) w=8/15  w-v^2=479/900  w^2-v^2=17/60    
+TL kind=Qbar           count=30 distinct_tuples=1
+   (E,Q)=(14,16) |f|=1 v^2=1/900  r=569/900  (r2=1/4 , r3=2/9  , r5=4/25    ) w=8/15  w-v^2=479/900  w^2-v^2=17/60    
+TL kind=W              count= 2 distinct_tuples=1
+   (E,Q)=( 0,30) |f|=0 v^2=0      r=1        (r2=1   , r3=0    , r5=0       ) w=1     w-v^2=1        w^2-v^2=1        
+TL kind=X              count=12 distinct_tuples=1
+   (E,Q)=(15,15) |f|=5 v^2=1/36   r=17/36    (r2=1/4 , r3=2/9  , r5=0       ) w=1/2   w-v^2=17/36    w^2-v^2=2/9      
+TL kind=d^c            count=30 distinct_tuples=1
+   (E,Q)=(16,14) |f|=2 v^2=1/225  r=104/225  (r2=0   , r3=2/9  , r5=6/25    ) w=7/15  w-v^2=104/225  w^2-v^2=16/75    
+TL kind=dbar           count=30 distinct_tuples=1
+   (E,Q)=(16,14) |f|=2 v^2=1/225  r=104/225  (r2=0   , r3=2/9  , r5=6/25    ) w=7/15  w-v^2=104/225  w^2-v^2=16/75    
+TL kind=e^c            count= 5 distinct_tuples=1
+   (E,Q)=(24, 6) |f|=6 v^2=1/25   r=4/25     (r2=0   , r3=0    , r5=4/25    ) w=1/5   w-v^2=4/25     w^2-v^2=0        
+TL kind=ebar           count= 5 distinct_tuples=1
+   (E,Q)=(24, 6) |f|=6 v^2=1/25   r=4/25     (r2=0   , r3=0    , r5=4/25    ) w=1/5   w-v^2=4/25     w^2-v^2=0        
+TL kind=gluon          count= 6 distinct_tuples=1
+   (E,Q)=(10,20) |f|=0 v^2=0      r=2/3      (r2=0   , r3=2/3  , r5=0       ) w=2/3   w-v^2=2/3      w^2-v^2=4/9      
+TL kind=nu^c/singlet   count=20 distinct_tuples=1
+   (E,Q)=(18,12) |f|=0 v^2=0      r=2/5      (r2=0   , r3=0    , r5=2/5     ) w=2/5   w-v^2=2/5      w^2-v^2=4/25     
+TL kind=u^c            count=15 distinct_tuples=1
+   (E,Q)=(18,12) |f|=4 v^2=4/225  r=86/225   (r2=0   , r3=2/9  , r5=4/25    ) w=2/5   w-v^2=86/225   w^2-v^2=32/225   
+TL kind=ubar(u)        count=15 distinct_tuples=1
+   (E,Q)=(18,12) |f|=4 v^2=4/225  r=86/225   (r2=0   , r3=2/9  , r5=4/25    ) w=2/5   w-v^2=86/225   w^2-v^2=32/225   
+
+-- Order of TL kinds by r (increasing) --
+  e^c           : r = 4/25 = 0.160000, sqrt(r) = 0.400000
+  ebar          : r = 4/25 = 0.160000, sqrt(r) = 0.400000
+  u^c           : r = 86/225 = 0.382222, sqrt(r) = 0.618241
+  ubar(u)       : r = 86/225 = 0.382222, sqrt(r) = 0.618241
+  nu^c/singlet  : r = 2/5 = 0.400000, sqrt(r) = 0.632456
+  d^c           : r = 104/225 = 0.462222, sqrt(r) = 0.679869
+  dbar          : r = 104/225 = 0.462222, sqrt(r) = 0.679869
+  X             : r = 17/36 = 0.472222, sqrt(r) = 0.687184
+  L             : r = 49/100 = 0.490000, sqrt(r) = 0.700000
+  Lbar          : r = 49/100 = 0.490000, sqrt(r) = 0.700000
+  Q             : r = 569/900 = 0.632222, sqrt(r) = 0.795124
+  Qbar          : r = 569/900 = 0.632222, sqrt(r) = 0.795124
+  gluon         : r = 2/3 = 0.666667, sqrt(r) = 0.816497
+  W             : r = 1 = 1.000000, sqrt(r) = 1.000000
+
+-- Check generation/place dependence within each TL kind --
+  TL L             : 10 place-keys, distinct (v^2,r,r2,r3,r5,w-v^2) sets across places = 1
+  TL Lbar          : 10 place-keys, distinct (v^2,r,r2,r3,r5,w-v^2) sets across places = 1
+  TL Q             : 5 place-keys, distinct (v^2,r,r2,r3,r5,w-v^2) sets across places = 1
+  TL Qbar          : 5 place-keys, distinct (v^2,r,r2,r3,r5,w-v^2) sets across places = 1
+  TL W             : 1 place-keys, distinct (v^2,r,r2,r3,r5,w-v^2) sets across places = 1
+  TL X             : 1 place-keys, distinct (v^2,r,r2,r3,r5,w-v^2) sets across places = 1
+  TL d^c           : 10 place-keys, distinct (v^2,r,r2,r3,r5,w-v^2) sets across places = 1
+  TL dbar          : 10 place-keys, distinct (v^2,r,r2,r3,r5,w-v^2) sets across places = 1
+  TL e^c           : 5 place-keys, distinct (v^2,r,r2,r3,r5,w-v^2) sets across places = 1
+  TL ebar          : 5 place-keys, distinct (v^2,r,r2,r3,r5,w-v^2) sets across places = 1
+  TL gluon         : 1 place-keys, distinct (v^2,r,r2,r3,r5,w-v^2) sets across places = 1
+  TL nu^c/singlet  : 20 place-keys, distinct (v^2,r,r2,r3,r5,w-v^2) sets across places = 1
+  TL u^c           : 5 place-keys, distinct (v^2,r,r2,r3,r5,w-v^2) sets across places = 1
+  TL ubar(u)       : 5 place-keys, distinct (v^2,r,r2,r3,r5,w-v^2) sets across places = 1
+
+-- By older labels via gN (OLD) and raw old_label (OL) --
+
+[OLD (via gN)]
+  kind=e:
+    gen=1   : [(15, 15, 3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+    gen=2   : [(15, 15, 3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+    gen=3   : [(15, 15, 3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+    gen=4   : [(15, 15, 3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+  kind=nu:
+    gen=1   : [(15, 15, 3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+    gen=2   : [(15, 15, 3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+    gen=3   : [(15, 15, 3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+    gen=4   : [(15, 15, 3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+  kind=u:
+    gen=1   : [(14, 16, -1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25))]
+    gen=2   : [(14, 16, -1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25))]
+    gen=3   : [(14, 16, -1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25))]
+    gen=4   : [(14, 16, -1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25))]
+  kind=d:
+    gen=1   : [(14, 16, -1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25))]
+    gen=2   : [(14, 16, -1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25))]
+    gen=3   : [(14, 16, -1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25))]
+    gen=4   : [(14, 16, -1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25))]
+  kind=e^c:
+    gen=1   : [(24, 6, -6, Fraction(4, 25), Fraction(0, 1), Fraction(0, 1), Fraction(4, 25))]
+    gen=2   : [(24, 6, -6, Fraction(4, 25), Fraction(0, 1), Fraction(0, 1), Fraction(4, 25))]
+    gen=3   : [(24, 6, -6, Fraction(4, 25), Fraction(0, 1), Fraction(0, 1), Fraction(4, 25))]
+    gen=4   : [(24, 6, -6, Fraction(4, 25), Fraction(0, 1), Fraction(0, 1), Fraction(4, 25))]
+  kind=nu^c:
+    gen=1   : [(18, 12, 0, Fraction(2, 5), Fraction(0, 1), Fraction(0, 1), Fraction(2, 5))]
+    gen=2   : [(18, 12, 0, Fraction(2, 5), Fraction(0, 1), Fraction(0, 1), Fraction(2, 5))]
+    gen=3   : [(18, 12, 0, Fraction(2, 5), Fraction(0, 1), Fraction(0, 1), Fraction(2, 5))]
+    gen=4   : [(18, 12, 0, Fraction(2, 5), Fraction(0, 1), Fraction(0, 1), Fraction(2, 5))]
+  kind=u^c:
+    gen=1   : [(18, 12, 4, Fraction(86, 225), Fraction(0, 1), Fraction(2, 9), Fraction(4, 25))]
+    gen=2   : [(18, 12, 4, Fraction(86, 225), Fraction(0, 1), Fraction(2, 9), Fraction(4, 25))]
+    gen=3   : [(18, 12, 4, Fraction(86, 225), Fraction(0, 1), Fraction(2, 9), Fraction(4, 25))]
+    gen=4   : [(18, 12, 4, Fraction(86, 225), Fraction(0, 1), Fraction(2, 9), Fraction(4, 25))]
+  kind=d^c:
+    gen=1   : [(16, 14, -2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25))]
+    gen=2   : [(16, 14, -2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25))]
+    gen=3   : [(16, 14, -2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25))]
+    gen=4   : [(16, 14, -2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25))]
+
+[OL (raw core.labels)]
+  kind=e:
+    gen=1   : [(24, 6, 6, Fraction(4, 25), Fraction(0, 1), Fraction(0, 1), Fraction(4, 25))]
+    gen=2   : [(15, 15, 5, Fraction(17, 36), Fraction(1, 4), Fraction(2, 9), Fraction(0, 1))]
+    gen=3   : [(18, 12, 4, Fraction(86, 225), Fraction(0, 1), Fraction(2, 9), Fraction(4, 25))]
+    gen=4   : [(15, 15, 3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+  kind=nu:
+    gen=1   : [(15, 15, 3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+    gen=2   : [(16, 14, 2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25))]
+    gen=3   : [(14, 16, 1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25))]
+    gen=4   : [(18, 12, 0, Fraction(2, 5), Fraction(0, 1), Fraction(0, 1), Fraction(2, 5))]
+  kind=u:
+    gen=1   : [(14, 16, -1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25)), (14, 16, 1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25)), (15, 15, -3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+    gen=2   : [(16, 14, -2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25)), (18, 12, -4, Fraction(86, 225), Fraction(0, 1), Fraction(2, 9), Fraction(4, 25)), (18, 12, 0, Fraction(2, 5), Fraction(0, 1), Fraction(0, 1), Fraction(2, 5))]
+    gen=3   : [(14, 16, -1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25)), (15, 15, -5, Fraction(17, 36), Fraction(1, 4), Fraction(2, 9), Fraction(0, 1)), (15, 15, -3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+    gen=4   : [(16, 14, -2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25)), (18, 12, -4, Fraction(86, 225), Fraction(0, 1), Fraction(2, 9), Fraction(4, 25)), (24, 6, -6, Fraction(4, 25), Fraction(0, 1), Fraction(0, 1), Fraction(4, 25))]
+  kind=d:
+    gen=1   : [(16, 14, 2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25)), (18, 12, 0, Fraction(2, 5), Fraction(0, 1), Fraction(0, 1), Fraction(2, 5)), (18, 12, 4, Fraction(86, 225), Fraction(0, 1), Fraction(2, 9), Fraction(4, 25))]
+    gen=2   : [(14, 16, -1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25)), (14, 16, 1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25)), (15, 15, 3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+    gen=3   : [(16, 14, -2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25)), (16, 14, 2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25)), (18, 12, 0, Fraction(2, 5), Fraction(0, 1), Fraction(0, 1), Fraction(2, 5))]
+    gen=4   : [(14, 16, -1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25)), (14, 16, 1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25)), (15, 15, -3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+  kind=e^c:
+    gen=1   : [(16, 14, -2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25))]
+    gen=2   : [(15, 15, -3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+    gen=3   : [(18, 12, -4, Fraction(86, 225), Fraction(0, 1), Fraction(2, 9), Fraction(4, 25))]
+    gen=4   : [(15, 15, -5, Fraction(17, 36), Fraction(1, 4), Fraction(2, 9), Fraction(0, 1))]
+  kind=nu^c:
+    gen=1   : [(14, 16, -1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25))]
+    gen=2   : [(16, 14, -2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25))]
+    gen=3   : [(15, 15, -3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+    gen=4   : [(18, 12, -4, Fraction(86, 225), Fraction(0, 1), Fraction(2, 9), Fraction(4, 25))]
+  kind=u^c:
+    gen=1   : [(14, 16, 1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25)), (15, 15, 3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25)), (15, 15, 5, Fraction(17, 36), Fraction(1, 4), Fraction(2, 9), Fraction(0, 1))]
+    gen=2   : [(10, 20, 0, Fraction(2, 3), Fraction(0, 1), Fraction(2, 3), Fraction(0, 1)), (16, 14, 2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25)), (18, 12, 4, Fraction(86, 225), Fraction(0, 1), Fraction(2, 9), Fraction(4, 25))]
+    gen=3   : [(14, 16, -1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25)), (14, 16, 1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25)), (15, 15, 3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+    gen=4   : [(16, 14, -2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25)), (16, 14, 2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25)), (18, 12, 0, Fraction(2, 5), Fraction(0, 1), Fraction(0, 1), Fraction(2, 5))]
+  kind=d^c:
+    gen=1   : [(16, 14, 2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25)), (18, 12, 0, Fraction(2, 5), Fraction(0, 1), Fraction(0, 1), Fraction(2, 5)), (18, 12, 4, Fraction(86, 225), Fraction(0, 1), Fraction(2, 9), Fraction(4, 25))]
+    gen=2   : [(14, 16, -1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25)), (14, 16, 1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25)), (15, 15, 3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+    gen=3   : [(10, 20, 0, Fraction(2, 3), Fraction(0, 1), Fraction(2, 3), Fraction(0, 1)), (16, 14, -2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25)), (16, 14, 2, Fraction(104, 225), Fraction(0, 1), Fraction(2, 9), Fraction(6, 25))]
+    gen=4   : [(14, 16, -1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25)), (14, 16, 1, Fraction(569, 900), Fraction(1, 4), Fraction(2, 9), Fraction(4, 25)), (15, 15, -3, Fraction(49, 100), Fraction(1, 4), Fraction(0, 1), Fraction(6, 25))]
+
+-- Check omega^2 - v^2 constancy on multiplets --
+  TL L             : omega^2 - v^2 = [Fraction(6, 25)]
+  TL Lbar          : omega^2 - v^2 = [Fraction(6, 25)]
+  TL Q             : omega^2 - v^2 = [Fraction(17, 60)]
+  TL Qbar          : omega^2 - v^2 = [Fraction(17, 60)]
+  TL W             : omega^2 - v^2 = [Fraction(1, 1)]
+  TL X             : omega^2 - v^2 = [Fraction(2, 9)]
+  TL d^c           : omega^2 - v^2 = [Fraction(16, 75)]
+  TL dbar          : omega^2 - v^2 = [Fraction(16, 75)]
+  TL e^c           : omega^2 - v^2 = [Fraction(0, 1)]
+  TL ebar          : omega^2 - v^2 = [Fraction(0, 1)]
+  TL gluon         : omega^2 - v^2 = [Fraction(4, 9)]
+  TL nu^c/singlet  : omega^2 - v^2 = [Fraction(4, 25)]
+  TL u^c           : omega^2 - v^2 = [Fraction(32, 225)]
+  TL ubar(u)       : omega^2 - v^2 = [Fraction(32, 225)]
+
+-- Ripple energy r for sums of m roots --
+1) Mutually +1 sets of chi (e^c, m = 1..5):
+  m=1: (|S|^2, f, v, r2, r3, r5, r) = [(Fraction(2, 1), Fraction(-6, 1), Fraction(-1, 5), Fraction(0, 1), Fraction(0, 1), Fraction(4, 25), Fraction(4, 25))]
+  m=2: (|S|^2, f, v, r2, r3, r5, r) = [(Fraction(6, 1), Fraction(-12, 1), Fraction(-2, 5), Fraction(0, 1), Fraction(0, 1), Fraction(6, 25), Fraction(6, 25))]
+  m=3: (|S|^2, f, v, r2, r3, r5, r) = [(Fraction(12, 1), Fraction(-18, 1), Fraction(-3, 5), Fraction(0, 1), Fraction(0, 1), Fraction(6, 25), Fraction(6, 25))]
+  m=4: (|S|^2, f, v, r2, r3, r5, r) = [(Fraction(20, 1), Fraction(-24, 1), Fraction(-4, 5), Fraction(0, 1), Fraction(0, 1), Fraction(4, 25), Fraction(4, 25))]
+  m=5: (|S|^2, f, v, r2, r3, r5, r) = [(Fraction(30, 1), Fraction(-30, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))]
+
+2) Sum of 4 frames (sum_{i=0}^3 C4^i alpha) for all 240 roots:
+  TL L             : 9 distinct (|S|^2, f, v, r2, r3, r5, r): [(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(16, 1), Fraction(4, 1), Fraction(2, 15), Fraction(4, 1), Fraction(8, 9), Fraction(24, 25), Fraction(1316, 225)), (Fraction(16, 1), Fraction(8, 1), Fraction(4, 15), Fraction(0, 1), Fraction(8, 9), Fraction(56, 25), Fraction(704, 225)), (Fraction(16, 1), Fraction(16, 1), Fraction(8, 15), Fraction(0, 1), Fraction(8, 9), Fraction(24, 25), Fraction(416, 225))]
+  TL Lbar          : 9 distinct (|S|^2, f, v, r2, r3, r5, r): [(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(16, 1), Fraction(-16, 1), Fraction(-8, 15), Fraction(0, 1), Fraction(8, 9), Fraction(24, 25), Fraction(416, 225)), (Fraction(16, 1), Fraction(-8, 1), Fraction(-4, 15), Fraction(0, 1), Fraction(8, 9), Fraction(56, 25), Fraction(704, 225)), (Fraction(16, 1), Fraction(-4, 1), Fraction(-2, 15), Fraction(4, 1), Fraction(8, 9), Fraction(24, 25), Fraction(1316, 225))]
+  TL Q             : 12 distinct (|S|^2, f, v, r2, r3, r5, r): [(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(16, 1), Fraction(-8, 1), Fraction(-4, 15), Fraction(0, 1), Fraction(8, 9), Fraction(56, 25), Fraction(704, 225)), (Fraction(16, 1), Fraction(-4, 1), Fraction(-2, 15), Fraction(4, 1), Fraction(8, 9), Fraction(24, 25), Fraction(1316, 225)), (Fraction(16, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(8, 3), Fraction(8, 5), Fraction(64, 15))]
+  TL Qbar          : 12 distinct (|S|^2, f, v, r2, r3, r5, r): [(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(16, 1), Fraction(-4, 1), Fraction(-2, 15), Fraction(4, 1), Fraction(8, 9), Fraction(24, 25), Fraction(1316, 225)), (Fraction(16, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(8, 3), Fraction(8, 5), Fraction(64, 15)), (Fraction(16, 1), Fraction(4, 1), Fraction(2, 15), Fraction(4, 1), Fraction(8, 9), Fraction(24, 25), Fraction(1316, 225))]
+  TL W             : 2 distinct (|S|^2, f, v, r2, r3, r5, r): [(Fraction(16, 1), Fraction(-4, 1), Fraction(-2, 15), Fraction(4, 1), Fraction(8, 9), Fraction(24, 25), Fraction(1316, 225)), (Fraction(16, 1), Fraction(4, 1), Fraction(2, 15), Fraction(4, 1), Fraction(8, 9), Fraction(24, 25), Fraction(1316, 225))]
+  TL X             : 8 distinct (|S|^2, f, v, r2, r3, r5, r): [(Fraction(16, 1), Fraction(-16, 1), Fraction(-8, 15), Fraction(0, 1), Fraction(8, 9), Fraction(24, 25), Fraction(416, 225)), (Fraction(16, 1), Fraction(16, 1), Fraction(8, 15), Fraction(0, 1), Fraction(8, 9), Fraction(24, 25), Fraction(416, 225)), (Fraction(20, 1), Fraction(-18, 1), Fraction(-3, 5), Fraction(1, 1), Fraction(2, 3), Fraction(26, 25), Fraction(203, 75)), (Fraction(20, 1), Fraction(-14, 1), Fraction(-7, 15), Fraction(1, 1), Fraction(14, 9), Fraction(34, 25), Fraction(881, 225))]
+  TL d^c           : 11 distinct (|S|^2, f, v, r2, r3, r5, r): [(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(16, 1), Fraction(-16, 1), Fraction(-8, 15), Fraction(0, 1), Fraction(8, 9), Fraction(24, 25), Fraction(416, 225)), (Fraction(16, 1), Fraction(-8, 1), Fraction(-4, 15), Fraction(0, 1), Fraction(8, 9), Fraction(56, 25), Fraction(704, 225)), (Fraction(16, 1), Fraction(-4, 1), Fraction(-2, 15), Fraction(4, 1), Fraction(8, 9), Fraction(24, 25), Fraction(1316, 225))]
+  TL dbar          : 11 distinct (|S|^2, f, v, r2, r3, r5, r): [(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(16, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(8, 3), Fraction(8, 5), Fraction(64, 15)), (Fraction(16, 1), Fraction(4, 1), Fraction(2, 15), Fraction(4, 1), Fraction(8, 9), Fraction(24, 25), Fraction(1316, 225)), (Fraction(16, 1), Fraction(8, 1), Fraction(4, 15), Fraction(0, 1), Fraction(8, 9), Fraction(56, 25), Fraction(704, 225))]
+  TL e^c           : 3 distinct (|S|^2, f, v, r2, r3, r5, r): [(Fraction(16, 1), Fraction(-16, 1), Fraction(-8, 15), Fraction(0, 1), Fraction(8, 9), Fraction(24, 25), Fraction(416, 225)), (Fraction(20, 1), Fraction(-18, 1), Fraction(-3, 5), Fraction(1, 1), Fraction(2, 3), Fraction(26, 25), Fraction(203, 75)), (Fraction(32, 1), Fraction(-24, 1), Fraction(-4, 5), Fraction(0, 1), Fraction(0, 1), Fraction(64, 25), Fraction(64, 25))]
+  TL ebar          : 3 distinct (|S|^2, f, v, r2, r3, r5, r): [(Fraction(16, 1), Fraction(16, 1), Fraction(8, 15), Fraction(0, 1), Fraction(8, 9), Fraction(24, 25), Fraction(416, 225)), (Fraction(20, 1), Fraction(18, 1), Fraction(3, 5), Fraction(1, 1), Fraction(2, 3), Fraction(26, 25), Fraction(203, 75)), (Fraction(32, 1), Fraction(24, 1), Fraction(4, 5), Fraction(0, 1), Fraction(0, 1), Fraction(64, 25), Fraction(64, 25))]
+  TL gluon         : 3 distinct (|S|^2, f, v, r2, r3, r5, r): [(Fraction(16, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(8, 3), Fraction(8, 5), Fraction(64, 15)), (Fraction(20, 1), Fraction(-2, 1), Fraction(-1, 15), Fraction(1, 1), Fraction(38, 9), Fraction(26, 25), Fraction(1409, 225)), (Fraction(20, 1), Fraction(2, 1), Fraction(1, 15), Fraction(1, 1), Fraction(38, 9), Fraction(26, 25), Fraction(1409, 225))]
+  TL nu^c/singlet  : 8 distinct (|S|^2, f, v, r2, r3, r5, r): [(Fraction(16, 1), Fraction(-8, 1), Fraction(-4, 15), Fraction(0, 1), Fraction(8, 9), Fraction(56, 25), Fraction(704, 225)), (Fraction(16, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(8, 3), Fraction(8, 5), Fraction(64, 15)), (Fraction(16, 1), Fraction(8, 1), Fraction(4, 15), Fraction(0, 1), Fraction(8, 9), Fraction(56, 25), Fraction(704, 225)), (Fraction(20, 1), Fraction(-6, 1), Fraction(-1, 5), Fraction(1, 1), Fraction(2, 3), Fraction(74, 25), Fraction(347, 75))]
+  TL u^c           : 6 distinct (|S|^2, f, v, r2, r3, r5, r): [(Fraction(16, 1), Fraction(8, 1), Fraction(4, 15), Fraction(0, 1), Fraction(8, 9), Fraction(56, 25), Fraction(704, 225)), (Fraction(16, 1), Fraction(16, 1), Fraction(8, 15), Fraction(0, 1), Fraction(8, 9), Fraction(24, 25), Fraction(416, 225)), (Fraction(20, 1), Fraction(10, 1), Fraction(1, 3), Fraction(1, 1), Fraction(14, 9), Fraction(2, 1), Fraction(41, 9)), (Fraction(20, 1), Fraction(14, 1), Fraction(7, 15), Fraction(1, 1), Fraction(14, 9), Fraction(34, 25), Fraction(881, 225))]
+  TL ubar(u)       : 6 distinct (|S|^2, f, v, r2, r3, r5, r): [(Fraction(16, 1), Fraction(-16, 1), Fraction(-8, 15), Fraction(0, 1), Fraction(8, 9), Fraction(24, 25), Fraction(416, 225)), (Fraction(16, 1), Fraction(-8, 1), Fraction(-4, 15), Fraction(0, 1), Fraction(8, 9), Fraction(56, 25), Fraction(704, 225)), (Fraction(20, 1), Fraction(-18, 1), Fraction(-3, 5), Fraction(1, 1), Fraction(2, 3), Fraction(26, 25), Fraction(203, 75)), (Fraction(20, 1), Fraction(-14, 1), Fraction(-7, 15), Fraction(1, 1), Fraction(14, 9), Fraction(34, 25), Fraction(881, 225))]
+
+-- PDG Guide (not a result) --
+  e: 0.51099895069 MeV (sims/run1926/pdg/S003.json S003M)
+  mu: 105.6583755 MeV (sims/run1926/pdg/S004.json S004M)
+  tau: 1776.93246513409 MeV (sims/run1926/pdg/S035.json S035M)
+  u: 2.16 MeV (sims/run1926/pdg/Q002.json Q002M)
+  c: 1272.8999999999999 MeV (sims/run1926/pdg/Q004.json Q004M)
+  t: 172603.5595874743 MeV (sims/run1926/pdg/Q007.json Q007TP)
+  d: 4.7 MeV (sims/run1926/pdg/Q001.json Q001M)
+  s: 92.9 MeV (sims/run1926/pdg/Q003.json Q003M)
+  b: 4186.0 MeV (sims/run1926/pdg/Q005.json Q005M)

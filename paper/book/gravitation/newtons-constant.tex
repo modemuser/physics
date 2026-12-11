@@ -1,0 +1,39 @@
+\section{Newton's constant in lattice units, as an upper bound}\label{newtons-constant}
+Up to here $G = 1$ was the unit of mass. On the lattice there is a unit of length already, the axis step, and with $c = \hbar = 1$ in lattice units Newton's constant becomes a pure number: the square of the Planck length in axis steps.
+
+The section gives the value that follows under stated assumptions, and says why, under one reading, it is an upper bound and not a value. Nothing here is in Lean; the closed forms are computed exactly and the numbers to 30 digits.
+
+\paragraph{Units and the absorbing body}
+The unit of length is the axis step, half a cube side, in which light has speed one; earlier records quote $c = 1/2$ in cube sides per tick \mk{CRY-579}. The walkers of the sections before hop on that lattice; let $D$ be their total density per vertex (written $T$ in the record, a letter kept here for the lattice time) and let a body absorb arriving walkers of one kind, turning them into the other. By Gauss's law on the lattice the body's active mass is fixed by how many it absorbs per step, and it shows in the far field $u = M/(2\rho)$ \mk{CRY-582}. Its passive mass, the one it falls with, is its mass angle $m$. Newton's constant is the ratio of the two, $G = M/m$, with $M$ in axis steps.
+
+\paragraph{The value under three assumptions}
+Assume, first, that the heaviest body is a single vertex that absorbs at every step, with mass parameter $\nu = \pi/2$, a quarter turn a step. Assume, second, that the passive mass is the mass parameter $\nu$ of the scattering walk, and third, that action equals reaction on the walk, so that $M$ is proportional to $\nu$ for every body. Then $G$ is fixed by the heaviest body alone \mk{CRY-582}, provided that body absorbs at the largest rate one vertex allows (the saturation of the next section):
+
+\[G = \frac{24}{\pi^2\,(3G_0 - 1)} = 0.76478, \qquad G_0 = \frac{\Gamma(1/4)^4}{4\pi^3} = 1.3932039297 ,\]
+
+with $G_0$ the lattice Green function of the body-centred cubic lattice at the origin, the value of the previous section. The Planck length is then $\sqrt{G} = 0.87452$ axis steps: one axis step is $1.14349$ Planck lengths, and one cube side $2.28698$ \mk{CRY-582, CRY-579}. The factor $3G_0 - 1$ is the body's own depletion: a vertex that absorbs empties its neighbours too, so it can absorb at most a fixed share of what is there, $1/(2(3G_0 - 1)) = 0.15725$ of the density $D$ \mk{CRY-582, CRY-597}. The second and third assumptions have not been tested.
+
+\paragraph{An upper bound, not a value}
+The general relation is
+
+\[G\,D = \frac{48}{\pi^2}\,W ,\]
+
+where $W$ is the body's absorbing weight, the number of walkers it carries; under a second reading of the absorbing rate the factor is $24/\pi^2$ \mk{CRY-604, CRY-597}. Every candidate value of $G$ is a choice of the ratio $W/D$. A body of one walker at the quarter turn absorbs one walker a step, and a single vertex can absorb that much only if
+
+\[D \ge 2\,(3G_0 - 1) = 6.359, \qquad \text{so} \qquad G \le \frac{24}{\pi^2\,(3G_0 - 1)} = 0.7648 .\]
+
+Under that reading the value above is an upper bound on $G$:
+
+\[\text{axis step} \ge 1.1435\,\ell_P, \qquad \text{cube side} \ge 2.287\,\ell_P\]
+
+\mk{CRY-604, CRY-579}. The largest candidate, a body that is the whole density, $W = D$, gives $48/\pi^2 = 4.863$, larger by exactly $2(3G_0 - 1)$ \mk{CRY-597}. It lies outside the capacity bound above for a body of one walker at the quarter turn, which needs $D \ge 6.359\,W$ \mk{CRY-604}.
+
+\paragraph{An earlier normalisation}
+In earlier work the same kind of argument gave a cell of $1.31$ Planck lengths, with the cell taken as $\pi\sqrt{G_0/8}$ Planck lengths \mk{WAL-058, STA-066}. That cell and the axis step cannot be converted into each other without a choice, so the two numbers are not compared here. One number is close to it: matching Hawking's temperature to the area of the black sphere for a shell one place thick needs a cube side $2\sqrt c\,\ell_P$ with $c = \sqrt3/4$, that is $3^{1/4} = 1.3161$ Planck lengths, and $\pi\sqrt{G_0/8} = 1.3110$ lies within $0.4$ per cent of it \mk{CRY-1233, CRY-1267}. No link between the two is known. We keep it as an open lead, not as a coincidence and not as a result.
+
+\paragraph{What is not shown}
+The ratio $D/W$ of the density per vertex to a body's absorbing weight is not derived, and it fixes the value. The passive mass and the third law on the walk are assumptions, and the test that would check them, two walkers of unequal mass angle against two absorbing bodies, has not been run. The third is not satisfied by the universal mark: a mark of one bit-carrying tick on every root gives the same active mass for every kind of body, in closed form
+
+\[M = \frac{2}{\pi G_0} = \frac{8\pi^2}{\Gamma(1/4)^4} = 0.4569465810 ,\]
+
+while the passive mass $m$ differs, so $G = M/m$ is not one number for all bodies \mk{CRY-1265, CRY-1276, CRY-1244}. Of the rules tried, only an irreversible marking of the empty ticks that arrive gives a body an active mass; a swap of mass or a shift of a link leaves no excess $1/\rho$ (computed) \mk{CRY-1220}. The area law of the black sphere with one place thick needs a cube side of $1.316$ Planck lengths, a convention good to a factor four, against the bound $2.287$ above; both are cube sides, from different matchings, and they are not yet consistent \mk{CRY-1233, CRY-1267}.

@@ -1,0 +1,9 @@
+model A (run 1803's step), m = pi/4, grid 16^3: momenta q (site momentum, units of pi) with bands at rest (w = m), and how many of the four
+  |q|/pi = (np.float64(0.0), np.float64(0.0), np.float64(0.0)): 1 grid points, 4 states at rest each
+  |q|/pi = (np.float64(0.0), np.float64(0.0), np.float64(1.0)): 3 grid points, 2 states at rest each
+  |q|/pi = (np.float64(0.0), np.float64(0.5), np.float64(0.5)): 12 grid points, 2 states at rest each
+  |q|/pi = (np.float64(0.0), np.float64(1.0), np.float64(1.0)): 3 grid points, 4 states at rest each
+  |q|/pi = (np.float64(0.5), np.float64(0.5), np.float64(1.0)): 12 grid points, 2 states at rest each
+  |q|/pi = (np.float64(1.0), np.float64(1.0), np.float64(1.0)): 1 grid points, 2 states at rest each
+  on the BCC sites q and q + (pi, pi, 0) are the same wave: Gamma = {(0,0,0), (pi,pi,0), ...} is ONE valley with 4 states (w type + theta type);
+  (pi/2, pi/2, 0)-type points: theta type only (cos 2 theta = prod cos 2q = 1): further valleys, 2 states each

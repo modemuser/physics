@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cloud without the line</title>
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--line:#2a313c;--ink:#e6e9ee;--dim:#8b95a3;--dot:#ffd166;--fut:#ff9f6b;--past:#6bb8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:22px;margin:4px 0 2px}
+h2{font-size:15px;margin:0 0 8px;font-weight:600}
+p{margin:6px 0}
+.dim{color:var(--dim)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 8px;font-size:12px;color:var(--dim);margin-right:6px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar input[type=range]{flex:1;min-width:180px;accent-color:var(--dot)}
+button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 14px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--dim)}
+button.mode{font-size:13px;padding:4px 10px;margin:2px 4px 2px 0}
+button.mode.on{border-color:var(--dot);color:var(--dot)}
+.big{font-variant-numeric:tabular-nums;font-size:17px;min-width:110px}
+.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;margin-top:14px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
+canvas{display:block;width:100%;border-radius:4px;background:#0b0e13;cursor:grab;touch-action:none}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;font-variant-numeric:tabular-nums}
+.nums div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.nums b{display:block;font-size:17px;font-weight:600}
+.nums span{font-size:12px;color:var(--dim)}
+.legend{font-size:12px;color:var(--dim);margin-top:6px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:middle}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px;width:100%}
+td,th{padding:2px 8px 2px 0;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:500}
+td:first-child,th:first-child{text-align:left}
+</style>
+</head>
+<body>
+<main>
+<h1>The cloud without the line</h1>
+<p class="dim"><span class="tag">run 1951</span><span class="tag">an exploration</span>Companion to run 1946's page. The tick continued to E12 sends the 240 &chi; onto one line that grows by &rho; = 1.2612 a tick, half of them forward and half backward in time. Here that line is taken away: what each &chi; keeps is its part in five planes that only turn. Shown is the shadow of that part on the three directions of space.</p>
+
+<div class="bar">
+  <button id="play">Play</button>
+  <span class="big">tick <span id="tv">0</span></span>
+  <input id="t" type="range" min="0" max="600" step="1" value="0">
+  <span class="dim" style="font-size:13px">speed</span>
+  <input id="sp" type="range" min="1" max="30" step="1" value="6" style="flex:0 0 90px;min-width:90px">
+</div>
+
+<div class="grid">
+  <div class="panel">
+    <div>
+      <button class="mode on" data-half="both">both halves</button>
+      <button class="mode" data-half="fwd">forward half only</button>
+      <button class="mode" data-half="bwd">backward half only</button>
+      <span style="display:inline-block;width:14px"></span>
+      <button class="mode on" data-view="rot">line subtracted</button>
+      <button class="mode" data-view="all">with the line (scaled to fit)</button>
+    </div>
+    <canvas id="cv" width="1200" height="900"></canvas>
+    <div class="legend"><span class="sw" style="background:var(--fut);margin-left:0"></span>forward in time (c<sub>+</sub> &gt; 0), 120 &chi;<span class="sw" style="background:var(--past)"></span>backward in time, their 120 opposites<span style="margin-left:14px">drag to turn; the ring is one unit of length; the dashed line is the direction of the line that was taken away</span></div>
+  </div>
+  <div class="panel">
+    <h2>Read-out</h2>
+    <div class="nums">
+      <div><b id="r1">0</b><span>first principal radius</span></div>
+      <div><b id="r2">0</b><span>second</span></div>
+      <div><b id="r3">0</b><span>third</span></div>
+      <div><b id="rm">0</b><span>largest distance</span></div>
+      <div><b id="rc">0</b><span>centre's distance from the origin</span></div>
+      <div><b id="ra">0</b><span>line over what is left</span></div>
+    </div>
+    <p class="dim" style="font-size:13px">Principal radii: root mean square extent of the shown points along the three axes of their own ellipsoid, about their centre. 'Line over what is left': the size of the growing part divided by the size of the turning part at this tick.</p>
+    <h2 style="margin-top:14px">What to look for</h2>
+    <p style="font-size:14px">Tick 0: a flat sliver (the turning part starts as minus the line). Ticks 1 to 4: it opens, one direction a tick. From tick 5 on: a filled ball about three quarters of a unit in radius, never larger than 1.65, tumbling without ever repeating (five turning rates, four of them not fractions of a turn). The two halves are point reflections of each other and overlap.</p>
+    <p style="font-size:14px">Switch to 'with the line': by tick 30 the same points lie on the line to one part in a hundred, by tick 60 to one part in 100 000.</p>
+    <h2 style="margin-top:14px">The five turns</h2>
+    <table id="tab"><tr><th>turn a tick</th><th>share in E8 *</th><th>its ellipse in space</th></tr></table>
+    <p class="dim" style="font-size:12px;margin-top:8px">* Of the plane's length for E12's form; it can pass 1 because the time part on the links counts negative. Positions are in links (x, y, z perpendicular to the observer's time w). Whole ticks only.</p>
+  </div>
+</div>
+</main>
+<script>
+const D = /*DATA*/;
+const M = D.ang.length, NCH = D.a.length;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+let half = 'both', view = 'rot', tick = 0, playing = false, yaw = 0.6, pitch = 0.35, timer = null;
+function links(t) {
+  const out = new Array(NCH);
+  const cs = new Array(M), sn = new Array(M);
+  for (let m = 0; m < M; m++) { const ph = 2 * Math.PI * ((D.ang[m] * t) % 1); cs[m] = Math.cos(ph); sn[m] = Math.sin(ph); }
+  for (let i = 0; i < NCH; i++) {
+    const c = [0, 0, 0, 0], a = D.a[i];
+    for (let m = 0; m < M; m++) {
+      const re = a[m][0] * cs[m] - a[m][1] * sn[m], im = a[m][0] * sn[m] + a[m][1] * cs[m];
+      const z = D.cz[m];
+      for (let j = 0; j < 4; j++) c[j] += re * z[j][0] - im * z[j][1];
+    }
+    out[i] = c;
+  }
+  return out;
+}
+function xyz(c) { return [(c[0] + c[1] - c[2] - c[3]) / 2, (c[0] - c[1] + c[2] - c[3]) / 2, (c[0] - c[1] - c[2] + c[3]) / 2]; }
+const UP = xyz([1, D.rho, D.rho * D.rho, D.rho * D.rho * D.rho]);
+const UM = xyz([1, 1 / D.rho, 1 / (D.rho * D.rho), 1 / (D.rho * D.rho * D.rho)]);
+const UPN = Math.hypot(UP[0], UP[1], UP[2]);
+function points(t) {
+  const L = links(t), P = new Array(NCH);
+  for (let i = 0; i < NCH; i++) P[i] = xyz(L[i]);
+  let lineSize = 0, rotSize = 0;
+  for (let i = 0; i < NCH; i++) { rotSize += P[i][0] ** 2 + P[i][1] ** 2 + P[i][2] ** 2; lineSize += D.cp[i] * D.cp[i]; }
+  rotSize = Math.sqrt(rotSize / NCH);
+  const lnLine = Math.log(Math.sqrt(lineSize / NCH) * UPN) + t * Math.log(D.rho);
+  let scaleNote = 1;
+  if (view === 'all') {
+    // divide by rho^t so the numbers stay finite, then fit
+    const g = Math.pow(D.rho, -t), g2 = Math.pow(D.rho, -2 * t);
+    let mx = 0;
+    for (let i = 0; i < NCH; i++) {
+      for (let j = 0; j < 3; j++) P[i][j] = D.cp[i] * UP[j] + D.cm[i] * g2 * UM[j] + P[i][j] * g;
+      mx = Math.max(mx, Math.hypot(P[i][0], P[i][1], P[i][2]));
+    }
+    scaleNote = mx > 0 ? 1.5 / mx : 1;
+    for (let i = 0; i < NCH; i++) for (let j = 0; j < 3; j++) P[i][j] *= scaleNote;
+  }
+  return { P, ratio: Math.exp(lnLine) / rotSize, lnRatio: lnLine - Math.log(rotSize) };
+}
+function jacobi(A) {
+  const a = A.map(r => r.slice());
+  for (let s = 0; s < 30; s++) {
+    for (let p = 0; p < 2; p++) for (let q = p + 1; q < 3; q++) {
+      if (Math.abs(a[p][q]) < 1e-15) continue;
+      const th = 0.5 * Math.atan2(2 * a[p][q], a[q][q] - a[p][p]), c = Math.cos(th), sn = Math.sin(th);
+      for (let k = 0; k < 3; k++) { const x = a[k][p], y = a[k][q]; a[k][p] = c * x - sn * y; a[k][q] = sn * x + c * y; }
+      for (let k = 0; k < 3; k++) { const x = a[p][k], y = a[q][k]; a[p][k] = c * x - sn * y; a[q][k] = sn * x + c * y; }
+    }
+  }
+  return [a[0][0], a[1][1], a[2][2]].sort((x, y) => y - x);
+}
+function fmt(v) { if (!isFinite(v)) return '-'; if (v !== 0 && (Math.abs(v) >= 1e4 || Math.abs(v) < 1e-3)) { const e = Math.floor(Math.log10(Math.abs(v))); return (v / Math.pow(10, e)).toFixed(1) + 'e' + e; } return v.toFixed(3); }
+function draw() {
+  const W = cv.width, H = cv.height, { P, lnRatio } = points(tick);
+  ctx.clearRect(0, 0, W, H);
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), spp = Math.sin(pitch);
+  const S = Math.min(W, H) / 3.9;
+  const proj = p => { const x = cy * p[0] + sy * p[2], z = -sy * p[0] + cy * p[2]; const y = cp * p[1] - spp * z, d = spp * p[1] + cp * z; return [W / 2 + S * x, H / 2 - S * y, d]; };
+  // ring and axes
+  ctx.strokeStyle = '#2a313c'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(W / 2, H / 2, S, 0, 2 * Math.PI); ctx.stroke();
+  const ax = [[1.7, 0, 0, 'x'], [0, 1.7, 0, 'y'], [0, 0, 1.7, 'z']];
+  ctx.font = '22px sans-serif';
+  for (const a of ax) { const p0 = proj([-a[0], -a[1], -a[2]]), p1 = proj(a); ctx.strokeStyle = '#39424f'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke(); ctx.fillStyle = '#8b95a3'; ctx.fillText(a[3], p1[0] + 6, p1[1] - 6); }
+  const u = UP.map(v => v / UPN * 1.7), q0 = proj(u.map(v => -v)), q1 = proj(u);
+  ctx.setLineDash([10, 8]); ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(q0[0], q0[1]); ctx.lineTo(q1[0], q1[1]); ctx.stroke(); ctx.setLineDash([]);
+  // points
+  const show = [];
+  for (let i = 0; i < NCH; i++) { const f = D.cp[i] > 0; if (half === 'both' || (half === 'fwd') === f) show.push(i); }
+  const pr = show.map(i => [proj(P[i]), D.cp[i] > 0]);
+  pr.sort((a, b) => a[0][2] - b[0][2]);
+  for (const [p, f] of pr) {
+    const r = 7 + 2.2 * p[2];
+    ctx.globalAlpha = Math.max(0.35, Math.min(1, 0.72 + 0.2 * p[2]));
+    ctx.fillStyle = f ? '#ff9f6b' : '#6bb8ff';
+    ctx.beginPath(); ctx.arc(p[0], p[1], Math.max(3, r), 0, 2 * Math.PI); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // read-out
+  const n = show.length, c = [0, 0, 0];
+  for (const i of show) for (let j = 0; j < 3; j++) c[j] += P[i][j] / n;
+  const cov = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; let mx = 0;
+  for (const i of show) { const d = [P[i][0] - c[0], P[i][1] - c[1], P[i][2] - c[2]]; mx = Math.max(mx, Math.hypot(P[i][0], P[i][1], P[i][2])); for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) cov[a][b] += d[a] * d[b] / n; }
+  const ev = jacobi(cov).map(v => Math.sqrt(Math.max(0, v)));
+  const unit = view === 'all' ? ' (fitted)' : '';
+  document.getElementById('r1').textContent = fmt(ev[0]) + unit; document.getElementById('r2').textContent = fmt(ev[1]); document.getElementById('r3').textContent = fmt(ev[2]);
+  document.getElementById('rm').textContent = fmt(mx); document.getElementById('rc').textContent = fmt(Math.hypot(c[0], c[1], c[2]));
+  const l10 = lnRatio / Math.LN10;
+  document.getElementById('ra').textContent = Math.abs(l10) < 3 ? fmt(Math.pow(10, l10)) : '10^' + l10.toFixed(1);
+  document.getElementById('tv').textContent = tick;
+}
+function setTick(v) { tick = v; document.getElementById('t').value = v; draw(); }
+document.getElementById('t').addEventListener('input', e => { tick = +e.target.value; draw(); });
+function loop() { if (!playing) return; setTick(tick >= 600 ? 0 : tick + 1); timer = setTimeout(loop, 1000 / (+document.getElementById('sp').value)); }
+document.getElementById('play').addEventListener('click', e => { playing = !playing; e.target.textContent = playing ? 'Pause' : 'Play'; clearTimeout(timer); if (playing) loop(); });
+for (const b of document.querySelectorAll('button.mode')) b.addEventListener('click', () => {
+  const key = b.dataset.half ? 'half' : 'view';
+  for (const o of document.querySelectorAll('button.mode')) if (o.dataset[key]) o.classList.remove('on');
+  b.classList.add('on');
+  if (key === 'half') half = b.dataset.half; else view = b.dataset.view;
+  draw();
+});
+let drag = null;
+cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, yaw, pitch]; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * 0.008; pitch = Math.max(-1.55, Math.min(1.55, drag[3] + (e.clientY - drag[1]) * 0.008)); draw(); });
+cv.addEventListener('pointerup', () => { drag = null; });
+cv.addEventListener('pointercancel', () => { drag = null; });
+const tab = document.getElementById('tab');
+for (const r of D.planes) { const tr = document.createElement('tr'); tr.innerHTML = '<td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td>'; tab.appendChild(tr); }
+const q = new URLSearchParams(location.search);
+if (q.get('t')) tick = Math.max(0, Math.min(600, +q.get('t')));
+if (q.get('half')) { half = q.get('half'); for (const o of document.querySelectorAll('button.mode')) if (o.dataset.half) o.classList.toggle('on', o.dataset.half === half); }
+if (q.get('view')) { view = q.get('view'); for (const o of document.querySelectorAll('button.mode')) if (o.dataset.view) o.classList.toggle('on', o.dataset.view === view); }
+setTick(tick);
+</script>
+</body>
+</html>

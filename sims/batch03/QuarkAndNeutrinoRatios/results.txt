@@ -1,0 +1,137 @@
+==============================================================================
+B7: QUARK AND NEUTRINO RATIOS
+==============================================================================
+Sanity check (leptons): Q=0.66666051, p=0.49999077, delta=0.2222296315 (2/9=0.2222222222)
+Cross-check: m_t^pole = 172.57 GeV -> 3-loop MSbar m_t(m_t) = 162.970 GeV (prompt input: 162.5 +- 1.5 GeV)
+
+--- 1. Running alpha_s and MSbar quark masses (3-loop central, MeV) ---
+alpha_s: 2 GeV=0.30010, m_b=0.22434, M_Z=0.11800, m_t=0.10764
+  mu=2 GeV: up=(2.1600, 1095.59, 293800.4) MeV | down=(4.7000, 93.500, 4941.39) MeV
+  mu=M_Z  : up=(1.2525, 635.30, 170368.1) MeV | down=(2.7254, 54.219, 2865.40) MeV
+  mu=m_t  : up=(1.1891, 603.13, 161740.1) MeV | down=(2.5874, 51.473, 2720.28) MeV
+
+--- 1b. Loop-order, Pole-converted m_t, & CRY-725 mixed-scale comparison ---
+  1-loop M_Z    : up(Q=0.87699, p=0.81548, d=0.05779) | down(Q=0.74185, p=0.61278, d=0.10367)
+  2-loop M_Z    : up(Q=0.88537, p=0.82806, d=0.05306) | down(Q=0.74606, p=0.61910, d=0.10117)
+  3-loop M_Z    : up(Q=0.88699, p=0.83048, d=0.05215) | down(Q=0.74708, p=0.62061, d=0.10058)
+  3-lp pole->mt : up(Q=0.88714, p=0.83072, d=0.05207) | down(Q=0.74708, p=0.62061, d=0.10058)
+  CRY-725 mix   : up(Q=0.84894, p=0.77341, A2=3.0936, d=0.07442) | down(Q=0.73122, p=0.59683, A2=2.3873, d=0.11016)
+
+--- 2. Exact Central Koide Parameters & 100000-sample MC Error Bands ---
+
+Scale: 2 GeV
+  up   (positive signs):
+    Q     = 0.886989  (med 0.886829, 1s [0.885425, 0.888242], 2s [0.884028, 0.889676], std 0.001411)
+    p     = 0.830484  (med 0.830244, 1s [0.828137, 0.832363], 2s [0.826042, 0.834514], std 0.002116)
+    A     = 1.822618  (med 1.822354, 1s [1.820041, 1.824679], 2s [1.817737, 1.827035], std 0.002323)
+    A2    = 3.321936  (med 3.320974, 1s [3.312549, 3.329452], 2s [3.304168, 3.338055], std 0.008465)
+    delta = 0.052153  (med 0.052058, 1s [0.051260, 0.052861], 2s [0.050438, 0.053660], std 0.000804)
+    [flip sign (-1,+1,+1): Q_signed=0.896102, p=0.844153, delta=0.056831]
+  down (positive signs):
+    Q     = 0.747076  (med 0.746736, 1s [0.744703, 0.748687], 2s [0.742658, 0.750574], std 0.001987)
+    p     = 0.620615  (med 0.620104, 1s [0.617054, 0.623030], 2s [0.613986, 0.625861], std 0.002980)
+    A     = 1.575582  (med 1.574933, 1s [1.571056, 1.578645], 2s [1.567146, 1.582228], std 0.003785)
+    A2    = 2.482458  (med 2.480415, 1s [2.468218, 2.492121], 2s [2.455946, 2.503444], std 0.011921)
+    delta = 0.100575  (med 0.100319, 1s [0.098868, 0.101714], 2s [0.097411, 0.103084], std 0.001421)
+    [flip sign (-1,+1,+1): Q_signed=0.832672, p=0.749008, delta=0.152855]
+
+Scale: M_Z
+  up   (positive signs):
+    Q     = 0.886989  (med 0.886829, 1s [0.885425, 0.888242], 2s [0.884028, 0.889676], std 0.001411)
+    p     = 0.830484  (med 0.830244, 1s [0.828137, 0.832363], 2s [0.826042, 0.834514], std 0.002116)
+    A     = 1.822618  (med 1.822354, 1s [1.820041, 1.824679], 2s [1.817737, 1.827035], std 0.002323)
+    A2    = 3.321936  (med 3.320974, 1s [3.312549, 3.329452], 2s [3.304168, 3.338055], std 0.008465)
+    delta = 0.052153  (med 0.052058, 1s [0.051260, 0.052861], 2s [0.050438, 0.053660], std 0.000804)
+    [flip sign (-1,+1,+1): Q_signed=0.896102, p=0.844153, delta=0.056831]
+  down (positive signs):
+    Q     = 0.747076  (med 0.746736, 1s [0.744703, 0.748687], 2s [0.742658, 0.750574], std 0.001987)
+    p     = 0.620615  (med 0.620104, 1s [0.617054, 0.623030], 2s [0.613986, 0.625861], std 0.002980)
+    A     = 1.575582  (med 1.574933, 1s [1.571056, 1.578645], 2s [1.567146, 1.582228], std 0.003785)
+    A2    = 2.482458  (med 2.480415, 1s [2.468218, 2.492121], 2s [2.455946, 2.503444], std 0.011921)
+    delta = 0.100575  (med 0.100319, 1s [0.098868, 0.101714], 2s [0.097411, 0.103084], std 0.001421)
+    [flip sign (-1,+1,+1): Q_signed=0.832672, p=0.749008, delta=0.152855]
+
+Scale: m_t
+  up   (positive signs):
+    Q     = 0.886989  (med 0.886829, 1s [0.885425, 0.888242], 2s [0.884028, 0.889676], std 0.001411)
+    p     = 0.830484  (med 0.830244, 1s [0.828137, 0.832363], 2s [0.826042, 0.834514], std 0.002116)
+    A     = 1.822618  (med 1.822354, 1s [1.820041, 1.824679], 2s [1.817737, 1.827035], std 0.002323)
+    A2    = 3.321936  (med 3.320974, 1s [3.312549, 3.329452], 2s [3.304168, 3.338055], std 0.008465)
+    delta = 0.052153  (med 0.052058, 1s [0.051260, 0.052861], 2s [0.050438, 0.053660], std 0.000804)
+    [flip sign (-1,+1,+1): Q_signed=0.896102, p=0.844153, delta=0.056831]
+  down (positive signs):
+    Q     = 0.747076  (med 0.746736, 1s [0.744703, 0.748687], 2s [0.742658, 0.750574], std 0.001987)
+    p     = 0.620615  (med 0.620104, 1s [0.617054, 0.623030], 2s [0.613986, 0.625861], std 0.002980)
+    A     = 1.575582  (med 1.574933, 1s [1.571056, 1.578645], 2s [1.567146, 1.582228], std 0.003785)
+    A2    = 2.482458  (med 2.480415, 1s [2.468218, 2.492121], 2s [2.455946, 2.503444], std 0.011921)
+    delta = 0.100575  (med 0.100319, 1s [0.098868, 0.101714], 2s [0.097411, 0.103084], std 0.001421)
+    [flip sign (-1,+1,+1): Q_signed=0.832672, p=0.749008, delta=0.152855]
+
+  Systematic check (SM 1-loop top-Yukawa running M_Z -> m_t shifts m_t by -0.53%):
+    up at m_t with Yukawa correction: Q=0.886726, p=0.830089, delta=0.052296
+
+--- 3. Candidate Tests Across Scales (1-sigma & 2-sigma) ---
+
+Parameter: p (Q = (1+2p)/3 for p)
+  1/2  =0.500000 (Q=0.66667) vs up  : 1s=NONE     | 2s=NONE     | z=(-156.17, -156.17, -156.17)
+  1/2  =0.500000 (Q=0.66667) vs down: 1s=NONE     | 2s=NONE     | z=(-40.47, -40.47, -40.47)
+  3/5  =0.600000 (Q=0.73333) vs up  : 1s=NONE     | 2s=NONE     | z=(-108.91, -108.91, -108.91)
+  3/5  =0.600000 (Q=0.73333) vs down: 1s=NONE     | 2s=NONE     | z=(-6.92, -6.92, -6.92)
+  5/6  =0.833333 (Q=0.88889) vs up  : 1s=NONE     | 2s=EVERY    | z=(+1.35, +1.35, +1.35)
+  5/6  =0.833333 (Q=0.88889) vs down: 1s=NONE     | 2s=NONE     | z=(+71.38, +71.38, +71.38)
+
+Parameter: delta (Q = (1+2p)/3 for p)
+  2/9  =0.222222 vs up  : 1s=NONE     | 2s=NONE     | z=(+211.52, +211.52, +211.52)
+  2/9  =0.222222 vs down: 1s=NONE     | 2s=NONE     | z=(+85.61, +85.61, +85.61)
+  1/9  =0.111111 vs up  : 1s=NONE     | 2s=NONE     | z=(+73.33, +73.33, +73.33)
+  1/9  =0.111111 vs down: 1s=NONE     | 2s=NONE     | z=(+7.41, +7.41, +7.41)
+  2/27 =0.074074 vs up  : 1s=NONE     | 2s=NONE     | z=(+27.26, +27.26, +27.26)
+  2/27 =0.074074 vs down: 1s=NONE     | 2s=NONE     | z=(-18.65, -18.65, -18.65)
+
+--- 3b. Sign & Ratio Check for Named (p, delta) Pairs ---
+  down (p=3/5, delta=1/9): sigmas=[2.5396, 0.0814, 0.3789] | Q_phys=0.73333 (Q_signed=0.73333) | pred ratios=(21.66, 44.92) vs M_Z=(19.89, 52.85)
+  up   (p=5/6, delta=2/27): sigmas=[2.8207, -0.0274, 0.2066] | Q_phys=0.85730 (Q_signed=0.88889) | pred ratios=(56.95, 186.32) vs M_Z=(507.22, 268.17)
+  down (p=3/5, delta=2/9): sigmas=[2.5111, -0.0512, 0.5401] | Q_phys=0.68568 (Q_signed=0.73333) | pred ratios=(111.11, 21.61) vs M_Z=(19.89, 52.85)
+  up   (p=5/6, delta=1/9): sigmas=[2.8145, -0.0826, 0.2681] | Q_phys=0.79856 (Q_signed=0.88889) | pred ratios=(10.54, 110.22) vs M_Z=(507.22, 268.17)
+
+--- 3c. Chance Probabilities (Look-Elsewhere, Computed from Actual Bands) ---
+  1s widths: p_up=0.00423, p_dn=0.00598, delta_up=0.00160, delta_dn=0.00285
+  2s widths: p_up=0.00847, p_dn=0.01187, delta_up=0.00322, delta_dn=0.00567
+  Note: because pure QCD common-scale running preserves ratios, the 3 scales are ~100% correlated (1 effective dof per sector).
+  Hop shares (k_hop = 3 distinct: 1/2, 3/5, 5/6; 6 sector-candidate tests):
+    1-sigma hits = 0 out of 6.
+    2-sigma hits = 1 out of 6 (p=5/6 in up at z=+1.35 sigma):
+      single-trial 2s width on [0,1]: 0.0085 (on [1/2,1]: 0.0169)
+      P(>=1 hit in 6 trials) on [0,1]: 0.0595 (on [1/2,1]: 0.1161)
+  Phases (k_phase = 3 distinct: 2/9, 1/9, 2/27; 6 sector-candidate tests):
+    1-sigma hits = 0 out of 6; 2-sigma hits = 0 out of 6 (closest is 1/9 vs down at +7.4 sigma).
+
+--- 4. Neutrinos: sqrt(m_n) ~ 1 + sqrt(2) cos(delta + 2*pi*n/3) ---
+  Candidate delta = 2/9 (0.22222222):
+    sigmas = [2.379438, 0.04035, 0.580212]
+    r_NO = 0.003535 (target 0.0296+-0.0008, z=-32.58 sigma) | r_IO = 0.996465 (z=+1208.21 sigma)
+    NO masses (eV) = [1.4e-05, 0.002982, 0.05015], sum = 0.05315 eV
+  Candidate delta = 2/9 + pi/12 (0.48402161):
+    sigmas = [2.251764, -0.195808, 0.944044]
+    r_NO = 0.030839 (target 0.0296+-0.0008, z=+1.55 sigma) | r_IO = 0.969161 (z=+1174.08 sigma)
+    NO masses (eV) = [0.000379, 0.008815, 0.050151], sum = 0.05935 eV
+  Candidate delta = pi/12 (massless edge) (0.26179939):
+    sigmas = [2.366025, 0.0, 0.633975]
+    r_NO = 0.005155 (target 0.0296+-0.0008, z=-30.56 sigma) | r_IO = 0.994845 (z=+1206.18 sigma)
+    NO masses (eV) = [0.0, 0.003601, 0.05015], sum = 0.05375 eV
+
+Exact solutions in [0, pi/3] (full [0, 2*pi) copies are +-delta + 2*pi*k/3, 6 copies total):
+  NO (r = 0.0296 +- 0.0008): 1 root(s) in [0, pi/3]
+    root 1: delta = 0.47829347 rad (1s [0.474482, 0.482016], 2s [0.470576, 0.485653])
+      delta - 2/9 = +0.256071; delta - (2/9+pi/12) = -0.005728; pi/3 - delta = 0.568904
+      sigmas = [2.255513, -0.191463, 0.935951]
+      masses (eV, sorted) = [0.000361, 0.008636, 0.050151], sum m_nu = 0.05915 eV
+      chance P(|delta - (2/9+pi/12)| <= 0.00573 on [0, pi/3]) = 0.0109 (1 cand; 0.0218 for k=2 cands)
+      2s window width in delta: 0.01508 -> single-cand P(in 2s on [0,pi/3])=0.0144 (0.0286 for k=2)
+  IO (r = 0.0299 +- 0.0008): 1 root(s) in [0, pi/3]
+    root 1: delta = 1.04192694 rad (1s [1.041784, 1.042070], 2s [1.041640, 1.042213])
+      delta - 2/9 = +0.819705; delta - (2/9+pi/12) = +0.557905; pi/3 - delta = 0.005271
+      sigmas = [1.713552, -0.414194, 1.700642]
+      masses (eV, sorted) = [0.002925, 0.049314, 0.050066], sum m_nu = 0.10230 eV
+      chance P(|delta - (2/9+pi/12)| <= 0.55791 on [0, pi/3]) = 1.0000 (1 cand; 1.0000 for k=2 cands)
+      2s window width in delta: 0.00057 -> single-cand P(in 2s on [0,pi/3])=0.0005 (0.0011 for k=2)

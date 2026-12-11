@@ -1,0 +1,40 @@
+c0 = (0.03017476820277882+0.28709374200292476j) |c0| = 0.2886751345948129 arg c0 = 1.4660765716752369 = 2 pi * 7.0 /30
+down amounts (edges order) h_d = [1.090524+0.861281j 1.030175+0.287094j 1.06035 +0.574187j] ; sum |h_d|^2 = 4.5287638851000125 (closed form 3 + 12 Re c0 + 14 |c0|^2 = 4.5287638851000125 )
+
+(a) size 1, (A, delta) = (sqrt2, 2/9):
+   : S = 2.2643819 (S_e 1.4999901, dS +7.644e-01); R = 0.4548859 (R_e 0.2778487, dR +1.770e-01)
+   eigenvalues [-0.236333  0.560815  2.675518]; Koide Q (of masses) = 0.6243063
+   m_e = 13.864446 MeV (meas 0.510999; diff +1.3353e+01 MeV = +2613.204 %), m_mu = 78.0716 (meas 105.6584; diff -2.7587e+01 MeV = -26.109 %) [m_tau held]
+   in measurement errors: m_e 8.902e+13 sigma, m_mu -1.199e+07 sigma; with m_tau's error as the only one: m_e/m_tau off by 515942.4 sigma(tau), m_mu/m_tau by -5155.0 sigma(tau)
+   run 1784 electron_checks: {'dS': np.float64(0.7643918572381416), 'dR': np.float64(0.17703717967266414), 'err_p1': (np.float64(3.3007154850951803), np.float64(-0.30258455912848703)), 'p_koide': 0.8138968221094378, 'err_koide': (np.float64(-3.7176231158326534), np.float64(0.21734966950238843)), 'evmin': -0.006247343748978034}
+
+(b) free size p (h = p(1 + c0 F)), p from S_e (Koide's Q as the hop share):
+   p = 0.8138968221094378
+   : S = 1.4999901 (S_e 1.4999901, dS +0.000e+00); R = 0.2452508 (R_e 0.2778487, dR -3.260e-02)
+   eigenvalues [-0.006247  0.642548  2.363699]; Koide Q (of masses) = 0.6611458
+   m_e = 0.012413 MeV (meas 0.510999; diff -4.9859e-01 MeV = -97.571 %), m_mu = 131.3100 (meas 105.6584; diff +2.5652e+01 MeV = +24.278 %) [m_tau held]
+   in measurement errors: m_e -3.324e+12 sigma, m_mu 1.115e+07 sigma; with m_tau's error as the only one: m_e/m_tau off by -19264.1 sigma(tau), m_mu/m_tau by 4793.3 sigma(tau)
+   p holding R alone: 0.8484676754384567 ; S there: 1.630122664588828
+   (p from R): S = 1.6301227 (S_e 1.4999901, dS +1.301e-01); R = 0.2778487 (R_e 0.2778487, dR -1.514e-13)
+   eigenvalues [-0.048988  0.627365  2.421623]; Koide Q (of masses) = 0.6522814
+   m_e = 0.727184 MeV (meas 0.510999; diff +2.1618e-01 MeV = +42.306 %), m_mu = 119.2610 (meas 105.6584; diff +1.3603e+01 MeV = +12.874 %) [m_tau held]
+   in measurement errors: m_e 1.441e+12 sigma, m_mu 5.914e+06 sigma; with m_tau's error as the only one: m_e/m_tau off by 8352.8 sigma(tau), m_mu/m_tau by 2541.8 sigma(tau)
+
+(c) the electron's own (A, delta) free, amounts 1 + c0 F_d (closed form, as lib83.sector_solutions):
+   A = 1.1510239 (sqrt2 = 1.4142136; A^2 = 1.3248561); cos argument 0.8134087; arg P = 1.4365703
+   delta = +0.2719208 (2/9 = 0.2222222; diff +0.04970; diff mod 2pi/3 +0.04970); eigenvalues [0.04035 0.58022 2.37943]
+   delta = +0.6857928 (2/9 = 0.2222222; diff +0.46357; diff mod 2pi/3 +0.46357); eigenvalues [0.04035 0.58022 2.37943]
+   delta = -1.4086023 (2/9 = 0.2222222; diff -1.63082; diff mod 2pi/3 +0.46357); eigenvalues [0.04035 0.58022 2.37943]
+   delta = -1.8224743 (2/9 = 0.2222222; diff -2.04470; diff mod 2pi/3 +0.04970); eigenvalues [0.04035 0.58022 2.37943]
+   delta = +2.3663159 (2/9 = 0.2222222; diff +2.14409; diff mod 2pi/3 +0.04970); eigenvalues [0.04035 0.58022 2.37943]
+   delta = +2.7801879 (2/9 = 0.2222222; diff +2.55797; diff mod 2pi/3 +0.46357); eigenvalues [0.04035 0.58022 2.37943]
+   best: S = 1.4999901 (S_e 1.4999901, dS +2.220e-16); R = 0.2778487 (R_e 0.2778487, dR +1.110e-16)
+   eigenvalues [0.04035  0.580217 2.379433]; Koide Q (of masses) = 0.6666645
+   m_e = 0.510999 MeV (meas 0.510999; diff +3.9568e-13 MeV = +0.000 %), m_mu = 105.6584 (meas 105.6584; diff +3.1264e-13 MeV = +0.000 %) [m_tau held]
+   in measurement errors: m_e 2.638e+00 sigma, m_mu 1.359e-07 sigma; with m_tau's error as the only one: m_e/m_tau off by 0.0 sigma(tau), m_mu/m_tau by 0.0 sigma(tau)
+   distance from (sqrt2, 2/9): dA = -0.263190 (-18.610 %), d delta = +0.049699 rad
+
+   reference: equal amounts (sqrt2, 2/9): S = 1.5000000 (S_e 1.4999901, dS +9.915e-06); R = 0.2778531 (R_e 0.2778487, dR +4.421e-06)
+   eigenvalues [0.04035  0.580212 2.379438]; Koide Q (of masses) = 0.6666667
+   m_e = 0.510983 MeV (meas 0.510999; diff -1.5808e-05 MeV = -0.003 %), m_mu = 105.6561 (meas 105.6584; diff -2.2296e-03 MeV = -0.002 %) [m_tau held]
+   in measurement errors: m_e -1.054e+08 sigma, m_mu -9.694e+02 sigma; with m_tau's error as the only one: m_e/m_tau off by -0.6 sigma(tau), m_mu/m_tau by -0.4 sigma(tau)

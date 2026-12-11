@@ -1,0 +1,83 @@
+"""Run every experiment of the core: the paper's numbers (test_paper), the established results (test_established) and the named laws
+(test_laws).  One line per test with a mark and its id, then the counts.
+
+    .venv/bin/python -m physics.tests.run_all            # about 15 seconds
+    CORE_SLOW=1 .venv/bin/python -m physics.tests.run_all  # also the tests a module lists in its SLOW
+
+Marks: ok, FAIL (the package and the registry disagree, or a port is wrong: nothing is adjusted to make a test pass), skip
+(a test that returned 'skip', or a slow test without CORE_SLOW=1).
+"""
+from __future__ import annotations
+
+import os
+import re
+import sys
+import time
+import traceback
+from collections import Counter
+
+from . import registry, test_established, test_laws, test_paper
+
+
+def _id(name: str) -> str:
+    m = re.match(r"test_(H|CRY)_(\d+)", name)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}"
+    m = re.search(r"_(CRY|BOT|COS)_(\d+)", name)
+    return f"{m.group(1)}-{m.group(2)}" if m else "paper"
+
+
+def run_module(mod, label: str, results: list) -> None:
+    slow = set(getattr(mod, "SLOW", []))
+    for name, fn in sorted((n, f) for n, f in vars(mod).items() if n.startswith("test_") and callable(f)):
+        t0 = time.time()
+        if name in slow and os.environ.get("CORE_SLOW") != "1":
+            mark, msg = "skip", "slow (CORE_SLOW=1)"
+        else:
+            try:
+                r = fn()
+                mark, msg = ("skip", "returned skip") if r == "skip" else ("ok", "")
+            except Exception as e:      # noqa: BLE001
+                mark, msg = "FAIL", f"{type(e).__name__}: {e}"
+                if os.environ.get("CORE_TRACE"):
+                    traceback.print_exc()
+        dt = time.time() - t0
+        results.append((label, name, mark))
+        print(f"{mark:4s}  {_id(name):9s} {name}  ({dt:.1f}s) {msg}")
+
+
+def main() -> int:
+    t0 = time.time()
+    results: list = []
+    run_module(test_paper, "paper", results)
+    run_module(test_established, "established", results)
+    run_module(test_laws, "laws", results)
+
+    dia = registry.established()
+    state = {d["id"]: d["state"] for d in dia}
+    tested_d = {_id(n) for l, n, m in results if l == "established"}
+    passed_d = {_id(n) for l, n, m in results if l == "established" and m == "ok"}
+    laws = registry.named_laws()
+    whole = [r for r in laws if r["status"] == "proven" and r.get("whole")]
+    part = [r for r in laws if r["status"] == "proven" and not r.get("whole")]
+    tested_l = {_id(n) for l, n, m in results if l == "laws"}
+    passed_l = {_id(n) for l, n, m in results if l == "laws" and m == "ok"}
+
+    c = Counter(state.values())
+    print()
+    print("established results         in registry   tested   passed")
+    for st in ("filled", "part", "different", "not_evaded"):
+        ids = [i for i, s in state.items() if s == st]
+        print(f"  {st:24s} {len(ids):6d} {len([i for i in ids if i in tested_d]):9d} {len([i for i in ids if i in passed_d]):8d}")
+    print(f"  {'other states (not tested)':24s} {sum(v for k, v in c.items() if k not in ('filled', 'part', 'different', 'not_evaded')):6d} {0:9d} {0:8d}")
+    print(f"  {'all':24s} {len(dia):6d} {len(tested_d):9d} {len(passed_d):8d}")
+    print("laws                        in registry   tested   passed")
+    print(f"  {'whole':24s} {len(whole):6d} {len([r for r in whole if r['id'] in tested_l]):9d} {len([r for r in whole if r['id'] in passed_l]):8d}")
+    print(f"  {'part':24s} {len(part):6d} {len([r for r in part if r['id'] in tested_l]):9d} {len([r for r in part if r['id'] in passed_l]):8d}")
+    cnt = Counter(m for _, _, m in results)
+    print(f"\npassed {cnt['ok']}, failed {cnt['FAIL']}, skipped {cnt['skip']}   ({time.time() - t0:.1f} s)")
+    return 1 if cnt["FAIL"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

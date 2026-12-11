@@ -1,0 +1,78 @@
+\section{The clock and ruler give Schwarzschild's isotropic metric}\label{schwarzschild}
+This section shows that a clock and a ruler read off the shares of ticks give Schwarzschild's metric in isotropic coordinates, and says plainly what does the work. The section after it sets out the chain from the places' shares to this metric, with the join outside a radius.
+
+Two terms are used throughout. The \emph{clock} is the lapse $N$ of a static metric, the rate of a clock at rest against one far away; here $N = \alpha/\omega$. The \emph{ruler} is the length factor $\psi^2$, proper length per unit of coordinate length, with $\psi$ the conformal factor; here $\psi^2 = (2\omega)^2$.
+
+\textbf{Two functions of place.} A static metric that looks the same in every direction is fixed by two functions of place: the lapse $N$, by which a clock at rest runs slow, and the conformal factor $\psi$, by which lengths are stretched,
+
+\[ds^2 = -N^2\,dt^2 + \psi^4\,\big(dx^2 + dy^2 + dz^2\big) .\]
+
+\textbf{Clock and ruler.} A coordinate length $dx$ measures $\psi^2\,dx$. We call $N$ the \textbf{clock} and $\psi^2$ the \textbf{ruler}. The modem has both: a place is the step $(1, u)$, and
+
+\[N = \frac{\alpha}{\omega} = \frac{1 - u}{1 + u}, \qquad \psi = 2\,\omega = 1 + u .\]
+
+\textbf{Schwarzschild's metric.} With a harmonic excess round a body of mass $M$, $u = M/(2\rho)$, this is the metric of Schwarzschild \cite{schwarzschild1916} in isotropic coordinates, exactly:
+
+\[N^2 = 1 - \frac{2M}{R}, \qquad R = \rho\,\psi^2 ,\]
+
+and its Ricci and Einstein tensors vanish wherever $\rho > M/2$. These are theorems in Lean \mk{CRY-188, CRY-651, CRY-1591, CRY-1668}.
+
+\textbf{What does the work.} We say plainly what does the work: the two readings, that the ratio and the square are what a clock and a ruler measure, are choices, counted once in our ledger, and given them Schwarzschild is forced; it is not a result of the counts. That a body's excess is harmonic outside it is read too.
+
+\textbf{The limit.} What the counts add is a limit: $N = 0$ exactly when $\alpha = 0$, every tick carrying a bit, at $\rho = M/2$; counts are never negative, so there is no inside, and the section on the limit postulates a black sphere, not a black hole \mk{CRY-1593}.
+
+\paragraph{One rule}
+The clock and the ruler are not two rules. The step $(1, u)$ has the null components $1 - u = 2\alpha$ and $1 + u = 2\omega$; the clock is their ratio and the ruler the square of one, and their product is the step's interval, $N\psi^2 = 4\alpha\omega = 1 - u^2$ (Lean) \mk{CRY-1583}. For whole counts, $E$ empty ticks and $Q$ with a bit,
+
+\[N = \frac{E}{Q}, \qquad \psi^2 = \Big(\frac{2Q}{E + Q}\Big)^2 ,\]
+
+and light's coordinate speed is $N/\psi^2$ (Lean, collected) \mk{CRY-1596}. As a process the rule is one event of two per link per tick, dealt to one of the link's places; the section on the bridges reports it. What we add is the reading: that these two functions of the shares are the lapse and the conformal factor of a static metric \mk{CRY-640}.
+
+Formulas of gravity are often written with $U = M/\rho = 2u$, and the Lean files do so; we write $u$ throughout. With nothing present, $u = 0$, the shares are even and $N = \psi = 1$ \mk{CRY-651}.
+
+\paragraph{Schwarzschild in isotropic coordinates}
+Round a body of mass $M$ at rest let the excess be $u = M/(2\rho)$, with $\rho$ the isotropic radius \mk{CRY-775}. Then
+
+\[N = \frac{1 - M/2\rho}{1 + M/2\rho}, \qquad \psi = 1 + \frac{M}{2\rho} .\]
+
+At the areal radius $R = \rho\,\psi^2$ one has $2M/R = 4u/(1 + u)^2$, and so
+
+\[N^2 = \frac{(1 - u)^2}{(1 + u)^2} = 1 - \frac{2M}{R} .\]
+
+This is a theorem for every $M \ge 0$ and $\rho > 0$ \mk{CRY-651, CRY-188}. The step rests on the identity $(2\omega)^2 - (2\alpha)^2 = 4u$ of the chapter on the two counts, proved in earlier work \mk{STA-020}. Far from the body $N = 1 - 2u + O(u^2)$, so $2u = M/\rho$ is minus the Newtonian potential \mk{CRY-736}.
+
+\paragraph{From a harmonic excess to the vacuum equations}
+In one theorem: let $u$ be a function of the radius, twice differentiable, with
+
+\[u'' + \frac{2}{\rho}\,u' = 0 \quad (\rho > 0), \qquad u \to 0 \ \text{far away}, \qquad -4\pi\rho_0^2\,u'(\rho_0) = 2\pi M, \qquad M \ge 0 .\]
+
+Then $u = M/(2\rho)$, the clock and the ruler are those above, and the metric $\mathrm{diag}(-N^2, \psi^4, \psi^4, \psi^4)$ built from this $u$ agrees with the metric above near every point off the centre and has vanishing Ricci and Einstein tensors, all sixteen components of each, wherever $\rho > M/2$ (Lean) \mk{CRY-1591, CRY-1668}. The Einstein tensor is the full one of the four-dimensional metric.
+
+The theorem assumes the radial equation at every $\rho > 0$, and its $u$ is any function with the stated properties. The next section ties $u$ to the shares of the places, and has to take the equation outside a radius only.
+
+\paragraph{The only one of its family}
+The pair is not one choice among many that would do. Take lapses $A^p/B^q$ and spatial factors $B^s/A^t$ with $A = 1 - a u$, $B = 1 + b u$ and whole exponents. Schwarzschild's lapse condition alone forces
+
+\[a = b = 1, \qquad p = q = 1, \qquad s = 2, \qquad t = 0 ,\]
+
+that is, the clock $\alpha/\omega$ and the ruler $(2\omega)^2$ and nothing else \mk{STA-021}. This is proved in earlier work, in the form where the excess is written $U = 2u$.
+
+Both readings are needed, and neither can stand in for the other. With the ruler alone, or with a body's clock set to light's factor $1/\psi^2$, the metric $-\psi^{-4}\,dt^2 + dx^2$ has $\gamma = 0$ and $\beta = 5/4$: half the bending and the delay and a quarter of the perihelion (computed) \mk{CRY-1450}. With every walker stepping one place a tick and the mass angle lowered by the clock's factor, $mN$, bodies fall as Newton's, all masses alike to about five per cent, but light bends by half and the perihelion is $0.334$ of Einstein's (computed) \mk{CRY-1429}. So the choice is of the two readings; once both are made, the metric is not chosen.
+
+\paragraph{Einstein's equations at rest}
+The same metric can be tested against Einstein's equations for any excess, not only the harmonic one. Let $u$ be twice differentiable with $|u| < 1$, $\psi = 1 + u$, $N = (1 - u)/(1 + u)$, and write $\varepsilon$ for an energy density at rest. Then
+
+\[G_{00} = 8\pi\,\varepsilon\,N^2 \iff \Delta u = -2\pi\,\varepsilon\,\psi^5, \qquad G_{0i} = 0 ,\]
+
+and the spatial components are
+
+\[G_{ij} = \frac{2\,\big[\,u\,(u_{ij} - \delta_{ij}\,\Delta u) - 3\,u_i u_j + \delta_{ij}\,|\nabla u|^2\,\big]}{1 - u^2} ,\]
+
+with trace $-4\,u\,\Delta u/(1 - u^2)$ \mk{CRY-069}. So the energy constraint is Poisson's equation for $u$ with the source dressed by $\psi^5$, and a source with $u\,\Delta u \neq 0$ needs a stress: dust at rest alone is not a solution. For one body in vacuum, $u = M/(2\rho)$, the bracket vanishes term by term and all sixteen components are nought \mk{CRY-069, CRY-793}. The stress $G_{ij}$ is not nought for two bodies; the section on Newton's force returns to it.
+
+\paragraph{What is not shown}
+That a measured clock is $N$ and a measured length is stretched by $\psi^2$ is a reading, and so is the harmonic excess round a body; the next two sections say how far each is tied to the shares and to counts on the lattice. The rule as a process follows from the tick's own bits on the 23 rings only if the two slots of an event are drawn at independent phases of the ring, and consecutive ticks give no place at all on four rings of length five \mk{CRY-1250}. In the theorem on the vacuum equations the regularity of $u$, its vanishing far away, the flux, $M \ge 0$ and the region $\rho > M/2$ are hypotheses; nothing is said at $\rho \le M/2$. That $\rho$ is an isotropic radius of the lattice is a reading, and the source $\varepsilon$ is not matched to any model of matter. Two open points at second order in the field: the definition of a body's own mass among two bodies is not forced, the marking net with local shielding giving the coefficient $1/4$ where the test body in the static metric gives Brill and Lindquist's $1/2$ \mk{CRY-916}; and no record has free light source a steady count, which observation asks of it \mk{CRY-929}.
+
+
+\paragraph{What is put in}
+Two working rules are put in: the ruler, by which a link holds $(2\omega)^2$ places (pairs of bits), and the clock on the hop, by which a visit takes $\omega/\alpha$ ticks, for light too. The counts live on the places where links join \mk{CRY-640}. That the excess round a body at rest is harmonic, $U = M/\rho$, is also put in \mk{CRY-775}. The unit of space is one axis-step, half a cube side, in which light has speed 1; earlier records quote $c = 1/2$ in cube sides per tick \mk{CRY-579}. Deriving the two rules and the harmonic profile is open, and the section on bridges to the walk reduces it without removing it.

@@ -1,0 +1,1 @@
+'Physics.Attach.Batch27.TheRingOfTwo.ring_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]

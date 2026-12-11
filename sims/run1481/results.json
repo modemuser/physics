@@ -1,0 +1,840 @@
+{
+ "self": {
+  "const0": {
+   "k": 2,
+   "boxes": 20,
+   "least_depth": 2,
+   "strictly_layered_depths": [
+    2
+   ],
+   "example": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  "NOR": {
+   "k": 3,
+   "boxes": 38,
+   "least_depth": 3,
+   "strictly_layered_depths": [
+    3
+   ],
+   "example": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  "b AND NOT a": {
+   "k": 2,
+   "boxes": 1,
+   "least_depth": 2,
+   "strictly_layered_depths": [],
+   "example": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  "NOT a": {
+   "k": 2,
+   "boxes": 4,
+   "least_depth": 2,
+   "strictly_layered_depths": [],
+   "example": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  "a AND NOT b": {
+   "k": 2,
+   "boxes": 1,
+   "least_depth": 2,
+   "strictly_layered_depths": [],
+   "example": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "NOT b": {
+   "k": 2,
+   "boxes": 4,
+   "least_depth": 2,
+   "strictly_layered_depths": [],
+   "example": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "XOR": {
+   "k": 3,
+   "boxes": 52,
+   "least_depth": 2,
+   "strictly_layered_depths": [
+    2
+   ],
+   "example": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "NAND": {
+   "k": 3,
+   "boxes": 38,
+   "least_depth": 3,
+   "strictly_layered_depths": [
+    3
+   ],
+   "example": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  "AND": {
+   "k": 2,
+   "boxes": 14,
+   "least_depth": 2,
+   "strictly_layered_depths": [
+    2
+   ],
+   "example": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "XNOR": {
+   "k": 3,
+   "boxes": 52,
+   "least_depth": 2,
+   "strictly_layered_depths": [
+    2
+   ],
+   "example": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "b": {
+   "k": 2,
+   "boxes": 10,
+   "least_depth": 2,
+   "strictly_layered_depths": [
+    2
+   ],
+   "example": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "b OR NOT a": {
+   "k": 2,
+   "boxes": 1,
+   "least_depth": 2,
+   "strictly_layered_depths": [],
+   "example": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  "a": {
+   "k": 2,
+   "boxes": 10,
+   "least_depth": 2,
+   "strictly_layered_depths": [
+    2
+   ],
+   "example": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  "a OR NOT b": {
+   "k": 2,
+   "boxes": 1,
+   "least_depth": 2,
+   "strictly_layered_depths": [],
+   "example": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "OR": {
+   "k": 2,
+   "boxes": 14,
+   "least_depth": 2,
+   "strictly_layered_depths": [
+    2
+   ],
+   "example": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "const1": {
+   "k": 2,
+   "boxes": 20,
+   "least_depth": 2,
+   "strictly_layered_depths": [
+    2
+   ],
+   "example": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ]
+  }
+ },
+ "dual": {
+  "const0": {
+   "dual_is": "const1",
+   "found": null
+  },
+  "NOR": {
+   "dual_is": "NAND",
+   "found": {
+    "k": 4,
+    "boxes": 12,
+    "least_depth": 3,
+    "strictly_layered_depths": [
+     3
+    ],
+    "example": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ]
+   }
+  },
+  "b AND NOT a": {
+   "dual_is": "b OR NOT a",
+   "found": null
+  },
+  "NOT a": {
+   "dual_is": "NOT a",
+   "found": {
+    "k": 2,
+    "boxes": 4,
+    "least_depth": 2,
+    "strictly_layered_depths": [],
+    "example": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      2
+     ]
+    ]
+   }
+  },
+  "a AND NOT b": {
+   "dual_is": "a OR NOT b",
+   "found": null
+  },
+  "NOT b": {
+   "dual_is": "NOT b",
+   "found": {
+    "k": 2,
+    "boxes": 4,
+    "least_depth": 2,
+    "strictly_layered_depths": [],
+    "example": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  },
+  "XOR": {
+   "dual_is": "XNOR",
+   "found": null
+  },
+  "NAND": {
+   "dual_is": "NOR",
+   "found": {
+    "k": 4,
+    "boxes": 12,
+    "least_depth": 3,
+    "strictly_layered_depths": [
+     3
+    ],
+    "example": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ]
+   }
+  },
+  "AND": {
+   "dual_is": "OR",
+   "found": null
+  },
+  "XNOR": {
+   "dual_is": "XOR",
+   "found": null
+  },
+  "b": {
+   "dual_is": "b",
+   "found": {
+    "k": 2,
+    "boxes": 10,
+    "least_depth": 2,
+    "strictly_layered_depths": [
+     2
+    ],
+    "example": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  },
+  "b OR NOT a": {
+   "dual_is": "b AND NOT a",
+   "found": null
+  },
+  "a": {
+   "dual_is": "a",
+   "found": {
+    "k": 2,
+    "boxes": 10,
+    "least_depth": 2,
+    "strictly_layered_depths": [
+     2
+    ],
+    "example": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      2
+     ]
+    ]
+   }
+  },
+  "a OR NOT b": {
+   "dual_is": "a AND NOT b",
+   "found": null
+  },
+  "OR": {
+   "dual_is": "AND",
+   "found": null
+  },
+  "const1": {
+   "dual_is": "const0",
+   "found": null
+  }
+ },
+ "least_nors": {
+  "NOT a": 1,
+  "NOR": 1,
+  "NOT b": 1,
+  "const0": 2,
+  "a AND NOT b": 2,
+  "a": 2,
+  "b AND NOT a": 2,
+  "OR": 2,
+  "b": 2,
+  "const1": 3,
+  "AND": 3,
+  "b OR NOT a": 3,
+  "a OR NOT b": 3,
+  "NAND": 4,
+  "XNOR": 4,
+  "XOR": 5
+ },
+ "nor_boxes_functions_by_k (depth, strictly layered)": {
+  "1": {
+   "NOT a": [
+    [
+     1,
+     true
+    ]
+   ],
+   "NOR": [
+    [
+     1,
+     true
+    ]
+   ],
+   "NOT b": [
+    [
+     1,
+     true
+    ]
+   ]
+  },
+  "2": {
+   "const0": [
+    [
+     2,
+     false
+    ]
+   ],
+   "a AND NOT b": [
+    [
+     2,
+     false
+    ]
+   ],
+   "a": [
+    [
+     2,
+     true
+    ]
+   ],
+   "b AND NOT a": [
+    [
+     2,
+     false
+    ]
+   ],
+   "OR": [
+    [
+     2,
+     true
+    ]
+   ],
+   "b": [
+    [
+     2,
+     true
+    ]
+   ]
+  },
+  "3": {
+   "a": [
+    [
+     2,
+     true
+    ],
+    [
+     3,
+     false
+    ]
+   ],
+   "NOT a": [
+    [
+     3,
+     false
+    ],
+    [
+     3,
+     true
+    ]
+   ],
+   "NOT b": [
+    [
+     3,
+     false
+    ],
+    [
+     3,
+     true
+    ]
+   ],
+   "const1": [
+    [
+     3,
+     false
+    ]
+   ],
+   "AND": [
+    [
+     2,
+     true
+    ],
+    [
+     3,
+     false
+    ]
+   ],
+   "NOR": [
+    [
+     3,
+     false
+    ],
+    [
+     3,
+     true
+    ]
+   ],
+   "b OR NOT a": [
+    [
+     3,
+     false
+    ]
+   ],
+   "const0": [
+    [
+     3,
+     false
+    ]
+   ],
+   "OR": [
+    [
+     2,
+     true
+    ]
+   ],
+   "a OR NOT b": [
+    [
+     3,
+     false
+    ]
+   ],
+   "b": [
+    [
+     2,
+     true
+    ],
+    [
+     3,
+     false
+    ]
+   ]
+  },
+  "4": {
+   "a": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     4,
+     true
+    ]
+   ],
+   "AND": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ]
+   ],
+   "const0": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ]
+   ],
+   "NOT a": [
+    [
+     3,
+     false
+    ],
+    [
+     3,
+     true
+    ],
+    [
+     4,
+     false
+    ]
+   ],
+   "NOR": [
+    [
+     3,
+     false
+    ],
+    [
+     3,
+     true
+    ],
+    [
+     4,
+     false
+    ]
+   ],
+   "OR": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     4,
+     true
+    ]
+   ],
+   "b": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ],
+    [
+     4,
+     true
+    ]
+   ],
+   "b AND NOT a": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ]
+   ],
+   "const1": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ]
+   ],
+   "a AND NOT b": [
+    [
+     3,
+     false
+    ],
+    [
+     4,
+     false
+    ]
+   ],
+   "b OR NOT a": [
+    [
+     3,
+     false
+    ]
+   ],
+   "NOT b": [
+    [
+     3,
+     false
+    ],
+    [
+     3,
+     true
+    ],
+    [
+     4,
+     false
+    ]
+   ],
+   "NAND": [
+    [
+     3,
+     true
+    ],
+    [
+     4,
+     false
+    ]
+   ],
+   "a OR NOT b": [
+    [
+     3,
+     false
+    ]
+   ],
+   "XNOR": [
+    [
+     3,
+     false
+    ]
+   ]
+  }
+ },
+ "hand": {
+  "k": {
+   "1": {
+    "mirror wiring, symmetric function": 2,
+    "mirror wiring, unsymmetric function": 0,
+    "no mirror, symmetric function": 0,
+    "no mirror, unsymmetric function": 2
+   },
+   "2": {
+    "mirror wiring, symmetric function": 2,
+    "mirror wiring, unsymmetric function": 0,
+    "no mirror, symmetric function": 4,
+    "no mirror, unsymmetric function": 14
+   },
+   "3": {
+    "mirror wiring, symmetric function": 18,
+    "mirror wiring, unsymmetric function": 0,
+    "no mirror, symmetric function": 52,
+    "no mirror, unsymmetric function": 102
+   },
+   "4": {
+    "mirror wiring, symmetric function": 134,
+    "mirror wiring, unsymmetric function": 0,
+    "no mirror, symmetric function": 784,
+    "no mirror, unsymmetric function": 1310
+   }
+  },
+  "note": "for boxes of NORs: wiring mirror (a<->b) against function symmetry"
+ },
+ "even_depth_strictly_layered_boxes_that_are_NOR_or_NAND": 0
+}

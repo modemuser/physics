@@ -1,0 +1,214 @@
+{
+ "part1": {
+  "roots_in_V": 24,
+  "frames_tried": 691200,
+  "N_structures_fixed_identity": 240
+ },
+ "part2": {
+  "N_per_identity": 240,
+  "N_total": 57600,
+  "compatible_total": 1152,
+  "compatible_per_identity": 48,
+  "stabiliser_order": 192,
+  "stabiliser_orbit_sizes": [
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "pointwise_stab_of_a_product": 8,
+  "compat_equal_twist": {
+   "as given | y r^-1 x": 576,
+   "reflected | x r^-1 y": 576,
+   "as given | x r^-1 y": 576,
+   "reflected | y r^-1 x": 576
+  },
+  "identity_classes": [
+   [
+    [
+     "neutral Higgs-shaped",
+     "(0, 0)",
+     "-1",
+     "1/2",
+     "0",
+     "False"
+    ],
+    6
+   ],
+   [
+    [
+     "neutral Higgs-shaped",
+     "(0, 0)",
+     "1",
+     "-1/2",
+     "0",
+     "False"
+    ],
+    6
+   ],
+   [
+    [
+     "family-changing (tau_j - tau_k)",
+     "(0, 0)",
+     "0",
+     "0",
+     "0",
+     "False"
+    ],
+    12
+   ]
+  ],
+  "identity_example": {
+   "root": [
+    -1,
+    -2,
+    -2,
+    -3,
+    -2,
+    -2,
+    -1,
+    0
+   ],
+   "colour": [
+    0,
+    0
+   ],
+   "weak2": -1,
+   "hyper": "1/2",
+   "elec": "0",
+   "matter": false,
+   "copy": null,
+   "top": 7
+  }
+ },
+ "part3": {
+  "F_order": 3,
+  "F_orbits": {
+   "1": 72,
+   "3": 56
+  },
+  "spine_hand_count": 576,
+  "rep_neutral": {
+   "identity": [
+    -1,
+    -2,
+    -2,
+    -3,
+    -2,
+    -2,
+    -1,
+    0
+   ],
+   "F_is_aut": false,
+   "conj_tau4_landed": 112,
+   "conj_tau4_landed_V": 24,
+   "roots_g_conj_eq_F_on_V": 0,
+   "roots_g_conj_eq_F": 0
+  },
+  "rep_family": {
+   "identity": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0
+   ],
+   "F_is_aut": false,
+   "conj_tau4_landed": 112,
+   "conj_tau4_landed_V": 24,
+   "roots_g_conj_eq_F_on_V": 0,
+   "roots_g_conj_eq_F": 0
+  }
+ },
+ "part4": {
+  "family_cycle_vs_all_1152": {
+   "F_automorphism": 0,
+   "L_g": 0,
+   "L_g2": 0,
+   "conj_g": 0
+  },
+  "frames_through_root": 135,
+  "frames_tau4_half": 240
+ },
+ "part5": {
+  "frames_through_root": 135,
+  "structs_per_frame": {
+   "112": 135
+  },
+  "planes_per_frame": {
+   "7": 135
+  },
+  "frames_per_structure": {
+   "63": 240
+  }
+ },
+ "part6": {
+  "hurwitz_suborders": 315
+ },
+ "summary": {
+  "N_per_identity": 240,
+  "N_total": 57600,
+  "tau_compatible": 1152,
+  "tau_compatible_spine_hand": 576,
+  "identities_allowed": 24,
+  "stabiliser_W(D4perp)": 192,
+  "classes_per_identity_and_hand": 1,
+  "hurwitz_suborders_per_structure": 63,
+  "frames_through_root": 135,
+  "frames_closed_per_structure": 63,
+  "structures_per_frame": 112,
+  "fano_planes_per_frame": 7,
+  "tables_per_plane": 16,
+  "family_cycle_is_octonion_map": false,
+  "matter_128_in_mixed_192": true,
+  "half_frames_tau4": 240,
+  "half_frames_contain_V_root": false
+ }
+}

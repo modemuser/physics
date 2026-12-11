@@ -1,0 +1,3 @@
+net forces add to nothing: [0, 0, 0]
+point ['7/5', '-9/4', '3/7'] : source 3.3e-142 ; mismatch - sum F/r 6.6e-142 (size of R 7.6e-03) ; held 3.33e-02 ; let go 6.6e-142
+point ['-11/3', '2/7', '13/5'] : source 8.2e-143 ; mismatch - sum F/r 4.1e-143 (size of R 2.4e-03) ; held 2.52e-03 ; let go 1.6e-142

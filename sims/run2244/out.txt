@@ -1,0 +1,41 @@
+
+======== A. Sectors of two chronons combined over R ========
+rank agree sector: 8  rank conjugate sector: 8  (of 16)
+readings A_n x A_m commute with I x I (keep each sector): True
+
+======== B. Bell inside one pair: P3's difference 1 (x) j - j (x) 1 by sector ========
+(a0) one i per pair (agree sector): E(a,b) = -a1*b1 - a2*b2 - a3*b3;  T = [-1, 0, 0, 0, -1, 0, 0, 0, -1];  CHSH max = 2*sqrt(2)
+conjugate sector: E(a,b) = -a1*b1 + a2*b2 - a3*b3;  T = [-1, 0, 0, 0, 1, 0, 0, 0, -1];  CHSH max = 2*sqrt(2)
+(a1) no identification (P3's real difference, both sectors): E(a,b) = -a1*b1 - a3*b3;  T = [-1, 0, 0, 0, 0, 0, 0, 0, -1];  CHSH max = 2*sqrt(2)
+weights of P3's real difference in the two sectors: 1 1
+
+======== C. Renou's network functional T (see-saw lower bounds; Renou et al. Thm 3: real QM <= 7.6605) ========
+complex  best of 6: 8.485281   (spread 6.0000 .. 8.4853)
+real2    best of 20: 6.828427   (spread 6.0000 .. 6.8284)
+a0       best of 30: 6.928203   (spread 6.0000 .. 6.9282)
+a1       best of 30: 6.928203   (spread 6.0000 .. 6.9282)
+6 sqrt2 = 8.48528137423857  4 sqrt3 = 6.928203230275509  4 + 2 sqrt2 = 6.82842712474619  real bound (Renou Thm 3) 7.6605;  Chen et al. 2022: 8.09(1)
+
+======== D. Born's envariance step (CRY-2062) without the one i ========
+u = z / conj z = -1/3 + 2*sqrt(2)*I/3  |u| = 1
+CRY-2034's pair, agree sector (one i in the pair): rho_A blind to diag(u,1): True; undone by a far real map: True; far undo = diag(u, 1) on B
+CRY-2034's pair, conjugate sector: rho_A blind to diag(u,1): True; undone by a far real map: True; far undo = diag(conj u, 1) on B
+CRY-2034's pair, superposition of both sectors: rho_A blind to diag(u,1): False; undone by a far real map: False
+singlet, agree sector (one i in the pair): rho_A blind to diag(u,1): True; undone by a far real map: True; far undo = diag(?, 1) on B
+singlet, conjugate sector: rho_A blind to diag(u,1): True; undone by a far real map: True; far undo = diag(?, 1) on B
+singlet, superposition of both sectors: rho_A blind to diag(u,1): False; undone by a far real map: False
+P3's real difference (CRY-2037 H) = emb(singlet) in both sectors: True
+cross-sector state, A's reading along [1, 0, 0]: before 1/2, after the phase 1/2
+cross-sector state, A's reading along [0, 1, 0]: before 0, after the phase 0
+
+======== E. Dirac dispersion of one walker, real form (CRY-724), no shared i ========
+K^2 = -1: True ; K U K^-1 = U^-1: True
+W orthogonal: True ; W + W^-1 = 2 cos m cos k: True
+char poly of W: (-lambda**2 + 2*lambda*cos(k)*cos(m) - 1)**2
+
+======== F. No chosen i at all: quaternionic chronons (all of L_i, L_j, L_k are scalars) ========
+one chronon: symmetric readings commuting with H: Matrix([[y15, 0, 0, 0], [0, y15, 0, 0], [0, 0, y15, 0], [0, 0, 0, y15]]) (real multiples of 1 only)
+dim of the pair's algebra span{R_p x R_q}: 16 (16)
+(1 + R_i x R_i)(1 + R_j x R_j)/4 is a projection of rank 4 ; idempotent: True ; symmetric: True  -> a rank-4 idempotent in a 16-dim simple algebra with centre R: M_4(R), not M_2(H) (minimal rank 8)
+symmetric generators R_p x R_q: 10 (= 10 = dim of symmetric 4x4 real matrices)
+the pair's readings are a real 4-level system: H (x)_R H = M_4(R)

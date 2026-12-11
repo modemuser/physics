@@ -1,0 +1,19 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-07",
+ "kind": "result",
+ "rung": "A mass joins left to right",
+ "rests": [],
+ "origin": "ours",
+ "status": "computed",
+ "open_class": "lead",
+ "weight": "major",
+ "runs": [1993],
+ "lean": [],
+ "see": ["CRY-1734", "CRY-1735", "CRY-1736", "CRY-1739", "CRY-1740", "CRY-1742", "CRY-1751", "CRY-1622", "CRY-1627", "CRY-1754"],
+ "title": "A charged lepton and a down quark have the same joining root and the same sum of legs; they differ only in how that sum is split into left and right: one vector moves from leg to leg, 16 + 8 (p1+p3) in own time in the older labels, a place term in the tick's",
+ "statement": "Both labellings (older labels; the tick's own labels), standard order, the turn of four. Computed exactly (run 1993; core/; integers, Fractions, sympy), all closed triangles a + b + h = 0: older labels 12 lepton and 36 down triples (3 colours), tick 30 lepton (L(-1), e^c) and 90 down (Q(-1/3), d^c). STRUCTURE. (1) The joining ROOT is the same for the lepton and for each colour of the down quark on all 36 and all 90 pairs; so v(h), T_h, m^2(h), every E8 product of the three roots (all -1) and every quantity of a + b = -h are equal; the difference dv_a = v(a_L) - v(a_D) = -dv_b lives in the legs. (2) Older labels: dv_a is pure observer's time on 36 of 36, dT_a = -4 dY - 10 d(B-L) + 8 (p1+p3)_D = 16 + 8 (p1+p3)_D (dY = -2/3, d(B-L) = -4/3, colours 8 apart: dT_a = 8, 16, 24); spatial parts equal. (3) Tick labels: T is not a function of the charges alone; T = -20 Y - 4 T3 - 2 w0 + sum of g_p over the places, g = (2,-4,-4,2,4), no B-L term (the place count does that work), and the whole frame is v = Y V_Y + T3 V_T3 + w0 V_w0 + w1 V_w1 + sum_p V_p; dv_a = -(2/3) V_Y - w0 V_w0 - w1 V_w1 + V_S - V_k exactly on 90 of 90 (S = the pair of the lepton's left state, k = the place of its e^c; Q sits at k, d^c on S, so ten and five-bar swap sides), not pure time (6 of 90), three colours have own times (g_k, g_k-2, g_k-2): the tick's colour is not the clock of 8. (4) Closings: for a fixed left state the joining roots are several, 3 for a lepton left state and 6 for a down one (tick; 3 and 3 older), the same SET of joining roots (the ten, 10 = 10; older 6 = 6); per joining root 3 lepton and 9 down triangles. (5) Colour sum: sum over three colours of (a_D + b_D) = 3 (a_L + b_L) = -3 v(h) exactly; single leg, older labels S_a - 3 v(a_L) = -12 w (fixed, pure time); tick: 2 V_Y + 3 (V_k - V_S), not fixed. NOT shown: any amount or mass, that the leg split enters a mass term, the kept sectors and brackets, Lean; the generation labels of the two labellings are not identified.",
+ "open": "STRUCTURE: the formulas above. READING (not claimed): the one place where lepton = down could be broken is the split of the fixed sum a + b among its legs, with own time's B-L (older) or the place count (tick) as the carrier; whether a mass term sees the split, or only the sum, is not decided here. Next: put the split into the amounts of class C (does one operator seeing v(a) separately, not only a + b, tell the legs apart?). Not Lean.",
+ "file": "sims/run1993/run.py"
+}

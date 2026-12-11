@@ -1,0 +1,1032 @@
+{
+ "1": {
+  "two_roots": 1,
+  "three_roots_unordered": 28,
+  "four_roots_unordered": 1912,
+  "three_by_gram": {
+   "(-1, 1, 1)": 28
+  },
+  "three_containing_r": 28,
+  "three_with_repeat": 0,
+  "four_by_gram": {
+   "(-2, -2, -2, 2, 2, 2)": 1,
+   "(-2, -1, -1, 1, 1, 2)": 56,
+   "(-2, 0, 0, 0, 0, 2)": 63,
+   "(-1, -1, -1, -1, 2, 2)": 28,
+   "(-1, -1, 0, 0, 1, 1)": 1134,
+   "(0, 0, 0, 0, 0, 0)": 630
+  },
+  "four_with_repeat": 148,
+  "four_with_an_opposite_pair_inside_(trivial: reduces to fewer roots)": 120,
+  "four_with_no_opposite_pair": 1792,
+  "four_no_opposite_pair_by_gram": {
+   "(-1, -1, -1, -1, 2, 2)": 28,
+   "(-1, -1, 0, 0, 1, 1)": 1134,
+   "(0, 0, 0, 0, 0, 0)": 630
+  },
+  "four_no_opposite_pair_containing_r": 756,
+  "four_containing_r": 876,
+  "four_distinct_roots": 1764,
+  "three_r_plus_meeting_pair": 28,
+  "three_roots_at_root137": 28,
+  "other_norm8_two_roots": 0,
+  "other_norm8_three_roots": 28,
+  "other_norm8_four_roots": 1841,
+  "other_norm8_four_no_opposite_pair": 1841,
+  "norm8_vectors_total_in_E8": 17520,
+  "norm8_twice_a_root": 240,
+  "ways_as_two_roots_by_square_of_sum": {
+   "0": [
+    240
+   ],
+   "2": [
+    56
+   ],
+   "4": [
+    14
+   ],
+   "6": [
+    2
+   ],
+   "8": [
+    1
+   ]
+  },
+  "ways_as_two_roots_ordered_pairs_by_square (ordered; unordered = half, except 2r)": {
+   "0": [
+    240
+   ],
+   "2": [
+    56
+   ],
+   "4": [
+    14
+   ],
+   "6": [
+    2
+   ],
+   "8": [
+    1
+   ]
+  },
+  "web_table": [
+   {
+    "pairing": 2,
+    "name": "the same root twice",
+    "square_of_sum": 8,
+    "level_times_frame": "3",
+    "sum_is_E8_root": false,
+    "level_frame_pairs": [
+     [
+      -3,
+      -1
+     ],
+     [
+      -1,
+      -3
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "is_2r": true
+   },
+   {
+    "pairing": 1,
+    "name": "pairing one",
+    "square_of_sum": 6,
+    "level_times_frame": "2",
+    "sum_is_E8_root": false,
+    "level_frame_pairs": [
+     [
+      -2,
+      -1
+     ],
+     [
+      -1,
+      -2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "is_2r": false
+   },
+   {
+    "pairing": 0,
+    "name": "right angles",
+    "square_of_sum": 4,
+    "level_times_frame": "1",
+    "sum_is_E8_root": false,
+    "level_frame_pairs": [
+     [
+      -1,
+      -1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "is_2r": false
+   },
+   {
+    "pairing": -1,
+    "name": "meeting (sum is a root)",
+    "square_of_sum": 2,
+    "level_times_frame": "0",
+    "sum_is_E8_root": true,
+    "level_frame_pairs": "level nought at any frame (the stack: a root of a frame); level one frame nought; and level times frame nought elsewhere",
+    "is_2r": false
+   },
+   {
+    "pairing": -2,
+    "name": "a root and its opposite",
+    "square_of_sum": 0,
+    "level_times_frame": "-1",
+    "sum_is_E8_root": false,
+    "level_frame_pairs": [
+     [
+      -1,
+      1
+     ],
+     [
+      1,
+      -1
+     ]
+    ],
+    "is_2r": false
+   }
+  ],
+  "difference_table": [
+   {
+    "pairing": 2,
+    "square_of_difference": 0,
+    "level_times_frame": "-1"
+   },
+   {
+    "pairing": 1,
+    "square_of_difference": 2,
+    "level_times_frame": "0"
+   },
+   {
+    "pairing": 0,
+    "square_of_difference": 4,
+    "level_times_frame": "1"
+   },
+   {
+    "pairing": -1,
+    "square_of_difference": 6,
+    "level_times_frame": "2"
+   },
+   {
+    "pairing": -2,
+    "square_of_difference": 8,
+    "level_times_frame": "3"
+   }
+  ],
+  "lf_equals_one_plus_pairing_checked_pairs": 9600,
+  "lf_equals_one_plus_pairing_failures": 0,
+  "stack_level0_holds_sum_as_root_when": "only when the E8 part is a root, i.e. pairing minus one (sum) ; never for the same root twice nor at right angles",
+  "web_roots_with_E8_part_2r": "for each (level, frame) with level*frame=3 exactly one: (1,3), (3,1), (-1,-3), (-3,-1); the four have level*frame 3; none with level 0"
+ },
+ "2": {
+  "positive_real_roots_height_le_60": 480,
+  "peterson_mult_at_straight": "8",
+  "peterson_c_at_twice_straight": "12",
+  "peterson_mult_at_twice_straight": "8",
+  "peterson_all_real_roots_equal_one": true,
+  "peterson_real_roots_checked": 480,
+  "peterson_multiples_k_times_a_root_have_c_equal_one_over_k": true,
+  "peterson_multiples_checked": 1679,
+  "ordered_pairs_of_roots_landing_on_one_straight_from_frame_1_and_frame_0": 240,
+  "rank_of_the_landing_directions": 8,
+  "nullity_of_E9_form": 1,
+  "rank_E8_form": 8,
+  "lattice_points_at_n_times_straight_no_root_part": 1,
+  "roots_per_E8_root_lattice_point_at_each_frame": 1,
+  "stack_py_counts_wire_directions": false,
+  "by_group_instances_roots_wires": {
+   "coltrip": {
+    "instances": 12,
+    "roots": 36,
+    "wires": 0
+   },
+   "matter": {
+    "instances": 48,
+    "roots": 128,
+    "wires": 0
+   },
+   "nocharge": {
+    "instances": 16,
+    "roots": 12,
+    "wires": 4
+   },
+   "slab5": {
+    "instances": 6,
+    "roots": 20,
+    "wires": 0
+   },
+   "weakpair": {
+    "instances": 12,
+    "roots": 24,
+    "wires": 0
+   },
+   "carriers": {
+    "instances": 3,
+    "roots": 8,
+    "wires": 4
+   },
+   "leptoquark": {
+    "instances": 2,
+    "roots": 12,
+    "wires": 0
+   }
+  },
+  "wire_instances": [
+   {
+    "group": "carriers",
+    "rep": "colour octet, weak singlet, hypercharge 0",
+    "wires": 2,
+    "roots": 6
+   },
+   {
+    "group": "carriers",
+    "rep": "colour singlet, weak triplet, hypercharge 0",
+    "wires": 1,
+    "roots": 2
+   },
+   {
+    "group": "nocharge",
+    "rep": "colour singlet, weak singlet, hypercharge 0",
+    "wires": 1,
+    "roots": 0
+   },
+   {
+    "group": "nocharge",
+    "rep": "colour singlet, weak singlet, hypercharge 0",
+    "wires": 1,
+    "roots": 0
+   },
+   {
+    "group": "nocharge",
+    "rep": "colour singlet, weak singlet, hypercharge 0",
+    "wires": 1,
+    "roots": 0
+   },
+   {
+    "group": "nocharge",
+    "rep": "colour singlet, weak singlet, hypercharge 0",
+    "wires": 1,
+    "roots": 0
+   },
+   {
+    "group": "carriers",
+    "rep": "colour singlet, weak singlet, hypercharge 0",
+    "wires": 1,
+    "roots": 0
+   }
+  ],
+  "total_roots": 240,
+  "total_wires": 8,
+  "carrier_roots": 8,
+  "carrier_roots_all_charged_under_colour_or_weak": true
+ },
+ "3": {
+  "swap_by_pairing": {
+   "2": {
+    "pairing": 2,
+    "difference_square": 0,
+    "difference_is_root": false,
+    "roots_at_right_angles_to_both": 126
+   },
+   "1": {
+    "pairing": 1,
+    "difference_square": 2,
+    "difference_is_root": true,
+    "roots_at_right_angles_to_both": 72,
+    "fixed_roots": 126,
+    "negated_roots": 2,
+    "swapped_in_pairs": 112,
+    "determinant": -1,
+    "swap_with_determinant_plus_one_exists": true
+   },
+   "0": {
+    "pairing": 0,
+    "difference_square": 4,
+    "difference_is_root": false,
+    "roots_at_right_angles_to_both": 60
+   },
+   "-1": {
+    "pairing": -1,
+    "difference_square": 6,
+    "difference_is_root": false,
+    "roots_at_right_angles_to_both": 72
+   }
+  },
+  "sum_is_fixed_difference_is_negated": true,
+  "web_places_same_level_and_frame": {
+   "0": {
+    "norm": 2,
+    "number": 240,
+    "pairing_distribution_with_one_place": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    },
+    "places_a_mirror_can_swap_with_it": 56,
+    "swap_needs_pairing": 1
+   },
+   "1": {
+    "norm": 4,
+    "number": 2160,
+    "pairing_distribution_with_one_place": {
+     "-4": 1,
+     "-3": 64,
+     "-2": 280,
+     "-1": 448,
+     "0": 574,
+     "1": 448,
+     "2": 280,
+     "3": 64,
+     "4": 1
+    },
+    "places_a_mirror_can_swap_with_it": 64,
+    "swap_needs_pairing": 3,
+    "checked_sum_fixed_difference_negated": true
+   }
+  },
+  "frames_of_first_four x frames_of_second_four": {
+   "roof frame | roof frame": {
+    "first_four_half": 128,
+    "first_four_whole": 112,
+    "copies_all_16_half_on_first_four_wires": 0,
+    "copies_all_16_half_on_all_eight_wires": 0
+   },
+   "roof frame | even half frame": {
+    "first_four_half": 128,
+    "first_four_whole": 112,
+    "copies_all_16_half_on_first_four_wires": 0,
+    "copies_all_16_half_on_all_eight_wires": 0
+   },
+   "roof frame | odd half frame": {
+    "first_four_half": 128,
+    "first_four_whole": 112,
+    "copies_all_16_half_on_first_four_wires": 0,
+    "copies_all_16_half_on_all_eight_wires": 0
+   },
+   "even half frame | roof frame": {
+    "first_four_half": 128,
+    "first_four_whole": 112,
+    "copies_all_16_half_on_first_four_wires": 0,
+    "copies_all_16_half_on_all_eight_wires": 0
+   },
+   "even half frame | even half frame": {
+    "first_four_half": 128,
+    "first_four_whole": 112,
+    "copies_all_16_half_on_first_four_wires": 0,
+    "copies_all_16_half_on_all_eight_wires": 0
+   },
+   "even half frame | odd half frame": {
+    "first_four_half": 128,
+    "first_four_whole": 112,
+    "copies_all_16_half_on_first_four_wires": 0,
+    "copies_all_16_half_on_all_eight_wires": 0
+   },
+   "odd half frame | roof frame": {
+    "first_four_half": 128,
+    "first_four_whole": 112,
+    "copies_all_16_half_on_first_four_wires": 8,
+    "copies_all_16_half_on_all_eight_wires": 0
+   },
+   "odd half frame | even half frame": {
+    "first_four_half": 128,
+    "first_four_whole": 112,
+    "copies_all_16_half_on_first_four_wires": 8,
+    "copies_all_16_half_on_all_eight_wires": 0
+   },
+   "odd half frame | odd half frame": {
+    "first_four_half": 128,
+    "first_four_whole": 112,
+    "copies_all_16_half_on_first_four_wires": 8,
+    "copies_all_16_half_on_all_eight_wires": 8
+   }
+  },
+  "combinations_where_all_8_copies_are_half_on_all_eight_wires": [
+   "odd half frame | odd half frame"
+  ],
+  "frame_used_below": [
+   "odd half frame",
+   "odd half frame"
+  ],
+  "N_sends_every_root_to_a_root": true,
+  "N_by_kind_outcome": {
+   "half/elsewhere": 128,
+   "whole/elsewhere": 64,
+   "whole/fixed": 24,
+   "whole/negated": 24
+  },
+  "N_by_group_kind_outcome": {
+   "carriers/whole/elsewhere": 4,
+   "carriers/whole/negated": 4,
+   "coltrip/whole/elsewhere": 24,
+   "coltrip/whole/fixed": 12,
+   "leptoquark/whole/elsewhere": 4,
+   "leptoquark/whole/negated": 8,
+   "matter/half/elsewhere": 128,
+   "nocharge/whole/fixed": 12,
+   "slab5/whole/elsewhere": 8,
+   "slab5/whole/negated": 12,
+   "weakpair/whole/elsewhere": 24
+  },
+  "N_group_to_group": {
+   "carriers->carriers": 4,
+   "carriers->slab5": 4,
+   "coltrip->coltrip": 36,
+   "leptoquark->leptoquark": 8,
+   "leptoquark->slab5": 4,
+   "matter->matter": 128,
+   "nocharge->nocharge": 12,
+   "slab5->carriers": 4,
+   "slab5->leptoquark": 4,
+   "slab5->slab5": 12,
+   "weakpair->weakpair": 24
+  },
+  "N_is_involution_on_roots": true,
+  "pairing_of_a_root_with_its_N_image_by_kind": {
+   "whole": {
+    "-2": 24,
+    "0": 64,
+    "2": 24
+   },
+   "half": {
+    "0": 128
+   }
+  },
+  "N_on_the_128_copy_roots": {
+   "same copy": 128
+  },
+  "N_on_copy_(1,0,0)_member_to_member": {
+   "d,first colour": "nu,-",
+   "d,second colour": "u,third colour",
+   "d,third colour": "u,second colour",
+   "d^c,first anticolour": "nu^c,-",
+   "d^c,second anticolour": "u^c,third anticolour",
+   "d^c,third anticolour": "u^c,second anticolour",
+   "e,-": "u,first colour",
+   "e^c,-": "u^c,first anticolour",
+   "nu,-": "d,first colour",
+   "nu^c,-": "d^c,first anticolour",
+   "u,first colour": "e,-",
+   "u,second colour": "d,third colour",
+   "u,third colour": "d,second colour",
+   "u^c,first anticolour": "e^c,-",
+   "u^c,second anticolour": "d^c,third anticolour",
+   "u^c,third anticolour": "d^c,second anticolour"
+  },
+  "N_on_copy_keeps_name": false,
+  "N_on_copy_keeps_the_four_sign_product": true,
+  "twice_wire_value_mod_2_by_kind_per_wire_in_each_frame": {
+   "wire0": {
+    "half:1": 128,
+    "whole:0": 112
+   },
+   "wire1": {
+    "half:1": 128,
+    "whole:0": 112
+   },
+   "wire2": {
+    "half:1": 128,
+    "whole:0": 112
+   },
+   "wire3": {
+    "half:1": 128,
+    "whole:0": 112
+   },
+   "wire4": {
+    "half:1": 128,
+    "whole:0": 112
+   },
+   "wire5": {
+    "half:1": 128,
+    "whole:0": 112
+   },
+   "wire6": {
+    "half:1": 128,
+    "whole:0": 112
+   },
+   "wire7": {
+    "half:1": 128,
+    "whole:0": 112
+   }
+  },
+  "group_kind_and_twice_wire0_mod_2_in_that_frame": {
+   "carriers/whole:0": 8,
+   "coltrip/whole:0": 36,
+   "leptoquark/whole:0": 12,
+   "matter/half:1": 128,
+   "nocharge/whole:0": 12,
+   "slab5/whole:0": 20,
+   "weakpair/whole:0": 24
+  },
+  "sign_under_full_turn_of_any_wire_by_group_(matter frame)": {
+   "carriers:plus": 8,
+   "coltrip:plus": 36,
+   "leptoquark:plus": 12,
+   "matter:minus": 128,
+   "nocharge:plus": 12,
+   "slab5:plus": 20,
+   "weakpair:plus": 24
+  },
+  "value_on_generators_(kind:value-class)": {
+   "one wire": {
+    "half:half": 128,
+    "whole:integer": 112
+   },
+   "two wires added": {
+    "half:integer": 128,
+    "whole:integer": 112
+   },
+   "the four of the first four added": {
+    "half:integer": 128,
+    "whole:integer": 112
+   },
+   "all eight added": {
+    "half:integer": 128,
+    "whole:integer": 112
+   }
+  },
+  "five_sign_product_constant_on_every_copy_for_fifth_wire": {
+   "4": true,
+   "5": false,
+   "6": false,
+   "7": false
+  },
+  "five_sign_product_by_copy_(first good fifth wire)": {
+   "(-1, 0, 0)": [
+    0
+   ],
+   "(1, 0, 0)": [
+    1
+   ],
+   "(-1, -1, 0)": [
+    0
+   ],
+   "(1, 1, 0)": [
+    1
+   ],
+   "(-3, -2, -1)": [
+    1
+   ],
+   "(-1, -1, -1)": [
+    0
+   ],
+   "(1, 1, 1)": [
+    1
+   ],
+   "(3, 2, 1)": [
+    0
+   ]
+  },
+  "N_keeps_five_sign_product_on_copy_roots": true,
+  "ways_to_write_N_as_four_orthogonal_root_mirrors_(sets of roots up to sign choice of the roots, as listed)": 48,
+  "distinct_parity_patterns_of_(sum of pairings with the four roots)_over_those_ways": 1,
+  "that_parity_is_odd_on_how_many_of_the_240": 0,
+  "that_parity_by_kind": {
+   "half:0": 128,
+   "whole:0": 112
+  },
+  "exchange_of_same_name_different_colour_in_one_copy:_effect_on_the_16_members_(pattern:number of such pairs)": {
+   "(('fixed', 8), ('moved to another member of the same copy', 8))": 48
+  },
+  "exchange_of_same_member_in_two_copies:_effect_on_the_first_copy_and_on_the_second_(pattern:number)": {
+   "((('moved into copy (1, 1, 0)', 16),), (('moved into copy (1, 0, 0)', 16),))": 16,
+   "((('moved into copy (1, 1, 1)', 16),), (('moved into copy (1, 0, 0)', 16),))": 16,
+   "((('moved into copy (-3, -2, -1)', 16),), (('moved into copy (1, 0, 0)', 16),))": 16,
+   "((('moved into copy (1, 1, 1)', 16),), (('moved into copy (1, 1, 0)', 16),))": 16,
+   "((('moved into copy (-3, -2, -1)', 16),), (('moved into copy (1, 1, 0)', 16),))": 16,
+   "((('moved into copy (-3, -2, -1)', 16),), (('moved into copy (1, 1, 1)', 16),))": 16
+  }
+ },
+ "4": {
+  "pairing_distribution_of_pairs_inside_each_copy_of_8": {
+   "(-3, -2, -1)": {
+    "0": 40,
+    "1": 80
+   },
+   "(-1, -1, -1)": {
+    "0": 40,
+    "1": 80
+   },
+   "(-1, -1, 0)": {
+    "0": 40,
+    "1": 80
+   },
+   "(-1, 0, 0)": {
+    "0": 40,
+    "1": 80
+   },
+   "(1, 0, 0)": {
+    "0": 40,
+    "1": 80
+   },
+   "(1, 1, 0)": {
+    "0": 40,
+    "1": 80
+   },
+   "(1, 1, 1)": {
+    "0": 40,
+    "1": 80
+   },
+   "(3, 2, 1)": {
+    "0": 40,
+    "1": 80
+   }
+  },
+  "pairs_in_a_copy": 120,
+  "mass_partner_in_same_copy": true,
+  "mass_partner_pairing": [
+   0
+  ],
+  "mass_partner_is_an_involution": true,
+  "weak_carrier_roots": 2,
+  "colour_carrier_roots": 6,
+  "pairs_by_pairing_and_square_of_sum_one_copy": {
+   "pairing 0, sum square 4": 40,
+   "pairing 1, sum square 6": 80
+  },
+  "pairing_one_pairs_by_what_carries_one_to_the_other": {
+   "slab5": 40,
+   "leptoquark": 24,
+   "colour carrier": 12,
+   "weak carrier": 4
+  },
+  "name_pairs_at_pairing_0(count)": {
+   "d-d^c": 3,
+   "d-nu": 3,
+   "d-u": 6,
+   "d-u^c": 3,
+   "d^c-nu^c": 3,
+   "d^c-u": 3,
+   "d^c-u^c": 6,
+   "e-e^c": 1,
+   "e-nu^c": 1,
+   "e-u": 3,
+   "e^c-nu": 1,
+   "e^c-u^c": 3,
+   "nu-nu^c": 1,
+   "u-u^c": 3
+  },
+  "name_pairs_at_pairing_1(count)": {
+   "d-d": 3,
+   "d-d^c": 6,
+   "d-e": 3,
+   "d-e^c": 3,
+   "d-nu^c": 3,
+   "d-u": 3,
+   "d-u^c": 6,
+   "d^c-d^c": 3,
+   "d^c-e": 3,
+   "d^c-e^c": 3,
+   "d^c-nu": 3,
+   "d^c-u": 6,
+   "d^c-u^c": 3,
+   "e-nu": 1,
+   "e-u^c": 3,
+   "e^c-nu^c": 1,
+   "e^c-u": 3,
+   "nu-u": 3,
+   "nu-u^c": 3,
+   "nu^c-u": 3,
+   "nu^c-u^c": 3,
+   "u-u": 3,
+   "u-u^c": 6,
+   "u^c-u^c": 3
+  },
+  "name_pairs_at_pairing_0_distinct_name_pairs": 14,
+  "name_pairs_at_pairing_1_distinct_name_pairs": 24,
+  "same_name_different_colour_within_a_copy(name,pairing):count": {
+   "d,1": 3,
+   "d^c,1": 3,
+   "u,1": 3,
+   "u^c,1": 3
+  },
+  "each_member_has_this_many_others_at_right_angles(count of members)": {
+   "5": 16
+  },
+  "members_with_a_weak_partner_in_the_copy": 8,
+  "weak_partner_pairing": [
+   1
+  ],
+  "weak_partners_per_member": {
+   "0": 8,
+   "1": 8
+  },
+  "same_member_in_two_of_the_four_copies_pairing_counts(of 16 members)": {
+   "(1, 0, 0)-(1, 1, 0)": {
+    "1": 16
+   },
+   "(1, 0, 0)-(1, 1, 1)": {
+    "1": 16
+   },
+   "(1, 0, 0)-(-3, -2, -1)": {
+    "1": 16
+   },
+   "(1, 1, 0)-(1, 1, 1)": {
+    "1": 16
+   },
+   "(1, 1, 0)-(-3, -2, -1)": {
+    "1": 16
+   },
+   "(1, 1, 1)-(-3, -2, -1)": {
+    "1": 16
+   }
+  },
+  "all_member_pairs_across_two_copies_(256 each)": {
+   "(1, 0, 0)-(1, 1, 0)": {
+    "-1": 80,
+    "0": 160,
+    "1": 16
+   },
+   "(1, 0, 0)-(1, 1, 1)": {
+    "-1": 80,
+    "0": 160,
+    "1": 16
+   },
+   "(1, 0, 0)-(-3, -2, -1)": {
+    "-1": 80,
+    "0": 160,
+    "1": 16
+   },
+   "(1, 1, 0)-(1, 1, 1)": {
+    "-1": 80,
+    "0": 160,
+    "1": 16
+   },
+   "(1, 1, 0)-(-3, -2, -1)": {
+    "-1": 80,
+    "0": 160,
+    "1": 16
+   },
+   "(1, 1, 1)-(-3, -2, -1)": {
+    "-1": 80,
+    "0": 160,
+    "1": 16
+   }
+  },
+  "same_member_two_copies_difference_is": {
+   "root": 96
+  },
+  "same_member_two_copies_sum_is": {
+   "square 6": 96
+  },
+  "same_name_any_colour_across_two_copies_pairing_counts": {
+   "0": 144,
+   "1": 96
+  },
+  "same_name_same_colour_across_two_copies_pairing_counts": {
+   "1": 96
+  },
+  "same_name_any_colour_inside_a_copy_pairing_counts_(4 copies)": {
+   "1": 48
+  }
+ },
+ "5": {
+  "the same root twice (all 240)": [
+   {
+    "pairing": 2,
+    "pairs": 240,
+    "square_of_sum": 8,
+    "least_level_times_frame_in_web": "3",
+    "sum_is_a_root": false,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": false
+   }
+  ],
+  "a member and its opposite (all 240)": [
+   {
+    "pairing": -2,
+    "pairs": 240,
+    "square_of_sum": 0,
+    "least_level_times_frame_in_web": "-1",
+    "sum_is_a_root": false,
+    "sum_is_nought": true,
+    "allowed_at_right_angles": false
+   }
+  ],
+  "same name, different colour, one copy (copy (1, 0, 0))": [
+   {
+    "pairing": 1,
+    "pairs": 12,
+    "square_of_sum": 6,
+    "least_level_times_frame_in_web": "2",
+    "sum_is_a_root": false,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": false
+   }
+  ],
+  "same name, different colour, any of the four copies": [
+   {
+    "pairing": 1,
+    "pairs": 48,
+    "square_of_sum": 6,
+    "least_level_times_frame_in_web": "2",
+    "sum_is_a_root": false,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": false
+   }
+  ],
+  "same name and colour, different copies (6 pairs of copies x 16)": [
+   {
+    "pairing": 1,
+    "pairs": 96,
+    "square_of_sum": 6,
+    "least_level_times_frame_in_web": "2",
+    "sum_is_a_root": false,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": false
+   }
+  ],
+  "a member and its mass partner (all four copies, 64)": [
+   {
+    "pairing": 0,
+    "pairs": 64,
+    "square_of_sum": 4,
+    "least_level_times_frame_in_web": "1",
+    "sum_is_a_root": false,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": true
+   }
+  ],
+  "a member and its weak partner (ordered, four copies)": [
+   {
+    "pairing": 1,
+    "pairs": 32,
+    "square_of_sum": 6,
+    "least_level_times_frame_in_web": "2",
+    "sum_is_a_root": false,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": false
+   }
+  ],
+  "two members of a copy joined by a colour carrier": [
+   {
+    "pairing": 1,
+    "pairs": 48,
+    "square_of_sum": 6,
+    "least_level_times_frame_in_web": "2",
+    "sum_is_a_root": false,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": false
+   }
+  ],
+  "two different charged carrier roots (8 roots, 28 pairs)": [
+   {
+    "pairing": -2,
+    "pairs": 4,
+    "square_of_sum": 0,
+    "least_level_times_frame_in_web": "-1",
+    "sum_is_a_root": false,
+    "sum_is_nought": true,
+    "allowed_at_right_angles": false
+   },
+   {
+    "pairing": -1,
+    "pairs": 6,
+    "square_of_sum": 2,
+    "least_level_times_frame_in_web": "0",
+    "sum_is_a_root": true,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": false
+   },
+   {
+    "pairing": 0,
+    "pairs": 12,
+    "square_of_sum": 4,
+    "least_level_times_frame_in_web": "1",
+    "sum_is_a_root": false,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": true
+   },
+   {
+    "pairing": 1,
+    "pairs": 6,
+    "square_of_sum": 6,
+    "least_level_times_frame_in_web": "2",
+    "sum_is_a_root": false,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": false
+   }
+  ],
+  "a charged carrier root twice (8)": [
+   {
+    "pairing": 2,
+    "pairs": 8,
+    "square_of_sum": 8,
+    "least_level_times_frame_in_web": "3",
+    "sum_is_a_root": false,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": false
+   }
+  ],
+  "a member and a carrier root (128 x 8)": [
+   {
+    "pairing": -1,
+    "pairs": 256,
+    "square_of_sum": 2,
+    "least_level_times_frame_in_web": "0",
+    "sum_is_a_root": true,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": false
+   },
+   {
+    "pairing": 0,
+    "pairs": 512,
+    "square_of_sum": 4,
+    "least_level_times_frame_in_web": "1",
+    "sum_is_a_root": false,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": true
+   },
+   {
+    "pairing": 1,
+    "pairs": 256,
+    "square_of_sum": 6,
+    "least_level_times_frame_in_web": "2",
+    "sum_is_a_root": false,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": false
+   }
+  ],
+  "two members of one copy, all pairs (4 copies)": [
+   {
+    "pairing": 0,
+    "pairs": 160,
+    "square_of_sum": 4,
+    "least_level_times_frame_in_web": "1",
+    "sum_is_a_root": false,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": true
+   },
+   {
+    "pairing": 1,
+    "pairs": 320,
+    "square_of_sum": 6,
+    "least_level_times_frame_in_web": "2",
+    "sum_is_a_root": false,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": false
+   }
+  ],
+  "two members of different tower copies, all pairs (6 x 256)": [
+   {
+    "pairing": -1,
+    "pairs": 480,
+    "square_of_sum": 2,
+    "least_level_times_frame_in_web": "0",
+    "sum_is_a_root": true,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": false
+   },
+   {
+    "pairing": 0,
+    "pairs": 960,
+    "square_of_sum": 4,
+    "least_level_times_frame_in_web": "1",
+    "sum_is_a_root": false,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": true
+   },
+   {
+    "pairing": 1,
+    "pairs": 96,
+    "square_of_sum": 6,
+    "least_level_times_frame_in_web": "2",
+    "sum_is_a_root": false,
+    "sum_is_nought": false,
+    "allowed_at_right_angles": false
+   }
+  ],
+  "a wire direction twice (the neutral carriers)": [
+   {
+    "pairing": "not defined (a wire direction has no root part)",
+    "E8_part_of_sum": 0,
+    "square_of_sum": 0,
+    "least_level_times_frame_in_web": "none needed: lies on the straight / the nought E8 part, level 0, any frame",
+    "multiplicity_at_that_place": "8"
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "move alone": 6,
+ "move and mass": 10,
+ "move, mass, dwell": 15,
+ "move, mass, dwell and the phase": 16,
+ "the phase alone": 1,
+ "all seven": 28,
+ "all seven and the phase": 28
+}

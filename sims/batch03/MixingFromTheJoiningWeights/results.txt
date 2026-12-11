@@ -1,0 +1,212 @@
+========================================================================
+PART (a): EXACT E8 COPY & JOINING-ROOT MATRICES
+========================================================================
+
+1. The 12 neutral colourless (10,6) Higgs-like roots:
+  root=(-1, -2, -2, -3, -2, -2, -2, -1)  x_D5=('0', '0', '0', '0', '1')  (T3,Y)=(-1/2,1/2)  trip=(-2, -2, -1)  pairs=['d(1,4)']
+  root=(-1, -2, -2, -3, -2, -2, -1, -1)  x_D5=('0', '0', '0', '0', '1')  (T3,Y)=(-1/2,1/2)  trip=(-2, -1, -1)  pairs=['d(2,4)']
+  root=(-1, -2, -2, -3, -2, -2, -1, 0)  x_D5=('0', '0', '0', '0', '1')  (T3,Y)=(-1/2,1/2)  trip=(-2, -1, 0)  pairs=['d(3,4)']
+  root=(-1, -1, -2, -3, -3, -2, -2, -1)  x_D5=('0', '0', '0', '0', '-1')  (T3,Y)=(1/2,-1/2)  trip=(-2, -2, -1)  pairs=['u(1,4)']
+  root=(-1, -1, -2, -3, -3, -2, -1, -1)  x_D5=('0', '0', '0', '0', '-1')  (T3,Y)=(1/2,-1/2)  trip=(-2, -1, -1)  pairs=['u(2,4)']
+  root=(-1, -1, -2, -3, -3, -2, -1, 0)  x_D5=('0', '0', '0', '0', '-1')  (T3,Y)=(1/2,-1/2)  trip=(-2, -1, 0)  pairs=['u(3,4)']
+  root=(1, 1, 2, 3, 3, 2, 1, 0)  x_D5=('0', '0', '0', '0', '1')  (T3,Y)=(-1/2,1/2)  trip=(2, 1, 0)  pairs=['d(1,2)']
+  root=(1, 1, 2, 3, 3, 2, 1, 1)  x_D5=('0', '0', '0', '0', '1')  (T3,Y)=(-1/2,1/2)  trip=(2, 1, 1)  pairs=['d(1,3)']
+  root=(1, 1, 2, 3, 3, 2, 2, 1)  x_D5=('0', '0', '0', '0', '1')  (T3,Y)=(-1/2,1/2)  trip=(2, 2, 1)  pairs=['d(2,3)']
+  root=(1, 2, 2, 3, 2, 2, 1, 0)  x_D5=('0', '0', '0', '0', '-1')  (T3,Y)=(1/2,-1/2)  trip=(2, 1, 0)  pairs=['u(1,2)']
+  root=(1, 2, 2, 3, 2, 2, 1, 1)  x_D5=('0', '0', '0', '0', '-1')  (T3,Y)=(1/2,-1/2)  trip=(2, 1, 1)  pairs=['u(1,3)']
+  root=(1, 2, 2, 3, 2, 2, 2, 1)  x_D5=('0', '0', '0', '0', '-1')  (T3,Y)=(1/2,-1/2)  trip=(2, 2, 1)  pairs=['u(2,3)']
+
+2. Joining weight x_D5(v) + x_D5(massPair v) and root links across copies:
+  Sector u (u_L <-> u^c): joining weight x_D5 = ('0', '0', '0', '0', '-1')
+    4x4 <e1(a), e2(b)>   = [[0, -1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, -1], [-1, -1, -1, 0]]
+    4x4 <e1(a), -e2(b)>  = [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]]
+    4x4 incidence B      = [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]]
+  Sector d (d_L <-> d^c): joining weight x_D5 = ('0', '0', '0', '0', '1')
+    4x4 <e1(a), e2(b)>   = [[0, -1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, -1], [-1, -1, -1, 0]]
+    4x4 <e1(a), -e2(b)>  = [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]]
+    4x4 incidence B      = [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]]
+  Sector nu (nu_L <-> nu^c): joining weight x_D5 = ('0', '0', '0', '0', '-1')
+    4x4 <e1(a), e2(b)>   = [[0, -1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, -1], [-1, -1, -1, 0]]
+    4x4 <e1(a), -e2(b)>  = [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]]
+    4x4 incidence B      = [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]]
+  Sector e (e_L <-> e^c): joining weight x_D5 = ('0', '0', '0', '0', '1')
+    4x4 <e1(a), e2(b)>   = [[0, -1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, -1], [-1, -1, -1, 0]]
+    4x4 <e1(a), -e2(b)>  = [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]]
+    4x4 incidence B      = [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]]
+
+  EXACT CHECK: For all 4 sectors (u, d, nu, e) and all 3 quark colours:
+    G_plus = -(J_4 - I_4), G_minus = +(J_4 - I_4), B = J_4 - I_4.
+    Joining roots h_u(a,b) == h_nu(a,b) and h_d(a,b) == h_e(a,b) (CRY-661 verified).
+
+3. Gram matrices of joining roots (copy pairs: [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]):
+  6x6 Gram <h_u, h_u> == <h_d, h_d>:
+    [[2, 1, 1, 1, 1, 0], [1, 2, 1, 1, 0, 1], [1, 1, 2, 0, 1, 1], [1, 1, 0, 2, 1, 1], [1, 0, 1, 1, 2, 1], [0, 1, 1, 1, 1, 2]]
+  6x6 Cross <h_u, h_d>:
+    [[0, -1, -1, -1, -1, -2], [-1, 0, -1, -1, -2, -1], [-1, -1, 0, -2, -1, -1], [-1, -1, -2, 0, -1, -1], [-1, -2, -1, -1, 0, -1], [-2, -1, -1, -1, -1, 0]]
+  3x3 (copies 1..3) <h_u, h_u> == <h_d, h_d>:
+    [[2, 1, 1], [1, 2, 1], [1, 1, 2]]
+  3x3 Cross <h_u, h_d>:
+    [[0, -1, -1], [-1, 0, -1], [-1, -1, 0]]
+  4x4 Contracted C_u == C_d:
+    [[6, 2, 2, 2], [2, 6, 2, 2], [2, 2, 6, 2], [2, 2, 2, 6]]
+  3x3 Contracted C_u == C_d:
+    [[4, 1, 1], [1, 4, 1], [1, 1, 4]]
+  4x4 A3 copy-weight Gram <t_a, t_b>:
+    [[3/4, -1/4, -1/4, -1/4], [-1/4, 3/4, -1/4, -1/4], [-1/4, -1/4, 3/4, -1/4], [-1/4, -1/4, -1/4, 3/4]]
+
+4. The 12 SU(4) room carrier roots (A3, zero D5 weight):
+  Verified: all 12 A3 roots preserve D5 weight identically (member & colour blind).
+
+5. Frenkel-Kac cocycle signed 4x4 & 3x3 copy matrices:
+  Convention 'bourbaki_1..8':
+    S_u(4x4) = [[0, 1, 1, 1], [-1, 0, 1, -1], [-1, -1, 0, 1], [1, -1, 1, 0]]
+    S_d(4x4) = [[0, -1, -1, 1], [1, 0, -1, -1], [1, 1, 0, 1], [1, -1, 1, 0]]
+    S_nu == S_u, S_e == S_d
+    Relation S_u vs S_d: 4x4=transpose, 3x3=negative, colour-independent=(False, False)
+    S_u^T * S_d (4x4) = [[-1, -2, 2, 0], [-2, -1, -2, 0], [2, -2, -1, 0], [0, 0, 0, 3]]
+  Convention 'reversed_8..1':
+    S_u(4x4) = [[0, -1, -1, -1], [1, 0, -1, 1], [1, 1, 0, -1], [-1, 1, -1, 0]]
+    S_d(4x4) = [[0, 1, 1, -1], [-1, 0, 1, 1], [-1, -1, 0, -1], [-1, 1, -1, 0]]
+    S_nu == S_u, S_e == S_d
+    Relation S_u vs S_d: 4x4=transpose, 3x3=negative, colour-independent=(False, False)
+    S_u^T * S_d (4x4) = [[-1, -2, 2, 0], [-2, -1, -2, 0], [2, -2, -1, 0], [0, 0, 0, 3]]
+  Convention 'perm_30617254':
+    S_u(4x4) = [[0, -1, -1, 1], [1, 0, 1, 1], [1, -1, 0, -1], [-1, -1, 1, 0]]
+    S_d(4x4) = [[0, -1, -1, -1], [1, 0, 1, -1], [1, -1, 0, 1], [1, 1, -1, 0]]
+    S_nu == S_u, S_e == S_d
+    Relation S_u vs S_d: 4x4=different, 3x3=equal, colour-independent=(False, False)
+    S_u^T * S_d (4x4) = [[1, -2, 2, 0], [-2, 1, 2, 0], [2, 2, 1, 0], [0, 0, 0, -3]]
+
+6. Over all 2^5 = 32 relative sign patterns of the 6 up-type joining roots:
+  Distinct 4x4 (M M^T) spectra: {'((3, 4),)': 8, '((3 - 2*sqrt(2), 2), (2*sqrt(2) + 3, 2))': 24}
+  Distinct 3x3 (M3 M3^T) spectra: {'((0, 1), (3, 2))': 32}
+
+7. Colour-triplet (10,6) roots (36 roots) connecting copies & colours:
+  Exact Cartesian factorization: |D5 weights|=6 x |A3 weights|=6 = 36 roots (D5 orthogonal to A3).
+  Member pairs linked by colour-triplet (10,6) roots (36 roots):
+    d^c <-> nu^c: copy incidence (summed over colours) = [[0, 3, 3, 3], [3, 0, 3, 3], [3, 3, 0, 3], [3, 3, 3, 0]]
+    d^c <-> u^c: copy incidence (summed over colours) = [[0, 6, 6, 6], [6, 0, 6, 6], [6, 6, 0, 6], [6, 6, 6, 0]]
+    d_L <-> nu_L: copy incidence (summed over colours) = [[0, 3, 3, 3], [3, 0, 3, 3], [3, 3, 0, 3], [3, 3, 3, 0]]
+    d_L <-> u_L: copy incidence (summed over colours) = [[0, 6, 6, 6], [6, 0, 6, 6], [6, 6, 0, 6], [6, 6, 6, 0]]
+    e^c <-> u^c: copy incidence (summed over colours) = [[0, 3, 3, 3], [3, 0, 3, 3], [3, 3, 0, 3], [3, 3, 3, 0]]
+    e_L <-> u_L: copy incidence (summed over colours) = [[0, 3, 3, 3], [3, 0, 3, 3], [3, 3, 0, 3], [3, 3, 3, 0]]
+    nu^c <-> d^c: copy incidence (summed over colours) = [[0, 3, 3, 3], [3, 0, 3, 3], [3, 3, 0, 3], [3, 3, 3, 0]]
+    nu_L <-> d_L: copy incidence (summed over colours) = [[0, 3, 3, 3], [3, 0, 3, 3], [3, 3, 0, 3], [3, 3, 3, 0]]
+    u^c <-> d^c: copy incidence (summed over colours) = [[0, 6, 6, 6], [6, 0, 6, 6], [6, 6, 0, 6], [6, 6, 6, 0]]
+    u^c <-> e^c: copy incidence (summed over colours) = [[0, 3, 3, 3], [3, 0, 3, 3], [3, 3, 0, 3], [3, 3, 3, 0]]
+    u_L <-> d_L: copy incidence (summed over colours) = [[0, 6, 6, 6], [6, 0, 6, 6], [6, 6, 0, 6], [6, 6, 6, 0]]
+    u_L <-> e_L: copy incidence (summed over colours) = [[0, 3, 3, 3], [3, 0, 3, 3], [3, 3, 0, 3], [3, 3, 3, 0]]
+
+========================================================================
+PART (b): EXACT EIGENBASES AND MIXING UNITARIES V_CKM, U_PMNS
+========================================================================
+
+1. Raw unsigned E8 matrices (M_u = M_d = J - I):
+  3x3 (J3 - I3): eigenvalues (2, -1, -1); 4x4 (J4 - I4): eigenvalues (3, -1, -1, -1).
+  Since M_u == M_d == M_e == M_nu identically, in a common eigenbasis V_CKM = I_3, U_PMNS = I_3 (4x4: I_4).
+  (Unperturbed -1 eigenspace has O(2) / O(3) degeneracy; no preferred mixing angle.)
+
+2. Raw Frenkel-Kac signed 4x4 and 3x3 copy matrices (Bourbaki 1..8, gauge +1):
+  4x4: S_u * S_u^T = 3 I_4 (degenerate); S_d * S_d^T = 3 I_4 (degenerate).
+  4x4 relative orthogonal matrix (S_u^T * S_d)/3 = [[0, -1, 1, 0], [-1, 0, -1, 0], [1, -1, 0, 0], [0, 0, 0, 1]]
+  3x3 (copies 1..3): eigenvalues of S_u3*S_u3^T = [0.0, 3.0, 3.0]
+  3x3 (copies 1..3): eigenvalues of S_d3*S_d3^T = [0.0, 3.0, 3.0]
+  3x3 relation: S_u3 == S_d3? negative  |  |U_u3^T U_d3|^2 = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+
+3. Koide circulant M(delta) on copies 1..3:
+  Case: Both sectors delta = 2/9, A = sqrt(2)
+    [M1, M2] Frobenius norm = 0.0
+    |ev1| sorted = ['0.040349908', '0.58021192', '2.3794382']
+    |ev2| sorted = ['0.040349908', '0.58021192', '2.3794382']
+    |V|^2 = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+  Case: Quarks dossier fit (u: 0.0745, sqrt(3.09); d: 0.110, sqrt(2.39))
+    [M1, M2] Frobenius norm = 0.0
+    |ev1| sorted = ['0.010209213', '0.23682717', '2.7529636']
+    |ev2| sorted = ['0.084714695', '0.37866647', '2.5366188']
+    |V|^2 = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+  Case: Leptons dossier fit (e: 2/9, sqrt(2); nu: 0.4783, sqrt(2))
+    [M1, M2] Frobenius norm = 0.0
+    |ev1| sorted = ['0.040349908', '0.58021192', '2.3794382']
+    |ev2| sorted = ['0.19146839', '0.93595976', '2.2555086']
+    |V|^2 = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+  Case: Leptons cross-regime (e: P-circulant 2/9; nu: copy-diagonal)
+    [M1, M2] Frobenius norm = 0.0
+    |ev1| sorted = ['0.040349908', '0.58021192', '2.3794382']
+    |ev2| sorted = ['1.0', '2.0', '3.0']
+    |V|^2 = [[0.333333, 0.333333, 0.333333], [0.333333, 0.333333, 0.333333], [0.333333, 0.333333, 0.333333]]
+
+  Check: max off-diagonal of F^H M(2/9) F = 5.75083e-31
+  Exact eigenvalues in Fourier columns k=0,1,2: 1 + sqrt(2) cos(2/9 - 2*pi*k/3):
+    k=0: sigma = 2.37943817163326, m = sigma^2 = 5.66172601262541
+    k=1: sigma = 0.580211920147537, m = sigma^2 = 0.336645872281292
+    k=2: sigma = 0.0403499082192074, m = sigma^2 = 0.00162811509329846
+
+========================================================================
+PART (c): SMALLEST E8 PERTURBATION FOR NON-TRIVIAL MIXING
+========================================================================
+
+Baseline M(2/9) sorted eigenvalues (gen 1, 2, 3): ['0.04034990822', '0.5802119201', '2.379438172']
+  Linear gaps |sigma_j - sigma_i|: gap_12=0.53986201, gap_23=1.7992263, gap_13=2.3390883
+  Mass gaps (sigma^2): m2-m1=0.33501776, m3-m2=5.3250801, m3-m1=5.6600979
+
+--- (i) Node-4 vs Node-6 asymmetry across copies 1..4 ---
+  node-4 (hub, v[3]) range by copy: {0: [0, 1, 2, 3], 1: [0, 1, 2, 3], 2: [0, 1, 2, 3], 3: [-6, -5, -4, -3]}
+  node-6 (v[5]) values by copy:     {0: [1], 1: [1], 2: [1], 3: [-3]}
+  Exact result: Copies 1, 2, 3 have IDENTICAL node-4 and node-6 values; asymmetry is ONLY between {1,2,3} and {4}.
+
+--- (ii) Fourth copy perturbations ---
+  [C1] P-invariant copy-4 coupling: [v v^T, M0] = 0.0, light 3x3 |V|^2 = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 0.983622]]
+  [C2a] |U0^H |3><3| U0| = [[0.333333, 0.333333, 0.333333], [0.333333, 0.333333, 0.333333], [0.333333, 0.333333, 0.333333]] (all entries have |.| = 1/3!)
+    eps=0.432227 (||dM||/||M||=0.1765): |V_us|=0.22500, |V_cb|=0.08388, |V_ub|=0.06580, J=-3.319e-32, sin2_12=0.0508, sin2_23=0.0071, sin2_13=0.0043
+    eps=-0.370011 (||dM||/||M||=0.1511): |V_us|=0.22500, |V_cb|=0.06447, |V_ub|=0.04886, J=3.421e-32, sin2_12=0.0507, sin2_23=0.0042, sin2_13=0.0024
+    eps=0.05 (||dM||/||M||=0.0204): |V_us|=0.03054, |V_cb|=0.00933, |V_ub|=0.00719, J=-5.418e-33, sin2_12=0.0009, sin2_23=0.0001, sin2_13=0.0001
+    eps=1.0 (||dM||/||M||=0.4082): |V_us|=0.37132, |V_cb|=0.19534, |V_ub|=0.15759, J=-8.908e-32, sin2_12=0.1414, sin2_23=0.0391, sin2_13=0.0248
+  [C2b] Quadratic M0^2 + eps*|3><3| for |V_us|=0.225: eps=0.249109 (||dM||/||M0^2||=0.0439), |V_cb|=0.01581, |V_ub|=0.01489, J=-2.154e-32
+  [C2c] Opposite +-eps*|3><3| for |V_us|=0.225: eps=0.185777 (||dM||/||M||=0.0758), |V_cb|=0.07398, |V_ub|=0.04500, J=2.803e-32
+  [C2d] Dossier quark circulants +-eps*|3><3| for |V_us|=0.225: eps=0.0886844, |V_cb|=0.02806, |V_ub|=0.01941, J=-3.277e-32
+  [C2e] Explicit 4x4 seesaw (M4=10, c=1.9236, c^2/M4=0.37001): |V_us|=0.23411, |V_cb|=0.08085, |V_ub|=0.06103, leakage=0.0417
+  [C2f] Asymmetric E1(+0.20) vs E3(-0.35): |V_us|=0.18296, |V_cb|=0.04859, |V_ub|=0.04645, J=3.8696e-04 (CP violation nonzero!)
+  [C3] 4x4 Dirac M4_base + 0.1*S_m4 (M44=10): |V_CKM(3x3)| = [[0.99557, 0.00574, 0.09386], [0.00574, 0.99689, 0.07866], [0.09386, 0.07866, 0.99247]], max|U_u[:3,:3] vs U0| offdiag = 0.04751
+  [C3] 4x4 Dirac M4_base + 0.3*S_m4 (M44=10): |V_CKM(3x3)| = [[0.9639, 0.10399, 0.24511], [0.10399, 0.96295, 0.24882], [0.24511, 0.24882, 0.93702]], max|U_u[:3,:3] vs U0| offdiag = 0.13767
+  [C3] 4x4 Dirac M4_base + 0.5*S_m4 (M44=10): |V_CKM(3x3)| = [[0.90039, 0.30621, 0.30909], [0.30621, 0.84769, 0.43319], [0.30909, 0.43319, 0.84665]], max|U_u[:3,:3] vs U0| offdiag = 0.31004
+
+--- (iii) Colour triangle (A2 on nodes 1, 3) & Z_3-breaking perturbations ---
+  [C4] Pure tensor colour flux I_fam (x) M_col: commutes identically with M_fam (x) I_col -> V_CKM = I_3.
+  [C5] Uniform shift of (delta, A) inside M(delta, A): [M_u, M_d] = 0 -> V_CKM = I_3 (or permutation).
+  [C6-unsigned_BT] u_L: 4x4 = [[9, 6, 6, 6], [6, 9, 6, 6], [6, 6, 9, 6], [6, 6, 6, 9]], commutes with P on 3x3? True
+  [C6-unsigned_BT] d_L: 4x4 = [[9, 6, 6, 6], [6, 9, 6, 6], [6, 6, 9, 6], [6, 6, 6, 9]], commutes with P on 3x3? True
+  [C6-unsigned_BT] e_L: 4x4 = [[9, 6, 6, 6], [6, 9, 6, 6], [6, 6, 9, 6], [6, 6, 6, 9]], commutes with P on 3x3? True
+  [C6-unsigned_BT] nu_L: 4x4 = [[9, 6, 6, 6], [6, 9, 6, 6], [6, 6, 9, 6], [6, 6, 6, 9]], commutes with P on 3x3? True
+  [C6-signed_ST] u_L: 4x4 = [[9, 0, 0, 0], [0, 9, 0, 0], [0, 0, 9, 0], [0, 0, 0, 9]], commutes with P on 3x3? True
+  [C6-signed_ST] d_L: 4x4 = [[9, 0, 0, 0], [0, 9, 0, 0], [0, 0, 9, 0], [0, 0, 0, 9]], commutes with P on 3x3? True
+  [C6-signed_ST] e_L: 4x4 = [[9, 0, 0, 0], [0, 9, 0, 0], [0, 0, 9, 0], [0, 0, 0, 9]], commutes with P on 3x3? True
+  [C6-signed_ST] nu_L: 4x4 = [[9, 0, 0, 0], [0, 9, 0, 0], [0, 0, 9, 0], [0, 0, 0, 9]], commutes with P on 3x3? True
+  [C7a (H_12)] for |V_us|=0.225: eps=0.152728 (||dM||/||M||=0.1080), |V_cb|=0.03101, |V_ub|=0.02629, J=-5.911e-32
+  [C7b (H_12 hop)] for |V_us|=0.225: eps=0.320348 (||dM||/||M||=0.1308), |V_cb|=0.05271, |V_ub|=0.02024, J=-1.507e-32
+
+  [C8] PMNS-like large mixing tests on M(2/9):
+    M(2/9) + 0.3*|3><3|: sin2_12=0.0280, sin2_23=0.0033, sin2_13=0.0020
+    M(2/9) + 0.6*|3><3|: sin2_12=0.0813, sin2_23=0.0139, sin2_13=0.0086
+    M(2/9) + 1.0*|3><3|: sin2_12=0.1414, sin2_23=0.0391, sin2_13=0.0248
+    M(2/9) + 2.0*|3><3|: sin2_12=0.2018, sin2_23=0.1314, sin2_13=0.0858
+    M(2/9) + 0.3*s_8:     sin2_12=0.1656, sin2_23=0.0000, sin2_13=0.0000
+    M(2/9) + 0.6*s_8:     sin2_12=0.2949, sin2_23=0.0000, sin2_13=0.0000
+    M(2/9) + 1.0*s_8:     sin2_12=0.3697, sin2_23=0.0000, sin2_13=0.0000
+  [C9] Seesaw M0 diag(1, 1/2, 1/10) M0^T vs U0: sin2_12=0.0013, sin2_23=0.0009, sin2_13=0.0124, m_ratio=(m2/m3)=0.0922
+
+Total explicit candidate operators/mechanisms tested in Part (c): k = 15
+  1. C1: P-invariant copy-4 coupling v = (1,1,1)^T/sqrt(3)
+  2. C2a: Copy-3 rank-1 perturbation M(2/9) + eps*|3><3| (linear mass root)
+  3. C2b: Copy-3 rank-1 perturbation M(2/9)^2 + eps*|3><3| (quadratic mass matrix)
+  4. C2c: Opposite copy-3 perturbation M(2/9) +- eps*|3><3| on up vs down
+  5. C2d: Copy-3 rank-1 perturbation on dossier quark circulants (delta_u=0.0745, delta_d=0.110)
+  6. C2e: Explicit 4x4 seesaw with copy-3 <-> copy-4 coupling (M4=10)
+  7. C2f: Asymmetric copy-1 (u) vs copy-3 (d) perturbation M(2/9)+eps_u|1><1| vs M(2/9)+eps_d|3><3|
+  8. C3: E8 Frenkel-Kac 4x4 S0_u vs S0_d with copy-4 splitting (H4 = M0(+)M4 + eps*(i S0))
+  9. C4: Pure tensor colour flux I_fam (x) M_col(delta_c)
+  10. C5: Uniform circulant parameter shift (delta_u, A_u) != (delta_d, A_d)
+  11. C6: E8 two-step colour-triplet (10,6) copy matrix B_T B_T^T and signed S_T S_T^T
+  12. C7a: Break one event of the triangle: M(2/9) + eps * H_12
+  13. C7b: Break one edge hop only: M(2/9) + eps * (H_12 - diag(H_12))
+  14. C8: PMNS large-mixing test via copy-3 |3><3| sweep & s_8 reflection R
+  15. C9: Type-I seesaw M_D M_R^-1 M_D^T with M_D=M(2/9) and diagonal M_R = diag(1, 2, 10) or copy-3 only

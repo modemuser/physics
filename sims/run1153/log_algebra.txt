@@ -1,0 +1,14 @@
+a = 1 + t/5 + t^2/7
+   counts (budget, d eta/dt - h tau, d tau/dt - h eta, lap eta): ['1.1e-165', '4.2e-168', '4.2e-168', '0.0e+00']
+   E1 mixed: ['1.7e-167', '6.8e-167', '3.4e-167'] | (eta/tau)^2 G_00 = 0.243630701495, 3 H^2 = 0.243630701495 (diff 9.9e-32) | off-diagonal space parts: ['8.5e-168', '8.5e-168', '2.1e-168']
+      space parts as a pressure: -0.026263786743 -0.026263786743 -0.026263786743; the known form -(3H^2 + 2H'(1+u)/(1-u))/8pi = -0.026263786743
+   counts (budget, d eta/dt - h tau, d tau/dt - h eta, lap eta): ['4.3e-165', '6.8e-167', '6.8e-167', '0.0e+00']
+   E1 mixed: ['1.7e-167', '2.7e-166', '1.4e-166'] | (eta/tau)^2 G_00 = 0.422987392398, 3 H^2 = 0.422987392398 (diff 3.0e-31) | off-diagonal space parts: ['5.3e-169', '4.2e-168', '2.1e-168']
+      space parts as a pressure: -0.021707196293 -0.021707196293 -0.021707196293; the known form -(3H^2 + 2H'(1+u)/(1-u))/8pi = -0.021707196293
+a = (1 + t)^(2/3)
+   counts (budget, d eta/dt - h tau, d tau/dt - h eta, lap eta): ['2.2e-165', '1.7e-167', '1.7e-167', '0.0e+00']
+   E1 mixed: ['6.8e-167', '1.7e-167', '1.4e-166'] | (eta/tau)^2 G_00 = 0.680272108844, 3 H^2 = 0.680272108844 (diff 9.9e-32) | off-diagonal space parts: ['2.1e-168', '4.2e-168', '4.2e-168']
+      space parts as a pressure: 0.004031881758 0.004031881758 0.004031881758; the known form -(3H^2 + 2H'(1+u)/(1-u))/8pi = 0.004031881758
+   counts (budget, d eta/dt - h tau, d tau/dt - h eta, lap eta): ['4.3e-165', '6.8e-167', '6.8e-167', '0.0e+00']
+   E1 mixed: ['3.4e-167', '1.7e-167', '1.7e-167'] | (eta/tau)^2 G_00 = 0.275482093664, 3 H^2 = 0.275482093664 (diff 4.9e-32) | off-diagonal space parts: ['4.2e-168', '2.6e-169', '1.3e-169']
+      space parts as a pressure: 0.000765345181 0.000765345181 0.000765345181; the known form -(3H^2 + 2H'(1+u)/(1-u))/8pi = 0.000765345181

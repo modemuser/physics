@@ -1,0 +1,31 @@
+day vector b = (3, 6, 8, 15, 10, 6, 3, 1)  <b,b> = 30
+(A) ten-type states (kind, gauge weight): 20  each on all five places: True
+   kind, off-diagonal products, norm of sum, sum vs b, <sum,b>: ('Q', (1,), 30, 'other', -5) x 6
+   kind, off-diagonal products, norm of sum, sum vs b, <sum,b>: ('Qbar', (1,), 30, 'other', 5) x 6
+   kind, off-diagonal products, norm of sum, sum vs b, <sum,b>: ('e^c', (1,), 30, '-b', -30) x 1
+   kind, off-diagonal products, norm of sum, sum vs b, <sum,b>: ('ebar', (1,), 30, 'b', 30) x 1
+   kind, off-diagonal products, norm of sum, sum vs b, <sum,b>: ('u^c', (1,), 30, 'other', 20) x 3
+   kind, off-diagonal products, norm of sum, sum vs b, <sum,b>: ('ubar(u)', (1,), 30, 'other', -20) x 3
+(A) the five e^c: day sums [-6, -6, -6, -6, -6] counts [(24, 6), (24, 6), (24, 6), (24, 6), (24, 6)]
+    coordinates: [(-1, -1, -2, -3, -2, -1, 0, 0), (0, -1, -1, -2, -1, 0, 0, 0), (0, 0, 0, -1, 0, 0, 0, 0), (-1, -2, -3, -5, -4, -3, -2, -1), (-1, -2, -2, -4, -3, -2, -1, 0)]
+    all 20 differences are roots: True  and are exactly the 20 movers: True
+    for every ten-type state the 20 differences are the 20 movers: {True: 20}
+(B) the tick on the five e^c: W e^c_k = ['{2}-:e^c', '{3}-:e^c', '{4}-:e^c', '{X}-:e^c', '{1}-:e^c']
+    W^6 orbit of e^c_1: ['{1}-:e^c', '{2}-:e^c', '{3}-:e^c', '{4}-:e^c', '{X}-:e^c']
+(B) orbits of the turn of five W^6: (class, product with neighbour, with next neighbour, norm of sum):
+    ('five', 0, 1, 20) x 50
+    ('five', 1, 0, 20) x 50
+    ('fixed by W^6', 'gauge') x 20
+    ('mover', -1, 0, 0) x 10
+    ('mover', 0, -1, 0) x 10
+    ('ten', 1, 1, 30) x 100
+(C) sets of five roots with all mutual products +1: 483840  norm of sum: {30: 483840}
+    of these summing to +-b: 2  kinds: {('e^c', 'e^c', 'e^c', 'e^c', 'e^c'): 1, ('ebar', 'ebar', 'ebar', 'ebar', 'ebar'): 1}  one per place: True
+    roots with product +1 to all five of such a set (a sixth): 12
+(D) five-type states on the ten pairs: (kind, how many, products: count, norm of sum, <sum,b>):
+    ('L', 10, ((0, 15), (1, 30)), 80, 30) x 2
+    ('Lbar', 10, ((0, 15), (1, 30)), 80, -30) x 2
+    ('d^c', 10, ((0, 15), (1, 30)), 80, -20) x 3
+    ('dbar', 10, ((0, 15), (1, 30)), 80, 20) x 3
+    neutral L on pair {i,j} = e^c-type sum? product pattern with the five e^c:  {'12': [0, 0, -1, -1, -1], '13': [0, -1, 0, -1, -1], '14': [0, -1, -1, 0, -1], '1X': [0, -1, -1, -1, 0], '23': [-1, 0, 0, -1, -1], '24': [-1, 0, -1, 0, -1], '2X': [-1, 0, -1, -1, 0], '34': [-1, -1, 0, 0, -1], '3X': [-1, -1, 0, -1, 0], '4X': [-1, -1, -1, 0, 0]}
+(E) orders in which b is a sum of five roots with mutual products +1 (searched among roots with day sum 6): 256 of 256  roots with day sum 6 in the standard order: 5

@@ -1,0 +1,610 @@
+e^c: place, older kind, copy: [('1', 'e^c', 1), ('2', 'e^c', 2), ('3', 'e^c', 3), ('4', 'e^c', 4), ('X', 'other_triplet_or_10_6', None)]
+tick on places: {'4': 'X', 'X': '1', '1': '2', '2': '3', '3': '4'}
+
+=== ITEM 1. Higgs-type roots (colourless, weak doublet, |Y| = 1/2) ===
+tick frame: count 40  by kind and charge: {('Lbar', '0'): 10, ('L', '-1'): 10, ('Lbar', '1'): 10, ('L', '0'): 10}
+older names: {'Higgs_10_6': 24, '-nu': 4, 'e': 4, '-e': 4, 'nu': 4}
+older Higgs_10_6 among all 240: 24  all of them in H40: True
+per pair of places: number of Higgs-type roots: {'{2,3}': 4, '{1,3}': 4, '{3,X}': 4, '{1,2}': 4, '{4,X}': 4, '{3,4}': 4, '{2,X}': 4, '{1,4}': 4, '{2,4}': 4, '{1,X}': 4}
+pairs holding older Higgs_10_6: ['{1,2}', '{1,3}', '{1,4}', '{2,3}', '{2,4}', '{3,4}']
+classes of counts: {(15, 15): 40}  ring lengths: {10: 40}  day sums: {-3: 20, 3: 20}
+rings of the tick among the 40: 4 lengths [10, 10, 10, 10]
+  ring 0: Lbar{2,3}q0 Lbar{3,4}q1 Lbar{4,X}q0 Lbar{1,X}q1 Lbar{1,2}q0 Lbar{2,3}q1 Lbar{3,4}q0 Lbar{4,X}q1 Lbar{1,X}q0 Lbar{1,2}q1 | older: {'Higgs_10_6': 6, '-nu': 2, '-e': 2}
+  ring 1: Lbar{1,3}q0 Lbar{2,4}q1 Lbar{3,X}q0 Lbar{1,4}q1 Lbar{2,X}q0 Lbar{1,3}q1 Lbar{2,4}q0 Lbar{3,X}q1 Lbar{1,4}q0 Lbar{2,X}q1 | older: {'Higgs_10_6': 6, '-nu': 2, '-e': 2}
+  ring 2: L{4,X}q-1 L{1,X}q0 L{1,2}q-1 L{2,3}q0 L{3,4}q-1 L{4,X}q0 L{1,X}q-1 L{1,2}q0 L{2,3}q-1 L{3,4}q0 | older: {'e': 2, 'nu': 2, 'Higgs_10_6': 6}
+  ring 3: L{1,4}q-1 L{2,X}q0 L{1,3}q-1 L{2,4}q0 L{3,X}q-1 L{1,4}q0 L{2,X}q-1 L{1,3}q0 L{2,4}q-1 L{3,X}q0 | older: {'Higgs_10_6': 6, 'nu': 2, 'e': 2}
+components: steady {'-1/10': 20, '1/10': 20}  ring two a2 {-0.5: 20, 0.5: 20}  ring three {0.0: 40}  fives {('(1+sqrt5)/5', '(sqrt5-1)/5'): 20, ('(sqrt5-1)/5', '(1+sqrt5)/5'): 20}
+neutral Higgs-type roots (charge 0 at t = 0): 20  of them older Higgs_10_6: 12
+kind places charge older | dots | phase ring five k=1, k=2 (twentieths of a turn)
+  L    {1,2}  q=-1 Higgs_10_6  adj=1 | .+-..+..-+.+-..+..-+.+-..+..-+ |  0.00 10.00
+  L    {1,3}  q=-1 Higgs_10_6  adj=0 | .....+-+-+.....+-+-+.....+-+-+ |  2.00  4.00
+  L    {1,4}  q=-1 Higgs_10_6  adj=0 | -+.....+-+-+.....+-+-+.....+-+ | 14.00  8.00
+  L    {1,X}  q=-1 e           adj=1 | .+..-+.+-..+..-+.+-..+..-+.+-. | 16.00  2.00
+  L    {2,3}  q=-1 Higgs_10_6  adj=1 | ..-+.+-..+..-+.+-..+..-+.+-..+ |  4.00 18.00
+  L    {2,4}  q=-1 Higgs_10_6  adj=0 | -+-+.....+-+-+.....+-+-+.....+ |  6.00 12.00
+  L    {2,X}  q=-1 e           adj=0 | .+-+-+.....+-+-+.....+-+-+.... | 18.00 16.00
+  L    {3,4}  q=-1 Higgs_10_6  adj=1 | -..+..-+.+-..+..-+.+-..+..-+.+ |  8.00  6.00
+  L    {3,X}  q=-1 e           adj=0 | ...+-+-+.....+-+-+.....+-+-+.. | 10.00  0.00
+  L    {4,X}  q=-1 e           adj=1 | -+.+-..+..-+.+-..+..-+.+-..+.. | 12.00 14.00
+  L    {1,2}  q= 0 Higgs_10_6  adj=1 | +..-+.+-..+..-+.+-..+..-+.+-.. |  0.00 10.00
+  L    {1,3}  q= 0 Higgs_10_6  adj=0 | +-+-+.....+-+-+.....+-+-+..... |  2.00  4.00
+  L    {1,4}  q= 0 Higgs_10_6  adj=0 | ..+-+-+.....+-+-+.....+-+-+... | 14.00  8.00
+  L    {1,X}  q= 0 nu          adj=1 | +.+-..+..-+.+-..+..-+.+-..+..- | 16.00  2.00
+  L    {2,3}  q= 0 Higgs_10_6  adj=1 | +-..+..-+.+-..+..-+.+-..+..-+. |  4.00 18.00
+  L    {2,4}  q= 0 Higgs_10_6  adj=0 | ....+-+-+.....+-+-+.....+-+-+. |  6.00 12.00
+  L    {2,X}  q= 0 nu          adj=0 | +.....+-+-+.....+-+-+.....+-+- | 18.00 16.00
+  L    {3,4}  q= 0 Higgs_10_6  adj=1 | .-+.+-..+..-+.+-..+..-+.+-..+. |  8.00  6.00
+  L    {3,X}  q= 0 nu          adj=0 | +-+.....+-+-+.....+-+-+.....+- | 10.00  0.00
+  L    {4,X}  q= 0 nu          adj=1 | ..+..-+.+-..+..-+.+-..+..-+.+- | 12.00 14.00
+  Lbar {1,2}  q= 0 Higgs_10_6  adj=1 | -..+-.-+..-..+-.-+..-..+-.-+.. | 10.00  0.00
+  Lbar {1,3}  q= 0 Higgs_10_6  adj=0 | -+-+-.....-+-+-.....-+-+-..... | 12.00 14.00
+  Lbar {1,4}  q= 0 Higgs_10_6  adj=0 | ..-+-+-.....-+-+-.....-+-+-... |  4.00 18.00
+  Lbar {1,X}  q= 0 -nu         adj=1 | -.-+..-..+-.-+..-..+-.-+..-..+ |  6.00 12.00
+  Lbar {2,3}  q= 0 Higgs_10_6  adj=1 | -+..-..+-.-+..-..+-.-+..-..+-. | 14.00  8.00
+  Lbar {2,4}  q= 0 Higgs_10_6  adj=0 | ....-+-+-.....-+-+-.....-+-+-. | 16.00  2.00
+  Lbar {2,X}  q= 0 -nu         adj=0 | -.....-+-+-.....-+-+-.....-+-+ |  8.00  6.00
+  Lbar {3,4}  q= 0 Higgs_10_6  adj=1 | .+-.-+..-..+-.-+..-..+-.-+..-. | 18.00 16.00
+  Lbar {3,X}  q= 0 -nu         adj=0 | -+-.....-+-+-.....-+-+-.....-+ |  0.00 10.00
+  Lbar {4,X}  q= 0 -nu         adj=1 | ..-..+-.-+..-..+-.-+..-..+-.-+ |  2.00  4.00
+  Lbar {1,2}  q= 1 Higgs_10_6  adj=1 | .-+..-..+-.-+..-..+-.-+..-..+- | 10.00  0.00
+  Lbar {1,3}  q= 1 Higgs_10_6  adj=0 | .....-+-+-.....-+-+-.....-+-+- | 12.00 14.00
+  Lbar {1,4}  q= 1 Higgs_10_6  adj=0 | +-.....-+-+-.....-+-+-.....-+- |  4.00 18.00
+  Lbar {1,X}  q= 1 -e          adj=1 | .-..+-.-+..-..+-.-+..-..+-.-+. |  6.00 12.00
+  Lbar {2,3}  q= 1 Higgs_10_6  adj=1 | ..+-.-+..-..+-.-+..-..+-.-+..- | 14.00  8.00
+  Lbar {2,4}  q= 1 Higgs_10_6  adj=0 | +-+-.....-+-+-.....-+-+-.....- | 16.00  2.00
+  Lbar {2,X}  q= 1 -e          adj=0 | .-+-+-.....-+-+-.....-+-+-.... |  8.00  6.00
+  Lbar {3,4}  q= 1 Higgs_10_6  adj=1 | +..-..+-.-+..-..+-.-+..-..+-.- | 18.00 16.00
+  Lbar {3,X}  q= 1 -e          adj=0 | ...-+-+-.....-+-+-.....-+-+-.. |  0.00 10.00
+  Lbar {4,X}  q= 1 -e          adj=1 | +-.-+..-..+-.-+..-..+-.-+..-.. |  2.00  4.00
+phase pair (k=1, k=2) -> pair of places is a function: True  distinct phase pairs per kind and charge: {('Lbar', '0'): 10, ('L', '-1'): 10, ('Lbar', '1'): 10, ('L', '0'): 10}
+
+=== ITEM 2. joins a + b + h = 0 ===
+
+e: left roots 10, right roots 5, pairs 50, joins with a Higgs-type root 30; sums that are roots of another kind: {}
+  joiner: kind, charge: {('L', '0'): 30}  older: {'Higgs_10_6': 18, 'nu': 12}
+  rule in places (sizes of L, R place sets; relation): {(2, 1, 'L,R disjoint', 'h=complement of union'): 30}
+  number of joins by (generation of left j = row, generation of right k = column), 1..4: [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]]
+  joins with a member without a generation (place X or a pair inside 1..4): 18 of 30
+  (left places; right places) -> joiner places, older name of joiner [generation entries only]:
+     (1, 2) [('{1,X}', '{2}', '{3,4}', 'Higgs_10_6', 'L')]
+     (1, 3) [('{1,X}', '{3}', '{2,4}', 'Higgs_10_6', 'L')]
+     (1, 4) [('{1,X}', '{4}', '{2,3}', 'Higgs_10_6', 'L')]
+     (2, 1) [('{2,X}', '{1}', '{3,4}', 'Higgs_10_6', 'L')]
+     (2, 3) [('{2,X}', '{3}', '{1,4}', 'Higgs_10_6', 'L')]
+     (2, 4) [('{2,X}', '{4}', '{1,3}', 'Higgs_10_6', 'L')]
+     (3, 1) [('{3,X}', '{1}', '{2,4}', 'Higgs_10_6', 'L')]
+     (3, 2) [('{3,X}', '{2}', '{1,4}', 'Higgs_10_6', 'L')]
+     (3, 4) [('{3,X}', '{4}', '{1,2}', 'Higgs_10_6', 'L')]
+     (4, 1) [('{4,X}', '{1}', '{2,3}', 'Higgs_10_6', 'L')]
+     (4, 2) [('{4,X}', '{2}', '{1,3}', 'Higgs_10_6', 'L')]
+     (4, 3) [('{4,X}', '{3}', '{1,2}', 'Higgs_10_6', 'L')]
+
+nu: left roots 10, right roots 20, pairs 200, joins with a Higgs-type root 60; sums that are roots of another kind: {}
+  joiner: kind, charge: {('Lbar', '0'): 60}  older: {'Higgs_10_6': 36, '-nu': 24}
+  rule in places (sizes of L, R place sets; relation): see table
+  number of joins by (generation of left j = row, generation of right k = column), 1..4: [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]]
+  joins with a member without a generation (place X or a pair inside 1..4): 48 of 60
+  (left places; right places) -> joiner places, older name of joiner [generation entries only]:
+     (1, 2) [('{1,X}', '{X>2}', '{1,2}', 'Higgs_10_6', 'Lbar')]
+     (1, 3) [('{1,X}', '{X>3}', '{1,3}', 'Higgs_10_6', 'Lbar')]
+     (1, 4) [('{1,X}', '{X>4}', '{1,4}', 'Higgs_10_6', 'Lbar')]
+     (2, 1) [('{2,X}', '{X>1}', '{1,2}', 'Higgs_10_6', 'Lbar')]
+     (2, 3) [('{2,X}', '{X>3}', '{2,3}', 'Higgs_10_6', 'Lbar')]
+     (2, 4) [('{2,X}', '{X>4}', '{2,4}', 'Higgs_10_6', 'Lbar')]
+     (3, 1) [('{3,X}', '{X>1}', '{1,3}', 'Higgs_10_6', 'Lbar')]
+     (3, 2) [('{3,X}', '{X>2}', '{2,3}', 'Higgs_10_6', 'Lbar')]
+     (3, 4) [('{3,X}', '{X>4}', '{3,4}', 'Higgs_10_6', 'Lbar')]
+     (4, 1) [('{4,X}', '{X>1}', '{1,4}', 'Higgs_10_6', 'Lbar')]
+     (4, 2) [('{4,X}', '{X>2}', '{2,4}', 'Higgs_10_6', 'Lbar')]
+     (4, 3) [('{4,X}', '{X>3}', '{3,4}', 'Higgs_10_6', 'Lbar')]
+
+d: left roots 15, right roots 30, pairs 450, joins with a Higgs-type root 90; sums that are roots of another kind: {}
+  joiner: kind, charge: {('L', '0'): 90}  older: {'Higgs_10_6': 54, 'nu': 36}
+  rule in places (sizes of L, R place sets; relation): {(1, 2, 'L,R disjoint', 'h=complement of union'): 90}
+  number of joins by (generation of left j = row, generation of right k = column), 1..4: [[0, 3, 3, 3], [3, 0, 3, 3], [3, 3, 0, 3], [3, 3, 3, 0]]
+  joins with a member without a generation (place X or a pair inside 1..4): 54 of 90
+  (left places; right places) -> joiner places, older name of joiner [generation entries only]:
+     (1, 2) [('{1}', '{2,X}', '{3,4}', 'Higgs_10_6', 'L')]
+     (1, 3) [('{1}', '{3,X}', '{2,4}', 'Higgs_10_6', 'L')]
+     (1, 4) [('{1}', '{4,X}', '{2,3}', 'Higgs_10_6', 'L')]
+     (2, 1) [('{2}', '{1,X}', '{3,4}', 'Higgs_10_6', 'L')]
+     (2, 3) [('{2}', '{3,X}', '{1,4}', 'Higgs_10_6', 'L')]
+     (2, 4) [('{2}', '{4,X}', '{1,3}', 'Higgs_10_6', 'L')]
+     (3, 1) [('{3}', '{1,X}', '{2,4}', 'Higgs_10_6', 'L')]
+     (3, 2) [('{3}', '{2,X}', '{1,4}', 'Higgs_10_6', 'L')]
+     (3, 4) [('{3}', '{4,X}', '{1,2}', 'Higgs_10_6', 'L')]
+     (4, 1) [('{4}', '{1,X}', '{2,3}', 'Higgs_10_6', 'L')]
+     (4, 2) [('{4}', '{2,X}', '{1,3}', 'Higgs_10_6', 'L')]
+     (4, 3) [('{4}', '{3,X}', '{1,2}', 'Higgs_10_6', 'L')]
+
+u: left roots 15, right roots 15, pairs 225, joins with a Higgs-type root 60; sums that are roots of another kind: {}
+  joiner: kind, charge: {('Lbar', '0'): 60}  older: {'-nu': 24, 'Higgs_10_6': 36}
+  rule in places (sizes of L, R place sets; relation): {(1, 1, 'L,R disjoint', 'h=union'): 60}
+  number of joins by (generation of left j = row, generation of right k = column), 1..4: [[0, 3, 3, 3], [3, 0, 3, 3], [3, 3, 0, 3], [3, 3, 3, 0]]
+  joins with a member without a generation (place X or a pair inside 1..4): 24 of 60
+  (left places; right places) -> joiner places, older name of joiner [generation entries only]:
+     (1, 2) [('{1}', '{2}', '{1,2}', 'Higgs_10_6', 'Lbar')]
+     (1, 3) [('{1}', '{3}', '{1,3}', 'Higgs_10_6', 'Lbar')]
+     (1, 4) [('{1}', '{4}', '{1,4}', 'Higgs_10_6', 'Lbar')]
+     (2, 1) [('{2}', '{1}', '{1,2}', 'Higgs_10_6', 'Lbar')]
+     (2, 3) [('{2}', '{3}', '{2,3}', 'Higgs_10_6', 'Lbar')]
+     (2, 4) [('{2}', '{4}', '{2,4}', 'Higgs_10_6', 'Lbar')]
+     (3, 1) [('{3}', '{1}', '{1,3}', 'Higgs_10_6', 'Lbar')]
+     (3, 2) [('{3}', '{2}', '{2,3}', 'Higgs_10_6', 'Lbar')]
+     (3, 4) [('{3}', '{4}', '{3,4}', 'Higgs_10_6', 'Lbar')]
+     (4, 1) [('{4}', '{1}', '{1,4}', 'Higgs_10_6', 'Lbar')]
+     (4, 2) [('{4}', '{2}', '{2,4}', 'Higgs_10_6', 'Lbar')]
+     (4, 3) [('{4}', '{3}', '{3,4}', 'Higgs_10_6', 'Lbar')]
+
+distinct joining roots over all kinds: 20  with both members of a generation 1..4: 12  older names: {'Higgs_10_6': 12}  all neutral: True
+  e: distinct joiners between generations: 6; kinds {'L': 6}; older {'Higgs_10_6': 6}
+  nu: distinct joiners between generations: 6; kinds {'Lbar': 6}; older {'Higgs_10_6': 6}
+  d: distinct joiners between generations: 6; kinds {'L': 6}; older {'Higgs_10_6': 6}
+  u: distinct joiners between generations: 6; kinds {'Lbar': 6}; older {'Higgs_10_6': 6}
+
+=== ITEM 3. blinking in step: values per join ===
+
+--- e ---
+  meeting counts (M=-1, 0, +1) over all joins: {(18, 12, 0): 30}  dots of h a day: {15}
+  S2 by rings (steady, ring two, ring three, ring five, rest) distinct: [('-9/5', -0.0, -0.0, -7.2, -0.0), ('-9/5', -0.0, -0.0, -1.2, 0.0), ('-9/5', -0.0, -0.0, 4.8, 0.0)]
+  S1    one value per entry: True; values over all generation entries: {'9': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 9, 9, 9], [9, None, 9, 9], [9, 9, None, 9], [9, 9, 9, None]]
+  S1m   one value per entry: True; values over all generation entries: {'9': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 9, 9, 9], [9, None, 9, 9], [9, 9, None, 9], [9, 9, 9, None]]
+  S1p   one value per entry: True; values over all generation entries: {'0': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 0, 0, 0], [0, None, 0, 0], [0, 0, None, 0], [0, 0, 0, None]]
+  S2    one value per entry: True; values over all generation entries: {'-9': 1, '-3': 6, '3': 5}
+        4 x 4 (row = generation of left, column = generation of right): [[None, -3, -3, 3], [-3, None, -3, 3], [3, 3, None, 3], [-9, -3, -3, None]]
+  S2p   one value per entry: True; values over all generation entries: {'-9': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, -9, -9, -9], [-9, None, -9, -9], [-9, -9, None, -9], [-9, -9, -9, None]]
+  S3    one value per entry: True; values over all generation entries: {'0': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 0, 0, 0], [0, None, 0, 0], [0, 0, None, 0], [0, 0, 0, None]]
+  S4    one value per entry: True; values over all generation entries: {'0': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 0, 0, 0], [0, None, 0, 0], [0, 0, None, 0], [0, 0, 0, None]]
+  S5_1  one value per entry: True; values over all generation entries: {'10.0': 1, '12.0': 1, '14.0': 4, '18.0': 1, '16.0': 1, '8.0': 1, '2.0': 1, '0.0': 1, '6.0': 1}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 14.0, 16.0, 18.0], [8.0, None, 2.0, 14.0], [14.0, 6.0, None, 0.0], [10.0, 12.0, 14.0, None]]
+  S5_2  one value per entry: True; values over all generation entries: {'10.0': 1, '4.0': 1, '18.0': 4, '6.0': 1, '12.0': 1, '16.0': 1, '14.0': 1, '0.0': 1, '2.0': 1}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 18.0, 12.0, 6.0], [16.0, None, 14.0, 18.0], [18.0, 2.0, None, 0.0], [10.0, 4.0, 18.0, None]]
+  on all places: (left places, right places) -> S1, S1-, S1+, S2, S2', S5_1, S5_2, meeting sequence
+     {1,2} {3} [[9], [9], [0], [3], [-9], [18.0], [6.0]] -..---..---..---..---..---..--
+     {1,2} {4} [[9], [9], [0], [3], [-9], [0.0], [0.0]] --..---..---..---..---..---..-
+     {1,2} {X} [[9], [9], [0], [3], [-9], [2.0], [14.0]] ---..---..---..---..---..---..
+     {1,3} {2} [[9], [9], [0], [-3], [-9], [12.0], [4.0]] -.--.-.--.-.--.-.--.-.--.-.--.
+     {1,3} {4} [[9], [9], [0], [3], [-9], [6.0], [2.0]] -.-.--.-.--.-.--.-.--.-.--.-.-
+     {1,3} {X} [[9], [9], [0], [-3], [-9], [18.0], [6.0]] --.-.--.-.--.-.--.-.--.-.--.-.
+     {1,4} {2} [[9], [9], [0], [-3], [-9], [18.0], [6.0]] -.-.--.-.--.-.--.-.--.-.--.-.-
+     {1,4} {3} [[9], [9], [0], [-9], [-9], [10.0], [10.0]] --.-.--.-.--.-.--.-.--.-.--.-.
+     {1,4} {X} [[9], [9], [0], [-3], [-9], [4.0], [8.0]] -.--.-.--.-.--.-.--.-.--.-.--.
+     {1,X} {2} [[9], [9], [0], [-3], [-9], [14.0], [18.0]] -..---..---..---..---..---..--
+     {1,X} {3} [[9], [9], [0], [-3], [-9], [16.0], [12.0]] --..---..---..---..---..---..-
+     {1,X} {4} [[9], [9], [0], [3], [-9], [18.0], [6.0]] ---..---..---..---..---..---..
+     {2,3} {1} [[9], [9], [0], [-3], [-9], [6.0], [2.0]] ---..---..---..---..---..---..
+     {2,3} {4} [[9], [9], [0], [3], [-9], [2.0], [14.0]] -..---..---..---..---..---..--
+     {2,3} {X} [[9], [9], [0], [-3], [-9], [4.0], [8.0]] --..---..---..---..---..---..-
+     {2,4} {1} [[9], [9], [0], [-3], [-9], [2.0], [14.0]] --.-.--.-.--.-.--.-.--.-.--.-.
+     {2,4} {3} [[9], [9], [0], [-3], [-9], [16.0], [12.0]] -.--.-.--.-.--.-.--.-.--.-.--.
+     {2,4} {X} [[9], [9], [0], [-9], [-9], [10.0], [10.0]] -.-.--.-.--.-.--.-.--.-.--.-.-
+     {2,X} {1} [[9], [9], [0], [-3], [-9], [8.0], [16.0]] -.--.-.--.-.--.-.--.-.--.-.--.
+     {2,X} {3} [[9], [9], [0], [-3], [-9], [2.0], [14.0]] -.-.--.-.--.-.--.-.--.-.--.-.-
+     {2,X} {4} [[9], [9], [0], [3], [-9], [14.0], [18.0]] --.-.--.-.--.-.--.-.--.-.--.-.
+     {3,4} {1} [[9], [9], [0], [-3], [-9], [8.0], [16.0]] --..---..---..---..---..---..-
+     {3,4} {2} [[9], [9], [0], [-9], [-9], [10.0], [10.0]] ---..---..---..---..---..---..
+     {3,4} {X} [[9], [9], [0], [-3], [-9], [6.0], [2.0]] -..---..---..---..---..---..--
+     {3,X} {1} [[9], [9], [0], [3], [-9], [14.0], [18.0]] -.-.--.-.--.-.--.-.--.-.--.-.-
+     {3,X} {2} [[9], [9], [0], [3], [-9], [6.0], [2.0]] --.-.--.-.--.-.--.-.--.-.--.-.
+     {3,X} {4} [[9], [9], [0], [3], [-9], [0.0], [0.0]] -.--.-.--.-.--.-.--.-.--.-.--.
+     {4,X} {1} [[9], [9], [0], [-9], [-9], [10.0], [10.0]] -..---..---..---..---..---..--
+     {4,X} {2} [[9], [9], [0], [-3], [-9], [12.0], [4.0]] --..---..---..---..---..---..-
+     {4,X} {3} [[9], [9], [0], [-3], [-9], [14.0], [18.0]] ---..---..---..---..---..---..
+
+--- nu ---
+  meeting counts (M=-1, 0, +1) over all joins: {(6, 18, 6): 20, (12, 6, 12): 40}  dots of h a day: {15}
+  S2 by rings (steady, ring two, ring three, ring five, rest) distinct: [('0', -0.0, -0.0, -12.0, 0.0), ('0', -0.0, -0.0, -6.0, 0.0), ('0', -0.0, 0.0, -0.0, -0.0), ('0', -0.0, 0.0, 6.0, 0.0), ('0', -0.0, -0.0, 12.0, 0.0)]
+  S1    one value per entry: True; values over all generation entries: {'6': 4, '12': 8}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 12, 12, 6], [12, None, 6, 12], [12, 6, None, 12], [6, 12, 12, None]]
+  S1m   one value per entry: True; values over all generation entries: {'3': 4, '6': 8}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 6, 6, 3], [6, None, 3, 6], [6, 3, None, 6], [3, 6, 6, None]]
+  S1p   one value per entry: True; values over all generation entries: {'3': 4, '6': 8}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 6, 6, 3], [6, None, 3, 6], [6, 3, None, 6], [3, 6, 6, None]]
+  S2    one value per entry: True; values over all generation entries: {'-6': 2, '0': 5, '-12': 1, '6': 3, '12': 1}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 6, 6, 0], [-6, None, 6, 0], [12, 0, None, 0], [-6, 0, -12, None]]
+  S2p   one value per entry: True; values over all generation entries: {'0': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 0, 0, 0], [0, None, 0, 0], [0, 0, None, 0], [0, 0, 0, None]]
+  S3    one value per entry: True; values over all generation entries: {'0': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 0, 0, 0], [0, None, 0, 0], [0, 0, None, 0], [0, 0, 0, None]]
+  S4    one value per entry: True; values over all generation entries: {'0': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 0, 0, 0], [0, None, 0, 0], [0, 0, None, 0], [0, 0, 0, None]]
+  S5_1  one value per entry: True; values over all generation entries: {'13.0': 2, '7.0': 2, '11.0': 1, '15.0': 2, '17.0': 1, '1.0': 2, '5.0': 1, '3.0': 1}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 17.0, 1.0, 15.0], [13.0, None, 1.0, 5.0], [3.0, 7.0, None, 15.0], [13.0, 7.0, 11.0, None]]
+  S5_2  one value per entry: True; values over all generation entries: {'11.0': 2, '19.0': 2, '7.0': 1, '5.0': 2, '9.0': 1, '17.0': 2, '15.0': 1, '1.0': 1}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 9.0, 17.0, 5.0], [11.0, None, 17.0, 15.0], [1.0, 19.0, None, 5.0], [11.0, 19.0, 7.0, None]]
+  on all places: (left places, right places) -> S1, S1-, S1+, S2, S2', S5_1, S5_2, meeting sequence
+     {1,2} {1>3} [[12], [6], [6], [12], [0], [1.0], [17.0]] 
+     {1,2} {1>4} [[12], [6], [6], [0], [0], [5.0], [5.0]] 
+     {1,2} {1>X} [[6], [3], [3], [0], [0], [19.0], [13.0]] 
+     {1,2} {2>3} [[6], [3], [3], [0], [0], [1.0], [7.0]] 
+     {1,2} {2>4} [[12], [6], [6], [0], [0], [15.0], [15.0]] 
+     {1,2} {2>X} [[12], [6], [6], [12], [0], [19.0], [3.0]] 
+     {1,3} {1>2} [[12], [6], [6], [6], [0], [17.0], [19.0]] 
+     {1,3} {1>4} [[6], [3], [3], [0], [0], [5.0], [5.0]] 
+     {1,3} {1>X} [[12], [6], [6], [6], [0], [9.0], [3.0]] 
+     {1,3} {3>2} [[12], [6], [6], [-6], [0], [7.0], [9.0]] 
+     {1,3} {3>4} [[12], [6], [6], [0], [0], [15.0], [5.0]] 
+     {1,3} {3>X} [[6], [3], [3], [6], [0], [19.0], [3.0]] 
+     {1,4} {1>2} [[12], [6], [6], [-12], [0], [7.0], [9.0]] 
+     {1,4} {1>3} [[6], [3], [3], [-6], [0], [11.0], [7.0]] 
+     {1,4} {1>X} [[12], [6], [6], [0], [0], [19.0], [13.0]] 
+     {1,4} {4>2} [[6], [3], [3], [0], [0], [17.0], [9.0]] 
+     {1,4} {4>3} [[12], [6], [6], [-6], [0], [1.0], [7.0]] 
+     {1,4} {4>X} [[12], [6], [6], [0], [0], [9.0], [3.0]] 
+     {1,X} {1>2} [[6], [3], [3], [6], [0], [17.0], [19.0]] 
+     {1,X} {1>3} [[12], [6], [6], [-6], [0], [11.0], [7.0]] 
+     {1,X} {1>4} [[12], [6], [6], [0], [0], [15.0], [15.0]] 
+     {1,X} {X>2} [[12], [6], [6], [6], [0], [17.0], [9.0]] 
+     {1,X} {X>3} [[12], [6], [6], [6], [0], [1.0], [17.0]] 
+     {1,X} {X>4} [[6], [3], [3], [0], [0], [15.0], [5.0]] 
+     {2,3} {2>1} [[6], [3], [3], [6], [0], [3.0], [1.0]] 
+     {2,3} {2>4} [[12], [6], [6], [0], [0], [5.0], [5.0]] 
+     {2,3} {2>X} [[12], [6], [6], [-6], [0], [9.0], [13.0]] 
+     {2,3} {3>1} [[12], [6], [6], [6], [0], [3.0], [11.0]] 
+     {2,3} {3>4} [[6], [3], [3], [0], [0], [5.0], [15.0]] 
+     {2,3} {3>X} [[12], [6], [6], [6], [0], [19.0], [3.0]] 
+     {2,4} {2>1} [[12], [6], [6], [-12], [0], [13.0], [11.0]] 
+     {2,4} {2>3} [[12], [6], [6], [0], [0], [1.0], [7.0]] 
+     {2,4} {2>X} [[6], [3], [3], [-6], [0], [9.0], [13.0]] 
+     {2,4} {4>1} [[6], [3], [3], [0], [0], [3.0], [11.0]] 
+     {2,4} {4>3} [[12], [6], [6], [0], [0], [11.0], [17.0]] 
+     {2,4} {4>X} [[12], [6], [6], [-6], [0], [19.0], [13.0]] 
+     {2,X} {2>1} [[12], [6], [6], [6], [0], [3.0], [1.0]] 
+     {2,X} {2>3} [[12], [6], [6], [6], [0], [11.0], [17.0]] 
+     {2,X} {2>4} [[6], [3], [3], [0], [0], [15.0], [15.0]] 
+     {2,X} {X>1} [[12], [6], [6], [-6], [0], [13.0], [11.0]] 
+     {2,X} {X>3} [[6], [3], [3], [6], [0], [1.0], [17.0]] 
+     {2,X} {X>4} [[12], [6], [6], [0], [0], [5.0], [15.0]] 
+     {3,4} {3>1} [[12], [6], [6], [0], [0], [13.0], [1.0]] 
+     {3,4} {3>2} [[6], [3], [3], [-6], [0], [7.0], [9.0]] 
+     {3,4} {3>X} [[12], [6], [6], [-12], [0], [9.0], [13.0]] 
+     {3,4} {4>1} [[12], [6], [6], [0], [0], [3.0], [11.0]] 
+     {3,4} {4>2} [[12], [6], [6], [-6], [0], [7.0], [19.0]] 
+     {3,4} {4>X} [[6], [3], [3], [0], [0], [9.0], [3.0]] 
+     {3,X} {3>1} [[6], [3], [3], [0], [0], [13.0], [1.0]] 
+     {3,X} {3>2} [[12], [6], [6], [12], [0], [17.0], [19.0]] 
+     {3,X} {3>4} [[12], [6], [6], [0], [0], [5.0], [15.0]] 
+     {3,X} {X>1} [[12], [6], [6], [12], [0], [3.0], [1.0]] 
+     {3,X} {X>2} [[6], [3], [3], [0], [0], [7.0], [19.0]] 
+     {3,X} {X>4} [[12], [6], [6], [0], [0], [15.0], [5.0]] 
+     {4,X} {4>1} [[12], [6], [6], [-6], [0], [13.0], [1.0]] 
+     {4,X} {4>2} [[12], [6], [6], [0], [0], [17.0], [9.0]] 
+     {4,X} {4>3} [[6], [3], [3], [0], [0], [11.0], [17.0]] 
+     {4,X} {X>1} [[6], [3], [3], [-6], [0], [13.0], [11.0]] 
+     {4,X} {X>2} [[12], [6], [6], [0], [0], [7.0], [19.0]] 
+     {4,X} {X>3} [[12], [6], [6], [-12], [0], [11.0], [7.0]] 
+
+--- d ---
+  meeting counts (M=-1, 0, +1) over all joins: {(6, 16, 8): 30}  dots of h a day: {15}
+  S2 by rings (steady, ring two, ring three, ring five, rest) distinct: [('1/5', 0.0, -0.0, -7.2, 0.0), ('1/5', 0.0, -0.0, -1.2, 0.0), ('1/5', 0.0, 0.0, 4.8, 0.0)]
+  S1    one value per entry: True; values over all generation entries: {'7': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 7, 7, 7], [7, None, 7, 7], [7, 7, None, 7], [7, 7, 7, None]]
+  S1m   one value per entry: True; values over all generation entries: {'3': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 3, 3, 3], [3, None, 3, 3], [3, 3, None, 3], [3, 3, 3, None]]
+  S1p   one value per entry: True; values over all generation entries: {'4': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 4, 4, 4], [4, None, 4, 4], [4, 4, None, 4], [4, 4, 4, None]]
+  S2    one value per entry: True; values over all generation entries: {'-7': 2, '5': 4, '-1': 6}
+        4 x 4 (row = generation of left, column = generation of right): [[None, -1, -1, 5], [5, None, -1, -1], [-1, 5, None, -1], [-7, -7, 5, None]]
+  S2p   one value per entry: True; values over all generation entries: {'1': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 1, 1, 1], [1, None, 1, 1], [1, 1, None, 1], [1, 1, 1, None]]
+  S3    one value per entry: True; values over all generation entries: {'1': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 1, 1, 1], [1, None, 1, 1], [1, 1, None, 1], [1, 1, 1, None]]
+  S4    one value per entry: True; values over all generation entries: {'-2': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, -2, -2, -2], [-2, None, -2, -2], [-2, -2, None, -2], [-2, -2, -2, None]]
+  S5_1  one value per entry: True; values over all generation entries: {'10.0': 2, '0.0': 1, '18.0': 2, '8.0': 1, '12.0': 1, '2.0': 2, '6.0': 2, '16.0': 1}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 8.0, 18.0, 18.0], [2.0, None, 2.0, 12.0], [16.0, 6.0, None, 6.0], [10.0, 10.0, 0.0, None]]
+  S5_2  one value per entry: True; values over all generation entries: {'10.0': 2, '0.0': 1, '6.0': 2, '16.0': 1, '4.0': 1, '14.0': 2, '2.0': 2, '12.0': 1}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 16.0, 6.0, 6.0], [14.0, None, 14.0, 4.0], [12.0, 2.0, None, 2.0], [10.0, 10.0, 0.0, None]]
+  on all places: (left places, right places) -> S1, S1-, S1+, S2, S2', S5_1, S5_2, meeting sequence
+     {1} {2,3} [[7], [3], [4], [5], [1], [18.0], [6.0]] -++-...+.-.+...-++-...+.-.+...
+     {1} {2,4} [[7], [3], [4], [-1], [1], [18.0], [6.0]] -+......+-.+-+.-+......+-.+-+.
+     {1} {2,X} [[7], [3], [4], [-1], [1], [8.0], [16.0]] -+.-+......+-.+-+.-+......+-.+
+     {1} {3,4} [[7], [3], [4], [-1], [1], [8.0], [16.0]] -.+...-++-...+.-.+...-++-...+.
+     {1} {3,X} [[7], [3], [4], [-1], [1], [18.0], [6.0]] -.+-+.-+......+-.+-+.-+......+
+     {1} {4,X} [[7], [3], [4], [5], [1], [18.0], [6.0]] -...+.-.+...-++-...+.-.+...-++
+     {2} {1,3} [[7], [3], [4], [-1], [1], [12.0], [4.0]] -+.-+......+-.+-+.-+......+-.+
+     {2} {1,4} [[7], [3], [4], [-1], [1], [2.0], [14.0]] -.+-+.-+......+-.+-+.-+......+
+     {2} {1,X} [[7], [3], [4], [5], [1], [2.0], [14.0]] -...+.-.+...-++-...+.-.+...-++
+     {2} {3,4} [[7], [3], [4], [5], [1], [2.0], [14.0]] -++-...+.-.+...-++-...+.-.+...
+     {2} {3,X} [[7], [3], [4], [-1], [1], [2.0], [14.0]] -+......+-.+-+.-+......+-.+-+.
+     {2} {4,X} [[7], [3], [4], [-1], [1], [12.0], [4.0]] -.+...-++-...+.-.+...-++-...+.
+     {3} {1,2} [[7], [3], [4], [-1], [1], [6.0], [2.0]] -...+.-.+...-++-...+.-.+...-++
+     {3} {1,4} [[7], [3], [4], [5], [1], [6.0], [2.0]] -+......+-.+-+.-+......+-.+-+.
+     {3} {1,X} [[7], [3], [4], [-1], [1], [16.0], [12.0]] -.+...-++-...+.-.+...-++-...+.
+     {3} {2,4} [[7], [3], [4], [-1], [1], [16.0], [12.0]] -+.-+......+-.+-+.-+......+-.+
+     {3} {2,X} [[7], [3], [4], [5], [1], [6.0], [2.0]] -.+-+.-+......+-.+-+.-+......+
+     {3} {4,X} [[7], [3], [4], [-1], [1], [6.0], [2.0]] -++-...+.-.+...-++-...+.-.+...
+     {4} {1,2} [[7], [3], [4], [5], [1], [0.0], [0.0]] -.+...-++-...+.-.+...-++-...+.
+     {4} {1,3} [[7], [3], [4], [-7], [1], [10.0], [10.0]] -.+-+.-+......+-.+-+.-+......+
+     {4} {1,X} [[7], [3], [4], [-7], [1], [10.0], [10.0]] -++-...+.-.+...-++-...+.-.+...
+     {4} {2,3} [[7], [3], [4], [-7], [1], [10.0], [10.0]] -...+.-.+...-++-...+.-.+...-++
+     {4} {2,X} [[7], [3], [4], [-7], [1], [10.0], [10.0]] -+......+-.+-+.-+......+-.+-+.
+     {4} {3,X} [[7], [3], [4], [5], [1], [0.0], [0.0]] -+.-+......+-.+-+.-+......+-.+
+     {X} {1,2} [[7], [3], [4], [-1], [1], [14.0], [18.0]] -++-...+.-.+...-++-...+.-.+...
+     {X} {1,3} [[7], [3], [4], [5], [1], [14.0], [18.0]] -+......+-.+-+.-+......+-.+-+.
+     {X} {1,4} [[7], [3], [4], [-1], [1], [4.0], [8.0]] -+.-+......+-.+-+.-+......+-.+
+     {X} {2,3} [[7], [3], [4], [-1], [1], [4.0], [8.0]] -.+...-++-...+.-.+...-++-...+.
+     {X} {2,4} [[7], [3], [4], [5], [1], [14.0], [18.0]] -.+-+.-+......+-.+-+.-+......+
+     {X} {3,4} [[7], [3], [4], [-1], [1], [14.0], [18.0]] -...+.-.+...-++-...+.-.+...-++
+
+--- u ---
+  meeting counts (M=-1, 0, +1) over all joins: {(8, 18, 4): 20}  dots of h a day: {15}
+  S2 by rings (steady, ring two, ring three, ring five, rest) distinct: [('2/5', -0.0, -0.0, -2.4, 0.0), ('2/5', -0.0, -0.0, 3.6, 0.0)]
+  S1    one value per entry: True; values over all generation entries: {'6': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 6, 6, 6], [6, None, 6, 6], [6, 6, None, 6], [6, 6, 6, None]]
+  S1m   one value per entry: True; values over all generation entries: {'4': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 4, 4, 4], [4, None, 4, 4], [4, 4, None, 4], [4, 4, 4, None]]
+  S1p   one value per entry: True; values over all generation entries: {'2': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 2, 2, 2], [2, None, 2, 2], [2, 2, None, 2], [2, 2, 2, None]]
+  S2    one value per entry: True; values over all generation entries: {'-2': 7, '4': 5}
+        4 x 4 (row = generation of left, column = generation of right): [[None, -2, -2, 4], [-2, None, 4, 4], [4, -2, None, 4], [-2, -2, -2, None]]
+  S2p   one value per entry: True; values over all generation entries: {'-2': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, -2, -2, -2], [-2, None, -2, -2], [-2, -2, None, -2], [-2, -2, -2, None]]
+  S3    one value per entry: True; values over all generation entries: {'1': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 1, 1, 1], [1, None, 1, 1], [1, 1, None, 1], [1, 1, 1, None]]
+  S4    one value per entry: True; values over all generation entries: {'-2': 12}
+        4 x 4 (row = generation of left, column = generation of right): [[None, -2, -2, -2], [-2, None, -2, -2], [-2, -2, None, -2], [-2, -2, -2, None]]
+  S5_1  one value per entry: True; values over all generation entries: {'12.0': 1, '8.0': 1, '14.0': 2, '16.0': 1, '0.0': 1, '4.0': 2, '6.0': 1, '18.0': 1, '2.0': 1, '10.0': 1}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 14.0, 0.0, 16.0], [6.0, None, 18.0, 4.0], [4.0, 10.0, None, 2.0], [12.0, 8.0, 14.0, None]]
+  S5_2  one value per entry: True; values over all generation entries: {'14.0': 1, '6.0': 1, '8.0': 2, '2.0': 1, '10.0': 1, '18.0': 2, '12.0': 1, '16.0': 1, '4.0': 1, '0.0': 1}
+        4 x 4 (row = generation of left, column = generation of right): [[None, 8.0, 10.0, 2.0], [12.0, None, 16.0, 18.0], [18.0, 0.0, None, 4.0], [14.0, 6.0, 8.0, None]]
+  on all places: (left places, right places) -> S1, S1-, S1+, S2, S2', S5_1, S5_2, meeting sequence
+     {1} {2} [[6], [4], [2], [-2], [-2], [14.0], [8.0]] -+.-.....-.+-..-+.-.....-.+-..
+     {1} {3} [[6], [4], [2], [-2], [-2], [0.0], [10.0]] -.+-..-+.-.....-.+-..-+.-.....
+     {1} {4} [[6], [4], [2], [4], [-2], [16.0], [2.0]] -.....-.+-..-+.-.....-.+-..-+.
+     {1} {X} [[6], [4], [2], [4], [-2], [2.0], [4.0]] -..-+.-.....-.+-..-+.-.....-.+
+     {2} {1} [[6], [4], [2], [-2], [-2], [6.0], [12.0]] -..-+.-.....-.+-..-+.-.....-.+
+     {2} {3} [[6], [4], [2], [4], [-2], [18.0], [16.0]] -+.-.....-.+-..-+.-.....-.+-..
+     {2} {4} [[6], [4], [2], [4], [-2], [4.0], [18.0]] -.+-..-+.-.....-.+-..-+.-.....
+     {2} {X} [[6], [4], [2], [-2], [-2], [0.0], [10.0]] -.....-.+-..-+.-.....-.+-..-+.
+     {3} {1} [[6], [4], [2], [4], [-2], [4.0], [18.0]] -.....-.+-..-+.-.....-.+-..-+.
+     {3} {2} [[6], [4], [2], [-2], [-2], [10.0], [0.0]] -..-+.-.....-.+-..-+.-.....-.+
+     {3} {4} [[6], [4], [2], [4], [-2], [2.0], [4.0]] -+.-.....-.+-..-+.-.....-.+-..
+     {3} {X} [[6], [4], [2], [-2], [-2], [8.0], [6.0]] -.+-..-+.-.....-.+-..-+.-.....
+     {4} {1} [[6], [4], [2], [-2], [-2], [12.0], [14.0]] -.+-..-+.-.....-.+-..-+.-.....
+     {4} {2} [[6], [4], [2], [-2], [-2], [8.0], [6.0]] -.....-.+-..-+.-.....-.+-..-+.
+     {4} {3} [[6], [4], [2], [-2], [-2], [14.0], [8.0]] -..-+.-.....-.+-..-+.-.....-.+
+     {4} {X} [[6], [4], [2], [-2], [-2], [6.0], [12.0]] -+.-.....-.+-..-+.-.....-.+-..
+     {X} {1} [[6], [4], [2], [-2], [-2], [10.0], [0.0]] -+.-.....-.+-..-+.-.....-.+-..
+     {X} {2} [[6], [4], [2], [4], [-2], [16.0], [2.0]] -.+-..-+.-.....-.+-..-+.-.....
+     {X} {3} [[6], [4], [2], [-2], [-2], [12.0], [14.0]] -.....-.+-..-+.-.....-.+-..-+.
+     {X} {4} [[6], [4], [2], [4], [-2], [18.0], [16.0]] -..-+.-.....-.+-..-+.-.....-.+
+
+=== ITEM 4. structure, singular values (exact), eigenvalues ===
+
+e S1: 4 x 4 = [[0, 9, 9, 9], [9, 0, 9, 9], [9, 9, 0, 9], [9, 9, 9, 0]]  symmetric True, antisymmetric False, rank 4
+   singular values (4 generations): ['27', '9', '9', '9'] = [27.0, 9.0, 9.0, 9.0]  largest/smallest non-zero: 3.0
+   char. polynomial of M M^T: (x - 729)*(x - 81)**3
+   eigenvalues (4): [(27+0j), (-9+0j), (-9+0j), (-9+0j)]
+   three generations 1, 2, 3 = [[0, 9, 9], [9, 0, 9], [9, 9, 0]]: circulant under the turn of three True; rank 3; singular values ['18', '9', '9'] = [18.0, 9.0, 9.0]  ratio: 2.0  eigenvalues: [(18+0j), (-9+0j), (-9+0j)]
+
+e S1m: 4 x 4 = [[0, 9, 9, 9], [9, 0, 9, 9], [9, 9, 0, 9], [9, 9, 9, 0]]  symmetric True, antisymmetric False, rank 4
+   singular values (4 generations): ['27', '9', '9', '9'] = [27.0, 9.0, 9.0, 9.0]  largest/smallest non-zero: 3.0
+   char. polynomial of M M^T: (x - 729)*(x - 81)**3
+   eigenvalues (4): [(27+0j), (-9+0j), (-9+0j), (-9+0j)]
+   three generations 1, 2, 3 = [[0, 9, 9], [9, 0, 9], [9, 9, 0]]: circulant under the turn of three True; rank 3; singular values ['18', '9', '9'] = [18.0, 9.0, 9.0]  ratio: 2.0  eigenvalues: [(18+0j), (-9+0j), (-9+0j)]
+
+e S2: 4 x 4 = [[0, -3, -3, 3], [-3, 0, -3, 3], [3, 3, 0, 3], [-9, -3, -3, 0]]  symmetric False, antisymmetric False, rank 4
+   singular values (4 generations): ['11.404195', '6.1157188', '3.5261645', '0.32935957'] = [11.4042, 6.11572, 3.52616, 0.32936]  largest/smallest non-zero: 34.6254
+   char. polynomial of M M^T: x**4 - 180*x**3 + 6966*x**2 - 61236*x + 6561
+   eigenvalues (4): [(-1.70952+7.84285j), (-1.70952-7.84285j), (3+0j), (0.41904+0j)]
+   three generations 1, 2, 3 = [[0, -3, -3], [-3, 0, -3], [3, 3, 0]]: circulant under the turn of three False; rank 3; singular values ['6', '3', '3'] = [6.0, 3.0, 3.0]  ratio: 2.0  eigenvalues: [(-1.5+3.96863j), (-1.5-3.96863j), (3+0j)]
+
+e S2p: 4 x 4 = [[0, -9, -9, -9], [-9, 0, -9, -9], [-9, -9, 0, -9], [-9, -9, -9, 0]]  symmetric True, antisymmetric False, rank 4
+   singular values (4 generations): ['27', '9', '9', '9'] = [27.0, 9.0, 9.0, 9.0]  largest/smallest non-zero: 3.0
+   char. polynomial of M M^T: (x - 729)*(x - 81)**3
+   eigenvalues (4): [(-27+0j), (9+0j), (9+0j), (9+0j)]
+   three generations 1, 2, 3 = [[0, -9, -9], [-9, 0, -9], [-9, -9, 0]]: circulant under the turn of three True; rank 3; singular values ['18', '9', '9'] = [18.0, 9.0, 9.0]  ratio: 2.0  eigenvalues: [(-18+0j), (9+0j), (9+0j)]
+
+nu S1: 4 x 4 = [[0, 12, 12, 6], [12, 0, 6, 12], [12, 6, 0, 12], [6, 12, 12, 0]]  symmetric True, antisymmetric False, rank 4
+   singular values (4 generations): ['30', '18', '6', '6'] = [30.0, 18.0, 6.0, 6.0]  largest/smallest non-zero: 5.0
+   char. polynomial of M M^T: (x - 900)*(x - 324)*(x - 36)**2
+   eigenvalues (4): [(30+0j), (-18+0j), (-6+0j), (-6+0j)]
+   three generations 1, 2, 3 = [[0, 12, 12], [12, 0, 6], [12, 6, 0]]: circulant under the turn of three False; rank 3; singular values ['sqrt(18*sqrt(33) + 306)', 'sqrt(306 - 18*sqrt(33))', '6'] = [20.23369, 14.23369, 6.0]  ratio: 3.3723  eigenvalues: [(20.23369+0j), (-14.23369+0j), (-6+0j)]
+
+nu S1m: 4 x 4 = [[0, 6, 6, 3], [6, 0, 3, 6], [6, 3, 0, 6], [3, 6, 6, 0]]  symmetric True, antisymmetric False, rank 4
+   singular values (4 generations): ['15', '9', '3', '3'] = [15.0, 9.0, 3.0, 3.0]  largest/smallest non-zero: 5.0
+   char. polynomial of M M^T: (x - 225)*(x - 81)*(x - 9)**2
+   eigenvalues (4): [(15+0j), (-9+0j), (-3+0j), (-3+0j)]
+   three generations 1, 2, 3 = [[0, 6, 6], [6, 0, 3], [6, 3, 0]]: circulant under the turn of three False; rank 3; singular values ['sqrt(9*sqrt(33)/2 + 153/2)', 'sqrt(153/2 - 9*sqrt(33)/2)', '3'] = [10.11684, 7.11684, 3.0]  ratio: 3.3723  eigenvalues: [(10.11684+0j), (-7.11684+0j), (-3+0j)]
+
+nu S2: 4 x 4 = [[0, 6, 6, 0], [-6, 0, 6, 0], [12, 0, 0, 0], [-6, 0, -12, 0]]  symmetric False, antisymmetric False, rank 3
+   singular values (4 generations): ['15.971197', '13.568723', '5.3675526', '0'] = [15.9712, 13.56872, 5.36755, 0.0]  largest/smallest non-zero: 2.9755
+   char. polynomial of M M^T: x*(x**3 - 468*x**2 + 59616*x - 1353024)
+   eigenvalues (4): [(9.12828+0j), (-4.56414+5.14724j), (-4.56414-5.14724j), 0j]
+   three generations 1, 2, 3 = [[0, 6, 6], [-6, 0, 6], [12, 0, 0]]: circulant under the turn of three False; rank 3; singular values ['13.843502', '9.2133245', '3.3870484'] = [13.8435, 9.21332, 3.38705]  ratio: 4.0872  eigenvalues: [(9.12828+0j), (-4.56414+5.14724j), (-4.56414-5.14724j)]
+
+nu S2p: 4 x 4 = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]  symmetric True, antisymmetric True, rank 0
+   singular values (4 generations): ['0', '0', '0', '0'] = [0.0, 0.0, 0.0, 0.0]  largest/smallest non-zero: None
+   char. polynomial of M M^T: x**4
+   eigenvalues (4): [0j, 0j, 0j, 0j]
+   three generations 1, 2, 3 = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]: circulant under the turn of three True; rank 0; singular values ['0', '0', '0'] = [0.0, 0.0, 0.0]  ratio: None  eigenvalues: [0j, 0j, 0j]
+
+d S1: 4 x 4 = [[0, 7, 7, 7], [7, 0, 7, 7], [7, 7, 0, 7], [7, 7, 7, 0]]  symmetric True, antisymmetric False, rank 4
+   singular values (4 generations): ['21', '7', '7', '7'] = [21.0, 7.0, 7.0, 7.0]  largest/smallest non-zero: 3.0
+   char. polynomial of M M^T: (x - 441)*(x - 49)**3
+   eigenvalues (4): [(21+0j), (-7+0j), (-7-0j), (-7+0j)]
+   three generations 1, 2, 3 = [[0, 7, 7], [7, 0, 7], [7, 7, 0]]: circulant under the turn of three True; rank 3; singular values ['14', '7', '7'] = [14.0, 7.0, 7.0]  ratio: 2.0  eigenvalues: [(14+0j), (-7+0j), (-7+0j)]
+
+d S1m: 4 x 4 = [[0, 3, 3, 3], [3, 0, 3, 3], [3, 3, 0, 3], [3, 3, 3, 0]]  symmetric True, antisymmetric False, rank 4
+   singular values (4 generations): ['9', '3', '3', '3'] = [9.0, 3.0, 3.0, 3.0]  largest/smallest non-zero: 3.0
+   char. polynomial of M M^T: (x - 81)*(x - 9)**3
+   eigenvalues (4): [(9+0j), (-3+0j), (-3+0j), (-3+0j)]
+   three generations 1, 2, 3 = [[0, 3, 3], [3, 0, 3], [3, 3, 0]]: circulant under the turn of three True; rank 3; singular values ['6', '3', '3'] = [6.0, 3.0, 3.0]  ratio: 2.0  eigenvalues: [(6+0j), (-3+0j), (-3+0j)]
+
+d S2: 4 x 4 = [[0, -1, -1, 5], [5, 0, -1, -1], [-1, 5, 0, -1], [-7, -7, 5, 0]]  symmetric False, antisymmetric False, rank 4
+   singular values (4 generations): ['11.964919', '5.9505452', '4.9635903', '0.89134970'] = [11.96492, 5.95055, 4.96359, 0.89135]  largest/smallest non-zero: 13.4234
+   char. polynomial of M M^T: x**4 - 204*x**3 + 9630*x**2 - 132412*x + 99225
+   eigenvalues (4): [(2+7.68115j), (2-7.68115j), (-5+0j), (1+0j)]
+   three generations 1, 2, 3 = [[0, -1, -1], [5, 0, -1], [-1, 5, 0]]: circulant under the turn of three False; rank 3; singular values ['sqrt(sqrt(105)/2 + 53/2)', 'sqrt(53/2 - sqrt(105)/2)', '1'] = [5.62348, 4.62348, 1.0]  ratio: 5.6235  eigenvalues: [(1+3.4641j), (1-3.4641j), (-2+0j)]
+
+d S2p: 4 x 4 = [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]]  symmetric True, antisymmetric False, rank 4
+   singular values (4 generations): ['3', '1', '1', '1'] = [3.0, 1.0, 1.0, 1.0]  largest/smallest non-zero: 3.0
+   char. polynomial of M M^T: (x - 9)*(x - 1)**3
+   eigenvalues (4): [(3+0j), (-1+0j), (-1+0j), (-1+0j)]
+   three generations 1, 2, 3 = [[0, 1, 1], [1, 0, 1], [1, 1, 0]]: circulant under the turn of three True; rank 3; singular values ['2', '1', '1'] = [2.0, 1.0, 1.0]  ratio: 2.0  eigenvalues: [(2+0j), (-1+0j), (-1+0j)]
+
+u S1: 4 x 4 = [[0, 6, 6, 6], [6, 0, 6, 6], [6, 6, 0, 6], [6, 6, 6, 0]]  symmetric True, antisymmetric False, rank 4
+   singular values (4 generations): ['18', '6', '6', '6'] = [18.0, 6.0, 6.0, 6.0]  largest/smallest non-zero: 3.0
+   char. polynomial of M M^T: (x - 324)*(x - 36)**3
+   eigenvalues (4): [(18+0j), (-6+0j), (-6+0j), (-6+0j)]
+   three generations 1, 2, 3 = [[0, 6, 6], [6, 0, 6], [6, 6, 0]]: circulant under the turn of three True; rank 3; singular values ['12', '6', '6'] = [12.0, 6.0, 6.0]  ratio: 2.0  eigenvalues: [(12+0j), (-6+0j), (-6+0j)]
+
+u S1m: 4 x 4 = [[0, 4, 4, 4], [4, 0, 4, 4], [4, 4, 0, 4], [4, 4, 4, 0]]  symmetric True, antisymmetric False, rank 4
+   singular values (4 generations): ['12', '4', '4', '4'] = [12.0, 4.0, 4.0, 4.0]  largest/smallest non-zero: 3.0
+   char. polynomial of M M^T: (x - 144)*(x - 16)**3
+   eigenvalues (4): [(12+0j), (-4+0j), (-4+0j), (-4+0j)]
+   three generations 1, 2, 3 = [[0, 4, 4], [4, 0, 4], [4, 4, 0]]: circulant under the turn of three True; rank 3; singular values ['8', '4', '4'] = [8.0, 4.0, 4.0]  ratio: 2.0  eigenvalues: [(8+0j), (-4+0j), (-4+0j)]
+
+u S2: 4 x 4 = [[0, -2, -2, 4], [-2, 0, 4, 4], [4, -2, 0, 4], [-2, -2, -2, 0]]  symmetric False, antisymmetric False, rank 4
+   singular values (4 generations): ['7.5430159', '5.5654095', '4.3623291', '1.0484329'] = [7.54302, 5.56541, 4.36233, 1.04843]  largest/smallest non-zero: 7.1946
+   char. polynomial of M M^T: x**4 - 108*x**3 + 3552*x**2 - 37312*x + 36864
+   eigenvalues (4): [(0.75688+5.63782j), (0.75688-5.63782j), (-0.75688+2.31534j), (-0.75688-2.31534j)]
+   three generations 1, 2, 3 = [[0, -2, -2], [-2, 0, 4], [4, -2, 0]]: circulant under the turn of three False; rank 3; singular values ['sqrt(2*sqrt(21) + 22)', 'sqrt(22 - 2*sqrt(21))', '2'] = [5.58258, 3.58258, 2.0]  ratio: 2.7913  eigenvalues: [(1.15417+3.99954j), (1.15417-3.99954j), (-2.30834+0j)]
+
+u S2p: 4 x 4 = [[0, -2, -2, -2], [-2, 0, -2, -2], [-2, -2, 0, -2], [-2, -2, -2, 0]]  symmetric True, antisymmetric False, rank 4
+   singular values (4 generations): ['6', '2', '2', '2'] = [6.0, 2.0, 2.0, 2.0]  largest/smallest non-zero: 3.0
+   char. polynomial of M M^T: (x - 36)*(x - 4)**3
+   eigenvalues (4): [(-6+0j), (2+0j), (2+0j), (2+0j)]
+   three generations 1, 2, 3 = [[0, -2, -2], [-2, 0, -2], [-2, -2, 0]]: circulant under the turn of three True; rank 3; singular values ['4', '2', '2'] = [4.0, 2.0, 2.0]  ratio: 2.0  eigenvalues: [(-4+0j), (2+0j), (2+0j)]
+
+all five places:
+ u S1: one value per entry True; 5 x 5 = [[0, 6, 6, 6, 6], [6, 0, 6, 6, 6], [6, 6, 0, 6, 6], [6, 6, 6, 0, 6], [6, 6, 6, 6, 0]]; circulant True; first row c_d = [0, 6, 6, 6, 6]; symmetric True
+    eigenvalues sum_d c_d zeta^(d k), k = 0..4: ['24', '-6', '-6', '-6', '-6']  singular values: ['24', '6', '6', '6', '6'] [24.0, 6.0, 6.0, 6.0, 6.0]
+ u S1m: one value per entry True; 5 x 5 = [[0, 4, 4, 4, 4], [4, 0, 4, 4, 4], [4, 4, 0, 4, 4], [4, 4, 4, 0, 4], [4, 4, 4, 4, 0]]; circulant True; first row c_d = [0, 4, 4, 4, 4]; symmetric True
+    eigenvalues sum_d c_d zeta^(d k), k = 0..4: ['16', '-4', '-4', '-4', '-4']  singular values: ['16', '4', '4', '4', '4'] [16.0, 4.0, 4.0, 4.0, 4.0]
+ u S2: one value per entry True; 5 x 5 = [[0, -2, -2, 4, 4], [-2, 0, 4, 4, -2], [4, -2, 0, 4, -2], [-2, -2, -2, 0, -2], [-2, 4, -2, 4, 0]]; circulant False; first row c_d = [0, -2, -2, 4, 4]; symmetric False
+    eigenvalues sum_d c_d zeta^(d k), k = 0..4: ['4', '-1 - I*sqrt(18*sqrt(5) + 45)', '-1 + I*sqrt(45 - 18*sqrt(5))', '-1 - I*sqrt(45 - 18*sqrt(5))', '-1 + I*sqrt(18*sqrt(5) + 45)']  singular values: ['8', '2*sqrt(10)', '2*sqrt(10)', '4', '4'] [8.0, 6.32456, 6.32456, 4.0, 4.0]
+ u S2p: one value per entry True; 5 x 5 = [[0, -2, -2, -2, -2], [-2, 0, -2, -2, -2], [-2, -2, 0, -2, -2], [-2, -2, -2, 0, -2], [-2, -2, -2, -2, 0]]; circulant True; first row c_d = [0, -2, -2, -2, -2]; symmetric True
+    eigenvalues sum_d c_d zeta^(d k), k = 0..4: ['-8', '2', '2', '2', '2']  singular values: ['8', '2', '2', '2', '2'] [8.0, 2.0, 2.0, 2.0, 2.0]
+ e S1: 10 x 5; one value per entry True; unchanged under the shift of all places True; non-zero entries 30;
+    singular values: ['27*sqrt(2)', '9*sqrt(3)', '9*sqrt(3)', '9*sqrt(3)', '9*sqrt(3)'] [38.18377, 15.58846, 15.58846, 15.58846, 15.58846]
+    char. polynomial: (x - 1458)*(x - 243)**4
+ e S1m: 10 x 5; one value per entry True; unchanged under the shift of all places True; non-zero entries 30;
+    singular values: ['27*sqrt(2)', '9*sqrt(3)', '9*sqrt(3)', '9*sqrt(3)', '9*sqrt(3)'] [38.18377, 15.58846, 15.58846, 15.58846, 15.58846]
+    char. polynomial: (x - 1458)*(x - 243)**4
+ e S2: 10 x 5; one value per entry True; unchanged under the shift of all places False; non-zero entries 30;
+    singular values: ['sqrt(9*sqrt(641)/2 + 333/2)', '3*sqrt(11)', '3*sqrt(7)', '3*sqrt(7)', 'sqrt(333/2 - 9*sqrt(641)/2)'] [16.74607, 9.94987, 7.93725, 7.93725, 7.25046]
+    char. polynomial: (x - 99)*(x - 63)**2*(x**2 - 333*x + 14742)
+ e S2p: 10 x 5; one value per entry True; unchanged under the shift of all places True; non-zero entries 30;
+    singular values: ['27*sqrt(2)', '9*sqrt(3)', '9*sqrt(3)', '9*sqrt(3)', '9*sqrt(3)'] [38.18377, 15.58846, 15.58846, 15.58846, 15.58846]
+    char. polynomial: (x - 1458)*(x - 243)**4
+ d S1: 5 x 10; one value per entry True; unchanged under the shift of all places True; non-zero entries 30;
+    singular values: ['21*sqrt(2)', '7*sqrt(3)', '7*sqrt(3)', '7*sqrt(3)', '7*sqrt(3)'] [29.69848, 12.12436, 12.12436, 12.12436, 12.12436]
+    char. polynomial: (x - 882)*(x - 147)**4
+ d S1m: 5 x 10; one value per entry True; unchanged under the shift of all places True; non-zero entries 30;
+    singular values: ['9*sqrt(2)', '3*sqrt(3)', '3*sqrt(3)', '3*sqrt(3)', '3*sqrt(3)'] [12.72792, 5.19615, 5.19615, 5.19615, 5.19615]
+    char. polynomial: (x - 162)*(x - 27)**4
+ d S2: 5 x 10; one value per entry True; unchanged under the shift of all places False; non-zero entries 30;
+    singular values: ['sqrt(3*sqrt(7265)/2 + 273/2)', '3*sqrt(7)', '3*sqrt(7)', '3*sqrt(7)', 'sqrt(273/2 - 3*sqrt(7265)/2)'] [16.25892, 7.93725, 7.93725, 7.93725, 2.94067]
+    char. polynomial: (x - 63)**3*(x**2 - 273*x + 2286)
+ d S2p: 5 x 10; one value per entry True; unchanged under the shift of all places True; non-zero entries 30;
+    singular values: ['3*sqrt(2)', 'sqrt(3)', 'sqrt(3)', 'sqrt(3)', 'sqrt(3)'] [4.24264, 1.73205, 1.73205, 1.73205, 1.73205]
+    char. polynomial: (x - 18)*(x - 3)**4
+
+Koide-like form on five places: a Hermitian circulant has lambda_k = c0 (1 + A1 cos(2 pi k/5 + d1) + A2 cos(4 pi k/5 + d2)), k = 0..4;
+  sum lambda = 5 c0, sum lambda^2 = 5 c0^2 (1 + (A1^2 + A2^2)/2): Q5 = sum lambda^2/(sum lambda)^2 = (1 + (A1^2 + A2^2)/2)/5; on three places Q = (1 + A^2/2)/3 (2/3 at A = sqrt2).
+
+=== ITEM 5. guide comparison (measured values from the cache sims/run1926/pdg; GUIDES) ===
+  e: 0.51099895069 MeV (e MASS) -> 0.51099895069 MeV
+  mu: 105.6583755 MeV (mu MASS) -> 105.6583755 MeV
+  tau: 1776.93246513409 MeV (tau MASS) -> 1776.93246513409 MeV
+  d: 4.7 MeV (d-QUARK MASS) -> 4.7 MeV
+  u: 2.16 MeV (u-QUARK MASS) -> 2.16 MeV
+  s: 92.9 MeV (s-QUARK MASS) -> 92.9 MeV
+  c: 1.2729 GeV (c-QUARK MASS) -> 1272.8999999999999 MeV
+  b: 4.186 GeV (b-QUARK MASS) -> 4186.0 MeV
+  t: 172.6035595874743 GeV (t-Quark Mass (Direct Measurements)) -> 172603.5595874743 MeV
+
+e: measured 1 : 206.77 : 3477.4  (log10 of heaviest/lightest 3.54)
+   S1 (4 generations): singular values [27.0, 9.0, 9.0, 9.0]; largest/smallest non-zero 3.0000 (squared 9.0000); zeros 0; misfit in orders of magnitude 3.06 (with squares 2.59)
+   S1 (3 generations): singular values [18.0, 9.0, 9.0]; largest/smallest non-zero 2.0000 (squared 4.0000); zeros 0; misfit in orders of magnitude 3.24 (with squares 2.94)
+   S1m (4 generations): singular values [27.0, 9.0, 9.0, 9.0]; largest/smallest non-zero 3.0000 (squared 9.0000); zeros 0; misfit in orders of magnitude 3.06 (with squares 2.59)
+   S1m (3 generations): singular values [18.0, 9.0, 9.0]; largest/smallest non-zero 2.0000 (squared 4.0000); zeros 0; misfit in orders of magnitude 3.24 (with squares 2.94)
+   S2 (4 generations): singular values [11.4042, 6.1157, 3.5262, 0.3294]; largest/smallest non-zero 34.6254 (squared 1198.9159); zeros 0; misfit in orders of magnitude 2.00 (with squares 0.46)
+   S2 (3 generations): singular values [6.0, 3.0, 3.0]; largest/smallest non-zero 2.0000 (squared 4.0000); zeros 0; misfit in orders of magnitude 3.24 (with squares 2.94)
+   S2p (4 generations): singular values [27.0, 9.0, 9.0, 9.0]; largest/smallest non-zero 3.0000 (squared 9.0000); zeros 0; misfit in orders of magnitude 3.06 (with squares 2.59)
+   S2p (3 generations): singular values [18.0, 9.0, 9.0]; largest/smallest non-zero 2.0000 (squared 4.0000); zeros 0; misfit in orders of magnitude 3.24 (with squares 2.94)
+
+d: measured 1 : 19.77 : 890.6  (log10 of heaviest/lightest 2.95)
+   S1 (4 generations): singular values [21.0, 7.0, 7.0, 7.0]; largest/smallest non-zero 3.0000 (squared 9.0000); zeros 0; misfit in orders of magnitude 2.47 (with squares 2.00)
+   S1 (3 generations): singular values [14.0, 7.0, 7.0]; largest/smallest non-zero 2.0000 (squared 4.0000); zeros 0; misfit in orders of magnitude 2.65 (with squares 2.35)
+   S1m (4 generations): singular values [9.0, 3.0, 3.0, 3.0]; largest/smallest non-zero 3.0000 (squared 9.0000); zeros 0; misfit in orders of magnitude 2.47 (with squares 2.00)
+   S1m (3 generations): singular values [6.0, 3.0, 3.0]; largest/smallest non-zero 2.0000 (squared 4.0000); zeros 0; misfit in orders of magnitude 2.65 (with squares 2.35)
+   S2 (4 generations): singular values [11.9649, 5.9505, 4.9636, 0.8913]; largest/smallest non-zero 13.4234 (squared 180.1869); zeros 0; misfit in orders of magnitude 1.82 (with squares 0.69)
+   S2 (3 generations): singular values [5.6235, 4.6235, 1.0]; largest/smallest non-zero 5.6235 (squared 31.6235); zeros 0; misfit in orders of magnitude 2.20 (with squares 1.45)
+   S2p (4 generations): singular values [3.0, 1.0, 1.0, 1.0]; largest/smallest non-zero 3.0000 (squared 9.0000); zeros 0; misfit in orders of magnitude 2.47 (with squares 2.00)
+   S2p (3 generations): singular values [2.0, 1.0, 1.0]; largest/smallest non-zero 2.0000 (squared 4.0000); zeros 0; misfit in orders of magnitude 2.65 (with squares 2.35)
+
+u: measured 1 : 589.31 : 79909.1  (log10 of heaviest/lightest 4.90)
+   S1 (4 generations): singular values [18.0, 6.0, 6.0, 6.0]; largest/smallest non-zero 3.0000 (squared 9.0000); zeros 0; misfit in orders of magnitude 4.43 (with squares 3.95)
+   S1 (3 generations): singular values [12.0, 6.0, 6.0]; largest/smallest non-zero 2.0000 (squared 4.0000); zeros 0; misfit in orders of magnitude 4.60 (with squares 4.30)
+   S1m (4 generations): singular values [12.0, 4.0, 4.0, 4.0]; largest/smallest non-zero 3.0000 (squared 9.0000); zeros 0; misfit in orders of magnitude 4.43 (with squares 3.95)
+   S1m (3 generations): singular values [8.0, 4.0, 4.0]; largest/smallest non-zero 2.0000 (squared 4.0000); zeros 0; misfit in orders of magnitude 4.60 (with squares 4.30)
+   S2 (4 generations): singular values [7.543, 5.5654, 4.3623, 1.0484]; largest/smallest non-zero 7.1946 (squared 51.7617); zeros 0; misfit in orders of magnitude 4.05 (with squares 3.19)
+   S2 (3 generations): singular values [5.5826, 3.5826, 2.0]; largest/smallest non-zero 2.7913 (squared 7.7913); zeros 0; misfit in orders of magnitude 4.46 (with squares 4.01)
+   S2p (4 generations): singular values [6.0, 2.0, 2.0, 2.0]; largest/smallest non-zero 3.0000 (squared 9.0000); zeros 0; misfit in orders of magnitude 4.43 (with squares 3.95)
+   S2p (3 generations): singular values [4.0, 2.0, 2.0]; largest/smallest non-zero 2.0000 (squared 4.0000); zeros 0; misfit in orders of magnitude 4.60 (with squares 4.30)
+
+any definition with a ratio beyond ten: {'e_S2_4': 34.625, 'd_S2_4': 13.423}
+
+=== ITEM 6. mixing: mismatch of the turns that diagonalise the up-type and down-type matrices ===
+
+S2, 3 generations: masses^2 up [4.0, 12.8348, 31.1652] (degenerate False); down [1.0, 21.3765, 31.6235] (degenerate False); [M_u M_u^T, M_d M_d^T] max entry 264; |V| a permutation: False
+   |V| (rows: up-type by rising mass; columns: down-type by rising mass):
+      [0.8771, 0.2135, 0.4303]
+      [0.1211, 0.9652, 0.2319]
+      [0.4649, 0.1513, 0.8724]
+   angles theta12, theta23, theta13 (degrees): [13.68, 14.889, 25.49]  measured (from memory): 13.0, 2.4, 0.2
+
+S2, 4 generations: masses^2 up [1.0992, 19.0299, 30.9738, 56.8971] (degenerate False); down [0.7945, 24.6372, 35.409, 143.1593] (degenerate False); [M_u M_u^T, M_d M_d^T] max entry 1536; |V| a permutation: False
+   |V| (rows: up-type by rising mass; columns: down-type by rising mass):
+      [0.3619, 0.464, 0.6721, 0.4495]
+      [0.2268, 0.0308, 0.6362, 0.7368]
+      [0.1916, 0.8034, 0.3777, 0.4187]
+      [0.8837, 0.3721, 0.0301, 0.2824]
+
+S1, 3 generations: masses^2 up [36.0, 36.0, 144.0] (degenerate True); down [49.0, 49.0, 196.0] (degenerate True); [M_u M_u^T, M_d M_d^T] max entry 0; |V| a permutation: True
+   |V| (rows: up-type by rising mass; columns: down-type by rising mass):
+      [1.0, 0.0, 0.0]
+      [0.0, 1.0, 0.0]
+      [0.0, 0.0, 1.0]
+
+S1, 4 generations: masses^2 up [36.0, 36.0, 36.0, 324.0] (degenerate True); down [49.0, 49.0, 49.0, 441.0] (degenerate True); [M_u M_u^T, M_d M_d^T] max entry 0; |V| a permutation: False
+   |V| (rows: up-type by rising mass; columns: down-type by rising mass):
+      [0.1427, 0.8352, 0.5312, 0.0]
+      [0.1215, 0.5474, 0.828, 0.0]
+      [0.9823, 0.0536, 0.1796, 0.0]
+      [0.0, 0.0, 0.0, 1.0]
+
+S1m, 3 generations: masses^2 up [16.0, 16.0, 64.0] (degenerate True); down [9.0, 9.0, 36.0] (degenerate True); [M_u M_u^T, M_d M_d^T] max entry 0; |V| a permutation: False
+   |V| (rows: up-type by rising mass; columns: down-type by rising mass):
+      [0.8335, 0.5524, 0.0]
+      [0.5524, 0.8335, 0.0]
+      [0.0, 0.0, 1.0]
+
+S1m, 4 generations: masses^2 up [16.0, 16.0, 16.0, 144.0] (degenerate True); down [9.0, 9.0, 9.0, 81.0] (degenerate True); [M_u M_u^T, M_d M_d^T] max entry 0; |V| a permutation: False
+   |V| (rows: up-type by rising mass; columns: down-type by rising mass):
+      [0.2021, 0.0624, 0.9774, 0.0]
+      [0.9747, 0.1104, 0.1944, 0.0]
+      [0.0958, 0.9919, 0.0832, 0.0]
+      [0.0, 0.0, 0.0, 1.0]
+
+S2p, 3 generations: masses^2 up [4.0, 4.0, 16.0] (degenerate True); down [1.0, 1.0, 4.0] (degenerate True); [M_u M_u^T, M_d M_d^T] max entry 0; |V| a permutation: True
+   |V| (rows: up-type by rising mass; columns: down-type by rising mass):
+      [1.0, 0.0, 0.0]
+      [0.0, 1.0, 0.0]
+      [0.0, 0.0, 1.0]
+
+S2p, 4 generations: masses^2 up [4.0, 4.0, 4.0, 36.0] (degenerate True); down [1.0, 1.0, 1.0, 9.0] (degenerate True); [M_u M_u^T, M_d M_d^T] max entry 0; |V| a permutation: True
+   |V| (rows: up-type by rising mass; columns: down-type by rising mass):
+      [1.0, 0.0, 0.0, 0.0]
+      [0.0, 1.0, 0.0, 0.0]
+      [0.0, 0.0, 1.0, 0.0]
+      [0.0, 0.0, 0.0, 1.0]

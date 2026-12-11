@@ -1,0 +1,2843 @@
+{
+ "1_orbits": {
+  "group of the mirrors of nodes 7, 8, closing: orbits on the 240 (size: count)": {
+   "1": 40,
+   "4": 32,
+   "6": 10,
+   "12": 1
+  },
+  "number of orbits": 83,
+  "orbit kinds (what: count)": {
+   "(1, \"colour's six x1\")": 6,
+   "(1, 'slab 4 x1')": 12,
+   "(1, 'slab 5 x1')": 20,
+   "(1, 'the weak pair x1')": 2,
+   "(12, 'carrier between copies x12')": 1,
+   "(4, 'copy 1 x1, copy 2 x1, copy 3 x1, copy 4 x1')": 16,
+   "(4, 'mirror copy 1 x1, mirror copy 2 x1, mirror copy 3 x1, mirror copy 4 x1')": 16,
+   "(6, 'Higgs-shaped x6')": 4,
+   "(6, 'triplet of a ten x6')": 6
+  },
+  "each stack orbit has one root for each E8 part (no two frames of one root joined)": true,
+  "the turn (7, 8, closing) alone: orbits (size: count)": {
+   "1": 40,
+   "2": 10,
+   "4": 45
+  },
+  "the turn alone: number of orbits": 95,
+  "matter orbit: (copy, frame less the frame of copy 1): count of orbits": {
+   "(('copy 1', 0), ('copy 2', 0), ('copy 3', 0), ('copy 4', 1))": 16
+  },
+  "mirror orbit: (copy, frame less the frame of mirror copy 1): count of orbits": {
+   "(('mirror copy 1', 0), ('mirror copy 2', 0), ('mirror copy 3', 0), ('mirror copy 4', -1))": 16
+  },
+  "orbit of twelve: carrier a->b stands at frame (a->... from frame 0 of 1->2)": {
+   "1->2": 0,
+   "1->3": 0,
+   "1->4": 1,
+   "2->1": 0,
+   "2->3": 0,
+   "2->4": 1,
+   "3->1": 0,
+   "3->2": 0,
+   "3->4": 1,
+   "4->1": -1,
+   "4->2": -1,
+   "4->3": -1
+  },
+  "orbits of six: (kind, pair of places, frame): roots": {
+   "('Higgs-shaped', 'among places 1, 2, 3', -1)": 12,
+   "('Higgs-shaped', 'holds place 4', 0)": 12,
+   "('triplet of a ten', 'among places 1, 2, 3', -1)": 18,
+   "('triplet of a ten', 'holds place 4', 0)": 18
+  },
+  "tilted count n + pairing with a quarter of node 6 direction is one number on every orbit": true,
+  "tilted count n - pairing ...": false,
+  "x0 read on the room": [
+   0,
+   "1/4",
+   "1/4",
+   "1/4",
+   "-3/4"
+  ],
+  "x0 read on the forces": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "x0 node coefficients": [
+   "3/2",
+   "9/4",
+   3,
+   "9/2",
+   "15/4",
+   3,
+   2,
+   1
+  ],
+  "tilted count of the same-named member in copies 1, 2, 3, 4 at frame 0 (two-slot member u, first colour)": {
+   "d first colour": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "-3/4"
+   ],
+   "d second colour": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "-3/4"
+   ],
+   "d third colour": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "-3/4"
+   ],
+   "d^c first anticolour": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "-3/4"
+   ],
+   "d^c second anticolour": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "-3/4"
+   ],
+   "d^c third anticolour": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "-3/4"
+   ],
+   "e ": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "-3/4"
+   ],
+   "e^c ": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "-3/4"
+   ],
+   "nu ": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "-3/4"
+   ],
+   "nu^c ": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "-3/4"
+   ],
+   "u first colour": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "-3/4"
+   ],
+   "u second colour": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "-3/4"
+   ],
+   "u third colour": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "-3/4"
+   ],
+   "u^c first anticolour": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "-3/4"
+   ],
+   "u^c second anticolour": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "-3/4"
+   ],
+   "u^c third anticolour": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "-3/4"
+   ]
+  },
+  "rank of the differences inside copies 1, 2, 3": 5,
+  "rank of the differences inside all four copies": 5
+ },
+ "1_two_ways_third_to_fourth": {
+  "mirror in the top root, in the frame: (from, to, name kept?, frame step): count": {
+   "('copy 1', 'copy 1', 'same name', 0)": 16,
+   "('copy 2', 'copy 2', 'same name', 0)": 16,
+   "('copy 3', 'copy 4', 'same name', 0)": 16,
+   "('copy 4', 'copy 3', 'same name', 0)": 16
+  },
+  "least number of node mirrors whose product is the top root mirror (positive roots it turns over)": 57,
+  "closing mirror = top-root mirror then shift by minus the top root": true,
+  "closing mirror = top-root mirror then shift by the top root": false,
+  "roots the top-root mirror moves": 114
+ },
+ "2_meetings": {
+  "each member of each copy meets 56 roots": true,
+  "the table of meetings by kind is the same for all four copies": true,
+  "and the same member by member": true,
+  "five labels of the same-named member are the same in all four copies": true,
+  "copy 4: (kind of root met, kind of the sum): lines over the 16 members": {
+   "(\"colour's six\", 'own copy')": 24,
+   "('Higgs-shaped', 'mirror of another copy')": 96,
+   "('another copy', 'Higgs-shaped')": 96,
+   "('another copy', 'triplet of a ten')": 144,
+   "('carrier between copies', 'another copy')": 48,
+   "('mirror of another copy', 'carrier between copies')": 48,
+   "('own mirror', \"colour's six\")": 24,
+   "('own mirror', 'slab 4')": 48,
+   "('own mirror', 'slab 5')": 80,
+   "('own mirror', 'the weak pair')": 8,
+   "('slab 4', 'own copy')": 48,
+   "('slab 5', 'own copy')": 80,
+   "('the weak pair', 'own copy')": 8,
+   "('triplet of a ten', 'mirror of another copy')": 144
+  },
+  "into the fourth copy": {
+   "copy 1": {
+    "copy j member + root = copy 4 member: (kind of root, name): lines": {
+     "('carrier between copies', 'name kept')": 16
+    },
+    "the roots": [
+     {
+      "name": "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (-3, -2, -1)) #128",
+      "five labels": "((0, 0), 0, '0', '0')",
+      "hub level": -6,
+      "height": -27,
+      "slab": 8,
+      "node coefficients": [
+       -2,
+       -3,
+       -4,
+       -6,
+       -5,
+       -4,
+       -2,
+       -1
+      ],
+      "frames a day": -3,
+      "count on node 8": -1
+     }
+    ],
+    "mirror of copy j member + root = copy 4 member: kind of root: lines": {
+     "Higgs-shaped": 32,
+     "triplet of a ten": 48
+    },
+    "those roots by kind and room reading (places 0..4)": {
+     "('Higgs-shaped', ('-2/5', '3/5', '-2/5', '-2/5', '3/5'), '-1', -3)": 1,
+     "('Higgs-shaped', ('-2/5', '3/5', '-2/5', '-2/5', '3/5'), '0', -3)": 1,
+     "('Higgs-shaped', ('2/5', '2/5', '-3/5', '-3/5', '2/5'), '0', -3)": 1,
+     "('Higgs-shaped', ('2/5', '2/5', '-3/5', '-3/5', '2/5'), '1', -3)": 1,
+     "('triplet of a ten', ('-2/5', '3/5', '-2/5', '-2/5', '3/5'), '1/3', -4)": 3,
+     "('triplet of a ten', ('2/5', '2/5', '-3/5', '-3/5', '2/5'), '-1/3', -2)": 3
+    },
+    "number of different roots": 10
+   },
+   "copy 2": {
+    "copy j member + root = copy 4 member: (kind of root, name): lines": {
+     "('carrier between copies', 'name kept')": 16
+    },
+    "the roots": [
+     {
+      "name": "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (-3, -2, -1)) #127",
+      "five labels": "((0, 0), 0, '0', '0')",
+      "hub level": -6,
+      "height": -28,
+      "slab": 8,
+      "node coefficients": [
+       -2,
+       -3,
+       -4,
+       -6,
+       -5,
+       -4,
+       -3,
+       -1
+      ],
+      "frames a day": -2,
+      "count on node 8": -1
+     }
+    ],
+    "mirror of copy j member + root = copy 4 member: kind of root: lines": {
+     "Higgs-shaped": 32,
+     "triplet of a ten": 48
+    },
+    "those roots by kind and room reading (places 0..4)": {
+     "('Higgs-shaped', ('-2/5', '-2/5', '3/5', '-2/5', '3/5'), '-1', -3)": 1,
+     "('Higgs-shaped', ('-2/5', '-2/5', '3/5', '-2/5', '3/5'), '0', -3)": 1,
+     "('Higgs-shaped', ('2/5', '-3/5', '2/5', '-3/5', '2/5'), '0', -3)": 1,
+     "('Higgs-shaped', ('2/5', '-3/5', '2/5', '-3/5', '2/5'), '1', -3)": 1,
+     "('triplet of a ten', ('-2/5', '-2/5', '3/5', '-2/5', '3/5'), '1/3', -4)": 3,
+     "('triplet of a ten', ('2/5', '-3/5', '2/5', '-3/5', '2/5'), '-1/3', -2)": 3
+    },
+    "number of different roots": 10
+   },
+   "copy 3": {
+    "copy j member + root = copy 4 member: (kind of root, name): lines": {
+     "('carrier between copies', 'name kept')": 16
+    },
+    "the roots": [
+     {
+      "name": "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 1) onto (-3, -2, -1)) #126",
+      "five labels": "((0, 0), 0, '0', '0')",
+      "hub level": -6,
+      "height": -29,
+      "slab": 8,
+      "node coefficients": [
+       -2,
+       -3,
+       -4,
+       -6,
+       -5,
+       -4,
+       -3,
+       -2
+      ],
+      "frames a day": -1,
+      "count on node 8": -2
+     }
+    ],
+    "mirror of copy j member + root = copy 4 member: kind of root: lines": {
+     "Higgs-shaped": 32,
+     "triplet of a ten": 48
+    },
+    "those roots by kind and room reading (places 0..4)": {
+     "('Higgs-shaped', ('-2/5', '-2/5', '-2/5', '3/5', '3/5'), '-1', -3)": 1,
+     "('Higgs-shaped', ('-2/5', '-2/5', '-2/5', '3/5', '3/5'), '0', -3)": 1,
+     "('Higgs-shaped', ('2/5', '-3/5', '-3/5', '2/5', '2/5'), '0', -3)": 1,
+     "('Higgs-shaped', ('2/5', '-3/5', '-3/5', '2/5', '2/5'), '1', -3)": 1,
+     "('triplet of a ten', ('-2/5', '-2/5', '-2/5', '3/5', '3/5'), '1/3', -4)": 3,
+     "('triplet of a ten', ('2/5', '-3/5', '-3/5', '2/5', '2/5'), '-1/3', -2)": 3
+    },
+    "number of different roots": 10
+   }
+  },
+  "mirror of copy 4 member + root = copy 4 member: kind of root: lines": {},
+  "set beside: copy 2 member + root = copy 3 member: (kind, name, hub level, height, slab): lines": {
+   "('carrier between copies', 'name kept', 0, 1, 8)": 16
+  },
+  "colour and weak carriers met, by copy (lines over the 16 members)": {
+   "copy 1": {
+    "colour's six": 24,
+    "the weak pair": 8
+   },
+   "copy 2": {
+    "colour's six": 24,
+    "the weak pair": 8
+   },
+   "copy 3": {
+    "colour's six": 24,
+    "the weak pair": 8
+   },
+   "copy 4": {
+    "colour's six": 24,
+    "the weak pair": 8
+   }
+  },
+  "the twelve carriers between copies": {
+   "1->2": {
+    "hub level": 0,
+    "height": 1,
+    "slab": 7,
+    "node coefficients": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "frames a day": -1,
+    "count on node 8 (frame step in a turn)": 0,
+    "uses node 6 this many times": 0,
+    "five labels": "((0, 0), 0, '0', '0')"
+   },
+   "1->3": {
+    "hub level": 0,
+    "height": 2,
+    "slab": 8,
+    "node coefficients": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    "frames a day": -2,
+    "count on node 8 (frame step in a turn)": 1,
+    "uses node 6 this many times": 0,
+    "five labels": "((0, 0), 0, '0', '0')"
+   },
+   "1->4": {
+    "hub level": -6,
+    "height": -27,
+    "slab": 8,
+    "node coefficients": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -2,
+     -1
+    ],
+    "frames a day": -3,
+    "count on node 8 (frame step in a turn)": -1,
+    "uses node 6 this many times": 4,
+    "five labels": "((0, 0), 0, '0', '0')"
+   },
+   "2->1": {
+    "hub level": 0,
+    "height": -1,
+    "slab": 7,
+    "node coefficients": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     0
+    ],
+    "frames a day": 1,
+    "count on node 8 (frame step in a turn)": 0,
+    "uses node 6 this many times": 0,
+    "five labels": "((0, 0), 0, '0', '0')"
+   },
+   "2->3": {
+    "hub level": 0,
+    "height": 1,
+    "slab": 8,
+    "node coefficients": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "frames a day": -1,
+    "count on node 8 (frame step in a turn)": 1,
+    "uses node 6 this many times": 0,
+    "five labels": "((0, 0), 0, '0', '0')"
+   },
+   "2->4": {
+    "hub level": -6,
+    "height": -28,
+    "slab": 8,
+    "node coefficients": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -3,
+     -1
+    ],
+    "frames a day": -2,
+    "count on node 8 (frame step in a turn)": -1,
+    "uses node 6 this many times": 4,
+    "five labels": "((0, 0), 0, '0', '0')"
+   },
+   "3->1": {
+    "hub level": 0,
+    "height": -2,
+    "slab": 8,
+    "node coefficients": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1
+    ],
+    "frames a day": 2,
+    "count on node 8 (frame step in a turn)": -1,
+    "uses node 6 this many times": 0,
+    "five labels": "((0, 0), 0, '0', '0')"
+   },
+   "3->2": {
+    "hub level": 0,
+    "height": -1,
+    "slab": 8,
+    "node coefficients": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1
+    ],
+    "frames a day": 1,
+    "count on node 8 (frame step in a turn)": -1,
+    "uses node 6 this many times": 0,
+    "five labels": "((0, 0), 0, '0', '0')"
+   },
+   "3->4": {
+    "hub level": -6,
+    "height": -29,
+    "slab": 8,
+    "node coefficients": [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -3,
+     -2
+    ],
+    "frames a day": -1,
+    "count on node 8 (frame step in a turn)": -2,
+    "uses node 6 this many times": 4,
+    "five labels": "((0, 0), 0, '0', '0')"
+   },
+   "4->1": {
+    "hub level": 6,
+    "height": 27,
+    "slab": 8,
+    "node coefficients": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     4,
+     2,
+     1
+    ],
+    "frames a day": 3,
+    "count on node 8 (frame step in a turn)": 1,
+    "uses node 6 this many times": 4,
+    "five labels": "((0, 0), 0, '0', '0')"
+   },
+   "4->2": {
+    "hub level": 6,
+    "height": 28,
+    "slab": 8,
+    "node coefficients": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     4,
+     3,
+     1
+    ],
+    "frames a day": 2,
+    "count on node 8 (frame step in a turn)": 1,
+    "uses node 6 this many times": 4,
+    "five labels": "((0, 0), 0, '0', '0')"
+   },
+   "4->3": {
+    "hub level": 6,
+    "height": 29,
+    "slab": 8,
+    "node coefficients": [
+     2,
+     3,
+     4,
+     6,
+     5,
+     4,
+     3,
+     2
+    ],
+    "frames a day": 1,
+    "count on node 8 (frame step in a turn)": 2,
+    "uses node 6 this many times": 4,
+    "five labels": "((0, 0), 0, '0', '0')"
+   }
+  },
+  "roots that carry any member of copies 1, 2, 3 to any member of copy 4: how many different roots, and all are carriers into the fourth": [
+   3,
+   true,
+   [
+    16
+   ]
+  ]
+ },
+ "3_day_and_hub": {
+  "by copy": {
+   "copy 1": {
+    "hub levels (level: members)": {
+     "0": 2,
+     "1": 6,
+     "2": 6,
+     "3": 2
+    },
+    "frames a day, member by member": {
+     "d first colour": 0,
+     "d second colour": 2,
+     "d third colour": 4,
+     "d^c first anticolour": 4,
+     "d^c second anticolour": 2,
+     "d^c third anticolour": 0,
+     "e ": 6,
+     "e^c ": -2,
+     "nu ": 3,
+     "nu^c ": -1,
+     "u first colour": -3,
+     "u second colour": -1,
+     "u third colour": 1,
+     "u^c first anticolour": 5,
+     "u^c second anticolour": 3,
+     "u^c third anticolour": 1
+    },
+    "sum, least, most": [
+     24,
+     -3,
+     6
+    ],
+    "members at rest": [
+     "d first colour",
+     "d^c third anticolour"
+    ],
+    "room rung": 1,
+    "hub level member by member": {
+     "d first colour": 1,
+     "d second colour": 1,
+     "d third colour": 1,
+     "d^c first anticolour": 2,
+     "d^c second anticolour": 2,
+     "d^c third anticolour": 2,
+     "e ": 3,
+     "e^c ": 0,
+     "nu ": 3,
+     "nu^c ": 0,
+     "u first colour": 1,
+     "u second colour": 1,
+     "u third colour": 1,
+     "u^c first anticolour": 2,
+     "u^c second anticolour": 2,
+     "u^c third anticolour": 2
+    }
+   },
+   "copy 2": {
+    "hub levels (level: members)": {
+     "0": 2,
+     "1": 6,
+     "2": 6,
+     "3": 2
+    },
+    "frames a day, member by member": {
+     "d first colour": -1,
+     "d second colour": 1,
+     "d third colour": 3,
+     "d^c first anticolour": 3,
+     "d^c second anticolour": 1,
+     "d^c third anticolour": -1,
+     "e ": 5,
+     "e^c ": -3,
+     "nu ": 2,
+     "nu^c ": -2,
+     "u first colour": -4,
+     "u second colour": -2,
+     "u third colour": 0,
+     "u^c first anticolour": 4,
+     "u^c second anticolour": 2,
+     "u^c third anticolour": 0
+    },
+    "sum, least, most": [
+     8,
+     -4,
+     5
+    ],
+    "members at rest": [
+     "u third colour",
+     "u^c third anticolour"
+    ],
+    "room rung": 0,
+    "hub level member by member": {
+     "d first colour": 1,
+     "d second colour": 1,
+     "d third colour": 1,
+     "d^c first anticolour": 2,
+     "d^c second anticolour": 2,
+     "d^c third anticolour": 2,
+     "e ": 3,
+     "e^c ": 0,
+     "nu ": 3,
+     "nu^c ": 0,
+     "u first colour": 1,
+     "u second colour": 1,
+     "u third colour": 1,
+     "u^c first anticolour": 2,
+     "u^c second anticolour": 2,
+     "u^c third anticolour": 2
+    }
+   },
+   "copy 3": {
+    "hub levels (level: members)": {
+     "0": 2,
+     "1": 6,
+     "2": 6,
+     "3": 2
+    },
+    "frames a day, member by member": {
+     "d first colour": -2,
+     "d second colour": 0,
+     "d third colour": 2,
+     "d^c first anticolour": 2,
+     "d^c second anticolour": 0,
+     "d^c third anticolour": -2,
+     "e ": 4,
+     "e^c ": -4,
+     "nu ": 1,
+     "nu^c ": -3,
+     "u first colour": -5,
+     "u second colour": -3,
+     "u third colour": -1,
+     "u^c first anticolour": 3,
+     "u^c second anticolour": 1,
+     "u^c third anticolour": -1
+    },
+    "sum, least, most": [
+     -8,
+     -5,
+     4
+    ],
+    "members at rest": [
+     "d second colour",
+     "d^c second anticolour"
+    ],
+    "room rung": -1,
+    "hub level member by member": {
+     "d first colour": 1,
+     "d second colour": 1,
+     "d third colour": 1,
+     "d^c first anticolour": 2,
+     "d^c second anticolour": 2,
+     "d^c third anticolour": 2,
+     "e ": 3,
+     "e^c ": 0,
+     "nu ": 3,
+     "nu^c ": 0,
+     "u first colour": 1,
+     "u second colour": 1,
+     "u third colour": 1,
+     "u^c first anticolour": 2,
+     "u^c second anticolour": 2,
+     "u^c third anticolour": 2
+    }
+   },
+   "copy 4": {
+    "hub levels (level: members)": {
+     "-6": 2,
+     "-5": 6,
+     "-4": 6,
+     "-3": 2
+    },
+    "frames a day, member by member": {
+     "d first colour": -3,
+     "d second colour": -1,
+     "d third colour": 1,
+     "d^c first anticolour": 1,
+     "d^c second anticolour": -1,
+     "d^c third anticolour": -3,
+     "e ": 3,
+     "e^c ": -5,
+     "nu ": 0,
+     "nu^c ": -4,
+     "u first colour": -6,
+     "u second colour": -4,
+     "u third colour": -2,
+     "u^c first anticolour": 2,
+     "u^c second anticolour": 0,
+     "u^c third anticolour": -2
+    },
+    "sum, least, most": [
+     -24,
+     -6,
+     3
+    ],
+    "members at rest": [
+     "nu ",
+     "u^c second anticolour"
+    ],
+    "room rung": -2,
+    "hub level member by member": {
+     "d first colour": -5,
+     "d second colour": -5,
+     "d third colour": -5,
+     "d^c first anticolour": -4,
+     "d^c second anticolour": -4,
+     "d^c third anticolour": -4,
+     "e ": -3,
+     "e^c ": -6,
+     "nu ": -3,
+     "nu^c ": -6,
+     "u first colour": -5,
+     "u second colour": -5,
+     "u third colour": -5,
+     "u^c first anticolour": -4,
+     "u^c second anticolour": -4,
+     "u^c third anticolour": -4
+    }
+   }
+  },
+  "the furthest movers": {
+   "frames a day: e of copy 1, u of copy 4": [
+    6,
+    -6
+   ],
+   "their pairing": -1,
+   "their sum is a root": "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #171",
+   "its frames a day": 0,
+   "its hub level": -2,
+   "its room reading": [
+    "2/5",
+    "2/5",
+    "-3/5",
+    "-3/5",
+    "2/5"
+   ],
+   "opposite by name": "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #194",
+   "the five that move +6": [
+    "leptoquark: one of the twelve that would turn a quark into a lepton #14",
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,1)_{-2/3}, first anticolour #35",
+    "e copy 1",
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, third colour #123",
+    "mirror of u(first anticolour) copy 4"
+   ],
+   "the five that move -6": [
+    "leptoquark: one of the twelve that would turn a quark into a lepton #13",
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,1)_{2/3}, first colour #24",
+    "mirror of e copy 1",
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour #74",
+    "u(first colour) copy 4"
+   ],
+   "hub levels: e copy 1, u copy 4": [
+    3,
+    -5
+   ],
+   "pairings of e of copy 1 with the three colours of u in copies 1..4": {
+    "copy 1": [
+     0,
+     0,
+     0
+    ],
+    "copy 2": [
+     -1,
+     -1,
+     -1
+    ],
+    "copy 3": [
+     -1,
+     -1,
+     -1
+    ],
+    "copy 4": [
+     -1,
+     -1,
+     -1
+    ]
+   }
+  },
+  "the 28 at rest that are members of copies or mirrors": [
+   "d(first colour) copy 1",
+   "d(second colour) copy 3",
+   "d^c(second anticolour) copy 3",
+   "d^c(third anticolour) copy 1",
+   "mirror of d(first anticolour) copy 1",
+   "mirror of d(second anticolour) copy 3",
+   "mirror of d^c(second colour) copy 3",
+   "mirror of d^c(third colour) copy 1",
+   "mirror of nu copy 4",
+   "mirror of u(third anticolour) copy 2",
+   "mirror of u^c(second colour) copy 4",
+   "mirror of u^c(third colour) copy 2",
+   "nu copy 4",
+   "u(third colour) copy 2",
+   "u^c(second anticolour) copy 4",
+   "u^c(third anticolour) copy 2"
+  ]
+ },
+ "3_the_256": {
+  "(copy, steps on the ladder from place 0): orientations": {
+   "(1, 1)": 128,
+   "(1, 4)": 128,
+   "(2, 1)": 64,
+   "(2, 2)": 64,
+   "(2, 3)": 64,
+   "(2, 4)": 64,
+   "(3, 1)": 32,
+   "(3, 2)": 96,
+   "(3, 3)": 96,
+   "(3, 4)": 32,
+   "(4, 1)": 32,
+   "(4, 2)": 96,
+   "(4, 3)": 96,
+   "(4, 4)": 32
+  },
+  "copies in order of distance from place 0: orientations": {
+   "(1, 2, 3, 4)": 32,
+   "(1, 2, 4, 3)": 32,
+   "(1, 3, 4, 2)": 32,
+   "(1, 4, 3, 2)": 32,
+   "(2, 3, 4, 1)": 32,
+   "(2, 4, 3, 1)": 32,
+   "(3, 4, 2, 1)": 32,
+   "(4, 3, 2, 1)": 32
+  },
+  "third and fourth copies neighbours on the ladder (of 256)": 256,
+  "the top root moves this many frames a day: orientations": {
+   "1": 128,
+   "-1": 128
+  },
+  "which of third and fourth stands further from place 0": {
+   "third further": 128,
+   "fourth further from place 0 than third": 128
+  },
+  "places in order of arrival (either way)": 32,
+  "the four copies sums (sorted): orientations": {
+   "(-24, -8, 8, 24)": 256
+  },
+  "(copy, size of its sum): orientations": {
+   "(1, 24)": 256,
+   "(2, 8)": 128,
+   "(2, 24)": 128,
+   "(3, 8)": 192,
+   "(3, 24)": 64,
+   "(4, 8)": 192,
+   "(4, 24)": 64
+  },
+  "the ten furthest movers (six frames either way) by where, summed over 256": {
+   "slab 4": 512,
+   "slab 5": 512,
+   "triplet of a ten": 256,
+   "Higgs-shaped": 256,
+   "mirror copy 1 u^c": 64,
+   "copy 1 u^c": 64,
+   "mirror copy 1 d^c": 64,
+   "copy 1 d^c": 64,
+   "mirror copy 1 e": 32,
+   "copy 1 e": 32,
+   "mirror copy 1 u": 32,
+   "copy 1 u": 32,
+   "mirror copy 2 d^c": 32,
+   "copy 2 d^c": 32,
+   "mirror copy 2 u^c": 32,
+   "copy 2 u^c": 32,
+   "mirror copy 1 d": 32,
+   "copy 1 d": 32,
+   "mirror copy 1 nu": 32,
+   "copy 1 nu": 32,
+   "mirror copy 2 u": 16,
+   "copy 2 u": 16,
+   "mirror copy 2 e": 16,
+   "copy 2 e": 16,
+   "mirror copy 3 d^c": 16,
+   "copy 3 d^c": 16,
+   "copy 4 d^c": 16,
+   "mirror copy 4 d^c": 16,
+   "copy 4 u^c": 16,
+   "mirror copy 4 u^c": 16,
+   "mirror copy 3 u^c": 16,
+   "copy 3 u^c": 16,
+   "mirror copy 2 nu": 16,
+   "copy 2 nu": 16,
+   "mirror copy 2 d": 16,
+   "copy 2 d": 16,
+   "mirror copy 3 u": 8,
+   "copy 3 u": 8,
+   "copy 4 u": 8,
+   "mirror copy 4 u": 8,
+   "copy 4 e": 8,
+   "mirror copy 4 e": 8,
+   "mirror copy 3 e": 8,
+   "copy 3 e": 8,
+   "mirror copy 3 nu": 8,
+   "copy 3 nu": 8,
+   "copy 4 nu": 8,
+   "mirror copy 4 nu": 8,
+   "copy 4 d": 8,
+   "mirror copy 4 d": 8,
+   "mirror copy 3 d": 8,
+   "copy 3 d": 8
+  },
+  "(copy, members at rest): orientations": {
+   "(1, 2)": 256,
+   "(2, 2)": 256,
+   "(3, 2)": 256,
+   "(4, 2)": 256
+  },
+  "wires of the six kept by six turns of the nine (the five-turn): orientations": {
+   "()": 256
+  },
+  "in the hub frame the long arm (5, 6, 7, 8) keeps the wires": [
+   "p4"
+  ],
+  "hub direction read on the room and the forces": [
+   [
+    "6/5",
+    "6/5",
+    "6/5",
+    "6/5",
+    "-24/5"
+   ],
+   [
+    "2/5",
+    "2/5",
+    "2/5",
+    "-3/5",
+    "-3/5"
+   ]
+  ]
+ },
+ "4_seam": {
+  "count on node 8 equals the pairing with the top root (240)": true,
+  "roots that step in a turn": 114,
+  "by step": {
+   "-2": 1,
+   "-1": 56,
+   "1": 56,
+   "2": 1
+  },
+  "they are exactly slab 8": true,
+  "they are exactly the roots that read differently on place 3 and place 4": true,
+  "step equals reading on place 3 less reading on place 4 (or the opposite)": [
+   true,
+   false
+  ],
+  "by name: (where, step): roots": {
+   "('Higgs-shaped', -1)": 8,
+   "('Higgs-shaped', 1)": 8,
+   "('carrier between copies', -1)": 4,
+   "('carrier between copies', -2)": 1,
+   "('carrier between copies', 1)": 4,
+   "('carrier between copies', 2)": 1,
+   "('copy 3', 1)": 16,
+   "('copy 4', -1)": 16,
+   "('mirror copy 3', -1)": 16,
+   "('mirror copy 4', 1)": 16,
+   "('triplet of a ten', -1)": 12,
+   "('triplet of a ten', 1)": 12
+  },
+  "the carriers that step": {
+   "1->2": 0,
+   "1->3": 1,
+   "1->4": -1,
+   "2->1": 0,
+   "2->3": 1,
+   "2->4": -1,
+   "3->1": -1,
+   "3->2": -1,
+   "3->4": -2,
+   "4->1": 1,
+   "4->2": 1,
+   "4->3": 2
+  },
+  "Higgs-shaped that step, by room reading": {
+   "(('-2/5', '-2/5', '3/5', '-2/5', '3/5'), -1)": 2,
+   "(('-2/5', '-2/5', '3/5', '3/5', '-2/5'), 1)": 2,
+   "(('-2/5', '3/5', '-2/5', '-2/5', '3/5'), -1)": 2,
+   "(('-2/5', '3/5', '-2/5', '3/5', '-2/5'), 1)": 2,
+   "(('2/5', '-3/5', '2/5', '-3/5', '2/5'), -1)": 2,
+   "(('2/5', '-3/5', '2/5', '2/5', '-3/5'), 1)": 2,
+   "(('2/5', '2/5', '-3/5', '-3/5', '2/5'), -1)": 2,
+   "(('2/5', '2/5', '-3/5', '2/5', '-3/5'), 1)": 2
+  },
+  "every root steps at least once in a day": true,
+  "sum of the sizes of all steps in a day": 3480,
+  "number of (root, turn) with a step, a day": 3420,
+  "rings": [
+   {
+    "frames a day": 6,
+    "ring length": 5,
+    "forward steps a day": 6,
+    "backward steps a day": 0,
+    "sum of sizes": 6,
+    "holds members of": {
+     "copy 1": 1,
+     "mirror copy 4": 1,
+     "slab 4": 1,
+     "slab 5": 1,
+     "triplet of a ten": 1
+    }
+   },
+   {
+    "frames a day": -6,
+    "ring length": 5,
+    "forward steps a day": 0,
+    "backward steps a day": 6,
+    "sum of sizes": 6,
+    "holds members of": {
+     "copy 4": 1,
+     "mirror copy 1": 1,
+     "slab 4": 1,
+     "slab 5": 1,
+     "triplet of a ten": 1
+    }
+   },
+   {
+    "frames a day": 5,
+    "ring length": 6,
+    "forward steps a day": 10,
+    "backward steps a day": 5,
+    "sum of sizes": 15,
+    "holds members of": {
+     "copy 1": 1,
+     "copy 2": 1,
+     "mirror copy 3": 1,
+     "mirror copy 4": 1,
+     "slab 5": 1,
+     "triplet of a ten": 1
+    }
+   },
+   {
+    "frames a day": -5,
+    "ring length": 6,
+    "forward steps a day": 5,
+    "backward steps a day": 10,
+    "sum of sizes": 15,
+    "holds members of": {
+     "copy 3": 1,
+     "copy 4": 1,
+     "mirror copy 1": 1,
+     "mirror copy 2": 1,
+     "slab 5": 1,
+     "triplet of a ten": 1
+    }
+   },
+   {
+    "frames a day": 4,
+    "ring length": 15,
+    "forward steps a day": 8,
+    "backward steps a day": 4,
+    "sum of sizes": 12,
+    "holds members of": {
+     "Higgs-shaped": 1,
+     "colour's six": 1,
+     "copy 1": 2,
+     "copy 2": 1,
+     "copy 3": 1,
+     "mirror copy 2": 1,
+     "mirror copy 3": 1,
+     "mirror copy 4": 2,
+     "slab 4": 1,
+     "slab 5": 1,
+     "triplet of a ten": 3
+    }
+   },
+   {
+    "frames a day": -4,
+    "ring length": 15,
+    "forward steps a day": 4,
+    "backward steps a day": 8,
+    "sum of sizes": 12,
+    "holds members of": {
+     "Higgs-shaped": 1,
+     "colour's six": 1,
+     "copy 2": 1,
+     "copy 3": 1,
+     "copy 4": 2,
+     "mirror copy 1": 2,
+     "mirror copy 2": 1,
+     "mirror copy 3": 1,
+     "slab 4": 1,
+     "slab 5": 1,
+     "triplet of a ten": 3
+    }
+   },
+   {
+    "frames a day": 3,
+    "ring length": 10,
+    "forward steps a day": 9,
+    "backward steps a day": 6,
+    "sum of sizes": 15,
+    "holds members of": {
+     "Higgs-shaped": 1,
+     "copy 1": 1,
+     "copy 2": 1,
+     "mirror copy 3": 1,
+     "mirror copy 4": 1,
+     "slab 4": 1,
+     "slab 5": 1,
+     "the weak pair": 1,
+     "triplet of a ten": 2
+    }
+   },
+   {
+    "frames a day": 3,
+    "ring length": 10,
+    "forward steps a day": 9,
+    "backward steps a day": 6,
+    "sum of sizes": 15,
+    "holds members of": {
+     "Higgs-shaped": 1,
+     "carrier between copies": 1,
+     "copy 1": 1,
+     "copy 2": 1,
+     "copy 3": 1,
+     "copy 4": 1,
+     "mirror copy 1": 1,
+     "mirror copy 2": 1,
+     "mirror copy 3": 1,
+     "mirror copy 4": 1
+    }
+   },
+   {
+    "frames a day": -3,
+    "ring length": 10,
+    "forward steps a day": 6,
+    "backward steps a day": 9,
+    "sum of sizes": 15,
+    "holds members of": {
+     "Higgs-shaped": 1,
+     "copy 3": 1,
+     "copy 4": 1,
+     "mirror copy 1": 1,
+     "mirror copy 2": 1,
+     "slab 4": 1,
+     "slab 5": 1,
+     "the weak pair": 1,
+     "triplet of a ten": 2
+    }
+   },
+   {
+    "frames a day": -3,
+    "ring length": 10,
+    "forward steps a day": 6,
+    "backward steps a day": 9,
+    "sum of sizes": 15,
+    "holds members of": {
+     "Higgs-shaped": 1,
+     "carrier between copies": 1,
+     "copy 1": 1,
+     "copy 2": 1,
+     "copy 3": 1,
+     "copy 4": 1,
+     "mirror copy 1": 1,
+     "mirror copy 2": 1,
+     "mirror copy 3": 1,
+     "mirror copy 4": 1
+    }
+   },
+   {
+    "frames a day": 2,
+    "ring length": 15,
+    "forward steps a day": 8,
+    "backward steps a day": 6,
+    "sum of sizes": 14,
+    "holds members of": {
+     "Higgs-shaped": 2,
+     "colour's six": 2,
+     "copy 1": 1,
+     "copy 2": 2,
+     "copy 3": 1,
+     "mirror copy 2": 1,
+     "mirror copy 3": 2,
+     "mirror copy 4": 1,
+     "slab 4": 1,
+     "slab 5": 1,
+     "triplet of a ten": 1
+    }
+   },
+   {
+    "frames a day": 2,
+    "ring length": 15,
+    "forward steps a day": 8,
+    "backward steps a day": 6,
+    "sum of sizes": 14,
+    "holds members of": {
+     "Higgs-shaped": 1,
+     "carrier between copies": 2,
+     "copy 1": 1,
+     "copy 3": 1,
+     "copy 4": 1,
+     "mirror copy 1": 1,
+     "mirror copy 2": 1,
+     "mirror copy 4": 1,
+     "slab 5": 2,
+     "triplet of a ten": 4
+    }
+   },
+   {
+    "frames a day": -2,
+    "ring length": 15,
+    "forward steps a day": 6,
+    "backward steps a day": 8,
+    "sum of sizes": 14,
+    "holds members of": {
+     "Higgs-shaped": 2,
+     "colour's six": 2,
+     "copy 2": 1,
+     "copy 3": 2,
+     "copy 4": 1,
+     "mirror copy 1": 1,
+     "mirror copy 2": 2,
+     "mirror copy 3": 1,
+     "slab 4": 1,
+     "slab 5": 1,
+     "triplet of a ten": 1
+    }
+   },
+   {
+    "frames a day": -2,
+    "ring length": 15,
+    "forward steps a day": 6,
+    "backward steps a day": 8,
+    "sum of sizes": 14,
+    "holds members of": {
+     "Higgs-shaped": 1,
+     "carrier between copies": 2,
+     "copy 1": 1,
+     "copy 2": 1,
+     "copy 4": 1,
+     "mirror copy 1": 1,
+     "mirror copy 3": 1,
+     "mirror copy 4": 1,
+     "slab 5": 2,
+     "triplet of a ten": 4
+    }
+   },
+   {
+    "frames a day": 1,
+    "ring length": 30,
+    "forward steps a day": 8,
+    "backward steps a day": 8,
+    "sum of sizes": 17,
+    "holds members of": {
+     "Higgs-shaped": 4,
+     "carrier between copies": 3,
+     "copy 1": 2,
+     "copy 2": 2,
+     "copy 3": 2,
+     "copy 4": 2,
+     "mirror copy 1": 2,
+     "mirror copy 2": 2,
+     "mirror copy 3": 2,
+     "mirror copy 4": 2,
+     "slab 4": 2,
+     "slab 5": 2,
+     "triplet of a ten": 3
+    }
+   },
+   {
+    "frames a day": -1,
+    "ring length": 30,
+    "forward steps a day": 8,
+    "backward steps a day": 8,
+    "sum of sizes": 17,
+    "holds members of": {
+     "Higgs-shaped": 4,
+     "carrier between copies": 3,
+     "copy 1": 2,
+     "copy 2": 2,
+     "copy 3": 2,
+     "copy 4": 2,
+     "mirror copy 1": 2,
+     "mirror copy 2": 2,
+     "mirror copy 3": 2,
+     "mirror copy 4": 2,
+     "slab 4": 2,
+     "slab 5": 2,
+     "triplet of a ten": 3
+    }
+   },
+   {
+    "frames a day": 0,
+    "ring length": 2,
+    "forward steps a day": 15,
+    "backward steps a day": 15,
+    "sum of sizes": 30,
+    "holds members of": {
+     "Higgs-shaped": 2
+    }
+   },
+   {
+    "frames a day": 0,
+    "ring length": 3,
+    "forward steps a day": 10,
+    "backward steps a day": 10,
+    "sum of sizes": 20,
+    "holds members of": {
+     "mirror copy 2": 1,
+     "mirror copy 3": 1,
+     "triplet of a ten": 1
+    }
+   },
+   {
+    "frames a day": 0,
+    "ring length": 3,
+    "forward steps a day": 10,
+    "backward steps a day": 10,
+    "sum of sizes": 20,
+    "holds members of": {
+     "copy 2": 1,
+     "copy 3": 1,
+     "triplet of a ten": 1
+    }
+   },
+   {
+    "frames a day": 0,
+    "ring length": 5,
+    "forward steps a day": 6,
+    "backward steps a day": 6,
+    "sum of sizes": 12,
+    "holds members of": {
+     "mirror copy 1": 1,
+     "mirror copy 2": 1,
+     "mirror copy 3": 1,
+     "mirror copy 4": 1,
+     "slab 5": 1
+    }
+   },
+   {
+    "frames a day": 0,
+    "ring length": 5,
+    "forward steps a day": 6,
+    "backward steps a day": 6,
+    "sum of sizes": 12,
+    "holds members of": {
+     "copy 1": 1,
+     "copy 2": 1,
+     "copy 3": 1,
+     "copy 4": 1,
+     "slab 5": 1
+    }
+   },
+   {
+    "frames a day": 0,
+    "ring length": 5,
+    "forward steps a day": 6,
+    "backward steps a day": 6,
+    "sum of sizes": 12,
+    "holds members of": {
+     "Higgs-shaped": 1,
+     "mirror copy 1": 1,
+     "mirror copy 4": 1,
+     "triplet of a ten": 2
+    }
+   },
+   {
+    "frames a day": 0,
+    "ring length": 5,
+    "forward steps a day": 6,
+    "backward steps a day": 6,
+    "sum of sizes": 12,
+    "holds members of": {
+     "Higgs-shaped": 1,
+     "copy 1": 1,
+     "copy 4": 1,
+     "triplet of a ten": 2
+    }
+   }
+  ],
+  "member by member: copy: [frames a day, forward steps, backward steps]": {
+   "d first colour": {
+    "copy 1": [
+     0,
+     6,
+     6
+    ],
+    "copy 2": [
+     -1,
+     8,
+     8
+    ],
+    "copy 3": [
+     -2,
+     6,
+     8
+    ],
+    "copy 4": [
+     -3,
+     6,
+     9
+    ]
+   },
+   "d second colour": {
+    "copy 1": [
+     2,
+     8,
+     6
+    ],
+    "copy 2": [
+     1,
+     8,
+     8
+    ],
+    "copy 3": [
+     0,
+     6,
+     6
+    ],
+    "copy 4": [
+     -1,
+     8,
+     8
+    ]
+   },
+   "d third colour": {
+    "copy 1": [
+     4,
+     8,
+     4
+    ],
+    "copy 2": [
+     3,
+     9,
+     6
+    ],
+    "copy 3": [
+     2,
+     8,
+     6
+    ],
+    "copy 4": [
+     1,
+     8,
+     8
+    ]
+   },
+   "d^c first anticolour": {
+    "copy 1": [
+     4,
+     8,
+     4
+    ],
+    "copy 2": [
+     3,
+     9,
+     6
+    ],
+    "copy 3": [
+     2,
+     8,
+     6
+    ],
+    "copy 4": [
+     1,
+     8,
+     8
+    ]
+   },
+   "d^c second anticolour": {
+    "copy 1": [
+     2,
+     8,
+     6
+    ],
+    "copy 2": [
+     1,
+     8,
+     8
+    ],
+    "copy 3": [
+     0,
+     10,
+     10
+    ],
+    "copy 4": [
+     -1,
+     8,
+     8
+    ]
+   },
+   "d^c third anticolour": {
+    "copy 1": [
+     0,
+     6,
+     6
+    ],
+    "copy 2": [
+     -1,
+     8,
+     8
+    ],
+    "copy 3": [
+     -2,
+     6,
+     8
+    ],
+    "copy 4": [
+     -3,
+     6,
+     9
+    ]
+   },
+   "e ": {
+    "copy 1": [
+     6,
+     6,
+     0
+    ],
+    "copy 2": [
+     5,
+     10,
+     5
+    ],
+    "copy 3": [
+     4,
+     8,
+     4
+    ],
+    "copy 4": [
+     3,
+     9,
+     6
+    ]
+   },
+   "e^c ": {
+    "copy 1": [
+     -2,
+     6,
+     8
+    ],
+    "copy 2": [
+     -3,
+     6,
+     9
+    ],
+    "copy 3": [
+     -4,
+     4,
+     8
+    ],
+    "copy 4": [
+     -5,
+     5,
+     10
+    ]
+   },
+   "nu ": {
+    "copy 1": [
+     3,
+     9,
+     6
+    ],
+    "copy 2": [
+     2,
+     8,
+     6
+    ],
+    "copy 3": [
+     1,
+     8,
+     8
+    ],
+    "copy 4": [
+     0,
+     6,
+     6
+    ]
+   },
+   "nu^c ": {
+    "copy 1": [
+     -1,
+     8,
+     8
+    ],
+    "copy 2": [
+     -2,
+     6,
+     8
+    ],
+    "copy 3": [
+     -3,
+     6,
+     9
+    ],
+    "copy 4": [
+     -4,
+     4,
+     8
+    ]
+   },
+   "u first colour": {
+    "copy 1": [
+     -3,
+     6,
+     9
+    ],
+    "copy 2": [
+     -4,
+     4,
+     8
+    ],
+    "copy 3": [
+     -5,
+     5,
+     10
+    ],
+    "copy 4": [
+     -6,
+     0,
+     6
+    ]
+   },
+   "u second colour": {
+    "copy 1": [
+     -1,
+     8,
+     8
+    ],
+    "copy 2": [
+     -2,
+     6,
+     8
+    ],
+    "copy 3": [
+     -3,
+     6,
+     9
+    ],
+    "copy 4": [
+     -4,
+     4,
+     8
+    ]
+   },
+   "u third colour": {
+    "copy 1": [
+     1,
+     8,
+     8
+    ],
+    "copy 2": [
+     0,
+     6,
+     6
+    ],
+    "copy 3": [
+     -1,
+     8,
+     8
+    ],
+    "copy 4": [
+     -2,
+     6,
+     8
+    ]
+   },
+   "u^c first anticolour": {
+    "copy 1": [
+     5,
+     10,
+     5
+    ],
+    "copy 2": [
+     4,
+     8,
+     4
+    ],
+    "copy 3": [
+     3,
+     9,
+     6
+    ],
+    "copy 4": [
+     2,
+     8,
+     6
+    ]
+   },
+   "u^c second anticolour": {
+    "copy 1": [
+     3,
+     9,
+     6
+    ],
+    "copy 2": [
+     2,
+     8,
+     6
+    ],
+    "copy 3": [
+     1,
+     8,
+     8
+    ],
+    "copy 4": [
+     0,
+     6,
+     6
+    ]
+   },
+   "u^c third anticolour": {
+    "copy 1": [
+     1,
+     8,
+     8
+    ],
+    "copy 2": [
+     0,
+     10,
+     10
+    ],
+    "copy 3": [
+     -1,
+     8,
+     8
+    ],
+    "copy 4": [
+     -2,
+     6,
+     8
+    ]
+   }
+  },
+  "by copy": {
+   "copy 1": {
+    "members standing to step forward, turn by turn": [
+     0,
+     0,
+     16,
+     0,
+     4,
+     4,
+     5,
+     5,
+     5,
+     0,
+     5,
+     5,
+     8,
+     0,
+     5,
+     0,
+     8,
+     8,
+     1,
+     0,
+     8,
+     1,
+     11,
+     1,
+     1,
+     1,
+     11,
+     4,
+     4,
+     1
+    ],
+    "members standing to step back, turn by turn": [
+     0,
+     0,
+     0,
+     11,
+     4,
+     4,
+     1,
+     1,
+     1,
+     11,
+     1,
+     1,
+     0,
+     8,
+     1,
+     8,
+     0,
+     0,
+     5,
+     8,
+     0,
+     5,
+     0,
+     5,
+     5,
+     5,
+     0,
+     4,
+     4,
+     5
+    ],
+    "forward steps a day, backward steps a day, net": [
+     122,
+     98,
+     24
+    ],
+    "where its members stand over the day (16 x 30)": {
+     "Higgs-shaped": 43,
+     "carrier between copies": 26,
+     "colour's six": 8,
+     "copy 1": 54,
+     "copy 2": 38,
+     "copy 3": 28,
+     "copy 4": 30,
+     "mirror copy 1": 18,
+     "mirror copy 2": 22,
+     "mirror copy 3": 32,
+     "mirror copy 4": 42,
+     "slab 4": 23,
+     "slab 5": 42,
+     "the weak pair": 3,
+     "triplet of a ten": 71
+    }
+   },
+   "copy 2": {
+    "members standing to step forward, turn by turn": [
+     0,
+     16,
+     0,
+     5,
+     4,
+     4,
+     5,
+     5,
+     0,
+     5,
+     5,
+     5,
+     0,
+     8,
+     0,
+     8,
+     8,
+     0,
+     1,
+     8,
+     0,
+     11,
+     1,
+     1,
+     1,
+     11,
+     1,
+     4,
+     4,
+     1
+    ],
+    "members standing to step back, turn by turn": [
+     0,
+     0,
+     16,
+     1,
+     4,
+     4,
+     1,
+     1,
+     11,
+     1,
+     1,
+     1,
+     8,
+     0,
+     11,
+     0,
+     0,
+     8,
+     5,
+     0,
+     8,
+     0,
+     5,
+     5,
+     5,
+     0,
+     5,
+     4,
+     4,
+     5
+    ],
+    "forward steps a day, backward steps a day, net": [
+     122,
+     114,
+     8
+    ],
+    "where its members stand over the day (16 x 30)": {
+     "Higgs-shaped": 43,
+     "carrier between copies": 22,
+     "colour's six": 16,
+     "copy 1": 38,
+     "copy 2": 54,
+     "copy 3": 42,
+     "copy 4": 28,
+     "mirror copy 1": 22,
+     "mirror copy 2": 26,
+     "mirror copy 3": 38,
+     "mirror copy 4": 32,
+     "slab 4": 21,
+     "slab 5": 36,
+     "the weak pair": 3,
+     "triplet of a ten": 59
+    }
+   },
+   "copy 3": {
+    "members standing to step forward, turn by turn": [
+     16,
+     0,
+     0,
+     5,
+     4,
+     4,
+     5,
+     0,
+     5,
+     5,
+     5,
+     0,
+     8,
+     0,
+     5,
+     8,
+     0,
+     0,
+     11,
+     0,
+     8,
+     1,
+     1,
+     1,
+     11,
+     1,
+     1,
+     4,
+     4,
+     1
+    ],
+    "members standing to step back, turn by turn": [
+     0,
+     16,
+     0,
+     1,
+     4,
+     4,
+     1,
+     11,
+     1,
+     1,
+     1,
+     11,
+     0,
+     8,
+     1,
+     0,
+     8,
+     8,
+     0,
+     8,
+     0,
+     5,
+     5,
+     5,
+     0,
+     5,
+     5,
+     4,
+     4,
+     5
+    ],
+    "forward steps a day, backward steps a day, net": [
+     114,
+     122,
+     -8
+    ],
+    "where its members stand over the day (16 x 30)": {
+     "Higgs-shaped": 43,
+     "carrier between copies": 22,
+     "colour's six": 16,
+     "copy 1": 28,
+     "copy 2": 42,
+     "copy 3": 54,
+     "copy 4": 38,
+     "mirror copy 1": 32,
+     "mirror copy 2": 38,
+     "mirror copy 3": 26,
+     "mirror copy 4": 22,
+     "slab 4": 21,
+     "slab 5": 36,
+     "the weak pair": 3,
+     "triplet of a ten": 59
+    }
+   },
+   "copy 4": {
+    "members standing to step forward, turn by turn": [
+     0,
+     0,
+     0,
+     5,
+     4,
+     4,
+     0,
+     5,
+     5,
+     5,
+     0,
+     5,
+     0,
+     8,
+     5,
+     0,
+     0,
+     8,
+     1,
+     8,
+     0,
+     1,
+     1,
+     11,
+     1,
+     1,
+     1,
+     4,
+     4,
+     11
+    ],
+    "members standing to step back, turn by turn": [
+     16,
+     0,
+     0,
+     1,
+     4,
+     4,
+     11,
+     1,
+     1,
+     1,
+     11,
+     1,
+     8,
+     0,
+     1,
+     8,
+     8,
+     0,
+     5,
+     0,
+     8,
+     5,
+     5,
+     0,
+     5,
+     5,
+     5,
+     4,
+     4,
+     0
+    ],
+    "forward steps a day, backward steps a day, net": [
+     98,
+     122,
+     -24
+    ],
+    "where its members stand over the day (16 x 30)": {
+     "Higgs-shaped": 43,
+     "carrier between copies": 26,
+     "colour's six": 8,
+     "copy 1": 30,
+     "copy 2": 28,
+     "copy 3": 38,
+     "copy 4": 54,
+     "mirror copy 1": 42,
+     "mirror copy 2": 32,
+     "mirror copy 3": 22,
+     "mirror copy 4": 18,
+     "slab 4": 23,
+     "slab 5": 42,
+     "the weak pair": 3,
+     "triplet of a ten": 71
+    }
+   }
+  },
+  "gross steps a day depend on frames a day only (|f|: set of gross counts)": {
+   "0": [
+    12,
+    20,
+    30
+   ],
+   "1": [
+    16
+   ],
+   "2": [
+    14
+   ],
+   "3": [
+    15
+   ],
+   "4": [
+    12
+   ],
+   "5": [
+    15
+   ],
+   "6": [
+    6
+   ]
+  },
+  "what the closing mirror changes: number of node coefficients it changes on a root that steps": [
+   8
+  ],
+  "what a node mirror changes: at most one coefficient": true
+ },
+ "5_added_checks": {
+  "orbits of six (the tens): frame offset": {
+   "('Higgs-shaped', 'one slot alone (the opposite shape)', 'frame of the roots whose pair holds place 4, less the frame of those among places 1, 2, 3', -1)": 2,
+   "('Higgs-shaped', 'one slot left out (pair reads high)', 'frame of the roots whose pair holds place 4, less the frame of those among places 1, 2, 3', 1)": 2,
+   "('triplet of a ten', 'one slot alone (the opposite shape)', 'frame of the roots whose pair holds place 4, less the frame of those among places 1, 2, 3', -1)": 3,
+   "('triplet of a ten', 'one slot left out (pair reads high)', 'frame of the roots whose pair holds place 4, less the frame of those among places 1, 2, 3', 1)": 3
+  },
+  "a room vector that reads nought on place 0 moves every member of copy k by its reading on place k (four vectors tried)": true,
+  "dimension of the space of shifts that move each of the four copies as one piece": 3,
+  "the top root shift moves the copies 1..4 by": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    -1
+   ]
+  ],
+  "a carrier a->b as a shift moves the copies 1..4 by (carrier: moves)": {
+   "1->2": [
+    [
+     -1
+    ],
+    [
+     1
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "1->3": [
+    [
+     -1
+    ],
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     0
+    ]
+   ],
+   "1->4": [
+    [
+     -1
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "2->1": [
+    [
+     1
+    ],
+    [
+     -1
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "2->3": [
+    [
+     0
+    ],
+    [
+     -1
+    ],
+    [
+     1
+    ],
+    [
+     0
+    ]
+   ],
+   "2->4": [
+    [
+     0
+    ],
+    [
+     -1
+    ],
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "3->1": [
+    [
+     1
+    ],
+    [
+     0
+    ],
+    [
+     -1
+    ],
+    [
+     0
+    ]
+   ],
+   "3->2": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     -1
+    ],
+    [
+     0
+    ]
+   ],
+   "3->4": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     -1
+    ],
+    [
+     1
+    ]
+   ],
+   "4->1": [
+    [
+     1
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     -1
+    ]
+   ],
+   "4->2": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     0
+    ],
+    [
+     -1
+    ]
+   ],
+   "4->3": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     -1
+    ]
+   ]
+  },
+  "the rings at rest, turn by turn [name, hub level, frame step taken]": [
+   [
+    [
+     "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, second anticolour #25",
+     -1,
+     0
+    ],
+    [
+     "mirror of d(first anticolour) copy 1",
+     -1,
+     0
+    ],
+    [
+     "mirror of u(third anticolour) copy 2",
+     -1,
+     0
+    ],
+    [
+     "mirror of d(second anticolour) copy 3",
+     -1,
+     -1
+    ],
+    [
+     "mirror of u^c(second colour) copy 4",
+     4,
+     1
+    ]
+   ],
+   [
+    [
+     "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour #34",
+     1,
+     0
+    ],
+    [
+     "d(first colour) copy 1",
+     1,
+     0
+    ],
+    [
+     "u(third colour) copy 2",
+     1,
+     0
+    ],
+    [
+     "d(second colour) copy 3",
+     1,
+     1
+    ],
+    [
+     "u^c(second anticolour) copy 4",
+     -4,
+     -1
+    ]
+   ],
+   [
+    [
+     "mirror of d^c(third colour) copy 1",
+     -2,
+     0
+    ],
+    [
+     "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #84",
+     -2,
+     0
+    ],
+    [
+     "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #171",
+     -2,
+     -1
+    ],
+    [
+     "weakpair: in a weak pair with hypercharge plus a half, outside the copies #122",
+     3,
+     0
+    ],
+    [
+     "mirror of nu copy 4",
+     3,
+     1
+    ]
+   ],
+   [
+    [
+     "d^c(third anticolour) copy 1",
+     2,
+     0
+    ],
+    [
+     "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #113",
+     2,
+     0
+    ],
+    [
+     "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #194",
+     2,
+     1
+    ],
+    [
+     "weakpair: in a weak pair with hypercharge minus a half, outside the copies #75",
+     -3,
+     0
+    ],
+    [
+     "nu copy 4",
+     -3,
+     -1
+    ]
+   ],
+   [
+    [
+     "mirror of u^c(third colour) copy 2",
+     -2,
+     0
+    ],
+    [
+     "mirror of d^c(second colour) copy 3",
+     -2,
+     -1
+    ],
+    [
+     "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #228",
+     4,
+     1
+    ]
+   ],
+   [
+    [
+     "u^c(third anticolour) copy 2",
+     2,
+     0
+    ],
+    [
+     "d^c(second anticolour) copy 3",
+     2,
+     1
+    ],
+    [
+     "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #137",
+     -4,
+     -1
+    ]
+   ],
+   [
+    [
+     "weakpair: in a weak pair with hypercharge plus a half, outside the copies #153",
+     -3,
+     -1
+    ],
+    [
+     "weakpair: in a weak pair with hypercharge minus a half, outside the copies #212",
+     3,
+     1
+    ]
+   ]
+  ],
+  "frames a day of copy 5-k are minus those of copy k, as lists": true,
+  "own numbers (frames less the copy rung), sorted": [
+   "-4",
+   "-3",
+   "-2",
+   "-2",
+   "-1",
+   "-1",
+   "0",
+   "0",
+   "1",
+   "1",
+   "2",
+   "2",
+   "3",
+   "3",
+   "4",
+   "5"
+  ],
+  "members of copy 1 that stand as a mirror member of copy 4 at some turn (member: [turn, as what])": {
+   "d first colour": [],
+   "d second colour": [
+    [
+     10,
+     "mirror of u(third anticolour) copy 4"
+    ],
+    [
+     25,
+     "mirror of u(third anticolour) copy 4"
+    ]
+   ],
+   "d third colour": [
+    [
+     5,
+     "mirror of u(second anticolour) copy 4"
+    ],
+    [
+     14,
+     "mirror of nu^c copy 4"
+    ],
+    [
+     20,
+     "mirror of u(second anticolour) copy 4"
+    ]
+   ],
+   "d^c first anticolour": [
+    [
+     5,
+     "mirror of nu^c copy 4"
+    ],
+    [
+     11,
+     "mirror of u(second anticolour) copy 4"
+    ],
+    [
+     20,
+     "mirror of nu^c copy 4"
+    ]
+   ],
+   "d^c second anticolour": [
+    [
+     6,
+     "mirror of u^c(third colour) copy 4"
+    ],
+    [
+     21,
+     "mirror of u^c(third colour) copy 4"
+    ]
+   ],
+   "d^c third anticolour": [],
+   "e ": [
+    [
+     2,
+     "mirror of u(first anticolour) copy 4"
+    ],
+    [
+     7,
+     "mirror of u(first anticolour) copy 4"
+    ],
+    [
+     12,
+     "mirror of u(first anticolour) copy 4"
+    ]
+   ],
+   "e^c ": [
+    [
+     5,
+     "mirror of u^c(first colour) copy 4"
+    ],
+    [
+     20,
+     "mirror of u^c(first colour) copy 4"
+    ]
+   ],
+   "nu ": [
+    [
+     2,
+     "mirror of d^c(third colour) copy 4"
+    ],
+    [
+     12,
+     "mirror of d^c(third colour) copy 4"
+    ],
+    [
+     22,
+     "mirror of d^c(third colour) copy 4"
+    ]
+   ],
+   "nu^c ": [
+    [
+     4,
+     "mirror of d(third anticolour) copy 4"
+    ],
+    [
+     10,
+     "mirror of d^c(first colour) copy 4"
+    ]
+   ],
+   "u first colour": [
+    [
+     6,
+     "mirror of e copy 4"
+    ],
+    [
+     16,
+     "mirror of e copy 4"
+    ],
+    [
+     26,
+     "mirror of e copy 4"
+    ]
+   ],
+   "u second colour": [
+    [
+     10,
+     "mirror of d(third anticolour) copy 4"
+    ],
+    [
+     16,
+     "mirror of d^c(first colour) copy 4"
+    ]
+   ],
+   "u third colour": [
+    [
+     16,
+     "mirror of d^c(second colour) copy 4"
+    ],
+    [
+     20,
+     "mirror of d(second anticolour) copy 4"
+    ]
+   ],
+   "u^c first anticolour": [
+    [
+     4,
+     "mirror of e^c copy 4"
+    ],
+    [
+     10,
+     "mirror of e^c copy 4"
+    ],
+    [
+     16,
+     "mirror of e^c copy 4"
+    ]
+   ],
+   "u^c second anticolour": [
+    [
+     6,
+     "mirror of d(first anticolour) copy 4"
+    ],
+    [
+     16,
+     "mirror of d(first anticolour) copy 4"
+    ],
+    [
+     26,
+     "mirror of d(first anticolour) copy 4"
+    ]
+   ],
+   "u^c third anticolour": [
+    [
+     12,
+     "mirror of d^c(second colour) copy 4"
+    ],
+    [
+     16,
+     "mirror of d(second anticolour) copy 4"
+    ]
+   ]
+  },
+  "the furthest movers that are members hold exactly the two end copies of the ladder (of 256)": 256,
+  "the two end copies of the four copies ladder: orientations": {
+   "(1, 2)": 128,
+   "(1, 3)": 64,
+   "(1, 4)": 64
+  },
+  "(copy, member) at rest: orientations of 256": {
+   "(1, 'd')": 96,
+   "(1, 'd^c')": 64,
+   "(1, 'e')": 96,
+   "(1, 'nu')": 96,
+   "(1, 'u')": 96,
+   "(1, 'u^c')": 64,
+   "(2, 'd')": 112,
+   "(2, 'd^c')": 96,
+   "(2, 'e')": 48,
+   "(2, 'nu')": 48,
+   "(2, 'u')": 112,
+   "(2, 'u^c')": 96,
+   "(3, 'd')": 120,
+   "(3, 'd^c')": 112,
+   "(3, 'e')": 24,
+   "(3, 'nu')": 24,
+   "(3, 'u')": 120,
+   "(3, 'u^c')": 112,
+   "(4, 'd')": 120,
+   "(4, 'd^c')": 112,
+   "(4, 'e')": 24,
+   "(4, 'nu')": 24,
+   "(4, 'u')": 120,
+   "(4, 'u^c')": 112
+  },
+  "e copy 1 + u copy 4 (first colour): the sum reads on the room": [
+   "2/5",
+   "2/5",
+   "-3/5",
+   "-3/5",
+   "2/5"
+  ],
+  "and it equals minus (a member of copy 2 + a member of copy 3)?": true,
+  "the closing mirror moves the origin of a frame to": [
+   2,
+   3,
+   4,
+   6,
+   5,
+   4,
+   3,
+   2
+  ],
+  "points kept by the mirrors of nodes 7, 8 and closing: x0 is one (pairings with node 7, node 8, top root)": [
+   0,
+   0,
+   1
+  ]
+ },
+ "6_added_arrivals": {
+  "arrivals and next steps by copy": {
+   "copy 1": {
+    "the thing stood before as (where, frame step it took to arrive): count": {
+     "('copy 4', -1)": 5,
+     "('mirror copy 4', 1)": 1,
+     "('slab 5', 0)": 10
+    },
+    "frame step it takes next, standing as a member (step: members)": {
+     "0": 16
+    }
+   },
+   "copy 2": {
+    "the thing stood before as (where, frame step it took to arrive): count": {
+     "('Higgs-shaped', -1)": 2,
+     "('carrier between copies', 1)": 1,
+     "('copy 1', 0)": 10,
+     "('triplet of a ten', -1)": 3
+    },
+    "frame step it takes next, standing as a member (step: members)": {
+     "0": 16
+    }
+   },
+   "copy 3": {
+    "the thing stood before as (where, frame step it took to arrive): count": {
+     "('Higgs-shaped', -1)": 2,
+     "('carrier between copies', 1)": 1,
+     "('copy 2', 0)": 10,
+     "('triplet of a ten', -1)": 3
+    },
+    "frame step it takes next, standing as a member (step: members)": {
+     "1": 16
+    }
+   },
+   "copy 4": {
+    "the thing stood before as (where, frame step it took to arrive): count": {
+     "('Higgs-shaped', 0)": 2,
+     "('carrier between copies', 2)": 1,
+     "('copy 3', 1)": 10,
+     "('triplet of a ten', 0)": 3
+    },
+    "frame step it takes next, standing as a member (step: members)": {
+     "-1": 16
+    }
+   }
+  },
+  "names kept on arrival from copy 3 into copy 4": 0
+ }
+}

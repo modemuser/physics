@@ -1,0 +1,42 @@
+=== PART 1: INTRINSIC PHASES IN U5, D5, L5 (BEFORE e^{i a_f}) ===
+U: raw argTr/pi=+0.87484->+0.35412 | scaled argTr/pi=+0.76512->+0.24439
+   diag=[None, None, None] | offdiag={(0, 1): 0.419, (0, 2): -0.7969, (1, 0): 0.4447, (1, 2): -0.8022, (2, 0): -0.8622, (2, 1): -0.755}
+   arg det(M3,Ms)/pi=(-0.12526,+0.00000)
+D: raw argTr/pi=-0.91794->-0.61491 | scaled argTr/pi=+0.91681->-0.78016
+   diag=[None, 0.541, None] | offdiag={(0, 2): 0.372, (2, 0): -0.9168}
+   arg det(M3,Ms)/pi=(+0.93682,-0.16388)
+L: raw argTr/pi=+0.99038->-0.79192 | scaled argTr/pi=-0.91009->-0.69239
+   diag=[None, -0.8558, None] | offdiag={(0, 2): 0.2403, (2, 0): 0.9097}
+   arg det(M3,Ms)/pi=(-0.26097,-0.97492)
+[a=0] chi2=126617.598, max17=8.7287, dCKM=44.25, J=5.416e-05, arg det(Uc,Dc,Lc)/pi=(-0.5300,+0.9508,-0.2512)
+[5pA] chi2=2.714, max17=1.0124, dCKM=65.77, J=3.958e-05, arg det(Uc,Dc,Lc)/pi=(+0.6578,+0.9834,-0.2216)
+
+=== PART 2a: GENUINE COMPLEX PROPAGATOR & H_f / v_0 ABLATIONS ===
+  full_complex  : argTr/pi=(+0.8748,-0.9179,+0.9904) | chi2(0)=126617.6, chi2(5pA)=2.7
+  real_Hf_all   : argTr/pi=(+0.8944,-0.8526,+0.9803) | chi2(0)=1267737.9, chi2(5pA)=1201332.2
+  real_v0_all   : argTr/pi=(-0.0165,-0.0679,+0.0191) | chi2(0)=623749.7, chi2(5pA)=580951.4
+  real_Hf_3H_H3 : argTr/pi=(-0.8970,-0.9218,+0.8569) | chi2(0)=1154619.8, chi2(5pA)=849934.4
+  nonconj_MT_inv: argTr_DL/pi=(-0.7707,-0.9633) | chi2(a_u=0)=176412.2 -> FAIL
+
+=== PART 2b: v_0 ORBIT PHASES ON {P_cp, CROSS, P_0} (Y = a+b+h) ===
+  U h=(Pcp,CROSS,CROSS,P0); D,L h=(P0,CROSS[3..8]+0[9],CROSS,Pcp) => a_d==a_l==-a_u
+  2p fit (phi_cp,phi_X)/pi=(+0.3985,-0.5819): chi2=28827.05, max17=1.8576, ind_sch={'arg_tr_U_pi': 0.43714, 'arg_tr_D_pi': -0.48024, 'arg_tr_L_pi': -0.57192} -> FAIL
+
+=== PART 2c: SU(5) -> 3 + 2 HYPERCHARGE / COLOUR-WEAK HOLONOMY ===
+  SU5_5=3+2_(-1,+3/5,+2/5)  : chi2_1p=    35.10 (max17=1.0154), chi2_4p=   11.82, th/pi=+0.5184, a/pi=[-0.5184, 0.311, 0.2073]
+  SU5_naive_(-2,+1,+1)      : chi2_1p=   676.76 (max17=1.0395), chi2_4p=  188.80, th/pi=+0.2660, a/pi=[-0.5321, 0.266, 0.266]
+  SM_Y_R_(-2/3,+1/3,-1/2)   : chi2_1p= 86768.64 (max17=1.7156), chi2_4p=81313.32, th/pi=+0.8026, a/pi=[-0.535, 0.2675, -0.4013]
+  SM_Qem_(+2/3,-1/3,-1)     : chi2_1p= 65116.82 (max17=4.1072), chi2_4p= 5034.00, th/pi=-0.6885, a/pi=[-0.459, 0.2295, 0.6885]
+
+=== PART 2d: E_8 COXETER TICK W EIGENPHASES (2pi/2, 2pi/3, 2pi/5) ===
+  W-spec QU : 0.0pi:0.533, 0.4pi:5.789, 0.6667pi:8.667, 0.8pi:2.211, 1.0pi:7.000
+  W-spec UC : 0.0pi:8.533, 0.4pi:5.789, 0.6667pi:8.667, 0.8pi:2.211, 1.0pi:0.000
+  W-spec QD : 0.0pi:0.533, 0.4pi:5.789, 0.6667pi:8.667, 0.8pi:2.211, 1.0pi:7.000
+  W-spec DC : 0.0pi:2.133, 0.4pi:8.683, 0.6667pi:8.667, 0.8pi:3.317, 1.0pi:0.000
+  W-spec EC : 0.0pi:19.200, 0.4pi:5.789, 0.6667pi:0.000, 0.8pi:2.211, 1.0pi:0.000
+  W-spec LM : 0.0pi:4.800, 0.4pi:8.683, 0.6667pi:0.000, 0.8pi:3.317, 1.0pi:7.000
+  W-spec m4X: 0.0pi:0.000, 0.4pi:8.000, 0.6667pi:0.000, 0.8pi:8.000, 1.0pi:0.000
+  tick_h_mod30  : chi2_1p= 35166.22, th/pi=-1.6919, ind_sch={'arg_tr_U_pi': 0.23396, 'arg_tr_D_pi': 0.9986, 'arg_tr_L_pi': -0.97366} -> FAIL
+  W_2pi5_h      : chi2_1p= 80107.49, th/pi=+0.4931, ind_sch={'arg_tr_U_pi': -0.77665, 'arg_tr_D_pi': -0.98634, 'arg_tr_L_pi': -0.61505} -> FAIL
+
+Elapsed: 0.32s

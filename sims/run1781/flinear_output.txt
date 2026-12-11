@@ -1,0 +1,12 @@
+[Koide both|hop|down/up 1.0] no t in [-0.6, 0.6]: max |V_us| 0.000
+[Koide both|hop|down/up 0.65] no t in [-0.6, 0.6]: max |V_us| 0.113
+[Koide both|hop|down/up 1.5] no t in [-0.6, 0.6]: max |V_us| 0.106
+[Koide both|whole|down/up 1.0] no t in [-0.6, 0.6]: max |V_us| 0.000
+[Koide both|whole|down/up 0.65] no t in [-0.6, 0.6]: max |V_us| 0.106
+[Koide both|whole|down/up 1.5] no t in [-0.6, 0.6]: max |V_us| 0.100
+[quark fits|hop|down/up 1.0] no t in [-0.6, 0.6]: max |V_us| 0.097
+[quark fits|hop|down/up 0.65] no t in [-0.6, 0.6]: max |V_us| 0.200
+[quark fits|hop|down/up 1.5] no t in [-0.6, 0.6]: max |V_us| 0.018
+[quark fits|whole|down/up 1.0] no t in [-0.6, 0.6]: max |V_us| 0.087
+[quark fits|whole|down/up 0.65] no t in [-0.6, 0.6]: max |V_us| 0.182
+[quark fits|whole|down/up 1.5] no t in [-0.6, 0.6]: max |V_us| 0.102

@@ -1,0 +1,3531 @@
+{
+ "0_checks": {
+  "F and G agree with the stack mirrors of tower/stack.py (base +1)": true,
+  "F as five single stack mirrors, either base": true,
+  "T0 is the day of five first, base +1 (frames a day = pairing with T0)": true
+ },
+ "1_bits": {
+  "M commutes with F (either base) and with G": true,
+  "M commutes with each of the nine mirrors (either base)": true,
+  "J F(b) J = F(-b) and J G J = G": true,
+  "N F(b) N = F(-b) and N G N = G": true,
+  "N commutes with F for one base": false,
+  "J commutes with F for one base": false,
+  "points, five then four, thirty times: every point moves by": [
+   -1,
+   0,
+   0,
+   -3,
+   0,
+   -2,
+   0,
+   -1
+  ],
+  "run 1393 forward (frames a day = + pairing with that), five first named on points": [
+   -1,
+   0,
+   0,
+   -3,
+   0,
+   -2,
+   0,
+   -1
+  ],
+  "stack roots, five first: frames a day = pairing with": [
+   1,
+   0,
+   0,
+   3,
+   0,
+   2,
+   0,
+   1
+  ],
+  "stack roots, four first: frames a day = pairing with": [
+   -1,
+   0,
+   0,
+   -3,
+   0,
+   -2,
+   0,
+   -1
+  ],
+  "run 1393's forward with five first = stack roots with FOUR first, for all 240": true,
+  "sixteen settings": [
+   {
+    "which half first": "five",
+    "matter sign": 1,
+    "base": 1,
+    "frame sign": 1,
+    "sigma = m*b*s": 1,
+    "day vector against the names": [
+     1,
+     0,
+     0,
+     3,
+     0,
+     2,
+     0,
+     1
+    ],
+    "day = this sign times T0": 1,
+    "copy sums of frames a day (copies 1..4)": [
+     24,
+     -24,
+     8,
+     -8
+    ],
+    "frame step of a member standing in copy 1..4 when the five is done": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      1
+     ],
+     "4": [
+      -1
+     ]
+    },
+    "first frame steps of the things read as copy 1..4 (the first five-half)": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      1
+     ],
+     "4": [
+      -1
+     ]
+    },
+    "fourth seat (orbit size, frames of namesakes in copies 1,2,3, frame in copy 4)": [
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    ],
+    "table class": 0
+   },
+   {
+    "which half first": "five",
+    "matter sign": 1,
+    "base": 1,
+    "frame sign": -1,
+    "sigma = m*b*s": -1,
+    "day vector against the names": [
+     -1,
+     0,
+     0,
+     -3,
+     0,
+     -2,
+     0,
+     -1
+    ],
+    "day = this sign times T0": -1,
+    "copy sums of frames a day (copies 1..4)": [
+     -24,
+     24,
+     -8,
+     8
+    ],
+    "frame step of a member standing in copy 1..4 when the five is done": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      -1
+     ],
+     "4": [
+      1
+     ]
+    },
+    "first frame steps of the things read as copy 1..4 (the first five-half)": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      -1
+     ],
+     "4": [
+      1
+     ]
+    },
+    "fourth seat (orbit size, frames of namesakes in copies 1,2,3, frame in copy 4)": [
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       -1
+      ]
+     ]
+    ],
+    "table class": 1
+   },
+   {
+    "which half first": "five",
+    "matter sign": 1,
+    "base": -1,
+    "frame sign": 1,
+    "sigma = m*b*s": -1,
+    "day vector against the names": [
+     -1,
+     0,
+     0,
+     -3,
+     0,
+     -2,
+     0,
+     -1
+    ],
+    "day = this sign times T0": -1,
+    "copy sums of frames a day (copies 1..4)": [
+     -24,
+     24,
+     -8,
+     8
+    ],
+    "frame step of a member standing in copy 1..4 when the five is done": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      -1
+     ],
+     "4": [
+      1
+     ]
+    },
+    "first frame steps of the things read as copy 1..4 (the first five-half)": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      -1
+     ],
+     "4": [
+      1
+     ]
+    },
+    "fourth seat (orbit size, frames of namesakes in copies 1,2,3, frame in copy 4)": [
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       -1
+      ]
+     ]
+    ],
+    "table class": 1
+   },
+   {
+    "which half first": "five",
+    "matter sign": 1,
+    "base": -1,
+    "frame sign": -1,
+    "sigma = m*b*s": 1,
+    "day vector against the names": [
+     1,
+     0,
+     0,
+     3,
+     0,
+     2,
+     0,
+     1
+    ],
+    "day = this sign times T0": 1,
+    "copy sums of frames a day (copies 1..4)": [
+     24,
+     -24,
+     8,
+     -8
+    ],
+    "frame step of a member standing in copy 1..4 when the five is done": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      1
+     ],
+     "4": [
+      -1
+     ]
+    },
+    "first frame steps of the things read as copy 1..4 (the first five-half)": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      1
+     ],
+     "4": [
+      -1
+     ]
+    },
+    "fourth seat (orbit size, frames of namesakes in copies 1,2,3, frame in copy 4)": [
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    ],
+    "table class": 0
+   },
+   {
+    "which half first": "five",
+    "matter sign": -1,
+    "base": 1,
+    "frame sign": 1,
+    "sigma = m*b*s": -1,
+    "day vector against the names": [
+     -1,
+     0,
+     0,
+     -3,
+     0,
+     -2,
+     0,
+     -1
+    ],
+    "day = this sign times T0": -1,
+    "copy sums of frames a day (copies 1..4)": [
+     -24,
+     24,
+     -8,
+     8
+    ],
+    "frame step of a member standing in copy 1..4 when the five is done": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      -1
+     ],
+     "4": [
+      1
+     ]
+    },
+    "first frame steps of the things read as copy 1..4 (the first five-half)": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      -1
+     ],
+     "4": [
+      1
+     ]
+    },
+    "fourth seat (orbit size, frames of namesakes in copies 1,2,3, frame in copy 4)": [
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       -1
+      ]
+     ]
+    ],
+    "table class": 1
+   },
+   {
+    "which half first": "five",
+    "matter sign": -1,
+    "base": 1,
+    "frame sign": -1,
+    "sigma = m*b*s": 1,
+    "day vector against the names": [
+     1,
+     0,
+     0,
+     3,
+     0,
+     2,
+     0,
+     1
+    ],
+    "day = this sign times T0": 1,
+    "copy sums of frames a day (copies 1..4)": [
+     24,
+     -24,
+     8,
+     -8
+    ],
+    "frame step of a member standing in copy 1..4 when the five is done": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      1
+     ],
+     "4": [
+      -1
+     ]
+    },
+    "first frame steps of the things read as copy 1..4 (the first five-half)": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      1
+     ],
+     "4": [
+      -1
+     ]
+    },
+    "fourth seat (orbit size, frames of namesakes in copies 1,2,3, frame in copy 4)": [
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    ],
+    "table class": 0
+   },
+   {
+    "which half first": "five",
+    "matter sign": -1,
+    "base": -1,
+    "frame sign": 1,
+    "sigma = m*b*s": 1,
+    "day vector against the names": [
+     1,
+     0,
+     0,
+     3,
+     0,
+     2,
+     0,
+     1
+    ],
+    "day = this sign times T0": 1,
+    "copy sums of frames a day (copies 1..4)": [
+     24,
+     -24,
+     8,
+     -8
+    ],
+    "frame step of a member standing in copy 1..4 when the five is done": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      1
+     ],
+     "4": [
+      -1
+     ]
+    },
+    "first frame steps of the things read as copy 1..4 (the first five-half)": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      1
+     ],
+     "4": [
+      -1
+     ]
+    },
+    "fourth seat (orbit size, frames of namesakes in copies 1,2,3, frame in copy 4)": [
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    ],
+    "table class": 0
+   },
+   {
+    "which half first": "five",
+    "matter sign": -1,
+    "base": -1,
+    "frame sign": -1,
+    "sigma = m*b*s": -1,
+    "day vector against the names": [
+     -1,
+     0,
+     0,
+     -3,
+     0,
+     -2,
+     0,
+     -1
+    ],
+    "day = this sign times T0": -1,
+    "copy sums of frames a day (copies 1..4)": [
+     -24,
+     24,
+     -8,
+     8
+    ],
+    "frame step of a member standing in copy 1..4 when the five is done": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      -1
+     ],
+     "4": [
+      1
+     ]
+    },
+    "first frame steps of the things read as copy 1..4 (the first five-half)": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      -1
+     ],
+     "4": [
+      1
+     ]
+    },
+    "fourth seat (orbit size, frames of namesakes in copies 1,2,3, frame in copy 4)": [
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       -1
+      ]
+     ]
+    ],
+    "table class": 1
+   },
+   {
+    "which half first": "four",
+    "matter sign": 1,
+    "base": 1,
+    "frame sign": 1,
+    "sigma = m*b*s": 1,
+    "day vector against the names": [
+     -1,
+     0,
+     0,
+     -3,
+     0,
+     -2,
+     0,
+     -1
+    ],
+    "day = this sign times T0": -1,
+    "copy sums of frames a day (copies 1..4)": [
+     -24,
+     24,
+     -8,
+     8
+    ],
+    "frame step of a member standing in copy 1..4 when the five is done": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      1
+     ],
+     "4": [
+      -1
+     ]
+    },
+    "first frame steps of the things read as copy 1..4 (the first five-half)": {
+     "1": [
+      0
+     ],
+     "2": [
+      1
+     ],
+     "3": [
+      0
+     ],
+     "4": [
+      -1
+     ]
+    },
+    "fourth seat (orbit size, frames of namesakes in copies 1,2,3, frame in copy 4)": [
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    ],
+    "table class": 2
+   },
+   {
+    "which half first": "four",
+    "matter sign": 1,
+    "base": 1,
+    "frame sign": -1,
+    "sigma = m*b*s": -1,
+    "day vector against the names": [
+     1,
+     0,
+     0,
+     3,
+     0,
+     2,
+     0,
+     1
+    ],
+    "day = this sign times T0": 1,
+    "copy sums of frames a day (copies 1..4)": [
+     24,
+     -24,
+     8,
+     -8
+    ],
+    "frame step of a member standing in copy 1..4 when the five is done": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      -1
+     ],
+     "4": [
+      1
+     ]
+    },
+    "first frame steps of the things read as copy 1..4 (the first five-half)": {
+     "1": [
+      0
+     ],
+     "2": [
+      -1
+     ],
+     "3": [
+      0
+     ],
+     "4": [
+      1
+     ]
+    },
+    "fourth seat (orbit size, frames of namesakes in copies 1,2,3, frame in copy 4)": [
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       -1
+      ]
+     ]
+    ],
+    "table class": 3
+   },
+   {
+    "which half first": "four",
+    "matter sign": 1,
+    "base": -1,
+    "frame sign": 1,
+    "sigma = m*b*s": -1,
+    "day vector against the names": [
+     1,
+     0,
+     0,
+     3,
+     0,
+     2,
+     0,
+     1
+    ],
+    "day = this sign times T0": 1,
+    "copy sums of frames a day (copies 1..4)": [
+     24,
+     -24,
+     8,
+     -8
+    ],
+    "frame step of a member standing in copy 1..4 when the five is done": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      -1
+     ],
+     "4": [
+      1
+     ]
+    },
+    "first frame steps of the things read as copy 1..4 (the first five-half)": {
+     "1": [
+      0
+     ],
+     "2": [
+      -1
+     ],
+     "3": [
+      0
+     ],
+     "4": [
+      1
+     ]
+    },
+    "fourth seat (orbit size, frames of namesakes in copies 1,2,3, frame in copy 4)": [
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       -1
+      ]
+     ]
+    ],
+    "table class": 3
+   },
+   {
+    "which half first": "four",
+    "matter sign": 1,
+    "base": -1,
+    "frame sign": -1,
+    "sigma = m*b*s": 1,
+    "day vector against the names": [
+     -1,
+     0,
+     0,
+     -3,
+     0,
+     -2,
+     0,
+     -1
+    ],
+    "day = this sign times T0": -1,
+    "copy sums of frames a day (copies 1..4)": [
+     -24,
+     24,
+     -8,
+     8
+    ],
+    "frame step of a member standing in copy 1..4 when the five is done": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      1
+     ],
+     "4": [
+      -1
+     ]
+    },
+    "first frame steps of the things read as copy 1..4 (the first five-half)": {
+     "1": [
+      0
+     ],
+     "2": [
+      1
+     ],
+     "3": [
+      0
+     ],
+     "4": [
+      -1
+     ]
+    },
+    "fourth seat (orbit size, frames of namesakes in copies 1,2,3, frame in copy 4)": [
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    ],
+    "table class": 2
+   },
+   {
+    "which half first": "four",
+    "matter sign": -1,
+    "base": 1,
+    "frame sign": 1,
+    "sigma = m*b*s": -1,
+    "day vector against the names": [
+     1,
+     0,
+     0,
+     3,
+     0,
+     2,
+     0,
+     1
+    ],
+    "day = this sign times T0": 1,
+    "copy sums of frames a day (copies 1..4)": [
+     24,
+     -24,
+     8,
+     -8
+    ],
+    "frame step of a member standing in copy 1..4 when the five is done": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      -1
+     ],
+     "4": [
+      1
+     ]
+    },
+    "first frame steps of the things read as copy 1..4 (the first five-half)": {
+     "1": [
+      0
+     ],
+     "2": [
+      -1
+     ],
+     "3": [
+      0
+     ],
+     "4": [
+      1
+     ]
+    },
+    "fourth seat (orbit size, frames of namesakes in copies 1,2,3, frame in copy 4)": [
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       -1
+      ]
+     ]
+    ],
+    "table class": 3
+   },
+   {
+    "which half first": "four",
+    "matter sign": -1,
+    "base": 1,
+    "frame sign": -1,
+    "sigma = m*b*s": 1,
+    "day vector against the names": [
+     -1,
+     0,
+     0,
+     -3,
+     0,
+     -2,
+     0,
+     -1
+    ],
+    "day = this sign times T0": -1,
+    "copy sums of frames a day (copies 1..4)": [
+     -24,
+     24,
+     -8,
+     8
+    ],
+    "frame step of a member standing in copy 1..4 when the five is done": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      1
+     ],
+     "4": [
+      -1
+     ]
+    },
+    "first frame steps of the things read as copy 1..4 (the first five-half)": {
+     "1": [
+      0
+     ],
+     "2": [
+      1
+     ],
+     "3": [
+      0
+     ],
+     "4": [
+      -1
+     ]
+    },
+    "fourth seat (orbit size, frames of namesakes in copies 1,2,3, frame in copy 4)": [
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    ],
+    "table class": 2
+   },
+   {
+    "which half first": "four",
+    "matter sign": -1,
+    "base": -1,
+    "frame sign": 1,
+    "sigma = m*b*s": 1,
+    "day vector against the names": [
+     -1,
+     0,
+     0,
+     -3,
+     0,
+     -2,
+     0,
+     -1
+    ],
+    "day = this sign times T0": -1,
+    "copy sums of frames a day (copies 1..4)": [
+     -24,
+     24,
+     -8,
+     8
+    ],
+    "frame step of a member standing in copy 1..4 when the five is done": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      1
+     ],
+     "4": [
+      -1
+     ]
+    },
+    "first frame steps of the things read as copy 1..4 (the first five-half)": {
+     "1": [
+      0
+     ],
+     "2": [
+      1
+     ],
+     "3": [
+      0
+     ],
+     "4": [
+      -1
+     ]
+    },
+    "fourth seat (orbit size, frames of namesakes in copies 1,2,3, frame in copy 4)": [
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    ],
+    "table class": 2
+   },
+   {
+    "which half first": "four",
+    "matter sign": -1,
+    "base": -1,
+    "frame sign": -1,
+    "sigma = m*b*s": -1,
+    "day vector against the names": [
+     1,
+     0,
+     0,
+     3,
+     0,
+     2,
+     0,
+     1
+    ],
+    "day = this sign times T0": 1,
+    "copy sums of frames a day (copies 1..4)": [
+     24,
+     -24,
+     8,
+     -8
+    ],
+    "frame step of a member standing in copy 1..4 when the five is done": {
+     "1": [
+      0
+     ],
+     "2": [
+      0
+     ],
+     "3": [
+      -1
+     ],
+     "4": [
+      1
+     ]
+    },
+    "first frame steps of the things read as copy 1..4 (the first five-half)": {
+     "1": [
+      0
+     ],
+     "2": [
+      -1
+     ],
+     "3": [
+      0
+     ],
+     "4": [
+      1
+     ]
+    },
+    "fourth seat (orbit size, frames of namesakes in copies 1,2,3, frame in copy 4)": [
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       -1
+      ]
+     ]
+    ],
+    "table class": 3
+   }
+  ],
+  "number of classes of full named tables (240 things, 60 half-steps)": 4,
+  "class sizes": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "a class is exactly (which half first, sigma)": true,
+  "the day vector depends only on (half first) x sigma": true,
+  "the fourth seat depends only on sigma": true,
+  "the step at the five by the name stood as depends only on sigma": true,
+  "backward from the cut = four first: history of x at k = history (five first) of F x at k+1, all 240, k 0..59": true,
+  "at even k: history (four first) of x = F applied to history (five first) of F x": true,
+  "the same with G: history (five first) of x at even k = G applied to history (four first) of G x": true,
+  "F sends members to members, mirrors to mirrors (counts)": [
+   64,
+   64
+  ],
+  "G sends members to: members, mirrors, other": [
+   35,
+   1,
+   28
+  ],
+  "G: the members sent to mirror members": [
+   "nu^c copy 1 -> mirror of nu^c copy 1"
+  ],
+  "k (1..60) with N c^k N = c^-k on stack roots": [
+   30,
+   60
+  ],
+  "k (1..60) with J c^k J = c^-k": [
+   30,
+   60
+  ],
+  "half-steps k (1..120) with N (k half-steps, five first) N = k half-steps four first": [
+   60,
+   120
+  ],
+  "the chain's sixteen as renamings": [
+   {
+    "map": "identity",
+    "where it sends, by name: e copy 1; u first colour copy 3; nu^c copy 4": [
+     "e copy 1",
+     "u(first colour) copy 3",
+     "nu^c copy 4"
+    ],
+    "day vector against the new names": [
+     1,
+     0,
+     0,
+     3,
+     0,
+     2,
+     0,
+     1
+    ],
+    "its square": 30,
+    "frames a day of e copy 1, nu copy 1, e copy 4": [
+     3,
+     0,
+     1
+    ],
+    "copy sums of frames a day": [
+     24,
+     -24,
+     8,
+     -8
+    ],
+    "the 64 members frames a day are the same multiset as before": true,
+    "how many of the 64 members keep their own frames a day": 64,
+    "frame step at the five of the things named copy 1..4": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      -1
+     ]
+    ],
+    "fourth seat (frames of namesakes in 1,2,3; in 4)": [
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    ],
+    "commutes with both halves, frame kept": true,
+    "commutes with both halves, frame turned over": false
+   },
+   {
+    "map": "minus one",
+    "where it sends, by name: e copy 1; u first colour copy 3; nu^c copy 4": [
+     "mirror of e copy 1",
+     "mirror of u(first anticolour) copy 3",
+     "mirror of nu^c copy 4"
+    ],
+    "day vector against the new names": [
+     -1,
+     0,
+     0,
+     -3,
+     0,
+     -2,
+     0,
+     -1
+    ],
+    "its square": 30,
+    "frames a day of e copy 1, nu copy 1, e copy 4": [
+     -3,
+     0,
+     -1
+    ],
+    "copy sums of frames a day": [
+     -24,
+     24,
+     -8,
+     8
+    ],
+    "the 64 members frames a day are the same multiset as before": true,
+    "how many of the 64 members keep their own frames a day": 8,
+    "frame step at the five of the things named copy 1..4": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      -1
+     ],
+     [
+      1
+     ]
+    ],
+    "fourth seat (frames of namesakes in 1,2,3; in 4)": [
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       -1
+      ]
+     ]
+    ],
+    "commutes with both halves, frame kept": false,
+    "commutes with both halves, frame turned over": true
+   },
+   {
+    "map": "top root mirror",
+    "where it sends, by name: e copy 1; u first colour copy 3; nu^c copy 4": [
+     "e copy 1",
+     "u(first colour) copy 4",
+     "nu^c copy 3"
+    ],
+    "day vector against the new names": [
+     -1,
+     -3,
+     -4,
+     -3,
+     -5,
+     -2,
+     -3,
+     -1
+    ],
+    "its square": 30,
+    "frames a day of e copy 1, nu copy 1, e copy 4": [
+     3,
+     0,
+     2
+    ],
+    "copy sums of frames a day": [
+     24,
+     -24,
+     -8,
+     8
+    ],
+    "the 64 members frames a day are the same multiset as before": true,
+    "how many of the 64 members keep their own frames a day": 32,
+    "frame step at the five of the things named copy 1..4": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      -1
+     ],
+     [
+      1
+     ]
+    ],
+    "fourth seat (frames of namesakes in 1,2,3; in 4)": [
+     [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    ],
+    "commutes with both halves, frame kept": false,
+    "commutes with both halves, frame turned over": false
+   },
+   {
+    "map": "top root mirror x minus one",
+    "where it sends, by name: e copy 1; u first colour copy 3; nu^c copy 4": [
+     "mirror of e copy 1",
+     "mirror of u(first anticolour) copy 4",
+     "mirror of nu^c copy 3"
+    ],
+    "day vector against the new names": [
+     1,
+     3,
+     4,
+     3,
+     5,
+     2,
+     3,
+     1
+    ],
+    "its square": 30,
+    "frames a day of e copy 1, nu copy 1, e copy 4": [
+     -3,
+     0,
+     -2
+    ],
+    "copy sums of frames a day": [
+     -24,
+     24,
+     8,
+     -8
+    ],
+    "the 64 members frames a day are the same multiset as before": true,
+    "how many of the 64 members keep their own frames a day": 4,
+    "frame step at the five of the things named copy 1..4": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      -1
+     ]
+    ],
+    "fourth seat (frames of namesakes in 1,2,3; in 4)": [
+     [
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0
+      ]
+     ]
+    ],
+    "commutes with both halves, frame kept": false,
+    "commutes with both halves, frame turned over": false
+   },
+   {
+    "map": "node 2 mirror",
+    "where it sends, by name: e copy 1; u first colour copy 3; nu^c copy 4": [
+     "nu copy 1",
+     "d(first colour) copy 3",
+     "nu^c copy 4"
+    ],
+    "day vector against the new names": [
+     1,
+     3,
+     0,
+     3,
+     0,
+     2,
+     0,
+     1
+    ],
+    "its square": 30,
+    "frames a day of e copy 1, nu copy 1, e copy 4": [
+     0,
+     3,
+     -2
+    ],
+    "copy sums of frames a day": [
+     24,
+     -24,
+     8,
+     -8
+    ],
+    "the 64 members frames a day are the same multiset as before": true,
+    "how many of the 64 members keep their own frames a day": 32,
+    "frame step at the five of the things named copy 1..4": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      -1
+     ]
+    ],
+    "fourth seat (frames of namesakes in 1,2,3; in 4)": [
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    ],
+    "commutes with both halves, frame kept": false,
+    "commutes with both halves, frame turned over": false
+   },
+   {
+    "map": "node 2 mirror x minus one",
+    "where it sends, by name: e copy 1; u first colour copy 3; nu^c copy 4": [
+     "mirror of nu copy 1",
+     "mirror of d(first anticolour) copy 3",
+     "mirror of nu^c copy 4"
+    ],
+    "day vector against the new names": [
+     -1,
+     -3,
+     0,
+     -3,
+     0,
+     -2,
+     0,
+     -1
+    ],
+    "its square": 30,
+    "frames a day of e copy 1, nu copy 1, e copy 4": [
+     0,
+     -3,
+     2
+    ],
+    "copy sums of frames a day": [
+     -24,
+     24,
+     -8,
+     8
+    ],
+    "the 64 members frames a day are the same multiset as before": true,
+    "how many of the 64 members keep their own frames a day": 2,
+    "frame step at the five of the things named copy 1..4": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      -1
+     ],
+     [
+      1
+     ]
+    ],
+    "fourth seat (frames of namesakes in 1,2,3; in 4)": [
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       -1
+      ]
+     ]
+    ],
+    "commutes with both halves, frame kept": false,
+    "commutes with both halves, frame turned over": false
+   },
+   {
+    "map": "node 2 mirror x top root mirror",
+    "where it sends, by name: e copy 1; u first colour copy 3; nu^c copy 4": [
+     "nu copy 1",
+     "d(first colour) copy 4",
+     "nu^c copy 3"
+    ],
+    "day vector against the new names": [
+     -1,
+     0,
+     -4,
+     -3,
+     -5,
+     -2,
+     -3,
+     -1
+    ],
+    "its square": 30,
+    "frames a day of e copy 1, nu copy 1, e copy 4": [
+     0,
+     3,
+     -1
+    ],
+    "copy sums of frames a day": [
+     24,
+     -24,
+     -8,
+     8
+    ],
+    "the 64 members frames a day are the same multiset as before": true,
+    "how many of the 64 members keep their own frames a day": 16,
+    "frame step at the five of the things named copy 1..4": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      -1
+     ],
+     [
+      1
+     ]
+    ],
+    "fourth seat (frames of namesakes in 1,2,3; in 4)": [
+     [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    ],
+    "commutes with both halves, frame kept": false,
+    "commutes with both halves, frame turned over": false
+   },
+   {
+    "map": "node 2 mirror x top root mirror x minus one",
+    "where it sends, by name: e copy 1; u first colour copy 3; nu^c copy 4": [
+     "mirror of nu copy 1",
+     "mirror of d(first anticolour) copy 4",
+     "mirror of nu^c copy 3"
+    ],
+    "day vector against the new names": [
+     1,
+     0,
+     4,
+     3,
+     5,
+     2,
+     3,
+     1
+    ],
+    "its square": 30,
+    "frames a day of e copy 1, nu copy 1, e copy 4": [
+     0,
+     -3,
+     1
+    ],
+    "copy sums of frames a day": [
+     -24,
+     24,
+     8,
+     -8
+    ],
+    "the 64 members frames a day are the same multiset as before": true,
+    "how many of the 64 members keep their own frames a day": 8,
+    "frame step at the five of the things named copy 1..4": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      -1
+     ]
+    ],
+    "fourth seat (frames of namesakes in 1,2,3; in 4)": [
+     [
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0
+      ]
+     ]
+    ],
+    "commutes with both halves, frame kept": false,
+    "commutes with both halves, frame turned over": false
+   },
+   {
+    "map": "node 1 mirror",
+    "where it sends, by name: e copy 1; u first colour copy 3; nu^c copy 4": [
+     "e copy 1",
+     "u(second colour) copy 3",
+     "nu^c copy 4"
+    ],
+    "day vector against the new names": [
+     -1,
+     0,
+     0,
+     3,
+     0,
+     2,
+     0,
+     1
+    ],
+    "its square": 30,
+    "frames a day of e copy 1, nu copy 1, e copy 4": [
+     3,
+     0,
+     1
+    ],
+    "copy sums of frames a day": [
+     24,
+     -24,
+     8,
+     -8
+    ],
+    "the 64 members frames a day are the same multiset as before": true,
+    "how many of the 64 members keep their own frames a day": 32,
+    "frame step at the five of the things named copy 1..4": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      -1
+     ]
+    ],
+    "fourth seat (frames of namesakes in 1,2,3; in 4)": [
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    ],
+    "commutes with both halves, frame kept": false,
+    "commutes with both halves, frame turned over": false
+   },
+   {
+    "map": "node 1 mirror x minus one",
+    "where it sends, by name: e copy 1; u first colour copy 3; nu^c copy 4": [
+     "mirror of e copy 1",
+     "mirror of u(second anticolour) copy 3",
+     "mirror of nu^c copy 4"
+    ],
+    "day vector against the new names": [
+     1,
+     0,
+     0,
+     -3,
+     0,
+     -2,
+     0,
+     -1
+    ],
+    "its square": 30,
+    "frames a day of e copy 1, nu copy 1, e copy 4": [
+     -3,
+     0,
+     -1
+    ],
+    "copy sums of frames a day": [
+     -24,
+     24,
+     -8,
+     8
+    ],
+    "the 64 members frames a day are the same multiset as before": true,
+    "how many of the 64 members keep their own frames a day": 8,
+    "frame step at the five of the things named copy 1..4": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      -1
+     ],
+     [
+      1
+     ]
+    ],
+    "fourth seat (frames of namesakes in 1,2,3; in 4)": [
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       -1
+      ]
+     ]
+    ],
+    "commutes with both halves, frame kept": false,
+    "commutes with both halves, frame turned over": false
+   },
+   {
+    "map": "node 1 mirror x top root mirror",
+    "where it sends, by name: e copy 1; u first colour copy 3; nu^c copy 4": [
+     "e copy 1",
+     "u(second colour) copy 4",
+     "nu^c copy 3"
+    ],
+    "day vector against the new names": [
+     -3,
+     -3,
+     -4,
+     -3,
+     -5,
+     -2,
+     -3,
+     -1
+    ],
+    "its square": 30,
+    "frames a day of e copy 1, nu copy 1, e copy 4": [
+     3,
+     0,
+     2
+    ],
+    "copy sums of frames a day": [
+     24,
+     -24,
+     -8,
+     8
+    ],
+    "the 64 members frames a day are the same multiset as before": true,
+    "how many of the 64 members keep their own frames a day": 16,
+    "frame step at the five of the things named copy 1..4": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      -1
+     ],
+     [
+      1
+     ]
+    ],
+    "fourth seat (frames of namesakes in 1,2,3; in 4)": [
+     [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    ],
+    "commutes with both halves, frame kept": false,
+    "commutes with both halves, frame turned over": false
+   },
+   {
+    "map": "node 1 mirror x top root mirror x minus one",
+    "where it sends, by name: e copy 1; u first colour copy 3; nu^c copy 4": [
+     "mirror of e copy 1",
+     "mirror of u(second anticolour) copy 4",
+     "mirror of nu^c copy 3"
+    ],
+    "day vector against the new names": [
+     3,
+     3,
+     4,
+     3,
+     5,
+     2,
+     3,
+     1
+    ],
+    "its square": 30,
+    "frames a day of e copy 1, nu copy 1, e copy 4": [
+     -3,
+     0,
+     -2
+    ],
+    "copy sums of frames a day": [
+     -24,
+     24,
+     8,
+     -8
+    ],
+    "the 64 members frames a day are the same multiset as before": true,
+    "how many of the 64 members keep their own frames a day": 4,
+    "frame step at the five of the things named copy 1..4": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      -1
+     ]
+    ],
+    "fourth seat (frames of namesakes in 1,2,3; in 4)": [
+     [
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0
+      ]
+     ]
+    ],
+    "commutes with both halves, frame kept": false,
+    "commutes with both halves, frame turned over": false
+   },
+   {
+    "map": "node 1 mirror x node 2 mirror",
+    "where it sends, by name: e copy 1; u first colour copy 3; nu^c copy 4": [
+     "nu copy 1",
+     "d(second colour) copy 3",
+     "nu^c copy 4"
+    ],
+    "day vector against the new names": [
+     -1,
+     3,
+     0,
+     3,
+     0,
+     2,
+     0,
+     1
+    ],
+    "its square": 30,
+    "frames a day of e copy 1, nu copy 1, e copy 4": [
+     0,
+     3,
+     -2
+    ],
+    "copy sums of frames a day": [
+     24,
+     -24,
+     8,
+     -8
+    ],
+    "the 64 members frames a day are the same multiset as before": true,
+    "how many of the 64 members keep their own frames a day": 16,
+    "frame step at the five of the things named copy 1..4": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      -1
+     ]
+    ],
+    "fourth seat (frames of namesakes in 1,2,3; in 4)": [
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    ],
+    "commutes with both halves, frame kept": false,
+    "commutes with both halves, frame turned over": false
+   },
+   {
+    "map": "node 1 mirror x node 2 mirror x minus one",
+    "where it sends, by name: e copy 1; u first colour copy 3; nu^c copy 4": [
+     "mirror of nu copy 1",
+     "mirror of d(second anticolour) copy 3",
+     "mirror of nu^c copy 4"
+    ],
+    "day vector against the new names": [
+     1,
+     -3,
+     0,
+     -3,
+     0,
+     -2,
+     0,
+     -1
+    ],
+    "its square": 30,
+    "frames a day of e copy 1, nu copy 1, e copy 4": [
+     0,
+     -3,
+     2
+    ],
+    "copy sums of frames a day": [
+     -24,
+     24,
+     -8,
+     8
+    ],
+    "the 64 members frames a day are the same multiset as before": true,
+    "how many of the 64 members keep their own frames a day": 3,
+    "frame step at the five of the things named copy 1..4": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      -1
+     ],
+     [
+      1
+     ]
+    ],
+    "fourth seat (frames of namesakes in 1,2,3; in 4)": [
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       -1
+      ]
+     ]
+    ],
+    "commutes with both halves, frame kept": false,
+    "commutes with both halves, frame turned over": false
+   },
+   {
+    "map": "node 1 mirror x node 2 mirror x top root mirror",
+    "where it sends, by name: e copy 1; u first colour copy 3; nu^c copy 4": [
+     "nu copy 1",
+     "d(second colour) copy 4",
+     "nu^c copy 3"
+    ],
+    "day vector against the new names": [
+     -3,
+     0,
+     -4,
+     -3,
+     -5,
+     -2,
+     -3,
+     -1
+    ],
+    "its square": 30,
+    "frames a day of e copy 1, nu copy 1, e copy 4": [
+     0,
+     3,
+     -1
+    ],
+    "copy sums of frames a day": [
+     24,
+     -24,
+     -8,
+     8
+    ],
+    "the 64 members frames a day are the same multiset as before": true,
+    "how many of the 64 members keep their own frames a day": 10,
+    "frame step at the five of the things named copy 1..4": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      -1
+     ],
+     [
+      1
+     ]
+    ],
+    "fourth seat (frames of namesakes in 1,2,3; in 4)": [
+     [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    ],
+    "commutes with both halves, frame kept": false,
+    "commutes with both halves, frame turned over": false
+   },
+   {
+    "map": "node 1 mirror x node 2 mirror x top root mirror x minus one",
+    "where it sends, by name: e copy 1; u first colour copy 3; nu^c copy 4": [
+     "mirror of nu copy 1",
+     "mirror of d(second anticolour) copy 4",
+     "mirror of nu^c copy 3"
+    ],
+    "day vector against the new names": [
+     3,
+     0,
+     4,
+     3,
+     5,
+     2,
+     3,
+     1
+    ],
+    "its square": 30,
+    "frames a day of e copy 1, nu copy 1, e copy 4": [
+     0,
+     -3,
+     1
+    ],
+    "copy sums of frames a day": [
+     -24,
+     24,
+     8,
+     -8
+    ],
+    "the 64 members frames a day are the same multiset as before": true,
+    "how many of the 64 members keep their own frames a day": 6,
+    "frame step at the five of the things named copy 1..4": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      -1
+     ]
+    ],
+    "fourth seat (frames of namesakes in 1,2,3; in 4)": [
+     [
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0
+      ]
+     ]
+    ],
+    "commutes with both halves, frame kept": false,
+    "commutes with both halves, frame turned over": false
+   }
+  ],
+  "how many of the 32 (sixteen, frame kept or turned over) commute with both halves": 2,
+  "which": [
+   "identity (frame kept)",
+   "minus one (frame turned over)"
+  ],
+  "number of different day vectors over the sixteen": 16,
+  "frames renamed n -> n + pairing with the top root: frames of a member in copies 1..4 (base orbit 0,0,0,+1)": [
+   0,
+   0,
+   1,
+   0
+  ]
+ },
+ "2_sixteen_against_mirror": {
+  "by copy, five first, base +1": {
+   "copy 1": {
+    "members": {
+     "frames a day: sum": 24,
+     "moving on, at rest, moving back": [
+      10,
+      2,
+      4
+     ],
+     "frames a day, sorted": [
+      -3,
+      -2,
+      -1,
+      -1,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      6
+     ],
+     "step at the first five-half": {
+      "0": 16
+     },
+     "frame steps in a day: on, back (summed over the sixteen)": [
+      124,
+      100
+     ],
+     "at rest, by name": [
+      "nu copy 1",
+      "u(first colour) copy 1"
+     ]
+    },
+    "mirror members": {
+     "frames a day: sum": -24,
+     "moving on, at rest, moving back": [
+      4,
+      2,
+      10
+     ],
+     "frames a day, sorted": [
+      -6,
+      -5,
+      -4,
+      -4,
+      -3,
+      -3,
+      -2,
+      -2,
+      -1,
+      -1,
+      0,
+      0,
+      1,
+      1,
+      2,
+      3
+     ],
+     "step at the first five-half": {
+      "0": 16
+     },
+     "frame steps in a day: on, back (summed over the sixteen)": [
+      100,
+      124
+     ],
+     "at rest, by name": [
+      "mirror of nu copy 1",
+      "mirror of u(first anticolour) copy 1"
+     ]
+    }
+   },
+   "copy 2": {
+    "members": {
+     "frames a day: sum": -24,
+     "moving on, at rest, moving back": [
+      4,
+      2,
+      10
+     ],
+     "frames a day, sorted": [
+      -6,
+      -5,
+      -4,
+      -4,
+      -3,
+      -3,
+      -2,
+      -2,
+      -1,
+      -1,
+      0,
+      0,
+      1,
+      1,
+      2,
+      3
+     ],
+     "step at the first five-half": {
+      "0": 16
+     },
+     "frame steps in a day: on, back (summed over the sixteen)": [
+      100,
+      124
+     ],
+     "at rest, by name": [
+      "d(first colour) copy 2",
+      "e copy 2"
+     ]
+    },
+    "mirror members": {
+     "frames a day: sum": 24,
+     "moving on, at rest, moving back": [
+      10,
+      2,
+      4
+     ],
+     "frames a day, sorted": [
+      -3,
+      -2,
+      -1,
+      -1,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      6
+     ],
+     "step at the first five-half": {
+      "0": 16
+     },
+     "frame steps in a day: on, back (summed over the sixteen)": [
+      124,
+      100
+     ],
+     "at rest, by name": [
+      "mirror of d(first anticolour) copy 2",
+      "mirror of e copy 2"
+     ]
+    }
+   },
+   "copy 3": {
+    "members": {
+     "frames a day: sum": 8,
+     "moving on, at rest, moving back": [
+      8,
+      2,
+      6
+     ],
+     "frames a day, sorted": [
+      -4,
+      -3,
+      -2,
+      -2,
+      -1,
+      -1,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      5
+     ],
+     "step at the first five-half": {
+      "1": 16
+     },
+     "frame steps in a day: on, back (summed over the sixteen)": [
+      124,
+      116
+     ],
+     "at rest, by name": [
+      "d(second colour) copy 3",
+      "d^c(second anticolour) copy 3"
+     ]
+    },
+    "mirror members": {
+     "frames a day: sum": -8,
+     "moving on, at rest, moving back": [
+      6,
+      2,
+      8
+     ],
+     "frames a day, sorted": [
+      -5,
+      -4,
+      -3,
+      -3,
+      -2,
+      -2,
+      -1,
+      -1,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      4
+     ],
+     "step at the first five-half": {
+      "-1": 16
+     },
+     "frame steps in a day: on, back (summed over the sixteen)": [
+      116,
+      124
+     ],
+     "at rest, by name": [
+      "mirror of d(second anticolour) copy 3",
+      "mirror of d^c(second colour) copy 3"
+     ]
+    }
+   },
+   "copy 4": {
+    "members": {
+     "frames a day: sum": -8,
+     "moving on, at rest, moving back": [
+      6,
+      2,
+      8
+     ],
+     "frames a day, sorted": [
+      -5,
+      -4,
+      -3,
+      -3,
+      -2,
+      -2,
+      -1,
+      -1,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      4
+     ],
+     "step at the first five-half": {
+      "-1": 16
+     },
+     "frame steps in a day: on, back (summed over the sixteen)": [
+      116,
+      124
+     ],
+     "at rest, by name": [
+      "u(third colour) copy 4",
+      "u^c(third anticolour) copy 4"
+     ]
+    },
+    "mirror members": {
+     "frames a day: sum": 8,
+     "moving on, at rest, moving back": [
+      8,
+      2,
+      6
+     ],
+     "frames a day, sorted": [
+      -4,
+      -3,
+      -2,
+      -2,
+      -1,
+      -1,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      5
+     ],
+     "step at the first five-half": {
+      "1": 16
+     },
+     "frame steps in a day: on, back (summed over the sixteen)": [
+      124,
+      116
+     ],
+     "at rest, by name": [
+      "mirror of u(third anticolour) copy 4",
+      "mirror of u^c(third colour) copy 4"
+     ]
+    }
+   }
+  },
+  "things moving on in the stack (frames a day above nought): how many": 106,
+  "of them: members, mirror members, other": [
+   28,
+   28,
+   50
+  ],
+  "M after F carries the members moving on exactly onto the mirror members moving on": true,
+  "members moving on, by name (member type: count over the four copies and colours)": {
+   "d": 8,
+   "d^c": 1,
+   "e": 3,
+   "nu^c": 4,
+   "u": 2,
+   "u^c": 10
+  },
+  "mirror members moving on, by the name they mirror": {
+   "d": 2,
+   "d^c": 10,
+   "e^c": 4,
+   "nu": 3,
+   "u": 8,
+   "u^c": 1
+  },
+  "members moving on: by copy": {
+   "1": 10,
+   "2": 4,
+   "3": 8,
+   "4": 6
+  },
+  "mirror members moving on: by copy": {
+   "1": 4,
+   "2": 10,
+   "3": 6,
+   "4": 8
+  },
+  "sum of charge over the things moving on (times 3)": -108,
+  "half-steps (of 60, summed over 64 things) spent standing as member / mirror / other": {
+   "members": {
+    "member": 1248,
+    "other": 1664,
+    "mirror": 928
+   },
+   "mirror members": {
+    "mirror": 1248,
+    "other": 1664,
+    "member": 928
+   }
+  },
+  "things that stand as member and as mirror for unequal times (member, mirror, other)": {
+   "nu copy 1": [
+    24,
+    0,
+    36
+   ],
+   "u(first colour) copy 1": [
+    48,
+    0,
+    12
+   ],
+   "d(first colour) copy 2": [
+    48,
+    0,
+    12
+   ],
+   "e copy 2": [
+    24,
+    0,
+    36
+   ],
+   "d(second colour) copy 3": [
+    48,
+    0,
+    12
+   ],
+   "d^c(second anticolour) copy 3": [
+    40,
+    0,
+    20
+   ],
+   "u(third colour) copy 4": [
+    48,
+    0,
+    12
+   ],
+   "u^c(third anticolour) copy 4": [
+    40,
+    0,
+    20
+   ]
+  },
+  "each of the nine mirrors on the 64 members": {
+   "closing": {
+    "half": "five",
+    "members sent to: members, mirrors, other": [
+     64,
+     0,
+     0
+    ],
+    "moves a frame number": true,
+    "members it moves at all": 32,
+    "mirror members it moves at all": 32
+   },
+   "node 1": {
+    "half": "four",
+    "members sent to: members, mirrors, other": [
+     64,
+     0,
+     0
+    ],
+    "moves a frame number": false,
+    "members it moves at all": 32,
+    "mirror members it moves at all": 32
+   },
+   "node 2": {
+    "half": "five",
+    "members sent to: members, mirrors, other": [
+     64,
+     0,
+     0
+    ],
+    "moves a frame number": false,
+    "members it moves at all": 32,
+    "mirror members it moves at all": 32
+   },
+   "node 3": {
+    "half": "five",
+    "members sent to: members, mirrors, other": [
+     64,
+     0,
+     0
+    ],
+    "moves a frame number": false,
+    "members it moves at all": 32,
+    "mirror members it moves at all": 32
+   },
+   "hub": {
+    "half": "four",
+    "members sent to: members, mirrors, other": [
+     64,
+     0,
+     0
+    ],
+    "moves a frame number": false,
+    "members it moves at all": 32,
+    "mirror members it moves at all": 32
+   },
+   "node 5": {
+    "half": "five",
+    "members sent to: members, mirrors, other": [
+     64,
+     0,
+     0
+    ],
+    "moves a frame number": false,
+    "members it moves at all": 32,
+    "mirror members it moves at all": 32
+   },
+   "node 6": {
+    "half": "four",
+    "members sent to: members, mirrors, other": [
+     35,
+     1,
+     28
+    ],
+    "moves a frame number": false,
+    "members it moves at all": 29,
+    "mirror members it moves at all": 29
+   },
+   "node 7": {
+    "half": "five",
+    "members sent to: members, mirrors, other": [
+     64,
+     0,
+     0
+    ],
+    "moves a frame number": false,
+    "members it moves at all": 32,
+    "mirror members it moves at all": 32
+   },
+   "node 8": {
+    "half": "four",
+    "members sent to: members, mirrors, other": [
+     64,
+     0,
+     0
+    ],
+    "moves a frame number": false,
+    "members it moves at all": 32,
+    "mirror members it moves at all": 32
+   }
+  },
+  "the carriers, five first": {
+   "the weak root that turns d into u (same colour, same copy) is": "node 2 root",
+   "its frames a day": -3,
+   "its pairing with the top root": 0,
+   "what it does to mirror members": "adds to the mirror of u to give the mirror of d: True",
+   "colour root turning u(second colour) into u(first colour): frames a day, pairing with top root": [
+    2,
+    0
+   ],
+   "colour root turning u(third colour) into u(first colour): frames a day, pairing with top root": [
+    -2,
+    0
+   ],
+   "colour root turning u(first colour) into u(second colour): frames a day, pairing with top root": [
+    -2,
+    0
+   ],
+   "colour root turning u(third colour) into u(second colour): frames a day, pairing with top root": [
+    -4,
+    0
+   ],
+   "colour root turning u(first colour) into u(third colour): frames a day, pairing with top root": [
+    2,
+    0
+   ],
+   "colour root turning u(second colour) into u(third colour): frames a day, pairing with top root": [
+    4,
+    0
+   ]
+  },
+  "roots that pair with the top root, by kind (the seam)": {
+   "Higgs-shaped +1": 8,
+   "Higgs-shaped -1": 8,
+   "carrier between copies +1": 4,
+   "carrier between copies +2": 1,
+   "carrier between copies -1": 4,
+   "carrier between copies -2": 1,
+   "copy 3 +1": 16,
+   "copy 4 -1": 16,
+   "mirror copy 3 -1": 16,
+   "mirror copy 4 +1": 16,
+   "triplet of a ten +1": 12,
+   "triplet of a ten -1": 12
+  }
+ },
+ "3_weak_pair_and_halves": {
+  "members": {
+   "under the five": {
+    "d": {
+     "to u in copy 1 from copy 2 | weak label -1/2 -> 1/2 | charge +3 thirds | frame +0 | slot 4 in -> out": 3,
+     "to u in copy 2 from copy 1 | weak label -1/2 -> 1/2 | charge +3 thirds | frame +0 | slot 4 in -> out": 3,
+     "to u in copy 3 from copy 4 | weak label -1/2 -> 1/2 | charge +3 thirds | frame -1 | slot 4 in -> out": 3,
+     "to u in copy 4 from copy 3 | weak label -1/2 -> 1/2 | charge +3 thirds | frame +1 | slot 4 in -> out": 3
+    },
+    "d^c": {
+     "to u^c in copy 1 from copy 2 | weak label 0 -> 0 | charge -3 thirds | frame +0 | slot 4 in -> out": 3,
+     "to u^c in copy 2 from copy 1 | weak label 0 -> 0 | charge -3 thirds | frame +0 | slot 4 in -> out": 3,
+     "to u^c in copy 3 from copy 4 | weak label 0 -> 0 | charge -3 thirds | frame -1 | slot 4 in -> out": 3,
+     "to u^c in copy 4 from copy 3 | weak label 0 -> 0 | charge -3 thirds | frame +1 | slot 4 in -> out": 3
+    },
+    "e": {
+     "to nu in copy 1 from copy 2 | weak label -1/2 -> 1/2 | charge +3 thirds | frame +0 | slot 4 in -> out": 1,
+     "to nu in copy 2 from copy 1 | weak label -1/2 -> 1/2 | charge +3 thirds | frame +0 | slot 4 in -> out": 1,
+     "to nu in copy 3 from copy 4 | weak label -1/2 -> 1/2 | charge +3 thirds | frame -1 | slot 4 in -> out": 1,
+     "to nu in copy 4 from copy 3 | weak label -1/2 -> 1/2 | charge +3 thirds | frame +1 | slot 4 in -> out": 1
+    },
+    "e^c": {
+     "to nu^c in copy 1 from copy 2 | weak label 0 -> 0 | charge -3 thirds | frame +0 | slot 4 in -> out": 1,
+     "to nu^c in copy 2 from copy 1 | weak label 0 -> 0 | charge -3 thirds | frame +0 | slot 4 in -> out": 1,
+     "to nu^c in copy 3 from copy 4 | weak label 0 -> 0 | charge -3 thirds | frame -1 | slot 4 in -> out": 1,
+     "to nu^c in copy 4 from copy 3 | weak label 0 -> 0 | charge -3 thirds | frame +1 | slot 4 in -> out": 1
+    },
+    "nu": {
+     "to e in copy 1 from copy 2 | weak label 1/2 -> -1/2 | charge -3 thirds | frame +0 | slot 4 out -> in": 1,
+     "to e in copy 2 from copy 1 | weak label 1/2 -> -1/2 | charge -3 thirds | frame +0 | slot 4 out -> in": 1,
+     "to e in copy 3 from copy 4 | weak label 1/2 -> -1/2 | charge -3 thirds | frame -1 | slot 4 out -> in": 1,
+     "to e in copy 4 from copy 3 | weak label 1/2 -> -1/2 | charge -3 thirds | frame +1 | slot 4 out -> in": 1
+    },
+    "nu^c": {
+     "to e^c in copy 1 from copy 2 | weak label 0 -> 0 | charge +3 thirds | frame +0 | slot 4 out -> in": 1,
+     "to e^c in copy 2 from copy 1 | weak label 0 -> 0 | charge +3 thirds | frame +0 | slot 4 out -> in": 1,
+     "to e^c in copy 3 from copy 4 | weak label 0 -> 0 | charge +3 thirds | frame -1 | slot 4 out -> in": 1,
+     "to e^c in copy 4 from copy 3 | weak label 0 -> 0 | charge +3 thirds | frame +1 | slot 4 out -> in": 1
+    },
+    "u": {
+     "to d in copy 1 from copy 2 | weak label 1/2 -> -1/2 | charge -3 thirds | frame +0 | slot 4 out -> in": 3,
+     "to d in copy 2 from copy 1 | weak label 1/2 -> -1/2 | charge -3 thirds | frame +0 | slot 4 out -> in": 3,
+     "to d in copy 3 from copy 4 | weak label 1/2 -> -1/2 | charge -3 thirds | frame -1 | slot 4 out -> in": 3,
+     "to d in copy 4 from copy 3 | weak label 1/2 -> -1/2 | charge -3 thirds | frame +1 | slot 4 out -> in": 3
+    },
+    "u^c": {
+     "to d^c in copy 1 from copy 2 | weak label 0 -> 0 | charge +3 thirds | frame +0 | slot 4 out -> in": 3,
+     "to d^c in copy 2 from copy 1 | weak label 0 -> 0 | charge +3 thirds | frame +0 | slot 4 out -> in": 3,
+     "to d^c in copy 3 from copy 4 | weak label 0 -> 0 | charge +3 thirds | frame -1 | slot 4 out -> in": 3,
+     "to d^c in copy 4 from copy 3 | weak label 0 -> 0 | charge +3 thirds | frame +1 | slot 4 out -> in": 3
+    }
+   },
+   "under the four": {
+    "d": {
+     "to d in copy 2 from copy 3 | charge +0 thirds | slot 4 in -> in": 2,
+     "to d in copy 3 from copy 2 | charge +0 thirds | slot 4 in -> in": 2,
+     "to d in copy 4 from copy 4 | charge +0 thirds | slot 4 in -> in": 2,
+     "to e^c in copy 2 from copy 3 | charge +4 thirds | slot 4 in -> in": 1,
+     "to e^c in copy 3 from copy 2 | charge +4 thirds | slot 4 in -> in": 1,
+     "to e^c in copy 4 from copy 4 | charge +4 thirds | slot 4 in -> in": 1,
+     "to slab 5 from copy 1 | charge +0 thirds | slot 4 in -> in": 2,
+     "to slab 5 from copy 1 | charge +4 thirds | slot 4 in -> in": 1
+    },
+    "d^c": {
+     "to Higgs-shaped from copy 2 | charge -4 thirds | slot 4 in -> in": 1,
+     "to Higgs-shaped from copy 3 | charge -4 thirds | slot 4 in -> in": 1,
+     "to Higgs-shaped from copy 4 | charge -4 thirds | slot 4 in -> in": 1,
+     "to d^c in copy 1 from copy 1 | charge +0 thirds | slot 4 in -> in": 2,
+     "to e in copy 1 from copy 1 | charge -4 thirds | slot 4 in -> in": 1,
+     "to triplet of a ten from copy 2 | charge +0 thirds | slot 4 in -> in": 2,
+     "to triplet of a ten from copy 3 | charge +0 thirds | slot 4 in -> in": 2,
+     "to triplet of a ten from copy 4 | charge +0 thirds | slot 4 in -> in": 2
+    },
+    "e": {
+     "to d^c in copy 1 from copy 1 | charge +4 thirds | slot 4 in -> in": 1,
+     "to triplet of a ten from copy 2 | charge +4 thirds | slot 4 in -> in": 1,
+     "to triplet of a ten from copy 3 | charge +4 thirds | slot 4 in -> in": 1,
+     "to triplet of a ten from copy 4 | charge +4 thirds | slot 4 in -> in": 1
+    },
+    "e^c": {
+     "to d in copy 2 from copy 3 | charge -4 thirds | slot 4 in -> in": 1,
+     "to d in copy 3 from copy 2 | charge -4 thirds | slot 4 in -> in": 1,
+     "to d in copy 4 from copy 4 | charge -4 thirds | slot 4 in -> in": 1,
+     "to slab 5 from copy 1 | charge -4 thirds | slot 4 in -> in": 1
+    },
+    "nu": {
+     "to Higgs-shaped from copy 2 | charge +0 thirds | slot 4 out -> out": 1,
+     "to Higgs-shaped from copy 3 | charge +0 thirds | slot 4 out -> out": 1,
+     "to Higgs-shaped from copy 4 | charge +0 thirds | slot 4 out -> out": 1,
+     "to nu in copy 1 from copy 1 | charge +0 thirds | slot 4 out -> out": 1
+    },
+    "nu^c": {
+     "to carrier between copies from copy 2 | charge +0 thirds | slot 4 out -> out": 1,
+     "to carrier between copies from copy 3 | charge +0 thirds | slot 4 out -> out": 1,
+     "to carrier between copies from copy 4 | charge +0 thirds | slot 4 out -> out": 1,
+     "to mirror of nu^c in copy 1 from copy 1 | charge +0 thirds | slot 4 out -> out": 1
+    },
+    "u": {
+     "to slab 5 from copy 1 | charge +0 thirds | slot 4 out -> out": 1,
+     "to slab 5 from copy 1 | charge -4 thirds | slot 4 out -> out": 2,
+     "to u in copy 2 from copy 3 | charge +0 thirds | slot 4 out -> out": 1,
+     "to u in copy 3 from copy 2 | charge +0 thirds | slot 4 out -> out": 1,
+     "to u in copy 4 from copy 4 | charge +0 thirds | slot 4 out -> out": 1,
+     "to u^c in copy 2 from copy 3 | charge -4 thirds | slot 4 out -> out": 2,
+     "to u^c in copy 3 from copy 2 | charge -4 thirds | slot 4 out -> out": 2,
+     "to u^c in copy 4 from copy 4 | charge -4 thirds | slot 4 out -> out": 2
+    },
+    "u^c": {
+     "to slab 5 from copy 1 | charge +0 thirds | slot 4 out -> out": 1,
+     "to slab 5 from copy 1 | charge +4 thirds | slot 4 out -> out": 2,
+     "to u in copy 2 from copy 3 | charge +4 thirds | slot 4 out -> out": 2,
+     "to u in copy 3 from copy 2 | charge +4 thirds | slot 4 out -> out": 2,
+     "to u in copy 4 from copy 4 | charge +4 thirds | slot 4 out -> out": 2,
+     "to u^c in copy 2 from copy 3 | charge +0 thirds | slot 4 out -> out": 1,
+     "to u^c in copy 3 from copy 2 | charge +0 thirds | slot 4 out -> out": 1,
+     "to u^c in copy 4 from copy 4 | charge +0 thirds | slot 4 out -> out": 1
+    }
+   },
+   "the five: (frame step, change of charge in units): count": {
+    "(-1, -1)": 8,
+    "(-1, 1)": 8,
+    "(0, -1)": 16,
+    "(0, 1)": 16,
+    "(1, -1)": 8,
+    "(1, 1)": 8
+   },
+   "the five: (frame step, change of weak label): count": {
+    "(-1, -1)": 4,
+    "(-1, 0)": 8,
+    "(-1, 1)": 4,
+    "(0, -1)": 8,
+    "(0, 0)": 16,
+    "(0, 1)": 8,
+    "(1, -1)": 4,
+    "(1, 0)": 8,
+    "(1, 1)": 4
+   },
+   "the five: carried a frame on, kept, a frame back": [
+    16,
+    32,
+    16
+   ],
+   "the five: sum of frame step times change of charge": 0,
+   "the five: sum of frame step times charge before": 0,
+   "the five: sum of frame step times weak label before": 0,
+   "touched by node 2 mirror (weak label not nought), by copy": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "touched by node 5 mirror, by copy": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "touched by both node 2 and node 5": 0,
+   "touched by the closing mirror and by node 2: frame on, frame back": [
+    8,
+    8
+   ],
+   "touched by the closing mirror and by node 5: frame on, frame back": [
+    8,
+    8
+   ]
+  },
+  "mirror members": {
+   "under the five": {
+    "mirror of d": {
+     "to mirror of u in copy 1 from copy 2 | weak label 1/2 -> -1/2 | charge -3 thirds | frame +0 | slot 4 out -> in": 3,
+     "to mirror of u in copy 2 from copy 1 | weak label 1/2 -> -1/2 | charge -3 thirds | frame +0 | slot 4 out -> in": 3,
+     "to mirror of u in copy 3 from copy 4 | weak label 1/2 -> -1/2 | charge -3 thirds | frame +1 | slot 4 out -> in": 3,
+     "to mirror of u in copy 4 from copy 3 | weak label 1/2 -> -1/2 | charge -3 thirds | frame -1 | slot 4 out -> in": 3
+    },
+    "mirror of d^c": {
+     "to mirror of u^c in copy 1 from copy 2 | weak label 0 -> 0 | charge +3 thirds | frame +0 | slot 4 out -> in": 3,
+     "to mirror of u^c in copy 2 from copy 1 | weak label 0 -> 0 | charge +3 thirds | frame +0 | slot 4 out -> in": 3,
+     "to mirror of u^c in copy 3 from copy 4 | weak label 0 -> 0 | charge +3 thirds | frame +1 | slot 4 out -> in": 3,
+     "to mirror of u^c in copy 4 from copy 3 | weak label 0 -> 0 | charge +3 thirds | frame -1 | slot 4 out -> in": 3
+    },
+    "mirror of e": {
+     "to mirror of nu in copy 1 from copy 2 | weak label 1/2 -> -1/2 | charge -3 thirds | frame +0 | slot 4 out -> in": 1,
+     "to mirror of nu in copy 2 from copy 1 | weak label 1/2 -> -1/2 | charge -3 thirds | frame +0 | slot 4 out -> in": 1,
+     "to mirror of nu in copy 3 from copy 4 | weak label 1/2 -> -1/2 | charge -3 thirds | frame +1 | slot 4 out -> in": 1,
+     "to mirror of nu in copy 4 from copy 3 | weak label 1/2 -> -1/2 | charge -3 thirds | frame -1 | slot 4 out -> in": 1
+    },
+    "mirror of e^c": {
+     "to mirror of nu^c in copy 1 from copy 2 | weak label 0 -> 0 | charge +3 thirds | frame +0 | slot 4 out -> out": 1,
+     "to mirror of nu^c in copy 2 from copy 1 | weak label 0 -> 0 | charge +3 thirds | frame +0 | slot 4 out -> out": 1,
+     "to mirror of nu^c in copy 3 from copy 4 | weak label 0 -> 0 | charge +3 thirds | frame +1 | slot 4 out -> out": 1,
+     "to mirror of nu^c in copy 4 from copy 3 | weak label 0 -> 0 | charge +3 thirds | frame -1 | slot 4 out -> out": 1
+    },
+    "mirror of nu": {
+     "to mirror of e in copy 1 from copy 2 | weak label -1/2 -> 1/2 | charge +3 thirds | frame +0 | slot 4 in -> out": 1,
+     "to mirror of e in copy 2 from copy 1 | weak label -1/2 -> 1/2 | charge +3 thirds | frame +0 | slot 4 in -> out": 1,
+     "to mirror of e in copy 3 from copy 4 | weak label -1/2 -> 1/2 | charge +3 thirds | frame +1 | slot 4 in -> out": 1,
+     "to mirror of e in copy 4 from copy 3 | weak label -1/2 -> 1/2 | charge +3 thirds | frame -1 | slot 4 in -> out": 1
+    },
+    "mirror of nu^c": {
+     "to mirror of e^c in copy 1 from copy 2 | weak label 0 -> 0 | charge -3 thirds | frame +0 | slot 4 out -> out": 1,
+     "to mirror of e^c in copy 2 from copy 1 | weak label 0 -> 0 | charge -3 thirds | frame +0 | slot 4 out -> out": 1,
+     "to mirror of e^c in copy 3 from copy 4 | weak label 0 -> 0 | charge -3 thirds | frame +1 | slot 4 out -> out": 1,
+     "to mirror of e^c in copy 4 from copy 3 | weak label 0 -> 0 | charge -3 thirds | frame -1 | slot 4 out -> out": 1
+    },
+    "mirror of u": {
+     "to mirror of d in copy 1 from copy 2 | weak label -1/2 -> 1/2 | charge +3 thirds | frame +0 | slot 4 in -> out": 3,
+     "to mirror of d in copy 2 from copy 1 | weak label -1/2 -> 1/2 | charge +3 thirds | frame +0 | slot 4 in -> out": 3,
+     "to mirror of d in copy 3 from copy 4 | weak label -1/2 -> 1/2 | charge +3 thirds | frame +1 | slot 4 in -> out": 3,
+     "to mirror of d in copy 4 from copy 3 | weak label -1/2 -> 1/2 | charge +3 thirds | frame -1 | slot 4 in -> out": 3
+    },
+    "mirror of u^c": {
+     "to mirror of d^c in copy 1 from copy 2 | weak label 0 -> 0 | charge -3 thirds | frame +0 | slot 4 in -> out": 3,
+     "to mirror of d^c in copy 2 from copy 1 | weak label 0 -> 0 | charge -3 thirds | frame +0 | slot 4 in -> out": 3,
+     "to mirror of d^c in copy 3 from copy 4 | weak label 0 -> 0 | charge -3 thirds | frame +1 | slot 4 in -> out": 3,
+     "to mirror of d^c in copy 4 from copy 3 | weak label 0 -> 0 | charge -3 thirds | frame -1 | slot 4 in -> out": 3
+    }
+   },
+   "under the four": {
+    "mirror of d": {
+     "to mirror of d in copy 2 from copy 3 | charge +0 thirds | slot 4 out -> out": 2,
+     "to mirror of d in copy 3 from copy 2 | charge +0 thirds | slot 4 out -> out": 2,
+     "to mirror of d in copy 4 from copy 4 | charge +0 thirds | slot 4 out -> out": 2,
+     "to mirror of e^c in copy 2 from copy 3 | charge -4 thirds | slot 4 out -> out": 1,
+     "to mirror of e^c in copy 3 from copy 2 | charge -4 thirds | slot 4 out -> out": 1,
+     "to mirror of e^c in copy 4 from copy 4 | charge -4 thirds | slot 4 out -> out": 1,
+     "to slab 5 from copy 1 | charge +0 thirds | slot 4 out -> out": 2,
+     "to slab 5 from copy 1 | charge -4 thirds | slot 4 out -> out": 1
+    },
+    "mirror of d^c": {
+     "to Higgs-shaped from copy 2 | charge +4 thirds | slot 4 out -> out": 1,
+     "to Higgs-shaped from copy 3 | charge +4 thirds | slot 4 out -> out": 1,
+     "to Higgs-shaped from copy 4 | charge +4 thirds | slot 4 out -> out": 1,
+     "to mirror of d^c in copy 1 from copy 1 | charge +0 thirds | slot 4 out -> out": 2,
+     "to mirror of e in copy 1 from copy 1 | charge +4 thirds | slot 4 out -> out": 1,
+     "to triplet of a ten from copy 2 | charge +0 thirds | slot 4 out -> out": 2,
+     "to triplet of a ten from copy 3 | charge +0 thirds | slot 4 out -> out": 2,
+     "to triplet of a ten from copy 4 | charge +0 thirds | slot 4 out -> out": 2
+    },
+    "mirror of e": {
+     "to mirror of d^c in copy 1 from copy 1 | charge -4 thirds | slot 4 out -> out": 1,
+     "to triplet of a ten from copy 2 | charge -4 thirds | slot 4 out -> out": 1,
+     "to triplet of a ten from copy 3 | charge -4 thirds | slot 4 out -> out": 1,
+     "to triplet of a ten from copy 4 | charge -4 thirds | slot 4 out -> out": 1
+    },
+    "mirror of e^c": {
+     "to mirror of d in copy 2 from copy 3 | charge +4 thirds | slot 4 out -> out": 1,
+     "to mirror of d in copy 3 from copy 2 | charge +4 thirds | slot 4 out -> out": 1,
+     "to mirror of d in copy 4 from copy 4 | charge +4 thirds | slot 4 out -> out": 1,
+     "to slab 5 from copy 1 | charge +4 thirds | slot 4 out -> out": 1
+    },
+    "mirror of nu": {
+     "to Higgs-shaped from copy 2 | charge +0 thirds | slot 4 in -> in": 1,
+     "to Higgs-shaped from copy 3 | charge +0 thirds | slot 4 in -> in": 1,
+     "to Higgs-shaped from copy 4 | charge +0 thirds | slot 4 in -> in": 1,
+     "to mirror of nu in copy 1 from copy 1 | charge +0 thirds | slot 4 in -> in": 1
+    },
+    "mirror of nu^c": {
+     "to carrier between copies from copy 2 | charge +0 thirds | slot 4 out -> out": 1,
+     "to carrier between copies from copy 3 | charge +0 thirds | slot 4 out -> out": 1,
+     "to carrier between copies from copy 4 | charge +0 thirds | slot 4 out -> out": 1,
+     "to nu^c in copy 1 from copy 1 | charge +0 thirds | slot 4 out -> out": 1
+    },
+    "mirror of u": {
+     "to mirror of u in copy 2 from copy 3 | charge +0 thirds | slot 4 in -> in": 1,
+     "to mirror of u in copy 3 from copy 2 | charge +0 thirds | slot 4 in -> in": 1,
+     "to mirror of u in copy 4 from copy 4 | charge +0 thirds | slot 4 in -> in": 1,
+     "to mirror of u^c in copy 2 from copy 3 | charge +4 thirds | slot 4 in -> in": 2,
+     "to mirror of u^c in copy 3 from copy 2 | charge +4 thirds | slot 4 in -> in": 2,
+     "to mirror of u^c in copy 4 from copy 4 | charge +4 thirds | slot 4 in -> in": 2,
+     "to slab 5 from copy 1 | charge +0 thirds | slot 4 in -> in": 1,
+     "to slab 5 from copy 1 | charge +4 thirds | slot 4 in -> in": 2
+    },
+    "mirror of u^c": {
+     "to mirror of u in copy 2 from copy 3 | charge -4 thirds | slot 4 in -> in": 2,
+     "to mirror of u in copy 3 from copy 2 | charge -4 thirds | slot 4 in -> in": 2,
+     "to mirror of u in copy 4 from copy 4 | charge -4 thirds | slot 4 in -> in": 2,
+     "to mirror of u^c in copy 2 from copy 3 | charge +0 thirds | slot 4 in -> in": 1,
+     "to mirror of u^c in copy 3 from copy 2 | charge +0 thirds | slot 4 in -> in": 1,
+     "to mirror of u^c in copy 4 from copy 4 | charge +0 thirds | slot 4 in -> in": 1,
+     "to slab 5 from copy 1 | charge +0 thirds | slot 4 in -> in": 1,
+     "to slab 5 from copy 1 | charge -4 thirds | slot 4 in -> in": 2
+    }
+   },
+   "the five: (frame step, change of charge in units): count": {
+    "(-1, -1)": 8,
+    "(-1, 1)": 8,
+    "(0, -1)": 16,
+    "(0, 1)": 16,
+    "(1, -1)": 8,
+    "(1, 1)": 8
+   },
+   "the five: (frame step, change of weak label): count": {
+    "(-1, -1)": 4,
+    "(-1, 0)": 8,
+    "(-1, 1)": 4,
+    "(0, -1)": 8,
+    "(0, 0)": 16,
+    "(0, 1)": 8,
+    "(1, -1)": 4,
+    "(1, 0)": 8,
+    "(1, 1)": 4
+   },
+   "the five: carried a frame on, kept, a frame back": [
+    16,
+    32,
+    16
+   ],
+   "the five: sum of frame step times change of charge": 0,
+   "the five: sum of frame step times charge before": 0,
+   "the five: sum of frame step times weak label before": 0,
+   "touched by node 2 mirror (weak label not nought), by copy": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "touched by node 5 mirror, by copy": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "touched by both node 2 and node 5": 0,
+   "touched by the closing mirror and by node 2: frame on, frame back": [
+    8,
+    8
+   ],
+   "touched by the closing mirror and by node 5: frame on, frame back": [
+    8,
+    8
+   ]
+  },
+  "the four keeps the slot 4 label of all 240 roots": true,
+  "the four keeps the place 4 label of all 240 roots": true,
+  "the five turns the slot 4 label (in or out) over on every member and every mirror member": false,
+  "the five: change of the slot 4 label over all 240 (label is k/5): count": {
+   "-1": 32,
+   "-2": 1,
+   "-2/5": 12,
+   "-3/5": 32,
+   "-6/5": 1,
+   "-8/5": 12,
+   "0": 60,
+   "1": 32,
+   "2": 1,
+   "2/5": 12,
+   "3/5": 32,
+   "6/5": 1,
+   "8/5": 12
+  },
+  "the four: change of the slot 3 (charged weak slot) label over all 240: count": {
+   "-1": 56,
+   "-2": 1,
+   "0": 126,
+   "1": 56,
+   "2": 1
+  },
+  "the five on the weak root, on node 5 root": [
+   "the weak pair #2 (turned over)",
+   "slab 5 #29 (turned over)"
+  ],
+  "the four on the weak root, on node 5 root": [
+   "slab 4 #16 Q=-1/3",
+   "d(third colour) copy 1 Q=-1/3"
+  ],
+  "frames a day (five first): weak root, node 5 root, node 7 root, closing root (minus top)": [
+   -3,
+   -5,
+   -3,
+   -1
+  ],
+  "the charge direction (times 3) on the forces five and the room five": [
+   [
+    -1,
+    -1,
+    -1,
+    3,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "the five sends the charge direction to (forces five, room five)": [
+   [
+    "1/5",
+    "1/5",
+    "1/5",
+    "-9/5",
+    "6/5"
+   ],
+   [
+    "-12/5",
+    "3/5",
+    "3/5",
+    "3/5",
+    "3/5"
+   ]
+  ],
+  "the four sends the charge direction to (forces five, room five)": [
+   [
+    -1,
+    -1,
+    3,
+    -1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "pairing of the charge direction with its image under the five, the four (its square is 12)": [
+   -6,
+   -4
+  ],
+  "all 240 under the five: (frame step, pairing with weak root): count": {
+   "(-2, 0)": 1,
+   "(-1, -1)": 12,
+   "(-1, 0)": 32,
+   "(-1, 1)": 12,
+   "(0, -2)": 1,
+   "(0, -1)": 32,
+   "(0, 0)": 60,
+   "(0, 1)": 32,
+   "(0, 2)": 1,
+   "(1, -1)": 12,
+   "(1, 0)": 32,
+   "(1, 1)": 12,
+   "(2, 0)": 1
+  },
+  "all 240: (frame step, pairing with node 3 root, colour): count": {
+   "(-2, 0)": 1,
+   "(-1, -1)": 12,
+   "(-1, 0)": 32,
+   "(-1, 1)": 12,
+   "(0, -2)": 1,
+   "(0, -1)": 32,
+   "(0, 0)": 60,
+   "(0, 1)": 32,
+   "(0, 2)": 1,
+   "(1, -1)": 12,
+   "(1, 0)": 32,
+   "(1, 1)": 12,
+   "(2, 0)": 1
+  }
+ },
+ "4_thirds": {
+  "the eight joins: the five mirror then the four mirror": [
+   {
+    "join": "join 1-3",
+    "the five's mirror": "node 3",
+    "the four's mirror": "node 1",
+    "five then four has order three in the stack, either base, no frame left over": true,
+    "four then five is its inverse": true,
+    "the E8 part does not depend on the base": true,
+    "commutes with M (the same for a thing and its opposite, frames opposite)": true,
+    "roots it moves": 168,
+    "on the nine wires: the wire at the first place goes to the second, the second to the third": [
+     "colour 0",
+     "colour 1",
+     "colour 2"
+    ],
+    "direction along the line (the first wire goes to the next one up: +1; to the one two up: -1)": 1,
+    "a member followed (five first)": "d(first colour) copy 1 -> d(second colour) copy 1 [frame +0] -> d(third colour) copy 1 [frame +0] -> back",
+    "its mirror followed": "mirror of d(first anticolour) copy 1 -> mirror of d(second anticolour) copy 1 [frame +0] -> mirror of d(third anticolour) copy 1 [frame +0] -> back"
+   },
+   {
+    "join": "join 3-4",
+    "the five's mirror": "node 3",
+    "the four's mirror": "hub",
+    "five then four has order three in the stack, either base, no frame left over": true,
+    "four then five is its inverse": true,
+    "the E8 part does not depend on the base": true,
+    "commutes with M (the same for a thing and its opposite, frames opposite)": true,
+    "roots it moves": 168,
+    "on the nine wires: the wire at the first place goes to the second, the second to the third": [
+     "colour 1",
+     "charged weak slot",
+     "colour 2"
+    ],
+    "direction along the line (the first wire goes to the next one up: +1; to the one two up: -1)": -1,
+    "a member followed (five first)": "d(second colour) copy 1 -> e^c copy 1 [frame +0] -> d(third colour) copy 1 [frame +0] -> back",
+    "its mirror followed": "mirror of d(second anticolour) copy 1 -> mirror of e^c copy 1 [frame +0] -> mirror of d(third anticolour) copy 1 [frame +0] -> back"
+   },
+   {
+    "join": "join 4-2",
+    "the five's mirror": "node 2",
+    "the four's mirror": "hub",
+    "five then four has order three in the stack, either base, no frame left over": true,
+    "four then five is its inverse": true,
+    "the E8 part does not depend on the base": true,
+    "commutes with M (the same for a thing and its opposite, frames opposite)": true,
+    "roots it moves": 168,
+    "on the nine wires: the wire at the first place goes to the second, the second to the third": "not a cycle of three wires of the line",
+    "direction along the line (the first wire goes to the next one up: +1; to the one two up: -1)": null,
+    "a member followed (five first)": "d(first colour) copy 1 -> u^c(second anticolour) copy 1 [frame +0] -> u(first colour) copy 1 [frame +0] -> back",
+    "its mirror followed": "mirror of d(first anticolour) copy 1 -> mirror of u^c(second colour) copy 1 [frame +0] -> mirror of u(first anticolour) copy 1 [frame +0] -> back"
+   },
+   {
+    "join": "join 4-5",
+    "the five's mirror": "node 5",
+    "the four's mirror": "hub",
+    "five then four has order three in the stack, either base, no frame left over": true,
+    "four then five is its inverse": true,
+    "the E8 part does not depend on the base": true,
+    "commutes with M (the same for a thing and its opposite, frames opposite)": true,
+    "roots it moves": 168,
+    "on the nine wires: the wire at the first place goes to the second, the second to the third": [
+     "colour 2",
+     "charged weak slot",
+     "place 0"
+    ],
+    "direction along the line (the first wire goes to the next one up: +1; to the one two up: -1)": 1,
+    "a member followed (five first)": "d(third colour) copy 1 -> e^c copy 1 [frame +0] -> nu^c copy 1 [frame +0] -> back",
+    "its mirror followed": "mirror of d(third anticolour) copy 1 -> mirror of e^c copy 1 [frame +0] -> mirror of nu^c copy 1 [frame +0] -> back"
+   },
+   {
+    "join": "join 5-6",
+    "the five's mirror": "node 5",
+    "the four's mirror": "node 6",
+    "five then four has order three in the stack, either base, no frame left over": true,
+    "four then five is its inverse": true,
+    "the E8 part does not depend on the base": true,
+    "commutes with M (the same for a thing and its opposite, frames opposite)": true,
+    "roots it moves": 168,
+    "on the nine wires: the wire at the first place goes to the second, the second to the third": [
+     "charged weak slot",
+     "copy 1",
+     "place 0"
+    ],
+    "direction along the line (the first wire goes to the next one up: +1; to the one two up: -1)": -1,
+    "a member followed (five first)": null,
+    "its mirror followed": null
+   },
+   {
+    "join": "join 6-7",
+    "the five's mirror": "node 7",
+    "the four's mirror": "node 6",
+    "five then four has order three in the stack, either base, no frame left over": true,
+    "four then five is its inverse": true,
+    "the E8 part does not depend on the base": true,
+    "commutes with M (the same for a thing and its opposite, frames opposite)": true,
+    "roots it moves": 168,
+    "on the nine wires: the wire at the first place goes to the second, the second to the third": [
+     "place 0",
+     "copy 1",
+     "copy 2"
+    ],
+    "direction along the line (the first wire goes to the next one up: +1; to the one two up: -1)": 1,
+    "a member followed (five first)": null,
+    "its mirror followed": null
+   },
+   {
+    "join": "join 7-8",
+    "the five's mirror": "node 7",
+    "the four's mirror": "node 8",
+    "five then four has order three in the stack, either base, no frame left over": true,
+    "four then five is its inverse": true,
+    "the E8 part does not depend on the base": true,
+    "commutes with M (the same for a thing and its opposite, frames opposite)": true,
+    "roots it moves": 168,
+    "on the nine wires: the wire at the first place goes to the second, the second to the third": [
+     "copy 1",
+     "copy 3",
+     "copy 2"
+    ],
+    "direction along the line (the first wire goes to the next one up: +1; to the one two up: -1)": -1,
+    "a member followed (five first)": "d(first colour) copy 1 -> d(first colour) copy 3 [frame +0] -> d(first colour) copy 2 [frame +0] -> back",
+    "its mirror followed": "mirror of d(first anticolour) copy 1 -> mirror of d(first anticolour) copy 3 [frame +0] -> mirror of d(first anticolour) copy 2 [frame +0] -> back"
+   },
+   {
+    "join": "join closing-8",
+    "the five's mirror": "closing",
+    "the four's mirror": "node 8",
+    "five then four has order three in the stack, either base, no frame left over": true,
+    "four then five is its inverse": true,
+    "the E8 part does not depend on the base": true,
+    "commutes with M (the same for a thing and its opposite, frames opposite)": true,
+    "roots it moves": 168,
+    "on the nine wires: the wire at the first place goes to the second, the second to the third": [
+     "copy 2",
+     "copy 3",
+     "copy 4"
+    ],
+    "direction along the line (the first wire goes to the next one up: +1; to the one two up: -1)": 1,
+    "a member followed (five first)": "d(first colour) copy 2 -> d(first colour) copy 3 [frame +0] -> d(first colour) copy 4 [frame +1] -> back",
+    "its mirror followed": "mirror of d(first anticolour) copy 2 -> mirror of d(first anticolour) copy 3 [frame +0] -> mirror of d(first anticolour) copy 4 [frame -1] -> back"
+   }
+  ],
+  "copies under node 7 then node 8 (as five first has them)": {
+   "1": [
+    3,
+    0,
+    "e"
+   ],
+   "2": [
+    1,
+    0,
+    "e"
+   ],
+   "3": [
+    2,
+    0,
+    "e"
+   ],
+   "4": [
+    4,
+    0,
+    "e"
+   ]
+  },
+  "copies under node 8 then node 7 (as four first has them)": {
+   "1": [
+    2,
+    0,
+    "e"
+   ],
+   "2": [
+    3,
+    0,
+    "e"
+   ],
+   "3": [
+    1,
+    0,
+    "e"
+   ],
+   "4": [
+    4,
+    0,
+    "e"
+   ]
+  },
+  "copies under closing then node 8": {
+   "1": [
+    1,
+    0,
+    "e"
+   ],
+   "2": [
+    3,
+    0,
+    "e"
+   ],
+   "3": [
+    4,
+    1,
+    "e"
+   ],
+   "4": [
+    2,
+    -1,
+    "e"
+   ]
+  },
+  "copies under node 8 then closing": {
+   "1": [
+    1,
+    0,
+    "e"
+   ],
+   "2": [
+    4,
+    1,
+    "e"
+   ],
+   "3": [
+    2,
+    0,
+    "e"
+   ],
+   "4": [
+    3,
+    -1,
+    "e"
+   ]
+  },
+  "at rest and on a ring of three under five then four: how many": 6,
+  "the plane at rest: the cycles of three": [
+   {
+    "cycle, five first": [
+     "triplet of a ten Q=-1/3 #89",
+     "mirror of d^c(second colour) copy 3",
+     "mirror of u^c(third colour) copy 4"
+    ],
+    "they add to nought": true,
+    "frames at turns 0, 1, 2, 3": [
+     0,
+     0,
+     -1,
+     0
+    ],
+    "cycle, four first (the inverse turn)": [
+     "triplet of a ten Q=-1/3 #89",
+     "mirror of u^c(third colour) copy 4",
+     "mirror of d^c(second colour) copy 3"
+    ]
+   },
+   {
+    "cycle, five first": [
+     "triplet of a ten Q=1/3 #108",
+     "d^c(second anticolour) copy 3",
+     "u^c(third anticolour) copy 4"
+    ],
+    "they add to nought": true,
+    "frames at turns 0, 1, 2, 3": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "cycle, four first (the inverse turn)": [
+     "triplet of a ten Q=1/3 #108",
+     "u^c(third anticolour) copy 4",
+     "d^c(second anticolour) copy 3"
+    ]
+   }
+  ],
+  "ten turns on E8 parts: order three": true,
+  "ten turns: roots kept": 72,
+  "ten turns: roots kept, by frames a day": {
+   "-6": 5,
+   "-3": 20,
+   "0": 22,
+   "3": 20,
+   "6": 5
+  },
+  "ten turns on the plane at rest = one turn": true,
+  "ten turns in the stack: frame moved, by frames a day of the thing (five first)": {
+   "(-6, -2)": 5,
+   "(-5, -2)": 4,
+   "(-5, -1)": 2,
+   "(-4, -2)": 5,
+   "(-4, -1)": 10,
+   "(-3, -1)": 20,
+   "(-2, -1)": 20,
+   "(-2, 0)": 10,
+   "(-1, -1)": 10,
+   "(-1, 0)": 20,
+   "(0, -1)": 2,
+   "(0, 0)": 24,
+   "(0, 1)": 2,
+   "(1, 0)": 20,
+   "(1, 1)": 10,
+   "(2, 0)": 10,
+   "(2, 1)": 20,
+   "(3, 1)": 20,
+   "(4, 1)": 10,
+   "(4, 2)": 5,
+   "(5, 1)": 2,
+   "(5, 2)": 4,
+   "(6, 2)": 5
+  },
+  "ten turns: members sent to members, mirrors, other": [
+   21,
+   15,
+   28
+  ],
+  "rotor direction times advance, the four classes": [
+   {
+    "which half first": "five",
+    "sigma": 1,
+    "rotor of copies 1, 2, 3 (copy 1 to copy 2: +1, to copy 3: -1)": -1,
+    "frames a day of the thing named e of copy 1": 3,
+    "rotor times sign of frames a day": -1
+   },
+   {
+    "which half first": "five",
+    "sigma": -1,
+    "rotor of copies 1, 2, 3 (copy 1 to copy 2: +1, to copy 3: -1)": -1,
+    "frames a day of the thing named e of copy 1": -3,
+    "rotor times sign of frames a day": 1
+   },
+   {
+    "which half first": "four",
+    "sigma": 1,
+    "rotor of copies 1, 2, 3 (copy 1 to copy 2: +1, to copy 3: -1)": 1,
+    "frames a day of the thing named e of copy 1": -3,
+    "rotor times sign of frames a day": -1
+   },
+   {
+    "which half first": "four",
+    "sigma": -1,
+    "rotor of copies 1, 2, 3 (copy 1 to copy 2: +1, to copy 3: -1)": 1,
+    "frames a day of the thing named e of copy 1": 3,
+    "rotor times sign of frames a day": 1
+   }
+  ]
+ },
+ "5_appended": {
+  "the five changes the slot 4 label of every member and every mirror member": true,
+  "the five turns slot 4 in/out over, read with the right sign on each side (in: label times side above nought)": true,
+  "slot 4 is in for these members of a copy": [
+   "d",
+   "d^c",
+   "e",
+   "e^c"
+  ],
+  "moving members: 56; each stands as a member and as a mirror member for equal numbers of half-steps in a day": [
+   56,
+   true
+  ],
+  "members at rest: 8; none ever stands as a mirror member": [
+   8,
+   true
+  ],
+  "moving members: half-steps of 60 as member (= as mirror), tally": {
+   "12": 12,
+   "16": 32,
+   "20": 4,
+   "24": 8
+  },
+  "first half-step at which a moving member stands as a mirror member, tally": {
+   "2": 1,
+   "4": 7,
+   "6": 9,
+   "8": 10,
+   "10": 7,
+   "12": 4,
+   "14": 3,
+   "16": 3,
+   "18": 4,
+   "20": 2,
+   "22": 2,
+   "24": 2,
+   "30": 2
+  },
+  "by which half it first gets there: five (odd), four (even)": {
+   "four": 56
+  },
+  "direct steps between member and mirror member over a day, all 240 things: by half": {
+   "four": 60
+  },
+  "frames a day summed over the weak-a-half eight and the weak-nought eight, copies 1..4": [
+   [
+    12,
+    12
+   ],
+   [
+    -12,
+    -12
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    -4,
+    -4
+   ]
+  ],
+  "which of the 32 (the chain's sixteen, frame kept or turned over) turn the run round (g c = c^-1 g)": []
+ }
+}

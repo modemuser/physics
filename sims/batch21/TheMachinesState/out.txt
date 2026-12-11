@@ -1,0 +1,13 @@
+=== 1. MACHINE STATE STATIONARITY & WEDGE THERMAL TABLE (kappa=0.08, m=0.004, r_wilson=0.5) ===
+  L    | [Pi, U_e]  | W_wil decoupl | W_wil T/T_ex (err)      | Ctrl T/T_ex | W_wil G_err | Boulware G_err | W_walk decoupl | W_walk T/T_ex
+--------------------------------------------------------------------------------------------------------------------------------------------
+   400 |   1.08e-13 |      1.83e-14 |  1.0050 +/- 0.0716  |    1.000000 |      0.0003 |         0.0172 |       1.92e-02 |  2.3169
+   800 |   2.18e-13 |      3.71e-14 |  1.0000 +/- 0.0392  |    1.000000 |      0.0000 |         0.0171 |       1.02e-02 |  1.8489
+  1600 |   4.40e-13 |      7.50e-14 |  1.0009 +/- 0.0125  |    1.000000 |      0.0000 |         0.0171 |       4.25e-03 |  1.4355
+
+=== 2. DIRECT FLAT-CHART WALK U_e^t ALONG HYPERBOLIC WORLDLINE (a=0.04, m=0.002) ===
+  L= 400: T_hyp/T_exact = 0.954936, G_rel_err_vs_KMS = 6.1304e-02, static_end/KMS = 1.19
+  L= 800: T_hyp/T_exact = 0.958964, G_rel_err_vs_KMS = 6.0919e-02, static_end/KMS = 1.20
+  L=1600: T_hyp/T_exact = 0.961089, G_rel_err_vs_KMS = 6.0801e-02, static_end/KMS = 1.20
+
+Elapsed: 29.19s

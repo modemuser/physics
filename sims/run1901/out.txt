@@ -1,0 +1,50 @@
+Gram from n_i=(1;s_i) with Q_E=|x|^2-(3/4)T^2: True
+Q(a) = a^T(1-J)a = sum a_i^2 - T^2 = 2 sum_{i<j}(-a_i a_j)... integer; T=sum a_i; x=sum a_i s_i
+4x4 change a -> (T', x, y, z):
+ [[ 0.866  0.866  0.866  0.866]
+ [ 0.5    0.5   -0.5   -0.5  ]
+ [ 0.5   -0.5    0.5   -0.5  ]
+ [ 0.5   -0.5   -0.5    0.5  ]]
+C^T diag(-1,1,1,1) C == 1-J : True
+Signature: (T'^2 - x^2 - y^2 - z^2) = -Q = T^2 - sum a^2 = 2 e2(a): the TIME sign is + in -Q, i.e. Q has signature (3,1) (space +, time -), as G12.
+x = 0 iff a_1=a_2=a_3=a_4 (sum s_i=0, any three s_i independent): at rest <=> equal counts on the four links, T = 4k.
+S1 patterns (one link a tick, empty allowed) enumerated, P<=8: 24309
+S1 max |x|/t overall: 0.8660254037844387 (sqrt3/2 = 0.8660254037844386 )
+S1 max |x|/t with T=0 (net zero lattice time): 0.7071067811865476  1/sqrt2 = 0.7071067811865475  pattern net (0, 0, -1, 1) P 2
+S1 null displacements (Q=0), count: 104 pure single-link: 64 mixed examples: [(-2, -2, -2, 2), (-2, -2, 0, 1), (-2, -2, 1, 0), (-2, -2, 2, -2), (-2, 0, -2, 1), (-2, 0, 1, -2)]
+zigzag +e1+e2-e3-e4 over 4 ticks: T=0, |x|/t = 0.5  (Q>0: spacelike in E12's form)
+forward then back on one link: a=0, T=0, x=0: the zero vector: no own time, no displacement.
+time-like patterns (-Q>0): 4288 of 24309
+  -Q/t^2 = (3/4)(T/t)^2 - v^2 ranges 0.03125 0.75 (not constant: no circle/hyperbola in (T/t, v) with t the tick)
+  distinct (T/t, v) pairs at P=8: 215
+  tau = T/t : max v (observer's cube sides per tick)  [boundary of the occupied region]
+    -1.0 0.866
+    -0.5 0.75
+    0.0 0.7071
+    0.25 0.7181
+    0.5 0.75
+    0.75 0.8004
+    1.0 0.866
+  boundary v_max^2 = 1/2 + (T/t)^2/4 (by hand: weight (1+tau)/2 forward, (1-tau)/2 back on two links); max deviation at multiples of 1/8: 0.1171875
+Pairing A: alpha = share of empty ticks, omega = share of ticks with a step
+   v/c_link=omega-alpha                     312 / 24309 patterns
+   T/t=omega-alpha                          1148 / 24309 patterns
+   T/t=2sqrt(alpha omega)                   1784 / 24309 patterns
+   T/t=+-2sqrt(alpha omega)                 1819 / 24309 patterns
+   (sqrt3/2 T/t)^2+v^2=1                    72 / 24309 patterns
+   v=omega-alpha (cube sides/tick, c=1)     130 / 24309 patterns
+Pairing B: alpha = backward share of steps, omega = forward share of steps (steps>0)
+   v/c_link=omega-alpha                     745 / 24301 patterns
+   T/t=omega-alpha                          14165 / 24301 patterns
+   T/t=2sqrt(alpha omega)                   0 / 24301 patterns
+   T/t=+-2sqrt(alpha omega)                 0 / 24301 patterns
+   (sqrt3/2 T/t)^2+v^2=1                    72 / 24301 patterns
+   v=omega-alpha (cube sides/tick, c=1)     209 / 24301 patterns
+Pairing B restricted to patterns using one link only ( 2413 ): T/t = omega_s-alpha_s share-of-steps times (1-empty)?
+   tau = (step share) * u (exact), and v = (sqrt3/2)|tau|: null; so own time T/t equals u only when every tick steps. 2sqrt(alpha omega) never appears. mismatches with tau=st*u: 0
+Exact joint hits (T/t, v) = (2 sqrt(a w), w-a) under any of 5 unit scalings, all-ticks-step patterns: 0 []
+Trivial circle: (sigma/T')^2 + (|x|/T')^2 = 1 with sigma=sqrt(-Q), T'=(sqrt3/2)T: max residual 4.440892098500626e-16 (an identity of the form; sigma/T' = sqrt(1-w^2), w=|x|/T' the speed per lattice time)
+S2 (each of four links steps in {+1,0,-1} every tick): net a in [-t,t]^4
+  P=4: max |x|/t overall: 2.0  (a=(4,4,..)? cube reach: sqrt3*... )  with T=0: 2.0
+  by hand: |x|/t <= sqrt(3) (all four links forward on three, back on..: x=sum s_i a_i, |a_i|<=1): max = |sum eps_i a_i/2|; a=(1,1,1,-1)-type:  2.0
+rest under S1: period 4 +e1+e2+e3+e4: T/t = 1, x=0; under S2: T/t up to 4

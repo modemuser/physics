@@ -1,0 +1,3551 @@
+{
+ "1_pairs": {
+  "pairing of two things kept at every half-step tried (4000 pairs, 8 half-steps)": true,
+  "pairing kept by the five and by the four, all 57600 ordered pairs": true,
+  "pairs by pairing (ordered, of 57600)": {
+   "-2": 240,
+   "-1": 13440,
+   "0": 30240,
+   "1": 13440,
+   "2": 240
+  },
+  "gap of two things one root apart = frame of their difference followed as a thing (all 13440 ordered pairs, 61 half-steps)": true,
+  "b: the same name in two copies": {
+   "copies 1 and 2": {
+    "one gap history for all sixteen names": true,
+    "the carrier (later copy less earlier) frames a day": -3,
+    "gap (frame of copy 2 thing less frame of copy 1 thing) at half-steps 0..60": [
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -2,
+     -3,
+     -3,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -2,
+     -2,
+     -3,
+     -3
+    ],
+    "largest gap in size inside the day": 3,
+    "half-steps of 0..60 at which the two stand in one frame": [
+     0,
+     1,
+     2,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     17,
+     18
+    ],
+    "half-steps at which all sixteen pairs stand again as one name in two copies (matter or mirror)": [
+     0,
+     1,
+     60
+    ],
+    "half-steps at which some but not all do: {half-step: how many of 16}": {
+     "20": 10,
+     "21": 10,
+     "40": 10,
+     "41": 10
+    }
+   },
+   "copies 1 and 3": {
+    "one gap history for all sixteen names": true,
+    "the carrier (later copy less earlier) frames a day": -1,
+    "gap (frame of copy 3 thing less frame of copy 1 thing) at half-steps 0..60": [
+     0,
+     1,
+     1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "largest gap in size inside the day": 1,
+    "half-steps of 0..60 at which the two stand in one frame": [
+     0,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     25,
+     26,
+     29,
+     30,
+     31,
+     32,
+     37,
+     38,
+     41,
+     42,
+     49,
+     50
+    ],
+    "half-steps at which all sixteen pairs stand again as one name in two copies (matter or mirror)": [
+     0,
+     1,
+     60
+    ],
+    "half-steps at which some but not all do: {half-step: how many of 16}": {
+     "2": 10,
+     "3": 10,
+     "4": 8,
+     "5": 8
+    }
+   },
+   "copies 1 and 4": {
+    "one gap history for all sixteen names": true,
+    "the carrier (later copy less earlier) frames a day": -2,
+    "gap (frame of copy 4 thing less frame of copy 1 thing) at half-steps 0..60": [
+     0,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1,
+     -2,
+     -2,
+     -3,
+     -3,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -3,
+     -3,
+     -3,
+     -3,
+     -2,
+     -2,
+     -2,
+     -2,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -3,
+     -2,
+     -2
+    ],
+    "largest gap in size inside the day": 3,
+    "half-steps of 0..60 at which the two stand in one frame": [
+     0
+    ],
+    "half-steps at which all sixteen pairs stand again as one name in two copies (matter or mirror)": [
+     0,
+     1,
+     30,
+     31,
+     60
+    ],
+    "half-steps at which some but not all do: {half-step: how many of 16}": {
+     "2": 10,
+     "3": 10,
+     "32": 10,
+     "33": 10
+    }
+   },
+   "copies 2 and 3": {
+    "one gap history for all sixteen names": true,
+    "the carrier (later copy less earlier) frames a day": 2,
+    "gap (frame of copy 3 thing less frame of copy 2 thing) at half-steps 0..60": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     2,
+     2
+    ],
+    "largest gap in size inside the day": 2,
+    "half-steps of 0..60 at which the two stand in one frame": [
+     0,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     15,
+     16,
+     17,
+     18,
+     27,
+     28
+    ],
+    "half-steps at which all sixteen pairs stand again as one name in two copies (matter or mirror)": [
+     0,
+     1,
+     30,
+     31,
+     60
+    ],
+    "half-steps at which some but not all do: {half-step: how many of 16}": {
+     "28": 10,
+     "29": 10,
+     "58": 10,
+     "59": 10
+    }
+   },
+   "copies 2 and 4": {
+    "one gap history for all sixteen names": true,
+    "the carrier (later copy less earlier) frames a day": 1,
+    "gap (frame of copy 4 thing less frame of copy 2 thing) at half-steps 0..60": [
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "largest gap in size inside the day": 1,
+    "half-steps of 0..60 at which the two stand in one frame": [
+     0,
+     11,
+     12,
+     19,
+     20,
+     23,
+     24,
+     29,
+     30,
+     31,
+     32,
+     35,
+     36,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56
+    ],
+    "half-steps at which all sixteen pairs stand again as one name in two copies (matter or mirror)": [
+     0,
+     1,
+     60
+    ],
+    "half-steps at which some but not all do: {half-step: how many of 16}": {
+     "56": 8,
+     "57": 8,
+     "58": 10,
+     "59": 10
+    }
+   },
+   "copies 3 and 4": {
+    "one gap history for all sixteen names": true,
+    "the carrier (later copy less earlier) frames a day": -1,
+    "gap (frame of copy 4 thing less frame of copy 3 thing) at half-steps 0..60": [
+     0,
+     -2,
+     -2,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1,
+     -2,
+     -2,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -2,
+     -1,
+     -1
+    ],
+    "largest gap in size inside the day": 2,
+    "half-steps of 0..60 at which the two stand in one frame": [
+     0
+    ],
+    "half-steps at which all sixteen pairs stand again as one name in two copies (matter or mirror)": [
+     0,
+     1,
+     60
+    ],
+    "half-steps at which some but not all do: {half-step: how many of 16}": {
+     "2": 10,
+     "3": 10,
+     "58": 10,
+     "59": 10
+    }
+   }
+  },
+  "b: no two things have one frame history; same name two copies never keep step (96 pairs)": true,
+  "c: the straight (one frame up, no E8 part) is kept by both halves": true,
+  "d: a thing and its opposite: frames add to a constant at every half-step (all 240, -300..300)": true,
+  "d: gap of a thing and its opposite drifts by twice the frames a day": true,
+  "e: two members of one copy": {
+   "copy 1": {
+    "pairs by pairing": {
+     "1": 80,
+     "0": 40
+    },
+    "drift a day in size, by pairing": {
+     "1": {
+      "0": 4,
+      "1": 16,
+      "2": 24,
+      "3": 12,
+      "4": 12,
+      "5": 4,
+      "6": 8
+     },
+     "0": {
+      "0": 2,
+      "1": 10,
+      "3": 8,
+      "4": 4,
+      "5": 8,
+      "7": 5,
+      "8": 2,
+      "9": 1
+     }
+    },
+    "pairs that keep step over the day (same frames a day), by pairing": {
+     "1": 4,
+     "0": 2
+    }
+   },
+   "copy 2": {
+    "pairs by pairing": {
+     "1": 80,
+     "0": 40
+    },
+    "drift a day in size, by pairing": {
+     "1": {
+      "0": 4,
+      "1": 16,
+      "2": 24,
+      "3": 12,
+      "4": 12,
+      "5": 4,
+      "6": 8
+     },
+     "0": {
+      "0": 2,
+      "1": 10,
+      "3": 8,
+      "4": 4,
+      "5": 8,
+      "7": 5,
+      "8": 2,
+      "9": 1
+     }
+    },
+    "pairs that keep step over the day (same frames a day), by pairing": {
+     "1": 4,
+     "0": 2
+    }
+   },
+   "copy 3": {
+    "pairs by pairing": {
+     "1": 80,
+     "0": 40
+    },
+    "drift a day in size, by pairing": {
+     "1": {
+      "0": 4,
+      "1": 16,
+      "2": 24,
+      "3": 12,
+      "4": 12,
+      "5": 4,
+      "6": 8
+     },
+     "0": {
+      "0": 2,
+      "1": 10,
+      "3": 8,
+      "4": 4,
+      "5": 8,
+      "7": 5,
+      "8": 2,
+      "9": 1
+     }
+    },
+    "pairs that keep step over the day (same frames a day), by pairing": {
+     "1": 4,
+     "0": 2
+    }
+   },
+   "copy 4": {
+    "pairs by pairing": {
+     "1": 80,
+     "0": 40
+    },
+    "drift a day in size, by pairing": {
+     "1": {
+      "0": 4,
+      "1": 16,
+      "2": 24,
+      "3": 12,
+      "4": 12,
+      "5": 4,
+      "6": 8
+     },
+     "0": {
+      "0": 2,
+      "1": 10,
+      "3": 8,
+      "4": 4,
+      "5": 8,
+      "7": 5,
+      "8": 2,
+      "9": 1
+     }
+    },
+    "pairs that keep step over the day (same frames a day), by pairing": {
+     "1": 4,
+     "0": 2
+    }
+   }
+  },
+  "e: the pairs of one copy that keep step over the day": [
+   [
+    "d(first colour) copy 1",
+    "e copy 1",
+    1,
+    "slab 5 #24",
+    "gap inside the day up to 1"
+   ],
+   [
+    "d(second colour) copy 1",
+    "d^c(second anticolour) copy 1",
+    0,
+    "not a root (square 4)",
+    "gap inside the day up to 1"
+   ],
+   [
+    "d^c(first anticolour) copy 1",
+    "e^c copy 1",
+    1,
+    "slab 5 #35",
+    "gap inside the day up to 1"
+   ],
+   [
+    "nu copy 1",
+    "u(first colour) copy 1",
+    1,
+    "slab 5 #35",
+    "gap inside the day up to 1"
+   ],
+   [
+    "nu^c copy 1",
+    "u^c(first anticolour) copy 1",
+    1,
+    "slab 5 #24",
+    "gap inside the day up to 1"
+   ],
+   [
+    "u(third colour) copy 1",
+    "u^c(third anticolour) copy 1",
+    0,
+    "not a root (square 4)",
+    "gap inside the day up to 1"
+   ],
+   [
+    "d(first colour) copy 2",
+    "e copy 2",
+    1,
+    "slab 5 #24",
+    "gap inside the day up to 1"
+   ],
+   [
+    "d(second colour) copy 2",
+    "d^c(second anticolour) copy 2",
+    0,
+    "not a root (square 4)",
+    "gap inside the day up to 1"
+   ],
+   [
+    "d^c(first anticolour) copy 2",
+    "e^c copy 2",
+    1,
+    "slab 5 #35",
+    "gap inside the day up to 1"
+   ],
+   [
+    "nu copy 2",
+    "u(first colour) copy 2",
+    1,
+    "slab 5 #35",
+    "gap inside the day up to 1"
+   ],
+   [
+    "nu^c copy 2",
+    "u^c(first anticolour) copy 2",
+    1,
+    "slab 5 #24",
+    "gap inside the day up to 1"
+   ],
+   [
+    "u(third colour) copy 2",
+    "u^c(third anticolour) copy 2",
+    0,
+    "not a root (square 4)",
+    "gap inside the day up to 1"
+   ],
+   [
+    "d(first colour) copy 3",
+    "e copy 3",
+    1,
+    "slab 5 #24",
+    "gap inside the day up to 1"
+   ],
+   [
+    "d(second colour) copy 3",
+    "d^c(second anticolour) copy 3",
+    0,
+    "not a root (square 4)",
+    "gap inside the day up to 1"
+   ],
+   [
+    "d^c(first anticolour) copy 3",
+    "e^c copy 3",
+    1,
+    "slab 5 #35",
+    "gap inside the day up to 1"
+   ],
+   [
+    "nu copy 3",
+    "u(first colour) copy 3",
+    1,
+    "slab 5 #35",
+    "gap inside the day up to 1"
+   ],
+   [
+    "nu^c copy 3",
+    "u^c(first anticolour) copy 3",
+    1,
+    "slab 5 #24",
+    "gap inside the day up to 1"
+   ],
+   [
+    "u(third colour) copy 3",
+    "u^c(third anticolour) copy 3",
+    0,
+    "not a root (square 4)",
+    "gap inside the day up to 1"
+   ],
+   [
+    "d(first colour) copy 4",
+    "e copy 4",
+    1,
+    "slab 5 #24",
+    "gap inside the day up to 1"
+   ],
+   [
+    "d(second colour) copy 4",
+    "d^c(second anticolour) copy 4",
+    0,
+    "not a root (square 4)",
+    "gap inside the day up to 1"
+   ],
+   [
+    "d^c(first anticolour) copy 4",
+    "e^c copy 4",
+    1,
+    "slab 5 #35",
+    "gap inside the day up to 1"
+   ],
+   [
+    "nu copy 4",
+    "u(first colour) copy 4",
+    1,
+    "slab 5 #35",
+    "gap inside the day up to 1"
+   ],
+   [
+    "nu^c copy 4",
+    "u^c(first anticolour) copy 4",
+    1,
+    "slab 5 #24",
+    "gap inside the day up to 1"
+   ],
+   [
+    "u(third colour) copy 4",
+    "u^c(third anticolour) copy 4",
+    0,
+    "not a root (square 4)",
+    "gap inside the day up to 1"
+   ]
+  ],
+  "no two of the 240 have the same frame history": true,
+  "roots at rest: kinds": {
+   "slab 5": 2,
+   "mirror copy 1": 2,
+   "copy 1": 2,
+   "triplet of a ten": 8,
+   "mirror copy 2": 2,
+   "copy 2": 2,
+   "copy 4": 2,
+   "Higgs-shaped": 2,
+   "mirror copy 3": 2,
+   "copy 3": 2,
+   "mirror copy 4": 2
+  },
+  "ordered pairs one root apart: (drift a day in size): how many": {
+   "0": 1568,
+   "1": 3360,
+   "2": 3360,
+   "3": 2240,
+   "4": 1680,
+   "5": 672,
+   "6": 560
+  }
+ },
+ "1_web": {
+  "the nine on ten-vectors agree with the stack on level nought (240 roots, both halves)": true,
+  "the tenth root is the place of nought": true,
+  "level kept by the nine (place of nought, 240 half-steps)": true,
+  "where the run carries the place of nought: square of its E8 part at half-steps 0..60": [
+   0,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   6,
+   6,
+   6,
+   6,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   10,
+   10,
+   12,
+   12,
+   12,
+   12,
+   14,
+   14,
+   14,
+   14,
+   16,
+   16,
+   18,
+   18,
+   20,
+   20,
+   20,
+   20,
+   22,
+   22,
+   24,
+   24,
+   26,
+   26,
+   28,
+   28,
+   30,
+   30,
+   30,
+   30
+  ],
+  "its frame (cost) at half-steps 0..60": [
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   5,
+   5,
+   6,
+   6,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   9,
+   9,
+   10,
+   10,
+   11,
+   11,
+   12,
+   12,
+   13,
+   13,
+   14,
+   14,
+   14,
+   14
+  ],
+  "after a day the place of nought is the place of": [
+   [
+    1,
+    0,
+    0,
+    3,
+    0,
+    2,
+    0,
+    1
+   ],
+   "T"
+  ],
+  "place of nought stands at the place of a single root at half-steps (of -120..120)": [
+   -13,
+   -12,
+   -11,
+   -10,
+   -9,
+   -8,
+   -7,
+   -6,
+   -5,
+   -4,
+   -3,
+   -2,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "which roots": {
+   "-13": "mirror of d^c(third colour) copy 2",
+   "-12": "Higgs-shaped #159",
+   "-11": "Higgs-shaped #150",
+   "-10": "d^c(third anticolour) copy 4",
+   "-9": "u^c(second anticolour) copy 4",
+   "-8": "u(second colour) copy 4",
+   "-7": "d(third colour) copy 4",
+   "-6": "e^c copy 4",
+   "-5": "nu^c copy 4",
+   "-4": "carrier from copy 1 to copy 4",
+   "-3": "carrier from copy 2 to copy 4",
+   "-2": "carrier from copy 3 to copy 4",
+   "1": "carrier from copy 3 to copy 4",
+   "2": "carrier from copy 2 to copy 4",
+   "3": "carrier from copy 1 to copy 4",
+   "4": "nu^c copy 4",
+   "5": "e^c copy 4",
+   "6": "d(third colour) copy 4",
+   "7": "u(second colour) copy 4",
+   "8": "u^c(second anticolour) copy 4",
+   "9": "d^c(third anticolour) copy 4",
+   "10": "Higgs-shaped #150",
+   "11": "Higgs-shaped #159",
+   "12": "mirror of d^c(third colour) copy 2"
+  },
+  "place of nought back at nought at half-steps (of -120..120)": [
+   -1,
+   0
+  ],
+  "examples": {
+   "a: electron of copy 1 twice": {
+    "cost at 0": 3,
+    "cost over half-steps 0..60": [
+     3,
+     4,
+     4,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     4,
+     4,
+     6,
+     6,
+     7,
+     7,
+     9,
+     9,
+     7,
+     7,
+     7,
+     7,
+     8,
+     8,
+     10,
+     10,
+     11,
+     11,
+     11,
+     11,
+     9,
+     9,
+     12,
+     12,
+     13,
+     13,
+     15,
+     15,
+     14,
+     14,
+     14,
+     14,
+     15,
+     15,
+     18,
+     18,
+     19,
+     19,
+     19,
+     19,
+     18,
+     18,
+     21,
+     21,
+     22,
+     22,
+     25,
+     25,
+     24,
+     24,
+     24,
+     24
+    ],
+    "least cost in -120..120 and where": [
+     2,
+     [
+      -11,
+      -10
+     ]
+    ],
+    "at the place of a single root at": [],
+    "at the place of nought at": [],
+    "cost at days -2..2": [
+     51,
+     12,
+     3,
+     24,
+     75
+    ],
+    "formula c0 + d <x,T> + 15 d^2 holds at days -2..2": true,
+    "x after a day is x + T": true,
+    "both parts at frame 2 + pairing are at right angles to it, at every half-step -120..120": true,
+    "E8 part less the carried origin = sum of the two moved things, every half-step": true
+   },
+   "b: electron of copy 1 with electron of copy 2": {
+    "cost at 0": 2,
+    "cost over half-steps 0..60": [
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5,
+     7,
+     7,
+     6,
+     6,
+     5,
+     5,
+     6,
+     6,
+     7,
+     7,
+     9,
+     9,
+     9,
+     9,
+     7,
+     7,
+     9,
+     9,
+     10,
+     10,
+     12,
+     12,
+     12,
+     12,
+     11,
+     11,
+     12,
+     12,
+     14,
+     14,
+     16,
+     16,
+     16,
+     16,
+     15,
+     15,
+     17,
+     17,
+     18,
+     18,
+     21,
+     21,
+     21,
+     21,
+     20,
+     20
+    ],
+    "least cost in -120..120 and where": [
+     2,
+     [
+      -11,
+      -10,
+      -1,
+      0
+     ]
+    ],
+    "at the place of a single root at": [],
+    "at the place of nought at": [],
+    "cost at days -2..2": [
+     56,
+     14,
+     2,
+     20,
+     68
+    ],
+    "formula c0 + d <x,T> + 15 d^2 holds at days -2..2": true,
+    "x after a day is x + T": true,
+    "both parts at frame 2 + pairing are at right angles to it, at every half-step -120..120": true,
+    "E8 part less the carried origin = sum of the two moved things, every half-step": true
+   },
+   "b: electron of copy 3 with electron of copy 4": {
+    "cost at 0": 2,
+    "cost over half-steps 0..60": [
+     2,
+     3,
+     3,
+     2,
+     2,
+     4,
+     4,
+     4,
+     4,
+     2,
+     2,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     8,
+     8,
+     7,
+     7,
+     7,
+     7,
+     9,
+     9,
+     8,
+     8,
+     11,
+     11,
+     11,
+     11,
+     10,
+     10,
+     12,
+     12,
+     13,
+     13,
+     14,
+     14,
+     15,
+     15,
+     15,
+     15,
+     16,
+     16,
+     17,
+     17,
+     20,
+     20,
+     19,
+     19,
+     20,
+     20
+    ],
+    "least cost in -120..120 and where": [
+     2,
+     [
+      -21,
+      -20,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -3,
+      -2,
+      -1,
+      0,
+      3,
+      4,
+      9,
+      10
+     ]
+    ],
+    "at the place of a single root at": [],
+    "at the place of nought at": [],
+    "cost at days -2..2": [
+     56,
+     14,
+     2,
+     20,
+     68
+    ],
+    "formula c0 + d <x,T> + 15 d^2 holds at days -2..2": true,
+    "x after a day is x + T": true,
+    "both parts at frame 2 + pairing are at right angles to it, at every half-step -120..120": true,
+    "E8 part less the carried origin = sum of the two moved things, every half-step": true
+   },
+   "d: electron of copy 1 with its opposite (the place of nought)": {
+    "cost at 0": -1,
+    "cost over half-steps 0..60": [
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     6,
+     6,
+     7,
+     7,
+     8,
+     8,
+     9,
+     9,
+     9,
+     9,
+     10,
+     10,
+     11,
+     11,
+     12,
+     12,
+     13,
+     13,
+     14,
+     14,
+     14,
+     14
+    ],
+    "least cost in -120..120 and where": [
+     -1,
+     [
+      -1,
+      0
+     ]
+    ],
+    "at the place of a single root at": [
+     -13,
+     -12,
+     -11,
+     -10,
+     -9,
+     -8,
+     -7,
+     -6,
+     -5,
+     -4,
+     -3,
+     -2,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "at the place of nought at": [
+     -1,
+     0
+    ],
+    "cost at days -2..2": [
+     59,
+     14,
+     -1,
+     14,
+     59
+    ],
+    "formula c0 + d <x,T> + 15 d^2 holds at days -2..2": true,
+    "x after a day is x + T": true,
+    "both parts at frame 2 + pairing are at right angles to it, at every half-step -120..120": true,
+    "E8 part less the carried origin = sum of the two moved things, every half-step": true
+   },
+   "e: electron and neutrino of copy 1 (weak partners)": {
+    "cost at 0": 2,
+    "cost over half-steps 0..60": [
+     2,
+     3,
+     3,
+     5,
+     5,
+     5,
+     5,
+     4,
+     4,
+     3,
+     3,
+     4,
+     4,
+     6,
+     6,
+     7,
+     7,
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     8,
+     8,
+     9,
+     9,
+     8,
+     8,
+     7,
+     7,
+     9,
+     9,
+     11,
+     11,
+     12,
+     12,
+     11,
+     11,
+     11,
+     11,
+     12,
+     12,
+     15,
+     15,
+     16,
+     16,
+     15,
+     15,
+     15,
+     15,
+     17,
+     17,
+     19,
+     19,
+     21,
+     21,
+     20,
+     20,
+     20,
+     20
+    ],
+    "least cost in -120..120 and where": [
+     2,
+     [
+      -11,
+      -10,
+      -1,
+      0
+     ]
+    ],
+    "at the place of a single root at": [],
+    "at the place of nought at": [],
+    "cost at days -2..2": [
+     56,
+     14,
+     2,
+     20,
+     68
+    ],
+    "formula c0 + d <x,T> + 15 d^2 holds at days -2..2": true,
+    "x after a day is x + T": true,
+    "both parts at frame 2 + pairing are at right angles to it, at every half-step -120..120": true,
+    "E8 part less the carried origin = sum of the two moved things, every half-step": true
+   },
+   "e: up quark first and second colour, copy 1": {
+    "cost at 0": 2,
+    "cost over half-steps 0..60": [
+     2,
+     3,
+     3,
+     5,
+     5,
+     3,
+     3,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     5,
+     5,
+     4,
+     4,
+     3,
+     3,
+     3,
+     3,
+     5,
+     5,
+     6,
+     6,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     9,
+     9,
+     7,
+     7,
+     7,
+     7,
+     8,
+     8,
+     9,
+     9,
+     11,
+     11,
+     11,
+     11,
+     10,
+     10,
+     11,
+     11,
+     13,
+     13,
+     15,
+     15,
+     14,
+     14,
+     15,
+     15,
+     15,
+     15
+    ],
+    "least cost in -120..120 and where": [
+     2,
+     [
+      -1,
+      0,
+      7,
+      8
+     ]
+    ],
+    "at the place of a single root at": [],
+    "at the place of nought at": [],
+    "cost at days -2..2": [
+     66,
+     19,
+     2,
+     15,
+     58
+    ],
+    "formula c0 + d <x,T> + 15 d^2 holds at days -2..2": true,
+    "x after a day is x + T": true,
+    "both parts at frame 2 + pairing are at right angles to it, at every half-step -120..120": true,
+    "E8 part less the carried origin = sum of the two moved things, every half-step": true
+   },
+   "a meeting: electron of copy 1 with the weak root that makes it a neutrino": {
+    "cost at 0": 0,
+    "cost over half-steps 0..60": [
+     0,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     3,
+     3,
+     3,
+     3,
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     8,
+     8,
+     10,
+     10,
+     11,
+     11,
+     10,
+     10,
+     11,
+     11,
+     12,
+     12,
+     14,
+     14,
+     15,
+     15,
+     15,
+     15,
+     15,
+     15
+    ],
+    "least cost in -120..120 and where": [
+     0,
+     [
+      -1,
+      0
+     ]
+    ],
+    "at the place of a single root at": [
+     -1,
+     0
+    ],
+    "at the place of nought at": [],
+    "cost at days -2..2": [
+     60,
+     15,
+     0,
+     15,
+     60
+    ],
+    "formula c0 + d <x,T> + 15 d^2 holds at days -2..2": true,
+    "x after a day is x + T": true,
+    "both parts at frame 2 + pairing are at right angles to it, at every half-step -120..120": true,
+    "E8 part less the carried origin = sum of the two moved things, every half-step": true
+   }
+  },
+  "all": {
+   "a: twice a root (240): (|f|, least cost): how many": {
+    "(0, 2)": 14,
+    "(0, 3)": 14,
+    "(1, 0)": 2,
+    "(1, 1)": 2,
+    "(1, 2)": 36,
+    "(1, 3)": 20,
+    "(2, 0)": 2,
+    "(2, 1)": 6,
+    "(2, 2)": 36,
+    "(2, 3)": 16,
+    "(3, 0)": 2,
+    "(3, 1)": 10,
+    "(3, 2)": 22,
+    "(3, 3)": 6,
+    "(4, 0)": 2,
+    "(4, 1)": 14,
+    "(4, 2)": 12,
+    "(4, 3)": 2,
+    "(5, 0)": 2,
+    "(5, 1)": 8,
+    "(5, 2)": 2,
+    "(6, 0)": 4,
+    "(6, 1)": 6
+   },
+   "a: ever at the place of a single root": {
+    "false": 226,
+    "true": 14
+   },
+   "a: ever at the place of nought": {
+    "false": 240
+   },
+   "b: same name in two copies (96): least cost: how many": {
+    "0": 19,
+    "1": 38,
+    "2": 39
+   },
+   "b: ever at the place of a single root": {
+    "false": 77,
+    "true": 19
+   },
+   "b: ever at the place of nought": {
+    "false": 96
+   },
+   "e: two members of copy 1 (120), by pairing: least cost: how many": {
+    "1": {
+     "0": 1,
+     "1": 29,
+     "2": 50
+    },
+    "0": {
+     "0": 4,
+     "1": 36
+    }
+   },
+   "e: ever at the place of a single root, by pairing": {
+    "1": {
+     "false": 79,
+     "true": 1
+    },
+    "0": {
+     "false": 36,
+     "true": 4
+    }
+   },
+   "places of single roots (240): (least cost, ever at nought): how many": {
+    "(-1, True)": 12,
+    "(0, False)": 228
+   }
+  },
+  "probe: the tenth mirror done with the four: levels of the 240 (frame 0) after each half-step": [
+   {
+    "half-step": 1,
+    "levels": {
+     "0": 240
+    }
+   },
+   {
+    "half-step": 2,
+    "levels": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    }
+   },
+   {
+    "half-step": 3,
+    "levels": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    }
+   },
+   {
+    "half-step": 4,
+    "levels": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    }
+   },
+   {
+    "half-step": 5,
+    "levels": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    }
+   },
+   {
+    "half-step": 6,
+    "levels": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    }
+   },
+   {
+    "half-step": 7,
+    "levels": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    }
+   },
+   {
+    "half-step": 8,
+    "levels": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    }
+   }
+  ]
+ },
+ "2_exchange": {
+  "(moving?, number of half-steps of the two-way run in which the single mirror in (r, m) is done): how many of 240 x 7": {
+   "(False, 0)": 196,
+   "(True, 1)": 1484
+  },
+  "exchange of the same name in two copies": {
+   "copies 1 and 2": {
+    "carrier frames a day": -3,
+    "is one of the nine, at which frame gap": [
+     [
+      "node 7",
+      0
+     ]
+    ],
+    "half-step of the run that exchanges the pair, by frame gap m (copy 2 thing at frame n + m, copy 1 thing at frame n)": {
+     "-3": [
+      -59
+     ],
+     "-2": [
+      -39
+     ],
+     "-1": [
+      -19
+     ],
+     "0": [
+      1
+     ],
+     "1": [
+      21
+     ],
+     "2": [
+      41
+     ],
+     "3": [
+      61
+     ]
+    },
+    "mirror in the carrier at gap 0: members of the two copies exchanged with names kept": true,
+    "on the 240: kept, turned over, moved": [
+     126,
+     2,
+     112
+    ],
+    "kept members of the other two copies": true,
+    "moved roots by kind": {
+     "mirror copy 1": 16,
+     "copy 1": 16,
+     "mirror copy 2": 16,
+     "copy 2": 16,
+     "carrier between copies": 8,
+     "triplet of a ten": 24,
+     "Higgs-shaped": 16
+    },
+    "charges kept on every root (colour, weak, hypercharge, charge)": true
+   },
+   "copies 1 and 3": {
+    "carrier frames a day": -1,
+    "is one of the nine, at which frame gap": [],
+    "half-step of the run that exchanges the pair, by frame gap m (copy 3 thing at frame n + m, copy 1 thing at frame n)": {
+     "-3": [
+      -177
+     ],
+     "-2": [
+      -117
+     ],
+     "-1": [
+      -57
+     ],
+     "0": [
+      3
+     ],
+     "1": [
+      63
+     ],
+     "2": [
+      123
+     ],
+     "3": [
+      183
+     ]
+    },
+    "mirror in the carrier at gap 0: members of the two copies exchanged with names kept": true,
+    "on the 240: kept, turned over, moved": [
+     126,
+     2,
+     112
+    ],
+    "kept members of the other two copies": true,
+    "moved roots by kind": {
+     "mirror copy 1": 16,
+     "copy 1": 16,
+     "triplet of a ten": 24,
+     "Higgs-shaped": 16,
+     "carrier between copies": 8,
+     "mirror copy 3": 16,
+     "copy 3": 16
+    },
+    "charges kept on every root (colour, weak, hypercharge, charge)": true
+   },
+   "copies 1 and 4": {
+    "carrier frames a day": -2,
+    "is one of the nine, at which frame gap": [],
+    "half-step of the run that exchanges the pair, by frame gap m (copy 4 thing at frame n + m, copy 1 thing at frame n)": {
+     "-3": [
+      -118
+     ],
+     "-2": [
+      -88
+     ],
+     "-1": [
+      -58
+     ],
+     "0": [
+      -28
+     ],
+     "1": [
+      2
+     ],
+     "2": [
+      32
+     ],
+     "3": [
+      62
+     ]
+    },
+    "mirror in the carrier at gap 0: members of the two copies exchanged with names kept": true,
+    "on the 240: kept, turned over, moved": [
+     126,
+     2,
+     112
+    ],
+    "kept members of the other two copies": true,
+    "moved roots by kind": {
+     "mirror copy 1": 16,
+     "copy 1": 16,
+     "triplet of a ten": 24,
+     "Higgs-shaped": 16,
+     "carrier between copies": 8,
+     "copy 4": 16,
+     "mirror copy 4": 16
+    },
+    "charges kept on every root (colour, weak, hypercharge, charge)": true
+   },
+   "copies 2 and 3": {
+    "carrier frames a day": 2,
+    "is one of the nine, at which frame gap": [
+     [
+      "node 8",
+      0
+     ]
+    ],
+    "half-step of the run that exchanges the pair, by frame gap m (copy 3 thing at frame n + m, copy 2 thing at frame n)": {
+     "-3": [
+      90
+     ],
+     "-2": [
+      60
+     ],
+     "-1": [
+      30
+     ],
+     "0": [
+      0
+     ],
+     "1": [
+      -30
+     ],
+     "2": [
+      -60
+     ],
+     "3": [
+      -90
+     ]
+    },
+    "mirror in the carrier at gap 0: members of the two copies exchanged with names kept": true,
+    "on the 240: kept, turned over, moved": [
+     126,
+     2,
+     112
+    ],
+    "kept members of the other two copies": true,
+    "moved roots by kind": {
+     "triplet of a ten": 24,
+     "Higgs-shaped": 16,
+     "mirror copy 2": 16,
+     "carrier between copies": 8,
+     "copy 2": 16,
+     "mirror copy 3": 16,
+     "copy 3": 16
+    },
+    "charges kept on every root (colour, weak, hypercharge, charge)": true
+   },
+   "copies 2 and 4": {
+    "carrier frames a day": 1,
+    "is one of the nine, at which frame gap": [],
+    "half-step of the run that exchanges the pair, by frame gap m (copy 4 thing at frame n + m, copy 2 thing at frame n)": {
+     "-3": [
+      239
+     ],
+     "-2": [
+      179
+     ],
+     "-1": [
+      119
+     ],
+     "0": [
+      59
+     ],
+     "1": [
+      -1
+     ],
+     "2": [
+      -61
+     ],
+     "3": [
+      -121
+     ]
+    },
+    "mirror in the carrier at gap 0: members of the two copies exchanged with names kept": true,
+    "on the 240: kept, turned over, moved": [
+     126,
+     2,
+     112
+    ],
+    "kept members of the other two copies": true,
+    "moved roots by kind": {
+     "triplet of a ten": 24,
+     "Higgs-shaped": 16,
+     "mirror copy 2": 16,
+     "carrier between copies": 8,
+     "copy 2": 16,
+     "copy 4": 16,
+     "mirror copy 4": 16
+    },
+    "charges kept on every root (colour, weak, hypercharge, charge)": true
+   },
+   "copies 3 and 4": {
+    "carrier frames a day": -1,
+    "is one of the nine, at which frame gap": [
+     [
+      "closing",
+      1
+     ]
+    ],
+    "half-step of the run that exchanges the pair, by frame gap m (copy 4 thing at frame n + m, copy 3 thing at frame n)": {
+     "-3": [
+      -239
+     ],
+     "-2": [
+      -179
+     ],
+     "-1": [
+      -119
+     ],
+     "0": [
+      -59
+     ],
+     "1": [
+      1
+     ],
+     "2": [
+      61
+     ],
+     "3": [
+      121
+     ]
+    },
+    "mirror in the carrier at gap 0: members of the two copies exchanged with names kept": true,
+    "on the 240: kept, turned over, moved": [
+     126,
+     2,
+     112
+    ],
+    "kept members of the other two copies": true,
+    "moved roots by kind": {
+     "carrier between copies": 8,
+     "copy 4": 16,
+     "triplet of a ten": 24,
+     "Higgs-shaped": 16,
+     "mirror copy 3": 16,
+     "copy 3": 16,
+     "mirror copy 4": 16
+    },
+    "charges kept on every root (colour, weak, hypercharge, charge)": true
+   }
+  },
+  "same name at two frames: the difference is a multiple of the straight, kept by all nine mirrors": true,
+  "exchange of two alike in all but one label, other labels": {
+   "same name, first and second colour (u, copy 1)": {
+    "pairing": 1,
+    "difference": "colour's six #1",
+    "difference frames a day": 2,
+    "step of the run that exchanges them, by frame gap": {
+     "-3": [
+      90
+     ],
+     "-2": [
+      60
+     ],
+     "-1": [
+      30
+     ],
+     "0": [
+      0
+     ],
+     "1": [
+      -30
+     ],
+     "2": [
+      -60
+     ],
+     "3": [
+      -90
+     ]
+    }
+   },
+   "weak partners (u and d, first colour, copy 1)": {
+    "pairing": 1,
+    "difference": "the weak pair #3",
+    "difference frames a day": -3,
+    "step of the run that exchanges them, by frame gap": {
+     "-3": [
+      -59
+     ],
+     "-2": [
+      -39
+     ],
+     "-1": [
+      -19
+     ],
+     "0": [
+      1
+     ],
+     "1": [
+      21
+     ],
+     "2": [
+      41
+     ],
+     "3": [
+      61
+     ]
+    }
+   },
+   "weak partners (e and nu, copy 1)": {
+    "pairing": 1,
+    "difference": "the weak pair #3",
+    "difference frames a day": -3,
+    "step of the run that exchanges them, by frame gap": {
+     "-3": [
+      -59
+     ],
+     "-2": [
+      -39
+     ],
+     "-1": [
+      -19
+     ],
+     "0": [
+      1
+     ],
+     "1": [
+      21
+     ],
+     "2": [
+      41
+     ],
+     "3": [
+      61
+     ]
+    }
+   },
+   "u^c and d^c, first anticolour, copy 1": {
+    "pairing": 1,
+    "difference": "slab 5 #29",
+    "difference frames a day": 5,
+    "step of the run that exchanges them, by frame gap": {
+     "-3": [
+      37
+     ],
+     "-2": [
+      25
+     ],
+     "-1": [
+      13
+     ],
+     "0": [
+      1
+     ],
+     "1": [
+      -11
+     ],
+     "2": [
+      -23
+     ],
+     "3": [
+      -35
+     ]
+    }
+   }
+  },
+  "places per name per frame": {
+   "u": {
+    "colours": 3,
+    "copies": 4,
+    "roots in one frame (matter side)": 12,
+    "with the mirror side": 24,
+    "in one orbit of the four seats: three in a frame and one a frame on": 12
+   },
+   "d": {
+    "colours": 3,
+    "copies": 4,
+    "roots in one frame (matter side)": 12,
+    "with the mirror side": 24,
+    "in one orbit of the four seats: three in a frame and one a frame on": 12
+   },
+   "u^c": {
+    "colours": 3,
+    "copies": 4,
+    "roots in one frame (matter side)": 12,
+    "with the mirror side": 24,
+    "in one orbit of the four seats: three in a frame and one a frame on": 12
+   },
+   "d^c": {
+    "colours": 3,
+    "copies": 4,
+    "roots in one frame (matter side)": 12,
+    "with the mirror side": 24,
+    "in one orbit of the four seats: three in a frame and one a frame on": 12
+   },
+   "e": {
+    "colours": 1,
+    "copies": 4,
+    "roots in one frame (matter side)": 4,
+    "with the mirror side": 8,
+    "in one orbit of the four seats: three in a frame and one a frame on": 4
+   },
+   "e^c": {
+    "colours": 1,
+    "copies": 4,
+    "roots in one frame (matter side)": 4,
+    "with the mirror side": 8,
+    "in one orbit of the four seats: three in a frame and one a frame on": 4
+   },
+   "nu": {
+    "colours": 1,
+    "copies": 4,
+    "roots in one frame (matter side)": 4,
+    "with the mirror side": 8,
+    "in one orbit of the four seats: three in a frame and one a frame on": 4
+   },
+   "nu^c": {
+    "colours": 1,
+    "copies": 4,
+    "roots in one frame (matter side)": 4,
+    "with the mirror side": 8,
+    "in one orbit of the four seats: three in a frame and one a frame on": 4
+   }
+  },
+  "each (name, colour, copy, side) is exactly one root": true
+ },
+ "3_meeting": {
+  "matter with matter, ordered pairs: {kind of pair: {pairing: how many}}": {
+   "u^c with d^c, e^c with nu^c (same copy, same anticolour)": {
+    "1": 32
+   },
+   "copy only (same name and colour)": {
+    "1": 192
+   },
+   "colour only (same name, same copy)": {
+    "1": 96
+   },
+   "weak label only (u with d, e with nu; same copy, same colour)": {
+    "1": 32
+   },
+   "a member with its conjugate name (u with u^c ..., same copy, same colour number)": {
+    "0": 32
+   },
+   "copy and colour (same name)": {
+    "0": 288
+   },
+   "copy and weak label": {
+    "0": 96
+   }
+  },
+  "where the sum is a root: its kind": {},
+  "where the difference is a root: its kind": {
+   "u^c with d^c, e^c with nu^c (same copy, same anticolour)": {
+    "slab 5": 32
+   },
+   "copy only (same name and colour)": {
+    "carrier between copies": 192
+   },
+   "colour only (same name, same copy)": {
+    "colour's six": 96
+   },
+   "weak label only (u with d, e with nu; same copy, same colour)": {
+    "the weak pair": 32
+   }
+  },
+  "a member and what the five makes of it: pairing": {
+   "0": 32,
+   "-1": 32
+  },
+  "their sum": {
+   "square 4": 32,
+   "triplet of a ten": 32
+  },
+  "matter with mirror matter: {kind: {pairing: how many}}": {
+   "the opposite": {
+    "-2": 64
+   },
+   "mirror of another member of its copy": {
+    "-1": 640,
+    "0": 320
+   },
+   "mirror of the same name, another copy": {
+    "-1": 192
+   },
+   "mirror of another name in another copy": {
+    "0": 1920,
+    "1": 960
+   }
+  },
+  "the 56 roots one label away from a member": {
+   "u": {
+    "copy 1: (the other is, the difference is): how many": {
+     "('Higgs-shaped', 'mirror copy 2')": 2,
+     "('Higgs-shaped', 'mirror copy 3')": 2,
+     "('Higgs-shaped', 'mirror copy 4')": 2,
+     "('carrier between copies', 'copy 2')": 1,
+     "('carrier between copies', 'copy 3')": 1,
+     "('carrier between copies', 'copy 4')": 1,
+     "(\"colour's six\", 'copy 1')": 2,
+     "('copy 1', \"colour's six\")": 2,
+     "('copy 1', 'slab 4')": 3,
+     "('copy 1', 'slab 5')": 4,
+     "('copy 1', 'the weak pair')": 1,
+     "('copy 2', 'carrier between copies')": 1,
+     "('copy 3', 'carrier between copies')": 1,
+     "('copy 4', 'carrier between copies')": 1,
+     "('mirror copy 2', 'Higgs-shaped')": 2,
+     "('mirror copy 2', 'triplet of a ten')": 3,
+     "('mirror copy 3', 'Higgs-shaped')": 2,
+     "('mirror copy 3', 'triplet of a ten')": 3,
+     "('mirror copy 4', 'Higgs-shaped')": 2,
+     "('mirror copy 4', 'triplet of a ten')": 3,
+     "('slab 4', 'copy 1')": 3,
+     "('slab 5', 'copy 1')": 4,
+     "('the weak pair', 'copy 1')": 1,
+     "('triplet of a ten', 'mirror copy 2')": 3,
+     "('triplet of a ten', 'mirror copy 3')": 3,
+     "('triplet of a ten', 'mirror copy 4')": 3
+    },
+    "copy 1: by pairing with all 240": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    },
+    "copy 4: (the other is, the difference is): how many": {
+     "('Higgs-shaped', 'mirror copy 1')": 2,
+     "('Higgs-shaped', 'mirror copy 2')": 2,
+     "('Higgs-shaped', 'mirror copy 3')": 2,
+     "('carrier between copies', 'copy 1')": 1,
+     "('carrier between copies', 'copy 2')": 1,
+     "('carrier between copies', 'copy 3')": 1,
+     "(\"colour's six\", 'copy 4')": 2,
+     "('copy 1', 'carrier between copies')": 1,
+     "('copy 2', 'carrier between copies')": 1,
+     "('copy 3', 'carrier between copies')": 1,
+     "('copy 4', \"colour's six\")": 2,
+     "('copy 4', 'slab 4')": 3,
+     "('copy 4', 'slab 5')": 4,
+     "('copy 4', 'the weak pair')": 1,
+     "('mirror copy 1', 'Higgs-shaped')": 2,
+     "('mirror copy 1', 'triplet of a ten')": 3,
+     "('mirror copy 2', 'Higgs-shaped')": 2,
+     "('mirror copy 2', 'triplet of a ten')": 3,
+     "('mirror copy 3', 'Higgs-shaped')": 2,
+     "('mirror copy 3', 'triplet of a ten')": 3,
+     "('slab 4', 'copy 4')": 3,
+     "('slab 5', 'copy 4')": 4,
+     "('the weak pair', 'copy 4')": 1,
+     "('triplet of a ten', 'mirror copy 1')": 3,
+     "('triplet of a ten', 'mirror copy 2')": 3,
+     "('triplet of a ten', 'mirror copy 3')": 3
+    },
+    "copy 4: by pairing with all 240": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    }
+   },
+   "d": {
+    "copy 1: (the other is, the difference is): how many": {
+     "('Higgs-shaped', 'mirror copy 2')": 2,
+     "('Higgs-shaped', 'mirror copy 3')": 2,
+     "('Higgs-shaped', 'mirror copy 4')": 2,
+     "('carrier between copies', 'copy 2')": 1,
+     "('carrier between copies', 'copy 3')": 1,
+     "('carrier between copies', 'copy 4')": 1,
+     "(\"colour's six\", 'copy 1')": 2,
+     "('copy 1', \"colour's six\")": 2,
+     "('copy 1', 'slab 4')": 3,
+     "('copy 1', 'slab 5')": 4,
+     "('copy 1', 'the weak pair')": 1,
+     "('copy 2', 'carrier between copies')": 1,
+     "('copy 3', 'carrier between copies')": 1,
+     "('copy 4', 'carrier between copies')": 1,
+     "('mirror copy 2', 'Higgs-shaped')": 2,
+     "('mirror copy 2', 'triplet of a ten')": 3,
+     "('mirror copy 3', 'Higgs-shaped')": 2,
+     "('mirror copy 3', 'triplet of a ten')": 3,
+     "('mirror copy 4', 'Higgs-shaped')": 2,
+     "('mirror copy 4', 'triplet of a ten')": 3,
+     "('slab 4', 'copy 1')": 3,
+     "('slab 5', 'copy 1')": 4,
+     "('the weak pair', 'copy 1')": 1,
+     "('triplet of a ten', 'mirror copy 2')": 3,
+     "('triplet of a ten', 'mirror copy 3')": 3,
+     "('triplet of a ten', 'mirror copy 4')": 3
+    },
+    "copy 1: by pairing with all 240": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    },
+    "copy 4: (the other is, the difference is): how many": {
+     "('Higgs-shaped', 'mirror copy 1')": 2,
+     "('Higgs-shaped', 'mirror copy 2')": 2,
+     "('Higgs-shaped', 'mirror copy 3')": 2,
+     "('carrier between copies', 'copy 1')": 1,
+     "('carrier between copies', 'copy 2')": 1,
+     "('carrier between copies', 'copy 3')": 1,
+     "(\"colour's six\", 'copy 4')": 2,
+     "('copy 1', 'carrier between copies')": 1,
+     "('copy 2', 'carrier between copies')": 1,
+     "('copy 3', 'carrier between copies')": 1,
+     "('copy 4', \"colour's six\")": 2,
+     "('copy 4', 'slab 4')": 3,
+     "('copy 4', 'slab 5')": 4,
+     "('copy 4', 'the weak pair')": 1,
+     "('mirror copy 1', 'Higgs-shaped')": 2,
+     "('mirror copy 1', 'triplet of a ten')": 3,
+     "('mirror copy 2', 'Higgs-shaped')": 2,
+     "('mirror copy 2', 'triplet of a ten')": 3,
+     "('mirror copy 3', 'Higgs-shaped')": 2,
+     "('mirror copy 3', 'triplet of a ten')": 3,
+     "('slab 4', 'copy 4')": 3,
+     "('slab 5', 'copy 4')": 4,
+     "('the weak pair', 'copy 4')": 1,
+     "('triplet of a ten', 'mirror copy 1')": 3,
+     "('triplet of a ten', 'mirror copy 2')": 3,
+     "('triplet of a ten', 'mirror copy 3')": 3
+    },
+    "copy 4: by pairing with all 240": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    }
+   },
+   "u^c": {
+    "copy 1: (the other is, the difference is): how many": {
+     "('Higgs-shaped', 'mirror copy 2')": 2,
+     "('Higgs-shaped', 'mirror copy 3')": 2,
+     "('Higgs-shaped', 'mirror copy 4')": 2,
+     "('carrier between copies', 'copy 2')": 1,
+     "('carrier between copies', 'copy 3')": 1,
+     "('carrier between copies', 'copy 4')": 1,
+     "(\"colour's six\", 'copy 1')": 2,
+     "('copy 1', \"colour's six\")": 2,
+     "('copy 1', 'slab 4')": 4,
+     "('copy 1', 'slab 5')": 4,
+     "('copy 2', 'carrier between copies')": 1,
+     "('copy 3', 'carrier between copies')": 1,
+     "('copy 4', 'carrier between copies')": 1,
+     "('mirror copy 2', 'Higgs-shaped')": 2,
+     "('mirror copy 2', 'triplet of a ten')": 3,
+     "('mirror copy 3', 'Higgs-shaped')": 2,
+     "('mirror copy 3', 'triplet of a ten')": 3,
+     "('mirror copy 4', 'Higgs-shaped')": 2,
+     "('mirror copy 4', 'triplet of a ten')": 3,
+     "('slab 4', 'copy 1')": 4,
+     "('slab 5', 'copy 1')": 4,
+     "('triplet of a ten', 'mirror copy 2')": 3,
+     "('triplet of a ten', 'mirror copy 3')": 3,
+     "('triplet of a ten', 'mirror copy 4')": 3
+    },
+    "copy 1: by pairing with all 240": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    },
+    "copy 4: (the other is, the difference is): how many": {
+     "('Higgs-shaped', 'mirror copy 1')": 2,
+     "('Higgs-shaped', 'mirror copy 2')": 2,
+     "('Higgs-shaped', 'mirror copy 3')": 2,
+     "('carrier between copies', 'copy 1')": 1,
+     "('carrier between copies', 'copy 2')": 1,
+     "('carrier between copies', 'copy 3')": 1,
+     "(\"colour's six\", 'copy 4')": 2,
+     "('copy 1', 'carrier between copies')": 1,
+     "('copy 2', 'carrier between copies')": 1,
+     "('copy 3', 'carrier between copies')": 1,
+     "('copy 4', \"colour's six\")": 2,
+     "('copy 4', 'slab 4')": 4,
+     "('copy 4', 'slab 5')": 4,
+     "('mirror copy 1', 'Higgs-shaped')": 2,
+     "('mirror copy 1', 'triplet of a ten')": 3,
+     "('mirror copy 2', 'Higgs-shaped')": 2,
+     "('mirror copy 2', 'triplet of a ten')": 3,
+     "('mirror copy 3', 'Higgs-shaped')": 2,
+     "('mirror copy 3', 'triplet of a ten')": 3,
+     "('slab 4', 'copy 4')": 4,
+     "('slab 5', 'copy 4')": 4,
+     "('triplet of a ten', 'mirror copy 1')": 3,
+     "('triplet of a ten', 'mirror copy 2')": 3,
+     "('triplet of a ten', 'mirror copy 3')": 3
+    },
+    "copy 4: by pairing with all 240": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    }
+   },
+   "d^c": {
+    "copy 1: (the other is, the difference is): how many": {
+     "('Higgs-shaped', 'mirror copy 2')": 2,
+     "('Higgs-shaped', 'mirror copy 3')": 2,
+     "('Higgs-shaped', 'mirror copy 4')": 2,
+     "('carrier between copies', 'copy 2')": 1,
+     "('carrier between copies', 'copy 3')": 1,
+     "('carrier between copies', 'copy 4')": 1,
+     "(\"colour's six\", 'copy 1')": 2,
+     "('copy 1', \"colour's six\")": 2,
+     "('copy 1', 'slab 4')": 2,
+     "('copy 1', 'slab 5')": 6,
+     "('copy 2', 'carrier between copies')": 1,
+     "('copy 3', 'carrier between copies')": 1,
+     "('copy 4', 'carrier between copies')": 1,
+     "('mirror copy 2', 'Higgs-shaped')": 2,
+     "('mirror copy 2', 'triplet of a ten')": 3,
+     "('mirror copy 3', 'Higgs-shaped')": 2,
+     "('mirror copy 3', 'triplet of a ten')": 3,
+     "('mirror copy 4', 'Higgs-shaped')": 2,
+     "('mirror copy 4', 'triplet of a ten')": 3,
+     "('slab 4', 'copy 1')": 2,
+     "('slab 5', 'copy 1')": 6,
+     "('triplet of a ten', 'mirror copy 2')": 3,
+     "('triplet of a ten', 'mirror copy 3')": 3,
+     "('triplet of a ten', 'mirror copy 4')": 3
+    },
+    "copy 1: by pairing with all 240": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    },
+    "copy 4: (the other is, the difference is): how many": {
+     "('Higgs-shaped', 'mirror copy 1')": 2,
+     "('Higgs-shaped', 'mirror copy 2')": 2,
+     "('Higgs-shaped', 'mirror copy 3')": 2,
+     "('carrier between copies', 'copy 1')": 1,
+     "('carrier between copies', 'copy 2')": 1,
+     "('carrier between copies', 'copy 3')": 1,
+     "(\"colour's six\", 'copy 4')": 2,
+     "('copy 1', 'carrier between copies')": 1,
+     "('copy 2', 'carrier between copies')": 1,
+     "('copy 3', 'carrier between copies')": 1,
+     "('copy 4', \"colour's six\")": 2,
+     "('copy 4', 'slab 4')": 2,
+     "('copy 4', 'slab 5')": 6,
+     "('mirror copy 1', 'Higgs-shaped')": 2,
+     "('mirror copy 1', 'triplet of a ten')": 3,
+     "('mirror copy 2', 'Higgs-shaped')": 2,
+     "('mirror copy 2', 'triplet of a ten')": 3,
+     "('mirror copy 3', 'Higgs-shaped')": 2,
+     "('mirror copy 3', 'triplet of a ten')": 3,
+     "('slab 4', 'copy 4')": 2,
+     "('slab 5', 'copy 4')": 6,
+     "('triplet of a ten', 'mirror copy 1')": 3,
+     "('triplet of a ten', 'mirror copy 2')": 3,
+     "('triplet of a ten', 'mirror copy 3')": 3
+    },
+    "copy 4: by pairing with all 240": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    }
+   },
+   "e": {
+    "copy 1: (the other is, the difference is): how many": {
+     "('Higgs-shaped', 'mirror copy 2')": 2,
+     "('Higgs-shaped', 'mirror copy 3')": 2,
+     "('Higgs-shaped', 'mirror copy 4')": 2,
+     "('carrier between copies', 'copy 2')": 1,
+     "('carrier between copies', 'copy 3')": 1,
+     "('carrier between copies', 'copy 4')": 1,
+     "('copy 1', 'slab 4')": 3,
+     "('copy 1', 'slab 5')": 6,
+     "('copy 1', 'the weak pair')": 1,
+     "('copy 2', 'carrier between copies')": 1,
+     "('copy 3', 'carrier between copies')": 1,
+     "('copy 4', 'carrier between copies')": 1,
+     "('mirror copy 2', 'Higgs-shaped')": 2,
+     "('mirror copy 2', 'triplet of a ten')": 3,
+     "('mirror copy 3', 'Higgs-shaped')": 2,
+     "('mirror copy 3', 'triplet of a ten')": 3,
+     "('mirror copy 4', 'Higgs-shaped')": 2,
+     "('mirror copy 4', 'triplet of a ten')": 3,
+     "('slab 4', 'copy 1')": 3,
+     "('slab 5', 'copy 1')": 6,
+     "('the weak pair', 'copy 1')": 1,
+     "('triplet of a ten', 'mirror copy 2')": 3,
+     "('triplet of a ten', 'mirror copy 3')": 3,
+     "('triplet of a ten', 'mirror copy 4')": 3
+    },
+    "copy 1: by pairing with all 240": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    },
+    "copy 4: (the other is, the difference is): how many": {
+     "('Higgs-shaped', 'mirror copy 1')": 2,
+     "('Higgs-shaped', 'mirror copy 2')": 2,
+     "('Higgs-shaped', 'mirror copy 3')": 2,
+     "('carrier between copies', 'copy 1')": 1,
+     "('carrier between copies', 'copy 2')": 1,
+     "('carrier between copies', 'copy 3')": 1,
+     "('copy 1', 'carrier between copies')": 1,
+     "('copy 2', 'carrier between copies')": 1,
+     "('copy 3', 'carrier between copies')": 1,
+     "('copy 4', 'slab 4')": 3,
+     "('copy 4', 'slab 5')": 6,
+     "('copy 4', 'the weak pair')": 1,
+     "('mirror copy 1', 'Higgs-shaped')": 2,
+     "('mirror copy 1', 'triplet of a ten')": 3,
+     "('mirror copy 2', 'Higgs-shaped')": 2,
+     "('mirror copy 2', 'triplet of a ten')": 3,
+     "('mirror copy 3', 'Higgs-shaped')": 2,
+     "('mirror copy 3', 'triplet of a ten')": 3,
+     "('slab 4', 'copy 4')": 3,
+     "('slab 5', 'copy 4')": 6,
+     "('the weak pair', 'copy 4')": 1,
+     "('triplet of a ten', 'mirror copy 1')": 3,
+     "('triplet of a ten', 'mirror copy 2')": 3,
+     "('triplet of a ten', 'mirror copy 3')": 3
+    },
+    "copy 4: by pairing with all 240": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    }
+   },
+   "e^c": {
+    "copy 1: (the other is, the difference is): how many": {
+     "('Higgs-shaped', 'mirror copy 2')": 2,
+     "('Higgs-shaped', 'mirror copy 3')": 2,
+     "('Higgs-shaped', 'mirror copy 4')": 2,
+     "('carrier between copies', 'copy 2')": 1,
+     "('carrier between copies', 'copy 3')": 1,
+     "('carrier between copies', 'copy 4')": 1,
+     "('copy 1', 'slab 4')": 6,
+     "('copy 1', 'slab 5')": 4,
+     "('copy 2', 'carrier between copies')": 1,
+     "('copy 3', 'carrier between copies')": 1,
+     "('copy 4', 'carrier between copies')": 1,
+     "('mirror copy 2', 'Higgs-shaped')": 2,
+     "('mirror copy 2', 'triplet of a ten')": 3,
+     "('mirror copy 3', 'Higgs-shaped')": 2,
+     "('mirror copy 3', 'triplet of a ten')": 3,
+     "('mirror copy 4', 'Higgs-shaped')": 2,
+     "('mirror copy 4', 'triplet of a ten')": 3,
+     "('slab 4', 'copy 1')": 6,
+     "('slab 5', 'copy 1')": 4,
+     "('triplet of a ten', 'mirror copy 2')": 3,
+     "('triplet of a ten', 'mirror copy 3')": 3,
+     "('triplet of a ten', 'mirror copy 4')": 3
+    },
+    "copy 1: by pairing with all 240": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    },
+    "copy 4: (the other is, the difference is): how many": {
+     "('Higgs-shaped', 'mirror copy 1')": 2,
+     "('Higgs-shaped', 'mirror copy 2')": 2,
+     "('Higgs-shaped', 'mirror copy 3')": 2,
+     "('carrier between copies', 'copy 1')": 1,
+     "('carrier between copies', 'copy 2')": 1,
+     "('carrier between copies', 'copy 3')": 1,
+     "('copy 1', 'carrier between copies')": 1,
+     "('copy 2', 'carrier between copies')": 1,
+     "('copy 3', 'carrier between copies')": 1,
+     "('copy 4', 'slab 4')": 6,
+     "('copy 4', 'slab 5')": 4,
+     "('mirror copy 1', 'Higgs-shaped')": 2,
+     "('mirror copy 1', 'triplet of a ten')": 3,
+     "('mirror copy 2', 'Higgs-shaped')": 2,
+     "('mirror copy 2', 'triplet of a ten')": 3,
+     "('mirror copy 3', 'Higgs-shaped')": 2,
+     "('mirror copy 3', 'triplet of a ten')": 3,
+     "('slab 4', 'copy 4')": 6,
+     "('slab 5', 'copy 4')": 4,
+     "('triplet of a ten', 'mirror copy 1')": 3,
+     "('triplet of a ten', 'mirror copy 2')": 3,
+     "('triplet of a ten', 'mirror copy 3')": 3
+    },
+    "copy 4: by pairing with all 240": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    }
+   },
+   "nu": {
+    "copy 1: (the other is, the difference is): how many": {
+     "('Higgs-shaped', 'mirror copy 2')": 2,
+     "('Higgs-shaped', 'mirror copy 3')": 2,
+     "('Higgs-shaped', 'mirror copy 4')": 2,
+     "('carrier between copies', 'copy 2')": 1,
+     "('carrier between copies', 'copy 3')": 1,
+     "('carrier between copies', 'copy 4')": 1,
+     "('copy 1', 'slab 4')": 3,
+     "('copy 1', 'slab 5')": 6,
+     "('copy 1', 'the weak pair')": 1,
+     "('copy 2', 'carrier between copies')": 1,
+     "('copy 3', 'carrier between copies')": 1,
+     "('copy 4', 'carrier between copies')": 1,
+     "('mirror copy 2', 'Higgs-shaped')": 2,
+     "('mirror copy 2', 'triplet of a ten')": 3,
+     "('mirror copy 3', 'Higgs-shaped')": 2,
+     "('mirror copy 3', 'triplet of a ten')": 3,
+     "('mirror copy 4', 'Higgs-shaped')": 2,
+     "('mirror copy 4', 'triplet of a ten')": 3,
+     "('slab 4', 'copy 1')": 3,
+     "('slab 5', 'copy 1')": 6,
+     "('the weak pair', 'copy 1')": 1,
+     "('triplet of a ten', 'mirror copy 2')": 3,
+     "('triplet of a ten', 'mirror copy 3')": 3,
+     "('triplet of a ten', 'mirror copy 4')": 3
+    },
+    "copy 1: by pairing with all 240": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    },
+    "copy 4: (the other is, the difference is): how many": {
+     "('Higgs-shaped', 'mirror copy 1')": 2,
+     "('Higgs-shaped', 'mirror copy 2')": 2,
+     "('Higgs-shaped', 'mirror copy 3')": 2,
+     "('carrier between copies', 'copy 1')": 1,
+     "('carrier between copies', 'copy 2')": 1,
+     "('carrier between copies', 'copy 3')": 1,
+     "('copy 1', 'carrier between copies')": 1,
+     "('copy 2', 'carrier between copies')": 1,
+     "('copy 3', 'carrier between copies')": 1,
+     "('copy 4', 'slab 4')": 3,
+     "('copy 4', 'slab 5')": 6,
+     "('copy 4', 'the weak pair')": 1,
+     "('mirror copy 1', 'Higgs-shaped')": 2,
+     "('mirror copy 1', 'triplet of a ten')": 3,
+     "('mirror copy 2', 'Higgs-shaped')": 2,
+     "('mirror copy 2', 'triplet of a ten')": 3,
+     "('mirror copy 3', 'Higgs-shaped')": 2,
+     "('mirror copy 3', 'triplet of a ten')": 3,
+     "('slab 4', 'copy 4')": 3,
+     "('slab 5', 'copy 4')": 6,
+     "('the weak pair', 'copy 4')": 1,
+     "('triplet of a ten', 'mirror copy 1')": 3,
+     "('triplet of a ten', 'mirror copy 2')": 3,
+     "('triplet of a ten', 'mirror copy 3')": 3
+    },
+    "copy 4: by pairing with all 240": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    }
+   },
+   "nu^c": {
+    "copy 1: (the other is, the difference is): how many": {
+     "('Higgs-shaped', 'mirror copy 2')": 2,
+     "('Higgs-shaped', 'mirror copy 3')": 2,
+     "('Higgs-shaped', 'mirror copy 4')": 2,
+     "('carrier between copies', 'copy 2')": 1,
+     "('carrier between copies', 'copy 3')": 1,
+     "('carrier between copies', 'copy 4')": 1,
+     "('copy 1', 'slab 5')": 10,
+     "('copy 2', 'carrier between copies')": 1,
+     "('copy 3', 'carrier between copies')": 1,
+     "('copy 4', 'carrier between copies')": 1,
+     "('mirror copy 2', 'Higgs-shaped')": 2,
+     "('mirror copy 2', 'triplet of a ten')": 3,
+     "('mirror copy 3', 'Higgs-shaped')": 2,
+     "('mirror copy 3', 'triplet of a ten')": 3,
+     "('mirror copy 4', 'Higgs-shaped')": 2,
+     "('mirror copy 4', 'triplet of a ten')": 3,
+     "('slab 5', 'copy 1')": 10,
+     "('triplet of a ten', 'mirror copy 2')": 3,
+     "('triplet of a ten', 'mirror copy 3')": 3,
+     "('triplet of a ten', 'mirror copy 4')": 3
+    },
+    "copy 1: by pairing with all 240": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    },
+    "copy 4: (the other is, the difference is): how many": {
+     "('Higgs-shaped', 'mirror copy 1')": 2,
+     "('Higgs-shaped', 'mirror copy 2')": 2,
+     "('Higgs-shaped', 'mirror copy 3')": 2,
+     "('carrier between copies', 'copy 1')": 1,
+     "('carrier between copies', 'copy 2')": 1,
+     "('carrier between copies', 'copy 3')": 1,
+     "('copy 1', 'carrier between copies')": 1,
+     "('copy 2', 'carrier between copies')": 1,
+     "('copy 3', 'carrier between copies')": 1,
+     "('copy 4', 'slab 5')": 10,
+     "('mirror copy 1', 'Higgs-shaped')": 2,
+     "('mirror copy 1', 'triplet of a ten')": 3,
+     "('mirror copy 2', 'Higgs-shaped')": 2,
+     "('mirror copy 2', 'triplet of a ten')": 3,
+     "('mirror copy 3', 'Higgs-shaped')": 2,
+     "('mirror copy 3', 'triplet of a ten')": 3,
+     "('slab 5', 'copy 4')": 10,
+     "('triplet of a ten', 'mirror copy 1')": 3,
+     "('triplet of a ten', 'mirror copy 2')": 3,
+     "('triplet of a ten', 'mirror copy 3')": 3
+    },
+    "copy 4: by pairing with all 240": {
+     "-2": 1,
+     "-1": 56,
+     "0": 126,
+     "1": 56,
+     "2": 1
+    }
+   }
+  },
+  "pairing 1 iff the difference is a root; pairing -1 iff the sum is a root (all pairs)": true,
+  "a meets b iff a is one root away from the opposite of b": true
+ },
+ "4_there_and_back": {
+  "each half is one-to-one on stack roots (240 x 7 frames give 1680 different images)": [
+   1680,
+   1680
+  ],
+  "each half sends stack roots to stack roots": true,
+  "a thing and its opposite set n frames on (n its frame when it stands as its own opposite) have exchanged places at that odd half-step: all 212 moving": true,
+  "(|f|, round, half-step of the exchange, frames apart): how many": {
+   "(1, 60, 1, -2)": 1,
+   "(1, 60, 1, -1)": 1,
+   "(1, 60, 1, 1)": 1,
+   "(1, 60, 1, 2)": 1,
+   "(1, 60, 5, -1)": 1,
+   "(1, 60, 5, 0)": 2,
+   "(1, 60, 5, 1)": 1,
+   "(1, 60, 9, -1)": 1,
+   "(1, 60, 9, 0)": 2,
+   "(1, 60, 9, 1)": 1,
+   "(1, 60, 13, -1)": 1,
+   "(1, 60, 13, 0)": 2,
+   "(1, 60, 13, 1)": 1,
+   "(1, 60, 17, -1)": 1,
+   "(1, 60, 17, 0)": 2,
+   "(1, 60, 17, 1)": 1,
+   "(1, 60, 21, -1)": 1,
+   "(1, 60, 21, 0)": 2,
+   "(1, 60, 21, 1)": 1,
+   "(1, 60, 25, -2)": 1,
+   "(1, 60, 25, -1)": 1,
+   "(1, 60, 25, 1)": 1,
+   "(1, 60, 25, 2)": 1,
+   "(1, 60, 29, -1)": 1,
+   "(1, 60, 29, 0)": 2,
+   "(1, 60, 29, 1)": 1,
+   "(1, 60, 33, -1)": 1,
+   "(1, 60, 33, 0)": 2,
+   "(1, 60, 33, 1)": 1,
+   "(1, 60, 37, -1)": 1,
+   "(1, 60, 37, 0)": 2,
+   "(1, 60, 37, 1)": 1,
+   "(1, 60, 41, -2)": 1,
+   "(1, 60, 41, -1)": 1,
+   "(1, 60, 41, 1)": 1,
+   "(1, 60, 41, 2)": 1,
+   "(1, 60, 45, -1)": 1,
+   "(1, 60, 45, 0)": 2,
+   "(1, 60, 45, 1)": 1,
+   "(1, 60, 49, -2)": 1,
+   "(1, 60, 49, -1)": 1,
+   "(1, 60, 49, 1)": 1,
+   "(1, 60, 49, 2)": 1,
+   "(1, 60, 53, -1)": 1,
+   "(1, 60, 53, 0)": 2,
+   "(1, 60, 53, 1)": 1,
+   "(1, 60, 57, -1)": 1,
+   "(1, 60, 57, 0)": 2,
+   "(1, 60, 57, 1)": 1,
+   "(2, 30, 1, -1)": 2,
+   "(2, 30, 1, 1)": 2,
+   "(2, 30, 3, -2)": 1,
+   "(2, 30, 3, 0)": 2,
+   "(2, 30, 3, 2)": 1,
+   "(2, 30, 5, -1)": 2,
+   "(2, 30, 5, 1)": 2,
+   "(2, 30, 7, 0)": 4,
+   "(2, 30, 9, -1)": 2,
+   "(2, 30, 9, 1)": 2,
+   "(2, 30, 11, 0)": 4,
+   "(2, 30, 13, -1)": 2,
+   "(2, 30, 13, 1)": 2,
+   "(2, 30, 15, -2)": 1,
+   "(2, 30, 15, 0)": 2,
+   "(2, 30, 15, 2)": 1,
+   "(2, 30, 17, -1)": 2,
+   "(2, 30, 17, 1)": 2,
+   "(2, 30, 19, 0)": 4,
+   "(2, 30, 21, -1)": 2,
+   "(2, 30, 21, 1)": 2,
+   "(2, 30, 23, -2)": 1,
+   "(2, 30, 23, 0)": 2,
+   "(2, 30, 23, 2)": 1,
+   "(2, 30, 25, -1)": 2,
+   "(2, 30, 25, 1)": 2,
+   "(2, 30, 27, -2)": 2,
+   "(2, 30, 27, 2)": 2,
+   "(2, 30, 29, -1)": 2,
+   "(2, 30, 29, 1)": 2,
+   "(3, 20, 1, -1)": 2,
+   "(3, 20, 1, 0)": 4,
+   "(3, 20, 1, 1)": 2,
+   "(3, 20, 5, -2)": 1,
+   "(3, 20, 5, -1)": 2,
+   "(3, 20, 5, 0)": 2,
+   "(3, 20, 5, 1)": 2,
+   "(3, 20, 5, 2)": 1,
+   "(3, 20, 9, -1)": 2,
+   "(3, 20, 9, 0)": 4,
+   "(3, 20, 9, 1)": 2,
+   "(3, 20, 13, -2)": 1,
+   "(3, 20, 13, -1)": 2,
+   "(3, 20, 13, 0)": 2,
+   "(3, 20, 13, 1)": 2,
+   "(3, 20, 13, 2)": 1,
+   "(3, 20, 17, -1)": 2,
+   "(3, 20, 17, 0)": 4,
+   "(3, 20, 17, 1)": 2,
+   "(4, 30, 1, 0)": 2,
+   "(4, 30, 3, 0)": 2,
+   "(4, 30, 5, 0)": 2,
+   "(4, 30, 7, -2)": 1,
+   "(4, 30, 7, 2)": 1,
+   "(4, 30, 9, 0)": 2,
+   "(4, 30, 11, 0)": 2,
+   "(4, 30, 13, -2)": 1,
+   "(4, 30, 13, 2)": 1,
+   "(4, 30, 15, 0)": 2,
+   "(4, 30, 17, -2)": 1,
+   "(4, 30, 17, 2)": 1,
+   "(4, 30, 19, -2)": 1,
+   "(4, 30, 19, 2)": 1,
+   "(4, 30, 21, 0)": 2,
+   "(4, 30, 23, -2)": 1,
+   "(4, 30, 23, 2)": 1,
+   "(4, 30, 25, -2)": 1,
+   "(4, 30, 25, 2)": 1,
+   "(4, 30, 27, -2)": 1,
+   "(4, 30, 27, 2)": 1,
+   "(4, 30, 29, -2)": 1,
+   "(4, 30, 29, 2)": 1,
+   "(5, 12, 1, -1)": 1,
+   "(5, 12, 1, 0)": 2,
+   "(5, 12, 1, 1)": 1,
+   "(5, 12, 5, -1)": 1,
+   "(5, 12, 5, 0)": 2,
+   "(5, 12, 5, 1)": 1,
+   "(5, 12, 9, -2)": 1,
+   "(5, 12, 9, -1)": 1,
+   "(5, 12, 9, 1)": 1,
+   "(5, 12, 9, 2)": 1,
+   "(6, 10, 1, -1)": 1,
+   "(6, 10, 1, 1)": 1,
+   "(6, 10, 3, 0)": 2,
+   "(6, 10, 5, -1)": 1,
+   "(6, 10, 5, 1)": 1,
+   "(6, 10, 7, 0)": 2,
+   "(6, 10, 9, -1)": 1,
+   "(6, 10, 9, 1)": 1
+  },
+  "examples": {
+   "e copy 1": {
+    "round": 20,
+    "exchange with its opposite at half-step": 5,
+    "the opposite set this many frames on": 1
+   },
+   "slab 4 #14": {
+    "round": 10,
+    "exchange with its opposite at half-step": 9,
+    "the opposite set this many frames on": 1
+   },
+   "carrier from copy 1 to copy 2": {
+    "round": 20,
+    "exchange with its opposite at half-step": 1,
+    "the opposite set this many frames on": 0
+   },
+   "e copy 4": {
+    "round": 60,
+    "exchange with its opposite at half-step": 9,
+    "the opposite set this many frames on": -1
+   }
+  },
+  "of the examples asked, at rest": [
+   "nu copy 1",
+   "u(first colour) copy 1"
+  ],
+  "tracks": {
+   "same name in two copies (96): (a comes to stand as b within the day, b as a): how many": {
+    "(False, False)": 92,
+    "(True, True)": 4
+   },
+   "which, with (half-step, frame) of the first times": [
+    [
+     "d(second colour) copy 1",
+     "d(second colour) copy 4",
+     [
+      [
+       3,
+       1
+      ]
+     ],
+     [
+      [
+       3,
+       -1
+      ]
+     ]
+    ],
+    [
+     "d^c(second anticolour) copy 1",
+     "d^c(second anticolour) copy 4",
+     [
+      [
+       3,
+       1
+      ]
+     ],
+     [
+      [
+       3,
+       -1
+      ]
+     ]
+    ],
+    [
+     "u(third colour) copy 2",
+     "u(third colour) copy 3",
+     [
+      [
+       59,
+       -1
+      ]
+     ],
+     [
+      [
+       59,
+       1
+      ]
+     ]
+    ],
+    [
+     "u^c(third anticolour) copy 2",
+     "u^c(third anticolour) copy 3",
+     [
+      [
+       59,
+       -1
+      ]
+     ],
+     [
+      [
+       59,
+       1
+      ]
+     ]
+    ]
+   ],
+   "weak partners in one copy (16): on one track": {
+    "(False, False)": 16
+   },
+   "which (weak)": [],
+   "the five exchanges every member with its partner (64 members; frame gap as the five gives it)": true,
+   "the five: pairs of things exchanged (two-cycles), kept, turned over (of 240 E8 parts)": [
+    104,
+    6,
+    26
+   ],
+   "the four: pairs exchanged, kept, turned over": [
+    112,
+    8,
+    8
+   ],
+   "pairing of a thing with what a half makes of it: the five": {
+    "-2": 26,
+    "-1": 96,
+    "0": 96,
+    "1": 16,
+    "2": 6
+   },
+   "the four": {
+    "-2": 8,
+    "-1": 64,
+    "0": 96,
+    "1": 64,
+    "2": 8
+   },
+   "ordered pairs of different things on one round, by pairing": {
+    "-2": 214,
+    "-1": 1888,
+    "0": 3288,
+    "1": 1836
+   }
+  }
+ },
+ "5_places": {
+  "vectors that are sums of two roots: {square: {roots at right angles: how many vectors}}": {
+   "2": {
+    "126": 240
+   },
+   "4": {
+    "84": 2160
+   },
+   "6": {
+    "74": 6720
+   },
+   "8": {
+    "126": 240
+   }
+  },
+  "two places a vector d apart share exactly the stack roots at right angles to d (same root, same frame): checked on 300 pairs of places": true,
+  "the place of a root r holds r at frame 2, its opposite at frame -2, 56 at frame 1, 126 at frame 0, 56 at frame -1": {
+   "-2": 1,
+   "-1": 56,
+   "0": 126,
+   "1": 56,
+   "2": 1
+  }
+ },
+ "0_checks": {
+  "frames a day: how many roots at each": {
+   "-6": 5,
+   "-5": 6,
+   "-4": 15,
+   "-3": 20,
+   "-2": 30,
+   "-1": 30,
+   "0": 28,
+   "1": 30,
+   "2": 30,
+   "3": 20,
+   "4": 15,
+   "5": 6,
+   "6": 5
+  }
+ },
+ "6_appended": {
+  "tenth mirror with the four: largest level in size among the 240 after half-steps 1..60": [
+   0,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   11,
+   11,
+   13,
+   13,
+   16,
+   16,
+   18,
+   18,
+   21,
+   21,
+   25,
+   25,
+   29,
+   29,
+   35,
+   35,
+   41,
+   41,
+   48,
+   48,
+   56,
+   56,
+   66,
+   66,
+   78,
+   78,
+   92
+  ],
+  "all still roots of the web (square two)": true,
+  "a member and what the five makes of it, by pairing: names": {
+   "0": {
+    "nu^c -> e^c": 4,
+    "e^c -> nu^c": 4,
+    "u^c -> d^c": 4,
+    "d^c -> u^c": 4,
+    "d -> u": 4,
+    "u -> d": 4,
+    "e -> nu": 4,
+    "nu -> e": 4
+   },
+   "-1": {
+    "d -> u": 8,
+    "u -> d": 8,
+    "u^c -> d^c": 8,
+    "d^c -> u^c": 8
+   }
+  },
+  "the sixteen pairs the five exchanges at pairing one": [
+   [
+    "colour's six #0",
+    "colour's six #4"
+   ],
+   [
+    "colour's six #1",
+    "colour's six #7"
+   ],
+   [
+    "slab 5 #20",
+    "slab 5 #21"
+   ],
+   [
+    "slab 5 #38",
+    "slab 5 #39"
+   ],
+   [
+    "triplet of a ten #113",
+    "triplet of a ten #116"
+   ],
+   [
+    "triplet of a ten #123",
+    "triplet of a ten #124"
+   ],
+   [
+    "triplet of a ten #73",
+    "triplet of a ten #74"
+   ],
+   [
+    "triplet of a ten #81",
+    "triplet of a ten #84"
+   ]
+  ],
+  "the 64 the four exchanges at pairing one: kinds": {
+   "('slab 4', 'the weak pair')": 4,
+   "('slab 4', 'slab 4')": 4,
+   "('mirror copy 1', 'slab 5')": 4,
+   "('copy 1', 'slab 5')": 4,
+   "('mirror copy 1', 'mirror copy 1')": 4,
+   "('copy 1', 'copy 1')": 4,
+   "('Higgs-shaped', 'Higgs-shaped')": 4,
+   "('mirror copy 2', 'mirror copy 3')": 4,
+   "('copy 2', 'copy 3')": 4,
+   "('carrier between copies', 'carrier between copies')": 4,
+   "('carrier between copies', 'copy 4')": 2,
+   "('copy 4', 'copy 4')": 4,
+   "('Higgs-shaped', 'copy 4')": 2,
+   "('Higgs-shaped', 'triplet of a ten')": 4,
+   "('triplet of a ten', 'triplet of a ten')": 4,
+   "('Higgs-shaped', 'mirror copy 4')": 2,
+   "('mirror copy 4', 'mirror copy 4')": 4,
+   "('carrier between copies', 'mirror copy 4')": 2
+  },
+  "after every odd count of half-steps (1..59) the map from the start is its own inverse on stack roots": true,
+  "pairing of a thing with the thing it has changed places with, after k half-steps: the patterns and the k": {
+   "{-2: 26, -1: 96, 0: 96, 1: 16, 2: 6}": [
+    1,
+    5,
+    9,
+    13,
+    17,
+    21,
+    25,
+    29,
+    33,
+    37,
+    41,
+    45,
+    49,
+    53,
+    57
+   ],
+   "{-2: 8, -1: 64, 0: 96, 1: 64, 2: 8}": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    27,
+    31,
+    35,
+    39,
+    43,
+    47,
+    51,
+    55,
+    59
+   ]
+  },
+  "odd half-step counts at which a member has changed places with its own name in another copy": {
+   "3": [
+    "d(second colour): copy 1 with copy 4, +1 frames",
+    "d^c(second anticolour): copy 1 with copy 4, +1 frames"
+   ],
+   "59": [
+    "u(third colour): copy 2 with copy 3, -1 frames",
+    "u^c(third anticolour): copy 2 with copy 3, -1 frames"
+   ]
+  },
+  "twice a root stands at the place of a single root exactly where the thing stands as the opposite of where the tenth root has been carried": false,
+  "half-steps at which that happens: how many roots": {
+   "-33": 1,
+   "-32": 1,
+   "-25": 2,
+   "-24": 2,
+   "-23": 2,
+   "-22": 2,
+   "-13": 1,
+   "-12": 1,
+   "-11": 1,
+   "-10": 1,
+   "-9": 1,
+   "-8": 1,
+   "-7": 1,
+   "-6": 1,
+   "-5": 1,
+   "-4": 1,
+   "-3": 1,
+   "-2": 1,
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "9": 1,
+   "10": 1,
+   "11": 1,
+   "12": 1,
+   "21": 2,
+   "22": 2,
+   "23": 2,
+   "24": 2,
+   "31": 1,
+   "32": 1
+  },
+  "over the 256 cuts: in how many": {
+   "carriers between copies all move": 256,
+   "colour's six all move": 256,
+   "the weak pair moves": 256,
+   "node 5's root moves": 256
+  },
+  "over the 256 cuts: kinds of the 28 at rest: {pattern: how many cuts}": {
+   "{'Higgs-shaped': 4, 'matter': 16, 'slab 5': 2, 'triplet of a ten': 6}": 128,
+   "{'Higgs-shaped': 2, 'matter': 16, 'slab 5': 2, 'triplet of a ten': 8}": 128
+  },
+  "the half-step whose mirror is in (r, m) moves by exactly minus sixty over the frames a day for each frame of gap (212 roots, gaps -3..3)": true,
+  "(frames a day above nought, the step is a four-half): how many roots": {
+   "(False, True)": 42,
+   "(True, True)": 42,
+   "(True, False)": 64,
+   "(False, False)": 64
+  }
+ }
+}

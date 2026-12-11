@@ -1,0 +1,9 @@
+[  0.01s] === Reading_A ===
+[  0.01s]   plus_2c3: vanish_all_248=False, trivial_Z6_sub=[0, 3], hist={0: 78, 2: 81, 4: 81}
+[  0.01s]   minus_2c3: vanish_all_248=True, trivial_Z6_sub=[0, 1, 2, 3, 4, 5], hist={0: 240}
+[  0.01s] === Reading_B_6Y ===
+[  0.01s]   plus_2c3: vanish_all_248=True, trivial_Z6_sub=[0, 1, 2, 3, 4, 5], hist={0: 240}
+[  0.01s]   minus_2c3: vanish_all_248=False, trivial_Z6_sub=[0, 3], hist={0: 78, 2: 81, 4: 81}
+[  0.01s] === Reading_B_h ===
+[  0.01s]   plus_2c3: vanish_all_248=True, trivial_Z6_sub=[0, 1, 2, 3, 4, 5], hist={0: 240}
+[  0.01s]   minus_2c3: vanish_all_248=False, trivial_Z6_sub=[0, 3], hist={0: 78, 2: 81, 4: 81}

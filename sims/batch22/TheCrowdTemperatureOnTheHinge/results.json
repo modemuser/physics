@@ -1,0 +1,672 @@
+{
+  "specials": [
+    {
+      "label": "Empty start (alpha=1)",
+      "alpha": 1.0,
+      "omega": 0.0,
+      "phi": -Infinity,
+      "beta_c": Infinity,
+      "T_c": 0.0,
+      "S_c": 0.0,
+      "kind": "empty start (+0, coldest)"
+    },
+    {
+      "label": "Cold (alpha=0.75)",
+      "alpha": 0.75,
+      "omega": 0.25,
+      "phi": -0.5493061443340549,
+      "beta_c": 1.0986122886681098,
+      "T_c": 0.9102392266268373,
+      "S_c": 0.5623351446188083,
+      "kind": "cold (alpha > omega, T_c > 0)"
+    },
+    {
+      "label": "Empty space / Equator (alpha=0.5)",
+      "alpha": 0.5,
+      "omega": 0.5,
+      "phi": 0.0,
+      "beta_c": 0.0,
+      "T_c": Infinity,
+      "S_c": 0.6931471805599453,
+      "kind": "equator (infinite)"
+    },
+    {
+      "label": "Mass side (alpha=1/3, omega=2/3)",
+      "alpha": 0.3333333333333333,
+      "omega": 0.6666666666666666,
+      "phi": 0.34657359027997264,
+      "beta_c": -0.6931471805599453,
+      "T_c": -1.4426950408889634,
+      "S_c": 0.6365141682948128,
+      "kind": "hot/inverted (omega > alpha, T_c < 0)"
+    },
+    {
+      "label": "Near horizon (alpha=0.05)",
+      "alpha": 0.05,
+      "omega": 0.95,
+      "phi": 1.4722194895832201,
+      "beta_c": -2.9444389791664403,
+      "T_c": -0.3396232718951086,
+      "S_c": 0.1985152433458726,
+      "kind": "hot/inverted (omega > alpha, T_c < 0)"
+    },
+    {
+      "label": "Limit / Black sphere (alpha=0)",
+      "alpha": 0.0,
+      "omega": 1.0,
+      "phi": Infinity,
+      "beta_c": -Infinity,
+      "T_c": -0.0,
+      "S_c": 0.0,
+      "kind": "limit (-0, hottest)"
+    }
+  ],
+  "whole_frame": [
+    {
+      "label": "WholeFrame_plain (19/40)",
+      "alpha": 0.525,
+      "omega": 0.475,
+      "phi": -0.05004172927849133,
+      "beta_c": 0.10008345855698263,
+      "T_c": 9.991661103824153,
+      "S_c": 0.6918966592050799,
+      "kind": "cold (alpha > omega, T_c > 0)"
+    },
+    {
+      "label": "WholeFrame_ms (1/2)",
+      "alpha": 0.5,
+      "omega": 0.5,
+      "phi": 0.0,
+      "beta_c": 0.0,
+      "T_c": Infinity,
+      "S_c": 0.6931471805599453,
+      "kind": "equator (infinite)"
+    }
+  ],
+  "rings": [
+    {
+      "label": "WholeFrame_plain (19/40)",
+      "alpha": 0.525,
+      "omega": 0.475,
+      "phi": -0.05004172927849133,
+      "beta_c": 0.10008345855698263,
+      "T_c": 9.991661103824153,
+      "S_c": 0.6918966592050799,
+      "kind": "cold (alpha > omega, T_c > 0)"
+    },
+    {
+      "label": "WholeFrame_ms (1/2)",
+      "alpha": 0.5,
+      "omega": 0.5,
+      "phi": 0.0,
+      "beta_c": 0.0,
+      "T_c": Infinity,
+      "S_c": 0.6931471805599453,
+      "kind": "equator (infinite)"
+    },
+    {
+      "idx": 0,
+      "L": 2,
+      "plain": {
+        "label": "Ring_00_L02_plain",
+        "alpha": 0.0,
+        "omega": 1.0,
+        "phi": Infinity,
+        "beta_c": -Infinity,
+        "T_c": -0.0,
+        "S_c": 0.0,
+        "kind": "limit (-0, hottest)"
+      },
+      "ms": {
+        "label": "Ring_00_L02_ms",
+        "alpha": 0.0,
+        "omega": 1.0,
+        "phi": Infinity,
+        "beta_c": -Infinity,
+        "T_c": -0.0,
+        "S_c": 0.0,
+        "kind": "limit (-0, hottest)"
+      }
+    },
+    {
+      "idx": 1,
+      "L": 3,
+      "plain": {
+        "label": "Ring_01_L03_plain",
+        "alpha": 0.33333333333333337,
+        "omega": 0.6666666666666666,
+        "phi": 0.3465735902799726,
+        "beta_c": -0.6931471805599451,
+        "T_c": -1.4426950408889638,
+        "S_c": 0.6365141682948128,
+        "kind": "hot/inverted (omega > alpha, T_c < 0)"
+      },
+      "ms": {
+        "label": "Ring_01_L03_ms",
+        "alpha": 0.33333333333333337,
+        "omega": 0.6666666666666666,
+        "phi": 0.3465735902799726,
+        "beta_c": -0.6931471805599451,
+        "T_c": -1.4426950408889638,
+        "S_c": 0.6365141682948128,
+        "kind": "hot/inverted (omega > alpha, T_c < 0)"
+      }
+    },
+    {
+      "idx": 2,
+      "L": 3,
+      "plain": {
+        "label": "Ring_02_L03_plain",
+        "alpha": 0.33333333333333337,
+        "omega": 0.6666666666666666,
+        "phi": 0.3465735902799726,
+        "beta_c": -0.6931471805599451,
+        "T_c": -1.4426950408889638,
+        "S_c": 0.6365141682948128,
+        "kind": "hot/inverted (omega > alpha, T_c < 0)"
+      },
+      "ms": {
+        "label": "Ring_02_L03_ms",
+        "alpha": 0.33333333333333337,
+        "omega": 0.6666666666666666,
+        "phi": 0.3465735902799726,
+        "beta_c": -0.6931471805599451,
+        "T_c": -1.4426950408889638,
+        "S_c": 0.6365141682948128,
+        "kind": "hot/inverted (omega > alpha, T_c < 0)"
+      }
+    },
+    {
+      "idx": 3,
+      "L": 5,
+      "plain": {
+        "label": "Ring_03_L05_plain",
+        "alpha": 0.6,
+        "omega": 0.4,
+        "phi": -0.20273255405408214,
+        "beta_c": 0.4054651081081642,
+        "T_c": 2.4663034623764326,
+        "S_c": 0.6730116670092565,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      },
+      "ms": {
+        "label": "Ring_03_L05_ms",
+        "alpha": 0.6,
+        "omega": 0.4,
+        "phi": -0.20273255405408214,
+        "beta_c": 0.4054651081081642,
+        "T_c": 2.4663034623764326,
+        "S_c": 0.6730116670092565,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      }
+    },
+    {
+      "idx": 4,
+      "L": 5,
+      "plain": {
+        "label": "Ring_04_L05_plain",
+        "alpha": 0.6,
+        "omega": 0.4,
+        "phi": -0.20273255405408214,
+        "beta_c": 0.4054651081081642,
+        "T_c": 2.4663034623764326,
+        "S_c": 0.6730116670092565,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      },
+      "ms": {
+        "label": "Ring_04_L05_ms",
+        "alpha": 0.6,
+        "omega": 0.4,
+        "phi": -0.20273255405408214,
+        "beta_c": 0.4054651081081642,
+        "T_c": 2.4663034623764326,
+        "S_c": 0.6730116670092565,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      }
+    },
+    {
+      "idx": 5,
+      "L": 5,
+      "plain": {
+        "label": "Ring_05_L05_plain",
+        "alpha": 0.8,
+        "omega": 0.2,
+        "phi": -0.6931471805599453,
+        "beta_c": 1.3862943611198906,
+        "T_c": 0.7213475204444817,
+        "S_c": 0.5004024235381879,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      },
+      "ms": {
+        "label": "Ring_05_L05_ms",
+        "alpha": 0.8,
+        "omega": 0.2,
+        "phi": -0.6931471805599453,
+        "beta_c": 1.3862943611198906,
+        "T_c": 0.7213475204444817,
+        "S_c": 0.5004024235381879,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      }
+    },
+    {
+      "idx": 6,
+      "L": 5,
+      "plain": {
+        "label": "Ring_06_L05_plain",
+        "alpha": 0.8,
+        "omega": 0.2,
+        "phi": -0.6931471805599453,
+        "beta_c": 1.3862943611198906,
+        "T_c": 0.7213475204444817,
+        "S_c": 0.5004024235381879,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      },
+      "ms": {
+        "label": "Ring_06_L05_ms",
+        "alpha": 0.8,
+        "omega": 0.2,
+        "phi": -0.6931471805599453,
+        "beta_c": 1.3862943611198906,
+        "T_c": 0.7213475204444817,
+        "S_c": 0.5004024235381879,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      }
+    },
+    {
+      "idx": 7,
+      "L": 5,
+      "plain": {
+        "label": "Ring_07_L05_plain",
+        "alpha": 0.6,
+        "omega": 0.4,
+        "phi": -0.20273255405408214,
+        "beta_c": 0.4054651081081642,
+        "T_c": 2.4663034623764326,
+        "S_c": 0.6730116670092565,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      },
+      "ms": {
+        "label": "Ring_07_L05_ms",
+        "alpha": 0.6,
+        "omega": 0.4,
+        "phi": -0.20273255405408214,
+        "beta_c": 0.4054651081081642,
+        "T_c": 2.4663034623764326,
+        "S_c": 0.6730116670092565,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      }
+    },
+    {
+      "idx": 8,
+      "L": 5,
+      "plain": {
+        "label": "Ring_08_L05_plain",
+        "alpha": 0.6,
+        "omega": 0.4,
+        "phi": -0.20273255405408214,
+        "beta_c": 0.4054651081081642,
+        "T_c": 2.4663034623764326,
+        "S_c": 0.6730116670092565,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      },
+      "ms": {
+        "label": "Ring_08_L05_ms",
+        "alpha": 0.6,
+        "omega": 0.4,
+        "phi": -0.20273255405408214,
+        "beta_c": 0.4054651081081642,
+        "T_c": 2.4663034623764326,
+        "S_c": 0.6730116670092565,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      }
+    },
+    {
+      "idx": 9,
+      "L": 6,
+      "plain": {
+        "label": "Ring_09_L06_plain",
+        "alpha": 0.5,
+        "omega": 0.5,
+        "phi": 0.0,
+        "beta_c": 0.0,
+        "T_c": Infinity,
+        "S_c": 0.6931471805599453,
+        "kind": "equator (infinite)"
+      },
+      "ms": {
+        "label": "Ring_09_L06_ms",
+        "alpha": 0.5,
+        "omega": 0.5,
+        "phi": 0.0,
+        "beta_c": 0.0,
+        "T_c": Infinity,
+        "S_c": 0.6931471805599453,
+        "kind": "equator (infinite)"
+      }
+    },
+    {
+      "idx": 10,
+      "L": 6,
+      "plain": {
+        "label": "Ring_10_L06_plain",
+        "alpha": 0.5,
+        "omega": 0.5,
+        "phi": 0.0,
+        "beta_c": 0.0,
+        "T_c": Infinity,
+        "S_c": 0.6931471805599453,
+        "kind": "equator (infinite)"
+      },
+      "ms": {
+        "label": "Ring_10_L06_ms",
+        "alpha": 0.5,
+        "omega": 0.5,
+        "phi": 0.0,
+        "beta_c": 0.0,
+        "T_c": Infinity,
+        "S_c": 0.6931471805599453,
+        "kind": "equator (infinite)"
+      }
+    },
+    {
+      "idx": 11,
+      "L": 10,
+      "plain": {
+        "label": "Ring_11_L10_plain",
+        "alpha": 0.5,
+        "omega": 0.5,
+        "phi": 0.0,
+        "beta_c": 0.0,
+        "T_c": Infinity,
+        "S_c": 0.6931471805599453,
+        "kind": "equator (infinite)"
+      },
+      "ms": {
+        "label": "Ring_11_L10_ms",
+        "alpha": 0.5,
+        "omega": 0.5,
+        "phi": 0.0,
+        "beta_c": 0.0,
+        "T_c": Infinity,
+        "S_c": 0.6931471805599453,
+        "kind": "equator (infinite)"
+      }
+    },
+    {
+      "idx": 12,
+      "L": 10,
+      "plain": {
+        "label": "Ring_12_L10_plain",
+        "alpha": 0.5,
+        "omega": 0.5,
+        "phi": 0.0,
+        "beta_c": 0.0,
+        "T_c": Infinity,
+        "S_c": 0.6931471805599453,
+        "kind": "equator (infinite)"
+      },
+      "ms": {
+        "label": "Ring_12_L10_ms",
+        "alpha": 0.5,
+        "omega": 0.5,
+        "phi": 0.0,
+        "beta_c": 0.0,
+        "T_c": Infinity,
+        "S_c": 0.6931471805599453,
+        "kind": "equator (infinite)"
+      }
+    },
+    {
+      "idx": 13,
+      "L": 10,
+      "plain": {
+        "label": "Ring_13_L10_plain",
+        "alpha": 0.5,
+        "omega": 0.5,
+        "phi": 0.0,
+        "beta_c": 0.0,
+        "T_c": Infinity,
+        "S_c": 0.6931471805599453,
+        "kind": "equator (infinite)"
+      },
+      "ms": {
+        "label": "Ring_13_L10_ms",
+        "alpha": 0.5,
+        "omega": 0.5,
+        "phi": 0.0,
+        "beta_c": 0.0,
+        "T_c": Infinity,
+        "S_c": 0.6931471805599453,
+        "kind": "equator (infinite)"
+      }
+    },
+    {
+      "idx": 14,
+      "L": 10,
+      "plain": {
+        "label": "Ring_14_L10_plain",
+        "alpha": 0.5,
+        "omega": 0.5,
+        "phi": 0.0,
+        "beta_c": 0.0,
+        "T_c": Infinity,
+        "S_c": 0.6931471805599453,
+        "kind": "equator (infinite)"
+      },
+      "ms": {
+        "label": "Ring_14_L10_ms",
+        "alpha": 0.5,
+        "omega": 0.5,
+        "phi": 0.0,
+        "beta_c": 0.0,
+        "T_c": Infinity,
+        "S_c": 0.6931471805599453,
+        "kind": "equator (infinite)"
+      }
+    },
+    {
+      "idx": 15,
+      "L": 15,
+      "plain": {
+        "label": "Ring_15_L15_plain",
+        "alpha": 0.5333333333333333,
+        "omega": 0.4666666666666667,
+        "phi": -0.06676569631226131,
+        "beta_c": 0.13353139262452257,
+        "T_c": 7.488875689418621,
+        "S_c": 0.6909233093138181,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      },
+      "ms": {
+        "label": "Ring_15_L15_ms",
+        "alpha": 0.5333333333333333,
+        "omega": 0.4666666666666667,
+        "phi": -0.06676569631226131,
+        "beta_c": 0.13353139262452257,
+        "T_c": 7.488875689418621,
+        "S_c": 0.6909233093138181,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      }
+    },
+    {
+      "idx": 16,
+      "L": 15,
+      "plain": {
+        "label": "Ring_16_L15_plain",
+        "alpha": 0.5333333333333333,
+        "omega": 0.4666666666666667,
+        "phi": -0.06676569631226131,
+        "beta_c": 0.13353139262452257,
+        "T_c": 7.488875689418621,
+        "S_c": 0.6909233093138181,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      },
+      "ms": {
+        "label": "Ring_16_L15_ms",
+        "alpha": 0.5333333333333333,
+        "omega": 0.4666666666666667,
+        "phi": -0.06676569631226131,
+        "beta_c": 0.13353139262452257,
+        "T_c": 7.488875689418621,
+        "S_c": 0.6909233093138181,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      }
+    },
+    {
+      "idx": 17,
+      "L": 15,
+      "plain": {
+        "label": "Ring_17_L15_plain",
+        "alpha": 0.6,
+        "omega": 0.4,
+        "phi": -0.20273255405408214,
+        "beta_c": 0.4054651081081642,
+        "T_c": 2.4663034623764326,
+        "S_c": 0.6730116670092565,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      },
+      "ms": {
+        "label": "Ring_17_L15_ms",
+        "alpha": 0.6,
+        "omega": 0.4,
+        "phi": -0.20273255405408214,
+        "beta_c": 0.4054651081081642,
+        "T_c": 2.4663034623764326,
+        "S_c": 0.6730116670092565,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      }
+    },
+    {
+      "idx": 18,
+      "L": 15,
+      "plain": {
+        "label": "Ring_18_L15_plain",
+        "alpha": 0.5333333333333333,
+        "omega": 0.4666666666666667,
+        "phi": -0.06676569631226131,
+        "beta_c": 0.13353139262452257,
+        "T_c": 7.488875689418621,
+        "S_c": 0.6909233093138181,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      },
+      "ms": {
+        "label": "Ring_18_L15_ms",
+        "alpha": 0.5333333333333333,
+        "omega": 0.4666666666666667,
+        "phi": -0.06676569631226131,
+        "beta_c": 0.13353139262452257,
+        "T_c": 7.488875689418621,
+        "S_c": 0.6909233093138181,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      }
+    },
+    {
+      "idx": 19,
+      "L": 15,
+      "plain": {
+        "label": "Ring_19_L15_plain",
+        "alpha": 0.5333333333333333,
+        "omega": 0.4666666666666667,
+        "phi": -0.06676569631226131,
+        "beta_c": 0.13353139262452257,
+        "T_c": 7.488875689418621,
+        "S_c": 0.6909233093138181,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      },
+      "ms": {
+        "label": "Ring_19_L15_ms",
+        "alpha": 0.5333333333333333,
+        "omega": 0.4666666666666667,
+        "phi": -0.06676569631226131,
+        "beta_c": 0.13353139262452257,
+        "T_c": 7.488875689418621,
+        "S_c": 0.6909233093138181,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      }
+    },
+    {
+      "idx": 20,
+      "L": 15,
+      "plain": {
+        "label": "Ring_20_L15_plain",
+        "alpha": 0.6,
+        "omega": 0.4,
+        "phi": -0.20273255405408214,
+        "beta_c": 0.4054651081081642,
+        "T_c": 2.4663034623764326,
+        "S_c": 0.6730116670092565,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      },
+      "ms": {
+        "label": "Ring_20_L15_ms",
+        "alpha": 0.6,
+        "omega": 0.4,
+        "phi": -0.20273255405408214,
+        "beta_c": 0.4054651081081642,
+        "T_c": 2.4663034623764326,
+        "S_c": 0.6730116670092565,
+        "kind": "cold (alpha > omega, T_c > 0)"
+      }
+    },
+    {
+      "idx": 21,
+      "L": 30,
+      "plain": {
+        "label": "Ring_21_L30_plain",
+        "alpha": 0.4666666666666667,
+        "omega": 0.5333333333333333,
+        "phi": 0.06676569631226129,
+        "beta_c": -0.13353139262452263,
+        "T_c": -7.4888756894186175,
+        "S_c": 0.6909233093138181,
+        "kind": "hot/inverted (omega > alpha, T_c < 0)"
+      },
+      "ms": {
+        "label": "Ring_21_L30_ms",
+        "alpha": 0.3666666666666667,
+        "omega": 0.6333333333333333,
+        "phi": 0.2732718531840349,
+        "beta_c": -0.5465437063680699,
+        "T_c": -1.8296798377668078,
+        "S_c": 0.6571577614973405,
+        "kind": "hot/inverted (omega > alpha, T_c < 0)"
+      }
+    },
+    {
+      "idx": 22,
+      "L": 30,
+      "plain": {
+        "label": "Ring_22_L30_plain",
+        "alpha": 0.4666666666666667,
+        "omega": 0.5333333333333333,
+        "phi": 0.06676569631226129,
+        "beta_c": -0.13353139262452263,
+        "T_c": -7.4888756894186175,
+        "S_c": 0.6909233093138181,
+        "kind": "hot/inverted (omega > alpha, T_c < 0)"
+      },
+      "ms": {
+        "label": "Ring_22_L30_ms",
+        "alpha": 0.3666666666666667,
+        "omega": 0.6333333333333333,
+        "phi": 0.2732718531840349,
+        "beta_c": -0.5465437063680699,
+        "T_c": -1.8296798377668078,
+        "S_c": 0.6571577614973405,
+        "kind": "hot/inverted (omega > alpha, T_c < 0)"
+      }
+    }
+  ],
+  "counts_plain": {
+    "cold": 12,
+    "equator": 6,
+    "hot": 4,
+    "limit": 1
+  },
+  "counts_ms": {
+    "cold": 12,
+    "equator": 6,
+    "hot": 4,
+    "limit": 1
+  }
+}

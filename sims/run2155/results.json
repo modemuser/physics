@@ -1,0 +1,2671 @@
+{
+ "A": {
+  "dim_symmetric_invariant_forms": 3,
+  "dim_all_invariant_bilinear_forms": 4,
+  "signatures_by_signs_c1_c2_c3": {
+   "(-1, -1, -1)": [
+    0,
+    4
+   ],
+   "(-1, -1, 1)": [
+    2,
+    2
+   ],
+   "(-1, 1, -1)": [
+    1,
+    3
+   ],
+   "(-1, 1, 1)": [
+    3,
+    1
+   ],
+   "(1, -1, -1)": [
+    1,
+    3
+   ],
+   "(1, -1, 1)": [
+    3,
+    1
+   ],
+   "(1, 1, -1)": [
+    2,
+    2
+   ],
+   "(1, 1, 1)": [
+    4,
+    0
+   ]
+  },
+  "(3,1)": "c1<0<c2,c3 (b time-like)  or  c2<0<c1,c3 (u2 time-like)"
+ },
+ "B": {
+  "perm_pm": {
+   "with_tick_spectrum_among_48": 0,
+   "among_96_with_space_inversion": 8,
+   "charpolys_48": {
+    "(x - 1)**4": 1,
+    "(x - 1)**3*(x + 1)": 6,
+    "(x - 1)**2*(x**2 + x + 1)": 8,
+    "(x - 1)**2*(x + 1)**2": 6,
+    "(x - 1)*(x + 1)*(x**2 + 1)": 12,
+    "(x + 1)**4": 1,
+    "(x - 1)*(x + 1)**3": 6,
+    "(x + 1)**2*(x**2 - x + 1)": 8
+   },
+   "charpolys_96": {
+    "(x - 1)**4": 1,
+    "(x - 1)**3*(x + 1)": 10,
+    "(x - 1)**2*(x**2 + x + 1)": 8,
+    "(x - 1)**2*(x + 1)**2": 18,
+    "(x - 1)*(x + 1)*(x**2 + 1)": 12,
+    "(x + 1)**4": 1,
+    "(x - 1)*(x + 1)**3": 10,
+    "(x + 1)**2*(x**2 - x + 1)": 8,
+    "(x - 1)*(x + 1)*(x**2 - x + 1)": 8,
+    "(x - 1)**2*(x**2 + 1)": 6,
+    "(x - 1)*(x + 1)*(x**2 + x + 1)": 8,
+    "(x + 1)**2*(x**2 + 1)": 6
+   },
+   "four_cycles_tau_fixed_deltaprime_reversed": [
+    "(0, 1, 0, 0)...",
+    "(0, 0, 0, 1)..."
+   ],
+   "n_quarter": 2,
+   "cube_S6_(1,-1,sixth roots)_tau_fixed": 8
+  },
+  "S6_example_images": [
+   "(-1/2, 1/2, 1/2, 1/2)",
+   "(1/2, 1/2, -1/2, 1/2)",
+   "(1/2, 1/2, 1/2, -1/2)",
+   "(1/2, -1/2, 1/2, 1/2)"
+  ],
+  "g_tau": {
+   "count_with_tau_fixed_axis_a_link": 8,
+   "matrix_axis1": [
+    [
+     "-1/2",
+     "1/2",
+     "1/2",
+     "1/2"
+    ],
+    [
+     "1/2",
+     "-1/6",
+     "5/6",
+     "-1/6"
+    ],
+    [
+     "1/2",
+     "-1/6",
+     "-1/6",
+     "5/6"
+    ],
+    [
+     "1/2",
+     "5/6",
+     "-1/6",
+     "-1/6"
+    ]
+   ],
+   "images_of_links": [
+    "(-1/2, 1/2, 1/2, 1/2)",
+    "(1/2, -1/6, -1/6, 5/6)",
+    "(1/2, 5/6, -1/6, -1/6)",
+    "(1/2, -1/6, 5/6, -1/6)"
+   ],
+   "images_space_parts": [
+    "(-1/2, -1/2, -1/2)",
+    "(-1/6, -1/6, 5/6)",
+    "(5/6, -1/6, -1/6)",
+    "(-1/6, 5/6, -1/6)"
+   ],
+   "images_T": [
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "n1_to_opposite_corner": true,
+   "how_many_images_are_opposite_corners": 1,
+   "images_are_links": 0,
+   "integer": false,
+   "rule": "n_1 -> tau/2 - n_1 ; n_k -> n_k' + (3n_1 - n_2 - n_3 - n_4)/6",
+   "check_rule": true,
+   "orbit_of_n2": [
+    "(0, 1, 0, 0)",
+    "(1/2, -1/6, -1/6, 5/6)",
+    "(0, 0, 1, 0)",
+    "(1/2, 5/6, -1/6, -1/6)",
+    "(0, 0, 0, 1)",
+    "(1/2, -1/6, 5/6, -1/6)"
+   ]
+  },
+  "tau_fixed_rational_axes_up_to_7_sorted": [
+   "(1, 1, 1)",
+   "(1, 1, 5)",
+   "(1, 5, 7)"
+  ],
+  "axis_(1,1,5)": {
+   "vector": "(7, -5, -5, 3)",
+   "norm": "108",
+   "g": [
+    [
+     "-19/54",
+     "11/54",
+     "47/54",
+     "5/18"
+    ],
+    [
+     "47/54",
+     "-13/54",
+     "23/54",
+     "-1/18"
+    ],
+    [
+     "11/54",
+     "5/54",
+     "-13/54",
+     "17/18"
+    ],
+    [
+     "5/18",
+     "17/18",
+     "-1/18",
+     "-1/6"
+    ]
+   ]
+  },
+  "cube_edge_with_tau_fixed": "None",
+  "deltaprime_reversed": {
+   "possible_with_tau_fixed": false,
+   "fixed_vectors_found_in_box_4": 4,
+   "first": [
+    "(4, 4, (-1, 1, 3, 1))",
+    "(4, 4, (1, -1, 1, 3))",
+    "(4, 4, (1, 3, 1, -1))",
+    "(4, 4, (3, 1, -1, 1))"
+   ],
+   "example_fixed": "(-1, 1, 3, 1)",
+   "its_norm": -4,
+   "its_T": 4,
+   "its_space_part": "(-2, 0, -2)",
+   "speed_sq_over_light_sq": "2/3",
+   "g": [
+    [
+     "-5/2",
+     "-1/2",
+     "-1/2",
+     "-3/2"
+    ],
+    [
+     "1/2",
+     "-1/2",
+     "1/2",
+     "1/2"
+    ],
+    [
+     "11/2",
+     "5/2",
+     "1/2",
+     "9/2"
+    ],
+    [
+     "7/2",
+     "3/2",
+     "1/2",
+     "3/2"
+    ]
+   ],
+   "integer": false
+  },
+  "family_b_example": {
+   "fixed": "(3, -1, -1, -1)",
+   "reversed": "tau",
+   "g": [
+    [
+     "1/2",
+     "-1/2",
+     "-1/2",
+     "-1/2"
+    ],
+    [
+     "-1/2",
+     "-1/2",
+     "1/2",
+     "-1/2"
+    ],
+    [
+     "-1/2",
+     "-1/2",
+     "-1/2",
+     "1/2"
+    ],
+    [
+     "-1/2",
+     "1/2",
+     "-1/2",
+     "-1/2"
+    ]
+   ],
+   "images_of_links": [
+    "(1/2, -1/2, -1/2, -1/2)",
+    "(-1/2, -1/2, -1/2, 1/2)",
+    "(-1/2, 1/2, -1/2, -1/2)",
+    "(-1/2, -1/2, 1/2, -1/2)"
+   ]
+  },
+  "lattice_automorphisms": {
+   "box": 4,
+   "null_vectors_in_box": 160,
+   "integer_isometries_in_box": 2832,
+   "with_tick_spectrum": 80,
+   "classes_by_(norm fixed, norm reversed) of primitive vectors": {
+    "(-6, 6)": 32,
+    "(-2, 2)": 12,
+    "(2, -2)": 36
+   },
+   "representatives": {
+    "(2, -2)": {
+     "g": [
+      [
+       "-2",
+       "-1",
+       "-1",
+       "-4"
+      ],
+      [
+       "-2",
+       "-1",
+       "0",
+       "-2"
+      ],
+      [
+       "0",
+       "-1",
+       "0",
+       "-1"
+      ],
+      [
+       "1",
+       "1",
+       "0",
+       "2"
+      ]
+     ],
+     "fixed": "(-1, 0, -1, 1)",
+     "reversed": "(-1, -2, -1, 1)",
+     "images_of_links": [
+      "(-2, -2, 0, 1)",
+      "(-1, -1, -1, 1)",
+      "(-1, 0, 0, 0)",
+      "(-4, -2, -1, 2)"
+     ]
+    },
+    "(-6, 6)": {
+     "g": [
+      [
+       "-2",
+       "-1",
+       "0",
+       "-1"
+      ],
+      [
+       "1",
+       "0",
+       "0",
+       "1"
+      ],
+      [
+       "2",
+       "2",
+       "0",
+       "1"
+      ],
+      [
+       "4",
+       "2",
+       "1",
+       "1"
+      ]
+     ],
+     "fixed": "(-1, 1, 2, 2)",
+     "reversed": "(-1, -1, 2, 2)",
+     "images_of_links": [
+      "(-2, 1, 2, 4)",
+      "(-1, 0, 2, 2)",
+      "(0, 0, 0, 1)",
+      "(-1, 1, 1, 1)"
+     ]
+    },
+    "(-2, 2)": {
+     "g": [
+      [
+       "-1",
+       "-1",
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "2",
+       "0",
+       "1"
+      ],
+      [
+       "1",
+       "2",
+       "1",
+       "0"
+      ]
+     ],
+     "fixed": "(0, 0, 1, 1)",
+     "reversed": "(0, 0, -1, 1)",
+     "images_of_links": [
+      "(-1, 1, 1, 1)",
+      "(-1, 0, 2, 2)",
+      "(0, 0, 0, 1)",
+      "(0, 0, 1, 0)"
+     ]
+    }
+   },
+   "any_with_fixed_vector_along_tau": false,
+   "any_with_reversed_along_tau": false,
+   "any_permuting_links": false
+  },
+  "g_Z": {
+   "fixed": "(1, 1, 0, 0)",
+   "reversed": "(1, -1, 0, 0)",
+   "g": [
+    [
+     "0",
+     "1",
+     "2",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "2",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "-1",
+     "-1"
+    ]
+   ],
+   "integer": true,
+   "images_of_links": [
+    "(0, 1, 0, 0)",
+    "(1, 0, 0, 0)",
+    "(2, 2, 0, -1)",
+    "(1, 1, 1, -1)"
+   ],
+   "is_transposition_times_third_turn": true,
+   "space_part_reversed": "(0, 1, 1)",
+   "space_part_fixed": "(1, 0, 0)",
+   "T_fixed": "2",
+   "tetrahedron_images_space": [
+    "(1/2, -1/2, -1/2)",
+    "(1/2, 1/2, 1/2)",
+    "(5/2, 1/2, -1/2)",
+    "(1, 1, -1)"
+   ]
+  }
+ },
+ "C": {
+  "V4_parts_of_places": {
+   "five": [
+    "(-1/5, 0, 0, 0)",
+    "(-1/5, 0, 0, 0)",
+    "(-1/5, 0, 0, 0)",
+    "(-1/5, 0, 0, 0)",
+    "(-1/5, 0, 0, 0)"
+   ],
+   "three_set0": [
+    "(-1/6, -1/2, 2/3, 1/3)",
+    "(-1/6, -1/2, -1/3, -2/3)",
+    "(-1/6, -1/2, -1/3, 1/3)"
+   ],
+   "three_set1": [
+    "(-1/6, 1/2, 2/3, 1/3)",
+    "(-1/6, 1/2, -1/3, -2/3)",
+    "(-1/6, 1/2, -1/3, 1/3)"
+   ],
+   "theta": "(1/30, 1/2, -1/3, 1/3)",
+   "basis": "(b, u2, r1, r2), r1 = (-2, -2, -3, -4, -3, -2, -2, -1), r2 = (1, 1, 1, 2, 2, 1, 1, 1)"
+  },
+  "g_tau (tau fixed, axis link 1)": {
+   "dim_of_intertwiners": 4,
+   "generic_combination_is_isometry_for": [
+    "-1/160",
+    "1/216",
+    "1/183"
+   ],
+   "fixed": "(1, 1, 1, 1)",
+   "reversed": "(-3, 1, 1, 1)",
+   "q(fixed)": "-12",
+   "q(reversed)": "12",
+   "c1_class": "q(v1)/30 times squares = -2/5 x squares",
+   "c2_class": "6 x squares",
+   "lattice_families": {
+    "still A4 = Lambda cap V4": {
+     "rank": 4,
+     "generators_Phi(tau),Phi(n1)": [
+      [
+       "(-4, 0, 0, 0)",
+       "(-1, 0, 0, 0)"
+      ],
+      [
+       "(-6, 0, 0, 0)",
+       "(-3/2, 3/2, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, 0, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, 0, 0, 0)"
+      ]
+     ]
+    },
+    "P_V4(Lambda) = dual of the still A4": {
+     "rank": 4,
+     "generators_Phi(tau),Phi(n1)": [
+      [
+       "(-4/5, 0, 0, 0)",
+       "(-1/5, 0, 0, 0)"
+      ],
+      [
+       "(-6/5, 0, 0, 0)",
+       "(-3/10, -3/2, 0, 0)"
+      ],
+      [
+       "(-6/5, 0, 0, 0)",
+       "(-3/10, -3/2, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, 0, 0, 0)"
+      ]
+     ]
+    },
+    "Zb + A1 + A2": {
+     "rank": 4,
+     "generators_Phi(tau),Phi(n1)": [
+      [
+       "(4, 0, 0, 0)",
+       "(1, 0, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, -3, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, 0, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, 0, 0, 0)"
+      ]
+     ]
+    },
+    "dual of Zb + A1 + A2": {
+     "rank": 4,
+     "generators_Phi(tau),Phi(n1)": [
+      [
+       "(2/15, 0, 0, 0)",
+       "(1/30, 0, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, -3/2, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, 0, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, 0, 0, 0)"
+      ]
+     ]
+    }
+   }
+  },
+  "g_Z (lattice automorphism)": {
+   "dim_of_intertwiners": 4,
+   "generic_combination_is_isometry_for": [
+    "-1/60",
+    "1/36",
+    "1/21"
+   ],
+   "fixed": "(1, 1, 0, 0)",
+   "reversed": "(-1, 1, 0, 0)",
+   "q(fixed)": "-2",
+   "q(reversed)": "2",
+   "c1_class": "q(v1)/30 times squares = -1/15 x squares",
+   "c2_class": "1 x squares",
+   "lattice_families": {
+    "still A4 = Lambda cap V4": {
+     "rank": 4,
+     "generators_Phi(tau),Phi(n1)": [
+      [
+       "(-6, 0, 0, 0)",
+       "(-1, 0, 0, 0)"
+      ],
+      [
+       "(-3, 0, 0, 0)",
+       "(-1/2, 1/2, 0, 0)"
+      ],
+      [
+       "(0, 0, 2, 1)",
+       "(0, 0, 0, 0)"
+      ],
+      [
+       "(0, 0, 1, 2)",
+       "(0, 0, 0, 0)"
+      ]
+     ]
+    },
+    "P_V4(Lambda) = dual of the still A4": {
+     "rank": 4,
+     "generators_Phi(tau),Phi(n1)": [
+      [
+       "(-6/5, 0, 0, 0)",
+       "(-1/5, 0, 0, 0)"
+      ],
+      [
+       "(-3/5, 0, 0, 0)",
+       "(-1/10, -1/2, 0, 0)"
+      ],
+      [
+       "(0, 0, 2, 1)",
+       "(0, 0, 0, 0)"
+      ],
+      [
+       "(0, 0, 1, 2)",
+       "(0, 0, 0, 0)"
+      ]
+     ]
+    },
+    "Zb + A1 + A2": {
+     "rank": 4,
+     "generators_Phi(tau),Phi(n1)": [
+      [
+       "(6, 0, 0, 0)",
+       "(1, 0, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, 1, 0, 0)"
+      ],
+      [
+       "(0, 0, 2, 1)",
+       "(0, 0, 0, 0)"
+      ],
+      [
+       "(0, 0, 1, 2)",
+       "(0, 0, 0, 0)"
+      ]
+     ]
+    },
+    "dual of Zb + A1 + A2": {
+     "rank": 4,
+     "generators_Phi(tau),Phi(n1)": [
+      [
+       "(1/5, 0, 0, 0)",
+       "(1/30, 0, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, 1/2, 0, 0)"
+      ],
+      [
+       "(0, 0, 2, 1)",
+       "(0, 0, 0, 0)"
+      ],
+      [
+       "(0, 0, 1, 1)",
+       "(0, 0, 0, 0)"
+      ]
+     ]
+    }
+   }
+  },
+  "g_delta' (delta' reversed, moving frame)": {
+   "dim_of_intertwiners": 4,
+   "generic_combination_is_isometry_for": [
+    "-3/160",
+    "1/72",
+    "1/21"
+   ],
+   "fixed": "(-1, 1, 3, 1)",
+   "reversed": "(-1, 1, -1, 1)",
+   "q(fixed)": "-4",
+   "q(reversed)": "4",
+   "c1_class": "q(v1)/30 times squares = -2/15 x squares",
+   "c2_class": "2 x squares",
+   "lattice_families": {
+    "still A4 = Lambda cap V4": {
+     "rank": 4,
+     "generators_Phi(tau),Phi(n1)": [
+      [
+       "(-12, 0, 0, 0)",
+       "(-5, 0, 0, 0)"
+      ],
+      [
+       "(-6, 0, 0, 0)",
+       "(-5/2, 1/2, 0, 0)"
+      ],
+      [
+       "(0, 0, 2, -2)",
+       "(0, 0, 1, -1)"
+      ],
+      [
+       "(0, 0, 0, 6)",
+       "(0, 0, 0, 3)"
+      ]
+     ]
+    },
+    "P_V4(Lambda) = dual of the still A4": {
+     "rank": 4,
+     "generators_Phi(tau),Phi(n1)": [
+      [
+       "(-12/5, 0, 0, 0)",
+       "(-1, 0, 0, 0)"
+      ],
+      [
+       "(-6/5, 0, 0, 0)",
+       "(-1/2, -1/2, 0, 0)"
+      ],
+      [
+       "(0, 0, 2, -2)",
+       "(0, 0, 1, -1)"
+      ],
+      [
+       "(0, 0, 0, 6)",
+       "(0, 0, 0, 3)"
+      ]
+     ]
+    },
+    "Zb + A1 + A2": {
+     "rank": 4,
+     "generators_Phi(tau),Phi(n1)": [
+      [
+       "(12, 0, 0, 0)",
+       "(5, 0, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, 1, 0, 0)"
+      ],
+      [
+       "(0, 0, 2, -2)",
+       "(0, 0, 1, -1)"
+      ],
+      [
+       "(0, 0, 0, 6)",
+       "(0, 0, 0, 3)"
+      ]
+     ]
+    },
+    "dual of Zb + A1 + A2": {
+     "rank": 4,
+     "generators_Phi(tau),Phi(n1)": [
+      [
+       "(2/5, 0, 0, 0)",
+       "(1/6, 0, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, 1/2, 0, 0)"
+      ],
+      [
+       "(0, 0, 2, -2)",
+       "(0, 0, 1, -1)"
+      ],
+      [
+       "(0, 0, 0, -2)",
+       "(0, 0, 0, -1)"
+      ]
+     ]
+    }
+   }
+  },
+  "family b (tau reversed)": {
+   "dim_of_intertwiners": 4,
+   "generic_combination_is_isometry_for": [
+    "1/1440",
+    "-1/24",
+    "1/183"
+   ],
+   "fixed": "(-3, 1, 1, 1)",
+   "reversed": "(1, 1, 1, 1)",
+   "q(fixed)": "12",
+   "q(reversed)": "-12",
+   "c1_class": "q(v1)/30 times squares = 2/5 x squares",
+   "c2_class": "-6 x squares",
+   "lattice_families": {
+    "still A4 = Lambda cap V4": {
+     "rank": 4,
+     "generators_Phi(tau),Phi(n1)": [
+      [
+       "(0, 0, 0, 0)",
+       "(3, 0, 0, 0)"
+      ],
+      [
+       "(0, 2, 0, 0)",
+       "(3/2, 1/2, 0, 0)"
+      ],
+      [
+       "(0, 6, 0, 0)",
+       "(-3/2, 3/2, 0, 0)"
+      ],
+      [
+       "(0, -2, 0, 0)",
+       "(1/2, -1/2, 0, 0)"
+      ]
+     ]
+    },
+    "P_V4(Lambda) = dual of the still A4": {
+     "rank": 4,
+     "generators_Phi(tau),Phi(n1)": [
+      [
+       "(0, 0, 0, 0)",
+       "(3/5, 0, 0, 0)"
+      ],
+      [
+       "(0, -2, 0, 0)",
+       "(3/10, -1/2, 0, 0)"
+      ],
+      [
+       "(0, 6, 0, 0)",
+       "(-3/10, 3/2, 0, 0)"
+      ],
+      [
+       "(0, -2, 0, 0)",
+       "(1/10, -1/2, 0, 0)"
+      ]
+     ]
+    },
+    "Zb + A1 + A2": {
+     "rank": 4,
+     "generators_Phi(tau),Phi(n1)": [
+      [
+       "(0, 0, 0, 0)",
+       "(-3, 0, 0, 0)"
+      ],
+      [
+       "(0, 4, 0, 0)",
+       "(0, 1, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, 0, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, 0, 0, 0)"
+      ]
+     ]
+    },
+    "dual of Zb + A1 + A2": {
+     "rank": 4,
+     "generators_Phi(tau),Phi(n1)": [
+      [
+       "(0, 0, 0, 0)",
+       "(-1/10, 0, 0, 0)"
+      ],
+      [
+       "(0, 2, 0, 0)",
+       "(0, 1/2, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, 0, 0, 0)"
+      ],
+      [
+       "(0, 0, 0, 0)",
+       "(0, 0, 0, 0)"
+      ]
+     ]
+    }
+   }
+  },
+  "Phi_Z": {
+   "Phi_columns_(b,u2,r1,r2)": [
+    "(1/2, 1/2, 0, 0)",
+    "(1/2, -1/2, 0, 0)",
+    "(1, 0, 1, 0)",
+    "(1, 0, 0, -1)"
+   ],
+   "intertwines": true,
+   "isometry_for_(c1,c2,c3)": [
+    "-1/15",
+    "1",
+    "1"
+   ],
+   "b_time_like": "True",
+   "Phi(tau)": "(3, 0, 1, -1)",
+   "Phi(delta')": "(0, 1, 1, 1)",
+   "agrees_with_2154_on_tau": false,
+   "agrees_with_2154_on_deltaprime": false,
+   "into": {
+    "still A4 = Lambda cap V4": true,
+    "P_V4(Lambda) = dual of the still A4": true,
+    "Zb + A1 + A2": false,
+    "dual of Zb + A1 + A2": true
+   },
+   "index_in_still_A4": "3",
+   "links_that_are_V4_parts_of_theta_ring": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "links_that_are_V4_parts_of_added_places": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "links_as_8_vectors": [
+    "(2, 4, 5, 9, 6, 4, 2, 1)",
+    "(1, 2, 3, 6, 4, 2, 1, 0)",
+    "(1, 4, 5, 11, 7, 4, 1, 0)",
+    "(2, 5, 7, 13, 8, 5, 2, 0)"
+   ],
+   "E8_norms_of_images": [
+    "8",
+    "8",
+    "32",
+    "32"
+   ],
+   "how_many_such_(sign of u2, six turns)": 12,
+   "n1_n2_are_grade_vectors_(b+-u2)/2": [
+    true,
+    true
+   ],
+   "W_swaps_images_of_n1_n2": true,
+   "n3,n4 = b + root": [
+    "(0, 0, 1, 0)",
+    "(0, 0, 0, -1)"
+   ],
+   "pulled_back_theta_part": "(6/5, 1/5, -1/3, -1/3)",
+   "q_M_of_it": "262/225"
+  },
+  "Phi_tau_candidates_(link k -> P_V4 theta)": 3,
+  "Phi_tau": {
+   "Phi_columns_(b,u2,r1,r2)": [
+    "(1/30, -3/2, 0, 0)",
+    "(1/30, 1/2, -1/3, 1/3)",
+    "(1/30, 1/2, 2/3, 1/3)",
+    "(1/30, 1/2, -1/3, -2/3)"
+   ],
+   "intertwines": true,
+   "isometry_for_(c1,c2,c3)": [
+    "-45/2",
+    "1/6",
+    "1"
+   ],
+   "b_time_like": "True",
+   "Phi(tau)": "(2/15, 0, 0, 0)",
+   "Phi(delta')": "(0, -2, 4/3, 2/3)",
+   "agrees_with_2154_on_tau": true,
+   "agrees_with_2154_on_deltaprime": false,
+   "into": {
+    "still A4 = Lambda cap V4": false,
+    "P_V4(Lambda) = dual of the still A4": false,
+    "Zb + A1 + A2": false,
+    "dual of Zb + A1 + A2": true
+   },
+   "index_in_still_A4": "2/5",
+   "links_that_are_V4_parts_of_theta_ring": [
+    [],
+    [
+     0
+    ],
+    [
+     2
+    ],
+    [
+     4
+    ]
+   ],
+   "links_that_are_V4_parts_of_added_places": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "links_as_8_vectors": [
+    "(-7/5, -14/5, -41/15, -4, -8/3, -14/5, -7/5, -22/15)",
+    "(8/5, 11/5, 13/5, 4, 3, 11/5, 8/5, 6/5)",
+    "(-2/5, 1/5, -2/5, 0, 0, 1/5, -2/5, 1/5)",
+    "(3/5, 6/5, 8/5, 2, 1, 6/5, 3/5, 1/5)"
+   ],
+   "E8_norms_of_images": [
+    "68/15",
+    "6/5",
+    "6/5",
+    "6/5"
+   ],
+   "link_sent_to_theta_part": 2,
+   "Phi(4n1 - tau)": "(0, -6, 0, 0)",
+   "six_ring_of_n2_under_g_goes_to_theta_ring": true,
+   "n1_image_in_P_V4(Lambda)": false,
+   "2 x image in P_V4(Lambda)": false,
+   "3 x image in P_V4(Lambda)": true
+  },
+  "Phi_places_candidates": 6,
+  "Phi_places": {
+   "Phi_columns_(b,u2,r1,r2)": [
+    "(-1/6, 3/2, 0, 0)",
+    "(-1/6, -1/2, 2/3, 1/3)",
+    "(-1/6, -1/2, -1/3, -2/3)",
+    "(-1/6, -1/2, -1/3, 1/3)"
+   ],
+   "intertwines": true,
+   "isometry_for_(c1,c2,c3)": [
+    "-9/10",
+    "1/6",
+    "1"
+   ],
+   "b_time_like": "True",
+   "Phi(tau)": "(-2/3, 0, 0, 0)",
+   "Phi(delta')": "(0, 2, -2/3, -4/3)",
+   "agrees_with_2154_on_tau": false,
+   "agrees_with_2154_on_deltaprime": false,
+   "into": {
+    "still A4 = Lambda cap V4": false,
+    "P_V4(Lambda) = dual of the still A4": false,
+    "Zb + A1 + A2": false,
+    "dual of Zb + A1 + A2": true
+   },
+   "index_in_still_A4": "2",
+   "links_that_are_V4_parts_of_theta_ring": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "links_that_are_V4_parts_of_added_places": [
+    [],
+    [
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ]
+    ]
+   ],
+   "links_as_8_vectors": [
+    "(1, 2, 5/3, 2, 4/3, 2, 1, 4/3)",
+    "(-2, -3, -4, -6, -4, -3, -2, -1)",
+    "(-1, -2, -2, -4, -3, -2, -1, -1)",
+    "(0, -1, -1, -2, -1, -1, 0, 0)"
+   ],
+   "E8_norms_of_images": [
+    "16/3",
+    "2",
+    "2",
+    "2"
+   ],
+   "set": 0,
+   "six_images_of_ring_are_the_six_added_places": true,
+   "image_of_n1_and_its_opposite": [
+    "(-1/6, 3/2, 0, 0)",
+    "(-1/6, -3/2, 0, 0)"
+   ]
+  },
+  "both_tau_and_deltaprime_as_run2154": {
+   "rational_g_tried": [
+    [
+     "g_tau",
+     "solvable",
+     "largest rank 2",
+     "Phi(delta') forced to have no plane part: the plane map is nought"
+    ],
+    [
+     "g_Z",
+     "solvable",
+     "largest rank 2",
+     "Phi(delta') forced to have no plane part: the plane map is nought"
+    ],
+    [
+     "g_delta'",
+     "solvable",
+     "largest rank 2",
+     "Phi(delta') forced to have no plane part: the plane map is nought"
+    ]
+   ],
+   "obstruction": "q(tau) q(delta') = -48, not minus a square: needs sqrt 3",
+   "over_Q(sqrt3)_exists": true,
+   "g_entries": [
+    [
+     "-1/4",
+     "sqrt(3)/4 + 1/2",
+     "1/4",
+     "1/2 - sqrt(3)/4"
+    ],
+    [
+     "1/2 - sqrt(3)/4",
+     "-1/4",
+     "sqrt(3)/4 + 1/2",
+     "1/4"
+    ],
+    [
+     "1/4",
+     "1/2 - sqrt(3)/4",
+     "-1/4",
+     "sqrt(3)/4 + 1/2"
+    ],
+    [
+     "sqrt(3)/4 + 1/2",
+     "1/4",
+     "1/2 - sqrt(3)/4",
+     "-1/4"
+    ]
+   ],
+   "(c1,c2,c3)": "[{c1: -45/2, c2: 1/2, c3: 2/mu**2}]"
+  },
+  "still_five": {
+   "weights_(b,u2,r1,r2)": [
+    "(1/15, 0, -2/3, -1/3)",
+    "(1/15, 0, 1/3, -1/3)",
+    "(1/15, 0, 1/3, 2/3)",
+    "(-1/10, 1/2, 0, 0)",
+    "(-1/10, -1/2, 0, 0)"
+   ],
+   "Gram_is_1_minus_J_over_5": true,
+   "differences_are_the_20_still_roots": true,
+   "tick_permutes_them_as": [
+    1,
+    2,
+    0,
+    4,
+    3
+   ],
+   "b = 5(c1+c2+c3)": true,
+   "u2 = c4 - c5": true,
+   "q_Gram_general": [
+    [
+     "2*c1/15 + 2*c3/3",
+     "2*c1/15 - c3/3",
+     "2*c1/15 - c3/3",
+     "-c1/5",
+     "-c1/5"
+    ],
+    [
+     "2*c1/15 - c3/3",
+     "2*c1/15 + 2*c3/3",
+     "2*c1/15 - c3/3",
+     "-c1/5",
+     "-c1/5"
+    ],
+    [
+     "2*c1/15 - c3/3",
+     "2*c1/15 - c3/3",
+     "2*c1/15 + 2*c3/3",
+     "-c1/5",
+     "-c1/5"
+    ],
+    [
+     "-c1/5",
+     "-c1/5",
+     "-c1/5",
+     "3*c1/10 + c2/2",
+     "3*c1/10 - c2/2"
+    ],
+    [
+     "-c1/5",
+     "-c1/5",
+     "-c1/5",
+     "3*c1/10 - c2/2",
+     "3*c1/10 + c2/2"
+    ]
+   ],
+   "all_five_null_needs": "{c2: -3*c1/5, c3: -c1/5}",
+   "q_Gram_then": [
+    [
+     "0",
+     "c1/5",
+     "c1/5",
+     "-c1/5",
+     "-c1/5"
+    ],
+    [
+     "c1/5",
+     "0",
+     "c1/5",
+     "-c1/5",
+     "-c1/5"
+    ],
+    [
+     "c1/5",
+     "c1/5",
+     "0",
+     "-c1/5",
+     "-c1/5"
+    ],
+    [
+     "-c1/5",
+     "-c1/5",
+     "-c1/5",
+     "0",
+     "3*c1/5"
+    ],
+    [
+     "-c1/5",
+     "-c1/5",
+     "-c1/5",
+     "3*c1/5",
+     "0"
+    ]
+   ],
+   "Gram_links": "1 - J (4x4, det -3, signature (3,1))",
+   "Gram_five_weights": "1 - J/5 (5x5, rank 4, positive)",
+   "det_1_minus_J_5x5": -4,
+   "Phi_Z links in c1..c4 (c5 = -c1-c2-c3-c4)": [
+    "(3, 3, 3, 1)",
+    "(2, 2, 2, -1)",
+    "(4, 6, 5, 0)",
+    "(5, 6, 4, 0)"
+   ],
+   "Phi_tau links in c1..c4": [
+    "(-4/3, -4/3, -4/3, -3)",
+    "(1, 0, 1, 1)",
+    "(0, 1, 1, 1)",
+    "(1, 1, 0, 1)"
+   ],
+   "grade vectors: (b+u2)/2, (b-u2)/2 in c1..c5 symmetric form": "(b+u2)/2 = -2 c4 - 3 c5 ; (b-u2)/2 = -3 c4 - 2 c5",
+   "Phi_Z^-1 of the five (link coords)": [
+    "(2/5, 2/5, -2/3, 1/3)",
+    "(-3/5, -3/5, 1/3, 1/3)",
+    "(2/5, 2/5, 1/3, -2/3)",
+    "(2/5, -3/5, 0, 0)",
+    "(-3/5, 2/5, 0, 0)"
+   ],
+   "their M-Gram": [
+    [
+     "148/225",
+     "-77/225",
+     "-77/225",
+     "1/75",
+     "1/75"
+    ],
+    [
+     "-77/225",
+     "148/225",
+     "-77/225",
+     "1/75",
+     "1/75"
+    ],
+    [
+     "-77/225",
+     "-77/225",
+     "148/225",
+     "1/75",
+     "1/75"
+    ],
+    [
+     "1/75",
+     "1/75",
+     "1/75",
+     "12/25",
+     "-13/25"
+    ],
+    [
+     "1/75",
+     "1/75",
+     "1/75",
+     "-13/25",
+     "12/25"
+    ]
+   ],
+   "Phi_tau^-1 of the five (link coords)": [
+    "(1/2, 5/6, -1/6, 5/6)",
+    "(1/2, -1/6, 5/6, 5/6)",
+    "(1/2, 5/6, 5/6, -1/6)",
+    "(-1, -2/3, -2/3, -2/3)",
+    "(-1/2, -5/6, -5/6, -5/6)"
+   ],
+   "their M-Gram (Phi_tau)": [
+    [
+     "-7/3",
+     "-10/3",
+     "-10/3",
+     "9/2",
+     "9/2"
+    ],
+    [
+     "-10/3",
+     "-7/3",
+     "-10/3",
+     "9/2",
+     "9/2"
+    ],
+    [
+     "-10/3",
+     "-10/3",
+     "-7/3",
+     "9/2",
+     "9/2"
+    ],
+    [
+     "9/2",
+     "9/2",
+     "9/2",
+     "-20/3",
+     "-41/6"
+    ],
+    [
+     "9/2",
+     "9/2",
+     "9/2",
+     "-41/6",
+     "-20/3"
+    ]
+   ]
+  }
+ },
+ "D": {
+  "charpoly": "(x**2 + x + 1)*(x**10 - x**8 - x**5 - x**2 + 1)",
+  "ten_irreducible": true,
+  "eigenvalue_1": false,
+  "eigenvalue_-1": false,
+  "ten_at_1": -1,
+  "ten_at_-1": 1,
+  "real_roots_of_ten": [
+   "0.792876190653",
+   "1.26123096114"
+  ],
+  "roots_on_unit_circle_angles_over_2pi": [
+   -0.455289,
+   -0.391191,
+   -0.239926,
+   -0.138272,
+   0.138272,
+   0.239926,
+   0.391191,
+   0.455289
+  ],
+  "K_basis": [
+   "(0, 0, 1, 0, -1, 0, 0, -1, 0, -1, 1, 0)",
+   "(3, 3, 5, 6, 4, 3, 3, 1, 1, -1, 0, 1)"
+  ],
+  "K_Gram": [
+   [
+    "8",
+    "4"
+   ],
+   [
+    "4",
+    "8"
+   ]
+  ],
+  "K_E8_part_rank": 2,
+  "K_M_part_rank": 2,
+  "K_E8_part_in_plane_of_thirds": true,
+  "K_E8_part_in_V4": true,
+  "K_E8_part_projections_ranks_P1_P2_P3_P5": [
+   0,
+   0,
+   2,
+   0
+  ],
+  "K_E8_Gram": [
+   [
+    "6",
+    "3"
+   ],
+   [
+    "3",
+    "6"
+   ]
+  ],
+  "K_M_Gram": [
+   [
+    "2",
+    "1"
+   ],
+   [
+    "1",
+    "2"
+   ]
+  ],
+  "K_M_part": [
+   "(0, -1, 1, 0)",
+   "(1, -1, 0, 1)"
+  ],
+  "M_plane_perp": [
+   "(1, 0, 0, 0)",
+   "(0, 0, 0, 1)"
+  ],
+  "perp_Gram": [
+   [
+    "0",
+    "-1"
+   ],
+   [
+    "-1",
+    "0"
+   ]
+  ],
+  "K_M_plane_contains": {
+   "T=0 (pure space)": false,
+   "space parts": [
+    "(-1, 1, 0)",
+    "(-1/2, 1/2, 3/2)"
+   ],
+   "T": [
+    "0",
+    "1"
+   ]
+  },
+  "M_invariant_under_W12": false,
+  "E8_invariant_under_W12": false,
+  "W KE == (W12 Km)_E8": true,
+  "W^-1 KE == (W12 Km)_E8": false,
+  "W12_on_K": [
+   [
+    "0",
+    "1"
+   ],
+   [
+    "-1",
+    "-1"
+   ]
+  ],
+  "W_on_K_E8_part_(if a plane kept by W)": [
+   [
+    "0",
+    "1"
+   ],
+   [
+    "-1",
+    "-1"
+   ]
+  ],
+  "W keeps span of K_E8": true,
+  "dim_intertwiners_E12_to_V4": 2,
+  "their_images_lie_in_plane_of_thirds": true,
+  "max_rank_of_an_intertwiner": 2,
+  "W12_block_M_to_M": [
+   [
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "1",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "0",
+    "1"
+   ],
+   [
+    "1",
+    "1",
+    "1",
+    "1"
+   ]
+  ],
+  "block_charpoly": "x**4 - x**3 - x**2 - x - 1",
+  "block_is_isometry_of_M": false,
+  "dim_intertwiners_(M block)_to_V4": 0,
+  "deformation": {
+   "edge 9-10": {
+    "charpoly_in_s": "(x**2 + x + 1)*(-s**2*x**9 - s**2*x**8 + s**2*x**6 + s**2*x**5 + s**2*x**4 - s**2*x**2 - s**2*x + x**10 + x**9 - x**6 - 2*x**5 - x**4 + x + 1)",
+    "at_s=0": "(x - 1)**2*(x + 1)**2*(x**2 + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)",
+    "x^2+x+1_divides_for_all_s": true,
+    "remainder": "0",
+    "roots_(modulus, angle/2pi)_upper_half_by_s": {
+     "0": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.2
+      ],
+      [
+       1.0,
+       0.25
+      ],
+      [
+       1.0,
+       0.33333
+      ],
+      [
+       1.0,
+       0.4
+      ],
+      [
+       1.0,
+       0.5
+      ],
+      [
+       1.0,
+       0.5
+      ]
+     ],
+     "1/4": [
+      [
+       0.96057,
+       0.0
+      ],
+      [
+       1.0,
+       0.19717
+      ],
+      [
+       1.0,
+       0.24881
+      ],
+      [
+       1.0,
+       0.33333
+      ],
+      [
+       1.0,
+       0.39936
+      ],
+      [
+       1.0,
+       0.48616
+      ],
+      [
+       1.04105,
+       0.0
+      ]
+     ],
+     "1/2": [
+      [
+       0.91838,
+       0.0
+      ],
+      [
+       1.0,
+       0.18772
+      ],
+      [
+       1.0,
+       0.24588
+      ],
+      [
+       1.0,
+       0.33333
+      ],
+      [
+       1.0,
+       0.3975
+      ],
+      [
+       1.0,
+       0.47359
+      ],
+      [
+       1.08888,
+       0.0
+      ]
+     ],
+     "3/4": [
+      [
+       0.86716,
+       0.0
+      ],
+      [
+       1.0,
+       0.16911
+      ],
+      [
+       1.0,
+       0.24259
+      ],
+      [
+       1.0,
+       0.33333
+      ],
+      [
+       1.0,
+       0.39464
+      ],
+      [
+       1.0,
+       0.4632
+      ],
+      [
+       1.15319,
+       0.0
+      ]
+     ],
+     "9/10": [
+      [
+       0.82699,
+       0.0
+      ],
+      [
+       1.0,
+       0.15227
+      ],
+      [
+       1.0,
+       0.24089
+      ],
+      [
+       1.0,
+       0.33333
+      ],
+      [
+       1.0,
+       0.39261
+      ],
+      [
+       1.0,
+       0.45817
+      ],
+      [
+       1.20921,
+       0.0
+      ]
+     ],
+     "1": [
+      [
+       0.79288,
+       0.0
+      ],
+      [
+       1.0,
+       0.13827
+      ],
+      [
+       1.0,
+       0.23993
+      ],
+      [
+       1.0,
+       0.33333
+      ],
+      [
+       1.0,
+       0.39119
+      ],
+      [
+       1.0,
+       0.45529
+      ],
+      [
+       1.26123,
+       0.0
+      ]
+     ]
+    }
+   },
+   "edge 8-9": {
+    "charpoly_in_s": "-s**2*x**11 - 2*s**2*x**10 - 2*s**2*x**9 - s**2*x**8 + s**2*x**7 + 2*s**2*x**6 + s**2*x**5 - s**2*x**4 - 2*s**2*x**3 - 2*s**2*x**2 - s**2*x + x**12 + 2*x**11 + 2*x**10 + x**9 - 2*x**7 - 3*x**6 - 2*x**5 + x**3 + 2*x**2 + 2*x + 1",
+    "at_s=0": "(x**4 + x**3 + x**2 + x + 1)*(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)",
+    "x^2+x+1_divides_for_all_s": false,
+    "remainder": "s**2 - 1",
+    "roots_(modulus, angle/2pi)_upper_half_by_s": {
+     "0": [
+      [
+       1.0,
+       0.03333
+      ],
+      [
+       1.0,
+       0.2
+      ],
+      [
+       1.0,
+       0.23333
+      ],
+      [
+       1.0,
+       0.36667
+      ],
+      [
+       1.0,
+       0.4
+      ],
+      [
+       1.0,
+       0.43333
+      ]
+     ],
+     "1/4": [
+      [
+       1.0,
+       0.03217
+      ],
+      [
+       1.0,
+       0.19625
+      ],
+      [
+       1.0,
+       0.23417
+      ],
+      [
+       1.0,
+       0.36398
+      ],
+      [
+       1.0,
+       0.39804
+      ],
+      [
+       1.0,
+       0.43624
+      ]
+     ],
+     "1/2": [
+      [
+       1.0,
+       0.02776
+      ],
+      [
+       1.0,
+       0.18516
+      ],
+      [
+       1.0,
+       0.23604
+      ],
+      [
+       1.0,
+       0.35623
+      ],
+      [
+       1.0,
+       0.39476
+      ],
+      [
+       1.0,
+       0.4425
+      ]
+     ],
+     "3/4": [
+      [
+       1.0,
+       0.01259
+      ],
+      [
+       1.0,
+       0.16624
+      ],
+      [
+       1.0,
+       0.23808
+      ],
+      [
+       1.0,
+       0.34516
+      ],
+      [
+       1.0,
+       0.39248
+      ],
+      [
+       1.0,
+       0.44922
+      ]
+     ],
+     "9/10": [
+      [
+       0.86073,
+       0.0
+      ],
+      [
+       1.0,
+       0.15057
+      ],
+      [
+       1.0,
+       0.23922
+      ],
+      [
+       1.0,
+       0.33801
+      ],
+      [
+       1.0,
+       0.39162
+      ],
+      [
+       1.0,
+       0.45296
+      ],
+      [
+       1.16181,
+       0.0
+      ]
+     ],
+     "1": [
+      [
+       0.79288,
+       0.0
+      ],
+      [
+       1.0,
+       0.13827
+      ],
+      [
+       1.0,
+       0.23993
+      ],
+      [
+       1.0,
+       0.33333
+      ],
+      [
+       1.0,
+       0.39119
+      ],
+      [
+       1.0,
+       0.45529
+      ],
+      [
+       1.26123,
+       0.0
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "E": {
+  "Phi_tau": {
+   "step_vectors_(link coords), ticks 0..5": [
+    "(1/2, -1/6, 5/6, -1/6)",
+    "(0, 0, 0, 1)",
+    "(1/2, 5/6, -1/6, -1/6)",
+    "(0, 0, 1, 0)",
+    "(1/2, -1/6, -1/6, 5/6)",
+    "(0, 1, 0, 0)"
+   ],
+   "step_q": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "step_T": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "step_space": [
+    "(-1/6, 5/6, -1/6)",
+    "(-1/2, -1/2, 1/2)",
+    "(5/6, -1/6, -1/6)",
+    "(-1/2, 1/2, -1/2)",
+    "(-1/6, -1/6, 5/6)",
+    "(1/2, -1/2, -1/2)"
+   ],
+   "steps_are_links": [
+    [],
+    [
+     4
+    ],
+    [],
+    [
+     3
+    ],
+    [],
+    [
+     2
+    ]
+   ],
+   "steps_null_for_E12s_form": true,
+   "period_of_step_vectors": 6,
+   "classes": [
+    {
+     "|f|": 0,
+     "|sigma|": 2,
+     "|a3|^2": "0",
+     "roots": 2,
+     "T_per_day_(|.|)": "0",
+     "interval_per_day": "75",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "75",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "75",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "1",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 1,
+     "|sigma|": 1,
+     "|a3|^2": "2/3",
+     "roots": 60,
+     "T_per_day_(|.|)": "1",
+     "interval_per_day": "254/3",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "1025/12",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "1025/12",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "41/36",
+     "faster_than_light": "True"
+    },
+    {
+     "|f|": 5,
+     "|sigma|": 1,
+     "|a3|^2": "2/3",
+     "roots": 12,
+     "T_per_day_(|.|)": "5",
+     "interval_per_day": "200/3",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "1025/12",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "1025/12",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "41/36",
+     "faster_than_light": "True"
+    },
+    {
+     "|f|": 3,
+     "|sigma|": 1,
+     "|a3|^2": "0",
+     "roots": 40,
+     "T_per_day_(|.|)": "3",
+     "interval_per_day": "12",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "75/4",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "75/4",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "1/4",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 0,
+     "|sigma|": 0,
+     "|a3|^2": "2",
+     "roots": 6,
+     "T_per_day_(|.|)": "0",
+     "interval_per_day": "200",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "200",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "200",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "8/3",
+     "faster_than_light": "True"
+    },
+    {
+     "|f|": 2,
+     "|sigma|": 0,
+     "|a3|^2": "2/3",
+     "roots": 60,
+     "T_per_day_(|.|)": "2",
+     "interval_per_day": "191/3",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "200/3",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "200/3",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "8/9",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 4,
+     "|sigma|": 0,
+     "|a3|^2": "2/3",
+     "roots": 30,
+     "T_per_day_(|.|)": "4",
+     "interval_per_day": "164/3",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "200/3",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "200/3",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "8/9",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 0,
+     "|sigma|": 0,
+     "|a3|^2": "0",
+     "roots": 20,
+     "T_per_day_(|.|)": "0",
+     "interval_per_day": "0",
+     "kind": "stays",
+     "space_sq_per_day_in_tau_frame": "0",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "0",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "0",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 6,
+     "|sigma|": 0,
+     "|a3|^2": "0",
+     "roots": 10,
+     "T_per_day_(|.|)": "6",
+     "interval_per_day": "-27",
+     "kind": "time-like",
+     "space_sq_per_day_in_tau_frame": "0",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "0",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "0",
+     "faster_than_light": "False"
+    }
+   ],
+   "counts_by_kind": {
+    "space-like": 210,
+    "stays": 20,
+    "time-like": 10
+   },
+   "interval_formula": "q(D4 a) = (-45/2) f^2/30 + (1/6) 225 sigma^2/2 + (1) 100 |a_3|^2",
+   "roots_faster_than_light_(ticks as time)": 78,
+   "light_bits_first_6": [
+    -1,
+    1,
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "light_path_first_7": [
+    "(0, 0, 0, 0)",
+    "(-1/2, 1/6, -5/6, 1/6)",
+    "(-1/2, 1/6, -5/6, 7/6)",
+    "(-1, -2/3, -2/3, 4/3)",
+    "(-1, -2/3, 1/3, 4/3)",
+    "(-3/2, -1/2, 1/2, 1/2)",
+    "(-3/2, 1/2, 1/2, 1/2)"
+   ],
+   "light_T_first_7": [
+    "0",
+    "-1",
+    "0",
+    "-1",
+    "0",
+    "-1",
+    "0"
+   ],
+   "light_space_first_7": [
+    "(0, 0, 0)",
+    "(1/6, -5/6, 1/6)",
+    "(-1/3, -4/3, 2/3)",
+    "(-7/6, -7/6, 5/6)",
+    "(-5/3, -2/3, 1/3)",
+    "(-3/2, -1/2, -1/2)",
+    "(-1, -1, -1)"
+   ],
+   "light_per_day": "(-15/2, 5/2, 5/2, 5/2)",
+   "light_per_day_space": "(-5, -5, -5)",
+   "light_per_day_T": "0",
+   "light_speed_sq_per_tick_sq_(cube side 1, tau frame)": "1/12",
+   "light_interval_per_day": "75",
+   "single_hop_interval": "g_t^2 x 0",
+   "common_denominator_of_all_positions_(link coords)": 6
+  },
+  "Phi_Z": {
+   "step_vectors_(link coords), ticks 0..5": [
+    "(-4/5, 1/5, 2/3, -1/3)",
+    "(1/5, -4/5, -1/3, 2/3)",
+    "(1/5, 6/5, -1/3, -1/3)",
+    "(1/5, -4/5, 2/3, -1/3)",
+    "(-4/5, 1/5, -1/3, 2/3)",
+    "(6/5, 1/5, -1/3, -1/3)"
+   ],
+   "step_q": [
+    "262/225",
+    "262/225",
+    "262/225",
+    "262/225",
+    "262/225",
+    "262/225"
+   ],
+   "step_T": [
+    "-4/15",
+    "-4/15",
+    "11/15",
+    "-4/15",
+    "-4/15",
+    "11/15"
+   ],
+   "step_space": [
+    "(-7/15, 0, -1)",
+    "(-7/15, 0, 1)",
+    "(31/30, -1/2, -1/2)",
+    "(-7/15, 1, 0)",
+    "(-7/15, -1, 0)",
+    "(31/30, 1/2, 1/2)"
+   ],
+   "steps_are_links": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "steps_null_for_E12s_form": false,
+   "period_of_step_vectors": 6,
+   "classes": [
+    {
+     "|f|": 0,
+     "|sigma|": 2,
+     "|a3|^2": "0",
+     "roots": 2,
+     "T_per_day_(|.|)": "0",
+     "interval_per_day": "450",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "450",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "450",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "1",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 1,
+     "|sigma|": 1,
+     "|a3|^2": "2/3",
+     "roots": 60,
+     "T_per_day_(|.|)": "101/15",
+     "interval_per_day": "40312/225",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "191851/900",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "1075/6",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "43/108",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 5,
+     "|sigma|": 1,
+     "|a3|^2": "2/3",
+     "roots": 12,
+     "T_per_day_(|.|)": "11/3",
+     "interval_per_day": "1612/9",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "6811/36",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "1075/6",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "43/108",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 3,
+     "|sigma|": 1,
+     "|a3|^2": "0",
+     "roots": 40,
+     "T_per_day_(|.|)": "1/5",
+     "interval_per_day": "2812/25",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "11251/100",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "225/2",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "1/4",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 0,
+     "|sigma|": 0,
+     "|a3|^2": "2",
+     "roots": 6,
+     "T_per_day_(|.|)": "10",
+     "interval_per_day": "200",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "275",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "200",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "4/9",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 2,
+     "|sigma|": 0,
+     "|a3|^2": "2/3",
+     "roots": 60,
+     "T_per_day_(|.|)": "52/15",
+     "interval_per_day": "14998/225",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "17026/225",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "200/3",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "4/27",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 4,
+     "|sigma|": 0,
+     "|a3|^2": "2/3",
+     "roots": 30,
+     "T_per_day_(|.|)": "104/15",
+     "interval_per_day": "14992/225",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "23104/225",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "200/3",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "4/27",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 0,
+     "|sigma|": 0,
+     "|a3|^2": "0",
+     "roots": 20,
+     "T_per_day_(|.|)": "0",
+     "interval_per_day": "0",
+     "kind": "stays",
+     "space_sq_per_day_in_tau_frame": "0",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "0",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "0",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 6,
+     "|sigma|": 0,
+     "|a3|^2": "0",
+     "roots": 10,
+     "T_per_day_(|.|)": "2/5",
+     "interval_per_day": "-2/25",
+     "kind": "time-like",
+     "space_sq_per_day_in_tau_frame": "1/25",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "0",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "0",
+     "faster_than_light": "False"
+    }
+   ],
+   "counts_by_kind": {
+    "space-like": 210,
+    "stays": 20,
+    "time-like": 10
+   },
+   "interval_formula": "q(D4 a) = (-1/15) f^2/30 + (1) 225 sigma^2/2 + (1) 100 |a_3|^2",
+   "roots_faster_than_light_(ticks as time)": 0,
+   "light_bits_first_6": [
+    -1,
+    1,
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "light_path_first_7": [
+    "(0, 0, 0, 0)",
+    "(4/5, -1/5, -2/3, 1/3)",
+    "(1, -1, -1, 1)",
+    "(4/5, -11/5, -2/3, 4/3)",
+    "(1, -3, 0, 1)",
+    "(9/5, -16/5, 1/3, 1/3)",
+    "(3, -3, 0, 0)"
+   ],
+   "light_T_first_7": [
+    "0",
+    "4/15",
+    "0",
+    "-11/15",
+    "-1",
+    "-11/15",
+    "0"
+   ],
+   "light_space_first_7": [
+    "(0, 0, 0)",
+    "(7/15, 0, 1)",
+    "(0, 0, 2)",
+    "(-31/30, 1/2, 5/2)",
+    "(-3/2, 3/2, 5/2)",
+    "(-31/30, 5/2, 5/2)",
+    "(0, 3, 3)"
+   ],
+   "light_per_day": "(15, -15, 0, 0)",
+   "light_per_day_space": "(0, 15, 15)",
+   "light_per_day_T": "0",
+   "light_speed_sq_per_tick_sq_(cube side 1, tau frame)": "1/2",
+   "light_interval_per_day": "450",
+   "single_hop_interval": "g_t^2 x 262/225",
+   "common_denominator_of_all_positions_(link coords)": 15
+  },
+  "for_any_q_with_c1<0<c2,c3": {
+   "time-like always": "the 10 roots with sigma = 0 = a_3, f = +-6 (the five places and their opposites)",
+   "stay": "the 20 movers within the five (no V4 part)",
+   "space-like always": "f = 0: light (2), the 6 movers within the three",
+   "the rest": "sign depends on c1 : c2 : c3",
+   "count_f=0_nonzero": 8
+  },
+  "run2139_per_60_ticks": "interval 225 sigma^2 - 3 f^2 ; here (Phi_tau) per 60 ticks: 4 x per day",
+  "Phi_5": {
+   "step_vectors_(link coords), ticks 0..5": [
+    "(-1, 0, 0, 1)",
+    "(1, 1, 0, -1)",
+    "(0, -1, 0, 1)",
+    "(0, 1, 1, -1)",
+    "(0, 0, -1, 1)",
+    "(1, 0, 1, -1)"
+   ],
+   "step_q": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "step_T": [
+    "0",
+    "1",
+    "0",
+    "1",
+    "0",
+    "1"
+   ],
+   "step_space": [
+    "(-1, -1, 0)",
+    "(3/2, 1/2, -1/2)",
+    "(-1, 0, 1)",
+    "(1/2, 1/2, -3/2)",
+    "(0, -1, 1)",
+    "(1/2, 3/2, -1/2)"
+   ],
+   "steps_are_links": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "steps_null_for_E12s_form": false,
+   "period_of_step_vectors": 6,
+   "classes": [
+    {
+     "|f|": 0,
+     "|sigma|": 2,
+     "|a3|^2": "0",
+     "roots": 2,
+     "T_per_day_(|.|)": "15",
+     "interval_per_day": "1350",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "6075/4",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "1350",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "1",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 1,
+     "|sigma|": 1,
+     "|a3|^2": "2/3",
+     "roots": 60,
+     "T_per_day_(|.|)": "8",
+     "interval_per_day": "404",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "452",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "2425/6",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "97/324",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 5,
+     "|sigma|": 1,
+     "|a3|^2": "2/3",
+     "roots": 12,
+     "T_per_day_(|.|)": "10",
+     "interval_per_day": "400",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "475",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "2425/6",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "97/324",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 3,
+     "|sigma|": 1,
+     "|a3|^2": "0",
+     "roots": 40,
+     "T_per_day_(|.|)": "9",
+     "interval_per_day": "336",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "1587/4",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "675/2",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "1/4",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 0,
+     "|sigma|": 0,
+     "|a3|^2": "2",
+     "roots": 6,
+     "T_per_day_(|.|)": "0",
+     "interval_per_day": "200",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "200",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "200",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "4/27",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 2,
+     "|sigma|": 0,
+     "|a3|^2": "2/3",
+     "roots": 60,
+     "T_per_day_(|.|)": "1",
+     "interval_per_day": "66",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "267/4",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "200/3",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "4/81",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 4,
+     "|sigma|": 0,
+     "|a3|^2": "2/3",
+     "roots": 30,
+     "T_per_day_(|.|)": "2",
+     "interval_per_day": "64",
+     "kind": "space-like",
+     "space_sq_per_day_in_tau_frame": "67",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "200/3",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "4/81",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 0,
+     "|sigma|": 0,
+     "|a3|^2": "0",
+     "roots": 20,
+     "T_per_day_(|.|)": "0",
+     "interval_per_day": "0",
+     "kind": "stays",
+     "space_sq_per_day_in_tau_frame": "0",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "0",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "0",
+     "faster_than_light": "False"
+    },
+    {
+     "|f|": 6,
+     "|sigma|": 0,
+     "|a3|^2": "0",
+     "roots": 10,
+     "T_per_day_(|.|)": "3",
+     "interval_per_day": "-6",
+     "kind": "time-like",
+     "space_sq_per_day_in_tau_frame": "3/4",
+     "space_sq_in_Phis_own_frame = q + c1 f^2/30 removed": "0",
+     "speed_sq_over_light_sq_(ticks as time, own frame)": "0",
+     "faster_than_light": "False"
+    }
+   ],
+   "counts_by_kind": {
+    "space-like": 210,
+    "stays": 20,
+    "time-like": 10
+   },
+   "interval_formula": "q(D4 a) = (-5) f^2/30 + (3) 225 sigma^2/2 + (1) 100 |a_3|^2",
+   "roots_faster_than_light_(ticks as time)": 0,
+   "light_bits_first_6": [
+    -1,
+    1,
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "light_path_first_7": [
+    "(0, 0, 0, 0)",
+    "(1, 0, 0, -1)",
+    "(2, 1, 0, -2)",
+    "(2, 2, 0, -3)",
+    "(2, 3, 1, -4)",
+    "(2, 3, 2, -5)",
+    "(3, 3, 3, -6)"
+   ],
+   "light_T_first_7": [
+    "0",
+    "0",
+    "1",
+    "1",
+    "2",
+    "2",
+    "3"
+   ],
+   "light_space_first_7": [
+    "(0, 0, 0)",
+    "(1, 1, 0)",
+    "(5/2, 3/2, -1/2)",
+    "(7/2, 3/2, -3/2)",
+    "(4, 2, -3)",
+    "(4, 3, -4)",
+    "(9/2, 9/2, -9/2)"
+   ],
+   "light_per_day": "(15, 15, 15, -30)",
+   "light_per_day_space": "(45/2, 45/2, -45/2)",
+   "light_per_day_T": "15",
+   "light_speed_sq_per_tick_sq_(cube side 1, tau frame)": "27/16",
+   "light_interval_per_day": "1350",
+   "single_hop_interval": "g_t^2 x 2",
+   "common_denominator_of_all_positions_(link coords)": 1
+  }
+ },
+ "X": {
+  "family_b_in_the_96": {
+   "count": 8,
+   "all_reverse_tau": true,
+   "all_are_minus_an_S6": true,
+   "images_of_links_example": [
+    "(1/2, -1/2, -1/2, -1/2)",
+    "(-1/2, -1/2, 1/2, -1/2)",
+    "(-1/2, -1/2, -1/2, 1/2)",
+    "(-1/2, 1/2, -1/2, -1/2)"
+   ],
+   "rule": "n_i -> n_sigma(i) - tau/2 (sigma a 3-cycle): space parts permuted, T reversed"
+  },
+  "g_5": {
+   "g": [
+    [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "-1"
+    ]
+   ],
+   "images_of_links": [
+    "(0, 1, 0, 0)",
+    "(0, 0, 1, 0)",
+    "(1, 0, 0, 0)",
+    "(1, 1, 1, -1)"
+   ],
+   "fixed": "(1, 1, 1, 0)",
+   "reversed": "(-1, -1, -1, 2)",
+   "q": [
+    "-6",
+    "6"
+   ],
+   "plane": [
+    "(-1, 1, 0, 0)",
+    "(-1, 0, 1, 0)"
+   ],
+   "is_(3-cycle of links 1,2,3) x (reflection in n1+n2+n3-2n4)": true,
+   "reflection_integer": true,
+   "in_the_box_search": true,
+   "fixed_T_and_space": [
+    "3",
+    "(1/2, 1/2, -1/2)"
+   ],
+   "reversed_T_and_space": [
+    "-1",
+    "(-3/2, -3/2, 3/2)"
+   ],
+   "speed_of_fixed_frame_over_light": "1/3 (space |s_4|, T = 3)",
+   "tetrahedron_images_space": [
+    "(1/2, -1/2, -1/2)",
+    "(-1/2, 1/2, -1/2)",
+    "(1/2, 1/2, 1/2)",
+    "(1, 1, -1)"
+   ]
+  },
+  "Phi_5": {
+   "Phi_columns_(b,u2,r1,r2)": [
+    "(1/15, 0, -2/3, -1/3)",
+    "(1/15, 0, 1/3, -1/3)",
+    "(1/15, 0, 1/3, 2/3)",
+    "(1/10, -1/2, 0, 0)"
+   ],
+   "intertwines": true,
+   "isometry_for_(c1,c2,c3)": [
+    "-5",
+    "3",
+    "1"
+   ],
+   "b_time_like": "True",
+   "Phi(tau)": "(3/10, -1/2, 0, 0)",
+   "Phi(delta')": "(-1/30, 1/2, -2/3, 2/3)",
+   "agrees_with_2154_on_tau": false,
+   "agrees_with_2154_on_deltaprime": false,
+   "into": {
+    "still A4 = Lambda cap V4": false,
+    "P_V4(Lambda) = dual of the still A4": true,
+    "Zb + A1 + A2": false,
+    "dual of Zb + A1 + A2": true
+   },
+   "index_in_still_A4": "1/5",
+   "links_that_are_V4_parts_of_theta_ring": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "links_that_are_V4_parts_of_added_places": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "links_as_8_vectors": [
+    "(6/5, 7/5, 11/5, 3, 2, 7/5, 6/5, 2/5)",
+    "(-4/5, -3/5, -4/5, -1, -1, -3/5, -4/5, -3/5)",
+    "(1/5, 2/5, 1/5, 1, 1, 2/5, 1/5, 2/5)",
+    "(-1/5, -2/5, -1/5, 0, 0, -2/5, -1/5, -2/5)"
+   ],
+   "E8_norms_of_images": [
+    "4/5",
+    "4/5",
+    "4/5",
+    "4/5"
+   ],
+   "image_is_all_of_P_V4(Lambda)": "1",
+   "5 x image in still A4": true,
+   "links -> c1, c2, c3, -c4 ; g(n4) -> -c5": true,
+   "pulled_back_theta_part": "(1, 0, 1, -1)",
+   "its_q": "2",
+   "theta part = -(c_j + c_5)": [
+    2
+   ],
+   "added places set0 = c_5 - c_k, set1 = c_4 - c_k": [
+    true,
+    true
+   ],
+   "pulled_back_theta_ring": [
+    "(1, 0, 1, -1)",
+    "(0, 0, -1, 1)",
+    "(0, 1, 1, -1)",
+    "(0, -1, 0, 1)",
+    "(1, 1, 0, -1)",
+    "(-1, 0, 0, 1)"
+   ],
+   "pulled_back_b, u2": [
+    "(5, 5, 5, 0)",
+    "(1, 1, 1, -2)"
+   ],
+   "pulled_back_added_places_set0": [
+    "(-2, -1, -1, 1)",
+    "(-1, -1, -2, 1)",
+    "(-1, -2, -1, 1)"
+   ],
+   "pulled_back_added_places_set1": [
+    "(-1, 0, 0, -1)",
+    "(0, 0, -1, -1)",
+    "(0, -1, 0, -1)"
+   ],
+   "q_of_added_places": [
+    "-2",
+    "-2",
+    "-2"
+   ],
+   "pulled_back_five_places_(V4 part = -b/5)": "(-1, -1, -1, 0)",
+   "pulled_back_grade_vectors": [
+    "(3, 3, 3, -1)",
+    "(2, 2, 2, 1)"
+   ]
+  },
+  "Phi_tau(delta_prime)": {
+   "value_(b,u2,r1,r2)": "(0, -2, 4/3, 2/3)",
+   "b_and_u2_parts_equal_run2154s_(0,-2)": true,
+   "plane_part_norm": "8/3"
+  },
+  "Phi_tau(plate hop per 60 ticks) = 2 D4 on the b and u2 parts, all 240": true,
+  "Phi_tau smallest into dual of Zb+A1+A2": "generators of the family: Phi(tau) = 2b/15, u2 part of Phi(n1) = 3u2/2: Phi_tau is the generator (up to signs and sixth turns)",
+  "K": {
+   "E8_parts_(b,u2,r1,r2)": [
+    "(0, 0, -1, -2)",
+    "(0, 0, -2, -1)"
+   ],
+   "E8_parts_are_3_x_weights_(norm 6)": [
+    "6",
+    "6"
+   ],
+   "E8_parts_in_A2_root_lattice": true,
+   "M_parts": [
+    "(0, -1, 1, 0)",
+    "(1, -1, 0, 1)"
+   ],
+   "M_parts_norm": [
+    "2",
+    "2"
+   ],
+   "M_plane_is_orthogonal_to_links": [
+    1,
+    4
+   ],
+   "ratio_of_norms_E8_part_over_M_part": "3",
+   "c3_if_read_as_a_Phi_on_the_plane": "1/3"
+  }
+ }
+}

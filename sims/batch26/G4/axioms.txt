@@ -1,0 +1,9 @@
+'Physics.Attach.Batch26.ThreeRecordsTightened.cry086_tightened' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.ThreeRecordsTightened.cry085_model_index_delay_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.ThreeRecordsTightened.cry083_accel_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,3 @@
+'Physics.Attach.Batch26.SharesAlongTheRings.shares_along_the_rings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

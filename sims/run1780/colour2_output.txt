@@ -1,0 +1,8 @@
+orders in which every member of every join (quark colours and lepton) sees the same multiset of (f, ring) pairs: 0 of 256
+orders where they differ (first five): [(1, 1, 1, 1, 1, 1, 1, 1), (1, 1, 1, 1, 1, 1, 1, -1), (1, 1, 1, 1, 1, 1, -1, 1), (1, 1, 1, 1, 1, 1, -1, -1), (1, 1, 1, 1, 1, -1, 1, 1)]
+  u side (1,2): triplet (2, 2, 3, 4, 3, 2, 1, 0) colour (1, 0) f=2 ring=15 | leptoquark (-1, 0, -1, -1, -1, 0, 0, 0) colour (-1, 0) f=-1 ring=30
+  u side (1,2): triplet (1, 2, 3, 4, 3, 2, 1, 0) colour (-1, 1) f=4 ring=15 | leptoquark (0, 0, -1, -1, -1, 0, 0, 0) colour (1, -1) f=-3 ring=10
+  u side (1,2): triplet (1, 2, 2, 4, 3, 2, 1, 0) colour (0, -1) f=6 ring=5 | leptoquark (0, 0, 0, -1, -1, 0, 0, 0) colour (0, 1) f=-5 ring=6
+  u side (1,2): triplet (1, 1, 2, 2, 2, 2, 1, 0) colour (0, 1) f=-2 ring=15 | leptoquark (0, 1, 0, 1, 0, 0, 0, 0) colour (0, -1) f=3 ring=10
+  u side (1,2): triplet (1, 1, 1, 2, 2, 2, 1, 0) colour (1, -1) f=0 ring=5 | leptoquark (0, 1, 1, 1, 0, 0, 0, 0) colour (-1, 1) f=1 ring=30
+  u side (1,2): triplet (0, 1, 1, 2, 2, 2, 1, 0) colour (-1, 0) f=2 ring=15 | leptoquark (1, 1, 1, 1, 0, 0, 0, 0) colour (1, 0) f=-1 ring=30

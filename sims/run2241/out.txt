@@ -1,0 +1,61 @@
+T1 B: SM-weight-neutral pairs inside M+: {('nu^c', 'nu^c'): 6}
+T2 B: conjugate-weight roots of copy-4 members, by kind:
+    nu^c {'nonmatter:room_carrier': 12, 'matter copy 4': 1, 'opposite of matter copy 3': 1, 'opposite of matter copy 2': 1, 'opposite of matter copy 1': 1, 'matter copy 1': 1, 'matter copy 2': 1, 'matter copy 3': 1, 'opposite of matter copy 4': 1}
+    e^c {'opposite of matter copy 3': 1, 'opposite of matter copy 2': 1, 'opposite of matter copy 1': 1, 'nonmatter:other_triplet_or_10_6': 1, 'opposite of matter copy 4': 1}
+    d {'opposite of matter copy 3': 3, 'opposite of matter copy 2': 3, 'opposite of matter copy 1': 3, 'nonmatter:other_triplet_or_10_6': 3, 'opposite of matter copy 4': 3}
+    u {'opposite of matter copy 3': 3, 'opposite of matter copy 2': 3, 'opposite of matter copy 1': 3, 'nonmatter:other_triplet_or_10_6': 3, 'opposite of matter copy 4': 3}
+    u^c {'opposite of matter copy 3': 3, 'opposite of matter copy 2': 3, 'opposite of matter copy 1': 3, 'nonmatter:other_triplet_or_10_6': 3, 'opposite of matter copy 4': 3}
+    d^c {'nonmatter:other_triplet_or_10_6': 18, 'opposite of matter copy 3': 3, 'opposite of matter copy 2': 3, 'opposite of matter copy 1': 3, 'opposite of matter copy 4': 3}
+    e {'nonmatter:Higgs_10_6': 6, 'opposite of matter copy 3': 1, 'opposite of matter copy 2': 1, 'opposite of matter copy 1': 1, 'opposite of matter copy 4': 1}
+    nu {'nonmatter:Higgs_10_6': 6, 'opposite of matter copy 3': 1, 'opposite of matter copy 2': 1, 'opposite of matter copy 1': 1, 'opposite of matter copy 4': 1}
+T3 B: chi (-1, -2, -2, -3, -2, -2, -2, -1) up [(2, 3)] down [(1, 4)] e [(1, 4)] nu [(2, 3)] copies [1, 2, 3, 4]
+T3 B: chi (-1, -2, -2, -3, -2, -2, -1, -1) up [(1, 3)] down [(2, 4)] e [(2, 4)] nu [(1, 3)] copies [1, 2, 3, 4]
+T3 B: chi (-1, -2, -2, -3, -2, -2, -1, 0) up [(1, 2)] down [(3, 4)] e [(3, 4)] nu [(1, 2)] copies [1, 2, 3, 4]
+T3 B: chi (-1, -1, -2, -3, -3, -2, -2, -1) up [(1, 4)] down [(2, 3)] e [(2, 3)] nu [(1, 4)] copies [1, 2, 3, 4]
+T3 B: chi (-1, -1, -2, -3, -3, -2, -1, -1) up [(2, 4)] down [(1, 3)] e [(1, 3)] nu [(2, 4)] copies [1, 2, 3, 4]
+T3 B: chi (-1, -1, -2, -3, -3, -2, -1, 0) up [(3, 4)] down [(1, 2)] e [(1, 2)] nu [(3, 4)] copies [1, 2, 3, 4]
+T3 B: e1+e2 a root with a copy-4 member: kinds {('other_triplet_or_10_6', '1/3'): 144, ('Higgs_10_6', '-1'): 48, ('Higgs_10_6', '0'): 96, ('Higgs_10_6', '1'): 48, ('other_triplet_or_10_6', '-1/3'): 144}
+T4 B: up table (row: left copy, column: right copy)
+      ['0', 'v12', 'v13', 'v14']
+      ['v12', '0', 'v23', 'v24']
+      ['v13', 'v23', '0', 'v34']
+      ['v14', 'v24', 'v34', '0']
+T4 B: down table (row: left copy, column: right copy)
+      ['0', 'v34', 'v24', 'v23']
+      ['v34', '0', 'v14', 'v13']
+      ['v24', 'v14', '0', 'v12']
+      ['v23', 'v13', 'v12', '0']
+T4 B: lepton table (row: left copy, column: right copy)
+      ['0', 'v34', 'v24', 'v23']
+      ['v34', '0', 'v14', 'v13']
+      ['v24', 'v14', '0', 'v12']
+      ['v23', 'v13', 'v12', '0']
+T4 B: nu table (row: left copy, column: right copy)
+      ['0', 'v12', 'v13', 'v14']
+      ['v12', '0', 'v23', 'v24']
+      ['v13', 'v23', '0', 'v34']
+      ['v14', 'v24', 'v34', '0']
+T4 B: amounts touching copy 4: ['v12', 'v13', 'v14', 'v23', 'v24', 'v34']  all six: True
+T5: C4 keeps labels on 240 ; P fixes copy 4: True
+T5: P-fixed roots: {'matter copy 4': 16, 'nonmatter': 40, 'opposite of matter copy 4': 16}
+T5: tick orbits meeting M+ (length: copies in it): {(15, (1, 3, 4)): 1, (10, (1, 2)): 1, (6, (1, 2)): 1, (30, (1, 2, 3, 4)): 2, (15, (1, 2, 3)): 2, (10, (1, 2, 3, 4)): 2, (15, (2, 3, 4)): 2, (10, (3, 4)): 1, (5, (1,)): 1, (5, (1, 4)): 1, (6, (3, 4)): 1, (5, (4,)): 1, (15, (1, 2, 4)): 1, (5, (1, 2, 3, 4)): 1, (3, (2, 3)): 1}
+T5: tick keeps M+ on 35 of 64; day sums by copy {1: {-1: 2, -2: 1, 4: 2, 2: 2, 1: 2, 5: 1, 0: 2, -3: 1, 3: 2, 6: 1}, 2: {-2: 2, -3: 1, 3: 2, 1: 2, 0: 2, 4: 1, -1: 2, -4: 1, 2: 2, 5: 1}, 3: {-3: 2, -4: 1, 2: 2, 0: 2, -1: 2, 3: 1, -2: 2, -5: 1, 1: 2, 4: 1}, 4: {-4: 2, -5: 1, 1: 2, -1: 2, -2: 2, 2: 1, -3: 2, -6: 1, 0: 2, 3: 1}}
+A: ten at place -> B copy: {'3': {4: 10}, '4': {None: 10}, '0': {1: 10}, '1': {2: 10}, '2': {3: 10}}
+T1 A: SM-weight-neutral pairs inside A's 100 matter roots: {}
+T2 A: conjugate-weight roots of the fourth's members:
+    Q {'opposite of A matter Q': 30}
+    d^c {'opposite of A matter d^c': 30}
+    e^c {'opposite of A matter e^c': 5}
+    L {'opposite of A matter L': 20}
+    u^c {'opposite of A matter u^c': 15}
+T3 A: Higgs-type root on pair (3, 4) down joins tens at [0, 1, 2] up joins tens at [3, 4]
+T3 A: Higgs-type root on pair (0, 3) down joins tens at [1, 2, 4] up joins tens at [0, 3]
+T3 A: Higgs-type root on pair (0, 4) down joins tens at [1, 2, 3] up joins tens at [0, 4]
+T3 A: Higgs-type root on pair (1, 3) down joins tens at [0, 2, 4] up joins tens at [1, 3]
+T3 A: Higgs-type root on pair (1, 4) down joins tens at [0, 2, 3] up joins tens at [1, 4]
+T3 A: Higgs-type root on pair (2, 3) down joins tens at [0, 1, 4] up joins tens at [2, 3]
+T3 A: Higgs-type root on pair (0, 1) down joins tens at [2, 3, 4] up joins tens at [0, 1]
+T3 A: Higgs-type root on pair (2, 4) down joins tens at [0, 1, 3] up joins tens at [2, 4]
+T3 A: Higgs-type root on pair (0, 2) down joins tens at [1, 3, 4] up joins tens at [0, 2]
+T3 A: Higgs-type root on pair (1, 2) down joins tens at [0, 3, 4] up joins tens at [1, 2]
+T6: ways one member of each of 1,2,3 sums to a member of -copy4: [60]

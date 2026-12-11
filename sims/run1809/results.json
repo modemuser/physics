@@ -1,0 +1,667 @@
+{
+ "box_size": 4092,
+ "box_table": {
+  "(1, 2, 3, 4)": {
+   "origin -> heavy label norm 12": 6,
+   "axis m=2 -> heavy label norm 12": 186,
+   "axis m=1 -> step": 6,
+   "axis m=1 -> heavy label norm 48": 6,
+   "axis m=2 -> heavy label norm 108": 6,
+   "axis m=2 -> heavy label norm 4": 18,
+   "axis m=1 -> axis m=1": 230,
+   "axis m=1 -> heavy label norm 34": 18,
+   "axis m=2 -> heavy label norm 68": 18,
+   "origin -> heavy label norm 8": 32,
+   "axis m=2 -> heavy label norm 20": 32,
+   "axis m=1 -> heavy label norm 38": 32,
+   "axis m=2 -> heavy label norm 92": 32,
+   "axis m=2 -> heavy label norm 8": 96,
+   "axis m=1 -> origin": 96,
+   "axis m=1 -> heavy label norm 26": 96,
+   "axis m=2 -> heavy label norm 56": 96,
+   "origin -> heavy label norm 4": 60,
+   "axis m=2 -> heavy label norm 28": 60,
+   "axis m=1 -> heavy label norm 4": 348,
+   "axis m=1 -> heavy label norm 28": 60,
+   "axis m=2 -> heavy label norm 76": 60,
+   "axis m=1 -> heavy label norm 18": 180,
+   "axis m=2 -> heavy label norm 44": 180,
+   "origin -> axis m=1": 96,
+   "axis m=2 -> heavy label norm 38": 96,
+   "axis m=1 -> heavy label norm 8": 336,
+   "axis m=1 -> heavy label norm 20": 96,
+   "axis m=2 -> heavy label norm 62": 96,
+   "axis m=2 -> heavy label norm 18": 288,
+   "axis m=1 -> heavy label norm 12": 300,
+   "axis m=2 -> heavy label norm 34": 288,
+   "origin -> origin": 40,
+   "axis m=2 -> heavy label norm 50": 80,
+   "axis m=1 -> heavy label norm 14": 80,
+   "axis m=2 -> heavy label norm 26": 240,
+   "origin -> step": 6,
+   "axis m=2 -> heavy label norm 48": 12,
+   "axis m=2 -> heavy label norm 24": 36,
+   "axis m=1 -> heavy label norm 6": 36,
+   "step -> axis m=1": 6,
+   "step -> origin": 6
+  },
+  "(1, 2, 4, 5)": {
+   "origin -> heavy label norm 4": 54,
+   "axis m=2 -> heavy label norm 12": 108,
+   "axis m=1 -> axis m=1": 332,
+   "axis m=1 -> heavy label norm 18": 108,
+   "axis m=2 -> heavy label norm 44": 108,
+   "axis m=2 -> heavy label norm 4": 108,
+   "axis m=1 -> origin": 108,
+   "axis m=1 -> heavy label norm 10": 108,
+   "axis m=2 -> heavy label norm 20": 108,
+   "origin -> heavy label norm 6": 4,
+   "axis m=2 -> heavy label norm 6": 224,
+   "axis m=1 -> step": 8,
+   "axis m=1 -> heavy label norm 24": 8,
+   "axis m=2 -> heavy label norm 54": 8,
+   "axis m=2 -> axis m=1": 8,
+   "axis m=1 -> heavy label norm 14": 8,
+   "axis m=2 -> heavy label norm 26": 296,
+   "origin -> axis m=1": 108,
+   "axis m=2 -> heavy label norm 18": 216,
+   "axis m=1 -> heavy label norm 4": 504,
+   "axis m=1 -> heavy label norm 12": 216,
+   "axis m=2 -> heavy label norm 34": 216,
+   "axis m=1 -> heavy label norm 6": 224,
+   "axis m=2 -> heavy label norm 14": 216,
+   "origin -> origin": 72,
+   "axis m=1 -> heavy label norm 8": 288,
+   "axis m=2 -> heavy label norm 10": 288,
+   "origin -> step": 2,
+   "axis m=2 -> heavy label norm 24": 8,
+   "axis m=2 -> heavy label norm 8": 8,
+   "axis m=1 -> axis m=2": 8,
+   "step -> step": 2,
+   "step -> axis m=1": 8,
+   "step -> origin": 2
+  },
+  "(1, 4, 5, 6)": {
+   "origin -> axis m=1": 112,
+   "axis m=2 -> heavy label norm 6": 336,
+   "axis m=1 -> axis m=1": 590,
+   "axis m=1 -> heavy label norm 6": 336,
+   "axis m=2 -> heavy label norm 14": 336,
+   "axis m=2 -> axis m=1": 112,
+   "axis m=1 -> origin": 112,
+   "axis m=1 -> axis m=2": 112,
+   "axis m=2 -> axis m=3": 112,
+   "origin -> axis m=2": 2,
+   "axis m=2 -> axis m=2": 258,
+   "axis m=1 -> step": 6,
+   "axis m=1 -> heavy label norm 8": 6,
+   "axis m=2 -> heavy label norm 18": 6,
+   "axis m=2 -> origin": 2,
+   "axis m=1 -> axis m=3": 2,
+   "axis m=2 -> axis m=4": 2,
+   "origin -> origin": 126,
+   "axis m=2 -> heavy label norm 10": 756,
+   "axis m=1 -> heavy label norm 4": 756,
+   "step -> step": 6,
+   "step -> axis m=1": 6
+  }
+ },
+ "origin240_by_k": {
+  "1": [
+   {
+    "axis m=1": 96,
+    "heavy label norm 12": 6,
+    "heavy label norm 4": 60,
+    "heavy label norm 8": 32,
+    "origin": 40,
+    "step": 6
+   }
+  ],
+  "2": [
+   {
+    "axis m=1": 108,
+    "heavy label norm 4": 54,
+    "heavy label norm 6": 4,
+    "origin": 72,
+    "step": 2
+   }
+  ],
+  "3": [
+   {
+    "axis m=1": 112,
+    "axis m=2": 2,
+    "origin": 126
+   }
+  ],
+  "4": [
+   {
+    "origin": 240
+   }
+  ]
+ },
+ "objects_origin": {
+  "electron e_L of copy 1": {
+   "(1, 2, 3, 4)": "axis m=1 S-name +e4; c=[-1, 0, 0, 0]",
+   "(1, 2, 4, 5)": "axis m=1 S-name +e4; c=[-1, 0, 0, 0]",
+   "(1, 4, 5, 6)": "axis m=1 S-name +e4; c=[-1, 0, 0, 0]"
+  },
+  "electron e_L of copy 2": {
+   "(1, 2, 3, 4)": "axis m=1 S-name +e4; c=[0, -1, 0, 0]",
+   "(1, 2, 4, 5)": "axis m=1 S-name +e4; c=[0, -1, 0, 0]",
+   "(1, 4, 5, 6)": "origin S-name +e1; c=[0, 0, 0, 0]"
+  },
+  "electron e_L of copy 3": {
+   "(1, 2, 3, 4)": "axis m=1 S-name +e4; c=[0, 0, -1, 0]",
+   "(1, 2, 4, 5)": "origin S-name +e1; c=[0, 0, 0, 0]",
+   "(1, 4, 5, 6)": "origin S-name +e2; c=[0, 0, 0, 0]"
+  },
+  "electron e_L of copy 4": {
+   "(1, 2, 3, 4)": "heavy label norm 8; c=[1, 1, 1, 0]",
+   "(1, 2, 4, 5)": "heavy label norm 4; c=[1, 1, 0, 0]",
+   "(1, 4, 5, 6)": "axis m=1 S-name +e3; c=[1, 0, 0, 0]"
+  },
+  "electron positron -e_L (copy 1)": {
+   "(1, 2, 3, 4)": "axis m=1 S-name +matter-; c=[1, 0, 0, 0]",
+   "(1, 2, 4, 5)": "axis m=1 S-name +matter-; c=[1, 0, 0, 0]",
+   "(1, 4, 5, 6)": "axis m=1 S-name +matter-; c=[1, 0, 0, 0]"
+  },
+  "step n_1 - n_2": {
+   "(1, 2, 3, 4)": "axis m=1 S-name +carrier; c=[0, 0, 0, 1]",
+   "(1, 2, 4, 5)": "step; c=[0, 0, 1, -1]",
+   "(1, 4, 5, 6)": "step; c=[0, 1, -1, 0]"
+  },
+  "carrier tau_1 - tau_2 (copies 1,2)": {
+   "(1, 2, 3, 4)": "step; c=[-1, 1, 0, 0]",
+   "(1, 2, 4, 5)": "step; c=[-1, 1, 0, 0]",
+   "(1, 4, 5, 6)": "axis m=1 S-name +carrier; c=[-1, 0, 0, 0]"
+  },
+  "carrier tau_1 - tau_4 (copies 1,4)": {
+   "(1, 2, 3, 4)": "heavy label norm 12; c=[-2, -1, -1, 0]",
+   "(1, 2, 4, 5)": "heavy label norm 6; c=[-2, -1, 0, 0]",
+   "(1, 4, 5, 6)": "axis m=2 S-name +carrier; c=[-2, 0, 0, 0]"
+  },
+  "Higgs-shaped tau_1 + tau_2": {
+   "(1, 2, 3, 4)": "heavy label norm 4; c=[-1, -1, 0, 0]",
+   "(1, 2, 4, 5)": "heavy label norm 4; c=[-1, -1, 0, 0]",
+   "(1, 4, 5, 6)": "axis m=1 S-name +higgs0; c=[-1, 0, 0, 0]"
+  },
+  "Higgs-shaped tau_3 + tau_4": {
+   "(1, 2, 3, 4)": "heavy label norm 4; c=[1, 1, 0, 0]",
+   "(1, 2, 4, 5)": "heavy label norm 4; c=[1, 1, 0, 0]",
+   "(1, 4, 5, 6)": "axis m=1 S-name +higgs0; c=[1, 0, 0, 0]"
+  },
+  "W root (T3=+1)": {
+   "(1, 2, 3, 4)": "origin S-name +W_L; c=[0, 0, 0, 0]",
+   "(1, 2, 4, 5)": "origin S-name +W_L; c=[0, 0, 0, 0]",
+   "(1, 4, 5, 6)": "origin S-name +W_L; c=[0, 0, 0, 0]"
+  },
+  "gluon root": {
+   "(1, 2, 3, 4)": "origin S-name +gluon; c=[0, 0, 0, 0]",
+   "(1, 2, 4, 5)": "origin S-name +gluon; c=[0, 0, 0, 0]",
+   "(1, 4, 5, 6)": "origin S-name +gluon; c=[0, 0, 0, 0]"
+  }
+ },
+ "electron_places": {
+  "copy1,(1, 2, 3, 4)": {
+   "heavy label norm 62": 1,
+   "heavy label norm 20": 1,
+   "heavy label norm 8": 1,
+   "heavy label norm 38": 1,
+   "heavy label norm 34": 3,
+   "heavy label norm 12": 3,
+   "heavy label norm 4": 3,
+   "heavy label norm 18": 3
+  },
+  "copy1,(1, 2, 4, 5)": {
+   "heavy label norm 34": 2,
+   "heavy label norm 12": 2,
+   "heavy label norm 4": 2,
+   "heavy label norm 18": 2,
+   "heavy label norm 14": 2,
+   "heavy label norm 6": 4,
+   "axis m=1": 2
+  },
+  "copy1,(1, 4, 5, 6)": {
+   "heavy label norm 14": 3,
+   "heavy label norm 6": 6,
+   "axis m=1": 4,
+   "axis m=3": 1,
+   "axis m=2": 1,
+   "origin": 1
+  },
+  "copy2,(1, 2, 3, 4)": {
+   "heavy label norm 62": 1,
+   "heavy label norm 20": 1,
+   "heavy label norm 8": 1,
+   "heavy label norm 38": 1,
+   "heavy label norm 34": 3,
+   "heavy label norm 12": 3,
+   "heavy label norm 4": 3,
+   "heavy label norm 18": 3
+  },
+  "copy2,(1, 2, 4, 5)": {
+   "heavy label norm 34": 2,
+   "heavy label norm 12": 2,
+   "heavy label norm 4": 2,
+   "heavy label norm 18": 2,
+   "heavy label norm 14": 2,
+   "heavy label norm 6": 4,
+   "axis m=1": 2
+  },
+  "copy2,(1, 4, 5, 6)": {
+   "heavy label norm 10": 6,
+   "heavy label norm 4": 6,
+   "axis m=2": 2,
+   "axis m=1": 2
+  },
+  "copy3,(1, 2, 3, 4)": {
+   "heavy label norm 62": 1,
+   "heavy label norm 20": 1,
+   "heavy label norm 8": 1,
+   "heavy label norm 38": 1,
+   "heavy label norm 34": 3,
+   "heavy label norm 12": 3,
+   "heavy label norm 4": 3,
+   "heavy label norm 18": 3
+  },
+  "copy3,(1, 2, 4, 5)": {
+   "heavy label norm 26": 4,
+   "heavy label norm 8": 4,
+   "heavy label norm 10": 4,
+   "heavy label norm 4": 4
+  },
+  "copy3,(1, 4, 5, 6)": {
+   "heavy label norm 10": 6,
+   "heavy label norm 4": 6,
+   "axis m=2": 2,
+   "axis m=1": 2
+  },
+  "copy4,(1, 2, 3, 4)": {
+   "heavy label norm 20": 1,
+   "axis m=1": 1,
+   "heavy label norm 38": 1,
+   "heavy label norm 92": 1,
+   "heavy label norm 8": 3,
+   "origin": 3,
+   "heavy label norm 26": 3,
+   "heavy label norm 56": 3
+  },
+  "copy4,(1, 2, 4, 5)": {
+   "heavy label norm 12": 2,
+   "axis m=1": 2,
+   "heavy label norm 18": 2,
+   "heavy label norm 44": 2,
+   "heavy label norm 4": 2,
+   "origin": 2,
+   "heavy label norm 10": 2,
+   "heavy label norm 20": 2
+  },
+  "copy4,(1, 4, 5, 6)": {
+   "heavy label norm 6": 6,
+   "axis m=1": 4,
+   "heavy label norm 14": 3,
+   "origin": 1,
+   "axis m=2": 1,
+   "axis m=3": 1
+  }
+ },
+ "time": {
+  "1": {
+   "pairing": -39,
+   "a": "13/4",
+   "s2": "27/4",
+   "E8_part_norm": 108,
+   "link_c": [
+    "1",
+    "4",
+    "4",
+    "4"
+   ]
+  },
+  "2": {
+   "pairing": -30,
+   "a": "5/2",
+   "s2": "9",
+   "E8_part_norm": 54,
+   "link_c": [
+    "1",
+    "1",
+    "4",
+    "4"
+   ]
+  },
+  "3": {
+   "pairing": -21,
+   "a": "7/4",
+   "s2": "27/4",
+   "E8_part_norm": 18,
+   "link_c": [
+    "1",
+    "1",
+    "1",
+    "4"
+   ]
+  },
+  "4": {
+   "pairing": -12,
+   "a": "1",
+   "s2": "0",
+   "E8_part_norm": 0,
+   "link_c": [
+    "1",
+    "1",
+    "1",
+    "1"
+   ]
+  }
+ },
+ "fixed_plane": {
+  "dim": 6,
+  "gram": [
+   [
+    "-3",
+    "-1.5"
+   ],
+   [
+    "-1.5",
+    "1.0"
+   ]
+  ]
+ },
+ "places": {
+  "(1, 2, 3, 4)": [
+   {
+    "link_c": [
+     "0",
+     "1",
+     "1",
+     "1"
+    ],
+    "link_norm": "-6",
+    "label_norm": 6,
+    "label_in_span_tau": true,
+    "tau_coeffs": [
+     "0",
+     "1",
+     "1",
+     "-2"
+    ]
+   },
+   {
+    "link_c": [
+     "0",
+     "1",
+     "1",
+     "1"
+    ],
+    "link_norm": "-6",
+    "label_norm": 6,
+    "label_in_span_tau": true,
+    "tau_coeffs": [
+     "1",
+     "0",
+     "1",
+     "-2"
+    ]
+   },
+   {
+    "link_c": [
+     "0",
+     "1",
+     "1",
+     "1"
+    ],
+    "link_norm": "-6",
+    "label_norm": 6,
+    "label_in_span_tau": true,
+    "tau_coeffs": [
+     "1",
+     "1",
+     "0",
+     "-2"
+    ]
+   },
+   {
+    "link_c": [
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "link_norm": "-12",
+    "label_norm": 12,
+    "label_in_span_tau": true,
+    "tau_coeffs": [
+     "1",
+     "1",
+     "1",
+     "-3"
+    ]
+   }
+  ],
+  "(1, 2, 4, 5)": [
+   {
+    "link_c": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "link_norm": "-2",
+    "label_norm": 2,
+    "label_in_span_tau": true,
+    "tau_coeffs": [
+     "0",
+     "1",
+     "0",
+     "-1"
+    ]
+   },
+   {
+    "link_c": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "link_norm": "-2",
+    "label_norm": 2,
+    "label_in_span_tau": true,
+    "tau_coeffs": [
+     "1",
+     "0",
+     "0",
+     "-1"
+    ]
+   },
+   {
+    "link_c": [
+     "1",
+     "0",
+     "1",
+     "1"
+    ],
+    "link_norm": "-6",
+    "label_norm": 6,
+    "label_in_span_tau": true,
+    "tau_coeffs": [
+     "1",
+     "1",
+     "0",
+     "-2"
+    ]
+   },
+   {
+    "link_c": [
+     "0",
+     "1",
+     "1",
+     "1"
+    ],
+    "link_norm": "-6",
+    "label_norm": 6,
+    "label_in_span_tau": true,
+    "tau_coeffs": [
+     "1",
+     "1",
+     "0",
+     "-2"
+    ]
+   }
+  ],
+  "(1, 4, 5, 6)": [
+   {
+    "link_c": [
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "link_norm": "0",
+    "label_norm": 0,
+    "label_in_span_tau": true,
+    "tau_coeffs": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   {
+    "link_c": [
+     "1",
+     "0",
+     "0",
+     "1"
+    ],
+    "link_norm": "-2",
+    "label_norm": 2,
+    "label_in_span_tau": true,
+    "tau_coeffs": [
+     "1",
+     "0",
+     "0",
+     "-1"
+    ]
+   },
+   {
+    "link_c": [
+     "0",
+     "1",
+     "0",
+     "1"
+    ],
+    "link_norm": "-2",
+    "label_norm": 2,
+    "label_in_span_tau": true,
+    "tau_coeffs": [
+     "1",
+     "0",
+     "0",
+     "-1"
+    ]
+   },
+   {
+    "link_c": [
+     "0",
+     "0",
+     "1",
+     "1"
+    ],
+    "link_norm": "-2",
+    "label_norm": 2,
+    "label_in_span_tau": true,
+    "tau_coeffs": [
+     "1",
+     "0",
+     "0",
+     "-1"
+    ]
+   }
+  ]
+ },
+ "ours_x_ours": {
+  "no": 43920,
+  "real": 13440,
+  "zero": 240
+ },
+ "meet_(1, 2, 3, 4)": {
+  "shared": 40,
+  "not_ours": 200,
+  "tab": {
+   "heavy label": {
+    "imag": 2286,
+    "real": 5920,
+    "no": 15314
+   },
+   "axis": {
+    "real": 5376,
+    "no": 17568,
+    "imag": 96
+   },
+   "step": {
+    "no": 1440
+   }
+  },
+  "total": {
+   "real": 11296,
+   "no": 34322,
+   "imag": 2382
+  }
+ },
+ "meet_(1, 2, 4, 5)": {
+  "shared": 72,
+  "not_ours": 168,
+  "tab": {
+   "heavy label": {
+    "imag": 872,
+    "real": 3672,
+    "no": 9376
+   },
+   "axis": {
+    "no": 19764,
+    "real": 6048,
+    "imag": 108
+   },
+   "step": {
+    "no": 480
+   }
+  },
+  "total": {
+   "no": 29620,
+   "real": 9720,
+   "imag": 980
+  }
+ },
+ "meet_(1, 4, 5, 6)": {
+  "shared": 126,
+  "not_ours": 114,
+  "tab": {
+   "axis": {
+    "real": 6384,
+    "imag": 114,
+    "no": 20862
+   }
+  },
+  "total": {
+   "real": 6384,
+   "imag": 114,
+   "no": 20862
+  }
+ },
+ "simple_roots_hist": {
+  "7": 12,
+  "6": 18,
+  "5": 4,
+  "8": 1
+ },
+ "Z24": {
+  "other-with-colour(T=0,Q3=2,Y6=4)": 3,
+  "other-with-colour(T=-1,Q3=-2,Y6=-1)": 3,
+  "other-with-colour(T=1,Q3=4,Y6=5)": 3,
+  "colour(gluon-type)": 6,
+  "other-with-colour(T=-1,Q3=-4,Y6=-5)": 3,
+  "other-with-colour(T=1,Q3=2,Y6=1)": 3,
+  "other-with-colour(T=0,Q3=-2,Y6=-4)": 3
+ }
+}

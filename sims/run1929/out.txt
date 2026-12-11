@@ -1,0 +1,361 @@
+run 1929. b = [3, 6, 8, 15, 10, 6, 3, 1] <b,b> = 30
+convention: <n_i,n_j> = -1 (i!=j), <n_i,n_i> = 0; <v,v> = -2 e2 for v = sum f_i n_i; time-like <=> <v,v> < 0 <=> e2 > 0; space-like <=> e2 < 0
+ladder roots: 128 ; equal to the matter set (old labels): True
+reading A: f = <alpha,b> (mine) vs RA f: equal on 28 of 240; Y = f/6 on 240 of 240
+
+== setup checks
+ G is constant on each C4-orbit of matter: True ; G(-alpha) = -G(alpha): True
+ colour (col_w) constant on each C4-orbit: True ; kind constant: True
+ matter orbits: 32 sizes Counter({4: 32})
+ every orbit's spread = eps * R^k p0 with p0 = (-3/2,-1/2,1/2,3/2) (asserted); orbits of opposite roots have eps -> -eps: True ; k same for an orbit and its opposite? Counter({True: 32})
+ quark names (u, d, -u^c, -d^c) have triplet weights {(1,0),(-1,1),(0,-1)}: True ; antiquark names have the negatives: True ; leptons colour 0: True
+
+== A1. the 32 space-like roots and the colour frames
+ space-like matter roots: 32
+ list (kind, copy, colour col_w, T, e2):
+    -d     copy -1 col (1, -1) T  -2 e2 -1
+    -d     copy -2 col (1, -1) T  -2 e2 -1
+    -d     copy -3 col (1, -1) T  -2 e2 -1
+    -d     copy -4 col (1, -1) T  -2 e2 -1
+    -d^c   copy -1 col (-1, 1) T  -2 e2 -1
+    -d^c   copy -2 col (-1, 1) T  -2 e2 -1
+    -d^c   copy -3 col (-1, 1) T  -2 e2 -1
+    -d^c   copy -4 col (-1, 1) T  -2 e2 -1
+    -u     copy -1 col (0, 1) T   2 e2 -1
+    -u     copy -2 col (0, 1) T   2 e2 -1
+    -u     copy -3 col (0, 1) T   2 e2 -1
+    -u     copy -4 col (0, 1) T   2 e2 -1
+    -u^c   copy -1 col (0, -1) T   2 e2 -1
+    -u^c   copy -2 col (0, -1) T   2 e2 -1
+    -u^c   copy -3 col (0, -1) T   2 e2 -1
+    -u^c   copy -4 col (0, -1) T   2 e2 -1
+    d      copy  1 col (-1, 1) T   2 e2 -1
+    d      copy  2 col (-1, 1) T   2 e2 -1
+    d      copy  3 col (-1, 1) T   2 e2 -1
+    d      copy  4 col (-1, 1) T   2 e2 -1
+    d^c    copy  1 col (1, -1) T   2 e2 -1
+    d^c    copy  2 col (1, -1) T   2 e2 -1
+    d^c    copy  3 col (1, -1) T   2 e2 -1
+    d^c    copy  4 col (1, -1) T   2 e2 -1
+    u      copy  1 col (0, -1) T  -2 e2 -1
+    u      copy  2 col (0, -1) T  -2 e2 -1
+    u      copy  3 col (0, -1) T  -2 e2 -1
+    u      copy  4 col (0, -1) T  -2 e2 -1
+    u^c    copy  1 col (0, 1) T  -2 e2 -1
+    u^c    copy  2 col (0, 1) T  -2 e2 -1
+    u^c    copy  3 col (0, 1) T  -2 e2 -1
+    u^c    copy  4 col (0, 1) T  -2 e2 -1
+ for each quark kind (copy-free, G is an orbit function): the three colours (col, T, F, phase k, eps, G in slots 1,4,3,2):
+    -d
+       col (0, 1) T -10 F -4 eps -1 k 1 G [-4, -1, -2, -3] e2 35 time-like
+       col (1, -1) T -2 F -2 eps -1 k 1 G [-2, 1, 0, -1] e2 -1 space-like
+       col (-1, 0) T 6 F 0 eps -1 k 1 G [0, 3, 2, 1] e2 11 time-like
+    -d^c
+       col (1, 0) T -10 F -4 eps -1 k 1 G [-4, -1, -2, -3] e2 35 time-like
+       col (-1, 1) T -2 F -2 eps -1 k 1 G [-2, 1, 0, -1] e2 -1 space-like
+       col (0, -1) T 6 F 0 eps -1 k 1 G [0, 3, 2, 1] e2 11 time-like
+    -u
+       col (0, 1) T 2 F -1 eps -1 k 1 G [-1, 2, 1, 0] e2 -1 space-like
+       col (1, -1) T 10 F 1 eps -1 k 1 G [1, 4, 3, 2] e2 35 time-like
+       col (-1, 0) T 18 F 3 eps -1 k 1 G [3, 6, 5, 4] e2 119 time-like
+    -u^c
+       col (1, 0) T -14 F -5 eps -1 k 1 G [-5, -2, -3, -4] e2 71 time-like
+       col (-1, 1) T -6 F -3 eps -1 k 1 G [-3, 0, -1, -2] e2 11 time-like
+       col (0, -1) T 2 F -1 eps -1 k 1 G [-1, 2, 1, 0] e2 -1 space-like
+    d
+       col (1, 0) T -6 F -3 eps 1 k 1 G [0, -3, -2, -1] e2 11 time-like
+       col (-1, 1) T 2 F -1 eps 1 k 1 G [2, -1, 0, 1] e2 -1 space-like
+       col (0, -1) T 10 F 1 eps 1 k 1 G [4, 1, 2, 3] e2 35 time-like
+    d^c
+       col (0, 1) T -6 F -3 eps 1 k 1 G [0, -3, -2, -1] e2 11 time-like
+       col (1, -1) T 2 F -1 eps 1 k 1 G [2, -1, 0, 1] e2 -1 space-like
+       col (-1, 0) T 10 F 1 eps 1 k 1 G [4, 1, 2, 3] e2 35 time-like
+    u
+       col (1, 0) T -18 F -6 eps 1 k 1 G [-3, -6, -5, -4] e2 119 time-like
+       col (-1, 1) T -10 F -4 eps 1 k 1 G [-1, -4, -3, -2] e2 35 time-like
+       col (0, -1) T -2 F -2 eps 1 k 1 G [1, -2, -1, 0] e2 -1 space-like
+    u^c
+       col (0, 1) T -2 F -2 eps 1 k 1 G [1, -2, -1, 0] e2 -1 space-like
+       col (1, -1) T 6 F 0 eps 1 k 1 G [3, 0, 1, 2] e2 11 time-like
+       col (-1, 0) T 14 F 2 eps 1 k 1 G [5, 2, 3, 4] e2 71 time-like
+ per kind: the three T are T0, T0+8, T0+16: True
+ one space-like orbit per kind: True
+ phases k and eps of the three colours of each kind: {'-d': [((-1, 0), -1, 1), ((0, 1), -1, 1), ((1, -1), -1, 1)], '-d^c': [((-1, 1), -1, 1), ((0, -1), -1, 1), ((1, 0), -1, 1)], '-u': [((-1, 0), -1, 1), ((0, 1), -1, 1), ((1, -1), -1, 1)], '-u^c': [((-1, 1), -1, 1), ((0, -1), -1, 1), ((1, 0), -1, 1)], 'd': [((-1, 1), 1, 1), ((0, -1), 1, 1), ((1, 0), 1, 1)], 'd^c': [((-1, 0), 1, 1), ((0, 1), 1, 1), ((1, -1), 1, 1)], 'u': [((-1, 1), 1, 1), ((0, -1), 1, 1), ((1, 0), 1, 1)], 'u^c': [((-1, 0), 1, 1), ((0, 1), 1, 1), ((1, -1), 1, 1)]}
+ lepton orbits (kind, T, eps, k): [('nu^c', -10, 1, 1), ('e^c', -14, 1, 1), ('e', 18, 1, 1), ('-nu', -6, -1, 1), ('nu', 6, 1, 1), ('-e', -18, -1, 1), ('-e^c', 14, -1, 1), ('-nu^c', 10, -1, 1)]
+
+== A2a. three colours of one kind and copy (slot-aligned = same copy)
+ all 32 kind-copy triples: distinct colours: True ; colour sum zero: True ; pairwise <alpha_i,alpha_j> multiset: Counter({(1, 1, 1): 32}) ; norm of the sum: Counter({12: 32}) ; sum is a root: Counter({False: 32})
+ the sum's frame (start = copy-aligned) equals Phi of the E8 vector sum (linearity): by construction; class of the combined frame per kind:
+   -d colour singlet                  colour sum (0, 0) T   -6 e2    -9 <v,v>    18 space-like equal-four:False avg<v,v>     -12 (T-only part -27) alignments time/null/space: 15/0/1 of 16
+   -d^c colour singlet                colour sum (0, 0) T   -6 e2    -9 <v,v>    18 space-like equal-four:False avg<v,v>     -12 (T-only part -27) alignments time/null/space: 15/0/1 of 16
+   -u colour singlet                  colour sum (0, 0) T   30 e2   315 <v,v>  -630 time-like  equal-four:False avg<v,v>    -660 (T-only part -675) alignments time/null/space: 16/0/0 of 16
+   -u^c colour singlet                colour sum (0, 0) T  -18 e2    99 <v,v>  -198 time-like  equal-four:False avg<v,v>    -228 (T-only part -243) alignments time/null/space: 16/0/0 of 16
+   d colour singlet                   colour sum (0, 0) T    6 e2    -9 <v,v>    18 space-like equal-four:False avg<v,v>     -12 (T-only part -27) alignments time/null/space: 15/0/1 of 16
+   d^c colour singlet                 colour sum (0, 0) T    6 e2    -9 <v,v>    18 space-like equal-four:False avg<v,v>     -12 (T-only part -27) alignments time/null/space: 15/0/1 of 16
+   u colour singlet                   colour sum (0, 0) T  -30 e2   315 <v,v>  -630 time-like  equal-four:False avg<v,v>    -660 (T-only part -675) alignments time/null/space: 16/0/0 of 16
+   u^c colour singlet                 colour sum (0, 0) T   18 e2    99 <v,v>  -198 time-like  equal-four:False avg<v,v>    -228 (T-only part -243) alignments time/null/space: 16/0/0 of 16
+ (slot alignment is the 'same copy'; 'avg<v,v>' the average over the 16 relative cyclic shifts of the three frames; last column counts of the 16 shifts)
+ all 8 singlets aligned: time-like 4 space-like 4 null 0 ; shift-averaged: all time-like? True
+
+== A2b. proton-like and neutron-like: three quarks of three different colours, one copy
+ distinct three-quark sets (flavour content, handedness, colour assignment): 48
+ by (baryon, handedness multiset): T, <v,v> aligned (all colour assignments), at-rest flag, avg over alignments
+    ('neutron udd', 'LLL') n = 3 T values [(-6, 3)] <v,v> [(18, 3)] equal-four: Counter({False: 3}) avg<v,v> [('-12', 3)]
+    ('neutron udd', 'LLR') n = 9 T values [(-10, 6), (-2, 3)] <v,v> [(-70, 6), (2, 3)] equal-four: Counter({False: 9}) avg<v,v> [('-60', 6), ('12', 3)]
+    ('neutron udd', 'LRR') n = 9 T values [(-14, 3), (-6, 6)] <v,v> [(-142, 3), (-22, 6)] equal-four: Counter({False: 9}) avg<v,v> [('-12', 6), ('-132', 3)]
+    ('neutron udd', 'RRR') n = 3 T values [(-10, 3)] <v,v> [(-30, 3)] equal-four: Counter({False: 3}) avg<v,v> [('-60', 3)]
+    ('proton uud', 'LLL') n = 3 T values [(-18, 3)] <v,v> [(-198, 3)] equal-four: Counter({False: 3}) avg<v,v> [('-228', 3)]
+    ('proton uud', 'LLR') n = 9 T values [(-22, 3), (-14, 6)] <v,v> [(-358, 3), (-142, 6)] equal-four: Counter({False: 9}) avg<v,v> [('-132', 6), ('-348', 3)]
+    ('proton uud', 'LRR') n = 9 T values [(-18, 6), (-10, 3)] <v,v> [(-238, 6), (-70, 3)] equal-four: Counter({False: 9}) avg<v,v> [('-228', 6), ('-60', 3)]
+    ('proton uud', 'RRR') n = 3 T values [(-14, 3)] <v,v> [(-102, 3)] equal-four: Counter({False: 3}) avg<v,v> [('-132', 3)]
+ all 48 baryon-like sets: time-like aligned: 42 ; null: 0 ; space-like: 6 ; shift-averaged time-like: 45
+ left-handed members only (u, d): by which colour the odd quark takes:
+   proton uud LLL cols ((-1, 1), (0, -1), (1, 0)) colour sum (0, 0) T  -18 e2    99 <v,v>  -198 time-like  equal-four:False avg<v,v>    -228 (T-only part -243) alignments time/null/space: 16/0/0 of 16
+   proton uud LLL cols ((-1, 1), (1, 0), (0, -1)) colour sum (0, 0) T  -18 e2    99 <v,v>  -198 time-like  equal-four:False avg<v,v>    -228 (T-only part -243) alignments time/null/space: 16/0/0 of 16
+   proton uud LLL cols ((0, -1), (1, 0), (-1, 1)) colour sum (0, 0) T  -18 e2    99 <v,v>  -198 time-like  equal-four:False avg<v,v>    -228 (T-only part -243) alignments time/null/space: 16/0/0 of 16
+   neutron udd LLL cols ((-1, 1), (0, -1), (1, 0)) colour sum (0, 0) T   -6 e2    -9 <v,v>    18 space-like equal-four:False avg<v,v>     -12 (T-only part -27) alignments time/null/space: 15/0/1 of 16
+   neutron udd LLL cols ((0, -1), (-1, 1), (1, 0)) colour sum (0, 0) T   -6 e2    -9 <v,v>    18 space-like equal-four:False avg<v,v>     -12 (T-only part -27) alignments time/null/space: 15/0/1 of 16
+   neutron udd LLL cols ((1, 0), (-1, 1), (0, -1)) colour sum (0, 0) T   -6 e2    -9 <v,v>    18 space-like equal-four:False avg<v,v>     -12 (T-only part -27) alignments time/null/space: 15/0/1 of 16
+ function of the kinds only? (T of each baryon set vs colour assignment: T values of LLL sets above differ by colour assignment) -> {'uud': [-18], 'udd': [-6]}
+
+== A2c. quark with the opposite of a quark of the same colour (meson-like), slot-aligned
+ count: 48 ; same orbit (zero vector): 12
+ non-zero: 36 aligned classes: Counter({'time-like': 24, 'space-like': 12}) ; T values: [(-12, 3), (-8, 6), (-4, 9), (4, 9), (8, 6), (12, 3)] ; equal-four: Counter({False: 24, True: 12}) ; shift-averaged: <0: 36  =0: 0  >0: 0
+ by kinds (a, anti-b) for each colour: T, <v,v>, class:
+    u     + anti-d     col (-1, 1): G [-3, -3, -3, -3] T -12 <v,v> -108 time-like; avg -98
+    u     + anti--u^c  col (-1, 1): G [2, -4, -2, 0] T -4 <v,v> 8 space-like; avg -2
+    u     + anti--d^c  col (-1, 1): G [1, -5, -3, -1] T -8 <v,v> -28 time-like; avg -38
+    d     + anti-u     col (-1, 1): G [3, 3, 3, 3] T 12 <v,v> -108 time-like; avg -98
+    d     + anti--u^c  col (-1, 1): G [5, -1, 1, 3] T 8 <v,v> -28 time-like; avg -38
+    d     + anti--d^c  col (-1, 1): G [4, -2, 0, 2] T 4 <v,v> 8 space-like; avg -2
+    -u^c  + anti-u     col (-1, 1): G [-2, 4, 2, 0] T 4 <v,v> 8 space-like; avg -2
+    -u^c  + anti-d     col (-1, 1): G [-5, 1, -1, -3] T -8 <v,v> -28 time-like; avg -38
+    -u^c  + anti--d^c  col (-1, 1): G [-1, -1, -1, -1] T -4 <v,v> -12 time-like; avg -2
+    -d^c  + anti-u     col (-1, 1): G [-1, 5, 3, 1] T 8 <v,v> -28 time-like; avg -38
+    -d^c  + anti-d     col (-1, 1): G [-4, 2, 0, -2] T -4 <v,v> 8 space-like; avg -2
+    -d^c  + anti--u^c  col (-1, 1): G [1, 1, 1, 1] T 4 <v,v> -12 time-like; avg -2
+    u     + anti-d     col (0, -1): G [-3, -3, -3, -3] T -12 <v,v> -108 time-like; avg -98
+    u     + anti--u^c  col (0, -1): G [2, -4, -2, 0] T -4 <v,v> 8 space-like; avg -2
+    u     + anti--d^c  col (0, -1): G [1, -5, -3, -1] T -8 <v,v> -28 time-like; avg -38
+    d     + anti-u     col (0, -1): G [3, 3, 3, 3] T 12 <v,v> -108 time-like; avg -98
+    d     + anti--u^c  col (0, -1): G [5, -1, 1, 3] T 8 <v,v> -28 time-like; avg -38
+    d     + anti--d^c  col (0, -1): G [4, -2, 0, 2] T 4 <v,v> 8 space-like; avg -2
+    -u^c  + anti-u     col (0, -1): G [-2, 4, 2, 0] T 4 <v,v> 8 space-like; avg -2
+    -u^c  + anti-d     col (0, -1): G [-5, 1, -1, -3] T -8 <v,v> -28 time-like; avg -38
+    -u^c  + anti--d^c  col (0, -1): G [-1, -1, -1, -1] T -4 <v,v> -12 time-like; avg -2
+    -d^c  + anti-u     col (0, -1): G [-1, 5, 3, 1] T 8 <v,v> -28 time-like; avg -38
+    -d^c  + anti-d     col (0, -1): G [-4, 2, 0, -2] T -4 <v,v> 8 space-like; avg -2
+    -d^c  + anti--u^c  col (0, -1): G [1, 1, 1, 1] T 4 <v,v> -12 time-like; avg -2
+    u     + anti-d     col (1, 0): G [-3, -3, -3, -3] T -12 <v,v> -108 time-like; avg -98
+    u     + anti--u^c  col (1, 0): G [2, -4, -2, 0] T -4 <v,v> 8 space-like; avg -2
+    u     + anti--d^c  col (1, 0): G [1, -5, -3, -1] T -8 <v,v> -28 time-like; avg -38
+    d     + anti-u     col (1, 0): G [3, 3, 3, 3] T 12 <v,v> -108 time-like; avg -98
+    d     + anti--u^c  col (1, 0): G [5, -1, 1, 3] T 8 <v,v> -28 time-like; avg -38
+    d     + anti--d^c  col (1, 0): G [4, -2, 0, 2] T 4 <v,v> 8 space-like; avg -2
+    -u^c  + anti-u     col (1, 0): G [-2, 4, 2, 0] T 4 <v,v> 8 space-like; avg -2
+    -u^c  + anti-d     col (1, 0): G [-5, 1, -1, -3] T -8 <v,v> -28 time-like; avg -38
+    -u^c  + anti--d^c  col (1, 0): G [-1, -1, -1, -1] T -4 <v,v> -12 time-like; avg -2
+    -d^c  + anti-u     col (1, 0): G [-1, 5, 3, 1] T 8 <v,v> -28 time-like; avg -38
+    -d^c  + anti-d     col (1, 0): G [-4, 2, 0, -2] T -4 <v,v> 8 space-like; avg -2
+    -d^c  + anti--u^c  col (1, 0): G [1, 1, 1, 1] T 4 <v,v> -12 time-like; avg -2
+ same-flavour different-hand (u with anti(-u^c), d with anti(-d^c)) and flavour pairs: classes by (a,b) over colours:
+    u u [(0, 0, 'zero'), (0, 0, 'zero'), (0, 0, 'zero')]
+    u d [(-12, -108, 'time-like'), (-12, -108, 'time-like'), (-12, -108, 'time-like')]
+    u -u^c [(-4, 8, 'space-like'), (-4, 8, 'space-like'), (-4, 8, 'space-like')]
+    u -d^c [(-8, -28, 'time-like'), (-8, -28, 'time-like'), (-8, -28, 'time-like')]
+    d u [(12, -108, 'time-like'), (12, -108, 'time-like'), (12, -108, 'time-like')]
+    d d [(0, 0, 'zero'), (0, 0, 'zero'), (0, 0, 'zero')]
+    d -u^c [(8, -28, 'time-like'), (8, -28, 'time-like'), (8, -28, 'time-like')]
+    d -d^c [(4, 8, 'space-like'), (4, 8, 'space-like'), (4, 8, 'space-like')]
+    -u^c u [(4, 8, 'space-like'), (4, 8, 'space-like'), (4, 8, 'space-like')]
+    -u^c d [(-8, -28, 'time-like'), (-8, -28, 'time-like'), (-8, -28, 'time-like')]
+    -u^c -u^c [(0, 0, 'zero'), (0, 0, 'zero'), (0, 0, 'zero')]
+    -u^c -d^c [(-4, -12, 'time-like'), (-4, -12, 'time-like'), (-4, -12, 'time-like')]
+    -d^c u [(8, -28, 'time-like'), (8, -28, 'time-like'), (8, -28, 'time-like')]
+    -d^c d [(-4, 8, 'space-like'), (-4, 8, 'space-like'), (-4, 8, 'space-like')]
+    -d^c -u^c [(4, -12, 'time-like'), (4, -12, 'time-like'), (4, -12, 'time-like')]
+    -d^c -d^c [(0, 0, 'zero'), (0, 0, 'zero'), (0, 0, 'zero')]
+
+== A2d. leptons
+ lepton kinds: ['-e', '-e^c', '-nu', '-nu^c', 'e', 'e^c', 'nu', 'nu^c']
+   e + -e                             colour sum (0, 0) T    0 e2     0 <v,v>     0 zero       equal-four:True  avg<v,v>      10 (T-only part 0) alignments time/null/space: 0/1/3 of 4
+   nu + -nu                           colour sum (0, 0) T    0 e2     0 <v,v>     0 zero       equal-four:True  avg<v,v>      10 (T-only part 0) alignments time/null/space: 0/1/3 of 4
+   e + nu                             colour sum (0, 0) T   24 e2   206 <v,v>  -412 time-like  equal-four:False avg<v,v>    -422 (T-only part -432) alignments time/null/space: 4/0/0 of 4
+   e + -nu                            colour sum (0, 0) T   12 e2    54 <v,v>  -108 time-like  equal-four:True  avg<v,v>     -98 (T-only part -108) alignments time/null/space: 4/0/0 of 4
+   -e + nu                            colour sum (0, 0) T  -12 e2    54 <v,v>  -108 time-like  equal-four:True  avg<v,v>     -98 (T-only part -108) alignments time/null/space: 4/0/0 of 4
+   e + e                              colour sum (0, 0) T   36 e2   476 <v,v>  -952 time-like  equal-four:False avg<v,v>    -962 (T-only part -972) alignments time/null/space: 4/0/0 of 4
+   nu + nu                            colour sum (0, 0) T   12 e2    44 <v,v>   -88 time-like  equal-four:False avg<v,v>     -98 (T-only part -108) alignments time/null/space: 4/0/0 of 4
+   e^c + -e^c                         colour sum (0, 0) T    0 e2     0 <v,v>     0 zero       equal-four:True  avg<v,v>      10 (T-only part 0) alignments time/null/space: 0/1/3 of 4
+   e + e^c                            colour sum (0, 0) T    4 e2    -4 <v,v>     8 space-like equal-four:False avg<v,v>      -2 (T-only part -12) alignments time/null/space: 3/0/1 of 4
+   e + -e^c                           colour sum (0, 0) T   32 e2   384 <v,v>  -768 time-like  equal-four:True  avg<v,v>    -758 (T-only part -768) alignments time/null/space: 4/0/0 of 4
+   nu + nu^c                          colour sum (0, 0) T   -4 e2    -4 <v,v>     8 space-like equal-four:False avg<v,v>      -2 (T-only part -12) alignments time/null/space: 3/0/1 of 4
+   nu + -nu^c                         colour sum (0, 0) T   16 e2    96 <v,v>  -192 time-like  equal-four:True  avg<v,v>    -182 (T-only part -192) alignments time/null/space: 4/0/0 of 4
+   e + nu^c                           colour sum (0, 0) T    8 e2    14 <v,v>   -28 time-like  equal-four:False avg<v,v>     -38 (T-only part -48) alignments time/null/space: 4/0/0 of 4
+   nu^c + -nu^c                       colour sum (0, 0) T    0 e2     0 <v,v>     0 zero       equal-four:True  avg<v,v>      10 (T-only part 0) alignments time/null/space: 0/1/3 of 4
+ all 36 lepton pairs (incl. same kind twice): classes aligned: Counter({'time-like': 28, 'space-like': 4, 'zero': 4}) ; shift-averaged <0 for 32
+
+== A3. the rule
+ <v,v> = -(3/4)T^2 + sum_jl eps_j eps_l a(k_j - k_l), a = (5,-1,-3,-1), on all multisets of 1..4 orbits: 58904 of 58904
+ average over relative alignments = -(3/4)T^2 + 5 m on all multisets of 2 and 3 orbits: 6512 of 6512
+ aligned same phase and sign: 5 m^2; check: orbits of one (eps,k) class combined: True
+ number of orbits per (eps,k): {(-1, 1): 16, (1, 1): 16}
+ is (eps,k) a function of T? of F mod 4? : (T -> (eps,k) sets) {-18: [(-1, 1), (1, 1)], -14: [(-1, 1), (1, 1)], -10: [(-1, 1), (1, 1)], -6: [(-1, 1), (1, 1)], -2: [(-1, 1), (1, 1)], 2: [(-1, 1), (1, 1)], 6: [(-1, 1), (1, 1)], 10: [(-1, 1), (1, 1)], 14: [(-1, 1), (1, 1)], 18: [(-1, 1), (1, 1)]}
+   (1, 'charged') {'time-like': 16, 'space-like': 8}
+   (1, 'neutral') {'time-like': 8}
+   (2, 'charged') {'space-like': 68, 'time-like': 364, 'zero': 12}
+   (2, 'neutral') {'time-like': 52, 'space-like': 16, 'zero': 16}
+   (3, 'charged') {'time-like': 4172, 'space-like': 1180}
+   (3, 'neutral') {'time-like': 524, 'space-like': 108}
+ colour-neutral non-time-like (nonzero) examples: {2: [(['nu^c', 'nu'], -4, 8), (['e^c', 'e'], 4, 8), (['d', 'd^c'], 4, 8), (['d', 'd^c'], 4, 8), (['u', 'u^c'], -4, 8), (['u', 'u^c'], -4, 8)], 3: [(['nu^c', 'nu^c', 'e'], -2, 42), (['nu^c', 'e^c', 'e'], -6, 18), (['nu^c', 'd', 'u^c'], -2, 42), (['nu^c', 'd', 'd^c'], -6, 18), (['nu^c', 'd', '-u'], 2, 2), (['nu^c', 'd', 'u^c'], -2, 42)]}
+   m,|T| = (1, 2) {(False, 'space-like'): 8}
+   m,|T| = (1, 6) {(False, 'time-like'): 6, (True, 'time-like'): 2}
+   m,|T| = (1, 10) {(True, 'time-like'): 2, (False, 'time-like'): 6}
+   m,|T| = (2, 0) {(False, 'space-like'): 28, (False, 'zero'): 12, (True, 'zero'): 16}
+   m,|T| = (2, 4) {(False, 'space-like'): 40, (True, 'space-like'): 16, (False, 'time-like'): 44, (True, 'time-like'): 8}
+   m,|T| = (2, 8) {(False, 'time-like'): 80, (True, 'time-like'): 16}
+   m,|T| = (3, 2) {(True, 'space-like'): 84, (False, 'space-like'): 940}
+   m,|T| = (3, 6) {(False, 'space-like'): 240, (True, 'time-like'): 78, (True, 'space-like'): 24, (False, 'time-like'): 642}
+   m,|T| = (3, 10) {(False, 'time-like'): 790, (True, 'time-like'): 110}
+ colour-neutral, non-zero, m = 2,3: 700 ; space-like or null: 124 ; those all have |T| = [2, 4, 6] ; smallest |T| among the time-like: 4
+ colour-charged, m = 1,2,3: 5820 ; space-like: 1256 ; of them |T| = [(0, 28), (2, 948), (4, 40), (6, 240)] ; charged with |T| <= 2: 988 , of which space-like 976
+ for each multiset space-like iff (3/4)T^2 < Q, Q = sum eps eps a; the exact criterion, no colour in it: checked above (formula).
+
+== A4. reading A
+ reading A kinds (col) of all 240: {('L', '1'): 20, ('Lbar', '1'): 20, ('Q', '3'): 30, ('Qbar', '3b'): 30, ('W', '1'): 2, ('X', '3'): 6, ('X', '3b'): 6, ('d^c', '3b'): 30, ('dbar', '3'): 30, ('e^c', '1'): 5, ('ebar', '1'): 5, ('gluon', '8'): 6, ('nu^c/singlet', '1'): 20, ('u^c', '3b'): 15, ('ubar(u)', '3'): 15}
+ roots with colour '3' (triplet) in reading A: 81 ; frames: class Counter({'time-like': 60, 'space-like': 21}) ; by kind and class: {('Q', 'space-like'): 13, ('Q', 'time-like'): 17, ('X', 'time-like'): 6, ('dbar', 'space-like'): 8, ('dbar', 'time-like'): 22, ('ubar(u)', 'time-like'): 15}
+ roots with colour '3b': 81 Counter({'time-like': 60, 'space-like': 21})
+ colour singlets (col '1'): 72 Counter({('Lbar', 'time-like'): 19, ('L', 'time-like'): 19, ('nu^c/singlet', 'time-like'): 12, ('nu^c/singlet', 'space-like'): 6, ('e^c', 'time-like'): 5, ('ebar', 'time-like'): 5, ('W', 'time-like'): 2, ('nu^c/singlet', 'zero'): 2, ('Lbar', 'space-like'): 1, ('L', 'space-like'): 1})
+ triplet weights: [(Fraction(-2, 3), Fraction(1, 3), Fraction(1, 3)), (Fraction(1, 3), Fraction(-2, 3), Fraction(1, 3)), (Fraction(1, 3), Fraction(1, 3), Fraction(-2, 3))]
+ colour-singlet triples of one reading-A kind (one root per colour weight, start-aligned frames): by (kind, aligned class, shift-average sign): {('Q', 'space-like', 'avg<0'): 18, ('Q', 'space-like', 'avg>=0'): 189, ('Q', 'time-like', 'avg<0'): 762, ('Q', 'time-like', 'avg>=0'): 31, ('X', 'time-like', 'avg<0'): 8, ('dbar', 'space-like', 'avg<0'): 6, ('dbar', 'space-like', 'avg>=0'): 20, ('dbar', 'time-like', 'avg<0'): 974, ('ubar(u)', 'time-like', 'avg<0'): 125}
+ reading A: the 32 quarks of old labels, by reading-A kind and colour: {('Q', '3'): 8, ('d^c', '3b'): 4, ('Qbar', '3b'): 8, ('gluon', '8'): 4, ('nu^c/singlet', '1'): 4, ('dbar', '3'): 4}
+ T of triplet roots in reading A: (kind -> T sorted): {'Q': [(-10, 4), (-8, 2), (-6, 4), (-4, 6), (-2, 4), (0, 5), (2, 4), (4, 1)], 'X': [(14, 2), (16, 1), (18, 2), (20, 1)], 'dbar': [(0, 4), (2, 4), (4, 1), (6, 4), (8, 10), (10, 4), (14, 2), (16, 1)], 'ubar(u)': [(-18, 2), (-16, 5), (-14, 2), (-10, 4), (-8, 2)]}
+ reading A: f mod 3 = colour triality (CRY-1051): for triplet roots f mod 3 values: Counter({1: 81}) ; for 3b: Counter({2: 81}) ; singlets: Counter({0: 72})
+
+== A2b'. is a baryon set a function of the kinds and hands only (not of the colour assignment)?
+ distinct (kind-name multisets): 12 ; of them with one (T,<v,v>) for all colour assignments: 12 ; those with several: {}
+ same, tests of each kind multiset: colour-neutral baryon-like sets by kind multiset -> (T,<v,v>):
+    ('-d^c', '-d^c', '-u^c') [(-10, -30)]
+    ('-d^c', '-d^c', 'u') [(-14, -142)]
+    ('-d^c', '-u^c', '-u^c') [(-14, -102)]
+    ('-d^c', '-u^c', 'd') [(-6, -22)]
+    ('-d^c', '-u^c', 'u') [(-18, -238)]
+    ('-d^c', 'd', 'u') [(-10, -70)]
+    ('-d^c', 'u', 'u') [(-22, -358)]
+    ('-u^c', '-u^c', 'd') [(-10, -70)]
+    ('-u^c', 'd', 'd') [(-2, 2)]
+    ('-u^c', 'd', 'u') [(-14, -142)]
+    ('d', 'd', 'u') [(-6, 18)]
+    ('d', 'u', 'u') [(-18, -198)]
+ colour-neutral non-zero, shift-averaged class (-(3/4)T^2+5m): {(2, 'avg time-like'): 68, (3, 'avg space-like'): 84, (3, 'avg time-like'): 548}
+ colour-neutral aligned: (m, |T|<=4, class): {(2, False, 'time-like'): 44, (2, True, 'space-like'): 16, (2, True, 'time-like'): 8, (3, False, 'space-like'): 24, (3, False, 'time-like'): 524, (3, True, 'space-like'): 84}
+ aligned null ever (3T^2 = 20 s^2 with s = n+ - n-): solutions with |T|<=400, s<=40: []
+ eps = +1 exactly for names without a minus sign (u, d, u^c, d^c, e, nu, e^c, nu^c): True ; eps = sign(G_slot(copy 1) - T/4): True
+ quark L (u,d) have eps +1, R quark (-u^c,-d^c) eps -1, antiquarks (-u,-d) eps -1, (u^c,d^c) eps +1
+
+
+######## PART B: light on one link
+ bits g_t = <W^t alpha, theta>, t = 1..30: sum over the day = <alpha,b> for all 240: True ; values of g: {-2: 30, -1: 1680, 0: 3780, 1: 1680, 2: 30}
+
+== B5(i). one rendering on one link: f = <alpha,b>, v = f n_i, <v,v> = 0
+ trivial: <f n_i, f n_i> = f^2 <n_i,n_i> = 0 for every f; zero vector iff f = 0.
+ f -> number of roots: {-6: 5, -5: 6, -4: 15, -3: 20, -2: 30, -1: 30, 0: 28, 1: 30, 2: 30, 3: 20, 4: 15, 5: 6, 6: 5}
+ f -> classes (E,Q) with E = ticks without a bit, Q = ticks with a bit: {-6: [((24, 6), 5)], -5: [((15, 15), 6)], -4: [((18, 12), 15)], -3: [((15, 15), 20)], -2: [((16, 14), 30)], -1: [((14, 16), 30)], 0: [((0, 30), 2), ((10, 20), 6), ((18, 12), 20)], 1: [((14, 16), 30)], 2: [((16, 14), 30)], 3: [((15, 15), 20)], 4: [((18, 12), 15)], 5: [((15, 15), 6)], 6: [((24, 6), 5)]}
+ |f| -> (E,Q) classes: {0: [((0, 30), 4), ((10, 20), 12), ((18, 12), 40)], 1: [((14, 16), 60)], 2: [((16, 14), 60)], 3: [((15, 15), 40)], 4: [((18, 12), 30)], 5: [((15, 15), 12)], 6: [((24, 6), 10)]}
+ |f| -> Q (ticks with a bit) and sum|g|: {0: [((12, 12), 40), ((20, 20), 12), ((30, 30), 4)], 1: [((16, 17), 60)], 2: [((14, 14), 60)], 3: [((15, 15), 40)], 4: [((12, 12), 30)], 5: [((15, 15), 12)], 6: [((6, 6), 10)]}
+ the f = 0 roots: 28 ; old-label kinds: {'-d': 2, '-d^c': 2, '-nu': 1, '-u': 1, '-u^c': 2, 'Higgs_10_6': 4, 'd': 2, 'd^c': 2, 'nu': 1, 'other_triplet_or_10_6': 8, 'u': 1, 'u^c': 2} ; reading A kinds: {'W': 2, 'gluon': 6, 'nu^c/singlet': 20}
+   (E,Q) of f = 0 roots by reading A kind: {('W', 0, 30): 2, ('gluon', 10, 20): 6, ('nu^c/singlet', 18, 12): 20}
+   rank of the span of the f = 0 roots, and Cartan type by simple counts: pairs with <,> = 1 / -1 / 0: Counter({0: 232, 1: 66, -1: 66, -2: 14})
+ by old-label class over all 240 (kind -> f values): 
+ old-label classes of the roots at each |f| (name or cls):
+   |f| = 0 {'-d': 4, '-d^c': 4, '-nu': 2, '-u': 2, '-u^c': 4, 'Higgs_10_6': 8, 'd': 4, 'd^c': 4, 'nu': 2, 'other_triplet_or_10_6': 16, 'u': 2, 'u^c': 4}
+   |f| = 1 {'Higgs_10_6': 8, 'leptoquark_3_2': 4, 'matter': 32, 'other_triplet_or_10_6': 10, 'room_carrier': 6}
+   |f| = 2 {'Higgs_10_6': 6, 'gluon': 4, 'leptoquark_3_2': 2, 'matter': 28, 'other_triplet_or_10_6': 16, 'room_carrier': 4}
+   |f| = 3 {'Higgs_10_6': 4, 'W_boson': 2, 'leptoquark_3_2': 2, 'matter': 24, 'other_triplet_or_10_6': 6, 'room_carrier': 2}
+   |f| = 4 {'Higgs_10_6': 2, 'gluon': 2, 'leptoquark_3_2': 2, 'matter': 16, 'other_triplet_or_10_6': 8}
+   |f| = 5 {'matter': 8, 'other_triplet_or_10_6': 4}
+   |f| = 6 {'leptoquark_3_2': 2, 'matter': 4, 'other_triplet_or_10_6': 4}
+ reading A kinds at each |f|:
+   |f| = 0 {'W': 2, 'gluon': 6, 'nu^c/singlet': 20}
+   |f| = 1 {'Q': 30, 'Qbar': 30}
+   |f| = 2 {'d^c': 30, 'dbar': 30}
+   |f| = 3 {'L': 20, 'Lbar': 20}
+   |f| = 4 {'u^c': 15, 'ubar(u)': 15}
+   |f| = 5 {'X': 12}
+   |f| = 6 {'e^c': 5, 'ebar': 5}
+ single-link null frames of the machine: roots with f != 0: 212  -> the 212 roots give a null vector f n_1 (any link); the 28 give 0
+ one rendering per root vs the four: the four renderings of a root lay f_0, f_1, f_2, f_3 on four links; light = only one of the four nonzero; how many roots have exactly one of the four f_i non-zero? 0 ; roots with f_i = 0 for some i: 94 ; with at least two non-zero: 238 ; all four zero: 2
+
+== B5(ii). differences within a frame
+ v(alpha) - v(C4^k alpha) (frames from their own start, f_s - f_{s+k}): T = 0 always: True ; classes by k: {(1, 'space-like'): 200, (1, 'zero'): 40, (2, 'space-like'): 180, (2, 'zero'): 60, (3, 'space-like'): 200, (3, 'zero'): 40}
+ most common multisets of differences: [((-2, -2, 2, 2), 248), ((0, 0, 0, 0), 140), ((-1, -1, -1, 3), 128), ((-3, 1, 1, 1), 128), ((-4, 0, 0, 4), 72), ((-4, -4, 4, 4), 4)]
+ for T = 0: e2 = -(1/2) sum f^2 <= 0 exactly: so null only for the zero vector.
+ pairs (alpha,beta) with equal T (T of the difference 0):  1633 ; null among them: 0
+
+== B5(iii). carriers under C4
+ 12 carriers: roots? True ; <c12,c23>, <c12,c34>, <c23,c34> = -1 0 -1
+   carrier (0, 0, 0, 0, 0, 0, 1, 0) old room_carrier | A Q | f_i = [-1, 3, -1, -1] T 0 e2 -6 space-like
+   carrier (0, 0, 0, 0, 0, 0, -1, 0) old room_carrier | A Qbar | f_i = [1, -3, 1, 1] T 0 e2 -6 space-like
+   carrier (0, 0, 0, 0, 0, 0, 1, 1) old room_carrier | A d^c | f_i = [-2, 2, 2, -2] T 0 e2 -8 space-like
+   carrier (0, 0, 0, 0, 0, 0, -1, -1) old room_carrier | A dbar | f_i = [2, -2, -2, 2] T 0 e2 -8 space-like
+   carrier (-2, -3, -4, -6, -5, -4, -2, -1) old room_carrier | A Lbar | f_i = [-3, 1, 1, 1] T 0 e2 -6 space-like
+   carrier (2, 3, 4, 6, 5, 4, 2, 1) old room_carrier | A L | f_i = [3, -1, -1, -1] T 0 e2 -6 space-like
+   carrier (0, 0, 0, 0, 0, 0, 0, 1) old room_carrier | A Q | f_i = [-1, -1, 3, -1] T 0 e2 -6 space-like
+   carrier (0, 0, 0, 0, 0, 0, 0, -1) old room_carrier | A Qbar | f_i = [1, 1, -3, 1] T 0 e2 -6 space-like
+   carrier (-2, -3, -4, -6, -5, -4, -3, -1) old room_carrier | A d^c | f_i = [-2, -2, 2, 2] T 0 e2 -8 space-like
+   carrier (2, 3, 4, 6, 5, 4, 3, 1) old room_carrier | A dbar | f_i = [2, 2, -2, -2] T 0 e2 -8 space-like
+   carrier (-2, -3, -4, -6, -5, -4, -3, -2) old room_carrier | A Q | f_i = [-1, -1, -1, 3] T 0 e2 -6 space-like
+   carrier (2, 3, 4, 6, 5, 4, 3, 2) old room_carrier | A Qbar | f_i = [1, 1, 1, -3] T 0 e2 -6 space-like
+ carriers by class: {'space-like': 12} ; one-link frames among them: 0
+
+== B5(iv). the 608 null pairs and the single-link ones
+ null pairs: 608 ; single-link (one non-zero entry): 304 ; (a,a,a,-a) type: 304 ; patterns of single-link: {(np.int64(0), np.int64(0), np.int64(0), np.int64(4)): 38, (np.int64(-4), np.int64(0), np.int64(0), np.int64(0)): 38, (np.int64(0), np.int64(-4), np.int64(0), np.int64(0)): 38, (np.int64(0), np.int64(4), np.int64(0), np.int64(0)): 38, (np.int64(0), np.int64(0), np.int64(-4), np.int64(0)): 38, (np.int64(0), np.int64(0), np.int64(4), np.int64(0)): 38, (np.int64(4), np.int64(0), np.int64(0), np.int64(0)): 38, (np.int64(0), np.int64(0), np.int64(0), np.int64(-4)): 38}
+ <alpha,beta> over single-link pairs: {0: 224, 1: 80} ; over (a,a,a,-a) pairs: {0: 224, 1: 80}
+ single-link: both matter / one matter / none: {0: 96, 2: 208}
+ single-link: old-label kinds (unordered): {('Higgs_10_6', 'other_triplet_or_10_6'): 48, ('-u^c', 'd'): 20, ('-d^c', 'u^c'): 20, ('-d', 'u^c'): 20, ('-u^c', 'd^c'): 20, ('leptoquark_3_2', 'room_carrier'): 16, ('other_triplet_or_10_6', 'room_carrier'): 16, ('Higgs_10_6', 'Higgs_10_6'): 16, ('-u', 'd'): 12, ('-d^c', 'u'): 12, ('-d', 'u'): 12, ('-u', 'd^c'): 12, ('-u', 'e^c'): 8, ('-nu', 'd'): 8, ('-e^c', 'u'): 8, ('-nu', 'd^c'): 8, ('-d^c', 'nu'): 8, ('-d', 'nu'): 8, ('-d^c', 'nu^c'): 4, ('-d', 'nu^c'): 4, ('-e^c', 'nu^c'): 4, ('-nu^c', 'e^c'): 4, ('-e', 'u^c'): 4, ('-nu^c', 'd'): 4, ('-nu^c', 'd^c'): 4, ('-u^c', 'e'): 4}
+ single-link: reading A kinds (unordered): {('Q', 'Qbar'): 92, ('d^c', 'dbar'): 52, ('L', 'Lbar'): 32, ('Lbar', 'Q'): 16, ('L', 'Qbar'): 16, ('u^c', 'ubar(u)'): 12, ('gluon', 'nu^c/singlet'): 12, ('nu^c/singlet', 'nu^c/singlet'): 10, ('nu^c/singlet', 'ubar(u)'): 8, ('W', 'nu^c/singlet'): 8, ('nu^c/singlet', 'u^c'): 8, ('d^c', 'd^c'): 6, ('dbar', 'dbar'): 6, ('X', 'X'): 4, ('Qbar', 'X'): 4, ('W', 'gluon'): 4, ('Q', 'X'): 4, ('dbar', 'e^c'): 2, ('W', 'ubar(u)'): 2, ('gluon', 'gluon'): 2, ('d^c', 'ebar'): 2, ('W', 'u^c'): 2}
+ single-link, ip = 1: the root alpha - beta (old label | reading A): {'root: old other_triplet_or_10_6, A ubar(u)': 12, 'root: old other_triplet_or_10_6, A dbar': 12, 'root: old other_triplet_or_10_6, A d^c': 12, 'root: old other_triplet_or_10_6, A e^c': 8, 'root: old other_triplet_or_10_6, A u^c': 8, 'root: old other_triplet_or_10_6, A nu^c/singlet': 8, 'root: old Higgs_10_6, A dbar': 4, 'root: old Higgs_10_6, A ubar(u)': 4, 'root: old other_triplet_or_10_6, A gluon': 4, 'root: old Higgs_10_6, A nu^c/singlet': 4, 'root: old Higgs_10_6, A d^c': 4}
+ single-link, ip = 0: alpha + beta and alpha - beta norms: Counter({(4, 4): 224})
+ single-link: the E8 vector alpha + beta: frame (read as start-aligned linear) = pair sum; is alpha+beta a lattice vector in the span of carriers (A3)?
+    pairs with alpha - beta a carrier: 0  alpha+beta a carrier: 0
+ single-link: orbit relation of beta to alpha: {'other orbits': 304}
+ single-link: the other pairs ((a,a,a,-a)): orbit relation: {'other orbits': 304}
+ single-link: orbit structure: both in matter, same copy: Counter({False: 208})
+ single-link: how many distinct roots, partners per root: 192 {1: 32, 2: 16, 3: 48, 4: 92, 8: 4}
+ single-link: sum frame sign and link: {(3, 4): 38, (0, -4): 38, (1, -4): 38, (1, 4): 38, (2, -4): 38, (2, 4): 38, (0, 4): 38, (3, -4): 38}
+ single-link pairs where alpha or beta alone has a one-link frame: 0
+ single-link pair frame summands (sorted pairs of f-multisets) top: [(((-4, -3, -2, -1), (0, 1, 2, 3)), 16), (((1, 2, 3, 4), (-3, -2, -1, 0)), 16), (((-1, 0, 1, 2), (-3, -2, -1, 0)), 16), (((-1, 0, 1, 2), (-1, 0, 1, 2)), 16), (((-2, -1, 0, 1), (0, 1, 2, 3)), 16), (((-2, -1, 0, 1), (-2, -1, 0, 1)), 16), (((-3, -2, -1, 0), (-1, 0, 1, 2)), 16), (((-3, -2, -1, 0), (1, 2, 3, 4)), 16), (((0, 1, 2, 3), (-2, -1, 0, 1)), 16), (((0, 1, 2, 3), (-4, -3, -2, -1)), 16), (((-1, -1, -1, 3), (1, 1, 1, 1)), 8), (((-3, 1, 1, 1), (-1, -1, -1, -1)), 8)]
+ single-link pairs containing a gluon / W / other non-matter (old labels): [(('matter', 'matter'), 208), (('other_triplet_or_10_6', 'Higgs_10_6'), 24), (('Higgs_10_6', 'other_triplet_or_10_6'), 24), (('Higgs_10_6', 'Higgs_10_6'), 16), (('room_carrier', 'leptoquark_3_2'), 8), (('room_carrier', 'other_triplet_or_10_6'), 8), (('leptoquark_3_2', 'room_carrier'), 8), (('other_triplet_or_10_6', 'room_carrier'), 8)]
+
+== B6. what moves along delta
+ the level moves by -g_t at tick t (g_t = <W^t alpha, theta>): net per day -f, unsigned sum |g|, ticks with a bit Q.
+ class (E,Q,|f|): roots, signed per day (-f), unsigned sum|g|, Q, share omega = Q/30, net slope f/30, max |g|, level range over the day (max - min of partial sums):
+   (E,Q)=(0,30) |f|=0: roots   2; signed -f in [0]; sum|g| in [30]; Q 30; omega 1; net 0; g values [-1, 1]; level range of one 1; kinds A: {'W': 2}
+   (E,Q)=(10,20) |f|=0: roots   6; signed -f in [0]; sum|g| in [20]; Q 20; omega 2/3; net 0; g values [-1, 0, 1]; level range of one 1; kinds A: {'gluon': 6}
+   (E,Q)=(14,16) |f|=1: roots  60; signed -f in [-1, 1]; sum|g| in [17]; Q 16; omega 8/15; net 1/30; g values [-2, -1, 0, 1, 2]; level range of one 2; kinds A: {'Q': 30, 'Qbar': 30}
+   (E,Q)=(15,15) |f|=3: roots  40; signed -f in [-3, 3]; sum|g| in [15]; Q 15; omega 1/2; net 1/10; g values [-1, 0, 1]; level range of one 4; kinds A: {'Lbar': 20, 'L': 20}
+   (E,Q)=(15,15) |f|=5: roots  12; signed -f in [-5, 5]; sum|g| in [15]; Q 15; omega 1/2; net 1/6; g values [-1, 0, 1]; level range of one 6; kinds A: {'X': 12}
+   (E,Q)=(16,14) |f|=2: roots  60; signed -f in [-2, 2]; sum|g| in [14]; Q 14; omega 7/15; net 1/15; g values [-1, 0, 1]; level range of one 3; kinds A: {'d^c': 30, 'dbar': 30}
+   (E,Q)=(18,12) |f|=0: roots  20; signed -f in [0]; sum|g| in [12]; Q 12; omega 2/5; net 0; g values [-1, 0, 1]; level range of one 1; kinds A: {'nu^c/singlet': 20}
+   (E,Q)=(18,12) |f|=4: roots  30; signed -f in [-4, 4]; sum|g| in [12]; Q 12; omega 2/5; net 2/15; g values [-1, 0, 1]; level range of one 5; kinds A: {'ubar(u)': 15, 'u^c': 15}
+   (E,Q)=(24,6) |f|=6: roots  10; signed -f in [-6, 6]; sum|g| in [6]; Q 6; omega 1/5; net 1/5; g values [-1, 0, 1]; level range of one 6; kinds A: {'e^c': 5, 'ebar': 5}
+ per rendering (C4^k alpha), k = 0..3: (f_k, Q_k, sum|g|_k) for the W-like roots and a sample of the others:
+   W-like (-1, -2, -2, -3, -2, -2, -1, -1) old Higgs_10_6 A W [(0, 30, 30), (2, 14, 14), (0, 30, 30), (2, 14, 14)]
+   W-like (1, 2, 2, 3, 2, 2, 1, 1) old Higgs_10_6 A W [(0, 30, 30), (-2, 14, 14), (0, 30, 30), (-2, 14, 14)]
+ four renderings with equal Q: 52 of 240; equal sum|g|: 52 ; for matter: Q_k tuples (sorted multiset) count: {(12, 14, 15, 16): 64, (12, 14, 15, 15): 16, (12, 14, 16, 16): 16, (6, 12, 15, 15): 16, (14, 16, 16, 20): 16}
+ matter: sum over the four renderings of Q and of f (T) by kind (old label): {'-d': [(57, -10), (57, 6), (58, -2)], '-d^c': [(57, -10), (57, 6), (66, -2)], '-e': [(48, -18)], '-e^c': [(56, 14)], '-nu': [(57, -6)], '-nu^c': [(57, 10)], '-u': [(48, 18), (57, 10), (58, 2)], '-u^c': [(56, -14), (57, -6), (66, 2)], 'd': [(57, -6), (57, 10), (58, 2)], 'd^c': [(57, -6), (57, 10), (66, 2)], 'e': [(48, 18)], 'e^c': [(56, -14)], 'nu': [(57, 6)], 'nu^c': [(57, -10)], 'u': [(48, -18), (57, -10), (58, -2)], 'u^c': [(56, 14), (57, 6), (66, -2)]}
+ matter: total Q over four renderings vs T:  [((48, -18), 8), ((48, 18), 8), ((56, -14), 8), ((56, 14), 8), ((57, -10), 16), ((57, -6), 16), ((57, 6), 16), ((57, 10), 16), ((58, -2), 8), ((58, 2), 8), ((66, -2), 8), ((66, 2), 8)]
+ Q over a root's four renderings, matter: Q/30 per rendering (omega_i) multiset sample: [('nu^c', [12, 15, 14, 16], [-4, -3, -2, -1]), ('e^c', [15, 12, 15, 14], [-5, -4, -3, -2]), ('d', [16, 14, 15, 12], [1, 2, 3, 4]), ('d', [16, 12, 16, 14], [-1, 0, 1, 2]), ('u', [14, 16, 12, 16], [-2, -1, 0, 1]), ('u', [12, 15, 14, 16], [-4, -3, -2, -1])]
+ signed vs unsigned: roots where g_t has one sign only (monotone level): 10 ; with f = Q (all bits +1): 5
+
+== B5(iv'). the null pairs are misaligned in copies
+ matter-matter null pairs: 416 ; by (relative copy shift delta, eps_i eps_j, T of the pair sum slot-aligned-free): {(1, -1, 4): 208, (3, -1, 4): 208}
+ single-link matter pairs by (delta, eps_i eps_j, |T|): {(1, -1, 4): 104, (3, -1, 4): 104}
+ (a,a,a,-a) matter pairs by (delta, eps_i eps_j, |T|): {(1, -1, 4): 104, (3, -1, 4): 104}
+ expected: spread^2 of the pair = 10 + 2 eta a(delta), a = (5,-1,-3,-1); null iff 3T^2/4 = that: only eta = -1, delta = +-1 (12, T = +-4): [(1, 0, 20, Fraction(80, 3)), (1, 1, 8, Fraction(32, 3)), (1, 2, 4, Fraction(16, 3)), (1, 3, 8, Fraction(32, 3)), (-1, 0, 0, Fraction(0, 1)), (-1, 1, 12, Fraction(16, 1)), (-1, 2, 16, Fraction(64, 3)), (-1, 3, 12, Fraction(16, 1))]
+ null pairs of matter in slot alignment (delta = 0):  0
+ pairs of matter roots in the same copy (beta != -alpha): 1920 ; null: 0
+ single-link, ip = 0, old-label kinds: {('Higgs_10_6', 'other_triplet_or_10_6'): 48, ('leptoquark_3_2', 'room_carrier'): 16, ('other_triplet_or_10_6', 'room_carrier'): 16, ('-u^c', 'd'): 16, ('-d', 'u^c'): 16, ('Higgs_10_6', 'Higgs_10_6'): 16, ('-d^c', 'u^c'): 12, ('-u^c', 'd^c'): 12, ('-u', 'e^c'): 8, ('-d^c', 'u'): 8, ('-e^c', 'u'): 8, ('-nu', 'd^c'): 8, ('-u', 'd^c'): 8, ('-d^c', 'nu'): 8, ('-d', 'nu^c'): 4, ('-e^c', 'nu^c'): 4, ('-nu^c', 'e^c'): 4, ('-e', 'u^c'): 4, ('-nu^c', 'd'): 4, ('-u^c', 'e'): 4}
+ single-link, ip = 1, old-label kinds: {('-u', 'd'): 12, ('-d', 'u'): 12, ('-nu', 'd'): 8, ('-u^c', 'd^c'): 8, ('-d^c', 'u^c'): 8, ('-d', 'nu'): 8, ('-d^c', 'nu^c'): 4, ('-u^c', 'd'): 4, ('-d^c', 'u'): 4, ('-d', 'u^c'): 4, ('-u', 'd^c'): 4, ('-nu^c', 'd^c'): 4}
+ single-link, ip = 1, reading A kinds: {('Q', 'Qbar'): 24, ('d^c', 'dbar'): 16, ('nu^c/singlet', 'nu^c/singlet'): 10, ('L', 'Lbar'): 8, ('nu^c/singlet', 'ubar(u)'): 4, ('Lbar', 'Q'): 4, ('nu^c/singlet', 'u^c'): 4, ('L', 'Qbar'): 4, ('d^c', 'd^c'): 2, ('gluon', 'gluon'): 2, ('dbar', 'dbar'): 2}
+ single-link, ip = 1: the difference alpha - beta, reading A kind alone: {'ubar(u)': 16, 'dbar': 16, 'd^c': 16, 'gluon': 4, 'e^c': 8, 'u^c': 8, 'nu^c/singlet': 12} ; old-label class: {'other_triplet_or_10_6': 64, 'Higgs_10_6': 16}
+ the difference root's own frame class (start):  {'time-like': 64, 'space-like': 16} ; its f = <.,b>: {-4: 16, 2: 16, -2: 16, 0: 16, -6: 8, 4: 8}

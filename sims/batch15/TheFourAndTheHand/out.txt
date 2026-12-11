@@ -1,0 +1,147 @@
+ord(W7) = 12, ord(H7) = 12
+ord(g8 W7 g8^-1) = 12
+Batch 15 B4 keys: ['part_a', 'part_b', 'part_cd', 'part_e']
+<W7, W5> orbit lengths: [3, 3, 3, 3, 16, 16, 30, 30, 40, 48, 48]
+Loaded set81: count = 81
+
+=== READING A: 81 generation roots under W_7, W_7^3 (order 4), W_7^6 (order 2) ===
+W_7 orbit lengths inside 81: [3, 6, 6, 6, 12, 12, 12, 12, 12]
+
+The 5 W_7 12-rings in set81 (48 roots): showing the 3 W_7^3 4-rings inside each 12-ring:
+  12-ring #0 (root0=1):
+    W7^3 4-ring [0]: ['d^c(Q=1/3,T3=0,c=3b,wk=1)', 'd^c(Q=1/3,T3=0,c=3b,wk=1)', 'nu^c/singlet(Q=0,T3=0,c=1,wk=1)', 'd^c(Q=1/3,T3=0,c=3b,wk=1)']
+    W7^3 4-ring [1]: ['d^c(Q=1/3,T3=0,c=3b,wk=1)', 'd^c(Q=1/3,T3=0,c=3b,wk=1)', 'd^c(Q=1/3,T3=0,c=3b,wk=1)', 'nu^c/singlet(Q=0,T3=0,c=1,wk=1)']
+    W7^3 4-ring [2]: ['nu^c/singlet(Q=0,T3=0,c=1,wk=1)', 'd^c(Q=1/3,T3=0,c=3b,wk=1)', 'd^c(Q=1/3,T3=0,c=3b,wk=1)', 'd^c(Q=1/3,T3=0,c=3b,wk=1)']
+  12-ring #1 (root0=10):
+    W7^3 4-ring [0]: ['Q(Q=-1/3,T3=-1/2,c=3,wk=2)', 'Q(Q=2/3,T3=1/2,c=3,wk=2)', 'Q(Q=-1/3,T3=-1/2,c=3,wk=2)', 'Lbar(Q=1,T3=1/2,c=1,wk=2)']
+    W7^3 4-ring [1]: ['Lbar(Q=1,T3=1/2,c=1,wk=2)', 'Q(Q=-1/3,T3=-1/2,c=3,wk=2)', 'Q(Q=2/3,T3=1/2,c=3,wk=2)', 'Q(Q=-1/3,T3=-1/2,c=3,wk=2)']
+    W7^3 4-ring [2]: ['Q(Q=-1/3,T3=-1/2,c=3,wk=2)', 'Lbar(Q=1,T3=1/2,c=1,wk=2)', 'Q(Q=-1/3,T3=-1/2,c=3,wk=2)', 'Q(Q=2/3,T3=1/2,c=3,wk=2)']
+  12-ring #2 (root0=128):
+    W7^3 4-ring [0]: ['Lbar(Q=0,T3=-1/2,c=1,wk=2)', 'd^c(Q=1/3,T3=0,c=3b,wk=1)', 'Q(Q=-1/3,T3=-1/2,c=3,wk=2)', 'd^c(Q=1/3,T3=0,c=3b,wk=1)']
+    W7^3 4-ring [1]: ['d^c(Q=1/3,T3=0,c=3b,wk=1)', 'Lbar(Q=0,T3=-1/2,c=1,wk=2)', 'd^c(Q=1/3,T3=0,c=3b,wk=1)', 'Q(Q=-1/3,T3=-1/2,c=3,wk=2)']
+    W7^3 4-ring [2]: ['Q(Q=-1/3,T3=-1/2,c=3,wk=2)', 'd^c(Q=1/3,T3=0,c=3b,wk=1)', 'Lbar(Q=0,T3=-1/2,c=1,wk=2)', 'd^c(Q=1/3,T3=0,c=3b,wk=1)']
+  12-ring #3 (root0=184):
+    W7^3 4-ring [0]: ['d^c(Q=1/3,T3=0,c=3b,wk=1)', 'Q(Q=2/3,T3=1/2,c=3,wk=2)', 'nu^c/singlet(Q=0,T3=0,c=1,wk=1)', 'Q(Q=2/3,T3=1/2,c=3,wk=2)']
+    W7^3 4-ring [1]: ['Q(Q=2/3,T3=1/2,c=3,wk=2)', 'd^c(Q=1/3,T3=0,c=3b,wk=1)', 'Q(Q=2/3,T3=1/2,c=3,wk=2)', 'nu^c/singlet(Q=0,T3=0,c=1,wk=1)']
+    W7^3 4-ring [2]: ['nu^c/singlet(Q=0,T3=0,c=1,wk=1)', 'Q(Q=2/3,T3=1/2,c=3,wk=2)', 'd^c(Q=1/3,T3=0,c=3b,wk=1)', 'Q(Q=2/3,T3=1/2,c=3,wk=2)']
+  12-ring #4 (root0=4):
+    W7^3 4-ring [0]: ['u^c(Q=-2/3,T3=0,c=3b,wk=1)', 'u^c(Q=-2/3,T3=0,c=3b,wk=1)', 'dbar(Q=-1/3,T3=0,c=3,wk=1)', 'dbar(Q=-1/3,T3=0,c=3,wk=1)']
+    W7^3 4-ring [1]: ['dbar(Q=-1/3,T3=0,c=3,wk=1)', 'u^c(Q=-2/3,T3=0,c=3b,wk=1)', 'u^c(Q=-2/3,T3=0,c=3b,wk=1)', 'dbar(Q=-1/3,T3=0,c=3,wk=1)']
+    W7^3 4-ring [2]: ['dbar(Q=-1/3,T3=0,c=3,wk=1)', 'dbar(Q=-1/3,T3=0,c=3,wk=1)', 'u^c(Q=-2/3,T3=0,c=3b,wk=1)', 'u^c(Q=-2/3,T3=0,c=3b,wk=1)']
+
+All W_7^3 orbits inside set81 by length: {4: 15, 2: 9, 1: 3}
+  Summary of all 15 W_7^3 4-rings in set81:
+    mix doublet (wk=2) & singlet (wk=1): 6; pure wk=2: 3; pure wk=1: 6; contains other: 0
+    4-ring  0: [d^c(T3=0,Q=1/3) -> d^c(T3=0,Q=1/3) -> nu^c/singlet(T3=0,Q=0) -> d^c(T3=0,Q=1/3)]
+    4-ring  1: [d^c(T3=0,Q=1/3) -> d^c(T3=0,Q=1/3) -> d^c(T3=0,Q=1/3) -> nu^c/singlet(T3=0,Q=0)]
+    4-ring  2: [Q(T3=-1/2,Q=-1/3) -> Q(T3=1/2,Q=2/3) -> Q(T3=-1/2,Q=-1/3) -> Lbar(T3=1/2,Q=1)]
+    4-ring  3: [Q(T3=1/2,Q=2/3) -> Q(T3=-1/2,Q=-1/3) -> Lbar(T3=1/2,Q=1) -> Q(T3=-1/2,Q=-1/3)]
+    4-ring  4: [Q(T3=-1/2,Q=-1/3) -> Q(T3=1/2,Q=2/3) -> Q(T3=-1/2,Q=-1/3) -> Lbar(T3=1/2,Q=1)]
+    4-ring  5: [d^c(T3=0,Q=1/3) -> d^c(T3=0,Q=1/3) -> d^c(T3=0,Q=1/3) -> nu^c/singlet(T3=0,Q=0)]
+    4-ring  6: [Lbar(T3=-1/2,Q=0) -> d^c(T3=0,Q=1/3) -> Q(T3=-1/2,Q=-1/3) -> d^c(T3=0,Q=1/3)]
+    4-ring  7: [Lbar(T3=-1/2,Q=0) -> d^c(T3=0,Q=1/3) -> Q(T3=-1/2,Q=-1/3) -> d^c(T3=0,Q=1/3)]
+    4-ring  8: [Lbar(T3=-1/2,Q=0) -> d^c(T3=0,Q=1/3) -> Q(T3=-1/2,Q=-1/3) -> d^c(T3=0,Q=1/3)]
+    4-ring  9: [d^c(T3=0,Q=1/3) -> Q(T3=1/2,Q=2/3) -> nu^c/singlet(T3=0,Q=0) -> Q(T3=1/2,Q=2/3)]
+    4-ring 10: [d^c(T3=0,Q=1/3) -> Q(T3=1/2,Q=2/3) -> nu^c/singlet(T3=0,Q=0) -> Q(T3=1/2,Q=2/3)]
+    4-ring 11: [d^c(T3=0,Q=1/3) -> Q(T3=1/2,Q=2/3) -> nu^c/singlet(T3=0,Q=0) -> Q(T3=1/2,Q=2/3)]
+    4-ring 12: [u^c(T3=0,Q=-2/3) -> u^c(T3=0,Q=-2/3) -> dbar(T3=0,Q=-1/3) -> dbar(T3=0,Q=-1/3)]
+    4-ring 13: [dbar(T3=0,Q=-1/3) -> dbar(T3=0,Q=-1/3) -> u^c(T3=0,Q=-2/3) -> u^c(T3=0,Q=-2/3)]
+    4-ring 14: [dbar(T3=0,Q=-1/3) -> dbar(T3=0,Q=-1/3) -> u^c(T3=0,Q=-2/3) -> u^c(T3=0,Q=-2/3)]
+
+=== READING A: ALL 240 roots under W_7^3 ===
+W_7 orbit lengths on all 240: {12: 10, 6: 6, 4: 15, 3: 4, 2: 5, 1: 2}
+W_7^3 orbit lengths on all 240: {4: 45, 2: 23, 1: 14}
+Does W_7^3 map ALL doublets to doublets? Sample of every unique kind-4-tuple on W_7^3 4-rings in 240:
+  x 2: ('dbar(1)', 'dbar(1)', 'nu^c/singlet(1)', 'dbar(1)')
+  x 1: ('d^c(1)', 'd^c(1)', 'nu^c/singlet(1)', 'd^c(1)')
+  x 1: ('u^c(1)', 'u^c(1)', 'dbar(1)', 'dbar(1)')
+  x 1: ('dbar(1)', 'dbar(1)', 'dbar(1)', 'nu^c/singlet(1)')
+  x 2: ('d^c(1)', 'd^c(1)', 'd^c(1)', 'nu^c/singlet(1)')
+  x 1: ('ubar(u)(1)', 'ubar(u)(1)', 'd^c(1)', 'd^c(1)')
+  x 1: ('Qbar(2)', 'Qbar(2)', 'Q(2)', 'Q(2)')
+  x 2: ('d^c(1)', 'd^c(1)', 'ubar(u)(1)', 'ubar(u)(1)')
+  x 2: ('Q(2)', 'Q(2)', 'Q(2)', 'Lbar(2)')
+  x 1: ('ubar(u)(1)', 'ubar(u)(1)', 'ubar(u)(1)', 'e^c(1)')
+  x 1: ('u^c(1)', 'u^c(1)', 'u^c(1)', 'ebar(1)')
+  x 2: ('Qbar(2)', 'Qbar(2)', 'Qbar(2)', 'L(2)')
+  x 2: ('dbar(1)', 'dbar(1)', 'u^c(1)', 'u^c(1)')
+  x 1: ('Q(2)', 'Q(2)', 'Qbar(2)', 'Qbar(2)')
+  x 1: ('Q(2)', 'Q(2)', 'Lbar(2)', 'Q(2)')
+  x 1: ('X(2)', 'X(2)', 'X(2)', 'Lbar(2)')
+  x 1: ('X(2)', 'X(2)', 'X(2)', 'L(2)')
+  x 1: ('Qbar(2)', 'Qbar(2)', 'L(2)', 'Qbar(2)')
+  x 1: ('gluon(1)', 'dbar(1)', 'gluon(1)', 'd^c(1)')
+  x 1: ('d^c(1)', 'Qbar(2)', 'gluon(1)', 'Q(2)')
+  x 3: ('Lbar(2)', 'd^c(1)', 'Q(2)', 'd^c(1)')
+  x 1: ('X(2)', 'ubar(u)(1)', 'X(2)', 'e^c(1)')
+  x 3: ('Qbar(2)', 'dbar(1)', 'Qbar(2)', 'nu^c/singlet(1)')
+  x 1: ('gluon(1)', 'Qbar(2)', 'd^c(1)', 'Q(2)')
+  x 1: ('L(2)', 'u^c(1)', 'X(2)', 'u^c(1)')
+  x 1: ('Q(2)', 'dbar(1)', 'Qbar(2)', 'gluon(1)')
+  x 3: ('d^c(1)', 'Q(2)', 'nu^c/singlet(1)', 'Q(2)')
+  x 1: ('ubar(u)(1)', 'Lbar(2)', 'ubar(u)(1)', 'X(2)')
+  x 3: ('dbar(1)', 'L(2)', 'dbar(1)', 'Qbar(2)')
+  x 1: ('Qbar(2)', 'dbar(1)', 'Q(2)', 'gluon(1)')
+  x 1: ('u^c(1)', 'X(2)', 'ebar(1)', 'X(2)')
+
+=== READING B (old labels): W_7^3, H_7^3, and (g8 W_7 g8^-1)^3 ===
+
+W_7^3 (on old labels LB): #12-rings=10, #4-rings=45, W12-orbits={12: 10, 6: 6, 4: 15, 3: 4, 2: 5, 1: 2}
+  x 1: ('gluon:?(T3=0,Q=0)', 'matter(nu[2]):nu(T3=1/2,Q=0)', 'other_triplet_or_10_6:?(T3=0,Q=-1/3)', 'other_triplet_or_10_6:?(T3=1/2,Q=2/3)')
+  x 1: ('gluon:?(T3=0,Q=0)', 'matter(-nu[-2]):-nu(T3=-1/2,Q=0)', 'other_triplet_or_10_6:?(T3=0,Q=1/3)', 'other_triplet_or_10_6:?(T3=-1/2,Q=-2/3)')
+  x 1: ('gluon:?(T3=0,Q=0)', 'matter(u^c[2]):u^c(T3=0,Q=-2/3)', 'matter(-e^c[-1]):-e^c(T3=0,Q=-1)', 'other_triplet_or_10_6:?(T3=0,Q=-1/3)')
+  x 1: ('gluon:?(T3=0,Q=0)', 'other_triplet_or_10_6:?(T3=-1/2,Q=-2/3)', 'matter(u^c[2]):u^c(T3=0,Q=-2/3)', 'Higgs_10_6:?(T3=-1/2,Q=-1)')
+  x 1: ('gluon:?(T3=0,Q=0)', 'other_triplet_or_10_6:?(T3=1/2,Q=2/3)', 'matter(-u^c[-2]):-u^c(T3=0,Q=2/3)', 'Higgs_10_6:?(T3=1/2,Q=1)')
+  x 1: ('gluon:?(T3=0,Q=0)', 'matter(-u^c[-2]):-u^c(T3=0,Q=2/3)', 'matter(e^c[1]):e^c(T3=0,Q=1)', 'other_triplet_or_10_6:?(T3=0,Q=1/3)')
+  x 1: ('leptoquark_3_2:?(T3=-1/2,Q=1/3)', 'Higgs_10_6:?(T3=1/2,Q=0)', 'matter(-u[-1]):-u(T3=-1/2,Q=-2/3)', 'matter(-d[-2]):-d(T3=1/2,Q=1/3)')
+  x 1: ('leptoquark_3_2:?(T3=1/2,Q=4/3)', 'matter(u[2]):u(T3=1/2,Q=2/3)', 'matter(-d[-1]):-d(T3=1/2,Q=1/3)', 'Higgs_10_6:?(T3=1/2,Q=1)')
+  x 1: ('leptoquark_3_2:?(T3=-1/2,Q=1/3)', 'matter(nu^c[1]):nu^c(T3=0,Q=0)', 'matter(d[2]):d(T3=-1/2,Q=-1/3)', 'matter(-d^c[-2]):-d^c(T3=0,Q=-1/3)')
+  x 1: ('leptoquark_3_2:?(T3=1/2,Q=4/3)', 'other_triplet_or_10_6:?(T3=0,Q=2/3)', 'matter(u[2]):u(T3=1/2,Q=2/3)', 'other_triplet_or_10_6:?(T3=0,Q=1/3)')
+  x 1: ('leptoquark_3_2:?(T3=-1/2,Q=-4/3)', 'other_triplet_or_10_6:?(T3=0,Q=-2/3)', 'matter(-u[-2]):-u(T3=-1/2,Q=-2/3)', 'other_triplet_or_10_6:?(T3=0,Q=-1/3)')
+  x 1: ('leptoquark_3_2:?(T3=1/2,Q=-1/3)', 'matter(-nu^c[-1]):-nu^c(T3=0,Q=0)', 'matter(-d[-2]):-d(T3=1/2,Q=1/3)', 'matter(d^c[2]):d^c(T3=0,Q=1/3)')
+  Mix matter-doublet & matter-singlet: 20/45; pure doublet: 0; pure singlet: 0; pure +matter: 0; pure -matter: 0; mix matter with gauge/Higgs/X: 45
+  First 4 12-rings breakdown:
+    12-ring copies: [None, None, -2, 2, None, 1, None, 2, 1, None, None, None], names: ['gluon', 'gluon', '-u', 'nu', 'other_', 'd^c', 'other_', 'u^c', 'd', 'other_', 'Higgs_', 'other_']
+    12-ring copies: [None, None, 2, -2, None, -1, None, -2, -1, None, None, None], names: ['gluon', 'gluon', 'u', '-nu', 'other_', '-d^c', 'other_', '-u^c', '-d', 'other_', 'Higgs_', 'other_']
+    12-ring copies: [None, -2, None, 2, 1, -2, -1, None, 1, None, None, None], names: ['gluon', '-u', 'other_', 'u^c', 'd', '-nu^c', '-e^c', 'Higgs_', 'd^c', 'other_', 'leptoq', 'other_']
+    12-ring copies: [None, 2, None, -2, -1, 2, 1, None, -1, None, None, None], names: ['gluon', 'u', 'other_', '-u^c', '-d', 'nu^c', 'e^c', 'Higgs_', '-d^c', 'other_', 'leptoq', 'other_']
+
+H_7^3 (on old labels LB): #12-rings=10, #4-rings=45, W12-orbits={3: 4, 2: 5, 12: 10, 4: 15, 6: 6, 1: 2}
+  x 3: ('leptoquark_3_2:?(T3=-1/2,Q=1/3)', 'other_triplet_or_10_6:?(T3=1/2,Q=1/3)', 'matter(-u[-1]):-u(T3=-1/2,Q=-2/3)', 'matter(-d[-2]):-d(T3=1/2,Q=1/3)')
+  x 3: ('leptoquark_3_2:?(T3=1/2,Q=4/3)', 'other_triplet_or_10_6:?(T3=-1/2,Q=-2/3)', 'matter(-d[-1]):-d(T3=1/2,Q=1/3)', 'matter(-u[-2]):-u(T3=-1/2,Q=-2/3)')
+  x 3: ('leptoquark_3_2:?(T3=-1/2,Q=-4/3)', 'other_triplet_or_10_6:?(T3=1/2,Q=2/3)', 'matter(d[1]):d(T3=-1/2,Q=-1/3)', 'matter(u[2]):u(T3=1/2,Q=2/3)')
+  x 3: ('leptoquark_3_2:?(T3=1/2,Q=-1/3)', 'other_triplet_or_10_6:?(T3=-1/2,Q=-1/3)', 'matter(u[1]):u(T3=1/2,Q=2/3)', 'matter(d[2]):d(T3=-1/2,Q=-1/3)')
+  x 3: ('other_triplet_or_10_6:?(T3=0,Q=2/3)', 'matter(-d^c[-1]):-d^c(T3=0,Q=-1/3)', 'other_triplet_or_10_6:?(T3=0,Q=-1/3)', 'matter(-u^c[-2]):-u^c(T3=0,Q=2/3)')
+  x 1: ('other_triplet_or_10_6:?(T3=0,Q=-1)', 'matter(-nu^c[-1]):-nu^c(T3=0,Q=0)', 'room_carrier:?(T3=0,Q=0)', 'matter(e^c[2]):e^c(T3=0,Q=1)')
+  x 1: ('other_triplet_or_10_6:?(T3=0,Q=1)', 'matter(nu^c[1]):nu^c(T3=0,Q=0)', 'room_carrier:?(T3=0,Q=0)', 'matter(-e^c[-2]):-e^c(T3=0,Q=-1)')
+  x 3: ('other_triplet_or_10_6:?(T3=0,Q=-2/3)', 'matter(d^c[1]):d^c(T3=0,Q=1/3)', 'other_triplet_or_10_6:?(T3=0,Q=1/3)', 'matter(u^c[2]):u^c(T3=0,Q=-2/3)')
+  x 1: ('matter(-nu[-1]):-nu(T3=-1/2,Q=0)', 'Higgs_10_6:?(T3=1/2,Q=0)', 'Higgs_10_6:?(T3=-1/2,Q=0)', 'matter(-e[-2]):-e(T3=1/2,Q=1)')
+  x 1: ('matter(-e[-1]):-e(T3=1/2,Q=1)', 'Higgs_10_6:?(T3=-1/2,Q=-1)', 'Higgs_10_6:?(T3=1/2,Q=1)', 'matter(-nu[-2]):-nu(T3=-1/2,Q=0)')
+  x 1: ('matter(-e^c[-1]):-e^c(T3=0,Q=-1)', 'matter(-nu^c[-2]):-nu^c(T3=0,Q=0)', 'matter(e^c[1]):e^c(T3=0,Q=1)', 'matter(nu^c[2]):nu^c(T3=0,Q=0)')
+  x 1: ('matter(e[1]):e(T3=-1/2,Q=-1)', 'Higgs_10_6:?(T3=1/2,Q=1)', 'Higgs_10_6:?(T3=-1/2,Q=-1)', 'matter(nu[2]):nu(T3=1/2,Q=0)')
+  Mix matter-doublet & matter-singlet: 0/45; pure doublet: 0; pure singlet: 1; pure +matter: 0; pure -matter: 0; mix matter with gauge/Higgs/X: 44
+  First 4 12-rings breakdown:
+    12-ring copies: [None, -2, -1, None, None, -2, -1, None, None, -2, -1, None], names: ['leptoq', '-d', '-u', 'other_', 'leptoq', '-d', '-u', 'other_', 'leptoq', '-d', '-u', 'other_']
+    12-ring copies: [None, -2, -1, None, None, -2, -1, None, None, -2, -1, None], names: ['leptoq', '-u', '-d', 'other_', 'leptoq', '-u', '-d', 'other_', 'leptoq', '-u', '-d', 'other_']
+    12-ring copies: [None, 2, 1, None, None, 2, 1, None, None, 2, 1, None], names: ['leptoq', 'u', 'd', 'other_', 'leptoq', 'u', 'd', 'other_', 'leptoq', 'u', 'd', 'other_']
+    12-ring copies: [None, 2, 1, None, None, 2, 1, None, None, 2, 1, None], names: ['leptoq', 'd', 'u', 'other_', 'leptoq', 'd', 'u', 'other_', 'leptoq', 'd', 'u', 'other_']
+
+(g8 W_7 g8^-1)^3 (on old labels LB): #12-rings=10, #4-rings=45, W12-orbits={4: 15, 2: 5, 12: 10, 6: 6, 3: 4, 1: 2}
+  x 1: ('gluon:?(T3=0,Q=0)', 'matter(-u[-3]):-u(T3=-1/2,Q=-2/3)', 'other_triplet_or_10_6:?(T3=0,Q=-1/3)', 'matter(d[2]):d(T3=-1/2,Q=-1/3)')
+  x 1: ('gluon:?(T3=0,Q=0)', 'matter(u[3]):u(T3=1/2,Q=2/3)', 'other_triplet_or_10_6:?(T3=0,Q=1/3)', 'matter(-d[-2]):-d(T3=1/2,Q=1/3)')
+  x 1: ('gluon:?(T3=0,Q=0)', 'matter(d[2]):d(T3=-1/2,Q=-1/3)', 'other_triplet_or_10_6:?(T3=0,Q=-1/3)', 'matter(-u[-3]):-u(T3=-1/2,Q=-2/3)')
+  x 1: ('gluon:?(T3=0,Q=0)', 'other_triplet_or_10_6:?(T3=0,Q=1/3)', 'gluon:?(T3=0,Q=0)', 'other_triplet_or_10_6:?(T3=0,Q=-1/3)')
+  x 1: ('gluon:?(T3=0,Q=0)', 'matter(-d[-2]):-d(T3=1/2,Q=1/3)', 'other_triplet_or_10_6:?(T3=0,Q=1/3)', 'matter(u[3]):u(T3=1/2,Q=2/3)')
+  x 1: ('leptoquark_3_2:?(T3=-1/2,Q=1/3)', 'matter(-u^c[-3]):-u^c(T3=0,Q=2/3)', 'Higgs_10_6:?(T3=-1/2,Q=0)', 'matter(-u^c[-3]):-u^c(T3=0,Q=2/3)')
+  x 1: ('leptoquark_3_2:?(T3=1/2,Q=4/3)', 'leptoquark_3_2:?(T3=-1/2,Q=1/3)', 'Higgs_10_6:?(T3=1/2,Q=1)', 'leptoquark_3_2:?(T3=-1/2,Q=1/3)')
+  x 1: ('leptoquark_3_2:?(T3=1/2,Q=4/3)', 'matter(e^c[3]):e^c(T3=0,Q=1)', 'leptoquark_3_2:?(T3=1/2,Q=4/3)', 'matter(-u^c[-2]):-u^c(T3=0,Q=2/3)')
+  x 1: ('leptoquark_3_2:?(T3=-1/2,Q=-4/3)', 'matter(u^c[2]):u^c(T3=0,Q=-2/3)', 'leptoquark_3_2:?(T3=-1/2,Q=-4/3)', 'matter(-e^c[-3]):-e^c(T3=0,Q=-1)')
+  x 1: ('leptoquark_3_2:?(T3=1/2,Q=-1/3)', 'Higgs_10_6:?(T3=-1/2,Q=-1)', 'leptoquark_3_2:?(T3=1/2,Q=-1/3)', 'leptoquark_3_2:?(T3=-1/2,Q=-4/3)')
+  x 1: ('leptoquark_3_2:?(T3=1/2,Q=-1/3)', 'matter(u^c[3]):u^c(T3=0,Q=-2/3)', 'Higgs_10_6:?(T3=1/2,Q=0)', 'matter(u^c[3]):u^c(T3=0,Q=-2/3)')
+  x 1: ('other_triplet_or_10_6:?(T3=0,Q=2/3)', 'other_triplet_or_10_6:?(T3=0,Q=2/3)', 'other_triplet_or_10_6:?(T3=0,Q=1/3)', 'other_triplet_or_10_6:?(T3=0,Q=1/3)')
+  Mix matter-doublet & matter-singlet: 0/45; pure doublet: 6; pure singlet: 8; pure +matter: 0; pure -matter: 0; mix matter with gauge/Higgs/X: 20
+  First 4 12-rings breakdown:
+    12-ring copies: [None, None, None, -3, -1, -3, None, None, None, -3, 4, -3], names: ['leptoq', 'other_', 'Higgs_', '-u^c', '-u', '-d^c', 'Higgs_', 'other_', 'other_', '-u^c', 'e', '-d^c']
+    12-ring copies: [None, -1, None, None, -1, None, None, -1, None, None, 4, None], names: ['leptoq', '-u', 'Higgs_', 'leptoq', '-d', 'other_', 'Higgs_', '-u', 'other_', 'leptoq', 'nu', 'other_']
+    12-ring copies: [None, None, None, 3, -1, -2, None, None, None, -2, -1, 3], names: ['leptoq', 'other_', 'other_', 'e^c', '-d', '-d^c', 'leptoq', 'room_c', 'other_', '-u^c', '-d', 'nu^c']
+    12-ring copies: [None, None, None, 2, 1, -3, None, None, None, -3, 1, 2], names: ['leptoq', 'room_c', 'other_', 'u^c', 'd', '-nu^c', 'leptoq', 'other_', 'other_', '-e^c', 'd', 'd^c']

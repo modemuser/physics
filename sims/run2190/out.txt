@@ -1,0 +1,48 @@
+
+== CONTROL: j = l-1/2 first, 2183 coupling J = 1 : J-parity right 11 of 14
+   n-1    model 1/2+  measured 1/2+  hit
+   H-1    model 1/2+  measured 1/2+  hit
+   H-2    model 1+  measured 1+    hit
+   H-3    model 1/2+  measured 1/2+  hit
+   He-3   model 1/2+  measured 1/2+  hit
+   He-4   model 0+  measured 0+    hit
+   Li-6   model 1+  measured 1+    hit
+   Li-7   model 1/2-  measured 3/2-  MISS
+   Be-9   model 3/2-  measured 3/2-  hit
+   B-10   model 1+  measured 3+    MISS
+   C-12   model 0+  measured 0+    hit
+   N-14   model 1+  measured 1+    hit
+   O-16   model 0+  measured 0+    hit
+   O-17   model 3/2+  measured 5/2+  MISS
+
+== A: j = l+1/2 first, 2183 coupling J = 1 (the one change) : J-parity right 13 of 14
+   n-1    model 1/2+  measured 1/2+  hit
+   H-1    model 1/2+  measured 1/2+  hit
+   H-2    model 1+  measured 1+    hit
+   H-3    model 1/2+  measured 1/2+  hit
+   He-3   model 1/2+  measured 1/2+  hit
+   He-4   model 0+  measured 0+    hit
+   Li-6   model 1+  measured 1+    hit
+   Li-7   model 3/2-  measured 3/2-  hit
+   Be-9   model 3/2-  measured 3/2-  hit
+   B-10   model 1+  measured 3+    MISS
+   C-12   model 0+  measured 0+    hit
+   N-14   model 1+  measured 1+    hit
+   O-16   model 0+  measured 0+    hit
+   O-17   model 5/2+  measured 5/2+  hit
+
+== B: as A plus extra rule (odd-odd, both odd orbits more than half full: J = j_p + j_n; else 1) : J-parity right 14 of 14
+   n-1    model 1/2+  measured 1/2+  hit
+   H-1    model 1/2+  measured 1/2+  hit
+   H-2    model 1+  measured 1+    hit
+   H-3    model 1/2+  measured 1/2+  hit
+   He-3   model 1/2+  measured 1/2+  hit
+   He-4   model 0+  measured 0+    hit
+   Li-6   model 1+  measured 1+    hit
+   Li-7   model 3/2-  measured 3/2-  hit
+   Be-9   model 3/2-  measured 3/2-  hit
+   B-10   model 3+  measured 3+    hit
+   C-12   model 0+  measured 0+    hit
+   N-14   model 1+  measured 1+    hit
+   O-16   model 0+  measured 0+    hit
+   O-17   model 5/2+  measured 5/2+  hit

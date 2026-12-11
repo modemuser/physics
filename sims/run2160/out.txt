@@ -1,0 +1,248 @@
+OK   0 g of CRY-1567 (run 1937 gN_matrix): T3 and Y of old_label(g a) = those of tick_frame_label(a) on 240 | 240
+
+== 1. the five places
+OK   1 the tick keeps one ring of five roots with product +1 and day sum -6: N's places
+OK   1 A: the five places are exactly the five roots of kind e^c of the tick's frame (same roots, no image) | ["e^c            col 1  T3 0    Y 1    Q 1    B-L 1    place ('1', 3, -1) f  -6 EO (-3, -3)", "e^c            col 1  T3 0    Y 1    Q 1    B-L 1    place ('1', 4, -1) f  -6 EO (-3, -3)", "e^c            col 1  T3 0    Y 1    Q 1    B-L 1    place ('1', 0, -1) f  -6 EO (-3, -3)", "e^c            col 1  T3 0    Y 1    Q 1    B-L 1    place ('1', 1, -1) f  -6 EO (-3, -3)", "e^c            col 1  T3 0    Y 1    Q 1    B-L 1    place ('1', 2, -1) f  -6 EO (-3, -3)"]
+   h = (-1, -2, -3, -5, -4, -3, -2, -1) |A| e^c            col 1  T3 0    Y 1    Q 1    B-L 1    place ('1', 3, -1) f  -6 EO (-3, -3) |B raw| u copy 4 T3 1/2 Y 1/6 Q 2/3 |B via g| e^c copy 4
+   h = (-1, -2, -2, -4, -3, -2, -1, 0) |A| e^c            col 1  T3 0    Y 1    Q 1    B-L 1    place ('1', 4, -1) f  -6 EO (-3, -3) |B raw| other_triplet_or_10_6 T3 0 Y 1/3 Q 1/3 |B via g| other_triplet_or_10_6
+   h = (-1, -1, -2, -3, -2, -1, 0, 0) |A| e^c            col 1  T3 0    Y 1    Q 1    B-L 1    place ('1', 0, -1) f  -6 EO (-3, -3) |B raw| -e copy -1 T3 1/2 Y 1/2 Q 1 |B via g| e^c copy 1
+   h = (0, -1, -1, -2, -1, 0, 0, 0) |A| e^c            col 1  T3 0    Y 1    Q 1    B-L 1    place ('1', 1, -1) f  -6 EO (-3, -3) |B raw| other_triplet_or_10_6 T3 0 Y 2/3 Q 2/3 |B via g| e^c copy 2
+   h = (0, 0, 0, -1, 0, 0, 0, 0) |A| e^c            col 1  T3 0    Y 1    Q 1    B-L 1    place ('1', 2, -1) f  -6 EO (-3, -3) |B raw| leptoquark_3_2 T3 1/2 Y 5/6 Q 4/3 |B via g| e^c copy 3
+   products <h_k, c'_a> (the ring weights of core.labels): {(-1, -2, -3, -5, -4, -3, -2, -1): ['1/5', '1/5', '1/5', '-4/5', '1/5'], (-1, -2, -2, -4, -3, -2, -1, 0): ['1/5', '1/5', '1/5', '1/5', '-4/5'], (-1, -1, -2, -3, -2, -1, 0, 0): ['-4/5', '1/5', '1/5', '1/5', '1/5'], (0, -1, -1, -2, -1, 0, 0, 0): ['1/5', '-4/5', '1/5', '1/5', '1/5'], (0, 0, 0, -1, 0, 0, 0, 0): ['1/5', '1/5', '-4/5', '1/5', '1/5']}
+OK   1 A: each place root sits on ONE ring object, a different one each; W moves place a to a+1 | {15: 3, 25: 4, 45: 0, 87: 1, 109: 2}
+   h_a - h_b = +(c'_a - c'_b): {False}    = -(c'_a - c'_b): {True}
+OK   2 movers: 20 roots, A: all colourless neutral singlets (T3 = Y = 0), f = 0 | {'nu^c/singlet': 20}
+   movers B raw: {'-d copy -1': 1, '-d copy -3': 1, '-d^c copy -1': 1, '-nu copy -4': 1, '-u copy -2': 1, '-u^c copy -4': 1, 'Higgs_10_6': 2, 'd copy 1': 1, 'd copy 3': 1, 'd^c copy 1': 1, 'nu copy 4': 1, 'other_triplet_or_10_6': 6, 'u copy 2': 1, 'u^c copy 4': 1} 
+   movers B via g: {'-nu^c copy -1': 1, '-nu^c copy -2': 1, '-nu^c copy -3': 1, '-nu^c copy -4': 1, 'nu^c copy 1': 1, 'nu^c copy 2': 1, 'nu^c copy 3': 1, 'nu^c copy 4': 1, 'room_carrier': 12}
+
+== 2. nucleon roots, changer, electron and neutrino roots
+OK   2 20 nucleon roots, 10 proton roots EO (-9,6), 10 neutron roots EO (6,-9)
+   proton roots  A: {'Lbar(Q=1)': 10}  e.g. Lbar(Q=1)      col 1  T3 1/2  Y 1/2  Q 1    B-L 1    place ('2', (1, 2), 1) f  -3 EO (-9, 6)
+   neutron roots A: {'Lbar(Q=0)': 10}  e.g. Lbar(Q=0)      col 1  T3 -1/2 Y 1/2  Q 0    B-L 1    place ('2', (1, 2), 1) f  -3 EO (6, -9)
+OK   2 A: proton roots = the ten anti-doublet members with Q = +1 (Lbar, T3 +1/2, Y 1/2); neutron roots = the ten with Q = 0
+OK   2 A: N's electron roots = all ten L with Q = -1; N's neutrino roots = all ten L with Q = 0 (P's neutral lepton-doublet roots)
+OK   2 N's slot (the two places with product 0) = the pair of ring objects of P's five-type root | Counter({2: 20})
+OK   2 changer c = p - n one root; A: a W root; it is the root the tick reverses | W              col 1  T3 1    Y 0    Q 1    B-L -    place None f   0 EO (-15, 15)
+   c B raw: Higgs_10_6 | via g: W_boson
+   places    B raw: {'-e copy -1': 1, 'leptoquark_3_2': 1, 'other_triplet_or_10_6': 2, 'u copy 4': 1}
+   places    B via g: {'e^c copy 1': 1, 'e^c copy 2': 1, 'e^c copy 3': 1, 'e^c copy 4': 1, 'other_triplet_or_10_6': 1}
+   places    B raw charges (colour,T3,Y): {((0, 0), '1/2', '1/2'): 1, ((0, 1), '0', '1/3'): 1, ((0, 1), '1/2', '5/6'): 1, ((1, 0), '0', '2/3'): 1, ((1, 0), '1/2', '1/6'): 1}
+   proton    B raw: {'-d copy -2': 1, '-d^c copy -2': 1, '-e copy -4': 1, 'Higgs_10_6': 1, 'W_boson': 1, 'nu^c copy 3': 1, 'other_triplet_or_10_6': 2, 'u copy 1': 1, 'u copy 3': 1}
+   proton    B via g: {'-e copy -1': 1, '-e copy -2': 1, '-e copy -3': 1, '-e copy -4': 1, 'Higgs_10_6': 6}
+   proton    B raw charges (colour,T3,Y): {((-1, 1), '1/2', '1/6'): 1, ((0, 0), '0', '0'): 1, ((0, 0), '1', '0'): 1, ((0, 0), '1/2', '-1/2'): 1, ((0, 0), '1/2', '1/2'): 1, ((0, 1), '0', '1/3'): 1, ((0, 1), '1/2', '-1/6'): 1, ((1, -1), '1/2', '-1/6'): 1, ((1, 0), '0', '-1/3'): 1, ((1, 0), '1/2', '1/6'): 1}
+   neutron   B raw: {'-nu copy -1': 1, '-u^c copy -1': 1, '-u^c copy -3': 1, 'Higgs_10_6': 1, 'd copy 4': 1, 'd^c copy 4': 1, 'e^c copy 2': 1, 'leptoquark_3_2': 1, 'other_triplet_or_10_6': 1, 'room_carrier': 1}
+   neutron   B via g: {'-nu copy -1': 1, '-nu copy -2': 1, '-nu copy -3': 1, '-nu copy -4': 1, 'Higgs_10_6': 6}
+   neutron   B raw charges (colour,T3,Y): {((-1, 1), '0', '2/3'): 1, ((0, 0), '-1/2', '1/2'): 1, ((0, 0), '0', '0'): 1, ((0, 0), '0', '1'): 1, ((0, 0), '1/2', '1/2'): 1, ((0, 1), '-1/2', '5/6'): 1, ((0, 1), '0', '1/3'): 1, ((1, -1), '0', '1/3'): 1, ((1, 0), '-1/2', '1/6'): 1, ((1, 0), '0', '2/3'): 1}
+   electron  B raw: {'-nu^c copy -3': 1, '-u copy -1': 1, '-u copy -3': 1, 'Higgs_10_6': 1, 'W_boson': 1, 'd copy 2': 1, 'd^c copy 2': 1, 'e copy 4': 1, 'other_triplet_or_10_6': 2}
+   electron  B via g: {'Higgs_10_6': 6, 'e copy 1': 1, 'e copy 2': 1, 'e copy 3': 1, 'e copy 4': 1}
+   electron  B raw charges (colour,T3,Y): {((-1, 0), '-1/2', '-1/6'): 1, ((-1, 0), '0', '1/3'): 1, ((-1, 1), '-1/2', '1/6'): 1, ((0, -1), '-1/2', '1/6'): 1, ((0, -1), '0', '-1/3'): 1, ((0, 0), '-1', '0'): 1, ((0, 0), '-1/2', '-1/2'): 1, ((0, 0), '-1/2', '1/2'): 1, ((0, 0), '0', '0'): 1, ((1, -1), '-1/2', '-1/6'): 1}
+   neutrino  B raw: {'-d copy -4': 1, '-d^c copy -4': 1, '-e^c copy -2': 1, 'Higgs_10_6': 1, 'leptoquark_3_2': 1, 'nu copy 1': 1, 'other_triplet_or_10_6': 1, 'room_carrier': 1, 'u^c copy 1': 1, 'u^c copy 3': 1}
+   neutrino  B via g: {'Higgs_10_6': 6, 'nu copy 1': 1, 'nu copy 2': 1, 'nu copy 3': 1, 'nu copy 4': 1}
+   neutrino  B raw charges (colour,T3,Y): {((-1, 0), '0', '-2/3'): 1, ((-1, 0), '1/2', '-1/6'): 1, ((-1, 1), '0', '-1/3'): 1, ((0, -1), '0', '-1/3'): 1, ((0, -1), '1/2', '-5/6'): 1, ((0, 0), '-1/2', '-1/2'): 1, ((0, 0), '0', '-1'): 1, ((0, 0), '0', '0'): 1, ((0, 0), '1/2', '-1/2'): 1, ((1, -1), '0', '-2/3'): 1}
+   via g: place -> {0: 'e^c copy 1', 1: 'e^c copy 2', 2: 'e^c copy 3', 3: 'e^c copy 4', 4: 'other_triplet_or_10_6'}
+   via g: proton roots by slot: {(1, 2): 'Higgs_10_6', (0, 2): 'Higgs_10_6', (2, 4): '-e copy -3', (0, 1): 'Higgs_10_6', (2, 3): 'Higgs_10_6', (1, 4): '-e copy -2', (1, 3): 'Higgs_10_6', (0, 4): '-e copy -1', (0, 3): 'Higgs_10_6', (3, 4): '-e copy -4'}
+   via g: neutron roots by slot: {(1, 2): 'Higgs_10_6', (0, 2): 'Higgs_10_6', (2, 4): '-nu copy -3', (0, 1): 'Higgs_10_6', (2, 3): 'Higgs_10_6', (1, 4): '-nu copy -2', (1, 3): 'Higgs_10_6', (0, 4): '-nu copy -1', (0, 3): 'Higgs_10_6', (3, 4): '-nu copy -4'}
+
+== 2b. the eight places, six-fillers and three-fillers
+OK   2 six joiners, f = -5; A: the six X roots (colour triplet, weak doublet, |Y| = 5/6) of one sign of Y | ['X              col 3b T3 -1/2 Y 5/6  Q 1/3  B-L -    place None f  -5 EO (5, -10)', 'X              col 3b T3 -1/2 Y 5/6  Q 1/3  B-L -    place None f  -5 EO (5, -10)', 'X              col 3b T3 1/2  Y 5/6  Q 4/3  B-L -    place None f  -5 EO (-10, 5)', 'X              col 3b T3 -1/2 Y 5/6  Q 1/3  B-L -    place None f  -5 EO (5, -10)', 'X              col 3b T3 1/2  Y 5/6  Q 4/3  B-L -    place None f  -5 EO (-10, 5)', 'X              col 3b T3 1/2  Y 5/6  Q 4/3  B-L -    place None f  -5 EO (-10, 5)']
+   joiners B raw: {'-e copy -2': 1, '-u^c copy -1': 1, 'e^c copy 4': 1, 'other_triplet_or_10_6': 2, 'u copy 3': 1} | via g: {'leptoquark_3_2': 6}
+OK   2 two sets of eight
+   added three: ['X              col 3b T3 -1/2 Y 5/6  Q 1/3  B-L -    place None f  -5 EO (5, -10)', 'X              col 3b T3 -1/2 Y 5/6  Q 1/3  B-L -    place None f  -5 EO (5, -10)', 'X              col 3b T3 -1/2 Y 5/6  Q 1/3  B-L -    place None f  -5 EO (5, -10)']
+   added three: ['X              col 3b T3 1/2  Y 5/6  Q 4/3  B-L -    place None f  -5 EO (-10, 5)', 'X              col 3b T3 1/2  Y 5/6  Q 4/3  B-L -    place None f  -5 EO (-10, 5)', 'X              col 3b T3 1/2  Y 5/6  Q 4/3  B-L -    place None f  -5 EO (-10, 5)']
+OK   2 A: the three added places of an eight are the three colours of ONE weak member (same T3, same Q); the two eights are the two members
+   -- eight with added T3 = -1/2: grades {Fraction(-3, 1): 8, Fraction(-2, 1): 28, Fraction(-1, 1): 56, Fraction(0, 1): 56, Fraction(1, 1): 56, Fraction(2, 1): 28, Fraction(3, 1): 8}
+OK   2 on the eight with added T3 = -1/2: grade = 3 Y + (-1) T3 on all 240 roots (A)
+      three-fillers (56):
+          ('filled (five, added) = (0, 3)', 'W') 1
+          ('filled (five, added) = (1, 2)', 'Q') 15
+          ('filled (five, added) = (2, 1)', 'd^c') 30
+          ('filled (five, added) = (3, 0)', 'Lbar(Q=1)') 10
+         B via g: {'-e': 4, 'Higgs_10_6': 6, 'W_boson': 1, 'd': 12, 'd^c': 12, 'other_triplet_or_10_6': 21}
+      six-fillers (28):
+          ('empty (five, added) = (0, 2)', 'X') 3
+          ('empty (five, added) = (1, 1)', 'ubar(u)') 15
+          ('empty (five, added) = (2, 0)', 'Lbar(Q=0)') 10
+         B via g: {'-nu': 4, '-u^c': 12, 'Higgs_10_6': 6, 'leptoquark_3_2': 3, 'other_triplet_or_10_6': 3}
+      movers (56):
+          ('from-to five/added = (0, 1)(0, 1)', 'gluon') 6
+          ('from-to five/added = (0, 1)(1, 0)', 'Qbar') 15
+          ('from-to five/added = (1, 0)(0, 1)', 'Q') 15
+          ('from-to five/added = (1, 0)(1, 0)', 'nu^c/singlet') 20
+      places (8):
+          X 3
+          e^c 5
+   -- eight with added T3 = 1/2: grades {Fraction(-3, 1): 8, Fraction(-2, 1): 28, Fraction(-1, 1): 56, Fraction(0, 1): 56, Fraction(1, 1): 56, Fraction(2, 1): 28, Fraction(3, 1): 8}
+OK   2 on the eight with added T3 = 1/2: grade = 3 Y + (1) T3 on all 240 roots (A)
+      three-fillers (56):
+          ('filled (five, added) = (0, 3)', 'W') 1
+          ('filled (five, added) = (1, 2)', 'Q') 15
+          ('filled (five, added) = (2, 1)', 'd^c') 30
+          ('filled (five, added) = (3, 0)', 'Lbar(Q=0)') 10
+         B via g: {'-nu': 4, 'Higgs_10_6': 6, 'W_boson': 1, 'd^c': 12, 'other_triplet_or_10_6': 21, 'u': 12}
+      six-fillers (28):
+          ('empty (five, added) = (0, 2)', 'X') 3
+          ('empty (five, added) = (1, 1)', 'ubar(u)') 15
+          ('empty (five, added) = (2, 0)', 'Lbar(Q=1)') 10
+         B via g: {'-e': 4, '-u^c': 12, 'Higgs_10_6': 6, 'leptoquark_3_2': 3, 'other_triplet_or_10_6': 3}
+      movers (56):
+          ('from-to five/added = (0, 1)(0, 1)', 'gluon') 6
+          ('from-to five/added = (0, 1)(1, 0)', 'Qbar') 15
+          ('from-to five/added = (1, 0)(0, 1)', 'Q') 15
+          ('from-to five/added = (1, 0)(1, 0)', 'nu^c/singlet') 20
+      places (8):
+          X 3
+          e^c 5
+
+== 3. closed threes
+OK   3 A: 20 gauge-type roots (6 gluon, 2 W, 12 X), 20 movers, 100 ten-type, 100 five-type | Counter({'T': 100, 'F': 100, 'G': 20, 'M': 20})
+OK   3 the roots N uses on five places: 72 (places, movers, nucleon roots, opposites, +-c) | {'L(Q=-1)': 10, 'L(Q=0)': 10, 'Lbar(Q=0)': 10, 'Lbar(Q=1)': 10, 'W': 2, 'e^c': 5, 'ebar': 5, 'nu^c/singlet': 20}
+OK   3 closed threes among them: 240 triples of roots = 120 of chronons
+      60 (30 chronon threes)  MASS triangle (left, right, neutral doublet root): lepton down/lepton-shape TFF
+      20 (10 chronon threes)  gauge vertex: FFG
+      60 (30 chronon threes)  mover vertex: FFM
+      60 (30 chronon threes)  mover vertex: FFM (neutral doublet, its opposite on the moved pair, mover)
+      20 (10 chronon threes)  mover vertex: MTT
+      20 (10 chronon threes)  three movers
+         30 ('MASS triangle (left, right, neutral doublet root): lepton down/lepton-shape TFF', ('L(Q=-1)', 'L(Q=0)', 'e^c'))
+         30 ('MASS triangle (left, right, neutral doublet root): lepton down/lepton-shape TFF', ('Lbar(Q=0)', 'Lbar(Q=1)', 'ebar'))
+         10 ('gauge vertex: FFG', ('L(Q=-1)', 'Lbar(Q=0)', 'W'))
+         10 ('gauge vertex: FFG', ('L(Q=0)', 'Lbar(Q=1)', 'W'))
+         60 ('mover vertex: FFM', ('L(Q=-1)', 'Lbar(Q=1)', 'nu^c/singlet'))
+         60 ('mover vertex: FFM (neutral doublet, its opposite on the moved pair, mover)', ('L(Q=0)', 'Lbar(Q=0)', 'nu^c/singlet'))
+         20 ('mover vertex: MTT', ('e^c', 'ebar', 'nu^c/singlet'))
+         20 ('three movers', ('nu^c/singlet', 'nu^c/singlet', 'nu^c/singlet'))
+   mass triangles in N's words: Counter({('-place', 'n', 'p'): 30, ('e', 'nu', 'place'): 30})
+OK   3 the lepton mass triangle of P IS p + n = h of N: 30 pairs (p, n) of product -1, slots disjoint, h the fifth place; as a closed three: (h_k, electron root, neutrino root) | (30, 60)
+OK   3 the one closed three two places share (h, -h', h' - h) is a mover vertex (e^c, its opposite at another place, singlet), NOT a mass triangle, for all ten pairs | {"mover vertex: MTT ('e^c', 'ebar', 'nu^c/singlet')": 20}
+   the neutral doublet root on pair {i,j} (N's neutrino root of slot {i,j}): its closed threes inside the 72:
+      Counter({('mover vertex: FFM (neutral doublet, its opposite on the moved pair, mover)', ('mover', 'n', 'nu')): 6, ('MASS triangle (left, right, neutral doublet root): lepton down/lepton-shape TFF', ('e', 'nu', 'place')): 3, ('gauge vertex: FFG', ('+-c', 'nu', 'p')): 1})
+OK   3 all closed threes of E8: 2240 triples of roots
+      60  MASS triangle (left, right, neutral doublet root): lepton down/lepton-shape TFF
+     180  MASS triangle (left, right, neutral doublet root): quark down/lepton-shape TFF
+     120  MASS triangle (left, right, neutral doublet root): quark up-shape TTF
+     200  gauge vertex: FFG
+      20  gauge vertex: GGG
+     300  gauge vertex: GTT
+     240  mover vertex: FFM
+      60  mover vertex: FFM (neutral doublet, its opposite on the moved pair, mover)
+     200  mover vertex: MTT
+     360  same shape, joining root charged or coloured (FFT)
+     480  same shape, joining root charged or coloured (FTT)
+      20  three movers
+   mass triangles of E8 by kinds:
+         30 ('L(Q=-1)', 'L(Q=0)', 'e^c')
+         90 ('L(Q=0)', 'Q', 'd^c')
+         60 ('L(Q=0)', 'Qbar', 'ubar(u)')
+         30 ('Lbar(Q=0)', 'Lbar(Q=1)', 'ebar')
+         60 ('Lbar(Q=0)', 'Q', 'u^c')
+         90 ('Lbar(Q=0)', 'Qbar', 'dbar')
+OK   3 every TFF mass triangle uses all five ring places, each once (CRY-1622 reproduced)
+   the 60 lepton mass triangles (root triples) through g, older names:
+         12 ('Higgs_10_6', 'Higgs_10_6', 'other_triplet_or_10_6')
+         1 ('-e copy -4', '-e^c copy -1', 'Higgs_10_6')
+         1 ('Higgs_10_6', 'e copy 1', 'e^c copy 4')
+         1 ('Higgs_10_6', 'e copy 2', 'e^c copy 1')
+         1 ('Higgs_10_6', 'e copy 1', 'e^c copy 2')
+         1 ('Higgs_10_6', 'e copy 3', 'e^c copy 4')
+         1 ('Higgs_10_6', 'e^c copy 3', 'nu copy 2')
+         1 ('Higgs_10_6', 'e^c copy 1', 'nu copy 3')
+         1 ('-e^c copy -2', '-nu copy -1', 'Higgs_10_6')
+         1 ('Higgs_10_6', 'e copy 4', 'e^c copy 1')
+         1 ('-e^c copy -2', '-nu copy -3', 'Higgs_10_6')
+         1 ('Higgs_10_6', 'e^c copy 2', 'nu copy 3')
+         1 ('-e^c copy -3', '-nu copy -4', 'Higgs_10_6')
+         1 ('-e copy -1', '-e^c copy -3', 'Higgs_10_6')
+         1 ('-e copy -2', '-e^c copy -4', 'Higgs_10_6')
+         1 ('-e copy -3', '-e^c copy -2', 'Higgs_10_6')
+         1 ('Higgs_10_6', 'e^c copy 2', 'nu copy 1')
+         1 ('Higgs_10_6', 'e copy 1', 'e^c copy 3')
+         1 ('-e^c copy -1', '-nu copy -2', 'Higgs_10_6')
+         1 ('Higgs_10_6', 'e^c copy 1', 'nu copy 4')
+         1 ('-e copy -1', '-e^c copy -2', 'Higgs_10_6')
+         1 ('Higgs_10_6', 'e copy 3', 'e^c copy 1')
+         1 ('-e^c copy -1', '-nu copy -4', 'Higgs_10_6')
+         1 ('-e^c copy -4', '-nu copy -3', 'Higgs_10_6')
+         1 ('-e copy -1', '-e^c copy -4', 'Higgs_10_6')
+         1 ('Higgs_10_6', 'e copy 2', 'e^c copy 3')
+         1 ('-e copy -4', '-e^c copy -2', 'Higgs_10_6')
+         1 ('Higgs_10_6', 'e copy 4', 'e^c copy 3')
+         1 ('-e^c copy -4', '-nu copy -2', 'Higgs_10_6')
+         1 ('-e^c copy -3', '-nu copy -2', 'Higgs_10_6')
+         1 ('-e copy -2', '-e^c copy -1', 'Higgs_10_6')
+         1 ('Higgs_10_6', 'e^c copy 1', 'nu copy 2')
+         1 ('Higgs_10_6', 'e^c copy 3', 'nu copy 1')
+         1 ('-e copy -2', '-e^c copy -3', 'Higgs_10_6')
+         1 ('-e copy -3', '-e^c copy -4', 'Higgs_10_6')
+         1 ('Higgs_10_6', 'e^c copy 4', 'nu copy 2')
+         1 ('-e^c copy -1', '-nu copy -3', 'Higgs_10_6')
+         1 ('-e^c copy -2', '-nu copy -4', 'Higgs_10_6')
+         1 ('Higgs_10_6', 'e^c copy 3', 'nu copy 4')
+         1 ('-e^c copy -3', '-nu copy -1', 'Higgs_10_6')
+         1 ('Higgs_10_6', 'e^c copy 4', 'nu copy 1')
+         1 ('-e copy -3', '-e^c copy -1', 'Higgs_10_6')
+         1 ('Higgs_10_6', 'e^c copy 4', 'nu copy 3')
+         1 ('Higgs_10_6', 'e copy 2', 'e^c copy 4')
+         1 ('-e copy -4', '-e^c copy -3', 'Higgs_10_6')
+         1 ('Higgs_10_6', 'e copy 3', 'e^c copy 2')
+         1 ('-e^c copy -4', '-nu copy -1', 'Higgs_10_6')
+         1 ('Higgs_10_6', 'e^c copy 2', 'nu copy 4')
+         1 ('Higgs_10_6', 'e copy 4', 'e^c copy 2')
+
+== 4. closed fours
+OK   4 30 closed fours; A: two Lbar(Q=1) on one perfect matching of the four places other than k and two Lbar(Q=0) on another, sum 2 e^c_k; 3 x 2 = 6 a place; no closed three inside | {('Lbar(Q=0)', 'Lbar(Q=0)', 'Lbar(Q=1)', 'Lbar(Q=1)'): 30}
+OK   4 each member of a closed four at k is in exactly one mass triangle at k (its partner is the other kind on the complementary pair, never in the four): 4 a four | {4: 30}
+   at one place: mass triangles 6 , closed fours 6 , nucleon roots with product +1 with it: 12
+OK   4 a closed four = two mass triangles at k with their neutral legs exchanged for the other neutral pair of the same sum: n + n' = n~ + n~' (n~ the mass partners of p, p', on the slots of p', p)
+   through g, older names of the 30 fours:
+         6 ('Higgs_10_6', 'Higgs_10_6', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x other_triplet_or_10_6')
+         1 ('-e copy -1', '-nu copy -2', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 4')
+         1 ('-e copy -1', '-nu copy -3', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 4')
+         1 ('-e copy -4', '-nu copy -3', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 1')
+         1 ('-e copy -4', '-nu copy -2', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 1')
+         1 ('-e copy -2', '-nu copy -1', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 4')
+         1 ('-e copy -2', '-nu copy -3', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 4')
+         1 ('-e copy -4', '-nu copy -3', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 2')
+         1 ('-e copy -4', '-nu copy -1', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 2')
+         1 ('-e copy -3', '-nu copy -1', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 4')
+         1 ('-e copy -3', '-nu copy -2', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 4')
+         1 ('-e copy -3', '-nu copy -4', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 1')
+         1 ('-e copy -3', '-nu copy -2', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 1')
+         1 ('-e copy -3', '-nu copy -4', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 2')
+         1 ('-e copy -3', '-nu copy -1', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 2')
+         1 ('-e copy -4', '-nu copy -2', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 3')
+         1 ('-e copy -4', '-nu copy -1', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 3')
+         1 ('-e copy -2', '-nu copy -4', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 1')
+         1 ('-e copy -2', '-nu copy -3', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 1')
+         1 ('-e copy -1', '-nu copy -4', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 2')
+         1 ('-e copy -1', '-nu copy -3', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 2')
+         1 ('-e copy -2', '-nu copy -4', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 3')
+         1 ('-e copy -2', '-nu copy -1', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 3')
+         1 ('-e copy -1', '-nu copy -4', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 3')
+         1 ('-e copy -1', '-nu copy -2', 'Higgs_10_6', 'Higgs_10_6', '-> 2 x e^c copy 3')
+
+== 5. the tick
+OK   5 A: S_e + S_o = f = -6 Y on all 240 roots
+OK   5 A: S_e - S_o = -30 T3 on all 240 roots (N's kind is weak isospin; with Y, the electric charge) | {'-1/2': [15], '0': [0], '-1': [30], '1/2': [-15], '1': [-30]}
+OK   5 so (S_e, S_o) = (-3Y - 15 T3, -3Y + 15 T3) on all 240
+OK   5 the tick flips T3 and keeps Y on all 240 (A)
+OK   5 sigma = <a, c> = 2 T3 (A) on all 240
+   B raw: S_e - S_o by older T3: {'0': [-15, 0, 15], '-1/2': [-15, 0, 15, 30], '1/2': [-30, -15, 0, 15], '-1': [15], '1': [-15]}
+   B raw: f by older Y: {'0': [-4, -3, -2, -1, 1, 2, 3, 4], '1': [-5, -4, -3, -2, -1], '1/6': [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5], '-2/3': [-2, -1, 0, 1, 2, 3, 4, 5, 6], '1/3': [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4], '-1/2': [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6], '1/2': [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3], '-1/3': [-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6], '2/3': [-6, -5, -4, -3, -2, -1, 0, 1, 2], '-1/6': [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6], '5/6': [-6, -4, -3, -2, -1, 1], '-1': [1, 2, 3, 4, 5], '-5/6': [-1, 1, 2, 3, 4, 6]}
+OK   5 B raw: neither kind nor day sum is a function of the older T3, Y
+   place     f = [-6]  EO = [(-3, -3)]  orbit [5]  A: Y ['1'] T3 ['0']
+   proton    f = [-3]  EO = [(-9, 6)]  orbit [10]  A: Y ['1/2'] T3 ['1/2']
+   neutron   f = [-3]  EO = [(6, -9)]  orbit [10]  A: Y ['1/2'] T3 ['-1/2']
+   electron  f = [3]  EO = [(9, -6)]  orbit [10]  A: Y ['-1/2'] T3 ['-1/2']
+   neutrino  f = [3]  EO = [(-6, 9)]  orbit [10]  A: Y ['-1/2'] T3 ['1/2']
+   mover     f = [0]  EO = [(0, 0)]  orbit [5]  A: Y ['0'] T3 ['0']
+   c         f = [0]  EO = [(-15, 15)]  orbit [2]  A: Y ['0'] T3 ['1']
+   joiner    f = [-5]  EO = [(-10, 5), (5, -10)]  orbit [6]  A: Y ['5/6'] T3 ['-1/2', '1/2']
+   tick on ring places (A): {0: 1, 1: 2, 2: 3, 3: 4, 4: 0}
+   via g: matter roots (older names) whose copy the tick keeps: 0 of 128
+
+== 1b. the hub-less turn H (CRY-981) and its five
+   distinct hub-less turns: 16
+      16 x  five kept by H, older names: ('-e^c copy -4', '-nu^c copy -4', 'room_carrier', 'room_carrier', 'room_carrier') | in common with N's places: 0 | with their opposites: 0
+      16 x  five kept by H, older names: ('e^c copy 4', 'nu^c copy 4', 'room_carrier', 'room_carrier', 'room_carrier') | in common with N's places: 0 | with their opposites: 0
+
+FAILED checks: []

@@ -1,0 +1,939 @@
+=== (1) one E8, unbounded
+
+1_none
+         [0,30) same_first        146 ev  chi2/dof   1.044  fires      4 / eq      15.2  dep  -73.69 %  z   -3.06
+         [0,30) same_repeat       140 ev  chi2/dof   1.014  fires     20 / eq      13.8  dep  +44.95 %  z   +1.77
+         [0,30) comoving          349 ev  chi2/dof   1.335  fires      0 / eq      21.4  dep -100.00 %  z   -4.87
+         [0,30) 4 links       fires 96 / eq 201.73  dep -52.41 %  z -7.88
+        [30,90) same_first         22 ev  chi2/dof   0.995  fires     22 / eq       2.5  dep +786.85 %  z  +13.19
+        [30,90) same_repeat       127 ev  chi2/dof    1.12  fires     82 / eq      14.4  dep +470.12 %  z  +19.01
+        [30,90) comoving         3207 ev  chi2/dof   3.985  fires     14 / eq     207.3  dep  -93.25 %  z  -14.16
+        [30,90) 4 links       fires 472 / eq 896.56  dep -47.35 %  z -14.97
+       [90,300) comoving        11592 ev  chi2/dof   13.68  fires     56 / eq     758.6  dep  -92.62 %  z  -26.94
+       [90,300) 4 links       fires 224 / eq 3034.26  dep -92.62 %  z -53.88
+      [300,900) comoving        33120 ev  chi2/dof  38.166  fires    160 / eq    2167.3  dep  -92.62 %  z  -45.53
+      [300,900) 4 links       fires 640 / eq 8669.33  dep -92.62 %  z -91.07
+     [900,3000) comoving       115920 ev  chi2/dof 132.609  fires    560 / eq    7585.7  dep  -92.62 %  z  -85.18
+     [900,3000) 4 links       fires 2240 / eq 30342.65  dep -92.62 %  z -170.37
+
+1_L
+         [0,30) same_first        145 ev  chi2/dof   1.044  fires      3 / eq      15.0  dep  -80.06 %  z   -3.30
+         [0,30) same_repeat       140 ev  chi2/dof   1.014  fires     20 / eq      13.8  dep  +44.95 %  z   +1.77
+         [0,30) comoving          347 ev  chi2/dof   1.312  fires      0 / eq      21.2  dep -100.00 %  z   -4.85
+         [0,30) 4 links       fires 92 / eq 200.23  dep -54.05 %  z -8.09
+        [30,90) same_first         78 ev  chi2/dof     1.1  fires     64 / eq       8.4  dep +659.37 %  z  +20.35
+        [30,90) same_repeat       149 ev  chi2/dof   1.079  fires     48 / eq      17.5  dep +174.75 %  z   +7.85
+        [30,90) comoving         1866 ev  chi2/dof   2.576  fires     11 / eq     126.3  dep  -91.29 %  z  -10.85
+        [30,90) 4 links       fires 492 / eq 608.79  dep -19.18 %  z -5.02
+       [90,300) same_first         73 ev  chi2/dof   0.997  fires     18 / eq       8.6  dep +110.45 %  z   +3.50
+       [90,300) same_repeat       433 ev  chi2/dof   0.969  fires     57 / eq      47.8  dep  +19.18 %  z   +1.43
+       [90,300) comoving         5246 ev  chi2/dof   7.837  fires     22 / eq     339.4  dep  -93.52 %  z  -18.21
+       [90,300) 4 links       fires 388 / eq 1583.0  dep -75.49 %  z -31.84
+      [300,900) same_first         49 ev  chi2/dof   0.997  fires      7 / eq       2.7  dep +155.94 %  z   +2.73
+      [300,900) same_repeat       569 ev  chi2/dof   1.067  fires     60 / eq      49.7  dep  +20.73 %  z   +1.58
+      [300,900) comoving        14858 ev  chi2/dof  24.624  fires      4 / eq     951.9  dep  -99.58 %  z  -32.36
+      [300,900) 4 links       fires 284 / eq 4017.51  dep -92.93 %  z -62.12
+     [900,3000) same_first         24 ev  chi2/dof   1.008  fires      2 / eq       1.1  dep  +74.84 %  z   +0.84
+     [900,3000) same_repeat       432 ev  chi2/dof   0.968  fires     30 / eq      30.1  dep   -0.31 %  z   -0.02
+     [900,3000) comoving        48464 ev  chi2/dof  80.083  fires      4 / eq    3022.9  dep  -99.87 %  z  -57.81
+     [900,3000) 4 links       fires 144 / eq 12216.67  dep -98.82 %  z -115.00
+
+1_O
+         [0,30) same_first        146 ev  chi2/dof   1.044  fires      4 / eq      15.2  dep  -73.69 %  z   -3.06
+         [0,30) same_repeat       140 ev  chi2/dof   1.014  fires     20 / eq      13.8  dep  +44.95 %  z   +1.77
+         [0,30) comoving          352 ev  chi2/dof    1.32  fires      0 / eq      22.2  dep -100.00 %  z   -4.97
+         [0,30) 4 links       fires 96 / eq 204.71  dep -53.11 %  z -8.05
+        [30,90) same_first         96 ev  chi2/dof   1.063  fires     56 / eq       9.1  dep +516.07 %  z  +16.56
+        [30,90) same_repeat        95 ev  chi2/dof   1.151  fires     35 / eq      10.1  dep +247.13 %  z   +8.36
+        [30,90) comoving         1740 ev  chi2/dof   2.849  fires      3 / eq     120.5  dep  -97.51 %  z  -11.31
+        [30,90) 4 links       fires 382 / eq 540.48  dep -29.32 %  z -7.21
+       [90,300) comoving         4760 ev  chi2/dof   8.931  fires      0 / eq     338.3  dep -100.00 %  z  -19.38
+       [90,300) 4 links       fires 0 / eq 1245.95  dep -100.00 %  z -37.18
+      [300,900) comoving        13600 ev  chi2/dof  24.606  fires      0 / eq     966.5  dep -100.00 %  z  -32.76
+      [300,900) 4 links       fires 0 / eq 3559.87  dep -100.00 %  z -62.84
+     [900,3000) comoving        47600 ev  chi2/dof  84.833  fires      0 / eq    3382.6  dep -100.00 %  z  -61.29
+     [900,3000) 4 links       fires 0 / eq 12459.54  dep -100.00 %  z -117.56
+
+=== (2a) one E8 on the quotient torus (regular raster)
+
+2a_one_E8_torus3_armL
+         [0,30) same_first         26 ev  chi2/dof   0.999  fires      0 / eq       1.6  dep -100.00 %  z   -1.32
+         [0,30) same_repeat         6 ev  chi2/dof   0.998  fires      0 / eq       0.3  dep -100.00 %  z   -0.55
+         [0,30) comoving           18 ev  chi2/dof   0.997  fires      0 / eq       1.4  dep -100.00 %  z   -1.26
+         [0,30) 4 links       fires 0 / eq 13.14  dep -100.00 %  z -3.81
+        [30,90) same_first         70 ev  chi2/dof   0.995  fires      0 / eq       6.9  dep -100.00 %  z   -2.83
+        [30,90) same_repeat        42 ev  chi2/dof   0.975  fires      0 / eq       5.6  dep -100.00 %  z   -2.70
+        [30,90) comoving           30 ev  chi2/dof   1.033  fires      0 / eq       2.4  dep -100.00 %  z   -1.64
+        [30,90) 4 links       fires 0 / eq 59.82  dep -100.00 %  z -8.47
+       [90,300) same_repeat       320 ev  chi2/dof    2.23  fires      0 / eq      30.7  dep -100.00 %  z   -6.05
+       [90,300) comoving          114 ev  chi2/dof   2.506  fires      0 / eq       9.1  dep -100.00 %  z   -3.18
+       [90,300) 4 links       fires 0 / eq 159.08  dep -100.00 %  z -13.66
+      [300,900) same_repeat       976 ev  chi2/dof   6.729  fires      0 / eq      99.0  dep -100.00 %  z  -10.91
+      [300,900) comoving          318 ev  chi2/dof   5.706  fires      0 / eq      25.4  dep -100.00 %  z   -5.32
+      [300,900) 4 links       fires 0 / eq 497.62  dep -100.00 %  z -24.26
+     [900,3000) same_repeat      3344 ev  chi2/dof  22.936  fires      0 / eq     333.2  dep -100.00 %  z  -19.99
+     [900,3000) comoving         1122 ev  chi2/dof  19.734  fires      0 / eq      89.7  dep -100.00 %  z  -10.00
+     [900,3000) 4 links       fires 0 / eq 1691.37  dep -100.00 %  z -44.67
+
+2a_one_E8_torus3_armO
+         [0,30) same_first         26 ev  chi2/dof   0.999  fires      0 / eq       1.6  dep -100.00 %  z   -1.32
+         [0,30) same_repeat         6 ev  chi2/dof   0.998  fires      0 / eq       0.3  dep -100.00 %  z   -0.55
+         [0,30) comoving           18 ev  chi2/dof   0.997  fires      0 / eq       1.4  dep -100.00 %  z   -1.26
+         [0,30) 4 links       fires 0 / eq 13.14  dep -100.00 %  z -3.81
+        [30,90) same_first         70 ev  chi2/dof   0.995  fires      0 / eq       6.9  dep -100.00 %  z   -2.83
+        [30,90) same_repeat        42 ev  chi2/dof   0.975  fires      0 / eq       5.6  dep -100.00 %  z   -2.70
+        [30,90) comoving           30 ev  chi2/dof   1.033  fires      0 / eq       2.4  dep -100.00 %  z   -1.64
+        [30,90) 4 links       fires 0 / eq 59.82  dep -100.00 %  z -8.47
+       [90,300) same_repeat       320 ev  chi2/dof    2.23  fires      0 / eq      30.7  dep -100.00 %  z   -6.05
+       [90,300) comoving          114 ev  chi2/dof   2.506  fires      0 / eq       9.1  dep -100.00 %  z   -3.18
+       [90,300) 4 links       fires 0 / eq 159.08  dep -100.00 %  z -13.66
+      [300,900) same_repeat       976 ev  chi2/dof   6.729  fires      0 / eq      99.0  dep -100.00 %  z  -10.91
+      [300,900) comoving          318 ev  chi2/dof   5.706  fires      0 / eq      25.4  dep -100.00 %  z   -5.32
+      [300,900) 4 links       fires 0 / eq 497.62  dep -100.00 %  z -24.26
+     [900,3000) same_repeat      3344 ev  chi2/dof  22.936  fires      0 / eq     333.2  dep -100.00 %  z  -19.99
+     [900,3000) comoving         1122 ev  chi2/dof  19.734  fires      0 / eq      89.7  dep -100.00 %  z  -10.00
+     [900,3000) 4 links       fires 0 / eq 1691.37  dep -100.00 %  z -44.67
+
+2a_one_E8_torus4_armL
+         [0,30) same_first        103 ev  chi2/dof   1.065  fires      8 / eq      10.7  dep  -25.29 %  z   -0.93
+         [0,30) same_repeat        40 ev  chi2/dof   1.012  fires      9 / eq       4.7  dep  +91.51 %  z   +2.19
+         [0,30) comoving           30 ev  chi2/dof   0.993  fires      0 / eq       2.4  dep -100.00 %  z   -1.64
+         [0,30) 4 links       fires 68 / eq 71.3  dep -4.63 %  z -0.43
+        [30,90) same_first        146 ev  chi2/dof   0.996  fires     17 / eq      15.5  dep   +9.98 %  z   +0.42
+        [30,90) same_repeat       244 ev  chi2/dof   1.018  fires     32 / eq      26.9  dep  +19.18 %  z   +1.08
+        [30,90) comoving           46 ev  chi2/dof   1.088  fires      0 / eq       4.5  dep -100.00 %  z   -2.25
+        [30,90) 4 links       fires 196 / eq 187.43  dep +4.57 %  z +0.68
+       [90,300) same_first       1199 ev  chi2/dof   0.995  fires    155 / eq     131.0  dep  +18.36 %  z   +2.27
+       [90,300) same_repeat      1505 ev  chi2/dof   1.276  fires    196 / eq     169.1  dep  +15.88 %  z   +2.29
+       [90,300) comoving          602 ev  chi2/dof   2.228  fires      4 / eq      50.5  dep  -92.07 %  z   -6.91
+       [90,300) 4 links       fires 1420 / eq 1402.24  dep +1.27 %  z +0.52
+      [300,900) same_first       8888 ev  chi2/dof   1.007  fires    965 / eq     950.5  dep   +1.53 %  z   +0.51
+      [300,900) same_repeat     11529 ev  chi2/dof   1.911  fires   2007 / eq    1384.8  dep  +44.93 %  z  +18.53
+      [300,900) comoving          124 ev  chi2/dof   1.165  fires      5 / eq      12.3  dep  -59.52 %  z   -2.26
+      [300,900) 4 links       fires 11908 / eq 9390.39  dep +26.81 %  z +28.53
+     [900,3000) same_first       4702 ev  chi2/dof   0.999  fires    508 / eq     514.2  dep   -1.20 %  z   -0.30
+     [900,3000) same_repeat     67666 ev  chi2/dof   3.527  fires  10204 / eq    7923.3  dep  +28.79 %  z  +28.18
+     [900,3000) comoving          220 ev  chi2/dof   1.171  fires     41 / eq      30.4  dep  +34.88 %  z   +2.14
+     [900,3000) 4 links       fires 43012 / eq 33871.35  dep +26.99 %  z +54.59
+
+2a_one_E8_torus4_armO
+         [0,30) same_first         87 ev  chi2/dof    1.07  fires      7 / eq       9.2  dep  -23.50 %  z   -0.80
+         [0,30) same_repeat        20 ev  chi2/dof   0.998  fires      2 / eq       1.9  dep   +6.36 %  z   +0.09
+         [0,30) comoving           32 ev  chi2/dof   0.994  fires      0 / eq       2.1  dep -100.00 %  z   -1.51
+         [0,30) 4 links       fires 26 / eq 53.87  dep -51.73 %  z -4.23
+        [30,90) same_first         95 ev  chi2/dof   1.008  fires     11 / eq       8.5  dep  +29.55 %  z   +0.92
+        [30,90) same_repeat       172 ev  chi2/dof   1.064  fires     12 / eq      19.7  dep  -39.11 %  z   -1.94
+        [30,90) comoving           74 ev  chi2/dof    1.19  fires      0 / eq       5.8  dep -100.00 %  z   -2.53
+        [30,90) 4 links       fires 103 / eq 135.23  dep -23.83 %  z -3.01
+       [90,300) same_first        748 ev  chi2/dof   1.024  fires     91 / eq      84.2  dep   +8.14 %  z   +0.81
+       [90,300) same_repeat      1216 ev  chi2/dof   1.278  fires    163 / eq     150.6  dep   +8.24 %  z   +1.12
+       [90,300) comoving          312 ev  chi2/dof   1.737  fires      0 / eq      25.1  dep -100.00 %  z   -5.28
+       [90,300) 4 links       fires 1031 / eq 1005.9  dep +2.50 %  z +0.86
+      [300,900) same_first       6585 ev  chi2/dof   1.024  fires    794 / eq     752.7  dep   +5.48 %  z   +1.64
+      [300,900) same_repeat      8803 ev  chi2/dof   1.841  fires   1502 / eq    1099.6  dep  +36.59 %  z  +13.43
+      [300,900) comoving          419 ev  chi2/dof    2.08  fires      8 / eq      35.0  dep  -77.14 %  z   -4.81
+      [300,900) 4 links       fires 9319 / eq 7492.11  dep +24.38 %  z +23.19
+     [900,3000) same_first      11381 ev  chi2/dof   1.005  fires   1290 / eq    1244.6  dep   +3.65 %  z   +1.40
+     [900,3000) same_repeat     63211 ev  chi2/dof   3.605  fires   9530 / eq    7304.1  dep  +30.47 %  z  +28.62
+     [900,3000) comoving          381 ev  chi2/dof   1.793  fires     49 / eq      36.9  dep  +32.72 %  z   +2.13
+     [900,3000) 4 links       fires 43842 / eq 34559.22  dep +26.86 %  z +54.81
+
+2a_one_E8_torus5_armL
+         [0,30) same_first        140 ev  chi2/dof   0.993  fires      0 / eq      11.3  dep -100.00 %  z   -3.55
+         [0,30) same_repeat       102 ev  chi2/dof   1.018  fires     12 / eq       9.5  dep  +26.12 %  z   +0.86
+         [0,30) comoving          120 ev  chi2/dof   1.149  fires      0 / eq       8.5  dep -100.00 %  z   -3.07
+         [0,30) 4 links       fires 48 / eq 117.01  dep -58.98 %  z -6.76
+        [30,90) same_first        246 ev  chi2/dof   1.162  fires     12 / eq      19.7  dep  -39.03 %  z   -1.87
+        [30,90) same_repeat       274 ev  chi2/dof   1.133  fires      6 / eq      25.7  dep  -76.65 %  z   -4.23
+        [30,90) comoving          274 ev  chi2/dof   1.489  fires      0 / eq      18.8  dep -100.00 %  z   -4.56
+        [30,90) 4 links       fires 72 / eq 256.55  dep -71.94 %  z -12.39
+       [90,300) same_first       1124 ev  chi2/dof   1.021  fires    110 / eq     114.8  dep   -4.15 %  z   -0.48
+       [90,300) same_repeat      2312 ev  chi2/dof   1.256  fires     94 / eq     198.5  dep  -52.65 %  z   -7.93
+       [90,300) comoving          634 ev  chi2/dof   1.895  fires     16 / eq      43.5  dep  -63.21 %  z   -4.39
+       [90,300) 4 links       fires 880 / eq 1427.1  dep -38.34 %  z -15.48
+      [300,900) same_first       6458 ev  chi2/dof   1.008  fires    744 / eq     712.1  dep   +4.47 %  z   +1.30
+      [300,900) same_repeat      7514 ev  chi2/dof   1.009  fires    784 / eq     830.2  dep   -5.56 %  z   -1.74
+      [300,900) comoving          118 ev  chi2/dof   1.224  fires     10 / eq      14.2  dep  -29.63 %  z   -1.21
+      [300,900) 4 links       fires 6152 / eq 6226.06  dep -1.19 %  z -1.02
+     [900,3000) same_first       6144 ev  chi2/dof   0.996  fires    680 / eq     669.2  dep   +1.62 %  z   +0.45
+     [900,3000) same_repeat     42054 ev  chi2/dof   1.021  fires   4454 / eq    4600.0  dep   -3.17 %  z   -2.34
+     [900,3000) comoving          368 ev  chi2/dof   1.182  fires     32 / eq      46.6  dep  -31.29 %  z   -2.37
+     [900,3000) 4 links       fires 20664 / eq 21262.92  dep -2.82 %  z -4.46
+
+2a_one_E8_torus5_armO
+         [0,30) same_first        140 ev  chi2/dof   0.993  fires      0 / eq      11.3  dep -100.00 %  z   -3.55
+         [0,30) same_repeat       102 ev  chi2/dof   1.018  fires     12 / eq       9.5  dep  +26.12 %  z   +0.86
+         [0,30) comoving          120 ev  chi2/dof   1.149  fires      0 / eq       8.5  dep -100.00 %  z   -3.07
+         [0,30) 4 links       fires 48 / eq 117.01  dep -58.98 %  z -6.76
+        [30,90) same_first        246 ev  chi2/dof   1.162  fires     12 / eq      19.7  dep  -39.03 %  z   -1.87
+        [30,90) same_repeat       274 ev  chi2/dof   1.133  fires      6 / eq      25.7  dep  -76.65 %  z   -4.23
+        [30,90) comoving          274 ev  chi2/dof   1.489  fires      0 / eq      18.8  dep -100.00 %  z   -4.56
+        [30,90) 4 links       fires 72 / eq 256.55  dep -71.94 %  z -12.39
+       [90,300) same_first        556 ev  chi2/dof   1.053  fires     54 / eq      57.1  dep   -5.40 %  z   -0.44
+       [90,300) same_repeat      2022 ev  chi2/dof   1.357  fires     68 / eq     169.1  dep  -59.79 %  z   -8.25
+       [90,300) comoving          902 ev  chi2/dof   2.235  fires      8 / eq      59.5  dep  -86.55 %  z   -7.03
+       [90,300) 4 links       fires 582 / eq 1188.74  dep -51.04 %  z -18.84
+      [300,900) same_first       5910 ev  chi2/dof   1.036  fires    638 / eq     624.0  dep   +2.24 %  z   +0.61
+      [300,900) same_repeat      7120 ev  chi2/dof   1.058  fires    602 / eq     724.8  dep  -16.94 %  z   -4.93
+      [300,900) comoving          578 ev  chi2/dof   1.702  fires      6 / eq      34.2  dep  -82.45 %  z   -5.07
+      [300,900) 4 links       fires 5324 / eq 5694.17  dep -6.50 %  z -5.33
+     [900,3000) same_first      10986 ev  chi2/dof   1.031  fires   1376 / eq    1198.5  dep  +14.82 %  z   +5.58
+     [900,3000) same_repeat     38305 ev  chi2/dof    1.01  fires   4007 / eq    4160.3  dep   -3.68 %  z   -2.58
+     [900,3000) comoving          259 ev  chi2/dof   1.673  fires     39 / eq      24.7  dep  +57.84 %  z   +3.06
+     [900,3000) 4 links       fires 21922 / eq 21554.21  dep +1.71 %  z +2.73
+
+2a_one_E8_torus6_armL
+         [0,30) same_first        173 ev  chi2/dof   1.019  fires      7 / eq      18.8  dep  -62.83 %  z   -2.96
+         [0,30) same_repeat        86 ev  chi2/dof   1.014  fires     10 / eq       8.8  dep  +13.80 %  z   +0.44
+         [0,30) comoving          178 ev  chi2/dof   1.107  fires      0 / eq      14.1  dep -100.00 %  z   -3.96
+         [0,30) 4 links       fires 68 / eq 167.05  dep -59.29 %  z -8.20
+        [30,90) same_first        538 ev  chi2/dof   1.028  fires     58 / eq      54.8  dep   +5.85 %  z   +0.47
+        [30,90) same_repeat       473 ev  chi2/dof   1.028  fires     49 / eq      46.1  dep   +6.21 %  z   +0.46
+        [30,90) comoving          573 ev  chi2/dof   1.857  fires      2 / eq      43.5  dep  -95.40 %  z   -6.63
+        [30,90) 4 links       fires 436 / eq 577.6  dep -24.51 %  z -6.34
+       [90,300) same_first       1749 ev  chi2/dof   1.031  fires    256 / eq     192.4  dep  +33.08 %  z   +5.00
+       [90,300) same_repeat      1587 ev  chi2/dof   1.083  fires    227 / eq     175.9  dep  +29.04 %  z   +4.21
+       [90,300) comoving          599 ev  chi2/dof   2.758  fires      3 / eq      49.3  dep  -93.91 %  z   -6.95
+       [90,300) 4 links       fires 1944 / eq 1670.29  dep +16.39 %  z +7.28
+      [300,900) same_first       3647 ev  chi2/dof   0.995  fires    416 / eq     400.4  dep   +3.89 %  z   +0.85
+      [300,900) same_repeat      5888 ev  chi2/dof   1.278  fires    904 / eq     679.4  dep  +33.05 %  z   +9.45
+      [300,900) comoving           85 ev  chi2/dof   1.208  fires      6 / eq       7.0  dep  -14.94 %  z   -0.43
+      [300,900) 4 links       fires 5304 / eq 4347.57  dep +22.00 %  z +15.87
+     [900,3000) same_first       6604 ev  chi2/dof    1.01  fires    701 / eq     724.4  dep   -3.23 %  z   -0.94
+     [900,3000) same_repeat     28541 ev  chi2/dof    1.86  fires   4102 / eq    3296.4  dep  +24.44 %  z  +15.40
+     [900,3000) comoving          255 ev  chi2/dof   1.145  fires     58 / eq      30.8  dep  +88.45 %  z   +5.57
+     [900,3000) 4 links       fires 19444 / eq 16206.28  dep +19.98 %  z +27.87
+
+2a_one_E8_torus6_armO
+         [0,30) same_first        161 ev  chi2/dof   1.023  fires     10 / eq      15.8  dep  -36.90 %  z   -1.57
+         [0,30) same_repeat        82 ev  chi2/dof   1.016  fires      9 / eq       8.2  dep   +9.10 %  z   +0.28
+         [0,30) comoving          185 ev  chi2/dof    1.08  fires      0 / eq      14.0  dep -100.00 %  z   -3.94
+         [0,30) 4 links       fires 70 / eq 153.15  dep -54.29 %  z -7.18
+        [30,90) same_first        388 ev  chi2/dof   1.029  fires     36 / eq      36.7  dep   -1.84 %  z   -0.12
+        [30,90) same_repeat       520 ev  chi2/dof    1.03  fires     51 / eq      53.6  dep   -4.89 %  z   -0.39
+        [30,90) comoving          480 ev  chi2/dof   1.705  fires      1 / eq      38.1  dep  -97.38 %  z   -6.33
+        [30,90) 4 links       fires 331 / eq 506.28  dep -34.62 %  z -8.36
+       [90,300) same_first       1702 ev  chi2/dof   1.029  fires    249 / eq     186.3  dep  +33.67 %  z   +4.99
+       [90,300) same_repeat      2403 ev  chi2/dof   1.242  fires    222 / eq     247.9  dep  -10.45 %  z   -1.80
+       [90,300) comoving          878 ev  chi2/dof   3.751  fires      4 / eq      78.0  dep  -94.87 %  z   -8.84
+       [90,300) 4 links       fires 1837 / eq 2055.72  dep -10.64 %  z -5.21
+      [300,900) same_first       5097 ev  chi2/dof   1.028  fires    685 / eq     574.1  dep  +19.31 %  z   +5.03
+      [300,900) same_repeat      6273 ev  chi2/dof   1.297  fires    863 / eq     718.2  dep  +20.16 %  z   +5.94
+      [300,900) comoving          694 ev  chi2/dof   3.598  fires     11 / eq      67.5  dep  -83.69 %  z   -7.26
+      [300,900) 4 links       fires 5955 / eq 5362.71  dep +11.04 %  z +8.80
+     [900,3000) same_first      11527 ev  chi2/dof   1.044  fires   1362 / eq    1278.6  dep   +6.52 %  z   +2.54
+     [900,3000) same_repeat     28694 ev  chi2/dof   1.892  fires   4180 / eq    3370.4  dep  +24.02 %  z  +15.33
+     [900,3000) comoving          243 ev  chi2/dof   1.635  fires     17 / eq      11.4  dep  +49.00 %  z   +1.73
+     [900,3000) 4 links       fires 21779 / eq 18395.93  dep +18.39 %  z +27.30
+
+2a_one_E8_torus8_armL
+         [0,30) same_first        169 ev  chi2/dof   1.036  fires      1 / eq      15.4  dep  -93.52 %  z   -3.90
+         [0,30) same_repeat       160 ev  chi2/dof   1.012  fires     20 / eq      14.2  dep  +41.13 %  z   +1.64
+         [0,30) comoving          325 ev  chi2/dof   1.272  fires      0 / eq      21.1  dep -100.00 %  z   -4.83
+         [0,30) 4 links       fires 84 / eq 202.71  dep -58.56 %  z -8.82
+        [30,90) same_first        420 ev  chi2/dof   1.057  fires     64 / eq      38.8  dep  +64.90 %  z   +4.34
+        [30,90) same_repeat       509 ev  chi2/dof   1.052  fires     55 / eq      49.3  dep  +11.55 %  z   +0.87
+        [30,90) comoving         1302 ev  chi2/dof    2.31  fires      5 / eq      93.3  dep  -94.64 %  z   -9.69
+        [30,90) 4 links       fires 496 / eq 725.68  dep -31.65 %  z -9.09
+       [90,300) same_first        607 ev  chi2/dof    1.02  fires     86 / eq      68.8  dep  +25.02 %  z   +2.26
+       [90,300) same_repeat      1619 ev  chi2/dof   1.192  fires    162 / eq     169.9  dep   -4.66 %  z   -0.66
+       [90,300) comoving         2274 ev  chi2/dof   5.208  fires      7 / eq     176.2  dep  -96.03 %  z  -13.46
+       [90,300) 4 links       fires 1020 / eq 1659.62  dep -38.54 %  z -16.86
+      [300,900) same_first       1773 ev  chi2/dof   1.039  fires    221 / eq     200.7  dep  +10.12 %  z   +1.56
+      [300,900) same_repeat      3561 ev  chi2/dof   1.207  fires    488 / eq     423.5  dep  +15.23 %  z   +3.43
+      [300,900) comoving         1370 ev  chi2/dof   4.973  fires     11 / eq     137.2  dep  -91.98 %  z  -11.38
+      [300,900) 4 links       fires 2880 / eq 3045.59  dep -5.44 %  z -3.26
+     [900,3000) same_first       4506 ev  chi2/dof    1.01  fires    547 / eq     503.8  dep   +8.58 %  z   +2.09
+     [900,3000) same_repeat     14574 ev  chi2/dof   1.596  fires   2198 / eq    1722.5  dep  +27.61 %  z  +12.58
+     [900,3000) comoving          319 ev  chi2/dof   1.483  fires     95 / eq      43.6  dep +118.09 %  z   +9.45
+     [900,3000) 4 links       fires 11360 / eq 9079.14  dep +25.12 %  z +26.26
+
+2a_one_E8_torus8_armO
+         [0,30) same_first        170 ev  chi2/dof   1.036  fires      2 / eq      15.6  dep  -87.17 %  z   -3.66
+         [0,30) same_repeat       160 ev  chi2/dof   1.012  fires     20 / eq      14.2  dep  +41.13 %  z   +1.64
+         [0,30) comoving          330 ev  chi2/dof   1.303  fires      0 / eq      22.0  dep -100.00 %  z   -4.95
+         [0,30) 4 links       fires 88 / eq 207.19  dep -57.53 %  z -8.76
+        [30,90) same_first        525 ev  chi2/dof   1.087  fires     60 / eq      42.7  dep  +40.50 %  z   +2.82
+        [30,90) same_repeat       606 ev  chi2/dof   1.045  fires     42 / eq      56.6  dep  -25.75 %  z   -2.07
+        [30,90) comoving          936 ev  chi2/dof   1.975  fires      1 / eq      64.0  dep  -98.44 %  z   -8.30
+        [30,90) 4 links       fires 415 / eq 675.94  dep -38.60 %  z -10.75
+       [90,300) same_first        743 ev  chi2/dof   1.046  fires     82 / eq      76.4  dep   +7.39 %  z   +0.70
+       [90,300) same_repeat      2309 ev  chi2/dof   1.251  fires    189 / eq     221.8  dep  -14.80 %  z   -2.39
+       [90,300) comoving         1772 ev  chi2/dof   5.258  fires      2 / eq     135.8  dep  -98.53 %  z  -12.09
+       [90,300) 4 links       fires 988 / eq 1743.64  dep -43.34 %  z -19.42
+      [300,900) same_first       1852 ev  chi2/dof   0.977  fires    203 / eq     200.4  dep   +1.29 %  z   +0.20
+      [300,900) same_repeat      3558 ev  chi2/dof   1.446  fires    405 / eq     388.6  dep   +4.22 %  z   +0.91
+      [300,900) comoving         3025 ev  chi2/dof  15.234  fires      5 / eq     273.4  dep  -98.17 %  z  -17.12
+      [300,900) 4 links       fires 2458 / eq 3534.76  dep -30.46 %  z -19.55
+     [900,3000) same_first       4559 ev  chi2/dof   1.048  fires    576 / eq     506.3  dep  +13.76 %  z   +3.35
+     [900,3000) same_repeat      8964 ev  chi2/dof    2.03  fires   1240 / eq    1084.1  dep  +14.38 %  z   +5.20
+     [900,3000) comoving         7383 ev  chi2/dof  46.393  fires     14 / eq     764.7  dep  -98.17 %  z  -28.71
+     [900,3000) 4 links       fires 7326 / eq 9074.5  dep -19.27 %  z -19.82
+
+2a_one_E8_torus12_armL
+         [0,30) same_first        146 ev  chi2/dof   1.044  fires      3 / eq      15.1  dep  -80.11 %  z   -3.31
+         [0,30) same_repeat       140 ev  chi2/dof   1.014  fires     20 / eq      13.8  dep  +44.95 %  z   +1.77
+         [0,30) comoving          343 ev  chi2/dof   1.332  fires      0 / eq      21.2  dep -100.00 %  z   -4.85
+         [0,30) 4 links       fires 92 / eq 200.39  dep -54.09 %  z -8.10
+        [30,90) same_first        292 ev  chi2/dof   1.072  fires     73 / eq      27.9  dep +161.76 %  z   +9.22
+        [30,90) same_repeat       482 ev  chi2/dof   1.178  fires     56 / eq      45.4  dep  +23.47 %  z   +1.69
+        [30,90) comoving         1787 ev  chi2/dof    2.59  fires      8 / eq     123.1  dep  -93.50 %  z  -10.94
+        [30,90) 4 links       fires 548 / eq 785.23  dep -30.21 %  z -8.99
+       [90,300) same_first        426 ev  chi2/dof   1.015  fires     50 / eq      46.4  dep   +7.74 %  z   +0.58
+       [90,300) same_repeat      1619 ev  chi2/dof   1.088  fires    153 / eq     178.0  dep  -14.06 %  z   -2.05
+       [90,300) comoving         3235 ev  chi2/dof    6.49  fires     11 / eq     261.9  dep  -95.80 %  z  -16.40
+       [90,300) 4 links       fires 856 / eq 1945.25  dep -56.00 %  z -26.52
+      [300,900) same_first        808 ev  chi2/dof   1.001  fires    120 / eq      91.2  dep  +31.65 %  z   +3.27
+      [300,900) same_repeat      3176 ev  chi2/dof   1.387  fires    425 / eq     366.3  dep  +16.04 %  z   +3.36
+      [300,900) comoving         5084 ev  chi2/dof  12.144  fires     52 / eq     508.1  dep  -89.77 %  z  -21.61
+      [300,900) 4 links       fires 2388 / eq 3861.97  dep -38.17 %  z -25.60
+     [900,3000) same_first       1324 ev  chi2/dof    0.99  fires    168 / eq     150.3  dep  +11.77 %  z   +1.58
+     [900,3000) same_repeat     10270 ev  chi2/dof   1.639  fires   1589 / eq    1197.3  dep  +32.71 %  z  +12.43
+     [900,3000) comoving         1373 ev  chi2/dof    3.09  fires    156 / eq     159.3  dep   -2.07 %  z   -0.29
+     [900,3000) 4 links       fires 7652 / eq 6027.86  dep +26.94 %  z +23.01
+
+2a_one_E8_torus12_armO
+         [0,30) same_first        147 ev  chi2/dof   1.044  fires      4 / eq      15.2  dep  -73.76 %  z   -3.06
+         [0,30) same_repeat       140 ev  chi2/dof   1.014  fires     20 / eq      13.8  dep  +44.95 %  z   +1.77
+         [0,30) comoving          348 ev  chi2/dof   1.282  fires      0 / eq      22.2  dep -100.00 %  z   -4.97
+         [0,30) 4 links       fires 96 / eq 204.87  dep -53.14 %  z -8.06
+        [30,90) same_first        301 ev  chi2/dof   1.123  fires     69 / eq      24.6  dep +180.18 %  z   +9.56
+        [30,90) same_repeat       572 ev  chi2/dof   1.356  fires     56 / eq      52.3  dep   +7.03 %  z   +0.55
+        [30,90) comoving         1570 ev  chi2/dof   2.738  fires      5 / eq     111.4  dep  -95.51 %  z  -10.64
+        [30,90) 4 links       fires 523 / eq 751.33  dep -30.39 %  z -8.87
+       [90,300) same_first        378 ev  chi2/dof   1.024  fires     60 / eq      38.0  dep  +57.71 %  z   +3.89
+       [90,300) same_repeat      1317 ev  chi2/dof   1.209  fires     80 / eq     126.7  dep  -36.87 %  z   -4.48
+       [90,300) comoving         2445 ev  chi2/dof   6.211  fires      1 / eq     180.3  dep  -99.45 %  z  -14.08
+       [90,300) 4 links       fires 518 / eq 1416.87  dep -63.44 %  z -25.45
+      [300,900) same_first        777 ev  chi2/dof   1.031  fires     98 / eq      89.1  dep  +10.03 %  z   +1.03
+      [300,900) same_repeat      2758 ev  chi2/dof   1.496  fires    317 / eq     317.3  dep   -0.10 %  z   -0.02
+      [300,900) comoving         5324 ev  chi2/dof  16.405  fires      5 / eq     449.1  dep  -98.89 %  z  -22.09
+      [300,900) 4 links       fires 1470 / eq 3329.26  dep -55.85 %  z -34.47
+     [900,3000) same_first       1793 ev  chi2/dof   1.001  fires    206 / eq     202.9  dep   +1.51 %  z   +0.23
+     [900,3000) same_repeat      5600 ev  chi2/dof   2.108  fires    965 / eq     709.5  dep  +36.02 %  z  +10.58
+     [900,3000) comoving        16660 ev  chi2/dof  60.782  fires      4 / eq    1455.3  dep  -99.73 %  z  -40.08
+     [900,3000) 4 links       fires 4282 / eq 9153.05  dep -53.22 %  z -54.50
+
+=== (2b) disordered plate, by K: pooled over seeds, late windows [900, 3000)
+   L12   K4        [0,30) same_first        1748 ev  chi2/dof(ev-wtd)   4.162  dep  -80.07 %  z  -11.36
+   L12   K4        [0,30) same_repeat       1664 ev  chi2/dof(ev-wtd)   4.041  dep  +42.66 %  z   +5.75
+   L12   K4        [0,30) comoving          4108 ev  chi2/dof(ev-wtd)   3.683  dep -100.00 %  z  -16.46
+   L12   K4        [0,30) cross_first         10 ev  chi2/dof(ev-wtd)   1.000  dep -100.00 %  z   -1.05
+   L12   K4        [0,30) cross_repeat         4 ev  chi2/dof(ev-wtd)   1.000  dep -100.00 %  z   -0.55
+   L12   K4       [30,90) same_first        3283 ev  chi2/dof(ev-wtd)   3.596  dep +172.62 %  z  +32.06
+   L12   K4       [30,90) same_repeat       5247 ev  chi2/dof(ev-wtd)   4.113  dep  +26.95 %  z   +6.29
+   L12   K4       [30,90) cross_first        388 ev  chi2/dof(ev-wtd)   0.996  dep  +32.65 %  z   +2.27
+   L12   K4       [30,90) cross_repeat        89 ev  chi2/dof(ev-wtd)   0.998  dep  -27.45 %  z   -0.83
+   L12   K4       [30,90) comoving         20562 ev  chi2/dof(ev-wtd)   8.876  dep  -93.75 %  z  -36.46
+   L12   K4      [90,300) same_first        5278 ev  chi2/dof(ev-wtd)   1.394  dep   -3.13 %  z   -0.78
+   L12   K4      [90,300) same_repeat       9549 ev  chi2/dof(ev-wtd)   1.769  dep  -17.85 %  z   -5.98
+   L12   K4      [90,300) cross_first       3823 ev  chi2/dof(ev-wtd)   1.005  dep   +5.95 %  z   +1.31
+   L12   K4      [90,300) cross_repeat      1003 ev  chi2/dof(ev-wtd)   0.995  dep  -13.05 %  z   -1.45
+   L12   K4      [90,300) comoving         26504 ev  chi2/dof(ev-wtd)  14.741  dep  -95.70 %  z  -45.34
+   L12   K4     [300,900) same_first        9198 ev  chi2/dof(ev-wtd)   0.999  dep   +9.74 %  z   +3.32
+   L12   K4     [300,900) same_repeat      16129 ev  chi2/dof(ev-wtd)   1.027  dep   -3.88 %  z   -1.73
+   L12   K4     [300,900) cross_first      18591 ev  chi2/dof(ev-wtd)   1.008  dep   +5.20 %  z   +2.53
+   L12   K4     [300,900) cross_repeat      3937 ev  chi2/dof(ev-wtd)   1.017  dep  -22.51 %  z   -5.02
+   L12   K4     [300,900) comoving         13127 ev  chi2/dof(ev-wtd)  11.371  dep  -84.44 %  z  -30.80
+   L12   K4    [900,3000) same_first       25362 ev  chi2/dof(ev-wtd)   1.000  dep   +4.31 %  z   +2.42
+   L12   K4    [900,3000) same_repeat      13259 ev  chi2/dof(ev-wtd)   1.003  dep   -6.01 %  z   -2.41
+   L12   K4    [900,3000) cross_first      79330 ev  chi2/dof(ev-wtd)   1.009  dep   +5.85 %  z   +5.80
+   L12   K4    [900,3000) cross_repeat     19109 ev  chi2/dof(ev-wtd)   1.030  dep  -14.30 %  z   -6.94
+   L12   K4    [900,3000) comoving           636 ev  chi2/dof(ev-wtd)   1.116  dep  +12.89 %  z   +1.09
+   L12  K16        [0,30) same_first        6684 ev  chi2/dof(ev-wtd)  14.220  dep  -77.00 %  z  -21.31
+   L12  K16        [0,30) same_repeat       6055 ev  chi2/dof(ev-wtd)  14.366  dep  +39.11 %  z  +10.05
+   L12  K16        [0,30) cross_first        640 ev  chi2/dof(ev-wtd)   1.017  dep   -1.22 %  z   -0.10
+   L12  K16        [0,30) cross_repeat       122 ev  chi2/dof(ev-wtd)   0.993  dep   -9.67 %  z   -0.34
+   L12  K16        [0,30) comoving         14940 ev  chi2/dof(ev-wtd)  11.973  dep -100.00 %  z  -31.29
+   L12  K16       [30,90) same_first        9369 ev  chi2/dof(ev-wtd)   4.141  dep +218.54 %  z  +67.66
+   L12  K16       [30,90) same_repeat      12697 ev  chi2/dof(ev-wtd)   5.536  dep  +53.42 %  z  +19.67
+   L12  K16       [30,90) cross_first      13966 ev  chi2/dof(ev-wtd)   1.047  dep   +2.71 %  z   +1.12
+   L12  K16       [30,90) cross_repeat      3449 ev  chi2/dof(ev-wtd)   1.057  dep  -43.38 %  z   -8.61
+   L12  K16       [30,90) comoving         56134 ev  chi2/dof(ev-wtd)  22.958  dep  -92.43 %  z  -59.07
+   L12  K16      [90,300) same_first       16224 ev  chi2/dof(ev-wtd)   1.042  dep  +11.22 %  z   +4.89
+   L12  K16      [90,300) same_repeat      13730 ev  chi2/dof(ev-wtd)   1.151  dep   +0.32 %  z   +0.13
+   L12  K16      [90,300) cross_first     111544 ev  chi2/dof(ev-wtd)   1.013  dep   +3.57 %  z   +4.20
+   L12  K16      [90,300) cross_repeat     18065 ev  chi2/dof(ev-wtd)   1.046  dep  -27.05 %  z  -12.66
+   L12  K16      [90,300) comoving         28993 ev  chi2/dof(ev-wtd)  14.518  dep  -86.40 %  z  -40.68
+   L12  K16     [300,900) same_first       28782 ev  chi2/dof(ev-wtd)   1.004  dep   +5.04 %  z   +2.99
+   L12  K16     [300,900) same_repeat       9068 ev  chi2/dof(ev-wtd)   1.008  dep   -2.78 %  z   -0.92
+   L12  K16     [300,900) cross_first     425571 ev  chi2/dof(ev-wtd)   1.011  dep   +2.22 %  z   +5.06
+   L12  K16     [300,900) cross_repeat     60348 ev  chi2/dof(ev-wtd)   1.114  dep  -20.11 %  z  -17.31
+   L12  K16     [300,900) comoving          2394 ev  chi2/dof(ev-wtd)   2.154  dep  -53.61 %  z   -8.57
+   L12  K16    [900,3000) same_first       94107 ev  chi2/dof(ev-wtd)   1.004  dep   +2.63 %  z   +2.82
+   L12  K16    [900,3000) same_repeat      20670 ev  chi2/dof(ev-wtd)   1.020  dep  -11.55 %  z   -5.81
+   L12  K16    [900,3000) cross_first    1462399 ev  chi2/dof(ev-wtd)   1.050  dep   +2.97 %  z  +12.54
+   L12  K16    [900,3000) cross_repeat    277654 ev  chi2/dof(ev-wtd)   1.266  dep  -14.28 %  z  -26.37
+   L12  K16    [900,3000) comoving           400 ev  chi2/dof(ev-wtd)   1.110  dep  -11.58 %  z   -0.74
+   L12  K48        [0,30) same_first       11916 ev  chi2/dof(ev-wtd)  27.484  dep  -64.62 %  z  -23.80
+   L12  K48        [0,30) same_repeat       9028 ev  chi2/dof(ev-wtd)  28.525  dep  +25.94 %  z   +8.15
+   L12  K48        [0,30) cross_first       3600 ev  chi2/dof(ev-wtd)   1.089  dep   -3.01 %  z   -0.61
+   L12  K48        [0,30) cross_repeat       462 ev  chi2/dof(ev-wtd)   1.082  dep  -28.10 %  z   -2.01
+   L12  K48        [0,30) comoving         24325 ev  chi2/dof(ev-wtd)  28.192  dep -100.00 %  z  -40.06
+   L12  K48       [30,90) same_first       10726 ev  chi2/dof(ev-wtd)   4.730  dep +272.61 %  z  +93.20
+   L12  K48       [30,90) same_repeat       9365 ev  chi2/dof(ev-wtd)   7.601  dep +131.81 %  z  +43.26
+   L12  K48       [30,90) cross_first     100436 ev  chi2/dof(ev-wtd)   1.089  dep   +1.48 %  z   +1.65
+   L12  K48       [30,90) cross_repeat     11821 ev  chi2/dof(ev-wtd)   1.099  dep  -30.68 %  z  -11.52
+   L12  K48       [30,90) comoving         62669 ev  chi2/dof(ev-wtd)  39.678  dep  -91.06 %  z  -61.47
+   L12  K48      [90,300) same_first       18832 ev  chi2/dof(ev-wtd)   1.055  dep  +13.72 %  z   +6.48
+   L12  K48      [90,300) same_repeat       6341 ev  chi2/dof(ev-wtd)   1.070  dep   +9.22 %  z   +2.58
+   L12  K48      [90,300) cross_first     634633 ev  chi2/dof(ev-wtd)   1.018  dep   +2.14 %  z   +5.98
+   L12  K48      [90,300) cross_repeat     51736 ev  chi2/dof(ev-wtd)   1.185  dep  -22.20 %  z  -17.59
+   L12  K48      [90,300) comoving         12450 ev  chi2/dof(ev-wtd)   9.584  dep  -77.50 %  z  -25.43
+   L12  K48     [300,900) same_first       41382 ev  chi2/dof(ev-wtd)   1.001  dep   +3.38 %  z   +2.40
+   L12  K48     [300,900) same_repeat       4198 ev  chi2/dof(ev-wtd)   1.003  dep  -14.97 %  z   -3.37
+   L12  K48     [300,900) cross_first    1985204 ev  chi2/dof(ev-wtd)   1.048  dep   +1.85 %  z   +9.14
+   L12  K48     [300,900) cross_repeat    166851 ev  chi2/dof(ev-wtd)   1.462  dep  -19.32 %  z  -27.60
+   L12  K48     [300,900) comoving           698 ev  chi2/dof(ev-wtd)   1.422  dep  -56.60 %  z   -5.14
+   L12  K48    [900,3000) same_first      140130 ev  chi2/dof(ev-wtd)   0.999  dep   +0.99 %  z   +1.29
+   L12  K48    [900,3000) same_repeat      19395 ev  chi2/dof(ev-wtd)   1.020  dep  -11.64 %  z   -5.66
+   L12  K48    [900,3000) cross_first    6730907 ev  chi2/dof(ev-wtd)   1.123  dep   +1.75 %  z  +15.83
+   L12  K48    [900,3000) cross_repeat    822303 ev  chi2/dof(ev-wtd)   2.064  dep  -13.89 %  z  -44.04
+   L12  K48    [900,3000) comoving           827 ev  chi2/dof(ev-wtd)   0.985  dep  -18.13 %  z   -1.91
+    L8   K1        [0,30) same_first         507 ev  chi2/dof(ev-wtd)   1.036  dep  -93.52 %  z   -6.67
+    L8   K1        [0,30) same_repeat        480 ev  chi2/dof(ev-wtd)   1.012  dep  +41.14 %  z   +2.81
+    L8   K1        [0,30) comoving           975 ev  chi2/dof(ev-wtd)   1.293  dep -100.00 %  z   -8.22
+    L8   K1       [30,90) same_first        1260 ev  chi2/dof(ev-wtd)   1.057  dep  +64.91 %  z   +7.35
+    L8   K1       [30,90) same_repeat       1527 ev  chi2/dof(ev-wtd)   1.052  dep  +11.54 %  z   +1.48
+    L8   K1       [30,90) comoving          3906 ev  chi2/dof(ev-wtd)   2.313  dep  -94.64 %  z  -16.43
+    L8   K1      [90,300) same_first        1821 ev  chi2/dof(ev-wtd)   1.020  dep  +25.02 %  z   +3.82
+    L8   K1      [90,300) same_repeat       4857 ev  chi2/dof(ev-wtd)   1.199  dep   -4.66 %  z   -1.11
+    L8   K1      [90,300) comoving          6822 ev  chi2/dof(ev-wtd)   5.228  dep  -96.03 %  z  -22.99
+    L8   K1     [300,900) same_first        5319 ev  chi2/dof(ev-wtd)   1.034  dep  +10.13 %  z   +2.64
+    L8   K1     [300,900) same_repeat      10683 ev  chi2/dof(ev-wtd)   1.207  dep  +15.23 %  z   +5.78
+    L8   K1     [300,900) comoving          4110 ev  chi2/dof(ev-wtd)   5.016  dep  -91.98 %  z  -19.68
+    L8   K1    [900,3000) same_first       13518 ev  chi2/dof(ev-wtd)   1.008  dep   +8.59 %  z   +3.54
+    L8   K1    [900,3000) same_repeat      43722 ev  chi2/dof(ev-wtd)   1.595  dep  +27.61 %  z  +21.13
+    L8   K1    [900,3000) comoving           957 ev  chi2/dof(ev-wtd)   1.557  dep +118.09 %  z  +14.53
+    L8   K2        [0,30) same_first        1004 ev  chi2/dof(ev-wtd)   2.043  dep  -84.76 %  z   -8.52
+    L8   K2        [0,30) same_repeat        904 ev  chi2/dof(ev-wtd)   1.954  dep  +39.06 %  z   +3.67
+    L8   K2        [0,30) cross_first         16 ev  chi2/dof(ev-wtd)   0.999  dep -100.00 %  z   -1.47
+    L8   K2        [0,30) comoving          1838 ev  chi2/dof(ev-wtd)   2.053  dep -100.00 %  z  -11.34
+    L8   K2       [30,90) same_first        2428 ev  chi2/dof(ev-wtd)   1.692  dep  +73.42 %  z  +11.62
+    L8   K2       [30,90) same_repeat       2634 ev  chi2/dof(ev-wtd)   1.706  dep   +0.91 %  z   +0.15
+    L8   K2       [30,90) cross_first        166 ev  chi2/dof(ev-wtd)   0.999  dep  -30.43 %  z   -1.34
+    L8   K2       [30,90) cross_repeat        24 ev  chi2/dof(ev-wtd)   0.998  dep  -29.33 %  z   -0.53
+    L8   K2       [30,90) comoving          7372 ev  chi2/dof(ev-wtd)   4.003  dep  -96.57 %  z  -22.95
+    L8   K2      [90,300) same_first        4660 ev  chi2/dof(ev-wtd)   1.064  dep   +6.60 %  z   +1.57
+    L8   K2      [90,300) same_repeat       4176 ev  chi2/dof(ev-wtd)   1.179  dep  -27.78 %  z   -5.88
+    L8   K2      [90,300) cross_first       3272 ev  chi2/dof(ev-wtd)   1.016  dep   -9.64 %  z   -1.93
+    L8   K2      [90,300) cross_repeat       666 ev  chi2/dof(ev-wtd)   1.008  dep  -26.24 %  z   -2.38
+    L8   K2      [90,300) comoving          9038 ev  chi2/dof(ev-wtd)   6.246  dep  -98.10 %  z  -25.56
+    L8   K2     [300,900) same_first       15314 ev  chi2/dof(ev-wtd)   1.006  dep   +5.59 %  z   +2.42
+    L8   K2     [300,900) same_repeat       6548 ev  chi2/dof(ev-wtd)   1.034  dep   -8.18 %  z   -2.32
+    L8   K2     [300,900) cross_first      14428 ev  chi2/dof(ev-wtd)   0.993  dep   +2.99 %  z   +1.26
+    L8   K2     [300,900) cross_repeat      3386 ev  chi2/dof(ev-wtd)   1.005  dep   -8.83 %  z   -1.78
+    L8   K2     [300,900) comoving           988 ev  chi2/dof(ev-wtd)   1.883  dep  -12.29 %  z   -1.08
+    L8   K2    [900,3000) same_first       48104 ev  chi2/dof(ev-wtd)   1.013  dep   +4.63 %  z   +3.54
+    L8   K2    [900,3000) same_repeat      31932 ev  chi2/dof(ev-wtd)   1.003  dep   -4.76 %  z   -2.99
+    L8   K2    [900,3000) cross_first      49688 ev  chi2/dof(ev-wtd)   1.007  dep   +8.48 %  z   +6.62
+    L8   K2    [900,3000) cross_repeat     26156 ev  chi2/dof(ev-wtd)   1.028  dep   -8.16 %  z   -4.63
+    L8   K2    [900,3000) comoving           424 ev  chi2/dof(ev-wtd)   1.067  dep  +14.61 %  z   +1.13
+    L8   K4        [0,30) same_first        1952 ev  chi2/dof(ev-wtd)   3.908  dep  -92.69 %  z  -12.97
+    L8   K4        [0,30) same_repeat       1693 ev  chi2/dof(ev-wtd)   3.753  dep  +29.63 %  z   +3.82
+    L8   K4        [0,30) cross_first        108 ev  chi2/dof(ev-wtd)   0.999  dep  +36.84 %  z   +1.19
+    L8   K4        [0,30) comoving          3621 ev  chi2/dof(ev-wtd)   3.513  dep -100.00 %  z  -15.80
+    L8   K4        [0,30) cross_repeat        13 ev  chi2/dof(ev-wtd)   0.999  dep +200.75 %  z   +2.45
+    L8   K4       [30,90) same_first        4340 ev  chi2/dof(ev-wtd)   2.094  dep  +67.73 %  z  +14.39
+    L8   K4       [30,90) same_repeat       3986 ev  chi2/dof(ev-wtd)   2.090  dep   +2.72 %  z   +0.55
+    L8   K4       [30,90) cross_first       1811 ev  chi2/dof(ev-wtd)   0.992  dep   +2.63 %  z   +0.39
+    L8   K4       [30,90) cross_repeat       325 ev  chi2/dof(ev-wtd)   1.004  dep  -20.24 %  z   -1.30
+    L8   K4       [30,90) comoving         11861 ev  chi2/dof(ev-wtd)   6.101  dep  -95.77 %  z  -28.55
+    L8   K4      [90,300) same_first        9409 ev  chi2/dof(ev-wtd)   1.010  dep   +1.27 %  z   +0.43
+    L8   K4      [90,300) same_repeat       3812 ev  chi2/dof(ev-wtd)   1.102  dep   -4.59 %  z   -0.99
+    L8   K4      [90,300) cross_first      23829 ev  chi2/dof(ev-wtd)   0.999  dep   +4.45 %  z   +2.43
+    L8   K4      [90,300) cross_repeat      3674 ev  chi2/dof(ev-wtd)   0.999  dep  -15.93 %  z   -3.36
+    L8   K4      [90,300) comoving          6576 ev  chi2/dof(ev-wtd)   5.637  dep  -93.58 %  z  -21.37
+    L8   K4     [300,900) same_first       29028 ev  chi2/dof(ev-wtd)   1.005  dep   +6.66 %  z   +3.98
+    L8   K4     [300,900) same_repeat      10020 ev  chi2/dof(ev-wtd)   1.007  dep   -2.29 %  z   -0.80
+    L8   K4     [300,900) cross_first      84134 ev  chi2/dof(ev-wtd)   0.998  dep   +3.10 %  z   +3.17
+    L8   K4     [300,900) cross_repeat     17000 ev  chi2/dof(ev-wtd)   1.014  dep  -11.32 %  z   -5.18
+    L8   K4     [300,900) comoving          1132 ev  chi2/dof(ev-wtd)   1.411  dep  -35.41 %  z   -4.00
+    L8   K4    [900,3000) same_first       91867 ev  chi2/dof(ev-wtd)   1.003  dep   +2.02 %  z   +2.14
+    L8   K4    [900,3000) same_repeat      48885 ev  chi2/dof(ev-wtd)   0.998  dep   -5.10 %  z   -3.96
+    L8   K4    [900,3000) cross_first     283883 ev  chi2/dof(ev-wtd)   1.009  dep   +2.51 %  z   +4.69
+    L8   K4    [900,3000) cross_repeat    135017 ev  chi2/dof(ev-wtd)   1.023  dep   -5.41 %  z   -6.95
+    L8   K4    [900,3000) comoving           289 ev  chi2/dof(ev-wtd)   1.282  dep  -55.68 %  z   -3.19
+    L8   K8        [0,30) same_first        3526 ev  chi2/dof(ev-wtd)   6.587  dep  -86.47 %  z  -16.37
+    L8   K8        [0,30) same_repeat       2798 ev  chi2/dof(ev-wtd)   6.036  dep  +35.64 %  z   +5.99
+    L8   K8        [0,30) cross_first        557 ev  chi2/dof(ev-wtd)   0.997  dep   -0.33 %  z   -0.03
+    L8   K8        [0,30) cross_repeat        70 ev  chi2/dof(ev-wtd)   1.016  dep  +47.26 %  z   +1.37
+    L8   K8        [0,30) comoving          6361 ev  chi2/dof(ev-wtd)   5.642  dep -100.00 %  z  -20.86
+    L8   K8       [30,90) same_first        7446 ev  chi2/dof(ev-wtd)   2.308  dep  +75.94 %  z  +21.24
+    L8   K8       [30,90) same_repeat       5190 ev  chi2/dof(ev-wtd)   2.245  dep  +22.75 %  z   +5.21
+    L8   K8       [30,90) cross_first      11796 ev  chi2/dof(ev-wtd)   1.016  dep   +4.68 %  z   +1.80
+    L8   K8       [30,90) cross_repeat      1555 ev  chi2/dof(ev-wtd)   1.017  dep  -26.31 %  z   -3.57
+    L8   K8       [30,90) comoving         17143 ev  chi2/dof(ev-wtd)   8.474  dep  -95.71 %  z  -34.19
+    L8   K8      [90,300) same_first       16949 ev  chi2/dof(ev-wtd)   1.011  dep   +6.71 %  z   +3.06
+    L8   K8      [90,300) same_repeat       3832 ev  chi2/dof(ev-wtd)   1.065  dep  +15.36 %  z   +3.40
+    L8   K8      [90,300) cross_first     105433 ev  chi2/dof(ev-wtd)   0.998  dep   +2.70 %  z   +3.08
+    L8   K8      [90,300) cross_repeat     11289 ev  chi2/dof(ev-wtd)   1.011  dep  -18.92 %  z   -7.03
+    L8   K8      [90,300) comoving          4315 ev  chi2/dof(ev-wtd)   3.484  dep  -83.15 %  z  -14.85
+    L8   K8     [300,900) same_first       53211 ev  chi2/dof(ev-wtd)   0.997  dep   +0.97 %  z   +0.78
+    L8   K8     [300,900) same_repeat      10623 ev  chi2/dof(ev-wtd)   1.008  dep   -7.05 %  z   -2.54
+    L8   K8     [300,900) cross_first     372621 ev  chi2/dof(ev-wtd)   1.015  dep   +1.69 %  z   +3.59
+    L8   K8     [300,900) cross_repeat     56022 ev  chi2/dof(ev-wtd)   1.048  dep  -10.68 %  z   -8.83
+    L8   K8     [300,900) comoving          1428 ev  chi2/dof(ev-wtd)   1.921  dep  -77.82 %  z  -10.03
+    L8   K8    [900,3000) same_first      155867 ev  chi2/dof(ev-wtd)   0.994  dep   +2.22 %  z   +3.07
+    L8   K8    [900,3000) same_repeat      65020 ev  chi2/dof(ev-wtd)   1.001  dep   -4.03 %  z   -3.59
+    L8   K8    [900,3000) cross_first    1123566 ev  chi2/dof(ev-wtd)   1.012  dep   +1.55 %  z   +5.76
+    L8   K8    [900,3000) cross_repeat    430556 ev  chi2/dof(ev-wtd)   1.057  dep   -4.27 %  z   -9.79
+    L8   K8    [900,3000) comoving           178 ev  chi2/dof(ev-wtd)   1.001  dep   -7.77 %  z   -0.40
+    L8  K16        [0,30) same_first        6027 ev  chi2/dof(ev-wtd)   7.575  dep  -65.70 %  z  -16.32
+    L8  K16        [0,30) same_repeat       3915 ev  chi2/dof(ev-wtd)   7.698  dep  +25.52 %  z   +5.04
+    L8  K16        [0,30) cross_first       2004 ev  chi2/dof(ev-wtd)   1.018  dep  -13.05 %  z   -1.91
+    L8  K16        [0,30) cross_repeat       288 ev  chi2/dof(ev-wtd)   1.027  dep   -9.31 %  z   -0.49
+    L8  K16        [0,30) comoving          9859 ev  chi2/dof(ev-wtd)   8.265  dep -100.00 %  z  -25.90
+    L8  K16       [30,90) same_first       10412 ev  chi2/dof(ev-wtd)   2.752  dep  +85.48 %  z  +28.48
+    L8  K16       [30,90) same_repeat       5520 ev  chi2/dof(ev-wtd)   2.520  dep  +49.00 %  z  +11.61
+    L8  K16       [30,90) cross_first      41048 ev  chi2/dof(ev-wtd)   1.038  dep   +3.84 %  z   +2.73
+    L8  K16       [30,90) cross_repeat      3762 ev  chi2/dof(ev-wtd)   1.016  dep  -33.66 %  z   -7.12
+    L8  K16       [30,90) comoving         22995 ev  chi2/dof(ev-wtd)  11.170  dep  -94.76 %  z  -38.59
+    L8  K16      [90,300) same_first       23262 ev  chi2/dof(ev-wtd)   1.033  dep   +7.26 %  z   +3.89
+    L8  K16      [90,300) same_repeat       3608 ev  chi2/dof(ev-wtd)   1.120  dep  +30.47 %  z   +6.73
+    L8  K16      [90,300) cross_first     310972 ev  chi2/dof(ev-wtd)   0.998  dep   +1.51 %  z   +2.94
+    L8  K16      [90,300) cross_repeat     20887 ev  chi2/dof(ev-wtd)   1.041  dep  -17.43 %  z   -8.79
+    L8  K16      [90,300) comoving          4435 ev  chi2/dof(ev-wtd)   2.987  dep  -67.25 %  z  -11.85
+    L8  K16     [300,900) same_first       70903 ev  chi2/dof(ev-wtd)   0.998  dep   +2.51 %  z   +2.32
+    L8  K16     [300,900) same_repeat       8699 ev  chi2/dof(ev-wtd)   1.011  dep   -5.70 %  z   -1.87
+    L8  K16     [300,900) cross_first    1058210 ev  chi2/dof(ev-wtd)   1.004  dep   +1.04 %  z   +3.73
+    L8  K16     [300,900) cross_repeat     98447 ev  chi2/dof(ev-wtd)   1.067  dep  -12.15 %  z  -13.33
+    L8  K16     [300,900) comoving          1612 ev  chi2/dof(ev-wtd)   1.730  dep  -61.45 %  z   -7.69
+    L8  K16    [900,3000) same_first      218952 ev  chi2/dof(ev-wtd)   1.005  dep   +1.68 %  z   +2.75
+    L8  K16    [900,3000) same_repeat      55814 ev  chi2/dof(ev-wtd)   1.002  dep   -4.18 %  z   -3.46
+    L8  K16    [900,3000) cross_first    3349343 ev  chi2/dof(ev-wtd)   1.018  dep   +1.14 %  z   +7.31
+    L8  K16    [900,3000) cross_repeat    781835 ev  chi2/dof(ev-wtd)   1.085  dep   -4.19 %  z  -12.94
+    L8  K16    [900,3000) comoving           448 ev  chi2/dof(ev-wtd)   0.995  dep  -12.44 %  z   -0.94
+    L8  K32        [0,30) same_first        5864 ev  chi2/dof(ev-wtd)  10.228  dep  -58.89 %  z  -14.43
+    L8  K32        [0,30) same_repeat       2546 ev  chi2/dof(ev-wtd)   7.557  dep   +1.71 %  z   +0.27
+    L8  K32        [0,30) cross_first       3881 ev  chi2/dof(ev-wtd)   1.087  dep   -8.70 %  z   -1.77
+    L8  K32        [0,30) cross_repeat       469 ev  chi2/dof(ev-wtd)   1.056  dep  -39.81 %  z   -2.80
+    L8  K32        [0,30) comoving          8257 ev  chi2/dof(ev-wtd)  10.330  dep -100.00 %  z  -23.76
+    L8  K32       [30,90) same_first        7747 ev  chi2/dof(ev-wtd)   2.857  dep  +86.94 %  z  +24.78
+    L8  K32       [30,90) same_repeat       2771 ev  chi2/dof(ev-wtd)   2.303  dep  +95.83 %  z  +16.04
+    L8  K32       [30,90) cross_first      58881 ev  chi2/dof(ev-wtd)   1.037  dep   +2.53 %  z   +2.16
+    L8  K32       [30,90) cross_repeat      3181 ev  chi2/dof(ev-wtd)   1.033  dep  -36.31 %  z   -7.11
+    L8  K32       [30,90) comoving         18098 ev  chi2/dof(ev-wtd)  12.524  dep  -94.80 %  z  -33.58
+    L8  K32      [90,300) same_first       13889 ev  chi2/dof(ev-wtd)   1.058  dep  +12.76 %  z   +5.26
+    L8  K32      [90,300) same_repeat       1350 ev  chi2/dof(ev-wtd)   1.086  dep  +57.79 %  z   +8.00
+    L8  K32      [90,300) cross_first     380425 ev  chi2/dof(ev-wtd)   1.010  dep   +0.32 %  z   +0.69
+    L8  K32      [90,300) cross_repeat     12582 ev  chi2/dof(ev-wtd)   1.021  dep  -17.04 %  z   -6.70
+    L8  K32      [90,300) comoving          4196 ev  chi2/dof(ev-wtd)   3.850  dep  -72.96 %  z  -12.48
+    L8  K32     [300,900) same_first       39307 ev  chi2/dof(ev-wtd)   0.996  dep   +1.06 %  z   +0.73
+    L8  K32     [300,900) same_repeat       2403 ev  chi2/dof(ev-wtd)   1.030  dep  +15.26 %  z   +2.67
+    L8  K32     [300,900) cross_first    1208797 ev  chi2/dof(ev-wtd)   1.020  dep   +0.59 %  z   +2.28
+    L8  K32     [300,900) cross_repeat     49011 ev  chi2/dof(ev-wtd)   1.055  dep  -12.31 %  z   -9.50
+    L8  K32     [300,900) comoving          2094 ev  chi2/dof(ev-wtd)   2.709  dep  -73.89 %  z   -9.89
+    L8  K32    [900,3000) same_first      129475 ev  chi2/dof(ev-wtd)   1.002  dep   +1.29 %  z   +1.62
+    L8  K32    [900,3000) same_repeat      13705 ev  chi2/dof(ev-wtd)   0.997  dep   -7.88 %  z   -3.22
+    L8  K32    [900,3000) cross_first    4099567 ev  chi2/dof(ev-wtd)   1.011  dep   +0.64 %  z   +4.50
+    L8  K32    [900,3000) cross_repeat    377423 ev  chi2/dof(ev-wtd)   1.073  dep   -4.90 %  z  -10.51
+    L8  K32    [900,3000) comoving           448 ev  chi2/dof(ev-wtd)   1.010  dep  -10.80 %  z   -0.81
+
+2b_phases_L8_K4
+         [0,30) same_first        625 ev  chi2/dof    1.27  fires    104 / eq      62.4  dep  +66.78 %  z   +5.62
+         [0,30) same_repeat       508 ev  chi2/dof   1.234  fires     14 / eq      50.5  dep  -72.27 %  z   -5.45
+         [0,30) cross_first        39 ev  chi2/dof   0.999  fires      4 / eq       3.6  dep   +9.90 %  z   +0.21
+         [0,30) cross_repeat        4 ev  chi2/dof     1.0  fires      0 / eq       0.3  dep -100.00 %  z   -0.58
+         [0,30) comoving          557 ev  chi2/dof    1.77  fires      0 / eq      36.7  dep -100.00 %  z   -6.38
+         [0,30) 4 links       fires 480 / eq 609.34  dep -21.23 %  z -5.56
+        [30,90) same_first       1259 ev  chi2/dof   1.175  fires     84 / eq     117.8  dep  -28.69 %  z   -3.37
+        [30,90) same_repeat      1691 ev  chi2/dof   1.208  fires    126 / eq     156.6  dep  -19.56 %  z   -2.63
+        [30,90) cross_first       646 ev  chi2/dof   1.004  fires     73 / eq      72.2  dep   +1.17 %  z   +0.11
+        [30,90) cross_repeat       86 ev  chi2/dof   1.001  fires      6 / eq       9.9  dep  -39.69 %  z   -1.37
+        [30,90) comoving         2951 ev  chi2/dof   4.625  fires     32 / eq     216.1  dep  -85.19 %  z  -13.32
+        [30,90) 4 links       fires 1261 / eq 2273.08  dep -44.52 %  z -22.80
+       [90,300) same_first       3116 ev  chi2/dof   0.999  fires    335 / eq     343.5  dep   -2.48 %  z   -0.50
+       [90,300) same_repeat      1319 ev  chi2/dof   1.052  fires    132 / eq     141.2  dep   -6.50 %  z   -0.84
+       [90,300) cross_first      8042 ev  chi2/dof   1.006  fires    912 / eq     895.7  dep   +1.82 %  z   +0.59
+       [90,300) cross_repeat     1185 ev  chi2/dof   0.991  fires     96 / eq     126.9  dep  -24.35 %  z   -2.98
+       [90,300) comoving         1793 ev  chi2/dof   4.463  fires     14 / eq     119.4  dep  -88.28 %  z  -10.24
+       [90,300) 4 links       fires 6072 / eq 6517.62  dep -6.84 %  z -5.99
+      [300,900) same_first       9978 ev  chi2/dof   1.013  fires   1092 / eq    1071.0  dep   +1.96 %  z   +0.70
+      [300,900) same_repeat      3481 ev  chi2/dof   0.997  fires    351 / eq     381.5  dep   -7.99 %  z   -1.70
+      [300,900) cross_first     28266 ev  chi2/dof   1.007  fires   3132 / eq    3062.1  dep   +2.28 %  z   +1.37
+      [300,900) cross_repeat     5671 ev  chi2/dof   1.015  fires    518 / eq     616.1  dep  -15.93 %  z   -4.30
+      [300,900) comoving          506 ev  chi2/dof   1.358  fires     33 / eq      47.0  dep  -29.85 %  z   -2.22
+      [300,900) 4 links       fires 20897 / eq 20950.1  dep -0.25 %  z -0.40
+     [900,3000) same_first      30298 ev  chi2/dof    1.01  fires   3363 / eq    3305.5  dep   +1.74 %  z   +1.09
+     [900,3000) same_repeat     15920 ev  chi2/dof   1.006  fires   1681 / eq    1736.5  dep   -3.19 %  z   -1.45
+     [900,3000) cross_first     95345 ev  chi2/dof   1.012  fires  10496 / eq   10348.9  dep   +1.42 %  z   +1.57
+     [900,3000) cross_repeat    45471 ev  chi2/dof   1.016  fires   4659 / eq    4960.1  dep   -6.07 %  z   -4.65
+     [900,3000) comoving           18 ev  chi2/dof   0.998  fires      3 / eq       1.5  dep  +97.39 %  z   +1.30
+     [900,3000) 4 links       fires 80970 / eq 81511.0  dep -0.66 %  z -2.06
+
+2b_phases_L8_K16
+         [0,30) same_first       1853 ev  chi2/dof   1.862  fires    161 / eq     184.8  dep  -12.86 %  z   -1.87
+         [0,30) same_repeat      1381 ev  chi2/dof   1.722  fires     67 / eq     140.7  dep  -52.39 %  z   -6.64
+         [0,30) cross_first       743 ev  chi2/dof   1.004  fires     69 / eq      77.2  dep  -10.57 %  z   -1.01
+         [0,30) cross_repeat       35 ev  chi2/dof   0.999  fires      1 / eq       3.3  dep  -69.95 %  z   -1.37
+         [0,30) comoving         1767 ev  chi2/dof     4.0  fires      8 / eq     115.6  dep  -93.08 %  z  -10.54
+         [0,30) 4 links       fires 1244 / eq 2071.17  dep -39.94 %  z -19.39
+        [30,90) same_first       2964 ev  chi2/dof   1.228  fires    308 / eq     295.5  dep   +4.23 %  z   +0.79
+        [30,90) same_repeat      1974 ev  chi2/dof   1.241  fires    138 / eq     200.3  dep  -31.09 %  z   -4.73
+        [30,90) cross_first     17393 ev  chi2/dof   1.009  fires   1963 / eq    1918.3  dep   +2.33 %  z   +1.11
+        [30,90) cross_repeat     1055 ev  chi2/dof   1.031  fires     83 / eq     110.0  dep  -24.53 %  z   -2.79
+        [30,90) comoving         5909 ev  chi2/dof   7.978  fires     78 / eq     381.1  dep  -79.53 %  z  -16.45
+        [30,90) 4 links       fires 10260 / eq 11665.72  dep -12.05 %  z -14.10
+       [90,300) same_first       7757 ev  chi2/dof   0.987  fires    914 / eq     832.8  dep   +9.75 %  z   +3.05
+       [90,300) same_repeat      1023 ev  chi2/dof   1.084  fires    154 / eq     120.5  dep  +27.75 %  z   +3.36
+       [90,300) cross_first    106813 ev  chi2/dof   1.024  fires  11719 / eq   11687.5  dep   +0.27 %  z   +0.32
+       [90,300) cross_repeat     7225 ev  chi2/dof   1.045  fires    615 / eq     786.0  dep  -21.76 %  z   -6.62
+       [90,300) comoving         1172 ev  chi2/dof   2.504  fires     24 / eq      85.1  dep  -71.79 %  z   -7.20
+       [90,300) 4 links       fires 54146 / eq 54192.38  dep -0.09 %  z -0.22
+      [300,900) same_first      23579 ev  chi2/dof   1.001  fires   2678 / eq    2545.3  dep   +5.21 %  z   +2.86
+      [300,900) same_repeat      2963 ev  chi2/dof   1.005  fires    324 / eq     325.0  dep   -0.32 %  z   -0.06
+      [300,900) cross_first    356007 ev  chi2/dof   1.009  fires  38971 / eq   38628.1  dep   +0.89 %  z   +1.90
+      [300,900) cross_repeat    33245 ev  chi2/dof   1.079  fires   3264 / eq    3633.4  dep  -10.17 %  z   -6.66
+      [300,900) comoving          468 ev  chi2/dof   1.487  fires     30 / eq      47.0  dep  -36.20 %  z   -2.65
+      [300,900) 4 links       fires 181273 / eq 180843.54  dep +0.24 %  z +1.10
+     [900,3000) same_first      73826 ev  chi2/dof   0.993  fires   8061 / eq    8037.6  dep   +0.29 %  z   +0.28
+     [900,3000) same_repeat     18466 ev  chi2/dof   0.999  fires   1868 / eq    1999.0  dep   -6.56 %  z   -3.18
+     [900,3000) cross_first   1125817 ev  chi2/dof   1.042  fires 124130 / eq  122710.6  dep   +1.16 %  z   +4.40
+     [900,3000) cross_repeat   262441 ev  chi2/dof   1.077  fires  27259 / eq   28564.8  dep   -4.57 %  z   -8.39
+     [900,3000) comoving          146 ev  chi2/dof   1.003  fires     22 / eq      16.1  dep  +36.47 %  z   +1.59
+     [900,3000) 4 links       fires 645222 / eq 645030.51  dep +0.03 %  z +0.26
+
+=== (2c) the hop plate
+
+2c_hop_plate_L24_K1
+         [0,30) same_first        107 ev  chi2/dof   0.988  fires      1 / eq       5.8  dep  -82.71 %  z   -2.29
+         [0,30) same_repeat        25 ev  chi2/dof   1.064  fires      0 / eq       1.0  dep -100.00 %  z   -1.02
+        [30,90) same_first        110 ev  chi2/dof    0.99  fires      2 / eq       6.4  dep  -68.69 %  z   -1.84
+        [30,90) same_repeat       162 ev  chi2/dof    1.03  fires      0 / eq       6.0  dep -100.00 %  z   -2.54
+       [90,300) same_first         52 ev  chi2/dof   1.053  fires      5 / eq       5.5  dep   -8.31 %  z   -0.21
+       [90,300) same_repeat       844 ev  chi2/dof   2.497  fires      5 / eq      37.8  dep  -86.76 %  z   -5.58
+      [300,900) same_first        466 ev  chi2/dof   1.015  fires     53 / eq      55.0  dep   -3.55 %  z   -0.29
+      [300,900) same_repeat      2528 ev  chi2/dof   2.631  fires     86 / eq     162.7  dep  -47.15 %  z   -6.44
+     [900,3000) same_first      10620 ev  chi2/dof   1.094  fires   1671 / eq    1285.9  dep  +29.95 %  z  +11.79
+     [900,3000) same_repeat     31969 ev  chi2/dof   1.597  fires   2802 / eq    3318.7  dep  -15.57 %  z   -9.71
+    [3000,3001) same_first          8 ev  chi2/dof   0.999  fires      0 / eq       1.5  dep -100.00 %  z   -1.41
+    [3000,3001) same_repeat        24 ev  chi2/dof   0.999  fires      2 / eq       2.2  dep   -9.08 %  z   -0.14
+
+2c_hop_plate_L24_K4
+         [0,30) same_first        326 ev  chi2/dof   3.369  fires      2 / eq      17.3  dep  -88.42 %  z   -4.09
+         [0,30) same_repeat        75 ev  chi2/dof   3.503  fires      0 / eq       2.8  dep -100.00 %  z   -1.74
+         [0,30) cross_first        18 ev  chi2/dof   0.998  fires      0 / eq       2.0  dep -100.00 %  z   -1.54
+         [0,30) cross_repeat        3 ev  chi2/dof   0.996  fires      0 / eq       0.6  dep -100.00 %  z   -0.94
+        [30,90) same_first        425 ev  chi2/dof    1.99  fires      4 / eq      25.9  dep  -84.58 %  z   -4.61
+        [30,90) same_repeat       425 ev  chi2/dof    2.42  fires      0 / eq      15.8  dep -100.00 %  z   -4.11
+        [30,90) cross_first        92 ev  chi2/dof   0.998  fires     18 / eq      12.3  dep  +46.01 %  z   +1.82
+        [30,90) cross_repeat       33 ev  chi2/dof   0.998  fires      1 / eq       3.2  dep  -69.25 %  z   -1.39
+       [90,300) same_first        446 ev  chi2/dof    1.19  fires     30 / eq      43.5  dep  -31.10 %  z   -2.23
+       [90,300) same_repeat      2085 ev  chi2/dof    3.13  fires     10 / eq      98.2  dep  -89.82 %  z   -9.32
+       [90,300) cross_first       565 ev  chi2/dof   1.008  fires     86 / eq      68.1  dep  +26.36 %  z   +2.38
+       [90,300) cross_repeat      385 ev  chi2/dof   1.068  fires     13 / eq      34.3  dep  -62.11 %  z   -3.92
+      [300,900) same_first       3291 ev  chi2/dof   1.068  fires    410 / eq     375.1  dep   +9.30 %  z   +1.97
+      [300,900) same_repeat      6151 ev  chi2/dof   3.028  fires    202 / eq     450.5  dep  -55.17 %  z  -12.52
+      [300,900) cross_first      4987 ev  chi2/dof   1.023  fires    676 / eq     599.8  dep  +12.71 %  z   +3.40
+      [300,900) cross_repeat     3563 ev  chi2/dof   1.133  fires    167 / eq     356.8  dep  -53.19 %  z  -10.81
+     [900,3000) same_first      22428 ev  chi2/dof   1.103  fires   2982 / eq    2577.9  dep  +15.68 %  z   +8.69
+     [900,3000) same_repeat     30788 ev  chi2/dof   2.043  fires   2159 / eq    3043.0  dep  -29.05 %  z  -17.29
+     [900,3000) cross_first     50417 ev  chi2/dof   1.149  fires   7002 / eq    5872.8  dep  +19.23 %  z  +16.10
+     [900,3000) cross_repeat    46833 ev  chi2/dof   1.248  fires   3295 / eq    4726.7  dep  -30.29 %  z  -22.46
+    [3000,3001) same_first          9 ev  chi2/dof     1.0  fires      0 / eq       0.8  dep -100.00 %  z   -0.95
+    [3000,3001) same_repeat        15 ev  chi2/dof     1.0  fires      1 / eq       1.4  dep  -30.72 %  z   -0.40
+    [3000,3001) cross_first        32 ev  chi2/dof   0.999  fires      7 / eq       4.1  dep  +71.29 %  z   +1.56
+    [3000,3001) cross_repeat       31 ev  chi2/dof     1.0  fires      2 / eq       3.0  dep  -32.66 %  z   -0.61
+
+2c_hop_plate_L24_K16
+         [0,30) same_first        586 ev  chi2/dof   4.283  fires      6 / eq      30.5  dep  -80.30 %  z   -5.06
+         [0,30) same_repeat        77 ev  chi2/dof   2.299  fires      0 / eq       3.3  dep -100.00 %  z   -1.89
+         [0,30) cross_first       162 ev  chi2/dof   1.037  fires     30 / eq      28.3  dep   +6.05 %  z   +0.38
+         [0,30) cross_repeat       13 ev  chi2/dof   1.087  fires      0 / eq       1.7  dep -100.00 %  z   -1.42
+        [30,90) same_first        762 ev  chi2/dof     2.0  fires     10 / eq      46.4  dep  -78.44 %  z   -5.73
+        [30,90) same_repeat       451 ev  chi2/dof    1.97  fires      0 / eq      16.9  dep -100.00 %  z   -4.26
+        [30,90) cross_first       581 ev  chi2/dof   1.022  fires     90 / eq      77.5  dep  +16.13 %  z   +1.57
+        [30,90) cross_repeat      142 ev  chi2/dof   1.021  fires     11 / eq      17.8  dep  -38.12 %  z   -1.76
+       [90,300) same_first       1446 ev  chi2/dof   1.416  fires    109 / eq     132.3  dep  -17.61 %  z   -2.19
+       [90,300) same_repeat      1786 ev  chi2/dof   1.917  fires     17 / eq      92.7  dep  -81.65 %  z   -8.29
+       [90,300) cross_first      4394 ev  chi2/dof   1.025  fires    666 / eq     549.1  dep  +21.29 %  z   +5.47
+       [90,300) cross_repeat     1723 ev  chi2/dof   1.081  fires     76 / eq     177.0  dep  -57.06 %  z   -8.17
+      [300,900) same_first       5014 ev  chi2/dof   1.151  fires    569 / eq     551.4  dep   +3.20 %  z   +0.82
+      [300,900) same_repeat      4088 ev  chi2/dof   1.852  fires    132 / eq     309.2  dep  -57.31 %  z  -10.78
+      [300,900) cross_first     25132 ev  chi2/dof   1.063  fires   3523 / eq    3024.4  dep  +16.48 %  z   +9.89
+      [300,900) cross_repeat    10737 ev  chi2/dof   1.155  fires    621 / eq    1089.5  dep  -43.00 %  z  -15.27
+     [900,3000) same_first      13195 ev  chi2/dof   1.043  fires   1630 / eq    1471.4  dep  +10.78 %  z   +4.51
+     [900,3000) same_repeat      8867 ev  chi2/dof   1.486  fires    534 / eq     819.9  dep  -34.87 %  z  -10.76
+     [900,3000) cross_first    106263 ev  chi2/dof   1.118  fires  13712 / eq   12165.7  dep  +12.71 %  z  +15.28
+     [900,3000) cross_repeat    50051 ev  chi2/dof   1.259  fires   3482 / eq    4960.4  dep  -29.80 %  z  -22.63
+    [3000,3001) same_first          5 ev  chi2/dof     1.0  fires      1 / eq       0.6  dep  +83.27 %  z   +0.65
+    [3000,3001) same_repeat         5 ev  chi2/dof     1.0  fires      0 / eq       0.6  dep -100.00 %  z   -0.82
+    [3000,3001) cross_first        67 ev  chi2/dof   0.999  fires      3 / eq       7.4  dep  -59.51 %  z   -1.77
+    [3000,3001) cross_repeat       31 ev  chi2/dof     1.0  fires      1 / eq       3.1  dep  -68.20 %  z   -1.34
+
+2c_hop_plate_L24_K64
+         [0,30) same_first        145 ev  chi2/dof   3.294  fires      1 / eq       5.6  dep  -82.24 %  z   -2.21
+         [0,30) same_repeat         4 ev  chi2/dof   0.996  fires      0 / eq       0.1  dep -100.00 %  z   -0.33
+         [0,30) cross_first       147 ev  chi2/dof   1.322  fires     25 / eq      24.8  dep   +0.74 %  z   +0.05
+         [0,30) cross_repeat        8 ev  chi2/dof   1.093  fires      1 / eq       0.5  dep  +93.97 %  z   +0.71
+        [30,90) same_first        256 ev  chi2/dof   1.613  fires      2 / eq      11.2  dep  -82.10 %  z   -3.03
+        [30,90) same_repeat        25 ev  chi2/dof    1.82  fires      0 / eq       1.3  dep -100.00 %  z   -1.22
+        [30,90) cross_first       334 ev  chi2/dof     1.1  fires     63 / eq      63.7  dep   -1.08 %  z   -0.11
+        [30,90) cross_repeat       32 ev  chi2/dof   1.086  fires      1 / eq       2.8  dep  -64.40 %  z   -1.16
+       [90,300) same_first        568 ev  chi2/dof   1.501  fires     29 / eq      45.3  dep  -36.00 %  z   -3.14
+       [90,300) same_repeat       233 ev  chi2/dof   1.517  fires      3 / eq       9.0  dep  -66.68 %  z   -2.08
+       [90,300) cross_first      1739 ev  chi2/dof   1.093  fires    290 / eq     241.1  dep  +20.27 %  z   +3.53
+       [90,300) cross_repeat      347 ev  chi2/dof   1.141  fires     32 / eq      38.1  dep  -16.08 %  z   -1.09
+      [300,900) same_first        646 ev  chi2/dof   1.143  fires     43 / eq      57.3  dep  -24.94 %  z   -2.09
+      [300,900) same_repeat       613 ev  chi2/dof   1.592  fires      5 / eq      25.3  dep  -80.21 %  z   -4.23
+      [300,900) cross_first      5543 ev  chi2/dof   1.052  fires    798 / eq     718.9  dep  +11.00 %  z   +3.25
+      [300,900) cross_repeat     1605 ev  chi2/dof    1.24  fires    110 / eq     165.1  dep  -33.39 %  z   -4.63
+     [900,3000) same_first       1307 ev  chi2/dof   1.084  fires    145 / eq     140.5  dep   +3.18 %  z   +0.41
+     [900,3000) same_repeat      1370 ev  chi2/dof   1.841  fires     31 / eq      69.8  dep  -55.60 %  z   -4.95
+     [900,3000) cross_first     18496 ev  chi2/dof    1.06  fires   2409 / eq    2290.8  dep   +5.16 %  z   +2.71
+     [900,3000) cross_repeat     7082 ev  chi2/dof   1.425  fires    582 / eq     729.1  dep  -20.18 %  z   -5.91
+    [3000,3001) same_first          2 ev  chi2/dof     1.0  fires      0 / eq       0.2  dep -100.00 %  z   -0.53
+    [3000,3001) same_repeat         2 ev  chi2/dof   0.999  fires      0 / eq       0.2  dep -100.00 %  z   -0.49
+    [3000,3001) cross_first        68 ev  chi2/dof   1.009  fires      9 / eq       8.7  dep   +3.55 %  z   +0.11
+    [3000,3001) cross_repeat       33 ev  chi2/dof   0.999  fires      2 / eq       3.2  dep  -37.25 %  z   -0.72
+
+2c_hop_plate_L48_K4
+         [0,30) same_first        422 ev  chi2/dof    3.95  fires      0 / eq      19.1  dep -100.00 %  z   -4.57
+         [0,30) same_repeat        96 ev  chi2/dof   4.286  fires      0 / eq       3.2  dep -100.00 %  z   -1.84
+        [30,90) same_first        416 ev  chi2/dof    2.71  fires      4 / eq      23.3  dep  -82.86 %  z   -4.60
+        [30,90) same_repeat       616 ev  chi2/dof   2.833  fires      0 / eq      23.2  dep -100.00 %  z   -5.00
+        [30,90) cross_first        29 ev  chi2/dof   1.025  fires      7 / eq       5.1  dep  +37.55 %  z   +0.95
+        [30,90) cross_repeat       11 ev  chi2/dof   1.099  fires      2 / eq       1.8  dep  +11.96 %  z   +0.18
+       [90,300) same_first        109 ev  chi2/dof   1.235  fires      6 / eq      12.2  dep  -50.69 %  z   -1.93
+       [90,300) same_repeat      3081 ev  chi2/dof   5.542  fires      4 / eq     128.7  dep  -96.89 %  z  -11.46
+       [90,300) cross_first       122 ev  chi2/dof   1.001  fires     19 / eq      19.7  dep   -3.53 %  z   -0.18
+       [90,300) cross_repeat       57 ev  chi2/dof   1.128  fires     13 / eq       7.4  dep  +75.26 %  z   +2.23
+      [300,900) same_first       1182 ev  chi2/dof   1.179  fires    142 / eq     138.8  dep   +2.27 %  z   +0.29
+      [300,900) same_repeat      8373 ev  chi2/dof   6.535  fires     77 / eq     419.6  dep  -81.65 %  z  -17.58
+      [300,900) cross_first       817 ev  chi2/dof   1.023  fires    133 / eq     112.8  dep  +17.89 %  z   +2.11
+      [300,900) cross_repeat      905 ev  chi2/dof   1.229  fires     56 / eq      92.5  dep  -39.49 %  z   -4.10
+     [900,3000) same_first      24267 ev  chi2/dof   1.265  fires   3850 / eq    2899.9  dep  +32.76 %  z  +19.36
+     [900,3000) same_repeat     54150 ev  chi2/dof   5.351  fires   2867 / eq    4737.1  dep  -39.48 %  z  -29.22
+     [900,3000) cross_first     28755 ev  chi2/dof   1.242  fires   4740 / eq    3526.2  dep  +34.42 %  z  +22.42
+     [900,3000) cross_repeat    39775 ev  chi2/dof   1.274  fires   2640 / eq    4000.8  dep  -34.01 %  z  -23.19
+    [3000,3001) same_first         19 ev  chi2/dof   0.999  fires      4 / eq       1.8  dep +119.88 %  z   +1.72
+    [3000,3001) same_repeat        31 ev  chi2/dof   0.999  fires      2 / eq       3.0  dep  -34.05 %  z   -0.64
+    [3000,3001) cross_first        29 ev  chi2/dof   0.999  fires      3 / eq       4.2  dep  -28.06 %  z   -0.66
+    [3000,3001) cross_repeat       44 ev  chi2/dof   0.999  fires      4 / eq       4.7  dep  -14.66 %  z   -0.35
+
+2c_hop_plate_L48_K16
+         [0,30) same_first       1200 ev  chi2/dof   9.189  fires      0 / eq      55.2  dep -100.00 %  z   -7.77
+         [0,30) same_repeat       250 ev  chi2/dof    10.7  fires      0 / eq       8.4  dep -100.00 %  z   -2.97
+         [0,30) cross_first        99 ev  chi2/dof     1.0  fires     11 / eq      14.4  dep  -23.80 %  z   -1.01
+         [0,30) cross_repeat       10 ev  chi2/dof   0.998  fires      0 / eq       0.9  dep -100.00 %  z   -1.01
+        [30,90) same_first       1597 ev  chi2/dof   4.956  fires     11 / eq      83.6  dep  -86.84 %  z   -8.81
+        [30,90) same_repeat      1728 ev  chi2/dof   6.624  fires      0 / eq      64.3  dep -100.00 %  z   -8.31
+        [30,90) cross_first       319 ev  chi2/dof   1.017  fires     34 / eq      50.0  dep  -31.94 %  z   -2.62
+        [30,90) cross_repeat       65 ev  chi2/dof    1.03  fires      5 / eq       5.3  dep   -5.25 %  z   -0.13
+       [90,300) same_first       1076 ev  chi2/dof   1.767  fires     67 / eq     102.0  dep  -34.35 %  z   -3.79
+       [90,300) same_repeat      8722 ev  chi2/dof   9.394  fires     12 / eq     376.7  dep  -96.81 %  z  -19.61
+       [90,300) cross_first      2247 ev  chi2/dof   1.062  fires    317 / eq     290.6  dep   +9.08 %  z   +1.70
+       [90,300) cross_repeat     1215 ev  chi2/dof   1.198  fires     57 / eq     119.4  dep  -52.27 %  z   -6.17
+      [300,900) same_first       7926 ev  chi2/dof   1.552  fires    955 / eq     870.5  dep   +9.71 %  z   +3.13
+      [300,900) same_repeat     19798 ev  chi2/dof    9.52  fires    233 / eq    1190.2  dep  -80.42 %  z  -29.37
+      [300,900) cross_first     28218 ev  chi2/dof   1.147  fires   4283 / eq    3453.9  dep  +24.00 %  z  +15.45
+      [300,900) cross_repeat    19428 ev  chi2/dof   1.353  fires    847 / eq    1888.3  dep  -55.15 %  z  -25.71
+     [900,3000) same_first      56031 ev  chi2/dof   1.305  fires   7782 / eq    6363.3  dep  +22.29 %  z  +19.42
+     [900,3000) same_repeat     64874 ev  chi2/dof   5.988  fires   3019 / eq    5712.4  dep  -47.15 %  z  -38.22
+     [900,3000) cross_first    315374 ev  chi2/dof   2.055  fires  45356 / eq   36984.5  dep  +22.64 %  z  +47.59
+     [900,3000) cross_repeat   232272 ev  chi2/dof   2.549  fires  13650 / eq   22840.0  dep  -40.24 %  z  -65.45
+    [3000,3001) same_first         25 ev  chi2/dof   0.999  fires      6 / eq       2.3  dep +163.10 %  z   +2.62
+    [3000,3001) same_repeat        30 ev  chi2/dof   0.999  fires      4 / eq       3.6  dep  +11.87 %  z   +0.24
+    [3000,3001) cross_first       187 ev  chi2/dof   0.996  fires     33 / eq      22.4  dep  +47.28 %  z   +2.44
+    [3000,3001) cross_repeat      174 ev  chi2/dof   0.996  fires     12 / eq      17.2  dep  -30.20 %  z   -1.35
+
+2c_hop_plate_L48_K64
+         [0,30) same_first       2363 ev  chi2/dof  11.374  fires      3 / eq     105.2  dep  -97.15 %  z  -10.41
+         [0,30) same_repeat       335 ev  chi2/dof    4.73  fires      0 / eq      12.1  dep -100.00 %  z   -3.58
+         [0,30) cross_first       653 ev  chi2/dof   1.329  fires    136 / eq     102.1  dep  +33.20 %  z   +3.99
+         [0,30) cross_repeat      109 ev  chi2/dof    1.33  fires      8 / eq      12.8  dep  -37.47 %  z   -1.46
+        [30,90) same_first       3168 ev  chi2/dof   4.093  fires     18 / eq     156.0  dep  -88.46 %  z  -11.66
+        [30,90) same_repeat      1651 ev  chi2/dof   2.871  fires      4 / eq      58.3  dep  -93.13 %  z   -7.36
+        [30,90) cross_first      2966 ev  chi2/dof   1.175  fires    478 / eq     397.2  dep  +20.35 %  z   +4.54
+        [30,90) cross_repeat      797 ev  chi2/dof   1.109  fires     34 / eq      80.9  dep  -57.98 %  z   -5.63
+       [90,300) same_first       4595 ev  chi2/dof   2.535  fires    292 / eq     383.3  dep  -23.82 %  z   -5.02
+       [90,300) same_repeat      6482 ev  chi2/dof   4.457  fires     33 / eq     336.1  dep  -90.18 %  z  -17.39
+       [90,300) cross_first     23267 ev  chi2/dof   1.139  fires   3479 / eq    2881.2  dep  +20.75 %  z  +12.19
+       [90,300) cross_repeat     9272 ev  chi2/dof   1.263  fires    326 / eq     933.7  dep  -65.08 %  z  -21.32
+      [300,900) same_first      11678 ev  chi2/dof   1.805  fires   1127 / eq    1173.5  dep   -3.96 %  z   -1.47
+      [300,900) same_repeat     10672 ev  chi2/dof   4.341  fires    160 / eq     678.8  dep  -76.43 %  z  -21.16
+      [300,900) cross_first    124031 ev  chi2/dof   1.278  fires  17031 / eq   14750.4  dep  +15.46 %  z  +20.51
+      [300,900) cross_repeat    44529 ev  chi2/dof   1.695  fires   1776 / eq    4303.4  dep  -58.73 %  z  -41.30
+     [900,3000) same_first      29179 ev  chi2/dof   1.344  fires   3265 / eq    3133.2  dep   +4.21 %  z   +2.56
+     [900,3000) same_repeat     15954 ev  chi2/dof   3.571  fires    558 / eq    1155.2  dep  -51.70 %  z  -18.77
+     [900,3000) cross_first    478404 ev  chi2/dof   1.413  fires  59563 / eq   54661.0  dep   +8.97 %  z  +22.86
+     [900,3000) cross_repeat   135027 ev  chi2/dof   2.269  fires   7182 / eq   12682.8  dep  -43.37 %  z  -52.42
+    [3000,3001) same_first         15 ev  chi2/dof     1.0  fires      1 / eq       1.5  dep  -33.54 %  z   -0.44
+    [3000,3001) same_repeat         6 ev  chi2/dof     1.0  fires      1 / eq       0.4  dep +149.46 %  z   +1.00
+    [3000,3001) cross_first       310 ev  chi2/dof   1.019  fires     40 / eq      35.7  dep  +11.97 %  z   +0.78
+    [3000,3001) cross_repeat       63 ev  chi2/dof   0.999  fires      5 / eq       5.5  dep   -9.21 %  z   -0.23
+
+=== (4) the (0,0) fibre and the single-chronon marginal at the last tick
+  1_none                                   t  2999  fires       0  (0,0) A2,A4,share [6, 20, 0.2308]  visited both     0  marginal chi2/dof,TV [0.0, 0.0]
+  1_L                                      t  2999  fires    1400  (0,0) A2,A4,share [8, 20, 0.2857]  visited both     8  marginal chi2/dof,TV [0.892, 0.3166]
+  1_O                                      t  2999  fires     118  (0,0) A2,A4,share [8, 18, 0.3077]  visited both     0  marginal chi2/dof,TV [0.694, 0.2583]
+  2a_raster_16_pixels_spacing4_torus8_armL_300 t   299  fires   26944  (0,0) A2,A4,share [128, 288, 0.3077]  visited both   352  marginal chi2/dof,TV [15.164, 0.3544]
+  2a_one_E8_torus4_armL_300                t   299  fires    1684  (0,0) A2,A4,share [8, 18, 0.3077]  visited both    22  marginal chi2/dof,TV [0.948, 0.3544]
+  2a_one_E8_torus2_armL                    t  2999  fires       0  (0,0) A2,A4,share [6, 20, 0.2308]  visited both     0  marginal chi2/dof,TV [0.0, 0.0]
+  2a_one_E8_torus2_armO                    t  2999  fires       0  (0,0) A2,A4,share [6, 20, 0.2308]  visited both     0  marginal chi2/dof,TV [0.0, 0.0]
+  2a_one_E8_torus3_armL                    t  2999  fires       0  (0,0) A2,A4,share [6, 20, 0.2308]  visited both     0  marginal chi2/dof,TV [0.0, 0.0]
+  2a_one_E8_torus3_armO                    t  2999  fires       0  (0,0) A2,A4,share [6, 20, 0.2308]  visited both     0  marginal chi2/dof,TV [0.0, 0.0]
+  2a_one_E8_torus4_armL                    t  2999  fires   56604  (0,0) A2,A4,share [6, 24, 0.2]  visited both   200  marginal chi2/dof,TV [0.935, 0.3407]
+  2a_one_E8_torus4_armO                    t  2999  fires   13459  (0,0) A2,A4,share [12, 20, 0.375]  visited both   196  marginal chi2/dof,TV [0.924, 0.3446]
+  2a_one_E8_torus5_armL                    t  2999  fires   27816  (0,0) A2,A4,share [10, 16, 0.3846]  visited both   178  marginal chi2/dof,TV [0.835, 0.3517]
+  2a_one_E8_torus5_armO                    t  2999  fires    6828  (0,0) A2,A4,share [0, 32, 0.0]  visited both   176  marginal chi2/dof,TV [1.173, 0.4165]
+  2a_one_E8_torus6_armL                    t  2999  fires   27196  (0,0) A2,A4,share [4, 18, 0.1818]  visited both   176  marginal chi2/dof,TV [0.759, 0.3049]
+  2a_one_E8_torus6_armO                    t  2999  fires    7700  (0,0) A2,A4,share [10, 16, 0.3846]  visited both   202  marginal chi2/dof,TV [0.87, 0.3264]
+  2a_one_E8_torus8_armL                    t  2999  fires   15840  (0,0) A2,A4,share [4, 22, 0.1538]  visited both   148  marginal chi2/dof,TV [1.17, 0.3967]
+  2a_one_E8_torus8_armO                    t  2999  fires    2841  (0,0) A2,A4,share [10, 10, 0.5]  visited both    88  marginal chi2/dof,TV [0.916, 0.3557]
+  2a_one_E8_torus12_armL                   t  2999  fires   11536  (0,0) A2,A4,share [10, 10, 0.5]  visited both    78  marginal chi2/dof,TV [1.105, 0.3979]
+  2a_one_E8_torus12_armO                   t  2999  fires    1890  (0,0) A2,A4,share [2, 26, 0.0714]  visited both    52  marginal chi2/dof,TV [1.067, 0.3709]
+  2b_L8_K1_seed0                           t  2999  fires   15840  (0,0) A2,A4,share [4, 22, 0.1538]  visited both   148  marginal chi2/dof,TV [1.17, 0.3967]
+  2b_L8_K1_seed1                           t  2999  fires   15840  (0,0) A2,A4,share [4, 22, 0.1538]  visited both   148  marginal chi2/dof,TV [1.17, 0.3967]
+  2b_L8_K1_seed2                           t  2999  fires   15840  (0,0) A2,A4,share [4, 22, 0.1538]  visited both   148  marginal chi2/dof,TV [1.17, 0.3967]
+  2b_L8_K2_seed0                           t  2999  fires   30756  (0,0) A2,A4,share [6, 44, 0.12]  visited both   294  marginal chi2/dof,TV [1.266, 0.2964]
+  2b_L8_K2_seed1                           t  2999  fires   31738  (0,0) A2,A4,share [14, 38, 0.2692]  visited both   258  marginal chi2/dof,TV [1.03, 0.2708]
+  2b_L8_K2_seed2                           t  2999  fires   31966  (0,0) A2,A4,share [14, 50, 0.2188]  visited both   314  marginal chi2/dof,TV [1.353, 0.2987]
+  2b_L8_K4_seed0                           t  2999  fires  109692  (0,0) A2,A4,share [25, 75, 0.25]  visited both   787  marginal chi2/dof,TV [1.088, 0.1952]
+  2b_L8_K4_seed1                           t  2999  fires  111589  (0,0) A2,A4,share [16, 72, 0.1818]  visited both   787  marginal chi2/dof,TV [0.845, 0.1715]
+  2b_L8_K4_seed2                           t  2999  fires  109798  (0,0) A2,A4,share [16, 100, 0.1379]  visited both   779  marginal chi2/dof,TV [1.084, 0.2009]
+  2b_L8_K8_seed0                           t  2999  fires  354818  (0,0) A2,A4,share [45, 173, 0.2064]  visited both  1809  marginal chi2/dof,TV [0.923, 0.1272]
+  2b_L8_K8_seed1                           t  2999  fires  356305  (0,0) A2,A4,share [48, 172, 0.2182]  visited both  1820  marginal chi2/dof,TV [0.988, 0.1348]
+  2b_L8_K8_seed2                           t  2999  fires  354670  (0,0) A2,A4,share [39, 169, 0.1875]  visited both  1803  marginal chi2/dof,TV [0.956, 0.1302]
+  2b_L8_K16_seed0                          t  2999  fires  892098  (0,0) A2,A4,share [97, 313, 0.2366]  visited both  3751  marginal chi2/dof,TV [0.87, 0.0896]
+  2b_L8_K16_seed1                          t  2999  fires  867405  (0,0) A2,A4,share [100, 329, 0.2331]  visited both  3657  marginal chi2/dof,TV [1.21, 0.1057]
+  2b_L8_K16_seed2                          t  2999  fires  891734  (0,0) A2,A4,share [97, 330, 0.2272]  visited both  3740  marginal chi2/dof,TV [1.037, 0.0975]
+  2b_L8_K32_seed0                          t  2999  fires 1390681  (0,0) A2,A4,share [206, 669, 0.2354]  visited both  7119  marginal chi2/dof,TV [0.959, 0.0651]
+  2b_L8_K32_seed1                          t  2999  fires 1405294  (0,0) A2,A4,share [198, 636, 0.2374]  visited both  7196  marginal chi2/dof,TV [1.108, 0.0703]
+  2b_L12_K4_seed0                          t  2999  fires   33320  (0,0) A2,A4,share [21, 77, 0.2143]  visited both   343  marginal chi2/dof,TV [0.938, 0.1838]
+  2b_L12_K4_seed1                          t  2999  fires   32533  (0,0) A2,A4,share [30, 72, 0.2941]  visited both   332  marginal chi2/dof,TV [1.165, 0.2092]
+  2b_L12_K4_seed2                          t  2999  fires   32466  (0,0) A2,A4,share [23, 79, 0.2255]  visited both   329  marginal chi2/dof,TV [1.021, 0.187]
+  2b_L12_K16_seed0                         t  2999  fires  383960  (0,0) A2,A4,share [91, 318, 0.2225]  visited both  2935  marginal chi2/dof,TV [0.833, 0.0859]
+  2b_L12_K16_seed1                         t  2999  fires  375270  (0,0) A2,A4,share [103, 298, 0.2569]  visited both  2847  marginal chi2/dof,TV [0.939, 0.0922]
+  2b_L12_K16_seed2                         t  2999  fires  381764  (0,0) A2,A4,share [92, 306, 0.2312]  visited both  2915  marginal chi2/dof,TV [0.933, 0.0942]
+  2b_L12_K48_seed0                         t  2999  fires 2359213  (0,0) A2,A4,share [312, 951, 0.247]  visited both 11050  marginal chi2/dof,TV [0.951, 0.0522]
+  2b_L12_K48_seed1                         t  2999  fires 2355213  (0,0) A2,A4,share [277, 964, 0.2232]  visited both 11031  marginal chi2/dof,TV [1.171, 0.0595]
+  2b_phases_L8_K4                          t  2999  fires  109680  (0,0) A2,A4,share [33, 75, 0.3056]  visited both   777  marginal chi2/dof,TV [0.94, 0.1854]
+  2b_phases_L8_K16                         t  2999  fires  892145  (0,0) A2,A4,share [88, 338, 0.2066]  visited both  3722  marginal chi2/dof,TV [0.994, 0.0969]
+  2c_hop_plate_L24_K1                      t  3000  fires    4627  (0,0) A2,A4,share [6, 12, 0.3333]  visited both   132  marginal chi2/dof,TV [1.033, 0.3751]
+  2c_hop_plate_L24_K4                      t  3000  fires   17067  (0,0) A2,A4,share [29, 87, 0.25]  visited both   522  marginal chi2/dof,TV [1.16, 0.203]
+  2c_hop_plate_L24_K16                     t  3000  fires   25223  (0,0) A2,A4,share [59, 327, 0.1528]  visited both   880  marginal chi2/dof,TV [1.397, 0.1107]
+  2c_hop_plate_L24_K64                     t  3000  fires    4581  (0,0) A2,A4,share [301, 1288, 0.1894]  visited both   194  marginal chi2/dof,TV [0.793, 0.0333]
+  2c_hop_plate_L48_K4                      t  3000  fires   14573  (0,0) A2,A4,share [24, 94, 0.2034]  visited both   451  marginal chi2/dof,TV [1.022, 0.1952]
+  2c_hop_plate_L48_K16                     t  3000  fires   76694  (0,0) A2,A4,share [66, 341, 0.1622]  visited both  2177  marginal chi2/dof,TV [1.685, 0.1195]
+  2c_hop_plate_L48_K64                     t  3000  fires   95520  (0,0) A2,A4,share [258, 1374, 0.1581]  visited both  3533  marginal chi2/dof,TV [3.503, 0.0873]
+
+=== pooled readings (four links, every exactly-two meeting) by window: departure % (z)
+  1_none                                        [0,30) -52.41 (-7.9)  [30,90) -47.35 (-15.0)  [90,300) -92.62 (-53.9)  [300,900) -92.62 (-91.1)  [900,3000) -92.62 (-170.4)
+                                                every meeting, rendering 0, whole run: 164623 ev, dep -91.49 % (z -100.3), chi2/dof 67.006
+  1_L                                           [0,30) -54.05 (-8.1)  [30,90) -19.18 (-5.0)  [90,300) -75.49 (-31.8)  [300,900) -92.93 (-62.1)  [900,3000) -98.82 (-115.0)
+                                                every meeting, rendering 0, whole run: 72873 ev, dep -92.48 % (z -66.5), chi2/dof 23.692
+  1_O                                           [0,30) -53.11 (-8.1)  [30,90) -29.32 (-7.2)  [90,300) -100.00 (-37.2)  [300,900) -100.00 (-62.8)  [900,3000) -100.00 (-117.6)
+                                                every meeting, rendering 0, whole run: 68529 ev, dep -97.58 % (z -71.8), chi2/dof 38.089
+  2a_raster_16_pixels_spacing4_torus8_armL_300  [0,30) -4.63 (-1.7)  [30,90) +4.57 (+2.7)  [90,300) +1.27 (+2.1)
+                                                every meeting, rendering 0, whole run: 62640 ev, dep +1.39 % (z +1.2), chi2/dof 23.437
+  2a_one_E8_torus4_armL_300                     [0,30) -4.63 (-0.4)  [30,90) +4.57 (+0.7)  [90,300) +1.27 (+0.5)
+                                                every meeting, rendering 0, whole run: 3915 ev, dep +1.39 % (z +0.3), chi2/dof 1.523
+  2a_one_E8_torus2_armL                         
+  2a_one_E8_torus2_armO                         
+  2a_one_E8_torus3_armL                         [0,30) -100.00 (-3.8)  [30,90) -100.00 (-8.5)  [90,300) -100.00 (-13.7)  [300,900) -100.00 (-24.3)  [900,3000) -100.00 (-44.7)
+                                                every meeting, rendering 0, whole run: 6386 ev, dep -100.00 % (z -26.7), chi2/dof 31.424
+  2a_one_E8_torus3_armO                         [0,30) -100.00 (-3.8)  [30,90) -100.00 (-8.5)  [90,300) -100.00 (-13.7)  [300,900) -100.00 (-24.3)  [900,3000) -100.00 (-44.7)
+                                                every meeting, rendering 0, whole run: 6386 ev, dep -100.00 % (z -26.7), chi2/dof 31.424
+  2a_one_E8_torus4_armL                         [0,30) -4.63 (-0.4)  [30,90) +4.57 (+0.7)  [90,300) +1.27 (+0.5)  [300,900) +26.81 (+28.5)  [900,3000) +26.99 (+54.6)
+                                                every meeting, rendering 0, whole run: 97044 ev, dep +26.00 % (z +30.3), chi2/dof 4.291
+  2a_one_E8_torus4_armO                         [0,30) -51.73 (-4.2)  [30,90) -23.83 (-3.0)  [90,300) +2.50 (+0.9)  [300,900) +24.38 (+23.2)  [900,3000) +26.86 (+54.8)
+                                                every meeting, rendering 0, whole run: 93536 ev, dep +24.85 % (z +28.3), chi2/dof 4.158
+  2a_one_E8_torus5_armL                         [0,30) -58.98 (-6.8)  [30,90) -71.94 (-12.4)  [90,300) -38.34 (-15.5)  [300,900) -1.19 (-1.0)  [900,3000) -2.82 (-4.5)
+                                                every meeting, rendering 0, whole run: 67882 ev, dep -5.03 % (z -4.7), chi2/dof 1.081
+  2a_one_E8_torus5_armO                         [0,30) -58.98 (-6.8)  [30,90) -71.94 (-12.4)  [90,300) -51.04 (-18.8)  [300,900) -6.50 (-5.3)  [900,3000) +1.71 (+2.7)
+                                                every meeting, rendering 0, whole run: 67794 ev, dep -4.44 % (z -4.1), chi2/dof 1.191
+  2a_one_E8_torus6_armL                         [0,30) -59.29 (-8.2)  [30,90) -24.51 (-6.3)  [90,300) +16.39 (+7.3)  [300,900) +22.00 (+15.9)  [900,3000) +19.98 (+27.9)
+                                                every meeting, rendering 0, whole run: 50976 ev, dep +18.40 % (z +15.3), chi2/dof 2.158
+  2a_one_E8_torus6_armO                         [0,30) -54.29 (-7.2)  [30,90) -34.62 (-8.4)  [90,300) -10.64 (-5.2)  [300,900) +11.04 (+8.8)  [900,3000) +18.39 (+27.3)
+                                                every meeting, rendering 0, whole run: 59327 ev, dep +14.95 % (z +13.4), chi2/dof 2.338
+  2a_one_E8_torus8_armL                         [0,30) -58.56 (-8.8)  [30,90) -31.65 (-9.1)  [90,300) -38.54 (-16.9)  [300,900) -5.44 (-3.3)  [900,3000) +25.12 (+26.3)
+                                                every meeting, rendering 0, whole run: 33488 ev, dep +7.66 % (z +5.1), chi2/dof 2.751
+  2a_one_E8_torus8_armO                         [0,30) -57.53 (-8.8)  [30,90) -38.60 (-10.8)  [90,300) -43.34 (-19.4)  [300,900) -30.46 (-19.6)  [900,3000) -19.27 (-19.8)
+                                                every meeting, rendering 0, whole run: 36892 ev, dep -26.53 % (z -17.8), chi2/dof 9.483
+  2a_one_E8_torus12_armL                        [0,30) -54.09 (-8.1)  [30,90) -30.21 (-9.0)  [90,300) -56.00 (-26.5)  [300,900) -38.17 (-25.6)  [900,3000) +26.94 (+23.0)
+                                                every meeting, rendering 0, whole run: 30505 ev, dep -10.02 % (z -6.2), chi2/dof 4.541
+  2a_one_E8_torus12_armO                        [0,30) -53.14 (-8.1)  [30,90) -30.39 (-8.9)  [90,300) -63.44 (-25.4)  [300,900) -55.85 (-34.5)  [900,3000) -53.22 (-54.5)
+                                                every meeting, rendering 0, whole run: 40130 ev, dep -50.36 % (z -33.2), chi2/dof 13.409
+  2b_L8_K1_seed0                                [0,30) -58.56 (-8.8)  [30,90) -31.65 (-9.1)  [90,300) -38.54 (-16.9)  [300,900) -5.44 (-3.3)  [900,3000) +25.12 (+26.3)
+                                                every meeting, rendering 0, whole run: 33488 ev, dep +7.66 % (z +5.1), chi2/dof 2.754
+  2b_L8_K1_seed1                                [0,30) -58.56 (-8.8)  [30,90) -31.65 (-9.1)  [90,300) -38.54 (-16.9)  [300,900) -5.44 (-3.3)  [900,3000) +25.12 (+26.3)
+                                                every meeting, rendering 0, whole run: 33488 ev, dep +7.66 % (z +5.1), chi2/dof 2.745
+  2b_L8_K1_seed2                                [0,30) -58.56 (-8.8)  [30,90) -31.65 (-9.1)  [90,300) -38.54 (-16.9)  [300,900) -5.44 (-3.3)  [900,3000) +25.12 (+26.3)
+                                                every meeting, rendering 0, whole run: 33488 ev, dep +7.66 % (z +5.1), chi2/dof 2.75
+  2b_L8_K2_seed0                                [0,30) -58.07 (-12.4)  [30,90) -31.30 (-12.4)  [90,300) -38.76 (-21.5)  [300,900) -1.97 (-1.6)  [900,3000) -0.79 (-1.3)
+                                                every meeting, rendering 0, whole run: 77458 ev, dep -4.87 % (z -4.8), chi2/dof 1.744
+  2b_L8_K2_seed1                                [0,30) -55.85 (-11.6)  [30,90) -28.81 (-11.3)  [90,300) -33.28 (-18.4)  [300,900) -1.63 (-1.4)  [900,3000) -0.31 (-0.5)
+                                                every meeting, rendering 0, whole run: 79270 ev, dep -4.44 % (z -4.4), chi2/dof 1.727
+  2b_L8_K2_seed2                                [0,30) -56.13 (-11.7)  [30,90) -38.14 (-15.1)  [90,300) -33.59 (-18.6)  [300,900) +1.09 (+0.9)  [900,3000) +1.84 (+3.0)
+                                                every meeting, rendering 0, whole run: 78438 ev, dep -1.78 % (z -1.8), chi2/dof 1.844
+  2b_L8_K4_seed0                                [0,30) -59.21 (-17.6)  [30,90) -27.13 (-14.9)  [90,300) -11.84 (-10.5)  [300,900) +1.15 (+1.8)  [900,3000) -0.16 (-0.5)
+                                                every meeting, rendering 0, whole run: 260012 ev, dep -1.69 % (z -3.1), chi2/dof 1.673
+  2b_L8_K4_seed1                                [0,30) -65.43 (-19.0)  [30,90) -30.38 (-15.4)  [90,300) -7.10 (-6.3)  [300,900) +0.15 (+0.2)  [900,3000) +0.48 (+1.5)
+                                                every meeting, rendering 0, whole run: 262016 ev, dep -1.30 % (z -2.4), chi2/dof 1.396
+  2b_L8_K4_seed2                                [0,30) -58.48 (-16.9)  [30,90) -21.97 (-11.6)  [90,300) -3.69 (-3.2)  [300,900) +1.77 (+2.7)  [900,3000) -0.11 (-0.3)
+                                                every meeting, rendering 0, whole run: 256237 ev, dep -1.08 % (z -1.9), chi2/dof 1.396
+  2b_L8_K8_seed0                                [0,30) -59.77 (-22.9)  [30,90) -11.61 (-8.9)  [90,300) +0.96 (+1.5)  [300,900) -0.47 (-1.4)  [900,3000) +0.03 (+0.2)
+                                                every meeting, rendering 0, whole run: 821442 ev, dep -0.62 % (z -2.0), chi2/dof 1.254
+  2b_L8_K8_seed1                                [0,30) -55.98 (-22.6)  [30,90) -9.44 (-7.4)  [90,300) -0.02 (-0.0)  [300,900) +0.16 (+0.5)  [900,3000) +0.11 (+0.6)
+                                                every meeting, rendering 0, whole run: 823478 ev, dep -0.36 % (z -1.2), chi2/dof 1.309
+  2b_L8_K8_seed2                                [0,30) -55.68 (-22.4)  [30,90) -19.26 (-14.8)  [90,300) -0.55 (-0.8)  [300,900) +0.25 (+0.7)  [900,3000) -0.13 (-0.7)
+                                                every meeting, rendering 0, whole run: 822432 ev, dep -0.31 % (z -1.0), chi2/dof 1.307
+  2b_L8_K16_seed0                               [0,30) -57.57 (-30.3)  [30,90) -5.75 (-6.6)  [90,300) +0.15 (+0.4)  [300,900) -0.14 (-0.7)  [900,3000) +0.01 (+0.1)
+                                                every meeting, rendering 0, whole run: 2058437 ev, dep -0.04 % (z -0.2), chi2/dof 1.213
+  2b_L8_K16_seed1                               [0,30) -49.06 (-24.8)  [30,90) -6.24 (-6.6)  [90,300) +0.22 (+0.5)  [300,900) -0.01 (-0.0)  [900,3000) +0.12 (+1.0)
+                                                every meeting, rendering 0, whole run: 1999428 ev, dep +0.02 % (z +0.1), chi2/dof 1.231
+  2b_L8_K16_seed2                               [0,30) -51.55 (-26.4)  [30,90) -3.28 (-3.8)  [90,300) +0.36 (+0.9)  [300,900) -0.19 (-0.9)  [900,3000) -0.01 (-0.1)
+                                                every meeting, rendering 0, whole run: 2055392 ev, dep -0.13 % (z -0.7), chi2/dof 1.208
+  2b_L8_K32_seed0                               [0,30) -51.23 (-32.2)  [30,90) -2.67 (-3.9)  [90,300) -0.28 (-0.9)  [300,900) -0.27 (-1.6)  [900,3000) +0.01 (+0.2)
+                                                every meeting, rendering 0, whole run: 3208668 ev, dep -0.11 % (z -0.7), chi2/dof 1.235
+  2b_L8_K32_seed1                               [0,30) -53.55 (-33.5)  [30,90) -2.74 (-4.0)  [90,300) +0.72 (+2.4)  [300,900) +0.06 (+0.4)  [900,3000) +0.01 (+0.1)
+                                                every meeting, rendering 0, whole run: 3237699 ev, dep +0.07 % (z +0.5), chi2/dof 1.218
+  2b_L12_K4_seed0                               [0,30) -54.09 (-16.2)  [30,90) -28.24 (-16.6)  [90,300) -49.44 (-39.9)  [300,900) -14.50 (-14.8)  [900,3000) -0.29 (-0.5)
+                                                every meeting, rendering 0, whole run: 95089 ev, dep -13.67 % (z -14.6), chi2/dof 5.414
+  2b_L12_K4_seed1                               [0,30) -54.09 (-16.2)  [30,90) -28.01 (-16.5)  [90,300) -55.00 (-45.1)  [300,900) -19.17 (-19.4)  [900,3000) -0.84 (-1.3)
+                                                every meeting, rendering 0, whole run: 95437 ev, dep -15.24 % (z -16.2), chi2/dof 5.705
+  2b_L12_K4_seed2                               [0,30) -56.45 (-16.8)  [30,90) -30.07 (-17.2)  [90,300) -50.69 (-39.3)  [300,900) -12.55 (-12.5)  [900,3000) +1.22 (+1.9)
+                                                every meeting, rendering 0, whole run: 91412 ev, dep -11.31 % (z -11.8), chi2/dof 4.308
+  2b_L12_K16_seed0                              [0,30) -52.82 (-30.9)  [30,90) -9.90 (-10.9)  [90,300) -7.68 (-13.5)  [300,900) +0.47 (+1.4)  [900,3000) +0.36 (+2.0)
+                                                every meeting, rendering 0, whole run: 902578 ev, dep -0.64 % (z -2.1), chi2/dof 3.344
+  2b_L12_K16_seed1                              [0,30) -53.67 (-31.1)  [30,90) -18.19 (-19.6)  [90,300) -10.06 (-17.4)  [300,900) +0.04 (+0.1)  [900,3000) -0.06 (-0.3)
+                                                every meeting, rendering 0, whole run: 890614 ev, dep -2.00 % (z -6.7), chi2/dof 3.279
+  2b_L12_K16_seed2                              [0,30) -52.08 (-30.5)  [30,90) -13.66 (-14.9)  [90,300) -7.16 (-12.5)  [300,900) +0.10 (+0.3)  [900,3000) -0.10 (-0.6)
+                                                every meeting, rendering 0, whole run: 900813 ev, dep -1.39 % (z -4.7), chi2/dof 3.185
+  2b_L12_K48_seed0                              [0,30) -52.68 (-50.2)  [30,90) -0.05 (-0.1)  [90,300) -0.39 (-1.7)  [300,900) -0.07 (-0.5)  [900,3000) +0.07 (+0.9)
+                                                every meeting, rendering 0, whole run: 5445853 ev, dep -0.12 % (z -1.0), chi2/dof 2.095
+  2b_L12_K48_seed1                              [0,30) -50.53 (-48.1)  [30,90) +0.46 (+0.9)  [90,300) -0.63 (-2.7)  [300,900) +0.10 (+0.7)  [900,3000) -0.00 (-0.0)
+                                                every meeting, rendering 0, whole run: 5434382 ev, dep -0.12 % (z -1.0), chi2/dof 2.122
+  2b_phases_L8_K4                               [0,30) -21.23 (-5.6)  [30,90) -44.52 (-22.8)  [90,300) -6.84 (-6.0)  [300,900) -0.25 (-0.4)  [900,3000) -0.66 (-2.1)
+                                                every meeting, rendering 0, whole run: 258775 ev, dep -2.23 % (z -4.0), chi2/dof 1.314
+  2b_phases_L8_K16                              [0,30) -39.94 (-19.4)  [30,90) -12.05 (-14.1)  [90,300) -0.09 (-0.2)  [300,900) +0.24 (+1.1)  [900,3000) +0.03 (+0.3)
+                                                every meeting, rendering 0, whole run: 2056022 ev, dep -0.24 % (z -1.2), chi2/dof 1.13
+  S1_L8_K4_seed0_armnone                        [0,30) -56.67 (-16.9)  [30,90) -43.43 (-24.2)  [90,300) -59.58 (-56.3)  [300,900) -64.24 (-102.9)  [900,3000) -61.34 (-182.4)
+                                                every meeting, rendering 0, whole run: 352412 ev, dep -62.13 % (z -110.7), chi2/dof 95.306
+  S1_L8_K16_seed0_armnone                       [0,30) -51.50 (-27.5)  [30,90) -39.05 (-38.1)  [90,300) -54.50 (-91.8)  [300,900) -58.49 (-166.7)  [900,3000) -56.00 (-296.1)
+                                                every meeting, rendering 0, whole run: 1077717 ev, dep -54.74 % (z -173.4), chi2/dof 245.112
+  S2_L8_K16_seed0_armL_12000                    [0,30) -57.57 (-30.3)  [30,90) -5.75 (-6.6)  [90,300) +0.15 (+0.4)  [300,900) -0.14 (-0.7)  [900,3000) +0.01 (+0.1)  [3000,10000) +0.12 (+1.8)  [10000,12000) +0.00 (+0.0)
+                                                every meeting, rendering 0, whole run: 8403913 ev, dep +0.08 % (z +0.8), chi2/dof 1.058
+  S3_L8_K16_seed0_armO                          [0,30) -54.18 (-28.9)  [30,90) -16.86 (-18.4)  [90,300) -5.48 (-13.9)  [300,900) +0.38 (+1.8)  [900,3000) +0.19 (+1.7)
+                                                every meeting, rendering 0, whole run: 2075154 ev, dep -0.41 % (z -2.1), chi2/dof 2.061
+  C1_L8_K16_seed0_armL_equal_weight_draw0       [0,30) -63.42 (-25.5)  [30,90) -51.83 (-38.5)  [90,300) -45.42 (-69.8)  [300,900) -43.08 (-119.1)  [900,3000) -42.72 (-221.7)
+                                                every meeting, rendering 0, whole run: 1057980 ev, dep -42.43 % (z -129.7), chi2/dof 331.444
+  C1_L8_K16_seed0_armL_equal_weight_draw1       [0,30) -67.94 (-28.2)  [30,90) -58.00 (-42.8)  [90,300) -53.01 (-79.5)  [300,900) -48.18 (-132.0)  [900,3000) -46.50 (-241.6)
+                                                every meeting, rendering 0, whole run: 1084356 ev, dep -47.90 % (z -146.8), chi2/dof 391.249
+  C1_L8_K16_seed0_armL_equal_weight_draw2       [0,30) -65.56 (-27.1)  [30,90) -56.11 (-43.1)  [90,300) -46.80 (-72.8)  [300,900) -43.48 (-122.2)  [900,3000) -42.10 (-223.0)
+                                                every meeting, rendering 0, whole run: 1105705 ev, dep -42.13 % (z -130.9), chi2/dof 344.936
+
+=== hop plate, every meeting pooled, whole run
+  2c_hop_plate_L24_K1                           46915 ev, dep -5.35 % (z -4.1), chi2/dof 2.175
+  2c_hop_plate_L24_K4                           173423 ev, dep -6.92 % (z -10.2), chi2/dof 2.399
+  2c_hop_plate_L24_K16                          235578 ev, dep -1.38 % (z -2.4), chi2/dof 1.649
+  2c_hop_plate_L24_K64                          40605 ev, dep -1.54 % (z -1.2), chi2/dof 2.092
+  2c_hop_plate_L48_K4                           163306 ev, dep -9.96 % (z -13.7), chi2/dof 6.368
+  2c_hop_plate_L48_K16                          762865 ev, dep -4.75 % (z -14.6), chi2/dof 5.833
+  2c_hop_plate_L48_K64                          905526 ev, dep -2.57 % (z -8.8), chi2/dof 3.532
+  C2_hop_plate_L24_K16_equal_weight_draw0       159205 ev, dep -11.49 % (z -15.5), chi2/dof 16.677
+  C2_hop_plate_L24_K16_equal_weight_draw1       175439 ev, dep -10.10 % (z -14.4), chi2/dof 13.851
+  C2_hop_plate_L48_K16_equal_weight_draw0       273986 ev, dep -31.15 % (z -49.1), chi2/dof 69.209
+  C2_hop_plate_L48_K16_equal_weight_draw1       285978 ev, dep -26.24 % (z -43.5), chi2/dof 62.292

@@ -1,0 +1,3 @@
+line's potential: Laplacian 1.0496681418073576e-140 ; slope along the line - (1/r2 - 1/r1): 8.200532357869981e-143
+bracket/2 + cross term, count alone (held, no line): 0.005084801996327252
+bracket/2 + cross term, count plus the line's piece: 3.2802129431479926e-142

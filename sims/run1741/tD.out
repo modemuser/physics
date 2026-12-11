@@ -1,0 +1,26 @@
+rank                     12
+KJKinv_plus_J            8.881784197001252e-16
+JKJK_plus_P              1.1102230246251565e-15
+K_preserves_moving       1.9984014443252818e-15
+JR_vs_T2JL_minus_k       1.5543122344752192e-15
+J_R vs Rev khat.R [0. 0. 1.] 8.406299551947812e-16
+   J_R vs Rev khat.L 1.290994448735806
+J_R vs Rev khat.R [0.58 0.58 0.58] 4.6064321376907534e-08
+   J_R vs Rev khat.L 1.6329931467351442
+J_R vs Rev khat.R [0.27 0.53 0.8 ] 3.247123187894082e-08
+   J_R vs Rev khat.L 1.547985291868393
+equal charges |K U K^-1 - U^T| 2.220446049250313e-16 opposite 0.8066999241038557
+|V(-k)-V(k)| [np.float64(0.9348159378566101), np.float64(1.2044164438367613), np.float64(1.225101967852635), np.float64(1.1584799726294948)]
+reversal |V(-k)-S8 V^T S8| [np.float64(3.3306690738754696e-16), np.float64(2.7755575615628914e-16), np.float64(2.7755575615628914e-16), np.float64(2.220446049250313e-16)]
+reversal hand R [np.float64(1.6653345369377348e-16), np.float64(1.6653345369377348e-16), np.float64(1.1102230246251565e-16), np.float64(1.1102230246251565e-16)]
+Sigma=S K: Sigma U(k) Sigma^-1 vs U(-k): 2.220446049250313e-16 Sigma^2+1: 0.0 Sigma^2-1: 2.0 [S,K]: 0.0
+with X: Sigma^2-1: 0.0 Sigma^2+1 2.0 [S,X] 0.0
+delta 0.0000 |er(6) - doubled ec| 1.7e-16  |ec-pred| 5.6e-16  [J,Mr] 0.0e+00
+delta 0.2222 |er(6) - doubled ec| 1.3e-15  |ec-pred| 8.9e-16  [J,Mr] 0.0e+00
+delta 0.7000 |er(6) - doubled ec| 2.2e-15  |ec-pred| 4.4e-16  [J,Mr] 0.0e+00
+ring N=21 j0 0 delta 0.0 max dist of Brannen triple from ring spectrum 1.1102230246251565e-16
+ring N=21 j0 1 delta 0.2992 max dist of Brannen triple from ring spectrum 1.1102230246251565e-16
+ring N=21 j0 3 delta 0.8976 max dist of Brannen triple from ring spectrum 1.1102230246251565e-15
+real rebit CHSH 2.82842712474619 E(a,b)-cos2(a-b) -5.551115123125783e-17
+L_a R_b symmetric involution? [(np.True_, np.True_), (np.True_, np.True_), (np.True_, np.True_)]
+norm kept by V*: 8.881784197001252e-16

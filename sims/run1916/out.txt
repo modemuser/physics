@@ -1,0 +1,149 @@
+run 1912. W order 30 ; b = [3, 6, 8, 15, 10, 6, 3, 1] <b,b> = 30 ; W b = b: True
+c_1..c_8 = [-2, -3, -2, 6, -1, -1, -1, -1]
+lib W equals mine: True ; lib b = mine: True
+B colour pair = (p_1,p_3): True ; B T3 = p_2/2: True ; B Q = -(p1/3+2p3/3+p4): True
+
+=== 1. the tick against R9 s_2, all 256 orders ===
+R9 order 9 ; R9 s_2 (s_2 applied first) order 30 ; (s_2 applied last) 30
+W_STD order 30 ; char poly W_STD == char poly R9 s2: True ; char poly: (lambda - 1)*(lambda + 1)*(lambda**2 + lambda + 1)*(lambda**4 + lambda**3 + lambda**2 + lambda + 1)
+orders (orientations) where the sub-word without s_2 has order 9: 256 of 256
+W = (sub-word)(s_2 applied last): 128 ; W = s_2 first then sub-word: 128 ; either (literal): 256 ; both: 0
+s_2 applied before node 4 in the order: 128 ; after: 128
+distinct W matrices over the 256 orders: 256
+distinct char polys over 256: 1
+explicit conjugator g (product of source-flip reflections) with g W_STD g^-1 = R9 s_2 (s_2 last): True
+  g W_STD g^-1 == Wt: True ; b' = g b = [7, 6, 12, 15, 10, 6, 3, 1] ; W_t b' = b': True (b' is the day vector in the chain-first order)
+fixed vector of R9 s_2 in this convention: kernel of (Wt - 1): [[7, 6, 12, 15, 10, 6, 3, 1]]
+
+=== 2. the 26 rings of nine in the old labels ===
+R9 rings on 240 roots, lengths: {9: 26, 3: 2} ; R9 char poly: (lambda**2 + lambda + 1)*(lambda**6 + lambda**3 + 1) ; fixed dim: 0
+ring classes (length, share that feel the flip) -> count: {'3:0': 2, '9:2/9': 6, '9:4/9': 10, '9:2/3': 8, '9:7/9': 2}
+
+kinds on each ring class (counts of roots; matter kinds by name, others by class):
+   length 3 share 0 (2 rings):  {'-d^c': 1, '-u^c': 1, 'd^c': 1, 'other_triplet_or_10_6': 2, 'u^c': 1}
+   length 9 share 2/9 (6 rings):  {'-d': 1, '-d^c': 6, '-nu^c': 1, '-u': 2, '-u^c': 4, 'Higgs_10_6': 4, 'd': 1, 'd^c': 6, 'gluon': 4, 'leptoquark_3_2': 2, 'nu^c': 1, 'other_triplet_or_10_6': 10, 'room_carrier': 6, 'u': 2, 'u^c': 4}
+   length 9 share 4/9 (10 rings):  {'-d': 2, '-d^c': 4, '-e': 2, '-e^c': 1, '-nu^c': 1, '-u': 6, '-u^c': 6, 'Higgs_10_6': 12, 'd': 2, 'd^c': 4, 'e': 2, 'e^c': 1, 'gluon': 2, 'leptoquark_3_2': 2, 'nu^c': 1, 'other_triplet_or_10_6': 26, 'room_carrier': 4, 'u': 6, 'u^c': 6}
+   length 9 share 2/3 (8 rings):  {'-d': 9, '-d^c': 1, '-e': 1, '-e^c': 3, '-nu': 2, '-nu^c': 2, '-u': 3, '-u^c': 1, 'Higgs_10_6': 6, 'd': 9, 'd^c': 1, 'e': 1, 'e^c': 3, 'leptoquark_3_2': 6, 'nu': 2, 'nu^c': 2, 'other_triplet_or_10_6': 14, 'room_carrier': 2, 'u': 3, 'u^c': 1}
+   length 9 share 7/9 (2 rings):  {'-e': 1, '-nu': 2, '-u': 1, 'Higgs_10_6': 2, 'W_boson': 2, 'e': 1, 'leptoquark_3_2': 2, 'nu': 2, 'other_triplet_or_10_6': 4, 'u': 1}
+
+per kind: which ring shares its roots sit on (share: roots):
+   -d             {(9, '2/3'): 9, (9, '2/9'): 1, (9, '4/9'): 2}
+   -d^c           {(3, '0'): 1, (9, '2/3'): 1, (9, '2/9'): 6, (9, '4/9'): 4}
+   -e             {(9, '2/3'): 1, (9, '4/9'): 2, (9, '7/9'): 1}
+   -e^c           {(9, '2/3'): 3, (9, '4/9'): 1}
+   -nu            {(9, '2/3'): 2, (9, '7/9'): 2}
+   -nu^c          {(9, '2/3'): 2, (9, '2/9'): 1, (9, '4/9'): 1}
+   -u             {(9, '2/3'): 3, (9, '2/9'): 2, (9, '4/9'): 6, (9, '7/9'): 1}
+   -u^c           {(3, '0'): 1, (9, '2/3'): 1, (9, '2/9'): 4, (9, '4/9'): 6}
+   Higgs_10_6     {(9, '2/3'): 6, (9, '2/9'): 4, (9, '4/9'): 12, (9, '7/9'): 2}
+   W_boson        {(9, '7/9'): 2}
+   d              {(9, '2/3'): 9, (9, '2/9'): 1, (9, '4/9'): 2}
+   d^c            {(3, '0'): 1, (9, '2/3'): 1, (9, '2/9'): 6, (9, '4/9'): 4}
+   e              {(9, '2/3'): 1, (9, '4/9'): 2, (9, '7/9'): 1}
+   e^c            {(9, '2/3'): 3, (9, '4/9'): 1}
+   gluon          {(9, '2/9'): 4, (9, '4/9'): 2}
+   leptoquark_3_2 {(9, '2/3'): 6, (9, '2/9'): 2, (9, '4/9'): 2, (9, '7/9'): 2}
+   nu             {(9, '2/3'): 2, (9, '7/9'): 2}
+   nu^c           {(9, '2/3'): 2, (9, '2/9'): 1, (9, '4/9'): 1}
+   other_triplet_or_10_6 {(3, '0'): 2, (9, '2/3'): 14, (9, '2/9'): 10, (9, '4/9'): 26, (9, '7/9'): 4}
+   room_carrier   {(9, '2/3'): 2, (9, '2/9'): 6, (9, '4/9'): 4}
+   u              {(9, '2/3'): 3, (9, '2/9'): 2, (9, '4/9'): 6, (9, '7/9'): 1}
+   u^c            {(3, '0'): 1, (9, '2/3'): 1, (9, '2/9'): 4, (9, '4/9'): 6}
+
+Is any ring kind-pure / copy-pure? kinds per ring (matter roots only): distribution of number of distinct kinds in a ring: {6: 8, 7: 8, 5: 10, 3: 2}
+  distinct (kind) over rings containing e (copy 1..4):
+    kind e: rings [7, 8, 9, 10], shares ['2/3/9', '4/9/9', '7/9/9']
+    kind e^c: rings [1, 2, 3, 4], shares ['2/3/9', '4/9/9']
+    kind nu: rings [18, 19, 20], shares ['2/3/9', '7/9/9']
+    kind L: rings [], shares []
+    kind Q: rings [], shares []
+    kind u^c: rings [8, 9, 10, 11, 14, 15, 16, 17], shares ['0/3', '2/3/9', '2/9/9', '4/9/9']
+    kind d^c: rings [10, 11, 12, 14, 15, 16, 17], shares ['0/3', '2/3/9', '2/9/9', '4/9/9']
+  names in use: ['-d', '-d^c', '-e', '-e^c', '-nu', '-nu^c', '-u', '-u^c', 'd', 'd^c', 'e', 'e^c', 'nu', 'nu^c', 'u', 'u^c'] ; classes of non-matter: ['Higgs_10_6', 'W_boson', 'gluon', 'leptoquark_3_2', 'other_triplet_or_10_6', 'room_carrier']
+  charged leptons e, -e (antiparticle names) share per copy: {('e^c', 4): (9, '2/3'), ('e', 4): (9, '4/9'), ('-e', -3): (9, '4/9'), ('-e', -2): (9, '2/3'), ('-e', -1): (9, '7/9'), ('-e^c', -3): (9, '2/3'), ('-e^c', -2): (9, '2/3'), ('-e^c', -1): (9, '4/9'), ('e^c', 1): (9, '4/9'), ('e^c', 2): (9, '2/3'), ('e^c', 3): (9, '2/3'), ('e', 1): (9, '7/9'), ('e', 2): (9, '2/3'), ('e', 3): (9, '4/9'), ('-e', -4): (9, '4/9'), ('-e^c', -4): (9, '2/3')}
+
+action on the 128 matter roots:
+   R9^1: matter roots staying matter 72/128; same kind 20; same copy 0; copy->copy: {(-4, -3): 10, (-3, -2): 10, (-2, -1): 10, (-1, -4): 5, (-1, 4): 1, (1, -4): 1, (1, 4): 5, (2, 1): 10, (3, 2): 10, (4, 3): 10}
+   R9^2: matter roots staying matter 64/128; same kind 12; same copy 0; copy->copy: {(-4, -2): 6, (-4, 1): 2, (-3, -1): 6, (-3, 2): 2, (-2, -4): 3, (-2, -3): 3, (-2, 3): 1, (-2, 4): 1, (-1, -4): 3, (-1, -3): 3, (-1, 3): 1, (-1, 4): 1, (1, -4): 1, (1, -3): 1, (1, 3): 3, (1, 4): 3, (2, -4): 1, (2, -3): 1, (2, 3): 3, (2, 4): 3, (3, -2): 2, (3, 1): 6, (4, -1): 2, (4, 2): 6}
+   R9^3: matter roots staying matter 72/128; same kind 12; same copy 8; copy->copy: {(-4, -1): 3, (-4, 2): 1, (-4, 3): 1, (-4, 4): 1, (-3, -4): 2, (-3, -3): 2, (-3, -2): 2, (-3, 1): 1, (-3, 2): 1, (-3, 3): 1, (-3, 4): 1, (-2, -4): 2, (-2, -3): 2, (-2, -2): 2, (-2, 1): 1, (-2, 2): 1, (-2, 3): 1, (-2, 4): 1, (-1, -4): 2, (-1, -3): 2, (-1, -2): 2, (-1, 1): 1, (-1, 2): 1, (-1, 3): 1, (-1, 4): 1, (1, -4): 1, (1, -3): 1, (1, -2): 1, (1, -1): 1, (1, 2): 2, (1, 3): 2, (1, 4): 2, (2, -4): 1, (2, -3): 1, (2, -2): 1, (2, -1): 1, (2, 2): 2, (2, 3): 2, (2, 4): 2, (3, -4): 1, (3, -3): 1, (3, -2): 1, (3, -1): 1, (3, 2): 2, (3, 3): 2, (3, 4): 2, (4, -4): 1, (4, -3): 1, (4, -2): 1, (4, 1): 3}
+   R9^4: matter roots staying matter 64/128; same kind 6; same copy 8; copy->copy: {(-4, -4): 1, (-4, -3): 1, (-4, -2): 1, (-4, -1): 1, (-4, 1): 1, (-4, 2): 1, (-4, 3): 1, (-4, 4): 1, (-3, -4): 1, (-3, -3): 1, (-3, -2): 1, (-3, -1): 1, (-3, 1): 1, (-3, 2): 1, (-3, 3): 1, (-3, 4): 1, (-2, -4): 1, (-2, -3): 1, (-2, -2): 1, (-2, -1): 1, (-2, 1): 1, (-2, 2): 1, (-2, 3): 1, (-2, 4): 1, (-1, -4): 1, (-1, -3): 1, (-1, -2): 1, (-1, -1): 1, (-1, 1): 1, (-1, 2): 1, (-1, 3): 1, (-1, 4): 1, (1, -4): 1, (1, -3): 1, (1, -2): 1, (1, -1): 1, (1, 1): 1, (1, 2): 1, (1, 3): 1, (1, 4): 1, (2, -4): 1, (2, -3): 1, (2, -2): 1, (2, -1): 1, (2, 1): 1, (2, 2): 1, (2, 3): 1, (2, 4): 1, (3, -4): 1, (3, -3): 1, (3, -2): 1, (3, -1): 1, (3, 1): 1, (3, 2): 1, (3, 3): 1, (3, 4): 1, (4, -4): 1, (4, -3): 1, (4, -2): 1, (4, -1): 1, (4, 1): 1, (4, 2): 1, (4, 3): 1, (4, 4): 1}
+   P = s7 s8: matter roots staying matter 128/128; same kind 128; same copy 32; copy->copy: {(-4, -4): 16, (-3, -1): 16, (-2, -3): 16, (-1, -2): 16, (1, 2): 16, (2, 3): 16, (3, 1): 16, (4, 4): 16}
+R9^3 order 3 ; trace -1 ; char poly (lambda - 1)**2*(lambda**2 + lambda + 1)**3 ; fixed dim 2
+P order 3 ; trace 5 ; char poly (lambda - 1)**6*(lambda**2 + lambda + 1) ; fixed dim 6
+R9^3 == P or P^-1: False False ; same char poly: False  -> not conjugate in O(8) even
+R9^3 commutes with P: False
+R9^3 orbits on roots: {3: 78, 1: 6}
+  roots fixed by R9^3: 6 ; kinds: {'other_triplet_or_10_6': 2, '-d^c': 1, '-u^c': 1, 'u^c': 1, 'd^c': 1}
+  fixed space of R9^3 (basis, simple-root coordinates): [[0, 1, 1, 2, 1, 1, 1, 0], [1, 0, 0, 0, 1, 0, 0, 1]]
+
+=== 2b. group generated by R9 and s_2 on the roots (the ring of 9 and the ring of 2) ===
+orbits of <R9, s_2> on the 240 roots: {81: 2, 72: 1, 3: 2}
+s_2 fixes 126 roots, moves 114 (p_2 != 0); s_2 turns 2 roots to minus themselves
+
+=== 3. shares along a ring as (alpha, omega): places that do not feel the flip, places that do ===
+   length 3: omega 0, alpha 1, alpha*omega 0 = 0.000000; rings 2; roots 6
+   length 9: omega 2/9, alpha 7/9, alpha*omega 14/81 = 0.172840; rings 6; roots 54
+   length 9: omega 4/9, alpha 5/9, alpha*omega 20/81 = 0.246914; rings 10; roots 90
+   length 9: omega 2/3, alpha 1/3, alpha*omega 2/9 = 0.222222; rings 8; roots 72
+   length 9: omega 7/9, alpha 2/9, alpha*omega 14/81 = 0.172840; rings 2; roots 18
+   2/9 share: alpha*omega = 14/81 ; equals 2/9? False
+   4/9: alpha*omega = 20/81 ; equals 2/9? False
+   6/9: alpha*omega = 2/9 ; equals 2/9? True
+   7/9 (two odd rings): alpha*omega = 14/81 ; equals 2/9? False
+   share 2/9 itself appears as omega on:  6 rings; as alpha (7/9 feel the flip) on 2 rings; product 2/9 exactly on 8 rings (omega 2/3) and none else (omega 1/3 would not occur: 3/9 rings =  0 )
+
+=== 4. signed counts along a ring ===
+signed sum of p_2 along a ring (length, share, sum) -> rings: {(3, '0', 0): 2, (9, '2/3', 0): 8, (9, '2/9', 0): 6, (9, '4/9', 0): 10, (9, '7/9', 0): 2}
+sum of p_2^2 along a ring (length, share, sum) -> rings: {(3, '0', 0): 2, (9, '2/3', 6): 8, (9, '2/9', 2): 6, (9, '4/9', 4): 10, (9, '7/9', 10): 2}
+sum over all 240 roots of p_2^2: 120 ; mean square: 1/2 ; over 9-rings only: 20/39 ; mean square of the ring sums of squares / 9: 
+per ring: mean of p_2^2 (sum of squares/9) by class: {'0': '0', '2/3': '2/3', '2/9': '2/9', '4/9': '4/9', '7/9': '10/9'}
+sum over a ring of T3 = (sum p2)/2: all zero: True
+
+=== 5. single-node deletions of E9's diagram ===
+   delete node 0 (mark 1): rest = E8; Coxeter numbers [30]; order of each component's turn [30]; order of the rest's turn 30 (lcm 30); order of (rest)(s_0) 30; order of the 9-product in the other order (s_k first) 30; fixed dim of turn 0; root orbits {30: 8}
+   delete node 1 (mark 2): rest = D8; Coxeter numbers [14]; order of each component's turn [14]; order of the rest's turn 14 (lcm 14); order of (rest)(s_1) 30; order of the 9-product in the other order (s_k first) 30; fixed dim of turn 0; root orbits {2: 1, 14: 17}
+   delete node 2 (mark 3): rest = A8; Coxeter numbers [9]; order of each component's turn [9]; order of the rest's turn 9 (lcm 9); order of (rest)(s_2) 30; order of the 9-product in the other order (s_k first) 30; fixed dim of turn 0; root orbits {3: 2, 9: 26}
+   delete node 3 (mark 4): rest = A7 x A1; Coxeter numbers [8, 2]; order of each component's turn [8, 2]; order of the rest's turn 8 (lcm 8); order of (rest)(s_3) 30; order of the 9-product in the other order (s_k first) 30; fixed dim of turn 0; root orbits {2: 2, 4: 5, 8: 27}
+   delete node 4 (mark 6): rest = A5 x A2 x A1; Coxeter numbers [6, 3, 2]; order of each component's turn [6, 3, 2]; order of the rest's turn 6 (lcm 6); order of (rest)(s_4) 30; order of the 9-product in the other order (s_k first) 30; fixed dim of turn 0; root orbits {2: 3, 3: 8, 6: 35}
+   delete node 5 (mark 5): rest = A4 x A4; Coxeter numbers [5, 5]; order of each component's turn [5, 5]; order of the rest's turn 5 (lcm 5); order of (rest)(s_5) 30; order of the 9-product in the other order (s_k first) 30; fixed dim of turn 0; root orbits {5: 48}
+   delete node 6 (mark 4): rest = A3 x D5; Coxeter numbers [4, 8]; order of each component's turn [4, 8]; order of the rest's turn 8 (lcm 8); order of (rest)(s_6) 30; order of the 9-product in the other order (s_k first) 30; fixed dim of turn 0; root orbits {2: 2, 4: 5, 8: 27}
+   delete node 7 (mark 3): rest = A2 x E6; Coxeter numbers [3, 12]; order of each component's turn [3, 12]; order of the rest's turn 12 (lcm 12); order of (rest)(s_7) 30; order of the 9-product in the other order (s_k first) 30; fixed dim of turn 0; root orbits {3: 8, 12: 18}
+   delete node 8 (mark 2): rest = A1 x E7; Coxeter numbers [2, 18]; order of each component's turn [2, 18]; order of the rest's turn 18 (lcm 18); order of (rest)(s_8) 30; order of the 9-product in the other order (s_k first) 30; fixed dim of turn 0; root orbits {2: 3, 18: 13}
+   the pairs (rest's order, s_k's order 2): 9 and 2 for node 2; the hub: (2,3,6) with the three clocks of the tick 2,3,5 from W^15, W^10, W^6 (W of order 30)
+   products of marks and Coxeter data: for node k, mark m_k and h of the rest: [(0, 1, [30]), (1, 2, [14]), (2, 3, [9]), (3, 4, [8, 2]), (4, 6, [6, 3, 2]), (5, 5, [5, 5]), (6, 4, [4, 8]), (7, 3, [3, 12]), (8, 2, [2, 18])]
+
+=== 6. the tick's three clocks against the ring of nine ===
+   W^6 order 5 ; trace 3 ; fixed dim 4
+   W^10 order 3 ; trace 5 ; fixed dim 6
+   W^15 order 2 ; trace 6 ; fixed dim 7
+   W^15 == -1: False
+   over the 256 W_o: W_o commutes with R9: 0 ; some power of W_o equals a power of R9 (nonzero): 0 ; list: []
+   for W = R9 s_2 itself: W R9 W^-1 = R9^j for some j? [] ; W R9 W^-1 = s_2 R9 s_2: True
+   R9^3 vs W^10: same char poly False ; R9^3 commute with W^10: False ; with W_lit^10: True
+   exponents: W has char poly in 30th roots with exponents 1,7,11,13,17,19,23,29; R9 has 1/9..4/9: eigenvalues of W^k and R9^j can coincide only on shared roots of unity: orders divide gcd(30,9)=3 -> only the order-3 parts:
+   eigen-angles (turns) of R9^3: [-0.3333, -0.3333, -0.3333, 0.0, 0.0, 0.3333, 0.3333, 0.3333]
+   of W^10: [-0.3333, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.3333]
+
+=== 6b. which powers of the tick commute with R9 or R9^3, over the 256 orders ===
+   powers k (1..29) of W_o commuting with R9, count over 256 orders: {10: 4, 20: 4} ; commuting with R9^3: {10: 24, 20: 24}
+   W_lit^10 (W_lit = R9 s_2, s_2 last): trace 5 ; char poly == P's: True ; equals P or P^-1: False False ; equals R9^3 or R9^-3: False False
+   W_lit^10 fixes the six roots fixed by R9^3? False ; W_lit^10 maps them to: [1, 1, 1, 1, 1, 1]
+   W_lit^10 acts on the 6 fixed roots of R9^3 as a permutation; kinds before/after: [('other_triplet_or_10_6', 'd^c'), ('-d^c', '-u^c'), ('-u^c', 'other_triplet_or_10_6'), ('u^c', 'other_triplet_or_10_6'), ('d^c', 'u^c'), ('other_triplet_or_10_6', '-d^c')]
+   s_2 against the plane fixed by R9^3: s_2 fixes it? True
+
+=== 7. Koide's form on the ring's own angles ===
+   guide only (not a result): m_mu/m_e = 206.768, m_tau/m_mu = 16.8177
+   delta = 2/9 rad = 0.222222 rad: sorted-mass ratios mid/low 206.7703, high/mid 16.8180; Q = sum m/(sum sqrt m)^2 = 0.666667
+   delta = 2 pi j/9, j=0 (0 deg) = 0.000000 rad: sorted-mass ratios mid/low 1.0000, high/mid 67.9411; Q = sum m/(sum sqrt m)^2 = 0.666667
+   delta = 2 pi j/9, j=1 (40 deg) = 0.698132 rad: sorted-mass ratios mid/low 14.3398, high/mid 2.7976; Q = sum m/(sum sqrt m)^2 = 0.666667
+   delta = 2 pi j/9, j=2 (80 deg) = 1.396263 rad: sorted-mass ratios mid/low 14.3398, high/mid 2.7976; Q = sum m/(sum sqrt m)^2 = 0.666667
+   delta = pi j/9, j=1 (20 deg) = 0.349066 rad: sorted-mass ratios mid/low 81.9248, high/mid 9.5297; Q = sum m/(sum sqrt m)^2 = 0.666667
+   delta = pi j/9, j=3 (60 deg) = 1.047198 rad: sorted-mass ratios mid/low 16.9853, high/mid 1.0000; Q = sum m/(sum sqrt m)^2 = 0.666667
+   delta = pi j/9, j=5 (100 deg) = 1.745329 rad: sorted-mass ratios mid/low 81.9248, high/mid 9.5297; Q = sum m/(sum sqrt m)^2 = 0.666667
+   all nine places of the ring (delta = 40 deg x p, p=0..8): sqrt m = 1+sqrt2 cos, then the three triples {p,p+3,p+6}:
+      triple places 0,3,6: sqrt m = [2.4142, 0.2929, 0.2929]; masses [0.08579, 0.08579, 5.82843]; ratios 1.0000, 67.9411
+      triple places 1,4,7: sqrt m = [2.0834, -0.3289, 1.2456]; masses [0.10819, 1.55146, 4.34035]; ratios 14.3398, 2.7976
+      triple places 2,5,8: sqrt m = [1.2456, -0.3289, 2.0834]; masses [0.10819, 1.55146, 4.34035]; ratios 14.3398, 2.7976
+   (guide) the delta on [0, 2pi/3] closest to both measured ratios: 0.222222 rad = 0.3183 ninths of a turn (one ring step = 2 pi/9 = 0.698132 rad = 40 deg)
+   2/9 rad in places of the ring (one place = 2pi/9 rad): 0.3183098861837907 = 1/pi; irrational; in degrees 12.732395447351626
+   the three equal steps: R9^3 turns by a third of a turn (3 places) - consistent with Koide's 2 pi k/3; the ring gives the step, the offset delta is a position and lives in ninths of a turn.

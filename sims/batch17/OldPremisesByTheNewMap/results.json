@@ -1,0 +1,25 @@
+{
+  "MARK": {
+    "sum_f": 0,
+    "antipodal_antisym": true,
+    "bit_record_monotone": true,
+    "mean_bits_30": 14.25
+  },
+  "U1": {
+    "plain_omega": "114/240",
+    "g2_omega": "120/240"
+  },
+  "RACE": {
+    "lines": 120,
+    "ortho_deg": [
+      63
+    ]
+  },
+  "SCALE": {
+    "G0_watson": 1.3932039296856775,
+    "G_cry582": 0.7647815421319942
+  },
+  "U13": {
+    "T_H_dS_dM_minus_1": 0
+  }
+}

@@ -1,0 +1,18 @@
+=== S4: PairsFromTheHistory (cold-start Bogoliubov yield vs c/m, reading only) ===
+Late-peaking verification (K4, c=0.15, m=0.25, k=0.25):
+  t=-25.0 (omega=0.0230): p_pair_inst=0.000000
+  t=-12.5 (omega=0.1330): p_pair_inst=0.000424
+  t= +0.0 (omega=0.5000): p_pair_inst=0.000382
+  t= +6.2 (omega=0.7186): p_pair_inst=0.011549
+  t=+12.5 (omega=0.8670): p_pair_inst=0.013628
+  t=+18.8 (omega=0.9433): p_pair_inst=0.013213
+  t=+25.0 (omega=0.9770): p_pair_inst=0.012878
+
+Total pairs created per place vs c/m (m=0.25):
+  c=0.02 (c/m= 0.08): max|beta|^2=0.00329, n_pairs_1D=0.000084, n_pairs_3D=1.404678e-06
+  c=0.05 (c/m= 0.20): max|beta|^2=0.00230, n_pairs_1D=0.000187, n_pairs_3D=5.982676e-06
+  c=0.10 (c/m= 0.40): max|beta|^2=0.00719, n_pairs_1D=0.000743, n_pairs_3D=2.402798e-05
+  c=0.15 (c/m= 0.60): max|beta|^2=0.01439, n_pairs_1D=0.001692, n_pairs_3D=5.378616e-05
+  c=0.25 (c/m= 1.00): max|beta|^2=0.03251, n_pairs_1D=0.004574, n_pairs_3D=1.313015e-04
+  c=0.40 (c/m= 1.60): max|beta|^2=0.06133, n_pairs_1D=0.009563, n_pairs_3D=2.441119e-04
+  c=0.80 (c/m= 3.20): max|beta|^2=0.12614, n_pairs_1D=0.020590, n_pairs_3D=4.585807e-04

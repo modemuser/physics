@@ -1,0 +1,55 @@
+measured even-even nuclei with Z, N >= 8: 642
+  0/642 (14s)
+  25/642 (102s)
+  50/642 (212s)
+  75/642 (307s)
+  100/642 (416s)
+  125/642 (504s)
+  150/642 (593s)
+  175/642 (679s)
+  200/642 (779s)
+  225/642 (865s)
+  250/642 (955s)
+  275/642 (1040s)
+  300/642 (1138s)
+  325/642 (1224s)
+  350/642 (1311s)
+  375/642 (1397s)
+  400/642 (1497s)
+  425/642 (1583s)
+  450/642 (1669s)
+  475/642 (1755s)
+  500/642 (1850s)
+  525/642 (1933s)
+  550/642 (2016s)
+  575/642 (2099s)
+  600/642 (2193s)
+  625/642 (2273s)
+
+== chart (even-even measured, Z, N >= 8): 642 nuclei; b2 grid [np.float64(-0.2), np.float64(-0.1), np.float64(0.0), np.float64(0.1), np.float64(0.2), np.float64(0.25), np.float64(0.3), np.float64(0.35), np.float64(0.4)], b4 = 0
+
+   unit c_hw: deformed (|b2| >= 0.1) 90%; gain mean 4.17, max 18.33 MeV
+      all              n= 642: formula residual mean +0.06; corr(gain, residual) -0.02; corr(-E_micro(min), residual) +0.40; mean b2_min +0.109; mean gain 4.17
+      A < 100          n= 191: formula residual mean -0.61; corr(gain, residual) -0.02; corr(-E_micro(min), residual) +0.14; mean b2_min +0.073; mean gain 2.35
+      100 <= A < 150   n= 161: formula residual mean +1.39; corr(gain, residual) -0.61; corr(-E_micro(min), residual) +0.84; mean b2_min +0.069; mean gain 3.18
+      150 <= A <= 190  n= 139: formula residual mean +0.87; corr(gain, residual) -0.50; corr(-E_micro(min), residual) +0.70; mean b2_min +0.196; mean gain 7.60
+      190 < A <= 208   n=  49: formula residual mean +0.21; corr(gain, residual) -0.18; corr(-E_micro(min), residual) -0.03; mean b2_min -0.006; mean gain 1.67
+      A > 208          n= 102: formula residual mean -1.93; corr(gain, residual) +0.61; corr(-E_micro(min), residual) +0.36; mean b2_min +0.176; mean gain 5.66
+      textbook five: 2.265; + s x E_micro at the deformed minimum: 1.511 (s = 0.811);  formula: 1.746 -> + s x it: 1.647 (s = 0.290)
+      textbook five: 2.265; + s x E_micro spherical (run 2206's kind): 1.811 (s = 0.347);  formula: 1.746 -> + s x it: 1.763 (s = 0.049)
+      N or Z = 50  n= 28: residual mean +2.72; gain mean 0.37; b2_min mean -0.000
+      N or Z = 82  n= 31: residual mean +1.96; gain mean 0.50; b2_min mean -0.018
+      A > 208      n=102: residual mean -1.93; gain mean 5.66; b2_min mean +0.176
+
+   unit tie: deformed (|b2| >= 0.1) 91%; gain mean 9.07, max 35.67 MeV
+      all              n= 642: formula residual mean +0.06; corr(gain, residual) -0.05; corr(-E_micro(min), residual) +0.40; mean b2_min +0.138; mean gain 9.07
+      A < 100          n= 191: formula residual mean -0.61; corr(gain, residual) -0.07; corr(-E_micro(min), residual) +0.11; mean b2_min +0.104; mean gain 5.56
+      100 <= A < 150   n= 161: formula residual mean +1.39; corr(gain, residual) -0.66; corr(-E_micro(min), residual) +0.81; mean b2_min +0.105; mean gain 7.19
+      150 <= A <= 190  n= 139: formula residual mean +0.87; corr(gain, residual) -0.51; corr(-E_micro(min), residual) +0.70; mean b2_min +0.222; mean gain 16.09
+      190 < A <= 208   n=  49: formula residual mean +0.21; corr(gain, residual) -0.16; corr(-E_micro(min), residual) -0.03; mean b2_min -0.006; mean gain 3.55
+      A > 208          n= 102: formula residual mean -1.93; corr(gain, residual) +0.58; corr(-E_micro(min), residual) +0.35; mean b2_min +0.205; mean gain 11.67
+      textbook five: 2.265; + s x E_micro at the deformed minimum: 1.543 (s = 0.460);  formula: 1.746 -> + s x it: 1.617 (s = 0.172)
+      textbook five: 2.265; + s x E_micro spherical (run 2206's kind): 1.811 (s = 0.182);  formula: 1.746 -> + s x it: 1.763 (s = 0.025)
+      N or Z = 50  n= 28: residual mean +2.72; gain mean 0.92; b2_min mean +0.004
+      N or Z = 82  n= 31: residual mean +1.96; gain mean 1.29; b2_min mean -0.006
+      A > 208      n=102: residual mean -1.93; gain mean 11.67; b2_min mean +0.205

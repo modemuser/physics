@@ -1,0 +1,201 @@
+{
+ "started": "17:10:57",
+ "stages": [
+  {
+   "stage": "H0 conventions",
+   "secs": 0.2,
+   "info": "matches run 1946 (S) on 240 roots x 120 ticks: True; CRY-1057 T_j: True; CRY-1657 formula: True; node 9 twice = identity: True"
+  },
+  {
+   "stage": "H(c) matrices",
+   "secs": 0.2,
+   "info": "T 126 ones, M+1 56, M-1 56, M+2 1, M-2 1; roots with a double hop some tick of the day: 60"
+  },
+  {
+   "stage": "H(d) on M",
+   "secs": 0.2,
+   "info": "D60 = A(n1+n3) + B(n2+n4): True; A - B: [(-30, 1), (-15, 56), (0, 126), (15, 56), (30, 1)]; nonzero 114 of 240; kinds {'space-like': 114, 'time-like': 100, 'zero': 26}"
+  },
+  {
+   "stage": "H(d) plate layout (i)",
+   "secs": 0.2,
+   "info": "back after 60: True; drift per 60: {'(0, 0)': 240}; max excursion L1 5; period by L: {'8': 60, '16': 60, '32': 60, '64': 60}"
+  },
+  {
+   "stage": "H(d) plate layout (ii)",
+   "secs": 0.2,
+   "info": "back after 60: False; drift per 60: {'(-30, -30)': 1, '(-15, -15)': 56, '(0, 0)': 126, '(15, 15)': 56, '(30, 30)': 1}; max excursion L1 240; period by L: {'8': 480, '16': 960, '32': 1920, '64': 3840}"
+  },
+  {
+   "stage": "H(d) plate layout (iii)",
+   "secs": 0.3,
+   "info": "back after 60: False; drift per 60: {'(-30, 30)': 1, '(-15, 15)': 56, '(0, 0)': 126, '(15, -15)': 56, '(30, -30)': 1}; max excursion L1 240; period by L: {'8': 480, '16': 960, '32': 1920, '64': 3840}"
+  },
+  {
+   "stage": "H field (i) L=8",
+   "secs": 0.5,
+   "info": "point: {'total': 240, 'conserved_total_and_per_ring': True, 'nonnegative': True, 'reversible_exact': True, 'matrix_form_equals_step': True, 'first_return_within_240': 60}; random: conserved True, reversible True, returns at 60"
+  },
+  {
+   "stage": "H field (i) L=16",
+   "secs": 1.0,
+   "info": "point: {'total': 240, 'conserved_total_and_per_ring': True, 'nonnegative': True, 'reversible_exact': True, 'matrix_form_equals_step': True, 'first_return_within_240': 60}; random: conserved True, reversible True, returns at 60"
+  },
+  {
+   "stage": "H field (i) L=32",
+   "secs": 2.0,
+   "info": "point: {'total': 240, 'conserved_total_and_per_ring': True, 'nonnegative': True, 'reversible_exact': True, 'matrix_form_equals_step': 'not run', 'first_return_within_240': 60}; random: conserved True, reversible True, returns at 60"
+  },
+  {
+   "stage": "H field (i) L=64",
+   "secs": 7.5,
+   "info": "point: {'total': 240, 'conserved_total_and_per_ring': True, 'nonnegative': True, 'reversible_exact': True, 'matrix_form_equals_step': 'not run', 'first_return_within_240': 60}; random: conserved True, reversible True, returns at 60"
+  },
+  {
+   "stage": "H field (ii) L=8",
+   "secs": 7.7,
+   "info": "point: {'total': 240, 'conserved_total_and_per_ring': True, 'nonnegative': True, 'reversible_exact': True, 'matrix_form_equals_step': True, 'first_return_within_240': None}; random: conserved True, reversible True, returns at None"
+  },
+  {
+   "stage": "H field (ii) L=16",
+   "secs": 8.3,
+   "info": "point: {'total': 240, 'conserved_total_and_per_ring': True, 'nonnegative': True, 'reversible_exact': True, 'matrix_form_equals_step': True, 'first_return_within_240': None}; random: conserved True, reversible True, returns at None"
+  },
+  {
+   "stage": "H field (ii) L=32",
+   "secs": 9.4,
+   "info": "point: {'total': 240, 'conserved_total_and_per_ring': True, 'nonnegative': True, 'reversible_exact': True, 'matrix_form_equals_step': 'not run', 'first_return_within_240': None}; random: conserved True, reversible True, returns at None"
+  },
+  {
+   "stage": "H field (ii) L=64",
+   "secs": 15.0,
+   "info": "point: {'total': 240, 'conserved_total_and_per_ring': True, 'nonnegative': True, 'reversible_exact': True, 'matrix_form_equals_step': 'not run', 'first_return_within_240': None}; random: conserved True, reversible True, returns at None"
+  },
+  {
+   "stage": "H field (iii) L=8",
+   "secs": 15.3,
+   "info": "point: {'total': 240, 'conserved_total_and_per_ring': True, 'nonnegative': True, 'reversible_exact': True, 'matrix_form_equals_step': True, 'first_return_within_240': None}; random: conserved True, reversible True, returns at None"
+  },
+  {
+   "stage": "H field (iii) L=16",
+   "secs": 15.9,
+   "info": "point: {'total': 240, 'conserved_total_and_per_ring': True, 'nonnegative': True, 'reversible_exact': True, 'matrix_form_equals_step': True, 'first_return_within_240': None}; random: conserved True, reversible True, returns at None"
+  },
+  {
+   "stage": "H field (iii) L=32",
+   "secs": 17.0,
+   "info": "point: {'total': 240, 'conserved_total_and_per_ring': True, 'nonnegative': True, 'reversible_exact': True, 'matrix_form_equals_step': 'not run', 'first_return_within_240': None}; random: conserved True, reversible True, returns at None"
+  },
+  {
+   "stage": "H field (iii) L=64",
+   "secs": 22.8,
+   "info": "point: {'total': 240, 'conserved_total_and_per_ring': True, 'nonnegative': True, 'reversible_exact': True, 'matrix_form_equals_step': 'not run', 'first_return_within_240': None}; random: conserved True, reversible True, returns at None"
+  },
+  {
+   "stage": "npz",
+   "secs": 22.8,
+   "info": "hop_paths.npz written"
+  },
+  {
+   "stage": "X2 pair map",
+   "secs": 22.9,
+   "info": "{'meeting_pairs': 26880, 'distinct_images_of_meeting_pairs': 480, 'distinct_images_of_all_pairs': 30720, 'injective': False, 'twice_equals_once': True, 'twice_is_identity': False, 'products_after_a_meeting': {'-2': 13440, '2': 13440}}"
+  },
+  {
+   "stage": "X2 freeze L=8 seed 1",
+   "secs": 23.1,
+   "info": "{'meetings_per_pixel_per_tick': {'first_tick': 0.25, 'ticks_1_40': 0.2355, 'ticks_100_200': 0.2519, 'ticks_300_400': 0.2478}, 'frozen_within_400_at': None, 'frozen_later_at': None, 'ran_to': 20000, 'roots_in_use_at_400': 39, 'lines_in_use_at_400': 28}"
+  },
+  {
+   "stage": "X2 freeze L=8 seed 2",
+   "secs": 23.4,
+   "info": "{'meetings_per_pixel_per_tick': {'first_tick': 0.1719, 'ticks_1_40': 0.2348, 'ticks_100_200': 0.2455, 'ticks_300_400': 0.2544}, 'frozen_within_400_at': None, 'frozen_later_at': None, 'ran_to': 20000, 'roots_in_use_at_400': 36, 'lines_in_use_at_400': 22}"
+  },
+  {
+   "stage": "X2 freeze L=8 seed 3",
+   "secs": 23.6,
+   "info": "{'meetings_per_pixel_per_tick': {'first_tick': 0.1875, 'ticks_1_40': 0.2441, 'ticks_100_200': 0.2597, 'ticks_300_400': 0.2622}, 'frozen_within_400_at': None, 'frozen_later_at': None, 'ran_to': 20000, 'roots_in_use_at_400': 41, 'lines_in_use_at_400': 28}"
+  },
+  {
+   "stage": "X2 freeze L=16 seed 1",
+   "secs": 23.9,
+   "info": "{'meetings_per_pixel_per_tick': {'first_tick': 0.2422, 'ticks_1_40': 0.248, 'ticks_100_200': 0.2525, 'ticks_300_400': 0.2547}, 'frozen_within_400_at': None, 'frozen_later_at': None, 'ran_to': 20000, 'roots_in_use_at_400': 124, 'lines_in_use_at_400': 84}"
+  },
+  {
+   "stage": "X2 freeze L=16 seed 2",
+   "secs": 24.2,
+   "info": "{'meetings_per_pixel_per_tick': {'first_tick': 0.2578, 'ticks_1_40': 0.2454, 'ticks_100_200': 0.2527, 'ticks_300_400': 0.2551}, 'frozen_within_400_at': None, 'frozen_later_at': None, 'ran_to': 20000, 'roots_in_use_at_400': 128, 'lines_in_use_at_400': 78}"
+  },
+  {
+   "stage": "X2 freeze L=16 seed 3",
+   "secs": 24.5,
+   "info": "{'meetings_per_pixel_per_tick': {'first_tick': 0.1953, 'ticks_1_40': 0.2444, 'ticks_100_200': 0.2498, 'ticks_300_400': 0.2513}, 'frozen_within_400_at': None, 'frozen_later_at': None, 'ran_to': 20000, 'roots_in_use_at_400': 132, 'lines_in_use_at_400': 81}"
+  },
+  {
+   "stage": "X2 freeze L=32 seed 1",
+   "secs": 24.5,
+   "info": "{'meetings_per_pixel_per_tick': {'first_tick': 0.2344, 'ticks_1_40': 0.2496, 'ticks_100_200': 0.2531, 'ticks_300_400': 0.2545}, 'frozen_within_400_at': None, 'frozen_later_at': None, 'ran_to': 4000, 'roots_in_use_at_400': 223, 'lines_in_use_at_400': 120}"
+  },
+  {
+   "stage": "X2 freeze L=32 seed 2",
+   "secs": 24.6,
+   "info": "{'meetings_per_pixel_per_tick': {'first_tick': 0.2373, 'ticks_1_40': 0.248, 'ticks_100_200': 0.2554, 'ticks_300_400': 0.2515}, 'frozen_within_400_at': None, 'frozen_later_at': None, 'ran_to': 4000, 'roots_in_use_at_400': 228, 'lines_in_use_at_400': 119}"
+  },
+  {
+   "stage": "X2 freeze L=32 seed 3",
+   "secs": 24.7,
+   "info": "{'meetings_per_pixel_per_tick': {'first_tick': 0.2354, 'ticks_1_40': 0.2498, 'ticks_100_200': 0.2524, 'ticks_300_400': 0.2548}, 'frozen_within_400_at': None, 'frozen_later_at': None, 'ran_to': 4000, 'roots_in_use_at_400': 228, 'lines_in_use_at_400': 117}"
+  },
+  {
+   "stage": "X2 freeze L=64 seed 1",
+   "secs": 24.8,
+   "info": "{'meetings_per_pixel_per_tick': {'first_tick': 0.2312, 'ticks_1_40': 0.249, 'ticks_100_200': 0.2533, 'ticks_300_400': 0.254}, 'frozen_within_400_at': None, 'frozen_later_at': None, 'ran_to': 1500, 'roots_in_use_at_400': 240, 'lines_in_use_at_400': 120}"
+  },
+  {
+   "stage": "X2 freeze L=64 seed 2",
+   "secs": 24.8,
+   "info": "{'meetings_per_pixel_per_tick': {'first_tick': 0.228, 'ticks_1_40': 0.2495, 'ticks_100_200': 0.2532, 'ticks_300_400': 0.252}, 'frozen_within_400_at': None, 'frozen_later_at': None, 'ran_to': 1500, 'roots_in_use_at_400': 240, 'lines_in_use_at_400': 120}"
+  },
+  {
+   "stage": "X2 freeze L=64 seed 3",
+   "secs": 24.9,
+   "info": "{'meetings_per_pixel_per_tick': {'first_tick': 0.2297, 'ticks_1_40': 0.2501, 'ticks_100_200': 0.2538, 'ticks_300_400': 0.253}, 'frozen_within_400_at': None, 'frozen_later_at': None, 'ran_to': 1500, 'roots_in_use_at_400': 240, 'lines_in_use_at_400': 120}"
+  },
+  {
+   "stage": "X2 damage L=32 seed 1",
+   "secs": 24.9,
+   "info": "speed L-inf 0.452, L1 0.677, last before wrap (31, 486, 14, 21, 0.578), share differing at end 0.994"
+  },
+  {
+   "stage": "X2 damage L=32 seed 2",
+   "secs": 25.0,
+   "info": "speed L-inf 0.5, L1 0.821, last before wrap (28, 545, 14, 23, 0.648), share differing at end 0.994"
+  },
+  {
+   "stage": "X2 damage L=32 seed 3",
+   "secs": 25.0,
+   "info": "speed L-inf 0.483, L1 0.759, last before wrap (29, 505, 14, 22, 0.6), share differing at end 0.993"
+  },
+  {
+   "stage": "X2 damage L=64 seed 1",
+   "secs": 25.0,
+   "info": "speed L-inf 0.476, L1 0.73, last before wrap (63, 2725, 30, 46, 0.732), share differing at end 0.998"
+  },
+  {
+   "stage": "X2 damage L=64 seed 2",
+   "secs": 25.1,
+   "info": "speed L-inf 0.476, L1 0.73, last before wrap (63, 2677, 30, 46, 0.719), share differing at end 0.997"
+  },
+  {
+   "stage": "X2 damage L=64 seed 3",
+   "secs": 25.1,
+   "info": "speed L-inf 0.5, L1 0.8, last before wrap (60, 2892, 30, 48, 0.777), share differing at end 0.994"
+  },
+  {
+   "stage": "done",
+   "secs": 25.1,
+   "info": "25.1 s; results.json, hop_paths.npz"
+  }
+ ],
+ "done": true
+}

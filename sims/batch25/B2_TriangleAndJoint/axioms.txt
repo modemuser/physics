@@ -1,0 +1,3 @@
+'Physics.Attach.Batch25.TriangleAndJoint.we3_weylA3_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TriangleAndJoint.prod288_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch25.TriangleAndJoint.missed_1D_direction' depends on axioms: [propext, Classical.choice, Quot.sound]

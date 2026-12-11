@@ -1,0 +1,39 @@
+run 1928. E8 roots 240 ; class sizes {(14, 16): 60, (16, 14): 60, (15, 15): 52, (18, 12): 50, (10, 20): 6, (24, 6): 10, (0, 30): 2}
+
+== (5') reading B: every (L, R) of a mass kind with L+R a root, ANY copies; joiner h=-(L+R); Higgs-type flag; pooled counts of the pair and of the triple
+joined pairs, any copies: 96 ; joiner in Higgs24: 96 ; in neutral Higgs12: 16 ; joiner classes: [('Higgs_10_6', 96)]
+Higgs-joined pairs by kind and (cL,cR):
+   e {(1, 2): 1, (1, 3): 1, (1, 4): 1, (2, 1): 1, (2, 3): 1, (2, 4): 1, (3, 1): 1, (3, 2): 1, (3, 4): 1, (4, 1): 1, (4, 2): 1, (4, 3): 1}
+   nu {(1, 2): 1, (1, 3): 1, (1, 4): 1, (2, 1): 1, (2, 3): 1, (2, 4): 1, (3, 1): 1, (3, 2): 1, (3, 4): 1, (4, 1): 1, (4, 2): 1, (4, 3): 1}
+   u {(1, 2): 3, (1, 3): 3, (1, 4): 3, (2, 1): 3, (2, 3): 3, (2, 4): 3, (3, 1): 3, (3, 2): 3, (3, 4): 3, (4, 1): 3, (4, 2): 3, (4, 3): 3}
+   d {(1, 2): 3, (1, 3): 3, (1, 4): 3, (2, 1): 3, (2, 3): 3, (2, 4): 3, (3, 1): 3, (3, 2): 3, (3, 4): 3, (4, 1): 3, (4, 2): 3, (4, 3): 3}
+Higgs-joined pairs: pooled-pair (E,Q) values and counts: [((24, 36), 4), ((26, 34), 2), ((28, 32), 8), ((30, 30), 24), ((31, 29), 12), ((32, 28), 12), ((33, 27), 16), ((34, 26), 12), ((39, 21), 4), ((42, 18), 2)]
+   hits (40,20)/(20,40) among Higgs-joined pairs: 0 of 96
+   all joined pairs (any joiner): hits: 0 of 96
+   joiner class (E,Q) for Higgs-joined: Counter({(14, 16): 48, (15, 15): 16, (16, 14): 16, (0, 30): 16})
+   triple pooled (90 ticks) for Higgs-joined, values: [((28, 62), 8), ((30, 60), 8), ((38, 52), 4), ((42, 48), 2), ((44, 46), 12), ((45, 45), 14), ((46, 44), 10), ((47, 43), 16), ((48, 42), 4), ((50, 40), 12), ((53, 37), 2), ((54, 36), 2), ((58, 32), 2)]  thirds (E=30 or 60): 8
+   per kind: pooled-pair aw values among Higgs-joined:
+     e ['1/4', '21/100', '221/900', '899/3600', '91/400', '99/400']
+     nu ['1/4', '221/900', '56/225', '899/3600', '99/400']
+     u ['1/4', '21/100', '221/900', '56/225', '6/25', '899/3600', '91/400', '99/400']
+     d ['1/4', '221/900', '56/225', '6/25', '899/3600', '99/400']
+
+== the hit pairs: what relates them
+  roots 194 127 e 1 e^c 1 ip 0 norm of sum 4 norm of diff 4
+  roots 15 9 u 4 u^c 4 ip 0 norm of sum 4 norm of diff 4
+  roots 15 21 u 4 u^c 4 ip 1 norm of sum 6 norm of diff 2
+
+== (6') pairs (L,R) of the same kind pair in different copies: is the 2/9 pool tied to being NOT joined?
+  (joined?, hit?) counts over all 320 L,R root pairs in any copies: {(False, True): 4, (True, False): 96, (False, False): 220}
+
+== (5'') the Higgs-joined triples with pooled E=30, Q=60 (shares 1/3, 2/3, aw 2/9 over 90 ticks)
+   e copies 2 4 pair (30, 30) joiner class (0, 30) joiner root (1, 2, 2, 3, 2, 2, 1, 1)
+   e copies 4 2 pair (30, 30) joiner class (0, 30) joiner root (1, 2, 2, 3, 2, 2, 1, 1)
+   nu copies 1 3 pair (30, 30) joiner class (0, 30) joiner root (-1, -2, -2, -3, -2, -2, -1, -1)
+   u copies 1 3 pair (30, 30) joiner class (0, 30) joiner root (-1, -2, -2, -3, -2, -2, -1, -1)
+   u copies 3 1 pair (30, 30) joiner class (0, 30) joiner root (-1, -2, -2, -3, -2, -2, -1, -1)
+   u copies 3 1 pair (30, 30) joiner class (0, 30) joiner root (-1, -2, -2, -3, -2, -2, -1, -1)
+   d copies 2 4 pair (30, 30) joiner class (0, 30) joiner root (1, 2, 2, 3, 2, 2, 1, 1)
+   d copies 4 2 pair (30, 30) joiner class (0, 30) joiner root (1, 2, 2, 3, 2, 2, 1, 1)
+   joiner (0,30) occurs for kinds/copies: Counter({('u', 1, 3): 3, ('u', 3, 1): 3, ('d', 2, 4): 3, ('d', 4, 2): 3, ('e', 2, 4): 1, ('e', 4, 2): 1, ('nu', 1, 3): 1, ('nu', 3, 1): 1})
+   triples (E,Q) with joiner (0,30): pair values Counter({(30, 30): 8, (28, 32): 8})

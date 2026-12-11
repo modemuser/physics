@@ -1,0 +1,3 @@
+'Physics.Attach.Batch28.TheTickTurnsTheFive.the_tick_turns_the_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

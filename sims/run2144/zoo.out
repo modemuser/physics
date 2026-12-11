@@ -1,0 +1,48 @@
+wallpaper L=3 E8 N4  dead 1720 still 1593 osc 687 {2: 686, 4: 1} travelling 0 {} none 0  0s
+wallpaper L=3 E8 N4+ dead 3951 still 14 osc 0 {} travelling 35 {'2 ticks, shift (1, 2)': 12, '2 ticks, shift (2, 1)': 8, '2 ticks, shift (1, 1)': 8, '2 ticks, shift (2, 2)': 7} none 0  1s
+wallpaper L=3 E8 N8  dead 3636 still 3 osc 361 {2: 361} travelling 0 {} none 0  1s
+wallpaper L=3 E8 N8+ dead 4000 still 0 osc 0 {} travelling 0 {} none 0  2s
+wallpaper L=3 A2 N4  dead 900 still 2368 osc 732 {2: 668, 4: 64} travelling 0 {} none 0  3s
+wallpaper L=3 A2 N4+ dead 3823 still 148 osc 1 {4: 1} travelling 28 {'2 ticks, shift (2, 1)': 11, '2 ticks, shift (2, 2)': 8, '2 ticks, shift (1, 2)': 5, '2 ticks, shift (1, 1)': 4} none 0  3s
+wallpaper L=3 A2 N8  dead 3258 still 389 osc 353 {2: 353} travelling 0 {} none 0  4s
+wallpaper L=3 A2 N8+ dead 4000 still 0 osc 0 {} travelling 0 {} none 0  4s
+wallpaper L=4 E8 N4  dead 3513 still 0 osc 487 {2: 487} travelling 0 {} none 0  5s
+wallpaper L=4 E8 N4+ dead 3623 still 49 osc 328 {2: 228, 4: 100} travelling 0 {} none 0  6s
+wallpaper L=4 E8 N8  dead 3988 still 0 osc 12 {2: 12} travelling 0 {} none 0  7s
+wallpaper L=4 E8 N8+ dead 3964 still 0 osc 36 {2: 36} travelling 0 {} none 0  8s
+wallpaper L=4 A2 N4  dead 3380 still 0 osc 618 {2: 618} travelling 2 {'1 ticks, shift (2, 1)': 2} none 0  9s
+wallpaper L=4 A2 N4+ dead 3246 still 128 osc 558 {2: 404, 4: 154} travelling 68 {'1 ticks, shift (2, 2)': 33, '1 ticks, shift (2, 0)': 20, '1 ticks, shift (0, 2)': 7, '2 ticks, shift (2, 0)': 5, '2 ticks, shift (0, 2)': 3} none 0  10s
+wallpaper L=4 A2 N8  dead 3969 still 0 osc 31 {2: 29, 4: 2} travelling 0 {} none 0  11s
+wallpaper L=4 A2 N8+ dead 3831 still 6 osc 129 {2: 129} travelling 34 {'1 ticks, shift (2, 0)': 15, '1 ticks, shift (2, 2)': 12, '1 ticks, shift (0, 2)': 7} none 0  12s
+wallpaper L=5 E8 N4  dead 1300 still 23 osc 2671 {2: 136, 3: 1349, 4: 1, 6: 980, 16: 200, 40: 5} travelling 5 {'6 ticks, shift (2, 0)': 2, '6 ticks, shift (3, 0)': 1, '6 ticks, shift (0, 2)': 1, '6 ticks, shift (0, 3)': 1} none 1  13s
+wallpaper L=5 E8 N4+ dead 3519 still 14 osc 454 {2: 142, 4: 6, 5: 3, 6: 72, 8: 230, 10: 1} travelling 13 {'3 ticks, shift (3, 2)': 4, '3 ticks, shift (3, 3)': 3, '6 ticks, shift (1, 1)': 2, '6 ticks, shift (4, 4)': 2, '1 ticks, shift (4, 4)': 1, '3 ticks, shift (2, 2)': 1} none 0  14s
+wallpaper L=5 E8 N8  dead 3997 still 0 osc 2 {2: 2} travelling 1 {'36 ticks, shift (1, 1)': 1} none 0  16s
+wallpaper L=5 E8 N8+ dead 4000 still 0 osc 0 {} travelling 0 {} none 0  18s
+wallpaper L=5 A2 N4  dead 900 still 134 osc 2937 {2: 144, 3: 1717, 4: 2, 6: 823, 10: 1, 16: 249, 40: 1} travelling 10 {'6 ticks, shift (0, 2)': 2, '6 ticks, shift (2, 0)': 2, '6 ticks, shift (3, 0)': 1, '8 ticks, shift (2, 0)': 1, '6 ticks, shift (0, 3)': 1, '14 ticks, shift (4, 1)': 1} none 19  19s
+wallpaper L=5 A2 N4+ dead 3208 still 24 osc 736 {2: 246, 4: 30, 5: 8, 6: 112, 8: 331, 10: 1, 28: 8} travelling 30 {'6 ticks, shift (1, 4)': 4, '1 ticks, shift (1, 4)': 4, '1 ticks, shift (4, 1)': 3, '6 ticks, shift (1, 1)': 3, '3 ticks, shift (2, 3)': 3, '1 ticks, shift (4, 4)': 3} none 2  21s
+wallpaper L=5 A2 N8  dead 3938 still 0 osc 53 {2: 6, 3: 10, 4: 36, 6: 1} travelling 9 {'36 ticks, shift (4, 1)': 3, '36 ticks, shift (1, 1)': 2, '12 ticks, shift (2, 2)': 1, '12 ticks, shift (2, 3)': 1, '36 ticks, shift (1, 4)': 1, '36 ticks, shift (4, 4)': 1} none 0  23s
+wallpaper L=5 A2 N8+ dead 3955 still 0 osc 44 {3: 32, 6: 12} travelling 1 {'4 ticks, shift (0, 1)': 1} none 0  24s
+wallpaper L=6 E8 N4  dead 2387 still 0 osc 983 {2: 168, 4: 695, 10: 72, 12: 23, 18: 4, 20: 12, 36: 8, 60: 1} travelling 630 {'1 ticks, shift (0, 3)': 230, '1 ticks, shift (3, 0)': 170, '2 ticks, shift (3, 3)': 156, '4 ticks, shift (4, 0)': 15, '4 ticks, shift (0, 4)': 15, '4 ticks, shift (2, 0)': 13} none 0  26s
+wallpaper L=6 E8 N4+ dead 3097 still 258 osc 245 {2: 8, 4: 111, 8: 125, 12: 1} travelling 166 {'1 ticks, shift (0, 3)': 39, '1 ticks, shift (3, 0)': 37, '4 ticks, shift (0, 3)': 20, '4 ticks, shift (2, 0)': 13, '4 ticks, shift (3, 0)': 13, '4 ticks, shift (0, 2)': 10} none 234  28s
+wallpaper L=6 E8 N8  dead 3768 still 83 osc 88 {2: 36, 4: 2, 8: 50} travelling 61 {'1 ticks, shift (3, 0)': 28, '1 ticks, shift (0, 3)': 27, '4 ticks, shift (3, 3)': 3, '2 ticks, shift (4, 0)': 2, '2 ticks, shift (0, 2)': 1} none 0  31s
+wallpaper L=6 E8 N8+ dead 3878 still 0 osc 64 {2: 1, 8: 63} travelling 58 {'3 ticks, shift (1, 5)': 16, '3 ticks, shift (5, 1)': 13, '3 ticks, shift (5, 5)': 11, '3 ticks, shift (1, 1)': 11, '4 ticks, shift (3, 3)': 7} none 0  33s
+wallpaper L=6 A2 N4  dead 1659 still 0 osc 984 {2: 219, 4: 607, 8: 4, 10: 78, 12: 32, 18: 2, 20: 33, 36: 4, 60: 5} travelling 1357 {'2 ticks, shift (3, 3)': 505, '1 ticks, shift (0, 3)': 446, '1 ticks, shift (3, 0)': 247, '4 ticks, shift (2, 0)': 26, '4 ticks, shift (0, 4)': 22, '4 ticks, shift (0, 2)': 22} none 0  35s
+wallpaper L=6 A2 N4+ dead 2457 still 380 osc 256 {2: 15, 4: 148, 5: 2, 6: 2, 8: 81, 50: 8} travelling 388 {'1 ticks, shift (0, 3)': 87, '1 ticks, shift (3, 0)': 67, '4 ticks, shift (0, 3)': 47, '4 ticks, shift (3, 0)': 43, '4 ticks, shift (0, 2)': 25, '2 ticks, shift (3, 1)': 23} none 519  37s
+wallpaper L=6 A2 N8  dead 3418 still 215 osc 95 {2: 48, 3: 1, 4: 7, 8: 37, 16: 2} travelling 272 {'1 ticks, shift (0, 3)': 108, '1 ticks, shift (3, 0)': 98, '4 ticks, shift (3, 3)': 43, '2 ticks, shift (4, 0)': 7, '1 ticks, shift (3, 3)': 5, '2 ticks, shift (0, 2)': 4} none 0  39s
+wallpaper L=6 A2 N8+ dead 3824 still 2 osc 66 {2: 9, 4: 1, 8: 56} travelling 108 {'4 ticks, shift (3, 3)': 45, '3 ticks, shift (5, 1)': 21, '3 ticks, shift (1, 5)': 15, '3 ticks, shift (1, 1)': 14, '3 ticks, shift (5, 5)': 11, '4 ticks, shift (4, 4)': 1} none 0  42s
+A2 stripes: {'L=6 N4': {'columns': 'still', 'diagonals': 'dies'}, 'L=6 N4+': {'columns': 'dies', 'diagonals': 'period 2, every root to its opposite'}, 'L=6 N8': {'columns': 'period 2, every root to its opposite', 'diagonals': 'period 2, every root to its opposite'}, 'L=6 N8+': {'columns': 'dies', 'diagonals': 'dies'}, 'L=9 N4': {'columns': 'still', 'diagonals': 'dies'}, 'L=9 N4+': {'columns': 'dies', 'diagonals': 'period 2, every root to its opposite'}, 'L=9 N8': {'columns': 'period 2, every root to its opposite', 'diagonals': 'period 2, every root to its opposite'}, 'L=9 N8+': {'columns': 'dies', 'diagonals': 'dies'}}
+== wallpapers done in 41.9s
+exhaustive seeds: 25029 Gram classes of ordered triples: 49
+exhaustive N4 {'seeds': 25029, 'dies': 0, 'bounded': 0, 'grows_one_pixel_a_tick_on_every_side': 25029, 'other': 0, 'ticks': 6, 'population_at_T': {'min': 8, 'median': 36.0, 'max': 48}} 46s
+exhaustive N4+ {'seeds': 25029, 'dies': 0, 'bounded': 0, 'grows_one_pixel_a_tick_on_every_side': 25029, 'other': 0, 'ticks': 6, 'population_at_T': {'min': 8, 'median': 30.0, 'max': 60}} 50s
+exhaustive N8 {'seeds': 25029, 'dies': 0, 'bounded': 0, 'grows_one_pixel_a_tick_on_every_side': 25029, 'other': 0, 'ticks': 6, 'population_at_T': {'min': 8, 'median': 44.0, 'max': 84}} 55s
+exhaustive N8+ {'seeds': 25029, 'dies': 0, 'bounded': 0, 'grows_one_pixel_a_tick_on_every_side': 25029, 'other': 0, 'ticks': 6, 'population_at_T': {'min': 8, 'median': 23.0, 'max': 78}} 60s
+random N4 {'seeds': 100000, 'dies': 0, 'bounded': 0, 'grows_one_pixel_a_tick_on_every_side': 100000, 'other': 0, 'ticks': 6, 'population_at_T': {'min': 8, 'median': 36.0, 'max': 96}} 75s
+random N4+ {'seeds': 100000, 'dies': 0, 'bounded': 0, 'grows_one_pixel_a_tick_on_every_side': 100000, 'other': 0, 'ticks': 6, 'population_at_T': {'min': 8, 'median': 30.0, 'max': 96}} 91s
+random N8 {'seeds': 100000, 'dies': 0, 'bounded': 0, 'grows_one_pixel_a_tick_on_every_side': 100000, 'other': 0, 'ticks': 6, 'population_at_T': {'min': 4, 'median': 23.0, 'max': 144}} 111s
+random N8+ {'seeds': 100000, 'dies': 0, 'bounded': 0, 'grows_one_pixel_a_tick_on_every_side': 100000, 'other': 0, 'ticks': 6, 'population_at_T': {'min': 4, 'median': 22.0, 'max': 148}} 132s
+random A2 N4 {'seeds': 100000, 'dies': 0, 'bounded': 0, 'grows_one_pixel_a_tick_on_every_side': 100000, 'other': 0, 'ticks': 6, 'population_at_T': {'min': 4, 'median': 34.0, 'max': 96}} 147s
+random A2 N4+ {'seeds': 100000, 'dies': 0, 'bounded': 0, 'grows_one_pixel_a_tick_on_every_side': 100000, 'other': 0, 'ticks': 6, 'population_at_T': {'min': 4, 'median': 30.0, 'max': 90}} 162s
+random A2 N8 {'seeds': 100000, 'dies': 0, 'bounded': 0, 'grows_one_pixel_a_tick_on_every_side': 100000, 'other': 0, 'ticks': 6, 'population_at_T': {'min': 4, 'median': 26.0, 'max': 144}} 182s
+random A2 N8+ {'seeds': 100000, 'dies': 0, 'bounded': 0, 'grows_one_pixel_a_tick_on_every_side': 100000, 'other': 0, 'ticks': 6, 'population_at_T': {'min': 4, 'median': 22.0, 'max': 148}} 204s
+== finite done in 162.2s

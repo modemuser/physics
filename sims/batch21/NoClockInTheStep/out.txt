@@ -1,0 +1,18 @@
+Unitarity check mode=A: vec_err=0.00e+00, full_mat_err=0.00e+00
+Unitarity check mode=B1: vec_err=0.00e+00, full_mat_err=0.00e+00
+Unitarity check mode=B2: vec_err=0.00e+00, full_mat_err=0.00e+00
+
+=== LIGHT (m = 0) ===
+Light A x0=200.0 (N0=0.9048): (S*dx/dt)/(N/psi^2)=1.07826 (max_err=9.59e-02), (S*dx/dt)/(1/psi^2)=0.99993 (max_err=2.63e-04), norm_drift=6.66e-16
+Light A x0= 60.0 (N0=0.7143): (S*dx/dt)/(N/psi^2)=1.19035 (max_err=2.98e-01), (S*dx/dt)/(1/psi^2)=0.99770 (max_err=6.02e-03), norm_drift=1.11e-15
+Light B1 x0=200.0 (N0=0.9048): (S*dx/dt)/(N/psi^2)=0.99973 (max_err=4.58e-04), (S*dx/dt)/(1/psi^2)=0.92577 (max_err=8.87e-02), norm_drift=2.22e-16
+Light B1 x0= 60.0 (N0=0.7143): (S*dx/dt)/(N/psi^2)=0.99274 (max_err=1.36e-02), (S*dx/dt)/(1/psi^2)=0.81656 (max_err=2.56e-01), norm_drift=8.88e-16
+
+=== MASSIVE FALL FROM REST (q0 = 0) ===
+Fall A  m=0.15 scale=1: dx=+0.0536, dj=-0.00, r_end=1.0006, v2_walk=0.000000, v2_CRY1205=0.001249, v2_Ein=0.001258, rel_err=1.000e+00, max|dv2|=1.249e-03, norm_drift=2.15e-13
+Fall A  m=0.05 scale=1: dx=+0.4836, dj=-0.03, r_end=1.0058, v2_walk=0.000000, v2_CRY1205=0.011425, v2_Ein=0.011435, rel_err=1.000e+00, max|dv2|=1.143e-02, norm_drift=1.75e-13
+Fall B1 m=0.15 scale=1: dx=-30.1921, dj=-347.11, r_end=1.1019, v2_walk=0.146968, v2_CRY1205=0.175090, v2_Ein=0.176417, rel_err=1.606e-01, max|dv2|=2.812e-02, norm_drift=1.47e-13
+Fall B1 m=0.05 scale=1: dx=-30.9718, dj=-359.53, r_end=1.1114, v2_walk=0.155935, v2_CRY1205=0.190315, v2_Ein=0.190474, rel_err=1.807e-01, max|dv2|=3.438e-02, norm_drift=1.21e-13
+Fall B1 m=0.05 scale=4: dx=-31.6694, dj=-366.57, r_end=1.1111, v2_walk=0.171105, v2_CRY1205=0.189801, v2_Ein=0.189960, rel_err=9.851e-02, max|dv2|=1.870e-02, norm_drift=1.21e-13
+Fall B2 m=0.15 scale=1: dx=+0.0288, dj=+0.02, r_end=1.0004, v2_walk=0.000000, v2_CRY1205=0.000769, v2_Ein=0.000775, rel_err=9.999e-01, max|dv2|=7.688e-04, norm_drift=2.15e-13
+Fall B2 m=0.05 scale=1: dx=+0.2227, dj=+0.54, r_end=1.0024, v2_walk=0.000023, v2_CRY1205=0.004715, v2_Ein=0.004718, rel_err=9.952e-01, max|dv2|=4.692e-03, norm_drift=1.75e-13

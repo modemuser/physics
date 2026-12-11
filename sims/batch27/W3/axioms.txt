@@ -1,0 +1,3 @@
+'Physics.Attach.Batch27.ParsevalRootByRoot.ring_proj_self_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch27.ParsevalRootByRoot.ringNormSq_eq_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch27.ParsevalRootByRoot.parseval_root_by_root' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,24 @@
+[  2.89s] Verified 8x8 wordG: g8 W g8^-1 == H0 exact (det g8 = 1).
+[  3.84s] Built 248x248 g^ (length 40): automorphism residual = 0.000e+00
+[  6.75s] Built 248x248 h^ (HUB_LESS_8): automorphism residual = 0.000e+00, order of h^ = 60
+[  6.77s] D_torus = (g^ w^ g^^-1) h^^-1: Cartan == I_8? True, diagonal on all 248? True, vals set: [-1, 1]
+[  6.77s] Coweight mod 2 exponent mu (simple-root pairing <mu, alpha_i> mod 2) = [1, 0, 1, 0, 0, 1, 0, 0], exact match all 240 roots? True
+[  6.92s] 30th-power parity checks on all 240 roots:
+[  6.92s]   w^30 == (-1)^f_A? mismatch count = 0
+[  6.92s]   w^30 == (-1)^{<., gamma_A>}? mismatch count = 112
+[  6.92s]   h^30 == (-1)^{<., alpha_2>}? mismatch count = 0
+[  6.92s]   g^ w^30 g^^-1 == h^30? mismatch count = 0
+[  6.92s]   g^ w^30 g^^-1 == (-1)^{<., alpha_2>}? mismatch count = 0
+[  6.92s] D_torus on the 112 odd root vectors (Frame B, 56 pairs): {1: 48, -1: 64} (truly nontrivial on odd roots!)
+[  6.92s] D_torus on the 128 even root vectors: {-1: 64, 1: 64}
+[ 18.07s] Flipping NS[i]->NS[i]^-1 inside wordG (40 positions): F2 span rank = 7/8, can cancel D_torus? True
+[ 18.43s] Flipping NS[k]->NS[k]^-1 inside h_hat (8 positions): F2 span rank = 7/8, can cancel D_torus? True
+[ 19.49s]   EXACT match g^ Wh g^^-1 == h^_invmask at mask=0b10110 (inverted nodes: [3, 5, 6])!
+[ 19.49s] 
+== 5. Extension of wordG to E12 (4 links added) ==
+[ 19.49s] g12 on E12 (split coords e1..e8, n1..n4):
+[ 19.49s]   Does g12[:8, :8] == g8? True
+[ 19.49s]   Does g12 fix L (n1..n4) pointwise? M[8:, 8:]==I4 & M[:8, 8:]==0: True
+[ 19.49s] g8(theta) = [1, 1, 1, 1, 1, 1, 1, 1] g8(bPos_A) = [10, 15, 20, 30, 24, 18, 12, 6]
+[ 19.49s] Compare <alpha, g8(bPos_A)> mod 2 == <alpha, alpha_2> mod 2? mismatch = 0
+[ 19.49s] On E12, (g12 T_1 g12^-1)(n_1..n_4): [[0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1]]

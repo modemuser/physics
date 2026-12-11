@@ -1,0 +1,53 @@
+number of orbits 8
+orbit 0  simple at [15] highest at 21 (sum coords 10) start-independent: True Vp_30= 518400
+orbit 1  simple at [15] highest at 8 (sum coords 15) start-independent: True Vp_30= 518400
+orbit 2  simple at [15] highest at 9 (sum coords 19) start-independent: True Vp_30= 518400
+orbit 3  simple at [12] highest at 20 (sum coords 6) start-independent: True Vp_30= 518400
+orbit 4 hub simple at [15] highest at 22 (sum coords 29) start-independent: True Vp_30= 518400
+orbit 5  simple at [18] highest at 12 (sum coords 12) start-independent: True Vp_30= 518400
+orbit 6  simple at [15] highest at 7 (sum coords 23) start-independent: True Vp_30= 518400
+orbit 7  simple at [12] highest at 19 (sum coords 17) start-independent: True Vp_30= 518400
+
+== (i) triple at (11,20,28) and (ii) counts of triples within 1% (unordered / position-ordered), per orbit and form
+orbit 0 C    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 0 W    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 0 S    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 2 [(11, 20, 28)]
+orbit 1 C    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 1 W    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 1 S    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 2 C    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 2 [(11, 20, 28)]
+orbit 2 W    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 2 S    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 3 C    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 3 W    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 3 S    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 4 C hub: at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 4 W hub: at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 4 S hub: at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 5 C    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 5 W    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 5 S    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 6 C    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 6 W    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 6 S    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 7 C    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 7 W    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 1 [(11, 20, 28)]
+orbit 7 S    : at (11,20,28) ratios ['16.73', '207.81', '3477.60'] match1%=True | triples<=1%: 1 (ordered 1), <=2%: 2 [(11, 20, 28)]
+
+ E7 roots 126 highest root (2, 2, 3, 4, 3, 2, 1) orbit length (h) 18
+E7 C Vp: ['2', '3', '4', '5', '4', '3', '9', '27', '81', '135', '225', '375', '600', '960', '1536', '2304', '3456', '5184'] 
+  positions (round(h*11/30),..)= (7, 12, 17) ratios ['9.22', '41.67', '384.00'] match1%% False | triples<=1%: 0, ordered 0, <=2%: 0; max ratio 2592.0
+E7 W Vp: ['22', '195', '1652', '13413', '33904', '79707', '239121', '717363', '2152089', '3586815', '5978025', '9963375', '15941400', '25506240', '40809984', '61214976', '91822464', '137733696'] 
+  positions (round(h*11/30),..)= (7, 12, 17) ratios ['9.22', '41.67', '384.00'] match1%% False | triples<=1%: 0, ordered 0, <=2%: 0; max ratio 6260622.5
+
+ E6 roots 72 highest root (1, 2, 2, 3, 2, 1) orbit length (h) 12
+E6 C Vp: ['2', '3', '4', '4', '12', '36', '60', '100', '160', '256', '384', '576'] 
+  positions (round(h*11/30),..)= (4, 8, 11) ratios ['3.84', '25.00', '96.00'] match1%% False | triples<=1%: 0, ordered 0, <=2%: 0; max ratio 288.0
+E6 W Vp: ['18', '155', '1332', '5476', '16428', '49284', '82140', '136900', '219040', '350464', '525696', '788544'] 
+  positions (round(h*11/30),..)= (4, 8, 11) ratios ['3.84', '25.00', '96.00'] match1%% False | triples<=1%: 0, ordered 0, <=2%: 0; max ratio 43808.0
+
+ D5 roots 40 highest root (1, 2, 2, 1, 1) orbit length (h) 8
+D5 C Vp: ['2', '3', '4', '4', '8', '16', '32', '64'] 
+  positions (round(h*11/30),..)= (3, 5, 7) ratios ['2.00', '4.00', '8.00'] match1%% False | triples<=1%: 0, ordered 0, <=2%: 0; max ratio 32.0
+D5 W Vp: ['14', '115', '476', '1156', '2312', '4624', '9248', '18496'] 
+  positions (round(h*11/30),..)= (3, 5, 7) ratios ['4.00', '4.86', '19.43'] match1%% False | triples<=1%: 0, ordered 0, <=2%: 0; max ratio 1321.1

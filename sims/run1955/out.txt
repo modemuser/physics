@@ -1,0 +1,259 @@
+=== ITEM 1. basics ===
+Gram of the four null links: [['0', '-1', '-1', '-1'], ['-1', '0', '-1', '-1'], ['-1', '-1', '0', '-1'], ['-1', '-1', '-1', '0']]  = I - J: True
+Gram of (w, x, y, z) computed in E12 coordinates: [['-12', '0', '0', '0'], ['0', '4', '0', '0'], ['0', '0', '4', '0'], ['0', '0', '0', '4']]
+H (I - J) H^T/4 = [['-3', '0', '0', '0'], ['0', '1', '0', '0'], ['0', '0', '1', '0'], ['0', '0', '0', '1']] ;  H (3 I - J) H^T/4 = [['-1', '0', '0', '0'], ['0', '3', '0', '0'], ['0', '0', '3', '0'], ['0', '0', '0', '3']] ;  H (I + J) H^T/4 = [['5', '0', '0', '0'], ['0', '1', '0', '0'], ['0', '0', '1', '0'], ['0', '0', '0', '1']]
+the links' turn s_10 s_11 s_12 sends link i to link: [2, 3, 4, 1]  (1-based)
+  turn of three (1>2>3>1, 4 fixed): on (x, y, z): [[0, 1, 0], [0, 0, -1], [-1, 0, 0]]  det 1  trace 0  order 3; with place 4 positive (p1, p2, p3): [[0, 0, 1], [1, 0, 0], [0, 1, 0]]
+  turn of four (1>4>3>2>1; gN: C4 images 4,1,2,3): on (x, y, z): [[0, 0, -1], [0, -1, 0], [1, 0, 0]]  det -1  trace -1  order 4; with place 4 positive (p1, p2, p3): [[0, 0, -1], [0, -1, 0], [1, 0, 0]]
+  turn of four inverse: on (x, y, z): [[0, 0, 1], [0, -1, 0], [-1, 0, 0]]  det -1  trace -1  order 4; with place 4 positive (p1, p2, p3): [[0, 0, 1], [0, -1, 0], [-1, 0, 0]]
+  double swap (12)(34): on (x, y, z): [[1, 0, 0], [0, -1, 0], [0, 0, -1]]  det 1  trace -1  order 2; with place 4 positive (p1, p2, p3): [[-1, 0, 0], [0, -1, 0], [0, 0, 1]]
+  double swap (13)(24): on (x, y, z): [[-1, 0, 0], [0, 1, 0], [0, 0, -1]]  det 1  trace -1  order 2; with place 4 positive (p1, p2, p3): [[-1, 0, 0], [0, 1, 0], [0, 0, -1]]
+  double swap (14)(23): on (x, y, z): [[-1, 0, 0], [0, -1, 0], [0, 0, 1]]  det 1  trace -1  order 2; with place 4 positive (p1, p2, p3): [[1, 0, 0], [0, -1, 0], [0, 0, -1]]
+  single swap (12): on (x, y, z): [[1, 0, 0], [0, 0, -1], [0, -1, 0]]  det -1  trace 1  order 2; with place 4 positive (p1, p2, p3): [[0, 1, 0], [1, 0, 0], [0, 0, 1]]
+  links' turn: on (x, y, z): [[0, 0, 1], [0, -1, 0], [-1, 0, 0]]  det -1  trace -1  order 4; with place 4 positive (p1, p2, p3): [[0, 0, 1], [0, -1, 0], [-1, 0, 0]]
+  the three double swaps act on (x, y, z) by signs only (half turns about x, y, z); on the three pairings as SPLITS (a vector up to sign) they act as the identity;
+  so S4 acts on the three splits through S4/V = S3; on anything quadratic in (x, y, z) that is diagonal, V is invisible.
+
+=== ITEM 2. four-generation objects in the Hadamard basis ===
+matter roots (older labels): 128
+orbits of the turn of four among the matter roots: 32 ; generation labels along C4^i from generation 1: {(4, 3, 2, 1): 0, (3, 2, 1, 4): 0}
+(a) day sums by generation label minus F: {(3, 2, 1, 0): 16, (0, 1, 2, 3): 16}
+    (x, y, z) components [x = f1 + f2 - f3 - f4 etc.]: {(4, 2, 0): 16, (-4, -2, 0): 16}  kinds per value: {(4, 2, 0): ['d', 'd^c', 'e', 'e^c', 'nu', 'nu^c', 'u', 'u^c'], (-4, -2, 0): ['-d', '-d^c', '-e', '-e^c', '-nu', '-nu^c', '-u', '-u^c']}
+    whole = 4F + 6 = T for all; |pairings| = {4, 2, 0} for all 32 orbits; interval = -12 (T/4)^2 + 4 (16 + 4 + 0)/16 = -(3/4) T^2 + 5: checked.
+    turn of three on generation labels: {(4, 4): 32, (3, 1): 32, (2, 3): 32, (1, 2): 32}
+    turn of four on generation labels: {(4, 3): 32, (3, 2): 32, (2, 1): 32, (1, 4): 32}
+(b) Gram of the four fixed vectors b_i = C4^-i b: [[30, 24, 22, 24], [24, 30, 24, 22], [22, 24, 30, 24], [24, 22, 24, 30]]
+    in the Hadamard basis (H G H^T/4): [[100, 0, 0, 0], [0, 8, 0, 0], [0, 0, 4, 0], [0, 0, 0, 8]]  squared lengths of the vectors themselves (H G H^T): [[400, 32, 16, 32]]
+    Gram first rows for the six turns of four: [('30', '24', '22', '24'), ('30', '25', '20', '25'), ('30', '25', '20', '25'), ('30', '21', '28', '21'), ('30', '24', '22', '24'), ('30', '21', '28', '21')]
+      row ['30', '24', '22', '24'] -> Hadamard diagonal [[100, 8, 4, 8]] off-diagonal zero: True
+      row ['30', '25', '20', '25'] -> Hadamard diagonal [[100, 10, 0, 10]] off-diagonal zero: True
+      row ['30', '25', '20', '25'] -> Hadamard diagonal [[100, 10, 0, 10]] off-diagonal zero: True
+      row ['30', '21', '28', '21'] -> Hadamard diagonal [[100, 2, 16, 2]] off-diagonal zero: True
+      row ['30', '24', '22', '24'] -> Hadamard diagonal [[100, 8, 4, 8]] off-diagonal zero: True
+      row ['30', '21', '28', '21'] -> Hadamard diagonal [[100, 2, 16, 2]] off-diagonal zero: True
+    mean of the circulants over the six turns: Hadamard diagonal [[100, 20/3, 20/3, 20/3]]  (NB each of the six is circulant in ITS OWN cyclic order; the mean of the first rows is what CRY-1512 calls tetrahedral)
+    tetrahedral Gram (30 on the diagonal, 70/3 off): Hadamard diagonal [[100, 20/3, 20/3, 20/3]]
+(c) the level's steps (+1, -1, 0, 0) by position of the +1:
+    steps [1, -1, 0, 0] -> (whole, x, y, z) = [0, 0, 2, 2]
+    steps [0, 1, -1, 0] -> (whole, x, y, z) = [0, 2, -2, 0]
+    steps [0, 0, 1, -1] -> (whole, x, y, z) = [0, 0, 2, -2]
+    steps [-1, 0, 0, 1] -> (whole, x, y, z) = [0, -2, -2, 0]
+(d) the four roots of one kind (C4^i alpha):
+    carriers: a7, a8, -theta; Gram: [[2, -1, 0], [-1, 2, -1], [0, -1, 2]]
+    Gram of the four is I + J for all orbits: True  -> H(I + J)H^T: whole norm 20, each pairing vector norm 4, mutually perpendicular
+    differences of neighbouring generations (g, g+1, sign of the orbit [+ particle, - antiparticle], carrier, sign): {(1, 2, 1, 'a7', -1): 16, (2, 3, 1, 'a8', -1): 16, (3, 4, 1, '-theta', -1): 16, (1, 2, -1, 'a7', 1): 16, (2, 3, -1, 'a8', 1): 16, (3, 4, -1, '-theta', 1): 16}
+    distinct triples of pairing vectors (x, y, z) over the 32 orbits: 2
+    orbits of sign +1 (16):
+      x{12|34} = (2, 3, 4, 6, 5, 4, 2, 0): norm 4; is a root False; in carriers (a7, a8, -theta) = (-1, -2, -1); day sum 4; ways as a sum of two perpendicular roots 7; labels {'T3': '0', 'Y': '0', 'Q': '0', 'p1': 0, 'p3': 0}
+         dots over the day: .-..++--++..-.+.-..++--++..-.+ values {0: 12, -1: 8, 1: 8, 2: 2}; ticks with a dot 18, sum of |dots| 20
+      y{13|24} = (2, 3, 4, 6, 5, 4, 2, 2): norm 4; is a root False; in carriers (a7, a8, -theta) = (-1, 0, -1); day sum 2; ways as a sum of two perpendicular roots 7; labels {'T3': '0', 'Y': '0', 'Q': '0', 'p1': 0, 'p3': 0}
+         dots over the day: +-..+-+-+-+-+...+-+-+-+-+..-+- values {2: 4, -1: 8, 0: 7, 1: 8, -2: 3}; ticks with a dot 23, sum of |dots| 30
+      z{14|23} = (-2, -3, -4, -6, -5, -4, -4, -2): norm 4; is a root False; in carriers (a7, a8, -theta) = (-1, 0, 1); day sum 0; ways as a sum of two perpendicular roots 7; labels {'T3': '0', 'Y': '0', 'Q': '0', 'p1': 0, 'p3': 0}
+         dots over the day: -+..+--++-..-+.-+..+--++-..-+. values {-2: 2, 1: 8, 0: 10, -1: 8, 2: 2}; ticks with a dot 20, sum of |dots| 24
+      mutual products: 0 0 0
+    orbits of sign -1 (16):
+      x{12|34} = (-2, -3, -4, -6, -5, -4, -2, 0): norm 4; is a root False; in carriers (a7, a8, -theta) = (1, 2, 1); day sum -4; ways as a sum of two perpendicular roots 7; labels {'T3': '0', 'Y': '0', 'Q': '0', 'p1': 0, 'p3': 0}
+         dots over the day: .+..--++--..+.-.+..--++--..+.- values {0: 12, 1: 8, -1: 8, -2: 2}; ticks with a dot 18, sum of |dots| 20
+      y{13|24} = (-2, -3, -4, -6, -5, -4, -2, -2): norm 4; is a root False; in carriers (a7, a8, -theta) = (1, 0, 1); day sum -2; ways as a sum of two perpendicular roots 7; labels {'T3': '0', 'Y': '0', 'Q': '0', 'p1': 0, 'p3': 0}
+         dots over the day: -+..-+-+-+-+-...-+-+-+-+-..+-+ values {-2: 4, 1: 8, 0: 7, -1: 8, 2: 3}; ticks with a dot 23, sum of |dots| 30
+      z{14|23} = (2, 3, 4, 6, 5, 4, 4, 2): norm 4; is a root False; in carriers (a7, a8, -theta) = (1, 0, -1); day sum 0; ways as a sum of two perpendicular roots 7; labels {'T3': '0', 'Y': '0', 'Q': '0', 'p1': 0, 'p3': 0}
+         dots over the day: +-..-++--+..+-.+-..-++--+..+-. values {2: 2, -1: 8, 0: 10, 1: 8, -2: 2}; ticks with a dot 20, sum of |dots| 24
+      mutual products: 0 0 0
+    in the weights e_i of the joint's A3 (Gram delta - 1/4): |e_1 + e_2|^2 = 1 ; e_1 + e_2 - e_3 - e_4 = 2 (e_1 + e_2) since the e_i add to nought: norm 4
+    so half the pairing vectors, +-(e_i + e_j), are the six weights of the second fundamental (the six, the vector of SO(6)) of A3 = D3: three perpendicular unit axes;
+    the roots e_i - e_j of A3 are +-axis +-axis of D3.
+
+=== ITEM 4 (first part). the joins and the pairings ===
+e: joins between generations 12; the Higgs-type root sits on: {'other pair of the same pairing': 12}; same pairing as the pair (left, right): {True: 12}
+   x{12|34}: (left gen, right gen, Higgs on, Higgs kind, S1, S2): [(1, 2, '34', 'L', 9, -3), (2, 1, '34', 'L', 9, -3), (3, 4, '12', 'L', 9, 3), (4, 3, '12', 'L', 9, -3)]
+      distinct Higgs-type (pair, kind) used: [('12', 'L'), ('34', 'L')]; sum of S2 over the pairing's own entries -6; sum of |S2| 12; sum of S1 36
+   y{13|24}: (left gen, right gen, Higgs on, Higgs kind, S1, S2): [(1, 3, '24', 'L', 9, -3), (2, 4, '13', 'L', 9, 3), (3, 1, '24', 'L', 9, 3), (4, 2, '13', 'L', 9, -3)]
+      distinct Higgs-type (pair, kind) used: [('13', 'L'), ('24', 'L')]; sum of S2 over the pairing's own entries 0; sum of |S2| 12; sum of S1 36
+   z{14|23}: (left gen, right gen, Higgs on, Higgs kind, S1, S2): [(1, 4, '23', 'L', 9, 3), (2, 3, '14', 'L', 9, -3), (3, 2, '14', 'L', 9, 3), (4, 1, '23', 'L', 9, -9)]
+      distinct Higgs-type (pair, kind) used: [('14', 'L'), ('23', 'L')]; sum of S2 over the pairing's own entries -6; sum of |S2| 18; sum of S1 36
+   S1 = [[0, 9, 9, 9], [9, 0, 9, 9], [9, 9, 0, 9], [9, 9, 9, 0]]
+   S2 = [[0, -3, -3, 3], [-3, 0, -3, 3], [3, 3, 0, 3], [-9, -3, -3, 0]]
+nu: joins between generations 12; the Higgs-type root sits on: {'pair itself': 12}; same pairing as the pair (left, right): {True: 12}
+   x{12|34}: (left gen, right gen, Higgs on, Higgs kind, S1, S2): [(1, 2, '12', 'Lbar', 12, 6), (2, 1, '12', 'Lbar', 12, -6), (3, 4, '34', 'Lbar', 12, 0), (4, 3, '34', 'Lbar', 12, -12)]
+      distinct Higgs-type (pair, kind) used: [('12', 'Lbar'), ('34', 'Lbar')]; sum of S2 over the pairing's own entries -12; sum of |S2| 24; sum of S1 48
+   y{13|24}: (left gen, right gen, Higgs on, Higgs kind, S1, S2): [(1, 3, '13', 'Lbar', 12, 6), (2, 4, '24', 'Lbar', 12, 0), (3, 1, '13', 'Lbar', 12, 12), (4, 2, '24', 'Lbar', 12, 0)]
+      distinct Higgs-type (pair, kind) used: [('13', 'Lbar'), ('24', 'Lbar')]; sum of S2 over the pairing's own entries 18; sum of |S2| 18; sum of S1 48
+   z{14|23}: (left gen, right gen, Higgs on, Higgs kind, S1, S2): [(1, 4, '14', 'Lbar', 6, 0), (2, 3, '23', 'Lbar', 6, 6), (3, 2, '23', 'Lbar', 6, 0), (4, 1, '14', 'Lbar', 6, -6)]
+      distinct Higgs-type (pair, kind) used: [('14', 'Lbar'), ('23', 'Lbar')]; sum of S2 over the pairing's own entries 0; sum of |S2| 12; sum of S1 24
+   S1 = [[0, 12, 12, 6], [12, 0, 6, 12], [12, 6, 0, 12], [6, 12, 12, 0]]
+   S2 = [[0, 6, 6, 0], [-6, 0, 6, 0], [12, 0, 0, 0], [-6, 0, -12, 0]]
+d: joins between generations 36; the Higgs-type root sits on: {'other pair of the same pairing': 36}; same pairing as the pair (left, right): {True: 36}
+   x{12|34}: (left gen, right gen, Higgs on, Higgs kind, S1, S2): [(1, 2, '34', 'L', 7, -1), (2, 1, '34', 'L', 7, 5), (3, 4, '12', 'L', 7, -1), (4, 3, '12', 'L', 7, 5)]
+      distinct Higgs-type (pair, kind) used: [('12', 'L'), ('34', 'L')]; sum of S2 over the pairing's own entries 8; sum of |S2| 12; sum of S1 28
+   y{13|24}: (left gen, right gen, Higgs on, Higgs kind, S1, S2): [(1, 3, '24', 'L', 7, -1), (2, 4, '13', 'L', 7, -1), (3, 1, '24', 'L', 7, -1), (4, 2, '13', 'L', 7, -7)]
+      distinct Higgs-type (pair, kind) used: [('13', 'L'), ('24', 'L')]; sum of S2 over the pairing's own entries -10; sum of |S2| 10; sum of S1 28
+   z{14|23}: (left gen, right gen, Higgs on, Higgs kind, S1, S2): [(1, 4, '23', 'L', 7, 5), (2, 3, '14', 'L', 7, -1), (3, 2, '14', 'L', 7, 5), (4, 1, '23', 'L', 7, -7)]
+      distinct Higgs-type (pair, kind) used: [('14', 'L'), ('23', 'L')]; sum of S2 over the pairing's own entries 2; sum of |S2| 18; sum of S1 28
+   S1 = [[0, 7, 7, 7], [7, 0, 7, 7], [7, 7, 0, 7], [7, 7, 7, 0]]
+   S2 = [[0, -1, -1, 5], [5, 0, -1, -1], [-1, 5, 0, -1], [-7, -7, 5, 0]]
+u: joins between generations 36; the Higgs-type root sits on: {'pair itself': 36}; same pairing as the pair (left, right): {True: 36}
+   x{12|34}: (left gen, right gen, Higgs on, Higgs kind, S1, S2): [(1, 2, '12', 'Lbar', 6, -2), (2, 1, '12', 'Lbar', 6, -2), (3, 4, '34', 'Lbar', 6, 4), (4, 3, '34', 'Lbar', 6, -2)]
+      distinct Higgs-type (pair, kind) used: [('12', 'Lbar'), ('34', 'Lbar')]; sum of S2 over the pairing's own entries -2; sum of |S2| 10; sum of S1 24
+   y{13|24}: (left gen, right gen, Higgs on, Higgs kind, S1, S2): [(1, 3, '13', 'Lbar', 6, -2), (2, 4, '24', 'Lbar', 6, 4), (3, 1, '13', 'Lbar', 6, 4), (4, 2, '24', 'Lbar', 6, -2)]
+      distinct Higgs-type (pair, kind) used: [('13', 'Lbar'), ('24', 'Lbar')]; sum of S2 over the pairing's own entries 4; sum of |S2| 12; sum of S1 24
+   z{14|23}: (left gen, right gen, Higgs on, Higgs kind, S1, S2): [(1, 4, '14', 'Lbar', 6, 4), (2, 3, '23', 'Lbar', 6, 4), (3, 2, '23', 'Lbar', 6, -2), (4, 1, '14', 'Lbar', 6, -2)]
+      distinct Higgs-type (pair, kind) used: [('14', 'Lbar'), ('23', 'Lbar')]; sum of S2 over the pairing's own entries 4; sum of |S2| 12; sum of S1 24
+   S1 = [[0, 6, 6, 6], [6, 0, 6, 6], [6, 6, 0, 6], [6, 6, 6, 0]]
+   S2 = [[0, -2, -2, 4], [-2, 0, 4, 4], [4, -2, 0, 4], [-2, -2, -2, 0]]
+neutral Higgs-type roots between two generations: 12  per pairing: {'z{14|23}': 4, 'y{13|24}': 4, 'x{12|34}': 4}  per pair: {'23': 2, '13': 2, '12': 2, '34': 2, '24': 2, '14': 2}
+distinct Higgs-type roots used per kind: {'e': 6, 'nu': 6, 'd': 6, 'u': 6}  union: 12  all within the twelve: True
+
+=== ITEM 3. the joining matrices in the pairing basis ===
+  GUIDE (measured, cache run 1926): e: masses [0.51099895069, 105.6583755, 1776.93246513409] MeV: A = 1.414209 (sqrt2 = 1.414214), delta = 0.222225 (2/9 = 0.222222), Q = 0.666665
+  GUIDE (measured, cache run 1926): d: masses [4.7, 92.9, 4186.0] MeV: A = 1.546315 (sqrt2 = 1.414214), delta = 0.109595 (2/9 = 0.222222), Q = 0.731848
+  GUIDE (measured, cache run 1926): u: masses [2.16, 1272.8999999999999, 172603.5595874743] MeV: A = 1.758654 (sqrt2 = 1.414214), delta = 0.074506 (2/9 = 0.222222), Q = 0.848811
+
+e S1: M = [[0, 9, 9, 9], [9, 0, 9, 9], [9, 9, 0, 9], [9, 9, 9, 0]]
+   H M H^T/4 (whole, x, y, z) = [[27, 0, 0, 0], [0, -9, 0, 0], [0, 0, -9, 0], [0, 0, 0, -9]]
+   diagonal True; block-diagonal whole | pairings True; whole-whole entry 27; whole row -> pairings [0, 0, 0]; pairings -> whole [0, 0, 0]
+   3 x 3 block on (p1 {14|23}, p2 {24|13}, p3 {34|12}), place 4 positive: [[-9, 0, 0], [0, -9, 0], [0, 0, -9]]; symmetric True; circulant under the turn of three True; M itself kept by the turn of three on places True
+   block: det -729, trace -27; char. polynomial (x + 9)**3; eigenvalues [(-9+0j), (-9+0j), (-9+0j)]
+   block: char. polynomial of B B^T (x - 81)**3; singular values [9.0, 9.0, 9.0]; ratios to the smallest [1.0, 1.0, 1.0]
+   circulant part of the block (mean over the turn of three): first row (a, c1, c2) = (-9, 0, 0); its eigenvalues a + c1 w^k + c2 w^2k: k = 0: -9; k = 1, 2: -9 +- i sqrt3 (0)/2; as a + 2 b cos(delta + 2 pi k/3) this needs c1 = conj(c2): real entries give delta = 0 or pi and 2b/a = 0
+   share of the block that is circulant (squared entries): 1
+   Koide parameters, singular values as square roots of masses: Q = 0.333333, A = 0 (three alike), delta undefined
+   Koide parameters, singular values as masses (roots taken): Q = 0.333333, A = 0 (three alike), delta undefined
+   symmetric part of the block: char. polynomial (x + 9)**3; eigenvalues [-9.0, -9.0, -9.0]
+   exact singular values of the block: ['9', '9', '9']
+   (c) places 1, 2, 3: [[0, 9, 9], [9, 0, 9], [9, 9, 0]]; circulant True; singular values [18.0, 9.0, 9.0]; eigenvalues [(-9+0j), (18+0j), (-9+0j)]
+   all four (any basis): singular values [27.0, 9.0, 9.0, 9.0]
+   the whole (1,1,1,1)/2: squared overlaps with the left singular vectors [1.0, 0.0, 0.0, 0.0], with the right ones [1.0, 0.0, 0.0, 0.0] (by falling singular value)
+   M (1,1,1,1) = [27, 27, 27, 27]; (1,1,1,1) M = [27, 27, 27, 27]
+
+e S2: M = [[0, -3, -3, 3], [-3, 0, -3, 3], [3, 3, 0, 3], [-9, -3, -3, 0]]
+   H M H^T/4 (whole, x, y, z) = [[-3, -3, -6, 3], [0, 0, 0, 3], [6, 3, 3, 3], [-6, -3, 0, 0]]
+   diagonal False; block-diagonal whole | pairings False; whole-whole entry -3; whole row -> pairings [-3, -6, 3]; pairings -> whole [0, 6, -6]
+   3 x 3 block on (p1 {14|23}, p2 {24|13}, p3 {34|12}), place 4 positive: [[0, 0, 3], [-3, 3, 3], [-3, 0, 0]]; symmetric False; circulant under the turn of three False; M itself kept by the turn of three on places False
+   block: det 27, trace 3; char. polynomial (x - 3)*(x**2 + 9); eigenvalues [(3+0j), 3j, -3j]
+   block: char. polynomial of B B^T (x - 9)*(x**2 - 36*x + 81); singular values [5.795555, 3.0, 1.552914]; ratios to the smallest [3.7321, 1.9319, 1.0]
+   circulant part of the block (mean over the turn of three): first row (a, c1, c2) = (1, 0, 0); its eigenvalues a + c1 w^k + c2 w^2k: k = 0: 1; k = 1, 2: 1 +- i sqrt3 (0)/2; as a + 2 b cos(delta + 2 pi k/3) this needs c1 = conj(c2): real entries give delta = 0 or pi and 2b/a = 0
+   share of the block that is circulant (squared entries): 1/15
+   Koide parameters, singular values as square roots of masses: Q = 0.420204 (2/3), A = 0.721959 (sqrt2 = 1.414214), delta = 0.342114 (2/9 = 0.222222)
+   Koide parameters, singular values as masses (roots taken): Q = 0.356785 (2/3), A = 0.375115 (sqrt2 = 1.414214), delta = 0.429682 (2/9 = 0.222222)
+   symmetric part of the block: char. polynomial x*(2*x**2 - 6*x - 9)/2; eigenvalues [-1.098076, 0.0, 4.098076]
+   exact singular values of the block: ['3', 'sqrt(18 - 9*sqrt(3))', 'sqrt(9*sqrt(3) + 18)']
+   (c) places 1, 2, 3: [[0, -3, -3], [-3, 0, -3], [3, 3, 0]]; circulant False; singular values [6.0, 3.0, 3.0]; eigenvalues [(3+0j), (-1.5+3.96863j), (-1.5-3.96863j)]
+   all four (any basis): singular values [11.404195, 6.115719, 3.526165, 0.32936]
+   the whole (1,1,1,1)/2: squared overlaps with the left singular vectors [0.3096, 0.5955, 0.037, 0.058], with the right ones [0.5789, 0.1072, 0.1351, 0.1788] (by falling singular value)
+   M (1,1,1,1) = [-3, -3, 9, -15]; (1,1,1,1) M = [-9, -3, -9, 9]
+
+d S1: M = [[0, 7, 7, 7], [7, 0, 7, 7], [7, 7, 0, 7], [7, 7, 7, 0]]
+   H M H^T/4 (whole, x, y, z) = [[21, 0, 0, 0], [0, -7, 0, 0], [0, 0, -7, 0], [0, 0, 0, -7]]
+   diagonal True; block-diagonal whole | pairings True; whole-whole entry 21; whole row -> pairings [0, 0, 0]; pairings -> whole [0, 0, 0]
+   3 x 3 block on (p1 {14|23}, p2 {24|13}, p3 {34|12}), place 4 positive: [[-7, 0, 0], [0, -7, 0], [0, 0, -7]]; symmetric True; circulant under the turn of three True; M itself kept by the turn of three on places True
+   block: det -343, trace -21; char. polynomial (x + 7)**3; eigenvalues [(-7+0j), (-7+0j), (-7+0j)]
+   block: char. polynomial of B B^T (x - 49)**3; singular values [7.0, 7.0, 7.0]; ratios to the smallest [1.0, 1.0, 1.0]
+   circulant part of the block (mean over the turn of three): first row (a, c1, c2) = (-7, 0, 0); its eigenvalues a + c1 w^k + c2 w^2k: k = 0: -7; k = 1, 2: -7 +- i sqrt3 (0)/2; as a + 2 b cos(delta + 2 pi k/3) this needs c1 = conj(c2): real entries give delta = 0 or pi and 2b/a = 0
+   share of the block that is circulant (squared entries): 1
+   Koide parameters, singular values as square roots of masses: Q = 0.333333, A = 0 (three alike), delta undefined
+   Koide parameters, singular values as masses (roots taken): Q = 0.333333, A = 0 (three alike), delta undefined
+   symmetric part of the block: char. polynomial (x + 7)**3; eigenvalues [-7.0, -7.0, -7.0]
+   exact singular values of the block: ['7', '7', '7']
+   (c) places 1, 2, 3: [[0, 7, 7], [7, 0, 7], [7, 7, 0]]; circulant True; singular values [14.0, 7.0, 7.0]; eigenvalues [(-7+0j), (14+0j), (-7+0j)]
+   all four (any basis): singular values [21.0, 7.0, 7.0, 7.0]
+   the whole (1,1,1,1)/2: squared overlaps with the left singular vectors [1.0, 0.0, 0.0, 0.0], with the right ones [1.0, 0.0, 0.0, 0.0] (by falling singular value)
+   M (1,1,1,1) = [21, 21, 21, 21]; (1,1,1,1) M = [21, 21, 21, 21]
+
+d S2: M = [[0, -1, -1, 5], [5, 0, -1, -1], [-1, 5, 0, -1], [-7, -7, 5, 0]]
+   H M H^T/4 (whole, x, y, z) = [[0, -3, 0, 0], [3, 4, 0, 6], [3, 3, -5, 0], [-3, -9, 0, 1]]
+   diagonal False; block-diagonal whole | pairings False; whole-whole entry 0; whole row -> pairings [-3, 0, 0]; pairings -> whole [3, 3, -3]
+   3 x 3 block on (p1 {14|23}, p2 {24|13}, p3 {34|12}), place 4 positive: [[1, 0, 9], [0, -5, 3], [-6, 0, 4]]; symmetric False; circulant under the turn of three False; M itself kept by the turn of three on places False
+   block: det -290, trace 0; char. polynomial (x + 5)*(x**2 - 5*x + 58); eigenvalues [(-5+0j), (2.5+7.193747j), (2.5-7.193747j)]
+   block: char. polynomial of B B^T x**3 - 168*x**2 + 7047*x - 84100; singular values [10.56472, 5.88433, 4.664907]; ratios to the smallest [2.2647, 1.2614, 1.0]
+   circulant part of the block (mean over the turn of three): first row (a, c1, c2) = (0, -1, 3); its eigenvalues a + c1 w^k + c2 w^2k: k = 0: 2; k = 1, 2: -1 +- i sqrt3 (-4)/2; as a + 2 b cos(delta + 2 pi k/3) this needs c1 = conj(c2): real entries give delta = 0 or pi and 2b/a = not of that form (c1 != c2)
+   share of the block that is circulant (squared entries): 5/28
+   Koide parameters, singular values as square roots of masses: Q = 0.376851 (2/3), A = 0.510987 (sqrt2 = 1.414214), delta = 0.197038 (2/9 = 0.222222)
+   Koide parameters, singular values as masses (roots taken): Q = 0.343864 (2/3), A = 0.251366 (sqrt2 = 1.414214), delta = 0.236026 (2/9 = 0.222222)
+   symmetric part of the block: char. polynomial (2*x**3 - 51*x + 22)/2; eigenvalues [-5.253003, 0.434591, 4.818412]
+   (c) places 1, 2, 3: [[0, -1, -1], [5, 0, -1], [-1, 5, 0]]; circulant False; singular values [5.623475, 4.623475, 1.0]; eigenvalues [(-2+0j), (1+3.4641j), (1-3.4641j)]
+   all four (any basis): singular values [11.964919, 5.950545, 4.96359, 0.89135]
+   the whole (1,1,1,1)/2: squared overlaps with the left singular vectors [0.0486, 0.0134, 0.0342, 0.9037], with the right ones [0.1665, 0.0166, 0.0807, 0.7362] (by falling singular value)
+   M (1,1,1,1) = [3, 3, 3, -9]; (1,1,1,1) M = [-3, -3, 3, 3]
+
+u S1: M = [[0, 6, 6, 6], [6, 0, 6, 6], [6, 6, 0, 6], [6, 6, 6, 0]]
+   H M H^T/4 (whole, x, y, z) = [[18, 0, 0, 0], [0, -6, 0, 0], [0, 0, -6, 0], [0, 0, 0, -6]]
+   diagonal True; block-diagonal whole | pairings True; whole-whole entry 18; whole row -> pairings [0, 0, 0]; pairings -> whole [0, 0, 0]
+   3 x 3 block on (p1 {14|23}, p2 {24|13}, p3 {34|12}), place 4 positive: [[-6, 0, 0], [0, -6, 0], [0, 0, -6]]; symmetric True; circulant under the turn of three True; M itself kept by the turn of three on places True
+   block: det -216, trace -18; char. polynomial (x + 6)**3; eigenvalues [(-6+0j), (-6+0j), (-6+0j)]
+   block: char. polynomial of B B^T (x - 36)**3; singular values [6.0, 6.0, 6.0]; ratios to the smallest [1.0, 1.0, 1.0]
+   circulant part of the block (mean over the turn of three): first row (a, c1, c2) = (-6, 0, 0); its eigenvalues a + c1 w^k + c2 w^2k: k = 0: -6; k = 1, 2: -6 +- i sqrt3 (0)/2; as a + 2 b cos(delta + 2 pi k/3) this needs c1 = conj(c2): real entries give delta = 0 or pi and 2b/a = 0
+   share of the block that is circulant (squared entries): 1
+   Koide parameters, singular values as square roots of masses: Q = 0.333333, A = 0 (three alike), delta undefined
+   Koide parameters, singular values as masses (roots taken): Q = 0.333333, A = 0 (three alike), delta undefined
+   symmetric part of the block: char. polynomial (x + 6)**3; eigenvalues [-6.0, -6.0, -6.0]
+   exact singular values of the block: ['6', '6', '6']
+   (c) places 1, 2, 3: [[0, 6, 6], [6, 0, 6], [6, 6, 0]]; circulant True; singular values [12.0, 6.0, 6.0]; eigenvalues [(-6+0j), (12+0j), (-6+0j)]
+   all four (any basis): singular values [18.0, 6.0, 6.0, 6.0]
+   the whole (1,1,1,1)/2: squared overlaps with the left singular vectors [1.0, 0.0, 0.0, 0.0], with the right ones [1.0, 0.0, 0.0, 0.0] (by falling singular value)
+   M (1,1,1,1) = [18, 18, 18, 18]; (1,1,1,1) M = [18, 18, 18, 18]
+
+u S2: M = [[0, -2, -2, 4], [-2, 0, 4, 4], [4, -2, 0, 4], [-2, -2, -2, 0]]
+   H M H^T/4 (whole, x, y, z) = [[3/2, -9/2, -3/2, 9/2], [3/2, -5/2, -3/2, -3/2], [3/2, 3/2, 1/2, 9/2], [-9/2, 3/2, -3/2, 1/2]]
+   diagonal False; block-diagonal whole | pairings False; whole-whole entry 3/2; whole row -> pairings [-9/2, -3/2, 9/2]; pairings -> whole [3/2, 3/2, -9/2]
+   3 x 3 block on (p1 {14|23}, p2 {24|13}, p3 {34|12}), place 4 positive: [[1/2, 3/2, -3/2], [-9/2, 1/2, 3/2], [3/2, -3/2, -5/2]]; symmetric False; circulant under the turn of three False; M itself kept by the turn of three on places False
+   block: det -22, trace -3/2; char. polynomial (2*x**3 + 3*x**2 + 18*x + 44)/2; eigenvalues [(0.314129+3.199753j), (0.314129-3.199753j), (-2.128258+0j)]
+   block: char. polynomial of B B^T (x - 4)**2*(4*x - 121)/4; singular values [5.5, 2.0, 2.0]; ratios to the smallest [2.75, 1.0, 1.0]
+   circulant part of the block (mean over the turn of three): first row (a, c1, c2) = (-1/2, 3/2, -5/2); its eigenvalues a + c1 w^k + c2 w^2k: k = 0: -3/2; k = 1, 2: 0 +- i sqrt3 (4)/2; as a + 2 b cos(delta + 2 pi k/3) this needs c1 = conj(c2): real entries give delta = 0 or pi and 2b/a = not of that form (c1 != c2)
+   share of the block that is circulant (squared entries): 35/51
+   Koide parameters, singular values as square roots of masses: Q = 0.423823 (2/3), A = 0.736842 (sqrt2 = 1.414214), delta = 0.000000 (2/9 = 0.222222)
+   Koide parameters, singular values as masses (roots taken): Q = 0.354921 (2/3), A = 0.359899 (sqrt2 = 1.414214), delta = 0.000000 (2/9 = 0.222222)
+   symmetric part of the block: char. polynomial (x - 2)*(x + 1)*(2*x + 5)/2; eigenvalues [-2.5, -1.0, 2.0]
+   exact singular values of the block: ['11/2', '2', '2']
+   (c) places 1, 2, 3: [[0, -2, -2], [-2, 0, 4], [4, -2, 0]]; circulant False; singular values [5.582576, 3.582576, 2.0]; eigenvalues [(-2.30834+0j), (1.15417+3.99954j), (1.15417-3.99954j)]
+   all four (any basis): singular values [7.543016, 5.56541, 4.362329, 1.048433]
+   the whole (1,1,1,1)/2: squared overlaps with the left singular vectors [0.7227, 0.0002, 0.199, 0.0781], with the right ones [0.2204, 0.1563, 0.4982, 0.1251] (by falling singular value)
+   M (1,1,1,1) = [0, 6, 6, -6]; (1,1,1,1) M = [0, -6, 0, 12]
+
+nu S1: M = [[0, 12, 12, 6], [12, 0, 6, 12], [12, 6, 0, 12], [6, 12, 12, 0]]
+   H M H^T/4 (whole, x, y, z) = [[30, 0, 0, 0], [0, -6, 0, 0], [0, 0, -6, 0], [0, 0, 0, -18]]
+   diagonal True; block-diagonal whole | pairings True; whole-whole entry 30; whole row -> pairings [0, 0, 0]; pairings -> whole [0, 0, 0]
+   3 x 3 block on (p1 {14|23}, p2 {24|13}, p3 {34|12}), place 4 positive: [[-18, 0, 0], [0, -6, 0], [0, 0, -6]]; symmetric True; circulant under the turn of three False; M itself kept by the turn of three on places False
+   block: det -648, trace -30; char. polynomial (x + 6)**2*(x + 18); eigenvalues [(-18+0j), (-6+0j), (-6+0j)]
+   block: char. polynomial of B B^T (x - 324)*(x - 36)**2; singular values [18.0, 6.0, 6.0]; ratios to the smallest [3.0, 1.0, 1.0]
+   circulant part of the block (mean over the turn of three): first row (a, c1, c2) = (-10, 0, 0); its eigenvalues a + c1 w^k + c2 w^2k: k = 0: -10; k = 1, 2: -10 +- i sqrt3 (0)/2; as a + 2 b cos(delta + 2 pi k/3) this needs c1 = conj(c2): real entries give delta = 0 or pi and 2b/a = 0
+   share of the block that is circulant (squared entries): 25/33
+   Koide parameters, singular values as square roots of masses: Q = 0.440000 (2/3), A = 0.800000 (sqrt2 = 1.414214), delta = 0.000000 (2/9 = 0.222222)
+   Koide parameters, singular values as masses (roots taken): Q = 0.358984 (2/3), A = 0.392305 (sqrt2 = 1.414214), delta = 0.000000 (2/9 = 0.222222)
+   symmetric part of the block: char. polynomial (x + 6)**2*(x + 18); eigenvalues [-18.0, -6.0, -6.0]
+   exact singular values of the block: ['18', '6', '6']
+   (c) places 1, 2, 3: [[0, 12, 12], [12, 0, 6], [12, 6, 0]]; circulant False; singular values [20.233688, 14.233688, 6.0]; eigenvalues [(-14.23369+0j), (20.23369+0j), (-6+0j)]
+   all four (any basis): singular values [30.0, 18.0, 6.0, 6.0]
+   the whole (1,1,1,1)/2: squared overlaps with the left singular vectors [1.0, 0.0, 0.0, 0.0], with the right ones [1.0, 0.0, 0.0, 0.0] (by falling singular value)
+   M (1,1,1,1) = [30, 30, 30, 30]; (1,1,1,1) M = [30, 30, 30, 30]
+
+nu S2: M = [[0, 6, 6, 0], [-6, 0, 6, 0], [12, 0, 0, 0], [-6, 0, -12, 0]]
+   H M H^T/4 (whole, x, y, z) = [[3/2, 3/2, -3/2, -3/2], [9/2, -15/2, 3/2, -21/2], [21/2, 9/2, 15/2, 3/2], [-9/2, 3/2, -15/2, -3/2]]
+   diagonal False; block-diagonal whole | pairings False; whole-whole entry 3/2; whole row -> pairings [3/2, -3/2, -3/2]; pairings -> whole [9/2, 21/2, -9/2]
+   3 x 3 block on (p1 {14|23}, p2 {24|13}, p3 {34|12}), place 4 positive: [[-3/2, 15/2, -3/2], [-3/2, 15/2, 9/2], [21/2, 3/2, -15/2]]; symmetric False; circulant under the turn of three False; M itself kept by the turn of three on places False
+   block: det 486, trace -3/2; char. polynomial (2*x**3 + 3*x**2 - 72*x - 972)/2; eigenvalues [(-5.161568+5.332979j), (-5.161568-5.332979j), (8.823137+0j)]
+   block: char. polynomial of B B^T (4*x**3 - 1233*x**2 + 96552*x - 944784)/4; singular values [13.568891, 10.618755, 3.373015]; ratios to the smallest [4.0228, 3.1481, 1.0]
+   circulant part of the block (mean over the turn of three): first row (a, c1, c2) = (-1/2, 15/2, -1/2); its eigenvalues a + c1 w^k + c2 w^2k: k = 0: 13/2; k = 1, 2: -4 +- i sqrt3 (8)/2; as a + 2 b cos(delta + 2 pi k/3) this needs c1 = conj(c2): real entries give delta = 0 or pi and 2b/a = not of that form (c1 != c2)
+   share of the block that is circulant (squared entries): 227/411
+   Koide parameters, singular values as square roots of masses: Q = 0.405811 (2/3), A = 0.659444 (sqrt2 = 1.414214), delta = 0.762207 (2/9 = 0.222222)
+   Koide parameters, singular values as masses (roots taken): Q = 0.357617 (2/3), A = 0.381706 (sqrt2 = 1.414214), delta = 0.825738 (2/9 = 0.222222)
+   symmetric part of the block: char. polynomial (2*x**3 + 3*x**2 - 189*x - 189)/2; eigenvalues [-10.002848, -0.994709, 9.497557]
+   (c) places 1, 2, 3: [[0, 6, 6], [-6, 0, 6], [12, 0, 0]]; circulant False; singular values [13.843502, 9.213325, 3.387048]; eigenvalues [(9.12828+0j), (-4.56414+5.14724j), (-4.56414-5.14724j)]
+   all four (any basis): singular values [15.971197, 13.568723, 5.367553, 0.0]
+   the whole (1,1,1,1)/2: squared overlaps with the left singular vectors [0.0005, 0.0012, 0.3, 0.6983], with the right ones [0.5797, 0.0014, 0.1689, 0.25] (by falling singular value)
+   M (1,1,1,1) = [12, 0, 12, -18]; (1,1,1,1) M = [0, 6, 0, 0]
+
+=== ITEM 5. guide comparison (measured masses: cache of run 1926; GUIDES) ===
+e: measured 1 : 206.77 : 3477.4; square roots 1 : 14.38 : 58.97
+   pairings, S2: 1 : 1.932 : 3.732 (squared 1 : 3.732 : 13.928);  places 1, 2, 3, S2: 1 : 1.000 : 2.000 (squared 1 : 1.000 : 4.000);  pairings, S1: 1 : 1 : 1; the whole under S1: 3 times, opposite sign
+   Koide (A, delta): measured (1.4142, 0.2222); pairings as roots (0.7220, 0.3421); pairings as masses (0.3751, 0.4297)
+d: measured 1 : 19.77 : 890.6; square roots 1 : 4.45 : 29.84
+   pairings, S2: 1 : 1.261 : 2.265 (squared 1 : 1.591 : 5.129);  places 1, 2, 3, S2: 1 : 4.623 : 5.623 (squared 1 : 21.377 : 31.623);  pairings, S1: 1 : 1 : 1; the whole under S1: 3 times, opposite sign
+   Koide (A, delta): measured (1.5463, 0.1096); pairings as roots (0.5110, 0.197); pairings as masses (0.2514, 0.236)
+u: measured 1 : 589.31 : 79909.1; square roots 1 : 24.28 : 282.68
+   pairings, S2: 1 : 1.000 : 2.750 (squared 1 : 1.000 : 7.563);  places 1, 2, 3, S2: 1 : 1.791 : 2.791 (squared 1 : 3.209 : 7.791);  pairings, S1: 1 : 1 : 1; the whole under S1: 3 times, opposite sign
+   Koide (A, delta): measured (1.7587, 0.0745); pairings as roots (0.7368, 0.0); pairings as masses (0.3599, 0.0)
+
+=== ITEM 6. the Z on the four neutrinos ===
+T3 - sin^2 theta_W Q at sin^2 = 3/8, by kind and generation: {('e', 1): ['-1/8'], ('e', 2): ['-1/8'], ('e', 3): ['-1/8'], ('e', 4): ['-1/8'], ('nu', 1): ['1/2'], ('nu', 2): ['1/2'], ('nu', 3): ['1/2'], ('nu', 4): ['1/2']}
+on the four neutrinos: Z = [[1/2, 0, 0, 0], [0, 1/2, 0, 0], [0, 0, 1/2, 0], [0, 0, 0, 1/2]]  in the Hadamard basis: [[1/2, 0, 0, 0], [0, 1/2, 0, 0], [0, 0, 1/2, 0], [0, 0, 0, 1/2]] : the identity in every basis; trace of squares over 1/4: 4
+neutrino S2: right null vectors [[0, 0, 0, 1]]  left null vectors [[0, 2, 3/2, 1]] ; in the Hadamard basis (right): [[1, -1, -1, 1]] (left): [[9/2, -1/2, -3/2, -5/2]]

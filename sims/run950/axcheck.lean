@@ -1,0 +1,43 @@
+import Physics.Statics.Bodies.StaticsEndTheorems
+import Physics.Statics.Bodies.BindingEnergyBound
+open Physics.LazyWalkCoins Physics.GreenTail Physics.GreenFar Physics.StaticsEndTheorems
+#print axioms q_dbl
+#print axioms PL_eq_prod
+#print axioms Gz_eq_tsum
+#print axioms b_upper
+#print axioms b_lower
+#print axioms stirling_le
+#print axioms c_mul_sqrt
+#print axioms c_bounds
+#print axioms p_upper
+#print axioms p_lower
+#print axioms integral_core
+#print axioms integral_flim
+#print axioms hdom_integrable
+#print axioms integral_floor
+#print axioms integral_Fx
+#print axioms Fx_le
+#print axioms Fx_between
+#print axioms Fx_tendsto
+#print axioms lazy_tail
+#print axioms lazy_green_asymptotics
+#print axioms even_tendsto
+#print axioms odd_tendsto
+#print axioms F_proved
+#print axioms schwarzschild_far_field'
+#print axioms far_field_witness'
+#print axioms pot_far'
+#print axioms shape_independent'
+#print axioms schwarzschild_extended'
+#print axioms extended_not_vacuous'
+#print axioms binding_energy'
+#print axioms lazy_F'
+#print axioms schwarzschild_lazy'
+#print axioms lazy_binding_energy'
+#print axioms Physics.GreenRate.integral_inv_pow
+#print axioms Physics.GreenRate.integral_wgt
+#print axioms Physics.GreenRate.sandwich
+#print axioms Physics.GreenRate.Fx_close
+#print axioms Physics.GreenRate.Fx_near
+#print axioms Physics.GreenRate.lazy_rate
+#print axioms Physics.BindingEnergyBound.lazy_binding_explicit

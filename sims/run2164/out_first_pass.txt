@@ -1,0 +1,209 @@
+OK   0 five places, 10 + 10 nucleon roots, one changer, 30 closed fours p + p' + n + n' = 2h (six a place)
+   products among the 20 nucleon roots {(kinds, product): pairs}: {('nn', 0): 15, ('nn', 1): 30, ('np', -1): 30, ('np', 0): 60, ('np', 1): 10, ('pp', 0): 15, ('pp', 1): 30}
+   products by slot overlap {(kinds, places shared by the two slots, product): pairs}: {('nn', 0, 0): 15, ('nn', 1, 1): 30, ('np', 0, -1): 30, ('np', 1, 0): 60, ('np', 2, 1): 10, ('pp', 0, 0): 15, ('pp', 1, 1): 30}
+
+== 1. the small clusters as root systems
+
+   d: 100 choices of roots, 3 classes (by the table of products, kinds kept)
+     products (-1,) x30: A2, rank 2, roots 6, threes 1, fours 0, -1 pairs 1, +1 pairs 0, sub-sums ['place'], |sum|^2 2, pair sum -1, K4 2..2
+     products (1,) x10: A2, rank 2, roots 6, threes 1, fours 0, -1 pairs 0, +1 pairs 1, sub-sums [], |sum|^2 6, pair sum 1, K4 8..8
+     products (0,) x60: A1 + A1, rank 2, roots 4, threes 0, fours 0, -1 pairs 0, +1 pairs 0, sub-sums [], |sum|^2 4, pair sum 0, K4 4..4
+
+   t: 450 choices of roots, 7 classes (by the table of products, kinds kept)
+     products (-1, -1, 1) x30: A3, rank 3, roots 12, threes 4, fours 0, -1 pairs 2, +1 pairs 1, sub-sums ['place', 'place'], |sum|^2 4, pair sum -1, K4 6..6
+     products (-1, 0, 1) x120: A3, rank 3, roots 12, threes 4, fours 0, -1 pairs 1, +1 pairs 1, sub-sums ['place'], |sum|^2 6, pair sum 0, K4 8..8
+     products (-1, 1, 0) x30: A3, rank 3, roots 12, threes 4, fours 0, -1 pairs 1, +1 pairs 1, sub-sums ['place'], |sum|^2 6, pair sum 0, K4 8..8
+     products (0, 1, 1) x60: A3, rank 3, roots 12, threes 4, fours 0, -1 pairs 0, +1 pairs 2, sub-sums [], |sum|^2 10, pair sum 2, K4 14..14
+     products (-1, 0, 0) x60: A2 + A1, rank 3, roots 8, threes 1, fours 0, -1 pairs 1, +1 pairs 0, sub-sums ['place'], |sum|^2 4, pair sum -1, K4 4..4
+     products (0, 0, 1) x90: A2 + A1, rank 3, roots 8, threes 1, fours 0, -1 pairs 0, +1 pairs 1, sub-sums [], |sum|^2 8, pair sum 1, K4 10..10
+     products (0, 0, 0) x60: A1 + A1 + A1, rank 3, roots 6, threes 0, fours 0, -1 pairs 0, +1 pairs 0, sub-sums [], |sum|^2 6, pair sum 0, K4 6..6
+
+   He-3: 450 choices of roots, 7 classes (by the table of products, kinds kept)
+     products (0, -1, 1) x30: A3, rank 3, roots 12, threes 4, fours 0, -1 pairs 1, +1 pairs 1, sub-sums ['place'], |sum|^2 6, pair sum 0, K4 8..8
+     products (1, -1, -1) x30: A3, rank 3, roots 12, threes 4, fours 0, -1 pairs 2, +1 pairs 1, sub-sums ['place', 'place'], |sum|^2 4, pair sum -1, K4 6..6
+     products (1, -1, 0) x120: A3, rank 3, roots 12, threes 4, fours 0, -1 pairs 1, +1 pairs 1, sub-sums ['place'], |sum|^2 6, pair sum 0, K4 8..8
+     products (1, 0, 1) x60: A3, rank 3, roots 12, threes 4, fours 0, -1 pairs 0, +1 pairs 2, sub-sums [], |sum|^2 10, pair sum 2, K4 14..14
+     products (0, -1, 0) x60: A2 + A1, rank 3, roots 8, threes 1, fours 0, -1 pairs 1, +1 pairs 0, sub-sums ['place'], |sum|^2 4, pair sum -1, K4 4..4
+     products (1, 0, 0) x90: A2 + A1, rank 3, roots 8, threes 1, fours 0, -1 pairs 0, +1 pairs 1, sub-sums [], |sum|^2 8, pair sum 1, K4 10..10
+     products (0, 0, 0) x60: A1 + A1 + A1, rank 3, roots 6, threes 0, fours 0, -1 pairs 0, +1 pairs 0, sub-sums [], |sum|^2 6, pair sum 0, K4 6..6
+
+   He-4: 2025 choices of roots, 25 classes (by the table of products, kinds kept)
+     products (0, -1, 0, 1, 0, 1) x120: D4, rank 4, roots 24, threes 16, fours 48, -1 pairs 1, +1 pairs 2, sub-sums ['place'], |sum|^2 10, pair sum 1, K4 14..14
+     products (1, -1, -1, -1, 0, 1) x120: D4, rank 4, roots 24, threes 16, fours 48, -1 pairs 3, +1 pairs 2, sub-sums ['place', 'place', 'place'], |sum|^2 6, pair sum -1, K4 10..10
+     products (1, -1, 0, 0, 1, 1) x120: D4, rank 4, roots 24, threes 16, fours 48, -1 pairs 1, +1 pairs 3, sub-sums ['place'], |sum|^2 12, pair sum 2, K4 18..18
+     products (1, -1, 1, 0, 0, 0) x120: D4, rank 4, roots 24, threes 16, fours 48, -1 pairs 1, +1 pairs 2, sub-sums ['place'], |sum|^2 10, pair sum 1, K4 14..14
+     products (0, -1, -1, 0, 1, 1) x60: A4, rank 4, roots 20, threes 10, fours 0, -1 pairs 2, +1 pairs 2, sub-sums ['place', 'place'], |sum|^2 8, pair sum 0, K4 12..12
+     products (0, -1, 0, 0, -1, 1) x60: A4, rank 4, roots 20, threes 10, fours 0, -1 pairs 2, +1 pairs 1, sub-sums ['place', 'place'], |sum|^2 6, pair sum -1, K4 8..8
+     products (0, -1, 0, 1, -1, 0) x60: A4, rank 4, roots 20, threes 10, fours 0, -1 pairs 2, +1 pairs 1, sub-sums ['place', 'place'], |sum|^2 6, pair sum -1, K4 8..8
+     products (1, -1, -1, 0, 0, 1) x60: A4, rank 4, roots 20, threes 10, fours 0, -1 pairs 2, +1 pairs 2, sub-sums ['place', 'place'], |sum|^2 8, pair sum 0, K4 12..12
+     products (1, -1, 0, -1, 0, 1) x60: A4, rank 4, roots 20, threes 10, fours 0, -1 pairs 2, +1 pairs 2, sub-sums ['place', 'place'], |sum|^2 8, pair sum 0, K4 12..12
+     products (1, -1, 0, -1, 1, 0) x60: A4, rank 4, roots 20, threes 10, fours 0, -1 pairs 2, +1 pairs 2, sub-sums ['place', 'place'], |sum|^2 8, pair sum 0, K4 12..12
+     products (1, -1, 0, 0, -1, 0) x60: A4, rank 4, roots 20, threes 10, fours 0, -1 pairs 2, +1 pairs 1, sub-sums ['place', 'place'], |sum|^2 6, pair sum -1, K4 8..8
+     products (1, -1, 0, 0, 0, 1) x240: A4, rank 4, roots 20, threes 10, fours 0, -1 pairs 1, +1 pairs 2, sub-sums ['place'], |sum|^2 10, pair sum 1, K4 14..14
+     products (1, 0, 0, 0, 1, 1) x180: A4, rank 4, roots 20, threes 10, fours 0, -1 pairs 0, +1 pairs 3, sub-sums [], |sum|^2 14, pair sum 3, K4 20..20
+     products (0, -1, -1, 0, 0, 1) x30: A3 + A1, rank 4, roots 14, threes 4, fours 0, -1 pairs 2, +1 pairs 1, sub-sums ['place', 'place'], |sum|^2 6, pair sum -1, K4 8..8
+     products (0, -1, 0, 0, 0, 1) x120: A3 + A1, rank 4, roots 14, threes 4, fours 0, -1 pairs 1, +1 pairs 1, sub-sums ['place'], |sum|^2 8, pair sum 0, K4 10..10
+     products (1, -1, 0, -1, 0, 0) x30: A3 + A1, rank 4, roots 14, threes 4, fours 0, -1 pairs 2, +1 pairs 1, sub-sums ['place', 'place'], |sum|^2 6, pair sum -1, K4 8..8
+     products (1, -1, 0, 0, 0, 0) x120: A3 + A1, rank 4, roots 14, threes 4, fours 0, -1 pairs 1, +1 pairs 1, sub-sums ['place'], |sum|^2 8, pair sum 0, K4 10..10
+     products (0, -1, 1, 1, -1, 0) x15: A3, rank 3, roots 12, threes 4, fours 0, -1 pairs 2, +1 pairs 2, sub-sums ['place'], |sum|^2 8, pair sum 0, K4 8..16
+     products (1, -1, 0, 0, -1, 1) x60: A3, rank 3, roots 12, threes 4, fours 0, -1 pairs 2, +1 pairs 2, sub-sums ['place'], |sum|^2 8, pair sum 0, K4 8..16
+     products (1, 0, 1, 1, 0, 1) x30: A3, rank 3, roots 12, threes 4, fours 0, -1 pairs 0, +1 pairs 4, sub-sums [], |sum|^2 16, pair sum 4, K4 16..32
+     products (1, 0, 0, 0, 0, 1) x30: A2 + A2, rank 4, roots 12, threes 2, fours 0, -1 pairs 0, +1 pairs 2, sub-sums [], |sum|^2 12, pair sum 2, K4 16..16
+     products (0, -1, 0, 0, 0, 0) x120: A2 + A1 + A1, rank 4, roots 10, threes 1, fours 0, -1 pairs 1, +1 pairs 0, sub-sums ['place'], |sum|^2 6, pair sum -1, K4 6..6
+     products (0, 0, 0, 0, 0, 1) x60: A2 + A1 + A1, rank 4, roots 10, threes 1, fours 0, -1 pairs 0, +1 pairs 1, sub-sums [], |sum|^2 10, pair sum 1, K4 12..12
+     products (1, 0, 0, 0, 0, 0) x60: A2 + A1 + A1, rank 4, roots 10, threes 1, fours 0, -1 pairs 0, +1 pairs 1, sub-sums [], |sum|^2 10, pair sum 1, K4 12..12
+     products (0, 0, 0, 0, 0, 0) x30 CLOSED FOUR: A1 + A1 + A1 + A1, rank 4, roots 8, threes 0, fours 0, -1 pairs 0, +1 pairs 0, sub-sums [], |sum|^2 8, pair sum 0, K4 8..8
+FAIL 1 the closed four generates D4: 24 roots, rank 4, 16 closed threes; its members have no bracket and no exchange pair; the place is in the system | A1 + A1 + A1 + A1
+OK   1 all 30 closed fours are one class of the 2025 choices | 30
+OK   1 d with <p,n> = -1 (p + n = h) is A2; d of one slot or any <p,n> = +1 (p - n a root) is A2 too | (30, 10)
+
+   TABLE (GUIDE): every integer of the generated systems against d : t : He-4 = 1 : 3.813 : 12.720
+   measured (run 2162's loader): t/d = 3.8128, He-3/d = 3.4695, He-4/d = 12.7196, He-4/t = 3.3360
+   (a) the largest systems: d = A2, t = A3 (products (-1, -1, 1)), He-4 = closed four A1 + A1 + A1 + A1
+       quantity                                            d        t     He-4        t/d     dev     He-4/d     dev
+       rank                                                2        3        4      1.500  -60.7%      2.000  -84.3%
+       roots                                               6       12        8      2.000  -47.5%      1.333  -89.5%
+       dimension (roots + rank)                            8       15       12      1.875  -50.8%      1.500  -88.2%
+       closed threes                                       1        4        0      4.000   +4.9%      0.000 -100.0%
+       closed fours (in the system)                        0        0        0   (d is 0: no ratio)
+       brackets among members (-1 pairs)                   1        2        0      2.000  -47.5%      0.000 -100.0%
+       exchange pairs (+1 pairs)                           0        1        0   (d is 0: no ratio)
+       sub-sums that are roots                             1        2        0      2.000  -47.5%      0.000 -100.0%
+       places in the system                                1        2        0      2.000  -47.5%      0.000 -100.0%
+       nucleon roots in the system                         2        3        4      1.500  -60.7%      2.000  -84.3%
+       Weyl order                                          6       24       16      4.000   +4.9%      2.667  -79.0%
+       Coxeter number (largest part)                       3        4        2      1.333  -65.0%      0.667  -94.8%
+       sum of h x dimension (Killing trace)               24       60       24      2.500  -34.4%      1.000  -92.1%
+       |sum|^2                                             2        4        8      2.000  -47.5%      4.000  -68.6%
+       pair sum, sum_(i<j) <a_i,a_j>                      -1       -1        0      1.000  -73.8%     -0.000 -100.0%
+       pair sum + exchange (symmetric state)              -1        0        0     -0.000 -100.0%     -0.000 -100.0%
+       pair sum - exchange (antisymmetric state)          -1       -2        0      2.000  -47.5%     -0.000 -100.0%
+       K([v,v~],[v,v~]) least                              2        6        8      3.000  -21.3%      4.000  -68.6%
+       K([v,v~],[v,v~]) most                               2        6        8      3.000  -21.3%      4.000  -68.6%
+   (b) every quantity x every class of d x of t x of He-4: 7175 combinations tried; within 10 per cent on BOTH ratios: 0
+   (c) with d = A2 by p + n = h and He-4 = the closed four fixed, quantities within 10 per cent on ONE ratio {quantity, t class: t/d, He-4/d}:
+        ('K([v,v~],[v,v~]) least', 'A3', 8, 8, 4.0, 4.0)
+        ('K([v,v~],[v,v~]) most', 'A3', 8, 8, 4.0, 4.0)
+        ('Weyl order', 'A3', 24, 16, 4.0, 2.667)
+        ('closed threes', 'A3', 4, 0, 4.0, 0.0)
+        ('|sum|^2', 'A2 + A1', 8, 8, 4.0, 4.0)
+   (d) three products of two integers, for the largest systems (declared in the script before looking):
+       roots x rank                                       12       36       32      3.000  -21.3%      2.667  -79.0%
+       closed threes x rank                                2       12        0      6.000  +57.4%      0.000 -100.0%
+       roots x Coxeter number = 6 x |rho|^2 x 2           18       48       16      2.667  -30.1%      0.889  -93.0%
+
+== 2. quadratic quantities of the bracket
+OK   2 exchange term of the two-body Casimir on e_a (x) e_b with <a,b> = +1 is +1 for all 13,440 ordered pairs: symmetric pair 1 + 1 = 2, antisymmetric 1 - 1 = 0 | {1: 13440}
+   so on a product state  <Omega> = sum_(i<j) <a_i, a_j> = (|sum a|^2 - 2k)/2 ;  symmetrised: + (number of +1 pairs); antisymmetrised: - (number of +1 pairs)
+   Omega on two adjoints (by hand from <l, l + 2 rho>, C(248) = 60): 27000: +2, 30380: 0, 3875: -12, 248: -30, 1: -60
+   cluster                                      |sum|^2  pair sum       sym   antisym    K4 range  -1 pairs  +1 pairs
+   d: p + n = h                                       2        -1        -1        -1     2..2             1         0
+   d: one slot (p - n = c)                            6         1         2         0     8..8             0         1
+   t (largest)                                        4        -1         0        -2     6..6             2         1
+   He-3 (largest)                                     6         0         1        -1     8..8             1         1
+   He-4 closed four                                   8         0         0         0     8..8             0         0
+   He-4 not closed, D4 (0, -1, 0, 1, 0, 1)           10         1         3        -1    14..14            1         2
+   He-4 not closed, D4 (1, -1, -1, -1, 0, 1)          6        -1         1        -3    10..10            3         2
+   He-4 not closed, D4 (1, -1, 0, 0, 1, 1)           12         2         5        -1    18..18            1         3
+   He-4 not closed, D4 (1, -1, 1, 0, 0, 0)           10         1         3        -1    14..14            1         2
+   He-4 not closed, A4 (0, -1, -1, 0, 1, 1)           8         0         2        -2    12..12            2         2
+   He-4 not closed, A4 (0, -1, 0, 0, -1, 1)           6        -1         0        -2     8..8             2         1
+   He-4 not closed, A4 (0, -1, 0, 1, -1, 0)           6        -1         0        -2     8..8             2         1
+   He-4 not closed, A4 (1, -1, -1, 0, 0, 1)           8         0         2        -2    12..12            2         2
+   He-4 not closed, A4 (1, -1, 0, -1, 0, 1)           8         0         2        -2    12..12            2         2
+   He-4 not closed, A4 (1, -1, 0, -1, 1, 0)           8         0         2        -2    12..12            2         2
+   He-4 not closed, A4 (1, -1, 0, 0, -1, 0)           6        -1         0        -2     8..8             2         1
+   He-4 not closed, A4 (1, -1, 0, 0, 0, 1)           10         1         3        -1    14..14            1         2
+   He-4 not closed, A4 (1, 0, 0, 0, 1, 1)            14         3         6         0    20..20            0         3
+OK   2 the closed four in every quadratic quantity is four separate roots: pair sum 0, no -1 pair, no +1 pair, K([v,v~],[v,v~]) = |2h|^2 = 8 = 4 x 2
+   pair sums over all choices of d {value: choices}: {-1: 30, 0: 60, 1: 10}
+   pair sums over all choices of t {value: choices}: {-1: 90, 0: 210, 1: 90, 2: 60}
+   pair sums over all choices of He-3 {value: choices}: {-1: 90, 0: 210, 1: 90, 2: 60}
+   pair sums over all choices of He-4 {value: choices}: {-1: 480, 0: 585, 1: 600, 2: 150, 3: 180, 4: 30}
+   the symmetric pair of two orthogonal legs e_a (x) e_b + e_b (x) e_a, <a,b> = 0: diagonal value of Omega is <a,b> = 0 (no exchange term: a - b is no root);
+   Omega moves it to other pairs of the same sum: counted below as the number of pairs {c, d} of roots with c + d = a + b
+   pairs of roots with the sum n + n' (norm 4): 7 (one frame class of 2 E8, CRY-1894); with the sum p + n = h (a root): 28
+
+== 3a. a fifth root beside a closed four
+OK   3a the same table of products for all 30 closed fours
+   all 236 other roots {(<r,h>, products with the four members): roots}: {(2, (1, 1, 1, 1)): 1, (1, (1, 1, 1, -1)): 4, (1, (1, 1, 0, 0)): 48, (0, (1, 1, -1, -1)): 6, (0, (1, 0, 0, -1)): 96, (0, (0, 0, 0, 0)): 24, (-1, (1, -1, -1, -1)): 4, (-1, (0, 0, 0, -2)): 4, (-1, (0, 0, -1, -1)): 48, (-2, (-1, -1, -1, -1)): 1}
+   the 16 other nucleon roots: {(1, (1, 1, 1, -1)): 4, (1, (1, 1, 0, 0)): 4, (0, (1, 0, 0, -1)): 8}
+FAIL 3a sum of the four products = 2 <r,h>, sum of squares <= 4 (opposites of members apart); linked (+-1) to all four: exactly the 16 half sums (+-a+-b+-c+-d)/2 = the other roots of the D4; none is a nucleon root
+OK   3a product -1 with all four: only -h; +1 with all four: only h
+OK   3a a fifth nucleon root at the place (<r,h> = 1) has at least two +1 pairs with the members; none is orthogonal to all four
+   what a fifth nucleon root adds to the closed four (first four; by its products):
+     <r,h> = 1, products (1, 1, 1, -1): system D4, roots 24 (+16), threes 16 (+16), fours 48 (+48), places 1, pair sum +2; the closed threes it makes with members go to: ['place', 'diff:-c', 'diff:mover', 'diff:mover']
+     <r,h> = 1, products (1, 1, 0, 0): system A3 + A1 + A1, roots 16 (+8), threes 4 (+4), fours 0 (+0), places 0, pair sum +2; the closed threes it makes with members go to: ['diff:mover', 'diff:mover']
+     <r,h> = 0, products (1, 0, 0, -1): system A3 + A1 + A1, roots 16 (+8), threes 4 (+4), fours 0 (+0), places 1, pair sum +0; the closed threes it makes with members go to: ['place', 'diff:mover']
+   a pair's worth in the same counts (d = A2): roots 6, threes 1, fours 0; the four itself (D4): roots 24, threes 16, fours 0
+FAIL 3a NO obstruction in the counts of the generated system: every fifth nucleon root raises roots and closed threes by more than a pair's worth (6 roots, 1 three)
+OK   3a the signed pair sum never falls with a fifth nucleon root: it rises by 2 <r,h> = 0 or 2
+   growth of the generated system, adding nucleon roots one at a time to the closed four (largest system first; one path):
+     5 nucleon roots: D4, 24 roots, 8 nucleon roots inside
+     6 nucleon roots: D5, 40 roots, 12 nucleon roots inside
+     7 nucleon roots: E6, 72 roots, 20 nucleon roots inside
+   all 20 nucleon roots generate: E6 (72 roots)
+
+== 3b. fours beside fours (the 30 closed fours of the five places)
+   pairs of closed fours {(where, shared roots, -1 pairs between, +1 pairs between, what the threes go to): [how many pairs, (system of the union, roots, threes, further closed fours inside the union, |sum of the union|^2)]}
+      ('same place', 0, 4, 12, (('diff:c', 4), ('diff:mover', 8), ('sum:place', 4))) [15, ('D4', 24, 16, 0, 32)]
+      ('same place', 0, 2, 10, (('diff:c', 2), ('diff:mover', 8), ('sum:place', 2))) [30, ('D5', 40, 40, 1, 32)]
+      ('same place', 2, 0, 4, (('diff:mover', 4),)) [30, ('A3 + A1 + A1', 16, 4, 0, 20)]
+      ('two places', 0, 4, 8, (('diff:c', 2), ('diff:mover', 6), ('sum:place', 4))) [60, ('D5', 40, 40, 1, 24)]
+      ('two places', 0, 3, 7, (('diff:c', 1), ('diff:mover', 6), ('sum:place', 3))) [120, ('E6', 72, 120, 0, 24)]
+      ('two places', 1, 2, 4, (('diff:mover', 4), ('sum:place', 2))) [120, ('A5 + A1', 32, 20, 0, 18)]
+      ('two places', 2, 2, 2, (('diff:mover', 2), ('sum:place', 2))) [60, ('A3 + A1 + A1', 16, 4, 0, 12)]
+OK   3b two closed fours with no root in common: the signed sum of products between them is <2h, 2h'> = 4 (two places) or 8 (same place): (+1 pairs) - (-1 pairs) | [('same place', 4, 12), ('same place', 2, 10), ('two places', 4, 8), ('two places', 3, 7)]
+   3 closed fours with no root in common: 390 sets {(fours a place, -1 pairs between, +1 pairs between, further closed fours in the union): [sets, (system, roots)]}
+      ((1, 1, 1), 10, 22, 2) [240, ('E6', 72)]
+      ((1, 1, 1), 12, 24, 3) [20, ('D5', 40)]
+      ((2, 1), 8, 24, 2) [120, ('E6', 72)]
+      ((3,), 6, 30, 3) [10, ('D5', 40)]
+   4 closed fours with no root in common: 90 sets {(fours a place, -1 pairs between, +1 pairs between, further closed fours in the union): [sets, (system, roots)]}
+      ((1, 1, 1, 1), 20, 44, 6) [30, ('E6', 72)]
+      ((2, 1, 1), 18, 46, 6) [60, ('E6', 72)]
+   5 closed fours with no root in common: 0 sets {(fours a place, -1 pairs between, +1 pairs between, further closed fours in the union): [sets, (system, roots)]}
+OK   3b no closed three of three nucleon roots (day sums -3 -3 -3): between nucleon fours every closed three is a PAIR of members with a place, a mover or the changer
+   (so the counts between three fours are sums over their three pairs: nothing is carried by three that two do not carry)
+
+== 3c. the coarse layer 2 E8: a closed four as a coarse pixel
+OK   3c nine coarse pixels 0, 2h_1..2h_8 are mutually coarse-adjacent (differences are twice a root)
+   u mutually adjacent coarse pixels | coarse edges (chronons) | coarse triangles | closed threes among the edges (up to sign) | edges lying in a triangle
+   2 |  1 |  0 |  0 |  0
+   3 |  3 |  1 |  1 |  3
+   4 |  6 |  4 |  4 |  6
+   5 | 10 | 10 | 10 | 10
+   6 | 15 | 20 | 20 | 15
+   7 | 21 | 35 | 35 | 21
+   8 | 28 | 56 | 56 | 28
+   9 | 36 | 84 | 84 | 36
+OK   3c one coarse edge carries no bracket (one chronon); a coarse triangle carries exactly one closed three; u pixels C(u,3)
+   fine roots of a coarse edge 0--2h (the 56 with <a,h> = 1; its fours are made of them). Coarse triangle 0, 2h_1, 2h_2:
+   roots on two edges at once: 27, 1, 27; on all three: 0; closed threes a + g = b with a on 0--2h_1, g on 2h_1--2h_2, b on 0--2h_2: 542
+   two nucleon fours at h_1 and h_2, no common root {(+1 pairs between, of them with the difference b - a on the edge 2h_1--2h_2): pairs of fours}: {(8, 4): 6, (7, 4): 12}
+
+   GUIDE: measured B(N = Z = 2u) - u B(He-4), MeV, against the counts (net of twelve from run 2162 / CRY-1890; simplex from above)
+   u | nucleus A | B - u B(He-4) | ratio to u = 3 | links (net) ratio | triangles (net) ratio | simplex C(u,2)/3 | simplex C(u,3)
+    2 |  8 |   -0.092 | -0.013 |  0.333 (raw 1; counted only when in a triangle: 0) |  0.000 |  0.333 | 0
+    3 | 12 |    7.275 |  1.000 |  1.000 (raw 3; counted only when in a triangle: 3) |  1.000 |  1.000 | 1
+    4 | 16 |   14.437 |  1.984 |  2.000 (raw 6; counted only when in a triangle: 6) |  4.000 |  2.000 | 4
+    5 | 20 |   19.167 |  2.635 |  2.667 (raw 8; counted only when in a triangle: 8) |  5.000 |  3.333 | 10
+    6 | 24 |   28.483 |  3.915 |  4.000 (raw 12; counted only when in a triangle: 12) |  8.000 |  5.000 | 20
+    7 | 28 |   38.467 |  5.288 |  5.000 (raw 15; counted only when in a triangle: 15) | 11.000 |  7.000 | 35
+    8 | 32 |   45.415 |  6.243 |  6.000 (raw 18; counted only when in a triangle: 18) | 14.000 |  9.333 | 56
+    9 | 36 |   52.056 |  7.156 |  7.000 (raw 21; counted only when in a triangle: 21) | 17.000 | 12.000 | 84
+   10 | 40 |   59.096 |  8.123 |  8.333 (raw 25; counted only when in a triangle: 25) | 20.000 | 15.000 | 120
+   deviations at u = 4 (oxygen-16, measured ratio 1.984): triangles 4 -> +102%; links in a triangle 6/3 = 2 -> +0.8%; raw links give beryllium-8 one link, measured -0.092 MeV
+
+== 4. saturation: how many roots can be mutually linked
+OK   4 three roots with product -1 two by two always sum to zero (2240 x 6 ordered = 13440); no four roots with all products -1
+OK   4 a root has 56 roots with product -1; of these at most FOUR are mutually orthogonal (630 such fours), never five; four always sum to -2a: a closed four about the opposite root
+OK   4 if two of a root's linked neighbours are linked to each other (a closed three), no further neighbour has products in {-1, 0} with both: degree exactly 2
+OK   4 twelve roots with all products in {-1, 0} exist: four mutually orthogonal closed threes (4 A2 inside E8), each root linked to exactly two
+   branch and bound for the largest set of roots with all products in {-1, 0}: best found 11; search COMPLETE (so this is the maximum)
+   its numbers of linked neighbours: [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2] ; system generated: A2 + A2 + A2 + A2
+   a nucleon root among the 20: number with product -1 (p + n = a place) {3: 20}, with product +1 (difference a mover or +-c) {7: 20}, orthogonal {9: 20}
+   the most mutually orthogonal nucleon roots linked (-1) to one nucleon root: 1
+   the largest set of nucleon roots with all products in {-1, 0} (no exchange pair): 4 roots (2 p, 2 n), 0 links, system A1 + A1 + A1 + A1
+
+20 checks, 3 failed: 1 the closed four generates D4: 24 roots, rank 4, 16 closed threes; its members have no bracket and no exchange pair; the place is in the system; 3a sum of the four products = 2 <r,h>, sum of squares <= 4 (opposites of members apart); linked (+-1) to all four: exactly the 16 half sums (+-a+-b+-c+-d)/2 = the other roots of the D4; none is a nucleon root; 3a NO obstruction in the counts of the generated system: every fifth nucleon root raises roots and closed threes by more than a pair's worth (6 roots, 1 three)   (7 s)

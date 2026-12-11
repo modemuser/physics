@@ -1,0 +1,24 @@
+[
+  {
+    "kind": "result",
+    "status": "computed",
+    "weight": "major",
+    "rung": "The nucleus in units of E8",
+    "runs": [2191],
+    "see": ["CRY-1978", "CRY-1979", "CRY-1973", "CRY-1974", "CRY-1982", "CRY-1868"],
+    "title": "Bound by an attractive scalar and a repulsive vector at once (the relativistic mean field's picture) with the 1s depth held fixed, the walk's p level keeps the nuclear order and its spin-orbit split grows from 0.14 to 0.76 of the spacing between shells at g_v/g_s = 0.9 (0.93 at 0.95); the ratio barely depends on the momentum cut",
+    "statement": "Computed in digits (run 2191; run 2187's no-pair Hamiltonian on the positive-energy spin-1/2 bands, H = P[(w - m) - g_s K X + g_v K]P, K -> 1/(pi r) the net's kernel, g_v = r_v g_s, g_s set by secant so the 1s centroid stays at its r_v = 0 value with g_0 = pi/(a tan m), a = 2, m = pi/4, cut |q| < 1.1; Hermitian to 3e-14). NEW relative to CRY-1978 (S alone or V alone; split a few per cent of the p binding): both together at fixed depth. Control B, L = 96: g_s/g_0 = 1, 2.18, 6.72, 16.9, 44.6 at r_v = 0, 0.5, 0.8, 0.9, 0.95; dp = E(2p1/2) - E(2p3/2) = +0.00200, +0.00452, +0.00843, +0.01131, +0.01355; dd = E(3d3/2) - E(3d5/2) = +0.00029, +0.00086, +0.00237, +0.00395, +0.00551; spacing E(3d) - E(2p) = 0.0146 to 0.0149 throughout; dp/spacing = 0.136, 0.307, 0.565, 0.759, 0.931. Groups clean in every run. The walk A4 (L = 64): dp = +0.00217, +0.00473, +0.00881, +0.01206 at r_v = 0 to 0.9, 1.025 to 1.08 times B's. Cut 0.8 / 1.1 / 1.4 at r_v = 0.9: dp 0.0102 / 0.0113 / 0.0120, dp/spacing 0.741 / 0.759 / 0.770. The split grows far more slowly than (g_s + g_v)/g_0 (32 at 0.9) or (1 + r_v)/(1 - r_v) (19): at fixed depth the states move outward (1s radius 3.9 -> 7.1 links), since with free spinors the diagonal attraction g_s(M/E - r_v) turns repulsive at large momentum.",
+    "open": "LIMIT: fixed centre, one walker, no-pair projection on the free spinors (no effective-mass enhancement); one mass, one depth; n = 3 read at one box (L = 96, control only); box 64 -> 96 moves dp by 4 per cent at r_v = 0.9. PUT IN: the kernel as a well, both ways of entering and their ratio r_v (scanned, not forced), the depth, the cut. Not shown: what fixes r_v, or that the nucleon's binding is of this mixed kind."
+  },
+  {
+    "kind": "result",
+    "status": "computed",
+    "weight": "minor",
+    "rung": "The nucleus in units of E8",
+    "runs": [2191],
+    "see": ["CRY-1974", "CRY-1977", "CRY-1868", "CRY-1978"],
+    "title": "With the net's 1/r kernel even a spin-orbit split near the shell spacing does not give 8, 20, 28: the gaps are hydrogen's 2, 10, 28 at small split and 2, 6, 10, 16 at g_v/g_s = 0.9; the 1f7/2 falls into the n = 3 shell and closes the 28 instead of making it",
+    "statement": "Computed in digits (run 2191, control B, L = 96, cut 1.1, the setting of the record above; per kind, 2j + 1 a level). Largest gaps (cumulative count below): r_v = 0: 2, 10, 28, 6; r_v = 0.5: 2, 10, 6, 28, 8; r_v = 0.8: 2, 10, 6, 16, 28; r_v = 0.9: 2, 6, 10, 16, 24 (at 28 only 0.0006, against 0.0041 at r_v = 0); r_v = 0.95: 2, 6, 16, 10, 34. The 2s stays between 2p3/2 and 2p1/2 at every r_v, so 8 is never a gap; 20 falls inside the n = 3 group. The lowest 1f7/2 level moves -0.0079, -0.0118, -0.0149, -0.0176 (r_v = 0, 0.8, 0.9, 0.95), reaching the top of the n = 3 shell; at 0.95 all eight 1f7/2 states sit directly above the 3s (counts 26 -> 34). NEW relative to CRY-1974 (filling with S or V alone fails 2, 8, 20 and passes only with a short well assumed): the large split from S and V together does not rescue the 1/r kernel; the shell base (hydrogen's n^2) decides first.",
+    "open": "LIMIT: one box for n = 3 and the 1f7/2 (radius 35 to 39 links in a box of half-width 48; at L = 64 the 1f7/2 lies 9 per cent higher); the cubic box mixes 3p1/2 with the 1f7/2's twofold piece at r_v >= 0.9. LEAD: the same scan with a short-range well (the base CRY-1974 needed) is the test of whether S + V gives 28, 50."
+  }
+]

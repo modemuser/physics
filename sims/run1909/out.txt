@@ -1,0 +1,141 @@
+run 1909. W order 30 ; b = [3, 6, 8, 15, 10, 6, 3, 1] <b,b> = 30 ; W b = b: True
+c1, c2 = -2 -3
+
+1. plain form
+  A = <alpha_perp,b>, alpha_perp = alpha - (p/2)a1 - (q/2)a2: True
+  alpha_perp is perpendicular to a1 and a2 (does not feel the latch): True
+  frame = (A+x,A+y,A-x,A-y): True
+  x+y = q c2: True ; x-y = p c1: True ; (x,y) = ((p c1+q c2)/2, (q c2-p c1)/2)
+  p,q values: [-2, -1, 0, 1, 2] [-2, -1, 0, 1, 2] ; cells occurring: 13 of 25
+  cell (p,q): count, set of A
+    (-2, 0) 1 [0.0]
+    (-1, -1) 12 [-3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5]
+    (-1, 0) 32 [-5.0, -4.0, -3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0]
+    (-1, 1) 12 [-3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5]
+    (0, -2) 1 [0.0]
+    (0, -1) 32 [-4.5, -3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5, 4.5]
+    (0, 0) 60 [-6.0, -5.0, -4.0, -3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
+    (0, 1) 32 [-4.5, -3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5, 4.5]
+    (0, 2) 1 [0.0]
+    (1, -1) 12 [-3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5]
+    (1, 0) 32 [-5.0, -4.0, -3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0]
+    (1, 1) 12 [-3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5]
+    (2, 0) 1 [0.0]
+  empty cells: [(-2, -2), (-2, -1), (-2, 1), (-2, 2), (-1, -2), (-1, 2), (1, -2), (1, 2), (2, -2), (2, -1), (2, 1), (2, 2)]
+
+2. three alike?
+  A: range -6.0 .. 6.0, mean 0.0000, var 5.8750, distinct 23, distribution {-6.0: 1, -5.0: 4, -4.5: 4, -4.0: 6, -3.5: 8, -3.0: 13, -2.5: 10, -2.0: 14, -1.5: 16, -1.0: 18, -0.5: 18, 0.0: 16, 0.5: 18, 1.0: 18, 1.5: 16, 2.0: 14, 2.5: 10, 3.0: 13, 3.5: 8, 4.0: 6, 4.5: 4, 5.0: 4, 6.0: 1}
+  x: range -3.0 .. 3.0, mean 0.0000, var 1.6250, distinct 13, distribution {-3.0: 1, -2.5: 12, -2.0: 1, -1.5: 32, -1.0: 32, -0.5: 12, 0.0: 60, 0.5: 12, 1.0: 32, 1.5: 32, 2.0: 1, 2.5: 12, 3.0: 1}
+  y: range -3.0 .. 3.0, mean 0.0000, var 1.6250, distinct 13, distribution {-3.0: 1, -2.5: 12, -2.0: 1, -1.5: 32, -1.0: 32, -0.5: 12, 0.0: 60, 0.5: 12, 1.0: 32, 1.5: 32, 2.0: 1, 2.5: 12, 3.0: 1}
+  p: range -2 .. 2, mean 0.0000, var 0.5000, distinct 5, distribution {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+  q: range -2 .. 2, mean 0.0000, var 0.5000, distinct 5, distribution {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+  F: range -6 .. 6, mean 0.0000, var 7.5000, distinct 13, distribution {-6: 5, -5: 6, -4: 15, -3: 20, -2: 30, -1: 30, 0: 28, 1: 30, 2: 30, 3: 20, 4: 15, 5: 6, 6: 5}
+  pc1: range -4 .. 4, mean 0.0000, var 2.0000, distinct 5, distribution {-4: 1, -2: 56, 0: 126, 2: 56, 4: 1}
+  qc2: range -6 .. 6, mean 0.0000, var 4.5000, distinct 5, distribution {-6: 1, -3: 56, 0: 126, 3: 56, 6: 1}
+  sum of squares of the four renderings = 4A^2+2x^2+2y^2: True = 4A^2 + 4p^2 + 9q^2: True
+  Gram of the four fixed vectors, rank: 3 eigenvalues [0.0, 8.0, 18.0, 94.0]
+  |proj of alpha on span of the four fixed vectors|^2 = f^T G^+ f, fitted in (A,x,y): [0.042553, 0.180556, 0.180556, 0.0, 0.0, -0.138889] resid 4.884981308350689e-15  [A^2,x^2,y^2,Ax,Ay,xy]
+  same in (A,p,q): [0.042553, 0.5, 0.5, -0.0, -0.0, -0.0] resid 2.220446049250313e-15  [A^2,p^2,q^2,Ap,Aq,pq]
+  weights: x+y = q c2 = -3q, x-y = p c1 = -2p: c1 != c2 (-2 vs -3): x and y are not alike; the latch's two roots are alike only up to these two numbers (|a1|^2=|a2|^2=2, <a1,a2>=0, so the roots themselves are alike; the tower's weights c1, c2 differ).
+  is there a relabelling making (A,x,y) alike? ranges: A in half-integers up to 6.0 ; x,y up to 3.0 3.0 ; p,q up to 2 (|p|,|q| <=2, 25 cells); rescaled (p c1, q c2) ranges -4 4 -6 6
+  corr(A,p), corr(A,q), corr(p,q) over roots: [0.0, 0.0, 0.0]
+  (p,q,A): distinct 91, rank 3, whole-number for roots: 128 of 240
+  (pc1,qc2,A): distinct 91, rank 3, whole-number for roots: 128 of 240
+  (p,q,F): distinct 91, rank 3, whole-number for roots: 240 of 240
+  (x,y,A): distinct 91, rank 3, whole-number for roots: 128 of 240
+
+3. time as the chi's own: counts, in the four settings (same tower W)
+  nb: same in all four settings for 76 of 240 roots; value set over roots [6, 12, 14, 15, 16, 20, 30]
+  g2: same in all four settings for 76 of 240 roots; value set over roots [6, 12, 14, 15, 19, 20, 30]
+  ring: same in all four settings for 88 of 240 roots; value set over roots [2, 3, 5, 6, 10, 15, 30]
+  f: same in all four settings for 60 of 240 roots; value set over roots [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]
+  ticks 30 a day, 120 a frame: the same for every root and every setting (constant).
+  f (day sum) equals the first rendering, check: True
+  nb of the chi (setting 1): values per (A,x,y) triple: max 2; triples (of 91) with more than one value: 5
+     per distinct four-tuple (same as triple): max 2
+     distribution over roots: {6: 10, 12: 50, 14: 60, 15: 52, 16: 60, 20: 6, 30: 2}
+  g2 of the chi (setting 1): values per (A,x,y) triple: max 2; triples (of 91) with more than one value: 5
+     per distinct four-tuple (same as triple): max 2
+     distribution over roots: {6: 10, 12: 50, 14: 60, 15: 52, 19: 60, 20: 6, 30: 2}
+  ring of the chi (setting 1): values per (A,x,y) triple: max 2; triples (of 91) with more than one value: 5
+     per distinct four-tuple (same as triple): max 2
+     distribution over roots: {2: 2, 3: 6, 5: 30, 6: 12, 10: 40, 15: 90, 30: 60}
+  table: (p,q) of a root; ring/nb in the four settings, one example for each (ring,nb) pattern
+    ((2, 30), (2, 30), (10, 15), (10, 15)) 2 roots; e.g. (p,q) = (0, -1)
+    ((3, 20), (3, 20), (3, 20), (3, 20)) 2 roots; e.g. (p,q) = (0, 0)
+    ((3, 20), (15, 14), (15, 14), (3, 20)) 4 roots; e.g. (p,q) = (-1, 0)
+    ((5, 6), (5, 6), (5, 6), (5, 6)) 2 roots; e.g. (p,q) = (0, 0)
+    ((5, 6), (5, 6), (10, 15), (10, 15)) 4 roots; e.g. (p,q) = (0, 1)
+    ((5, 6), (15, 12), (15, 12), (5, 6)) 2 roots; e.g. (p,q) = (1, 0)
+    ((5, 6), (15, 12), (30, 16), (10, 15)) 2 roots; e.g. (p,q) = (1, 1)
+    ((5, 12), (5, 12), (5, 12), (5, 12)) 2 roots; e.g. (p,q) = (0, 0)
+    ((5, 12), (5, 12), (10, 15), (10, 15)) 6 roots; e.g. (p,q) = (0, -1)
+    ((5, 12), (15, 14), (6, 15), (10, 15)) 2 roots; e.g. (p,q) = (1, 1)
+    ((5, 12), (15, 14), (15, 14), (5, 12)) 6 roots; e.g. (p,q) = (1, 0)
+    ((5, 12), (15, 14), (30, 16), (10, 15)) 4 roots; e.g. (p,q) = (-1, 1)
+    ((6, 15), (6, 15), (6, 15), (6, 15)) 4 roots; e.g. (p,q) = (0, 0)
+    ((6, 15), (6, 15), (15, 14), (15, 14)) 4 roots; e.g. (p,q) = (0, 1)
+    ((6, 15), (10, 15), (5, 12), (15, 14)) 2 roots; e.g. (p,q) = (-1, -1)
+    ((6, 15), (10, 15), (10, 15), (6, 15)) 2 roots; e.g. (p,q) = (1, 0)
+    ((10, 15), (6, 15), (6, 15), (10, 15)) 2 roots; e.g. (p,q) = (-1, 0)
+    ((10, 15), (6, 15), (15, 14), (5, 12)) 2 roots; e.g. (p,q) = (1, -1)
+    ((10, 15), (10, 15), (2, 30), (2, 30)) 2 roots; e.g. (p,q) = (0, 1)
+    ((10, 15), (10, 15), (5, 6), (5, 6)) 4 roots; e.g. (p,q) = (0, -1)
+    ((10, 15), (10, 15), (5, 12), (5, 12)) 6 roots; e.g. (p,q) = (0, -1)
+    ((10, 15), (10, 15), (10, 15), (10, 15)) 12 roots; e.g. (p,q) = (0, 0)
+    ((10, 15), (30, 16), (15, 12), (5, 6)) 2 roots; e.g. (p,q) = (1, -1)
+    ((10, 15), (30, 16), (15, 14), (5, 12)) 4 roots; e.g. (p,q) = (-1, -1)
+    ((10, 15), (30, 16), (30, 16), (10, 15)) 6 roots; e.g. (p,q) = (1, 0)
+    ((15, 12), (5, 6), (5, 6), (15, 12)) 2 roots; e.g. (p,q) = (-1, 0)
+    ((15, 12), (5, 6), (10, 15), (30, 16)) 2 roots; e.g. (p,q) = (-1, 1)
+    ((15, 12), (15, 12), (15, 12), (15, 12)) 8 roots; e.g. (p,q) = (0, 0)
+    ((15, 12), (15, 12), (30, 16), (30, 16)) 6 roots; e.g. (p,q) = (0, 1)
+    ((15, 12), (15, 14), (15, 14), (15, 12)) 8 roots; e.g. (p,q) = (1, 0)
+    ((15, 12), (15, 14), (30, 16), (30, 16)) 4 roots; e.g. (p,q) = (-1, -1)
+    ((15, 14), (3, 20), (3, 20), (15, 14)) 4 roots; e.g. (p,q) = (1, 0)
+    ((15, 14), (5, 12), (5, 12), (15, 14)) 6 roots; e.g. (p,q) = (-1, 0)
+    ((15, 14), (5, 12), (10, 15), (6, 15)) 2 roots; e.g. (p,q) = (-1, 1)
+    ((15, 14), (5, 12), (10, 15), (30, 16)) 4 roots; e.g. (p,q) = (-1, -1)
+    ((15, 14), (15, 12), (15, 12), (15, 14)) 8 roots; e.g. (p,q) = (-1, 0)
+    ((15, 14), (15, 12), (30, 16), (30, 16)) 4 roots; e.g. (p,q) = (-1, 1)
+    ((15, 14), (15, 14), (6, 15), (6, 15)) 4 roots; e.g. (p,q) = (0, -1)
+    ((15, 14), (15, 14), (15, 14), (15, 14)) 18 roots; e.g. (p,q) = (0, 0)
+    ((15, 14), (15, 14), (30, 16), (30, 16)) 10 roots; e.g. (p,q) = (0, 1)
+    ((30, 16), (10, 15), (5, 6), (15, 12)) 2 roots; e.g. (p,q) = (-1, -1)
+    ((30, 16), (10, 15), (5, 12), (15, 14)) 4 roots; e.g. (p,q) = (-1, 1)
+    ((30, 16), (10, 15), (10, 15), (30, 16)) 6 roots; e.g. (p,q) = (-1, 0)
+    ((30, 16), (30, 16), (15, 12), (15, 12)) 6 roots; e.g. (p,q) = (0, -1)
+    ((30, 16), (30, 16), (15, 12), (15, 14)) 4 roots; e.g. (p,q) = (-1, -1)
+    ((30, 16), (30, 16), (15, 14), (15, 12)) 4 roots; e.g. (p,q) = (-1, 1)
+    ((30, 16), (30, 16), (15, 14), (15, 14)) 10 roots; e.g. (p,q) = (0, -1)
+    ((30, 16), (30, 16), (30, 16), (30, 16)) 24 roots; e.g. (p,q) = (0, 0)
+  60 roots with p=q=0: settings equal for ring,nb: True
+  roots whose ring length differs between settings: 152 of 240
+
+4. the reading (OBSERVER'S side, labelled): chi as a point (A,x,y) in three dimensions, time = tick count
+  distinct points: 91 ; ranges A -6.0 6.0 x -3.0 3.0 y -3.0 3.0
+  the 60 with p=q=0 sit on the A axis (x=y=0); their A values: {-6.0: 1, -5.0: 2, -4.0: 4, -3.0: 5, -2.0: 8, -1.0: 8, 0.0: 4, 1.0: 8, 2.0: 8, 3.0: 5, 4.0: 4, 5.0: 2, 6.0: 1}
+  layers in A (roots per A): {-6.0: 1, -5.0: 4, -4.5: 4, -4.0: 6, -3.5: 8, -3.0: 13, -2.5: 10, -2.0: 14, -1.5: 16, -1.0: 18, -0.5: 18, 0.0: 16, 0.5: 18, 1.0: 18, 1.5: 16, 2.0: 14, 2.5: 10, 3.0: 13, 3.5: 8, 4.0: 6, 4.5: 4, 5.0: 4, 6.0: 1}
+  points with multiplicity (point: roots) distribution: {1: 30, 2: 26, 3: 8, 4: 13, 5: 10, 8: 4}
+  root and opposite: (A,x,y) -> (-A,-x,-y): True
+  closed triples a+b+c=0: 2240 ; their three points add to zero: True
+  observer's |space|^2 candidates: x^2+y^2 (= 2p^2+... ): {0.0: 60, 2.0: 64, 4.5: 64, 6.5: 48, 8.0: 2, 18.0: 2}
+  time = ticks carrying a bit (nb, setting 1) against |space|^2 = x^2+y^2:
+    0.0 {6: 2, 12: 10, 14: 16, 15: 14, 16: 16, 20: 2}
+    2.0 {6: 2, 12: 16, 14: 18, 15: 10, 16: 14, 20: 4}
+    4.5 {6: 4, 12: 12, 14: 14, 15: 16, 16: 16, 30: 2}
+    6.5 {6: 2, 12: 12, 14: 10, 15: 10, 16: 14}
+    8.0 {14: 2}
+    18.0 {15: 2}
+  corr(nb, x^2+y^2) = -0.0196 ; corr(nb, A^2) = -0.4456 ; corr(nb, sum of squares) = -0.4587
+  corr(ring, x^2+y^2) = -0.0358 ; corr(ring, A^2) = -0.3427
+
+5. the same one storey up: frame at storey n = first n products and the day sum of the rest
+  E1: orbit of b size 2; g b - b has no component beyond node 1: True; every rendering is F + integer-combination of p_1..p_1: True (rank of [F,p_1..p_1] = 2)
+  E2: orbit of b size 4; g b - b has no component beyond node 2: True; every rendering is F + integer-combination of p_1..p_2: True (rank of [F,p_1..p_2] = 3)
+  E3: orbit of b size 12; g b - b has no component beyond node 3: True; every rendering is F + integer-combination of p_1..p_3: True (rank of [F,p_1..p_3] = 4)
+  E4: orbit of b size 120; g b - b has no component beyond node 4: True; every rendering is F + integer-combination of p_1..p_4: True (rank of [F,p_1..p_4] = 5)
+  E5: orbit of b size 960; g b - b has no component beyond node 5: True; every rendering is F + integer-combination of p_1..p_5: True (rank of [F,p_1..p_5] = 6)
+  E6: orbit of b size 8640; g b - b has no component beyond node 6: True; every rendering is F + integer-combination of p_1..p_6: True (rank of [F,p_1..p_6] = 7)
+  c3 = <a3,b> = -2 ; f(s3 alpha) = F - p3 c3 for all roots: True ; (note a3 is joined to a1: <a1,a3> = -1, so the third product is not independent in the reading of a latch frame but is independent of p,q,F as a number: 4 = rank of [F,p,q,p3])
+  general: f(s_k alpha) = F - c_k p_k, c_k = <a_k, b> = [-2, -3, -2, 6, -1, -1, -1, -1]

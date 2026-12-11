@@ -1,0 +1,22 @@
+B1  steady amounts in; after many ticks, out against (2/Q) sum in - in; B5 ticking and direction kept
+   one             Q =  8 outer links: off by 0.0e+00 ; ticking in - out 0.0e+00 ; direction in - out 2.2e-16
+   two             Q = 14 outer links: off by 0.0e+00 ; ticking in - out -8.9e-16 ; direction in - out 4.4e-16
+   three in a row  Q = 20 outer links: off by 0.0e+00 ; ticking in - out 1.8e-15 ; direction in - out 4.4e-16
+   three bent      Q = 20 outer links: off by 2.2e-16 ; ticking in - out 1.8e-15 ; direction in - out 5.6e-16
+   four in a loop  Q = 24 outer links: off by 1.1e-16 ; ticking in - out 1.8e-15 ; direction in - out 1.3e-15
+   six             Q = 36 outer links: off by 1.1e-16 ; ticking in - out -3.6e-15 ; direction in - out 2.2e-16
+B2  box of two, one pulse in on one outer link at tick 0: what comes out on another outer link of the same place, tick by tick, and ratios
+    same place: [ 0.25     0.      -0.04688  0.      -0.02637  0.      -0.01483  0.
+ -0.00834  0.      -0.00469  0.      -0.00264  0.     ]
+    ratios two ticks apart: [0.5625 0.5625 0.5625 0.5625]
+    other place: [0.      0.0625  0.      0.03516 0.      0.01978 0.      0.01112 0.
+ 0.00626 0.      0.00352 0.      0.00198]
+B3  the pulse's whole response summed over ticks, against (2/Q) - 1 on its own link and 2/Q on the others
+   one             own link -0.750000 against -0.750000 ; others off by at most 0.0e+00
+   two             own link -0.857143 against -0.857143 ; others off by at most 5.6e-17
+   three in a row  own link -0.900000 against -0.900000 ; others off by at most 4.2e-17
+   three bent      own link -0.900000 against -0.900000 ; others off by at most 4.2e-17
+   four in a loop  own link -0.916667 against -0.916667 ; others off by at most 1.4e-17
+   six             own link -0.944444 against -0.944444 ; others off by at most 4.2e-17
+B4  four in a loop: amounts +1,-1 round the inner loop, nothing coming in
+    largest amount ever seen on an outer link in 1000 ticks: 0.0e+00 ; sum of squares still inside: 8.000 (began 8)

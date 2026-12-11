@@ -1,0 +1,100 @@
+candidates evaluated: ['ring r', '1/r', '1/|F| (rest -> 1e6)', 'F^2', '|F| (added)'] ; null by symmetry (exactly equal on the three sides): ['lines joining X through the root (6 quark, 2 lepton, every side)', 'hub pairing squared (9 every side)', 'steady counts (steady.py: equal on the three sides by P)']
+
+=== C1. hub orientation (b = Tvec): F_u = (1, 0, -1), rings (30, 2, 30); F_d = (3, 2, 1), rings (10, 15, 30) ===
+  ring r               | Koide both | hop   | h_u = ['1.452', '0.09677', '1.452'] h_d = ['0.5455', '0.8182', '1.636'] | |V_us| 0.573, |V_cb| 0.2276, |V_ub| 0.07968, J 0.00828 | m_d/m_b 0.00811 (was 0.000288), m_s/m_b 0.099 (was 0.0595) | score 5.72
+  ring r               | Koide both | whole | h_u = ['1.452', '0.09677', '1.452'] h_d = ['0.5455', '0.8182', '1.636'] | |V_us| 0.5321, |V_cb| 0.5235, |V_ub| 0.2367, J -0.016 | m_d/m_b 0.0795 (was 0.000288), m_s/m_b 0.225 (was 0.0595) | score 7.57
+  ring r               | quark fits | hop   | h_u = ['1.452', '0.09677', '1.452'] h_d = ['0.5455', '0.8182', '1.636'] | |V_us| 0.6203, |V_cb| 0.1754, |V_ub| 0.08634, J 0.00516 | m_d/m_b 0.0131 (was 0.00112), m_s/m_b 0.0709 (was 0.0223) | score 5.62
+  ring r               | quark fits | whole | h_u = ['1.452', '0.09677', '1.452'] h_d = ['0.5455', '0.8182', '1.636'] | |V_us| 0.6125, |V_cb| 0.3274, |V_ub| 0.1906, J -0.00434 | m_d/m_b 0.0832 (was 0.00112), m_s/m_b 0.183 (was 0.0223) | score 7.02
+  1/r                  | Koide both | hop   | h_u = ['0.1765', '2.647', '0.1765'] h_d = ['1.5', '1.0', '0.5'] | |V_us| 0.651, |V_cb| 0.5256, |V_ub| 0.1503, J -0.00172 | m_d/m_b 0.00562 (was 0.000288), m_s/m_b 0.0962 (was 0.0595) | score 7.32
+  1/r                  | Koide both | whole | h_u = ['0.1765', '2.647', '0.1765'] h_d = ['1.5', '1.0', '0.5'] | |V_us| 0.7523, |V_cb| 0.2656, |V_ub| 0.2014, J 0.0122 | m_d/m_b 0.049 (was 0.000288), m_s/m_b 0.168 (was 0.0595) | score 7.07
+  1/r                  | quark fits | hop   | h_u = ['0.1765', '2.647', '0.1765'] h_d = ['1.5', '1.0', '0.5'] | |V_us| 0.5734, |V_cb| 0.1392, |V_ub| 0.5177, J 0.00369 | m_d/m_b 0.00953 (was 0.00112), m_s/m_b 0.0672 (was 0.0223) | score 7.10
+  1/r                  | quark fits | whole | h_u = ['0.1765', '2.647', '0.1765'] h_d = ['1.5', '1.0', '0.5'] | |V_us| 0.7791, |V_cb| 0.2067, |V_ub| 0.1005, J 0.00228 | m_d/m_b 0.0544 (was 0.00112), m_s/m_b 0.138 (was 0.0223) | score 6.16
+  1/|F| (rest -> 1e6)  | Koide both | hop   | h_u = ['3.0e-6', '3.0', '3.0e-6'] h_d = ['0.5455', '0.8182', '1.636'] | |V_us| 0.4117, |V_cb| 0.194, |V_ub| 0.6278, J -3.76e-8 | m_d/m_b 0.00811 (was 0.000288), m_s/m_b 0.099 (was 0.0595) | score 7.29
+  1/|F| (rest -> 1e6)  | Koide both | whole | h_u = ['3.0e-6', '3.0', '3.0e-6'] h_d = ['0.5455', '0.8182', '1.636'] | |V_us| 0.8101, |V_cb| 0.2409, |V_ub| 0.294, J -0.0159 | m_d/m_b 0.0795 (was 0.000288), m_s/m_b 0.225 (was 0.0595) | score 7.43
+  1/|F| (rest -> 1e6)  | quark fits | hop   | h_u = ['3.0e-6', '3.0', '3.0e-6'] h_d = ['0.5455', '0.8182', '1.636'] | |V_us| 0.4018, |V_cb| 0.1708, |V_ub| 0.6262, J -0.0029 | m_d/m_b 0.0131 (was 0.00112), m_s/m_b 0.0709 (was 0.0223) | score 7.14
+  1/|F| (rest -> 1e6)  | quark fits | whole | h_u = ['3.0e-6', '3.0', '3.0e-6'] h_d = ['0.5455', '0.8182', '1.636'] | |V_us| 0.7829, |V_cb| 0.1912, |V_ub| 0.1997, J -0.00425 | m_d/m_b 0.0832 (was 0.00112), m_s/m_b 0.183 (was 0.0223) | score 6.78
+  F^2                  | Koide both | hop   | h_u = ['1.5', '0.0', '1.5'] h_d = ['1.929', '0.8571', '0.2143'] | |V_us| 0.6636, |V_cb| 0.3185, |V_ub| 0.08022, J -0.0115 | m_d/m_b 0.0319 (was 0.000288), m_s/m_b 0.129 (was 0.0595) | score 6.21
+  F^2                  | Koide both | whole | h_u = ['1.5', '0.0', '1.5'] h_d = ['1.929', '0.8571', '0.2143'] | |V_us| 0.1829, |V_cb| 0.7705, |V_ub| 0.04714, J -0.00158 | m_d/m_b 0.197 (was 0.000288), m_s/m_b 0.283 (was 0.0595) | score 5.69
+  F^2                  | quark fits | hop   | h_u = ['1.5', '0.0', '1.5'] h_d = ['1.929', '0.8571', '0.2143'] | |V_us| 0.6978, |V_cb| 0.2646, |V_ub| 0.07023, J -0.0075 | m_d/m_b 0.0461 (was 0.00112), m_s/m_b 0.108 (was 0.0223) | score 5.94
+  F^2                  | quark fits | whole | h_u = ['1.5', '0.0', '1.5'] h_d = ['1.929', '0.8571', '0.2143'] | |V_us| 0.1103, |V_cb| 0.6109, |V_ub| 0.009216, J -6.01e-5 | m_d/m_b 0.208 (was 0.00112), m_s/m_b 0.275 (was 0.0223) | score 4.33
+  |F| (added)          | Koide both | hop   | h_u = ['1.5', '0.0', '1.5'] h_d = ['1.5', '1.0', '0.5'] | |V_us| 0.6643, |V_cb| 0.2379, |V_ub| 0.1345, J -0.0148 | m_d/m_b 0.00562 (was 0.000288), m_s/m_b 0.0962 (was 0.0595) | score 6.43
+  |F| (added)          | Koide both | whole | h_u = ['1.5', '0.0', '1.5'] h_d = ['1.5', '1.0', '0.5'] | |V_us| 0.28, |V_cb| 0.6573, |V_ub| 0.1377, J -0.0095 | m_d/m_b 0.049 (was 0.000288), m_s/m_b 0.168 (was 0.0595) | score 6.61
+  |F| (added)          | quark fits | hop   | h_u = ['1.5', '0.0', '1.5'] h_d = ['1.5', '1.0', '0.5'] | |V_us| 0.7185, |V_cb| 0.1541, |V_ub| 0.1425, J -0.00859 | m_d/m_b 0.00953 (was 0.00112), m_s/m_b 0.0672 (was 0.0223) | score 6.14
+  |F| (added)          | quark fits | whole | h_u = ['1.5', '0.0', '1.5'] h_d = ['1.5', '1.0', '0.5'] | |V_us| 0.2051, |V_cb| 0.4909, |V_ub| 0.06315, J -0.00226 | m_d/m_b 0.0544 (was 0.00112), m_s/m_b 0.138 (was 0.0223) | score 5.41
+
+=== C2. all 48 patterns over the 256 orders (each pattern weighted by its number of orders) ===
+  ring r               | Koide both | hop   | best score 4.57 at F_u=(-2, -3, 0), F_d=(2, 1, 4): |V| = 0.5701, 0.2357, 0.02463, J -1.46e-32 | median score 5.79
+  ring r               | Koide both | whole | best score 5.43 at F_u=(-1, -2, 1), F_d=(1, 0, 3): |V| = 0.4611, 0.2621, 0.06465, J +5.91e-03 | median score 6.46
+  ring r               | quark fits | hop   | best score 4.33 at F_u=(-2, -3, 0), F_d=(2, 1, 4): |V| = 0.6694, 0.2155, 0.01802, J -4.58e-04 | median score 5.77
+  ring r               | quark fits | whole | best score 3.83 at F_u=(-4, -2, -1), F_d=(0, 2, 3): |V| = 0.7634, 0.2065, 0.00997, J -8.19e-04 | median score 5.36
+  1/r                  | Koide both | hop   | best score 2.47 at F_u=(-4, -2, -1), F_d=(0, 2, 3): |V| = 0.5075, 0.1929, 0.00331, J +2.61e-32 | median score 5.45
+  1/r                  | Koide both | whole | best score 5.70 at F_u=(-2, -3, 0), F_d=(2, 1, 4): |V| = 0.5627, 0.3298, 0.05525, J -1.77e-32 | median score 6.38
+  1/r                  | quark fits | hop   | best score 3.26 at F_u=(-1, -2, 1), F_d=(1, 0, 3): |V| = 0.1183, 0.2954, 0.00702, J +1.78e-04 | median score 5.95
+  1/r                  | quark fits | whole | best score 3.28 at F_u=(-2, -3, 0), F_d=(2, 1, 4): |V| = 0.5470, 0.2239, 0.00743, J +4.78e-04 | median score 5.95
+  1/|F| (rest -> 1e6)  | Koide both | hop   | best score 5.33 at F_u=(-2, -3, -4), F_d=(6, 5, 4): |V| = 0.6180, 0.1699, 0.06733, J -4.26e-03 | median score 7.13
+  1/|F| (rest -> 1e6)  | Koide both | whole | best score 6.72 at F_u=(-2, -3, -4), F_d=(6, 5, 4): |V| = 0.8067, 0.1771, 0.19719, J +1.57e-02 | median score 7.91
+  1/|F| (rest -> 1e6)  | quark fits | hop   | best score 5.67 at F_u=(-2, -3, -4), F_d=(6, 5, 4): |V| = 0.8701, 0.1375, 0.08287, J -4.20e-03 | median score 6.72
+  1/|F| (rest -> 1e6)  | quark fits | whole | best score 5.92 at F_u=(-2, -3, -4), F_d=(6, 5, 4): |V| = 0.9406, 0.1086, 0.12496, J +3.92e-03 | median score 7.41
+  F^2                  | Koide both | hop   | best score 6.21 at F_u=(-1, 0, 1), F_d=(-3, -2, -1): |V| = 0.6636, 0.3185, 0.08022, J -1.15e-02 | median score 8.45
+  F^2                  | Koide both | whole | best score 5.69 at F_u=(-1, 0, 1), F_d=(-3, -2, -1): |V| = 0.1829, 0.7705, 0.04714, J -1.58e-03 | median score 8.26
+  F^2                  | quark fits | hop   | best score 5.94 at F_u=(-1, 0, 1), F_d=(-3, -2, -1): |V| = 0.6978, 0.2646, 0.07023, J -7.50e-03 | median score 7.60
+  F^2                  | quark fits | whole | best score 4.33 at F_u=(-1, 0, 1), F_d=(-3, -2, -1): |V| = 0.1103, 0.6109, 0.00922, J -6.01e-05 | median score 7.69
+  |F| (added)          | Koide both | hop   | best score 5.34 at F_u=(-6, -5, -4), F_d=(2, 3, 4): |V| = 0.6117, 0.1558, 0.07445, J -4.40e-03 | median score 7.83
+  |F| (added)          | Koide both | whole | best score 6.61 at F_u=(-1, 0, 1), F_d=(-3, -2, -1): |V| = 0.2800, 0.6573, 0.13768, J -9.50e-03 | median score 7.49
+  |F| (added)          | quark fits | hop   | best score 5.64 at F_u=(-2, -3, -4), F_d=(6, 5, 4): |V| = 0.8717, 0.1153, 0.09563, J +4.38e-03 | median score 6.63
+  |F| (added)          | quark fits | whole | best score 5.41 at F_u=(-1, 0, 1), F_d=(-3, -2, -1): |V| = 0.2051, 0.4909, 0.06315, J -2.26e-03 | median score 6.84
+
+  960 evaluations; best ten by summed |log ratio| (guide 0.225, 0.041, 0.0037):
+   2.47 1/r Koide both hop F_u=(-4, -2, -1) F_d=(0, 2, 3) rings (15, 15, 30) (5, 15, 10): 0.5075 0.1929 0.00331 J +2.61e-32
+   2.47 1/r Koide both hop F_u=(-2, -4, -1) F_d=(2, 0, 3) rings (15, 15, 30) (15, 5, 10): 0.5075 0.1929 0.00331 J -1.80e-33
+   2.47 1/r Koide both hop F_u=(-2, -1, -4) F_d=(2, 3, 0) rings (15, 30, 15) (15, 10, 5): 0.5075 0.1929 0.00331 J +6.32e-33
+   2.47 1/r Koide both hop F_u=(2, 1, 4) F_d=(-2, -3, 0) rings (15, 30, 15) (15, 10, 5): 0.5075 0.1929 0.00331 J +6.32e-33
+   2.47 1/r Koide both hop F_u=(2, 4, 1) F_d=(-2, 0, -3) rings (15, 15, 30) (15, 5, 10): 0.5075 0.1929 0.00331 J -1.80e-33
+   2.47 1/r Koide both hop F_u=(4, 2, 1) F_d=(0, -2, -3) rings (15, 15, 30) (5, 15, 10): 0.5075 0.1929 0.00331 J +2.61e-32
+   3.26 1/r quark fits hop F_u=(-1, -2, 1) F_d=(1, 0, 3) rings (30, 15, 30) (30, 2, 10): 0.1183 0.2954 0.00702 J +1.78e-04
+   3.26 1/r quark fits hop F_u=(-1, 1, -2) F_d=(1, 3, 0) rings (30, 30, 15) (30, 10, 2): 0.1183 0.2954 0.00702 J -1.78e-04
+   3.26 1/r quark fits hop F_u=(-1, 1, 2) F_d=(-3, -1, 0) rings (30, 30, 15) (10, 30, 2): 0.1183 0.2954 0.00702 J +1.78e-04
+   3.26 1/r quark fits hop F_u=(1, -1, -2) F_d=(3, 1, 0) rings (30, 30, 15) (10, 30, 2): 0.1183 0.2954 0.00702 J +1.78e-04
+  evaluations within a factor two on all three (score < 3 ln 2 = 2.08 is necessary, not sufficient): 0
+
+=== C3. reverse test, ONE overall scale t (h = 1 + t (h_cand - 1)), solved for |V_us| = 0.225 (a one-parameter fit) ===
+  ring r               | Koide both | hop   | t = 0.19559: |V_cb| = 0.04819, |V_ub| = 0.01719, J = 0.000176 | max|eta| = 0.177
+  ring r               | Koide both | hop   | t = -0.20054: |V_cb| = 0.05244, |V_ub| = 0.01913, J = -0.000123 | max|eta| = 0.181
+  ring r               | Koide both | whole | t = -0.10118: |V_cb| = 0.03127, |V_ub| = 0.02692, J = 0.000143 | max|eta| = 0.0914
+  ring r               | Koide both | whole | t = 0.10403: |V_cb| = 0.03713, |V_ub| = 0.02878, J = -0.000193 | max|eta| = 0.094
+  ring r               | quark fits | hop   | t = 0.070882: |V_cb| = 0.01311, |V_ub| = 0.009534, J = 2.64e-5 | max|eta| = 0.064
+  ring r               | quark fits | hop   | t = -0.071726: |V_cb| = 0.01422, |V_ub| = 0.009269, J = -2.46e-5 | max|eta| = 0.0648
+  ring r               | quark fits | whole | t = -0.039957: |V_cb| = 0.007914, |V_ub| = 0.00602, J = 5.17e-6 | max|eta| = 0.0361
+  ring r               | quark fits | whole | t = 0.040123: |V_cb| = 0.006716, |V_ub| = 0.007627, J = -6.14e-6 | max|eta| = 0.0362
+  1/r                  | Koide both | hop   | t = -0.10651: |V_cb| = 0.04517, |V_ub| = 0.0225, J = 0.000166 | max|eta| = 0.175
+  1/r                  | Koide both | hop   | t = 0.10903: |V_cb| = 0.05418, |V_ub| = 0.01218, J = -0.000144 | max|eta| = 0.18
+  1/r                  | Koide both | whole | t = 0.055096: |V_cb| = 0.02626, |V_ub| = 0.03084, J = 0.000157 | max|eta| = 0.0907
+  1/r                  | Koide both | whole | t = -0.056544: |V_cb| = 0.04017, |V_ub| = 0.02406, J = -0.000188 | max|eta| = 0.0931
+  1/r                  | quark fits | hop   | t = -0.03684: |V_cb| = 0.01088, |V_ub| = 0.01068, J = 1.97e-5 | max|eta| = 0.0607
+  1/r                  | quark fits | hop   | t = 0.037209: |V_cb| = 0.01441, |V_ub| = 0.006939, J = -1.94e-5 | max|eta| = 0.0613
+  1/r                  | quark fits | whole | t = -1.3195: |V_cb| = 0.2913, |V_ub| = 0.7991, J = 0.0114 | max|eta| = 2.17
+  1/r                  | quark fits | whole | t = 1.7616: |V_cb| = 0.3725, |V_ub| = 0.928, J = -0.000472 | max|eta| = 2.9
+  1/|F| (rest -> 1e6)  | Koide both | hop   | t = -0.081145: |V_cb| = 0.0449, |V_ub| = 0.02258, J = -0.000143 | max|eta| = 0.162
+  1/|F| (rest -> 1e6)  | Koide both | hop   | t = 0.08272: |V_cb| = 0.05336, |V_ub| = 0.01129, J = 0.000126 | max|eta| = 0.165
+  1/|F| (rest -> 1e6)  | Koide both | whole | t = 0.041946: |V_cb| = 0.02608, |V_ub| = 0.03092, J = -0.000137 | max|eta| = 0.0839
+  1/|F| (rest -> 1e6)  | Koide both | whole | t = -0.042848: |V_cb| = 0.03929, |V_ub| = 0.02352, J = 0.000161 | max|eta| = 0.0857
+  1/|F| (rest -> 1e6)  | quark fits | hop   | t = 1.5204: |V_cb| = 0.2673, |V_ub| = 0.7662, J = -0.00127 | max|eta| = 3.04
+  1/|F| (rest -> 1e6)  | quark fits | hop   | t = -2.2301: |V_cb| = 0.5392, |V_ub| = 0.7825, J = -0.0442 | max|eta| = 4.46
+  1/|F| (rest -> 1e6)  | quark fits | whole | t = -0.98854: |V_cb| = 0.2591, |V_ub| = 0.8064, J = -0.0115 | max|eta| = 1.98
+  1/|F| (rest -> 1e6)  | quark fits | whole | t = 2.1812: |V_cb| = 0.4438, |V_ub| = 0.896, J = 0.00181 | max|eta| = 4.36
+  F^2                  | Koide both | hop   | t = 0.14122: |V_cb| = 0.04875, |V_ub| = 0.01449, J = -0.00012 | max|eta| = 0.141
+  F^2                  | Koide both | hop   | t = -0.1443: |V_cb| = 0.05051, |V_ub| = 0.02045, J = 6.87e-5 | max|eta| = 0.144
+  F^2                  | Koide both | whole | t = -0.072981: |V_cb| = 0.03245, |V_ub| = 0.02534, J = -8.61e-5 | max|eta| = 0.073
+  F^2                  | Koide both | whole | t = 0.07475: |V_cb| = 0.03441, |V_ub| = 0.0299, J = 0.000126 | max|eta| = 0.0747
+  F^2                  | quark fits | hop   | t = 0.05501: |V_cb| = 0.01476, |V_ub| = 0.009111, J = -2.33e-5 | max|eta| = 0.055
+  F^2                  | quark fits | hop   | t = -0.055602: |V_cb| = 0.0147, |V_ub| = 0.01042, J = 2.02e-5 | max|eta| = 0.0556
+  F^2                  | quark fits | whole | t = -0.035317: |V_cb| = 0.01126, |V_ub| = 0.008313, J = -5.67e-6 | max|eta| = 0.0353
+  F^2                  | quark fits | whole | t = 0.035546: |V_cb| = 0.009487, |V_ub| = 0.01074, J = 7.17e-6 | max|eta| = 0.0355
+  |F| (added)          | Koide both | hop   | t = 0.15954: |V_cb| = 0.04611, |V_ub| = 0.01978, J = -0.000193 | max|eta| = 0.16
+  |F| (added)          | Koide both | hop   | t = -0.16334: |V_cb| = 0.05259, |V_ub| = 0.01564, J = 0.000162 | max|eta| = 0.163
+  |F| (added)          | Koide both | whole | t = -0.08244: |V_cb| = 0.02829, |V_ub| = 0.02875, J = -0.000178 | max|eta| = 0.0824
+  |F| (added)          | Koide both | whole | t = 0.08462: |V_cb| = 0.03794, |V_ub| = 0.02623, J = 0.000217 | max|eta| = 0.0846
+  |F| (added)          | quark fits | hop   | t = 0.057671: |V_cb| = 0.0121, |V_ub| = 0.01025, J = -2.66e-5 | max|eta| = 0.0577
+  |F| (added)          | quark fits | hop   | t = -0.05826: |V_cb| = 0.01451, |V_ub| = 0.008079, J = 2.57e-5 | max|eta| = 0.0583
+  |F| (added)          | quark fits | whole | t = -0.036612: |V_cb| = 0.007939, |V_ub| = 0.007945, J = -1.32e-5 | max|eta| = 0.0366
+  |F| (added)          | quark fits | whole | t = 0.036798: |V_cb| = 0.008831, |V_ub| = 0.007647, J = 1.41e-5 | max|eta| = 0.0368

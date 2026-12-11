@@ -1,0 +1,3083 @@
+{
+ "gram": {
+  "Q": "4/3",
+  "T3": "1/2",
+  "Y": "5/6",
+  "T3.Y": "0",
+  "Y.n1": "0",
+  "Y.n2": "0",
+  "Y.n3": "0",
+  "T3.n1": "0",
+  "T3.n3": "0",
+  "Q.n1": "0",
+  "Q.n3": "0"
+ },
+ "Z": {
+  "Z": [
+   "1/8",
+   "1/2",
+   "1/4",
+   "3/8",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "Z2": "5/16",
+  "coeff": "3/8",
+  "T3sq_over_Qsq": "3/8"
+ },
+ "room_rank": 4,
+ "roots": {
+  "e_L": [
+   1,
+   1,
+   2,
+   3,
+   2,
+   1,
+   0,
+   0
+  ],
+  "e_c": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0
+  ],
+  "nu_L": [
+   1,
+   2,
+   2,
+   3,
+   2,
+   1,
+   0,
+   0
+  ],
+  "nu_c": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ]
+ },
+ "namesakes": {
+  "copy1": {
+   "e_L": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "e_c": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "nu_L": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "nu_c": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "copy2": {
+   "e_L": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    1,
+    1,
+    0
+   ],
+   "e_c": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "nu_L": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    1,
+    1,
+    0
+   ],
+   "nu_c": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ]
+  },
+  "copy3": {
+   "e_L": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   "e_c": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "nu_L": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   "nu_c": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  "copy4": {
+   "e_L": [
+    -1,
+    -2,
+    -2,
+    -3,
+    -3,
+    -3,
+    -2,
+    -1
+   ],
+   "e_c": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -4,
+    -3,
+    -2,
+    -1
+   ],
+   "nu_L": [
+    -1,
+    -1,
+    -2,
+    -3,
+    -3,
+    -3,
+    -2,
+    -1
+   ],
+   "nu_c": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -3,
+    -2,
+    -1
+   ]
+  }
+ },
+ "decomp": {
+  "e_L": {
+   "roots": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "Q": "-1",
+   "photon": "3/4",
+   "Z": "1/20",
+   "colour": "0",
+   "room": "6/5"
+  },
+  "e^c": {
+   "roots": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "Q": "1",
+   "photon": "3/4",
+   "Z": "9/20",
+   "colour": "0",
+   "room": "4/5"
+  },
+  "nu_L": {
+   "roots": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "Q": "0",
+   "photon": "0",
+   "Z": "4/5",
+   "colour": "0",
+   "room": "6/5"
+  },
+  "nu^c": {
+   "roots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "Q": "0",
+   "photon": "0",
+   "Z": "0",
+   "colour": "0",
+   "room": "2"
+  },
+  "d (colour (1,0))": {
+   "roots": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "Q": "-1/3",
+   "photon": "1/12",
+   "Z": "9/20",
+   "colour": "2/3",
+   "room": "4/5"
+  },
+  "u (colour (1,0))": {
+   "roots": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "Q": "2/3",
+   "photon": "1/3",
+   "Z": "1/5",
+   "colour": "2/3",
+   "room": "4/5"
+  }
+ },
+ "census": [
+  {
+   "Q": "-1",
+   "photon": "3/4",
+   "Z": "1/20",
+   "colour": "0",
+   "room": "6/5",
+   "count": 10
+  },
+  {
+   "Q": "-1",
+   "photon": "3/4",
+   "Z": "5/4",
+   "colour": "0",
+   "room": "0",
+   "count": 1
+  },
+  {
+   "Q": "-1",
+   "photon": "3/4",
+   "Z": "9/20",
+   "colour": "0",
+   "room": "4/5",
+   "count": 5
+  },
+  {
+   "Q": "-1/3",
+   "photon": "1/12",
+   "Z": "1/20",
+   "colour": "2/3",
+   "room": "6/5",
+   "count": 30
+  },
+  {
+   "Q": "-1/3",
+   "photon": "1/12",
+   "Z": "5/4",
+   "colour": "2/3",
+   "room": "0",
+   "count": 3
+  },
+  {
+   "Q": "-1/3",
+   "photon": "1/12",
+   "Z": "9/20",
+   "colour": "2/3",
+   "room": "4/5",
+   "count": 15
+  },
+  {
+   "Q": "-2/3",
+   "photon": "1/3",
+   "Z": "1/5",
+   "colour": "2/3",
+   "room": "4/5",
+   "count": 30
+  },
+  {
+   "Q": "-4/3",
+   "photon": "4/3",
+   "Z": "0",
+   "colour": "2/3",
+   "room": "0",
+   "count": 3
+  },
+  {
+   "Q": "0",
+   "photon": "0",
+   "Z": "0",
+   "colour": "0",
+   "room": "2",
+   "count": 20
+  },
+  {
+   "Q": "0",
+   "photon": "0",
+   "Z": "0",
+   "colour": "2",
+   "room": "0",
+   "count": 6
+  },
+  {
+   "Q": "0",
+   "photon": "0",
+   "Z": "4/5",
+   "colour": "0",
+   "room": "6/5",
+   "count": 20
+  },
+  {
+   "Q": "1",
+   "photon": "3/4",
+   "Z": "1/20",
+   "colour": "0",
+   "room": "6/5",
+   "count": 10
+  },
+  {
+   "Q": "1",
+   "photon": "3/4",
+   "Z": "5/4",
+   "colour": "0",
+   "room": "0",
+   "count": 1
+  },
+  {
+   "Q": "1",
+   "photon": "3/4",
+   "Z": "9/20",
+   "colour": "0",
+   "room": "4/5",
+   "count": 5
+  },
+  {
+   "Q": "1/3",
+   "photon": "1/12",
+   "Z": "1/20",
+   "colour": "2/3",
+   "room": "6/5",
+   "count": 30
+  },
+  {
+   "Q": "1/3",
+   "photon": "1/12",
+   "Z": "5/4",
+   "colour": "2/3",
+   "room": "0",
+   "count": 3
+  },
+  {
+   "Q": "1/3",
+   "photon": "1/12",
+   "Z": "9/20",
+   "colour": "2/3",
+   "room": "4/5",
+   "count": 15
+  },
+  {
+   "Q": "2/3",
+   "photon": "1/3",
+   "Z": "1/5",
+   "colour": "2/3",
+   "room": "4/5",
+   "count": 30
+  },
+  {
+   "Q": "4/3",
+   "photon": "4/3",
+   "Z": "0",
+   "colour": "2/3",
+   "room": "0",
+   "count": 3
+  }
+ ],
+ "photon_share": {
+  "1": "3/8",
+  "2/3": "1/6",
+  "1/3": "1/24",
+  "4/3": "2/3"
+ },
+ "Q2": "4/3",
+ "copy_shares": {
+  "e_L": {
+   "1": {
+    "photon": "3/4",
+    "Z": "1/20",
+    "colour": "0",
+    "room": "6/5"
+   },
+   "2": {
+    "photon": "3/4",
+    "Z": "1/20",
+    "colour": "0",
+    "room": "6/5"
+   },
+   "3": {
+    "photon": "3/4",
+    "Z": "1/20",
+    "colour": "0",
+    "room": "6/5"
+   },
+   "4": {
+    "photon": "3/4",
+    "Z": "1/20",
+    "colour": "0",
+    "room": "6/5"
+   }
+  },
+  "e^c": {
+   "1": {
+    "photon": "3/4",
+    "Z": "9/20",
+    "colour": "0",
+    "room": "4/5"
+   },
+   "2": {
+    "photon": "3/4",
+    "Z": "9/20",
+    "colour": "0",
+    "room": "4/5"
+   },
+   "3": {
+    "photon": "3/4",
+    "Z": "9/20",
+    "colour": "0",
+    "room": "4/5"
+   },
+   "4": {
+    "photon": "3/4",
+    "Z": "9/20",
+    "colour": "0",
+    "room": "4/5"
+   }
+  },
+  "nu_L": {
+   "1": {
+    "photon": "0",
+    "Z": "4/5",
+    "colour": "0",
+    "room": "6/5"
+   },
+   "2": {
+    "photon": "0",
+    "Z": "4/5",
+    "colour": "0",
+    "room": "6/5"
+   },
+   "3": {
+    "photon": "0",
+    "Z": "4/5",
+    "colour": "0",
+    "room": "6/5"
+   },
+   "4": {
+    "photon": "0",
+    "Z": "4/5",
+    "colour": "0",
+    "room": "6/5"
+   }
+  },
+  "nu^c": {
+   "1": {
+    "photon": "0",
+    "Z": "0",
+    "colour": "0",
+    "room": "2"
+   },
+   "2": {
+    "photon": "0",
+    "Z": "0",
+    "colour": "0",
+    "room": "2"
+   },
+   "3": {
+    "photon": "0",
+    "Z": "0",
+    "colour": "0",
+    "room": "2"
+   },
+   "4": {
+    "photon": "0",
+    "Z": "0",
+    "colour": "0",
+    "room": "2"
+   }
+  }
+ },
+ "meetings": [
+  {
+   "a": "e_L[1]",
+   "b": "e_L[1]",
+   "ip": 2,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 8
+  },
+  {
+   "a": "e_L[1]",
+   "b": "-e_L[1]",
+   "ip": -2,
+   "sum_is_root": false,
+   "sum_zero": true,
+   "norm2": 0
+  },
+  {
+   "a": "e_L[1]",
+   "b": "e^c[1]",
+   "ip": 0,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 4
+  },
+  {
+   "a": "e_L[1]",
+   "b": "-e^c[1]",
+   "ip": 0,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 4
+  },
+  {
+   "a": "e_L[1]",
+   "b": "e_L[2]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e_L[1]",
+   "b": "-e_L[2]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 7,
+    "copy_triple": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "sum_root": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "a": "e_L[1]",
+   "b": "e^c[2]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": -1,
+    "Y": "1/2",
+    "Q": "0",
+    "storey": 7,
+    "copy_triple": [
+     2,
+     1,
+     0
+    ]
+   },
+   "sum_root": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "a": "e_L[1]",
+   "b": "-e^c[2]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e_L[1]",
+   "b": "e_L[3]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e_L[1]",
+   "b": "-e_L[3]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     0,
+     -1,
+     -1
+    ]
+   },
+   "sum_root": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    -1
+   ]
+  },
+  {
+   "a": "e_L[1]",
+   "b": "e^c[3]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": -1,
+    "Y": "1/2",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     2,
+     1,
+     1
+    ]
+   },
+   "sum_root": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "a": "e_L[1]",
+   "b": "-e^c[3]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e_L[1]",
+   "b": "e_L[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e_L[1]",
+   "b": "-e_L[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     4,
+     2,
+     1
+    ]
+   },
+   "sum_root": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "a": "e_L[1]",
+   "b": "e^c[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": -1,
+    "Y": "1/2",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     -2,
+     -2,
+     -1
+    ]
+   },
+   "sum_root": [
+    -1,
+    -2,
+    -2,
+    -3,
+    -2,
+    -2,
+    -2,
+    -1
+   ]
+  },
+  {
+   "a": "e_L[1]",
+   "b": "-e^c[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e_L[1]",
+   "b": "-e_L[1]",
+   "ip": 2,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 8
+  },
+  {
+   "a": "-e_L[1]",
+   "b": "e^c[1]",
+   "ip": 0,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 4
+  },
+  {
+   "a": "-e_L[1]",
+   "b": "-e^c[1]",
+   "ip": 0,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 4
+  },
+  {
+   "a": "-e_L[1]",
+   "b": "e_L[2]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 7,
+    "copy_triple": [
+     0,
+     1,
+     0
+    ]
+   },
+   "sum_root": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "a": "-e_L[1]",
+   "b": "-e_L[2]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e_L[1]",
+   "b": "e^c[2]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e_L[1]",
+   "b": "-e^c[2]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 1,
+    "Y": "-1/2",
+    "Q": "0",
+    "storey": 7,
+    "copy_triple": [
+     -2,
+     -1,
+     0
+    ]
+   },
+   "sum_root": [
+    -1,
+    -1,
+    -2,
+    -3,
+    -3,
+    -2,
+    -1,
+    0
+   ]
+  },
+  {
+   "a": "-e_L[1]",
+   "b": "e_L[3]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     0,
+     1,
+     1
+    ]
+   },
+   "sum_root": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "a": "-e_L[1]",
+   "b": "-e_L[3]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e_L[1]",
+   "b": "e^c[3]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e_L[1]",
+   "b": "-e^c[3]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 1,
+    "Y": "-1/2",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     -2,
+     -1,
+     -1
+    ]
+   },
+   "sum_root": [
+    -1,
+    -1,
+    -2,
+    -3,
+    -3,
+    -2,
+    -1,
+    -1
+   ]
+  },
+  {
+   "a": "-e_L[1]",
+   "b": "e_L[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     -4,
+     -2,
+     -1
+    ]
+   },
+   "sum_root": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -2,
+    -1
+   ]
+  },
+  {
+   "a": "-e_L[1]",
+   "b": "-e_L[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e_L[1]",
+   "b": "e^c[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e_L[1]",
+   "b": "-e^c[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 1,
+    "Y": "-1/2",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     2,
+     2,
+     1
+    ]
+   },
+   "sum_root": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "a": "e^c[1]",
+   "b": "e^c[1]",
+   "ip": 2,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 8
+  },
+  {
+   "a": "e^c[1]",
+   "b": "-e^c[1]",
+   "ip": -2,
+   "sum_is_root": false,
+   "sum_zero": true,
+   "norm2": 0
+  },
+  {
+   "a": "e^c[1]",
+   "b": "e_L[2]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": -1,
+    "Y": "1/2",
+    "Q": "0",
+    "storey": 7,
+    "copy_triple": [
+     2,
+     1,
+     0
+    ]
+   },
+   "sum_root": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "a": "e^c[1]",
+   "b": "-e_L[2]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e^c[1]",
+   "b": "e^c[2]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e^c[1]",
+   "b": "-e^c[2]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 7,
+    "copy_triple": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "sum_root": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "a": "e^c[1]",
+   "b": "e_L[3]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": -1,
+    "Y": "1/2",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     2,
+     1,
+     1
+    ]
+   },
+   "sum_root": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "a": "e^c[1]",
+   "b": "-e_L[3]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e^c[1]",
+   "b": "e^c[3]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e^c[1]",
+   "b": "-e^c[3]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     0,
+     -1,
+     -1
+    ]
+   },
+   "sum_root": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    -1
+   ]
+  },
+  {
+   "a": "e^c[1]",
+   "b": "e_L[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": -1,
+    "Y": "1/2",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     -2,
+     -2,
+     -1
+    ]
+   },
+   "sum_root": [
+    -1,
+    -2,
+    -2,
+    -3,
+    -2,
+    -2,
+    -2,
+    -1
+   ]
+  },
+  {
+   "a": "e^c[1]",
+   "b": "-e_L[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e^c[1]",
+   "b": "e^c[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e^c[1]",
+   "b": "-e^c[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     4,
+     2,
+     1
+    ]
+   },
+   "sum_root": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "a": "-e^c[1]",
+   "b": "-e^c[1]",
+   "ip": 2,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 8
+  },
+  {
+   "a": "-e^c[1]",
+   "b": "e_L[2]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e^c[1]",
+   "b": "-e_L[2]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 1,
+    "Y": "-1/2",
+    "Q": "0",
+    "storey": 7,
+    "copy_triple": [
+     -2,
+     -1,
+     0
+    ]
+   },
+   "sum_root": [
+    -1,
+    -1,
+    -2,
+    -3,
+    -3,
+    -2,
+    -1,
+    0
+   ]
+  },
+  {
+   "a": "-e^c[1]",
+   "b": "e^c[2]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 7,
+    "copy_triple": [
+     0,
+     1,
+     0
+    ]
+   },
+   "sum_root": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "a": "-e^c[1]",
+   "b": "-e^c[2]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e^c[1]",
+   "b": "e_L[3]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e^c[1]",
+   "b": "-e_L[3]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 1,
+    "Y": "-1/2",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     -2,
+     -1,
+     -1
+    ]
+   },
+   "sum_root": [
+    -1,
+    -1,
+    -2,
+    -3,
+    -3,
+    -2,
+    -1,
+    -1
+   ]
+  },
+  {
+   "a": "-e^c[1]",
+   "b": "e^c[3]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     0,
+     1,
+     1
+    ]
+   },
+   "sum_root": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "a": "-e^c[1]",
+   "b": "-e^c[3]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e^c[1]",
+   "b": "e_L[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e^c[1]",
+   "b": "-e_L[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 1,
+    "Y": "-1/2",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     2,
+     2,
+     1
+    ]
+   },
+   "sum_root": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "a": "-e^c[1]",
+   "b": "e^c[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     -4,
+     -2,
+     -1
+    ]
+   },
+   "sum_root": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -2,
+    -1
+   ]
+  },
+  {
+   "a": "-e^c[1]",
+   "b": "-e^c[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e_L[2]",
+   "b": "e_L[2]",
+   "ip": 2,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 8
+  },
+  {
+   "a": "e_L[2]",
+   "b": "-e_L[2]",
+   "ip": -2,
+   "sum_is_root": false,
+   "sum_zero": true,
+   "norm2": 0
+  },
+  {
+   "a": "e_L[2]",
+   "b": "e^c[2]",
+   "ip": 0,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 4
+  },
+  {
+   "a": "e_L[2]",
+   "b": "-e^c[2]",
+   "ip": 0,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 4
+  },
+  {
+   "a": "e_L[2]",
+   "b": "e_L[3]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e_L[2]",
+   "b": "-e_L[3]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "sum_root": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "a": "e_L[2]",
+   "b": "e^c[3]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": -1,
+    "Y": "1/2",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     2,
+     2,
+     1
+    ]
+   },
+   "sum_root": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "a": "e_L[2]",
+   "b": "-e^c[3]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e_L[2]",
+   "b": "e_L[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e_L[2]",
+   "b": "-e_L[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     4,
+     3,
+     1
+    ]
+   },
+   "sum_root": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    1
+   ]
+  },
+  {
+   "a": "e_L[2]",
+   "b": "e^c[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": -1,
+    "Y": "1/2",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     -2,
+     -1,
+     -1
+    ]
+   },
+   "sum_root": [
+    -1,
+    -2,
+    -2,
+    -3,
+    -2,
+    -2,
+    -1,
+    -1
+   ]
+  },
+  {
+   "a": "e_L[2]",
+   "b": "-e^c[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e_L[2]",
+   "b": "-e_L[2]",
+   "ip": 2,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 8
+  },
+  {
+   "a": "-e_L[2]",
+   "b": "e^c[2]",
+   "ip": 0,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 4
+  },
+  {
+   "a": "-e_L[2]",
+   "b": "-e^c[2]",
+   "ip": 0,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 4
+  },
+  {
+   "a": "-e_L[2]",
+   "b": "e_L[3]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     0,
+     0,
+     1
+    ]
+   },
+   "sum_root": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "a": "-e_L[2]",
+   "b": "-e_L[3]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e_L[2]",
+   "b": "e^c[3]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e_L[2]",
+   "b": "-e^c[3]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 1,
+    "Y": "-1/2",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     -2,
+     -2,
+     -1
+    ]
+   },
+   "sum_root": [
+    -1,
+    -1,
+    -2,
+    -3,
+    -3,
+    -2,
+    -2,
+    -1
+   ]
+  },
+  {
+   "a": "-e_L[2]",
+   "b": "e_L[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     -4,
+     -3,
+     -1
+    ]
+   },
+   "sum_root": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -1
+   ]
+  },
+  {
+   "a": "-e_L[2]",
+   "b": "-e_L[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e_L[2]",
+   "b": "e^c[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e_L[2]",
+   "b": "-e^c[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 1,
+    "Y": "-1/2",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     2,
+     1,
+     1
+    ]
+   },
+   "sum_root": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "a": "e^c[2]",
+   "b": "e^c[2]",
+   "ip": 2,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 8
+  },
+  {
+   "a": "e^c[2]",
+   "b": "-e^c[2]",
+   "ip": -2,
+   "sum_is_root": false,
+   "sum_zero": true,
+   "norm2": 0
+  },
+  {
+   "a": "e^c[2]",
+   "b": "e_L[3]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": -1,
+    "Y": "1/2",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     2,
+     2,
+     1
+    ]
+   },
+   "sum_root": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "a": "e^c[2]",
+   "b": "-e_L[3]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e^c[2]",
+   "b": "e^c[3]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e^c[2]",
+   "b": "-e^c[3]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "sum_root": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "a": "e^c[2]",
+   "b": "e_L[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": -1,
+    "Y": "1/2",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     -2,
+     -1,
+     -1
+    ]
+   },
+   "sum_root": [
+    -1,
+    -2,
+    -2,
+    -3,
+    -2,
+    -2,
+    -1,
+    -1
+   ]
+  },
+  {
+   "a": "e^c[2]",
+   "b": "-e_L[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e^c[2]",
+   "b": "e^c[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e^c[2]",
+   "b": "-e^c[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     4,
+     3,
+     1
+    ]
+   },
+   "sum_root": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    1
+   ]
+  },
+  {
+   "a": "-e^c[2]",
+   "b": "-e^c[2]",
+   "ip": 2,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 8
+  },
+  {
+   "a": "-e^c[2]",
+   "b": "e_L[3]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e^c[2]",
+   "b": "-e_L[3]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 1,
+    "Y": "-1/2",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     -2,
+     -2,
+     -1
+    ]
+   },
+   "sum_root": [
+    -1,
+    -1,
+    -2,
+    -3,
+    -3,
+    -2,
+    -2,
+    -1
+   ]
+  },
+  {
+   "a": "-e^c[2]",
+   "b": "e^c[3]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     0,
+     0,
+     1
+    ]
+   },
+   "sum_root": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "a": "-e^c[2]",
+   "b": "-e^c[3]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e^c[2]",
+   "b": "e_L[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e^c[2]",
+   "b": "-e_L[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 1,
+    "Y": "-1/2",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     2,
+     1,
+     1
+    ]
+   },
+   "sum_root": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "a": "-e^c[2]",
+   "b": "e^c[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     -4,
+     -3,
+     -1
+    ]
+   },
+   "sum_root": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -1
+   ]
+  },
+  {
+   "a": "-e^c[2]",
+   "b": "-e^c[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e_L[3]",
+   "b": "e_L[3]",
+   "ip": 2,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 8
+  },
+  {
+   "a": "e_L[3]",
+   "b": "-e_L[3]",
+   "ip": -2,
+   "sum_is_root": false,
+   "sum_zero": true,
+   "norm2": 0
+  },
+  {
+   "a": "e_L[3]",
+   "b": "e^c[3]",
+   "ip": 0,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 4
+  },
+  {
+   "a": "e_L[3]",
+   "b": "-e^c[3]",
+   "ip": 0,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 4
+  },
+  {
+   "a": "e_L[3]",
+   "b": "e_L[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e_L[3]",
+   "b": "-e_L[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     4,
+     3,
+     2
+    ]
+   },
+   "sum_root": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    2
+   ]
+  },
+  {
+   "a": "e_L[3]",
+   "b": "e^c[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": -1,
+    "Y": "1/2",
+    "Q": "0",
+    "storey": 7,
+    "copy_triple": [
+     -2,
+     -1,
+     0
+    ]
+   },
+   "sum_root": [
+    -1,
+    -2,
+    -2,
+    -3,
+    -2,
+    -2,
+    -1,
+    0
+   ]
+  },
+  {
+   "a": "e_L[3]",
+   "b": "-e^c[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e_L[3]",
+   "b": "-e_L[3]",
+   "ip": 2,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 8
+  },
+  {
+   "a": "-e_L[3]",
+   "b": "e^c[3]",
+   "ip": 0,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 4
+  },
+  {
+   "a": "-e_L[3]",
+   "b": "-e^c[3]",
+   "ip": 0,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 4
+  },
+  {
+   "a": "-e_L[3]",
+   "b": "e_L[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     -4,
+     -3,
+     -2
+    ]
+   },
+   "sum_root": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ]
+  },
+  {
+   "a": "-e_L[3]",
+   "b": "-e_L[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e_L[3]",
+   "b": "e^c[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e_L[3]",
+   "b": "-e^c[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 1,
+    "Y": "-1/2",
+    "Q": "0",
+    "storey": 7,
+    "copy_triple": [
+     2,
+     1,
+     0
+    ]
+   },
+   "sum_root": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "a": "e^c[3]",
+   "b": "e^c[3]",
+   "ip": 2,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 8
+  },
+  {
+   "a": "e^c[3]",
+   "b": "-e^c[3]",
+   "ip": -2,
+   "sum_is_root": false,
+   "sum_zero": true,
+   "norm2": 0
+  },
+  {
+   "a": "e^c[3]",
+   "b": "e_L[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": -1,
+    "Y": "1/2",
+    "Q": "0",
+    "storey": 7,
+    "copy_triple": [
+     -2,
+     -1,
+     0
+    ]
+   },
+   "sum_root": [
+    -1,
+    -2,
+    -2,
+    -3,
+    -2,
+    -2,
+    -1,
+    0
+   ]
+  },
+  {
+   "a": "e^c[3]",
+   "b": "-e_L[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e^c[3]",
+   "b": "e^c[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e^c[3]",
+   "b": "-e^c[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     4,
+     3,
+     2
+    ]
+   },
+   "sum_root": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    2
+   ]
+  },
+  {
+   "a": "-e^c[3]",
+   "b": "-e^c[3]",
+   "ip": 2,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 8
+  },
+  {
+   "a": "-e^c[3]",
+   "b": "e_L[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "-e^c[3]",
+   "b": "-e_L[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "Higgs-shaped (colourless weak doublet, |Y|=1/2)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 1,
+    "Y": "-1/2",
+    "Q": "0",
+    "storey": 7,
+    "copy_triple": [
+     2,
+     1,
+     0
+    ]
+   },
+   "sum_root": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "a": "-e^c[3]",
+   "b": "e^c[4]",
+   "ip": -1,
+   "sum_is_root": true,
+   "sum_zero": false,
+   "norm2": 2,
+   "sum": {
+    "kind": "room root (neutral)",
+    "colour": [
+     0,
+     0
+    ],
+    "twoT3": 0,
+    "Y": "0",
+    "Q": "0",
+    "storey": 8,
+    "copy_triple": [
+     -4,
+     -3,
+     -2
+    ]
+   },
+   "sum_root": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ]
+  },
+  {
+   "a": "-e^c[3]",
+   "b": "-e^c[4]",
+   "ip": 1,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 6
+  },
+  {
+   "a": "e_L[4]",
+   "b": "e_L[4]",
+   "ip": 2,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 8
+  },
+  {
+   "a": "e_L[4]",
+   "b": "-e_L[4]",
+   "ip": -2,
+   "sum_is_root": false,
+   "sum_zero": true,
+   "norm2": 0
+  },
+  {
+   "a": "e_L[4]",
+   "b": "e^c[4]",
+   "ip": 0,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 4
+  },
+  {
+   "a": "e_L[4]",
+   "b": "-e^c[4]",
+   "ip": 0,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 4
+  },
+  {
+   "a": "-e_L[4]",
+   "b": "-e_L[4]",
+   "ip": 2,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 8
+  },
+  {
+   "a": "-e_L[4]",
+   "b": "e^c[4]",
+   "ip": 0,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 4
+  },
+  {
+   "a": "-e_L[4]",
+   "b": "-e^c[4]",
+   "ip": 0,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 4
+  },
+  {
+   "a": "e^c[4]",
+   "b": "e^c[4]",
+   "ip": 2,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 8
+  },
+  {
+   "a": "e^c[4]",
+   "b": "-e^c[4]",
+   "ip": -2,
+   "sum_is_root": false,
+   "sum_zero": true,
+   "norm2": 0
+  },
+  {
+   "a": "-e^c[4]",
+   "b": "-e^c[4]",
+   "ip": 2,
+   "sum_is_root": false,
+   "sum_zero": false,
+   "norm2": 8
+  }
+ ],
+ "sum_kinds": {
+  "room root (neutral)": 24,
+  "Higgs-shaped (colourless weak doublet, |Y|=1/2)": 24
+ },
+ "emission": {
+  "e_L": {
+   "Q": "-1",
+   "coupling_sq": "3/4"
+  },
+  "e^c": {
+   "Q": "1",
+   "coupling_sq": "3/4"
+  },
+  "nu_L": {
+   "Q": "0",
+   "coupling_sq": "0"
+  },
+  "nu^c": {
+   "Q": "0",
+   "coupling_sq": "0"
+  }
+ },
+ "Qcensus": {
+  "0": 46,
+  "1/3": 96,
+  "2/3": 60,
+  "1": 32,
+  "4/3": 6
+ },
+ "W_roots": [
+  [
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ "W_action": {
+  "copy1 d col(0, -1) +n2": [
+   "u",
+   1
+  ],
+  "copy1 d col(-1, 1) +n2": [
+   "u",
+   1
+  ],
+  "copy1 u col(0, -1) -n2": [
+   "d",
+   1
+  ],
+  "copy1 u col(-1, 1) -n2": [
+   "d",
+   1
+  ],
+  "copy1 d col(1, 0) +n2": [
+   "u",
+   1
+  ],
+  "copy1 u col(1, 0) -n2": [
+   "d",
+   1
+  ],
+  "copy1 e col(0, 0) +n2": [
+   "nu",
+   1
+  ],
+  "copy1 nu col(0, 0) -n2": [
+   "e",
+   1
+  ]
+ },
+ "W_inert": [
+  "d^c(-1, 0)",
+  "d^c(0, 1)",
+  "d^c(1, -1)",
+  "e^c(0, 0)",
+  "nu^c(0, 0)",
+  "u^c(-1, 0)",
+  "u^c(0, 1)",
+  "u^c(1, -1)"
+ ],
+ "ec_gauge": {
+  "d / leptoquark-type gauge (3,2)_{5/6}": 3,
+  "u / leptoquark-type gauge (3,2)_{5/6}": 3,
+  "nu^c / other outside copies": 1,
+  "d^c / other outside copies": 3
+ },
+ "eL_gauge": {
+  "nu / W root": 1,
+  "d^c / leptoquark-type gauge (3,2)_{5/6}": 3,
+  "d / other outside copies": 3,
+  "u^c / other outside copies": 3
+ },
+ "eL_partners_outside": {
+  "('W root', '(0, 0)', 2, '0', '1', 2, 'nu')": 1,
+  "('leptoquark-type gauge (3,2)_{5/6}', '(-1, 0)', 1, '5/6', '4/3', 4, 'd^c')": 1,
+  "('leptoquark-type gauge (3,2)_{5/6}', '(1, -1)', 1, '5/6', '4/3', 4, 'd^c')": 1,
+  "('leptoquark-type gauge (3,2)_{5/6}', '(0, 1)', 1, '5/6', '4/3', 4, 'd^c')": 1,
+  "('other outside copies', '(0, -1)', 0, '2/3', '2/3', 5, 'd')": 1,
+  "('other outside copies', '(-1, 1)', 0, '2/3', '2/3', 5, 'd')": 1,
+  "('other outside copies', '(-1, 0)', 1, '-1/6', '1/3', 5, 'u^c')": 1,
+  "('other outside copies', '(1, 0)', 0, '2/3', '2/3', 5, 'd')": 1,
+  "('other outside copies', '(1, -1)', 1, '-1/6', '1/3', 5, 'u^c')": 1,
+  "('other outside copies', '(0, 1)', 1, '-1/6', '1/3', 5, 'u^c')": 1,
+  "('other outside copies', '(-1, 0)', 0, '1/3', '1/3', 7, 'bar u')": 1,
+  "('other outside copies', '(1, -1)', 0, '1/3', '1/3', 7, 'bar u')": 1,
+  "('other outside copies', '(0, 1)', 0, '1/3', '1/3', 7, 'bar u')": 1,
+  "('Higgs-shaped (colourless weak doublet, |Y|=1/2)', '(0, 0)', 1, '-1/2', '0', 7, 'bar e^c')": 1,
+  "('Higgs-shaped (colourless weak doublet, |Y|=1/2)', '(0, 0)', 1, '1/2', '1', 7, 'bar nu^c')": 1,
+  "('room root (neutral)', '(0, 0)', 0, '0', '0', 7, 'e')": 1,
+  "('room root (neutral)', '(0, 0)', 0, '0', '0', 8, 'e')": 2,
+  "('other outside copies', '(-1, 0)', 0, '1/3', '1/3', 8, 'bar u')": 2,
+  "('other outside copies', '(1, -1)', 0, '1/3', '1/3', 8, 'bar u')": 2,
+  "('other outside copies', '(0, 1)', 0, '1/3', '1/3', 8, 'bar u')": 2,
+  "('Higgs-shaped (colourless weak doublet, |Y|=1/2)', '(0, 0)', 1, '-1/2', '0', 8, 'bar e^c')": 2,
+  "('Higgs-shaped (colourless weak doublet, |Y|=1/2)', '(0, 0)', 1, '1/2', '1', 8, 'bar nu^c')": 2
+ }
+}

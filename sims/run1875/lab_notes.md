@@ -1,0 +1,43 @@
+# Run 1875: masses as powers of one small number: exponents from the graph of places (Froggatt-Nielsen shape, from memory)
+
+Date: 4 Dec 2026. Folder sims/run1875/ (run.py, out.txt, results.json, lab_notes.md; stage-1 files out_stage1.txt, rules.json, tables.json were written BEFORE any measured mass was fetched). Reading A (the tick's frame). Exploration: leads, not results. Not Lean; nothing outside this folder written; no git, registry, Lean build.
+Measured numbers are a GUIDE throughout (said again where used). Froggatt-Nielsen mechanism: from memory (m_ij ~ eps^(q_i+q_j) with a flavon vev ratio eps; marked).
+
+## Searched first
+registry.py find / seen.py: "Froggatt Nielsen" (as words: froggatt, nielsen: CRY-406 only, a domain-wall trial that lists "eps choices" among its put-ins; nothing on powers of one number), "mass as a power", "order in lambda", "graph distance places", "log mass linear": 0 records, 0 lines each. Read: CRY-1114 (mass graph: up antisymmetric in the places, one link {3,4}: up rank 2 massless {0,1,2}, down rank 3 massive tens 0,1,2), CRY-1140 / CRY-1141 (no algebraic ladder from the charges), CRY-1162 (batch 14 B8/B9: k=0 mode of the up 5+5 model stays 0 at second order; lambda^2 light modes in the full lepton and up sectors, ratio phi in 5+10), sims/run1871/lab_notes.md, notes/batch14/GenerationsOnTheWalk.md.
+
+## What is tested and why
+Idea (ours, a guide): measured masses are spread geometrically, m = m_0 eps^n with n a whole number read off the graph of places. Test (1) what orders the tree-level mass matrices of run 1871 really give when some links are on, (2) a pre-registered list of exponent rules, (3) against the nine charged-fermion masses (guide), with null ensembles, (4) what the structure would have to supply.
+
+
+## REFOCUS (coordinator, same day): step 1 in E8 is the main deliverable; the measured-mass comparison is the appendix
+Files: shape.py -> out_shape.txt (all of step 1; no measured number), run.py -> stage 1 and stage 2 (appendix), out.txt = both, results.json = both.
+Definition: rung n(a,b) = graph distance from root a to -b on the 240 roots, edges x -> x+h, h in S (the neutral Higgs-type pair {L0, Lbar0} on each switched-on pair of places; +-(tau_j + tau_k) on pairs of copies in the old labels); every partial sum a root; boolean matrix powers. Variants V0 all roots as intermediates; V1 matter and Higgs-type only; V2 gauge roots (gluon, W, X, singlet steps) free at cost 0. Shape = tropical (min-plus assignment) orders of the singular values for generic coefficients, plus the signed first-order rank with the bracket's signs (up antisymmetric, down epsilon-signed).
+Results (V0 unless said): all rungs are ODD (1, 3, 5, 7); 2, 4, 6 never occur. V2 is flat (every mass term at rung 1 for every S): free gauge steps erase the ladder. V1 = V0 on five-place shapes (7 shapes) and has 27 triple shapes against 22.
+Slips: first run had up all "never" (Fraction against float charge test); the tropical numeric check was wrong in design: tropical = generic coefficients, but the bracket's signs cancel at first order in 22 of 33 classes, and the coefficients of rung 3, 5, 7 terms (a sum over chains) are not defined by the BFS distance, so no signed leading order beyond rung 1 is claimed. The old-label signed ranks were not computed (tropical only).
+Limits: neutrino table computed (L0 with singlet steps) but not classified; the inverters and E7's whole turn W7 as place permutations: W7 (order 12) maps Q at a place to Q at another place for only 2 of 6 roots and does not map links onto links, so no W7 mark; inverters marked only as "kept by at least one pentagon reflection" (303 sets).
+
+## Definitions (put in by this run, stated before the numbers)
+Tree matrices (run 1871's rule, one colour block, member level collapsed to places): up M[p,q] = link {p,q} (p != q), antisymmetric (the bracket) or symmetric (the 10 10 5_H alternative; run 1871 left the exchange sign open); down and lepton M[p,T] = eps(p,T,Tc) x link on Tc, Tc = complement of {p} u T. Down and lepton have identical matrices (so identical exponents; they differ only by m_0).
+- Definition A, "integrating out" the tree matrices literally: the full quadratic form on (ten, five-bar) is block off-diagonal with every entry a link strength; the Schur complement over any split into light and heavy has terms M_LH M_HH^-1 M_HL ~ lambda x lambda^-1 x lambda = lambda, the same order, and an exactly massless state (a null vector of the full matrix) stays exactly massless. So a single strength lambda gives only first-order masses and exact zeros: no lambda^2 from the tree matrices (checked: table A). The orders below need something added.
+- Definition B (two strengths): {3,4} at lambda, further links at mu << lambda (lambda = t, mu = t^10, singular values of the exact matrices read off at t = 1e-5, 1e-7 with 400-digit mpmath, decoded as lambda^a mu^b). This is the honest degenerate perturbation theory (light states get mass at order mu, or mu^2/lambda if the projected term vanishes).
+- Definition C (chained ties), a DEFINITION and a put-in: the effective link {p,q} has strength lambda^(graph distance of p and q in S), 0 if not connected. There is no intermediate state at tree level that would produce it (see A).
+For the fit, mu = lambda^2 in B (one rung weaker; a put-in).
+
+## Pre-registered candidate rules (written and counted before any measured number was fetched)
+Observed generations: for (i) and (iii) generation g in the triple {0,1,2} (CRY-1109: ten at g, five-bar on T minus g); for (ii) the three LIGHTEST of the five states per kind (the two heaviest are "the heavy places"); a rule whose observed three include an exact zero fails (massless). Per kind the three exponents are sorted (the correlation of generations across kinds is not used). Fit: ln m_kg = ln m_0k + n_kg ln eps, eps in [0.01, 0.9]; modes: m_0 per kind (3 numbers) and one m_0 overall (1 number).
+- (i) graph distance on the ring of five to the nearest node touched by S: S = a {34}, b {34}+{23}, c {34}+{01} (3 live rules; up n = 2 d(g) (hands g, g: not the structure's, the antisymmetry forbids p = q: stipulated), down/lepton n = d(g) + min of d over T minus g); d (path), e (star), f ({34}+triangle) touch every place, so n = 0: flat, listed, excluded (3).
+- (ii) 16 live rules: chained ties (C) for S = a, b, c, d, e, f, and two strengths (B) for b2, c2, f2, each with the up matrix antisymmetric or symmetric.
+- (iii) 10 live rules: n10 = (0,1,2), (0,1,3), (0,2,3), (0,2,4), (1,2,4) on the triple; five-bar charge n5 = sum of the other two n10 or constant 0; up eps^(2 n10), down/lepton eps^(n10 + n5).
+- (iv) the tick's whole numbers as charges: the bit g and the Han-Nambu charge are the same for the three generations of a kind, so only the place index differentiates generations: (iv) reduces to (i) / (iii) and adds no rule (0 counted).
+Total: 34 listed, 31 live, 3 flat excluded. After the first run of stage 1: 17 live rules give a finite exponent triple for all kinds, 14 fail by a massless state (list in out.txt / rules.json).
+
+## Predictions (written before stage 2; guides; mine, with the brief's)
+Memory-based expectations of the measured values, marked: u, c, t about 2.2 MeV, 1.27 GeV, 173 GeV; d, s, b about 4.7 MeV, 93 MeV, 4.18 GeV; e, mu, tau 0.511 MeV, 105.7 MeV, 1.777 GeV.
+P1 (brief) log-masses are not equally spaced within a kind: expected for u, c, t (spacings about 6.4 and 4.9), e, mu, tau (5.3 and 2.8), d, s, b (3.0 and 3.8).
+P2 (brief) up spacing about twice the down spacing, lepton between: mean spacings about 5.6 (up), 3.4 (down), 4.1 (lepton): ratio about 1.7, lepton between. I call "about twice" a ratio in [1.5, 2.5].
+P3 (brief) some (iii)-type rule fits all nine within a factor of about three (rms in ln below about 1.1) with eps near 0.2, one m_0 per kind. I expect this to be weak: with 9 numbers, 3 + 1 parameters, and free exponent choices the null will do about as well. My own: I predict the best rule is a (iii) one with n10 about (0,2,4) or (1,2,4) (the biggest spreads), and that no (i) or (ii) rule is the best because the graph gives exponents 0, 1, 2 only.
+P4 (mine) the null p-value for the best rule over all 31 will be above 0.05 (no significance after the look-elsewhere correction).
+P5 (mine) the single-eps whole-number scan will not prefer any eps sharply (p above 0.1).
+P6 (mine) Definition A gives only lambda^1 and exact zeros; the second-order modes of batch 14 come from tick frequency gaps (the walk), not from the tree matrices.
+P7 (mine) a common-scale run changes the quark spacings (up all three, down s-b) by up to 1 in ln, so the ranking of rules is partly scale dependent.

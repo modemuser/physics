@@ -1,0 +1,152 @@
+== 1. Storeys E1..E8 (Bourbaki order 1..8; storey n = first n nodes; CRY-026, Ground.lean)
+E1: c_1 = (1/2, 0, 0, 0, 0, 0, 0, 0); norm 1/2; smallest integer multiple 2; charges on roots of E1 {'-1': 1, '1': 1}; on all 240 (pairing) {'-1': 1, '-1/2': 56, '0': 126, '1/2': 56, '1': 1}
+     E8's own coweight omega_1 = (4, 5, 7, 10, 8, 6, 4, 2) norm 4; charges (= coefficient of a_1) {'-2': 14, '-1': 64, '0': 84, '1': 64, '2': 14}
+E2: c_2 = (0, 1/2, 0, 0, 0, 0, 0, 0); norm 1/2; smallest integer multiple 2; charges on roots of E2 {'-1': 1, '0': 2, '1': 1}; on all 240 (pairing) {'-1': 1, '-1/2': 56, '0': 126, '1/2': 56, '1': 1}
+     E8's own coweight omega_2 = (5, 8, 10, 15, 12, 9, 6, 3) norm 8; charges (= coefficient of a_2) {'-3': 8, '-2': 28, '-1': 56, '0': 56, '1': 56, '2': 28, '3': 8}
+E3: c_3 = (1/3, 0, 2/3, 0, 0, 0, 0, 0); norm 2/3; smallest integer multiple 3; charges on roots of E3 {'-1': 2, '0': 4, '1': 2}; on all 240 (pairing) {'-1': 2, '-2/3': 27, '-1/3': 54, '0': 74, '1/3': 54, '2/3': 27, '1': 2}
+     E8's own coweight omega_3 = (7, 10, 14, 20, 16, 12, 8, 4) norm 14; charges (= coefficient of a_3) {'-4': 7, '-3': 14, '-2': 35, '-1': 42, '0': 44, '1': 42, '2': 35, '3': 14, '4': 7}
+E4: c_4 = (2/5, 3/5, 4/5, 6/5, 0, 0, 0, 0); norm 6/5; smallest integer multiple 5; charges on roots of E4 {'-1': 6, '0': 8, '1': 6}; on all 240 (pairing) {'-6/5': 5, '-1': 6, '-4/5': 15, '-3/5': 20, '-2/5': 30, '-1/5': 30, '0': 28, '1/5': 30, '2/5': 30, '3/5': 20, '4/5': 15, '1': 6, '6/5': 5}
+     E8's own coweight omega_4 = (10, 15, 20, 30, 24, 18, 12, 6) norm 30; charges (= coefficient of a_4) {'-6': 5, '-5': 6, '-4': 15, '-3': 20, '-2': 30, '-1': 30, '0': 28, '1': 30, '2': 30, '3': 20, '4': 15, '5': 6, '6': 5}
+E5: c_5 = (1/2, 3/4, 1, 3/2, 5/4, 0, 0, 0); norm 5/4; smallest integer multiple 4; charges on roots of E5 {'-1': 10, '0': 20, '1': 10}; on all 240 (pairing) {'-5/4': 4, '-1': 10, '-3/4': 20, '-1/2': 30, '-1/4': 40, '0': 32, '1/4': 40, '1/2': 30, '3/4': 20, '1': 10, '5/4': 4}
+     E8's own coweight omega_5 = (8, 12, 16, 24, 20, 15, 10, 5) norm 20; charges (= coefficient of a_5) {'-5': 4, '-4': 10, '-3': 20, '-2': 30, '-1': 40, '0': 32, '1': 40, '2': 30, '3': 20, '4': 10, '5': 4}
+E6: c_6 = (2/3, 1, 4/3, 2, 5/3, 4/3, 0, 0); norm 4/3; smallest integer multiple 3; charges on roots of E6 {'-1': 16, '0': 40, '1': 16}; on all 240 (pairing) {'-4/3': 3, '-1': 16, '-2/3': 30, '-1/3': 48, '0': 46, '1/3': 48, '2/3': 30, '1': 16, '4/3': 3}
+     E8's own coweight omega_6 = (6, 9, 12, 18, 15, 12, 8, 4) norm 12; charges (= coefficient of a_6) {'-4': 3, '-3': 16, '-2': 30, '-1': 48, '0': 46, '1': 48, '2': 30, '3': 16, '4': 3}
+E7: c_7 = (1, 3/2, 2, 3, 5/2, 2, 3/2, 0); norm 3/2; smallest integer multiple 2; charges on roots of E7 {'-1': 27, '0': 72, '1': 27}; on all 240 (pairing) {'-3/2': 2, '-1': 27, '-1/2': 54, '0': 74, '1/2': 54, '1': 27, '3/2': 2}
+     E8's own coweight omega_7 = (4, 6, 8, 12, 10, 8, 6, 3) norm 6; charges (= coefficient of a_7) {'-3': 2, '-2': 27, '-1': 54, '0': 74, '1': 54, '2': 27, '3': 2}
+E8: c_8 = (2, 3, 4, 6, 5, 4, 3, 2); norm 2; smallest integer multiple 1; charges on roots of E8 {'-2': 1, '-1': 56, '0': 126, '1': 56, '2': 1}; on all 240 (pairing) {'-2': 1, '-1': 56, '0': 126, '1': 56, '2': 1}
+     E8's own coweight omega_8 = (2, 3, 4, 6, 5, 4, 3, 2) norm 2; charges (= coefficient of a_8) {'-2': 1, '-1': 56, '0': 126, '1': 56, '2': 1}
+c_8 = theta (highest root) exactly: True ; charges -2..2 with multiplicities {'-2': 1, '-1': 56, '0': 126, '1': 56, '2': 1}
+tick's bit g(alpha) = <W alpha, theta> == <alpha, W^-1 theta>: True ; W^-1 theta = (-2, -3, -4, -5, -4, -3, -2, -1) ; W theta = (0, 0, 0, 0, 0, 0, 0, -1) (= -alpha_8: True )
+  gain histogram: {'-2': 1, '-1': 56, '0': 126, '1': 56, '2': 1}
+b_A = sum x_n c_n (storey U(1)s): x = ['2', '3', '3', '-5/2', '-2', '-3/2', '-1', '-1/2']
+b_A = sum <b,alpha_n> omega_n  with <b, alpha_n> = [2, 3, 2, -6, 1, 1, 1, 1]  (E8's own coweights)
+-- <c_n, b_A>, W c_n, relation to c_m
+c_1: <c_n,b_A> = 1; W c_1 = (0, 0, 1/2, 0, 0, 0, 0, 0); equals +-c_m: []; fixed: False; <c_n, W c_n> = -1/4
+c_2: <c_n,b_A> = 3/2; W c_2 = (-1/2, -3/2, -3/2, -5/2, -2, -3/2, -1, -1/2); equals +-c_m: []; fixed: False; <c_n, W c_n> = -1/4
+c_3: <c_n,b_A> = 2; W c_3 = (-4/3, -4/3, -7/3, -10/3, -8/3, -2, -4/3, -2/3); equals +-c_m: []; fixed: False; <c_n, W c_n> = -1/9
+c_4: <c_n,b_A> = -3; W c_4 = (-1, -1, -1, -1, -4/5, -3/5, -2/5, -1/5); equals +-c_m: []; fixed: False; <c_n, W c_n> = -1/25
+c_5: <c_n,b_A> = -5/2; W c_5 = (0, 0, 0, 0, -1, -3/4, -1/2, -1/4); equals +-c_m: []; fixed: False; <c_n, W c_n> = -1/16
+c_6: <c_n,b_A> = -2; W c_6 = (0, 0, 0, 0, 0, -1, -2/3, -1/3); equals +-c_m: []; fixed: False; <c_n, W c_n> = -1/9
+c_7: <c_n,b_A> = -3/2; W c_7 = (0, 0, 0, 0, 0, 0, -1, -1/2); equals +-c_m: []; fixed: False; <c_n, W c_n> = -1/4
+c_8: <c_n,b_A> = -1; W c_8 = (0, 0, 0, 0, 0, 0, 0, -1); equals +-c_m: []; fixed: False; <c_n, W c_n> = -1
+W^k c_n = +-c_m for some k in 1..30: {1: [(15, 1, 1), (30, 1, 1)], 2: [(10, 2, 1), (20, 2, 1), (30, 2, 1)], 3: [(15, 3, 1), (30, 3, 1)], 4: [(30, 4, 1)], 5: [(30, 5, 1)], 6: [(30, 6, 1)], 7: [(30, 7, 1)], 8: [(30, 8, 1)]}
+== 1b. In the old labels (CRY-213): Y, T3, colour wires alpha_1 alpha_3, B-L, generation vectors E_a of run 1829
+Q = Y + T3 vs the tower's electric form: True ; |Y|^2 5/6 |T3|^2 1/2 |B-L|^2 4/3 |Q|^2 4/3
+<Y,T3>, <Y,N1>, <Y,N3>, <Y,N2>: 0 0 0 0 ; <BL,Y>, <BL,T3>, <BL,N1>, <BL,N3>: 2/3 0 0 0
+Y / c_4 componentwise: ['-5/6', '-5/6', '-5/6', '-5/6', 'None', 'None', 'None', 'None'] ; Y = lambda c_4? True
+rank of {N1,N3,T3,Y,BL,E1,E2,E3}: 8
+rank of run 1829's basis {N1,N3,T3,Y,BL,a7,a8,theta}: 8
+c_1 = 0 Y + 0 T3 + ['1/2', '0'].(N1,N3) + 0 (B-L)_perp + room-rest (norm 0); room part norm 0
+     in run 1829 basis {'N1': '1/2'}; in {..E1,E2,E3} {'colour_a1(N1)': '1/2'}
+c_2 = 0 Y + 1 T3 + ['0', '0'].(N1,N3) + 0 (B-L)_perp + room-rest (norm 0); room part norm 0
+     in run 1829 basis {'T3': '1'}; in {..E1,E2,E3} {'T3': '1'}
+c_3 = 0 Y + 0 T3 + ['1/3', '2/3'].(N1,N3) + 0 (B-L)_perp + room-rest (norm 0); room part norm 0
+     in run 1829 basis {'N1': '1/3', 'N3': '2/3'}; in {..E1,E2,E3} {'colour_a1(N1)': '1/3', 'colour_a3(N3)': '2/3'}
+c_4 = -6/5 Y + 0 T3 + ['0', '0'].(N1,N3) + 0 (B-L)_perp + room-rest (norm 0); room part norm 0
+     in run 1829 basis {'Y': '-6/5'}; in {..E1,E2,E3} {'Y': '-6/5'}
+c_5 = 0 Y + 0 T3 + ['0', '0'].(N1,N3) + -5/4 (B-L)_perp + room-rest (norm 0); room part norm 5/4
+     in run 1829 basis {'Y': '1', 'B-L': '-5/4'}; in {..E1,E2,E3} {'Y': '1', 'B-L': '-5/4'}
+c_6 = 0 Y + 0 T3 + ['0', '0'].(N1,N3) + 0 (B-L)_perp + room-rest (norm 4/3); room part norm 4/3
+     in run 1829 basis {'a7': '-1', 'a8': '-2/3', 'theta': '1/3'}; in {..E1,E2,E3} {'T3': '-2/3', 'Y': '2/3', 'B-L': '-1/3', 'E_1': '4/3'}
+c_7 = 0 Y + 0 T3 + ['0', '0'].(N1,N3) + 0 (B-L)_perp + room-rest (norm 3/2); room part norm 3/2
+     in run 1829 basis {'a8': '-1', 'theta': '1/2'}; in {..E1,E2,E3} {'T3': '-1', 'Y': '1', 'B-L': '-1/2', 'E_1': '1/2', 'E_2': '3/2'}
+c_8 = 0 Y + 0 T3 + ['0', '0'].(N1,N3) + 0 (B-L)_perp + room-rest (norm 2); room part norm 2
+     in run 1829 basis {'theta': '1'}; in {..E1,E2,E3} {'T3': '-2', 'Y': '2', 'B-L': '-1', 'E_1': '1', 'E_2': '1', 'E_3': '2'}
+== 1c. In the tick's frame (reading A, CRY-975/978; lib_batch9.load_reading_a)
+[gamma printed below]
+Y'v = b/6: True ; T3'v = gamma/2 or -gamma/2: False |T3'|^2 1/2 |Y'|^2 5/6
+orthogonality still/turning: <b,c'_a>: ['0', '0', '0', '0', '0']  ring vectors c'_a sum: ['0', '0', '0'] ... rank of c': 4
+gamma_A = 2 T3_A = (1, 2, 2, 3, 2, 2, 1, 1) is a root: True
+c_1: norm 1/2 = b-part 1/30 + gamma-part 0 + colour-plane part 1/6 + turning-five part 3/10 (sum 1/2); along b: 1/30 b = 1/5 Y'v
+c_2: norm 1/2 = b-part 3/40 + gamma-part 1/8 + colour-plane part 0 + turning-five part 3/10 (sum 1/2); along b: 1/20 b = 3/10 Y'v
+c_3: norm 2/3 = b-part 2/15 + gamma-part 0 + colour-plane part 2/9 + turning-five part 14/45 (sum 2/3); along b: 1/15 b = 2/5 Y'v
+c_4: norm 6/5 = b-part 3/10 + gamma-part 9/50 + colour-plane part 8/25 + turning-five part 2/5 (sum 6/5); along b: -1/10 b = -3/5 Y'v
+c_5: norm 5/4 = b-part 5/24 + gamma-part 1/8 + colour-plane part 7/24 + turning-five part 5/8 (sum 5/4); along b: -1/12 b = -1/2 Y'v
+c_6: norm 4/3 = b-part 2/15 + gamma-part 2/9 + colour-plane part 2/9 + turning-five part 34/45 (sum 4/3); along b: -1/15 b = -2/5 Y'v
+c_7: norm 3/2 = b-part 3/40 + gamma-part 1/8 + colour-plane part 1/2 + turning-five part 4/5 (sum 3/2); along b: -1/20 b = -3/10 Y'v
+c_8: norm 2 = b-part 1/30 + gamma-part 1/2 + colour-plane part 2/3 + turning-five part 4/5 (sum 2); along b: -1/30 b = -1/5 Y'v
+== 2. E9 and E10
+E9: det Cartan = 0 ; delta = theta + alpha_9 pairs with alpha_1..alpha_9: [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)] ; <delta,delta> = 0
+E10: det Cartan = -1 (unimodular); coweight of node 9 in E10 = (-4, -6, -8, -12, -10, -8, -6, -4, -2, -1) norm -2 ; coweight of node 10 = (-2, -3, -4, -6, -5, -4, -3, -2, -1, 0) norm 0
+n_1 = -delta: True ; c(9 in E10) = n_1 + n_2: True ; <c, delta>: 1
+level of simple roots of E9 read by the E10 vector: ['0', '0', '0', '0', '0', '0', '0', '0', '1'] (alpha_9 = delta - theta has level 1, E8's have 0)
+== 2b. dual basis of the k links: G = I - J (diag 0, off-diag -1); n_j^* = n_j - N/(k-1)
+k=2: n_j^* = n_j - N/1; norm 0 (null); sum_j n_j^* = -N/1, norm -2; in L_k itself: True; formula ok True
+k=3: n_j^* = n_j - N/2; norm 1/2 (space-like); sum_j n_j^* = -N/2, norm -3/2; in L_k itself: False; formula ok True
+k=4: n_j^* = n_j - N/3; norm 2/3 (space-like); sum_j n_j^* = -N/3, norm -4/3; in L_k itself: False; formula ok True
+k=5: n_j^* = n_j - N/4; norm 3/4 (space-like); sum_j n_j^* = -N/4, norm -5/4; in L_k itself: False; formula ok True
+k=6: n_j^* = n_j - N/5; norm 4/5 (space-like); sum_j n_j^* = -N/5, norm -6/5; in L_k itself: False; formula ok True
+k=7: n_j^* = n_j - N/6; norm 5/6 (space-like); sum_j n_j^* = -N/6, norm -7/6; in L_k itself: False; formula ok True
+k=8: n_j^* = n_j - N/7; norm 6/7 (space-like); sum_j n_j^* = -N/7, norm -8/7; in L_k itself: False; formula ok True
+== 3. The new node's coweight in E_(8+k), in the basis (E8, links), against the dual n_k^*
+E10 (k=2): coweight of node 10 = (-2, -3, -4, -6, -5, -4, -3, -2, -1, 0); E8 part (0, 0, 0, 0, 0, 0, 0, 0); link coefficients (1, 0); norm 0 (null); = -n_k^* exactly: True; pairings with n_1..n_k (0, -1); in the lattice: True; det Cartan -1
+E11 (k=3): coweight of node 11 = (-1, -3/2, -2, -3, -5/2, -2, -3/2, -1, -1/2, 0, 1/2); E8 part (0, 0, 0, 0, 0, 0, 0, 0); link coefficients (1/2, 1/2, -1/2); norm 1/2 (space-like); = -n_k^* exactly: True; pairings with n_1..n_k (0, 0, -1); in the lattice: False; det Cartan -2
+E12 (k=4): coweight of node 12 = (-2/3, -1, -4/3, -2, -5/3, -4/3, -1, -2/3, -1/3, 0, 1/3, 2/3); E8 part (0, 0, 0, 0, 0, 0, 0, 0); link coefficients (1/3, 1/3, 1/3, -2/3); norm 2/3 (space-like); = -n_k^* exactly: True; pairings with n_1..n_k (0, 0, 0, -1); in the lattice: False; det Cartan -3
+E13 (k=5): coweight of node 13 = (-1/2, -3/4, -1, -3/2, -5/4, -1, -3/4, -1/2, -1/4, 0, 1/4, 1/2, 3/4); E8 part (0, 0, 0, 0, 0, 0, 0, 0); link coefficients (1/4, 1/4, 1/4, 1/4, -3/4); norm 3/4 (space-like); = -n_k^* exactly: True; pairings with n_1..n_k (0, 0, 0, 0, -1); in the lattice: False; det Cartan -4
+E14 (k=6): coweight of node 14 = (-2/5, -3/5, -4/5, -6/5, -1, -4/5, -3/5, -2/5, -1/5, 0, 1/5, 2/5, 3/5, 4/5); E8 part (0, 0, 0, 0, 0, 0, 0, 0); link coefficients (1/5, 1/5, 1/5, 1/5, 1/5, -4/5); norm 4/5 (space-like); = -n_k^* exactly: True; pairings with n_1..n_k (0, 0, 0, 0, 0, -1); in the lattice: False; det Cartan -5
+E15 (k=7): coweight of node 15 = (-1/3, -1/2, -2/3, -1, -5/6, -2/3, -1/2, -1/3, -1/6, 0, 1/6, 1/3, 1/2, 2/3, 5/6); E8 part (0, 0, 0, 0, 0, 0, 0, 0); link coefficients (1/6, 1/6, 1/6, 1/6, 1/6, 1/6, -5/6); norm 5/6 (space-like); = -n_k^* exactly: True; pairings with n_1..n_k (0, 0, 0, 0, 0, 0, -1); in the lattice: False; det Cartan -6
+E16 (k=8): coweight of node 16 = (-2/7, -3/7, -4/7, -6/7, -5/7, -4/7, -3/7, -2/7, -1/7, 0, 1/7, 2/7, 3/7, 4/7, 5/7, 6/7); E8 part (0, 0, 0, 0, 0, 0, 0, 0); link coefficients (1/7, 1/7, 1/7, 1/7, 1/7, 1/7, 1/7, -6/7); norm 6/7 (space-like); = -n_k^* exactly: True; pairings with n_1..n_k (0, 0, 0, 0, 0, 0, 0, -1); in the lattice: False; det Cartan -7
+-- nested: c(E_{8+k}) = -n_k^{*(k)}; in L_{k+1} the last storey's is -n_{k+1}^{*(k+1)}; the previous storey's c(E_{8+k}) as a vector of L_{k+1}: 
+k=2: c_(E_10) seen in L_3: norm 0, pairs -1 with n_3; minus the democratic -n_k^*(k+1): difference norm 1/2, difference = (1/2) (N_3 - 3 n_3-ish)?
+k=3: c_(E_11) seen in L_4: norm 1/2, pairs -1/2 with n_4; minus the democratic -n_k^*(k+1): difference norm 1/6, difference = (1/6) (N_4 - 4 n_4-ish)?
+k=4: c_(E_12) seen in L_5: norm 2/3, pairs -1/3 with n_5; minus the democratic -n_k^*(k+1): difference norm 1/12, difference = (1/12) (N_5 - 5 n_5-ish)?
+k=5: c_(E_13) seen in L_6: norm 3/4, pairs -1/4 with n_6; minus the democratic -n_k^*(k+1): difference norm 1/20, difference = (1/20) (N_6 - 6 n_6-ish)?
+k=6: c_(E_14) seen in L_7: norm 4/5, pairs -1/5 with n_7; minus the democratic -n_k^*(k+1): difference norm 1/30, difference = (1/30) (N_7 - 7 n_7-ish)?
+k=7: c_(E_15) seen in L_8: norm 5/6, pairs -1/6 with n_8; minus the democratic -n_k^*(k+1): difference norm 1/42, difference = (1/42) (N_8 - 8 n_8-ish)?
+== 4. Sums: E8 rho^vee; sum of storey c_n; Weyl vectors of E_(8+k) in the split basis
+sum of E8's coweights = rho^vee: (46, 68, 91, 135, 110, 84, 57, 29) norm 620 ; charges = heights: True
+sum of the storey c_n (intrinsic): (27/5, 147/20, 49/5, 137/10, 125/12, 22/3, 9/2, 2) norm 179/20 ; charges on roots (hist): {'-69/20': 1, '-17/5': 1, '-197/60': 1, '-37/12': 1, '-59/20': 1, '-29/10': 1, '-57/20': 1, '-17/6': 1, '-77/30': 1, '-151/60': 1, '-5/2': 1, '-37/15': 1, '-49/20': 1, '-12/5': 1, '-7/3': 1, '-139/60': 1, '-34/15': 1, '-133/60': 1, '-32/15': 1, '-127/60': 1, '-31/15': 1, '-121/60': 2, '-2': 1, '-59/30': 1, '-39/20': 2, '-19/10': 2, '-113/60': 2, '-37/20': 1, '-53/30': 1, '-103/60': 1, '-101/60': 1, '-47/30': 2, '-31/20': 1, '-91/60': 2, '-3/2': 1, '-29/20': 1, '-43/30': 2, '-7/5': 1, '-83/60': 2, '-4/3': 2, '-79/60': 1, '-77/60': 1, '-19/15': 1, '-37/30': 1, '-71/60': 2, '-17/15': 2, '-67/60': 1, '-13/12': 1, '-16/15': 2, '-21/20': 1, '-61/60': 1, '-1': 2, '-59/60': 1, '-29/30': 1, '-19/20': 3, '-14/15': 2, '-9/10': 1, '-53/60': 3, '-5/6': 2, '-49/60': 1, '-47/60': 1, '-23/30': 1, '-43/60': 1, '-41/60': 1, '-19/30': 1, '-37/60': 2, '-3/5': 1, '-7/12': 1, '-17/30': 2, '-11/20': 2, '-31/60': 1, '-1/2': 2, '-9/20': 3, '-13/30': 2, '-23/60': 2, '-11/30': 1, '-1/3': 2, '-19/60': 1, '-1/4': 1, '-7/30': 1, '-1/5': 1, '-11/60': 1, '-1/6': 1, '-2/15': 1, '-7/60': 2, '-1/10': 1, '-1/15': 1, '-1/20': 3, '-1/60': 1, '1/60': 1, '1/20': 3, '1/15': 1, '1/10': 1, '7/60': 2, '2/15': 1, '1/6': 1, '11/60': 1, '1/5': 1, '7/30': 1, '1/4': 1, '19/60': 1, '1/3': 2, '11/30': 1, '23/60': 2, '13/30': 2, '9/20': 3, '1/2': 2, '31/60': 1, '11/20': 2, '17/30': 2, '7/12': 1, '3/5': 1, '37/60': 2, '19/30': 1, '41/60': 1, '43/60': 1, '23/30': 1, '47/60': 1, '49/60': 1, '5/6': 2, '53/60': 3, '9/10': 1, '14/15': 2, '19/20': 3, '29/30': 1, '59/60': 1, '1': 2, '61/60': 1, '21/20': 1, '16/15': 2, '13/12': 1, '67/60': 1, '17/15': 2, '71/60': 2, '37/30': 1, '19/15': 1, '77/60': 1, '79/60': 1, '4/3': 2, '83/60': 2, '7/5': 1, '43/30': 2, '29/20': 1, '3/2': 1, '91/60': 2, '31/20': 1, '47/30': 2, '101/60': 1, '103/60': 1, '53/30': 1, '37/20': 1, '113/60': 2, '19/10': 2, '39/20': 2, '59/30': 1, '2': 1, '121/60': 2, '31/15': 1, '127/60': 1, '32/15': 1, '133/60': 1, '34/15': 1, '139/60': 1, '7/3': 1, '12/5': 1, '49/20': 1, '37/15': 1, '5/2': 1, '151/60': 1, '77/30': 1, '17/6': 1, '57/20': 1, '29/10': 1, '59/20': 1, '37/12': 1, '197/60': 1, '17/5': 1, '69/20': 1}
+E10: Weyl vector rho: E8 part = rho_E8 (True); link coefficients (31, 30); norm -1240
+      S_k-symmetrised: rho_E8 + t N_k with t = 61/2; norm -2481/2; <rho, u_k> = -93; <rho, N_k> = -61; <rho,theta> = 29
+E11: Weyl vector rho: E8 part = rho_E8 (True); link coefficients (33/2, 31/2, 29/2); norm -1639/2
+      S_k-symmetrised: rho_E8 + t N_k with t = 31/2; norm -1643/2; <rho, u_k> = -128; <rho, N_k> = -93; <rho,theta> = 29
+E12: Weyl vector rho: E8 part = rho_E8 (True); link coefficients (12, 11, 10, 9); norm -698
+      S_k-symmetrised: rho_E8 + t N_k with t = 21/2; norm -703; <rho, u_k> = -165; <rho, N_k> = -126; <rho,theta> = 29
+E13: Weyl vector rho: E8 part = rho_E8 (True); link coefficients (10, 9, 8, 7, 6); norm -650
+      S_k-symmetrised: rho_E8 + t N_k with t = 8; norm -660; <rho, u_k> = -204; <rho, N_k> = -160; <rho,theta> = 29
+E14: Weyl vector rho: E8 part = rho_E8 (True); link coefficients (9, 8, 7, 6, 5, 4); norm -630
+      S_k-symmetrised: rho_E8 + t N_k with t = 13/2; norm -1295/2; <rho, u_k> = -245; <rho, N_k> = -195; <rho,theta> = 29
+E15: Weyl vector rho: E8 part = rho_E8 (True); link coefficients (17/2, 15/2, 13/2, 11/2, 9/2, 7/2, 5/2); norm -1245/2
+      S_k-symmetrised: rho_E8 + t N_k with t = 11/2; norm -1301/2; <rho, u_k> = -288; <rho, N_k> = -231; <rho,theta> = 29
+E16: Weyl vector rho: E8 part = rho_E8 (True); link coefficients (58/7, 51/7, 44/7, 37/7, 30/7, 23/7, 16/7, 9/7); norm -4344/7
+      S_k-symmetrised: rho_E8 + t N_k with t = 67/14; norm -4638/7; <rho, u_k> = -333; <rho, N_k> = -268; <rho,theta> = 29
+== 5. U(1)s in other chains
+E9: Cartan singular; complement of E7 and the tail node 9 is spanned by alpha_8 and delta (rank 2 with a null direction)
+E10: U(1) orthogonal to E7 and the tail A2 = coweight of node 8: norm -6; u_k = [Fraction(1, 1)] x it: proportional True; norm u_k = -6
+E11: U(1) orthogonal to E7 and the tail A3 = coweight of node 8: norm -4; u_k = [Fraction(2, 1)] x it: proportional True; norm u_k = -16
+E12: U(1) orthogonal to E7 and the tail A4 = coweight of node 8: norm -10/3; u_k = [Fraction(3, 1)] x it: proportional True; norm u_k = -30
+E13: U(1) orthogonal to E7 and the tail A5 = coweight of node 8: norm -3; u_k = [Fraction(4, 1)] x it: proportional True; norm u_k = -48
+E14: U(1) orthogonal to E7 and the tail A6 = coweight of node 8: norm -14/5; u_k = [Fraction(5, 1)] x it: proportional True; norm u_k = -70
+E15: U(1) orthogonal to E7 and the tail A7 = coweight of node 8: norm -8/3; u_k = [Fraction(6, 1)] x it: proportional True; norm u_k = -96
+E16: U(1) orthogonal to E7 and the tail A8 = coweight of node 8: norm -18/7; u_k = [Fraction(7, 1)] x it: proportional True; norm u_k = -126
+roots with <alpha,b> = 0: 28 (= 2 + 6 + 20 : A1 x A2 x A4); rank of their span: 7 ; b pairs 0 with all of them; |b|^2 = 30
+indices: det(E7) x det(A1) / det(E8) = 2*2/1 -> index 2 ; A7 x A1: 8*2 -> 4; A4 x A4: 5*5 -> 5;  A1 x A2 x A4 (rank 7): 2*3*5 = 30 = |b|^2: the sublattice they span (rank 7) and Z b have glue giving index 1 over E8:  30 x 30 /1 -> 30 = index^2? (indices: sqrt(2*3*5*30)=30)
+reading A: still A4 roots c_i - c_j: <colour roots, b> = {Fraction(0, 1)} ; <gamma, b> = 0 ; so b is the U(1) of A2 x A1 inside the still A4 (the hypercharge Y' = b/6): fixed by the 3-clock and the 2-clock, the day's reading f = <., b>
+reading B: A4 on nodes 1,2,3,4 contains A2(1,3) x A1(2); U(1) left = c_4: [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)] ; Y = lambda c_4 with lambda = -5/6 -5/6 -5/6 -5/6
+== 6. extras
+Gram of the eight storey U(1)s c_1..c_8: diagonal ['1/2', '1/2', '2/3', '6/5', '5/4', '4/3', '3/2', '2'] ; all off-diagonal zero: True (c_m is orthogonal to alpha_1..alpha_(m-1), which span c_n for n<m)
+diagonal = (C_n^-1)_nn; for n >= 4 it is (10-n)/(9-n): ['6/5', '5/4', '4/3', '3/2', '2'] ['6/5', '5/4', '4/3', '3/2', '2']
+period of c_n under W (smallest k with W^k c_n = c_n): {1: 15, 2: 10, 3: 15, 4: 30, 5: 30, 6: 30, 7: 30, 8: 30} ; so c_1, c_3 are fixed by W^15 = s_gamma, c_2 by W^10, the rest only by W^30 = 1; none by W
+tick-frame split sums equal the norms: True
+copy 1 (16 roots): charges of c_5, c_6, c_7, c_8: {5: ['-1/4', '-5/4', '3/4'], 6: ['1'], 7: ['0'], 8: ['0']}
+copy 2 (16 roots): charges of c_5, c_6, c_7, c_8: {5: ['-1/4', '-5/4', '3/4'], 6: ['-1/3'], 7: ['1'], 8: ['0']}
+copy 3 (16 roots): charges of c_5, c_6, c_7, c_8: {5: ['-1/4', '-5/4', '3/4'], 6: ['-1/3'], 7: ['-1/2'], 8: ['1']}
+copy 4 (16 roots): charges of c_5, c_6, c_7, c_8: {5: ['-1/4', '-5/4', '3/4'], 6: ['-1/3'], 7: ['-1/2'], 8: ['-1']}
+g_a = E_a - (T3 - Y)/2 - B-L/4: Gram {'11': '3/4', '12': '-1/4', '13': '-1/4', '22': '3/4', '23': '-1/4', '33': '3/4'} ; <g_a, c_5>: ['0', '0', '0'] ; <g_a, Y>, <g_a,T3>: [('0', '0'), ('0', '0'), ('0', '0')]
+c_6 = (4/3) g_1: True ; c_7 = g_1/2 + 3 g_2/2: True ; c_8 = g_1 + g_2 + 2 g_3: True
+c_5 / (5(B-L) - 4Y): ['-1/4'] ; |X|^2 = 20 ; c_5 = -(1/4)(5(B-L) - 4Y)
+== 6b. the whole stack of storey U(1)s up to E16 as vectors of (E8 | L_8); sum and norm
+sum over storeys E1..E8, E10..E10: E8 part norm 179/20, link part (1, 0) norm 0
+sum over storeys E1..E8, E10..E11: E8 part norm 179/20, link part (3/2, 1/2, -1/2) norm 1/2
+sum over storeys E1..E8, E10..E12: E8 part norm 179/20, link part (11/6, 5/6, -1/6, -2/3) norm 7/6
+sum over storeys E1..E8, E10..E13: E8 part norm 179/20, link part (25/12, 13/12, 1/12, -5/12, -3/4) norm 23/12
+sum over storeys E1..E8, E10..E14: E8 part norm 179/20, link part (137/60, 77/60, 17/60, -13/60, -11/20, -4/5) norm 163/60
+sum over storeys E1..E8, E10..E15: E8 part norm 179/20, link part (49/20, 29/20, 9/20, -1/20, -23/60, -19/30, -5/6) norm 71/20
+sum over storeys E1..E8, E10..E16: E8 part norm 179/20, link part (363/140, 223/140, 83/140, 13/140, -101/420, -103/210, -29/42, -6/7) norm 617/140
+coweight of node 8 in E_(8+k) (= the U(1) orthogonal to E7 and the tail A_k) = theta + 2N/(k-1) = theta - 2 sum_j n_j^* = c_8 + 2 sum_j (democratic U(1)s), k = 2..8: True
+E10's storey U(1) = coweight of node 10 = -delta (null): True ; and E9's level vector in E10 (node 9) = (-4, -6, -8, -12, -10, -8, -6, -4, -2, -1) = n_1 + n_2 (norm -2); delta pairs 1 with it
+E10: <rho, n_j> = ['-30', '-31'] (= -(29 + j): rho, a staircase, is not S_k-symmetric)
+E12: <rho, n_j> = ['-30', '-31', '-32', '-33'] (= -(29 + j): rho, a staircase, is not S_k-symmetric)
+E16: <rho, n_j> = ['-30', '-31', '-32', '-33', '-34', '-35', '-36', '-37'] (= -(29 + j): rho, a staircase, is not S_k-symmetric)
+coweight of node 9 (the frame number / level functional) in E_(8+k) == N_k/(k-1) = -sum_j n_j^* (S_k-symmetric, time-like), norm -k/(k-1): {2: (True, '-2'), 3: (True, '-3/2'), 4: (True, '-4/3'), 5: (True, '-5/4'), 6: (True, '-6/5'), 7: (True, '-7/6'), 8: (True, '-8/7')}
+E8 > E7 x A1 (theta): the A1 is spanned by theta = c_8: the top storey's U(1) is the Cartan of an SU(2), enhanced (norm 2 = a root): the only storey whose U(1) is a root; E7's c_7 has norm 3/2 (not a root): E7 > E6 x U(1) not enhanced. The other storeys' c_n are not roots; E4's c_4 (norm 6/5) is the A4's weight.

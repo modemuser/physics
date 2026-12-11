@@ -1,0 +1,145 @@
+Lean matrix sanity checks PASSED.
+
+=== Claim (b): central i (I_c) vs sgn(omega) J_time ===
+
+[axis (1,0,0)]
+  rank(P_mov) = 6, rank(P_stat) = 2
+  |[I_c, J_t16]| = 5.55e-16
+  |S16^2 - P_mov16| = 9.99e-16
+  |I_c + J_t16 S16| on FULL R^16 = 0.2500 (1.0 on static bands!)
+  |I_c + J_t16 S16| on MOVING subspace = 1.14e-15
+  Eigenmodes verified: i*J_t u = -sgn(theta) u for V u = e^{i theta} u (theta != 0,pi), and 0 on theta in {0,pi}.
+  run1790 vector e0: weight on static=0.2500, moving=0.7500
+  |[J_L, P_mov]| = 5.55e-16; |P_mov J_L P_mov - J_time| = 4.44e-16
+  |(i J_L) - (i J_time)| on full C^8 = 0.2500
+  |(i J_L) - S| on moving subspace = 0.0000
+  On axis: |<v_{-1}, J_L v_{+1}>| = 1.0000 (J_L maps theta=0 <-> theta=pi!)
+
+[axis (-1,0,0)]
+  rank(P_mov) = 6, rank(P_stat) = 2
+  |[I_c, J_t16]| = 5.55e-16
+  |S16^2 - P_mov16| = 9.99e-16
+  |I_c + J_t16 S16| on FULL R^16 = 0.2500 (1.0 on static bands!)
+  |I_c + J_t16 S16| on MOVING subspace = 1.14e-15
+  Eigenmodes verified: i*J_t u = -sgn(theta) u for V u = e^{i theta} u (theta != 0,pi), and 0 on theta in {0,pi}.
+  run1790 vector e0: weight on static=0.2500, moving=0.7500
+  |[J_L, P_mov]| = 5.55e-16; |P_mov J_L P_mov - J_time| = 1.50e+00
+  |(i J_L) - (i J_time)| on full C^8 = 1.7500
+  |(i J_L) - S| on moving subspace = 1.5000
+  On axis: |<v_{-1}, J_L v_{+1}>| = 1.0000 (J_L maps theta=0 <-> theta=pi!)
+
+[generic (0.8,-1.1,0.4)]
+  rank(P_mov) = 6, rank(P_stat) = 2
+  |[I_c, J_t16]| = 3.33e-16
+  |S16^2 - P_mov16| = 5.55e-16
+  |I_c + J_t16 S16| on FULL R^16 = 0.4510 (1.0 on static bands!)
+  |I_c + J_t16 S16| on MOVING subspace = 5.03e-16
+  Eigenmodes verified: i*J_t u = -sgn(theta) u for V u = e^{i theta} u (theta != 0,pi), and 0 on theta in {0,pi}.
+  run1790 vector e0: weight on static=0.1363, moving=0.8637
+  |[J_L, P_mov]| = 4.50e-01; |P_mov J_L P_mov - J_time| = 5.68e-01
+  |(i J_L) - (i J_time)| on full C^8 = 0.8778
+  |(i J_L) - S| on moving subspace = 0.7995
+
+=== Claim (c): BellOnThePair state read with J_time ===
+
+[axis (1,0,0)] weights: mov*mov=0.5625, mov*stat=0.1875, stat*mov=0.1875, stat*stat=0.0625
+  Forward (J_L, +J_R): |(J1-J2)psi_m|=1.5000, |(J1+J2)psi_m|=0.0000, identified weight=0.0000, Schmidt=[0. 0. 0.]
+  Backward (J_L, -J_R): |(J1-(-J2))psi_m|=0.0000, |(J1+(-J2))psi_m|=1.5000, identified weight=0.5625, Schmidt=[0.75 0.   0.  ]
+
+[axis (-1,0,0)] weights: mov*mov=0.5625, mov*stat=0.1875, stat*mov=0.1875, stat*stat=0.0625
+  Forward (J_L, +J_R): |(J1-J2)psi_m|=1.5000, |(J1+J2)psi_m|=0.0000, identified weight=0.0000, Schmidt=[0. 0. 0.]
+  Backward (J_L, -J_R): |(J1-(-J2))psi_m|=0.0000, |(J1+(-J2))psi_m|=1.5000, identified weight=0.5625, Schmidt=[0.75 0.   0.  ]
+
+[axis (0,1.3,0)] weights: mov*mov=0.5625, mov*stat=0.1875, stat*mov=0.1875, stat*stat=0.0625
+  Forward (J_L, +J_R): |(J1-J2)psi_m|=1.0607, |(J1+J2)psi_m|=1.0607, identified weight=0.2812, Schmidt=[0.45282 0.27605 0.     ]
+  Backward (J_L, -J_R): |(J1-(-J2))psi_m|=1.0607, |(J1+(-J2))psi_m|=1.0607, identified weight=0.2812, Schmidt=[0.45282 0.27605 0.     ]
+
+[generic (0.8,-1.1,0.4)] weights: mov*mov=0.5559, mov*stat=0.1969, stat*mov=0.1342, stat*stat=0.1130
+  Forward (J_L, +J_R): |(J1-J2)psi_m|=1.2127, |(J1+J2)psi_m|=0.8677, identified weight=0.1882, Schmidt=[0.39573 0.1778  0.     ]
+  Backward (J_L, -J_R): |(J1-(-J2))psi_m|=0.8677, |(J1+(-J2))psi_m|=1.2127, identified weight=0.3677, Schmidt=[0.59471 0.11831 0.     ]
+
+=== Claim (d): Light-band qubit on a cube axis ===
+
+[Axis x +1.0] light band real dim = 4
+  Rev           : leak=3.69e-15, |lin|=2.000, |anti|=6.22e-16
+  D2(Lx,Lx)     : leak=2.64e-15, |lin|=2.000, |anti|=5.37e-16
+  D2(Ly,Ly)     : leak=2.58e-15, |lin|=0.000, |anti|=2.00e+00
+  D2(Lz,Lz)     : leak=2.60e-15, |lin|=0.000, |anti|=2.00e+00
+  D2(Rx,Rx)     : leak=2.80e-15, |lin|=2.000, |anti|=5.11e-16
+  D2(Ry,Ry)     : leak=2.55e-15, |lin|=2.000, |anti|=6.65e-16
+  D2(Rz,Rz)     : leak=2.59e-15, |lin|=2.000, |anti|=5.83e-16
+  Rev D2(Ry,Ry) : leak=2.70e-15, |lin|=2.000, |anti|=6.00e-16
+  Rev D2(Rz,Rz) : leak=2.70e-15, |lin|=2.000, |anti|=5.72e-16
+  S8            : leak=3.56e-15, |lin|=2.000, |anti|=6.45e-16
+  Zfb           : leak=2.00e+00, |lin|=0.000, |anti|=2.50e-15
+  JL Zfb        : leak=2.00e+00, |lin|=0.000, |anti|=2.49e-15
+  Rev Zfb       : leak=2.00e+00, |lin|=0.000, |anti|=5.46e-16
+  Listed J-linear count=8/8; algebra dim (no explicit j)=8, (with j)=8, center dim=2
+  Pauli sigma_a = -J D2(R_a,R_a)|_E: |sx sy - J sz|=4.44e-16, |sx sy + J sz|=1.51e+00
+  S8|_E eigenvalues: [-1. -1. -1. -1.]
+  Rev|_E eigenvalues: [-1. -1. -1. -1.]
+  |S8|_E + I| = 3.0531133177191805e-16
+  |sigma_z - (E^T S8 E)| = 1.9279667577480981
+  |sigma_x - (E^T Rev E)| = 1.7709151209286784
+
+[Axis x -1.0] light band real dim = 4
+  Rev           : leak=3.19e-15, |lin|=2.000, |anti|=1.46e-15
+  D2(Lx,Lx)     : leak=2.49e-15, |lin|=2.000, |anti|=1.20e-15
+  D2(Rx,Rx)     : leak=2.55e-15, |lin|=2.000, |anti|=1.12e-15
+  D2(Ry,Ry)     : leak=2.31e-15, |lin|=2.000, |anti|=5.58e-16
+  D2(Rz,Rz)     : leak=2.38e-15, |lin|=2.000, |anti|=8.81e-16
+  Rev D2(Ry,Ry) : leak=2.55e-15, |lin|=2.000, |anti|=3.47e-16
+  Rev D2(Rz,Rz) : leak=2.48e-15, |lin|=2.000, |anti|=8.88e-16
+  S8            : leak=3.00e-15, |lin|=2.000, |anti|=1.32e-15
+  Listed J-linear count=8/8; algebra dim (no explicit j)=8, (with j)=8, center dim=2
+  Pauli sigma_a = -J D2(R_a,R_a)|_E: |sx sy - J sz|=1.22e-15, |sx sy + J sz|=1.49e+00
+
+[Axis x +2.5] light band real dim = 4
+  Rev           : leak=1.22e-15, |lin|=2.000, |anti|=1.03e-15
+  D2(Lx,Lx)     : leak=1.10e-15, |lin|=2.000, |anti|=9.86e-16
+  D2(Rx,Rx)     : leak=1.10e-15, |lin|=2.000, |anti|=1.09e-15
+  D2(Ry,Ry)     : leak=9.64e-16, |lin|=2.000, |anti|=7.17e-16
+  D2(Rz,Rz)     : leak=1.08e-15, |lin|=2.000, |anti|=6.18e-16
+  Rev D2(Ry,Ry) : leak=1.16e-15, |lin|=2.000, |anti|=7.33e-16
+  Rev D2(Rz,Rz) : leak=1.08e-15, |lin|=2.000, |anti|=5.88e-16
+  S8            : leak=9.11e-16, |lin|=2.000, |anti|=1.04e-15
+  Listed J-linear count=8/8; algebra dim (no explicit j)=8, (with j)=8, center dim=2
+  Pauli sigma_a = -J D2(R_a,R_a)|_E: |sx sy - J sz|=9.71e-16, |sx sy + J sz|=1.51e+00
+
+[Axis y +1.0] light band real dim = 4
+  Rev           : leak=3.10e-15, |lin|=2.000, |anti|=1.22e-15
+  D2(Lx,Lx)     : leak=2.20e-15, |lin|=0.000, |anti|=2.00e+00
+  D2(Rx,Rx)     : leak=2.41e-15, |lin|=2.000, |anti|=1.20e-15
+  D2(Ry,Ry)     : leak=2.37e-15, |lin|=2.000, |anti|=1.23e-15
+  D2(Rz,Rz)     : leak=2.37e-15, |lin|=2.000, |anti|=1.25e-15
+  Rev D2(Ry,Ry) : leak=2.24e-15, |lin|=2.000, |anti|=1.28e-15
+  Rev D2(Rz,Rz) : leak=2.23e-15, |lin|=2.000, |anti|=1.28e-15
+  S8            : leak=2.92e-15, |lin|=2.000, |anti|=1.28e-15
+  Listed J-linear count=7/8; algebra dim (no explicit j)=4, (with j)=8, center dim=2
+  Pauli sigma_a = -J D2(R_a,R_a)|_E: |sx sy - J sz|=8.88e-16, |sx sy + J sz|=1.29e+00
+
+[Axis z +1.0] light band real dim = 4
+  Rev           : leak=5.17e-15, |lin|=2.000, |anti|=1.11e-15
+  D2(Lx,Lx)     : leak=3.86e-15, |lin|=0.000, |anti|=2.00e+00
+  D2(Rx,Rx)     : leak=3.77e-15, |lin|=2.000, |anti|=7.83e-16
+  D2(Ry,Ry)     : leak=3.79e-15, |lin|=2.000, |anti|=7.07e-16
+  D2(Rz,Rz)     : leak=3.88e-15, |lin|=2.000, |anti|=7.99e-16
+  Rev D2(Ry,Ry) : leak=3.67e-15, |lin|=2.000, |anti|=7.79e-16
+  Rev D2(Rz,Rz) : leak=3.57e-15, |lin|=2.000, |anti|=7.73e-16
+  S8            : leak=5.06e-15, |lin|=2.000, |anti|=1.04e-15
+  Listed J-linear count=7/8; algebra dim (no explicit j)=4, (with j)=8, center dim=2
+  Pauli sigma_a = -J D2(R_a,R_a)|_E: |sx sy - J sz|=9.99e-16, |sx sy + J sz|=1.65e+00
+
+[Light-band Renou check]
+  Check D2(R_y,R_y) leakage on ER: 2.37112154152547e-15
+  Check D2(L_a,L_a) leakage on ER: [np.float64(2e-15), np.float64(2e-15), np.float64(2e-15)]
+  On ER with +jR D2(L_a,L_a): |sx sy - jR sz| = 8.881784197001252e-16
+  sigma[0]: |M - M^H|=1.24e-16, |M^2 - I|=3.81e-16
+  sigma[1]: |M - M^H|=4.58e-16, |M^2 - I|=2.29e-16
+  sigma[2]: |M - M^H|=1.67e-16, |M^2 - I|=6.71e-16
+  sigma[3]: |M - M^H|=2.40e-16, |M^2 - I|=1.78e-15
+  sigma[4]: |M - M^H|=3.38e-16, |M^2 - I|=1.78e-15
+  sigma[5]: |M - M^H|=2.22e-16, |M^2 - I|=1.78e-15
+  Renou functional with tower light-band Pauli ops sigma_a: T = 8.485281374239, 6*sqrt(2) = 8.485281374239
+
+ALL CLAIMS (b), (c), (d) CHECKS COMPLETE.

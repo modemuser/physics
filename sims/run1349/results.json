@@ -1,0 +1,227 @@
+{
+ "run": 1349,
+ "status": "a page to look with; numbers are Lean's or run 1346's; the day is put in",
+ "asserts_checks_stack": [
+  {
+   "what": "E0 holds no root; E1 holds exactly the root of node 1 and its opposite",
+   "against": "Zero.storey_zero, Zero.storey_one'",
+   "kind": "Lean"
+  },
+  {
+   "what": "the first ceiling is +1 on the root, -1 on its opposite",
+   "against": "Zero.ceiling_chi, Zero.ceiling_neg_chi",
+   "kind": "Lean"
+  },
+  {
+   "what": "for every run of 1 to 24 ticks and every count of root ticks: alpha + omega = 1; mean = omega - alpha; 4 alpha omega = 1 - mean^2",
+   "against": "Zero.shares_add, Zero.mean_eq, Zero.four_alpha_omega_mean (Lean: every run; here 24 sizes)",
+   "kind": "Lean"
+  },
+  {
+   "what": "the run (root, root, opposite): shares 2/3 and 1/3, product 2/9",
+   "against": "Zero.run_three, Zero.product_third",
+   "kind": "Lean"
+  },
+  {
+   "what": "all root: product 0, mean +1; all opposite: mean -1",
+   "against": "Zero.product_all_r, Zero.product_all_neg",
+   "kind": "Lean"
+  },
+  {
+   "what": "delta = (2,3,4,6,5,4,3,2,1) is in the kernel of the nine-node form, length 0",
+   "against": "Nine.C9_delta, Nine.delta_marks",
+   "kind": "Lean"
+  },
+  {
+   "what": "the entries of delta add to 30; its first eight are the top root",
+   "against": "Nine.delta_sum, Nine.delta_marks",
+   "kind": "Lean"
+  },
+  {
+   "what": "det of the nine-node form 0; det of E8's 1",
+   "against": "Nine.C9_det, Nine.E8_det",
+   "kind": "Lean"
+  },
+  {
+   "what": "alpha + n delta has length 2 and frame number n, for every root alpha and n = -3..3; 240 roots a frame",
+   "against": "Nine.root9_iff, Nine.frame_card, Nine.frameOf_ofPair, Nine.wOf_ofPair (Lean: every n; here n = -3..3)",
+   "kind": "Lean"
+  },
+  {
+   "what": "the nine-node length of a vector is E8's length of its E8 part (so never negative)",
+   "against": "Nine.form9_eq (3000 random vectors)",
+   "kind": "Lean"
+  },
+  {
+   "what": "the shift by a root keeps the nine-node length",
+   "against": "Nine.shiftBy_ofPair / mirror9_form (sample)",
+   "kind": "Lean"
+  },
+  {
+   "what": "the shift by a root beta sends alpha + n delta to alpha + (n + pairing(alpha, beta)) delta (all 240 betas; every fifth alpha; n = -1, 0, 2)",
+   "against": "Nine.shiftBy_ofPair (Lean: all)",
+   "kind": "Lean"
+  },
+  {
+   "what": "the top root as the day's shift: 1 up two frames, 56 up one, 126 stay, 56 down one, 1 down two",
+   "against": "Nine.frame_move_counts (re-export of Ground.grade_card)",
+   "kind": "Lean"
+  },
+  {
+   "what": "the same five counts for each of the 240 roots as the day's shift",
+   "against": "Nine: 'by transitivity of E8's Weyl group the counts are the same: not proved here'",
+   "kind": "computed"
+  },
+  {
+   "what": "from one point the 240 shifts by a root give 240 distinct next points (240 possible next frames)",
+   "against": "SpaceTwo.neighbours_card, SpaceTwo.nextFrame_card",
+   "kind": "Lean"
+  },
+  {
+   "what": "two days compose: the shifts by beta and gamma one after the other are the shift by beta + gamma (sample of 144 pairs; the sum is a vector of the lattice, not always a root)",
+   "against": "SpaceTwo.days_compose (Lean: for roots r, s the sum r + s)",
+   "kind": "computed"
+  },
+  {
+   "what": "a machine tick is a day and a tick within the day",
+   "against": "Time.dayAndTick",
+   "kind": "Lean"
+  },
+  {
+   "what": "for day lengths 6, 24, 30 and ticks 0..299: (day, tick within the day) fixes the tick; the day only goes up; d ticks later is the next day at the same place in the day",
+   "against": "Time.dayAndTick_injective, Time.day_arrow, Time.tick_in_day_lt (Lean: every d and t)",
+   "kind": "Lean"
+  },
+  {
+   "what": "the candidate day lengths 6 (the ring of three), 24 (the tower's), 30 (E8's own turn) are the ones the hand-back lists",
+   "against": "notes/storeys/time.json day_numbers_side_by_side",
+   "kind": "hand-back"
+  },
+  {
+   "what": "determinant of the ten-node form is -1",
+   "against": "Ten.det_C10",
+   "kind": "Lean"
+  },
+  {
+   "what": "deltaV has length 0; 2 deltaV + tenth has length -2",
+   "against": "Ten.nrm_delta, Ten.nrm_negVec",
+   "kind": "Lean"
+  },
+  {
+   "what": "length of a vector = E8's length of its E8 part less twice level times frame (level = tenth coefficient, frame = closing coefficient less level)",
+   "against": "Ten.nrm_eq (Lean: every vector; here 5000 random)",
+   "kind": "Lean"
+  },
+  {
+   "what": "adding k delta changes a length by -2 k level: at level nought nothing changes",
+   "against": "Ten.nrm_shift, Ten.nrm_shift_level_zero (sample)",
+   "kind": "Lean"
+  },
+  {
+   "what": "E8's vectors of length 2m number 240 sigma_3(m), m = 1..7 (240, 2160, 6720, 17520, 30240, 60480, 82560)",
+   "against": "run 1346 e8_vectors_by_norm",
+   "kind": "hand-back"
+  },
+  {
+   "what": "the table of roots by level 0..3 and frame -2..2: the formula 240 sigma_3(1 + level frame) matches all 20 cells",
+   "against": "run 1346 counts_by_norm_level_frame (computed, not Lean)",
+   "kind": "hand-back"
+  },
+  {
+   "what": "level 0: 240 in every frame; level 1, frames -1, 0, 1, 2: 1, 240, 2160, 6720",
+   "against": "run 1346 counts.length_2_roots",
+   "kind": "hand-back"
+  },
+  {
+   "what": "E9: roots reachable from frame 0 in 0..8 mirror steps recomputed: [240, 354, 414, 452, 480, 502, 520, 550, 578]",
+   "against": "run 1346 balls.from_frame0.E9",
+   "kind": "hand-back"
+  },
+  {
+   "what": "E10: roots reachable from frame 0 in 0..8 mirror steps recomputed: [240, 354, 528, 626, 752, 840, 946, 1044, 1170]",
+   "against": "run 1346 balls.from_frame0.E10",
+   "kind": "hand-back"
+  },
+  {
+   "what": "E8: the ball from the 240 never grows",
+   "against": "run 1346 balls.from_frame0.E8",
+   "kind": "hand-back"
+  },
+  {
+   "what": "the stored curves: E9 to k = 100, E10 to k = 86",
+   "against": "run 1346 balls",
+   "kind": "hand-back"
+  },
+  {
+   "what": "E9 gains about 16 a step (16 to 18 over the last five steps of k = 100)",
+   "against": "run 1346 fits",
+   "kind": "hand-back"
+  },
+  {
+   "what": "E10 at k = 86: 6793220 roots; consecutive ratio 1.1335",
+   "against": "run 1346 fits",
+   "kind": "hand-back"
+  }
+ ],
+ "asserts_checks_old": 77,
+ "top_root_move_counts": {
+  "-2": 1,
+  "-1": 56,
+  "0": 126,
+  "1": 56,
+  "2": 1
+ },
+ "web_table_levels_0_to_3_frames_minus2_to_2": [
+  [
+   240,
+   240,
+   240,
+   240,
+   240
+  ],
+  [
+   0,
+   1,
+   240,
+   2160,
+   6720
+  ],
+  [
+   0,
+   0,
+   240,
+   6720,
+   30240
+  ],
+  [
+   0,
+   0,
+   240,
+   17520,
+   82560
+  ]
+ ],
+ "page_bytes": 224321,
+ "top_root_index": 239,
+ "standard_model": {
+  "states": 248,
+  "roots": 240,
+  "wires": 8,
+  "multiplets": 99,
+  "copies": 4,
+  "members_per_copy": 16,
+  "grids_cells": [
+   50,
+   50,
+   50,
+   50,
+   25,
+   25
+  ],
+  "room_sign": 1
+ },
+ "node_verification": {
+  "checks_passed": 1508,
+  "note": "page script's pure functions and data run in node against sims/run1346/results.json"
+ }
+}

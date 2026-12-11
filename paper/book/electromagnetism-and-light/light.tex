@@ -1,0 +1,51 @@
+\section{A transverse helicity one band obeys Maxwell at leading order}\label{light}
+
+The coupled step is built on the walk of the chapter on quantum mechanics, one step on the eight links of a vertex: the Grover coin $S_8 = J/4 - 1$, then the hops along the four forward and the four backward links, each a rotation, then the exchange $\mathrm{Rev}$ of the two blocks of four. Call that step $V(k)$ at momentum $k$; it is $V^*$. Its bands hold more than the spin one half states, and this section looks at the ones that carry a vector. It finds a transverse band of helicity $\pm1$ whose fields obey Maxwell's vacuum equations at leading order, and then asks what crosses an event of two. The dip of Hong, Ou and Mandel decides that: this band, with the boson's sign carried, gives the dip exactly, while a lone chronon of spin one half gives a peak \mk{CRY-2044}.
+
+\paragraph{The bands of the step}
+The eight eigenvalues of $V(k)$ are
+
+\[+1,\quad -1,\quad e^{\pm i w},\quad e^{\pm i\vartheta},\quad -e^{\pm i\vartheta}, \qquad \cos w = \prod_a \cos\frac{k_a}{2}, \qquad \cos 2\vartheta = \prod_a \cos k_a ,\]
+
+all simple off the axes; on an axis $w = \vartheta = |k|/2$ exactly \mk{CRY-820}. The band $-e^{\mp i\vartheta}$ has $\mathrm{Rev} = +1$ and $S_8 = -1$. On it, computed exactly in the kernel dimensions at rational momenta and numerically for the labels off the axes, the states have helicity $+1$ and $-1$ and are transverse; the third state of the vector is longitudinal and does not move \mk{CRY-820}. At small momentum the phase is
+
+\[\vartheta = \frac{|k|}{2}\Big(1 - \frac{|k|^2\,\Sigma}{6}\Big), \qquad \Sigma = \sum_{a<b} n_a^2 n_b^2 ,\]
+
+with $n = k/|k|$ the direction: speed one half of a cube side a step, with a correction at relative order $|k|^2$ that depends on the direction \mk{CRY-820}. The chapter on what nobody has measured returns to it.
+
+\paragraph{Maxwell's vacuum equations at leading order}
+Take any $v \ne 0$ with $V(k)\,v = -e^{-i\omega} v$, $|k_a| \le 1$ and $0 < |\omega| < \pi/2$. Then the scalar part of $v$ vanishes, its three-vector part $F$ is not nought, and $\cos 2\omega = \cos k_0 \cos k_1 \cos k_2$. The carrier $(-1)^t$ is there because the band's eigenvalue lies near $-1$, not near $+1$, so the field flips sign each step; the equations below are for the envelope, with the carrier removed by hand. Write $E - iB = e^{i(k\cdot x - \omega t)}F$. Then, with light speed $c = \tfrac12$,
+
+\[\Big|\partial_t E - \tfrac12\,\nabla\times B\Big| \le \tfrac{5}{16}\,|k|^3\,\|F\|, \qquad \Big|\partial_t B + \tfrac12\,\nabla\times E\Big| \le \tfrac{5}{16}\,|k|^3\,\|F\|,\]
+
+and $|\nabla\cdot E|, |\nabla\cdot B| \le \tfrac14\,|k|^3\,\|F\|$. This is a theorem, and such states exist on every axis, in both circular polarisations \mk{CRY-805}. The terms of the equations are of first order in $|k|$, so the remainders are smaller by two orders: Maxwell's four vacuum equations hold at leading order. Beyond leading order the exact equations are false on this step. The theorem is for one plane wave at a time, and for the vacuum only: there is no charge and no current. Reading the real and imaginary parts of $F$ as $E$ and $B$ is a reading.
+
+\paragraph{The algebra of spin one}
+Separately, with the spin one matrices $(S_a)_{bc} = -i\,\epsilon_{abc}$ and $S\cdot k = \sum_a k_a S_a$,
+
+\[(S\cdot k)\,v = i\,(k \times v), \qquad (S\cdot k)^3 = (k\cdot k)\,(S\cdot k),\]
+
+so along $k$ there is one static mode and across $k$ two modes of eigenvalue $\pm|k|$. For real $k$, $E$, $B$, $\omega$ and $c$, with $F = E + iB$,
+
+\[\omega F = c\,(S\cdot k)\,F \iff \omega E = -c\,k\times B, \quad \omega B = c\,k\times E ,\]
+
+which are Maxwell's curl equations in Fourier form \mk{CRY-602}. This is matrix algebra. It rests on the assumption that each axis move of a walk is a left multiplication; the scattering walk, the lattice's own, does not realise that spin walk \mk{CRY-596}, and the Gauss part is not shown \mk{CRY-602}.
+
+\paragraph{What is not claimed}
+That the band with $S_8 = -1$ is light is a reading \mk{CRY-820}. The step has another moving pair, with helicities $\{+1, 0\}$ and $\{0, -1\}$ on an axis, a vector mixed with the scalar; it is not this band, and what it is has not been settled \mk{CRY-820}. Light as a pair of Weyl walkers is a published construction (Bisio, D'Ariano and Perinotti) \cite{bisio2016a}, and Maxwell's equations at small wave vector are published for that construction \cite{bisio2015a}. An earlier computation of a two-walker product, neutral, circularly polarised and light-like on a cube axis \mk{CRY-622}, is not used: it is a product of two walkers, not a band of the step, and its claim that a coupling of the hands can give it a mass was withdrawn, since no such coupling exists for that pair in three dimensions \mk{CRY-631}.
+
+On the four links a pair of Weyl walkers splits exactly as $3 + 1$; the three-component part closes on itself exactly when the relative momentum is nought, and there it obeys Maxwell's curl equations to first order in the momenta. The step's own band with $S_8 = -1$ is a different object from the pair: their bands differ along a face diagonal and at $(\pi, \pi, 0)$ (Lean \mk{CRY-876}).
+
+\paragraph{Light at a beam splitter}
+What crosses an event of two is tested by the dip of Hong, Ou and Mandel. Two quanta, one on each input of an event, leave on different outputs with chance
+
+\[P_c = \tfrac12\big(1 \mp |\langle 1|2\rangle|^2\big)\]
+
+for bosons and for fermions, $\tfrac12$ for quanta that can be told apart (computed exactly \mk{CRY-2043}). Light as this band, the spin-one band with $S_8 = -1$ with the boson's sign carried, gives $P_c = (1 - |\langle1|2\rangle|^2)/2$: the dip, with visibility $V = 1$ exactly. Light as a lone chronon, the walker's four numbers with spin one half and the exchange sign of the section on the exchange sign, gives $P_c = (1 + |\langle1|2\rangle|^2)/2$, a peak, $V = -1$, where every experiment has a dip; with each chronon's partner left at its source it is still a peak. Two fermion chronons bound at one place give $V = -\cos\big(\pi\sqrt{1 - P}\big)$ for purity $P$, which needs $P$ below $0.09$ for $V$ above $0.99$ (computed \mk{CRY-2044}). So light read as a lone chronon on one link fails this test unless what crosses the event carries spin one or the boson's sign is put in \mk{CRY-2044}. The band's reading rests on the band being light (a reading \mk{CRY-820}) and on the carried sign (put in); that what crosses is the lone chronon's square, light-like and of sign $+1$, is a lead that says the same sign again, not a derivation \mk{CRY-2044}.
+
+\paragraph{The coupling of the hands, and what is open}
+The coupling of the hands of the section on mass acts on all sixteen bands, so on this band too: with it, light would take the mass angle $m$. Light stays massless only for the step without that coupling, or with the coupling restricted to the spin one half sector, which gives an approximate shell and not the exact one \mk{CRY-617}.
+
+Assumed, as readings of the walk: we read $\nu$ as the mass, the tick count as the observer's time and the lattice's own time as proper time \mk{CRY-780}, and take a turn on each link, an angle $\theta_l$ acting as a rotation, as the carrier of the field of charge \mk{CRY-814}.
+
+Charges and currents are not reached, so Gauss's law with a source and Ampère's law with a current are open, as is what the other moving pair of bands is, and why what crosses a beam splitter carries the boson's sign \mk{CRY-2044}.

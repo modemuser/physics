@@ -1,0 +1,44 @@
+=== 1. Sign branches ===
+  up   +++: S=2.317485, R=0.662070, min|g|=0.975126, lam=[0.01021 0.23683 2.75296]
+  up   -++: S=2.369980, R=0.681593, min|g|=0.970711, lam=[-0.01028  0.23846  2.77182]
+  up   +-+: S=3.883184, R=1.436019, min|g|=0.975125, lam=[ 0.01212 -0.28124  3.26912]
+  up   --+: S=3.971258, R=1.491339, min|g|=0.979188, lam=[-0.01222 -0.28353  3.29575]
+  down +++: S=1.792597, R=0.436976, min|g|=0.946053, lam=[0.0847  0.37863 2.53666]
+  down -++: S=2.198504, R=0.550825, min|g|=0.878021, lam=[-0.08977  0.4013   2.68848]
+  down +-+: S=4.391512, R=1.598395, min|g|=0.902495, lam=[ 0.1133  -0.50648  3.39318]
+  down --+: S=5.393608, R=2.320033, min|g|=0.962403, lam=[-0.12256 -0.54787  3.67043]
+  e    +++: S=1.500000, R=0.277853, min|g|=0.785887, lam=[0.04035 0.58021 2.37944] | g_d_needed(base sqrt2,2/9) = 1.000000
+  e    -++: S=1.668154, R=0.303849, min|g|=0.732801, lam=[-0.04147  0.59625  2.44521] | g_d_needed(base sqrt2,2/9) = 0.932451
+  e    +-+: S=6.478628, R=2.618509, min|g|=0.825109, lam=[ 0.0658  -0.94622  3.88041] | g_d_needed(base sqrt2,2/9) = 1.049908
+  e    --+: S=7.227566, R=3.251991, min|g|=0.869647, lam=[-0.06882 -0.98963  4.05845] | g_d_needed(base sqrt2,2/9) = 1.106580
+  Max real spread possible on down (+++) (|g|>=0.9461): 0.1953
+
+=== 2. Real hop (R8h) across branches ===
+  R8h distinct modulus-patterns (mod P and conj): 8; distinct (modulus-pattern, J sign): 16
+    sol 1: J=+1, branches=(+++,-++), spreads=(0.107,0.247), g_d=0.9155, down_min_ev=-0.08977
+    sol 2: J=+1, branches=(+++,-++), spreads=(0.110,0.252), g_d=0.9120, down_min_ev=-0.08977
+    sol 3: J=-1, branches=(-++,-++), spreads=(0.099,0.230), g_d=0.9265, down_min_ev=-0.08977
+    sol 4: J=+1, branches=(-++,-++), spreads=(0.119,0.262), g_d=0.9056, down_min_ev=-0.08977
+    sol 5: J=+1, branches=(-++,-++), spreads=(0.105,0.230), g_d=0.9254, down_min_ev=-0.08977
+    sol 6: J=-1, branches=(+++,-++), spreads=(0.089,0.222), g_d=0.9313, down_min_ev=-0.08977
+    sol 7: J=+1, branches=(+++,-++), spreads=(0.095,0.223), g_d=0.9299, down_min_ev=-0.08977
+    sol 8: J=-1, branches=(-++,-++), spreads=(0.117,0.257), g_d=0.9090, down_min_ev=-0.08977
+
+=== 3. Real hop + electron (R8h+e) ===
+  Best R8h+e (unrestricted branch): chi2 = 0.02838, J=-1, s_d=1/t=0.8111, g_d=0.93245
+    electron eigenvalues = [-0.04147  0.59625  2.44521], Q_e = 0.66666666, electron log err = [0.e+00 8.e-08]
+  Koide (+++) continuation eps=1e-01: quark_chi2=0.00, down_spread=0.2217, g_d=0.931314
+  Koide (+++) continuation eps=1e-02: quark_chi2=0.10, down_spread=0.2180, g_d=0.933479
+  Koide (+++) continuation eps=1e-03: quark_chi2=58.18, down_spread=0.1539, g_d=0.965903
+  Koide (+++) continuation eps=1e-04: quark_chi2=547.16, down_spread=0.0480, g_d=0.996153
+  Koide (+++) continuation eps=1e-05: quark_chi2=891.36, down_spread=0.0084, g_d=0.999873
+  Koide (+++) continuation eps=1e-06: quark_chi2=922.85, down_spread=0.0015, g_d=0.999995
+
+=== 4. Key 'no solution' real sub-classes (200 starts each) ===
+  R6h (quark fits fixed): min chi2 = 213.68
+  K4h (common Koide form): min chi2 = 2544.85
+  phiL (real linear, A/delta free): min chi2 = 1016.09
+  phiQ (real quadratic, A/delta free): min chi2 = 340.80
+  Rdc (down amounts equal, up real free): min chi2 = 928.63
+  Ruc (up amounts equal, down real free): min chi2 = 744.29
+  R8w+e (whole weighting + electron): min chi2 = 841.14

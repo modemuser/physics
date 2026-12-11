@@ -1,0 +1,146 @@
+M+ classes (A3 label): [(-1, 0, 0), (0, 0, 1), (0, 1, -1), (1, -1, 0)] ; size 64
+copy -> place: {4: (0, 0, 1), 1: (-1, 0, 0), 2: (1, -1, 0), 3: (0, 1, -1)}
+
+=== A. the 24 Higgs-shaped roots by pair of places ===
+pairs: {(1, 2): 4, (1, 3): 4, (1, 4): 4, (2, 3): 4, (2, 4): 4, (3, 4): 4}
+ pair (1, 2)
+    (1, 1, 2, 3, 2, 2, 1, 0) Q=-1 Y=-1/2 T3=-1/2 shape A(4 slots, pair)
+    (1, 2, 2, 3, 2, 2, 1, 0) Q=0 Y=-1/2 T3=1/2 shape A(4 slots, pair)
+    (-1, -2, -2, -3, -2, -2, -1, 0) Q=0 Y=1/2 T3=-1/2 shape B(1 slot, complement+0)
+    (-1, -1, -2, -3, -2, -2, -1, 0) Q=1 Y=1/2 T3=1/2 shape B(1 slot, complement+0)
+ pair (1, 3)
+    (1, 1, 2, 3, 2, 2, 1, 1) Q=-1 Y=-1/2 T3=-1/2 shape A(4 slots, pair)
+    (1, 2, 2, 3, 2, 2, 1, 1) Q=0 Y=-1/2 T3=1/2 shape A(4 slots, pair)
+    (-1, -2, -2, -3, -2, -2, -1, -1) Q=0 Y=1/2 T3=-1/2 shape B(1 slot, complement+0)
+    (-1, -1, -2, -3, -2, -2, -1, -1) Q=1 Y=1/2 T3=1/2 shape B(1 slot, complement+0)
+ pair (1, 4)
+    (-1, -2, -2, -3, -3, -2, -2, -1) Q=-1 Y=-1/2 T3=-1/2 shape A(4 slots, pair)
+    (-1, -1, -2, -3, -3, -2, -2, -1) Q=0 Y=-1/2 T3=1/2 shape A(4 slots, pair)
+    (1, 1, 2, 3, 3, 2, 2, 1) Q=0 Y=1/2 T3=-1/2 shape B(1 slot, complement+0)
+    (1, 2, 2, 3, 3, 2, 2, 1) Q=1 Y=1/2 T3=1/2 shape B(1 slot, complement+0)
+ pair (2, 3)
+    (1, 1, 2, 3, 2, 2, 2, 1) Q=-1 Y=-1/2 T3=-1/2 shape A(4 slots, pair)
+    (1, 2, 2, 3, 2, 2, 2, 1) Q=0 Y=-1/2 T3=1/2 shape A(4 slots, pair)
+    (-1, -2, -2, -3, -2, -2, -2, -1) Q=0 Y=1/2 T3=-1/2 shape B(1 slot, complement+0)
+    (-1, -1, -2, -3, -2, -2, -2, -1) Q=1 Y=1/2 T3=1/2 shape B(1 slot, complement+0)
+ pair (2, 4)
+    (-1, -2, -2, -3, -3, -2, -1, -1) Q=-1 Y=-1/2 T3=-1/2 shape A(4 slots, pair)
+    (-1, -1, -2, -3, -3, -2, -1, -1) Q=0 Y=-1/2 T3=1/2 shape A(4 slots, pair)
+    (1, 1, 2, 3, 3, 2, 1, 1) Q=0 Y=1/2 T3=-1/2 shape B(1 slot, complement+0)
+    (1, 2, 2, 3, 3, 2, 1, 1) Q=1 Y=1/2 T3=1/2 shape B(1 slot, complement+0)
+ pair (3, 4)
+    (-1, -2, -2, -3, -3, -2, -1, 0) Q=-1 Y=-1/2 T3=-1/2 shape A(4 slots, pair)
+    (-1, -1, -2, -3, -3, -2, -1, 0) Q=0 Y=-1/2 T3=1/2 shape A(4 slots, pair)
+    (1, 1, 2, 3, 3, 2, 1, 0) Q=0 Y=1/2 T3=-1/2 shape B(1 slot, complement+0)
+    (1, 2, 2, 3, 3, 2, 1, 0) Q=1 Y=1/2 T3=1/2 shape B(1 slot, complement+0)
+neutral per pair: {(1, 2): [(Fraction(1, 2), Fraction(-1, 2)), (Fraction(-1, 2), Fraction(1, 2))], (1, 3): [(Fraction(1, 2), Fraction(-1, 2)), (Fraction(-1, 2), Fraction(1, 2))], (1, 4): [(Fraction(-1, 2), Fraction(1, 2)), (Fraction(1, 2), Fraction(-1, 2))], (2, 3): [(Fraction(1, 2), Fraction(-1, 2)), (Fraction(-1, 2), Fraction(1, 2))], (2, 4): [(Fraction(-1, 2), Fraction(1, 2)), (Fraction(1, 2), Fraction(-1, 2))], (3, 4): [(Fraction(-1, 2), Fraction(1, 2)), (Fraction(1, 2), Fraction(-1, 2))]}
+opposite of each neutral is the other neutral on the pair: True
+
+=== A. joins: e1 in M+, e2 in M+ (other copy), e1+e2 neutral colourless Higgs-shaped root ===
+number of (e1,e2) with sum a neutral Higgs-shaped root: 192
+each (e1 type, copy a, copy b) has exactly one partner/root: True ; keys 96 (64 e1 x 3 others / 3 colours of quark types)
+per root e1 and other copy exactly one partner: True 192
+
+Left members joining table: (type, a -> b) : partner, pair of places of joining root, T3, Y
+  u   1->2 : partner uc  root on pair (1, 2)  T3=1/2 Y=-1/2
+  u   1->3 : partner uc  root on pair (1, 3)  T3=1/2 Y=-1/2
+  u   1->4 : partner uc  root on pair (1, 4)  T3=1/2 Y=-1/2
+  u   2->1 : partner uc  root on pair (1, 2)  T3=1/2 Y=-1/2
+  u   2->3 : partner uc  root on pair (2, 3)  T3=1/2 Y=-1/2
+  u   2->4 : partner uc  root on pair (2, 4)  T3=1/2 Y=-1/2
+  u   3->1 : partner uc  root on pair (1, 3)  T3=1/2 Y=-1/2
+  u   3->2 : partner uc  root on pair (2, 3)  T3=1/2 Y=-1/2
+  u   3->4 : partner uc  root on pair (3, 4)  T3=1/2 Y=-1/2
+  u   4->1 : partner uc  root on pair (1, 4)  T3=1/2 Y=-1/2
+  u   4->2 : partner uc  root on pair (2, 4)  T3=1/2 Y=-1/2
+  u   4->3 : partner uc  root on pair (3, 4)  T3=1/2 Y=-1/2
+  d   1->2 : partner dc  root on pair (3, 4)  T3=-1/2 Y=1/2
+  d   1->3 : partner dc  root on pair (2, 4)  T3=-1/2 Y=1/2
+  d   1->4 : partner dc  root on pair (2, 3)  T3=-1/2 Y=1/2
+  d   2->1 : partner dc  root on pair (3, 4)  T3=-1/2 Y=1/2
+  d   2->3 : partner dc  root on pair (1, 4)  T3=-1/2 Y=1/2
+  d   2->4 : partner dc  root on pair (1, 3)  T3=-1/2 Y=1/2
+  d   3->1 : partner dc  root on pair (2, 4)  T3=-1/2 Y=1/2
+  d   3->2 : partner dc  root on pair (1, 4)  T3=-1/2 Y=1/2
+  d   3->4 : partner dc  root on pair (1, 2)  T3=-1/2 Y=1/2
+  d   4->1 : partner dc  root on pair (2, 3)  T3=-1/2 Y=1/2
+  d   4->2 : partner dc  root on pair (1, 3)  T3=-1/2 Y=1/2
+  d   4->3 : partner dc  root on pair (1, 2)  T3=-1/2 Y=1/2
+  nu  1->2 : partner nuc root on pair (1, 2)  T3=1/2 Y=-1/2
+  nu  1->3 : partner nuc root on pair (1, 3)  T3=1/2 Y=-1/2
+  nu  1->4 : partner nuc root on pair (1, 4)  T3=1/2 Y=-1/2
+  nu  2->1 : partner nuc root on pair (1, 2)  T3=1/2 Y=-1/2
+  nu  2->3 : partner nuc root on pair (2, 3)  T3=1/2 Y=-1/2
+  nu  2->4 : partner nuc root on pair (2, 4)  T3=1/2 Y=-1/2
+  nu  3->1 : partner nuc root on pair (1, 3)  T3=1/2 Y=-1/2
+  nu  3->2 : partner nuc root on pair (2, 3)  T3=1/2 Y=-1/2
+  nu  3->4 : partner nuc root on pair (3, 4)  T3=1/2 Y=-1/2
+  nu  4->1 : partner nuc root on pair (1, 4)  T3=1/2 Y=-1/2
+  nu  4->2 : partner nuc root on pair (2, 4)  T3=1/2 Y=-1/2
+  nu  4->3 : partner nuc root on pair (3, 4)  T3=1/2 Y=-1/2
+  e   1->2 : partner ec  root on pair (3, 4)  T3=-1/2 Y=1/2
+  e   1->3 : partner ec  root on pair (2, 4)  T3=-1/2 Y=1/2
+  e   1->4 : partner ec  root on pair (2, 3)  T3=-1/2 Y=1/2
+  e   2->1 : partner ec  root on pair (3, 4)  T3=-1/2 Y=1/2
+  e   2->3 : partner ec  root on pair (1, 4)  T3=-1/2 Y=1/2
+  e   2->4 : partner ec  root on pair (1, 3)  T3=-1/2 Y=1/2
+  e   3->1 : partner ec  root on pair (2, 4)  T3=-1/2 Y=1/2
+  e   3->2 : partner ec  root on pair (1, 4)  T3=-1/2 Y=1/2
+  e   3->4 : partner ec  root on pair (1, 2)  T3=-1/2 Y=1/2
+  e   4->1 : partner ec  root on pair (2, 3)  T3=-1/2 Y=1/2
+  e   4->2 : partner ec  root on pair (1, 3)  T3=-1/2 Y=1/2
+  e   4->3 : partner ec  root on pair (1, 2)  T3=-1/2 Y=1/2
+joining root's pair equals {a,b} for every case: False
+T3 of the joining root by type of e1: {'u': {Fraction(1, 2)}, 'd': {Fraction(-1, 2)}, 'nu': {Fraction(1, 2)}, 'e': {Fraction(-1, 2)}, 'uc': {Fraction(1, 2)}, 'dc': {Fraction(-1, 2)}, 'ec': {Fraction(-1, 2)}, 'nuc': {Fraction(1, 2)}}
+for (type, a<b): #roots a->b, #roots b->a, equal sets, overlap (quark types have 3 colours): {('u', 1, 2): (1, 1, True, 1), ('u', 1, 3): (1, 1, True, 1), ('u', 1, 4): (1, 1, True, 1), ('u', 2, 3): (1, 1, True, 1), ('u', 2, 4): (1, 1, True, 1), ('u', 3, 4): (1, 1, True, 1), ('d', 1, 2): (1, 1, True, 1), ('d', 1, 3): (1, 1, True, 1), ('d', 1, 4): (1, 1, True, 1), ('d', 2, 3): (1, 1, True, 1), ('d', 2, 4): (1, 1, True, 1), ('d', 3, 4): (1, 1, True, 1), ('nu', 1, 2): (1, 1, True, 1), ('nu', 1, 3): (1, 1, True, 1), ('nu', 1, 4): (1, 1, True, 1), ('nu', 2, 3): (1, 1, True, 1), ('nu', 2, 4): (1, 1, True, 1), ('nu', 3, 4): (1, 1, True, 1), ('e', 1, 2): (1, 1, True, 1), ('e', 1, 3): (1, 1, True, 1), ('e', 1, 4): (1, 1, True, 1), ('e', 2, 3): (1, 1, True, 1), ('e', 2, 4): (1, 1, True, 1), ('e', 3, 4): (1, 1, True, 1)}
+partner types: Counter({('nuc', 'nu'): 12, ('ec', 'e'): 12, ('d', 'dc'): 12, ('u', 'uc'): 12, ('uc', 'u'): 12, ('dc', 'd'): 12, ('e', 'ec'): 12, ('nu', 'nuc'): 12})
+
+=== A. family cycle P = s_7 s_8 on the room's places ===
+s7 s8 (s8 first) on copies (places): {0: set(), 1: {2}, 2: {3}, 3: {1}, 4: {4}}
+  Higgs pairs: {(1, 2): ([(2, 3)], True), (1, 3): ([(1, 2)], True), (1, 4): ([(2, 4)], True), (2, 3): ([(1, 3)], True), (2, 4): ([(3, 4)], True), (3, 4): ([(1, 4)], True)}
+  P is linear so maps each joining sum to the joining sum of the images: True ; P(join roots) are neutral Higgs-shaped: True
+s8 s7 (s7 first) on copies (places): {0: set(), 1: {3}, 2: {1}, 3: {2}, 4: {4}}
+  Higgs pairs: {(1, 2): ([(1, 3)], True), (1, 3): ([(2, 3)], True), (1, 4): ([(3, 4)], True), (2, 3): ([(1, 2)], True), (2, 4): ([(1, 4)], True), (3, 4): ([(2, 4)], True)}
+  P is linear so maps each joining sum to the joining sum of the images: True ; P(join roots) are neutral Higgs-shaped: True
+
+=== B. frames a day, hub orientation Tvec = (Fraction(3, 1), Fraction(6, 1), Fraction(8, 1), Fraction(15, 1), Fraction(10, 1), Fraction(6, 1), Fraction(3, 1), Fraction(1, 1))
+f distribution on the 24: [(Fraction(-4, 1), 1), (Fraction(-3, 1), 2), (Fraction(-2, 1), 3), (Fraction(-1, 1), 4), (Fraction(0, 1), 4), (Fraction(1, 1), 4), (Fraction(2, 1), 3), (Fraction(3, 1), 2), (Fraction(4, 1), 1)]
+f on 28 at rest total: 28
+Higgs-shaped at rest (f=0):
+    (-1, -2, -2, -3, -3, -2, -1, 0) (3, 4) Q=-1 Y=-1/2 T3=-1/2
+    (-1, -2, -2, -3, -2, -2, -1, -1) (1, 3) Q=0 Y=1/2 T3=-1/2
+    (1, 2, 2, 3, 2, 2, 1, 1) (1, 3) Q=0 Y=-1/2 T3=1/2
+    (1, 2, 2, 3, 3, 2, 1, 0) (3, 4) Q=1 Y=1/2 T3=1/2
+
+=== C. table per pair of places (hub orientation) ===
+weak root node 2: <b,alpha2> = -3
+ pair (1, 2) neutral roots (T3,Y,f), charged partner, f, gap:
+     T3=-1/2 Y=1/2 f=-1 ; partner Q=1 Y=1/2 T3=1/2 f=-4 ; gap 3
+     T3=1/2 Y=-1/2 f=1 ; partner Q=-1 Y=-1/2 T3=-1/2 f=4 ; gap 3
+ pair (1, 3) neutral roots (T3,Y,f), charged partner, f, gap:
+     T3=-1/2 Y=1/2 f=0 ; partner Q=1 Y=1/2 T3=1/2 f=-3 ; gap 3
+     T3=1/2 Y=-1/2 f=0 ; partner Q=-1 Y=-1/2 T3=-1/2 f=3 ; gap 3
+ pair (1, 4) neutral roots (T3,Y,f), charged partner, f, gap:
+     T3=-1/2 Y=1/2 f=1 ; partner Q=1 Y=1/2 T3=1/2 f=-2 ; gap 3
+     T3=1/2 Y=-1/2 f=-1 ; partner Q=-1 Y=-1/2 T3=-1/2 f=2 ; gap 3
+ pair (2, 3) neutral roots (T3,Y,f), charged partner, f, gap:
+     T3=-1/2 Y=1/2 f=1 ; partner Q=1 Y=1/2 T3=1/2 f=-2 ; gap 3
+     T3=1/2 Y=-1/2 f=-1 ; partner Q=-1 Y=-1/2 T3=-1/2 f=2 ; gap 3
+ pair (2, 4) neutral roots (T3,Y,f), charged partner, f, gap:
+     T3=-1/2 Y=1/2 f=2 ; partner Q=1 Y=1/2 T3=1/2 f=-1 ; gap 3
+     T3=1/2 Y=-1/2 f=-2 ; partner Q=-1 Y=-1/2 T3=-1/2 f=1 ; gap 3
+ pair (3, 4) neutral roots (T3,Y,f), charged partner, f, gap:
+     T3=-1/2 Y=1/2 f=3 ; partner Q=1 Y=1/2 T3=1/2 f=0 ; gap 3
+     T3=1/2 Y=-1/2 f=-3 ; partner Q=-1 Y=-1/2 T3=-1/2 f=0 ; gap 3
+neutral T3=+1/2 f == -3 + r_j + r_k with rungs (-1,0,1,2) on places 1..4: False
+
+=== B. 256 orders ===
+distribution of (#Higgs-shaped at rest): [(2, 128), (4, 128)]
+distribution of (#neutral Higgs-shaped at rest): [(0, 64), (2, 192)]
+distribution of #pairs with the neutral pair at rest: [(0, 64), (1, 192)]
+which pair: [((), 64), (((1, 2),), 16), (((1, 3),), 40), (((1, 4),), 40), (((2, 3),), 40), (((2, 4),), 40), (((3, 4),), 16)]
+gap |<b,alpha2>| distribution: [(Fraction(3, 1), 256)]
+#roots at rest overall: [(28, 256)]
+twenty size 20 ; among them at rest (hub): [((-1, -2, -2, -3, -2, -2, -1, -1), (0, 2, 4)), ((-1, -1, -2, -3, -3, -3, -2, -1), (0, 4)), ((1, 1, 2, 3, 3, 3, 2, 1), (1, 2, 3)), ((1, 2, 2, 3, 2, 2, 1, 1), (1, 3))]
+twenty at rest per order, distribution: [(2, 128), (4, 128)]
+orders with exactly one neutral pair at rest (both signs) and no other neutral Higgs-shaped root at rest: 192

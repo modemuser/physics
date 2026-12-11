@@ -1,0 +1,28 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-06",
+ "kind": "result",
+ "rung": "The turn above E8",
+ "rests": [],
+ "origin": "ours",
+ "status": "computed",
+ "open_class": "lead",
+ "weight": "major",
+ "runs": [
+  2001
+ ],
+ "see": [
+  "CRY-1759",
+  "CRY-1760",
+  "CRY-1761",
+  "CRY-1757",
+  "CRY-684",
+  "CRY-299",
+  "CRY-295",
+  "CRY-1726"
+ ],
+ "title": "Each copy at its own mirror gives order-dependent, colour-split ratios; the chain's turn sums to zero without growth, copy 4 concentrates 47 per cent on E38's 20.48 plane, and (storey, |c_6|) splits four generations label-free",
+ "statement": "Mixed sides: turns above E8 and E8 diagram invariants (a probe). Computed exactly (run 2001; Q(lambda_n), Q(kappa), sympy Rationals, integer matrices; core/ read-only; orders c and bip). Objects: older-label copies 1..4 at their first mirrors E18, E25, E38, E38 (k+, k-, y, y_sym = y + (N-9)/2 ln lambda_N, mu^2 for all 16 states); E_(k+h)'s chain turn (N, k, h) = (13,5,8), (18,6,12), (25,7,18), (38,8,30) acting on y_0 = Pi_12(Pi_P r) and on r; E38's pocket quartic kappa^4 - 34 kappa^3 + 336 kappa^2 - 1294 kappa + 1711 = 0; diagram invariants of all 240 roots and the 64 D5-spinor (16) roots under C4 = s_theta s_8 s_7. STRUCTURE. (1) Own-mirror reading (older labels): <u+, u-> = -135.67, -1138.42, -45635.37 at E18, E25, E38; the y midpoint is -(N-9)/2 turns in c and +(N-9)/2 turns in bip (exact in Q(lambda_N)). Ratios of k+, k-, e^dy, e^dy_sym, and mu^2 are never equal across the 3 colours of u, d, u^c, d^c (False for every kind in both orders), and differ root by root between c and bip. In c, only three of run 1998's six half-turn states (e, u^c(-1,0), d(0,-1)) stay O(1) in e^dy_sym across copies 1..3 (~0.87/step); nu^c, e^c, u(1,0) ride the +(N-3)/2 satellite (2.44 and 5.46), and satellite crossings push |e^dy_sym(4/3)| to 4.62e-5 (e^c, inverse 21629) and 277 (u^c(1,-1)), and |mu^2| ratios to 3.32e5. For tick's e^c at E13..E38, y_sym = 1, 0, -1, -2 turns in c and y = 2.5, -3.5, 6.99, 13.36 turns in bip. (2) Chain's turn + growth: sum_{t=0}^{h-1} c_N^t Pi_P == 0 identically and det(I - c_N) = 9 - N = -4, -9, -16, -29 != 0, so c_N has no steady (eigenvalue-1) part. Because y_0 lies in E12 rather than P, k+(y_0) != 0 on 198, 236, 238, 240 of 240 roots (E13, E18, E25, E38), so c_N^t y_0 excites lambda_N^t u+ (sums and largest terms grow to t = h - 1 at E18..E38, e.g. sum T = -1996960/5133 at E38 for copy 4 e). Only rescaling by lambda_N^t (or lambda_N^-1) creates a steady eigenvalue-1 component: k- u- (or k+ u+), O(1) in T. (3) E38's four factors (c and bip): K = Gk^-1 G_P satisfies K_8 = 5 I + 4 J + 2 J^2 (J = c_8 + c_8^-1), mapping Coxeter planes m = 11, 13, 7, 1 (132, 156, 84, 12 deg) to kappa = 3.2288, 4.3682, 5.9236, 20.4794. Every root has n(r) = sum |r_j|^2/kappa_j with sum |r_j|^2 = 2; no copy is purely on one factor, but Copy 4 concentrates 47.2% (mean |r_4|^2 = 0.9447) on kappa_4 = 20.48 against 18.3% (c) or 16.2% (bip) for Copy 3, with |r_4|^2(C4) >= |r_4|^2(C3) on 16/16 states in bip (all strict) and 16/16 in c (14 strict, 2 tied), and |r_j|^2 = (kappa_j - 1)/15 on 6 states of Copy 4 (e, nu^c, e^c, ... in c). (4) Diagram generation: |pi_D5(r)|^2 = 5/4 iff |c_6| in {1, 3} (128 roots). Up to one global sign r <-> -r (16 vs 16bar), storey alone merges copies 3 and 4 at 8 and mixes 10 and A3 at 7, 8, whereas (storey, |c_6|) = (6,1), (7,1), (8,1), (8,3) (equivalently (storey, sgn)) separates all four copies cleanly, and D5 weights (p_1..p_5) fix the 16 states (kept invariant by C4). Tick kinds (except e^c) mix storeys. NOT shown: any rule selecting one reflection order, selecting one mirror per root, or fixing masses (no measured values used); Lean. Failed predictions: |mu^2| ratios predicted O(1) (up to 3.32e5); all six half-turn states predicted O(1) at own mirrors (only three); bip y midpoint found to be +(N-9)/2 turns, opposite to c.",
+ "open": "A lead. Next (Lead D, D1-D3): test CRY-1757's period-8 bits at E13 across the other orders of E13's turn (c', b, lit, bip) to see whether generation beside colour (g_0, g_1) is structure or order-dependent."
+}

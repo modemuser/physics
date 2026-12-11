@@ -1,0 +1,135 @@
+== A. The chronon: turns that permute the outcome split ==
+  keep: |(Uz)_1|^2 = alpha: identically in z iff [{a1: -sqrt(1 - a2**2), b1: 0, b2: 0}, {a1: -sqrt(1 - a2**2), b1: 0, b2: 0}, {a1: sqrt(1 - a2**2), b1: 0, b2: 0}, {a1: sqrt(1 - a2**2), b1: 0, b2: 0}]
+  swap: |(Uz)_1|^2 = omega: identically in z iff [{a1: 0, a2: 0, b1: -sqrt(1 - b2**2)}, {a1: 0, a2: 0, b1: -sqrt(1 - b2**2)}, {a1: 0, a2: 0, b1: sqrt(1 - b2**2)}, {a1: 0, a2: 0, b1: sqrt(1 - b2**2)}]
+  m = [[0,-1],[1,0]]: det 1 ; m^2 = [[-1, 0], [0, -1]] ; m|0> = [0, 1] ; m|1> = [-1, 0]
+  |(m z)_1|^2 - omega = 0 ; |(m z)_2|^2 - alpha = 0
+  So the label-permuting turns are N(T) = T u mT (b = 0 keeps, a = 0 swaps); induced group S_2, all of it.
+  left turn by i: chi -> [-qb, qa, -qd, qc]; alpha' = qa**2 + qb**2
+  left turn by j: chi -> [-qc, qd, qa, -qb]; alpha' = qc**2 + qd**2
+  left turn by k: chi -> [-qd, -qc, qb, qa]; alpha' = qc**2 + qd**2
+
+== B. m inside E8: left turns on one quaternion half of an even frame ==
+  Gram of the frame e1..e8 = identity: True
+  roots in the frame: 112 integer (+-e_i +- e_j), 128 half-integer; total 240
+  Hurwitz units: 24
+  left turns on the first half that are in W(E8): 8 of 24
+    u = ('1', '0', '0', '0'): keeps alpha; commutes with tick: True; normalises <W>: [1]
+    u = ('-1', '0', '0', '0'): keeps alpha; commutes with tick: False; normalises <W>: no
+    u = ('0', '1', '0', '0'): keeps alpha; commutes with tick: False; normalises <W>: no
+    u = ('0', '-1', '0', '0'): keeps alpha; commutes with tick: False; normalises <W>: no
+    u = ('0', '0', '1', '0'): swaps alpha<->omega; commutes with tick: False; normalises <W>: no
+    u = ('0', '0', '-1', '0'): swaps alpha<->omega; commutes with tick: False; normalises <W>: no
+    u = ('0', '0', '0', '1'): swaps alpha<->omega; commutes with tick: False; normalises <W>: no
+    u = ('0', '0', '0', '-1'): swaps alpha<->omega; commutes with tick: False; normalises <W>: no
+  m (left j on half 1) as an 8x8 integer matrix in root coordinates; order 4 ; det 1
+  (aside) the same unit on both halves at once: 8 of 24 are in W(E8) in this frame
+
+== C. Dyadic fine-graining: k singlets, half turns on the chronons ==
+  k = 1: (m^s x m^s) S^(x)k = S^(x)k for all 2 s: True; m^s sends label j to +-(j xor s): True
+  k = 2: (m^s x m^s) S^(x)k = S^(x)k for all 4 s: True; m^s sends label j to +-(j xor s): True
+  k = 3: (m^s x m^s) S^(x)k = S^(x)k for all 8 s: True; m^s sends label j to +-(j xor s): True
+  k = 4: (m^s x m^s) S^(x)k = S^(x)k for all 16 s: True; m^s sends label j to +-(j xor s): True
+  k = 1, M = 2: (Z2)^k order 2, transitive True, transpositions 1; B_k order 2, transpositions 1; S_M would have 1
+  k = 2, M = 4: (Z2)^k order 4, transitive True, transpositions 0; B_k order 8, transpositions 2; S_M would have 6
+  k = 3, M = 8: (Z2)^k order 8, transitive True, transpositions 0; B_k order 48, transpositions 0; S_M would have 28
+  k = 4, M = 16: (Z2)^k order 16, transitive True, transpositions 0; B_k order 384, transpositions 0; S_M would have 120
+
+== D. The tick's own relabellings: C(W) and N(<W>) in W(E8) ==
+  charpoly of W: (x - 1)*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)
+  a cyclic root: (-2, -3, -4, -6, -5, -4, -3, -2)
+  |C(W)| = 60;  |N(<W>)| = 480;  by k: {1: 60, 7: 60, 11: 60, 13: 60, 17: 60, 19: 60, 23: 60, 29: 60}
+  -1 in C(W): True ; C(W) = +-W^t: True
+  W^15: rank(W^15 - 1) = 1, det -1; roots sent to their opposite: [(-1, -2, -2, -3, -2, -2, -1, -1), (1, 2, 2, 3, 2, 2, 1, 1)]
+  W^15 = reflection in that root: True
+  Gram of the still five (CS5): [[20, -5, -5, -5, -5], [-5, 20, -5, -5, -5], [-5, -5, 20, -5, -5], [-5, -5, -5, 20, -5], [-5, -5, -5, -5, 20]]
+  Gram of the turning five (CSB5): [[20, -5, -5, -5, -5], [-5, 20, -5, -5, -5], [-5, -5, 20, -5, -5], [-5, -5, -5, 20, -5], [-5, -5, -5, -5, 20]]
+  elements acting as +- permutations on (still five, turning five): {(True, True): 480}
+  induced permutations of the still five (order, transpositions, cycle types): (12, 4, {(1, 1, 1, 2): 4, (2, 3): 2, (1, 1, 3): 2, (1, 2, 2): 3, (1, 1, 1, 1, 1): 1})
+  induced permutations of the turning five: (20, 0, {(5,): 4, (1, 4): 10, (1, 2, 2): 5, (1, 1, 1, 1, 1): 1})
+  C(W) alone: still five (6, 1, {(1, 1, 1, 2): 1, (2, 3): 2, (1, 1, 3): 2, (1, 1, 1, 1, 1): 1}) ; turning five (5, 0, {(5,): 4, (1, 1, 1, 1, 1): 1})
+  the tick's clocks on the fives: W^15 -> ((0, 1, 2, 4, 3), (1,)) ((0, 1, 2, 3, 4), (1,)) ; W^10 -> ((1, 2, 0, 3, 4), (1,)) ((0, 1, 2, 3, 4), (1,)) ; W^6 -> ((0, 1, 2, 3, 4), (1,)) ((1, 2, 3, 4, 0), (1,))
+  orbit sizes on the 240 roots: <W>: {2: 1, 3: 2, 5: 6, 6: 2, 10: 4, 15: 6, 30: 2} ; C(W): {2: 1, 6: 1, 10: 3, 12: 1, 20: 2, 30: 3, 60: 1} ; N(<W>): {2: 1, 6: 1, 10: 1, 12: 1, 20: 1, 30: 1, 40: 1, 60: 2}
+  elements of N(<W>) with g^2 = -1 (a complex structure, a 'half turn' of the whole eight): 0
+  elements inducing a transposition on the still five -> (still perm, turning-five cycle type, sign, k): count
+      ((0, 1, 2, 4, 3), (1, 1, 1, 1, 1), (-1,), 1) 1
+      ((0, 1, 2, 4, 3), (1, 1, 1, 1, 1), (1,), 1) 1
+      ((0, 1, 2, 4, 3), (1, 2, 2), (-1,), 19) 5
+      ((0, 1, 2, 4, 3), (1, 2, 2), (1,), 19) 5
+      ((0, 1, 2, 4, 3), (1, 4), (-1,), 7) 5
+      ((0, 1, 2, 4, 3), (1, 4), (-1,), 13) 5
+      ((0, 1, 2, 4, 3), (1, 4), (1,), 7) 5
+      ((0, 1, 2, 4, 3), (1, 4), (1,), 13) 5
+      ((0, 1, 2, 4, 3), (5,), (-1,), 1) 4
+      ((0, 1, 2, 4, 3), (5,), (1,), 1) 4
+      ((0, 2, 1, 3, 4), (1, 1, 1, 1, 1), (-1,), 11) 1
+      ((0, 2, 1, 3, 4), (1, 1, 1, 1, 1), (1,), 11) 1
+      ((0, 2, 1, 3, 4), (1, 2, 2), (-1,), 29) 5
+      ((0, 2, 1, 3, 4), (1, 2, 2), (1,), 29) 5
+      ((0, 2, 1, 3, 4), (1, 4), (-1,), 17) 5
+      ((0, 2, 1, 3, 4), (1, 4), (-1,), 23) 5
+      ((0, 2, 1, 3, 4), (1, 4), (1,), 17) 5
+      ((0, 2, 1, 3, 4), (1, 4), (1,), 23) 5
+      ((0, 2, 1, 3, 4), (5,), (-1,), 11) 4
+      ((0, 2, 1, 3, 4), (5,), (1,), 11) 4
+      ((1, 0, 2, 3, 4), (1, 1, 1, 1, 1), (-1,), 11) 1
+      ((1, 0, 2, 3, 4), (1, 1, 1, 1, 1), (1,), 11) 1
+      ((1, 0, 2, 3, 4), (1, 2, 2), (-1,), 29) 5
+      ((1, 0, 2, 3, 4), (1, 2, 2), (1,), 29) 5
+      ((1, 0, 2, 3, 4), (1, 4), (-1,), 17) 5
+      ((1, 0, 2, 3, 4), (1, 4), (-1,), 23) 5
+      ((1, 0, 2, 3, 4), (1, 4), (1,), 17) 5
+      ((1, 0, 2, 3, 4), (1, 4), (1,), 23) 5
+      ((1, 0, 2, 3, 4), (5,), (-1,), 11) 4
+      ((1, 0, 2, 3, 4), (5,), (1,), 11) 4
+      ((2, 1, 0, 3, 4), (1, 1, 1, 1, 1), (-1,), 11) 1
+      ((2, 1, 0, 3, 4), (1, 1, 1, 1, 1), (1,), 11) 1
+      ((2, 1, 0, 3, 4), (1, 2, 2), (-1,), 29) 5
+      ((2, 1, 0, 3, 4), (1, 2, 2), (1,), 29) 5
+      ((2, 1, 0, 3, 4), (1, 4), (-1,), 17) 5
+      ((2, 1, 0, 3, 4), (1, 4), (-1,), 23) 5
+      ((2, 1, 0, 3, 4), (1, 4), (1,), 17) 5
+      ((2, 1, 0, 3, 4), (1, 4), (1,), 23) 5
+      ((2, 1, 0, 3, 4), (5,), (-1,), 11) 4
+      ((2, 1, 0, 3, 4), (5,), (1,), 11) 4
+  orbit sizes on roots of cyclic subgroups <g>: g in C(W): [1, 2, 3, 5, 6, 10, 15, 30] ; g in N(<W>): [1, 2, 3, 4, 5, 6, 10, 12, 15, 30]
+  element orders in N(<W>): {1: 1, 2: 95, 3: 2, 4: 160, 5: 4, 6: 46, 10: 60, 12: 80, 15: 8, 30: 24}
+
+== E. Places: roots pairwise +1, S_M on M places ==
+  root r0 has 56 roots at +1; largest set of roots pairwise +1 through r0: 8
+  its Gram = I + J: True ; det(I + J) for 9 points would be 10 != 0, rank 9 > 8: no nine places (by hand)
+  every mover mirror exchanges its two places and fixes the other six: True -> S_8 on the eight places
+  that mover mirror is in N(<W>): False
+  |W(E8)| = 696729600 = {2: 14, 3: 5, 5: 2, 7: 1} : an orbit size of any subgroup divides it, so no transitive relabelling of M labels with a prime factor >= 11 in one E8 register (by hand)
+  (CS5, CSB5 are 5 c_i: Gram 20 on the diagonal, -5 off; the movers are (c_i - c_j) = (CS_i - CS_j)/5)
+  the turning five's differences /5 are roots: True
+  mover mirror (c'_0 - c'_1) on the turning five: ((1, 0, 2, 3, 4), (1,)) ; in N(<W>): False
+
+== F. Counting: a relabelled count is the same count ==
+  share(pi o tape, {pi k}) = share(tape, {k}): 19656 checks, 0 failures (tapes up to 6, all 6 pi)
+  g = -1 (each root to its opposite): pairs with the same tape tick by tick 57600/57600; same day's shares 57600/57600
+  g = W^15 (the clock of two): pairs with the same tape tick by tick 57600/57600; same day's shares 57600/57600
+  g = W^10 (the clock of three): pairs with the same tape tick by tick 57600/57600; same day's shares 57600/57600
+  g = W^6 (the clock of five): pairs with the same tape tick by tick 57600/57600; same day's shares 57600/57600
+  g in N(<W>), g W g^-1 = W^7: pairs with the same tape tick by tick 12200/57600; same day's shares 57600/57600
+  for all 480 g in N(<W>): tape of (ga, gb) at tick t = tape of (a, b) at tick k't, all pairs: True
+     N element k=1: pairs with the same tape tick by tick 57600/57600; same day's shares 57600/57600
+     N element k=7: pairs with the same tape tick by tick 12200/57600; same day's shares 57600/57600
+     N element k=11: pairs with the same tape tick by tick 38136/57600; same day's shares 57600/57600
+     N element k=17: pairs with the same tape tick by tick 6416/57600; same day's shares 57600/57600
+     N element k=19: pairs with the same tape tick by tick 17280/57600; same day's shares 57600/57600
+     N element k=23: pairs with the same tape tick by tick 6416/57600; same day's shares 57600/57600
+  g = s_1 (the first storey's mirror): pairs with the same tape tick by tick 16656/57600; same day's shares 18616/57600
+  g = m (left j on one quaternion half): pairs with the same tape tick by tick 1648/57600; same day's shares 4664/57600
+  g = a mover mirror of two places: pairs with the same tape tick by tick 16104/57600; same day's shares 18064/57600
+  g = a mover mirror of the turning five (CRY-1733's S5): pairs with the same tape tick by tick 21864/57600; same day's shares 50656/57600
+
+== G. Additions: P3's event and m; empty against full ticks; orbits of 2-generated subgroups of N(<W>) ==
+  P3's event commutes with m on the chronons: True
+  ... m on ONE line's chronon only: commutes with the event: False (so a local relabelling is undone by the partner, not by commuting with the event)
+  m diag(e^ia, e^ib) m^-1 = [[exp(I*tb), 0], [0, exp(I*ta)]] : m normalises the torus, swapping the phases
+  over the 240 roots and 30 ticks: empty ticks 3780 of 7200 = 21/40; so no permutation of the roots sends every root's share of empty ticks alpha(a) to 1 - alpha(a) (that needs the total to be 3600)
+  alpha(a) over roots: {'0': 2, '1/3': 6, '7/15': 60, '1/2': 52, '8/15': 60, '3/5': 50, '4/5': 10}
+  roots whose alpha has no partner class 1 - alpha of equal size: 68
+  distinct cyclic subgroups of N(<W>): 240
+  orbit sizes on roots of all 2-generated subgroups of N(<W>): [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 60]
+  divisors of 480 up to 60 (the largest N-orbit): [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 20, 24, 30, 32, 40, 48, 60] ; not met as an orbit size: [16, 32, 40, 48]

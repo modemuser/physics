@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>the framework: the map through time</title>
+<style>
+/* One dark look, as the map. The bottom on top, the ropes hanging; one mark a record; a slider walks through the commits. */
+:root { --bg: #12151b; --panel: #1b2029; --ink: #e7eaf0; --muted: #9aa3b2; --line: #2e3542; --slab: #232a36;
+  --proven: #55b4d1; --computed: #2f7f99; --adopted: #a48bf0; --putin: #e0a13a; --open: #f0715f; --off: #6f7888; --quiet: #6b7586; --faint: #3a424f; --named: #4fdc78; --focus: #ffd84a; color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 Inter, system-ui, sans-serif; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.wrap { max-width: 1300px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+h1 { font: 600 24px 'Space Grotesk', Inter, system-ui, sans-serif; margin: 0; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.bar button { font: 500 13px Inter, system-ui, sans-serif; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.bar input[type=range] { flex: 1 1 260px; min-width: 0; accent-color: var(--proven); }
+#when { font-variant-numeric: tabular-nums; color: var(--muted); }
+#say { margin: 0; min-height: 2.9em; }
+.counts { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 12.5px; }
+.counts b { color: var(--ink); font: 600 16px 'Space Grotesk', Inter, sans-serif; font-variant-numeric: tabular-nums; margin-right: 5px; }
+.slab { background: var(--slab); border-radius: 8px; padding: 10px 12px; }
+.ropes { display: grid; gap: 10px; align-items: start; }
+.over { overflow-x: auto; } .over > div { min-width: 820px; }
+h2 { font: 600 13px 'Space Grotesk', Inter, sans-serif; margin: 0 0 6px; }
+.marks { display: flex; flex-wrap: wrap; gap: 3px; }
+.m { width: 12px; height: 12px; position: relative; display: none; }
+.m.on { display: block; } .m.new i { animation: pop .5s ease-out; } .m.new { outline: 1.5px solid var(--ink); outline-offset: 1px; border-radius: 3px; }
+@keyframes pop { from { transform: scale(2.2); } }
+@media (prefers-reduced-motion: reduce) { .m.new i { animation: none; } }
+.m i { position: absolute; inset: 1px; border-radius: 2px; box-sizing: border-box; }
+.proven i { background: var(--proven); } .computed i { border: 1.5px solid var(--computed); background: repeating-linear-gradient(45deg, var(--computed) 0 2px, transparent 2px 4px); }
+.by-hand i { border: 1.5px solid var(--proven); background: linear-gradient(90deg, var(--proven) 50%, transparent 50%); }
+.adopted i { background: var(--adopted); transform: rotate(45deg) scale(.82); } .put-in i { border: 2px solid var(--putin); transform: rotate(45deg) scale(.82); }
+.open i { border: 2px solid var(--quiet); border-radius: 50%; } .debt i { border: 2px solid var(--open); border-radius: 50%; } .parked i { border: 2px dashed var(--off); border-radius: 50%; }
+.failed i, .withdrawn i { background: linear-gradient(45deg, transparent 44%, var(--faint) 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, var(--faint) 44% 56%, transparent 56%); }
+.settled i { border: 1.5px solid var(--faint); background: linear-gradient(135deg, transparent 50%, var(--faint) 50%); }
+/* a worked case (the rules tried on one set-up): a triangle with rounded corners. Came out: hatched blue, like a computed result. Failed or withdrawn: grey with a line through. */
+.m.case i { inset: 0; border: 0; border-radius: 0; background: none no-repeat center / 100% 100%; }
+.m.case.computed i, .m.case.proven i, .m.case.by-hand i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cdefs%3E%3Cpattern id='h' width='3' height='3' patternUnits='userSpaceOnUse' patternTransform='rotate(-45)'%3E%3Crect width='1.5' height='3' fill='%232f7f99'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath d='M7 2.4 L12.4 11.8 H1.6 Z' fill='url(%23h)' stroke='%232f7f99' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.m.case.failed i, .m.case.withdrawn i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 2.4 L12.4 11.8 H1.6 Z' fill='none' stroke='%233a424f' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M0.8 8.2 H13.2' stroke='%233a424f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+/* a named result: a thin green frame just outside the mark, as on the map; the outline of a new mark sits outside it */
+.m.named { box-shadow: 0 0 0 1.5px var(--named); border-radius: 3px; } .m.named.new { outline-offset: 2.5px; }
+.m.focus { box-shadow: 0 0 0 1.5px var(--focus); border-radius: 3px; } .m.named.focus { box-shadow: 0 0 0 1.5px var(--named), 0 0 0 3px var(--focus); }
+.todo i { border: 1.5px solid #8b94a4; } .must i { border: 2px solid var(--open); } .unc i { border: 2px dashed var(--putin); transform: rotate(45deg) scale(.82); }
+.m.named.fl { box-shadow: none; } .m.named.fl i { inset: 1px; border: 2px solid var(--named); border-radius: 2px; transform: none; outline: 0; background-image: none; background-color: transparent; }
+.m.named.fl.fl1 i { background: linear-gradient(to top, var(--named) 33%, transparent 33%); } .m.named.fl.fl2 i { background: linear-gradient(to top, var(--named) 66%, transparent 66%); } .m.named.fl.fl3 i { background: var(--named); }
+.m.th i { transform: rotate(45deg) scale(.82); border: 2px solid var(--named); border-radius: 2px; background-image: none; background-color: transparent; } .m.th.proven i { background: var(--named); } .m.th.computed i { background: color-mix(in srgb, var(--named) 30%, transparent); }
+.m.dm i { transform: rotate(45deg) scale(.82); border: 2px solid var(--named); border-radius: 2px; background: transparent; background-image: none; }
+.m.dm-filled i, .m.dm-escaped i { background: var(--named); } .m.dm-part i { background: linear-gradient(45deg, var(--named) 50%, transparent 50%); }
+.m.dm-different i { background: radial-gradient(circle, var(--proven) 0 30%, transparent 34%); } .m.dm-undecided i { background: radial-gradient(circle, var(--off) 0 30%, transparent 34%); }
+.m.dm-evaded i { border-color: var(--putin); border-style: dashed; } .m.dm-not_evaded i { border-color: var(--putin); background: color-mix(in srgb, var(--putin) 45%, transparent); } .m.dm-broken i { border-color: var(--open); background: var(--open); }
+#dia { margin-top: 12px; } #dia h2 b { color: var(--named); }
+</style></head><body><div class="wrap">
+<h1>the framework: the map through time</h1>
+<div class="bar"><button id="play">Play</button><input id="at" type="range" min="0" value="0" aria-label="Step"><span id="when"></span></div>
+<p id="say"></p><div class="counts" id="counts"></div>
+<div class="over"><div><div class="slab" id="slab"></div><div id="ropes"></div><section id="dia" hidden><h2>Diamonds: published or measured results to reach</h2><div class="marks" id="diamarks"></div></section></div></div>
+</div><script>
+const D = /*DATA*/, $ = id => document.getElementById(id), F = D.frames; let i = 0, timer = null;
+const cell = id => `<span class="m" id="m-${id}" title="${id}"><i></i></span><span class="m" id="k-${id}" title="${id}"><i></i></span>`;
+for (const p of D.ropes) { const h = `<h2>${p.short}</h2><div class="marks">${p.ids.map(cell).join('')}</div>`; if (p.row === 0) $('slab').innerHTML = h; else { let row = $('row-' + p.row); if (!row) { $('ropes').insertAdjacentHTML('beforeend', `<div class="ropes" id="row-${p.row}" style="grid-template-columns: repeat(${D.ropes.filter(x => x.row === p.row).length}, minmax(110px, 1fr)); margin-top: 12px"></div>`); row = $('row-' + p.row); } row.insertAdjacentHTML('beforeend', `<section>${h}</section>`); } }
+if ((D.diamonds || []).length) { $('dia').hidden = false; $('diamarks').innerHTML = D.diamonds.map(id => `<span class="m" id="m-${id}" title="${id}"><i></i></span>`).join(''); }
+$('at').max = F.length - 1;
+function show(n) { i = n; const st = {}; for (let j = 0; j <= n; j++) { Object.assign(st, F[j].set); for (const g of F[j].gone) delete st[g]; }
+  const fresh = new Set(Object.keys(F[n].set)), c = {};
+  document.querySelectorAll('.m').forEach(el => { el.className = 'm'; });
+  for (const [id, code] of Object.entries(st)) { const [sc, k] = code.split('+'), [s, ...tags] = sc.split('~'), cs = tags.includes('case'), nm = tags.includes('named'), fo = tags.includes('focus'), el = $('m-' + id); if (!el) continue;
+    if (s === 'dm') { el.className = 'm on dm dm-' + tags[0] + (n && fresh.has(id) ? ' new' : ''); c['dm'] = (c['dm'] || 0) + 1; c['dm-' + tags[0]] = (c['dm-' + tags[0]] || 0) + 1; continue; }
+    const fl = tags.find(x => /^fl\d$/.test(x)), th = tags.includes('th'); if (fl) { c[fl] = (c[fl] || 0) + 1; }
+    el.className = 'm on ' + s + (cs ? ' case' : '') + (nm ? ' named' : '') + (fl ? ' fl ' + fl : '') + (th ? ' th' : '') + (fo ? ' focus' : '') + (n && fresh.has(id) ? ' new' : ''); c[s] = (c[s] || 0) + 1; if (cs) c['case'] = (c['case'] || 0) + 1; if (nm) c['named'] = (c['named'] || 0) + 1;
+    if (k) { $('k-' + id).className = 'm on ' + k; c[k] = (c[k] || 0) + 1; } }
+  $('at').value = n; $('when').textContent = F[n].when + '  ·  step ' + (n + 1) + ' of ' + F.length; $('say').textContent = F[n].say;
+  $('counts').innerHTML = [['proven', 'proven'], ['computed', 'computed'], ['debt', 'debts'], ['open', 'open questions'], ['put-in', 'put in'], ['adopted', 'adopted'], ['todo', 'boxes to tick'], ['must', 'by hand, to do'], ['unc', 'assumptions, no record'], ['case', 'worked cases'], ['named', 'names']].concat(c['fl3'] !== undefined || c['fl0'] !== undefined ? [['fl3', 'names full'], ['flp', 'names in part'], ['fl0', 'names empty']] : []).concat(c['dm'] ? [['dm', 'diamonds'], ['dm-filled', 'diamonds filled'], ['dm-part', 'diamonds in part']] : []).map(([k, w]) => `<span><b>${k === 'flp' ? (c['fl1'] || 0) + (c['fl2'] || 0) : c[k] || 0}</b>${w}</span>`).join(''); }
+function stop() { clearInterval(timer); timer = null; $('play').textContent = 'Play'; }
+$('play').onclick = () => { if (timer) return stop(); if (i >= F.length - 1) show(0); $('play').textContent = 'Pause'; timer = setInterval(() => { if (i >= F.length - 1) return stop(); show(i + 1); }, 900); };
+$('at').oninput = e => { stop(); show(+e.target.value); };
+show(F.length - 1);
+</script></body></html>

@@ -1,0 +1,61 @@
+\section{From the shares of the places outside a body to Schwarzschild's metric: the join outside a radius}\label{chain-to-schwarzschild}
+Two terms are used here. The \emph{excess} is $u = \omega - \alpha$ at a place, the modem's one number; the Lean files write $U = 2u$. The \emph{join} is the theorem that ties the excess of the metric to the shares of the places outside a body, beyond a radius $\rho_1$.
+
+\textbf{The chain.} Let the modem's $u$ vary from place to place. The section before took the excess $u = M/(2\rho)$ as given and read the metric off it. This section says how far that is a chain of theorems from the shares of the places, link by link, each with its hypotheses written out.
+
+\textbf{The join.} Its centre is the join outside a radius: let every place beyond a radius $\rho_1$ have shares with $\alpha > 0$, and let their excess $u = \omega - \alpha$ obey the radial equation there, vanish far away and have flux $2\pi M$,
+
+\[u'' + \frac{2}{\rho}\,u' = 0 \quad (\rho > \rho_1), \qquad u \to 0, \qquad -4\pi\rho_0^2\,u'(\rho_0) = 2\pi M .\]
+
+\textbf{The result.} Then
+
+\[u = \frac{M}{2\rho}, \qquad N = \frac{\alpha}{\omega} = \frac{1 - M/2\rho}{1 + M/2\rho}, \qquad \psi = 2\omega = 1 + \frac{M}{2\rho}, \qquad \rho_1 \ge \frac{M}{2} ,\]
+
+and the metric $ds^2 = -N^2\,dt^2 + \psi^4\,(dx^2 + dy^2 + dz^2)$ built from these shares is Schwarzschild's in isotropic coordinates near every point beyond $\rho_1$, with vanishing Ricci and Einstein tensors. The bound is reached: the shares $\alpha = (1 - M/2\rho)/2$ beyond $\rho_1 = M/2$ satisfy every hypothesis. This is a theorem in Lean \mk{CRY-1700}. Outside a body the excess of the metric is the excess of the places' shares.
+
+\textbf{The radius.} The radius is not a refinement. The same statement with the radial equation at every $\rho > 0$ holds of no field of positive counts: its hypotheses contradict each other \mk{CRY-1687}.
+
+\textbf{What is read.} Two things in the chain are read, not derived: that the ratio and the square are what a clock and a ruler measure, and that a body's excess obeys the radial equation outside it. The first is a choice, and given it the metric is forced; it is not a result of the counts.
+
+\paragraph{The chain, link by link}
+\begin{center}\begin{tabular}{lp{0.5\linewidth}l}\hline
+link & what is proven & under which hypotheses \\ \hline
+shares to clock and ruler & from whole counts, $N = E/Q$ and $\psi^2 = (2Q/(E + Q))^2$; light's speed $N/\psi^2$ \mk{CRY-1596} & they are one rule, the ratio of the step's two null components and the square of one \mk{CRY-1583}; read: that these are what a clock and a ruler measure \\
+counts to a harmonic excess & the mean-value property on the net, the balance of the walk's visit count, its fall-off on the six axes and along every ray through a place of whole coordinates, the uniqueness of the steady count \mk{CRY-1701, CRY-1857} & the section on the steady count; a fall-off at one rate in every direction, and its first correction, are computed; read: that a body at rest is a steady source \\
+harmonic excess to vacuum & $u = M/(2\rho)$; the metric built from it is the shares' metric and has vanishing Ricci and Einstein tensors \mk{CRY-1591, CRY-1668} & $u$ radial with $u'' + (2/\rho)u' = 0$, vanishing far away, flux $2\pi M$, $M \ge 0$; wherever $\rho > M/2$. Assumed there for every $\rho > 0$; the join takes it beyond $\rho_1$ only \mk{CRY-1700} \\
+a body to a geodesic & nothing: the motion law is added \mk{CRY-776} &  \\
+geodesic to the tests & the section on the classical tests; a bound orbit that starts at its farthest point never comes nearer than its nearest, so with that point beyond $\rho_1$ it stays where the join holds \mk{CRY-1856} &  \\
+whole counts to the sphere & $u \le 1$; $R = \rho\,\psi^2 \ge 2M$ \mk{CRY-1593, CRY-1670} & $u = M/(2\rho)$; the section on the limit \\
+\hline\end{tabular}\end{center}
+
+The links from the harmonic excess on stand in one Lean file of seven steps: counts to shares; shares to $-1 < u < 1$; $u$ to clock and ruler; a harmonic excess to the shares outside; those to the metric and the vacuum equations; the metric to the tests; the tests to the sphere. Each of steps 2, 3, 5, 6 and 7 uses the conclusion of the step before, and the hypotheses hold of something: $E = 1$, $Q = 2$, $M = 1$ is a witness. Step 4 takes nothing from step 3: in that file two whole numbers stand beside an excess that no hypothesis joins to them \mk{CRY-1688, CRY-1672}. The join is what was missing there.
+
+The first link is algebra: the section before gave it as one rule. The third, also there, is about any real function $u$ with the stated properties; nothing in it says that $u$ is the excess of shares.
+
+\paragraph{Why the radial equation cannot hold at every radius}
+Tie $u$ to counts in the plainest way: positive whole counts $E(\rho)$ and $Q(\rho)$ at every radius, with $u = (Q - E)/(E + Q)$. Then $-1 < u < 1$ at every $\rho > 0$. But a solution of the radial equation on all $\rho > 0$ with flux $2\pi M$, $M > 0$, is $M/(2\rho)$, which is $2$ at $\rho = M/4$. So the theorem that assumed both concluded $M/2 < \rho$ for every $\rho > 0$, which is false: its hypotheses are satisfied by nothing \mk{CRY-1687}. There are two reasons, each enough. Positive counts keep $u$ below one, and a harmonic excess with a point source passes one at $\rho = M/2$; this is as true of real shares as of whole counts. And a quotient of whole counts is a rational number at every radius, and a differentiable function with rational values is constant, so its flux is nought.
+
+Read the other way, this is a result: a field of positive counts cannot have a harmonic excess with a point source at every radius. The equation can hold of shares at most outside a sphere.
+
+\paragraph{The join outside a radius}
+So the join is stated outside a radius, and for shares. Let $\alpha(\rho)$ and $\omega(\rho)$ be real functions, $\rho_1 \ge 0$ and $M > 0$, and for $\rho > \rho_1$ only:
+
+\begin{itemize}
+\item $\alpha + \omega = 1$ and $\alpha > 0$: every place has empty ticks;
+\item $u = \omega - \alpha$ is twice differentiable with $u'' + (2/\rho)\,u' = 0$;
+\item $u \to 0$ far away;
+\item $-4\pi\rho_0^2\,u'(\rho_0) = 2\pi M$ at one $\rho_0 > \rho_1$.
+\end{itemize}
+A solution of the radial equation beyond $\rho_1$ is $a + b/\rho$ there, so $u = M/(2\rho)$ for every $\rho > \rho_1$, and the shares, the clock and the ruler are those of the first display. From $\alpha > 0$ alone, $\rho_1 \ge M/2$: at $\rho = M/2$ the excess would be one. And at every point beyond $\rho_1$ the metric built from $2(\omega - \alpha)$ equals the shares' metric of mass $M$ on a neighbourhood, is invertible, and has vanishing Ricci and Einstein tensors. A second theorem gives the witness: for every $M > 0$ the shares $\alpha = (1 - M/2\rho)/2$, $\omega = (1 + M/2\rho)/2$ beyond $\rho_1 = M/2$ satisfy every hypothesis (Lean) \mk{CRY-1700}.
+
+The areal radius is $R = \rho\,\psi^2$ and $N^2 = 1 - 2M/R$ \mk{CRY-188}. The classical tests are restated for this metric beyond $\rho_1$ in the section on the tests \mk{CRY-1702}.
+
+\paragraph{The reading}
+Two readings carry the chain, and both are counted once in our ledger of put-ins. That the ratio $\alpha/\omega$ and the square $(2\omega)^2$ of the modem's step are what a clock and a ruler measure: the lapse and the conformal factor of a static metric \mk{CRY-640}. And that a body at rest has a harmonic excess outside it \mk{CRY-775}, which the section on the steady count narrows to this: a body at rest is a steady source of the excess, and the excess spreads as a count does.
+
+\paragraph{What is open}
+Why a body's excess obeys the radial equation outside it, from the model's own rule: no theorem yet passes from the steady count on the net to the continuum equation of the join \mk{CRY-1701}. Deriving the clock and the ruler from the map at the modem is open too. The shares of the join are real numbers, not whole counts; whole counts at single places on this profile are in the section on the limit. Nothing is said at or inside $\rho_1$. From a body to a geodesic nothing is proven: the motion law is added \mk{CRY-776}. For two bodies at first post-Newtonian order the plain geodesic of the link metric, with no term added, gives the force law of Einstein, Infeld and Hoffmann (computed exactly; the section 'Beyond rest') \mk{CRY-2066}; that a body follows the geodesic is still the input.
+
+
+\paragraph{What is put in}
+The two working rules are put in: the ruler, by which a link holds $(2\omega)^2$ places (pairs of bits), and the clock on the hop, by which a visit takes $\omega/\alpha$ ticks, for light too. The counts live on the places where links join \mk{CRY-640}. That the excess round a body at rest is harmonic, $U = M/\rho$, is put in as well \mk{CRY-775}. A body moves by Hamilton's motion with $H = N\sqrt{m^2 + p^2/\psi^4}$, and light follows the ray of index $1/C$ \mk{CRY-776}.

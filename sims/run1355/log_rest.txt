@@ -1,0 +1,48 @@
+[   0.0s] part hyper
+[   0.2s] 3a: eight wires +-w_i (cubic Z^8) ball done: exponent 7.489074533910456 B[-1] 4934985233
+[   1.9s] bicgstab info -10 max residual 0.007662835249042145
+Traceback (most recent call last):
+  File "<local-path>", line 708, in <module>
+    OUT[p] = PARTS[p]()
+             ^^^^^^^^^^
+  File "<local-path>", line 383, in part_hyper
+    out["3a_Z8"] = net_report(wires8, 30, 8, 20.0)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<local-path>", line 322, in net_report
+    r, U, n = potential(net, cut)
+              ^^^^^^^^^^^^^^^^^^^
+  File "<local-path>", line 265, in potential
+    raise RuntimeError("bicgstab did not converge: info %s residual %s" % (info, res))
+RuntimeError: bicgstab did not converge: info -10 residual 0.007662835249042145
+[   1.9s] part sub
+[   2.0s] roots of E8 in the sum-zero space of one four: chain 2-4-3 = A3 (12 roots, face-centred) ball done: exponent 2.925222358488965 B[-1] 221481
+[   2.6s] roots of E8 in the sum-zero space of one four: chain 2-4-3 = A3 (12 roots, face-centred) potential done: orbits 6038 {'loglog_slope': -1.5595983269050109, 'p_with_wall': 1.0000000000000002, 'A': 0.35822881980391663, 'wall_c': 0.008861482348629577, 'rel_rms': 0.0007190439507900221, 'n_orbits_used': 1364, 'range': [3.0, 24.0]}
+[   2.6s] hub's three arms: roots of nodes 2, 3, 5, pairwise orthogonal (6 steps): simple cubic ball done: exponent 2.920684448836785 B[-1] 88641
+[   5.0s] hub's three arms: roots of nodes 2, 3, 5, pairwise orthogonal (6 steps): simple cubic potential done: orbits 12794 {'loglog_slope': -1.5583017903820646, 'p_with_wall': 1.0000000000000002, 'A': 0.4506894634240906, 'wall_c': 0.011162807583051665, 'rel_rms': 0.002749418816714121, 'n_orbits_used': 2882, 'range': [3.0, 24.0]}
+[   5.3s] first four: D4, nodes 2,3,4,5 (24 roots) ball done: exponent 3.8615744600243436 B[-1] 3463321
+[  22.0s] first four: D4, nodes 2,3,4,5 (24 roots) potential done: orbits 13216 {'loglog_slope': -2.3643363664121657, 'p_with_wall': 2.0000000000000004, 'A': 0.1832634628180744, 'wall_c': 0.00019839369057287264, 'rel_rms': 0.00034033578734168565, 'n_orbits_used': 1999, 'range': [3.0, 18.0]}
+[  22.3s] arm of node 5: A4 (20 roots); also the 'room no force touches' (CRY-019, A4) ball done: exponent 3.857527619081833 B[-1] 2526501
+[  50.8s] arm of node 5: A4 (20 roots); also the 'room no force touches' (CRY-019, A4) potential done: orbits 18095 {'loglog_slope': -2.3763693782921615, 'p_with_wall': 2.0000000000000004, 'A': 0.20212723800293053, 'wall_c': 0.00021908693920359463, 'rel_rms': 0.002484138796839293, 'n_orbits_used': 2641, 'range': [3.0, 18.0]}
+[  50.8s] arm of node 3: A2 (6 roots, plane) ball done: exponent 1.9509076554043197 B[-1] 4921
+[  50.9s] arm of node 3: A2 (6 roots, plane) potential done: orbits 501 {'U_vs_ln_r_slope': -0.19316408595534712, 'rms_resid_ln': 8.91525487320427e-05, 'U_vs_r_slope': -0.018389946008016675, 'rms_resid_lin': 0.023551635636273358, 'range': [2.0, 20.0], 'n_orbits_used': 129}
+[  50.9s] arm of node 2: A1 (2 roots, a line) ball done: exponent 0.9756651027707629 B[-1] 81
+[  50.9s] arm of node 2: A1 (2 roots, a line) potential done: orb[ 142.7s] part mirror
+[ 142.7s] E9 mirror graph (9 nodes) from one simple root B 670 exp-slope -0.06250379716319916 0.1790715173440427 pow-slope -0.8313865275242965 0.33219232131539095
+[ 142.7s] E10 mirror graph (10 nodes) from one simple root B 376 exp-slope -0.16136302820079193 0.041358865356556376 pow-slope -1.110[ 156.1s] roots orthogonal to the top root: E7 (126 roots) potential done: orbits 18492 {'loglog_slope': -5.084362866683928, 'p_with_wall': 5.000000000000001, 'A': 0.059138364864277364, 'wall_c': 1.0656833680238393e-08, 'rel_rms': 0.001638130438932871, 'n_orbits_used': 1368, 'range': [3.0, 13.2]}
+[ 156.1s] part bcc4
+[ 278.4s] part mirror
+[ 278.4s] E9 mirror graph (9 nodes) from one simple root B 670 exp-slope -0.06250379716319916 0.1790715173440427 pow-slope -0.8313865275242965 0.33219232131539095
+[ 278.4s] E10 mirror graph (10 nodes) from one simple root B 376 exp-slope -0.16136302820079193 0.041358865356556376 pow-slope -1.1102732692361166 0.10754596760327152
+[ 278.4s] part levelone
+[ 278.4s] directed (sums of level-one roots only) 1 31
+[ 278.4s] directed (sums of level-one roots only) 2 301
+[ 278.4s] directed (sums of level-one roots only) 3 1701
+[ 278.4s] directed (sums of level-one roots only) 4 6951
+[ 278.5s] directed (sums of level-one roots only) 5 22827
+[ 278.6s] directed (sums of level-one roots only) 6 63987
+[ 278.6s] with opposites (60 steps) 1 61
+[ 278.6s] with opposites (60 steps) 2 1041
+[ 278.6s] with opposites (60 steps) 3 9061
+[ 278.7s] with opposites (60 steps) 4 51725
+[ 278.7s] part hubarms
+[ 278.7s] done

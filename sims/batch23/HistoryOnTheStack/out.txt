@@ -1,0 +1,16 @@
+=== S1: HistoryOnTheStack ===
+E8 root shift counts (T9^30 frame coord): climb=106, fall=106, stay=28 (total 240)
+  E9 d=  0: share(>0)=0.000000, share(>=0)=1.000000, mean|n|=0.0000
+  E9 d=  1: share(>0)=0.441667, share(>=0)=0.558333, mean|n|=2.2500
+  E9 d=  2: share(>0)=0.441667, share(>=0)=0.558333, mean|n|=4.5000
+  E9 d=  5: share(>0)=0.441667, share(>=0)=0.558333, mean|n|=11.2500
+  E9 d= 10: share(>0)=0.441667, share(>=0)=0.558333, mean|n|=22.5000
+  E9 d= 50: share(>0)=0.441667, share(>=0)=0.558333, mean|n|=112.5000
+  E9 d=100: share(>0)=0.441667, share(>=0)=0.558333, mean|n|=225.0000
+  E10 t= 0: share(v_9 > 0)=0.0000, mean|v_9|=     0.000, mean|v_9|/rho^t=0.0000
+  E10 t= 1: share(v_9 > 0)=0.2375, mean|v_9|=     0.483, mean|v_9|/rho^t=0.4109
+  E10 t= 5: share(v_9 > 0)=0.2375, mean|v_9|=     0.483, mean|v_9|/rho^t=0.2146
+  E10 t=10: share(v_9 > 0)=0.3833, mean|v_9|=     1.133, mean|v_9|/rho^t=0.2235
+  E10 t=20: share(v_9 > 0)=0.4875, mean|v_9|=     6.417, mean|v_9|/rho^t=0.2495
+  E10 t=30: share(v_9 > 0)=0.5000, mean|v_9|=    32.433, mean|v_9|/rho^t=0.2487
+  E10 t=40: share(v_9 > 0)=0.5000, mean|v_9|=   164.217, mean|v_9|/rho^t=0.2483

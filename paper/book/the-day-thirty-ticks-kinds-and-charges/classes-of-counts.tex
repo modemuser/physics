@@ -1,0 +1,71 @@
+\section{The two counts of a root over a day: E + Q = 30 and seven classes, each a union of whole multiplets}\label{classes-of-counts}
+
+A root leaves thirty bits in a day, and some of the ticks are empty. This section counts them. The two counts, empty ticks $E$ and ticks with a bit $Q$, add to thirty and sort the 240 roots into seven classes, each a union of whole multiplets of the standard model's kinds, with twelve X and twenty neutral roots beside them. The counts are what the mathematics gives. The names are a reading, and what a class's ratio is for what is measured is open.
+
+\textbf{Two counts of a root.} Over a day a root $\alpha$ of E8 leaves thirty bits $g_t(\alpha) = \langle W^t\alpha, \theta\rangle \in \{0, \pm1, \pm2\}$. Count the ticks: $Q$ of them carry a bit and $E$ are empty,
+
+\[E + Q = 30, \qquad \sum_{t=0}^{29} g_t(\alpha) = f(\alpha) = \langle\alpha, b\rangle .\]
+
+\textbf{Seven classes.} These are the two counts of the first chapter, now a root's own: $\alpha = E/30$ and $\omega = Q/30$. The 240 roots fall into exactly seven classes of counts, of sizes 2, 6, 60, 52, 60, 50 and 10. The class is a function of the size of the day sum where the day sum is not zero, and the 28 roots with day sum zero split $2 + 6 + 20$. All of this is a theorem in Lean \mk{CRY-1586}.
+
+\textbf{Names.} With the tick's own labels each class is a union of whole multiplets of the standard model's kinds, with twelve X and twenty neutral roots beside them, and no root is left over (Lean) \mk{CRY-1588}:
+
+\begin{center}\begin{tabular}{lllp{0.5\linewidth}ll}\hline
+$(E, Q)$ & roots & size of the day sum & who & $u$ & $N = E/Q$ \\ \hline
+$(0, 30)$ & 2 & 0 & the two W & $1$ & $0$ \\
+$(10, 20)$ & 6 & 0 & the six gluons & $1/3$ & $1/2$ \\
+$(14, 16)$ & 60 & 1 & quark doublets & $1/15$ & $7/8$ \\
+$(15, 15)$ & 52 & 3; 5 & lepton doublets (40); twelve X & $0$ & $1$ \\
+$(16, 14)$ & 60 & 2 & right-handed down quarks & $-1/15$ & $8/7$ \\
+$(18, 12)$ & 50 & 4; 0 & right-handed up quarks (30); twenty neutral roots & $-1/5$ & $3/2$ \\
+$(24, 6)$ & 10 & 6 & right-handed electrons & $-3/5$ & $4$ \\
+\hline\end{tabular}\end{center}
+
+\textbf{Reading the table.} Each kind is counted with its opposite. The last two columns are the numbers of the section 'The map at the modem', $u = \omega - \alpha = (Q - E)/30$ and $N = \alpha/\omega$, one pair for each class (Lean) \mk{CRY-1589}. The counts are what the mathematics gives; the names are a reading, and what a class's ratio $N$ is for what is measured is open.
+
+\paragraph{The structure: counts and day sum}
+For every one of the 240 roots, in the standard order of the nine reflections: there are thirty bits, each in $\{-2, \dots, 2\}$; $E + Q = 30$; the bits add to the day sum; stepping the root by the tick shifts the sequence by one. The seven classes and their sizes are exact. The class is fixed by the size of the day sum:
+
+\[|f| = 1: (14, 16); \quad 2: (16, 14); \quad 3 \text{ and } 5: (15, 15); \quad 4: (18, 12); \quad 6: (24, 6),\]
+
+and $f = 0$ holds 28 roots, 2 in $(0, 30)$, 6 in $(10, 20)$ and 20 in $(18, 12)$. The class is a function of $|f|$ and not the reverse: $(15, 15)$ holds both $|f| = 3$ and $5$, and $(18, 12)$ both $|f| = 4$ and $0$. On the stack of frames one tick moves a root's level $n$ to $n - g$, and thirty ticks to $n - f$. All Lean \mk{CRY-1586}.
+
+A vector and its opposite have equal counts and opposite day sums, for every vector of the lattice (Lean) \mk{CRY-1690}. So the counts never tell a kind from its conjugate.
+
+Computed exactly, not in Lean: the counts are constant on each of the 23 rings in which the tick moves the roots \mk{CRY-1508}, and the seven classes with their sizes, the dependence on $|f|$ and the split $2 + 6 + 20$ hold in all 256 orders of the nine reflections; the highest root $\theta$ is always in $(14, 16)$ \mk{CRY-1560}.
+
+\paragraph{Three classes are pure rings}
+Three classes hold the tick's rings of two, three and five in pure form \mk{CRY-1508, CRY-1509}:
+
+\begin{itemize}
+\item $(0, 30)$: the root $(1, 2, 2, 3, 2, 2, 1, 1)$ and its opposite. The tick sends each to the other, and the bits alternate $+1, -1$: a bit on every tick and day sum zero.
+\item $(10, 20)$: six roots forming an $A_2$, with bits $1, 0, -1$ repeating. Their shares are $1/3$ and $2/3$, so $\alpha\omega = 2/9$ \mk{CRY-1589}. The three roots of such a ring add to zero and no bit of theirs has size two, so $(1, 0, -1)$ is the only pattern open to them \mk{CRY-1106}.
+\item $(24, 6)$: ten roots with one bit every five ticks. They generate an $A_5$, and the root of the diagram's trivalent node is one of them.
+\end{itemize}
+For the class $(24, 6)$ the numbers at the modem are $u = -3/5$, $\cos\theta = 4/5$ and $N = 4$: the triangle 3, 4, 5. $N$ is the square of a rational for $(0, 30)$, $(15, 15)$ and $(24, 6)$ only (Lean) \mk{CRY-1589}.
+
+\paragraph{Bits of size two}
+A bit of size two occurs when the tick carries the root onto $\pm\theta$. The 60 roots for which this happens are the class $(14, 16)$, the two rings of the tick through $\theta$ and $-\theta$, with one such tick a day each \mk{CRY-1560}. For every root the squared bits of a day add to
+
+\[\sum_{t=0}^{29} g_t^2 = Q \ \ (180 \text{ roots}), \qquad Q + 3 \ \ (\text{the 60 of } (14, 16)) \qquad \text{(Lean) [CRY-1587]} .\]
+
+Over the 240 roots the mean share of ticks with a bit is $19/40$ and the mean square of the bit is $1/2$; the difference $1/40 = (60 \cdot 3)/(240 \cdot 30)$ is those 60 bits of size two (Lean) \mk{CRY-1587, CRY-1351}. The mean square is a property of the root system: for a simply-laced system the mean of $\langle a, v\rangle^2$ over the roots is $2\langle v, v\rangle/\mathrm{rank}$, which for a root $v$ is $4/\mathrm{rank}$, one half at rank eight and at no other rank \mk{CRY-1208}.
+
+\paragraph{The reading: who sits in each class}
+The tick's own labels read a root's kind from its products with five roots that the tick carries round, and from its day sum; hypercharge is by definition $Y = -f/6$. With them a root is a W exactly when its counts are $(0, 30)$, a gluon exactly when they are $(10, 20)$, and so on down the table; no root is of another kind; the sizes are $2$; $6$; $30 + 30$; $20 + 20 + 12$; $30 + 30$; $15 + 15 + 20$; $5 + 5$ (Lean) \mk{CRY-1588}. Part of this is by construction, since the class follows the size of the day sum. Not by construction are the split of day sum zero into the W, the gluons and the twenty neutral roots, the equal class of $|f| = 3$ and $5$, and that nothing falls outside the table \mk{CRY-1509, CRY-1588}.
+
+Read off the table: the quark and lepton doublets have counts $(14, 16)$ and $(15, 15)$, the right-handed singlets $(16, 14)$, $(18, 12)$ and $(24, 6)$. No doublet shares its counts, or its thirty bits, with a right-handed singlet (Lean) \mk{CRY-1690}. In the older labels (colour on nodes 1 and 3, weak isospin on node 2) the classes are mixtures, and $N$ is constant on no kind, generation or charge (computed exactly) \mk{CRY-1509}.
+
+The size of the day sum is also the number of the five a root meets: none for the W and the gluons, one for the quark doublets, and so on up to the right-handed electrons, which are the five and their opposites (section 'Kind by the five').
+
+\paragraph{A thing's ratio and a place's}
+The ratio $N = E/Q$ of a class is a ratio of a root's own counts. In the chapter on gravity $N = \alpha/\omega$ is the clock of a place. The two are not the same row of the dictionary: 120 of the 240 roots have $\alpha > \omega$, shares that no place has; a root with $\alpha = \omega$ (the lepton doublets, the X) still drifts in level, by $1/10$ or $1/6$ a tick; and the two W have $\alpha = 0$, a bit on every tick and no drift (computed exactly) \mk{CRY-1576}.
+
+\paragraph{What is open}
+\begin{itemize}
+\item What a class's rate $N$ is on what is measured. The two W have $\alpha = 0$ and so no own time, while the measured W has a width.
+\item Whether $19/40$ or $1/2$ is the share for empty space \mk{CRY-1351}.
+\item Any tie between $\alpha\omega = 2/9$ on the six gluon roots and the $2/9$ elsewhere in the book; the six hold no lepton \mk{CRY-1509, CRY-1589}.
+\item Why the doublets are the left hand. The counts separate doublets from right-handed singlets and say nothing on the hand \mk{CRY-1690}.
+\item The labels are defined in the standard order; in another order they are carried by the element of the section 'A bit is a meeting'. The classes in all 256 orders are computed, not in Lean.
+\end{itemize}

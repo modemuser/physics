@@ -1,0 +1,4 @@
+8.0 {'fixed chance per arrival q0 In': 0.5, 'chance per arrival x clock q0 N In': 1.078, 'rate on own clock  mu0 N': 0.9643, 'rate, no clock  mu0': -0.0, 'marks ~ In^2 (meeting of ticks)': 0.7572} U 0.07337
+16.0 {'fixed chance per arrival q0 In': 0.5, 'chance per arrival x clock q0 N In': 1.0911, 'rate on own clock  mu0 N': 0.9817, 'rate, no clock  mu0': -0.0, 'marks ~ In^2 (meeting of ticks)': 0.7601} U 0.03712
+32.0 {'fixed chance per arrival q0 In': 0.5, 'chance per arrival x clock q0 N In': 1.0978, 'rate on own clock  mu0 N': 0.9907, 'rate, no clock  mu0': 0.0, 'marks ~ In^2 (meeting of ticks)': 0.7615} U 0.01867
+64.0 {'fixed chance per arrival q0 In': 0.5, 'chance per arrival x clock q0 N In': 1.1012, 'rate on own clock  mu0 N': 0.9953, 'rate, no clock  mu0': 0.0, 'marks ~ In^2 (meeting of ticks)': 0.7622} U 0.00936

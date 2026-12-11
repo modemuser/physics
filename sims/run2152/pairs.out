@@ -1,0 +1,29 @@
+[  31.8s] link,same pixel,A,own,e=+1: -1: {'parted': 12948, 'returned': 492} | 1: {'parted': 11984, 'returned': 1456} | 0: {'parted': 28140, 'returned': 2100} ; undecided600 7560 -> 0
+[  65.4s] link,same pixel,A,one,e=+1: -1: {'parted': 12948, 'returned': 492} | 1: {'parted': 11984, 'undecided': 1456} | 0: {'parted': 28140, 'returned': 2100} ; undecided600 7784 -> 1456
+[  97.2s] link,same pixel,Ap,own,e=+1: -1: {'parted': 12948, 'returned': 492} | 1: {'parted': 11984, 'returned': 1456} | 0: {'parted': 28140, 'returned': 2100} ; undecided600 7560 -> 0
+[ 123.0s] link,same pixel,B,own,e=+1: -1: {'bound_from_the_start': 13440} | 1: {'bound_from_the_start': 13440} | 0: {'parted': 28140, 'returned': 2100} ; undecided600 2940 -> 0
+[ 151.9s] link,same pixel,B,one,e=+1: -1: {'bound_from_the_start': 13440} | 1: {'parted': 11984, 'undecided': 1456} | 0: {'parted': 28140, 'returned': 2100} ; undecided600 5964 -> 1456
+[ 151.9s] B bound pairs at 600: {'x_a': {'[150, 150, 150, 150]': 26880}, 'same_pixel': 26880, 'note': 'e = +1: one link a tick in turn, T + 1 a tick, space back every 4 ticks'}
+[ 190.2s] link,same pixel,A,own,e=-1,300 ticks: -1: {'parted': 12948, 'returned': 492} | 1: {'parted': 11984, 'returned': 1456} | 0: {'parted': 28140, 'returned': 2100} ; undecided600 19948 -> 0
+[ 210.2s] link,same pixel,B,own,e=-1,300 ticks: -1: {'bound_from_the_start': 13440} | 1: {'bound_from_the_start': 13440} | 0: {'parted': 28140, 'returned': 2100} ; undecided600 5940 -> 0
+[ 228.0s] phase symmetry: {'same_meetings': True, 'same_return': True, 'same_separation': True, 'x_is_the_cyclic_shift': True}
+[ 251.8s] link,b at n1,B,own,e=+1: -1: {'captured': 3398, 'parted': 9698, 'returned': 344} | 1: {'captured': 4088, 'parted': 8232, 'returned': 1120} | 0: {'parted': 28140, 'returned': 2100} ; undecided600 2454 -> 0
+[ 275.4s] link,b at n2,B,own,e=+1: -1: {'captured': 1358, 'parted': 11682, 'returned': 400} | 1: {'captured': 2520, 'parted': 9800, 'returned': 1120} | 0: {'parted': 28140, 'returned': 2100} ; undecided600 2602 -> 0
+[ 299.0s] link,b at n3,B,own,e=+1: -1: {'captured': 802, 'parted': 12238, 'returned': 400} | 1: {'captured': 2184, 'parted': 10136, 'returned': 1120} | 0: {'parted': 28140, 'returned': 2100} ; undecided600 2606 -> 0
+[ 322.7s] link,b at n4,B,own,e=+1: -1: {'captured': 640, 'parted': 12456, 'returned': 344} | 1: {'captured': 1848, 'parted': 10472, 'returned': 1120} | 0: {'parted': 28140, 'returned': 2100} ; undecided600 2764 -> 0
+[ 348.3s] link,b at n1,B,one,e=+1: -1: {'captured': 3398, 'parted': 9698, 'returned': 344} | 1: {'parted': 11872, 'returned': 1120, 'undecided': 448} | 0: {'parted': 28140, 'returned': 2100} ; undecided600 3574 -> 448
+[ 373.6s] link,b at n1,A,own,e=+1: -1: {'parted': 12948, 'returned': 492} | 1: {'parted': 11984, 'returned': 1456} | 0: {'parted': 28140, 'returned': 2100} ; undecided600 3780 -> 0
+[ 398.7s] link,b at n2,A,own,e=+1: -1: {'parted': 12948, 'returned': 492} | 1: {'parted': 11984, 'returned': 1456} | 0: {'parted': 28140, 'returned': 2100} ; undecided600 3780 -> 0
+[ 420.2s] plate ii,same pixel,A,own,phase 0: -1: {'parted': 9296, 'returned': 4144} | 1: {'parted': 6384, 'returned': 7056} | 0: {'parted': 19656, 'returned': 10584} ; undecided600 0 -> 0
+[ 441.5s] plate ii,same pixel,B,own,phase 0: -1: {'bound_from_the_start': 13440} | 1: {'bound_from_the_start': 13440} | 0: {'parted': 19656, 'returned': 10584} ; undecided600 0 -> 0
+[ 461.8s] plate ii,b at +e1,B,own,phase 0: -1: {'captured': 5898, 'parted': 6344, 'returned': 1198} | 1: {'captured': 6888, 'parted': 3920, 'returned': 2632} | 0: {'parted': 19656, 'returned': 10584} ; undecided600 0 -> 0
+[ 482.1s] plate ii,b at +e2,B,own,phase 0: -1: {'captured': 3640, 'parted': 8602, 'returned': 1198} | 1: {'captured': 5152, 'parted': 5656, 'returned': 2632} | 0: {'parted': 19656, 'returned': 10584} ; undecided600 0 -> 0
+[ 502.6s] plate ii,same pixel,A,own,phase 1: -1: {'parted': 9296, 'returned': 4144} | 1: {'parted': 6384, 'returned': 7056} | 0: {'parted': 19656, 'returned': 10584} ; undecided600 0 -> 0
+[ 523.1s] plate ii,same pixel,B,own,phase 1: -1: {'bound_from_the_start': 13440} | 1: {'bound_from_the_start': 13440} | 0: {'parted': 19656, 'returned': 10584} ; undecided600 0 -> 0
+[ 545.0s] plate ii,b at +e1,B,own,phase 1: -1: {'captured': 5586, 'parted': 6832, 'returned': 1022} | 1: {'captured': 6608, 'parted': 4368, 'returned': 2464} | 0: {'parted': 19656, 'returned': 10584} ; undecided600 0 -> 0
+[ 565.9s] plate ii,b at +e2,B,own,phase 1: -1: {'captured': 4004, 'parted': 8158, 'returned': 1278} | 1: {'captured': 5656, 'parted': 5152, 'returned': 2632} | 0: {'parted': 19656, 'returned': 10584} ; undecided600 0 -> 0
+[ 595.3s] plate ii,same pixel,A,one,phase 0: -1: {'parted': 9296, 'returned': 4144} | 1: {'parted': 6384, 'undecided': 7056} | 0: {'parted': 19656, 'returned': 10584} ; undecided600 7056 -> 7056
+[ 626.0s] plate ii,same pixel,B,one,phase 0: -1: {'bound_from_the_start': 13440} | 1: {'parted': 6384, 'undecided': 7056} | 0: {'parted': 19656, 'returned': 10584} ; undecided600 7056 -> 7056
+[ 643.2s] plate phase 2 vs 0: {'same_meetings': True, 'same_separation': True}
+[ 643.2s] pairs done
+done

@@ -1,0 +1,24 @@
+[Rdc: down amounts equal (forced by the electron on its Koide branch), up real free] 400 starts: runs reaching all 8 targets: 0; min chi^2 = 928.6
+    best: m_u/m_t 2.078e-05 m_c/m_t 0.01774 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.2284 0.0238 0.00836 J +2.447e-05; residuals (m_u, m_c, m_d, m_s, Vus, Vcb, Vub, J) in tolerances [  2.07  17.48  -0.    -0.     2.99 -18.18  16.3   -3.69]
+[Ruc: up amounts equal, down real free (for comparison)] 400 starts: runs reaching all 8 targets: 0; min chi^2 = 744.3
+    best: m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001211 m_s/m_b 0.03123 | |V| 0.2230 0.0350 0.01382 J +2.967e-05; residuals (m_u, m_c, m_d, m_s, Vus, Vcb, Vub, J) in tolerances [ 0.    0.    0.83  4.22 -1.76 -5.26 26.36 -0.22]
+[phiLc: h = 1 + c F, c complex, (A, delta) free (6 unknowns)] 400 starts: runs reaching all 8 targets: 0; min chi^2 = 1.249
+    best: m_u/m_t 1.393e-05 m_c/m_t 0.007528 m_d/m_b 0.001083 m_s/m_b 0.0208 | |V| 0.2249 0.0414 0.00367 J -3.058e-05; residuals (m_u, m_c, m_d, m_s, Vus, Vcb, Vub, J) in tolerances [ 0.06  0.34 -0.29 -0.86 -0.11  0.33 -0.19  0.39]
+[phiQc: h = 1 + c1 F + c2 F^2, complex, (A, delta) free (8 unknowns, square)] 400 starts: runs reaching all 8 targets: 110; min chi^2 = 2.188e-24
+    best: m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.2250 0.0410 0.00370 J -3.000e-05; residuals (m_u, m_c, m_d, m_s, Vus, Vcb, Vub, J) in tolerances [ 0.  0.  0.  0. -0.  0. -0.  0.]
+    phiQc best: c1 = -0.0099+0.4009j, c2 = -0.0468-0.0132j; h_u on (12),(13),(23) = [0.9433+0.3877j 1.    +0.j     0.963 -0.4141j], h_d = [0.5492+1.0838j 0.7931+0.749j  0.9433+0.3877j]
+
+(3) run 1781 headline amounts (sides (12),(13),(23)): eta_u = [-0.0566+0.0061j  0.0019+0.0078j  0.0547-0.0139j], eta_d = [-0.0358+0.0044j -0.0012-0.0037j  0.0369-0.0006j]
+    (A, delta) holding the masses: up 14 roots, down 9 roots (mod 2 pi/3 and sign)
+    756 configurations (roots x conjugation x a third in one sector); within a factor two on all three angles: 0; the five best:
+    score 2.330: A_u^2 3.153 d_u -1.1189, A_d^2 5.850 d_d +2.2410: m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.3159 0.0066 0.00312 J -6.208e-06
+    score 2.330: A_u^2 3.153 d_u +1.1189, A_d^2 5.850 d_d +4.0422: m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.3159 0.0066 0.00312 J +6.208e-06
+    score 2.330: A_u^2 3.153 d_u -0.0717, A_d^2 5.850 d_d +0.1466: m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.3159 0.0066 0.00312 J -6.208e-06
+    score 2.330: A_u^2 3.153 d_u +0.0717, A_d^2 5.850 d_d +6.1366: m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.3159 0.0066 0.00312 J +6.208e-06
+    score 2.374: A_u^2 3.083 d_u -1.1116, A_d^2 5.850 d_d +2.2410: m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.3371 0.0064 0.00328 J -6.712e-06
+
+(4) four copies, fourth integrated out (M_eff = M_3 - kappa v v^dagger), amounts per chi, continuation of the real solutions
+    solution followed to kappa = 0.06 (kappa = 1/m_4 in units of the triangle; s_u, s_d = 0.85, 0.81 held): m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.2250 0.0410 0.00370 J +3.000e-05; triangle amounts up [0.935 0.729 0.821], down [1.022 0.666 0.689]
+    solution followed to kappa = 0.08 (kappa = 1/m_4 in units of the triangle; s_u, s_d = 0.85, 0.81 held): m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.2250 0.0410 0.00370 J -3.000e-05; triangle amounts up [0.786 0.708 0.913], down [0.666 0.652 1.017]
+    solution followed to kappa = 0.06 (kappa = 1/m_4 in units of the triangle; s_u, s_d = 0.85, 0.81 held): m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.2250 0.0410 0.00370 J -3.000e-05; triangle amounts up [0.719 0.955 0.804], down [0.663 1.037 0.665]
+    solution followed to kappa = 0.06 (kappa = 1/m_4 in units of the triangle; s_u, s_d = 0.85, 0.81 held): m_u/m_t 1.375e-05 m_c/m_t 0.007401 m_d/m_b 0.001115 m_s/m_b 0.02228 | |V| 0.2250 0.0410 0.00370 J +3.000e-05; triangle amounts up [0.802 0.734 0.916], down [0.673 0.686 1.011]

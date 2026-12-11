@@ -1,0 +1,18 @@
+c angles in units of 2pi/30: [-13. -11.  -7.  -1.   1.   7.  11.  13.]
+planes complete True
+orbit index of simple roots 1..8: [0, 1, 2, 4, 6, 7, 5, 3]  theta orbit: 4
+all orbits project to regular polygons (constant radius) in each plane: yes
+Cartan eigenvalues [0.010956 0.51371  1.186527 1.584177 2.415823 2.813473 3.48629  3.989044]  4 sin^2(pi m/60) m=1,7,11,13,17,19,23,29: [0.010956209263453325, 0.5137103490452115, 1.186526713848399, 1.5841766183644816, 2.415823381635519, 2.8134732861516, 3.4862896509547885, 3.989043790736546]
+PF vector (node order) [1.618034 2.404867 3.21834  4.783386 3.891157 2.956295 1.989044 1.      ]
+radii plane m=1 by node orbit / min: [1.618034 2.404867 3.21834  4.783386 3.891157 2.956295 1.989044 1.      ]
+PF/min                             : [1.618034 2.404867 3.21834  4.783386 3.891157 2.956295 1.989044 1.      ]
+ratio R1/PF (should be constant): [2. 2. 2. 2. 2. 2. 2. 2.]
+sorted R1/min: [1.       1.618034 1.989044 2.404867 2.956295 3.21834  3.891157 4.783386]
+plane 7 radii / sqrt-of-sum-squares-normalised: [0.473861 0.385473 0.704294 0.572925 0.238235 0.927011 1.139572 0.766723]  eigenvector of C check: False
+plane 11 radii / sqrt-of-sum-squares-normalised: [1.139572 0.473861 0.927011 0.385473 0.766723 0.238235 0.572925 0.704294]  eigenvector of C check: False
+plane 13 radii / sqrt-of-sum-squares-normalised: [0.572925 1.139572 0.238235 0.473861 0.704294 0.766723 0.385473 0.927011]  eigenvector of C check: False
+sum_j R_{a,j}^2 = [2. 2. 2. 2. 2. 2. 2. 2.]
+m 1 projections of simple roots as complex numbers: abs [0.385473 0.572925 0.766723 1.139572 0.927011 0.704294 0.473861 0.238235]  phases/(2pi/60) [-16.  15.  15. -16.  15. -16.  15. -16.]
+m 7 projections of simple roots as complex numbers: abs [0.473861 0.385473 0.704294 0.572925 0.238235 0.927011 1.139572 0.766723]  phases/(2pi/60) [-8.874197 28.125803 28.125803 -8.874197 -1.874197 21.125803 -1.874197 21.125803]
+m 11 projections of simple roots as complex numbers: abs [1.139572 0.473861 0.927011 0.385473 0.766723 0.238235 0.572925 0.704294]  phases/(2pi/60) [ -0.  11. -19. -30.  11.  30. -19.  -0.]
+m 13 projections of simple roots as complex numbers: abs [0.572925 1.139572 0.238235 0.473861 0.704294 0.766723 0.385473 0.927011]  phases/(2pi/60) [-13.  -0.  30.  17.  30. -13.  -0.  17.]

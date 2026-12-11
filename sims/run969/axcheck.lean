@@ -1,0 +1,9 @@
+import Physics.Statics.Bodies.PotentialOnMatterFormula
+#print axioms Physics.PotentialOnMatterFormula.avgL_Gz_eq
+#print axioms Physics.PotentialOnMatterFormula.sum_avgL_Gz
+#print axioms Physics.PotentialOnMatterFormula.U_on_matter_of_linear
+#print axioms Physics.PotentialOnMatterFormula.source_system_iff_linear
+#print axioms Physics.PotentialOnMatterFormula.U_on_matter_alg
+#print axioms Physics.PotentialOnMatterFormula.lazy_U_on_matter
+#print axioms Physics.PotentialOnMatterFormula.lazy_U_eq_two_iff
+#print axioms Physics.PotentialOnMatterFormula.lazy_U_on_matter_lt_two

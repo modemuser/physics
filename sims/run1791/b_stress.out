@@ -1,0 +1,4 @@
+z0=0: Maxwell flux 0.0525  J flux 0.0525  split S 0.02625  rest 0.02625   a1 a2/d^2 = 0.0525
+z0=-1/2: Maxwell flux 0.0525  J flux 0.0525  split S 0.02625  rest 0.02625   a1 a2/d^2 = 0.0525
+z0=2/5: Maxwell flux 0.0525  J flux 0.0525  split S 0.02625  rest 0.02625   a1 a2/d^2 = 0.0525
+div of (u u_ij - u_i u_j), j=z: 0

@@ -1,0 +1,23 @@
+{
+ "random_2plane: max err of [R_n,V]=0, R_n^2=meeting on range P, invariance": 8.881784197001252e-16,
+ "n=conj(e1)e2 is unit imaginary: max |dev|": 8.049116928532385e-16,
+ "ranks": [
+  2
+ ],
+ "Jtilde^2 - (1-2P)": 2.7755575615628914e-16,
+ "(sqrt2 P)^2 + Jtilde^2 - 1": 2.7755575615628914e-16,
+ "off range: Jtilde^2 = +1, i.e. leg 0 and hypotenuse 1: 1=0+1": 3.469446951953614e-16,
+ "R_n (global) squared + 1": 0.0,
+ "R_n global vs Jtilde: differ off range by": 0.7500000000000002,
+ "(1+R)/sqrt2 squared minus R": 2.220446049250313e-16,
+ "(1+R)(1+R)^T - 2": 0.0,
+ "((1+R)/sqrt2)^8 - 1": 8.881784197001252e-16,
+ "sympy EZ": "[[sqrt(2)/2, -sqrt(2)/2], [sqrt(2)/2, sqrt(2)/2]]",
+ "sympy (EZ)^2==J": true,
+ "sympy sqrt2*EZ==1+J": true,
+ "sympy (1+J)(1+J)^T": "[[2, 0], [0, 2]]",
+ "sympy (1+J)(1-J)": "[[2, 0], [0, 2]]",
+ "sympy 1 == (sqrt2 P)^2 + J^2 with P=1 on 2-plane": true,
+ "2x2 real roots of -1: J^2": "[[a**2 + b*c, 0], [0, a**2 + b*c]]",
+ "orthogonal condition J^T J=1 and J^2=-1 => a=0,c=-b,b^2=1": "[(0, -1, 1), (0, 1, -1)]"
+}

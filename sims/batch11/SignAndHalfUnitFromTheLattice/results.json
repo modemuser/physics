@@ -1,0 +1,378 @@
+{
+  "surviving_2048_count": 10,
+  "surviving_involutions": [
+    {
+      "kind": "compact",
+      "s_loop": -1,
+      "eps_loop": -1,
+      "mu": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "theta_par": 1,
+      "b_par": 0,
+      "commutes_all_ni": true,
+      "commutes_That_N12": false,
+      "commutes_That_all240": false,
+      "compatible_T30_d": true
+    },
+    {
+      "kind": "compact",
+      "s_loop": -1,
+      "eps_loop": -1,
+      "mu": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "theta_par": 1,
+      "b_par": 1,
+      "commutes_all_ni": true,
+      "commutes_That_N12": false,
+      "commutes_That_all240": false,
+      "compatible_T30_d": true
+    },
+    {
+      "kind": "compact",
+      "s_loop": -1,
+      "eps_loop": 1,
+      "mu": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "theta_par": 0,
+      "b_par": 0,
+      "commutes_all_ni": true,
+      "commutes_That_N12": true,
+      "commutes_That_all240": true,
+      "compatible_T30_d": true
+    },
+    {
+      "kind": "compact",
+      "s_loop": -1,
+      "eps_loop": 1,
+      "mu": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "theta_par": 0,
+      "b_par": 1,
+      "commutes_all_ni": true,
+      "commutes_That_N12": false,
+      "commutes_That_all240": false,
+      "compatible_T30_d": true
+    },
+    {
+      "kind": "compact",
+      "s_loop": -1,
+      "eps_loop": 1,
+      "mu": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "theta_par": 1,
+      "b_par": 0,
+      "commutes_all_ni": false,
+      "commutes_That_N12": true,
+      "commutes_That_all240": true,
+      "compatible_T30_d": true
+    },
+    {
+      "kind": "split",
+      "s_loop": 1,
+      "eps_loop": -1,
+      "mu": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "theta_par": 1,
+      "b_par": 0,
+      "commutes_all_ni": true,
+      "commutes_That_N12": false,
+      "commutes_That_all240": false,
+      "compatible_T30_d": true
+    },
+    {
+      "kind": "split",
+      "s_loop": 1,
+      "eps_loop": -1,
+      "mu": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "theta_par": 1,
+      "b_par": 1,
+      "commutes_all_ni": true,
+      "commutes_That_N12": false,
+      "commutes_That_all240": false,
+      "compatible_T30_d": true
+    },
+    {
+      "kind": "split",
+      "s_loop": 1,
+      "eps_loop": 1,
+      "mu": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "theta_par": 0,
+      "b_par": 0,
+      "commutes_all_ni": true,
+      "commutes_That_N12": true,
+      "commutes_That_all240": true,
+      "compatible_T30_d": true
+    },
+    {
+      "kind": "split",
+      "s_loop": 1,
+      "eps_loop": 1,
+      "mu": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "theta_par": 0,
+      "b_par": 1,
+      "commutes_all_ni": true,
+      "commutes_That_N12": false,
+      "commutes_That_all240": false,
+      "compatible_T30_d": true
+    },
+    {
+      "kind": "split",
+      "s_loop": 1,
+      "eps_loop": 1,
+      "mu": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "theta_par": 1,
+      "b_par": 0,
+      "commutes_all_ni": false,
+      "commutes_That_N12": true,
+      "commutes_That_all240": true,
+      "compatible_T30_d": true
+    }
+  ],
+  "tau_eps_minus1_commutes_with_inverted_n0_That": false,
+  "norm_table": [
+    {
+      "involution": "compact s=-1 eps=-1 commutes_ni=True",
+      "frame": "A",
+      "HQ_norm": "4/3",
+      "w_norm": "-12",
+      "norm_HQ_t_p1": "4/3",
+      "norm_HQ_t_m1": "4/3",
+      "norm_w_t0": "12",
+      "norm_w_t1": "-12"
+    },
+    {
+      "involution": "compact s=-1 eps=-1 commutes_ni=True",
+      "frame": "B",
+      "HQ_norm": "4/3",
+      "w_norm": "-12",
+      "norm_HQ_t_p1": "4/3",
+      "norm_HQ_t_m1": "4/3",
+      "norm_w_t0": "12",
+      "norm_w_t1": "-12"
+    },
+    {
+      "involution": "compact s=-1 eps=1 commutes_ni=True",
+      "frame": "A",
+      "HQ_norm": "4/3",
+      "w_norm": "-12",
+      "norm_HQ_t_p1": "-4/3",
+      "norm_HQ_t_m1": "-4/3",
+      "norm_w_t0": "12",
+      "norm_w_t1": "12"
+    },
+    {
+      "involution": "compact s=-1 eps=1 commutes_ni=True",
+      "frame": "B",
+      "HQ_norm": "4/3",
+      "w_norm": "-12",
+      "norm_HQ_t_p1": "-4/3",
+      "norm_HQ_t_m1": "-4/3",
+      "norm_w_t0": "12",
+      "norm_w_t1": "12"
+    },
+    {
+      "involution": "compact s=-1 eps=1 commutes_ni=True",
+      "frame": "A",
+      "HQ_norm": "4/3",
+      "w_norm": "-12",
+      "norm_HQ_t_p1": "-4/3",
+      "norm_HQ_t_m1": "-4/3",
+      "norm_w_t0": "12",
+      "norm_w_t1": "12"
+    },
+    {
+      "involution": "compact s=-1 eps=1 commutes_ni=True",
+      "frame": "B",
+      "HQ_norm": "4/3",
+      "w_norm": "-12",
+      "norm_HQ_t_p1": "-4/3",
+      "norm_HQ_t_m1": "-4/3",
+      "norm_w_t0": "12",
+      "norm_w_t1": "12"
+    },
+    {
+      "involution": "compact s=-1 eps=1 commutes_ni=False",
+      "frame": "A",
+      "HQ_norm": "4/3",
+      "w_norm": "-12",
+      "norm_HQ_t_p1": "-4/3",
+      "norm_HQ_t_m1": "-4/3",
+      "norm_w_t0": "12",
+      "norm_w_t1": "12"
+    },
+    {
+      "involution": "compact s=-1 eps=1 commutes_ni=False",
+      "frame": "B",
+      "HQ_norm": "4/3",
+      "w_norm": "-12",
+      "norm_HQ_t_p1": "-4/3",
+      "norm_HQ_t_m1": "-4/3",
+      "norm_w_t0": "12",
+      "norm_w_t1": "12"
+    },
+    {
+      "involution": "split s=1 eps=-1 commutes_ni=True",
+      "frame": "A",
+      "HQ_norm": "4/3",
+      "w_norm": "-12",
+      "norm_HQ_t_p1": "0 (S1=-4/3, A1=4/3)",
+      "norm_HQ_t_m1": "0 (S1=-4/3, A1=4/3)",
+      "norm_w_t0": "-12",
+      "norm_w_t1": "0 (wS1=12, wA1=-12)"
+    },
+    {
+      "involution": "split s=1 eps=-1 commutes_ni=True",
+      "frame": "B",
+      "HQ_norm": "4/3",
+      "w_norm": "-12",
+      "norm_HQ_t_p1": "0 (S1=-4/3, A1=4/3)",
+      "norm_HQ_t_m1": "0 (S1=-4/3, A1=4/3)",
+      "norm_w_t0": "-12",
+      "norm_w_t1": "0 (wS1=12, wA1=-12)"
+    },
+    {
+      "involution": "split s=1 eps=1 commutes_ni=True",
+      "frame": "A",
+      "HQ_norm": "4/3",
+      "w_norm": "-12",
+      "norm_HQ_t_p1": "0 (S1=4/3, A1=-4/3)",
+      "norm_HQ_t_m1": "0 (S1=4/3, A1=-4/3)",
+      "norm_w_t0": "-12",
+      "norm_w_t1": "0 (wS1=-12, wA1=12)"
+    },
+    {
+      "involution": "split s=1 eps=1 commutes_ni=True",
+      "frame": "B",
+      "HQ_norm": "4/3",
+      "w_norm": "-12",
+      "norm_HQ_t_p1": "0 (S1=4/3, A1=-4/3)",
+      "norm_HQ_t_m1": "0 (S1=4/3, A1=-4/3)",
+      "norm_w_t0": "-12",
+      "norm_w_t1": "0 (wS1=-12, wA1=12)"
+    },
+    {
+      "involution": "split s=1 eps=1 commutes_ni=True",
+      "frame": "A",
+      "HQ_norm": "4/3",
+      "w_norm": "-12",
+      "norm_HQ_t_p1": "0 (S1=4/3, A1=-4/3)",
+      "norm_HQ_t_m1": "0 (S1=4/3, A1=-4/3)",
+      "norm_w_t0": "-12",
+      "norm_w_t1": "0 (wS1=-12, wA1=12)"
+    },
+    {
+      "involution": "split s=1 eps=1 commutes_ni=True",
+      "frame": "B",
+      "HQ_norm": "4/3",
+      "w_norm": "-12",
+      "norm_HQ_t_p1": "0 (S1=4/3, A1=-4/3)",
+      "norm_HQ_t_m1": "0 (S1=4/3, A1=-4/3)",
+      "norm_w_t0": "-12",
+      "norm_w_t1": "0 (wS1=-12, wA1=12)"
+    },
+    {
+      "involution": "split s=1 eps=1 commutes_ni=False",
+      "frame": "A",
+      "HQ_norm": "4/3",
+      "w_norm": "-12",
+      "norm_HQ_t_p1": "0 (S1=4/3, A1=-4/3)",
+      "norm_HQ_t_m1": "0 (S1=4/3, A1=-4/3)",
+      "norm_w_t0": "-12",
+      "norm_w_t1": "0 (wS1=-12, wA1=12)"
+    },
+    {
+      "involution": "split s=1 eps=1 commutes_ni=False",
+      "frame": "B",
+      "HQ_norm": "4/3",
+      "w_norm": "-12",
+      "norm_HQ_t_p1": "0 (S1=4/3, A1=-4/3)",
+      "norm_HQ_t_m1": "0 (S1=4/3, A1=-4/3)",
+      "norm_w_t0": "-12",
+      "norm_w_t1": "0 (wS1=-12, wA1=12)"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+'Physics.Attach.Batch30.TheComplementAtTenIsU.det_Umat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheComplementAtTenIsU.B10_mul_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheComplementAtTenIsU.B10_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheComplementAtTenIsU.B10_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheComplementAtTenIsU.det_cartanE10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheComplementAtTenIsU.even_cartanE10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheComplementAtTenIsU.null_links_at_ten_match_U' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheComplementAtTenIsU.complement_e8_in_e10_is_U' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheComplementAtTenIsU.witness_complement_at_ten' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

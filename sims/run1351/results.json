@@ -1,0 +1,75 @@
+{
+ "moment_goes_with_rule_and_8_mirrors_on_20_patterns": true,
+ "first_moment_rank_mod_p": 8,
+ "spread_and_back_is_60": true,
+ "pairing_values_from_one_root": {
+  "2": 1,
+  "-2": 1,
+  "0": 126,
+  "1": 56,
+  "-1": 56
+ },
+ "power_tables": {
+  "1": {
+   "eigen_multiplicities_mod_p": {
+    "60": 8,
+    "0": 232
+   },
+   "sum": 240,
+   "exact": true,
+   "trace": 480,
+   "trace_from_eigen": 480
+  },
+  "2": {
+   "eigen_multiplicities_mod_p": {
+    "120": 1,
+    "24": 35,
+    "0": 204
+   },
+   "sum": 240,
+   "exact": true,
+   "trace": 960,
+   "trace_from_eigen": 960
+  },
+  "3": {
+   "eigen_multiplicities_mod_p": {
+    "72": 8,
+    "12": 112,
+    "0": 120
+   },
+   "sum": 240,
+   "exact": true,
+   "trace": 1920,
+   "trace_from_eigen": 1920
+  },
+  "4": {
+   "eigen_multiplicities_mod_p": {
+    "144": 1,
+    "48": 35,
+    "24": 84,
+    "0": 120
+   },
+   "sum": 240,
+   "exact": true,
+   "trace": 3840,
+   "trace_from_eigen": 3840
+  }
+ },
+ "second_moment_rank_mod_p": 36,
+ "first_moment_of_an_even_pattern": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "counts": {
+  "amounts_on_240": 240,
+  "wire_amounts": 8,
+  "kernel_of_first_moment": 232,
+  "240_plus_8": 248
+ }
+}

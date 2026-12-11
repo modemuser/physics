@@ -1,0 +1,51 @@
+[
+ {
+  "kind": "result",
+  "status": "computed",
+  "rung": "The nucleus in units of E8",
+  "title": "The measured gamma transitions as a table for the map: first 2+ energies, B(E2) and R42 of 673 even-even nuclei at and away from closures, 357 E0-only 0+ to 0+ rows, shares of E1, M1, E2 by mass, 77 mirror E2 pairs, and E1 between T = 0 states of N = Z nuclei weaker by 8 to 57",
+  "statement": "Computed from the files in registry/data (IAEA: 299,105 gamma rows of 2,288 nuclides; 194,983 levels), run 2181, a subagent's run; no fit; the strengths' uncertainty columns are empty in the file. MEASURED FACTS, each counted. Coverage: 60,609 rows carry a firm multipolarity (E2 16,211, M1+E2 10,295, M1 7,212, E1 6,206, E0 333; 16,498 are dipole or quadrupole without character); 13,059 B(E2), 7,250 B(M1), 5,238 B(E1) in Weisskopf units. Even-even nuclei with a 0+ ground state and a 2+ level: 673; with B(E2; 2+_1 -> 0+_1) 410; with a 4+ 619. Medians of E(2+_1) keV, B(E2) W.u., R42 = E(4+_1)/E(2+_1): doubly magic (8 nuclides) 3973, 4.3, 1.26; one of Z, N magic (115) 1333, 8.5, 1.64; neither magic and one two away (182) 729, 16.8, 2.23; both four or more from a closure (368) 252, 78.7, 2.66. Along a chain a magic number against its neighbour two away has the higher E(2+_1) in 212 of 227, the lower B(E2) in 89 of 103, the lower R42 in 174 of 187. 0+ -> 0+: 357 rows, labelled E0 (342) or unlabelled (15); none with E1, M1, E2 or a B value. Shares among firm labels of E1, M1, E2, M1+E2: A <= 16: 28.8, 38.5, 15.4, 9.6 per cent; 17..60: 7.4, 7.5, 16.0, 22.2; above 60: 10.5, 12.3, 27.9, 16.5. Mirror pairs, the same transition by J-parity and order, r = B(proton-rich)/B(neutron-rich): E2 77 pairs (A 10..54), quartiles 0.75, 1.52, 3.33, within a factor 2 in 34, r > 1 in 53; the twelve even-even 2+_1 -> 0+_1 pairs have median 1.27, ten within a factor 2 (Ne-18/O-18 5.33); M1 55 pairs, median 1.31; E1 28 pairs, median 1.37, 11 within a factor 2. Even-even nuclei with only neutrons outside closures (31) have median B(E2; 2+_1 -> 0+_1) 9.0 W.u., with only protons outside (30) 8.45. E1 in N = Z nuclei (A <= 60): median B(E1) 8.9e-5 (even-even, 128 transitions) and 1.8e-4 (odd-odd, 243) against 3.8e-4 for |N - Z| = 1 (381); by the levels' isospin column T 0 -> 0: 5.65e-5 (132), 0 -> 1: 4.75e-4 (46), 1 -> 0: 3.2e-3 (33). NOT shown: anything about the structure; these are the targets. The full tables are in sims/run2181/out.txt and results.json.",
+  "open": "No uncertainties are in the file; mirror levels are matched by J-parity and order only (72 of 77 E2 pairs have gamma energies within 20 per cent); tentative J-parities are left out of the mirror matching and taken for the first 2+ where lowest (145 of 673); ten unlabelled 0+ -> 0+ rows carry a gamma intensity and want a look by hand; isospin is given for few levels. Not read by a hostile referee.",
+  "open_class": "limit",
+  "see": [
+   "CRY-1926",
+   "CRY-1920",
+   "CRY-1919"
+  ]
+ },
+ {
+  "kind": "result",
+  "status": "computed",
+  "rung": "The nucleus in units of E8",
+  "title": "Two readings of a nuclear gamma against the measured transitions: neither as stated. Bare charge gives 0 or infinity on 94 per cent of transitions between orbits, where measured mirror ratios have median 1.5; a direction blind to the kind cannot give the weak E1 between T = 0 states",
+  "statement": "Run 2181 (a subagent's run; tick's-frame labels of CRY-1885, standard order, five places; exact on the structure side; measured values from registry/data as a guide, nothing fitted). The two readings left open by CRY-1933: (I) the charge direction Qdir = s5/6 + c/2 (share 3Q^2/8; nothing from neutron roots); (II) the places' own directions P_k (the same on proton and neutron roots). STRUCTURE. Under I the steps open to a set are those by proton roots: summed over all sets C(10,N) x 60 x C(8,Z-1), the share Z/A of all steps only for N = Z. For lithium-7 against beryllium-7, of the 5,556 ordered pairs of different orbits (under S_5, CRY-1925) joined by one mover, 2,418 are reached by proton roots only, 2,792 by neutron roots only and 346 by both (342 equally): bare I gives a mirror ratio of 0 or infinity on 94 per cent of the transitions between orbits (lithium-8 94, helium-6 90 per cent) and 1 on nearly all the rest; II gives 1 everywhere. In N = Z nuclei I and II join the same pairs of orbits. The ring displacement of a mover (one or two steps) is kept by only 10 of the 120 permutations of the places, so it is not a label of a transition between orbits: 'charge times displacement' is the charge times a step. On a nucleon root the s5 part of Qdir is Y = 1/2 for both kinds and the c part is +1/2 or -1/2. GUIDE (measured, first record of this run). Against bare I: even-even nuclei with only neutrons outside closures have the same median B(E2; 2+_1 -> 0+_1) as those with only protons outside (9.0 against 8.45 W.u.; 31 and 30 nuclides); the twelve even-even mirror pairs have median ratio 1.27; oxygen-17's single neutron has 2.4 W.u. Against II: the ratio is not 1 (E2 within a factor 1.25 in 9 of 77 pairs; the proton-rich member the stronger in 53 of 77; fluorine-17 against oxygen-17 10.3), and E1 between T = 0 states of N = Z nuclei is weaker by 8 and 57 than E1 that changes T in the same nuclei. READING, by hand: the data ask for both parts of Qdir acting apart: the part equal on both kinds dominating E2 and dropping out of a dipole (the motion of the whole), which leaves the c part and the E1 rule. NOT shown: any weight of the two parts (the textbook's effective charges), any multipole order, any energy; the count of transitions decides nothing (2,778 pairs of orbits joined for lithium-7 against one measured gamma among bound levels; hole partners have identical counts where the measured ones differ).",
+  "open": "What weighs the part of the charge direction that is equal on both kinds against the part that is opposite is not on file; a mover does not change the changer's count Z - N, so what carries an isovector dipole at all is the next computation. No spin or parity in a step, so E1, M1 and E2 are not told apart by the structure. The measured spread of mirror ratios is an upper bound (no error bars; levels matched by order). Standard order. Not read by a hostile referee.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1932",
+   "CRY-1933",
+   "CRY-1919",
+   "CRY-1920",
+   "CRY-1925",
+   "CRY-1885"
+  ]
+ },
+ {
+  "kind": "result",
+  "status": "computed",
+  "rung": "The nucleus in units of E8",
+  "title": "The occupation vector of a cluster and pairing as a matching of slots: a mover changes |S|^2 by 2 (n_i - n_j + 1); a like pair keeps its fifth place and is no scalar of the places; the ten slots are a Petersen graph; the pair count has no pairing gap and does not follow the measured first 2+",
+  "statement": "Computed, exact (run 2181; tick's-frame labels of CRY-1885; standard order; five places; 13 assertions). With P_k = h_k - s5/5 (CRY-1933) the occupation vector of a set C of nucleon roots is n_k = sum over members <a, P_k> (2/5 for a member whose slot does not hold k, -3/5 if it does). On every set of eight nuclides: sum_k n_k = 0 and sum_k n_k^2 = |S|^2 - (3/10) A^2 - (1/2)(N - Z)^2, so the squared length of the occupation vector is |S|^2 up to terms fixed by A and N - Z and gives no second label. A mover h_i - h_j on a member (i in its slot, j not, the new slot free) raises n_i by one, lowers n_j by one and changes |S|^2 by 2 (n_i - n_j + 1), on all steps of 14 nuclides (CRY-1920's 2 <S - a, m> in closed form). Across a step the volume V of CRY-1936 can stay, rise or fall with any sign of D|S|^2 (helium-4: 7,200 steps change V at D|S|^2 = 0); from a closed four every step lowers V. Holes: (Z, N) and (10 - Z, 10 - N) have the same numbers of orbits and of orbit pairs joined by a mover. Pairs: a like pair on disjoint slots (CRY-1940: p_S + p_T = h_e + c) has occupation vector delta_ke - 1/5, the vector of the place e: fixed by the 24 permutations of the other four places, not by all 120. A set has n = 0 only when 5 divides A (150 of 5,400 for (2,3); 1,044 of 63,504 for boron-10; none for helium-4, beryllium-8, carbon-12, oxygen-16). The ten slots with 'disjoint' as the link are the Petersen graph; a kind is fully paired when its slots have a perfect matching (helium-4 225 of 2,025 sets; carbon-12 18,225 of 44,100; oxygen-16 all). Of the six steps of a member of an isolated pair two carry the pair to another fifth place (D|S|^2 = 0) and four break it (D|S|^2 = +2). The lowest level of |S|^2 holds paired and unpaired sets alike: the gap is 0 for all even-even (Z, N <= 8). GUIDE: the least pair-breaking D|S|^2 (0 or 2) has rank correlation -0.16 with the measured E(2+_1) of the 15 even-even nuclei with Z, N <= 10 that have one; the closures at 2 and 8 are not in it. NOT shown: that a pair is a 0+ (no spin is in a sum, and it is not a scalar of the places); any energy.",
+  "open": "A 0+ needs a scalar and a like pair is the vector of one place: either the 0+ is not a statement about the places, or a pair must be summed over its fifth place (a sum over five sets, which a single set is not). What makes paired sets lower than unpaired ones is not in |S|^2, as the stop at four was not (CRY-1926). Standard order. Not read by a hostile referee.",
+  "open_class": "lead",
+  "see": [
+   "CRY-1920",
+   "CRY-1933",
+   "CRY-1940",
+   "CRY-1936",
+   "CRY-1925",
+   "CRY-1926",
+   "CRY-1910"
+  ]
+ }
+]

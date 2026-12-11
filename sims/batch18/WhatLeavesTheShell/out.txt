@@ -1,0 +1,18 @@
+=== 1. Steady-state fed shell (permanent marks, B=30): far flux & spectrum ===
+  S_src=10.0 | M_far= 0.154 | mean_far_flux= 9.23571 (=S_src) | AC_rms=2.954e-01
+  S_src=20.0 | M_far= 0.308 | mean_far_flux=18.47749 (=S_src) | AC_rms=5.885e-01
+  S_src=40.0 | M_far= 0.614 | mean_far_flux=36.74075 (=S_src) | AC_rms=1.082e+00
+  S_src=80.0 | M_far= 1.080 | mean_far_flux=63.61652 (=S_src) | AC_rms=1.340e+00
+
+=== 2. Isolated shell after feeding stops (mass sweep M = 2, 4, 6, 8) ===
+  M=2.0 (fixed_B30, B= 30.0) | early_flux=100.029 -> late_flux= 6.0753 (decays to 0) | spec(f1,f5,f20)=(5.71e+07, 9.15e+06, 1.51e+06), peak_bin=1
+  M=2.0 (B_prop_M , B= 10.0) | early_flux= 33.343 -> late_flux= 2.0206 (decays to 0) | spec(f1,f5,f20)=(6.36e+06, 1.02e+06, 1.67e+05), peak_bin=1
+  M=4.0 (fixed_B30, B= 30.0) | early_flux=182.609 -> late_flux= 3.8827 (decays to 0) | spec(f1,f5,f20)=(2.22e+08, 3.13e+07, 4.87e+06), peak_bin=1
+  M=4.0 (B_prop_M , B= 18.5) | early_flux=112.458 -> late_flux= 3.1201 (decays to 0) | spec(f1,f5,f20)=(8.00e+07, 1.18e+07, 1.84e+06), peak_bin=1
+  M=6.0 (fixed_B30, B= 30.0) | early_flux=250.508 -> late_flux= 0.4368 (decays to 0) | spec(f1,f5,f20)=(5.17e+08, 5.90e+07, 8.63e+06), peak_bin=1
+  M=6.0 (B_prop_M , B= 27.7) | early_flux=231.410 -> late_flux= 0.4018 (decays to 0) | spec(f1,f5,f20)=(4.41e+08, 5.03e+07, 7.36e+06), peak_bin=1
+  M=8.0 (fixed_B30, B= 30.0) | early_flux=304.343 -> late_flux= 0.0003 (decays to 0) | spec(f1,f5,f20)=(7.63e+08, 8.73e+07, 1.17e+07), peak_bin=1
+  M=8.0 (B_prop_M , B= 37.0) | early_flux=374.853 -> late_flux= 0.0005 (decays to 0) | spec(f1,f5,f20)=(1.17e+09, 1.35e+08, 1.78e+07), peak_bin=1
+  Transient leak exponent vs M (fixed_B30): flux ~ M^0.809 (NOT Hawking M^-2!)
+  Transient leak exponent vs M (B_prop_M): flux ~ M^1.750 (NOT Hawking M^-2!)
+Saved results.json successfully.

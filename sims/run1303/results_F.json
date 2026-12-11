@@ -1,0 +1,533 @@
+{
+ "F": {
+  "805_windows": [
+   {
+    "H": 5,
+    "spots": [
+     0,
+     1,
+     3
+    ],
+    "variant": 0,
+    "bits": 19,
+    "counts_starts": {
+     "clock not clean": 131072,
+     "not on 24-day / roof not clean 8": 24576,
+     "window not once per 8": 282624,
+     "clean, hub dead": 12288,
+     "ALIVE: 3 distinct hub windows": 73728
+    },
+    "counts_pct": {
+     "clock not clean": 25.0,
+     "not on 24-day / roof not clean 8": 4.688,
+     "window not once per 8": 53.906,
+     "clean, hub dead": 2.344,
+     "ALIVE: 3 distinct hub windows": 14.062
+    }
+   },
+   {
+    "H": 5,
+    "spots": [
+     0,
+     1,
+     3
+    ],
+    "variant": 3,
+    "bits": 19,
+    "counts_starts": {
+     "clock not clean": 131072,
+     "not on 24-day / roof not clean 8": 24576,
+     "window not once per 8": 282624,
+     "clean, hub dead": 12288,
+     "ALIVE: 3 distinct hub windows": 73728
+    },
+    "counts_pct": {
+     "clock not clean": 25.0,
+     "not on 24-day / roof not clean 8": 4.688,
+     "window not once per 8": 53.906,
+     "clean, hub dead": 2.344,
+     "ALIVE: 3 distinct hub windows": 14.062
+    }
+   },
+   {
+    "H": 5,
+    "spots": [
+     0,
+     2,
+     4
+    ],
+    "variant": 0,
+    "bits": 19,
+    "counts_starts": {
+     "clock not clean": 131072,
+     "not on 24-day / roof not clean 8": 24576,
+     "window not once per 8": 282624,
+     "clean, hub dead": 12288,
+     "ALIVE: 3 distinct hub windows": 73728
+    },
+    "counts_pct": {
+     "clock not clean": 25.0,
+     "not on 24-day / roof not clean 8": 4.688,
+     "window not once per 8": 53.906,
+     "clean, hub dead": 2.344,
+     "ALIVE: 3 distinct hub windows": 14.062
+    }
+   },
+   {
+    "H": 5,
+    "spots": [
+     0,
+     2,
+     4
+    ],
+    "variant": 3,
+    "bits": 19,
+    "counts_starts": {
+     "clock not clean": 131072,
+     "not on 24-day / roof not clean 8": 24576,
+     "window not once per 8": 282624,
+     "clean, hub dead": 12288,
+     "ALIVE: 3 distinct hub windows": 73728
+    },
+    "counts_pct": {
+     "clock not clean": 25.0,
+     "not on 24-day / roof not clean 8": 4.688,
+     "window not once per 8": 53.906,
+     "clean, hub dead": 2.344,
+     "ALIVE: 3 distinct hub windows": 14.062
+    }
+   },
+   {
+    "H": 7,
+    "spots": [
+     0,
+     2,
+     4
+    ],
+    "variant": 0,
+    "bits": 21,
+    "counts_starts": {
+     "clock not clean": 524288,
+     "not on 24-day / roof not clean 8": 98304,
+     "window not once per 8": 1130496,
+     "clean, hub dead": 49152,
+     "ALIVE: 3 distinct hub windows": 294912
+    },
+    "counts_pct": {
+     "clock not clean": 25.0,
+     "not on 24-day / roof not clean 8": 4.688,
+     "window not once per 8": 53.906,
+     "clean, hub dead": 2.344,
+     "ALIVE: 3 distinct hub windows": 14.062
+    }
+   },
+   {
+    "H": 7,
+    "spots": [
+     0,
+     2,
+     4
+    ],
+    "variant": 3,
+    "bits": 21,
+    "counts_starts": {
+     "clock not clean": 524288,
+     "not on 24-day / roof not clean 8": 98304,
+     "window not once per 8": 1130496,
+     "clean, hub dead": 49152,
+     "ALIVE: 3 distinct hub windows": 294912
+    },
+    "counts_pct": {
+     "clock not clean": 25.0,
+     "not on 24-day / roof not clean 8": 4.688,
+     "window not once per 8": 53.906,
+     "clean, hub dead": 2.344,
+     "ALIVE: 3 distinct hub windows": 14.062
+    }
+   }
+  ],
+  "804_pulses": [
+   {
+    "H": 5,
+    "spots": [
+     0,
+     1,
+     3
+    ],
+    "variant": [
+     0,
+     1
+    ],
+    "bits": 21,
+    "counts_starts": {
+     "clock not clean": 524288,
+     "not on 24-day / roof not clean 8": 98304,
+     "beat not 1 in 8": 1130496,
+     "clean, hub dead": 344064
+    },
+    "counts_pct": {
+     "clock not clean": 25.0,
+     "not on 24-day / roof not clean 8": 4.688,
+     "beat not 1 in 8": 53.906,
+     "clean, hub dead": 16.406
+    }
+   },
+   {
+    "H": 5,
+    "spots": [
+     0,
+     1,
+     3
+    ],
+    "variant": [
+     1,
+     3
+    ],
+    "bits": 21,
+    "counts_starts": {
+     "clock not clean": 524288,
+     "not on 24-day / roof not clean 8": 98304,
+     "beat not 1 in 8": 1130496,
+     "clean, hub dead": 344064
+    },
+    "counts_pct": {
+     "clock not clean": 25.0,
+     "not on 24-day / roof not clean 8": 4.688,
+     "beat not 1 in 8": 53.906,
+     "clean, hub dead": 16.406
+    }
+   },
+   {
+    "H": 5,
+    "spots": [
+     0,
+     2,
+     4
+    ],
+    "variant": [
+     0,
+     1
+    ],
+    "bits": 21,
+    "counts_starts": {
+     "clock not clean": 524288,
+     "not on 24-day / roof not clean 8": 98304,
+     "beat not 1 in 8": 1130496,
+     "clean, hub dead": 344064
+    },
+    "counts_pct": {
+     "clock not clean": 25.0,
+     "not on 24-day / roof not clean 8": 4.688,
+     "beat not 1 in 8": 53.906,
+     "clean, hub dead": 16.406
+    }
+   },
+   {
+    "H": 5,
+    "spots": [
+     0,
+     2,
+     4
+    ],
+    "variant": [
+     1,
+     3
+    ],
+    "bits": 21,
+    "counts_starts": {
+     "clock not clean": 524288,
+     "not on 24-day / roof not clean 8": 98304,
+     "beat not 1 in 8": 1130496,
+     "clean, hub dead": 344064
+    },
+    "counts_pct": {
+     "clock not clean": 25.0,
+     "not on 24-day / roof not clean 8": 4.688,
+     "beat not 1 in 8": 53.906,
+     "clean, hub dead": 16.406
+    }
+   },
+   {
+    "H": 7,
+    "spots": [
+     0,
+     2,
+     4
+    ],
+    "variant": [
+     0,
+     1
+    ],
+    "bits": 23,
+    "counts_starts": {
+     "clock not clean": 2097152,
+     "not on 24-day / roof not clean 8": 393216,
+     "beat not 1 in 8": 4521984,
+     "clean, hub dead": 1376256
+    },
+    "counts_pct": {
+     "clock not clean": 25.0,
+     "not on 24-day / roof not clean 8": 4.688,
+     "beat not 1 in 8": 53.906,
+     "clean, hub dead": 16.406
+    }
+   },
+   {
+    "H": 7,
+    "spots": [
+     0,
+     2,
+     4
+    ],
+    "variant": [
+     1,
+     3
+    ],
+    "bits": 23,
+    "counts_starts": {
+     "clock not clean": 2097152,
+     "not on 24-day / roof not clean 8": 393216,
+     "beat not 1 in 8": 4521984,
+     "clean, hub dead": 1376256
+    },
+    "counts_pct": {
+     "clock not clean": 25.0,
+     "not on 24-day / roof not clean 8": 4.688,
+     "beat not 1 in 8": 53.906,
+     "clean, hub dead": 16.406
+    }
+   }
+  ],
+  "beat_phases_on_clock_of_6": {
+   "1": {
+    "phases_on_6_clock": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "n": 6,
+    "six_over_gcd": 6
+   },
+   "2": {
+    "phases_on_6_clock": [
+     0,
+     2,
+     4
+    ],
+    "n": 3,
+    "six_over_gcd": 3
+   },
+   "3": {
+    "phases_on_6_clock": [
+     0,
+     3
+    ],
+    "n": 2,
+    "six_over_gcd": 2
+   },
+   "4": {
+    "phases_on_6_clock": [
+     0,
+     2,
+     4
+    ],
+    "n": 3,
+    "six_over_gcd": 3
+   },
+   "5": {
+    "phases_on_6_clock": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "n": 6,
+    "six_over_gcd": 6
+   },
+   "6": {
+    "phases_on_6_clock": [
+     0
+    ],
+    "n": 1,
+    "six_over_gcd": 1
+   },
+   "7": {
+    "phases_on_6_clock": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "n": 6,
+    "six_over_gcd": 6
+   },
+   "8": {
+    "phases_on_6_clock": [
+     0,
+     2,
+     4
+    ],
+    "n": 3,
+    "six_over_gcd": 3
+   },
+   "9": {
+    "phases_on_6_clock": [
+     0,
+     3
+    ],
+    "n": 2,
+    "six_over_gcd": 2
+   },
+   "10": {
+    "phases_on_6_clock": [
+     0,
+     2,
+     4
+    ],
+    "n": 3,
+    "six_over_gcd": 3
+   },
+   "11": {
+    "phases_on_6_clock": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "n": 6,
+    "six_over_gcd": 6
+   },
+   "12": {
+    "phases_on_6_clock": [
+     0
+    ],
+    "n": 1,
+    "six_over_gcd": 1
+   },
+   "13": {
+    "phases_on_6_clock": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "n": 6,
+    "six_over_gcd": 6
+   },
+   "14": {
+    "phases_on_6_clock": [
+     0,
+     2,
+     4
+    ],
+    "n": 3,
+    "six_over_gcd": 3
+   },
+   "15": {
+    "phases_on_6_clock": [
+     0,
+     3
+    ],
+    "n": 2,
+    "six_over_gcd": 2
+   },
+   "16": {
+    "phases_on_6_clock": [
+     0,
+     2,
+     4
+    ],
+    "n": 3,
+    "six_over_gcd": 3
+   },
+   "17": {
+    "phases_on_6_clock": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "n": 6,
+    "six_over_gcd": 6
+   },
+   "18": {
+    "phases_on_6_clock": [
+     0
+    ],
+    "n": 1,
+    "six_over_gcd": 1
+   },
+   "19": {
+    "phases_on_6_clock": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "n": 6,
+    "six_over_gcd": 6
+   },
+   "20": {
+    "phases_on_6_clock": [
+     0,
+     2,
+     4
+    ],
+    "n": 3,
+    "six_over_gcd": 3
+   },
+   "21": {
+    "phases_on_6_clock": [
+     0,
+     3
+    ],
+    "n": 2,
+    "six_over_gcd": 2
+   },
+   "22": {
+    "phases_on_6_clock": [
+     0,
+     2,
+     4
+    ],
+    "n": 3,
+    "six_over_gcd": 3
+   },
+   "23": {
+    "phases_on_6_clock": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "n": 6,
+    "six_over_gcd": 6
+   },
+   "24": {
+    "phases_on_6_clock": [
+     0
+    ],
+    "n": 1,
+    "six_over_gcd": 1
+   }
+  },
+  "phase_count_is_6_over_gcd": true
+ }
+}

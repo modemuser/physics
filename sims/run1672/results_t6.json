@@ -1,0 +1,137 @@
+{
+ "grover_2D_axis": {
+  "c": "sqrt(2)/2",
+  "bend_multiplier_series": "5*t**2/24 + 1",
+  "shapiro_multiplier_series": "t**2/16 + 1"
+ },
+ "bcc_3D_axis100": {
+  "c": "1/2",
+  "bend_multiplier": "2*cos(kx/2)*Abs(sin(kx/2))*acos(cos(kx/2))/(1 - cos(kx))",
+  "shapiro_multiplier": "Abs(sin(kx/2))/sin(kx/2)",
+  "note": "along [100] the cos-form is exactly linear: no dispersion"
+ },
+ "bcc_3D_axis111": [
+  {
+   "q": 0.2,
+   "bend_mult": 1.0033422442384283,
+   "shapiro_mult": 1.001670803186274
+  },
+  {
+   "q": 0.5,
+   "bend_mult": 1.0211857867050729,
+   "shapiro_mult": 1.0105814323761269
+  },
+  {
+   "q": 1.0,
+   "bend_mult": 1.0892340871848798,
+   "shapiro_mult": 1.0444060417464143
+  }
+ ],
+ "grover_rays": [
+  {
+   "k": 0.05,
+   "angle_lattice": -0.001993416166478267,
+   "angle_cont": -0.0019923842864902784,
+   "ratio_to_first_order_K2": 1.0011378969424185,
+   "ratio_cont_to_first_order": 1.0006196638817844,
+   "formula_mult": 1.000521037398215
+  },
+  {
+   "k": 0.5,
+   "angle_lattice": -0.0021005057435898385,
+   "angle_cont": -0.001992384195187334,
+   "ratio_to_first_order_K2": 1.05492066233623,
+   "ratio_cont_to_first_order": 1.0006196180274167,
+   "formula_mult": 1.0541975130898091
+  },
+  {
+   "k": 1.0,
+   "angle_lattice": -0.002483787489538168,
+   "angle_cont": -0.0019923837404366568,
+   "ratio_to_first_order_K2": 1.2474132725236133,
+   "ratio_cont_to_first_order": 1.000619389641521,
+   "formula_mult": 1.2462560338464934
+  },
+  {
+   "k": 1.5,
+   "angle_lattice": -0.0034054923105386256,
+   "angle_cont": -0.0019923840606552484,
+   "ratio_to_first_order_K2": 1.7103139159593987,
+   "ratio_cont_to_first_order": 1.0006195504624136,
+   "formula_mult": 1.7076676067776586
+  }
+ ],
+ "perihelion_lattice": [
+  {
+   "m": 0.05,
+   "theta0": 0.05,
+   "theta_cot_theta": 0.9991665277447007,
+   "adv_over_einstein": 1.0022786197572457,
+   "period_over_kepler": 1.002469778596619,
+   "kepler_pred": 1.0004169968122172
+  },
+  {
+   "m": 0.2,
+   "theta0": 0.2,
+   "theta_cot_theta": 0.9866309751173789,
+   "adv_over_einstein": 1.010844277579149,
+   "period_over_kepler": 1.0088327944689242,
+   "kepler_pred": 1.0067522920477323
+  },
+  {
+   "m": 0.4,
+   "theta0": 0.4,
+   "theta_cot_theta": 0.9460889680156442,
+   "adv_over_einstein": 1.0407210554488067,
+   "period_over_kepler": 1.0302739565109886,
+   "kepler_pred": 1.0280968081097248
+  },
+  {
+   "m": 0.7,
+   "theta0": 0.7,
+   "theta_cot_theta": 0.8310692824886756,
+   "adv_over_einstein": 1.147328994671882,
+   "period_over_kepler": 1.0994602367532662,
+   "kepler_pred": 1.0969362401467353
+  },
+  {
+   "m": 1.0,
+   "theta0": 1.0,
+   "theta_cot_theta": 0.6420926159343308,
+   "adv_over_einstein": 1.4312950562341868,
+   "period_over_kepler": 1.2514468545886734,
+   "kepler_pred": 1.2479614275509088
+  }
+ ],
+ "T5": {
+  "G0": 1.3932039297,
+  "m_max_over_T": 0.15725190154157992,
+  "M_max": 0.6006580185826196,
+  "T_over_W_saturated": 6.3592235782,
+  "S_coefficient_T_over_W": 3.728919,
+  "S_saturated_nats": 23.713029625997965,
+  "S_saturated_bits": 34.21067024588034,
+  "psi_horizon": 2.0,
+  "places_per_link_at_horizon": 4,
+  "links_per_place": 8,
+  "places_on_8_links": {
+   "8x4=32": 32,
+   "8x3=24 (interior only)": 24,
+   "8x5=40 (both ends)": 40
+  },
+  "nats_per_place": {
+   "32": 0.7410321758124364,
+   "24": 0.9880429010832485,
+   "40": 0.5928257406499491
+  },
+  "bits_per_place_32": 1.0690834451837605,
+  "areal_radius_R_over_cube": 1.2013160371652392,
+  "area_A": 18.1352861948764,
+  "A_over_G_check": 18.1352861948764,
+  "S_equals_A_over_4G_with_G": 0.19119537318624227,
+  "G_implied_by_S_eq_A_over_4G": 0.19119537318624227,
+  "G_from_run1648_48_over_pi2_W_over_T": 0.7647815421216594,
+  "area_over_site_face": 31.411237099328375,
+  "note": "A/(1/sqrt3): sites a unit volume 1/2 over nn spacing sqrt3/2 gives area per site 1/sqrt3"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "events-as-crossing: rest phases/m, m=0.05 (unique)": [
+  0.822,
+  1.192,
+  1.55,
+  61.282,
+  61.64,
+  62.01
+ ],
+ "events-as-crossing: rest phases/m, m=0.1 (unique)": [
+  0.822,
+  1.192,
+  1.55,
+  29.866,
+  30.224,
+  30.594
+ ],
+ "predicted r_n = sqrt(1/2 + 2 cos^2(delta+2 pi n/3))": [
+  0.8223272049410856,
+  1.1920269706071602,
+  1.5501127924634706
+ ],
+ "ratios of r_n sorted, Q": [
+  1.4495774473283554,
+  1.3004007716989145,
+  0.3387852970528333
+ ],
+ "crossing K = M-1 singular values": [
+  0.4197880798524627,
+  0.9596500917807922,
+  1.3794381716332547
+ ],
+ "Uf eigenphases": [
+  -1.5723828395884702,
+  1.8261489036025904,
+  2.887826589575673
+ ],
+ "events in the thirds + crossing K=1: rest |phases| (unique), m=0": [
+  0.0,
+  1.5724,
+  1.8261,
+  2.8878,
+  3.1416
+ ],
+ "events in the thirds + crossing K=1: rest |phases| (unique), m=0.2": [
+  0.2,
+  1.5724,
+  1.8209,
+  2.8198,
+  2.9416
+ ],
+ "predicted arccos(cos m cos theta_n), m=0.2": [
+  1.5724,
+  1.8209,
+  2.8198
+ ],
+ "free tick with events in thirds: involution X U0 X vs U0^-1 (dev)": 1.4449569726155179e-15,
+ "events in thirds: cos law with the ACTUAL free phases of the 24-dim L tick (dev)": 1.2123818431320796e-15
+}

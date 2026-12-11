@@ -1,0 +1,49 @@
+=== (a) Drift along link 1 over a day ===
+   c^30(alpha + m n_1) = alpha + (m + <alpha, b>) n_1 verified on all 240 roots!
+   13 values of f = <alpha, b> (drift f/30):
+     f = -6 (drift  -1/5 frames/tick):  5 roots
+     f = -5 (drift  -1/6 frames/tick):  6 roots
+     f = -4 (drift -2/15 frames/tick): 15 roots
+     f = -3 (drift -1/10 frames/tick): 20 roots
+     f = -2 (drift -1/15 frames/tick): 30 roots
+     f = -1 (drift -1/30 frames/tick): 30 roots
+     f =  0 (drift     0 frames/tick): 28 roots
+     f =  1 (drift  1/30 frames/tick): 30 roots
+     f =  2 (drift  1/15 frames/tick): 30 roots
+     f =  3 (drift  1/10 frames/tick): 20 roots
+     f =  4 (drift  2/15 frames/tick): 15 roots
+     f =  5 (drift   1/6 frames/tick):  6 roots
+     f =  6 (drift   1/5 frames/tick):  5 roots
+
+=== (b) Orbits of e_L[1] + x under 30 ticks ===
+   <e_L[1], b> = 6
+   x = 0          (init=real      ): at k=30: |lam|^2= 2, a=(6, 0, 0, 0), max|lam|^2=2
+   x = n_1        (init=real      ): at k=30: |lam|^2= 2, a=(7, 0, 0, 0), max|lam|^2=2
+   x = n_2        (init=real      ): at k=30: |lam|^2=44, a=(21, 1, 0, 0), max|lam|^2=44
+   x = n_3        (init=real      ): at k=30: |lam|^2=44, a=(21, 0, 1, 0), max|lam|^2=44
+   x = n_4        (init=real      ): at k=30: |lam|^2=44, a=(21, 0, 0, 1), max|lam|^2=44
+   x = n_1 + n_2  (init=imag      ): at k=30: |lam|^2=44, a=(22, 1, 0, 0), max|lam|^2=44
+   x = n_2 - n_3  (init=not-a-root): at k=30: |lam|^2= 2, a=(6, 1, -1, 0), max|lam|^2=2
+
+=== (c) Jordan form, Floquet displaced states, and all 256 orientations ===
+   Jordan blocks of project c on E12 x C: Counter({('1', 1): 2, ('-1', 1): 1, ('1', 3): 1, ('-1/2 - sqrt(3)*I/2', 1): 1, ('-1/2 + sqrt(3)*I/2', 1): 1, ('-1/4 + sqrt(5)/4 - I*sqrt(sqrt(5)/8 + 5/8)', 1): 1, ('-1/4 + sqrt(5)/4 + I*sqrt(sqrt(5)/8 + 5/8)', 1): 1, ('-sqrt(5)/4 - 1/4 - I*sqrt(5/8 - sqrt(5)/8)', 1): 1, ('-sqrt(5)/4 - 1/4 + I*sqrt(5/8 - sqrt(5)/8)', 1): 1})
+   Explicit 3x3 Jordan block at eigenvalue 1 verified: dim ker(c-I)=3, ker(c-I)^2=4, ker(c-I)^3=5; (c-I)v_3 = b, (c-I)b = n_1, (c-I)n_1 = 0.
+
+   WAIT: check T_off = 0 (spatial steps a_2 + a_3 + a_4 = 0)!
+   Every spatial step n_i - n_j (i, j in {2,3,4}) is FIXED BY c (c(n_i - n_j) = n_i - n_j)!
+     m=-2 n_1 + (n_2 - n_3): class = not-a-root
+     m=-1 n_1 + (n_2 - n_3): class = not-a-root
+     m= 0 n_1 + (n_2 - n_3): class = real
+     m= 1 n_1 + (n_2 - n_3): class = mixed
+     m= 2 n_1 + (n_2 - n_3): class = mixed
+   Across all 256 orientations:
+     n_1 fixed:                                256/256
+     n_2-n_3, n_3-n_4 fixed (steps in {2,3,4}): 256/256
+     3x3 Jordan chain (v_3, b', n_1):          256/256
+     23 W'-orbits (same cycle lengths):        256/256
+     nonzero-f orbits / roots:                 {16: 256} orbits, {212: 256} roots
+     e_L[1] E8-return period p:                {5: 128, 10: 128}
+     e_L[1] f = <e_L[1], b'> across 256:       {-6: 16, -3: 64, 0: 96, 3: 64, 6: 16}
+   Project order e_L[1] minimal E8-return orbit: period p = 5, shifted by 1 n_1 (eL_f=6, m_ret = eL_f * 5 / 30 = 1).
+   Floquet eigenstate velocity on link 1 for e_L[1]: d(omega)/dk = 1/5 = 1/5 frames/tick.
+   Numerical Floquet eigenstate check on Z_60 x cycle(p=5): ||c'|psi> - e^(iq*1/5)|psi>|| = 3.55e-16

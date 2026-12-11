@@ -1,0 +1,274 @@
+{
+  "part_a_four_link_leak_amplitude": "0 (exact)",
+  "part_a_V3_shared_subspace_dims_by_r": {
+    "k_zero": {
+      "1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "2": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "3": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "k_axis1": {
+      "1": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "2": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "3": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "k_pi_0_0": {
+      "1": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "2": [
+        2,
+        1,
+        0,
+        0,
+        1,
+        2
+      ],
+      "3": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "k_pi_pi_0": {
+      "1": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "2": [
+        0,
+        0,
+        2,
+        2,
+        0,
+        0
+      ],
+      "3": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "k_pi_pi_pi": {
+      "1": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "2": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "3": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "k_generic": {
+      "1": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "2": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "part_a_shared_subspace_invariant_generic_k": false,
+  "part_b_kout0_MTM": "I_8 - (1/8) J_8 (rank 7, singular values 1^(7), 0^(1))",
+  "part_b_uniform_vector_annihilated": true,
+  "part_b_kout0_unitary_quartet_dim": 4,
+  "part_b_kout0_axis_unitary_dim": 6,
+  "part_b_kout_pipi_rank7_unitary4d": true,
+  "part_b_all5040_k_generic": {
+    "max_sv_min": 0.05488144,
+    "min_sv_min": 1.553e-05,
+    "max_sv_max": 1.0,
+    "broken_6fold_degeneracy_perms": 4464,
+    "single_wire_stay_prob_range": [
+      0.340797,
+      0.931788
+    ]
+  },
+  "part_b_single_out_wire_prob_into_S0_at_k0_mode": 0.125,
+  "part_b_numeric_cases": {
+    "k_zero": {
+      "singular_values_M_ours": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "singular_values_M_cross": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "V7_invariant_subspace_dim_in_ours": 7,
+      "single_wire_prob_stay_S0": 0.875,
+      "single_wire_prob_leak_out": 0.125
+    },
+    "k_in_only": {
+      "singular_values_M_ours": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "singular_values_M_cross": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "V7_invariant_subspace_dim_in_ours": 4,
+      "single_wire_prob_stay_S0": 0.875,
+      "single_wire_prob_leak_out": 0.125
+    },
+    "k_out_small_m0.3": {
+      "singular_values_M_ours": [
+        0.99713562,
+        0.95533649,
+        0.95533649,
+        0.95533649,
+        0.95533649,
+        0.95533649,
+        0.95533649,
+        0.07563432
+      ],
+      "singular_values_M_cross": [
+        0.99713562,
+        0.29552021,
+        0.29552021,
+        0.29552021,
+        0.29552021,
+        0.29552021,
+        0.29552021,
+        0.07563432
+      ],
+      "V7_invariant_subspace_dim_in_ours": 0,
+      "single_wire_prob_stay_S0": 0.70048237,
+      "single_wire_prob_leak_out": 0.29951763
+    },
+    "k_generic": {
+      "singular_values_M_ours": [
+        0.99971293,
+        0.86445528,
+        0.86445528,
+        0.86445528,
+        0.86445528,
+        0.86445528,
+        0.86445528,
+        0.02395935
+      ],
+      "singular_values_M_cross": [
+        0.99971293,
+        0.50270972,
+        0.50270972,
+        0.50270972,
+        0.50270972,
+        0.50270972,
+        0.50270972,
+        0.02395935
+      ],
+      "V7_invariant_subspace_dim_in_ours": 0,
+      "single_wire_prob_stay_S0": 0.70870201,
+      "single_wire_prob_leak_out": 0.29129799
+    }
+  },
+  "part_b_k4_2m_abs_eigenangles_m0.3": [
+    0.0,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    2.841593,
+    2.841593,
+    2.841593,
+    2.841593,
+    2.841593,
+    2.841593,
+    3.141593
+  ]
+}

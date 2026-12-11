@@ -1,0 +1,9 @@
+D1. five-number part: R_ij (trace removed) + E_ij/(alpha omega) = True
+    the form with the product: E - tracefree[dd(a w) - 4 sym] = True
+    mixed (flow) equations: [0, 0, 0]
+    clock equation R_tt = (LapA*w(x, y, z) - LapW*a(x, y, z))*a(x, y, z)/(16*w(x, y, z)**7)
+    trace of the space part = -(LapA*w(x, y, z) + 7*LapW*a(x, y, z))/(a(x, y, z)*w(x, y, z))
+    both vanish when both laplacians do: True True
+D2. one body: E = True
+D3. two bodies, one u: E at a point = [9.6543e-5, -1.4105e-6, 2.7756e-5, 9.8403e-5, 1.4946e-5, -0.00019495]
+    E - tracefree[2 du du - dd(u^2)/4] = True

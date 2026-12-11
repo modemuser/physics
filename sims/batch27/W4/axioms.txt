@@ -1,0 +1,2 @@
+'Physics.Attach.Batch27.TheTickByTheArms.sTheta_eq_reflE8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch27.TheTickByTheArms.tick_by_the_arms' depends on axioms: [propext, Classical.choice, Quot.sound]

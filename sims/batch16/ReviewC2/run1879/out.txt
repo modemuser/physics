@@ -1,0 +1,254 @@
+========================================================================
+PART 1. The ring of nine at E12
+H_12 order 18
+K = H_12^2 order 9
+Gram of eps_1..9 (times 81): equals 81 delta - 9: True
+H_12 on eps (0-based): [8, 0, 1, 2, 3, 4, 5, 6, 7]
+H_12^2 on eps: [7, 8, 0, 1, 2, 3, 4, 5, 6]
+H_12^2 cycle of the nine (in cycle order, 1-based eps indices): [1, 8, 6, 4, 2, 9, 7, 5, 3] length 9
+Gram of the four links n_j: [[0, -1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, -1], [-1, -1, -1, 0]] ; <n_j, alpha_i> for i<=8 all zero: True
+N = sum n_j: norm -12
+eps_1 = E8 part (in simple roots) ['8/9', '4/3', '16/9', '8/3', '4/3', '1', '2/3', '1/3'] + links ['1/9', '1/9', '1/9', '1/9']
+eps_2 = E8 part (in simple roots) ['8/9', '4/3', '16/9', '8/3', '7/3', '1', '2/3', '1/3'] + links ['1/9', '1/9', '1/9', '1/9']
+eps_3 = E8 part (in simple roots) ['8/9', '4/3', '16/9', '8/3', '7/3', '2', '2/3', '1/3'] + links ['1/9', '1/9', '1/9', '1/9']
+eps_4 = E8 part (in simple roots) ['8/9', '4/3', '16/9', '8/3', '7/3', '2', '5/3', '1/3'] + links ['1/9', '1/9', '1/9', '1/9']
+eps_5 = E8 part (in simple roots) ['8/9', '4/3', '16/9', '8/3', '7/3', '2', '5/3', '4/3'] + links ['1/9', '1/9', '1/9', '1/9']
+eps_6 = E8 part (in simple roots) ['-10/9', '-5/3', '-20/9', '-10/3', '-8/3', '-2', '-4/3', '-2/3'] + links ['-8/9', '1/9', '1/9', '1/9']
+eps_7 = E8 part (in simple roots) ['-10/9', '-5/3', '-20/9', '-10/3', '-8/3', '-2', '-4/3', '-2/3'] + links ['1/9', '-8/9', '1/9', '1/9']
+eps_8 = E8 part (in simple roots) ['-10/9', '-5/3', '-20/9', '-10/3', '-8/3', '-2', '-4/3', '-2/3'] + links ['1/9', '1/9', '-8/9', '1/9']
+eps_9 = E8 part (in simple roots) ['-10/9', '-5/3', '-20/9', '-10/3', '-8/3', '-2', '-4/3', '-2/3'] + links ['1/9', '1/9', '1/9', '-8/9']
+eps_5 - eps_(5+k) = theta + n_k (k=1..4) exactly: True [ie eps_(5+k) = (eps_5 - theta) - n_k]
+E8 parts distinct for eps_1..5: True ; eps_6..9 share one E8 part: True
+ring of three 0: eps [1, 4, 7] kinds ['E8', 'E8', 'link']  (E8 objects 2, link objects 1)
+ring of three 1: eps [8, 2, 5] kinds ['link', 'E8', 'E8']  (E8 objects 2, link objects 1)
+ring of three 2: eps [6, 9, 3] kinds ['link', 'link', 'E8']  (E8 objects 1, link objects 2)
+H_12^2 (order 9): roots of E8 kept in E8: 72 of 240
+H_12^3 (order 6): roots of E8 kept in E8: 40 of 240
+H_12^6 (order 3): roots of E8 kept in E8: 40 of 240
+H_12^9 (order 2): roots of E8 kept in E8: 240 of 240
+H_12^18 (order 1): roots of E8 kept in E8: 240 of 240
+H_12^6 on the four links n_j (coordinates in the basis alpha_1..8, n_1..4):
+   n_1 -> E8 part ['6', '9', '12', '18', '14', '10', '6', '3'], links ['1', '1', '1', '1']
+   n_2 -> E8 part ['4', '6', '8', '12', '10', '7', '4', '2'], links ['1', '1', '1', '0']
+   n_3 -> E8 part ['4', '6', '8', '12', '9', '7', '4', '2'], links ['1', '1', '1', '0']
+   n_4 -> E8 part ['4', '6', '8', '12', '9', '6', '4', '2'], links ['1', '1', '1', '0']
+H_12^6 on eps (0-based): [3, 4, 5, 6, 7, 8, 0, 1, 2]  (E8 objects are eps_1..5 = indices 0..4)
+   the links' objects eps_6..9 (indices 5..8) under H_12^6: [8, 0, 1, 2]
+------------------------------------------------------------
+PART 1b. E7's clock of three and the family cycle against the rings of three
+W_7 order 12
+W_7^4 order 3
+W_7^4 as it stands (tick frame vs arm frame mixed): maps the 20 roots e_a - e_b of the arm's A4 into themselves: False
+g W_7^4 g^-1: maps the 20 roots e_a - e_b of the arm's A4 into themselves: True
+   induced permutation on the five arm objects (1-based): {1: 3, 2: 1, 3: 2, 4: 4, 5: 5}
+g^-1 W_7^4 g: maps the 20 roots e_a - e_b of the arm's A4 into themselves: False
+   check g W g^-1 = H_8 (hub-less turn): True
+H_8^6 (the arm's clock of five, as control): maps the 20 roots e_a - e_b of the arm's A4 into themselves: True
+   induced permutation on the five arm objects (1-based): {1: 5, 2: 1, 3: 2, 4: 3, 5: 4}
+family cycle F = s7 s8 order 3
+F (family cycle, nodes 7 8, on the arm's A4): maps the 20 roots e_a - e_b of the arm's A4 into themselves: True
+   induced permutation on the five arm objects (1-based): {1: 1, 2: 2, 3: 4, 4: 5, 5: 3}
+g^-1 F g: maps the 20 roots e_a - e_b of the arm's A4 into themselves: False
+g F g^-1: maps the 20 roots e_a - e_b of the arm's A4 into themselves: False
+========================================================================
+PART 2/5. Roots of E12 on rings of 9 under K = H_12^(ord/9); readings g_k = <K^k r, v>
+H_12 order 18; K = H^2 order 9
+candidate roots (E8 part a root or 0; link coefficients in [-1,1]; norm 2): 4116
+orbit lengths under K of these roots (orbits seen from the candidate set): {1: 2, 3: 6, 9: 2770}
+orbits of full length 9 (rings of 9): 2770
+closing vector theta: shares (alpha, omega) of the rings: (0,1):900, (1/9,8/9):1250, (2/9,7/9):534, (1/3,2/3):64, (4/9,5/9):20, (2/3,1/3):2
+closing vector gamma: shares (alpha, omega) of the rings: (0,1):484, (1/9,8/9):1210, (2/9,7/9):634, (1/3,2/3):242, (4/9,5/9):92, (5/9,4/9):58, (2/3,1/3):44, (7/9,2/9):6
+closing vector alpha4: shares (alpha, omega) of the rings: (0,1):26, (1/9,8/9):152, (2/9,7/9):514, (1/3,2/3):1012, (4/9,5/9):616, (5/9,4/9):244, (2/3,1/3):154, (7/9,2/9):50, (8/9,1/9):2
+closing vector n_1: shares (alpha, omega) of the rings: (0,1):2178, (1/9,8/9):470, (2/9,7/9):60, (1/3,2/3):30, (4/9,5/9):10, (5/9,4/9):8, (2/3,1/3):12, (7/9,2/9):2
+closing vector n_2: shares (alpha, omega) of the rings: (0,1):2252, (1/9,8/9):424, (2/9,7/9):42, (1/3,2/3):16, (4/9,5/9):18, (5/9,4/9):6, (2/3,1/3):12
+closing vector n_3: shares (alpha, omega) of the rings: (0,1):2252, (1/9,8/9):424, (2/9,7/9):42, (1/3,2/3):16, (4/9,5/9):18, (5/9,4/9):6, (2/3,1/3):12
+closing vector n_4: shares (alpha, omega) of the rings: (0,1):2178, (1/9,8/9):470, (2/9,7/9):60, (1/3,2/3):30, (4/9,5/9):10, (5/9,4/9):8, (2/3,1/3):12, (7/9,2/9):2
+closing vector N=sum n_j: shares (alpha, omega) of the rings: (0,1):2656, (1/9,8/9):60, (2/9,7/9):20, (1/3,2/3):12, (4/9,5/9):6, (5/9,4/9):14, (7/9,2/9):2
+closing vector fixed f of H: shares (alpha, omega) of the rings: (0,1):2762, (1,0):8
+closing vector n_1-n_2: shares (alpha, omega) of the rings: (1/9,8/9):72, (2/9,7/9):268, (1/3,2/3):818, (4/9,5/9):736, (5/9,4/9):606, (2/3,1/3):202, (7/9,2/9):68
+closing vector alpha_n (last): shares (alpha, omega) of the rings: (1/9,8/9):72, (2/9,7/9):268, (1/3,2/3):818, (4/9,5/9):736, (5/9,4/9):606, (2/3,1/3):202, (7/9,2/9):68
+all (alpha, omega) pairs over all closing vectors: {'(0,1)': 15688, '(1/9,8/9)': 4604, '(2/9,7/9)': 2442, '(1/3,2/3)': 3058, '(4/9,5/9)': 2262, '(5/9,4/9)': 1556, '(2/3,1/3)': 652, '(7/9,2/9)': 198, '(8/9,1/9)': 2, '(1,0)': 8}
+alpha*omega values occurring: {'0': 8, '8/81': 2, '14/81': 198, '2/9': 652, '20/81': 1556}
+rings of 3 (K^3 orbits): 8310; shares over all closing vectors: (0,1):62146, (1/3,2/3):19194, (2/3,1/3):8528, (1,0):1542
+========================================================================
+PART 2/5. Roots of E13 on rings of 10 under K = H_13^(ord/10); readings g_k = <K^k r, v>
+H_13 order 30; K = H^3 order 10
+candidate roots (E8 part a root or 0; link coefficients in [-1,1]; norm 2): 12320
+orbit lengths under K of these roots (orbits seen from the candidate set): {1: 6, 2: 1, 5: 6, 10: 9767}
+orbits of full length 10 (rings of 10): 9767
+closing vector theta: shares (alpha, omega) of the rings: (0,1):3569, (1/10,9/10):5006, (1/5,4/5):1106, (3/10,7/10):64, (2/5,3/5):18, (1/2,1/2):2, (7/10,3/10):2
+closing vector gamma: shares (alpha, omega) of the rings: (0,1):1472, (1/10,9/10):5892, (1/5,4/5):1902, (3/10,7/10):314, (2/5,3/5):119, (1/2,1/2):46, (3/5,2/5):14, (4/5,1/5):8
+closing vector alpha4: shares (alpha, omega) of the rings: (0,1):146, (1/10,9/10):782, (1/5,4/5):1760, (3/10,7/10):3418, (2/5,3/5):2190, (1/2,1/2):788, (3/5,2/5):322, (7/10,3/10):320, (4/5,1/5):41
+closing vector n_1: shares (alpha, omega) of the rings: (0,1):9160, (1/10,9/10):486, (1/5,4/5):67, (3/10,7/10):20, (2/5,3/5):12, (1/2,1/2):6, (3/5,2/5):14, (4/5,1/5):2
+closing vector n_2: shares (alpha, omega) of the rings: (0,1):9218, (1/10,9/10):468, (1/5,4/5):29, (3/10,7/10):20, (2/5,3/5):16, (3/5,2/5):16
+closing vector n_3: shares (alpha, omega) of the rings: (0,1):9222, (1/10,9/10):464, (1/5,4/5):29, (3/10,7/10):20, (2/5,3/5):16, (3/5,2/5):16
+closing vector n_4: shares (alpha, omega) of the rings: (0,1):9218, (1/10,9/10):468, (1/5,4/5):29, (3/10,7/10):20, (2/5,3/5):16, (3/5,2/5):16
+closing vector n_5: shares (alpha, omega) of the rings: (0,1):9160, (1/10,9/10):486, (1/5,4/5):67, (3/10,7/10):20, (2/5,3/5):12, (1/2,1/2):6, (3/5,2/5):14, (4/5,1/5):2
+closing vector N=sum n_j: shares (alpha, omega) of the rings: (0,1):9653, (1/10,9/10):58, (1/5,4/5):22, (3/10,7/10):10, (2/5,3/5):8, (1/2,1/2):12, (3/5,2/5):2, (4/5,1/5):2
+closing vector fixed f of H: shares (alpha, omega) of the rings: (0,1):9758, (1,0):9
+closing vector n_1-n_2: shares (alpha, omega) of the rings: (0,1):40, (1/10,9/10):352, (1/5,4/5):1304, (3/10,7/10):2844, (2/5,3/5):2714, (1/2,1/2):1632, (3/5,2/5):711, (7/10,3/10):114, (4/5,1/5):56
+closing vector alpha_n (last): shares (alpha, omega) of the rings: (0,1):40, (1/10,9/10):352, (1/5,4/5):1304, (3/10,7/10):2844, (2/5,3/5):2714, (1/2,1/2):1632, (3/5,2/5):711, (7/10,3/10):114, (4/5,1/5):56
+all (alpha, omega) pairs over all closing vectors: {'(0,1)': 70656, '(1/10,9/10)': 14814, '(1/5,4/5)': 7619, '(3/10,7/10)': 9594, '(2/5,3/5)': 7835, '(1/2,1/2)': 4124, '(3/5,2/5)': 1836, '(7/10,3/10)': 550, '(4/5,1/5)': 167, '(1,0)': 9}
+alpha*omega values occurring: {'0': 9, '9/100': 14814, '4/25': 167, '21/100': 550, '6/25': 1836, '1/4': 4124}
+rings of 5 (K^2 orbits): 19534; shares over all closing vectors: (0,1):161434, (1/5,4/5):33884, (2/5,3/5):26362, (3/5,2/5):10750, (4/5,1/5):1662, (1,0):316
+========================================================================
+PART 2/5. Roots of E10 on rings of 7 under K = H_10^(ord/7); readings g_k = <K^k r, v>
+H_10 order 42; K = H^6 order 7
+candidate roots (E8 part a root or 0; link coefficients in [-1,1]; norm 2): 1202
+orbit lengths under K of these roots (orbits seen from the candidate set): {1: 8, 7: 486}
+orbits of full length 7 (rings of 7): 486
+closing vector theta: shares (alpha, omega) of the rings: (0,1):82, (1/7,6/7):152, (2/7,5/7):106, (3/7,4/7):104, (4/7,3/7):42
+closing vector gamma: shares (alpha, omega) of the rings: (0,1):8, (1/7,6/7):96, (2/7,5/7):128, (3/7,4/7):134, (4/7,3/7):78, (5/7,2/7):30, (6/7,1/7):12
+closing vector alpha4: shares (alpha, omega) of the rings: (0,1):18, (1/7,6/7):54, (2/7,5/7):64, (3/7,4/7):84, (4/7,3/7):172, (5/7,2/7):84, (6/7,1/7):10
+closing vector n_1: shares (alpha, omega) of the rings: (1/7,6/7):334, (2/7,5/7):66, (3/7,4/7):30, (4/7,3/7):20, (5/7,2/7):24, (6/7,1/7):12
+closing vector n_2: shares (alpha, omega) of the rings: (1/7,6/7):334, (2/7,5/7):66, (3/7,4/7):30, (4/7,3/7):20, (5/7,2/7):24, (6/7,1/7):12
+closing vector N=sum n_j: shares (alpha, omega) of the rings: (0,1):384, (1/7,6/7):44, (2/7,5/7):18, (3/7,4/7):20, (4/7,3/7):6, (5/7,2/7):14
+closing vector fixed f of H: shares (alpha, omega) of the rings: (0,1):480, (1,0):6
+closing vector n_1-n_2: shares (alpha, omega) of the rings: (0,1):8, (1/7,6/7):42, (2/7,5/7):128, (3/7,4/7):166, (4/7,3/7):86, (5/7,2/7):56
+closing vector alpha_n (last): shares (alpha, omega) of the rings: (0,1):8, (1/7,6/7):42, (2/7,5/7):128, (3/7,4/7):166, (4/7,3/7):86, (5/7,2/7):56
+all (alpha, omega) pairs over all closing vectors: {'(0,1)': 988, '(1/7,6/7)': 1098, '(2/7,5/7)': 704, '(3/7,4/7)': 734, '(4/7,3/7)': 510, '(5/7,2/7)': 288, '(6/7,1/7)': 46, '(1,0)': 6}
+alpha*omega values occurring: {'0': 6, '6/49': 46, '10/49': 288, '12/49': 510}
+
+examples of E12 sequences g_k with shares (1/3,2/3):
+   theta: [-1, 0, -4, -3, -3, 0, 0, -4, -3]  (sum -18, sum |g| 18)
+   gamma: [-1, -1, -2, -2, -2, 0, 0, 0, -1]  (sum -9, sum |g| 9)
+   alpha4: [0, -1, -1, 0, -3, -1, 0, -1, -1]  (sum -8, sum |g| 8)
+   n_1: [0, 0, -1, 1, 1, 0, -1, -1, 1]  (sum 0, sum |g| 6)
+   n_2: [1, -1, 0, 1, 0, 0, -1, -1, 1]  (sum 0, sum |g| 6)
+   n_3: [1, -1, -1, 1, 1, 0, 0, -1, 0]  (sum 0, sum |g| 6)
+   n_4: [1, 0, -1, -1, 1, 0, 0, -1, 1]  (sum 0, sum |g| 6)
+   N=sum n_j: [3, 0, -3, 0, 3, 0, -3, -3, 3]  (sum 0, sum |g| 18)
+------------------------------------------------------------
+PART 2b. The differences eps_a - eps_b themselves (the 36 roots of the A_8 of the long arm) on rings of nine under K = H_12^2
+orbits of eps_a - eps_b under K: 8 (36 roots of A_8 plus negatives = 72 roots; 8 orbits of nine expected)
+   eps_1 - eps_2: theta: [0, 0, 0, -1, 0, -1, 0, 2, 0] shares (2/3,1/3) | gamma: [1, 0, 0, -1, -1, -1, 0, 1, 1] shares (1/3,2/3) | alpha4: [1, 0, 0, 0, 0, -1, 0, 0, 0] shares (7/9,2/9)
+   eps_1 - eps_3: theta: [0, -1, 0, 1, 0, -1, 0, 2, -1] shares (4/9,5/9) | gamma: [0, -1, 0, 0, 0, 0, 0, 1, 0] shares (7/9,2/9) | alpha4: [1, -1, 0, 0, 0, 0, 0, 0, 0] shares (7/9,2/9)
+   eps_1 - eps_4: theta: [0, -1, 0, 1, -1, -1, -1, 2, 1] shares (2/9,7/9) | gamma: [1, 0, 0, 0, -1, -1, -1, 1, 1] shares (1/3,2/3) | alpha4: [1, 0, 0, 0, 0, 0, -1, 0, 0] shares (7/9,2/9)
+   eps_1 - eps_5: theta: [-1, -1, -1, 1, 1, -1, -1, 2, 1] shares (0,1) | gamma: [0, -1, -1, 0, 0, 0, 0, 1, 1] shares (5/9,4/9) | alpha4: [1, 0, -1, 0, 0, 0, 0, 0, 0] shares (7/9,2/9)
+   eps_1 - eps_6: theta: [1, -1, -1, 1, 1, -2, -1, 1, 1] shares (0,1) | gamma: [1, 0, 0, 0, 0, -1, -1, 0, 1] shares (5/9,4/9) | alpha4: [1, 0, 0, 0, 0, 0, 0, -1, 0] shares (7/9,2/9)
+   eps_1 - eps_7: theta: [1, -2, -1, 0, 1, 0, -1, 1, 1] shares (2/9,7/9) | gamma: [1, -1, -1, -1, 0, 0, 0, 1, 1] shares (1/3,2/3) | alpha4: [1, 0, 0, -1, 0, 0, 0, 0, 0] shares (7/9,2/9)
+   eps_1 - eps_8: theta: [1, 0, -1, 0, 1, 0, -2, 1, 0] shares (4/9,5/9) | gamma: [1, 0, 0, 0, 0, 0, -1, 0, 0] shares (7/9,2/9) | alpha4: [1, 0, 0, 0, 0, 0, 0, 0, -1] shares (7/9,2/9)
+   eps_1 - eps_9: theta: [1, 0, -2, 0, 0, 0, 0, 1, 0] shares (2/3,1/3) | gamma: [1, 0, -1, -1, -1, 0, 0, 1, 1] shares (1/3,2/3) | alpha4: [1, 0, 0, 0, -1, 0, 0, 0, 0] shares (7/9,2/9)
+   shares by closing vector over the eight orbits (nm, alpha): count {'N=sum n_j:1/9': 2, 'N=sum n_j:1/3': 2, 'N=sum n_j:5/9': 2, 'N=sum n_j:7/9': 2, 'alpha4:7/9': 8, 'gamma:1/3': 4, 'gamma:5/9': 2, 'gamma:7/9': 2, 'n_1:1/3': 4, 'n_1:5/9': 2, 'n_1:7/9': 2, 'n_1-n_2:5/9': 6, 'n_1-n_2:2/3': 2, 'theta:0': 2, 'theta:2/9': 2, 'theta:4/9': 2, 'theta:2/3': 2}
+========================================================================
+PART 3. A phase from the nine: the Schur complement of a hop round nine onto three generations at every third object
+uniform hop phase phi per step; effective circulant H_eff = a + b P + conj(b) P^-1 on {0,3,6}, b = <3|H_eff|0>; arg b (radians) and delta mod 2pi/3 reduced to (-pi/3, pi/3]
+  E = 6.0
+     phi=  0.01 (0.01000): arg b = +0.03000, 3 phi = 0.03000, 3phi reduced +0.03000, |b| = 0.02857, circulant defect 0.0e+00
+     phi=  2/27 (0.07407): arg b = +0.22222, 3 phi = 0.22222, 3phi reduced +0.22222, |b| = 0.02857, circulant defect 0.0e+00
+     phi= pi/30 (0.10472): arg b = +0.31416, 3 phi = 0.31416, 3phi reduced +0.31416, |b| = 0.02857, circulant defect 0.0e+00
+     phi=2pi/30 (0.20944): arg b = +0.62832, 3 phi = 0.62832, 3phi reduced +0.62832, |b| = 0.02857, circulant defect 0.0e+00
+     phi=  pi/9 (0.34907): arg b = +1.04720, 3 phi = 1.04720, 3phi reduced -1.04720, |b| = 0.02857, circulant defect 0.0e+00
+     phi= 2pi/9 (0.69813): arg b = +2.09440, 3 phi = 2.09440, 3phi reduced +0.00000, |b| = 0.02857, circulant defect 0.0e+00
+     phi=   0.3 (0.30000): arg b = +0.90000, 3 phi = 0.90000, 3phi reduced +0.90000, |b| = 0.02857, circulant defect 0.0e+00
+     phi=   1.0 (1.00000): arg b = +3.00000, 3 phi = 3.00000, 3phi reduced +0.90560, |b| = 0.02857, circulant defect 0.0e+00
+  E = 3.0
+     phi=  0.01 (0.01000): arg b = +0.03000, 3 phi = 0.03000, 3phi reduced +0.03000, |b| = 0.12500, circulant defect 0.0e+00
+     phi=  2/27 (0.07407): arg b = +0.22222, 3 phi = 0.22222, 3phi reduced +0.22222, |b| = 0.12500, circulant defect 0.0e+00
+     phi= pi/30 (0.10472): arg b = +0.31416, 3 phi = 0.31416, 3phi reduced +0.31416, |b| = 0.12500, circulant defect 0.0e+00
+     phi=2pi/30 (0.20944): arg b = +0.62832, 3 phi = 0.62832, 3phi reduced +0.62832, |b| = 0.12500, circulant defect 0.0e+00
+     phi=  pi/9 (0.34907): arg b = +1.04720, 3 phi = 1.04720, 3phi reduced -1.04720, |b| = 0.12500, circulant defect 0.0e+00
+     phi= 2pi/9 (0.69813): arg b = +2.09440, 3 phi = 2.09440, 3phi reduced +0.00000, |b| = 0.12500, circulant defect 0.0e+00
+     phi=   0.3 (0.30000): arg b = +0.90000, 3 phi = 0.90000, 3phi reduced +0.90000, |b| = 0.12500, circulant defect 0.0e+00
+     phi=   1.0 (1.00000): arg b = +3.00000, 3 phi = 3.00000, 3phi reduced +0.90560, |b| = 0.12500, circulant defect 0.0e+00
+  E = 2.5
+     phi=  0.01 (0.01000): arg b = +0.03000, 3 phi = 0.03000, 3phi reduced +0.03000, |b| = 0.19048, circulant defect 0.0e+00
+     phi=  2/27 (0.07407): arg b = +0.22222, 3 phi = 0.22222, 3phi reduced +0.22222, |b| = 0.19048, circulant defect 0.0e+00
+     phi= pi/30 (0.10472): arg b = +0.31416, 3 phi = 0.31416, 3phi reduced +0.31416, |b| = 0.19048, circulant defect 0.0e+00
+     phi=2pi/30 (0.20944): arg b = +0.62832, 3 phi = 0.62832, 3phi reduced +0.62832, |b| = 0.19048, circulant defect 0.0e+00
+     phi=  pi/9 (0.34907): arg b = +1.04720, 3 phi = 1.04720, 3phi reduced -1.04720, |b| = 0.19048, circulant defect 0.0e+00
+     phi= 2pi/9 (0.69813): arg b = +2.09440, 3 phi = 2.09440, 3phi reduced +0.00000, |b| = 0.19048, circulant defect 0.0e+00
+     phi=   0.3 (0.30000): arg b = +0.90000, 3 phi = 0.90000, 3phi reduced +0.90000, |b| = 0.19048, circulant defect 0.0e+00
+     phi=   1.0 (1.00000): arg b = +3.00000, 3 phi = 3.00000, 3phi reduced +0.90560, |b| = 0.19048, circulant defect 0.0e+00
+  E = 0.3
+     phi=  0.01 (0.01000): arg b = -3.11159, 3 phi = 0.03000, 3phi reduced +0.03000, |b| = 1.09890, circulant defect 0.0e+00
+     phi=  2/27 (0.07407): arg b = -2.91937, 3 phi = 0.22222, 3phi reduced +0.22222, |b| = 1.09890, circulant defect 0.0e+00
+     phi= pi/30 (0.10472): arg b = -2.82743, 3 phi = 0.31416, 3phi reduced +0.31416, |b| = 1.09890, circulant defect 0.0e+00
+     phi=2pi/30 (0.20944): arg b = -2.51327, 3 phi = 0.62832, 3phi reduced +0.62832, |b| = 1.09890, circulant defect 0.0e+00
+     phi=  pi/9 (0.34907): arg b = -2.09440, 3 phi = 1.04720, 3phi reduced -1.04720, |b| = 1.09890, circulant defect 0.0e+00
+     phi= 2pi/9 (0.69813): arg b = -1.04720, 3 phi = 2.09440, 3phi reduced +0.00000, |b| = 1.09890, circulant defect 0.0e+00
+     phi=   0.3 (0.30000): arg b = -2.24159, 3 phi = 0.90000, 3phi reduced +0.90000, |b| = 1.09890, circulant defect 0.0e+00
+     phi=   1.0 (1.00000): arg b = -0.14159, 3 phi = 3.00000, 3phi reduced +0.90560, |b| = 1.09890, circulant defect 0.0e+00
+  weak-hop limit E -> large: arg b -> 3 phi exactly? check E = 1e3, phi = 2/27: 0.22222222222222215 vs 0.2222222222222222
+  E=6.0: arg b = 2/9 at phi = 0.074074  (2/27 = 0.074074, ratio 1.0000)
+  E=3.0: arg b = 2/9 at phi = 0.074074  (2/27 = 0.074074, ratio 1.0000)
+  no root f(a) and f(b) must have different signs
+
+Natural phi: delta = 3 phi exactly (E outside the band), sigma_n = 1 + sqrt2 cos(delta + 2 pi n/3):
+     phi = 2/27 = 0.07407: delta = 0.22222 (mod 2pi/3 +0.22222); sigma [2.3794, 0.0403, 0.5802]; ratios 206.770, 16.818; |delta - 2/9| = 0.0000
+     phi = pi/30 (the tick of CRY-850) = 0.10472: delta = 0.31416 (mod 2pi/3 +0.31416); sigma [2.345, -0.051, 0.706]; ratios 191.875, 11.034; |delta - 2/9| = 0.0919
+     phi = 2pi/30 = 0.20944: delta = 0.62832 (mod 2pi/3 +0.62832); sigma [2.1441, -0.2919, 1.1478]; ratios 15.458, 3.489; |delta - 2/9| = 0.4061
+     phi = pi/9 = 0.34907: delta = 1.04720 (mod 2pi/3 -1.04720); sigma [1.7071, -0.4142, 1.7071]; ratios 16.985, 1.000; |delta - 2/9| = 1.2694
+     phi = 2pi/9 = 0.69813: delta = 2.09440 (mod 2pi/3 +0.00000); sigma [0.2929, 0.2929, 2.4142]; ratios 1.000, 67.941; |delta - 2/9| = 0.2222
+     phi = 2pi/18 = 0.34907: delta = 1.04720 (mod 2pi/3 -1.04720); sigma [1.7071, -0.4142, 1.7071]; ratios 16.985, 1.000; |delta - 2/9| = 1.2694
+
+The rule 'the angle advances alpha omega per tick' (BOT-126) made exact on the ring of nine, shares (1/3, 2/3): per tick 2/9 = 2/9; per three ticks (one family step: neighbouring generations are 3 objects apart on the nine)  2/3 ; per turn of the nine (9 ticks) 2 (= 2); flux round the three generations = 9 ticks = 2
+   delta = per family step = 3 x (2/9) = 2/3: in the form sigma_n = 1 + sqrt2 cos(delta + 2 pi n/3):
+     delta = 2/9: sigma = [2.37944, 0.04035, 0.58021], masses sigma^2 sorted ratios 206.7703, 16.8180; Q = 0.66667; in window |delta| <= pi/12: True
+     delta = 2/3: sigma = [2.11141, -0.31305, 1.20164], masses sigma^2 sorted ratios 14.7339, 3.0874; Q = 0.45632; in window |delta| <= pi/12: False
+     delta = 2/27: sigma = [2.41034, 0.20419, 0.38547], masses sigma^2 sorted ratios 3.5637, 39.0995; Q = 0.66667; in window |delta| <= pi/12: True
+   so 2/9 = one tick's advance only if a family step is ONE tick (a ring of three ticks), not on the nine where a family step is three ticks.
+
+Hop carries the bit: phase on step j = phi0 * s_j, s_j the tick's bit; ring of nine with shares (1/3,2/3): the period-3 patterns
+  (1,1,0) x3 (bit,bit,empty): total flux round nine = phi0 * sum s = phi0=0.2222: sum 1.3333, delta_eff = flux/3 = +0.44444; phi0=0.1111: sum 0.6667, delta_eff = flux/3 = +0.22222; phi0=0.0741: sum 0.4444, delta_eff = flux/3 = +0.14815; phi0=0.3333: sum 2.0000, delta_eff = flux/3 = +0.66667
+  (1,0,1) x3: total flux round nine = phi0 * sum s = phi0=0.2222: sum 1.3333, delta_eff = flux/3 = +0.44444; phi0=0.1111: sum 0.6667, delta_eff = flux/3 = +0.22222; phi0=0.0741: sum 0.4444, delta_eff = flux/3 = +0.14815; phi0=0.3333: sum 2.0000, delta_eff = flux/3 = +0.66667
+  (1,-1,0)x3 signed: total flux round nine = phi0 * sum s = phi0=0.2222: sum 0.0000, delta_eff = flux/3 = -0.00000; phi0=0.1111: sum 0.0000, delta_eff = flux/3 = +0.00000; phi0=0.0741: sum 0.0000, delta_eff = flux/3 = +0.00000; phi0=0.3333: sum 0.0000, delta_eff = flux/3 = +0.00000
+  (1,0,-1)x3 signed (CRY-1106 pattern): total flux round nine = phi0 * sum s = phi0=0.2222: sum 0.0000, delta_eff = flux/3 = +0.00000; phi0=0.1111: sum 0.0000, delta_eff = flux/3 = +0.00000; phi0=0.0741: sum 0.0000, delta_eff = flux/3 = +0.00000; phi0=0.3333: sum 0.0000, delta_eff = flux/3 = +0.00000
+  (1,1,0,1,1,0,0,1,1): total flux round nine = phi0 * sum s = phi0=0.2222: sum 1.3333, delta_eff = flux/3 = +0.44444; phi0=0.1111: sum 0.6667, delta_eff = flux/3 = +0.22222; phi0=0.0741: sum 0.4444, delta_eff = flux/3 = +0.14815; phi0=0.3333: sum 2.0000, delta_eff = flux/3 = +0.66667
+  all bits: total flux round nine = phi0 * sum s = phi0=0.2222: sum 2.0000, delta_eff = flux/3 = +0.66667; phi0=0.1111: sum 1.0000, delta_eff = flux/3 = +0.33333; phi0=0.0741: sum 0.6667, delta_eff = flux/3 = +0.22222; phi0=0.3333: sum 3.0000, delta_eff = flux/3 = +1.00000
+========================================================================
+PART 4. The balance on the ring of nine: 1 + (e^{ic} T + e^{-ic} T^-1)/sqrt2
+eigenvalues sigma_k(c) = 1 + sqrt2 cos(2 pi k/9 + c), k = 0..8 (T = shift of nine; Fourier modes):
+   c = 2/9: [2.379438, 1.856361, 0.932583, 0.04035, -0.402852, -0.189644, 0.580212, 1.546491, 2.257061]
+   c = 0:   [2.414214, 2.08335, 1.245576, 0.292893, -0.328926, -0.328926, 0.292893, 1.245576, 2.08335]
+   numeric spectrum of the nine-by-nine operator: [-0.402852, -0.189644, 0.04035, 0.580212, 0.932583, 1.546491, 1.856361, 2.257061, 2.379438] ; matches closed form: True
+   triples of three modes spaced by three, k, k+3, k+6: angles c + 2 pi k/9 + 2 pi j/3: Koide's form with delta_k = c + 2 pi k/9 (k = 0, 1, 2 mod 3)
+   triple k = 0, 3, 6: delta = c + 0 x 2pi/9 = 0.22222; sigma = [2.37944, 0.04035, 0.58021]; Q (sigma^2 over (sum sigma)^2) = 0.666666666667; Q with |sigma| = 0.666667; all sigma >= 0: True; in positivity window: True
+        mass ratios (sorted sigma^2): 206.7703, 16.8180, 3477.473
+   triple k = 1, 4, 7: delta = c + 1 x 2pi/9 = 0.92035; sigma = [1.85636, -0.40285, 1.54649]; Q (sigma^2 over (sum sigma)^2) = 0.666666666667; Q with |sigma| = 0.414268; all sigma >= 0: False; in positivity window: False
+        mass ratios (sorted sigma^2): 14.7368, 1.4409, 21.234
+   triple k = 2, 5, 8: delta = c + 2 x 2pi/9 = 1.61849; sigma = [0.93258, -0.18964, 2.25706]; Q (sigma^2 over (sum sigma)^2) = 0.666666666667; Q with |sigma| = 0.525413; all sigma >= 0: False; in positivity window: False
+        mass ratios (sorted sigma^2): 24.1823, 5.8575, 141.648
+   target (guide only): mu/e = 206.768, tau/mu = 16.817; delta = 2/9 gives 206.770, 16.818. Only the triple k = 0 with c = 2/9 is the lepton triple; the other triples sit at 2/9 + 2 pi/9 (=0.92), 2/9 + 4 pi/9 (=1.62).
+   which c puts the triples of k=0,1,2 at the window around 0 (mod 2pi/3): the three triples' deltas are c, c + 0.698, c + 1.396: of these at most one is inside |delta| <= pi/12 = 0.2618 (mod 2.094) for any c in (-0.26,0.26)?  [0.2222, 0.9203317007977319, 1.6184634015954635]
+   sublattice {0,3,6}: plane wave k restricts to generation-momentum q = k mod 3; each q receives k = q, q+3, q+6 (three nine-modes per generation mode): {0: [0, 3, 6], 1: [1, 4, 7], 2: [2, 5, 8]}
+   a triple with three DISTINCT q, e.g. k = 0, 1, 2 (adjacent modes) has angles 2 pi (0,1,2)/9 + c: spacing 2pi/9, not 2pi/3: no Koide triple; Q for it:
+   -> 0.373519
+========================================================================
+PART 5. E10's ring of seven and E13's ring of ten: induced circulants and the balanced operator
+ring of 7, sublattice step 1 (7 places): effective circulant phase arg b against the hop phase phi (E = 6, 3):
+   E=6.0 phi=2/27: arg b = +0.07407, d*phi = +0.07407
+   E=6.0 phi=pi/30: arg b = +0.10472, d*phi = +0.10472
+   E=6.0 phi=2pi/30: arg b = +0.20944, d*phi = +0.20944
+   E=6.0 phi=0.1: arg b = +0.10000, d*phi = +0.10000
+   E=6.0 phi=0.3: arg b = +0.30000, d*phi = +0.30000
+   E=3.0 phi=2/27: arg b = +0.07407, d*phi = +0.07407
+   E=3.0 phi=pi/30: arg b = +0.10472, d*phi = +0.10472
+   E=3.0 phi=2pi/30: arg b = +0.20944, d*phi = +0.20944
+   E=3.0 phi=0.1: arg b = +0.10000, d*phi = +0.10000
+   E=3.0 phi=0.3: arg b = +0.30000, d*phi = +0.30000
+ring of 10, sublattice step 2 (5 places): effective circulant phase arg b against the hop phase phi (E = 6, 3):
+   E=6.0 phi=2/27: arg b = +0.14815, d*phi = +0.14815
+   E=6.0 phi=pi/30: arg b = +0.20944, d*phi = +0.20944
+   E=6.0 phi=2pi/30: arg b = +0.41888, d*phi = +0.41888
+   E=6.0 phi=0.1: arg b = +0.20000, d*phi = +0.20000
+   E=6.0 phi=0.3: arg b = +0.60000, d*phi = +0.60000
+   E=3.0 phi=2/27: arg b = +0.14815, d*phi = +0.14815
+   E=3.0 phi=pi/30: arg b = +0.20944, d*phi = +0.20944
+   E=3.0 phi=2pi/30: arg b = +0.41888, d*phi = +0.41888
+   E=3.0 phi=0.1: arg b = +0.20000, d*phi = +0.20000
+   E=3.0 phi=0.3: arg b = +0.60000, d*phi = +0.60000
+ring of 10, sublattice step 5 (2 places): effective circulant phase arg b against the hop phase phi (E = 6, 3):
+   E=6.0 phi=2/27: arg b = -0.00000, d*phi = +0.37037
+   E=6.0 phi=pi/30: arg b = +0.00000, d*phi = +0.52360
+   E=6.0 phi=2pi/30: arg b = +0.00000, d*phi = +1.04720
+   E=6.0 phi=0.1: arg b = +0.00000, d*phi = +0.50000
+   E=6.0 phi=0.3: arg b = +0.00000, d*phi = +1.50000
+   E=3.0 phi=2/27: arg b = +0.00000, d*phi = +0.37037
+   E=3.0 phi=pi/30: arg b = -0.00000, d*phi = +0.52360
+   E=3.0 phi=2pi/30: arg b = -0.00000, d*phi = +1.04720
+   E=3.0 phi=0.1: arg b = -0.00000, d*phi = +0.50000
+   E=3.0 phi=0.3: arg b = -0.00000, d*phi = +1.50000
+balanced operator on 7: eigenvalues 1 + sqrt2 cos(2 pi k/7 + c); triples spaced by 2 pi/3: need 3 | 7: False; Q of any 3 modes k, k+1, k+2 at c=2/9: 0.438205
+balanced operator on 10: eigenvalues 1 + sqrt2 cos(2 pi k/10 + c); triples spaced by 2 pi/3: need 3 | 10: False; Q of any 3 modes k, k+1, k+2 at c=2/9: 0.36041
+   five places with spacing 2 pi/5 and c = 2/9: sigma [2.37944, 1.12984, -0.2992, 0.06722, 1.7227] Q = 0.4  (general: 1/5 + 2/5 * ... : for n places with weight 1 the form gives Q = (1 + 1/2... ) check)

@@ -1,0 +1,35 @@
+[
+ {
+  "title": "Z4 of the Born derivation reduced to the continuum: on all states, monotonicity follows from counting by a dyadic sandwich (positivity of a share does Z4's work); on the states the events reach, no premise can supply it, because the Galois twist sqrt2 -> -sqrt2 (sqrt5 -> -sqrt5) gives a non-Born chance that meets every premise",
+  "statement": "Computed exactly (run 2216; sympy and exact Z[zeta8, 1/2]); the general steps by hand. (A) Sandwich: for weight x, n = floor(2^k x), r = x - n/2^k, the state Psi_k = sum_{j<n} 2^{-k/2}|00>_AF|j>_C|e_j> + (sqrt r|00> + sqrt(2^-k - r)|11>)|n>|e_n> + sum_{j>n} 2^{-k/2}|10>|j>|e_j> has rho_A = diag(x, 1-x) exactly, every C-cell weight 2^-k, and cell swaps undone on E (checked for (3+sqrt5)/8 and 3/8 + sqrt2/4, k = 1..4); with Z0L, Z1, Z3 by counting, zero-weight-zero-count and positivity of a share, n/2^k <= p(A=0) <= (n+1)/2^k for all k, so p = x: monotonicity is not needed. But sqrt r has sigma(r) < 0 for every k, so the auxiliary states lie outside every field the events reach. (B) Twist: tau: zeta8 -> zeta8^3 commutes with conjugation; p_tau(Psi)(k) = |(tau Psi)_k|^2 = sigma(|Psi_k|^2) and the mixtures t Born + (1-t) p_tau satisfy Z0L, Z1, Z3, positivity, normalisation and Born on every rational weight; checked on 2,344 + 57,117 reached states and the 120 icosians (sqrt5 -> -sqrt5), 0 failures; p_tau(3/8 + sqrt2/4) = 3/8 - sqrt2/4 = 0.0214 while p_tau(1/2) = 1/2: not monotone (falls at 174 of 418 steps). (C) The reached pairs (w, sigma w) fill 98 of 100 cells of [0,1]^2; near w = 1/2 sigma w spans 0.0005 to 0.9995; positivity alone allows t in [0, 1] (limit); continuity at one point, or the premises on the continuum, or monotonicity, picks t = 1. (D) Growing tapes: Fibonacci and Pell substitutions with blocks of 4 and 8 marks give shares -> (3+sqrt5)/8 and 3/8 + sqrt2/4 with error ratio lambda2/lambda1 = -1/phi^2, -(sqrt2-1)^2 and bounded discrepancy; whole-number tick-count rules floor((3N +- isqrt(D N^2))/8) reach x and sigma x equally (|count - N x| < 1). The limit exists but is not forced. Verdict: Z4 is reduced to one put-in, the chance is defined on the continuum of amplitudes (the observer's real angle), equivalently continuous at one point; on the counted stage it is provably not supplied. This is where the reals enter (BOT-115). NEW relative to CRY-2026/2027 (sandwich in place of monotonicity; the converse of the reach theorem: the premises are Galois-symmetric on the reached field), CRY-2028 (the growing tape exists, is not forced), CRY-2029 (Z0L applied off the reach), BOT-115, BOT-116/117 (Pisot substitution tapes; the conjugate is as easy), CRY-1118 (E8's two 600-cells as the two embeddings, a reading).",
+  "open": "Put in: the chance (and Z0L, Z1) on the continuum of states, or continuity at one point; this is the 'angles continuous' working line stated as one premise. Zero weight, zero count still used. Existence of the chance at irrational weight needs a non-periodic tape (BOT-117); the machine's own growth is not shown to give it. The sandwich bracket is checked for k <= 4; all k by hand. Twisted chance's two-party Z0L/Z1 by hand. No Lean: draft (sandwich, bracket, tau_conj, twisted_weight, twist_not_monotone) in sims/run2216/lab_notes.md. Published relatives from memory, not opened (Zurek 2005 continuity step; sqrt2-conjugation in Clifford+T exact synthesis, Kliuchnikov-Maslov-Mosca 2013, Ross-Selinger 2016).",
+  "open_class": "assumption",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "see": [
+   "CRY-2026",
+   "CRY-2027",
+   "CRY-2028",
+   "CRY-2029",
+   "BOT-115",
+   "BOT-116",
+   "BOT-117",
+   "BOT-255",
+   "BOT-319",
+   "CRY-1118",
+   "WAL-192",
+   "QUA-023"
+  ],
+  "rung": "Quantum equations",
+  "runs": [
+   2216
+  ],
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [
+   "MATH"
+  ]
+ }
+]

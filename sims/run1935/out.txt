@@ -1,0 +1,330 @@
+== 0. support (kind: count; a2!=0, a3!=0, a5!=0 ; ring length)
+L 20 {(True, False, True, 10): 20}
+Lbar 20 {(True, False, True, 10): 20}
+Q 30 {(True, True, True, 30): 30}
+Qbar 30 {(True, True, True, 30): 30}
+W 2 {(True, False, False, 2): 2}
+X 12 {(True, True, False, 6): 12}
+d^c 30 {(False, True, True, 15): 30}
+dbar 30 {(False, True, True, 15): 30}
+e^c 5 {(False, False, True, 5): 5}
+ebar 5 {(False, False, True, 5): 5}
+gluon 6 {(False, True, False, 3): 6}
+nu^c/singlet 20 {(False, False, True, 5): 20}
+u^c 15 {(False, True, True, 15): 15}
+ubar(u) 15 {(False, True, True, 15): 15}
+
+== 1. distinct values per kind: (f, a2 = S2/30, |a3|^2, c3 turns, |a51|, c51 turns, |a52|, c52 turns)
+-- L distinct value-sets 20 roots 20
+    ('3', '-1/2', '0.0', 'None', '0.247214', '0.1', '0.647214', '0.2') x 1
+    ('3', '-1/2', '0.0', 'None', '0.247214', '0.3', '0.647214', '0.6') x 1
+    ('3', '-1/2', '0.0', 'None', '0.247214', '0.5', '0.647214', '0.0') x 1
+    ('3', '-1/2', '0.0', 'None', '0.247214', '0.7', '0.647214', '0.4') x 1
+    ('3', '-1/2', '0.0', 'None', '0.247214', '0.9', '0.647214', '0.8') x 1
+    ('3', '-1/2', '0.0', 'None', '0.647214', '0.0', '0.247214', '0.5') x 1
+    ('3', '-1/2', '0.0', 'None', '0.647214', '0.2', '0.247214', '0.9') x 1
+    ('3', '-1/2', '0.0', 'None', '0.647214', '0.4', '0.247214', '0.3') x 1
+    ('3', '-1/2', '0.0', 'None', '0.647214', '0.6', '0.247214', '0.7') x 1
+    ('3', '-1/2', '0.0', 'None', '0.647214', '0.8', '0.247214', '0.1') x 1
+    ('3', '1/2', '0.0', 'None', '0.247214', '0.1', '0.647214', '0.2') x 1
+    ('3', '1/2', '0.0', 'None', '0.247214', '0.3', '0.647214', '0.6') x 1
+-- Lbar distinct value-sets 20 roots 20
+    ('-3', '-1/2', '0.0', 'None', '0.247214', '0.0', '0.647214', '0.5') x 1
+    ('-3', '-1/2', '0.0', 'None', '0.247214', '0.2', '0.647214', '0.9') x 1
+    ('-3', '-1/2', '0.0', 'None', '0.247214', '0.4', '0.647214', '0.3') x 1
+    ('-3', '-1/2', '0.0', 'None', '0.247214', '0.6', '0.647214', '0.7') x 1
+    ('-3', '-1/2', '0.0', 'None', '0.247214', '0.8', '0.647214', '0.1') x 1
+    ('-3', '-1/2', '0.0', 'None', '0.647214', '0.1', '0.247214', '0.2') x 1
+    ('-3', '-1/2', '0.0', 'None', '0.647214', '0.3', '0.247214', '0.6') x 1
+    ('-3', '-1/2', '0.0', 'None', '0.647214', '0.5', '0.247214', '0.0') x 1
+    ('-3', '-1/2', '0.0', 'None', '0.647214', '0.7', '0.247214', '0.4') x 1
+    ('-3', '-1/2', '0.0', 'None', '0.647214', '0.9', '0.247214', '0.8') x 1
+    ('-3', '1/2', '0.0', 'None', '0.247214', '0.0', '0.647214', '0.5') x 1
+    ('-3', '1/2', '0.0', 'None', '0.247214', '0.2', '0.647214', '0.9') x 1
+-- Q distinct value-sets 30 roots 30
+    ('-1', '-1/2', '0.444444', '0.166667', '0.4', '0.1', '0.4', '0.7') x 1
+    ('-1', '-1/2', '0.444444', '0.166667', '0.4', '0.3', '0.4', '0.1') x 1
+    ('-1', '-1/2', '0.444444', '0.166667', '0.4', '0.5', '0.4', '0.5') x 1
+    ('-1', '-1/2', '0.444444', '0.166667', '0.4', '0.7', '0.4', '0.9') x 1
+    ('-1', '-1/2', '0.444444', '0.166667', '0.4', '0.9', '0.4', '0.3') x 1
+    ('-1', '-1/2', '0.444444', '0.5', '0.4', '0.1', '0.4', '0.7') x 1
+    ('-1', '-1/2', '0.444444', '0.5', '0.4', '0.3', '0.4', '0.1') x 1
+    ('-1', '-1/2', '0.444444', '0.5', '0.4', '0.5', '0.4', '0.5') x 1
+    ('-1', '-1/2', '0.444444', '0.5', '0.4', '0.7', '0.4', '0.9') x 1
+    ('-1', '-1/2', '0.444444', '0.5', '0.4', '0.9', '0.4', '0.3') x 1
+    ('-1', '-1/2', '0.444444', '0.833333', '0.4', '0.1', '0.4', '0.7') x 1
+    ('-1', '-1/2', '0.444444', '0.833333', '0.4', '0.3', '0.4', '0.1') x 1
+-- Qbar distinct value-sets 30 roots 30
+    ('1', '-1/2', '0.444444', '0.0', '0.4', '0.0', '0.4', '0.0') x 1
+    ('1', '-1/2', '0.444444', '0.0', '0.4', '0.2', '0.4', '0.4') x 1
+    ('1', '-1/2', '0.444444', '0.0', '0.4', '0.4', '0.4', '0.8') x 1
+    ('1', '-1/2', '0.444444', '0.0', '0.4', '0.6', '0.4', '0.2') x 1
+    ('1', '-1/2', '0.444444', '0.0', '0.4', '0.8', '0.4', '0.6') x 1
+    ('1', '-1/2', '0.444444', '0.333333', '0.4', '0.0', '0.4', '0.0') x 1
+    ('1', '-1/2', '0.444444', '0.333333', '0.4', '0.2', '0.4', '0.4') x 1
+    ('1', '-1/2', '0.444444', '0.333333', '0.4', '0.4', '0.4', '0.8') x 1
+    ('1', '-1/2', '0.444444', '0.333333', '0.4', '0.6', '0.4', '0.2') x 1
+    ('1', '-1/2', '0.444444', '0.333333', '0.4', '0.8', '0.4', '0.6') x 1
+    ('1', '-1/2', '0.444444', '0.666667', '0.4', '0.0', '0.4', '0.0') x 1
+    ('1', '-1/2', '0.444444', '0.666667', '0.4', '0.2', '0.4', '0.4') x 1
+-- W distinct value-sets 2 roots 2
+    ('0', '-1', '0.0', 'None', '0.0', 'None', '0.0', 'None') x 1
+    ('0', '1', '0.0', 'None', '0.0', 'None', '0.0', 'None') x 1
+-- X distinct value-sets 12 roots 12
+    ('-5', '-1/2', '0.444444', '0.0', '0.0', 'None', '0.0', 'None') x 1
+    ('-5', '-1/2', '0.444444', '0.333333', '0.0', 'None', '0.0', 'None') x 1
+    ('-5', '-1/2', '0.444444', '0.666667', '0.0', 'None', '0.0', 'None') x 1
+    ('-5', '1/2', '0.444444', '0.0', '0.0', 'None', '0.0', 'None') x 1
+    ('-5', '1/2', '0.444444', '0.333333', '0.0', 'None', '0.0', 'None') x 1
+    ('-5', '1/2', '0.444444', '0.666667', '0.0', 'None', '0.0', 'None') x 1
+    ('5', '-1/2', '0.444444', '0.166667', '0.0', 'None', '0.0', 'None') x 1
+    ('5', '-1/2', '0.444444', '0.5', '0.0', 'None', '0.0', 'None') x 1
+    ('5', '-1/2', '0.444444', '0.833333', '0.0', 'None', '0.0', 'None') x 1
+    ('5', '1/2', '0.444444', '0.166667', '0.0', 'None', '0.0', 'None') x 1
+    ('5', '1/2', '0.444444', '0.5', '0.0', 'None', '0.0', 'None') x 1
+    ('5', '1/2', '0.444444', '0.833333', '0.0', 'None', '0.0', 'None') x 1
+-- d^c distinct value-sets 30 roots 30
+    ('-2', '0', '0.444444', '0.0', '0.247214', '0.1', '0.647214', '0.2') x 1
+    ('-2', '0', '0.444444', '0.0', '0.247214', '0.3', '0.647214', '0.6') x 1
+    ('-2', '0', '0.444444', '0.0', '0.247214', '0.5', '0.647214', '0.0') x 1
+    ('-2', '0', '0.444444', '0.0', '0.247214', '0.7', '0.647214', '0.4') x 1
+    ('-2', '0', '0.444444', '0.0', '0.247214', '0.9', '0.647214', '0.8') x 1
+    ('-2', '0', '0.444444', '0.0', '0.647214', '0.0', '0.247214', '0.5') x 1
+    ('-2', '0', '0.444444', '0.0', '0.647214', '0.2', '0.247214', '0.9') x 1
+    ('-2', '0', '0.444444', '0.0', '0.647214', '0.4', '0.247214', '0.3') x 1
+    ('-2', '0', '0.444444', '0.0', '0.647214', '0.6', '0.247214', '0.7') x 1
+    ('-2', '0', '0.444444', '0.0', '0.647214', '0.8', '0.247214', '0.1') x 1
+    ('-2', '0', '0.444444', '0.333333', '0.247214', '0.1', '0.647214', '0.2') x 1
+    ('-2', '0', '0.444444', '0.333333', '0.247214', '0.3', '0.647214', '0.6') x 1
+-- dbar distinct value-sets 30 roots 30
+    ('2', '0', '0.444444', '0.166667', '0.247214', '0.0', '0.647214', '0.5') x 1
+    ('2', '0', '0.444444', '0.166667', '0.247214', '0.2', '0.647214', '0.9') x 1
+    ('2', '0', '0.444444', '0.166667', '0.247214', '0.4', '0.647214', '0.3') x 1
+    ('2', '0', '0.444444', '0.166667', '0.247214', '0.6', '0.647214', '0.7') x 1
+    ('2', '0', '0.444444', '0.166667', '0.247214', '0.8', '0.647214', '0.1') x 1
+    ('2', '0', '0.444444', '0.166667', '0.647214', '0.1', '0.247214', '0.2') x 1
+    ('2', '0', '0.444444', '0.166667', '0.647214', '0.3', '0.247214', '0.6') x 1
+    ('2', '0', '0.444444', '0.166667', '0.647214', '0.5', '0.247214', '0.0') x 1
+    ('2', '0', '0.444444', '0.166667', '0.647214', '0.7', '0.247214', '0.4') x 1
+    ('2', '0', '0.444444', '0.166667', '0.647214', '0.9', '0.247214', '0.8') x 1
+    ('2', '0', '0.444444', '0.5', '0.247214', '0.0', '0.647214', '0.5') x 1
+    ('2', '0', '0.444444', '0.5', '0.247214', '0.2', '0.647214', '0.9') x 1
+-- e^c distinct value-sets 5 roots 5
+    ('-6', '0', '0.0', 'None', '0.4', '0.1', '0.4', '0.7') x 1
+    ('-6', '0', '0.0', 'None', '0.4', '0.3', '0.4', '0.1') x 1
+    ('-6', '0', '0.0', 'None', '0.4', '0.5', '0.4', '0.5') x 1
+    ('-6', '0', '0.0', 'None', '0.4', '0.7', '0.4', '0.9') x 1
+    ('-6', '0', '0.0', 'None', '0.4', '0.9', '0.4', '0.3') x 1
+-- ebar distinct value-sets 5 roots 5
+    ('6', '0', '0.0', 'None', '0.4', '0.0', '0.4', '0.0') x 1
+    ('6', '0', '0.0', 'None', '0.4', '0.2', '0.4', '0.4') x 1
+    ('6', '0', '0.0', 'None', '0.4', '0.4', '0.4', '0.8') x 1
+    ('6', '0', '0.0', 'None', '0.4', '0.6', '0.4', '0.2') x 1
+    ('6', '0', '0.0', 'None', '0.4', '0.8', '0.4', '0.6') x 1
+-- gluon distinct value-sets 6 roots 6
+    ('0', '0', '1.333333', '0.083333', '0.0', 'None', '0.0', 'None') x 1
+    ('0', '0', '1.333333', '0.25', '0.0', 'None', '0.0', 'None') x 1
+    ('0', '0', '1.333333', '0.416667', '0.0', 'None', '0.0', 'None') x 1
+    ('0', '0', '1.333333', '0.583333', '0.0', 'None', '0.0', 'None') x 1
+    ('0', '0', '1.333333', '0.75', '0.0', 'None', '0.0', 'None') x 1
+    ('0', '0', '1.333333', '0.916667', '0.0', 'None', '0.0', 'None') x 1
+-- nu^c/singlet distinct value-sets 20 roots 20
+    ('0', '0', '0.0', 'None', '0.470228', '0.05', '0.760845', '0.35') x 1
+    ('0', '0', '0.0', 'None', '0.470228', '0.15', '0.760845', '0.05') x 1
+    ('0', '0', '0.0', 'None', '0.470228', '0.25', '0.760845', '0.75') x 1
+    ('0', '0', '0.0', 'None', '0.470228', '0.35', '0.760845', '0.45') x 1
+    ('0', '0', '0.0', 'None', '0.470228', '0.45', '0.760845', '0.15') x 1
+    ('0', '0', '0.0', 'None', '0.470228', '0.55', '0.760845', '0.85') x 1
+    ('0', '0', '0.0', 'None', '0.470228', '0.65', '0.760845', '0.55') x 1
+    ('0', '0', '0.0', 'None', '0.470228', '0.75', '0.760845', '0.25') x 1
+    ('0', '0', '0.0', 'None', '0.470228', '0.85', '0.760845', '0.95') x 1
+    ('0', '0', '0.0', 'None', '0.470228', '0.95', '0.760845', '0.65') x 1
+    ('0', '0', '0.0', 'None', '0.760845', '0.05', '0.470228', '0.85') x 1
+    ('0', '0', '0.0', 'None', '0.760845', '0.15', '0.470228', '0.55') x 1
+-- u^c distinct value-sets 15 roots 15
+    ('4', '0', '0.444444', '0.0', '0.4', '0.1', '0.4', '0.7') x 1
+    ('4', '0', '0.444444', '0.0', '0.4', '0.3', '0.4', '0.1') x 1
+    ('4', '0', '0.444444', '0.0', '0.4', '0.5', '0.4', '0.5') x 1
+    ('4', '0', '0.444444', '0.0', '0.4', '0.7', '0.4', '0.9') x 1
+    ('4', '0', '0.444444', '0.0', '0.4', '0.9', '0.4', '0.3') x 1
+    ('4', '0', '0.444444', '0.333333', '0.4', '0.1', '0.4', '0.7') x 1
+    ('4', '0', '0.444444', '0.333333', '0.4', '0.3', '0.4', '0.1') x 1
+    ('4', '0', '0.444444', '0.333333', '0.4', '0.5', '0.4', '0.5') x 1
+    ('4', '0', '0.444444', '0.333333', '0.4', '0.7', '0.4', '0.9') x 1
+    ('4', '0', '0.444444', '0.333333', '0.4', '0.9', '0.4', '0.3') x 1
+    ('4', '0', '0.444444', '0.666667', '0.4', '0.1', '0.4', '0.7') x 1
+    ('4', '0', '0.444444', '0.666667', '0.4', '0.3', '0.4', '0.1') x 1
+-- ubar(u) distinct value-sets 15 roots 15
+    ('-4', '0', '0.444444', '0.166667', '0.4', '0.0', '0.4', '0.0') x 1
+    ('-4', '0', '0.444444', '0.166667', '0.4', '0.2', '0.4', '0.4') x 1
+    ('-4', '0', '0.444444', '0.166667', '0.4', '0.4', '0.4', '0.8') x 1
+    ('-4', '0', '0.444444', '0.166667', '0.4', '0.6', '0.4', '0.2') x 1
+    ('-4', '0', '0.444444', '0.166667', '0.4', '0.8', '0.4', '0.6') x 1
+    ('-4', '0', '0.444444', '0.5', '0.4', '0.0', '0.4', '0.0') x 1
+    ('-4', '0', '0.444444', '0.5', '0.4', '0.2', '0.4', '0.4') x 1
+    ('-4', '0', '0.444444', '0.5', '0.4', '0.4', '0.4', '0.8') x 1
+    ('-4', '0', '0.444444', '0.5', '0.4', '0.6', '0.4', '0.2') x 1
+    ('-4', '0', '0.444444', '0.5', '0.4', '0.8', '0.4', '0.6') x 1
+    ('-4', '0', '0.444444', '0.833333', '0.4', '0.0', '0.4', '0.0') x 1
+    ('-4', '0', '0.444444', '0.833333', '0.4', '0.2', '0.4', '0.4') x 1
+
+== 1b. per kind: distinct c3 values, distinct c51 values, signs of a2, colours, T3, generations
+L | c3 values [] | #c51 10 | sign a2 [-1, 1] | #colours 1 | T3 [Fraction(-1, 2), Fraction(1, 2)] | #gen labels 10
+Lbar | c3 values [] | #c51 10 | sign a2 [-1, 1] | #colours 1 | T3 [Fraction(-1, 2), Fraction(1, 2)] | #gen labels 10
+Q | c3 values [0.166667, 0.5, 0.833333] | #c51 5 | sign a2 [-1, 1] | #colours 3 | T3 [Fraction(-1, 2), Fraction(1, 2)] | #gen labels 5
+Qbar | c3 values [0.0, 0.333333, 0.666667] | #c51 5 | sign a2 [-1, 1] | #colours 3 | T3 [Fraction(-1, 2), Fraction(1, 2)] | #gen labels 5
+W | c3 values [] | #c51 0 | sign a2 [-1, 1] | #colours 1 | T3 [Fraction(-1, 1), Fraction(1, 1)] | #gen labels 1
+X | c3 values [0.0, 0.166667, 0.333333, 0.5, 0.666667, 0.833333] | #c51 0 | sign a2 [-1, 1] | #colours 6 | T3 [Fraction(-1, 2), Fraction(1, 2)] | #gen labels 1
+d^c | c3 values [0.0, 0.333333, 0.666667] | #c51 10 | sign a2 [0] | #colours 3 | T3 [Fraction(0, 1)] | #gen labels 10
+dbar | c3 values [0.166667, 0.5, 0.833333] | #c51 10 | sign a2 [0] | #colours 3 | T3 [Fraction(0, 1)] | #gen labels 10
+e^c | c3 values [] | #c51 5 | sign a2 [0] | #colours 1 | T3 [Fraction(0, 1)] | #gen labels 5
+ebar | c3 values [] | #c51 5 | sign a2 [0] | #colours 1 | T3 [Fraction(0, 1)] | #gen labels 5
+gluon | c3 values [0.083333, 0.25, 0.416667, 0.583333, 0.75, 0.916667] | #c51 0 | sign a2 [0] | #colours 6 | T3 [Fraction(0, 1)] | #gen labels 1
+nu^c/singlet | c3 values [] | #c51 10 | sign a2 [0] | #colours 1 | T3 [Fraction(0, 1)] | #gen labels 20
+u^c | c3 values [0.0, 0.333333, 0.666667] | #c51 5 | sign a2 [0] | #colours 3 | T3 [Fraction(0, 1)] | #gen labels 5
+ubar(u) | c3 values [0.166667, 0.5, 0.833333] | #c51 5 | sign a2 [0] | #colours 3 | T3 [Fraction(0, 1)] | #gen labels 5
+
+== 1c. shift law: ring-d component of the root at place s is the place-0 component times root-of-unity^s (exact check)
+ring 3 True ring 5 (k=1) True ring 2 True
+
+== 1d. ring lengths by kind: {'L': [10], 'Lbar': [10], 'Q': [30], 'Qbar': [30], 'W': [2], 'X': [6], 'd^c': [15], 'dbar': [15], 'e^c': [5], 'ebar': [5], 'gluon': [3], 'nu^c/singlet': [5], 'u^c': [15], 'ubar(u)': [15]}
+
+== 1e. within each ring: colour index vs s mod 3, T3 vs s mod 2, generation index vs s mod 5
+(0, 30, {'Q': 30}, 'colour~s%3', (True, True), 'T3~s%2', (True, True), 'gen~s%5', (True, True))
+(1, 15, {'d^c': 15}, 'colour~s%3', (True, True), 'T3~s%2', None, 'gen~s%5', (True, True))
+(2, 10, {'Lbar': 10}, 'colour~s%3', None, 'T3~s%2', (True, True), 'gen~s%5', (True, True))
+(3, 15, {'ubar(u)': 15}, 'colour~s%3', (True, True), 'T3~s%2', None, 'gen~s%5', (True, True))
+(4, 6, {'X': 6}, 'colour~s%3', (True, True), 'T3~s%2', (True, True), 'gen~s%5', None)
+(5, 30, {'Qbar': 30}, 'colour~s%3', (True, True), 'T3~s%2', (True, True), 'gen~s%5', (True, True))
+(6, 15, {'d^c': 15}, 'colour~s%3', (True, True), 'T3~s%2', None, 'gen~s%5', (True, True))
+(7, 15, {'dbar': 15}, 'colour~s%3', (True, True), 'T3~s%2', None, 'gen~s%5', (True, True))
+(8, 3, {'gluon': 3}, 'colour~s%3', (True, True), 'T3~s%2', None, 'gen~s%5', None)
+(9, 10, {'Lbar': 10}, 'colour~s%3', None, 'T3~s%2', (True, True), 'gen~s%5', (True, True))
+(10, 5, {'e^c': 5}, 'colour~s%3', None, 'T3~s%2', None, 'gen~s%5', (True, True))
+(11, 5, {'nu^c/singlet': 5}, 'colour~s%3', None, 'T3~s%2', None, 'gen~s%5', (True, True))
+(12, 10, {'L': 10}, 'colour~s%3', None, 'T3~s%2', (True, True), 'gen~s%5', (True, True))
+(13, 15, {'dbar': 15}, 'colour~s%3', (True, True), 'T3~s%2', None, 'gen~s%5', (True, True))
+(14, 5, {'nu^c/singlet': 5}, 'colour~s%3', None, 'T3~s%2', None, 'gen~s%5', (True, True))
+(15, 2, {'W': 2}, 'colour~s%3', None, 'T3~s%2', (True, True), 'gen~s%5', None)
+(16, 15, {'u^c': 15}, 'colour~s%3', (True, True), 'T3~s%2', None, 'gen~s%5', (True, True))
+(17, 10, {'L': 10}, 'colour~s%3', None, 'T3~s%2', (True, True), 'gen~s%5', (True, True))
+(18, 5, {'nu^c/singlet': 5}, 'colour~s%3', None, 'T3~s%2', None, 'gen~s%5', (True, True))
+(19, 3, {'gluon': 3}, 'colour~s%3', (True, True), 'T3~s%2', None, 'gen~s%5', None)
+(20, 6, {'X': 6}, 'colour~s%3', (True, True), 'T3~s%2', (True, True), 'gen~s%5', None)
+(21, 5, {'nu^c/singlet': 5}, 'colour~s%3', None, 'T3~s%2', None, 'gen~s%5', (True, True))
+(22, 5, {'ebar': 5}, 'colour~s%3', None, 'T3~s%2', None, 'gen~s%5', (True, True))
+
+== 1f. linear maps: ring-d components against the label weights
+F3 on (y1,y2,y3) max residual 1.2922996006636823e-14 coeffs [[-5.0, 8.660254], [-5.0, -8.660254], [10.0, -0.0]]
+F3 on (y1..y5) max residual 8.881784197001252e-15 coeffs [[-5.0, 8.660254], [-5.0, -8.660254], [10.0, -0.0], [0.0, -0.0], [0.0, -0.0]]
+F2 on (y4,y5) max residual 3.552713678800501e-14 coeffs [[15.0], [-15.0]]
+F2 on (y1..y5) max residual 1.4210854715202004e-14 coeffs [[-0.0], [-0.0], [0.0], [15.0], [-15.0]]
+f on (y1..y5) max residual 2.6645352591003757e-15 coeffs [[-2.0], [-2.0], [-2.0], [3.0], [3.0]]
+F5 (k=1,2) on the turning five (yB1..yB5) max residual 1.1546319456101628e-14
+rank of ring-3 map on roots 2
+rank of ring-5 map 4
+roots with no ripple of three 72 roots with zero colour weight 72 equal True
+roots with no ripple of two 126 roots with T3 = 0 126 equal True
+roots with no ripple of five 20 roots with no turning-five label 20 equal True
+
+== 2. white
+coloured triplet/antitriplet roots 150 Counter({'Q': 30, 'd^c': 30, 'Qbar': 30, 'dbar': 30, 'ubar(u)': 15, 'u^c': 15})
+Q triples (3 colours, same kind, T3, generation): 10 ring-3 zero: 10 of groups 10
+Qbar triples (3 colours, same kind, T3, generation): 10 ring-3 zero: 10 of groups 10
+u^c triples (3 colours, same kind, T3, generation): 5 ring-3 zero: 5 of groups 5
+ubar(u) triples (3 colours, same kind, T3, generation): 5 ring-3 zero: 5 of groups 5
+d^c triples (3 colours, same kind, T3, generation): 10 ring-3 zero: 10 of groups 10
+dbar triples (3 colours, same kind, T3, generation): 10 ring-3 zero: 10 of groups 10
+triplet roots by colour {2: 27, 0: 27, 1: 27}
+all colour-complete triples of triplets 19683 with ring-3 zero 19683
+pairs of roots (incl. equal): 28920 violations of [ring3 = 0 iff colour weight 0]: 0
+random sums of 3..6 roots: 60000 colour-neutral ones: 4830 violations: 0
+quark + antiquark of the same colour (triplet colour i with anti-triplet colour i): {'pairs': 2187, 'ring3 zero': 2187, 'sum is zero': 81, 'sum is root': 1296, 'max|bit|<=1': 1707}
+a Q ring has length 30
+white Q triple (places 0,10,20) (-4, 2, -1, 2, -1, -1, -1, 2, -1, 2, -4, 2, -1, 2, -1, -1, -1, 2, -1, 2, -4, 2, -1, 2, -1, -1, -1, 2, -1, 2) {'f': -3, 'a2': Fraction(-3, 2), 'ring3': (0, 0), 'ring5_flat': False, 'period': 10, 'maxabs': 4}
+lepton L (-1, 1, 0, 1, -1, 0, 0, 1, 0, 0, -1, 1, 0, 1, -1, 0, 0, 1, 0, 0, -1, 1, 0, 1, -1, 0, 0, 1, 0, 0) {'f': 3, 'a2': Fraction(-1, 2), 'ring3': (0, 0), 'ring5_flat': False, 'period': 10, 'maxabs': 1}
+lepton L (-1, 1, 0, 0, 0, 0, 0, 1, -1, 1, -1, 1, 0, 0, 0, 0, 0, 1, -1, 1, -1, 1, 0, 0, 0, 0, 0, 1, -1, 1) {'f': 3, 'a2': Fraction(-1, 2), 'ring3': (0, 0), 'ring5_flat': False, 'period': 10, 'maxabs': 1}
+lepton L (0, 1, 0, 0, -1, 1, 0, 1, -1, 0, 0, 1, 0, 0, -1, 1, 0, 1, -1, 0, 0, 1, 0, 0, -1, 1, 0, 1, -1, 0) {'f': 3, 'a2': Fraction(-1, 2), 'ring3': (0, 0), 'ring5_flat': False, 'period': 10, 'maxabs': 1}
+lepton ring lengths [10]
+white triple = 3 x period-10 sequence? False
+
+== 3. the 23 rings
+0 len 30 {'Q': 30} EQ (14, 16) f -1 neg in ring False max|g| 2 sign changes (zeros skipped) 16 marks [(0, '-theta'), (1, '+a8'), (2, '+a7'), (3, '+a6'), (4, '+a5')]
+1 len 15 {'d^c': 15} EQ (16, 14) f -2 neg in ring False max|g| 1 sign changes (zeros skipped) 12 marks []
+2 len 10 {'Lbar': 10} EQ (15, 15) f -3 neg in ring False max|g| 1 sign changes (zeros skipped) 12 marks []
+3 len 15 {'ubar(u)': 15} EQ (18, 12) f -4 neg in ring False max|g| 1 sign changes (zeros skipped) 8 marks []
+4 len 6 {'X': 6} EQ (15, 15) f -5 neg in ring False max|g| 1 sign changes (zeros skipped) 10 marks []
+5 len 30 {'Qbar': 30} EQ (14, 16) f 1 neg in ring False max|g| 2 sign changes (zeros skipped) 16 marks [(1, '+theta'), (2, '-a8'), (3, '-a7'), (4, '-a6'), (5, '-a5')]
+6 len 15 {'d^c': 15} EQ (16, 14) f -2 neg in ring False max|g| 1 sign changes (zeros skipped) 12 marks [(13, '+a1'), (14, '+a3')]
+7 len 15 {'dbar': 15} EQ (16, 14) f 2 neg in ring False max|g| 1 sign changes (zeros skipped) 12 marks []
+8 len 3 {'gluon': 3} EQ (10, 20) f 0 neg in ring False max|g| 1 sign changes (zeros skipped) 20 marks []
+9 len 10 {'Lbar': 10} EQ (15, 15) f -3 neg in ring False max|g| 1 sign changes (zeros skipped) 12 marks [(9, '+a2')]
+10 len 5 {'e^c': 5} EQ (24, 6) f -6 neg in ring False max|g| 1 sign changes (zeros skipped) 0 marks [(4, '-a4')]
+11 len 5 {'nu^c/singlet': 5} EQ (18, 12) f 0 neg in ring False max|g| 1 sign changes (zeros skipped) 12 marks []
+12 len 10 {'L': 10} EQ (15, 15) f 3 neg in ring False max|g| 1 sign changes (zeros skipped) 12 marks []
+13 len 15 {'dbar': 15} EQ (16, 14) f 2 neg in ring False max|g| 1 sign changes (zeros skipped) 12 marks [(6, '-a1'), (7, '-a3')]
+14 len 5 {'nu^c/singlet': 5} EQ (18, 12) f 0 neg in ring False max|g| 1 sign changes (zeros skipped) 12 marks []
+15 len 2 {'W': 2} EQ (0, 30) f 0 neg in ring True max|g| 1 sign changes (zeros skipped) 30 marks []
+16 len 15 {'u^c': 15} EQ (18, 12) f 4 neg in ring False max|g| 1 sign changes (zeros skipped) 8 marks []
+17 len 10 {'L': 10} EQ (15, 15) f 3 neg in ring False max|g| 1 sign changes (zeros skipped) 12 marks [(6, '-a2')]
+18 len 5 {'nu^c/singlet': 5} EQ (18, 12) f 0 neg in ring False max|g| 1 sign changes (zeros skipped) 12 marks []
+19 len 3 {'gluon': 3} EQ (10, 20) f 0 neg in ring False max|g| 1 sign changes (zeros skipped) 20 marks []
+20 len 6 {'X': 6} EQ (15, 15) f 5 neg in ring False max|g| 1 sign changes (zeros skipped) 10 marks []
+21 len 5 {'nu^c/singlet': 5} EQ (18, 12) f 0 neg in ring False max|g| 1 sign changes (zeros skipped) 12 marks []
+22 len 5 {'ebar': 5} EQ (24, 6) f 6 neg in ring False max|g| 1 sign changes (zeros skipped) 0 marks [(0, '+a4')]
+right-handed quark rings: u^c
+ ring 1 len 15 {'d^c'} seq (-1, 1, 0, 0, 0, -1, 0, 1, 0, -1, 0, 0, 0, 1, -1, -1, 1, 0, 0, 0, -1, 0, 1, 0, -1, 0, 0, 0, 1, -1)
+ ring 3 len 15 {'ubar(u)'} seq (-1, 1, 0, -1, 0, 0, 0, 0, 0, -1, 0, 1, -1, 0, 0, -1, 1, 0, -1, 0, 0, 0, 0, 0, -1, 0, 1, -1, 0, 0)
+ ring 6 len 15 {'d^c'} seq (-1, 1, 0, -1, 1, -1, 0, 1, -1, 0, 0, 0, 0, 0, 0, -1, 1, 0, -1, 1, -1, 0, 1, -1, 0, 0, 0, 0, 0, 0)
+ ring 7 len 15 {'dbar'} seq (-1, 1, 1, -1, 0, 0, 0, 1, 0, -1, 0, 1, 0, 0, 0, -1, 1, 1, -1, 0, 0, 0, 1, 0, -1, 0, 1, 0, 0, 0)
+ ring 13 len 15 {'dbar'} seq (-1, 1, 0, 0, 0, 0, 0, 0, 1, -1, 0, 1, -1, 1, 0, -1, 1, 0, 0, 0, 0, 0, 0, 1, -1, 0, 1, -1, 1, 0)
+ ring 16 len 15 {'u^c'} seq (-1, 1, 0, 0, 1, -1, 0, 1, 0, 0, 0, 0, 0, 1, 0, -1, 1, 0, 0, 1, -1, 0, 1, 0, 0, 0, 0, 0, 1, 0)
+
+== 4. t0 of the 60 doublet roots
+ring + len 30
+ring - len 30
++ t0 mod 3 -> colour {0: ['2'], 1: ['1'], 2: ['0']}
++ t0 mod 2 -> T3 {0: ['1/2'], 1: ['-1/2']}
++ t0 mod 5 -> generation {0: ['3'], 1: ['2'], 2: ['1'], 3: ['0'], 4: ['4']}
+- t0 mod 3 -> colour {0: ['2'], 1: ['1'], 2: ['0']}
+- t0 mod 2 -> T3 {0: ['-1/2'], 1: ['1/2']}
+- t0 mod 5 -> generation {0: ['3'], 1: ['2'], 2: ['1'], 3: ['0'], 4: ['4']}
+   0 ('3b', 2) 1/2 ('1', 3, 1)
+   1 ('3b', 1) -1/2 ('1', 2, 1)
+   2 ('3b', 0) 1/2 ('1', 1, 1)
+   3 ('3b', 2) -1/2 ('1', 0, 1)
+   4 ('3b', 1) 1/2 ('1', 4, 1)
+   5 ('3b', 0) -1/2 ('1', 3, 1)
+   6 ('3b', 2) 1/2 ('1', 2, 1)
+   7 ('3b', 1) -1/2 ('1', 1, 1)
+   8 ('3b', 0) 1/2 ('1', 0, 1)
+   9 ('3b', 2) -1/2 ('1', 4, 1)
+   10 ('3b', 1) 1/2 ('1', 3, 1)
+   11 ('3b', 0) -1/2 ('1', 2, 1)
+   12 ('3b', 2) 1/2 ('1', 1, 1)
+   13 ('3b', 1) -1/2 ('1', 0, 1)
+   14 ('3b', 0) 1/2 ('1', 4, 1)
+   15 ('3b', 2) -1/2 ('1', 3, 1)
+   16 ('3b', 1) 1/2 ('1', 2, 1)
+   17 ('3b', 0) -1/2 ('1', 1, 1)
+   18 ('3b', 2) 1/2 ('1', 0, 1)
+   19 ('3b', 1) -1/2 ('1', 4, 1)
+   20 ('3b', 0) 1/2 ('1', 3, 1)
+   21 ('3b', 2) -1/2 ('1', 2, 1)
+   22 ('3b', 1) 1/2 ('1', 1, 1)
+   23 ('3b', 0) -1/2 ('1', 0, 1)
+   24 ('3b', 2) 1/2 ('1', 4, 1)
+   25 ('3b', 1) -1/2 ('1', 3, 1)
+   26 ('3b', 0) 1/2 ('1', 2, 1)
+   27 ('3b', 2) -1/2 ('1', 1, 1)
+   28 ('3b', 1) 1/2 ('1', 0, 1)
+   29 ('3b', 0) -1/2 ('1', 4, 1)
+bit at t0 is 2 for all: True
+
+== 5. triples of doublet quarks of the Q ring with three colours (places distinct mod 3)
+{'triples': 1000, 'sum is root': 360, 'ring3 zero': 1000, 'size-two tick value of sum at the three ticks: any |.|<=1': 720, 'sum has a tick of |.|>1': 640} three distinct size-two ticks: 1000
+max |sum| distribution {1: 360, 2: 480, 3: 150, 4: 10} | sums that are roots: max|bit| of that root {1: 360} | periods of sum sequence {10: 1000}
+(0,10,20)+k families: (max|sum|, period) {(4, 10): 10}
+white triple sum (4, -2, 1, -2, 1, 1, 1, -2, 1, -2, 4, -2, 1, -2, 1, 1, 1, -2, 1, -2, 4, -2, 1, -2, 1, 1, 1, -2, 1, -2) ticks of size-two bits of members [[0], [20], [10]]
+Q ring place a + Q-bar ring place b (all 900): {'pairs': 900, 'ring3 zero': 300} max|sum| dist {0: 30, 3: 240, 2: 420, 1: 210}
+same-colour quark (Q) + antiquark (Qbar): {'same colour pairs': 300, 'ring3 zero': 300, 'max|.|<=1': 180, 'max|.|=4': 0, 'sum zero': 30}

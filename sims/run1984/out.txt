@@ -1,0 +1,297 @@
+Run 1984. Ring of five as a complex number Z_m(a) = sum_j exp(2 pi i m j/5) f5_j(a), f5_j(a) = <a, B5_j>, B5_j = sum_t (5 [t = j mod 5] - 1) theta_t; m = 1, 2. Exact in Q(sqrt5) (Im Z = sin72 * eta). Tick's own labels.
+
+=== 1. Z_m(a) on the 240 roots ===
+  linear in the root: Z(a) + Z(b) + Z(-(a+b)) = 0 (yes by linearity); Z(-a) = -Z(a).
+  f5_j(W a) = f5_(j+1)(a) on all 240: True  hence Z_m(W a) = exp(-2 pi i m/5) Z_m(a) (clock of five; one tick moves the place by one: run 1981)
+  |Z_2(a)|^2 is the Galois conjugate (sqrt5 -> -sqrt5) of |Z_1(a)|^2 on all 240: True
+  Re Z_2 = conjugate of Re Z_1 on all 240: True
+  kind, place -> set of (|Z_1|^2, Re Z_1, eta_1) over the roots (all colours and charges of that kind-place); |Z_1|^2 in Q(sqrt5), Im Z_1 = sin72 * eta_1:
+    L-     12    [('1350 + 450*sqrt5', '15 + 15*sqrt5', '0')] 
+    L-     13    [('1350 + -450*sqrt5', '15', '-45 + 15*sqrt5')] 
+    L-     14    [('1350 + -450*sqrt5', '-45/2 + 15/2*sqrt5', '-15 + 15*sqrt5')] 
+    L-     1X    [('1350 + 450*sqrt5', '15', '15 + 15*sqrt5')] 
+    L-     23    [('1350 + 450*sqrt5', '15', '-15 + -15*sqrt5')] 
+    L-     24    [('1350 + -450*sqrt5', '-45/2 + 15/2*sqrt5', '15 + -15*sqrt5')] 
+    L-     2X    [('1350 + -450*sqrt5', '15', '45 + -15*sqrt5')] 
+    L-     34    [('1350 + 450*sqrt5', '-45/2 + -15/2*sqrt5', '-30')] 
+    L-     3X    [('1350 + -450*sqrt5', '15 + -15*sqrt5', '0')] 
+    L-     4X    [('1350 + 450*sqrt5', '-45/2 + -15/2*sqrt5', '30')] 
+    L0     12    [('1350 + 450*sqrt5', '15 + 15*sqrt5', '0')] 
+    L0     13    [('1350 + -450*sqrt5', '15', '-45 + 15*sqrt5')] 
+    L0     14    [('1350 + -450*sqrt5', '-45/2 + 15/2*sqrt5', '-15 + 15*sqrt5')] 
+    L0     1X    [('1350 + 450*sqrt5', '15', '15 + 15*sqrt5')] 
+    L0     23    [('1350 + 450*sqrt5', '15', '-15 + -15*sqrt5')] 
+    L0     24    [('1350 + -450*sqrt5', '-45/2 + 15/2*sqrt5', '15 + -15*sqrt5')] 
+    L0     2X    [('1350 + -450*sqrt5', '15', '45 + -15*sqrt5')] 
+    L0     34    [('1350 + 450*sqrt5', '-45/2 + -15/2*sqrt5', '-30')] 
+    L0     3X    [('1350 + -450*sqrt5', '15 + -15*sqrt5', '0')] 
+    L0     4X    [('1350 + 450*sqrt5', '-45/2 + -15/2*sqrt5', '30')] 
+    Lb+    12    [('1350 + 450*sqrt5', '-15 + -15*sqrt5', '0')] 
+    Lb+    13    [('1350 + -450*sqrt5', '-15', '45 + -15*sqrt5')] 
+    Lb+    14    [('1350 + -450*sqrt5', '45/2 + -15/2*sqrt5', '15 + -15*sqrt5')] 
+    Lb+    1X    [('1350 + 450*sqrt5', '-15', '-15 + -15*sqrt5')] 
+    Lb+    23    [('1350 + 450*sqrt5', '-15', '15 + 15*sqrt5')] 
+    Lb+    24    [('1350 + -450*sqrt5', '45/2 + -15/2*sqrt5', '-15 + 15*sqrt5')] 
+    Lb+    2X    [('1350 + -450*sqrt5', '-15', '-45 + 15*sqrt5')] 
+    Lb+    34    [('1350 + 450*sqrt5', '45/2 + 15/2*sqrt5', '30')] 
+    Lb+    3X    [('1350 + -450*sqrt5', '-15 + 15*sqrt5', '0')] 
+    Lb+    4X    [('1350 + 450*sqrt5', '45/2 + 15/2*sqrt5', '-30')] 
+    Lb0    12    [('1350 + 450*sqrt5', '-15 + -15*sqrt5', '0')] 
+    Lb0    13    [('1350 + -450*sqrt5', '-15', '45 + -15*sqrt5')] 
+    Lb0    14    [('1350 + -450*sqrt5', '45/2 + -15/2*sqrt5', '15 + -15*sqrt5')] 
+    Lb0    1X    [('1350 + 450*sqrt5', '-15', '-15 + -15*sqrt5')] 
+    Lb0    23    [('1350 + 450*sqrt5', '-15', '15 + 15*sqrt5')] 
+    Lb0    24    [('1350 + -450*sqrt5', '45/2 + -15/2*sqrt5', '-15 + 15*sqrt5')] 
+    Lb0    2X    [('1350 + -450*sqrt5', '-15', '-45 + 15*sqrt5')] 
+    Lb0    34    [('1350 + 450*sqrt5', '45/2 + 15/2*sqrt5', '30')] 
+    Lb0    3X    [('1350 + -450*sqrt5', '-15 + 15*sqrt5', '0')] 
+    Lb0    4X    [('1350 + 450*sqrt5', '45/2 + 15/2*sqrt5', '-30')] 
+    N      12    [('2250 + -450*sqrt5', '0', '30 + -30*sqrt5')] 
+    N      13    [('2250 + 450*sqrt5', '-15*sqrt5', '-15 + -15*sqrt5')] 
+    N      14    [('2250 + 450*sqrt5', '-75/2 + -15/2*sqrt5', '15 + -15*sqrt5')] 
+    N      1X    [('2250 + -450*sqrt5', '-15*sqrt5', '45 + -15*sqrt5')] 
+    N      21    [('2250 + -450*sqrt5', '0', '-30 + 30*sqrt5')] 
+    N      23    [('2250 + -450*sqrt5', '-15*sqrt5', '-45 + 15*sqrt5')] 
+    N      24    [('2250 + 450*sqrt5', '-75/2 + -15/2*sqrt5', '-15 + 15*sqrt5')] 
+    N      2X    [('2250 + 450*sqrt5', '-15*sqrt5', '15 + 15*sqrt5')] 
+    N      31    [('2250 + 450*sqrt5', '15*sqrt5', '15 + 15*sqrt5')] 
+    N      32    [('2250 + -450*sqrt5', '15*sqrt5', '45 + -15*sqrt5')] 
+    N      34    [('2250 + -450*sqrt5', '-75/2 + 15/2*sqrt5', '30')] 
+    N      3X    [('2250 + 450*sqrt5', '0', '60')] 
+    N      41    [('2250 + 450*sqrt5', '75/2 + 15/2*sqrt5', '-15 + 15*sqrt5')] 
+    N      42    [('2250 + 450*sqrt5', '75/2 + 15/2*sqrt5', '15 + -15*sqrt5')] 
+    N      43    [('2250 + -450*sqrt5', '75/2 + -15/2*sqrt5', '-30')] 
+    N      4X    [('2250 + -450*sqrt5', '75/2 + -15/2*sqrt5', '30')] 
+    N      X1    [('2250 + -450*sqrt5', '15*sqrt5', '-45 + 15*sqrt5')] 
+    N      X2    [('2250 + 450*sqrt5', '15*sqrt5', '-15 + -15*sqrt5')] 
+    N      X3    [('2250 + 450*sqrt5', '0', '-60')] 
+    N      X4    [('2250 + -450*sqrt5', '-75/2 + 15/2*sqrt5', '-30')] 
+    Q      1     [('900', '15/2 + 15/2*sqrt5', '-15 + 15*sqrt5')] 
+    Q      2     [('900', '15/2 + 15/2*sqrt5', '15 + -15*sqrt5')] 
+    Q      3     [('900', '15/2 + -15/2*sqrt5', '-30')] 
+    Q      4     [('900', '-30', '0')] 
+    Q      X     [('900', '15/2 + -15/2*sqrt5', '30')] 
+    Qb     1     [('900', '-15/2 + -15/2*sqrt5', '15 + -15*sqrt5')] 
+    Qb     2     [('900', '-15/2 + -15/2*sqrt5', '-15 + 15*sqrt5')] 
+    Qb     3     [('900', '-15/2 + 15/2*sqrt5', '30')] 
+    Qb     4     [('900', '30', '0')] 
+    Qb     X     [('900', '-15/2 + 15/2*sqrt5', '-30')] 
+    db     12    [('1350 + 450*sqrt5', '-15 + -15*sqrt5', '0')] 
+    db     13    [('1350 + -450*sqrt5', '-15', '45 + -15*sqrt5')] 
+    db     14    [('1350 + -450*sqrt5', '45/2 + -15/2*sqrt5', '15 + -15*sqrt5')] 
+    db     1X    [('1350 + 450*sqrt5', '-15', '-15 + -15*sqrt5')] 
+    db     23    [('1350 + 450*sqrt5', '-15', '15 + 15*sqrt5')] 
+    db     24    [('1350 + -450*sqrt5', '45/2 + -15/2*sqrt5', '-15 + 15*sqrt5')] 
+    db     2X    [('1350 + -450*sqrt5', '-15', '-45 + 15*sqrt5')] 
+    db     34    [('1350 + 450*sqrt5', '45/2 + 15/2*sqrt5', '30')] 
+    db     3X    [('1350 + -450*sqrt5', '-15 + 15*sqrt5', '0')] 
+    db     4X    [('1350 + 450*sqrt5', '45/2 + 15/2*sqrt5', '-30')] 
+    dc     12    [('1350 + 450*sqrt5', '15 + 15*sqrt5', '0')] 
+    dc     13    [('1350 + -450*sqrt5', '15', '-45 + 15*sqrt5')] 
+    dc     14    [('1350 + -450*sqrt5', '-45/2 + 15/2*sqrt5', '-15 + 15*sqrt5')] 
+    dc     1X    [('1350 + 450*sqrt5', '15', '15 + 15*sqrt5')] 
+    dc     23    [('1350 + 450*sqrt5', '15', '-15 + -15*sqrt5')] 
+    dc     24    [('1350 + -450*sqrt5', '-45/2 + 15/2*sqrt5', '15 + -15*sqrt5')] 
+    dc     2X    [('1350 + -450*sqrt5', '15', '45 + -15*sqrt5')] 
+    dc     34    [('1350 + 450*sqrt5', '-45/2 + -15/2*sqrt5', '-30')] 
+    dc     3X    [('1350 + -450*sqrt5', '15 + -15*sqrt5', '0')] 
+    dc     4X    [('1350 + 450*sqrt5', '-45/2 + -15/2*sqrt5', '30')] 
+    e      1     [('900', '15/2 + 15/2*sqrt5', '-15 + 15*sqrt5')] 
+    e      2     [('900', '15/2 + 15/2*sqrt5', '15 + -15*sqrt5')] 
+    e      3     [('900', '15/2 + -15/2*sqrt5', '-30')] 
+    e      4     [('900', '-30', '0')] 
+    e      X     [('900', '15/2 + -15/2*sqrt5', '30')] 
+    eb     1     [('900', '-15/2 + -15/2*sqrt5', '15 + -15*sqrt5')] 
+    eb     2     [('900', '-15/2 + -15/2*sqrt5', '-15 + 15*sqrt5')] 
+    eb     3     [('900', '-15/2 + 15/2*sqrt5', '30')] 
+    eb     4     [('900', '30', '0')] 
+    eb     X     [('900', '-15/2 + 15/2*sqrt5', '-30')] 
+    ub     1     [('900', '-15/2 + -15/2*sqrt5', '15 + -15*sqrt5')] 
+    ub     2     [('900', '-15/2 + -15/2*sqrt5', '-15 + 15*sqrt5')] 
+    ub     3     [('900', '-15/2 + 15/2*sqrt5', '30')] 
+    ub     4     [('900', '30', '0')] 
+    ub     X     [('900', '-15/2 + 15/2*sqrt5', '-30')] 
+    uc     1     [('900', '15/2 + 15/2*sqrt5', '-15 + 15*sqrt5')] 
+    uc     2     [('900', '15/2 + 15/2*sqrt5', '15 + -15*sqrt5')] 
+    uc     3     [('900', '15/2 + -15/2*sqrt5', '-30')] 
+    uc     4     [('900', '-30', '0')] 
+    uc     X     [('900', '15/2 + -15/2*sqrt5', '30')] 
+  |Z_1|^2 as number and phase (degrees) of the five single-place states of each kind, one colour/charge sample (colour index 0):
+    Q(2/3)   [('1', 900.0, 36.0), ('2', 900.0, -36.0), ('3', 900.0, -108.0), ('4', 900.0, 180.0), ('X', 900.0, 108.0)]
+    u^c      [('1', 900.0, 36.0), ('2', 900.0, -36.0), ('3', 900.0, -108.0), ('4', 900.0, 180.0), ('X', 900.0, 108.0)]
+    Q(-1/3)  [('1', 900.0, 36.0), ('2', 900.0, -36.0), ('3', 900.0, -108.0), ('4', 900.0, 180.0), ('X', 900.0, 108.0)]
+    e^c      [('1', 900.0, 36.0), ('2', 900.0, -36.0), ('3', 900.0, -108.0), ('4', 900.0, 180.0), ('X', 900.0, 108.0)]
+  (place, |Z_1|^2, phase of Z_1 in degrees) per root; the places differ by the tick: Z(W a) turns by -72 degrees, W moves 1 -> 2 -> 3 -> 4 -> X -> 1.
+  m = 1: Z(Q_i) = Z(u^c_i) at the same place: [True, True, True, True, True] ; Z(Q_i) = conj Z(u^c_i): [False, False, False, True, False]
+  m = 2: Z(Q_i) = Z(u^c_i) at the same place: [True, True, True, True, True] ; Z(Q_i) = conj Z(u^c_i): [False, False, False, True, False]
+  [1 s]
+
+=== 2. Candidate symmetric terms ===
+  H_ij = Z(a_i) conj Z(b_j) is an outer product: rank one on any rows and columns (a factor: CRY-1730 (1)). S = Re H = x u^T + s^2 eta zeta^T has rank <= 2 (any m). Checked below on the real tables.
+  up: Q(2/3) x u^c, five places, one colour      rank of Re H: m=1 2, m=2 2; of the sum over both characters 4; symmetric: [True, True]
+  down: Q(-1/3) x d^c, five x ten                rank of Re H: m=1 2, m=2 2; of the sum over both characters 4; symmetric: [None, None]
+  lepton: e^c x L^-, five x ten                  rank of Re H: m=1 2, m=2 2; of the sum over both characters 4; symmetric: [None, None]
+  closed triples a + b + h = 0 with h a neutral lepton-doublet root (or its opposite), one colour:  {'lepton': 30, 'down': 30, 'up': 20}
+  triples by (type, pair of h): counts {('down', '12'): 3, ('down', '13'): 3, ('down', '14'): 3, ('down', '1X'): 3, ('down', '23'): 3, ('down', '24'): 3, ('down', '2X'): 3, ('down', '34'): 3, ('down', '3X'): 3, ('down', '4X'): 3, ('lepton', '12'): 3, ('lepton', '13'): 3, ('lepton', '14'): 3, ('lepton', '1X'): 3, ('lepton', '23'): 3, ('lepton', '24'): 3, ('lepton', '2X'): 3, ('lepton', '34'): 3, ('lepton', '3X'): 3, ('lepton', '4X'): 3, ('up', '12'): 2, ('up', '13'): 2, ('up', '14'): 2, ('up', '1X'): 2, ('up', '23'): 2, ('up', '24'): 2, ('up', '2X'): 2, ('up', '34'): 2, ('up', '3X'): 2, ('up', '4X'): 2}
+  -- down, h on pair 1X: generations ['2', '3', '4'], triples per generation [1, 1, 1]
+     m=1: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 2, symmetric False, mass^2 polynomial x*(x - 4353750 + 303750*sqrt(5))*(x - 1518750 - 506250*sqrt(5))
+     m=2: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 2, symmetric False, mass^2 polynomial x*(x - 4353750 - 303750*sqrt(5))*(x - 1518750 + 506250*sqrt(5))
+     m=sum: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 3, symmetric True, mass^2 polynomial (x - 5062500)**2*(x - 3240000)
+  -- down, h on pair 2X: generations ['1', '3', '4'], triples per generation [1, 1, 1]
+     m=1: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 2, symmetric False, mass^2 polynomial x*(x - 4353750 - 303750*sqrt(5))*(x - 1518750 + 506250*sqrt(5))
+     m=2: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 2, symmetric False, mass^2 polynomial x*(x - 4353750 + 303750*sqrt(5))*(x - 1518750 - 506250*sqrt(5))
+     m=sum: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 3, symmetric True, mass^2 polynomial (x - 5062500)**2*(x - 3240000)
+  -- down, h on pair 3X: generations ['1', '2', '4'], triples per generation [1, 1, 1]
+     m=1: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 2, symmetric False, mass^2 polynomial x*(x - 4353750 - 303750*sqrt(5))*(x - 1518750 + 506250*sqrt(5))
+     m=2: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 2, symmetric False, mass^2 polynomial x*(x - 4353750 + 303750*sqrt(5))*(x - 1518750 - 506250*sqrt(5))
+     m=sum: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 3, symmetric True, mass^2 polynomial (x - 5062500)**2*(x - 3240000)
+  -- down, h on pair 4X: generations ['1', '2', '3'], triples per generation [1, 1, 1]
+     m=1: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 2, symmetric False, mass^2 polynomial x*(x - 4353750 + 303750*sqrt(5))*(x - 1518750 - 506250*sqrt(5))
+     m=2: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 2, symmetric False, mass^2 polynomial x*(x - 4353750 - 303750*sqrt(5))*(x - 1518750 + 506250*sqrt(5))
+     m=sum: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 3, symmetric True, mass^2 polynomial (x - 5062500)**2*(x - 3240000)
+  -- lepton, h on pair 1X: generations ['2', '3', '4'], triples per generation [1, 1, 1]
+     m=1: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 2, symmetric False, mass^2 polynomial x*(x - 4353750 + 303750*sqrt(5))*(x - 1518750 - 506250*sqrt(5))
+     m=2: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 2, symmetric False, mass^2 polynomial x*(x - 4353750 - 303750*sqrt(5))*(x - 1518750 + 506250*sqrt(5))
+     m=sum: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 3, symmetric True, mass^2 polynomial (x - 5062500)**2*(x - 3240000)
+  -- lepton, h on pair 2X: generations ['1', '3', '4'], triples per generation [1, 1, 1]
+     m=1: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 2, symmetric False, mass^2 polynomial x*(x - 4353750 - 303750*sqrt(5))*(x - 1518750 + 506250*sqrt(5))
+     m=2: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 2, symmetric False, mass^2 polynomial x*(x - 4353750 + 303750*sqrt(5))*(x - 1518750 - 506250*sqrt(5))
+     m=sum: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 3, symmetric True, mass^2 polynomial (x - 5062500)**2*(x - 3240000)
+  -- lepton, h on pair 3X: generations ['1', '2', '4'], triples per generation [1, 1, 1]
+     m=1: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 2, symmetric False, mass^2 polynomial x*(x - 4353750 - 303750*sqrt(5))*(x - 1518750 + 506250*sqrt(5))
+     m=2: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 2, symmetric False, mass^2 polynomial x*(x - 4353750 + 303750*sqrt(5))*(x - 1518750 - 506250*sqrt(5))
+     m=sum: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 3, symmetric True, mass^2 polynomial (x - 5062500)**2*(x - 3240000)
+  -- lepton, h on pair 4X: generations ['1', '2', '3'], triples per generation [1, 1, 1]
+     m=1: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 2, symmetric False, mass^2 polynomial x*(x - 4353750 + 303750*sqrt(5))*(x - 1518750 - 506250*sqrt(5))
+     m=2: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 2, symmetric False, mass^2 polynomial x*(x - 4353750 - 303750*sqrt(5))*(x - 1518750 + 506250*sqrt(5))
+     m=sum: S_gg' = Re(Z(a_g) conj Z(b_g')) rank 3, symmetric True, mass^2 polynomial (x - 5062500)**2*(x - 3240000)
+  [2 s]
+
+  T = Z(a) Z(b) Z(h) on the closed triples (Z(a) + Z(b) + Z(h) = 0, a triangle). Re T in Q(sqrt5); Im T = sin72 * (Im/s).
+  triples (type, pair of h, m) with Im T != 0: 112 of 140 values
+    up 12 {1: [('-13500 + -13500*sqrt5', '0')], 2: [('-13500 + 13500*sqrt5', '0')]}
+    up 1X {1: [('20250 + 6750*sqrt5', '27000')], 2: [('20250 + -6750*sqrt5', '-13500 + 13500*sqrt5')]}
+    up 4X {1: [('-13500', '-13500 + -13500*sqrt5')], 2: [('-13500', '40500 + -13500*sqrt5')]}
+    up 23 {1: [('20250 + 6750*sqrt5', '-27000')], 2: [('20250 + -6750*sqrt5', '13500 + -13500*sqrt5')]}
+    lepton 12 {1: [('27000', '0'), ('27000 + 13500*sqrt5', '-13500 + -13500*sqrt5'), ('27000 + 13500*sqrt5', '13500 + 13500*sqrt5')], 2: [('27000', '0'), ('27000 + -13500*sqrt5', '-40500 + 13500*sqrt5'), ('27000 + -13500*sqrt5', '40500 + -13500*sqrt5')]}
+    lepton 1X {1: [('-40500 + -13500*sqrt5', '0'), ('-6750 + -6750*sqrt5', '-40500 + -13500*sqrt5'), ('-6750 + -6750*sqrt5', '13500 + -13500*sqrt5')], 2: [('-40500 + 13500*sqrt5', '0'), ('-6750 + 6750*sqrt5', '27000'), ('-6750 + 6750*sqrt5', '54000 + -27000*sqrt5')]}
+    lepton 4X {1: [('-6750 + -6750*sqrt5', '40500 + 13500*sqrt5'), ('-6750 + 6750*sqrt5', '27000'), ('27000 + 13500*sqrt5', '13500 + 13500*sqrt5')], 2: [('-6750 + -6750*sqrt5', '-13500 + 13500*sqrt5'), ('-6750 + 6750*sqrt5', '-54000 + 27000*sqrt5'), ('27000 + -13500*sqrt5', '-40500 + 13500*sqrt5')]}
+    lepton 23 {1: [('-40500 + -13500*sqrt5', '0'), ('-6750 + -6750*sqrt5', '-13500 + 13500*sqrt5'), ('-6750 + -6750*sqrt5', '40500 + 13500*sqrt5')], 2: [('-40500 + 13500*sqrt5', '0'), ('-6750 + 6750*sqrt5', '-27000'), ('-6750 + 6750*sqrt5', '-54000 + 27000*sqrt5')]}
+    down 12 {1: [('27000', '0'), ('27000 + 13500*sqrt5', '-13500 + -13500*sqrt5'), ('27000 + 13500*sqrt5', '13500 + 13500*sqrt5')], 2: [('27000', '0'), ('27000 + -13500*sqrt5', '-40500 + 13500*sqrt5'), ('27000 + -13500*sqrt5', '40500 + -13500*sqrt5')]}
+    down 1X {1: [('-40500 + -13500*sqrt5', '0'), ('-6750 + -6750*sqrt5', '-40500 + -13500*sqrt5'), ('-6750 + -6750*sqrt5', '13500 + -13500*sqrt5')], 2: [('-40500 + 13500*sqrt5', '0'), ('-6750 + 6750*sqrt5', '27000'), ('-6750 + 6750*sqrt5', '54000 + -27000*sqrt5')]}
+    down 4X {1: [('-6750 + -6750*sqrt5', '40500 + 13500*sqrt5'), ('-6750 + 6750*sqrt5', '27000'), ('27000 + 13500*sqrt5', '13500 + 13500*sqrt5')], 2: [('-6750 + -6750*sqrt5', '-13500 + 13500*sqrt5'), ('-6750 + 6750*sqrt5', '-54000 + 27000*sqrt5'), ('27000 + -13500*sqrt5', '-40500 + 13500*sqrt5')]}
+    down 23 {1: [('-40500 + -13500*sqrt5', '0'), ('-6750 + -6750*sqrt5', '-13500 + 13500*sqrt5'), ('-6750 + -6750*sqrt5', '40500 + 13500*sqrt5')], 2: [('-40500 + 13500*sqrt5', '0'), ('-6750 + 6750*sqrt5', '-27000'), ('-6750 + 6750*sqrt5', '-54000 + 27000*sqrt5')]}
+  is the real part of T a function of the pair of places only (over kinds)? False
+  T for the pair {i, j} read by kind (m=1): equal across lepton, down, up for each pair: True  (details above)
+
+=== 3. The up type: M + eps S ===
+  M (rows Q_1..Q_3, columns u^c_1..u^c_3; amounts a, b, c on {2,3}, {1,3}, {1,2}; k on other pairs zero): [[0, c, -b], [-c, 0, -a], [b, a, 0]]
+  M antisymmetric: True  det M = 0 ; det(x - M M^T) = x*(-a**2 - b**2 - c**2 + x)**2
+  null vector v (left = right up to sign): [-a, b, c] ; M v = [0, 0, 0] ; adj(M) = +-v v^T: True
+  Im H (m = 1) = s * A with A = [[0, 900, -450 + 450*sqrt(5)], [-900, 0, 900], [450 - 450*sqrt(5), -900, 0]]  antisymmetric: True  (an antisymmetric table of the same shape as M, rank 2)
+  S_1 = Re(Z_1 conj Z_1), places 1,2,3                 symmetric True, rank 2; v^T S v = 900*(a**2 + a*b*(1/2 - sqrt(5)/2) + a*c*(1/2 + sqrt(5)/2) + b**2 + b*c*(-1/2 + sqrt(5)/2) + c**2); its symmetric part ranks 2
+  S_2 = Re(Z_2 conj Z_2)                               symmetric True, rank 2; v^T S v = 900*(a**2 + a*b*(1/2 + sqrt(5)/2) + a*c*(1/2 - sqrt(5)/2) + b**2 + b*c*(-sqrt(5)/2 - 1/2) + c**2); its symmetric part ranks 2
+  S_sum = S_1 + S_2                                    symmetric True, rank 3; v^T S v = 1800*(a**2 + a*b/2 + a*c/2 + b**2 - b*c/2 + c**2); its symmetric part ranks 3
+  T_1 = Re(Z_1 Z_1 Z_1(h)) (diagonal 0: no join)       symmetric True, rank 3; v^T S v = (27000 + 27000*sqrt(5))*(a*b + a*c*(1 - sqrt(5)/2) + b*c*(1/4 + sqrt(5)/4)); its symmetric part ranks 3
+  T_2                                                  symmetric True, rank 3; v^T S v = (27000 - 27000*sqrt(5))*(a*b + a*c*(1 + sqrt(5)/2) + b*c*(1/4 - sqrt(5)/4)); its symmetric part ranks 3
+  T_sum                                                symmetric True, rank 3; v^T S v = 54000*(a*b - 3*a*c/2 + 3*b*c/2); its symmetric part ranks 3
+  T_1 = [[0, -13500*sqrt(5) - 13500, 20250 - 6750*sqrt(5)], [-13500*sqrt(5) - 13500, 0, 6750*sqrt(5) + 20250], [20250 - 6750*sqrt(5), 6750*sqrt(5) + 20250, 0]]  symmetric: True
+  det(M + eps S), S = S_1: 900*eps*(a**2 + a*b*(1/2 - sqrt(5)/2) + a*c*(1/2 + sqrt(5)/2) + b**2 + b*c*(-1/2 + sqrt(5)/2) + c**2)
+  det(M + eps S), S = S_sum: 1800*eps*(a**2 + a*b/2 + a*c/2 + b**2 - b*c/2 + c**2 + 2531250*eps**2)
+  S_sum = 900 (5/2 I - 1/2 J) on three places: True ; eigenvalues {900: 1, 2250: 2}  => v^T S_sum v = 2250 r^2 - 450 (Sum v)^2 >= 900 r^2 > 0 for every (a, b, c) != 0, since (Sum v)^2 <= 3 r^2 (v = (-a, b, c))
+  the ring-five tables ALONE (kappa = 0): exact mass^2 polynomials (singular values squared), numeric masses, ratios
+    S_1            mass^2: x*(x - 2733750 + 708750*sqrt(5))*(x - 1518750 - 506250*sqrt(5)) ; masses [1628.115, 1071.885, 0.0] ; ratios [1.0, 0.65836, 0.0]
+    S_2            mass^2: x*(x - 2733750 - 708750*sqrt(5))*(x - 1518750 + 506250*sqrt(5)) ; masses [2078.115, 621.885, 0.0] ; ratios [1.0, 0.29925, 0.0]
+    S_sum          mass^2: (x - 5062500)**2*(x - 810000) ; masses [2250.0, 2250.0, 900.0] ; ratios [1.0, 1.0, 0.4]
+    T_1            mass^2: x**3 + x**2*(-4738500000 - 729000000*sqrt(5)) + x*(1727183250000000000*sqrt(5) + 6277646812500000000) - 145282683375000000000000000 - 48427561125000000000000000*sqrt(5) ; masses [58780.94, 53739.959, 5040.981] ; ratios [1.0, 0.91424, 0.08576]
+    T_2            mass^2: x**3 + x**2*(-4738500000 + 729000000*sqrt(5)) + x*(6277646812500000000 - 1727183250000000000*sqrt(5)) - 145282683375000000000000000 + 48427561125000000000000000*sqrt(5) ; masses [41251.073, 37297.817, 3953.256] ; ratios [1.0, 0.90417, 0.09583]
+    T_sum          mass^2: (x - 729000000)*(x**2 - 7290000000*x + 10761680250000000000) ; masses [72345.136, 45345.136, 27000.0] ; ratios [1.0, 0.62679, 0.37321]
+  first order, S_1: sigma_0 = eps |v^T S v| / |v|^2 = eps * |900*(a**2 + a*b*(1/2 - sqrt(5)/2) + a*c*(1/2 + sqrt(5)/2) + b**2 + b*c*(-1/2 + sqrt(5)/2) + c**2)/(a**2 + b**2 + c**2)|
+  first order, S_sum: sigma_0 = eps |v^T S v| / |v|^2 = eps * |1800*(a**2 + a*b/2 + a*c/2 + b**2 - b*c/2 + c**2)/(a**2 + b**2 + c**2)|
+  amounts a = b = c = kappa: M = kappa M1, M1 = [[0, 1, -1], [-1, 0, -1], [1, 1, 0]]
+   mass^2 polynomial of kappa M1 + S_1: 9*kappa**4*x + kappa**4*(-10935000 - 2835000*sqrt(5)) - 6*kappa**2*x**2 + kappa**2*x*(1417500*sqrt(5) + 9922500) + x**3 + x**2*(-4252500 + 202500*sqrt(5)) + x*(307546875000*sqrt(5) + 2357859375000)
+      kappa =     0: masses [1628.115, 1071.885, 0.0]; ratios to the largest [1.0, 0.65836, 0.0]
+      kappa =     1: masses [1628.116, 1071.887, 0.002]; ratios to the largest [1.0, 0.65836, 0.0]
+      kappa =    30: masses [1628.634, 1073.613, 2.139]; ratios to the largest [1.0, 0.65921, 0.00131]
+      kappa =   100: masses [1633.964, 1090.557, 23.324]; ratios to the largest [1.0, 0.66743, 0.01427]
+      kappa =   300: masses [1687.76, 1207.253, 183.583]; ratios to the largest [1.0, 0.7153, 0.10877]
+      kappa =   900: masses [2335.936, 1516.594, 950.286]; ratios to the largest [1.0, 0.64924, 0.40681]
+      kappa =  3000: masses [5834.458, 4677.628, 1370.616]; ratios to the largest [1.0, 0.80172, 0.23492]
+   mass^2 polynomial of kappa M1 + S_sum: 9*kappa**4*x - 39690000*kappa**4 - 6*kappa**2*x**2 + 41715000*kappa**2*x - 57408750000000*kappa**2 + x**3 - 10935000*x**2 + 33830156250000*x - 20759414062500000000
+      kappa =     0: masses [2250.0, 2250.0, 900.0]; ratios to the largest [1.0, 1.0, 0.4]
+      kappa =     1: masses [2250.001, 2250.0, 900.001]; ratios to the largest [1.0, 1.0, 0.4]
+      kappa =    30: masses [2250.828, 2250.067, 900.762]; ratios to the largest [1.0, 0.99966, 0.40019]
+      kappa =   100: masses [2259.18, 2250.744, 908.436]; ratios to the largest [1.0, 0.99627, 0.40211]
+      kappa =   300: masses [2330.833, 2256.928, 973.905]; ratios to the largest [1.0, 0.96829, 0.41784]
+      kappa =   900: masses [2874.887, 2337.522, 1437.365]; ratios to the largest [1.0, 0.81308, 0.49997]
+      kappa =  3000: masses [6059.536, 4893.883, 2065.653]; ratios to the largest [1.0, 0.80763, 0.34089]
+  [kappa is the amount on the joining roots in units where |Z| of a single-place state is 30 and Z-products are 900: a FREE number; kappa = 0 is the ring of five alone, nothing chosen]
+  [4 s]
+
+=== 4. Class C: mirrors 1~4, 2~3 (lifted), the joining root on {i, X}; the ring of five on the kept states ===
+  kept Q states (generations): ['(1~4)', '(2~3)', 'X']  kept u^c: ['(1~4)', '(2~3)', 'X'] ; kept five-bars (down, lepton): ['14', '(1X~4X)', '23', '(2X~3X)']
+  kept Q as combinations of the roots (label: coefficient on place): [((I, 1), {'1': sqrt(2)/2, '4': -sqrt(2)*I/2}), ((1, I), {'2': sqrt(2)/2, '3': -sqrt(2)*I/2}), ((1, 1), {'X': 1})]
+  up     S_1    rank 2, masses [1628.115, 1071.885, 0.0], ratios [1.0, 0.65836, 0.0]; mass^2: x*(x - 2733750 + 708750*sqrt(5))*(x - 1518750 - 506250*sqrt(5))
+  up     S_2    rank 2, masses [2078.115, 621.885, 0.0], ratios [1.0, 0.29925, 0.0]; mass^2: x*(x - 2733750 - 708750*sqrt(5))*(x - 1518750 + 506250*sqrt(5))
+  up     S_sum  rank 3, masses [2250.0, 2250.0, 900.0], ratios [1.0, 1.0, 0.4]; mass^2: (x - 5062500)**2*(x - 810000)
+  up     T_sum  rank 3, masses [71626.877, 55549.329, 16077.548], ratios [1.0, 0.77554, 0.22446]; mass^2: x**3 - 8474625000*x**2 + 17954817222656250000*x - 4092128915062500000000000000
+  up     T_1    rank 3, masses [44049.881, 39844.456, 4205.425], ratios [1.0, 0.90453, 0.09547]; mass^2: x**3 + x**2*(-4055062500 + 227812500*sqrt(5)) + x*(4175756138671875000 - 461896962890625000*sqrt(5)) - 54481006265625000000000000
+  down   S_1    rank 2, masses [2764.125, 870.471, 0.0], ratios [1.0, 0.31492, 0.0]; mass^2: x*(x**2 + x*(-7492500 - 405000*sqrt(5)) + 205031250000*sqrt(5) + 5330812500000)
+  down   S_2    rank 2, masses [2395.352, 921.509, 0.0], ratios [1.0, 0.38471, 0.0]; mass^2: x*(x**2 + x*(-7492500 + 405000*sqrt(5)) - 205031250000*sqrt(5) + 5330812500000)
+  down   S_sum  rank 3, masses [2909.519, 2250.0, 492.14], ratios [1.0, 0.77332, 0.16915]; mass^2: (x - 5062500)*(x**2 - 8707500*x + 2050312500000)
+  down   T_sum  rank 3, masses [89854.743, 49713.637, 5017.921], ratios [1.0, 0.55327, 0.05584]; mass^2: x**3 - 10570500000*x**2 + 20219669296875000000*x - 502435946671875000000000000
+  down   T_1    rank 3, masses [77937.721, 34422.211, 18936.12], ratios [1.0, 0.44166, 0.24296]; mass^2: x**3 + x**2*(-5376375000 - 1002375000*sqrt(5)) + x*(1801917140625000000*sqrt(5) + 5771117109375000000) - 1328731208367187500000000000 - 559943675507812500000000000*sqrt(5)
+  lepton S_1    rank 2, masses [2395.352, 921.509, 0.0], ratios [1.0, 0.38471, 0.0]; mass^2: x*(x**2 + x*(-7492500 + 405000*sqrt(5)) - 205031250000*sqrt(5) + 5330812500000)
+  lepton S_2    rank 2, masses [2764.125, 870.471, 0.0], ratios [1.0, 0.31492, 0.0]; mass^2: x*(x**2 + x*(-7492500 - 405000*sqrt(5)) + 205031250000*sqrt(5) + 5330812500000)
+  lepton S_sum  rank 3, masses [2909.519, 2250.0, 492.14], ratios [1.0, 0.77332, 0.16915]; mass^2: (x - 5062500)*(x**2 - 8707500*x + 2050312500000)
+  lepton T_sum  rank 3, masses [104326.544, 47575.755, 12520.773], ratios [1.0, 0.45603, 0.12002]; mass^2: x**3 - 13304250000*x**2 + 26696606484375000000*x - 3862097999718750000000000000
+  lepton T_1    rank 3, masses [75363.591, 30170.487, 12382.281], ratios [1.0, 0.40033, 0.1643]; mass^2: x**3 - 6743250000*x**2 + x*(7888577343750000000 - 763946437500000000*sqrt(5)) - 738520307156250000000000000 - 24213780562500000000000000*sqrt(5)
+  up, S_1 projected (rows (1~4), (2~3), X; columns the same): [['900', '-225 + 225*sqrt5', '-225*sqrt(2)/2 + 225*sqrt(10)/2 - 225*sqrt(10)*I/2 + 225*sqrt(2)*I/2'], ['-225 + 225*sqrt5', '900', '-225*sqrt(10)/2 - 225*sqrt(2)/2 + 225*sqrt(2)*I/2 + 225*sqrt(10)*I/2'], ['-225*sqrt(2)/2 + 225*sqrt(10)/2 - 225*sqrt(2)*I/2 + 225*sqrt(10)*I/2', '-225*sqrt(10)/2 - 225*sqrt(2)/2 - 225*sqrt(10)*I/2 - 225*sqrt(2)*I/2', '900']]
+  up, S_sum projected: [['1800', '-450', '-225*sqrt(2) + 225*sqrt(2)*I'], ['-450', '1800', '-225*sqrt(2) + 225*sqrt(2)*I'], ['-225*sqrt(2) - 225*sqrt(2)*I', '-225*sqrt(2) - 225*sqrt(2)*I', '1800']]
+  up, T_sum projected: [['0', '-27000 + 33750*I', '20250*sqrt(2) + 13500*sqrt(2)*I'], ['-27000 - 33750*I', '0', '20250*sqrt(2) + 13500*sqrt(2)*I'], ['20250*sqrt(2) - 13500*sqrt(2)*I', '20250*sqrt(2) - 13500*sqrt(2)*I', '0']]
+  class C up table with amounts (v on the joining pair J = {i, X}, a on the mirror pair meeting J, b on the other) plus eps times a ring-five table:
+    J=1X: rank M 3, det M = I*b*v**2/2 | det(M + eps S_1) = I*b*v**2/2 + eps**2*(-506250*I*a + 101250*sqrt(5)*I*a - 506250*I*b - 101250*sqrt(5)*I*b + 202500*sqrt(5)*v) + eps*(-900*a*b - 225*sqrt(5)*I*b*v + 225*I*b*v - 450*v**2) | det(M + eps S_sum) = I*b*v**2/2 + 4556250000*eps**3 + eps**2*(-3037500*I*a - 3037500*I*b - 1012500*v) + eps*(-1800*a*b + 450*I*b*v - 900*v**2) | det(M + eps T_sum) = -40500*I*b*eps*v + I*b*v**2/2 - 63969750000000*eps**3 + eps**2*(1184625000*I*a + 1184625000*I*b + 2004750000*v)
+    J=2X: rank M 3, det M = I*b*v**2/2 | det(M + eps S_1) = I*b*v**2/2 + eps**2*(-506250*I*a - 101250*sqrt(5)*I*a - 506250*I*b + 101250*sqrt(5)*I*b - 506250*v - 101250*sqrt(5)*v) + eps*(-900*a*b + 225*I*b*v + 225*sqrt(5)*I*b*v - 450*v**2) | det(M + eps S_sum) = I*b*v**2/2 + 4556250000*eps**3 + eps**2*(-3037500*I*a - 3037500*I*b - 1012500*v) + eps*(-1800*a*b + 450*I*b*v - 900*v**2) | det(M + eps T_sum) = -40500*I*b*eps*v + I*b*v**2/2 - 63969750000000*eps**3 + eps**2*(1184625000*I*a + 1184625000*I*b + 182250000*v)
+    J=3X: rank M 3, det M = I*b*v**2/2 | det(M + eps S_1) = I*b*v**2/2 + eps**2*(-506250*I*a - 101250*sqrt(5)*I*a - 506250*I*b + 101250*sqrt(5)*I*b - 506250*v - 101250*sqrt(5)*v) + eps*(-900*a*b + 225*I*b*v + 225*sqrt(5)*I*b*v - 450*v**2) | det(M + eps S_sum) = I*b*v**2/2 + 4556250000*eps**3 + eps**2*(-3037500*I*a - 3037500*I*b - 1012500*v) + eps*(-1800*a*b + 450*I*b*v - 900*v**2) | det(M + eps T_sum) = 27000*I*b*eps*v + I*b*v**2/2 - 63969750000000*eps**3 + eps**2*(1184625000*I*a + 1184625000*I*b - 2095875000*v)
+    J=4X: rank M 3, det M = I*b*v**2/2 | det(M + eps S_1) = I*b*v**2/2 + eps**2*(-506250*I*a + 101250*sqrt(5)*I*a - 506250*I*b - 101250*sqrt(5)*I*b - 202500*sqrt(5)*v) + eps*(-900*a*b - 225*I*b*v + 225*sqrt(5)*I*b*v - 450*v**2) | det(M + eps S_sum) = I*b*v**2/2 + 4556250000*eps**3 + eps**2*(-3037500*I*a - 3037500*I*b + 1012500*v) + eps*(-1800*a*b - 450*I*b*v - 900*v**2) | det(M + eps T_sum) = -27000*I*b*eps*v + I*b*v**2/2 - 63969750000000*eps**3 + eps**2*(1184625000*I*a + 1184625000*I*b - 637875000*v)
+  [10 s]
+
+=== 5. Sizes: ratios of the three masses beside the measured ones (a guide, read after the computation; nothing adjusted) ===
+  measured (PDG files of the repo, sims/run1926/pdg), ratios to the heaviest, up (u : c : t) = (m_u/m_t, m_c/m_t, 1): [1.25e-05, 0.00737, 1.0]
+  measured (PDG files of the repo, sims/run1926/pdg), ratios to the heaviest, down (d : s : b): [0.00112, 0.0222, 1.0]
+  measured (PDG files of the repo, sims/run1926/pdg), ratios to the heaviest, lepton (e : mu : tau): [0.000288, 0.0595, 1.0]
+  computed ratios (smallest / largest and middle / largest), from the output above:
+    up, places 1,2,3: S_1 alone  masses [1628.12, 1071.88, 0.0]  ratios (small, middle, 1): [1.08e-17, 0.658, 1.0]
+    up, S_2 alone                masses [2078.12, 621.88, 0.0]  ratios (small, middle, 1): [4.85e-17, 0.299, 1.0]
+    up, S_sum alone              masses [2250.0, 2250.0, 900.0]  ratios (small, middle, 1): [0.4, 1.0, 1.0]
+    up, T_1 alone                masses [58780.94, 53739.96, 5040.98]  ratios (small, middle, 1): [0.0858, 0.914, 1.0]
+    up, T_sum alone              masses [72345.14, 45345.14, 27000.0]  ratios (small, middle, 1): [0.373, 0.627, 1.0]
+    class C up, S_1              masses [1628.12, 1071.88, 0.0]  ratios (small, middle, 1): [2.39e-17, 0.658, 1.0]
+    class C up, S_2              masses [2078.12, 621.88, 0.0]  ratios (small, middle, 1): [1.69e-17, 0.299, 1.0]
+    class C up, S_sum            masses [2250.0, 2250.0, 900.0]  ratios (small, middle, 1): [0.4, 1.0, 1.0]
+    class C up, T_sum            masses [71626.88, 55549.33, 16077.55]  ratios (small, middle, 1): [0.224, 0.776, 1.0]
+    class C up, T_1              masses [44049.88, 39844.46, 4205.43]  ratios (small, middle, 1): [0.0955, 0.905, 1.0]
+    class C down, S_1            masses [2764.13, 870.47, 0.0]  ratios (small, middle, 1): [8.53e-17, 0.315, 1.0]
+    class C down, S_2            masses [2395.35, 921.51, 0.0]  ratios (small, middle, 1): [3.25e-17, 0.385, 1.0]
+    class C down, S_sum          masses [2909.52, 2250.0, 492.14]  ratios (small, middle, 1): [0.169, 0.773, 1.0]
+    class C down, T_sum          masses [89854.74, 49713.64, 5017.92]  ratios (small, middle, 1): [0.0558, 0.553, 1.0]
+    class C down, T_1            masses [77937.72, 34422.21, 18936.12]  ratios (small, middle, 1): [0.243, 0.442, 1.0]
+    class C lepton, S_1          masses [2395.35, 921.51, 0.0]  ratios (small, middle, 1): [3.66e-17, 0.385, 1.0]
+    class C lepton, S_2          masses [2764.13, 870.47, 0.0]  ratios (small, middle, 1): [1.09e-16, 0.315, 1.0]
+    class C lepton, S_sum        masses [2909.52, 2250.0, 492.14]  ratios (small, middle, 1): [0.169, 0.773, 1.0]
+    class C lepton, T_sum        masses [104326.54, 47575.75, 12520.77]  ratios (small, middle, 1): [0.12, 0.456, 1.0]
+    class C lepton, T_1          masses [75363.59, 30170.49, 12382.28]  ratios (small, middle, 1): [0.164, 0.4, 1.0]
+  the smallest nonzero ratio over all tables above: 0.0558; the golden numbers 0.618, 0.382, 0.114 as ratios of masses: see the exact forms below
+  exact forms: S_1 (three places) mass^2 = 506250 (3 + sqrt5) = 1012500 phi^2 and 2733750 - 708750 sqrt5; ratio of these two mass^2: 0.43343685400050475 (not a power of phi); S_sum masses 2250 = 5/2 * 900, 2250, 900 (ratio 2/5, rational).
+  T_sum = 13500 * [[0,-2,3],[-2,0,3],[3,3,0]], eigenvalues 13500 * (2, -1 + sqrt19, -1 - sqrt19): masses 13500 * (2, sqrt19 - 1, sqrt19 + 1) = 27000, 45345.1, 72345.1 (trace zero, so the largest is the sum of the other two); sqrt19, not sqrt5, occurs in the rational (character-summed) join table.
+  T_sum / 13500 = [[0, -2, 3], [-2, 0, 3], [3, 3, 0]]  eigenvalues {2: 1, -sqrt(19) - 1: 1, -1 + sqrt(19): 1}
+
+=== 6. Which character: m = 1 or m = 2 ===
+  S_2 = P S_1 P^T on the five places (the five tick-clock places k = 0..4 = 1,2,3,4,X; sigma: k -> 2k mod 5, a 4-cycle (2 3 X 4)... fixes place 1): True ; sigma = ['1', '3', 'X', '2', '4']
+  so the two characters differ by a relabelling of the five places by a 4-cycle: m=2 is m=1 with the places renamed; it exchanges the class of mirrors: pairs {1,4},{2,3}, fixed X go to [('12', '3X', '4')]
+  the day vector b: Z(b) is 0 (b is fixed by W so f5_j(b) is constant in j and sums to 0): the ring of five does not see the day vector. Checked: <b, B5_j> = [0, 0, 0, 0, 0]
+  cycle type of the tick W on the 240 roots: [(2, 1), (3, 2), (5, 6), (6, 2), (10, 4), (15, 6), (30, 2)] ; of W^7 (also sends zeta to zeta^2 on the five-part, keeps the rest): [(2, 1), (3, 2), (5, 6), (6, 2), (10, 4), (15, 6), (30, 2)] ; same: True (a necessary condition for W^7 = g W g^-1 with g in the Weyl group: met, conjugacy itself NOT decided)
+  W acts on Z_m by exp(-2 pi i m/5): the two characters are the two eigen-directions of the Phi_5 part of W; they are Galois conjugate over Q and nothing rational on W, the day vector or the places separates them.
+  Tables summed over both characters are rational: S_sum entries rational: True  T_sum entries rational: True
+  Per pair holding X, the lepton and down tables (3 generations) under one character: pairs {1,X},{4,X} give one set of masses, pairs {2,X},{3,X} the conjugate set (see section 2); the sum over characters is the same for all four pairs.
+  [11 s]

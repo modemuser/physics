@@ -1,0 +1,32 @@
+{
+  "det_E12": -3,
+  "L_gram_is_I_minus_J": true,
+  "Tj_formula_all_240_ok": true,
+  "gain_hist": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+  },
+  "T0_30_alpha_minus_fb_nj": false,
+  "T0_30_alpha_plus_fb_nj": true,
+  "T0_30_nk_plus_b_plus_15n1": true,
+  "T0_30_nk_minus_b_plus_15n1": false,
+  "KT1_4_eq_T4T3T2T1": true,
+  "A5_quotients_order": 60,
+  "N4_norm": -12,
+  "u_k_norms": {
+    "1": 0,
+    "2": -6,
+    "3": -16,
+    "4": -30,
+    "5": -48,
+    "6": -70,
+    "7": -96,
+    "8": -126
+  },
+  "shear_det": 1,
+  "shear_Em1_cubed_zero": true,
+  "pell_k6": 900
+}

@@ -1,0 +1,235 @@
+Gram of tau_1..4: [['1', '0', '0', '0'], ['0', '1', '0', '0'], ['0', '0', '1', '0'], ['0', '0', '0', '1']]
+
+=== 0. classification: k = |S cap {4..7}|, shared generation seats = 3 - |S cap {1,2,3}| = k-1
+   checked for all 35 S: |S cap {1,2,3}| = 4 - k, so shared generations (seats 1,2,3 outside S) = 3-(4-k) = k-1
+
+=== 1. world-line of a body at rest in S: four hops n_{S,a} = sigma_S(n_j), written in our terms
+S=(1, 4, 5, 6) (k=3, shares 2 generations): hop j = sigma_S(n_j), our link seat 3+j -> S seat [1, 4, 5, 6]
+   hop 1: our link part (0,0,0,1) (T=1, norm 0); label 0 (norm 0, not a root)
+   hop 2: our link part (1,0,0,1) (T=2, norm -2); label 1·τ1 -1·τ4 (norm 2, a ROOT)
+   hop 3: our link part (0,1,0,1) (T=2, norm -2); label 1·τ1 -1·τ4 (norm 2, a ROOT)
+   hop 4: our link part (0,0,1,1) (T=2, norm -2); label 1·τ1 -1·τ4 (norm 2, a ROOT)
+   ROUND = w_S: links (1,1,1,4) = 7/4 w + s, s coefficients (-3/4,-3/4,-3/4,9/4); T = 7 = 4a; label 3·τ1 -3·τ4; |label|^2 = 18; |s|^2 = 27/4
+   speed in our space |s|/(a sqrt12) = sqrt(9/49) = 3/7 = 0.4286; if all a boost: sqrt(33/49) = 0.8207
+   speed along the copies (label) |lambda|/(a sqrt12) = sqrt(24/49) = 2*sqrt(6)/7; v_s^2 + v_lam^2 = 33/49 = 1 - 1/a^2 = 33/49
+S=(1, 2, 4, 5) (k=2, shares 1 generations): hop j = sigma_S(n_j), our link seat 3+j -> S seat [1, 2, 4, 5]
+   hop 1: our link part (0,0,1,1) (T=2, norm -2); label 1·τ2 -1·τ4 (norm 2, a ROOT)
+   hop 2: our link part (0,0,1,1) (T=2, norm -2); label 1·τ1 -1·τ4 (norm 2, a ROOT)
+   hop 3: our link part (1,0,1,1) (T=3, norm -6); label 1·τ1 1·τ2 -2·τ4 (norm 6, not a root)
+   hop 4: our link part (0,1,1,1) (T=3, norm -6); label 1·τ1 1·τ2 -2·τ4 (norm 6, not a root)
+   ROUND = w_S: links (1,1,4,4) = 5/2 w + s, s coefficients (-3/2,-3/2,3/2,3/2); T = 10 = 4a; label 3·τ1 3·τ2 -6·τ4; |label|^2 = 54; |s|^2 = 9
+   speed in our space |s|/(a sqrt12) = sqrt(3/25) = sqrt(3)/5 = 0.3464; if all a boost: sqrt(21/25) = 0.9165
+   speed along the copies (label) |lambda|/(a sqrt12) = sqrt(18/25) = 3*sqrt(2)/5; v_s^2 + v_lam^2 = 21/25 = 1 - 1/a^2 = 21/25
+S=(1, 2, 3, 4) (k=1, shares 0 generations): hop j = sigma_S(n_j), our link seat 3+j -> S seat [1, 2, 3, 4]
+   hop 1: our link part (0,1,1,1) (T=3, norm -6); label 1·τ2 1·τ3 -2·τ4 (norm 6, not a root)
+   hop 2: our link part (0,1,1,1) (T=3, norm -6); label 1·τ1 1·τ3 -2·τ4 (norm 6, not a root)
+   hop 3: our link part (0,1,1,1) (T=3, norm -6); label 1·τ1 1·τ2 -2·τ4 (norm 6, not a root)
+   hop 4: our link part (1,1,1,1) (T=4, norm -12); label 1·τ1 1·τ2 1·τ3 -3·τ4 (norm 12, not a root)
+   ROUND = w_S: links (1,4,4,4) = 13/4 w + s, s coefficients (-9/4,3/4,3/4,3/4); T = 13 = 4a; label 3·τ1 3·τ2 3·τ3 -9·τ4; |label|^2 = 108; |s|^2 = 27/4
+   speed in our space |s|/(a sqrt12) = sqrt(9/169) = 3/13 = 0.2308; if all a boost: sqrt(153/169) = 0.9515
+   speed along the copies (label) |lambda|/(a sqrt12) = sqrt(144/169) = 12/13; v_s^2 + v_lam^2 = 153/169 = 1 - 1/a^2 = 153/169
+   run 1794 speeds (E16 kinds sharing 3,2,1,0 links): 5/13=0.3846, sqrt13/7=0.5151, 3/5=0.6000, sqrt7/4=0.6614
+   any equal (to 1e-9)? False
+
+=== 2. a particle of S at rest: sigma_S(e_L) + m n_{S,a}, m=0..4, written as (our label, our place)
+e_L (copy 1 electron root) found: True
+S=(1, 4, 5, 6) (k=3): sigma_S(e_L) = (our label norm 2, our place (0,0,0,0))
+   along S-link 1 (our terms: (0,0,0,1) + label of norm 0):
+     m=0: our place (0,0,0,0)  T=0  tau^2=-<x,x>=0  label norm 2 (=2+tau^2: True)
+     m=1: our place (0,0,0,1)  T=1  tau^2=-<x,x>=0  label norm 2 (=2+tau^2: True)
+     m=2: our place (0,0,0,2)  T=2  tau^2=-<x,x>=0  label norm 2 (=2+tau^2: True)
+     m=3: our place (0,0,0,3)  T=3  tau^2=-<x,x>=0  label norm 2 (=2+tau^2: True)
+     m=4: our place (0,0,0,4)  T=4  tau^2=-<x,x>=0  label norm 2 (=2+tau^2: True)
+   along S-link 2 (our terms: (1,0,0,1) + label of norm 2):
+     m=0: our place (0,0,0,0)  T=0  tau^2=-<x,x>=0  label norm 2 (=2+tau^2: True)
+     m=1: our place (1,0,0,1)  T=2  tau^2=-<x,x>=2  label norm 4 (=2+tau^2: True) two-link a*b=1, (label norm/2 - 1)=1
+     m=2: our place (2,0,0,2)  T=4  tau^2=-<x,x>=8  label norm 10 (=2+tau^2: True) two-link a*b=4, (label norm/2 - 1)=4
+     m=3: our place (3,0,0,3)  T=6  tau^2=-<x,x>=18  label norm 20 (=2+tau^2: True) two-link a*b=9, (label norm/2 - 1)=9
+     m=4: our place (4,0,0,4)  T=8  tau^2=-<x,x>=32  label norm 34 (=2+tau^2: True) two-link a*b=16, (label norm/2 - 1)=16
+   along S-link 3 (our terms: (0,1,0,1) + label of norm 2):
+     m=0: our place (0,0,0,0)  T=0  tau^2=-<x,x>=0  label norm 2 (=2+tau^2: True)
+     m=1: our place (0,1,0,1)  T=2  tau^2=-<x,x>=2  label norm 4 (=2+tau^2: True) two-link a*b=1, (label norm/2 - 1)=1
+     m=2: our place (0,2,0,2)  T=4  tau^2=-<x,x>=8  label norm 10 (=2+tau^2: True) two-link a*b=4, (label norm/2 - 1)=4
+     m=3: our place (0,3,0,3)  T=6  tau^2=-<x,x>=18  label norm 20 (=2+tau^2: True) two-link a*b=9, (label norm/2 - 1)=9
+     m=4: our place (0,4,0,4)  T=8  tau^2=-<x,x>=32  label norm 34 (=2+tau^2: True) two-link a*b=16, (label norm/2 - 1)=16
+   along S-link 4 (our terms: (0,0,1,1) + label of norm 2):
+     m=0: our place (0,0,0,0)  T=0  tau^2=-<x,x>=0  label norm 2 (=2+tau^2: True)
+     m=1: our place (0,0,1,1)  T=2  tau^2=-<x,x>=2  label norm 4 (=2+tau^2: True) two-link a*b=1, (label norm/2 - 1)=1
+     m=2: our place (0,0,2,2)  T=4  tau^2=-<x,x>=8  label norm 10 (=2+tau^2: True) two-link a*b=4, (label norm/2 - 1)=4
+     m=3: our place (0,0,3,3)  T=6  tau^2=-<x,x>=18  label norm 20 (=2+tau^2: True) two-link a*b=9, (label norm/2 - 1)=9
+     m=4: our place (0,0,4,4)  T=8  tau^2=-<x,x>=32  label norm 34 (=2+tau^2: True) two-link a*b=16, (label norm/2 - 1)=16
+   staircase sigma_S(e_L) + first t hops (t=1..4) classify / our place / label norm: [('real', '(0,0,0,1)', 2), ('imag', '(1,0,0,2)', 4), ('imag', '(1,1,0,3)', 10), ('imag', '(1,1,1,4)', 20)]
+S=(1, 2, 4, 5) (k=2): sigma_S(e_L) = (our label norm 2, our place (0,0,0,0))
+   along S-link 1 (our terms: (0,0,1,1) + label of norm 2):
+     m=0: our place (0,0,0,0)  T=0  tau^2=-<x,x>=0  label norm 2 (=2+tau^2: True)
+     m=1: our place (0,0,1,1)  T=2  tau^2=-<x,x>=2  label norm 4 (=2+tau^2: True) two-link a*b=1, (label norm/2 - 1)=1
+     m=2: our place (0,0,2,2)  T=4  tau^2=-<x,x>=8  label norm 10 (=2+tau^2: True) two-link a*b=4, (label norm/2 - 1)=4
+     m=3: our place (0,0,3,3)  T=6  tau^2=-<x,x>=18  label norm 20 (=2+tau^2: True) two-link a*b=9, (label norm/2 - 1)=9
+     m=4: our place (0,0,4,4)  T=8  tau^2=-<x,x>=32  label norm 34 (=2+tau^2: True) two-link a*b=16, (label norm/2 - 1)=16
+   along S-link 2 (our terms: (0,0,1,1) + label of norm 2):
+     m=0: our place (0,0,0,0)  T=0  tau^2=-<x,x>=0  label norm 2 (=2+tau^2: True)
+     m=1: our place (0,0,1,1)  T=2  tau^2=-<x,x>=2  label norm 4 (=2+tau^2: True) two-link a*b=1, (label norm/2 - 1)=1
+     m=2: our place (0,0,2,2)  T=4  tau^2=-<x,x>=8  label norm 10 (=2+tau^2: True) two-link a*b=4, (label norm/2 - 1)=4
+     m=3: our place (0,0,3,3)  T=6  tau^2=-<x,x>=18  label norm 20 (=2+tau^2: True) two-link a*b=9, (label norm/2 - 1)=9
+     m=4: our place (0,0,4,4)  T=8  tau^2=-<x,x>=32  label norm 34 (=2+tau^2: True) two-link a*b=16, (label norm/2 - 1)=16
+   along S-link 3 (our terms: (1,0,1,1) + label of norm 6):
+     m=0: our place (0,0,0,0)  T=0  tau^2=-<x,x>=0  label norm 2 (=2+tau^2: True)
+     m=1: our place (1,0,1,1)  T=3  tau^2=-<x,x>=6  label norm 8 (=2+tau^2: True)
+     m=2: our place (2,0,2,2)  T=6  tau^2=-<x,x>=24  label norm 26 (=2+tau^2: True)
+     m=3: our place (3,0,3,3)  T=9  tau^2=-<x,x>=54  label norm 56 (=2+tau^2: True)
+     m=4: our place (4,0,4,4)  T=12  tau^2=-<x,x>=96  label norm 98 (=2+tau^2: True)
+   along S-link 4 (our terms: (0,1,1,1) + label of norm 6):
+     m=0: our place (0,0,0,0)  T=0  tau^2=-<x,x>=0  label norm 2 (=2+tau^2: True)
+     m=1: our place (0,1,1,1)  T=3  tau^2=-<x,x>=6  label norm 8 (=2+tau^2: True)
+     m=2: our place (0,2,2,2)  T=6  tau^2=-<x,x>=24  label norm 26 (=2+tau^2: True)
+     m=3: our place (0,3,3,3)  T=9  tau^2=-<x,x>=54  label norm 56 (=2+tau^2: True)
+     m=4: our place (0,4,4,4)  T=12  tau^2=-<x,x>=96  label norm 98 (=2+tau^2: True)
+   staircase sigma_S(e_L) + first t hops (t=1..4) classify / our place / label norm: [('real', '(0,0,1,1)', 4), ('imag', '(0,0,2,2)', 8), ('imag', '(1,0,3,3)', 26), ('imag', '(1,1,4,4)', 56)]
+S=(1, 2, 3, 4) (k=1): sigma_S(e_L) = (our label norm 2, our place (0,-1,0,0))
+   along S-link 1 (our terms: (0,1,1,1) + label of norm 6):
+     m=0: our place (0,-1,0,0)  T=-1  tau^2=-<x,x>=0  label norm 2 (=2+tau^2: True)
+     m=1: our place (0,0,1,1)  T=2  tau^2=-<x,x>=2  label norm 4 (=2+tau^2: True) two-link a*b=1, (label norm/2 - 1)=1
+     m=2: our place (0,1,2,2)  T=5  tau^2=-<x,x>=16  label norm 18 (=2+tau^2: True)
+     m=3: our place (0,2,3,3)  T=8  tau^2=-<x,x>=42  label norm 44 (=2+tau^2: True)
+     m=4: our place (0,3,4,4)  T=11  tau^2=-<x,x>=80  label norm 82 (=2+tau^2: True)
+   along S-link 2 (our terms: (0,1,1,1) + label of norm 6):
+     m=0: our place (0,-1,0,0)  T=-1  tau^2=-<x,x>=0  label norm 2 (=2+tau^2: True)
+     m=1: our place (0,0,1,1)  T=2  tau^2=-<x,x>=2  label norm 4 (=2+tau^2: True) two-link a*b=1, (label norm/2 - 1)=1
+     m=2: our place (0,1,2,2)  T=5  tau^2=-<x,x>=16  label norm 18 (=2+tau^2: True)
+     m=3: our place (0,2,3,3)  T=8  tau^2=-<x,x>=42  label norm 44 (=2+tau^2: True)
+     m=4: our place (0,3,4,4)  T=11  tau^2=-<x,x>=80  label norm 82 (=2+tau^2: True)
+   along S-link 3 (our terms: (0,1,1,1) + label of norm 6):
+     m=0: our place (0,-1,0,0)  T=-1  tau^2=-<x,x>=0  label norm 2 (=2+tau^2: True)
+     m=1: our place (0,0,1,1)  T=2  tau^2=-<x,x>=2  label norm 4 (=2+tau^2: True) two-link a*b=1, (label norm/2 - 1)=1
+     m=2: our place (0,1,2,2)  T=5  tau^2=-<x,x>=16  label norm 18 (=2+tau^2: True)
+     m=3: our place (0,2,3,3)  T=8  tau^2=-<x,x>=42  label norm 44 (=2+tau^2: True)
+     m=4: our place (0,3,4,4)  T=11  tau^2=-<x,x>=80  label norm 82 (=2+tau^2: True)
+   along S-link 4 (our terms: (1,1,1,1) + label of norm 12):
+     m=0: our place (0,-1,0,0)  T=-1  tau^2=-<x,x>=0  label norm 2 (=2+tau^2: True)
+     m=1: our place (1,0,1,1)  T=3  tau^2=-<x,x>=6  label norm 8 (=2+tau^2: True)
+     m=2: our place (2,1,2,2)  T=7  tau^2=-<x,x>=36  label norm 38 (=2+tau^2: True)
+     m=3: our place (3,2,3,3)  T=11  tau^2=-<x,x>=90  label norm 92 (=2+tau^2: True)
+     m=4: our place (4,3,4,4)  T=15  tau^2=-<x,x>=168  label norm 170 (=2+tau^2: True)
+   staircase sigma_S(e_L) + first t hops (t=1..4) classify / our place / label norm: [('real', '(0,0,1,1)', 4), ('imag', '(0,1,2,2)', 16), ('imag', '(0,2,3,3)', 38), ('imag', '(1,3,4,4)', 92)]
+
+=== 3. our electron e_L + m n_j in S's description: (S-label norm, S-place in S's links)
+S=(1, 4, 5, 6) (k=3), our link 1:
+     m=0: S-place (-1,0,0,0) (S-lattice T=-1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=1: S-place (0,1,0,0) (S-lattice T=1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=2: S-place (1,2,0,0) (S-lattice T=3, tau_S^2=4), S-label norm 6 = 2+tau_S^2: True; heavy label norm 6
+     m=3: S-place (2,3,0,0) (S-lattice T=5, tau_S^2=12), S-label norm 14 = 2+tau_S^2: True; heavy label norm 14
+     m=4: S-place (3,4,0,0) (S-lattice T=7, tau_S^2=24), S-label norm 26 = 2+tau_S^2: True; heavy label norm 26
+S=(1, 4, 5, 6) (k=3), our link 2:
+     m=0: S-place (-1,0,0,0) (S-lattice T=-1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=1: S-place (0,0,1,0) (S-lattice T=1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=2: S-place (1,0,2,0) (S-lattice T=3, tau_S^2=4), S-label norm 6 = 2+tau_S^2: True; heavy label norm 6
+     m=3: S-place (2,0,3,0) (S-lattice T=5, tau_S^2=12), S-label norm 14 = 2+tau_S^2: True; heavy label norm 14
+     m=4: S-place (3,0,4,0) (S-lattice T=7, tau_S^2=24), S-label norm 26 = 2+tau_S^2: True; heavy label norm 26
+S=(1, 4, 5, 6) (k=3), our link 3:
+     m=0: S-place (-1,0,0,0) (S-lattice T=-1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=1: S-place (0,0,0,1) (S-lattice T=1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=2: S-place (1,0,0,2) (S-lattice T=3, tau_S^2=4), S-label norm 6 = 2+tau_S^2: True; heavy label norm 6
+     m=3: S-place (2,0,0,3) (S-lattice T=5, tau_S^2=12), S-label norm 14 = 2+tau_S^2: True; heavy label norm 14
+     m=4: S-place (3,0,0,4) (S-lattice T=7, tau_S^2=24), S-label norm 26 = 2+tau_S^2: True; heavy label norm 26
+S=(1, 4, 5, 6) (k=3), our link 4:
+     m=0: S-place (-1,0,0,0) (S-lattice T=-1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=1: S-place (0,0,0,0) (S-lattice T=0, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; origin
+     m=2: S-place (1,0,0,0) (S-lattice T=1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=3: S-place (2,0,0,0) (S-lattice T=2, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=2
+     m=4: S-place (3,0,0,0) (S-lattice T=3, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=3
+S=(1, 2, 4, 5) (k=2), our link 1:
+     m=0: S-place (-1,0,0,0) (S-lattice T=-1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=1: S-place (0,1,1,0) (S-lattice T=2, tau_S^2=2), S-label norm 4 = 2+tau_S^2: True; heavy label norm 4
+     m=2: S-place (1,2,2,0) (S-lattice T=5, tau_S^2=16), S-label norm 18 = 2+tau_S^2: True; heavy label norm 18
+     m=3: S-place (2,3,3,0) (S-lattice T=8, tau_S^2=42), S-label norm 44 = 2+tau_S^2: True; heavy label norm 44
+     m=4: S-place (3,4,4,0) (S-lattice T=11, tau_S^2=80), S-label norm 82 = 2+tau_S^2: True; heavy label norm 82
+S=(1, 2, 4, 5) (k=2), our link 2:
+     m=0: S-place (-1,0,0,0) (S-lattice T=-1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=1: S-place (0,1,0,1) (S-lattice T=2, tau_S^2=2), S-label norm 4 = 2+tau_S^2: True; heavy label norm 4
+     m=2: S-place (1,2,0,2) (S-lattice T=5, tau_S^2=16), S-label norm 18 = 2+tau_S^2: True; heavy label norm 18
+     m=3: S-place (2,3,0,3) (S-lattice T=8, tau_S^2=42), S-label norm 44 = 2+tau_S^2: True; heavy label norm 44
+     m=4: S-place (3,4,0,4) (S-lattice T=11, tau_S^2=80), S-label norm 82 = 2+tau_S^2: True; heavy label norm 82
+S=(1, 2, 4, 5) (k=2), our link 3:
+     m=0: S-place (-1,0,0,0) (S-lattice T=-1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=1: S-place (0,1,0,0) (S-lattice T=1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=2: S-place (1,2,0,0) (S-lattice T=3, tau_S^2=4), S-label norm 6 = 2+tau_S^2: True; heavy label norm 6
+     m=3: S-place (2,3,0,0) (S-lattice T=5, tau_S^2=12), S-label norm 14 = 2+tau_S^2: True; heavy label norm 14
+     m=4: S-place (3,4,0,0) (S-lattice T=7, tau_S^2=24), S-label norm 26 = 2+tau_S^2: True; heavy label norm 26
+S=(1, 2, 4, 5) (k=2), our link 4:
+     m=0: S-place (-1,0,0,0) (S-lattice T=-1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=1: S-place (0,1,0,0) (S-lattice T=1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=2: S-place (1,2,0,0) (S-lattice T=3, tau_S^2=4), S-label norm 6 = 2+tau_S^2: True; heavy label norm 6
+     m=3: S-place (2,3,0,0) (S-lattice T=5, tau_S^2=12), S-label norm 14 = 2+tau_S^2: True; heavy label norm 14
+     m=4: S-place (3,4,0,0) (S-lattice T=7, tau_S^2=24), S-label norm 26 = 2+tau_S^2: True; heavy label norm 26
+S=(1, 2, 3, 4) (k=1), our link 1:
+     m=0: S-place (-1,0,0,0) (S-lattice T=-1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=1: S-place (0,1,1,1) (S-lattice T=3, tau_S^2=6), S-label norm 8 = 2+tau_S^2: True; heavy label norm 8
+     m=2: S-place (1,2,2,2) (S-lattice T=7, tau_S^2=36), S-label norm 38 = 2+tau_S^2: True; heavy label norm 38
+     m=3: S-place (2,3,3,3) (S-lattice T=11, tau_S^2=90), S-label norm 92 = 2+tau_S^2: True; heavy label norm 92
+     m=4: S-place (3,4,4,4) (S-lattice T=15, tau_S^2=168), S-label norm 170 = 2+tau_S^2: True; heavy label norm 170
+S=(1, 2, 3, 4) (k=1), our link 2:
+     m=0: S-place (-1,0,0,0) (S-lattice T=-1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=1: S-place (0,1,1,0) (S-lattice T=2, tau_S^2=2), S-label norm 4 = 2+tau_S^2: True; heavy label norm 4
+     m=2: S-place (1,2,2,0) (S-lattice T=5, tau_S^2=16), S-label norm 18 = 2+tau_S^2: True; heavy label norm 18
+     m=3: S-place (2,3,3,0) (S-lattice T=8, tau_S^2=42), S-label norm 44 = 2+tau_S^2: True; heavy label norm 44
+     m=4: S-place (3,4,4,0) (S-lattice T=11, tau_S^2=80), S-label norm 82 = 2+tau_S^2: True; heavy label norm 82
+S=(1, 2, 3, 4) (k=1), our link 3:
+     m=0: S-place (-1,0,0,0) (S-lattice T=-1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=1: S-place (0,1,1,0) (S-lattice T=2, tau_S^2=2), S-label norm 4 = 2+tau_S^2: True; heavy label norm 4
+     m=2: S-place (1,2,2,0) (S-lattice T=5, tau_S^2=16), S-label norm 18 = 2+tau_S^2: True; heavy label norm 18
+     m=3: S-place (2,3,3,0) (S-lattice T=8, tau_S^2=42), S-label norm 44 = 2+tau_S^2: True; heavy label norm 44
+     m=4: S-place (3,4,4,0) (S-lattice T=11, tau_S^2=80), S-label norm 82 = 2+tau_S^2: True; heavy label norm 82
+S=(1, 2, 3, 4) (k=1), our link 4:
+     m=0: S-place (-1,0,0,0) (S-lattice T=-1, tau_S^2=0), S-label norm 2 = 2+tau_S^2: True; axis m=1
+     m=1: S-place (0,1,1,0) (S-lattice T=2, tau_S^2=2), S-label norm 4 = 2+tau_S^2: True; heavy label norm 4
+     m=2: S-place (1,2,2,0) (S-lattice T=5, tau_S^2=16), S-label norm 18 = 2+tau_S^2: True; heavy label norm 18
+     m=3: S-place (2,3,3,0) (S-lattice T=8, tau_S^2=42), S-label norm 44 = 2+tau_S^2: True; heavy label norm 44
+     m=4: S-place (3,4,4,0) (S-lattice T=11, tau_S^2=80), S-label norm 82 = 2+tau_S^2: True; heavy label norm 82
+   k=3: along our link j, number of m in 0..4 at which e_L+m n_j is an S-particle (S-root label on an S-axis): {1: 2, 2: 2, 3: 2, 4: 5}
+   k=2: along our link j, number of m in 0..4 at which e_L+m n_j is an S-particle (S-root label on an S-axis): {1: 1, 2: 1, 3: 2, 4: 2}
+   k=1: along our link j, number of m in 0..4 at which e_L+m n_j is an S-particle (S-root label on an S-axis): {1: 1, 2: 1, 3: 1, 4: 1}
+
+=== 4. shared null directions between cuts: intersection of link spans
+   |S cap S'| = 1: 70 pairs; dim(link span cap link span') over first 40: {1: 40}
+   |S cap S'| = 2: 315 pairs; dim(link span cap link span') over first 40: {2: 40}
+   |S cap S'| = 3: 210 pairs; dim(link span cap link span') over first 40: {3: 40}
+   ours vs S=(1, 4, 5, 6) (k=3): dim of intersection of link spans = 3; shared link vectors (integer) among n_{S,a} equal to our n_j: [(1, 4)]
+   ours vs S=(1, 2, 4, 5) (k=2): dim of intersection of link spans = 2; shared link vectors (integer) among n_{S,a} equal to our n_j: []
+   ours vs S=(1, 2, 3, 4) (k=1): dim of intersection of link spans = 1; shared link vectors (integer) among n_{S,a} equal to our n_j: []
+   k=3, S=(1, 4, 5, 6): shared null link is n_{S,1} = our n_4 (seat 3+4=7 is the one of ours not in S); formula: sum_A E + rho, A = S cap S0
+   sum_A E + rho == our n_{j}: True
+   k=3 along the shared link: S-label constant in m and S-place = (m + s) on S-link 1 for every alpha: True; s over the 240 alpha: {1: 56, 2: 1, 0: 126, -1: 56, -2: 1}; S's own label vs alpha: {'alpha-n4': 56, 'other': 2, 'same': 126, 'alpha+n4': 56}
+   (k, number of our links that are also S-links) over the 35 cuts: {(1, 0): 4, (2, 0): 18, (3, 1): 12, (4, 4): 1}
+   intersection of link spans in our coordinates c (v = sum c_j n_j lies in S's link span), Gram, null vectors:
+   k=3: kernel basis [[-1, 1, 0, 0], [-1, 0, 1, 0], [0, 0, 0, 1]], Gram [[2, 1, 0], [1, 2, 0], [0, 0, 0]], signature (+,-,0) = (2, 0, 1)
+      integer c in the box |c|<=4 inside the intersection: norms {32: 54, 26: 108, 24: 54, 18: 54, 14: 108, 8: 54, 6: 54, 2: 54, 0: 8}; null ones [(0, 0, 0, -4), (0, 0, 0, -3), (0, 0, 0, -2), (0, 0, 0, -1), (0, 0, 0, 1), (0, 0, 0, 2), (0, 0, 0, 3), (0, 0, 0, 4)] (8)
+   k=2: kernel basis [[-1, 1, 0, 0], [-1, 0, 1, 1]], Gram [[2, 1], [1, 2]], signature (+,-,0) = (2, 0, 0)
+      integer c in the box |c|<=4 inside the intersection: norms {32: 6, 26: 12, 24: 6, 18: 6, 14: 12, 8: 6, 6: 6, 2: 6}; null ones [] (0)
+   k=1: kernel basis [[-2, 1, 1, 1]], Gram [[6]], signature (+,-,0) = (1, 0, 0)
+      integer c in the box |c|<=4 inside the intersection: norms {24: 2, 6: 2}; null ones [] (0)
+   k=3 S=(1, 4, 5, 6): per our link j: #alpha with alpha + m n_j an S-particle for all m=-4..4 / at m=0 / real roots of E12 for all m: {1: {'particle_all_m': 0, 'particle_m0': 240, 'real_in_E12_all_m': 240}, 2: {'particle_all_m': 0, 'particle_m0': 240, 'real_in_E12_all_m': 240}, 3: {'particle_all_m': 0, 'particle_m0': 240, 'real_in_E12_all_m': 240}, 4: {'particle_all_m': 240, 'particle_m0': 240, 'real_in_E12_all_m': 240}}
+   k=2 S=(1, 2, 4, 5): per our link j: #alpha with alpha + m n_j an S-particle for all m=-4..4 / at m=0 / real roots of E12 for all m: {1: {'particle_all_m': 0, 'particle_m0': 180, 'real_in_E12_all_m': 240}, 2: {'particle_all_m': 0, 'particle_m0': 180, 'real_in_E12_all_m': 240}, 3: {'particle_all_m': 0, 'particle_m0': 180, 'real_in_E12_all_m': 240}, 4: {'particle_all_m': 0, 'particle_m0': 180, 'real_in_E12_all_m': 240}}
+   k=1 S=(1, 2, 3, 4): per our link j: #alpha with alpha + m n_j an S-particle for all m=-4..4 / at m=0 / real roots of E12 for all m: {1: {'particle_all_m': 0, 'particle_m0': 136, 'real_in_E12_all_m': 240}, 2: {'particle_all_m': 0, 'particle_m0': 136, 'real_in_E12_all_m': 240}, 3: {'particle_all_m': 0, 'particle_m0': 136, 'real_in_E12_all_m': 240}, 4: {'particle_all_m': 0, 'particle_m0': 136, 'real_in_E12_all_m': 240}}
+   k=3: S-roots sigma_S(r) that are OUR particles for all m along our link j: {1: 126, 2: 126, 3: 126, 4: 240}
+   k=2: S-roots sigma_S(r) that are OUR particles for all m along our link j: {1: 72, 2: 72, 3: 126, 4: 126}
+   k=1: S-roots sigma_S(r) that are OUR particles for all m along our link j: {1: 40, 2: 72, 3: 72, 4: 72}
+
+=== 5. rho, u and a rho + b u as world-lines
+   <rho,rho> = -3 ; <rho,w> = -12 ; <w,w> = -12
+   denominators of rho in simple-root coordinates: max 2
+   <rho,w_S> over all 35: ['-12']
+   sigma_S(rho) = rho for all 35: True
+   rho = w_S - 3 tau^S_4 for all 35 S (tau^S_4 = sigma_S(tau_4)): True
+   rho proportional to some w_S: False
+   gamma between rho and each rest direction w_S: |<rho,w_S>|/(sqrt12 sqrt3) = 2 ; speed sqrt(1-1/gamma^2) = sqrt3/2 = 0.8660254037844386
+   rho in OUR description: links (1,1,1,1) (= w, T=4), label -3·τ4 (norm 9); per our round (four links): label drift -3 tau_4 (norm 9) against time^2 12
+   u = (sum E_a + rho)/2 equals 1804's u = (1/2) sum tau_j: True ; <u,u> = 1 ; <u,rho> = -3/2 ; <u,w> = 0
+   sigma_S(u) = u for all 35: True
+   norm of a rho + b u = -3*a**2 - 3*a*b + b**2 ; <a rho + b u, w_S> (same for all S) = -12*a
+   time-like iff b/a in ( 3/2 - sqrt(21)/2 , 3/2 + sqrt(21)/2 ) ; numeric [-0.79128784747792, 3.79128784747792]
+   common shadow of every w_S in span(rho,u): p = x rho + y u with (x,y) = [16/7, 24/7] , <p,p> = -192/7 ; relative to w_S (norm -12): shadow-speed sqrt(1 - <p,p>/-12 ...) : 
+   gamma of w_S against its shadow p: sqrt(7)/4 ; speed between each rest frame and the shadow direction: 
+   gamma(rest frame S, shadow) = sqrt(-<p,p>/12) = 4*sqrt(7)/7 ; speed = 3/4 0.75
+   smallest N with N rho in the E12 lattice:  2
+   smallest N with N u in the lattice:  2
+   smallest N with N tau_4 in the lattice: 2

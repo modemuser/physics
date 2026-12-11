@@ -1,0 +1,58 @@
+{
+ "rank of M-projection of V": 4,
+ "number of signed link permutations pi with a(T^k v)=pi a(v) on the pocket basis, k=1..7": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 1,
+  "5": 0,
+  "6": 0,
+  "7": 0
+ },
+ "island family matrices": {
+  "E9 Phi5": {
+   "planes (distinct 1+sqrt2 cos(2 pi m/n))": [
+    -0.144123,
+    1.437016
+   ],
+   "number of planes": 2,
+   "|trace of T+T^-1 on pocket|": -2.0000000000000004
+  },
+  "E13 Phi8": {
+   "planes (distinct 1+sqrt2 cos(2 pi m/n))": [
+    0.0,
+    2.0
+   ],
+   "number of planes": 2,
+   "|trace of T+T^-1 on pocket|": -4.440892098500626e-16
+  },
+  "E18 Phi12": {
+   "planes (distinct 1+sqrt2 cos(2 pi m/n))": [
+    -0.224745,
+    2.224745
+   ],
+   "number of planes": 2,
+   "|trace of T+T^-1 on pocket|": -8.881784197001252e-16
+  },
+  "E25 Phi18": {
+   "planes (distinct 1+sqrt2 cos(2 pi m/n))": [
+    -0.08335,
+    0.754424,
+    2.328926
+   ],
+   "number of planes": 3,
+   "|trace of T+T^-1 on pocket|": 0.0,
+   "Q=sum r^2/(sum r)^2 with signed r": 0.666666567528
+  },
+  "E38 Phi30": {
+   "planes (distinct 1+sqrt2 cos(2 pi m/n))": [
+    -0.291948,
+    0.053706,
+    1.147826,
+    2.38331
+   ],
+   "number of planes": 4,
+   "|trace of T+T^-1 on pocket|": -2.0000000000000004
+  }
+ }
+}

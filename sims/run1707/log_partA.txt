@@ -1,0 +1,30 @@
+A2      h 3 one simple/orbit: False theta orbit node(s) [] k -1 | argmax PF [1, 2] True | argmax mark [1, 2] True
+A2 swap h 3 one simple/orbit: False theta orbit node(s) [] k -1 | argmax PF [1, 2] True | argmax mark [1, 2] True
+A3      h 4 one simple/orbit: True theta orbit node(s) [2] k 3 | argmax PF [2] True | argmax mark [1, 2, 3] True
+A3 swap h 4 one simple/orbit: True theta orbit node(s) [2] k 1 | argmax PF [2] True | argmax mark [1, 2, 3] True
+A4      h 5 one simple/orbit: False theta orbit node(s) [2, 3] k 1 | argmax PF [2, 3] True | argmax mark [1, 2, 3, 4] True
+A4 swap h 5 one simple/orbit: False theta orbit node(s) [2, 3] k 1 | argmax PF [2, 3] True | argmax mark [1, 2, 3, 4] True
+A5      h 6 one simple/orbit: True theta orbit node(s) [3] k 1 | argmax PF [3] True | argmax mark [1, 2, 3, 4, 5] True
+A5 swap h 6 one simple/orbit: True theta orbit node(s) [3] k 5 | argmax PF [3] True | argmax mark [1, 2, 3, 4, 5] True
+A6      h 7 one simple/orbit: False theta orbit node(s) [] k -1 | argmax PF [3, 4] True | argmax mark [1, 2, 3, 4, 5, 6] True
+A6 swap h 7 one simple/orbit: False theta orbit node(s) [] k -1 | argmax PF [3, 4] True | argmax mark [1, 2, 3, 4, 5, 6] True
+A7      h 8 one simple/orbit: True theta orbit node(s) [4] k 6 | argmax PF [4] True | argmax mark [1, 2, 3, 4, 5, 6, 7] True
+A7 swap h 8 one simple/orbit: True theta orbit node(s) [4] k 2 | argmax PF [4] True | argmax mark [1, 2, 3, 4, 5, 6, 7] True
+A8      h 9 one simple/orbit: False theta orbit node(s) [4, 5] k 2 | argmax PF [4, 5] True | argmax mark [1, 2, 3, 4, 5, 6, 7, 8] True
+A8 swap h 9 one simple/orbit: False theta orbit node(s) [4, 5] k 2 | argmax PF [4, 5] True | argmax mark [1, 2, 3, 4, 5, 6, 7, 8] True
+D4      h 6 one simple/orbit: True theta orbit node(s) [2] k 5 | argmax PF [2] True | argmax mark [2] True
+D4 swap h 6 one simple/orbit: True theta orbit node(s) [2] k 1 | argmax PF [2] True | argmax mark [2] True
+D5      h 8 one simple/orbit: True theta orbit node(s) [3] k 2 | argmax PF [3] True | argmax mark [2, 3] True
+D5 swap h 8 one simple/orbit: True theta orbit node(s) [3] k 6 | argmax PF [3] True | argmax mark [2, 3] True
+D6      h 10 one simple/orbit: True theta orbit node(s) [4] k 8 | argmax PF [4] True | argmax mark [2, 3, 4] True
+D6 swap h 10 one simple/orbit: True theta orbit node(s) [4] k 2 | argmax PF [4] True | argmax mark [2, 3, 4] True
+D7      h 12 one simple/orbit: True theta orbit node(s) [5] k 3 | argmax PF [5] True | argmax mark [2, 3, 4, 5] True
+D7 swap h 12 one simple/orbit: True theta orbit node(s) [5] k 9 | argmax PF [5] True | argmax mark [2, 3, 4, 5] True
+D8      h 14 one simple/orbit: True theta orbit node(s) [6] k 11 | argmax PF [6] True | argmax mark [2, 3, 4, 5, 6] True
+D8 swap h 14 one simple/orbit: True theta orbit node(s) [6] k 3 | argmax PF [6] True | argmax mark [2, 3, 4, 5, 6] True
+E6      h 12 one simple/orbit: True theta orbit node(s) [4] k 3 | argmax PF [4] True | argmax mark [4] True
+E6 swap h 12 one simple/orbit: True theta orbit node(s) [4] k 9 | argmax PF [4] True | argmax mark [4] True
+E7      h 18 one simple/orbit: True theta orbit node(s) [4] k 4 | argmax PF [4] True | argmax mark [4] True
+E7 swap h 18 one simple/orbit: True theta orbit node(s) [4] k 14 | argmax PF [4] True | argmax mark [4] True
+E8      h 30 one simple/orbit: True theta orbit node(s) [4] k 7 | argmax PF [4] True | argmax mark [4] True
+E8 swap h 30 one simple/orbit: True theta orbit node(s) [4] k 23 | argmax PF [4] True | argmax mark [4] True

@@ -1,0 +1,20 @@
+A rounds 1 {'size': 1, 'rank': 1, 'roots': 0, 'commutant_of_ad': 1, 'centre': 1, 'links': 2, 'squares_minus_one': True, 'anticommute': True}
+A rounds 2 {'size': 3, 'rank': 1, 'roots': 2, 'commutant_of_ad': 1, 'centre': 0, 'links': 4, 'squares_minus_one': True, 'anticommute': True}
+A rounds 3 {'size': 6, 'rank': 2, 'roots': 4, 'commutant_of_ad': 2, 'centre': 0, 'links': 8, 'squares_minus_one': True, 'anticommute': True}
+A rounds 4 {'size': 10, 'rank': 2, 'roots': 8, 'commutant_of_ad': 1, 'centre': 0, 'links': 16, 'squares_minus_one': True, 'anticommute': True}
+A rounds 5 {'size': 15, 'links': 32, 'squares_minus_one': True, 'anticommute': True}
+A split {'P_commute_with_Q': True, 'P12_is_4P3': True, 'P23_is_4P1': True, 'P31_is_4P2': True, 'Q12_is_minus4Q3': True, 'Q23_is_minus4Q1': True, 'Q31_is_minus4Q2': True, 'two_rounds_close': True, 'rank_P_and_Q': 6}
+A commuting {1: {'size': 1, 'rank': 1, 'roots': 0, 'commutant_of_ad': 1, 'centre': 1}, 2: {'size': 2, 'rank': 2, 'roots': 0, 'commutant_of_ad': 4, 'centre': 2}, 3: {'size': 3, 'rank': 3, 'roots': 0, 'commutant_of_ad': 9, 'centre': 3}}
+B move {'size': 6, 'rank': 2, 'roots': 4, 'commutant_of_ad': 2, 'centre': 0, 'algebra': 8}
+B move, mass {'size': 10, 'rank': 2, 'roots': 8, 'commutant_of_ad': 1, 'centre': 0, 'algebra': 16}
+B move, mass, dwell {'size': 15, 'rank': 3, 'roots': 12, 'commutant_of_ad': 1, 'centre': 0, 'algebra': 32}
+B move, mass, dwell, phase {'size': 16, 'rank': 4, 'roots': 12, 'commutant_of_ad': 2, 'centre': 1, 'algebra': 32}
+B six {'same_span': True, 'first_alone_from_moves': True, 'second_alone_from_moves': True}
+C {'flip_inverse_is_minus': True, 'first_to_second': True, 'second_to_first': True, 'flip_in_span_of_six': False, 'dwell_exchanges_too': True, 'phase_commutes_with_six': True}
+D A3 (body: 15) {'roots': 12, 'ordered_A1xA1': 24, 'ordered_A2xA1_bases': 0}
+D D4 (eight links: 28) {'roots': 24, 'ordered_A1xA1': 144, 'ordered_A2xA1_bases': 0}
+D B2 (body: 10) {'roots': 8, 'ordered_A1xA1': 16, 'ordered_A2xA1_bases': 0}
+D A4 (E4) {'roots': 20, 'ordered_A1xA1': 120, 'ordered_A2xA1_bases': 240}
+D D5 (E5) {'roots': 40, 'ordered_A1xA1': 560, 'ordered_A2xA1_bases': 1920}
+done
+exit 0

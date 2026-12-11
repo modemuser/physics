@@ -1,0 +1,298 @@
+{
+  "attached_summary": [
+    "charge_5slot_unique (Q in thirds)",
+    "hypercharge_norm_kY, sin2_thetaW_tree, cos2_thetaW_tree (sin^2 theta_W, m_W/m_Z)",
+    "QCD_beta0_3gen, SM_1loop_betas (SM 1-loop RG betas)",
+    "PQ_anomaly_E_over_N (axion E/N = 8/3)",
+    "Higgs_tree_mH2_mW2 (m_H^2/m_W^2 = 4, m_H^2/m_Z^2 = 5/2)",
+    "Koide_hop_share, Koide_Q, Koide_amplitude, family_step_shares, family_share_product (Koide reading)",
+    "PPN_gamma_beta, light_deflection_coeff, perihelion_coeff, Schwarzschild_radii_and_kappa (GR tests)",
+    "CHSH_Tsirelson, Heisenberg_ring_limit (QM bounds 2*sqrt(2), 1/2)"
+  ],
+  "kinds": {
+    "ratio of eigenvalues": {
+      "a2_entries": {
+        "Z_1": "1.0",
+        "Z_2": "1.61803398874989484820458683437",
+        "Z_3": "1.98904379073654667384538388996",
+        "Z_4": "2.40486717237206534804886845877",
+        "Z_5": "2.95629520146761127585713349574",
+        "Z_6": "3.21834045852366576355684043945",
+        "Z_7": "3.89115682332685381807826255672",
+        "Z_8": "4.78338611675281306686138863971"
+      },
+      "a1_entries": [
+        "m_u/m_d",
+        "m_d/m_s",
+        "m_s/m_c",
+        "m_c/m_b",
+        "m_b/m_t",
+        "m_t/v_EW",
+        "m_e/m_p",
+        "m_mu/m_e",
+        "m_tau/m_e",
+        "m_tau/m_mu",
+        "m_W/m_Z",
+        "m_H/m_Z",
+        "m_nu/m_e",
+        "m_e/M_Pl",
+        "v_EW/M_Pl",
+        "sqrt(dm21/dm31)"
+      ],
+      "k_pairs_total": 128,
+      "k_pairs_nontrivial": 112,
+      "best_as_written_all": [
+        0.1344942991661467,
+        "Z_1",
+        1.0,
+        "m_W/m_Z",
+        0.88145,
+        "0.88145(13) (from memory, to be checked)"
+      ],
+      "best_as_written_nontrivial": [
+        0.1779513604760446,
+        "Z_2",
+        1.618033988749895,
+        "m_H/m_Z",
+        1.3736,
+        "1.3736(15) (from memory, to be checked)"
+      ],
+      "best_oriented_nontrivial": [
+        0.021624500608805608,
+        "Z_6",
+        3.2183404585236657,
+        "1/(m_c/m_b)",
+        3.289473684210526,
+        "0.304(6) (from memory, to be checked)"
+      ],
+      "top5_oriented_nontrivial": [
+        [
+          0.021624500608805608,
+          "Z_6",
+          3.2183404585236657,
+          "1/(m_c/m_b)",
+          3.289473684210526,
+          "0.304(6) (from memory, to be checked)"
+        ],
+        [
+          0.08503985626118853,
+          "Z_3",
+          1.9890437907365466,
+          "1/(m_u/m_d)",
+          2.1739130434782608,
+          "0.46(5) (from memory, to be checked)"
+        ],
+        [
+          0.10128625875384617,
+          "Z_5",
+          2.9562952014676114,
+          "1/(m_c/m_b)",
+          3.289473684210526,
+          "0.304(6) (from memory, to be checked)"
+        ],
+        [
+          0.10623889929115006,
+          "Z_4",
+          2.4048671723720654,
+          "1/(m_u/m_d)",
+          2.1739130434782608,
+          "0.46(5) (from memory, to be checked)"
+        ],
+        [
+          0.1342418261136763,
+          "Z_2",
+          1.618033988749895,
+          "1/(m_t/v_EW)",
+          1.4265335235378032,
+          "0.701(2) (from memory, to be checked)"
+        ]
+      ],
+      "p_chance_oriented_in_1_10": 0.5490417304677121,
+      "p_chance_written_in_1_10": 0.6912863358567143,
+      "verdict": "no candidate (oriented 2.16% hit Z_6 vs m_b/m_c is pure chance p=54.9%)"
+    },
+    "count / ratio of basis counts (Gram det)": {
+      "n_distinct_a2_counts_and_ratios": 62,
+      "a1_target": "N_gen = 3",
+      "k_pairs": 62,
+      "exact_hits_to_3": [
+        "det C(E_6)=3",
+        "A_2 arm order=3",
+        "3 gauge multiplets",
+        "ring length=3",
+        "E9_marks(3)"
+      ],
+      "best_rational_ratio_vs_3": [
+        0.25,
+        "mean|f| (9/4)",
+        2.25
+      ],
+      "note_on_17388_5": "17388/5 (=3477.6), 3325/16 (=207.8125), 39744/2375 (=16.7343) are ratio of basis counts (Gram det), NOT ratio of eigenvalues/masses.",
+      "p_chance_small_int": 0.6666666666666666,
+      "verdict": "no candidate (for basis-count ratios & new leads; integer 3 already tracked via E8 3+1 split)"
+    },
+    "dimensionless coupling & coupling ratio": {
+      "k_coupling_pairs": 6,
+      "best_coupling": [
+        0.9022407444803029,
+        "6/(3*G0-1) [maximal_body_alphaG]",
+        1.8870228185244604,
+        "y_t",
+        0.992
+      ],
+      "all_coupling_pairs": [
+        [
+          0.9022407444803029,
+          "6/(3*G0-1) [maximal_body_alphaG]",
+          1.8870228185244604,
+          "y_t",
+          0.992
+        ],
+        [
+          13.628083864530701,
+          "6/(3*G0-1) [maximal_body_alphaG]",
+          1.8870228185244604,
+          "lambda_H",
+          0.129
+        ],
+        [
+          14.99171880105475,
+          "6/(3*G0-1) [maximal_body_alphaG]",
+          1.8870228185244604,
+          "alpha_s(M_Z)",
+          0.118
+        ],
+        [
+          240.4445696302047,
+          "6/(3*G0-1) [maximal_body_alphaG]",
+          1.8870228185244604,
+          "alpha_EM(M_Z)",
+          0.007815552950371238
+        ],
+        [
+          257.59005707229517,
+          "6/(3*G0-1) [maximal_body_alphaG]",
+          1.8870228185244604,
+          "alpha_EM(0)",
+          0.007297352573756914
+        ],
+        [
+          3.1950404133429174e+38,
+          "6/(3*G0-1) [maximal_body_alphaG]",
+          1.8870228185244604,
+          "alpha_G",
+          5.9061e-39
+        ]
+      ],
+      "k_coupling_ratio_pairs": 7,
+      "best_coupling_ratio": [
+        0.2576689255048174,
+        "23/134 [sin2_thetaW_QCD_pole]",
+        0.17164179104477612,
+        "sin^2(theta_W)",
+        0.23122
+      ],
+      "verdict": "no candidate"
+    },
+    "growth rate per step": {
+      "a2_entries": [
+        "lam_10=1.17628081",
+        "lam_11=1.23039143",
+        "lam_12=1.26123096",
+        "lam_13=1.28063815",
+        "rho=1.32471795",
+        "gamma_E10=1.1380787434",
+        "gamma_E11=1.182916586"
+      ],
+      "a1_entries": "0 (n_s is a power-law spectral tilt, not a per-step growth rate)",
+      "k_pairs": 0,
+      "verdict": "no candidate"
+    },
+    "velocity tilt (|s|/t)": {
+      "a2_entries": [
+        "beta_10=0.08100095",
+        "beta_11=0.11906487",
+        "beta_12=0.14835562",
+        "sqrt(3)*beta_12=0.25695947",
+        "beta_13=0.17221902",
+        "beta_inf=0.37373865"
+      ],
+      "a1_entries": "0 (no dimensionless velocity v/c in A1; mixing angles are not tilts)",
+      "k_pairs": 0,
+      "verdict": "no candidate"
+    },
+    "lattice speed": {
+      "a2_entries": [
+        "BCC_light_speed=1/2"
+      ],
+      "a1_entries": "0 (in physical units c=1 by convention)",
+      "k_pairs": 0,
+      "verdict": "no candidate"
+    },
+    "dispersion coefficient": {
+      "a2_entries": [
+        "1/6 (Maxwell)",
+        "1/24 (scalar/vec)",
+        "1/3 (Delta_4)"
+      ],
+      "a1_entries": "0 (no measured nonzero LV dispersion coeff in A1)",
+      "k_pairs": 0,
+      "verdict": "no candidate"
+    },
+    "inertia / acceleration ratio": {
+      "a2_entries": [
+        "m cot m (-1/3, -1/45)"
+      ],
+      "a1_entries": "0",
+      "k_pairs": 0,
+      "verdict": "no candidate"
+    },
+    "Green-function / lattice constant": {
+      "a2_entries": [
+        "G0=1.39320392",
+        "1/pi=0.31830988",
+        "G_lat=0.76478154"
+      ],
+      "a1_entries": "0",
+      "k_pairs": 0,
+      "verdict": "no candidate"
+    },
+    "anisotropy coefficient": {
+      "a2_entries": [
+        "-5/16"
+      ],
+      "a1_entries": "0",
+      "k_pairs": 0,
+      "verdict": "no candidate"
+    },
+    "squared length / share / ratio of lengths": {
+      "a2_entries": [
+        "|b|^2=30",
+        "5/6",
+        "4/5, 6/5",
+        "(2/3, 1/3)",
+        "l_P=0.87451789"
+      ],
+      "a1_entries": "0 (2/9 and 1/2 already parked as Koide readings; Lambda l_Pl^2 is curvature-area)",
+      "k_pairs": 0,
+      "verdict": "no candidate"
+    },
+    "angle (unattached)": {
+      "a2_entries": [],
+      "a1_entries": "9 (CKM/PMNS/theta_QCD; 3/8,5/8 are coupling ratios; 2/9 is share product; 4,6*pi attached to GR)",
+      "k_pairs": 0,
+      "verdict": "no candidate"
+    },
+    "correlation bound / uncertainty product": {
+      "a2_entries": [
+        "2*sqrt(2) (CHSH)",
+        "1/2 (Heisenberg)"
+      ],
+      "a1_entries": "0 (standard QM bounds, no A1 constant)",
+      "k_pairs": 0,
+      "verdict": "no candidate"
+    }
+  },
+  "total_k_pairs_as_written": 203,
+  "total_k_pairs_including_oriented": 331
+}

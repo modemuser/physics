@@ -1,0 +1,77 @@
+presented braid quotients <a,b|a^p,b^p,aba=bab>: {2: 6, 3: 24, 4: 96, 5: 600}
+
+== 1. turns W_n, H_n for E6, E7, E8
+E6: {"order_W": 6, "order_H": 6, "charpoly_W": "(x - 1)*(x + 1)*(x**2 + x + 1)**2", "charpoly_H": "(x - 1)*(x + 1)*(x**2 + x + 1)**2", "same_charpoly": true, "fixed_W": [[0, 1, 1, 3, 1, 0]], "fixed_H": [[2, 3, 4, 6, 4, 2]], "random_orders_charpolys": 1, "random_orders_orders": [6], "det_W": -1, "det_H": -1}
+E7: {"order_W": 12, "order_H": 12, "charpoly_W": "(x - 1)*(x + 1)**2*(x**2 + 1)*(x**2 + x + 1)", "charpoly_H": "(x - 1)*(x + 1)**2*(x**2 + 1)*(x**2 + x + 1)", "same_charpoly": true, "fixed_W": [[1, 2, 3, 6, 3, 1, 0]], "fixed_H": [[4, 6, 8, 12, 9, 6, 3]], "random_orders_charpolys": 1, "random_orders_orders": [12], "det_W": 1, "det_H": 1}
+E8: {"order_W": 30, "order_H": 30, "charpoly_W": "(x - 1)*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)", "charpoly_H": "(x - 1)*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)", "same_charpoly": true, "fixed_W": [[3, 6, 8, 15, 10, 6, 3, 1]], "fixed_H": [[10, 15, 20, 30, 24, 18, 12, 6]], "random_orders_charpolys": 1, "random_orders_orders": [30], "det_W": -1, "det_H": -1}
+E8 W, H reproduce run1857 W, H: True True ; H = g W g^-1 (40-word g): True
+
+== 2. clocks of the same order, braid relation, group generated
+-- E6: order W 6, order H 6
+   clock p=6 (W^1, H^*): {"p": 6, "aba_bab": false, "a_binv": false, "ainv_b": false, "ainv_binv": false, "order_group": 576, "centre": 2, "derived": 96, "commute": false, "presented": null}
+   clock p=3 (W^2, H^*): {"p": 3, "aba_bab": true, "a_binv": false, "ainv_b": false, "ainv_binv": true, "order_group": 24, "centre": 2, "derived": 8, "commute": false, "presented": 24}
+   clock p=2 (W^3, H^*): {"p": 2, "aba_bab": true, "a_binv": true, "ainv_b": true, "ainv_binv": true, "order_group": 6, "centre": 1, "derived": 3, "commute": false, "presented": 6}
+-- E7: order W 12, order H 12
+   clock p=12 (W^1, H^*): {"p": 12, "aba_bab": false, "a_binv": false, "ainv_b": false, "ainv_binv": false, "order_group": 51840, "centre": 1, "derived": 25920, "commute": false, "presented": null}
+   clock p=6 (W^2, H^*): {"p": 6, "aba_bab": false, "a_binv": false, "ainv_b": false, "ainv_binv": false, "order_group": 25920, "centre": 1, "derived": 25920, "commute": false, "presented": null}
+   clock p=4 (W^3, H^*): {"p": 4, "aba_bab": true, "a_binv": false, "ainv_b": false, "ainv_binv": true, "order_group": 96, "centre": 4, "derived": 24, "commute": false, "presented": 96}
+   clock p=3 (W^4, H^*): {"p": 3, "aba_bab": true, "a_binv": false, "ainv_b": false, "ainv_binv": true, "order_group": 24, "centre": 2, "derived": 8, "commute": false, "presented": 24}
+   clock p=2 (W^6, H^*): {"p": 2, "aba_bab": false, "a_binv": false, "ainv_b": false, "ainv_binv": false, "order_group": 8, "centre": 2, "derived": 2, "commute": false, "presented": 6}
+-- E8: order W 30, order H 30
+   clock p=30 (W^1, H^*): {"p": 30, "aba_bab": false, "a_binv": false, "ainv_b": false, "ainv_binv": false, "order_group": 696729600, "centre": 2, "derived": 348364800, "commute": false, "presented": null}
+   clock p=15 (W^2, H^*): {"p": 15, "aba_bab": false, "a_binv": false, "ainv_b": false, "ainv_binv": false, "order_group": 348364800, "centre": 2, "derived": 348364800, "commute": false, "presented": null}
+   clock p=10 (W^3, H^*): {"p": 10, "aba_bab": false, "a_binv": false, "ainv_b": false, "ainv_binv": false, "order_group": 696729600, "centre": 2, "derived": 348364800, "commute": false, "presented": null}
+   clock p=6 (W^5, H^*): {"p": 6, "aba_bab": true, "a_binv": false, "ainv_b": false, "ainv_binv": true, "order_group": 144, "centre": 2, "derived": 24, "commute": false, "presented": null}
+   clock p=5 (W^6, H^*): {"p": 5, "aba_bab": true, "a_binv": false, "ainv_b": false, "ainv_binv": true, "order_group": 600, "centre": 10, "derived": 120, "commute": false, "presented": 600}
+   clock p=3 (W^10, H^*): {"p": 3, "aba_bab": true, "a_binv": false, "ainv_b": false, "ainv_binv": true, "order_group": 24, "centre": 2, "derived": 8, "commute": false, "presented": 24}
+   clock p=2 (W^15, H^*): {"p": 2, "aba_bab": true, "a_binv": true, "ainv_b": true, "ainv_binv": true, "order_group": 6, "centre": 1, "derived": 3, "commute": false, "presented": 6}
+
+== 2b/3. conjugacy-class search for braiding partners of each clock (whole class by BFS)
+   E6 clock of order 2 of W: class 36, braiding partners in class: 20, groups: {6: 20}
+   E6 clock of order 3 of W: class 480, braiding partners in class: 45, groups: {12: 27, 24: 18}
+   E6 clock of order 2 of H: class 36, braiding partners in class: 20, groups: {6: 20}
+   E6 clock of order 3 of H: class 480, braiding partners in class: 45, groups: {24: 18, 12: 27}
+   E7 clock of order 2 of W: class 945, braiding partners in class: 160, groups: {6: 160}
+   E7 clock of order 3 of W: class 672, braiding partners in class: 135, groups: {24: 90, 12: 45}
+   E7 clock of order 4 of W: class 7560, braiding partners in class: 128, groups: {24: 80, 96: 48}
+   E7 clock of order 2 of H: class 945, braiding partners in class: 160, groups: {6: 160}
+   E7 clock of order 3 of H: class 672, braiding partners in class: 135, groups: {24: 90, 12: 45}
+   E7 clock of order 4 of H: class 7560, braiding partners in class: 128, groups: {96: 48, 24: 80}
+E6: W, H same characteristic polynomial: True; orders 6, 6
+E6: class of W has 1440 elements; H in the class of W: True
+E7: W, H same characteristic polynomial: True; orders 12, 12
+E7: |W(E7)| = 2903040
+
+== 4. E7 inside E8 (roots orthogonal to theta; nodes 1..7)
+roots orth to theta: 126 (126 + 2 for +-theta? includes none of them): pair +1: 56 pair -1: 56 +-theta: 2
+W_7^1 (order 12) embedded in E8: {"order": 12, "commutes_s_theta": true, "fixes_theta": true, "cycles_on_plus56": {"2": 2, "4": 4, "6": 2, "12": 2}, "cycles_on_minus56": {"2": 2, "4": 4, "6": 2, "12": 2}, "cycles_on_126": {"2": 1, "3": 4, "4": 7, "6": 2, "12": 6}, "charpoly_8": "(x - 1)**2*(x + 1)**2*(x**2 + 1)*(x**2 + x + 1)", "square_acts_as_minus1_on_odd": null}
+W_7^2 (order 6) embedded in E8: {"order": 6, "commutes_s_theta": true, "fixes_theta": true, "cycles_on_plus56": {"1": 4, "2": 8, "3": 4, "6": 4}, "cycles_on_minus56": {"1": 4, "2": 8, "3": 4, "6": 4}, "cycles_on_126": {"1": 2, "2": 14, "3": 8, "6": 12}, "charpoly_8": "(x - 1)**4*(x + 1)**2*(x**2 + x + 1)", "square_acts_as_minus1_on_odd": null}
+W_7^3 (order 4) embedded in E8: {"order": 4, "commutes_s_theta": true, "fixes_theta": true, "cycles_on_plus56": {"2": 8, "4": 10}, "cycles_on_minus56": {"2": 8, "4": 10}, "cycles_on_126": {"1": 12, "2": 7, "4": 25}, "charpoly_8": "(x - 1)**4*(x + 1)**2*(x**2 + 1)", "square_acts_as_minus1_on_odd": false}
+W_7^4 (order 3) embedded in E8: {"order": 3, "commutes_s_theta": true, "fixes_theta": true, "cycles_on_plus56": {"1": 20, "3": 12}, "cycles_on_minus56": {"1": 20, "3": 12}, "cycles_on_126": {"1": 30, "3": 32}, "charpoly_8": "(x - 1)**6*(x**2 + x + 1)", "square_acts_as_minus1_on_odd": null}
+W_7^6 (order 2) embedded in E8: {"order": 2, "commutes_s_theta": true, "fixes_theta": true, "cycles_on_plus56": {"1": 16, "2": 20}, "cycles_on_minus56": {"1": 16, "2": 20}, "cycles_on_126": {"1": 26, "2": 50}, "charpoly_8": "(x - 1)**6*(x + 1)**2", "square_acts_as_minus1_on_odd": null}
+H_7^1 (order 12) embedded in E8: {"order": 12, "commutes_s_theta": true, "fixes_theta": true, "cycles_on_plus56": {"2": 2, "4": 4, "6": 2, "12": 2}, "cycles_on_minus56": {"2": 2, "4": 4, "6": 2, "12": 2}, "cycles_on_126": {"2": 1, "3": 4, "4": 7, "6": 2, "12": 6}, "charpoly_8": "(x - 1)**2*(x + 1)**2*(x**2 + 1)*(x**2 + x + 1)", "square_acts_as_minus1_on_odd": null}
+H_7^2 (order 6) embedded in E8: {"order": 6, "commutes_s_theta": true, "fixes_theta": true, "cycles_on_plus56": {"1": 4, "2": 8, "3": 4, "6": 4}, "cycles_on_minus56": {"1": 4, "2": 8, "3": 4, "6": 4}, "cycles_on_126": {"1": 2, "2": 14, "3": 8, "6": 12}, "charpoly_8": "(x - 1)**4*(x + 1)**2*(x**2 + x + 1)", "square_acts_as_minus1_on_odd": null}
+H_7^3 (order 4) embedded in E8: {"order": 4, "commutes_s_theta": true, "fixes_theta": true, "cycles_on_plus56": {"2": 8, "4": 10}, "cycles_on_minus56": {"2": 8, "4": 10}, "cycles_on_126": {"1": 12, "2": 7, "4": 25}, "charpoly_8": "(x - 1)**4*(x + 1)**2*(x**2 + 1)", "square_acts_as_minus1_on_odd": false}
+H_7^4 (order 3) embedded in E8: {"order": 3, "commutes_s_theta": true, "fixes_theta": true, "cycles_on_plus56": {"1": 20, "3": 12}, "cycles_on_minus56": {"1": 20, "3": 12}, "cycles_on_126": {"1": 30, "3": 32}, "charpoly_8": "(x - 1)**6*(x**2 + x + 1)", "square_acts_as_minus1_on_odd": null}
+H_7^6 (order 2) embedded in E8: {"order": 2, "commutes_s_theta": true, "fixes_theta": true, "cycles_on_plus56": {"1": 16, "2": 20}, "cycles_on_minus56": {"1": 16, "2": 20}, "cycles_on_126": {"1": 26, "2": 50}, "charpoly_8": "(x - 1)**6*(x + 1)**2", "square_acts_as_minus1_on_odd": null}
+W8^15 is the reflection in the roots (+-): [(np.int64(-1), np.int64(-2), np.int64(-2), np.int64(-3), np.int64(-2), np.int64(-2), np.int64(-1), np.int64(-1)), (np.int64(1), np.int64(2), np.int64(2), np.int64(3), np.int64(2), np.int64(2), np.int64(1), np.int64(1))]
+roots orthogonal to gamma: 126
+W8^1: preserves the 126 roots orth to gamma: True; order there 15
+W8^2: preserves the 126 roots orth to gamma: True; order there 15
+W8^3: preserves the 126 roots orth to gamma: True; order there 5
+W8^5: preserves the 126 roots orth to gamma: True; order there 3
+W8^15: preserves the 126 roots orth to gamma: True; order there 1
+orders of W8^k on the 126 (k with W8^k preserving it): {15: 16, 5: 8, 3: 4, 1: 1}
+
+== 5. the ladder
+{"E": 6, "arms_finite": [2, 3, 3], "arms_affine": [3, 3, 3], "recip_sum_affine": "1", "order_W": 6, "order_H": 6, "clocks": {"6": {"braid": false, "group": 576}, "3": {"braid": true, "group": 24}, "2": {"braid": true, "group": 6}}}
+{"E": 7, "arms_finite": [2, 3, 4], "arms_affine": [2, 4, 4], "recip_sum_affine": "1", "order_W": 12, "order_H": 12, "clocks": {"12": {"braid": false, "group": 51840}, "6": {"braid": false, "group": 25920}, "4": {"braid": true, "group": 96}, "3": {"braid": true, "group": 24}, "2": {"braid": false, "group": 8}}}
+{"E": 8, "arms_finite": [2, 3, 5], "arms_affine": [2, 3, 6], "recip_sum_affine": "1", "order_W": 30, "order_H": 30, "clocks": {"30": {"braid": false, "group": 696729600}, "15": {"braid": false, "group": 348364800}, "10": {"braid": false, "group": 696729600}, "6": {"braid": true, "group": 144}, "5": {"braid": true, "group": 600}, "3": {"braid": true, "group": 24}, "2": {"braid": true, "group": 6}}}
+
+== 5b. E9 = affine E8 (exploratory)
+affine product of the nine reflections: order None (None = no finite order below 200); linear part order 30 translation of its 30th power: [3, 6, 8, 15, 10, 6, 3, 1]
+affine hub-less product (A1+A2+A5, 8 reflections): order 6 linear order 6 linear charpoly (x + 1)**2*(x**2 - x + 1)*(x**2 + x + 1)**2
+conjugates b = t a t^-1 (t a root) braiding with a (order-6 affine hub-less Coxeter element): 0
+conjugates of a by words of <= 6 affine reflections (cap ~150000): 1506 of which braid with a: 5
+groups <a,b> for braiding pairs (size or 'cap6000', rank of translation span): {(18, 0): 2, (24, 0): 3}
+W~^5, H~^5 (affine) : orders (None=infinite): None

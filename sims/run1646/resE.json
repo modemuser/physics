@@ -1,0 +1,15 @@
+{
+ "forward_sigma2.0": 0.5038275133506257,
+ "backward_sigma2.0": 0.5038275133506258,
+ "uniform_sigma2.0": 0.007690239231309699,
+ "antisym w_sigma2.0": 0.9999647874699417,
+ "one link_sigma2.0": 0.7519225598078273,
+ "forward_sigma4.0": 0.5307481213518904,
+ "backward_sigma4.0": 0.5307481213518908,
+ "uniform_sigma4.0": 0.06149839200853152,
+ "antisym w_sigma4.0": 0.9999978506952495,
+ "one link_sigma4.0": 0.765376341455996,
+ "one link, one place": 0.7500019073486328,
+ "uniform, one place": 7.62939453124988e-06,
+ "forward, one place": 0.4363556573124937
+}

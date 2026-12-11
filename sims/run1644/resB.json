@@ -1,0 +1,129 @@
+{
+ "turn_th0.3_counts_at_exp(i th),-exp(i th)": [
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "turn_th0.7_counts_at_exp(i th),-exp(i th)": [
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "turn_th1.2_counts_at_exp(i th),-exp(i th)": [
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "turn_th0.3_moving_cosE": [
+  0.7950524446165582,
+  0.7950524446165582
+ ],
+ "turn_th0.3_cos(th)*C": 0.7950524446165581,
+ "turn_th0.7_moving_cosE": [
+  0.6365188157975378,
+  0.6365188157975378
+ ],
+ "turn_th0.7_cos(th)*C": 0.6365188157975377,
+ "mobile_rank_random_p": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2
+ ],
+ "d1_frozen_share_single_link_mean_over_grid": [
+  0.5002170138888888,
+  0.5002170138888896,
+  0.5002170138888887,
+  0.5002170138888894
+ ],
+ "d1_(q-2)/q": 0.5,
+ "d2_frozen_share_single_link_mean_over_grid": [
+  0.6666907793209944,
+  0.6666907793209954,
+  0.6666907793209956,
+  0.6666907793209945,
+  0.6666907793209954,
+  0.6666907793209956
+ ],
+ "d2_(q-2)/q": 0.6666666666666666,
+ "d3_frozen_share_single_link_mean_over_grid": [
+  0.7500065077051286,
+  0.7500065077051287,
+  0.7500065077051291,
+  0.7500065077051288,
+  0.7500065077051284,
+  0.7500065077051287,
+  0.7500065077051291,
+  0.7500065077051288
+ ],
+ "d3_(q-2)/q": 0.75,
+ "frozen_single_link_total_weight": 0.7500038146972656,
+ "frozen_weight_places_within_0_cubes_(space-projected_r,all_w_images)": 0.6429400869615123,
+ "frozen_weight_places_within_0.5_cubes_(space-projected_r,all_w_images)": 0.6429400869615123,
+ "frozen_weight_places_within_1.0_cubes_(space-projected_r,all_w_images)": 0.6879733418224397,
+ "frozen_weight_places_within_1.5_cubes_(space-projected_r,all_w_images)": 0.7333761082490304,
+ "frozen_weight_places_within_2.0_cubes_(space-projected_r,all_w_images)": 0.7479720508214398,
+ "frozen_weight_places_within_3.0_cubes_(space-projected_r,all_w_images)": 0.7496882503932768,
+ "frozen_weight_graph_dist<=0": 0.6428807708034258,
+ "frozen_weight_graph_dist<=1": 0.6428807708034258,
+ "frozen_weight_graph_dist<=2": 0.7469648658229973,
+ "frozen_weight_graph_dist<=3": 0.7469648658229973,
+ "frozen_weight_graph_dist<=4": 0.749534661243999,
+ "frozen_weight_graph_dist<=5": 0.7495346612439991,
+ "frozen_weight_graph_dist<=6": 0.7498750371402674
+}

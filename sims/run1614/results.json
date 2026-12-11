@@ -1,0 +1,260 @@
+{
+ "pocket_E13": {
+  "charpoly_T13": "(x+1)(x^4+1)(x^8-x^5-x^4-x^3+1)",
+  "V_gram": [
+   [
+    "4",
+    "-3",
+    "-2",
+    "1"
+   ],
+   [
+    "-3",
+    "6",
+    "-2",
+    "-2"
+   ],
+   [
+    "-2",
+    "-2",
+    "8",
+    "-4"
+   ],
+   [
+    "1",
+    "-2",
+    "-4",
+    "10"
+   ]
+  ],
+  "detV": 196,
+  "signature_V": [
+   4,
+   0,
+   0
+  ],
+  "T_on_V": [
+   [
+    "1",
+    "-2",
+    "2",
+    "0"
+   ],
+   [
+    "1",
+    "-1",
+    "1",
+    "0"
+   ],
+   [
+    "1",
+    "-1",
+    "1",
+    "-1"
+   ],
+   [
+    "0",
+    "0",
+    "1",
+    "-1"
+   ]
+  ],
+  "minpoly": "x^4+1",
+  "rational_canonical": "companion of x^4+1 (cyclic vector e1)",
+  "zero_nodes": [
+   6
+  ],
+  "support_nodes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ]
+ },
+ "V_vs_E8perp": {
+  "dim_V_cap_M4": 0,
+  "dim_V_cap_E8": 0,
+  "E8_pairing_rank_on_V": 4,
+  "V_proj_E8_gram_det": 80,
+  "V_proj_M4_gram": [
+   [
+    2,
+    -2,
+    0,
+    0
+   ],
+   [
+    -2,
+    2,
+    -1,
+    0
+   ],
+   [
+    0,
+    -1,
+    2,
+    -1
+   ],
+   [
+    0,
+    0,
+    -1,
+    2
+   ]
+  ],
+  "V_proj_M4_det": -4,
+  "V_proj_M4_signature": [
+   3,
+   1,
+   0
+  ]
+ },
+ "M4": {
+  "gram_det": -4,
+  "signature": [
+   4,
+   1
+  ],
+  "null_links_gram": "I-J (5 links)",
+  "T_preserves_M4": false,
+  "T_n_j_E8_component": "c_j*(w7-w8), c=(1,1,1,1,0), norm 2 vector [2,3,4,6,5,4,3,1]"
+ },
+ "M3": {
+  "gram_det": -3,
+  "signature": [
+   3,
+   1
+  ],
+  "T12_preserves_M3": false,
+  "c": [
+   3,
+   1,
+   1,
+   1
+  ],
+  "T12_charpoly": "(x^2+x+1)(x^10-x^8-x^5-x^2+1)"
+ },
+ "largest_T_invariant_subspace_of_M": {
+  "E12": 0,
+  "E13": 0
+ },
+ "rungs": [
+  {
+   "N": 9,
+   "m": 5,
+   "dim": 4,
+   "det": 125,
+   "sig": [
+    4,
+    0,
+    0
+   ],
+   "zero_nodes": [
+    5
+   ],
+   "order_T_on_V": 5,
+   "T_half_is_minusI": null,
+   "angles_in_units_of_pi": [
+    "2/5",
+    "4/5"
+   ],
+   "E8_pairing_rank": 4
+  },
+  {
+   "N": 13,
+   "m": 8,
+   "dim": 4,
+   "det": 196,
+   "sig": [
+    4,
+    0,
+    0
+   ],
+   "zero_nodes": [
+    6
+   ],
+   "order_T_on_V": 8,
+   "T_half_is_minusI": true,
+   "angles_in_units_of_pi": [
+    "1/4",
+    "3/4"
+   ],
+   "E8_pairing_rank": 4
+  },
+  {
+   "N": 18,
+   "m": 12,
+   "dim": 4,
+   "det": 676,
+   "sig": [
+    4,
+    0,
+    0
+   ],
+   "zero_nodes": [
+    7
+   ],
+   "order_T_on_V": 12,
+   "T_half_is_minusI": true,
+   "angles_in_units_of_pi": [
+    "1/6",
+    "5/6"
+   ],
+   "E8_pairing_rank": 4
+  },
+  {
+   "N": 25,
+   "m": 18,
+   "dim": 6,
+   "det": 15987,
+   "sig": [
+    6,
+    0,
+    0
+   ],
+   "zero_nodes": [
+    8
+   ],
+   "order_T_on_V": 18,
+   "T_half_is_minusI": true,
+   "angles_in_units_of_pi": [
+    "1/9",
+    "5/9",
+    "7/9"
+   ],
+   "E8_pairing_rank": 6
+  },
+  {
+   "N": 38,
+   "m": 30,
+   "dim": 8,
+   "det": 2927521,
+   "sig": [
+    8,
+    0,
+    0
+   ],
+   "zero_nodes": [
+    9
+   ],
+   "order_T_on_V": 30,
+   "T_half_is_minusI": true,
+   "angles_in_units_of_pi": [
+    "1/15",
+    "7/15",
+    "11/15",
+    "13/15"
+   ],
+   "E8_pairing_rank": 8
+  }
+ ],
+ "note": "signature of V is (4,0,0), NOT (3,1) as in the task statement; the (3,1) lives on V's projection into M4 (Gram det -4)"
+}

@@ -1,0 +1,2411 @@
+{
+ "setup": "24 + 24 + 192; the first four's roots are 24 quaternions closed under the product",
+ "P1_copies": {
+  "(1, 0, 0)": {
+   "n": 16,
+   "distinct": 16,
+   "all_half": true,
+   "hand_plus": 8,
+   "blocks": [
+    1,
+    2
+   ]
+  },
+  "(-1, 0, 0)": {
+   "n": 16,
+   "distinct": 16,
+   "all_half": true,
+   "hand_plus": 8,
+   "blocks": [
+    1,
+    2
+   ]
+  },
+  "(1, 1, 0)": {
+   "n": 16,
+   "distinct": 16,
+   "all_half": true,
+   "hand_plus": 8,
+   "blocks": [
+    1,
+    2
+   ]
+  },
+  "(-1, -1, 0)": {
+   "n": 16,
+   "distinct": 16,
+   "all_half": true,
+   "hand_plus": 8,
+   "blocks": [
+    1,
+    2
+   ]
+  },
+  "(1, 1, 1)": {
+   "n": 16,
+   "distinct": 16,
+   "all_half": true,
+   "hand_plus": 8,
+   "blocks": [
+    1,
+    2
+   ]
+  },
+  "(-1, -1, -1)": {
+   "n": 16,
+   "distinct": 16,
+   "all_half": true,
+   "hand_plus": 8,
+   "blocks": [
+    1,
+    2
+   ]
+  },
+  "(-3, -2, -1)": {
+   "n": 16,
+   "distinct": 16,
+   "all_half": true,
+   "hand_plus": 8,
+   "blocks": [
+    1,
+    2
+   ]
+  },
+  "(3, 2, 1)": {
+   "n": 16,
+   "distinct": 16,
+   "all_half": true,
+   "hand_plus": 8,
+   "blocks": [
+    1,
+    2
+   ]
+  }
+ },
+ "P1_block_sizes": {
+  "0": 64,
+  "1": 64,
+  "2": 64
+ },
+ "P1_copies_cover_blocks_1_2": true,
+ "frames_as_quaternions": {
+  "F_v0": [
+   [
+    "1/2",
+    "0",
+    "1/2",
+    "0"
+   ],
+   [
+    "1/2",
+    "0",
+    "-1/2",
+    "0"
+   ],
+   [
+    "0",
+    "-1/2",
+    "0",
+    "1/2"
+   ],
+   [
+    "0",
+    "1/2",
+    "0",
+    "1/2"
+   ]
+  ],
+  "F_v1": [
+   [
+    "0",
+    "1/2",
+    "1/2",
+    "0"
+   ],
+   [
+    "0",
+    "1/2",
+    "-1/2",
+    "0"
+   ],
+   [
+    "-1/2",
+    "0",
+    "0",
+    "1/2"
+   ],
+   [
+    "1/2",
+    "0",
+    "0",
+    "1/2"
+   ]
+  ],
+  "F_v2": [
+   [
+    "1/2",
+    "-1/2",
+    "0",
+    "0"
+   ],
+   [
+    "1/2",
+    "1/2",
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "1/2",
+    "1/2"
+   ],
+   [
+    "0",
+    "0",
+    "-1/2",
+    "1/2"
+   ]
+  ]
+ },
+ "P10_mirrors_of_first_four_on_F_v0": {
+  "exchanges two and flips both": 12,
+  "exchanges two": 12
+ },
+ "hop_mirrors(place_to_half)": {
+  "('1/2', '-1/2', '-1/2', '-1/2')": {
+   "F_v0_wires_to": [
+    "-4",
+    "+2",
+    "+3",
+    "-1"
+   ],
+   "copies_kept": 8,
+   "hand_kept": 128
+  },
+  "('1/2', '1/2', '-1/2', '-1/2')": {
+   "F_v0_wires_to": [
+    "-3",
+    "+2",
+    "-1",
+    "+4"
+   ],
+   "copies_kept": 8,
+   "hand_kept": 128
+  },
+  "('1/2', '-1/2', '1/2', '1/2')": {
+   "F_v0_wires_to": [
+    "+1",
+    "+3",
+    "+2",
+    "+4"
+   ],
+   "copies_kept": 8,
+   "hand_kept": 128
+  },
+  "('1/2', '1/2', '1/2', '1/2')": {
+   "F_v0_wires_to": [
+    "+1",
+    "+4",
+    "+3",
+    "+2"
+   ],
+   "copies_kept": 8,
+   "hand_kept": 128
+  },
+  "('1/2', '-1/2', '1/2', '-1/2')": {
+   "F_v0_wires_to": [
+    "+1",
+    "-4",
+    "+3",
+    "-2"
+   ],
+   "copies_kept": 8,
+   "hand_kept": 128
+  },
+  "('1/2', '1/2', '1/2', '-1/2')": {
+   "F_v0_wires_to": [
+    "+1",
+    "-3",
+    "-2",
+    "+4"
+   ],
+   "copies_kept": 8,
+   "hand_kept": 128
+  },
+  "('1/2', '-1/2', '-1/2', '1/2')": {
+   "F_v0_wires_to": [
+    "+3",
+    "+2",
+    "+1",
+    "+4"
+   ],
+   "copies_kept": 8,
+   "hand_kept": 128
+  },
+  "('1/2', '1/2', '-1/2', '1/2')": {
+   "F_v0_wires_to": [
+    "+4",
+    "+2",
+    "+3",
+    "+1"
+   ],
+   "copies_kept": 8,
+   "hand_kept": 128
+  }
+ },
+ "P7_wire_flips": {
+  "F1_alone": false,
+  "F1_with_S1": {
+   "map_of_240": true,
+   "copies_kept": 8,
+   "hand_exchanged": 128
+  },
+  "F1_with_S2": {
+   "map_of_240": true,
+   "copies_kept": 0,
+   "hand_exchanged": 128
+  },
+  "F1_with_S3": {
+   "map_of_240": true,
+   "copies_kept": 0,
+   "hand_exchanged": 128
+  },
+  "F1_with_S4": {
+   "map_of_240": true,
+   "copies_kept": 0,
+   "hand_exchanged": 128
+  },
+  "F2_alone": false,
+  "F2_with_S1": {
+   "map_of_240": true,
+   "copies_kept": 8,
+   "hand_exchanged": 128
+  },
+  "F2_with_S2": {
+   "map_of_240": true,
+   "copies_kept": 0,
+   "hand_exchanged": 128
+  },
+  "F2_with_S3": {
+   "map_of_240": true,
+   "copies_kept": 0,
+   "hand_exchanged": 128
+  },
+  "F2_with_S4": {
+   "map_of_240": true,
+   "copies_kept": 0,
+   "hand_exchanged": 128
+  },
+  "F3_alone": false,
+  "F3_with_S1": {
+   "map_of_240": true,
+   "copies_kept": 8,
+   "hand_exchanged": 128
+  },
+  "F3_with_S2": {
+   "map_of_240": true,
+   "copies_kept": 0,
+   "hand_exchanged": 128
+  },
+  "F3_with_S3": {
+   "map_of_240": true,
+   "copies_kept": 0,
+   "hand_exchanged": 128
+  },
+  "F3_with_S4": {
+   "map_of_240": true,
+   "copies_kept": 0,
+   "hand_exchanged": 128
+  },
+  "F4_alone": false,
+  "F4_with_S1": {
+   "map_of_240": true,
+   "copies_kept": 8,
+   "hand_exchanged": 128
+  },
+  "F4_with_S2": {
+   "map_of_240": true,
+   "copies_kept": 0,
+   "hand_exchanged": 128
+  },
+  "F4_with_S3": {
+   "map_of_240": true,
+   "copies_kept": 0,
+   "hand_exchanged": 128
+  },
+  "F4_with_S4": {
+   "map_of_240": true,
+   "copies_kept": 0,
+   "hand_exchanged": 128
+  }
+ },
+ "P7_flips_with_S1_commute": true,
+ "P7_mass_is_product_of_flips(F wires, 0-based, each with S1)": [
+  [
+   1,
+   2,
+   3
+  ]
+ ],
+ "P7_single_flip_as_two_block0_mirrors": true,
+ "TABLE": {
+  "place_rule": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "S_v0_wires_to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "place_and_axes_to": [
+    [
+     "-1/2",
+     "0",
+     "0",
+     "1/2"
+    ],
+    [
+     "0",
+     "-1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "-1",
+     "0"
+    ],
+    [
+     "1/2",
+     "0",
+     "0",
+     "-1/2"
+    ]
+   ],
+   "copies_kept_of_8": 0,
+   "hand_kept_of_128": 72,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 32,
+    "0": 32,
+    "S": 12,
+    "1": 40,
+    "F": 12
+   },
+   "acts_on_patterns_alone": false,
+   "detail": {
+    "2->2 mirror copy": 32,
+    "2->0": 32,
+    "1->S": 12,
+    "1->1 mirror copy": 38,
+    "1->1 same copy": 2,
+    "1->F": 12
+   }
+  },
+  "mass_pairing": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "+1",
+    "-2",
+    "-3",
+    "-4"
+   ],
+   "S_v0_wires_to": [
+    "-1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "-1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "-1"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 0,
+   "hand_exchanged_of_128": 128,
+   "images_by_block": {
+    "1": 64,
+    "2": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "+---",
+    "+++-": "+--+",
+    "++-+": "+-+-",
+    "++--": "+-++",
+    "+-++": "++--",
+    "+-+-": "++-+",
+    "+--+": "+++-",
+    "+---": "++++",
+    "-+++": "----",
+    "-++-": "---+",
+    "-+-+": "--+-",
+    "-+--": "--++",
+    "--++": "-+--",
+    "--+-": "-+-+",
+    "---+": "-++-",
+    "----": "-+++"
+   },
+   "fifth_wire_to": "minus",
+   "on_first_four_roots": {
+    "to_opposite": 12,
+    "to_right_angle": 12,
+    "kept": 0,
+    "other": 0
+   },
+   "keeps_first_four": true,
+   "partner_pairing": [
+    0
+   ],
+   "frames_to": {
+    "F_v0": "F_v0",
+    "F_v1": "F_v2",
+    "F_v2": "F_v1"
+   }
+  },
+  "N (turning round of the first four)": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "-1",
+    "-2",
+    "-3",
+    "-4"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "-1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "-1",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "-1"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 128,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 64,
+    "1": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "----",
+    "+++-": "---+",
+    "++-+": "--+-",
+    "++--": "--++",
+    "+-++": "-+--",
+    "+-+-": "-+-+",
+    "+--+": "-++-",
+    "+---": "-+++",
+    "-+++": "+---",
+    "-++-": "+--+",
+    "-+-+": "+-+-",
+    "-+--": "+-++",
+    "--++": "++--",
+    "--+-": "++-+",
+    "---+": "+++-",
+    "----": "++++"
+   }
+  },
+  "L_i": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "+4",
+    "-3",
+    "+2",
+    "-1"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "-1",
+     "0"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 128,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 64,
+    "1": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "-+-+",
+    "+++-": "++-+",
+    "++-+": "---+",
+    "++--": "+--+",
+    "+-++": "-+++",
+    "+-+-": "++++",
+    "+--+": "--++",
+    "+---": "+-++",
+    "-+++": "-+--",
+    "-++-": "++--",
+    "-+-+": "----",
+    "-+--": "+---",
+    "--++": "-++-",
+    "--+-": "+++-",
+    "---+": "--+-",
+    "----": "+-+-"
+   },
+   "frames_to": {
+    "F_v0": "F_v0",
+    "F_v1": "F_v1",
+    "F_v2": "F_v2"
+   }
+  },
+  "R_i": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "-3",
+    "+4",
+    "+1",
+    "-2"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "-1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 128,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 64,
+    "1": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "+--+",
+    "+++-": "++-+",
+    "++-+": "---+",
+    "++--": "-+-+",
+    "+-++": "+---",
+    "+-+-": "++--",
+    "+--+": "----",
+    "+---": "-+--",
+    "-+++": "+-++",
+    "-++-": "++++",
+    "-+-+": "--++",
+    "-+--": "-+++",
+    "--++": "+-+-",
+    "--+-": "+++-",
+    "---+": "--+-",
+    "----": "-++-"
+   },
+   "frames_to": {
+    "F_v0": "F_v0",
+    "F_v1": "F_v1",
+    "F_v2": "F_v2"
+   }
+  },
+  "L_j": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "-2",
+    "+1",
+    "+4",
+    "-3"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "-1"
+    ],
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 128,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 64,
+    "1": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "+--+",
+    "+++-": "+-++",
+    "++-+": "+---",
+    "++--": "+-+-",
+    "+-++": "---+",
+    "+-+-": "--++",
+    "+--+": "----",
+    "+---": "--+-",
+    "-+++": "++-+",
+    "-++-": "++++",
+    "-+-+": "++--",
+    "-+--": "+++-",
+    "--++": "-+-+",
+    "--+-": "-+++",
+    "---+": "-+--",
+    "----": "-++-"
+   },
+   "frames_to": {
+    "F_v0": "F_v0",
+    "F_v1": "F_v1",
+    "F_v2": "F_v2"
+   }
+  },
+  "R_j": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "-2",
+    "+1",
+    "-4",
+    "+3"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "-1",
+     "0",
+     "0"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 128,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 64,
+    "1": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "+-+-",
+    "+++-": "+---",
+    "++-+": "+-++",
+    "++--": "+--+",
+    "+-++": "--+-",
+    "+-+-": "----",
+    "+--+": "--++",
+    "+---": "---+",
+    "-+++": "+++-",
+    "-++-": "++--",
+    "-+-+": "++++",
+    "-+--": "++-+",
+    "--++": "-++-",
+    "--+-": "-+--",
+    "---+": "-+++",
+    "----": "-+-+"
+   },
+   "frames_to": {
+    "F_v0": "F_v0",
+    "F_v1": "F_v1",
+    "F_v2": "F_v2"
+   }
+  },
+  "L_k": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "+3",
+    "+4",
+    "-1",
+    "-2"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "-1",
+     "0",
+     "0"
+    ],
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 128,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 64,
+    "1": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "--++",
+    "+++-": "-+++",
+    "++-+": "+-++",
+    "++--": "++++",
+    "+-++": "--+-",
+    "+-+-": "-++-",
+    "+--+": "+-+-",
+    "+---": "+++-",
+    "-+++": "---+",
+    "-++-": "-+-+",
+    "-+-+": "+--+",
+    "-+--": "++-+",
+    "--++": "----",
+    "--+-": "-+--",
+    "---+": "+---",
+    "----": "++--"
+   },
+   "frames_to": {
+    "F_v0": "F_v0",
+    "F_v1": "F_v1",
+    "F_v2": "F_v2"
+   }
+  },
+  "R_k": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "+4",
+    "+3",
+    "-2",
+    "-1"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "-1",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 128,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 64,
+    "1": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "--++",
+    "+++-": "+-++",
+    "++-+": "-+++",
+    "++--": "++++",
+    "+-++": "---+",
+    "+-+-": "+--+",
+    "+--+": "-+-+",
+    "+---": "++-+",
+    "-+++": "--+-",
+    "-++-": "+-+-",
+    "-+-+": "-++-",
+    "-+--": "+++-",
+    "--++": "----",
+    "--+-": "+---",
+    "---+": "-+--",
+    "----": "++--"
+   },
+   "frames_to": {
+    "F_v0": "F_v0",
+    "F_v1": "F_v1",
+    "F_v2": "F_v2"
+   }
+  },
+  "chi -> i chi i": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "-2",
+    "-1",
+    "+4",
+    "+3"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "-1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "1"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 128,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 64,
+    "1": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "--++",
+    "+++-": "---+",
+    "++-+": "--+-",
+    "++--": "----",
+    "+-++": "+-++",
+    "+-+-": "+--+",
+    "+--+": "+-+-",
+    "+---": "+---",
+    "-+++": "-+++",
+    "-++-": "-+-+",
+    "-+-+": "-++-",
+    "-+--": "-+--",
+    "--++": "++++",
+    "--+-": "++-+",
+    "---+": "+++-",
+    "----": "++--"
+   },
+   "square_is_one": true,
+   "two_mirrors_at_right_angles": [
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "-1",
+     "0",
+     "0"
+    ]
+   ]
+  },
+  "chi -> i chi j": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "+3",
+    "+4",
+    "+1",
+    "+2"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "-1",
+     "0"
+    ],
+    [
+     "0",
+     "-1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "0"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 128,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 64,
+    "1": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "++++",
+    "+++-": "+-++",
+    "++-+": "-+++",
+    "++--": "--++",
+    "+-++": "+++-",
+    "+-+-": "+-+-",
+    "+--+": "-++-",
+    "+---": "--+-",
+    "-+++": "++-+",
+    "-++-": "+--+",
+    "-+-+": "-+-+",
+    "-+--": "---+",
+    "--++": "++--",
+    "--+-": "+---",
+    "---+": "-+--",
+    "----": "----"
+   },
+   "square_is_one": true,
+   "two_mirrors_at_right_angles": [
+    [
+     "1/2",
+     "-1/2",
+     "-1/2",
+     "-1/2"
+    ],
+    [
+     "1/2",
+     "1/2",
+     "1/2",
+     "-1/2"
+    ]
+   ]
+  },
+  "chi -> i chi k": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "-1",
+    "+2",
+    "+3",
+    "-4"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "0",
+     "0",
+     "-1",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "-1"
+    ],
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "-1",
+     "0",
+     "0"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 128,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 64,
+    "1": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "-++-",
+    "+++-": "-+++",
+    "++-+": "-+--",
+    "++--": "-+-+",
+    "+-++": "--+-",
+    "+-+-": "--++",
+    "+--+": "----",
+    "+---": "---+",
+    "-+++": "+++-",
+    "-++-": "++++",
+    "-+-+": "++--",
+    "-+--": "++-+",
+    "--++": "+-+-",
+    "--+-": "+-++",
+    "---+": "+---",
+    "----": "+--+"
+   },
+   "square_is_one": true,
+   "two_mirrors_at_right_angles": [
+    [
+     "-1/2",
+     "-1/2",
+     "-1/2",
+     "-1/2"
+    ],
+    [
+     "1/2",
+     "-1/2",
+     "1/2",
+     "-1/2"
+    ]
+   ]
+  },
+  "chi -> j chi i": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "-4",
+    "-3",
+    "-2",
+    "-1"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "0",
+     "0",
+     "0",
+     "-1"
+    ],
+    [
+     "0",
+     "0",
+     "-1",
+     "0"
+    ],
+    [
+     "0",
+     "-1",
+     "0",
+     "0"
+    ],
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 128,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 64,
+    "1": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "----",
+    "+++-": "+---",
+    "++-+": "-+--",
+    "++--": "++--",
+    "+-++": "--+-",
+    "+-+-": "+-+-",
+    "+--+": "-++-",
+    "+---": "+++-",
+    "-+++": "---+",
+    "-++-": "+--+",
+    "-+-+": "-+-+",
+    "-+--": "++-+",
+    "--++": "--++",
+    "--+-": "+-++",
+    "---+": "-+++",
+    "----": "++++"
+   },
+   "square_is_one": true,
+   "two_mirrors_at_right_angles": [
+    [
+     "-1/2",
+     "-1/2",
+     "-1/2",
+     "-1/2"
+    ],
+    [
+     "-1/2",
+     "1/2",
+     "1/2",
+     "-1/2"
+    ]
+   ]
+  },
+  "chi -> j chi j": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "-1",
+    "-2",
+    "+3",
+    "+4"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "-1",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "1"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 128,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 64,
+    "1": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "--++",
+    "+++-": "--+-",
+    "++-+": "---+",
+    "++--": "----",
+    "+-++": "-+++",
+    "+-+-": "-++-",
+    "+--+": "-+-+",
+    "+---": "-+--",
+    "-+++": "+-++",
+    "-++-": "+-+-",
+    "-+-+": "+--+",
+    "-+--": "+---",
+    "--++": "++++",
+    "--+-": "+++-",
+    "---+": "++-+",
+    "----": "++--"
+   },
+   "square_is_one": true,
+   "two_mirrors_at_right_angles": [
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ]
+   ]
+  },
+  "chi -> j chi k": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "-3",
+    "+4",
+    "-1",
+    "+2"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "-1"
+    ],
+    [
+     "0",
+     "0",
+     "-1",
+     "0"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 128,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 64,
+    "1": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "-+-+",
+    "+++-": "---+",
+    "++-+": "++-+",
+    "++--": "+--+",
+    "+-++": "-+--",
+    "+-+-": "----",
+    "+--+": "++--",
+    "+---": "+---",
+    "-+++": "-+++",
+    "-++-": "--++",
+    "-+-+": "++++",
+    "-+--": "+-++",
+    "--++": "-++-",
+    "--+-": "--+-",
+    "---+": "+++-",
+    "----": "+-+-"
+   },
+   "square_is_one": true,
+   "two_mirrors_at_right_angles": [
+    [
+     "-1/2",
+     "1/2",
+     "-1/2",
+     "-1/2"
+    ],
+    [
+     "1/2",
+     "-1/2",
+     "-1/2",
+     "-1/2"
+    ]
+   ]
+  },
+  "chi -> k chi i": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "+1",
+    "-2",
+    "+3",
+    "-4"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "-1"
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "-1",
+     "0",
+     "0"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 128,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 64,
+    "1": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "+-+-",
+    "+++-": "+-++",
+    "++-+": "+---",
+    "++--": "+--+",
+    "+-++": "+++-",
+    "+-+-": "++++",
+    "+--+": "++--",
+    "+---": "++-+",
+    "-+++": "--+-",
+    "-++-": "--++",
+    "-+-+": "----",
+    "-+--": "---+",
+    "--++": "-++-",
+    "--+-": "-+++",
+    "---+": "-+--",
+    "----": "-+-+"
+   },
+   "square_is_one": true,
+   "two_mirrors_at_right_angles": [
+    [
+     "1/2",
+     "-1/2",
+     "-1/2",
+     "-1/2"
+    ],
+    [
+     "-1/2",
+     "-1/2",
+     "1/2",
+     "-1/2"
+    ]
+   ]
+  },
+  "chi -> k chi j": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "-4",
+    "+3",
+    "+2",
+    "-1"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "0",
+     "-1",
+     "0",
+     "0"
+    ],
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "-1"
+    ],
+    [
+     "0",
+     "0",
+     "-1",
+     "0"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 128,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 64,
+    "1": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "-++-",
+    "+++-": "+++-",
+    "++-+": "--+-",
+    "++--": "+-+-",
+    "+-++": "-+--",
+    "+-+-": "++--",
+    "+--+": "----",
+    "+---": "+---",
+    "-+++": "-+++",
+    "-++-": "++++",
+    "-+-+": "--++",
+    "-+--": "+-++",
+    "--++": "-+-+",
+    "--+-": "++-+",
+    "---+": "---+",
+    "----": "+--+"
+   },
+   "square_is_one": true,
+   "two_mirrors_at_right_angles": [
+    [
+     "-1/2",
+     "-1/2",
+     "-1/2",
+     "-1/2"
+    ],
+    [
+     "1/2",
+     "1/2",
+     "-1/2",
+     "-1/2"
+    ]
+   ]
+  },
+  "chi -> k chi k": {
+   "map_of_240": true,
+   "F_v0_wires_to": [
+    "-2",
+    "-1",
+    "-4",
+    "-3"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "-1"
+    ]
+   ],
+   "copies_kept_of_8": 8,
+   "hand_kept_of_128": 128,
+   "hand_exchanged_of_128": 0,
+   "images_by_block": {
+    "2": 64,
+    "1": 64
+   },
+   "acts_on_patterns_alone": true,
+   "pattern_table": {
+    "++++": "----",
+    "+++-": "--+-",
+    "++-+": "---+",
+    "++--": "--++",
+    "+-++": "+---",
+    "+-+-": "+-+-",
+    "+--+": "+--+",
+    "+---": "+-++",
+    "-+++": "-+--",
+    "-++-": "-++-",
+    "-+-+": "-+-+",
+    "-+--": "-+++",
+    "--++": "++--",
+    "--+-": "+++-",
+    "---+": "++-+",
+    "----": "++++"
+   },
+   "square_is_one": true,
+   "two_mirrors_at_right_angles": [
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "-1"
+    ]
+   ]
+  },
+  "quarter_turn_place_to_i": {
+   "map_of_240": false,
+   "F_v0_wires_to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "1"
+    ]
+   ],
+   "carries_first_four_to_itself": true,
+   "frames_to": {
+    "F_v0": "F_v1",
+    "F_v1": "F_v0",
+    "F_v2": "F_v2"
+   }
+  },
+  "quarter_turn_place_to_j": {
+   "map_of_240": false,
+   "F_v0_wires_to": [
+    "-2",
+    "+1",
+    "+3",
+    "+4"
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "1"
+    ]
+   ],
+   "carries_first_four_to_itself": true,
+   "frames_to": {
+    "F_v0": "F_v0",
+    "F_v1": "F_v2",
+    "F_v2": "F_v1"
+   }
+  },
+  "quarter_turn_place_to_k": {
+   "map_of_240": false,
+   "F_v0_wires_to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "S_v0_wires_to": [
+    "+1",
+    "+2",
+    "+3",
+    "+4"
+   ],
+   "place_and_axes_to": [
+    [
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "-1",
+     "0",
+     "0",
+     "0"
+    ]
+   ],
+   "carries_first_four_to_itself": true,
+   "frames_to": {
+    "F_v0": "F_v2",
+    "F_v1": "F_v1",
+    "F_v2": "F_v0"
+   }
+  },
+  "left_mult_by_a_half_of_the_place": {
+   "half": [
+    "1/2",
+    "-1/2",
+    "-1/2",
+    "-1/2"
+   ],
+   "order": 6,
+   "map_of_240_with_rest_left": false,
+   "first_four_to_itself": true,
+   "frames_to": {
+    "F_v0": "F_v1",
+    "F_v1": "F_v2",
+    "F_v2": "F_v0"
+   }
+  }
+ },
+ "P2_mass": {
+  "map_of_240": true,
+  "copies_kept_of_8": 8,
+  "hand_exchanged_of_128": 128,
+  "F_v0_wires_to": [
+   "+1",
+   "-2",
+   "-3",
+   "-4"
+  ],
+  "S_v0_wires_to": [
+   "-1",
+   "+2",
+   "+3",
+   "+4"
+  ],
+  "fifth_wire_to": "minus",
+  "partner_pairing": [
+   0
+  ],
+  "on_first_four_roots": {
+   "to_opposite": 12,
+   "to_right_angle": 12,
+   "kept": 0,
+   "other": 0
+  },
+  "keeps_first_four": true,
+  "place_and_axes_to": [
+   [
+    "0",
+    "0",
+    "1",
+    "0"
+   ],
+   [
+    "0",
+    "-1",
+    "0",
+    "0"
+   ],
+   [
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "0",
+    "-1"
+   ]
+  ]
+ },
+ "P3_mass_on_four_det": "-1",
+ "P3_mass_carries": {
+  "L_i": "-R_k",
+  "L_j": "-R_j",
+  "L_k": "+R_i",
+  "R_i": "+L_k",
+  "R_j": "-L_j",
+  "R_k": "-L_i"
+ },
+ "P4_group_sizes": {
+  "made_of_the_four's_mirrors": 192,
+  "with_single_quarter_turns": 1152
+ },
+ "P4_square_is_N_count": 12,
+ "P4_square_is_N_names": [
+  "+L_i",
+  "+L_j",
+  "+L_k",
+  "+R_i",
+  "+R_j",
+  "+R_k",
+  "-L_i",
+  "-L_j",
+  "-L_k",
+  "-R_i",
+  "-R_j",
+  "-R_k"
+ ],
+ "P4_square_is_N_in_larger_group": 12,
+ "P4_within_L": [
+  "anticommute"
+ ],
+ "P4_within_R": [
+  "anticommute"
+ ],
+ "P4_L_with_R": [
+  "commute"
+ ],
+ "P4_one_map_per_axis": {
+  "LLL": [
+   "anticommute",
+   "anticommute",
+   "anticommute"
+  ],
+  "LLR": [
+   "anticommute",
+   "commute",
+   "commute"
+  ],
+  "LRL": [
+   "anticommute",
+   "commute",
+   "commute"
+  ],
+  "LRR": [
+   "anticommute",
+   "commute",
+   "commute"
+  ],
+  "RLL": [
+   "anticommute",
+   "commute",
+   "commute"
+  ],
+  "RLR": [
+   "anticommute",
+   "commute",
+   "commute"
+  ],
+  "RRL": [
+   "anticommute",
+   "commute",
+   "commute"
+  ],
+  "RRR": [
+   "anticommute",
+   "anticommute",
+   "anticommute"
+  ]
+ },
+ "P4_each_goes_with_its_axis": {
+  "L_i": [
+   "0",
+   "1",
+   "0",
+   "0"
+  ],
+  "L_j": [
+   "0",
+   "0",
+   "1",
+   "0"
+  ],
+  "L_k": [
+   "0",
+   "0",
+   "0",
+   "1"
+  ],
+  "R_i": [
+   "0",
+   "1",
+   "0",
+   "0"
+  ],
+  "R_j": [
+   "0",
+   "0",
+   "1",
+   "0"
+  ],
+  "R_k": [
+   "0",
+   "0",
+   "0",
+   "1"
+  ]
+ },
+ "P4_on_the_240": {
+  "L_i,L_j": "anticommute (the minus is N)",
+  "L_i,L_k": "anticommute (the minus is N)",
+  "L_j,L_k": "anticommute (the minus is N)",
+  "L_i,R_j": "commute",
+  "L_i^2=N": true,
+  "N_is_map": true
+ },
+ "P4_maps_keeping_the_place": {
+  "count": 48,
+  "that_split_the_left_three": 0,
+  "that_carry_the_axes_round": 32
+ },
+ "P5_relations": {
+  "mirrors_of_axes": [
+   "commute"
+  ],
+  "half_turns": [
+   "commute"
+  ],
+  "single_quarter_turns": [
+   "neither"
+  ],
+  "quarter_turns_in_mirror_group": [
+   false,
+   false,
+   false
+  ],
+  "old_involutions_fixed_c": {
+   "i": [
+    "anticommute (the minus is N)"
+   ],
+   "j": [
+    "anticommute (the minus is N)"
+   ],
+   "k": [
+    "anticommute (the minus is N)"
+   ]
+  },
+  "wire_flips_F_with_S1": [
+   "commute"
+  ]
+ },
+ "P8_splits_of_a_root_of_the_sixteen": {
+  "hand 2: 0+1: 32, 2+F: 12, 2+S: 12": 16,
+  "hand 1: 0+2: 32, 1+F: 12, 1+S: 12": 16
+ },
+ "P9_pairings_inside_a_copy": {
+  "same hand [0, 1, 1, 1, 1, 1, 1, 2] other hand [0, 0, 0, 0, 1, 1, 1, 1]": 128
+ },
+ "P9_roots_of_one_copy_that_meet": 0,
+ "P9_what_meets_a_root_of_the_first_copy(per 16 roots)": {
+  "F": 96,
+  "0": 256,
+  "1 copy (-1, 0, 0)": 80,
+  "2 copy (-1, 0, 0)": 80,
+  "S": 96,
+  "2 copy (-1, -1, 0)": 8,
+  "2 copy (1, 1, 0)": 40,
+  "1 copy (1, 1, 0)": 40,
+  "2 copy (-3, -2, -1)": 40,
+  "1 copy (-3, -2, -1)": 40,
+  "2 copy (-1, -1, -1)": 8,
+  "2 copy (1, 1, 1)": 40,
+  "1 copy (1, 1, 1)": 40,
+  "2 copy (3, 2, 1)": 8,
+  "1 copy (-1, -1, 0)": 8,
+  "1 copy (-1, -1, -1)": 8,
+  "1 copy (3, 2, 1)": 8
+ },
+ "hands_as_lines": {
+  "hand_1": {
+   "first_four_parts": 8,
+   "lines": [
+    [
+     "0",
+     "1/2",
+     "-1/2",
+     "0"
+    ],
+    [
+     "0",
+     "1/2",
+     "1/2",
+     "0"
+    ],
+    [
+     "1/2",
+     "0",
+     "0",
+     "-1/2"
+    ],
+    [
+     "1/2",
+     "0",
+     "0",
+     "1/2"
+    ]
+   ],
+   "lines_at_right_angles": true,
+   "is_frame": [
+    "F_v1"
+   ],
+   "second_four_parts": 1
+  },
+  "hand_2": {
+   "first_four_parts": 8,
+   "lines": [
+    [
+     "0",
+     "0",
+     "1/2",
+     "-1/2"
+    ],
+    [
+     "0",
+     "0",
+     "1/2",
+     "1/2"
+    ],
+    [
+     "1/2",
+     "-1/2",
+     "0",
+     "0"
+    ],
+    [
+     "1/2",
+     "1/2",
+     "0",
+     "0"
+    ]
+   ],
+   "lines_at_right_angles": true,
+   "is_frame": [
+    "F_v2"
+   ],
+   "second_four_parts": 1
+  }
+ },
+ "P12_laws": {
+  "p=(0.3, 0.5, 0.7), a=0.4": {
+   "E_old": 0.8302613441,
+   "E_mirror_order": 1.039620620367,
+   "A: flip is the identity of the four's space, hand two the move undone (the old walk)": {
+    "phases": [
+     0.830261344,
+     0.830261344,
+     0.830261344,
+     0.830261344,
+     0.830261344,
+     0.830261344,
+     0.830261344,
+     0.830261344
+    ],
+    "all_equal_old_law": true,
+    "count_equal_old_law": 8
+   },
+   "B1: flip is the mass pairing, hand two the move undone by the left three": {
+    "phases": [
+     0.348800168,
+     0.348800168,
+     0.830261344,
+     0.830261344,
+     0.830261344,
+     0.830261344,
+     1.148800168,
+     1.148800168
+    ],
+    "all_equal_old_law": false,
+    "count_equal_old_law": 4
+   },
+   "B2: flip is the mass pairing, hand two the mass's image of the move undone": {
+    "phases": [
+     0.830261344,
+     0.830261344,
+     0.830261344,
+     0.830261344,
+     0.830261344,
+     0.830261344,
+     0.830261344,
+     0.830261344
+    ],
+    "all_equal_old_law": true,
+    "count_equal_old_law": 8
+   },
+   "B3: flip is the mass pairing, hand two the mass's image, steps turned, order kept": {
+    "phases": [
+     0.712717812,
+     0.712717812,
+     0.712717812,
+     0.712717812,
+     1.132229053,
+     1.132229053,
+     1.132229053,
+     1.132229053
+    ],
+    "all_equal_old_law": false,
+    "count_equal_old_law": 0
+   },
+   "B4: flip is the mass pairing, hand two the mass's image of the same move": {
+    "phases": [
+     0.348800168,
+     0.348800168,
+     0.348800168,
+     0.348800168,
+     1.148800168,
+     1.148800168,
+     1.148800168,
+     1.148800168
+    ],
+    "all_equal_old_law": false,
+    "count_equal_old_law": 0
+   },
+   "A3: flip the identity, hand two with steps turned, order kept": {
+    "phases": [
+     0.712717812,
+     0.712717812,
+     0.712717812,
+     0.712717812,
+     1.132229053,
+     1.132229053,
+     1.132229053,
+     1.132229053
+    ],
+    "all_equal_old_law": false,
+    "count_equal_old_law": 0
+   }
+  },
+  "p=(0.11, -0.23, 0.31), a=0.9": {
+   "E_old": 0.96652618359,
+   "E_mirror_order": 0.954945526094,
+   "A: flip is the identity of the four's space, hand two the move undone (the old walk)": {
+    "phases": [
+     0.966526184,
+     0.966526184,
+     0.966526184,
+     0.966526184,
+     0.966526184,
+     0.966526184,
+     0.966526184,
+     0.966526184
+    ],
+    "all_equal_old_law": true,
+    "count_equal_old_law": 8
+   },
+   "B1: flip is the mass pairing, hand two the move undone by the left three": {
+    "phases": [
+     0.482279991,
+     0.482279991,
+     0.966526184,
+     0.966526184,
+     0.966526184,
+     0.966526184,
+     1.317720009,
+     1.317720009
+    ],
+    "all_equal_old_law": false,
+    "count_equal_old_law": 4
+   },
+   "B2: flip is the mass pairing, hand two the mass's image of the move undone": {
+    "phases": [
+     0.966526184,
+     0.966526184,
+     0.966526184,
+     0.966526184,
+     0.966526184,
+     0.966526184,
+     0.966526184,
+     0.966526184
+    ],
+    "all_equal_old_law": true,
+    "count_equal_old_law": 8
+   },
+   "B3: flip is the mass pairing, hand two the mass's image, steps turned, order kept": {
+    "phases": [
+     0.881383694,
+     0.881383694,
+     0.881383694,
+     0.881383694,
+     1.035924499,
+     1.035924499,
+     1.035924499,
+     1.035924499
+    ],
+    "all_equal_old_law": false,
+    "count_equal_old_law": 0
+   },
+   "B4: flip is the mass pairing, hand two the mass's image of the same move": {
+    "phases": [
+     0.482279991,
+     0.482279991,
+     0.482279991,
+     0.482279991,
+     1.317720009,
+     1.317720009,
+     1.317720009,
+     1.317720009
+    ],
+    "all_equal_old_law": false,
+    "count_equal_old_law": 0
+   },
+   "A3: flip the identity, hand two with steps turned, order kept": {
+    "phases": [
+     0.881383694,
+     0.881383694,
+     0.881383694,
+     0.881383694,
+     1.035924499,
+     1.035924499,
+     1.035924499,
+     1.035924499
+    ],
+    "all_equal_old_law": false,
+    "count_equal_old_law": 0
+   }
+  }
+ },
+ "A1_frames_name_axes(at each of 24 places: roots at right angles, lines, axes named per frame, all different)": {
+  "(6, 3, (2, 2, 2), True)": 24
+ },
+ "A2_mirror_maps_keeping_the_place": {
+  "flips axes only": 8
+ },
+ "A3_differences_inside_a_hand(count, are the first four's 24, times each)": {
+  "(24, True, [2])": 16
+ },
+ "A3_differences_between_the_hands(count, block, in storey 5, whole on the fifth wire)": {
+  "(8, ['0'], True, True)": 8
+ },
+ "A4_B3_cosines": {
+  "p=(0.3, 0.5, 0.7), a=0.4": {
+   "cosines": [
+    0.424642767,
+    0.756587516
+   ],
+   "cos_a_ccc": 0.590615141,
+   "sss": 0.09127272
+  },
+  "p=(0.11, -0.23, 0.31), a=0.9": {
+   "cosines": [
+    0.509730773,
+    0.636084068
+   ],
+   "cos_a_ccc": 0.57290742,
+   "sss": -0.007634698
+  }
+ }
+}

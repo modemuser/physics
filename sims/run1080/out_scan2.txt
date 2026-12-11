@@ -1,0 +1,8 @@
+dwell alone: rest energy 0.290398, E^2 per p^2 [0.90694 0.90694 0.90694]
+order 2: 72000 combinations; both spin states alike in 1234: {'nothing': 364, 'alike in all': 798, 'one direction': 72}
+one direction x24: principal changes (-0.1507, -0.0, 0.0), least energy +0.0000, at momentum of size 0.000; e.g. yx place 0 sign par angle 0.20 | yx place 2 sign par angle 0.20
+one direction x24: principal changes (0.0, 0.0, 0.0098), least energy +0.0000, at momentum of size 0.000; e.g. yx place 0 sign + angle 0.20 | yx place 2 sign - angle 0.20
+one direction x6: principal changes (-0.0081, -0.0081, 0.005), least energy -0.0235, at momentum of size 0.000; e.g. xx place 0 sign par angle 0.20 | xx place 3 sign -par angle 0.20
+one direction x6: principal changes (-0.1375, -0.1375, -0.0), least energy +0.0000, at momentum of size 0.000; e.g. zx place 0 sign par angle 0.20 | zx place 3 sign par angle 0.20
+one direction x6: principal changes (-0.1444, -0.1444, 0.005), least energy -0.0235, at momentum of size 0.000; e.g. zx place 1 sign par angle 0.20 | zx place 2 sign par angle 0.20
+one direction x6: principal changes (-0.0003, 0.0095, 0.0095), least energy +0.0015, at momentum of size 0.000; e.g. zx place 1 sign + angle 0.20 | zx place 2 sign - angle 0.20

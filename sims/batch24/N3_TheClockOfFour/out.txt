@@ -1,0 +1,8 @@
+W6_8 order: 6
+W(D4) size: 192, order-4 count: 84, classes: {'(4, 0, 2)': 12, '(5, 1, 1)': 72}, triality-inv order-4: 0
+
+{'name': 'E7: W7_8^3', 'mult_1_neg1_i': [4, 2, 1], 'fixed_roots_count': 14, 'fixes_theta': True, 'g2_neg1_on_fixed_perp': False, 'fixes_exactly_1_line': False, 'Gram_b': [[30, 27, 26, 27], [27, 30, 27, 26], [26, 27, 30, 27], [27, 26, 27, 30]], 'rank_240': 4, 'distinct_240': 117, 'is_square_q0q2_eq_q1q3': False}
+{'name': 'E6: c6^3', 'mult_1_neg1_i': [4, 0, 2], 'fixed_roots_count': 24, 'fixes_theta': True, 'g2_neg1_on_fixed_perp': True, 'fixes_exactly_1_line': False, 'Gram_b': [[30, 11, -8, 11], [11, 30, 11, -8], [-8, 11, 30, 11], [11, -8, 11, 30]], 'rank_240': 3, 'distinct_240': 169, 'is_square_q0q2_eq_q1q3': True}
+{'name': 'D4 class (4, 0, 2)', 'mult_1_neg1_i': [4, 0, 2], 'fixed_roots_count': 24, 'fixes_theta': True, 'g2_neg1_on_fixed_perp': True, 'fixes_exactly_1_line': False, 'Gram_b': [[30, 5, -20, 5], [5, 30, 5, -20], [-20, 5, 30, 5], [5, -20, 5, 30]], 'rank_240': 3, 'distinct_240': 131, 'is_square_q0q2_eq_q1q3': True}
+{'name': 'D4 class (5, 1, 1)', 'mult_1_neg1_i': [5, 1, 1], 'fixed_roots_count': 40, 'fixes_theta': True, 'g2_neg1_on_fixed_perp': False, 'fixes_exactly_1_line': False, 'Gram_b': [[30, 11, -7, 11], [11, 30, 11, -7], [-7, 11, 30, 11], [11, -7, 11, 30]], 'rank_240': 4, 'distinct_240': 113, 'is_square_q0q2_eq_q1q3': False}
+{'name': 'Copies 4-cycle C4 = s6 s7 s_theta', 'mult_1_neg1_i': [5, 1, 1], 'fixed_roots_count': 40, 'fixes_theta': False, 'g2_neg1_on_fixed_perp': False, 'fixes_exactly_1_line': False, 'Gram_b': [[30, 24, 22, 24], [24, 30, 24, 22], [22, 24, 30, 24], [24, 22, 24, 30]], 'rank_240': 4, 'distinct_240': 147, 'is_square_q0q2_eq_q1q3': False}

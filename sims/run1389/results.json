@@ -1,0 +1,2570 @@
+{
+ "1_why_thirty": {
+  "order_of_the_nine_turns_E8_part_over_256": {
+   "30": 256
+  },
+  "first_power_of_the_nine_turn_that_is_a_pure_shift_over_256": {
+   "30": 256
+  },
+  "fixed_vectors_of_E8_part_are_exactly_the_multiples_of_T_(256)": 256,
+  "T_never_nought": true
+ },
+ "2_marks": {
+  "marks_closing_then_nodes_1to8": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   5,
+   4,
+   3,
+   2
+  ],
+  "sum_of_squares_of_marks": 120,
+  "sum_over_joins_of_products_of_marks": 120,
+  "each_mark_is_half_the_sum_of_its_neighbours": true
+ },
+ "2_closed_form": {
+  "P2_pairing_with_node_k_is_half(marks_after_minus_marks_before)_(256)": 256,
+  "P3_coefficient_on_node_k_is_half_mark_times_path_count_from_closing_(256)": 256,
+  "P4_T_is_half_the_signed_sum_of_the_eight_join_vectors_(256)": 256,
+  "join_vectors_at_right_angles_with_square_product_of_marks": true,
+  "other_side_gives_the_opposite_vector": true,
+  "join_vectors(node coefficients)": {
+   "(1, 3)": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "(3, 4)": [
+    2,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "(4, 2)": [
+    0,
+    -3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "(4, 5)": [
+    2,
+    3,
+    4,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "(5, 6)": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    0,
+    0,
+    0
+   ],
+   "(6, 7)": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    0,
+    0
+   ],
+   "(7, 8)": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    0
+   ],
+   "(0, 8)": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ]
+  },
+  "join_vector_squares": {
+   "(1, 3)": 8,
+   "(3, 4)": 24,
+   "(4, 2)": 18,
+   "(4, 5)": 30,
+   "(5, 6)": 20,
+   "(6, 7)": 12,
+   "(7, 8)": 6,
+   "(0, 8)": 2
+  },
+  "square_of_T_by_the_formula_(sum of products)/4": 30,
+  "join_vectors_reading_forces_five": {
+   "(1, 3)": [
+    2,
+    -2,
+    0,
+    0,
+    0
+   ],
+   "(3, 4)": [
+    2,
+    2,
+    -4,
+    0,
+    0
+   ],
+   "(4, 2)": [
+    0,
+    0,
+    0,
+    -3,
+    3
+   ],
+   "(4, 5)": [
+    2,
+    2,
+    2,
+    -3,
+    -3
+   ],
+   "(5, 6)": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "(6, 7)": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "(7, 8)": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "(0, 8)": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "join_vectors_reading_room_five": {
+   "(1, 3)": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "(3, 4)": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "(4, 2)": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "(4, 5)": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "(5, 6)": [
+    4,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "(6, 7)": [
+    0,
+    3,
+    -1,
+    -1,
+    -1
+   ],
+   "(7, 8)": [
+    0,
+    0,
+    2,
+    -1,
+    -1
+   ],
+   "(0, 8)": [
+    0,
+    0,
+    0,
+    -1,
+    1
+   ]
+  }
+ },
+ "2_named_directions": {
+  "charge_3Q": {
+   "vector": [
+    -1,
+    0,
+    -2,
+    -3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square": 12,
+   "forces": [
+    -1,
+    -1,
+    -1,
+    3,
+    0
+   ],
+   "room": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "hypercharge(2,2,2,-3,-3)": {
+   "vector": [
+    2,
+    3,
+    4,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square": 30,
+   "forces": [
+    2,
+    2,
+    2,
+    -3,
+    -3
+   ],
+   "room": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "weak(node 2 root)": {
+   "vector": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square": 2,
+   "forces": [
+    0,
+    0,
+    0,
+    1,
+    -1
+   ],
+   "room": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "colour_node1_root": {
+   "vector": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square": 2,
+   "forces": [
+    1,
+    -1,
+    0,
+    0,
+    0
+   ],
+   "room": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "colour_second(1,1,-2,0,0)": {
+   "vector": [
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "square": 6,
+   "forces": [
+    1,
+    1,
+    -2,
+    0,
+    0
+   ],
+   "room": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "hypercharge_direction_pairing_over_hyper_A_values": [
+   -6
+  ],
+  "weak_direction_pairing_is_2T3": true
+ },
+ "2_joins_are_named_directions": {
+  "join(4,5) = c x hypercharge direction, c": 1,
+  "join(4,2) = c x weak root (node 2), c": -3,
+  "join(1,3) = c x node 1 root, c": 2,
+  "join(3,4) = c x colour second direction (1,1,-2,0,0), c": 2,
+  "half join(4,5) + half join(4,2) = c x charge direction 3Q, c": -1,
+  "half join(4,5) - half join(4,2), forces reading": [
+   1,
+   1,
+   1,
+   0,
+   -3
+  ],
+  "room joins are blind to all of storey 4 (nodes 1,2,3,4)": true,
+  "forces joins are blind to the room": true
+ },
+ "2_closed_form_on_the_fives": {
+  "forces_reading = half signed sum of the four forces-side joins readings (256)": 256,
+  "room_reading = half signed sum of the four room-side joins readings (256)": 256,
+  "hand formula forces (P5): a = e5(1,1,1,-3/2,-3/2) + e4(0,0,0,-3/2,3/2) + e2(1,1,-2,0,0) + e1(1,-1,0,0,0), e=+1 when the first-named node of the join is taken first (256)": 256,
+  "hand formula room: b = half[g6(4,-1,-1,-1,-1) + g7(0,3,-1,-1,-1) + g8(0,0,2,-1,-1) + g0(0,0,0,-1,1)] (256)": 256
+ },
+ "2_T_is_own_turn_to_the_(10-m)_on_h_and_hub_level_6m-15_(256)": 256,
+ "3_out_from_the_hub": {
+  "order": [
+   4,
+   2,
+   3,
+   5,
+   1,
+   6,
+   7,
+   8,
+   0
+  ],
+  "bits": "00111110",
+  "T": [
+   3,
+   6,
+   8,
+   15,
+   10,
+   6,
+   3,
+   1
+  ],
+  "forces": [
+   -1,
+   1,
+   3,
+   -3,
+   0
+  ],
+  "room": [
+   2,
+   1,
+   0,
+   -1,
+   -2
+  ],
+  "T_k = half mark_k (5 - distance of k from the hub)": true,
+  "distance_from_hub": {
+   "0": 5,
+   "1": 2,
+   "2": 1,
+   "3": 1,
+   "4": 0,
+   "5": 1,
+   "6": 2,
+   "7": 3,
+   "8": 4
+  },
+  "forces_part_square": 20,
+  "room_part_square": 10,
+  "forces_part + charge direction (3Q) reads on forces five": [
+   -2,
+   0,
+   2,
+   0,
+   0
+  ],
+  "forces_part = -(3Q direction) + colour part, colour part square": 8,
+  "colour part = c1 x node1 root + c2 x (1,1,-2,0,0): c1, c2": [
+   -1,
+   -1
+  ],
+  "signs of the eight joins (first-named node first = +1)": {
+   "(1, 3)": -1,
+   "(3, 4)": -1,
+   "(4, 2)": 1,
+   "(4, 5)": 1,
+   "(5, 6)": 1,
+   "(6, 7)": 1,
+   "(7, 8)": 1,
+   "(0, 8)": -1
+  },
+  "T = sum over joins of sign/2 x join vector; in named directions: coefficient on hypercharge(2,2,2,-3,-3)": "1/2",
+  "coefficient on weak root (node 2)": "-3/2",
+  "room ladder vector reading": [
+   2,
+   1,
+   0,
+   -1,
+   -2
+  ],
+  "hub direction h reads forces, room": [
+   [
+    "2/5",
+    "2/5",
+    "2/5",
+    "-3/5",
+    "-3/5"
+   ],
+   [
+    "6/5",
+    "6/5",
+    "6/5",
+    "6/5",
+    "-24/5"
+   ]
+  ],
+  "T - h reads forces, room": [
+   [
+    "-7/5",
+    "3/5",
+    "13/5",
+    "-12/5",
+    "3/5"
+   ],
+   [
+    "4/5",
+    "-1/5",
+    "-6/5",
+    "-11/5",
+    "14/5"
+   ]
+  ],
+  "pair(T,h), pair(T,3Q dir), pair(T, hyper dir)": [
+   15,
+   -12,
+   15
+  ]
+ },
+ "3_member_numbers": {
+  "own number is the same in all four copies": true,
+  "formula own = -3Q + colour rung + b0 * x, x = (number of forces slots - 2)/2, b0 = room reading of place 0 = 2 : holds for all 16": true,
+  "x is a combination of (1, charge, hypercharge, weak) on the sixteen": false,
+  "table": [
+   {
+    "member": "d",
+    "slots": [
+     0,
+     4
+    ],
+    "own_number": -1,
+    "3Q": -1,
+    "Y": "1/6",
+    "T3": "-1/2",
+    "colour_rung": -2,
+    "x": 0,
+    "frames_in_copies_1..4": [
+     0,
+     -1,
+     -2,
+     -3
+    ]
+   },
+   {
+    "member": "d",
+    "slots": [
+     1,
+     4
+    ],
+    "own_number": 1,
+    "3Q": -1,
+    "Y": "1/6",
+    "T3": "-1/2",
+    "colour_rung": 0,
+    "x": 0,
+    "frames_in_copies_1..4": [
+     2,
+     1,
+     0,
+     -1
+    ]
+   },
+   {
+    "member": "d",
+    "slots": [
+     2,
+     4
+    ],
+    "own_number": 3,
+    "3Q": -1,
+    "Y": "1/6",
+    "T3": "-1/2",
+    "colour_rung": 2,
+    "x": 0,
+    "frames_in_copies_1..4": [
+     4,
+     3,
+     2,
+     1
+    ]
+   },
+   {
+    "member": "d^c",
+    "slots": [
+     0,
+     1,
+     3,
+     4
+    ],
+    "own_number": -1,
+    "3Q": 1,
+    "Y": "1/3",
+    "T3": 0,
+    "colour_rung": -2,
+    "x": 1,
+    "frames_in_copies_1..4": [
+     0,
+     -1,
+     -2,
+     -3
+    ]
+   },
+   {
+    "member": "d^c",
+    "slots": [
+     0,
+     2,
+     3,
+     4
+    ],
+    "own_number": 1,
+    "3Q": 1,
+    "Y": "1/3",
+    "T3": 0,
+    "colour_rung": 0,
+    "x": 1,
+    "frames_in_copies_1..4": [
+     2,
+     1,
+     0,
+     -1
+    ]
+   },
+   {
+    "member": "d^c",
+    "slots": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "own_number": 3,
+    "3Q": 1,
+    "Y": "1/3",
+    "T3": 0,
+    "colour_rung": 2,
+    "x": 1,
+    "frames_in_copies_1..4": [
+     4,
+     3,
+     2,
+     1
+    ]
+   },
+   {
+    "member": "e",
+    "slots": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "own_number": 5,
+    "3Q": -3,
+    "Y": "-1/2",
+    "T3": "-1/2",
+    "colour_rung": 0,
+    "x": 1,
+    "frames_in_copies_1..4": [
+     6,
+     5,
+     4,
+     3
+    ]
+   },
+   {
+    "member": "e^c",
+    "slots": [
+     3,
+     4
+    ],
+    "own_number": -3,
+    "3Q": 3,
+    "Y": 1,
+    "T3": 0,
+    "colour_rung": 0,
+    "x": 0,
+    "frames_in_copies_1..4": [
+     -2,
+     -3,
+     -4,
+     -5
+    ]
+   },
+   {
+    "member": "nu",
+    "slots": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "own_number": 2,
+    "3Q": 0,
+    "Y": "-1/2",
+    "T3": "1/2",
+    "colour_rung": 0,
+    "x": 1,
+    "frames_in_copies_1..4": [
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "member": "nu^c",
+    "slots": [],
+    "own_number": -2,
+    "3Q": 0,
+    "Y": 0,
+    "T3": 0,
+    "colour_rung": 0,
+    "x": -1,
+    "frames_in_copies_1..4": [
+     -1,
+     -2,
+     -3,
+     -4
+    ]
+   },
+   {
+    "member": "u",
+    "slots": [
+     0,
+     3
+    ],
+    "own_number": -4,
+    "3Q": 2,
+    "Y": "1/6",
+    "T3": "1/2",
+    "colour_rung": -2,
+    "x": 0,
+    "frames_in_copies_1..4": [
+     -3,
+     -4,
+     -5,
+     -6
+    ]
+   },
+   {
+    "member": "u",
+    "slots": [
+     1,
+     3
+    ],
+    "own_number": -2,
+    "3Q": 2,
+    "Y": "1/6",
+    "T3": "1/2",
+    "colour_rung": 0,
+    "x": 0,
+    "frames_in_copies_1..4": [
+     -1,
+     -2,
+     -3,
+     -4
+    ]
+   },
+   {
+    "member": "u",
+    "slots": [
+     2,
+     3
+    ],
+    "own_number": 0,
+    "3Q": 2,
+    "Y": "1/6",
+    "T3": "1/2",
+    "colour_rung": 2,
+    "x": 0,
+    "frames_in_copies_1..4": [
+     1,
+     0,
+     -1,
+     -2
+    ]
+   },
+   {
+    "member": "u^c",
+    "slots": [
+     0,
+     1
+    ],
+    "own_number": 0,
+    "3Q": -2,
+    "Y": "-2/3",
+    "T3": 0,
+    "colour_rung": -2,
+    "x": 0,
+    "frames_in_copies_1..4": [
+     1,
+     0,
+     -1,
+     -2
+    ]
+   },
+   {
+    "member": "u^c",
+    "slots": [
+     0,
+     2
+    ],
+    "own_number": 2,
+    "3Q": -2,
+    "Y": "-2/3",
+    "T3": 0,
+    "colour_rung": 0,
+    "x": 0,
+    "frames_in_copies_1..4": [
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "member": "u^c",
+    "slots": [
+     1,
+     2
+    ],
+    "own_number": 4,
+    "3Q": -2,
+    "Y": "-2/3",
+    "T3": 0,
+    "colour_rung": 2,
+    "x": 0,
+    "frames_in_copies_1..4": [
+     5,
+     4,
+     3,
+     2
+    ]
+   }
+  ],
+  "by name (colours together)": {
+   "d": [
+    -1,
+    1,
+    3
+   ],
+   "d^c": [
+    -1,
+    1,
+    3
+   ],
+   "e": [
+    5
+   ],
+   "e^c": [
+    -3
+   ],
+   "nu": [
+    2
+   ],
+   "nu^c": [
+    -2
+   ],
+   "u": [
+    -4,
+    -2,
+    0
+   ],
+   "u^c": [
+    0,
+    2,
+    4
+   ]
+  },
+  "pairing with place 0 wire is -1/5 + (4/5) x on the four copies": true,
+  "frames of every root = -3Q + pairing with colour part + pairing with room ladder (240)": true
+ },
+ "4_clocks": {
+  "storey_turn_orders": {
+   "1": 2,
+   "2": 2,
+   "3": 6,
+   "4": 5,
+   "5": 8,
+   "6": 12,
+   "7": 18,
+   "8": 30
+  },
+  "arms: orders of the three (node 2; nodes 1,3; nodes 5,6,7,8)": [
+   2,
+   3,
+   5
+  ],
+  "arms commute pairwise": true,
+  "roof turn with the hub mirror left out (tower order 1,2,3,5,6,7,8) = arms turn": true,
+  "= storey 3 turn beside the turn of nodes 5..8": true,
+  "its order, fixed dim, fixes h": [
+   30,
+   1,
+   true
+  ],
+  "turn of nodes 5..8 = storey 8 turn after undoing storey 4 turn": true,
+  "leave one node out of the eight (tower order)": {
+   "1": {
+    "order": 12,
+    "fixed_dim": 1,
+    "storey_below_beside_rest_(no join between them)": true,
+    "orders (storey k-1 turn, turn of nodes above k)": [
+     1,
+     12
+    ]
+   },
+   "2": {
+    "order": 8,
+    "fixed_dim": 1,
+    "storey_below_beside_rest_(no join between them)": false,
+    "orders (storey k-1 turn, turn of nodes above k)": [
+     2,
+     7
+    ]
+   },
+   "3": {
+    "order": 14,
+    "fixed_dim": 1,
+    "storey_below_beside_rest_(no join between them)": false,
+    "orders (storey k-1 turn, turn of nodes above k)": [
+     2,
+     6
+    ]
+   },
+   "4": {
+    "order": 30,
+    "fixed_dim": 1,
+    "storey_below_beside_rest_(no join between them)": true,
+    "orders (storey k-1 turn, turn of nodes above k)": [
+     6,
+     5
+    ]
+   },
+   "5": {
+    "order": 20,
+    "fixed_dim": 1,
+    "storey_below_beside_rest_(no join between them)": true,
+    "orders (storey k-1 turn, turn of nodes above k)": [
+     5,
+     4
+    ]
+   },
+   "6": {
+    "order": 24,
+    "fixed_dim": 1,
+    "storey_below_beside_rest_(no join between them)": true,
+    "orders (storey k-1 turn, turn of nodes above k)": [
+     8,
+     3
+    ]
+   },
+   "7": {
+    "order": 12,
+    "fixed_dim": 1,
+    "storey_below_beside_rest_(no join between them)": true,
+    "orders (storey k-1 turn, turn of nodes above k)": [
+     12,
+     2
+    ]
+   },
+   "8": {
+    "order": 18,
+    "fixed_dim": 1,
+    "storey_below_beside_rest_(no join between them)": true,
+    "orders (storey k-1 turn, turn of nodes above k)": [
+     18,
+     1
+    ]
+   }
+  },
+  "lcm of the orders with node 4,5,6,7,8 left out": 360,
+  "lcm of all eight leave-one-out orders": 2520,
+  "lcm of storey orders": 360,
+  "eight of the nine mirrors (one left out, tower order): order; never a shift": {
+   "0 (closing)": {
+    "order_as_a_map_of_the_stack": 30,
+    "mark_of_left_out_node": 1
+   },
+   "1": {
+    "order_as_a_map_of_the_stack": 14,
+    "mark_of_left_out_node": 2
+   },
+   "2": {
+    "order_as_a_map_of_the_stack": 9,
+    "mark_of_left_out_node": 3
+   },
+   "3": {
+    "order_as_a_map_of_the_stack": 8,
+    "mark_of_left_out_node": 4
+   },
+   "4": {
+    "order_as_a_map_of_the_stack": 6,
+    "mark_of_left_out_node": 6
+   },
+   "5": {
+    "order_as_a_map_of_the_stack": 5,
+    "mark_of_left_out_node": 5
+   },
+   "6": {
+    "order_as_a_map_of_the_stack": 8,
+    "mark_of_left_out_node": 4
+   },
+   "7": {
+    "order_as_a_map_of_the_stack": 12,
+    "mark_of_left_out_node": 3
+   },
+   "8": {
+    "order_as_a_map_of_the_stack": 18,
+    "mark_of_left_out_node": 2
+   }
+  },
+  "lcm of those nine orders": 2520,
+  "orientations whose eight-node turn IS storey 8 turn (tower order)": {
+   "count": 2,
+   "bits": [
+    "11011110",
+    "11011111"
+   ]
+  },
+  "distinct eight-node turns over 256": 128,
+  "all eight-node turns have order 30 and fix nothing": true,
+  "out-from-hub eight-turn = (arms run outward) after (hub mirror)": true,
+  "arms run outward = arm-of-2 turned backwards: order, fixes h": [
+   30,
+   true
+  ],
+  "out-from-hub nine-turn E8 part: order, fixed dim": [
+   30,
+   1
+  ],
+  "is the day tied to 24 or 18": {
+   "tower order day": {
+    "ring length under the turn of 24 (node 6 left out)": 24,
+    "under its eighth power (order 3)": 3,
+    "ring length under storey 7 turn (order 18)": 18,
+    "ring length under storey 5 turn (order 8)": 8,
+    "under storey 6 turn (12)": 12,
+    "under arms turn (node 4 left out, 30)": 30,
+    "under storey 8 turn (30)": 30,
+    "pairings with itself along the turn of 24": [
+     30,
+     17,
+     3,
+     -12,
+     -21,
+     -15,
+     6,
+     17,
+     27,
+     20,
+     3,
+     -15,
+     -18,
+     -15,
+     3,
+     20,
+     27,
+     17,
+     6,
+     -15,
+     -21,
+     -12,
+     3,
+     17
+    ]
+   },
+   "out-from-hub day": {
+    "ring length under the turn of 24 (node 6 left out)": 24,
+    "under its eighth power (order 3)": 3,
+    "ring length under storey 7 turn (order 18)": 18,
+    "ring length under storey 5 turn (order 8)": 8,
+    "under storey 6 turn (12)": 12,
+    "under arms turn (node 4 left out, 30)": 30,
+    "under storey 8 turn (30)": 30,
+    "pairings with itself along the turn of 24": [
+     30,
+     10,
+     6,
+     -11,
+     -15,
+     -14,
+     9,
+     10,
+     27,
+     13,
+     6,
+     -14,
+     -12,
+     -14,
+     6,
+     13,
+     27,
+     10,
+     9,
+     -14,
+     -15,
+     -11,
+     6,
+     10
+    ]
+   },
+   "hub direction h": {
+    "ring length under the turn of 24 (node 6 left out)": 8,
+    "under its eighth power (order 3)": 1,
+    "ring length under storey 7 turn (order 18)": 18,
+    "ring length under storey 5 turn (order 8)": 8,
+    "under storey 6 turn (12)": 12,
+    "under arms turn (node 4 left out, 30)": 1,
+    "under storey 8 turn (30)": 30,
+    "pairings with itself along the turn of 24": [
+     30,
+     29,
+     27,
+     25,
+     24,
+     25,
+     27,
+     29,
+     30,
+     29,
+     27,
+     25,
+     24,
+     25,
+     27,
+     29,
+     30,
+     29,
+     27,
+     25,
+     24,
+     25,
+     27,
+     29
+    ]
+   }
+  },
+  "ticks (10-m) counts": {
+   "9": 40,
+   "10": 8,
+   "8": 80,
+   "7": 80,
+   "6": 40,
+   "5": 8
+  },
+  "out-from-hub: m, T = own turn^k h with k": [
+   5,
+   5
+  ],
+  "h, own turn^10 h, own turn^20 h add to nought (256)": 256,
+  "T or -T is a corner of that triangle (256)": 16
+ },
+ "5_frame": {
+  "counts of roots by frames moved": {
+   "-6": 5,
+   "-5": 6,
+   "-4": 15,
+   "-3": 20,
+   "-2": 30,
+   "-1": 30,
+   "0": 28,
+   "1": 30,
+   "2": 30,
+   "3": 20,
+   "4": 15,
+   "5": 6,
+   "6": 5
+  },
+  "colour six": [
+   -4,
+   -2,
+   -2,
+   2,
+   2,
+   4
+  ],
+  "weak pair": [
+   -3,
+   3
+  ],
+  "by group: frames moved (value: how many roots)": {
+   "carriers": {
+    "-4": 1,
+    "-3": 1,
+    "-2": 2,
+    "2": 2,
+    "3": 1,
+    "4": 1
+   },
+   "leptoquark": {
+    "-6": 1,
+    "-4": 1,
+    "-3": 1,
+    "-2": 1,
+    "-1": 2,
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "6": 1
+   },
+   "slab5": {
+    "-6": 1,
+    "-5": 1,
+    "-4": 1,
+    "-3": 1,
+    "-2": 3,
+    "-1": 2,
+    "0": 2,
+    "1": 2,
+    "2": 3,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1
+   },
+   "matter": {
+    "-6": 2,
+    "-5": 4,
+    "-4": 8,
+    "-3": 12,
+    "-2": 14,
+    "-1": 16,
+    "0": 16,
+    "1": 16,
+    "2": 14,
+    "3": 12,
+    "4": 8,
+    "5": 4,
+    "6": 2
+   },
+   "coltrip": {
+    "-6": 1,
+    "-5": 1,
+    "-4": 3,
+    "-3": 2,
+    "-2": 5,
+    "-1": 3,
+    "0": 6,
+    "1": 3,
+    "2": 5,
+    "3": 2,
+    "4": 3,
+    "5": 1,
+    "6": 1
+   },
+   "weakpair": {
+    "-4": 1,
+    "-3": 2,
+    "-2": 3,
+    "-1": 4,
+    "0": 4,
+    "1": 4,
+    "2": 3,
+    "3": 2,
+    "4": 1
+   },
+   "nocharge": {
+    "-3": 1,
+    "-2": 2,
+    "-1": 3,
+    "1": 3,
+    "2": 2,
+    "3": 1
+   }
+  },
+  "copies": {
+   "copy at place 1": {
+    "members": {
+     "d": [
+      0,
+      2,
+      4
+     ],
+     "d^c": [
+      0,
+      2,
+      4
+     ],
+     "e": [
+      6
+     ],
+     "e^c": [
+      -2
+     ],
+     "nu": [
+      3
+     ],
+     "nu^c": [
+      -1
+     ],
+     "u": [
+      -3,
+      -1,
+      1
+     ],
+     "u^c": [
+      1,
+      3,
+      5
+     ]
+    },
+    "sum": 24,
+    "mean": "3/2",
+    "range": [
+     -3,
+     6
+    ],
+    "how many at each value": {
+     "-3": 1,
+     "-2": 1,
+     "-1": 2,
+     "0": 2,
+     "1": 2,
+     "2": 2,
+     "3": 2,
+     "4": 2,
+     "5": 1,
+     "6": 1
+    }
+   },
+   "copy at place 2": {
+    "members": {
+     "d": [
+      -1,
+      1,
+      3
+     ],
+     "d^c": [
+      -1,
+      1,
+      3
+     ],
+     "e": [
+      5
+     ],
+     "e^c": [
+      -3
+     ],
+     "nu": [
+      2
+     ],
+     "nu^c": [
+      -2
+     ],
+     "u": [
+      -4,
+      -2,
+      0
+     ],
+     "u^c": [
+      0,
+      2,
+      4
+     ]
+    },
+    "sum": 8,
+    "mean": "1/2",
+    "range": [
+     -4,
+     5
+    ],
+    "how many at each value": {
+     "-4": 1,
+     "-3": 1,
+     "-2": 2,
+     "-1": 2,
+     "0": 2,
+     "1": 2,
+     "2": 2,
+     "3": 2,
+     "4": 1,
+     "5": 1
+    }
+   },
+   "copy at place 3": {
+    "members": {
+     "d": [
+      -2,
+      0,
+      2
+     ],
+     "d^c": [
+      -2,
+      0,
+      2
+     ],
+     "e": [
+      4
+     ],
+     "e^c": [
+      -4
+     ],
+     "nu": [
+      1
+     ],
+     "nu^c": [
+      -3
+     ],
+     "u": [
+      -5,
+      -3,
+      -1
+     ],
+     "u^c": [
+      -1,
+      1,
+      3
+     ]
+    },
+    "sum": -8,
+    "mean": "-1/2",
+    "range": [
+     -5,
+     4
+    ],
+    "how many at each value": {
+     "-5": 1,
+     "-4": 1,
+     "-3": 2,
+     "-2": 2,
+     "-1": 2,
+     "0": 2,
+     "1": 2,
+     "2": 2,
+     "3": 1,
+     "4": 1
+    }
+   },
+   "copy at place 4": {
+    "members": {
+     "d": [
+      -3,
+      -1,
+      1
+     ],
+     "d^c": [
+      -3,
+      -1,
+      1
+     ],
+     "e": [
+      3
+     ],
+     "e^c": [
+      -5
+     ],
+     "nu": [
+      0
+     ],
+     "nu^c": [
+      -4
+     ],
+     "u": [
+      -6,
+      -4,
+      -2
+     ],
+     "u^c": [
+      -2,
+      0,
+      2
+     ]
+    },
+    "sum": -24,
+    "mean": "-3/2",
+    "range": [
+     -6,
+     3
+    ],
+    "how many at each value": {
+     "-6": 1,
+     "-5": 1,
+     "-4": 2,
+     "-3": 2,
+     "-2": 2,
+     "-1": 2,
+     "0": 2,
+     "1": 2,
+     "2": 1,
+     "3": 1
+    }
+   }
+  },
+  "every root and its opposite move opposite ways": true,
+  "what moves together (frames: things)": {
+   "-6": [
+    "mirror of e of copy 1",
+    "slab 4 (3-2)",
+    "slab 5 ({0,3,4})",
+    "triplet of a ten (slots {0,1,3,4} places {3,4})",
+    "u of copy 4"
+   ],
+   "-5": [
+    "e^c of copy 4",
+    "mirror of e of copy 2",
+    "mirror of u^c of copy 1",
+    "slab 5 ({0,1,3})",
+    "triplet of a ten (slots {0,1,3,4} places {2,4})",
+    "u of copy 3"
+   ],
+   "-4": [
+    "Higgs-shaped (slots {3} places {0,3,4})",
+    "colour carrier",
+    "e^c of copy 3",
+    "mirror of d of copy 1",
+    "mirror of d^c of copy 1",
+    "mirror of e of copy 3",
+    "mirror of u^c of copy 2",
+    "nu^c of copy 4",
+    "slab 4 (3-1)",
+    "slab 5 ({1,3,4})",
+    "triplet of a ten (slots {0,1,3,4} places {1,4})",
+    "triplet of a ten (slots {0,1,3,4} places {2,3})",
+    "triplet of a ten (slots {0,2,3,4} places {3,4})",
+    "u of copy 2",
+    "u of copy 4"
+   ],
+   "-3": [
+    "Higgs-shaped (slots {0,1,2,3} places {3,4})",
+    "Higgs-shaped (slots {3} places {0,2,4})",
+    "carrier between copies (4-1)",
+    "d of copy 4",
+    "d^c of copy 4",
+    "e^c of copy 2",
+    "mirror of d of copy 2",
+    "mirror of d^c of copy 2",
+    "mirror of e of copy 4",
+    "mirror of nu of copy 1",
+    "mirror of u^c of copy 1",
+    "mirror of u^c of copy 3",
+    "nu^c of copy 3",
+    "slab 4 (4-2)",
+    "slab 5 ({0,2,3})",
+    "triplet of a ten (slots {0,1,3,4} places {1,3})",
+    "triplet of a ten (slots {0,2,3,4} places {2,4})",
+    "u of copy 1",
+    "u of copy 3",
+    "weak carrier"
+   ],
+   "-2": [
+    "Higgs-shaped (slots {0,1,2,3} places {2,4})",
+    "Higgs-shaped (slots {3} places {0,1,4})",
+    "Higgs-shaped (slots {3} places {0,2,3})",
+    "carrier between copies (3-1)",
+    "carrier between copies (4-2)",
+    "colour carrier",
+    "colour carrier",
+    "d of copy 3",
+    "d^c of copy 3",
+    "e^c of copy 1",
+    "mirror of d of copy 1",
+    "mirror of d of copy 3",
+    "mirror of d^c of copy 1",
+    "mirror of d^c of copy 3",
+    "mirror of nu of copy 2",
+    "mirror of u^c of copy 2",
+    "mirror of u^c of copy 4",
+    "nu^c of copy 2",
+    "slab 4 (3-0)",
+    "slab 5 ({0,1,4})",
+    "slab 5 ({0,3})",
+    "slab 5 ({2,3,4})",
+    "triplet of a ten (slots {0,1,3,4} places {1,2})",
+    "triplet of a ten (slots {0,2,3,4} places {1,4})",
+    "triplet of a ten (slots {0,2,3,4} places {2,3})",
+    "triplet of a ten (slots {0} places {0,3,4})",
+    "triplet of a ten (slots {1,2,3,4} places {3,4})",
+    "u of copy 2",
+    "u of copy 4",
+    "u^c of copy 4"
+   ],
+   "-1": [
+    "Higgs-shaped (slots {0,1,2,3} places {1,4})",
+    "Higgs-shaped (slots {0,1,2,3} places {2,3})",
+    "Higgs-shaped (slots {3} places {0,1,3})",
+    "Higgs-shaped (slots {4} places {0,3,4})",
+    "carrier between copies (2-1)",
+    "carrier between copies (3-2)",
+    "carrier between copies (4-3)",
+    "d of copy 2",
+    "d of copy 4",
+    "d^c of copy 2",
+    "d^c of copy 4",
+    "mirror of d of copy 2",
+    "mirror of d of copy 4",
+    "mirror of d^c of copy 2",
+    "mirror of d^c of copy 4",
+    "mirror of nu of copy 3",
+    "mirror of u of copy 1",
+    "mirror of u^c of copy 1",
+    "mirror of u^c of copy 3",
+    "nu^c of copy 1",
+    "slab 4 (0-4)",
+    "slab 4 (4-1)",
+    "slab 5 ({1,2,3})",
+    "slab 5 ({3,4})",
+    "triplet of a ten (slots {0,2,3,4} places {1,3})",
+    "triplet of a ten (slots {0} places {0,2,4})",
+    "triplet of a ten (slots {1,2,3,4} places {2,4})",
+    "u of copy 1",
+    "u of copy 3",
+    "u^c of copy 3"
+   ],
+   "0": [
+    "Higgs-shaped (slots {0,1,2,3} places {1,3})",
+    "Higgs-shaped (slots {0,1,2,4} places {3,4})",
+    "Higgs-shaped (slots {3} places {0,1,2})",
+    "Higgs-shaped (slots {4} places {0,2,4})",
+    "d of copy 1",
+    "d of copy 3",
+    "d^c of copy 1",
+    "d^c of copy 3",
+    "mirror of d of copy 1",
+    "mirror of d of copy 3",
+    "mirror of d^c of copy 1",
+    "mirror of d^c of copy 3",
+    "mirror of nu of copy 4",
+    "mirror of u of copy 2",
+    "mirror of u^c of copy 2",
+    "mirror of u^c of copy 4",
+    "nu of copy 4",
+    "slab 5 ({0,2,4})",
+    "slab 5 ({1,3})",
+    "triplet of a ten (slots {0,2,3,4} places {1,2})",
+    "triplet of a ten (slots {0} places {0,1,4})",
+    "triplet of a ten (slots {0} places {0,2,3})",
+    "triplet of a ten (slots {1,2,3,4} places {1,4})",
+    "triplet of a ten (slots {1,2,3,4} places {2,3})",
+    "triplet of a ten (slots {1} places {0,3,4})",
+    "u of copy 2",
+    "u^c of copy 2",
+    "u^c of copy 4"
+   ],
+   "1": [
+    "Higgs-shaped (slots {0,1,2,3} places {1,2})",
+    "Higgs-shaped (slots {0,1,2,4} places {2,4})",
+    "Higgs-shaped (slots {4} places {0,1,4})",
+    "Higgs-shaped (slots {4} places {0,2,3})",
+    "carrier between copies (1-2)",
+    "carrier between copies (2-3)",
+    "carrier between copies (3-4)",
+    "d of copy 2",
+    "d of copy 4",
+    "d^c of copy 2",
+    "d^c of copy 4",
+    "mirror of d of copy 2",
+    "mirror of d of copy 4",
+    "mirror of d^c of copy 2",
+    "mirror of d^c of copy 4",
+    "mirror of nu^c of copy 1",
+    "mirror of u of copy 1",
+    "mirror of u of copy 3",
+    "mirror of u^c of copy 3",
+    "nu of copy 3",
+    "slab 4 (1-4)",
+    "slab 4 (4-0)",
+    "slab 5 ({0,1,2})",
+    "slab 5 ({0,4})",
+    "triplet of a ten (slots {0} places {0,1,3})",
+    "triplet of a ten (slots {1,2,3,4} places {1,3})",
+    "triplet of a ten (slots {1} places {0,2,4})",
+    "u of copy 1",
+    "u^c of copy 1",
+    "u^c of copy 3"
+   ],
+   "2": [
+    "Higgs-shaped (slots {0,1,2,4} places {1,4})",
+    "Higgs-shaped (slots {0,1,2,4} places {2,3})",
+    "Higgs-shaped (slots {4} places {0,1,3})",
+    "carrier between copies (1-3)",
+    "carrier between copies (2-4)",
+    "colour carrier",
+    "colour carrier",
+    "d of copy 1",
+    "d of copy 3",
+    "d^c of copy 1",
+    "d^c of copy 3",
+    "mirror of d of copy 3",
+    "mirror of d^c of copy 3",
+    "mirror of e^c of copy 1",
+    "mirror of nu^c of copy 2",
+    "mirror of u of copy 2",
+    "mirror of u of copy 4",
+    "mirror of u^c of copy 4",
+    "nu of copy 2",
+    "slab 4 (0-3)",
+    "slab 5 ({0,1})",
+    "slab 5 ({1,2,4})",
+    "slab 5 ({2,3})",
+    "triplet of a ten (slots {0} places {0,1,2})",
+    "triplet of a ten (slots {1,2,3,4} places {1,2})",
+    "triplet of a ten (slots {1} places {0,1,4})",
+    "triplet of a ten (slots {1} places {0,2,3})",
+    "triplet of a ten (slots {2} places {0,3,4})",
+    "u^c of copy 2",
+    "u^c of copy 4"
+   ],
+   "3": [
+    "Higgs-shaped (slots {0,1,2,4} places {1,3})",
+    "Higgs-shaped (slots {4} places {0,1,2})",
+    "carrier between copies (1-4)",
+    "d of copy 2",
+    "d^c of copy 2",
+    "e of copy 4",
+    "mirror of d of copy 4",
+    "mirror of d^c of copy 4",
+    "mirror of e^c of copy 2",
+    "mirror of nu^c of copy 3",
+    "mirror of u of copy 1",
+    "mirror of u of copy 3",
+    "nu of copy 1",
+    "slab 4 (2-4)",
+    "slab 5 ({1,4})",
+    "triplet of a ten (slots {1} places {0,1,3})",
+    "triplet of a ten (slots {2} places {0,2,4})",
+    "u^c of copy 1",
+    "u^c of copy 3",
+    "weak carrier"
+   ],
+   "4": [
+    "Higgs-shaped (slots {0,1,2,4} places {1,2})",
+    "colour carrier",
+    "d of copy 1",
+    "d^c of copy 1",
+    "e of copy 3",
+    "mirror of e^c of copy 3",
+    "mirror of nu^c of copy 4",
+    "mirror of u of copy 2",
+    "mirror of u of copy 4",
+    "slab 4 (1-3)",
+    "slab 5 ({0,2})",
+    "triplet of a ten (slots {1} places {0,1,2})",
+    "triplet of a ten (slots {2} places {0,1,4})",
+    "triplet of a ten (slots {2} places {0,2,3})",
+    "u^c of copy 2"
+   ],
+   "5": [
+    "e of copy 2",
+    "mirror of e^c of copy 4",
+    "mirror of u of copy 3",
+    "slab 5 ({2,4})",
+    "triplet of a ten (slots {2} places {0,1,3})",
+    "u^c of copy 1"
+   ],
+   "6": [
+    "e of copy 1",
+    "mirror of u of copy 4",
+    "slab 4 (2-3)",
+    "slab 5 ({1,2})",
+    "triplet of a ten (slots {2} places {0,1,2})"
+   ]
+  },
+  "what moves together, coarse": {
+   "-6": {
+    "leptoquark": 1,
+    "slab5": 1,
+    "mirror copy 1": 1,
+    "coltrip": 1,
+    "copy 4": 1
+   },
+   "-5": {
+    "slab5": 1,
+    "mirror copy 1": 1,
+    "mirror copy 2": 1,
+    "copy 4": 1,
+    "coltrip": 1,
+    "copy 3": 1
+   },
+   "-4": {
+    "carriers": 1,
+    "leptoquark": 1,
+    "slab5": 1,
+    "mirror copy 1": 2,
+    "coltrip": 3,
+    "weakpair": 1,
+    "mirror copy 2": 1,
+    "copy 2": 1,
+    "copy 4": 2,
+    "mirror copy 3": 1,
+    "copy 3": 1
+   },
+   "-3": {
+    "carriers": 1,
+    "leptoquark": 1,
+    "slab5": 1,
+    "mirror copy 1": 2,
+    "copy 1": 1,
+    "weakpair": 2,
+    "mirror copy 2": 2,
+    "copy 2": 1,
+    "nocharge": 1,
+    "copy 4": 2,
+    "coltrip": 2,
+    "mirror copy 3": 1,
+    "copy 3": 2,
+    "mirror copy 4": 1
+   },
+   "-2": {
+    "carriers": 2,
+    "leptoquark": 1,
+    "slab5": 3,
+    "mirror copy 1": 2,
+    "copy 1": 1,
+    "coltrip": 5,
+    "mirror copy 2": 2,
+    "copy 2": 2,
+    "nocharge": 2,
+    "copy 4": 2,
+    "weakpair": 3,
+    "mirror copy 3": 2,
+    "copy 3": 2,
+    "mirror copy 4": 1
+   },
+   "-1": {
+    "leptoquark": 2,
+    "slab5": 2,
+    "mirror copy 1": 2,
+    "copy 1": 2,
+    "weakpair": 4,
+    "mirror copy 2": 2,
+    "nocharge": 3,
+    "copy 2": 2,
+    "copy 4": 2,
+    "coltrip": 3,
+    "mirror copy 3": 2,
+    "copy 3": 2,
+    "mirror copy 4": 2
+   },
+   "0": {
+    "slab5": 2,
+    "mirror copy 1": 2,
+    "copy 1": 2,
+    "weakpair": 4,
+    "mirror copy 2": 2,
+    "coltrip": 6,
+    "copy 2": 2,
+    "copy 4": 2,
+    "mirror copy 3": 2,
+    "copy 3": 2,
+    "mirror copy 4": 2
+   },
+   "1": {
+    "leptoquark": 2,
+    "slab5": 2,
+    "mirror copy 1": 2,
+    "copy 1": 2,
+    "mirror copy 2": 2,
+    "nocharge": 3,
+    "copy 2": 2,
+    "weakpair": 4,
+    "copy 4": 2,
+    "mirror copy 3": 2,
+    "coltrip": 3,
+    "copy 3": 2,
+    "mirror copy 4": 2
+   },
+   "2": {
+    "carriers": 2,
+    "leptoquark": 1,
+    "slab5": 3,
+    "mirror copy 1": 1,
+    "copy 1": 2,
+    "coltrip": 5,
+    "mirror copy 2": 2,
+    "copy 2": 2,
+    "copy 4": 1,
+    "weakpair": 3,
+    "mirror copy 3": 2,
+    "nocharge": 2,
+    "copy 3": 2,
+    "mirror copy 4": 2
+   },
+   "3": {
+    "carriers": 1,
+    "leptoquark": 1,
+    "slab5": 1,
+    "mirror copy 1": 1,
+    "copy 1": 2,
+    "mirror copy 2": 1,
+    "copy 2": 2,
+    "weakpair": 2,
+    "copy 4": 1,
+    "coltrip": 2,
+    "mirror copy 3": 2,
+    "copy 3": 1,
+    "mirror copy 4": 2,
+    "nocharge": 1
+   },
+   "4": {
+    "carriers": 1,
+    "leptoquark": 1,
+    "slab5": 1,
+    "copy 1": 2,
+    "mirror copy 2": 1,
+    "copy 2": 1,
+    "weakpair": 1,
+    "coltrip": 3,
+    "mirror copy 3": 1,
+    "copy 3": 1,
+    "mirror copy 4": 2
+   },
+   "5": {
+    "slab5": 1,
+    "copy 1": 1,
+    "copy 2": 1,
+    "mirror copy 3": 1,
+    "coltrip": 1,
+    "mirror copy 4": 1
+   },
+   "6": {
+    "leptoquark": 1,
+    "slab5": 1,
+    "copy 1": 1,
+    "coltrip": 1,
+    "mirror copy 4": 1
+   }
+  },
+  "a copy stays together (one value)": false,
+  "values a copy spreads over": {
+   "1": 10,
+   "2": 10,
+   "3": 10,
+   "4": 10
+  },
+  "forces reading (slots 0..4)": [
+   -1,
+   1,
+   3,
+   -3,
+   0
+  ],
+  "room reading (places 0..4)": [
+   2,
+   1,
+   0,
+   -1,
+   -2
+  ],
+  "matter of the four copies by frames moved": {
+   "-6": [
+    "u c0/copy4"
+   ],
+   "-5": [
+    "e^c/copy4",
+    "u c0/copy3"
+   ],
+   "-4": [
+    "e^c/copy3",
+    "nu^c/copy4",
+    "u c0/copy2",
+    "u c1/copy4"
+   ],
+   "-3": [
+    "d c0/copy4",
+    "d^c c2/copy4",
+    "e^c/copy2",
+    "nu^c/copy3",
+    "u c0/copy1",
+    "u c1/copy3"
+   ],
+   "-2": [
+    "d c0/copy3",
+    "d^c c2/copy3",
+    "e^c/copy1",
+    "nu^c/copy2",
+    "u c1/copy2",
+    "u c2/copy4",
+    "u^c c01/copy4"
+   ],
+   "-1": [
+    "d c0/copy2",
+    "d c1/copy4",
+    "d^c c1/copy4",
+    "d^c c2/copy2",
+    "nu^c/copy1",
+    "u c1/copy1",
+    "u c2/copy3",
+    "u^c c01/copy3"
+   ],
+   "0": [
+    "d c0/copy1",
+    "d c1/copy3",
+    "d^c c1/copy3",
+    "d^c c2/copy1",
+    "nu/copy4",
+    "u c2/copy2",
+    "u^c c01/copy2",
+    "u^c c02/copy4"
+   ],
+   "1": [
+    "d c1/copy2",
+    "d c2/copy4",
+    "d^c c0/copy4",
+    "d^c c1/copy2",
+    "nu/copy3",
+    "u c2/copy1",
+    "u^c c01/copy1",
+    "u^c c02/copy3"
+   ],
+   "2": [
+    "d c1/copy1",
+    "d c2/copy3",
+    "d^c c0/copy3",
+    "d^c c1/copy1",
+    "nu/copy2",
+    "u^c c02/copy2",
+    "u^c c12/copy4"
+   ],
+   "3": [
+    "d c2/copy2",
+    "d^c c0/copy2",
+    "e/copy4",
+    "nu/copy1",
+    "u^c c02/copy1",
+    "u^c c12/copy3"
+   ],
+   "4": [
+    "d c2/copy1",
+    "d^c c0/copy1",
+    "e/copy3",
+    "u^c c12/copy2"
+   ],
+   "5": [
+    "e/copy2",
+    "u^c c12/copy1"
+   ],
+   "6": [
+    "e/copy1"
+   ]
+  },
+  "at rest (frames 0)": [
+   "Higgs-shaped (slots {0,1,2,3} places {1,3})",
+   "Higgs-shaped (slots {0,1,2,4} places {3,4})",
+   "Higgs-shaped (slots {3} places {0,1,2})",
+   "Higgs-shaped (slots {4} places {0,2,4})",
+   "d of copy 1",
+   "d of copy 3",
+   "d^c of copy 1",
+   "d^c of copy 3",
+   "mirror of d of copy 1",
+   "mirror of d of copy 3",
+   "mirror of d^c of copy 1",
+   "mirror of d^c of copy 3",
+   "mirror of nu of copy 4",
+   "mirror of u of copy 2",
+   "mirror of u^c of copy 2",
+   "mirror of u^c of copy 4",
+   "nu of copy 4",
+   "slab 5 ({0,2,4})",
+   "slab 5 ({1,3})",
+   "triplet of a ten (slots {0,2,3,4} places {1,2})",
+   "triplet of a ten (slots {0} places {0,1,4})",
+   "triplet of a ten (slots {0} places {0,2,3})",
+   "triplet of a ten (slots {1,2,3,4} places {1,4})",
+   "triplet of a ten (slots {1,2,3,4} places {2,3})",
+   "triplet of a ten (slots {1} places {0,3,4})",
+   "u of copy 2",
+   "u^c of copy 2",
+   "u^c of copy 4"
+  ],
+  "gaps": {
+   "each Higgs-shaped pair members gap": [
+    3
+   ],
+   "u,d of one colour and copy gap": [
+    3
+   ],
+   "nu,e gap": [
+    3
+   ]
+  },
+  "carriers between copies (twelve)": [
+   -3,
+   -2,
+   -2,
+   -1,
+   -1,
+   -1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   3
+  ],
+  "chargeless roots (46): frames moved": {
+   "-4": 2,
+   "-3": 4,
+   "-2": 7,
+   "-1": 8,
+   "0": 4,
+   "1": 8,
+   "2": 7,
+   "3": 4,
+   "4": 2
+  },
+  "frames + 3Q is the colour rung plus the room rung: values over the 240": {
+   "-5": 2,
+   "-4": 10,
+   "-3": 18,
+   "-2": 33,
+   "-1": 36,
+   "0": 42,
+   "1": 36,
+   "2": 33,
+   "3": 18,
+   "4": 10,
+   "5": 2
+  },
+  "the 28 at rest: pieces (size, rank, what)": [
+   [
+    2,
+    1,
+    [
+     "Higgs-shaped (slots {0,1,2,3} places {1,3})",
+     "Higgs-shaped (slots {4} places {0,2,4})"
+    ]
+   ],
+   [
+    6,
+    2,
+    [
+     "d^c of copy 3",
+     "mirror of d^c of copy 3",
+     "mirror of u^c of copy 2",
+     "triplet of a ten (slots {0} places {0,2,3})",
+     "triplet of a ten (slots {1,2,3,4} places {1,4})",
+     "u^c of copy 2"
+    ]
+   ],
+   [
+    20,
+    4,
+    [
+     "Higgs-shaped (slots {0,1,2,4} places {3,4})",
+     "Higgs-shaped (slots {3} places {0,1,2})",
+     "d of copy 1",
+     "d of copy 3",
+     "d^c of copy 1",
+     "mirror of d of copy 1",
+     "mirror of d of copy 3",
+     "mirror of d^c of copy 1",
+     "mirror of nu of copy 4",
+     "mirror of u of copy 2",
+     "mirror of u^c of copy 4",
+     "nu of copy 4",
+     "slab 5 ({0,2,4})",
+     "slab 5 ({1,3})",
+     "triplet of a ten (slots {0,2,3,4} places {1,2})",
+     "triplet of a ten (slots {0} places {0,1,4})",
+     "triplet of a ten (slots {1,2,3,4} places {2,3})",
+     "triplet of a ten (slots {1} places {0,3,4})",
+     "u of copy 2",
+     "u^c of copy 4"
+    ]
+   ]
+  ],
+  "classes of the 240 joined by a root at rest (sizes: how many)": {
+   "1": 2,
+   "5": 2,
+   "6": 3,
+   "15": 2,
+   "20": 3,
+   "30": 4
+  },
+  "classes by frames moved: sizes": {
+   "-6": [
+    5
+   ],
+   "-5": [
+    6
+   ],
+   "-4": [
+    15
+   ],
+   "-3": [
+    20
+   ],
+   "-2": [
+    30
+   ],
+   "-1": [
+    30
+   ],
+   "0": [
+    1,
+    1,
+    6,
+    20
+   ],
+   "1": [
+    30
+   ],
+   "2": [
+    30
+   ],
+   "3": [
+    20
+   ],
+   "4": [
+    15
+   ],
+   "5": [
+    6
+   ],
+   "6": [
+    5
+   ]
+  },
+  "classes listed (frames moved, members)": [
+   [
+    -6,
+    [
+     "mirror of e of copy 1",
+     "slab 4 (3-2)",
+     "slab 5 ({0,3,4})",
+     "triplet of a ten (slots {0,1,3,4} places {3,4})",
+     "u of copy 4"
+    ]
+   ],
+   [
+    -5,
+    [
+     "e^c of copy 4",
+     "mirror of e of copy 2",
+     "mirror of u^c of copy 1",
+     "slab 5 ({0,1,3})",
+     "triplet of a ten (slots {0,1,3,4} places {2,4})",
+     "u of copy 3"
+    ]
+   ],
+   [
+    -4,
+    [
+     "Higgs-shaped (slots {3} places {0,3,4})",
+     "colour carrier",
+     "e^c of copy 3",
+     "mirror of d of copy 1",
+     "mirror of d^c of copy 1",
+     "mirror of e of copy 3",
+     "mirror of u^c of copy 2",
+     "nu^c of copy 4",
+     "slab 4 (3-1)",
+     "slab 5 ({1,3,4})",
+     "triplet of a ten (slots {0,1,3,4} places {1,4})",
+     "triplet of a ten (slots {0,1,3,4} places {2,3})",
+     "triplet of a ten (slots {0,2,3,4} places {3,4})",
+     "u of copy 2",
+     "u of copy 4"
+    ]
+   ],
+   [
+    -3,
+    [
+     "Higgs-shaped (slots {0,1,2,3} places {3,4})",
+     "Higgs-shaped (slots {3} places {0,2,4})",
+     "carrier between copies (4-1)",
+     "d of copy 4",
+     "d^c of copy 4",
+     "e^c of copy 2",
+     "mirror of d of copy 2",
+     "mirror of d^c of copy 2",
+     "mirror of e of copy 4",
+     "mirror of nu of copy 1",
+     "mirror of u^c of copy 1",
+     "mirror of u^c of copy 3",
+     "nu^c of copy 3",
+     "slab 4 (4-2)",
+     "slab 5 ({0,2,3})",
+     "triplet of a ten (slots {0,1,3,4} places {1,3})",
+     "triplet of a ten (slots {0,2,3,4} places {2,4})",
+     "u of copy 1",
+     "u of copy 3",
+     "weak carrier"
+    ]
+   ],
+   [
+    -2,
+    [
+     "Higgs-shaped (slots {0,1,2,3} places {2,4})",
+     "Higgs-shaped (slots {3} places {0,1,4})",
+     "Higgs-shaped (slots {3} places {0,2,3})",
+     "carrier between copies (3-1)",
+     "carrier between copies (4-2)",
+     "colour carrier",
+     "colour carrier",
+     "d of copy 3",
+     "d^c of copy 3",
+     "e^c of copy 1",
+     "mirror of d of copy 1",
+     "mirror of d of copy 3",
+     "mirror of d^c of copy 1",
+     "mirror of d^c of copy 3",
+     "mirror of nu of copy 2",
+     "mirror of u^c of copy 2",
+     "mirror of u^c of copy 4",
+     "nu^c of copy 2",
+     "slab 4 (3-0)",
+     "slab 5 ({0,1,4})",
+     "slab 5 ({0,3})",
+     "slab 5 ({2,3,4})",
+     "triplet of a ten (slots {0,1,3,4} places {1,2})",
+     "triplet of a ten (slots {0,2,3,4} places {1,4})",
+     "triplet of a ten (slots {0,2,3,4} places {2,3})",
+     "triplet of a ten (slots {0} places {0,3,4})",
+     "triplet of a ten (slots {1,2,3,4} places {3,4})",
+     "u of copy 2",
+     "u of copy 4",
+     "u^c of copy 4"
+    ]
+   ],
+   [
+    -1,
+    [
+     "Higgs-shaped (slots {0,1,2,3} places {1,4})",
+     "Higgs-shaped (slots {0,1,2,3} places {2,3})",
+     "Higgs-shaped (slots {3} places {0,1,3})",
+     "Higgs-shaped (slots {4} places {0,3,4})",
+     "carrier between copies (2-1)",
+     "carrier between copies (3-2)",
+     "carrier between copies (4-3)",
+     "d of copy 2",
+     "d of copy 4",
+     "d^c of copy 2",
+     "d^c of copy 4",
+     "mirror of d of copy 2",
+     "mirror of d of copy 4",
+     "mirror of d^c of copy 2",
+     "mirror of d^c of copy 4",
+     "mirror of nu of copy 3",
+     "mirror of u of copy 1",
+     "mirror of u^c of copy 1",
+     "mirror of u^c of copy 3",
+     "nu^c of copy 1",
+     "slab 4 (0-4)",
+     "slab 4 (4-1)",
+     "slab 5 ({1,2,3})",
+     "slab 5 ({3,4})",
+     "triplet of a ten (slots {0,2,3,4} places {1,3})",
+     "triplet of a ten (slots {0} places {0,2,4})",
+     "triplet of a ten (slots {1,2,3,4} places {2,4})",
+     "u of copy 1",
+     "u of copy 3",
+     "u^c of copy 3"
+    ]
+   ],
+   [
+    0,
+    [
+     "Higgs-shaped (slots {0,1,2,4} places {3,4})",
+     "Higgs-shaped (slots {3} places {0,1,2})",
+     "d of copy 1",
+     "d of copy 3",
+     "d^c of copy 1",
+     "mirror of d of copy 1",
+     "mirror of d of copy 3",
+     "mirror of d^c of copy 1",
+     "mirror of nu of copy 4",
+     "mirror of u of copy 2",
+     "mirror of u^c of copy 4",
+     "nu of copy 4",
+     "slab 5 ({0,2,4})",
+     "slab 5 ({1,3})",
+     "triplet of a ten (slots {0,2,3,4} places {1,2})",
+     "triplet of a ten (slots {0} places {0,1,4})",
+     "triplet of a ten (slots {1,2,3,4} places {2,3})",
+     "triplet of a ten (slots {1} places {0,3,4})",
+     "u of copy 2",
+     "u^c of copy 4"
+    ]
+   ],
+   [
+    0,
+    [
+     "d^c of copy 3",
+     "mirror of d^c of copy 3",
+     "mirror of u^c of copy 2",
+     "triplet of a ten (slots {0} places {0,2,3})",
+     "triplet of a ten (slots {1,2,3,4} places {1,4})",
+     "u^c of copy 2"
+    ]
+   ],
+   [
+    0,
+    [
+     "Higgs-shaped (slots {4} places {0,2,4})"
+    ]
+   ],
+   [
+    0,
+    [
+     "Higgs-shaped (slots {0,1,2,3} places {1,3})"
+    ]
+   ],
+   [
+    1,
+    [
+     "Higgs-shaped (slots {0,1,2,3} places {1,2})",
+     "Higgs-shaped (slots {0,1,2,4} places {2,4})",
+     "Higgs-shaped (slots {4} places {0,1,4})",
+     "Higgs-shaped (slots {4} places {0,2,3})",
+     "carrier between copies (1-2)",
+     "carrier between copies (2-3)",
+     "carrier between copies (3-4)",
+     "d of copy 2",
+     "d of copy 4",
+     "d^c of copy 2",
+     "d^c of copy 4",
+     "mirror of d of copy 2",
+     "mirror of d of copy 4",
+     "mirror of d^c of copy 2",
+     "mirror of d^c of copy 4",
+     "mirror of nu^c of copy 1",
+     "mirror of u of copy 1",
+     "mirror of u of copy 3",
+     "mirror of u^c of copy 3",
+     "nu of copy 3",
+     "slab 4 (1-4)",
+     "slab 4 (4-0)",
+     "slab 5 ({0,1,2})",
+     "slab 5 ({0,4})",
+     "triplet of a ten (slots {0} places {0,1,3})",
+     "triplet of a ten (slots {1,2,3,4} places {1,3})",
+     "triplet of a ten (slots {1} places {0,2,4})",
+     "u of copy 1",
+     "u^c of copy 1",
+     "u^c of copy 3"
+    ]
+   ],
+   [
+    2,
+    [
+     "Higgs-shaped (slots {0,1,2,4} places {1,4})",
+     "Higgs-shaped (slots {0,1,2,4} places {2,3})",
+     "Higgs-shaped (slots {4} places {0,1,3})",
+     "carrier between copies (1-3)",
+     "carrier between copies (2-4)",
+     "colour carrier",
+     "colour carrier",
+     "d of copy 1",
+     "d of copy 3",
+     "d^c of copy 1",
+     "d^c of copy 3",
+     "mirror of d of copy 3",
+     "mirror of d^c of copy 3",
+     "mirror of e^c of copy 1",
+     "mirror of nu^c of copy 2",
+     "mirror of u of copy 2",
+     "mirror of u of copy 4",
+     "mirror of u^c of copy 4",
+     "nu of copy 2",
+     "slab 4 (0-3)",
+     "slab 5 ({0,1})",
+     "slab 5 ({1,2,4})",
+     "slab 5 ({2,3})",
+     "triplet of a ten (slots {0} places {0,1,2})",
+     "triplet of a ten (slots {1,2,3,4} places {1,2})",
+     "triplet of a ten (slots {1} places {0,1,4})",
+     "triplet of a ten (slots {1} places {0,2,3})",
+     "triplet of a ten (slots {2} places {0,3,4})",
+     "u^c of copy 2",
+     "u^c of copy 4"
+    ]
+   ],
+   [
+    3,
+    [
+     "Higgs-shaped (slots {0,1,2,4} places {1,3})",
+     "Higgs-shaped (slots {4} places {0,1,2})",
+     "carrier between copies (1-4)",
+     "d of copy 2",
+     "d^c of copy 2",
+     "e of copy 4",
+     "mirror of d of copy 4",
+     "mirror of d^c of copy 4",
+     "mirror of e^c of copy 2",
+     "mirror of nu^c of copy 3",
+     "mirror of u of copy 1",
+     "mirror of u of copy 3",
+     "nu of copy 1",
+     "slab 4 (2-4)",
+     "slab 5 ({1,4})",
+     "triplet of a ten (slots {1} places {0,1,3})",
+     "triplet of a ten (slots {2} places {0,2,4})",
+     "u^c of copy 1",
+     "u^c of copy 3",
+     "weak carrier"
+    ]
+   ],
+   [
+    4,
+    [
+     "Higgs-shaped (slots {0,1,2,4} places {1,2})",
+     "colour carrier",
+     "d of copy 1",
+     "d^c of copy 1",
+     "e of copy 3",
+     "mirror of e^c of copy 3",
+     "mirror of nu^c of copy 4",
+     "mirror of u of copy 2",
+     "mirror of u of copy 4",
+     "slab 4 (1-3)",
+     "slab 5 ({0,2})",
+     "triplet of a ten (slots {1} places {0,1,2})",
+     "triplet of a ten (slots {2} places {0,1,4})",
+     "triplet of a ten (slots {2} places {0,2,3})",
+     "u^c of copy 2"
+    ]
+   ],
+   [
+    5,
+    [
+     "e of copy 2",
+     "mirror of e^c of copy 4",
+     "mirror of u of copy 3",
+     "slab 5 ({2,4})",
+     "triplet of a ten (slots {2} places {0,1,3})",
+     "u^c of copy 1"
+    ]
+   ],
+   [
+    6,
+    [
+     "e of copy 1",
+     "mirror of u of copy 4",
+     "slab 4 (2-3)",
+     "slab 5 ({1,2})",
+     "triplet of a ten (slots {2} places {0,1,2})"
+    ]
+   ]
+  ]
+ },
+ "tower_order_for_comparison": {
+  "T": [
+   7,
+   9,
+   12,
+   15,
+   10,
+   6,
+   3,
+   1
+  ],
+  "forces": [
+   3,
+   1,
+   -1,
+   0,
+   -3
+  ],
+  "room": [
+   2,
+   1,
+   0,
+   -1,
+   -2
+  ]
+ }
+}

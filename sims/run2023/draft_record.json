@@ -1,0 +1,23 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-06",
+ "kind": "result",
+ "status": "computed",
+ "rung": "A mass joins left to right",
+ "rests": [],
+ "origin": "ours",
+ "weight": "major",
+ "runs": [2023],
+ "see": [
+  "CRY-1779",
+  "CRY-1771",
+  "CRY-1780",
+  "CRY-1583",
+  "CRY-1584"
+ ],
+ "title": "Complex E38 boost fusion, 1D Higgs ratio/phase scan, and HL-35 Mercator modem bridge on Plain 5-2: std == bip_g8_tits to 1e-66, P=23 mass ratio 4.911x -> 4.064x (zero-param) / 2.702x (1D), and P=2X CKM max|dV|=0.0106 with J=+1.48e-5",
+ "statement": "Run 2023 (sims/run2023/run.py, 241 lines, 7.06s), vectorized numpy scan over 55 operators (unit v(h)=1 across all 10 Plain 5-2 pairs) and 16 operators (1D Higgs ratio r in [1e-3,1e3] and unit-modulus phase exp(i*theta) on P=23, P=2X), with 70-dps mpmath verification across standard and bipartite (bip_g8_tits and bip_g8_roots_only) Coxeter orders in both tick_frame_label (Plain 5-2) and old_label (Older 3x3 Copies 1..3). NEW relative to CRY-1779, CRY-1771, CRY-1583, CRY-1584. STRUCTURE. (1) On top 3 winners, std == bip_g8_tits holds identically to 4.76e-66..5.93e-66 (Plain 5-2) and 1.97e-68..3.42e-68 (Older 3x3), while dropping cocycle signs eta (bip_g8_roots_only) breaks omega colour sums by 0.455. (2) Pure integer T_38(mir_diff_min) gives (0,10,9)/10 up rank 3 across (c0,trace,omega) and J!=0 = (0,4)/10; E38_Bm_rule(mir_diff_min) fused with +i*Om_m, +i*Om_0, +i*J, +i*K8invJ, or CRY-1771 orbit-share modems + complex phases gives 10/10 up rank 3 on all colour modes, 0/10 lep=c*dn, and J_CKM != 0 on 10/10 pairs (trace and omega). READING (PDG 2026 / MZ_MEM / CKM 2026 guides last). (3) Literal HL-35 Mercator modem maps using CRY-1771 E38 orbit shares (alpha_orb = <K8^-2>/<K8^-1>) and boost rapidity dy_m close part of the integer/boost residuals without free continuous parameters: on CRY-1779's per-sector mixed P=23 metric, Bm_min|none|real (4.911x) drops to 4.064x under Bm_min|orbLR:psi2|real; on consistent single (cmode,wide), unit-amount worst ratio drops from 15.664x to 8.342x (Bm_max|none|iOm_0 P=23 c0) and 11.897x (Bm_min|orbLR:sinh|real P=13 omega wide); T_38(mir_diff_min)|orbLR:N (P=23 trace wide) hits D<=1.3x at 1.257x (vs 0 hits for bare T_38); and unit-amount CKM improves from max|dV|=0.0113 (J=0) to 0.0106 (Bm_min|orbLR:sech2|real P=2X c0, |V_us|=0.2252) and 0.0078 with J_CKM=+8.01e-7 (Bm_min|dy:psi2|real P=23 omega wide). (4) In the 1D Higgs scan, real ratio s1 (r=70.8 on P=2X Bm_min|none|iOm_0 c0 wide) reaches 2.702x PDG / 2.60x MZ_MEM simultaneously across all 3 sectors (max|dV|=0.936), while a pure unit-modulus phase exp(i*theta) = -0.57+0.82i on slot 14 of P=2X Bm_min|orbLR:sech2|real (c0 wide) turns on J_CKM = +1.48e-5 while keeping max|dV|=0.0106 (flat u/c=1.21, d/s=1.69). NOT SHOWN: simultaneous 9-fermion <=1.3x pass with hierarchical CKM; all 256 E9 orders; Lean.",
+ "open": "Whether combining a discrete (1D ratio, 1D phase) or Class C antisymmetry with CRY-1771 E38 orbit-share modems breaks the residual mass-vs-CKM trade-off (2.70x / 4.06x mass vs max|dV|=0.0106, J=+1.48e-5); not in Lean.",
+ "open_class": "lead"
+}

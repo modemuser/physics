@@ -1,0 +1,259 @@
+=== 1. Angles against boosts through M (sin theta = tanh eta) ===
+  [ok] the storey function gives back n at z = eta_n, n = 10..40 (25 digits), in both forms (run 2171 form and the carriers form)
+  [ok] sin((k+1)z/2) = sin((k-3)z/2) + sin((k-5)z/2) at z = 2 pi m/h for every exponent of E4..E8
+  [ok] n(i 2 pi/30) = 8 and n(i 2 pi/18) = 7 on the principal branch
+  tower angles 2 pi m/h (h = 2, 3, 5, 8, 12, 18, 30) folded into (0, 90] degrees: 13 distinct: 12, 20, 24, 30, 36, 40, 45, 48, 60, 72, 80, 84, 90
+
+  n   eta_n = ln lambda_n   theta_n = gd(eta_n) deg   nu = n(i theta_n)   18 - n   n(i eta_n) [quarter turn]   nearest tower angle (miss, deg)
+  10  0.162357612008     9.261805     8.342189     8     8.337318   12 (-2.738)
+  11  0.207332358112    11.795064     8.026272     7     8.015485   12 (-0.205)
+  12  0.232088197339    13.179877     7.847955     6     7.832740   12 (+1.180)
+  13  0.247358513276    14.030243     7.738182     5     7.719835   12 (+2.030)
+  14  0.257340862999    14.584448     7.666849     4     7.646295   12 (+2.584)
+  15  0.264107978003    14.959359     7.618764     3     7.596646   12 (+2.959)
+  16  0.268811900038    15.219581     7.585493     2     7.562254   12 (+3.220)
+  17  0.272141876313    15.403602     7.562023     1     7.537975   12 (+3.404)
+  18  0.274531809456    15.535574     7.545223     0     7.520587   12 (+3.536)
+  19  0.276265276471    15.631244     7.533062    -1     7.507995   12 (+3.631)
+  20  0.277532990726    15.701180     7.524182    -2     7.498797   12 (+3.701)
+  21  0.278466121932    15.752643     7.517653    -3     7.492034   12 (+3.753)
+  22  0.27915651264    15.790710     7.512826    -4     7.487033   12 (+3.791)
+  23  0.279669399987    15.818986     7.509243    -5     7.483319   12 (+3.819)
+  24  0.28005166493    15.840057     7.506573    -6     7.480553   12 (+3.840)
+  25  0.280337316885    15.855802     7.504579    -7     7.478486   12 (+3.856)
+  26  0.280551217873    15.867591     7.503086    -8     7.476939   12 (+3.868)
+  27  0.280711656681    15.876433     7.501967    -9     7.475778   12 (+3.876)
+  28  0.280832155141    15.883073     7.501126   -10     7.474907   12 (+3.883)
+  29  0.280922751828    15.888066     7.500494   -11     7.474252   12 (+3.888)
+  30  0.2809909242    15.891823     7.500018   -12     7.473759   12 (+3.892)
+  31  0.281042256994    15.894651     7.499660   -13     7.473388   12 (+3.895)
+  32  0.281080930359    15.896783     7.499391   -14     7.473108   12 (+3.897)
+  33  0.281110078562    15.898389     7.499187   -15     7.472898   12 (+3.898)
+  34  0.281132054945    15.899600     7.499034   -16     7.472739   12 (+3.900)
+  35  0.281148628471    15.900513     7.498918   -17     7.472619   12 (+3.901)
+  36  0.281161130019    15.901202     7.498831   -18     7.472529   12 (+3.901)
+  37  0.281170561583    15.901722     7.498765   -19     7.472460   12 (+3.902)
+  38  0.281177677968    15.902114     7.498716   -20     7.472409   12 (+3.902)
+  39  0.281183048027    15.902410     7.498678   -21     7.472370   12 (+3.902)
+  40  0.281187100622    15.902633     7.498650   -22     7.472341   12 (+3.903)
+  limit: eta = ln(plastic) = 0.281199574323, theta = 15.903320 deg, nu = 7.498563; quarter turn n(i ln plastic) = 7.472251
+  [ok] P1 nu(n) is never within 0.01 of a whole number for n = 10..40
+  [FAILED] P1 nu(n) lies between 7.5 and 9 for n = 10..40
+  nu(n) - (18 - n): 10: +0.3422, 11: +1.0263, 12: +1.8480, 13: +2.7382, 14: +3.6668, 15: +4.6188, 16: +5.5855, 17: +6.5620
+
+  the other way: Coxeter angles theta = 2 pi m/h of E4..E8, eta = M(theta) = artanh sin theta, nu = n(eta) (a storey only if eta < ln plastic = 0.281200)
+    E4 m = 1  theta =   72.00 deg: eta = 1.84273 > ln plastic: no storey
+    E4 m = 2  theta =  144.00 deg: eta = 0.67427548 > ln plastic: no storey
+    E4 m = 3  theta =  216.00 deg: eta = 0.67427548 > ln plastic: no storey
+    E4 m = 4  theta =  288.00 deg: eta = 1.84273 > ln plastic: no storey
+    E5 m = 1  theta =   45.00 deg: eta = 0.88137359 > ln plastic: no storey
+    E5 m = 3  theta =  135.00 deg: eta = 0.88137359 > ln plastic: no storey
+    E5 m = 5  theta =  225.00 deg: eta = 0.88137359 > ln plastic: no storey
+    E5 m = 7  theta =  315.00 deg: eta = 0.88137359 > ln plastic: no storey
+    E5 m = 4  theta =  180.00 deg: eta = 1.69568553207e-31, nu = 9.0   <-- the only kind that lands on a storey
+    E6 m = 1  theta =   30.00 deg: eta = 0.54930614 > ln plastic: no storey
+    E6 m = 4  theta =  120.00 deg: eta = 1.3169579 > ln plastic: no storey
+    E6 m = 5  theta =  150.00 deg: eta = 0.54930614 > ln plastic: no storey
+    E6 m = 7  theta =  210.00 deg: eta = 0.54930614 > ln plastic: no storey
+    E6 m = 8  theta =  240.00 deg: eta = 1.3169579 > ln plastic: no storey
+    E6 m = 11 theta =  330.00 deg: eta = 0.54930614 > ln plastic: no storey
+    E7 m = 1  theta =   20.00 deg: eta = 0.3563785 > ln plastic: no storey
+    E7 m = 5  theta =  100.00 deg: eta = 2.4362461 > ln plastic: no storey
+    E7 m = 7  theta =  140.00 deg: eta = 0.76290965 > ln plastic: no storey
+    E7 m = 9  theta =  180.00 deg: eta = 1.69568553207e-31, nu = 9.0   <-- the only kind that lands on a storey
+    E7 m = 11 theta =  220.00 deg: eta = 0.76290965 > ln plastic: no storey
+    E7 m = 13 theta =  260.00 deg: eta = 2.4362461 > ln plastic: no storey
+    E7 m = 17 theta =  340.00 deg: eta = 0.3563785 > ln plastic: no storey
+    E8 m = 1  theta =   12.00 deg: eta = 0.210987692552, nu = 11.1180427398   <-- the only kind that lands on a storey
+    E8 m = 7  theta =   84.00 deg: eta = 2.9487002 > ln plastic: no storey
+    E8 m = 11 theta =  132.00 deg: eta = 0.95746686 > ln plastic: no storey
+    E8 m = 13 theta =  156.00 deg: eta = 0.43169473 > ln plastic: no storey
+    E8 m = 17 theta =  204.00 deg: eta = 0.43169473 > ln plastic: no storey
+    E8 m = 19 theta =  228.00 deg: eta = 0.95746686 > ln plastic: no storey
+    E8 m = 23 theta =  276.00 deg: eta = 2.9487002 > ln plastic: no storey
+    E8 m = 29 theta =  348.00 deg: eta = 0.210987692552, nu = 11.1180427398   <-- the only kind that lands on a storey
+
+  boosts on file under M (cos theta = 1/cosh eta) and under M at half rapidity (cos theta = 1/cosh(eta/2)):
+    E17 two time axes, cosh 11/3 (CRY-1907)          eta   cos^2 = 9/121                  theta =  74.1734 deg  nearest 72 (+2.173)
+    E17 two time axes, cosh 11/3 (CRY-1907)          eta/2 cos^2 = 3/7                    theta =  49.1066 deg  nearest 48 (+1.107)
+    E21 N' against stage 3456, cosh 5                eta   cos^2 = 1/25                   theta =  78.4630 deg  nearest 80 (-1.537)
+    E21 N' against stage 3456, cosh 5                eta/2 cos^2 = 1/3                    theta =  54.7356 deg  nearest 60 (-5.264)
+    E21 N' against links 1234, cosh 13/2             eta   cos^2 = 4/169                  theta =  81.1501 deg  nearest 80 (+1.150)
+    E21 N' against links 1234, cosh 13/2             eta/2 cos^2 = 4/15                   theta =  58.9091 deg  nearest 60 (-1.091)
+    E21 N' against N_13, cosh^2 256/13               eta   cos^2 = 13/256                 theta =  76.9767 deg  nearest 80 (-3.023)
+    E21 N' against N_13, cosh^2 256/13               eta/2 cos^2 = -26/243 + 32*sqrt(13)/243 theta =  52.6651 deg  nearest 48 (+4.665)
+    stage seen speed 3/13 (k=3)                      eta   cos^2 = 160/169                theta =  13.3424 deg  nearest 12 (+1.342)
+    stage seen speed 3/13 (k=3)                      eta/2 cos^2 = -320/9 + 104*sqrt(10)/9 theta =   6.7169 deg  nearest 12 (-5.283)
+    stage seen speed sqrt3/7 (k=2)                   eta   cos^2 = 46/49                  theta =  14.3258 deg  nearest 12 (+2.326)
+    stage seen speed sqrt3/7 (k=2)                   eta/2 cos^2 = -92/3 + 14*sqrt(46)/3  theta =   7.2196 deg  nearest 12 (-4.780)
+    stage seen speed 1/5 (k=1)                       eta   cos^2 = 24/25                  theta =  11.5370 deg  nearest 12 (-0.463)  near
+    stage seen speed 1/5 (k=1)                       eta/2 cos^2 = -48 + 20*sqrt(6)       theta =   5.7979 deg  nearest 12 (-6.202)
+    two stages k=3, cosh 13/12                       eta   cos^2 = 144/169                theta =  22.6199 deg  nearest 24 (-1.380)
+    two stages k=3, cosh 13/12                       eta/2 cos^2 = 24/25                  theta =  11.5370 deg  nearest 12 (-0.463)  near
+    two stages k=2, cosh 7/6                         eta   cos^2 = 36/49                  theta =  31.0027 deg  nearest 30 (+1.003)
+    two stages k=2, cosh 7/6                         eta/2 cos^2 = 12/13                  theta =  16.1021 deg  nearest 20 (-3.898)
+    two stages k=1, cosh 5/4                         eta   cos^2 = 16/25                  theta =  36.8699 deg  nearest 36 (+0.870)  near
+    two stages k=1, cosh 5/4                         eta/2 cos^2 = 8/9                    theta =  19.4712 deg  nearest 20 (-0.529)  near
+    two stages k=0, cosh 4/3                         eta   cos^2 = 9/16                   theta =  41.4096 deg  nearest 40 (+1.410)
+    two stages k=0, cosh 4/3                         eta/2 cos^2 = 6/7                    theta =  22.2077 deg  nearest 24 (-1.792)
+    a place's day u = -3/5 (cosh 5/4)                eta   cos^2 = 16/25                  theta =  36.8699 deg  nearest 36 (+0.870)  near
+    a place's day u = -3/5 (cosh 5/4)                eta/2 cos^2 = 8/9                    theta =  19.4712 deg  nearest 20 (-0.529)  near
+    a mover-like day u = 1/5                         eta   cos^2 = 24/25                  theta =  11.5370 deg  nearest 12 (-0.463)  near
+    a mover-like day u = 1/5                         eta/2 cos^2 = -48 + 20*sqrt(6)       theta =   5.7979 deg  nearest 12 (-6.202)
+    cosh = 2 (control: must hit 60 deg)              eta   cos^2 = 1/4                    theta =  60.0000 deg  nearest 60 (+0.000)  EXACT HIT 60 deg (h = 3, 12, 18, 30)
+    cosh = 2 (control: must hit 60 deg)              eta/2 cos^2 = 2/3                    theta =  35.2644 deg  nearest 36 (-0.736)  near
+    N against t at E11, cosh^2 (k+2)^2/(k(10-k))     eta   cos^2 = 21/25                  theta =  23.5782 deg  nearest 24 (-0.422)  near
+    N against t at E11, cosh^2 (k+2)^2/(k(10-k))     eta/2 cos^2 = -21/2 + 5*sqrt(21)/2   theta =  12.0469 deg  nearest 12 (+0.047)  near
+    N against t at E12, cosh^2 (k+2)^2/(k(10-k))     eta   cos^2 = 2/3                    theta =  35.2644 deg  nearest 36 (-0.736)  near
+    N against t at E12, cosh^2 (k+2)^2/(k(10-k))     eta/2 cos^2 = -4 + 2*sqrt(6)         theta =  18.5322 deg  nearest 20 (-1.468)
+    N against t at E13, cosh^2 (k+2)^2/(k(10-k))     eta   cos^2 = 25/49                  theta =  44.4153 deg  nearest 45 (-0.585)  near
+    N against t at E13, cosh^2 (k+2)^2/(k(10-k))     eta/2 cos^2 = 5/6                    theta =  24.0948 deg  nearest 24 (+0.095)  near
+    N against t at E14, cosh^2 (k+2)^2/(k(10-k))     eta   cos^2 = 3/8                    theta =  52.2388 deg  nearest 48 (+4.239)
+    N against t at E14, cosh^2 (k+2)^2/(k(10-k))     eta/2 cos^2 = -6/5 + 4*sqrt(6)/5     theta =  29.3612 deg  nearest 30 (-0.639)  near
+    N against t at E15, cosh^2 (k+2)^2/(k(10-k))     eta   cos^2 = 7/27                   theta =  59.3911 deg  nearest 60 (-0.609)  near
+    N against t at E15, cosh^2 (k+2)^2/(k(10-k))     eta/2 cos^2 = -7/10 + 3*sqrt(21)/10  theta =  34.7702 deg  nearest 36 (-1.230)
+    N against t at E16, cosh^2 (k+2)^2/(k(10-k))     eta   cos^2 = 4/25                   theta =  66.4218 deg  nearest 72 (-5.578)
+    N against t at E16, cosh^2 (k+2)^2/(k(10-k))     eta/2 cos^2 = 4/7                    theta =  40.8934 deg  nearest 40 (+0.893)  near
+    N against t at E17, cosh^2 (k+2)^2/(k(10-k))     eta   cos^2 = 9/121                  theta =  74.1734 deg  nearest 72 (+2.173)
+    N against t at E17, cosh^2 (k+2)^2/(k(10-k))     eta/2 cos^2 = 3/7                    theta =  49.1066 deg  nearest 48 (+1.107)
+  turns: theta = gd(eta_n) and gd(eta_n/2), n = 10..17 (digits):
+    E10 eta   theta =   9.2618 deg  nearest 12 (-2.738)
+    E10 eta/2 theta =   4.6461 deg  nearest 12 (-7.354)
+    E11 eta   theta =  11.7951 deg  nearest 12 (-0.205)  near
+    E11 eta/2 theta =   5.9290 deg  nearest 12 (-6.071)
+    E12 eta   theta =  13.1799 deg  nearest 12 (+1.180)
+    E12 eta/2 theta =   6.6340 deg  nearest 12 (-5.366)
+    E13 eta   theta =  14.0302 deg  nearest 12 (+2.030)
+    E13 eta/2 theta =   7.0683 deg  nearest 12 (-4.932)
+    E14 eta   theta =  14.5844 deg  nearest 12 (+2.584)
+    E14 eta/2 theta =   7.3520 deg  nearest 12 (-4.648)
+    E15 eta   theta =  14.9594 deg  nearest 12 (+2.959)
+    E15 eta/2 theta =   7.5442 deg  nearest 12 (-4.456)
+    E16 eta   theta =  15.2196 deg  nearest 12 (+3.220)
+    E16 eta/2 theta =   7.6778 deg  nearest 12 (-4.322)
+    E17 eta   theta =  15.4036 deg  nearest 12 (+3.404)
+    E17 eta/2 theta =   7.7723 deg  nearest 12 (-4.228)
+  exact hits (control apart): 0.   near misses within 1 degree: 17 of 56 trials.
+  null: the 13 tower angles with +-1 degree cover 26.0 of 90 degrees = 29 per cent, so 16.2 near misses are expected by chance among 56 trials;
+        exact: of the 12151 rationals cosh^2 = p/q > 1 with p, q < 200, 3 (4, 2, 4/3) give a tower angle: 0.025 per cent (Niven: a rational cos^2 of a rational angle is 0, 1/4, 1/2, 3/4, 1; from memory, not opened).
+  [ok] P1 no boost on file is a tower angle under M (exact, rational cosh^2), at eta or eta/2
+  by hand: lambda_n + 1/lambda_n has conjugates 2 cos theta_j in (-2, 2); 4/(lambda + 1/lambda) then has conjugates 2/cos theta_j outside [-2, 2], so it is never 2 cos of a rational angle: no turn above nine is the Mercator partner of a Coxeter angle.
+
+=== 3. The tick's 2x2 block: circle, shear, hyperbola; the carriers in n(z) ===
+  [ok] with u = sin theta = tanh phi: R(theta) = sqrt(1-u^2) 1 + u J, B(phi) = (1 + u sigma)/sqrt(1-u^2); det R = det B = 1; tr R tr B = 4 = (tr shear)^2
+  [ok] B = (R + R^T)^(-1) (2 + (R - R^T) sigma_z)-form: the boost is the rotation's off-diagonal u kept and its diagonal inverted: B_11 R_11 = 1, B_12 = R_12 / R_11
+  [ok] Cayley form: (2 - tr R)/(2 + tr R) = (tr B - 2)/(tr B + 2), i.e. tan^2(theta/2) = tanh^2(phi/2)
+  the quarter turn theta -> i eta keeps the trace: 2 cos(i eta) = 2 cosh eta; the modem's map inverts it: 2 cos theta = 4 / (2 cosh phi).
+  family: block(z) = [[0, 1], [-1, 2 cosh z]], trace 2 + (n - 9)/R_n: rotation (z^2 < 0), shear (z = 0, n = 9), boost (z^2 > 0).
+  [ok] x^7 F + G = (x - 1)^3 Phi_2 Phi_3 Phi_5  (E9), so chi_n = 0 reads x^(n-9) = 1 - (x-1)^3 Phi_2 Phi_3 Phi_5 / (x^7 F)
+  [ok] (x-1)^3 Phi_2 Phi_3 Phi_5 / (x^7 F) = -8 sinh(z) sinh(3z/2) sinh(5z/2) / (e^(2z) + e^(3z) - e^(5z)) at x = e^z (exact, sympy)
+  n(z) = 9 + (1/z) ln[1 + 8 sinh(z) sinh(3z/2) sinh(5z/2) / (e^(2z) + e^(3z) - e^(5z))] = 24661*z**6/12 + 455*z**4/2 + 30*z**2 + 9
+  [ok] series 9 + 30 z^2 + (455/2) z^4 + (24661/12) z^6
+  numerator  8 sinh sinh sinh = 361*z**7/12 + 95*z**5/2 + 30*z**3     [30 z^3 (1 + (2^2 + 3^2 + 5^2) z^2 / 24 + ..)]
+  denominator e^2z + e^3z - e^5z = -22*z**4 - 15*z**3 - 6*z**2 + 1  [1 + (2 + 3 - 5) z + (2^2 + 3^2 - 5^2) z^2 / 2 + ..]
+  [ok] 455/2 = 30 [(2^2 + 3^2 + 5^2)/24 + (5^2 - 3^2 - 2^2)/2] = 30 (19/12 + 6)
+  [ok] the z^1 term of the denominator vanishes because 2 + 3 = 5, and (5^2 - 3^2 - 2^2)/2 = 2 x 3
+  (control skipped)
+  at z = i theta (below nine) the same line reads e^(i(n-9)theta) = 1 - 8i sin(theta) sin(3 theta/2) sin(5 theta/2) / (e^(2i theta) + e^(3i theta) - e^(5i theta)).
+
+=== 4. One object both ways ===
+  K = 8 links (E16): two four-link stages sharing k links.  |P|^2 = 2  [4(K-4)/K]
+    k  cosh eta = -<N_S,N_S'>/12   tanh^2   chord |N_S-N_S'|^2   discrete cos theta (clocks projected in the crystal)   Mercator would need cos = 1/cosh   plain a.b cos   seen: (E/m)^2, (M/m)^2, v^2
+    4  1      0        0   1        1        1      1, 1, 0
+    3  13/12  25/169   2   1/2      12/13    3/4    169/144, 10/9, 9/169
+    2  7/6    13/49    4   0        6/7      1/2    49/36, 23/18, 3/49
+    1  5/4    9/25     6   -1/2     4/5      1/4    25/16, 3/2, 1/25
+    0  4/3    7/16     8   -1       3/4      0      16/9, 16/9, 0
+  [ok] K = 8: common chord 24 (cosh eta - 1) = 2 (4 - k) = 2 |P|^2 (1 - cos theta): sinh^2(eta/2) = (|P|^2 / 12) sin^2(theta/2)
+  [ok] K = 8: Mercator fails for every k < 4: cos theta cosh eta = 1 never
+  [ok] E16 reproduces CRY-1518: E/m = (16-k)/12, (M/m)^2 = 10/9, 23/18, 3/2, 16/9, v = 3/13, sqrt3/7, 1/5, 0
+  [ok] E16: discrete angles between two stages are 60, 90, 120, 180 degrees (cos = (k-2)/2) and E/m = 1 + (1 - cos theta)/6 = 1 + sin^2(theta/2)/3
+  K = 9 links (E17): two four-link stages sharing k links.  |P|^2 = 20/9  [4(K-4)/K]
+    k  cosh eta = -<N_S,N_S'>/12   tanh^2   chord |N_S-N_S'|^2   discrete cos theta (clocks projected in the crystal)   Mercator would need cos = 1/cosh   plain a.b cos   seen: (E/m)^2, (M/m)^2, v^2
+    4  1      0        0   1        1        1      1, 1, 0
+    3  13/12  25/169   2   11/20    12/13    3/4    169/144, 10/9, 9/169
+    2  7/6    13/49    4   1/10     6/7      1/2    49/36, 23/18, 3/49
+    1  5/4    9/25     6   -7/20    4/5      1/4    25/16, 3/2, 1/25
+    0  4/3    7/16     8   -4/5     3/4      0      16/9, 16/9, 0
+  [ok] K = 9: common chord 24 (cosh eta - 1) = 2 (4 - k) = 2 |P|^2 (1 - cos theta): sinh^2(eta/2) = (|P|^2 / 12) sin^2(theta/2)
+  [ok] K = 9: Mercator fails for every k < 4: cos theta cosh eta = 1 never
+  K = 13 links (E21): two four-link stages sharing k links.  |P|^2 = 36/13  [4(K-4)/K]
+    k  cosh eta = -<N_S,N_S'>/12   tanh^2   chord |N_S-N_S'|^2   discrete cos theta (clocks projected in the crystal)   Mercator would need cos = 1/cosh   plain a.b cos   seen: (E/m)^2, (M/m)^2, v^2
+    4  1      0        0   1        1        1      1, 1, 0
+    3  13/12  25/169   2   23/36    12/13    3/4    169/144, 10/9, 9/169
+    2  7/6    13/49    4   5/18     6/7      1/2    49/36, 23/18, 3/49
+    1  5/4    9/25     6   -1/12    4/5      1/4    25/16, 3/2, 1/25
+    0  4/3    7/16     8   -4/9     3/4      0      16/9, 16/9, 0
+  [ok] K = 13: common chord 24 (cosh eta - 1) = 2 (4 - k) = 2 |P|^2 (1 - cos theta): sinh^2(eta/2) = (|P|^2 / 12) sin^2(theta/2)
+  [ok] K = 13: Mercator fails for every k < 4: cos theta cosh eta = 1 never
+  by hand: cos theta cosh eta = 1 with cos = 1 - d/p, cosh = 1 + d/12 (d = 4 - k, p = |P|^2) needs p = 12 + d; but p = 4(K-4)/K < 4: no K, no k.
+  quarter turn: chord^2 = 4 R^2 sin^2(theta/2) on a sphere of R^2 = |P|^2 and = 4 x 12 sinh^2(eta/2) on the hyperboloid of the clocks, R^2 -> -12, theta -> i eta.
+  [ok] E16: the 70 stage clocks projected into the crystal, N_S - N/2, with the 56 steps are 126 vectors of norm 2 closed under their own reflections, rank 7: the roots of an E7 (126 roots)
+  [ok] a link at E16 is null in 35 stages and at rest with m^2 = 4/3 in 35 (as on file)
+  (i) a place: day share omega = 1/5, u = omega - alpha = -3/5; M: phi = artanh(-3/5) = -ln 2, cosh phi = 5/4, N = alpha/omega = 4, theta = -36.87 deg (the 3-4-5 triangle).
+      its frame is a link: speed 0 (35 stages) or 1 (35 stages); no boost 3/5 for the place itself.  M does not carry the one number to the other.
+      coincidence to keep: |u| = 3/5 and cosh = 5/4 are exactly the relative speed and E/m of two stages sharing ONE link (k = 1, a shared point): tanh^2 = 9/25, cosh = 5/4.
+
+  the 240 roots (core, standard order): u = omega - alpha of the day of thirty bits against the frame at E12 (speed beta against N, beta^2 = (4 sum f^2 / T^2 - 1)/3):
+    u = -3/5   ( 10 roots; M: cosh^2 phi = 25/16):  time-like 10 (beta^2 from 0 to 1/24, 3 values)
+    u = -1/5   ( 50 roots; M: cosh^2 phi = 25/24):  time-like 42 (beta^2 from 0 to 5/27, 7 values); space-like 6; zero 2
+    u = -1/15  ( 60 roots; M: cosh^2 phi = 225/224):  space-like 16; time-like 44 (beta^2 from 0 to 1/3, 7 values)
+    u = 0      ( 52 roots; M: cosh^2 phi = 1):  space-like 2; time-like 50 (beta^2 from 0 to 2/3, 8 values)
+    u = 1/15   ( 60 roots; M: cosh^2 phi = 225/224):  space-like 26; time-like 34 (beta^2 from 0 to 2/3, 5 values)
+    u = 1/3    (  6 roots; M: cosh^2 phi = 9/8):  space-like 6
+    u = 1      (  2 roots; M: cosh^2 phi = inf):  time-like 2 (beta^2 from 1/3 to 1/3, 1 values)
+  [ok] P4 no root of the 240 has frame speed^2 = u^2 of its day, except possibly at 0 (time-like frames: 182; equal: 8)
+  the stages' relative speeds tanh = 5/13, sqrt13/7, 3/5, sqrt7/4 against the days' |u| = 3/5, 1/5, 1/15, 0, 1/15, 1/3, 1: common value(s): 3/5
+
+=== 2. The lattice form: crystals against clocks; the second space-time at E21 ===
+  [ok] E12: <alpha_i, N> = 0 except at node 9, where it is +-3; <N,N> = -12
+  E12: roots of the nine crystals against the observer's clock N: height <x,N> = 3 c, c the coefficient on node 9; s^2 = <x,N>^2/(2 |<N,N>|) = 3/8 c^2; as a tanh: u^2 = s^2/(1+s^2)
+    node 1:  220 roots;  c=0: 96 roots, u^2 = 0, c=1: 112 roots, u^2 = 3/11, c=2: 12 roots, u^2 = 3/5
+    node 2:  132 roots;  c=0: 68 roots, u^2 = 0, c=1: 64 roots, u^2 = 3/11
+    node 3:  112 roots;  c=0: 56 roots, u^2 = 0, c=1: 56 roots, u^2 = 3/11
+    node 4:   80 roots;  c=0: 40 roots, u^2 = 0, c=1: 40 roots, u^2 = 3/11
+    node 5:   76 roots;  c=0: 44 roots, u^2 = 0, c=1: 32 roots, u^2 = 3/11
+    node 6:   82 roots;  c=0: 58 roots, u^2 = 0, c=1: 24 roots, u^2 = 3/11
+    node 7:  102 roots;  c=0: 86 roots, u^2 = 0, c=1: 16 roots, u^2 = 3/11
+    node 8:  146 roots;  c=0: 138 roots, u^2 = 0, c=1: 8 roots, u^2 = 3/11
+    node 9:  252 roots;  c=0: 252 roots, u^2 = 0
+  [ok] E21: <alpha_i, N> = 0 except at node 9, where it is +-12; <N,N> = -156
+  E21: roots of the nine crystals against the observer's clock N: height <x,N> = 12 c, c the coefficient on node 9; s^2 = <x,N>^2/(2 |<N,N>|) = 6/13 c^2; as a tanh: u^2 = s^2/(1+s^2)
+    node 1:  760 roots;  c=0: 240 roots, u^2 = 0, c=1: 364 roots, u^2 = 6/19, c=2: 156 roots, u^2 = 24/37
+    node 2:  420 roots;  c=0: 212 roots, u^2 = 0, c=1: 208 roots, u^2 = 6/19
+    node 3:  382 roots;  c=0: 200 roots, u^2 = 0, c=1: 182 roots, u^2 = 6/19
+    node 4:  314 roots;  c=0: 184 roots, u^2 = 0, c=1: 130 roots, u^2 = 6/19
+    node 5:  292 roots;  c=0: 188 roots, u^2 = 0, c=1: 104 roots, u^2 = 6/19
+    node 6:  280 roots;  c=0: 202 roots, u^2 = 0, c=1: 78 roots, u^2 = 6/19
+    node 7:  282 roots;  c=0: 230 roots, u^2 = 0, c=1: 52 roots, u^2 = 6/19
+    node 8:  308 roots;  c=0: 282 roots, u^2 = 0, c=1: 26 roots, u^2 = 6/19
+    node 9:  396 roots;  c=0: 396 roots, u^2 = 0
+  the modem's set (days of the 240 roots): u in {-3/5, -1/5, -1/15, 0, 1/15, 1/3, 1}; u^2 in {0, 1/225, 1/25, 1/9, 9/25, 1}.
+  coincidences of a crystal value u^2 with a day's u^2 or |u|: [(12, 1, 2, Fraction(3, 5))]
+
+  [ok] E21: the second space-time's links n'_i are null with products -1
+  [ok] E21 reproduces run 2170: <N',N'> = -12, cosh(N', stage 3456) = 5, cosh(N', stage 1234) = 13/2, cosh^2(N', N_13) = 256/13
+  E21: the 156 steps of the crystal E8 + A12 (the discrete reading) projected orthogonally on the second space-time M'_12 (c = coefficients on n'_i, T' = sum c):
+    norm -12    |T'| = 4     :  28 steps  time-like  speed^2 against N' = 0
+    norm -6     |T'| = 3     :  16 steps  time-like  speed^2 against N' = 1/9
+    norm 0      |T'| = 0     :  44 steps  zero
+    norm 0      |T'| = 1     :  56 steps  null
+    norm 2      |T'| = 0     :  12 steps  space-like
+  [ok] P2 exactly twelve steps of the crystal lie in M'_12 (its space, norm 2, T' = 0): the steps among our links 3, 4, 5, 6
+  the crystal's clock N_13 projected on M'_12: c = ['-16', '-16', '-16', '-16'], norm -3072 (N' itself has -12): time-like, along N': True
+  images by coefficient pattern on (n'_1..n'_4) (pattern: number of distinct images x steps on each):
+    (-1, -1, -1, -1):  1 images x [14] steps
+    (-1, -1, -1, 0) :  4 images x [2] steps
+    (-1, 0, 0, 0)   :  4 images x [7] steps
+    (-1, 0, 0, 1)   : 12 images x [1] steps
+    (0, 0, 0, 0)    :  1 images x [44] steps
+    (0, 0, 0, 1)    :  4 images x [7] steps
+    (0, 1, 1, 1)    :  4 images x [2] steps
+    (1, 1, 1, 1)    :  1 images x [14] steps
+  [ok] E21: every step of the crystal lands on a WHOLE vector of M'_12: 0 (44), +-a step' (12, one each), +-a link n'_i (8 images x 7), +-a sum of three links' (8 x 2), +-N' (2 x 14); never a sum of two links'
+  sources (A = links 1, 2; B = links 3..6; C = links 7..13): {(0, 0, 0, 0): ['AA', 'CC'], (0, 1, 1, 1): ['AB'], (1, 1, 1, 1): ['AC'], (0, 0, 1, 1): ['BB'], (0, 0, 0, 1): ['BC']}
+  control: the same 156 steps projected on OUR stage (links 1..4): denominators of the coefficients: [1, 3] (not whole: a step from inside to outside lands on n_a - N_S/3)
+  the ten roots with u = -3/5 (places): frames at E12 (core.frame): [(-6, -6, -6, -6), (-6, -5, -4, -3), (-6, -4, -4, -2), (2, 4, 4, 6), (3, 4, 5, 6), (6, 6, 6, 6)]
+
+=== checks: 31, failed: 1 ===
+  FAILED: P1 nu(n) lies between 7.5 and 9 for n = 10..40

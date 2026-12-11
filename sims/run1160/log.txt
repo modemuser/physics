@@ -1,0 +1,14 @@
+F1. run 1155's world, eta^2 - tau^2 at the masses:
+   budget 1: [0.049257 0.07576  0.023653 0.06299  0.036342]  against budget 1: [1. 1. 1. 1. 1.]
+   budget 2: [0.049315 0.075872 0.023673 0.063082 0.036381]  against budget 1: [1.00119 1.00148 1.00087 1.00146 1.00107]
+   budget 4: [0.049329 0.075897 0.023678 0.063103 0.03639 ]  against budget 1: [1.00146 1.00181 1.00108 1.00179 1.00132]
+rule I
+   budget 1 (settled to 6e-13): S B = [0.02  0.03  0.01  0.025 0.015]  against budget 1: [1. 1. 1. 1. 1.]
+   budget 2 (settled to 7e-13): S B = [0.019999 0.029997 0.01     0.024998 0.014999]  against budget 1: [0.99994 0.99989 0.99998 0.99991 0.99996]
+   budget 4 (settled to 7e-13): S B = [0.019999 0.029996 0.01     0.024997 0.014999]  against budget 1: [0.99993 0.99986 0.99997 0.99989 0.99995]
+   B^3: slope first 500 steps 2.453607e-02, last 500 2.449667e-02 (change -0.16%); budget at the end 4.2081
+rule T
+   budget 1 (settled to 6e-13): S B = [0.02  0.03  0.01  0.025 0.015]  against budget 1: [1. 1. 1. 1. 1.]
+   budget 2 (settled to 6e-13): S B = [0.020767 0.031806 0.010181 0.026239 0.01542 ]  against budget 1: [1.03835 1.0602  1.01807 1.04956 1.02802]
+   budget 4 (settled to 5e-13): S B = [0.020968 0.032293 0.010227 0.026569 0.015529]  against budget 1: [1.04841 1.07644 1.02268 1.06275 1.03527]
+   B^3: slope first 500 steps 2.501249e-02, last 500 2.517548e-02 (change +0.65%); budget at the end 4.2432

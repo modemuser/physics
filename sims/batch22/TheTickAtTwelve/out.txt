@@ -1,0 +1,25 @@
+=== R3: TheTickAtTwelve ===
+1. Exact E12 Gram preservation G = diag(C8, 1-J4): max err = 0
+   G_L = 1 - J_4 eigenvalues: [-3.0, 1.0, 1.0, 1.0] (signature (1,3), INDEFINITE!)
+   T_1 blocks: U (L->E8) nonzero? True, D (L->L) diag? False
+   -> Because U != 0 (T_j n_k = n_k + n_j + theta for k != j), L is NOT invariant: there is NO induced step on places L alone!
+
+2. Euclidean l^2 norm growth of T_1^k v0 (v0 = e_1 + n_2, preserving G-norm <v,v>_G):
+   k= 1 | ||T_1^k v0||_2 =     11.402 | <v,v>_G = +2.000
+   k= 2 | ||T_1^k v0||_2 =      2.449 | <v,v>_G = +2.000
+   k= 5 | ||T_1^k v0||_2 =      3.162 | <v,v>_G = +2.000
+   k=10 | ||T_1^k v0||_2 =      7.616 | <v,v>_G = +2.000
+   k=30 | ||T_1^k v0||_2 =     25.632 | <v,v>_G = +2.000
+   k=60 | ||T_1^k v0||_2 =     71.204 | <v,v>_G = +2.000
+   -> T_1 is parabolic shear at k=30 (rank(T_1^30 - I) = 2, eigenvalues all |lam|=1 with Jordan blocks): NOT unitary in l^2!
+
+3. Spectra (|lambda|) of E12 combinations:
+   T_1         max |lam| = 1.000000 (unit circle, Jordan blocks in 4x4 L-coupled sector)
+   T_1 T_2     max |lam| = 1.383637, min |lam| = 0.722733 (HYPERBOLIC BOOST!)
+   T_1..T_4    max |lam| = 2.530338, min |lam| = 0.395204
+   (K T_1)^4 cycle errs: vs T_1..T_4 = 1, vs T_4..T_1 = 0, simple (K_s T_1)^4 vs T_1..T_4 = 2, vs T_4..T_1 = 0, (K_inv T_1)^4 vs T_1..T_4 = 2
+
+4. Walk verdict (with or without R1 hands):
+   - NOT unitary in amplitude l^2 (preserves indefinite (1,3) Gram G_L, amplitudes grow unboundedly under iteration).
+   - NOT one link a step on Z^3 (L mixes with E8 via theta, no conserved shift on L alone).
+   - NO stationary real-energy dispersion band (hyperbolic boost eigenvalues |lam| > 1 in T_1 T_2 and 12-turn).

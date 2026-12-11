@@ -1,0 +1,29 @@
+{
+ "setting_a_max_S248": 0,
+ "setting_a_max_S50": 0.0,
+ "setting_a_rank_50": 0,
+ "setting_a_max_down_lepton": 0,
+ "setting_b_up_triple_eq_chevalley": [
+  "0",
+  "sqrt(3)",
+  "sqrt(3)"
+ ],
+ "setting_b_up_5_eq_chevalley": [
+  "0",
+  "sqrt(3)",
+  "sqrt(3)",
+  "sqrt(7)",
+  "sqrt(7)"
+ ],
+ "setting_b_50_nonzero": 24,
+ "setting_b_50_zero": 26,
+ "setting_b_30_nonzero": 12,
+ "setting_b_30_zero": 18,
+ "setting_b_lept_triple_34_sv": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "verdict_setting_a": "all up-type (and down/lepton) masses vanish at this level (rank 0)",
+ "verdict_setting_b": "one up-type generation massless per colour (singular values (sqrt(3), sqrt(3), 0) on the triple)"
+}

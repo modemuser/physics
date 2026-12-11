@@ -1,0 +1,368 @@
+% The letter: the article, short (the note, note.tex, is the modem alone). This file is the source: edit it by hand. Build: tectonic letter.tex
+% Every statement and mark is taken from article.tex; when that changes, change this.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{array,booktabs}
+\usepackage{graphicx}
+\renewcommand{\topfraction}{0.95}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.95}
+\setlength{\textfloatsep}{0.8em}\setlength{\abovecaptionskip}{0.3em}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlength{\parskip}{0.26em}\setlength{\parindent}{0pt}
+\emergencystretch=3em
+\renewcommand{\arraystretch}{1.0}
+\definecolor{blankc}{RGB}{160,60,20}
+\definecolor{markc}{RGB}{90,90,90}
+\newcommand{\mk}[1]{{\color{markc}\textsf{\scriptsize[#1]}}}
+\newcommand{\blank}[2]{{\color{blankc}\rule[-0.2ex]{2.2em}{0.6pt}\,\textsf{\footnotesize B\,#1: #2}}}
+\setlist{itemsep=0.1em,topsep=0.2em}
+\makeatletter\g@addto@macro\normalsize{\setlength\abovedisplayskip{7pt plus 2pt minus 3pt}\setlength\belowdisplayskip{7pt plus 2pt minus 3pt}\setlength\abovedisplayshortskip{2pt plus 2pt}\setlength\belowdisplayshortskip{5pt plus 2pt minus 2pt}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -.6ex \@minus -.2ex}{1.2ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.6ex \@plus .6ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}\makeatother
+\title{The Exceptional Universe\\[0.4em]\large Particles from $E_8$, spacetime from $E_{12}$, and gravity and the quantum from $E_9$, the modem between them}
+\author{Thomas Misera\\[0.2em]
+  \small Independent researcher\\
+  \small\url{https://github.com/modemuser/physics}}
+% The version: written by CI from the git tag (paper/version.tex, not tracked); "draft" in a local build.
+\input{levels}
+\IfFileExists{version.tex}{\input{version.tex}}{\newcommand{\paperversion}{draft}}
+\date{Unreviewed work in progress, version \paperversion, \today}
+\begin{document}
+\maketitle
+\levels{letter}
+
+\begin{quote}\small
+Continue the Dynkin diagram of $E_8$ node by node. Up to eight nodes the form is positive, and in the finite root system we find the
+multiplets and charges of the standard model as counts under one product of reflections. At nine nodes, affine $E_8$, the form is
+degenerate, and one map there turns a ratio of counts into a rapidity. From ten nodes on the form is Lorentzian: what is perpendicular
+to $E_8$ has signature $(n-9, 1)$, and at twelve nodes it is Minkowski space, spanned by four null vectors on which a quantum walk
+has the mass shell of Dirac, with the equations of Schr\"odinger and, to leading order, of Maxwell as its limits. Let the ratio of counts vary from place to place as a harmonic function, read the modem's step as clock and ruler, and the metric is
+that of Schwarzschild. At the modem the event of two weighs its outcomes by the squares of sizes, which is Born's rule; with the singlet's law put in at the reading, the pair's correlation is $-\,a\cdot b$. Most statements are theorems in Lean 4 with Mathlib, with no \texttt{sorry} and only the standard axioms; what we put in is a hypothesis of each theorem that uses it, counted once; the rest are
+computations that can be run again.
+\end{quote}
+
+{\small\itshape Marks: \mk{L} proven in Lean, \mk{C} computed exactly, \mk{D} computed in digits, \mk{H} by hand, each with its
+record; a record with no letter names a put-in or an open question; the code, Lean proofs~\cite{demoura2021} with Mathlib~\cite{mathlib2020} and data accompany this paper in a public repository. The full text is the article. We thank Claude and Gemini for their help with the mathematics, the code and the wording.\par}
+
+\paragraph{The sky.} When we look up at the night sky, from wherever we stand, the largest thing we see is the whole sky, and it is also the oldest: looking out is looking back, and the farthest light in every direction, the microwave background, left earliest~\cite{davis2004,planck2020}. Taken seriously, the Big Bang makes the same thing the smallest. Our lines of sight open out towards the whole sky and close in towards one point, both at once~\cite{davis2004,hogg1999}. Turned over, they become parallel lines running from the beginning to now. That turning over is Mercator's projection~\cite{mercator1569,snyder1987,dlmf2026}: it takes the meridians, which meet at the pole, to parallel lines and puts the pole at infinity,
+\[
+u=\sin\theta=\tanh\varphi .
+\]
+This work started from that picture; the projection is the heart of what we call the modem.
+
+\paragraph{One distinction.} The mathematics begins from one distinction, a tick empty or carrying, $0$ or $1$, and reasons upward from it: below the modem only whole numbers are counted, and the modem turns their ratios into reals. Of $B$ ticks $E$ are empty and $Q$ carry a bit,
+\[
+E + Q = B \quad\Longrightarrow\quad \alpha + \omega = 1, \qquad \alpha = \frac{E}{B}, \quad \omega = \frac{Q}{B} .
+\]
+A single tick is one or the other, $(\alpha, \omega) = (1, 0)$ or $(0, 1)$; over a day of thirty ticks, ten empty and twenty with a bit give $\alpha = 1/3$, $\omega = 2/3$. We take the distinction as given; we do not derive it.
+
+\paragraph{The chronon.} Continue the Dynkin diagram of $E_8$ node by node~\cite{kac1990}; its first $n$ nodes are the diagram of $E_n$, which we call the $n$-th storey. The first storey is the distinction as a root of $E_8$ with its opposite: a chronon. Written by its two shares it is a quaternion of length one,
+\[
+\chi = \big(\sqrt\alpha\, e^{ia},\ \sqrt\omega\, e^{ib}\big), \qquad |\chi|^2 = \alpha + \omega = 1 ,
+\]
+whose two sizes are the shares and whose two phases are time. All 240 roots of $E_8$ are its images under $E_8$'s reflections~\cite{conway1999} \mk{L CRY-036}, so the start is one orbit at one place \mk{C CRY-2047}, and the modem reads the same split at every measurement.
+
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+$E_8$ & $\det > 0$ & what there is & the holon $\rho$: $W$, nine reflections, on 240 roots \\
+$E_9$ & $\det = 0$ & the modem & $u = \omega - \alpha = \sin\theta = \tanh\varphi$: counts to a rapidity \\
+$E_{12}$ & $\det < 0$ & where it moves & $x^2 + y^2 + z^2 - t^2$ on four null links: Dirac, Schwarzschild \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One diagram, $\det(E_n) = 9 - n$ (in Lean for $n = 6$ to $12$), and three regimes: circle, line, hyperbola \mk{L CRY-1346, CRY-1436, CRY-1437}. The difference of the shares is a
+sine below the modem and a velocity above it. We do not claim that this is the description of our universe. We claim that it is a description of a thing that looks remarkably, and
+works remarkably, like our universe.
+
+\section{\texorpdfstring{$E_8$}{E8}, what is counted: particles and forces}
+
+\paragraph{The tick and the day.} A tick is the nine simple reflections of affine $E_8$~\cite{kac1990}, each once. A root $a$ of $E_8$ is turned by the tick thirty times and is back where it was: a day \mk{L CRY-053, CRY-1436}. A tick carries a bit when
+$g_t \ne 0$, the root's product with the highest root $\theta$ \mk{L CRY-053, CRY-1586; C CRY-1508}:
+\[
+g_t(a) = \langle W^t a,\ \theta\rangle \in \{0, \pm1, \pm2\}, \qquad W^{30} = 1 \text{ on } E_8, \qquad E + Q = 30 .
+\]
+$W$ is the Coxeter element of affine $E_8$'s Weyl group, not $E_8$'s own (also of order thirty)~\cite{humphreys1990}: its eigenvalues have orders 1, 2, 3 and 5.
+
+\paragraph{The chain.} Take roots that all have the product $+1$ with one another; call each a chronon $\chi$. What meets none
+of them goes down the series one storey for each $\chi$ up to five, and a sixth leaves one $A_1$; it is so for every such set
+\mk{L CRY-1684}:
+
+\begin{center}\small
+\begin{tabular}{lcccccc}
+\toprule
+number of $\chi$ & 1 & 2 & 3 & 4 & 5 & 6 \\ \midrule
+roots that meet none & 126 & 72 & 40 & 20 & 8 & 2 \\
+their type & $E_7$ & $E_6$ & $D_5$ & $A_4$ & $A_2\times A_1$ & $A_1$ \\
+as a group & $E_7$ & $E_6$ & $SO(10)$ & $SU(5)$ & $SU(3)\times SU(2)$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is the chain of grand unification, walked one root at a time. At five, what is left is exactly $SU(3)\times SU(2)$: the six gluons and the two W \mk{L CRY-1684}.
+
+\paragraph{The five.} Five is the only number the tick keeps: of all such sets of every size, it carries exactly one set of five, and
+its opposite, into itself, in every order of the nine \mk{L CRY-1685}. Those five are the five right-handed electrons, and minus their sum
+is the day vector $b$, the one direction the tick leaves fixed \mk{L CRY-1676, CRY-1685}:
+\[
+b = -(\chi_1+\dots+\chi_5), \qquad W b = b, \qquad \langle b, b\rangle = 30 = 5\cdot2 + 20\cdot1, \qquad
+\sum_{t=0}^{29} g_t(a) = \langle a, b\rangle = -\sum_{k=1}^{5}\langle a, \chi_k\rangle .
+\]
+The bits a root carries in a day count how many of the five it meets, and that number is which kind of particle it is
+\mk{L CRY-1676, CRY-1679}.
+
+\paragraph{The multiplets.} With the labels read in the tick's own frame, the 240 roots fall into seven classes of counts, each made of whole multiplets of the standard model's kinds,
+with twelve X and twenty neutral roots beside them and no root left over \mk{L CRY-1588}: the decomposition
+$248 = (24,1) + (1,24) + (10,5) + (\bar5,10) + \text{conjugates}$ under $SU(5)\times SU(5)$~\cite{slansky1981}, the first that of Georgi and Glashow~\cite{georgi1974}, the
+second acting on the five.
+
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+\textbf{$(E, Q)$} & \textbf{roots} & \textbf{who} & \textbf{meets, of the five} \\ \midrule
+$(0, 30)$ & 2 & the W & none \\
+$(10, 20)$ & 6 & the gluons & none \\
+$(14, 16)$ & 60 & quark doublets & one \\
+$(16, 14)$ & 60 & right-handed down quarks & two \\
+$(15, 15)$ & 52 & lepton doublets; twelve X & three; five \\
+$(18, 12)$ & 50 & right-handed up quarks; 20 neutral & four; one with $+1$, one with $-1$ \\
+$(24, 6)$ & 10 & right-handed electrons & is one of them, or its opposite \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The charges.} They are counts of bits as well (in the standard order of the nine): with $S_e$ and $S_o$ the bits on even and on odd ticks,
+\[
+Y = -\frac{S_e + S_o}{6}, \qquad T_3 = \frac{S_e - S_o}{30}, \qquad q = T_3 + Y \qquad\text{on all 240 roots} \quad \mk{L CRY-1637},
+\]
+the last the relation of Gell-Mann and Nishijima~\cite{gellmann1956,nakano1953}. Colour is the pile of ticks mod 3 that differs from the other two, a ripple of period three; a colourless root has none, and only a colourless one \mk{L CRY-1638, CRY-1639}. Inside the diagram
+stand one generation of sixteen states with the charges $0, \pm\tfrac13, \pm\tfrac23, \pm1$ and no anomalies
+\mk{L CRY-013, CRY-012, CRY-109}, three generations and a fourth \mk{L CRY-809}, as families have been found inside $E_8$ before~\cite{bars1980,truini2020}, where they meet the obstruction of mirror families~\cite{distler2009} (the fourth and the X are problems, not predictions: section~6; a fourth sequential family is excluded by the Higgs data at $5.3\sigma$~\cite{eberhardt2012}), and $\sin^2\theta_W = \tfrac38$ at full symmetry, the value at unification~\cite{georgi1974b} \mk{L CRY-010}.
+
+\section{\texorpdfstring{$E_9$}{E9}, the modem: from counting to measuring}
+
+What is counted is whole; what is measured is continuous. Below nine every turn comes round and what is kept is a whole number. At nine there is one direction of no length, and the turn, a translation, never comes round and only
+counts along it. Above nine the turn is a boost and what is kept is continuous. We call what stands here the modem, a mathematical device, not a machine: it takes a chronon's counts to what is measured. It has two parts, a modulation and a projection, and each runs both ways.
+
+\paragraph{Modulation and demodulation.} Read over the thirty ticks of a day, a root $a$ of $E_8$ gives thirty whole numbers $g_t$, its bits; a tick with $g_t = 0$ is empty. They are, exactly, a steady part and three carriers, of period $2$, $3$ and $5$, and nothing else \mk{L CRY-1649} (proven in the standard order of the nine reflections; in any other order a root's bits are the standard bits of a carried root \mk{L CRY-1643}):
+\[
+g_t = \frac{f}{30} + a_2(-1)^t + a_3\cos\!\Big(\frac{2\pi t}{3} + c_3\Big) + \sum_{k=1,2} a_{5,k}\cos\!\Big(\frac{2\pi k t}{5} + c_{5,k}\Big),
+\qquad f = \langle a, b\rangle ,
+\]
+$f$ the day's sum. The periods themselves are classical: the Coxeter polynomial of affine $E_8$ is $(x^2-1)(x^3-1)(x^5-1)/(x-1)$~\cite{gross2009,kac1990} \mk{C CRY-1568}, so the eigenvalues of the tick on $E_8$ have orders 1, 2, 3 and 5 only \mk{L CRY-1633}, the orders of the turns of the diagram's three arms~\cite{steinberg1985}. What is ours is reading the bits as a modulation on these carriers, the split of their energy below, and the demodulation into own time. The energy splits the same way, the steady part's square and the carriers' share \mk{L CRY-1652}:
+\[
+\frac1{30}\sum_t g_t^2 = v^2 + r, \qquad v = \frac{f}{30}, \qquad r = \tfrac12|P_2a|^2 + \tfrac13|P_3a|^2 + \tfrac15|P_5a|^2 ,
+\]
+and for the 180 roots whose bits are $0$ or $\pm1$ this is $\omega$, the share of ticks that carry a bit. Demodulation reads the bits back from the wave, and with them time. A chronon rests on an empty tick and moves one step, the fastest there is, on a tick with a bit; for those 180 roots the own time of that zigzag over a day is exactly the number of empty ticks \mk{L CRY-1651}:
+\[
+\sum_{t=0}^{29}\sqrt{1 - g_t^2} = E \qquad (|g_t| \le 1) ;
+\]
+the other 60, the quark doublets, have one tick a day with $|g_t| = 2$, which has no real own time.
+So $\alpha$ is the share of own time and $\omega$ the share of motion: no unit is missing between the count and the clock. On one side of the modem there are ticks; on the other, events.
+
+\paragraph{The projection, both ways.} At nine nodes a root has exactly its two counts, and we read the step $(1, u)$, one tick and $u$ across, in three forms, the line, the circle and the hyperbola: Mercator's projection~\cite{mercator1569,snyder1987} \mk{L CRY-1583}.
+\begin{gather*}
+u = \frac{Q - E}{Q + E} = \omega - \alpha = \sin\theta = \tanh\varphi, \\
+N = \frac{\alpha}{\omega} = \frac{1-u}{1+u} = e^{-2\varphi}, \qquad
+\psi^2 = (2\omega)^2 = (1+u)^2, \qquad N\psi^2 = 4\alpha\omega = \cos^2\theta .
+\end{gather*}
+$\theta$ is a latitude, $\varphi$ a rapidity, $u$ a velocity in units of light's, $N$ the square of its Doppler factor: the Gudermannian relation~\cite{snyder1987,dlmf2026}. Up, from counts: $u$, then $\theta$, $\varphi$, $N$, $\psi$. Down, from any one of them: $\omega = \tfrac{1+u}{2} = \tfrac{1}{1+N} = \tfrac{1+\sin\theta}{2}$, $\alpha = 1 - \omega$. Each coordinate is an order isomorphism of the two shares, so one measured number gives the counts back \mk{L CRY-1312, CRY-1584}, which a projection usually does not.
+
+\paragraph{The view from inside.} The same ratio is seen three ways. From outside, as heights $\varphi$ that add: velocities compose as $(v_1+v_2)/(1+v_1v_2)$, clock rates multiply, and a redshift is a ratio of clocks \mk{L CRY-1352, CRY-1356}. From inside, as an angle $\theta$ on a circle of radius one. In the modem itself, as an amplitude that turns smoothly \mk{L CRY-1313}:
+\[
+\sqrt\alpha + i\sqrt\omega = e^{i\lambda}, \qquad \big(\sqrt\alpha + i\sqrt\omega\big)^2 = i\,e^{i\theta}, \qquad \theta = 2\lambda - \tfrac\pi2 ,
+\]
+and squaring an amplitude doubles its angle, two to one: the shares are squares of amplitudes. We read the modem from its two sides so: from outside looking in, bits; from inside looking out, waves. A body's field crosses the same way. Read through the modem it is the amount accumulated at a place on the vacuum's amplitude, a wave, and the shares are linear in it; drop the phase at every place and the same walk is the counts' own heat law \mk{C CRY-2080, CRY-2082}. The counts are the waves with their phases dropped.
+
+The identities are theorems; how they are read is our choice, and each reading below is named as one. Given the reading, the law is forced.
+
+\paragraph{The storey as a function.} Divided by $x^{(n+1)/2}$, the Coxeter polynomial of $E_n$~\cite{gross2009} is one equation for its zeros, a sine below the modem and a hyperbolic sine above \mk{C CRY-1913, CRY-1923}. Solved for the storey, $n$ is one even function of $z$, with $z^2$ negative below nine, zero at the modem and positive above, a quarter turn $\theta \to i\eta$; its slope is $30 = 2\cdot3\cdot5$: $n(z) = 9 + 30\,z^2 + \tfrac{455}{2}\,z^4 + \tfrac{24661}{12}\,z^6 + \dots$
+
+\paragraph{The quantum: the chronon read as a direction.} A chronon, a quaternion of length one, squared by Hopf is a point of a sphere whose latitude is the modem's $u$: Hopf's square (1931)~\cite{hopf1931} keeps the difference of the two phases and drops their sum, and with the shares read this way the modem's latitude is that of Hopf's square (by construction once it is so written) \mk{C CRY-1990}. The event of two, sum and difference of two lines, weighs its outcomes by
+\[
+w_\pm = \tfrac12\big(|a|^2 + |b|^2\big) \pm \operatorname{Re}\langle a, b\rangle ,
+\]
+squares of sizes and nothing else: of all powers only squares survive the event \mk{C CRY-2041}. On a pair of chronons its outcomes fill the simplex, so a chance that is a function of the state, adds over outcomes and is not negative is the square of a size, Born's rule~\cite{born1926}: $g(x) = x$ by Cauchy's equation~\cite{aczel1966}, given the continuum \mk{H CRY-2041}; the step is close to Busch's derivation of the rule from additivity, a theorem of Gleason's kind that holds in two dimensions too~\cite{busch2003,gleason1957}, and differs from it in asking additivity only over the outcomes of the event of two on a pair of chronons; on one chronon alone it is not forced. The dictionary is forced: a reading into the modem's sphere that every turn of the chronon, its phase included, turns as a direction is Hopf's map, so shares are sizes squared \mk{H CRY-2064}. Read through it, with an $E_{12}$ direction taken as the Hopf image of the reading chronon and the singlet's law put in at the reading (the event of two does not make it), the singlet gives Bell's correlation~\cite{bell1964} and Tsirelson's bound~\cite{clauser1969,tsirelson1980}, on the machine's axes and $A_3$ roots (on the axes alone it is 2) \mk{C CRY-2037, CRY-2058; L CRY-097},
+\[
+E = -\,a\cdot b, \qquad |\mathrm{CHSH}| = 2\sqrt2 .
+\]
+Put in for it, counted: the observer's place of $\mathbb{Q}(\sqrt2,\sqrt5)$ in the reals; that a chance is a function of the state; the rules of a reading, with both outcomes marked at one meeting by the singlet's law; the Hopf image as a direction, the same at both ends; the one i; and the same rule on every line.
+
+\paragraph{The atom: the chronon read as time and space.} Squared as a time part and a space part, $(p_0; \mathbf p)$, the chronon is Fock's point for hydrogen (1935)~\cite{fock1935}, with the modem's $u$ as its fourth coordinate and $p/p_0 = e^{-\varphi}$ \mk{C CRY-1989, CRY-1995}:
+\[
+\xi = \Big(\frac{p_0^2 - p^2}{p_0^2 + p^2},\ \frac{2p_0\,\mathbf p}{p_0^2 + p^2}\Big) = \big(\sin\theta,\ \cos\theta\,\hat{\mathbf p}\big).
+\]
+A light walker bound by the net's own $1/r$ has hydrogen's levels $E_n = E_1/n^2$, with $n^2$ states each (found up to $n = 4$), in the limit of a large atom \mk{D CRY-2071} (section~4); its 1s, 2s and 2p states are Fock's harmonics on this sphere, and Pauli's Runge--Lenz vector, built from the net's differences, turns its 2s into its 2p as in one $SO(4)$ multiplet \mk{D CRY-2077, CRY-2078}. The time and space parts of this square are the sum and the difference of a pair of chronons, the two outcomes of the event of two, the same in every gauge, so $\omega$ and $\alpha$ are the atom's two channels \mk{C CRY-2085}; the probability on the sphere is $\psi|Y|^2$, $\psi = 2\omega$ \mk{C CRY-2079}, and the virial theorem reads $\langle N\rangle = 1$: on average the atom sits at the modem's balance, $\alpha = \omega$ \mk{H CRY-2089}. Put in: $m$, $Z\alpha$ and the heavy body as a fixed place.
+
+\section{\texorpdfstring{$E_{12}$}{E12}, what is measured: spacetime}
+
+\paragraph{Four null links.} Continue the diagram past nine. What is perpendicular to $E_8$ has one direction of time and $n - 9$ of space, and it is spanned by
+$n - 8$ null vectors with all mutual products $-1$ \mk{L CRY-1598, CRY-1599}. At $E_{12}$ there are four, $n_1,\dots,n_4$, and the form
+is $x^2 + y^2 + z^2 - t^2$ \mk{L CRY-531, CRY-1692}:
+\begin{gather*}
+w = n_1 + n_2 + n_3 + n_4, \quad x = n_1 + n_2 - n_3 - n_4,\quad y = n_1 - n_2 + n_3 - n_4,\quad z = n_1 - n_2 - n_3 + n_4, \\
+\langle w, w\rangle = -12, \qquad \langle x, x\rangle = \langle y, y\rangle = \langle z, z\rangle = 4, \qquad \text{all four perpendicular} .
+\end{gather*}
+We read the sum of the four as time and the three ways to pair four as the directions of space.
+
+\paragraph{Why three and one.} Take roots of $E_8$ with every
+mutual product $-1$, each on a link of its own, with nothing between them inside $E_8$. Then $k$ of them need $k$ links,
+and their sum has $\langle\Sigma, \Sigma\rangle = k(3 - k)$: two add to a root, a line in $1 + 1$; three to a vector of no length, flat
+in $2 + 1$; four to a time-like vector in $3 + 1$, at $E_{12}$ and at no storey below \mk{C CRY-1619; L CRY-1691}. A step that turns
+the links into one another exists for 1, 2, 4 and 8 links only (Hurwitz and Radon~\cite{hurwitz1922,radon1922}): $1 + 1$ at $E_{10}$, $3 + 1$ at $E_{12}$, $7 + 1$ at $E_{16}$ \mk{L CRY-877, CRY-1608, CRY-908}. The space parts of the four links are the steps of a body-centred cubic
+lattice \mk{C CRY-532}.
+
+\paragraph{The walk.} On the four links a step is a quantum walk, one link a step, the walk of D'Ariano and Perinotti~\cite{dariano2014,bisio2015b}, and the textbook equations are its long-wavelength limits:
+\[
+\sin^2\Omega = \sin^2 m + \cos^2 m\ \frac{1 - \cos k_x\cos k_y\cos k_z}{2}
+\ \ \longrightarrow\ \ \Omega^2 = m^2 + \tfrac14|k|^2 \quad \mk{L CRY-088; C CRY-636}.
+\]
+That is $E^2 = m^2 + p^2c^2$ with light at half a cube side a step \mk{L CRY-065}. The step's four turns generate the Clifford
+algebra $Cl(1,3)$ of Dirac's matrices~\cite{dirac1928} \mk{L CRY-088}; a full turn of the walker is $-1$, spin one half \mk{L CRY-171}. Its doublers are not evaded: as the theorem of Nielsen and Ninomiya leads one to expect~\cite{nielsen1981a,nielsen1981b}, the net chirality is zero, two cones at zero momentum balanced by further nodes \mk{C CRY-636}; what they are is open, and a published walk removes them by a covering of the momentum zone~\cite{bakircioglu2025}.
+
+\paragraph{Its limits.} At low momentum it is Schr\"odinger's equation~\cite{schrodinger1926}, with explicit bounds \mk{L CRY-089, CRY-090}. At long wavelength, with $T$ proper time along the body diagonal, $E_{12}$'s form
+$|x|^2 - \tfrac34T^2$, whose cone is a link's at $c_T = \sqrt{3}/2$ of light's speed, is kept and velocities add as $(u+v)/(1+uv)$ \mk{L CRY-075}. A pair of Weyl walkers splits $3 + 1$ and the
+triplet obeys Maxwell's curl equations to first order in the momenta~\cite{bisio2016a} \mk{L CRY-876}; and a pair, its state taken as given, reaches Tsirelson's bound~\cite{clauser1969,tsirelson1980}
+$|\mathrm{CHSH}| \le 2\sqrt2$ without signalling \mk{L CRY-097, CRY-740}.
+
+\paragraph{A lead: the other stages as dark matter.} At $E_{16}$ the eight links hold 70 stages of our kind \mk{L CRY-1609}. A link outside ours lands in ours at rest, $P(n_j) = \tfrac13 T$ with $T$ the sum of our links, so a neighbour's light along its own link weighs here without moving; the overlap of two stages (the product of their principal cosines) is $\tfrac13$ for the 16 that share three links with ours and $0$ for all others, so with equal content and gravity reading each stage by its overlap the others weigh $16 \cdot \tfrac13 = \tfrac{16}{3} = 5.33$ times ours, against Planck's $\Omega_c h^2/\Omega_b h^2 = 5.36 \pm 0.07$~\cite{planck2020b} \mk{C CRY-2095}. A lead, not a result: the reading and the weight are assumed, and it is cold only for light along that link (spread over directions it lands at a mean $0.80$ of light's speed) \mk{D CRY-2095}; the early universe's other tests are not yet met \mk{D CRY-930}.
+
+\section{An electron in spacetime}
+
+\paragraph{One root, followed all the way.} The right-handed electron \mk{C CRY-1508, CRY-1559; L CRY-1611, CRY-1613}: its thirty bits are one bit every five ticks, $E = 24$, $Q = 6$; its charge is $(S_e, S_o) = (-3, -3)$, $q = 1$ (sign by convention); at the modem $u = -\tfrac35$, $\cos\theta = \tfrac45$, $N = 4$, a 3, 4, 5 triangle. One day, on one link, is $-6\,n_1$: null, one frame. Four days along a turn $C_4 = s_0s_8s_7$ of order four have the sums $f = (-6, -5, -4, -3)$, and
+\[
+v = \sum_i f_i\,n_i, \qquad \langle v, v\rangle = \sum_i f_i^2 - T^2 = -238 :
+\]
+time-like, a body.
+
+\paragraph{An electron and light.} With $v$ a body's frame, $k$ null on the four links, $m^2 = -\langle v, v\rangle$,
+$\Omega = -\langle v, k\rangle/m$ its frequency, $\vartheta$ the angle of $k$, $k'$ in $v$'s rest frame (the second line: Minkowski kinematics, Compton's relation~\cite{compton1923}):
+\begin{gather*}
+v = v' + c\,n_j \ \Longrightarrow\ m^2 - m'^2 = 2c\,(T - f_j) = 2m\Omega: \quad \text{a body sheds a frame} \quad \mk{L CRY-1705}, \\
+v + k = v' + k',\ m' = m \ \Longrightarrow\ \frac{1}{\Omega'} - \frac{1}{\Omega} = \frac{1 - \cos\vartheta}{m}: \quad \text{Compton's relation} \quad \mk{C CRY-1631}.
+\end{gather*}
+We read the one frame, a lone $\chi$ on one link (null), as light \mk{L CRY-1613}; of the 144 sheddings from a time-like frame to a time-like one, 92 change the charge or the kind, and 160 more end in a space-like frame \mk{C CRY-1705}: which are light is open.
+
+\paragraph{The atom.} A light walker held by a heavy one has the shells of hydrogen, its ground state lifted by the net's graininess, and the dipole rule, in a given field \mk{D CRY-1569, CRY-1631}. With a potential $V$ applied as a phase per tick the envelope obeys
+\[
+i\,\partial_t\varphi = -\frac{\Delta\varphi}{2M} + V\varphi, \qquad M = \tan m,
+\]
+the remainder bounded \mk{H CRY-2070}. Bound to a fixed heavy body by the net's own kernel, the same $1/r$ as the modem's $u$, its levels are $1$, $\tfrac14$, $\tfrac19$ to $0.1$ per cent in the limit of a large atom (the 2s, the 3s and $n = 4$ limited by the box), with the Lyman and Balmer ratios $3/4$ and $5/9$, the coupling put in \mk{D CRY-2071}: the atom of section~2.
+
+\paragraph{Gravity: the shares read as a clock and a ruler.} We read $N$ as a clock and $\psi^2$ as a ruler, the lapse and the conformal factor of a static metric. They are
+one rule, not two: the ratio of the one step's two null components, and the square of one. Let the modem's $u$ vary from place to place, harmonic outside a source, $u = M/2r$. The metric is then that of Schwarzschild in isotropic coordinates~\cite{schwarzschild1916,misner1973} \mk{L CRY-1583, CRY-1668}:
+\[
+ds^2 = -N^2\,dt^2 + \psi^4\,\big(dx^2 + dy^2 + dz^2\big),
+\]
+a vacuum solution outside $r = M/2$, with light bent by twice Newton's angle, Einstein's perihelion~\cite{einstein1915,will2014}, and bound orbits that solve the geodesic equations \mk{L CRY-1669, CRY-1700}. On the walk itself, with a place a pair of bits on a link and the clock on the hop, light bends by $2.0006$ times Newton's angle and the perihelion is $0.99999$ of Einstein's \mk{D CRY-639, CRY-646}. Circular orbits are stable only with three directions of space, as Ehrenfest found~\cite{ehrenfest1917,tegmark1997} \mk{L CRY-988}.
+
+\paragraph{Two bodies, and the field through the modem.} Two bodies move as Einstein's at first post-Newtonian order: each follows the geodesic of the other's field, which gives the force law of Einstein, Infeld and Hoffmann~\cite{einstein1938} term by term, and conserved momentum forces the source factor $1 - 2u$ \mk{C CRY-1797, CRY-1803, CRY-2066}. Read through the modem, a steady source gives the counts' own static field exactly, and moving it gives the rest field seen boosted, to order $\beta^2(a/r)^2$ on the net, with a record left on the places it passed (Gaussian bodies, $\beta \le 0.3$) \mk{C CRY-2080; D CRY-2081, CRY-2074}. With the source $m\,u^\mu u^\nu$ written as products of a body's four link weights on the ten pairs of E12's links, the field's ten components give the gravitomagnetic $-4UV$, the $4UV^2$ in $g_{00}$ and the fourth power of the Doppler factor \mk{C CRY-2083}. Put in here: that reading, coherence away from bodies, the product source, and that a body does not read its own field \mk{CRY-2069}.
+
+\paragraph{A black sphere.} The two readings, clock and ruler, are choices, and given them Schwarzschild~\cite{schwarzschild1916} is forced; it is not a result of the counts. What the counts add is a limit, every tick carrying a bit, at $r = M/2$ \mk{L CRY-739}:
+\[
+N = 0 \iff \alpha = 0 .
+\]
+Counts are never negative, one of the few things we put in, so there is no inside: beyond $r = M/2$ a share would be negative, and $r \to M^2/4r$ carries the chart's inside onto the outside again \mk{L CRY-1593}. We postulate a black sphere, not a black hole.
+
+\section{Back to \texorpdfstring{$E_8$}{E8}: how holons connect, and the nuclei}
+
+\paragraph{One $E_8$ holds the building blocks.} One $E_8$ holds the building blocks and no more. Put a holon at every point of the lattice of $E_8$~\cite{conway1999} and call two adjacent when they differ by a root: 240 neighbours each. What connects them is $E_8$ again \mk{C CRY-1887, CRY-1888}.
+
+\paragraph{The triangle and the bracket.} Three holons close a triangle exactly when the bracket of $E_8$ does not vanish, and the largest cell is nine holons (see also~\cite{conway1991}):
+\begin{align*}
+&\text{a triangle:} && x \overset{a}{\to} y \overset{b}{\to} z \ \text{ closes} \iff a + b \text{ is a root} \iff [e_a, e_b] \ne 0 \\
+&\text{its sign:} && \text{the signs of the bracket agree round every tetrahedron: the identity of Jacobi} \\
+&\text{the largest cell:} && \text{nine holons } p_0, \dots, p_8, \text{ each adjacent to every other; no tenth} \\
+&\text{all 240 roots:} && 72 \text{ edges } p_j - p_i \ \text{ and } \ 84 + 84 \text{ triangles } \pm\bigl(p_i + p_j + p_k - \tfrac{1}{3}\textstyle\sum p\bigr)
+\end{align*}
+The nine are alike; the last line is the known cut of $E_8$ over $SL(9)$~\cite{godazgar2013}. The tick of section 1 fixes one of the nine, carries five round, the five right-handed electrons, and moves three off the nine \mk{C CRY-1834, CRY-1867, CRY-1872}.
+
+\paragraph{The shell closures.} Count the roots that $n+1$ of the nine carry \mk{C CRY-1883, CRY-1887, CRY-1868}:
+
+\begin{center}\small
+\begin{tabular}{lcccccccc}
+\toprule
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ \midrule
+all edges and triangles, $\tfrac13 n(n+1)(n+2)$ & 2 & 8 & 20 & 40 & 70 & 112 & 168 & 240 \\
+edges at one holon only, $\tfrac13 n(n^2+5)$ & 2 & 6 & 14 & 28 & 50 & 82 & 126 & 184 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first row is the closed shells of a harmonic oscillator, the second Haxel's series; the measured closures are $2, 8, 20$ from the first and $28, 50, 82, 126$ from the second, those of the spin-orbit shell model (Haxel, Jensen and Suess; Goeppert Mayer; 1949)~\cite{haxel1949,mayer1949}. Both end at $n = 8$, where the roots run out; that the counts are the closures is read, not derived.
+
+What makes the second row take over is spin-orbit coupling of the nuclear sign. Bound to a centre, the walk itself splits a $p$ level by spin, and how the binding enters sets the sign: $p_{1/2}$ lowest (the atom's order) when it is a phase per tick, $p_{3/2}$ lowest (the nucleus's) when it changes the mass angle, in 51 runs over ten settings; which way a nucleus is bound is put in \mk{D CRY-1978}. With the nucleus's order and the shells $s, p, d$ put in, the measured spin and parity of 13 of 14 light ground states follow (boron-10 is missed) \mk{C CRY-1982}.
+
+\paragraph{Atoms and nuclei: one lattice of squares.} Hydrogen's orbitals are the points $(n_r, l)$, $n_r, l \ge 0$, each with $2(2l+1)$ states. Graded three ways they give three series of closures \mk{C CRY-1998}: by $n_r + l$, hydrogen's, $2(1 + 4 + 9 + \dots + n^2)$; by $2n_r + l$, the oscillator's, $2(n^2 + (n-2)^2 + \dots) = 2, 8, 20, 40, 70, 112$; by $n_r + 2l$, Madelung's groups of equal $n + l$~\cite{madelung1936}, $2\lceil k/2\rceil^2$ each, so $2(1 + 1 + 4 + 4 + 9 + 9 + \dots)$. Every square once, alternate squares, every square twice. Whole groups close at $A = 2, 4, 12, 20, 38, 56, 88, 120$; with Madelung's order inside a group the $s$ of each group is filled last, and the noble gases are
+\[
+Z = A(P+1) - 2 = 2,\ 10,\ 18,\ 36,\ 54,\ 86,\ 118 .
+\]
+The spin-orbit series is no such grading; it needs $j$. In Mercator's coordinate $t = \ln r$~\cite{mercator1569,snyder1987} the well $\operatorname{sech}^2(t/2)$ has levels in $n + l$ alone, the potential of Demkov and Ostrovsky (1971)~\cite{demkov1972}; Kholodenko and Kauffman derive Madelung's rule from conformal invariance and Hopf's map~\cite{kholodenko2019,hopf1931}. We find the same \mk{C CRY-1999}, and read it on the chain of storeys: the well has the shape of the modem's $\cos^2\theta = 4\alpha\omega$, and the $n + l$ lens is the four-dimensional fish-eye~\cite{maxwell1854} pulled back through Hopf's square $r = |q|^2$, which doubles the angular degree and so every square. What is obtained is Madelung's grouping, and the order within a group at threshold; not the energies of an atom, nor why its field is this lens.
+
+\paragraph{The names return: protons and neutrons.} On the tick's five the names of section 1 return \mk{C CRY-1885, CRY-1886}: twenty roots are the two members of a weak doublet, with a lepton anti-doublet's charges ($Y = \tfrac12$), which we read as ten proton roots $p$ and ten neutron roots $n$; one of each closes on a place, $p + n = h$, the form of a mass term, and in one slot they differ by the $W$, the changer $c = p - n$. The sum $S$ of $Z$ proton and $N$ neutron roots ($N$ the neutron number here), $A = Z + N$, has $\langle S, b\rangle = -6\cdot\tfrac{A}{2}$ and $\langle S, c\rangle = Z - N$: the chart's own axes are deuterons $A/2$ and lone neutrons $N - Z$ \mk{C CRY-1912}. The tick sees a cluster through this sum alone: with $G_t = \sum g_t$ over the members, for every cluster (an identity; checked on 3730) \mk{C CRY-1910}
+\[
+\sum_{t=0}^{29} G_t^2 \;=\; 6\,\langle S, S\rangle \;-\; \tfrac{3}{2}A^2 \;+\; \tfrac{9}{2}(N - Z)^2 .
+\]
+Read as an energy, this has a cost of unequal kinds, quadratic in $N - Z$, with nothing fitted (and no $1/A$). Four is where a place stops: a closed four is $p + p' + n + n' = 2h$, and a set of nucleon roots in which no two differ by a root has at most four members, two of each kind \mk{C CRY-1899}.
+
+\paragraph{A formula, as a flashlight.} Take the closed four as the unit, helium-4, and pile $U = A/4$ units on a net of twelve neighbours. With $B_\alpha$ and $B_d$ the measured bindings of helium-4 and the deuteron,
+\begin{gather*}
+B(Z, N) = U B_\alpha + a_P\bigl[P(U) - 1\bigr] - a_U\bigl[K(Z, N) - U K(2, 2)\bigr] - 20\ln 2\; B_d\,\Bigl[\log_2\tbinom{A}{A/2} - \log_2\tbinom{A}{Z}\Bigr], \\
+K(Z, N) \;=\; Z^2\,\Gamma(\tfrac{A}{2}) - Z \;+\; \tfrac14\bigl(L + L_{\rm in}\bigr) \;+\; 3\,\epsilon\,o , \qquad \epsilon = 1 - \frac{P(U)}{6U} .
+\end{gather*}
+$P(U)$ counts the touching pairs in the closest pile of $U$ units. $\Gamma(k)$ is the net's lattice Green function~\cite{watson1939} over its value at the origin, averaged over all pairs of the $k$ points nearest a centre: the protons' push. $L$ counts open layers, and $L_{\rm in}$ charges a kind between 8 and 28 once more; $o$ is the number of odd kinds, $\epsilon$ the share of a unit's neighbours that are missing. The last bracket is the bits short of the most it could take to say which nucleons are protons. Subtracting $U K(2,2)$ makes helium-4 exact, and $B$ is the largest value on the way down. The article gives each term in full.
+
+Measured are $B_\alpha = 28.296$ MeV and $B_d = 2.224$ MeV; fitted are $a_P = 5.280$ MeV a touching pair and $a_U = 1.031$ MeV a count (least squares on the 2457 nuclei with $A \ge 16$). Put in are the net of twelve neighbours; the weights $1$, $\tfrac14$, $1$ of push, layers and odd; $L_{\rm in}$ and its end at 28; the half for closing together; the pair left out; the twenty of $20\ln 2$; the closures $2, 6, 8, 14, 20, 28, 50, 82, 126, 184$; several were set with the measured table in view: about fifteen adjusted things in all \mk{D CRY-1869}. Exact are $P(U)$ and $\Gamma(k)$ on the net (the formula's code takes $P(10) = 24$ where the closest pile of ten has $25$ \mk{C CRY-2024}, a slip not yet carried through its scores), and in $E_8$ the two series of counts, that a set with no exchange pair stops at four, and the axes $A/2$ and $N - Z$; no term's size.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/nuclear_chart.pdf}
+\caption{\small The 2540 nuclei with a measured binding and $Z, N \ge 2$ (IAEA Live Chart of Nuclides~\cite{iaea2026}): deuterons $A/2$ across, lone neutrons $N - Z$ up; lines: closed $N$ and $Z$. (a) Measured binding a nucleon, 7.0 to 8.8 MeV. (b) The same from the formula. (c) Measured less calculated binding, $-5$ MeV (red: the formula holds too much) to $+5$ (blue: too little); 41 per cent within 1 MeV, 67 within 2. (d) Measured half-life, $\log_{10}$ s, $-3$ to $20$, stable darkest. (e) The same from the formula by the two rules, three numbers read off (d).}
+\label{fig:chart}
+\end{figure}
+
+\paragraph{The chart.} The mean miss of 1.69 MeV (figure~\ref{fig:chart}) compares with 2.51 MeV for the five terms of Bethe and Weizs\"acker~\cite{weizsacker1935,bethe1936} fitted to the same nuclei \mk{D CRY-1869}; half-lives from the formula's decay energies by the rules of Geiger and Nuttall~\cite{geiger1911} and of Sargent~\cite{sargent1933} follow the measured in rank with correlation 0.86, against 0.78 for the five terms \mk{D CRY-1912}. A fit, not a derivation: a flashlight, not a result. The structure gives which sets close and the chart's two axes; the fitted numbers and the put-ins are owed.
+
+\paragraph{Where the picture stops.} No net of twelve in space (the 240 steps give the body-centred lattice) and no sizes (to $E_8$'s invariants a cluster is one root made $\sqrt{A}$ larger) \mk{C CRY-1895, CRY-1905}. Spin is not inside $E_8$ beside the charges (an $sl(2)$ commuting with them gives 0, 4 or 6 of the ten slots half-whole spin, never all) and enters as a product with the walk's spinor, put in \mk{C CRY-1949, CRY-1950}. Missing is orbital motion.
+
+\section{What is read, and what is not there}
+
+\paragraph{The Standard Model, input by input.} Each input of its standard formulation~\cite{glashow1961,weinberg1967,pdg2026}, beside what we have for it; the article gives the full table.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\toprule
+\textbf{input} & \textbf{ours} & \textbf{standing} \\ \midrule
+gauge group & all of $E_8$ in 99 multiplets \mk{L CRY-892}; nodes named \mk{CRY-027} & derived; naming put in \\
+one generation & the spinor 16 of $SO(10)$ \mk{L CRY-013, CRY-012} & derived \\
+hypercharges & blind to colour and weak \mk{L CRY-009}; anomaly-free~\cite{lohitsiri2020} \mk{L CRY-109} & derived, up to scale \\
+$\sin^2\theta_W$ & $\tfrac38$ at full symmetry \mk{L CRY-010} & the running not done \\
+generations & three alike, a fourth apart \mk{L CRY-809} & the fourth open \mk{C CRY-2090} \\
+the Higgs & its charges on the joining root \mk{C CRY-1575}; one kind with $\nu$ \mk{L CRY-1694} & potential and $v$ open \\
+masses & Koide's $\tfrac23$ \mk{L CRY-731}, $m_\tau$ \mk{D CRY-843}; up type $(r,r,0)$ \mk{C CRY-1626} & the quarks open \\
+mixing & a permutation while the family cycle holds \mk{C CRY-837} & no angle derived \\
+$\theta_{\rm QCD}$ & no count \mk{CRY-355} & open \\
+Yang--Mills & the bracket's selection rules \mk{C CRY-945}; strengths typed in & not derived \\
+Dirac & the shell and $Cl(1,3)$ \mk{L CRY-088}; departure at fourth order \mk{L CRY-168} & doublers open \mk{C CRY-2093} \\
+gravity & Schwarzschild, Newton, bending, perihelion \mk{L CRY-188, CRY-833, CRY-815, CRY-1592} & given clock and ruler \mk{CRY-640} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Derived: the representations, the hypercharges and $\tfrac38$; put in: which nodes are named colour and weak; open: the dynamics of the forces, the quark masses, the mixings, $\theta$, the Higgs scale and the fourth sixteen.
+
+
+Read, not derived: that a body at rest is a steady source of the excess, which is then unique \mk{L CRY-1701}; that the step's two null components are the clock and the ruler; the number twelve; which roots carry which names; why the left hand; which sheddings are light; for Born's rule~\cite{born1926}, that a chance is a function of the state, and where the counts' irrational numbers sit among the reals, two signs that the observer's angles fix ($\cos 45^\circ > 0$, $\cos 72^\circ > 0$) and that no count can \mk{C CRY-2030, CRY-2039}. From naive amounts on roots no mass hierarchy was forced \mk{C CRY-1626, CRY-1704, CRY-1730}; naive charges counted four light neutrinos, the $Z$ width three \mk{C CRY-1576}, and nothing observed matches the X \mk{C CRY-1940}. A fitted construction of the masses (thirty choices, seventeen values, $\chi^2 = 135$) is not a result \mk{D CRY-1837}.
+
+Relatives in print. Spacetime and the particles do not fit together inside $E_8$ (Distler and Garibaldi~\cite{distler2009}); here spacetime is what is perpendicular to it in $E_{12}$, as in the rank-12 construction of Truini, Marrani, Rios
+and Irwin~\cite{truini2020}, who read it as momentum. The second $SU(5)$ and its five are used in F-theory (Heckman, Tavanfar and Vafa~\cite{heckman2009}); that an
+element of order thirty carries the five round and fixes their sum we have not found there. The walk on the body-centred cubic lattice is that of D'Ariano and Perinotti~\cite{dariano2014,bisio2015b}. The Lorentzian storeys are the
+$E_{10}$ of Damour, Henneaux and Nicolai~\cite{damour2002} and the $E_{11}$ of West~\cite{west2001}, there as symmetries of supergravity; we use only their root lattices. What we add is the one line from a tick's counts, through the modem, to all of them.
+
+{\small The questions a referee will ask first, with our answers, are collected in the companion note \emph{Questions and answers}. We have tried to credit every prior result; we will gladly add any we have missed.\par}
+
+\bibliographystyle{unsrturl}
+\bibliography{refs}
+\end{document}

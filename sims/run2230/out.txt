@@ -1,0 +1,146 @@
+===== out_part1.txt =====
+==============================================================================
+PART 1: Schrödinger with a potential on the walk (exact algebra, then numbers)
+==============================================================================
+(a) symbol of Delta_net = 1/4 sum_e (e^{iq.e} - 1);  minus 2(cx cy cz - 1) simplifies to: 0
+    small q:  -2 lam = q_x**4/12 + q_x**2*q_y**2/2 + q_x**2*q_z**2/2 - q_x**2 + q_y**4/12 + q_y**2*q_z**2/2 - q_y**2 + q_z**4/12 - q_z**2
+    i.e. Delta_net = Delta + (1/12) sum_i d_i^4 + (1/2) sum_{i<j} d_i^2 d_j^2 + O(d^6)   (the net's graininess)
+(b) F(l) = arccos(cos m (1-l)) - m;  F = c1 l + c2 l^2 + c3 l^3 + ...
+    c1 = 1/tan(m)    [= cot m] True
+    c2 = -1/(2*tan(m)**3)    [= -cot^3 m / 2] True
+    c3 = (cos(2*m) + 2)*cos(m)**3/(6*sin(m)**5)
+    with p^2 = 2 lam and M = tan m:  walk  = p2**3*(1/(48*M**3) + 1/(16*M**5)) + acos(1/sqrt(M**2 + 1)) - atan(M) + p2/(2*M) - p2**2/(8*M**3)
+    relativistic sqrt(M^2+p^2) - M      = p2/(2*M) - p2**2/(8*M**3) + p2**3/(16*M**5)
+    p^2 and p^4 terms agree exactly (c = 1, one link a tick); p^6 differs by 1/(48*M**3)
+    rest phase per tick = m, inertial mass M = tan m (BOD-026 on the old map; here on the body-centred walk)
+(c) over m in [0.05, 1.5], l in [0, 2]: max(F - l cot m) = 3.75e-16  (<= 0); max |F - l cot m| / (cot^3 m l^2 / 2) = 0.999832  (<= 1);  min F = -7.3e-16
+    proof by hand: F'(l) = cos m / sin(m+F), F'' = -cos^2 m cos(m+F)/sin^3(m+F); m+F runs over [m, pi-m], so
+    sin(m+F) >= sin m and |cos(m+F)| <= cos m: 0 <= F' <= cot m and |F''| <= cot^3 m, equality at l = 0.
+    sympy F''(0) = -1/tan(m)**3  ; = -cot^3 m: True
+(e) clock: phase per tick N*omega, N = (1-u)/(1+u);  envelope H - m = m(N - 1) + N T;  m(N-1) = -2*m*u/(u + 1) = 2*m*u**2 - 2*m*u
+    Newton's potential Phi = N - 1 = -2u + O(u^2) (lapse); weight m, inertia tan m: ratio m cot m = -m**4/45 - m**2/3 + 1
+    (the old map's dictionary gave weight 2 tan m - m, ratio 2 - m cot m, BOD-053: a different reading, QUA-079)
+
+Numbers: the one-tick step U = exp(-iV) exp(-iT) on the body-centred sites of a periodic box (FFT);
+  R = i(U phi - phi) - [ -Delta_net phi/(2M) + V phi ],  D = Delta_net, D2 = Delta_net^2;  m = pi/4 (M = 1), V = -g K, g = pi/a_B.
+  Two forms. STRONG (in norm): |R| <= B_s = |D2 phi|/(8M^3) + |D2 phi|/(8M^2) + sup|V| |D phi|/(2M) + |V^2 phi|/2.
+  WEAK (matrix elements, every chi): |<chi,R>| <= B_w = |D chi||D phi|/(8M^3) + |D chi||D phi|/(8M^2)
+        + |V chi||D phi|/(2M) + |V chi||V phi|/2   (T - T_lin and e^{-iT}-1+iT are functions of lam: Cauchy-Schwarz
+        with |F(l) - l cot m| <= cot^3 m l^2/2 and |e^{-iF}-1+iF| <= F^2/2 <= cot^2 m l^2/2; diagonal V likewise).
+  Why two: hydrogen's s and p states have |D2 phi| set by the net's cut-off (the 1/r cusp: Delta^2 phi ~ r^(l-3)),
+  so the strong form shrinks only slowly for them; their matrix elements (the levels) need only |D phi|, |V phi|.
+  gauss a_B= 4: |R|=1.186e-02 <= B_s=5.520e-02 (0.21); |R|/|lead|=2.021e-01;  |<phi,R>|=2.169e-03 <= B_w=1.332e-02 (0.16); |<phi,R>|/|<phi,lead>|=8.312e-02
+  gauss a_B= 6: |R|=3.169e-03 <= B_s=1.507e-02 (0.21); |R|/|lead|=1.257e-01;  |<phi,R>|=4.431e-04 <= B_w=2.621e-03 (0.17); |<phi,R>|/|<phi,lead>|=4.032e-02
+  gauss a_B= 8: |R|=1.220e-03 <= B_s=6.025e-03 (0.20); |R|/|lead|=8.781e-02;  |<phi,R>|=1.422e-04 <= B_w=8.259e-04 (0.17); |<phi,R>|/|<phi,lead>|=2.344e-02
+     6 -> 8: strong |R|/|lead| ~ a_B^-1.25;  weak |<phi,R>|/|<phi,lead>| ~ a_B^-1.88
+  1s    a_B= 4: |R|=1.425e-02 <= B_s=9.933e-02 (0.14); |R|/|lead|=3.303e-01;  |<phi,R>|=1.549e-03 <= B_w=1.572e-02 (0.10); |<phi,R>|/|<phi,lead>|=4.394e-02
+  1s    a_B= 6: |R|=5.398e-03 <= B_s=3.174e-02 (0.17); |R|/|lead|=3.177e-01;  |<phi,R>|=3.151e-04 <= B_w=3.010e-03 (0.10); |<phi,R>|/|<phi,lead>|=2.149e-02
+  1s    a_B= 8: |R|=2.740e-03 <= B_s=1.427e-02 (0.19); |R|/|lead|=3.039e-01;  |<phi,R>|=1.066e-04 <= B_w=9.416e-04 (0.11); |<phi,R>|/|<phi,lead>|=1.323e-02
+     6 -> 8: strong |R|/|lead| ~ a_B^-0.15;  weak |<phi,R>|/|<phi,lead>| ~ a_B^-1.69
+  2s    a_B= 4: |R|=4.916e-03 <= B_s=3.734e-02 (0.13); |R|/|lead|=3.958e-01;  |<phi,R>|=2.297e-04 <= B_w=2.270e-03 (0.10); |<phi,R>|/|<phi,lead>|=2.742e-02
+  2s    a_B= 6: |R|=1.888e-03 <= B_s=1.185e-02 (0.16); |R|/|lead|=3.992e-01;  |<phi,R>|=5.115e-05 <= B_w=4.354e-04 (0.12); |<phi,R>|/|<phi,lead>|=1.428e-02
+  2s    a_B= 8: |R|=9.657e-04 <= B_s=5.311e-03 (0.18); |R|/|lead|=3.920e-01;  |<phi,R>|=1.767e-05 <= B_w=1.364e-04 (0.13); |<phi,R>|/|<phi,lead>|=8.888e-03
+     6 -> 8: strong |R|/|lead| ~ a_B^-0.06;  weak |<phi,R>|/|<phi,lead>| ~ a_B^-1.65
+  2p    a_B= 4: |R|=4.617e-04 <= B_s=3.219e-03 (0.14); |R|/|lead|=5.869e-02;  |<phi,R>|=7.142e-05 <= B_w=5.113e-04 (0.14); |<phi,R>|/|<phi,lead>|=9.092e-03
+  2p    a_B= 6: |R|=1.486e-04 <= B_s=9.497e-04 (0.16); |R|/|lead|=4.262e-02;  |<phi,R>|=1.469e-05 <= B_w=1.020e-04 (0.14); |<phi,R>|/|<phi,lead>|=4.220e-03
+  2p    a_B= 8: |R|=5.989e-04 <= B_s=1.825e-03 (0.33); |R|/|lead|=2.503e-01;  |<phi,R>|=5.505e-06 <= B_w=3.566e-05 (0.15); |<phi,R>|/|<phi,lead>|=2.820e-03
+     6 -> 8: strong |R|/|lead| ~ a_B^--6.15;  weak |<phi,R>|/|<phi,lead>| ~ a_B^-1.40
+
+===== out_contact.txt =====
+Lam =   6: C = 0.609380
+Lam =   8: C = 0.606679
+Lam =  10: C = 0.606652
+Lam =  12: C = 0.608118
+Lam =  16: C = 0.614089
+Lam =  20: C = 0.622647
+Lam =  24: C = 0.631808
+Lam =  28: C = 0.639739
+1s: first-order relative deepening x a_B^2: kinetic 2.0000 + contact 1.2795 = 3.2795
+2s: first-order relative deepening x a_B^2: kinetic 1.3000 + contact 0.6397 = 1.9397
+2p: first-order relative deepening x a_B^2: kinetic 0.2333 + contact 0.0000 = 0.2333
+3d: first-order relative deepening x a_B^2: kinetic 0.0800 + contact 0.0000 = 0.0800
+
+===== out_levels.txt =====
+Levels E/E1c (continuum E1c = -1/(2 M a_B^2)), largest box; [box change from the next smaller box]; edge weight
+  1s     (hyd 1.00000): a3:2.26974[+6.2e-15]  a4:1.50131[-6.0e-15]  a5:1.23689[-4.6e-14]  a6:1.13783[+nan]  a8:1.06496[+nan]  a10:1.03827[+nan]  a12:1.02538[+nan]  a16:1.01362[+nan]  a24:1.00586[+nan]  a32:1.00332[+nan]
+  2s     (hyd 0.25000): a3:0.41993[+1.7e-16]  a4:0.31899[-1.2e-12]  a5:0.28311[-1.3e-11]  a6:0.26959[+nan](box)  a8:0.25945[+nan](box)  a10:0.25567[+nan](box)  a12:0.25382[+nan](box)  a16:0.25262[+nan](box)
+  2p     (hyd 0.25000): a3:0.25670[+2.8e-11]  a4:0.25372[+3.4e-11]  a5:0.25237[+3.8e-11]  a6:0.25161[+nan]  a8:0.25089[+nan]  a10:0.25055[+nan]  a12:0.25037[+nan]  a16:0.25004[+nan](box)
+  3s     (hyd 0.11111): a3:0.15765[-2.6e-07]  a4:0.13132[-3.2e-06]  a5:0.12107[-8.6e-06]
+  3p     (hyd 0.11111): a3:0.11397[+8.1e-06]  a4:0.11269[+9.2e-06]  a5:0.11211[+9.5e-06]
+  3dEg   (hyd 0.11111): a3:0.11199[-7.4e-06]  a4:0.11161[-7.7e-06]  a5:0.11144[-7.7e-06]
+  3dEg'  (hyd 0.11111): a3:0.11199[-7.4e-06]  a4:0.11161[-7.7e-06]  a5:0.11144[-7.7e-06]
+  3dT2g  (hyd 0.11111): a3:0.11221[+1.6e-06]  a4:0.11172[+1.7e-06]  a5:0.11150[+1.7e-06]
+  4s     (hyd 0.06250): a3:0.08123[-5.4e-04](box)  a4:0.07106[-1.3e-03](box)  a5:0.06710[-1.7e-03](box)
+  4p     (hyd 0.06250): a3:0.06381[+1.7e-04](box)  a4:0.06311[-1.9e-04](box)  a5:0.06284[-3.4e-04](box)
+  4dEg   (hyd 0.06250): a3:0.06316[-1.9e-03](box)  a4:0.06309[-1.8e-03](box)  a5:0.06315[-1.6e-03](box)
+  4dEg'  (hyd 0.06250): a3:0.06316[+9.6e-03](box)  a4:0.06309[-1.8e-03](box)  a5:0.06315[-1.6e-03](box)
+  4dT2g  (hyd 0.06250): a3:0.06312[+8.1e-04](box)  a4:0.06278[+7.9e-04](box)  a5:0.06260[+7.5e-04](box)
+  4fT    (hyd 0.06250): a3:0.06279[-3.1e-04](box)  a4:0.06268[-3.0e-04](box)  a5:0.06265[-2.8e-04](box)
+  4fT'   (hyd 0.06250): a3:0.06275[+1.3e-03](box)  a4:0.06259[+1.7e-03](box)  a5:0.06240[+1.7e-03](box)
+  4fA2u  (hyd 0.06250): a3:0.06280[+1.9e-04](box)  a4:0.06265[+1.9e-04](box)  a5:0.06258[+1.8e-04](box)
+
+Continuum limit per state: fits y = r + c/a^2 (last 2 and last 3 points), r + c/a^2 + d/a^3, r + (c + d ln a)/a^2
+  1s    : a_B [10.0, 12.0, 16.0, 24.0, 32.0] -> limit 0.99982 +- 0.00113 (hyd 1.00000; rel. dev -0.018%)   fits: 1/a^2 last2 1.00006, 1/a^2 last3 0.99982, c23 1.00037, c2log 1.00095
+          deviation from hydrogen at a_B 24, 32: +5.86e-03, +3.32e-03: falls as a_B^-1.97
+  2s    : a_B [4.0, 5.0] -> limit 0.21932 +- 0.00000 (hyd 0.25000; rel. dev -12.273%)   fits: 1/a^2 last2 0.21932, 1/a^2 last3 0.21932
+  2p    : a_B [3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0] -> limit 0.24996 +- 0.00000 (hyd 0.25000; rel. dev -0.017%)   fits: 1/a^2 last2 0.24996, 1/a^2 last3 0.24996, c23 0.24995, c2log 0.24996
+          deviation from hydrogen at a_B 10, 12: +5.52e-04, +3.70e-04: falls as a_B^-2.19
+  3s    : a_B [3.0, 4.0, 5.0] -> limit 0.09974 +- 0.01127 (hyd 0.11111; rel. dev -10.235%)   fits: 1/a^2 last2 0.10284, 1/a^2 last3 0.09974, c23 0.10754, c2log 0.11101
+          deviation from hydrogen at a_B 4, 5: +2.02e-02, +9.95e-03: falls as a_B^-3.17
+  3p    : a_B [3.0, 4.0, 5.0] -> limit 0.11106 +- 0.00009 (hyd 0.11111; rel. dev -0.043%)   fits: 1/a^2 last2 0.11109, 1/a^2 last3 0.11106, c23 0.11112, c2log 0.11115
+          deviation from hydrogen at a_B 4, 5: +1.58e-03, +1.00e-03: falls as a_B^-2.04
+  3dEg  : a_B [3.0, 4.0, 5.0] -> limit 0.11112 +- 0.00001 (hyd 0.11111; rel. dev +0.009%)   fits: 1/a^2 last2 0.11112, 1/a^2 last3 0.11112, c23 0.11113, c2log 0.11113
+          deviation from hydrogen at a_B 4, 5: +5.00e-04, +3.24e-04: falls as a_B^-1.94
+  3dEg' : a_B [3.0, 4.0, 5.0] -> limit 0.11112 +- 0.00001 (hyd 0.11111; rel. dev +0.009%)   fits: 1/a^2 last2 0.11112, 1/a^2 last3 0.11112, c23 0.11113, c2log 0.11113
+          deviation from hydrogen at a_B 4, 5: +5.00e-04, +3.24e-04: falls as a_B^-1.94
+  3dT2g : a_B [3.0, 4.0, 5.0] -> limit 0.11109 +- 0.00001 (hyd 0.11111; rel. dev -0.018%)   fits: 1/a^2 last2 0.11109, 1/a^2 last3 0.11109, c23 0.11110, c2log 0.11110
+          deviation from hydrogen at a_B 4, 5: +6.10e-04, +3.84e-04: falls as a_B^-2.07
+
+Lines at each Bohr radius (from the levels on the largest trusted box) and in the limit
+  a_B=3:  Lya/Ly-limit = 1 - E2p/E1s = 0.88690 (3/4)  Ha/Balmer-limit = 1 - E3d/E2p = 0.56372 (5/9 = 0.55556)  E3d/E2p = 0.43628 (4/9)
+  a_B=4:  Lya/Ly-limit = 1 - E2p/E1s = 0.83100 (3/4)  Ha/Balmer-limit = 1 - E3d/E2p = 0.56011 (5/9 = 0.55556)  E3d/E2p = 0.43989 (4/9)
+  a_B=5:  Lya/Ly-limit = 1 - E2p/E1s = 0.79596 (3/4)  Ha/Balmer-limit = 1 - E3d/E2p = 0.55845 (5/9 = 0.55556)  E3d/E2p = 0.44155 (4/9)
+  a_B=6:  Lya/Ly-limit = 1 - E2p/E1s = 0.77887 (3/4)
+  a_B=8:  Lya/Ly-limit = 1 - E2p/E1s = 0.76442 (3/4)
+  a_B=10:  Lya/Ly-limit = 1 - E2p/E1s = 0.75868 (3/4)
+  a_B=12:  Lya/Ly-limit = 1 - E2p/E1s = 0.75583 (3/4)
+  a_B=16:
+  a_B=24:
+  a_B=32:
+  limit: Lya/limit = 0.75000 (0.75), Ha/limit = 0.55544 (0.55556); E2p/E1s = 0.25000, E3d/E1s = 0.11114, E4f/E1s = nan
+
+Graininess coefficient: (E/E1c)/hyd - 1 = c/a^2 + d/a^3 with the limit held at hydrogen's; c against first order
+  1s    : a_B [np.float64(10.0), np.float64(12.0), np.float64(16.0), np.float64(24.0), np.float64(32.0)]: delta*a^2 = [np.float64(3.8266), np.float64(3.6545), np.float64(3.4867), np.float64(3.3753), np.float64(3.4021)];  fit c = 2.958, d = 8.61;  first order: 3.213
+  2s    : a_B [np.float64(4.0), np.float64(5.0)]: delta*a^2 = [np.float64(4.4154), np.float64(3.3109)];  fit c = -1.107, d = 22.09;  first order: 1.907
+  2p    : a_B [np.float64(3.0), np.float64(4.0), np.float64(5.0), np.float64(6.0), np.float64(8.0), np.float64(10.0), np.float64(12.0)]: delta*a^2 = [np.float64(0.2412), np.float64(0.2384), np.float64(0.2374), np.float64(0.2315), np.float64(0.2268), np.float64(0.2207), np.float64(0.2131)];  fit c = 0.225, d = 0.05;  first order: 0.233
+  3p    : a_B [np.float64(3.0), np.float64(4.0), np.float64(5.0)]: delta*a^2 = [np.float64(0.2315), np.float64(0.2274), np.float64(0.2255)];  fit c = 0.216, d = 0.05;  first order: 0.222
+  3dEg  : a_B [np.float64(3.0), np.float64(4.0), np.float64(5.0)]: delta*a^2 = [np.float64(0.0714), np.float64(0.0719), np.float64(0.0729)];  fit c = 0.075, d = -0.01;  first order: 0.080
+  3dT2g : a_B [np.float64(3.0), np.float64(4.0), np.float64(5.0)]: delta*a^2 = [np.float64(0.0893), np.float64(0.0878), np.float64(0.0865)];  fit c = 0.083, d = 0.02;  first order: 0.080
+
+===== dipole =====
+a_B=4 L=128: <2p_z|z|1s> = 1.53132 links = 0.38283 a_B (textbook 0.74494); E1s/E1c = 1.50131, <r>_1s/a_B = 0.9018
+a_B=6 L=192: <2p_z|z|1s> = 3.66323 links = 0.61054 a_B (textbook 0.74494); E1s/E1c = 1.13783, <r>_1s/a_B = 1.2942
+a_B=8 L=256: <2p_z|z|1s> = 5.41879 links = 0.67735 a_B (textbook 0.74494); E1s/E1c = 1.06496, <r>_1s/a_B = 1.3974
+a_B=12 L=384: <2p_z|z|1s> = 8.61359 links = 0.71780 a_B (textbook 0.74494); E1s/E1c = 1.02538, <r>_1s/a_B = 1.4585
+
+===== out_h134.txt =====
+2p_3/2 - 2p_1/2: walk (CRY-1978) against Dirac's exact levels with M = tan m, alpha = 1/(a_B tan m)
+  way V a_B=2 m=0.785 alpha=0.5000: Dirac 2.320e-03 (alpha^4 M/32 = 1.953e-03); walk/Dirac = +2.203, control/Dirac = +2.026; (walk/Dirac) cos^2 m = +1.102
+  way V a_B=3 m=0.785 alpha=0.3333: Dirac 4.147e-04 (alpha^4 M/32 = 3.858e-04); walk/Dirac = +2.286, control/Dirac = +2.175; (walk/Dirac) cos^2 m = +1.143
+  way V a_B=4 m=0.785 alpha=0.2500: Dirac 1.270e-04 (alpha^4 M/32 = 1.221e-04); walk/Dirac = +2.196, control/Dirac = +2.172; (walk/Dirac) cos^2 m = +1.098
+  way V a_B=3 m=0.500 alpha=0.6102: Dirac 3.103e-03 (alpha^4 M/32 = 2.366e-03); walk/Dirac = +1.468, control/Dirac = +1.399; (walk/Dirac) cos^2 m = +1.131
+  way V a_B=3 m=1.100 alpha=0.1697: Dirac 5.180e-05 (alpha^4 M/32 = 5.087e-05); walk/Dirac = +5.676, control/Dirac = +5.270; (walk/Dirac) cos^2 m = +1.168
+  way S a_B=2 m=0.785 alpha=0.5000: Dirac 2.320e-03 (alpha^4 M/32 = 1.953e-03); walk/Dirac = -0.934, control/Dirac = -0.864; (walk/Dirac) cos^2 m = -0.467
+  way S a_B=3 m=0.785 alpha=0.3333: Dirac 4.147e-04 (alpha^4 M/32 = 3.858e-04); walk/Dirac = -1.374, control/Dirac = -1.292; (walk/Dirac) cos^2 m = -0.687
+  way S a_B=4 m=0.785 alpha=0.2500: Dirac 1.270e-04 (alpha^4 M/32 = 1.221e-04); walk/Dirac = -1.614, control/Dirac = -1.566; (walk/Dirac) cos^2 m = -0.807
+  way S a_B=3 m=0.500 alpha=0.6102: Dirac 3.103e-03 (alpha^4 M/32 = 2.366e-03); walk/Dirac = -0.550, control/Dirac = -0.532; (walk/Dirac) cos^2 m = -0.423
+  way S a_B=3 m=1.100 alpha=0.1697: Dirac 5.180e-05 (alpha^4 M/32 = 5.087e-05); walk/Dirac = -4.073, control/Dirac = -3.707; (walk/Dirac) cos^2 m = -0.838
+  exponent of the split in a_B at m = pi/4 (way V): 2->3: 4.156, 3->4: 4.252; Dirac exact: 2->3: 4.246, 3->4: 4.113
+  Dirac's 3p/2p split ratio (exact): alpha = 0.5: 0.2977; alpha -> 0: 8/27 = 0.2963
+
+2s_1/2 against 2p_1/2 (Dirac: degenerate), centroids by labels L^2 < 1 (s), J^2 < 2 (p_1/2), else p_3/2, n = 2 window
+  res_A4_V_L128_a2_m0.785: counts s 4, p1/2 4, p3/2 8;  2s - 2p1/2 = +0.004571 = +0.894 of the p split (+0.005112)
+  res_A4_V_L128_a3_m0.785: counts s 4, p1/2 4, p3/2 8;  2s - 2p1/2 = +0.000389 = +0.411 of the p split (+0.000947)
+  res_A4_V_L128_a4_m0.785: counts s 4, p1/2 4, p3/2 8;  2s - 2p1/2 = +0.000008 = +0.027 of the p split (+0.000279)
+  res_A4_S_L128_a3_m0.785: counts s 4, p1/2 4, p3/2 8;  2s - 2p1/2 = -0.000270 = +0.475 of the p split (-0.000568)
+  res_A4_S_L128_a4_m0.785: counts s 4, p1/2 4, p3/2 8;  2s - 2p1/2 = -0.000123 = +0.603 of the p split (-0.000205)

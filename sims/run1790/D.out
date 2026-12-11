@@ -1,0 +1,15 @@
+tower pair: (J_L x 1 + 1 x J_R) psi = 0: True
+ Y_L=iJ hermitian: True  Y^2=1: True
+ Y_R=iJ hermitian: True  Y^2=1: True
+ correlations of the tower pair under the central i: ZZ 0.9999999999999998  XX 0.9999999999999998  YY -0.9999999999999998
+Option C (central i, tower's pair, Z, JZ, iJ, Bell measurement from the tower's pair): 8.485281374238564   6 sqrt2 = 8.485281374238571
+Option R0 (records as written: real pair, analysers A(a) only, real Bell measurement): max T = 6.8284271247461845
+ compressed pair: [[0.707107 0.      ]
+ [0.       0.707107]]
+Option R1 (real tower pairs, all real measurements, see-saw): best T = 6.828427124746194
+ R' state in identified sector (K x 1 - 1 x K) psi = 0: True
+Option R' (one i per walker, sources identified within, independent across): best T = 6.928203230015529
+ Bob's sector projector rank: 8
+ the sector is K_B1 = K_B2: True
+ R' natural complex strategy (rest of Bob's space to one outcome): 4.242640687119279
+ R' with Alice, Charlie complex-strategy, Bob any real projective (see-saw): 4.717322495985771

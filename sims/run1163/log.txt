@@ -1,0 +1,5 @@
+tick share on the matter cell in paper one's steady state: 0.212444
+A. at rest, K = 2000: the store's excess of bits falls at 2.1235e-04 a step; 2 alpha_m k/K = 1.0622e-04; ratio 1.9991; left after 3000 steps 0.5288 of the start
+B. swelling, K = 100: eta^2 - tau^2 departs by at most 3.325e-01 of its largest; near the body, end over start 0.75964; store's size over K 0.812060
+B. swelling, K = 10000: eta^2 - tau^2 departs by at most 4.069e-03 of its largest (81.7 times less); near the body, end over start 0.99716; store's size over K 0.997906
+B. swelling, K = 1e+06: eta^2 - tau^2 departs by at most 4.077e-05 of its largest (99.8 times less); near the body, end over start 0.99997; store's size over K 0.999979

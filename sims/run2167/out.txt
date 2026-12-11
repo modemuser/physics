@@ -1,0 +1,223 @@
+OK   0 five places, 10 + 10 nucleon roots, 30 closed fours
+OK   0 the mass partners h - a are nucleon roots of the other kind and form the complementary closed four
+   d = p + (h - p); t: products [-1, -1, 1] type A3 |mu_t|^2 = 4 ; closed four at place 0 span D4
+   fifth nucleon roots by products with the four: {(1, 1, 1, -1): 4, (1, 1, 0, 0): 4, (1, 0, 0, -1): 8}
+   pairs of disjoint closed fours (place, links, exchange): [('one place', 2, 10), ('one place', 4, 12), ('two places', 3, 7), ('two places', 4, 8)]
+OK   formula: C(theta) = 60, C(norm 4) = 96, C(2 theta) = 124 | (60, 96, 124)
+
+== 1. the two-body Casimir summed over pairs
+OK   1 eight mutually orthogonal roots containing the closed four (the Cartan basis)
+   algebras built: E8 (248), D4 of the closed four (28); 0.1 s
+OK   1 E8, weight h = p + n (the deuteron pair): A = 2, dimension 72; operator symmetric, no leak; every eigenvalue is (C - 60 A)/2 with C an even integer >= 0; trace matches | asym 2.2e-16
+   spectrum {value: multiplicity} = {-30: 1, -12: 7, 0: 35, 2: 29}
+OK   1 E8, weight h = p + n (the deuteron pair): lowest value = -30 | -30.0
+   p (x) n, symmetrised: mean -1.0000; weight on each eigenvalue {-12: 0.214286, 2: 0.785714}
+      one ordering alone: {-30: 0.016667, -12: 0.107143, 0: 0.483333, 2: 0.392857}
+OK   1 E8, weight 2h (the closed four's pair of places): A = 2, dimension 1; operator symmetric, no leak; every eigenvalue is (C - 60 A)/2 with C an even integer >= 0; trace matches | asym 0.0e+00
+   spectrum {value: multiplicity} = {2: 1}
+OK   1 E8, weight 2h (the closed four's pair of places): lowest value = 2 | 2.0
+OK   1 E8, weight n + n' (two of a kind of the four, orthogonal): A = 2, dimension 14; operator symmetric, no leak; every eigenvalue is (C - 60 A)/2 with C an even integer >= 0; trace matches | asym 0.0e+00
+   spectrum {value: multiplicity} = {-12: 1, 0: 7, 2: 6}
+OK   1 E8, weight n + n' (two of a kind of the four, orthogonal): lowest value = -12 | -12.0
+   n (x) n', symmetrised: mean +0.0000; weight on each eigenvalue {-12: 0.142857, 2: 0.857143}
+      one ordering alone: {-12: 0.071429, 0: 0.5, 2: 0.428571}
+OK   1 E8, weight p + n of the four (orthogonal): A = 2, dimension 14; operator symmetric, no leak; every eigenvalue is (C - 60 A)/2 with C an even integer >= 0; trace matches | asym 0.0e+00
+   spectrum {value: multiplicity} = {-12: 1, 0: 7, 2: 6}
+OK   1 E8, weight p + n of the four (orthogonal): lowest value = -12 | -12.0
+   p (x) n, symmetrised: mean +0.0000; weight on each eigenvalue {-12: 0.142857, 2: 0.857143}
+      one ordering alone: {-12: 0.071429, 0: 0.5, 2: 0.428571}
+OK   1 D4, weight h: A = 2, dimension 16; operator symmetric, no leak; every eigenvalue is (C - 12 A)/2 with C an even integer >= 0; trace matches | asym 2.2e-16
+   spectrum {value: multiplicity} = {-6: 1, -4: 3, 0: 7, 2: 5}
+OK   1 D4, weight h: lowest value = -6 | -6.0
+   p (x) (h - p), symmetrised: mean -1.0000; weight on each eigenvalue {-4: 0.5, 2: 0.5}
+      one ordering alone: {-6: 0.083333, -4: 0.25, 0: 0.416667, 2: 0.25}
+OK   1 E8, weight p + n + n' (the triton, two links): A = 3, dimension 2184; operator symmetric, no leak; every eigenvalue is (C - 60 A)/2 with C an even integer >= 0; trace matches | asym 2.2e-16
+   spectrum {value: multiplicity} = {-42: 3, -30: 28, -28: 18, -18: 58, -10: 399, 0: 350, 3: 1104, 6: 224}
+OK   1 E8, weight p + n + n' (the triton, two links): lowest value = -42 | -42.0
+   p (x) n (x) n', symmetrised: mean +0.0000; weight on each eigenvalue {-30: 0.008333, -10: 0.35625, 6: 0.635417}
+      one ordering alone: {-42: 0.002126, -30: 0.018056, -28: 0.014236, -18: 0.021825, -10: 0.173798, 0: 0.155726, 3: 0.50833, 6: 0.105903}
+OK   1 D4, weight 2h, four bodies: A = 4, dimension 1120; operator symmetric, no leak; every eigenvalue is (C - 12 A)/2 with C an even integer >= 0; trace matches | asym 8.9e-16
+   spectrum {value: multiplicity} = {-10: 30, -8: 72, -6: 54, -4: 9, -3: 256, 0: 177, 2: 162, 4: 144, 6: 58, 8: 141, 12: 17}
+OK   1 D4, weight 2h, four bodies: lowest value = -10 | -10.0
+   closed four p p' n n', symmetrised: mean +0.0000; weight on each eigenvalue {-10: 0.138528, -4: 0.083333, -3: 0.365714, 2: 0.213333, 12: 0.199091}
+      one ordering alone: {-10: 0.021645, -8: 0.0775, -6: 0.075, -4: 0.014583, -3: 0.219798, 0: 0.166667, 2: 0.118333, 4: 0.157143, 6: 0.044444, 8: 0.096591, 12: 0.008295}
+   complementary four, symmetrised: mean +0.0000; weight on each eigenvalue {-10: 0.138528, -4: 0.083333, -3: 0.365714, 2: 0.213333, 12: 0.199091}
+      one ordering alone: {-10: 0.021645, -8: 0.0775, -6: 0.075, -4: 0.014583, -3: 0.219798, 0: 0.166667, 2: 0.118333, 4: 0.157143, 6: 0.044444, 8: 0.096591, 12: 0.008295}
+   two mass triangles p (h-p) p' (h-p'), symmetrised: mean +2.0000; weight on each eigenvalue {-10: 0.034632, -6: 0.083333, -4: 0.166667, -3: 0.038095, 2: 0.45, 12: 0.227273}
+      one ordering alone: {-10: 0.020044, -8: 0.077135, -6: 0.07963, -4: 0.018056, -3: 0.201584, 0: 0.192419, 2: 0.123056, 4: 0.128869, 6: 0.050424, 8: 0.099313, 12: 0.00947}
+   matrix elements between normalised symmetrised states: <four|M|two triangles (a,b)> for the six pairs: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0] ; <complement|M|..>: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0] ; <four|M|complement> = 0.0
+   8 x 8 matrix on {four, complement, six two-triangle states}:
+[[0. 0. 2. 2. 2. 2. 2. 2.]
+ [0. 0. 2. 2. 2. 2. 2. 2.]
+ [2. 2. 2. 1. 1. 1. 1. 0.]
+ [2. 2. 1. 2. 1. 1. 0. 1.]
+ [2. 2. 1. 1. 2. 0. 1. 1.]
+ [2. 2. 1. 1. 0. 2. 1. 1.]
+ [2. 2. 1. 0. 1. 1. 2. 1.]
+ [2. 2. 0. 1. 1. 1. 1. 2.]]
+   its eigenvalues: [-4.54983 -0.      -0.       0.       2.       2.       2.      10.54983]
+   E8, weight 2h, four bodies: dimension 49696 (0 s to list)
+   built, 4644688 entries, 2 s
+   lowest six eigenvalues: [-58. -58. -58. -58. -40. -40.] ; highest three: [12. 12. 12.]
+OK   1 E8, weight 2h, four bodies: symmetric, no leak, lowest value = (124 - 240)/2 = -58 | -58.00000000000002
+   in E8: mean of the closed four (symmetrised) = 0.0 ; of two mass triangles = 2.0 ; <four|M|two triangles> = 2.0
+
+   lowest value of sum_(i<j) Omega_ij on the weight of a cluster, E_min = (C(mu_dom) - 60 A)/2 (checked above for A = 2, 3, 4):
+      d                                          E_min = -30  = 1.0000 d
+      t                                          E_min = -42  = 1.4000 d
+      He-3                                       E_min = -42  = 1.4000 d
+      He-4                                       E_min = -58  = 1.9333 d
+      four + fifth (1, 1, 1, -1)                 E_min = -57  = 1.9000 d
+      four + fifth (1, 1, 0, 0)                  E_min = -57  = 1.9000 d
+      four + fifth (1, 0, 0, -1)                 E_min = -70  = 2.3333 d
+      two fours ('one place', 2, 10)             E_min = -108  = 3.6000 d
+      two fours ('one place', 4, 12)             E_min = -108  = 3.6000 d
+      two fours ('two places', 3, 7)             E_min = -114  = 3.8000 d
+      two fours ('two places', 4, 8)             E_min = -114  = 3.8000 d
+      four + two more {(kinds, |mu|^2, E_min): choices}: {('nn', 14, '-82'): 6, ('nn', 16, '-75'): 8, ('nn', 18, '-68'): 8, ('nn', 20, '-66'): 2, ('nn', 22, '-56'): 4, ('np', 12, '-90'): 12, ('np', 14, '-82'): 4, ('np', 14, '-87'): 16, ('np', 16, '-75'): 16, ('np', 18, '-84'): 2, ('np', 20, '-66'): 12, ('np', 22, '-56'): 2, ('pp', 14, '-82'): 6, ('pp', 16, '-75'): 8, ('pp', 18, '-68'): 8, ('pp', 20, '-66'): 2, ('pp', 22, '-56'): 4}
+      all choices of nucleon roots, A = 2 {E_min: choices}: {'-30': 30, '-12': 60, '0': 10}
+      all choices of nucleon roots, A = 3 {E_min: choices}: {'-42': 90, '-30': 210, '-18': 90, '-10': 60}
+      all choices of nucleon roots, A = 4 {E_min: choices}: {'-60': 480, '-58': 105, '-48': 480, '-40': 600, '-30': 150, '-22': 180, '-20': 30}
+   PREDICTION FAILED (first pass asserted that every fifth lowers E_min): values ['-57', '-57', '-70']
+OK   1 the fifth: a fifth AT the place (products (1,1,1,-1) or (1,1,0,0)) RAISES the lowest value, -57 against -58; a fifth elsewhere ((1,0,0,-1), one link) lowers it to -70
+OK   1 bound: |sum Omega_ij| <= 30 A, so no state of A bodies is worth more than A lowest pairs | trivial representation, C = 0
+
+   compressions of sum Omega_ij to tensors of chosen vectors (E8 structure constants):
+      nucleon roots only | d: 12 states, lowest -6.00000, spectrum {-6: 1, -4: 1, -2: 3, 0: 5, 2: 2}
+      nucleon roots only | t: 108 states, lowest -9.00000, spectrum {-9: 4, -6: 2, -5: 18, -3: 12, -2: 9, 0: 38, 3: 22, 6: 3}
+      nucleon roots only | He-4: 540 states, lowest -10.00000, spectrum {-10: 6, -8: 9, -6: 42, -4: 90, -2: 72, 0: 99, 2: 90, 4: 81, 6: 18, 8: 30, 12: 3}
+      nucleon roots only | He-5 (1, 1, 1, -1): 3100 states, lowest -8.00000, spectrum {-8: 80, -6: 100, -5: 64, -3: 560, 0: 650, 2: 260, 3: 200, 4: 225, 5: 288, 7: 340, 8: 50, 10: 176, 12: 60, 15: 44, 20: 3}
+      nucleon roots only | He-5 (1, 1, 0, 0): 3100 states, lowest -8.00000, spectrum {-8: 80, -6: 100, -5: 64, -3: 560, 0: 650, 2: 260, 3: 200, 4: 225, 5: 288, 7: 340, 8: 50, 10: 176, 12: 60, 15: 44, 20: 3}
+      nucleon roots only | He-5 (1, 0, 0, -1): 11700 states, lowest -13.00000, spectrum {-13: 120, -10: 396, -8: 555, -7: 240, -6: 650, -5: 468, -3: 2260, -2: 60, 0: 2328, 2: 880, 3: 660, 4: 525, 5: 948, 7: 780, 8: 165, 10: 438, 12: 130, 15: 92, 20: 5}
+      nucleon roots and places | d: 12 states, lowest -6.00000, spectrum {-6: 1, -4: 1, -2: 3, 0: 5, 2: 2}
+      nucleon roots and places | t: 108 states, lowest -9.00000, spectrum {-9: 4, -6: 2, -5: 18, -3: 12, -2: 9, 0: 38, 3: 22, 6: 3}
+      nucleon roots and places | He-4: 540 states, lowest -10.00000, spectrum {-10: 6, -8: 9, -6: 42, -4: 90, -2: 72, 0: 99, 2: 90, 4: 81, 6: 18, 8: 30, 12: 3}
+      nucleon roots, places, their opposites, Cartan | d: 28 states, lowest -8.00000, spectrum {-8: 1, -6: 1, -4: 3, 0: 16, 2: 7}
+      nucleon roots, places, their opposites, Cartan | t: 336 states, lowest -12.27009, 49 distinct values (not integers: the compression is not invariant), lowest five [-12.2701 -12.2701 -11.     -10.9745  -8.4266]
+      nucleon roots, places, their opposites, Cartan | He-4: 2944 states, lowest -15.88192, 374 distinct values (not integers: the compression is not invariant), lowest five [-15.8819 -15.7608 -15.7608 -15.7608 -15.6874]
+   part 1 done, 240 s
+OK   2 the 248 x 248 matrices: [ad e_a, ad e_b] = ad [e_a, e_b] (300 random pairs); Tr(ad e_a ad e_-a) = -60
+
+== 2. closed walks: local moments W_k(S) = sum over members a of <e_a| ad(X_S)^k |e_a>, X_S = sum (e_a - e_-a)
+   d                            k = 2, places 1 | no place: W2 6, W3 0, W4 36 (per member [18, 18]) | with place(s), sign +: W2 8, W3 0, W4 72; sign -: W3 0, W4 72; at the place W2 [4], W4 [36]
+   t                            k = 3, places 2 | no place: W2 12, W3 0, W4 90 (per member [30, 30, 30]) | with place(s), sign +: W2 16, W3 -4, W4 206; sign -: W3 4, W4 206; at the place W2 [5, 5], W4 [61, 61]
+   He-3                         k = 3, places 2 | no place: W2 12, W3 0, W4 90 (per member [30, 30, 30]) | with place(s), sign +: W2 16, W3 4, W4 206; sign -: W3 -4, W4 206; at the place W2 [5, 5], W4 [61, 61]
+   He-4                         k = 4, places 1 | no place: W2 8, W3 0, W4 32 (per member [8, 8, 8, 8]) | with place(s), sign +: W2 12, W3 0, W4 84; sign -: W3 0, W4 84; at the place W2 [6], W4 [84]
+   He-5 (1, 1, 1, -1)           k = 5, places 1 | no place: W2 18, W3 0, W4 168 (per member [21, 21, 21, 21, 84]) | with place(s), sign +: W2 23, W3 6, W4 258; sign -: W3 -6, W4 258; at the place W2 [7], W4 [108]
+   He-5 (1, 1, 0, 0)            k = 5, places 1 | no place: W2 14, W3 0, W4 88 (per member [8, 8, 19, 19, 34]) | with place(s), sign +: W2 19, W3 0, W4 162; sign -: W3 0, W4 162; at the place W2 [7], W4 [110]
+   He-5 (1, 0, 0, -1)           k = 5, places 2 | no place: W2 14, W3 0, W4 88 (per member [8, 8, 19, 19, 34]) | with place(s), sign +: W2 21, W3 -2, W4 213; sign -: W3 2, W4 213; at the place W2 [7, 6], W4 [113, 76]
+   Be-8 ('one place', 2, 10)    k = 8, places 1 | no place: W2 40, W3 0, W4 528 (per member [40, 40, 48, 48, 80, 80, 96, 96]) | with place(s), sign +: W2 48, W3 0, W4 712; sign -: W3 0, W4 712; at the place W2 [10], W4 [216]
+   Be-8 ('one place', 4, 12)    k = 8, places 1 | no place: W2 48, W3 0, W4 768 (per member [96, 96, 96, 96, 96, 96, 96, 96]) | with place(s), sign +: W2 56, W3 0, W4 984; sign -: W3 0, W4 984; at the place W2 [10], W4 [144]
+   Be-8 ('two places', 3, 7)    k = 8, places 3 | no place: W2 36, W3 0, W4 408 (per member [38, 38, 38, 38, 38, 38, 90, 90]) | with place(s), sign +: W2 52, W3 8, W4 824; sign -: W3 -8, W4 824; at the place W2 [10, 10, 8], W4 [213, 213, 130]
+   Be-8 ('two places', 4, 8)    k = 8, places 3 | no place: W2 40, W3 0, W4 528 (per member [32, 32, 40, 40, 88, 88, 104, 104]) | with place(s), sign +: W2 56, W3 8, W4 968; sign -: W3 -8, W4 968; at the place W2 [10, 10, 8], W4 [216, 208, 146]
+   ad X_S (ad X_S^2 - A)(ad X_S^2 - 4A) = 0, i.e. X_S has the eigenvalues of sqrt(A) x one root: {'d': True, 'd + place': False, 't': True, 't + place': False, 'He-3': True, 'He-3 + place': False, 'He-4': True, 'He-4 + place': False, 'He-5 (1, 1, 1, -1)': True, 'He-5 (1, 1, 1, -1) + place': False, 'He-5 (1, 1, 0, 0)': False, 'He-5 (1, 1, 0, 0) + place': False, 'He-5 (1, 0, 0, -1)': False, 'He-5 (1, 0, 0, -1) + place': False, "Be-8 ('one place', 2, 10)": False, "Be-8 ('one place', 2, 10) + place": False, "Be-8 ('one place', 4, 12)": True, "Be-8 ('one place', 4, 12) + place": True, "Be-8 ('two places', 3, 7)": False, "Be-8 ('two places', 3, 7) + place": False, "Be-8 ('two places', 4, 8)": False, "Be-8 ('two places', 4, 8) + place": False}
+OK   2 X_S of d, t, He-3 and the closed four satisfies Y (Y^2 - A)(Y^2 - 4A) = 0 exactly: in every invariant the cluster is ONE root scaled by sqrt(A); with the place added it is not
+OK   2 Tr(ad X^4) = (Tr ad X^2)^2 / 100 for every cluster, with and without the place (E8 has no invariant of degree 4)
+   fours 2p + 2n by (links, exchange pairs, |sum|^2): W2, W4 without place (first of each class; spread over the class):
+      (0, 0, 8) (30 fours, A1 + A1 + A1 + A1): (W2, W4) = {(8, 32): 12}
+      (0, 1, 10) (120 fours, A1 + A1 + A2): (W2, W4) = {(10, 52): 12}
+      (0, 2, 12) (30 fours, A2 + A2): (W2, W4) = {(12, 72): 12}
+      (0, 3, 14) (180 fours, A4): (W2, W4) = {(14, 108): 12}
+      (0, 4, 16) (30 fours, A3): (W2, W4) = {(16, 160): 6, (16, 128): 6}
+      (1, 0, 6) (120 fours, A1 + A1 + A2): (W2, W4) = {(10, 52): 12}
+      (1, 1, 8) (240 fours, A1 + A3): (W2, W4) = {(12, 80): 12}
+      (1, 2, 10) (480 fours, D4): (W2, W4) = {(14, 116): 4, (14, 108): 8}
+      (1, 3, 12) (120 fours, D4): (W2, W4) = {(16, 144): 12}
+      (2, 1, 6) (240 fours, A1 + A3): (W2, W4) = {(14, 98): 4, (14, 108): 8}
+      (2, 2, 8) (315 fours, A4): (W2, W4) = {(16, 134): 10, (16, 128): 1, (16, 160): 1}
+      (3, 2, 6) (120 fours, D4): (W2, W4) = {(18, 160): 12}
+
+== 3. invariant traces
+OK   3a E8 adjoint: Tr(ad X^4) = (Tr ad X^2)^2/100 and Tr(ad X^6) = c6 (Tr ad X^2)^3 on six random elements: degrees 4 and 6 are powers of the Killing form | c6 = 1/7200
+OK   3a the four-trace on (e_a, e_-a, e_b, e_-b), summed over orderings, is 288 = 8 x 60^2/100 whether a, b are orthogonal (closed four) or linked (deuteron): connected part zero | (288, 288)
+OK   3a the six-trace of the closed four with its place twice, (e_p, e_p', e_n, e_n', e_-h, e_-h), is 0 in E8's adjoint (no Killing pairing among them, no invariant of degree 6) | 0
+   roots outside the D4 by the members (p, p', n, n') they are charged under: {(): 24, (0, 1): 32, (0, 2): 32, (0, 3): 32, (1, 2): 32, (1, 3): 32, (2, 3): 32}
+OK   3b the 216 roots outside the D4: 24 orthogonal to it (the other D4) and three blocks of 64 = 8 x 8, one for each way of pairing the four members
+OK   3b each block is kept by the D4 (a representation 8 (x) 8 of D4 x D4': eight copies of an eight)
+   symmetrised four-traces (1/4! sum over orderings, per eight), order of the eights: ["pairing (pp')(nn')", "pairing (pn)(p'n')", "pairing (pn')(p'n)"]
+   (e_p, e_-p, e_p', e_-p')  two protons of the four: tau in the three eights = ['1', '0', '0']; mean 1/3; traceless part ['2/3', '-1/3', '-1/3']
+   (e_n, e_-n, e_n', e_-n'): tau in the three eights = ['1', '0', '0']; mean 1/3; traceless part ['2/3', '-1/3', '-1/3']
+   (e_p, e_-p, e_n, e_-n): tau in the three eights = ['0', '1', '0']; mean 1/3; traceless part ['-1/3', '2/3', '-1/3']
+   (e_p, e_-p, e_n', e_-n'): tau in the three eights = ['0', '0', '1']; mean 1/3; traceless part ['-1/3', '-1/3', '2/3']
+   (e_p, e_-p, e_p, e_-p)   one root: tau in the three eights = ['2/3', '2/3', '2/3']; mean 2/3; traceless part ['0', '0', '0']
+   (e_p, e_(h-p), e_-p', e_-(h-p'))  two mass triangles through the place: tau in the three eights = ['2/3', '-1/3', '-1/3']; mean 0; traceless part ['2/3', '-1/3', '-1/3']
+   (e_p, e_(h-p), e_-n, e_-(h-n)): tau in the three eights = ['-1/3', '2/3', '-1/3']; mean 0; traceless part ['-1/3', '2/3', '-1/3']
+   (e_p, e_p', e_-(h-n), e_-(h-n'))  the four against the complementary four: tau in the three eights = ['-2/3', '1/3', '1/3']; mean 0; traceless part ['-2/3', '1/3', '1/3']
+   (e_p, e_n, e_-(h-p'), e_-(h-n')): tau in the three eights = ['1/3', '-2/3', '1/3']; mean 0; traceless part ['1/3', '-2/3', '1/3']
+   (e_p, e_-p, e_h, e_-h): tau in the three eights = ['1/3', '1/3', '1/3']; mean 1/3; traceless part ['0', '0', '0']
+   degree 6: the closed four with its place twice, (e_p, e_p', e_n, e_n', e_-h, e_-h), symmetrised (1/6!):
+      in the three eights: ['1/15', '1/15', '1/15']; in D4's adjoint: -8/5; in E8's adjoint: 0
+      the complementary four with the place twice, three eights: ['1/15', '1/15', '1/15']
+   Tr_8 X^4 per eight for X = sum (e_a - e_-a):
+      one root p                               ['4', '4', '4']  traceless ['0', '0', '0']
+      d = p, h - p                             ['16', '16', '16']  traceless ['0', '0', '0']
+      pair p, p'                               ['32', '8', '8']  traceless ['16', '-8', '-8']
+      pair p, n                                ['8', '32', '8']  traceless ['-8', '16', '-8']
+      closed four                              ['64', '64', '64']  traceless ['0', '0', '0']
+      closed four + place                      ['100', '100', '100']  traceless ['0', '0', '0']
+      closed four - place                      ['100', '100', '100']  traceless ['0', '0', '0']
+      two mass triangles p, h-p, p', h-p'      ['128', '32', '32']  traceless ['64', '-32', '-32']
+      the eight nucleon roots                  ['256', '256', '256']  traceless ['0', '0', '0']
+      the eight + place                        ['324', '324', '324']  traceless ['0', '0', '0']
+   degree 8, E8's adjoint: the multilinear coefficient T8 of (e_a, e_-a : a in S) in Tr(ad X^8), four roots S:
+      closed four (nucleon roots): 40320
+      four orthogonal roots of E8, a signed half sum is a root: False: 0
+      four orthogonal roots of E8, a signed half sum is a root: True: 40320
+      2p + 2n, (links, exchange, |sum|^2) = (0, 0, 8), A1 + A1 + A1 + A1: 40320
+      2p + 2n, (links, exchange, |sum|^2) = (0, 1, 10), A1 + A1 + A2: 13440
+      2p + 2n, (links, exchange, |sum|^2) = (0, 2, 12), A2 + A2: 13440
+      2p + 2n, (links, exchange, |sum|^2) = (0, 3, 14), A4: 11904
+      2p + 2n, (links, exchange, |sum|^2) = (0, 4, 16), A3: 18048
+      2p + 2n, (links, exchange, |sum|^2) = (1, 0, 6), A1 + A1 + A2: 13440
+      2p + 2n, (links, exchange, |sum|^2) = (1, 1, 8), A1 + A3: 10752
+      2p + 2n, (links, exchange, |sum|^2) = (1, 2, 10), D4: 14976
+      2p + 2n, (links, exchange, |sum|^2) = (1, 3, 12), D4: 8448
+      2p + 2n, (links, exchange, |sum|^2) = (2, 1, 6), A1 + A3: [8064, 11904]
+      2p + 2n, (links, exchange, |sum|^2) = (2, 2, 8), A4: 10368
+      2p + 2n, (links, exchange, |sum|^2) = (3, 2, 6), D4: 12672
+      triton + a proton with most links: 12672
+      (for comparison the coefficient of the same eight vectors in (Tr ad X^2)^4 is 4! x 120^4 = 4976640000 for every four distinct roots)
+OK   3c among four mutually orthogonal roots the eighth trace on (S, -S) is non-zero exactly when a half sum is a root (closed four: 2520 x 16 x 2^4 ... ; open: 0) | (40320, 0)
+   Tr(ad X^8) for X = sum (e_a - e_-a); one root: 624, Tr ad X^2 = 120; I8 = Tr ad X^8 - c (Tr ad X^2)^4 with c = 13/4320000 (a CHOICE: one root is worth nothing)
+      d                            Tr X^8 = 9984, Tr X^2 = 240, I8 = 0 = 0.0, Tr X^8/(Tr X^2)^4 x 10^6 = 3.0093 | with place(s): I8 = -10368.0 (sign +), -10368.0 (sign -)
+      t                            Tr X^8 = 50544, Tr X^2 = 360, I8 = 0 = 0.0, Tr X^8/(Tr X^2)^4 x 10^6 = 3.0093 | with place(s): I8 = -69120.0 (sign +), -69120.0 (sign -)
+      He-3                         Tr X^8 = 50544, Tr X^2 = 360, I8 = 0 = 0.0, Tr X^8/(Tr X^2)^4 x 10^6 = 3.0093 | with place(s): I8 = -69120.0 (sign +), -69120.0 (sign -)
+      He-4                         Tr X^8 = 159744, Tr X^2 = 480, I8 = 0 = 0.0, Tr X^8/(Tr X^2)^4 x 10^6 = 3.0093 | with place(s): I8 = -69120.0 (sign +), -69120.0 (sign -)
+      He-5 (1, 1, 1, -1)           Tr X^8 = 390000, Tr X^2 = 600, I8 = 0 = 0.0, Tr X^8/(Tr X^2)^4 x 10^6 = 3.0093 | with place(s): I8 = -103680.0 (sign +), -103680.0 (sign -)
+      He-5 (1, 1, 0, 0)            Tr X^8 = 334320, Tr X^2 = 600, I8 = -55680 = -55680.0, Tr X^8/(Tr X^2)^4 x 10^6 = 2.5796 | with place(s): I8 = -163968.0 (sign +), -163968.0 (sign -)
+      He-5 (1, 0, 0, -1)           Tr X^8 = 334320, Tr X^2 = 600, I8 = -55680 = -55680.0, Tr X^8/(Tr X^2)^4 x 10^6 = 2.5796 | with place(s): I8 = -332160.0 (sign +), -332160.0 (sign -)
+      Be-8 ('one place', 2, 10)    Tr X^8 = 2113536, Tr X^2 = 960, I8 = -442368 = -442368.0, Tr X^8/(Tr X^2)^4 x 10^6 = 2.4884 | with place(s): I8 = -746496.0 (sign +), -746496.0 (sign -)
+      Be-8 ('one place', 4, 12)    Tr X^8 = 2555904, Tr X^2 = 960, I8 = 0 = 0.0, Tr X^8/(Tr X^2)^4 x 10^6 = 3.0093 | with place(s): I8 = 0.0 (sign +), 0.0 (sign -)
+      Be-8 ('two places', 3, 7)    Tr X^8 = 2130816, Tr X^2 = 960, I8 = -425088 = -425088.0, Tr X^8/(Tr X^2)^4 x 10^6 = 2.5088 | with place(s): I8 = -2039424.0 (sign +), -2039424.0 (sign -)
+      Be-8 ('two places', 4, 8)    Tr X^8 = 1996800, Tr X^2 = 960, I8 = -559104 = -559104.0, Tr X^8/(Tr X^2)^4 x 10^6 = 2.3510 | with place(s): I8 = -2171904.0 (sign +), -2171904.0 (sign -)
+
+== 4. GUIDE: every quantity as ratios d : t : He-4 (He-5, Be-8) against the measured bindings
+   measured B (MeV): {'d': 2.2246, 't': 8.4818, 'He-3': 7.718, 'He-4': 28.2957, 'He-5': 27.5607, 'Be-8': 56.4995}
+   measured ratios to d: {'t': 3.8128, 'He-4': 12.7196, 'He-5': 12.3892, 'Be-8': 25.398}
+   quantity                                                                            d          t         He-4 |      t/d      dev    He-4/d      dev |   He-5/d     dev   Be-8/d     dev
+   1a lowest sum Omega_ij on the weight, all of E8 (-E_min)                           30         42           58 |    1.400   -63.3%     1.933   -84.8% |    2.333   -81.2%    3.800   -85.0%
+   1b compression to nucleon roots only (-lowest)                                      6          9           10 |    1.500   -60.7%     1.667   -86.9% |    2.167   -82.5%        -        -
+   1b compression to nucleon roots and places (-lowest)                                6          9           10 |    1.500   -60.7%     1.667   -86.9% |        -        -        -        -
+   1b compression to nucleon roots, places, their opposites, Cartan (-lowest)          8      12.27       15.882 |    1.534   -59.8%     1.985   -84.4% |        -        -        -        -
+   2 W2, no place                                                                      6         12            8 |    2.000   -47.5%     1.333   -89.5% |    3.000   -75.8%    8.000   -68.5%
+   2 W4, no place                                                                     36         90           32 |    2.500   -34.4%     0.889   -93.0% |    4.667   -62.3%   21.333   -16.0%
+   2 W2, with place                                                                    8         16           12 |    2.000   -47.5%     1.500   -88.2% |    2.875   -76.8%    7.000   -72.4%
+   2 W4, with place (sign +)                                                          72        206           84 |    2.861   -25.0%     1.167   -90.8% |    3.583   -71.1%   13.667   -46.2%
+   2 W4, with place (sign -)                                                          72        206           84 |    2.861   -25.0%     1.167   -90.8% |    3.583   -71.1%   13.667   -46.2%
+   2 W4 - W2^2/k (connected), with place (+)                                          40      120.7           48 |    3.017   -20.9%     1.200   -90.6% |    3.805   -69.3%   14.800   -41.7%
+   2 W4 - W2^2/k (connected), no place                                                18         42           16 |    2.333   -38.8%     0.889   -93.0% |    5.733   -53.7%   26.667    +5.0%
+   2 W4 at the place(s), summed (+)                                                   36        122           84 |    3.389   -11.1%     2.333   -81.7% |    5.250   -57.6%   15.833   -37.7%
+   2 |W3|, with place                                                                  0          4            0 | d is zero: no ratio
+   3 Tr(ad X^8), raw                                                                9984  5.054e+04   1.5974e+05 |    5.062   +32.8%    16.000   +25.8% |   39.062  +215.3%  256.000  +908.0%
+   3 -I8 (one root removed), no place                                                  0          0            0 | d is zero: no ratio
+   3 -I8, with place (sign +)                                                  1.037e+04  6.912e+04        69120 |    6.667   +74.9%     6.667   -47.6% |   32.037  +158.6%  209.481  +724.8%
+   3 -I8, with place (sign -)                                                  1.037e+04  6.912e+04        69120 |    6.667   +74.9%     6.667   -47.6% |   32.037  +158.6%  209.481  +724.8%
+   3 Tr X^8 / (Tr X^2)^3                                                       0.0007222   0.001083    0.0014444 |    1.500   -60.7%     2.000   -84.3% |    2.500   -79.8%    3.308   -87.0%
+   3 any invariant of degree 2 on X_S (= A^(2/2) x one root; degree 7 does not exist, shown as a GUIDE)          2          3            4 |    1.500   -60.7%     2.000   -84.3% |        -        -        -        -
+   3 any invariant of degree 6 on X_S (= A^(6/2) x one root; degree 7 does not exist, shown as a GUIDE)          8         27           64 |    3.375   -11.5%     8.000   -37.1% |        -        -        -        -
+   3 any invariant of degree 7 on X_S (= A^(7/2) x one root; degree 7 does not exist, shown as a GUIDE)      11.31      46.77          128 |    4.134    +8.4%    11.314   -11.1% |        -        -        -        -
+   3 any invariant of degree 8 on X_S (= A^(8/2) x one root; degree 7 does not exist, shown as a GUIDE)         16         81          256 |    5.062   +32.8%    16.000   +25.8% |        -        -        -        -
+   (run 2164, for comparison) closed threes, the four with its place                   1          4           16 |    4.000    +4.9%    16.000   +25.8% |        -        -        -        -
+   within 10 per cent on BOTH t/d and He-4/d: NONE
+
+30 checks, 0 failing: []; 244 s

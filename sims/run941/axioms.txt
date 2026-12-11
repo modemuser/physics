@@ -1,0 +1,3 @@
+'Physics.Binding941.cell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Binding941.binding_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Binding941.binding_energy' depends on axioms: [propext, Classical.choice, Quot.sound]

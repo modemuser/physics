@@ -1,0 +1,351 @@
+Run 2016: Probe 1 (Intrinsic distances & lambda_n^+-d) + Probe 2 (Older 4x4 Copy-4 seesaw)
+Exact arithmetic: sympy Rationals & integer matrices; 70-dps mpmath for eigsy/SVD/display.
+  lambda_12 = 1.261230961137138851947  (Salem deg 10)
+  lambda_13 = 1.280638156267757596702  (Salem deg 8)
+  lambda_18 = 1.315914431925947226661  (Salem deg 12)
+  lambda_25 = 1.323576201646802347541  (Salem deg 18)
+  lambda_38 = 1.324688951067706413677  (Salem deg 30)
+  Verified exact g8 in W(E8) (det=-1) and Tits lift g8_tilde in Aut(E8): bracket cocycle identity holds on all 13,440 triangles.
+  E38 scales: kappa_max = 20.479362636441, lambda_38^15 = 67.8748229324, lambda_38^29 = 3477.79120856, det(K8)=1711, 1711/370=4.624324
+  Verified: Uo_4[c][i] - Do_4[c][i] == alpha_2 identically across all 4 copies and 3 colours (CKM basis aligned).
+
+===============================================================================================
+PROBE 1: Intrinsic Turn-Count & Canonical Integer Distances d(a, b) on Mass Triangles
+===============================================================================================
+  Weyl reflection distances over all 240x240 roots: max d_Weyl(E8)=57, max d_Weyl_aff(E9)=17
+  Verified exact lemma: d_{ip=+1}(a, b) == 2 on all 13,440 triangles (via -h = a + b).
+  VERIFIED EXACTLY: All 12 (c8, W, b)-intrinsic distances match 13,440/13,440 identically between standard and g8-conjugated bipartite!
+  Note: fixed-simple d_weyl8 (w.r.t. fixed {s_1..s_8}) matches on 628/13,440 under g8 (since g8 changes the simple system).
+
+1a. Distance Census (min..max, and hits in [27..31], especially 29) across ALL 13,440 triangles, Plain 5-2, and Older 4x4:
+
+--- Regime: standard ---
+  d_c8_in       : all( 1920)=(1, 14)    | p52( 26)=(1, 13)    | old( 17)=(4, 12)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_c8_in_dir   : all( 1920)=(1, 29)    | p52( 26)=(1, 26)    | old( 17)=(4, 26)    | ==29 (all/p52/old)=(90,0,0) | 27..31={28: 30, 29: 90}
+  d_c8_pos1     : all(13440)=(1, 10)    | p52(180)=(1, 10)    | old( 84)=(1, 10)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_c8_peak     : all(13440)=(1, 14)    | p52(180)=(1, 13)    | old( 84)=(1, 12)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_c8_dir_peak : all(13440)=(1, 29)    | p52(180)=(1, 26)    | old( 84)=(1, 26)    | ==29 (all/p52/old)=(90,0,0) | 27..31={28: 30, 29: 90}
+  d_c8_aug      : all(13440)=(1, 2)     | p52(180)=(1, 2)     | old( 84)=(2, 2)     | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_W_in        : all(  852)=(1, 13)    | p52(  0)=None       | old(  0)=None       | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_W_in_dir    : all(  852)=(1, 29)    | p52(  0)=None       | old(  0)=None       | ==29 (all/p52/old)=(60,0,0) | 27..31={29: 60}
+  d_W_pos1      : all(10784)=(1, 4)     | p52(150)=(1, 2)     | old( 62)=(1, 4)     | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_W_peak      : all(13440)=(0, 13)    | p52(180)=(1, 2)     | old( 84)=(0, 4)     | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_W_dir_peak  : all(13440)=(0, 29)    | p52(180)=(1, 8)     | old( 84)=(0, 8)     | ==29 (all/p52/old)=(60,0,0) | 27..31={29: 60}
+  d_weyl8       : all(13440)=(2, 56)    | p52(180)=(2, 49)    | old( 84)=(3, 36)    | ==29 (all/p52/old)=(196,2,2) | 27..31={27: 260, 28: 272, 29: 196, 30: 216, 31: 180}
+  d_weyl9       : all(13440)=(2, 16)    | p52(180)=(2, 15)    | old( 84)=(3, 11)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_ht          : all(13440)=(0, 57)    | p52(180)=(0, 50)    | old( 84)=(0, 37)    | ==29 (all/p52/old)=(272,5,4) | 27..31={27: 280, 28: 256, 29: 272, 30: 196, 31: 216}
+  d_sto         : all(13440)=(0, 7)     | p52(180)=(0, 7)     | old( 84)=(0, 2)     | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_mir         : all(13440)=(0, 35)    | p52(180)=(0, 35)    | old( 84)=(0, 20)    | ==29 (all/p52/old)=(576,10,0) | 27..31={29: 576}
+  d_f           : all(13440)=(0, 12)    | p52(180)=(1, 9)     | old( 84)=(1, 11)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_y38         : all(13440)=(0, 40)    | p52(180)=(0, 37)    | old( 84)=(0, 23)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+
+--- Regime: bipartite_fixed ---
+  d_c8_in       : all( 1920)=(1, 14)    | p52( 23)=(1, 12)    | old( 17)=(4, 12)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_c8_in_dir   : all( 1920)=(1, 29)    | p52( 23)=(1, 23)    | old( 17)=(4, 26)    | ==29 (all/p52/old)=(90,0,0) | 27..31={28: 30, 29: 90}
+  d_c8_pos1     : all(13440)=(1, 10)    | p52(180)=(1, 10)    | old( 84)=(1, 10)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_c8_peak     : all(13440)=(1, 14)    | p52(180)=(1, 12)    | old( 84)=(1, 12)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_c8_dir_peak : all(13440)=(1, 29)    | p52(180)=(1, 23)    | old( 84)=(1, 26)    | ==29 (all/p52/old)=(90,0,0) | 27..31={28: 30, 29: 90}
+  d_c8_aug      : all(13440)=(1, 2)     | p52(180)=(1, 2)     | old( 84)=(2, 2)     | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_W_in        : all(  852)=(1, 13)    | p52( 14)=(1, 11)    | old(  0)=None       | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_W_in_dir    : all(  852)=(1, 29)    | p52( 14)=(1, 29)    | old(  0)=None       | ==29 (all/p52/old)=(60,1,0) | 27..31={29: 60}
+  d_W_pos1      : all(10784)=(1, 4)     | p52(166)=(1, 2)     | old( 62)=(1, 4)     | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_W_peak      : all(13440)=(0, 13)    | p52(180)=(1, 11)    | old( 84)=(0, 4)     | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_W_dir_peak  : all(13440)=(0, 29)    | p52(180)=(1, 29)    | old( 84)=(0, 8)     | ==29 (all/p52/old)=(60,1,0) | 27..31={29: 60}
+  d_weyl8       : all(13440)=(2, 56)    | p52(180)=(2, 49)    | old( 84)=(3, 36)    | ==29 (all/p52/old)=(196,2,2) | 27..31={27: 260, 28: 272, 29: 196, 30: 216, 31: 180}
+  d_weyl9       : all(13440)=(2, 16)    | p52(180)=(2, 15)    | old( 84)=(3, 11)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_ht          : all(13440)=(0, 57)    | p52(180)=(0, 50)    | old( 84)=(0, 37)    | ==29 (all/p52/old)=(272,5,4) | 27..31={27: 280, 28: 256, 29: 272, 30: 196, 31: 216}
+  d_sto         : all(13440)=(0, 7)     | p52(180)=(0, 7)     | old( 84)=(0, 2)     | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_mir         : all(13440)=(0, 35)    | p52(180)=(0, 35)    | old( 84)=(0, 20)    | ==29 (all/p52/old)=(576,10,0) | 27..31={29: 576}
+  d_f           : all(13440)=(0, 12)    | p52(180)=(0, 9)     | old( 84)=(1, 11)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_y38         : all(13440)=(0, 40)    | p52(180)=(0, 39)    | old( 84)=(0, 39)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+
+--- Regime: bipartite_g8 ---
+  d_c8_in       : all( 1920)=(1, 14)    | p52( 26)=(1, 13)    | old( 17)=(4, 12)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_c8_in_dir   : all( 1920)=(1, 29)    | p52( 26)=(1, 26)    | old( 17)=(4, 26)    | ==29 (all/p52/old)=(90,0,0) | 27..31={28: 30, 29: 90}
+  d_c8_pos1     : all(13440)=(1, 10)    | p52(180)=(1, 10)    | old( 84)=(1, 10)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_c8_peak     : all(13440)=(1, 14)    | p52(180)=(1, 13)    | old( 84)=(1, 12)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_c8_dir_peak : all(13440)=(1, 29)    | p52(180)=(1, 26)    | old( 84)=(1, 26)    | ==29 (all/p52/old)=(90,0,0) | 27..31={28: 30, 29: 90}
+  d_c8_aug      : all(13440)=(1, 2)     | p52(180)=(1, 2)     | old( 84)=(2, 2)     | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_W_in        : all(  852)=(1, 13)    | p52(  0)=None       | old(  0)=None       | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_W_in_dir    : all(  852)=(1, 29)    | p52(  0)=None       | old(  0)=None       | ==29 (all/p52/old)=(60,0,0) | 27..31={29: 60}
+  d_W_pos1      : all(10784)=(1, 4)     | p52(150)=(1, 2)     | old( 62)=(1, 4)     | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_W_peak      : all(13440)=(0, 13)    | p52(180)=(1, 2)     | old( 84)=(0, 4)     | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_W_dir_peak  : all(13440)=(0, 29)    | p52(180)=(1, 8)     | old( 84)=(0, 8)     | ==29 (all/p52/old)=(60,0,0) | 27..31={29: 60}
+  d_weyl8       : all(13440)=(2, 56)    | p52(180)=(2, 54)    | old( 84)=(3, 44)    | ==29 (all/p52/old)=(196,0,0) | 27..31={27: 260, 28: 272, 29: 196, 30: 216, 31: 180}
+  d_weyl9       : all(13440)=(2, 16)    | p52(180)=(2, 16)    | old( 84)=(3, 15)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_ht          : all(13440)=(0, 57)    | p52(180)=(0, 55)    | old( 84)=(1, 45)    | ==29 (all/p52/old)=(272,3,3) | 27..31={27: 280, 28: 256, 29: 272, 30: 196, 31: 216}
+  d_sto         : all(13440)=(0, 7)     | p52(180)=(0, 7)     | old( 84)=(0, 6)     | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_mir         : all(13440)=(0, 35)    | p52(180)=(0, 35)    | old( 84)=(0, 34)    | ==29 (all/p52/old)=(576,8,3) | 27..31={29: 576}
+  d_f           : all(13440)=(0, 12)    | p52(180)=(1, 9)     | old( 84)=(1, 11)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+  d_y38         : all(13440)=(0, 40)    | p52(180)=(0, 37)    | old( 84)=(0, 23)    | ==29 (all/p52/old)=(0,0,0) | 27..31={}
+
+1b. Testing lambda_n^(+-d(a,b)) on Plain 5-2 and Older (4x4 & 3x3) for n in (12, 38) across standard, bipartite_fixed, bipartite_g8:
+
+--- Probe 1 Mass Tables: standard ---
+  lam38^+d_c8_pos1      : p52 up_r3=7/6/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(66.79,4.48,2.32) | old3 r3=(4, 4, 4) max(L,D,U)=(43.84,14.13,5.84)
+  lam38^+d_c8_peak      : p52 up_r3=8/7/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(157.88,21.13,7.16) | old3 r3=(3, 4, 4) max(L,D,U)=(63.16,4.65,11.04)
+  lam38^+d_c8_dir_peak  : p52 up_r3=10/10/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(445.52,261.60,5.40) | old3 r3=(4, 4, 4) max(L,D,U)=(2637.40,89.96,41.65)
+  lam38^+d_c8_aug       : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=7, max(U,D,L)=(1.92,1.08,1.00) | old3 r3=(0, 0, 0) max(L,D,U)=(0.00,0.00,0.00)
+  lam38^+d_W_pos1       : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(2.30,1.32,0.00) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,6.34,4.65)
+  lam38^+d_W_peak       : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=10, max(U,D,L)=(2.30,1.32,1.32) | old3 r3=(2, 4, 4) max(L,D,U)=(10.90,10.94,9.82)
+  lam38^+d_W_dir_peak   : p52 up_r3=5/5/10, lep=dn=0, lep=cdn=5, max(U,D,L)=(7.37,2.32,1.75) | old3 r3=(4, 4, 4) max(L,D,U)=(11.49,9.04,3.80)
+  lam38^+d_weyl8        : p52 up_r3=10/4/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(79336.42,4001.70,1981.87) | old3 r3=(0, 3, 3) max(L,D,U)=(0.00,12588.17,12588.17)
+  lam38^+d_weyl9        : p52 up_r3=10/10/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(55.87,2.99,12.56) | old3 r3=(0, 0, 0) max(L,D,U)=(0.00,0.00,0.00)
+  lam38^+d_ht           : p52 up_r3=10/0/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(19247.57,4002.65,8084.35) | old3 r3=(3, 3, 4) max(L,D,U)=(15906.63,15903.53,16187.79)
+  lam38^+d_sto          : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(13.54,3.16,4.08) | old3 r3=(0, 0, 0) max(L,D,U)=(0.00,0.00,0.00)
+  lam38^+d_mir          : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(179518.39,67.34,366.77) | old3 r3=(0, 0, 0) max(L,D,U)=(0.00,0.00,0.00)
+  lam38^+d_f            : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=10, max(U,D,L)=(1.92,1.00,1.00) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,5.75,37.37)
+  lam38^+d_y38          : p52 up_r3=8/6/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(82367.53,7024.04,209.01) | old3 r3=(2, 4, 4) max(L,D,U)=(14.91,245.37,7.80)
+  lam38^-d_c8_pos1      : p52 up_r3=7/6/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(52.83,2.17,2.32) | old3 r3=(4, 4, 4) max(L,D,U)=(47.95,8.22,13.97)
+  lam38^-d_c8_peak      : p52 up_r3=8/7/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(118.60,4.61,7.16) | old3 r3=(3, 4, 4) max(L,D,U)=(38.26,4.68,4.01)
+  lam38^-d_c8_dir_peak  : p52 up_r3=10/10/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(362.58,4.56,5.40) | old3 r3=(4, 4, 4) max(L,D,U)=(255.16,10.14,5.01)
+  lam38^-d_c8_aug       : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=7, max(U,D,L)=(1.92,1.12,1.00) | old3 r3=(0, 0, 0) max(L,D,U)=(0.00,0.00,0.00)
+  lam38^-d_W_pos1       : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(1.82,1.32,0.00) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,5.87,4.81)
+  lam38^-d_W_peak       : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=10, max(U,D,L)=(1.82,1.32,1.32) | old3 r3=(2, 4, 4) max(L,D,U)=(11.27,12.22,15.01)
+  lam38^-d_W_dir_peak   : p52 up_r3=5/5/10, lep=dn=0, lep=cdn=5, max(U,D,L)=(3.52,2.32,1.75) | old3 r3=(4, 4, 4) max(L,D,U)=(11.41,7.36,5.07)
+  lam38^-d_weyl8        : p52 up_r3=10/4/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(81130.51,4.70,1981.87) | old3 r3=(0, 3, 3) max(L,D,U)=(0.00,3195.46,3195.29)
+  lam38^-d_weyl9        : p52 up_r3=10/10/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(60.21,1.75,12.56) | old3 r3=(0, 0, 0) max(L,D,U)=(0.00,0.00,0.00)
+  lam38^-d_ht           : p52 up_r3=10/0/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(35227.42,16.64,8084.35) | old3 r3=(3, 3, 4) max(L,D,U)=(236416.50,2238639.33,9306.37)
+  lam38^-d_sto          : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(12.83,1.56,4.08) | old3 r3=(0, 0, 0) max(L,D,U)=(0.00,0.00,0.00)
+  lam38^-d_mir          : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(606.60,38.67,366.77) | old3 r3=(0, 0, 0) max(L,D,U)=(0.00,0.00,0.00)
+  lam38^-d_f            : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=10, max(U,D,L)=(1.92,1.00,1.00) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,6.32,9.72)
+  lam38^-d_y38          : p52 up_r3=8/6/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(76692.91,60.66,209.01) | old3 r3=(2, 4, 4) max(L,D,U)=(13.47,9.84,6.62)
+
+--- Probe 1 Mass Tables: bipartite_fixed ---
+  lam38^+d_c8_pos1      : p52 up_r3=3/3/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(105.71,7.30,12.56) | old3 r3=(4, 4, 4) max(L,D,U)=(67.03,5.84,5.84)
+  lam38^+d_c8_peak      : p52 up_r3=8/7/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(124.67,8.50,12.56) | old3 r3=(4, 4, 4) max(L,D,U)=(99.91,9.44,9.44)
+  lam38^+d_c8_dir_peak  : p52 up_r3=10/9/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(178218.37,178.56,485.85) | old3 r3=(3, 4, 4) max(L,D,U)=(170.97,68.32,62.66)
+  lam38^+d_c8_aug       : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=8, max(U,D,L)=(1.92,1.08,1.32) | old3 r3=(0, 0, 0) max(L,D,U)=(0.00,0.00,0.00)
+  lam38^+d_W_pos1       : p52 up_r3=7/2/10, lep=dn=0, lep=cdn=3, max(U,D,L)=(20.96,1.37,1.32) | old3 r3=(4, 4, 4) max(L,D,U)=(5.51,5.21,5.21)
+  lam38^+d_W_peak       : p52 up_r3=7/0/10, lep=dn=0, lep=cdn=3, max(U,D,L)=(20.37,9.64,1.75) | old3 r3=(4, 4, 4) max(L,D,U)=(20.96,9.82,9.82)
+  lam38^+d_W_dir_peak   : p52 up_r3=7/4/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(200.53,1088.89,5.40) | old3 r3=(2, 4, 4) max(L,D,U)=(22.89,7.04,5.86)
+  lam38^+d_weyl8        : p52 up_r3=10/4/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(79336.42,4001.70,1981.87) | old3 r3=(0, 3, 3) max(L,D,U)=(0.00,12588.17,12588.17)
+  lam38^+d_weyl9        : p52 up_r3=10/10/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(55.87,2.99,12.56) | old3 r3=(0, 0, 0) max(L,D,U)=(0.00,0.00,0.00)
+  lam38^+d_ht           : p52 up_r3=10/0/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(19247.57,4002.65,8084.35) | old3 r3=(3, 3, 4) max(L,D,U)=(15906.63,15903.53,16187.79)
+  lam38^+d_sto          : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(13.54,3.16,4.08) | old3 r3=(0, 0, 0) max(L,D,U)=(0.00,0.00,0.00)
+  lam38^+d_mir          : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(179518.39,67.34,366.77) | old3 r3=(0, 0, 0) max(L,D,U)=(0.00,0.00,0.00)
+  lam38^+d_f            : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=1, max(U,D,L)=(19.37,7.03,9.48) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,37.37,37.37)
+  lam38^+d_y38          : p52 up_r3=10/4/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(170821.20,14185.92,10709.25) | old3 r3=(4, 4, 4) max(L,D,U)=(141468.75,19777.71,12170.55)
+  lam38^-d_c8_pos1      : p52 up_r3=3/3/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(88.93,2.24,12.56) | old3 r3=(4, 4, 4) max(L,D,U)=(49.89,13.97,13.97)
+  lam38^-d_c8_peak      : p52 up_r3=8/7/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(52.86,1.81,12.56) | old3 r3=(4, 4, 4) max(L,D,U)=(102.06,5.49,5.49)
+  lam38^-d_c8_dir_peak  : p52 up_r3=10/9/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(1543.98,2.94,485.85) | old3 r3=(3, 4, 4) max(L,D,U)=(20.67,9.93,4.62)
+  lam38^-d_c8_aug       : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=8, max(U,D,L)=(1.92,1.12,1.32) | old3 r3=(0, 0, 0) max(L,D,U)=(0.00,0.00,0.00)
+  lam38^-d_W_pos1       : p52 up_r3=7/2/10, lep=dn=0, lep=cdn=3, max(U,D,L)=(20.96,1.22,1.32) | old3 r3=(4, 4, 4) max(L,D,U)=(4.61,5.10,5.10)
+  lam38^-d_W_peak       : p52 up_r3=7/0/10, lep=dn=0, lep=cdn=3, max(U,D,L)=(20.37,1.32,1.75) | old3 r3=(4, 4, 4) max(L,D,U)=(20.96,15.01,15.01)
+  lam38^-d_W_dir_peak   : p52 up_r3=7/4/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(71.96,2.66,5.40) | old3 r3=(2, 4, 4) max(L,D,U)=(21.31,5.81,6.14)
+  lam38^-d_weyl8        : p52 up_r3=10/4/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(81130.51,4.70,1981.87) | old3 r3=(0, 3, 3) max(L,D,U)=(0.00,3195.46,3195.29)
+  lam38^-d_weyl9        : p52 up_r3=10/10/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(60.21,1.75,12.56) | old3 r3=(0, 0, 0) max(L,D,U)=(0.00,0.00,0.00)
+  lam38^-d_ht           : p52 up_r3=10/0/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(35227.42,16.64,8084.35) | old3 r3=(3, 3, 4) max(L,D,U)=(236416.50,2238639.33,9306.37)
+  lam38^-d_sto          : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(12.83,1.56,4.08) | old3 r3=(0, 0, 0) max(L,D,U)=(0.00,0.00,0.00)
+  lam38^-d_mir          : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(606.60,38.67,366.77) | old3 r3=(0, 0, 0) max(L,D,U)=(0.00,0.00,0.00)
+  lam38^-d_f            : p52 up_r3=0/0/10, lep=dn=0, lep=cdn=1, max(U,D,L)=(19.22,6.14,9.48) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,9.72,9.72)
+  lam38^-d_y38          : p52 up_r3=10/4/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(116950.21,92.38,10709.25) | old3 r3=(4, 4, 4) max(L,D,U)=(46665.06,3.10,2.70)
+
+--- Probe 1 Mass Tables: bipartite_g8 ---
+  lam38^+d_c8_pos1      : p52 up_r3=7/6/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(66.79,4.48,2.32) | old3 r3=(4, 4, 4) max(L,D,U)=(43.84,10.35,4.02)
+  lam38^+d_c8_peak      : p52 up_r3=8/7/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(157.88,21.13,7.16) | old3 r3=(3, 4, 4) max(L,D,U)=(63.16,4.47,5.95)
+  lam38^+d_c8_dir_peak  : p52 up_r3=10/10/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(445.52,261.60,5.40) | old3 r3=(4, 4, 4) max(L,D,U)=(2637.40,89.94,14.12)
+  lam38^+d_c8_aug       : p52 up_r3=0/0/9, lep=dn=0, lep=cdn=7, max(U,D,L)=(1.92,1.08,1.00) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,1.92,1.92)
+  lam38^+d_W_pos1       : p52 up_r3=0/0/9, lep=dn=0, lep=cdn=0, max(U,D,L)=(2.11,1.32,0.00) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,2.18,4.65)
+  lam38^+d_W_peak       : p52 up_r3=0/0/9, lep=dn=0, lep=cdn=10, max(U,D,L)=(2.11,1.32,1.32) | old3 r3=(2, 4, 4) max(L,D,U)=(10.90,2.38,2.32)
+  lam38^+d_W_dir_peak   : p52 up_r3=5/5/10, lep=dn=0, lep=cdn=5, max(U,D,L)=(7.37,2.32,1.75) | old3 r3=(4, 4, 4) max(L,D,U)=(11.49,4.46,3.33)
+  lam38^+d_weyl8        : p52 up_r3=10/3/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(433821.93,13492.81,10709.25) | old3 r3=(3, 4, 4) max(L,D,U)=(7048.96,3351.84,1714.70)
+  lam38^+d_weyl9        : p52 up_r3=10/9/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(61.30,5.00,22.04) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,7.53,3.40)
+  lam38^+d_ht           : p52 up_r3=10/0/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(710.41,13492.81,14186.43) | old3 r3=(3, 4, 4) max(L,D,U)=(5934.17,3369.83,1721.73)
+  lam38^+d_sto          : p52 up_r3=5/0/10, lep=dn=0, lep=cdn=1, max(U,D,L)=(14.68,2.72,2.32) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,3.12,5.08)
+  lam38^+d_mir          : p52 up_r3=5/0/10, lep=dn=0, lep=cdn=1, max(U,D,L)=(3581.93,47.85,89.91) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,145.79,10036.00)
+  lam38^+d_f            : p52 up_r3=0/0/9, lep=dn=0, lep=cdn=10, max(U,D,L)=(1.92,1.00,1.00) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,2.94,6.62)
+  lam38^+d_y38          : p52 up_r3=8/6/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(82367.53,7024.04,209.01) | old3 r3=(2, 4, 4) max(L,D,U)=(14.91,130.21,7.74)
+  lam38^-d_c8_pos1      : p52 up_r3=7/6/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(52.83,2.17,2.32) | old3 r3=(4, 4, 4) max(L,D,U)=(47.95,3.40,4.22)
+  lam38^-d_c8_peak      : p52 up_r3=8/7/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(118.60,4.61,7.16) | old3 r3=(3, 4, 4) max(L,D,U)=(38.26,2.97,3.56)
+  lam38^-d_c8_dir_peak  : p52 up_r3=10/10/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(362.58,4.56,5.40) | old3 r3=(4, 4, 4) max(L,D,U)=(255.16,9.18,4.48)
+  lam38^-d_c8_aug       : p52 up_r3=0/0/9, lep=dn=0, lep=cdn=7, max(U,D,L)=(1.92,1.12,1.00) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,1.92,1.92)
+  lam38^-d_W_pos1       : p52 up_r3=0/0/9, lep=dn=0, lep=cdn=0, max(U,D,L)=(2.30,1.32,0.00) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,2.53,4.81)
+  lam38^-d_W_peak       : p52 up_r3=0/0/9, lep=dn=0, lep=cdn=10, max(U,D,L)=(2.30,1.32,1.32) | old3 r3=(2, 4, 4) max(L,D,U)=(11.27,2.10,1.94)
+  lam38^-d_W_dir_peak   : p52 up_r3=5/5/10, lep=dn=0, lep=cdn=5, max(U,D,L)=(4.95,2.32,1.75) | old3 r3=(4, 4, 4) max(L,D,U)=(11.41,2.61,1.95)
+  lam38^-d_weyl8        : p52 up_r3=10/3/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(453530.06,51.25,10709.25) | old3 r3=(3, 4, 4) max(L,D,U)=(19472.46,89.12,5.23)
+  lam38^-d_weyl9        : p52 up_r3=10/9/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(34.11,2.69,22.04) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,3.29,6.09)
+  lam38^-d_ht           : p52 up_r3=10/0/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(8124.83,51.25,14186.43) | old3 r3=(3, 4, 4) max(L,D,U)=(37536.01,275.39,7.48)
+  lam38^-d_sto          : p52 up_r3=5/0/10, lep=dn=0, lep=cdn=1, max(U,D,L)=(13.38,1.41,2.32) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,2.60,2.95)
+  lam38^-d_mir          : p52 up_r3=5/0/10, lep=dn=0, lep=cdn=1, max(U,D,L)=(1529.51,1.42,89.91) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,13.73,119.28)
+  lam38^-d_f            : p52 up_r3=0/0/9, lep=dn=0, lep=cdn=10, max(U,D,L)=(1.92,1.00,1.00) | old3 r3=(0, 4, 4) max(L,D,U)=(0.00,2.97,7.41)
+  lam38^-d_y38          : p52 up_r3=8/6/10, lep=dn=0, lep=cdn=0, max(U,D,L)=(76692.91,60.66,209.01) | old3 r3=(2, 4, 4) max(L,D,U)=(13.47,2.25,6.62)
+
+--- Probe 1 Mass Tables: bipartite_g8_tits ---
+
+1c. Probe 1 Order Invariance (Plain 5-2 unordered multisets across 10 pairs P, and Older 4x4 svL):
+  standard vs bipartite_fixed   match (p52 multisets): 20/56 -> ['lam12^+d_weyl8', 'lam12^+d_weyl9', 'lam12^+d_ht', 'lam12^+d_sto', 'lam12^+d_mir', 'lam12^-d_weyl8', 'lam12^-d_weyl9', 'lam12^-d_ht', 'lam12^-d_sto', 'lam12^-d_mir', 'lam38^+d_weyl8', 'lam38^+d_weyl9']
+  standard vs bipartite_g8      match (p52 multisets): 36/56
+  standard vs bipartite_g8_tits match (p52 multisets): 36/56
+  standard vs bipartite_g8      match (older 4x4 svL): 4/56
+  standard vs bipartite_g8_tits match (older 4x4 svL): 36/56
+  Weights differing between standard and bipartite_g8_tits (20): ['lam12^+d_weyl8', 'lam12^+d_weyl9', 'lam12^+d_ht', 'lam12^+d_sto', 'lam12^+d_mir', 'lam12^-d_weyl8', 'lam12^-d_weyl9', 'lam12^-d_ht', 'lam12^-d_sto', 'lam12^-d_mir', 'lam38^+d_weyl8', 'lam38^+d_weyl9', 'lam38^+d_ht', 'lam38^+d_sto', 'lam38^+d_mir', 'lam38^-d_weyl8'] ...
+
+===============================================================================================
+PROBE 2: Older-Label 4x4 Copy-4 Seesaw (M_eff = M_{3x3} - M_{31} M_{44}^-1 M_{13}, full 4x4, CKM)
+===============================================================================================
+  Verified: <a_i, b_i> == 0 identically for all 4 copies across e, d[0..2], u[0..2] (E12 same-copy orthogonal fusion!).
+  Exact E12 same-copy diagonal signs on (n1, n2): e=[-1, -1, -1, 1], d=[[1, 1, 1, -1], [-1, -1, -1, 1], [-1, -1, -1, 1]], u=[[-1, -1, -1, 1], [1, 1, 1, -1], [1, 1, 1, -1]]
+  [standard] Copy 1..4 E38 norms n38(L): e=['370/1711', '594/1711', '550/1711', '370/1711'], d0=['894/1711', '774/1711', '774/1711', '594/1711'], u0=['894/1711', '698/1711', '670/1711', '594/1711']
+  [standard] Copy 1..4 E38 norms n38(R): e=['626/1711', '550/1711', '594/1711', '370/1711'], d0=['626/1711', '894/1711', '894/1711', '670/1711'], u0=['698/1711', '894/1711', '774/1711', '594/1711']
+  [bipartite_fixed] Copy 1..4 E38 norms n38(L): e=['550/1711', '626/1711', '698/1711', '550/1711'], d0=['774/1711', '894/1711', '774/1711', '594/1711'], u0=['626/1711', '594/1711', '550/1711', '370/1711']
+  [bipartite_fixed] Copy 1..4 E38 norms n38(R): e=['774/1711', '550/1711', '626/1711', '370/1711'], d0=['894/1711', '626/1711', '894/1711', '670/1711'], u0=['370/1711', '550/1711', '594/1711', '370/1711']
+  [bipartite_g8] Copy 1..4 E38 norms n38(L): e=['370/1711', '594/1711', '550/1711', '370/1711'], d0=['894/1711', '774/1711', '774/1711', '594/1711'], u0=['894/1711', '698/1711', '670/1711', '594/1711']
+  [bipartite_g8] Copy 1..4 E38 norms n38(R): e=['626/1711', '550/1711', '594/1711', '370/1711'], d0=['626/1711', '894/1711', '894/1711', '670/1711'], u0=['698/1711', '894/1711', '774/1711', '594/1711']
+
+2a. Exact Rational Schur Complement Check (standard, base & K8inv & tower_mean_mir):
+  base           : det(M_eff)(e) = -9/Lambda_4 | det(M_eff)(d0) = -9/Lambda_4 | det(M_eff)(u0) = -9/Lambda_4
+  K8inv          : det(M_eff)(e) = 7*(458821760*Lambda_4 - 1020226999)/(8570379205441*Lambda_4) | det(M_eff)(d0) = 47045*(253228*Lambda_4 - 6779637)/(8570379205441*Lambda_4) | det(M_eff)(u0) = -5*(564725816*Lambda_4 + 44262166529)/(8570379205441*Lambda_4)
+  chain_ImK8inv  : det(M_eff)(e) = 128*(191544739*Lambda_4 - 386251442251)/(8570379205441*Lambda_4) | det(M_eff)(d0) = 776*(38807191*Lambda_4 - 29957588596)/(8570379205441*Lambda_4) | det(M_eff)(u0) = -16*(527591983*Lambda_4 + 1637428779406)/(8570379205441*Lambda_4)
+  K8             : det(M_eff)(e) = (144*Lambda_4 - 431081)/Lambda_4 | det(M_eff)(d0) = 3*(4*Lambda_4 - 1419)/Lambda_4 | det(M_eff)(u0) = -3*(8*Lambda_4 + 5743)/Lambda_4
+  tower_mean_mir : det(M_eff)(e) = -(716286511152298125*Lambda_4 + 537336231468121754)/(277865714980777321476*Lambda_4) | det(M_eff)(d0) = -(847320126568133292*Lambda_4 + 4955889072591962407)/(185243809987184880984*Lambda_4) | det(M_eff)(u0) = -(2874975323602610202*Lambda_4 + 7046707599954353647)/(123495873324789920656*Lambda_4)
+
+2b. Copy-4 Seesaw Sweep across regimes, off-diagonal pairings, diagonal modes, and structural scales:
+
+--- Probe 2 Regime: standard ---
+  base|only4_E12sgn|inv_n38_O0|w4=1               : L=(2.67,1.00)      Dtr=(2.67,1.00)      Utr=(2.67,1.00)      | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=1.11e-01
+  base|only4_E12sgn|kappa_max|w4=1                : L=(11.82,1.00)     Dtr=(11.82,1.00)     Utr=(11.82,1.00)     | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=7.05e-03
+  base|only4_E12sgn|kappa_max|w4=kmax             : L=(1.00,35.47)     Dtr=(1.00,35.47)     Utr=(1.00,35.47)     | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=5.66e-01
+  base|only4_E12sgn|kappa_max|w4=lam38_15         : L=(1.00,389.64)    Dtr=(1.00,389.64)    Utr=(1.00,389.64)    | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=8.40e-01
+  base|only4_E12sgn|det_K8|w4=1                   : L=(987.85,1.00)    Dtr=(987.85,1.00)    Utr=(987.85,1.00)    | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=1.02e-06
+  base|only4_E12sgn|det_K8|w4=kmax                : L=(2.36,1.00)      Dtr=(2.36,1.00)      Utr=(2.36,1.00)      | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=4.29e-04
+  base|only4_E12sgn|det_K8|w4=lam38_15            : L=(1.00,4.66)      Dtr=(1.00,4.66)      Utr=(1.00,4.66)      | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=4.68e-03
+  base|only4_E12sgn|lam38_29|w4=1                 : L=(2007.90,1.00)   Dtr=(2007.90,1.00)   Utr=(2007.90,1.00)   | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=2.48e-07
+  base|only4_E12sgn|lam38_29|w4=kmax              : L=(4.79,1.00)      Dtr=(4.79,1.00)      Utr=(4.79,1.00)      | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=1.04e-04
+  base|only4_E12sgn|lam38_29|w4=lam38_15          : L=(1.00,2.29)      Dtr=(1.00,2.29)      Utr=(1.00,2.29)      | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=1.14e-03
+  base|TH_3p1_E12|inv_n38_O0|w4=1                 : L=(5.69,1.00)      Dtr=(5.69,1.00)      Utr=(5.69,1.00)      | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=1.31e-01
+  base|TH_3p1_E12|kappa_max|w4=1                  : L=(2.34,1.00)      Dtr=(2.34,1.00)      Utr=(2.34,1.00)      | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=7.41e-03
+  base|TH_3p1_E12|kappa_max|w4=kmax               : L=(1.00,30.22)     Dtr=(1.00,30.22)     Utr=(1.00,30.22)     | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=5.69e-01
+  base|TH_3p1_E12|kappa_max|w4=lam38_15           : L=(1.00,336.94)    Dtr=(1.00,336.94)    Utr=(1.00,336.94)    | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=8.41e-01
+  base|TH_3p1_E12|det_K8|w4=1                     : L=(2.00,1.00)      Dtr=(2.00,1.00)      Utr=(2.00,1.00)      | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=1.03e-06
+  base|TH_3p1_E12|det_K8|w4=kmax                  : L=(7.56,1.00)      Dtr=(7.56,1.00)      Utr=(7.56,1.00)      | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=4.30e-04
+  base|TH_3p1_E12|det_K8|w4=lam38_15              : L=(1.00,3.54)      Dtr=(1.00,3.54)      Utr=(1.00,3.54)      | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=4.68e-03
+  base|TH_3p1_E12|lam38_29|w4=1                   : L=(2.00,1.00)      Dtr=(2.00,1.00)      Utr=(2.00,1.00)      | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=2.48e-07
+  base|TH_3p1_E12|lam38_29|w4=kmax                : L=(3.13,1.00)      Dtr=(3.13,1.00)      Utr=(3.13,1.00)      | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=1.04e-04
+  base|TH_3p1_E12|lam38_29|w4=lam38_15            : L=(1.00,1.49)      Dtr=(1.00,1.49)      Utr=(1.00,1.49)      | lep=dn(c0/tr)=(True,False) | CKM_c0 diag=[1.0, 1.0, 1.0] | d_4x4=1.14e-03
+  K8inv|only4_E12sgn|inv_n38_O0|w4=1              : L=(47.58,1.51)     Dtr=(8.69,1.13)      Utr=(8.31,1.12)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9965, 0.9916, 0.9918] | d_4x4=8.14e-04
+  K8inv|only4_E12sgn|kappa_max|w4=1               : L=(27.68,1.51)     Dtr=(10.85,1.13)     Utr=(9.66,1.11)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9969, 0.9922, 0.992] | d_4x4=4.16e-05
+  K8inv|only4_E12sgn|kappa_max|w4=kmax            : L=(1.22,2.11)      Dtr=(1.10,5.43)      Utr=(1.25,5.18)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9861, 0.988, 0.994] | d_4x4=1.65e-02
+  K8inv|only4_E12sgn|kappa_max|w4=lam38_15        : L=(1.37,17.67)     Dtr=(1.48,15.31)     Utr=(3.78,11.33)     | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9873, 0.9877, 0.9957] | d_4x4=1.59e-01
+  K8inv|only4_E12sgn|det_K8|w4=1                  : L=(24.70,1.51)     Dtr=(11.13,1.13)     Utr=(9.72,1.11)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9969, 0.9924, 0.9921] | d_4x4=5.96e-09
+  K8inv|only4_E12sgn|det_K8|w4=kmax               : L=(54.30,1.51)     Dtr=(8.29,1.13)      Utr=(7.99,1.12)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9965, 0.9914, 0.9917] | d_4x4=2.49e-06
+  K8inv|only4_E12sgn|det_K8|w4=lam38_15           : L=(5.05,1.55)      Dtr=(1.23,1.14)      Utr=(1.27,1.14)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9884, 0.9639, 0.9644] | d_4x4=2.62e-05
+  K8inv|only4_E12sgn|lam38_29|w4=1                : L=(24.68,1.51)     Dtr=(11.13,1.13)     Utr=(9.72,1.11)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9969, 0.9924, 0.9921] | d_4x4=1.44e-09
+  K8inv|only4_E12sgn|lam38_29|w4=kmax             : L=(33.73,1.51)     Dtr=(10.05,1.13)     Utr=(9.25,1.12)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9967, 0.9919, 0.9919] | d_4x4=6.04e-07
+  K8inv|only4_E12sgn|lam38_29|w4=lam38_15         : L=(12.79,1.53)     Dtr=(2.40,1.13)      Utr=(2.43,1.12)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9899, 0.9833, 0.9891] | d_4x4=6.52e-06
+  K8inv|TH_3p1_E12|inv_n38_O0|w4=1                : L=(1.06,1.05)      Dtr=(1.10,1.03)      Utr=(1.09,1.04)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9987, 0.9911, 0.9922] | d_4x4=6.04e-04
+  K8inv|TH_3p1_E12|kappa_max|w4=1                 : L=(1.06,1.05)      Dtr=(1.08,1.03)      Utr=(1.07,1.04)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9985, 0.9923, 0.9927] | d_4x4=2.65e-05
+  K8inv|TH_3p1_E12|kappa_max|w4=kmax              : L=(1.56,1.11)      Dtr=(1.01,1.57)      Utr=(1.07,1.57)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.981, 0.9874, 0.9801] | d_4x4=1.87e-02
+  K8inv|TH_3p1_E12|kappa_max|w4=lam38_15          : L=(1.15,3.51)      Dtr=(1.29,12.63)     Utr=(2.20,9.86)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9917, 0.9877, 0.9957] | d_4x4=1.57e-01
+  K8inv|TH_3p1_E12|det_K8|w4=1                    : L=(1.06,1.05)      Dtr=(1.08,1.03)      Utr=(1.06,1.04)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9984, 0.9928, 0.9929] | d_4x4=3.64e-09
+  K8inv|TH_3p1_E12|det_K8|w4=kmax                 : L=(1.06,1.06)      Dtr=(1.11,1.03)      Utr=(1.09,1.04)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9987, 0.991, 0.9921] | d_4x4=1.45e-06
+  K8inv|TH_3p1_E12|det_K8|w4=lam38_15             : L=(1.07,1.07)      Dtr=(1.52,1.04)      Utr=(1.43,1.04)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9988, 0.9887, 0.9887] | d_4x4=2.27e-05
+  K8inv|TH_3p1_E12|lam38_29|w4=1                  : L=(1.06,1.05)      Dtr=(1.08,1.03)      Utr=(1.06,1.04)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9984, 0.9928, 0.9929] | d_4x4=8.82e-10
+  K8inv|TH_3p1_E12|lam38_29|w4=kmax               : L=(1.06,1.05)      Dtr=(1.09,1.03)      Utr=(1.08,1.04)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9986, 0.9917, 0.9925] | d_4x4=3.61e-07
+  K8inv|TH_3p1_E12|lam38_29|w4=lam38_15           : L=(1.06,1.07)      Dtr=(1.26,1.04)      Utr=(1.23,1.04)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.999, 0.9894, 0.9899] | d_4x4=4.23e-06
+  chain_ImK8inv|only4_E12sgn|inv_n38_O0|w4=1      : L=(2.67,1.06)      Dtr=(3.02,1.03)      Utr=(2.94,1.02)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.999, 0.9932, 0.9932] | d_4x4=9.68e-02
+  chain_ImK8inv|only4_E12sgn|kappa_max|w4=1       : L=(11.90,1.06)     Dtr=(12.35,1.03)     Utr=(12.22,1.02)     | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9994, 0.9931, 0.9933] | d_4x4=5.99e-03
+  chain_ImK8inv|only4_E12sgn|kappa_max|w4=kmax    : L=(1.06,33.64)     Dtr=(1.16,24.29)     Utr=(1.12,25.61)     | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9939, 0.9941, 0.9995] | d_4x4=5.40e-01
+  chain_ImK8inv|only4_E12sgn|kappa_max|w4=lam38_15: L=(1.06,369.55)    Dtr=(1.67,39.38)     Utr=(1.53,43.17)     | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9939, 0.9941, 0.9995] | d_4x4=8.28e-01
+  chain_ImK8inv|only4_E12sgn|det_K8|w4=1          : L=(6495.33,1.06)   Dtr=(32.39,1.03)     Utr=(34.56,1.02)     | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9995, 0.993, 0.9932] | d_4x4=8.69e-07
+  chain_ImK8inv|only4_E12sgn|det_K8|w4=kmax       : L=(2.36,1.06)      Dtr=(2.66,1.03)      Utr=(2.60,1.02)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9988, 0.9932, 0.9932] | d_4x4=3.63e-04
+  chain_ImK8inv|only4_E12sgn|det_K8|w4=lam38_15   : L=(1.06,4.42)      Dtr=(1.03,3.99)      Utr=(1.02,4.13)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9935, 0.9935, 0.9992] | d_4x4=3.98e-03
+  chain_ImK8inv|only4_E12sgn|lam38_29|w4=1        : L=(2760.21,1.06)   Dtr=(32.41,1.03)     Utr=(34.57,1.02)     | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9995, 0.993, 0.9932] | d_4x4=2.10e-07
+  chain_ImK8inv|only4_E12sgn|lam38_29|w4=kmax     : L=(4.79,1.06)      Dtr=(5.35,1.03)      Utr=(5.23,1.02)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9993, 0.9932, 0.9933] | d_4x4=8.81e-05
+  chain_ImK8inv|only4_E12sgn|lam38_29|w4=lam38_15 : L=(1.06,2.18)      Dtr=(1.03,1.97)      Utr=(1.02,2.04)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9926, 0.992, 0.9979] | d_4x4=9.68e-04
+  chain_ImK8inv|TH_3p1_E12|inv_n38_O0|w4=1        : L=(3.92,1.05)      Dtr=(2.83,1.02)      Utr=(2.98,1.01)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9997, 0.9943, 0.9941] | d_4x4=1.15e-01
+  chain_ImK8inv|TH_3p1_E12|kappa_max|w4=1         : L=(2.01,1.05)      Dtr=(1.81,1.02)      Utr=(1.85,1.01)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9996, 0.9938, 0.9938] | d_4x4=6.30e-03
+  chain_ImK8inv|TH_3p1_E12|kappa_max|w4=kmax      : L=(1.05,27.63)     Dtr=(1.10,20.30)     Utr=(1.08,21.44)     | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9942, 0.9947, 0.9995] | d_4x4=5.44e-01
+  chain_ImK8inv|TH_3p1_E12|kappa_max|w4=lam38_15  : L=(1.05,308.85)    Dtr=(1.65,39.07)     Utr=(1.52,42.82)     | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9943, 0.9947, 0.9995] | d_4x4=8.29e-01
+  chain_ImK8inv|TH_3p1_E12|det_K8|w4=1            : L=(1.77,1.05)      Dtr=(1.64,1.02)      Utr=(1.67,1.01)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9995, 0.9935, 0.9937] | d_4x4=8.70e-07
+  chain_ImK8inv|TH_3p1_E12|det_K8|w4=kmax         : L=(4.68,1.05)      Dtr=(3.14,1.02)      Utr=(3.32,1.01)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9997, 0.9944, 0.9942] | d_4x4=3.64e-04
+  chain_ImK8inv|TH_3p1_E12|det_K8|w4=lam38_15     : L=(1.05,3.17)      Dtr=(1.02,2.59)      Utr=(1.01,2.75)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9931, 0.9937, 0.9986] | d_4x4=3.98e-03
+  chain_ImK8inv|TH_3p1_E12|lam38_29|w4=1          : L=(1.76,1.05)      Dtr=(1.64,1.02)      Utr=(1.67,1.01)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9995, 0.9935, 0.9937] | d_4x4=2.10e-07
+  chain_ImK8inv|TH_3p1_E12|lam38_29|w4=kmax       : L=(2.54,1.05)      Dtr=(2.14,1.02)      Utr=(2.21,1.01)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9997, 0.9941, 0.994] | d_4x4=8.83e-05
+  chain_ImK8inv|TH_3p1_E12|lam38_29|w4=lam38_15   : L=(1.06,1.29)      Dtr=(1.01,1.02)      Utr=(1.01,1.07)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9587, 0.9818, 0.9629] | d_4x4=9.48e-04
+  K8|only4_E12sgn|inv_n38_O0|w4=1                 : L=(1.58,7.64)      Dtr=(1.33,4.95)      Utr=(1.57,7.00)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9747, 0.9728, 0.998] | d_4x4=8.48e-01
+  K8|only4_E12sgn|kappa_max|w4=1                  : L=(1.51,1.87)      Dtr=(1.06,1.49)      Utr=(1.59,1.65)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.963, 0.7957, 0.8112] | d_4x4=3.83e-01
+  K8|only4_E12sgn|kappa_max|w4=kmax               : L=(1.59,718.34)    Dtr=(6.95,7.48)      Utr=(3.45,26.04)     | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9695, 0.971, 0.9984] | d_4x4=9.70e-01
+  K8|only4_E12sgn|kappa_max|w4=lam38_15           : L=(1.59,7890.25)   Dtr=(6.96,7.48)      Utr=(3.48,26.09)     | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9694, 0.971, 0.9984] | d_4x4=9.91e-01
+  K8|only4_E12sgn|det_K8|w4=1                     : L=(80.94,1.58)     Dtr=(5.80,1.07)      Utr=(8.86,1.56)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9933, 0.9978, 0.9913] | d_4x4=3.03e-04
+  K8|only4_E12sgn|det_K8|w4=kmax                  : L=(1.58,8.66)      Dtr=(1.41,5.30)      Utr=(1.58,7.85)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9742, 0.9729, 0.9984] | d_4x4=1.09e-01
+  K8|only4_E12sgn|det_K8|w4=lam38_15              : L=(1.59,94.49)     Dtr=(5.97,7.46)      Utr=(2.88,24.90)     | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.97, 0.9713, 0.9986] | d_4x4=4.53e-01
+  K8|only4_E12sgn|lam38_29|w4=1                   : L=(436.03,1.58)    Dtr=(5.82,1.07)      Utr=(9.36,1.57)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9934, 0.9978, 0.9915] | d_4x4=7.33e-05
+  K8|only4_E12sgn|lam38_29|w4=kmax                : L=(1.57,4.30)      Dtr=(1.14,3.27)      Utr=(1.57,4.00)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.976, 0.9693, 0.9926] | d_4x4=3.09e-02
+  K8|only4_E12sgn|lam38_29|w4=lam38_15            : L=(1.59,46.51)     Dtr=(4.38,7.38)      Utr=(2.26,22.37)     | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9706, 0.9717, 0.9987] | d_4x4=2.21e-01
+  K8|TH_3p1_E12|inv_n38_O0|w4=1                   : L=(1.58,7.61)      Dtr=(1.32,4.85)      Utr=(1.56,6.95)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9655, 0.9636, 0.998] | d_4x4=8.47e-01
+  K8|TH_3p1_E12|kappa_max|w4=1                    : L=(1.51,1.84)      Dtr=(1.05,1.41)      Utr=(1.59,1.60)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9497, 0.5882, 0.61] | d_4x4=3.74e-01
+  K8|TH_3p1_E12|kappa_max|w4=kmax                 : L=(1.59,718.29)    Dtr=(6.95,7.48)      Utr=(3.44,26.04)     | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9603, 0.9618, 0.9984] | d_4x4=9.70e-01
+  K8|TH_3p1_E12|kappa_max|w4=lam38_15             : L=(1.59,7890.05)   Dtr=(6.96,7.48)      Utr=(3.48,26.09)     | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9602, 0.9618, 0.9984] | d_4x4=9.91e-01
+  K8|TH_3p1_E12|det_K8|w4=1                       : L=(24.14,1.58)     Dtr=(5.33,1.07)      Utr=(8.98,1.56)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9899, 0.9927, 0.9874] | d_4x4=3.03e-04
+  K8|TH_3p1_E12|det_K8|w4=kmax                    : L=(1.58,8.62)      Dtr=(1.40,5.20)      Utr=(1.57,7.81)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.965, 0.9638, 0.9984] | d_4x4=1.09e-01
+  K8|TH_3p1_E12|det_K8|w4=lam38_15                : L=(1.59,94.45)     Dtr=(5.96,7.45)      Utr=(2.86,24.91)     | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9607, 0.9622, 0.9986] | d_4x4=4.53e-01
+  K8|TH_3p1_E12|lam38_29|w4=1                     : L=(17.86,1.58)     Dtr=(5.21,1.07)      Utr=(8.76,1.56)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9896, 0.9923, 0.9877] | d_4x4=7.32e-05
+  K8|TH_3p1_E12|lam38_29|w4=kmax                  : L=(1.57,4.27)      Dtr=(1.14,3.17)      Utr=(1.56,3.95)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9669, 0.9593, 0.9918] | d_4x4=3.09e-02
+  K8|TH_3p1_E12|lam38_29|w4=lam38_15              : L=(1.59,46.47)     Dtr=(4.36,7.35)      Utr=(2.24,22.38)     | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9613, 0.9625, 0.9987] | d_4x4=2.21e-01
+  tower_mean_mir|only4_E12sgn|inv_n38_O0|w4=1     : L=(4.00,1.45)      Dtr=(3.82,1.24)      Utr=(4.17,1.30)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9853, 0.7484, 0.7421] | d_4x4=1.72e-03
+  tower_mean_mir|only4_E12sgn|kappa_max|w4=1      : L=(4.49,1.45)      Dtr=(3.71,1.22)      Utr=(5.35,1.32)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.979, 0.7736, 0.7677] | d_4x4=8.93e-05
+  tower_mean_mir|only4_E12sgn|kappa_max|w4=kmax   : L=(1.85,5.03)      Dtr=(2.20,4.70)      Utr=(1.89,4.25)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.8152, 0.816, 0.9785] | d_4x4=5.40e-02
+  tower_mean_mir|only4_E12sgn|kappa_max|w4=lam38_15: L=(1.92,53.32)     Dtr=(2.77,5.58)      Utr=(5.72,4.47)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.7822, 0.788, 0.9839] | d_4x4=3.18e-01
+  tower_mean_mir|only4_E12sgn|det_K8|w4=1         : L=(4.66,1.45)      Dtr=(3.65,1.22)      Utr=(5.79,1.32)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9768, 0.7805, 0.7746] | d_4x4=1.28e-08
+  tower_mean_mir|only4_E12sgn|det_K8|w4=kmax      : L=(3.93,1.45)      Dtr=(3.83,1.24)      Utr=(4.01,1.30)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9862, 0.7438, 0.7375] | d_4x4=5.34e-06
+  tower_mean_mir|only4_E12sgn|det_K8|w4=lam38_15  : L=(1.92,1.47)      Dtr=(1.12,1.69)      Utr=(1.66,1.29)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9559, 0.8056, 0.7813] | d_4x4=3.93e-05
+  tower_mean_mir|only4_E12sgn|lam38_29|w4=1       : L=(4.66,1.45)      Dtr=(3.65,1.22)      Utr=(5.79,1.32)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9768, 0.7805, 0.7747] | d_4x4=3.11e-09
+  tower_mean_mir|only4_E12sgn|lam38_29|w4=kmax    : L=(4.27,1.45)      Dtr=(3.77,1.23)      Utr=(4.78,1.31)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9819, 0.763, 0.757] | d_4x4=1.30e-06
+  tower_mean_mir|only4_E12sgn|lam38_29|w4=lam38_15: L=(2.44,1.46)      Dtr=(2.06,1.38)      Utr=(1.98,1.15)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9809, 0.4699, 0.4723] | d_4x4=1.24e-05
+  tower_mean_mir|TH_3p1_E12|inv_n38_O0|w4=1       : L=(1.09,1.08)      Dtr=(1.12,1.05)      Utr=(1.14,1.10)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9202, 0.6576, 0.7269] | d_4x4=1.56e-03
+  tower_mean_mir|TH_3p1_E12|kappa_max|w4=1        : L=(1.09,1.08)      Dtr=(1.14,1.05)      Utr=(1.11,1.10)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.6557, 0.3693, 0.7131] | d_4x4=6.35e-05
+  tower_mean_mir|TH_3p1_E12|kappa_max|w4=kmax     : L=(81.74,1.17)     Dtr=(1.40,2.37)      Utr=(1.16,2.05)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.8707, 0.9015, 0.9604] | d_4x4=4.31e-02
+  tower_mean_mir|TH_3p1_E12|kappa_max|w4=lam38_15 : L=(1.26,11.99)     Dtr=(2.67,5.37)      Utr=(4.66,4.27)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.8344, 0.8509, 0.9835] | d_4x4=3.22e-01
+  tower_mean_mir|TH_3p1_E12|det_K8|w4=1           : L=(1.09,1.08)      Dtr=(1.14,1.06)      Utr=(1.11,1.10)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.498, 0.2119, 0.7074] | d_4x4=8.54e-09
+  tower_mean_mir|TH_3p1_E12|det_K8|w4=kmax        : L=(1.09,1.08)      Dtr=(1.12,1.06)      Utr=(1.15,1.10)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9322, 0.6719, 0.7285] | d_4x4=3.77e-06
+  tower_mean_mir|TH_3p1_E12|det_K8|w4=lam38_15    : L=(1.13,1.11)      Dtr=(1.57,1.16)      Utr=(1.71,1.09)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9947, 0.7107, 0.7118] | d_4x4=7.58e-05
+  tower_mean_mir|TH_3p1_E12|lam38_29|w4=1         : L=(1.09,1.08)      Dtr=(1.14,1.06)      Utr=(1.11,1.10)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.4971, 0.211, 0.7073] | d_4x4=2.07e-09
+  tower_mean_mir|TH_3p1_E12|lam38_29|w4=kmax      : L=(1.09,1.08)      Dtr=(1.13,1.05)      Utr=(1.13,1.10)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.8323, 0.556, 0.7201] | d_4x4=8.93e-07
+  tower_mean_mir|TH_3p1_E12|lam38_29|w4=lam38_15  : L=(1.08,1.10)      Dtr=(1.15,1.14)      Utr=(1.36,1.10)      | lep=dn(c0/tr)=(False,False) | CKM_c0 diag=[0.9922, 0.7281, 0.7359] | d_4x4=1.23e-05
+
+--- Probe 2 Regime: bipartite_fixed ---
+
+--- Probe 2 Regime: bipartite_g8 ---
+
+--- Probe 2 Regime: bipartite_g8_tits ---
+
+  Probe 2 invariance (sv_Leff & sv_Ueff_tr match): standard vs bipartite_fixed = 56/280; standard vs bipartite_g8 = 0/280; standard vs bipartite_g8_tits = 280/280
+  Probe 2 standard-only entries with BOTH r1>=10 & r2>=10: 0
+  Sample CKM_c0 (base): [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]] | sv_L=[0.00086, 1.73205, 1.73205] | sv_Dtr=[0.00149, 3.0, 3.0]
+  Sample CKM_c0 (K8inv): [[0.9969, 0.0559, 0.055], [0.0494, 0.9924, 0.1128], [0.0609, 0.1098, 0.9921]] | sv_L=[0.00741, 0.1829, 0.27637] | sv_Dtr=[0.0632, 0.70372, 0.79372]
+  Sample CKM_c0 (K8): [[0.9934, 0.0223, 0.1124], [0.0151, 0.9978, 0.0651], [0.1136, 0.063, 0.9915]] | sv_L=[0.04055, 17.68285, 27.95564] | sv_Dtr=[2.78714, 16.22131, 17.29428]
+  Sample CKM_c0 (tower_mean_mir): [[0.9768, 0.179, 0.1174], [0.0684, 0.7805, 0.6214], [0.2028, 0.5989, 0.7747]] | sv_L=[0.04344, 0.20231, 0.29338] | sv_Dtr=[0.20407, 0.74431, 0.90656]
+
+===============================================================================================
+SECTION 3: GUIDE LAST — PDG Comparison (sims/run1926/pdg/*.json; NO fitting)
+===============================================================================================
+  PDG target ratios (m2/m1, m3/m2): up=(589.306, 135.599), dn=(19.766, 45.059), lep=(206.768, 16.818)
+
+  Probe 1 Gate G1 (within 1.3x across 11948 rank-3 spectra): 0 PASSES
+    P1 closest (up): (1.685, 'bipartite_g8_tits', 'plain52_up_c', 'lam12^-d_weyl8', '1X_c1', (817.199, 80.474))
+    P1 closest (dn): (1.543, 'standard', 'plain52_dn_tr', 'lam38^+d_weyl8', '2X', (16.546, 29.199))
+    P1 closest (lep): (1.774, 'bipartite_fixed', 'plain52_lep', 'lam38^-d_ht', '14', (276.872, 9.482))
+
+  Probe 2 Gate G1 (within 1.3x across 5544 rank-3 spectra): 0 PASSES
+    P2 closest (up): (11.478, 'bipartite_g8', 'schur_up_c0', 'tower_mean_mir|T_day_E12|kappa_max|w4=lam38_15', (51.341, 54.081))
+    P2 closest (dn): (2.122, 'bipartite_g8', 'schur_dn_c0', 'K8|T_day_E12|inv_n38_O0|w4=1', (9.313, 65.753))
+    P2 closest (lep): (5.836, 'bipartite_g8', 'schur_lep', 'chain_ImK8inv|TH_3p1_E12|lam38_29|w4=lam38_15', (39.053, 2.882))
+
+  Probe 1 largest m3/m1 hierarchies (and whether m2/m1 & m3/m2 are BOTH large):
+    up : max m3/m1=4.54e+05 (r1=2438.69, r2=185.97) at ('bipartite_g8_tits', 'plain52_up_c', 'lam38^-d_weyl8', '1X_c1') | count with BOTH r1>=10 & r2>=10: 253/6476
+         largest simultaneous (r1>=10, r2>=10): m3/m1=4.54e+05 (r1=2438.69, r2=185.97) at ('bipartite_g8_tits', 'plain52_up_c', 'lam38^-d_weyl8', '1X_c1')
+    dn : max m3/m1=2.24e+06 (r1=1275734.69, r2=1.75) at ('standard', 'old3_dn_tr', 'lam38^-d_ht', '(2, 3, 4)') | count with BOTH r1>=10 & r2>=10: 53/2968
+         largest simultaneous (r1>=10, r2>=10): m3/m1=1.42e+04 (r1=38.68, r2=366.75) at ('bipartite_fixed', 'plain52_dn_tr', 'lam38^+d_y38', '13')
+    lep: max m3/m1=2.36e+05 (r1=134838.35, r2=1.75) at ('standard', 'old3_lep', 'lam38^-d_ht', '(2, 3, 4)') | count with BOTH r1>=10 & r2>=10: 68/2504
+         largest simultaneous (r1>=10, r2>=10): m3/m1=1.41e+05 (r1=2191.40, r2=64.56) at ('bipartite_fixed', 'old3_lep', 'lam38^+d_y38', '(1, 3, 4)')
+
+  Probe 2 largest m3/m1 hierarchies (and whether m2/m1 & m3/m2 are BOTH large):
+    up : max m3/m1=9.05e+04 (r1=3.59, r2=25197.63) at ('bipartite_g8', 'schur_up_c0', 'K8|TH_3p1_E12|kappa_max|w4=lam38_15') | count with BOTH r1>=10 & r2>=10: 5/2212
+         largest simultaneous (r1>=10, r2>=10): m3/m1=2.15e+04 (r1=38.50, r2=558.05) at ('bipartite_g8', 'schur_up_c0', 'base|T_day_E12|kappa_max|w4=lam38_15')
+    dn : max m3/m1=1.04e+08 (r1=1476.79, r2=70557.71) at ('bipartite_g8', 'schur_dn_c0', 'K8|TH_3p1_E12|kappa_max|w4=lam38_15') | count with BOTH r1>=10 & r2>=10: 14/2226
+         largest simultaneous (r1>=10, r2>=10): m3/m1=1.04e+08 (r1=1476.79, r2=70557.71) at ('bipartite_g8', 'schur_dn_c0', 'K8|TH_3p1_E12|kappa_max|w4=lam38_15')
+    lep: max m3/m1=4.06e+04 (r1=1.33, r2=30476.11) at ('bipartite_g8', 'schur_lep', 'K8|T_day_E12|kappa_max|w4=lam38_15') | count with BOTH r1>=10 & r2>=10: 3/1106
+         largest simultaneous (r1>=10, r2>=10): m3/m1=6.88e+03 (r1=14.52, r2=473.93) at ('bipartite_g8', 'schur_lep', 'chain_ImK8inv|TH_3p1_E12|kappa_max|w4=lam38_15')
+
+Total elapsed: 34.4s

@@ -1,0 +1,319 @@
+
+== A-1. R^8 under W_7^4 (reading A) and F = s_7 s_8 (reading B)
+  W_7^4: order 3, fixed space dimension 6, turned part dimension 2 (eigenvalue multiplicity of omega: 1, so ONE turned plane)
+  F: order 3, fixed space dimension 6, turned part dimension 2 (eigenvalue multiplicity of omega: 1, so ONE turned plane)
+  F's turned plane is spanned by alpha_7, alpha_8 (F = s_7 s_8 acts on them as an A_2 Coxeter element, fixes alpha_1..alpha_5 up to <alpha_i,alpha_6>): check P_fix(alpha_7) = ['0', '0', '0', '0', '0', '0', '0', '0']
+  W_7^4: P_turn = 1 - P_fix; rank of P_turn applied to the 8 simple roots: 2
+
+== A-2. reading A, the nine matter types of generation (a_q = W_7^(4q) a_0): c0, x = A cos(delta), y sqrt3 = - (s_1 - s_2) as linear functionals of f (coefficient vector over f_1..f_8, f_i = <alpha_i, c>)
+  Q_u   a_0 = (0, 1, 0, 1, 1, 1, 1, 1), a_1 = (1, 1, 1, 2, 2, 2, 1, 1), a_2 = (1, 2, 2, 3, 3, 2, 1, 1)
+        c0 = ['2/3', '4/3', '1', '2', '2', '5/3', '1', '1']
+        x  = ['-2/3', '-1/3', '-1', '-1', '-1', '-2/3', '0', '0']
+        ysqrt3 = ['0', '1', '1', '1', '1', '0', '0', '0']
+  Q_d   a_0 = (-1, -1, -2, -2, -1, -1, 0, 0), a_1 = (0, -1, -1, -1, 0, 0, 0, 0), a_2 = (0, 0, 0, 0, 1, 0, 0, 0)
+        c0 = ['-1/3', '-2/3', '-1', '-1', '0', '-1/3', '0', '0']
+        x  = ['-2/3', '-1/3', '-1', '-1', '-1', '-2/3', '0', '0']
+        ysqrt3 = ['0', '1', '1', '1', '1', '0', '0', '0']
+  u^c   a_0 = (1, 2, 2, 4, 3, 2, 2, 1), a_1 = (2, 2, 3, 5, 4, 3, 2, 1), a_2 = (2, 3, 4, 6, 5, 3, 2, 1)
+        c0 = ['5/3', '7/3', '3', '5', '4', '8/3', '2', '1']
+        x  = ['-2/3', '-1/3', '-1', '-1', '-1', '-2/3', '0', '0']
+        ysqrt3 = ['0', '1', '1', '1', '1', '0', '0', '0']
+  d^c   a_0 = (2, 2, 3, 4, 4, 3, 2, 1), a_1 = (1, 2, 2, 3, 3, 2, 2, 1), a_2 = (1, 1, 1, 2, 2, 2, 2, 1)
+        c0 = ['4/3', '5/3', '2', '3', '3', '7/3', '2', '1']
+        x  = ['2/3', '1/3', '1', '1', '1', '2/3', '0', '0']
+        ysqrt3 = ['0', '-1', '-1', '-1', '-1', '0', '0', '0']
+  L_nu  a_0 = (2, 3, 4, 6, 5, 4, 2, 1), a_1 = (1, 3, 3, 5, 4, 3, 2, 1), a_2 = (1, 2, 2, 4, 3, 3, 2, 1)
+        c0 = ['4/3', '8/3', '3', '5', '4', '10/3', '2', '1']
+        x  = ['2/3', '1/3', '1', '1', '1', '2/3', '0', '0']
+        ysqrt3 = ['0', '-1', '-1', '-1', '-1', '0', '0', '0']
+  L_e   a_0 = (1, 1, 2, 3, 3, 2, 1, 0), a_1 = (0, 1, 1, 2, 2, 1, 1, 0), a_2 = (0, 0, 0, 1, 1, 1, 1, 0)
+        c0 = ['1/3', '2/3', '1', '2', '2', '4/3', '1', '0']
+        x  = ['2/3', '1/3', '1', '1', '1', '2/3', '0', '0']
+        ysqrt3 = ['0', '-1', '-1', '-1', '-1', '0', '0', '0']
+  e^c   a_0 = (-1, -1, -2, -3, -2, -1, 0, 0), a_1 = (0, -1, -1, -2, -1, 0, 0, 0), a_2 = (0, 0, 0, -1, 0, 0, 0, 0)
+        c0 = ['-1/3', '-2/3', '-1', '-2', '-1', '-1/3', '0', '0']
+        x  = ['-2/3', '-1/3', '-1', '-1', '-1', '-2/3', '0', '0']
+        ysqrt3 = ['0', '1', '1', '1', '1', '0', '0', '0']
+  rank of all generation roots (all kinds, all colours, three generations): 7; rank of their fixed parts 5 (of 6), of their turned parts 2 (of 2)
+  modulo the colour directions (gluon roots span 2): the generation roots add 5 dimensions: c matters in 5 numbers when it is colour-blind (c orthogonal to the six gluon roots)
+  pairwise: is z_K proportional to z_K' (complex: same ratio A and a constant phase offset; real factor: same delta exactly) and c0_K proportional to c0_K'?
+   pairs with z proportional (complex): [('Q_u', 'Q_d', ('1', '0')), ('Q_u', 'u^c', ('1', '0')), ('Q_u', 'd^c', ('-1', '0')), ('Q_u', 'L_nu', ('-1', '0')), ('Q_u', 'L_e', ('-1', '0')), ('Q_u', 'e^c', ('1', '0')), ('Q_d', 'u^c', ('1', '0')), ('Q_d', 'd^c', ('-1', '0')), ('Q_d', 'L_nu', ('-1', '0')), ('Q_d', 'L_e', ('-1', '0')), ('Q_d', 'e^c', ('1', '0')), ('u^c', 'd^c', ('-1', '0')), ('u^c', 'L_nu', ('-1', '0')), ('u^c', 'L_e', ('-1', '0')), ('u^c', 'e^c', ('1', '0')), ('d^c', 'L_nu', ('1', '0')), ('d^c', 'L_e', ('1', '0')), ('d^c', 'e^c', ('-1', '0')), ('L_nu', 'L_e', ('1', '0')), ('L_nu', 'e^c', ('-1', '0')), ('L_e', 'e^c', ('-1', '0'))]
+   pairs with c0 proportional: none of 21
+
+== A-3/4/5. reading A families (m = <a,c>^2: same equation s(a)^2 = s(b)^2 as run 1873's |.|), Koide balance for the charged-lepton triple
+  [L34 | colour strong] mass terms 18, constraints 18: 2 maximal families, dims [(1, 1), (5, 1)] (0 s)
+      fam dim 5, lepton triple from e^c, signs (1, 1, 1): form signature (+2, -1, 0:2), rank 3, solution dim 4 (kernel massive: None), share of random cone points with all three roots one sign: 0.233
+      fam dim 5, lepton triple from e^c, signs (1, 1, -1): form signature (+2, -1, 0:2), rank 3, solution dim 4 (kernel massive: None), share of random cone points with all three roots one sign: 0.158
+      fam dim 5, lepton triple from e^c, signs (1, -1, 1): form signature (+2, -1, 0:2), rank 3, solution dim 4 (kernel massive: None), share of random cone points with all three roots one sign: 0.142
+      fam dim 5, lepton triple from e^c, signs (1, -1, -1): form signature (+2, -1, 0:2), rank 3, solution dim 4 (kernel massive: None), share of random cone points with all three roots one sign: 0.166
+      fam dim 5, lepton triple from L_e, signs (1, 1, 1): form signature (+2, -1, 0:2), rank 3, solution dim 4 (kernel massive: None), share of random cone points with all three roots one sign: 0.227
+      fam dim 5, lepton triple from L_e, signs (1, 1, -1): form signature (+2, -1, 0:2), rank 3, solution dim 4 (kernel massive: None), share of random cone points with all three roots one sign: 0.160
+      fam dim 5, lepton triple from L_e, signs (1, -1, 1): form signature (+2, -1, 0:2), rank 3, solution dim 4 (kernel massive: None), share of random cone points with all three roots one sign: 0.145
+      fam dim 5, lepton triple from L_e, signs (1, -1, -1): form signature (+2, -1, 0:2), rank 3, solution dim 4 (kernel massive: None), share of random cone points with all three roots one sign: 0.160
+      s(e^c_q) over the family basis: [['0', '-1', '1', '2', '0'], ['-1', '-2', '2', '2', '-1'], ['0', '-1', '0', '0', '0']] | s(L_e,q): [['0', '1', '-1', '-2', '0'], ['1', '2', '-2', '-2', '1'], ['0', '1', '0', '0', '0']]
+      fam dim 1, lepton triple from e^c, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      s(e^c_q) over the family basis: [['-1'], ['-1'], ['-1']] | s(L_e,q): [['-1'], ['-1'], ['-1']]
+  [L34 | colour weak] mass terms 18, constraints 48: 5 maximal families, dims [(1, 4), (5, 1)] (0 s)
+      fam dim 5, lepton triple from e^c, signs (1, 1, 1): form signature (+2, -1, 0:2), rank 3, solution dim 4 (kernel massive: None), share of random cone points with all three roots one sign: 0.222
+      fam dim 5, lepton triple from e^c, signs (1, 1, -1): form signature (+2, -1, 0:2), rank 3, solution dim 4 (kernel massive: None), share of random cone points with all three roots one sign: 0.159
+      fam dim 5, lepton triple from e^c, signs (1, -1, 1): form signature (+2, -1, 0:2), rank 3, solution dim 4 (kernel massive: None), share of random cone points with all three roots one sign: 0.137
+      fam dim 5, lepton triple from e^c, signs (1, -1, -1): form signature (+2, -1, 0:2), rank 3, solution dim 4 (kernel massive: None), share of random cone points with all three roots one sign: 0.167
+      fam dim 5, lepton triple from L_e, signs (1, 1, 1): form signature (+2, -1, 0:2), rank 3, solution dim 4 (kernel massive: None), share of random cone points with all three roots one sign: 0.231
+      fam dim 5, lepton triple from L_e, signs (1, 1, -1): form signature (+2, -1, 0:2), rank 3, solution dim 4 (kernel massive: None), share of random cone points with all three roots one sign: 0.162
+      fam dim 5, lepton triple from L_e, signs (1, -1, 1): form signature (+2, -1, 0:2), rank 3, solution dim 4 (kernel massive: None), share of random cone points with all three roots one sign: 0.142
+      fam dim 5, lepton triple from L_e, signs (1, -1, -1): form signature (+2, -1, 0:2), rank 3, solution dim 4 (kernel massive: None), share of random cone points with all three roots one sign: 0.162
+      s(e^c_q) over the family basis: [['0', '-1', '1', '2', '0'], ['-1', '-2', '2', '2', '-1'], ['0', '-1', '0', '0', '0']] | s(L_e,q): [['0', '1', '-1', '-2', '0'], ['1', '2', '-2', '-2', '1'], ['0', '1', '0', '0', '0']]
+      fam dim 1, lepton triple from e^c, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      s(e^c_q) over the family basis: [['1'], ['1'], ['1']] | s(L_e,q): [['-1'], ['-1'], ['-1']]
+      fam dim 1, lepton triple from e^c, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      s(e^c_q) over the family basis: [['1'], ['1'], ['1']] | s(L_e,q): [['-1'], ['-1'], ['-1']]
+      fam dim 1, lepton triple from e^c, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      s(e^c_q) over the family basis: [['-1'], ['-1'], ['-1']] | s(L_e,q): [['1'], ['1'], ['1']]
+      fam dim 1, lepton triple from e^c, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      s(e^c_q) over the family basis: [['-1'], ['-1'], ['-1']] | s(L_e,q): [['-1'], ['-1'], ['-1']]
+  [TRI | colour strong] mass terms 54, constraints 54: 1 maximal families, dims [(3, 1)] (0 s)
+      fam dim 3, lepton triple from e^c, signs (1, 1, 1): form signature (+0, -1, 0:2), rank 1, solution dim 2 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 3, lepton triple from e^c, signs (1, 1, -1): form signature (+1, -0, 0:2), rank 1, solution dim 2 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 3, lepton triple from e^c, signs (1, -1, 1): form signature (+1, -0, 0:2), rank 1, solution dim 2 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 3, lepton triple from e^c, signs (1, -1, -1): form signature (+1, -0, 0:2), rank 1, solution dim 2 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 3, lepton triple from L_e, signs (1, 1, 1): form signature (+0, -1, 0:2), rank 1, solution dim 2 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 3, lepton triple from L_e, signs (1, 1, -1): form signature (+1, -0, 0:2), rank 1, solution dim 2 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 3, lepton triple from L_e, signs (1, -1, 1): form signature (+1, -0, 0:2), rank 1, solution dim 2 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 3, lepton triple from L_e, signs (1, -1, -1): form signature (+1, -0, 0:2), rank 1, solution dim 2 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      s(e^c_q) over the family basis: [['2', '1', '0'], ['2', '1', '0'], ['2', '1', '0']] | s(L_e,q): [['-1', '1', '0'], ['-1', '1', '0'], ['-1', '1', '0']]
+  [TRI | colour weak] mass terms 54, constraints 108: 1 maximal families, dims [(3, 1)] (0 s)
+      fam dim 3, lepton triple from e^c, signs (1, 1, 1): form signature (+0, -1, 0:2), rank 1, solution dim 2 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 3, lepton triple from e^c, signs (1, 1, -1): form signature (+1, -0, 0:2), rank 1, solution dim 2 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 3, lepton triple from e^c, signs (1, -1, 1): form signature (+1, -0, 0:2), rank 1, solution dim 2 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 3, lepton triple from e^c, signs (1, -1, -1): form signature (+1, -0, 0:2), rank 1, solution dim 2 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 3, lepton triple from L_e, signs (1, 1, 1): form signature (+0, -1, 0:2), rank 1, solution dim 2 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 3, lepton triple from L_e, signs (1, 1, -1): form signature (+1, -0, 0:2), rank 1, solution dim 2 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 3, lepton triple from L_e, signs (1, -1, 1): form signature (+1, -0, 0:2), rank 1, solution dim 2 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 3, lepton triple from L_e, signs (1, -1, -1): form signature (+1, -0, 0:2), rank 1, solution dim 2 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      s(e^c_q) over the family basis: [['2', '1', '0'], ['2', '1', '0'], ['2', '1', '0']] | s(L_e,q): [['-1', '1', '0'], ['-1', '1', '0'], ['-1', '1', '0']]
+  [TRI+L34 | colour strong] mass terms 72, constraints 72: 2 maximal families, dims [(1, 1), (2, 1)] (0 s)
+      fam dim 2, lepton triple from e^c, signs (1, 1, 1): form signature (+0, -1, 0:1), rank 1, solution dim 1 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 2, lepton triple from e^c, signs (1, 1, -1): form signature (+1, -0, 0:1), rank 1, solution dim 1 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 2, lepton triple from e^c, signs (1, -1, 1): form signature (+1, -0, 0:1), rank 1, solution dim 1 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 2, lepton triple from e^c, signs (1, -1, -1): form signature (+1, -0, 0:1), rank 1, solution dim 1 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 2, lepton triple from L_e, signs (1, 1, 1): form signature (+0, -1, 0:1), rank 1, solution dim 1 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 2, lepton triple from L_e, signs (1, 1, -1): form signature (+1, -0, 0:1), rank 1, solution dim 1 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 2, lepton triple from L_e, signs (1, -1, 1): form signature (+1, -0, 0:1), rank 1, solution dim 1 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 2, lepton triple from L_e, signs (1, -1, -1): form signature (+1, -0, 0:1), rank 1, solution dim 1 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      s(e^c_q) over the family basis: [['-3', '0'], ['-3', '0'], ['-3', '0']] | s(L_e,q): [['3', '0'], ['3', '0'], ['3', '0']]
+      fam dim 1, lepton triple from e^c, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      s(e^c_q) over the family basis: [['-1'], ['-1'], ['-1']] | s(L_e,q): [['-1'], ['-1'], ['-1']]
+  [TRI+L34 | colour weak] mass terms 72, constraints 147: 2 maximal families, dims [(1, 1), (2, 1)] (0 s)
+      fam dim 2, lepton triple from e^c, signs (1, 1, 1): form signature (+0, -1, 0:1), rank 1, solution dim 1 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 2, lepton triple from e^c, signs (1, 1, -1): form signature (+1, -0, 0:1), rank 1, solution dim 1 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 2, lepton triple from e^c, signs (1, -1, 1): form signature (+1, -0, 0:1), rank 1, solution dim 1 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 2, lepton triple from e^c, signs (1, -1, -1): form signature (+1, -0, 0:1), rank 1, solution dim 1 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 2, lepton triple from L_e, signs (1, 1, 1): form signature (+0, -1, 0:1), rank 1, solution dim 1 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 2, lepton triple from L_e, signs (1, 1, -1): form signature (+1, -0, 0:1), rank 1, solution dim 1 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 2, lepton triple from L_e, signs (1, -1, 1): form signature (+1, -0, 0:1), rank 1, solution dim 1 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 2, lepton triple from L_e, signs (1, -1, -1): form signature (+1, -0, 0:1), rank 1, solution dim 1 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      s(e^c_q) over the family basis: [['-3', '0'], ['-3', '0'], ['-3', '0']] | s(L_e,q): [['3', '0'], ['3', '0'], ['3', '0']]
+      fam dim 1, lepton triple from e^c, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      s(e^c_q) over the family basis: [['-1'], ['-1'], ['-1']] | s(L_e,q): [['-1'], ['-1'], ['-1']]
+  [ALL10 | colour strong] mass terms 180, constraints 180: 1 maximal families, dims [(1, 1)] (0 s)
+      fam dim 1, lepton triple from e^c, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      s(e^c_q) over the family basis: [['3/2'], ['3/2'], ['3/2']] | s(L_e,q): [['-3/2'], ['-3/2'], ['-3/2']]
+  [ALL10 | colour weak] mass terms 180, constraints 255: 1 maximal families, dims [(1, 1)] (0 s)
+      fam dim 1, lepton triple from e^c, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from e^c, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, 1): form signature (+0, -1, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, 1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, 1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      fam dim 1, lepton triple from L_e, signs (1, -1, -1): form signature (+1, -0, 0:0), rank 1, solution dim 0 (kernel massive: False), share of random cone points with all three roots one sign: 0.000
+      s(e^c_q) over the family basis: [['3/2'], ['3/2'], ['3/2']] | s(L_e,q): [['-3/2'], ['-3/2'], ['-3/2']]
+
+== A-5. the L34 colour-invariant family (dimension 5): the nine forms and the kinds' c0, x, y as functions of the family's parameters t
+  basis (f-vectors) : [['-1', '1', '0', '0', '0', '0', '0', '0'], ['-2', '0', '0', '1', '0', '0', '0', '0'], ['2', '0', '-1', '0', '-1', '1', '0', '0'], ['2', '0', '-1', '0', '-1', '0', '1', '0'], ['-2', '0', '1', '0', '0', '0', '0', '1']]
+   s(e^c_0) = ['0', '-1', '1', '2', '0'] . t
+   s(e^c_1) = ['-1', '-2', '2', '2', '-1'] . t
+   s(e^c_2) = ['0', '-1', '0', '0', '0'] . t
+   s(Q_d_0) = ['0', '0', '0', '1', '0'] . t
+   s(Q_d_1) = ['-1', '-1', '1', '1', '-1'] . t
+   s(Q_d_2) = ['0', '0', '-1', '-1', '0'] . t
+   s(Q_u_0) = ['1', '1', '0', '0', '1'] . t
+   s(Q_u_1) = ['0', '0', '1', '0', '0'] . t
+   s(Q_u_2) = ['1', '1', '-1', '-2', '1'] . t
+  ranks over t: e^c (3 forms) 3; e^c and Q_d (6 forms) 4; all nine 4 (of 5 parameters)
+  relations among the six e^c, Q_d forms with coefficients in {-1,0,1} (<= 4 terms): ['+1*e^c_1 -1*e^c_2 -1*Q_d_1 +1*Q_d_2', '+1*e^c_0 -1*e^c_1 -1*Q_d_0 +1*Q_d_1', '+1*e^c_0 -1*e^c_2 -1*Q_d_0 +1*Q_d_2']
+  relations among all nine (<= 4 terms): ['+1*Q_d_1 -1*Q_d_2 -1*Q_u_1 +1*Q_u_2', '+1*Q_d_1 +1*Q_d_2 +1*Q_u_0', '+1*Q_d_0 -1*Q_d_1 -1*Q_u_0 +1*Q_u_1', '+1*Q_d_0 -1*Q_d_2 -1*Q_u_0 +1*Q_u_2', '+1*Q_d_0 +1*Q_d_2 +1*Q_u_1', '+1*Q_d_0 +1*Q_d_1 +1*Q_u_2', '+1*e^c_1 -1*e^c_2 -1*Q_d_1 +1*Q_d_2', '+1*e^c_1 -1*e^c_2 -1*Q_u_1 +1*Q_u_2', '+1*e^c_0 -1*e^c_1 -1*Q_d_0 +1*Q_d_1', '+1*e^c_0 -1*e^c_1 -1*Q_u_0 +1*Q_u_1', '+1*e^c_0 -1*e^c_2 -1*Q_d_0 +1*Q_d_2', '+1*e^c_0 -1*e^c_2 -1*Q_u_0 +1*Q_u_2'] ... count 12
+  all relations among the six (a basis of the left null space): [['1', '-1', '0', '-1', '1', '0'], ['1', '0', '-1', '-1', '0', '1']]
+   Q_u   c0 = ['2/3', '2/3', '0', '-2/3', '2/3'] . t, x = ['1/3', '1/3', '0', '2/3', '1/3'] . t, y*sqrt3 = ['1', '1', '-2', '-2', '1'] . t
+   Q_d   c0 = ['-1/3', '-1/3', '0', '1/3', '-1/3'] . t, x = ['1/3', '1/3', '0', '2/3', '1/3'] . t, y*sqrt3 = ['1', '1', '-2', '-2', '1'] . t
+   u^c   c0 = ['2/3', '5/3', '-1', '-5/3', '2/3'] . t, x = ['1/3', '1/3', '0', '2/3', '1/3'] . t, y*sqrt3 = ['1', '1', '-2', '-2', '1'] . t
+   d^c   c0 = ['1/3', '1/3', '0', '-1/3', '1/3'] . t, x = ['-1/3', '-1/3', '0', '-2/3', '-1/3'] . t, y*sqrt3 = ['-1', '-1', '2', '2', '-1'] . t
+   L_nu  c0 = ['4/3', '7/3', '-1', '-7/3', '4/3'] . t, x = ['-1/3', '-1/3', '0', '-2/3', '-1/3'] . t, y*sqrt3 = ['-1', '-1', '2', '2', '-1'] . t
+   L_e   c0 = ['1/3', '4/3', '-1', '-4/3', '1/3'] . t, x = ['-1/3', '-1/3', '0', '-2/3', '-1/3'] . t, y*sqrt3 = ['-1', '-1', '2', '2', '-1'] . t
+   e^c   c0 = ['-1/3', '-4/3', '1', '4/3', '-1/3'] . t, x = ['1/3', '1/3', '0', '2/3', '1/3'] . t, y*sqrt3 = ['1', '1', '-2', '-2', '1'] . t
+  rank of the seven c0 forms over t: 2 ; linear relations among them: [['1/2', '1', '0', '0', '0', '0', '0'], ['-1/2', '0', '0', '1', '0', '0', '0'], ['-1', '0', '-1', '0', '1', '0', '0'], ['1/2', '0', '-1', '0', '0', '1', '0'], ['-1/2', '0', '1', '0', '0', '0', '1']]
+  x forms over t (equal up to sign for all kinds?): {'Q_u': ['1/3', '1/3', '0', '2/3', '1/3'], 'Q_d': ['1/3', '1/3', '0', '2/3', '1/3'], 'u^c': ['1/3', '1/3', '0', '2/3', '1/3'], 'd^c': ['-1/3', '-1/3', '0', '-2/3', '-1/3'], 'L_nu': ['-1/3', '-1/3', '0', '-2/3', '-1/3'], 'L_e': ['-1/3', '-1/3', '0', '-2/3', '-1/3'], 'e^c': ['1/3', '1/3', '0', '2/3', '1/3']}
+
+== A-4 (reading B). copies 1,2,3 cycled by F = s_7 s_8; a_q = F^(q-1) a_1
+  F maps (name, copy 1) to (name, copy 2) to (name, copy 3) for all 16 roots of copy 1: yes
+  u     a_1 = (0, 1, 1, 1, 1, 1, 0, 0): c0 = ['0', '1', '1', '1', '1', '1', '2/3', '1/3'], x = ['0', '0', '0', '0', '0', '0', '-2/3', '-1/3'], y*sqrt3 = ['0', '0', '0', '0', '0', '0', '0', '1']
+  d     a_1 = (0, 0, 1, 1, 1, 1, 0, 0): c0 = ['0', '0', '1', '1', '1', '1', '2/3', '1/3'], x = ['0', '0', '0', '0', '0', '0', '-2/3', '-1/3'], y*sqrt3 = ['0', '0', '0', '0', '0', '0', '0', '1']
+  e     a_1 = (1, 1, 2, 3, 2, 1, 0, 0): c0 = ['1', '1', '2', '3', '2', '1', '2/3', '1/3'], x = ['0', '0', '0', '0', '0', '0', '-2/3', '-1/3'], y*sqrt3 = ['0', '0', '0', '0', '0', '0', '0', '1']
+  nu    a_1 = (1, 2, 2, 3, 2, 1, 0, 0): c0 = ['1', '2', '2', '3', '2', '1', '2/3', '1/3'], x = ['0', '0', '0', '0', '0', '0', '-2/3', '-1/3'], y*sqrt3 = ['0', '0', '0', '0', '0', '0', '0', '1']
+  u^c   a_1 = (0, 1, 1, 2, 1, 1, 0, 0): c0 = ['0', '1', '1', '2', '1', '1', '2/3', '1/3'], x = ['0', '0', '0', '0', '0', '0', '-2/3', '-1/3'], y*sqrt3 = ['0', '0', '0', '0', '0', '0', '0', '1']
+  d^c   a_1 = (0, 1, 1, 2, 2, 1, 0, 0): c0 = ['0', '1', '1', '2', '2', '1', '2/3', '1/3'], x = ['0', '0', '0', '0', '0', '0', '-2/3', '-1/3'], y*sqrt3 = ['0', '0', '0', '0', '0', '0', '0', '1']
+  e^c   a_1 = (0, 0, 0, 0, 1, 1, 0, 0): c0 = ['0', '0', '0', '0', '1', '1', '2/3', '1/3'], x = ['0', '0', '0', '0', '0', '0', '-2/3', '-1/3'], y*sqrt3 = ['0', '0', '0', '0', '0', '0', '0', '1']
+  nu^c  a_1 = (0, 0, 0, 0, 0, 1, 0, 0): c0 = ['0', '0', '0', '0', '0', '1', '2/3', '1/3'], x = ['0', '0', '0', '0', '0', '0', '-2/3', '-1/3'], y*sqrt3 = ['0', '0', '0', '0', '0', '0', '0', '1']
+  rank of the matter roots of the three copies: fixed parts 6 (of 6), turned parts 2 (of 2); modulo colour: 6 numbers of a colour-blind c matter
+   pairs with z proportional (complex): [('u', 'd', ('1', '0')), ('u', 'e', ('1', '0')), ('u', 'nu', ('1', '0')), ('u', 'u^c', ('1', '0')), ('u', 'd^c', ('1', '0')), ('u', 'e^c', ('1', '0')), ('u', 'nu^c', ('1', '0')), ('d', 'e', ('1', '0')), ('d', 'nu', ('1', '0')), ('d', 'u^c', ('1', '0')), ('d', 'd^c', ('1', '0')), ('d', 'e^c', ('1', '0')), ('d', 'nu^c', ('1', '0')), ('e', 'nu', ('1', '0')), ('e', 'u^c', ('1', '0')), ('e', 'd^c', ('1', '0')), ('e', 'e^c', ('1', '0')), ('e', 'nu^c', ('1', '0')), ('nu', 'u^c', ('1', '0')), ('nu', 'd^c', ('1', '0')), ('nu', 'e^c', ('1', '0')), ('nu', 'nu^c', ('1', '0')), ('u^c', 'd^c', ('1', '0')), ('u^c', 'e^c', ('1', '0')), ('u^c', 'nu^c', ('1', '0')), ('d^c', 'e^c', ('1', '0')), ('d^c', 'nu^c', ('1', '0')), ('e^c', 'nu^c', ('1', '0'))] of 28
+   pairs with c0 proportional: none
+
+== A-3/4 (reading B). hand-consistent colour-invariant families over sets of copy-links; Koide balance of the charged-lepton triple (copies 1,2,3), hands e and e^c
+  mass-term pairs by (name a, copy a, name b, copy b) among the 96 neutral-h triples: {('d', 1, 'd^c', 2): 3, ('d', 1, 'd^c', 4): 3, ('d', 1, 'd^c', 3): 3, ('u', 1, 'u^c', 2): 3, ('u', 1, 'u^c', 4): 3, ('u', 1, 'u^c', 3): 3, ('u^c', 1, 'u', 2): 3, ('u^c', 1, 'u', 4): 3, ('u^c', 1, 'u', 3): 3, ('d^c', 1, 'd', 2): 3, ('d^c', 1, 'd', 4): 3, ('d^c', 1, 'd', 3): 3} ...
+  link sets: 63; (set, family) pairs with dimension >= 1: 261; lepton triples (e or e^c) with the three copies equal in the family: 138 of 522; sign classes with a solution of the balance: 276; with an all-one-sign point: 276
+  examples with an all-one-sign balanced point: [(((1, 2),), 4, 'e', [(1, 1, 1), (1, 1, -1), (1, -1, 1), (1, -1, -1)]), (((1, 2),), 4, 'e^c', [(1, 1, 1), (1, 1, -1), (1, -1, 1), (1, -1, -1)]), (((1, 2),), 3, 'e', [(1, 1, 1), (1, 1, -1)]), (((1, 2),), 3, 'e^c', [(1, 1, 1), (1, 1, -1)]), (((1, 3),), 4, 'e', [(1, 1, 1), (1, 1, -1), (1, -1, 1), (1, -1, -1)]), (((1, 3),), 4, 'e^c', [(1, 1, 1), (1, 1, -1), (1, -1, 1), (1, -1, -1)])]
+  sets containing the triangle (1,2),(1,3),(2,3): 40 (set, family) pairs; lepton triples with the three copies equal: 32; with a balanced solution: 0
+  sets with exactly two of the links (1,2),(1,3),(2,3) (copies 1,2,3 tied in a path, no triangle): 108 (set, family) pairs; lepton triples with a balanced all-one-sign point: 24; the families: [([[1, 2], [1, 3]], 3, ['e', 'e^c']), ([[1, 2], [2, 3]], 3, ['e', 'e^c']), ([[1, 3], [2, 3]], 3, ['e', 'e^c']), ([[1, 2], [1, 3], [2, 4]], 3, ['e', 'e^c']), ([[1, 2], [1, 3], [3, 4]], 3, ['e', 'e^c']), ([[1, 2], [1, 4], [2, 3]], 3, ['e', 'e^c']), ([[1, 2], [2, 3], [3, 4]], 3, ['e', 'e^c']), ([[1, 3], [1, 4], [2, 3]], 3, ['e', 'e^c'])]
+  (set, family) pairs where some lepton triple differs between copies: 192 ; the largest link sets among them: [([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]], 1), ([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]], 1), ([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]], 1), ([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4]], 1), ([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4]], 1)]
+
+== B. squared lengths of the parts of a root in the eigenspaces of a turn (they add to 2); tabulated against the other reading's labels
+
+-- turn W (order 30): eigenspaces ['freq0(dim 1)', 'freq6/24(dim 2)', 'freq10/20(dim 2)', 'freq12/18(dim 2)', 'freq15(dim 1)']
+  table by reading A (type, generation): 35 (type, eigenspace) rows; colour-blind: 35; colour-blind and different between the three generations: 6
+    freq0(dim 1)       colour-blind types 7/7; generation-dependent among those: 0; all generation-equal values: L_e: 3/10; L_nu: 3/10; Q_d: 1/30; Q_u: 1/30; d^c: 2/15; e^c: 6/5; u^c: 8/15
+    freq6/24(dim 2)    colour-blind types 7/7; generation-dependent among those: 3; L_e: ['3/5+1/5*sqrt5', '3/5-1/5*sqrt5', '3/5+1/5*sqrt5']; L_nu: ['3/5+1/5*sqrt5', '3/5-1/5*sqrt5', '3/5+1/5*sqrt5']; d^c: ['3/5+1/5*sqrt5', '3/5-1/5*sqrt5', '3/5+1/5*sqrt5']
+    freq10/20(dim 2)   colour-blind types 7/7; generation-dependent among those: 0; all generation-equal values: L_e: 0; L_nu: 0; Q_d: 2/3; Q_u: 2/3; d^c: 2/3; e^c: 0; u^c: 2/3
+    freq12/18(dim 2)   colour-blind types 7/7; generation-dependent among those: 3; L_e: ['3/5-1/5*sqrt5', '3/5+1/5*sqrt5', '3/5-1/5*sqrt5']; L_nu: ['3/5-1/5*sqrt5', '3/5+1/5*sqrt5', '3/5-1/5*sqrt5']; d^c: ['3/5-1/5*sqrt5', '3/5+1/5*sqrt5', '3/5-1/5*sqrt5']
+    freq15(dim 1)      colour-blind types 7/7; generation-dependent among those: 0; all generation-equal values: L_e: 1/2; L_nu: 1/2; Q_d: 1/2; Q_u: 1/2; d^c: 0; e^c: 0; u^c: 0
+    generation ratios of the candidates (type, eigenspace, gens, ratio, golden power (n, rational) or None): [('L_e', 'freq12/18(dim 2)', 0, 1, '7/2+3/2*sqrt5', (4, Fraction(1, 1))), ('L_e', 'freq12/18(dim 2)', 0, 2, '1', (0, Fraction(1, 1))), ('L_e', 'freq12/18(dim 2)', 1, 2, '7/2-3/2*sqrt5', (-4, Fraction(1, 1))), ('L_e', 'freq6/24(dim 2)', 0, 1, '7/2-3/2*sqrt5', (-4, Fraction(1, 1))), ('L_e', 'freq6/24(dim 2)', 0, 2, '1', (0, Fraction(1, 1))), ('L_e', 'freq6/24(dim 2)', 1, 2, '7/2+3/2*sqrt5', (4, Fraction(1, 1))), ('L_nu', 'freq12/18(dim 2)', 0, 1, '7/2+3/2*sqrt5', (4, Fraction(1, 1))), ('L_nu', 'freq12/18(dim 2)', 0, 2, '1', (0, Fraction(1, 1))), ('L_nu', 'freq12/18(dim 2)', 1, 2, '7/2-3/2*sqrt5', (-4, Fraction(1, 1))), ('L_nu', 'freq6/24(dim 2)', 0, 1, '7/2-3/2*sqrt5', (-4, Fraction(1, 1))), ('L_nu', 'freq6/24(dim 2)', 0, 2, '1', (0, Fraction(1, 1))), ('L_nu', 'freq6/24(dim 2)', 1, 2, '7/2+3/2*sqrt5', (4, Fraction(1, 1))), ('d^c', 'freq12/18(dim 2)', 0, 1, '7/2+3/2*sqrt5', (4, Fraction(1, 1))), ('d^c', 'freq12/18(dim 2)', 0, 2, '1', (0, Fraction(1, 1)))] ... total 18
+  table by reading B (type, generation): 40 (type, eigenspace) rows; colour-blind: 24; colour-blind and different between the three generations: 24
+    freq0(dim 1)       colour-blind types 4/8; generation-dependent among those: 4; e: ['6/5', '5/6', '8/15']; e^c: ['2/15', '3/10', '8/15']; nu: ['3/10', '2/15', '1/30']; nu^c: ['1/30', '2/15', '3/10']
+    freq6/24(dim 2)    colour-blind types 4/8; generation-dependent among those: 4; e: ['2/5', '0', '2/5']; e^c: ['3/5+1/5*sqrt5', '3/5+1/5*sqrt5', '2/5']; nu: ['3/5+1/5*sqrt5', '3/5-1/5*sqrt5', '2/5']; nu^c: ['2/5', '3/5+1/5*sqrt5', '3/5+1/5*sqrt5']
+    freq10/20(dim 2)   colour-blind types 4/8; generation-dependent among those: 4; e: ['0', '2/3', '2/3']; e^c: ['2/3', '0', '2/3']; nu: ['0', '2/3', '2/3']; nu^c: ['2/3', '2/3', '0']
+    freq12/18(dim 2)   colour-blind types 4/8; generation-dependent among those: 4; e: ['2/5', '0', '2/5']; e^c: ['3/5-1/5*sqrt5', '3/5-1/5*sqrt5', '2/5']; nu: ['3/5-1/5*sqrt5', '3/5+1/5*sqrt5', '2/5']; nu^c: ['2/5', '3/5-1/5*sqrt5', '3/5-1/5*sqrt5']
+    freq15(dim 1)      colour-blind types 8/8; generation-dependent among those: 8; d: ['0', '1/2', '0']; d^c: ['0', '1/2', '0']; e: ['0', '1/2', '0']; e^c: ['0', '1/2', '0']; nu: ['1/2', '0', '1/2']; nu^c: ['1/2', '0', '1/2']; u: ['1/2', '0', '1/2']; u^c: ['1/2', '0', '1/2']
+    generation ratios of the candidates (type, eigenspace, gens, ratio, golden power (n, rational) or None): [('d', 'freq15(dim 1)', 1, 2, 'zero'), ('d', 'freq15(dim 1)', 1, 3, 'zero'), ('d', 'freq15(dim 1)', 2, 3, 'zero'), ('d^c', 'freq15(dim 1)', 1, 2, 'zero'), ('d^c', 'freq15(dim 1)', 1, 3, 'zero'), ('d^c', 'freq15(dim 1)', 2, 3, 'zero'), ('e', 'freq0(dim 1)', 1, 2, '25/36', (0, Fraction(25, 36))), ('e', 'freq0(dim 1)', 1, 3, '4/9', (0, Fraction(4, 9))), ('e', 'freq0(dim 1)', 2, 3, '16/25', (0, Fraction(16, 25))), ('e', 'freq10/20(dim 2)', 1, 2, 'zero'), ('e', 'freq10/20(dim 2)', 1, 3, 'zero'), ('e', 'freq10/20(dim 2)', 2, 3, '1', (0, Fraction(1, 1))), ('e', 'freq12/18(dim 2)', 1, 2, 'zero'), ('e', 'freq12/18(dim 2)', 1, 3, '1', (0, Fraction(1, 1)))] ... total 72
+  the two five-plane parts (x6, x12, product, sum) over all 240 roots, with the number of roots: {('3/5-1/5*sqrt5', '3/5+1/5*sqrt5', '4/25', '6/5'): 50, ('2/5', '2/5', '4/25', '4/5'): 100, ('3/5+1/5*sqrt5', '3/5-1/5*sqrt5', '4/25', '6/5'): 50, ('1-1/5*sqrt5', '1+1/5*sqrt5', '4/5', '2'): 10, ('0', '0', '0', '0'): 20, ('1+1/5*sqrt5', '1-1/5*sqrt5', '4/5', '2'): 10}
+
+-- turn H (order 30): eigenspaces ['freq0(dim 1)', 'freq6/24(dim 2)', 'freq10/20(dim 2)', 'freq12/18(dim 2)', 'freq15(dim 1)']
+  table by reading A (type, generation): 35 (type, eigenspace) rows; colour-blind: 19; colour-blind and different between the three generations: 19
+    freq0(dim 1)       colour-blind types 3/7; generation-dependent among those: 3; L_e: ['3/10', '2/15', '1/30']; L_nu: ['6/5', '5/6', '8/15']; e^c: ['3/10', '2/15', '1/30']
+    freq6/24(dim 2)    colour-blind types 3/7; generation-dependent among those: 3; L_e: ['3/5+1/5*sqrt5', '3/5-1/5*sqrt5', '2/5']; L_nu: ['2/5', '0', '2/5']; e^c: ['3/5+1/5*sqrt5', '3/5+1/5*sqrt5', '2/5']
+    freq10/20(dim 2)   colour-blind types 3/7; generation-dependent among those: 3; L_e: ['0', '2/3', '2/3']; L_nu: ['0', '2/3', '2/3']; e^c: ['0', '2/3', '2/3']
+    freq12/18(dim 2)   colour-blind types 3/7; generation-dependent among those: 3; L_e: ['3/5-1/5*sqrt5', '3/5+1/5*sqrt5', '2/5']; L_nu: ['2/5', '0', '2/5']; e^c: ['3/5-1/5*sqrt5', '3/5-1/5*sqrt5', '2/5']
+    freq15(dim 1)      colour-blind types 7/7; generation-dependent among those: 7; L_e: ['1/2', '0', '1/2']; L_nu: ['0', '1/2', '0']; Q_d: ['0', '1/2', '0']; Q_u: ['1/2', '0', '1/2']; d^c: ['0', '1/2', '0']; e^c: ['1/2', '0', '1/2']; u^c: ['0', '1/2', '0']
+    generation ratios of the candidates (type, eigenspace, gens, ratio, golden power (n, rational) or None): [('L_e', 'freq0(dim 1)', 0, 1, '4/9', (0, Fraction(4, 9))), ('L_e', 'freq0(dim 1)', 0, 2, '1/9', (0, Fraction(1, 9))), ('L_e', 'freq0(dim 1)', 1, 2, '1/4', (0, Fraction(1, 4))), ('L_e', 'freq10/20(dim 2)', 0, 1, 'zero'), ('L_e', 'freq10/20(dim 2)', 0, 2, 'zero'), ('L_e', 'freq10/20(dim 2)', 1, 2, '1', (0, Fraction(1, 1))), ('L_e', 'freq12/18(dim 2)', 0, 1, '7/2+3/2*sqrt5', (4, Fraction(1, 1))), ('L_e', 'freq12/18(dim 2)', 0, 2, '3/2+1/2*sqrt5', (2, Fraction(1, 1))), ('L_e', 'freq12/18(dim 2)', 1, 2, '3/2-1/2*sqrt5', (-2, Fraction(1, 1))), ('L_e', 'freq15(dim 1)', 0, 1, 'zero'), ('L_e', 'freq15(dim 1)', 0, 2, '1', (0, Fraction(1, 1))), ('L_e', 'freq15(dim 1)', 1, 2, 'zero'), ('L_e', 'freq6/24(dim 2)', 0, 1, '7/2-3/2*sqrt5', (-4, Fraction(1, 1))), ('L_e', 'freq6/24(dim 2)', 0, 2, '3/2-1/2*sqrt5', (-2, Fraction(1, 1)))] ... total 57
+  table by reading B (type, generation): 40 (type, eigenspace) rows; colour-blind: 40; colour-blind and different between the three generations: 12
+    freq0(dim 1)       colour-blind types 8/8; generation-dependent among those: 0; all generation-equal values: d: 1/30; d^c: 2/15; e: 3/10; e^c: 0; nu: 3/10; nu^c: 0; u: 1/30; u^c: 2/15
+    freq6/24(dim 2)    colour-blind types 8/8; generation-dependent among those: 6; d^c: ['3/5+1/5*sqrt5', '3/5-1/5*sqrt5', '3/5-1/5*sqrt5']; e: ['3/5+1/5*sqrt5', '3/5-1/5*sqrt5', '3/5+1/5*sqrt5']; e^c: ['1+1/5*sqrt5', '1+1/5*sqrt5', '1-1/5*sqrt5']; nu: ['3/5+1/5*sqrt5', '3/5-1/5*sqrt5', '3/5+1/5*sqrt5']; nu^c: ['1-1/5*sqrt5', '1+1/5*sqrt5', '1+1/5*sqrt5']; u^c: ['3/5-1/5*sqrt5', '3/5-1/5*sqrt5', '3/5+1/5*sqrt5']
+    freq10/20(dim 2)   colour-blind types 8/8; generation-dependent among those: 0; all generation-equal values: d: 2/3; d^c: 2/3; e: 0; e^c: 0; nu: 0; nu^c: 0; u: 2/3; u^c: 2/3
+    freq12/18(dim 2)   colour-blind types 8/8; generation-dependent among those: 6; d^c: ['3/5-1/5*sqrt5', '3/5+1/5*sqrt5', '3/5+1/5*sqrt5']; e: ['3/5-1/5*sqrt5', '3/5+1/5*sqrt5', '3/5-1/5*sqrt5']; e^c: ['1-1/5*sqrt5', '1-1/5*sqrt5', '1+1/5*sqrt5']; nu: ['3/5-1/5*sqrt5', '3/5+1/5*sqrt5', '3/5-1/5*sqrt5']; nu^c: ['1+1/5*sqrt5', '1-1/5*sqrt5', '1-1/5*sqrt5']; u^c: ['3/5+1/5*sqrt5', '3/5+1/5*sqrt5', '3/5-1/5*sqrt5']
+    freq15(dim 1)      colour-blind types 8/8; generation-dependent among those: 0; all generation-equal values: d: 1/2; d^c: 0; e: 1/2; e^c: 0; nu: 1/2; nu^c: 0; u: 1/2; u^c: 0
+    generation ratios of the candidates (type, eigenspace, gens, ratio, golden power (n, rational) or None): [('d^c', 'freq12/18(dim 2)', 1, 2, '7/2+3/2*sqrt5', (4, Fraction(1, 1))), ('d^c', 'freq12/18(dim 2)', 1, 3, '7/2+3/2*sqrt5', (4, Fraction(1, 1))), ('d^c', 'freq12/18(dim 2)', 2, 3, '1', (0, Fraction(1, 1))), ('d^c', 'freq6/24(dim 2)', 1, 2, '7/2-3/2*sqrt5', (-4, Fraction(1, 1))), ('d^c', 'freq6/24(dim 2)', 1, 3, '7/2-3/2*sqrt5', (-4, Fraction(1, 1))), ('d^c', 'freq6/24(dim 2)', 2, 3, '1', (0, Fraction(1, 1))), ('e', 'freq12/18(dim 2)', 1, 2, '7/2+3/2*sqrt5', (4, Fraction(1, 1))), ('e', 'freq12/18(dim 2)', 1, 3, '1', (0, Fraction(1, 1))), ('e', 'freq12/18(dim 2)', 2, 3, '7/2-3/2*sqrt5', (-4, Fraction(1, 1))), ('e', 'freq6/24(dim 2)', 1, 2, '7/2-3/2*sqrt5', (-4, Fraction(1, 1))), ('e', 'freq6/24(dim 2)', 1, 3, '1', (0, Fraction(1, 1))), ('e', 'freq6/24(dim 2)', 2, 3, '7/2+3/2*sqrt5', (4, Fraction(1, 1))), ('e^c', 'freq12/18(dim 2)', 1, 2, '1', (0, Fraction(1, 1))), ('e^c', 'freq12/18(dim 2)', 1, 3, '3/2+1/2*sqrt5', (2, Fraction(1, 1)))] ... total 36
+  the two five-plane parts (x6, x12, product, sum) over all 240 roots, with the number of roots: {('0', '0', '0', '0'): 20, ('2/5', '2/5', '4/25', '4/5'): 100, ('3/5+1/5*sqrt5', '3/5-1/5*sqrt5', '4/25', '6/5'): 50, ('1-1/5*sqrt5', '1+1/5*sqrt5', '4/5', '2'): 10, ('3/5-1/5*sqrt5', '3/5+1/5*sqrt5', '4/25', '6/5'): 50, ('1+1/5*sqrt5', '1-1/5*sqrt5', '4/5', '2'): 10}
+
+-- turn W7 (order 12): eigenspaces ['freq0(dim 2)', 'freq3/9(dim 2)', 'freq4/8(dim 2)', 'freq6(dim 2)']
+  table by reading A (type, generation): 28 (type, eigenspace) rows; colour-blind: 18; colour-blind and different between the three generations: 0
+    freq0(dim 2)       colour-blind types 3/7; generation-dependent among those: 0; all generation-equal values: L_e: 1/12; L_nu: 7/12; Q_d: -; Q_u: -; d^c: -; e^c: 4/3; u^c: -
+    freq3/9(dim 2)     colour-blind types 5/7; generation-dependent among those: 0; all generation-equal values: L_e: 1/2; L_nu: 1/2; Q_d: 1/2; Q_u: 1/2; d^c: -; e^c: 0; u^c: -
+    freq4/8(dim 2)     colour-blind types 7/7; generation-dependent among those: 0; all generation-equal values: L_e: 2/3; L_nu: 2/3; Q_d: 2/3; Q_u: 2/3; d^c: 2/3; e^c: 2/3; u^c: 2/3
+    freq6(dim 2)       colour-blind types 3/7; generation-dependent among those: 0; all generation-equal values: L_e: 3/4; L_nu: 1/4; Q_d: -; Q_u: -; d^c: -; e^c: 0; u^c: -
+  table by reading B (type, generation): 32 (type, eigenspace) rows; colour-blind: 16; colour-blind and different between the three generations: 14
+    freq0(dim 2)       colour-blind types 4/8; generation-dependent among those: 4; e: ['4/3', '3/4', '5/4']; e^c: ['1/3', '3/4', '5/4']; nu: ['1/3', '1/12', '7/12']; nu^c: ['1/12', '1/3', '5/6']
+    freq3/9(dim 2)     colour-blind types 4/8; generation-dependent among those: 4; e: ['0', '1/2', '1/2']; e^c: ['1', '1/2', '1/2']; nu: ['0', '1/2', '1/2']; nu^c: ['1/2', '1', '0']
+    freq4/8(dim 2)     colour-blind types 4/8; generation-dependent among those: 2; e: ['2/3', '0', '0']; e^c: ['2/3', '0', '0']
+    freq6(dim 2)       colour-blind types 4/8; generation-dependent among those: 4; e: ['0', '3/4', '1/4']; e^c: ['0', '3/4', '1/4']; nu: ['1', '3/4', '1/4']; nu^c: ['3/4', '0', '1/2']
+    generation ratios of the candidates (type, eigenspace, gens, ratio, golden power (n, rational) or None): [('e', 'freq0(dim 2)', 1, 2, '9/16', (0, Fraction(9, 16))), ('e', 'freq0(dim 2)', 1, 3, '15/16', (0, Fraction(15, 16))), ('e', 'freq0(dim 2)', 2, 3, '5/3', (0, Fraction(5, 3))), ('e', 'freq3/9(dim 2)', 1, 2, 'zero'), ('e', 'freq3/9(dim 2)', 1, 3, 'zero'), ('e', 'freq3/9(dim 2)', 2, 3, '1', (0, Fraction(1, 1))), ('e', 'freq4/8(dim 2)', 1, 2, 'zero'), ('e', 'freq4/8(dim 2)', 1, 3, 'zero'), ('e', 'freq4/8(dim 2)', 2, 3, 'zero'), ('e', 'freq6(dim 2)', 1, 2, 'zero'), ('e', 'freq6(dim 2)', 1, 3, 'zero'), ('e', 'freq6(dim 2)', 2, 3, '1/3', (0, Fraction(1, 3))), ('e^c', 'freq0(dim 2)', 1, 2, '9/4', (0, Fraction(9, 4))), ('e^c', 'freq0(dim 2)', 1, 3, '15/4', (0, Fraction(15, 4)))] ... total 42
+
+-- turn W6 (order 6): eigenspaces ['freq0(dim 3)', 'freq2/4(dim 4)', 'freq3(dim 1)']
+  table by reading A (type, generation): 21 (type, eigenspace) rows; colour-blind: 13; colour-blind and different between the three generations: 13
+    freq0(dim 3)       colour-blind types 3/7; generation-dependent among those: 3; L_e: ['2/3', '5/6', '5/6']; L_nu: ['2/3', '5/6', '5/6']; e^c: ['2/3', '3/2', '3/2']
+    freq2/4(dim 4)     colour-blind types 3/7; generation-dependent among those: 3; L_e: ['4/3', '2/3', '2/3']; L_nu: ['4/3', '2/3', '2/3']; e^c: ['4/3', '0', '0']
+    freq3(dim 1)       colour-blind types 7/7; generation-dependent among those: 7; L_e: ['0', '1/2', '1/2']; L_nu: ['0', '1/2', '1/2']; Q_d: ['0', '1/2', '1/2']; Q_u: ['0', '1/2', '1/2']; d^c: ['0', '1/2', '1/2']; e^c: ['0', '1/2', '1/2']; u^c: ['0', '1/2', '1/2']
+    generation ratios of the candidates (type, eigenspace, gens, ratio, golden power (n, rational) or None): [('L_e', 'freq0(dim 3)', 0, 1, '5/4', (0, Fraction(5, 4))), ('L_e', 'freq0(dim 3)', 0, 2, '5/4', (0, Fraction(5, 4))), ('L_e', 'freq0(dim 3)', 1, 2, '1', (0, Fraction(1, 1))), ('L_e', 'freq2/4(dim 4)', 0, 1, '1/2', (0, Fraction(1, 2))), ('L_e', 'freq2/4(dim 4)', 0, 2, '1/2', (0, Fraction(1, 2))), ('L_e', 'freq2/4(dim 4)', 1, 2, '1', (0, Fraction(1, 1))), ('L_e', 'freq3(dim 1)', 0, 1, 'zero'), ('L_e', 'freq3(dim 1)', 0, 2, 'zero'), ('L_e', 'freq3(dim 1)', 1, 2, '1', (0, Fraction(1, 1))), ('L_nu', 'freq0(dim 3)', 0, 1, '5/4', (0, Fraction(5, 4))), ('L_nu', 'freq0(dim 3)', 0, 2, '5/4', (0, Fraction(5, 4))), ('L_nu', 'freq0(dim 3)', 1, 2, '1', (0, Fraction(1, 1))), ('L_nu', 'freq2/4(dim 4)', 0, 1, '1/2', (0, Fraction(1, 2))), ('L_nu', 'freq2/4(dim 4)', 0, 2, '1/2', (0, Fraction(1, 2)))] ... total 39
+  table by reading B (type, generation): 24 (type, eigenspace) rows; colour-blind: 12; colour-blind and different between the three generations: 8
+    freq0(dim 3)       colour-blind types 4/8; generation-dependent among those: 4; e: ['2/3', '4/3', '4/3']; e^c: ['2/3', '4/3', '4/3']; nu: ['1/6', '5/6', '5/6']; nu^c: ['1/6', '5/6', '5/6']
+    freq2/4(dim 4)     colour-blind types 4/8; generation-dependent among those: 4; e: ['4/3', '2/3', '2/3']; e^c: ['4/3', '2/3', '2/3']; nu: ['4/3', '2/3', '2/3']; nu^c: ['4/3', '2/3', '2/3']
+    freq3(dim 1)       colour-blind types 4/8; generation-dependent among those: 0; all generation-equal values: d: -; d^c: -; e: 0; e^c: 0; nu: 1/2; nu^c: 1/2; u: -; u^c: -
+    generation ratios of the candidates (type, eigenspace, gens, ratio, golden power (n, rational) or None): [('e', 'freq0(dim 3)', 1, 2, '2', (0, Fraction(2, 1))), ('e', 'freq0(dim 3)', 1, 3, '2', (0, Fraction(2, 1))), ('e', 'freq0(dim 3)', 2, 3, '1', (0, Fraction(1, 1))), ('e', 'freq2/4(dim 4)', 1, 2, '1/2', (0, Fraction(1, 2))), ('e', 'freq2/4(dim 4)', 1, 3, '1/2', (0, Fraction(1, 2))), ('e', 'freq2/4(dim 4)', 2, 3, '1', (0, Fraction(1, 1))), ('e^c', 'freq0(dim 3)', 1, 2, '2', (0, Fraction(2, 1))), ('e^c', 'freq0(dim 3)', 1, 3, '2', (0, Fraction(2, 1))), ('e^c', 'freq0(dim 3)', 2, 3, '1', (0, Fraction(1, 1))), ('e^c', 'freq2/4(dim 4)', 1, 2, '1/2', (0, Fraction(1, 2))), ('e^c', 'freq2/4(dim 4)', 1, 3, '1/2', (0, Fraction(1, 2))), ('e^c', 'freq2/4(dim 4)', 2, 3, '1', (0, Fraction(1, 1))), ('nu', 'freq0(dim 3)', 1, 2, '5', (0, Fraction(5, 1))), ('nu', 'freq0(dim 3)', 1, 3, '5', (0, Fraction(5, 1)))] ... total 24
+
+== C. the electric charge as the direction orthogonal to the neutral Higgs-type roots
+  reading A: 20 neutral Higgs-type roots, span of dimension 5; c orthogonal to all of them: dimension 3; also orthogonal to the six gluon roots: dimension 1
+    named vectors c with <h,c> = 0 for every neutral Higgs-type root h, and with <g,c> = 0 for every gluon root (H, G): {'Q': 'yes/yes', 'Y': 'no/yes', 'T3': 'no/yes', 'colour1': 'yes/no', 'colour2': 'yes/no', 'b': 'no/yes', 'omega_4': 'no/no', 'gamma_0': 'no/no', 'v=W^-1 theta': 'no/no', 'alpha_4': 'no/yes', 'theta': 'no/no', 'rho': 'no/no'}
+    complement of the neutral Higgs span (dimension 3) equals span(Q, colour wires) (dimension 3)? yes
+    photon's Cartan direction: the vector Q with <a, Q> = Q_em(a): coordinates ['0', '0', '-1/3', '-1', '-2/3', '0', '0', '1/3'], <Q,Q> = 4/3; Y: <Y,Y> = 5/6; T3: <T3,T3> = 1/2
+  reading B: 12 neutral Higgs-type roots, span of dimension 4; c orthogonal to all of them: dimension 4; also orthogonal to the six gluon roots: dimension 2
+    named vectors c with <h,c> = 0 for every neutral Higgs-type root h, and with <g,c> = 0 for every gluon root (H, G): {'Q': 'yes/yes', 'Y': 'no/yes', 'T3': 'no/yes', 'B-L': 'yes/yes', 'colour1=alpha_1': 'yes/no', 'colour2=alpha_3': 'yes/no', 'b': 'no/no', 'omega_4': 'no/yes', 'gamma_0': 'no/yes', 'alpha_4': 'yes/no', 'theta': 'no/yes', 'rho': 'no/no'}
+    complement of the neutral Higgs span (dimension 4) equals span(Q, colour wires) (dimension 3)? NO (union rank 4)
+    photon's Cartan direction: the vector Q with <a, Q> = Q_em(a): coordinates ['-1/3', '0', '-2/3', '-1', '0', '0', '0', '0'], <Q,Q> = 4/3; Y: <Y,Y> = 5/6; T3: <T3,T3> = 1/2
+  (2) vector identities (exact)
+   old labels: alpha_4 = -Q_em - (1/3) alpha_1 - (2/3) alpha_3 (alpha_1, alpha_3 the colour simple roots): True
+   so alpha_4 = -(Q_em - w_3) with w_3 = (alpha_1 + 2 alpha_3)/3 the weight vector of the third colour: <w3,w3> = 2/3, <alpha_4,alpha_4> = 2, <Q,Q> = 4/3, <Q,w3> = 0, <alpha_4, Q> = -4/3
+   check on 240 roots: g = <a, alpha_4> = -Q_em(a) - <a, w3> (= -(Q_em - w_3), w_3(a) = -<a, w3> the third colour's weight): True
+   tick's frame: v = W^-1 theta = [-2, -3, -4, -5, -4, -3, -2, -1] lies in span(Q_em, colour wires)? NO
+   v in span(Q, colour1, colour2, Y, c'_2) (the place term of run 1872 is (4/5) Y + yp[2]): {'Q': '-1', 'col2': '1', 'Y': '4/5', "c'_2": '1'} (free parameters 0)
+   (3) old labels: orbit of alpha_4 under the colour Weyl group <s_1, s_3> (order 6): 3 roots: [(0, 0, 0, 1, 0, 0, 0, 0), (0, 0, 1, 1, 0, 0, 0, 0), (1, 0, 1, 1, 0, 0, 0, 0)]
+      average of the three bits = -Q_em on all 240 roots: True ; number of roots where it fails: 0
+      average of the three closing roots = ['1/3', '0', '2/3', '1', '0', '0', '0', '0'] ; -Q_em vector = ['1/3', '0', '2/3', '1', '0', '0', '0', '0'] ; equal: True
+      product of the three bits and the multiset of the three bits invariant under the colour Weyl group on all 240 roots: True, True; single bit g_3 invariant on 126 of 240 roots
+      bits of the three ticks on a quark (multiset, product), per name: {'d': [((Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)), Fraction(0, 1))], 'u': [((Fraction(-1, 1), Fraction(-1, 1), Fraction(0, 1)), Fraction(0, 1))], 'u^c': [((Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)), Fraction(0, 1))], 'd^c': [((Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1))]}
+   tick's frame: orbit of v under the clock of three W^10: [(-2, -3, -4, -5, -4, -3, -2, -1), (0, -1, -1, -1, -1, -1, 0, 0), (-1, -2, -2, -3, -3, -2, -1, -1)]; average of the three bits = -Q_em(A) on 46 of 240 roots; the average vector ['-1', '-2', '-7/3', '-3', '-8/3', '-2', '-1', '-2/3'], -Q_A vector ['0', '0', '1/3', '1', '2/3', '0', '0', '-1/3']
+      the average vector in span(Q, Y, c'_2, col1, col2): {'Q': '-1', 'Y': '4/5', "c'_2": '1'} 0
+
+total time 14 s

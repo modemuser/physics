@@ -1,0 +1,255 @@
+{
+ "counts": {
+  "4": 1,
+  "3": 16,
+  "2": 36,
+  "1": 16,
+  "0": 1
+ },
+ "kinds": {
+  "4": {
+   "N": 1,
+   "union_links": 4,
+   "det_union": "-3",
+   "sig_intersection_pos_neg_null": [
+    3,
+    1,
+    0
+   ],
+   "gamma_rest": "1",
+   "v_rest": "0",
+   "v_rest_f": 0.0,
+   "M2_over_m2": "1",
+   "M_over_m_f": 1.0,
+   "Q2": "0",
+   "E_over_m": "1",
+   "p2_over_m2": "0",
+   "p_over_m_f": 0.0,
+   "v_proj": "0",
+   "v_proj_f": 0.0,
+   "proj_norm_sign": "time-like",
+   "sheet_slice_dim": 3
+  },
+  "3": {
+   "N": 16,
+   "union_links": 5,
+   "det_union": "-4",
+   "sig_intersection_pos_neg_null": [
+    2,
+    1,
+    0
+   ],
+   "gamma_rest": "13/12",
+   "v_rest": "5/13",
+   "v_rest_f": 0.38461538461538464,
+   "M2_over_m2": "10/9",
+   "M_over_m_f": 1.0540925533894598,
+   "Q2": "4/3",
+   "E_over_m": "13/12",
+   "p2_over_m2": "1/16",
+   "p_over_m_f": 0.25,
+   "v_proj": "3/13",
+   "v_proj_f": 0.23076923076923078,
+   "proj_norm_sign": "time-like",
+   "sheet_drift_speed": "1/3",
+   "sheet_slice_dim": 2,
+   "shared_contains": "time-like, null (3 links), space-like"
+  },
+  "2": {
+   "N": 36,
+   "union_links": 6,
+   "det_union": "-5",
+   "sig_intersection_pos_neg_null": [
+    1,
+    1,
+    0
+   ],
+   "gamma_rest": "7/6",
+   "v_rest": "sqrt(13)/7",
+   "v_rest_f": 0.5150787536377127,
+   "M2_over_m2": "23/18",
+   "M_over_m_f": 1.130388330520878,
+   "Q2": "10/3",
+   "E_over_m": "7/6",
+   "p2_over_m2": "1/12",
+   "p_over_m_f": 0.28867513459481287,
+   "v_proj": "sqrt(3)/7",
+   "v_proj_f": 0.24743582965269675,
+   "proj_norm_sign": "time-like",
+   "sheet_drift_speed": "sqrt(3)/3",
+   "sheet_slice_dim": 1,
+   "shared_contains": "time-like, null, space-like (1+1)"
+  },
+  "1": {
+   "N": 16,
+   "union_links": 7,
+   "det_union": "-6",
+   "sig_intersection_pos_neg_null": [
+    0,
+    0,
+    1
+   ],
+   "gamma_rest": "5/4",
+   "v_rest": "3/5",
+   "v_rest_f": 0.6,
+   "M2_over_m2": "3/2",
+   "M_over_m_f": 1.224744871391589,
+   "Q2": "6",
+   "E_over_m": "5/4",
+   "p2_over_m2": "1/16",
+   "p_over_m_f": 0.25,
+   "v_proj": "1/5",
+   "v_proj_f": 0.2,
+   "proj_norm_sign": "time-like",
+   "sheet_drift_speed": "1",
+   "sheet_slice_dim": 0,
+   "shared_contains": "one null line only"
+  },
+  "0": {
+   "N": 1,
+   "union_links": 8,
+   "det_union": "-7",
+   "sig_intersection_pos_neg_null": [
+    0,
+    0,
+    0
+   ],
+   "gamma_rest": "4/3",
+   "v_rest": "sqrt(7)/4",
+   "v_rest_f": 0.6614378277661477,
+   "M2_over_m2": "16/9",
+   "M_over_m_f": 1.3333333333333333,
+   "Q2": "28/3",
+   "E_over_m": "4/3",
+   "p2_over_m2": "0",
+   "p_over_m_f": 0.0,
+   "v_proj": "0",
+   "v_proj_f": 0.0,
+   "proj_norm_sign": "time-like",
+   "sheet_slice_dim": 0,
+   "shared_contains": "a point only"
+  }
+ },
+ "guide": {
+  "A (k/4) | W0 = 1": {
+   "total": "34",
+   "total_f": 34.0,
+   "fano_six": "3",
+   "fano_f": 3.0,
+   "per_k": {
+    "3": 12.0,
+    "2": 18.0,
+    "1": 4.0,
+    "0": 0.0
+   }
+  },
+  "A (k/4) | W1 = k/4": {
+   "total": "19",
+   "total_f": 19.0,
+   "fano_six": "3/2",
+   "fano_f": 1.5,
+   "per_k": {
+    "3": 9.0,
+    "2": 9.0,
+    "1": 1.0,
+    "0": 0.0
+   }
+  },
+  "A (k/4) | W2 = (k/4)^2": {
+   "total": "23/2",
+   "total_f": 11.5,
+   "fano_six": "3/4",
+   "fano_f": 0.75,
+   "per_k": {
+    "3": 6.75,
+    "2": 4.5,
+    "1": 0.25,
+    "0": 0.0
+   }
+  },
+  "A (k/4) | W3 = gamma^2": {
+   "total": "269/6",
+   "total_f": 44.833333333333336,
+   "fano_six": "49/12",
+   "fano_f": 4.083333333333333,
+   "per_k": {
+    "3": 14.083333333333334,
+    "2": 24.5,
+    "1": 6.25,
+    "0": 0.0
+   }
+  },
+  "A (k/4) | W4 = M^2/m^2": {
+   "total": "127/3",
+   "total_f": 42.333333333333336,
+   "fano_six": "23/6",
+   "fano_f": 3.8333333333333335,
+   "per_k": {
+    "3": 13.333333333333334,
+    "2": 23.0,
+    "1": 6.0,
+    "0": 0.0
+   }
+  },
+  "B (4/8) | W0 = 1": {
+   "total": "69/2",
+   "total_f": 34.5,
+   "fano_six": "3",
+   "fano_f": 3.0,
+   "per_k": {
+    "3": 8.0,
+    "2": 18.0,
+    "1": 8.0,
+    "0": 0.5
+   }
+  },
+  "B (4/8) | W1 = k/4": {
+   "total": "17",
+   "total_f": 17.0,
+   "fano_six": "3/2",
+   "fano_f": 1.5,
+   "per_k": {
+    "3": 6.0,
+    "2": 9.0,
+    "1": 2.0,
+    "0": 0.0
+   }
+  },
+  "B (4/8) | W2 = (k/4)^2": {
+   "total": "19/2",
+   "total_f": 9.5,
+   "fano_six": "3/4",
+   "fano_f": 0.75,
+   "per_k": {
+    "3": 4.5,
+    "2": 4.5,
+    "1": 0.5,
+    "0": 0.0
+   }
+  },
+  "B (4/8) | W3 = gamma^2": {
+   "total": "851/18",
+   "total_f": 47.27777777777778,
+   "fano_six": "49/12",
+   "fano_f": 4.083333333333333,
+   "per_k": {
+    "3": 9.38888888888889,
+    "2": 24.5,
+    "1": 12.5,
+    "0": 0.8888888888888888
+   }
+  },
+  "B (4/8) | W4 = M^2/m^2": {
+   "total": "403/9",
+   "total_f": 44.77777777777778,
+   "fano_six": "23/6",
+   "fano_f": 3.8333333333333335,
+   "per_k": {
+    "3": 8.88888888888889,
+    "2": 23.0,
+    "1": 12.0,
+    "0": 0.8888888888888888
+   }
+  }
+ }
+}

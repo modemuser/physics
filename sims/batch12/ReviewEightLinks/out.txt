@@ -1,0 +1,6 @@
+L_8 det=-7, eigs=[np.float64(-7.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)], N_8^2=-56, S_8 == -s_N8: True
+E7_S: 126 vectors (56+70), refl_closed=True, Cartan det=2, degs=[1, 1, 1, 2, 2, 2, 3]
+Charpoly identity (general A14) diff=0: True; folded G==prod cos(q_a/2): True
+Band branch z = i*e^(i chi/2)*e^(+-i Om) residual: 0
+sin^2 Phi series: order 2 = q1**2/4 + q2**2/4 + q3**2/4; order 4 = -(q1**4 + 3*q1**2*q2**2 + 3*q1**2*q3**2 + q2**4 + 3*q2**2*q3**2 + q3**4)/48
+70 fours under (j, j+4) pairing: {(0, 0, 2, 2): 6, (0, 1, 1, 2): 48, (1, 1, 1, 1): 16} (sizes [6, 16, 48])

@@ -1,0 +1,754 @@
+{
+  "empty_ref": {
+    "L_mean": 63.89628638256889,
+    "L_rel": 0.9983794747276389,
+    "N_meas": 1.0320179114185293,
+    "link_time_rel": 0.9683167034104337,
+    "n_crossings": 3914
+  },
+  "rings": [
+    {
+      "id": 0,
+      "L_ring": 15,
+      "kind_A": "dbar",
+      "omega_plain": "7/15",
+      "omega_sq": "7/15",
+      "N_plain_theory": 1.1428571428571428,
+      "t_plain_theory": 0.7622222222222224,
+      "indep_plain": {
+        "L_mean": 55.85194061214024,
+        "L_rel": 0.8726865720646912,
+        "N_meas": 1.1722673204167657,
+        "link_time_rel": 0.7435313862587839,
+        "n_crossings": 3949
+      },
+      "consec_plain": {
+        "L_mean": 68.26667000212636,
+        "L_rel": 1.0666667187832244,
+        "N_meas": 0.7665686875383056,
+        "link_time_rel": 1.387787832922467,
+        "n_crossings": 3879
+      },
+      "N_sq_theory": 1.1428571428571428,
+      "t_sq_theory": 0.7622222222222224,
+      "indep_sq": {
+        "L_mean": 55.85194061214024,
+        "L_rel": 0.8726865720646912,
+        "N_meas": 1.1722673204167657,
+        "link_time_rel": 0.7435313862587839,
+        "n_crossings": 3949
+      }
+    },
+    {
+      "id": 1,
+      "L_ring": 15,
+      "kind_A": "d^c",
+      "omega_plain": "7/15",
+      "omega_sq": "7/15",
+      "N_plain_theory": 1.1428571428571428,
+      "t_plain_theory": 0.7622222222222224,
+      "indep_plain": {
+        "L_mean": 55.50601258302168,
+        "L_rel": 0.8672814466097137,
+        "N_meas": 1.1873169145330147,
+        "link_time_rel": 0.7288545303286679,
+        "n_crossings": 3943
+      },
+      "consec_plain": {
+        "L_mean": 68.26667000212636,
+        "L_rel": 1.0666667187832244,
+        "N_meas": 0.7617656255863112,
+        "link_time_rel": 1.4057591963787468,
+        "n_crossings": 3920
+      },
+      "N_sq_theory": 1.1428571428571428,
+      "t_sq_theory": 0.7622222222222224,
+      "indep_sq": {
+        "L_mean": 55.50601258302168,
+        "L_rel": 0.8672814466097137,
+        "N_meas": 1.1873169145330147,
+        "link_time_rel": 0.7288545303286679,
+        "n_crossings": 3943
+      }
+    },
+    {
+      "id": 2,
+      "L_ring": 10,
+      "kind_A": "L",
+      "omega_plain": "1/2",
+      "omega_sq": "1/2",
+      "N_plain_theory": 1.0,
+      "t_plain_theory": 1.0,
+      "indep_plain": {
+        "L_mean": 64.16677381830917,
+        "L_rel": 1.0026058409110807,
+        "N_meas": 1.0044803562270948,
+        "link_time_rel": 0.9953826464743281,
+        "n_crossings": 3888
+      },
+      "consec_plain": {
+        "L_mean": 102.39999499681046,
+        "L_rel": 1.5999999218251635,
+        "N_meas": 0.24143391412025167,
+        "link_time_rel": 6.723761451618554,
+        "n_crossings": 3345
+      },
+      "N_sq_theory": 1.0,
+      "t_sq_theory": 1.0,
+      "indep_sq": {
+        "L_mean": 64.16677381830917,
+        "L_rel": 1.0026058409110807,
+        "N_meas": 1.0044803562270948,
+        "link_time_rel": 0.9953826464743281,
+        "n_crossings": 3888
+      }
+    },
+    {
+      "id": 3,
+      "L_ring": 10,
+      "kind_A": "Lbar",
+      "omega_plain": "1/2",
+      "omega_sq": "1/2",
+      "N_plain_theory": 1.0,
+      "t_plain_theory": 1.0,
+      "indep_plain": {
+        "L_mean": 64.28987979837146,
+        "L_rel": 1.004529371849554,
+        "N_meas": 0.987189333199915,
+        "link_time_rel": 1.0142800122057838,
+        "n_crossings": 3914
+      },
+      "consec_plain": {
+        "L_mean": 102.39999499681046,
+        "L_rel": 1.5999999218251635,
+        "N_meas": 0.2564835082365008,
+        "link_time_rel": 6.2068872142330385,
+        "n_crossings": 3390
+      },
+      "N_sq_theory": 1.0,
+      "t_sq_theory": 1.0,
+      "indep_sq": {
+        "L_mean": 64.28987979837146,
+        "L_rel": 1.004529371849554,
+        "N_meas": 0.987189333199915,
+        "link_time_rel": 1.0142800122057838,
+        "n_crossings": 3914
+      }
+    },
+    {
+      "id": 4,
+      "L_ring": 15,
+      "kind_A": "u^c",
+      "omega_plain": "2/5",
+      "omega_sq": "2/5",
+      "N_plain_theory": 1.4999999999999998,
+      "t_plain_theory": 0.4266666666666668,
+      "indep_plain": {
+        "L_mean": 40.80159601746113,
+        "L_rel": 0.6375249377728301,
+        "N_meas": 1.5405020700696694,
+        "link_time_rel": 0.4162829965729114,
+        "n_crossings": 3962
+      },
+      "consec_plain": {
+        "L_mean": 34.13333500106318,
+        "L_rel": 0.5333333593916122,
+        "N_meas": 1.988147443995547,
+        "link_time_rel": 0.26747796710764415,
+        "n_crossings": 3972
+      },
+      "N_sq_theory": 1.4999999999999998,
+      "t_sq_theory": 0.4266666666666668,
+      "indep_sq": {
+        "L_mean": 40.80159601746113,
+        "L_rel": 0.6375249377728301,
+        "N_meas": 1.5405020700696694,
+        "link_time_rel": 0.4162829965729114,
+        "n_crossings": 3962
+      }
+    },
+    {
+      "id": 5,
+      "L_ring": 15,
+      "kind_A": "ubar(u)",
+      "omega_plain": "2/5",
+      "omega_sq": "2/5",
+      "N_plain_theory": 1.4999999999999998,
+      "t_plain_theory": 0.4266666666666668,
+      "indep_plain": {
+        "L_mean": 40.934238076773944,
+        "L_rel": 0.6395974699495929,
+        "N_meas": 1.5654779922200404,
+        "link_time_rel": 0.40791894210418245,
+        "n_crossings": 3957
+      },
+      "consec_plain": {
+        "L_mean": 34.13333500106318,
+        "L_rel": 0.5333333593916122,
+        "N_meas": 1.9955121389886052,
+        "link_time_rel": 0.26556295066441654,
+        "n_crossings": 3972
+      },
+      "N_sq_theory": 1.4999999999999998,
+      "t_sq_theory": 0.4266666666666668,
+      "indep_sq": {
+        "L_mean": 40.934238076773944,
+        "L_rel": 0.6395974699495929,
+        "N_meas": 1.5654779922200404,
+        "link_time_rel": 0.40791894210418245,
+        "n_crossings": 3957
+      }
+    },
+    {
+      "id": 6,
+      "L_ring": 30,
+      "kind_A": "Qbar",
+      "omega_plain": "8/15",
+      "omega_sq": "19/30",
+      "N_plain_theory": 0.875,
+      "t_plain_theory": 1.3003174603174603,
+      "indep_plain": {
+        "L_mean": 72.93793043064954,
+        "L_rel": 1.1396551629788991,
+        "N_meas": 0.8812017661259053,
+        "link_time_rel": 1.2913520988399316,
+        "n_crossings": 3871
+      },
+      "consec_plain": {
+        "L_mean": 85.33332749627888,
+        "L_rel": 1.3333332421293576,
+        "N_meas": 0.6096686637731554,
+        "link_time_rel": 2.2084036065595556,
+        "n_crossings": 3821
+      },
+      "N_sq_theory": 0.5789473684210527,
+      "t_sq_theory": 2.7713131313131307,
+      "indep_sq": {
+        "L_mean": 102.51315213448574,
+        "L_rel": 1.6017680021013396,
+        "N_meas": 0.6023039687800973,
+        "link_time_rel": 2.6497694141245534,
+        "n_crossings": 3777
+      }
+    },
+    {
+      "id": 7,
+      "L_ring": 30,
+      "kind_A": "Q",
+      "omega_plain": "8/15",
+      "omega_sq": "19/30",
+      "N_plain_theory": 0.875,
+      "t_plain_theory": 1.3003174603174603,
+      "indep_plain": {
+        "L_mean": 72.92718357953196,
+        "L_rel": 1.1394872434301868,
+        "N_meas": 0.9029756469749465,
+        "link_time_rel": 1.2609389716359158,
+        "n_crossings": 3882
+      },
+      "consec_plain": {
+        "L_mean": 85.3333400042527,
+        "L_rel": 1.3333334375664485,
+        "N_meas": 0.6330435652728614,
+        "link_time_rel": 2.105891020488614,
+        "n_crossings": 3815
+      },
+      "N_sq_theory": 0.5789473684210527,
+      "t_sq_theory": 2.7713131313131307,
+      "indep_sq": {
+        "L_mean": 102.44442582146118,
+        "L_rel": 1.600694153460331,
+        "N_meas": 0.5827715168419868,
+        "link_time_rel": 2.732118491995237,
+        "n_crossings": 3779
+      }
+    },
+    {
+      "id": 8,
+      "L_ring": 5,
+      "kind_A": "e^c",
+      "omega_plain": "1/5",
+      "omega_sq": "1/5",
+      "N_plain_theory": 4.0,
+      "t_plain_theory": 0.04000000000000001,
+      "indep_plain": {
+        "L_mean": 10.338330685812206,
+        "L_rel": 0.16153641696581572,
+        "N_meas": 4.516159051395264,
+        "link_time_rel": 0.038207577554600955,
+        "n_crossings": 3972
+      },
+      "consec_plain": {
+        "L_mean": 0.0,
+        "rate_place": 0.0,
+        "link_time_rel": Infinity,
+        "N_meas": 0.0
+      },
+      "N_sq_theory": 4.0,
+      "t_sq_theory": 0.04000000000000001,
+      "indep_sq": {
+        "L_mean": 10.338330685812206,
+        "L_rel": 0.16153641696581572,
+        "N_meas": 4.516159051395264,
+        "link_time_rel": 0.038207577554600955,
+        "n_crossings": 3972
+      }
+    },
+    {
+      "id": 9,
+      "L_ring": 5,
+      "kind_A": "ebar",
+      "omega_plain": "1/5",
+      "omega_sq": "1/5",
+      "N_plain_theory": 4.0,
+      "t_plain_theory": 0.04000000000000001,
+      "indep_plain": {
+        "L_mean": 10.251993145630339,
+        "L_rel": 0.16018739290047404,
+        "N_meas": 4.448916184067343,
+        "link_time_rel": 0.038342217544294434,
+        "n_crossings": 3972
+      },
+      "consec_plain": {
+        "L_mean": 0.0,
+        "rate_place": 0.0,
+        "link_time_rel": Infinity,
+        "N_meas": 0.0
+      },
+      "N_sq_theory": 4.0,
+      "t_sq_theory": 0.04000000000000001,
+      "indep_sq": {
+        "L_mean": 10.251993145630339,
+        "L_rel": 0.16018739290047404,
+        "N_meas": 4.448916184067343,
+        "link_time_rel": 0.038342217544294434,
+        "n_crossings": 3972
+      }
+    },
+    {
+      "id": 10,
+      "L_ring": 15,
+      "kind_A": "d^c",
+      "omega_plain": "7/15",
+      "omega_sq": "7/15",
+      "N_plain_theory": 1.1428571428571428,
+      "t_plain_theory": 0.7622222222222224,
+      "indep_plain": {
+        "L_mean": 55.75896634104242,
+        "L_rel": 0.8712338490787878,
+        "N_meas": 1.1793118112796908,
+        "link_time_rel": 0.7358805441711302,
+        "n_crossings": 3944
+      },
+      "consec_plain": {
+        "L_mean": 51.20000250159477,
+        "L_rel": 0.8000000390874182,
+        "N_meas": 1.336211835044841,
+        "link_time_rel": 0.6004143658692765,
+        "n_crossings": 3953
+      },
+      "N_sq_theory": 1.1428571428571428,
+      "t_sq_theory": 0.7622222222222224,
+      "indep_sq": {
+        "L_mean": 55.75896634104242,
+        "L_rel": 0.8712338490787878,
+        "N_meas": 1.1793118112796908,
+        "link_time_rel": 0.7358805441711302,
+        "n_crossings": 3944
+      }
+    },
+    {
+      "id": 11,
+      "L_ring": 15,
+      "kind_A": "dbar",
+      "omega_plain": "7/15",
+      "omega_sq": "7/15",
+      "N_plain_theory": 1.1428571428571428,
+      "t_plain_theory": 0.7622222222222224,
+      "indep_plain": {
+        "L_mean": 55.67465008943201,
+        "L_rel": 0.8699164076473752,
+        "N_meas": 1.1572177263005166,
+        "link_time_rel": 0.7519857558116407,
+        "n_crossings": 3928
+      },
+      "consec_plain": {
+        "L_mean": 51.2,
+        "L_rel": 0.8,
+        "N_meas": 1.3019499931206144,
+        "link_time_rel": 0.616701880526591,
+        "n_crossings": 3944
+      },
+      "N_sq_theory": 1.1428571428571428,
+      "t_sq_theory": 0.7622222222222224,
+      "indep_sq": {
+        "L_mean": 55.67465008943201,
+        "L_rel": 0.8699164076473752,
+        "N_meas": 1.1572177263005166,
+        "link_time_rel": 0.7519857558116407,
+        "n_crossings": 3928
+      }
+    },
+    {
+      "id": 12,
+      "L_ring": 5,
+      "kind_A": "nu^c/singlet",
+      "omega_plain": "2/5",
+      "omega_sq": "2/5",
+      "N_plain_theory": 1.4999999999999998,
+      "t_plain_theory": 0.4266666666666668,
+      "indep_plain": {
+        "L_mean": 40.87400968117175,
+        "L_rel": 0.6386564012683086,
+        "N_meas": 1.544664723761398,
+        "link_time_rel": 0.41473679902486743,
+        "n_crossings": 3961
+      },
+      "consec_plain": {
+        "L_mean": 51.2,
+        "L_rel": 0.8,
+        "N_meas": 1.0054409686174937,
+        "link_time_rel": 0.8079129242137739,
+        "n_crossings": 3925
+      },
+      "N_sq_theory": 1.4999999999999998,
+      "t_sq_theory": 0.4266666666666668,
+      "indep_sq": {
+        "L_mean": 40.87400968117175,
+        "L_rel": 0.6386564012683086,
+        "N_meas": 1.544664723761398,
+        "link_time_rel": 0.41473679902486743,
+        "n_crossings": 3961
+      }
+    },
+    {
+      "id": 13,
+      "L_ring": 6,
+      "kind_A": "X",
+      "omega_plain": "1/2",
+      "omega_sq": "1/2",
+      "N_plain_theory": 1.0,
+      "t_plain_theory": 1.0,
+      "indep_plain": {
+        "L_mean": 64.01949742961138,
+        "L_rel": 1.0003046473376778,
+        "N_meas": 1.026254237076136,
+        "link_time_rel": 0.9754949300005583,
+        "n_crossings": 3918
+      },
+      "consec_plain": {
+        "L_mean": 85.33333500106318,
+        "L_rel": 1.3333333593916121,
+        "N_meas": 0.5289772229796496,
+        "link_time_rel": 2.5084971412604467,
+        "n_crossings": 3799
+      },
+      "N_sq_theory": 1.0,
+      "t_sq_theory": 1.0,
+      "indep_sq": {
+        "L_mean": 64.01949742961138,
+        "L_rel": 1.0003046473376778,
+        "N_meas": 1.026254237076136,
+        "link_time_rel": 0.9754949300005583,
+        "n_crossings": 3918
+      }
+    },
+    {
+      "id": 14,
+      "L_ring": 6,
+      "kind_A": "X",
+      "omega_plain": "1/2",
+      "omega_sq": "1/2",
+      "N_plain_theory": 1.0,
+      "t_plain_theory": 1.0,
+      "indep_plain": {
+        "L_mean": 63.96547298903051,
+        "L_rel": 0.9994605154536017,
+        "N_meas": 1.0300966866377315,
+        "link_time_rel": 0.9745809973739996,
+        "n_crossings": 3936
+      },
+      "consec_plain": {
+        "L_mean": 85.33333500106318,
+        "L_rel": 1.3333333593916121,
+        "N_meas": 0.5040013008292786,
+        "link_time_rel": 2.682867191344734,
+        "n_crossings": 3810
+      },
+      "N_sq_theory": 1.0,
+      "t_sq_theory": 1.0,
+      "indep_sq": {
+        "L_mean": 63.96547298903051,
+        "L_rel": 0.9994605154536017,
+        "N_meas": 1.0300966866377315,
+        "link_time_rel": 0.9745809973739996,
+        "n_crossings": 3936
+      }
+    },
+    {
+      "id": 15,
+      "L_ring": 5,
+      "kind_A": "nu^c/singlet",
+      "omega_plain": "2/5",
+      "omega_sq": "2/5",
+      "N_plain_theory": 1.4999999999999998,
+      "t_plain_theory": 0.4266666666666668,
+      "indep_plain": {
+        "L_mean": 41.17831617656256,
+        "L_rel": 0.64341119025879,
+        "N_meas": 1.4947128794606561,
+        "link_time_rel": 0.4309146830960882,
+        "n_crossings": 3956
+      },
+      "consec_plain": {
+        "L_mean": 51.2,
+        "L_rel": 0.8,
+        "N_meas": 0.9939136199327071,
+        "link_time_rel": 0.8190871664074434,
+        "n_crossings": 3928
+      },
+      "N_sq_theory": 1.4999999999999998,
+      "t_sq_theory": 0.4266666666666668,
+      "indep_sq": {
+        "L_mean": 41.17831617656256,
+        "L_rel": 0.64341119025879,
+        "N_meas": 1.4947128794606561,
+        "link_time_rel": 0.4309146830960882,
+        "n_crossings": 3956
+      }
+    },
+    {
+      "id": 16,
+      "L_ring": 10,
+      "kind_A": "Lbar",
+      "omega_plain": "1/2",
+      "omega_sq": "1/2",
+      "N_plain_theory": 1.0,
+      "t_plain_theory": 1.0,
+      "indep_plain": {
+        "L_mean": 63.986161177750816,
+        "L_rel": 0.9997837684023565,
+        "N_meas": 1.0060813768777597,
+        "link_time_rel": 0.9919475052768291,
+        "n_crossings": 3916
+      },
+      "consec_plain": {
+        "L_mean": 51.19999749840523,
+        "L_rel": 0.7999999609125817,
+        "N_meas": 1.5472263568024616,
+        "link_time_rel": 0.5244826576225196,
+        "n_crossings": 3956
+      },
+      "N_sq_theory": 1.0,
+      "t_sq_theory": 1.0,
+      "indep_sq": {
+        "L_mean": 63.986161177750816,
+        "L_rel": 0.9997837684023565,
+        "N_meas": 1.0060813768777597,
+        "link_time_rel": 0.9919475052768291,
+        "n_crossings": 3916
+      }
+    },
+    {
+      "id": 17,
+      "L_ring": 5,
+      "kind_A": "nu^c/singlet",
+      "omega_plain": "2/5",
+      "omega_sq": "2/5",
+      "N_plain_theory": 1.4999999999999998,
+      "t_plain_theory": 0.4266666666666668,
+      "indep_plain": {
+        "L_mean": 41.129740209383485,
+        "L_rel": 0.642652190771617,
+        "N_meas": 1.5081614529262404,
+        "link_time_rel": 0.4289233743512588,
+        "n_crossings": 3962
+      },
+      "consec_plain": {
+        "L_mean": 0.0,
+        "rate_place": 0.0,
+        "link_time_rel": Infinity,
+        "N_meas": 0.0
+      },
+      "N_sq_theory": 1.4999999999999998,
+      "t_sq_theory": 0.4266666666666668,
+      "indep_sq": {
+        "L_mean": 41.129740209383485,
+        "L_rel": 0.642652190771617,
+        "N_meas": 1.5081614529262404,
+        "link_time_rel": 0.4289233743512588,
+        "n_crossings": 3962
+      }
+    },
+    {
+      "id": 18,
+      "L_ring": 10,
+      "kind_A": "L",
+      "omega_plain": "1/2",
+      "omega_sq": "1/2",
+      "N_plain_theory": 1.0,
+      "t_plain_theory": 1.0,
+      "indep_plain": {
+        "L_mean": 64.28895670990256,
+        "L_rel": 1.0045149485922276,
+        "N_meas": 1.0086430099188233,
+        "link_time_rel": 0.9966809374303521,
+        "n_crossings": 3926
+      },
+      "consec_plain": {
+        "L_mean": 51.20000500318953,
+        "L_rel": 0.8000000781748364,
+        "N_meas": 1.504319003364645,
+        "link_time_rel": 0.5280824097204655,
+        "n_crossings": 3953
+      },
+      "N_sq_theory": 1.0,
+      "t_sq_theory": 1.0,
+      "indep_sq": {
+        "L_mean": 64.28895670990256,
+        "L_rel": 1.0045149485922276,
+        "N_meas": 1.0086430099188233,
+        "link_time_rel": 0.9966809374303521,
+        "n_crossings": 3926
+      }
+    },
+    {
+      "id": 19,
+      "L_ring": 5,
+      "kind_A": "nu^c/singlet",
+      "omega_plain": "2/5",
+      "omega_sq": "2/5",
+      "N_plain_theory": 1.4999999999999998,
+      "t_plain_theory": 0.4266666666666668,
+      "indep_plain": {
+        "L_mean": 40.577553190158724,
+        "L_rel": 0.6340242685962301,
+        "N_meas": 1.5709214624323007,
+        "link_time_rel": 0.40380142581078315,
+        "n_crossings": 3968
+      },
+      "consec_plain": {
+        "L_mean": 0.0,
+        "rate_place": 0.0,
+        "link_time_rel": Infinity,
+        "N_meas": 0.0
+      },
+      "N_sq_theory": 1.4999999999999998,
+      "t_sq_theory": 0.4266666666666668,
+      "indep_sq": {
+        "L_mean": 40.577553190158724,
+        "L_rel": 0.6340242685962301,
+        "N_meas": 1.5709214624323007,
+        "link_time_rel": 0.40380142581078315,
+        "n_crossings": 3968
+      }
+    },
+    {
+      "id": 20,
+      "L_ring": 3,
+      "kind_A": "gluon",
+      "omega_plain": "2/3",
+      "omega_sq": "2/3",
+      "N_plain_theory": 0.5000000000000001,
+      "t_plain_theory": 3.5555555555555545,
+      "indep_plain": {
+        "L_mean": 113.53347258877534,
+        "L_rel": 1.7739605091996147,
+        "N_meas": 0.5091245669114061,
+        "link_time_rel": 3.45800272897006,
+        "n_crossings": 3722
+      },
+      "consec_plain": {
+        "L_mean": 85.33333500106318,
+        "L_rel": 1.3333333593916121,
+        "N_meas": 0.9692579019124692,
+        "link_time_rel": 1.3760603733817398,
+        "n_crossings": 3867
+      },
+      "N_sq_theory": 0.5000000000000001,
+      "t_sq_theory": 3.5555555555555545,
+      "indep_sq": {
+        "L_mean": 113.53347258877534,
+        "L_rel": 1.7739605091996147,
+        "N_meas": 0.5091245669114061,
+        "link_time_rel": 3.45800272897006,
+        "n_crossings": 3722
+      }
+    },
+    {
+      "id": 21,
+      "L_ring": 3,
+      "kind_A": "gluon",
+      "omega_plain": "2/3",
+      "omega_sq": "2/3",
+      "N_plain_theory": 0.5000000000000001,
+      "t_plain_theory": 3.5555555555555545,
+      "indep_plain": {
+        "L_mean": 113.61818659395365,
+        "L_rel": 1.7752841655305258,
+        "N_meas": 0.5203317114660596,
+        "link_time_rel": 3.4262938678485257,
+        "n_crossings": 3782
+      },
+      "consec_plain": {
+        "L_mean": 85.33333500106318,
+        "L_rel": 1.3333333593916121,
+        "N_meas": 0.978223617556192,
+        "link_time_rel": 1.3573680732898432,
+        "n_crossings": 3873
+      },
+      "N_sq_theory": 0.5000000000000001,
+      "t_sq_theory": 3.5555555555555545,
+      "indep_sq": {
+        "L_mean": 113.61818659395365,
+        "L_rel": 1.7752841655305258,
+        "N_meas": 0.5203317114660596,
+        "link_time_rel": 3.4262938678485257,
+        "n_crossings": 3782
+      }
+    },
+    {
+      "id": 22,
+      "L_ring": 2,
+      "kind_A": "W",
+      "omega_plain": "1",
+      "omega_sq": "1",
+      "N_plain_theory": 0.0,
+      "t_plain_theory": Infinity,
+      "indep_plain": {
+        "L_mean": 256.0,
+        "rate_place": 0.0,
+        "link_time_rel": Infinity,
+        "N_meas": 0.0
+      },
+      "consec_plain": {
+        "L_mean": 256.0,
+        "rate_place": 0.0,
+        "link_time_rel": Infinity,
+        "N_meas": 0.0
+      },
+      "N_sq_theory": 0.0,
+      "t_sq_theory": Infinity,
+      "indep_sq": {
+        "L_mean": 256.0,
+        "rate_place": 0.0,
+        "link_time_rel": Infinity,
+        "N_meas": 0.0
+      }
+    }
+  ],
+  "bg_plain": {
+    "L_mean": 57.75504384044829,
+    "L_rel": 0.9024225600070045,
+    "N_meas": 1.1412075197938687,
+    "link_time_rel": 0.7923148241291115,
+    "n_crossings": 3922
+  },
+  "bg_sq": {
+    "L_mean": 63.72947754193298,
+    "L_rel": 0.9957730865927028,
+    "N_meas": 1.0012783149257651,
+    "link_time_rel": 0.9918821842655254,
+    "n_crossings": 3925
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "cluster_collision_f_gas_0p85": [
+    {
+      "R_max_kpc": 100.0,
+      "peak_x_kpc": 0.0,
+      "Sigma_tot_at_gal_over_center": 0.23660347188639502,
+      "Sigma_dark_at_gal_over_center": 0.23870987330365656
+    },
+    {
+      "R_max_kpc": 300.0,
+      "peak_x_kpc": 0.0,
+      "Sigma_tot_at_gal_over_center": 0.29940103661643247,
+      "Sigma_dark_at_gal_over_center": 0.3199424186879126
+    },
+    {
+      "R_max_kpc": 600.0,
+      "peak_x_kpc": 0.0,
+      "Sigma_tot_at_gal_over_center": 0.3876936707642822,
+      "Sigma_dark_at_gal_over_center": 0.46401031905589135
+    },
+    {
+      "R_max_kpc": 1000.0,
+      "peak_x_kpc": 0.0,
+      "Sigma_tot_at_gal_over_center": 0.3940226634816452,
+      "Sigma_dark_at_gal_over_center": 0.5205463397293332
+    }
+  ],
+  "cluster_f_gas_sweep_R300": [
+    {
+      "f_gas": 0.85,
+      "peak_x_kpc": 0.0,
+      "Sigma_tot_gal_over_center": 0.29940103661643247
+    },
+    {
+      "f_gas": 0.7,
+      "peak_x_kpc": 0.0,
+      "Sigma_tot_gal_over_center": 0.4537390268169999
+    },
+    {
+      "f_gas": 0.5,
+      "peak_x_kpc": 0.0,
+      "Sigma_tot_gal_over_center": 0.7755226330500417
+    },
+    {
+      "f_gas": 0.3,
+      "peak_x_kpc": -328.125,
+      "Sigma_tot_gal_over_center": 1.4031100677451835
+    },
+    {
+      "f_gas": 0.15,
+      "peak_x_kpc": -328.125,
+      "Sigma_tot_gal_over_center": 2.4819235170930276
+    }
+  ],
+  "microlensing_tau_note": {
+    "tau_point_source_for_fstar1": 5e-07,
+    "eros_limit_f_max_mem": 0.08,
+    "point_source_overshoot_if_stellar_halo": 12.5
+  },
+  "microlensing_vs_N": [
+    {
+      "N_eff": 7,
+      "w_n": 0.7714285714285715,
+      "M_eff_Msun": 0.38571428571428573,
+      "R_E_LMC_m": 937550542198.9248,
+      "t_E_LMC_days": 49.32399737999394,
+      "rho_src_LMC": 0.0003711799890636329,
+      "rho_src_M31": 9.834523622591614e-05,
+      "finite_source_suppressed_M31": false,
+      "finite_source_suppressed_LMC": false
+    },
+    {
+      "N_eff": 15,
+      "w_n": 0.36000000000000004,
+      "M_eff_Msun": 0.18000000000000002,
+      "R_E_LMC_m": 640468949767.4073,
+      "t_E_LMC_days": 33.694704848874544,
+      "rho_src_LMC": 0.0005433518676063526,
+      "rho_src_M31": 0.00014396268481051843,
+      "finite_source_suppressed_M31": false,
+      "finite_source_suppressed_LMC": false
+    },
+    {
+      "N_eff": 100,
+      "w_n": 0.054000000000000006,
+      "M_eff_Msun": 0.027000000000000003,
+      "R_E_LMC_m": 248052557621.21228,
+      "t_E_LMC_days": 13.049903073506538,
+      "rho_src_LMC": 0.0014029284895800676,
+      "rho_src_M31": 0.0003717100538309636,
+      "finite_source_suppressed_M31": false,
+      "finite_source_suppressed_LMC": false
+    },
+    {
+      "N_eff": 1000,
+      "w_n": 0.0054,
+      "M_eff_Msun": 0.0027000000000000006,
+      "R_E_LMC_m": 78441106151.31894,
+      "t_E_LMC_days": 4.126741695671241,
+      "rho_src_LMC": 0.004436449421412814,
+      "rho_src_M31": 0.001175450399289642,
+      "finite_source_suppressed_M31": false,
+      "finite_source_suppressed_LMC": false
+    },
+    {
+      "N_eff": 1000000.0,
+      "w_n": 5.4e-06,
+      "M_eff_Msun": 2.7e-06,
+      "R_E_LMC_m": 2480525576.212123,
+      "t_E_LMC_days": 0.13049903073506539,
+      "rho_src_LMC": 0.14029284895800676,
+      "rho_src_M31": 0.03717100538309636,
+      "finite_source_suppressed_M31": false,
+      "finite_source_suppressed_LMC": false
+    },
+    {
+      "N_eff": 10000000000.0,
+      "w_n": 5.4e-10,
+      "M_eff_Msun": 2.7e-10,
+      "R_E_LMC_m": 24805255.762121234,
+      "t_E_LMC_days": 0.001304990307350654,
+      "rho_src_LMC": 14.029284895800672,
+      "rho_src_M31": 3.717100538309636,
+      "finite_source_suppressed_M31": true,
+      "finite_source_suppressed_LMC": true
+    },
+    {
+      "N_eff": 1000000000000.0,
+      "w_n": 5.4000000000000004e-12,
+      "M_eff_Msun": 2.7000000000000002e-12,
+      "R_E_LMC_m": 2480525.576212123,
+      "t_E_LMC_days": 0.00013049903073506538,
+      "rho_src_LMC": 140.29284895800674,
+      "rho_src_M31": 37.171005383096364,
+      "finite_source_suppressed_M31": true,
+      "finite_source_suppressed_LMC": true
+    },
+    {
+      "N_eff": 100000000000000.0,
+      "w_n": 5.4000000000000003e-14,
+      "M_eff_Msun": 2.7000000000000002e-14,
+      "R_E_LMC_m": 248052.55762121233,
+      "t_E_LMC_days": 1.304990307350654e-05,
+      "rho_src_LMC": 1402.9284895800672,
+      "rho_src_M31": 371.7100538309636,
+      "finite_source_suppressed_M31": true,
+      "finite_source_suppressed_LMC": true
+    }
+  ]
+}

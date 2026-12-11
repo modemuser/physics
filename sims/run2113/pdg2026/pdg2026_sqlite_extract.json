@@ -1,0 +1,352 @@
+{
+  "d": {
+    "pdgid": "Q001M",
+    "val": 4.7,
+    "ep": 0.07,
+    "en": 0.07,
+    "text": "4.70+-0.07",
+    "unit": "MeV",
+    "comment": null,
+    "limit_type": null
+  },
+  "u": {
+    "pdgid": "Q002M",
+    "val": 2.16,
+    "ep": 0.07,
+    "en": 0.07,
+    "text": "2.16+-0.07",
+    "unit": "MeV",
+    "comment": null,
+    "limit_type": null
+  },
+  "s": {
+    "pdgid": "Q003M",
+    "val": 92.9,
+    "ep": 0.7,
+    "en": 0.7,
+    "text": "92.9 +-0.7",
+    "unit": "MeV",
+    "comment": null,
+    "limit_type": null
+  },
+  "c": {
+    "pdgid": "Q004M",
+    "val": 1.2729,
+    "ep": 0.0045,
+    "en": 0.0045,
+    "text": "1.2729+-0.0045",
+    "unit": "GeV",
+    "comment": null,
+    "limit_type": null
+  },
+  "mc_ms": {
+    "pdgid": "Q004MSR",
+    "val": 11.761,
+    "ep": 0.047,
+    "en": 0.047,
+    "text": "11.761+-0.047",
+    "unit": "",
+    "comment": null,
+    "limit_type": null
+  },
+  "mb_mc": {
+    "pdgid": "Q004MBR",
+    "val": 4.58,
+    "ep": 0.01,
+    "en": 0.01,
+    "text": "4.58+-0.01",
+    "unit": "",
+    "comment": null,
+    "limit_type": null
+  },
+  "mb_sub_mc": {
+    "pdgid": "Q004MDB",
+    "val": 3.45,
+    "ep": 0.05,
+    "en": 0.05,
+    "text": "3.45+-0.05",
+    "unit": "GeV",
+    "comment": null,
+    "limit_type": null
+  },
+  "b": {
+    "pdgid": "Q005M",
+    "val": 4.186,
+    "ep": 0.006,
+    "en": 0.006,
+    "text": "4.186+-0.006",
+    "unit": "GeV",
+    "comment": null,
+    "limit_type": null
+  },
+  "mb_ms": {
+    "pdgid": "Q005A00",
+    "val": 53.87683811928053,
+    "ep": 0.1172418913691991,
+    "en": 0.1172418913691991,
+    "text": "53.88+-0.12",
+    "unit": "",
+    "comment": null,
+    "limit_type": null
+  },
+  "t_dir": {
+    "pdgid": "Q007TP",
+    "val": 172.6035595874743,
+    "ep": 0.2713750020275726,
+    "en": 0.273047806741856,
+    "text": "172.60+-0.27",
+    "unit": "GeV",
+    "comment": null,
+    "limit_type": null
+  },
+  "t_xsec_ms": {
+    "pdgid": "Q007TP2",
+    "val": 162.5002846980492,
+    "ep": 2.13161370878598,
+    "en": 1.5324334305524,
+    "text": "162.5+2.1-1.5",
+    "unit": "GeV",
+    "comment": null,
+    "limit_type": null
+  },
+  "t_xsec_pole": {
+    "pdgid": "Q007TP4",
+    "val": 172.054218792374,
+    "ep": 0.6140864470014742,
+    "en": 0.5896776206425237,
+    "text": "172.1+-0.6",
+    "unit": "GeV",
+    "comment": null,
+    "limit_type": null
+  },
+  "mbar": {
+    "pdgid": "Q123MR4",
+    "val": 3.49,
+    "ep": 0.07,
+    "en": 0.07,
+    "text": "3.49+-0.07",
+    "unit": "MeV",
+    "comment": null,
+    "limit_type": null
+  },
+  "mu_md": {
+    "pdgid": "Q123MR0",
+    "val": 0.462,
+    "ep": 0.02,
+    "en": 0.02,
+    "text": "0.462+-0.020",
+    "unit": "",
+    "comment": null,
+    "limit_type": null
+  },
+  "ms_md": {
+    "pdgid": "Q123MR1",
+    "val": null,
+    "ep": null,
+    "en": null,
+    "text": "17 -- 22",
+    "unit": "",
+    "comment": null,
+    "limit_type": "R"
+  },
+  "ms_mbar": {
+    "pdgid": "Q123MR5",
+    "val": 27.33,
+    "ep": 0.18,
+    "en": 0.14,
+    "text": "27.33+0.18-0.14",
+    "unit": "",
+    "comment": null,
+    "limit_type": null
+  },
+  "e": {
+    "pdgid": "S003M",
+    "val": 0.51099895069,
+    "ep": 1.6e-10,
+    "en": 1.6e-10,
+    "text": "0.51099895069+-0.00000000016",
+    "unit": "MeV",
+    "comment": null,
+    "limit_type": null
+  },
+  "mu": {
+    "pdgid": "S004M",
+    "val": 105.6583755,
+    "ep": 2.3e-06,
+    "en": 2.3e-06,
+    "text": "105.6583755+-0.0000023",
+    "unit": "MeV",
+    "comment": null,
+    "limit_type": null
+  },
+  "tau": {
+    "pdgid": "S035M",
+    "val": 1776.93246513409,
+    "ep": 0.08491495391323055,
+    "en": 0.08758019173411406,
+    "text": "1776.93+-0.09",
+    "unit": "MeV",
+    "comment": null,
+    "limit_type": null
+  },
+  "MW": {
+    "pdgid": "S043M",
+    "val": 80.3625,
+    "ep": 0.0077,
+    "en": 0.0077,
+    "text": "80.3625 +-0.0077",
+    "unit": "GeV",
+    "comment": "(LHC-TeVatron M_{{W}} Working Group)",
+    "limit_type": null
+  },
+  "MZ": {
+    "pdgid": "S044M",
+    "val": 91.18787329722134,
+    "ep": 0.00196689903262915,
+    "en": 0.00196689903262915,
+    "text": "91.1879+-0.0020",
+    "unit": "GeV",
+    "comment": null,
+    "limit_type": null
+  },
+  "GamZ": {
+    "pdgid": "S044W",
+    "val": 2.4955,
+    "ep": 0.0023,
+    "en": 0.0023,
+    "text": "2.4955+-0.0023",
+    "unit": "GeV",
+    "comment": null,
+    "limit_type": null
+  },
+  "s2_eff": {
+    "pdgid": "S044SEF",
+    "val": 0.2314834432284872,
+    "ep": 0.0001212598341381319,
+    "en": 0.0001212598341381319,
+    "text": "0.23148+-0.00012",
+    "unit": "",
+    "comment": null,
+    "limit_type": null
+  },
+  "MH": {
+    "pdgid": "S126M",
+    "val": 125.1309438281615,
+    "ep": 0.111721447765488,
+    "en": 0.111721447765488,
+    "text": "125.13+-0.11",
+    "unit": "GeV",
+    "comment": null,
+    "limit_type": null
+  },
+  "N_nu": {
+    "pdgid": "S007NE",
+    "val": 2.9963,
+    "ep": 0.0074,
+    "en": 0.0074,
+    "text": "2.996+-0.007",
+    "unit": "",
+    "comment": null,
+    "limit_type": null
+  },
+  "N_nu_inv": {
+    "pdgid": "S007NI",
+    "val": 2.924311348253774,
+    "ep": 0.05292751590865721,
+    "en": 0.05292751590865721,
+    "text": "2.92+-0.05",
+    "unit": "",
+    "comment": null,
+    "limit_type": null
+  },
+  "m_nu_e_bar": {
+    "pdgid": "S066MAE",
+    "val": 0.45,
+    "ep": 0.0,
+    "en": 0.0,
+    "text": "<0.45",
+    "unit": "eV",
+    "comment": null,
+    "limit_type": "U"
+  },
+  "nu_s2_12": {
+    "pdgid": "S067P12",
+    "val": 0.307,
+    "ep": 0.012,
+    "en": 0.012,
+    "text": "0.307+-0.012",
+    "unit": "",
+    "comment": null,
+    "limit_type": null
+  },
+  "nu_dm2_21": {
+    "pdgid": "S067DM3",
+    "val": 7.596351811384622e-05,
+    "ep": 1.74479690711908e-06,
+    "en": 1.642293112832004e-06,
+    "text": "(7.60+-0.17)E-5",
+    "unit": "eV**2",
+    "comment": null,
+    "limit_type": null
+  },
+  "nu_s2_23_NO": {
+    "pdgid": "S067P23",
+    "val": 0.5332766370629638,
+    "ep": 0.01760725032280703,
+    "en": 0.01939162075479745,
+    "text": "0.533+-0.018",
+    "unit": "",
+    "comment": "Assuming normal mass ordering",
+    "limit_type": null
+  },
+  "nu_s2_23_IO": {
+    "pdgid": "S067P23",
+    "val": 0.5233553166548395,
+    "ep": 0.03065884017046941,
+    "en": 0.02748916001038307,
+    "text": "0.523+0.031-0.027",
+    "unit": "",
+    "comment": "Assuming inverted mass ordering",
+    "limit_type": null
+  },
+  "nu_dm2_32_NO": {
+    "pdgid": "S067DM1",
+    "val": 0.002444797463431942,
+    "ep": 2.290034882622281e-05,
+    "en": 2.371320535729313e-05,
+    "text": "0.002445+-0.000023",
+    "unit": "eV**2",
+    "comment": "Assuming normal ordering",
+    "limit_type": null
+  },
+  "nu_dm2_32_IO": {
+    "pdgid": "S067DM1",
+    "val": -0.002516509514471402,
+    "ep": 4.004872544557284e-05,
+    "en": 4.077315199205133e-05,
+    "text": "-0.00252+-0.00004",
+    "unit": "eV**2",
+    "comment": "Assuming inverted ordering",
+    "limit_type": null
+  },
+  "nu_s2_13": {
+    "pdgid": "S067P13",
+    "val": 0.02171230090328958,
+    "ep": 0.0007443481550062476,
+    "en": 0.0007512936387519211,
+    "text": "0.0217+-0.0007",
+    "unit": "",
+    "comment": null,
+    "limit_type": null
+  },
+  "nu_delta_pi": {
+    "pdgid": "S067DEL",
+    "val": 1.207839732594692,
+    "ep": 0.1942577937618826,
+    "en": 0.165276927784777,
+    "text": "1.21+0.19-0.17",
+    "unit": "pi rad",
+    "comment": null,
+    "limit_type": null
+  }
+}

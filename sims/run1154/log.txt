@@ -1,0 +1,7 @@
+paper one's steady state in the box: residual 0.0e+00; field count eta - tau at 3 and 10 cells: 6.8218e-02 1.0024e-02
+marks the ticks that were there: budget grew 7.389 times (e^phi = 7.389)
+   (eta - tau)(eta + tau) against the start: largest departure over all cells and steps 4.3e-14 of its largest; at the end, over the start: near the matter 1.0000, at 9 to 12 cells 1.0000
+   clock against (N0 + v)/(1 + v N0): largest departure 3.0e-15
+paper one's matter: budget grew 7.389 times (e^phi = 7.389)
+   (eta - tau)(eta + tau) against the start: largest departure over all cells and steps 5.2e+01 of its largest; at the end, over the start: near the matter 40.8053, at 9 to 12 cells 28.7732
+   clock against (N0 + v)/(1 + v N0): largest departure 7.0e-01

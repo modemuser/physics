@@ -1,0 +1,120 @@
+candidates scored: 93 (C1 72, C2 18, C3 3)
+hits under W: 0
+      1027.1 max  24.67 |V| 0.2218 0.0303 0.01292 J 6.58e-05 d 0.89 | C1 K=1 t1 s10.day9 ii-b s2 real
+      1027.2 max  24.68 |V| 0.2218 0.0303 0.01292 J 6.58e-05 d 0.89 | C1 K=1 t1 s10.day9 ii-b s2 modulus
+      1047.1 max  28.69 |V| 0.2245 0.0268 0.01580 J 2.94e-05 d 0.32 | C1 K=1 t1 s10.day9 ii-b s2 complex
+      1480.0 max  28.35 |V| 0.2259 0.0209 0.00402 J 7.66e-06 d 2.71 | C1 K=1 t2 T10 ii-b s1 complex
+      1480.5 max  28.40 |V| 0.2259 0.0209 0.00400 J 7.64e-06 d 2.71 | C1 K=1 t2 T10 ii-b s1 real
+      1480.9 max  28.41 |V| 0.2259 0.0209 0.00400 J 7.64e-06 d 2.71 | C1 K=1 t2 T10 ii-b s1 modulus
+      1598.8 max  23.20 |V| 0.2257 0.0254 0.01027 J 9.91e-06 d 2.97 | C1 K=1 t2 T10 ii-a s2 complex
+      2458.7 max  37.97 |V| 0.2271 0.0195 0.00264 J 4.73e-06 d 0.43 | C1 K=1 t2 T10 ii-a s2 modulus
+   C1: best 1027.1, median 14626
+   C2: best 3228.2, median 13026
+   C3: best 18509.8, median 27365
+hits under P: 0
+      1301.6 max  23.06 |V| 0.2214 0.0423 0.00641 J 4.13e-05 d 0.78 | C1 K=1 t1 s10.day9 ii-b s2 complex
+      2843.6 max  39.85 |V| 0.2205 0.0417 0.00945 J 5.69e-05 d 0.74 | C1 K=1 t1 s10.day9 ii-b s2 real
+      2845.7 max  39.86 |V| 0.2205 0.0417 0.00946 J 5.69e-05 d 0.74 | C1 K=1 t1 s10.day9 ii-b s2 modulus
+      3341.9 max  45.03 |V| 0.2263 0.0198 0.00493 J 2.07e-05 d 1.28 | C1 K=1 t1 s10.day9 ii-b s1 real
+      3341.9 max  45.03 |V| 0.2263 0.0198 0.00493 J 2.07e-05 d 1.28 | C1 K=1 t1 s10.day9 ii-b s1 modulus
+      3341.9 max  45.03 |V| 0.2263 0.0198 0.00493 J 2.07e-05 d 1.28 | C1 K=1 t1 s10.day9 ii-b s1 complex
+      4548.2 max  43.38 |V| 0.2255 0.0496 0.00318 J 1.16e-05 d 0.34 | C1 K=2 t2 T10 ii-a s2 complex
+      5458.7 max  49.61 |V| 0.2259 0.0216 0.00318 J 5.45e-06 d 0.37 | C1 K=1 t2 T10 ii-a s2 real
+   C1: best 1301.6, median 33483
+   C2: best 10228.1, median 33664
+   C3: best 72480.2, median 90303
+
+shape on the up triangle (relative to the root at rest): |phi(-1)|, |phi(1)|, fold = |phi(1)| + |phi(-1)| - 2, odd = |phi(1)| - |phi(-1)|, max |arg|; needed (run 1783 median): 0.998, 0.973, fold -0.029, odd -0.025, |arg| 0.02-0.05
+    0.9477  0.9451 fold -0.1072 odd -0.0026 | down F=3,2,1: 0.8241 0.8241 0.9504 | max|arg| 0.000 | F-consistent 0.00531 | C1 K=1 t1 s10.day9 ii-b s2 real
+    0.9477  0.9452 fold -0.1071 odd -0.0026 | down F=3,2,1: 0.8241 0.8241 0.9505 | max|arg| 0.000 | F-consistent 0.00532 | C1 K=1 t1 s10.day9 ii-b s2 modulus
+    0.9477  0.9452 fold -0.1071 odd -0.0026 | down F=3,2,1: 0.8241 0.8241 0.9505 | max|arg| 0.009 | F-consistent 0.00538 | C1 K=1 t1 s10.day9 ii-b s2 complex
+    1.2219  1.0159 fold +0.2378 odd -0.2060 | down F=3,2,1: 1.3904 1.3562 1.4749 | max|arg| 0.003 | F-consistent 0.459 | C1 K=1 t2 T10 ii-b s1 complex
+    1.2219  1.0159 fold +0.2378 odd -0.2060 | down F=3,2,1: 1.3904 1.3562 1.4749 | max|arg| 0.000 | F-consistent 0.459 | C1 K=1 t2 T10 ii-b s1 real
+    1.2219  1.0159 fold +0.2378 odd -0.2060 | down F=3,2,1: 1.3904 1.3562 1.4749 | max|arg| 0.000 | F-consistent 0.459 | C1 K=1 t2 T10 ii-b s1 modulus
+    1.2256  1.0184 fold +0.2439 odd -0.2072 | down F=3,2,1: 1.2293 1.2093 1.3279 | max|arg| 0.022 | F-consistent 0.31 | C1 K=1 t2 T10 ii-a s2 complex
+    1.2256  1.0184 fold +0.2439 odd -0.2072 | down F=3,2,1: 1.2293 1.2093 1.3279 | max|arg| 0.000 | F-consistent 0.31 | C1 K=1 t2 T10 ii-a s2 modulus
+    1.0014  0.9887 fold -0.0100 odd -0.0127 | down F=3,2,1: 1.0034 0.9918 1.0087 | max|arg| 0.018 | F-consistent 0.0201 | C1 K=1 t1 s10.day9 ii-a s1 complex
+    1.0014  0.9887 fold -0.0100 odd -0.0127 | down F=3,2,1: 1.0034 0.9918 1.0087 | max|arg| 0.018 | F-consistent 0.0201 | C1 K=1 t1 s10.day9 ii-a s2 complex
+    1.0274  1.0017 fold +0.0291 odd -0.0257 | down F=3,2,1: 1.0577 1.0560 1.0955 | max|arg| 0.024 | F-consistent 0.0967 | C1 K=2 t2 T10 ii-a s2 complex
+    1.2221  1.1452 fold +0.3673 odd -0.0768 | down F=3,2,1: 1.1447 1.0039 1.1452 | max|arg| 0.524 | F-consistent 1.2e-15 | C2 E10 frame 0 (b) sum q/(1 - e^{i th})
+    1.0274  1.0017 fold +0.0291 odd -0.0257 | down F=3,2,1: 1.0577 1.0560 1.0955 | max|arg| 0.000 | F-consistent 0.0938 | C1 K=2 t2 T10 ii-a s2 modulus
+    1.0274  1.0016 fold +0.0290 odd -0.0258 | down F=3,2,1: 1.0568 1.0553 1.0940 | max|arg| 0.000 | F-consistent 0.0924 | C1 K=2 t2 T10 ii-a s2 real
+    0.9897  0.9891 fold -0.0212 odd -0.0006 | down F=3,2,1: 0.9551 0.9863 0.9892 | max|arg| 0.016 | F-consistent 0.000139 | C1 K=2 t1 s10.day9 ii-b s2 complex
+    1.3253  1.1713 fold +0.4967 odd -0.1540 | down F=3,2,1: 1.1378 0.9851 1.1713 | max|arg| 0.431 | F-consistent 2.02e-15 | C2 E12 frame 0 (b) sum q/(1 - e^{i th})
+    1.2291  1.0156 fold +0.2447 odd -0.2135 | down F=3,2,1: 1.2330 1.2153 1.3226 | max|arg| 0.000 | F-consistent 0.307 | C1 K=1 t2 T10 ii-a s2 real
+    1.0044  1.0019 fold +0.0063 odd -0.0024 | down F=3,2,1: 0.8858 0.8858 1.0048 | max|arg| 0.000 | F-consistent 0.00287 | C1 K=1 t1 s10.day9 ii-b s1 complex
+    1.0044  1.0019 fold +0.0063 odd -0.0024 | down F=3,2,1: 0.8858 0.8858 1.0048 | max|arg| 0.000 | F-consistent 0.00287 | C1 K=1 t1 s10.day9 ii-b s1 modulus
+    1.0044  1.0019 fold +0.0063 odd -0.0024 | down F=3,2,1: 0.8858 0.8858 1.0048 | max|arg| 0.000 | F-consistent 0.00287 | C1 K=1 t1 s10.day9 ii-b s1 real
+    0.9535  1.2231 fold +0.1767 odd +0.2696 | down F=3,2,1: 3.9662 2.7189 1.4139 | max|arg| 1.008 | F-consistent 0.644 | C2 E10 level F (a) sum e^{i th} q
+    1.0089  1.0083 fold +0.0172 odd -0.0006 | down F=3,2,1: 0.9736 1.0254 1.0080 | max|arg| 0.000 | F-consistent 0.000296 | C1 K=2 t1 s10.day9 ii-b s1 real
+    1.0089  1.0083 fold +0.0172 odd -0.0006 | down F=3,2,1: 0.9736 1.0254 1.0080 | max|arg| 0.000 | F-consistent 0.000296 | C1 K=2 t1 s10.day9 ii-b s1 complex
+    1.0089  1.0083 fold +0.0172 odd -0.0006 | down F=3,2,1: 0.9736 1.0254 1.0080 | max|arg| 0.000 | F-consistent 0.000296 | C1 K=2 t1 s10.day9 ii-b s1 modulus
+    1.1452  2.2771 fold +1.4223 odd +1.1319 | down F=3,2,1: 7.0423 3.5302 2.0408 | max|arg| 0.562 | F-consistent 0.387 | C2 E10 frame F (b) sum q/(1 - e^{i th})
+    1.0782  1.9634 fold +1.0416 odd +0.8852 | down F=3,2,1: 6.5595 3.8445 2.2771 | max|arg| 0.537 | F-consistent 0.453 | C2 E10 level F (b) sum q/(1 - e^{i th})
+    1.0078  0.8316 fold -0.1606 odd -0.1761 | down F=3,2,1: 0.6912 0.8806 0.8316 | max|arg| 0.983 | F-consistent 2.9e-15 | C2 E12 frame 0 (a) sum e^{i th} q
+    1.0349  1.7571 fold +0.7920 odd +0.7222 | down F=3,2,1: 8.0817 4.5921 2.2422 | max|arg| 1.056 | F-consistent 0.506 | C2 E12 level F (a) sum e^{i th} q
+    1.1779  1.0278 fold +0.2057 odd -0.1502 | down F=3,2,1: 1.3626 1.3228 1.5021 | max|arg| 0.016 | F-consistent 0.475 | C1 K=1 t2 T10 ii-b s2 complex
+    1.1780  1.0277 fold +0.2057 odd -0.1503 | down F=3,2,1: 1.3628 1.3230 1.5023 | max|arg| 0.000 | F-consistent 0.475 | C1 K=1 t2 T10 ii-b s2 real
+    1.1779  1.0278 fold +0.2057 odd -0.1502 | down F=3,2,1: 1.3626 1.3228 1.5021 | max|arg| 0.000 | F-consistent 0.474 | C1 K=1 t2 T10 ii-b s2 modulus
+    1.1343  3.0520 fold +2.1862 odd +1.9177 | down F=3,2,1: 12.0719 6.1855 3.1162 | max|arg| 0.460 | F-consistent 0.0643 | C2 E12 level F (b) sum q/(1 - e^{i th})
+    0.9897  0.9891 fold -0.0212 odd -0.0006 | down F=3,2,1: 0.9551 0.9863 0.9892 | max|arg| 0.000 | F-consistent 0.000138 | C1 K=2 t1 s10.day9 ii-b s2 modulus
+    0.9896  0.9890 fold -0.0214 odd -0.0006 | down F=3,2,1: 0.9551 0.9861 0.9891 | max|arg| 0.000 | F-consistent 0.000138 | C1 K=2 t1 s10.day9 ii-b s2 real
+    1.0393  1.0021 fold +0.0414 odd -0.0372 | down F=3,2,1: 1.0738 1.0707 1.1030 | max|arg| 0.019 | F-consistent 0.103 | C1 K=2 t2 T10 ii-b s2 complex
+    1.6401  3.3316 fold +2.9716 odd +1.6915 | down F=3,2,1: 12.9562 6.5535 3.8704 | max|arg| 0.362 | F-consistent 0.578 | C2 E11 level F (b) sum q/(1 - e^{i th})
+    0.9299  0.7758 fold -0.2943 odd -0.1541 | down F=3,2,1: 0.6273 0.8116 0.7758 | max|arg| 0.939 | F-consistent 1.11e-15 | C2 E10 frame 0 (a) sum e^{i th} q
+    0.9993  0.9992 fold -0.0015 odd -0.0001 | down F=3,2,1: 1.0214 0.9995 0.9992 | max|arg| 0.006 | F-consistent 1.47e-05 | C1 K=3 t1 s10.day9 ii-b s2 complex
+    1.1713  3.7654 fold +2.9367 odd +2.5941 | down F=3,2,1: 15.6274 7.6233 3.4774 | max|arg| 0.640 | F-consistent 0.386 | C2 E12 frame F (b) sum q/(1 - e^{i th})
+    1.0480  1.0009 fold +0.0489 odd -0.0471 | down F=3,2,1: 1.0767 1.0736 1.0931 | max|arg| 0.002 | F-consistent 0.0922 | C1 K=2 t2 T10 ii-b s1 complex
+    1.0041  0.9981 fold +0.0023 odd -0.0060 | down F=3,2,1: 0.9968 0.9974 0.9992 | max|arg| 0.005 | F-consistent 0.00482 | C1 K=2 t1 s10.day9 ii-a s1 complex
+    1.0041  0.9981 fold +0.0023 odd -0.0060 | down F=3,2,1: 0.9968 0.9974 0.9992 | max|arg| 0.005 | F-consistent 0.00482 | C1 K=2 t1 s10.day9 ii-a s2 complex
+    0.9993  0.9992 fold -0.0015 odd -0.0001 | down F=3,2,1: 1.0214 0.9995 0.9992 | max|arg| 0.000 | F-consistent 1.45e-05 | C1 K=3 t1 s10.day9 ii-b s2 real
+    0.9993  0.9992 fold -0.0015 odd -0.0001 | down F=3,2,1: 1.0214 0.9995 0.9992 | max|arg| 0.000 | F-consistent 1.45e-05 | C1 K=3 t1 s10.day9 ii-b s2 modulus
+    1.0480  1.0009 fold +0.0489 odd -0.0471 | down F=3,2,1: 1.0767 1.0736 1.0931 | max|arg| 0.000 | F-consistent 0.0922 | C1 K=2 t2 T10 ii-b s1 real
+    1.0480  1.0009 fold +0.0489 odd -0.0471 | down F=3,2,1: 1.0767 1.0736 1.0931 | max|arg| 0.000 | F-consistent 0.0922 | C1 K=2 t2 T10 ii-b s1 modulus
+    1.0018  1.0018 fold +0.0036 odd -0.0001 | down F=3,2,1: 1.0232 1.0091 1.0018 | max|arg| 0.000 | F-consistent 9.01e-06 | C1 K=3 t1 s10.day9 ii-b s1 real
+    1.0018  1.0018 fold +0.0036 odd -0.0001 | down F=3,2,1: 1.0232 1.0091 1.0018 | max|arg| 0.000 | F-consistent 9.01e-06 | C1 K=3 t1 s10.day9 ii-b s1 complex
+    1.0018  1.0018 fold +0.0036 odd -0.0001 | down F=3,2,1: 1.0232 1.0091 1.0018 | max|arg| 0.000 | F-consistent 9.01e-06 | C1 K=3 t1 s10.day9 ii-b s1 modulus
+    1.0396  1.0020 fold +0.0416 odd -0.0376 | down F=3,2,1: 1.0742 1.0712 1.1035 | max|arg| 0.000 | F-consistent 0.101 | C1 K=2 t2 T10 ii-b s2 real
+    1.0393  1.0021 fold +0.0414 odd -0.0372 | down F=3,2,1: 1.0738 1.0707 1.1030 | max|arg| 0.000 | F-consistent 0.101 | C1 K=2 t2 T10 ii-b s2 modulus
+    1.0041  0.9981 fold +0.0023 odd -0.0060 | down F=3,2,1: 0.9967 0.9974 0.9992 | max|arg| 0.000 | F-consistent 0.00103 | C1 K=2 t1 s10.day9 ii-a s1 real
+    1.0041  0.9981 fold +0.0023 odd -0.0060 | down F=3,2,1: 0.9967 0.9974 0.9992 | max|arg| 0.000 | F-consistent 0.00103 | C1 K=2 t1 s10.day9 ii-a s2 real
+    1.0041  0.9981 fold +0.0023 odd -0.0060 | down F=3,2,1: 0.9968 0.9974 0.9992 | max|arg| 0.000 | F-consistent 0.00106 | C1 K=2 t1 s10.day9 ii-a s1 modulus
+    1.0041  0.9981 fold +0.0023 odd -0.0060 | down F=3,2,1: 0.9968 0.9974 0.9992 | max|arg| 0.000 | F-consistent 0.00106 | C1 K=2 t1 s10.day9 ii-a s2 modulus
+    1.6224  4.5946 fold +4.2170 odd +2.9722 | down F=3,2,1: 17.9326 8.8358 4.1913 | max|arg| 0.564 | F-consistent 0.562 | C2 E11 frame F (b) sum q/(1 - e^{i th})
+    1.0013  0.9887 fold -0.0100 odd -0.0127 | down F=3,2,1: 1.0032 0.9918 1.0087 | max|arg| 0.000 | F-consistent 0.0201 | C1 K=1 t1 s10.day9 ii-a s1 real
+    1.0013  0.9887 fold -0.0100 odd -0.0127 | down F=3,2,1: 1.0032 0.9918 1.0087 | max|arg| 0.000 | F-consistent 0.0201 | C1 K=1 t1 s10.day9 ii-a s2 real
+    1.0014  0.9887 fold -0.0100 odd -0.0127 | down F=3,2,1: 1.0034 0.9918 1.0087 | max|arg| 0.000 | F-consistent 0.0201 | C1 K=1 t1 s10.day9 ii-a s1 modulus
+    1.0014  0.9887 fold -0.0100 odd -0.0127 | down F=3,2,1: 1.0034 0.9918 1.0087 | max|arg| 0.000 | F-consistent 0.0201 | C1 K=1 t1 s10.day9 ii-a s2 modulus
+    1.0404  1.0016 fold +0.0420 odd -0.0389 | down F=3,2,1: 1.0693 1.0669 1.0890 | max|arg| 0.000 | F-consistent 0.0874 | C1 K=2 t2 T10 ii-a s1 modulus
+    1.0403  1.0015 fold +0.0418 odd -0.0388 | down F=3,2,1: 1.0689 1.0665 1.0882 | max|arg| 0.000 | F-consistent 0.0867 | C1 K=2 t2 T10 ii-a s1 real
+    1.0404  1.0016 fold +0.0420 odd -0.0389 | down F=3,2,1: 1.0693 1.0669 1.0890 | max|arg| 0.019 | F-consistent 0.0894 | C1 K=2 t2 T10 ii-a s1 complex
+    1.0076  1.0000 fold +0.0077 odd -0.0076 | down F=3,2,1: 1.0136 1.0129 1.0157 | max|arg| 0.001 | F-consistent 0.0157 | C1 K=3 t2 T10 ii-b s1 complex
+    1.0076  1.0000 fold +0.0077 odd -0.0076 | down F=3,2,1: 1.0136 1.0129 1.0157 | max|arg| 0.000 | F-consistent 0.0157 | C1 K=3 t2 T10 ii-b s1 modulus
+    1.0076  1.0000 fold +0.0077 odd -0.0076 | down F=3,2,1: 1.0136 1.0129 1.0157 | max|arg| 0.000 | F-consistent 0.0157 | C1 K=3 t2 T10 ii-b s1 real
+    1.0051  1.0002 fold +0.0053 odd -0.0049 | down F=3,2,1: 1.0119 1.0113 1.0133 | max|arg| 0.004 | F-consistent 0.0137 | C1 K=3 t2 T10 ii-a s1 complex
+    1.0051  1.0002 fold +0.0053 odd -0.0049 | down F=3,2,1: 1.0119 1.0113 1.0133 | max|arg| 0.000 | F-consistent 0.0131 | C1 K=3 t2 T10 ii-a s1 modulus
+    1.0051  1.0002 fold +0.0053 odd -0.0049 | down F=3,2,1: 1.0119 1.0113 1.0133 | max|arg| 0.000 | F-consistent 0.0131 | C1 K=3 t2 T10 ii-a s1 real
+    1.0014  0.9996 fold +0.0010 odd -0.0018 | down F=3,2,1: 0.9989 0.9993 0.9996 | max|arg| 0.002 | F-consistent 0.00274 | C1 K=3 t1 s10.day9 ii-a s1 complex
+    1.0014  0.9996 fold +0.0010 odd -0.0018 | down F=3,2,1: 0.9989 0.9993 0.9996 | max|arg| 0.002 | F-consistent 0.00274 | C1 K=3 t1 s10.day9 ii-a s2 complex
+    1.0014  0.9996 fold +0.0010 odd -0.0018 | down F=3,2,1: 0.9989 0.9993 0.9996 | max|arg| 0.000 | F-consistent 3.29e-05 | C1 K=3 t1 s10.day9 ii-a s1 modulus
+    1.0014  0.9996 fold +0.0010 odd -0.0018 | down F=3,2,1: 0.9989 0.9993 0.9996 | max|arg| 0.000 | F-consistent 3.29e-05 | C1 K=3 t1 s10.day9 ii-a s2 modulus
+    1.0014  0.9996 fold +0.0010 odd -0.0018 | down F=3,2,1: 0.9989 0.9993 0.9996 | max|arg| 0.000 | F-consistent 2.36e-05 | C1 K=3 t1 s10.day9 ii-a s1 real
+    1.0014  0.9996 fold +0.0010 odd -0.0018 | down F=3,2,1: 0.9989 0.9993 0.9996 | max|arg| 0.000 | F-consistent 2.36e-05 | C1 K=3 t1 s10.day9 ii-a s2 real
+    1.0058  1.0002 fold +0.0060 odd -0.0057 | down F=3,2,1: 1.0117 1.0113 1.0157 | max|arg| 0.005 | F-consistent 0.0167 | C1 K=3 t2 T10 ii-b s2 complex
+    1.0058  1.0002 fold +0.0060 odd -0.0057 | down F=3,2,1: 1.0117 1.0113 1.0157 | max|arg| 0.000 | F-consistent 0.0155 | C1 K=3 t2 T10 ii-b s2 modulus
+    1.0059  1.0002 fold +0.0060 odd -0.0057 | down F=3,2,1: 1.0118 1.0114 1.0157 | max|arg| 0.000 | F-consistent 0.0156 | C1 K=3 t2 T10 ii-b s2 real
+    1.0041  1.0002 fold +0.0043 odd -0.0039 | down F=3,2,1: 1.0096 1.0093 1.0129 | max|arg| 0.005 | F-consistent 0.0135 | C1 K=3 t2 T10 ii-a s2 complex
+    0.8929  0.8929 fold -0.2141 odd +0.0000 | down F=3,2,1: 0.1246 0.6104 0.8929 | max|arg| 0.662 | F-consistent 0 | C3 (c) |f|<=1, z^f
+    1.0041  1.0002 fold +0.0043 odd -0.0039 | down F=3,2,1: 1.0096 1.0093 1.0129 | max|arg| 0.000 | F-consistent 0.0128 | C1 K=3 t2 T10 ii-a s2 modulus
+    1.0041  1.0002 fold +0.0042 odd -0.0039 | down F=3,2,1: 1.0096 1.0093 1.0128 | max|arg| 0.000 | F-consistent 0.0127 | C1 K=3 t2 T10 ii-a s2 real
+    1.3569  3.3673 fold +2.7242 odd +2.0105 | down F=3,2,1: 13.3487 6.7514 3.2897 | max|arg| 1.396 | F-consistent 0.841 | C2 E11 frame F (a) sum e^{i th} q
+    0.7758  1.4139 fold +0.1898 odd +0.6381 | down F=3,2,1: 3.9859 2.2917 1.3714 | max|arg| 1.066 | F-consistent 0.497 | C2 E10 frame F (a) sum e^{i th} q
+    0.8316  2.1126 fold +0.9443 odd +1.2810 | down F=3,2,1: 8.8124 4.1331 1.9902 | max|arg| 1.606 | F-consistent 0.459 | C2 E12 frame F (a) sum e^{i th} q
+    1.2902  1.0280 fold +0.3182 odd -0.2621 | down F=3,2,1: 1.4515 1.4182 1.6060 | max|arg| 0.014 | F-consistent 0.578 | C1 K=1 t2 T10 ii-a s1 complex
+    1.7916  1.6224 fold +1.4141 odd -0.1692 | down F=3,2,1: 1.5966 1.4764 1.6224 | max|arg| 0.442 | F-consistent 4.52e-15 | C2 E11 frame 0 (b) sum q/(1 - e^{i th})
+    1.2904  1.0270 fold +0.3174 odd -0.2634 | down F=3,2,1: 1.4510 1.4184 1.6033 | max|arg| 0.000 | F-consistent 0.576 | C1 K=1 t2 T10 ii-a s1 real
+    1.2902  1.0280 fold +0.3182 odd -0.2621 | down F=3,2,1: 1.4515 1.4182 1.6060 | max|arg| 0.000 | F-consistent 0.578 | C1 K=1 t2 T10 ii-a s1 modulus
+    1.8152  2.2919 fold +2.1072 odd +0.4767 | down F=3,2,1: 10.2748 5.5814 3.3188 | max|arg| 0.782 | F-consistent 1.1 | C2 E11 level F (a) sum e^{i th} q
+    1.1339  1.1339 fold +0.2679 odd +0.0000 | down F=3,2,1: 0.0089 0.5000 1.1339 | max|arg| 0.000 | F-consistent 0 | C3 (a) frame 0
+    1.6380  1.3569 fold +0.9949 odd -0.2811 | down F=3,2,1: 1.1398 1.5902 1.3569 | max|arg| 1.054 | F-consistent 7.59e-15 | C2 E11 frame 0 (a) sum e^{i th} q
+    0.7991  0.7991 fold -0.4019 odd +0.0000 | down F=3,2,1: 0.1005 0.5000 0.7991 | max|arg| 0.000 | F-consistent 0 | C3 (b) |f|<=1

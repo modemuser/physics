@@ -1,0 +1,107 @@
+=== B1: WhatGivesABodyAnActiveMass ===
+Testing Rules (i), (ii), (iii) on exact E8 brackets + 3D BCC random walk
+
+=== 0. Exact 3D BCC Lattice Green's Function ===
+  G_0 (Fourier N=200)   = 1.3904226238
+  G_0 (exact Gamma^4)   = 1.3932039297
+  G_0 - 1               = 0.3932039297
+  3*G_0 - 1 (depletion) = 3.1796117891
+  G = 24/(pi^2(3G0-1))  = 0.7647815421  (compare CRY-582: 0.764759...)
+
+=== 1. Rule (i): Unitary swap M(m) and E8 bracket a + b = c ===
+  (i-a) M(m) = cos(m)I - i sin(m)X16 unitarity error ||M^H M - I||_max = 6.66e-16
+  (i-a) 3D BCC steady state (L=45) with symmetric swap at origin (m=0.7):
+        species 0 at origin = 0.565102, species 1 at origin = 0.434898
+        max |n_0(x) + n_1(x) - 1| across entire box = 4.44e-16  => M = 0 (exact!)
+  (i-b) E8 root bracket degrees across all 240 roots:
+        distinct |{b in Phi : a + b in Phi}| = [56]
+        distinct |{b in Phi : a - b in Phi}| = [56]
+        Partner species mix DOES depend on body root (samples):
+          RA dbar: total=56, partners={'dbar': 6, 'ubar(u)': 6, 'Q': 8, 'e^c': 2, 'nu^c/singlet': 6, 'Lbar': 6, 'Qbar': 6, 'd^c': 8, 'u^c': 2, 'X': 2, 'L': 2, 'gluon': 2}
+          RA d^c: total=56, partners={'u^c': 6, 'd^c': 6, 'Qbar': 8, 'ubar(u)': 2, 'dbar': 8, 'Q': 6, 'L': 6, 'nu^c/singlet': 6, 'ebar': 2, 'Lbar': 2, 'X': 2, 'gluon': 2}
+          RA L: total=56, partners={'d^c': 9, 'ubar(u)': 6, 'e^c': 3, 'L': 3, 'Qbar': 6, 'Q': 9, 'Lbar': 7, 'X': 3, 'dbar': 3, 'nu^c/singlet': 6, 'W': 1}
+          RA Lbar: total=56, partners={'Qbar': 9, 'Q': 6, 'Lbar': 3, 'ebar': 3, 'u^c': 6, 'dbar': 9, 'nu^c/singlet': 6, 'd^c': 3, 'X': 3, 'L': 7, 'W': 1}
+          RA u^c: total=56, partners={'d^c': 12, 'Lbar': 8, 'e^c': 4, 'dbar': 4, 'Q': 8, 'X': 4, 'Qbar': 4, 'ubar(u)': 6, 'nu^c/singlet': 4, 'gluon': 2}
+          RA ubar(u): total=56, partners={'dbar': 12, 'Qbar': 8, 'd^c': 4, 'ebar': 4, 'L': 8, 'Q': 4, 'X': 4, 'nu^c/singlet': 4, 'u^c': 6, 'gluon': 2}
+          RB gluon: total=56, partners={'gluon': 2, 'leptoquark_3_2': 4, 'other_triplet_or_10_6': 18, '-d^c': 4, '-u^c': 4, '-u': 4, '-d': 4, 'd': 4, 'u': 4, 'u^c': 4, 'd^c': 4}
+          RB W_boson: total=56, partners={'leptoquark_3_2': 6, 'other_triplet_or_10_6': 6, '-e': 4, '-d': 12, 'u': 12, 'nu': 4, 'Higgs_10_6': 12}
+          RB leptoquark_3_2: total=56, partners={'gluon': 2, 'W_boson': 1, 'leptoquark_3_2': 3, 'other_triplet_or_10_6': 12, '-d^c': 4, '-d': 8, '-e^c': 4, 'u': 4, 'u^c': 8, 'nu': 4, 'Higgs_10_6': 6}
+          RB other_triplet_or_10_6: total=56, partners={'gluon': 2, 'leptoquark_3_2': 4, 'other_triplet_or_10_6': 18, '-u': 4, '-d': 4, '-e^c': 4, '-nu^c': 4, 'u^c': 4, 'd^c': 4, 'e': 4, 'nu': 4}
+          RB -nu: total=56, partners={'W_boson': 1, 'leptoquark_3_2': 3, 'other_triplet_or_10_6': 15, 'u': 3, 'u^c': 3, 'd^c': 3, 'e': 1, '-d': 9, '-e^c': 3, '-nu^c': 3, 'room_carrier': 3, 'nu': 3, 'Higgs_10_6': 6}
+          RB -e: total=56, partners={'W_boson': 1, 'leptoquark_3_2': 3, 'other_triplet_or_10_6': 15, 'd': 3, 'u^c': 3, 'd^c': 3, 'nu': 1, '-u': 9, '-e^c': 3, '-nu^c': 3, 'room_carrier': 3, 'e': 3, 'Higgs_10_6': 6}
+
+=== 2. Rule (ii): Horizon marks every arriving empty tick (0 -> 1 with prob q) ===
+  3D BCC Dirichlet box R=22: G_box(0) = 1.36794122 (inf limit G_0 = 1.39320393, box offset = 0.025263)
+  Check 1/rho far-field law G_box(x) vs exact continuum BCC Green's function 3 / (2*pi*rho) [wait check coeff!]:
+    axis (2, 0, 0)    rho= 2.000  G_box=0.265638  rho*G_box=0.531276  rho*(G_box + 1/(2*pi*R?))=0.560214
+    face (2, 2, 0)    rho= 2.828  G_box=0.204336  rho*G_box=0.577950  rho*(G_box + 1/(2*pi*R?))=0.618874
+    diag (1, 1, 1)    rho= 1.732  G_box=0.367941  rho*G_box=0.637293  rho*(G_box + 1/(2*pi*R?))=0.662353
+    axis (4, 0, 0)    rho= 4.000  G_box=0.129534  rho*G_box=0.518135  rho*(G_box + 1/(2*pi*R?))=0.576010
+    face (4, 4, 0)    rho= 5.657  G_box=0.087914  rho*G_box=0.497318  rho*(G_box + 1/(2*pi*R?))=0.579165
+    diag (2, 2, 2)    rho= 3.464  G_box=0.165665  rho*G_box=0.573881  rho*(G_box + 1/(2*pi*R?))=0.624001
+    axis (6, 0, 0)    rho= 6.000  G_box=0.079443  rho*G_box=0.476657  rho*(G_box + 1/(2*pi*R?))=0.563469
+    face (6, 6, 0)    rho= 8.485  G_box=0.049934  rho*G_box=0.423704  rho*(G_box + 1/(2*pi*R?))=0.546475
+    diag (3, 3, 3)    rho= 5.196  G_box=0.099173  rho*G_box=0.515316  rho*(G_box + 1/(2*pi*R?))=0.590497
+  Verify exact continuum coefficient via finite-size scaling (G(x; R=22) - G(x; R=16) removes finite-R image 1/R!):
+    G_box(0; R=16) = 1.35849492, G_box(0; R=22) = 1.36794122 => image slope A = 0.554183 (2/pi = 0.636620)
+
+  CRY-1106 / Batch 9 W-ring bit check: <W r,theta>==0 count=126, <r,g8^-1 gamma0>==0 count=126
+    W-orbit len=15, nz(CRY1106)= 7 (om=0.4667), nz(g8_pull)= 6 (om=0.4000) | RA: dbar@(1, 3) Q=-1/3 | RB: gluon Q=0
+    W-orbit len=15, nz(CRY1106)= 7 (om=0.4667), nz(g8_pull)= 6 (om=0.4000) | RA: d^c@(1, 3) Q=1/3 | RB: gluon Q=0
+    W-orbit len=10, nz(CRY1106)= 5 (om=0.5000), nz(g8_pull)= 6 (om=0.6000) | RA: L@(1, 4) Q=-1 | RB: W_boson Q=-1
+    W-orbit len=10, nz(CRY1106)= 5 (om=0.5000), nz(g8_pull)= 6 (om=0.6000) | RA: Lbar@(1, 4) Q=1 | RB: W_boson Q=1
+    W-orbit len=15, nz(CRY1106)= 6 (om=0.4000), nz(g8_pull)=12 (om=0.8000) | RA: u^c@0 Q=-2/3 | RB: gluon Q=0
+    W-orbit len=15, nz(CRY1106)= 6 (om=0.4000), nz(g8_pull)=12 (om=0.8000) | RA: ubar(u)@0 Q=2/3 | RB: gluon Q=0
+    W-orbit len=30, nz(CRY1106)=16 (om=0.5333), nz(g8_pull)= 6 (om=0.2000) | RA: Qbar@3 Q=-2/3 | RB: leptoquark_3_2 Q=1/3
+    W-orbit len=30, nz(CRY1106)=16 (om=0.5333), nz(g8_pull)= 6 (om=0.2000) | RA: Q@1 Q=-1/3 | RB: leptoquark_3_2 Q=1/3
+    W-orbit len= 5, nz(CRY1106)= 1 (om=0.2000), nz(g8_pull)= 5 (om=1.0000) | RA: e^c@2 Q=1 | RB: leptoquark_3_2 Q=4/3
+    W-orbit len= 5, nz(CRY1106)= 1 (om=0.2000), nz(g8_pull)= 5 (om=1.0000) | RA: ebar@2 Q=-1 | RB: leptoquark_3_2 Q=-4/3
+
+  Testing the 5 candidate put-ins for marking strength q (Reading A, Reading B, and 3 generations):
+  Candidate put-in                       | J_BCC(q) = q/(1+q(G0-1)) | Tells generations apart?
+  --------------------------------------------------------------------------------------------
+  (ii-A) q prop sqrt(m_k) (e, mu, tau)   | e:0.0100 mu:0.1372 tau:0.4821 | YES (put in by hand)
+  (ii-B) q = omega_ring RA L              | vals=[0.5] -> J=0.4178 | NO (place-blind in RA)
+  (ii-B) q = omega_ring RA Lbar           | vals=[0.5] -> J=0.4178 | NO (place-blind in RA)
+  (ii-B) q = omega_ring RA Q              | vals=[0.533333] -> J=0.4409 | NO (place-blind in RA)
+  (ii-B) q = omega_ring RA Qbar           | vals=[0.533333] -> J=0.4409 | NO (place-blind in RA)
+  (ii-B) q = omega_ring RA W              | vals=[1.0] -> J=0.7178 | NO (place-blind in RA)
+  (ii-B) q = omega_ring RA X              | vals=[0.5] -> J=0.4178 | NO (place-blind in RA)
+  (ii-B) q = omega_ring RA d^c            | vals=[0.466667] -> J=0.3943 | NO (place-blind in RA)
+  (ii-B) q = omega_ring RA dbar           | vals=[0.466667] -> J=0.3943 | NO (place-blind in RA)
+  (ii-B) q = omega_ring RA e^c            | vals=[0.2] -> J=0.1854 | NO (place-blind in RA)
+  (ii-B) q = omega_ring RA ebar           | vals=[0.2] -> J=0.1854 | NO (place-blind in RA)
+  (ii-B) q = omega_ring RA gluon          | vals=[0.666667] -> J=0.5282 | NO (place-blind in RA)
+  (ii-B) q = omega_ring RA nu^c/singlet   | vals=[0.4] -> J=0.3456 | NO (place-blind in RA)
+  (ii-B) q = omega_ring RA u^c            | vals=[0.4] -> J=0.3456 | NO (place-blind in RA)
+  (ii-B) q = omega_ring RA ubar(u)        | vals=[0.4] -> J=0.3456 | NO (place-blind in RA)
+  (ii-B) q = omega_ring RB -d             | vals=[0.4, 0.466667, 0.5, 0.533333] -> J=0.3456 | Wait: check copies!
+  (ii-B) q = omega_ring RB -d^c           | vals=[0.4, 0.466667, 0.5, 0.533333, 0.666667] -> J=0.3456 | Wait: check copies!
+  (ii-B) q = omega_ring RB -e             | vals=[0.2, 0.4, 0.5] -> J=0.1854 | Wait: check copies!
+  (ii-B) q = omega_ring RB -e^c           | vals=[0.4, 0.466667, 0.5] -> J=0.3456 | Wait: check copies!
+  (ii-B) q = omega_ring RB -nu            | vals=[0.4, 0.466667, 0.5, 0.533333] -> J=0.3456 | Wait: check copies!
+  (ii-B) q = omega_ring RB -nu^c          | vals=[0.4, 0.466667, 0.5, 0.533333] -> J=0.3456 | Wait: check copies!
+  (ii-B) q = omega_ring RB -u             | vals=[0.2, 0.4, 0.466667, 0.5, 0.533333] -> J=0.1854 | Wait: check copies!
+  (ii-B) q = omega_ring RB -u^c           | vals=[0.4, 0.466667, 0.5, 0.533333, 0.666667] -> J=0.3456 | Wait: check copies!
+  (ii-B) q = omega_ring RB Higgs_10_6     | vals=[0.4, 0.466667, 0.5, 0.533333, 1.0] -> J=0.3456 | Wait: check copies!
+  (ii-B) q = omega_ring RB W_boson        | vals=[0.5] -> J=0.4178 | Wait: check copies!
+  (ii-C) q = Q^2 nu (Q=0)                | J_BCC=0.000000             | NO (all 3 gens equal Q^2)
+  (ii-C) q = Q^2 d (Q=-1/3)              | J_BCC=0.106460             | NO (all 3 gens equal Q^2)
+  (ii-C) q = Q^2 u (Q=2/3)               | J_BCC=0.378329             | NO (all 3 gens equal Q^2)
+  (ii-C) q = Q^2 e (Q=-1)                | J_BCC=0.717770             | NO (all 3 gens equal Q^2)
+  (ii-D) q = 56/240 (E8 bracket deg)     | 0.213725 (identical all)   | NO (56 for every root)
+  (ii-E) q = 1 (universal horizon)       | 1/G_0 = 0.717770         | NO (universal M)
+
+=== 3. Rule (iii): Link-coordinate shift defect at origin (g != 0) ===
+  Shift vector at origin: d = (2, 0, 0) (same BCC parity, total walker count strictly conserved):
+    delta(0,0,0) = -9.280844e-02
+    delta(+2,0,0) = +9.266141e-02, delta(-2,0,0) = -1.233257e-01
+    delta(+4,0,0) = +1.231722e-01, delta(-4,0,0) = -4.514146e-02
+    delta(+6,0,0) = +4.497452e-02, delta(-6,0,0) = -2.292377e-02
+    delta(+8,0,0) = +2.273576e-02, delta(-8,0,0) = -1.359802e-02
+    radial ratio |delta(4)|/|delta(2)|=1.3293, |delta(8)|/|delta(4)|=0.1846
+    r= 2: delta=+9.266141e-02, r*delta=+1.853228e-01, r^2*delta=+3.706456e-01
+    r= 4: delta=+1.231722e-01, r*delta=+4.926888e-01, r^2*delta=+1.970755e+00
+    r= 6: delta=+4.497452e-02, r*delta=+2.698471e-01, r^2*delta=+1.619083e+00
+    r= 8: delta=+2.273576e-02, r*delta=+1.818861e-01, r^2*delta=+1.455089e+00
+    r=10: delta=+1.337997e-02, r*delta=+1.337997e-01, r^2*delta=+1.337997e+00

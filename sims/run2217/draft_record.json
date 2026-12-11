@@ -1,0 +1,36 @@
+[
+{
+ "kind": "result",
+ "status": "computed",
+ "weight": "minor",
+ "rung": "The nucleus in units of E8",
+ "runs": [2217],
+ "see": ["CRY-2032", "CRY-2033", "CRY-2019", "CRY-2020"],
+ "lean": "",
+ "title": "BCS pairing with blocking in the walk's deformed Strutinsky sum: with the pseudo-continuum left out of the pairing (post hoc), the rare earths keep beta2 = 0.279 and the actinides 0.231 while the deformation gain falls from 13.9 / 9.1 to 6.3 / 5.1 MeV; the even-even share deformed falls from 82% to 52%, and magic nuclei are deformed in 2% of cases; blocking gives an odd-even step of 0.4 to 1.2 MeV. Over all levels (the pre-registered choice) the pairing scatters into the discretised continuum and makes Th-232 and U-234 spherical",
+ "statement": "Computed in digits (run 2217; a GUIDE). Run 2209's deformed levels (vectorised, equal to 1e-15). BCS on twofold levels in a window of round(rho~ hw(A)) levels each side of the Fermi level, with G per nucleus, kind and shape from the average-gap method: 1/G = (rho~/2) sum_pm arsinh(Omega_pm / Delta~), Delta~ = 12/sqrt(A) MeV. The correction is delta P = (E_BCS - E_sharp) - P~, with P~ = (rho~/2) sum_pm Omega_pm (Omega_pm - sqrt(Omega_pm^2 + Delta~^2)) (derived for a uniform spectrum; checked: delta P = 1/(12 rho) on equally spaced levels). Blocking: the odd nucleon sits in one of the three levels nearest the Fermi level, the lowest kept. E = c (dE_shell + dP_n + dP_p) + E_LD,def, c = 490.7 MeV per walk unit. 25-nucleus set (beta2 by beta4): rare earths Gd-Yb beta2 0.287 / 0.264 / 0.279 / 0.281 and gain 13.9 / 4.9 / 6.3 / 10.3 MeV (no pairing / constant G / constant G with bound levels only / constant gap); actinides 0.229 / 0.177 / 0.231 / 0.223 and 9.1 / 2.1 / 5.1 / 5.9; the doubly magic nuclei spherical with dP +1.4 to +3.2 MeV when bound-only. Constant G over all levels fails: the neutron Fermi level of heavy nuclei is only 0.6 to 2 MeV below zero at this unit, so the window holds tens of continuum pseudo-levels (Sn-132 neutrons P = -5.6 MeV; Th-232 at the sphere -13.0). Chart (642 even-even, beta4 = 0, 12 beta2 points): deformed 82% (none), 45% (G), 52% (Gb), 62% (constant gap); magic nuclei deformed 41% -> 2% (Gb). Odd-even staggering of E_micro (A 40-100 / 100-150 / 150-208 / >208): +0.32/+0.19/+0.13/+0.09 without pairing, +1.19/+0.90/+0.78/+0.44 (Gb), against 12/sqrt(A) = 1.4/1.1/0.9/0.8. beta4 keeps run 2209's trend.",
+ "open": "PUT IN (this run, textbook, from memory): Delta~ = 12/sqrt(A), the window hw(A), constant G by the average gap or a constant gap, blocking among 3 levels, and the bound-levels cut chosen post hoc after the continuum failure; everything runs 2206 and 2209 put in. LIMIT: the well is shallow at c_hw (heavy-nucleus neutron Fermi levels 0.6-2 MeV below zero, not about 8); plain BCS with no Lipkin-Nogami; beta4 = 0 and a coarse grid on the chart. Failed predictions: the deformed share (G 45% against 55-75%), the G shapes and gains of the actinides, and G against the constant gap within 0.05.",
+ "open_class": "limit",
+ "rope": "crystal",
+ "date": "2026-12-10",
+ "origin": "ours",
+ "rests": []
+},
+{
+ "kind": "result",
+ "status": "computed",
+ "weight": "minor",
+ "rung": "The nucleus in units of E8",
+ "runs": [2217],
+ "see": ["CRY-1869", "CRY-1912", "CRY-2021", "CRY-2022", "CRY-2033"],
+ "lean": "",
+ "title": "Whole measured chart (2540) on the walk's deformed shells with pairing and blocking: the chart without its hand shells plus one scale on the walk's term (bound-level pairing, post hoc) reaches 1.660 / 2.19 MeV, just below the chart's 1.687 / 2.213, but the half-life rank correlation falls to 0.776 against 0.859. It has one more fitted number and more put-ins. No walk-shell formula beats the chart on both binding and half-lives",
+ "statement": "Computed in digits (run 2217; a GUIDE: fits to measured binding). E_micro = E(beta_min) with BCS pairing and blocking for all 2540 measured nuclei and their neighbours (3242). Fits as run 2208: (b) and (c) on the chart's 2457 nuclei with the no-loss rule over 2540, (a) direct on all 2540; half-lives by make_nuclear_chart.lifetimes() with the clock refitted. Mean |miss| / rms MeV, then rho on 2282:\n- chart 1.687 / 2.213, 0.859;\n- textbook five 2.51 / 3.54, 0.778;\n- (a) five + s E_micro: 1.92 / 2.74, 0.791 (constant G); 1.71 / 2.44, 0.825 (bound, s = 0.92, a_p 12.6 -> 5.2); 1.73 / 2.47, 0.843 without a_p;\n- A0 2.43 / 3.20, 0.764;\n- (b) A0 + s E_micro: 2.13 / 2.78, 0.738 (G); **1.660 / 2.19, 0.776** (bound, s = 0.86, PAIR 5.252, UNIT 1.036); 1.71 / 2.28, 0.804 (constant gap, bound); with odd() removed 1.88 / 2.44, 0.847 (G bound) and 2.02 / 2.64, **0.862** (constant gap, bound);\n- (c) chart + s E_micro: 1.56 / 2.00, 0.819 (G); 1.58 / 2.04, 0.840 (bound).\nb-Gb against the chart by region (mean, signed): N or Z = 50 2.70 (+2.70) -> 2.22 (-1.00); 82 2.35 -> 1.30 (+0.10); N = 126 1.13 (-1.07) -> 1.39 (-0.20); A > 208 2.23 -> 1.19; 150-190 1.11 -> 1.03; light 16-60 2.10 -> 2.73 (-1.03); A < 16 1.64 -> 2.38; even-even over-bound by 1.03 and odd-odd under-bound by 0.62 (odd() and blocking count the odd-even step twice). Unstable nuclei called stable: 49 -> 85.",
+ "open": "FITTED: (b) 3 (PAIR, UNIT, s), one more than the chart; (a) 6 or 5. PUT IN: the chart's non-shell put-ins (push and odd ratios, 3 light links, one pair left out, BIT, P(u), S(k), the no-loss rule) minus its 6 hand-shell put-ins, plus about 20 walk-shell, deformation and pairing put-ins (runs 2206, 2209, 2217), one of them, the bound-levels cut, post hoc. So not fewer put-ins. LIMIT: half-lives worse; light nuclei worse; E_micro = 0 at 14101 unmeasured nuclei the no-loss rule reaches (no measured nucleus held from one). A lead for the chart, not an update; the chart is not changed.",
+ "open_class": "lead",
+ "rope": "crystal",
+ "date": "2026-12-10",
+ "origin": "ours",
+ "rests": []
+}
+]

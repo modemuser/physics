@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run 949 — Dirac walker fall</title>
+<style>
+:root { --bg:#fbfaf7; --fg:#1f2328; --mute:#6b7280; --line:#e5e2da; --card:#fff;
+  --c0:#2563eb; --c1:#d97706; --c2:#059669; --c3:#dc2626; --c4:#7c3aed; --ref:#9ca3af; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#16181c; --fg:#e6e6e6; --mute:#9aa0a6; --line:#2c3036;
+  --card:#1d2025; --c0:#60a5fa; --c1:#fbbf24; --c2:#34d399; --c3:#f87171; --c4:#a78bfa; --ref:#6b7280; } }
+body { background:var(--bg); color:var(--fg); font:14px/1.45 -apple-system, system-ui, sans-serif; margin:0; padding:16px; }
+h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:15px; margin:0 0 8px; }
+.mute { color:var(--mute); } .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)); gap:14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+table { border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:12.5px; }
+td, th { padding:2px 7px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+th { color:var(--mute); font-weight:600; } td:first-child, th:first-child { text-align:left; }
+.ok { color:var(--c2); font-weight:600; } .bad { color:var(--c3); font-weight:600; } .inc { color:var(--c1); font-weight:600; }
+svg text { fill:var(--mute); font-size:10px; }
+.banner { padding:8px 12px; border-radius:8px; border:1px solid var(--line); background:var(--card); margin:10px 0 14px; }
+</style>
+</head>
+<body>
+<h1>Run 949 — does a Dirac walker fall?</h1>
+<div class="mute">Lazy lattice ℤ³ field U = Q·G (M = Q/π), clock N(U), ruler L(U). Body: Dirac/Weyl walk whose gates advance at local own-tick rates (plane z = 0). Only marks (Born samples) leave each experiment. <span id="upd"></span></div>
+<div class="banner" id="status">loading…</div>
+<div class="grid">
+  <div class="card"><h2>2 · Fall from rest <span class="mute">(pre-registered: falls inward like GR; run 935 fell outward)</span></h2><div id="fall"></div></div>
+  <div class="card"><h2>Fall curves: measured D(t) / ray prediction <span class="mute">(axis, w=4)</span></h2><div id="fallplot"></div></div>
+  <div class="card"><h2>1 · Light (Weyl): deflection <span class="mute">(pre-registered 4M/b; clock only 2M/b)</span></h2><div id="light"></div></div>
+  <div class="card"><h2>3 · Orbits <span class="mute">(extended source M = 2; centroid from marks vs rays)</span></h2><div class="mute" style="font-size:12px">Not measured: the packet (δv/v ≈ 12 %) smears around the orbit and the centroid spirals in, so the apsides, "precession" and "Kepler" numbers below are artifacts of a smeared ring. What counts is the walk centroid (blue) on its own rays (orange), not on GR rays (grey).</div><div id="orbit"></div></div>
+  <div class="card"><h2>4 · Equivalence <span class="mute">(a = 48: same fall for every m, w?)</span></h2><div id="equiv"></div></div>
+  <div class="card"><h2>Tick size <span class="mute">(proper step ε per own tick)</span></h2><div id="ticks"></div></div>
+  <div class="card"><h2>5 · Leak <span class="mute">(heat events erase the direction bit at rate γ per own time)</span></h2><div id="leak"></div></div>
+  <div class="card"><h2>3D check</h2><div id="other"></div></div>
+</div>
+<script>
+const COLS = ['var(--c0)','var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
+const f = (x, d=3) => (x===null||x===undefined||Number.isNaN(x)) ? '—' : Number(x).toFixed(d);
+const V = v => v==='match' ? '<span class="ok">match</span>' : v==='fails' ? '<span class="bad">fails</span>' : v ? `<span class="inc">${v}</span>` : '';
+function plot(series, opt) {
+  const W = 480, H = 240, L = 46, R = 10, T = 10, B = 28;
+  let xs = [], ys = []; series.forEach(s => s.x.forEach((x,i) => { if (isFinite(s.y[i])) { xs.push(x); ys.push(s.y[i]); } }));
+  (opt.hlines||[]).forEach(h => ys.push(h.y)); if (!xs.length) return '';
+  let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = opt.ymin ?? Math.min(...ys), y1 = opt.ymax ?? Math.max(...ys);
+  if (y0 === y1) { y0 -= 1; y1 += 1; } const pad = 0.05*(y1-y0); y0 -= pad; y1 += pad;
+  const X = x => L + (x - x0) / (x1 - x0) * (W - L - R), Y = y => T + (1 - (y - y0) / (y1 - y0)) * (H - T - B);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">`;
+  s += `<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="var(--line)"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="var(--line)"/>`;
+  for (let k = 0; k <= 4; k++) { const yv = y0 + k*(y1-y0)/4, xv = x0 + k*(x1-x0)/4;
+    s += `<text x="${L-4}" y="${Y(yv)+3}" text-anchor="end">${yv.toPrecision(3)}</text><text x="${X(xv)}" y="${H-B+13}" text-anchor="middle">${xv.toPrecision(3)}</text>`; }
+  s += `<text x="${(L+W)/2}" y="${H-2}" text-anchor="middle">${opt.xlabel||''}</text>`;
+  (opt.hlines||[]).forEach(h => { s += `<line x1="${L}" x2="${W-R}" y1="${Y(h.y)}" y2="${Y(h.y)}" stroke="var(--ref)" stroke-dasharray="4 3"/><text x="${W-R-2}" y="${Y(h.y)-3}" text-anchor="end">${h.label}</text>`; });
+  series.forEach((sr, j) => { const c = sr.color || COLS[j % 5]; let d = '';
+    sr.x.forEach((x,i) => { if (isFinite(sr.y[i])) d += (d ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(sr.y[i]).toFixed(1); });
+    s += `<path d="${d}" fill="none" stroke="${c}" stroke-width="1.6"/>`; });
+  s += '</svg><div>' + series.map((sr,j) => `<span style="color:${sr.color||COLS[j%5]};font-size:12px;margin-right:10px">■ ${sr.label}</span>`).join('') + '</div>';
+  return s;
+}
+function fallTable(F) {
+  let h = '<table><tr><th>a</th><th>dir</th><th>m</th><th>w</th><th>λ<sub>ray</sub></th><th>±stat</th><th>verdict</th><th>vs GR rays</th><th>g/g<sub>N</sub></th><th>rays</th><th>clock λ</th><th>edge</th></tr>';
+  F.forEach(r => { const q = r.full; h += `<tr><td>${r.a}</td><td>${r.diag?'diag':'axis'}</td><td>${r.m}</td><td>${r.w}</td><td>${f(q.lam,4)}</td><td>${f(q.lam_se,4)}</td><td>${V(q.verdict)}</td><td>${f(q.lam_gr,3)}</td><td>${f(q.g_over_gN,3)}</td><td>${f(q.ray_g_over_gN,3)}</td><td>${r.clock?f(r.clock.lam,4):'—'}</td><td>${Number(r.edge).toExponential(0)}</td></tr>`; });
+  return h + '</table><div class="mute" style="font-size:12px">λ<sub>ray</sub> = measured D(t) / rays of the walk\'s own classical Hamiltonian (1 = falls as predicted). Verdict uses stat ⊕ 1 % systematic. g/g<sub>N</sub>: plain inward acceleration over |∇U| (run 935: −0.6).</div>';
+}
+function lightTable(L) {
+  let h = '<table><tr><th>b</th><th>k₀</th><th>w</th><th>λ<sub>L</sub></th><th>±</th><th>verdict</th><th>κ<sub>eff</sub></th><th>clock λ</th><th>κ<sub>eff</sub> clock</th><th>rays full/clock</th><th>Δy last</th><th>rays</th><th>edge</th></tr>';
+  L.forEach(r => { const q = r.full, c = r.clock; h += `<tr><td>${r.b}</td><td>${r.k0}</td><td>${r.w}</td><td>${f(q.lam,4)}</td><td>${f(q.lam_se,4)}</td><td>${V(q.verdict)}</td><td>${f(q.kappa_eff,3)}</td><td>${c?f(c.lam,4):'—'}</td><td>${c?f(c.kappa_eff,3):'—'}</td><td>${f(r.ray_ratio_full_clock,3)}</td><td>${f(q.dy[q.dy.length-1],2)}</td><td>${f(q.dy_ray[q.dy_ray.length-1],2)}</td><td>${Number(r.edge).toExponential(0)}</td></tr>`; });
+  return h + '</table><div class="mute" style="font-size:12px">κ<sub>eff</sub> = 4·λ<sub>L</sub> (clock only: 2·λ). Rays carry clock + ruler; the full/clock ray ratio ≈ 2 is what separates 4M/b from 2M/b.</div>';
+}
+async function load() {
+  let d; try { d = await (await fetch('results/live.json?' + Date.now())).json(); } catch (e) { document.getElementById('status').textContent = 'no results yet'; return; }
+  document.getElementById('upd').textContent = '· updated ' + (d.updated || '');
+  document.getElementById('status').textContent = d.status ? d.status.msg : '';
+  const F = d.full_fall || d.probe2_fall;
+  if (F) { document.getElementById('fall').innerHTML = fallTable(F);
+    const ser = F.filter(r => !r.diag && r.w === 4 && r.m === 2).map(r => ({label: 'a=' + r.a, x: r.t.slice(2), y: r.full.D.slice(2).map((v,i) => v / r.full.Dray[i+2])}));
+    document.getElementById('fallplot').innerHTML = plot(ser, {xlabel: 'global time t', ymin: 0.95, ymax: 1.05, hlines: [{y: 1, label: 'rays'}]}); }
+  if (d.probe2_light) document.getElementById('light').innerHTML = lightTable(d.probe2_light);
+  let o = '';
+  const C3 = Object.assign({}, d.probe2_3d || {}, d.check3d_fall || {}); if (Object.keys(C3).length) { o += '<table><tr><th>check</th><th>λ</th><th>±</th><th></th></tr>';
+    for (const [k, r] of Object.entries(C3)) { const q = r.full; const isL = k.startsWith('light');
+      o += `<tr><td>${k}</td><td>${f(q.lam, 4)}</td><td>${f(q.lam_se, 4)}</td><td>${V(q.verdict)}</td></tr>`; }
+    o += '</table>'; }
+  const T = (rows, head) => '<table><tr>' + head.map(h => `<th>${h}</th>`).join('') + '</tr>' + rows.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</table>';
+  if (d.equiv) document.getElementById('equiv').innerHTML = T(d.equiv.map(r => [r.m, r.w, r.eps, f(r.full.lam,4), f(r.full.lam_se,4), V(r.full.verdict), f(r.full.g_over_gN,3), f(r.full.ray_g_over_gN,3), f(r.full.lam_gr,3), Number(r.edge).toExponential(0)]),
+    ['m','w','ε','λ<sub>ray</sub>','±','','g/g<sub>N</sub>','rays','vs GR rays','edge']);
+  if (d.ticks) document.getElementById('ticks').innerHTML = T(d.ticks.map(r => [r.eps, r.m, f(r.eps*r.m,3), r.ticked ? ('ticked/' + (r.tick_phase||'random')) : 'smooth', f(r.full.lam,4), f(r.full.lam_se,4), f(r.full.g_over_gN,3)]),
+    ['ε','m','εm','gates','λ<sub>ray</sub>','±','g/g<sub>N</sub>']);
+  if (d.leak) document.getElementById('leak').innerHTML = T(d.leak.map(r => [r.gamma, r.m, f(r.lam,4), f(r.lam_se,4), f(r.g_over_gN,3), f(r.g_over_gN_se,3), f(r.spread_end,1)]),
+    ['γ','m','λ<sub>ray</sub>','±','g/g<sub>N</sub>','±','spread end']);
+  let ob = '';
+  for (const nm of ['A','B']) { const o = d['orbit' + nm]; if (!o) continue;
+    for (const md of ['full','clock']) { const q = o[md]; if (!q) continue; const st = q.stats, rl = q.rays.lat, rg = q.rays.gr, pg = q.rays.point_gr;
+      ob += `<div style="margin:6px 0"><b>${nm} ${md}</b> a=${o.params.a}, m=${o.params.m}, w=${o.params.w}: precession ${f(st.prec,4)} ± ${f(q.se.prec,4)} rad/orbit (rays ${f(rl.prec,4)}, GR rays ${f(rg.prec,4)}, point GR ${f(pg.prec,4)}, 6πM/a(1−e²) ${f(st.prec_gr,4)}) ${V(q.verdict_prec)}; period ${f(st.period,1)} (rays ${f(rl.period,1)}) ${V(q.verdict_period)}; Kepler ${f(st.kepler,4)} (point GR ${f(pg.kepler,4)}); edge ${Number(q.edge).toExponential(0)}</div>`;
+      ob += plot([{label:'walk centroid', x:q.x, y:q.y}, {label:'rays', x:rl.x, y:rl.y, color:'var(--c1)'}, {label:'GR rays', x:rg.x, y:rg.y, color:'var(--ref)'}], {xlabel:'x (cells)'}); } }
+  if (ob) document.getElementById('orbit').innerHTML = ob;
+  document.getElementById('other').innerHTML = o || '<span class="mute">pending</span>';
+}
+load(); setInterval(load, 5000);
+</script>
+</body>
+</html>

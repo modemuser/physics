@@ -1,0 +1,155 @@
+K = 1: 1200 roots, 350400 meeting pairs, degree 280..295
+  tick t1 s10.day9: 264 of 1200 roots stay in the box
+  t1 s10.day9 ii-a s1: residual 4.6e-16; counts up [(-0.20951-0.00055j), (-0.21191-0.00015j), (-0.21219-0.00191j)] down [(-0.21259-0.00401j), (-0.21016-0.00192j), (-0.21376-0.00051j)]
+C1 K=1 t1 s10.day9 ii-a s1 complex
+   amounts / at-rest root: up (12),(13),(23) [0.9887e^+0.002i, 1.0000e^+0.000i, 1.0014e^+0.008i]; down [1.0034e^+0.018i, 0.9918e^+0.008i, 1.0087e^+0.002i]
+   spread from the sector mean: modulus 0.009, phase 0.009 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.0201; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.0127
+   W: chi2   2941.61 max  45.14 |V| 0.2248 0.0373 0.00461 J 2.38e-05 d 0.686 m 0.00321 0.00484 0.00114 0.821
+   P: chi2   7238.95 max  49.42 |V| 0.2228 0.0287 0.01179 J 1.96e-05 d 0.270
+   electron (size by the root at rest): dS +0.004 dR +0.007; log errors (e/tau, mu/tau) [ 0.378 -0.05 ]; with Koide's Q held p = 0.999, errors [ 0.431 -0.046]
+C1 K=1 t1 s10.day9 ii-a s1 modulus
+   amounts / at-rest root: up (12),(13),(23) [0.9887e^+0.000i, 1.0000e^+0.000i, 1.0014e^+0.000i]; down [1.0034e^+0.000i, 0.9918e^+0.000i, 1.0087e^+0.000i]
+   spread from the sector mean: modulus 0.009, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.0201; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.0127
+   W: chi2  15939.96 max 101.52 |V| 0.2320 0.0020 0.00250 J 1.06e-06 d 1.222 m 0.00341 0.00483 0.00156 0.0126
+   P: chi2   8683.80 max  56.31 |V| 0.2247 0.0381 0.00699 J 4.30e-06 d 0.074
+   electron (size by the root at rest): dS +0.004 dR +0.001; log errors (e/tau, mu/tau) [-0.07  -0.003]; with Koide's Q held p = 0.999, errors [-0.003  0.   ]
+C1 K=1 t1 s10.day9 ii-a s1 real
+   amounts / at-rest root: up (12),(13),(23) [0.9887e^-0.000i, 1.0000e^-0.000i, 1.0013e^-0.000i]; down [1.0032e^-0.000i, 0.9918e^-0.000i, 1.0087e^-0.000i]
+   spread from the sector mean: modulus 0.009, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.0201; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.0127
+   W: chi2  15934.05 max 101.46 |V| 0.2321 0.0020 0.00248 J 1.06e-06 d 1.238 m 0.00341 0.00483 0.00157 0.0126
+   P: chi2   8469.11 max  54.45 |V| 0.2246 0.0380 0.00697 J 4.59e-06 d 0.079
+   electron (size by the root at rest): dS +0.004 dR +0.001; log errors (e/tau, mu/tau) [-0.066 -0.003]; with Koide's Q held p = 0.999, errors [-0.003  0.   ]
+  t1 s10.day9 ii-a s2: residual 4.1e-16; counts up [(-0.20951-0.00055j), (-0.21191-0.00015j), (-0.21219-0.00191j)] down [(-0.21259-0.00401j), (-0.21016-0.00192j), (-0.21376-0.00051j)]
+C1 K=1 t1 s10.day9 ii-a s2 complex
+   amounts / at-rest root: up (12),(13),(23) [0.9887e^+0.002i, 1.0000e^+0.000i, 1.0014e^+0.008i]; down [1.0034e^+0.018i, 0.9918e^+0.008i, 1.0087e^+0.002i]
+   spread from the sector mean: modulus 0.009, phase 0.009 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.0201; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.0127
+   W: chi2   2941.61 max  45.14 |V| 0.2248 0.0373 0.00461 J 2.38e-05 d 0.686 m 0.00321 0.00484 0.00114 0.821
+   P: chi2   7238.95 max  49.42 |V| 0.2228 0.0287 0.01179 J 1.96e-05 d 0.270
+   electron (size by the root at rest): dS +0.004 dR +0.007; log errors (e/tau, mu/tau) [ 0.378 -0.05 ]; with Koide's Q held p = 0.999, errors [ 0.431 -0.046]
+C1 K=1 t1 s10.day9 ii-a s2 modulus
+   amounts / at-rest root: up (12),(13),(23) [0.9887e^+0.000i, 1.0000e^+0.000i, 1.0014e^+0.000i]; down [1.0034e^+0.000i, 0.9918e^+0.000i, 1.0087e^+0.000i]
+   spread from the sector mean: modulus 0.009, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.0201; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.0127
+   W: chi2  15939.96 max 101.52 |V| 0.2320 0.0020 0.00250 J 1.06e-06 d 1.222 m 0.00341 0.00483 0.00156 0.0126
+   P: chi2   8683.80 max  56.31 |V| 0.2247 0.0381 0.00699 J 4.30e-06 d 0.074
+   electron (size by the root at rest): dS +0.004 dR +0.001; log errors (e/tau, mu/tau) [-0.07  -0.003]; with Koide's Q held p = 0.999, errors [-0.003  0.   ]
+C1 K=1 t1 s10.day9 ii-a s2 real
+   amounts / at-rest root: up (12),(13),(23) [0.9887e^-0.000i, 1.0000e^-0.000i, 1.0013e^-0.000i]; down [1.0032e^-0.000i, 0.9918e^-0.000i, 1.0087e^-0.000i]
+   spread from the sector mean: modulus 0.009, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.0201; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.0127
+   W: chi2  15934.05 max 101.46 |V| 0.2321 0.0020 0.00248 J 1.06e-06 d 1.238 m 0.00341 0.00483 0.00157 0.0126
+   P: chi2   8469.11 max  54.45 |V| 0.2246 0.0380 0.00697 J 4.59e-06 d 0.079
+   electron (size by the root at rest): dS +0.004 dR +0.001; log errors (e/tau, mu/tau) [-0.066 -0.003]; with Koide's Q held p = 0.999, errors [-0.003  0.   ]
+  t1 s10.day9 ii-b s1: residual 9.5e-16; counts up [(-0.22623+0j), (-0.2258+0j), (-0.22678+0j)] down [(-0.2+0j), (-0.2+0j), (-0.22688-0j)]
+C1 K=1 t1 s10.day9 ii-b s1 complex
+   amounts / at-rest root: up (12),(13),(23) [1.0019e^+0.000i, 1.0000e^+0.000i, 1.0044e^+0.000i]; down [0.8858e^+0.000i, 0.8858e^+0.000i, 1.0048e^+0.000i]
+   spread from the sector mean: modulus 0.086, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.00287; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.00245
+   W: chi2   4520.90 max  54.74 |V| 0.2261 0.0176 0.01126 J 2.05e-06 d 0.047 m 3.34e-05 0.00371 0.00114 0.021
+   P: chi2   3341.91 max  45.03 |V| 0.2263 0.0198 0.00493 J 2.07e-05 d 1.283
+   electron (size by the root at rest): dS -0.211 dR -0.059; log errors (e/tau, mu/tau) [2.017 0.209]; with Koide's Q held p = 1.079, errors [-0.247  0.022]
+C1 K=1 t1 s10.day9 ii-b s1 modulus
+   amounts / at-rest root: up (12),(13),(23) [1.0019e^+0.000i, 1.0000e^+0.000i, 1.0044e^+0.000i]; down [0.8858e^+0.000i, 0.8858e^+0.000i, 1.0048e^+0.000i]
+   spread from the sector mean: modulus 0.086, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.00287; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.00245
+   W: chi2   4520.90 max  54.74 |V| 0.2261 0.0176 0.01126 J 2.05e-06 d 0.047 m 3.34e-05 0.00371 0.00114 0.021
+   P: chi2   3341.91 max  45.03 |V| 0.2263 0.0198 0.00493 J 2.07e-05 d 1.283
+   electron (size by the root at rest): dS -0.211 dR -0.059; log errors (e/tau, mu/tau) [2.017 0.209]; with Koide's Q held p = 1.079, errors [-0.247  0.022]
+C1 K=1 t1 s10.day9 ii-b s1 real
+   amounts / at-rest root: up (12),(13),(23) [1.0019e^-0.000i, 1.0000e^-0.000i, 1.0044e^-0.000i]; down [0.8858e^-0.000i, 0.8858e^-0.000i, 1.0048e^-0.000i]
+   spread from the sector mean: modulus 0.086, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.00287; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.00245
+   W: chi2   4520.90 max  54.74 |V| 0.2261 0.0176 0.01126 J 2.05e-06 d 0.047 m 3.34e-05 0.00371 0.00114 0.021
+   P: chi2   3341.91 max  45.03 |V| 0.2263 0.0198 0.00493 J 2.07e-05 d 1.283
+   electron (size by the root at rest): dS -0.211 dR -0.059; log errors (e/tau, mu/tau) [2.017 0.209]; with Koide's Q held p = 1.079, errors [-0.247  0.022]
+  t1 s10.day9 ii-b s2: residual 2.3e-15; counts up [(-0.22937+0.00199j), (-0.24269+5e-05j), (-0.23-0.00194j)] down [(-0.2+0j), (-0.2+0j), (-0.23066+0.00219j)]
+C1 K=1 t1 s10.day9 ii-b s2 complex
+   amounts / at-rest root: up (12),(13),(23) [0.9452e^-0.008i, 1.0000e^-0.000i, 0.9477e^+0.009i]; down [0.8241e^+0.000i, 0.8241e^+0.000i, 0.9505e^-0.009i]
+   spread from the sector mean: modulus 0.097, phase 0.009 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.00538; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.00256
+   W: chi2   1047.13 max  28.69 |V| 0.2245 0.0268 0.01580 J 2.94e-05 d 0.323 m 1.3e-05 0.00781 0.00112 0.0224
+   P: chi2   1301.59 max  23.06 |V| 0.2214 0.0423 0.00641 J 4.13e-05 d 0.784
+   electron (size by the root at rest): dS -0.369 dR -0.100; log errors (e/tau, mu/tau) [2.904 0.375]; with Koide's Q held p = 1.152, errors [-0.499  0.042]
+C1 K=1 t1 s10.day9 ii-b s2 modulus
+   amounts / at-rest root: up (12),(13),(23) [0.9452e^+0.000i, 1.0000e^+0.000i, 0.9477e^+0.000i]; down [0.8241e^+0.000i, 0.8241e^+0.000i, 0.9505e^+0.000i]
+   spread from the sector mean: modulus 0.097, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.00532; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.00256
+   W: chi2   1027.22 max  24.68 |V| 0.2218 0.0303 0.01292 J 6.58e-05 d 0.888 m 1.17e-05 0.00665 0.00129 0.0438
+   P: chi2   2845.69 max  39.86 |V| 0.2205 0.0417 0.00946 J 5.69e-05 d 0.737
+   electron (size by the root at rest): dS -0.369 dR -0.098; log errors (e/tau, mu/tau) [2.935 0.364]; with Koide's Q held p = 1.152, errors [-0.322  0.028]
+C1 K=1 t1 s10.day9 ii-b s2 real
+   amounts / at-rest root: up (12),(13),(23) [0.9451e^-0.000i, 1.0000e^-0.000i, 0.9477e^-0.000i]; down [0.8241e^-0.000i, 0.8241e^-0.000i, 0.9504e^-0.000i]
+   spread from the sector mean: modulus 0.097, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.00531; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.00257
+   W: chi2   1027.12 max  24.67 |V| 0.2218 0.0303 0.01292 J 6.58e-05 d 0.889 m 1.17e-05 0.00665 0.00129 0.0438
+   P: chi2   2843.57 max  39.85 |V| 0.2205 0.0417 0.00945 J 5.69e-05 d 0.738
+   electron (size by the root at rest): dS -0.369 dR -0.099; log errors (e/tau, mu/tau) [2.935 0.364]; with Koide's Q held p = 1.152, errors [-0.321  0.028]
+  tick t2 T10: 716 of 1200 roots stay in the box
+  t2 T10 ii-a s1: residual 8.9e-16; counts up [(-0.15145-0.01832j), (-0.14746-0.01658j), (-0.19029-0.02109j)] down [(-0.21397-0.02472j), (-0.20916-0.02332j), (-0.23643-0.03004j)]
+C1 K=1 t2 T10 ii-a s1 complex
+   amounts / at-rest root: up (12),(13),(23) [1.0280e^+0.008i, 1.0000e^-0.000i, 1.2902e^-0.002i]; down [1.4515e^+0.003i, 1.4182e^-0.001i, 1.6060e^+0.014i]
+   spread from the sector mean: modulus 0.166, phase 0.009 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.578; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.262
+   W: chi2  20607.81 max 105.48 |V| 0.2230 0.9919 0.12484 J 2.63e-04 d 0.395 m 0.0397 0.0397 0.00104 0.0304
+   P: chi2  57823.00 max 165.18 |V| 0.2135 0.9908 0.13300 J 2.78e-04 d 0.391
+   electron (size by the root at rest): dS +1.849 dR +0.653; log errors (e/tau, mu/tau) [ 3.925 -1.097]; with Koide's Q held p = 0.669, errors [ 0.082 -0.008]
+C1 K=1 t2 T10 ii-a s1 modulus
+   amounts / at-rest root: up (12),(13),(23) [1.0280e^+0.000i, 1.0000e^+0.000i, 1.2902e^+0.000i]; down [1.4515e^+0.000i, 1.4182e^+0.000i, 1.6060e^+0.000i]
+   spread from the sector mean: modulus 0.166, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.578; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.262
+   W: chi2  20815.49 max 105.45 |V| 0.2229 0.9907 0.13281 J 2.88e-04 d 0.346 m 0.0372 0.0372 0.00104 0.0294
+   P: chi2  58312.90 max 165.14 |V| 0.2161 0.9901 0.13690 J 2.93e-04 d 0.346
+   electron (size by the root at rest): dS +1.849 dR +0.641; log errors (e/tau, mu/tau) [ 3.984 -1.057]; with Koide's Q held p = 0.669, errors [-0.201  0.018]
+C1 K=1 t2 T10 ii-a s1 real
+   amounts / at-rest root: up (12),(13),(23) [1.0270e^-0.000i, 1.0000e^-0.000i, 1.2904e^-0.000i]; down [1.4510e^-0.000i, 1.4184e^-0.000i, 1.6033e^-0.000i]
+   spread from the sector mean: modulus 0.167, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.576; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.263
+   W: chi2  20800.64 max 105.44 |V| 0.2229 0.9905 0.13452 J 2.84e-04 d 0.339 m 0.0366 0.0366 0.00104 0.0287
+   P: chi2  58319.57 max 165.14 |V| 0.2164 0.9900 0.13759 J 2.87e-04 d 0.339
+   electron (size by the root at rest): dS +1.844 dR +0.639; log errors (e/tau, mu/tau) [ 3.986 -1.062]; with Koide's Q held p = 0.670, errors [-0.195  0.018]
+  t2 T10 ii-a s2: residual 8.4e-16; counts up [(-0.17648-0.04409j), (-0.17376-0.0414j), (-0.21357-0.04809j)] down [(-0.21424-0.04814j), (-0.21117-0.04542j), (-0.22981-0.05874j)]
+C1 K=1 t2 T10 ii-a s2 complex
+   amounts / at-rest root: up (12),(13),(23) [1.0184e^+0.011i, 1.0000e^+0.000i, 1.2256e^-0.012i]; down [1.2293e^-0.013i, 1.2093e^-0.022i, 1.3279e^+0.016i]
+   spread from the sector mean: modulus 0.133, phase 0.022 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.31; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.207
+   W: chi2   1598.84 max  23.20 |V| 0.2257 0.0254 0.01027 J 9.91e-06 d 2.968 m 1.69e-05 0.0135 0.00265 0.00814
+   P: chi2   6184.93 max  54.07 |V| 0.2290 0.0226 0.00392 J 4.65e-06 d 0.238
+   electron (size by the root at rest): dS +0.868 dR +0.263; log errors (e/tau, mu/tau) [ 3.086 -0.627]; with Koide's Q held p = 0.796, errors [-0.473  0.04 ]
+C1 K=1 t2 T10 ii-a s2 modulus
+   amounts / at-rest root: up (12),(13),(23) [1.0184e^+0.000i, 1.0000e^+0.000i, 1.2256e^+0.000i]; down [1.2293e^+0.000i, 1.2093e^+0.000i, 1.3279e^+0.000i]
+   spread from the sector mean: modulus 0.133, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.31; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.207
+   W: chi2   2458.68 max  37.97 |V| 0.2271 0.0195 0.00264 J 4.73e-06 d 0.429 m 1.57e-05 0.0113 0.00274 0.00803
+   P: chi2   6397.66 max  53.63 |V| 0.2262 0.0196 0.00270 J 4.73e-06 d 0.418
+   electron (size by the root at rest): dS +0.868 dR +0.271; log errors (e/tau, mu/tau) [ 3.009 -0.672]; with Koide's Q held p = 0.796, errors [-0.112  0.01 ]
+C1 K=1 t2 T10 ii-a s2 real
+   amounts / at-rest root: up (12),(13),(23) [1.0156e^-0.000i, 1.0000e^-0.000i, 1.2291e^-0.000i]; down [1.2330e^-0.000i, 1.2153e^-0.000i, 1.3226e^-0.000i]
+   spread from the sector mean: modulus 0.136, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.307; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.213
+   W: chi2   4339.53 max  54.12 |V| 0.2342 0.0211 0.00112 J 2.11e-06 d 2.737 m 1.2e-05 0.00691 0.00268 0.0081
+   P: chi2   5458.69 max  49.61 |V| 0.2259 0.0216 0.00318 J 5.45e-06 d 0.369
+   electron (size by the root at rest): dS +0.873 dR +0.273; log errors (e/tau, mu/tau) [ 3.015 -0.679]; with Koide's Q held p = 0.795, errors [-0.092  0.009]
+  t2 T10 ii-b s1: residual 1.4e-15; counts up [(-0.16086-0.00042j), (-0.15834-0.00024j), (-0.19347-0.00024j)] down [(-0.22015-6e-05j), (-0.21475+0.00024j), (-0.23353+0.00024j)]
+C1 K=1 t2 T10 ii-b s1 complex
+   amounts / at-rest root: up (12),(13),(23) [1.0159e^+0.001i, 1.0000e^-0.000i, 1.2219e^-0.000i]; down [1.3904e^-0.001i, 1.3562e^-0.003i, 1.4749e^-0.003i]
+   spread from the sector mean: modulus 0.132, phase 0.001 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.459; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.206
+   W: chi2   1479.96 max  28.35 |V| 0.2259 0.0209 0.00402 J 7.66e-06 d 2.713 m 1.42e-05 0.00925 0.0018 0.0103
+   P: chi2   6957.11 max  56.06 |V| 0.2234 0.0209 0.00287 J 7.25e-06 d 2.555
+   electron (size by the root at rest): dS +1.474 dR +0.491; log errors (e/tau, mu/tau) [ 3.935 -1.089]; with Koide's Q held p = 0.710, errors [-0.198  0.018]
+C1 K=1 t2 T10 ii-b s1 modulus
+   amounts / at-rest root: up (12),(13),(23) [1.0159e^+0.000i, 1.0000e^+0.000i, 1.2219e^+0.000i]; down [1.3904e^+0.000i, 1.3562e^+0.000i, 1.4749e^+0.000i]
+   spread from the sector mean: modulus 0.132, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.459; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.206
+   W: chi2   1480.91 max  28.41 |V| 0.2259 0.0209 0.00400 J 7.64e-06 d 2.714 m 1.43e-05 0.00932 0.00178 0.0104
+   P: chi2   6965.28 max  56.11 |V| 0.2234 0.0209 0.00287 J 7.23e-06 d 2.557
+   electron (size by the root at rest): dS +1.474 dR +0.495; log errors (e/tau, mu/tau) [ 3.917 -1.109]; with Koide's Q held p = 0.710, errors [-0.082  0.008]
+C1 K=1 t2 T10 ii-b s1 real
+   amounts / at-rest root: up (12),(13),(23) [1.0159e^-0.000i, 1.0000e^-0.000i, 1.2219e^-0.000i]; down [1.3904e^-0.000i, 1.3562e^-0.000i, 1.4749e^-0.000i]
+   spread from the sector mean: modulus 0.132, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.459; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.206
+   W: chi2   1480.54 max  28.40 |V| 0.2259 0.0209 0.00400 J 7.64e-06 d 2.713 m 1.43e-05 0.00932 0.00178 0.0104
+   P: chi2   6963.65 max  56.10 |V| 0.2234 0.0209 0.00287 J 7.23e-06 d 2.557
+   electron (size by the root at rest): dS +1.474 dR +0.495; log errors (e/tau, mu/tau) [ 3.917 -1.109]; with Koide's Q held p = 0.710, errors [-0.082  0.008]
+  t2 T10 ii-b s2: residual 2.4e-15; counts up [(-0.17206-0.00327j), (-0.16742-0.00272j), (-0.19722-0.00273j)] down [(-0.22815-0.00051j), (-0.2215-2e-05j), (-0.25151-4e-05j)]
+C1 K=1 t2 T10 ii-b s2 complex
+   amounts / at-rest root: up (12),(13),(23) [1.0278e^+0.003i, 1.0000e^-0.000i, 1.1779e^-0.002i]; down [1.3626e^-0.014i, 1.3228e^-0.016i, 1.5021e^-0.016i]
+   spread from the sector mean: modulus 0.102, phase 0.003 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.475; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.15
+   W: chi2   9637.87 max  79.42 |V| 0.2392 0.0039 0.00599 J 2.02e-06 d 2.757 m 1.45e-05 0.00962 0.00126 0.0373
+   P: chi2   9498.34 max  71.81 |V| 0.2326 0.0127 0.00544 J 1.22e-05 d 2.250
+   electron (size by the root at rest): dS +1.431 dR +0.446; log errors (e/tau, mu/tau) [ 4.015 -0.923]; with Koide's Q held p = 0.715, errors [-1.305  0.091]
+C1 K=1 t2 T10 ii-b s2 modulus
+   amounts / at-rest root: up (12),(13),(23) [1.0278e^+0.000i, 1.0000e^+0.000i, 1.1779e^+0.000i]; down [1.3626e^+0.000i, 1.3228e^+0.000i, 1.5021e^+0.000i]
+   spread from the sector mean: modulus 0.102, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.474; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.15
+   W: chi2   9870.85 max  79.64 |V| 0.2396 0.0038 0.00623 J 1.84e-06 d 2.804 m 1.42e-05 0.00927 0.00123 0.032
+   P: chi2  32329.46 max 140.01 |V| 0.2371 0.0041 0.00584 J 1.51e-06 d 2.864
+   electron (size by the root at rest): dS +1.431 dR +0.474; log errors (e/tau, mu/tau) [ 3.889 -1.059]; with Koide's Q held p = 0.715, errors [-0.203  0.018]
+C1 K=1 t2 T10 ii-b s2 real
+   amounts / at-rest root: up (12),(13),(23) [1.0277e^-0.000i, 1.0000e^-0.000i, 1.1780e^-0.000i]; down [1.3628e^-0.000i, 1.3230e^-0.000i, 1.5023e^-0.000i]
+   spread from the sector mean: modulus 0.102, phase 0.000 rad; one function of F? |phi_u(12) - phi_d(23)| = 0.475; even on the up triangle? ||phi(1)|-|phi(-1)|| = 0.15
+   W: chi2   9845.45 max  79.50 |V| 0.2396 0.0039 0.00622 J 1.85e-06 d 2.805 m 1.42e-05 0.00928 0.00123 0.0319
+   P: chi2  32251.83 max 139.71 |V| 0.2370 0.0041 0.00582 J 1.51e-06 d 2.865
+   electron (size by the root at rest): dS +1.432 dR +0.475; log errors (e/tau, mu/tau) [ 3.89  -1.059]; with Koide's Q held p = 0.715, errors [-0.203  0.018]

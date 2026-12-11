@@ -1,0 +1,276 @@
+{
+ "Reading_A": {
+  "frame": "A",
+  "beta1_A2": [
+   1,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0
+  ],
+  "beta2_A2": [
+   -2,
+   -2,
+   -3,
+   -4,
+   -3,
+   -2,
+   -2,
+   -1
+  ],
+  "triples_(sixY_mod6, c3, c2)_multiset": {
+   "(0, 0, 0)": 38,
+   "(1, 2, 1)": 36,
+   "(2, 1, 0)": 45,
+   "(3, 0, 1)": 40,
+   "(4, 2, 0)": 45,
+   "(5, 1, 1)": 36
+  },
+  "plus_2c3": {
+   "exponent_mod6_hist_240": {
+    "0": 78,
+    "2": 81,
+    "4": 81
+   },
+   "vanishes_identically_on_248": false,
+   "trivial_subgroup_of_Z6": [
+    0,
+    3
+   ],
+   "trivial_subgroup_order": 2,
+   "nonzero_by_kind": {
+    "Q(f=1)": {
+     "2": 30
+    },
+    "Qbar(f=-1)": {
+     "4": 30
+    },
+    "X(f=-5)": {
+     "2": 6
+    },
+    "X(f=5)": {
+     "4": 6
+    },
+    "d^c(f=2)": {
+     "4": 30
+    },
+    "dbar(f=-2)": {
+     "2": 30
+    },
+    "u^c(f=-4)": {
+     "4": 15
+    },
+    "ubar(u)(f=4)": {
+     "2": 15
+    }
+   }
+  },
+  "minus_2c3": {
+   "exponent_mod6_hist_240": {
+    "0": 240
+   },
+   "vanishes_identically_on_248": true,
+   "trivial_subgroup_of_Z6": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "trivial_subgroup_order": 6,
+   "nonzero_by_kind": {}
+  }
+ },
+ "Reading_B_6Y": {
+  "frame": "B",
+  "beta1_A2": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "beta2_A2": [
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "triples_(sixY_mod6, c3, c2)_multiset": {
+   "(0, 0, 0)": 38,
+   "(1, 1, 1)": 36,
+   "(2, 2, 0)": 45,
+   "(3, 0, 1)": 40,
+   "(4, 1, 0)": 45,
+   "(5, 2, 1)": 36
+  },
+  "plus_2c3": {
+   "exponent_mod6_hist_240": {
+    "0": 240
+   },
+   "vanishes_identically_on_248": true,
+   "trivial_subgroup_of_Z6": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "trivial_subgroup_order": 6,
+   "nonzero_by_kind": {}
+  },
+  "minus_2c3": {
+   "exponent_mod6_hist_240": {
+    "0": 78,
+    "2": 81,
+    "4": 81
+   },
+   "vanishes_identically_on_248": false,
+   "trivial_subgroup_of_Z6": [
+    0,
+    3
+   ],
+   "trivial_subgroup_order": 2,
+   "nonzero_by_kind": {
+    "leptoquark_3_2": {
+     "4": 6,
+     "2": 6
+    },
+    "matter(-d": {
+     "4": 12
+    },
+    "matter(-d^c": {
+     "2": 12
+    },
+    "matter(-u": {
+     "4": 12
+    },
+    "matter(-u^c": {
+     "2": 12
+    },
+    "matter(d": {
+     "2": 12
+    },
+    "matter(d^c": {
+     "4": 12
+    },
+    "matter(u": {
+     "2": 12
+    },
+    "matter(u^c": {
+     "4": 12
+    },
+    "other_triplet_or_10_6": {
+     "2": 27,
+     "4": 27
+    }
+   }
+  }
+ },
+ "Reading_B_h": {
+  "frame": "B_hub_level_h",
+  "beta1_A2": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "beta2_A2": [
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "triples_(sixY_mod6, c3, c2)_multiset": {
+   "(0, 0, 0)": 38,
+   "(1, 1, 1)": 36,
+   "(2, 2, 0)": 45,
+   "(3, 0, 1)": 40,
+   "(4, 1, 0)": 45,
+   "(5, 2, 1)": 36
+  },
+  "plus_2c3": {
+   "exponent_mod6_hist_240": {
+    "0": 240
+   },
+   "vanishes_identically_on_248": true,
+   "trivial_subgroup_of_Z6": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "trivial_subgroup_order": 6,
+   "nonzero_by_kind": {}
+  },
+  "minus_2c3": {
+   "exponent_mod6_hist_240": {
+    "0": 78,
+    "2": 81,
+    "4": 81
+   },
+   "vanishes_identically_on_248": false,
+   "trivial_subgroup_of_Z6": [
+    0,
+    3
+   ],
+   "trivial_subgroup_order": 2,
+   "nonzero_by_kind": {
+    "leptoquark_3_2": {
+     "4": 6,
+     "2": 6
+    },
+    "matter(-d": {
+     "4": 12
+    },
+    "matter(-d^c": {
+     "2": 12
+    },
+    "matter(-u": {
+     "4": 12
+    },
+    "matter(-u^c": {
+     "2": 12
+    },
+    "matter(d": {
+     "2": 12
+    },
+    "matter(d^c": {
+     "4": 12
+    },
+    "matter(u": {
+     "2": 12
+    },
+    "matter(u^c": {
+     "4": 12
+    },
+    "other_triplet_or_10_6": {
+     "2": 27,
+     "4": 27
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+# Lab Notes — B5 `DoesMarkingMatterBounce`
+
+**Goal:** Test whether gravitational inelasticity / marking / many-body interaction / thermal dispersion kills Batch 17–18's 98% elastic Brillouin bounce (`H = {N(y), W}/2`), and compute exact far round-trip return times `2 * 4 M ln(1/gap)` for electron and proton mass angles.
+
+**Predictions (written BEFORE running):**
+- **P1 (Coherent elastic control `p_mark = 0`):** Packet turns back near `u_turn = 1 - 2m/pi` (`N_turn = m/(pi - m)`) and returns to initial coordinate `y_0` with `>= 97%` probability recovery.
+- **P2 (Stochastic marking with pure dephasing vs energy-shedding marking):**
+  - Pure dephasing (`p_mark` random phase flips conserving mean packet energy `E` in the local frame) smears/spreads the returning wavepacket across upper/lower bands and reduces coherent return probability, while **mean energy conservation still keeps the turn-back barrier active (`u_turn = 1 - 2m/pi`)** unless energy is actually lost (`E` decreases)!
+  - Energy-shedding marking (`delta E < 0` per mark/interaction emitted away) shifts `N_turn = E / (pi - m)` downward (`u_turn` closer to `1`, approaching `rho_1`!), **dramatically delaying or trapping the body** below detection threshold if `E` drops toward `m`.
+- **P3 (Two interacting walkers on 1D chain):** Adding short-range two-walker interaction allows kinetic/potential exchange during the turnaround/infall collision: one walker can transfer energy to the other (ejecting one outward while trapping the energy-losing partner deeper in the potential well, breaking strict one-body elastic symmetry).
+- **P4 (Thermal crowd):** Averaging thermal modes `exp(-E / T)` yields weighted reflection across momentum modes (`k`), smeared rather than sharp single-pulse bounce, while **still obeying `E >= m` turn-back** per conserved mode unless marking cools individual walkers.
+- **P5 (Electron & proton round-trip times):** With cached PDG `m_e = 4.1855e-23` and `m_p = 1836.1527 * m_e = 7.6852e-20` (`from memory`), `gap = 1 - u_turn = 2m/pi`, so `2 * 4M ln(1/gap)` is `~ 414 M` (`e^-`) and `~ 354 M` (`p^+`), which for `M = 1 M_sun` (`4.925e-6 s`, `from memory`) is only `~ 2.0 ms` (`e^-`) and `~ 1.7 ms` (`p^+`) — **sharply conflicting with accretion-disk/X-ray/EHT observations unless real infalling matter loses coherence/energy into the shell rather than bouncing elastically back out in milliseconds!**

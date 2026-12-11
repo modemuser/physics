@@ -1,0 +1,11 @@
+E8 roots: 240 (120+ / 120-), W order: 30, b = (3, 6, 8, 15, 10, 6, 3, 1), <b> = 30
+Note 7-class table: (E, Q) | count | meet-five kinds
+  ( 0, 30) |   2 | W/gluon (meets 0): 2
+  (10, 20) |   6 | W/gluon (meets 0): 6
+  (14, 16) |  60 | Q/Qbar (meets 1): 60
+  (15, 15) |  52 | L/Lbar (meets 3): 40, X (meets 5): 12
+  (16, 14) |  60 | d^c/dBar (meets 2): 60
+  (18, 12) |  50 | nu^c/singlet (mover): 20, u^c/uBar (meets 4): 30
+  (24,  6) |  10 | e^c/eBar (is +-chi): 10
+Five chi (W-cycle): [(-1, -2, -3, -5, -4, -3, -2, -1), (-1, -2, -2, -4, -3, -2, -1, 0), (-1, -1, -2, -3, -2, -1, 0, 0), (0, -1, -1, -2, -1, 0, 0, 0), (0, 0, 0, -1, 0, 0, 0, 0)]
+Verified on all 240 roots: E+Q=30, sum(bits)=<r,b>, q=T3+Y from bits, b=-(chi_1+...+chi_X).

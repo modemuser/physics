@@ -1,0 +1,8 @@
+flat: largest gap 1.8e-15
+V1. largest entry of H 0.5000; largest asymmetry over it 1.6e-10
+V2. H on the six ruler directions, largest entry over H's: 2.7e-10
+V3. singular values of H over the largest: [1. 0. 0. 0. 0. 0. 0.]
+    the seventh direction m on the ruler directions: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    H m is along m: |H m - (m.Hm/m.m) m| over |H m| = 1.4e-11
+V4. a change of 1e-3 in the seventh direction: gaps [-0.006981 -0.006981  0.009882 -0.006981  0.009882  0.009882 -0.012108]
+    six numbers of the cell over the gaps' size: 1.0e-03; sum gap x length over it: 1.0e-03

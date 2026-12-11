@@ -1,0 +1,67 @@
+\section{The body-centred cubic lattice, two times, and a stack along each link}\label{null-links}
+
+The last section found four null links spanning E12's complement of E8. Here we read off the geometry they make. With whole coefficients the four links are a lattice in spacetime: its space parts are the nearest-neighbour steps of the body-centred cubic lattice, it carries a time of its own, and on it each link is null for E12's form. The reading of time as the sum of the four links and of the three directions of space as the three ways to pair four becomes a table of products. Each link is also the straight of a stack of frames of its own, so four stacks sit beside one E8. The reading of the two times, the step count as the observer's and the lattice's own as a body's, is assumed, not derived.
+
+\subsection*{The links at every storey}
+
+At every storey $E_{9+d}$ the $d + 1$ null links have
+
+\[\langle n_i, n_i\rangle = 0, \qquad \langle n_i, n_j\rangle = -1 \ \ (i \ne j), \qquad \det(1 - J) = -d, \qquad \Big\langle \sum_j n_j, \sum_j n_j\Big\rangle = -d\,(d + 1) ,\]
+
+a theorem in Lean for every $d$ \mk{L CRY-1599}. In the basis of the last section the first link is $\delta$, the second $\delta'$, and the third their sum plus a root of the lattice $A_{n-10}$; at E12 they are the four links used in the rest of the paper, and the sum has squared length $-12$ \mk{L CRY-1599}. The signs are a convention: some records and the exact calculator use the negatives of these four.
+
+\subsection*{Time is the sum, space the three pairings}
+
+The four links, with whole coefficients, are a lattice in spacetime. On them
+
+\[w = n_1 + n_2 + n_3 + n_4, \qquad \langle w, w\rangle = -12,\] \[x = n_1 + n_2 - n_3 - n_4, \quad y = n_1 - n_2 + n_3 - n_4, \quad z = n_1 - n_2 - n_3 + n_4, \qquad \langle x, x\rangle = \langle y, y\rangle = \langle z, z\rangle = 4 ,\]
+
+and the four are perpendicular to one another and to E8: a theorem in Lean \mk{L CRY-1692}. More generally, for whole numbers $a_1, \dots, a_4$ and $b_1, \dots, b_4$,
+
+\[\Big\langle \sum_i a_i n_i,\ \sum_i b_i n_i\Big\rangle = \sum_i a_i b_i - \Big(\sum_i a_i\Big)\Big(\sum_i b_i\Big) ,\]
+
+so a combination is perpendicular to $w$ exactly when $\sum_i a_i = 0$, and its squared length is then $\sum_i a_i^2$. From this: the products among $w, x, y, z$ are $\mathrm{diag}(-12, 4, 4, 4)$; each of the four has product 0 with every simple root of E8; and among all whole combinations of the links, $\pm x, \pm y, \pm z$ are the only ones of squared length 4 perpendicular to $w$. All of this is a theorem in Lean \mk{L CRY-1692}. Since every integer vector orthogonal to E8 is a whole combination of the links \mk{L CRY-871}, they are the only such vectors orthogonal to E8; that join of the two theorems is by hand \mk{H CRY-1692}.
+
+The structure is this table. The reading is that time is the sum of the four links, and the three directions of space are the three ways to pair four, $\{12 \mid 34\}$, $\{13 \mid 24\}$, $\{14 \mid 23\}$ \mk{R CRY-1692}.
+
+The theorem does not say two things. The vectors $x, y, z$ are not the shortest vectors of space: perpendicular to $w$ the lattice of the links is face-centred cubic, the root lattice $A_3$, whose shortest vectors are the twelve differences $n_i - n_j$ of squared length 2; $x, y, z$ are its only vectors of squared length 4 and span a sublattice of index 4. And $\pm w$ are the only combinations of squared length $-12$ among the sixteen with all coefficients $\pm 1$, not among all (computed exactly) \mk{C CRY-1692}.
+
+\subsection*{The body-centred cubic lattice}
+
+A vertex is $\sum_j a_j n_j$ with whole $a_j$. Its lattice time is $T = \sum_j a_j$, the links taken forward less those taken back, and its place is $\vec x = \sum_j a_j \vec s_j$, where the space parts of the four links are
+
+\[\vec s_j = \tfrac12(\pm1, \pm1, \pm1) \ \text{with an even number of minus signs}, \qquad |\vec s_j|^2 = \tfrac34, \qquad \sum_j \vec s_j = 0 .\]
+
+With the backward links $-\vec s_j$ these are the eight corners of a cube seen from its centre: the nearest-neighbour steps of the body-centred cubic lattice, in units of the cube's side (computed exactly) \mk{C CRY-532}. Lengths in this chapter are in cube sides; the axis step, half a cube side, is the unit in which light has speed one. At the end of November records quoted $c = 1/2$ in cube sides per step; the axis step is the unit now \mk{CRY-579}. In these coordinates
+
+\[\sum_j a_j^2 = |\vec x|^2 + (T/2)^2, \qquad \langle v, v\rangle = |\vec x|^2 - \tfrac34\,T^2 ,\]
+
+so E12's form on the lattice is
+
+\[|\vec x|^2 - \tfrac34\,T^2 ,\]
+
+for which a link is null \mk{L CRY-665}, and with it the walk's own form $|\vec x|^2 - T^2/4$ is $1/2$ on a single link \mk{L CRY-665, CRY-656}. E12's form is not light's cone; the walks of the section on the two walks have their own cone, taken next.
+
+\subsection*{Two cones}
+
+The waves of the scattering walk travel at most half a cube side, one axis step, a step in (step count, space), and light, at that speed, has $T = 0$; a body moving along one link goes at $\sqrt3/2$ of light's speed, $\gamma = 2$. The algebra is exact and the bound is by hand (Jensen), checked on two million points of the zone; it is not in Lean \mk{L CRY-656, CRY-914}. It rests on an assumption: the step count $t$ is the observer's time and $T$ is a body's proper time, which is put in \mk{CRY-780}. The walk's cone is the physical one.
+
+\subsection*{What a frame number is here}
+
+The chapter on the frame left the frame number as a count along the straight. At E12, for a vector $e + \sum_k c_k n_k$ with $e$ in E8, the frame number along link $j$ is $-c_j$, minus the walk's coordinate along that link, and its Fourier partner is the angle $p_j$ that the section on the quantum equations uses as the momentum along link $j$ \mk{C CRY-831}. So a frame holds the wave written by place, and the momenta are the angles conjugate to the four frame numbers.
+
+\subsection*{The shifts along the links anticommute}
+
+On the vector space with a basis $|v\rangle$, $v$ in E12's lattice, the shift by a link $e^{n_j}|v\rangle = \varepsilon(n_j, v)\,|v + n_j\rangle$ carries the sign $\varepsilon(x, y) = (-1)^{B(x, y)}$, which obeys the cocycle identity and $\varepsilon(x, y)\,\varepsilon(y, x) = (-1)^{\langle x, y\rangle}$. Since $\langle n_i, n_i\rangle = 0$ and $\langle n_i, n_j\rangle = -1$ for $i \ne j$, two shifts along different links anticommute, $\{e^{n_i}, e^{n_j}\} = 0$; every link shift commutes with every shift of E8, because $\langle n_j, \lambda\rangle = 0$; and modulo the doubled links the four shifts form a group of $32$ elements. These are Lean theorems for all vectors \mk{L CRY-1021, CRY-991}; that the group is the one the shift operators generate is not in Lean. The section on the two walks uses this algebra.
+
+\subsection*{Four links, four stacks}
+
+Each of the four links is the straight of a stack of its own. With $\delta_j = -n_j$, E12 holds four affine E8 lattices that share one E8, one along each link, and four days
+
+\[D_j:\; x \;\longmapsto\; x - \langle x, b\rangle\,\delta_j + \langle x, \delta_j\rangle\, b - 15\,\langle x, \delta_j\rangle\,\delta_j ,\]
+
+all with the same vector $b$ of the chapter on E9 and conjugate to one another by the reflections of nodes 10, 11 and 12 (computed exactly) \mk{CRY-552}. They do not commute, and one day on each link in turn, 120 ticks, gives a product that never returns \mk{L CRY-552, CRY-559, CRY-887}. This is where four frames belong together: four stacks, one along each link, and not four frames of one stack \mk{CRY-554, CRY-830}.
+
+\subsection*{What is put in, and what is open}
+
+Put in: the unit of space is one axis step, in which light has speed 1 \mk{CRY-579}; and the readings of the walk, that $\nu$ is the mass, that the step count is the observer's time and that the lattice's own time is proper time \mk{CRY-780}. Open is a derivation of that reading of the two times, and what the four days together do to a body. Not in Lean: the join of the uniqueness of $x, y, z$ with the spanning of the complement as one statement, and the turns of three and of four acting on $(x, y, z)$ \mk{CRY-1692}.

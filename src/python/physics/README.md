@@ -1,0 +1,49 @@
+# physics: the article as code, in Python
+
+The calculations of the article (`paper/article.tex`) in plain Python: every equation is a function, every number the
+article quotes is a test, and every open blank of the papers is a function that raises `NotImplementedError`. Plain Python,
+numpy and `fractions.Fraction`; no Lean, no network. It lives in `src/python/` beside the Lean in `src/lean/`; `pip install -r requirements.txt` from the repository's root
+installs it, so `import physics` works from any script. (Until 11 Dec it was called `core`, at the root.)
+
+Run the tests (about a second; pytest is not installed, but the names are pytest-compatible):
+
+    .venv/bin/python -m physics.tests.test_paper
+
+Conventions (also in `src/python/physics/e8.py` and `src/python/physics/tick.py`): nodes 1..8 Bourbaki, node 0 the affine node (acts on E8 as s_theta); words apply the
+first listed reflection first; default order (4,2,3,5,1,6,7,8,0); bits g_t = <W^t a, theta>, t = 0..29; old labels are the default labelling.
+
+Modules: `e8` (roots, reflections, Weyl orders) | `tick` (W, b, bits, counts, ring of nine, latch, turns of three and four) |
+`labels` (old and tick's-frame labels, classes of counts) | `hinge` (counts to u, theta, phi, clock, ruler) | `spacetime` (E_n complement,
+null links, 2/9, which storeys carry a step) | `frame` (a body as four day sums on four links) | `gravity` (clock and ruler as a field) |
+`dictionary` (redshift, heat, walk, Bell) | `blanks` (the work plan) | `walk` (the tick V* on the four links, the mass tick, the Weyl step, the law F) | `net` (Grover walk on regular graphs: spectrum, light cone, trapping, classical return probability) | `lattice` (the 120 lines, 2025 frames, parity proof, theta series, Coxeter radii, D5 x A3, E10 levels) | `quantum` (rebit CHSH, Tsirelson, Sorkin, Margolus-Levitin, Koide).
+
+    from physics import e8, tick, labels, hinge, frame
+    r = e8.ROOTS[100]
+    lab = labels.old_label(r); tf = labels.tick_frame_label(r)
+    print(r, lab.kind, lab.generation, lab.charge, '|', tf.kind)
+    print(tick.bits(r)); E, Q = tick.counts(r); print(E, Q, tick.day_sum(r))
+    h = hinge.from_counts(E, Q) if Q else None
+    print(h.u, h.N, h.psi2)                      # clock N = E/Q and ruler (2 omega)^2
+    fr = frame.frame(r); print(fr, frame.own_time(fr), frame.kind_of_frame(fr))
+    print(frame.on_links(fr))                    # the vector on the four null links, E12 coordinates
+
+Blanks (functions not yet written): see `src/python/physics/blanks.py`, `list_blanks()` gives (id, text). Ids: 0.1; I.1 to I.13; II.1 to II.10;
+III.1 to III.37; G.1 to G.7 (the chain to Schwarzschild). Each `blank_<id>()` raises `NotImplementedError("<id>: <text>")`.
+
+
+## Experiments as tests
+
+A test here is a
+check that the package agrees with a published statement or a named law, recomputed from the package (exact where the claim is exact,
+a stated tolerance where it is numeric). It is not a proof: the proofs are the Lean theorems each law's docstring cites.
+
+    .venv/bin/python -m physics.tests.run_all             # all three suites, one line per test, then the counts (about 15 s)
+    .venv/bin/python -m physics.tests.test_established    # 46 tests, one per established result (registry/established.json)
+    .venv/bin/python -m physics.tests.test_laws           # 39 tests, one per proven named law (crystal.jsonl)
+    CORE_SLOW=1 .venv/bin/python -m physics.tests.run_all # also tests a module lists in SLOW (none yet)
+
+Counts (7 Dec): established results filled 28 (25 tested), part 20 (14 tested: the filled part), different or not evaded 7 (7 tested as
+`test_H_nnn_differs_...`, asserting the difference the registry records); laws whole 35 (35 tested), part 4 (4 tested). Docstrings carry the
+established result's name, source and statement as the registry has them, or the law's record id and its Lean theorems ('proved in Lean: ...') and
+say what is NOT tested. Everything without a test, and what each partial test leaves out, is in `src/python/physics/tests/NOT_TESTED.md`.
+A failing test means the package and the registry disagree (or a port is wrong): it is reported, never adjusted to pass.

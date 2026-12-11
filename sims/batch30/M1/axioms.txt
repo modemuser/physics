@@ -1,0 +1,17 @@
+'Physics.Attach.Batch30.TheZeroOfTheUpType.upM_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheZeroOfTheUpType.upM_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheZeroOfTheUpType.upM_mulVec_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheZeroOfTheUpType.upM_mul_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch30.TheZeroOfTheUpType.diag_mul_upM_diag_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheZeroOfTheUpType.det_upM_add_smul_general' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheZeroOfTheUpType.det_upM_add_smul_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheZeroOfTheUpType.det_upM_add_smul_alternating' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch30.TheZeroOfTheUpType.witness_upM_lift' depends on axioms: [propext, Classical.choice, Quot.sound]

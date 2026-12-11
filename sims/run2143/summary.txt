@@ -1,0 +1,541 @@
+B0 {'pair_map_is_an_involution_57600_pairs': True, 'W_commutes_with_pair_map': True, 'rule_is_well_defined_on_chronons_lines': True, 'arm_Q2_equals_run2142_plus_80_ticks': True}
+reversible all: True W: [True, True, True, True, True, True, True, True, True, True, True, True, True]
+freeze Q2 {'16': (0.239, 0.16015625, 1.0, [162, 155, 157]), '32': (0.237, 0.201171875, 1.0, [237, 234, 234]), '64': (0.237, 0.216064453125, 1.0, [240, 240, 240])}
+freeze SQ3a {'16': (0.51, 0.4140625, 1.0, [157, 157, 156]), '32': (0.512, 0.4619140625, 1.0, [236, 239, 237]), '64': (0.511, 0.490478515625, 1.0, [240, 240, 240])}
+freeze SQ3b {'16': (0.512, 0.4296875, 1.0, [144, 160, 155]), '32': (0.513, 0.466796875, 1.0, [237, 237, 238]), '64': (0.51, 0.48681640625, 1.0, [240, 240, 240])}
+freeze TRI123 {'16': (0.558, 0.44921875, 1.0, [163, 157, 162]), '32': (0.554, 0.5, 1.0, [236, 240, 239]), '64': (0.554, 0.5205078125, 1.0, [240, 240, 240])}
+freeze TRI132 {'16': (0.554, 0.45703125, 1.0, [150, 156, 159]), '32': (0.555, 0.501953125, 1.0, [238, 236, 233]), '64': (0.553, 0.514404296875, 1.0, [240, 240, 240])}
+freeze TRI123B {'16': (0.555, 0.45703125, 1.0, [167, 152, 160]), '32': (0.553, 0.501953125, 1.0, [237, 234, 239]), '64': (0.554, 0.51806640625, 1.0, [240, 240, 240])}
+freeze TRI132B {'16': (0.555, 0.4609375, 1.0, [158, 153, 161]), '32': (0.555, 0.4912109375, 1.0, [236, 239, 236]), '64': (0.554, 0.5185546875, 1.0, [240, 240, 240])}
+freeze BCC3 {'8': (0.424, 0.3955078125, 1.0, [238, 237, 235]), '12': (0.424, 0.40827546296296297, 1.0, [240, 240, 240]), '16': (0.424, 0.4141845703125, 1.0, [240, 240, 240])}
+freeze BCC3m {'8': (0.555, 0.5, 1.0, [237, 239, 235]), '12': (0.553, 0.5274884259259259, 1.0, [240, 240, 240]), '16': (0.554, 0.538330078125, 1.0, [240, 240, 240])}
+freeze BCC4c {'8': (0.424, 0.392578125, 1.0, [233, 238, 239]), '12': (0.424, 0.4079861111111111, 1.0, [240, 240, 240]), '16': (0.424, 0.4140625, 1.0, [240, 240, 240])}
+freeze BCC4cm {'8': (0.554, 0.5078125, 1.0, [236, 235, 239]), '12': (0.555, 0.5228587962962963, 1.0, [240, 240, 240]), '16': (0.554, 0.537841796875, 1.0, [240, 240, 240])}
+freeze BCC4p {'8': (0.457, 0.43359375, 1.0, [236, 239, 238]), '12': (0.458, 0.44560185185185186, 1.0, [240, 240, 240]), '16': (0.458, 0.449462890625, 1.0, [240, 240, 240])}
+freeze BCC4pm {'8': (0.654, 0.6044921875, 1.0, [238, 236, 237]), '12': (0.655, 0.6276041666666666, 1.0, [240, 240, 240]), '16': (0.655, 0.637451171875, 1.0, [240, 240, 240])}
+recur Q2_L2_sites4 {'period_as_roots': [24, 48, 24, 60, 24, 36, 24, 24], 'period_as_chronons': [24, 48, 24, 60, 24, 36, 24, 12]}
+recur Q2_L4_sites16 {'period_as_roots': [None, None, None, None, None, None, None, None], 'period_as_chronons': [None, None, None, None, None, None, None, None]}
+recur SQ3a_L2_sites4 {'period_as_roots': [8, 12, 6, 60, 6, 60, 6, 12], 'period_as_chronons': [8, 12, 6, 30, 6, 30, 6, 6]}
+recur SQ3a_L4_sites16 {'period_as_roots': [None, None, None, None, None, None, None, None], 'period_as_chronons': [None, None, None, None, None, None, None, None]}
+recur SQ3b_L2_sites4 {'period_as_roots': [36, 24, 36, 16, 36, 16, 36, 4], 'period_as_chronons': [36, 24, 36, 16, 36, 16, 36, 4]}
+recur SQ3b_L4_sites16 {'period_as_roots': [None, None, None, None, None, None, None, None], 'period_as_chronons': [None, None, None, None, None, None, None, None]}
+recur TRI123_L2_sites4 {'period_as_roots': [20, 24, 32, 12, 32, 12, 32, 12], 'period_as_chronons': [10, 24, 32, 12, 32, 12, 32, 6]}
+recur TRI123_L4_sites16 {'period_as_roots': [None, None, None, None, None, None, None, None], 'period_as_chronons': [None, None, None, None, None, None, None, None]}
+recur TRI132_L2_sites4 {'period_as_roots': [32, 24, 12, 32, 12, 12, 12, 12], 'period_as_chronons': [32, 24, 12, 32, 12, 12, 12, 6]}
+recur TRI132_L4_sites16 {'period_as_roots': [None, None, None, None, None, None, None, None], 'period_as_chronons': [None, None, None, None, None, None, None, None]}
+recur BCC3_L2_sites16 {'period_as_roots': [None, None, None, None, None, None, None, None], 'period_as_chronons': [None, None, None, None, None, None, None, None]}
+recur BCC4c_L2_sites16 {'period_as_roots': [None, None, None, None, None, None, None, None], 'period_as_chronons': [None, None, None, None, None, None, None, None]}
+recur BCC4p_L2_sites16 {'period_as_roots': [None, None, None, None, None, None, None, None], 'period_as_chronons': [None, None, None, None, None, None, None, None]}
+SPAN Q2 a pointed cone
+  L 16 T 10 exp ch/causal 1.449 1.777 share causal/hull 0.486 1.534 n/t^D 0.1469 0.3025 heal 0 1 src 1.0
+  L 32 T 26 exp ch/causal 2.057 1.9 share causal/hull 0.422 1.04 n/t^D 0.1139 0.2696 heal 0 1 src 1.0
+  L 64 T 58 exp ch/causal 2.11 1.953 share causal/hull 0.488 0.954 n/t^D 0.1262 0.2587 heal 0 1 src 1.0
+  speeds ch {'+e1': 0.0, '-e1': 0.427, '+e2': 0.0, '-e2': 0.448, '+e1+e2': 0.0, '-e1-e2': 0.466, '+e1-e2': 0.261, '-e1+e2': 0.227}
+  speeds causal {'+e1': 0.0, '-e1': 0.5, '+e2': 0.0, '-e2': 0.5, '+e1+e2': 0.0, '-e1-e2': 0.707, '+e1-e2': 0.354, '-e1+e2': 0.354}
+  causal class0 [1, 1, 2, 4, 6, 9, 12, 16, 20, 25, 30, 36]
+   support_function_moments_changed_m1_to_6 [0.5743, 0.0324, 0.0624, 0.0224, 0.0122, 0.0066]
+   support_function_moments_causal_m1_to_6 [0.5554, 0.0, 0.0, 0.0667, 0.0, 0.0]
+   causal_hull_polygon_class0 [[0.0, 0.0], [-28.0, 0.0], [-28.0, -28.0], [0.0, -28.0]]
+SPAN SQ3a a half space (closed)
+  L 16 T 6 exp ch/causal 1.783 1.893 share causal/hull 0.509 1.185 n/t^D 1.1024 2.1667 heal 0 7 src 0.979
+  L 32 T 14 exp ch/causal 2.232 1.952 share causal/hull 0.489 0.981 n/t^D 1.0131 2.0714 heal 0 7 src 1.0
+  L 64 T 30 exp ch/causal 2.199 1.977 share causal/hull 0.534 0.949 n/t^D 1.0855 2.0333 heal 0 5 src 0.992
+  speeds ch {'+e1': 0.867, '-e1': 0.854, '+e2': 0.0, '-e2': 0.942, '+e1+e2': 0.471, '-e1-e2': 0.966, '+e1-e2': 1.005, '-e1+e2': 0.48}
+  speeds causal {'+e1': 1.0, '-e1': 1.0, '+e2': 0.0, '-e2': 1.0, '+e1+e2': 0.707, '-e1-e2': 1.414, '+e1-e2': 1.414, '-e1+e2': 0.707}
+  causal class0 [1, 6, 15, 28, 45, 66, 91, 120, 153, 190, 231, 276]
+   support_function_moments_changed_m1_to_6 [0.2739, 0.1282, 0.0336, 0.0187, 0.0119, 0.008]
+   support_function_moments_causal_m1_to_6 [0.2618, 0.1111, 0.0, 0.0667, 0.0, 0.0095]
+   causal_hull_polygon_class0 [[29.0, 0.0], [-29.0, 0.0], [-29.0, -29.0], [29.0, -29.0]]
+SPAN SQ3b all directions
+  L 16 T 6 exp ch/causal 1.748 1.613 share causal/hull 0.542 1.449 n/t^D 0.7378 1.3611 heal 0 3 src 0.979
+  L 32 T 14 exp ch/causal 2.04 1.815 share causal/hull 0.68 1.014 n/t^D 0.7803 1.148 heal 0 6 src 0.996
+  L 64 T 30 exp ch/causal 2.084 1.91 share causal/hull 0.786 0.982 n/t^D 0.8398 1.0678 heal 0 2 src 0.992
+  speeds ch {'+e1': 0.5, '-e1': 0.5, '+e2': 0.5, '-e2': 0.5, '+e1+e2': 0.613, '-e1-e2': 0.601, '+e1-e2': 0.613, '-e1+e2': 0.56}
+  speeds causal {'+e1': 0.5, '-e1': 0.5, '+e2': 0.5, '-e2': 0.5, '+e1+e2': 0.707, '-e1-e2': 0.707, '+e1-e2': 0.707, '-e1+e2': 0.707}
+  causal class0 [1, 6, 12, 20, 30, 42, 56, 72, 90, 110, 132, 156]
+   support_function_moments_changed_m1_to_6 [0.0284, 0.0211, 0.0189, 0.032, 0.0074, 0.0035]
+   support_function_moments_causal_m1_to_6 [0.0133, 0.0057, 0.0, 0.0667, 0.0, 0.0005]
+   causal_hull_polygon_class0 [[15.0, 15.0], [-15.0, 15.0], [-15.0, -14.0], [15.0, -14.0]]
+SPAN TRI123 all directions
+  L 16 T 6 exp ch/causal 1.735 1.792 share causal/hull 0.606 1.107 n/t^D 1.0642 1.7569 heal 0 9 src 1.0
+  L 32 T 14 exp ch/causal 2.055 1.905 share causal/hull 0.714 0.982 n/t^D 1.1486 1.6084 heal 0 11 src 1.0
+  L 64 T 30 exp ch/causal 2.106 1.954 share causal/hull 0.745 0.967 n/t^D 1.1547 1.5503 heal 0 6 src 1.0
+  speeds ch {'+d1': 0.496, '-d1': 0.756, '+d2': 0.502, '-d2': 0.754, '+d3': 0.5, '-d3': 0.704}
+  speeds causal {'+d1': 0.5, '-d1': 1.0, '+d2': 0.5, '-d2': 1.0, '+d3': 0.5, '-d3': 1.0}
+  causal class0 [1, 5, 11, 21, 33, 49, 67, 89, 113, 141, 171, 205]
+   support_function_moments_changed_m1_to_6 [0.0308, 0.0198, 0.0821, 0.0063, 0.0044, 0.0123]
+   support_function_moments_causal_m1_to_6 [0.0017, 0.0016, 0.1234, 0.0012, 0.001, 0.0278]
+   causal_hull_polygon_class0 [[-29.0, 0.0], [14.5, -25.11], [14.5, 25.11], [13.5, 25.11], [-28.5, 0.87]]
+SPAN TRI132 all directions
+  L 16 T 6 exp ch/causal 1.737 1.792 share causal/hull 0.663 1.096 n/t^D 1.1649 1.7569 heal 0 11 src 0.979
+  L 32 T 14 exp ch/causal 2.06 1.905 share causal/hull 0.696 0.969 n/t^D 1.1196 1.6084 heal 0 8 src 1.0
+  L 64 T 30 exp ch/causal 2.096 1.954 share causal/hull 0.748 0.956 n/t^D 1.1599 1.5503 heal 0 4 src 0.996
+  speeds ch {'+d1': 0.504, '-d1': 0.754, '+d2': 0.502, '-d2': 0.754, '+d3': 0.5, '-d3': 0.752}
+  speeds causal {'+d1': 0.5, '-d1': 1.0, '+d2': 0.5, '-d2': 1.0, '+d3': 0.5, '-d3': 1.0}
+  causal class0 [1, 6, 12, 23, 35, 52, 70, 93, 117, 146, 176, 211]
+   support_function_moments_changed_m1_to_6 [0.0267, 0.0213, 0.0856, 0.0074, 0.0049, 0.0141]
+   support_function_moments_causal_m1_to_6 [0.0017, 0.0016, 0.1217, 0.0012, 0.001, 0.0271]
+   causal_hull_polygon_class0 [[15.0, -24.25], [15.0, 24.25], [14.5, 25.11], [13.5, 25.11], [-28.5, 0.87], [-29.0, 0.0], [14.5, -25.11]]
+SPAN TRI123B all directions
+  L 16 T 6 exp ch/causal 1.733 1.792 share causal/hull 0.634 1.066 n/t^D 1.1146 1.7569 heal 0 11 src 0.99
+  L 32 T 14 exp ch/causal 2.116 1.905 share causal/hull 0.697 0.977 n/t^D 1.1209 1.6084 heal 0 4 src 0.996
+  L 64 T 30 exp ch/causal 2.173 1.954 share causal/hull 0.738 0.959 n/t^D 1.1449 1.5503 heal 0 8 src 1.0
+  speeds ch {'+d1': 0.502, '-d1': 0.76, '+d2': 0.5, '-d2': 0.762, '+d3': 0.504, '-d3': 0.75}
+  speeds causal {'+d1': 0.5, '-d1': 1.0, '+d2': 0.5, '-d2': 1.0, '+d3': 0.5, '-d3': 1.0}
+  causal class0 [1, 6, 12, 23, 35, 52, 70, 93, 117, 146, 176, 211]
+   support_function_moments_changed_m1_to_6 [0.0341, 0.0208, 0.08, 0.01, 0.0045, 0.0132]
+   support_function_moments_causal_m1_to_6 [0.0017, 0.0016, 0.1217, 0.0012, 0.001, 0.0271]
+   causal_hull_polygon_class0 [[14.5, 25.11], [-29.0, 0.0], [-28.5, -0.87], [13.5, -25.11], [14.5, -25.11], [15.0, -24.25], [15.0, 24.25]]
+SPAN TRI132B all directions
+  L 16 T 6 exp ch/causal 1.767 1.792 share causal/hull 0.635 1.13 n/t^D 1.1163 1.7569 heal 0 7 src 0.979
+  L 32 T 14 exp ch/causal 2.015 1.905 share causal/hull 0.691 0.975 n/t^D 1.1116 1.6084 heal 0 10 src 1.0
+  L 64 T 30 exp ch/causal 2.113 1.954 share causal/hull 0.746 0.96 n/t^D 1.1561 1.5503 heal 0 6 src 0.998
+  speeds ch {'+d1': 0.5, '-d1': 0.775, '+d2': 0.5, '-d2': 0.75, '+d3': 0.494, '-d3': 0.742}
+  speeds causal {'+d1': 0.5, '-d1': 1.0, '+d2': 0.5, '-d2': 1.0, '+d3': 0.5, '-d3': 1.0}
+  causal class0 [1, 5, 11, 21, 33, 49, 67, 89, 113, 141, 171, 205]
+   support_function_moments_changed_m1_to_6 [0.0361, 0.0199, 0.0828, 0.0091, 0.0052, 0.0145]
+   support_function_moments_causal_m1_to_6 [0.0017, 0.0016, 0.1234, 0.0012, 0.001, 0.0278]
+   causal_hull_polygon_class0 [[14.5, 25.11], [-29.0, 0.0], [-28.5, -0.87], [13.5, -25.11], [14.5, -25.11]]
+SPAN BCC3 a pointed cone
+  L 8 T 3 exp ch/causal 1.695 1.88 share causal/hull 0.729 6.984 n/t^D 0.4051 0.5556 heal 0 None src 1.0
+  L 12 T 5 exp ch/causal 1.944 2.037 share causal/hull 0.651 2.764 n/t^D 0.237 0.364 heal 0 8 src 1.0
+  L 16 T 7 exp ch/causal 2.366 2.262 share causal/hull 0.695 1.962 n/t^D 0.2068 0.2974 heal 0 5 src 1.0
+  L 32 T 15 exp ch/causal 2.781 2.618 share causal/hull 0.842 1.325 n/t^D 0.1867 0.2216 heal 0 12 src 1.0
+  speeds ch {'+s1': 0.289, '-s1': 0.726, '+s2': 0.28, '-s2': 0.704, '+s3': 0.289, '-s3': 0.663, '+s4': 0.289, '-s4': 0.0, '+x': 0.328, '-x': 0.5, '+y': 0.375, '-y': 0.484, '+z': 0.5, '-z': 0.383}
+  speeds causal {'+s1': 0.289, '-s1': 0.866, '+s2': 0.289, '-s2': 0.866, '+s3': 0.289, '-s3': 0.866, '+s4': 0.289, '-s4': 0.0, '+x': 0.5, '-x': 0.5, '+y': 0.5, '-y': 0.5, '+z': 0.5, '-z': 0.5}
+  causal class0 [1, 4, 10, 20, 35, 56, 84, 120, 165, 220, 286, 364]
+   defects_D1_to_D4_changed_sites [0.6147, 0.1097, 0.2596, 0.2798]
+   defects_D1_to_D4_changed_hull_vertices [0.4415, 0.2097, 0.5833, 0.4424]
+   defects_D1_to_D4_causal_sites [0.5849, 0.0534, 0.3056, 0.2881]
+   defects_D1_to_D4_causal_hull_vertices [0.3333, 0.3333, 0.7778, 0.5844]
+SPAN BCC3m a pointed cone
+  L 8 T 3 exp ch/causal 1.894 2.49 share causal/hull 0.364 3.618 n/t^D 0.5787 1.588 heal 0 None src 1.0
+  L 12 T 5 exp ch/causal 2.203 2.579 share causal/hull 0.374 1.621 n/t^D 0.4975 1.331 heal 0 10 src 1.0
+  L 16 T 7 exp ch/causal 2.685 2.699 share causal/hull 0.361 1.241 n/t^D 0.4446 1.23 heal 0 4 src 1.0
+  speeds ch {'+s1': 0.365, '-s1': 0.735, '+s2': 0.361, '-s2': 0.758, '+s3': 0.334, '-s3': 0.735, '+s4': 0.6, '-s4': 0.0, '+x': 0.367, '-x': 0.695, '+y': 0.367, '-y': 0.656, '+z': 0.641, '-z': 0.359}
+  speeds causal {'+s1': 0.577, '-s1': 0.866, '+s2': 0.577, '-s2': 0.866, '+s3': 0.577, '-s3': 0.866, '+s4': 0.866, '-s4': 0.0, '+x': 0.5, '-x': 1.0, '+y': 0.5, '-y': 1.0, '+z': 1.0, '-z': 0.5}
+  causal class0 [1, 8, 27, 64, 125, 216, 343]
+   defects_D1_to_D4_changed_sites [0.66, 0.2045, 0.1411, 0.1853]
+   defects_D1_to_D4_changed_hull_vertices [0.5719, 0.0812, 0.321, 0.2672]
+   defects_D1_to_D4_causal_sites [0.6809, 0.2454, 0.0719, 0.1341]
+   defects_D1_to_D4_causal_hull_vertices [0.5332, 0.0, 0.2204, 0.0364]
+SPAN BCC4c all directions
+  L 8 T 3 exp ch/causal 2.032 2.38 share causal/hull 0.583 4.248 n/t^D 0.4537 0.7778 heal 0 None src 1.0
+  L 12 T 5 exp ch/causal 2.442 2.586 share causal/hull 0.512 1.49 n/t^D 0.3505 0.684 heal 0 9 src 1.0
+  L 16 T 7 exp ch/causal 2.746 2.775 share causal/hull 0.523 1.161 n/t^D 0.3373 0.6443 heal 0 7 src 1.0
+  L 32 T 15 exp ch/causal 3.193 2.959 share causal/hull 0.643 0.945 n/t^D 0.4016 0.6249 heal 0 11 src 1.0
+  speeds ch {'+s1': 0.289, '-s1': 0.496, '+s2': 0.289, '-s2': 0.523, '+s3': 0.289, '-s3': 0.496, '+s4': 0.289, '-s4': 0.505, '+x': 0.445, '-x': 0.484, '+y': 0.422, '-y': 0.43, '+z': 0.477, '-z': 0.453}
+  speeds causal {'+s1': 0.289, '-s1': 0.577, '+s2': 0.289, '-s2': 0.577, '+s3': 0.289, '-s3': 0.577, '+s4': 0.289, '-s4': 0.577, '+x': 0.5, '-x': 0.5, '+y': 0.5, '-y': 0.5, '+z': 0.5, '-z': 0.5}
+  causal class0 [1, 4, 12, 30, 62, 109, 175, 267, 389, 540, 724, 950]
+   defects_D1_to_D4_changed_sites [0.0139, 0.015, 0.1427, 0.0207]
+   defects_D1_to_D4_changed_hull_vertices [0.0151, 0.0443, 0.3043, 0.0428]
+   defects_D1_to_D4_causal_sites [0.0158, 0.0153, 0.2126, 0.0124]
+   defects_D1_to_D4_causal_hull_vertices [0.185, 0.1579, 0.5349, 0.2105]
+SPAN BCC4cm all directions
+  L 8 T 3 exp ch/causal 1.927 2.293 share causal/hull 0.46 4.533 n/t^D 0.5208 1.1319 heal 0 None src 1.0
+  L 12 T 5 exp ch/causal 2.325 2.554 share causal/hull 0.449 1.347 n/t^D 0.4495 1.0015 heal 0 13 src 1.0
+  L 16 T 7 exp ch/causal 2.656 2.758 share causal/hull 0.416 1.096 n/t^D 0.3836 0.9222 heal 0 6 src 0.982
+  speeds ch {'+s1': 0.307, '-s1': 0.456, '+s2': 0.343, '-s2': 0.456, '+s3': 0.343, '-s3': 0.483, '+s4': 0.352, '-s4': 0.528, '+x': 0.43, '-x': 0.438, '+y': 0.453, '-y': 0.453, '+z': 0.414, '-z': 0.461}
+  speeds causal {'+s1': 0.438, '-s1': 0.577, '+s2': 0.433, '-s2': 0.577, '+s3': 0.447, '-s3': 0.577, '+s4': 0.433, '-s4': 0.577, '+x': 0.5, '-x': 0.555, '+y': 0.5, '-y': 0.5, '+z': 0.555, '-z': 0.5}
+  causal class0 [1, 6, 16, 38, 93, 155, 240]
+   defects_D1_to_D4_changed_sites [0.0528, 0.0305, 0.1063, 0.0176]
+   defects_D1_to_D4_changed_hull_vertices [0.0177, 0.0482, 0.1536, 0.054]
+   defects_D1_to_D4_causal_sites [0.1718, 0.0918, 0.1046, 0.0468]
+   defects_D1_to_D4_causal_hull_vertices [0.2627, 0.0624, 0.1879, 0.1965]
+SPAN BCC4p all directions
+  L 8 T 3 exp ch/causal 2.143 2.26 share causal/hull 0.745 2.675 n/t^D 0.6898 0.9259 heal 0 None src 1.0
+  L 12 T 5 exp ch/causal 2.436 2.452 share causal/hull 0.701 1.404 n/t^D 0.533 0.76 heal 0 15 src 1.0
+  L 16 T 7 exp ch/causal 2.77 2.695 share causal/hull 0.748 1.188 n/t^D 0.5341 0.7143 heal 0 16 src 1.0
+  L 32 T 15 exp ch/causal 3.118 2.932 share causal/hull 0.851 1.034 n/t^D 0.5764 0.677 heal 0 22 src 1.0
+  speeds ch {'+s1': 0.289, '-s1': 0.672, '+s2': 0.289, '-s2': 0.699, '+s3': 0.289, '-s3': 0.677, '+s4': 0.289, '-s4': 0.735, '+x': 0.477, '-x': 0.5, '+y': 0.5, '-y': 0.469, '+z': 0.5, '-z': 0.469}
+  speeds causal {'+s1': 0.289, '-s1': 0.866, '+s2': 0.289, '-s2': 0.866, '+s3': 0.289, '-s3': 0.866, '+s4': 0.289, '-s4': 0.866, '+x': 0.5, '-x': 0.5, '+y': 0.5, '-y': 0.5, '+z': 0.5, '-z': 0.5}
+  causal class0 [1, 5, 15, 35, 69, 121, 195, 295, 425, 589, 791, 1035]
+   defects_D1_to_D4_changed_sites [0.0243, 0.0308, 0.2071, 0.0255]
+   defects_D1_to_D4_changed_hull_vertices [0.0323, 0.0366, 0.4967, 0.1469]
+   defects_D1_to_D4_causal_sites [0.0, 0.0, 0.2508, 0.0398]
+   defects_D1_to_D4_causal_hull_vertices [0.0, 0.0, 0.7454, 0.5092]
+SPAN BCC4pm all directions
+  L 8 T 3 exp ch/causal 2.39 2.609 share causal/hull 0.414 1.78 n/t^D 1.1042 2.6667 heal 0 None src 1.0
+  L 12 T 5 exp ch/causal 2.581 2.691 share causal/hull 0.451 1.13 n/t^D 1.0645 2.36 heal 0 22 src 1.0
+  L 16 T 7 exp ch/causal 3.051 2.797 share causal/hull 0.492 0.959 n/t^D 1.1037 2.2449 heal 0 30 src 0.991
+  speeds ch {'+s1': 0.46, '-s1': 0.758, '+s2': 0.46, '-s2': 0.749, '+s3': 0.505, '-s3': 0.771, '+s4': 0.627, '-s4': 0.645, '+x': 0.484, '-x': 0.805, '+y': 0.5, '-y': 0.727, '+z': 0.711, '-z': 0.492}
+  speeds causal {'+s1': 0.577, '-s1': 0.866, '+s2': 0.577, '-s2': 0.866, '+s3': 0.577, '-s3': 0.866, '+s4': 0.866, '-s4': 0.866, '+x': 0.5, '-x': 1.0, '+y': 0.5, '-y': 1.0, '+z': 1.0, '-z': 0.5}
+  causal class0 [1, 12, 44, 109, 219, 386, 622]
+   defects_D1_to_D4_changed_sites [0.1748, 0.0294, 0.1168, 0.0396]
+   defects_D1_to_D4_changed_hull_vertices [0.1107, 0.0196, 0.2064, 0.032]
+   defects_D1_to_D4_causal_sites [0.2807, 0.0918, 0.0989, 0.0306]
+   defects_D1_to_D4_causal_hull_vertices [0.1842, 0.0351, 0.4181, 0.1726]
+HAND Q2 noise 0.0081 causal syms ['rot e1->(1,0)', 'mir e1->(0,1)']
+     rot e1->(1,0) [0.0, 0.0] early [0.0, 0.0]
+     mir e1->(1,0) [0.90739, 0.00034] early [0.60984, 0.00119]
+     rot e1->(0,1) [0.90731, 0.00023] early [0.61199, 0.00094]
+     mir e1->(0,1) [1e-05, 2e-05] early [-1e-05, 5e-05]
+     rot e1->(-1,0) [0.98285, 6e-05] early [0.82146, 0.00113]
+     mir e1->(-1,0) [0.90724, 0.00026] early [0.61414, 0.00078]
+     rot e1->(0,-1) [0.90731, 0.00023] early [0.61199, 0.00094]
+     mir e1->(0,-1) [0.98285, 6e-05] early [0.82146, 0.00113]
+   com last [-4.432, -4.409] [0.034, 0.057, 0.112, 0.108, 0.103, 0.057, 0.015, -0.024, -0.052, -0.072, -0.086, -0.097, -0.103, -0.107, -0.109, -0.113, -0.116, -0.118, -0.118, -0.119, -0.119, -0.121, -0.121, -0.121, -0.122, -0.122] [0.8781, 0.6255, 0.3128, 0.0244, 0.1063]
+HAND SQ3a noise 0.0091 causal syms ['rot e1->(1,0)', 'mir e1->(-1,0)']
+     rot e1->(1,0) [0.0, 0.0] early [0.0, 0.0]
+     mir e1->(1,0) [0.92448, 0.00017] early [0.63966, 0.00146]
+     rot e1->(0,1) [0.48308, 0.00021] early [0.37362, 0.00033]
+     mir e1->(0,1) [0.48682, 0.00092] early [0.37969, 0.00095]
+     rot e1->(-1,0) [0.92449, 0.00017] early [0.6398, 0.00145]
+     mir e1->(-1,0) [3e-05, 4e-05] early [0.00015, 5e-05]
+     rot e1->(0,-1) [0.48308, 0.00021] early [0.37362, 0.00033]
+     mir e1->(0,-1) [0.47934, 0.00056] early [0.36759, 0.00117]
+   com last [0.037, -5.137] [0.029, -0.017, -0.119, -0.173, -0.201, -0.217, -0.227, -0.233, -0.236, -0.239, -0.241, -0.243, -0.244, -0.245] [0.6424, 0.0224, 0.187, 0.0131, 0.0072]
+HAND SQ3b noise 0.006 causal syms ['rot e1->(1,0)', 'mir e1->(-1,0)']
+     rot e1->(1,0) [0.0, 0.0] early [0.0, 0.0]
+     mir e1->(1,0) [0.00211, 5e-05] early [0.00032, 5e-05]
+     rot e1->(0,1) [0.00207, 7e-05] early [0.0004, 5e-05]
+     mir e1->(0,1) [0.00178, 8e-05] early [0.00049, 2e-05]
+     rot e1->(-1,0) [0.00176, 7e-05] early [0.00045, 5e-05]
+     mir e1->(-1,0) [0.00202, 0.00011] early [0.00033, 4e-05]
+     rot e1->(0,-1) [0.00207, 7e-05] early [0.0004, 5e-05]
+     mir e1->(0,-1) [0.0, 2e-05] early [4e-05, 3e-05]
+   com last [0.091, -0.093] [-0.002, -0.0, -0.002, -0.009, -0.027, -0.042, -0.039, -0.048, -0.085, -0.12, -0.168, -0.203, -0.231, -0.266] [0.0232, 0.0184, 0.0073, 0.0275, 0.0078]
+                         
+                         
+                         
+                         
+       ............      
+     ....--------...     
+     ..--++++++++-...    
+    ...-++######++-..    
+    ..-+#########++-.    
+    .-++##########+-.    
+    .-+###########+-.    
+    .-+###########+-.    
+    .-+###########+-.    
+    .-+###########+-.    
+    .-+###########+-.    
+    .-+###########+-.    
+    .-++#########++-.    
+    ..-++#######++-..    
+    ...-+++##++++-...    
+     ...---------...     
+      .............      
+                         
+                         
+                         
+                         
+HAND TRI123 noise 0.0056 causal syms ['rot d->[1, 2, 3]', 'mir d->[3, 2, 1]']
+     rot d->[1, 2, 3] [0.0, 0.0] early [0.0, 0.0]
+     rot d->-[1, 2, 3] [0.10675, 0.00026] early [0.09326, 0.00032]
+     mir d->[1, 3, 2] [7e-05, 1e-05] early [0.0012, 3e-05]
+     mir d->-[1, 3, 2] [0.10673, 0.00026] early [0.09281, 0.00031]
+     mir d->[2, 1, 3] [8e-05, 1e-05] early [0.00116, 2e-05]
+     mir d->-[2, 1, 3] [0.10672, 0.00026] early [0.09277, 0.00032]
+     rot d->[2, 3, 1] [2e-05, 1e-05] early [2e-05, 3e-05]
+     rot d->-[2, 3, 1] [0.10674, 0.00026] early [0.09325, 0.00032]
+     rot d->[3, 1, 2] [2e-05, 1e-05] early [2e-05, 3e-05]
+     rot d->-[3, 1, 2] [0.10674, 0.00026] early [0.09325, 0.00032]
+     mir d->[3, 2, 1] [0.0001, 1e-05] early [0.00125, 2e-05]
+     mir d->-[3, 2, 1] [0.10672, 0.00026] early [0.09281, 0.00031]
+   com last [0.019, 0.011] [0.0, -0.471, -0.487, 0.495, -0.499, -0.498, -0.499, -0.499, -0.5, -0.5, 0.5, -0.499, -0.499, -0.499] [0.0069, 0.0043, 0.1613, 0.0035, 0.0666]
+                     ....
+                   ......
+                 ..----..
+               .--++++-..
+             .-++###++-. 
+           .-+#######+-. 
+         .-+#########+.  
+       .-+###########-.  
+     ..-+###########+-   
+    .-+#############+.   
+  ..-+#############+-    
+...-+##############+.    
+..-++##############-     
+..-+##############+.     
+..-+##############-      
+..-+#############+.      
+ ..-+###########+-       
+  .-+###########-.       
+   .-+#########+.        
+    .-++######+-.        
+     .-++###++-.         
+      .--++++-..         
+       ..----..          
+        ......           
+          ....           
+HAND TRI132 noise 0.0058 causal syms ['rot d->[1, 2, 3]', 'mir d->[2, 1, 3]']
+     rot d->[1, 2, 3] [0.0, 0.0] early [0.0, 0.0]
+     rot d->-[1, 2, 3] [0.10617, 0.00017] early [0.09052, 0.00038]
+     mir d->[1, 3, 2] [8e-05, 1e-05] early [0.00114, 3e-05]
+     mir d->-[1, 3, 2] [0.10614, 0.00016] early [0.09013, 0.00038]
+     mir d->[2, 1, 3] [9e-05, 1e-05] early [0.00111, 3e-05]
+     mir d->-[2, 1, 3] [0.10614, 0.00016] early [0.09023, 0.00037]
+     rot d->[2, 3, 1] [-0.0, 1e-05] early [3e-05, 3e-05]
+     rot d->-[2, 3, 1] [0.10616, 0.00016] early [0.0905, 0.00038]
+     rot d->[3, 1, 2] [-0.0, 1e-05] early [3e-05, 3e-05]
+     rot d->-[3, 1, 2] [0.10616, 0.00016] early [0.0905, 0.00038]
+     mir d->[3, 2, 1] [8e-05, 1e-05] early [0.00119, 3e-05]
+     mir d->-[3, 2, 1] [0.10615, 0.00017] early [0.09017, 0.00039]
+   com last [-0.004, 0.01] [0.0, -0.468, -0.484, 0.497, 0.5, -0.498, -0.499, -0.5, -0.499, 0.5, 0.5, 0.5, 0.5, -0.5] [0.0043, 0.0049, 0.1608, 0.0047, 0.0658]
+HAND TRI123B noise 0.0053 causal syms ['rot d->[1, 2, 3]', 'mir d->[3, 2, 1]']
+     rot d->[1, 2, 3] [0.0, 0.0] early [0.0, 0.0]
+     rot d->-[1, 2, 3] [0.10684, 0.00028] early [0.09201, 0.00029]
+     mir d->[1, 3, 2] [9e-05, 2e-05] early [0.00179, 8e-05]
+     mir d->-[1, 3, 2] [0.1068, 0.00028] early [0.09105, 0.00029]
+     mir d->[2, 1, 3] [7e-05, 3e-05] early [0.00187, 9e-05]
+     mir d->-[2, 1, 3] [0.1068, 0.00028] early [0.09104, 0.00034]
+     rot d->[2, 3, 1] [-2e-05, 2e-05] early [-0.0, 4e-05]
+     rot d->-[2, 3, 1] [0.10684, 0.00028] early [0.09201, 0.00027]
+     rot d->[3, 1, 2] [-2e-05, 2e-05] early [-0.0, 4e-05]
+     rot d->-[3, 1, 2] [0.10684, 0.00028] early [0.09201, 0.00027]
+     mir d->[3, 2, 1] [9e-05, 1e-05] early [0.0018, 9e-05]
+     mir d->-[3, 2, 1] [0.1068, 0.00028] early [0.09111, 0.0003]
+   com last [0.001, 0.004] [0.0, 0.468, 0.487, -0.492, -0.498, 0.499, 0.499, 0.499, 0.5, -0.499, -0.499, -0.499, -0.5, -0.5] [0.0047, 0.0045, 0.1616, 0.0047, 0.0664]
+HAND TRI132B noise 0.0059 causal syms ['rot d->[1, 2, 3]', 'mir d->[2, 1, 3]']
+     rot d->[1, 2, 3] [0.0, 0.0] early [0.0, 0.0]
+     rot d->-[1, 2, 3] [0.10647, 0.00026] early [0.09283, 0.00056]
+     mir d->[1, 3, 2] [0.00011, 1e-05] early [0.00137, 7e-05]
+     mir d->-[1, 3, 2] [0.10645, 0.00025] early [0.09236, 0.00053]
+     mir d->[2, 1, 3] [6e-05, 1e-05] early [0.00124, 9e-05]
+     mir d->-[2, 1, 3] [0.10646, 0.00025] early [0.09238, 0.00053]
+     rot d->[2, 3, 1] [2e-05, 1e-05] early [0.00012, 3e-05]
+     rot d->-[2, 3, 1] [0.10645, 0.00026] early [0.09281, 0.00051]
+     rot d->[3, 1, 2] [2e-05, 1e-05] early [0.00012, 3e-05]
+     rot d->-[3, 1, 2] [0.10645, 0.00026] early [0.09281, 0.00051]
+     mir d->[3, 2, 1] [0.0001, 1e-05] early [0.00123, 6e-05]
+     mir d->-[3, 2, 1] [0.10645, 0.00026] early [0.09239, 0.00056]
+   com last [0.009, 0.022] [0.0, 0.473, 0.486, -0.496, 0.499, 0.498, 0.498, 0.498, 0.499, 0.499, 0.499, 0.499, 0.499, 0.498] [0.0063, 0.0043, 0.1608, 0.0041, 0.0665]
+HAND BCC3 noise 0.0132 causal syms ['rot s->[1, 2, 3, 4]', 'mir s->[1, 3, 2, 4]', 'mir s->[2, 1, 3, 4]', 'rot s->[2, 3, 1, 4]', 'rot s->[3, 1, 2, 4]', 'mir s->[3, 2, 1, 4]']
+     inv-rot s->-[1, 2, 3, 4] [0.98067, 9e-05] early [0.67572, 0.00108]
+     mir s->[1, 2, 4, 3] [0.71905, 0.00052] early [0.26593, 0.00179]
+     inv-mir s->-[1, 2, 4, 3] [0.67687, 0.00062] early [0.58877, 0.00091]
+     mir s->[1, 3, 2, 4] [-3e-05, 6e-05] early [2e-05, 0.00021]
+     inv-mir s->-[1, 3, 2, 4] [0.98067, 9e-05] early [0.67572, 0.00108]
+     rot s->[1, 3, 4, 2] [0.72043, 0.00031] early [0.27274, 0.00119]
+     inv-rot s->-[1, 3, 4, 2] [0.67642, 0.0006] early [0.58801, 0.00088]
+     rot s->[1, 4, 2, 3] [0.72043, 0.00031] early [0.27274, 0.00119]
+     inv-rot s->-[1, 4, 2, 3] [0.67642, 0.0006] early [0.58801, 0.00088]
+     mir s->[1, 4, 3, 2] [0.72183, 0.00089] early [0.27952, 0.00321]
+     inv-mir s->-[1, 4, 3, 2] [0.67598, 0.00086] early [0.58725, 0.00137]
+     inv-mir s->-[2, 1, 3, 4] [0.98067, 9e-05] early [0.67572, 0.00108]
+     rot s->[2, 1, 4, 3] [0.7191, 0.00049] early [0.26633, 0.0017]
+     inv-rot s->-[2, 1, 4, 3] [0.67686, 0.00061] early [0.58882, 0.00087]
+     rot s->[2, 3, 1, 4] [1e-05, 6e-05] early [0.00015, 0.00016]
+     inv-rot s->-[2, 3, 1, 4] [0.98067, 9e-05] early [0.67572, 0.00108]
+     mir s->[2, 3, 4, 1] [0.71918, 0.0007] early [0.26417, 0.00087]
+     inv-mir s->-[2, 3, 4, 1] [0.67673, 0.00071] early [0.58823, 0.0006]
+     mir s->[2, 4, 1, 3] [0.72047, 0.00033] early [0.27288, 0.00114]
+     inv-mir s->-[2, 4, 1, 3] [0.67644, 0.00059] early [0.58802, 0.00085]
+     rot s->[2, 4, 3, 1] [0.72054, 0.00025] early [0.27092, 0.00198]
+     inv-rot s->-[2, 4, 3, 1] [0.67628, 0.00059] early [0.58743, 0.00087]
+     inv-rot s->-[3, 1, 2, 4] [0.98067, 9e-05] early [0.67572, 0.00108]
+     mir s->[3, 1, 4, 2] [0.72047, 0.00033] early [0.27288, 0.00114]
+     inv-mir s->-[3, 1, 4, 2] [0.67644, 0.00059] early [0.58802, 0.00085]
+     inv-mir s->-[3, 2, 1, 4] [0.98067, 9e-05] early [0.67572, 0.00108]
+     rot s->[3, 2, 4, 1] [0.71921, 0.0007] early [0.26391, 0.00099]
+     inv-rot s->-[3, 2, 4, 1] [0.67673, 0.00071] early [0.58819, 0.00062]
+     rot s->[3, 4, 1, 2] [0.72182, 0.00089] early [0.27948, 0.00316]
+     inv-rot s->-[3, 4, 1, 2] [0.67599, 0.00085] early [0.58728, 0.00135]
+     mir s->[3, 4, 2, 1] [0.72055, 0.00026] early [0.27073, 0.00199]
+     inv-mir s->-[3, 4, 2, 1] [0.67627, 0.00059] early [0.58745, 0.00087]
+     mir s->[4, 1, 2, 3] [0.71918, 0.0007] early [0.26417, 0.00087]
+     inv-mir s->-[4, 1, 2, 3] [0.67673, 0.00071] early [0.58823, 0.0006]
+     rot s->[4, 1, 3, 2] [0.72054, 0.00025] early [0.27092, 0.00198]
+     inv-rot s->-[4, 1, 3, 2] [0.67628, 0.00059] early [0.58743, 0.00087]
+     rot s->[4, 2, 1, 3] [0.71921, 0.0007] early [0.26391, 0.00099]
+     inv-rot s->-[4, 2, 1, 3] [0.67673, 0.00071] early [0.58819, 0.00062]
+     mir s->[4, 2, 3, 1] [0.71931, 0.00098] early [0.26196, 0.0009]
+     inv-mir s->-[4, 2, 3, 1] [0.6766, 0.00085] early [0.58761, 0.00071]
+     mir s->[4, 3, 1, 2] [0.72055, 0.00026] early [0.27073, 0.00199]
+     inv-mir s->-[4, 3, 1, 2] [0.67627, 0.00059] early [0.58745, 0.00087]
+     rot s->[4, 3, 2, 1] [0.71929, 0.00097] early [0.26204, 0.00094]
+     inv-rot s->-[4, 3, 2, 1] [0.67659, 0.00085] early [0.58767, 0.00069]
+   com last [-0.775, -0.766, 0.778] None None
+HAND BCC4c noise 0.0213 causal syms ['rot s->[1, 2, 3, 4]', 'mir s->[4, 2, 3, 1]']
+     inv-rot s->-[1, 2, 3, 4] [0.1519, 0.00086] early [0.452, 0.0031]
+     mir s->[1, 2, 4, 3] [9e-05, 7e-05] early [0.00095, 0.00028]
+     inv-mir s->-[1, 2, 4, 3] [0.15182, 0.00082] early [0.45318, 0.00307]
+     mir s->[1, 3, 2, 4] [-0.00013, 0.00012] early [0.00054, 0.00016]
+     inv-mir s->-[1, 3, 2, 4] [0.15198, 0.00085] early [0.45264, 0.00318]
+     inv-rot s->-[1, 3, 4, 2] [0.15191, 0.00084] early [0.45293, 0.0031]
+     inv-rot s->-[1, 4, 2, 3] [0.15191, 0.00084] early [0.45293, 0.0031]
+     inv-mir s->-[1, 4, 3, 2] [0.15187, 0.00086] early [0.45203, 0.00306]
+     inv-mir s->-[2, 1, 3, 4] [0.15188, 0.0009] early [0.45321, 0.00309]
+     rot s->[2, 1, 4, 3] [-4e-05, 7e-05] early [2e-05, 0.00022]
+     inv-rot s->-[2, 1, 4, 3] [0.15192, 0.00085] early [0.45204, 0.00313]
+     rot s->[2, 3, 1, 4] [3e-05, 8e-05] early [0.00088, 0.00018]
+     inv-rot s->-[2, 3, 1, 4] [0.15194, 0.00087] early [0.45291, 0.00309]
+     inv-mir s->-[2, 3, 4, 1] [0.15193, 0.00087] early [0.45201, 0.00305]
+     inv-mir s->-[2, 4, 1, 3] [0.1519, 0.00084] early [0.45265, 0.00319]
+     inv-rot s->-[2, 4, 3, 1] [0.15189, 0.00086] early [0.45292, 0.0031]
+     inv-rot s->-[3, 1, 2, 4] [0.15194, 0.00087] early [0.45291, 0.00309]
+     inv-mir s->-[3, 1, 4, 2] [0.1519, 0.00084] early [0.45265, 0.00319]
+     inv-mir s->-[3, 2, 1, 4] [0.15189, 0.00084] early [0.45196, 0.00302]
+     inv-rot s->-[3, 2, 4, 1] [0.15187, 0.00082] early [0.45287, 0.00307]
+     inv-rot s->-[3, 4, 1, 2] [0.15186, 0.00085] early [0.45207, 0.00315]
+     inv-mir s->-[3, 4, 2, 1] [0.15189, 0.00086] early [0.45323, 0.00311]
+     inv-mir s->-[4, 1, 2, 3] [0.15193, 0.00087] early [0.45201, 0.00305]
+     inv-rot s->-[4, 1, 3, 2] [0.15189, 0.00086] early [0.45292, 0.0031]
+     inv-rot s->-[4, 2, 1, 3] [0.15187, 0.00082] early [0.45287, 0.00307]
+     inv-mir s->-[4, 2, 3, 1] [0.1519, 0.00084] early [0.4526, 0.00316]
+     inv-mir s->-[4, 3, 1, 2] [0.15189, 0.00086] early [0.45323, 0.00311]
+     inv-rot s->-[4, 3, 2, 1] [0.15194, 0.00086] early [0.45205, 0.00313]
+   com last [0.0, -0.01, 0.008] None None
+HAND BCC4p noise 0.0112 causal syms 24
+     inv-rot s->-[1, 2, 3, 4] [0.2937, 0.00089] early [0.56086, 0.00246]
+     mir s->[1, 2, 4, 3] [0.00021, 3e-05] early [0.00059, 0.00024]
+     inv-mir s->-[1, 2, 4, 3] [0.29369, 0.00088] early [0.56088, 0.00238]
+     mir s->[1, 3, 2, 4] [0.00012, 6e-05] early [2e-05, 0.00037]
+     inv-mir s->-[1, 3, 2, 4] [0.2937, 0.00089] early [0.56057, 0.00243]
+     inv-rot s->-[1, 3, 4, 2] [0.29369, 0.00089] early [0.56078, 0.00242]
+     inv-rot s->-[1, 4, 2, 3] [0.29369, 0.00089] early [0.56078, 0.00242]
+     inv-mir s->-[1, 4, 3, 2] [0.2937, 0.00089] early [0.56097, 0.0025]
+     inv-mir s->-[2, 1, 3, 4] [0.29371, 0.00089] early [0.56087, 0.00248]
+     rot s->[2, 1, 4, 3] [0.00019, 4e-05] early [0.00062, 0.00024]
+     inv-rot s->-[2, 1, 4, 3] [0.29367, 0.00088] early [0.56079, 0.00237]
+     rot s->[2, 3, 1, 4] [9e-05, 6e-05] early [-0.0, 0.00029]
+     inv-rot s->-[2, 3, 1, 4] [0.29371, 0.00089] early [0.56073, 0.00243]
+     inv-mir s->-[2, 3, 4, 1] [0.29367, 0.00089] early [0.56077, 0.00241]
+     inv-mir s->-[2, 4, 1, 3] [0.29369, 0.00089] early [0.5608, 0.0024]
+     inv-rot s->-[2, 4, 3, 1] [0.2937, 0.00089] early [0.56093, 0.00249]
+     inv-rot s->-[3, 1, 2, 4] [0.29371, 0.00089] early [0.56073, 0.00243]
+     inv-mir s->-[3, 1, 4, 2] [0.29369, 0.00089] early [0.5608, 0.0024]
+     inv-mir s->-[3, 2, 1, 4] [0.2937, 0.00089] early [0.56088, 0.0024]
+     inv-rot s->-[3, 2, 4, 1] [0.2937, 0.00089] early [0.56089, 0.00239]
+     inv-rot s->-[3, 4, 1, 2] [0.2937, 0.00089] early [0.56085, 0.00244]
+     inv-mir s->-[3, 4, 2, 1] [0.29371, 0.00089] early [0.56079, 0.00247]
+     inv-mir s->-[4, 1, 2, 3] [0.29367, 0.00089] early [0.56077, 0.00241]
+     inv-rot s->-[4, 1, 3, 2] [0.2937, 0.00089] early [0.56093, 0.00249]
+     inv-rot s->-[4, 2, 1, 3] [0.2937, 0.00089] early [0.56089, 0.00239]
+     inv-mir s->-[4, 2, 3, 1] [0.29371, 0.00089] early [0.56087, 0.00247]
+     inv-mir s->-[4, 3, 1, 2] [0.29371, 0.00089] early [0.56079, 0.00247]
+     inv-rot s->-[4, 3, 2, 1] [0.2937, 0.00089] early [0.56062, 0.00245]
+   com last [-0.004, 0.013, -0.006] None None
+orders_and_partitions {'averaged_wakes_closest_images': {'TRI123_vs_TRI132': {'rot d->[2, 3, 1]': 0.0039, 'rot d->[1, 2, 3]': 0.0042, 'rot d->[3, 1, 2]': 0.0047, 'mir d->[2, 1, 3]': 0.0062}, 'TRI123_vs_TRI132B': {'mir d->[2, 1, 3]': 0.0036, 'mir d->[1, 3, 2]': 0.0044, 'mir d->[3, 2, 1]': 0.0049, 'rot d->[1, 2, 3]': 0.0061}, 'TRI123_vs_TRI123B': {'mir d->[2, 1, 3]': 0.0036, 'mir d->[3, 2, 1]': 0.0041, 'mir d->[1, 3, 2]': 0.0043, 'rot d->[2, 3, 1]': 0.0061}, 'TRI132_vs_TRI123B': {'mir d->[3, 2, 1]': 0.0034, 'mir d->[2, 1, 3]': 0.0036, 'mir d->[1, 3, 2]': 0.0038, 'rot d->[1, 2, 3]': 0.0059}}, 'run_132_B_is_exact_mirror_image_of_run_123_A_40_ticks': True, 'run_132_A_is_exact_mirror_image_of_run_123_A': False, 'lattice_symmetries_taking_123A_to_132A': []}
+CLASS Q2 24 68.02 19.23 {'u2_class': [0.63, -0.53], 'bit': [1.56, 1.56], 'product_new_old': [2.69, 2.29]} {'u2_class': -0.0078, 'bit': 0.0229} {'trials': 14, 'mean': 1.0, 'sem': 0.0}
+CLASS SQ3a 10 98.24 23.39 {'u2_class': [0.5, 0.62], 'bit': [1.31, -1.32], 'product_new_old': [1.22, -1.27]} {'u2_class': 0.0063, 'bit': -0.0134} {'trials': 7, 'mean': 1.0, 'sem': 0.0}
+CLASS SQ3b 10 77.45 18.43 {'u2_class': [0.99, 0.78], 'bit': [0.93, -0.88], 'product_new_old': [3.47, -2.83]} {'u2_class': 0.0101, 'bit': -0.0114} {'trials': 14, 'mean': 1.0, 'sem': 0.0}
+CLASS TRI123 10 106.9 19.7 {'u2_class': [0.57, 0.48], 'bit': [1.41, 1.46], 'product_new_old': [1.96, 1.95]} {'u2_class': 0.0045, 'bit': 0.0137} {'trials': 7, 'mean': 1.0, 'sem': 0.0}
+CLASS BCC3 5 30.38 10.35 {'u2_class': [1.25, -0.57], 'bit': [0.54, -0.3], 'product_new_old': [1.48, 0.67]} {'u2_class': -0.0188, 'bit': -0.0099} {'trials': 17, 'mean': 1.0, 'sem': 0.0}
+CLASS BCC4c 5 43.9 17.88 {'u2_class': [1.29, -1.0], 'bit': [0.59, -0.47], 'product_new_old': [2.94, 2.34]} {'u2_class': -0.0228, 'bit': -0.0107} {'trials': 16, 'mean': 1.0, 'sem': 0.0}
+C1 Q2 42 {'<a,c>=-2: nothing differs': (1, [0]), '<a,c>=-1: wake (grows)': (56, [121]), '<a,c>=0: stays put (one pixel)': (126, [1]), '<a,c>=1: wake (grows)': (56, [121]), '<a,c>=2: nothing differs': (1, [0])}
+    by class {'start phase 0, pixel class (0, 0)': ('wake (grows)', 121, [-0.309, -0.309]), 'start phase 0, pixel class (0, 1)': ('wake (grows)', 132, [-0.309, -0.25]), 'start phase 0, pixel class (1, 0)': ('wake (grows)', 132, [-0.25, -0.309]), 'start phase 0, pixel class (1, 1)': ('wake (grows)', 144, [-0.25, -0.25]), 'start phase 1, pixel class (0, 0)': ('wake (grows)', 132, [-0.25, -0.309]), 'start phase 1, pixel class (0, 1)': ('wake (grows)', 144, [-0.25, -0.25]), 'start phase 1, pixel class (1, 0)': ('wake (grows)', 121, [-0.309, -0.309]), 'start phase 1, pixel class (1, 1)': ('wake (grows)', 132, [-0.309, -0.25]), 'start phase 2, pixel class (0, 0)': ('wake (grows)', 144, [-0.25, -0.25]), 'start phase 2, pixel class (0, 1)': ('wake (grows)', 132, [-0.25, -0.309]), 'start phase 2, pixel class (1, 0)': ('wake (grows)', 132, [-0.309, -0.25]), 'start phase 2, pixel class (1, 1)': ('wake (grows)', 121, [-0.309, -0.309]), 'start phase 3, pixel class (0, 0)': ('wake (grows)', 132, [-0.309, -0.25]), 'start phase 3, pixel class (0, 1)': ('wake (grows)', 121, [-0.309, -0.309]), 'start phase 3, pixel class (1, 0)': ('wake (grows)', 144, [-0.25, -0.25]), 'start phase 3, pixel class (1, 1)': ('wake (grows)', 132, [-0.25, -0.309])}
+C1 SQ3a 22 {'<a,c>=-2: nothing differs': (1, [0]), '<a,c>=-1: wake (grows)': (56, [516]), '<a,c>=0: stays put (one pixel)': (126, [1]), '<a,c>=1: wake (grows)': (56, [516]), '<a,c>=2: nothing differs': (1, [0])}
+    by class {'start phase 0, pixel class (0, 0)': ('wake (grows)', 516, [0.0, -0.5]), 'start phase 0, pixel class (0, 1)': ('wake (grows)', 516, [0.0, -0.425]), 'start phase 0, pixel class (1, 0)': ('wake (grows)', 540, [0.0, -0.5]), 'start phase 0, pixel class (1, 1)': ('wake (grows)', 540, [0.0, -0.425]), 'start phase 1, pixel class (0, 0)': ('wake (grows)', 540, [0.0, -0.425]), 'start phase 1, pixel class (0, 1)': ('wake (grows)', 540, [0.0, -0.5]), 'start phase 1, pixel class (1, 0)': ('wake (grows)', 516, [0.0, -0.425]), 'start phase 1, pixel class (1, 1)': ('wake (grows)', 516, [0.0, -0.5])}
+C1 SQ3b 22 {'<a,c>=-2: nothing differs': (1, [0]), '<a,c>=-1: wake (grows)': (56, [46]), '<a,c>=0: stays put (one pixel)': (126, [1]), '<a,c>=1: wake (grows)': (56, [46]), '<a,c>=2: nothing differs': (1, [0])}
+    by class {'start phase 0, pixel class (0, 0)': ('wake (grows)', 46, [0.163, 0.45]), 'start phase 0, pixel class (0, 1)': ('wake (grows)', 552, [0.163, 0.037]), 'start phase 0, pixel class (1, 0)': ('CARRIER (compact, does not grow, moves)', 4, [0.55, 0.45]), 'start phase 0, pixel class (1, 1)': ('wake (grows)', 48, [0.55, 0.037]), 'start phase 1, pixel class (0, 0)': ('wake (grows)', 26, [-0.042, 0.55]), 'start phase 1, pixel class (0, 1)': ('wake (grows)', 299, [-0.042, 0.163]), 'start phase 1, pixel class (1, 0)': ('wake (grows)', 24, [-0.042, 0.55]), 'start phase 1, pixel class (1, 1)': ('wake (grows)', 276, [-0.042, 0.163]), 'start phase 2, pixel class (0, 0)': ('wake (grows)', 156, [-0.177, -0.042]), 'start phase 2, pixel class (0, 1)': ('wake (grows)', 169, [-0.177, -0.042]), 'start phase 2, pixel class (1, 0)': ('wake (grows)', 156, [-0.177, -0.042]), 'start phase 2, pixel class (1, 1)': ('wake (grows)', 169, [-0.177, -0.042]), 'start phase 3, pixel class (0, 0)': ('wake (grows)', 312, [0.037, -0.177]), 'start phase 3, pixel class (0, 1)': ('wake (grows)', 312, [0.037, -0.177]), 'start phase 3, pixel class (1, 0)': ('wake (grows)', 26, [0.45, -0.177]), 'start phase 3, pixel class (1, 1)': ('wake (grows)', 26, [0.45, -0.177])}
+C1 TRI123 22 {'<a,c>=-2: nothing differs': (1, [0]), '<a,c>=-1: wake (grows)': (56, [324]), '<a,c>=0: stays put (one pixel)': (126, [1]), '<a,c>=1: wake (grows)': (56, [324]), '<a,c>=2: nothing differs': (1, [0])}
+    by class {'start phase 0, pixel class (0, 0)': ('wake (grows)', 324, [0.04, -0.018]), 'start phase 0, pixel class (0, 1)': ('wake (grows)', 341, [-0.044, 0.007]), 'start phase 0, pixel class (1, 0)': ('wake (grows)', 395, [-0.021, -0.022]), 'start phase 0, pixel class (1, 1)': ('wake (grows)', 412, [-0.028, -0.007]), 'start phase 1, pixel class (0, 0)': ('wake (grows)', 376, [-0.018, 0.036]), 'start phase 1, pixel class (0, 1)': ('wake (grows)', 409, [0.009, -0.012]), 'start phase 1, pixel class (1, 0)': ('wake (grows)', 340, [-0.026, -0.072]), 'start phase 1, pixel class (1, 1)': ('wake (grows)', 394, [0.011, -0.034])}
+C1 TRI132 22 {'<a,c>=-2: nothing differs': (1, [0]), '<a,c>=-1: wake (grows)': (56, [345]), '<a,c>=0: stays put (one pixel)': (126, [1]), '<a,c>=1: wake (grows)': (56, [345]), '<a,c>=2: nothing differs': (1, [0])}
+    by class {'start phase 0, pixel class (0, 0)': ('wake (grows)', 345, [0.031, -0.038]), 'start phase 0, pixel class (0, 1)': ('wake (grows)', 395, [-0.018, -0.013]), 'start phase 0, pixel class (1, 0)': ('wake (grows)', 368, [0.033, 0.031]), 'start phase 0, pixel class (1, 1)': ('wake (grows)', 432, [-0.017, 0.021]), 'start phase 1, pixel class (0, 0)': ('wake (grows)', 437, [0.025, 0.014]), 'start phase 1, pixel class (0, 1)': ('wake (grows)', 384, [0.027, 0.02]), 'start phase 1, pixel class (1, 0)': ('wake (grows)', 361, [0.005, -0.012]), 'start phase 1, pixel class (1, 1)': ('wake (grows)', 368, [0.003, 0.042])}
+C1 BCC3 7 {'<a,c>=-2: nothing differs': (1, [0]), '<a,c>=-1: wake (grows)': (56, [37]), '<a,c>=0: stays put (one pixel)': (126, [1]), '<a,c>=1: wake (grows)': (56, [37]), '<a,c>=2: nothing differs': (1, [0])}
+    by class {'start phase 0, pixel class (0, 0, 0)': ('wake (grows)', 37, [-0.154, -0.154, 0.154]), 'start phase 0, pixel class (1, 1, 1)': ('wake (grows)', 40, [-0.125, -0.125, 0.125]), 'start phase 1, pixel class (0, 0, 0)': ('wake (grows)', 40, [-0.125, -0.125, 0.125]), 'start phase 1, pixel class (1, 1, 1)': ('wake (grows)', 37, [-0.154, -0.154, 0.154])}
+C1 BCC3m 7 {'<a,c>=-2: nothing differs': (1, [0]), '<a,c>=-1: wake (grows)': (56, [125]), '<a,c>=0: stays put (one pixel)': (126, [1]), '<a,c>=1: wake (grows)': (56, [125]), '<a,c>=2: nothing differs': (1, [0])}
+    by class {'start phase 0, pixel class (0, 0, 0)': ('wake (grows)', 125, [-0.35, -0.35, 0.35]), 'start phase 0, pixel class (1, 1, 1)': ('wake (grows)', 150, [-0.25, -0.25, 0.45]), 'start phase 1, pixel class (0, 0, 0)': ('wake (grows)', 216, [-0.25, -0.25, 0.25]), 'start phase 1, pixel class (1, 1, 1)': ('wake (grows)', 180, [-0.35, -0.35, 0.15])}
+C1 BCC4c 7 {'<a,c>=-2: nothing differs': (1, [0]), '<a,c>=-1: wake (grows)': (56, [145]), '<a,c>=0: stays put (one pixel)': (126, [1]), '<a,c>=1: wake (grows)': (56, [145]), '<a,c>=2: nothing differs': (1, [0])}
+    by class {'start phase 0, pixel class (0, 0, 0)': ('wake (grows)', 145, [0.012, -0.026, -0.01]), 'start phase 0, pixel class (1, 1, 1)': ('wake (grows)', 185, [0.066, 0.004, -0.007]), 'start phase 1, pixel class (0, 0, 0)': ('wake (grows)', 197, [-0.02, -0.002, -0.056]), 'start phase 1, pixel class (1, 1, 1)': ('wake (grows)', 133, [-0.013, 0.006, -0.004]), 'start phase 2, pixel class (0, 0, 0)': ('wake (grows)', 131, [0.005, -0.018, 0.015]), 'start phase 2, pixel class (1, 1, 1)': ('wake (grows)', 188, [-0.044, -0.004, 0.042]), 'start phase 3, pixel class (0, 0, 0)': ('wake (grows)', 183, [-0.0, 0.002, 0.088]), 'start phase 3, pixel class (1, 1, 1)': ('wake (grows)', 136, [-0.004, 0.039, 0.013])}
+C1 BCC4p 7 {'<a,c>=-2: nothing differs': (1, [0]), '<a,c>=-1: wake (grows)': (56, [71]), '<a,c>=0: stays put (one pixel)': (126, [1]), '<a,c>=1: wake (grows)': (56, [71]), '<a,c>=2: nothing differs': (1, [0])}
+    by class {'start phase 0, pixel class (0, 0, 0)': ('wake (grows)', 71, [0.0, 0.0, 0.0]), 'start phase 0, pixel class (1, 1, 1)': ('wake (grows)', 75, [0.0, 0.0, 0.0]), 'start phase 1, pixel class (0, 0, 0)': ('wake (grows)', 75, [0.0, 0.0, 0.0]), 'start phase 1, pixel class (1, 1, 1)': ('wake (grows)', 71, [0.0, 0.0, 0.0])}
+C2 {'Q2': {'reduced_rule_equals_the_root_rule_on_random_A2_plates_200_ticks': True, 'full_tick_formula': None, 'full_tick_formula_holds': None}, 'SQ3a': {'reduced_rule_equals_the_root_rule_on_random_A2_plates_200_ticks': True, 'full_tick_formula': None, 'full_tick_formula_holds': None}, 'SQ3b': {'reduced_rule_equals_the_root_rule_on_random_A2_plates_200_ticks': True, 'full_tick_formula': None, 'full_tick_formula_holds': None}, 'TRI123': {'reduced_rule_equals_the_root_rule_on_random_A2_plates_200_ticks': True, 'full_tick_formula': None, 'full_tick_formula_holds': None}, 'TRI132': {'reduced_rule_equals_the_root_rule_on_random_A2_plates_200_ticks': True, 'full_tick_formula': None, 'full_tick_formula_holds': None}, 'BCC3': {'reduced_rule_equals_the_root_rule_on_random_A2_plates_200_ticks': True, 'full_tick_formula': "x' = -x - h1 + h2 - h3 (mod 3), all h old values", 'full_tick_formula_holds': True}, 'BCC3m': {'reduced_rule_equals_the_root_rule_on_random_A2_plates_200_ticks': True, 'full_tick_formula': None, 'full_tick_formula_holds': None}, 'BCC4c': {'reduced_rule_equals_the_root_rule_on_random_A2_plates_200_ticks': True, 'full_tick_formula': None, 'full_tick_formula_holds': None}, 'BCC4p': {'reduced_rule_equals_the_root_rule_on_random_A2_plates_200_ticks': True, 'full_tick_formula': "x' = x + h1 - h2 + h3 - h4 (mod 3), all h old values", 'full_tick_formula_holds': True}}
+C3 Q2 T 60 exp [2.435, 2.429, 2.404, 2.397] least 6 syms ['rot e1->(1,0)', 'mir e1->(0,1)'] counts [[1, 1, 2, 4, 6, 9, 12, 16, 16, 16, 16, 16, 20, 25], [1, 2, 4, 6, 9, 12, 16, 16, 16, 16, 16, 20, 25, 30], [2, 2, 3, 6, 8, 12, 12, 16, 16, 16, 20, 20, 24, 30], [2, 4, 6, 9, 12, 16, 16, 16, 16, 16, 20, 25, 30, 36]]
+C3 SQ3a T 60 exp [1.228, 1.279, 1.205, 1.256] least 36 syms ['rot e1->(1,0)'] counts [[1, 6, 15, 28, 36, 44, 65, 90, 119, 152, 168, 184, 200, 216], [2, 9, 20, 28, 36, 55, 78, 105, 136, 152, 168, 184, 200, 216], [3, 10, 21, 36, 44, 52, 75, 102, 133, 168, 184, 200, 216, 232], [6, 15, 28, 36, 44, 65, 90, 119, 152, 168, 184, 200, 216, 232]]
+C3 SQ3b T 60 exp [0.759, 1.7, -0.199, 0.743] least 1 syms ['rot e1->(1,0)'] counts [[1, 6, 6, 4, 6, 14, 10, 6, 10, 22, 14, 8, 14, 30], [3, 12, 15, 16, 30, 56, 45, 36, 70, 132, 91, 64, 126, 240], [2, 4, 2, 1, 2, 4, 2, 1, 2, 4, 2, 1, 2, 4], [6, 8, 5, 4, 10, 16, 9, 6, 14, 24, 13, 8, 18, 32]]
+C3 TRI123 T 60 exp [2.176, 2.101, 2.117, 2.08] least 21 syms ['rot d->[1, 2, 3]'] counts [[1, 5, 11, 15, 21, 39, 46, 54, 89, 90, 88, 109, 133, 159], [3, 8, 14, 15, 34, 44, 46, 79, 98, 85, 97, 122, 147, 194], [4, 10, 20, 21, 38, 57, 65, 88, 106, 96, 114, 144, 166, 201], [5, 11, 17, 20, 41, 53, 59, 96, 97, 82, 114, 147, 161, 222]]
+C3 TRI132 T 60 exp [2.217, 2.167, 2.165, 2.082] least 24 syms ['rot d->[1, 2, 3]'] counts [[1, 6, 11, 14, 24, 43, 46, 64, 92, 78, 93, 109, 129, 166], [4, 9, 15, 17, 35, 47, 55, 85, 90, 86, 105, 115, 158, 206], [3, 9, 16, 16, 35, 55, 50, 78, 100, 89, 105, 127, 147, 192], [5, 11, 19, 25, 42, 51, 61, 86, 100, 101, 109, 138, 179, 221]]
+C3 BCC3 T 15 exp [0.971, 0.947] least 16 syms None counts [[1, 4, 10, 13, 16, 31, 37, 40, 73, 76, 52, 67, 70, 64], [4, 10, 13, 16, 31, 37, 40, 73, 76, 52, 67, 70, 64, 106]]
+C3 BCC3m T 15 exp [1.703, 1.434] least 64 syms None counts [[1, 8, 27, 64, 64, 64, 125, 216, 343, 512, 512, 512, 512, 512], [2, 12, 36, 64, 64, 80, 150, 252, 392, 512, 512, 512, 512, 512]]
+C3 BCC4c T 15 exp [2.025, 1.845] least 49 syms None counts [[1, 4, 12, 26, 49, 84, 145, 197, 265, 365, 497, 553, 570, 581], [4, 12, 26, 45, 83, 136, 185, 272, 373, 491, 546, 578, 587, 649]]
+C3 BCC4p T 15 exp [1.082, 1.117] least 25 syms None counts [[1, 5, 15, 19, 25, 61, 71, 75, 169, 173, 95, 131, 137, 125], [5, 15, 19, 25, 61, 71, 75, 169, 173, 95, 131, 137, 125, 263]]
+C3 TRI132_impulse_is_an_image_of_TRI123_impulse_class0 []
+C4 Q2 42
+     period 2, <c0,c1> = -1 {'wake (grows)': {'roots': 238, 'differing_at_last_tick_min_max': [11, 235]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 2, <c0,c1> = 0 {'wake (grows)': {'roots': 176, 'differing_at_last_tick_min_max': [11, 186]}, 'stays put (one pixel)': {'roots': 62, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, the three chronons of an A2 {'wake (grows)': {'roots': 184, 'differing_at_last_tick_min_max': [121, 165]}, 'compact, does not grow, not moved': {'roots': 54, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, three orthogonal roots {'wake (grows)': {'roots': 176, 'differing_at_last_tick_min_max': [11, 215]}, 'stays put (one pixel)': {'roots': 62, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     2000 random 3x3 patches on a uniform background {'differing_at_last_tick_min_median_max': [8, 360.0, 440], 'patches_never_above_12_differing': 17, 'patches_with_at_most_9_differing_at_last_tick': 17}
+C4 SQ3a 22
+     period 2, <c0,c1> = -1 {'wake (grows)': {'roots': 238, 'differing_at_last_tick_min_max': [43, 653]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 2, <c0,c1> = 0 {'wake (grows)': {'roots': 176, 'differing_at_last_tick_min_max': [12, 594]}, 'stays put (one pixel)': {'roots': 62, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, the three chronons of an A2 {'wake (grows)': {'roots': 184, 'differing_at_last_tick_min_max': [134, 652]}, 'compact, does not grow, not moved': {'roots': 54, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, three orthogonal roots {'wake (grows)': {'roots': 208, 'differing_at_last_tick_min_max': [12, 730]}, 'stays put (one pixel)': {'roots': 30, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     2000 random 3x3 patches on a uniform background {'differing_at_last_tick_min_median_max': [8, 700.0, 900], 'patches_never_above_12_differing': 11, 'patches_with_at_most_9_differing_at_last_tick': 11}
+C4 SQ3b 22
+     period 2, <c0,c1> = -1 {'wake (grows)': {'roots': 184, 'differing_at_last_tick_min_max': [46, 189]}, 'CARRIER (compact, does not grow, moves)': {'roots': 54, 'differing_at_last_tick_min_max': [3, 3]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 2, <c0,c1> = 0 {'wake (grows)': {'roots': 48, 'differing_at_last_tick_min_max': [81, 81]}, 'stays put (one pixel)': {'roots': 62, 'differing_at_last_tick_min_max': [1, 1]}, 'CARRIER (compact, does not grow, moves)': {'roots': 128, 'differing_at_last_tick_min_max': [2, 5]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, the three chronons of an A2 {'wake (grows)': {'roots': 238, 'differing_at_last_tick_min_max': [7, 191]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, three orthogonal roots {'wake (grows)': {'roots': 144, 'differing_at_last_tick_min_max': [7, 81]}, 'stays put (one pixel)': {'roots': 30, 'differing_at_last_tick_min_max': [1, 1]}, 'CARRIER (compact, does not grow, moves)': {'roots': 64, 'differing_at_last_tick_min_max': [2, 3]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     2000 random 3x3 patches on a uniform background {'differing_at_last_tick_min_median_max': [8, 361.5, 536], 'patches_never_above_12_differing': 21, 'patches_with_at_most_9_differing_at_last_tick': 9}
+C4 TRI123 22
+     period 2, <c0,c1> = -1 {'wake (grows)': {'roots': 238, 'differing_at_last_tick_min_max': [216, 456]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 2, <c0,c1> = 0 {'wake (grows)': {'roots': 176, 'differing_at_last_tick_min_max': [12, 468]}, 'stays put (one pixel)': {'roots': 62, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, the three chronons of an A2 {'wake (grows)': {'roots': 238, 'differing_at_last_tick_min_max': [202, 435]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, three orthogonal roots {'wake (grows)': {'roots': 208, 'differing_at_last_tick_min_max': [12, 518]}, 'stays put (one pixel)': {'roots': 30, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     2000 random 3x3 patches on a uniform background {'differing_at_last_tick_min_median_max': [8, 658.5, 747], 'patches_never_above_12_differing': 8, 'patches_with_at_most_9_differing_at_last_tick': 8}
+C4 TRI132 22
+     period 2, <c0,c1> = -1 {'wake (grows)': {'roots': 238, 'differing_at_last_tick_min_max': [233, 429]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 2, <c0,c1> = 0 {'wake (grows)': {'roots': 176, 'differing_at_last_tick_min_max': [12, 485]}, 'stays put (one pixel)': {'roots': 62, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, the three chronons of an A2 {'wake (grows)': {'roots': 238, 'differing_at_last_tick_min_max': [253, 454]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, three orthogonal roots {'wake (grows)': {'roots': 208, 'differing_at_last_tick_min_max': [12, 542]}, 'stays put (one pixel)': {'roots': 30, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     2000 random 3x3 patches on a uniform background {'differing_at_last_tick_min_median_max': [8, 662.0, 760], 'patches_never_above_12_differing': 8, 'patches_with_at_most_9_differing_at_last_tick': 8}
+C4 BCC3 8
+     period 2, <c0,c1> = -1 {'wake (grows)': {'roots': 238, 'differing_at_last_tick_min_max': [27, 69]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 2, <c0,c1> = 0 {'wake (grows)': {'roots': 176, 'differing_at_last_tick_min_max': [12, 67]}, 'stays put (one pixel)': {'roots': 62, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, the three chronons of an A2 {'wake (grows)': {'roots': 238, 'differing_at_last_tick_min_max': [30, 75]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, three orthogonal roots {'wake (grows)': {'roots': 176, 'differing_at_last_tick_min_max': [12, 75]}, 'stays put (one pixel)': {'roots': 62, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+C4 BCC3m 8
+     period 2, <c0,c1> = -1 {'wake (grows)': {'roots': 238, 'differing_at_last_tick_min_max': [147, 312]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 2, <c0,c1> = 0 {'wake (grows)': {'roots': 176, 'differing_at_last_tick_min_max': [7, 276]}, 'stays put (one pixel)': {'roots': 62, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, the three chronons of an A2 {'wake (grows)': {'roots': 238, 'differing_at_last_tick_min_max': [19, 306]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, three orthogonal roots {'wake (grows)': {'roots': 176, 'differing_at_last_tick_min_max': [7, 300]}, 'stays put (one pixel)': {'roots': 62, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+C4 BCC4c 8
+     period 2, <c0,c1> = -1 {'wake (grows)': {'roots': 238, 'differing_at_last_tick_min_max': [153, 216]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 2, <c0,c1> = 0 {'wake (grows)': {'roots': 176, 'differing_at_last_tick_min_max': [25, 223]}, 'stays put (one pixel)': {'roots': 62, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, the three chronons of an A2 {'wake (grows)': {'roots': 238, 'differing_at_last_tick_min_max': [100, 225]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, three orthogonal roots {'wake (grows)': {'roots': 176, 'differing_at_last_tick_min_max': [25, 244]}, 'stays put (one pixel)': {'roots': 62, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+C4 BCC4p 8
+     period 2, <c0,c1> = -1 {'wake (grows)': {'roots': 238, 'differing_at_last_tick_min_max': [29, 154]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 2, <c0,c1> = 0 {'wake (grows)': {'roots': 176, 'differing_at_last_tick_min_max': [28, 136]}, 'stays put (one pixel)': {'roots': 62, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, the three chronons of an A2 {'wake (grows)': {'roots': 238, 'differing_at_last_tick_min_max': [29, 167]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+     period 3, three orthogonal roots {'wake (grows)': {'roots': 176, 'differing_at_last_tick_min_max': [28, 154]}, 'stays put (one pixel)': {'roots': 62, 'differing_at_last_tick_min_max': [1, 1]}, 'nothing differs': {'roots': 1, 'differing_at_last_tick_min_max': [0, 0]}}
+GL Q2 4x4 (16 sites) any False coincid [1, 2, 6, 10, 14] wraps [] unres []
+GL SQ3a 4x4 (16 sites) any False coincid [1, 3, 5, 7] wraps [119, 120, 121] unres []
+GL SQ3b 4x4 (16 sites) any True coincid [1, 2, 23, 24, 25] wraps [47, 49, 70, 71, 73, 74, 95, 97, 119, 121, 142, 143, 145, 146, 191, 193] unres [167, 169]
+     start_phase_0 speeds [[0.5, 0.5]] dims {'4 [2, 2]': 4, '8 [4, 4]': 4, '12 [6, 6]': 4, '16 [8, 8]': 4, '20 [10, 10]': 4, '24 [12, 12]': 9, '28 [14, 14]': 4, '32 [16, 16]': 4} late on both [44, 48, 52, 56, 60, 64, 68, 72, 76, 80] mult 40
+     start_phase_1 speeds [[-0.5, -0.5], [-0.5, 0.5], [0.5, -0.5], [0.5, 0.5]] dims {'4 [2, 2]': 2, '4 [2, -2]': 1, '4 [-2, 2]': 2, '4 [-2, -2]': 1, '8 [4, 4]': 2, '8 [4, -4]': 1, '8 [-4, 4]': 2, '8 [-4, -4]': 1} late on both [44, 48, 52, 56, 60, 64, 68, 72, 76, 80] mult 40
+     start_phase_2 speeds [[-0.5, -0.5], [-0.5, 0.5], [0.5, -0.5], [0.5, 0.5]] dims {'4 [2, 2]': 4, '4 [2, -2]': 2, '4 [-2, 2]': 2, '4 [-2, -2]': 1, '8 [4, 4]': 4, '8 [4, -4]': 2, '8 [-4, 4]': 2, '8 [-4, -4]': 1} late on both [44, 48, 52, 56, 60, 64, 68, 72, 76, 80] mult 40
+     start_phase_3 speeds [[-0.5, -0.5], [-0.5, 0.5], [0.5, -0.5], [0.5, 0.5]] dims {'4 [2, 2]': 2, '4 [2, -2]': 2, '4 [-2, 2]': 1, '4 [-2, -2]': 1, '8 [4, 4]': 2, '8 [4, -4]': 2, '8 [-4, 4]': 1, '8 [-4, -4]': 1} late on both [44, 48, 52, 56, 60, 64, 68, 72, 76, 80] mult 40
+GL TRI123 4x4 (16 sites) any False coincid [1] wraps [] unres []
+GL TRI132 4x4 (16 sites) any False coincid [1] wraps [] unres []
+GL TRI123B 4x4 (16 sites) any False coincid [1] wraps [] unres []
+GL TRI132B 4x4 (16 sites) any False coincid [1] wraps [] unres []
+GL SQ3bu 4x4 (16 sites) any False coincid [1, 2, 3, 4] wraps [47, 48, 49, 95, 96, 97, 140, 141, 142, 143, 144, 145, 146, 147, 148, 191, 192, 193] unres []
+GL SQ3br 4x4 (16 sites) any True coincid [1, 2, 23, 24, 25] wraps [47, 49, 70, 71, 73, 74, 95, 97, 119, 121, 142, 143, 145, 146, 191, 193] unres [167, 169]
+     start_phase_0 speeds [[0.5, -0.5], [0.5, 0.5]] dims {'4 [2, 2]': 4, '4 [2, -2]': 2, '8 [4, 4]': 4, '8 [4, -4]': 2, '12 [6, 6]': 4, '12 [6, -6]': 2, '16 [8, 8]': 4, '16 [8, -8]': 2} late on both [44, 48, 52, 56, 60, 64, 68, 72, 76, 80] mult 40
+     start_phase_1 speeds [[-0.5, -0.5], [-0.5, 0.5], [0.5, -0.5], [0.5, 0.5]] dims {'4 [2, 2]': 1, '4 [2, -2]': 1, '4 [-2, 2]': 1, '4 [-2, -2]': 1, '8 [4, 4]': 1, '8 [4, -4]': 1, '8 [-4, 4]': 1, '8 [-4, -4]': 1} late on both [44, 48, 52, 56, 60, 64, 68, 72, 76, 80] mult 40
+     start_phase_2 speeds [[-0.5, 0.5], [0.5, 0.5]] dims {'4 [2, 2]': 4, '4 [-2, 2]': 2, '8 [4, 4]': 4, '8 [-4, 4]': 2, '12 [6, 6]': 4, '12 [-6, 6]': 2, '16 [8, 8]': 4, '16 [-8, 8]': 2} late on both [44, 48, 52, 56, 60, 64, 68, 72, 76, 80] mult 40
+     start_phase_3 speeds [[-0.5, -0.5], [-0.5, 0.5], [0.5, -0.5], [0.5, 0.5]] dims {'4 [2, 2]': 4, '4 [2, -2]': 2, '4 [-2, 2]': 2, '4 [-2, -2]': 1, '8 [4, 4]': 4, '8 [4, -4]': 2, '8 [-4, 4]': 2, '8 [-4, -4]': 1} late on both [44, 48, 52, 56, 60, 64, 68, 72, 76, 80] mult 40
+GL BCC3 2x2x2 cubes (16 sites) any False coincid [1, 3] wraps [69, 71, 72, 73, 75, 141, 143, 144, 145, 147] unres []
+GL BCC3m 2x2x2 cubes (16 sites) any False coincid [1, 35, 36, 37] wraps [71, 72, 73, 107, 108, 109, 143, 144, 145, 179, 180, 181] unres []
+GL BCC4c 2x2x2 cubes (16 sites) any False coincid [1] wraps [143, 144, 145] unres []
+GL BCC4cm 2x2x2 cubes (16 sites) any False coincid [1] wraps [] unres []
+GL BCC4p 2x2x2 cubes (16 sites) any False coincid [1, 24] wraps [48, 71, 72, 73, 96, 120, 143, 144, 145, 168, 192] unres []
+GL BCC4pm 2x2x2 cubes (16 sites) any False coincid [1] wraps [] unres []
+GL BCC4cu 2x2x2 cubes (16 sites) any False coincid [1] wraps [48, 96, 143, 144, 145, 192] unres []
+BF {'TRI123': {'seeds': 19682, 'ticks': 28, 'torus': 64, 'start_phase': 0, 'seeds_that_translate_or_repeat': 0, 'by_period_shift_sign': {}, 'note': "a seed counts when at a tick that is a multiple of the schedule's period the plate is +- the seed translated"}, 'SQ3b': {'seeds': 19682, 'ticks': 28, 'torus': 64, 'start_phase': 0, 'seeds_that_translate_or_repeat': 8, 'by_period_shift_sign': {'(4, (2, 2), 1)': 8}, 'note': "a seed counts when at a tick that is a multiple of the schedule's period the plate is +- the seed translated"}}
+SQ3B uniform_plate_one_pixel_at_(1,0) {'<a,c>=-2': {'roots': 1, 'differing_chronons_values_over_400_ticks': [[0]], 'one_pixel_at_1_plus_2k_and_2k_after_4k_ticks_k_to_100': False}, '<a,c>=-1': {'roots': 56, 'differing_chronons_values_over_400_ticks': [[1, 2, 4]], 'one_pixel_at_1_plus_2k_and_2k_after_4k_ticks_k_to_100': True}, '<a,c>=0': {'roots': 126, 'differing_chronons_values_over_400_ticks': [[1]], 'one_pixel_at_1_plus_2k_and_2k_after_4k_ticks_k_to_100': False}, '<a,c>=1': {'roots': 56, 'differing_chronons_values_over_400_ticks': [[1, 2, 4]], 'one_pixel_at_1_plus_2k_and_2k_after_4k_ticks_k_to_100': True}, '<a,c>=2': {'roots': 1, 'differing_chronons_values_over_400_ticks': [[0]], 'one_pixel_at_1_plus_2k_and_2k_after_4k_ticks_k_to_100': False}}
+SQ3B count_by_tick_first_12 [2, 4, 2, 1, 2, 4, 2, 1, 2, 4, 2, 1]
+SQ3B on_a_random_plate_differing_by_tick [1.6, 3.4, 6.2, 10.9, 16.1, 22.4, 30.0, 39.4, 51.9, 64.6, 78.6, 95.9, 114.7, 135.1, 155.8, 178.4, 204.4, 232.8, 259.4, 290.2, 324.4, 359.4, 391.6, 430.6]
+SQ3B on_a_uniform_plate_with_a_share_of_random_pixels {'0.001': {'plates': 16, 'still_at_most_4_differing_at_tick_40': 13, 'at_tick_100': 9, 'at_tick_200': 5, 'mean_differing_at_tick_200': 2219.75}, '0.01': {'plates': 16, 'still_at_most_4_differing_at_tick_40': 0, 'at_tick_100': 0, 'at_tick_200': 0, 'mean_differing_at_tick_200': 4060.3125}, '0.05': {'plates': 16, 'still_at_most_4_differing_at_tick_40': 0, 'at_tick_100': 0, 'at_tick_200': 0, 'mean_differing_at_tick_200': 4061.5}}
+SQ3B the_four_directions_at_phase_0 {'(+,+)': {'pixels_at_phase_0': 1, 'moves_by_twice_the_shift_in_8_ticks': True, 'pixels_through_one_period': [2, 4, 2, 1], 'cells': [[[1, 0], 1]]}, '(-,+)': {'pixels_at_phase_0': 4, 'moves_by_twice_the_shift_in_8_ticks': True, 'pixels_through_one_period': [3, 6, 8, 4], 'cells': [[[1, 0], 2], [[2, 0], 2], [[3, 0], 1], [[4, 0], 2]]}, '(+,-)': {'pixels_at_phase_0': 4, 'moves_by_twice_the_shift_in_8_ticks': True, 'pixels_through_one_period': [8, 6, 3, 4], 'cells': [[[-1, 1], 1], [[-1, 2], 2], [[-1, 3], 1], [[-1, 4], 1]]}, '(-,-)': {'pixels_at_phase_0': 16, 'moves_by_twice_the_shift_in_8_ticks': True, 'pixels_through_one_period': [12, 9, 12, 16], 'cells': [[[1, 1], 2], [[1, 2], 1], [[1, 3], 2], [[1, 4], 2], [[2, 1], 2], [[2, 2], 1], [[2, 3], 2], [[2, 4], 2], [[3, 1], 1], [[3, 2], 2], [[3, 3], 1], [[3, 4], 1], [[4, 1], 2], [[4, 2], 1], [[4, 3], 2], [[4, 4], 2]]}}
+MEET (+,+) meets (-,-), <c1,c2>=2 {'offsets_that_pass_exactly_as_alone': [-3, -2, -1, 0, 1, 2, 3], 'offsets_that_touch': []}
+MEET (+,+) meets (-,-), <c1,c2>=1 {'offsets_that_pass_exactly_as_alone': [-3, -2, -1, 0, 2, 3], 'offsets_that_touch': [{'offset': 1, 'touched': True, 'carriers_go_on_unchanged': False, 'carriers_go_on_at_the_same_places': True, 'mark_left_pixels': 2, 'mark_is_still_between_ticks_60_and_100': True, 'chronons_in_the_mark': 1, 'differing_at_end': 19, 'both_alone': 17}]}
+MEET (+,+) meets (-,-), <c1,c2>=0 {'offsets_that_pass_exactly_as_alone': [-3, -2, -1, 0, 1, 2, 3], 'offsets_that_touch': []}
+MEET (+,+) meets (-,-), <c1,c2>=-1 {'offsets_that_pass_exactly_as_alone': [-3, -2, -1, 0, 1, 2, 3], 'offsets_that_touch': []}
+MEET (+,+) meets (-,+), <c1,c2>=2 {'offsets_that_pass_exactly_as_alone': [-3, -2, -1, 0, 1, 2, 3], 'offsets_that_touch': []}
+MEET (+,+) meets (-,+), <c1,c2>=1 {'offsets_that_pass_exactly_as_alone': [-3, -2, -1, 1, 2, 3], 'offsets_that_touch': [{'offset': 0, 'touched': True, 'carriers_go_on_unchanged': True, 'carriers_go_on_at_the_same_places': True, 'mark_left_pixels': 2, 'mark_is_still_between_ticks_60_and_100': True, 'chronons_in_the_mark': 1, 'differing_at_end': 7, 'both_alone': 5}]}
+MEET (+,+) meets (-,+), <c1,c2>=0 {'offsets_that_pass_exactly_as_alone': [-3, -2, -1, 1, 2, 3], 'offsets_that_touch': [{'offset': 0, 'touched': True, 'carriers_go_on_unchanged': True, 'carriers_go_on_at_the_same_places': True, 'mark_left_pixels': 4, 'mark_is_still_between_ticks_60_and_100': True, 'chronons_in_the_mark': 1, 'differing_at_end': 9, 'both_alone': 5}]}
+MEET (+,+) meets (-,+), <c1,c2>=-1 {'offsets_that_pass_exactly_as_alone': [-3, -2, -1, 0, 1, 2, 3], 'offsets_that_touch': []}
+MEET (+,+) meets (+,-), <c1,c2>=2 {'offsets_that_pass_exactly_as_alone': [-3, -2, -1, 0, 1, 2, 3], 'offsets_that_touch': []}
+MEET (+,+) meets (+,-), <c1,c2>=1 {'offsets_that_pass_exactly_as_alone': [-3, -2, -1, 0, 2, 3], 'offsets_that_touch': [{'offset': 1, 'touched': True, 'carriers_go_on_unchanged': False, 'carriers_go_on_at_the_same_places': True, 'mark_left_pixels': 2, 'mark_is_still_between_ticks_60_and_100': True, 'chronons_in_the_mark': 1, 'differing_at_end': 7, 'both_alone': 5}]}
+MEET (+,+) meets (+,-), <c1,c2>=0 {'offsets_that_pass_exactly_as_alone': [-3, -2, -1, 0, 2, 3], 'offsets_that_touch': [{'offset': 1, 'touched': True, 'carriers_go_on_unchanged': False, 'carriers_go_on_at_the_same_places': True, 'mark_left_pixels': 5, 'mark_is_still_between_ticks_60_and_100': True, 'chronons_in_the_mark': 1, 'differing_at_end': 10, 'both_alone': 5}]}
+MEET (+,+) meets (+,-), <c1,c2>=-1 {'offsets_that_pass_exactly_as_alone': [-3, -2, -1, 0, 1, 2, 3], 'offsets_that_touch': []}
+MEET (+,+) meets (+,+), <c1,c2>=2 {'offsets_that_pass_exactly_as_alone': [-3, -2, -1, 0, 1, 2, 3], 'offsets_that_touch': []}
+MEET (+,+) meets (+,+), <c1,c2>=1 {'offsets_that_pass_exactly_as_alone': [-3, -2, -1, 0, 1, 2, 3], 'offsets_that_touch': []}
+MEET (+,+) meets (+,+), <c1,c2>=0 {'offsets_that_pass_exactly_as_alone': [-3, -2, -1, 0, 1, 2, 3], 'offsets_that_touch': []}
+MEET (+,+) meets (+,+), <c1,c2>=-1 {'offsets_that_pass_exactly_as_alone': [-3, -2, -1, 0, 1, 2, 3], 'offsets_that_touch': []}

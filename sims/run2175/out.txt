@@ -1,0 +1,626 @@
+== 1. the setting: affine real roots (a, m) = a + m delta
+OK   1 the running level difference of two nucleon roots that start in one frame stays within -3..3 over the day (+-3 on 18 + 18 of 11,400 pair-ticks), so offsets beyond +-3 never meet | {-3: 18, -2: 396, -1: 2634, 0: 5304, 1: 2634, 2: 396, 3: 18}
+OK   1 full-day overlap of bits (CRY-1910): like kinds 6<a,b> + 3, unlike 6<a,b> - 6
+OK   1 CRY-1875 reproduced: the 30 closed fours started in one frame: all four in one frame on 162 of 900 ticks, one apart 378, two apart 360 | ({2: 360, 0: 162, 1: 378}, 'per four:', {6: 12, 3: 12, 9: 6})
+   pair classes of two nucleon roots (finite parts): product: ordered pairs {-1: 60, 0: 180, 1: 140} | -1 a link, +1 an exchange pair, 0 orthogonal; +2 only for the same root on two levels (a null pair: difference (m - m') delta)
+   co-presence c(a,b;d) of two DIFFERENT nucleon roots (ticks of 30 in one frame), by product and offset d = m_a - m_b:
+     p-p product  0: d=-3 {0: 30} | d=-2 {0: 25, 6: 4, 12: 1} | d=-1 {0: 10, 6: 8, 12: 8, 18: 4} | d=0 {6: 6, 12: 12, 18: 12} | d=1 {0: 10, 6: 8, 12: 8, 18: 4} | d=2 {0: 25, 6: 4, 12: 1} | d=3 {0: 30}
+     p-p product  1: d=-3 {0: 60} | d=-2 {0: 60} | d=-1 {0: 30, 6: 12, 12: 9, 18: 6, 24: 3} | d=0 {6: 6, 12: 12, 18: 18, 24: 24} | d=1 {0: 30, 6: 12, 12: 9, 18: 6, 24: 3} | d=2 {0: 60} | d=3 {0: 60}
+     n-n product  0: d=-3 {0: 30} | d=-2 {0: 25, 6: 4, 12: 1} | d=-1 {0: 10, 6: 8, 12: 8, 18: 4} | d=0 {6: 6, 12: 12, 18: 12} | d=1 {0: 10, 6: 8, 12: 8, 18: 4} | d=2 {0: 25, 6: 4, 12: 1} | d=3 {0: 30}
+     n-n product  1: d=-3 {0: 60} | d=-2 {0: 60} | d=-1 {0: 30, 6: 12, 12: 9, 18: 6, 24: 3} | d=0 {6: 6, 12: 12, 18: 18, 24: 24} | d=1 {0: 30, 6: 12, 12: 9, 18: 6, 24: 3} | d=2 {0: 60} | d=3 {0: 60}
+     p-n product -1: d=-3 {0: 30} | d=-2 {0: 25, 3: 4, 6: 1} | d=-1 {0: 10, 3: 8, 6: 5, 9: 4, 12: 3} | d=0 {3: 3, 6: 4, 9: 6, 12: 12, 15: 5} | d=1 {3: 3, 6: 4, 9: 6, 12: 12, 15: 5} | d=2 {0: 10, 3: 8, 6: 5, 9: 4, 12: 3} | d=3 {0: 25, 3: 4, 6: 1}
+     p-n product  0: d=-3 {0: 60} | d=-2 {0: 60} | d=-1 {0: 30, 3: 12, 6: 9, 9: 6, 12: 3} | d=0 {3: 3, 6: 6, 9: 9, 12: 12, 15: 30} | d=1 {3: 3, 6: 6, 9: 9, 12: 12, 15: 30} | d=2 {0: 30, 3: 12, 6: 9, 9: 6, 12: 3} | d=3 {0: 60}
+     p-n product  1: d=-3 {0: 10} | d=-2 {0: 10} | d=-1 {0: 10} | d=0 {15: 10} | d=1 {15: 10} | d=2 {0: 10} | d=3 {0: 10}
+   B_same(a,b;d) = sum of g_t(a) g_t(b) over the ticks in one frame:
+     p-p product  0: d=-2 {0: 29, 3: 1} | d=-1 {0: 24, 3: 6} | d=0 {0: 14, 3: 16} | d=1 {0: 24, 3: 6} | d=2 {0: 29, 3: 1}
+     p-p product  1: d=-2 {0: 60} | d=-1 {0: 42, 3: 9, 6: 6, 9: 3} | d=0 {0: 6, 3: 12, 6: 18, 9: 24} | d=1 {0: 42, 3: 9, 6: 6, 9: 3} | d=2 {0: 60}
+     n-n product  0: d=-2 {0: 29, 3: 1} | d=-1 {0: 24, 3: 6} | d=0 {0: 14, 3: 16} | d=1 {0: 24, 3: 6} | d=2 {0: 29, 3: 1}
+     n-n product  1: d=-2 {0: 60} | d=-1 {0: 42, 3: 9, 6: 6, 9: 3} | d=0 {0: 6, 3: 12, 6: 18, 9: 24} | d=1 {0: 42, 3: 9, 6: 6, 9: 3} | d=2 {0: 60}
+     p-n product -1: d=-2 {-3: 5, 0: 25} | d=-1 {-6: 5, -3: 15, 0: 10} | d=0 {-6: 5, -3: 20, 0: 5} | d=1 {-6: 5, -3: 20, 0: 5} | d=2 {-6: 5, -3: 15, 0: 10}
+     p-n product  0: d=-2 {0: 60} | d=-1 {-3: 30, 0: 30} | d=0 {-3: 30, 0: 30} | d=1 {-3: 30, 0: 30} | d=2 {-3: 30, 0: 30}
+     p-n product  1: d=-2 {0: 10} | d=-1 {0: 10} | d=0 {0: 10} | d=1 {0: 10} | d=2 {0: 10}
+OK   1 the same root on two levels is never in one frame (difference of levels constant): c = 0, B_same = 0
+   closed fours: ticks with all four in one frame, at offsets 0: {3: 12, 6: 12, 9: 6} | greatest over offsets: {6: 20, 9: 10}
+OK   2 the measured table of run 2174 read back: 27 nuclides with A <= 8, 13 bound, Li-7, Be-7, Li-8 with one bound excited state, all of A = 5 and Be-8 unbound | {'n-1': 1, 'H-1': 1, 'H-2': 1, 'H-3': 1, 'He-3': 1, 'n-4': 0, 'H-4': 0, 'He-4': 1, 'Li-4': 0, 'H-5': 0, 'He-5': 0, 'Li-5': 0, 'n-6': 0, 'H-6': 0, 'He-6': 1, 'Li-6': 1, 'Be-6': 0, 'H-7': 0, 'He-7': 0, 'Li-7': 2, 'Be-7': 2, 'B-7': 0, 'He-8': 1, 'Li-8': 2, 'Be-8': 0, 'B-8': 1, 'C-8': 0}
+
+== K=2: members on levels [0, 1] (40 nodes; a cluster = distinct affine roots)
+   least value e(Z,N) per criterion, threshold (least sum over two fragments) and its split, number of distinct values below it; C_all = most ticks with all members in one frame
+   -- (a1) exchange - links, a null pair 0
+      n-1   (0,1) e     0 | thr     -        | states below   1 | measured 1 | least cluster: n0@0  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-1   (1,0) e     0 | thr     -        | states below   1 | measured 1 | least cluster: p0@0  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-2   (1,1) e    -1 | thr     0 (0, 1) | states below   1 | measured 1 | least cluster: p0@0 n7@0  [links 1, exchange 0, null 0, closed fours inside 0]
+      H-3   (1,2) e    -2 | thr    -1 (0, 1) | states below   1 | measured 1 | least cluster: p0@0 n7@0 n7@1  [links 2, exchange 0, null 1, closed fours inside 0]
+      He-3  (2,1) e    -2 | thr    -1 (1, 0) | states below   1 | measured 1 | least cluster: p0@0 p0@1 n7@0  [links 2, exchange 0, null 1, closed fours inside 0]
+      n-4   (0,4) e     0 | thr     0 (0, 1) | states below   0 | measured 0 | least cluster: n0@0 n0@1 n7@0 n7@1  [links 0, exchange 0, null 2, closed fours inside 0]
+      H-4   (1,3) e    -2 | thr    -2 (0, 1) | states below   0 | measured 0 | least cluster: p0@0 n1@0 n9@0 n9@1  [links 2, exchange 0, null 1, closed fours inside 0]
+      He-4  (2,2) e    -4 | thr    -2 (0, 1) | states below   2 | measured 1 | least cluster: p0@0 p0@1 n7@0 n7@1  [links 4, exchange 0, null 2, closed fours inside 0]
+      Li-4  (3,1) e    -2 | thr    -2 (1, 0) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p7@0 n8@0  [links 2, exchange 0, null 1, closed fours inside 0]
+      H-5   (1,4) e    -2 | thr    -2 (0, 1) | states below   0 | measured 0 | least cluster: p0@0 n1@0 n1@1 n9@0 n9@1  [links 2, exchange 0, null 2, closed fours inside 0]
+      He-5  (2,3) e    -4 | thr    -4 (0, 1) | states below   0 | measured 0 | least cluster: p0@0 p0@1 n1@0 n9@0 n9@1  [links 4, exchange 0, null 2, closed fours inside 0]
+      Li-5  (3,2) e    -4 | thr    -4 (1, 0) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p1@0 n9@0 n9@1  [links 6, exchange 2, null 2, closed fours inside 0]
+      n-6   (0,6) e     4 | thr     0 (0, 2) | states below   0 | measured 0 | least cluster: n0@0 n0@1 n1@0 n1@1 n9@0 n9@1  [links 0, exchange 4, null 3, closed fours inside 0]
+      H-6   (1,5) e     0 | thr    -2 (0, 1) | states below   0 | measured 0 | least cluster: p0@0 n1@0 n1@1 n3@0 n9@0 n9@1  [links 2, exchange 2, null 2, closed fours inside 0]
+      He-6  (2,4) e    -4 | thr    -4 (0, 1) | states below   0 | measured 1 | least cluster: p0@0 p0@1 n1@0 n1@1 n9@0 n9@1  [links 4, exchange 0, null 3, closed fours inside 0]
+      Li-6  (3,3) e    -4 | thr    -5 (1, 1) | states below   0 | measured 1 | least cluster: p0@0 p0@1 p1@0 n3@0 n9@0 n9@1  [links 6, exchange 2, null 2, closed fours inside 0]
+      Be-6  (4,2) e    -4 | thr    -4 (1, 0) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p1@0 p1@1 n9@0 n9@1  [links 8, exchange 4, null 3, closed fours inside 0]
+      H-7   (1,6) e     2 | thr    -2 (0, 2) | states below   0 | measured 0 | least cluster: p0@0 n0@0 n0@1 n7@0 n7@1 n8@0 n8@1  [links 4, exchange 6, null 3, closed fours inside 0]
+      He-7  (2,5) e    -2 | thr    -4 (0, 1) | states below   0 | measured 0 | least cluster: p0@0 p0@1 n0@0 n7@0 n7@1 n8@0 n8@1  [links 8, exchange 6, null 3, closed fours inside 0]
+      Li-7  (3,4) e    -4 | thr    -6 (1, 2) | states below   0 | measured 2 | least cluster: p0@0 p0@1 p1@0 n3@0 n3@1 n9@0 n9@1  [links 6, exchange 2, null 3, closed fours inside 0]
+      Be-7  (4,3) e    -4 | thr    -6 (2, 1) | states below   0 | measured 2 | least cluster: p0@0 p0@1 p1@0 p1@1 n3@0 n9@0 n9@1  [links 8, exchange 4, null 3, closed fours inside 0]
+      B-7   (5,2) e    -2 | thr    -4 (1, 0) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p1@0 p1@1 p3@0 n9@0 n9@1  [links 10, exchange 8, null 3, closed fours inside 0]
+      He-8  (2,6) e     0 | thr    -4 (0, 2) | states below   0 | measured 1 | least cluster: p0@0 p0@1 n0@0 n0@1 n7@0 n7@1 n8@0 n8@1  [links 8, exchange 8, null 4, closed fours inside 0]
+      Li-8  (3,5) e    -3 | thr    -6 (1, 2) | states below   0 | measured 2 | least cluster: p0@0 p0@1 p1@0 n5@0 n5@1 n8@0 n8@1 n9@0  [links 9, exchange 6, null 3, closed fours inside 0]
+      Be-8  (4,4) e    -4 | thr    -8 (2, 2) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p1@0 p1@1 n3@0 n3@1 n9@0 n9@1  [links 8, exchange 4, null 4, closed fours inside 0]
+      B-8   (5,3) e    -3 | thr    -6 (2, 1) | states below   0 | measured 1 | least cluster: p0@0 p0@1 p1@0 p1@1 p5@0 n8@0 n9@0 n9@1  [links 11, exchange 8, null 3, closed fours inside 0]
+      C-8   (6,2) e     0 | thr    -4 (2, 0) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p1@0 p1@1 p3@0 p3@1 n9@0 n9@1  [links 12, exchange 12, null 4, closed fours inside 0]
+   -- (a2) exchange - links + 2 null = (|S|^2 - 2A)/2
+      n-1   (0,1) e     0 | thr     -        | states below   1 | measured 1 | least cluster: n0@0  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-1   (1,0) e     0 | thr     -        | states below   1 | measured 1 | least cluster: p0@0  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-2   (1,1) e    -1 | thr     0 (0, 1) | states below   1 | measured 1 | least cluster: p0@0 n7@0  [links 1, exchange 0, null 0, closed fours inside 0]
+      H-3   (1,2) e    -1 | thr    -1 (0, 1) | states below   0 | measured 1 | least cluster: p0@0 n1@0 n9@0  [links 1, exchange 0, null 0, closed fours inside 0]
+      He-3  (2,1) e    -1 | thr    -1 (1, 0) | states below   0 | measured 1 | least cluster: p0@0 p1@0 n9@0  [links 2, exchange 1, null 0, closed fours inside 0]
+      n-4   (0,4) e     3 | thr     0 (0, 2) | states below   0 | measured 0 | least cluster: n0@0 n0@1 n7@0 n8@0  [links 0, exchange 1, null 1, closed fours inside 0]
+      H-4   (1,3) e     0 | thr    -1 (0, 1) | states below   0 | measured 0 | least cluster: p0@0 n0@0 n7@0 n8@0  [links 2, exchange 2, null 0, closed fours inside 0]
+      He-4  (2,2) e    -1 | thr    -2 (1, 1) | states below   0 | measured 1 | least cluster: p0@0 p0@1 n7@0 n8@0  [links 4, exchange 1, null 1, closed fours inside 0]
+      Li-4  (3,1) e     0 | thr    -1 (1, 0) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p7@0 n8@0  [links 2, exchange 0, null 1, closed fours inside 0]
+      H-5   (1,4) e     1 | thr    -1 (0, 2) | states below   0 | measured 0 | least cluster: p0@0 n0@0 n7@0 n8@0 n9@0  [links 3, exchange 4, null 0, closed fours inside 0]
+      He-5  (2,3) e    -1 | thr    -2 (1, 1) | states below   0 | measured 0 | least cluster: p0@0 p0@1 n7@0 n8@0 n9@0  [links 6, exchange 3, null 1, closed fours inside 0]
+      Li-5  (3,2) e    -1 | thr    -2 (1, 1) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p7@0 n8@0 n9@0  [links 4, exchange 1, null 1, closed fours inside 0]
+      n-6   (0,6) e     9 | thr     2 (0, 3) | states below   0 | measured 0 | least cluster: n0@0 n0@1 n1@0 n3@0 n9@0 n9@1  [links 0, exchange 5, null 2, closed fours inside 0]
+      H-6   (1,5) e     4 | thr     0 (0, 2) | states below   0 | measured 0 | least cluster: p0@0 n0@0 n0@1 n7@0 n8@0 n9@0  [links 3, exchange 5, null 1, closed fours inside 0]
+      He-6  (2,4) e     1 | thr    -2 (1, 2) | states below   0 | measured 1 | least cluster: p0@0 p0@1 n0@0 n7@0 n8@0 n9@0  [links 6, exchange 5, null 1, closed fours inside 0]
+      Li-6  (3,3) e     0 | thr    -2 (1, 1) | states below   0 | measured 1 | least cluster: p0@0 p0@1 p1@0 n3@0 n9@0 n9@1  [links 6, exchange 2, null 2, closed fours inside 0]
+      Be-6  (4,2) e     1 | thr    -2 (2, 1) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p1@0 p3@0 n9@0 n9@1  [links 8, exchange 5, null 2, closed fours inside 0]
+      H-7   (1,6) e     7 | thr     1 (0, 2) | states below   0 | measured 0 | least cluster: p0@0 n0@0 n0@1 n7@0 n7@1 n8@0 n9@0  [links 4, exchange 7, null 2, closed fours inside 0]
+      He-7  (2,5) e     3 | thr    -1 (0, 2) | states below   0 | measured 0 | least cluster: p0@0 p0@1 n0@0 n7@0 n7@1 n8@0 n9@0  [links 8, exchange 7, null 2, closed fours inside 0]
+      Li-7  (3,4) e     1 | thr    -2 (1, 1) | states below   0 | measured 2 | least cluster: p0@0 p0@1 p1@0 n3@0 n7@0 n9@0 n9@1  [links 8, exchange 5, null 2, closed fours inside 0]
+      Be-7  (4,3) e     1 | thr    -2 (1, 1) | states below   0 | measured 2 | least cluster: p0@0 p0@1 p1@0 p3@0 n7@0 n9@0 n9@1  [links 10, exchange 7, null 2, closed fours inside 0]
+      B-7   (5,2) e     3 | thr    -1 (2, 0) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p1@0 p3@0 p7@0 n9@0 n9@1  [links 8, exchange 7, null 2, closed fours inside 0]
+      He-8  (2,6) e     6 | thr     0 (0, 3) | states below   0 | measured 1 | least cluster: p0@0 p0@1 n0@0 n1@0 n7@0 n8@0 n9@0 n9@1  [links 8, exchange 10, null 2, closed fours inside 0]
+      Li-8  (3,5) e     3 | thr    -2 (1, 2) | states below   0 | measured 2 | least cluster: p0@0 p0@1 p1@0 n0@0 n7@0 n8@0 n9@0 n9@1  [links 10, exchange 9, null 2, closed fours inside 0]
+      Be-8  (4,4) e     2 | thr    -2 (1, 2) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p1@0 p1@1 n5@0 n8@0 n9@0 n9@1  [links 12, exchange 8, null 3, closed fours inside 0]
+      B-8   (5,3) e     3 | thr    -2 (2, 1) | states below   0 | measured 1 | least cluster: p0@0 p0@1 p1@0 p1@1 p5@0 n8@0 n9@0 n9@1  [links 11, exchange 8, null 3, closed fours inside 0]
+      C-8   (6,2) e     6 | thr     0 (2, 1) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p1@0 p1@1 p3@0 p9@0 n9@0 n9@1  [links 10, exchange 10, null 3, closed fours inside 0]
+   -- (b) minus co-presence of pairs
+      n-1   (0,1) e     0 | thr     -        | states below   1 | measured 1 | least cluster: n0@0  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-1   (1,0) e     0 | thr     -        | states below   1 | measured 1 | least cluster: p0@0  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-2   (1,1) e   -15 | thr     0 (0, 1) | states below   5 | measured 1 | least cluster: p0@0 n0@0  [links 0, exchange 1, null 0, closed fours inside 0]
+      H-3   (1,2) e   -54 | thr   -24 (0, 2) | states below  10 | measured 1 | least cluster: p0@0 n0@0 n1@0  [links 0, exchange 2, null 0, closed fours inside 0]
+      He-3  (2,1) e   -54 | thr   -24 (0, 1) | states below  10 | measured 1 | least cluster: p0@0 p1@0 n1@0  [links 0, exchange 2, null 0, closed fours inside 0]
+      n-4   (0,4) e  -132 | thr   -66 (0, 1) | states below  11 | measured 0 | least cluster: n0@0 n1@0 n6@1 n8@1  [links 0, exchange 4, null 0, closed fours inside 0]
+      H-4   (1,3) e  -111 | thr   -66 (0, 3) | states below  15 | measured 0 | least cluster: p0@0 n0@0 n1@0 n2@0  [links 0, exchange 4, null 0, closed fours inside 0]
+      He-4  (2,2) e  -108 | thr   -54 (0, 1) | states below  18 | measured 1 | least cluster: p0@0 p1@0 n1@0 n2@0  [links 0, exchange 3, null 0, closed fours inside 0]
+      Li-4  (3,1) e  -111 | thr   -66 (0, 1) | states below  15 | measured 0 | least cluster: p0@0 p1@0 p2@0 n2@0  [links 0, exchange 4, null 0, closed fours inside 0]
+      H-5   (1,4) e  -192 | thr  -132 (0, 4) | states below  19 | measured 0 | least cluster: p0@0 n1@0 n2@0 n3@0 n5@0  [links 0, exchange 4, null 0, closed fours inside 0]
+      He-5  (2,3) e  -180 | thr  -111 (1, 0) | states below  23 | measured 0 | least cluster: p0@0 p1@0 n1@0 n2@0 n3@0  [links 0, exchange 4, null 0, closed fours inside 0]
+      Li-5  (3,2) e  -180 | thr  -111 (0, 1) | states below  23 | measured 0 | least cluster: p0@0 p1@0 p2@0 n2@0 n4@0  [links 0, exchange 5, null 0, closed fours inside 0]
+      n-6   (0,6) e  -300 | thr  -204 (0, 1) | states below  16 | measured 0 | least cluster: n0@0 n1@0 n2@0 n6@1 n8@1 n9@1  [links 0, exchange 9, null 0, closed fours inside 0]
+      H-6   (1,5) e  -279 | thr  -204 (0, 5) | states below  25 | measured 0 | least cluster: p0@0 n0@0 n1@0 n2@0 n3@0 n5@0  [links 0, exchange 9, null 0, closed fours inside 0]
+      He-6  (2,4) e  -276 | thr  -192 (1, 0) | states below  27 | measured 1 | least cluster: p0@0 p1@0 n1@0 n2@0 n3@0 n5@0  [links 1, exchange 6, null 0, closed fours inside 0]
+      Li-6  (3,3) e  -267 | thr  -180 (0, 1) | states below  29 | measured 1 | least cluster: p0@0 p1@0 p2@0 n2@0 n4@0 n5@0  [links 1, exchange 6, null 0, closed fours inside 0]
+      Be-6  (4,2) e  -276 | thr  -192 (0, 1) | states below  27 | measured 0 | least cluster: p0@0 p1@0 p6@1 p8@1 n1@0 n2@0  [links 3, exchange 6, null 0, closed fours inside 0]
+      H-7   (1,6) e  -390 | thr  -300 (0, 6) | states below  29 | measured 0 | least cluster: p0@0 n1@0 n2@0 n3@0 n4@0 n5@0 n6@0  [links 0, exchange 9, null 0, closed fours inside 0]
+      He-7  (2,5) e  -378 | thr  -279 (1, 0) | states below  33 | measured 0 | least cluster: p0@0 p1@0 n1@0 n2@0 n3@0 n4@0 n5@0  [links 1, exchange 8, null 0, closed fours inside 0]
+      Li-7  (3,4) e  -378 | thr  -276 (1, 0) | states below  33 | measured 2 | least cluster: p0@0 p1@0 p2@0 n2@0 n4@0 n5@0 n6@0  [links 3, exchange 8, null 0, closed fours inside 0]
+      Be-7  (4,3) e  -378 | thr  -276 (0, 1) | states below  33 | measured 2 | least cluster: p0@0 p1@0 p6@1 p8@1 n1@0 n2@0 n3@0  [links 3, exchange 7, null 0, closed fours inside 0]
+      B-7   (5,2) e  -378 | thr  -279 (0, 1) | states below  33 | measured 0 | least cluster: p0@0 p1@0 p2@0 p3@0 p5@0 n5@0 n6@0  [links 3, exchange 10, null 0, closed fours inside 0]
+      He-8  (2,6) e  -504 | thr  -390 (1, 0) | states below  37 | measured 1 | least cluster: p0@0 p1@0 n1@0 n2@0 n3@0 n4@0 n5@0 n6@0  [links 2, exchange 11, null 0, closed fours inside 0]
+      Li-8  (3,5) e  -495 | thr  -378 (0, 1) | states below  39 | measured 2 | least cluster: p0@0 p1@0 p6@1 n1@0 n2@0 n3@0 n4@0 n5@0  [links 3, exchange 9, null 0, closed fours inside 1]
+      Be-8  (4,4) e  -504 | thr  -378 (0, 1) | states below  40 | measured 0 | least cluster: p0@0 p1@0 p6@1 p8@1 n1@0 n2@0 n3@0 n5@0  [links 5, exchange 9, null 0, closed fours inside 0]
+      B-8   (5,3) e  -495 | thr  -378 (0, 1) | states below  39 | measured 1 | least cluster: p0@0 p1@0 p2@0 p6@1 p8@1 n2@0 n4@0 n5@0  [links 4, exchange 9, null 0, closed fours inside 1]
+      C-8   (6,2) e  -504 | thr  -390 (0, 1) | states below  37 | measured 0 | least cluster: p0@0 p1@0 p2@0 p6@1 p8@1 p9@1 n2@0 n4@0  [links 2, exchange 11, null 0, closed fours inside 0]
+   -- (c) B_same summed over pairs
+      n-1   (0,1) e     0 | thr     -        | states below   1 | measured 1 | least cluster: n0@0  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-1   (1,0) e     0 | thr     -        | states below   1 | measured 1 | least cluster: p0@0  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-2   (1,1) e    -6 | thr     0 (0, 1) | states below   2 | measured 1 | least cluster: p1@0 n5@1  [links 1, exchange 0, null 0, closed fours inside 0]
+      H-3   (1,2) e   -12 | thr    -6 (0, 1) | states below   2 | measured 1 | least cluster: p5@1 n1@1 n8@0  [links 2, exchange 1, null 0, closed fours inside 0]
+      He-3  (2,1) e   -12 | thr    -6 (1, 0) | states below   2 | measured 1 | least cluster: p1@1 p8@0 n5@0  [links 2, exchange 1, null 0, closed fours inside 0]
+      n-4   (0,4) e     0 | thr     0 (0, 1) | states below   0 | measured 0 | least cluster: n0@0 n0@1 n8@0 n9@1  [links 0, exchange 1, null 1, closed fours inside 0]
+      H-4   (1,3) e   -12 | thr   -12 (0, 1) | states below   0 | measured 0 | least cluster: p5@1 n0@0 n1@1 n8@0  [links 2, exchange 2, null 0, closed fours inside 0]
+      He-4  (2,2) e   -15 | thr   -12 (0, 1) | states below   1 | measured 1 | least cluster: p1@1 p8@0 n0@1 n5@0  [links 3, exchange 2, null 0, closed fours inside 0]
+      Li-4  (3,1) e   -12 | thr   -12 (1, 0) | states below   0 | measured 0 | least cluster: p0@0 p1@1 p8@0 n5@0  [links 2, exchange 2, null 0, closed fours inside 0]
+      H-5   (1,4) e   -12 | thr   -12 (0, 1) | states below   0 | measured 0 | least cluster: p5@1 n0@0 n1@1 n8@0 n9@1  [links 2, exchange 3, null 0, closed fours inside 0]
+      He-5  (2,3) e   -18 | thr   -18 (1, 1) | states below   0 | measured 0 | least cluster: p0@0 p7@1 n1@1 n6@1 n8@0  [links 2, exchange 2, null 0, closed fours inside 0]
+      Li-5  (3,2) e   -18 | thr   -18 (1, 1) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p6@0 n7@0 n7@1  [links 6, exchange 2, null 2, closed fours inside 0]
+      n-6   (0,6) e    18 | thr     0 (0, 2) | states below   0 | measured 0 | least cluster: n0@0 n0@1 n1@1 n3@0 n8@0 n9@1  [links 0, exchange 8, null 1, closed fours inside 0]
+      H-6   (1,5) e    -6 | thr   -12 (0, 1) | states below   0 | measured 0 | least cluster: p1@1 n0@0 n0@1 n6@0 n9@0 n9@1  [links 3, exchange 4, null 2, closed fours inside 0]
+      He-6  (2,4) e   -18 | thr   -24 (1, 2) | states below   0 | measured 1 | least cluster: p0@0 p7@1 n0@0 n1@1 n8@0 n9@1  [links 3, exchange 4, null 0, closed fours inside 0]
+      Li-6  (3,3) e   -21 | thr   -24 (1, 2) | states below   0 | measured 1 | least cluster: p0@0 p0@1 p6@0 n1@0 n8@0 n9@1  [links 5, exchange 4, null 1, closed fours inside 0]
+      Be-6  (4,2) e   -18 | thr   -24 (2, 1) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p6@0 p8@1 n7@0 n7@1  [links 6, exchange 3, null 2, closed fours inside 0]
+      H-7   (1,6) e     0 | thr   -12 (0, 2) | states below   0 | measured 0 | least cluster: p5@1 n0@0 n0@1 n1@1 n8@0 n9@0 n9@1  [links 2, exchange 5, null 2, closed fours inside 0]
+      He-7  (2,5) e   -15 | thr   -24 (1, 2) | states below   0 | measured 0 | least cluster: p0@0 p7@1 n0@0 n1@1 n8@0 n9@0 n9@1  [links 4, exchange 5, null 1, closed fours inside 0]
+      Li-7  (3,4) e   -24 | thr   -27 (1, 2) | states below   0 | measured 2 | least cluster: p0@0 p0@1 p6@0 n1@0 n1@1 n8@0 n9@1  [links 6, exchange 5, null 2, closed fours inside 0]
+      Be-7  (4,3) e   -24 | thr   -27 (2, 1) | states below   0 | measured 2 | least cluster: p0@0 p0@1 p3@0 p9@1 n2@1 n8@1 n9@0  [links 6, exchange 5, null 1, closed fours inside 0]
+      B-7   (5,2) e   -15 | thr   -24 (2, 1) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p1@1 p8@0 p9@1 n3@0 n9@1  [links 4, exchange 5, null 1, closed fours inside 0]
+      He-8  (2,6) e   -12 | thr   -24 (1, 2) | states below   0 | measured 1 | least cluster: p1@1 p8@1 n0@0 n0@1 n2@1 n6@0 n9@0 n9@1  [links 6, exchange 9, null 2, closed fours inside 0]
+      Li-8  (3,5) e   -24 | thr   -30 (1, 2) | states below   0 | measured 2 | least cluster: p1@0 p1@1 p8@0 n0@0 n0@1 n5@0 n9@0 n9@1  [links 9, exchange 6, null 3, closed fours inside 0]
+      Be-8  (4,4) e   -30 | thr   -30 (1, 2) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p6@0 p8@1 n1@0 n2@1 n9@0 n9@1  [links 7, exchange 6, null 2, closed fours inside 0]
+      B-8   (5,3) e   -24 | thr   -30 (2, 1) | states below   0 | measured 1 | least cluster: p0@0 p0@1 p2@1 p9@0 p9@1 n1@0 n1@1 n8@0  [links 7, exchange 6, null 3, closed fours inside 0]
+      C-8   (6,2) e   -12 | thr   -24 (2, 1) | states below   0 | measured 0 | least cluster: p0@0 p0@1 p2@1 p6@0 p9@0 p9@1 n1@0 n8@0  [links 6, exchange 9, null 2, closed fours inside 0]
+   -- (b-all) C_all (greatest over placements) by (Z,N):
+      A=1: (0,1) 30  (1,0) 30
+      A=2: (0,2) 24  (1,1) 15  (2,0) 24
+      A=3: (0,3) 18  (1,2) 12  (2,1) 12  (3,0) 18
+      A=4: (0,4) 18  (1,3) 9  (2,2) 12  (3,1) 9  (4,0) 18
+      A=5: (0,5) 12  (1,4) 9  (2,3) 9  (3,2) 9  (4,1) 9  (5,0) 12
+      A=6: (0,6) 12  (1,5) 6  (2,4) 9  (3,3) 9  (4,2) 9  (5,1) 6  (6,0) 12
+      A=7: (0,7) 6  (1,6) 6  (2,5) 6  (3,4) 9  (4,3) 9  (5,2) 6  (6,1) 6  (7,0) 6
+      A=8: (0,8) 6  (1,7) 3  (2,6) 6  (3,5) 6  (4,4) 9  (5,3) 6  (6,2) 6  (7,1) 3  (8,0) 6
+   -- (d2) every pair orthogonal or null (one block on the stack): clusters | finite multisets | orbits under S_5 (S_5 x Z_2 at N = Z)
+      (0,1) n-1   :     20 |    10 |   1   multiplicity patterns: {(1,): 10}
+      (1,0) H-1   :     20 |    10 |   1   multiplicity patterns: {(1,): 10}
+      (0,2)       :     70 |    25 |   2   multiplicity patterns: {(1, 1): 15, (2,): 10}
+      (1,1) H-2   :    240 |    60 |   1   multiplicity patterns: {(1, 1): 60}
+      (2,0)       :     70 |    25 |   2   multiplicity patterns: {(2,): 10, (1, 1): 15}
+      (0,3)       :     60 |    30 |   1   multiplicity patterns: {(2, 1): 30}
+      (1,2) H-3   :    600 |   120 |   2   multiplicity patterns: {(2, 1): 60, (1, 1, 1): 60}
+      (2,1) He-3  :    600 |   120 |   2   multiplicity patterns: {(2, 1): 60, (1, 1, 1): 60}
+      (3,0)       :     60 |    30 |   1   multiplicity patterns: {(2, 1): 30}
+      (0,4) n-4   :     15 |    15 |   1   multiplicity patterns: {(2, 2): 15}
+      (1,3) H-4   :    480 |   120 |   1   multiplicity patterns: {(2, 1, 1): 120}
+      (2,2) He-4  :   1020 |   210 |   3   multiplicity patterns: {(2, 1, 1): 120, (2, 2): 60, (1, 1, 1, 1): 30}
+      (3,1) Li-4  :    480 |   120 |   1   multiplicity patterns: {(2, 1, 1): 120}
+      (4,0)       :     15 |    15 |   1   multiplicity patterns: {(2, 2): 15}
+      (1,4) H-5   :    120 |    60 |   1   multiplicity patterns: {(2, 2, 1): 60}
+      (2,3) He-5  :    720 |   180 |   2   multiplicity patterns: {(2, 2, 1): 120, (2, 1, 1, 1): 60}
+      (3,2) Li-5  :    720 |   180 |   2   multiplicity patterns: {(2, 2, 1): 120, (2, 1, 1, 1): 60}
+      (4,1)       :    120 |    60 |   1   multiplicity patterns: {(2, 2, 1): 60}
+      (2,4) He-6  :    180 |    90 |   2   multiplicity patterns: {(2, 2, 1, 1): 30, (2, 2, 2): 60}
+      (3,3) Li-6  :    480 |   120 |   1   multiplicity patterns: {(2, 2, 1, 1): 120}
+      (4,2) Be-6  :    180 |    90 |   2   multiplicity patterns: {(2, 2, 2): 60, (2, 2, 1, 1): 30}
+      (3,4) Li-7  :    120 |    60 |   1   multiplicity patterns: {(2, 2, 2, 1): 60}
+      (4,3) Be-7  :    120 |    60 |   1   multiplicity patterns: {(2, 2, 2, 1): 60}
+      (4,4) Be-8  :     30 |    30 |   1   multiplicity patterns: {(2, 2, 2, 2): 30}
+
+   SCORE K=2 over the 27 nuclides with A <= 8 (class = unbound / one / some; as run 2174)
+   K=2 (a1) exchange - links, a null pair 0                   class 19/27 | count 19/27 | bound ones  5/13 | misses (predicted/measured): He-4 2/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   K=2 (a2) exchange - links + 2 null = (|S|^2 - 2A)/2        class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   K=2 (b) minus co-presence of pairs                         class  5/27 | count  2/27 | bound ones  5/13 | misses (predicted/measured): H-2 5/1; H-3 10/1; He-3 10/1; n-4 11/0; H-4 15/0; He-4 18/1; Li-4 15/0; H-5 19/0; He-5 23/0; Li-5 23/0; n-6 16/0; H-6 25/0; He-6 27/1; Li-6 29/1; Be-6 27/0; H-7 29/0; He-7 33/0; B-7 33/0; He-8 37/1; Be-8 40/0; B-8 39/1; C-8 37/0
+   K=2 (c) B_same summed over pairs                           class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-2 2/1; H-3 2/1; He-3 2/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   K=2 (b-all) bound iff all members share a frame on some tick class 10/27 | count 10/27 | bound ones 10/13 | misses (predicted/measured): n-4 1/0; H-4 1/0; Li-4 1/0; H-5 1/0; He-5 1/0; Li-5 1/0; n-6 1/0; H-6 1/0; Be-6 1/0; H-7 1/0; He-7 1/0; Li-7 1/2; Be-7 1/2; B-7 1/0; Li-8 1/2; Be-8 1/0; C-8 1/0
+   K=2 (d2) one block on the stack, states = orbits           class 10/27 | count 10/27 | bound ones  4/13 | misses (predicted/measured): H-3 2/1; He-3 2/1; n-4 1/0; H-4 1/0; He-4 3/1; Li-4 1/0; H-5 1/0; He-5 2/0; Li-5 2/0; He-6 2/1; Be-6 2/0; Li-7 1/2; Be-7 1/2; He-8 0/1; Li-8 0/2; Be-8 1/0; B-8 0/1
+   baseline: exactly one state                                class 10/27 | count 10/27 | bound ones 10/13 | misses (predicted/measured): n-4 1/0; H-4 1/0; Li-4 1/0; H-5 1/0; He-5 1/0; Li-5 1/0; n-6 1/0; H-6 1/0; Be-6 1/0; H-7 1/0; He-7 1/0; Li-7 1/2; Be-7 1/2; B-7 1/0; Li-8 1/2; Be-8 1/0; C-8 1/0
+
+   FOUR PLUS REST K=2 (clusters holding a closed four; Delta_F = least value - least value of a closed four alone; bound iff < 0), the 14 nuclides with Z, N >= 2, A = 5..8
+   -- (a1) exchange - links, a null pair 0; closed four alone: 0 (p0@0 p7@0 n1@0 n5@0  [links 0, exchange 0, null 0, closed fours inside 1])
+      He-5  (2,3) Delta_F    0  unbound measured unbound ok | p0@0 p7@0 n1@0 n1@1 n5@0  [links 0, exchange 0, null 1, closed fours inside 1]
+      Li-5  (3,2) Delta_F    0  unbound measured unbound ok | p0@0 p0@1 p7@0 n1@0 n5@0  [links 0, exchange 0, null 1, closed fours inside 1]
+      He-6  (2,4) Delta_F    0  unbound measured bound   MISS | p0@0 p7@0 n1@0 n1@1 n5@0 n5@1  [links 0, exchange 0, null 2, closed fours inside 1]
+      Li-6  (3,3) Delta_F   -1  bound   measured bound   ok | p0@0 p0@1 p7@0 n1@0 n5@0 n8@0  [links 2, exchange 1, null 1, closed fours inside 1]
+      Be-6  (4,2) Delta_F    0  unbound measured unbound ok | p0@0 p0@1 p7@0 p7@1 n1@0 n5@0  [links 0, exchange 0, null 2, closed fours inside 1]
+      He-7  (2,5) Delta_F    0  unbound measured unbound ok | p0@0 p7@0 n1@0 n1@1 n5@0 n6@0 n6@1  [links 2, exchange 2, null 2, closed fours inside 1]
+      Li-7  (3,4) Delta_F   -2  bound   measured bound   ok | p0@0 p0@1 p7@0 n1@0 n5@0 n8@0 n8@1  [links 4, exchange 2, null 2, closed fours inside 1]
+      Be-7  (4,3) Delta_F   -2  bound   measured bound   ok | p0@0 p4@0 p4@1 p7@0 n1@0 n5@0 n5@1  [links 4, exchange 2, null 2, closed fours inside 1]
+      B-7   (5,2) Delta_F    0  unbound measured unbound ok | p0@0 p0@1 p7@0 p8@0 p8@1 n1@0 n5@0  [links 2, exchange 2, null 2, closed fours inside 1]
+      He-8  (2,6) Delta_F    2  unbound measured bound   MISS | p0@0 p7@0 n1@0 n1@1 n4@0 n4@1 n5@0 n5@1  [links 2, exchange 4, null 3, closed fours inside 1]
+      Li-8  (3,5) Delta_F   -2  bound   measured bound   ok | p0@0 p0@1 p7@0 n1@0 n1@1 n5@0 n9@0 n9@1  [links 4, exchange 2, null 3, closed fours inside 1]
+      Be-8  (4,4) Delta_F   -2  bound   measured unbound MISS | p0@0 p0@1 p7@0 p7@1 n1@0 n4@0 n4@1 n5@0  [links 4, exchange 2, null 3, closed fours inside 1]
+      B-8   (5,3) Delta_F   -2  bound   measured bound   ok | p0@0 p0@1 p7@0 p8@0 p8@1 n1@0 n5@0 n5@1  [links 4, exchange 2, null 3, closed fours inside 1]
+      C-8   (6,2) Delta_F    2  unbound measured unbound ok | p0@0 p0@1 p4@0 p4@1 p7@0 p7@1 n1@0 n5@0  [links 2, exchange 4, null 3, closed fours inside 1]
+      hits 11 of 14; misses: He-6, He-8, Be-8
+   -- (a2) exchange - links + 2 null = (|S|^2 - 2A)/2; closed four alone: 0 (p0@0 p7@0 n1@0 n5@0  [links 0, exchange 0, null 0, closed fours inside 1])
+      He-5  (2,3) Delta_F    0  unbound measured unbound ok | p0@0 p7@0 n1@0 n4@0 n5@0  [links 1, exchange 1, null 0, closed fours inside 1]
+      Li-5  (3,2) Delta_F    0  unbound measured unbound ok | p0@0 p4@0 p7@0 n1@0 n5@0  [links 1, exchange 1, null 0, closed fours inside 1]
+      He-6  (2,4) Delta_F    1  unbound measured bound   MISS | p0@0 p7@0 n1@0 n4@0 n5@0 n6@0  [links 2, exchange 3, null 0, closed fours inside 1]
+      Li-6  (3,3) Delta_F    0  unbound measured bound   MISS | p0@0 p4@0 p7@0 n1@0 n5@0 n6@0  [links 2, exchange 2, null 0, closed fours inside 1]
+      Be-6  (4,2) Delta_F    1  unbound measured unbound ok | p0@0 p4@0 p6@0 p7@0 n1@0 n5@0  [links 2, exchange 3, null 0, closed fours inside 1]
+      He-7  (2,5) Delta_F    3  unbound measured unbound ok | p0@0 p7@0 n0@0 n1@0 n5@0 n8@0 n9@0  [links 3, exchange 6, null 0, closed fours inside 1]
+      Li-7  (3,4) Delta_F    1  unbound measured bound   MISS | p0@0 p0@1 p7@0 n1@0 n5@0 n8@0 n9@0  [links 4, exchange 3, null 1, closed fours inside 1]
+      Be-7  (4,3) Delta_F    1  unbound measured bound   MISS | p0@0 p0@1 p7@0 p8@0 n1@0 n5@0 n9@0  [links 3, exchange 2, null 1, closed fours inside 1]
+      B-7   (5,2) Delta_F    3  unbound measured unbound ok | p0@0 p0@1 p7@0 p8@0 p9@0 n1@0 n5@0  [links 2, exchange 3, null 1, closed fours inside 1]
+      He-8  (2,6) Delta_F    6  unbound measured bound   MISS | p0@0 p7@0 n0@0 n1@0 n4@0 n5@0 n8@0 n9@0  [links 4, exchange 10, null 0, closed fours inside 1]
+      Li-8  (3,5) Delta_F    3  unbound measured bound   MISS | p0@0 p0@1 p7@0 n1@0 n4@0 n5@0 n8@0 n9@0  [links 5, exchange 6, null 1, closed fours inside 1]
+      Be-8  (4,4) Delta_F    2  unbound measured unbound ok | p0@0 p0@1 p4@0 p7@0 n1@0 n5@0 n8@0 n9@0  [links 5, exchange 5, null 1, closed fours inside 2]
+      B-8   (5,3) Delta_F    3  unbound measured bound   MISS | p0@0 p0@1 p4@0 p7@0 p8@0 n1@0 n5@0 n9@0  [links 4, exchange 5, null 1, closed fours inside 2]
+      C-8   (6,2) Delta_F    6  unbound measured unbound ok | p0@0 p0@1 p4@0 p7@0 p8@0 p9@0 n1@0 n5@0  [links 3, exchange 7, null 1, closed fours inside 1]
+      hits 7 of 14; misses: He-6, Li-6, Li-7, Be-7, He-8, Li-8, B-8
+   -- (b) minus co-presence of pairs; closed four alone: -90 (p0@0 p7@1 n1@0 n5@0  [links 0, exchange 0, null 0, closed fours inside 1])
+      He-5  (2,3) Delta_F  -78  bound   measured unbound MISS | p0@0 p7@1 n1@0 n2@0 n5@0  [links 0, exchange 2, null 0, closed fours inside 1]
+      Li-5  (3,2) Delta_F  -78  bound   measured unbound MISS | p0@0 p1@0 p8@1 n1@0 n6@0  [links 1, exchange 3, null 0, closed fours inside 1]
+      He-6  (2,4) Delta_F -174  bound   measured bound   ok | p0@0 p7@1 n1@0 n2@0 n3@0 n5@0  [links 0, exchange 4, null 0, closed fours inside 2]
+      Li-6  (3,3) Delta_F -168  bound   measured bound   ok | p0@0 p6@1 p8@1 n0@0 n1@0 n6@1  [links 2, exchange 6, null 0, closed fours inside 1]
+      Be-6  (4,2) Delta_F -174  bound   measured unbound MISS | p0@0 p1@0 p6@1 p8@1 n1@0 n6@0  [links 2, exchange 6, null 0, closed fours inside 1]
+      He-7  (2,5) Delta_F -282  bound   measured unbound MISS | p0@0 p8@1 n1@0 n2@0 n3@0 n5@0 n6@0  [links 2, exchange 6, null 0, closed fours inside 1]
+      Li-7  (3,4) Delta_F -276  bound   measured bound   ok | p0@0 p1@0 p7@1 n1@0 n2@0 n3@0 n5@0  [links 1, exchange 7, null 0, closed fours inside 2]
+      Be-7  (4,3) Delta_F -276  bound   measured bound   ok | p0@0 p1@0 p7@1 p8@1 n1@0 n2@0 n5@0  [links 3, exchange 7, null 0, closed fours inside 1]
+      B-7   (5,2) Delta_F -282  bound   measured unbound MISS | p0@0 p1@0 p6@1 p7@1 p8@1 n1@0 n5@0  [links 3, exchange 7, null 0, closed fours inside 1]
+      He-8  (2,6) Delta_F -408  bound   measured bound   ok | p0@0 p8@1 n1@0 n2@0 n3@0 n4@0 n5@0 n6@0  [links 2, exchange 9, null 0, closed fours inside 2]
+      Li-8  (3,5) Delta_F -405  bound   measured bound   ok | p0@0 p1@0 p8@1 n1@0 n2@0 n3@0 n5@0 n6@0  [links 4, exchange 9, null 0, closed fours inside 1]
+      Be-8  (4,4) Delta_F -402  bound   measured unbound MISS | p0@0 p1@0 p7@1 p8@1 n1@0 n2@0 n3@0 n5@0  [links 3, exchange 9, null 0, closed fours inside 2]
+      B-8   (5,3) Delta_F -405  bound   measured bound   ok | p0@0 p1@0 p6@1 p7@1 p8@1 n1@0 n2@0 n5@0  [links 5, exchange 9, null 0, closed fours inside 1]
+      C-8   (6,2) Delta_F -408  bound   measured unbound MISS | p0@0 p1@0 p5@1 p6@1 p7@1 p8@1 n1@0 n5@0  [links 4, exchange 11, null 0, closed fours inside 1]
+      hits 7 of 14; misses: He-5, Li-5, Be-6, He-7, B-7, Be-8, C-8
+   -- (c) B_same summed over pairs; closed four alone: -12 (p0@1 p8@0 n1@0 n6@0  [links 0, exchange 0, null 0, closed fours inside 1])
+      He-5  (2,3) Delta_F   -3  bound   measured unbound MISS | p0@0 p7@1 n1@1 n5@1 n8@0  [links 1, exchange 1, null 0, closed fours inside 1]
+      Li-5  (3,2) Delta_F   -3  bound   measured unbound MISS | p0@1 p4@0 p7@0 n1@0 n5@0  [links 1, exchange 1, null 0, closed fours inside 1]
+      He-6  (2,4) Delta_F   -6  bound   measured bound   ok | p0@0 p7@1 n2@0 n3@1 n4@1 n8@0  [links 2, exchange 3, null 0, closed fours inside 1]
+      Li-6  (3,3) Delta_F   -9  bound   measured bound   ok | p1@1 p5@1 p6@0 n0@1 n4@0 n7@0  [links 2, exchange 2, null 0, closed fours inside 1]
+      Be-6  (4,2) Delta_F   -6  bound   measured unbound MISS | p0@0 p1@1 p8@0 p9@1 n4@1 n5@0  [links 2, exchange 3, null 0, closed fours inside 1]
+      He-7  (2,5) Delta_F   -3  bound   measured unbound MISS | p0@0 p7@1 n2@0 n3@1 n4@1 n8@0 n9@0  [links 3, exchange 6, null 0, closed fours inside 1]
+      Li-7  (3,4) Delta_F  -12  bound   measured bound   ok | p0@0 p6@0 p7@1 n2@0 n3@1 n4@1 n8@0  [links 3, exchange 4, null 0, closed fours inside 1]
+      Be-7  (4,3) Delta_F  -12  bound   measured bound   ok | p0@1 p4@0 p6@1 p7@0 n1@1 n5@0 n8@1  [links 3, exchange 4, null 0, closed fours inside 2]
+      B-7   (5,2) Delta_F   -3  bound   measured unbound MISS | p0@1 p2@1 p3@0 p8@0 p9@1 n1@0 n6@0  [links 2, exchange 5, null 0, closed fours inside 1]
+      He-8  (2,6) Delta_F    3  unbound measured bound   MISS | p0@0 p7@1 n0@0 n1@1 n5@1 n8@0 n9@0 n9@1  [links 4, exchange 8, null 1, closed fours inside 1]
+      Li-8  (3,5) Delta_F   -9  bound   measured bound   ok | p0@0 p1@1 p7@1 n1@1 n4@0 n5@0 n6@1 n9@0  [links 6, exchange 9, null 0, closed fours inside 1]
+      Be-8  (4,4) Delta_F  -15  bound   measured unbound MISS | p0@0 p1@1 p7@1 p8@0 n1@1 n4@0 n5@0 n6@1  [links 5, exchange 8, null 0, closed fours inside 2]
+      B-8   (5,3) Delta_F   -9  bound   measured bound   ok | p0@0 p0@1 p5@0 p7@1 p9@0 n1@0 n5@1 n8@0  [links 5, exchange 7, null 1, closed fours inside 1]
+      C-8   (6,2) Delta_F    3  unbound measured unbound ok | p0@1 p1@1 p4@0 p6@0 p6@1 p7@0 n1@0 n5@0  [links 4, exchange 9, null 1, closed fours inside 1]
+      hits 7 of 14; misses: He-5, Li-5, Be-6, He-7, B-7, He-8, Be-8
+   -- the stricter threshold: Delta_F2 = least value of a cluster holding a closed four - (closed four alone + least value e of the rest as a cluster of its own); bound iff < 0
+      a1   He-5 0  Li-5 0  He-6 0  Li-6 0  Be-6 0  He-7 0  Li-7 0  Be-7 0  B-7 0  He-8 2  Li-8 0  Be-8 2  B-8 0  C-8 2 | hits 7 of 14
+      a2   He-5 0  Li-5 0  He-6 1  Li-6 1  Be-6 1  He-7 2  Li-7 2  Be-7 2  B-7 2  He-8 3  Li-8 3  Be-8 3  B-8 3  C-8 3 | hits 7 of 14
+      b    He-5 -78  Li-5 -78  He-6 -150  Li-6 -153  Be-6 -150  He-7 -216  Li-7 -222  Be-7 -222  B-7 -216  He-8 -276  Li-8 -294  Be-8 -294  B-8 -294  C-8 -276 | hits 7 of 14
+      c    He-5 -3  Li-5 -3  He-6 -6  Li-6 -3  Be-6 -6  He-7 -3  Li-7 0  Be-7 0  B-7 -3  He-8 3  Li-8 3  Be-8 0  B-8 3  C-8 3 | hits 4 of 14
+   -- C_all of clusters holding a closed four: the four alone 9; He-5 9  Li-5 9  He-6 9  Li-6 9  Be-6 9  He-7 6  Li-7 9  Be-7 9  B-7 6  He-8 6  Li-8 6  Be-8 9  B-8 6  C-8 6
+
+== (d1) closure on the stack: S_affine = S + m(S) delta; delta is central, so the level sum is free and closure is a statement about the finite sum
+   finite multisets (a root at most twice), in the lattice / all (the first 400,000 where more): (0,1) 0/10  (0,2) 0/55  (1,1) 100/100  (0,3) 0/210  (1,2) 0/550  (0,4) 0/615  (1,3) 0/2100  (2,2) 3025/3025  (0,5) 0/1452  (1,4) 0/6150  (2,3) 0/11550  (0,6) 0/2850  (1,5) 0/14520  (2,4) 0/33825  (3,3) 44100/44100  (0,7) 0/4740  (1,6) 0/28500  (2,5) 0/79860  (3,4) 0/129150  (0,8) 0/6765  (1,7) 0/47400  (2,6) 0/156750  (3,5) 0/304920  (4,4) 378225/378225
+OK   d1 with copies as without: the sum is in the integer lattice of the places exactly when N = Z (A >= 3; at A = 2 only N = Z)
+   (d1) closed iff S in the places' lattice (iff N = Z), one state class 16/27 | count 16/27 | bound ones  3/13 | misses (predicted/measured): n-1 0/1; H-1 0/1; H-3 0/1; He-3 0/1; He-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; Be-8 1/0; B-8 0/1
+
+== 5. the same finite roots on other levels: values of the least cluster's finite multiset over ALL level placements (one member held at 0, the others at -3..3 for A <= 6, at -2..2 for A = 7, 8)
+   -- (b) minus co-presence of pairs (K = 2 least cluster; threshold of K = 2)
+      H-2   thr     0 | distinct values over placements   2 | below threshold  1: [-15] | placements at the least value 2 | measured bound levels 1
+      H-3   thr   -24 | distinct values over placements  11 | below threshold  4: [-54, -51, -36, -27] | placements at the least value 1 | measured bound levels 1
+      He-3  thr   -24 | distinct values over placements  11 | below threshold  4: [-54, -51, -36, -27] | placements at the least value 1 | measured bound levels 1
+      n-4   thr   -66 | distinct values over placements  14 | below threshold  3: [-132, -90, -78] | placements at the least value 1 | measured bound levels 0
+      H-4   thr   -66 | distinct values over placements  29 | below threshold  6: [-111, -102, -87, -84, -78, -75] | placements at the least value 1 | measured bound levels 0
+      He-4  thr   -54 | distinct values over placements  26 | below threshold  8: [-108, -96, -87, -75, -69, -63, -60, -57] | placements at the least value 1 | measured bound levels 1
+      Li-4  thr   -66 | distinct values over placements  29 | below threshold  6: [-111, -102, -87, -84, -78, -75] | placements at the least value 1 | measured bound levels 0
+      H-5   thr  -132 | distinct values over placements  49 | below threshold  6: [-192, -168, -156, -147, -144, -135] | placements at the least value 1 | measured bound levels 0
+      He-5  thr  -111 | distinct values over placements  48 | below threshold 11: [-180, -159, -156, -141, -138, -135, -132, -129] .. | placements at the least value 1 | measured bound levels 0
+      Li-5  thr  -111 | distinct values over placements  49 | below threshold 11: [-180, -153, -144, -141, -138, -135, -129, -123] .. | placements at the least value 1 | measured bound levels 0
+      n-6   thr  -204 | distinct values over placements  40 | below threshold  6: [-300, -258, -240, -228, -222, -210] | placements at the least value 1 | measured bound levels 0
+      H-6   thr  -204 | distinct values over placements  73 | below threshold  8: [-279, -255, -237, -228, -219, -216, -210, -207] | placements at the least value 1 | measured bound levels 0
+      He-6  thr  -192 | distinct values over placements  73 | below threshold 12: [-276, -246, -240, -231, -228, -222, -219, -213] .. | placements at the least value 1 | measured bound levels 1
+      Li-6  thr  -180 | distinct values over placements  67 | below threshold 10: [-267, -237, -222, -213, -210, -201, -195, -192] .. | placements at the least value 1 | measured bound levels 1
+      Be-6  thr  -192 | distinct values over placements  76 | below threshold 12: [-276, -246, -240, -231, -228, -222, -219, -213] .. | placements at the least value 1 | measured bound levels 0
+      H-7   thr  -300 | distinct values over placements  89 | below threshold  7: [-390, -345, -324, -321, -315, -306, -303] | placements at the least value 1 | measured bound levels 0
+      He-7  thr  -279 | distinct values over placements  90 | below threshold 15: [-378, -342, -327, -321, -318, -315, -309, -306] .. | placements at the least value 1 | measured bound levels 0
+      Li-7  thr  -276 | distinct values over placements  89 | below threshold 14: [-378, -342, -330, -327, -318, -312, -306, -300] .. | placements at the least value 1 | measured bound levels 2
+      Be-7  thr  -276 | distinct values over placements  92 | below threshold 12: [-378, -330, -318, -315, -312, -309, -303, -300] .. | placements at the least value 1 | measured bound levels 2
+      B-7   thr  -279 | distinct values over placements  90 | below threshold 13: [-378, -345, -339, -321, -318, -312, -309, -306] .. | placements at the least value 1 | measured bound levels 0
+      He-8  thr  -390 | distinct values over placements 124 | below threshold 18: [-504, -459, -453, -441, -435, -432, -429, -423] .. | placements at the least value 1 | measured bound levels 1
+      Li-8  thr  -378 | distinct values over placements 121 | below threshold 18: [-495, -453, -444, -441, -438, -423, -420, -414] .. | placements at the least value 1 | measured bound levels 2
+      Be-8  thr  -378 | distinct values over placements 114 | below threshold 10: [-504, -450, -438, -426, -414, -408, -402, -399] .. | placements at the least value 1 | measured bound levels 0
+      B-8   thr  -378 | distinct values over placements 122 | below threshold 17: [-495, -465, -447, -435, -429, -426, -420, -414] .. | placements at the least value 1 | measured bound levels 1
+      C-8   thr  -390 | distinct values over placements 130 | below threshold 18: [-504, -459, -453, -441, -435, -432, -429, -423] .. | placements at the least value 1 | measured bound levels 0
+   -- (c) B_same summed over pairs (K = 2 least cluster; threshold of K = 2)
+      H-2   thr     0 | distinct values over placements   2 | below threshold  1: [-6] | placements at the least value 2 | measured bound levels 1
+      H-3   thr    -6 | distinct values over placements   5 | below threshold  1: [-12] | placements at the least value 2 | measured bound levels 1
+      He-3  thr    -6 | distinct values over placements   5 | below threshold  1: [-12] | placements at the least value 2 | measured bound levels 1
+      n-4   thr     0 | distinct values over placements   6 | below threshold  0: [] | placements at the least value 143 | measured bound levels 0
+      H-4   thr   -12 | distinct values over placements   9 | below threshold  0: [] | placements at the least value 12 | measured bound levels 0
+      He-4  thr   -12 | distinct values over placements  11 | below threshold  1: [-15] | placements at the least value 5 | measured bound levels 1
+      Li-4  thr   -12 | distinct values over placements   9 | below threshold  0: [] | placements at the least value 8 | measured bound levels 0
+      H-5   thr   -12 | distinct values over placements  14 | below threshold  0: [] | placements at the least value 86 | measured bound levels 0
+      He-5  thr   -18 | distinct values over placements  15 | below threshold  0: [] | placements at the least value 4 | measured bound levels 0
+      Li-5  thr   -18 | distinct values over placements  10 | below threshold  0: [] | placements at the least value 12 | measured bound levels 0
+      n-6   thr     0 | distinct values over placements  19 | below threshold  0: [] | placements at the least value 811 | measured bound levels 0
+      H-6   thr   -12 | distinct values over placements  11 | below threshold  0: [] | placements at the least value 212 | measured bound levels 0
+      He-6  thr   -24 | distinct values over placements  19 | below threshold  0: [] | placements at the least value 16 | measured bound levels 1
+      Li-6  thr   -24 | distinct values over placements  17 | below threshold  0: [] | placements at the least value 85 | measured bound levels 1
+      Be-6  thr   -24 | distinct values over placements  15 | below threshold  0: [] | placements at the least value 8 | measured bound levels 0
+      H-7   thr   -12 | distinct values over placements  16 | below threshold  0: [] | placements at the least value 400 | measured bound levels 0
+      He-7  thr   -24 | distinct values over placements  17 | below threshold  0: [] | placements at the least value 34 | measured bound levels 0
+      Li-7  thr   -27 | distinct values over placements  18 | below threshold  0: [] | placements at the least value 16 | measured bound levels 2
+      Be-7  thr   -27 | distinct values over placements  19 | below threshold  0: [] | placements at the least value 5 | measured bound levels 2
+      B-7   thr   -24 | distinct values over placements  20 | below threshold  0: [] | placements at the least value 16 | measured bound levels 0
+      He-8  thr   -24 | distinct values over placements  20 | below threshold  0: [] | placements at the least value 160 | measured bound levels 1
+      Li-8  thr   -30 | distinct values over placements  18 | below threshold  1: [-33] | placements at the least value 24 | measured bound levels 2
+      Be-8  thr   -30 | distinct values over placements  25 | below threshold  1: [-33] | placements at the least value 34 | measured bound levels 0
+      B-8   thr   -30 | distinct values over placements  19 | below threshold  1: [-33] | placements at the least value 4 | measured bound levels 1
+      C-8   thr   -24 | distinct values over placements  24 | below threshold  1: [-27] | placements at the least value 4 | measured bound levels 0
+   (a1), (a2): the value does not depend on levels at all (products are those of the finite parts): every placement of a multiset has one value; no candidate.
+
+== 6. what is shed when one member changes level: (a, m) - (a, m') = (m - m') delta
+OK   6 k delta = (0, k) is fixed by every tick: it has no bits (a day of thirty zeros), product 0 with every root and with itself: null, no charge
+OK   6 a nucleon root over a day by the same action: itself, three levels away (|3| = its day sum) | 3
+   k delta is the sum of the two halves of ANY chronon k levels apart: (a, m) + (-a, k - m) = k delta for each of the 120 pairs {a, -a}; it is not a real root (a lone chronon in one frame is (a, m), norm 2).
+   run 2172's two readings: a mover m (real root, norm 2, 12 bits a day, day sum 0, changes the finite set: a -> a + m), and at E12 a shedding of one link's frame c n_j. k delta is neither: norm 0, no bits, finite set unchanged.
+OK   6 the 20 movers (difference of two places): each has 12 non-zero bits a day
+
+== K=3: members on levels [-1, 0, 1] (60 nodes; a cluster = distinct affine roots)
+   least value e(Z,N) per criterion, threshold (least sum over two fragments) and its split, number of distinct values below it; C_all = most ticks with all members in one frame
+   -- (a1) exchange - links, a null pair 0
+      n-1   (0,1) e     0 | thr     -        | states below   1 | measured 1 | least cluster: n0@-1  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-1   (1,0) e     0 | thr     -        | states below   1 | measured 1 | least cluster: p0@-1  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-2   (1,1) e    -1 | thr     0 (0, 1) | states below   1 | measured 1 | least cluster: p0@-1 n7@-1  [links 1, exchange 0, null 0, closed fours inside 0]
+      H-3   (1,2) e    -2 | thr    -1 (0, 1) | states below   1 | measured 1 | least cluster: p0@-1 n7@-1 n7@0  [links 2, exchange 0, null 1, closed fours inside 0]
+      He-3  (2,1) e    -2 | thr    -1 (1, 0) | states below   1 | measured 1 | least cluster: p0@-1 p0@0 n7@-1  [links 2, exchange 0, null 1, closed fours inside 0]
+      n-4   (0,4) e     0 | thr     0 (0, 1) | states below   0 | measured 0 | least cluster: n0@-1 n0@0 n0@1 n7@-1  [links 0, exchange 0, null 3, closed fours inside 0]
+      H-4   (1,3) e    -3 | thr    -2 (0, 1) | states below   1 | measured 0 | least cluster: p0@-1 n7@-1 n7@0 n7@1  [links 3, exchange 0, null 3, closed fours inside 0]
+      He-4  (2,2) e    -4 | thr    -2 (0, 1) | states below   2 | measured 1 | least cluster: p0@-1 p0@0 n7@-1 n7@0  [links 4, exchange 0, null 2, closed fours inside 0]
+      Li-4  (3,1) e    -3 | thr    -2 (1, 0) | states below   1 | measured 0 | least cluster: p0@-1 p0@0 p0@1 n7@-1  [links 3, exchange 0, null 3, closed fours inside 0]
+      H-5   (1,4) e    -3 | thr    -3 (0, 1) | states below   0 | measured 0 | least cluster: p0@-1 n1@-1 n9@-1 n9@0 n9@1  [links 3, exchange 0, null 3, closed fours inside 0]
+      He-5  (2,3) e    -6 | thr    -4 (0, 1) | states below   2 | measured 0 | least cluster: p0@-1 p0@0 n7@-1 n7@0 n7@1  [links 6, exchange 0, null 4, closed fours inside 0]
+      Li-5  (3,2) e    -6 | thr    -4 (1, 0) | states below   2 | measured 0 | least cluster: p0@-1 p0@0 p0@1 n7@-1 n7@0  [links 6, exchange 0, null 4, closed fours inside 0]
+      n-6   (0,6) e     0 | thr     0 (0, 1) | states below   0 | measured 0 | least cluster: n0@-1 n0@0 n0@1 n7@-1 n7@0 n7@1  [links 0, exchange 0, null 6, closed fours inside 0]
+      H-6   (1,5) e    -3 | thr    -3 (0, 1) | states below   0 | measured 0 | least cluster: p0@-1 n1@-1 n1@0 n9@-1 n9@0 n9@1  [links 3, exchange 0, null 4, closed fours inside 0]
+      He-6  (2,4) e    -6 | thr    -6 (0, 1) | states below   0 | measured 1 | least cluster: p0@-1 p0@0 n1@-1 n9@-1 n9@0 n9@1  [links 6, exchange 0, null 4, closed fours inside 0]
+      Li-6  (3,3) e    -9 | thr    -6 (0, 1) | states below   2 | measured 1 | least cluster: p0@-1 p0@0 p0@1 n7@-1 n7@0 n7@1  [links 9, exchange 0, null 6, closed fours inside 0]
+      Be-6  (4,2) e    -6 | thr    -6 (1, 0) | states below   0 | measured 0 | least cluster: p0@-1 p0@0 p0@1 p7@-1 n8@-1 n8@0  [links 6, exchange 0, null 4, closed fours inside 0]
+      H-7   (1,6) e    -3 | thr    -3 (0, 1) | states below   0 | measured 0 | least cluster: p0@-1 n1@-1 n1@0 n1@1 n9@-1 n9@0 n9@1  [links 3, exchange 0, null 6, closed fours inside 0]
+      He-7  (2,5) e    -6 | thr    -6 (0, 1) | states below   0 | measured 0 | least cluster: p0@-1 p0@0 n1@-1 n1@0 n9@-1 n9@0 n9@1  [links 6, exchange 0, null 5, closed fours inside 0]
+      Li-7  (3,4) e    -9 | thr    -9 (0, 1) | states below   0 | measured 2 | least cluster: p0@-1 p0@0 p0@1 n1@-1 n9@-1 n9@0 n9@1  [links 9, exchange 0, null 6, closed fours inside 0]
+      Be-7  (4,3) e    -9 | thr    -9 (1, 0) | states below   0 | measured 2 | least cluster: p0@-1 p0@0 p0@1 p1@-1 n9@-1 n9@0 n9@1  [links 12, exchange 3, null 6, closed fours inside 0]
+      B-7   (5,2) e    -6 | thr    -6 (1, 0) | states below   0 | measured 0 | least cluster: p0@-1 p0@0 p0@1 p7@-1 p7@0 n8@-1 n8@0  [links 6, exchange 0, null 5, closed fours inside 0]
+      He-8  (2,6) e    -6 | thr    -6 (0, 1) | states below   0 | measured 1 | least cluster: p0@-1 p0@0 n1@-1 n1@0 n1@1 n9@-1 n9@0 n9@1  [links 6, exchange 0, null 7, closed fours inside 0]
+      Li-8  (3,5) e    -9 | thr    -9 (0, 1) | states below   0 | measured 2 | least cluster: p0@-1 p0@0 p0@1 n1@-1 n1@0 n9@-1 n9@0 n9@1  [links 9, exchange 0, null 7, closed fours inside 0]
+      Be-8  (4,4) e    -9 | thr   -10 (1, 1) | states below   0 | measured 0 | least cluster: p0@-1 p0@0 p0@1 p1@-1 n3@-1 n9@-1 n9@0 n9@1  [links 12, exchange 3, null 6, closed fours inside 0]
+      B-8   (5,3) e    -9 | thr    -9 (1, 0) | states below   0 | measured 1 | least cluster: p0@-1 p0@0 p0@1 p1@-1 p1@0 n9@-1 n9@0 n9@1  [links 15, exchange 6, null 7, closed fours inside 0]
+      C-8   (6,2) e    -6 | thr    -6 (1, 0) | states below   0 | measured 0 | least cluster: p0@-1 p0@0 p0@1 p7@-1 p7@0 p7@1 n4@-1 n4@0  [links 6, exchange 0, null 7, closed fours inside 0]
+   -- (a2) exchange - links + 2 null = (|S|^2 - 2A)/2
+      n-1   (0,1) e     0 | thr     -        | states below   1 | measured 1 | least cluster: n0@-1  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-1   (1,0) e     0 | thr     -        | states below   1 | measured 1 | least cluster: p0@-1  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-2   (1,1) e    -1 | thr     0 (0, 1) | states below   1 | measured 1 | least cluster: p0@-1 n7@-1  [links 1, exchange 0, null 0, closed fours inside 0]
+      H-3   (1,2) e    -1 | thr    -1 (0, 1) | states below   0 | measured 1 | least cluster: p0@-1 n1@-1 n9@-1  [links 1, exchange 0, null 0, closed fours inside 0]
+      He-3  (2,1) e    -1 | thr    -1 (1, 0) | states below   0 | measured 1 | least cluster: p0@-1 p1@-1 n9@-1  [links 2, exchange 1, null 0, closed fours inside 0]
+      n-4   (0,4) e     3 | thr     0 (0, 2) | states below   0 | measured 0 | least cluster: n0@-1 n0@0 n7@-1 n8@-1  [links 0, exchange 1, null 1, closed fours inside 0]
+      H-4   (1,3) e     0 | thr    -1 (0, 1) | states below   0 | measured 0 | least cluster: p0@-1 n0@-1 n7@-1 n8@-1  [links 2, exchange 2, null 0, closed fours inside 0]
+      He-4  (2,2) e    -1 | thr    -2 (1, 1) | states below   0 | measured 1 | least cluster: p0@-1 p0@0 n7@-1 n8@-1  [links 4, exchange 1, null 1, closed fours inside 0]
+      Li-4  (3,1) e     0 | thr    -1 (1, 0) | states below   0 | measured 0 | least cluster: p0@-1 p0@0 p7@-1 n8@-1  [links 2, exchange 0, null 1, closed fours inside 0]
+      H-5   (1,4) e     1 | thr    -1 (0, 2) | states below   0 | measured 0 | least cluster: p0@-1 n0@-1 n7@-1 n8@-1 n9@-1  [links 3, exchange 4, null 0, closed fours inside 0]
+      He-5  (2,3) e    -1 | thr    -2 (1, 1) | states below   0 | measured 0 | least cluster: p0@-1 p0@0 n7@-1 n8@-1 n9@-1  [links 6, exchange 3, null 1, closed fours inside 0]
+      Li-5  (3,2) e    -1 | thr    -2 (1, 1) | states below   0 | measured 0 | least cluster: p0@-1 p0@0 p7@-1 n8@-1 n9@-1  [links 4, exchange 1, null 1, closed fours inside 0]
+      n-6   (0,6) e     9 | thr     2 (0, 3) | states below   0 | measured 0 | least cluster: n0@-1 n0@0 n0@1 n7@-1 n8@-1 n9@-1  [links 0, exchange 3, null 3, closed fours inside 0]
+      H-6   (1,5) e     4 | thr     0 (0, 2) | states below   0 | measured 0 | least cluster: p0@-1 n0@-1 n0@0 n7@-1 n8@-1 n9@-1  [links 3, exchange 5, null 1, closed fours inside 0]
+      He-6  (2,4) e     1 | thr    -2 (1, 2) | states below   0 | measured 1 | least cluster: p0@-1 p0@0 n0@-1 n7@-1 n8@-1 n9@-1  [links 6, exchange 5, null 1, closed fours inside 0]
+      Li-6  (3,3) e     0 | thr    -2 (1, 1) | states below   0 | measured 1 | least cluster: p0@-1 p0@0 p0@1 n7@-1 n8@-1 n9@-1  [links 9, exchange 3, null 3, closed fours inside 0]
+      Be-6  (4,2) e     1 | thr    -2 (2, 1) | states below   0 | measured 0 | least cluster: p0@-1 p0@0 p0@1 p7@-1 n8@-1 n9@-1  [links 6, exchange 1, null 3, closed fours inside 0]
+      H-7   (1,6) e     7 | thr     1 (0, 2) | states below   0 | measured 0 | least cluster: p0@-1 n0@-1 n0@0 n7@-1 n7@0 n8@-1 n9@-1  [links 4, exchange 7, null 2, closed fours inside 0]
+      He-7  (2,5) e     3 | thr    -1 (0, 2) | states below   0 | measured 0 | least cluster: p0@-1 p0@0 n0@-1 n7@-1 n7@0 n8@-1 n9@-1  [links 8, exchange 7, null 2, closed fours inside 0]
+      Li-7  (3,4) e     1 | thr    -2 (1, 1) | states below   0 | measured 2 | least cluster: p0@-1 p0@0 p0@1 n7@-1 n7@0 n8@-1 n9@-1  [links 12, exchange 5, null 4, closed fours inside 0]
+      Be-7  (4,3) e     1 | thr    -2 (1, 1) | states below   0 | measured 2 | least cluster: p0@-1 p0@0 p0@1 p7@-1 n7@-1 n8@-1 n9@-1  [links 9, exchange 4, null 3, closed fours inside 0]
+      B-7   (5,2) e     3 | thr    -1 (2, 0) | states below   0 | measured 0 | least cluster: p0@-1 p0@0 p0@1 p7@-1 p7@0 n8@-1 n9@-1  [links 6, exchange 1, null 4, closed fours inside 0]
+      He-8  (2,6) e     6 | thr     0 (0, 3) | states below   0 | measured 1 | least cluster: p0@-1 p0@0 n0@-1 n1@-1 n7@-1 n8@-1 n9@-1 n9@0  [links 8, exchange 10, null 2, closed fours inside 0]
+      Li-8  (3,5) e     3 | thr    -2 (1, 2) | states below   0 | measured 2 | least cluster: p0@-1 p0@0 p0@1 n1@-1 n7@-1 n8@-1 n9@-1 n9@0  [links 12, exchange 7, null 4, closed fours inside 0]
+      Be-8  (4,4) e     2 | thr    -2 (1, 2) | states below   0 | measured 0 | least cluster: p0@-1 p0@0 p0@1 p1@-1 n7@-1 n8@-1 n9@-1 n9@0  [links 14, exchange 8, null 4, closed fours inside 0]
+      B-8   (5,3) e     3 | thr    -2 (2, 1) | states below   0 | measured 1 | least cluster: p0@-1 p0@0 p0@1 p1@-1 p7@-1 n8@-1 n9@-1 n9@0  [links 11, exchange 6, null 4, closed fours inside 0]
+      C-8   (6,2) e     6 | thr     0 (2, 1) | states below   0 | measured 0 | least cluster: p0@-1 p0@0 p0@1 p1@-1 p7@-1 p8@-1 n9@-1 n9@0  [links 8, exchange 6, null 4, closed fours inside 0]
+   -- (b) minus co-presence of pairs
+      n-1   (0,1) e     0 | thr     -        | states below   1 | measured 1 | least cluster: n0@-1  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-1   (1,0) e     0 | thr     -        | states below   1 | measured 1 | least cluster: p0@-1  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-2   (1,1) e   -15 | thr     0 (0, 1) | states below   5 | measured 1 | least cluster: p0@-1 n0@-1  [links 0, exchange 1, null 0, closed fours inside 0]
+      H-3   (1,2) e   -54 | thr   -24 (0, 2) | states below  10 | measured 1 | least cluster: p0@-1 n0@-1 n1@-1  [links 0, exchange 2, null 0, closed fours inside 0]
+      He-3  (2,1) e   -54 | thr   -24 (0, 1) | states below  10 | measured 1 | least cluster: p0@-1 p1@-1 n1@-1  [links 0, exchange 2, null 0, closed fours inside 0]
+      n-4   (0,4) e  -132 | thr   -66 (0, 1) | states below  11 | measured 0 | least cluster: n0@-1 n1@-1 n6@0 n8@0  [links 0, exchange 4, null 0, closed fours inside 0]
+      H-4   (1,3) e  -111 | thr   -66 (0, 3) | states below  15 | measured 0 | least cluster: p0@-1 n0@-1 n1@-1 n2@-1  [links 0, exchange 4, null 0, closed fours inside 0]
+      He-4  (2,2) e  -108 | thr   -54 (0, 1) | states below  18 | measured 1 | least cluster: p0@-1 p1@-1 n1@-1 n2@-1  [links 0, exchange 3, null 0, closed fours inside 0]
+      Li-4  (3,1) e  -111 | thr   -66 (0, 1) | states below  15 | measured 0 | least cluster: p0@-1 p1@-1 p2@-1 n2@-1  [links 0, exchange 4, null 0, closed fours inside 0]
+      H-5   (1,4) e  -192 | thr  -132 (0, 4) | states below  19 | measured 0 | least cluster: p0@-1 n1@-1 n2@-1 n3@-1 n5@-1  [links 0, exchange 4, null 0, closed fours inside 0]
+      He-5  (2,3) e  -180 | thr  -111 (1, 0) | states below  23 | measured 0 | least cluster: p0@-1 p1@-1 n1@-1 n2@-1 n3@-1  [links 0, exchange 4, null 0, closed fours inside 0]
+      Li-5  (3,2) e  -180 | thr  -111 (0, 1) | states below  23 | measured 0 | least cluster: p0@-1 p1@-1 p2@-1 n2@-1 n4@-1  [links 0, exchange 5, null 0, closed fours inside 0]
+      n-6   (0,6) e  -300 | thr  -204 (0, 1) | states below  16 | measured 0 | least cluster: n0@-1 n1@-1 n2@-1 n6@0 n8@0 n9@0  [links 0, exchange 9, null 0, closed fours inside 0]
+      H-6   (1,5) e  -279 | thr  -204 (0, 5) | states below  25 | measured 0 | least cluster: p0@-1 n0@-1 n1@-1 n2@-1 n3@-1 n5@-1  [links 0, exchange 9, null 0, closed fours inside 0]
+      He-6  (2,4) e  -276 | thr  -192 (1, 0) | states below  27 | measured 1 | least cluster: p0@-1 p1@-1 n1@-1 n2@-1 n3@-1 n5@-1  [links 1, exchange 6, null 0, closed fours inside 0]
+      Li-6  (3,3) e  -267 | thr  -180 (0, 1) | states below  29 | measured 1 | least cluster: p0@-1 p1@-1 p2@-1 n2@-1 n4@-1 n5@-1  [links 1, exchange 6, null 0, closed fours inside 0]
+      Be-6  (4,2) e  -276 | thr  -192 (0, 1) | states below  27 | measured 0 | least cluster: p0@-1 p1@-1 p6@0 p8@0 n1@-1 n2@-1  [links 3, exchange 6, null 0, closed fours inside 0]
+      H-7   (1,6) e  -390 | thr  -300 (0, 6) | states below  29 | measured 0 | least cluster: p0@-1 n1@-1 n2@-1 n3@-1 n4@-1 n5@-1 n6@-1  [links 0, exchange 9, null 0, closed fours inside 0]
+      He-7  (2,5) e  -378 | thr  -279 (1, 0) | states below  33 | measured 0 | least cluster: p0@-1 p1@-1 n1@-1 n2@-1 n3@-1 n4@-1 n5@-1  [links 1, exchange 8, null 0, closed fours inside 0]
+      Li-7  (3,4) e  -378 | thr  -276 (1, 0) | states below  33 | measured 2 | least cluster: p0@-1 p1@-1 p2@-1 n2@-1 n4@-1 n5@-1 n6@-1  [links 3, exchange 8, null 0, closed fours inside 0]
+      Be-7  (4,3) e  -378 | thr  -276 (0, 1) | states below  33 | measured 2 | least cluster: p0@-1 p1@-1 p6@0 p8@0 n1@-1 n2@-1 n3@-1  [links 3, exchange 7, null 0, closed fours inside 0]
+      B-7   (5,2) e  -378 | thr  -279 (0, 1) | states below  33 | measured 0 | least cluster: p0@-1 p1@-1 p2@-1 p3@-1 p5@-1 n5@-1 n6@-1  [links 3, exchange 10, null 0, closed fours inside 0]
+      He-8  (2,6) e  -504 | thr  -390 (1, 0) | states below  37 | measured 1 | least cluster: p0@-1 p1@-1 n1@-1 n2@-1 n3@-1 n4@-1 n5@-1 n6@-1  [links 2, exchange 11, null 0, closed fours inside 0]
+      Li-8  (3,5) e  -495 | thr  -378 (0, 1) | states below  39 | measured 2 | least cluster: p0@-1 p1@-1 p6@0 n1@-1 n2@-1 n3@-1 n4@-1 n5@-1  [links 3, exchange 9, null 0, closed fours inside 1]
+      Be-8  (4,4) e  -504 | thr  -378 (0, 1) | states below  40 | measured 0 | least cluster: p0@-1 p1@-1 p6@0 p8@0 n1@-1 n2@-1 n3@-1 n5@-1  [links 5, exchange 9, null 0, closed fours inside 0]
+      B-8   (5,3) e  -495 | thr  -378 (0, 1) | states below  39 | measured 1 | least cluster: p0@-1 p1@-1 p2@-1 p6@0 p8@0 n2@-1 n4@-1 n5@-1  [links 4, exchange 9, null 0, closed fours inside 1]
+      C-8   (6,2) e  -504 | thr  -390 (0, 1) | states below  37 | measured 0 | least cluster: p0@-1 p1@-1 p2@-1 p6@0 p8@0 p9@0 n2@-1 n4@-1  [links 2, exchange 11, null 0, closed fours inside 0]
+   -- (c) B_same summed over pairs
+      n-1   (0,1) e     0 | thr     -        | states below   1 | measured 1 | least cluster: n0@-1  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-1   (1,0) e     0 | thr     -        | states below   1 | measured 1 | least cluster: p0@-1  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-2   (1,1) e    -6 | thr     0 (0, 1) | states below   2 | measured 1 | least cluster: p1@-1 n5@0  [links 1, exchange 0, null 0, closed fours inside 0]
+      H-3   (1,2) e   -12 | thr    -6 (0, 1) | states below   2 | measured 1 | least cluster: p1@0 n5@-1 n5@1  [links 2, exchange 0, null 1, closed fours inside 0]
+      He-3  (2,1) e   -12 | thr    -6 (1, 0) | states below   2 | measured 1 | least cluster: p1@-1 p1@1 n5@0  [links 2, exchange 0, null 1, closed fours inside 0]
+      n-4   (0,4) e     0 | thr     0 (0, 1) | states below   0 | measured 0 | least cluster: n0@-1 n0@0 n0@1 n6@-1  [links 0, exchange 3, null 3, closed fours inside 0]
+      H-4   (1,3) e   -12 | thr   -12 (0, 1) | states below   0 | measured 0 | least cluster: p1@0 n0@-1 n5@1 n6@-1  [links 2, exchange 3, null 0, closed fours inside 0]
+      He-4  (2,2) e   -18 | thr   -12 (0, 1) | states below   2 | measured 1 | least cluster: p1@0 p8@-1 n5@-1 n5@1  [links 4, exchange 1, null 1, closed fours inside 0]
+      Li-4  (3,1) e   -12 | thr   -12 (1, 0) | states below   0 | measured 0 | least cluster: p0@-1 p1@0 p8@-1 n5@-1  [links 2, exchange 2, null 0, closed fours inside 0]
+      H-5   (1,4) e   -12 | thr   -12 (0, 1) | states below   0 | measured 0 | least cluster: p0@0 n1@-1 n1@1 n6@-1 n6@1  [links 0, exchange 0, null 2, closed fours inside 0]
+      He-5  (2,3) e   -21 | thr   -18 (0, 1) | states below   1 | measured 0 | least cluster: p1@0 p8@-1 n2@-1 n5@1 n6@-1  [links 4, exchange 3, null 0, closed fours inside 0]
+      Li-5  (3,2) e   -21 | thr   -18 (1, 0) | states below   1 | measured 0 | least cluster: p0@0 p6@-1 p8@1 n2@-1 n2@1  [links 4, exchange 2, null 1, closed fours inside 0]
+      n-6   (0,6) e     3 | thr     0 (0, 1) | states below   0 | measured 0 | least cluster: n0@-1 n0@0 n0@1 n7@1 n8@-1 n9@0  [links 0, exchange 3, null 3, closed fours inside 0]
+      H-6   (1,5) e   -12 | thr   -12 (0, 1) | states below   0 | measured 0 | least cluster: p0@0 n0@-1 n1@1 n6@-1 n6@1 n7@0  [links 1, exchange 5, null 1, closed fours inside 0]
+      He-6  (2,4) e   -24 | thr   -24 (1, 2) | states below   0 | measured 1 | least cluster: p0@0 p7@1 n1@-1 n1@1 n6@-1 n6@1  [links 2, exchange 0, null 2, closed fours inside 0]
+      Li-6  (3,3) e   -27 | thr   -24 (1, 1) | states below   1 | measured 1 | least cluster: p0@0 p6@-1 p8@1 n1@-1 n2@1 n5@-1  [links 4, exchange 4, null 0, closed fours inside 0]
+      Be-6  (4,2) e   -24 | thr   -24 (2, 1) | states below   0 | measured 0 | least cluster: p0@0 p2@-1 p7@1 p8@-1 n3@-1 n9@0  [links 2, exchange 3, null 0, closed fours inside 0]
+      H-7   (1,6) e   -12 | thr   -12 (0, 1) | states below   0 | measured 0 | least cluster: p0@0 n0@0 n1@-1 n1@1 n8@-1 n9@0 n9@1  [links 3, exchange 7, null 2, closed fours inside 0]
+      He-7  (2,5) e   -24 | thr   -24 (0, 1) | states below   0 | measured 0 | least cluster: p0@0 p3@-1 n1@-1 n1@1 n9@-1 n9@0 n9@1  [links 6, exchange 1, null 4, closed fours inside 0]
+      Li-7  (3,4) e   -30 | thr   -30 (1, 2) | states below   0 | measured 2 | least cluster: p0@-1 p1@0 p3@1 n2@1 n8@-1 n9@0 n9@1  [links 8, exchange 7, null 1, closed fours inside 0]
+      Be-7  (4,3) e   -30 | thr   -30 (2, 1) | states below   0 | measured 2 | least cluster: p0@-1 p0@0 p0@1 p6@-1 n7@-1 n7@0 n7@1  [links 12, exchange 3, null 6, closed fours inside 0]
+      B-7   (5,2) e   -24 | thr   -24 (1, 0) | states below   0 | measured 0 | least cluster: p0@-1 p0@0 p0@1 p6@-1 p8@1 n2@-1 n7@1  [links 6, exchange 5, null 3, closed fours inside 0]
+      He-8  (2,6) e   -24 | thr   -24 (0, 1) | states below   0 | measured 1 | least cluster: p0@0 p3@-1 n0@0 n1@-1 n1@1 n9@-1 n9@0 n9@1  [links 6, exchange 4, null 4, closed fours inside 0]
+      Li-8  (3,5) e   -33 | thr   -33 (1, 2) | states below   0 | measured 2 | least cluster: p0@0 p1@-1 p7@1 n0@-1 n1@1 n6@1 n9@-1 n9@0  [links 7, exchange 8, null 1, closed fours inside 0]
+      Be-8  (4,4) e   -36 | thr   -36 (2, 2) | states below   0 | measured 0 | least cluster: p0@0 p2@-1 p7@1 p8@-1 n1@1 n3@-1 n6@1 n9@0  [links 4, exchange 6, null 0, closed fours inside 2]
+      B-8   (5,3) e   -33 | thr   -33 (2, 1) | states below   0 | measured 1 | least cluster: p0@-1 p0@0 p0@1 p6@-1 p8@1 n1@-1 n7@1 n9@0  [links 8, exchange 6, null 3, closed fours inside 0]
+      C-8   (6,2) e   -24 | thr   -24 (1, 0) | states below   0 | measured 0 | least cluster: p0@-1 p0@0 p0@1 p7@1 p8@-1 p9@0 n3@-1 n9@0  [links 4, exchange 4, null 3, closed fours inside 0]
+   -- (b-all) C_all (greatest over placements) by (Z,N):
+      A=1: (0,1) 30  (1,0) 30
+      A=2: (0,2) 24  (1,1) 15  (2,0) 24
+      A=3: (0,3) 18  (1,2) 12  (2,1) 12  (3,0) 18
+      A=4: (0,4) 18  (1,3) 9  (2,2) 12  (3,1) 9  (4,0) 18
+      A=5: (0,5) 12  (1,4) 9  (2,3) 9  (3,2) 9  (4,1) 9  (5,0) 12
+      A=6: (0,6) 12  (1,5) 6  (2,4) 9  (3,3) 9  (4,2) 9  (5,1) 6  (6,0) 12
+      A=7: (0,7) 6  (1,6) 6  (2,5) 6  (3,4) 9  (4,3) 9  (5,2) 6  (6,1) 6  (7,0) 6
+      A=8: (0,8) 6  (1,7) 3  (2,6) 6  (3,5) 6  (4,4) 9  (5,3) 6  (6,2) 6  (7,1) 3  (8,0) 6
+   -- (d2) every pair orthogonal or null (one block on the stack): clusters | finite multisets | orbits under S_5 (S_5 x Z_2 at N = Z)
+      (0,1) n-1   :     30 |    10 |   1   multiplicity patterns: {(1,): 10}
+      (1,0) H-1   :     30 |    10 |   1   multiplicity patterns: {(1,): 10}
+      (0,2)       :    165 |    25 |   2   multiplicity patterns: {(1, 1): 15, (2,): 10}
+      (1,1) H-2   :    540 |    60 |   1   multiplicity patterns: {(1, 1): 60}
+      (2,0)       :    165 |    25 |   2   multiplicity patterns: {(2,): 10, (1, 1): 15}
+      (0,3)       :    280 |    40 |   2   multiplicity patterns: {(2, 1): 30, (3,): 10}
+      (1,2) H-3   :   2160 |   120 |   2   multiplicity patterns: {(2, 1): 60, (1, 1, 1): 60}
+      (2,1) He-3  :   2160 |   120 |   2   multiplicity patterns: {(2, 1): 60, (1, 1, 1): 60}
+      (3,0)       :    280 |    40 |   2   multiplicity patterns: {(2, 1): 30, (3,): 10}
+      (0,4) n-4   :    225 |    45 |   2   multiplicity patterns: {(3, 1): 30, (2, 2): 15}
+      (1,3) H-4   :   3420 |   180 |   2   multiplicity patterns: {(2, 1, 1): 120, (3, 1): 60}
+      (2,2) He-4  :   6210 |   210 |   3   multiplicity patterns: {(2, 1, 1): 120, (2, 2): 60, (1, 1, 1, 1): 30}
+      (3,1) Li-4  :   3420 |   180 |   2   multiplicity patterns: {(2, 1, 1): 120, (3, 1): 60}
+      (4,0)       :    225 |    45 |   2   multiplicity patterns: {(2, 2): 15, (3, 1): 30}
+      (0,5)       :     90 |    30 |   1   multiplicity patterns: {(3, 2): 30}
+      (1,4) H-5   :   2700 |   180 |   2   multiplicity patterns: {(3, 1, 1): 120, (2, 2, 1): 60}
+      (2,3) He-5  :   8820 |   300 |   4   multiplicity patterns: {(3, 2): 60, (2, 2, 1): 120, (3, 1, 1): 60, (2, 1, 1, 1): 60}
+      (3,2) Li-5  :   8820 |   300 |   4   multiplicity patterns: {(2, 2, 1): 120, (3, 1, 1): 60, (3, 2): 60, (2, 1, 1, 1): 60}
+      (4,1)       :   2700 |   180 |   2   multiplicity patterns: {(2, 2, 1): 60, (3, 1, 1): 120}
+      (5,0)       :     90 |    30 |   1   multiplicity patterns: {(3, 2): 30}
+      (0,6) n-6   :     15 |    15 |   1   multiplicity patterns: {(3, 3): 15}
+      (1,5) H-6   :   1080 |   120 |   1   multiplicity patterns: {(3, 2, 1): 120}
+      (2,4) He-6  :   6750 |   270 |   4   multiplicity patterns: {(2, 2, 1, 1): 30, (3, 2, 1): 120, (2, 2, 2): 60, (3, 1, 1, 1): 60}
+      (3,3) Li-6  :  11940 |   420 |   3   multiplicity patterns: {(3, 2, 1): 240, (2, 2, 1, 1): 120, (3, 3): 60}
+      (4,2) Be-6  :   6750 |   270 |   4   multiplicity patterns: {(3, 2, 1): 120, (3, 1, 1, 1): 60, (2, 2, 2): 60, (2, 2, 1, 1): 30}
+      (5,1)       :   1080 |   120 |   1   multiplicity patterns: {(3, 2, 1): 120}
+      (6,0)       :     15 |    15 |   1   multiplicity patterns: {(3, 3): 15}
+      (1,6) H-7   :    180 |    60 |   1   multiplicity patterns: {(3, 3, 1): 60}
+      (2,5) He-7  :   2700 |   180 |   2   multiplicity patterns: {(3, 2, 2): 120, (3, 2, 1, 1): 60}
+      (3,4) Li-7  :   9000 |   360 |   4   multiplicity patterns: {(3, 2, 1, 1): 120, (3, 3, 1): 120, (3, 2, 2): 60, (2, 2, 2, 1): 60}
+      (4,3) Be-7  :   9000 |   360 |   4   multiplicity patterns: {(3, 3, 1): 120, (3, 2, 2): 60, (2, 2, 2, 1): 60, (3, 2, 1, 1): 120}
+      (5,2) B-7   :   2700 |   180 |   2   multiplicity patterns: {(3, 2, 2): 120, (3, 2, 1, 1): 60}
+      (6,1)       :    180 |    60 |   1   multiplicity patterns: {(3, 3, 1): 60}
+      (2,6) He-8  :    450 |    90 |   2   multiplicity patterns: {(3, 3, 1, 1): 30, (3, 3, 2): 60}
+      (3,5) Li-8  :   3600 |   240 |   2   multiplicity patterns: {(3, 3, 2): 120, (3, 2, 2, 1): 120}
+      (4,4) Be-8  :   6750 |   270 |   3   multiplicity patterns: {(3, 2, 2, 1): 120, (3, 3, 1, 1): 120, (2, 2, 2, 2): 30}
+      (5,3) B-8   :   3600 |   240 |   2   multiplicity patterns: {(3, 3, 2): 120, (3, 2, 2, 1): 120}
+      (6,2) C-8   :    450 |    90 |   2   multiplicity patterns: {(3, 3, 1, 1): 30, (3, 3, 2): 60}
+
+   SCORE K=3 over the 27 nuclides with A <= 8 (class = unbound / one / some; as run 2174)
+   K=3 (a1) exchange - links, a null pair 0                   class 15/27 | count 15/27 | bound ones  5/13 | misses (predicted/measured): H-4 1/0; He-4 2/1; Li-4 1/0; He-5 2/0; Li-5 2/0; He-6 0/1; Li-6 2/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   K=3 (a2) exchange - links + 2 null = (|S|^2 - 2A)/2        class 17/27 | count 17/27 | bound ones  3/13 | misses (predicted/measured): H-3 0/1; He-3 0/1; He-4 0/1; He-6 0/1; Li-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   K=3 (b) minus co-presence of pairs                         class  5/27 | count  2/27 | bound ones  5/13 | misses (predicted/measured): H-2 5/1; H-3 10/1; He-3 10/1; n-4 11/0; H-4 15/0; He-4 18/1; Li-4 15/0; H-5 19/0; He-5 23/0; Li-5 23/0; n-6 16/0; H-6 25/0; He-6 27/1; Li-6 29/1; Be-6 27/0; H-7 29/0; He-7 33/0; B-7 33/0; He-8 37/1; Be-8 40/0; B-8 39/1; C-8 37/0
+   K=3 (c) B_same summed over pairs                           class 15/27 | count 15/27 | bound ones  3/13 | misses (predicted/measured): H-2 2/1; H-3 2/1; He-3 2/1; He-4 2/1; He-5 1/0; Li-5 1/0; He-6 0/1; Li-7 0/2; Be-7 0/2; He-8 0/1; Li-8 0/2; B-8 0/1
+   K=3 (b-all) bound iff all members share a frame on some tick class 10/27 | count 10/27 | bound ones 10/13 | misses (predicted/measured): n-4 1/0; H-4 1/0; Li-4 1/0; H-5 1/0; He-5 1/0; Li-5 1/0; n-6 1/0; H-6 1/0; Be-6 1/0; H-7 1/0; He-7 1/0; Li-7 1/2; Be-7 1/2; B-7 1/0; Li-8 1/2; Be-8 1/0; C-8 1/0
+   K=3 (d2) one block on the stack, states = orbits           class  6/27 | count  4/27 | bound ones  6/13 | misses (predicted/measured): H-3 2/1; He-3 2/1; n-4 2/0; H-4 2/0; He-4 3/1; Li-4 2/0; H-5 2/0; He-5 4/0; Li-5 4/0; n-6 1/0; H-6 1/0; He-6 4/1; Li-6 3/1; Be-6 4/0; H-7 1/0; He-7 2/0; B-7 2/0; He-8 2/1; Be-8 3/0; B-8 2/1; C-8 2/0
+   baseline: exactly one state                                class 10/27 | count 10/27 | bound ones 10/13 | misses (predicted/measured): n-4 1/0; H-4 1/0; Li-4 1/0; H-5 1/0; He-5 1/0; Li-5 1/0; n-6 1/0; H-6 1/0; Be-6 1/0; H-7 1/0; He-7 1/0; Li-7 1/2; Be-7 1/2; B-7 1/0; Li-8 1/2; Be-8 1/0; C-8 1/0
+
+   FOUR PLUS REST K=3 (clusters holding a closed four; Delta_F = least value - least value of a closed four alone; bound iff < 0), the 14 nuclides with Z, N >= 2, A = 5..8
+   -- (a1) exchange - links, a null pair 0; closed four alone: 0 (p0@-1 p7@-1 n1@-1 n5@-1  [links 0, exchange 0, null 0, closed fours inside 1])
+      He-5  (2,3) Delta_F    0  unbound measured unbound ok | p0@-1 p7@-1 n1@-1 n1@0 n5@-1  [links 0, exchange 0, null 1, closed fours inside 1]
+      Li-5  (3,2) Delta_F    0  unbound measured unbound ok | p0@-1 p0@0 p7@-1 n1@-1 n5@-1  [links 0, exchange 0, null 1, closed fours inside 1]
+      He-6  (2,4) Delta_F    0  unbound measured bound   MISS | p0@-1 p7@-1 n1@-1 n1@0 n1@1 n5@-1  [links 0, exchange 0, null 3, closed fours inside 1]
+      Li-6  (3,3) Delta_F   -1  bound   measured bound   ok | p0@-1 p0@0 p7@-1 n1@-1 n5@-1 n8@-1  [links 2, exchange 1, null 1, closed fours inside 1]
+      Be-6  (4,2) Delta_F    0  unbound measured unbound ok | p0@-1 p0@0 p0@1 p7@-1 n1@-1 n5@-1  [links 0, exchange 0, null 3, closed fours inside 1]
+      He-7  (2,5) Delta_F    0  unbound measured unbound ok | p0@-1 p7@-1 n1@-1 n1@0 n1@1 n5@-1 n5@0  [links 0, exchange 0, null 4, closed fours inside 1]
+      Li-7  (3,4) Delta_F   -2  bound   measured bound   ok | p0@-1 p0@0 p7@-1 n1@-1 n5@-1 n8@-1 n8@0  [links 4, exchange 2, null 2, closed fours inside 1]
+      Be-7  (4,3) Delta_F   -2  bound   measured bound   ok | p0@-1 p0@0 p0@1 p7@-1 n1@-1 n5@-1 n8@-1  [links 3, exchange 1, null 3, closed fours inside 1]
+      B-7   (5,2) Delta_F    0  unbound measured unbound ok | p0@-1 p0@0 p0@1 p7@-1 p7@0 n1@-1 n5@-1  [links 0, exchange 0, null 4, closed fours inside 1]
+      He-8  (2,6) Delta_F    0  unbound measured bound   MISS | p0@-1 p7@-1 n1@-1 n1@0 n1@1 n5@-1 n5@0 n5@1  [links 0, exchange 0, null 6, closed fours inside 1]
+      Li-8  (3,5) Delta_F   -3  bound   measured bound   ok | p0@-1 p0@0 p7@-1 n1@-1 n5@-1 n8@-1 n8@0 n8@1  [links 6, exchange 3, null 4, closed fours inside 1]
+      Be-8  (4,4) Delta_F   -4  bound   measured unbound MISS | p0@-1 p0@0 p0@1 p7@-1 n1@-1 n5@-1 n8@-1 n8@0  [links 6, exchange 2, null 4, closed fours inside 1]
+      B-8   (5,3) Delta_F   -3  bound   measured bound   ok | p0@-1 p0@0 p0@1 p1@-1 p9@-1 n2@-1 n8@-1 n8@0  [links 6, exchange 3, null 4, closed fours inside 1]
+      C-8   (6,2) Delta_F    0  unbound measured unbound ok | p0@-1 p0@0 p0@1 p7@-1 p7@0 p7@1 n1@-1 n5@-1  [links 0, exchange 0, null 6, closed fours inside 1]
+      hits 11 of 14; misses: He-6, He-8, Be-8
+   -- (a2) exchange - links + 2 null = (|S|^2 - 2A)/2; closed four alone: 0 (p0@-1 p7@-1 n1@-1 n5@-1  [links 0, exchange 0, null 0, closed fours inside 1])
+      He-5  (2,3) Delta_F    0  unbound measured unbound ok | p0@-1 p7@-1 n1@-1 n4@-1 n5@-1  [links 1, exchange 1, null 0, closed fours inside 1]
+      Li-5  (3,2) Delta_F    0  unbound measured unbound ok | p0@-1 p4@-1 p7@-1 n1@-1 n5@-1  [links 1, exchange 1, null 0, closed fours inside 1]
+      He-6  (2,4) Delta_F    1  unbound measured bound   MISS | p0@-1 p7@-1 n1@-1 n4@-1 n5@-1 n6@-1  [links 2, exchange 3, null 0, closed fours inside 1]
+      Li-6  (3,3) Delta_F    0  unbound measured bound   MISS | p0@-1 p4@-1 p7@-1 n1@-1 n5@-1 n6@-1  [links 2, exchange 2, null 0, closed fours inside 1]
+      Be-6  (4,2) Delta_F    1  unbound measured unbound ok | p0@-1 p4@-1 p6@-1 p7@-1 n1@-1 n5@-1  [links 2, exchange 3, null 0, closed fours inside 1]
+      He-7  (2,5) Delta_F    3  unbound measured unbound ok | p0@-1 p7@-1 n0@-1 n1@-1 n5@-1 n8@-1 n9@-1  [links 3, exchange 6, null 0, closed fours inside 1]
+      Li-7  (3,4) Delta_F    1  unbound measured bound   MISS | p0@-1 p0@0 p7@-1 n1@-1 n5@-1 n8@-1 n9@-1  [links 4, exchange 3, null 1, closed fours inside 1]
+      Be-7  (4,3) Delta_F    1  unbound measured bound   MISS | p0@-1 p0@0 p7@-1 p8@-1 n1@-1 n5@-1 n9@-1  [links 3, exchange 2, null 1, closed fours inside 1]
+      B-7   (5,2) Delta_F    3  unbound measured unbound ok | p0@-1 p0@0 p7@-1 p8@-1 p9@-1 n1@-1 n5@-1  [links 2, exchange 3, null 1, closed fours inside 1]
+      He-8  (2,6) Delta_F    6  unbound measured bound   MISS | p0@-1 p7@-1 n0@-1 n1@-1 n4@-1 n5@-1 n8@-1 n9@-1  [links 4, exchange 10, null 0, closed fours inside 1]
+      Li-8  (3,5) Delta_F    3  unbound measured bound   MISS | p0@-1 p0@0 p7@-1 n1@-1 n4@-1 n5@-1 n8@-1 n9@-1  [links 5, exchange 6, null 1, closed fours inside 1]
+      Be-8  (4,4) Delta_F    2  unbound measured unbound ok | p0@-1 p0@0 p4@-1 p7@-1 n1@-1 n5@-1 n8@-1 n9@-1  [links 5, exchange 5, null 1, closed fours inside 2]
+      B-8   (5,3) Delta_F    3  unbound measured bound   MISS | p0@-1 p0@0 p4@-1 p7@-1 p8@-1 n1@-1 n5@-1 n9@-1  [links 4, exchange 5, null 1, closed fours inside 2]
+      C-8   (6,2) Delta_F    6  unbound measured unbound ok | p0@-1 p0@0 p4@-1 p7@-1 p8@-1 p9@-1 n1@-1 n5@-1  [links 3, exchange 7, null 1, closed fours inside 1]
+      hits 7 of 14; misses: He-6, Li-6, Li-7, Be-7, He-8, Li-8, B-8
+   -- (b) minus co-presence of pairs; closed four alone: -90 (p0@-1 p7@0 n1@-1 n5@-1  [links 0, exchange 0, null 0, closed fours inside 1])
+      He-5  (2,3) Delta_F  -78  bound   measured unbound MISS | p0@-1 p7@0 n1@-1 n2@-1 n5@-1  [links 0, exchange 2, null 0, closed fours inside 1]
+      Li-5  (3,2) Delta_F  -78  bound   measured unbound MISS | p0@-1 p1@-1 p8@0 n1@-1 n6@-1  [links 1, exchange 3, null 0, closed fours inside 1]
+      He-6  (2,4) Delta_F -174  bound   measured bound   ok | p0@-1 p7@0 n1@-1 n2@-1 n3@-1 n5@-1  [links 0, exchange 4, null 0, closed fours inside 2]
+      Li-6  (3,3) Delta_F -168  bound   measured bound   ok | p0@-1 p6@0 p8@0 n0@-1 n1@-1 n6@0  [links 2, exchange 6, null 0, closed fours inside 1]
+      Be-6  (4,2) Delta_F -174  bound   measured unbound MISS | p0@-1 p1@-1 p6@0 p8@0 n1@-1 n6@-1  [links 2, exchange 6, null 0, closed fours inside 1]
+      He-7  (2,5) Delta_F -282  bound   measured unbound MISS | p0@-1 p8@0 n1@-1 n2@-1 n3@-1 n5@-1 n6@-1  [links 2, exchange 6, null 0, closed fours inside 1]
+      Li-7  (3,4) Delta_F -276  bound   measured bound   ok | p0@-1 p1@-1 p7@0 n1@-1 n2@-1 n3@-1 n5@-1  [links 1, exchange 7, null 0, closed fours inside 2]
+      Be-7  (4,3) Delta_F -276  bound   measured bound   ok | p0@-1 p1@-1 p7@0 p8@0 n1@-1 n2@-1 n5@-1  [links 3, exchange 7, null 0, closed fours inside 1]
+      B-7   (5,2) Delta_F -282  bound   measured unbound MISS | p0@-1 p1@-1 p6@0 p7@0 p8@0 n1@-1 n5@-1  [links 3, exchange 7, null 0, closed fours inside 1]
+      He-8  (2,6) Delta_F -408  bound   measured bound   ok | p0@-1 p8@0 n1@-1 n2@-1 n3@-1 n4@-1 n5@-1 n6@-1  [links 2, exchange 9, null 0, closed fours inside 2]
+      Li-8  (3,5) Delta_F -405  bound   measured bound   ok | p0@-1 p1@-1 p8@0 n1@-1 n2@-1 n3@-1 n5@-1 n6@-1  [links 4, exchange 9, null 0, closed fours inside 1]
+      Be-8  (4,4) Delta_F -402  bound   measured unbound MISS | p0@-1 p1@-1 p7@0 p8@0 n1@-1 n2@-1 n3@-1 n5@-1  [links 3, exchange 9, null 0, closed fours inside 2]
+      B-8   (5,3) Delta_F -405  bound   measured bound   ok | p0@-1 p1@-1 p6@0 p7@0 p8@0 n1@-1 n2@-1 n5@-1  [links 5, exchange 9, null 0, closed fours inside 1]
+      C-8   (6,2) Delta_F -408  bound   measured unbound MISS | p0@-1 p1@-1 p2@-1 p6@0 p8@0 p9@0 n2@-1 n6@-1  [links 4, exchange 11, null 0, closed fours inside 1]
+      hits 7 of 14; misses: He-5, Li-5, Be-6, He-7, B-7, Be-8, C-8
+   -- (c) B_same summed over pairs; closed four alone: -12 (p0@0 p7@1 n1@-1 n5@1  [links 0, exchange 0, null 0, closed fours inside 1])
+      He-5  (2,3) Delta_F   -6  bound   measured unbound MISS | p0@0 p7@1 n1@-1 n5@1 n6@-1  [links 1, exchange 1, null 0, closed fours inside 1]
+      Li-5  (3,2) Delta_F   -6  bound   measured unbound MISS | p0@0 p5@-1 p7@1 n1@-1 n5@1  [links 1, exchange 3, null 0, closed fours inside 1]
+      He-6  (2,4) Delta_F  -12  bound   measured bound   ok | p0@0 p7@1 n1@1 n5@-1 n6@1 n8@0  [links 2, exchange 3, null 0, closed fours inside 1]
+      Li-6  (3,3) Delta_F  -12  bound   measured bound   ok | p0@0 p2@-1 p7@1 n1@1 n5@-1 n8@0  [links 2, exchange 3, null 0, closed fours inside 1]
+      Be-6  (4,2) Delta_F  -12  bound   measured unbound MISS | p1@1 p5@-1 p6@1 p8@0 n0@-1 n7@0  [links 2, exchange 3, null 0, closed fours inside 1]
+      He-7  (2,5) Delta_F  -12  bound   measured unbound MISS | p0@0 p7@1 n0@0 n1@1 n5@-1 n8@0 n9@1  [links 3, exchange 6, null 0, closed fours inside 1]
+      Li-7  (3,4) Delta_F  -18  bound   measured bound   ok | p0@0 p2@-1 p7@1 n1@1 n5@-1 n6@1 n8@0  [links 4, exchange 5, null 0, closed fours inside 1]
+      Be-7  (4,3) Delta_F  -18  bound   measured bound   ok | p0@0 p2@-1 p7@1 p8@-1 n1@1 n5@-1 n8@0  [links 3, exchange 5, null 0, closed fours inside 1]
+      B-7   (5,2) Delta_F  -12  bound   measured unbound MISS | p0@-1 p1@1 p6@-1 p6@1 p7@0 n1@-1 n5@0  [links 3, exchange 5, null 1, closed fours inside 1]
+      He-8  (2,6) Delta_F  -12  bound   measured bound   ok | p0@0 p7@1 n0@0 n1@1 n4@-1 n5@-1 n8@0 n9@1  [links 4, exchange 10, null 0, closed fours inside 1]
+      Li-8  (3,5) Delta_F  -21  bound   measured bound   ok | p0@0 p1@-1 p7@1 n2@-1 n3@1 n4@1 n6@0 n9@-1  [links 5, exchange 8, null 0, closed fours inside 1]
+      Be-8  (4,4) Delta_F  -24  bound   measured unbound MISS | p0@0 p2@-1 p7@1 p8@-1 n1@1 n5@-1 n6@1 n8@0  [links 5, exchange 7, null 0, closed fours inside 2]
+      B-8   (5,3) Delta_F  -21  bound   measured bound   ok | p0@0 p0@1 p4@-1 p7@-1 p8@1 n2@1 n3@-1 n9@0  [links 4, exchange 5, null 1, closed fours inside 1]
+      C-8   (6,2) Delta_F  -12  bound   measured unbound MISS | p0@-1 p0@0 p1@1 p7@1 p8@-1 p9@0 n2@-1 n6@0  [links 3, exchange 7, null 1, closed fours inside 1]
+      hits 7 of 14; misses: He-5, Li-5, Be-6, He-7, B-7, Be-8, C-8
+   -- the stricter threshold: Delta_F2 = least value of a cluster holding a closed four - (closed four alone + least value e of the rest as a cluster of its own); bound iff < 0
+      a1   He-5 0  Li-5 0  He-6 0  Li-6 0  Be-6 0  He-7 0  Li-7 0  Be-7 0  B-7 0  He-8 0  Li-8 0  Be-8 0  B-8 0  C-8 0 | hits 7 of 14
+      a2   He-5 0  Li-5 0  He-6 1  Li-6 1  Be-6 1  He-7 2  Li-7 2  Be-7 2  B-7 2  He-8 3  Li-8 3  Be-8 3  B-8 3  C-8 3 | hits 7 of 14
+      b    He-5 -78  Li-5 -78  He-6 -150  Li-6 -153  Be-6 -150  He-7 -216  Li-7 -222  Be-7 -222  B-7 -216  He-8 -276  Li-8 -294  Be-8 -294  B-8 -294  C-8 -276 | hits 7 of 14
+      c    He-5 -6  Li-5 -6  He-6 -12  Li-6 -6  Be-6 -12  He-7 -12  Li-7 -6  Be-7 -6  B-7 -12  He-8 -12  Li-8 -9  Be-8 -6  B-8 -9  C-8 -12 | hits 7 of 14
+   -- C_all of clusters holding a closed four: the four alone 9; He-5 9  Li-5 9  He-6 9  Li-6 9  Be-6 9  He-7 6  Li-7 9  Be-7 9  B-7 6  He-8 6  Li-8 6  Be-8 9  B-8 6  C-8 6
+
+== 8. the whole window, levels -3..3 (70 + 70 nodes), criterion (c) B_same, all (Z,N) with Z, N <= 4 and A <= 6
+      n-1   (0,1) e     0 | thr     -        | states below   1 | measured 1 | least cluster: n0@-3  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-1   (1,0) e     0 | thr     -        | states below   1 | measured 1 | least cluster: p0@-3  [links 0, exchange 0, null 0, closed fours inside 0]
+      H-2   (1,1) e    -6 | thr     0 (0, 1) | states below   2 | measured 1 | least cluster: p1@-3 n5@-2  [links 1, exchange 0, null 0, closed fours inside 0]
+      H-3   (1,2) e   -12 | thr    -6 (0, 1) | states below   2 | measured 1 | least cluster: p1@-2 n5@-3 n5@-1  [links 2, exchange 0, null 1, closed fours inside 0]
+      He-3  (2,1) e   -12 | thr    -6 (1, 0) | states below   2 | measured 1 | least cluster: p1@-3 p1@-1 n5@-2  [links 2, exchange 0, null 1, closed fours inside 0]
+      n-4   (0,4) e     0 | thr     0 (0, 1) | states below   0 | measured 0 | least cluster: n0@-3 n0@-2 n0@-1 n0@0  [links 0, exchange 0, null 6, closed fours inside 0]
+      H-4   (1,3) e   -12 | thr   -12 (0, 1) | states below   0 | measured 0 | least cluster: p1@-2 n0@-3 n5@-1 n6@-3  [links 2, exchange 3, null 0, closed fours inside 0]
+      He-4  (2,2) e   -18 | thr   -12 (0, 1) | states below   2 | measured 1 | least cluster: p1@-3 p1@-1 n5@-2 n5@0  [links 4, exchange 0, null 2, closed fours inside 0]
+      Li-4  (3,1) e   -12 | thr   -12 (1, 0) | states below   0 | measured 0 | least cluster: p0@-3 p0@-2 p2@0 n8@-1  [links 3, exchange 2, null 1, closed fours inside 0]
+      H-5   (1,4) e   -12 | thr   -12 (0, 1) | states below   0 | measured 0 | least cluster: p0@-2 n1@-3 n1@-1 n6@-3 n6@-1  [links 0, exchange 0, null 2, closed fours inside 0]
+      He-5  (2,3) e   -24 | thr   -18 (0, 1) | states below   2 | measured 0 | least cluster: p1@-2 p1@0 n5@-3 n5@-1 n5@1  [links 6, exchange 0, null 4, closed fours inside 0]
+      Li-5  (3,2) e   -24 | thr   -18 (1, 0) | states below   2 | measured 0 | least cluster: p1@-3 p1@-1 p1@1 n5@-2 n5@0  [links 6, exchange 0, null 4, closed fours inside 0]
+      He-6  (2,4) e   -27 | thr   -24 (0, 1) | states below   1 | measured 1 | least cluster: p1@-2 p1@0 n2@-1 n5@-3 n5@1 n6@-1  [links 6, exchange 4, null 2, closed fours inside 0]
+      Li-6  (3,3) e   -30 | thr   -24 (0, 1) | states below   2 | measured 1 | least cluster: p1@-3 p1@-1 p1@1 n5@-2 n5@0 n5@2  [links 9, exchange 0, null 6, closed fours inside 0]
+      Be-6  (4,2) e   -27 | thr   -24 (1, 0) | states below   1 | measured 0 | least cluster: p0@-2 p1@0 p6@-3 p8@-1 n2@-3 n5@-1  [links 4, exchange 5, null 0, closed fours inside 0]
+   K=7 (c) B_same, the 15 nuclides with A <= 6, Z, N <= 4     class  7/15 | count  7/15 | bound ones  3/8 | misses (predicted/measured): H-2 2/1; H-3 2/1; He-3 2/1; He-4 2/1; He-5 2/0; Li-5 2/0; Li-6 2/1; Be-6 1/0
+   K=2 (c) on the same 15 nuclides                            class 10/15 | count 10/15 | bound ones  3/8 | misses (predicted/measured): H-2 2/1; H-3 2/1; He-3 2/1; He-6 0/1; Li-6 0/1
+   K=3 (c) on the same 15 nuclides                            class  8/15 | count  8/15 | bound ones  3/8 | misses (predicted/measured): H-2 2/1; H-3 2/1; He-3 2/1; He-4 2/1; He-5 1/0; Li-5 1/0; He-6 0/1
+   closed four alone at K = 7: -12 (p0@-2 p7@-1 n1@-3 n5@-1  [links 0, exchange 0, null 0, closed fours inside 1])
+      He-5  Delta_F   -6  Delta_F2   -6  measured unbound | p0@-2 p7@-1 n1@-3 n5@-1 n6@-3  [links 1, exchange 1, null 0, closed fours inside 1]
+      Li-5  Delta_F   -6  Delta_F2   -6  measured unbound | p0@-3 p6@0 p7@-2 n1@-2 n5@-2  [links 1, exchange 1, null 0, closed fours inside 1]
+      He-6  Delta_F  -12  Delta_F2  -12  measured bound | p0@-2 p7@-1 n1@-3 n5@-1 n6@-3 n8@0  [links 2, exchange 3, null 0, closed fours inside 1]
+      Li-6  Delta_F  -12  Delta_F2   -6  measured bound | p0@-3 p0@-1 p7@0 n1@-2 n5@0 n6@-2  [links 1, exchange 1, null 1, closed fours inside 1]
+      Be-6  Delta_F  -12  Delta_F2  -12  measured unbound | p0@-2 p1@0 p5@-3 p7@-1 n1@-3 n5@-1  [links 2, exchange 6, null 0, closed fours inside 1]
+
+== summary of scores (class hits of 27; F: bound/unbound hits of 14)
+   K=2    a1     19
+   K=2    a2     17
+   K=2    b      5
+   K=2    c      17
+   K=2    ball   10
+   K=2    d2     10
+   K=2    one    10
+   K=2    Fa1    11
+   K=2    Fa2    7
+   K=2    Fb     7
+   K=2    Fc     7
+   K=2    F2a1   7
+   K=2    F2a2   7
+   K=2    F2b    7
+   K=2    F2c    4
+   K=3    a1     15
+   K=3    a2     17
+   K=3    b      5
+   K=3    c      15
+   K=3    ball   10
+   K=3    d2     6
+   K=3    one    10
+   K=3    Fa1    11
+   K=3    Fa2    7
+   K=3    Fb     7
+   K=3    Fc     7
+   K=3    F2a1   7
+   K=3    F2a2   7
+   K=3    F2b    7
+   K=3    F2c    7
+   K=7    c A<=6 7
+
+checks: 9, failing: 0 []

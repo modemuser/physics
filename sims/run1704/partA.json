@@ -1,0 +1,393 @@
+{
+ "pocket_gram": [
+  [
+   4,
+   -3,
+   -2,
+   1
+  ],
+  [
+   -3,
+   6,
+   -2,
+   -2
+  ],
+  [
+   -2,
+   -2,
+   8,
+   -4
+  ],
+  [
+   1,
+   -2,
+   -4,
+   10
+  ]
+ ],
+ "J_on_pocket(rows=coords of J b_i)": [
+  [
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   -2,
+   -2,
+   -2,
+   -1
+  ],
+  [
+   2,
+   2,
+   1,
+   0
+  ],
+  [
+   -2,
+   -1,
+   0,
+   0
+  ]
+ ],
+ "J^2=-1 on pocket": true,
+ "link_gram": [
+  [
+   0,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  [
+   -1,
+   0,
+   -1,
+   -1,
+   -1
+  ],
+  [
+   -1,
+   -1,
+   0,
+   -1,
+   -1
+  ],
+  [
+   -1,
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  [
+   -1,
+   -1,
+   -1,
+   -1,
+   0
+  ]
+ ],
+ "|H| hops \u00b1(n_j+e)": 2400,
+ "|links \u00b1n_j|": 10,
+ "hop norm": 2,
+ "A1_images": [
+  {
+   "k": 1,
+   "T^k links in links": 2,
+   "T^k hops in hops": 702,
+   "T^k links in hops": 0,
+   "T^k hops in links": 0
+  },
+  {
+   "k": -1,
+   "T^k links in links": 2,
+   "T^k hops in hops": 702,
+   "T^k links in hops": 0
+  },
+  {
+   "k": 2,
+   "T^k links in links": 0,
+   "T^k hops in hops": 386,
+   "T^k links in hops": 0,
+   "T^k hops in links": 0
+  },
+  {
+   "k": -2,
+   "T^k links in links": 0,
+   "T^k hops in hops": 386,
+   "T^k links in hops": 0
+  },
+  {
+   "k": 3,
+   "T^k links in links": 0,
+   "T^k hops in hops": 262,
+   "T^k links in hops": 0,
+   "T^k hops in links": 0
+  },
+  {
+   "k": -3,
+   "T^k links in links": 0,
+   "T^k hops in hops": 262,
+   "T^k links in hops": 0
+  },
+  {
+   "k": 4,
+   "T^k links in links": 0,
+   "T^k hops in hops": 212,
+   "T^k links in hops": 0,
+   "T^k hops in links": 0
+  },
+  {
+   "k": -4,
+   "T^k links in links": 0,
+   "T^k hops in hops": 212,
+   "T^k links in hops": 0
+  }
+ ],
+ "A1_T^k n_1": [
+  {
+   "k": 0,
+   "e8 part": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "e.e": 0,
+   "a": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "T=sum a": 1,
+   "sum a^2": 1,
+   "norm v": 0
+  },
+  {
+   "k": 1,
+   "e8 part": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "e.e": 0,
+   "a": [
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "T=sum a": 1,
+   "sum a^2": 1,
+   "norm v": 0
+  },
+  {
+   "k": 2,
+   "e8 part": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -1
+   ],
+   "e.e": 2,
+   "a": [
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "T=sum a": 2,
+   "sum a^2": 2,
+   "norm v": 0
+  },
+  {
+   "k": 3,
+   "e8 part": [
+    -4,
+    -6,
+    -8,
+    -12,
+    -10,
+    -7,
+    -5,
+    -2
+   ],
+   "e.e": 6,
+   "a": [
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   "T=sum a": 3,
+   "sum a^2": 3,
+   "norm v": 0
+  },
+  {
+   "k": 4,
+   "e8 part": [
+    -6,
+    -9,
+    -12,
+    -17,
+    -14,
+    -10,
+    -7,
+    -3
+   ],
+   "e.e": 12,
+   "a": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "T=sum a": 4,
+   "sum a^2": 4,
+   "norm v": 0
+  },
+  {
+   "k": 5,
+   "e8 part": [
+    -7,
+    -11,
+    -15,
+    -21,
+    -18,
+    -13,
+    -9,
+    -4
+   ],
+   "e.e": 20,
+   "a": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "T=sum a": 5,
+   "sum a^2": 5,
+   "norm v": 0
+  }
+ ],
+ "T^k n_1 distinct for k<40": 40,
+ "max coord of T^k n_1, k=0,3,..27": [
+  6,
+  6,
+  12,
+  25,
+  50,
+  107,
+  223,
+  468,
+  985,
+  2066
+ ],
+ "closure of links under T^k, |k|<=K": {
+  "0": 10,
+  "1": 26,
+  "2": 42,
+  "3": 58,
+  "4": 74,
+  "6": 106
+ },
+ "A2 J(+)1 denominators lcm": 7,
+ "A2 J(+)1 integral": false,
+ "A2 J(+)-1 denominators lcm": 7,
+ "V^perp rank": 9,
+ "index of V+Vperp in Z^13": 98,
+ "|distinct pocket charges of hops|": 359,
+ "|distinct pocket charges of links|": 10,
+ "T maps hop-charge set into itself (set)": false,
+ "fraction of hop charges mapped into hop charge set by T": 0.5933147632311978,
+ "T maps hop-charge multiset to itself": false,
+ "J maps hop-charge multiset to itself": false,
+ "fraction of hop charges mapped by J into hop charge set": 0.42618384401114207,
+ "T maps E8-root charge multiset to itself": false,
+ "link charges": [
+  [
+   -1,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   -2,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   -1,
+   0
+  ],
+  [
+   0,
+   -1,
+   1,
+   -1
+  ],
+  [
+   0,
+   -1,
+   0,
+   1
+  ]
+ ],
+ "link charges T-image": [
+  [
+   1,
+   -2,
+   0,
+   0
+  ],
+  [
+   1,
+   -2,
+   2,
+   -2
+  ],
+  [
+   0,
+   -1,
+   1,
+   -1
+  ],
+  [
+   1,
+   -2,
+   1,
+   0
+  ],
+  [
+   1,
+   -1,
+   0,
+   -1
+  ]
+ ]
+}

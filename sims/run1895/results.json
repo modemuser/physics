@@ -1,0 +1,215 @@
+{
+ "inversion_residues": {
+  "u_prime=1/u": "0",
+  "N_prime=-N": "0",
+  "psi_prime=psi/u": "0",
+  "alpha_prime=-alpha/u": "0",
+  "omega_prime=omega/u": "0",
+  "alpha_prime+omega_prime=1": "0",
+  "radial: psi_p^2 |drho_p| - psi^2 drho": "0",
+  "angular: psi_p^4 rho_p^2 - psi^4 rho^2": "0",
+  "Jacobian^2 vs u^4: (drho_p/drho)^2 - u^4": "0"
+ },
+ "readings": [
+  {
+   "u": 0.1,
+   "alpha_p": -4.5,
+   "omega_p": 5.5,
+   "sum": 1.0,
+   "i_swap": [
+    5.5,
+    -4.5
+   ],
+   "i_swap_admissible": false,
+   "i_abs": [
+    4.5,
+    5.5
+   ],
+   "i_abs_sum": 10.0,
+   "ii_own": [
+    0.45,
+    0.55
+   ],
+   "ii_sum": 1.0,
+   "ruler_formula_psi_p": 11.0,
+   "ruler_2omega_p": 11.0,
+   "ruler_ii": 1.1,
+   "ratio_ii_to_geom": 0.1
+  },
+  {
+   "u": 0.5,
+   "alpha_p": -0.5,
+   "omega_p": 1.5,
+   "sum": 1.0,
+   "i_swap": [
+    1.5,
+    -0.5
+   ],
+   "i_swap_admissible": false,
+   "i_abs": [
+    0.5,
+    1.5
+   ],
+   "i_abs_sum": 2.0,
+   "ii_own": [
+    0.25,
+    0.75
+   ],
+   "ii_sum": 1.0,
+   "ruler_formula_psi_p": 3.0,
+   "ruler_2omega_p": 3.0,
+   "ruler_ii": 1.5,
+   "ratio_ii_to_geom": 0.5
+  },
+  {
+   "u": 0.9,
+   "alpha_p": -0.05555555555555554,
+   "omega_p": 1.0555555555555556,
+   "sum": 1.0,
+   "i_swap": [
+    1.0555555555555556,
+    -0.05555555555555554
+   ],
+   "i_swap_admissible": false,
+   "i_abs": [
+    0.05555555555555554,
+    1.0555555555555556
+   ],
+   "i_abs_sum": 1.1111111111111112,
+   "ii_own": [
+    0.04999999999999999,
+    0.95
+   ],
+   "ii_sum": 1.0,
+   "ruler_formula_psi_p": 2.111111111111111,
+   "ruler_2omega_p": 2.111111111111111,
+   "ruler_ii": 1.9,
+   "ratio_ii_to_geom": 0.8999999999999999
+  },
+  {
+   "u": 0.99,
+   "alpha_p": -0.005050505050505055,
+   "omega_p": 1.005050505050505,
+   "sum": 0.9999999999999999,
+   "i_swap": [
+    1.005050505050505,
+    -0.005050505050505055
+   ],
+   "i_swap_admissible": false,
+   "i_abs": [
+    0.005050505050505055,
+    1.005050505050505
+   ],
+   "i_abs_sum": 1.01010101010101,
+   "ii_own": [
+    0.0050000000000000044,
+    0.995
+   ],
+   "ii_sum": 1.0,
+   "ruler_formula_psi_p": 2.0101010101010104,
+   "ruler_2omega_p": 2.01010101010101,
+   "ruler_ii": 1.99,
+   "ratio_ii_to_geom": 0.9899999999999999
+  }
+ ],
+ "sheets": [
+  [
+   "(0,pi/2)",
+   "outside, fall to the limit",
+   "u: 0->1, tau>0, N: 1->0"
+  ],
+  [
+   "(pi/2,pi)",
+   "real continuation: same rho, tau<0 (the radial path turns back out; double cover in sqrt(s))",
+   "u: 1->0"
+  ],
+  [
+   "(pi,3pi/2)",
+   "u<0: M->-M, rho=M/(2 sin) <0 read as |rho| with -M: N: 1->inf",
+   "alpha<->omega swapped at -u"
+  ],
+  [
+   "(3pi/2,2pi)",
+   "u<0 again, back out",
+   ""
+  ]
+ ],
+ "entropy_table": [
+  [
+   "1 place thick (ds=ell), one side",
+   "sqrt(3)/4",
+   0.4330127018922193,
+   1.3160740129524924
+  ],
+  [
+   "same, both sides of the shell (x2)",
+   "sqrt(3)/2",
+   0.8660254037844386,
+   1.8612097182041991
+  ],
+  [
+   "crossing links, one place each",
+   "sqrt(3)/8",
+   0.21650635094610965,
+   0.9306048591020996
+  ],
+  [
+   "crossing links x psi^2=4",
+   "sqrt(3)/2",
+   0.8660254037844386,
+   1.8612097182041991
+  ],
+  [
+   "shell one cube side thick (ds=a, B=4M), one side",
+   "1/2",
+   0.5,
+   1.4142135623730951
+  ],
+  [
+   "same, both sides",
+   "1",
+   1.0,
+   2.0
+  ],
+  [
+   "1 place thick x ln2 (a bit a place)",
+   "sqrt(3)*log(2)/4",
+   0.3001415334632359,
+   1.0957034881084133
+  ],
+  [
+   "both sides x ln2",
+   "sqrt(3)*log(2)/2",
+   0.6002830669264718,
+   1.5495587332224252
+  ],
+  [
+   "both sides, ds=a, x ln2",
+   "log(2)",
+   0.6931471805599453,
+   1.6651092223153956
+  ]
+ ],
+ "wrap": [
+  [
+   "flat L=pi M , flat R=M/2",
+   "2*pi",
+   6.283185307179586
+  ],
+  [
+   "proper L=4 pi M, areal R=2M",
+   "2*pi",
+   6.283185307179586
+  ],
+  [
+   "flat L=pi M , areal R=2M",
+   "pi/2",
+   1.5707963267948966
+  ],
+  [
+   "proper L=4 pi M, flat R=M/2",
+   "8*pi",
+   25.132741228718345
+  ]
+ ]
+}

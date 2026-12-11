@@ -1,0 +1,6 @@
+'Physics.Attach.Batch26.HeadersAndRanks.grp16_fvs_rank_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.HeadersAndRanks.prod288_fvs_rank_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.HeadersAndRanks.storey_counts_std' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.HeadersAndRanks.T4_A_fixes_40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.HeadersAndRanks.weylA3_copy_diff_R5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.HeadersAndRanks.e3_cartan_split' depends on axioms: [propext, Classical.choice, Quot.sound]

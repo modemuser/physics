@@ -1,0 +1,22 @@
+15:58:44 orbit A: 171 reads, 38897 steps per mode, box (312, 312)
+15:58:44 orbit A full: read 0/171, t=0, 0s
+16:00:09 orbit A full: read 20/171, t=286, 85s
+16:01:42 orbit A full: read 40/171, t=572, 178s
+16:03:12 orbit A full: read 60/171, t=858, 268s
+16:04:49 orbit A full: read 80/171, t=1144, 366s
+16:06:26 orbit A full: read 100/171, t=1430, 462s
+16:08:03 orbit A full: read 120/171, t=1716, 560s
+16:09:47 orbit A full: read 140/171, t=2002, 663s
+16:11:25 orbit A full: read 160/171, t=2288, 761s
+  orbit A full: prec -6.3073 ± 0.0560 rad/orbit (rays nan, GR rays nan, point GR nan, 6piM/a(1-e^2) 6.1682); period 155.4 ± 31.7 (rays nan); Kepler 5.3510 (rays nan, point GR nan); e 0.023; edge 4.3e-03; 858s
+16:13:02 orbit A clock: read 0/171, t=0, 0s
+16:14:33 orbit A clock: read 20/171, t=286, 92s
+16:16:02 orbit A clock: read 40/171, t=572, 180s
+16:17:22 orbit A clock: read 60/171, t=858, 261s
+16:18:47 orbit A clock: read 80/171, t=1144, 345s
+16:20:10 orbit A clock: read 100/171, t=1430, 429s
+16:21:35 orbit A clock: read 120/171, t=1716, 513s
+16:22:57 orbit A clock: read 140/171, t=2002, 596s
+16:24:11 orbit A clock: read 160/171, t=2288, 670s
+  orbit A clock: prec -6.2816 ± 0.0148 rad/orbit (rays nan, GR rays -6.3182, point GR nan, 6piM/a(1-e^2) 5.8381); period 141.8 ± 10.1 (rays nan); Kepler 3.7831 (rays nan, point GR nan); e 0.005; edge 6.1e-03; 742s
+16:25:24 full orbitA done in 1606s

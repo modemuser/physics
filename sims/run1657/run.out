@@ -1,0 +1,259 @@
+{
+ "axayaz_L": [
+  1.0,
+  3.000266701747023e-12
+ ],
+ "axayaz_R": [
+  -1.0,
+  3.001154880166723e-12
+ ],
+ "T2 = (L_wbar C) on each tetrahedron, err": 8.881784197001252e-16,
+ "T1 = -S8 T2, err": 1.1379786002407855e-15,
+ "intertwiner dims (L(k)->R(+k) V, R(-k) V, R(k) inverse, R(-k) inverse)": [
+  0,
+  1,
+  1,
+  0
+ ],
+ "plain C8 intertwines (|C V_L(-k) C - V_R(k)|)": 0.6519423885091162,
+ "cos law cos w = cos m cos phi_j, 16 bands, 80 random (k,m), dev": 2.0569110097011684e-15,
+ "V_L phases = {0,pi,+-w_s,+-th,+-(pi-th)}, cos w_s = prod cos(k_a/2), cos 2th = prod cos k_a: dev": 6.280369834735101e-16,
+ "candidates": {
+  "swap(T1)": {
+   "beta2-1": 1.3322676295501878e-15,
+   "|{alpha,beta}|": 1.3877787807814457e-15,
+   "cos-law dev kA": 8.617648093045562e-16,
+   "cos-law dev kB": 8.675560052622147e-16,
+   "exact inversion |X U0 X-U0^-1|": 8.326672684688674e-16,
+   "parity (invertible Z U(k)Z^-1=U(-k))": 1,
+   "reversal-type Z (k->-k,inverse)": 1
+  },
+  "swap(T2)": {
+   "beta2-1": 2.220446049250313e-15,
+   "|{alpha,beta}|": 1.887379141862766e-15,
+   "cos-law dev kA": 0.00018547027207505606,
+   "cos-law dev kB": 0.006782646116340024,
+   "exact inversion |X U0 X-U0^-1|": 0.15433409953664268,
+   "parity (invertible Z U(k)Z^-1=U(-k))": 1,
+   "reversal-type Z (k->-k,inverse)": 1
+  },
+  "swap(1)": {
+   "beta2-1": 1.3322676295501878e-15,
+   "|{alpha,beta}|": 1.7447712485537914,
+   "cos-law dev kA": 0.030816238998914797,
+   "cos-law dev kB": 0.5379775300410661,
+   "exact inversion |X U0 X-U0^-1|": 0.19822286326584693,
+   "parity (invertible Z U(k)Z^-1=U(-k))": 0,
+   "reversal-type Z (k->-k,inverse)": 1
+  },
+  "swap(C)": {
+   "beta2-1": 1.1102230246251565e-15,
+   "|{alpha,beta}|": 1.4432899320127035e-15,
+   "cos-law dev kA": 0.10548952823290997,
+   "cos-law dev kB": 0.1324947633874994,
+   "exact inversion |X U0 X-U0^-1|": 0.5692881701527088,
+   "parity (invertible Z U(k)Z^-1=U(-k))": 0,
+   "reversal-type Z (k->-k,inverse)": 0
+  },
+  "swap(Rev)": {
+   "beta2-1": 1.1102230246251565e-15,
+   "|{alpha,beta}|": 1.744771248553791,
+   "cos-law dev kA": 0.03081632146820078,
+   "cos-law dev kB": 0.5381218000378296,
+   "exact inversion |X U0 X-U0^-1|": 0.20226162925184266,
+   "parity (invertible Z U(k)Z^-1=U(-k))": 0,
+   "reversal-type Z (k->-k,inverse)": 1
+  }
+ },
+ "restricted to spin-1/2 sector (k=0 projector)": {
+  "[0.05, 0.03, 0.02]": {
+   "light max shift": 1.1317376369390786e-08,
+   "spin-1/2 bands w (restricted)": [
+    0.20233,
+    0.20233,
+    0.20233,
+    0.20233,
+    0.20233,
+    0.20233,
+    0.20233,
+    0.20233
+   ],
+   "full-X cos-law w_s,w_theta": [
+    0.20233,
+    0.20233
+   ]
+  },
+  "[0.3, 0.2, 0.1]": {
+   "light max shift": 1.5289278599617262e-05,
+   "spin-1/2 bands w (restricted)": [
+    0.27225,
+    0.27225,
+    0.27225,
+    0.27225,
+    0.2724,
+    0.2724,
+    0.27323,
+    0.27323
+   ],
+   "full-X cos-law w_s,w_theta": [
+    0.27282,
+    0.27226
+   ]
+  },
+  "[1.0, 0.5, 0.7]": {
+   "light max shift": 0.0025063248807608574,
+   "spin-1/2 bands w (restricted)": [
+    0.62748,
+    0.62748,
+    0.62748,
+    0.62748,
+    0.6598,
+    0.6598,
+    0.6829,
+    0.6829
+   ],
+   "full-X cos-law w_s,w_theta": [
+    0.6716,
+    0.62839
+   ]
+  }
+ },
+ "Dirac": {
+  "alpha anticomm dev": 4.0030201375884644e-12,
+  "beta herm dev": 1.942890293094024e-16,
+  "beta^2-1": 1.3322676295501878e-15,
+  "{alpha_a,beta}": [
+   7.771561172376096e-16,
+   1.3322676295501878e-15,
+   1.3877787807814457e-15
+  ],
+  "gamma5 eigenvalues": [
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "{g5,beta}": 1.4432899320127035e-15,
+  "[g5,alpha]": 1.4432899320127035e-15,
+  "H^2-(m^2+k^2/4) at k=(.3,-.2,.5), m=.4": 1.903477375719831e-13
+ },
+ "reversal law Z=S Y M^-1: dev": 7.771561172376096e-16,
+ "S8 V_L(k) S8 = V_L(-k)^-1 dev": 4.440892098500626e-16,
+ "parity P=swap(T2): dev on U0 and on U_m(T1)": [
+  1.7763568394002505e-15,
+  1.8318679906315083e-15
+ ],
+ "[swap(T1),swap(T2)]": 1.5543122344752192e-15,
+ "signed axis permutations (of 48) with a k-independent linear intertwiner: V_L, U0, U_m(T1)": [
+  8,
+  16,
+  16
+ ],
+ "parity of V_L alone (Z V_L(k) Z^-1 = V_L(-k)) dim": 0,
+ "nu added to the pair (k=0 spectrum)": {
+  "m=0.2,nu=0.15": {
+   "positive phases at k=0": [
+    0.2,
+    0.2,
+    0.2,
+    0.2494,
+    0.2494
+   ],
+   "arccos(cos m cos nu)": 0.24939677114952488,
+   "sqrt(m2+nu2)": 0.25
+  },
+  "m=0.3,nu=0.1": {
+   "positive phases at k=0": [
+    0.3,
+    0.3,
+    0.3,
+    0.31575,
+    0.31575
+   ],
+   "arccos(cos m cos nu)": 0.3157498816501339,
+   "sqrt(m2+nu2)": 0.31622776601683794
+  },
+  "m=0.1,nu=0.3": {
+   "positive phases at k=0": [
+    0.1,
+    0.1,
+    0.1,
+    0.31575,
+    0.31575
+   ],
+   "arccos(cos m cos nu)": 0.3157498816501339,
+   "sqrt(m2+nu2)": 0.31622776601683794
+  }
+ },
+ "nu: |X1 U0nu X1 - U0nu^-1| (inversion law kept)": 1.7829041963075672e-15,
+ "nu: cos w = cos m cos phi_j(V_nu) dev (30 random)": 1.8209011484034673e-15,
+ "P(R) after n ticks at rest, m=.2 (L start), vs sin^2(n m)": 6.106226635438361e-15,
+ "Majorana: intertwiners Xi V_L(k) Xi^-1 = V_L(-k)^{*-1}: dim, symmetric dev, antisym dev": [
+  1,
+  6.38378239159465e-16,
+  1.5000000000000016
+ ],
+ "Majorana: intertwiners to V_L(-k)^* (non-inverse) dim": 0,
+ "Majorana (Nambu, Xi=S8 symmetric): cos-law dev": 1.6987713319371878e-14,
+ "max group speed over 3000 random (k,m), both spin-1/2 laws (c=1/2)": 0.497734533620827,
+ "(w^2 - m^2 - k^2/4)/k^4 for (w_s,w_theta) along (100),(110),(111),(123), m=0": {
+  "0.02": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    -0.00521,
+    -0.02083
+   ],
+   [
+    -0.00694,
+    -0.02778
+   ],
+   [
+    -0.00521,
+    -0.02083
+   ]
+  ],
+  "0.05": [
+   [
+    -0.0,
+    -0.0
+   ],
+   [
+    -0.00521,
+    -0.02084
+   ],
+   [
+    -0.00694,
+    -0.02778
+   ],
+   [
+    -0.00521,
+    -0.02084
+   ]
+  ],
+  "0.1": [
+   [
+    -0.0,
+    -0.0
+   ],
+   [
+    -0.00521,
+    -0.02085
+   ],
+   [
+    -0.00694,
+    -0.02778
+   ],
+   [
+    -0.00521,
+    -0.02084
+   ]
+  ]
+ }
+}

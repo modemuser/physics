@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 256 positions of the tick</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#6b6a63;--card:#fff;--line:#d9d6cc;--acc:#1f5fbf;--hi:#e8f0fc;--ok:#1d7a46;--no:#a33;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171a;--fg:#e8e6df;--mut:#9a988f;--card:#202024;--line:#3a3a40;--acc:#7fb0ff;--hi:#1e2a40;--ok:#6cd39a;--no:#ff8a8a;}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:.2em 0}h2{font-size:1.05rem;margin:1.1em 0 .3em}
+p.lead{color:var(--mut);margin:.2em 0 .8em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+svg{width:100%;height:auto;display:block}
+.node circle{fill:var(--card);stroke:var(--fg);stroke-width:1.5}.node text{fill:var(--fg);font-size:14px;text-anchor:middle;dominant-baseline:central}
+.edge line{stroke:var(--acc);stroke-width:3}.edge{cursor:pointer}.edge:hover line{stroke-width:5}
+.edge .hit{stroke:transparent;stroke-width:18}.edge text{fill:var(--acc);font-size:13px;font-weight:600;text-anchor:middle}
+.edge polygon{fill:var(--acc)}
+.bits{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 0}
+.bits label{font-size:.9rem;white-space:nowrap}
+button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 9px;margin:2px;cursor:pointer;font:inherit;font-size:.85rem}
+button:hover,button.on{background:var(--hi);border-color:var(--acc)}
+table{border-collapse:collapse;width:100%}td,th{border-top:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}th{width:38%;font-weight:600;color:var(--mut)}
+td .t{font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:.72rem;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--mut);margin-left:4px}
+.big{font:600 1.3rem ui-monospace,Menlo,monospace;letter-spacing:.1em}
+small,.note{color:var(--mut)}
+.y{color:var(--ok)}.n{color:var(--no)}
+</style></head><body><main>
+<h1>The 256 positions of the tick</h1>
+<p class="lead">The tick is one turn of the nine reflections of affine E8. The reflections of nodes that are not joined commute, so a turn depends only on, for each of the eight joins, which of its two nodes is applied first: 2<sup>8</sup> = 256 positions. Click a join to turn its arrow, or tick a box; the row of that position comes from the table of run 1828 (exact; computed; local).</p>
+<div class="grid">
+<div class="card">
+<svg id="dia" viewBox="0 0 760 210" role="img" aria-label="Diagram of affine E8 with eight joins as arrows"></svg>
+<p class="note" style="margin:.2em 0">An arrow points from the node whose mirror is applied first to the node applied second. Bit 1 = the hub-side node first (outward from node 4); bit 0 = the far node first. Letters A..H are run 1816's joins.</p>
+<div class="bits" id="boxes"></div>
+<div>Position (A..H): <span class="big" id="bs"></span> <small>&nbsp;as run 1817 writes it: <span id="b17"></span></small></div>
+<div style="margin-top:8px" id="named"></div>
+<div style="margin-top:8px"><small>Order of the nine mirrors, first applied first: <span id="ord"></span></small></div>
+<div style="margin-top:8px"><small id="cls"></small></div>
+</div>
+<div class="card" id="row"></div>
+</div>
+<p class="note">Old labels (OLD) are the labels of the old frame (CRY-213); tick's frame (NEW) labels are run 1826's: colour from the cycled three, weak from the exchanged two, hypercharge Y' = f/6. Signs of readings and of T3' follow conventions fixed in those runs. Nothing here goes beyond the table of run 1828 (<code>catalogue.csv</code>).</p>
+</main>
+<script>
+const DATA=/*DATA*/;
+const NAMES=/*NAMES*/;
+const E=[["A",4,3],["B",3,1],["C",4,2],["D",4,5],["E",5,6],["F",6,7],["G",7,8],["H",8,9]];
+const POS={1:[40,150],3:[130,150],4:[220,150],5:[310,150],6:[400,150],7:[490,150],8:[580,150],9:[670,150],2:[220,50]};
+let bits=[1,1,1,1,1,1,1,1];
+const NS="http://www.w3.org/2000/svg";
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e;}
+function draw(){
+  const s=document.getElementById("dia");s.innerHTML="";
+  E.forEach((d,i)=>{
+    const [L,h,f]=d;const first=bits[i]?h:f,second=bits[i]?f:h;
+    const p=POS[first],q=POS[second];const g=el("g",{class:"edge"});
+    g.appendChild(el("line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1]}));
+    g.appendChild(el("line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],class:"hit"}));
+    const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1],n=Math.hypot(dx,dy),ux=dx/n,uy=dy/n;
+    const tip=[mx+ux*9,my+uy*9],b1=[mx-ux*7-uy*8,my-uy*7+ux*8],b2=[mx-ux*7+uy*8,my-uy*7-ux*8];
+    g.appendChild(el("polygon",{points:tip.join(",")+" "+b1.join(",")+" "+b2.join(",")}));
+    const lx=mx-uy*(dx?0:0)+(dy===0?0:-16),ly=my+(dy===0?-14:0);
+    g.appendChild(el("text",{x:lx,y:ly},L));
+    g.addEventListener("click",()=>{bits[i]^=1;update();});
+    s.appendChild(g);
+  });
+  for(const k in POS){const g=el("g",{class:"node"});g.appendChild(el("circle",{cx:POS[k][0],cy:POS[k][1],r:15}));g.appendChild(el("text",{x:POS[k][0],y:POS[k][1]},k));s.appendChild(g);}
+  s.appendChild(el("text",{x:220,y:112,fill:"currentColor","font-size":11,"text-anchor":"middle",style:"fill:var(--mut)"},"hub"));
+  s.appendChild(el("text",{x:670,y:188,"font-size":11,"text-anchor":"middle",style:"fill:var(--mut)"},"stack"));
+}
+function boxes(){
+  const b=document.getElementById("boxes");b.innerHTML="";
+  E.forEach((d,i)=>{const l=document.createElement("label");const c=document.createElement("input");c.type="checkbox";c.checked=!!bits[i];c.addEventListener("change",()=>{bits[i]=c.checked?1:0;update();});l.appendChild(c);l.append(" "+d[0]+" ("+d[1]+"-"+d[2]+") "+(bits[i]?"outward":"inward"));b.appendChild(l);});
+}
+function named(){
+  const n=document.getElementById("named");n.innerHTML="";
+  NAMES.forEach(([nm,b])=>{const e=document.createElement("button");e.textContent=nm.replace(/ \(.*$/,"");e.title=nm+" ["+b+"]";e.dataset.b=b;e.addEventListener("click",()=>{bits=b.split("").map(Number);update();});n.appendChild(e);});
+}
+function yn(v){return v?'<span class="y">yes</span>':'<span class="n">no</span>';}
+function tr(h,v,tag){return "<tr><th>"+h+(tag?'<span class="tag">'+tag+"</span>":"")+"</th><td>"+v+"</td></tr>";}
+function seatTxt(E){const a=E.split(" ");return "seats 1,2,3: <span class=t>"+a.slice(0,3).join(", ")+"</span>; seats 4..7 (the links): <span class=t>"+a[3]+"</span>";}
+function pretty(s){return s.replace(/tau_(\d)/g,"τ$1");}
+function update(){
+  const key=bits.join("");const r=DATA[key];
+  document.getElementById("bs").textContent=key;
+  document.getElementById("b17").textContent=[1-bits[1],1-bits[0],bits[2],bits[3],bits[4],bits[5],bits[6],bits[7]].join("");
+  document.getElementById("ord").textContent=r.o.split("").join(", ");
+  boxes();draw();
+  document.querySelectorAll("#named button").forEach(b=>b.classList.toggle("on",b.dataset.b===key));
+  // class: positions with the same listed old-frame and kind columns (A,B free)
+  const same=[];for(const k in DATA){const o=DATA[k];if(k.slice(2)===key.slice(2))same.push(k);}
+  document.getElementById("cls").innerHTML="Joins A and B decide none of the properties below except the coordinates of the day, the length of g and the signs of the charges: the same row (otherwise) in "+same.length+" positions: "+same.map(k=>k===key?"<b>"+k+"</b>":k).join(", ");
+  let h="<table>";
+  h+=tr("The day: readings on the four copies τ1..τ4",'<span class=t>'+r.tau.split(" ").join(", ")+"</span> <small>(four consecutive numbers)</small>","exact");
+  h+=tr("The day: readings on the seven seats",seatTxt(r.E),"exact");
+  h+=tr("The shift of links 2, 3, 4 (= a root + n₁)",pretty(r.X)+"; old kind of the root: "+r.Xk,"exact · OLD");
+  h+=tr("Cuts of the 35 hit at ticks 1, 2, 3 <small>(seat of the stack replaced)</small>",'<span class=t>'+r.cuts+"</span>","exact");
+  h+=tr("Half a day (tick 15)",r.hd==="signed exchange of two seats"?"a signed exchange of seats <b>"+r.hp.replace("-"," and ")+"</b>":"not a map of seats to seats","exact");
+  h+=tr("Electron of copy 1 (left member)","day reading f = <b>"+r.e[0]+"</b>, returns after <b>"+r.e[1]+"</b> ticks<br><small>neutrino: f = "+r.nu[0]+", returns after "+r.nu[1]+"; up quark's three colours (f/return): "+r.u+"</small>","exact · OLD");
+  h+=tr("Clock of two: its root (kind)","±"+r.c2.replace(/ /g,",")+" ("+r.c2k.split(" ")[0]+")","exact · OLD");
+  h+=tr("Clock of three: the six roots by kind",r.c3.split(" ").join(", "),"exact · OLD");
+  h+=tr("Clock of five: kinds among its 20 roots",r.c5.replace(/ /g,", "),"exact · OLD");
+  h+=tr("Weyl element g carrying the day to the hub's coweight","length "+r.g+(r.gi?"; an involution":"; not an involution"),"exact");
+  h+=tr("In the tick's frame: α₇","kind <b>"+r.a7k+"</b>; (colour dimension, T3', Y', Q') = "+r.a7,"exact · NEW");
+  h+=tr("In the tick's frame: α₈","kind <b>"+r.a8k+"</b>; "+r.a8,"exact · NEW");
+  h+=tr("In the tick's frame: highest root","kind "+r.thk+"; "+r.th,"exact · NEW");
+  h+=tr("Do the seats keep the force labels?","s₇ keeps the labels of "+r.s7+" of 240 roots, s₈ of "+r.s8+": all kept: "+yn(false)+"; α₇ and α₈ both neutral: "+yn(false),"exact · NEW");
+  h+=tr("Old electron of copies 1, 2, 3, 4, read in the tick's frame",r.ne.join(" · "),"exact · NEW");
+  h+="</table>";
+  document.getElementById("row").innerHTML=h;
+}
+named();update();
+</script></body></html>

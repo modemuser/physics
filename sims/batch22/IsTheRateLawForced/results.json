@@ -1,0 +1,19 @@
+{
+  "a_bot126": {
+    "forced": false,
+    "ode": "c*(alpha*omega)^(3/2)",
+    "diff_at_t2": 0.1571902801772097,
+    "max_diff": 0.15966481843155
+  },
+  "b_marking": {
+    "forced_form": true,
+    "c_fixed": false,
+    "t0_fixed": false
+  },
+  "c_e9_stack": {
+    "climb": 106,
+    "fall": 106,
+    "stay": 28,
+    "net_drift": 0
+  }
+}

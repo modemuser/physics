@@ -1,0 +1,63 @@
+k  Vp_k  Vp/(k-1)  integer?
+divisor k-1: classes r (k mod 15) where Vp_k divisible for ALL k=8..660: [1, 5, 11]  overall fraction 0.2327718223583461
+divisor k+1: classes r (k mod 15) where Vp_k divisible for ALL k=8..660: [4, 10, 14]  overall fraction 0.22970903522205208
+divisor k-3: classes r (k mod 15) where Vp_k divisible for ALL k=8..660: [11]  overall fraction 0.11332312404287902
+divisor k-5: classes r (k mod 15) where Vp_k divisible for ALL k=8..660: [13]  overall fraction 0.13016845329249618
+divisor k-7: classes r (k mod 15) where Vp_k divisible for ALL k=8..660: [13, 14]  overall fraction 0.1807044410413476
+divisor k-9: classes r (k mod 15) where Vp_k divisible for ALL k=8..660: []  overall fraction 0.04447852760736196
+divisor k+5: classes r (k mod 15) where Vp_k divisible for ALL k=8..660: [2]  overall fraction 0.13169984686064318
+divisor k+3: classes r (k mod 15) where Vp_k divisible for ALL k=8..660: [4]  overall fraction 0.11332312404287902
+k, k mod 15, Vp_k/(k-1) for k=8..60:
+8 8 1 False 0.143
+9 9 7 False 0.875
+10 10 33 False 3.667
+11 11 80 True 8.0
+12 12 192 False 17.455
+13 13 432 True 36.0
+14 14 945 False 72.692
+15 0 2025 False 144.643
+16 1 3105 True 207.0
+17 2 4752 True 297.0
+18 3 7260 False 427.059
+19 4 11000 False 611.111
+20 5 16625 True 875.0
+21 6 24375 False 1218.75
+22 7 35485 False 1689.762
+23 8 51352 False 2334.182
+24 9 74304 False 3230.609
+25 10 106496 False 4437.333
+26 11 147200 True 5888.0
+27 12 203136 False 7812.923
+28 13 278208 True 10304.0
+29 14 380160 False 13577.143
+30 0 518400 False 17875.862
+31 1 656640 True 21888.0
+32 2 831168 False 26811.871
+33 3 1051392 True 32856.0
+34 4 1326080 False 40184.242
+35 5 1671168 True 49152.0
+36 6 2083072 False 59516.343
+37 7 2589616 False 71933.778
+38 8 3214701 False 86883.811
+39 9 3989727 False 104992.816
+40 10 4936113 True 126567.0
+41 11 6032880 True 150822.0
+42 12 7368732 False 179725.171
+43 13 8975448 False 213701.143
+44 14 10924065 False 254048.023
+45 0 13286025 False 301955.114
+46 1 15647985 True 347733.0
+47 2 18423288 False 400506.261
+48 3 21683376 False 461348.426
+49 4 25482600 False 530887.5
+50 5 29935521 True 610929.0
+51 6 34968879 False 699377.58
+52 7 40792257 False 799848.176
+53 8 47556280 False 914543.846
+54 9 55432000 False 1045886.792
+55 10 64512000 False 1194666.667
+56 11 74624000 True 1356800.0
+57 12 86292480 False 1540937.143
+58 13 99643392 False 1748129.684
+59 14 115015680 False 1983028.966
+60 0 132710400 False 2249328.814

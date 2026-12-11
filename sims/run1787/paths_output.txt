@@ -1,0 +1,307 @@
+u side roots f: {(1, 2): 1, (1, 3): 0, (2, 3): -1}
+d side roots f: {(1, 2): 3, (1, 3): 2, (2, 3): 1}
+e side roots f: {(1, 2): 3, (1, 3): 2, (2, 3): 1}
+nu side roots f: {(1, 2): 1, (1, 3): 0, (2, 3): -1}
+
+=== A. paths per member (ordered: r1 is the step at e1's end), sides (12),(13),(23) ===
+u   side 12 colour (0, -1) F=+1: all 28, boson-step 12
+      B              W_L -> x=               d -> higgs+-          f=(-3,+4) col1=(0, 0) col2=(0, 0)
+      B          carrier -> x=               u -> higgs0           f=(+2,-1) col1=(0, 0) col2=(0, 0)
+      B          carrier -> x=               u -> higgs0           f=(+3,-2) col1=(0, 0) col2=(0, 0)
+      B          higgs+- -> x=             -dc -> colourless-other f=(+0,+1) col1=(0, 0) col2=(0, 0)
+      B           higgs0 -> x=             -uc -> carrier          f=(-1,+2) col1=(0, 0) col2=(0, 0)
+      B           higgs0 -> x=             -uc -> carrier          f=(+0,+1) col1=(0, 0) col2=(0, 0)
+      B       leptoquark -> x=              dc -> triplet          f=(-3,+4) col1=(1, -1) col2=(-1, 1)
+      B       leptoquark -> x=              dc -> triplet          f=(-1,+2) col1=(-1, 0) col2=(1, 0)
+      B       leptoquark -> x=              ec -> triplet          f=(+3,-2) col1=(0, -1) col2=(0, 1)
+      B          triplet -> x=              -d -> leptoquark       f=(+0,+1) col1=(1, -1) col2=(-1, 1)
+      B          triplet -> x=              -d -> leptoquark       f=(+2,-1) col1=(-1, 0) col2=(1, 0)
+      B          triplet -> x=              -e -> leptoquark       f=(+6,-5) col1=(0, -1) col2=(0, 1)
+      m          matter+ -> x=           gluon -> matter+          f=(-3,+4) col1=(1, 0) col2=(-1, 0)
+      m          matter+ -> x=      leptoquark -> matter+          f=(-1,+2) col1=(0, 0) col2=(0, 0)
+      m          matter+ -> x=           gluon -> matter+          f=(-1,+2) col1=(-1, 1) col2=(1, -1)
+      m          matter+ -> x=         carrier -> matter+          f=(+0,+1) col1=(0, -1) col2=(0, 1)
+      m          matter+ -> x=               H -> matter+          f=(+1,+0) col1=(0, -1) col2=(0, 1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+3,-2) col1=(1, -1) col2=(-1, 1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+3,-2) col1=(0, 0) col2=(0, 0)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+5,-4) col1=(-1, 0) col2=(1, 0)
+      m          matter- -> x=         triplet -> matter-          f=(-4,+5) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         triplet -> matter-          f=(-3,+4) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         triplet -> matter-          f=(+0,+1) col1=(1, -1) col2=(-1, 1)
+      m          matter- -> x=         triplet -> matter-          f=(+1,+0) col1=(1, -1) col2=(-1, 1)
+      m          matter- -> x=         higgs+- -> matter-          f=(+2,-1) col1=(0, -1) col2=(0, 1)
+      m          matter- -> x=         triplet -> matter-          f=(+2,-1) col1=(-1, 0) col2=(1, 0)
+      m          matter- -> x=         higgs+- -> matter-          f=(+3,-2) col1=(0, -1) col2=(0, 1)
+      m          matter- -> x=         triplet -> matter-          f=(+3,-2) col1=(-1, 0) col2=(1, 0)
+u   side 12 colour (-1, 1) F=+1: all 28, boson-step 12
+      B              W_L -> x=               d -> higgs+-          f=(-3,+4) col1=(0, 0) col2=(0, 0)
+      B          carrier -> x=               u -> higgs0           f=(+2,-1) col1=(0, 0) col2=(0, 0)
+      B          carrier -> x=               u -> higgs0           f=(+3,-2) col1=(0, 0) col2=(0, 0)
+      B          higgs+- -> x=             -dc -> colourless-other f=(+0,+1) col1=(0, 0) col2=(0, 0)
+      B           higgs0 -> x=             -uc -> carrier          f=(-1,+2) col1=(0, 0) col2=(0, 0)
+      B           higgs0 -> x=             -uc -> carrier          f=(+0,+1) col1=(0, 0) col2=(0, 0)
+      B       leptoquark -> x=              dc -> triplet          f=(-5,+6) col1=(0, 1) col2=(0, -1)
+      B       leptoquark -> x=              dc -> triplet          f=(-1,+2) col1=(-1, 0) col2=(1, 0)
+      B       leptoquark -> x=              ec -> triplet          f=(+1,+0) col1=(-1, 1) col2=(1, -1)
+      B          triplet -> x=              -d -> leptoquark       f=(-2,+3) col1=(0, 1) col2=(0, -1)
+      B          triplet -> x=              -d -> leptoquark       f=(+2,-1) col1=(-1, 0) col2=(1, 0)
+      B          triplet -> x=              -e -> leptoquark       f=(+4,-3) col1=(-1, 1) col2=(1, -1)
+      m          matter+ -> x=           gluon -> matter+          f=(-3,+4) col1=(1, 0) col2=(-1, 0)
+      m          matter+ -> x=         carrier -> matter+          f=(-2,+3) col1=(-1, 1) col2=(1, -1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(-1,+2) col1=(0, 0) col2=(0, 0)
+      m          matter+ -> x=               H -> matter+          f=(-1,+2) col1=(-1, 1) col2=(1, -1)
+      m          matter+ -> x=           gluon -> matter+          f=(+1,+0) col1=(0, -1) col2=(0, 1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+1,+0) col1=(0, 1) col2=(0, -1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+3,-2) col1=(0, 0) col2=(0, 0)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+5,-4) col1=(-1, 0) col2=(1, 0)
+      m          matter- -> x=         triplet -> matter-          f=(-4,+5) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         triplet -> matter-          f=(-3,+4) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         triplet -> matter-          f=(-2,+3) col1=(0, 1) col2=(0, -1)
+      m          matter- -> x=         triplet -> matter-          f=(-1,+2) col1=(0, 1) col2=(0, -1)
+      m          matter- -> x=         higgs+- -> matter-          f=(+0,+1) col1=(-1, 1) col2=(1, -1)
+      m          matter- -> x=         higgs+- -> matter-          f=(+1,+0) col1=(-1, 1) col2=(1, -1)
+      m          matter- -> x=         triplet -> matter-          f=(+2,-1) col1=(-1, 0) col2=(1, 0)
+      m          matter- -> x=         triplet -> matter-          f=(+3,-2) col1=(-1, 0) col2=(1, 0)
+u   side 12 colour (1, 0) F=+1: all 28, boson-step 12
+      B              W_L -> x=               d -> higgs+-          f=(-3,+4) col1=(0, 0) col2=(0, 0)
+      B          carrier -> x=               u -> higgs0           f=(+2,-1) col1=(0, 0) col2=(0, 0)
+      B          carrier -> x=               u -> higgs0           f=(+3,-2) col1=(0, 0) col2=(0, 0)
+      B          higgs+- -> x=             -dc -> colourless-other f=(+0,+1) col1=(0, 0) col2=(0, 0)
+      B           higgs0 -> x=             -uc -> carrier          f=(-1,+2) col1=(0, 0) col2=(0, 0)
+      B           higgs0 -> x=             -uc -> carrier          f=(+0,+1) col1=(0, 0) col2=(0, 0)
+      B       leptoquark -> x=              dc -> triplet          f=(-5,+6) col1=(0, 1) col2=(0, -1)
+      B       leptoquark -> x=              dc -> triplet          f=(-3,+4) col1=(1, -1) col2=(-1, 1)
+      B       leptoquark -> x=              ec -> triplet          f=(-1,+2) col1=(1, 0) col2=(-1, 0)
+      B          triplet -> x=              -d -> leptoquark       f=(-2,+3) col1=(0, 1) col2=(0, -1)
+      B          triplet -> x=              -d -> leptoquark       f=(+0,+1) col1=(1, -1) col2=(-1, 1)
+      B          triplet -> x=              -e -> leptoquark       f=(+2,-1) col1=(1, 0) col2=(-1, 0)
+      m          matter+ -> x=         carrier -> matter+          f=(-4,+5) col1=(1, 0) col2=(-1, 0)
+      m          matter+ -> x=               H -> matter+          f=(-3,+4) col1=(1, 0) col2=(-1, 0)
+      m          matter+ -> x=      leptoquark -> matter+          f=(-1,+2) col1=(0, 0) col2=(0, 0)
+      m          matter+ -> x=           gluon -> matter+          f=(-1,+2) col1=(-1, 1) col2=(1, -1)
+      m          matter+ -> x=           gluon -> matter+          f=(+1,+0) col1=(0, -1) col2=(0, 1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+1,+0) col1=(0, 1) col2=(0, -1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+3,-2) col1=(1, -1) col2=(-1, 1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+3,-2) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         triplet -> matter-          f=(-4,+5) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         triplet -> matter-          f=(-3,+4) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         higgs+- -> matter-          f=(-2,+3) col1=(1, 0) col2=(-1, 0)
+      m          matter- -> x=         triplet -> matter-          f=(-2,+3) col1=(0, 1) col2=(0, -1)
+      m          matter- -> x=         higgs+- -> matter-          f=(-1,+2) col1=(1, 0) col2=(-1, 0)
+      m          matter- -> x=         triplet -> matter-          f=(-1,+2) col1=(0, 1) col2=(0, -1)
+      m          matter- -> x=         triplet -> matter-          f=(+0,+1) col1=(1, -1) col2=(-1, 1)
+      m          matter- -> x=         triplet -> matter-          f=(+1,+0) col1=(1, -1) col2=(-1, 1)
+u   side 13 colour (0, -1) F=+0: all 28, boson-step 12
+u   side 13 colour (-1, 1) F=+0: all 28, boson-step 12
+u   side 13 colour (1, 0) F=+0: all 28, boson-step 12
+u   side 23 colour (0, -1) F=-1: all 28, boson-step 12
+u   side 23 colour (-1, 1) F=-1: all 28, boson-step 12
+u   side 23 colour (1, 0) F=-1: all 28, boson-step 12
+d   side 12 colour (0, -1) F=+3: all 28, boson-step 12
+      B              W_L -> x=               u -> higgs+-          f=(+3,+0) col1=(0, 0) col2=(0, 0)
+      B          carrier -> x=               d -> higgs0           f=(+2,+1) col1=(0, 0) col2=(0, 0)
+      B          carrier -> x=               d -> higgs0           f=(+3,+0) col1=(0, 0) col2=(0, 0)
+      B          higgs+- -> x=             -uc -> colourless-other f=(+4,-1) col1=(0, 0) col2=(0, 0)
+      B           higgs0 -> x=             -dc -> carrier          f=(+1,+2) col1=(0, 0) col2=(0, 0)
+      B           higgs0 -> x=             -dc -> carrier          f=(+2,+1) col1=(0, 0) col2=(0, 0)
+      B       leptoquark -> x=              uc -> triplet          f=(-1,+4) col1=(1, -1) col2=(-1, 1)
+      B       leptoquark -> x=              uc -> triplet          f=(+1,+2) col1=(-1, 0) col2=(1, 0)
+      B       leptoquark -> x=             nuc -> triplet          f=(+5,-2) col1=(0, -1) col2=(0, 1)
+      B          triplet -> x=              -u -> leptoquark       f=(+0,+3) col1=(1, -1) col2=(-1, 1)
+      B          triplet -> x=              -u -> leptoquark       f=(+2,+1) col1=(-1, 0) col2=(1, 0)
+      B          triplet -> x=             -nu -> leptoquark       f=(+6,-3) col1=(0, -1) col2=(0, 1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(-2,+5) col1=(0, 0) col2=(0, 0)
+      m          matter+ -> x=           gluon -> matter+          f=(+0,+3) col1=(1, 0) col2=(-1, 0)
+      m          matter+ -> x=           gluon -> matter+          f=(+2,+1) col1=(-1, 1) col2=(1, -1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+2,+1) col1=(1, -1) col2=(-1, 1)
+      m          matter+ -> x=         carrier -> matter+          f=(+3,+0) col1=(0, -1) col2=(0, 1)
+      m          matter+ -> x=               H -> matter+          f=(+4,-1) col1=(0, -1) col2=(0, 1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+4,-1) col1=(-1, 0) col2=(1, 0)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+6,-3) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         triplet -> matter-          f=(-1,+4) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         triplet -> matter-          f=(+0,+3) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         higgs+- -> matter-          f=(+1,+2) col1=(0, -1) col2=(0, 1)
+      m          matter- -> x=         higgs+- -> matter-          f=(+2,+1) col1=(0, -1) col2=(0, 1)
+      m          matter- -> x=         triplet -> matter-          f=(+3,+0) col1=(1, -1) col2=(-1, 1)
+      m          matter- -> x=         triplet -> matter-          f=(+4,-1) col1=(1, -1) col2=(-1, 1)
+      m          matter- -> x=         triplet -> matter-          f=(+5,-2) col1=(-1, 0) col2=(1, 0)
+      m          matter- -> x=         triplet -> matter-          f=(+6,-3) col1=(-1, 0) col2=(1, 0)
+d   side 12 colour (-1, 1) F=+3: all 28, boson-step 12
+      B              W_L -> x=               u -> higgs+-          f=(+3,+0) col1=(0, 0) col2=(0, 0)
+      B          carrier -> x=               d -> higgs0           f=(+2,+1) col1=(0, 0) col2=(0, 0)
+      B          carrier -> x=               d -> higgs0           f=(+3,+0) col1=(0, 0) col2=(0, 0)
+      B          higgs+- -> x=             -uc -> colourless-other f=(+4,-1) col1=(0, 0) col2=(0, 0)
+      B           higgs0 -> x=             -dc -> carrier          f=(+1,+2) col1=(0, 0) col2=(0, 0)
+      B           higgs0 -> x=             -dc -> carrier          f=(+2,+1) col1=(0, 0) col2=(0, 0)
+      B       leptoquark -> x=              uc -> triplet          f=(-3,+6) col1=(0, 1) col2=(0, -1)
+      B       leptoquark -> x=              uc -> triplet          f=(+1,+2) col1=(-1, 0) col2=(1, 0)
+      B       leptoquark -> x=             nuc -> triplet          f=(+3,+0) col1=(-1, 1) col2=(1, -1)
+      B          triplet -> x=              -u -> leptoquark       f=(-2,+5) col1=(0, 1) col2=(0, -1)
+      B          triplet -> x=              -u -> leptoquark       f=(+2,+1) col1=(-1, 0) col2=(1, 0)
+      B          triplet -> x=             -nu -> leptoquark       f=(+4,-1) col1=(-1, 1) col2=(1, -1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(-2,+5) col1=(0, 0) col2=(0, 0)
+      m          matter+ -> x=           gluon -> matter+          f=(+0,+3) col1=(1, 0) col2=(-1, 0)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+0,+3) col1=(0, 1) col2=(0, -1)
+      m          matter+ -> x=         carrier -> matter+          f=(+1,+2) col1=(-1, 1) col2=(1, -1)
+      m          matter+ -> x=               H -> matter+          f=(+2,+1) col1=(-1, 1) col2=(1, -1)
+      m          matter+ -> x=           gluon -> matter+          f=(+4,-1) col1=(0, -1) col2=(0, 1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+4,-1) col1=(-1, 0) col2=(1, 0)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+6,-3) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         triplet -> matter-          f=(-1,+4) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         higgs+- -> matter-          f=(-1,+4) col1=(-1, 1) col2=(1, -1)
+      m          matter- -> x=         triplet -> matter-          f=(+0,+3) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         higgs+- -> matter-          f=(+0,+3) col1=(-1, 1) col2=(1, -1)
+      m          matter- -> x=         triplet -> matter-          f=(+1,+2) col1=(0, 1) col2=(0, -1)
+      m          matter- -> x=         triplet -> matter-          f=(+2,+1) col1=(0, 1) col2=(0, -1)
+      m          matter- -> x=         triplet -> matter-          f=(+5,-2) col1=(-1, 0) col2=(1, 0)
+      m          matter- -> x=         triplet -> matter-          f=(+6,-3) col1=(-1, 0) col2=(1, 0)
+d   side 12 colour (1, 0) F=+3: all 28, boson-step 12
+      B              W_L -> x=               u -> higgs+-          f=(+3,+0) col1=(0, 0) col2=(0, 0)
+      B          carrier -> x=               d -> higgs0           f=(+2,+1) col1=(0, 0) col2=(0, 0)
+      B          carrier -> x=               d -> higgs0           f=(+3,+0) col1=(0, 0) col2=(0, 0)
+      B          higgs+- -> x=             -uc -> colourless-other f=(+4,-1) col1=(0, 0) col2=(0, 0)
+      B           higgs0 -> x=             -dc -> carrier          f=(+1,+2) col1=(0, 0) col2=(0, 0)
+      B           higgs0 -> x=             -dc -> carrier          f=(+2,+1) col1=(0, 0) col2=(0, 0)
+      B       leptoquark -> x=              uc -> triplet          f=(-3,+6) col1=(0, 1) col2=(0, -1)
+      B       leptoquark -> x=              uc -> triplet          f=(-1,+4) col1=(1, -1) col2=(-1, 1)
+      B       leptoquark -> x=             nuc -> triplet          f=(+1,+2) col1=(1, 0) col2=(-1, 0)
+      B          triplet -> x=              -u -> leptoquark       f=(-2,+5) col1=(0, 1) col2=(0, -1)
+      B          triplet -> x=              -u -> leptoquark       f=(+0,+3) col1=(1, -1) col2=(-1, 1)
+      B          triplet -> x=             -nu -> leptoquark       f=(+2,+1) col1=(1, 0) col2=(-1, 0)
+      m          matter+ -> x=      leptoquark -> matter+          f=(-2,+5) col1=(0, 0) col2=(0, 0)
+      m          matter+ -> x=         carrier -> matter+          f=(-1,+4) col1=(1, 0) col2=(-1, 0)
+      m          matter+ -> x=               H -> matter+          f=(+0,+3) col1=(1, 0) col2=(-1, 0)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+0,+3) col1=(0, 1) col2=(0, -1)
+      m          matter+ -> x=           gluon -> matter+          f=(+2,+1) col1=(-1, 1) col2=(1, -1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+2,+1) col1=(1, -1) col2=(-1, 1)
+      m          matter+ -> x=           gluon -> matter+          f=(+4,-1) col1=(0, -1) col2=(0, 1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+6,-3) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         higgs+- -> matter-          f=(-3,+6) col1=(1, 0) col2=(-1, 0)
+      m          matter- -> x=         higgs+- -> matter-          f=(-2,+5) col1=(1, 0) col2=(-1, 0)
+      m          matter- -> x=         triplet -> matter-          f=(-1,+4) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         triplet -> matter-          f=(+0,+3) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         triplet -> matter-          f=(+1,+2) col1=(0, 1) col2=(0, -1)
+      m          matter- -> x=         triplet -> matter-          f=(+2,+1) col1=(0, 1) col2=(0, -1)
+      m          matter- -> x=         triplet -> matter-          f=(+3,+0) col1=(1, -1) col2=(-1, 1)
+      m          matter- -> x=         triplet -> matter-          f=(+4,-1) col1=(1, -1) col2=(-1, 1)
+d   side 13 colour (0, -1) F=+2: all 28, boson-step 12
+d   side 13 colour (-1, 1) F=+2: all 28, boson-step 12
+d   side 13 colour (1, 0) F=+2: all 28, boson-step 12
+d   side 23 colour (0, -1) F=+1: all 28, boson-step 12
+d   side 23 colour (-1, 1) F=+1: all 28, boson-step 12
+d   side 23 colour (1, 0) F=+1: all 28, boson-step 12
+e   side 12 colour (0, 0) F=+3: all 28, boson-step 12
+      B              W_L -> x=              nu -> higgs+-          f=(+3,+0) col1=(0, 0) col2=(0, 0)
+      B          carrier -> x=               e -> higgs0           f=(+2,+1) col1=(0, 0) col2=(0, 0)
+      B          carrier -> x=               e -> higgs0           f=(+3,+0) col1=(0, 0) col2=(0, 0)
+      B          higgs+- -> x=            -nuc -> colourless-other f=(+4,-1) col1=(0, 0) col2=(0, 0)
+      B           higgs0 -> x=             -ec -> carrier          f=(+1,+2) col1=(0, 0) col2=(0, 0)
+      B           higgs0 -> x=             -ec -> carrier          f=(+2,+1) col1=(0, 0) col2=(0, 0)
+      B       leptoquark -> x=              uc -> triplet          f=(+1,+2) col1=(1, 0) col2=(-1, 0)
+      B       leptoquark -> x=              uc -> triplet          f=(+3,+0) col1=(-1, 1) col2=(1, -1)
+      B       leptoquark -> x=              uc -> triplet          f=(+5,-2) col1=(0, -1) col2=(0, 1)
+      B          triplet -> x=              -u -> leptoquark       f=(+2,+1) col1=(1, 0) col2=(-1, 0)
+      B          triplet -> x=              -u -> leptoquark       f=(+4,-1) col1=(-1, 1) col2=(1, -1)
+      B          triplet -> x=              -u -> leptoquark       f=(+6,-3) col1=(0, -1) col2=(0, 1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+0,+3) col1=(1, 0) col2=(-1, 0)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+0,+3) col1=(0, 1) col2=(0, -1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+2,+1) col1=(-1, 1) col2=(1, -1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+2,+1) col1=(1, -1) col2=(-1, 1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+4,-1) col1=(0, -1) col2=(0, 1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+4,-1) col1=(-1, 0) col2=(1, 0)
+      m          matter+ -> x=         carrier -> matter+          f=(+5,-2) col1=(0, 0) col2=(0, 0)
+      m          matter+ -> x=               H -> matter+          f=(+6,-3) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         triplet -> matter-          f=(+1,+2) col1=(0, 1) col2=(0, -1)
+      m          matter- -> x=         triplet -> matter-          f=(+2,+1) col1=(0, 1) col2=(0, -1)
+      m          matter- -> x=         triplet -> matter-          f=(+3,+0) col1=(1, -1) col2=(-1, 1)
+      m          matter- -> x=         higgs+- -> matter-          f=(+3,+0) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         triplet -> matter-          f=(+4,-1) col1=(1, -1) col2=(-1, 1)
+      m          matter- -> x=         higgs+- -> matter-          f=(+4,-1) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         triplet -> matter-          f=(+5,-2) col1=(-1, 0) col2=(1, 0)
+      m          matter- -> x=         triplet -> matter-          f=(+6,-3) col1=(-1, 0) col2=(1, 0)
+e   side 13 colour (0, 0) F=+2: all 28, boson-step 12
+e   side 23 colour (0, 0) F=+1: all 28, boson-step 12
+nu  side 12 colour (0, 0) F=+1: all 28, boson-step 12
+      B              W_L -> x=               e -> higgs+-          f=(-3,+4) col1=(0, 0) col2=(0, 0)
+      B          carrier -> x=              nu -> higgs0           f=(+2,-1) col1=(0, 0) col2=(0, 0)
+      B          carrier -> x=              nu -> higgs0           f=(+3,-2) col1=(0, 0) col2=(0, 0)
+      B          higgs+- -> x=             -ec -> colourless-other f=(+0,+1) col1=(0, 0) col2=(0, 0)
+      B           higgs0 -> x=            -nuc -> carrier          f=(-1,+2) col1=(0, 0) col2=(0, 0)
+      B           higgs0 -> x=            -nuc -> carrier          f=(+0,+1) col1=(0, 0) col2=(0, 0)
+      B       leptoquark -> x=              dc -> triplet          f=(-1,+2) col1=(1, 0) col2=(-1, 0)
+      B       leptoquark -> x=              dc -> triplet          f=(+1,+0) col1=(-1, 1) col2=(1, -1)
+      B       leptoquark -> x=              dc -> triplet          f=(+3,-2) col1=(0, -1) col2=(0, 1)
+      B          triplet -> x=              -d -> leptoquark       f=(+2,-1) col1=(1, 0) col2=(-1, 0)
+      B          triplet -> x=              -d -> leptoquark       f=(+4,-3) col1=(-1, 1) col2=(1, -1)
+      B          triplet -> x=              -d -> leptoquark       f=(+6,-5) col1=(0, -1) col2=(0, 1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(-3,+4) col1=(1, 0) col2=(-1, 0)
+      m          matter+ -> x=      leptoquark -> matter+          f=(-1,+2) col1=(-1, 1) col2=(1, -1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+1,+0) col1=(0, -1) col2=(0, 1)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+1,+0) col1=(0, 1) col2=(0, -1)
+      m          matter+ -> x=         carrier -> matter+          f=(+2,-1) col1=(0, 0) col2=(0, 0)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+3,-2) col1=(1, -1) col2=(-1, 1)
+      m          matter+ -> x=               H -> matter+          f=(+3,-2) col1=(0, 0) col2=(0, 0)
+      m          matter+ -> x=      leptoquark -> matter+          f=(+5,-4) col1=(-1, 0) col2=(1, 0)
+      m          matter- -> x=         triplet -> matter-          f=(-2,+3) col1=(0, 1) col2=(0, -1)
+      m          matter- -> x=         triplet -> matter-          f=(-1,+2) col1=(0, 1) col2=(0, -1)
+      m          matter- -> x=         triplet -> matter-          f=(+0,+1) col1=(1, -1) col2=(-1, 1)
+      m          matter- -> x=         triplet -> matter-          f=(+1,+0) col1=(1, -1) col2=(-1, 1)
+      m          matter- -> x=         triplet -> matter-          f=(+2,-1) col1=(-1, 0) col2=(1, 0)
+      m          matter- -> x=         triplet -> matter-          f=(+3,-2) col1=(-1, 0) col2=(1, 0)
+      m          matter- -> x=         higgs+- -> matter-          f=(+4,-3) col1=(0, 0) col2=(0, 0)
+      m          matter- -> x=         higgs+- -> matter-          f=(+5,-4) col1=(0, 0) col2=(0, 0)
+nu  side 13 colour (0, 0) F=+0: all 28, boson-step 12
+nu  side 23 colour (0, 0) F=-1: all 28, boson-step 12
+
+=== A2. ordered kind multisets (boson-step), per member; equal across colours and to the lepton? ===
+  u vs nu side (1, 2): quark colours alike: True; quark = lepton: True
+  u vs nu side (1, 3): quark colours alike: True; quark = lepton: True
+  u vs nu side (2, 3): quark colours alike: True; quark = lepton: True
+   ordered kinds u {('higgs0', 'carrier'): 2, ('leptoquark', 'triplet'): 3, ('carrier', 'higgs0'): 2, ('W_L', 'higgs+-'): 1, ('triplet', 'leptoquark'): 3, ('higgs+-', 'colourless-other'): 1}
+   ordered kinds nu {('higgs0', 'carrier'): 2, ('carrier', 'higgs0'): 2, ('W_L', 'higgs+-'): 1, ('leptoquark', 'triplet'): 3, ('higgs+-', 'colourless-other'): 1, ('triplet', 'leptoquark'): 3}
+  d vs e side (1, 2): quark colours alike: True; quark = lepton: True
+  d vs e side (1, 3): quark colours alike: True; quark = lepton: True
+  d vs e side (2, 3): quark colours alike: True; quark = lepton: True
+   ordered kinds d {('higgs0', 'carrier'): 2, ('leptoquark', 'triplet'): 3, ('W_L', 'higgs+-'): 1, ('carrier', 'higgs0'): 2, ('triplet', 'leptoquark'): 3, ('higgs+-', 'colourless-other'): 1}
+   ordered kinds e {('higgs0', 'carrier'): 2, ('W_L', 'higgs+-'): 1, ('carrier', 'higgs0'): 2, ('leptoquark', 'triplet'): 3, ('higgs+-', 'colourless-other'): 1, ('triplet', 'leptoquark'): 3}
+
+=== A3. frames (f1, f2) multisets, boson-step, per sector, side, colour ===
+  u   (1, 2) col (0, -1) F=+1: (-3,+4)W_L/higg (-3,+4)lept/trip (-1,+2)higg/carr (-1,+2)lept/trip (+0,+1)higg/carr (+0,+1)higg/colo (+0,+1)trip/lept (+2,-1)carr/higg (+2,-1)trip/lept (+3,-2)carr/higg (+3,-2)lept/trip (+6,-5)trip/lept
+  u   (1, 2) col (-1, 1) F=+1: (-5,+6)lept/trip (-3,+4)W_L/higg (-2,+3)trip/lept (-1,+2)higg/carr (-1,+2)lept/trip (+0,+1)higg/carr (+0,+1)higg/colo (+1,+0)lept/trip (+2,-1)carr/higg (+2,-1)trip/lept (+3,-2)carr/higg (+4,-3)trip/lept
+  u   (1, 2) col (1, 0) F=+1: (-5,+6)lept/trip (-3,+4)W_L/higg (-3,+4)lept/trip (-2,+3)trip/lept (-1,+2)higg/carr (-1,+2)lept/trip (+0,+1)higg/carr (+0,+1)higg/colo (+0,+1)trip/lept (+2,-1)carr/higg (+2,-1)trip/lept (+3,-2)carr/higg
+  u   (1, 3) col (0, -1) F=+0: (-3,+3)W_L/higg (-3,+3)lept/trip (-1,+1)higg/carr (-1,+1)higg/colo (-1,+1)lept/trip (-1,+1)trip/lept (+1,-1)carr/higg (+1,-1)higg/carr (+1,-1)trip/lept (+3,-3)carr/higg (+3,-3)lept/trip (+5,-5)trip/lept
+  u   (1, 3) col (-1, 1) F=+0: (-5,+5)lept/trip (-3,+3)W_L/higg (-3,+3)trip/lept (-1,+1)higg/carr (-1,+1)higg/colo (-1,+1)lept/trip (+1,-1)carr/higg (+1,-1)higg/carr (+1,-1)lept/trip (+1,-1)trip/lept (+3,-3)carr/higg (+3,-3)trip/lept
+  u   (1, 3) col (1, 0) F=+0: (-5,+5)lept/trip (-3,+3)W_L/higg (-3,+3)lept/trip (-3,+3)trip/lept (-1,+1)higg/carr (-1,+1)higg/colo (-1,+1)lept/trip (-1,+1)trip/lept (+1,-1)carr/higg (+1,-1)higg/carr (+1,-1)trip/lept (+3,-3)carr/higg
+  u   (2, 3) col (0, -1) F=-1: (-3,+2)W_L/higg (-3,+2)lept/trip (-2,+1)higg/carr (-2,+1)higg/colo (-2,+1)trip/lept (-1,+0)carr/higg (-1,+0)lept/trip (+0,-1)trip/lept (+1,-2)higg/carr (+2,-3)carr/higg (+3,-4)lept/trip (+4,-5)trip/lept
+  u   (2, 3) col (-1, 1) F=-1: (-5,+4)lept/trip (-4,+3)trip/lept (-3,+2)W_L/higg (-2,+1)higg/carr (-2,+1)higg/colo (-1,+0)carr/higg (-1,+0)lept/trip (+0,-1)trip/lept (+1,-2)higg/carr (+1,-2)lept/trip (+2,-3)carr/higg (+2,-3)trip/lept
+  u   (2, 3) col (1, 0) F=-1: (-5,+4)lept/trip (-4,+3)trip/lept (-3,+2)W_L/higg (-3,+2)lept/trip (-2,+1)higg/carr (-2,+1)higg/colo (-2,+1)trip/lept (-1,+0)carr/higg (-1,+0)lept/trip (+0,-1)trip/lept (+1,-2)higg/carr (+2,-3)carr/higg
+  d   (1, 2) col (0, -1) F=+3: (-1,+4)lept/trip (+0,+3)trip/lept (+1,+2)higg/carr (+1,+2)lept/trip (+2,+1)carr/higg (+2,+1)higg/carr (+2,+1)trip/lept (+3,+0)W_L/higg (+3,+0)carr/higg (+4,-1)higg/colo (+5,-2)lept/trip (+6,-3)trip/lept
+  d   (1, 2) col (-1, 1) F=+3: (-3,+6)lept/trip (-2,+5)trip/lept (+1,+2)higg/carr (+1,+2)lept/trip (+2,+1)carr/higg (+2,+1)higg/carr (+2,+1)trip/lept (+3,+0)W_L/higg (+3,+0)carr/higg (+3,+0)lept/trip (+4,-1)higg/colo (+4,-1)trip/lept
+  d   (1, 2) col (1, 0) F=+3: (-3,+6)lept/trip (-2,+5)trip/lept (-1,+4)lept/trip (+0,+3)trip/lept (+1,+2)higg/carr (+1,+2)lept/trip (+2,+1)carr/higg (+2,+1)higg/carr (+2,+1)trip/lept (+3,+0)W_L/higg (+3,+0)carr/higg (+4,-1)higg/colo
+  d   (1, 3) col (0, -1) F=+2: (-1,+3)lept/trip (-1,+3)trip/lept (+1,+1)carr/higg (+1,+1)higg/carr (+1,+1)lept/trip (+1,+1)trip/lept (+3,-1)W_L/higg (+3,-1)carr/higg (+3,-1)higg/carr (+3,-1)higg/colo (+5,-3)lept/trip (+5,-3)trip/lept
+  d   (1, 3) col (-1, 1) F=+2: (-3,+5)lept/trip (-3,+5)trip/lept (+1,+1)carr/higg (+1,+1)higg/carr (+1,+1)lept/trip (+1,+1)trip/lept (+3,-1)W_L/higg (+3,-1)carr/higg (+3,-1)higg/carr (+3,-1)higg/colo (+3,-1)lept/trip (+3,-1)trip/lept
+  d   (1, 3) col (1, 0) F=+2: (-3,+5)lept/trip (-3,+5)trip/lept (-1,+3)lept/trip (-1,+3)trip/lept (+1,+1)carr/higg (+1,+1)higg/carr (+1,+1)lept/trip (+1,+1)trip/lept (+3,-1)W_L/higg (+3,-1)carr/higg (+3,-1)higg/carr (+3,-1)higg/colo
+  d   (2, 3) col (0, -1) F=+1: (-2,+3)trip/lept (-1,+2)carr/higg (-1,+2)lept/trip (+0,+1)higg/carr (+0,+1)trip/lept (+1,+0)lept/trip (+2,-1)carr/higg (+2,-1)higg/colo (+3,-2)W_L/higg (+3,-2)higg/carr (+4,-3)trip/lept (+5,-4)lept/trip
+  d   (2, 3) col (-1, 1) F=+1: (-4,+5)trip/lept (-3,+4)lept/trip (-1,+2)carr/higg (+0,+1)higg/carr (+0,+1)trip/lept (+1,+0)lept/trip (+2,-1)carr/higg (+2,-1)higg/colo (+2,-1)trip/lept (+3,-2)W_L/higg (+3,-2)higg/carr (+3,-2)lept/trip
+  d   (2, 3) col (1, 0) F=+1: (-4,+5)trip/lept (-3,+4)lept/trip (-2,+3)trip/lept (-1,+2)carr/higg (-1,+2)lept/trip (+0,+1)higg/carr (+0,+1)trip/lept (+1,+0)lept/trip (+2,-1)carr/higg (+2,-1)higg/colo (+3,-2)W_L/higg (+3,-2)higg/carr
+  e   (1, 2) col (0, 0) F=+3: (+1,+2)higg/carr (+1,+2)lept/trip (+2,+1)carr/higg (+2,+1)higg/carr (+2,+1)trip/lept (+3,+0)W_L/higg (+3,+0)carr/higg (+3,+0)lept/trip (+4,-1)higg/colo (+4,-1)trip/lept (+5,-2)lept/trip (+6,-3)trip/lept
+  e   (1, 3) col (0, 0) F=+2: (+1,+1)carr/higg (+1,+1)higg/carr (+1,+1)lept/trip (+1,+1)trip/lept (+3,-1)W_L/higg (+3,-1)carr/higg (+3,-1)higg/carr (+3,-1)higg/colo (+3,-1)lept/trip (+3,-1)trip/lept (+5,-3)lept/trip (+5,-3)trip/lept
+  e   (2, 3) col (0, 0) F=+1: (-1,+2)carr/higg (+0,+1)higg/carr (+0,+1)trip/lept (+1,+0)lept/trip (+2,-1)carr/higg (+2,-1)higg/colo (+2,-1)trip/lept (+3,-2)W_L/higg (+3,-2)higg/carr (+3,-2)lept/trip (+4,-3)trip/lept (+5,-4)lept/trip
+  nu  (1, 2) col (0, 0) F=+1: (-3,+4)W_L/higg (-1,+2)higg/carr (-1,+2)lept/trip (+0,+1)higg/carr (+0,+1)higg/colo (+1,+0)lept/trip (+2,-1)carr/higg (+2,-1)trip/lept (+3,-2)carr/higg (+3,-2)lept/trip (+4,-3)trip/lept (+6,-5)trip/lept
+  nu  (1, 3) col (0, 0) F=+0: (-3,+3)W_L/higg (-1,+1)higg/carr (-1,+1)higg/colo (-1,+1)lept/trip (+1,-1)carr/higg (+1,-1)higg/carr (+1,-1)lept/trip (+1,-1)trip/lept (+3,-3)carr/higg (+3,-3)lept/trip (+3,-3)trip/lept (+5,-5)trip/lept
+  nu  (2, 3) col (0, 0) F=-1: (-3,+2)W_L/higg (-2,+1)higg/carr (-2,+1)higg/colo (-1,+0)carr/higg (-1,+0)lept/trip (+0,-1)trip/lept (+1,-2)higg/carr (+1,-2)lept/trip (+2,-3)carr/higg (+2,-3)trip/lept (+3,-4)lept/trip (+4,-5)trip/lept
+
+  same (f1,f2) multiset across the three colours of a quark?
+   u (1, 2): distinct over colours 3
+   u (1, 3): distinct over colours 3
+   u (2, 3): distinct over colours 3
+   d (1, 2): distinct over colours 3
+   d (1, 3): distinct over colours 3
+   d (2, 3): distinct over colours 3
+  colour-averaged quark multiset (each colour weight 1/3) equal to the lepton's?
+   u/nu (1, 2): equal: False; quark-only (x3): {(-3, 4): 2, (0, 1): 2, (-5, 6): 2, (-2, 3): 2}; lepton-only (x3): {(1, 0): 2, (3, -2): 2, (4, -3): 2, (6, -5): 2}
+   u/nu (1, 3): equal: False; quark-only (x3): {(-3, 3): 4, (-1, 1): 2, (-5, 5): 2}; lepton-only (x3): {(1, -1): 2, (3, -3): 4, (5, -5): 2}
+   u/nu (2, 3): equal: False; quark-only (x3): {(-3, 2): 2, (-2, 1): 2, (-5, 4): 2, (-4, 3): 2}; lepton-only (x3): {(1, -2): 2, (2, -3): 2, (3, -4): 2, (4, -5): 2}
+   d/e (1, 2): equal: False; quark-only (x3): {(-1, 4): 2, (0, 3): 2, (-3, 6): 2, (-2, 5): 2}; lepton-only (x3): {(3, 0): 2, (4, -1): 2, (5, -2): 2, (6, -3): 2}
+   d/e (1, 3): equal: False; quark-only (x3): {(-1, 3): 4, (-3, 5): 4}; lepton-only (x3): {(3, -1): 4, (5, -3): 4}
+   d/e (2, 3): equal: False; quark-only (x3): {(-2, 3): 2, (-1, 2): 2, (-4, 5): 2, (-3, 4): 2}; lepton-only (x3): {(2, -1): 2, (3, -2): 2, (4, -3): 2, (5, -4): 2}

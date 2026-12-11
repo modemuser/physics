@@ -1,0 +1,138 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Through the Horizon</title>
+<meta name="the assistant:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+[hidden] { display: none !important; }
+/* Layout: one stage, a scrubber under it, two scenes to choose from; the readings beside the stage. One dark look. */
+:root { --bg: #0d1016; --panel: #171c25; --ink: #e7eaf0; --muted: #98a2b3; --line: #2c3442; --body: #6fd0e8; --wall: #f0715f; --mirror: #e0a13a; --out: #7fc08c;
+  --display: 'Space Grotesk', 'Inter', system-ui, sans-serif; --text: 'Inter', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+.wrap { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+h1 { font: 600 26px var(--display); margin: 0; }
+p { margin: 0; color: var(--muted); max-width: 70ch; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: 500 13px var(--text); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--body); outline-offset: 2px; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 14px; align-items: start; }
+.stage { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; min-width: 0; }
+canvas { display: block; width: 100%; height: auto; border-radius: 4px; background: #0a0d12; }
+.ctl { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+.ctl input { flex: 1; min-width: 0; accent-color: var(--body); }
+.read { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.read div { display: flex; flex-direction: column; }
+.read b { font: 600 22px var(--display); font-variant-numeric: tabular-nums; }
+.read span { color: var(--muted); font-size: 12.5px; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--muted); }
+.key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 820px) { .main { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<div class="wrap">
+  <h1>Through the Horizon</h1>
+  <p id="blurb"></p>
+  <div class="tabs"><button id="t-line" aria-pressed="true">On a line, a wide horizon</button><button id="t-space" aria-pressed="false">In space, a small horizon</button><button id="t-shell" aria-pressed="false">A shell, and the field moves</button><button id="t-ruler" aria-pressed="false">With the ruler: turned back</button><button id="t-both" aria-pressed="false">Ruler and moving field</button><button id="t-wall" aria-pressed="false">Things meeting a wall that marks</button><button id="t-fall" aria-pressed="false">Light falling at one body: all of it comes back</button></div>
+  <div class="main">
+    <div class="stage"><canvas id="cv" width="900" height="520"></canvas>
+      <div class="ctl"><button id="play">Pause</button><input type="range" id="scrub" min="0" max="1" value="0" aria-label="Tick"></div></div>
+    <div class="read">
+      <div id="wall-read" hidden></div>
+      <div><b id="r-tick">0</b><span>tick</span></div>
+      <div><b id="r-mid">0</b><span>where the body's middle is (radius)</span></div>
+      <div><b id="r-ins">0</b><span>share of the body behind the horizon</span></div>
+      <div id="wr-box"><b id="r-wr">0</b><span>what it writes, against what it wrote at rest (above nothing: makes bits; below: takes back)</span></div>
+      <div class="key" id="wall-key" hidden><span><i style="background:var(--body)"></i>on its way</span><span><i style="background:var(--out)"></i>sent back</span><span><i style="background:var(--wall)"></i>the wall, and its count</span></div>
+      <div class="key" id="fall-key" hidden><span><i style="background:var(--body)"></i>the light, squares along the line</span><span><i style="background:var(--mirror)"></i>clock over ruler, N/L</span><span><i style="background:var(--out)"></i>where it turns, N/L = |sin E|</span><span><i style="background:var(--wall)"></i>the horizon</span></div>
+      <div class="key" id="main-key"><span><i style="background:var(--body)"></i>the body</span><span><i style="background:var(--wall)"></i>the horizon</span><span><i style="background:var(--mirror)"></i>the mirror point</span><span><i style="background:var(--out)"></i>where it started</span></div>
+    </div>
+  </div>
+</div>
+<script>
+const D = /*DATA*/;
+const dec = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const F = { ruler: dec(D.ruler.b64), line: dec(D.line.b64), space: dec(D.space.b64), shell: dec(D.shell.b64), field: dec(D.shell.f64), both: dec(D.both.b64), bothf: dec(D.both.f64), wall: dec(D.wall.b64), wallr: dec(D.wall.r64), fall: dec(D.fall.b64) };
+const cv = document.getElementById('cv'), g = cv.getContext('2d'), $ = id => document.getElementById(id);
+let scene = 'line', i = 0, playing = true, last = 0;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const BLURB = { line: 'A body let go at rest at radius 600 falls towards a horizon at radius 300. The field stays as it is. The horizon is about nineteen of the body’s wavelengths across, so it moves like a body. Run 1234 of the framework.',
+  ruler: 'Run 1236. The same fall, with the ruler in the body\u2019s step as well as the clock, so that light slows to a standstill at the horizon. The body never gets in. Its wavelength shrinks as it falls, and where it reaches the grain of the net the body is turned back. Then it climbs out again.',
+  both: 'Run 1237. The heavy shell again, with the ruler in its step and the field moving. What it writes grows about fourfold as it nears the horizon, so the horizon moves out and passes over the shell; then the horizon draws back and the shell is outside again. It did not cross: the horizon came over it and left.',
+  shell: 'Run 1235. A round shell of matter falls through the horizon, and now the field moves too: the shell writes into it at every tick. The shell loses height at each swing, the field sends waves outward, and the horizon itself moves in and out.',
+  wall: 'Run 1247. Four things meet a wall on a line that takes off whatever arrives and adds its square to a count (the bar). The wall is put in by hand at one place; it is not the horizon. Light goes in whole: all of it is counted, nothing comes back. A body is two amounts, one going forward and one back, and the wall takes only the forward share, so some of the body is sent back: (1 \u2212 v)/(1 + v), v the body\u2019s speed as a share of light\u2019s. A mirror sends all back and counts nothing. This is a property of this wall, not a prediction about a horizon: the model\u2019s own horizon turned a body back before it got there (the fourth scene).',
+  fall: 'Run 1249. One line of links, one link a tick, falling towards one body whose clock over ruler, N/L, goes to nothing at the horizon on the left (the faint curve). Light of phase E a tick turns back where N/L has fallen to |sin E|. Short waves turn high up; long ones turn at the horizon itself. All of it comes back: the share on the line stays one, and nothing crosses. It comes back later the finer the grain, and for ever only in the limit of a grain of nothing. The step with the ruler in it is put in (WAL-111): this is what that step does, not yet what the model forces.',
+  space: 'The same in space, with a horizon at radius 12 and the body let go at 24. Here the horizon is smaller than the body’s wavelength, and it goes through like a wave.' };
+function drawLine() { const d = D[scene], W = cv.width, H = cv.height, n = d.w, row = F[scene].subarray(i * n, (i + 1) * n), pad = 46, base = H - 60, top = 30;
+  g.clearRect(0, 0, W, H); const X = r => pad + (r / (d.dx * (n - 1))) * (W - pad - 14);
+  g.fillStyle = 'rgba(240,113,95,0.10)'; g.fillRect(X(0), top, X(d.RH) - X(0), base - top);
+  for (const [r, col, lab] of [[d.RH, css('--wall'), 'horizon'], [d.mark, css('--mirror'), d.markLabel], [d.R0, css('--out'), 'start']]) {
+    g.strokeStyle = col; g.lineWidth = 1.5; g.setLineDash(lab === 'horizon' ? [] : [5, 5]); g.beginPath(); g.moveTo(X(r), top); g.lineTo(X(r), base); g.stroke(); g.setLineDash([]);
+    g.fillStyle = col; g.font = '12px Inter, sans-serif'; g.textAlign = lab === 'horizon' ? 'right' : (lab === 'start' ? 'center' : 'left'); g.fillText(lab, X(r) + (lab === 'horizon' ? -6 : (lab === 'start' ? 0 : 6)), top - 10); }
+  g.beginPath(); g.moveTo(X(0), base); for (let k = 0; k < n; k++) { const v = row[k] / 255; g.lineTo(X(k * d.dx), base - v * v * (base - top) * 0.92); } g.lineTo(X((n - 1) * d.dx), base); g.closePath();
+  g.fillStyle = 'rgba(111,208,232,0.35)'; g.fill(); g.strokeStyle = css('--body'); g.lineWidth = 2; g.stroke();
+  g.strokeStyle = css('--line'); g.lineWidth = 1; g.beginPath(); g.moveTo(X(0), base); g.lineTo(W - 14, base); g.stroke();
+  g.fillStyle = css('--muted'); g.textAlign = 'center'; for (let r = 0; r <= d.dx * (n - 1); r += 150) g.fillText(r, X(r), base + 18); g.fillText('distance from the middle', (W + pad) / 2, base + 40);
+  g.textAlign = 'left'; g.fillStyle = 'rgba(240,113,95,0.8)'; g.fillText('behind the horizon', X(0) + 8, top + 16); }
+function drawShell() { const d = D[scene], W = cv.width, H = cv.height, n = d.w, row = F[scene].subarray(i * n, (i + 1) * n), fld = F[scene === 'both' ? 'bothf' : 'field'].subarray(i * n, (i + 1) * n), pad = 46, base = H - 60, top = 30, midY = top + (base - top) * 0.45;
+  g.clearRect(0, 0, W, H); const X = r => pad + (r / (d.dx * (n - 1))) * (W - pad - 14), hz = d.hz[i];
+  g.fillStyle = 'rgba(240,113,95,0.10)'; g.fillRect(X(0), top, X(hz) - X(0), base - top);
+  for (const [r, col, lab, dash] of [[hz, css('--wall'), 'horizon now', []], [d.RH, css('--mirror'), "the centre's own", [5, 5]], [d.R0, css('--out'), 'start', [2, 6]]]) {
+    g.strokeStyle = col; g.lineWidth = 1.5; g.setLineDash(dash); g.beginPath(); g.moveTo(X(r), top); g.lineTo(X(r), base); g.stroke(); g.setLineDash([]); }
+  g.fillStyle = css('--wall'); g.font = '12px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('horizon', X(hz), top - 10); g.fillStyle = css('--out'); g.fillText('start', X(d.R0), top - 10);
+  g.beginPath(); g.moveTo(X(0), base); for (let k = 0; k < n; k++) { const v = row[k] / 255; g.lineTo(X(k * d.dx), base - v * v * (base - top) * 0.5); } g.lineTo(X((n - 1) * d.dx), base); g.closePath();
+  g.fillStyle = 'rgba(111,208,232,0.35)'; g.fill(); g.strokeStyle = css('--body'); g.lineWidth = 2; g.stroke();
+  g.beginPath(); for (let k = 0; k < n; k++) { const v = (fld[k] - 128) / 127, y = midY - v * (midY - top) * 0.9; k ? g.lineTo(X(k * d.dx), y) : g.moveTo(X(0), y); } g.strokeStyle = css('--mirror'); g.lineWidth = 2; g.stroke();
+  g.strokeStyle = css('--line'); g.lineWidth = 1; g.setLineDash([3, 5]); g.beginPath(); g.moveTo(X(0), midY); g.lineTo(W - 14, midY); g.stroke(); g.setLineDash([]); g.beginPath(); g.moveTo(X(0), base); g.lineTo(W - 14, base); g.stroke();
+  g.fillStyle = css('--mirror'); g.textAlign = 'right'; g.fillText('the field, over the centre alone (radius \u00d7 field)', W - 18, top + 14);
+  g.fillStyle = css('--muted'); g.textAlign = 'center'; for (let r = 0; r <= 1200; r += 200) g.fillText(r, X(r), base + 18); g.fillText('radius', (W + pad) / 2, base + 40); }
+function drawSpace() { const d = D.space, W = cv.width, H = cv.height, n = d.w, fr = F.space.subarray(i * n * n, (i + 1) * n * n), s = Math.floor(Math.min(W, H) / n), ox = (W - s * n) / 2, oy = (H - s * n) / 2;
+  g.clearRect(0, 0, W, H);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const v = fr[y * n + x]; if (v > 6) { g.fillStyle = `rgba(111,208,232,${Math.min(1, v / 150)})`; g.fillRect(ox + x * s, oy + (n - 1 - y) * s, s, s); } }
+  const cx = ox + s * n / 2, cy = oy + s * n / 2;
+  for (const [r, col, dash] of [[d.RH, css('--wall'), []], [d.RH * d.RH / d.R0, css('--mirror'), [5, 5]], [d.R0, css('--out'), [2, 6]]]) { g.strokeStyle = col; g.lineWidth = 1.5; g.setLineDash(dash); g.beginPath(); g.arc(cx, cy, r * s, 0, 7); g.stroke(); } g.setLineDash([]); }
+function drawFall() { const d = D.fall, W = cv.width, H = cv.height, n = d.w, rh = (H - 66) / 3, top0 = 12, x0 = 46, x1 = W - 14, rmax = d.RH + n - 1, X = r => x0 + (r - d.RH) / (rmax - d.RH) * (x1 - x0); g.clearRect(0, 0, W, H); g.font = '12px Inter, sans-serif';
+  for (let c = 0; c < 3; c++) { const top = top0 + c * rh + 14, base = top0 + (c + 1) * rh - 6, hh = base - top, row = F.fall.subarray((c * d.n + i) * n, (c * d.n + i + 1) * n);
+    g.fillStyle = 'rgba(255,255,255,0.03)'; g.fillRect(x0 - 6, top - 14, x1 - x0 + 12, rh);
+    g.beginPath(); for (let k = 0; k < n; k++) { const y = base - d.prof[k] * hh; k ? g.lineTo(X(d.RH + k), y) : g.moveTo(X(d.RH), y); } g.strokeStyle = 'rgba(224,161,58,0.45)'; g.lineWidth = 1.5; g.stroke();
+    g.beginPath(); g.moveTo(X(d.RH), base); for (let k = 0; k < n; k++) { const v = row[k] / 255; g.lineTo(X(d.RH + k), base - v * v * hh * 0.95); } g.lineTo(X(rmax), base); g.closePath();
+    g.fillStyle = 'rgba(111,208,232,0.35)'; g.fill(); g.strokeStyle = css('--body'); g.lineWidth = 1.5; g.stroke();
+    const sn = Math.abs(Math.sin(d.ks[c])), tx = X(d.turn[c]); g.strokeStyle = css('--out'); g.lineWidth = 1.5; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(tx, top - 8); g.lineTo(tx, base); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.moveTo(x0 - 6, base - sn * hh); g.lineTo(x1 + 6, base - sn * hh); g.strokeStyle = 'rgba(127,192,140,0.25)'; g.lineWidth = 1; g.stroke();
+    g.fillStyle = css('--out'); g.textAlign = 'left'; g.fillText('turns at r = ' + d.turn[c].toFixed(1), tx + 6, top + 2);
+    g.fillStyle = css('--ink'); g.textAlign = 'right'; g.fillText('phase a tick E = ' + d.ks[c] + '  (|sin E| = ' + sn.toFixed(3) + ')', x1 - 4, top + 2);
+    g.strokeStyle = css('--line'); g.beginPath(); g.moveTo(x0 - 6, base); g.lineTo(x1 + 6, base); g.stroke(); g.strokeStyle = css('--wall'); g.lineWidth = 3; g.beginPath(); g.moveTo(X(d.RH), top - 12); g.lineTo(X(d.RH), base); g.stroke(); }
+  const by = top0 + 3 * rh + 14; g.fillStyle = css('--muted'); g.textAlign = 'center'; for (let r = 0; r <= rmax; r += 50) if (r >= d.RH) g.fillText(r, X(r), by); g.fillText('distance from the middle (links); the horizon at 25', (W + x0) / 2, by + 16);
+  g.fillStyle = css('--wall'); g.textAlign = 'left'; g.fillText('horizon', x0 - 4, top0 + 8);
+  g.fillStyle = css('--mirror'); g.textAlign = 'center'; g.fillText('The step with the ruler in it is put in (WAL-111); it is not yet forced by the model.', (W + x0) / 2, H - 6); }
+function drawWall() { const d = D.wall, W = cv.width, H = cv.height, n = d.w, pw = 444, ph = 252; g.clearRect(0, 0, W, H);
+  g.font = '12px Inter, sans-serif';
+  for (let c = 0; c < 4; c++) { const px = (c % 2) * (pw + 12), py = Math.floor(c / 2) * (ph + 12), o = (c * d.n + i) * n, a = F.wall.subarray(o, o + n), r = F.wallr.subarray(o, o + n),
+      x0 = px + 8, x1 = px + pw - 64, top = py + 34, base = py + ph - 24, X = k => x0 + k / (n - 1) * (x1 - x0), cnt = d.count[c][i];
+    g.fillStyle = 'rgba(255,255,255,0.03)'; g.fillRect(px, py, pw, ph);
+    g.fillStyle = css('--ink'); g.textAlign = 'left'; g.fillText(d.names[c], px + 8, py + 18); g.fillStyle = css('--muted'); g.textAlign = 'right'; g.fillText('tick ' + d.tick[c][i], px + pw - 8, py + 18);
+    for (const [row, col, fa] of [[a, css('--body'), 'rgba(111,208,232,0.35)'], [r, css('--out'), 'rgba(127,192,140,0.45)']]) {
+      g.beginPath(); g.moveTo(X(0), base); for (let k = 0; k < n; k++) { const v = row[k] / 255; g.lineTo(X(k), base - v * v * (base - top) * 0.92); } g.lineTo(X(n - 1), base); g.closePath(); g.fillStyle = fa; g.fill(); g.strokeStyle = col; g.lineWidth = 1.5; g.stroke(); }
+    g.strokeStyle = css('--line'); g.lineWidth = 1; g.beginPath(); g.moveTo(x0, base); g.lineTo(x1 + 4, base); g.stroke();
+    g.strokeStyle = d.mirror[c] ? css('--mirror') : css('--wall'); g.lineWidth = 3; g.beginPath(); g.moveTo(x1 + 4, top - 6); g.lineTo(x1 + 4, base); g.stroke();
+    g.fillStyle = d.mirror[c] ? css('--mirror') : css('--wall'); g.textAlign = 'center'; g.fillText(d.mirror[c] ? 'mirror' : 'wall', x1 + 4, top - 12);
+    const bx = x1 + 18, bw = 18; g.strokeStyle = css('--line'); g.strokeRect(bx, top, bw, base - top); g.fillStyle = css('--wall'); g.fillRect(bx, base - cnt * (base - top), bw, cnt * (base - top));
+    g.fillStyle = css('--muted'); g.textAlign = 'left'; g.fillText('count', bx - 2, base + 14); } }
+function show() { const d = D[scene];
+  const wl = scene === 'wall', fl = scene === 'fall', ex = wl || fl; $('wall-read').hidden = !ex; $('wall-key').hidden = !wl; $('fall-key').hidden = !fl; $('main-key').hidden = ex; for (const k of ['r-tick', 'r-mid', 'r-ins']) $(k).parentElement.hidden = ex;
+  if (fl) { drawFall(); $('wr-box').hidden = true; $('scrub').value = i;
+    $('wall-read').innerHTML = '<div style="margin-bottom:8px"><span style="color:var(--ink)">tick ' + d.tick[i] + '</span><span>grain: one link a tick, the horizon at 25 links</span></div>' + d.ks.map((k, c) => '<div style="margin-bottom:8px"><span style="color:var(--ink)">phase a tick E = ' + k + '</span><span>share still on the line ' + d.share[c][i].toFixed(6) + '</span><span>sent back so far ' + (100 * Math.min(1, Math.max(0, d.back[c][i]))).toFixed(1) + '%</span></div>').join('') + '<span style="font-size:11px">Sent back is counted at one place, so it is good to about a tenth of a percent.</span>'; return; }
+  if (wl) { drawWall(); $('wr-box').hidden = true; $('scrub').value = i;
+    $('wall-read').innerHTML = d.names.map((nm, c) => { const lw = d.mirror[c] ? 'no law: all is sent back' : (c === 0 ? 'law 0 (v = 1, light)' : 'law (1 \u2212 v)/(1 + v) = ' + d.law[c].toFixed(3) + ', v = ' + d.v[c].toFixed(3));
+      return '<div style="margin-bottom:8px"><span style="color:var(--ink)">' + nm + ' (tick ' + d.tick[c][i] + ')</span><span>counted ' + (100 * d.count[c][i]).toFixed(1) + '% of the packet, sent back ' + (100 * d.back[c][i]).toFixed(1) + '%</span><span>' + lw + '</span></div>'; }).join(''); return; } ({line: drawLine, ruler: drawLine, space: drawSpace, shell: drawShell, both: drawShell})[scene]();
+  $('r-tick').textContent = d.tick[i]; $('r-mid').textContent = (scene === 'space' ? Math.abs(d.mid[i]) : d.mid[i]).toFixed(1); $('r-ins').textContent = (100 * d.ins[i]).toFixed(0) + '%';
+  $('wr-box').hidden = scene === 'space'; if (scene !== 'space') { const w = d.wr[i]; $('r-wr').textContent = (w >= 0 ? '+' : '−') + Math.abs(w).toFixed(2); $('r-wr').style.color = w >= 0 ? css('--body') : css('--wall'); }
+  $('scrub').value = i; }
+function set(sc) { scene = sc; i = 0; $('scrub').max = D[sc].n - 1; for (const k of ['line', 'space', 'shell', 'ruler', 'both', 'wall', 'fall']) $('t-' + k).setAttribute('aria-pressed', sc === k); $('blurb').textContent = BLURB[sc]; show(); }
+function loop(ts) { if (playing && ts - last > 70) { last = ts; i = (i + 1) % D[scene].n; show(); } requestAnimationFrame(loop); }
+$('t-line').onclick = () => set('line'); $('t-space').onclick = () => set('space'); $('t-shell').onclick = () => set('shell'); $('t-ruler').onclick = () => set('ruler'); $('t-both').onclick = () => set('both'); $('t-wall').onclick = () => set('wall'); $('t-fall').onclick = () => set('fall');
+$('play').onclick = () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; };
+$('scrub').oninput = e => { i = +e.target.value; playing = false; $('play').textContent = 'Play'; show(); };
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { playing = false; $('play').textContent = 'Play'; }
+set('line'); requestAnimationFrame(loop);
+</script>

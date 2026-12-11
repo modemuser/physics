@@ -1,0 +1,1071 @@
+{
+ "light": {
+  "root_plus_u2_index": 208,
+  "root_minus_u2_index": 31,
+  "statement": "released at any tick t0 in root +-u2: y2 = d (t - t0), d = -(-1)^t0 sigma/2 = +-1, exactly, 240 ticks; no wobble along y; x, z have period 4; T in {0, +-1} with period 2 (0 at every second tick)",
+  "T_values": [
+   -1,
+   0
+  ]
+ },
+ "observers": {
+  "count": {
+   "rest": 126,
+   "moving_plus": 56,
+   "moving_minus": 56
+  },
+  "step_sizes_dy2_per_tick": {
+   "0": 7434,
+   "1": 6490,
+   "2": 118
+  },
+  "observers_with_a_step_of_2_(1_pixel_a_tick,_twice_light)": 60,
+  "observers_with_a_step_at_light_speed_or_more": 238
+ },
+ "A_ideal": {
+  "formula": "tau = gamma^2 (t - v y / c^2), rho = gamma^2 (y - v t); gamma^2 = 4/3 for v = +-1/4, 1 at rest; v = -sigma/4",
+  "gamma_squared": {
+   "rest": "1",
+   "moving": "4/3"
+  },
+  "interval": "c^2 tau^2 - rho^2 = gamma^2 (c^2 t^2 - y^2): the interval is kept only up to gamma^2 = 4/3 in machine ticks",
+  "checked": "3 observers x 25 ticks x 51 positions, fractions: light conditions, formula, interval: all exact",
+  "speeds_over_c_of_the_five_classes_as_seen_by_observer_of_beta": {
+   "0": [
+    "-1",
+    "-1/2",
+    "0",
+    "1/2",
+    "1"
+   ],
+   "1/2": [
+    "-1",
+    "-4/5",
+    "-1/2",
+    "0",
+    "1"
+   ],
+   "-1/2": [
+    "-1",
+    "0",
+    "1/2",
+    "4/5",
+    "1"
+   ]
+  }
+ },
+ "B_order": {
+  "grid": "E1: t in [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55], y2 in [-20, -9, 0, 7, 22] (60 events); E2 = E1 + (dt, dy2), dt = 0..120, dy2 = -240..240; counts are (event pairs) x (observers of the class: 126, 56, 56); y = y2/2",
+  "pairs_per_kind": {
+   "dt = 0, dy != 0 (simultaneous for the machine)": 28800,
+   "|dy| <= c dt (light can connect)": 878400,
+   "c dt < |dy| < 2 c dt": 856800,
+   "|dy| = 2 c dt": 14400,
+   "|dy| > 2 c dt": 1713600
+  },
+  "criterion_ideal": "tau_2 - tau_1 = gamma^2 (dt + sigma dy): at rest the machine order; a mover reverses iff sigma dy < -dt (needs |dy| > dt = 2 c dt); simultaneous for the mover on dy = -sigma dt",
+  "true_radar_machine_ticks": {
+   "rest (sigma = 0)": {
+    "dt = 0, dy != 0 (simultaneous for the machine)": {
+     "later": 1121642,
+     "tie": 1385516,
+     "earlier (reversed)": 1121642
+    },
+    "|dy| <= c dt (light can connect)": {
+     "later": 110678092,
+     "tie": 308,
+     "earlier (reversed)": 0
+    },
+    "c dt < |dy| < 2 c dt": {
+     "later": 107956658,
+     "tie": 96,
+     "earlier (reversed)": 46
+    },
+    "|dy| = 2 c dt": {
+     "later": 1812488,
+     "tie": 1426,
+     "earlier (reversed)": 486
+    },
+    "|dy| > 2 c dt": {
+     "later": 215478998,
+     "tie": 325754,
+     "earlier (reversed)": 108848
+    }
+   },
+   "moving, sigma = +1 (v = -1/4)": {
+    "dt = 0, dy != 0 (simultaneous for the machine)": {
+     "later": 804247,
+     "tie": 3892,
+     "earlier (reversed)": 804661
+    },
+    "|dy| <= c dt (light can connect)": {
+     "later": 49190331,
+     "tie": 69,
+     "earlier (reversed)": 0
+    },
+    "c dt < |dy| < 2 c dt": {
+     "later": 47892363,
+     "tie": 57468,
+     "earlier (reversed)": 30969
+    },
+    "|dy| = 2 c dt": {
+     "later": 637389,
+     "tie": 89193,
+     "earlier (reversed)": 79818
+    },
+    "|dy| > 2 c dt": {
+     "later": 48138843,
+     "tie": 188560,
+     "earlier (reversed)": 47634197
+    }
+   },
+   "moving, sigma = -1 (v = +1/4)": {
+    "dt = 0, dy != 0 (simultaneous for the machine)": {
+     "later": 804785,
+     "tie": 3947,
+     "earlier (reversed)": 804068
+    },
+    "|dy| <= c dt (light can connect)": {
+     "later": 49190326,
+     "tie": 74,
+     "earlier (reversed)": 0
+    },
+    "c dt < |dy| < 2 c dt": {
+     "later": 47925452,
+     "tie": 39301,
+     "earlier (reversed)": 16047
+    },
+    "|dy| = 2 c dt": {
+     "later": 669674,
+     "tie": 80987,
+     "earlier (reversed)": 55739
+    },
+    "|dy| > 2 c dt": {
+     "later": 48181101,
+     "tie": 213844,
+     "earlier (reversed)": 47566655
+    }
+   }
+  },
+  "ideal": {
+   "rest (sigma = 0)": {
+    "dt = 0, dy != 0 (simultaneous for the machine)": {
+     "later": 0,
+     "tie": 3628800,
+     "earlier (reversed)": 0
+    },
+    "|dy| <= c dt (light can connect)": {
+     "later": 110678400,
+     "tie": 0,
+     "earlier (reversed)": 0
+    },
+    "c dt < |dy| < 2 c dt": {
+     "later": 107956800,
+     "tie": 0,
+     "earlier (reversed)": 0
+    },
+    "|dy| = 2 c dt": {
+     "later": 1814400,
+     "tie": 0,
+     "earlier (reversed)": 0
+    },
+    "|dy| > 2 c dt": {
+     "later": 215913600,
+     "tie": 0,
+     "earlier (reversed)": 0
+    }
+   },
+   "moving, sigma = +1 (v = -1/4)": {
+    "dt = 0, dy != 0 (simultaneous for the machine)": {
+     "later": 806400,
+     "tie": 0,
+     "earlier (reversed)": 806400
+    },
+    "|dy| <= c dt (light can connect)": {
+     "later": 49190400,
+     "tie": 0,
+     "earlier (reversed)": 0
+    },
+    "c dt < |dy| < 2 c dt": {
+     "later": 47980800,
+     "tie": 0,
+     "earlier (reversed)": 0
+    },
+    "|dy| = 2 c dt": {
+     "later": 403200,
+     "tie": 403200,
+     "earlier (reversed)": 0
+    },
+    "|dy| > 2 c dt": {
+     "later": 47980800,
+     "tie": 0,
+     "earlier (reversed)": 47980800
+    }
+   },
+   "moving, sigma = -1 (v = +1/4)": {
+    "dt = 0, dy != 0 (simultaneous for the machine)": {
+     "later": 806400,
+     "tie": 0,
+     "earlier (reversed)": 806400
+    },
+    "|dy| <= c dt (light can connect)": {
+     "later": 49190400,
+     "tie": 0,
+     "earlier (reversed)": 0
+    },
+    "c dt < |dy| < 2 c dt": {
+     "later": 47980800,
+     "tie": 0,
+     "earlier (reversed)": 0
+    },
+    "|dy| = 2 c dt": {
+     "later": 403200,
+     "tie": 403200,
+     "earlier (reversed)": 0
+    },
+    "|dy| > 2 c dt": {
+     "later": 47980800,
+     "tie": 0,
+     "earlier (reversed)": 47980800
+    }
+   }
+  },
+  "true_vs_ideal_sign_mismatches": {
+   "rest (sigma = 0)": {
+    "count": 2680248,
+    "largest |dt + sigma dy| among them": "2"
+   },
+   "moving, sigma = +1 (v = -1/4)": {
+    "count": 753435,
+    "largest |dt + sigma dy| among them": "5/2"
+   },
+   "moving, sigma = -1 (v = +1/4)": {
+    "count": 796206,
+    "largest |dt + sigma dy| among them": "5/2"
+   }
+  },
+  "disagreement_between_classes_true": {
+   "dt = 0, dy != 0 (simultaneous for the machine)": {
+    "pairs": 28800,
+    "some mover reverses, every resting observer keeps the machine order": 0,
+    "some mover reverses": 28800,
+    "some resting observer reverses": 28080
+   },
+   "|dy| <= c dt (light can connect)": {
+    "pairs": 878400,
+    "some mover reverses, every resting observer keeps the machine order": 0,
+    "some mover reverses": 0,
+    "some resting observer reverses": 0
+   },
+   "c dt < |dy| < 2 c dt": {
+    "pairs": 856800,
+    "some mover reverses, every resting observer keeps the machine order": 11891,
+    "some mover reverses": 11956,
+    "some resting observer reverses": 38
+   },
+   "|dy| = 2 c dt": {
+    "pairs": 14400,
+    "some mover reverses, every resting observer keeps the machine order": 12772,
+    "some mover reverses": 12962,
+    "some resting observer reverses": 152
+   },
+   "|dy| > 2 c dt": {
+    "pairs": 1713600,
+    "some mover reverses, every resting observer keeps the machine order": 1678820,
+    "some mover reverses": 1713014,
+    "some resting observer reverses": 20702
+   }
+  },
+  "radar_in_lattice_time_T_O (observers with f != 0, oriented by sign f)": {
+   "rest (sigma = 0)": {
+    "dt = 0, dy != 0 (simultaneous for the machine)": {
+     "later": 715686,
+     "tie": 1448628,
+     "earlier (reversed)": 715686
+    },
+    "|dy| <= c dt (light can connect)": {
+     "later": 87627748,
+     "tie": 181208,
+     "earlier (reversed)": 31044
+    },
+    "c dt < |dy| < 2 c dt": {
+     "later": 85522116,
+     "tie": 135782,
+     "earlier (reversed)": 22102
+    },
+    "|dy| = 2 c dt": {
+     "later": 1399218,
+     "tie": 31700,
+     "earlier (reversed)": 9082
+    },
+    "|dy| > 2 c dt": {
+     "later": 161997476,
+     "tie": 7419158,
+     "earlier (reversed)": 1943366
+    }
+   },
+   "moving, sigma = +1 (v = -1/4)": {
+    "dt = 0, dy != 0 (simultaneous for the machine)": {
+     "later": 782081,
+     "tie": 48729,
+     "earlier (reversed)": 781990
+    },
+    "|dy| <= c dt (light can connect)": {
+     "later": 48906430,
+     "tie": 246876,
+     "earlier (reversed)": 37094
+    },
+    "c dt < |dy| < 2 c dt": {
+     "later": 44680236,
+     "tie": 2603156,
+     "earlier (reversed)": 697408
+    },
+    "|dy| = 2 c dt": {
+     "later": 519901,
+     "tie": 189092,
+     "earlier (reversed)": 97407
+    },
+    "|dy| > 2 c dt": {
+     "later": 48678527,
+     "tie": 2911171,
+     "earlier (reversed)": 44371902
+    }
+   },
+   "moving, sigma = -1 (v = +1/4)": {
+    "dt = 0, dy != 0 (simultaneous for the machine)": {
+     "later": 781833,
+     "tie": 48819,
+     "earlier (reversed)": 782148
+    },
+    "|dy| <= c dt (light can connect)": {
+     "later": 48902805,
+     "tie": 250203,
+     "earlier (reversed)": 37392
+    },
+    "c dt < |dy| < 2 c dt": {
+     "later": 44669115,
+     "tie": 2606772,
+     "earlier (reversed)": 704913
+    },
+    "|dy| = 2 c dt": {
+     "later": 520175,
+     "tie": 190980,
+     "earlier (reversed)": 95245
+    },
+    "|dy| > 2 c dt": {
+     "later": 48667857,
+     "tie": 2904544,
+     "earlier (reversed)": 44389199
+    }
+   }
+  },
+  "largest dt of a light-connectable pair whose order is reversed in lattice-time radar": 47,
+  "most reversals of light-connectable pairs by any single observer (machine ticks)": 0
+ },
+ "A_true": {
+  "definition": "t1 = last tick t with t + |y2_E - y2_O(t)| <= t_E; t2 = first tick t with t - |y2_E - y2_O(t)| >= t_E; tau = (t1 + t2)/2, rho = +-(t2 - t1)/4 pixels (c = 1/2); alternates: first tick not early / last tick not late",
+  "event_grid": "t_E = 0..180, y2_E = -262..262 (95025 events) for each of 238 observers",
+  "exact_hits (light on the event to the tick)": {
+   "rest (sigma = 0)": {
+    "t1": 0.7857145362749152,
+    "t2": 0.7857145362749152
+   },
+   "moving, sigma = +1 (v = -1/4)": {
+    "t1": 0.783027962566242,
+    "t2": 0.8360891870560379
+   },
+   "moving, sigma = -1 (v = +1/4)": {
+    "t1": 0.783027962566242,
+    "t2": 0.8360891870560379
+   }
+  },
+  "bracket_width_ticks (alternate minus primary; t1 and t2 pooled)": {
+   "rest (sigma = 0)": {
+    "-3": 94664,
+    "-2": 759116,
+    "-1": 3329128,
+    "0": 15580484,
+    "1": 3329128,
+    "2": 759116,
+    "3": 94664
+   },
+   "moving, sigma = +1 (v = -1/4)": {
+    "-5": 78373,
+    "-4": 314035,
+    "-3": 79278,
+    "-2": 315483,
+    "-1": 989704,
+    "0": 6459174,
+    "1": 1293784,
+    "2": 445803,
+    "3": 111858,
+    "4": 444355,
+    "5": 110953
+   },
+   "moving, sigma = -1 (v = +1/4)": {
+    "-5": 78373,
+    "-4": 314035,
+    "-3": 79278,
+    "-2": 315483,
+    "-1": 989704,
+    "0": 6459174,
+    "1": 1293784,
+    "2": 445803,
+    "3": 111858,
+    "4": 444355,
+    "5": 110953
+   }
+  },
+  "event_to_(t1,t2)_collisions": {
+   "rest (sigma = 0)": {
+    "observers injective": 0,
+    "observers": 126,
+    "largest number of events lost by one observer": 32248,
+    "largest number of events with one reading": 2
+   },
+   "moving, sigma = +1 (v = -1/4)": {
+    "observers injective": 0,
+    "observers": 56,
+    "largest number of events lost by one observer": 9389,
+    "largest number of events with one reading": 3
+   },
+   "moving, sigma = -1 (v = +1/4)": {
+    "observers injective": 0,
+    "observers": 56,
+    "largest number of events lost by one observer": 9389,
+    "largest number of events with one reading": 3
+   }
+  }
+ },
+ "C_lorentz": {
+  "ideal": "radar coordinates of the mover in machine ticks = gamma x (Lorentz transform of the resting ones), beta = 1/2, gamma = 2/sqrt3; gamma^2 = 4/3 exact; Lorentz itself iff the mover's clock runs at sqrt3/2 of a tick",
+  "max_departure_true_minus_ideal": {
+   "rest (sigma = 0)": {
+    "|tau| ticks": 1.5,
+    "|rho| pixels (events more than 3 pixels from the line)": 1.5,
+    "|tau| ticks, mean wobble taken off": 1.5,
+    "|rho| pixels, mean wobble taken off": 0.75
+   },
+   "moving, sigma = +1 (v = -1/4)": {
+    "|tau| ticks": 2.6666666666666856,
+    "|rho| pixels (events more than 3 pixels from the line)": 1.666666666666666,
+    "|tau| ticks, mean wobble taken off": 1.8333333333333428,
+    "|rho| pixels, mean wobble taken off": 0.833333333333333
+   },
+   "moving, sigma = -1 (v = +1/4)": {
+    "|tau| ticks": 2.6666666666666856,
+    "|rho| pixels (events more than 3 pixels from the line)": 1.666666666666666,
+    "|tau| ticks, mean wobble taken off": 1.8333333333333428,
+    "|rho| pixels, mean wobble taken off": 0.833333333333333
+   }
+  },
+  "by_distance (|rho_ideal| in bins of 20 pixels): [max |dtau|, max |drho|]": {
+   "rest bin 0": [
+    1.5,
+    1.5
+   ],
+   "rest bin 1": [
+    1.5,
+    1.5
+   ],
+   "rest bin 2": [
+    1.5,
+    1.5
+   ],
+   "rest bin 3": [
+    1.5,
+    1.5
+   ],
+   "rest bin 4": [
+    1.5,
+    1.5
+   ],
+   "rest bin 5": [
+    1.5,
+    1.5
+   ],
+   "rest bin 6": [
+    1.5,
+    1.5
+   ],
+   "moving bin 0": [
+    2.6666666666666856,
+    1.666666666666666
+   ],
+   "moving bin 1": [
+    2.6666666666666856,
+    1.6666666666666643
+   ],
+   "moving bin 2": [
+    2.6666666666666856,
+    1.6666666666666643
+   ],
+   "moving bin 3": [
+    2.6666666666666714,
+    1.6666666666666643
+   ],
+   "moving bin 4": [
+    2.6666666666666714,
+    1.6666666666666572
+   ],
+   "moving bin 5": [
+    2.6666666666666714,
+    1.6666666666666572
+   ],
+   "moving bin 6": [
+    2.6666666666666714,
+    1.6666666666666572
+   ],
+   "moving bin 7": [
+    2.6666666666666643,
+    1.6666666666666572
+   ],
+   "moving bin 8": [
+    2.666666666666657,
+    1.6666666666666572
+   ]
+  }
+ },
+ "D_lattice_time": {
+  "rate": "T advances by 2 f per 60 ticks: f/30 a tick; speed |sigma|/4 pixels a tick = |sigma|/2 of light",
+  "table (|f|, |sigma|): roots": {
+   "|f|=0, |sigma|=0": 26,
+   "|f|=0, |sigma|=2": 2,
+   "|f|=1, |sigma|=1": 60,
+   "|f|=2, |sigma|=0": 60,
+   "|f|=3, |sigma|=1": 40,
+   "|f|=4, |sigma|=0": 30,
+   "|f|=5, |sigma|=1": 12,
+   "|f|=6, |sigma|=0": 10
+  },
+  "table (f, sigma) signed": {
+   "f=-6, sigma=0": 5,
+   "f=-5, sigma=-1": 3,
+   "f=-5, sigma=1": 3,
+   "f=-4, sigma=0": 15,
+   "f=-3, sigma=-1": 10,
+   "f=-3, sigma=1": 10,
+   "f=-2, sigma=0": 30,
+   "f=-1, sigma=-1": 15,
+   "f=-1, sigma=1": 15,
+   "f=0, sigma=-2": 1,
+   "f=0, sigma=0": 26,
+   "f=0, sigma=2": 1,
+   "f=1, sigma=-1": 15,
+   "f=1, sigma=1": 15,
+   "f=2, sigma=0": 30,
+   "f=3, sigma=-1": 10,
+   "f=3, sigma=1": 10,
+   "f=4, sigma=0": 15,
+   "f=5, sigma=-1": 3,
+   "f=5, sigma=1": 3,
+   "f=6, sigma=0": 5
+  },
+  "light": "T of +-u2 over 60 ticks: values [-1, 0], f = 0: exactly 0 at every second tick, no advance",
+  "rings with both resting and moving members": 0,
+  "rings": 23,
+  "ratios f_moving / f_rest": [
+   "1/6",
+   "1/4",
+   "1/2",
+   "3/4",
+   "5/6",
+   "5/4",
+   "3/2",
+   "5/2"
+  ],
+  "sqrt(3)/2": 0.8660254037844386,
+  "nearest ratio": "5/6 = 0.8333 (off by 3.77 per cent)",
+  "any ratio equal to sqrt3/2": false,
+  "why": "the rates are rational; f_m^2 / f_r^2 = 3/4 has no solution in integers",
+  "E12 form on D_60": "Q_E = y^2 - (3/4) T^2 = 225 sigma^2 - 3 f^2 (in run 2139's units): rest -3 f^2 in {0, -12, -48, -108}; moving 222, 198, 150; light 900",
+  "k with k (2f)^2 - y^2 equal for a mover f_m and a rester f_r (y = 15 sigma per 60 ticks)": {
+   "f_m=1, f_r=0": "225/4",
+   "f_m=1, f_r=2": "none (f_m <= f_r)",
+   "f_m=1, f_r=4": "none (f_m <= f_r)",
+   "f_m=1, f_r=6": "none (f_m <= f_r)",
+   "f_m=3, f_r=0": "25/4",
+   "f_m=3, f_r=2": "45/4",
+   "f_m=3, f_r=4": "none (f_m <= f_r)",
+   "f_m=3, f_r=6": "none (f_m <= f_r)",
+   "f_m=5, f_r=0": "9/4",
+   "f_m=5, f_r=2": "75/28",
+   "f_m=5, f_r=4": "25/4",
+   "f_m=5, f_r=6": "none (f_m <= f_r)"
+  },
+  "by kind (old labels)": {
+   "room_carrier": {
+    "rest |f|: count": {
+     "2": 4
+    },
+    "moving |f|: count": {
+     "1": 6,
+     "3": 2
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "3/2"
+    ]
+   },
+   "nu^c": {
+    "rest |f|: count": {
+     "2": 1,
+     "4": 1
+    },
+    "moving |f|: count": {
+     "1": 1,
+     "3": 1
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "1/4",
+     "3/2",
+     "3/4"
+    ]
+   },
+   "e^c": {
+    "rest |f|: count": {
+     "2": 1,
+     "4": 1
+    },
+    "moving |f|: count": {
+     "3": 1,
+     "5": 1
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "3/2",
+     "3/4",
+     "5/2",
+     "5/4"
+    ]
+   },
+   "d": {
+    "rest |f|: count": {
+     "0": 2,
+     "2": 3,
+     "4": 1
+    },
+    "moving |f|: count": {
+     "1": 4,
+     "3": 2
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "1/4",
+     "3/2",
+     "3/4"
+    ]
+   },
+   "u": {
+    "rest |f|: count": {
+     "0": 1,
+     "2": 2,
+     "4": 2,
+     "6": 1
+    },
+    "moving |f|: count": {
+     "1": 3,
+     "3": 2,
+     "5": 1
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "1/4",
+     "1/6",
+     "3/2",
+     "3/4",
+     "5/2",
+     "5/4",
+     "5/6"
+    ]
+   },
+   "u^c": {
+    "rest |f|: count": {
+     "0": 2,
+     "2": 3,
+     "4": 1
+    },
+    "moving |f|: count": {
+     "1": 3,
+     "3": 2,
+     "5": 1
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "1/4",
+     "3/2",
+     "3/4",
+     "5/2",
+     "5/4"
+    ]
+   },
+   "d^c": {
+    "rest |f|: count": {
+     "0": 2,
+     "2": 3,
+     "4": 1
+    },
+    "moving |f|: count": {
+     "1": 4,
+     "3": 2
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "1/4",
+     "3/2",
+     "3/4"
+    ]
+   },
+   "other_triplet_or_10_6": {
+    "rest |f|: count": {
+     "0": 8,
+     "2": 16,
+     "4": 8,
+     "6": 4
+    },
+    "moving |f|: count": {
+     "1": 10,
+     "3": 6,
+     "5": 4
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "1/4",
+     "1/6",
+     "3/2",
+     "3/4",
+     "5/2",
+     "5/4",
+     "5/6"
+    ]
+   },
+   "e": {
+    "rest |f|: count": {
+     "4": 1,
+     "6": 1
+    },
+    "moving |f|: count": {
+     "3": 1,
+     "5": 1
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "3/4",
+     "5/4",
+     "5/6"
+    ]
+   },
+   "Higgs_10_6": {
+    "rest |f|: count": {
+     "0": 2,
+     "2": 6,
+     "4": 2
+    },
+    "moving |f|: count": {
+     "1": 8,
+     "3": 4
+    },
+    "light": {
+     "0": 2
+    },
+    "ratios moving/rest": [
+     "1/2",
+     "1/4",
+     "3/2",
+     "3/4"
+    ]
+   },
+   "-nu": {
+    "rest |f|: count": {
+     "0": 1,
+     "2": 1
+    },
+    "moving |f|: count": {
+     "1": 1,
+     "3": 1
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "3/2"
+    ]
+   },
+   "nu": {
+    "rest |f|: count": {
+     "0": 1,
+     "2": 1
+    },
+    "moving |f|: count": {
+     "1": 1,
+     "3": 1
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "3/2"
+    ]
+   },
+   "-e": {
+    "rest |f|: count": {
+     "4": 1,
+     "6": 1
+    },
+    "moving |f|: count": {
+     "3": 1,
+     "5": 1
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "3/4",
+     "5/4",
+     "5/6"
+    ]
+   },
+   "-d^c": {
+    "rest |f|: count": {
+     "0": 2,
+     "2": 3,
+     "4": 1
+    },
+    "moving |f|: count": {
+     "1": 4,
+     "3": 2
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "1/4",
+     "3/2",
+     "3/4"
+    ]
+   },
+   "-u^c": {
+    "rest |f|: count": {
+     "0": 2,
+     "2": 3,
+     "4": 1
+    },
+    "moving |f|: count": {
+     "1": 3,
+     "3": 2,
+     "5": 1
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "1/4",
+     "3/2",
+     "3/4",
+     "5/2",
+     "5/4"
+    ]
+   },
+   "-u": {
+    "rest |f|: count": {
+     "0": 1,
+     "2": 2,
+     "4": 2,
+     "6": 1
+    },
+    "moving |f|: count": {
+     "1": 3,
+     "3": 2,
+     "5": 1
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "1/4",
+     "1/6",
+     "3/2",
+     "3/4",
+     "5/2",
+     "5/4",
+     "5/6"
+    ]
+   },
+   "leptoquark_3_2": {
+    "rest |f|: count": {
+     "2": 2,
+     "4": 2,
+     "6": 2
+    },
+    "moving |f|: count": {
+     "1": 4,
+     "3": 2
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "1/4",
+     "1/6",
+     "3/2",
+     "3/4"
+    ]
+   },
+   "-d": {
+    "rest |f|: count": {
+     "0": 2,
+     "2": 3,
+     "4": 1
+    },
+    "moving |f|: count": {
+     "1": 4,
+     "3": 2
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "1/4",
+     "3/2",
+     "3/4"
+    ]
+   },
+   "gluon": {
+    "rest |f|: count": {
+     "2": 4,
+     "4": 2
+    },
+    "moving |f|: count": {},
+    "light": {},
+    "ratios moving/rest": []
+   },
+   "W_boson": {
+    "rest |f|: count": {},
+    "moving |f|: count": {
+     "3": 2
+    },
+    "light": {},
+    "ratios moving/rest": []
+   },
+   "-e^c": {
+    "rest |f|: count": {
+     "2": 1,
+     "4": 1
+    },
+    "moving |f|: count": {
+     "3": 1,
+     "5": 1
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "3/2",
+     "3/4",
+     "5/2",
+     "5/4"
+    ]
+   },
+   "-nu^c": {
+    "rest |f|: count": {
+     "2": 1,
+     "4": 1
+    },
+    "moving |f|: count": {
+     "1": 1,
+     "3": 1
+    },
+    "light": {},
+    "ratios moving/rest": [
+     "1/2",
+     "1/4",
+     "3/2",
+     "3/4"
+    ]
+   }
+  },
+  "by count class (E, Q)": {
+   "(0, 30)": {
+    "light": {
+     "0": 2
+    }
+   },
+   "(10, 20)": {
+    "rest": {
+     "0": 6
+    }
+   },
+   "(14, 16)": {
+    "moving": {
+     "1": 60
+    }
+   },
+   "(15, 15)": {
+    "moving": {
+     "3": 40,
+     "5": 12
+    }
+   },
+   "(16, 14)": {
+    "rest": {
+     "2": 60
+    }
+   },
+   "(18, 12)": {
+    "rest": {
+     "0": 20,
+     "4": 30
+    }
+   },
+   "(24, 6)": {
+    "rest": {
+     "6": 10
+    }
+   }
+  },
+  "T monotone over a day (bits of one sign)": {
+   "roots": 10,
+   "of which f = 0 (all bits 0)": 0,
+   "by class": {
+    "rest": 10,
+    "moving": 0,
+    "light": 0
+   }
+  },
+  "largest number of ticks in 60 with one value of T, per root (min, max over observers)": [
+   5,
+   48
+  ],
+  "max |T(t) - f t / 30| over a day (max over roots)": 1.9666666666666668
+ },
+ "E_observer": {
+  "machine": "the step (x, a) -> (x + g(a) n_j, W a) is a bijection with an exact inverse (run 2139; used here to run the worldlines backward)",
+  "distinct y-worldlines per class (of 126, 56, 56 roots)": {
+   "rest (sigma = 0)": 126,
+   "moving, sigma = +1 (v = -1/4)": 56,
+   "moving, sigma = -1 (v = +1/4)": 56
+  },
+  "radar": "a radar reading is (t1, t2); the event's root (240 values), its x, z and its lattice time T do not enter; events off the observer's y-line are never reached by +-u2 light, which moves along y only",
+  "non-injective": {
+   "rest (sigma = 0)": {
+    "observers injective": 0,
+    "observers": 126,
+    "largest number of events lost by one observer": 32248,
+    "largest number of events with one reading": 2
+   },
+   "moving, sigma = +1 (v = -1/4)": {
+    "observers injective": 0,
+    "observers": 56,
+    "largest number of events lost by one observer": 9389,
+    "largest number of events with one reading": 3
+   },
+   "moving, sigma = -1 (v = +1/4)": {
+    "observers injective": 0,
+    "observers": 56,
+    "largest number of events lost by one observer": 9389,
+    "largest number of events with one reading": 3
+   }
+  },
+  "clock": "in lattice time T_O the reading of a tick is many-to-one (see D: ticks per value of T) and 28 roots (f = 0) have no advancing clock"
+ },
+ "runtime_s": 47.3
+}

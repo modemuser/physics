@@ -1,0 +1,2 @@
+random near-equal tables: W hits 4 in 10000 (best chi2 3.42); P hits 0 in 10000 (best chi2 44.78)
+rate W 4.00e-04; rate P 0.00e+00 (95% upper bound if zero: 3.0e-04)

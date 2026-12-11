@@ -1,0 +1,16 @@
+out to 2 and back smoothly in 2*tau ticks: Lam against tau, for three widths
+   tau    sigma=1.5     sigma=3      sigma=5
+     2     0.036922    0.002726    0.000366
+     4     0.100570    0.009753    0.001405
+     8     0.135258    0.026117    0.004796
+    16     0.071152    0.033325    0.011040
+    32     0.021282    0.016805    0.010678
+fall from one tau to twice it (a factor 4 would be 'as one over tau squared'):
+    2 ->  4:    0.37    0.28    0.26
+    4 ->  8:    0.74    0.37    0.29
+    8 -> 16:    1.90    0.78    0.43
+   16 -> 32:    3.34    1.98    1.03
+for comparison, the same body held in two places 2 apart for 40 ticks (switched on at tick 0):
+   sigma=1.5:  Lam = 0.151513
+   sigma=3.0:  Lam = 0.039968
+   sigma=5.0:  Lam = 0.015863

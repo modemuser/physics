@@ -1,0 +1,25 @@
+=== Q4: TheMapOfABody (Rest mass m vs Active mass M_act on 3D BCC) ===
+Analytic weak-field BCC slope M_act / q_occ = 8 / (4*pi*...) -> check exact lattice continuum factor!
+
+--- Candidate occupation rule: rule_q_eq_m ---
+m_rest=0.020 q_occ=0.02000 | u0=0.02708 | M_act=0.025739 | G_eff=M_act/m=1.28695 | M_act/q=1.28695 | rel_rms=2.27e-02
+m_rest=0.050 q_occ=0.05000 | u0=0.06697 | M_act=0.063658 | G_eff=M_act/m=1.27316 | M_act/q=1.27316 | rel_rms=2.27e-02
+m_rest=0.100 q_occ=0.10000 | u0=0.13158 | M_act=0.125083 | G_eff=M_act/m=1.25083 | M_act/q=1.25083 | rel_rms=2.27e-02
+m_rest=0.200 q_occ=0.20000 | u0=0.25424 | M_act=0.241684 | G_eff=M_act/m=1.20842 | M_act/q=1.20842 | rel_rms=2.27e-02
+m_rest=0.400 q_occ=0.40000 | u0=0.47620 | M_act=0.452676 | G_eff=M_act/m=1.13169 | M_act/q=1.13169 | rel_rms=2.27e-02
+
+--- Candidate occupation rule: rule_q_eq_2m_over_pi ---
+m_rest=0.020 q_occ=0.01273 | u0=0.01728 | M_act=0.016429 | G_eff=M_act/m=0.82146 | M_act/q=1.29034 | rel_rms=2.27e-02
+m_rest=0.050 q_occ=0.03183 | u0=0.04291 | M_act=0.040791 | G_eff=M_act/m=0.81582 | M_act/q=1.28148 | rel_rms=2.27e-02
+m_rest=0.100 q_occ=0.06366 | u0=0.08485 | M_act=0.080659 | G_eff=M_act/m=0.80659 | M_act/q=1.26698 | rel_rms=2.27e-02
+m_rest=0.200 q_occ=0.12732 | u0=0.16594 | M_act=0.157748 | G_eff=M_act/m=0.78874 | M_act/q=1.23895 | rel_rms=2.27e-02
+m_rest=0.400 q_occ=0.25465 | u0=0.31782 | M_act=0.302125 | G_eff=M_act/m=0.75531 | M_act/q=1.18644 | rel_rms=2.27e-02
+
+--- Candidate occupation rule: rule_q_eq_sin_m ---
+m_rest=0.020 q_occ=0.02000 | u0=0.02707 | M_act=0.025737 | G_eff=M_act/m=1.28687 | M_act/q=1.28696 | rel_rms=2.27e-02
+m_rest=0.050 q_occ=0.04998 | u0=0.06694 | M_act=0.063632 | G_eff=M_act/m=1.27264 | M_act/q=1.27317 | rel_rms=2.27e-02
+m_rest=0.100 q_occ=0.09983 | u0=0.13137 | M_act=0.124882 | G_eff=M_act/m=1.24882 | M_act/q=1.25090 | rel_rms=2.27e-02
+m_rest=0.200 q_occ=0.19867 | u0=0.25266 | M_act=0.240185 | G_eff=M_act/m=1.20092 | M_act/q=1.20897 | rel_rms=2.27e-02
+m_rest=0.400 q_occ=0.38942 | u0=0.46516 | M_act=0.442187 | G_eff=M_act/m=1.10547 | M_act/q=1.13551 | rel_rms=2.27e-02
+
+m=0 control: u_origin=0.0e+00, M_act=0.0e+00

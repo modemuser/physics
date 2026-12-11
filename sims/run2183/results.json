@@ -1,0 +1,1398 @@
+{
+ "0 setup as run 2177: five places, 10 + 10 nucleon roots, changer, 20 movers, 6 gluons; Y = <x, s5>/6, T3 = <x, c>/2 on all 240": {
+  "ok": true,
+  "detail": ""
+ },
+ "0 quark roots: 75 = 15 u_L + 15 d_L + 15 u_R (one ring place) + 30 d_R (a pair of places), each (kind, places, colour) once": {
+  "ok": true,
+  "detail": ""
+ },
+ "0 convention C1 is a sixteen: for each place k0 left out and each j != k0 the 15 roots Q(j), u^c(j), e^c(j), d^c({j,k0}), L({j,k0}) have products 0 or 1, and exactly one mover completes them to sixteen roots each with product 1 with ten and 0 with five of the others (a sixteen; 20 of them, CRY-978)": {
+  "ok": true,
+  "detail": "the singlet is the mover (from j to k0, from k0 to j): {(False, True): 20}"
+ },
+ "1 the grade 5<x, P_k> mod 5 is the same for every place k, and adds: grade(a + b) = grade(a) + grade(b) mod 5 on all pairs of roots whose sum is a root": {
+  "ok": true,
+  "detail": ""
+ },
+ "1 the hand is a class of the grade: L = grades [3, 4], R = [1, 2], 0 = the 40 roots of the two sl(5) (20 still: gluons, W, X; 20 movers); 100 L, 100 R; every quark root as run 2177 named it; ALL 20 nucleon roots are R, the places L, electron and neutrino roots L, opposites of places R": {
+  "ok": true,
+  "detail": ""
+ },
+ "1 no helicity that adds: two L roots sum to an L root in 300 cases and to an R root in 900 (so no linear function is -1/2 on every L root); three L quark roots u_L u_L d_L of three colours sum to a root in 60 cases, always a proton root (hand R), the same root that u_L u_R d_R gives": {
+  "ok": true,
+  "detail": "{('p', 'R'): 60}"
+ },
+ "1 a proton root (R) has exactly three L partners of its charge: the three places outside its slot, joined by a neutrino root (a Higgs-type direction); (place, proton root) has the charges of the positron (e^c, and the opposite of the electron root): 30 such pairs = the 30 mass triangles of CRY-1886": {
+  "ok": true,
+  "detail": ""
+ },
+ "1 a neutron root has NO L partner: the neutral colourless roots that differ from it by a root are movers (grade 0), other neutron roots (R) and none of hand L": {
+  "ok": true,
+  "detail": "{('n', 'R'): 60, ('mover', '0'): 60}"
+ },
+ "2 the roots at right angles to the six gluons, the changer and Y (s5) are exactly the 20 movers: the commutant of su(3) x su(2) x u(1) in E8 is the places' sl(5) (rank 4) plus Y and the Cartan directions": {
+  "ok": true,
+  "detail": ""
+ },
+ "2 only two kinds of set of roots get half-whole spin under an sl(2) of the commutant: the 128 of a D8 (one place left out: classes [4,1], [2,2,1]) or 112 roots = the (56, 2) of an E7 x sl(2) (classes [2,1,1,1]: the roots with an odd product with one mover; [3,2]: 112 as well); in neither are all 20 nucleon roots (8 and 12 of them)": {
+  "ok": true,
+  "detail": "[8, 8, 12, 12]"
+ },
+ "2 THEOREM (spin and statistics fail inside): for every J_z = diag(h), 2h whole, sum 0 (6561 scanned; by hand: the number t of half-whole h_k is even, and the half-whole slots are t (5 - t)), the number of the ten slots with half-whole m is 0, 6 or 4 and never 10; over the seven classes: {'[5]': 0, '[4, 1]': 4, '[3, 2]': 6, '[3, 1, 1]': 0, '[2, 2, 1]': 4, '[2, 1, 1, 1]': 6, '[1, 1, 1, 1, 1]': 0}": {
+  "ok": true,
+  "detail": "[0, 4, 6]"
+ },
+ "2 contents of the ten slots as predicted (P2): [5]: 1 + 3; [4,1]: 0 + 3/2 + 2; [3,2]: 0 + 1/2 + 1 + 3/2; [3,1,1]: 0 + 3 x 1; [2,2,1]: 3 x 0 + 2 x 1/2 + 1; [2,1,1,1]: 4 x 0 + 3 x 1/2": {
+  "ok": true,
+  "detail": ""
+ },
+ "2 the brief's line: under 5 = (2,1) + (1,2) + (1,1) the ten slots are (1,1) + (1,1) + (2,2) + (2,1) + (1,2): two scalars, a four-vector and two Weyl spinors (four of ten slots are spinors)": {
+  "ok": true,
+  "detail": ""
+ },
+ "3 for each of the five places k0: the roots with (5/2)<x, P_k0> whole are 112 of rank 8, each with products (+-2: 1, +-1: 24, 0: 62) inside the set (a D8: CRY-978's SO(10) x SU(4) with k0 left out); with so(4) in its SU(4), 4 = (2,1) + (1,2), ALL 128 others have m = +-1/2 under exactly one of the two sl(2) and all 112 whole m": {
+  "ok": true,
+  "detail": ""
+ },
+ "3 nucleon roots in this frame: 8 of 20 are in the 128 (slot holds k0: the lepton doublets of the sixteens), 12 are in the 112 (Higgs-type, part of a (2,2) and two scalars): {(8, 12): 5}": {
+  "ok": true,
+  "detail": ""
+ },
+ "3 the price: the four sixteens of one k0 are all of hand L (grade); two of them are the m = +1/2 and m = -1/2 states of ONE family under the first sl(2), the other two the same under the second: (16, (2,1)) + (16, (1,2)), one family and one mirror family; the four copies are spent on spin and the Lorentz hand is not the grade's hand": {
+  "ok": true,
+  "detail": ""
+ },
+ "4 He-4 has no sl(5) singlet (2A = 8 boxes, not a multiple of 5); its T = 0 states (825) are four irreps, 15 + 40 + 210 + 560, once each; the one of LOWEST Casimir is the fifteen (2,2,2,2,0), the symmetric square of the places, and its five extreme weights are exactly the weights of the 30 closed fours (6 for each place left empty, among 21 sets of that weight; the irrep holds that weight once). PREDICTED WRONGLY: I had the ten (2,2,2,1,1) lowest; it is not among the T = 0 irreps": {
+  "ok": true,
+  "detail": ""
+ },
+ "score_S2": {
+  "[5]": {
+   "low": 4,
+   "low_strict": 0,
+   "high": 6,
+   "any": 6,
+   "cls": 7,
+   "miss": [
+    "n-1",
+    "H-1",
+    "H-2",
+    "H-3",
+    "He-3",
+    "Li-6",
+    "Li-7",
+    "Be-9",
+    "N-14",
+    "O-17"
+   ],
+   "nJ": 44
+  },
+  "[4, 1]": {
+   "low": 8,
+   "low_strict": 0,
+   "high": 12,
+   "any": 12,
+   "cls": 0,
+   "miss": [
+    "n-1",
+    "H-1",
+    "H-2",
+    "H-3",
+    "He-3",
+    "O-17"
+   ],
+   "nJ": 65
+  },
+  "[3, 2]": {
+   "low": 13,
+   "low_strict": 0,
+   "high": 14,
+   "any": 14,
+   "cls": 0,
+   "miss": [
+    "O-17"
+   ],
+   "nJ": 62
+  },
+  "[3, 1, 1]": {
+   "low": 6,
+   "low_strict": 0,
+   "high": 7,
+   "any": 7,
+   "cls": 7,
+   "miss": [
+    "n-1",
+    "H-1",
+    "H-3",
+    "He-3",
+    "Li-7",
+    "Be-9",
+    "B-10",
+    "O-17"
+   ],
+   "nJ": 37
+  },
+  "[2, 2, 1]": {
+   "low": 11,
+   "low_strict": 0,
+   "high": 14,
+   "any": 14,
+   "cls": 0,
+   "miss": [
+    "H-2",
+    "B-10",
+    "O-17"
+   ],
+   "nJ": 44
+  },
+  "[2, 1, 1, 1]": {
+   "low": 9,
+   "low_strict": 0,
+   "high": 13,
+   "any": 13,
+   "cls": 0,
+   "miss": [
+    "H-2",
+    "Li-7",
+    "Be-9",
+    "B-10",
+    "O-17"
+   ],
+   "nJ": 37
+  },
+  "(2,1)+(1,2)+(1,1) with the swap, fifth place even": {
+   "low": 11,
+   "low_strict": 0,
+   "high": 14,
+   "any": 14,
+   "cls": 0,
+   "miss": [
+    "H-2",
+    "B-10",
+    "O-17"
+   ],
+   "nJ": 80
+  },
+  "(2,1)+(1,2)+(1,1) with the swap, fifth place odd": {
+   "low": 11,
+   "low_strict": 0,
+   "high": 14,
+   "any": 14,
+   "cls": 0,
+   "miss": [
+    "H-2",
+    "B-10",
+    "O-17"
+   ],
+   "nJ": 80
+  },
+  "(2,2)+(1,1): [3,1,1] with the vector odd": {
+   "low": 4,
+   "low_strict": 0,
+   "high": 7,
+   "any": 7,
+   "cls": 7,
+   "miss": [
+    "n-1",
+    "H-1",
+    "H-3",
+    "He-3",
+    "Li-6",
+    "Li-7",
+    "Be-9",
+    "B-10",
+    "N-14",
+    "O-17"
+   ],
+   "nJ": 49
+  }
+ },
+ "table_S2": {
+  "n-1 | [5]": {
+   "low": "1 + 3",
+   "high": "1 + 3",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "n-1 | [4, 1]": {
+   "low": "0 + 3/2 + 2",
+   "high": "0 + 3/2 + 2",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "n-1 | [3, 2]": {
+   "low": "0 + 1/2 + 1 + 3/2",
+   "high": "0 + 1/2 + 1 + 3/2",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "n-1 | [3, 1, 1]": {
+   "low": "0 + 3 x 1",
+   "high": "0 + 3 x 1",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "n-1 | [2, 2, 1]": {
+   "low": "3 x 0 + 2 x 1/2 + 1",
+   "high": "3 x 0 + 2 x 1/2 + 1",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "n-1 | [2, 1, 1, 1]": {
+   "low": "4 x 0 + 3 x 1/2",
+   "high": "4 x 0 + 3 x 1/2",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "n-1 | (2,1)+(1,2)+(1,1) with the swap, fifth place even": {
+   "low": "0- + 2 x 0+ + 1/2- + 1/2+ + 1-",
+   "high": "0- + 2 x 0+ + 1/2- + 1/2+ + 1-",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "n-1 | (2,1)+(1,2)+(1,1) with the swap, fifth place odd": {
+   "low": "0- + 2 x 0+ + 1/2- + 1/2+ + 1-",
+   "high": "0- + 2 x 0+ + 1/2- + 1/2+ + 1-",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "n-1 | (2,2)+(1,1): [3,1,1] with the vector odd": {
+   "low": "0+ + 2 x 1- + 1+",
+   "high": "0+ + 2 x 1- + 1+",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "H-1 | [5]": {
+   "low": "1 + 3",
+   "high": "1 + 3",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "H-1 | [4, 1]": {
+   "low": "0 + 3/2 + 2",
+   "high": "0 + 3/2 + 2",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "H-1 | [3, 2]": {
+   "low": "0 + 1/2 + 1 + 3/2",
+   "high": "0 + 1/2 + 1 + 3/2",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-1 | [3, 1, 1]": {
+   "low": "0 + 3 x 1",
+   "high": "0 + 3 x 1",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "H-1 | [2, 2, 1]": {
+   "low": "3 x 0 + 2 x 1/2 + 1",
+   "high": "3 x 0 + 2 x 1/2 + 1",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-1 | [2, 1, 1, 1]": {
+   "low": "4 x 0 + 3 x 1/2",
+   "high": "4 x 0 + 3 x 1/2",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-1 | (2,1)+(1,2)+(1,1) with the swap, fifth place even": {
+   "low": "0- + 2 x 0+ + 1/2- + 1/2+ + 1-",
+   "high": "0- + 2 x 0+ + 1/2- + 1/2+ + 1-",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-1 | (2,1)+(1,2)+(1,1) with the swap, fifth place odd": {
+   "low": "0- + 2 x 0+ + 1/2- + 1/2+ + 1-",
+   "high": "0- + 2 x 0+ + 1/2- + 1/2+ + 1-",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-1 | (2,2)+(1,1): [3,1,1] with the vector odd": {
+   "low": "0+ + 2 x 1- + 1+",
+   "high": "0+ + 2 x 1- + 1+",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "H-2 | [5]": {
+   "low": "2",
+   "high": "2 x 0 + 2 x 2 + 3 + 2 x 4 + 6",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": true
+  },
+  "H-2 | [4, 1]": {
+   "low": "0 + 3/2",
+   "high": "0 + 1/2 + 1 + 3/2 + 2 x 2 + 5/2 + 3 + 7/2 + 4",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-2 | [3, 2]": {
+   "low": "1/2 + 1",
+   "high": "2 x 0 + 2 x 1/2 + 3 x 1 + 3 x 3/2 + 2 x 2 + 5/2 + 3",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-2 | [3, 1, 1]": {
+   "low": "2 x 0 + 1",
+   "high": "5 x 0 + 5 x 1 + 6 x 2",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "H-2 | [2, 2, 1]": {
+   "low": "0 + 2 x 1/2",
+   "high": "7 x 0 + 6 x 1/2 + 6 x 1 + 2 x 3/2 + 2",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-2 | [2, 1, 1, 1]": {
+   "low": "3 x 0 + 1/2",
+   "high": "10 x 0 + 11 x 1/2 + 6 x 1",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-2 | (2,1)+(1,2)+(1,1) with the swap, fifth place even": {
+   "low": "0+ + 1/2- + 1/2+",
+   "high": "3 x 0- + 4 x 0+ + 3 x 1/2- + 3 x 1/2+ + 3 x 1- + 3 x 1+ + 3/2- + 3/2+ + 2+",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-2 | (2,1)+(1,2)+(1,1) with the swap, fifth place odd": {
+   "low": "0+ + 1/2- + 1/2+",
+   "high": "3 x 0- + 4 x 0+ + 3 x 1/2- + 3 x 1/2+ + 3 x 1- + 3 x 1+ + 3/2- + 3/2+ + 2+",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-2 | (2,2)+(1,1): [3,1,1] with the vector odd": {
+   "low": "2 x 0- + 1+",
+   "high": "5 x 0+ + 4 x 1- + 1+ + 2 x 2- + 4 x 2+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "H-3 | [5]": {
+   "low": "2",
+   "high": "0 + 4 x 1 + 6 x 2 + 6 x 3 + 6 x 4 + 5 x 5 + 3 x 6 + 2 x 7 + 8",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "H-3 | [4, 1]": {
+   "low": "0 + 3/2",
+   "high": "0 + 4 x 1/2 + 5 x 1 + 5 x 3/2 + 7 x 2 + 6 x 5/2 + 5 x 3 + 5 x 7/2 + 4 x 4 + 2 x 9/2 + 2 x 5 + 11/2",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-3 | [3, 2]": {
+   "low": "1/2 + 1",
+   "high": "5 x 0 + 10 x 1/2 + 12 x 1 + 12 x 3/2 + 11 x 2 + 8 x 5/2 + 5 x 3 + 3 x 7/2 + 4",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-3 | [3, 1, 1]": {
+   "low": "2 x 0 + 1",
+   "high": "12 x 0 + 29 x 1 + 25 x 2 + 8 x 3",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "H-3 | [2, 2, 1]": {
+   "low": "0 + 2 x 1/2",
+   "high": "20 x 0 + 30 x 1/2 + 28 x 1 + 16 x 3/2 + 8 x 2 + 2 x 5/2",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-3 | [2, 1, 1, 1]": {
+   "low": "3 x 0 + 1/2",
+   "high": "41 x 0 + 54 x 1/2 + 33 x 1 + 8 x 3/2",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-3 | (2,1)+(1,2)+(1,1) with the swap, fifth place even": {
+   "low": "0+ + 1/2- + 1/2+",
+   "high": "10 x 0- + 10 x 0+ + 15 x 1/2- + 15 x 1/2+ + 14 x 1- + 14 x 1+ + 8 x 3/2- + 8 x 3/2+ + 4 x 2- + 4 x 2+ + 5/2- + 5/2+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-3 | (2,1)+(1,2)+(1,1) with the swap, fifth place odd": {
+   "low": "0- + 1/2- + 1/2+",
+   "high": "10 x 0- + 10 x 0+ + 15 x 1/2- + 15 x 1/2+ + 14 x 1- + 14 x 1+ + 8 x 3/2- + 8 x 3/2+ + 4 x 2- + 4 x 2+ + 5/2- + 5/2+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "H-3 | (2,2)+(1,1): [3,1,1] with the vector odd": {
+   "low": "2 x 0+ + 1-",
+   "high": "4 x 0- + 8 x 0+ + 16 x 1- + 13 x 1+ + 12 x 2- + 13 x 2+ + 4 x 3- + 4 x 3+",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "He-3 | [5]": {
+   "low": "2",
+   "high": "0 + 4 x 1 + 6 x 2 + 6 x 3 + 6 x 4 + 5 x 5 + 3 x 6 + 2 x 7 + 8",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "He-3 | [4, 1]": {
+   "low": "0 + 3/2",
+   "high": "0 + 4 x 1/2 + 5 x 1 + 5 x 3/2 + 7 x 2 + 6 x 5/2 + 5 x 3 + 5 x 7/2 + 4 x 4 + 2 x 9/2 + 2 x 5 + 11/2",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "He-3 | [3, 2]": {
+   "low": "1/2 + 1",
+   "high": "5 x 0 + 10 x 1/2 + 12 x 1 + 12 x 3/2 + 11 x 2 + 8 x 5/2 + 5 x 3 + 3 x 7/2 + 4",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "He-3 | [3, 1, 1]": {
+   "low": "2 x 0 + 1",
+   "high": "12 x 0 + 29 x 1 + 25 x 2 + 8 x 3",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "He-3 | [2, 2, 1]": {
+   "low": "0 + 2 x 1/2",
+   "high": "20 x 0 + 30 x 1/2 + 28 x 1 + 16 x 3/2 + 8 x 2 + 2 x 5/2",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "He-3 | [2, 1, 1, 1]": {
+   "low": "3 x 0 + 1/2",
+   "high": "41 x 0 + 54 x 1/2 + 33 x 1 + 8 x 3/2",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "He-3 | (2,1)+(1,2)+(1,1) with the swap, fifth place even": {
+   "low": "0+ + 1/2- + 1/2+",
+   "high": "10 x 0- + 10 x 0+ + 15 x 1/2- + 15 x 1/2+ + 14 x 1- + 14 x 1+ + 8 x 3/2- + 8 x 3/2+ + 4 x 2- + 4 x 2+ + 5/2- + 5/2+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "He-3 | (2,1)+(1,2)+(1,1) with the swap, fifth place odd": {
+   "low": "0- + 1/2- + 1/2+",
+   "high": "10 x 0- + 10 x 0+ + 15 x 1/2- + 15 x 1/2+ + 14 x 1- + 14 x 1+ + 8 x 3/2- + 8 x 3/2+ + 4 x 2- + 4 x 2+ + 5/2- + 5/2+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "He-3 | (2,2)+(1,1): [3,1,1] with the vector odd": {
+   "low": "2 x 0+ + 1-",
+   "high": "4 x 0- + 8 x 0+ + 16 x 1- + 13 x 1+ + 12 x 2- + 13 x 2+ + 4 x 3- + 4 x 3+",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "He-4 | [5]": {
+   "low": "0 + 2 + 4",
+   "high": "4 x 0 + 3 x 1 + 10 x 2 + 7 x 3 + 11 x 4 + 7 x 5 + 8 x 6 + 4 x 7 + 4 x 8 + 9 + 10",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "He-4 | [4, 1]": {
+   "low": "0 + 1 + 3/2 + 3",
+   "high": "2 x 0 + 5 x 1/2 + 7 x 1 + 7 x 3/2 + 10 x 2 + 9 x 5/2 + 9 x 3 + 8 x 7/2 + 8 x 4 + 5 x 9/2 + 5 x 5 + 3 x 11/2 + 2 x 6 + 13/2 + 7",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "He-4 | [3, 2]": {
+   "low": "0 + 1/2 + 1 + 3/2 + 2",
+   "high": "7 x 0 + 13 x 1/2 + 17 x 1 + 18 x 3/2 + 18 x 2 + 15 x 5/2 + 12 x 3 + 8 x 7/2 + 5 x 4 + 2 x 9/2 + 5",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "He-4 | [3, 1, 1]": {
+   "low": "4 x 0 + 2 x 1 + 2",
+   "high": "22 x 0 + 38 x 1 + 46 x 2 + 20 x 3 + 6 x 4",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "He-4 | [2, 2, 1]": {
+   "low": "2 x 0 + 2 x 1/2 + 3 x 1",
+   "high": "27 x 0 + 40 x 1/2 + 47 x 1 + 32 x 3/2 + 23 x 2 + 8 x 5/2 + 3 x 3",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "He-4 | [2, 1, 1, 1]": {
+   "low": "6 x 0 + 3 x 1/2 + 1",
+   "high": "60 x 0 + 84 x 1/2 + 66 x 1 + 26 x 3/2 + 6 x 2",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "He-4 | (2,1)+(1,2)+(1,1) with the swap, fifth place even": {
+   "low": "0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+",
+   "high": "13 x 0- + 14 x 0+ + 20 x 1/2- + 20 x 1/2+ + 23 x 1- + 24 x 1+ + 16 x 3/2- + 16 x 3/2+ + 11 x 2- + 12 x 2+ + 4 x 5/2- + 4 x 5/2+ + 3- + 2 x 3+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "He-4 | (2,1)+(1,2)+(1,1) with the swap, fifth place odd": {
+   "low": "0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+",
+   "high": "13 x 0- + 14 x 0+ + 20 x 1/2- + 20 x 1/2+ + 23 x 1- + 24 x 1+ + 16 x 3/2- + 16 x 3/2+ + 11 x 2- + 12 x 2+ + 4 x 5/2- + 4 x 5/2+ + 3- + 2 x 3+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "He-4 | (2,2)+(1,1): [3,1,1] with the vector odd": {
+   "low": "4 x 0+ + 2 x 1- + 2+",
+   "high": "2 x 0- + 20 x 0+ + 26 x 1- + 12 x 1+ + 18 x 2- + 28 x 2+ + 12 x 3- + 8 x 3+ + 2 x 4- + 4 x 4+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "Li-6 | [5]": {
+   "low": "0 + 2 + 4",
+   "high": "8 x 0 + 4 x 1 + 15 x 2 + 12 x 3 + 20 x 4 + 13 x 5 + 18 x 6 + 10 x 7 + 11 x 8 + 6 x 9 + 5 x 10 + 11 + 2 x 12",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "Li-6 | [4, 1]": {
+   "low": "0 + 1 + 3/2 + 3",
+   "high": "7 x 0 + 6 x 1/2 + 11 x 1 + 15 x 3/2 + 16 x 2 + 15 x 5/2 + 19 x 3 + 14 x 7/2 + 16 x 4 + 13 x 9/2 + 11 x 5 + 8 x 11/2 + 10 x 6 + 4 x 13/2 + 4 x 7 + 3 x 15/2 + 2 x 8 + 9",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Li-6 | [3, 2]": {
+   "low": "0 + 1/2 + 1 + 3/2 + 2",
+   "high": "12 x 0 + 19 x 1/2 + 27 x 1 + 32 x 3/2 + 33 x 2 + 31 x 5/2 + 28 x 3 + 21 x 7/2 + 17 x 4 + 11 x 9/2 + 6 x 5 + 3 x 11/2 + 2 x 6",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Li-6 | [3, 1, 1]": {
+   "low": "4 x 0 + 2 x 1 + 2",
+   "high": "50 x 0 + 75 x 1 + 80 x 2 + 49 x 3 + 31 x 4 + 5 x 5 + 6",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "Li-6 | [2, 2, 1]": {
+   "low": "2 x 0 + 2 x 1/2 + 3 x 1",
+   "high": "44 x 0 + 62 x 1/2 + 82 x 1 + 68 x 3/2 + 63 x 2 + 32 x 5/2 + 21 x 3 + 2 x 7/2 + 4",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Li-6 | [2, 1, 1, 1]": {
+   "low": "6 x 0 + 3 x 1/2 + 1",
+   "high": "125 x 0 + 155 x 1/2 + 129 x 1 + 80 x 3/2 + 36 x 2 + 6 x 5/2 + 3",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Li-6 | (2,1)+(1,2)+(1,1) with the swap, fifth place even": {
+   "low": "0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+",
+   "high": "21 x 0- + 23 x 0+ + 31 x 1/2- + 31 x 1/2+ + 41 x 1- + 41 x 1+ + 34 x 3/2- + 34 x 3/2+ + 30 x 2- + 33 x 2+ + 16 x 5/2- + 16 x 5/2+ + 10 x 3- + 11 x 3+ + 7/2- + 7/2+ + 4+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Li-6 | (2,1)+(1,2)+(1,1) with the swap, fifth place odd": {
+   "low": "0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+",
+   "high": "21 x 0- + 23 x 0+ + 31 x 1/2- + 31 x 1/2+ + 41 x 1- + 41 x 1+ + 34 x 3/2- + 34 x 3/2+ + 30 x 2- + 33 x 2+ + 16 x 5/2- + 16 x 5/2+ + 10 x 3- + 11 x 3+ + 7/2- + 7/2+ + 4+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Li-6 | (2,2)+(1,1): [3,1,1] with the vector odd": {
+   "low": "4 x 0+ + 2 x 1- + 2+",
+   "high": "50 x 0+ + 58 x 1- + 17 x 1+ + 24 x 2- + 56 x 2+ + 34 x 3- + 15 x 3+ + 10 x 4- + 21 x 4+ + 4 x 5- + 5+ + 6+",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "Li-7 | [5]": {
+   "low": "2 x 1 + 2 + 2 x 3 + 4 + 5",
+   "high": "0 + 3 x 1 + 4 x 2 + 6 x 3 + 6 x 4 + 6 x 5 + 6 x 6 + 5 x 7 + 4 x 8 + 3 x 9 + 2 x 10 + 11 + 12",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "Li-7 | [4, 1]": {
+   "low": "0 + 1/2 + 1 + 2 x 3/2 + 2 x 2 + 5/2 + 3 + 7/2",
+   "high": "3 x 0 + 2 x 1/2 + 5 x 1 + 7 x 3/2 + 6 x 2 + 6 x 5/2 + 8 x 3 + 5 x 7/2 + 6 x 4 + 5 x 9/2 + 4 x 5 + 3 x 11/2 + 4 x 6 + 13/2 + 2 x 7 + 2 x 15/2 + 8 + 9",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Li-7 | [3, 2]": {
+   "low": "2 x 0 + 3 x 1/2 + 3 x 1 + 3 x 3/2 + 2 x 2 + 5/2",
+   "high": "4 x 0 + 7 x 1/2 + 10 x 1 + 12 x 3/2 + 12 x 2 + 12 x 5/2 + 11 x 3 + 9 x 7/2 + 7 x 4 + 5 x 9/2 + 3 x 5 + 2 x 11/2 + 6",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Li-7 | [3, 1, 1]": {
+   "low": "3 x 0 + 9 x 1 + 3 x 2",
+   "high": "24 x 0 + 39 x 1 + 27 x 2 + 18 x 3 + 10 x 4 + 5 x 5 + 6",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "Li-7 | [2, 2, 1]": {
+   "low": "6 x 0 + 8 x 1/2 + 5 x 1 + 2 x 3/2",
+   "high": "12 x 0 + 20 x 1/2 + 28 x 1 + 26 x 3/2 + 28 x 2 + 16 x 5/2 + 12 x 3",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Li-7 | [2, 1, 1, 1]": {
+   "low": "12 x 0 + 12 x 1/2 + 3 x 1",
+   "high": "63 x 0 + 66 x 1/2 + 45 x 1 + 28 x 3/2 + 15 x 2 + 6 x 5/2 + 3",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Li-7 | (2,1)+(1,2)+(1,1) with the swap, fifth place even": {
+   "low": "3 x 0- + 3 x 0+ + 4 x 1/2- + 4 x 1/2+ + 3 x 1- + 2 x 1+ + 3/2- + 3/2+",
+   "high": "6 x 0- + 6 x 0+ + 10 x 1/2- + 10 x 1/2+ + 14 x 1- + 14 x 1+ + 13 x 3/2- + 13 x 3/2+ + 14 x 2- + 14 x 2+ + 8 x 5/2- + 8 x 5/2+ + 6 x 3- + 6 x 3+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Li-7 | (2,1)+(1,2)+(1,1) with the swap, fifth place odd": {
+   "low": "3 x 0- + 3 x 0+ + 4 x 1/2- + 4 x 1/2+ + 3 x 1- + 2 x 1+ + 3/2- + 3/2+",
+   "high": "6 x 0- + 6 x 0+ + 10 x 1/2- + 10 x 1/2+ + 14 x 1- + 14 x 1+ + 13 x 3/2- + 13 x 3/2+ + 14 x 2- + 14 x 2+ + 8 x 5/2- + 8 x 5/2+ + 6 x 3- + 6 x 3+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Li-7 | (2,2)+(1,1): [3,1,1] with the vector odd": {
+   "low": "2 x 0- + 0+ + 4 x 1- + 5 x 1+ + 2 x 2- + 2+",
+   "high": "24 x 0- + 9 x 1- + 30 x 1+ + 21 x 2- + 6 x 2+ + 4 x 3- + 14 x 3+ + 8 x 4- + 2 x 4+ + 5- + 4 x 5+ + 6-",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "Be-9 | [5]": {
+   "low": "1 + 2 x 2 + 3 + 4 + 5",
+   "high": "6 x 1 + 5 x 2 + 10 x 3 + 8 x 4 + 11 x 5 + 8 x 6 + 9 x 7 + 6 x 8 + 6 x 9 + 3 x 10 + 3 x 11 + 12 + 13",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "Be-9 | [4, 1]": {
+   "low": "0 + 1/2 + 1 + 2 x 3/2 + 2 + 5/2 + 3 + 7/2",
+   "high": "3 x 0 + 5 x 1/2 + 7 x 1 + 9 x 3/2 + 10 x 2 + 10 x 5/2 + 10 x 3 + 10 x 7/2 + 9 x 4 + 8 x 9/2 + 7 x 5 + 6 x 11/2 + 5 x 6 + 4 x 13/2 + 3 x 7 + 3 x 15/2 + 2 x 8 + 17/2 + 9 + 19/2",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Be-9 | [3, 2]": {
+   "low": "0 + 3 x 1/2 + 3 x 1 + 2 x 3/2 + 2 x 2 + 5/2",
+   "high": "6 x 0 + 11 x 1/2 + 15 x 1 + 18 x 3/2 + 19 x 2 + 19 x 5/2 + 17 x 3 + 15 x 7/2 + 12 x 4 + 9 x 9/2 + 6 x 5 + 4 x 11/2 + 2 x 6 + 13/2",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Be-9 | [3, 1, 1]": {
+   "low": "4 x 0 + 7 x 1 + 3 x 2",
+   "high": "21 x 0 + 63 x 1 + 45 x 2 + 30 x 3 + 18 x 4 + 9 x 5 + 3 x 6",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "Be-9 | [2, 2, 1]": {
+   "low": "4 x 0 + 8 x 1/2 + 4 x 1 + 2 x 3/2",
+   "high": "18 x 0 + 32 x 1/2 + 41 x 1 + 44 x 3/2 + 41 x 2 + 32 x 5/2 + 17 x 3 + 6 x 7/2",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Be-9 | [2, 1, 1, 1]": {
+   "low": "11 x 0 + 10 x 1/2 + 3 x 1",
+   "high": "84 x 0 + 108 x 1/2 + 75 x 1 + 48 x 3/2 + 27 x 2 + 12 x 5/2 + 3 x 3",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Be-9 | (2,1)+(1,2)+(1,1) with the swap, fifth place even": {
+   "low": "2 x 0- + 2 x 0+ + 4 x 1/2- + 4 x 1/2+ + 2 x 1- + 2 x 1+ + 3/2- + 3/2+",
+   "high": "9 x 0- + 9 x 0+ + 16 x 1/2- + 16 x 1/2+ + 21 x 1- + 20 x 1+ + 22 x 3/2- + 22 x 3/2+ + 21 x 2- + 20 x 2+ + 16 x 5/2- + 16 x 5/2+ + 9 x 3- + 8 x 3+ + 3 x 7/2- + 3 x 7/2+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Be-9 | (2,1)+(1,2)+(1,1) with the swap, fifth place odd": {
+   "low": "2 x 0- + 2 x 0+ + 4 x 1/2- + 4 x 1/2+ + 2 x 1- + 2 x 1+ + 3/2- + 3/2+",
+   "high": "9 x 0- + 9 x 0+ + 16 x 1/2- + 16 x 1/2+ + 21 x 1- + 20 x 1+ + 22 x 3/2- + 22 x 3/2+ + 21 x 2- + 20 x 2+ + 16 x 5/2- + 16 x 5/2+ + 9 x 3- + 8 x 3+ + 3 x 7/2- + 3 x 7/2+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "Be-9 | (2,2)+(1,1): [3,1,1] with the vector odd": {
+   "low": "4 x 0+ + 5 x 1- + 2 x 1+ + 2- + 2 x 2+",
+   "high": "12 x 0- + 9 x 0+ + 30 x 1- + 33 x 1+ + 24 x 2- + 21 x 2+ + 14 x 3- + 16 x 3+ + 10 x 4- + 8 x 4+ + 4 x 5- + 5 x 5+ + 2 x 6- + 6+",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "B-10 | [5]": {
+   "low": "0 + 1 + 3 x 2 + 2 x 3 + 2 x 4 + 5 + 6",
+   "high": "14 x 0 + 14 x 1 + 38 x 2 + 34 x 3 + 50 x 4 + 40 x 5 + 48 x 6 + 34 x 7 + 36 x 8 + 22 x 9 + 20 x 10 + 10 x 11 + 8 x 12 + 2 x 13 + 2 x 14",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "B-10 | [4, 1]": {
+   "low": "0 + 2 x 1/2 + 1 + 2 x 3/2 + 3 x 2 + 2 x 5/2 + 3 + 2 x 7/2 + 4",
+   "high": "10 x 0 + 22 x 1/2 + 30 x 1 + 34 x 3/2 + 46 x 2 + 44 x 5/2 + 46 x 3 + 46 x 7/2 + 46 x 4 + 36 x 9/2 + 38 x 5 + 30 x 11/2 + 26 x 6 + 20 x 13/2 + 18 x 7 + 10 x 15/2 + 10 x 8 + 6 x 17/2 + 4 x 9 + 2 x 19/2 + 2 x 10",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "B-10 | [3, 2]": {
+   "low": "2 x 0 + 4 x 1/2 + 5 x 1 + 4 x 3/2 + 3 x 2 + 2 x 5/2 + 3",
+   "high": "28 x 0 + 52 x 1/2 + 72 x 1 + 84 x 3/2 + 90 x 2 + 88 x 5/2 + 82 x 3 + 70 x 7/2 + 58 x 4 + 42 x 9/2 + 30 x 5 + 18 x 11/2 + 10 x 6 + 4 x 13/2 + 2 x 7",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "B-10 | [3, 1, 1]": {
+   "low": "5 x 0 + 10 x 1 + 8 x 2",
+   "high": "102 x 0 + 198 x 1 + 252 x 2 + 160 x 3 + 92 x 4 + 40 x 5 + 12 x 6",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "B-10 | [2, 2, 1]": {
+   "low": "9 x 0 + 12 x 1/2 + 7 x 1 + 4 x 3/2 + 2",
+   "high": "94 x 0 + 160 x 1/2 + 214 x 1 + 208 x 3/2 + 196 x 2 + 124 x 5/2 + 82 x 3 + 28 x 7/2 + 10 x 4",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "B-10 | [2, 1, 1, 1]": {
+   "low": "15 x 0 + 18 x 1/2 + 8 x 1",
+   "high": "300 x 0 + 450 x 1/2 + 412 x 1 + 252 x 3/2 + 132 x 2 + 52 x 5/2 + 12 x 3",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "B-10 | (2,1)+(1,2)+(1,1) with the swap, fifth place even": {
+   "low": "4 x 0- + 5 x 0+ + 6 x 1/2- + 6 x 1/2+ + 4 x 1- + 3 x 1+ + 2 x 3/2- + 2 x 3/2+ + 2+",
+   "high": "46 x 0- + 48 x 0+ + 80 x 1/2- + 80 x 1/2+ + 106 x 1- + 108 x 1+ + 104 x 3/2- + 104 x 3/2+ + 96 x 2- + 100 x 2+ + 62 x 5/2- + 62 x 5/2+ + 40 x 3- + 42 x 3+ + 14 x 7/2- + 14 x 7/2+ + 4 x 4- + 6 x 4+",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "B-10 | (2,1)+(1,2)+(1,1) with the swap, fifth place odd": {
+   "low": "5 x 0- + 4 x 0+ + 6 x 1/2- + 6 x 1/2+ + 3 x 1- + 4 x 1+ + 2 x 3/2- + 2 x 3/2+ + 2-",
+   "high": "46 x 0- + 48 x 0+ + 80 x 1/2- + 80 x 1/2+ + 106 x 1- + 108 x 1+ + 104 x 3/2- + 104 x 3/2+ + 96 x 2- + 100 x 2+ + 62 x 5/2- + 62 x 5/2+ + 40 x 3- + 42 x 3+ + 14 x 7/2- + 14 x 7/2+ + 4 x 4- + 6 x 4+",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "B-10 | (2,2)+(1,1): [3,1,1] with the vector odd": {
+   "low": "0- + 4 x 0+ + 6 x 1- + 4 x 1+ + 4 x 2- + 4 x 2+",
+   "high": "12 x 0- + 90 x 0+ + 132 x 1- + 66 x 1+ + 100 x 2- + 152 x 2+ + 96 x 3- + 64 x 3+ + 36 x 4- + 56 x 4+ + 24 x 5- + 16 x 5+ + 4 x 6- + 8 x 6+",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "C-12 | [5]": {
+   "low": "3 x 0 + 1 + 4 x 2 + 3 x 3 + 4 x 4 + 5 + 2 x 6",
+   "high": "2 x 0 + 2 x 2 + 3 + 3 x 4 + 5 + 3 x 6 + 7 + 2 x 8 + 9 + 10 + 12",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "C-12 | [4, 1]": {
+   "low": "2 x 0 + 2 x 1/2 + 3 x 1 + 4 x 3/2 + 3 x 2 + 3 x 5/2 + 3 x 3 + 2 x 7/2 + 4 + 9/2",
+   "high": "2 x 0 + 2 x 1 + 3 x 3/2 + 2 + 2 x 5/2 + 4 x 3 + 7/2 + 2 x 4 + 2 x 9/2 + 5 + 11/2 + 2 x 6 + 7 + 15/2 + 9",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "C-12 | [3, 2]": {
+   "low": "4 x 0 + 5 x 1/2 + 7 x 1 + 7 x 3/2 + 5 x 2 + 3 x 5/2 + 2 x 3",
+   "high": "2 x 0 + 2 x 1/2 + 3 x 1 + 4 x 3/2 + 4 x 2 + 4 x 5/2 + 4 x 3 + 3 x 7/2 + 3 x 4 + 2 x 9/2 + 5 + 11/2 + 6",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "C-12 | [3, 1, 1]": {
+   "low": "13 x 0 + 15 x 1 + 11 x 2 + 3",
+   "high": "16 x 0 + 12 x 1 + 9 x 2 + 6 x 3 + 4 x 4 + 2 x 5 + 6",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "C-12 | [2, 2, 1]": {
+   "low": "12 x 0 + 16 x 1/2 + 13 x 1 + 8 x 3/2 + 2",
+   "high": "4 x 0 + 6 x 1/2 + 9 x 1 + 8 x 3/2 + 10 x 2 + 6 x 5/2 + 7 x 3",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "C-12 | [2, 1, 1, 1]": {
+   "low": "28 x 0 + 26 x 1/2 + 12 x 1 + 3/2",
+   "high": "28 x 0 + 21 x 1/2 + 15 x 1 + 10 x 3/2 + 6 x 2 + 3 x 5/2 + 3",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "C-12 | (2,1)+(1,2)+(1,1) with the swap, fifth place even": {
+   "low": "6 x 0- + 6 x 0+ + 8 x 1/2- + 8 x 1/2+ + 6 x 1- + 7 x 1+ + 4 x 3/2- + 4 x 3/2+ + 2+",
+   "high": "2 x 0- + 2 x 0+ + 3 x 1/2- + 3 x 1/2+ + 4 x 1- + 5 x 1+ + 4 x 3/2- + 4 x 3/2+ + 5 x 2- + 5 x 2+ + 3 x 5/2- + 3 x 5/2+ + 3 x 3- + 4 x 3+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "C-12 | (2,1)+(1,2)+(1,1) with the swap, fifth place odd": {
+   "low": "5 x 0- + 7 x 0+ + 8 x 1/2- + 8 x 1/2+ + 7 x 1- + 6 x 1+ + 4 x 3/2- + 4 x 3/2+ + 2+",
+   "high": "2 x 0- + 2 x 0+ + 3 x 1/2- + 3 x 1/2+ + 4 x 1- + 5 x 1+ + 4 x 3/2- + 4 x 3/2+ + 5 x 2- + 5 x 2+ + 3 x 5/2- + 3 x 5/2+ + 3 x 3- + 4 x 3+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "C-12 | (2,2)+(1,1): [3,1,1] with the vector odd": {
+   "low": "13 x 0+ + 12 x 1- + 3 x 1+ + 3 x 2- + 8 x 2+ + 3-",
+   "high": "16 x 0+ + 12 x 1- + 9 x 2+ + 6 x 3- + 4 x 4+ + 2 x 5- + 6+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "N-14 | [5]": {
+   "low": "0 + 2 + 4",
+   "high": "8 x 0 + 4 x 1 + 15 x 2 + 12 x 3 + 20 x 4 + 13 x 5 + 18 x 6 + 10 x 7 + 11 x 8 + 6 x 9 + 5 x 10 + 11 + 2 x 12",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "N-14 | [4, 1]": {
+   "low": "0 + 1 + 3/2 + 3",
+   "high": "7 x 0 + 6 x 1/2 + 11 x 1 + 15 x 3/2 + 16 x 2 + 15 x 5/2 + 19 x 3 + 14 x 7/2 + 16 x 4 + 13 x 9/2 + 11 x 5 + 8 x 11/2 + 10 x 6 + 4 x 13/2 + 4 x 7 + 3 x 15/2 + 2 x 8 + 9",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "N-14 | [3, 2]": {
+   "low": "0 + 1/2 + 1 + 3/2 + 2",
+   "high": "12 x 0 + 19 x 1/2 + 27 x 1 + 32 x 3/2 + 33 x 2 + 31 x 5/2 + 28 x 3 + 21 x 7/2 + 17 x 4 + 11 x 9/2 + 6 x 5 + 3 x 11/2 + 2 x 6",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "N-14 | [3, 1, 1]": {
+   "low": "4 x 0 + 2 x 1 + 2",
+   "high": "50 x 0 + 75 x 1 + 80 x 2 + 49 x 3 + 31 x 4 + 5 x 5 + 6",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "N-14 | [2, 2, 1]": {
+   "low": "2 x 0 + 2 x 1/2 + 3 x 1",
+   "high": "44 x 0 + 62 x 1/2 + 82 x 1 + 68 x 3/2 + 63 x 2 + 32 x 5/2 + 21 x 3 + 2 x 7/2 + 4",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "N-14 | [2, 1, 1, 1]": {
+   "low": "6 x 0 + 3 x 1/2 + 1",
+   "high": "125 x 0 + 155 x 1/2 + 129 x 1 + 80 x 3/2 + 36 x 2 + 6 x 5/2 + 3",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "N-14 | (2,1)+(1,2)+(1,1) with the swap, fifth place even": {
+   "low": "0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+",
+   "high": "21 x 0- + 23 x 0+ + 31 x 1/2- + 31 x 1/2+ + 41 x 1- + 41 x 1+ + 34 x 3/2- + 34 x 3/2+ + 30 x 2- + 33 x 2+ + 16 x 5/2- + 16 x 5/2+ + 10 x 3- + 11 x 3+ + 7/2- + 7/2+ + 4+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "N-14 | (2,1)+(1,2)+(1,1) with the swap, fifth place odd": {
+   "low": "0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+",
+   "high": "21 x 0- + 23 x 0+ + 31 x 1/2- + 31 x 1/2+ + 41 x 1- + 41 x 1+ + 34 x 3/2- + 34 x 3/2+ + 30 x 2- + 33 x 2+ + 16 x 5/2- + 16 x 5/2+ + 10 x 3- + 11 x 3+ + 7/2- + 7/2+ + 4+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "N-14 | (2,2)+(1,1): [3,1,1] with the vector odd": {
+   "low": "4 x 0+ + 2 x 1- + 2+",
+   "high": "50 x 0+ + 58 x 1- + 17 x 1+ + 24 x 2- + 56 x 2+ + 34 x 3- + 15 x 3+ + 10 x 4- + 21 x 4+ + 4 x 5- + 5+ + 6+",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "O-16 | [5]": {
+   "low": "0 + 2 + 4",
+   "high": "4 x 0 + 3 x 1 + 10 x 2 + 7 x 3 + 11 x 4 + 7 x 5 + 8 x 6 + 4 x 7 + 4 x 8 + 9 + 10",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "O-16 | [4, 1]": {
+   "low": "0 + 1 + 3/2 + 3",
+   "high": "2 x 0 + 5 x 1/2 + 7 x 1 + 7 x 3/2 + 10 x 2 + 9 x 5/2 + 9 x 3 + 8 x 7/2 + 8 x 4 + 5 x 9/2 + 5 x 5 + 3 x 11/2 + 2 x 6 + 13/2 + 7",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "O-16 | [3, 2]": {
+   "low": "0 + 1/2 + 1 + 3/2 + 2",
+   "high": "7 x 0 + 13 x 1/2 + 17 x 1 + 18 x 3/2 + 18 x 2 + 15 x 5/2 + 12 x 3 + 8 x 7/2 + 5 x 4 + 2 x 9/2 + 5",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "O-16 | [3, 1, 1]": {
+   "low": "4 x 0 + 2 x 1 + 2",
+   "high": "22 x 0 + 38 x 1 + 46 x 2 + 20 x 3 + 6 x 4",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "O-16 | [2, 2, 1]": {
+   "low": "2 x 0 + 2 x 1/2 + 3 x 1",
+   "high": "27 x 0 + 40 x 1/2 + 47 x 1 + 32 x 3/2 + 23 x 2 + 8 x 5/2 + 3 x 3",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "O-16 | [2, 1, 1, 1]": {
+   "low": "6 x 0 + 3 x 1/2 + 1",
+   "high": "60 x 0 + 84 x 1/2 + 66 x 1 + 26 x 3/2 + 6 x 2",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "O-16 | (2,1)+(1,2)+(1,1) with the swap, fifth place even": {
+   "low": "0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+",
+   "high": "13 x 0- + 14 x 0+ + 20 x 1/2- + 20 x 1/2+ + 23 x 1- + 24 x 1+ + 16 x 3/2- + 16 x 3/2+ + 11 x 2- + 12 x 2+ + 4 x 5/2- + 4 x 5/2+ + 3- + 2 x 3+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "O-16 | (2,1)+(1,2)+(1,1) with the swap, fifth place odd": {
+   "low": "0- + 0+ + 1/2- + 1/2+ + 1- + 2 x 1+",
+   "high": "13 x 0- + 14 x 0+ + 20 x 1/2- + 20 x 1/2+ + 23 x 1- + 24 x 1+ + 16 x 3/2- + 16 x 3/2+ + 11 x 2- + 12 x 2+ + 4 x 5/2- + 4 x 5/2+ + 3- + 2 x 3+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "O-16 | (2,2)+(1,1): [3,1,1] with the vector odd": {
+   "low": "4 x 0+ + 2 x 1- + 2+",
+   "high": "2 x 0- + 20 x 0+ + 26 x 1- + 12 x 1+ + 18 x 2- + 28 x 2+ + 12 x 3- + 8 x 3+ + 2 x 4- + 4 x 4+",
+   "hit_low": true,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": true
+  },
+  "O-17 | [5]": {
+   "low": "2",
+   "high": "0 + 4 x 1 + 6 x 2 + 6 x 3 + 6 x 4 + 5 x 5 + 3 x 6 + 2 x 7 + 8",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "O-17 | [4, 1]": {
+   "low": "0 + 3/2",
+   "high": "0 + 4 x 1/2 + 5 x 1 + 5 x 3/2 + 7 x 2 + 6 x 5/2 + 5 x 3 + 5 x 7/2 + 4 x 4 + 2 x 9/2 + 2 x 5 + 11/2",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "O-17 | [3, 2]": {
+   "low": "1/2 + 1",
+   "high": "5 x 0 + 10 x 1/2 + 12 x 1 + 12 x 3/2 + 11 x 2 + 8 x 5/2 + 5 x 3 + 3 x 7/2 + 4",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "O-17 | [3, 1, 1]": {
+   "low": "2 x 0 + 1",
+   "high": "12 x 0 + 29 x 1 + 25 x 2 + 8 x 3",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "O-17 | [2, 2, 1]": {
+   "low": "0 + 2 x 1/2",
+   "high": "20 x 0 + 30 x 1/2 + 28 x 1 + 16 x 3/2 + 8 x 2 + 2 x 5/2",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "O-17 | [2, 1, 1, 1]": {
+   "low": "3 x 0 + 1/2",
+   "high": "41 x 0 + 54 x 1/2 + 33 x 1 + 8 x 3/2",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  },
+  "O-17 | (2,1)+(1,2)+(1,1) with the swap, fifth place even": {
+   "low": "0+ + 1/2- + 1/2+",
+   "high": "10 x 0- + 10 x 0+ + 15 x 1/2- + 15 x 1/2+ + 14 x 1- + 14 x 1+ + 8 x 3/2- + 8 x 3/2+ + 4 x 2- + 4 x 2+ + 5/2- + 5/2+",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "O-17 | (2,1)+(1,2)+(1,1) with the swap, fifth place odd": {
+   "low": "0+ + 1/2- + 1/2+",
+   "high": "10 x 0- + 10 x 0+ + 15 x 1/2- + 15 x 1/2+ + 14 x 1- + 14 x 1+ + 8 x 3/2- + 8 x 3/2+ + 4 x 2- + 4 x 2+ + 5/2- + 5/2+",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": true,
+   "anywhere": true,
+   "all_right_class": false
+  },
+  "O-17 | (2,2)+(1,1): [3,1,1] with the vector odd": {
+   "low": "2 x 0- + 1+",
+   "high": "8 x 0- + 4 x 0+ + 13 x 1- + 16 x 1+ + 13 x 2- + 12 x 2+ + 4 x 3- + 4 x 3+",
+   "hit_low": false,
+   "strict": false,
+   "hit_high": false,
+   "anywhere": false,
+   "all_right_class": false
+  }
+ },
+ "4 no class of sl(2) in the commutant has the right class (whole for even A, half-whole for odd A) on every state of every nuclide; best count of nuclides with it: 7 of 14": {
+  "ok": true,
+  "detail": ""
+ },
+ "4 no class gives the measured J as the only J of the lowest-Casimir irreps for ANY of the 14 (P5 said at most 3)": {
+  "ok": true,
+  "detail": "{'[5]': 0, '[4, 1]': 0, '[3, 2]': 0, '[3, 1, 1]': 0, '[2, 2, 1]': 0, '[2, 1, 1, 1]': 0, '(2,1)+(1,2)+(1,1) with the swap, fifth place even': 0, '(2,1)+(1,2)+(1,1) with the swap, fifth place odd': 0, '(2,2)+(1,1): [3,1,1] with the vector odd': 0}"
+ },
+ "score_S1": {
+  "cls": 14,
+  "J": 10,
+  "Jp": 10,
+  "miss": [
+   "Li-7 (rule 1/2+, measured 3/2-)",
+   "Be-9 (rule 1/2+, measured 3/2-)",
+   "B-10 (rule 1+, measured 3+)",
+   "O-17 (rule 1/2+, measured 5/2+)"
+  ]
+ },
+ "5 S1 x pairing: class 14 of 14 (forced once each nucleon root has spin 1/2); J and parity 10 of 14; the misses are Li-7, Be-9 (3/2-), B-10 (3+), O-17 (5/2+) (P6)": {
+  "ok": true,
+  "detail": ""
+ },
+ "6a Qdir, s5 and c have product 0 with all 20 movers: under EVERY so(3) in the commutant they are J = 0; on a cluster Qdir is diagonal (it counts Z = sum of Q). A Cartan direction of the still five is no J = 1 operator": {
+  "ok": true,
+  "detail": ""
+ },
+ "6b the identity: Y = 1/2 on all 20 nucleon roots, so for every cluster and place  sum_a Q_a <a, P_k> = (1/2) n_k + sum_a T3_a <a, P_k>: charge-weighted position = half the TOTAL position (the s5/6 part: a generator of the places' sl(5) acting on the whole cluster) + an isovector (the c/2 part)": {
+  "ok": true,
+  "detail": ""
+ },
+ "6b on the deuteron's 55 states of T = 0 (10 in one slot, 45 antisymmetric in the slots) the isovector part sum_a T3_a <a, P_k> has NO matrix element between any two (it maps T = 0 into T = 1): E1 between T = 0 states of N = Z rests on the total-position part alone, which is a generator of sl(5) and cannot leave an sl(5) irrep": {
+  "ok": true,
+  "detail": ""
+ },
+ "6c a like pair: Lambda^2 of the ten slots is ONE sl(5) irrep, (2,1,1,0,0) of dimension 45: nothing sl(5)-invariant splits its J = 0 from its J = 2": {
+  "ok": true,
+  "detail": "{(2, 1, 1, 0, 0): 1}"
+ },
+ "7 the 56 as a count: three quark roots of three colours drawn from six (three flavours x two hands) are 56 multisets, the sum does not depend on which colour carries which, and with the hand read as helicity the ten flavour contents give ten J = 3/2 and eight J = 1/2: 10 x 4 + 8 x 2 = 56, for all 60 conventions": {
+  "ok": true,
+  "detail": ""
+ },
+ "7 proton against Delta+: uud has 6 hand patterns = helicities (3/2, 1/2, 1/2, -1/2, -1/2, -3/2) = J 3/2 + J 1/2; at helicity +-3/2 (all R or all L) there is only the Delta; at +-1/2 there are two different vectors and the proton is one combination of the two patterns, the Delta+ the other: the vectors do not say which": {
+  "ok": true,
+  "detail": "{'duu': '1/2 + 3/2'}"
+ },
+ "7 mesons: 9 flavour pairs x 4 hand patterns = 36 = 9 x (J = 0 + J = 1): the sums that keep the hand have helicity 0 (pion and the rho's middle state), those that flip it have helicity +-1 (rho only). So run 2177's split (32 joining roots keep the hand, 40 doublet roots flip it) is helicity 0 against +-1": {
+  "ok": true,
+  "detail": ""
+ }
+}

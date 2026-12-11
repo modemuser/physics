@@ -1,0 +1,45 @@
+Calibration check (two overlapped M=1 -> M_tot=2.0): u_center=0.3768 (expect 0.3750), M_far=2.0000 (expect 2.0000)
+
+=== Sweep: Linear vs pass_on vs clip vs refuse ===
+
+--- M/R = 0.60 (M_each=2.40, 2M=4.80, A_merged=1158.1, 2*A_sep=579.1) ---
+  d/R=4.0 | u_lin_max=0.527 | pass_on: M_far=4.79 (2M=4.80), vol=  0.0, A/A_mrg=0.000, z/x=(0.0,0.0) | clip: M_far=4.79, vol=  0.0
+  d/R=3.0 | u_lin_max=0.552 | pass_on: M_far=4.80 (2M=4.80), vol=  0.0, A/A_mrg=0.000, z/x=(0.0,0.0) | clip: M_far=4.80, vol=  0.0
+  d/R=2.5 | u_lin_max=0.576 | pass_on: M_far=4.80 (2M=4.80), vol=  0.0, A/A_mrg=0.000, z/x=(0.0,0.0) | clip: M_far=4.80, vol=  0.0
+  d/R=2.0 | u_lin_max=0.615 | pass_on: M_far=4.80 (2M=4.80), vol=  0.0, A/A_mrg=0.000, z/x=(0.0,0.0) | clip: M_far=4.80, vol=  0.0
+  d/R=1.5 | u_lin_max=0.736 | pass_on: M_far=4.80 (2M=4.80), vol=  0.0, A/A_mrg=0.000, z/x=(0.0,0.0) | clip: M_far=4.80, vol=  0.0
+  d/R=1.0 | u_lin_max=0.829 | pass_on: M_far=4.80 (2M=4.80), vol=  0.0, A/A_mrg=0.000, z/x=(0.0,0.0) | clip: M_far=4.80, vol=  0.0
+  d/R=0.5 | u_lin_max=0.886 | pass_on: M_far=4.80 (2M=4.80), vol=  0.0, A/A_mrg=0.000, z/x=(0.0,0.0) | clip: M_far=4.80, vol=  0.0
+  d/R=0.0 | u_lin_max=0.904 | pass_on: M_far=4.80 (2M=4.80), vol=  0.0, A/A_mrg=0.000, z/x=(0.0,0.0) | clip: M_far=4.80, vol=  0.0
+
+--- M/R = 0.80 (M_each=3.20, 2M=6.40, A_merged=2058.9, 2*A_sep=1029.4) ---
+  d/R=4.0 | u_lin_max=0.703 | pass_on: M_far=6.39 (2M=6.40), vol=  0.0, A/A_mrg=0.000, z/x=(0.0,0.0) | clip: M_far=6.39, vol=  0.0
+  d/R=3.0 | u_lin_max=0.736 | pass_on: M_far=6.40 (2M=6.40), vol=  0.0, A/A_mrg=0.000, z/x=(0.0,0.0) | clip: M_far=6.40, vol=  0.0
+  d/R=2.5 | u_lin_max=0.768 | pass_on: M_far=6.40 (2M=6.40), vol=  0.0, A/A_mrg=0.000, z/x=(0.0,0.0) | clip: M_far=6.40, vol=  0.0
+  d/R=2.0 | u_lin_max=0.819 | pass_on: M_far=6.40 (2M=6.40), vol=  0.0, A/A_mrg=0.000, z/x=(0.0,0.0) | clip: M_far=6.40, vol=  0.0
+  d/R=1.5 | u_lin_max=0.981 | pass_on: M_far=6.40 (2M=6.40), vol=  7.5, A/A_mrg=0.126, z/x=(1.0,1.0) | clip: M_far=6.40, vol=  7.5
+  d/R=1.0 | u_lin_max=1.106 | pass_on: M_far=6.40 (2M=6.40), vol= 80.5, A/A_mrg=0.664, z/x=(2.5,2.5) | clip: M_far=6.36, vol= 56.5
+  d/R=0.5 | u_lin_max=1.181 | pass_on: M_far=6.40 (2M=6.40), vol=129.5, A/A_mrg=0.987, z/x=(3.0,3.0) | clip: M_far=6.31, vol= 84.5
+  d/R=0.0 | u_lin_max=1.206 | pass_on: M_far=6.40 (2M=6.40), vol=153.5, A/A_mrg=1.095, z/x=(3.0,3.0) | clip: M_far=6.29, vol= 90.5
+
+--- M/R = 0.98 (M_each=3.92, 2M=7.84, A_merged=3089.6, 2*A_sep=1544.8) ---
+  d/R=4.0 | u_lin_max=0.861 | pass_on: M_far=7.83 (2M=7.84), vol=  0.0, A/A_mrg=0.000, z/x=(0.0,0.0) | clip: M_far=7.83, vol=  0.0
+  d/R=3.0 | u_lin_max=0.902 | pass_on: M_far=7.84 (2M=7.84), vol=  0.0, A/A_mrg=0.000, z/x=(0.0,0.0) | clip: M_far=7.84, vol=  0.0
+  d/R=2.5 | u_lin_max=0.941 | pass_on: M_far=7.84 (2M=7.84), vol=  2.0, A/A_mrg=0.048, z/x=(5.0,0.0) | clip: M_far=7.84, vol=  2.0
+  d/R=2.0 | u_lin_max=1.004 | pass_on: M_far=7.84 (2M=7.84), vol= 83.5, A/A_mrg=0.562, z/x=(5.0,1.5) | clip: M_far=7.84, vol= 83.5
+  d/R=1.5 | u_lin_max=1.201 | pass_on: M_far=7.84 (2M=7.84), vol=200.5, A/A_mrg=0.897, z/x=(4.5,2.5) | clip: M_far=7.74, vol=130.5
+  d/R=1.0 | u_lin_max=1.355 | pass_on: M_far=7.84 (2M=7.84), vol=278.5, A/A_mrg=1.040, z/x=(4.5,3.5) | clip: M_far=7.61, vol=141.5
+  d/R=0.5 | u_lin_max=1.447 | pass_on: M_far=7.84 (2M=7.84), vol=304.5, A/A_mrg=1.088, z/x=(4.0,4.0) | clip: M_far=7.51, vol=149.5
+  d/R=0.0 | u_lin_max=1.477 | pass_on: M_far=7.84 (2M=7.84), vol=304.5, A/A_mrg=1.088, z/x=(4.0,4.0) | clip: M_far=7.47, vol=165.5
+
+--- M/R = 1.20 (M_each=4.80, 2M=9.60, A_merged=4632.5, 2*A_sep=2316.2) ---
+  d/R=4.0 | u_lin_max=1.054 | pass_on: M_far=9.59 (2M=9.60), vol=133.0, A/A_mrg=0.542, z/x=(10.0,2.0) | clip: M_far=9.56, vol=125.0
+  d/R=3.0 | u_lin_max=1.104 | pass_on: M_far=9.60 (2M=9.60), vol=230.0, A/A_mrg=0.766, z/x=(8.5,2.5) | clip: M_far=9.51, vol=182.0
+  d/R=2.5 | u_lin_max=1.152 | pass_on: M_far=9.60 (2M=9.60), vol=341.5, A/A_mrg=0.997, z/x=(7.5,3.0) | clip: M_far=9.45, vol=215.0
+  d/R=2.0 | u_lin_max=1.229 | pass_on: M_far=9.60 (2M=9.60), vol=473.5, A/A_mrg=1.141, z/x=(7.0,3.5) | clip: M_far=9.35, vol=284.5
+  d/R=1.5 | u_lin_max=1.471 | pass_on: M_far=9.60 (2M=9.60), vol=538.5, A/A_mrg=1.141, z/x=(6.0,4.0) | clip: M_far=9.21, vol=269.5
+  d/R=1.0 | u_lin_max=1.659 | pass_on: M_far=9.60 (2M=9.60), vol=579.5, A/A_mrg=1.173, z/x=(5.5,4.5) | clip: M_far=9.04, vol=230.5
+  d/R=0.5 | u_lin_max=1.771 | pass_on: M_far=9.60 (2M=9.60), vol=573.5, A/A_mrg=1.173, z/x=(5.0,5.0) | clip: M_far=8.89, vol=205.5
+  d/R=0.0 | u_lin_max=1.809 | pass_on: M_far=9.60 (2M=9.60), vol=569.5, A/A_mrg=1.204, z/x=(5.0,5.0) | clip: M_far=8.83, vol=205.5
+
+Saved results.json successfully.

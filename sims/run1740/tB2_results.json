@@ -1,0 +1,96 @@
+{
+ "V* (rank3)": {
+  "V^T eta V = +1 eta : dim": 1,
+  "signatures of basis elements +1": [
+   [
+    8,
+    0
+   ]
+  ],
+  "V^T eta V = -1 eta : dim": 0,
+  "signatures of basis elements -1": [],
+  "V(k)^T eta V(-k) = +1 eta : dim": 0,
+  "V(k)^T eta V(-k) = -1 eta : dim": 0
+ },
+ "V'_x (rank2)": {
+  "V^T eta V = +1 eta : dim": 1,
+  "signatures of basis elements +1": [
+   [
+    8,
+    0
+   ]
+  ],
+  "V^T eta V = -1 eta : dim": 0,
+  "signatures of basis elements -1": [],
+  "V(k)^T eta V(-k) = +1 eta : dim": 0,
+  "V(k)^T eta V(-k) = -1 eta : dim": 0
+ },
+ "quaternionic S'=Rev (diag(B,A))": {
+  "V^T eta V = +1 eta : dim": 2,
+  "signatures of basis elements +1": [
+   [
+    0,
+    8
+   ],
+   [
+    4,
+    4
+   ]
+  ],
+  "V^T eta V = -1 eta : dim": 0,
+  "signatures of basis elements -1": [],
+  "signatures of random invariant forms": [
+   [
+    0,
+    8
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    8,
+    0
+   ]
+  ],
+  "V(k)^T eta V(-k) = +1 eta : dim": 0,
+  "V(k)^T eta V(-k) = -1 eta : dim": 0
+ },
+ "S'=-1 (-Rev D)": {
+  "V^T eta V = +1 eta : dim": 1,
+  "signatures of basis elements +1": [
+   [
+    0,
+    8
+   ]
+  ],
+  "V^T eta V = -1 eta : dim": 1,
+  "signatures of basis elements -1": [
+   [
+    4,
+    4
+   ]
+  ],
+  "V(k)^T eta V(-k) = +1 eta : dim": 0,
+  "V(k)^T eta V(-k) = -1 eta : dim": 0
+ },
+ "w' coin (rank4)": {
+  "V^T eta V = +1 eta : dim": 1,
+  "signatures of basis elements +1": [
+   [
+    8,
+    0
+   ]
+  ],
+  "V^T eta V = -1 eta : dim": 1,
+  "signatures of basis elements -1": [
+   [
+    4,
+    4
+   ]
+  ],
+  "V(k)^T eta V(-k) = +1 eta : dim": 0,
+  "V(k)^T eta V(-k) = -1 eta : dim": 0
+ },
+ "V* at ONE k: dim invariant symmetric forms": 5
+}

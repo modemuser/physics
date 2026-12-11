@@ -1,0 +1,1 @@
+'Physics.Attach.Batch27.EveryRootMeetsHalf.every_root_meets_half' depends on axioms: [propext, Classical.choice, Quot.sound]

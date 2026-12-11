@@ -1,0 +1,1 @@
+g=0.100 K=0.10 gap window (-cK,cK): [(np.float64(-0.08), np.float64(0.7601), np.float64(0.5739), np.float64(0.75)), (np.float64(0.48), np.float64(0.8655), np.float64(0.8019), np.float64(0.93)), (np.float64(0.54), np.float64(0.8844), np.float64(0.8706), np.float64(0.98))]   (phi/cK, sigma(eps=.004), sigma(.002), ratio)

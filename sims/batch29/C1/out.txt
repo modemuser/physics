@@ -1,0 +1,56 @@
+=== C1: FIVE MINUS TWO, IN FULL ===
+Node check for A_3 = <s_7, s_8, s_0> (0-indexed 6, 7, THETA):
+  0 (0, 0, 0, 0, 0, 0, 1, 0) [2, -1, 0]
+  1 (0, 0, 0, 0, 0, 0, 0, 1) [-1, 2, -1]
+  2 (-2, -3, -4, -6, -5, -4, -3, -2) [0, -1, 2]
+
+1. Exhaustive table of the 10 pairs p = (i, j) of {1,2,3,4,X}:
+  pair ('1', '2'): three=('3', '4', 'X') | ten_three=30(+bars=60), ten_left=20(('1', '2')) | fb_three=[('3', '4'), ('3', 'X'), ('4', 'X')](15), fb_left=on_p([('1', '2')])+cross(6)(35) | mover=1>2 ortho_with_three=90/90, leftover_paired=100/110, unpaired={('Lbar', ('1', '2')): 2, ('d^c', ('1', '2')): 3, ('dbar', ('1', '2')): 3, ('L', ('1', '2')): 2}
+  pair ('1', '3'): three=('2', '4', 'X') | ten_three=30(+bars=60), ten_left=20(('1', '3')) | fb_three=[('2', '4'), ('2', 'X'), ('4', 'X')](15), fb_left=on_p([('1', '3')])+cross(6)(35) | mover=1>3 ortho_with_three=90/90, leftover_paired=100/110, unpaired={('Lbar', ('1', '3')): 2, ('dbar', ('1', '3')): 3, ('d^c', ('1', '3')): 3, ('L', ('1', '3')): 2}
+  pair ('1', '4'): three=('2', '3', 'X') | ten_three=30(+bars=60), ten_left=20(('1', '4')) | fb_three=[('2', '3'), ('2', 'X'), ('3', 'X')](15), fb_left=on_p([('1', '4')])+cross(6)(35) | mover=1>4 ortho_with_three=90/90, leftover_paired=100/110, unpaired={('d^c', ('1', '4')): 3, ('L', ('1', '4')): 2, ('Lbar', ('1', '4')): 2, ('dbar', ('1', '4')): 3}
+  pair ('1', 'X'): three=('2', '3', '4') | ten_three=30(+bars=60), ten_left=20(('1', 'X')) | fb_three=[('2', '3'), ('2', '4'), ('3', '4')](15), fb_left=on_p([('1', 'X')])+cross(6)(35) | mover=1>X ortho_with_three=90/90, leftover_paired=100/110, unpaired={('d^c', ('1', 'X')): 3, ('L', ('1', 'X')): 2, ('Lbar', ('1', 'X')): 2, ('dbar', ('1', 'X')): 3}
+  pair ('2', '3'): three=('1', '4', 'X') | ten_three=30(+bars=60), ten_left=20(('2', '3')) | fb_three=[('1', '4'), ('1', 'X'), ('4', 'X')](15), fb_left=on_p([('2', '3')])+cross(6)(35) | mover=2>3 ortho_with_three=90/90, leftover_paired=100/110, unpaired={('Lbar', ('2', '3')): 2, ('dbar', ('2', '3')): 3, ('d^c', ('2', '3')): 3, ('L', ('2', '3')): 2}
+  pair ('2', '4'): three=('1', '3', 'X') | ten_three=30(+bars=60), ten_left=20(('2', '4')) | fb_three=[('1', '3'), ('1', 'X'), ('3', 'X')](15), fb_left=on_p([('2', '4')])+cross(6)(35) | mover=2>4 ortho_with_three=90/90, leftover_paired=100/110, unpaired={('d^c', ('2', '4')): 3, ('Lbar', ('2', '4')): 2, ('dbar', ('2', '4')): 3, ('L', ('2', '4')): 2}
+  pair ('2', 'X'): three=('1', '3', '4') | ten_three=30(+bars=60), ten_left=20(('2', 'X')) | fb_three=[('1', '3'), ('1', '4'), ('3', '4')](15), fb_left=on_p([('2', 'X')])+cross(6)(35) | mover=2>X ortho_with_three=90/90, leftover_paired=100/110, unpaired={('d^c', ('2', 'X')): 3, ('Lbar', ('2', 'X')): 2, ('dbar', ('2', 'X')): 3, ('L', ('2', 'X')): 2}
+  pair ('3', '4'): three=('1', '2', 'X') | ten_three=30(+bars=60), ten_left=20(('3', '4')) | fb_three=[('1', '2'), ('1', 'X'), ('2', 'X')](15), fb_left=on_p([('3', '4')])+cross(6)(35) | mover=3>4 ortho_with_three=90/90, leftover_paired=100/110, unpaired={('Lbar', ('3', '4')): 2, ('d^c', ('3', '4')): 3, ('dbar', ('3', '4')): 3, ('L', ('3', '4')): 2}
+  pair ('3', 'X'): three=('1', '2', '4') | ten_three=30(+bars=60), ten_left=20(('3', 'X')) | fb_three=[('1', '2'), ('1', '4'), ('2', '4')](15), fb_left=on_p([('3', 'X')])+cross(6)(35) | mover=3>X ortho_with_three=90/90, leftover_paired=100/110, unpaired={('Lbar', ('3', 'X')): 2, ('dbar', ('3', 'X')): 3, ('d^c', ('3', 'X')): 3, ('L', ('3', 'X')): 2}
+  pair ('4', 'X'): three=('1', '2', '3') | ten_three=30(+bars=60), ten_left=20(('4', 'X')) | fb_three=[('1', '2'), ('1', '3'), ('2', '3')](15), fb_left=on_p([('4', 'X')])+cross(6)(35) | mover=4>X ortho_with_three=90/90, leftover_paired=100/110, unpaired={('d^c', ('4', 'X')): 3, ('L', ('4', 'X')): 2, ('Lbar', ('4', 'X')): 2, ('dbar', ('4', 'X')): 3}
+
+2. Selectors:
+Selector Tick W (STANDARD_ORDER) (order 30): CHI_PERM ('2', '3', '4', 'X', '1'), fixed_places=[], preserved_pairs=[], L0_fixed=[], L0_neg=[], ten_place_map=True
+Selector W^10 (order 3): CHI_PERM ('1', '2', '3', '4', 'X'), fixed_places=['1', '2', '3', '4', 'X'], preserved_pairs=[('1', '2'), ('1', '3'), ('1', '4'), ('1', 'X'), ('2', '3'), ('2', '4'), ('2', 'X'), ('3', '4'), ('3', 'X'), ('4', 'X')], L0_fixed=[('1', '2'), ('1', '3'), ('1', '4'), ('1', 'X'), ('2', '3'), ('2', '4'), ('2', 'X'), ('3', '4'), ('3', 'X'), ('4', 'X')], L0_neg=[], ten_place_map=True
+Selector P3_raw (s7*s8) (order 3): breaks_chi -> (('1', 'X', ()), ('2', 'e^c', ('2',)), ('3', 'e^c', ('3',)), ('4', 'e^c', ('4',)), ('X', 'ubar(u)', ('1',))); L0_fixed=[('1', '2'), ('1', '3'), ('1', '4')], L0_neg=[], ten_place_map=False
+Selector P3_raw^2 (order 3): breaks_chi -> (('1', 'ubar(u)', ('X',)), ('2', 'e^c', ('2',)), ('3', 'e^c', ('3',)), ('4', 'e^c', ('4',)), ('X', 'X', ())); L0_fixed=[('1', '2'), ('1', '3'), ('1', '4')], L0_neg=[], ten_place_map=False
+Selector P3_tl (gN^-1 s7*s8 gN) (order 3): CHI_PERM ('2', '3', '1', '4', 'X'), fixed_places=['4', 'X'], preserved_pairs=[('4', 'X')], L0_fixed=[('4', 'X')], L0_neg=[], ten_place_map=True
+Selector P3_tl^2 (order 3): CHI_PERM ('3', '1', '2', '4', 'X'), fixed_places=['4', 'X'], preserved_pairs=[('4', 'X')], L0_fixed=[('4', 'X')], L0_neg=[], ten_place_map=True
+  |W(A3)| = 24
+  Number of order-4 elements in W(A3): 6
+Selector C4_raw[0] (order 4): breaks_chi -> (('1', 'Lbar', ('4', 'X')), ('2', 'e^c', ('2',)), ('3', 'e^c', ('3',)), ('4', 'X', ()), ('X', 'ubar(u)', ('4',))); L0_fixed=[('1', '4')], L0_neg=[], ten_place_map=False
+Selector C4_tl[0] (order 4): CHI_PERM ('4', '1', '2', '3', 'X'), fixed_places=['X'], preserved_pairs=[], L0_fixed=[], L0_neg=[], ten_place_map=True
+Selector C4_raw[1] (order 4): breaks_chi -> (('1', 'ubar(u)', ('X',)), ('2', 'e^c', ('2',)), ('3', 'e^c', ('3',)), ('4', 'ubar(u)', ('X',)), ('X', 'X', ())); L0_fixed=[('1', '4')], L0_neg=[], ten_place_map=False
+Selector C4_tl[1] (order 4): CHI_PERM ('3', '1', '4', '2', 'X'), fixed_places=['X'], preserved_pairs=[], L0_fixed=[], L0_neg=[], ten_place_map=True
+Selector C4_raw[2] (order 4): breaks_chi -> (('1', 'X', ()), ('2', 'e^c', ('2',)), ('3', 'e^c', ('3',)), ('4', 'Lbar', ('1', 'X')), ('X', 'ubar(u)', ('1',))); L0_fixed=[('1', '4')], L0_neg=[], ten_place_map=False
+Selector C4_tl[2] (order 4): CHI_PERM ('2', '3', '4', '1', 'X'), fixed_places=['X'], preserved_pairs=[], L0_fixed=[], L0_neg=[], ten_place_map=True
+Selector C4_raw[3] (order 4): breaks_chi -> (('1', 'ubar(u)', ('X',)), ('2', 'e^c', ('2',)), ('3', 'e^c', ('3',)), ('4', 'Lbar', ('1', 'X')), ('X', 'd^c', ('2', '3'))); L0_fixed=[('1', '4')], L0_neg=[], ten_place_map=False
+Selector C4_tl[3] (order 4): CHI_PERM ('3', '4', '2', '1', 'X'), fixed_places=['X'], preserved_pairs=[], L0_fixed=[], L0_neg=[], ten_place_map=True
+Selector C4_raw[4] (order 4): breaks_chi -> (('1', 'Lbar', ('4', 'X')), ('2', 'e^c', ('2',)), ('3', 'e^c', ('3',)), ('4', 'ubar(u)', ('X',)), ('X', 'd^c', ('2', '3'))); L0_fixed=[('1', '4')], L0_neg=[], ten_place_map=False
+Selector C4_tl[4] (order 4): CHI_PERM ('4', '3', '1', '2', 'X'), fixed_places=['X'], preserved_pairs=[], L0_fixed=[], L0_neg=[], ten_place_map=True
+Selector C4_raw[5] (order 4): breaks_chi -> (('1', 'X', ()), ('2', 'e^c', ('2',)), ('3', 'e^c', ('3',)), ('4', 'X', ()), ('X', 'Lbar', ('1', '4'))); L0_fixed=[('1', '4')], L0_neg=[], ten_place_map=False
+Selector C4_tl[5] (order 4): CHI_PERM ('2', '4', '1', '3', 'X'), fixed_places=['X'], preserved_pairs=[], L0_fixed=[], L0_neg=[], ten_place_map=True
+Selector W7 (Batch 16) (order 12): breaks_chi -> (('1', 'e^c', ('2',)), ('2', 'e^c', ('3',)), ('3', 'e^c', ('1',)), ('4', 'X', ()), ('X', 'ubar(u)', ('X',))); L0_fixed=[], L0_neg=[], ten_place_map=False
+Selector W7^4 (Batch 16 order-3) (order 3): CHI_PERM ('2', '3', '1', '4', 'X'), fixed_places=['4', 'X'], preserved_pairs=[('4', 'X')], L0_fixed=[('4', 'X')], L0_neg=[], ten_place_map=True
+  Matrix equality check: P3_tl == W7^4 ? True, P3_tl^2 == W7^4 ? False
+Selector gN^-1 W7 gN (order 12): breaks_chi -> (('1', 'Lbar', ('1', '2')), ('2', 'Lbar', ('2', 'X')), ('3', 'Q', ('3',)), ('4', 'Q', ('4',)), ('X', 'L', ('3', '4'))); L0_fixed=[], L0_neg=[], ten_place_map=False
+Selector gN^-1 W7^4 gN (order 3): breaks_chi -> (('1', 'X', ()), ('2', 'e^c', ('2',)), ('3', 'e^c', ('3',)), ('4', 'e^c', ('4',)), ('X', 'ubar(u)', ('1',))); L0_fixed=[('1', '2'), ('1', '3'), ('1', '4')], L0_neg=[], ten_place_map=False
+  Checking simple roots fixed/flipped by W7:
+    s_1 ((1, 0, 0, 0, 0, 0, 0, 0)) -> (0, 0, 1, 0, 0, 0, 0, 0)
+    s_2 ((0, 1, 0, 0, 0, 0, 0, 0)) -> (-1, -2, -2, -3, -2, -1, 0, 0)
+    s_3 ((0, 0, 1, 0, 0, 0, 0, 0)) -> (0, 1, 0, 1, 1, 1, 1, 0)
+    s_4 ((0, 0, 0, 1, 0, 0, 0, 0)) -> (1, 1, 2, 3, 2, 1, 0, 0)
+    s_5 ((0, 0, 0, 0, 1, 0, 0, 0)) -> (-1, -1, -2, -3, -3, -2, -1, 0)
+    s_6 ((0, 0, 0, 0, 0, 1, 0, 0)) -> (0, 0, 0, 0, 1, 0, 0, 0)
+    s_7 ((0, 0, 0, 0, 0, 0, 1, 0)) -> (0, 0, 0, 0, 0, 1, 0, 0)
+    s_8 ((0, 0, 0, 0, 0, 0, 0, 1)) -> (2, 2, 3, 4, 3, 2, 2, 1)
+Selector E7_std (s1..s7) (order 18): breaks_chi -> (('1', 'nu^c/singlet', ('3', 'X')), ('2', 'd^c', ('1', 'X')), ('3', 'Qbar', ('3',)), ('4', 'd^c', ('4', 'X')), ('X', 'Lbar', ('2', '3'))); L0_fixed=[], L0_neg=[], ten_place_map=False
+Selector E7_std^6 (order 3) (order 3): breaks_chi -> (('1', 'd^c', ('3', '4')), ('2', 'dbar', ('1', '2')), ('3', 'dbar', ('2', 'X')), ('4', 'L', ('3', '4')), ('X', 'L', ('3', '4'))); L0_fixed=[('2', 'X')], L0_neg=[], ten_place_map=False
+Selector gN^-1 E7_std gN (order 18): breaks_chi -> (('1', 'nu^c/singlet', ('X', '2')), ('2', 'Qbar', ('X',)), ('3', 'nu^c/singlet', ('X', '3')), ('4', 'nu^c/singlet', ('X', '4')), ('X', 'nu^c/singlet', ('X', '1'))); L0_fixed=[], L0_neg=[], ten_place_map=False

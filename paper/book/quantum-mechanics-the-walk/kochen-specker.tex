@@ -1,0 +1,32 @@
+\section{No colouring of E8's lines, and Gleason's quadratic form}\label{kochen-specker}
+
+Kochen and Specker asked whether yes-or-no answers can be fixed in advance for every line of a set, one per line whatever basis it is asked in, with exactly one yes in every basis \cite{kochen1967}. On E8's lines they cannot. This section reproduces that fact, found by Waegell and Aravind \cite{waegell2015}, and adds a discrete form of Gleason's theorem on the same lines. It matters for what follows because a reading of a quantum state is a choice of basis, and we assume Born's rule for it.
+
+E8's 240 roots, taken with their opposites, are its 120 root lines through the origin of $\mathbb{R}^8$; each line is orthogonal to 63 others, and the lines fall into 2025 orthogonal bases of eight lines, each line in 135 of them \mk{CRY-635}.
+
+\paragraph{No colouring}
+A colouring is a map $v$ from the 120 lines to $\{0, 1\}$ with
+
+\[\sum_{L \in F} v(L) = 1 \quad \text{for every orthogonal basis } F .\]
+
+No colouring exists. For all 2025 bases this is computed, by integer programming and over $\mathrm{GF}(2)$: a parity argument exists, and the search found an odd set of 9 bases covering 36 lines, each exactly twice \mk{CRY-635}. When every line of an odd set of bases lies in exactly two of them, the sum of their equations is even on the left and odd on the right, and no colouring can satisfy them. An explicit set of 11 bases on 39 lines gives such a parity proof, and that is a theorem \mk{CRY-461, CRY-096}. A set of bases that has no colouring makes the whole set uncolourable, so the 11 bases already settle the fact for all 2025. The 120 lines and 2025 bases are those of Waegell and Aravind's parity proofs based on E8, and the count is reproduced; their smallest set, 9 bases on 34 lines, is not the one the search found, and whether a set below 9 bases exists is not decided \cite{waegell2015} \mk{CRY-893, H-001}.
+
+So no table of 120 fixed answers, one for each line regardless of the basis in which it is asked, can exist. A value can depend on the basis, or exist only when it is asked.
+
+\paragraph{Gleason's form}
+If not fixed answers, then weights. A frame function, in Gleason's standard term, is a weight $f$ on the lines that sums to one on every basis; it is Gleason's hypothesis that a probability is one \cite{gleason1957}. On E8's lines, any weight that sums to one on each of 85 certified bases is
+
+\[f(L) = e_L^{\mathsf T}\,M\,e_L, \qquad M = M^{\mathsf T}, \qquad \operatorname{tr} M = 1 ,\]
+
+for a unique symmetric $M$, $e_L$ a unit vector along $L$ \mk{CRY-627, CRY-461}. The 85 basis sums have rank 85 on the 120 lines; the weights that sum to nought on each of them form a space of dimension 35, that of the traceless symmetric matrices of size eight, so every frame function is a quadratic form. This is Gleason's theorem in discrete form, on a finite set of lines, and it is a theorem. It is not Gleason's theorem itself, which concerns all bases of a space of dimension at least three and does not need the weights to be given as linear in advance: here the linearity is read off from finitely many frames. Statements for finite sets of directions in the same spirit are published \cite{hrushovski2003}; this one, on E8's lines with these numbers, was not found among them.
+
+The exponent two is singled out a second time. On the orbit of E8's Coxeter element, of order 30, the $\ell^p$ norm is kept only for
+
+\[p = 2\]
+
+\mk{CRY-627}. The squared amplitude is the only additive weight the orbit allows. This is a property of the Coxeter element, an orthogonal matrix that is not a signed permutation, not an independent selection of the exponent.
+
+\paragraph{What is missing}
+Gleason's theorem in its usual form gives $M = \rho$, a density matrix: positive as well as of trace one. Here positivity is not forced. There are symmetric $M$ of trace one with a negative eigenvalue whose weights on all 120 lines are nonetheless not below nought, so $M$ is not yet a density matrix \mk{CRY-627}. With $M$ positive, a weight of 0 or 1 on every line would have to come from a projector of rank one and would contradict the absence of a colouring; that step is by hand \mk{CRY-635}. The complex structure needed to read $M$ as a density matrix on $\mathbb{C}^4$ is chosen, not derived. That any later reading is a choice of basis among these lines is not shown, and Born's rule stays an assumption of the paper \mk{CRY-777}.
+
+Not shown, and open: positivity of $M$; a parity proof on fewer than 9 bases; the parity proof on the 9 bases found by the search, in Lean (the 11-basis set is proved); the link from these lines of $\mathbb{R}^8$ to the walk on $\mathbb{C}^{16}$; which bases, if any, a reading picks.

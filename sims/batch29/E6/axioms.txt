@@ -1,0 +1,6 @@
+'Physics.Attach.Batch29.AGenerationWithItself.generation_with_itself' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch29.AGenerationWithItself.witness_gen_with_itself' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

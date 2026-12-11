@@ -1,0 +1,354 @@
+{
+  "closure_U0_under_e7": 112,
+  "closure_line_under_gamma": 4,
+  "orth_pair_count": 945,
+  "p0_orth_D_sum_dims": {
+    "80": 30
+  },
+  "orth_pair_tests": [
+    {
+      "dim": 16,
+      "keep_dim": 18,
+      "img_dim": 10,
+      "alg_dim": 48,
+      "res_S8": 0.4999999999999998,
+      "res_Rev": 1.0,
+      "res_S8Rev": 0.8660254037844388,
+      "res_T1": 0.5000000000000026,
+      "pj": 14,
+      "kindA": "ebar",
+      "kindB": "leptoquark_3_2",
+      "disjoint_orth_dim": 8
+    },
+    {
+      "dim": 16,
+      "keep_dim": 18,
+      "img_dim": 10,
+      "alg_dim": 48,
+      "res_S8": 0.5,
+      "res_Rev": 1.0,
+      "res_S8Rev": 0.8660254037844386,
+      "res_T1": 0.5,
+      "pj": 33,
+      "kindA": "dbar",
+      "kindB": "other_triplet_or_10_6",
+      "disjoint_orth_dim": 8
+    },
+    {
+      "dim": 16,
+      "keep_dim": 17,
+      "img_dim": 11,
+      "alg_dim": 64,
+      "res_S8": 0.5000000000000001,
+      "res_Rev": 1.0,
+      "res_S8Rev": 0.8660254037844386,
+      "res_T1": 0.5,
+      "pj": 39,
+      "kindA": "dbar",
+      "kindB": "other_triplet_or_10_6",
+      "disjoint_orth_dim": 12
+    },
+    {
+      "dim": 16,
+      "keep_dim": 18,
+      "img_dim": 10,
+      "alg_dim": 48,
+      "res_S8": 0.49999999999999994,
+      "res_Rev": 1.0,
+      "res_S8Rev": 0.8660254037844386,
+      "res_T1": 0.5000000000000006,
+      "pj": 57,
+      "kindA": "d^c",
+      "kindB": "matter(e^c[1])",
+      "disjoint_orth_dim": 12
+    },
+    {
+      "dim": 16,
+      "keep_dim": 18,
+      "img_dim": 10,
+      "alg_dim": 48,
+      "res_S8": 0.49999999999999994,
+      "res_Rev": 1.0,
+      "res_S8Rev": 0.8660254037844388,
+      "res_T1": 0.49999999999999956,
+      "pj": 58,
+      "kindA": "u^c",
+      "kindB": "matter(d[1])",
+      "disjoint_orth_dim": 8
+    },
+    {
+      "dim": 16,
+      "keep_dim": 30,
+      "img_dim": 19,
+      "alg_dim": 128,
+      "res_S8": 0.5000000000000028,
+      "res_Rev": 1.0,
+      "res_S8Rev": 0.86602540378444,
+      "res_T1": 0.5000000000000234,
+      "pj": 69,
+      "kindA": "nu^c/singlet",
+      "kindB": "matter(d^c[1])",
+      "disjoint_orth_dim": 12
+    },
+    {
+      "dim": 16,
+      "keep_dim": 18,
+      "img_dim": 10,
+      "alg_dim": 48,
+      "res_S8": 0.5000000000000001,
+      "res_Rev": 1.0,
+      "res_S8Rev": 0.8660254037844385,
+      "res_T1": 0.4999999999999999,
+      "pj": 70,
+      "kindA": "ebar",
+      "kindB": "matter(e[1])",
+      "disjoint_orth_dim": 8
+    },
+    {
+      "dim": 16,
+      "keep_dim": 18,
+      "img_dim": 10,
+      "alg_dim": 48,
+      "res_S8": 0.5,
+      "res_Rev": 1.0,
+      "res_S8Rev": 0.8660254037844386,
+      "res_T1": 0.49999999999999833,
+      "pj": 100,
+      "kindA": "d^c",
+      "kindB": "matter(nu^c[2])",
+      "disjoint_orth_dim": 8
+    },
+    {
+      "dim": 16,
+      "keep_dim": 30,
+      "img_dim": 19,
+      "alg_dim": 143,
+      "res_S8": 0.4871912049068425,
+      "res_Rev": 0.9426483352076853,
+      "res_S8Rev": 0.8095399593125803,
+      "res_T1": 0.4871912049068403,
+      "pj": 104,
+      "kindA": "nu^c/singlet",
+      "kindB": "matter(u[2])",
+      "disjoint_orth_dim": 12
+    },
+    {
+      "dim": 16,
+      "keep_dim": 18,
+      "img_dim": 10,
+      "alg_dim": 48,
+      "res_S8": 0.5,
+      "res_Rev": 1.0,
+      "res_S8Rev": 0.8660254037844386,
+      "res_T1": 0.5,
+      "pj": 114,
+      "kindA": "gluon",
+      "kindB": "matter(u^c[2])",
+      "disjoint_orth_dim": 8
+    },
+    {
+      "dim": 16,
+      "keep_dim": 18,
+      "img_dim": 10,
+      "alg_dim": 48,
+      "res_S8": 0.5,
+      "res_Rev": 1.0,
+      "res_S8Rev": 0.8660254037844386,
+      "res_T1": 0.4999999999999999,
+      "pj": 116,
+      "kindA": "d^c",
+      "kindB": "other_triplet_or_10_6",
+      "disjoint_orth_dim": 8
+    },
+    {
+      "dim": 16,
+      "keep_dim": 24,
+      "img_dim": 9,
+      "alg_dim": 48,
+      "res_S8": 0.5590169943749476,
+      "res_Rev": 1.0,
+      "res_S8Rev": 0.9013878188659974,
+      "res_T1": 0.6614378277670906,
+      "pj": 118,
+      "kindA": "u^c",
+      "kindB": "Higgs_10_6",
+      "disjoint_orth_dim": 8
+    },
+    {
+      "dim": 16,
+      "keep_dim": 18,
+      "img_dim": 10,
+      "alg_dim": 51,
+      "res_S8": 0.49899169522819165,
+      "res_Rev": 0.9976514397337034,
+      "res_S8Rev": 0.8652151689425552,
+      "res_T1": 0.4989916952285157,
+      "pj": 120,
+      "kindA": "dbar",
+      "kindB": "matter(nu[2])",
+      "disjoint_orth_dim": 12
+    },
+    {
+      "dim": 16,
+      "keep_dim": 18,
+      "img_dim": 10,
+      "alg_dim": 50,
+      "res_S8": 0.4995608368662105,
+      "res_Rev": 0.9872995010123505,
+      "res_S8Rev": 0.8549476922097062,
+      "res_T1": 0.4995608368661522,
+      "pj": 122,
+      "kindA": "nu^c/singlet",
+      "kindB": "Higgs_10_6",
+      "disjoint_orth_dim": 12
+    },
+    {
+      "dim": 16,
+      "keep_dim": 18,
+      "img_dim": 10,
+      "alg_dim": 51,
+      "res_S8": 0.49999852808567324,
+      "res_Rev": 0.9999999990559838,
+      "res_S8Rev": 0.866024492063344,
+      "res_T1": 0.4999985280858254,
+      "pj": 123,
+      "kindA": "ebar",
+      "kindB": "other_triplet_or_10_6",
+      "disjoint_orth_dim": 8
+    }
+  ],
+  "in_Dp0_tests": [
+    {
+      "dim": 16,
+      "keep_dim": 40,
+      "img_dim": 12,
+      "alg_dim": 256,
+      "res_S8": 1.720610364964572e-16,
+      "res_Rev": 1.7377046020689113e-16,
+      "res_S8Rev": 2.0957960853441888e-16,
+      "res_T1": 2.677746571720231e-16,
+      "tag": "D_p0_pair_planes(16)"
+    },
+    {
+      "dim": 24,
+      "keep_dim": 36,
+      "img_dim": 21,
+      "alg_dim": 256,
+      "res_S8": 0.5105430139549497,
+      "res_Rev": 4.1056664544929715e-16,
+      "res_S8Rev": 0.5105430139549497,
+      "res_T1": 0.6533343943967713,
+      "tag": "D_p0_triple_planes(24)"
+    },
+    {
+      "dim": 48,
+      "keep_dim": 72,
+      "img_dim": 72,
+      "alg_dim": 256,
+      "res_S8": 0.6123724356957932,
+      "res_Rev": 1.0970488822502562e-07,
+      "res_S8Rev": 0.6123724356957981,
+      "res_T1": 0.7499999999999907,
+      "tag": "D_p0_full(48)"
+    }
+  ],
+  "triple_test": {
+    "dim": 24,
+    "keep_dim": 10,
+    "img_dim": 10,
+    "alg_dim": 48,
+    "res_S8": 0.5773502691896255,
+    "res_Rev": 1.0,
+    "res_S8Rev": 0.9128709291752768,
+    "res_T1": 0.7071067811865488,
+    "roots": [
+      1,
+      14,
+      33
+    ],
+    "kindsA": [
+      "d^c",
+      "ebar",
+      "dbar"
+    ],
+    "kindsB": [
+      "gluon",
+      "leptoquark_3_2",
+      "other_triplet_or_10_6"
+    ]
+  },
+  "copy_closures_B": {
+    "1": {
+      "planes": 8,
+      "real_dim": 16,
+      "closure_su2gam": 32,
+      "closure_e7": 112,
+      "keep_dim_e8even": 36
+    },
+    "2": {
+      "planes": 8,
+      "real_dim": 16,
+      "closure_su2gam": 32,
+      "closure_e7": 112,
+      "keep_dim_e8even": 36
+    },
+    "3": {
+      "planes": 8,
+      "real_dim": 16,
+      "closure_su2gam": 32,
+      "closure_e7": 112,
+      "keep_dim_e8even": 36
+    },
+    "4": {
+      "planes": 8,
+      "real_dim": 16,
+      "closure_su2gam": 32,
+      "closure_e7": 112,
+      "keep_dim_e8even": 36
+    },
+    "other": {
+      "planes": 24,
+      "real_dim": 48,
+      "closure_su2gam": 48,
+      "closure_e7": 112,
+      "keep_dim_e8even": 72
+    }
+  },
+  "kind_closures_A": {
+    "Lbar": {
+      "planes": 7,
+      "real_dim": 14,
+      "closure_su2gam": 24,
+      "closure_e7": 112,
+      "keep_dim_e8even": 16
+    },
+    "L": {
+      "planes": 13,
+      "real_dim": 26,
+      "closure_su2gam": 36,
+      "closure_e7": 112,
+      "keep_dim_e8even": 16
+    },
+    "Qbar": {
+      "planes": 15,
+      "real_dim": 30,
+      "closure_su2gam": 44,
+      "closure_e7": 112,
+      "keep_dim_e8even": 8
+    },
+    "Q": {
+      "planes": 15,
+      "real_dim": 30,
+      "closure_su2gam": 44,
+      "closure_e7": 112,
+      "keep_dim_e8even": 8
+    },
+    "X": {
+      "planes": 6,
+      "real_dim": 12,
+      "closure_su2gam": 12,
+      "closure_e7": 112,
+      "keep_dim_e8even": 36
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+ "A fixed n=9": {
+  "note": "tick fixed space dim 1 signature (+,-,0) = (0, 0, 1); turn: fixed dim 1, (-1)-space dim 1"
+ },
+ "A fixed n=10": {
+  "note": "tick fixed space dim 1 signature (+,-,0) = (0, 0, 1); turn: fixed dim 0, (-1)-space dim 0"
+ },
+ "A fixed n=11": {
+  "note": "tick fixed space dim 2 signature (+,-,0) = (1, 0, 1); turn: fixed dim 0, (-1)-space dim 1"
+ },
+ "A fixed n=12": {
+  "note": "tick fixed space dim 3 signature (+,-,0) = (2, 0, 1); turn: fixed dim 0, (-1)-space dim 0"
+ },
+ "A fixed n=13": {
+  "note": "tick fixed space dim 4 signature (+,-,0) = (3, 0, 1); turn: fixed dim 0, (-1)-space dim 1"
+ },
+ "A fixed n=14": {
+  "note": "tick fixed space dim 5 signature (+,-,0) = (4, 0, 1); turn: fixed dim 0, (-1)-space dim 0"
+ },
+ "A fixed n=15": {
+  "note": "tick fixed space dim 6 signature (+,-,0) = (5, 0, 1); turn: fixed dim 0, (-1)-space dim 1"
+ },
+ "A fixed n=16": {
+  "note": "tick fixed space dim 7 signature (+,-,0) = (6, 0, 1); turn: fixed dim 0, (-1)-space dim 0"
+ },
+ "A fixed n=17": {
+  "note": "tick fixed space dim 8 signature (+,-,0) = (7, 0, 1); turn: fixed dim 0, (-1)-space dim 1"
+ },
+ "A fixed n=18": {
+  "note": "tick fixed space dim 9 signature (+,-,0) = (8, 0, 1); turn: fixed dim 0, (-1)-space dim 0"
+ },
+ "A fixed n=19": {
+  "note": "tick fixed space dim 10 signature (+,-,0) = (9, 0, 1); turn: fixed dim 0, (-1)-space dim 1"
+ },
+ "A fixed n=20": {
+  "note": "tick fixed space dim 11 signature (+,-,0) = (10, 0, 1); turn: fixed dim 0, (-1)-space dim 0"
+ },
+ "A fixed n=21": {
+  "note": "tick fixed space dim 12 signature (+,-,0) = (11, 0, 1); turn: fixed dim 0, (-1)-space dim 1"
+ },
+ "A fixed n=22": {
+  "note": "tick fixed space dim 13 signature (+,-,0) = (12, 0, 1); turn: fixed dim 0, (-1)-space dim 0"
+ },
+ "A fixed n=23": {
+  "note": "tick fixed space dim 14 signature (+,-,0) = (13, 0, 1); turn: fixed dim 0, (-1)-space dim 1"
+ },
+ "A fixed n=24": {
+  "note": "tick fixed space dim 15 signature (+,-,0) = (14, 0, 1); turn: fixed dim 0, (-1)-space dim 0"
+ },
+ "A1 for every n = 9..24 and every node j = 1..9 left out the real roots are a finite system of rank n - 1 of type D_(n-1), A_(n-1), A_(n-2) + A1, A_(n-4) + A2 + A1, A_(n-5) + A4, D5 + A_(n-6), E6 + A_(n-7), E7 + A_(n-8), E8 + A_(n-9) (j = 1..9)": {
+  "ok": true,
+  "detail": ""
+ },
+ "A1 the clock of crystal j (n >= 10) is the line of the j-th weight w_j, orthogonal to the crystal, with <w_j, w_j> = det(R_j)/(9 - n) < 0: 4, n, 2(n-1), 6(n-3), 5(n-4), 4(n-5), 3(n-6), 2(n-7), n-8 over 9 - n": {
+  "ok": true,
+  "detail": ""
+ },
+ "A2 the tick W (nine reflections) fixes exactly the complement of nodes 1..9: dimension n - 9 (delta and the simple roots 11..n), signature (n - 10, 0) + one null line (n = 9: delta alone): NO time-like vector is fixed; the turn c_n fixes no vector at all (n >= 10; at n = 9 it is the tick and fixes delta)": {
+  "ok": true,
+  "detail": ""
+ },
+ "A2 neither the tick nor the turn keeps the clock line of any of the nine crystals (w_j -> +-w_j never), n = 10..24": {
+  "ok": true,
+  "detail": "[]"
+ },
+ "A3 the Weyl vector rho (all <rho, alpha_i> = 1) is time-like for n = 10..24: it lies inside the chamber, orthogonal to no real root (its crystal is empty)": {
+  "ok": true,
+  "detail": ""
+ },
+ "A3 node whose clock is nearest the Weyl vector, by n": {
+  "note": "{10: 5, 11: 5, 12: 5, 13: 5, 14: 6, 15: 6, 16: 6, 17: 6, 18: 6, 19: 6, 20: 7, 21: 7, 22: 7, 23: 7, 24: 7}"
+ },
+ "A2 node-9 crystal E8 + A_(n-9): (roots kept by one tick, fixed pointwise by the tick, kept by one turn, all roots) by n": {
+  "note": "{9: (126, 0, 126, 240), 10: (126, 0, 126, 242), 11: (128, 2, 128, 246), 12: (132, 6, 132, 252), 13: (138, 12, 138, 260), 14: (146, 20, 146, 270), 15: (156, 30, 156, 282), 16: (168, 42, 168, 296), 17: (182, 56, 182, 312), 18: (198, 72, 198, 330), 19: (216, 90, 216, 350), 20: (236, 110, 236, 372), 21: (258, 132, 258, 396), 22: (282, 156, 282, 422), 23: (308, 182, 308, 450), 24: (336, 210, 336, 480)}"
+ },
+ "A2 the tick fixes pointwise exactly the steps among links 2..k of the node-9 crystal, an A_(n-10): (n-9)(n-10) roots, and no root of E8": {
+  "ok": true,
+  "detail": "{9: 0, 10: 0, 12: 6, 16: 42, 17: 56}"
+ },
+ "A2 the 126 roots of E8 that one tick sends to roots of E8 again (no delta added) are an E7": {
+  "ok": true,
+  "detail": "E7"
+ },
+ "A5 at E12 the node-9 crystal is E8 + A3 = N-perp and its A3 is exactly the twelve steps n_i - n_j of space; the tick fixes the six steps among links 2, 3, 4 and moves the six through link 1 out of the crystal": {
+  "ok": true,
+  "detail": ""
+ },
+ "A5 one turn c_12 keeps this many of the twelve steps as steps (I expected 0 when writing the check)": {
+  "note": "6"
+ },
+ "A5 the turn c_12 on the four links: c n_j - n_(j-1 cyclic) in simple-root coordinates": {
+  "note": "[(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1), (0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1), (0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1)]"
+ },
+ "A5 the tick adds n_1 + theta to every link but the first: W n_1 = n_1, W n_j = n_j + n_1 + theta (j >= 2), theta the highest root of E8": {
+  "ok": true,
+  "detail": ""
+ },
+ "A5 the tick on the four links of E12, W n_j - n_j in (E8 part, links part)": {
+  "note": "[((0, 0, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0)), ((0, 0, 0, 0, 0, 0, 0, 0), (-1, 0, 0, 0)), ((0, 0, 0, 0, 0, 0, 0, 0), (-1, 0, 0, 0)), ((0, 0, 0, 0, 0, 0, 0, 0), (-1, 0, 0, 0))]"
+ },
+ "A5 the tick fixes link 1 (= -delta) and sends links 2, 3, 4 to n_j + (one common vector d): W n_j - n_j is the same for j = 2, 3, 4, so it keeps their differences": {
+  "ok": true,
+  "detail": ""
+ },
+ "A4 seconds": {
+  "note": "24.5"
+ },
+ "A4 every n: the axis N (weights all 1) gives R = A_(n-9), the steps (CRY-1902)": {
+  "ok": true,
+  "detail": ""
+ },
+ "A4 CRY-1902 reproduced: weights (2,2,1^(k-2)) give A2 + A1, A4, D5, E6, E7, E8 at n = 12..17": {
+  "ok": true,
+  "detail": "['A2 + A1', 'A4', 'D5', 'E6', 'E7', 'E8']"
+ },
+ "A4 at E10 the only crystal found inside M_10 is A1 (the step); E10 has no norm-2 vector that is not a real root (textbook, from memory: its Weyl group is the full reflection group)": {
+  "ok": true,
+  "detail": "{'A1'}"
+ },
+ "A4 types R found beyond the steps, by n (each E8 + R is a definite crystal of rank n - 1 made of lattice roots, not all real)": {
+  "note": "{10: [], 11: ['A1 + A1'], 12: ['A2 + A1'], 13: ['A3 + A1', 'D4'], 14: ['A4 + A1', 'D5'], 15: ['A5 + A1', 'D6', 'E6'], 16: ['A6 + A1', 'D7', 'E7'], 17: ['A7 + A1', 'D8', 'E8'], 18: ['A8 + A1', 'D9'], 19: ['A9 + A1', 'D10', 'E8 + A1 + A1'], 20: ['A10 + A1', 'D11', 'E8 + A3'], 21: ['A11 + A1', 'D12', 'E8 + D4'], 22: ['A12 + A1', 'D13', 'E8 + D5'], 23: ['A13 + A1', 'A9 + A5', 'D10 + A3 + A1', 'D12 + A1 + A1', 'D14', 'E8 + D6'], 24: ['A14 + A1', 'D10 + A5', 'D12 + A3', 'D15', 'E8 + D7']}"
+ },
+ "B1 Q_k = the complement of E_k in E8 is the root lattice E7, D6, A5, A4, A3, A2, A1 (k = 1..7), determinant 2, 4, 6, 5, 4, 3, 2": {
+  "ok": true,
+  "detail": "[(1, 'E7', 2), (2, 'D6', 4), (3, 'A5', 6), (4, 'A4', 5), (5, 'A3', 4), (6, 'A2', 3), (7, 'A1', 2)]"
+ },
+ "B1 for n >= 9 the complement of E_k in E_n is Q_k + M_n exactly (same lattice), determinant det(Q_k)(9 - n), signature (n - k - 1, 1) for n >= 10 and (8 - k, 0) with one null direction at n = 9; for n <= 8 it is positive definite of rank n - k": {
+  "ok": true,
+  "detail": ""
+ },
+ "B1 the (3,1) complements: (k, n) with signature (3,1,0)": {
+  "note": "[(6, 10), (7, 11), (8, 12)]"
+ },
+ "B1 (3,0) + null": {
+  "note": "[(5, 9)]"
+ },
+ "B1 definite complements for n <= 8: (k, n): (roots of the complement, determinant)": {
+  "note": "{(1, 2): ('A1', 2), (1, 3): ('A1', 12), (1, 4): ('A2', 10), (1, 5): ('A3 + A1', 8), (1, 6): ('A5', 6), (1, 7): ('D6', 4), (1, 8): ('E7', 2), (2, 3): ('no roots', 6), (2, 4): ('no roots', 20), (2, 5): ('A1 + A1', 16), (2, 6): ('A3', 12), (2, 7): ('D4 + A1', 8), (2, 8): ('D6', 4), (3, 4): ('no roots', 30), (3, 5): ('A1', 24), (3, 6): ('A2', 18), (3, 7): ('A3', 12), (3, 8): ('A5', 6), (4, 5): ('no roots', 20), (4, 6): ('A1', 15), (4, 7): ('A2', 10), (4, 8): ('A4', 5), (5, 6): ('no roots', 12), (5, 7): ('A1', 8), (5, 8): ('A3', 4), (6, 7): ('no roots', 6), (6, 8): ('A2', 3), (7, 8): ('A1', 2)}"
+ },
+ "B2 the complement of E6 in E10 (= A2 + U, determinant -3) holds sets of four null links with Gram 1 - J: it is isometric to M_12 = the complement of E8 in E12": {
+  "ok": true,
+  "detail": "20 null vectors in the box, 12 sets of four"
+ },
+ "B2 explicit: n_1, n_2, n_1 + n_2 + x, n_1 + n_2 + y (x, y roots of the A2 with <x,y> = 1): Gram 1 - J, a basis (determinant -3), twelve steps of norm 2, sum N with <N,N> = -12": {
+  "ok": true,
+  "detail": "((2, 3, 4, 6, 5, 4, 3, 1), (2, 3, 4, 6, 5, 4, 3, 2))"
+ },
+ "B3 the tick on that space-time inside E10: fixes one link (n_1 = -delta) and no step; it does not keep the lattice (images of links / steps still in the complement of E6 counted in the detail)": {
+  "ok": true,
+  "detail": "links fixed 1, links whose image stays in E6-perp 3 of 4; steps fixed 0, staying 6 of 12; turn c_10: links staying 3 of 4"
+ },
+ "B2 the complement of E7 in E11 (= A1 + M_11, signature (3,1), determinant -4) holds NO four null links with Gram 1 - J (search in the box; by hand: index^2 = 3/4 is impossible)": {
+  "ok": true,
+  "detail": "30 null vectors in the box"
+ },
+ "B2 in E7-perp of E11: sets of three null vectors with mutual product -1 in the box (the three links of M_11 are one)": {
+  "note": "36"
+ },
+ "B2 in E10 the complement of E_k has the determinant of M_(18-k) for k = 3..8 (-(9-k)) and not for k = 1, 2 (-2, -4 against -8, -7); for k = 3..7 it is Q_k + U with Q_k = A_(8-k), which is M_(18-k) = U + A_(8-k)": {
+  "ok": true,
+  "detail": ""
+ },
+ "B1 (5,9): the complement of E5 = D5 in E9 is A3 + Z delta: twelve roots ('steps') and one null line; its roots kept modulo delta by one tick, by two ticks (of 12)": {
+  "note": "(12, 6, 2)"
+ },
+ "B5 the Coxeter polynomial of E_n is [x^(n-2)(x^3 - x - 1) + x^3 + x^2 - 1]/(x - 1) for n = 4..16 (characteristic polynomial of the product of the n reflections; textbook form, here checked)": {
+  "ok": true,
+  "detail": ""
+ },
+ "B4 exponents (angles 2 pi m/h) of E4..E8: h = 5, 8, 12, 18, 30": {
+  "ok": true,
+  "detail": "{4: [1, 2, 3, 4], 5: [1, 3, 4, 5, 7], 6: [1, 4, 5, 7, 8, 11], 7: [1, 5, 7, 9, 11, 13, 17], 8: [1, 7, 11, 13, 17, 19, 23, 29]}"
+ },
+ "B5 ONE equation: S((n+1)z/2) = S((n-3)z/2) + S((n-5)z/2) holds with S = sin, z = 2 pi m/h for every exponent of E4..E8, and with S = sinh, z = ln(lambda_n) for n = 10..24 (40 digits; by hand it is the Coxeter polynomial divided by x^((n+1)/2), exact)": {
+  "ok": true,
+  "detail": ""
+ },
+ "B5 as one analytic function: n = 5 + (1/z) ln[(e^(-3z) - e^(-z) - 1)/(e^(3z) - e^z - 1)] is even in z, and n = 9 + 30 z^2 + ... : z^2 = eta^2 > 0 above nine, z^2 = -theta^2 < 0 below": {
+  "ok": true,
+  "detail": "24661*z**6/12 + 455*z**4/2 + 30*z**2 + 9"
+ },
+ "B5 the function returns n = 4, 5, 6, 7, 8 at z = 2 pi i/h (h = 5, 8, 12, 18, 30) and n = 10..24 at z = ln lambda_n (30 digits)": {
+  "ok": true,
+  "detail": ""
+ },
+ "B5 the slope 30 is the product of the three periods: the Coxeter polynomial of E9 is (x - 1)^2 Phi_2 Phi_3 Phi_5 and Phi_2 Phi_3 Phi_5 at x = 1 is 2 x 3 x 5 = 30 (also E8's Coxeter number)": {
+  "ok": true,
+  "detail": ""
+ },
+ "B5 the determinant: product over all roots of (1 - x) = 9 - n; the leaving pair contributes 4 sin^2(theta/2) below nine and -4 sinh^2(eta/2) above (digits)": {
+  "ok": true,
+  "detail": ""
+ },
+ "B4 E6: its first angle 2 pi/12 gives u = 1/2 exactly: tanh(phi) = 1/2, phi = (1/2) ln 3, N = 1/3, omega = 3/4; its second (m = 4) u = sqrt3/2; these are the only rational u or u^2 among E6, E7, E8 besides 0 and 1 (E6 m = 3 is not an exponent)": {
+  "ok": true,
+  "detail": ""
+ },
+ "B4 none of the Lorentzian boosts on file equals a Coxeter angle of E6, E7, E8 under u = sin(theta) = tanh(phi): smallest distance > 1e-3 (digits; by hand: Niven for the rational ones; tanh(ln lambda) has imaginary conjugates)": {
+  "ok": true,
+  "detail": "{'stage v = 3/13 (CRY-1518)': ('0.0229', (8, 1)), 'stage v = sqrt3/7': ('0.0395', (8, 1)), 'stage v = 1/5': ('0.0079', (8, 1)), 'E17 tanh eta = 4 sqrt7/11 (CRY-1907)': ('0.0227', (7, 5)), 'E17 sech = 3/11': ('0.0648', (8, 1)), 'E17 tanh(eta/2) = 2/sqrt7': ('0.0128', (8, 11)), 'tanh(ln lambda_10)': ('0.0470', (8, 1)), 'tanh(ln lambda_10 / 2)': ('0.1269', (8, 1)), 'tanh(ln lambda_11)': ('0.0035', (8, 1)), 'tanh(ln lambda_11 / 2)': ('0.1046', (8, 1)), 'tanh(ln lambda_12)': ('0.0201', (8, 1)), 'tanh(ln lambda_12 / 2)': ('0.0924', (8, 1)), 'tanh(ln lambda_13)': ('0.0345', (8, 1)), 'tanh(ln lambda_13 / 2)': ('0.0849', (8, 1)), 'tanh(ln lambda_16)': ('0.0546', (8, 1)), 'tanh(ln lambda_16 / 2)': ('0.0743', (8, 1)), 'tanh(ln lambda_17)': ('0.0577', (8, 1)), 'tanh(ln lambda_17 / 2)': ('0.0727', (8, 1))}"
+ },
+ "B4 the modem map applied to the leaving pair: phi(E8) = artanh sin(2 pi/30) = 0.210988, phi(E7) = 0.356379, phi(E6) = 0.549306 against eta_10 = 0.162358, eta_11 = 0.207332, eta_12 = 0.232088": {
+  "note": "no equality"
+ },
+ "C2 pairs proton + neutron by (<p,n>, worth apart, |p+n|^2): count": {
+  "note": "[((-1, 0, 2), 30), ((0, -2, 4), 60), ((1, -4, 6), 10)]"
+ },
+ "C2 triples p + n + n' by ((<p,n>,<p,n'>),<n,n'>), worth apart, |sum|^2): count": {
+  "note": "[(((-1, -1, 1), 2, 4), 30), (((-1, 0, 0), 2, 4), 60), (((-1, 0, 1), 0, 6), 120), (((-1, 1, 0), 0, 6), 30), (((0, 0, 0), 0, 6), 60), (((0, 0, 1), -2, 8), 90), (((0, 1, 1), -4, 10), 60)]"
+ },
+ "C2 closed fours (worth apart, |sum|^2): count": {
+  "note": "[((4, 8), 30)]"
+ },
+ "C2 worth with every member on its own link, Wth = -|sum (a_i + n_j(i))|^2 = A(A-1) - |sum a_i|^2: a linked pair (<p,n> = -1, the A2 deuteron of CRY-1898): 0 (the sum is NULL); a closed four: 12 - 8 = 4; with all members on ONE link it is -|sum a|^2 = -2, .., -8": {
+  "ok": true,
+  "detail": "([(-1, 0, 2)], [(4, 8)])"
+ },
+ "C2 the triton: p linked to n and to n' (<p,n> = <p,n'> = -1, <n,n'> = +1); the roots it generates": {
+  "note": "A3"
+ },
+ "C2 the triton class: (Gram class, worth apart, |sum|^2)": {
+  "note": "[((-1, -1, 1), 2, 4)]"
+ },
+ "C2 definite reading (projection on N-perp = E8 + A3): |sum (a_i + pi_j(i))|^2 for deuteron, triton, closed four; and E^2 = (3A)^2/12; worth = E^2 - that": {
+  "note": "[('3', '3', '0'), ('19/4', '27/4', '2'), ('8', '12', '4')]"
+ },
+ "C2 links part alone (A members on A different links, A <= 4): m^2 = A(A - 1) = 0, 2, 6, 12; speed against N: v^2 = 1 - 4(A-1)... as cosh^2 = 9A^2/(12 A(A-1))": {
+  "note": "[(2, '3/2'), (3, '9/8'), (4, '1')]"
+ },
+ "C2 GUIDE only: measured binding energies 2.2246 : 8.4818 : 28.2957 MeV = 1 : 3.813 : 12.720 (d, t, He-4; values as in run 2165/CRY-1898, not opened again); worth apart = 0 : [2] : 4; definite reading 3 : 19/4 : 8; links part 2 : 6 : 12": {
+  "note": "no match; the deuteron is null"
+ },
+ "C2 occupation term A^2 - sum m_j^2 = 2 x (pairs of members on different links) on four links for A = 1..8, members spread evenly": {
+  "note": "[0, 2, 6, 12, 18, 26, 36, 48]"
+ }
+}

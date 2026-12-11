@@ -1,0 +1,219 @@
+=== PART 1: S_k as the Gram determinant of the lattice of readings Lambda_k = {(<x,r_j>)_{j<k}} in Z^k
+(a) det(R R^T) = det(C G_k) for k = 8..60: mismatches: 0   (det C = 1, so det(C G C) = det(C G))
+    Cauchy-Binet check (sum of squared 8x8 minors = S_k; gcd of minors = product of elementary divisors d_i):
+    k=8: sum minors^2 = 1 vs S_k = 1: ok; gcd(minors) = 1, prod d_i = 1; values {-1: 1}
+    k=9: sum minors^2 = 20 vs S_k = 20: ok; gcd(minors) = 1, prod d_i = 1; values {-2: 2, -1: 2, 0: 1, 1: 2, 2: 2}
+    k=10: sum minors^2 = 144 vs S_k = 144: ok; gcd(minors) = 1, prod d_i = 1; values {-3: 1, -2: 14, -1: 7, 0: 5, 1: 5, 2: 10, 3: 3}
+    k=12: sum minors^2 = 833 vs S_k = 833: ok; gcd(minors) = 1, prod d_i = 1; values {-3: 7, -2: 70, -1: 75, 0: 198, 1: 70, 2: 66, 3: 9}
+    k=14: sum minors^2 = 3312 vs S_k = 3312: ok; gcd(minors) = 1, prod d_i = 1; values {-3: 25, -2: 242, -1: 467, 0: 1551, 1: 445, 2: 250, 3: 23}
+    k=16: sum minors^2 = 10593 vs S_k = 10593: ok; gcd(minors) = 1, prod d_i = 1; values {-3: 49, -2: 722, -1: 1982, 0: 7401, 1: 1939, 2: 730, 3: 47}
+    k=20: sum minors^2 = 65536 vs S_k = 65536: ok; gcd(minors) = 1, prod d_i = 1; values {-3: 144, -2: 3456, -1: 17680, 0: 83474, 1: 17616, 2: 3456, 3: 144}
+(b) table k: S_k | elementary divisors d_i of R (8 x k) | prod d_i | discriminant group of Lambda_k = coker(C G_k C)
+  k= 8 S=1                            d=all 1  disc: trivial  (|disc|=1)
+  k= 9 S=2^2 5                        d=all 1  disc: Z/4 x Z/5  (|disc|=20)
+  k=10 S=2^4 3^2                      d=all 1  disc: (Z/4)^2 x Z/9  (|disc|=144)
+  k=11 S=2^2 7 13                     d=all 1  disc: Z/4 x Z/7 x Z/13  (|disc|=364)
+  k=12 S=7^2 17                       d=all 1  disc: (Z/7)^2 x Z/17  (|disc|=833)
+  k=13 S=2^4 3 5 7                    d=all 1  disc: Z/16 x Z/3 x Z/5 x Z/7  (|disc|=1680)
+  k=14 S=2^4 3^2 23                   d=all 1  disc: (Z/4)^2 x (Z/3)^2 x Z/23  (|disc|=3312)
+  k=15 S=2^4 3^4 5                    d=all 1  disc: Z/16 x (Z/3)^2 x Z/9 x Z/5  (|disc|=6480)
+  k=16 S=3^2 11 107                   d=all 1  disc: (Z/3)^2 x Z/11 x Z/107  (|disc|=10593)
+  k=17 S=2 3 5^3 23                   d=all 1  disc: Z/2 x Z/3 x Z/125 x Z/23  (|disc|=17250)
+  k=18 S=2^2 13 23^2                  d=all 1  disc: (Z/2)^2 x Z/13 x (Z/23)^2  (|disc|=27508)
+  k=19 S=2^6 23 29                    d=all 1  disc: (Z/2)^2 x Z/16 x Z/23 x Z/29  (|disc|=42688)
+  k=20 S=2^16                         d=all 1  disc: (Z/2)^2 x Z/16 x Z/1024  (|disc|=65536)
+  k=21 S=2^6 3^3 5 11                 d=all 1  disc: (Z/2)^2 x Z/16 x Z/27 x Z/5 x Z/11  (|disc|=95040)
+  k=22 S=2^2 7^2 701                  d=all 1  disc: (Z/2)^2 x Z/49 x Z/701  (|disc|=137396)
+  k=23 S=2 3^2 73 151                 d=all 1  disc: Z/2 x Z/9 x Z/73 x Z/151  (|disc|=198414)
+  k=24 S=5^3 7 17 19                  d=all 1  disc: Z/125 x Z/7 x Z/17 x Z/19  (|disc|=282625)
+  k=25 S=2^2 5^2 11 19^2              d=all 1  disc: Z/4 x (Z/5)^2 x Z/11 x (Z/19)^2  (|disc|=397100)
+  k=26 S=2^7 3^2 5^2 19               d=all 1  disc: Z/4 x Z/32 x Z/9 x Z/25 x Z/19  (|disc|=547200)
+  k=27 S=2^6 3^2 7 11 17              d=all 1  disc: (Z/4)^3 x (Z/3)^2 x Z/7 x Z/11 x Z/17  (|disc|=753984)
+  k=28 S=2^9 3^4 5^2                  d=all 1  disc: (Z/2)^2 x Z/4 x Z/32 x (Z/3)^2 x Z/9 x Z/25  (|disc|=1036800)
+  k=29 S=2^6 3^4 5^2 11               d=all 1  disc: (Z/2)^4 x Z/4 x (Z/3)^4 x (Z/5)^2 x Z/11  (|disc|=1425600)
+  k=30 S=2^6 3^5 5^3                  d=all 1  disc: (Z/2)^6 x (Z/3)^5 x (Z/5)^3  (|disc|=1944000)
+  k=31 S=2^6 3^4 5^2 19               d=all 1  disc: (Z/2)^4 x Z/4 x (Z/3)^4 x (Z/5)^2 x Z/19  (|disc|=2462400)
+  k=32 S=2^9 3^5 5^2                  d=all 1  disc: (Z/2)^2 x Z/4 x Z/32 x (Z/3)^2 x Z/27 x Z/25  (|disc|=3110400)
+  k=33 S=2^6 3^2 19 359               d=all 1  disc: (Z/4)^3 x (Z/3)^2 x Z/19 x Z/359  (|disc|=3928896)
+  k=34 S=2^7 3^3 5 7 41               d=all 1  disc: Z/4 x Z/32 x Z/27 x Z/5 x Z/7 x Z/41  (|disc|=4959360)
+  k=35 S=2^2 7^2 19 41^2              d=all 1  disc: Z/4 x (Z/7)^2 x Z/19 x (Z/41)^2  (|disc|=6260044)
+  k=36 S=7 41 109 251                 d=all 1  disc: Z/7 x Z/41 x Z/109 x Z/251  (|disc|=7852033)
+  k=37 S=2^2 3^2 73 3719              d=all 1  disc: Z/4 x Z/9 x Z/73 x Z/3719  (|disc|=9773532)
+  k=38 S=2^4 227 3343                 d=all 1  disc: (Z/4)^2 x Z/227 x Z/3343  (|disc|=12141776)
+  k=39 S=2^10 11 13 103               d=all 1  disc: (Z/4)^2 x Z/64 x Z/11 x Z/13 x Z/103  (|disc|=15082496)
+  k=40 S=2^14 3^2 127                 d=all 1  disc: (Z/4)^2 x (Z/32)^2 x Z/9 x Z/127  (|disc|=18726912)
+  k=41 S=2^10 3^2 37 67               d=all 1  disc: (Z/4)^2 x Z/64 x (Z/3)^2 x Z/37 x Z/67  (|disc|=22846464)
+  k=42 S=2^4 3^3 37^2 47              d=all 1  disc: (Z/4)^2 x (Z/3)^3 x (Z/37)^2 x Z/47  (|disc|=27796176)
+  k=43 S=2^2 3^5 5 11 17 37           d=all 1  disc: Z/4 x (Z/3)^3 x Z/9 x Z/5 x Z/11 x Z/17 x Z/37  (|disc|=33626340)
+  k=44 S=3^7 19 977                   d=all 1  disc: (Z/3)^3 x (Z/9)^2 x Z/19 x Z/977  (|disc|=40597281)
+  k=45 S=2 3^10 5 83                  d=all 1  disc: Z/2 x (Z/3)^3 x (Z/9)^2 x Z/27 x Z/5 x Z/83  (|disc|=49010670)
+  k=46 S=2^2 3^7 7 13 73              d=all 1  disc: (Z/2)^2 x (Z/3)^3 x (Z/9)^2 x Z/7 x Z/13 x Z/73  (|disc|=58112964)
+  k=47 S=2 3^5 5^2 53 107             d=all 1  disc: Z/2 x (Z/3)^3 x Z/9 x Z/25 x Z/53 x Z/107  (|disc|=68902650)
+  k=48 S=3^3 5^2 43 53^2              d=all 1  disc: (Z/3)^3 x (Z/5)^2 x Z/43 x (Z/53)^2  (|disc|=81531225)
+  k=49 S=2^2 3^2 5^3 13 31 53         d=all 1  disc: Z/4 x (Z/3)^2 x (Z/5)^3 x Z/13 x Z/31 x Z/53  (|disc|=96115500)
+  k=50 S=2^4 3^3 5^4 419              d=all 1  disc: (Z/4)^2 x Z/27 x (Z/5)^4 x Z/419  (|disc|=113130000)
+  k=51 S=2^2 5^3 7 13^2 223           d=all 1  disc: Z/4 x (Z/5)^3 x Z/7 x Z/169 x Z/223  (|disc|=131904500)
+  k=52 S=5^2 73 131 643               d=all 1  disc: (Z/5)^2 x Z/73 x Z/131 x Z/643  (|disc|=153725225)
+  k=53 S=2 3 5^2 31 59 653            d=all 1  disc: Z/2 x Z/3 x Z/25 x Z/31 x Z/59 x Z/653  (|disc|=179150550)
+  k=54 S=2^2 7^2 11 163 593           d=all 1  disc: (Z/2)^2 x Z/49 x Z/11 x Z/163 x Z/593  (|disc|=208396804)
+  k=55 S=2^6 7^4 11^2 13              d=all 1  disc: (Z/2)^2 x Z/16 x (Z/49)^2 x (Z/11)^2 x Z/13  (|disc|=241713472)
+  k=56 S=2^8 3^4 5^2 7^2 11           d=all 1  disc: (Z/2)^2 x (Z/8)^2 x Z/81 x Z/25 x Z/49 x Z/11  (|disc|=279417600)
+  k=57 S=2^13 3^2 13 337              d=all 1  disc: (Z/2)^2 x (Z/8)^2 x Z/32 x (Z/3)^2 x Z/13 x Z/337  (|disc|=323002368)
+  k=58 S=2^12 3^6 5^3                 d=all 1  disc: (Z/2)^2 x (Z/4)^2 x (Z/8)^2 x (Z/3)^2 x Z/81 x Z/125  (|disc|=373248000)
+  k=59 S=2^14 3^4 5^2 13              d=all 1  disc: (Z/2)^2 x (Z/4)^4 x Z/16 x (Z/3)^4 x (Z/5)^2 x Z/13  (|disc|=431308800)
+  k=60 S=2^14 3^5 5^3                 d=all 1  disc: (Z/2)^2 x (Z/4)^6 x (Z/3)^5 x (Z/5)^3  (|disc|=497664000)
+(c) Lambda_20 identified
+  Lambda_20: det = 2^16; LLL Gram diag [7, 6, 4, 4, 4, 4, 4, 10]; gcd of Gram entries 1; odd lattice
+     theta (norm: count, to 16): {4: 10, 6: 4, 7: 16, 8: 56, 9: 52, 10: 92, 11: 64, 12: 128, 13: 108, 14: 90, 15: 232, 16: 226}
+     Gram (LLL):
+       [7, 3, 1, -2, 1, 1, -2, 3]
+       [3, 6, -1, -1, 2, -1, -1, -1]
+       [1, -1, 4, 0, 0, 0, 0, 2]
+       [-2, -1, 0, 4, 0, 0, 0, -2]
+       [1, 2, 0, 0, 4, 0, 0, -2]
+       [1, -1, 0, 0, 0, 4, 0, 2]
+       [-2, -1, 0, 0, 0, 0, 4, -2]
+       [3, -1, 2, -2, -2, 2, -2, 10]
+  candidate E8(4) = 4C: det 2^16; theta equal to Lambda_20's: False; isometric: False
+  candidate A1^8 scaled 2 = 4 I: det 2^16; theta equal to Lambda_20's: False; isometric: False
+  dual Gram has denominators lcm 1024 ; exponent of discriminant group = 1024
+(d) windows: other k, and the Coxeter ring
+  tick ring k = 10: S = 2^4 3^2; disc (Z/4)^2 x Z/9
+  Lambda_10 (tick): det = 2^4 3^2; LLL Gram diag [4, 3, 2, 2, 3, 2, 2, 4]; gcd of Gram entries 1; odd lattice
+     theta (norm: count, to 8): {2: 10, 3: 32, 4: 88, 5: 204, 6: 292, 7: 352, 8: 660}
+  tick ring k = 12: S = 7^2 17; disc (Z/7)^2 x Z/17
+  Lambda_12 (tick): det = 7^2 17; LLL Gram diag [2, 2, 2, 5, 4, 4, 3, 5]; gcd of Gram entries 1; odd lattice
+     theta (norm: count, to 8): {2: 6, 3: 4, 4: 36, 5: 88, 6: 140, 7: 184, 8: 246}
+  tick ring k = 15: S = 2^4 3^4 5; disc Z/16 x (Z/3)^2 x Z/9 x Z/5
+  Lambda_15 (tick): det = 2^4 3^4 5; LLL Gram diag [3, 3, 3, 5, 6, 5, 3, 3]; gcd of Gram entries 1; odd lattice
+     theta (norm: count, to 8): {3: 10, 5: 8, 6: 82, 7: 88, 8: 98}
+  tick ring k = 18: S = 2^2 13 23^2; disc (Z/2)^2 x Z/13 x (Z/23)^2
+  Lambda_18 (tick): det = 2^2 13 23^2; LLL Gram diag [3, 3, 6, 6, 4, 4, 4, 8]; gcd of Gram entries 1; odd lattice
+     theta (norm: count, to 8): {3: 4, 4: 6, 6: 16, 7: 48, 8: 64}
+  tick ring k = 24: S = 5^3 7 17 19; disc Z/125 x Z/7 x Z/17 x Z/19
+  Lambda_24 (tick): det = 5^3 7 17 19; LLL Gram diag [4, 5, 9, 9, 5, 5, 5, 10]; gcd of Gram entries 1; odd lattice
+     theta (norm: count, to 8): {4: 2, 5: 8, 8: 8}
+  tick ring k = 30: S = 2^6 3^5 5^3; disc (Z/2)^6 x (Z/3)^5 x (Z/5)^3
+  Lambda_30 (tick): det = 2^6 3^5 5^3; LLL Gram diag [6, 6, 6, 12, 10, 6, 6, 15]; gcd of Gram entries 1; odd lattice
+     theta (norm: count, to 8): {6: 10}
+  tick ring k = 11: S = 2^2 7 13; disc Z/4 x Z/7 x Z/13
+  Lambda_11 (tick): det = 2^2 7 13; LLL Gram diag [2, 2, 3, 2, 2, 4, 4, 5]; gcd of Gram entries 1; odd lattice
+     theta (norm: count, to 8): {2: 8, 3: 10, 4: 64, 5: 128, 6: 184, 7: 282, 8: 322}
+  tick ring k = 28: S = 2^9 3^4 5^2; disc (Z/2)^2 x Z/4 x Z/32 x (Z/3)^2 x Z/9 x Z/25
+  Lambda_28 (tick): det = 2^9 3^4 5^2; LLL Gram diag [5, 5, 12, 11, 6, 6, 6, 13]; gcd of Gram entries 1; odd lattice
+     theta (norm: count, to 8): {5: 4, 6: 6}
+  Coxeter ring k = 11: V = 80 = 2^4 5; disc Z/16 x Z/5; invariant factors [80]; elem. divisors of readings [1, 1, 1, 1, 1, 1, 1, 1]
+  Lambda_11 (Coxeter): det = 2^4 5; LLL Gram diag [3, 3, 2, 2, 2, 2, 2, 3]; gcd of Gram entries 1; odd lattice
+     theta (norm: count, to 8): {2: 14, 3: 52, 4: 102, 5: 228, 6: 432, 7: 700, 8: 818}
+  Coxeter ring k = 20: V = 16625 = 5^3 7 19; disc (Z/5)^3 x Z/7 x Z/19; invariant factors [5, 5, 665]; elem. divisors of readings [1, 1, 1, 1, 1, 1, 1, 1]
+  Lambda_20 (Coxeter): det = 5^3 7 19; LLL Gram diag [4, 6, 4, 5, 5, 5, 5, 5]; gcd of Gram entries 1; odd lattice
+     theta (norm: count, to 8): {4: 4, 5: 32, 6: 32, 7: 24, 8: 52}
+  Coxeter ring k = 28: V = 278208 = 2^6 3^3 7 23; disc (Z/2)^6 x Z/3 x Z/9 x Z/7 x Z/23; invariant factors [2, 2, 2, 2, 6, 2898]; elem. divisors of readings [1, 1, 1, 1, 1, 1, 1, 1]
+  Lambda_28 (Coxeter): det = 2^6 3^3 7 23; LLL Gram diag [7, 6, 8, 7, 7, 7, 7, 7]; gcd of Gram entries 1; odd lattice
+     theta (norm: count, to 8): {6: 2, 7: 28, 8: 30}
+(e) the clocks inside the lattice of readings
+  L5 = ker(W^5-1): rank 5 elementary divisors of its basis [1, 1, 1, 1, 1] (1 = saturated); L3 = ker((W+1)(W^2+W+1)): rank 3 [1, 1, 1]
+  index [E8 : L5 + L3] = 6 ; L5 orthogonal to L3 under C: True
+  det of the readings of L5 over k = 5m ticks: {1: 1, 2: 32, 3: 243, 4: 1024, 5: 3125, 6: 7776, 7: 16807, 8: 32768, 9: 59049, 10: 100000, 11: 161051, 12: 248832}  ; = m^5 for all m: True
+  det of the readings of L3 over k = 6m ticks: {1: 72, 2: 576, 3: 1944, 4: 4608, 5: 9000, 6: 15552, 7: 24696, 8: 36864, 9: 52488, 10: 72000}  ; = 72 m^3 for all m: True
+  cross Gram between L5 and L3 vanishes at k = [30, 60]
+  k=30: det(readings of L5+L3) = 2^8 3^7 5^3; S_k x index^2 = 2^8 3^7 5^3; equal True; = (k/5)^5 x 72 (k/6)^3 = 69984000
+  k=60: det(readings of L5+L3) = 2^16 3^7 5^3; S_k x index^2 = 2^16 3^7 5^3; equal True; = (k/5)^5 x 72 (k/6)^3 = 17915904000
+  k = 20: the five clock is complete four times, the clock of three is not complete (20 = 3 x 6 + 2):
+   norm-4 vectors of Lambda_20: 10 ; their supports: [(0, 5, 10, 15), (1, 6, 11, 16), (2, 7, 12, 17), (3, 8, 13, 18), (4, 9, 14, 19)]
+   they are +-(indicator of the ticks j = a mod 5): mutually orthogonal, Gram 4 I_5: True
+   each indicator is a reading of some x in E8 (integer solution): [True, True, True, True, True]
+   N = span of the five indicators: det 4^5 = 1024; N-perp in Lambda_20: rank 3, Gram (LLL) [[20, 0, -4], [0, 64, -32], [-4, -32, 68]], det 2^16; index of N + N-perp in Lambda_20: 32
+   projection of Lambda_20 off N (the rest, rank 3 ): Gram = [['4', '-2', '0'], ['-2', '17/4', '1/2'], ['0', '1/2', '5']] ; det = 64 ; theta {'4': 2, '17/4': 4, '5': 2}
+   so S_20 = det(N) x det(projection) = 4^5 x 64 = 2^10 x 2^6; the 2^10 is the five clock complete four times; the 2^6 is the determinant of an irregular rank-3 lattice (Gram entries 4, 17/4, 5, -2, 1/2): no scaled root lattice
+
+=== PART 2: a doubling per storey?
+ tick ring W^j theta: S_k^(n) = det of the Gram of the readings of the sublattice spanned by the chain's first n nodes (divide by det C_n for the coweight version)
+  chain first n nodes (E_n)
+   k=20: n=1: 7 [/det C_n=2]; n=2: 2 5 7 [/det C_n=4]; n=3: 17 19 [/det C_n=6]; n=4: 7^2 19 [/det C_n=5]; n=5: 2 3 443 [/det C_n=4]; n=6: 2^2 3^3 71 [/det C_n=3]; n=7: 2^6 3 7 17 [/det C_n=2]; n=8: 2^16 [/det C_n=1]
+   k=30: n=1: 2 7 [/det C_n=2]; n=2: 11 19 [/det C_n=4]; n=3: 2^4 11^2 [/det C_n=6]; n=4: 2^4 3^2 5 11 [/det C_n=5]; n=5: 2^9 3^2 7 [/det C_n=4]; n=6: 2^6 3^4 5^2 [/det C_n=3]; n=7: 2^8 3^4 5^2 [/det C_n=2]; n=8: 2^6 3^5 5^3 [/det C_n=1]
+  chain last n nodes (arm from the far end)
+   k=20: n=1: 3 5 [/det C_n=2]; n=2: 3 43 [/det C_n=3]; n=3: 7 11^2 [/det C_n=4]; n=4: 4337 [/det C_n=5]; n=5: 2 11 17 29 [/det C_n=6]; n=6: 2^2 3 3847 [/det C_n=7]; n=7: 2^8 3 5 19 [/det C_n=4]; n=8: 2^16 [/det C_n=1]
+   k=30: n=1: 19 [/det C_n=2]; n=2: 7 31 [/det C_n=3]; n=3: 2^5 5 13 [/det C_n=4]; n=4: 2^2 3 19 71 [/det C_n=5]; n=5: 2^5 3^3 79 [/det C_n=6]; n=6: 2^4 3^4 5 7 11 [/det C_n=7]; n=7: 2^6 3^4 5^2 11 [/det C_n=4]; n=8: 2^6 3^5 5^3 [/det C_n=1]
+  v_2 and odd part of S_k^(n), first-n chain, k = 8..60: n -> list of k with S pure power of two (S != 0)
+   n=1: k with S_k^(n) a power of two: [8, 10, 21, 37, 38]; values at those: [2, 4, 8, 16, 16]
+   n=2: k with S_k^(n) a power of two: [8]; values at those: [2]
+   n=3: k with S_k^(n) a power of two: [8]; values at those: [1]
+   n=4: k with S_k^(n) a power of two: [8]; values at those: [1]
+   n=5: k with S_k^(n) a power of two: [8]; values at those: [1]
+   n=6: k with S_k^(n) a power of two: [8]; values at those: [1]
+   n=7: k with S_k^(n) a power of two: [8]; values at those: [1]
+   n=8: k with S_k^(n) a power of two: [8, 20]; values at those: [1, 65536]
+  ratios S_20^(n)/S_20^(n-1) (first-n chain): ['10', '323/70', '49/17', '2658/931', '1278/443', '1904/639', '1024/357']
+  rank of the hub-less ring H0^j theta (30 vectors): 5 (0 counts: theta is fixed by H0?) False
+ hub-less turn ring H0^j theta (order 30)
+  chain first n nodes (E_n)
+   k=20: n=1: 0 [/det C_n=2]; n=2: 0 [/det C_n=4]; n=3: 0 [/det C_n=6]; n=4: 0 [/det C_n=5]; n=5: 0 [/det C_n=4]; n=6: 0 [/det C_n=3]; n=7: 0 [/det C_n=2]; n=8: 0 [/det C_n=1]
+   k=30: n=1: 0 [/det C_n=2]; n=2: 0 [/det C_n=4]; n=3: 0 [/det C_n=6]; n=4: 0 [/det C_n=5]; n=5: 0 [/det C_n=4]; n=6: 0 [/det C_n=3]; n=7: 0 [/det C_n=2]; n=8: 0 [/det C_n=1]
+ tick ring, start the hub alpha_4 (ring of W^j alpha_4)
+  chain first n nodes (E_n)
+   k=20: n=1: 2^3 [/det C_n=2]; n=2: 2^4 5 [/det C_n=4]; n=3: 2^9 [/det C_n=6]; n=4: 2^8 3 [/det C_n=5]; n=5: 2^10 [/det C_n=4]; n=6: 0 [/det C_n=3]; n=7: 0 [/det C_n=2]; n=8: 0 [/det C_n=1]
+   k=30: n=1: 2^2 3 [/det C_n=2]; n=2: 2^2 3^2 5 [/det C_n=4]; n=3: 2^6 3^3 [/det C_n=6]; n=4: 2^4 3^5 [/det C_n=5]; n=5: 2^5 3^5 [/det C_n=4]; n=6: 0 [/det C_n=3]; n=7: 0 [/det C_n=2]; n=8: 0 [/det C_n=1]
+ Coxeter ring c^j theta
+  chain first n nodes (E_n)
+   k=11: n=1: 3 [/det C_n=2]; n=2: 2^3 [/det C_n=4]; n=3: 13 [/det C_n=6]; n=4: 19 [/det C_n=5]; n=5: 2^2 7 [/det C_n=4]; n=6: 37 [/det C_n=3]; n=7: 47 [/det C_n=2]; n=8: 2^4 5 [/det C_n=1]
+   k=20: n=1: 2^2 [/det C_n=2]; n=2: 2^2 5 [/det C_n=4]; n=3: 2^6 [/det C_n=6]; n=4: 2^2 3 17 [/det C_n=5]; n=5: 2 11 29 [/det C_n=4]; n=6: 5 13 29 [/det C_n=3]; n=7: 3^2 5^4 [/det C_n=2]; n=8: 5^3 7 19 [/det C_n=1]
+   k=28: n=1: 7 [/det C_n=2]; n=2: 61 [/det C_n=4]; n=3: 2^2 7 13 [/det C_n=6]; n=4: 2^7 11 [/det C_n=5]; n=5: 2^6 5 17 [/det C_n=4]; n=6: 2^6 317 [/det C_n=3]; n=7: 2^6 3 17 23 [/det C_n=2]; n=8: 2^6 3^3 7 23 [/det C_n=1]
+  (c) v_2(S_k) and odd part, k = 8..120 (full E8, tick ring)
+   k=  8 v2= 0 odd part 1  <- odd part <= 100
+   k=  9 v2= 2 odd part 5  <- odd part <= 100
+   k= 10 v2= 4 odd part 3^2  <- odd part <= 100
+   k= 11 v2= 2 odd part 7 13  <- odd part <= 100
+   k= 20 v2=16 odd part 1  <- odd part <= 100
+   k= 30 v2= 6 odd part 3^5 5^3
+   k= 40 v2=14 odd part 3^2 127
+   k= 50 v2= 4 odd part 3^3 5^4 419
+   k= 60 v2=14 odd part 3^5 5^3
+   k= 70 v2= 4 odd part 5 7^4 11 17 47
+   k= 80 v2=18 odd part 3 5 7 179
+   k= 90 v2= 6 odd part 3^13 5^3
+   k=100 v2=14 odd part 3 5^4 7 137
+   k=110 v2= 4 odd part 7 11^4 19 2029
+   k=120 v2=22 odd part 3^5 5^3
+   largest v_2: [(119, 23), (120, 22), (117, 20), (80, 18), (118, 18), (20, 16), (40, 14), (59, 14), (60, 14), (61, 14)]
+   v_2 by residue class mod 30 (k = 8..120):  {0: [6, 14, 22], 1: [6, 14], 2: [9, 11, 12], 3: [6, 13], 4: [7, 8, 9], 5: [2, 6], 6: [0, 2], 7: [1, 2], 8: [0, 2, 4], 9: [2, 6, 10], 10: [4, 14], 11: [2, 6, 10], 12: [0, 2, 4], 13: [1, 2, 4], 14: [0, 2, 4], 15: [1, 2, 4], 16: [0, 2, 7], 17: [1, 2, 3], 18: [0, 2, 6], 19: [2, 6, 14], 20: [4, 16, 18], 21: [2, 6, 14], 22: [0, 2, 6], 23: [1, 2, 3], 24: [0, 2, 4], 25: [2, 6, 11], 26: [7, 8, 12], 27: [6, 13, 20], 28: [9, 10, 12, 18], 29: [6, 14, 23]}
+  (d) roots, slabs, Weyl orders by storey (first-n chain) -- counted from the 240 roots; |W| textbook
+   n=1: roots 2, slab 2 (alpha_n coefficient counts {1: 2}); ratio roots -; |W| 2, |W_n|/|W_(n-1)| = 2; half-slab 1
+   n=2: roots 4, slab 2 (alpha_n coefficient counts {1: 2}); ratio roots 2.0; |W| 4, |W_n|/|W_(n-1)| = 2; half-slab 1
+   n=3: roots 8, slab 4 (alpha_n coefficient counts {1: 4}); ratio roots 2.0; |W| 12, |W_n|/|W_(n-1)| = 3; half-slab 2
+   n=4: roots 20, slab 12 (alpha_n coefficient counts {1: 12}); ratio roots 2.5; |W| 120, |W_n|/|W_(n-1)| = 10; half-slab 6
+   n=5: roots 40, slab 20 (alpha_n coefficient counts {1: 20}); ratio roots 2.0; |W| 1920, |W_n|/|W_(n-1)| = 16; half-slab 10
+   n=6: roots 72, slab 32 (alpha_n coefficient counts {1: 32}); ratio roots 1.8; |W| 51840, |W_n|/|W_(n-1)| = 27; half-slab 16
+   n=7: roots 126, slab 54 (alpha_n coefficient counts {1: 54}); ratio roots 1.75; |W| 2903040, |W_n|/|W_(n-1)| = 56; half-slab 27
+   n=8: roots 240, slab 114 (alpha_n coefficient counts {2: 2, 1: 112}); ratio roots 1.9047619047619047; |W| 696729600, |W_n|/|W_(n-1)| = 240; half-slab 57
+
+=== PART 3: sixteen
+  E16 = E8 + eight null links, Gram diag(C, 1 - J): det -7
+  mode all: lattice of readings of E16 along k ticks: rows of R = C16 V (16 x N); rank, Gram determinant of its Z-basis (E16 is not unimodular: det -7), and the pseudo-determinant of C16 G
+    k=16: rank 15, Gram det of the readings lattice 46588506692124672 = 2^42 3^2 11 107; v2 = 42
+    k=20: rank 15, Gram det of the readings lattice 4924686192529637376 = 2^51 3^7; v2 = 51
+    k=24: rank 15, Gram det of the readings lattice 62479383276814336000 = 2^28 5^3 7^8 17 19; v2 = 28
+    k=30: rank 15, Gram det of the readings lattice 3644193055684165632000 = 2^27 3^5 5^3 19^7; v2 = 27
+    pure powers of two among k = 8..60: []; ranks: [15]
+  mode cyclic: lattice of readings of E16 along k ticks: rows of R = C16 V (16 x N); rank, Gram determinant of its Z-basis (E16 is not unimodular: det -7), and the pseudo-determinant of C16 G
+    k=16: rank 14, Gram det of the readings lattice 31 = 31; v2 = 0
+    k=20: rank 14, Gram det of the readings lattice 11659 = 89 131; v2 = 0
+    k=24: rank 15, Gram det of the readings lattice 95360 = 2^7 5 149; v2 = 7
+    k=30: rank 15, Gram det of the readings lattice 11305110 = 2 3 5 376837; v2 = 1
+    pure powers of two among k = 8..60: [8, 9, 10, 11, 12, 13, 14]; ranks: [8, 9, 10, 11, 12, 13, 14, 15]
+  (the vectors r + <r,theta> n_i obey one linear relation for every i together, so the rank is 15, not 16: a null direction of the form)
+  (b) D8 frame: D8 = extended diagram minus node 1: simple roots a0 = -theta, a8, a7, a6, a5, a4 (chain e1-e2 ... e6-e7), a3 = e7-e8, a2 = e7+e8
+    240 roots in the frame: vector type (integer, +-e_i +- e_j) 112, spinor type (all +-1/2) 128, bad 0
+    ring vectors r_0..r_19 in the frame:
+     11 spinor type, 9 vector type
+     0:V:-e1,+e2 | 1:V:-e2,+e3 | 2:V:-e3,+e4 | 3:V:-e4,+e5 | 4:V:-e5,+e6 | 5:S:+++++--- | 6:V:-e1,+e8 | 7:V:-e2,-e8 | 8:S:++-+++++ | 9:V:-e4,-e7 | 10:S:-+++-++- | 11:S:+-+++--+ | 12:V:-e1,-e3 | 13:S:+-+-+++- | 14:S:++-+-+-+ | 15:S:-++-+--- | 16:S:--++-+++ | 17:S:+--++--- | 18:S:-+--++++ | 19:S:+-+--+--
+    ring vectors r_0..r_29 in the frame:
+     15 spinor type, 15 vector type
+     0:V:-e1,+e2 | 1:V:-e2,+e3 | 2:V:-e3,+e4 | 3:V:-e4,+e5 | 4:V:-e5,+e6 | 5:S:+++++--- | 6:V:-e1,+e8 | 7:V:-e2,-e8 | 8:S:++-+++++ | 9:V:-e4,-e7 | 10:S:-+++-++- | 11:S:+-+++--+ | 12:V:-e1,-e3 | 13:S:+-+-+++- | 14:S:++-+-+-+ | 15:S:-++-+--- | 16:S:--++-+++ | 17:S:+--++--- | 18:S:-+--++++ | 19:S:+-+--+-- | 20:V:+e2,+e4 | 21:S:--+-+--+ | 22:S:---+-++- | 23:V:+e1,+e5 | 24:S:-+---+-+ | 25:V:+e3,-e8 | 26:V:+e4,+e8 | 27:S:----+--- | 28:V:+e6,+e7 | 29:V:+e1,-e7
+  (c) mod-2 code of the readings: row space of R_k mod 2 in F_2^k
+   dimension of R_k mod 2 for k = 8..60: {8: 8, 9: 8, 10: 8, 11: 8, 12: 8, 13: 8, 14: 8, 15: 8, 16: 8, 17: 8, 18: 8, 19: 8, 20: 8, 21: 8, 22: 8, 23: 8, 24: 8, 25: 8, 26: 8, 27: 8, 28: 8, 29: 8, 30: 8, 31: 8, 32: 8, 33: 8, 34: 8, 35: 8, 36: 8, 37: 8, 38: 8, 39: 8, 40: 8, 41: 8, 42: 8, 43: 8, 44: 8, 45: 8, 46: 8, 47: 8, 48: 8, 49: 8, 50: 8, 51: 8, 52: 8, 53: 8, 54: 8, 55: 8, 56: 8, 57: 8, 58: 8, 59: 8, 60: 8}
+   first k with dimension 8: 8 ; all k >= that have 8: True
+   k=16: words 256 (dim 8), weights {0: 1, 3: 4, 4: 5, 5: 12, 6: 28, 7: 48, 8: 60, 9: 48, 10: 28, 11: 12, 12: 5, 13: 4, 16: 1}, min weight 3; dual distance 4; all even False; doubly even False; self-orthogonal(sample) False
+   k=20: words 256 (dim 8), weights {0: 1, 4: 5, 6: 4, 7: 16, 8: 26, 9: 48, 10: 56, 11: 48, 12: 26, 13: 16, 14: 4, 16: 5, 20: 1}, min weight 4; dual distance 4; all even False; doubly even False; self-orthogonal(sample) False
+   k=30: words 256 (dim 8), weights {0: 1, 6: 5, 10: 3, 12: 25, 14: 30, 15: 128, 16: 30, 18: 25, 20: 3, 24: 5, 30: 1}, min weight 6; dual distance 4; all even False; doubly even False; self-orthogonal(sample) False
+done

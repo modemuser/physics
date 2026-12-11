@@ -1,0 +1,156 @@
+run 1914. W order 30 ; b = [3, 6, 8, 15, 10, 6, 3, 1] <b,b> = 30 ; W b = b: True
+c_1..c_8 = [-2, -3, -2, 6, -1, -1, -1, -1]
+lib W equals mine: True ; lib b = mine: True
+B colour pair = (p_1,p_3): True ; B T3 = p_2/2: True ; B Q = -(p1/3+2p3/3+p4): True
+C4 order 4 ; carriers c_12,c_23,c_34 = [[0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1], [-2, -3, -4, -6, -5, -4, -3, -2]]
+classes of the 240 (label code cls): {'room_carrier': 12, 'matter(nu^c[4])': 1, 'matter(e^c[4])': 1, 'matter(d[4])': 3, 'matter(u[4])': 3, 'matter(u^c[4])': 3, 'matter(d^c[4])': 3, 'other_triplet_or_10_6': 56, 'matter(e[4])': 1, 'Higgs_10_6': 24, 'matter(-nu[-3])': 1, 'matter(-nu[-2])': 1, 'matter(-nu[-1])': 1, 'matter(nu[4])': 1, 'matter(-e[-3])': 1, 'matter(-e[-2])': 1, 'matter(-e[-1])': 1, 'matter(-d^c[-3])': 3, 'matter(-d^c[-2])': 3, 'matter(-d^c[-1])': 3, 'matter(-u^c[-3])': 3, 'matter(-u^c[-2])': 3, 'matter(-u^c[-1])': 3, 'matter(-u[-3])': 3, 'matter(-u[-2])': 3, 'matter(-u[-1])': 3, 'leptoquark_3_2': 12, 'matter(-d[-3])': 3, 'matter(-d[-2])': 3, 'matter(-d[-1])': 3, 'gluon': 6, 'W_boson': 2, 'matter(-e^c[-3])': 1, 'matter(-e^c[-2])': 1, 'matter(-e^c[-1])': 1, 'matter(-nu^c[-3])': 1, 'matter(-nu^c[-2])': 1, 'matter(-nu^c[-1])': 1, 'matter(nu^c[1])': 1, 'matter(nu^c[2])': 1, 'matter(nu^c[3])': 1, 'matter(e^c[1])': 1, 'matter(e^c[2])': 1, 'matter(e^c[3])': 1, 'matter(d[1])': 3, 'matter(d[2])': 3, 'matter(d[3])': 3, 'matter(u[1])': 3, 'matter(u[2])': 3, 'matter(u[3])': 3, 'matter(u^c[1])': 3, 'matter(u^c[2])': 3, 'matter(u^c[3])': 3, 'matter(d^c[1])': 3, 'matter(d^c[2])': 3, 'matter(d^c[3])': 3, 'matter(e[1])': 1, 'matter(e[2])': 1, 'matter(e[3])': 1, 'matter(-nu[-4])': 1, 'matter(nu[1])': 1, 'matter(nu[2])': 1, 'matter(nu[3])': 1, 'matter(-e[-4])': 1, 'matter(-d^c[-4])': 3, 'matter(-u^c[-4])': 3, 'matter(-u[-4])': 3, 'matter(-d[-4])': 3, 'matter(-e^c[-4])': 1, 'matter(-nu^c[-4])': 1}
+
+1. frame of S2: fixed vectors b_i = C4^-i b (f_i(alpha) = <C4^i alpha, b> = <alpha, C4^-i b>)
+  vectors: [[3, 6, 8, 15, 10, 6, 3, 1], [1, 3, 4, 9, 5, 2, 3, 1], [-1, 0, 0, 3, 0, -2, -1, 1], [-3, -3, -4, -3, -5, -6, -5, -3]]
+  lengths^2: [30, 30, 30, 30] sum 120
+  Gram:
+ [[30 24 22 24]
+ [24 30 24 22]
+ [22 24 30 24]
+ [24 22 24 30]]
+  rank of the four vectors: 4 ; sum vector: [0, 6, 8, 24, 10, 0, 0, 0] length^2 of sum: 400 (= sum of Gram entries 400 )
+  C4 b = b: False ; <b, C4^k b> k=0..3: [30, 24, 22, 24]
+  latch (S1) vectors g b, g in 1,s1,s1s2,s2: lengths^2 [30, 30, 30, 30] rank 3 sum 376 
+ [[30 26 17 21]
+ [26 30 21 17]
+ [17 21 30 26]
+ [21 17 26 30]]
+  Gram of S2 depends only on i-j (circulant): True ; latch Gram circulant in the order 1,s1,s1s2,s2: False
+
+2. patterns of (f_0..f_3), f_i = <C4^i alpha, b>, all 240 roots
+   ('Higgs_10_6', 'other') 24 (T,e2): (8, 'distinct; first', {(8, 20): 4, (8, 22): 2, (4, 2): 4, (4, 4): 2})
+   ('W_boson', '(a,a,a,a)') 2 (T,e2): {(12, 54): 1, (-12, 54): 1}
+   ('gluon', '(a,a,a,a)') 6 (T,e2): {(16, 96): 1, (8, 24): 2, (-8, 24): 2, (-16, 96): 1}
+   ('leptoquark_3_2', '(a,a,a,a)') 12 (T,e2): (10, 'distinct; first', {(4, 6): 2, (-8, 24): 1, (-4, 6): 2, (-12, 54): 1})
+   ('matter(-d[-1])', 'ladder F..F+3') 3 (T,e2): {(6, 11): 1, (-2, -1): 1, (-10, 35): 1}
+   ('matter(-d[-2])', 'ladder F..F+3') 3 (T,e2): {(6, 11): 1, (-2, -1): 1, (-10, 35): 1}
+   ('matter(-d[-3])', 'ladder F..F+3') 3 (T,e2): {(6, 11): 1, (-2, -1): 1, (-10, 35): 1}
+   ('matter(-d[-4])', 'ladder F..F+3') 3 (T,e2): {(6, 11): 1, (-2, -1): 1, (-10, 35): 1}
+   ('matter(-d^c[-1])', 'ladder F..F+3') 3 (T,e2): {(6, 11): 1, (-2, -1): 1, (-10, 35): 1}
+   ('matter(-d^c[-2])', 'ladder F..F+3') 3 (T,e2): {(6, 11): 1, (-2, -1): 1, (-10, 35): 1}
+   ('matter(-d^c[-3])', 'ladder F..F+3') 3 (T,e2): {(6, 11): 1, (-2, -1): 1, (-10, 35): 1}
+   ('matter(-d^c[-4])', 'ladder F..F+3') 3 (T,e2): {(6, 11): 1, (-2, -1): 1, (-10, 35): 1}
+   ('matter(-e[-1])', 'ladder F..F+3') 1 (T,e2): {(-18, 119): 1}
+   ('matter(-e[-2])', 'ladder F..F+3') 1 (T,e2): {(-18, 119): 1}
+   ('matter(-e[-3])', 'ladder F..F+3') 1 (T,e2): {(-18, 119): 1}
+   ('matter(-e[-4])', 'ladder F..F+3') 1 (T,e2): {(-18, 119): 1}
+   ('matter(-e^c[-1])', 'ladder F..F+3') 1 (T,e2): {(14, 71): 1}
+   ('matter(-e^c[-2])', 'ladder F..F+3') 1 (T,e2): {(14, 71): 1}
+   ('matter(-e^c[-3])', 'ladder F..F+3') 1 (T,e2): {(14, 71): 1}
+   ('matter(-e^c[-4])', 'ladder F..F+3') 1 (T,e2): {(14, 71): 1}
+   ('matter(-nu[-1])', 'ladder F..F+3') 1 (T,e2): {(-6, 11): 1}
+   ('matter(-nu[-2])', 'ladder F..F+3') 1 (T,e2): {(-6, 11): 1}
+   ('matter(-nu[-3])', 'ladder F..F+3') 1 (T,e2): {(-6, 11): 1}
+   ('matter(-nu[-4])', 'ladder F..F+3') 1 (T,e2): {(-6, 11): 1}
+   ('matter(-nu^c[-1])', 'ladder F..F+3') 1 (T,e2): {(10, 35): 1}
+   ('matter(-nu^c[-2])', 'ladder F..F+3') 1 (T,e2): {(10, 35): 1}
+   ('matter(-nu^c[-3])', 'ladder F..F+3') 1 (T,e2): {(10, 35): 1}
+   ('matter(-nu^c[-4])', 'ladder F..F+3') 1 (T,e2): {(10, 35): 1}
+   ('matter(-u[-1])', 'ladder F..F+3') 3 (T,e2): {(18, 119): 1, (10, 35): 1, (2, -1): 1}
+   ('matter(-u[-2])', 'ladder F..F+3') 3 (T,e2): {(18, 119): 1, (10, 35): 1, (2, -1): 1}
+   ('matter(-u[-3])', 'ladder F..F+3') 3 (T,e2): {(18, 119): 1, (10, 35): 1, (2, -1): 1}
+   ('matter(-u[-4])', 'ladder F..F+3') 3 (T,e2): {(18, 119): 1, (10, 35): 1, (2, -1): 1}
+   ('matter(-u^c[-1])', 'ladder F..F+3') 3 (T,e2): {(2, -1): 1, (-6, 11): 1, (-14, 71): 1}
+   ('matter(-u^c[-2])', 'ladder F..F+3') 3 (T,e2): {(2, -1): 1, (-6, 11): 1, (-14, 71): 1}
+   ('matter(-u^c[-3])', 'ladder F..F+3') 3 (T,e2): {(2, -1): 1, (-6, 11): 1, (-14, 71): 1}
+   ('matter(-u^c[-4])', 'ladder F..F+3') 3 (T,e2): {(2, -1): 1, (-6, 11): 1, (-14, 71): 1}
+   ('matter(d[1])', 'ladder F..F+3') 3 (T,e2): {(10, 35): 1, (2, -1): 1, (-6, 11): 1}
+   ('matter(d[2])', 'ladder F..F+3') 3 (T,e2): {(10, 35): 1, (2, -1): 1, (-6, 11): 1}
+   ('matter(d[3])', 'ladder F..F+3') 3 (T,e2): {(10, 35): 1, (2, -1): 1, (-6, 11): 1}
+   ('matter(d[4])', 'ladder F..F+3') 3 (T,e2): {(10, 35): 1, (2, -1): 1, (-6, 11): 1}
+   ('matter(d^c[1])', 'ladder F..F+3') 3 (T,e2): {(10, 35): 1, (2, -1): 1, (-6, 11): 1}
+   ('matter(d^c[2])', 'ladder F..F+3') 3 (T,e2): {(10, 35): 1, (2, -1): 1, (-6, 11): 1}
+   ('matter(d^c[3])', 'ladder F..F+3') 3 (T,e2): {(10, 35): 1, (2, -1): 1, (-6, 11): 1}
+   ('matter(d^c[4])', 'ladder F..F+3') 3 (T,e2): {(10, 35): 1, (2, -1): 1, (-6, 11): 1}
+   ('matter(e[1])', 'ladder F..F+3') 1 (T,e2): {(18, 119): 1}
+   ('matter(e[2])', 'ladder F..F+3') 1 (T,e2): {(18, 119): 1}
+   ('matter(e[3])', 'ladder F..F+3') 1 (T,e2): {(18, 119): 1}
+   ('matter(e[4])', 'ladder F..F+3') 1 (T,e2): {(18, 119): 1}
+   ('matter(e^c[1])', 'ladder F..F+3') 1 (T,e2): {(-14, 71): 1}
+   ('matter(e^c[2])', 'ladder F..F+3') 1 (T,e2): {(-14, 71): 1}
+   ('matter(e^c[3])', 'ladder F..F+3') 1 (T,e2): {(-14, 71): 1}
+   ('matter(e^c[4])', 'ladder F..F+3') 1 (T,e2): {(-14, 71): 1}
+   ('matter(nu[1])', 'ladder F..F+3') 1 (T,e2): {(6, 11): 1}
+   ('matter(nu[2])', 'ladder F..F+3') 1 (T,e2): {(6, 11): 1}
+   ('matter(nu[3])', 'ladder F..F+3') 1 (T,e2): {(6, 11): 1}
+   ('matter(nu[4])', 'ladder F..F+3') 1 (T,e2): {(6, 11): 1}
+   ('matter(nu^c[1])', 'ladder F..F+3') 1 (T,e2): {(-10, 35): 1}
+   ('matter(nu^c[2])', 'ladder F..F+3') 1 (T,e2): {(-10, 35): 1}
+   ('matter(nu^c[3])', 'ladder F..F+3') 1 (T,e2): {(-10, 35): 1}
+   ('matter(nu^c[4])', 'ladder F..F+3') 1 (T,e2): {(-10, 35): 1}
+   ('matter(u[1])', 'ladder F..F+3') 3 (T,e2): {(-2, -1): 1, (-10, 35): 1, (-18, 119): 1}
+   ('matter(u[2])', 'ladder F..F+3') 3 (T,e2): {(-2, -1): 1, (-10, 35): 1, (-18, 119): 1}
+   ('matter(u[3])', 'ladder F..F+3') 3 (T,e2): {(-2, -1): 1, (-10, 35): 1, (-18, 119): 1}
+   ('matter(u[4])', 'ladder F..F+3') 3 (T,e2): {(-2, -1): 1, (-10, 35): 1, (-18, 119): 1}
+   ('matter(u^c[1])', 'ladder F..F+3') 3 (T,e2): {(14, 71): 1, (6, 11): 1, (-2, -1): 1}
+   ('matter(u^c[2])', 'ladder F..F+3') 3 (T,e2): {(14, 71): 1, (6, 11): 1, (-2, -1): 1}
+   ('matter(u^c[3])', 'ladder F..F+3') 3 (T,e2): {(14, 71): 1, (6, 11): 1, (-2, -1): 1}
+   ('matter(u^c[4])', 'ladder F..F+3') 3 (T,e2): {(14, 71): 1, (6, 11): 1, (-2, -1): 1}
+   ('other_triplet_or_10_6', '(a,a,a,a)') 20 (T,e2): (13, 'distinct; first', {(-8, 24): 3, (-16, 96): 1, (8, 24): 3, (-4, 6): 2})
+   ('other_triplet_or_10_6', 'other') 32 (T,e2): (9, 'distinct; first', {(0, -4): 8, (-8, 20): 4, (-8, 22): 2, (-16, 92): 4})
+   ('other_triplet_or_10_6', 'pm-equal-abs:2+2') 4 (T,e2): {(0, -2): 4}
+   ('room_carrier', 'other') 8 (T,e2): {(0, -6): 8}
+   ('room_carrier', 'pm-equal-abs:2+2') 4 (T,e2): {(0, -8): 4}
+  roots fixed by C4: 40 by class {'other_triplet_or_10_6': 20, 'leptoquark_3_2': 12, 'gluon': 6, 'W_boson': 2} ; matter fixed: 0
+  matter: f tuples by copy of start, the cycle (f0..f3): {(4, (0, 1, 2, 3)): 16, (1, (0, -3, -2, -1)): 16, (2, (0, 1, -2, -1)): 16, (3, (0, 1, 2, -1)): 16}
+  non-matter orbit sizes under C4: {4: 52, 2: 20, 1: 40} ; matter: {4: 128}
+  non-matter: distinct (T,e2): {(0, -6): 8, (0, -8): 4, (0, -4): 8, (0, -2): 4, (-8, 20): 8, (-8, 22): 4, (-16, 92): 4, (-16, 94): 2, (8, 20): 8, (8, 22): 4, (4, 2): 4, (4, 4): 2, (-4, 2): 4, (-4, 4): 2, (16, 92): 4, (16, 94): 2, (-8, 24): 6, (-16, 96): 3, (8, 24): 6, (4, 6): 4, (-4, 6): 4, (16, 96): 3, (-24, 216): 2, (0, 0): 2, (-12, 54): 3, (12, 54): 3, (-20, 150): 1, (24, 216): 2, (20, 150): 1}
+  sum over all 240 of f_i for each i: [0, 0, 0, 0]
+
+3. bits: g_t(alpha) = <W^t alpha, theta>, t = 1..30; renderings g(C4^i alpha)
+  bit values over all: [(-2, 120), (-1, 6720), (0, 15120), (1, 6720), (2, 120)]
+  per root: sum over the four renderings at each tick, number of roots whose four-sum is the same at every tick: 12
+  per tick over all 240 roots (sum over roots and four renderings): [(0, 30)] (sum over all roots of g_t is 0 by symmetry)
+  distinct four-sum sequences over roots: 83 ; matter four-sum value sets: {(-5, -4, -3, -2, -1, 0, 1, 2, 3, 4): 32, (-4, -3, -2, -1, 0, 1, 2, 3, 4): 16, (-4, -3, -2, -1, 0, 1, 2, 3, 4, 5): 32, (-5, -3, -2, -1, 0, 1, 2, 3, 4, 5): 8, (-5, -4, -3, -2, -1, 0, 1, 2, 3, 5): 8, (-4, -3, -2, -1, 0, 1, 2, 3): 8, (-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5): 16, (-3, -2, -1, 0, 1, 2, 3, 4): 8}
+  matter: four-sum at tick t as function of (kind,copy): 32 pairs vs kinds 16
+  the four bit sequences of a root all different (same tick count, distinct): count of roots with 4 distinct sequences: 180 ; with all 4 equal: 40
+  bit-sequence relation: for each root, sequence of rendering i+1 a cyclic shift of rendering i? 46 of 240 (distinct sequences only counted if shifts exist)
+  per root sum over four renderings of g^2 at each tick: constant in t for 0 roots; over all roots per tick: [(480, 30)]
+  latch (S1) same four-sums: roots with same four-sum every tick: 4
+
+4. all 256 orders of the nine reflections: C4 fixed (carriers do not depend on b); Gram/patterns
+  distinct Gram matrices over 256 orders: 3 ; (lengths^2, rank) classes: {((30, 30, 30, 30), 4): 192, ((30, 30, 30, 30), 3): 64}
+  distinct matter shift-pattern sets over 256: 5 ; distinct (class, pattern type) tables: 2
+   shift set (((0, -1, -2, -3), 16), ((0, -1, -2, 1), 16), ((0, -1, 2, 1), 16), ((0, 3, 2, 1), 16)) x 64
+   shift set (((0, -3, -1, -2), 16), ((0, -1, 1, -2), 16), ((0, 2, -1, 1), 16), ((0, 2, 1, 3), 16)) x 32
+   shift set (((0, -2, -3, -1), 16), ((0, -1, 1, 2), 16), ((0, 1, -1, -2), 16), ((0, 2, 3, 1), 16)) x 64
+  roots with constant four-sum over ticks, count -> number of orders: {12: 256}
+   Gram [[30, 24, 22, 24], [24, 30, 24, 22], [22, 24, 30, 24], [24, 22, 24, 30]] x 128
+   Gram [[30, 21, 28, 21], [21, 30, 21, 28], [28, 21, 30, 21], [21, 28, 21, 30]] x 64
+   Gram [[30, 25, 20, 25], [25, 30, 25, 20], [20, 25, 30, 25], [25, 20, 25, 30]] x 64
+
+5. both squares
+  S1 and S2 commute: s1 C4 = C4 s1: True ; s2 C4 = C4 s2: True
+  group generated by s1, s2, C4: size 16
+  orbit of b under it: size 16 ; rank 6 ; lengths^2: {30} ; sum of lengths^2 over the orbit: 480 ; sum vector: [16, 48, 32, 96, 40, 0, 0, 0]
+  16 renderings: Gram eigen-structure: distinct Gram entries [9, 11, 13, 15, 17, 18, 20, 21, 22, 24, 26, 30] ; <sum,sum> = 4736
+  16-rendering day-sum multisets by class: distinct 129
+  sum over 16 of f by class: {('room_carrier', 0): 12, ('matter(nu^c[4])', -40): 1, ('matter(e^c[4])', -56): 1, ('matter(d[4])', 16): 1, ('matter(d[4])', -32): 2, ('matter(u[4])', 16): 1, ('matter(u[4])', -32): 2, ('matter(u^c[4])', 40): 2, ('matter(d^c[4])', 24): 2, ('other_triplet_or_10_6', -16): 13, ('matter(u^c[4])', -8): 1, ('matter(d^c[4])', -24): 1, ('other_triplet_or_10_6', -64): 6, ('matter(e[4])', 48): 1, ('Higgs_10_6', 8): 12, ('Higgs_10_6', -8): 12, ('matter(-nu[-3])', -48): 1, ('matter(-nu[-2])', -48): 1, ('matter(-nu[-1])', -48): 1, ('matter(nu[4])', 48): 1, ('matter(-e[-3])', -48): 1, ('matter(-e[-2])', -48): 1, ('matter(-e[-1])', -48): 1, ('other_triplet_or_10_6', 64): 6, ('matter(-d^c[-3])', 24): 1, ('matter(-d^c[-2])', 24): 1, ('matter(-d^c[-1])', 24): 1, ('matter(-u^c[-3])', 8): 1, ('matter(-u^c[-2])', 8): 1, ('matter(-u^c[-1])', 8): 1, ('other_triplet_or_10_6', -32): 1, ('other_triplet_or_10_6', 16): 13, ('matter(-d^c[-3])', -24): 2, ('matter(-d^c[-2])', -24): 2, ('matter(-d^c[-1])', -24): 2, ('matter(-u^c[-3])', -40): 2, ('matter(-u^c[-2])', -40): 2, ('matter(-u^c[-1])', -40): 2, ('other_triplet_or_10_6', -80): 2, ('matter(-u[-3])', 32): 2, ('matter(-u[-2])', 32): 2, ('matter(-u[-1])', 32): 2, ('other_triplet_or_10_6', -8): 4, ('leptoquark_3_2', -24): 4, ('matter(-d[-3])', 32): 2, ('matter(-d[-2])', 32): 2, ('matter(-d[-1])', 32): 2, ('gluon', 48): 2, ('gluon', 0): 2, ('matter(-u[-3])', -16): 1, ('matter(-u[-2])', -16): 1, ('matter(-u[-1])', -16): 1, ('other_triplet_or_10_6', -56): 2, ('leptoquark_3_2', -72): 2, ('W_boson', 0): 2, ('matter(-d[-3])', -16): 1, ('matter(-d[-2])', -16): 1, ('matter(-d[-1])', -16): 1, ('matter(-e^c[-3])', 56): 1, ('matter(-e^c[-2])', 56): 1, ('matter(-e^c[-1])', 56): 1, ('matter(-nu^c[-3])', 40): 1, ('matter(-nu^c[-2])', 40): 1, ('matter(-nu^c[-1])', 40): 1, ('matter(nu^c[1])', -40): 1, ('matter(nu^c[2])', -40): 1, ('matter(nu^c[3])', -40): 1, ('matter(e^c[1])', -56): 1, ('matter(e^c[2])', -56): 1, ('matter(e^c[3])', -56): 1, ('leptoquark_3_2', 72): 2, ('other_triplet_or_10_6', 56): 2, ('matter(d[1])', 16): 1, ('matter(d[2])', 16): 1, ('matter(d[3])', 16): 1, ('gluon', -48): 2, ('leptoquark_3_2', 24): 4, ('other_triplet_or_10_6', 8): 4, ('matter(d[1])', -32): 2, ('matter(d[2])', -32): 2, ('matter(d[3])', -32): 2, ('matter(u[1])', 16): 1, ('matter(u[2])', 16): 1, ('matter(u[3])', 16): 1, ('matter(u[1])', -32): 2, ('matter(u[2])', -32): 2, ('matter(u[3])', -32): 2, ('other_triplet_or_10_6', 80): 2, ('matter(u^c[1])', 40): 2, ('matter(u^c[2])', 40): 2, ('matter(u^c[3])', 40): 2, ('matter(d^c[1])', 24): 2, ('matter(d^c[2])', 24): 2, ('matter(d^c[3])', 24): 2, ('other_triplet_or_10_6', 32): 1, ('matter(u^c[1])', -8): 1, ('matter(u^c[2])', -8): 1, ('matter(u^c[3])', -8): 1, ('matter(d^c[1])', -24): 1, ('matter(d^c[2])', -24): 1, ('matter(d^c[3])', -24): 1, ('matter(e[1])', 48): 1, ('matter(e[2])', 48): 1, ('matter(e[3])', 48): 1, ('matter(-nu[-4])', -48): 1, ('matter(nu[1])', 48): 1, ('matter(nu[2])', 48): 1, ('matter(nu[3])', 48): 1, ('matter(-e[-4])', -48): 1, ('matter(-d^c[-4])', 24): 1, ('matter(-u^c[-4])', 8): 1, ('matter(-d^c[-4])', -24): 2, ('matter(-u^c[-4])', -40): 2, ('matter(-u[-4])', 32): 2, ('matter(-d[-4])', 32): 2, ('matter(-u[-4])', -16): 1, ('matter(-d[-4])', -16): 1, ('matter(-e^c[-4])', 56): 1, ('matter(-nu^c[-4])', 40): 1}
+  sum over 16 of f^2 per root: distinct values [(16, 2), (24, 8), (48, 16), (56, 24), (64, 24), (72, 48), (88, 8), (120, 8), (136, 48), (144, 2), (160, 4), (200, 16)]
+  S1 alone sum f (4): by class {('room_carrier', -4): 3, ('room_carrier', -8): 2, ('room_carrier', -12): 1, ('matter(nu^c[4])', -16): 1, ('matter(e^c[4])', -20): 1, ('matter(d[4])', -2): 1, ('matter(d[4])', -14): 2, ('matter(u[4])', -2): 1, ('matter(u[4])', -14): 2, ('matter(u^c[4])', 4): 2, ('matter(d^c[4])', 0): 2, ('other_triplet_or_10_6', -4): 7, ('other_triplet_or_10_6', -8): 4, ('other_triplet_or_10_6', -12): 3, ('matter(u^c[4])', -8): 1, ('matter(d^c[4])', -12): 1, ('other_triplet_or_10_6', -16): 2, ('other_triplet_or_10_6', -20): 3, ('other_triplet_or_10_6', -24): 1, ('matter(e[4])', 6): 1, ('Higgs_10_6', 2): 6, ('Higgs_10_6', -2): 6, ('Higgs_10_6', -6): 4, ('Higgs_10_6', -10): 2, ('matter(-nu[-3])', -10): 1, ('matter(-nu[-2])', -14): 1, ('matter(-nu[-1])', -18): 1, ('matter(nu[4])', 6): 1, ('matter(-e[-3])', -10): 1, ('matter(-e[-2])', -14): 1, ('matter(-e[-1])', -18): 1, ('other_triplet_or_10_6', 16): 2, ('other_triplet_or_10_6', 12): 3, ('other_triplet_or_10_6', 8): 4, ('matter(-d^c[-3])', 8): 1, ('matter(-d^c[-2])', 4): 1, ('matter(-d^c[-1])', 0): 1, ('matter(-u^c[-3])', 4): 1, ('matter(-u^c[-2])', 0): 1, ('matter(-u^c[-1])', -4): 1, ('other_triplet_or_10_6', 4): 7, ('other_triplet_or_10_6', 0): 4, ('matter(-d^c[-3])', -4): 2, ('matter(-d^c[-2])', -8): 2, ('matter(-d^c[-1])', -12): 2, ('matter(-u^c[-3])', -8): 2, ('matter(-u^c[-2])', -12): 2, ('matter(-u^c[-1])', -16): 2, ('matter(-u[-3])', 10): 2, ('matter(-u[-2])', 6): 2, ('matter(-u[-1])', 2): 2, ('other_triplet_or_10_6', -2): 4, ('leptoquark_3_2', -6): 4, ('matter(-d[-3])', 10): 2, ('matter(-d[-2])', 6): 2, ('matter(-d[-1])', 2): 2, ('gluon', 12): 2, ('gluon', 0): 2, ('matter(-u[-3])', -2): 1, ('matter(-u[-2])', -6): 1, ('matter(-u[-1])', -10): 1, ('other_triplet_or_10_6', -14): 2, ('leptoquark_3_2', -18): 2, ('W_boson', 0): 2, ('matter(-d[-3])', -2): 1, ('matter(-d[-2])', -6): 1, ('matter(-d[-1])', -10): 1, ('matter(-e^c[-3])', 16): 1, ('matter(-e^c[-2])', 12): 1, ('matter(-e^c[-1])', 8): 1, ('matter(-nu^c[-3])', 12): 1, ('matter(-nu^c[-2])', 8): 1, ('matter(-nu^c[-1])', 4): 1, ('room_carrier', 8): 2, ('room_carrier', 4): 3, ('matter(nu^c[1])', -4): 1, ('matter(nu^c[2])', -8): 1, ('matter(nu^c[3])', -12): 1, ('matter(e^c[1])', -8): 1, ('matter(e^c[2])', -12): 1, ('matter(e^c[3])', -16): 1, ('leptoquark_3_2', 18): 2, ('other_triplet_or_10_6', 14): 2, ('matter(d[1])', 10): 1, ('matter(d[2])', 6): 1, ('matter(d[3])', 2): 1, ('gluon', -12): 2, ('leptoquark_3_2', 6): 4, ('other_triplet_or_10_6', 2): 4, ('matter(d[1])', -2): 2, ('matter(d[2])', -6): 2, ('matter(d[3])', -10): 2, ('matter(u[1])', 10): 1, ('matter(u[2])', 6): 1, ('matter(u[3])', 2): 1, ('matter(u[1])', -2): 2, ('matter(u[2])', -6): 2, ('matter(u[3])', -10): 2, ('other_triplet_or_10_6', 20): 3, ('matter(u^c[1])', 16): 2, ('matter(u^c[2])', 12): 2, ('matter(u^c[3])', 8): 2, ('matter(d^c[1])', 12): 2, ('matter(d^c[2])', 8): 2, ('matter(d^c[3])', 4): 2, ('matter(u^c[1])', 4): 1, ('matter(u^c[2])', 0): 1, ('matter(u^c[3])', -4): 1, ('matter(d^c[1])', 0): 1, ('matter(d^c[2])', -4): 1, ('matter(d^c[3])', -8): 1, ('matter(e[1])', 18): 1, ('matter(e[2])', 14): 1, ('matter(e[3])', 10): 1, ('Higgs_10_6', 10): 2, ('Higgs_10_6', 6): 4, ('matter(-nu[-4])', -6): 1, ('matter(nu[1])', 18): 1, ('matter(nu[2])', 14): 1, ('matter(nu[3])', 10): 1, ('matter(-e[-4])', -6): 1, ('other_triplet_or_10_6', 24): 1, ('matter(-d^c[-4])', 12): 1, ('matter(-u^c[-4])', 8): 1, ('matter(-d^c[-4])', 0): 2, ('matter(-u^c[-4])', -4): 2, ('matter(-u[-4])', 14): 2, ('matter(-d[-4])', 14): 2, ('matter(-u[-4])', 2): 1, ('matter(-d[-4])', 2): 1, ('matter(-e^c[-4])', 20): 1, ('matter(-nu^c[-4])', 16): 1, ('room_carrier', 12): 1}
+  A3 of carriers: size 24
+   4-cycle (4, 1, 2, 3) (as copy map of copy 1..4); Gram [[30, 24, 22, 24], [24, 30, 24, 22], [22, 24, 30, 24], [24, 22, 24, 30]] rank 4 fixed roots 40 ; matter f-shift sets (((0, -3, -2, -1), 16), ((0, 1, -2, -1), 16), ((0, 1, 2, -1), 16), ((0, 1, 2, 3), 16))
+   4-cycle (3, 1, 4, 2) (as copy map of copy 1..4); Gram [[30, 25, 20, 25], [25, 30, 25, 20], [20, 25, 30, 25], [25, 20, 25, 30]] rank 3 fixed roots 40 ; matter f-shift sets (((0, -2, -3, -1), 16), ((0, -1, 1, 2), 16), ((0, 1, -1, -2), 16), ((0, 2, 3, 1), 16))
+   4-cycle (2, 4, 1, 3) (as copy map of copy 1..4); Gram [[30, 25, 20, 25], [25, 30, 25, 20], [20, 25, 30, 25], [25, 20, 25, 30]] rank 3 fixed roots 40 ; matter f-shift sets (((0, -2, -1, 1), 16), ((0, -1, -3, -2), 16), ((0, 1, 3, 2), 16), ((0, 2, 1, -1), 16))
+   4-cycle (2, 3, 4, 1) (as copy map of copy 1..4); Gram [[30, 24, 22, 24], [24, 30, 24, 22], [22, 24, 30, 24], [24, 22, 24, 30]] rank 4 fixed roots 40 ; matter f-shift sets (((0, -1, -2, -3), 16), ((0, -1, -2, 1), 16), ((0, -1, 2, 1), 16), ((0, 3, 2, 1), 16))
+   4-cycle (4, 3, 1, 2) (as copy map of copy 1..4); Gram [[30, 21, 28, 21], [21, 30, 21, 28], [28, 21, 30, 21], [21, 28, 21, 30]] rank 4 fixed roots 40 ; matter f-shift sets (((0, -3, -1, -2), 16), ((0, -1, 1, -2), 16), ((0, 2, -1, 1), 16), ((0, 2, 1, 3), 16))
+   4-cycle (3, 4, 2, 1) (as copy map of copy 1..4); Gram [[30, 21, 28, 21], [21, 30, 21, 28], [28, 21, 30, 21], [21, 28, 21, 30]] rank 4 fixed roots 40 ; matter f-shift sets (((0, -2, -1, -3), 16), ((0, -2, 1, -1), 16), ((0, 1, -1, 2), 16), ((0, 3, 1, 2), 16))
+  number of 4-cycle elements of A3 found: 6 ; distinct Gram matrices (as sorted entries+rank+nfix): 3 ; distinct pattern tables: 2
+
+6. C4 and the tower
+  eigenvalues of C4 (rounded): [((-1+0j), 1), ((1+0j), 5), (-1j, 1), (1j, 1)]
+  fixed space dim: 5 ; trace: 4
+  c_8 = s8...s1 order 30 ; W order 30
+  W(nodes 6,7,8) = A3 size 24 ; C4 in it: False ; C4^2 in it: False ; any order-4 elt of it conj.. count order-4: 6
+  carrier roots (12, with negatives: 12 ) equal to roots on nodes 6,7,8 ( 12 ): False ; overlap 6
+  C4 as a product of distinct simple reflections s_k (each at most once, any order): [] 0
+  C4^2 is a product of two commuting reflections? C4^2 eigen (rounded): [(-1.0, 2), (1.0, 6)] ; C4^2 order 2
+  char poly of C4 (np.poly, rounded): [1.0, -4.0, 6.0, -4.0, -0.0, 4.0, -6.0, 4.0, -1.0]
+  char poly of the product s6 s7 s8: [1.0, -4.0, 6.0, -4.0, 0.0, 4.0, -6.0, 4.0, -1.0]
+  C4 commutes with W: False ; with c8: False ; W C4 W^-1 = C4^k: []
+done

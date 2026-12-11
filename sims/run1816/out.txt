@@ -1,0 +1,214 @@
+1. the diagram (project numbering): edges 1-3, 3-4, 4-2, 4-5, 5-6, 6-7, 7-8, 8-9; edge letters A=(4,3) B=(3,1) C=(4,2) D=(4,5) E=(5,6) F=(6,7) G=(7,8) H=(8,9); bit 1 = hub-side node applied first
+   project's c: application order 4,2,3,5,1,6,7,8,9 -> orientation (1, 1, 1, 1, 1, 1, 1, 1) (all outward = bits all 1)
+   distinct 12x12 matrices among the 256 orientations: 256
+   brute force over all 362880 = 9! orders: orientations met 256; orders whose matrix differs from their orientation's representative: 0
+   project c (out from hub): bits (A..H) 11111111; matrix equals its orientation's: True
+   reverse of project (c^-1): bits (A..H) 00000000; matrix equals its orientation's: True
+   batch7 reverse [8,7,..,0] -> nodes 9,8,..,1: bits (A..H) 11100000; matrix equals its orientation's: True
+   batch7 'bipartite' [8,0,3,5,7,1,2,4,6] -> nodes 9,1,4,6,8,2,3,5,7: bits (A..H) 10110100; matrix equals its orientation's: True
+   even class first (1,4,6,8 then 2,3,5,7,9): bits (A..H) 10110101; matrix equals its orientation's: True
+   odd class first (2,3,5,7,9 then 1,4,6,8): bits (A..H) 01001010; matrix equals its orientation's: True
+   hub 4 neighbours 3,2,5; bipartite classes of the tree: {1,4,6,8} / {2,3,5,7,9}
+   all 256 reached from the project's order by source->sink flips (conjugation by one reflection each): 256; explicit conjugator U with U c U^-1 = c' checked on all: True; conjugator word lengths: [(0, 1), (1, 1), (2, 3), (3, 5), (4, 6), (5, 7), (6, 9), (7, 11), (8, 13), (9, 14), (10, 16), (11, 16), (12, 15), (13, 14), (14, 15), (15, 15), (16, 14), (17, 13), (18, 11), (19, 9), (20, 8), (21, 8), (22, 8), (23, 7), (24, 5), (25, 3), (26, 2), (27, 2), (28, 2), (29, 2), (30, 1)]
+   example: flipping the source 4 of c (4 first) to last: s_4 c s_4 has orientation 01001111 and equals the tick of order 2,3,5,1,6,7,8,9,4: True
+
+   row permutations: 5040 matrices, 5040 distinct seat permutations
+
+2. analysing the 256 ticks (this takes a while)
+   0 done, 2 s
+   32 done, 2 s
+   64 done, 3 s
+   96 done, 3 s
+   128 done, 3 s
+   160 done, 3 s
+   192 done, 4 s
+   224 done, 4 s
+   done, 4 s
+
+2a. links and the shift X'
+   n_1 fixed in all 256: True ; links 2,3,4 move by one common vector in all 256: True ; X' = z + n_1 with z an E8 root (|z|^2 = 2, delta coefficient -1) in all 256: True
+   distinct X' (z in E8 coordinates): 11
+     z=[2, 3, 4, 6, 5, 4, 3, 2] x128: label +carrier, <z,tau_1..4> = ['0', '0', '1', '-1'], of the form tau_a - tau_4 + n_1 for a = [3]
+     z=[2, 3, 4, 6, 5, 4, 3, 1] x64: label +carrier, <z,tau_1..4> = ['0', '1', '0', '-1'], of the form tau_a - tau_4 + n_1 for a = [2]
+     z=[2, 3, 4, 6, 5, 4, 2, 1] x32: label +carrier, <z,tau_1..4> = ['1', '0', '0', '-1'], of the form tau_a - tau_4 + n_1 for a = [1]
+     z=[2, 3, 4, 6, 5, 3, 2, 1] x16: label +matter-, <z,tau_1..4> = ['0', '0', '0', '-1'], of the form tau_a - tau_4 + n_1 for a = []
+     z=[2, 3, 4, 6, 4, 3, 2, 1] x8: label +matter-, <z,tau_1..4> = ['1/2', '1/2', '1/2', '-1/2'], of the form tau_a - tau_4 + n_1 for a = []
+     z=[2, 2, 4, 5, 4, 3, 2, 1] x2: label +matter-, <z,tau_1..4> = ['0', '0', '0', '-1'], of the form tau_a - tau_4 + n_1 for a = []
+     z=[2, 3, 4, 5, 4, 3, 2, 1] x2: label +matter-, <z,tau_1..4> = ['1/2', '1/2', '1/2', '-1/2'], of the form tau_a - tau_4 + n_1 for a = []
+     z=[1, 2, 3, 5, 4, 3, 2, 1] x1: label +matter-, <z,tau_1..4> = ['0', '0', '0', '-1'], of the form tau_a - tau_4 + n_1 for a = []
+     z=[1, 3, 3, 5, 4, 3, 2, 1] x1: label +matter-, <z,tau_1..4> = ['1/2', '1/2', '1/2', '-1/2'], of the form tau_a - tau_4 + n_1 for a = []
+     z=[2, 2, 3, 5, 4, 3, 2, 1] x1: label +matter-, <z,tau_1..4> = ['0', '0', '0', '-1'], of the form tau_a - tau_4 + n_1 for a = []
+     z=[2, 3, 3, 5, 4, 3, 2, 1] x1: label +matter-, <z,tau_1..4> = ['1/2', '1/2', '1/2', '-1/2'], of the form tau_a - tau_4 + n_1 for a = []
+   ticks whose X' = tau_a - tau_4 + n_1 for a in {1,2,3}: 224 of 256, by a: {(3,): 128, (2,): 64, (1,): 32, (): 32}
+   distinct pairing vectors <z,tau_1..3>: {('0', '0', '1'): 128, ('0', '1', '0'): 64, ('1', '0', '0'): 32, ('0', '0', '0'): 20, ('1/2', '1/2', '1/2'): 12}
+
+2b. the day vector b' and its readings
+   c'^30 is a translation, <b',b'> = 30, delta coefficient -15 for all 256: True
+   readings equal on the four link seats E_4..E_7 in all 256: True
+   c'^30 E_a = E_a + r_a n_1 for a <= 4 (r = readings) in all 256: True
+   distinct readings on the seven seats (E_1..E_7), multiplicity:
+      (Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-2, 1), Fraction(-2, 1), Fraction(-2, 1), Fraction(-2, 1)) x 8
+      (Fraction(1, 1), Fraction(0, 1), Fraction(-2, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1)) x 8
+      (Fraction(1, 1), Fraction(-2, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1)) x 8
+      (Fraction(1, 1), Fraction(-2, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) x 8
+      (Fraction(-2, 1), Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1)) x 8
+      (Fraction(-2, 1), Fraction(1, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) x 8
+      (Fraction(-2, 1), Fraction(-1, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) x 8
+      (Fraction(-2, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) x 8
+      (Fraction(2, 1), Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1)) x 8
+      (Fraction(2, 1), Fraction(1, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) x 8
+      (Fraction(2, 1), Fraction(-1, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) x 8
+      (Fraction(2, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) x 8
+      (Fraction(-1, 1), Fraction(2, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) x 8
+      (Fraction(-1, 1), Fraction(2, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) x 8
+      (Fraction(-1, 1), Fraction(0, 1), Fraction(2, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) x 8
+      (Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(2, 1), Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)) x 8
+      (Fraction(-1, 2), Fraction(-3, 2), Fraction(-5, 2), Fraction(-7, 2), Fraction(-7, 2), Fraction(-7, 2), Fraction(-7, 2)) x 4
+      (Fraction(-1, 2), Fraction(-3, 2), Fraction(-7, 2), Fraction(-5, 2), Fraction(-5, 2), Fraction(-5, 2), Fraction(-5, 2)) x 4
+      (Fraction(-1, 2), Fraction(-7, 2), Fraction(-3, 2), Fraction(-5, 2), Fraction(-5, 2), Fraction(-5, 2), Fraction(-5, 2)) x 4
+      (Fraction(-1, 2), Fraction(-7, 2), Fraction(-5, 2), Fraction(-3, 2), Fraction(-3, 2), Fraction(-3, 2), Fraction(-3, 2)) x 4
+      (Fraction(-7, 2), Fraction(-1, 2), Fraction(-3, 2), Fraction(-5, 2), Fraction(-5, 2), Fraction(-5, 2), Fraction(-5, 2)) x 4
+      (Fraction(-7, 2), Fraction(-1, 2), Fraction(-5, 2), Fraction(-3, 2), Fraction(-3, 2), Fraction(-3, 2), Fraction(-3, 2)) x 4
+      (Fraction(-7, 2), Fraction(-5, 2), Fraction(-1, 2), Fraction(-3, 2), Fraction(-3, 2), Fraction(-3, 2), Fraction(-3, 2)) x 4
+      (Fraction(-7, 2), Fraction(-5, 2), Fraction(-3, 2), Fraction(-1, 2), Fraction(-1, 2), Fraction(-1, 2), Fraction(-1, 2)) x 4
+      (Fraction(1, 2), Fraction(-1, 2), Fraction(-3, 2), Fraction(-5, 2), Fraction(-5, 2), Fraction(-5, 2), Fraction(-5, 2)) x 4
+      (Fraction(1, 2), Fraction(-1, 2), Fraction(-5, 2), Fraction(-3, 2), Fraction(-3, 2), Fraction(-3, 2), Fraction(-3, 2)) x 4
+      (Fraction(1, 2), Fraction(-5, 2), Fraction(-1, 2), Fraction(-3, 2), Fraction(-3, 2), Fraction(-3, 2), Fraction(-3, 2)) x 4
+      (Fraction(1, 2), Fraction(-5, 2), Fraction(-3, 2), Fraction(-1, 2), Fraction(-1, 2), Fraction(-1, 2), Fraction(-1, 2)) x 4
+      (Fraction(-5, 2), Fraction(1, 2), Fraction(-1, 2), Fraction(-3, 2), Fraction(-3, 2), Fraction(-3, 2), Fraction(-3, 2)) x 4
+      (Fraction(-5, 2), Fraction(1, 2), Fraction(-3, 2), Fraction(-1, 2), Fraction(-1, 2), Fraction(-1, 2), Fraction(-1, 2)) x 4
+      (Fraction(-5, 2), Fraction(-3, 2), Fraction(1, 2), Fraction(-1, 2), Fraction(-1, 2), Fraction(-1, 2), Fraction(-1, 2)) x 4
+      (Fraction(-5, 2), Fraction(-3, 2), Fraction(-1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)) x 4
+      (Fraction(5, 2), Fraction(3, 2), Fraction(1, 2), Fraction(-1, 2), Fraction(-1, 2), Fraction(-1, 2), Fraction(-1, 2)) x 4
+      (Fraction(5, 2), Fraction(3, 2), Fraction(-1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)) x 4
+      (Fraction(5, 2), Fraction(-1, 2), Fraction(3, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)) x 4
+      (Fraction(5, 2), Fraction(-1, 2), Fraction(1, 2), Fraction(3, 2), Fraction(3, 2), Fraction(3, 2), Fraction(3, 2)) x 4
+      (Fraction(-1, 2), Fraction(5, 2), Fraction(3, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)) x 4
+      (Fraction(-1, 2), Fraction(5, 2), Fraction(1, 2), Fraction(3, 2), Fraction(3, 2), Fraction(3, 2), Fraction(3, 2)) x 4
+      (Fraction(-1, 2), Fraction(1, 2), Fraction(5, 2), Fraction(3, 2), Fraction(3, 2), Fraction(3, 2), Fraction(3, 2)) x 4
+      (Fraction(-1, 2), Fraction(1, 2), Fraction(3, 2), Fraction(5, 2), Fraction(5, 2), Fraction(5, 2), Fraction(5, 2)) x 4
+      (Fraction(7, 2), Fraction(5, 2), Fraction(3, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)) x 4
+      (Fraction(7, 2), Fraction(5, 2), Fraction(1, 2), Fraction(3, 2), Fraction(3, 2), Fraction(3, 2), Fraction(3, 2)) x 4
+      (Fraction(7, 2), Fraction(1, 2), Fraction(5, 2), Fraction(3, 2), Fraction(3, 2), Fraction(3, 2), Fraction(3, 2)) x 4
+      (Fraction(7, 2), Fraction(1, 2), Fraction(3, 2), Fraction(5, 2), Fraction(5, 2), Fraction(5, 2), Fraction(5, 2)) x 4
+      (Fraction(1, 2), Fraction(7, 2), Fraction(5, 2), Fraction(3, 2), Fraction(3, 2), Fraction(3, 2), Fraction(3, 2)) x 4
+      (Fraction(1, 2), Fraction(7, 2), Fraction(3, 2), Fraction(5, 2), Fraction(5, 2), Fraction(5, 2), Fraction(5, 2)) x 4
+      (Fraction(1, 2), Fraction(3, 2), Fraction(7, 2), Fraction(5, 2), Fraction(5, 2), Fraction(5, 2), Fraction(5, 2)) x 4
+      (Fraction(1, 2), Fraction(3, 2), Fraction(5, 2), Fraction(7, 2), Fraction(7, 2), Fraction(7, 2), Fraction(7, 2)) x 4
+   readings a permutation of (1,0,-1,-2) on tau_1..4: 64 ; up to sign: 128 ; multiset of generation readings {tau1,tau2,tau3} sorted: {(Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1)): 16, (Fraction(-2, 1), Fraction(0, 1), Fraction(1, 1)): 24, (Fraction(-2, 1), Fraction(-1, 1), Fraction(1, 1)): 24, (Fraction(-2, 1), Fraction(-1, 1), Fraction(0, 1)): 8, (Fraction(0, 1), Fraction(1, 1), Fraction(2, 1)): 8, (Fraction(-1, 1), Fraction(1, 1), Fraction(2, 1)): 24, (Fraction(-1, 1), Fraction(0, 1), Fraction(2, 1)): 24, (Fraction(-5, 2), Fraction(-3, 2), Fraction(-1, 2)): 8, (Fraction(-7, 2), Fraction(-3, 2), Fraction(-1, 2)): 12, (Fraction(-7, 2), Fraction(-5, 2), Fraction(-1, 2)): 12, (Fraction(-7, 2), Fraction(-5, 2), Fraction(-3, 2)): 4, (Fraction(-3, 2), Fraction(-1, 2), Fraction(1, 2)): 4, (Fraction(-5, 2), Fraction(-1, 2), Fraction(1, 2)): 12, (Fraction(-5, 2), Fraction(-3, 2), Fraction(1, 2)): 12, (Fraction(1, 2), Fraction(3, 2), Fraction(5, 2)): 8, (Fraction(-1, 2), Fraction(3, 2), Fraction(5, 2)): 12, (Fraction(-1, 2), Fraction(1, 2), Fraction(5, 2)): 12, (Fraction(-1, 2), Fraction(1, 2), Fraction(3, 2)): 4, (Fraction(3, 2), Fraction(5, 2), Fraction(7, 2)): 4, (Fraction(1, 2), Fraction(5, 2), Fraction(7, 2)): 12, (Fraction(1, 2), Fraction(3, 2), Fraction(7, 2)): 12}
+   reading of tau_4 (the shared link seat value): {Fraction(-2, 1): 8, Fraction(-1, 1): 32, Fraction(0, 1): 48, Fraction(1, 1): 32, Fraction(2, 1): 8, Fraction(-7, 2): 4, Fraction(-5, 2): 16, Fraction(-3, 2): 24, Fraction(-1, 2): 20, Fraction(1, 2): 20, Fraction(3, 2): 24, Fraction(5, 2): 16, Fraction(7, 2): 4} ; <b',rho>: {Fraction(6, 1): 8, Fraction(3, 1): 32, Fraction(0, 1): 48, Fraction(-3, 1): 32, Fraction(-6, 1): 8, Fraction(21, 2): 4, Fraction(15, 2): 16, Fraction(9, 2): 24, Fraction(3, 2): 20, Fraction(-3, 2): 20, Fraction(-9, 2): 24, Fraction(-15, 2): 16, Fraction(-21, 2): 4}
+
+2c. the cuts of the 35 met by c'^k(our cut), k = 1..30
+   distinct sequences (k, cut): 8
+      ((1, (3, 5, 6, 7)), (2, (2, 5, 6, 7)), (3, (1, 5, 6, 7))) x 32
+      ((1, (2, 5, 6, 7)), (2, (1, 5, 6, 7))) x 32
+      ((1, (3, 5, 6, 7)), (2, (1, 5, 6, 7))) x 32
+      ((1, (1, 5, 6, 7)),) x 32
+      ((1, (3, 5, 6, 7)), (2, (2, 5, 6, 7))) x 32
+      ((1, (2, 5, 6, 7)),) x 32
+      ((1, (3, 5, 6, 7)),) x 32
+      () x 32
+   first three ticks (cut or None): {((3, 5, 6, 7), (2, 5, 6, 7), (1, 5, 6, 7)): 32, ((2, 5, 6, 7), (1, 5, 6, 7), None): 32, ((3, 5, 6, 7), (1, 5, 6, 7), None): 32, ((1, 5, 6, 7), None, None): 32, ((3, 5, 6, 7), (2, 5, 6, 7), None): 32, ((2, 5, 6, 7), None, None): 32, ((3, 5, 6, 7), None, None): 32, (None, None, None): 32}
+   number of ticks k in 1..30 in the 35, by tick: {3: 32, 2: 96, 1: 96, 0: 32}
+   the stack's seat (the member of {1..4} replaced) in ticks 1,2,3, over the 256: {((3,), (2,), (1,)): 32, ((2,), (1,), None): 32, ((3,), (1,), None): 32, ((1,), None, None): 32, ((3,), (2,), None): 32, ((2,), None, None): 32, ((3,), None, None): 32, (None, None, None): 32}
+
+2d. c'^15 on E_1..E_4: (seat b, sign, delta-shifts m) of E_a -> sign E_b + m delta, or None
+      (None, None, None, None) x 128
+      ((3, -1, 0), (2, 1, 0), (1, -1, 1), (4, 1, 1)) x 8
+      ((4, -1, 0), (2, 1, 0), (3, 1, 1), (1, -1, 1)) x 8
+      ((4, -1, 0), (2, 1, 1), (3, 1, 0), (1, -1, 1)) x 8
+      ((3, -1, 0), (2, 1, 1), (1, -1, 1), (4, 1, 0)) x 8
+      ((1, 1, 1), (4, -1, 0), (3, 1, 0), (2, -1, 1)) x 8
+      ((1, 1, 1), (3, -1, 0), (2, -1, 1), (4, 1, 0)) x 8
+      ((1, 1, 1), (3, -1, 1), (2, -1, 0), (4, 1, 0)) x 8
+      ((1, 1, 1), (4, -1, 1), (3, 1, 0), (2, -1, 0)) x 8
+      ((1, 1, -1), (4, -1, 0), (3, 1, 0), (2, -1, 1)) x 8
+      ((1, 1, -1), (3, -1, 0), (2, -1, 1), (4, 1, 0)) x 8
+      ((1, 1, -1), (3, -1, 1), (2, -1, 0), (4, 1, 0)) x 8
+      ((1, 1, -1), (4, -1, 1), (3, 1, 0), (2, -1, 0)) x 8
+      ((3, -1, 1), (2, 1, -1), (1, -1, 0), (4, 1, 0)) x 8
+      ((4, -1, 1), (2, 1, -1), (3, 1, 0), (1, -1, 0)) x 8
+      ((4, -1, 1), (2, 1, 0), (3, 1, -1), (1, -1, 0)) x 8
+      ((3, -1, 1), (2, 1, 0), (1, -1, 0), (4, 1, -1)) x 8
+   kinds: {'gens: [(3, -1), (2, 1), (1, -1)], fixed [2]; E_4 -> +1E_4 + 1 delta': 8, 'gens: [(4, -1), (2, 1), (3, 1)], fixed [2, 3]; E_4 -> -1E_1 + 1 delta': 16, 'gens: [(3, -1), (2, 1), (1, -1)], fixed [2]; E_4 -> +1E_4 + 0 delta': 16, 'gens: [(1, 1), (4, -1), (3, 1)], fixed [1, 3]; E_4 -> -1E_2 + 1 delta': 16, 'gens: [(1, 1), (3, -1), (2, -1)], fixed [1]; E_4 -> +1E_4 + 0 delta': 32, 'gens: [(1, 1), (4, -1), (3, 1)], fixed [1, 3]; E_4 -> -1E_2 + 0 delta': 16, 'gens: [(4, -1), (2, 1), (3, 1)], fixed [2, 3]; E_4 -> -1E_1 + 0 delta': 16, 'gens: [(3, -1), (2, 1), (1, -1)], fixed [2]; E_4 -> +1E_4 + -1 delta': 8, 'not all four seats go to seats': 128}
+   (fixed generation(s) (0-based), generation(s) with reading 0 (0-based)) over ticks where the three generations go to seats: {((1,), (1,)): 16, ((1, 2), (1,)): 16, ((1, 2), (2,)): 16, ((1,), ()): 16, ((0, 2), (2,)): 32, ((0,), ()): 32}
+
+2e. stabiliser of b' and centraliser of c' among the row's 5040
+   stabiliser order: {24: 256} ; equals the S4 of the link seats: 256 of 256; seat orbits: {((1,), (2,), (3,), (4, 5, 6, 7)): 256}
+   centraliser order: {6: 256} ; equals the S3 fixing link 1 (seats 5,6,7): 256 of 256; seat orbits: {((1,), (2,), (3,), (4,), (5, 6, 7)): 256}
+
+2f. seats into span(row, rho); periods
+   least k with all of E_1..E_3 in span(row,rho): {14: 8, 15: 112, 1: 8, 30: 128}
+   set of k in 1..30 with E_1..E_3 all in L: {(14, 15, 29, 30): 8, (15, 30): 112, (1, 15, 16, 30): 8, (30,): 128}
+   per-seat first k in L for E_1..E_4: {(14, 14, 14, 15): 8, (14, 14, 15, 14): 8, (14, 15, 14, 14): 16, (15, 14, 14, 14): 32, (15, 1, 1, 1): 32, (1, 15, 1, 1): 16, (1, 1, 15, 1): 8, (1, 1, 1, 15): 8, (30, 30, 30, 26): 4, (30, 30, 26, 30): 4, (30, 26, 30, 30): 8, (26, 30, 30, 30): 16, (30, 30, 30, 30): 64, (4, 30, 30, 30): 16, (30, 4, 30, 30): 8, (30, 30, 4, 30): 4, (30, 30, 30, 4): 4}
+   k with all seven seats in L: {(): 256}
+   periods of |z|^2(k) on seats 1..7: {(15, 15, 15, 15, None, None, None): 128, (30, 30, 30, 30, None, None, None): 128}
+   periods of the (x,y) data on seats 1..4: {(None, 15, None, None): 32, (None, None, 15, None): 48, (None, None, None, 15): 48, (None, None, None, None): 128}
+   any period in {1,2,3,5,6,10}: 0 of 256
+
+2g. w' (the tick's projection to E8), w'^10 against F = s7 s8
+   order of w': {30: 256} ; order of w'^10: {3: 256} ; char poly of w'^10 equals F's: 256
+   w'^10 = F: 0 ; w'^10 = F^-1: 0 ; w'^10 permutes the sixteen-plets (copy map): {None: 256} ; F's copy map: (2, 3, 1, 4)
+   k in 1..30 with w'^k a signed permutation of tau_1..3: {(15, 30): 64, (30,): 192}
+   k in 1..30 with w'^k a signed permutation of tau_1..4: {(15, 30): 128, (30,): 128}
+   F commutes with c': 0 of 256; with c'^10: 0
+   distinct char polys of c' on E12: 1
+
+3. minimal sets of edge bits that decide each feature (edges A=(4,3) B=(3,1) C=(4,2) D=(4,5) E=(5,6) F=(6,7) G=(7,8) H=(8,9)); '(none)' = the feature is the same for all 256
+   X' (z): ['ABCDEFGH']   [11 distinct values]
+   X' of the form tau_a - tau_4 + n_1: ['FGH']   [4 distinct values]
+   readings on the seven seats: ['CDEFGH']   [48 distinct values]
+   reading sorted: ['CDE']   [6 distinct values]
+   first three cuts: ['FGH']   [8 distinct values]
+   all cuts of the 35 in 30 ticks: ['FGH']   [8 distinct values]
+   c'^15 on E_1..E_4: ['CDEFGH']   [17 distinct values]
+   stabiliser orbits: ['(none)']   [1 distinct values]
+   centraliser (order, orbits): ['(none)']   [1 distinct values]
+   first k, E_1..E_3 in L: ['CDEFGH']   [4 distinct values]
+   periods on seats: ['CDEFGH']   [4 distinct values]
+   w'^10 copy map: ['(none)']   [1 distinct values]
+   w'^k signed permutation of tau_1..3: ['CDEFGH']   [2 distinct values]
+   w' order, charpoly of c' (invariants): ['(none)']   [1 distinct values]
+
+4. the project's statements S1..S7 as literal tests, over the 256
+   S1 X'=tau_3-tau_4+n_1: holds for 128 of 256: ['11111111', '11111101', '11111011', '11111001', '11110111', '11110101', '11110011', '11110001', '11101111', '11101101', '11101011', '11101001']...; project (11111111): True; all-inward (00000000): False
+   S2 cuts 3,2,1 then none: holds for 32 of 256: ['11111111', '11110111', '11101111', '11100111', '11011111', '11010111', '11001111', '11000111', '10111111', '10110111', '10101111', '10100111']...; project (11111111): True; all-inward (00000000): False
+   S3 c^15 as in project: holds for 8 of 256: ['11111111', '11001111', '10111111', '10001111', '01111111', '01001111', '00111111', '00001111']; project (11111111): True; all-inward (00000000): False
+   S4 readings (1,0,-1,-2,-2,-2,-2): holds for 8 of 256: ['11111111', '11001111', '10111111', '10001111', '01111111', '01001111', '00111111', '00001111']; project (11111111): True; all-inward (00000000): False
+   S5 stab=S4(links) & cen=S3(fix link1): holds for 256 of 256: ['11111111', '11111110', '11111101', '11111100', '11111011', '11111010', '11111001', '11111000', '11110111', '11110110', '11110101', '11110100']...; project (11111111): True; all-inward (00000000): True
+   S6 F not commuting, w^10 not F, charpoly F: holds for 256 of 256: ['11111111', '11111110', '11111101', '11111100', '11111011', '11111010', '11111001', '11111000', '11110111', '11110110', '11110101', '11110100']...; project (11111111): True; all-inward (00000000): True
+   S7 period 15 on seats 1..4 & none in 1,2,3,5,6,10: holds for 128 of 256: ['11111111', '11111110', '11111101', '11111100', '11111011', '11111010', '11111001', '11111000', '11110111', '11110110', '11110101', '11110100']...; project (11111111): True; all-inward (00000000): True
+   ticks with exactly the cut sequence 3,2,1 and readings (1,0,-1,-2): 8 ['11111111', '11001111', '10111111', '10001111', '01111111', '01001111', '00111111', '00001111']
+   ticks for which all of S1..S7 (literal) hold: 8 ['11111111', '11001111', '10111111', '10001111', '01111111', '01001111', '00111111', '00001111']
+   project c, all outward: X' z label +carrier, pairings ['0', '0', '1', '-1']; readings (Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-2, 1), Fraction(-2, 1), Fraction(-2, 1), Fraction(-2, 1)); cuts ((1, (3, 5, 6, 7)), (2, (2, 5, 6, 7)), (3, (1, 5, 6, 7))); c15 ((3, -1, 0), (2, 1, 0), (1, -1, 1), (4, 1, 1)); stab 24 orbits ((1,), (2,), (3,), (4, 5, 6, 7)); cen 6 orbits ((1,), (2,), (3,), (4,), (5, 6, 7)); L-set gens [14, 15, 29, 30]; periods (15, 15, 15, 15, None, None, None); w10 order 3 is F False F^-1 False cmap None; w'^k perm tau1..3: [15, 30]
+   c^-1, all inward: X' z label +matter-, pairings ['1/2', '1/2', '1/2', '-1/2']; readings (Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(2, 1), Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)); cuts (); c15 ((3, -1, 1), (2, 1, 0), (1, -1, 0), (4, 1, -1)); stab 24 orbits ((1,), (2,), (3,), (4, 5, 6, 7)); cen 6 orbits ((1,), (2,), (3,), (4,), (5, 6, 7)); L-set gens [1, 15, 16, 30]; periods (15, 15, 15, 15, None, None, None); w10 order 3 is F False F^-1 False cmap None; w'^k perm tau1..3: [15, 30]
+
+   named orders:
+   project c (out from hub) [11111111]: z (2, 3, 4, 6, 5, 4, 3, 2) +carrier; readings (Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-2, 1), Fraction(-2, 1), Fraction(-2, 1), Fraction(-2, 1)); cuts ((1, (3, 5, 6, 7)), (2, (2, 5, 6, 7)), (3, (1, 5, 6, 7))); c15 ((3, -1, 0), (2, 1, 0), (1, -1, 1), (4, 1, 1)); stab 24; cen 6; w10 is F/Finv False/False; first gen L 14
+   reverse of project (c^-1) [00000000]: z (2, 3, 4, 5, 4, 3, 2, 1) +matter-; readings (Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(2, 1), Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)); cuts (); c15 ((3, -1, 1), (2, 1, 0), (1, -1, 0), (4, 1, -1)); stab 24; cen 6; w10 is F/Finv False/False; first gen L 1
+   batch7 reverse [8,7,..,0] -> nodes 9,8,..,1 [11100000]: z (1, 2, 3, 5, 4, 3, 2, 1) +matter-; readings (Fraction(-5, 2), Fraction(-3, 2), Fraction(-1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)); cuts (); c15 (None, None, None, None); stab 24; cen 6; w10 is F/Finv False/False; first gen L 30
+   batch7 'bipartite' [8,0,3,5,7,1,2,4,6] -> nodes 9,1,4,6,8,2,3,5,7 [10110100]: z (2, 3, 4, 6, 5, 4, 2, 1) +carrier; readings (Fraction(2, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)); cuts ((1, (1, 5, 6, 7)),); c15 ((1, 1, -1), (4, -1, 1), (3, 1, 0), (2, -1, 0)); stab 24; cen 6; w10 is F/Finv False/False; first gen L 15
+   even class first (1,4,6,8 then 2,3,5,7,9) [10110101]: z (2, 3, 4, 6, 5, 4, 3, 2) +carrier; readings (Fraction(2, 1), Fraction(-1, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)); cuts ((1, (3, 5, 6, 7)), (2, (1, 5, 6, 7))); c15 ((1, 1, -1), (3, -1, 1), (2, -1, 0), (4, 1, 0)); stab 24; cen 6; w10 is F/Finv False/False; first gen L 15
+   odd class first (2,3,5,7,9 then 1,4,6,8) [01001010]: z (2, 3, 4, 6, 5, 4, 3, 1) +carrier; readings (Fraction(-2, 1), Fraction(1, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)); cuts ((1, (2, 5, 6, 7)),); c15 ((1, 1, 1), (3, -1, 0), (2, -1, 1), (4, 1, 0)); stab 24; cen 6; w10 is F/Finv False/False; first gen L 15
+
+   readings of the project's c versus c^-1: c^-1 has the day vector -b?  readings of c^-1: (Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(2, 1), Fraction(2, 1), Fraction(2, 1), Fraction(2, 1))
+
+5. extra
+   literal S3 with no delta-shift on E_1..E_3 (as 1815 wrote it): holds for 0 of 256 (the project's c has E_3 -> -E_1 + delta, E_1 -> -E_3)
+   c'^15 on E_1..E_4: the pair of seats exchanged (None = not seats to seats): {(1, 3): 32, (1, 4): 32, (2, 4): 32, (2, 3): 32, None: 128}
+   decided by bits: ['CDEFGH'] ; and 'seats to seats' by ['CD']
+   c'^15 sign on the exchanged pair always -1 (both): True
+   sorted readings of tau_1..4 are four consecutive numbers in all 256: True ; lowest value: {'-2': 64, '-1': 64, '-7/2': 32, '-5/2': 32, '-1/2': 32, '1/2': 32}
+   cut-sequence pattern by bits F,G,H (6-7, 7-8, 8-9):
+     FGH = 111: ((1, (3, 5, 6, 7)), (2, (2, 5, 6, 7)), (3, (1, 5, 6, 7)))
+     FGH = 110: ((1, (2, 5, 6, 7)), (2, (1, 5, 6, 7)))
+     FGH = 101: ((1, (3, 5, 6, 7)), (2, (1, 5, 6, 7)))
+     FGH = 100: ((1, (1, 5, 6, 7)),)
+     FGH = 011: ((1, (3, 5, 6, 7)), (2, (2, 5, 6, 7)))
+     FGH = 010: ((1, (2, 5, 6, 7)),)
+     FGH = 001: ((1, (3, 5, 6, 7)),)
+     FGH = 000: ()
+   generation order of the stack's seat in ticks 1,2,3 = which of 3,2,1 appear (see above); a pattern 'x then y' has the seat 'x' when F=1 etc.
+   readings: sorted-reading type decided by bits ['CDE'] ; the permutation of the four consecutive values on (tau_1,tau_2,tau_3,tau_4):
+   X' z in the 11 values by number of bits of H..: z label 'carrier' (|z|^2=2 root of the three carriers tau_a - tau_4) for 224 ticks
+   projects order c vs 'c^-1': c^-1's X' pairings with tau (<z,tau_1..4>): ['1/2', '1/2', '1/2', '-1/2']

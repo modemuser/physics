@@ -1,0 +1,14 @@
+{
+ "left hand (J_L, i-candidates D2(R_a,R_a))": {
+  "alg": 4,
+  "com": 16,
+  "alg3": 8,
+  "com3": 8
+ },
+ "right hand (J_R, i-candidates D2(L_a,L_a))": {
+  "alg": 4,
+  "com": 16,
+  "alg3": 8,
+  "com3": 8
+ }
+}

@@ -1,0 +1,71 @@
+=== B12: TheLogarithmOfTheClock ===
+
+1. E8..E13 exact Cartan determinant, charpoly, spectral radius, ln(rho_n), and action:
+   n | det(G_n) |          rho_n |    ln(rho_n) | action & spectral structure                   | charpoly
+   8 |        1 |   1.0000000000 |   0.00000000 | Periodic: C_8^30 = I (all |lambda|=1)         | x**8 + x**7 - x**5 - x**4 - x**3 + x + 1
+   9 |        0 |   1.0000000000 |   0.00000000 | Additive: C_9^30 = I + nilp (x -> x + f*delta) | x**9 + x**8 - x**6 - x**5 - x**4 - x**3 + x + 1
+  10 |       -1 |   1.1762808183 |   0.16235761 | Multiplicative: rho=1.176281, 8 on |z|=1, 1/rho=0.85014 | x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1
+  11 |       -2 |   1.2303914344 |   0.20733236 | Multiplicative: rho=1.230391, 9 on |z|=1, 1/rho=0.81275 | x**11 + x**10 - x**8 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1
+  12 |       -3 |   1.2612309611 |   0.23208820 | Multiplicative: rho=1.261231, 10 on |z|=1, 1/rho=0.79288 | x**12 + x**11 - x**9 - x**8 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1
+  13 |       -4 |   1.2806381563 |   0.24735851 | Multiplicative: rho=1.280638, 11 on |z|=1, 1/rho=0.78086 | x**13 + x**12 - x**10 - x**9 - x**8 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1
+
+2. E9 additive day shift f(alpha) vs E10..E12 link coordinate c_+(alpha) on all 240 E8 roots:
+  E9 null vector delta_9 = [2, 3, 4, 6, 5, 4, 3, 2, 1]
+  Distinct C_9^30 shifts f_day(alpha) in units of delta_9: [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6] (n_zero=28)
+  First-tick E9 link jump g_tick1 = (C_9 r)_8 distinct values: [-2, -1, 0, 1, 2]
+  E10 (rho=1.17628082, <v+,v+>_G=5.77e-15, max|link9/rho^40 - c+|=2.24e-03):
+    |c_+(alpha)| in [0.023622, 1.300981] (zero count = 0)
+    ln|c_+| range [-3.7456, 0.2631]
+    corr(ln|c_+|, f) = -0.000000 (exact 0 by +/- symmetry), corr(ln|c_+|, |f|) = +0.397985, corr(c_+, f) = +0.794282, corr(c_+, g1) = +0.611371
+      |f|=0: count= 28, mean(ln|c_+|)=-1.2408  [-2.1220, -0.4757]
+      |f|=1: count= 60, mean(ln|c_+|)=-1.4640  [-3.0338, -0.0417]
+      |f|=2: count= 60, mean(ln|c_+|)=-1.2689  [-3.6832, +0.0500]
+      |f|=3: count= 40, mean(ln|c_+|)=-0.9606  [-3.7456, +0.1219]
+      |f|=4: count= 30, mean(ln|c_+|)=-0.6308  [-2.9056, +0.1792]
+      |f|=5: count= 12, mean(ln|c_+|)=-0.2945  [-1.0734, +0.2254]
+      |f|=6: count= 10, mean(ln|c_+|)=-0.0616  [-0.3863, +0.2631]
+  E11 (rho=1.23039143, <v+,v+>_G=-9.99e-16, max|link9/rho^40 - c+|=3.41e-04):
+    |c_+(alpha)| in [0.011069, 1.320203] (zero count = 0)
+    ln|c_+| range [-4.5036, 0.2778]
+    corr(ln|c_+|, f) = +0.000000 (exact 0 by +/- symmetry), corr(ln|c_+|, |f|) = +0.289984, corr(c_+, f) = +0.716437, corr(c_+, g1) = +0.682899
+      |f|=0: count= 28, mean(ln|c_+|)=-1.0654  [-2.0195, -0.2955]
+      |f|=1: count= 60, mean(ln|c_+|)=-1.3836  [-3.6743, +0.1132]
+      |f|=2: count= 60, mean(ln|c_+|)=-1.2035  [-3.0562, +0.1638]
+      |f|=3: count= 40, mean(ln|c_+|)=-1.0479  [-4.5036, +0.2031]
+      |f|=4: count= 30, mean(ln|c_+|)=-0.6934  [-2.2540, +0.2340]
+      |f|=5: count= 12, mean(ln|c_+|)=-0.4224  [-1.6076, +0.2584]
+      |f|=6: count= 10, mean(ln|c_+|)=-0.1369  [-0.5515, +0.2778]
+  E12 (rho=1.26123096, <v+,v+>_G=-2.39e-15, max|link9/rho^40 - c+|=1.65e-04):
+    |c_+(alpha)| in [0.015533, 1.342585] (zero count = 0)
+    ln|c_+| range [-4.1648, 0.2946]
+    corr(ln|c_+|, f) = -0.000000 (exact 0 by +/- symmetry), corr(ln|c_+|, |f|) = +0.247580, corr(c_+, f) = +0.676749, corr(c_+, g1) = +0.713888
+      |f|=0: count= 28, mean(ln|c_+|)=-0.9813  [-1.9761, -0.2083]
+      |f|=1: count= 60, mean(ln|c_+|)=-1.3835  [-4.1648, +0.1925]
+      |f|=2: count= 60, mean(ln|c_+|)=-1.1856  [-3.3489, +0.2244]
+      |f|=3: count= 40, mean(ln|c_+|)=-1.0176  [-3.1365, +0.2490]
+      |f|=4: count= 30, mean(ln|c_+|)=-0.7249  [-2.3969, +0.2681]
+      |f|=5: count= 12, mean(ln|c_+|)=-0.5080  [-2.0379, +0.2830]
+      |f|=6: count= 10, mean(ln|c_+|)=-0.1696  [-0.6338, +0.2946]
+
+3. Walker's gap to the limit after t ticks vs E10 root's distance from v_+ after t turns:
+   At E10: rho_10 = 1.17628082, ln(rho_10) = 0.16235761, matched M_10 = 1/(4 ln rho_10) = 1.539811
+   Compare E10 normalized vector residual D(t) = || C10^t r / rho10^t - c_+ v_+ ||_2
+   against smooth walker gap N(t) = 2 * kappa * delta_rho(t) ~ N_0 * exp(-kappa * t), kappa = 1/(4M):
+     t= 1: D_E10(t)=2.104103e+00, exp(-t ln rho)=8.501371e-01, ratio D/exp(-t ln rho)=2.4750, exp(-2 t ln rho)=7.227331e-01
+     t= 2: D_E10(t)=1.137307e+00, exp(-t ln rho)=7.227331e-01, ratio D/exp(-t ln rho)=1.5736, exp(-2 t ln rho)=5.223432e-01
+     t= 5: D_E10(t)=4.888590e-01, exp(-t ln rho)=4.440633e-01, ratio D/exp(-t ln rho)=1.1009, exp(-2 t ln rho)=1.971923e-01
+     t=10: D_E10(t)=2.079217e-01, exp(-t ln rho)=1.971923e-01, ratio D/exp(-t ln rho)=1.0544, exp(-2 t ln rho)=3.888478e-02
+     t=15: D_E10(t)=1.107670e-01, exp(-t ln rho)=8.756585e-02, ratio D/exp(-t ln rho)=1.2650, exp(-2 t ln rho)=7.667778e-03
+     t=20: D_E10(t)=4.063759e-02, exp(-t ln rho)=3.888478e-02, ratio D/exp(-t ln rho)=1.0451, exp(-2 t ln rho)=1.512026e-03
+     t=30: D_E10(t)=7.517554e-03, exp(-t ln rho)=7.667778e-03, ratio D/exp(-t ln rho)=0.9804, exp(-2 t ln rho)=5.879482e-05
+     t=40: D_E10(t)=2.024546e-03, exp(-t ln rho)=1.512026e-03, ratio D/exp(-t ln rho)=1.3390, exp(-2 t ln rho)=2.286224e-06
+   Observation on rates & same function:
+     - In E10..E13 (Salem spectrum), all non-Perron eigenvalues except 1/rho_n lie on the unit circle |lambda|=1.
+     - So C_n^t r / rho_n^t - c_+ v_+ has bounded oscillatory unit-circle modes and decays EXACTLY as |lambda_unit / rho_n|^t = rho_n^{-t} = exp(-t ln rho_n).
+     - Meanwhile for the falling lattice walker at matched M_n = 1/(4 ln rho_n):
+       N(t) (proper gap kappa * s(t)) decays as exp(-t/(4M)) = exp(-t ln rho_n) = rho_n^{-t},
+       while coordinate gap delta_rho(t) = rho(t) - M/2 = N^2 * ... decays TWICE as fast as exp(-t/(2M)) = rho_n^{-2t}.
+     - Honest separation: the functional law exp(-rate * t) (power 1/base^t turned additive in the exponent by ln) is the SAME mathematical form,
+       with N(t) matching rho_n^{-t} iff B/4M or time-per-turn is scaled so kappa = ln rho_n (B5 found M_n = 1.54..1.01, order-1 lattice size).
+
+Done B12.

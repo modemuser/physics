@@ -1,0 +1,58 @@
+rho (Lehmer) = 1.17628081825991750654407033847
+1/rho = -r**9 - r**8 + r**6 + r**5 + r**4 + r**3 + r**2 - 1
+
+========== V1 W10 = s9 o W9 (tick order, s9 last)
+<u,u> = 0 <w,w> = 0 <u,w> = -4*r**9 + 2*r**8 + 5*r**7 + 6*r**6 + r**5 - 4*r**4 - 6*r**3 - 9*r**2 - 7*r + 4
+u normalised k_u = 1: m_u = r (= rho?  True  = 1/rho?  False )
+w normalised k_w = 1: m_w = -r**9 - r**8 + r**6 + r**5 + r**4 + r**3 + r**2 - 1 (= rho?  False  = 1/rho?  True )
+E8 part of u (coords in node basis, polynomials in rho):
+   a_u[0] = -r**7 + r**3 + r**2 - r - 1
+   a_u[1] = -r**8 - r**7 + r**4 + r**3 + 2*r**2 - r - 2
+   a_u[2] = -r**9 - r**8 - r**7 + r**5 + r**4 + 2*r**3 + 3*r**2 - 2*r - 3
+   a_u[3] = -r**9 - 2*r**8 - 2*r**7 + r**5 + 2*r**4 + 3*r**3 + 4*r**2 - 2*r - 4
+   a_u[4] = -r**9 - 2*r**8 - r**7 + r**5 + 2*r**4 + 3*r**3 + 3*r**2 - 2*r - 4
+   a_u[5] = -r**9 - r**8 - r**7 + r**5 + 2*r**4 + 2*r**3 + 2*r**2 - 2*r - 3
+   a_u[6] = -r**8 - r**7 + r**5 + r**4 + r**3 + r**2 - r - 2
+   a_u[7] = -r**9 - r**8 + r**6 + r**5 + r**4 + r**3 + r**2 - r - 2
+E8 part of u proportional to b = Tvec? False (number of nonzero 2x2 minors: 28 of 28)
+<a_u, b>/<b,b> = -r**9/30 - r**8/15 - r**7/15 - r**6/30 + r**4/30 + r**3/15 + r**2/10 + r/10 + 1/30    <b,b> = 30
+a_u - lam b == 0 ? False
+a_u == 0 (u inside U)? False
+rank of [u,w,delta,delta'] over Q(rho) (2 would mean plane = U): computed numerically -> None
+
+========== V3 Lean T10 (0..9)
+<u,u> = 0 <w,w> = 0 <u,w> = -4*r**9 + 2*r**8 + 5*r**7 + 6*r**6 + r**5 - 4*r**4 - 6*r**3 - 9*r**2 - 7*r + 4
+u normalised k_u = 1: m_u = r (= rho?  True  = 1/rho?  False )
+w normalised k_w = 1: m_w = -r**9 - r**8 + r**6 + r**5 + r**4 + r**3 + r**2 - 1 (= rho?  False  = 1/rho?  True )
+E8 part of u (coords in node basis, polynomials in rho):
+   a_u[0] = -r**8 - r**7 + r**4 + r**3 + r**2 - 1
+   a_u[1] = -r**9 - r**8 - r**7 + r**5 + r**4 + 2*r**3 + 2*r**2 - r - 2
+   a_u[2] = -r**9 - 2*r**8 - r**7 + r**5 + 2*r**4 + 2*r**3 + 3*r**2 - r - 3
+   a_u[3] = -r**9 - 2*r**8 - 2*r**7 + r**5 + 2*r**4 + 3*r**3 + 4*r**2 - 2*r - 4
+   a_u[4] = -r**9 - 2*r**8 - r**7 + r**5 + 2*r**4 + 3*r**3 + 3*r**2 - 2*r - 4
+   a_u[5] = -r**9 - r**8 - r**7 + r**5 + 2*r**4 + 2*r**3 + 2*r**2 - 2*r - 3
+   a_u[6] = -r**8 - r**7 + r**5 + r**4 + r**3 + r**2 - r - 2
+   a_u[7] = -r**9 - r**8 + r**6 + r**5 + r**4 + r**3 + r**2 - r - 2
+E8 part of u proportional to b = Tvec? False (number of nonzero 2x2 minors: 28 of 28)
+<a_u, b>/<b,b> = r**9/15 + r**8/15 - r**7/15 - r**6/30 - r**5/10 - r**4/10 - r**3/30 + r**2/10 - r/30 + 1/30    <b,b> = 30
+a_u - lam b == 0 ? False
+a_u == 0 (u inside U)? False
+rank of [u,w,delta,delta'] over Q(rho) (2 would mean plane = U): computed numerically -> None
+
+==== 3. the pair (c_+, c_-) of every root, lift (a,0,0), V1 turn; u,w normalised k=1
+<u,w> numerically = -2.5580418031360077544  (sign: u,w future/past null pair)
+class (E,Q): n | distinct P(a) | P min..max | distinct c_+/c_- | c_+/c_- min..max | N=E/Q | 4EQ/900
+   (0, 30) 2 1 -0.19417956 -0.19417956 | 1 0.850137 0.850137 | N=0.00000  4EQ/900=0.00000
+   (10, 20) 6 2 -0.34370306 -0.085361994 | 3 0.722733 1.0 | N=0.50000  4EQ/900=0.88889
+   (14, 16) 60 8 -0.69868311 0.020654822 | 28 -5.96515 7.01669 | N=0.87500  4EQ/900=0.99556
+   (15, 15) 52 8 -0.27181509 0.80250287 | 18 -5.96515 35.583 | N=1.00000  4EQ/900=1.00000
+   (16, 14) 60 8 -0.53015617 0.18918176 | 29 -21.863 7.01669 | N=1.14286  4EQ/900=0.99556
+   (18, 12) 50 8 -0.49067357 0.5441618 | 22 -18.5865 1.38364 | N=1.50000  4EQ/900=0.96000
+   (24, 6) 10 1 1.1233541 1.1233541 | 5 -1.62755 -0.444063 | N=4.00000  4EQ/900=0.64000
+c_+ = 0 for any root: 0  c_- = 0: 0
+P(a) over all 240: distinct values 23  min -0.6986831053  max 1.123354068  (root norm is 2: P is the plane part; the rest is the other 8 dims)
+distinct P per signed f: {-6: 1, -5: 2, -4: 4, -3: 6, -2: 8, -1: 8, 0: 7, 1: 8, 2: 8, 3: 6, 4: 4, 5: 2, 6: 1}
+corr(phi_class, (1/2)ln(c_+/c_-)) over 94 roots with positive ratio: 2.298736094653085e-18
+roots with c_+/c_- > 0: 96 of 240
+exact P(a0) in Q(rho): sigma-invariant (rho -> 1/rho)? True  P = -4680*r**9/36497 + 6832*r**8/36497 + 6108*r**7/36497 + 3708*r**6/36497 - 2400*r**5/36497 - 5860*r**4/36497 - 4888*r**3/36497 - 11968*r**2/36497 - 12940*r/36497 + 12130/36497
+sigma-invariance of P(a) exactly, first 40 roots: True

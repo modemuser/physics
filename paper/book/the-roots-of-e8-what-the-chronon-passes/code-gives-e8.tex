@@ -1,0 +1,19 @@
+\section{The Hamming code and E8, a textbook setting}\label{code-gives-e8}
+
+The climb takes E8 as given. This section records what can be said about that choice, and it is textbook coding and lattice theory (Conway and Sloane \cite{conway1999}), formalised in Lean; none of it is new. We show that among self-dual binary codes of length at most eight, minimum distance four occurs only at length eight and gives the extended Hamming code, whose lattice contains exactly the 240 roots of E8. We then say what this does not do: none of our own assumptions selects the code.
+
+\paragraph{The code and the lattice}
+A binary code of length $n$ is a subspace $C \subseteq \mathbb F_2^{\,n}$; it is self-dual when $C = C^\perp$, and its minimum distance is the least number of ones in a non-zero word. For lengths up to eight, minimum distance four forces the rest:
+
+\[C = C^\perp \subseteq \mathbb F_2^{\,n},\quad n \le 8,\quad d_{\min}(C) \ge 4 \;\;\Longrightarrow\;\; n = 8 \text{ and } C \cong H_8 ,\]
+
+where $H_8$ is the extended Hamming code, up to a permutation of coordinates, and $C$ is then doubly even, every weight a multiple of four. No doubly even self-dual code exists below length eight \mk{L CRY-405, CRY-394}. The Lean statement is for $1 \le n \le 8$; no statement free of the length bound is in Lean, and none holds. The bound is needed: at $n = 16$ there are self-dual codes of minimum distance four, $H_8 \oplus H_8$ among them.
+
+Construction A lifts the code to a lattice:
+
+\[L(H_8) = \{\, x \in \mathbb Z^8 : x \bmod 2 \in H_8 \,\} .\]
+
+It contains eight vectors whose Gram matrix is twice the Cartan matrix of E8, and exactly 240 vectors of squared length four: 16 of the form $(\pm 2, 0^7)$ and 224 of the form $((\pm 1)^4, 0^4)$ \mk{L CRY-394}. Scaled by $1/\sqrt 2$ these are E8's roots. That the eight vectors span all of $L(H_8)$ follows from $|\det| = 16$, which is checked outside Lean. Among all simply-laced Dynkin diagrams of finite type, E8 is the only one with Cartan determinant one, at every rank \mk{L CRY-394}.
+
+\paragraph{What this does not do}
+None of the assumptions used so far selects this code or E8: nothing bounds the dimension and nothing asks for a self-dual code of minimum distance four. This was checked by hand, with an exact computation of every diagram $E_0$ to $E_{10}$ of the chain (the storeys and the two diagrams that continue it) \mk{R CRY-389}. So E8 stays an input \mk{CRY-026}, together with the distinction and whole ticks \mk{CRY-001}. What in the model would require such a code is open.

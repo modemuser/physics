@@ -1,0 +1,114 @@
+gN: T3 and Y agree on 240 of 240
+Y vector equals b/6: False   b = (3, 6, 8, 15, 10, 6, 3, 1)
+z (simple-root coordinates) = ['1/2', '1', '9/8', '15/8', '5/4', '1', '1/2', '3/8']
+|t3|^2 = 1/2  |y|^2 = 5/6  |q|^2 = 4/3  |z|^2 = 5/16  <z, q> = 0  <t3, y> = 0
+z perpendicular to the 20 neutral roots of the turning five: True 20
+sin^2 making z perpendicular to q: |t3|^2/|q|^2 = 3/8
+W roots (tick frame): [(-1, -2, -2, -3, -2, -2, -1, -1), (1, 2, 2, 3, 2, 2, 1, 1)] T3 ['-1', '1']
+
+ITEM 1/2. kind, copy (older labels) | roots | tick-frame kind and place of gN^-1 b | (E,Q), f in the tick frame | (E,Q), f of b itself under W | T3, Q | <., z> | <., W+>
+nu    1 | 1 | {'L': 1} {'{1,X}-': 1} | A {((15, 15), 3): 1} | B {((15, 15), 3): 1} | {('1/2', '0'): 1} | z {'1/2': 1} zold {'1/2': 1} | W+ {-1: 1}
+nu    2 | 1 | {'L': 1} {'{2,X}-': 1} | A {((15, 15), 3): 1} | B {((16, 14), 2): 1} | {('1/2', '0'): 1} | z {'1/2': 1} zold {'1/2': 1} | W+ {-1: 1}
+nu    3 | 1 | {'L': 1} {'{3,X}-': 1} | A {((15, 15), 3): 1} | B {((14, 16), 1): 1} | {('1/2', '0'): 1} | z {'1/2': 1} zold {'1/2': 1} | W+ {-1: 1}
+nu    4 | 1 | {'L': 1} {'{4,X}-': 1} | A {((15, 15), 3): 1} | B {((18, 12), 0): 1} | {('1/2', '0'): 1} | z {'1/2': 1} zold {'1/2': 1} | W+ {-1: 1}
+e     1 | 1 | {'L': 1} {'{1,X}-': 1} | A {((15, 15), 3): 1} | B {((24, 6), 6): 1} | {('-1/2', '-1'): 1} | z {'-1/8': 1} zold {'-1/8': 1} | W+ {1: 1}
+e     2 | 1 | {'L': 1} {'{2,X}-': 1} | A {((15, 15), 3): 1} | B {((15, 15), 5): 1} | {('-1/2', '-1'): 1} | z {'-1/8': 1} zold {'-1/8': 1} | W+ {1: 1}
+e     3 | 1 | {'L': 1} {'{3,X}-': 1} | A {((15, 15), 3): 1} | B {((18, 12), 4): 1} | {('-1/2', '-1'): 1} | z {'-1/8': 1} zold {'-1/8': 1} | W+ {1: 1}
+e     4 | 1 | {'L': 1} {'{4,X}-': 1} | A {((15, 15), 3): 1} | B {((15, 15), 3): 1} | {('-1/2', '-1'): 1} | z {'-1/8': 1} zold {'-1/8': 1} | W+ {1: 1}
+nu^c  1 | 1 | {'nu^c/singlet': 1} {'X->1': 1} | A {((18, 12), 0): 1} | B {((14, 16), -1): 1} | {('0', '0'): 1} | z {'0': 1} zold {'0': 1} | W+ {0: 1}
+nu^c  2 | 1 | {'nu^c/singlet': 1} {'X->2': 1} | A {((18, 12), 0): 1} | B {((16, 14), -2): 1} | {('0', '0'): 1} | z {'0': 1} zold {'0': 1} | W+ {0: 1}
+nu^c  3 | 1 | {'nu^c/singlet': 1} {'X->3': 1} | A {((18, 12), 0): 1} | B {((15, 15), -3): 1} | {('0', '0'): 1} | z {'0': 1} zold {'0': 1} | W+ {0: 1}
+nu^c  4 | 1 | {'nu^c/singlet': 1} {'X->4': 1} | A {((18, 12), 0): 1} | B {((18, 12), -4): 1} | {('0', '0'): 1} | z {'0': 1} zold {'0': 1} | W+ {0: 1}
+e^c   1 | 1 | {'e^c': 1} {'1-': 1} | A {((24, 6), -6): 1} | B {((16, 14), -2): 1} | {('0', '1'): 1} | z {'-3/8': 1} zold {'-3/8': 1} | W+ {0: 1}
+e^c   2 | 1 | {'e^c': 1} {'2-': 1} | A {((24, 6), -6): 1} | B {((15, 15), -3): 1} | {('0', '1'): 1} | z {'-3/8': 1} zold {'-3/8': 1} | W+ {0: 1}
+e^c   3 | 1 | {'e^c': 1} {'3-': 1} | A {((24, 6), -6): 1} | B {((18, 12), -4): 1} | {('0', '1'): 1} | z {'-3/8': 1} zold {'-3/8': 1} | W+ {0: 1}
+e^c   4 | 1 | {'e^c': 1} {'4-': 1} | A {((24, 6), -6): 1} | B {((15, 15), -5): 1} | {('0', '1'): 1} | z {'-3/8': 1} zold {'-3/8': 1} | W+ {0: 1}
+u     1 | 3 | {'Q': 3} {'1-': 3} | A {((14, 16), -1): 3} | B {((14, 16), 1): 1, ((14, 16), -1): 1, ((15, 15), -3): 1} | {('1/2', '2/3'): 3} | z {'1/4': 3} zold {'1/4': 3} | W+ {-1: 3}
+u     2 | 3 | {'Q': 3} {'2-': 3} | A {((14, 16), -1): 3} | B {((18, 12), 0): 1, ((16, 14), -2): 1, ((18, 12), -4): 1} | {('1/2', '2/3'): 3} | z {'1/4': 3} zold {'1/4': 3} | W+ {-1: 3}
+u     3 | 3 | {'Q': 3} {'3-': 3} | A {((14, 16), -1): 3} | B {((14, 16), -1): 1, ((15, 15), -3): 1, ((15, 15), -5): 1} | {('1/2', '2/3'): 3} | z {'1/4': 3} zold {'1/4': 3} | W+ {-1: 3}
+u     4 | 3 | {'Q': 3} {'4-': 3} | A {((14, 16), -1): 3} | B {((16, 14), -2): 1, ((18, 12), -4): 1, ((24, 6), -6): 1} | {('1/2', '2/3'): 3} | z {'1/4': 3} zold {'1/4': 3} | W+ {-1: 3}
+d     1 | 3 | {'Q': 3} {'1-': 3} | A {((14, 16), -1): 3} | B {((18, 12), 4): 1, ((16, 14), 2): 1, ((18, 12), 0): 1} | {('-1/2', '-1/3'): 3} | z {'-3/8': 3} zold {'-3/8': 3} | W+ {1: 3}
+d     2 | 3 | {'Q': 3} {'2-': 3} | A {((14, 16), -1): 3} | B {((15, 15), 3): 1, ((14, 16), 1): 1, ((14, 16), -1): 1} | {('-1/2', '-1/3'): 3} | z {'-3/8': 3} zold {'-3/8': 3} | W+ {1: 3}
+d     3 | 3 | {'Q': 3} {'3-': 3} | A {((14, 16), -1): 3} | B {((16, 14), 2): 1, ((18, 12), 0): 1, ((16, 14), -2): 1} | {('-1/2', '-1/3'): 3} | z {'-3/8': 3} zold {'-3/8': 3} | W+ {1: 3}
+d     4 | 3 | {'Q': 3} {'4-': 3} | A {((14, 16), -1): 3} | B {((14, 16), 1): 1, ((14, 16), -1): 1, ((15, 15), -3): 1} | {('-1/2', '-1/3'): 3} | z {'-3/8': 3} zold {'-3/8': 3} | W+ {1: 3}
+u^c   1 | 3 | {'u^c': 3} {'1-': 3} | A {((18, 12), 4): 3} | B {((15, 15), 5): 1, ((15, 15), 3): 1, ((14, 16), 1): 1} | {('0', '-2/3'): 3} | z {'1/4': 3} zold {'1/4': 3} | W+ {0: 3}
+u^c   2 | 3 | {'u^c': 3} {'2-': 3} | A {((18, 12), 4): 3} | B {((18, 12), 4): 1, ((16, 14), 2): 1, ((10, 20), 0): 1} | {('0', '-2/3'): 3} | z {'1/4': 3} zold {'1/4': 3} | W+ {0: 3}
+u^c   3 | 3 | {'u^c': 3} {'3-': 3} | A {((18, 12), 4): 3} | B {((15, 15), 3): 1, ((14, 16), 1): 1, ((14, 16), -1): 1} | {('0', '-2/3'): 3} | z {'1/4': 3} zold {'1/4': 3} | W+ {0: 3}
+u^c   4 | 3 | {'u^c': 3} {'4-': 3} | A {((18, 12), 4): 3} | B {((16, 14), 2): 1, ((18, 12), 0): 1, ((16, 14), -2): 1} | {('0', '-2/3'): 3} | z {'1/4': 3} zold {'1/4': 3} | W+ {0: 3}
+d^c   1 | 3 | {'d^c': 3} {'{1,X}-': 3} | A {((16, 14), -2): 3} | B {((18, 12), 4): 1, ((16, 14), 2): 1, ((18, 12), 0): 1} | {('0', '1/3'): 3} | z {'-1/8': 3} zold {'-1/8': 3} | W+ {0: 3}
+d^c   2 | 3 | {'d^c': 3} {'{2,X}-': 3} | A {((16, 14), -2): 3} | B {((15, 15), 3): 1, ((14, 16), 1): 1, ((14, 16), -1): 1} | {('0', '1/3'): 3} | z {'-1/8': 3} zold {'-1/8': 3} | W+ {0: 3}
+d^c   3 | 3 | {'d^c': 3} {'{3,X}-': 3} | A {((16, 14), -2): 3} | B {((16, 14), 2): 1, ((10, 20), 0): 1, ((16, 14), -2): 1} | {('0', '1/3'): 3} | z {'-1/8': 3} zold {'-1/8': 3} | W+ {0: 3}
+d^c   4 | 3 | {'d^c': 3} {'{4,X}-': 3} | A {((16, 14), -2): 3} | B {((14, 16), 1): 1, ((14, 16), -1): 1, ((15, 15), -3): 1} | {('0', '1/3'): 3} | z {'-1/8': 3} zold {'-1/8': 3} | W+ {0: 3}
+doublet copy 1 {'diff_is_W': True, 'nu_place': '{1,X}-', 'e_place': '{1,X}-', 'nu_kind': 'L', 'e_kind': 'L', 'nu_z': '1/2', 'e_z': '-1/8', 'nu_Wp': [-1, 1], 'B_diff': (0, 1, 0, 0, 0, 0, 0, 0)}
+doublet copy 2 {'diff_is_W': True, 'nu_place': '{2,X}-', 'e_place': '{2,X}-', 'nu_kind': 'L', 'e_kind': 'L', 'nu_z': '1/2', 'e_z': '-1/8', 'nu_Wp': [-1, 1], 'B_diff': (0, 1, 0, 0, 0, 0, 0, 0)}
+doublet copy 3 {'diff_is_W': True, 'nu_place': '{3,X}-', 'e_place': '{3,X}-', 'nu_kind': 'L', 'e_kind': 'L', 'nu_z': '1/2', 'e_z': '-1/8', 'nu_Wp': [-1, 1], 'B_diff': (0, 1, 0, 0, 0, 0, 0, 0)}
+doublet copy 4 {'diff_is_W': True, 'nu_place': '{4,X}-', 'e_place': '{4,X}-', 'nu_kind': 'L', 'e_kind': 'L', 'nu_z': '1/2', 'e_z': '-1/8', 'nu_Wp': [-1, 1], 'B_diff': (0, 1, 0, 0, 0, 0, 0, 0)}
+
+neutral, colourless doublet members (tick frame): 20  kinds {'Lbar': 10, 'L': 10}  pairing with z {'-1/2': 10, '1/2': 10}  older names of gN a: {'Higgs_10_6': 12, '-nu': 4, 'nu': 4}  places {'{2,3}+': 1, '{1,3}+': 1, '{3,X}+': 1, '{1,2}+': 1, '{3,4}+': 1, '{2,X}+': 1, '{2,4}+': 1, '{1,X}+': 1, '{1,4}+': 1, '{4,X}-': 1, '{4,X}+': 1, '{1,4}-': 1, '{1,X}-': 1, '{2,4}-': 1, '{2,X}-': 1, '{3,4}-': 1, '{1,2}-': 1, '{3,X}-': 1, '{1,3}-': 1, '{2,3}-': 1}
+all colourless, chargeless roots with nonzero pairing with z: 20 {('Lbar', '-1/2'): 10, ('L', '1/2'): 10}
+
+the 20 neutral roots (place a -> place b) and their older names:
+   1->2 room_carrier None
+   1->3 room_carrier None
+   1->4 room_carrier None
+   1->X -nu^c -1
+   2->1 room_carrier None
+   2->3 room_carrier None
+   2->4 room_carrier None
+   2->X -nu^c -2
+   3->1 room_carrier None
+   3->2 room_carrier None
+   3->4 room_carrier None
+   3->X -nu^c -3
+   4->1 room_carrier None
+   4->2 room_carrier None
+   4->3 room_carrier None
+   4->X -nu^c -4
+   X->1 nu^c 1
+   X->2 nu^c 2
+   X->3 nu^c 3
+   X->4 nu^c 4
+
+turn of three on the places: {4: 4, 'X': 'X', 1: 2, 2: 3, 3: 1}   turn of four: {4: 3, 'X': 'X', 1: 4, 2: 1, 3: 2}   tick W_B = gN W gN^-1 -> on places W itself: {4: 'X', 'X': 1, 1: 2, 2: 3, 3: 4}
+root between place 4 and X: (0, 0, 1, 1, 1, 1, 1, 1) older name of its image: -nu^c -4  fixed by turn of three (its image in the older frame): True
+roots fixed by the turn of three: 72 {'nu^c|4': 1, 'e^c|4': 1, 'd|4': 3, 'u|4': 3, 'u^c|4': 3, 'd^c|4': 3, 'e|4': 1, 'nu|4': 1, 'other_triplet_or_10_6|None': 20, 'leptoquark_3_2|None': 12, 'gluon|None': 6, 'W_boson|None': 2, '-nu|-4': 1, '-e|-4': 1, '-d^c|-4': 3, '-u^c|-4': 3, '-u|-4': 3, '-d|-4': 3, '-e^c|-4': 1, '-nu^c|-4': 1}
+turn of three fixes copy 4 root by root: True
+turn of four on the stack: (copy -> copy): level step counts {(1, 4): {1: 16}, (2, 1): {0: 16}, (3, 2): {0: 16}, (4, 3): {-1: 16}}
+pairing with theta by copy: {1: {0: 16}, 2: {0: 16}, 3: {1: 16}, 4: {-1: 16}}
+
+256 orders: 256  ladder of four consecutive: 256  position of copy 4 along the ladder (0..3): {0: 64, 1: 128, 2: 64}
+
+links Gram: [[0, -1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, -1], [-1, -1, -1, 0]]
+links turn s10 s11 s12 on the four links: [1, 2, 3, 0]  sign -1  intertwines on all 240: True
+body of e
+  start copy 1  copies along C4: [1, 4, 3, 2]  day sums on links 0..3: (6, 3, 4, 5)  T = 18  <v,v> = -238  | after the turn of three on each frame: (5, 3, 6, 4)  link permutation [3, 1, 0, 2] sign 1 fixed links [1]
+  start copy 2  copies along C4: [2, 1, 4, 3]  day sums on links 0..3: (5, 6, 3, 4)  T = 18  <v,v> = -238  | after the turn of three on each frame: (4, 5, 3, 6)  link permutation [3, 0, 2, 1] sign 1 fixed links [2]
+  start copy 3  copies along C4: [3, 2, 1, 4]  day sums on links 0..3: (4, 5, 6, 3)  T = 18  <v,v> = -238  | after the turn of three on each frame: (6, 4, 5, 3)  link permutation [2, 0, 1, 3] sign 1 fixed links [3]
+  start copy 4  copies along C4: [4, 3, 2, 1]  day sums on links 0..3: (3, 4, 5, 6)  T = 18  <v,v> = -238  | after the turn of three on each frame: (3, 6, 4, 5)  link permutation [0, 3, 1, 2] sign 1 fixed links [0]
+body of nu
+  start copy 1  copies along C4: [1, 4, 3, 2]  day sums on links 0..3: (3, 0, 1, 2)  T = 6  <v,v> = -22  | after the turn of three on each frame: (2, 0, 3, 1)  link permutation [3, 1, 0, 2] sign 1 fixed links [1]
+  start copy 2  copies along C4: [2, 1, 4, 3]  day sums on links 0..3: (2, 3, 0, 1)  T = 6  <v,v> = -22  | after the turn of three on each frame: (1, 2, 0, 3)  link permutation [3, 0, 2, 1] sign 1 fixed links [2]
+  start copy 3  copies along C4: [3, 2, 1, 4]  day sums on links 0..3: (1, 2, 3, 0)  T = 6  <v,v> = -22  | after the turn of three on each frame: (3, 1, 2, 0)  link permutation [2, 0, 1, 3] sign 1 fixed links [3]
+  start copy 4  copies along C4: [4, 3, 2, 1]  day sums on links 0..3: (0, 1, 2, 3)  T = 6  <v,v> = -22  | after the turn of three on each frame: (0, 3, 1, 2)  link permutation [0, 3, 1, 2] sign 1 fixed links [0]
+layouts of the electron body: distinct vectors 24  classes under the 12 even link permutations: 2  all same T and <v,v>: True
+  copies on links 0..3 from copy 4: [4, 3, 2, 1]
+<w,w> = -12  space parts Gram: [['3/4', '-1/4', '-1/4', '-1/4'], ['-1/4', '3/4', '-1/4', '-1/4'], ['-1/4', '-1/4', '3/4', '-1/4'], ['-1/4', '-1/4', '-1/4', '3/4']]
+  e: day sums copies 1..4 [6, 5, 4, 3]; over copies 1..3: mean 5, amplitude 1.154701 (2/sqrt3 = 1.154701), phase -0.083333 of a turn; A/mean = 0.230940
+  nu: day sums copies 1..4 [3, 2, 1, 0]; over copies 1..3: mean 2, amplitude 1.154701 (2/sqrt3 = 1.154701), phase -0.083333 of a turn; A/mean = 0.577350
+  e^c: day sums copies 1..4 [-2, -3, -4, -5]; over copies 1..3: mean -3, amplitude 1.154701 (2/sqrt3 = 1.154701), phase -0.083333 of a turn; A/mean = -0.384900
+C4 orbits on the 128 matter roots: 32  each closed under the turn of three: True
+
+ITEM 5. classes of counts (tick frame): kind | (E,Q) | alpha (own time per tick) | N (own time per event) | u | f | v = f/30 | v^2 | r = omega - v^2 | light speed at a place of these shares alpha/(4 omega^3)
+   {'kinds': ['W'], 'E': 0, 'Q': 30, 'alpha': '0', 'N': '0', 'u': '1', 'f': 0, 'v': '0', 'v2': '0', 'r': '1', 'c_place': '0'}
+   {'kinds': ['gluon'], 'E': 10, 'Q': 20, 'alpha': '1/3', 'N': '1/2', 'u': '1/3', 'f': 0, 'v': '0', 'v2': '0', 'r': '2/3', 'c_place': '9/32'}
+   {'kinds': ['Q', 'Qbar'], 'E': 14, 'Q': 16, 'alpha': '7/15', 'N': '7/8', 'u': '1/15', 'f': 1, 'v': '1/30', 'v2': '1/900', 'r': '479/900', 'c_place': '1575/2048'}
+   {'kinds': ['L', 'Lbar'], 'E': 15, 'Q': 15, 'alpha': '1/2', 'N': '1', 'u': '0', 'f': 3, 'v': '1/10', 'v2': '1/100', 'r': '49/100', 'c_place': '1'}
+   {'kinds': ['X'], 'E': 15, 'Q': 15, 'alpha': '1/2', 'N': '1', 'u': '0', 'f': 5, 'v': '1/6', 'v2': '1/36', 'r': '17/36', 'c_place': '1'}
+   {'kinds': ['d^c', 'dbar'], 'E': 16, 'Q': 14, 'alpha': '8/15', 'N': '8/7', 'u': '-1/15', 'f': 2, 'v': '1/15', 'v2': '1/225', 'r': '104/225', 'c_place': '450/343'}
+   {'kinds': ['nu^c/singlet'], 'E': 18, 'Q': 12, 'alpha': '3/5', 'N': '3/2', 'u': '-1/5', 'f': 0, 'v': '0', 'v2': '0', 'r': '2/5', 'c_place': '75/32'}
+   {'kinds': ['u^c', 'ubar(u)'], 'E': 18, 'Q': 12, 'alpha': '3/5', 'N': '3/2', 'u': '-1/5', 'f': 4, 'v': '2/15', 'v2': '4/225', 'r': '86/225', 'c_place': '75/32'}
+   {'kinds': ['e^c', 'ebar'], 'E': 24, 'Q': 6, 'alpha': '4/5', 'N': '4', 'u': '-3/5', 'f': 6, 'v': '1/5', 'v2': '1/25', 'r': '4/25', 'c_place': '25'}
+W bits: (-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1)  counts (0, 30)  f 0
+max |f| over the roots: 6  so max |v| = 1/5
+bit sizes over all roots: {2: 60, 1: 3360, 0: 3780}
+places: u = 0: N = 1 psi^2 = 1 light N/psi^2 = 1  | u = 1: N = 0 psi^2 = 4 light = 0  | u = 1/3 (shares 1/3, 2/3): N = 1/2 psi^2 = 16/9 light = 9/32

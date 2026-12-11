@@ -1,0 +1,9 @@
+nu = w - 3 tau_4 = (-7/2,-6,-7,-21/2,-8,-7,-6,-5,-4,-3,-2,-1) ; <nu,nu> = -3 ; nu perp E_0..E_7: [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]
+u = (1/2)(sum E_a + nu): True
+n_j = (E_4+..+E_7) - E_{3+j} + nu: [True, True, True, True]
+tau_4 = E_4+E_5+E_6+E_7 + nu: True ; w = 3(E_4+..+E_7) + 4 nu: True
+time part of u (outside the row) = nu/2, norm -3/4 ; time part of each link = nu, norm -3
+complement of span(E_0..E_7, nu) in E12 (x) Q: dimension 3
+  Gram of a basis: [[2, -1, 0], [-1, 2, -1], [0, -1, 2]]
+  E8 roots in the complement: 12 ['(-1,0,-1,-1,0,0,0,0)', '(-1,0,-1,0,0,0,0,0)', '(-1,0,0,0,0,0,0,0)', '(0,0,-1,-1,0,0,0,0)', '(0,0,-1,0,0,0,0,0)', '(0,0,0,-1,0,0,0,0)', '(0,0,0,1,0,0,0,0)', '(0,0,1,0,0,0,0,0)', '(0,0,1,1,0,0,0,0)', '(1,0,0,0,0,0,0,0)', '(1,0,1,0,0,0,0,0)', '(1,0,1,1,0,0,0,0)']
+  complement lies in E8 (zero on nodes 9..12 after clearing): [[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]]

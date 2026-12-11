@@ -1,0 +1,12 @@
+arm 1: Delta_00/V^2 = 8.0229, max|Delta_0i|/|V|^3 = 5.134, max|Delta_ij|/V^2 = 4.009
+arm 2: Delta_00/V^2 = 0.0008, max|Delta_0i|/|V|^3 = 2.160, max|Delta_ij|/V^2 = 1.438
+Delta at V=0: 8.326672684688674e-17 8.326672684688674e-17
+A, V held (A_j=0) vs B_acc(c=2, gm_dot=False)    max rel: 1.057e-08  9.984e-09  9.998e-09   mean: 6.381e-09  6.616e-09  6.749e-09   slope(log2 ratio) 0.08 -0.00
+A vs D = B_acc(c=2, gm_dot=True)                 max rel: 9.009e-04  2.686e-04  5.877e-05   mean: 2.329e-04  6.118e-05  1.458e-05   slope(log2 ratio) 1.75 2.19
+B1 vs D                                          max rel: 6.763e-02  3.374e-02  1.684e-02   mean: 2.853e-02  1.418e-02  7.300e-03   slope(log2 ratio) 1.00 1.00
+B2 vs D                                          max rel: 3.329e-03  9.822e-04  2.408e-04   mean: 7.068e-04  1.725e-04  4.560e-05   slope(log2 ratio) 1.76 2.03
+B2 vs A                                          max rel: 3.306e-03  1.074e-03  2.115e-04   mean: 6.035e-04  1.628e-04  3.874e-05   slope(log2 ratio) 1.62 2.34
+A: step hrel=dV=1e-4 vs halved                   max rel: 7.508e-09  7.605e-09  7.467e-09   mean: 4.924e-09  5.168e-09  5.106e-09   slope(log2 ratio) -0.02 0.03
+B1: step 1e-4 vs halved                          max rel: 8.045e-09  7.710e-09  7.601e-09   mean: 4.947e-09  5.049e-09  5.123e-09   slope(log2 ratio) 0.06 0.02
+B1-A on body 0: radial part / (-4 V_j^2 m_j/r^2): median 0.992; |B1-A - pred|/|pred| median 0.009
+B1-A on body 1: radial part / (-4 V_j^2 m_j/r^2): median 0.993; |B1-A - pred|/|pred| median 0.008

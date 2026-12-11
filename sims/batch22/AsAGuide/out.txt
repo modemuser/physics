@@ -1,0 +1,15 @@
+=== K8: AsAGuide (MARKED AS A GUIDE ONLY; no network -> measured value from memory) ===
+Measured today (from memory, LCDM Omega_m~0.315, Omega_Lambda~0.685): q_0 ~ -0.53 => (dH/d tau)/H^2 = -(1+q_0) ~ -0.47 (SEEDS: ~ -0.45).
+K1 toy (p=2, a=1, b=1): H = 2*c*omega, (dH/d tau)/H^2 = +1/2 (q = -3/2), opposite sign to measurement!
+
+Exact theorem for the (p, a, b) family (L = (2*omega)^p, d omega/dt = c*alpha^a*omega^b, N = alpha/omega):
+  H(omega)          = c*omega**b*p*(1 - omega)**(a - 1)
+  (dH/d tau) / H^2  = (b - omega*(a - 1)/(1 - omega))/p  (where omega/alpha runs from 0 at start to +inf at end)
+  Acceleration condition d^2L/d tau^2 > 0  <==>  (dH/d tau)/H^2 > -1.
+
+Classification (for expanding p > 0):
+  1. a = 1 (K1): (dH/d tau)/H^2 = b/p = constant (+1/2 for p=2, b=1: super-accelerating at all times).
+     Why +1/2? Two causes: (i) a = 1 kills the -(a-1)*(omega/alpha) deceleration term, (ii) b = 1, p = 2 fixes b/p = +1/2.
+  2. a > 1, b >= 0: starts at b/p >= 0 (accelerating) and crosses below -1 later (accelerating -> decelerating: WRONG order).
+  3. a < 1: starts at b/p and grows toward +inf (crossing -1 from below ONLY if b/p < -1, i.e., b < -p < 0: singular rate at omega = 0!).
+  Verdict: NO regular (p > 0, b >= 0) member of the (p, a, b) family gives a decelerating-then-accelerating expansion history.

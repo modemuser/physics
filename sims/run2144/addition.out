@@ -1,0 +1,21 @@
+2 13440 240 0.233333 4.167e-03 dominant vectors kept 5 0.0s
+3 1260720 13440 0.091198 9.722e-04 dominant vectors kept 10 0.1s
+4 137813760 1260720 0.041538 3.800e-04 dominant vectors kept 20 0.1s
+5 17141798400 137813760 0.021528 1.731e-04 dominant vectors kept 35 0.2s
+6 2336327078400 17141798400 0.012225 8.970e-05 dominant vectors kept 31 0.2s
+7 341350907713200 2336327078400 0.007443 5.094e-05 dominant vectors kept 14 0.3s
+8 52662239747443200 341350907713200 0.004784 3.101e-05 dominant vectors kept 6 0.3s
+9 8487669918847875840 52662239747443200 0.003213 1.993e-05 dominant vectors kept 2 0.3s
+direct enumeration k = 1, 2, 3 agrees with the orbit count: {1: (240, 0), 2: (13440, 240), 3: (1260720, 13440)}
+a + b a root iff <a,b> = -1: True ; zero iff -2: True ; products from one root: {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+sample k=4 root 0.04135 (exact 0.04154) zero 0.000399 (exact 0.000380)
+sample k=5 root 0.02150 (exact 0.02153) zero 0.000216 (exact 0.000173)
+sample k=6 root 0.01211 (exact 0.01223) zero 0.000084 (exact 0.000090)
+sample k=7 root 0.00755 (exact 0.00744) zero 0.000055 (exact 0.000051)
+sample k=8 root 0.00489 (exact 0.00478) zero 0.000030 (exact 0.000031)
+sample k=9 root 0.00320 (exact 0.00321) zero 0.000013 (exact 0.000020)
+N4 share of all 241^4 configurations that give a root: 0.04237; mean-field iterate ends at 0.4246 -> 0.4246
+N4+ share of all 241^5 configurations that give a root: 0.02195; mean-field iterate ends at 0.3816 -> 0.3816
+N8 share of all 241^8 configurations that give a root: 0.00487; mean-field iterate ends at 0.4472 -> 0.1327
+N8+ share of all 241^9 configurations that give a root: 0.00327; mean-field iterate ends at 0.4370 -> 0.1055
+seconds 2.3445088863372803

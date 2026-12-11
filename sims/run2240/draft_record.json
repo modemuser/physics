@@ -1,0 +1,69 @@
+[
+ {
+  "title": "The time|space split of a chronon is the sum|difference split of the atom's pair: Re(chi1 conj chi2) = |chi1 + chi2|^2/4 - |chi1 - chi2|^2/4 is Fock's xi_4 in every gauge, and in the gauge chi1 = eta, chi2 = conj eta the sum is eta's time part and the difference its space part; after any Fock turn a right turn of the pair restores the gauge",
+  "statement": "Computed exactly (run 2240, split_exact.py, sympy). For any quaternions, |chi1 + chi2|^2/4 - |chi1 - chi2|^2/4 - Re(chi1 conj chi2) = 0 and Re((chi1 k) conj(chi2 k)) = |k|^2 Re(chi1 conj chi2). With chi1 = eta, chi2 = conj eta: (chi1 + chi2)/2 = eta_0, (chi1 - chi2)/2 = eta_vec, xi = chi1 conj chi2 = eta^2 (CRY-1995's plain square), so omega = eta_0^2 = |chi1 + chi2|^2/4 and alpha = |eta_vec|^2 = |chi1 - chi2|^2/4: the two channels of the event of two on the pair, u = omega - alpha = <chi1, chi2> = xi_4. After a Fock turn (g chi1, h chi2), k = sqrt(b a) conj(a) with a = g eta, b = eta conj(h) gives (g chi1 k, h chi2 k) = (eta', conj eta') with eta'^2 = g xi conj(h) (200 random cases, 8.9e-16). NEW relative to CRY-1995 (one chronon's time|space split), CRY-1996 (the pair; the plain square a gauge of it) and CRY-2003 (two squares agree on a gauge slice): the split that gives u is named on the pair, and it is the event of two's sum|difference.",
+  "open": "READING: that the atom's u = xi_4 is the modem's share u = omega - alpha of bits; this record moves it to the sum and difference channels of the event of two on the atom's pair of chronons, not further. The pair as the atom's momentum is CRY-1996's reading.",
+  "status": "computed",
+  "kind": "identity",
+  "see": [
+   "CRY-1995",
+   "CRY-1996",
+   "CRY-2003",
+   "CRY-2006",
+   "CRY-1583"
+  ]
+ },
+ {
+  "title": "The z1|z2 split of Fock's point is hydrogen's parabolic structure, not a gauge of the time|space split: Hopf's latitude |z1|^2 - |z2|^2 (z1 = xi_4 + i xi_z, z2 = xi_x + i xi_y) is fixed by L_z and the Runge-Lenz K_z, the level-2 and level-3 harmonics in that split are the parabolic (Stark) states, and in position space (Kustaanheimo-Stiefel) the split is the parabolic coordinates (r +- x)/2; no point turn of the one KS chronon is Runge-Lenz",
+  "statement": "Computed exactly (run 2240, sympy). L_z u_H = K_z u_H = 0, L_x u_H = 4 xi_y xi_z, K_x u_H = -4 xi_x xi_4; L_i xi_4 = 0, K_z xi_4 = -xi_z. z1, conj z1 have (L_z, K_z) charges (0, +-1), z2, conj z2 (+-1, 0); the nine entries of D^1(xi) (Sym^2 of M(xi), trace removed) are harmonic joint eigenfunctions. With q = z1 + z2 j, x = q i conj q (CRY-1990): |z1|^2 = (r + x_i)/2, |z2|^2 = (r - x_i)/2 exactly. Point turns of q keep r = |q|^2 (so none maps 2s to 2p); right j, k turns give fibre charge +-2 (on 2p_i the derivative flips sign under q -> q i: +0.5608 -> -0.5608), overlap 0 with every state of the atom; left turns are L. So the atom uses both splits for two jobs: time|space (= the pair's sum|difference) for the energy shell and the probability weight (xi_4 fixed by L, moved by K), z1|z2 for the parabolic labels (u_H fixed by L_z, K_z). NEW relative to CRY-1990, 1995, 2003 ('which split the atom uses is open'): answered as two splits with two jobs.",
+  "open": "That KS separates in parabolic coordinates and that the (L_z, A_z) eigenbasis is the parabolic basis is textbook (from memory). Only levels 2 and 3 checked as joint eigenfunctions.",
+  "status": "computed",
+  "kind": "identity",
+  "see": [
+   "CRY-1990",
+   "CRY-1995",
+   "CRY-1996",
+   "CRY-2003"
+  ]
+ },
+ {
+  "title": "On the machine the net's Runge-Lenz is the turn of Fock's sphere in the (xi_4, xi_z) plane: a quarter turn of the machine's 2s gives its 2p_z to 0.990 (0.994 at a common best p0) at a Bohr radius of 8 links, the same turn about x gives 0.0005; its parabolic states 2s +- 2p_z are z1 and conj z1 to 0.9998; K_z moves <xi_4> from 1/2 to 1/6 and leaves <|z1|^2 - |z2|^2> at 1/3",
+  "statement": "Computed in digits (run 2240, split_machine.py; run 2238's vectors, L = 256; one p0 = 1/(2 a_B) for both states). Overlap of Phi_2pz with Phi_2s turned a quarter in (xi_4, xi_z): 0.990 / -0.992 (two senses) at a_B = 8, 0.965 at 6, 0.790 at 4; at p0 = 1.025/(2 a_B): 0.994 / 0.995, 0.972, 0.809. Control turn in (xi_4, xi_x): |overlap| < 0.0011 at all a_B. Parabolic purity (the Fourier -i restored on the odd axis): 0.99986, 0.9995, 0.9996. Physical means (|phi|^2 d^3p) at a_B = 8, 6, 4: <xi_4> 2s 0.490, 0.474, 0.408 and 2p_z 0.160, 0.158, 0.148 (hydrogen 1/2, 1/6); <u_H> 2s 0.323, 0.304, 0.222 and 2p_z 0.334, 0.333, 0.332 (hydrogen 1/3, 1/3). In pair terms the turn is (g chi1, conj(g) chi2) with g about k; L_z is (g chi1, g chi2). NEW relative to CRY-2078 (the net's K_z joins 2s and 2p_z, 0.997): which turn of the sphere it is, and the parabolic states on the machine.",
+  "open": "n = 2 only, a_B <= 8, the 2s box-limited (share 0.980 at a_B = 8). The Runge-Lenz operator itself is Pauli's continuum form on the net's differences (CRY-2078), not derived from the walk.",
+  "status": "computed",
+  "kind": "computation",
+  "see": [
+   "CRY-2077",
+   "CRY-2078",
+   "CRY-1996",
+   "CRY-1997"
+  ]
+ },
+ {
+  "title": "Over every sl2 + sl2 inside E8 (189 characters of the 248, constructed root by root), one holon holds hydrogen's levels 1 to N together only for N <= 4, and no level above n = 7 ((3,3) three times); no sl2 + sl2 makes the 248 purely hydrogen's (j, j); the maxima are already reached inside so(16), so the ladder beyond n = 4 lives across holons whichever SO(4) the atom uses",
+  "statement": "Computed exactly over F_p (run 2240, e8_pairs.py; p = 2^31 - 1 and 2^31 - 19, two seeds, identical). E8 from its roots with Frenkel-Kac signs, Jacobi checked. Characteristics: dominant h with labels in {0,1,2} for which [e, f] = h is solvable for generic e in g_2: 69 nonzero + 0 = 70. Pairs: h1 dominant, h2 L-dominant in the Levi g_0(h1) with L-labels in {0,1,2}; filters (integrality; h2, h1 +- h2 among the 70 spectra; the 248 peels); then constructed (generic e1 in g_(2,0), f1 solved; generic e2 in g_(0,2) commuting with e1, f1; [e2, f2] = h2 solved with f2 in g_(0,-2) commuting with e1, f1; by Kostant a generic choice works iff any does). 232 constructions, 189 distinct 248 characters. Checks: the minimal sl2 pairs with exactly 44 classes (E7's nonzero nilpotent orbits); all 916 so(4)-in-so(16) embeddings (458 real 16-dimensional representations, both chiralities) realised. N (levels 1..N all present): 0: 41, 1: 87, 2: 29, 3: 25, 4: 7, >= 5: none. Largest single level 7 (indices (28, 28), CRY-1988's 16 = (3,0) + (0,3) + 2(0,0)); n = 6 once, n = 5 eight times. The four's so(4) is index (1, 1), CRY-1986 reproduced. NEW relative to CRY-1986, 1988, 2005, 2010 (the four's, Fock's and so(16)'s so(4) only): all of E8; nothing outside so(16) does better.",
+  "open": "Over F_p with random elements (false negatives need a measure-zero choice; two primes agree). Distinct characters counted, not conjugacy classes. 70 and 44 checked against the classification from memory. Which sl2 + sl2 is the atom's is still not identified; nothing ties the walk's Runge-Lenz to an embedding.",
+  "status": "computed",
+  "kind": "computation",
+  "see": [
+   "CRY-1986",
+   "CRY-1987",
+   "CRY-1988",
+   "CRY-2005",
+   "CRY-2010"
+  ]
+ },
+ {
+  "title": "The atom's momentum measure on the modem: d^3p = p0^3 psi^-3 dOmega_3 = p0^3 N^{3/2} dphi dOmega_2, so the probability on Fock's sphere is psi |Y|^2 with psi = 1 + u = 2 omega identically once xi_4 = u; at p = p0 the modem reads u = 0, alpha = omega, N = psi = 1; the virial theorem <p^2> = p0^2 is <N> = 1 for every state",
+  "statement": "By hand, each step 0 in sympy (run 2240, split_exact.py). With p/p0 = e^{-phi}, u = tanh phi: xi_4 = u, 1 + xi_4 = psi, N = (1 - u)/(1 + u) = e^{-2 phi} = p^2/p0^2, (p0^2 + p^2)/(2 p0) = p0/psi, dchi/dphi = -sech phi, d^3p = p0^3 psi^-3 dOmega_3 = p0^3 N^{3/2} dphi dOmega_2, dOmega_3 = (N psi^2)^{3/2} dphi dOmega_2, cos^2 theta = N psi^2; |phi|^2 d^3p = psi |Yhat|^2 dOmega_3 exactly for phi = 4 p0^{5/2}(p0^2 + p^2)^-2 Yhat. Since |Y|^2 is even in u, <N> = int (1 - u)|Y|^2 / int (1 + u)|Y|^2 = 1 (1s to 4f checked); <u> = 1/4, 1/2, 1/6, 1/2, 3/8, 1/8 (1s to 3d), 1/2, 13/30, 1/10 (4s, 4p, 4f). Machine (exact on the net, <f, -Delta_net f>/p0^2, p0 = sqrt(-2ME_net), a_B = 4, 6, 8): 1s 2.49, 1.41, 1.18; 2s 1.96, 1.24, 1.10; 2p_z 1.039, 1.017, 1.012 (the s excess is the contact spike's tail at u -> -1). NEW relative to CRY-2079 (weight 1 + xi_4 by hand, 2 omega a reading) and CRY-1989 (levels as shifts by ln n): the measure in the modem's (phi, N, psi), the weight as psi identically, the virial theorem as the mean clock one.",
+  "open": "A theorem only given u := xi_4; that it is the modem's u of bits is the reading of CRY-1995 (located by the record on the pair's sum|difference). psi = 2 omega and N = e^{-2 phi} are Lean (CRY-1583); the measure steps are by hand. <N> = 1 is the virial theorem rewritten.",
+  "status": "computed",
+  "kind": "identity",
+  "see": [
+   "CRY-2079",
+   "CRY-1583",
+   "CRY-1989",
+   "CRY-2077"
+  ]
+ }
+]

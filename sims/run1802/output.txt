@@ -1,0 +1,172 @@
+Q = T3 + Y as vectors: exact.
+{'Q': '4/3', 'T3': '1/2', 'Y': '5/6', 'T3.Y': '0', 'Y.n1': '0', 'Y.n2': '0', 'Y.n3': '0', 'T3.n1': '0', 'T3.n3': '0', 'Q.n1': '0', 'Q.n3': '0'}
+Z = T3 - (<T3,Q>/|Q|^2) Q ; <T3,Q>/|Q|^2 = 3/8  |Z|^2 = 5/16  <Z,Q> = 0  sin^2 (=<T3,Q>/|Q|^2) as T3^2/Q^2 = 3/8
+room roots (neutral under colour, weak, Y): 20
+rank of room span: 4 ; rank of SM four (n1,n3,Q,Z): 4 ; together: 8
+all 240: photon + Z + colour + room = 2 exactly (room = projection on the span of the 20 neutral roots): OK
+copy-1 roots: e_L (1, 1, 2, 3, 2, 1, 0, 0) e^c (0, 0, 0, 0, 1, 1, 0, 0) nu_L (1, 2, 2, 3, 2, 1, 0, 0) nu^c (0, 0, 0, 0, 0, 1, 0, 0)
+mass pi(e_L) == e^c: True  pi(nu)==nu^c: True
+carriers (copy 1 -> i): {2: (0, 0, 0, 0, 0, 0, 1, 0), 3: (0, 0, 0, 0, 0, 0, 1, 1), 4: (-2, -3, -4, -6, -5, -4, -2, -1)}
+
+== 1. H_alpha = alpha (coroot = root, |alpha|^2 = 2): squared components (add to 2) ==
+  e_L                  Q=-1    2T3=-1 Y=-1/2   photon 3/4  Z 1/20  colour 0  room 6/5
+  e^c                  Q=1     2T3=0  Y=1      photon 3/4  Z 9/20  colour 0  room 4/5
+  nu_L                 Q=0     2T3=1  Y=-1/2   photon 0  Z 4/5  colour 0  room 6/5
+  nu^c                 Q=0     2T3=0  Y=0      photon 0  Z 0  colour 0  room 2
+  d (colour (1,0))     Q=-1/3  2T3=-1 Y=1/6    photon 1/12  Z 9/20  colour 2/3  room 4/5
+  u (colour (1,0))     Q=2/3   2T3=1  Y=1/6    photon 1/3  Z 1/5  colour 2/3  room 4/5
+census over 240 roots: (Q, photon, Z, colour, room) -> count
+    ('-1', '3/4', '1/20', '0', '6/5') 10
+    ('-1', '3/4', '5/4', '0', '0') 1
+    ('-1', '3/4', '9/20', '0', '4/5') 5
+    ('-1/3', '1/12', '1/20', '2/3', '6/5') 30
+    ('-1/3', '1/12', '5/4', '2/3', '0') 3
+    ('-1/3', '1/12', '9/20', '2/3', '4/5') 15
+    ('-2/3', '1/3', '1/5', '2/3', '4/5') 30
+    ('-4/3', '4/3', '0', '2/3', '0') 3
+    ('0', '0', '0', '0', '2') 20
+    ('0', '0', '0', '2', '0') 6
+    ('0', '0', '4/5', '0', '6/5') 20
+    ('1', '3/4', '1/20', '0', '6/5') 10
+    ('1', '3/4', '5/4', '0', '0') 1
+    ('1', '3/4', '9/20', '0', '4/5') 5
+    ('1/3', '1/12', '1/20', '2/3', '6/5') 30
+    ('1/3', '1/12', '5/4', '2/3', '0') 3
+    ('1/3', '1/12', '9/20', '2/3', '4/5') 15
+    ('2/3', '1/3', '1/5', '2/3', '4/5') 30
+    ('4/3', '4/3', '0', '2/3', '0') 3
+photon component^2 = Q(alpha)^2/|Q|^2 for all 240: True ; |Q|^2 = 4/3
+   share of 2 at charge 1 : 3/8
+   share of 2 at charge 2/3 : 1/6
+   share of 2 at charge 1/3 : 1/24
+   share of 2 at charge 4/3 : 2/3
+   e_L copy 2: shares ['3/4', '1/20', '0', '6/5']
+   e_L copy 3: shares ['3/4', '1/20', '0', '6/5']
+   e_L copy 4: shares ['3/4', '1/20', '0', '6/5']
+   e^c copy 2: shares ['3/4', '9/20', '0', '4/5']
+   e^c copy 3: shares ['3/4', '9/20', '0', '4/5']
+   e^c copy 4: shares ['3/4', '9/20', '0', '4/5']
+   nu_L copy 2: shares ['0', '4/5', '0', '6/5']
+   nu_L copy 3: shares ['0', '4/5', '0', '6/5']
+   nu_L copy 4: shares ['0', '4/5', '0', '6/5']
+   nu^c copy 2: shares ['0', '0', '0', '2']
+   nu^c copy 3: shares ['0', '0', '0', '2']
+   nu^c copy 4: shares ['0', '0', '0', '2']
+
+== 2. meetings among {e_L, e^c, -e_L, -e^c} in the four copies (and mirror copies) ==
+pairs 136 sums that are roots 48 zero sums 8
+  within copy 1: e_L[1]   + e_L[1]   ip= 2 norm2= 8 root=False 
+  within copy 1: e_L[1]   + -e_L[1]  ip=-2 norm2= 0 root=False (zero)
+  within copy 1: e_L[1]   + e^c[1]   ip= 0 norm2= 4 root=False 
+  within copy 1: e_L[1]   + -e^c[1]  ip= 0 norm2= 4 root=False 
+  within copy 1: -e_L[1]  + -e_L[1]  ip= 2 norm2= 8 root=False 
+  within copy 1: -e_L[1]  + e^c[1]   ip= 0 norm2= 4 root=False 
+  within copy 1: -e_L[1]  + -e^c[1]  ip= 0 norm2= 4 root=False 
+  within copy 1: e^c[1]   + e^c[1]   ip= 2 norm2= 8 root=False 
+  within copy 1: e^c[1]   + -e^c[1]  ip=-2 norm2= 0 root=False (zero)
+  within copy 1: -e^c[1]  + -e^c[1]  ip= 2 norm2= 8 root=False 
+  --- all root sums, grouped by kind of sum ---
+   room root (neutral) 24 ['e_L[1]+-e_L[2]', 'e_L[1]+-e_L[3]', 'e_L[1]+-e_L[4]', '-e_L[1]+e_L[2]', '-e_L[1]+e_L[3]', '-e_L[1]+e_L[4]', 'e^c[1]+-e^c[2]', 'e^c[1]+-e^c[3]']
+   Higgs-shaped (colourless weak doublet, |Y|=1/2) 24 ['e_L[1]+e^c[2]', 'e_L[1]+e^c[3]', 'e_L[1]+e^c[4]', '-e_L[1]+-e^c[2]', '-e_L[1]+-e^c[3]', '-e_L[1]+-e^c[4]', 'e^c[1]+e_L[2]', 'e^c[1]+e_L[3]']
+  --- full list of sums that are roots ---
+   e_L[1]    + -e_L[2]   ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 7
+   e_L[1]    + e^c[2]    ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=-1 Y=1/2 col=(0, 0) storey 7
+   e_L[1]    + -e_L[3]   ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   e_L[1]    + e^c[3]    ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=-1 Y=1/2 col=(0, 0) storey 8
+   e_L[1]    + -e_L[4]   ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   e_L[1]    + e^c[4]    ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=-1 Y=1/2 col=(0, 0) storey 8
+   -e_L[1]   + e_L[2]    ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 7
+   -e_L[1]   + -e^c[2]   ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=1 Y=-1/2 col=(0, 0) storey 7
+   -e_L[1]   + e_L[3]    ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   -e_L[1]   + -e^c[3]   ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=1 Y=-1/2 col=(0, 0) storey 8
+   -e_L[1]   + e_L[4]    ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   -e_L[1]   + -e^c[4]   ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=1 Y=-1/2 col=(0, 0) storey 8
+   e^c[1]    + e_L[2]    ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=-1 Y=1/2 col=(0, 0) storey 7
+   e^c[1]    + -e^c[2]   ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 7
+   e^c[1]    + e_L[3]    ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=-1 Y=1/2 col=(0, 0) storey 8
+   e^c[1]    + -e^c[3]   ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   e^c[1]    + e_L[4]    ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=-1 Y=1/2 col=(0, 0) storey 8
+   e^c[1]    + -e^c[4]   ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   -e^c[1]   + -e_L[2]   ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=1 Y=-1/2 col=(0, 0) storey 7
+   -e^c[1]   + e^c[2]    ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 7
+   -e^c[1]   + -e_L[3]   ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=1 Y=-1/2 col=(0, 0) storey 8
+   -e^c[1]   + e^c[3]    ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   -e^c[1]   + -e_L[4]   ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=1 Y=-1/2 col=(0, 0) storey 8
+   -e^c[1]   + e^c[4]    ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   e_L[2]    + -e_L[3]   ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   e_L[2]    + e^c[3]    ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=-1 Y=1/2 col=(0, 0) storey 8
+   e_L[2]    + -e_L[4]   ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   e_L[2]    + e^c[4]    ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=-1 Y=1/2 col=(0, 0) storey 8
+   -e_L[2]   + e_L[3]    ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   -e_L[2]   + -e^c[3]   ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=1 Y=-1/2 col=(0, 0) storey 8
+   -e_L[2]   + e_L[4]    ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   -e_L[2]   + -e^c[4]   ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=1 Y=-1/2 col=(0, 0) storey 8
+   e^c[2]    + e_L[3]    ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=-1 Y=1/2 col=(0, 0) storey 8
+   e^c[2]    + -e^c[3]   ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   e^c[2]    + e_L[4]    ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=-1 Y=1/2 col=(0, 0) storey 8
+   e^c[2]    + -e^c[4]   ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   -e^c[2]   + -e_L[3]   ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=1 Y=-1/2 col=(0, 0) storey 8
+   -e^c[2]   + e^c[3]    ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   -e^c[2]   + -e_L[4]   ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=1 Y=-1/2 col=(0, 0) storey 8
+   -e^c[2]   + e^c[4]    ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   e_L[3]    + -e_L[4]   ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   e_L[3]    + e^c[4]    ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=-1 Y=1/2 col=(0, 0) storey 7
+   -e_L[3]   + e_L[4]    ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   -e_L[3]   + -e^c[4]   ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=1 Y=-1/2 col=(0, 0) storey 7
+   e^c[3]    + e_L[4]    ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=-1 Y=1/2 col=(0, 0) storey 7
+   e^c[3]    + -e^c[4]   ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+   -e^c[3]   + -e_L[4]   ip=-1 -> Higgs-shaped (colourless weak doublet, |Y|=1/2) Q=0 2T3=1 Y=-1/2 col=(0, 0) storey 7
+   -e^c[3]   + e^c[4]    ip=-1 -> room root (neutral) Q=0 2T3=0 Y=0 col=(0, 0) storey 8
+  --- inner products between particle and anti in each pair of copies (e_L[i] vs e_L[j], e_L[i] vs e^c[j]) ---
+   e_L e_L [[2, 1, 1, 1], [1, 2, 1, 1], [1, 1, 2, 1], [1, 1, 1, 2]]
+   e_L e^c [[0, -1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, -1], [-1, -1, -1, 0]]
+  e_L + (-e_L) = (0, 0, 0, 0, 0, 0, 0, 0) (zero): bracket [E_a, E_-a] = H_a, shares: {'photon': '3/4', 'Z': '1/20', 'colour': '0', 'room': '6/5'}
+
+== 3. emission: [H, E_alpha] = alpha(H) E_alpha; H = Q/|Q| (unit photon direction) ==
+   e_L   alpha(H_unit) = Q/|Q| = -1 / sqrt(4/3)  (squared 3/4)
+   e^c   alpha(H_unit) = Q/|Q| = 1 / sqrt(4/3)  (squared 3/4)
+   nu_L  alpha(H_unit) = Q/|Q| = 0 / sqrt(4/3)  (squared 0)
+   nu^c  alpha(H_unit) = Q/|Q| = 0 / sqrt(4/3)  (squared 0)
+   run 1791 w_Q square on the slots: 3/9 + 1 = 4/3 ; here |Q|^2 = 4/3  -> same vector, and q = <alpha, w_Q> = Q(alpha); unit H differs by |Q| = sqrt(4/3)
+   |Q| census (240 roots): {'0': 46, '1/3': 96, '2/3': 60, '1': 32, '4/3': 6}
+
+== 4. W roots (+- node 2) acting on the sixteen (copy 1 and namesakes) ==
+  W roots: [(0, 1, 0, 0, 0, 0, 0, 0), (0, -1, 0, 0, 0, 0, 0, 0)]  pair with Q, Y: [(Fraction(1, 1), Fraction(0, 1)), (Fraction(-1, 1), Fraction(0, 1))]
+  copy 1: d    colour (-1, 1) + (+n2) -> u in copy 1
+  copy 1: d    colour (0, -1) + (+n2) -> u in copy 1
+  copy 1: d    colour (1, 0) + (+n2) -> u in copy 1
+  copy 1: e    colour (0, 0) + (+n2) -> nu in copy 1
+  copy 1: nu   colour (0, 0) + (-n2) -> e in copy 1
+  copy 1: u    colour (-1, 1) + (-n2) -> d in copy 1
+  copy 1: u    colour (0, -1) + (-n2) -> d in copy 1
+  copy 1: u    colour (1, 0) + (-n2) -> d in copy 1
+  same action in all four copies (target = same-name partner in same copy): True
+  inert under both W roots (copy 1): ['d^c(-1, 0)', 'd^c(0, 1)', 'd^c(1, -1)', 'e^c(0, 0)', 'nu^c(0, 0)', 'u^c(-1, 0)', 'u^c(0, 1)', 'u^c(1, -1)']
+  e_L + n2 == nu_L : True ; nu_L - n2 == e_L: True ; e_L - n2 root? False
+  e^c + (root outside copy 1) staying in copy 1: Counter({('d', 'leptoquark-type gauge (3,2)_{5/6}'): 3, ('u', 'leptoquark-type gauge (3,2)_{5/6}'): 3, ('d^c', 'other outside copies'): 3, ('nu^c', 'other outside copies'): 1})
+  e_L + (root outside copy 1) staying in copy 1: Counter({('d^c', 'leptoquark-type gauge (3,2)_{5/6}'): 3, ('d', 'other outside copies'): 3, ('u^c', 'other outside copies'): 3, ('nu', 'W root'): 1})
+  all roots r with e_L + r a root: Counter({'in copy/mirror': 28, 'other outside copies': 15, 'Higgs-shaped (colourless weak doublet, |Y|=1/2)': 6, 'leptoquark-type gauge (3,2)_{5/6}': 3, 'room root (neutral)': 3, 'W root': 1})
+  e_L + (-nu_L) = (0, -1, 0, 0, 0, 0, 0, 0) = -n2: True
+  labels of every root r with e_L + r a root (outside the four sixteens' roots), grouped:
+     ('Higgs-shaped (colourless weak doublet, |Y|=1/2)', '(0, 0)', 1, '-1/2', '0', 7, 'bar e^c') 1
+     ('Higgs-shaped (colourless weak doublet, |Y|=1/2)', '(0, 0)', 1, '-1/2', '0', 8, 'bar e^c') 2
+     ('Higgs-shaped (colourless weak doublet, |Y|=1/2)', '(0, 0)', 1, '1/2', '1', 7, 'bar nu^c') 1
+     ('Higgs-shaped (colourless weak doublet, |Y|=1/2)', '(0, 0)', 1, '1/2', '1', 8, 'bar nu^c') 2
+     ('W root', '(0, 0)', 2, '0', '1', 2, 'nu') 1
+     ('leptoquark-type gauge (3,2)_{5/6}', '(-1, 0)', 1, '5/6', '4/3', 4, 'd^c') 1
+     ('leptoquark-type gauge (3,2)_{5/6}', '(0, 1)', 1, '5/6', '4/3', 4, 'd^c') 1
+     ('leptoquark-type gauge (3,2)_{5/6}', '(1, -1)', 1, '5/6', '4/3', 4, 'd^c') 1
+     ('other outside copies', '(-1, 0)', 0, '1/3', '1/3', 7, 'bar u') 1
+     ('other outside copies', '(-1, 0)', 0, '1/3', '1/3', 8, 'bar u') 2
+     ('other outside copies', '(-1, 0)', 1, '-1/6', '1/3', 5, 'u^c') 1
+     ('other outside copies', '(-1, 1)', 0, '2/3', '2/3', 5, 'd') 1
+     ('other outside copies', '(0, -1)', 0, '2/3', '2/3', 5, 'd') 1
+     ('other outside copies', '(0, 1)', 0, '1/3', '1/3', 7, 'bar u') 1
+     ('other outside copies', '(0, 1)', 0, '1/3', '1/3', 8, 'bar u') 2
+     ('other outside copies', '(0, 1)', 1, '-1/6', '1/3', 5, 'u^c') 1
+     ('other outside copies', '(1, -1)', 0, '1/3', '1/3', 7, 'bar u') 1
+     ('other outside copies', '(1, -1)', 0, '1/3', '1/3', 8, 'bar u') 2
+     ('other outside copies', '(1, -1)', 1, '-1/6', '1/3', 5, 'u^c') 1
+     ('other outside copies', '(1, 0)', 0, '2/3', '2/3', 5, 'd') 1
+     ('room root (neutral)', '(0, 0)', 0, '0', '0', 7, 'e') 1
+     ('room root (neutral)', '(0, 0)', 0, '0', '0', 8, 'e') 2

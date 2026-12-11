@@ -1,0 +1,147 @@
+======================================================================
+PART 1. Where seven lives: E_n for n = 8..12 from the Cartan matrix of the diagram (arms 2, 3, n-3 at the hub, node 4)
+E8: det Gram 1; hub-less turn H_8 (reflections [2, 3, 5, 1, 6, 7, 8]): order 30; charpoly factors [('lambda - 1', 1), ('lambda + 1', 1), ('lambda**2 + lambda + 1', 1), ('lambda**4 + lambda**3 + lambda**2 + lambda + 1', 1)]; fixed vectors (coords, norm): [([10, 15, 20, 30, 24, 18, 12, 6], 30)]
+   long arm: A_4 on nodes 5..8 permutes 5 vectors = 5 (E8's A4, nodes 5..8) + 0 displaced (nodes 9..8); clock of 5
+E9: det Gram 0; hub-less turn H_9 (reflections [2, 3, 5, 1, 6, 7, 8, 9]): order 6; charpoly factors [('lambda - 1', 1), ('lambda + 1', 2), ('lambda**2 - lambda + 1', 1), ('lambda**2 + lambda + 1', 2)]; fixed vectors (coords, norm): [([2, 3, 4, 6, 5, 4, 3, 2, 1], 0)]
+   long arm: A_5 on nodes 5..9 permutes 6 vectors = 5 (E8's A4, nodes 5..8) + 1 displaced (nodes 9..9); clock of 6
+E10: det Gram -1; hub-less turn H_10 (reflections [2, 3, 5, 1, 6, 7, 8, 9, 10]): order 42; charpoly factors [('lambda - 1', 1), ('lambda + 1', 1), ('lambda**2 + lambda + 1', 1), ('lambda**6 + lambda**5 + lambda**4 + lambda**3 + lambda**2 + lambda + 1', 1)]; fixed vectors (coords, norm): [([14, 21, 28, 42, 36, 30, 24, 18, 12, 6], -42)]
+   long arm: A_6 on nodes 5..10 permutes 7 vectors = 5 (E8's A4, nodes 5..8) + 2 displaced (nodes 9..10); clock of 7
+E11: det Gram -2; hub-less turn H_11 (reflections [2, 3, 5, 1, 6, 7, 8, 9, 10, 11]): order 24; charpoly factors [('lambda - 1', 1), ('lambda + 1', 2), ('lambda**2 + 1', 1), ('lambda**2 + lambda + 1', 1), ('lambda**4 + 1', 1)]; fixed vectors (coords, norm): [([8, 12, 16, 24, 21, 18, 15, 12, 9, 6, 3], -24)]
+   long arm: A_7 on nodes 5..11 permutes 8 vectors = 5 (E8's A4, nodes 5..8) + 3 displaced (nodes 9..11); clock of 8
+E12: det Gram -3; hub-less turn H_12 (reflections [2, 3, 5, 1, 6, 7, 8, 9, 10, 11, 12]): order 18; charpoly factors [('lambda - 1', 1), ('lambda + 1', 1), ('lambda**2 + lambda + 1', 2), ('lambda**6 + lambda**3 + 1', 1)]; fixed vectors (coords, norm): [([6, 9, 12, 18, 16, 14, 12, 10, 8, 6, 4, 2], -18)]
+   long arm: A_8 on nodes 5..12 permutes 9 vectors = 5 (E8's A4, nodes 5..8) + 4 displaced (nodes 9..12); clock of 9
+
+E10 in detail: H_10 = [2, 3, 5, 1, 6, 7, 8, 9, 10]
+H_10 on the 240 roots of E8: images all norm 2 (real roots of E10); images still in E8: 126; outside: 114
+   (coord 9, coord 10) of the images outside E8: {(-1, -1): 56, (1, 1): 56, (-2, -2): 1, (2, 2): 1} ... distinct 4
+   roots of E8 fixed by H_10: 0
+   the staying roots span rank 7 ; example [(-1, 0, 0, 0, 0, 0, 0, 0), (1, 0, 0, 0, 0, 0, 0, 0), (0, -1, 0, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0, 0)]
+   H_10^2 (order 21): roots of E8 kept in E8: 72
+   H_10^3 (order 14): roots of E8 kept in E8: 72
+   H_10^6 (order 7): roots of E8 kept in E8: 126
+   H_10^7 (order 6): roots of E8 kept in E8: 240
+   H_10^14 (order 3): roots of E8 kept in E8: 240
+   H_10^21 (order 2): roots of E8 kept in E8: 240
+seven objects eps_a (A6 weights, the orbit of -w1): Gram = delta_ab - 1/7: True
+H_10 on the seven objects (index -> index): [6, 0, 1, 2, 3, 4, 5] (None = not an object: A1 and A2 factors act on them too)
+Coxeter element of A6 (nodes 5..10, the part of H_10 that cycles):  [6, 0, 1, 2, 3, 4, 5] = a 7-cycle: [((7, 1), 1)]
+delta = (2,3,4,6,5,4,3,2,1,0) = theta + alpha_9 (null, <delta,alpha_i> = 0 for i <= 9); delta' = delta + alpha_10: norm 0 ; <delta,delta'> = -1 (E10 = E8 + U, U the null pair)
+   eps_1 = sum c_i alpha_i (i<=8) + c_d delta + c_d' delta':  7 c = [4, 6, 8, 12, 4, 3, 2, 1, -1, -1]
+   eps_2 = sum c_i alpha_i (i<=8) + c_d delta + c_d' delta':  7 c = [4, 6, 8, 12, 11, 3, 2, 1, -1, -1]
+   eps_3 = sum c_i alpha_i (i<=8) + c_d delta + c_d' delta':  7 c = [4, 6, 8, 12, 11, 10, 2, 1, -1, -1]
+   eps_4 = sum c_i alpha_i (i<=8) + c_d delta + c_d' delta':  7 c = [4, 6, 8, 12, 11, 10, 9, 1, -1, -1]
+   eps_5 = sum c_i alpha_i (i<=8) + c_d delta + c_d' delta':  7 c = [4, 6, 8, 12, 11, 10, 9, 8, -1, -1]
+   eps_6 = sum c_i alpha_i (i<=8) + c_d delta + c_d' delta':  7 c = [-10, -15, -20, -30, -24, -18, -12, -6, 6, -1]
+   eps_7 = sum c_i alpha_i (i<=8) + c_d delta + c_d' delta':  7 c = [-10, -15, -20, -30, -24, -18, -12, -6, -1, 6]
+   differences: eps_{a+1} - eps_a = alpha_{4+a}: a = 1..4 are simple roots of E8; a = 5: alpha_9 = delta - theta; a = 6: alpha_10 = delta' - delta.  So eps_6 = eps_5 + delta - theta, eps_7 = eps_5 - theta + delta'.
+pairs (a<b) with eps_a - eps_b inside E8: 10 of 21 (= C(5,2) = 10 expected: the five of E8's A4 are mutually E8; the other two are displaced)
+
+full turn W_10 (all ten reflections, outward order): charpoly x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1; equals Lehmer's polynomial (from memory) x^10+x^9-x^7-x^6-x^5-x^4-x^3+x+1: True; largest |eigenvalue| 1.176281
+   full turn at E9: charpoly (x - 1)**2*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1); largest |eigenvalue| 1.000000
+   full turn at E11: charpoly (x + 1)*(x**10 - x**7 - x**5 - x**3 + 1); largest |eigenvalue| 1.230391
+   full turn at E12: charpoly (x**2 + x + 1)*(x**10 - x**8 - x**5 - x**2 + 1); largest |eigenvalue| 1.261231
+======================================================================
+PART 2. Elements of order 7 in W(E8) and W(E7)
+g8 = s2 s4 s5 s6 s7 s8 (A6 chain 2-4-5-6-7-8) in W(E8): order 7; cycle type on the 240 roots {1: 2, 7: 34}; fixed roots 2; fixed space dim 2; charpoly (x - 1)**2*(x**6 + x**5 + x**4 + x**3 + x**2 + x + 1)
+g7 = s1 s3 s4 s5 s6 s7 (A6 chain 1-3-4-5-6-7) in W(E7): order 7; cycle type on the 240 roots {1: 2, 7: 34}; fixed roots 2; fixed space dim 2; charpoly (x - 1)**2*(x**6 + x**5 + x**4 + x**3 + x**2 + x + 1)
+   on the 126 roots of E7: {7: 18} (cycle type counted over cycles starting in E7)
+   fixed roots of g8 (orthogonal to the A6): 2 ; they form a root system of rank 1
+orders of the turns used: W 30, H 30, W_7 12, H_7 12, W_6 6, H_6 6, E9 hub-less 6: no power of any has order 7 (none has 7 | order): g8, g7 are powers of none of them. In E10: H_10^6 has order 7 (part 1).
+|W(E8)| = 696729600
+|C_W(E8)(g8)| = 28
+|W(E7)| = 2903040 ; |C_W(E7)(g7)| = 14
+   class size in W(E8) = 24883200; with Sylow: the 7-Sylow is cyclic, normaliser/centraliser = C_6 (rational group)
+random elements of W(E8) with 7 | order: cycle types of their 7-parts: {((1, 2), (7, 34)): 486}
+random elements of W(E7):  {((1, 2), (7, 34)): 316}
+
+Labels: rings of seven of g8 (representative) and 1500 conjugates; reading A (kinds of the tick's frame, places) and B (old labels: class/name, copy)
+representative g8: {'n_rings': 34, 'fixed': 2, 'kinds_per_ringA': {4: 6, 6: 26, 5: 2}, 'matter_rings_A': 6, 'places_per_matter_ringA': {4: 2, 5: 4}, 'matter_rings_B': 0, 'cb': {}}
+  kinds on the rings (A): {'L': 20, 'Q': 30, 'Qbar': 30, 'e^c': 5, 'Lbar': 20, 'ebar': 5, 'u^c': 15, 'dbar': 29, 'nu^c/singlet': 20, 'd^c': 29, 'ubar(u)': 15, 'X': 12, 'gluon': 6, 'W': 2}
+  classes on the rings (B): {'W_boson': 2, 'matter:u': 12, 'room_carrier': 12, 'matter:-nu^c': 4, 'other_triplet_or_10_6': 56, 'leptoquark_3_2': 12, 'matter:-u': 12, 'matter:nu^c': 4, 'gluon': 4, 'matter:-d': 12, 'matter:-d^c': 12, 'matter:d': 12, 'matter:d^c': 12, 'matter:-u^c': 12, 'matter:-e^c': 4, 'matter:u^c': 12, 'matter:e^c': 4, 'matter:nu': 4, 'matter:-nu': 4, 'matter:-e': 4, 'Higgs_10_6': 24, 'matter:e': 4}
+  bits: <root, closing root> over each ring: number of zero entries z in the ring (alpha share z/7, omega share (7-z)/7): {'alpha4:z=1': 2, 'alpha4:z=3': 18, 'alpha4:z=4': 2, 'alpha4:z=5': 12, 'gamma:z=1': 2, 'gamma:z=2': 6, 'gamma:z=3': 8, 'gamma:z=4': 8, 'gamma:z=5': 6, 'gamma:z=6': 4, 'theta:z=0': 2, 'theta:z=1': 4, 'theta:z=3': 10, 'theta:z=5': 18}
+1500 conjugates: total 7-rings 51000 ; of them all-matter in A 11976 ; all-matter in B 290
+  kinds (A) ever on a ring of seven: ['L', 'Lbar', 'Q', 'Qbar', 'W', 'X', 'd^c', 'dbar', 'e^c', 'ebar', 'gluon', 'nu^c/singlet', 'u^c', 'ubar(u)']
+  classes (B) ever on a ring of seven: ['Higgs_10_6', 'W_boson', 'gluon', 'leptoquark_3_2', 'matter:-d', 'matter:-d^c', 'matter:-e', 'matter:-e^c', 'matter:-nu', 'matter:-nu^c', 'matter:-u', 'matter:-u^c', 'matter:d', 'matter:d^c', 'matter:e', 'matter:e^c', 'matter:nu', 'matter:nu^c', 'matter:u', 'matter:u^c', 'other_triplet_or_10_6', 'room_carrier']
+  distinct kinds per ring (A): {6: 19618, 5: 20228, 7: 4058, 4: 6474, 3: 618, 2: 4}
+  places touched per all-matter ring (A): {5: 8698, 4: 3192, 3: 86}
+  (number of copies, number of names) per all-matter ring (B): {(4, 7): 152, (4, 6): 70, (4, 5): 58, (4, 4): 10}
+  zeros z in the ring pattern, per closing root: {'theta': {5: 26292, 3: 13946, 1: 5772, 0: 2992, 4: 1126, 2: 648, 6: 224}, 'gamma': {5: 8244, 2: 6552, 4: 16432, 0: 404, 6: 4038, 1: 1602, 3: 13728}, 'alpha4': {5: 11574, 3: 17114, 4: 12238, 1: 1166, 2: 5418, 6: 2028, 7: 774, 0: 688}}
+======================================================================
+PART 3. Do clocks of seven braid?  a b a = b a b for conjugates of a = g8 (all of the one class)
+E8 order 7: 200000 random conjugates b (half by words of length <= 8, half by 40): a b a = b a b for 438 (3 s)
+   group <a,b>: {'order': 168, 'orders': {1: 1, 2: 21, 3: 56, 4: 42, 7: 48}, 'centre': 1, 'derived': 168} x 216
+   group <a,b>: {'order': 1344, 'orders': {1: 1, 2: 91, 3: 224, 4: 84, 6: 224, 7: 384, 8: 336}, 'centre': 1, 'derived': 1344} x 84
+   for the first hit: b^-1 also braids with a: see group above
+
+E10: clocks of the hub-less turn H_10 (order 42): a = H^6 (7), H^14 (3), H^21 (2) with conjugates b = M a M^-1, M a word in the ten reflections
+   p=7: s_4 a s_4 braids with a: False
+   p=7: 109 of 120000 short-word conjugates braid with a
+   p=7: orders of <a,b> over the first 40 hits: {168: 40}
+   p=3: s_4 a s_4 braids with a: False
+   p=3: 17167 of 120000 short-word conjugates braid with a
+   p=3: orders of <a,b> over the first 40 hits: {12: 40}
+   p=2: s_4 a s_4 braids with a: True
+   p=2: 39779 of 120000 short-word conjugates braid with a
+   p=2: orders of <a,b> over the first 40 hits: {6: 40}
+======================================================================
+PART 4a. Three, five, seven together (E8, on the 240 roots; abstractly in S_8)
+orders: 3 5 7 ; cycle types on 240: {1: 72, 3: 56} {1: 20, 5: 44} {1: 2, 7: 34}
+same cycle types as the A2, A4, A6 Coxeter elements (3-, 5-, 7-cycles of S_8 = W(A7), A7 = nodes 1,3,4,5,6,7,8): True True True
+charpolys equal as well: True True True
+   <W7^4, W^6>: order 60 (index 11612160 in W(E8))
+   <W7^4, g7>: order 348364800 (index 2 in W(E8))
+   <W^6, g7>: order 348364800 (index 2 in W(E8))
+   <W7^4, W^6, g7>: order 348364800 (index 2 in W(E8))
+   <W7^4, W^6, g'> over 150 random conjugates g' of g7: orders {1451520: 8, 2580480: 1, 348364800: 141} (minimum is a lower bound of what a common smaller set would give)
+S_8 on the eight objects (nodes 1,3,4,5,6,7,8 swap neighbours): 3-cycle (0 1 2), 5-cycle (3..7), 7-cycle (0..6 fixing 7):
+   <3,5> in S_8: order 15 (A_8 = 20160, S_8 = 40320), transitive False
+   <3,7> in S_8: order 2520 (A_8 = 20160, S_8 = 40320), transitive False
+   <5,7> in S_8: order 20160 (A_8 = 20160, S_8 = 40320), transitive True
+   <3,5,7> in S_8: order 20160 (A_8 = 20160, S_8 = 40320), transitive True
+   the same three words as permutations of the 240 roots generate a group of order 20160
+on the five places: S_5 has order 120, not divisible by 7: no element of order 7 acts (so the places carry only 3 and 5 and 2, 4 = the storeys' 2, 3 and the pentagon).
+row of seven (CRY-852, S_7): family cycle (E1 E2 E3), 7-cycle of nodes 7..12, 5-cycle: <3,7> order 2520 = A_7 (2520) by Jordan: transitive of prime degree with a 3-cycle; <3,5,7> order 2520
+======================================================================
+PART 4b. Rungs of run 1875 (tick's frame, V0, reading A) against the link graph; machinery copied from run 1875's shape.py
+tables over all 1023 link sets: up values {99: 7110, 1: 10240, 3: 7335, 5: 830, 7: 60} ; down values {99: 15690, 1: 15360, 3: 16990, 5: 2870, 7: 240} ; down == lepton: True
+RULE 1: rung = length of the shortest ODD walk in the link graph between the two places of the needed link (up: {p,q}, with p = q the shortest odd closed walk through p; down, p not in T: Tc = places outside {p} + T). Mismatches: {'up': '0 of 25575', 'down, p not in T': '0 of 30690'}
+RULE 2: rung = least sum of |c_l| with sum_l c_l (e_i + e_j) = t, over the links l = {i,j} in S (a walk with alternating signs; steps +-(e_i+e_j) in Z^5), target t = e_p + e_q (up) and t = (1,1,1,1,1) - e_p - e_T1 - e_T2 (down and lepton; for p in T this is e_R-sum - e_p, R = the three places outside T). No root condition is imposed. Mismatches: {'up': '0 of 25575', 'down, p in T': '0 of 20460', 'down, p not in T': '0 of 30690'} ; first examples {}
+PARITY: every step changes the coordinate sum of the vector by +-2, and every target has coordinate sum 2 (e_p + e_q: 2; (1,..,1) - three e: 2); so n(+1) - n(-1) = 1 and n = 2 n(-1) + 1 is odd. Odd rungs are this parity; it is the same as: the linear functional 'sum of the five coordinates' / 2 changes by 1 per Higgs step and is 1 on every mass pair.
+   candidate '1 + 2 x distance in Petersen (adjacent when disjoint) from the needed link Tc to the nearest switched-on link' (down, p not in T): wrong for 7920 of 30690; diameter 2 gives at most 5, so it cannot give 7
+   candidate '1 + 2 x distance in line graph of K5 (adjacent when sharing a place) from the needed link Tc to the nearest switched-on link' (down, p not in T): wrong for 7920 of 30690; diameter 2 gives at most 5, so it cannot give 7
+   count of (set, cell) with rung 7: up 60 , down 240 ; rung 7 sets (down)  90 ; (up) 60
+   up diagonal (shortest odd closed walk through p), by rung and whether a triangle is in the graph: {(3, 'triangle in graph'): 2395, (5, 'no triangle (a pentagon)'): 60, (5, 'triangle in graph'): 590, (7, 'triangle in graph'): 60}
+   example rung 3 at (Q_0, u^c_0): links [(0, 1), (0, 2), (1, 2)]; triangles [(0, 1, 2)]; contains a 5-cycle False; degrees [2, 2, 2, 0, 0]
+   example rung 5 at (Q_3, u^c_3): links [(0, 1), (0, 2), (0, 3), (1, 2)]; triangles [(0, 1, 2)]; contains a 5-cycle False; degrees [3, 2, 2, 1, 0]
+   example rung 7 at (Q_4, u^c_4): links [(0, 1), (0, 4), (1, 2), (1, 3), (2, 3)]; triangles [(1, 2, 3)]; contains a 5-cycle False; degrees [2, 3, 2, 2, 1]
+   example rung 5 at (Q_0, u^c_0): links [(0, 3), (0, 4), (1, 2), (1, 4), (2, 3)]; triangles []; contains a 5-cycle True; degrees [2, 2, 2, 2, 2]
+
+the down-type states of the three places 0,1,2: the least rung over the ten pairs T of each place (state p = ten at p)
+   multisets of the three least rungs: {(1, 1, 1): 981, (1, 1, 99): 39, (1, 99, 99): 3}
+   link sets where the three generations have least rungs 3, 5, 7: 0
+   link sets where the five places' least down rungs include 3, 5 and 7: 0
+   3 x 3 down table d3[g, g'] (ten at g, five-bar on triple minus g'): sets whose diagonal is a permutation of (3,5,7): 0 ; sets whose table contains 3, 5 and 7 somewhere: 63
+      links [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2)]; triangles [(0, 1, 2)]; d3 rows [[5, 7, 7], [3, 5, 5], [3, 5, 5]]
+      links [(0, 1), (0, 2), (0, 3), (0, 4), (1, 3)]; triangles [(0, 1, 3)]; d3 rows [[3, 5, 7], [3, 3, 5], [3, 3, 3]]
+      links [(0, 1), (0, 2), (0, 3), (0, 4), (1, 4)]; triangles [(0, 1, 4)]; d3 rows [[3, 5, 7], [3, 3, 5], [3, 3, 3]]
+      links [(0, 1), (0, 2), (1, 2), (1, 3), (1, 4)]; triangles [(0, 1, 2)]; d3 rows [[5, 3, 5], [7, 5, 7], [5, 3, 5]]
+      links [(0, 1), (0, 3), (1, 2), (1, 3), (1, 4)]; triangles [(0, 1, 3)]; d3 rows [[3, 3, 5], [5, 3, 7], [3, 3, 3]]
+      links [(0, 1), (0, 4), (1, 2), (1, 3), (1, 4)]; triangles [(0, 1, 4)]; d3 rows [[3, 3, 5], [5, 3, 7], [3, 3, 3]]
+      links [(0, 1), (0, 2), (0, 3), (0, 4), (2, 3)]; triangles [(0, 2, 3)]; d3 rows [[3, 7, 5], [3, 3, 3], [3, 5, 3]]
+      links [(0, 1), (0, 4), (1, 2), (1, 3), (2, 3)]; triangles [(1, 2, 3)]; d3 rows [[3, 7, 5], [3, 3, 3], [3, 5, 3]]
+      links [(0, 2), (0, 4), (1, 2), (1, 3), (2, 3)]; triangles [(1, 2, 3)]; d3 rows [[3, 5, 7], [3, 3, 5], [3, 3, 3]]
+   a rung-7 down term: links [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2)], ten at 0, five-bar on (0, 1), target t = [-1, 0, 1, 1, 1]
+   a rung-7 down term: links [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2)], ten at 0, five-bar on (0, 2), target t = [-1, 1, 0, 1, 1]
+   a rung-7 down term: links [(0, 1), (0, 2), (0, 3), (0, 4), (1, 3)], ten at 0, five-bar on (0, 1), target t = [-1, 0, 1, 1, 1]
+======================================================================
+PART 4c. The five places: group of the storeys' clocks, the square and the triangle
+group generated on the five places: 120 (S_5 = 120)
+square (0 2 3 4) on the places complementary to the chord {0,2}: order 4 ; in the group: True ; triangle (0 1 2): order 3 ; in the group: True
+   shortest word giving the square (0 2 3 4) or its inverse (as applied first to last): ['E6 clock of two (12)', 'tick (01234)']
+   triangle x square: cycle structure {4: 1, 1: 1}, order 4 (S_5 has no element of order 7; the largest order is 6)
+   square x triangle: cycle structure {4: 1, 1: 1}, order 4 (S_5 has no element of order 7; the largest order is 6)
+   charpoly of a Coxeter element of A3 (the 4-cycle of S_5 in W(E8)): (x - 1)**5*(x + 1)*(x**2 + 1)
+   powers of order 4 of the storeys' turns and their charpolys: [('W7^3', '(x - 1)**4*(x + 1)**2*(x**2 + 1)'), ('W7^9', '(x - 1)**4*(x + 1)**2*(x**2 + 1)'), ('H7^3', '(x - 1)**4*(x + 1)**2*(x**2 + 1)'), ('H7^9', '(x - 1)**4*(x + 1)**2*(x**2 + 1)')]
+   equal to the A3 class? []
+
+3 + 4 = 7: undecided/different. What is true: (i) in S_5 the triangle (0 1 2) and the square (0 2 3 4) both lie in the group the clocks generate, but the 4-cycle is not a power of any storey's turn (their order-4 powers are the A3 + A1 class, not A3); (ii) a product of a 3-cycle and a 4-cycle sharing two places is a permutation of five places, order at most 6, and has no 7; (iii) in the link graph the 7 of rung 7 is a closed walk: triangle (3) plus a there-and-back along two links (2 x 2); that is a walk length in the graph, not a set of seven objects cycled by an element of order 7, and E10's seven is the latter (a Coxeter element of A_6 on seven vectors, order 7).

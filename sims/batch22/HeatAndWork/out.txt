@@ -1,0 +1,11 @@
+=== D2: HeatAndWork (Exact First Law on Q2 Chain + T6 Marks) ===
+1. Protocol A (Quasi-static unitary work, dn_marks = 0, dQ = 0):
+   E_init = 0.30000000, E_final = 0.26537984, dE_sys = -0.03462016, W_field = -0.03462016, |dE - W| = 0.000e+00
+2. Protocol B (Body + Resonant T6 Mark-Bit Bath at T_obs=0.35, dE_level=0.027165):
+   dn_marks = -0.009758 bits, dS_marks = -0.000948 nats (note ln 2 = 0.693147 per full bit)
+   dE_sys   = -0.03973493
+   dQ_marks = +0.00026507 (= -Delta E_marks)
+   dW_mech  = -0.04000000
+   Exact First Law residual |dE_sys - (dQ_marks + dW_mech)| = 3.469e-17
+Conclusion: Work changes Hamiltonian eigenvalues unitarily (zero mark flips); Heat transfers energy via
+countable T6 bit flips in the mark register (dQ = T_obs dS in linear Gibbs response, exact dE = dQ + dW globally).

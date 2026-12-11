@@ -1,0 +1,54 @@
+=== B3: BindingInThreeDimensions ===
+BCC Watson G_0 = 1.3932039297; K_2(0) = G_0/2 = 0.6966019648; short-range threshold for H_0=2*L_BCC is g_c = 2/G_0 = 1.435540
+
+1. Finite-size scaling across L = 8, 12, 16, 20, 24 (Laplacian H_0 = 2 L_BCC, Coulomb V = -g_eff K_2(r)):
+  g_eff= 0.5 | L=12 E0=-0.000810 | L=16 E0=-0.000758 | L=24 E0=-0.000758 (cont=-0.006333), r_rms=11.443, IPR*M=1.05
+  g_eff= 1.0 | L=12 E0=-0.004092 | L=16 E0=-0.004012 | L=24 E0=-0.004545 (cont=-0.025330), r_rms=10.322, IPR*M=1.63
+  g_eff= 1.5 | L=12 E0=-0.012857 | L=16 E0=-0.013846 | L=24 E0=-0.019582 (cont=-0.056993), r_rms=7.551, IPR*M=11.15
+  g_eff= 2.0 | L=12 E0=-0.038381 | L=16 E0=-0.049086 | L=24 E0=-0.075256 (cont=-0.101321), r_rms=3.941, IPR*M=131.44
+  g_eff= 3.0 | L=12 E0=-0.291345 | L=16 E0=-0.346287 | L=24 E0=-0.402576 (cont=-0.227973), r_rms=1.477, IPR*M=1342.42
+  g_eff= 4.0 | L=12 E0=-0.771339 | L=16 E0=-0.847658 | L=24 E0=-0.923500 (cont=-0.405285), r_rms=0.846, IPR*M=2341.39
+  g_eff= 6.0 | L=12 E0=-1.901375 | L=16 E0=-2.016602 | L=24 E0=-2.130710 (cont=-0.911891), r_rms=0.468, IPR*M=3018.19
+  g_eff= 8.0 | L=12 E0=-3.094402 | L=16 E0=-3.248237 | L=24 E0=-3.400482 (cont=-1.621139), r_rms=0.330, IPR*M=3222.77
+
+2. Control: short-range contact attraction V = -g_eff delta_{r,0} on L = 24 (threshold g_c = 2/G_0 = 1.43554):
+  contact g_eff= 0.5 | E0=-0.000216, r_rms=11.976, IPR*M=1.00
+  contact g_eff= 1.0 | E0=-0.000846, r_rms=11.836, IPR*M=1.02
+  contact g_eff= 1.4 | E0=-0.004768, r_rms=10.722, IPR*M=6.15
+  contact g_eff= 1.5 | E0=-0.013297, r_rms=7.997, IPR*M=106.13
+  contact g_eff= 2.0 | E0=-0.305384, r_rms=1.102, IPR*M=2086.31
+  contact g_eff= 3.0 | E0=-1.180772, r_rms=0.500, IPR*M=2986.26
+  contact g_eff= 4.0 | E0=-2.130680, r_rms=0.340, IPR*M=3214.28
+
+3. Excited spectrum, ratios against 1 : 1/4 : 1/9, and O_h degeneracies on L = 24:
+  g_eff=2.0: clusters (E, deg) = (-0.075256, 1), (+0.016542, 1), (+0.065176, 3), (+0.073690, 2), (+0.096100, 1), (+0.126722, 3), (+0.135136, 3), (+0.140252, 2)
+    ratios E_shell / E_1: 1.0000 (deg 1)
+  g_eff=3.0: clusters (E, deg) = (-0.402576, 1), (-0.002188, 1), (+0.057206, 3), (+0.064493, 1), (+0.075642, 2), (+0.121699, 3), (+0.133877, 3), (+0.138043, 1)
+    ratios E_shell / E_1: 1.0000 (deg 1), 0.0054 (deg 1)
+  g_eff=4.0: clusters (E, deg) = (-0.923500, 1), (-0.042168, 1), (+0.041296, 1), (+0.041453, 3), (+0.076910, 2), (+0.116576, 3), (+0.124362, 1), (+0.131007, 3)
+    ratios E_shell / E_1: 1.0000 (deg 1), 0.0457 (deg 1)
+
+4. Relativistic walk mass-shell dispersion E_2body = 2 arccos(cos m cos phi(q)) - 2m on L = 20 (m = 0.5):
+  walk_shell m=0.5, g_eff=1.0: E0=-0.002079, E1=+0.147958, r_rms=9.528, IPR*M=1.06
+  walk_shell m=0.5, g_eff=2.0: E0=-0.018142, E1=+0.093981, r_rms=7.996, IPR*M=4.91
+  walk_shell m=0.5, g_eff=3.0: E0=-0.226697, E1=+0.016730, r_rms=2.060, IPR*M=638.46
+  walk_shell m=0.5, g_eff=4.0: E0=-0.728188, E1=-0.005270, r_rms=0.911, IPR*M=1359.87
+
+5. Madelung zero-mode offset Delta_L = K_inf(0) - K_L(0) and O_h shell ratios (L = 24):
+  L= 8: K_L(0)=0.58119420, Delta_L=0.11540777, L*Delta_L=0.923262
+  L=12: K_L(0)=0.62057744, Delta_L=0.07602452, L*Delta_L=0.912294
+  L=16: K_L(0)=0.63983125, Delta_L=0.05677071, L*Delta_L=0.908331
+  L=20: K_L(0)=0.65127821, Delta_L=0.04532375, L*Delta_L=0.906475
+  L=24: K_L(0)=0.65887443, Delta_L=0.03772753, L*Delta_L=0.905461
+  Madelung-shifted g_eff=1.0 (E_cont=-0.025330):
+    clusters (E, deg) = (-0.042273, 1), (+0.011503, 1), (+0.030439, 3), (+0.033437, 2), (+0.079445, 1), (+0.093270, 3), (+0.097362, 3), (+0.099363, 2)
+    ratios E / E1 (<0) = 1.0000 (deg 1)
+  Madelung-shifted g_eff=1.5 (E_cont=-0.056993):
+    clusters (E, deg) = (-0.076173, 1), (-0.025479, 1), (+0.010557, 3), (+0.015902, 2), (+0.050883, 1), (+0.072404, 3), (+0.078669, 3), (+0.082076, 2)
+    ratios E / E1 (<0) = 1.0000 (deg 1), 0.3345 (deg 1)
+  Madelung-shifted g_eff=2.0 (E_cont=-0.101321):
+    clusters (E, deg) = (-0.150711, 1), (-0.058913, 1), (-0.010279, 3), (-0.001765, 2), (+0.020645, 1), (+0.051267, 3), (+0.059681, 3), (+0.064797, 2)
+    ratios E / E1 (<0) = 1.0000 (deg 1), 0.3909 (deg 1), 0.0682 (deg 3), 0.0117 (deg 2)
+
+  Rank-2 (two equal bodies, V = -g_eff * K_2(r)): identical spatial Hamiltonian as rank-1 for equal g_eff;
+  ground state 1s and 2s/3s/3d are spatially even (r <-> -r), while 2p (deg 3) is spatially odd.

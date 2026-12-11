@@ -1,0 +1,8 @@
+'Physics.Attach.Batch26.ClockOfEachClass.seven_classes_numbers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.ClockOfEachClass.N_is_rat_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.ClockOfEachClass.class_24_6_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.ClockOfEachClass.class_10_20_two_ninths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

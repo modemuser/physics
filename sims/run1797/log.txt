@@ -1,0 +1,77 @@
+{
+ "b1": "a1*(a1 - a2 + 2*d)/(a1 + a2 + 2*d)",
+ "b2": "-a2*(a1 - a2 - 2*d)/(a1 + a2 + 2*d)",
+ "b1_series": "-a1**3*a2*lam**3/4 - a1**2*a2**2*lam**3/2 + a1**2*a2*lam**2/2 - a1*a2**3*lam**3/4 + a1*a2**2*lam**2/2 - a1*a2*lam + a1",
+ "b2_series": "-a1**3*a2*lam**3/4 - a1**2*a2**2*lam**3/2 + a1**2*a2*lam**2/2 - a1*a2**3*lam**3/4 + a1*a2**2*lam**2/2 - a1*a2*lam + a2",
+ "test_limit_b1_over_a1_minus_run1796": "0",
+ "test_limit_b2": "a2",
+ "M_g00_series": "-a1**3*a2*lam**3/4 - a1**2*a2**2*lam**3/2 + a1**2*a2*lam**2/2 - a1*a2**3*lam**3/4 + a1*a2**2*lam**2/2 - a1*a2*lam + a1 + a2",
+ "M_g00_minus_M_ruler_series": "-a1**3*a2*lam**3/4 - a1**2*a2**2*lam**3/2 + a1**2*a2*lam**2/2 - a1*a2**3*lam**3/4 + a1*a2**2*lam**2/2 - a1*a2*lam",
+ "interaction": {
+  "BL_ruler_total_C2": [
+   "-a1*a2*lam",
+   "1",
+   "0",
+   "0"
+  ],
+  "C2_ruler_monopole_total_ruler": [
+   "-a1*a2*lam",
+   "1",
+   "0",
+   "0"
+  ],
+  "own_mass_clock_over_N_equals_a": "0",
+  "C2_own_masses_total_g00": [
+   "-a1**3*a2*lam**3/4 - a1**2*a2**2*lam**3/2 + a1**2*a2*lam**2/2 - a1*a2**3*lam**3/4 + a1*a2**2*lam**2/2 - 2*a1*a2*lam",
+   "2",
+   "1/2",
+   "-a1*a2*(a1 + a2)**2/4"
+  ],
+  "C8_ruler_total": [
+   "-a1**3*a2*lam**3/8 - a1**2*a2*lam**2/4 - a1*a2**3*lam**3/8 - a1*a2**2*lam**2/4 - a1*a2*lam",
+   "1",
+   "-1/4",
+   "-a1*a2*(a1**2 + a2**2)/8"
+  ],
+  "C8_g00_total": [
+   "-3*a1**3*a2*lam**3/8 - a1**2*a2**2*lam**3/2 + a1**2*a2*lam**2/4 - 3*a1*a2**3*lam**3/8 + a1*a2**2*lam**2/4 - 2*a1*a2*lam",
+   "2",
+   "1/4",
+   "-a1*a2*(3*a1**2 + 4*a1*a2 + 3*a2**2)/8"
+  ],
+  "C8_clock_amounts_g00_total": [
+   "-a1**3*a2*lam**3/8 - a1**2*a2**2*lam**3/2 + a1**2*a2*lam**2/4 - a1*a2**3*lam**3/8 + a1*a2**2*lam**2/4",
+   "0",
+   "1/4",
+   "-a1*a2*(a1**2 + 4*a1*a2 + a2**2)/8"
+  ]
+ },
+ "closure_i_b1": "a1*(-a2 + 2*d)/(a2 + 2*d)",
+ "closure_i_minus_exact_b1_series": "-a1**4*a2*lam**4/8 - 3*a1**3*a2**2*lam**4/8 + a1**3*a2*lam**3/4 - 3*a1**2*a2**3*lam**4/8 + a1**2*a2**2*lam**3/2 - a1**2*a2*lam**2/2",
+ "closure_ii_c_from_Mg00_eq_Mruler": "[0]",
+ "exact_b_sum_minus_(a1+a2)_O(1/d)": "-2*a1*a2*lam",
+ "G00_super_midpoint": "0",
+ "G00_local_midpoint": "0",
+ "G00_local_generic_point_a1=1_a2=2_d=5": "0",
+ "G_super_zz_cov_midpoint": "-64*a1*a2/(d**2*(a1 + a2 - d)*(a1 + a2 + d))",
+ "G_super_xx_cov_midpoint": "32*a1*a2/(d**2*(a1 + a2 - d)*(a1 + a2 + d))",
+ "G_local_zz_cov_midpoint": "-96*a1*a2/(d*(a1 + a2 + d)*(a1**2 - 2*a1*a2 + a1*d + a2**2 + a2*d - 2*d**2))",
+ "G_local_xx_cov_midpoint": "48*a1*a2/(d*(a1 + a2 + d)*(a1**2 - 2*a1*a2 + a1*d + a2**2 + a2*d - 2*d**2))",
+ "G_offdiag_midpoint": [
+  "0",
+  "0",
+  "0"
+ ],
+ "super_Gzz_cov_over_lean_formula": "1",
+ "super_Gxx_over_Gzz_expected_-1/2": "-1/2",
+ "Gzz_cov_midpoint_series_super": "64*a1*a2*lam**4*(a1**2*lam**2 + 2*a1*a2*lam**2 + a2**2*lam**2 + 1)",
+ "Gxx_cov_midpoint_series_super": "-32*a1*a2*lam**4*(a1**2*lam**2 + 2*a1*a2*lam**2 + a2**2*lam**2 + 1)",
+ "Gzz_cov_midpoint_series_local": "-6*a1*a2*lam**4*(5*a1**3*lam**3 + 15*a1**2*a2*lam**3 - 10*a1**2*lam**2 + 15*a1*a2**2*lam**3 - 4*a1*a2*lam**2 + 4*a1*lam + 5*a2**3*lam**3 - 10*a2**2*lam**2 + 4*a2*lam - 8)",
+ "Gxx_cov_midpoint_series_local": "3*a1*a2*lam**4*(5*a1**3*lam**3 + 15*a1**2*a2*lam**3 - 10*a1**2*lam**2 + 15*a1*a2**2*lam**3 - 4*a1*a2*lam**2 + 4*a1*lam + 5*a2**3*lam**3 - 10*a2**2*lam**2 + 4*a2*lam - 8)"
+}
+local N_psi6 1 2 20 0.930232558139535
+local N_psi6 1 2 40 0.963855421686747
+local N_psi6 1 1 40 0.975609756097561
+super N_psi6 1 2 20 1.0
+super N_psi6 1 2 40 1.0
+super N_psi6 1 1 40 1.0

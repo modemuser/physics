@@ -1,0 +1,20 @@
+=== R6: TheStepFromTheSeries (E8 rotation / E9 translation / E12 boost vs Unitary Walk) ===
+E8 W rotation exponents (k/30 * 2pi): [-12.0, -10.0, -6.0, 0.0, 6.0, 10.0, 12.0, 15.0]
+E9 T_9 affine shear test: rank(T_9^30 - I) = 1, ||(T_9^30 - I)^2|| = 0.00e+00 (pure translation/parabolic!)
+
+Matrix             | min |lam|  | max |lam|  | Unit circle? | Hyperbolic boost eigenvalues
+E8_W               |   1.000000 |   1.000000 | True         | []
+E9_T9              |   1.000000 |   1.000000 | True         | []
+E12_T1             |   1.000000 |   1.000000 | True         | []
+E12_T1_T2          |   0.722733 |   1.383637 | False        | [0.7227331413808653, 1.3836365634062175]
+E12_T1..T4         |   0.395204 |   2.530338 | False        | [0.3952041590095409, 2.5303377436770735]
+E12_C12_outward    |   0.792876 |   1.261231 | False        | [0.7928761906529711, 1.261230961137138]
+
+Unitary Dirac walk U_walk(p, m) all |lam| = 1? True (eigs = [-0.364, 0.364, 0.364, -0.364])
+Conclusion on Batch 21 M1 vs Walk:
+  1) Batch 21 M1 holds in the Dynkin series: E8 (W) = pure rotation (|lam|=1), E9 (T_9) = translation/shear (Jordan rank 1),
+     E12 (C_12_outward, T_1 T_2, T_1..T_4) = HYPERBOLIC BOOST (real eigenvalues up to ~77..2208+).
+  2) No restricted subblock of E12's Coxeter element C_12 or product T_1..T_4 equals the unitary lattice walk U_walk(p,m):
+     the walk carries ALL three pieces on unitary amplitudes (coin = spin rotation, hop = spatial translation, mass = L<->R swap),
+     so ALL of its eigenvalues lie strictly on |lam| = 1 — it never executes a non-unitary hyperbolic rescaling |lam| > 1!
+     (The 'translation' in the walk is a Bloch phase e^{i p.x} on Z^3, NOT E9's non-compact parabolic Jordan shear!)

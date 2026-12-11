@@ -1,0 +1,28 @@
+{
+  "G00": "0",
+  "Grr": "-128*M*rho**3*u_bg/((M + 2*rho*u_bg - 2*rho)*(M + 2*rho*u_bg + 2*rho)**5)",
+  "Gtt": "64*M*rho**3*u_bg/((M + 2*rho*u_bg - 2*rho)*(M + 2*rho*u_bg + 2*rho)**5)",
+  "Grr_plus_2Gtt": "0",
+  "Grr_leading_term": "-2*M*u_bg/(rho**3*(u_bg - 1)*(u_bg + 1)**5)",
+  "M_phys_over_M": "(-u_bg - 1)/(u_bg - 1)",
+  "g00_of_Phi": "-1 + Phi*(-u_bg**2/(u_bg + 1) + u_bg**2/(u_bg - 1) + 1/(u_bg + 1) - 1/(u_bg - 1)) + Phi**2*(-(-u_bg**2/(u_bg - 1) + 1/(u_bg - 1))*(u_bg**2/(u_bg + 1) - 1/(u_bg + 1)) - (-u_bg**2/(2*(u_bg - 1)) + 1/(2*(u_bg - 1)))**2 - 3*(-u_bg**2/(2*(u_bg + 1)) + 1/(2*(u_bg + 1)))**2) + Phi**3*(-3*(-u_bg**2/(u_bg - 1) + 1/(u_bg - 1))*(-u_bg**2/(2*(u_bg + 1)) + 1/(2*(u_bg + 1)))**2 - (-u_bg**2/(2*(u_bg - 1)) + 1/(2*(u_bg - 1)))**2*(u_bg**2/(u_bg + 1) - 1/(u_bg + 1)) + 4*(-u_bg**2/(2*(u_bg + 1)) + 1/(2*(u_bg + 1)))**3) + O(Phi**4)",
+  "grr_of_Phi": "1 + Phi*(-2*u_bg**2/(u_bg + 1) + 2/(u_bg + 1)) + 6*Phi**2*(-u_bg**2/(2*(u_bg + 1)) + 1/(2*(u_bg + 1)))**2 + 4*Phi**3*(-u_bg**2/(2*(u_bg + 1)) + 1/(2*(u_bg + 1)))**3 + O(Phi**4)",
+  "gamma_exact": "1 - u_bg",
+  "beta_exact": "1 - u_bg/2",
+  "light_bending_factor": "1 - u_bg/2",
+  "shapiro_factor": "1 - u_bg/2",
+  "perihelion_factor": "1 - u_bg/2",
+  "bounds_on_u_bg": {
+    "Cassini_Shapiro_gamma_minus_1_4p4e_5": 4.4e-05,
+    "VLBI_light_bending_gamma_minus_1_2e_4": 0.0002,
+    "Mercury_perihelion_1e_4_prec_gives_u_bg": 0.0002,
+    "LLR_beta_minus_1_2e_4_gives_u_bg": 0.0004
+  },
+  "estimated_u_bg": {
+    "W_54_scaled_from_5p4": 19.44,
+    "galaxy_scale_cutoff_Phi_5p4e_7": 1.0497600000000001e-05,
+    "cluster_scale_cutoff_Phi_1p1e_5": 0.00021384,
+    "Hubble_scale_cutoff_Omega_b_0p049": 0.47628000000000004,
+    "infinite_homogeneous_net": "diverges as R^2 (CRY-904)"
+  }
+}

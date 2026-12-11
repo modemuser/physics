@@ -1,0 +1,35 @@
+=== E3: TheStaticObserverFindsItWarm ===
+
+--- 1. Tolman Scaling Across Distances (s = 12, 20, 32) and Sizes (L = 800, 1600, 3200) ---
+
+  L_800:
+    s_12 (N=0.235, T_ex=0.01353) [dirac_k_le_0.6]: T_obs/ex=1.3893, Ctrl/ex=1.3681, T_obs/Ctrl=1.0155, T_cal*N/T_far=1.0155, rms=0.473
+    s_12 (N=0.235, T_ex=0.01353) [all_k         ]: T_obs/ex=7.3973, Ctrl/ex=1.3680, T_obs/Ctrl=5.4076, T_cal*N/T_far=5.4076, rms=0.195
+    s_20 (N=0.400, T_ex=0.00796) [dirac_k_le_0.6]: T_obs/ex=1.4958, Ctrl/ex=1.4211, T_obs/Ctrl=1.0526, T_cal*N/T_far=1.0526, rms=0.352
+    s_20 (N=0.400, T_ex=0.00796) [all_k         ]: T_obs/ex=5.8267, Ctrl/ex=1.4209, T_obs/Ctrl=4.1006, T_cal*N/T_far=4.1006, rms=0.203
+    s_32 (N=0.667, T_ex=0.00477) [dirac_k_le_0.6]: T_obs/ex=1.7792, Ctrl/ex=1.4790, T_obs/Ctrl=1.2029, T_cal*N/T_far=1.2029, rms=0.282
+    s_32 (N=0.667, T_ex=0.00477) [all_k         ]: T_obs/ex=1.8683, Ctrl/ex=1.4789, T_obs/Ctrl=1.2633, T_cal*N/T_far=1.2633, rms=0.255
+
+  L_1600:
+    s_12 (N=0.235, T_ex=0.01353) [dirac_k_le_0.6]: T_obs/ex=1.3876, Ctrl/ex=1.3330, T_obs/Ctrl=1.0410, T_cal*N/T_far=1.0410, rms=0.382
+    s_12 (N=0.235, T_ex=0.01353) [all_k         ]: T_obs/ex=7.3862, Ctrl/ex=1.3329, T_obs/Ctrl=5.5414, T_cal*N/T_far=5.5414, rms=0.203
+    s_20 (N=0.400, T_ex=0.00796) [dirac_k_le_0.6]: T_obs/ex=1.3928, Ctrl/ex=1.3545, T_obs/Ctrl=1.0282, T_cal*N/T_far=1.0282, rms=0.363
+    s_20 (N=0.400, T_ex=0.00796) [all_k         ]: T_obs/ex=5.7396, Ctrl/ex=1.3545, T_obs/Ctrl=4.2374, T_cal*N/T_far=4.2374, rms=0.230
+    s_32 (N=0.667, T_ex=0.00477) [dirac_k_le_0.6]: T_obs/ex=1.5096, Ctrl/ex=1.3924, T_obs/Ctrl=1.0842, T_cal*N/T_far=1.0842, rms=0.322
+    s_32 (N=0.667, T_ex=0.00477) [all_k         ]: T_obs/ex=1.5706, Ctrl/ex=1.3923, T_obs/Ctrl=1.1281, T_cal*N/T_far=1.1281, rms=0.295
+
+  L_3200:
+    s_12 (N=0.235, T_ex=0.01353) [dirac_k_le_0.6]: T_obs/ex=1.3877, Ctrl/ex=1.3302, T_obs/Ctrl=1.0432, T_cal*N/T_far=1.0432, rms=0.348
+    s_12 (N=0.235, T_ex=0.01353) [all_k         ]: T_obs/ex=7.3857, Ctrl/ex=1.3302, T_obs/Ctrl=5.5522, T_cal*N/T_far=5.5522, rms=0.203
+    s_20 (N=0.400, T_ex=0.00796) [dirac_k_le_0.6]: T_obs/ex=1.4091, Ctrl/ex=1.3312, T_obs/Ctrl=1.0584, T_cal*N/T_far=1.0584, rms=0.252
+    s_20 (N=0.400, T_ex=0.00796) [all_k         ]: T_obs/ex=5.7227, Ctrl/ex=1.3312, T_obs/Ctrl=4.2987, T_cal*N/T_far=4.2987, rms=0.239
+    s_32 (N=0.667, T_ex=0.00477) [dirac_k_le_0.6]: T_obs/ex=1.4596, Ctrl/ex=1.3432, T_obs/Ctrl=1.0866, T_cal*N/T_far=1.0866, rms=0.292
+    s_32 (N=0.667, T_ex=0.00477) [all_k         ]: T_obs/ex=1.4716, Ctrl/ex=1.3432, T_obs/Ctrl=1.0956, T_cal*N/T_far=1.0956, rms=0.292
+
+--- 2. 2x2 Matrix: Two States x Two Observers (L=260, dim=520, unitarity_err=0.00e+00) ---
+  Obs=static  | State=flat_dirac: mean_W_up=1.1201e-02, mean_r=5.3807e-03, r[0]=1.2373e-02..r[-1]=5.2094e-04, T_fit=0.02152 (ex=0.01989), rms=0.718
+  Obs=static  | State=flat_all  : mean_W_up=1.2906e-02, mean_r=6.3763e-03, r[0]=1.2459e-02..r[-1]=3.7350e-03, T_fit=0.02546 (ex=0.01989), rms=1.080
+  Obs=static  | State=queue_all : mean_W_up=1.7589e-03, mean_r=1.0157e-03, r[0]=2.2825e-04..r[-1]=3.2170e-03, T_fit=0.01931 (ex=0.01989), rms=3.480
+  Obs=falling | State=flat_dirac: mean_W_up=1.7172e-03, mean_r=4.1133e-04, r[0]=1.6740e-03..r[-1]=2.1566e-05, T_fit=0.01508 (ex=0.01989), rms=1.136
+  Obs=falling | State=flat_all  : mean_W_up=7.0865e-02, mean_r=1.5079e-02, r[0]=2.4076e-02..r[-1]=9.8368e-03, T_fit=0.03290 (ex=0.01989), rms=0.903
+  Obs=falling | State=queue_all : mean_W_up=7.0873e-02, mean_r=1.5080e-02, r[0]=2.4088e-02..r[-1]=9.8370e-03, T_fit=0.03290 (ex=0.01989), rms=0.903

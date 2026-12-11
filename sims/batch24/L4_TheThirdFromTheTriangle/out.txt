@@ -1,0 +1,55 @@
+{
+  "W_E3_order": 12,
+  "right_cosets_by_R3": 3,
+  "left_cosets_by_R3": 3,
+  "R3_fixes_a2": true,
+  "right_coset_ranks": [
+    3,
+    3,
+    3
+  ],
+  "right_coset_rank12": 4,
+  "right_coset_distinct_12tuples": 164,
+  "right_coset_common_q_c2": true,
+  "left_coset_ranks": [
+    3,
+    3,
+    3
+  ],
+  "left_coset_rank12": 4,
+  "left_coset_distinct_12tuples": 164,
+  "orbit_dv_W_En": {
+    "1": {
+      "size": 2,
+      "rank": 2
+    },
+    "2": {
+      "size": 4,
+      "rank": 3
+    },
+    "3": {
+      "size": 12,
+      "rank": 4
+    },
+    "4": {
+      "size": 120,
+      "rank": 5
+    },
+    "5": {
+      "size": 960,
+      "rank": 6
+    },
+    "6": {
+      "size": 8640,
+      "rank": 7
+    },
+    "7": {
+      "size": 60480,
+      "rank": 8
+    },
+    "8": {
+      "size": 483840,
+      "rank": 8
+    }
+  }
+}

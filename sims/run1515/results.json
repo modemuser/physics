@@ -1,0 +1,8740 @@
+{
+  "meta": {
+    "run": 1515,
+    "elapsed_sec": 0.5761,
+    "det_C10": -1
+  },
+  "W_matrix": [
+    [
+      4,
+      7,
+      9,
+      14,
+      12,
+      10,
+      8,
+      6,
+      4,
+      2
+    ],
+    [
+      7,
+      10,
+      14,
+      21,
+      18,
+      15,
+      12,
+      9,
+      6,
+      3
+    ],
+    [
+      9,
+      14,
+      18,
+      28,
+      24,
+      20,
+      16,
+      12,
+      8,
+      4
+    ],
+    [
+      14,
+      21,
+      28,
+      42,
+      36,
+      30,
+      24,
+      18,
+      12,
+      6
+    ],
+    [
+      12,
+      18,
+      24,
+      36,
+      30,
+      25,
+      20,
+      15,
+      10,
+      5
+    ],
+    [
+      10,
+      15,
+      20,
+      30,
+      25,
+      20,
+      16,
+      12,
+      8,
+      4
+    ],
+    [
+      8,
+      12,
+      16,
+      24,
+      20,
+      16,
+      12,
+      9,
+      6,
+      3
+    ],
+    [
+      6,
+      9,
+      12,
+      18,
+      15,
+      12,
+      9,
+      6,
+      4,
+      2
+    ],
+    [
+      4,
+      6,
+      8,
+      12,
+      10,
+      8,
+      6,
+      4,
+      2,
+      1
+    ],
+    [
+      2,
+      3,
+      4,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ]
+  ],
+  "coweights": [
+    {
+      "node": 1,
+      "v10": [
+        4,
+        7,
+        9,
+        14,
+        12,
+        10,
+        8,
+        6,
+        4,
+        2
+      ],
+      "web": {
+        "x": [
+          -4,
+          -5,
+          -7,
+          -10,
+          -8,
+          -6,
+          -4,
+          -2
+        ],
+        "L": 2,
+        "f": 2
+      },
+      "h_x": 2,
+      "M2": 4,
+      "x_coset": "light coset (135)",
+      "sm_on_x": {
+        "colour": [
+          -1,
+          0
+        ],
+        "T3": "0",
+        "hyper_A": "1/3",
+        "Q": "1/3"
+      }
+    },
+    {
+      "node": 2,
+      "v10": [
+        7,
+        10,
+        14,
+        21,
+        18,
+        15,
+        12,
+        9,
+        6,
+        3
+      ],
+      "web": {
+        "x": [
+          -5,
+          -8,
+          -10,
+          -15,
+          -12,
+          -9,
+          -6,
+          -3
+        ],
+        "L": 3,
+        "f": 3
+      },
+      "h_x": 4,
+      "M2": 10,
+      "x_coset": "light coset (135)",
+      "sm_on_x": {
+        "colour": [
+          0,
+          0
+        ],
+        "T3": "-1/2",
+        "hyper_A": "1/2",
+        "Q": "0"
+      }
+    },
+    {
+      "node": 3,
+      "v10": [
+        9,
+        14,
+        18,
+        28,
+        24,
+        20,
+        16,
+        12,
+        8,
+        4
+      ],
+      "web": {
+        "x": [
+          -7,
+          -10,
+          -14,
+          -20,
+          -16,
+          -12,
+          -8,
+          -4
+        ],
+        "L": 4,
+        "f": 4
+      },
+      "h_x": 7,
+      "M2": 18,
+      "x_coset": "root coset (120)",
+      "sm_on_x": {
+        "colour": [
+          0,
+          -1
+        ],
+        "T3": "0",
+        "hyper_A": "2/3",
+        "Q": "2/3"
+      }
+    },
+    {
+      "node": 4,
+      "v10": [
+        14,
+        21,
+        28,
+        42,
+        36,
+        30,
+        24,
+        18,
+        12,
+        6
+      ],
+      "web": {
+        "x": [
+          -10,
+          -15,
+          -20,
+          -30,
+          -24,
+          -18,
+          -12,
+          -6
+        ],
+        "L": 6,
+        "f": 6
+      },
+      "h_x": 15,
+      "M2": 42,
+      "x_coset": "root coset (120)",
+      "sm_on_x": {
+        "colour": [
+          0,
+          0
+        ],
+        "T3": "0",
+        "hyper_A": "1",
+        "Q": "1"
+      }
+    },
+    {
+      "node": 5,
+      "v10": [
+        12,
+        18,
+        24,
+        36,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "web": {
+        "x": [
+          -8,
+          -12,
+          -16,
+          -24,
+          -20,
+          -15,
+          -10,
+          -5
+        ],
+        "L": 5,
+        "f": 5
+      },
+      "h_x": 10,
+      "M2": 30,
+      "x_coset": "light coset (135)",
+      "sm_on_x": {
+        "colour": [
+          0,
+          0
+        ],
+        "T3": "0",
+        "hyper_A": "0",
+        "Q": "0"
+      }
+    },
+    {
+      "node": 6,
+      "v10": [
+        10,
+        15,
+        20,
+        30,
+        25,
+        20,
+        16,
+        12,
+        8,
+        4
+      ],
+      "web": {
+        "x": [
+          -6,
+          -9,
+          -12,
+          -18,
+          -15,
+          -12,
+          -8,
+          -4
+        ],
+        "L": 4,
+        "f": 4
+      },
+      "h_x": 6,
+      "M2": 20,
+      "x_coset": "light coset (135)",
+      "sm_on_x": {
+        "colour": [
+          0,
+          0
+        ],
+        "T3": "0",
+        "hyper_A": "0",
+        "Q": "0"
+      }
+    },
+    {
+      "node": 7,
+      "v10": [
+        8,
+        12,
+        16,
+        24,
+        20,
+        16,
+        12,
+        9,
+        6,
+        3
+      ],
+      "web": {
+        "x": [
+          -4,
+          -6,
+          -8,
+          -12,
+          -10,
+          -8,
+          -6,
+          -3
+        ],
+        "L": 3,
+        "f": 3
+      },
+      "h_x": 3,
+      "M2": 12,
+      "x_coset": "root coset (120)",
+      "sm_on_x": {
+        "colour": [
+          0,
+          0
+        ],
+        "T3": "0",
+        "hyper_A": "0",
+        "Q": "0"
+      }
+    },
+    {
+      "node": 8,
+      "v10": [
+        6,
+        9,
+        12,
+        18,
+        15,
+        12,
+        9,
+        6,
+        4,
+        2
+      ],
+      "web": {
+        "x": [
+          -2,
+          -3,
+          -4,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2
+        ],
+        "L": 2,
+        "f": 2
+      },
+      "h_x": 1,
+      "M2": 6,
+      "x_coset": "root coset (120)",
+      "sm_on_x": {
+        "colour": [
+          0,
+          0
+        ],
+        "T3": "0",
+        "hyper_A": "0",
+        "Q": "0"
+      }
+    },
+    {
+      "node": 9,
+      "v10": [
+        4,
+        6,
+        8,
+        12,
+        10,
+        8,
+        6,
+        4,
+        2,
+        1
+      ],
+      "web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "h_x": 0,
+      "M2": 2,
+      "x_coset": "zero (0)",
+      "sm_on_x": {
+        "colour": [
+          0,
+          0
+        ],
+        "T3": "0",
+        "hyper_A": "0",
+        "Q": "0"
+      }
+    },
+    {
+      "node": 10,
+      "v10": [
+        2,
+        3,
+        4,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 0,
+        "f": 1
+      },
+      "h_x": 0,
+      "M2": 0,
+      "x_coset": "zero (0)",
+      "sm_on_x": {
+        "colour": [
+          0,
+          0
+        ],
+        "T3": "0",
+        "hyper_A": "0",
+        "Q": "0"
+      }
+    }
+  ],
+  "orbit_summary_counts": {
+    "2": {
+      "total": 1,
+      "primitive": 1,
+      "E11_real": 0,
+      "E12_real": 0,
+      "E13_real": 0
+    },
+    "4": {
+      "total": 2,
+      "primitive": 2,
+      "E11_real": 0,
+      "E12_real": 1,
+      "E13_real": 1
+    },
+    "6": {
+      "total": 2,
+      "primitive": 2,
+      "E11_real": 1,
+      "E12_real": 1,
+      "E13_real": 1
+    },
+    "8": {
+      "total": 3,
+      "primitive": 2,
+      "E11_real": 0,
+      "E12_real": 0,
+      "E13_real": 0
+    },
+    "10": {
+      "total": 3,
+      "primitive": 3,
+      "E11_real": 0,
+      "E12_real": 0,
+      "E13_real": 1
+    },
+    "12": {
+      "total": 4,
+      "primitive": 4,
+      "E11_real": 0,
+      "E12_real": 1,
+      "E13_real": 1
+    },
+    "14": {
+      "total": 3,
+      "primitive": 3,
+      "E11_real": 0,
+      "E12_real": 0,
+      "E13_real": 0
+    },
+    "16": {
+      "total": 6,
+      "primitive": 4,
+      "E11_real": 2,
+      "E12_real": 2,
+      "E13_real": 2
+    }
+  },
+  "cry266_box_comparison": {
+    "2": {
+      "global_count": 1,
+      "in_box_Lf_le_7": 1,
+      "missed": 0
+    },
+    "4": {
+      "global_count": 2,
+      "in_box_Lf_le_7": 2,
+      "missed": 0
+    },
+    "6": {
+      "global_count": 2,
+      "in_box_Lf_le_7": 2,
+      "missed": 0
+    },
+    "8": {
+      "global_count": 3,
+      "in_box_Lf_le_7": 3,
+      "missed": 0
+    }
+  },
+  "orbits_by_M2": {
+    "2": [
+      {
+        "orbit_id": "M2_1",
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "v10": [
+          4,
+          6,
+          8,
+          12,
+          10,
+          8,
+          6,
+          4,
+          2,
+          1
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 1,
+          "f": 1
+        },
+        "h_x": 0,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "zero (0)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "0",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10
+          ],
+          "dynkin_type": "E8 + A1",
+          "components": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            [
+              10
+            ]
+          ],
+          "root_count": 242,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "1",
+        "dist_from_w9_approx": 0.0
+      }
+    ],
+    "4": [
+      {
+        "orbit_id": "M4_1",
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "v10": [
+          6,
+          9,
+          12,
+          18,
+          15,
+          12,
+          9,
+          6,
+          3,
+          1
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 1,
+          "f": 2
+        },
+        "h_x": 0,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "zero (0)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "0",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "dynkin_type": "E8",
+          "components": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "root_count": 240,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "9/8",
+        "dist_from_w9_approx": 0.34657359
+      },
+      {
+        "orbit_id": "M4_2",
+        "a": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "v10": [
+          4,
+          7,
+          9,
+          14,
+          12,
+          10,
+          8,
+          6,
+          4,
+          2
+        ],
+        "web": {
+          "x": [
+            -4,
+            -5,
+            -7,
+            -10,
+            -8,
+            -6,
+            -4,
+            -2
+          ],
+          "L": 2,
+          "f": 2
+        },
+        "h_x": 2,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "light coset (135)",
+        "sm_on_x": {
+          "colour": [
+            -1,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "1/3",
+          "Q": "1/3"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "dynkin_type": "D9",
+          "components": [
+            [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          ],
+          "root_count": 144,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 1,
+            "example_k": [
+              [
+                2,
+                1
+              ]
+            ],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 3,
+            "example_k": [
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                2,
+                1,
+                1
+              ],
+              [
+                2,
+                2,
+                1
+              ]
+            ],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "2",
+        "dist_from_w9_approx": 0.88137359
+      }
+    ],
+    "6": [
+      {
+        "orbit_id": "M6_1",
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        "v10": [
+          8,
+          12,
+          16,
+          24,
+          20,
+          16,
+          12,
+          8,
+          4,
+          1
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 1,
+          "f": 3
+        },
+        "h_x": 0,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "zero (0)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "0",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "dynkin_type": "E8",
+          "components": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "root_count": 240,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "4/3",
+        "dist_from_w9_approx": 0.54930614
+      },
+      {
+        "orbit_id": "M6_2",
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "v10": [
+          6,
+          9,
+          12,
+          18,
+          15,
+          12,
+          9,
+          6,
+          4,
+          2
+        ],
+        "web": {
+          "x": [
+            -2,
+            -3,
+            -4,
+            -6,
+            -5,
+            -4,
+            -3,
+            -2
+          ],
+          "L": 2,
+          "f": 2
+        },
+        "h_x": 1,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "root coset (120)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "0",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10
+          ],
+          "dynkin_type": "E7 + A2",
+          "components": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "root_count": 132,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 1,
+            "example_k": [
+              [
+                2
+              ]
+            ],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 2,
+            "example_k": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 3,
+            "example_k": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                2,
+                0
+              ],
+              [
+                2,
+                2,
+                2
+              ]
+            ],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "4/3",
+        "dist_from_w9_approx": 0.54930614
+      }
+    ],
+    "8": [
+      {
+        "orbit_id": "M8_1",
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3
+        ],
+        "v10": [
+          10,
+          15,
+          20,
+          30,
+          25,
+          20,
+          15,
+          10,
+          5,
+          1
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 1,
+          "f": 4
+        },
+        "h_x": 0,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "zero (0)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "0",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "dynkin_type": "E8",
+          "components": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "root_count": 240,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "25/16",
+        "dist_from_w9_approx": 0.69314718
+      },
+      {
+        "orbit_id": "M8_2",
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "v10": [
+          8,
+          12,
+          16,
+          24,
+          20,
+          16,
+          12,
+          8,
+          4,
+          2
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 2,
+          "f": 2
+        },
+        "h_x": 0,
+        "gcd": 2,
+        "primitive": false,
+        "x_coset": "zero (0)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "0",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10
+          ],
+          "dynkin_type": "E8 + A1",
+          "components": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            [
+              10
+            ]
+          ],
+          "root_count": 242,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "1",
+        "dist_from_w9_approx": 0.0
+      },
+      {
+        "orbit_id": "M8_3",
+        "a": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "v10": [
+          6,
+          10,
+          13,
+          20,
+          17,
+          14,
+          11,
+          8,
+          5,
+          2
+        ],
+        "web": {
+          "x": [
+            -4,
+            -5,
+            -7,
+            -10,
+            -8,
+            -6,
+            -4,
+            -2
+          ],
+          "L": 2,
+          "f": 3
+        },
+        "h_x": 2,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "light coset (135)",
+        "sm_on_x": {
+          "colour": [
+            -1,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "1/3",
+          "Q": "1/3"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "dynkin_type": "D8",
+          "components": [
+            [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          ],
+          "root_count": 112,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "25/16",
+        "dist_from_w9_approx": 0.69314718
+      }
+    ],
+    "10": [
+      {
+        "orbit_id": "M10_1",
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          4
+        ],
+        "v10": [
+          12,
+          18,
+          24,
+          36,
+          30,
+          24,
+          18,
+          12,
+          6,
+          1
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 1,
+          "f": 5
+        },
+        "h_x": 0,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "zero (0)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "0",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "dynkin_type": "E8",
+          "components": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "root_count": 240,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "9/5",
+        "dist_from_w9_approx": 0.80471896
+      },
+      {
+        "orbit_id": "M10_2",
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "v10": [
+          8,
+          12,
+          16,
+          24,
+          20,
+          16,
+          12,
+          8,
+          5,
+          2
+        ],
+        "web": {
+          "x": [
+            -2,
+            -3,
+            -4,
+            -6,
+            -5,
+            -4,
+            -3,
+            -2
+          ],
+          "L": 2,
+          "f": 3
+        },
+        "h_x": 1,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "root coset (120)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "0",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9
+          ],
+          "dynkin_type": "E7 + A1",
+          "components": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              9
+            ]
+          ],
+          "root_count": 128,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "5/4",
+        "dist_from_w9_approx": 0.48121183
+      },
+      {
+        "orbit_id": "M10_3",
+        "a": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "v10": [
+          7,
+          10,
+          14,
+          21,
+          18,
+          15,
+          12,
+          9,
+          6,
+          3
+        ],
+        "web": {
+          "x": [
+            -5,
+            -8,
+            -10,
+            -15,
+            -12,
+            -9,
+            -6,
+            -3
+          ],
+          "L": 3,
+          "f": 3
+        },
+        "h_x": 4,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "light coset (135)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "-1/2",
+          "hyper_A": "1/2",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "dynkin_type": "A9",
+          "components": [
+            [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          ],
+          "root_count": 90,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 1,
+            "example_k": [
+              [
+                3,
+                2,
+                1
+              ]
+            ],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "9/5",
+        "dist_from_w9_approx": 0.80471896
+      }
+    ],
+    "12": [
+      {
+        "orbit_id": "M12_1",
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          5
+        ],
+        "v10": [
+          14,
+          21,
+          28,
+          42,
+          35,
+          28,
+          21,
+          14,
+          7,
+          1
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 1,
+          "f": 6
+        },
+        "h_x": 0,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "zero (0)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "0",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "dynkin_type": "E8",
+          "components": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "root_count": 240,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "49/24",
+        "dist_from_w9_approx": 0.89587973
+      },
+      {
+        "orbit_id": "M12_2",
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        "v10": [
+          10,
+          15,
+          20,
+          30,
+          25,
+          20,
+          15,
+          10,
+          5,
+          2
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 2,
+          "f": 3
+        },
+        "h_x": 0,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "zero (0)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "0",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "dynkin_type": "E8",
+          "components": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "root_count": 240,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "25/24",
+        "dist_from_w9_approx": 0.20273255
+      },
+      {
+        "orbit_id": "M12_3",
+        "a": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "v10": [
+          8,
+          13,
+          17,
+          26,
+          22,
+          18,
+          14,
+          10,
+          6,
+          2
+        ],
+        "web": {
+          "x": [
+            -4,
+            -5,
+            -7,
+            -10,
+            -8,
+            -6,
+            -4,
+            -2
+          ],
+          "L": 2,
+          "f": 4
+        },
+        "h_x": 2,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "light coset (135)",
+        "sm_on_x": {
+          "colour": [
+            -1,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "1/3",
+          "Q": "1/3"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "dynkin_type": "D8",
+          "components": [
+            [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          ],
+          "root_count": 112,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "3/2",
+        "dist_from_w9_approx": 0.65847895
+      },
+      {
+        "orbit_id": "M12_4",
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "v10": [
+          8,
+          12,
+          16,
+          24,
+          20,
+          16,
+          12,
+          9,
+          6,
+          3
+        ],
+        "web": {
+          "x": [
+            -4,
+            -6,
+            -8,
+            -12,
+            -10,
+            -8,
+            -6,
+            -3
+          ],
+          "L": 3,
+          "f": 3
+        },
+        "h_x": 3,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "root coset (120)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "0",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10
+          ],
+          "dynkin_type": "E6 + A3",
+          "components": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              8,
+              9,
+              10
+            ]
+          ],
+          "root_count": 84,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 2,
+            "example_k": [
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 6,
+            "example_k": [
+              [
+                3,
+                1,
+                0
+              ],
+              [
+                3,
+                1,
+                1
+              ],
+              [
+                3,
+                2,
+                0
+              ]
+            ],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "3/2",
+        "dist_from_w9_approx": 0.65847895
+      }
+    ],
+    "14": [
+      {
+        "orbit_id": "M14_1",
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          6
+        ],
+        "v10": [
+          16,
+          24,
+          32,
+          48,
+          40,
+          32,
+          24,
+          16,
+          8,
+          1
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 1,
+          "f": 7
+        },
+        "h_x": 0,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "zero (0)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "0",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "dynkin_type": "E8",
+          "components": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "root_count": 240,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "16/7",
+        "dist_from_w9_approx": 0.97295507
+      },
+      {
+        "orbit_id": "M14_2",
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        "v10": [
+          10,
+          15,
+          20,
+          30,
+          25,
+          20,
+          15,
+          10,
+          6,
+          2
+        ],
+        "web": {
+          "x": [
+            -2,
+            -3,
+            -4,
+            -6,
+            -5,
+            -4,
+            -3,
+            -2
+          ],
+          "L": 2,
+          "f": 4
+        },
+        "h_x": 1,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "root coset (120)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "0",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9
+          ],
+          "dynkin_type": "E7 + A1",
+          "components": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              9
+            ]
+          ],
+          "root_count": 128,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "9/7",
+        "dist_from_w9_approx": 0.51187462
+      },
+      {
+        "orbit_id": "M14_3",
+        "a": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "v10": [
+          8,
+          13,
+          17,
+          26,
+          22,
+          18,
+          14,
+          10,
+          6,
+          3
+        ],
+        "web": {
+          "x": [
+            -4,
+            -5,
+            -7,
+            -10,
+            -8,
+            -6,
+            -4,
+            -2
+          ],
+          "L": 3,
+          "f": 3
+        },
+        "h_x": 2,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "light coset (135)",
+        "sm_on_x": {
+          "colour": [
+            -1,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "1/3",
+          "Q": "1/3"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10
+          ],
+          "dynkin_type": "D7 + A1",
+          "components": [
+            [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            [
+              10
+            ]
+          ],
+          "root_count": 86,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "9/7",
+        "dist_from_w9_approx": 0.51187462
+      }
+    ],
+    "16": [
+      {
+        "orbit_id": "M16_1",
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7
+        ],
+        "v10": [
+          18,
+          27,
+          36,
+          54,
+          45,
+          36,
+          27,
+          18,
+          9,
+          1
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 1,
+          "f": 8
+        },
+        "h_x": 0,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "zero (0)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "0",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "dynkin_type": "E8",
+          "components": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "root_count": 240,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "81/32",
+        "dist_from_w9_approx": 1.03972077
+      },
+      {
+        "orbit_id": "M16_2",
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        "v10": [
+          12,
+          18,
+          24,
+          36,
+          30,
+          24,
+          18,
+          12,
+          6,
+          2
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 2,
+          "f": 4
+        },
+        "h_x": 0,
+        "gcd": 2,
+        "primitive": false,
+        "x_coset": "zero (0)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "0",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "dynkin_type": "E8",
+          "components": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "root_count": 240,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "9/8",
+        "dist_from_w9_approx": 0.34657359
+      },
+      {
+        "orbit_id": "M16_3",
+        "a": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        "v10": [
+          10,
+          16,
+          21,
+          32,
+          27,
+          22,
+          17,
+          12,
+          7,
+          2
+        ],
+        "web": {
+          "x": [
+            -4,
+            -5,
+            -7,
+            -10,
+            -8,
+            -6,
+            -4,
+            -2
+          ],
+          "L": 2,
+          "f": 5
+        },
+        "h_x": 2,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "light coset (135)",
+        "sm_on_x": {
+          "colour": [
+            -1,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "1/3",
+          "Q": "1/3"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "dynkin_type": "D8",
+          "components": [
+            [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          ],
+          "root_count": 112,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "49/32",
+        "dist_from_w9_approx": 0.67615658
+      },
+      {
+        "orbit_id": "M16_4",
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "v10": [
+          10,
+          15,
+          20,
+          30,
+          25,
+          20,
+          15,
+          10,
+          6,
+          3
+        ],
+        "web": {
+          "x": [
+            -2,
+            -3,
+            -4,
+            -6,
+            -5,
+            -4,
+            -3,
+            -2
+          ],
+          "L": 3,
+          "f": 3
+        },
+        "h_x": 1,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "root coset (120)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "0",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10
+          ],
+          "dynkin_type": "E7 + A1",
+          "components": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              10
+            ]
+          ],
+          "root_count": 128,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 1,
+            "example_k": [
+              [
+                3
+              ]
+            ],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 2,
+            "example_k": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 3,
+            "example_k": [
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                3,
+                3,
+                0
+              ],
+              [
+                3,
+                3,
+                3
+              ]
+            ],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "9/8",
+        "dist_from_w9_approx": 0.34657359
+      },
+      {
+        "orbit_id": "M16_5",
+        "a": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "v10": [
+          9,
+          13,
+          18,
+          27,
+          23,
+          19,
+          15,
+          11,
+          7,
+          3
+        ],
+        "web": {
+          "x": [
+            -5,
+            -8,
+            -10,
+            -15,
+            -12,
+            -9,
+            -6,
+            -3
+          ],
+          "L": 3,
+          "f": 4
+        },
+        "h_x": 4,
+        "gcd": 1,
+        "primitive": true,
+        "x_coset": "light coset (135)",
+        "sm_on_x": {
+          "colour": [
+            0,
+            0
+          ],
+          "T3": "-1/2",
+          "hyper_A": "1/2",
+          "Q": "0"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "dynkin_type": "A8",
+          "components": [
+            [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          ],
+          "root_count": 72,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 1,
+            "example_k": [
+              [
+                3
+              ]
+            ],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 2,
+            "example_k": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 3,
+            "example_k": [
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                3,
+                3,
+                0
+              ],
+              [
+                3,
+                3,
+                3
+              ]
+            ],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "49/32",
+        "dist_from_w9_approx": 0.67615658
+      },
+      {
+        "orbit_id": "M16_6",
+        "a": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "v10": [
+          8,
+          14,
+          18,
+          28,
+          24,
+          20,
+          16,
+          12,
+          8,
+          4
+        ],
+        "web": {
+          "x": [
+            -8,
+            -10,
+            -14,
+            -20,
+            -16,
+            -12,
+            -8,
+            -4
+          ],
+          "L": 4,
+          "f": 4
+        },
+        "h_x": 8,
+        "gcd": 2,
+        "primitive": false,
+        "x_coset": "2*E8 (nonzero)",
+        "sm_on_x": {
+          "colour": [
+            -2,
+            0
+          ],
+          "T3": "0",
+          "hyper_A": "2/3",
+          "Q": "2/3"
+        },
+        "orth": {
+          "zero_nodes_1based": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "dynkin_type": "D9",
+          "components": [
+            [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          ],
+          "root_count": 144,
+          "is_finite": true
+        },
+        "ext_real_roots": {
+          "E11": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E12": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          },
+          "E13": {
+            "count": 0,
+            "example_k": [],
+            "all_positive_k": true
+          }
+        },
+        "cosh2_from_w9": "2",
+        "dist_from_w9_approx": 0.88137359
+      }
+    ]
+  },
+  "billiard_cases": [
+    {
+      "label": "Fib_boost^1 on (0,1,1)",
+      "group": "fibonacci_boost_M2",
+      "start_web": {
+        "x": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 2,
+        "f": 5
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 89,
+      "bounces_max_idx": 89,
+      "bounces_steepest": 89,
+      "steepest_e9_s10": [
+        88,
+        1
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [
+        3,
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Fib_boost^2 on (0,1,1)",
+      "group": "fibonacci_boost_M2",
+      "start_web": {
+        "x": [
+          21,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 13,
+        "f": 34
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 207,
+      "bounces_max_idx": 207,
+      "bounces_steepest": 207,
+      "steepest_e9_s10": [
+        204,
+        3
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [
+        3,
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Fib_boost^3 on (0,1,1)",
+      "group": "fibonacci_boost_M2",
+      "start_web": {
+        "x": [
+          144,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 89,
+        "f": 233
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 325,
+      "bounces_max_idx": 325,
+      "bounces_steepest": 325,
+      "steepest_e9_s10": [
+        320,
+        5
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [
+        3,
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Fib_boost^4 on (0,1,1)",
+      "group": "fibonacci_boost_M2",
+      "start_web": {
+        "x": [
+          987,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 610,
+        "f": 1597
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 443,
+      "bounces_max_idx": 443,
+      "bounces_steepest": 443,
+      "steepest_e9_s10": [
+        436,
+        7
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [
+        3,
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Fib_boost^5 on (0,1,1)",
+      "group": "fibonacci_boost_M2",
+      "start_web": {
+        "x": [
+          6765,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 4181,
+        "f": 10946
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 561,
+      "bounces_max_idx": 561,
+      "bounces_steepest": 561,
+      "steepest_e9_s10": [
+        552,
+        9
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [
+        3,
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Fib_boost^1 on (0,1,2)",
+      "group": "fibonacci_boost_M4",
+      "start_web": {
+        "x": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 3,
+        "f": 9
+      },
+      "M2": 4,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 2
+      },
+      "orbit_id": "M4_1",
+      "orth_dynkin": "E8",
+      "orth_roots": 240,
+      "bounces_min_idx": 90,
+      "bounces_max_idx": 90,
+      "bounces_steepest": 90,
+      "steepest_e9_s10": [
+        89,
+        1
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Fib_boost^2 on (0,1,2)",
+      "group": "fibonacci_boost_M4",
+      "start_web": {
+        "x": [
+          36,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 22,
+        "f": 59
+      },
+      "M2": 4,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 2
+      },
+      "orbit_id": "M4_1",
+      "orth_dynkin": "E8",
+      "orth_roots": 240,
+      "bounces_min_idx": 208,
+      "bounces_max_idx": 208,
+      "bounces_steepest": 208,
+      "steepest_e9_s10": [
+        205,
+        3
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Fib_boost^3 on (0,1,2)",
+      "group": "fibonacci_boost_M4",
+      "start_web": {
+        "x": [
+          248,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 153,
+        "f": 402
+      },
+      "M2": 4,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 2
+      },
+      "orbit_id": "M4_1",
+      "orth_dynkin": "E8",
+      "orth_roots": 240,
+      "bounces_min_idx": 326,
+      "bounces_max_idx": 326,
+      "bounces_steepest": 326,
+      "steepest_e9_s10": [
+        321,
+        5
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Fib_boost^1 on (0,2,1)",
+      "group": "fibonacci_boost_M4",
+      "start_web": {
+        "x": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 3,
+        "f": 6
+      },
+      "M2": 4,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 2
+      },
+      "orbit_id": "M4_1",
+      "orth_dynkin": "E8",
+      "orth_roots": 240,
+      "bounces_min_idx": 89,
+      "bounces_max_idx": 89,
+      "bounces_steepest": 89,
+      "steepest_e9_s10": [
+        88,
+        1
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [
+        4,
+        3,
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Fib_boost^2 on (0,2,1)",
+      "group": "fibonacci_boost_M4",
+      "start_web": {
+        "x": [
+          27,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 17,
+        "f": 43
+      },
+      "M2": 4,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 2
+      },
+      "orbit_id": "M4_1",
+      "orth_dynkin": "E8",
+      "orth_roots": 240,
+      "bounces_min_idx": 207,
+      "bounces_max_idx": 207,
+      "bounces_steepest": 207,
+      "steepest_e9_s10": [
+        204,
+        3
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [
+        4,
+        3,
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Fib_boost^3 on (0,2,1)",
+      "group": "fibonacci_boost_M4",
+      "start_web": {
+        "x": [
+          184,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 114,
+        "f": 297
+      },
+      "M2": 4,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 2
+      },
+      "orbit_id": "M4_1",
+      "orth_dynkin": "E8",
+      "orth_roots": 240,
+      "bounces_min_idx": 325,
+      "bounces_max_idx": 325,
+      "bounces_steepest": 325,
+      "steepest_e9_s10": [
+        320,
+        5
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [
+        4,
+        3,
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Fib_boost^1 on w1=(x_h2,2,2)",
+      "group": "fibonacci_boost_M4",
+      "start_web": {
+        "x": [
+          1,
+          -5,
+          -7,
+          -10,
+          -8,
+          -6,
+          -4,
+          -2
+        ],
+        "L": 3,
+        "f": 8
+      },
+      "M2": 4,
+      "v0_chamber_a": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          -4,
+          -5,
+          -7,
+          -10,
+          -8,
+          -6,
+          -4,
+          -2
+        ],
+        "L": 2,
+        "f": 2
+      },
+      "orbit_id": "M4_2",
+      "orth_dynkin": "D9",
+      "orth_roots": 144,
+      "bounces_min_idx": 89,
+      "bounces_max_idx": 89,
+      "bounces_steepest": 89,
+      "steepest_e9_s10": [
+        88,
+        1
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Fib_boost^2 on w1=(x_h2,2,2)",
+      "group": "fibonacci_boost_M4",
+      "start_web": {
+        "x": [
+          29,
+          -5,
+          -7,
+          -10,
+          -8,
+          -6,
+          -4,
+          -2
+        ],
+        "L": 20,
+        "f": 53
+      },
+      "M2": 4,
+      "v0_chamber_a": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          -4,
+          -5,
+          -7,
+          -10,
+          -8,
+          -6,
+          -4,
+          -2
+        ],
+        "L": 2,
+        "f": 2
+      },
+      "orbit_id": "M4_2",
+      "orth_dynkin": "D9",
+      "orth_roots": 144,
+      "bounces_min_idx": 207,
+      "bounces_max_idx": 207,
+      "bounces_steepest": 207,
+      "steepest_e9_s10": [
+        204,
+        3
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Fib_boost^3 on w1=(x_h2,2,2)",
+      "group": "fibonacci_boost_M4",
+      "start_web": {
+        "x": [
+          220,
+          -5,
+          -7,
+          -10,
+          -8,
+          -6,
+          -4,
+          -2
+        ],
+        "L": 138,
+        "f": 362
+      },
+      "M2": 4,
+      "v0_chamber_a": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          -4,
+          -5,
+          -7,
+          -10,
+          -8,
+          -6,
+          -4,
+          -2
+        ],
+        "L": 2,
+        "f": 2
+      },
+      "orbit_id": "M4_2",
+      "orth_dynkin": "D9",
+      "orth_roots": 144,
+      "bounces_min_idx": 325,
+      "bounces_max_idx": 325,
+      "bounces_steepest": 325,
+      "steepest_e9_s10": [
+        320,
+        5
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "T10^1 on (0,1,1)",
+      "group": "T10_step",
+      "start_web": {
+        "x": [
+          -2,
+          -3,
+          -4,
+          -6,
+          -5,
+          -4,
+          -3,
+          -1
+        ],
+        "L": 2,
+        "f": 1
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 3,
+      "bounces_max_idx": 3,
+      "bounces_steepest": 3,
+      "steepest_e9_s10": [
+        2,
+        1
+      ],
+      "steepest_seq_head": [
+        8,
+        10,
+        9
+      ],
+      "steepest_seq_tail": [],
+      "min_idx_seq_head": [
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "label": "T10^2 on (0,1,1)",
+      "group": "T10_step",
+      "start_web": {
+        "x": [
+          -4,
+          -6,
+          -8,
+          -12,
+          -10,
+          -7,
+          -5,
+          -2
+        ],
+        "L": 2,
+        "f": 2
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 7,
+      "bounces_max_idx": 7,
+      "bounces_steepest": 7,
+      "steepest_e9_s10": [
+        6,
+        1
+      ],
+      "steepest_seq_head": [
+        6,
+        8,
+        7,
+        9,
+        8,
+        10,
+        9
+      ],
+      "steepest_seq_tail": [],
+      "min_idx_seq_head": [
+        6,
+        8,
+        7,
+        9,
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "label": "T10^3 on (0,1,1)",
+      "group": "T10_step",
+      "start_web": {
+        "x": [
+          -4,
+          -6,
+          -8,
+          -11,
+          -9,
+          -6,
+          -4,
+          -2
+        ],
+        "L": 2,
+        "f": 2
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 11,
+      "bounces_max_idx": 11,
+      "bounces_steepest": 11,
+      "steepest_e9_s10": [
+        10,
+        1
+      ],
+      "steepest_seq_head": [
+        4,
+        6,
+        5,
+        7,
+        6,
+        8,
+        7,
+        9,
+        8,
+        10,
+        9
+      ],
+      "steepest_seq_tail": [],
+      "min_idx_seq_head": [
+        4,
+        6,
+        5,
+        7,
+        6,
+        8,
+        7,
+        9,
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "label": "T10^5 on (0,1,1)",
+      "group": "T10_step",
+      "start_web": {
+        "x": [
+          -2,
+          -4,
+          -5,
+          -7,
+          -7,
+          -5,
+          -4,
+          -2
+        ],
+        "L": 2,
+        "f": 2
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 22,
+      "bounces_max_idx": 22,
+      "bounces_steepest": 22,
+      "steepest_e9_s10": [
+        21,
+        1
+      ],
+      "steepest_seq_head": [
+        4,
+        1,
+        3,
+        1,
+        2,
+        4,
+        5,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        7,
+        6,
+        8,
+        7,
+        9,
+        8,
+        10,
+        9
+      ],
+      "steepest_seq_tail": [],
+      "min_idx_seq_head": [
+        1,
+        4,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        7,
+        6,
+        8,
+        7,
+        9,
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "label": "T10^10 on (0,1,1)",
+      "group": "T10_step",
+      "start_web": {
+        "x": [
+          -5,
+          -9,
+          -12,
+          -15,
+          -14,
+          -9,
+          -7,
+          -3
+        ],
+        "L": 4,
+        "f": 4
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 66,
+      "bounces_max_idx": 66,
+      "bounces_steepest": 66,
+      "steepest_e9_s10": [
+        64,
+        2
+      ],
+      "steepest_seq_head": [
+        4,
+        6,
+        5,
+        1,
+        3,
+        2,
+        4,
+        2,
+        1,
+        3,
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        5,
+        6,
+        7,
+        8,
+        9,
+        4,
+        5,
+        6,
+        7,
+        8,
+        4,
+        5,
+        3,
+        4
+      ],
+      "steepest_seq_tail": [
+        1,
+        4,
+        3,
+        5,
+        4,
+        6,
+        5,
+        7,
+        6,
+        8,
+        7,
+        9,
+        8,
+        10,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        4,
+        2,
+        3,
+        1,
+        5,
+        4,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1,
+        4,
+        7,
+        6,
+        5,
+        4,
+        3,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1,
+        4,
+        3,
+        5
+      ]
+    },
+    {
+      "label": "D10^1 on (0,1,1)",
+      "group": "D10_step",
+      "start_web": {
+        "x": [
+          1,
+          0,
+          0,
+          3,
+          0,
+          2,
+          0,
+          1
+        ],
+        "L": 16,
+        "f": 1
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 220,
+      "bounces_max_idx": 220,
+      "bounces_steepest": 220,
+      "steepest_e9_s10": [
+        219,
+        1
+      ],
+      "steepest_seq_head": [
+        10,
+        4,
+        6,
+        5,
+        2,
+        1,
+        3,
+        4,
+        2,
+        1,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        4,
+        5,
+        6,
+        7
+      ],
+      "steepest_seq_tail": [
+        1,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        4,
+        2,
+        3,
+        1,
+        4,
+        5,
+        4,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1,
+        4,
+        3,
+        5,
+        6,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        8,
+        7,
+        6,
+        5
+      ]
+    },
+    {
+      "label": "D10^2 on (0,1,1)",
+      "group": "D10_step",
+      "start_web": {
+        "x": [
+          17,
+          0,
+          0,
+          51,
+          0,
+          34,
+          0,
+          17
+        ],
+        "L": 271,
+        "f": 16
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 491,
+      "bounces_max_idx": 491,
+      "bounces_steepest": 491,
+      "steepest_e9_s10": [
+        489,
+        2
+      ],
+      "steepest_seq_head": [
+        10,
+        4,
+        6,
+        5,
+        2,
+        1,
+        3,
+        4,
+        2,
+        1,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        4,
+        5,
+        6,
+        7
+      ],
+      "steepest_seq_tail": [
+        1,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        4,
+        2,
+        3,
+        1,
+        4,
+        5,
+        4,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1,
+        4,
+        3,
+        5,
+        6,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        8,
+        7,
+        6,
+        5
+      ]
+    },
+    {
+      "label": "D10^3 on (0,1,1)",
+      "group": "D10_step",
+      "start_web": {
+        "x": [
+          288,
+          0,
+          0,
+          864,
+          0,
+          576,
+          0,
+          288
+        ],
+        "L": 4591,
+        "f": 271
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 762,
+      "bounces_max_idx": 762,
+      "bounces_steepest": 762,
+      "steepest_e9_s10": [
+        759,
+        3
+      ],
+      "steepest_seq_head": [
+        10,
+        4,
+        6,
+        5,
+        2,
+        1,
+        3,
+        4,
+        2,
+        1,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        4,
+        5,
+        6,
+        7
+      ],
+      "steepest_seq_tail": [
+        1,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        4,
+        2,
+        3,
+        1,
+        4,
+        5,
+        4,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1,
+        4,
+        3,
+        5,
+        6,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        8,
+        7,
+        6,
+        5
+      ]
+    },
+    {
+      "label": "1509_Compton_M2 pair=2 (h=0)",
+      "group": "run1509_compton",
+      "start_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 0,
+      "bounces_max_idx": 0,
+      "bounces_steepest": 0,
+      "steepest_e9_s10": [
+        0,
+        0
+      ],
+      "steepest_seq_head": [],
+      "steepest_seq_tail": [],
+      "min_idx_seq_head": []
+    },
+    {
+      "label": "1509_Compton_M2 pair=1 (h=1)",
+      "group": "run1509_compton",
+      "start_web": {
+        "x": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 2
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 31,
+      "bounces_max_idx": 31,
+      "bounces_steepest": 31,
+      "steepest_e9_s10": [
+        31,
+        0
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        1,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "steepest_seq_tail": [
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        1,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "1509_Compton_M2 pair=0 (h=2)",
+      "group": "run1509_compton",
+      "start_web": {
+        "x": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 3
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 54,
+      "bounces_max_idx": 54,
+      "bounces_steepest": 54,
+      "steepest_e9_s10": [
+        54,
+        0
+      ],
+      "steepest_seq_head": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        1,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1
+      ],
+      "steepest_seq_tail": [
+        1,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        5,
+        4,
+        2,
+        6,
+        5,
+        4,
+        3,
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "label": "1509_Compton_M2 pair=-1 (h=3)",
+      "group": "run1509_compton",
+      "start_web": {
+        "x": [
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 4
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 72,
+      "bounces_max_idx": 72,
+      "bounces_steepest": 72,
+      "steepest_e9_s10": [
+        72,
+        0
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        6,
+        5,
+        7,
+        6,
+        8,
+        7,
+        3,
+        1,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        4,
+        2,
+        3,
+        1,
+        4,
+        5,
+        3,
+        4,
+        2,
+        3
+      ],
+      "steepest_seq_tail": [
+        4,
+        3,
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        1,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1,
+        4,
+        3,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "1509_Compton_M2 pair=-2 (h=4)",
+      "group": "run1509_compton",
+      "start_web": {
+        "x": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 5
+      },
+      "M2": 2,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 1
+      },
+      "orbit_id": "M2_1",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 88,
+      "bounces_max_idx": 88,
+      "bounces_steepest": 88,
+      "steepest_e9_s10": [
+        88,
+        0
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [
+        4,
+        3,
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "1509_Compton_M4_first pair=2 (h=0)",
+      "group": "run1509_compton",
+      "start_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 2,
+        "f": 1
+      },
+      "M2": 4,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 2
+      },
+      "orbit_id": "M4_1",
+      "orth_dynkin": "E8",
+      "orth_roots": 240,
+      "bounces_min_idx": 1,
+      "bounces_max_idx": 1,
+      "bounces_steepest": 1,
+      "steepest_e9_s10": [
+        0,
+        1
+      ],
+      "steepest_seq_head": [
+        10
+      ],
+      "steepest_seq_tail": [],
+      "min_idx_seq_head": [
+        10
+      ]
+    },
+    {
+      "label": "1509_Compton_M4_first pair=0 (h=2)",
+      "group": "run1509_compton",
+      "start_web": {
+        "x": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 2,
+        "f": 2
+      },
+      "M2": 4,
+      "v0_chamber_a": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          -4,
+          -5,
+          -7,
+          -10,
+          -8,
+          -6,
+          -4,
+          -2
+        ],
+        "L": 2,
+        "f": 2
+      },
+      "orbit_id": "M4_2",
+      "orth_dynkin": "D9",
+      "orth_roots": 144,
+      "bounces_min_idx": 40,
+      "bounces_max_idx": 40,
+      "bounces_steepest": 40,
+      "steepest_e9_s10": [
+        40,
+        0
+      ],
+      "steepest_seq_head": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        1,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1
+      ],
+      "steepest_seq_tail": [
+        5,
+        4,
+        2,
+        3,
+        1,
+        4,
+        3,
+        5,
+        4,
+        2,
+        6,
+        5,
+        4,
+        3,
+        1
+      ],
+      "min_idx_seq_head": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        5,
+        4,
+        2,
+        6,
+        5,
+        4,
+        3,
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "label": "1509_Compton_M4_first pair=-2 (h=4)",
+      "group": "run1509_compton",
+      "start_web": {
+        "x": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 2,
+        "f": 3
+      },
+      "M2": 4,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 1,
+        "f": 2
+      },
+      "orbit_id": "M4_1",
+      "orth_dynkin": "E8",
+      "orth_roots": 240,
+      "bounces_min_idx": 31,
+      "bounces_max_idx": 31,
+      "bounces_steepest": 31,
+      "steepest_e9_s10": [
+        30,
+        1
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "1509_B1+B2_tot h=0 (0)",
+      "group": "run1509_two_body_tot",
+      "start_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 2,
+        "f": 2
+      },
+      "M2": 8,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 2,
+        "f": 2
+      },
+      "orbit_id": "M8_2",
+      "orth_dynkin": "E8 + A1",
+      "orth_roots": 242,
+      "bounces_min_idx": 0,
+      "bounces_max_idx": 0,
+      "bounces_steepest": 0,
+      "steepest_e9_s10": [
+        0,
+        0
+      ],
+      "steepest_seq_head": [],
+      "steepest_seq_tail": [],
+      "min_idx_seq_head": []
+    },
+    {
+      "label": "1509_B1+B2_tot h=1 (r0)",
+      "group": "run1509_two_body_tot",
+      "start_web": {
+        "x": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 2,
+        "f": 3
+      },
+      "M2": 10,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "v0_web": {
+        "x": [
+          -2,
+          -3,
+          -4,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2
+        ],
+        "L": 2,
+        "f": 3
+      },
+      "orbit_id": "M10_2",
+      "orth_dynkin": "E7 + A1",
+      "orth_roots": 128,
+      "bounces_min_idx": 29,
+      "bounces_max_idx": 29,
+      "bounces_steepest": 29,
+      "steepest_e9_s10": [
+        29,
+        0
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "steepest_seq_tail": [],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "1509_B1+B2_tot h=2 (x_h2)",
+      "group": "run1509_two_body_tot",
+      "start_web": {
+        "x": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 2,
+        "f": 4
+      },
+      "M2": 12,
+      "v0_chamber_a": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "v0_web": {
+        "x": [
+          -4,
+          -5,
+          -7,
+          -10,
+          -8,
+          -6,
+          -4,
+          -2
+        ],
+        "L": 2,
+        "f": 4
+      },
+      "orbit_id": "M12_3",
+      "orth_dynkin": "D8",
+      "orth_roots": 112,
+      "bounces_min_idx": 40,
+      "bounces_max_idx": 40,
+      "bounces_steepest": 40,
+      "steepest_e9_s10": [
+        40,
+        0
+      ],
+      "steepest_seq_head": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        1,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1
+      ],
+      "steepest_seq_tail": [
+        5,
+        4,
+        2,
+        3,
+        1,
+        4,
+        3,
+        5,
+        4,
+        2,
+        6,
+        5,
+        4,
+        3,
+        1
+      ],
+      "min_idx_seq_head": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        5,
+        4,
+        2,
+        6,
+        5,
+        4,
+        3,
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "label": "1509_B1+B2_tot h=3 (x_h3)",
+      "group": "run1509_two_body_tot",
+      "start_web": {
+        "x": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "L": 2,
+        "f": 5
+      },
+      "M2": 14,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "v0_web": {
+        "x": [
+          -2,
+          -3,
+          -4,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2
+        ],
+        "L": 2,
+        "f": 4
+      },
+      "orbit_id": "M14_2",
+      "orth_dynkin": "E7 + A1",
+      "orth_roots": 128,
+      "bounces_min_idx": 45,
+      "bounces_max_idx": 45,
+      "bounces_steepest": 45,
+      "steepest_e9_s10": [
+        45,
+        0
+      ],
+      "steepest_seq_head": [
+        1,
+        2,
+        5,
+        4,
+        3,
+        1,
+        4,
+        2,
+        5,
+        6,
+        7,
+        8,
+        4,
+        5,
+        6,
+        7,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        4,
+        2,
+        3,
+        1,
+        4,
+        5,
+        3,
+        4
+      ],
+      "steepest_seq_tail": [
+        2,
+        3,
+        1,
+        4,
+        3,
+        5,
+        4,
+        6,
+        5,
+        7,
+        6,
+        8,
+        7,
+        9,
+        8
+      ],
+      "min_idx_seq_head": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        4,
+        2,
+        3,
+        1,
+        4,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1,
+        4,
+        3,
+        8,
+        7,
+        6,
+        5,
+        4
+      ]
+    },
+    {
+      "label": "1509_B1+B2_tot h=4 (2*r0)",
+      "group": "run1509_two_body_tot",
+      "start_web": {
+        "x": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 2,
+        "f": 6
+      },
+      "M2": 16,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2
+      ],
+      "v0_web": {
+        "x": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 2,
+        "f": 4
+      },
+      "orbit_id": "M16_2",
+      "orth_dynkin": "E8",
+      "orth_roots": 240,
+      "bounces_min_idx": 30,
+      "bounces_max_idx": 30,
+      "bounces_steepest": 30,
+      "steepest_e9_s10": [
+        30,
+        0
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steepest_seq_tail": [],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        2,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "1509_B1+B2_tot h=4 (non-2E8)",
+      "group": "run1509_two_body_tot",
+      "start_web": {
+        "x": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "L": 2,
+        "f": 6
+      },
+      "M2": 16,
+      "v0_chamber_a": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "v0_web": {
+        "x": [
+          -4,
+          -5,
+          -7,
+          -10,
+          -8,
+          -6,
+          -4,
+          -2
+        ],
+        "L": 2,
+        "f": 5
+      },
+      "orbit_id": "M16_3",
+      "orth_dynkin": "D8",
+      "orth_roots": 112,
+      "bounces_min_idx": 56,
+      "bounces_max_idx": 56,
+      "bounces_steepest": 56,
+      "steepest_e9_s10": [
+        56,
+        0
+      ],
+      "steepest_seq_head": [
+        1,
+        2,
+        5,
+        4,
+        3,
+        7,
+        6,
+        5,
+        4,
+        2,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        4,
+        3,
+        1,
+        5,
+        4,
+        3,
+        6,
+        7,
+        5,
+        6,
+        4,
+        5,
+        2
+      ],
+      "steepest_seq_tail": [
+        4,
+        3,
+        7,
+        6,
+        5,
+        4,
+        2,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        1
+      ],
+      "min_idx_seq_head": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        4,
+        2,
+        3,
+        1,
+        4,
+        6,
+        5,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1,
+        4,
+        3,
+        5,
+        4,
+        2,
+        6,
+        7,
+        8,
+        7,
+        6,
+        5
+      ]
+    },
+    {
+      "label": "1500_E11_sb (d=2, g=0, M2=30)",
+      "group": "run1500_sb",
+      "start_web": {
+        "x": [
+          2,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "L": 5,
+        "f": 4
+      },
+      "M2": 30,
+      "v0_chamber_a": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "v0_web": {
+        "x": [
+          -6,
+          -8,
+          -11,
+          -16,
+          -13,
+          -10,
+          -7,
+          -4
+        ],
+        "L": 4,
+        "f": 5
+      },
+      "orbit_id": "M>16",
+      "orth_dynkin": "D6 + A1",
+      "orth_roots": 62,
+      "bounces_min_idx": 46,
+      "bounces_max_idx": 46,
+      "bounces_steepest": 46,
+      "steepest_e9_s10": [
+        45,
+        1
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        2,
+        3,
+        4,
+        5,
+        6,
+        2,
+        3,
+        4,
+        5,
+        1,
+        3,
+        4,
+        2,
+        1,
+        3,
+        4,
+        5
+      ],
+      "steepest_seq_tail": [
+        7,
+        3,
+        1,
+        4,
+        3,
+        5,
+        4,
+        2,
+        6,
+        5,
+        4,
+        3,
+        1,
+        8,
+        10
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        3,
+        5,
+        4,
+        2,
+        3,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        8,
+        7,
+        6,
+        5,
+        4
+      ]
+    },
+    {
+      "label": "1500_E11_sb (d=4, g=0, M2=126)",
+      "group": "run1500_sb",
+      "start_web": {
+        "x": [
+          4,
+          -1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "L": 9,
+        "f": 9
+      },
+      "M2": 126,
+      "v0_chamber_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "v0_web": {
+        "x": [
+          -10,
+          -15,
+          -20,
+          -30,
+          -25,
+          -20,
+          -14,
+          -8
+        ],
+        "L": 9,
+        "f": 9
+      },
+      "orbit_id": "M>16",
+      "orth_dynkin": "D5 + A1 + A1",
+      "orth_roots": 44,
+      "bounces_min_idx": 50,
+      "bounces_max_idx": 50,
+      "bounces_steepest": 50,
+      "steepest_e9_s10": [
+        50,
+        0
+      ],
+      "steepest_seq_head": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        2,
+        4,
+        3,
+        5,
+        4,
+        2,
+        6,
+        5,
+        4,
+        3,
+        1,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        5
+      ],
+      "steepest_seq_tail": [
+        4,
+        5,
+        3,
+        4,
+        2,
+        3,
+        1,
+        4,
+        3,
+        5,
+        4,
+        6,
+        5,
+        7,
+        6
+      ],
+      "min_idx_seq_head": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        4,
+        2,
+        3,
+        4,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1,
+        4,
+        3,
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        1,
+        4,
+        3,
+        5,
+        4,
+        8,
+        7
+      ]
+    }
+  ],
+  "h9_geometry": {
+    "dihedral_counts": {
+      "pi/2": 36,
+      "pi/3": 9
+    },
+    "vertex_links": [
+      {
+        "corner": "w_1",
+        "M2": 4,
+        "kind": "finite timelike vertex",
+        "link_dynkin": "D9",
+        "link_finite": true,
+        "link_roots": 144
+      },
+      {
+        "corner": "w_2",
+        "M2": 10,
+        "kind": "finite timelike vertex",
+        "link_dynkin": "A9",
+        "link_finite": true,
+        "link_roots": 90
+      },
+      {
+        "corner": "w_3",
+        "M2": 18,
+        "kind": "finite timelike vertex",
+        "link_dynkin": "A1 + A8",
+        "link_finite": true,
+        "link_roots": 74
+      },
+      {
+        "corner": "w_4",
+        "M2": 42,
+        "kind": "finite timelike vertex",
+        "link_dynkin": "A2 + A1 + A6",
+        "link_finite": true,
+        "link_roots": 50
+      },
+      {
+        "corner": "w_5",
+        "M2": 30,
+        "kind": "finite timelike vertex",
+        "link_dynkin": "A4 + A5",
+        "link_finite": true,
+        "link_roots": 50
+      },
+      {
+        "corner": "w_6",
+        "M2": 20,
+        "kind": "finite timelike vertex",
+        "link_dynkin": "D5 + A4",
+        "link_finite": true,
+        "link_roots": 60
+      },
+      {
+        "corner": "w_7",
+        "M2": 12,
+        "kind": "finite timelike vertex",
+        "link_dynkin": "E6 + A3",
+        "link_finite": true,
+        "link_roots": 84
+      },
+      {
+        "corner": "w_8",
+        "M2": 6,
+        "kind": "finite timelike vertex",
+        "link_dynkin": "E7 + A2",
+        "link_finite": true,
+        "link_roots": 132
+      },
+      {
+        "corner": "w_9",
+        "M2": 2,
+        "kind": "finite timelike vertex",
+        "link_dynkin": "E8 + A1",
+        "link_finite": true,
+        "link_roots": 242
+      },
+      {
+        "corner": "w_10",
+        "M2": 0,
+        "kind": "ideal lightlike cusp",
+        "link_dynkin": "E9 (affine)",
+        "link_finite": false,
+        "link_roots": null
+      }
+    ],
+    "w1_to_w9_cosh2": [
+      [
+        "1",
+        "49/40",
+        "9/8",
+        "7/6",
+        "6/5",
+        "5/4",
+        "4/3",
+        "3/2",
+        "2"
+      ],
+      [
+        "49/40",
+        "1",
+        "49/45",
+        "21/20",
+        "27/25",
+        "9/8",
+        "6/5",
+        "27/20",
+        "9/5"
+      ],
+      [
+        "9/8",
+        "49/45",
+        "1",
+        "28/27",
+        "16/15",
+        "10/9",
+        "32/27",
+        "4/3",
+        "16/9"
+      ],
+      [
+        "7/6",
+        "21/20",
+        "28/27",
+        "1",
+        "36/35",
+        "15/14",
+        "8/7",
+        "9/7",
+        "12/7"
+      ],
+      [
+        "6/5",
+        "27/25",
+        "16/15",
+        "36/35",
+        "1",
+        "25/24",
+        "10/9",
+        "5/4",
+        "5/3"
+      ],
+      [
+        "5/4",
+        "9/8",
+        "10/9",
+        "15/14",
+        "25/24",
+        "1",
+        "16/15",
+        "6/5",
+        "8/5"
+      ],
+      [
+        "4/3",
+        "6/5",
+        "32/27",
+        "8/7",
+        "10/9",
+        "16/15",
+        "1",
+        "9/8",
+        "3/2"
+      ],
+      [
+        "3/2",
+        "27/20",
+        "4/3",
+        "9/7",
+        "5/4",
+        "6/5",
+        "9/8",
+        "1",
+        "4/3"
+      ],
+      [
+        "2",
+        "9/5",
+        "16/9",
+        "12/7",
+        "5/3",
+        "8/5",
+        "3/2",
+        "4/3",
+        "1"
+      ]
+    ],
+    "w1_to_w9_dist_approx": [
+      [
+        0.0,
+        0.45814537,
+        0.34657359,
+        0.39768273,
+        0.43350736,
+        0.48121183,
+        0.54930614,
+        0.65847895,
+        0.88137359
+      ],
+      [
+        0.45814537,
+        0.0,
+        0.29389333,
+        0.22178413,
+        0.27920111,
+        0.34657359,
+        0.43350736,
+        0.56161549,
+        0.80471896
+      ],
+      [
+        0.34657359,
+        0.29389333,
+        0.0,
+        0.1912815,
+        0.25541281,
+        0.32745015,
+        0.418048,
+        0.54930614,
+        0.79536546
+      ],
+      [
+        0.39768273,
+        0.22178413,
+        0.1912815,
+        0.0,
+        0.16823612,
+        0.26417768,
+        0.36949897,
+        0.51187462,
+        0.76754085
+      ],
+      [
+        0.43350736,
+        0.27920111,
+        0.25541281,
+        0.16823612,
+        0.0,
+        0.20273255,
+        0.32745015,
+        0.48121183,
+        0.74549815
+      ],
+      [
+        0.48121183,
+        0.34657359,
+        0.32745015,
+        0.26417768,
+        0.20273255,
+        0.0,
+        0.25541281,
+        0.43350736,
+        0.71270847
+      ],
+      [
+        0.54930614,
+        0.43350736,
+        0.418048,
+        0.36949897,
+        0.32745015,
+        0.25541281,
+        0.0,
+        0.34657359,
+        0.65847895
+      ],
+      [
+        0.65847895,
+        0.56161549,
+        0.54930614,
+        0.51187462,
+        0.48121183,
+        0.43350736,
+        0.34657359,
+        0.0,
+        0.54930614
+      ],
+      [
+        0.88137359,
+        0.80471896,
+        0.79536546,
+        0.76754085,
+        0.74549815,
+        0.71270847,
+        0.65847895,
+        0.54930614,
+        0.0
+      ]
+    ],
+    "min_corner_pair": {
+      "cosh2": "36/35",
+      "dist_approx": 0.16823612,
+      "corners": [
+        4,
+        5
+      ]
+    },
+    "max_corner_pair": {
+      "cosh2": "2",
+      "dist_approx": 0.88137359,
+      "corners": [
+        1,
+        9
+      ]
+    },
+    "m2_2_shells_from_w9": [
+      {
+        "L_plus_f": 2,
+        "cosh_d": "1",
+        "cosh2_d": "1",
+        "v2": "0",
+        "dist_approx": 0.0,
+        "vector_count": 1
+      },
+      {
+        "L_plus_f": 3,
+        "cosh_d": "3/2",
+        "cosh2_d": "9/4",
+        "v2": "5/9",
+        "dist_approx": 0.96242365,
+        "vector_count": 480
+      },
+      {
+        "L_plus_f": 4,
+        "cosh_d": "2",
+        "cosh2_d": "4",
+        "v2": "3/4",
+        "dist_approx": 1.3169579,
+        "vector_count": 11040
+      },
+      {
+        "L_plus_f": 5,
+        "cosh_d": "5/2",
+        "cosh2_d": "25/4",
+        "v2": "21/25",
+        "dist_approx": 1.56679924,
+        "vector_count": 73920
+      },
+      {
+        "L_plus_f": 6,
+        "cosh_d": "3",
+        "cosh2_d": "9",
+        "v2": "8/9",
+        "dist_approx": 1.76274717,
+        "vector_count": 340560
+      }
+    ],
+    "nearest_inside_M2_le_16_to_w9": [
+      {
+        "M2": 12,
+        "L": 2,
+        "f": 3,
+        "h_x": 0,
+        "cosh2_d": "25/24",
+        "v2": "1/25",
+        "dist_approx": 0.20273255
+      },
+      {
+        "M2": 12,
+        "L": 3,
+        "f": 2,
+        "h_x": 0,
+        "cosh2_d": "25/24",
+        "v2": "1/25",
+        "dist_approx": 0.20273255
+      },
+      {
+        "M2": 4,
+        "L": 1,
+        "f": 2,
+        "h_x": 0,
+        "cosh2_d": "9/8",
+        "v2": "1/9",
+        "dist_approx": 0.34657359
+      },
+      {
+        "M2": 4,
+        "L": 2,
+        "f": 1,
+        "h_x": 0,
+        "cosh2_d": "9/8",
+        "v2": "1/9",
+        "dist_approx": 0.34657359
+      },
+      {
+        "M2": 16,
+        "L": 2,
+        "f": 4,
+        "h_x": 0,
+        "cosh2_d": "9/8",
+        "v2": "1/9",
+        "dist_approx": 0.34657359
+      },
+      {
+        "M2": 16,
+        "L": 3,
+        "f": 3,
+        "h_x": 1,
+        "cosh2_d": "9/8",
+        "v2": "1/9",
+        "dist_approx": 0.34657359
+      },
+      {
+        "M2": 16,
+        "L": 4,
+        "f": 2,
+        "h_x": 0,
+        "cosh2_d": "9/8",
+        "v2": "1/9",
+        "dist_approx": 0.34657359
+      },
+      {
+        "M2": 6,
+        "L": 1,
+        "f": 3,
+        "h_x": 0,
+        "cosh2_d": "4/3",
+        "v2": "1/4",
+        "dist_approx": 0.54930614
+      },
+      {
+        "M2": 6,
+        "L": 3,
+        "f": 1,
+        "h_x": 0,
+        "cosh2_d": "4/3",
+        "v2": "1/4",
+        "dist_approx": 0.54930614
+      },
+      {
+        "M2": 8,
+        "L": 1,
+        "f": 4,
+        "h_x": 0,
+        "cosh2_d": "25/16",
+        "v2": "9/25",
+        "dist_approx": 0.69314718
+      },
+      {
+        "M2": 8,
+        "L": 4,
+        "f": 1,
+        "h_x": 0,
+        "cosh2_d": "25/16",
+        "v2": "9/25",
+        "dist_approx": 0.69314718
+      },
+      {
+        "M2": 10,
+        "L": 1,
+        "f": 5,
+        "h_x": 0,
+        "cosh2_d": "9/5",
+        "v2": "4/9",
+        "dist_approx": 0.80471896
+      }
+    ],
+    "nearest_chamber_orbits_to_w9": [
+      {
+        "orbit_id": "M2_1",
+        "M2": 2,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 1,
+          "f": 1
+        },
+        "cosh2_from_w9": "1",
+        "dist_from_w9_approx": 0.0
+      },
+      {
+        "orbit_id": "M8_2",
+        "M2": 8,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 2,
+          "f": 2
+        },
+        "cosh2_from_w9": "1",
+        "dist_from_w9_approx": 0.0
+      },
+      {
+        "orbit_id": "M12_2",
+        "M2": 12,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 2,
+          "f": 3
+        },
+        "cosh2_from_w9": "25/24",
+        "dist_from_w9_approx": 0.20273255
+      },
+      {
+        "orbit_id": "M4_1",
+        "M2": 4,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 1,
+          "f": 2
+        },
+        "cosh2_from_w9": "9/8",
+        "dist_from_w9_approx": 0.34657359
+      },
+      {
+        "orbit_id": "M16_2",
+        "M2": 16,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 2,
+          "f": 4
+        },
+        "cosh2_from_w9": "9/8",
+        "dist_from_w9_approx": 0.34657359
+      },
+      {
+        "orbit_id": "M16_4",
+        "M2": 16,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "web": {
+          "x": [
+            -2,
+            -3,
+            -4,
+            -6,
+            -5,
+            -4,
+            -3,
+            -2
+          ],
+          "L": 3,
+          "f": 3
+        },
+        "cosh2_from_w9": "9/8",
+        "dist_from_w9_approx": 0.34657359
+      },
+      {
+        "orbit_id": "M10_2",
+        "M2": 10,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "web": {
+          "x": [
+            -2,
+            -3,
+            -4,
+            -6,
+            -5,
+            -4,
+            -3,
+            -2
+          ],
+          "L": 2,
+          "f": 3
+        },
+        "cosh2_from_w9": "5/4",
+        "dist_from_w9_approx": 0.48121183
+      },
+      {
+        "orbit_id": "M14_2",
+        "M2": 14,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        "web": {
+          "x": [
+            -2,
+            -3,
+            -4,
+            -6,
+            -5,
+            -4,
+            -3,
+            -2
+          ],
+          "L": 2,
+          "f": 4
+        },
+        "cosh2_from_w9": "9/7",
+        "dist_from_w9_approx": 0.51187462
+      },
+      {
+        "orbit_id": "M14_3",
+        "M2": 14,
+        "a": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "web": {
+          "x": [
+            -4,
+            -5,
+            -7,
+            -10,
+            -8,
+            -6,
+            -4,
+            -2
+          ],
+          "L": 3,
+          "f": 3
+        },
+        "cosh2_from_w9": "9/7",
+        "dist_from_w9_approx": 0.51187462
+      },
+      {
+        "orbit_id": "M6_1",
+        "M2": 6,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        "web": {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": 1,
+          "f": 3
+        },
+        "cosh2_from_w9": "4/3",
+        "dist_from_w9_approx": 0.54930614
+      },
+      {
+        "orbit_id": "M6_2",
+        "M2": 6,
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "web": {
+          "x": [
+            -2,
+            -3,
+            -4,
+            -6,
+            -5,
+            -4,
+            -3,
+            -2
+          ],
+          "L": 2,
+          "f": 2
+        },
+        "cosh2_from_w9": "4/3",
+        "dist_from_w9_approx": 0.54930614
+      },
+      {
+        "orbit_id": "M12_3",
+        "M2": 12,
+        "a": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "web": {
+          "x": [
+            -4,
+            -5,
+            -7,
+            -10,
+            -8,
+            -6,
+            -4,
+            -2
+          ],
+          "L": 2,
+          "f": 4
+        },
+        "cosh2_from_w9": "3/2",
+        "dist_from_w9_approx": 0.65847895
+      }
+    ]
+  }
+}

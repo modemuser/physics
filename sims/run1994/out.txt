@@ -1,0 +1,297 @@
+RUN 1994.  c_n = tick (standard order 4,2,3,5,1,6,7,8,0) then s_10..s_n, on E_n = E8 + links (split basis; Gram diag(E8, 0 on / -1 off the diagonal)).
+<u, v> is E_n's form.  A root a of E8 is (a, 0).  The periodic part of g_t = <c^t a, x> is <c^t P a, x>, P the projector on the cyclotomic part.
+
+================ STEP 1: an instance of the modem at E_n ================
+
+-- E9 (reference): the tick on E9 has polynomial (x - 1)**2*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1) : a factor (x-1)^2, i.e. a fixed line AND a shear (the stack): the day sum f.
+
+==== E12 (4 links) ====
+  polynomial of c_12: (x**2 + x + 1)*(x**10 - x**8 - x**5 - x**2 + 1)
+  factor x - 1 present: False (value of the polynomial at 1: -3).  The other factor (degree 10) has 1 real root(s) above 1: the whole sequence <c^t a, x> grows.
+  whole sequence <c^t theta, theta>, t = 0..6: [2, -1, -2, -3, -4, -3, -2]  (whole numbers, not periodic)
+  -- the part of period 3 (Phi_3, dimension 2):
+     lattice E12 cut ker Phi_3(c): Gram [[8, 4], [4, 8]], det 48, positive definite: True
+     E8 parts of its basis: rank 2; squared parts in the tick's rings (1, 2, 3, 5) of each: [[0, 0, 6, 0], [0, 0, 6, 0]]
+     link parts of its basis (columns): [[0, -1, 1, 0], [1, -1, 0, 1]]
+     meets E8 in dimension 0; meets the links' space in dimension 0
+     E8 roots with a nonzero part in it: 168 of 240; |P a|^2 over the roots (value: count): {0: 72, 1/2: 162, 3/2: 6}
+     denominators of P (lcm of its entries): 4
+     reader theta   : |P x|^2 = 1/2      <Px, c Px> = -1/4    periodic part on the 240 roots: whole numbers: False (common denominator 4); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 1/8, 3/8]
+     reader node 9  : |P x|^2 = 1/2      <Px, c Px> = -1/4    periodic part on the 240 roots: whole numbers: False (common denominator 4); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 1/8, 3/8]
+     reader node 10 : |P x|^2 = 1/2      <Px, c Px> = -1/4    periodic part on the 240 roots: whole numbers: False (common denominator 4); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 1/8, 3/8]
+     reader node 11 : |P x|^2 = 1/2      <Px, c Px> = -1/4    periodic part on the 240 roots: whole numbers: False (common denominator 4); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 1/8, 3/8]
+     reader node 12 : |P x|^2 = 1/2      <Px, c Px> = -1/4    periodic part on the 240 roots: whole numbers: False (common denominator 4); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 1/8, 3/8]
+     reader link 1  : |P x|^2 = 0        <Px, c Px> = 0       periodic part on the 240 roots: whole numbers: True (common denominator 1); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0]
+     reader link 2  : |P x|^2 = 1/2      <Px, c Px> = -1/4    periodic part on the 240 roots: whole numbers: False (common denominator 4); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 1/8, 3/8]
+     reader link 3  : |P x|^2 = 1/2      <Px, c Px> = -1/4    periodic part on the 240 roots: whole numbers: False (common denominator 4); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 1/8, 3/8]
+     reader link 4  : |P x|^2 = 0        <Px, c Px> = 0       periodic part on the 240 roots: whole numbers: True (common denominator 1); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0]
+     shortest vectors of the lattice: squared length 8, 6 of them (coefficients up to 3)
+     generator x0 = [0, 0, -1, 0, 1, 0, 0, 1, 0, 1, -1, 0]; its turns c^-t x0, t < 2, span the lattice with index 1; orbit of x0 under c has 3 vectors, holds all shortest: True
+     reader x0 (in the lattice): <c^t a, x0> itself (no projection) is whole and periodic with period 3 for all 240 roots: True
+       sum over the period (the day sum) is 0 for every root: True  => the day vector sum_t c^-t x0 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], norm 0: no steady part
+       classes of roots by (empty ticks, +bits, -bits, largest |bit|, mean square): count
+          (0, 1, 2, 2, 2) : 81
+          (0, 2, 1, 2, 2) : 81
+          (1, 1, 1, 3, 6) : 6
+          (3, 0, 0, 0, 0) : 72
+       the links and the added nodes read by x0 (bits t = 0..2): {'link 1': [0, 0, 0], 'link 2': [1, 1, -2], 'link 3': [-1, 2, -1], 'link 4': [0, 0, 0], 'node 9': [-1, 2, -1], 'node 10': [-1, -1, 2], 'node 11': [2, -1, -1], 'node 12': [-1, 2, -1]}
+
+==== E13 (5 links) ====
+  polynomial of c_13: (x + 1)*(x**4 + 1)*(x**8 - x**5 - x**4 - x**3 + 1)
+  factor x - 1 present: False (value of the polynomial at 1: -4).  The other factor (degree 8) has 1 real root(s) above 1: the whole sequence <c^t a, x> grows.
+  whole sequence <c^t theta, theta>, t = 0..16: [2, -1, -2, -3, -4, -5, -3, -3, -4, -6, -8, -14, -17, -20, -24, -31, -37]  (whole numbers, not periodic)
+  -- the part of period 2 (Phi_2, dimension 1):
+     lattice E13 cut ker Phi_2(c): Gram [[12]], det 12, positive definite: True
+     E8 parts of its basis: rank 1; squared parts in the tick's rings (1, 2, 3, 5) of each: [[0, 8, 0, 0]]
+     link parts of its basis (columns): [[1, -1, 1, -1, 1]]
+     meets E8 in dimension 0; meets the links' space in dimension 0
+     E8 roots with a nonzero part in it: 114 of 240; |P a|^2 over the roots (value: count): {0: 126, 1/3: 112, 4/3: 2}
+     denominators of P (lcm of its entries): 6
+     reader theta   : |P x|^2 = 1/3      <Px, c Px> = -1/3    periodic part on the 240 roots: whole numbers: False (common denominator 3); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 1/9, 4/9]
+     reader node 9  : |P x|^2 = 1/3      <Px, c Px> = -1/3    periodic part on the 240 roots: whole numbers: False (common denominator 3); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 1/9, 4/9]
+     reader node 10 : |P x|^2 = 1/3      <Px, c Px> = -1/3    periodic part on the 240 roots: whole numbers: False (common denominator 3); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 1/9, 4/9]
+     reader node 11 : |P x|^2 = 1/3      <Px, c Px> = -1/3    periodic part on the 240 roots: whole numbers: False (common denominator 3); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 1/9, 4/9]
+     reader node 12 : |P x|^2 = 1/3      <Px, c Px> = -1/3    periodic part on the 240 roots: whole numbers: False (common denominator 3); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 1/9, 4/9]
+     reader node 13 : |P x|^2 = 1/3      <Px, c Px> = -1/3    periodic part on the 240 roots: whole numbers: False (common denominator 3); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 1/9, 4/9]
+     reader link 1  : |P x|^2 = 0        <Px, c Px> = 0       periodic part on the 240 roots: whole numbers: True (common denominator 1); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0]
+     reader link 2  : |P x|^2 = 1/3      <Px, c Px> = -1/3    periodic part on the 240 roots: whole numbers: False (common denominator 3); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 1/9, 4/9]
+     reader link 3  : |P x|^2 = 0        <Px, c Px> = 0       periodic part on the 240 roots: whole numbers: True (common denominator 1); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0]
+     reader link 4  : |P x|^2 = 1/3      <Px, c Px> = -1/3    periodic part on the 240 roots: whole numbers: False (common denominator 3); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 1/9, 4/9]
+     reader link 5  : |P x|^2 = 0        <Px, c Px> = 0       periodic part on the 240 roots: whole numbers: True (common denominator 1); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0]
+     shortest vectors of the lattice: squared length 12, 2 of them (coefficients up to 3)
+     generator x0 = [-2, -4, -4, -6, -4, -4, -2, -2, -1, 1, -1, 1, -1]; its turns c^-t x0, t < 1, span the lattice with index 1; orbit of x0 under c has 2 vectors, holds all shortest: True
+     reader x0 (in the lattice): <c^t a, x0> itself (no projection) is whole and periodic with period 2 for all 240 roots: True
+       g_(t+1) = -g_t: True
+       sum over the period (the day sum) is 0 for every root: True  => the day vector sum_t c^-t x0 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], norm 0: no steady part
+       classes of roots by (empty ticks, +bits, -bits, largest |bit|, mean square): count
+          (0, 1, 1, 2, 4) : 112
+          (0, 1, 1, 4, 16) : 2
+          (2, 0, 0, 0, 0) : 126
+       the links and the added nodes read by x0 (bits t = 0..1): {'link 1': [0, 0], 'link 2': [2, -2], 'link 3': [0, 0], 'link 4': [2, -2], 'link 5': [0, 0], 'node 9': [2, -2], 'node 10': [-2, 2], 'node 11': [2, -2], 'node 12': [-2, 2], 'node 13': [2, -2]}
+  -- the part of period 8 (Phi_8, dimension 4):
+     lattice E13 cut ker Phi_8(c): Gram [[4, -1, 0, 1], [-1, 4, -1, 0], [0, -1, 4, -1], [1, 0, -1, 4]], det 196, positive definite: True
+     E8 parts of its basis: rank 4; squared parts in the tick's rings (1, 2, 3, 5) of each: [[1/30, 1/2, 2/3, 14/5], [0, 0, 2, 2], [1/30, 1/2, 2/3, 14/5], [2/15, 0, 2/3, 6/5]]
+     link parts of its basis (columns): [[0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 0], [-1, 0, 0, 0, 1]]
+     meets E8 in dimension 0; meets the links' space in dimension 0
+     E8 roots with a nonzero part in it: 234 of 240; |P a|^2 over the roots (value: count): {0: 6, 3/7: 48, 4/7: 42, 5/7: 28, 6/7: 24, 8/7: 30, 9/7: 16, 10/7: 8, 11/7: 8, 12/7: 12, 13/7: 4, 15/7: 8, 16/7: 6}
+     denominators of P (lcm of its entries): 14
+     reader theta   : |P x|^2 = 15/7     <Px, c Px> = 9/7     periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 27/196, 15/98, 27/98, 39/98, 81/196, '..']
+     reader node 9  : |P x|^2 = 3/7      <Px, c Px> = -1/7    periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 9/196, 5/98, 11/196, 9/98, 5/49, '..']
+     reader node 10 : |P x|^2 = 3/7      <Px, c Px> = -1/7    periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 9/196, 5/98, 11/196, 9/98, 5/49, '..']
+     reader node 11 : |P x|^2 = 3/7      <Px, c Px> = -1/7    periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 9/196, 5/98, 11/196, 9/98, 5/49, '..']
+     reader node 12 : |P x|^2 = 3/7      <Px, c Px> = -1/7    periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 9/196, 5/98, 11/196, 9/98, 5/49, '..']
+     reader node 13 : |P x|^2 = 3/7      <Px, c Px> = -1/7    periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 9/196, 5/98, 11/196, 9/98, 5/49, '..']
+     reader link 1  : |P x|^2 = 10/7     <Px, c Px> = 6/7     periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 9/98, 5/49, 9/49, 13/49, 27/98, '..']
+     reader link 2  : |P x|^2 = 5/7      <Px, c Px> = 3/7     periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 9/196, 5/98, 9/98, 13/98, 27/196, '..']
+     reader link 3  : |P x|^2 = 4/7      <Px, c Px> = 1/7     periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 5/98, 9/98, 5/49, 11/98, 13/98, '..']
+     reader link 4  : |P x|^2 = 5/7      <Px, c Px> = 3/7     periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 9/196, 5/98, 9/98, 13/98, 27/196, '..']
+     reader link 5  : |P x|^2 = 10/7     <Px, c Px> = 6/7     periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 9/98, 5/49, 9/49, 13/49, 27/98, '..']
+     shortest vectors of the lattice: squared length 4, 8 of them (coefficients up to 3)
+     generator x0 = [-2, -3, -5, -6, -5, -4, -2, -1, 0, -1, 0, 0, 0]; its turns c^-t x0, t < 4, span the lattice with index 1; orbit of x0 under c has 8 vectors, holds all shortest: True
+     reader x0 (in the lattice): <c^t a, x0> itself (no projection) is whole and periodic with period 8 for all 240 roots: True
+       g_(t+4) = -g_t: True
+       sum over the period (the day sum) is 0 for every root: True  => the day vector sum_t c^-t x0 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], norm 0: no steady part
+       energy rule: mean_t g_t^2 = |P a|^2 |x0|^2 / 4 + <Pa, c Pa> <x0, c x0> / 2  (|x0|^2 = 4, <x0, c x0> = -1): holds on all 240: True
+       classes of roots by (empty ticks, +bits, -bits, largest |bit|, mean square): count
+          (0, 4, 4, 1, 1) : 32
+          (2, 3, 3, 2, 3/2) : 66
+          (4, 2, 2, 1, 1/2) : 118
+          (4, 2, 2, 2, 2) : 2
+          (6, 1, 1, 2, 1) : 16
+          (8, 0, 0, 0, 0) : 6
+       the links and the added nodes read by x0 (bits t = 0..7): {'link 1': [1, 1, 1, 1, -1, -1, -1, -1], 'link 2': [0, 1, 1, 0, 0, -1, -1, 0], 'link 3': [1, 0, 1, 0, -1, 0, -1, 0], 'link 4': [1, 1, 0, 0, -1, -1, 0, 0], 'link 5': [1, 1, 1, -1, -1, -1, -1, 1], 'node 9': [0, 0, 1, -1, 0, 0, -1, 1], 'node 10': [1, 0, 0, 1, -1, 0, 0, -1], 'node 11': [-1, 1, 0, 0, 1, -1, 0, 0], 'node 12': [0, -1, 1, 0, 0, 1, -1, 0], 'node 13': [0, 0, -1, 1, 0, 0, 1, -1]}
+
+==== E14 (6 links) ====
+  polynomial of c_14: (x**4 + x**3 + x**2 + x + 1)*(x**10 - x**8 - x**7 + x**5 - x**3 - x**2 + 1)
+  factor x - 1 present: False (value of the polynomial at 1: -5).  The other factor (degree 10) has 1 real root(s) above 1: the whole sequence <c^t a, x> grows.
+  whole sequence <c^t theta, theta>, t = 0..10: [2, -1, -2, -3, -4, -5, -5, -4, -5, -7, -9]  (whole numbers, not periodic)
+  -- the part of period 5 (Phi_5, dimension 4):
+     lattice E14 cut ker Phi_5(c): Gram [[8, 3, 4, 5], [3, 6, 2, 4], [4, 2, 6, 3], [5, 4, 3, 8]], det 605, positive definite: True
+     E8 parts of its basis: rank 4; squared parts in the tick's rings (1, 2, 3, 5) of each: [[0, 0, 0, 6], [0, 0, 0, 4], [0, 0, 0, 4], [0, 0, 0, 6]]
+     link parts of its basis (columns): [[0, -1, 1, 0, 0, 0], [0, -1, 0, 1, 0, 0], [0, -1, 0, 0, 1, 0], [1, -1, 0, 0, 0, 1]]
+     meets E8 in dimension 0; meets the links' space in dimension 0
+     E8 roots with a nonzero part in it: 220 of 240; |P a|^2 over the roots (value: count): {0: 20, 6/11: 100, 8/11: 50, 10/11: 50, 14/11: 10, 16/11: 10}
+     denominators of P (lcm of its entries): 11
+     reader theta   : |P x|^2 = 6/11     <Px, c Px> = -2/11   periodic part on the 240 roots: whole numbers: False (common denominator 11); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 46/605, 54/605, 84/605, 20/121, 26/121]
+     reader node 9  : |P x|^2 = 6/11     <Px, c Px> = -2/11   periodic part on the 240 roots: whole numbers: False (common denominator 11); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 46/605, 54/605, 84/605, 20/121, 26/121]
+     reader node 10 : |P x|^2 = 6/11     <Px, c Px> = -2/11   periodic part on the 240 roots: whole numbers: False (common denominator 11); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 46/605, 54/605, 84/605, 20/121, 26/121]
+     reader node 11 : |P x|^2 = 6/11     <Px, c Px> = -2/11   periodic part on the 240 roots: whole numbers: False (common denominator 11); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 46/605, 54/605, 84/605, 20/121, 26/121]
+     reader node 12 : |P x|^2 = 6/11     <Px, c Px> = -2/11   periodic part on the 240 roots: whole numbers: False (common denominator 11); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 46/605, 54/605, 84/605, 20/121, 26/121]
+     reader node 13 : |P x|^2 = 6/11     <Px, c Px> = -2/11   periodic part on the 240 roots: whole numbers: False (common denominator 11); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 46/605, 54/605, 84/605, 20/121, 26/121]
+     reader node 14 : |P x|^2 = 6/11     <Px, c Px> = -2/11   periodic part on the 240 roots: whole numbers: False (common denominator 11); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 46/605, 54/605, 84/605, 20/121, 26/121]
+     reader link 1  : |P x|^2 = 0        <Px, c Px> = 0       periodic part on the 240 roots: whole numbers: True (common denominator 1); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0]
+     reader link 2  : |P x|^2 = 6/11     <Px, c Px> = -2/11   periodic part on the 240 roots: whole numbers: False (common denominator 11); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 46/605, 54/605, 84/605, 20/121, 26/121]
+     reader link 3  : |P x|^2 = 8/11     <Px, c Px> = 1/11    periodic part on the 240 roots: whole numbers: False (common denominator 11); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 46/605, 54/605, 20/121, 116/605, 34/121]
+     reader link 4  : |P x|^2 = 8/11     <Px, c Px> = 1/11    periodic part on the 240 roots: whole numbers: False (common denominator 11); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 46/605, 54/605, 20/121, 116/605, 34/121]
+     reader link 5  : |P x|^2 = 6/11     <Px, c Px> = -2/11   periodic part on the 240 roots: whole numbers: False (common denominator 11); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 46/605, 54/605, 84/605, 20/121, 26/121]
+     reader link 6  : |P x|^2 = 0        <Px, c Px> = 0       periodic part on the 240 roots: whole numbers: True (common denominator 1); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0]
+     shortest vectors of the lattice: squared length 6, 10 of them (coefficients up to 3)
+     generator x0 = [2, 2, 4, 5, 5, 4, 2, 1, 1, 0, -1, 0, 0, 1]; its turns c^-t x0, t < 4, span the lattice with index 1; orbit of x0 under c has 5 vectors, holds all shortest: True
+     reader x0 (in the lattice): <c^t a, x0> itself (no projection) is whole and periodic with period 5 for all 240 roots: True
+       sum over the period (the day sum) is 0 for every root: True  => the day vector sum_t c^-t x0 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], norm 0: no steady part
+       classes of roots by (empty ticks, +bits, -bits, largest |bit|, mean square): count
+          (1, 2, 2, 1, 4/5) : 100
+          (1, 2, 2, 2, 2) : 20
+          (2, 1, 2, 2, 6/5) : 50
+          (2, 2, 1, 2, 6/5) : 50
+          (5, 0, 0, 0, 0) : 20
+       the links and the added nodes read by x0 (bits t = 0..4): {'link 1': [0, 0, 0, 0, 0], 'link 2': [-1, 1, 0, 1, -1], 'link 3': [-2, 0, 1, 1, 0], 'link 4': [-1, -1, 0, 2, 0], 'link 5': [-1, 0, -1, 1, 1], 'link 6': [0, 0, 0, 0, 0], 'node 9': [-1, 0, -1, 1, 1], 'node 10': [1, -1, 0, -1, 1], 'node 11': [1, 1, -1, 0, -1], 'node 12': [-1, 1, 1, -1, 0], 'node 13': [0, -1, 1, 1, -1], 'node 14': [-1, 0, -1, 1, 1]}
+
+==== E15 (7 links) ====
+  polynomial of c_15: (x + 1)*(x**2 + x + 1)*(x**12 - x**11 - x**7 + x**6 - x**5 - x + 1)
+  factor x - 1 present: False (value of the polynomial at 1: -6).  The other factor (degree 12) has 1 real root(s) above 1: the whole sequence <c^t a, x> grows.
+  whole sequence <c^t theta, theta>, t = 0..12: [2, -1, -2, -3, -4, -5, -5, -6, -6, -8, -10, -14, -19]  (whole numbers, not periodic)
+  -- the part of period 2 (Phi_2, dimension 1):
+     lattice E15 cut ker Phi_2(c): Gram [[14]], det 14, positive definite: True
+     E8 parts of its basis: rank 1; squared parts in the tick's rings (1, 2, 3, 5) of each: [[0, 8, 0, 0]]
+     link parts of its basis (columns): [[1, -1, 1, -1, 1, -1, 1]]
+     meets E8 in dimension 0; meets the links' space in dimension 0
+     E8 roots with a nonzero part in it: 114 of 240; |P a|^2 over the roots (value: count): {0: 126, 2/7: 112, 8/7: 2}
+     denominators of P (lcm of its entries): 7
+     reader theta   : |P x|^2 = 2/7      <Px, c Px> = -2/7    periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 4/49, 16/49]
+     reader node 9  : |P x|^2 = 2/7      <Px, c Px> = -2/7    periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 4/49, 16/49]
+     reader node 10 : |P x|^2 = 2/7      <Px, c Px> = -2/7    periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 4/49, 16/49]
+     reader node 11 : |P x|^2 = 2/7      <Px, c Px> = -2/7    periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 4/49, 16/49]
+     reader node 12 : |P x|^2 = 2/7      <Px, c Px> = -2/7    periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 4/49, 16/49]
+     reader node 13 : |P x|^2 = 2/7      <Px, c Px> = -2/7    periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 4/49, 16/49]
+     reader node 14 : |P x|^2 = 2/7      <Px, c Px> = -2/7    periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 4/49, 16/49]
+     reader node 15 : |P x|^2 = 2/7      <Px, c Px> = -2/7    periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 4/49, 16/49]
+     reader link 1  : |P x|^2 = 0        <Px, c Px> = 0       periodic part on the 240 roots: whole numbers: True (common denominator 1); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0]
+     reader link 2  : |P x|^2 = 2/7      <Px, c Px> = -2/7    periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 4/49, 16/49]
+     reader link 3  : |P x|^2 = 0        <Px, c Px> = 0       periodic part on the 240 roots: whole numbers: True (common denominator 1); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0]
+     reader link 4  : |P x|^2 = 2/7      <Px, c Px> = -2/7    periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 4/49, 16/49]
+     reader link 5  : |P x|^2 = 0        <Px, c Px> = 0       periodic part on the 240 roots: whole numbers: True (common denominator 1); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0]
+     reader link 6  : |P x|^2 = 2/7      <Px, c Px> = -2/7    periodic part on the 240 roots: whole numbers: False (common denominator 7); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 4/49, 16/49]
+     reader link 7  : |P x|^2 = 0        <Px, c Px> = 0       periodic part on the 240 roots: whole numbers: True (common denominator 1); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0]
+     shortest vectors of the lattice: squared length 14, 2 of them (coefficients up to 3)
+     generator x0 = [-2, -4, -4, -6, -4, -4, -2, -2, -1, 1, -1, 1, -1, 1, -1]; its turns c^-t x0, t < 1, span the lattice with index 1; orbit of x0 under c has 2 vectors, holds all shortest: True
+     reader x0 (in the lattice): <c^t a, x0> itself (no projection) is whole and periodic with period 2 for all 240 roots: True
+       g_(t+1) = -g_t: True
+       sum over the period (the day sum) is 0 for every root: True  => the day vector sum_t c^-t x0 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], norm 0: no steady part
+       classes of roots by (empty ticks, +bits, -bits, largest |bit|, mean square): count
+          (0, 1, 1, 2, 4) : 112
+          (0, 1, 1, 4, 16) : 2
+          (2, 0, 0, 0, 0) : 126
+       the links and the added nodes read by x0 (bits t = 0..1): {'link 1': [0, 0], 'link 2': [2, -2], 'link 3': [0, 0], 'link 4': [2, -2], 'link 5': [0, 0], 'link 6': [2, -2], 'link 7': [0, 0], 'node 9': [2, -2], 'node 10': [-2, 2], 'node 11': [2, -2], 'node 12': [-2, 2], 'node 13': [2, -2], 'node 14': [-2, 2], 'node 15': [2, -2]}
+  -- the part of period 3 (Phi_3, dimension 2):
+     lattice E15 cut ker Phi_3(c): Gram [[10, 5], [5, 10]], det 75, positive definite: True
+     E8 parts of its basis: rank 2; squared parts in the tick's rings (1, 2, 3, 5) of each: [[0, 0, 6, 0], [0, 0, 6, 0]]
+     link parts of its basis (columns): [[0, -1, 1, 0, -1, 1, 0], [1, -1, 0, 1, -1, 0, 1]]
+     meets E8 in dimension 0; meets the links' space in dimension 0
+     E8 roots with a nonzero part in it: 168 of 240; |P a|^2 over the roots (value: count): {0: 72, 2/5: 162, 6/5: 6}
+     denominators of P (lcm of its entries): 5
+     reader theta   : |P x|^2 = 2/5      <Px, c Px> = -1/5    periodic part on the 240 roots: whole numbers: False (common denominator 5); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 2/25, 6/25]
+     reader node 9  : |P x|^2 = 2/5      <Px, c Px> = -1/5    periodic part on the 240 roots: whole numbers: False (common denominator 5); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 2/25, 6/25]
+     reader node 10 : |P x|^2 = 2/5      <Px, c Px> = -1/5    periodic part on the 240 roots: whole numbers: False (common denominator 5); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 2/25, 6/25]
+     reader node 11 : |P x|^2 = 2/5      <Px, c Px> = -1/5    periodic part on the 240 roots: whole numbers: False (common denominator 5); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 2/25, 6/25]
+     reader node 12 : |P x|^2 = 2/5      <Px, c Px> = -1/5    periodic part on the 240 roots: whole numbers: False (common denominator 5); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 2/25, 6/25]
+     reader node 13 : |P x|^2 = 2/5      <Px, c Px> = -1/5    periodic part on the 240 roots: whole numbers: False (common denominator 5); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 2/25, 6/25]
+     reader node 14 : |P x|^2 = 2/5      <Px, c Px> = -1/5    periodic part on the 240 roots: whole numbers: False (common denominator 5); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 2/25, 6/25]
+     reader node 15 : |P x|^2 = 2/5      <Px, c Px> = -1/5    periodic part on the 240 roots: whole numbers: False (common denominator 5); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 2/25, 6/25]
+     reader link 1  : |P x|^2 = 0        <Px, c Px> = 0       periodic part on the 240 roots: whole numbers: True (common denominator 1); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0]
+     reader link 2  : |P x|^2 = 2/5      <Px, c Px> = -1/5    periodic part on the 240 roots: whole numbers: False (common denominator 5); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 2/25, 6/25]
+     reader link 3  : |P x|^2 = 2/5      <Px, c Px> = -1/5    periodic part on the 240 roots: whole numbers: False (common denominator 5); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 2/25, 6/25]
+     reader link 4  : |P x|^2 = 0        <Px, c Px> = 0       periodic part on the 240 roots: whole numbers: True (common denominator 1); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0]
+     reader link 5  : |P x|^2 = 2/5      <Px, c Px> = -1/5    periodic part on the 240 roots: whole numbers: False (common denominator 5); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 2/25, 6/25]
+     reader link 6  : |P x|^2 = 2/5      <Px, c Px> = -1/5    periodic part on the 240 roots: whole numbers: False (common denominator 5); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0, 2/25, 6/25]
+     reader link 7  : |P x|^2 = 0        <Px, c Px> = 0       periodic part on the 240 roots: whole numbers: True (common denominator 1); sum over the period zero for every root: True; mean square = rule: True; mean square values: [0]
+     shortest vectors of the lattice: squared length 10, 6 of them (coefficients up to 3)
+     generator x0 = [0, 0, -1, 0, 1, 0, 0, 1, 0, 1, -1, 0, 1, -1, 0]; its turns c^-t x0, t < 2, span the lattice with index 1; orbit of x0 under c has 3 vectors, holds all shortest: True
+     reader x0 (in the lattice): <c^t a, x0> itself (no projection) is whole and periodic with period 3 for all 240 roots: True
+       sum over the period (the day sum) is 0 for every root: True  => the day vector sum_t c^-t x0 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], norm 0: no steady part
+       classes of roots by (empty ticks, +bits, -bits, largest |bit|, mean square): count
+          (0, 1, 2, 2, 2) : 81
+          (0, 2, 1, 2, 2) : 81
+          (1, 1, 1, 3, 6) : 6
+          (3, 0, 0, 0, 0) : 72
+       the links and the added nodes read by x0 (bits t = 0..2): {'link 1': [0, 0, 0], 'link 2': [1, 1, -2], 'link 3': [-1, 2, -1], 'link 4': [0, 0, 0], 'link 5': [1, 1, -2], 'link 6': [-1, 2, -1], 'link 7': [0, 0, 0], 'node 9': [-1, 2, -1], 'node 10': [-1, -1, 2], 'node 11': [2, -1, -1], 'node 12': [-1, 2, -1], 'node 13': [-1, -1, 2], 'node 14': [2, -1, -1], 'node 15': [-1, 2, -1]}
+
+================ STEP 2: what E13's part of period 8 reads of an E8 root ================
+the four independent bits g_0..g_3 of a root are g_t(a) = <a, e_t> with e_t the E8 part of c^-t x0:
+   e_0 = [-2, -3, -5, -6, -5, -4, -2, -1]  |e_t|^2 = 4  ring parts (1,2,3,5): [1/30, 1/2, 2/3, 14/5]
+   e_1 = [-3, -3, -4, -6, -5, -4, -3, -1]  |e_t|^2 = 4  ring parts (1,2,3,5): [0, 0, 2, 2]
+   e_2 = [-1, -3, -3, -5, -5, -4, -3, -2]  |e_t|^2 = 4  ring parts (1,2,3,5): [1/30, 1/2, 2/3, 14/5]
+   e_3 = [0, 1, 0, 1, 1, 0, 0, 0]  |e_t|^2 = 2  ring parts (1,2,3,5): [2/15, 0, 2/3, 6/5]
+   rank of (e_0..e_3): 4 ; pairings <e_t, alpha_k>, k = 1..8 (rows t): [[1, 0, -2, 1, 0, -1, 1, 0], [-2, 0, 1, 0, 0, 0, -1, 1], [1, -1, 0, 1, -1, 0, 0, -1], [0, 1, -1, 0, 1, -1, 0, 0]] ; <e_t, theta>: [-1, -1, -2, 0]
+older labels: every form on E8 is a combination of (Y, T3, p1, p3, B-L, c6, c7, c8) (independent; c6, c7, c8 give the generation).  g_t = sum coefficient x label:
+   g_0 = (-1) p3 + (-1) c6 + (1) c7
+   g_1 = (-1) p1 + (-1) c7 + (1) c8
+   g_2 = (-1) Y + (-1) T3 + (2/3) p1 + (1/3) p3 + (-1) c8
+   g_3 = (1) Y + (1) T3 + (-1/3) p1 + (-2/3) p3 + (-1) B-L
+   the roots between older generations are alpha_7, alpha_8, theta.  <e_t, alpha_7>, <e_t, alpha_8>, <e_t, theta> (rows t): [[1, 0, -1], [-1, 1, -1], [0, -1, -2], [0, 0, 0]]
+   squared length of e_t: in the generation chain (alpha_7, alpha_8, theta) / in its complement D5: [(2, 2), (2, 2), (2, 2), (0, 2)]
+   on the 128 matter roots, the four bits are a function of: kind alone: False; generation alone: False; (kind, colour, T3): False; (kind, colour, T3, generation): True
+   older labels, bits (g_0..g_3) and energy sum g_t^2 by kind and generation 1, 2, 3, 4 (quarks: the colour with the first listed (p1, p3)):
+      e     colour (0, 0): gen 1: (-1, 0, 1, 0) E=2 | gen 2: (0, -1, 1, 0) E=2 | gen 3: (0, 0, 0, 0) E=0 | gen 4: (1, 1, 2, 0) E=6
+      nu    colour (0, 0): gen 1: (-1, 0, 0, 1) E=2 | gen 2: (0, -1, 0, 1) E=2 | gen 3: (0, 0, -1, 1) E=2 | gen 4: (1, 1, 1, 1) E=4
+      e^c   colour (0, 0): gen 1: (-1, 0, -1, 0) E=2 | gen 2: (0, -1, -1, 0) E=2 | gen 3: (0, 0, -2, 0) E=4 | gen 4: (1, 1, 0, 0) E=2
+      nu^c  colour (0, 0): gen 1: (-1, 0, 0, -1) E=2 | gen 2: (0, -1, 0, -1) E=2 | gen 3: (0, 0, -1, -1) E=2 | gen 4: (1, 1, 1, -1) E=4
+      d     colour (-1, 1): gen 1: (-2, 1, 0, -1) E=6 | gen 2: (-1, 0, 0, -1) E=2 | gen 3: (-1, 1, -1, -1) E=4 | gen 4: (0, 2, 1, -1) E=6
+      d^c   colour (-1, 0): gen 1: (-1, 1, -1, 1) E=4 | gen 2: (0, 0, -1, 1) E=2 | gen 3: (0, 1, -2, 1) E=6 | gen 4: (1, 2, 0, 1) E=6
+      u     colour (-1, 1): gen 1: (-2, 1, -1, 0) E=6 | gen 2: (-1, 0, -1, 0) E=2 | gen 3: (-1, 1, -2, 0) E=6 | gen 4: (0, 2, 0, 0) E=4
+      u^c   colour (-1, 0): gen 1: (-1, 1, 0, 0) E=2 | gen 2: (0, 0, 0, 0) E=0 | gen 3: (0, 1, -1, 0) E=2 | gen 4: (1, 2, 1, 0) E=6
+   differences between kinds, generation by generation (same for every generation means: linear in the charges only):
+      e - d: gen 1: [(-1, 0, 1, 0), (0, 1, 0, 1), (1, -1, 1, 1)]; identical sets in all four generations: True
+      e^c - d^c: gen 1: [(-1, 1, -1, -1), (0, -1, 0, -1), (1, 0, -1, 0)]; identical sets in all four generations: True
+      nu - u: gen 1: [(-1, 0, 1, 0), (0, 1, 0, 1), (1, -1, 1, 1)]; identical sets in all four generations: True
+      e - nu: gen 1: [(0, 0, 1, -1)]; identical sets in all four generations: True
+      d - u: gen 1: [(-2, 1, 1, -2), (-1, -1, 2, -2), (-1, 2, 0, -1), (0, 0, 1, -1), (1, -2, 2, -1), (1, 1, 0, 0), (2, -1, 1, 0)]; identical sets in all four generations: True
+   differences between generations of one kind: gen 2 - gen 1, gen 3 - gen 2, gen 4 - gen 3 (same colour), for e: [(1, -1, 0, 0), (0, 1, -1, 0), (1, 1, 2, 0)] = the bits of alpha_7, alpha_8, -theta - ..: bits of alpha_7: (1, -1, 0, 0) alpha_8: (0, 1, -1, 0)
+   energies sum_t g_t^2 (t < 4) by (kind, generation), all colours: {('d', 1): [0, 4, 6], ('d', 2): [2, 6], ('d', 3): [2, 4], ('d', 4): [6], ('d^c', 1): [2, 4], ('d^c', 2): [2, 6], ('d^c', 3): [2, 4, 6], ('d^c', 4): [2, 6], ('e', 1): [2], ('e', 2): [2], ('e', 3): [0], ('e', 4): [6], ('e^c', 1): [2], ('e^c', 2): [2], ('e^c', 3): [4], ('e^c', 4): [2], ('nu', 1): [2], ('nu', 2): [2], ('nu', 3): [2], ('nu', 4): [4], ('nu^c', 1): [2], ('nu^c', 2): [2], ('nu^c', 3): [2], ('nu^c', 4): [4], ('u', 1): [2, 6], ('u', 2): [2, 4], ('u', 3): [2, 6], ('u', 4): [2, 4, 6], ('u^c', 1): [2, 6], ('u^c', 2): [0, 4, 6], ('u^c', 3): [2], ('u^c', 4): [6, 8]}
+tick's own labels: the bits are a function of (kind, colour, T3): False; of the place alone: False; of (kind, colour, T3, place): False
+   ring parts above: a form with no part in the ring of five would be blind to the place.  Table (first root of each kind and place; T3 and colour the first listed):
+      e^c  (colour, T3) = ('1', Fraction(0, 1)): 1-: (1, 0, -1, 0) E=2 | 2-: (0, -1, 0, -1) E=2 | 3-: (-1, 0, -1, 0) E=2 | 4-: (1, 0, 1, 0) E=2 | X-: (0, 1, 0, -1) E=2
+      u^c  (colour, T3) = ('3b', Fraction(0, 1)): 1-: (1, 1, -1, 1) E=4 (+2 more) | 2-: (0, 0, 0, 0) E=0 (+2 more) | 3-: (-1, 1, -1, 1) E=4 (+2 more) | 4-: (1, 1, 1, 1) E=4 (+2 more) | X-: (0, 2, 0, 0) E=4 (+2 more)
+      Q    (colour, T3) = ('3', Fraction(-1, 2)): 1-: (1, 1, 0, 0) E=2 (+2 more) | 2-: (0, 0, 1, -1) E=2 (+2 more) | 3-: (-1, 1, 0, 0) E=2 (+2 more) | 4-: (1, 1, 2, 0) E=6 (+2 more) | X-: (0, 2, 1, -1) E=6 (+2 more)
+      L    (colour, T3) = ('1', Fraction(-1, 2)): 12-: (1, -1, 0, 0) E=2 | 13-: (0, 0, -1, 1) E=2 | 14-: (2, 0, 1, 1) E=6 | 1X-: (1, 1, 0, 0) E=2 | 23-: (-1, -1, 0, 0) E=2 | 24-: (1, -1, 2, 0) E=6 | 2X-: (0, 0, 1, -1) E=2 | 34-: (0, 0, 1, 1) E=2 | 3X-: (-1, 1, 0, 0) E=2 | 4X-: (1, 1, 2, 0) E=6
+      d^c  (colour, T3) = ('3b', Fraction(0, 1)): 12-: (1, 0, -1, 0) E=2 (+2 more) | 13-: (0, 1, -2, 1) E=6 (+2 more) | 14-: (2, 1, 0, 1) E=6 (+2 more) | 1X-: (1, 2, -1, 0) E=6 (+2 more) | 23-: (-1, 0, -1, 0) E=2 (+2 more) | 24-: (1, 0, 1, 0) E=2 (+2 more) | 2X-: (0, 1, 0, -1) E=2 (+2 more) | 34-: (0, 1, 0, 1) E=2 (+2 more) | 3X-: (-1, 2, -1, 0) E=6 (+2 more) | 4X-: (1, 2, 1, 0) E=6 (+2 more)
+   energies by (kind, place) for e^c, u^c: {('e^c', '1-'): [2], ('e^c', '2-'): [2], ('e^c', '3-'): [2], ('e^c', '4-'): [2], ('e^c', 'X-'): [2], ('u^c', '1-'): [0, 4], ('u^c', '2-'): [0, 4], ('u^c', '3-'): [4], ('u^c', '4-'): [4], ('u^c', 'X-'): [0, 4]}
+the part of period 2 at E13: reader u = [-2, -4, -4, -6, -4, -4, -2, -2, -1, 1, -1, 1, -1] (c u = -u, |u|^2 = 12); E8 part ring parts (1,2,3,5): [0, 8, 0, 0]; bit = +-<a, e(u)> = (2) Y + (-2) T3 + (-1) B-L + (-1) c6 + (2) c7 + (-2) c8
+   values of <a, e(u)> on the roots (value: count): {-4: 1, -2: 56, 0: 126, 2: 56, 4: 1} ; function of the tick's (kind, colour, T3): True; of older (kind, colour, T3): False
+
+================ STEP 3: E14 through E13 ================
+inclusion E13 in E14 in the split bases: (e, c_1..c_5) -> (e, c_1..c_5, 0): True
+E14, the part of period 5: E8 parts of its basis lie purely in the tick's ring of five (run 1989, rule 2): True  [reproduced]
+Gram of E13's period-8 lattice (basis K8): [[4, -1, 0, 1], [-1, 4, -1, 0], [0, -1, 4, -1], [1, 0, -1, 4]]  of E14's period-5 lattice (basis K5): [[8, 3, 4, 5], [3, 6, 2, 4], [4, 2, 6, 3], [5, 4, 3, 8]]
+cross Gram <K5_i, K8_j>: [[-1, -1, 2, -2], [1, -2, 1, 0], [-1, 0, 0, -1], [1, -2, 2, -2]]  rank 4 ; <K5_i, u2>: [2, 0, 2, 1] ; <K8_i, u2> (inside E13, must be 0): [0, 0, 0, 0]
+the two spaces: dimension of the sum 8 (of 8): they meet in dimension 0; E13's period-8 space kept by c_14: False; E14's period-5 space inside E13 (sixth link coordinate 0): False, sixth-link coordinates: [0, 0, 0, 1]
+squared cosines of the principal angles between the two 4-spaces: roots of (154*x**2 - 73*x + 5)*(154*x**2 - 41*x + 1)/23716
+      41/308 - sqrt(1065)/308 = 0.027161241  (digits for the eye only)
+      73/308 - sqrt(2249)/308 = 0.083040186  (digits for the eye only)
+      sqrt(1065)/308 + 41/308 = 0.23907253  (digits for the eye only)
+      sqrt(2249)/308 + 73/308 = 0.39098579  (digits for the eye only)
+squared cosine between E13's period-2 line and E14's period-5 space: 5/66
+|P5 a|^2 over the 240 roots (value: count): {0: 20, 6/11: 100, 8/11: 50, 10/11: 50, 14/11: 10, 16/11: 10}
+|P5 Pi8 a|^2 (first E13's period-8 part, then E14's ring of five) (value: count): {0: 6, 37/1078: 12, 47/1078: 14, 30/539: 4, 38/539: 16, 81/1078: 12, 46/539: 4, 50/539: 26, 107/1078: 12, 127/1078: 2, 129/1078: 24, 72/539: 12, 145/1078: 4, 82/539: 4, 167/1078: 2, 8/49: 8, 179/1078: 2, 90/539: 4, 17/98: 4, 94/539: 12, 104/539: 6, 116/539: 6, 233/1078: 4, 267/1078: 2, 283/1078: 4, 160/539: 6, 170/539: 4, 367/1078: 6, 377/1078: 4, 18/49: 8, 200/539: 2, 421/1078: 4}
+reader y0 of E14's period-5 lattice: y0 = [2, 2, 4, 5, 5, 4, 2, 1, 1, 0, -1, 0, 0, 1]; direct bits <c^t a, y0> whole: True; through E13 <c_14^t Pi8 a, y0>: whole: False (common denominator 14)
+tick's own labels, by kind and place (sets over colour and T3):
+   e^c   1-: |P5 a|^2 [6/11], |Pi8 a|^2 [4/7], |P5 Pi8 a|^2 [38/539] | 2-: |P5 a|^2 [6/11], |Pi8 a|^2 [4/7], |P5 Pi8 a|^2 [50/539] | 3-: |P5 a|^2 [6/11], |Pi8 a|^2 [4/7], |P5 Pi8 a|^2 [50/539] | 4-: |P5 a|^2 [6/11], |Pi8 a|^2 [4/7], |P5 Pi8 a|^2 [50/539] | X-: |P5 a|^2 [6/11], |Pi8 a|^2 [4/7], |P5 Pi8 a|^2 [38/539]
+   u^c   1-: |P5 a|^2 [6/11], |Pi8 a|^2 [0, 6/7], |P5 Pi8 a|^2 [0, 8/49, 94/539] | 2-: |P5 a|^2 [6/11], |Pi8 a|^2 [0, 6/7, 8/7], |P5 Pi8 a|^2 [0, 72/539, 94/539] | 3-: |P5 a|^2 [6/11], |Pi8 a|^2 [6/7, 8/7, 10/7], |P5 Pi8 a|^2 [82/539, 104/539, 170/539] | 4-: |P5 a|^2 [6/11], |Pi8 a|^2 [6/7, 8/7, 10/7], |P5 Pi8 a|^2 [30/539, 72/539, 94/539] | X-: |P5 a|^2 [6/11], |Pi8 a|^2 [0, 6/7, 8/7], |P5 Pi8 a|^2 [0, 72/539, 8/49]
+   Q     1-: |P5 a|^2 [6/11], |Pi8 a|^2 [3/7, 5/7, 9/7], |P5 Pi8 a|^2 [37/1078, 47/1078, 107/1078, 129/1078, 267/1078, 283/1078] | 2-: |P5 a|^2 [6/11], |Pi8 a|^2 [3/7, 5/7, 9/7, 13/7], |P5 Pi8 a|^2 [37/1078, 81/1078, 129/1078, 167/1078, 367/1078] | 3-: |P5 a|^2 [6/11], |Pi8 a|^2 [3/7, 5/7, 9/7, 11/7, 15/7], |P5 Pi8 a|^2 [47/1078, 129/1078, 17/98, 377/1078, 421/1078] | 4-: |P5 a|^2 [6/11], |Pi8 a|^2 [3/7, 5/7, 9/7, 11/7, 15/7], |P5 Pi8 a|^2 [37/1078, 81/1078, 107/1078, 145/1078, 233/1078, 367/1078] | X-: |P5 a|^2 [6/11], |Pi8 a|^2 [3/7, 5/7, 9/7, 13/7], |P5 Pi8 a|^2 [47/1078, 81/1078, 107/1078, 129/1078, 179/1078, 283/1078]
+   L     12-: |P5 a|^2 [8/11], |Pi8 a|^2 [3/7, 5/7], |P5 Pi8 a|^2 [37/1078, 129/1078] | 13-: |P5 a|^2 [10/11], |Pi8 a|^2 [3/7, 11/7], |P5 Pi8 a|^2 [129/1078, 377/1078] | 14-: |P5 a|^2 [10/11], |Pi8 a|^2 [3/7, 11/7], |P5 Pi8 a|^2 [81/1078, 233/1078] | 1X-: |P5 a|^2 [8/11], |Pi8 a|^2 [3/7, 5/7], |P5 Pi8 a|^2 [47/1078, 107/1078] | 23-: |P5 a|^2 [8/11], |Pi8 a|^2 [5/7, 15/7], |P5 Pi8 a|^2 [47/1078, 17/98] | 24-: |P5 a|^2 [10/11], |Pi8 a|^2 [3/7, 9/7], |P5 Pi8 a|^2 [107/1078, 367/1078] | 2X-: |P5 a|^2 [10/11], |Pi8 a|^2 [3/7], |P5 Pi8 a|^2 [81/1078, 129/1078] | 34-: |P5 a|^2 [8/11], |Pi8 a|^2 [5/7], |P5 Pi8 a|^2 [47/1078, 127/1078] | 3X-: |P5 a|^2 [10/11], |Pi8 a|^2 [3/7, 9/7], |P5 Pi8 a|^2 [129/1078, 421/1078] | 4X-: |P5 a|^2 [8/11], |Pi8 a|^2 [5/7, 15/7], |P5 Pi8 a|^2 [37/1078, 145/1078]
+   d^c   12-: |P5 a|^2 [8/11], |Pi8 a|^2 [4/7, 12/7], |P5 Pi8 a|^2 [38/539, 50/539, 116/539] | 13-: |P5 a|^2 [10/11], |Pi8 a|^2 [4/7, 8/7, 12/7], |P5 Pi8 a|^2 [50/539, 116/539, 18/49] | 14-: |P5 a|^2 [10/11], |Pi8 a|^2 [4/7, 8/7, 12/7], |P5 Pi8 a|^2 [50/539, 90/539, 160/539] | 1X-: |P5 a|^2 [8/11], |Pi8 a|^2 [4/7, 12/7], |P5 Pi8 a|^2 [38/539, 104/539] | 23-: |P5 a|^2 [8/11], |Pi8 a|^2 [4/7, 12/7, 16/7], |P5 Pi8 a|^2 [46/539, 50/539, 90/539] | 24-: |P5 a|^2 [10/11], |Pi8 a|^2 [4/7, 8/7], |P5 Pi8 a|^2 [50/539, 18/49] | 2X-: |P5 a|^2 [10/11], |Pi8 a|^2 [4/7, 8/7], |P5 Pi8 a|^2 [38/539, 50/539, 160/539] | 34-: |P5 a|^2 [8/11], |Pi8 a|^2 [4/7], |P5 Pi8 a|^2 [38/539, 50/539] | 3X-: |P5 a|^2 [10/11], |Pi8 a|^2 [4/7, 8/7], |P5 Pi8 a|^2 [50/539, 160/539, 18/49] | 4X-: |P5 a|^2 [8/11], |Pi8 a|^2 [4/7, 12/7, 16/7], |P5 Pi8 a|^2 [46/539, 50/539, 116/539]
+older labels, by kind and generation (sets over colour and sign):
+   e     1: |P5 a|^2 [6/11], |Pi8 a|^2 [4/7], |P5 Pi8 a|^2 [38/539] | 2: |P5 a|^2 [0], |Pi8 a|^2 [3/7], |P5 Pi8 a|^2 [107/1078] | 3: |P5 a|^2 [6/11], |Pi8 a|^2 [0], |P5 Pi8 a|^2 [0] | 4: |P5 a|^2 [8/11], |Pi8 a|^2 [15/7], |P5 Pi8 a|^2 [145/1078]
+   nu    1: |P5 a|^2 [8/11], |Pi8 a|^2 [5/7], |P5 Pi8 a|^2 [127/1078] | 2: |P5 a|^2 [10/11], |Pi8 a|^2 [4/7], |P5 Pi8 a|^2 [38/539] | 3: |P5 a|^2 [6/11], |Pi8 a|^2 [3/7], |P5 Pi8 a|^2 [129/1078] | 4: |P5 a|^2 [14/11], |Pi8 a|^2 [10/7], |P5 Pi8 a|^2 [30/539]
+   e^c   1: |P5 a|^2 [8/11], |Pi8 a|^2 [4/7], |P5 Pi8 a|^2 [50/539] | 2: |P5 a|^2 [8/11], |Pi8 a|^2 [5/7], |P5 Pi8 a|^2 [37/1078] | 3: |P5 a|^2 [6/11], |Pi8 a|^2 [8/7], |P5 Pi8 a|^2 [72/539] | 4: |P5 a|^2 [0], |Pi8 a|^2 [5/7], |P5 Pi8 a|^2 [47/1078]
+   nu^c  1: |P5 a|^2 [6/11], |Pi8 a|^2 [3/7], |P5 Pi8 a|^2 [81/1078] | 2: |P5 a|^2 [8/11], |Pi8 a|^2 [4/7], |P5 Pi8 a|^2 [50/539] | 3: |P5 a|^2 [8/11], |Pi8 a|^2 [5/7], |P5 Pi8 a|^2 [47/1078] | 4: |P5 a|^2 [6/11], |Pi8 a|^2 [10/7], |P5 Pi8 a|^2 [82/539]
+   d     1: |P5 a|^2 [6/11, 10/11, 16/11], |Pi8 a|^2 [0, 6/7, 8/7], |P5 Pi8 a|^2 [0, 94/539, 160/539] | 2: |P5 a|^2 [6/11, 8/11], |Pi8 a|^2 [3/7, 9/7], |P5 Pi8 a|^2 [81/1078, 129/1078, 367/1078] | 3: |P5 a|^2 [8/11, 10/11, 16/11], |Pi8 a|^2 [4/7, 6/7], |P5 Pi8 a|^2 [38/539, 50/539, 94/539] | 4: |P5 a|^2 [6/11, 10/11], |Pi8 a|^2 [11/7, 13/7, 15/7], |P5 Pi8 a|^2 [179/1078, 17/98, 377/1078]
+   d^c   1: |P5 a|^2 [6/11, 8/11, 14/11], |Pi8 a|^2 [4/7, 6/7, 8/7], |P5 Pi8 a|^2 [38/539, 104/539, 170/539] | 2: |P5 a|^2 [6/11, 10/11], |Pi8 a|^2 [3/7, 5/7, 9/7], |P5 Pi8 a|^2 [47/1078, 129/1078, 283/1078] | 3: |P5 a|^2 [0, 10/11], |Pi8 a|^2 [4/7, 6/7, 8/7], |P5 Pi8 a|^2 [50/539, 8/49, 18/49] | 4: |P5 a|^2 [6/11, 8/11], |Pi8 a|^2 [5/7, 11/7, 13/7], |P5 Pi8 a|^2 [37/1078, 167/1078, 233/1078]
+   u     1: |P5 a|^2 [6/11, 8/11], |Pi8 a|^2 [3/7, 5/7, 9/7], |P5 Pi8 a|^2 [47/1078, 129/1078, 421/1078] | 2: |P5 a|^2 [6/11, 10/11, 16/11], |Pi8 a|^2 [4/7, 6/7, 8/7], |P5 Pi8 a|^2 [50/539, 72/539, 8/49] | 3: |P5 a|^2 [0, 6/11, 10/11], |Pi8 a|^2 [5/7, 9/7], |P5 Pi8 a|^2 [37/1078, 283/1078, 367/1078] | 4: |P5 a|^2 [6/11, 10/11], |Pi8 a|^2 [4/7, 8/7, 12/7], |P5 Pi8 a|^2 [50/539, 72/539, 90/539]
+   u^c   1: |P5 a|^2 [0, 6/11, 10/11], |Pi8 a|^2 [3/7, 9/7], |P5 Pi8 a|^2 [107/1078, 129/1078, 267/1078] | 2: |P5 a|^2 [0, 6/11, 10/11], |Pi8 a|^2 [0, 6/7, 8/7], |P5 Pi8 a|^2 [0, 94/539, 18/49] | 3: |P5 a|^2 [6/11, 8/11], |Pi8 a|^2 [3/7], |P5 Pi8 a|^2 [81/1078, 107/1078, 129/1078] | 4: |P5 a|^2 [8/11, 16/11], |Pi8 a|^2 [12/7, 16/7], |P5 Pi8 a|^2 [46/539, 116/539, 200/539]
+   e^c: |P5 Pi8 a|^2 by place: {'1-': [38/539], '2-': [50/539], '3-': [50/539], '4-': [50/539], 'X-': [38/539]} ; largest / smallest nonzero = 25/19
+   u^c: |P5 Pi8 a|^2 by place: {'1-': [0, 8/49, 94/539], '2-': [0, 72/539, 94/539], '3-': [82/539, 104/539, 170/539], '4-': [30/539, 72/539, 94/539], 'X-': [0, 72/539, 8/49]} ; largest / smallest nonzero = 17/3
+the ring of five as a clock on the places: direct bits obey h_t(W a) = h_(t+1)(a): True; through E13: False
+direct bits of e^c by place: {'4-': (-1, 0, -1, 1, 1), 'X-': (0, -1, 1, 1, -1), '1-': (-1, 1, 1, -1, 0), '2-': (1, 1, -1, 0, -1), '3-': (1, -1, 0, -1, 1)}
+through E13, bits of e^c by place: {'4-': (-3/7, 2/7, -3/7, 2/7, 2/7), 'X-': (0, -3/7, 0, 4/7, -1/7), '1-': (-4/7, 0, 3/7, 0, 1/7), '2-': (-2/7, 3/7, -2/7, 3/7, -2/7), '3-': (3/7, -2/7, 3/7, -2/7, -2/7)}
+E13's own period-8 bits (g_0..g_3) of e^c by place: {'4-': (1, 0, 1, 0), 'X-': (0, 1, 0, -1), '1-': (1, 0, -1, 0), '2-': (0, -1, 0, -1), '3-': (-1, 0, -1, 0)}
+
+done.
+
+================ ADDED: the six roots with no period-8 part at E13 ================
+roots a with P8 a = 0: [(-1, -1, -2, -3, -2, -1, -1, -1), (0, -1, -1, -2, -1, -1, -1, 0), (0, 0, 0, -1, -1, -1, 0, 0), (0, 0, 0, 1, 1, 1, 0, 0), (0, 1, 1, 2, 1, 1, 1, 0), (1, 1, 2, 3, 2, 1, 1, 1)]
+   older labels: [('-e', -3, (0, 0)), ('-u^c', -2, (1, 0)), ('-d', -1, (0, 1)), ('d', 1, (0, -1)), ('u^c', 2, (-1, 0)), ('e', 3, (0, 0))]
+   tick's labels: [('ubar(u)', 'X+', '3', '0'), ('ubar(u)', '1+', '3', '0'), ('ubar(u)', '2+', '3', '0'), ('u^c', '2-', '3b', '0'), ('u^c', '1-', '3b', '0'), ('u^c', 'X-', '3b', '0')]
+   they span dimension 3; Gram of three of them that are not opposite: [[2, 0, 0], [0, 2, 0], [0, 0, 2]]
+   by hand: the value of E_n's polynomial at x = 1 is 9 - n (checked here: E12 -3, E13 -4, E14 -5, E15 -6): no fixed line above E9, so no steady part at any return.
+   pulses on the added nodes at E13: node 9+j read by x0 is node 9's word shifted j ticks: True

@@ -1,0 +1,183 @@
+
+==============================================================================================================
+(1) R^4 = R^3 + R: Sym^N(R^4) = sum_m Sym^m(R^3) (x) t^(N-m); the time part of a holon
+==============================================================================================================
+PASS N = 0: char Sym^N(R + R^3) = sum_(m<=N) char Sym^m(R^3)
+PASS N = 3: char Sym^N(R + R^3) = sum_(m<=N) char Sym^m(R^3)
+PASS N = 8: char Sym^N(R + R^3) = sum_(m<=N) char Sym^m(R^3)
+PASS dims: C(N+3,3) = sum_(m<=N) C(m+2,2), N < 60 (oscillator closure through shell N = 2 dim Sym^N(R^4))
+   2 C(N+3,3): [2, 8, 20, 40, 70, 112, 168, 240]
+PASS tr(chi1 chi2^dag) = <chi2, chi1>: the holon's trace is the contraction of its own two chronons
+PASS the trace is invariant under the diagonal SU(2) (g chi1)(g chi2)^dag = g M g^dag: the scalar l = 0
+PASS quaternion as 2x2: tr/2 = t (time), det = t^2 + |x|^2 (the SO(4) trace between two holons is |q|^2, not t)
+PASS plain square q q: time part t^2 - |x|^2, space part 2 t x (CRY-1995's time|space split)
+   4D harmonics of degree k, SO(3) part l: h = |q|^k C^(l+1)_(k-l)(t/|q|) (|x|/|q|)^l Y_l; degree in t:
+   k=0: l=0: n_r=0, deg_t=0
+   k=1: l=0: n_r=1, deg_t=1; l=1: n_r=0, deg_t=0
+   k=2: l=0: n_r=2, deg_t=2; l=1: n_r=1, deg_t=1; l=2: n_r=0, deg_t=0
+   k=3: l=0: n_r=3, deg_t=3; l=1: n_r=2, deg_t=2; l=2: n_r=1, deg_t=1; l=3: n_r=0, deg_t=0
+   k=4: l=0: n_r=4, deg_t=4; l=1: n_r=3, deg_t=3; l=2: n_r=2, deg_t=2; l=3: n_r=1, deg_t=1; l=4: n_r=0, deg_t=0
+   k=5: l=0: n_r=5, deg_t=5; l=1: n_r=4, deg_t=4; l=2: n_r=3, deg_t=3; l=3: n_r=2, deg_t=2; l=4: n_r=1, deg_t=1; l=5: n_r=0, deg_t=0
+PASS every (k, l), k <= 5: the 4D harmonic is harmonic and its degree in t is n_r = k - l
+   So in R^4 = t + x: hydrogen's n_r = time indices (traces removed), cost 1 each; the 3D oscillator's n_r =
+   space traces |x|^2 (2 indices each), shell m = 2 n_r + l, time indices outside the shell (N - m of them).
+
+==============================================================================================================
+(2) The dial W = omega_r/omega_phi = 2 pi/Delta phi
+==============================================================================================================
+PASS near circular orbits in V = k r^p: W^2 = 3 + r V''/V' = p + 2 (Bertrand's ratio)
+PASS at a zero-energy circular orbit (max of Q = r^2 U in t = ln r): W^2 = 3 + r V''/V' = -Q''/(2Q)
+PASS and there d ln U/d ln r = -2 for every potential
+   (and at that orbit d ln U/d ln r = -2 exactly, so 'r d ln|V|/d ln r' is -2 for every potential: not the dial;
+    the dial uses the FORCE exponent p_F = 1 + d ln|V'|/d ln r, W = sqrt(p_F + 2) near circular orbits)
+
+(2a) Poschl-Teller in Mercator's t (the fish-eye family): Q = (1/4) sech^2(mu t), W for several L^2/g
+PASS mu = 0.5: W = [0.5        0.5        0.5        0.50000002 0.5       ] = mu for every orbit (exact by hand)
+PASS mu = 1.0: W = [1.         1.         1.         0.99999995 1.00000001] = mu for every orbit (exact by hand)
+PASS mu = 2.0: W = [1.99999999 2.         2.         1.99999989 2.00000002] = mu for every orbit (exact by hand)
+   exponential pairs Q = A e^(a t) - B e^(2 a t) (Coulomb a = 1, Hooke a = 2 at E != 0):
+PASS a = 1.0: W = [1. 1. 1.] = a for every orbit
+PASS a = 2.0: W = [2.         1.99999993 2.00000021] = a for every orbit
+PASS a = 0.5: W = [0.5 0.5 0.5] = a for every orbit
+
+(2b) radial limit L -> 0 with tails Q ~ e^(k1 t) inside, e^(-k2 t) outside: W -> k1 k2/(k1 + k2)
+   lens (k1 = k2 = 1): L^2/(g Q_max) = 0.5: W = 0.500000
+   lens (k1 = k2 = 1): L^2/(g Q_max) = 0.1: W = 0.500000
+   lens (k1 = k2 = 1): L^2/(g Q_max) = 0.01: W = 0.500000
+   lens (k1 = k2 = 1): L^2/(g Q_max) = 0.0001: W = 0.500000
+   lens (k1 = k2 = 1): L^2/(g Q_max) = 1e-06: W = 0.500000
+
+(2c) Madelung's order (n + l, then n) as a linear grading W n_r + l: the exact window (Fractions)
+   groups k <=  3 (l <= 1): 1/2 < W < 1   (l_max/(2 l_max - 1) = 1)
+   groups k <=  4 (l <= 1): 1/2 < W < 1   (l_max/(2 l_max - 1) = 1)
+   groups k <=  6 (l <= 2): 1/2 < W < 2/3   (l_max/(2 l_max - 1) = 2/3)
+   groups k <=  8 (l <= 3): 1/2 < W < 3/5   (l_max/(2 l_max - 1) = 3/5)
+   groups k <= 10 (l <= 4): 1/2 < W < 4/7   (l_max/(2 l_max - 1) = 4/7)
+   groups k <= 12 (l <= 5): 1/2 < W < 5/9   (l_max/(2 l_max - 1) = 5/9)
+   groups k <= 16 (l <= 7): 1/2 < W < 7/13   (l_max/(2 l_max - 1) = 7/13)
+PASS through 8s (the real table, l <= 3): 1/2 < W < 3/5 exactly
+PASS the upper end is l_max/(2 l_max - 1) for every k_max (3..16): Madelung's full rule is W = 1/2 + 0
+
+(2d) Thomas-Fermi atom at zero energy (run 2199's field, re-solved): Q(t) = x chi(x), x = e^t
+   chi'(0) = -1.5880711 (run 2199: -1.5880710)
+   max of x chi(x) at x = 2.1041 (t = 0.7439), Q_max = 0.486349
+   circular zero-energy orbit: W_circ = sqrt(-Q''/2Q) = 0.5161; local force exponent p_F = W^2 - 2 = -1.7337
+   L^2/(g Q_max) = 0.999: W = 0.51611
+   L^2/(g Q_max) = 0.9: W = 0.51881
+   L^2/(g Q_max) = 0.5: W = 0.53416
+   L^2/(g Q_max) = 0.2: W = 0.55785
+   L^2/(g Q_max) = 0.05: W = 0.59024
+   L^2/(g Q_max) = 0.01: W = 0.61919
+   L^2/(g Q_max) = 0.001: W = 0.64448
+   L^2/(g Q_max) = 0.0001: W = 0.65683
+   L^2/(g Q_max) = 1e-05: W = 0.66243
+   radial limit predicted k1 k2/(k1+k2) = 1*2/3 = 0.6667 (Coulomb core e^t, tail 144/x^2 = 144 e^(-2t))
+   x =    0.010: local force exponent p_F = -1.0010, sqrt(p_F + 2) = 0.9995
+   x =    0.032: local force exponent p_F = -1.0053, sqrt(p_F + 2) = 0.9974
+   x =    0.100: local force exponent p_F = -1.0267, sqrt(p_F + 2) = 0.9866
+   x =    0.316: local force exponent p_F = -1.1164, sqrt(p_F + 2) = 0.9400
+   x =    1.000: local force exponent p_F = -1.3956, sqrt(p_F + 2) = 0.7775
+   x =    3.162: local force exponent p_F = -1.9682, sqrt(p_F + 2) = 0.1783
+   x =   10.000: local force exponent p_F = -2.7044, sqrt(p_F + 2) = 0.0000
+   x =   31.623: local force exponent p_F = -3.3162, sqrt(p_F + 2) = 0.0000
+   x =  100.000: local force exponent p_F = -3.6823, sqrt(p_F + 2) = 0.0000
+   finite-difference W = [sqrt g(n_r+1,l) - sqrt g(n_r,l)] / [sqrt g(n_r,l+1) - sqrt g(n_r,l)]:
+   (control: Tietz's lens, exact grading n_r + 2l, so W = 1/2 up to the sqrt(k(k+1)) bias)
+     Tietz l=0: n_r=0: 0.5050  n_r=1: 0.5016  n_r=2: 0.5007
+     Tietz l=1: n_r=0: 0.5007  n_r=1: 0.5004  n_r=2: 0.5002
+     Tietz l=2: n_r=0: 0.5002  n_r=1: 0.5001  n_r=2: 0.5001
+   Thomas-Fermi:
+     TF l=0: n_r=0: 0.5416  n_r=1: 0.5562  n_r=2: 0.5672  n_r=3: 0.5759  n_r=4: 0.5829
+     TF l=1: n_r=0: 0.5285  n_r=1: 0.5391  n_r=2: 0.5476  n_r=3: 0.5549  n_r=4: 0.5610
+     TF l=2: n_r=0: 0.5245  n_r=1: 0.5322  n_r=2: 0.5388  n_r=3: 0.5447  n_r=4: 0.5499
+     TF l=3: n_r=0: 0.5224  n_r=1: 0.5284  n_r=2: 0.5338  n_r=3: 0.5387  n_r=4: 0.5431
+     TF l=4: n_r=0: 0.5212  n_r=1: 0.5261  n_r=2: 0.5306  n_r=3: 0.5347  n_r=4: 0.5386
+   classical W on the threshold torus of each (n_r, l): W = pi / int L dt/sqrt(g_c Q - L^2)
+     l=0: 1s: 0.5349  2s: 0.5643  3s: 0.5815  4s: 0.5930  5s: 0.6013
+     l=1: 2p: 0.5239  3p: 0.5378  4p: 0.5489  5p: 0.5579  6p: 0.5654
+     l=2: 3d: 0.5210  4d: 0.5301  5d: 0.5380  6d: 0.5449  7d: 0.5510
+     l=3: 4f: 0.5197  5f: 0.5265  6f: 0.5326  7f: 0.5381  8f: 0.5431
+     l=4: 5g: 0.5189  6g: 0.5243  7g: 0.5293  8g: 0.5339  9g: 0.5381
+   TF threshold order: 1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p 8s 5g 6f 7d 8p 9s 6g 7f 8d 9p 10s
+   linear W n_r + l reproducing this order exactly (complete groups k = n + l <= 10): 0.5000 < W < 0.5714
+   restricted to groups k <= 8: 0.5000 < W < 0.6000
+
+(2e) Woods-Saxon (no spin-orbit), Pb-208-like: V0 = 50 MeV, R = 1.25 A^(1/3), a = 0.65 fm, hbar^2/2m = 20.736 MeV fm^2
+   Pb-208-like: R = 7.406, a = 0.65, a/R = 0.0878, bound levels 17
+   order: 1s 1p 1d 2s 1f 2p 1g 2d 3s 1h 2f 3p 1i 2g 3d 4s 1k
+   cumulative (x2 spin): [2, 8, 18, 20, 34, 40, 58, 68, 70, 92, 106, 112, 138, 156, 166, 168, 198]
+   finite-difference W = [E(n_r+1,l) - E(n_r,l)] / [E(n_r,l+1) - E(n_r,l)]  |  classical W on the torus:
+     l=0: 1s: 2.652 | 2.215  2s: 2.257 | 2.091  3s: 1.997 | 2.052
+     l=1: 1p: 2.715 | 2.481  2p: 2.283 | 2.225
+     l=2: 1d: 2.737 | 2.639  2d: 2.229 | 2.313
+     l=3: 1f: 2.721 | 2.735
+     l=4: 1g: 2.658 | 2.789
+   exact linear window: (2.0, 2.3333333333333335); fewest inversions 0 for W in [2.000, 2.333]
+   Ca-40-like: R = 4.275, a = 0.65, a/R = 0.1520, bound levels 6
+   order: 1s 1p 1d 2s 1f 2p
+   cumulative (x2 spin): [2, 8, 18, 20, 34, 40]
+   finite-difference W = [E(n_r+1,l) - E(n_r,l)] / [E(n_r,l+1) - E(n_r,l)]  |  classical W on the torus:
+     l=0: 1s: 2.273 | 2.143
+     l=1: 1p: 2.101 | 2.279
+   exact linear window: (2.0, 3.0); fewest inversions 0 for W in [2.000, 3.000]
+PASS Woods-Saxon circular orbits: W^2 = 3 - (r/a) tanh((r - R)/2a) (sqrt 3 at r -> 0 and at r = R)
+     Pb: r =  0.50: W_circ = 1.941
+     Pb: r =  2.00: W_circ = 2.465
+     Pb: r =  4.00: W_circ = 3.015
+     Pb: r =  5.50: W_circ = 3.257
+     Pb: r =  6.00: W_circ = 3.214
+     Pb: r =  6.50: W_circ = 3.004
+     Pb: r =  7.00: W_circ = 2.502
+     Pb: r =  7.41: W_circ = 1.732
+
+(2f) run 2200's walk levels (model B, R = 24, a = 2.4, D = 0.10, r_v = 0: least spin-orbit), spin-averaged
+   order (centroids of complete j pairs): 1s 1p 1d 2s 1f 2p 1g 2d 3s 1h 2f 3p
+     l=0: 1s: 2.564  2s: 2.170
+     l=1: 1p: 2.597  2p: 2.138
+     l=2: 1d: 2.584
+     l=3: 1f: 2.518
+   exact linear window for the walk's order: (2.0, 2.5)
+PASS walk: 1d (-0.06523) below 2s (-0.06099): W > 2
+
+==============================================================================================================
+(3) The square r = rho^gamma at zero energy; the ladder 1/2 -> 1 -> 2
+==============================================================================================================
+PASS d dims, E = 0: R = r^(-(d-2)/2) w(t), t = ln r gives w'' + [g r^2 U - (l + (d-2)/2)^2] w = 0 (Langer value exact)
+PASS r = rho^gamma: (Q(t), L) -> (gamma^2 Q(gamma tau), gamma L): the same equation
+PASS gamma = 2: 2 (l + 1/2) = L4 + 1 with L4 = 2l: the 4D Langer value, for EVERY 3D potential at E = 0
+PASS lens U = R/(r(r+R)^2) -> 4D: 4 R/(rho^2 + R)^2, Maxwell's 4D fish-eye (CRY-1999)
+PASS Coulomb 1/r -> 4D: constant 4 (the coupling becomes the energy, KS)
+   Coulomb at E: Q3 = g e^t + E e^(2t)  ->  Q4 = 4*E*exp(4*tau) + 4*g*exp(2*tau): the 4D oscillator (energy 4g, spring -4E)
+PASS Poschl-Teller width mu -> 2 mu (W in the 4D angular unit doubles)
+PASS in the plane, Maxwell's index pulled back by z -> z^mu is the mu-fish-eye: n^2 = 4 mu^2/(r^2 (r^mu + r^-mu)^2); W -> mu W
+
+   The exact spectra on the ladder (gradings in each problem's own angular unit):
+     n_r=0 l=0:  lens s-1 = n_r + 2l = 0  | 4D Maxwell K = n_r + L4 (L4 = 2l) = 0  | hydrogen n-1 = n_r + l = 0  | 4D osc N4 = 2 n_r + L4 = 0
+     n_r=0 l=1:  lens s-1 = n_r + 2l = 2  | 4D Maxwell K = n_r + L4 (L4 = 2l) = 2  | hydrogen n-1 = n_r + l = 1  | 4D osc N4 = 2 n_r + L4 = 2
+     n_r=0 l=2:  lens s-1 = n_r + 2l = 4  | 4D Maxwell K = n_r + L4 (L4 = 2l) = 4  | hydrogen n-1 = n_r + l = 2  | 4D osc N4 = 2 n_r + L4 = 4
+     n_r=1 l=0:  lens s-1 = n_r + 2l = 1  | 4D Maxwell K = n_r + L4 (L4 = 2l) = 1  | hydrogen n-1 = n_r + l = 1  | 4D osc N4 = 2 n_r + L4 = 2
+     n_r=1 l=1:  lens s-1 = n_r + 2l = 3  | 4D Maxwell K = n_r + L4 (L4 = 2l) = 3  | hydrogen n-1 = n_r + l = 2  | 4D osc N4 = 2 n_r + L4 = 4
+     n_r=1 l=2:  lens s-1 = n_r + 2l = 5  | 4D Maxwell K = n_r + L4 (L4 = 2l) = 5  | hydrogen n-1 = n_r + l = 3  | 4D osc N4 = 2 n_r + L4 = 6
+     n_r=2 l=0:  lens s-1 = n_r + 2l = 2  | 4D Maxwell K = n_r + L4 (L4 = 2l) = 2  | hydrogen n-1 = n_r + l = 2  | 4D osc N4 = 2 n_r + L4 = 4
+     n_r=2 l=1:  lens s-1 = n_r + 2l = 4  | 4D Maxwell K = n_r + L4 (L4 = 2l) = 4  | hydrogen n-1 = n_r + l = 3  | 4D osc N4 = 2 n_r + L4 = 6
+     n_r=2 l=2:  lens s-1 = n_r + 2l = 6  | 4D Maxwell K = n_r + L4 (L4 = 2l) = 6  | hydrogen n-1 = n_r + l = 4  | 4D osc N4 = 2 n_r + L4 = 8
+PASS lens = 4D Maxwell restricted to L4 = 2l; 4D oscillator N4 = 2 (n - 1): each square doubles W
+     the middle rung W = 1: 3D Maxwell / hydrogen levels hold n^2 = [1, 4, 9, 16, 25]; 4D Maxwell (all L4) holds [1, 5, 14, 30, 55]
+PASS two different problems share W = 1: the chain of squares does not compose through the middle rung
+
+==============================================================================================================
+(4) The modem's two wells in Mercator's coordinate
+==============================================================================================================
+PASS 4 alpha omega = sech^2 phi and d alpha/d phi = -2 alpha omega
+   atom: Q(t) = r^2 U = lambda alpha omega(phi), phi = mu t: Poschl-Teller, W = mu for every orbit (2a);
+         phi = ln|q| = t/2 (run 2198's S^4 coordinate): W = 1/2, Madelung; phi = t: W = 1, hydrogen (Maxwell)
+   nucleus: V = -V0 alpha((r - R)/2a) on the linear radius, E < 0; in Mercator's t: Q_E(t) = r^2 (E - V)/kappa
+     E =  -45.75 MeV: Q_E max at r = 4.819 fm (R = 7.406), W_circ = sqrt(-Q''/2Q) = 3.184
+     E =  -20.00 MeV: Q_E max at r = 6.091 fm (R = 7.406), W_circ = sqrt(-Q''/2Q) = 3.191
+     E =   -1.74 MeV: Q_E max at r = 6.473 fm (R = 7.406), W_circ = sqrt(-Q''/2Q) = 3.021
+   near the edge (r = R e^t, t small) the nucleus's share is alpha((R/2a) t): a share of slope mu_eff = R/(2a) = 5.70 (Pb), 5.00 (run 2200) in Mercator's t,
+   against the atom's mu = 1/2: the nucleus's edge is 10 times sharper in ln r. But the nucleus is bound at E < 0 with
+   alpha itself (not alpha omega r^-2): Q_E = r^2 (E + V0 alpha)/kappa is not a Poschl-Teller well, so W is not constant.
+   GUIDE: best sech^2 fit to TF's x chi(x) on t in [-6, 6]: mu_eff = 0.5411 at x = 1.879 (max rel dev 0.046)
+
+checks: 32 PASS, 0 FAIL

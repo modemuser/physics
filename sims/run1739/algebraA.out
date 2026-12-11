@@ -1,0 +1,19 @@
+A1: coherent amplitude of a mixed event
+ coherent sum of two orders sqrt f sqrt b + sqrt b sqrt f = 2*sqrt(b)*sqrt(f) ; squared = 4*b*f  = 4fb
+ incoherent independent-draw count (unordered) = 2fb = s^2/2; vacuum (1/2,1/2): 2fb=1/2, 4fb=1; ratio count/vacuum = 4fb = 4*b*f
+A2: place in a field, U = Phi; alpha=(1-U/2)/2, omega=(1+U/2)/2
+ B = 1 - U**2/4  N=B/psi^2 -> True
+ N series 1 - U + U**2/2 + O(U**3)
+ root of count sqrt(B) series 1 - U**2/8 + O(U**4)
+A3: exact composition in isotropic Schwarzschild: ds^2=-N^2dt^2+psi^4 dx^2, coordinate speed v
+ rate - N*s(v_local) simplifies to 0: True
+ light speed coordinate N/psi^2 vs alpha/(4 omega^3): True
+ rate to first order in U, second in v: -3*U*v**2/2 - U - v**2/2 + 1  (known 1 - Phi - v^2/2)
+ product (1-U)(1-v^2/2) agrees to first order in U and v^2: U*v**2/2 - U - v**2/2 + 1
+ s alone (root of the place count) at v=0: 1  -> no first-order dilation
+A4: dealt formula on a body's own shares
+  bits=f : 4fb/(2 omega)^2 = (-v - 1)/(v - 1)  ; s = sqrt(1 - v**2)
+  bits=b : 4fb/(2 omega)^2 = (1 - v)/(v + 1)  ; s = sqrt(1 - v**2)
+ ratio of those to s^2 : (1-v)/(1+v) vs 1-v^2 -> Doppler^2 is not time dilation
+A5: two-arrival toy: each arrival good with prob p=s; P(both)=s^2, P(one or more)=1-(1-s)^2;
+  coherent identity needs P(both)=4fb but independent draws give P(mixed)=2fb: factor 2 = 2

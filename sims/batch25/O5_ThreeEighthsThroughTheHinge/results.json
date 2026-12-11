@@ -1,0 +1,42 @@
+{
+  "pdg_source_status": "no_network_no_local_pdg_json_for_sin2_thetaW; using_repo_CRY402_and_batch3_0.23122_MSbar_MZ",
+  "hinge_at_3_8": {
+    "omega": 0.375,
+    "alpha": 0.625,
+    "sin_theta": -0.25,
+    "phi": -0.25541281188299536,
+    "N": 1.6666666666666667,
+    "sin2_lambda": 0.375,
+    "alpha_omega": 0.234375
+  },
+  "sm_copy1_fermion_betas": {
+    "b1_per_gen": 1.333333333333333,
+    "b2_per_gen": 1.3333333333333333,
+    "b3_per_gen": 1.3333333333333333
+  },
+  "sm_total_betas": {
+    "b1": 4.1,
+    "b2": -3.1666666666666665,
+    "b3": -7.0,
+    "b2_minus_b1": -7.266666666666666
+  },
+  "sm_1loop_from_3_8": {
+    "s_MZ_pred": 0.20755917925667838,
+    "repo_s_MZ": 0.23122,
+    "alpha_U_inv": 41.49539311915001,
+    "ln_MU_over_MZ": 29.639415892884696,
+    "ds_dlnE_at_MU": -0.006532309783764657
+  },
+  "where_15_64_sits": {
+    "ln_E_over_MU_on_1loop": -24.28470063914058,
+    "fraction_of_running_from_MU": 0.819338030374965,
+    "phi_for_omega_15_64": -0.5918850485042083,
+    "phi_for_omega_0.23122": -0.6007176022511821
+  },
+  "half_angle_deg": {
+    "lam_U": 37.76124390703503,
+    "lam_15_64": 28.95502437185985,
+    "lam_0.23122": 28.741154279190333
+  },
+  "hinge_adds_slope_dynamics": false
+}

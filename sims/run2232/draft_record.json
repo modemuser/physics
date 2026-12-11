@@ -1,0 +1,22 @@
+[
+  {
+    "title": "The day's departure cancels in Bell's S: with the modem's marks the hidden part only gates whether a reading happens, so E = -a.b, marginals 1/2 and S = 2 sqrt2 exactly for every flight and every reading of the turn; coincidences rise by (29/28)^2 in the day mean, setting-independent unless a setting permutes roots by a general W(E8) element (then singles depend on the own setting by -5 to +7 per cent, never on the far one)",
+    "statement": "Exact (run 2232; all 240 x 240 root pairs, Fractions, sympy). The Bell experiment end to end on run 2231's lab model: a link-0 firing source, flights l_A, l_B meeting nobody, a setting turn, a reading = the first detector meeting fires. The roots' joint law is L(v_A, v_B) proportional to [<W^-lA v_A, theta><W^-lB v_B, theta> = -1]; day mean n+(v_A)n-(v_B) + n-(v_A)n+(v_B). (1) It reproduces CRY-2056 (five values, day mean 16/2623); the raw reading rate takes three values, 15/14 (gcd(l,30) = 1, 6, 10, 15), 45/49 (2, 3, 5), 15/7 (30), day mean 29/28. (2) Marks from the modem (run 2220, one detector meeting reads both outcomes): for any gates C_l(a,b) >= 0, pooled E(a,b) = -a.b, P(x|a,b) = P(y|a,b) = 1/2, S = 2 sqrt2 exactly: Delta S = 0 and no signalling under (i) a turn on the amplitude only and under (ii) any W(E8) permutation of roots. (3) Coincidence factor: (i) the product of the wings' R(l), day mean 841/784, no setting dependence; (ii) tick's centraliser W^j and the 8 theta-fixing normaliser elements: none in the day mean (all assignments); C4: singles 0.9949 vs 1.0357, coincidences up to 8.3 per cent apart; random W(E8): singles 0.949 to 1.071, coincidences up to 14 per cent apart; singles never depend on the far setting. (4) Sorkin: kappa = 0 for a gate at the detector or on each path's amplitude at every l, and for day-pooled counts in a mixture reading (up to 0.18 at fixed l there). Against data (from memory): no conflict with Poh et al. 2015 (S = 2.82759 +- 0.00051), no-signalling tests or Sorkin bounds; CRY-2057's worst case is not reached.",
+    "open": "Run 2231's lab model is put in (source a firing meeting, flights meet nobody, uniform flights mod 30). The join of P3's singlet (amplitude) to the roots (hidden part) is by hand; which W(E8) element a setting is, if any, is not derived (CRY-2051). If the two outcomes were read at two meetings whose roots differ by a Weyl element, the gate would see the outcome and S could move: not modelled. Whether singles flat in analyser angle bound the (ii) neck-out is not checked. Not Lean; no hostile read.",
+    "status": "computed",
+    "kind": "result",
+    "weight": "major",
+    "see": ["CRY-2057", "CRY-2056", "CRY-2037", "CRY-2046", "CRY-2045", "QUA-089", "CRY-161", "CRY-2051"],
+    "lean": []
+  },
+  {
+    "title": "A joint rule that marks by the hidden position inside the readable fibre is excluded twice: CRY-2046's index-range rule on the roots that can be read gives S = 2.8699 at equal weight (0.042 above Tsirelson), and the day law moves it by +0.013 (natural order; sd 0.015 over orders) with up to 0.02 of one-way signalling",
+    "statement": "Exact and computed (run 2232). Readable fibres (fibre cap S112) have 1 to 14 roots; CRY-2046's rule (n_++ = n_-- = round(N(1 - a.b)/4), x = + iff index < N/2) on them gives at equal weight E = 0.72226 (a.b = -1/sqrt2), -0.70313 (+1/sqrt2), S = 2.86990. The day law tilts the weight inside class pairs by TV 0.025 (day mean; 0.38 to 0.85 at fixed flights) and class-pair weights by 0.062. Under a turn on the amplitude only: Delta S = +615/47096 = +0.0131 (natural order, no signalling), +0.022 (orders sorted by the tilt, signalling 0.016 at b'), random orders mean +0.011, sd 0.015, signalling up to 0.021; the class reweighting alone (rounding) +0.0093; fixed flights -0.77 to +0.61; fixed arm difference -0.053 to +0.069. Settings as W^j or theta-fixing normaliser elements give the same +0.0131; C4 -0.010; random W(E8) -0.046 to +0.044. Reading: the hidden part may gate a reading (the record beside this) but not mark it, on fibres this small.",
+    "open": "On larger hidden sets (two days' ripples) the equal-weight rounding vanishes; the day law's within-fibre tilt there is not computed. The aligned order is a heuristic, not the maximum over orders. Experimental numbers from memory.",
+    "status": "computed",
+    "kind": "result",
+    "weight": "minor",
+    "see": ["CRY-2046", "CRY-2045", "CRY-2057", "CRY-2056", "CRY-2030"],
+    "lean": []
+  }
+]

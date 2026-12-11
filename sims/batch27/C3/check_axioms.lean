@@ -1,0 +1,5 @@
+import Physics.Attach.Batch27.NothingInsideOneStatement
+
+#print axioms Physics.Attach.Batch27.NothingInsideOneStatement.paper_dict_eq
+#print axioms Physics.Attach.Batch27.NothingInsideOneStatement.arealRU_eq_arealR
+#print axioms Physics.Attach.Batch27.NothingInsideOneStatement.nothing_inside_one_statement

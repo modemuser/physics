@@ -1,0 +1,11 @@
+e_L along a day: charge ['-1', '0', '-1', '0', '-1', '0'] ... colour weights repeat with period 1
+u_L along a day: charge ['2/3', '-1/3', '2/3', '-1/3', '2/3', '-1/3'] ... colour weights repeat with period 3
+
+kind | ticks on which the co-moved left root makes a neutral pair with the fixed right root | of those: M = -1, 0, +1 | on the other ticks: M = -1, 0, +1
+nu | 100 pairs: neutral ticks 15 | (3, 9, 3) | (3, 9, 3)
+nu | 100 pairs: neutral ticks 15 | (6, 3, 6) | (6, 3, 6)
+e  |  50 pairs: neutral ticks 15 | (9, 6, 0) | (9, 6, 0)
+d  | 150 pairs: neutral ticks  5 | (3, 2, 0) | (3, 14, 8)
+u  |  75 pairs: neutral ticks  5 | (4, 1, 0) | (4, 17, 4)
+
+the joining ticks (M = -1) by kind, per day: e 18, u 8, d 6, nu 6 or 12; the opposite ones (M = +1): e 0, u 4, d 8, nu 6 or 12; signed: f f'

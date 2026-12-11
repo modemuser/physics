@@ -1,0 +1,39 @@
+ball R=   8 k=0.5  n=      537 M=   14.2357 M/2-R= -0.8822 gap=1.482e-04 rate=       skin=0.8794 nskin=     254 kM=0.246201 far=3.6e-04 near=1.1e-02 cg=9 t=0s
+ball R=  12 k=0.5  n=     1837 M=   22.3779 M/2-R= -0.8111 gap=8.871e-07 rate= 1.280 skin=0.8601 nskin=     602 kM=0.248730 far=2.1e-04 near=2.8e-03 cg=10 t=0s
+ball R=  16 k=0.5  n=     4285 M=   30.2653 M/2-R= -0.8674 gap=6.565e-09 rate= 1.227 skin=0.8599 nskin=    1118 kM=0.249127 far=8.9e-05 near=7.7e-03 cg=11 t=0s
+ball R=  24 k=0.5  n=    14361 M=   46.1243 M/2-R= -0.9378 gap=3.292e-13 rate= 1.238 skin=0.8480 nskin=    2522 kM=0.249423 far=3.8e-05 near=1.1e-02 cg=14 t=0s
+ball R=  32 k=0.5  n=    34333 M=   62.2742 M/2-R= -0.8629 gap=1.418e-17 rate= 1.257 skin=0.8477 nskin=    4634 kM=0.249733 far=1.9e-05 near=2.0e-03 cg=15 t=1s
+ball R=  48 k=0.5  n=   115633 M=   94.2075 M/2-R= -0.8963 gap=3.347e-26 rate= 1.242 skin=0.8436 nskin=   10502 kM=0.249875 far=7.4e-06 near=1.0e-02 cg=21 t=3s
+ball R=  64 k=0.5  n=   274441 M=  126.2622 M/2-R= -0.8689 gap=7.886e-35 rate= 1.242 skin=0.8432 nskin=   18926 kM=0.249933 far=5.4e-06 near=3.0e-03 cg=23 t=9s
+ball R=  96 k=0.5  n=   926181 M=  190.2418 M/2-R= -0.8791 gap=5.172e-52 rate= 1.236 skin=0.8411 nskin=   42758 kM=0.249971 far=1.5e-06 near=5.2e-03 cg=29 t=32s
+ball R= 128 k=0.5  n=  2197053 M=  254.3040 M/2-R= -0.8480 gap=3.630e-69 rate= 1.234 skin=0.8408 nskin=   76466 kM=0.249985 far=6.2e-07 near=1.5e-03 cg=32 t=80s
+ball R= 192 k=0.5  n=  7411253 M=  382.2560 M/2-R= -0.8720 gap=2.324e-103 rate= 1.230 skin=0.8399 nskin=  172502 kM=0.249993 far=1.7e-07 near=2.1e-03 cg=41 t=324s
+ball R= 256 k=0.5  n= 17566633 M=  510.2442 M/2-R= -0.8779 gap=1.688e-137 rate= 1.228 skin=0.8395 nskin=  307166 kM=0.249997 far=1.3e-07 near=8.5e-04 cg=49 t=777s
+ball R=   8 k=0.9  n=      537 M=   14.8089 M/2-R= -0.5956 gap=2.819e-09 rate=       skin=0.9818 nskin=     254 kM=0.247805 far=3.5e-04 near=1.5e-02 cg=9 t=0s
+ball R=  12 k=0.9  n=     1837 M=   22.9604 M/2-R= -0.5198 gap=1.213e-13 rate= 2.513 skin=0.9785 nskin=     602 kM=0.249341 far=2.1e-04 near=2.8e-03 cg=10 t=0s
+ball R=  16 k=0.9  n=     4285 M=   30.8502 M/2-R= -0.5749 gap=5.917e-18 rate= 2.482 skin=0.9788 nskin=    1118 kM=0.249498 far=8.6e-05 near=7.2e-03 cg=12 t=0s
+ball R=  24 k=0.9  n=    14361 M=   46.7036 M/2-R= -0.6482 gap=1.361e-26 rate= 2.486 skin=0.9766 nskin=    2522 kM=0.249572 far=3.5e-05 near=1.3e-02 cg=15 t=0s
+ball R=  32 k=0.9  n=    34333 M=   62.8581 M/2-R= -0.5709 gap=3.892e-35 rate= 2.459 skin=0.9767 nskin=    4634 kM=0.249825 far=1.7e-05 near=3.1e-03 cg=19 t=1s
+ball R=  48 k=0.9  n=   115633 M=   94.7899 M/2-R= -0.6051 gap=3.465e-52 rate= 2.454 skin=0.9760 nskin=   10502 kM=0.249914 far=6.0e-06 near=1.2e-02 cg=23 t=3s
+ball R=  64 k=0.9  n=   274441 M=  126.8481 M/2-R= -0.5759 gap=3.707e-69 rate= 2.442 skin=0.9760 nskin=   18926 kM=0.249956 far=4.4e-06 near=2.7e-03 cg=25 t=7s
+ball R=  96 k=0.9  n=   926181 M=  190.8259 M/2-R= -0.5870 gap=3.785e-103 rate= 2.446 skin=0.9756 nskin=   42758 kM=0.249981 far=9.6e-07 near=5.8e-03 cg=32 t=23s
+ball R= 128 k=0.9  n=  2197053 M=  254.8891 M/2-R= -0.5554 gap=5.074e-137 rate= 2.437 skin=0.9756 nskin=   76466 kM=0.249992 far=4.0e-07 near=1.3e-03 cg=37 t=60s
+ball R= 192 k=0.9  n=  7411253 M=  382.8410 M/2-R= -0.5795 gap=1.020e-204 rate= 2.436 skin=0.9754 nskin=  172502 kM=0.249996 far=4.4e-07 near=2.3e-03 cg=49 t=247s
+ball R= 256 k=0.9  n= 17566633 M=  510.8291 M/2-R= -0.5854 gap=2.397e-272 rate= 2.433 skin=0.9754 nskin=  307166 kM=0.249998 far=4.1e-07 near=9.0e-04 cg=53 t=624s
+ball R=   8 k=0.99 n=      537 M=   14.8904 M/2-R= -0.5548 gap=9.126e-15 rate=       skin=0.9983 nskin=     254 kM=0.248004 far=3.5e-04 near=1.6e-02 cg=10 t=0s
+ball R=  12 k=0.99 n=     1837 M=   23.0439 M/2-R= -0.4781 gap=4.955e-21 rate= 3.607 skin=0.9979 nskin=     602 kM=0.249411 far=2.1e-04 near=2.9e-03 cg=11 t=0s
+ball R=  16 k=0.99 n=     4285 M=   30.9340 M/2-R= -0.5330 gap=2.555e-28 rate= 4.195 skin=0.9980 nskin=    1118 kM=0.249543 far=8.6e-05 near=7.0e-03 cg=13 t=0s
+ball R=  24 k=0.99 n=    14361 M=   46.7865 M/2-R= -0.6068 gap=1.424e-41 rate= 3.815 skin=0.9978 nskin=    2522 kM=0.249590 far=3.5e-05 near=1.4e-02 cg=15 t=0s
+ball R=  32 k=0.99 n=    34333 M=   62.9419 M/2-R= -0.5291 gap=1.401e-55 rate= 4.032 skin=0.9978 nskin=    4634 kM=0.249837 far=1.6e-05 near=3.3e-03 cg=19 t=1s
+ball R=  48 k=0.99 n=   115633 M=   94.8734 M/2-R= -0.5633 gap=4.354e-82 rate= 3.815 skin=0.9977 nskin=   10502 kM=0.249919 far=5.6e-06 near=1.2e-02 cg=23 t=2s
+ball R=  64 k=0.99 n=   274441 M=  126.9322 M/2-R= -0.5339 gap=1.338e-108 rate= 3.815 skin=0.9977 nskin=   18926 kM=0.249959 far=4.1e-06 near=2.6e-03 cg=26 t=4s
+ball R=  96 k=0.99 n=   926181 M=  190.9097 M/2-R= -0.5451 gap=1.125e-162 rate= 3.891 skin=0.9977 nskin=   42758 kM=0.249983 far=8.9e-07 near=5.9e-03 cg=32 t=15s
+ball R= 128 k=0.99 n=  2197053 M=  254.9731 M/2-R= -0.5135 gap=8.687e-216 rate= 3.822 skin=0.9977 nskin=   76466 kM=0.249992 far=3.7e-07 near=1.2e-03 cg=38 t=38s
+ball R= 192 k=0.99 n=  7411253 M=  382.9250 M/2-R= -0.5375 gap=8.399e-323 rate= 3.850 skin=0.9977 nskin=  172502 kM=0.249996 far=5.3e-07 near=2.4e-03 cg=49 t=138s
+ball R= 256 k=0.99 n= 17566633 M=  510.9131 M/2-R= -0.5435 gap=0.000e+00 rate=       skin=0.9976 nskin=  307166 kM=0.249999 far=4.8e-07 near=9.1e-04 cg=56 t=414s
+box L=  24 k=0.5  n=     3925 M=   31.0836 M/L=1.29515 M/(L+1)=1.24335 M/(L+2)=1.19552 gap=2.349e-08 skin=0.7797
+box L=  48 k=0.5  n=    29449 M=   62.7241 M/L=1.30675 M/(L+1)=1.28008 M/(L+2)=1.25448 gap=1.537e-15 skin=0.7620
+box L=  96 k=0.5  n=   228241 M=  126.0931 M/L=1.31347 M/(L+1)=1.29993 M/(L+2)=1.28666 gap=1.412e-29 skin=0.7509
+box L=  24 k=0.99 n=     3925 M=   31.9686 M/L=1.33202 M/(L+1)=1.27874 M/(L+2)=1.22956 gap=5.510e-31 skin=0.9959
+box L=  48 k=0.99 n=    29449 M=   63.6249 M/L=1.32552 M/(L+1)=1.29847 M/(L+2)=1.27250 gap=6.577e-59 skin=0.9956
+box L=  96 k=0.99 n=   228241 M=  127.0056 M/L=1.32297 M/(L+1)=1.30934 M/(L+2)=1.29598 gap=1.941e-114 skin=0.9954

@@ -1,0 +1,19 @@
+symbol check (mean_8 = product of cosines): True
+(iii) wave rule: omega^2 = (k1**2 + k2**2 + k3**2)/4 eps^2 + -(k1**2*k2**2 + k1**2*k3**2 + k2**2*k3**2)/48 eps^4 + O(eps^6)
+     leading: omega^2 = |k|^2/4  -> c = 1/2 cube side per tick: True
+     first lattice term Q4 =  -k1**2*k2**2/48 - k1**2*k3**2/48 - k2**2*k3**2/48  ; relative to |k|^4/4^2:
+     Q4 on axis k=(k,0,0): 0 ; on diagonal k=(k,k,k)/sqrt3: -k1**4/144
+(ii) equal scatter: ln lambda = -(k1**2 + k2**2 + k3**2)/8 eps^2 + ... -> diffusion, D = 1/8 cube^2/tick (heat equation, no wave)
+(i) squares of S8: slow root ln lambda = -(k1**2 + k2**2 + k3**2)/24 eps^2 + ... -> diffusion, D = 1/24 cube^2/tick; fast root lambda -> -1/2 (decays)
+wave rule, comoving u = q gamma/(4 pi c^2 R'), R'^2 = rho^2 + gamma^2 z^2: homogeneous residual away from the source = 0
+ratio to the rest field at the same place: gamma r/R' = 1/(sqrt((beta**2*sin(theta)**2 - 1)/(beta**2 - 1))*sqrt(1 - beta**2))
+   series in beta: 3*beta**4*sin(theta)**4/8 + beta**2*sin(theta)**2/2 + 1
+   O(beta) term: 0 (none: fore-aft symmetric)
+Lienard-Wiechert check: 1/R' = D_ret/r_ret is run 2236 lw.py (exact)
+diffusion, comoving n = q/(4 pi D r) exp(-(V r + V.x)/(2D)): residual away from the source = 0
+   ratio to rest: exp(-V*r*(cos(theta) + 1)/(2*D)) ; O(V) term: -r*(cos(theta) + 1)/(2*D)
+   with D = 1/24 cube^2/tick and V = beta/2: relative O(V) term = -6 beta r (1+cos theta) (r in cubes)
+link level (by hand, checked numerically in links.py): for S8 = J/4 - 1 on linear amounts,
+   u(t+1) + u(t-1) = 2 mean_8 u(t) + mean_8 s(t) - s(t-1)  (injection s emitted 1/8 per link)
+   a_b(t+1) - a_b(t-1) = (u(x - b, t) - u(x, t-1))/4  (a_b: arriving at x along b)
+   => continuum: d_t a_b = (1/8)(d_t u - b.grad u) = (1/8) k_b^mu d_mu u : one Doppler factor per leg under a boost, not D^4

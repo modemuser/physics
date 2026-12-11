@@ -1,0 +1,70 @@
+== A. The dyadic sandwich on the continuum (exact)
+psi_n normalised: True
+R psi_n = |00>: True   R|00> = psi_n: True   R^T R = 1: True
+x = (3+sqrt5)/8 = 0.6545084972
+  k=1: n=1, norm=1, rho_A = diag(x,1-x) [True,True], off-diag 0 True, all 2 cells weight 2^-k True, swap (0 n) undone on E True, swap (n+1 n) undone True;  1/2 <= p <= 1;  sigma(r) = -sqrt(5)/8 - 1/8 = -0.4045 -> auxiliary state NOT in the conjugation-positive set
+  k=2: n=2, norm=1, rho_A = diag(x,1-x) [True,True], off-diag 0 True, all 4 cells weight 2^-k True, swap (0 n) undone on E True, swap (n+1 n) undone True;  1/2 <= p <= 3/4;  sigma(r) = -sqrt(5)/8 - 1/8 = -0.4045 -> auxiliary state NOT in the conjugation-positive set
+  k=3: n=5, norm=1, rho_A = diag(x,1-x) [True,True], off-diag 0 True, all 8 cells weight 2^-k True, swap (0 n) undone on E True, swap (n+1 n) undone True;  5/8 <= p <= 3/4;  sigma(r) = -sqrt(5)/8 - 1/4 = -0.5295 -> auxiliary state NOT in the conjugation-positive set
+  k=4: n=10, norm=1, rho_A = diag(x,1-x) [True,True], off-diag 0 True, all 16 cells weight 2^-k True, swap (0 n) undone on E True, swap (n+1 n) undone True;  5/8 <= p <= 11/16;  sigma(r) = -sqrt(5)/8 - 1/4 = -0.5295 -> auxiliary state NOT in the conjugation-positive set
+x = 3/8 + sqrt2/4 = 0.7285533906
+  k=1: n=1, norm=1, rho_A = diag(x,1-x) [True,True], off-diag 0 True, all 2 cells weight 2^-k True, swap (0 n) undone on E True, swap (n+1 n) undone True;  1/2 <= p <= 1;  sigma(r) = -sqrt(2)/4 - 1/8 = -0.4786 -> auxiliary state NOT in the conjugation-positive set
+  k=2: n=2, norm=1, rho_A = diag(x,1-x) [True,True], off-diag 0 True, all 4 cells weight 2^-k True, swap (0 n) undone on E True, swap (n+1 n) undone True;  1/2 <= p <= 3/4;  sigma(r) = -sqrt(2)/4 - 1/8 = -0.4786 -> auxiliary state NOT in the conjugation-positive set
+  k=3: n=5, norm=1, rho_A = diag(x,1-x) [True,True], off-diag 0 True, all 8 cells weight 2^-k True, swap (0 n) undone on E True, swap (n+1 n) undone True;  5/8 <= p <= 3/4;  sigma(r) = -sqrt(2)/4 - 1/4 = -0.6036 -> auxiliary state NOT in the conjugation-positive set
+  k=4: n=11, norm=1, rho_A = diag(x,1-x) [True,True], off-diag 0 True, all 16 cells weight 2^-k True, swap (0 n) undone on E True, swap (n+1 n) undone True;  11/16 <= p <= 3/4;  sigma(r) = -sqrt(2)/4 - 5/16 = -0.6661 -> auxiliary state NOT in the conjugation-positive set
+BY HAND: p(A=0) = sum_j p(A=0,C=j) (Z3, counting); p(A=0,C=j) = p(C=j) = 2^-k for j<n (zero weight, zero count; cell swap Z1 + Z0L); 0 <= p(A=0,C=n) <= p(C=n) = 2^-k (positivity of a share). So n/2^k <= p <= (n+1)/2^k, all k: p = x.
+
+== B. The Galois twist on the states the events reach: Z[zeta8, 1/2]
+tau (zeta8 -> zeta8^3) is additive and multiplicative on 3000 sample pairs: True; commutes with conj: True
+tau(1/sqrt2) = -1/sqrt2: True;  tau(i) = -i: True;  tau(zeta) = zeta^3: True
+  so tau(H) = -H, tau(phase i) = phase i^3, tau(phase zeta) = phase zeta^3: tau maps the gate set into the group it generates
+N=2 lines, depth 12: 2344 states; |tau z|^2 = sigma(|z|^2) fails on 0; sigma-weights negative on 0; sigma-weights not summing to 1 on 0; bundle weights 29, rational 7 (fixed by sigma)
+N=3 lines, depth 7: 57117 states; |tau z|^2 = sigma(|z|^2) fails on 0; sigma-weights negative on 0; sigma-weights not summing to 1 on 0; bundle weights 419, rational 49 (fixed by sigma)
+3/8 + sqrt2/4 reached: True;  twisted chance p_tau = 3/8 - sqrt2/4 = 0.021447 against Born 0.728553
+  w=0.5000 vs w'=0.7286: Born order True, twisted 0.5000 vs 0.0214 order False
+  w=0.2500 vs w'=0.0214: Born order False, twisted 0.2500 vs 0.7286 order True
+  among 419 reached weights in Born order, the twisted chance falls at 174 of 418 steps: not monotone
+
+-- icosians (E8's own turns), Q(sqrt5)
+group 120; its sqrt5-conjugate is a group of 120 (closed on a 40x40 sample: True), shares 24 elements with it; twisted weights negative or not summing to 1 on 0 of 120
+  icosian weight 0.000000 -> twisted chance 0.000000
+  icosian weight 0.095492 -> twisted chance 0.654508
+  icosian weight 0.250000 -> twisted chance 0.250000
+  icosian weight 0.345492 -> twisted chance 0.904508
+  icosian weight 0.500000 -> twisted chance 0.500000
+  icosian weight 0.654508 -> twisted chance 0.095492
+  icosian weight 0.750000 -> twisted chance 0.750000
+  icosian weight 0.904508 -> twisted chance 0.345492
+  icosian weight 1.000000 -> twisted chance 1.000000
+
+== C. Spread of (w, sigma w) on the reached set; mixtures p_t = t Born + (1-t) Born o tau
+reached weights with |w - 1/2| < 0.05: 35; their sigma w range [0.0005, 0.9995]
+  near w = 0.25: 41 weights, sigma w in [0.0080, 0.9786]
+  near w = 0.5: 35 weights, sigma w in [0.0005, 0.9995]
+  near w = 0.75: 41 weights, sigma w in [0.0214, 0.9920]
+(w, sigma w) hit 98 of the 100 cells of a 0.1 grid on [0,1]^2
+positivity of p_t on every reached weight allows t in [-0.000867, 1.000867] (digits); by hand the limit is [0, 1] (|lambda| <= sqrt2 for p(a + b sqrt2) = a + b lambda)
+BY HAND: p_t(Psi)(k) = t |Psi_k|^2 + (1-t) |(tau Psi)_k|^2 satisfies Z0L (a function of the diagonal of rho_A, which tau maps to sigma of itself), Z1 (tau of a label-permuting turn permutes the same labels), Z3 (additive), positivity, sum 1, Born on every rational weight; it is Born only at t = 1.
+
+== D. Growing tapes
+Fibonacci a->ab, b->a; marks per letter [0,0,(0 if a),1]
+  frame  1: length 8, share 5/8, share - x = -0.0295085, zeros - N x = -0.236068
+  frame  2: length 12, share 2/3, share - x = 0.0121582, zeros - N x = 0.145898
+  frame  3: length 20, share 13/20, share - x = -0.0045085, zeros - N x = -0.0901699
+  frame  5: length 52, share 17/26, share - x = -0.000662343, zeros - N x = -0.0344419
+  frame 10: length 576, share 0.6545138888888888, share - x = 5.3917e-6, zeros - N x = 0.00310562
+  frame 20: length 70844, share 0.6545084975438993, share - x = 3.56426e-10, zeros - N x = 2.52506e-5
+  frame 27: length 2056916, share 0.654508497187051, share - x = -4.22807e-13, zeros - N x = -8.69678e-7
+  error ratio per frame -0.38196601, -0.38196601; lambda2/lambda1 = -0.38196601
+Pell a->aab, b->a; marks per letter [0,0,0,(0 if a)x4,1]
+  frame  1: length 24, share 17/24, share - x = -0.0202201, zeros - N x = -0.485281
+  frame  2: length 56, share 41/56, share - x = 0.00358947, zeros - N x = 0.20101
+  frame  3: length 136, share 99/136, share - x = -0.000612214, zeros - N x = -0.0832611
+  frame  5: length 792, share 577/792, share - x = -1.80371e-5, zeros - N x = -0.0142853
+  frame 10: length 64952, share 0.7285533932750339, share - x = 2.68176e-9, zeros - N x = 0.000174186
+  frame 20: length 436867144, share 0.7285533905932738, share - x = 5.92797e-17, zeros - N x = 2.58974e-8
+  frame 27: length 208823408776, share 0.7285533905932737, share - x = -2.59446e-22, zeros - N x = -5.41784e-11
+  error ratio per frame -0.17157288, -0.17157288; lambda2/lambda1 = -0.17157288
+  tick-count rule for x = (3+sqrt5)/8: bits in {0,1} for N <= 20000: True; share at N=10^6 = 0.6545080 (target 0.6545085); max |count - N x| for N <= 20000 = 0.99999
+  tick-count rule for sigma x = (3-sqrt5)/8: bits in {0,1} for N <= 20000: True; share at N=10^6 = 0.0954910 (target 0.0954915); max |count - N x| for N <= 20000 = 0.99989
+  tick-count rule for x = 3/8 + sqrt2/4: bits in {0,1} for N <= 20000: True; share at N=10^6 = 0.7285530 (target 0.7285534); max |count - N x| for N <= 20000 = 0.99998
+  tick-count rule for sigma x = 3/8 - sqrt2/4: bits in {0,1} for N <= 20000: True; share at N=10^6 = 0.0214460 (target 0.0214466); max |count - N x| for N <= 20000 = 0.99988

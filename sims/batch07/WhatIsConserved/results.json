@@ -1,0 +1,95 @@
+{
+  "bracket_conservation": {
+    "exact_max_charge_violation_in_bracket": "0"
+  },
+  "higgs_background": {
+    "subspace_stats": {
+      "1_pair": {
+        "num_roots": 1,
+        "rank": 1,
+        "conserved_cartan_dim": 7
+      },
+      "3_pairs_triangle": {
+        "num_roots": 3,
+        "rank": 3,
+        "conserved_cartan_dim": 5
+      },
+      "all_6_pairs_12_roots": {
+        "num_roots": 6,
+        "rank": 4,
+        "conserved_cartan_dim": 4
+      }
+    },
+    "named_pairings_with_H0": {
+      "Q": [
+        "0"
+      ],
+      "col1": [
+        "0"
+      ],
+      "col3": [
+        "0"
+      ],
+      "BL": [
+        "0"
+      ],
+      "T3": [
+        "-1/2",
+        "1/2"
+      ],
+      "Y": [
+        "-1/2",
+        "1/2"
+      ]
+    },
+    "conserved_4_basis_rank": 4,
+    "conserved_4_orth_to_all_H0": true
+  },
+  "walk_commutators": {
+    "norm_Wh_err": 0.0,
+    "commutators_1024": {
+      "Q": {
+        "comm_U0": 0.0,
+        "comm_Xh": 0.0,
+        "comm_Wh": 0.0
+      },
+      "col1": {
+        "comm_U0": 0.0,
+        "comm_Xh": 0.0,
+        "comm_Wh": 0.0
+      },
+      "col3": {
+        "comm_U0": 0.0,
+        "comm_Xh": 0.0,
+        "comm_Wh": 0.0
+      },
+      "BL": {
+        "comm_U0": 0.0,
+        "comm_Xh": 0.0,
+        "comm_Wh": 0.0
+      },
+      "T3": {
+        "comm_U0": 0.0,
+        "comm_Xh": 0.19130893947542824,
+        "comm_Wh": 0.17132142375361314
+      },
+      "Y": {
+        "comm_U0": 0.0,
+        "comm_Xh": 0.19130893947542824,
+        "comm_Wh": 0.17132142375361314
+      },
+      "room_0": {
+        "comm_U0": 0.0,
+        "comm_Xh": 0.3236143942157646,
+        "comm_Wh": 0.2943934797263351
+      }
+    },
+    "counterexample_eL1_state": {
+      "Q_before": -1.0,
+      "Q_after": -1.0,
+      "T3_before": -0.5,
+      "T3_after": -0.27218877500453775,
+      "delta_T3": 0.22781122499546225
+    }
+  }
+}

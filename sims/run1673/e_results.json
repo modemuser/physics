@@ -1,0 +1,149 @@
+{
+ "canonical blocks: u and nu blocks identical matrices, d and e identical": {
+  "uL-uc==nuc-nuL A": true
+ },
+ "blocks with identical E8 copy matrix": [
+  [
+   [
+    [
+     0,
+     13
+    ],
+    "dL-dc"
+   ],
+   [
+    [
+     5,
+     6
+    ],
+    "eL-ec"
+   ]
+  ],
+  [
+   [
+    [
+     1,
+     12
+    ],
+    "dc-dL"
+   ],
+   [
+    [
+     4,
+     8
+    ],
+    "dL-dc"
+   ]
+  ],
+  [
+   [
+    [
+     2,
+     15
+    ],
+    "uc-uL"
+   ],
+   [
+    [
+     9,
+     10
+    ],
+    "uc-uL"
+   ]
+  ],
+  [
+   [
+    [
+     3,
+     14
+    ],
+    "uL-uc"
+   ],
+   [
+    [
+     7,
+     11
+    ],
+    "nuc-nuL"
+   ]
+  ]
+ ],
+ "3x3 all 64 sign patterns, r in [0,10]: Q min,max": [
+  0.3333373683641368,
+  0.5075774968687525
+ ],
+ "3x3 spectra at r=1 over 64 sign patterns": [
+  [
+   [
+    [
+     2.56155,
+     1
+    ],
+    [
+     1.56155,
+     1
+    ],
+    [
+     0.0,
+     1
+    ]
+   ],
+   48
+  ],
+  [
+   [
+    [
+     2.0,
+     2
+    ],
+    [
+     1.0,
+     1
+    ]
+   ],
+   16
+  ]
+ ],
+ "3x3 free diag d in[-5,5]^3 (E8 skew fixed a=1): Q min,max": [
+  0.3333969303139339,
+  0.5219101214737308
+ ],
+ "3x3 free diag and free a: Q min,max": [
+  0.33333570721071404,
+  0.7120830942850115
+ ],
+ "3x3 FULL generic real sym+skew: Q min,max": [
+  0.333622902808098,
+  0.6791909826903844
+ ],
+ "3x3 generic real matrix Q min,max": [
+  0.3337779723322046,
+  0.6856945012942466
+ ],
+ "Z3-symmetric 3x3: Q(t=x/s) at t=0,1; solution of Q=2/3": [
+  0.5,
+  0.3333333333333333,
+  "sqrt(t)=4+3sqrt2=8.243 -> t=67.9>1: outside the allowed range t<=1"
+ ],
+ "4x4 r=1 sign patterns: number of nonzero sv histogram": [
+  [
+   2,
+   96
+  ],
+  [
+   3,
+   576
+  ],
+  [
+   4,
+   352
+  ]
+ ],
+ "4x4 r=1: patterns with 3 distinct nonzero + one zero: count, Q values (distinct)": [
+  576,
+  [
+   0.34601,
+   0.3463
+  ]
+ ]
+}

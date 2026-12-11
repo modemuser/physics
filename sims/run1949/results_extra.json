@@ -1,0 +1,80 @@
+{
+ "nu": [
+  {
+   "pairs": 100,
+   "neutral_ticks": 15,
+   "neutral_M": [
+    3,
+    9,
+    3
+   ],
+   "other_M": [
+    3,
+    9,
+    3
+   ]
+  },
+  {
+   "pairs": 100,
+   "neutral_ticks": 15,
+   "neutral_M": [
+    6,
+    3,
+    6
+   ],
+   "other_M": [
+    6,
+    3,
+    6
+   ]
+  }
+ ],
+ "e": [
+  {
+   "pairs": 50,
+   "neutral_ticks": 15,
+   "neutral_M": [
+    9,
+    6,
+    0
+   ],
+   "other_M": [
+    9,
+    6,
+    0
+   ]
+  }
+ ],
+ "d": [
+  {
+   "pairs": 150,
+   "neutral_ticks": 5,
+   "neutral_M": [
+    3,
+    2,
+    0
+   ],
+   "other_M": [
+    3,
+    14,
+    8
+   ]
+  }
+ ],
+ "u": [
+  {
+   "pairs": 75,
+   "neutral_ticks": 5,
+   "neutral_M": [
+    4,
+    1,
+    0
+   ],
+   "other_M": [
+    4,
+    17,
+    4
+   ]
+  }
+ ]
+}

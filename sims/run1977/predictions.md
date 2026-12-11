@@ -1,0 +1,8 @@
+# Run 1977 predictions (closed before computing)
+Searched: registry find 'joining root frame', 'mass term tick labels', 'joining'; seen 'neutral lepton-doublet m^2', 'pair of places frame', 'Higgs frame'. On file: CRY-1736 (run 1974), CRY-1622/1626/1627/1693/1694.
+1. Triples exist exactly as CRY-1622/1626 say (lepton: e^c at k + charged L on pair + neutral L on pair; down: Q at k + d^c + neutral L; up through the opposite). v-sum zero by linearity (0 failures). Roles: left = L / Q, right = e^c / d^c / u^c, joining = neutral L (opposite for up). I do not know the m^2 of the states.
+2. The ten m^2 = 22 (x4), 44 (x2), 142 (x2), 108, -12 (run 1974). I guess the pattern is NOT the ring of five alone; I guess it is the turn of four's (places 1,2,3,4 against X): pairs containing X vs not. Do not know. Table symmetric 5x5 with zero diagonal (or not defined); eigenvalues surds.
+3. Own times of left states depend on the kind and place, so possibly different for the three generations (unlike older labels, where own time had no generation term). Most different when the joining pair is one holding X or the 4-X pair; alike: unknown.
+4. Spatial part is probably NOT a function of the place alone (the frame is the turn of four, places 1..4 are the turned ones and X is the fixed one); I expect it depends on place and kind/charge (e.g. also on the colour/weak state). Unknown.
+5. The -12 (space-like) and 108 (pure time) pairs: I guess disjoint. One choice singled out by frame alone: guess yes, the pure-time 108 (s = 0) is unique among ten.
+6. Frame picks a pair only through a value difference (unique m^2 = -12 and unique pure-time), not a symmetry statement; generations differ in own time. Unsure.

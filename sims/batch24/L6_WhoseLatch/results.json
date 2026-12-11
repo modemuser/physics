@@ -1,0 +1,35 @@
+{
+  "fixed_latch_choices": 0,
+  "perp_candidates_per_chi": 126,
+  "perp_pairs_per_chi": 63,
+  "tie_counts_summary": {
+    "max_abs_f": {
+      "2": 30,
+      "4": 52,
+      "6": 90,
+      "8": 60,
+      "10": 8
+    },
+    "max_abs_Wchi_beta": {
+      "2": 102,
+      "54": 136,
+      "126": 2
+    },
+    "max_abs_Wchi_beta_and_f": {
+      "2": 172,
+      "4": 56,
+      "6": 10,
+      "10": 2
+    },
+    "in_same_W_ring_and_perp": {
+      "0": 18,
+      "2": 32,
+      "4": 40,
+      "6": 60,
+      "8": 30,
+      "14": 60
+    }
+  },
+  "unique_by_max_abs_Wchi_beta_count": 102,
+  "unique_pair_by_Wchi_and_f_count": 172
+}

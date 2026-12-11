@@ -1,0 +1,41 @@
+\section{The stress between two bodies at rest carries Newton's force}\label{newtons-force}
+One body at rest gives a vacuum solution. Two bodies held at rest do not, and this section shows that what they need instead carries Newton's force, with coefficient one at every order in $M/d$.
+
+\textbf{What is assumed.} The section assumes the two working rules and that the excess of two bodies at rest is the sum of their harmonic profiles \mk{CRY-640, CRY-775}.
+
+\paragraph{Two bodies at rest need a stress}
+Put a body of mass $M_1$ at $a$ and one of mass $M_2$ at $b$, a distance $d = |b - a| > M_1 + M_2$ apart, and take
+
+\[u = \frac{M_1}{2|x - a|} + \frac{M_2}{2|x - b|} .\]
+
+The same conformal factor $\psi = 1 + u$ is Brill and Lindquist's initial data for two bodies on a slice of time symmetry \cite{brill1963}; here it is joined to the static lapse $N = (1 - u)/(1 + u)$. The metric $\mathrm{diag}(-N(u)^2, \psi(u)^4\,\delta)$ then has $G_{00} = G_{0i} = 0$, and at every point $G_{ij} = M_1 M_2\,K_{ij}/\big(2(1 - u^2)\big)$, with $K_{ij}$ bilinear in the derivatives of the two profiles: each body's own terms cancel and only the cross terms remain. At the midpoint, along the line of the bodies,
+
+\[G_{nn} = \frac{64\,M_1 M_2}{d^2\,\big(d^2 - (M_1 + M_2)^2\big)} > \frac{64\,M_1 M_2}{d^4} ,\]
+
+and across it the stress is $-G_{nn}/2$ \mk{CRY-793}. With $M_2 = 0$ all sixteen components vanish. So two bodies at rest are not a vacuum solution of Einstein's equations. In the known static two-body solutions of Einstein's vacuum equations the bodies are held apart by a strut whose force equals Newton's only at leading order \cite{letelier1998,antoci2001}. Here no strut is given by hand and the field is not a vacuum solution: the stress it requires is what such a support would have to supply, and it carries Newton's force exactly, as the next subsections show. What supplies that stress is not addressed.
+
+\paragraph{The weighted stress}
+The denominator is removed by a weight. Since $N\psi^2 = 1 - u^2$, which is the identity $N L = 4\alpha\omega$ of the chapter on the two counts, the spread,
+
+\[J_{ij} = N\psi^2\,G_{ij} = 2\,\big[\,u\,(u_{ij} - \delta_{ij}\,\Delta u) - 3\,u_i u_j + \delta_{ij}\,|\nabla u|^2\,\big] ,\]
+
+a polynomial in $u$ and its derivatives. This is a theorem for any $u$ with $|u| < 1$. Its trace is $-4u\,\Delta u$, and for a harmonic $u$ with three derivatives its divergence in flat coordinates is nought \mk{CRY-822, CRY-818}. So, by Gauss's theorem, the flux of $J$ through a surface between the bodies does not depend on the surface; the content is the value of the flux, next.
+
+\paragraph{Newton's force}
+For two equal masses $M$ at $(0, 0, \pm A)$, $M < A$, on the mid plane
+
+\[J_{zz} = \frac{4A^2 M^2}{(x^2 + y^2 + A^2)^3}, \qquad \frac{1}{8\pi}\int_{\mathbb{R}^2} J_{zz}\,dx\,dy = \frac{M^2}{(2A)^2} = \frac{M^2}{d^2} .\]
+
+This is Newton's force with coefficient exactly one, at every order in $M/d$; it is a theorem \mk{CRY-822}. Through every plane between the bodies and every sphere round one of them, and for unequal masses, the same flux is $M_1 M_2/d^2$, computed to 20 digits \mk{CRY-818}. Its sign is a pressure: the stress that holds the bodies pushes them apart. Other weights are not kept from plane to plane; the bare $G_{zz}$, for instance, gives $M^2/d^2 + (8/3)M^4/d^4 + \dots$ \mk{CRY-818}.
+
+The stress lies on the scale of the separation, not at the bodies. With $a = d/2$, the share of Newton's force that passes the mid plane inside a radius $R$ of the axis is
+
+\[1 - \frac{a^4}{(R^2 + a^2)^2} ,\]
+
+from the same $J_{zz}$: two per cent inside a body's own scale $2m$ at $m = 0.1$, $d = 4$, three quarters inside $d/2$, $96$ per cent inside $d$; the flux through planes between the bodies is $M_1M_2/d^2$ to quadrature accuracy, strong field included (computed) \mk{CRY-1793}. So the support of a held pair cannot be either body's own structure: it is spread through the empty space between them, with no energy density and no trace.
+
+\paragraph{Gauss's law on the lattice}
+The excess has a counterpart on the lattice. Let two kinds of random walker hop between neighbouring vertices of the body-centred cubic lattice, so that at each vertex they have shares $\alpha$ and $\omega$, and let a body turn arriving walkers of one kind into the other (a rule given by hand: of the rules tried, this is the one that gives a nonzero total source, since a rule that only moves walkers around conserves them and gives none; argued from conservation and checked for two such rules \mk{CRY-1220}). For densities in balance with a source, the flux of the walkers out of any finite set of vertices is a fixed multiple of the source inside it: the links inside the set cancel in pairs. This is a theorem on the lattice of eight links a vertex \mk{CRY-795}. That the balanced densities give the excess $u$ of the metric, with far field $M/(2r)$, is computed to 30 digits, not proven \mk{CRY-572, CRY-826}; the section on the bridges takes it up. On boxes of the body-centred lattice a body that marks the walkers it meets with chance $q$ gives the profile $u = (M/2)(1/r - 1/R_{\max})$ to $2.3$ per cent at every $q$, with $M$ proportional to $q$ only for small $q$, and a body that marks nothing has $M = 0$; that $q$ is the mass angle is put in (computed) \mk{CRY-1364, CRY-1390}. A steady radial emission read as classical occupancy is noisy and falls with an exponent near 2 on the boxes tried, so for that reading the $1/r$ is not shown \mk{CRY-1451}.
+
+\paragraph{What is not shown}
+What supplies the stress is not addressed; where it passes is above. Only the midpoint value of the stress is in Lean, the all-planes flux is computed to 20 digits and not in Lean, and that the walker densities are the excess of the metric is not shown. What two bodies do when they are let go is the section 'Beyond rest'. The case of unequal masses is proven for every plane at right angles to the line of the two bodies \mk{CRY-833}; that the flux is the same through every other surface between them is computed.

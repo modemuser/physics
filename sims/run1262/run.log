@@ -1,0 +1,35 @@
+[    1.2s] S1a ring of three            share 0.66667 s 0.000 wr [0.1, 0.01, 0.001, 0.0, 0.0] nb1 1.500 gapTV 0.8519 b20 [3, 833115.5] -> rigid
+[    2.7s] S1b carry sqrt2              share 0.41421 s 0.000 wr [0.05, 0.01, 0.001, 0.0, 0.0] nb1 1.707 gapTV 0.4645 b20 [21, 1023456.0] -> rigid
+[    4.2s] S1b carry sqrt3              share 0.73205 s 0.000 wr [0.111, 0.008, 0.0, 0.0, 0.0] nb1 1.366 gapTV 0.7513 b20 [21, 582027.5] -> rigid
+[    5.6s] S1b carry sqrt5              share 0.23607 s 0.000 wr [0.128, 0.013, 0.0, 0.0, 0.0] nb1 1.309 gapTV 0.1287 b20 [21, 456864.7] -> rigid
+[    7.0s] S1b carry sqrt7              share 0.64575 s 0.000 wr [0.108, 0.011, 0.001, 0.0, 0.0] nb1 1.549 gapTV 0.6752 b20 [21, 900494.0] -> rigid
+[    8.4s] S1c Thue-Morse               share 0.50000 s 0.000 wr [0.1, 0.011, 0.001, 0.0, 0.0] nb1 1.333 gapTV 0.2917 b20 [60, 1048500.3] -> rigid
+[   34.6s] sqrt2 digits 26.3 s 4194304
+[   35.1s] S1d binary places of sqrt2   share 0.49967 s 0.530 wr [0.999, 0.995, 0.98, 0.915, 0.966] nb1 1.001 gapTV 0.0009 b20 [1029202, 1029369.0] -> chance-like
+[   37.1s] S2 NOR tree depth 1          share 0.15696 s 0.162 wr [0.435, 0.225, 0.03, 0.005, 0.001] nb1 1.186 gapTV 0.0539 b20 [198, 197363.8] -> rigid
+[   39.2s] S2 NOR tree depth 2          share 0.61489 s 0.192 wr [0.38, 0.262, 0.57, 0.014, 0.01] nb1 1.268 gapTV 0.2447 b20 [18315, 978253.4] -> rigid
+[   42.1s] S2 NOR tree depth 3          share 0.26195 s 0.362 wr [0.68, 0.913, 0.623, 0.143, 0.044] nb1 1.179 gapTV 0.0706 b20 [81174, 558068.5] -> in between
+[   46.5s] S2 NOR tree depth 4          share 0.61940 s 0.434 wr [0.834, 0.852, 0.558, 0.246, 0.217] nb1 1.148 gapTV 0.1336 b20 [679879, 968880.4] -> in between
+[   54.4s] S2 NOR tree depth 5          share 0.19252 s 0.412 wr [0.902, 0.886, 0.597, 0.46, 0.519] nb1 1.089 gapTV 0.0289 b20 [227702, 302047.7] -> in between
+[   54.6s] grew halves 40 layers 17937985 wires 0.3 s
+[   56.8s] S3 floor gate halves: answers in order made share 0.38191 s 0.529 wr [0.468, 0.419, 0.468, 0.513, 0.539] nb1 1.128 gapTV 0.0753 b20 [455752, 1017110.9] -> in between
+[   58.8s] S3 floor gate halves: last layer across share 0.38191 s 0.510 wr [0.263, 0.111, 0.117, 0.127, 0.126] nb1 1.171 gapTV 0.0866 b20 [9345, 1017110.8] -> in between
+[   58.8s] place in time halves: T=20 K=2697 share 0.3837 nb 0.997 ens ratio 0.994
+[   58.8s] causal chains halves 2696 of 2697 share 0.3815
+[   59.1s] grew fold 40 layers 17937985 wires 0.2 s
+[   61.3s] S3 floor gate fold: answers in order made share 0.38209 s 0.539 wr [0.498, 0.431, 0.485, 0.534, 0.728] nb1 1.119 gapTV 0.0642 b20 [475469, 1017337.7] -> in between
+[   63.4s] S3 floor gate fold: last layer across share 0.38209 s 0.516 wr [0.274, 0.127, 0.126, 0.137, 0.165] nb1 1.170 gapTV 0.0864 b20 [9319, 1017337.7] -> in between
+[   63.4s] place in time fold: T=20 K=2697 share 0.3821 nb 0.979 ens ratio 1.040
+[   63.4s] causal chains fold 2697 of 2697 share 0.3817
+[   63.6s] grew consecutive 40 layers 17937985 wires 0.2 s
+[   65.7s] S3 floor gate consecutive: answers in order made share 0.36560 s 0.334 wr [0.292, 0.174, 0.127, 0.129, 0.102] nb1 1.391 gapTV 0.2086 b20 [6158, 991887.6] -> in between
+[   67.7s] S3 floor gate consecutive: last layer across share 0.36560 s 0.327 wr [0.229, 0.109, 0.06, 0.054, 0.042] nb1 1.159 gapTV 0.0786 b20 [1664, 991887.5] -> in between
+[   67.7s] place in time consecutive: T=20 K=2697 share 0.3656 nb 0.000 ens ratio 20.000
+[   67.7s] causal chains consecutive 2696 of 2697 share 0.361
+[   77.1s] scan {'in between': 828, 'rigid (wr1000 < 0.05)': 7, 'near chance on windows and neighbours': 29} {'halves': {'in between': 272, 'near chance on windows and neighbours': 16}, 'fold': {'in between': 278, 'near chance on windows and neighbours': 10}, 'consecutive': {'in between': 278, 'rigid (wr1000 < 0.05)': 7, 'near chance on windows and neighbours': 3}}
+[   78.9s] S4a NOR(x(n-1), x(n/2))      share 0.33333 s 0.097 wr [0.175, 0.023, 0.002, 0.0, 0.0] nb1 1.500 gapTV 0.2778 b20 [37, 833115.4] -> rigid
+[   81.2s] S4b NOR(x(n-s), x(n-2s)), s=isqrt n share 0.37494 s 0.509 wr [1.99, 19.37, 147.771, 27.442, 4.767] nb1 1.599 gapTV 0.3650 b20 [290, 955875.7] -> in between
+[   83.2s] S4d control NOR(x(n-1), x(n-3)) share 0.50000 s 0.000 wr [0.0, 0.0, 0.0, 0.0, 0.0] nb1 2.000 gapTV 0.7500 b20 [4, 1048500.3] -> rigid
+[  203.0s] rule 30 1048576 steps 119.7 s
+[  203.1s] S4c widening row, rule 30 centre share 0.50066 s 0.359 wr [1.0, 0.99, 1.0, 0.934, 0.696] nb1 1.001 gapTV 0.0014 b20 [662481, 662813.0] -> chance-like
+[  203.1s] done

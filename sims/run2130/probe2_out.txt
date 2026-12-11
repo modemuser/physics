@@ -1,0 +1,10 @@
+eps=0.01    |dP|/(mu vN)=5.892e-04 (/eps^2 5.89)  |dP_N|=1.535e-03 (/eps 0.153)  |dE|/E_N=4.301e-03 (/eps^2 43.0)  |dG/dt-P|=1.631e-04 (/eps^2 1.63)
+eps=0.005   |dP|/(mu vN)=1.501e-04 (/eps^2 6.01)  |dP_N|=7.492e-04 (/eps 0.150)  |dE|/E_N=1.113e-03 (/eps^2 44.5)  |dG/dt-P|=4.238e-05 (/eps^2 1.70)
+eps=0.0025  |dP|/(mu vN)=3.781e-05 (/eps^2 6.05)  |dP_N|=3.711e-04 (/eps 0.148)  |dE|/E_N=2.825e-04 (/eps^2 45.2)  |dG/dt-P|=1.077e-05 (/eps^2 1.72)
+D2 - EIH in boosted states: lab = comoving Newtonian orbit Lorentz-boosted by V along x
+  V=0.02 eps=0.01: max|a_D2-a_EIH|/(M/a^2) = 1.602e-03   (/eps^2 16.0; V^2 eps 4.0e-06; V^4 1.6e-07)
+  V=0.02 eps=0.0025: max|a_D2-a_EIH|/(M/a^2) = 1.181e-04   (/eps^2 18.9; V^2 eps 1.0e-06; V^4 1.6e-07)
+  V=0.1 eps=0.01: max|a_D2-a_EIH|/(M/a^2) = 3.779e-03   (/eps^2 37.8; V^2 eps 1.0e-04; V^4 1.0e-04)
+  V=0.1 eps=0.0025: max|a_D2-a_EIH|/(M/a^2) = 8.789e-04   (/eps^2 140.6; V^2 eps 2.5e-05; V^4 1.0e-04)
+  V=0.3 eps=0.01: max|a_D2-a_EIH|/(M/a^2) = 4.146e-02   (/eps^2 414.6; V^2 eps 9.0e-04; V^4 8.1e-03)
+  V=0.3 eps=0.0025: max|a_D2-a_EIH|/(M/a^2) = 2.832e-02   (/eps^2 4530.9; V^2 eps 2.2e-04; V^4 8.1e-03)

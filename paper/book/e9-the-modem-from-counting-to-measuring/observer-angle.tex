@@ -1,0 +1,54 @@
+\section{The observer's angle: a count read as an arc}\label{observer-angle}
+
+The modem turns counts into measures, and a measure of a phase needs one more step: from a share, which is a length, to an angle. This section takes that step once, says what it is, and says what supports it. Read from inside, a count is laid as an arc on a circle of radius one, and the arc grows each tick by the product of the shares at the place, $\alpha\,\omega = \tfrac14(1 - u^2)$ radians. That is nought where all ticks are of one kind, a quarter where they are even, and $2/9$ where one count is twice the other. The identification is assumed, and counted once. Beside it stand a theorem about $E_8$, a comparison with measurement, and a remark that an exact $2/9$ can only take this form. The angle is the observer's angle $\Phi$, the angle that a count shows when it is read from inside.
+
+\textbf{From a share to an angle.} The two counts are shares, and a share is a length: of the ticks at a place, a part $\alpha$ is empty and a part $\omega$ carries a bit, and the two parts fill a line of length $\alpha + \omega = 1$. What is read from inside is not a length but an angle, a phase. We need one step from the shares to an angle, and we take the plainest. The count is laid as an arc on a circle whose radius is the one of $\alpha + \omega = 1$, so that a length of arc is an angle in radians, and on each tick the arc grows by the product of the two shares at that place:
+
+\[\Delta\Phi = \alpha\,\omega = \tfrac14\big(1 - u^2\big) \ \text{radians a tick}, \qquad \Phi_T = \sum_{t=1}^{T} \alpha_t\,\omega_t .\]
+
+\textbf{Notation.} We write $\Phi$ for this accumulated arc. The section 'The map at the modem', in the chapter on E9, uses $\phi$ for the height $\operatorname{artanh}u$ (called $\zeta$ below) and $\theta$ for the angle of the circle of shares; the chapter on gravity uses $\psi$ for the ruler $1 + u$, and that section writes $\lambda$ for the half angle that is called $\psi$ below.
+
+\textbf{An assumption.} This identification is assumed, and counted once among the paper's assumptions \mk{BOT-126}. The rest of the paper uses it.
+
+\paragraph{What the step is}
+The product does not change when the two shares are exchanged, and it is nought when there is nothing to tell apart. The angle stands still where every tick is empty or every tick carries a bit, and moves fastest, a quarter of a radian a tick, where the two are even:
+
+\[\alpha\,\omega = 0 \iff \alpha = 0 \ \text{or}\ \omega = 0, \qquad \alpha\,\omega \le \tfrac14, \ \text{with equality iff}\ \alpha = \omega = \tfrac12 .\]
+
+The step is the spread of the section on the two counts. It is also the determinant of the table of the section on the $\chi$ where the off-diagonal part vanishes, $\det X = \alpha\,\omega - |c|^2$ at $c = 0$; for the square of a single $\chi$ that determinant is nought \mk{BOT-126, BOT-102}. As shown there, the step is $2/9$ exactly when one count is twice the other, $u = \pm\tfrac13$, and $T$ ticks can carry it only if three divides $T$; the equivalence $\alpha\omega = 2/9 \iff u = \pm\tfrac13$ is Lean \mk{BOT-343, CRY-1288}.
+
+The step is the rate of a hyperbolic angle. With $u = \tanh\zeta$, and on the quarter circle of radius one through the roots of the shares, $\sqrt\alpha = \cos\psi$, $\sqrt\omega = \sin\psi$,
+
+\[\frac{du}{d\zeta} = 1 - u^2 = 4\,\alpha\,\omega, \qquad \frac{du}{d\psi} = 4\sqrt{\alpha\,\omega}\]
+
+These two rates are identities of the algebra of the angle, on the earlier layer; the record is a lead that names the file, not a theorem \mk{BOT-133}. So the product belongs to the rapidity, and its root to the circle's angle; the root, $2\sqrt{\alpha\omega}$, is a $\chi$'s proper time a tick. In the variables of the section 'The map at the modem', the height $\phi$ ($= \zeta$) and the circle's angle $\theta = 2\psi - \pi/2$, this is exact and in Lean: $d\theta/d\phi = 2\sqrt{\alpha\omega}$ and $du/d\phi = 4\alpha\omega$ \mk{CRY-1281}. The relation of $\theta$ and $\phi$ is the Gudermannian, the map of Mercator's chart, and is set out there.
+
+Counted in turns rather than radians, a step $p\,r/(p + r)^2$ of a turn with $p, r$ coprime is in lowest terms and returns first after $(p + r)^2$ ticks, visiting that many evenly spaced points: nine at the thirds (earlier layer) \mk{BOT-273}. In radians, as assumed here, $2/9$ is not a rational part of the full turn $2\pi$ (that $\pi$ is irrational is all that this needs), and the angle never returns to where it began. A day of thirty ticks returns a step of this kind only if $(p + r)^2$ divides $30$, which no $(p + r)^2 > 1$ does; and on the 23 rings of the tick the angle of a day, $30\,\alpha\omega$, is never a whole number of turns ($20/3$, $24/5$, $36/5$, $15/2$, $112/15$, $209/30$ on the rings with a nonzero step) and is never $2\pi$ in radians (computed exactly) \mk{CRY-1301}. That $20/3$ lies within $6.1$ per cent of $2\pi$ is a numerical near-coincidence, not a relation. A day does not close the angle; closure by other counts is not excluded.
+
+\paragraph{What supports it}
+The shares one third and two thirds, with product $2/9$, are found in E8 itself. Let $\theta$ be the highest root, $P = s_7 s_8$ the element of order three that the chapter on generations calls the turn of three, and $\omega_6 = \theta + P\theta + P^2\theta$. Then $\theta$ splits into a part along $\omega_6$ and a part across it,
+
+\[\Big|\tfrac13\,\omega_6\Big|^2 = \tfrac43, \qquad \Big|\theta - \tfrac13\,\omega_6\Big|^2 = \tfrac23, \qquad \tfrac23\cdot\tfrac13 = \tfrac29 ,\]
+
+shares $\tfrac23$ and $\tfrac13$ of $\langle\theta,\theta\rangle = 2$. This is a theorem \mk{CRY-708}. The thirds come from the order three of $P$: the along part is the mean of the orbit $\theta, P\theta, P^2\theta$. Lifted to the stack of the chapter on the frame, the step $t_\theta P$ cubes to a translation by $\omega_6$ and gains one frame per round of three steps on the three generations it cycles, counts one and two of three; this is computed exactly \mk{CRY-674, CRY-883}.
+
+The charged-lepton masses carry a phase of this size. In the section on the charged-lepton masses, three eigenvalues $1 + A\cos(\delta + 2\pi n/3)$ have squares proportional to the masses. With the amplitude $A$ free, the measured masses give
+
+\[\delta = \tfrac29 + (2.5 \pm 6.3)\times10^{-6}, \qquad A = 1.414209 \pm 1.1\times10^{-5},\]
+
+a comparison with measurement, limited by the $\tau$ mass \mk{CRY-843}. With $A = \sqrt2$ exactly, the muon's ratio alone gives $\delta = 0.2222220471$, $1.75\times10^{-7}$ below $2/9$, some 440 times its error; whether the eigenvalues are pole or running masses is not decided \mk{CRY-843}. A phase near $2/9$ in this form is Brannen's observation \cite{brannen2006}. Reading it as the observer's angle at the thirds takes one tick of the angle to be one step of the family cycle, which is assumed \mk{CRY-674}.
+
+The form of the assumption is the only form an exact $2/9$ could take. By the Lindemann–Weierstrass theorem, no eigenphase of a matrix with algebraic entries and no arctangent or logarithm of an algebraic number equals $2/9$; what remains is a phase accumulated at a rational rate over whole steps, a rate times a count \mk{CRY-784}. The theorem is cited, not proven here, and the record is computed. The observer's angle is of that form.
+
+A second $2/9$ sits in the diagram. The fundamental coweight $\omega_4$ of E8's branch node, which is the fixed vector of the tick (section 'Three clocks') up to a Weyl word, satisfies $9\,\omega_4 = 2(\rho - \rho_L)$ with $L = A_1\times A_2\times A_4$, so that
+
+\[\frac{\langle\omega_4, \omega_4\rangle}{\langle\rho, \omega_4\rangle} = \frac{30}{135} = \frac29 ,\]
+
+and the same ratio is $\tfrac27$ for E6 and $\tfrac14$ for E7, $2/(p + q + r - 1)$ for arms of $p-1, q-1, r-1$ nodes; the cases E6, E7, E8 are Lean theorems \mk{CRY-1018}, the general case computed exactly on the ten finite diagrams \mk{CRY-974}. This is a number of the diagram's size, $2/(\mathrm{rank} + 1)$; it is not shown to be the shares' $2/9$ nor the lepton phase, and the nearest of the $483\,840$ images of $b$ to an angle of $2/9$ radian is $16$ per cent off \mk{CRY-974}.
+
+Not shown: why the product, the rapidity's rate, and not its root, the circle's rate, is the step (the circle turns per unit height by the root, which is Lean \mk{CRY-1281}, but that decides nothing about a count of ticks: no theorem or run of the section 'The map at the modem' uses the advance $\alpha\omega$ a tick); what sets the shares at a third and two thirds where the step is read, since far from any body they are even and the step is a quarter \mk{BOT-126}; and that the lepton phase is this angle. Nor is it shown that the bit of the tick (section 'A bit is a meeting') is the share $\omega$ used here: it is not even over the 240 roots, and a resting walker leaves no excess outside its own support (see the section on the two counts) \mk{CRY-1160}.
+
+
+\paragraph{What is put in.} The observer's angle moves on each tick by the share of ticks times the share of bits at that place \mk{BOT-126}. This is a reading, not derived.
+
+\paragraph{What stays open.} Why the product, the rate of the rapidity, and not its root, the rate of the circle's angle, is the step; what sets the shares at a third and two thirds where the step is read, since far from any body they are even and the step is a quarter; and that the lepton phase is this angle, which needs one tick of the angle to be one step of the family cycle. At amplitude $\sqrt2$ exactly the lepton phase lies about 440 errors below $2/9$, and whether the eigenvalues are pole or running masses is undecided. No statement of the modem's map, in the next section, uses the advance $\alpha\omega$ a tick; the circle turns per unit height by the root $2\sqrt{\alpha\omega}$ \mk{CRY-1281}, which decides nothing about a count of ticks.

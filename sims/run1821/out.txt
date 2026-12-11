@@ -1,0 +1,367 @@
+0. generic storey code reproduces the head's s_1..s_12 and links n_1..n_4 (E12); basis (e1..e8, n_1..n_4), Gram diag(C_E8, I-J): checked
+   seats E_1..E_7 and rho (new basis) = the head's (root basis): checked
+
+=== 1. the outward turn C_N = s_N .. s_10 (s_9 .. s_1 tick); N = 10, 11, 12, 13, 16
+
+E10: links L = 2, d = 1; orientations of the diagram: 2^9 = 512; det C = 1
+   C n_1 = links ['0', '1'] + E8 part (tau-coefs ['0', '0', '0', '0'], perp^2 0)
+   C n_2 = links ['1', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   link block D (rows = new link coordinates):
+[[0 1]
+ [1 1]]
+   D a permutation matrix: False; det D = -1; charpoly D = x**2 - x - 1
+   distinct E8 parts of the links' images: 2; rank of E8->links block 1; rank of links->E8 block 1
+   E8 roots r with C r still in E8 (no link part): 126 of 240; C(E8) = E8 as a set: False
+   seats:
+     C E_1 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '0'], perp^2 1/4, links ['0', '-1/2']
+     C E_2 = seat none; tau-coefs ['1/2', '-1/2', '-1/2', '0'], perp^2 1/4, links ['0', '-1/2']
+     C E_3 = seat none; tau-coefs ['-1/2', '1/2', '-1/2', '0'], perp^2 1/4, links ['0', '-1/2']
+     C E_4 = seat none; tau-coefs ['-1/2', '-1/2', '1/2', '0'], perp^2 1/4, links ['0', '-1/2']
+     C E_5 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['-1', '-1/2']
+   C w = tau-coefs ['0', '0', '1', '-1'], perp^2 0, links ['1', '2']; <Cw,Cw> = -2 (= <w,w> = -2)
+   C rho = tau-coefs ['1/2', '1/2', '1/2', '-1'], perp^2 1/4, links ['1', '3/2']; <Crho,Crho> = -1 (= <rho,rho> = -1)
+   C u = tau-coefs ['-1/2', '-1/2', '-1/2', '0'], perp^2 1/4, links ['0', '-1/2']; <Cu,Cu> = 1 (= <u,u> = 1)
+   C b = tau-coefs ['1', '0', '-1', '-2'], perp^2 24, links ['0', '1']; <Cb,Cb> = 30 (= <b,b> = 30)
+
+E11: links L = 3, d = 2; orientations of the diagram: 2^10 = 1024; det C = -1
+   C n_1 = links ['0', '0', '1'] + E8 part (tau-coefs ['0', '0', '0', '0'], perp^2 0)
+   C n_2 = links ['1', '0', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   C n_3 = links ['0', '1', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   link block D (rows = new link coordinates):
+[[0 1 0]
+ [0 0 1]
+ [1 1 1]]
+   D a permutation matrix: False; det D = 1; charpoly D = x**3 - x**2 - x - 1
+   distinct E8 parts of the links' images: 2; rank of E8->links block 1; rank of links->E8 block 1
+   E8 roots r with C r still in E8 (no link part): 126 of 240; C(E8) = E8 as a set: False
+   seats:
+     C E_1 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '0'], perp^2 1/4, links ['0', '0', '-1/2']
+     C E_2 = seat none; tau-coefs ['1/2', '-1/2', '-1/2', '0'], perp^2 1/4, links ['0', '0', '-1/2']
+     C E_3 = seat none; tau-coefs ['-1/2', '1/2', '-1/2', '0'], perp^2 1/4, links ['0', '0', '-1/2']
+     C E_4 = seat none; tau-coefs ['-1/2', '-1/2', '1/2', '0'], perp^2 1/4, links ['0', '0', '-1/2']
+     C E_5 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['-1', '0', '-1/2']
+     C E_6 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['0', '-1', '-1/2']
+   C w = tau-coefs ['0', '0', '2', '-2'], perp^2 0, links ['1', '1', '3']; <Cw,Cw> = -6 (= <w,w> = -6)
+   C rho = tau-coefs ['1', '1', '1', '-2'], perp^2 1, links ['1', '1', '2']; <Crho,Crho> = -2 (= <rho,rho> = -2)
+   C u = tau-coefs ['-1/2', '-1/2', '-1/2', '0'], perp^2 1/4, links ['0', '0', '-1/2']; <Cu,Cu> = 1 (= <u,u> = 1)
+   C b = tau-coefs ['1', '0', '-1', '-2'], perp^2 24, links ['0', '0', '1']; <Cb,Cb> = 30 (= <b,b> = 30)
+
+E12: links L = 4, d = 3; orientations of the diagram: 2^11 = 2048; det C = 1
+   C n_1 = links ['0', '0', '0', '1'] + E8 part (tau-coefs ['0', '0', '0', '0'], perp^2 0)
+   C n_2 = links ['1', '0', '0', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   C n_3 = links ['0', '1', '0', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   C n_4 = links ['0', '0', '1', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   link block D (rows = new link coordinates):
+[[0 1 0 0]
+ [0 0 1 0]
+ [0 0 0 1]
+ [1 1 1 1]]
+   D a permutation matrix: False; det D = -1; charpoly D = x**4 - x**3 - x**2 - x - 1
+   distinct E8 parts of the links' images: 2; rank of E8->links block 1; rank of links->E8 block 1
+   E8 roots r with C r still in E8 (no link part): 126 of 240; C(E8) = E8 as a set: False
+   seats:
+     C E_1 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '0'], perp^2 1/4, links ['0', '0', '0', '-1/2']
+     C E_2 = seat none; tau-coefs ['1/2', '-1/2', '-1/2', '0'], perp^2 1/4, links ['0', '0', '0', '-1/2']
+     C E_3 = seat none; tau-coefs ['-1/2', '1/2', '-1/2', '0'], perp^2 1/4, links ['0', '0', '0', '-1/2']
+     C E_4 = seat none; tau-coefs ['-1/2', '-1/2', '1/2', '0'], perp^2 1/4, links ['0', '0', '0', '-1/2']
+     C E_5 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['-1', '0', '0', '-1/2']
+     C E_6 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['0', '-1', '0', '-1/2']
+     C E_7 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['0', '0', '-1', '-1/2']
+   C w = tau-coefs ['0', '0', '3', '-3'], perp^2 0, links ['1', '1', '1', '4']; <Cw,Cw> = -12 (= <w,w> = -12)
+   C rho = tau-coefs ['3/2', '3/2', '3/2', '-3'], perp^2 9/4, links ['1', '1', '1', '5/2']; <Crho,Crho> = -3 (= <rho,rho> = -3)
+   C u = tau-coefs ['-1/2', '-1/2', '-1/2', '0'], perp^2 1/4, links ['0', '0', '0', '-1/2']; <Cu,Cu> = 1 (= <u,u> = 1)
+   C b = tau-coefs ['1', '0', '-1', '-2'], perp^2 24, links ['0', '0', '0', '1']; <Cb,Cb> = 30 (= <b,b> = 30)
+
+E13: links L = 5, d = 4; orientations of the diagram: 2^12 = 4096; det C = -1
+   C n_1 = links ['0', '0', '0', '0', '1'] + E8 part (tau-coefs ['0', '0', '0', '0'], perp^2 0)
+   C n_2 = links ['1', '0', '0', '0', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   C n_3 = links ['0', '1', '0', '0', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   C n_4 = links ['0', '0', '1', '0', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   C n_5 = links ['0', '0', '0', '1', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   link block D (rows = new link coordinates):
+[[0 1 0 0 0]
+ [0 0 1 0 0]
+ [0 0 0 1 0]
+ [0 0 0 0 1]
+ [1 1 1 1 1]]
+   D a permutation matrix: False; det D = 1; charpoly D = x**5 - x**4 - x**3 - x**2 - x - 1
+   distinct E8 parts of the links' images: 2; rank of E8->links block 1; rank of links->E8 block 1
+   E8 roots r with C r still in E8 (no link part): 126 of 240; C(E8) = E8 as a set: False
+   seats:
+     C E_1 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '0'], perp^2 1/4, links ['0', '0', '0', '0', '-1/2']
+     C E_2 = seat none; tau-coefs ['1/2', '-1/2', '-1/2', '0'], perp^2 1/4, links ['0', '0', '0', '0', '-1/2']
+     C E_3 = seat none; tau-coefs ['-1/2', '1/2', '-1/2', '0'], perp^2 1/4, links ['0', '0', '0', '0', '-1/2']
+     C E_4 = seat none; tau-coefs ['-1/2', '-1/2', '1/2', '0'], perp^2 1/4, links ['0', '0', '0', '0', '-1/2']
+     C E_5 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['-1', '0', '0', '0', '-1/2']
+     C E_6 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['0', '-1', '0', '0', '-1/2']
+     C E_7 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['0', '0', '-1', '0', '-1/2']
+     C E_8 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['0', '0', '0', '-1', '-1/2']
+   C w = tau-coefs ['0', '0', '4', '-4'], perp^2 0, links ['1', '1', '1', '1', '5']; <Cw,Cw> = -20 (= <w,w> = -20)
+   C rho = tau-coefs ['2', '2', '2', '-4'], perp^2 4, links ['1', '1', '1', '1', '3']; <Crho,Crho> = -4 (= <rho,rho> = -4)
+   C u = tau-coefs ['-1/2', '-1/2', '-1/2', '0'], perp^2 1/4, links ['0', '0', '0', '0', '-1/2']; <Cu,Cu> = 1 (= <u,u> = 1)
+   C b = tau-coefs ['1', '0', '-1', '-2'], perp^2 24, links ['0', '0', '0', '0', '1']; <Cb,Cb> = 30 (= <b,b> = 30)
+
+E16: links L = 8, d = 7; orientations of the diagram: 2^15 = 32768; det C = 1
+   C n_1 = links ['0', '0', '0', '0', '0', '0', '0', '1'] + E8 part (tau-coefs ['0', '0', '0', '0'], perp^2 0)
+   C n_2 = links ['1', '0', '0', '0', '0', '0', '0', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   C n_3 = links ['0', '1', '0', '0', '0', '0', '0', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   C n_4 = links ['0', '0', '1', '0', '0', '0', '0', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   C n_5 = links ['0', '0', '0', '1', '0', '0', '0', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   C n_6 = links ['0', '0', '0', '0', '1', '0', '0', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   C n_7 = links ['0', '0', '0', '0', '0', '1', '0', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   C n_8 = links ['0', '0', '0', '0', '0', '0', '1', '1'] + E8 part (tau-coefs ['0', '0', '1', '-1'], perp^2 0)
+   link block D (rows = new link coordinates):
+[[0 1 0 0 0 0 0 0]
+ [0 0 1 0 0 0 0 0]
+ [0 0 0 1 0 0 0 0]
+ [0 0 0 0 1 0 0 0]
+ [0 0 0 0 0 1 0 0]
+ [0 0 0 0 0 0 1 0]
+ [0 0 0 0 0 0 0 1]
+ [1 1 1 1 1 1 1 1]]
+   D a permutation matrix: False; det D = -1; charpoly D = x**8 - x**7 - x**6 - x**5 - x**4 - x**3 - x**2 - x - 1
+   distinct E8 parts of the links' images: 2; rank of E8->links block 1; rank of links->E8 block 1
+   E8 roots r with C r still in E8 (no link part): 126 of 240; C(E8) = E8 as a set: False
+   seats:
+     C E_1 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '0'], perp^2 1/4, links ['0', '0', '0', '0', '0', '0', '0', '-1/2']
+     C E_2 = seat none; tau-coefs ['1/2', '-1/2', '-1/2', '0'], perp^2 1/4, links ['0', '0', '0', '0', '0', '0', '0', '-1/2']
+     C E_3 = seat none; tau-coefs ['-1/2', '1/2', '-1/2', '0'], perp^2 1/4, links ['0', '0', '0', '0', '0', '0', '0', '-1/2']
+     C E_4 = seat none; tau-coefs ['-1/2', '-1/2', '1/2', '0'], perp^2 1/4, links ['0', '0', '0', '0', '0', '0', '0', '-1/2']
+     C E_5 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['-1', '0', '0', '0', '0', '0', '0', '-1/2']
+     C E_6 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['0', '-1', '0', '0', '0', '0', '0', '-1/2']
+     C E_7 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['0', '0', '-1', '0', '0', '0', '0', '-1/2']
+     C E_8 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['0', '0', '0', '-1', '0', '0', '0', '-1/2']
+     C E_9 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['0', '0', '0', '0', '-1', '0', '0', '-1/2']
+     C E_10 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['0', '0', '0', '0', '0', '-1', '0', '-1/2']
+     C E_11 = seat none; tau-coefs ['-1/2', '-1/2', '-1/2', '1'], perp^2 1/4, links ['0', '0', '0', '0', '0', '0', '-1', '-1/2']
+   C w = tau-coefs ['0', '0', '7', '-7'], perp^2 0, links ['1', '1', '1', '1', '1', '1', '1', '8']; <Cw,Cw> = -56 (= <w,w> = -56)
+   C rho = tau-coefs ['7/2', '7/2', '7/2', '-7'], perp^2 49/4, links ['1', '1', '1', '1', '1', '1', '1', '9/2']; <Crho,Crho> = -7 (= <rho,rho> = -7)
+   C u = tau-coefs ['-1/2', '-1/2', '-1/2', '0'], perp^2 1/4, links ['0', '0', '0', '0', '0', '0', '0', '-1/2']; <Cu,Cu> = 1 (= <u,u> = 1)
+   C b = tau-coefs ['1', '0', '-1', '-2'], perp^2 24, links ['0', '0', '0', '0', '0', '0', '0', '1']; <Cb,Cb> = 30 (= <b,b> = 30)
+
+--- E12 outward turn against the 35 cuts of the row (links, E8)
+   outward C_12: k | cut hit | links equal a cut | E8 equals a cut's | links = a cut's translate by X != 0 (cut, X nonzero) | max roots shared with a cut's E8 (S)
+      1 | (3, 4, 5, 6) | [(3, 4, 5, 6)] | [(3, 4, 5, 6)] | [] | (240, (3, 4, 5, 6))
+      2 | (2, 3, 4, 5) | [(2, 3, 4, 5)] | [(2, 3, 4, 5)] | [] | (240, (2, 3, 4, 5))
+      3 | (1, 2, 3, 4) | [(1, 2, 3, 4)] | [(1, 2, 3, 4)] | [] | (240, (1, 2, 3, 4))
+      4 | None | [] | [] | [] | (126, (1, 2, 3, 7))
+      5 | None | [] | [] | [] | (72, (1, 2, 6, 7))
+      6 | None | [] | [] | [] | (40, (1, 5, 6, 7))
+      7 | None | [] | [] | [] | (24, (4, 5, 6, 7))
+      8 | None | [] | [] | [] | (24, (3, 4, 5, 6))
+      9 | None | [] | [] | [] | (24, (2, 3, 4, 5))
+     10 | None | [] | [] | [] | (30, (4, 5, 6, 7))
+     11 | None | [] | [] | [] | (30, (3, 4, 5, 6))
+     12 | None | [] | [] | [] | (30, (2, 3, 4, 5))
+   inverse (inward): k | cut hit | links equal a cut | E8 equals a cut's | links = a cut's translate by X != 0 (cut, X nonzero) | max roots shared with a cut's E8 (S)
+      1 | None | [] | [] | [] | (126, (4, 5, 6, 7))
+      2 | None | [] | [] | [] | (72, (4, 5, 6, 7))
+      3 | None | [] | [] | [] | (40, (4, 5, 6, 7))
+      4 | None | [] | [] | [] | (24, (1, 5, 6, 7))
+      5 | None | [] | [] | [] | (24, (2, 5, 6, 7))
+      6 | None | [] | [] | [] | (24, (3, 5, 6, 7))
+      7 | None | [] | [] | [] | (30, (1, 3, 4, 7))
+      8 | None | [] | [] | [] | (30, (2, 4, 5, 7))
+      9 | None | [] | [] | [] | (30, (3, 5, 6, 7))
+     10 | None | [] | [] | [] | (30, (4, 5, 6, 7))
+     11 | None | [] | [] | [] | (20, (4, 5, 6, 7))
+     12 | None | [] | [] | [] | (12, (4, 5, 6, 7))
+   (the nine-reflection tick c for comparison, k=1..4: hits [(3, 5, 6, 7), (2, 5, 6, 7), (1, 5, 6, 7), None] )
+
+=== 2. the boost: diagonalising C_12 (outward), 60 digits
+E12: charpoly = (x**2 + x + 1)*(x**10 - x**8 - x**5 - x**2 + 1); equals the CRY-774 formula: True
+   lambda = 1.26123096113713885194667150307; 1/lambda = 0.792876190652971029846135626283; minimal polynomial (degree 10): x**10 - x**8 - x**5 - x**2 + 1
+   <v+,v+> = -2.5603e-61, <v-,v-> = -3.4536e-61 (null); <v+,v-> = -0.0307028 (nonzero: True); both future (-0.400731, -0.966784 against w)
+   v+ (expanding): positive-norm shares: E8 tau-span 0.8030, E8 rest (orthogonal to the four tau) 0.1750, link space 0.0220; the link-time part balances it: 1.000000 (=1)
+   v- (contracting): positive-norm shares: E8 tau-span 0.2735, E8 rest (orthogonal to the four tau) 0.7044, link space 0.0220; the link-time part balances it: 1.000000 (=1)
+   overlap with the boost plane, <x_plane,x_plane> (and <x,x>): w: -25.2368 (-12.0); rho: -5.50416 (-3.0); u: 0.0330905 (1.0); b: 28.2595 (30.0); tau_1: -0.0326249 (1.0); tau_2: -0.103481 (1.0); tau_3: -0.137975 (1.0); tau_4: -0.509319 (1.0); E_1: -0.0326249 (1.0); E_2: -0.103481 (1.0); E_3: -0.137975 (1.0); E_4: -0.137975 (1.0); E_5: -0.103481 (1.0); E_6: -0.0326249 (1.0); E_7: 0.0784257 (1.0); n_1: -1.52904 (0.0); n_2: -1.6029 (0.0); n_3: -1.6029 (0.0); n_4: -1.52904 (0.0)
+   v+ on the orthonormal seats <v+,E_a> = ['0.0278513', '0.0248823', '0.0211377', '0.0164149', '0.0104583', '0.00294576', '-0.00652933']; coefficient of rho (v+.rho / <rho,rho>) = 0.0392167
+   the other eigenvalues (unit circle), angle/pi, share of the plane's positive norm: tau-span | E8 rest | link space | link time (of tau+rest+space):
+     |lam|-1 = -5.45e-61, angle/pi = +0.6666666667: tau 0.3333 | rest 0.3333 | space 0.2778 | time 0.0556
+     |lam|-1 = 7.78e-61, angle/pi = +0.7823828336: tau 0.2002 | rest 0.6224 | space 0.1457 | time 0.0317
+     |lam|-1 = 0.0, angle/pi = +0.9105771677: tau 0.5922 | rest 0.0635 | space 0.3262 | time 0.0180
+     |lam|-1 = 0.0, angle/pi = +0.4798511087: tau 0.2935 | rest 0.3121 | space 0.3919 | time 0.0025
+     |lam|-1 = 1.09e-60, angle/pi = +0.2765446783: tau 0.4784 | rest 0.1410 | space 0.1483 | time 0.2323
+   lambda = 1.261230961137; lambda^2 = 1.590704; lambda^3 = 2.00624455; log2(lambda) = 0.33483249; ln lambda = 0.23208820; 1/(2 log2 lambda) = 1.493284; 1/log2 lambda = 2.986568
+   cyclotomic factors of the E12 charpoly (order, multiplicity): [(3, 1)]; the tick's turning part on E8 has orders 1, 2, 3, 5 only (run 1815) and its E9 part orders 1,2,3,5
+
+=== 3. the E12 turn on places: C(lambda + x) = label' + place' (outward C_12 = (4-cycle)(tick))
+link block D (new place coordinates a' = D a + Cx z):
+[[0 1 0 0]
+ [0 0 1 0]
+ [0 0 0 1]
+ [1 1 1 1]]
+links -> E8 block B (columns = E8 root-coordinates of the label shift of n_j):
+[[0 2 2 2]
+ [0 3 3 3]
+ [0 4 4 4]
+ [0 6 6 6]
+ [0 5 5 5]
+ [0 4 4 4]
+ [0 3 3 3]
+ [0 2 2 2]]
+E8 -> links block Cx (rows = link coordinates):
+[[ 0  0  0  0  0  0  0  0]
+ [ 0  0  0  0  0  0  0  0]
+ [ 0  0  0  0  0  0  0  0]
+ [ 0 -1 -1  1  0  0  0  0]]
+A (E8->E8) = the tick's projection on E8: order 30
+place map on link coordinates alone (z = 0): a'_1 = a_2+a_3+a_4 ... exact rows of D:
+   a'_1 = 1*a_2
+   a'_2 = 1*a_3
+   a'_3 = 1*a_4
+   a'_4 = 1*a_1 + 1*a_2 + 1*a_3 + 1*a_4
+   T' = sum a' as a function of (a, z): T' = 1*a_1 + 2*a_2 + 2*a_3 + 2*a_4 + <Cx-sum, z> with Cx column sums (E8 root coords of z): [0, -1, -1, 1, 0, 0, 0, 0]
+
+--- 3b: C_12 = K * tick with K = s_12 s_11 s_10 (applied 10, 11, 12 after the tick), in the basis (E8, links)
+   C_12 = K c: True; K fixes E8 pointwise: True; K on links (rows a', cols a):
+[[0 1 0 0]
+ [0 0 1 0]
+ [0 0 0 1]
+ [1 0 0 0]]
+   tick's own link block (c n_j = n_j + (tau_3 - tau_4 + n_1) for j >= 2):
+[[1 1 1 1]
+ [0 1 0 0]
+ [0 0 1 0]
+ [0 0 0 1]]
+   tick's E8->links block rows: [[0, -1, -1, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]]
+   C^2: link block = [[0, 0, 1, 0], [0, 0, 0, 1], [1, 1, 1, 1], [1, 1, 1, 1]]; distinct E8 shifts of links 3; C^2 w = links [1, 1, 4, 4], E8 part [12, 18, 24, 36, 30, 24, 18, 9]
+   C^3: link block = [[0, 0, 0, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]; distinct E8 shifts of links 4; C^3 w = links [1, 4, 4, 4], E8 part [18, 27, 36, 54, 45, 36, 24, 12]
+   C^4: link block = [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]; distinct E8 shifts of links 4; C^4 w = links [4, 4, 4, 4], E8 part [24, 36, 48, 72, 60, 45, 30, 15]
+   C^8: link block = [[1, 1, 1, 1], [1, 1, 1, 1], [1, 2, 2, 2], [2, 2, 3, 3]]; distinct E8 shifts of links 4; C^8 w = links [4, 4, 7, 10], E8 part [33, 51, 69, 108, 84, 63, 42, 21]
+   C^12: link block = [[3, 3, 3, 4], [4, 4, 4, 4], [4, 5, 5, 5], [5, 5, 6, 6]]; distinct E8 shifts of links 4; C^12 w = links [13, 16, 19, 22], E8 part [99, 156, 207, 321, 255, 189, 123, 60]
+   D^4 = [[1, 1, 1, 1], [1, 2, 2, 2], [2, 3, 4, 4], [4, 6, 7, 8]]; is D^4 = identity: False; eigenvalues of D: [(1.927562+0j), (-0.774804+0j), (-0.076379+0.814704j), (-0.076379-0.814704j)]
+   a place x = n_1 (one hop) and its images under the turn (label 0): 
+     C^1 n_1: links [0, 0, 0, 1], T = 1, E8 part [0, 0, 0, 0, 0, 0, 0, 0], norm 0
+     C^2 n_1: links [0, 0, 1, 1], T = 2, E8 part [2, 3, 4, 6, 5, 4, 3, 2], norm 0
+     C^3 n_1: links [0, 1, 1, 1], T = 3, E8 part [4, 6, 8, 12, 10, 8, 6, 3], norm 0
+     C^4 n_1: links [1, 1, 1, 1], T = 4, E8 part [6, 9, 12, 18, 15, 12, 8, 4], norm 0
+     C^5 n_1: links [1, 1, 1, 1], T = 4, E8 part [6, 9, 12, 18, 15, 11, 7, 3], norm 0
+     C^6 n_1: links [1, 1, 1, 1], T = 4, E8 part [6, 9, 12, 18, 14, 10, 6, 3], norm 0
+     C^7 n_1: links [1, 1, 1, 1], T = 4, E8 part [5, 8, 11, 17, 13, 9, 6, 3], norm 0
+     C^8 n_1: links [1, 1, 1, 2], T = 5, E8 part [6, 10, 13, 21, 16, 12, 8, 4], norm 0
+
+=== 4. growth: C_12^k on real roots at the origin
+   electron roots (name 'e', the four copies): 4; roots of E8 total 240
+   electron root E8 coords (-1, -2, -2, -3, -3, -3, -2, -1); each C^k r is a real root (|z|^2 - tau^2 = 2 checked k = 0..60)
+     k | |E8 part|^2 | tau^2 = -<x,x> | T = sum a | link coordinates | ratios |z|^2_k/|z|^2_(k-1), T_k/T_(k-1)
+      0 | 2 | 0 | 0 | [0, 0, 0, 0] | nan, nan
+      1 | 2 | 0 | 1 | [0, 0, 0, 1] | 1.00000, nan
+      2 | 4 | 2 | 2 | [0, 0, 1, 1] | 2.00000, 2.00000
+      3 | 12 | 10 | 4 | [0, 1, 1, 2] | 3.00000, 2.00000
+      4 | 20 | 18 | 5 | [1, 1, 2, 1] | 1.66667, 1.25000
+      5 | 20 | 18 | 5 | [1, 2, 1, 1] | 1.00000, 1.00000
+      6 | 20 | 18 | 5 | [2, 1, 1, 1] | 1.00000, 1.00000
+      7 | 20 | 18 | 5 | [1, 1, 1, 2] | 1.00000, 1.00000
+      8 | 36 | 34 | 7 | [1, 1, 2, 3] | 1.80000, 1.40000
+      9 | 72 | 70 | 10 | [1, 2, 3, 4] | 2.00000, 1.42857
+     10 | 144 | 142 | 14 | [2, 3, 4, 5] | 2.00000, 1.40000
+     11 | 240 | 238 | 18 | [3, 4, 5, 6] | 1.66667, 1.28571
+     12 | 360 | 358 | 22 | [4, 5, 6, 7] | 1.50000, 1.22222
+     13 | 504 | 502 | 26 | [5, 6, 7, 8] | 1.40000, 1.18182
+     14 | 756 | 754 | 32 | [6, 7, 8, 11] | 1.50000, 1.23077
+     15 | 1172 | 1170 | 40 | [7, 8, 11, 14] | 1.55026, 1.25000
+     20 | 13000 | 12998 | 133 | [23, 29, 36, 45] | 1.54321, 1.24299
+     25 | 133058 | 133056 | 426 | [72, 92, 116, 146] | 1.59891, 1.26409
+     30 | 1344556 | 1344554 | 1354 | [231, 291, 368, 464] | 1.59237, 1.26188
+     35 | 13715420 | 13715418 | 4324 | [739, 931, 1174, 1480] | 1.58921, 1.26064
+     40 | 139747258 | 139747256 | 13803 | [2356, 2972, 3748, 4727] | 1.59074, 1.26124
+     45 | 1422934554 | 1422934552 | 44045 | [7518, 9482, 11960, 15085] | 1.59081, 1.26128
+     50 | 14492345034 | 14492345032 | 140563 | [23995, 30262, 38168, 48138] | 1.59068, 1.26122
+     55 | 147602413064 | 147602413062 | 448589 | [76575, 96579, 121808, 153627] | 1.59070, 1.26123
+     60 | 1503269344072 | 1503269344070 | 1431596 | [244375, 308214, 388729, 490278] | 1.59071, 1.26123
+   growth per turn k=50..60: E8-part norm^2 x1.590706 (lambda^2 = 1.590704); tau^2 x1.590706; T x1.261232 (lambda = 1.261231); doubling of the norms: 1.4933 turns; of T: 2.9865584338861493
+   all 240 roots at the origin: growth/turn of the E8-part norm^2 over k=50..60: min 1.590655, max 1.590744; number within 1e-3 of lambda^2: 240; stuck (norm^2 not growing): 0
+   w (the world-line direction of a body at rest) under the turn: T_k, E8 part norm^2 (null vector n_1 for comparison)
+     w: k=0..: 0: |z|^2 0, T 4, norm -12; 1: |z|^2 18, T 7, norm -12; 2: |z|^2 54, T 10, norm -12; 3: |z|^2 108, T 13, norm -12; 4: |z|^2 180, T 16, norm -12; 8: |z|^2 432, T 25, norm -12; 12: |z|^2 3618, T 70, norm -12; 20: |z|^2 139644, T 436, norm -12; 30: |z|^2 14464062, T 4441, norm -12; 40: |z|^2 1502482446, T 45259, norm -12
+     n_1: k=0..: 0: |z|^2 0, T 1, norm 0; 1: |z|^2 0, T 1, norm 0; 2: |z|^2 2, T 2, norm 0; 3: |z|^2 6, T 3, norm 0; 4: |z|^2 12, T 4, norm 0; 8: |z|^2 18, T 5, norm 0; 12: |z|^2 190, T 16, norm 0; 20: |z|^2 6786, T 96, norm 0; 30: |z|^2 694240, T 973, norm 0; 40: |z|^2 72180410, T 9920, norm 0
+     b: k=0..: 0: |z|^2 30, T 0, norm 30; 1: |z|^2 30, T 1, norm 30; 2: |z|^2 34, T 3, norm 30; 3: |z|^2 52, T 6, norm 30; 4: |z|^2 100, T 10, norm 30; 8: |z|^2 568, T 27, norm 30; 12: |z|^2 3934, T 73, norm 30; 20: |z|^2 157318, T 463, norm 30; 30: |z|^2 16210202, T 4701, norm 30; 40: |z|^2 1682149158, T 47889, norm 30
+
+=== 5. the same at E10, E11, E13, E16
+E10: charpoly = x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1; equals the CRY-774 formula: True
+   lambda = 1.17628081825991750654407033847; 1/lambda = 0.850137130927042352491132170457; minimal polynomial (degree 10): x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1
+   <v+,v+> = 9.0682e-62, <v-,v-> = -7.8412e-62 (null); <v+,v-> = -0.0300062 (nonzero: True); both future (-0.170406, -0.277164 against w)
+   v+ (expanding): positive-norm shares: E8 tau-span 0.6882, E8 rest (orthogonal to the four tau) 0.3052, link space 0.0066; the link-time part balances it: 1.000000 (=1)
+   v- (contracting): positive-norm shares: E8 tau-span 0.1850, E8 rest (orthogonal to the four tau) 0.8084, link space 0.0066; the link-time part balances it: 1.000000 (=1)
+   overlap with the boost plane, <x_plane,x_plane> (and <x,x>): w: -3.14805 (-2.0); rho: -1.27894 (-1.0); u: 0.033787 (1.0); b: 29.5953 (30.0); tau_1: -0.00124945 (1.0); tau_2: -0.0542579 (1.0); tau_3: -0.0542579 (1.0); tau_4: -0.200493 (1.0); E_1: -0.00124945 (1.0); E_2: -0.0542579 (1.0); E_3: -0.0542579 (1.0); E_4: -0.00124945 (1.0); E_5: 0.106168 (1.0); n_1: -0.781848 (0.0); n_2: -0.781848 (0.0)
+   v+ on the orthonormal seats <v+,E_a> = ['0.0303894', '0.0219085', '0.0119326', '0.000198099', '-0.013605']; coefficient of rho (v+.rho / <rho,rho>) = 0.0784997
+   the other eigenvalues (unit circle), angle/pi, share of the plane's positive norm: tau-span | E8 rest | link space | link time (of tau+rest+space):
+     |lam|-1 = 1.24e-60, angle/pi = +0.8923009882: tau 0.6806 | rest 0.1215 | space 0.1923 | time 0.0056
+     |lam|-1 = 6.22e-61, angle/pi = +0.7625541643: tau 0.1696 | rest 0.7378 | space 0.0803 | time 0.0123
+     |lam|-1 = -1.17e-60, angle/pi = +0.5944312279: tau 0.4669 | rest 0.3359 | space 0.1274 | time 0.0698
+     |lam|-1 = -3.11e-61, angle/pi = +0.3489719403: tau 0.5456 | rest 0.2671 | space 0.0509 | time 0.1364
+   lambda = 1.176280818260; lambda^2 = 1.383637; lambda^3 = 1.62754515; log2(lambda) = 0.23423252; ln lambda = 0.16235761; 1/(2 log2 lambda) = 2.134631; 1/log2 lambda = 4.269262
+   E10: electron-root world line: |z|^2 at k = 0, 10, 20, 60: [2, 20, 450, 183378332]; T: [0, 6, 30, 19214]; growth/turn over 50..60 1.383627 (lambda^2 = 1.383637)
+E11: charpoly = (x + 1)*(x**10 - x**7 - x**5 - x**3 + 1); equals the CRY-774 formula: True
+   lambda = 1.23039143440722470279017793898; 1/lambda = 0.812749481210244132820650817128; minimal polynomial (degree 10): x**10 - x**7 - x**5 - x**3 + 1
+   <v+,v+> = 3.2758e-61, <v-,v-> = 3.9714e-62 (null); <v+,v-> = -0.0118557 (nonzero: True); both future (-0.290313, -0.233642 against w)
+   v+ (expanding): positive-norm shares: E8 tau-span 0.7719, E8 rest (orthogonal to the four tau) 0.2139, link space 0.0142; the link-time part balances it: 1.000000 (=1)
+   v- (contracting): positive-norm shares: E8 tau-span 0.2437, E8 rest (orthogonal to the four tau) 0.7422, link space 0.0142; the link-time part balances it: 1.000000 (=1)
+   overlap with the boost plane, <x_plane,x_plane> (and <x,x>): w: -11.4425 (-6.0); rho: -3.11276 (-2.0); u: 0.0335718 (1.0); b: 28.9497 (30.0); tau_1: -0.0209956 (1.0); tau_2: -0.0853623 (1.0); tau_3: -0.106514 (1.0); tau_4: -0.394536 (1.0); E_1: -0.0209956 (1.0); E_2: -0.0853623 (1.0); E_3: -0.106514 (1.0); E_4: -0.0853623 (1.0); E_5: -0.0209956 (1.0); E_6: 0.0893634 (1.0); n_1: -1.24892 (0.0); n_2: -1.28947 (0.0); n_3: -1.24892 (0.0)
+   v+ on the orthonormal seats <v+,E_a> = ['0.0291973', '0.0244021', '0.0185022', '0.0112429', '0.00231112', '-0.00867843']; coefficient of rho (v+.rho / <rho,rho>) = 0.0500106
+   the other eigenvalues (unit circle), angle/pi, share of the plane's positive norm: tau-span | E8 rest | link space | link time (of tau+rest+space):
+     |lam|-1 = -5.45e-61, angle/pi = +1.0000000000: tau 0.7059 | rest 0.0000 | space 0.2353 | time 0.0588
+     |lam|-1 = 1.09e-60, angle/pi = +0.8223420015: tau 0.3907 | rest 0.4185 | space 0.1712 | time 0.0195
+     |lam|-1 = -1.4e-60, angle/pi = +0.7204116239: tau 0.2266 | rest 0.5674 | space 0.2024 | time 0.0035
+     |lam|-1 = -5.45e-61, angle/pi = +0.5318736347: tau 0.3666 | rest 0.3177 | space 0.2737 | time 0.0419
+     |lam|-1 = -8.56e-61, angle/pi = +0.3088516388: tau 0.5106 | rest 0.1819 | space 0.1014 | time 0.2061
+   lambda = 1.230391434407; lambda^2 = 1.513863; lambda^3 = 1.86264417; log2(lambda) = 0.29911736; ln lambda = 0.20733236; 1/(2 log2 lambda) = 1.671585; 1/log2 lambda = 3.343169
+   E11: electron-root world line: |z|^2 at k = 0, 10, 20, 60: [2, 82, 3792, 62998748322]; T: [0, 11, 76, 309608]; growth/turn over 50..60 1.513858 (lambda^2 = 1.513863)
+E13: charpoly = (x + 1)*(x**4 + 1)*(x**8 - x**5 - x**4 - x**3 + 1); equals the CRY-774 formula: True
+   lambda = 1.28063815626775759670190253271; 1/lambda = 0.780860694416884621626060822132; minimal polynomial (degree 8): x**8 - x**5 - x**4 - x**3 + 1
+   <v+,v+> = -1.3766e-61, <v-,v-> = -6.0476e-62 (null); <v+,v-> = -0.0266806 (nonzero: True); both future (-0.509553, -1.16233 against w)
+   v+ (expanding): positive-norm shares: E8 tau-span 0.8161, E8 rest (orthogonal to the four tau) 0.1543, link space 0.0297; the link-time part balances it: 1.000000 (=1)
+   v- (contracting): positive-norm shares: E8 tau-span 0.2899, E8 rest (orthogonal to the four tau) 0.6804, link space 0.0297; the link-time part balances it: 1.000000 (=1)
+   overlap with the boost plane, <x_plane,x_plane> (and <x,x>): w: -44.397 (-20.0); rho: -8.46333 (-4.0); u: 0.0325303 (1.0); b: 27.6071 (30.0); tau_1: -0.0396373 (1.0); tau_2: -0.114144 (1.0); tau_3: -0.157091 (1.0); tau_4: -0.57814 (1.0); E_1: -0.0396373 (1.0); E_2: -0.114144 (1.0); E_3: -0.157091 (1.0); E_4: -0.171119 (1.0); E_5: -0.157091 (1.0); E_6: -0.114144 (1.0); E_7: -0.0396373 (1.0); E_8: 0.0710112 (1.0); n_1: -1.69781 (0.0); n_2: -1.79617 (0.0); n_3: -1.8283 (0.0); n_4: -1.79617 (0.0); n_5: -1.69781 (0.0)
+   v+ on the orthonormal seats <v+,E_a> = ['0.0269503', '0.0249962', '0.0224937', '0.0192889', '0.0151848', '0.00992883', '0.00319787', '-0.00542206']; coefficient of rho (v+.rho / <rho,rho>) = 0.0339133
+   lambda = 1.280638156268; lambda^2 = 1.640034; lambda^3 = 2.10029023; log2(lambda) = 0.35686290; ln lambda = 0.24735851; 1/(2 log2 lambda) = 1.401098; 1/log2 lambda = 2.802197
+   E13: electron-root world line: |z|^2 at k = 0, 10, 20, 60: [2, 172, 26874, 10393709902468]; T: [0, 15, 186, 3659133]; growth/turn over 50..60 1.640035 (lambda^2 = 1.640034)
+E16: charpoly = x**16 + x**15 - x**13 - x**12 - x**11 - x**10 - x**9 - x**8 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1; equals the CRY-774 formula: True
+   lambda = 1.3084090062132574786389043186; 1/lambda = 0.764287004485056319206530998812; minimal polynomial (degree 16): x**16 + x**15 - x**13 - x**12 - x**11 - x**10 - x**9 - x**8 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1
+   <v+,v+> = -1.637e-61, <v-,v-> = 9.7336e-62 (null); <v+,v-> = -0.0239319 (nonzero: True); both future (-0.861348, -1.83501 against w)
+   v+ (expanding): positive-norm shares: E8 tau-span 0.8219, E8 rest (orthogonal to the four tau) 0.1280, link space 0.0501; the link-time part balances it: 1.000000 (=1)
+   v- (contracting): positive-norm shares: E8 tau-span 0.3078, E8 rest (orthogonal to the four tau) 0.6422, link space 0.0501; the link-time part balances it: 1.000000 (=1)
+   overlap with the boost plane, <x_plane,x_plane> (and <x,x>): w: -132.09 (-56.0); rho: -20.9079 (-7.0); u: 0.0310188 (1.0); b: 26.0847 (30.0); tau_1: -0.048255 (1.0); tau_2: -0.126221 (1.0); tau_3: -0.18022 (1.0); tau_4: -0.659894 (1.0); E_1: -0.048255 (1.0); E_2: -0.126221 (1.0); E_3: -0.18022 (1.0); E_4: -0.214176 (1.0); E_5: -0.230559 (1.0); E_6: -0.230559 (1.0); E_7: -0.214176 (1.0); E_8: -0.18022 (1.0); E_9: -0.126221 (1.0); E_10: -0.048255 (1.0); E_11: 0.0593466 (1.0); n_1: -1.89625 (0.0); n_2: -2.03198 (0.0); n_3: -2.11733 (0.0); n_4: -2.15851 (0.0); n_5: -2.15851 (0.0); n_6: -2.11733 (0.0); n_7: -2.03198 (0.0); n_8: -1.89625 (0.0)
+   v+ on the orthonormal seats <v+,E_a> = ['0.0263641', '0.0256756', '0.0247747', '0.023596', '0.0220538', '0.0200359', '0.0173958', '0.0139414', '0.00942158', '0.00350785', '-0.00422972']; coefficient of rho (v+.rho / <rho,rho>) = 0.0285965
+   lambda = 1.308409006213; lambda^2 = 1.711934; lambda^3 = 2.23991003; log2(lambda) = 0.38781360; ln lambda = 0.26881190; 1/(2 log2 lambda) = 1.289279; 1/log2 lambda = 2.578558
+   E16: electron-root world line: |z|^2 at k = 0, 10, 20, 60: [2, 302, 68004, 148699504400872]; T: [0, 19, 286, 13375344]; growth/turn over 50..60 1.711934 (lambda^2 = 1.711934)
+
+=== 6. 32 orientations of E12's diagram (2^11 = 2048): which statements change
+   conjugacy, one flip: s_4 C_12 s_4 = C of the order 2,3,5,1,6,7,8,9,10,11,12,4: True; its orientation bits 01001111111
+   orientation | bits | charpoly same | link block D | #distinct E8 shifts | rank(E8->L) | roots kept in E8 | cut hits k=1..12 (equal; translate) | v+ shares tau/rest/space | w overlap with plane | electron growth/turn
+   all outward (the project's, extended) | 11111111111 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2, 3], links-only [1, 2, 3], translates [] | [0.803, 0.175, 0.022] | 2.103069 | 1.59071
+   all inward (inverse) | 00000000000 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [], links-only [], translates [] | [0.2735, 0.7044, 0.022] | 2.103069 | 1.59071
+   tick outward, tail (9-10,10-11,11-12) = 110 | 11111111110 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2, 3], links-only [1, 2, 3], translates [] | [0.803, 0.175, 0.022] | 2.103069 | 1.59071
+   tick outward, tail (9-10,10-11,11-12) = 101 | 11111111101 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2, 3], links-only [1, 2, 3], translates [] | [0.803, 0.175, 0.022] | 2.103069 | 1.59071
+   tick outward, tail (9-10,10-11,11-12) = 100 | 11111111100 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2, 3], links-only [1, 2, 3], translates [] | [0.803, 0.175, 0.022] | 2.103069 | 1.59071
+   tick outward, tail (9-10,10-11,11-12) = 011 | 11111111011 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2, 3], links-only [1, 2, 3], translates [] | [0.803, 0.175, 0.022] | 2.103069 | 1.59071
+   tick outward, tail (9-10,10-11,11-12) = 010 | 11111111010 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2, 3], links-only [1, 2, 3], translates [] | [0.803, 0.175, 0.022] | 2.103069 | 1.59071
+   tick outward, tail (9-10,10-11,11-12) = 001 | 11111111001 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2, 3], links-only [1, 2, 3], translates [] | [0.803, 0.175, 0.022] | 2.103069 | 1.59071
+   tick outward, tail (9-10,10-11,11-12) = 000 | 11111111000 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2, 3], links-only [1, 2, 3], translates [] | [0.803, 0.175, 0.022] | 2.103069 | 1.59071
+   bipartite, even class first | 10110101010 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2], links-only [1, 2], translates [] | [0.6996, 0.2784, 0.022] | 2.103069 | 1.59071
+   bipartite, odd class first | 01001010101 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1], links-only [1], translates [] | [0.5351, 0.4429, 0.022] | 2.103069 | 1.59071
+   random 1 | 11001010011 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1], links-only [1], translates [] | [0.5351, 0.4429, 0.022] | 2.103069 | 1.59071
+   random 2 | 10001010101 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1], links-only [1], translates [] | [0.5351, 0.4429, 0.022] | 2.103069 | 1.59071
+   random 3 | 00111001000 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1], links-only [1], translates [] | [0.5351, 0.4429, 0.022] | 2.103069 | 1.5907
+   random 4 | 11100001100 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1], links-only [1], translates [] | [0.6365, 0.3415, 0.022] | 2.103069 | 1.59071
+   random 5 | 11011001111 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1], links-only [1], translates [] | [0.543, 0.435, 0.022] | 2.103069 | 1.5907
+   random 6 | 10001101100 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2], links-only [1, 2], translates [] | [0.6996, 0.2784, 0.022] | 2.103069 | 1.59071
+   random 7 | 00001011011 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2], links-only [1, 2], translates [] | [0.6996, 0.2784, 0.022] | 2.103069 | 1.59071
+   random 8 | 01111011111 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2], links-only [1, 2], translates [] | [0.6996, 0.2784, 0.022] | 2.103069 | 1.5907
+   random 9 | 01000011010 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2], links-only [1, 2], translates [] | [0.6996, 0.2784, 0.022] | 2.103069 | 1.59068
+   random 10 | 01001000011 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [], links-only [], translates [] | [0.2735, 0.7044, 0.022] | 2.103069 | 1.59071
+   random 11 | 11100110110 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2], links-only [1, 2], translates [] | [0.7633, 0.2147, 0.022] | 2.103069 | 1.59071
+   random 12 | 10100001110 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1], links-only [1], translates [] | [0.6365, 0.3415, 0.022] | 2.103069 | 1.59071
+   random 13 | 00011011111 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2], links-only [1, 2], translates [] | [0.7046, 0.2734, 0.022] | 2.103069 | 1.59071
+   random 14 | 11010000000 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [], links-only [], translates [] | [0.6864, 0.2916, 0.022] | 2.103069 | 1.59071
+   random 15 | 10100100100 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1], links-only [1], translates [] | [0.6365, 0.3415, 0.022] | 2.103069 | 1.59071
+   random 16 | 11101001010 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1], links-only [1], translates [] | [0.7947, 0.1833, 0.022] | 2.103069 | 1.5907
+   random 17 | 11001101110 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2], links-only [1, 2], translates [] | [0.6996, 0.2784, 0.022] | 2.103069 | 1.59071
+   random 18 | 00110001101 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1], links-only [1], translates [] | [0.5351, 0.4429, 0.022] | 2.103069 | 1.5907
+   random 19 | 00100010101 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1], links-only [1], translates [] | [0.6365, 0.3415, 0.022] | 2.103069 | 1.59071
+   random 20 | 10000111010 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1, 2, 3], links-only [1, 2, 3], translates [] | [0.803, 0.175, 0.022] | 2.103069 | 1.5907
+   random 21 | 11100010001 | True | not a permutation (nonzeros 7, det -1) | 2 | 1 | 126 | cuts [1], links-only [1], translates [] | [0.6365, 0.3415, 0.022] | 2.103069 | 1.59071
+   link block D equal to the outward one: 4 of 32; B equal: 12; Cx equal: 1; charpoly of D values: ['x**4 - x**3 - x**2 - x - 1']
+   distinct values over the 32: link block types ['not a permutation (nonzeros 7, det -1)']; rank(E8->L) [1]; roots kept [126]; v+ shares (tau, rest, space) 10 distinct; w overlaps 1 distinct; all charpolys same True; growth values [1.59068, 1.5907, 1.59071]
+
+runtime 2 s

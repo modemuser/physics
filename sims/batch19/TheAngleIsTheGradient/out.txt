@@ -1,0 +1,20 @@
+=== T1: TheAngleIsTheGradient (SymPy + mpmath/float checks) ===
+tau - cos(asin(u)) = 0
+alpha*omega - cos^2(asin(u))/4 = 0
+psi - (1 + sin(asin(u))) = 0
+(1 - sin(theta))/(1 + sin(theta)) - tan^2(pi/4 - theta/2) = (-(sin(theta) + 1)*cot(theta/2 + pi/4)**2 - sin(theta) + 1)/(sin(theta) + 1)
+N(tanh(phi)) - exp(-2*phi) symbolic = 0
+d(asin(tanh(phi)))/dphi - sech(phi) symbolic = 0
+cos(asin(tanh(phi))) - sech(phi) symbolic = 0
+numeric max_err N vs exp(-2phi): 1.110e-16
+numeric max_err N vs tan^2(pi/4 - theta/2): 3.331e-16
+numeric max_err cos(theta) vs sech(phi): 1.766e-15
+
+=== Whole counts theta_k = asin((B - 2k)/B) ===
+B=1000, k= 0: pi/2-theta_k = 0.00000000 (2*asin(sqrt(k/B)) diff=0.00e+00), step=0.00000000, asym=0.00000000
+B=1000, k= 1: pi/2-theta_k = 0.06325610 (2*asin(sqrt(k/B)) diff=2.78e-17), step=0.06325610, asym=0.06324555
+B=1000, k= 2: pi/2-theta_k = 0.08947256 (2*asin(sqrt(k/B)) diff=1.25e-16), step=0.02621646, asym=0.02619717
+B=1000, k= 3: pi/2-theta_k = 0.10959936 (2*asin(sqrt(k/B)) diff=1.39e-17), step=0.02012680, asym=0.02010179
+B=1000, k= 5: pi/2-theta_k = 0.14153947 (2*asin(sqrt(k/B)) diff=8.33e-17), step=0.01496389, asym=0.01493025
+B=1000, k=10: pi/2-theta_k = 0.20033484 (2*asin(sqrt(k/B)) diff=1.11e-16), step=0.01031242, asym=0.01026334
+max_err complement formula (B=1000, k=0..10): 1.249e-16

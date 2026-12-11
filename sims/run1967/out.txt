@@ -1,0 +1,29 @@
+five: mutual [1]  sum = -b: True
+first of the five k=1: <sum,sum>=2 (k(k+1)=2); tick fixes sum: False; roots meeting none (product 0 with all): 126 
+     roots by how many they meet (product -1): {0: 184, 1: 56}  classes by pattern: 5
+first of the five k=2: <sum,sum>=6 (k(k+1)=6); tick fixes sum: False; roots meeting none (product 0 with all): 72 
+     roots by how many they meet (product -1): {0: 155, 1: 58, 2: 27}  classes by pattern: 13
+first of the five k=3: <sum,sum>=12 (k(k+1)=12); tick fixes sum: False; roots meeting none (product 0 with all): 40 
+     roots by how many they meet (product -1): {0: 137, 1: 54, 2: 33, 3: 16}  classes by pattern: 27
+first of the five k=4: <sum,sum>=20 (k(k+1)=20); tick fixes sum: False; roots meeting none (product 0 with all): 20 {'Q': 6, 'gluon': 6, 'W': 2, 'Qbar': 6}
+     roots by how many they meet (product -1): {0: 124, 1: 52, 2: 30, 3: 24, 4: 10}  classes by pattern: 51
+first of the five k=5: <sum,sum>=30 (k(k+1)=30); tick fixes sum: True; roots meeting none (product 0 with all): 8 {'gluon': 6, 'W': 2}
+     roots by how many they meet (product -1): {0: 114, 1: 50, 2: 30, 3: 20, 4: 20, 5: 6}  classes by pattern: 93
+sixth candidates: 6 {'X': 6}
+   candidates for chi number 6: 6 {'X': 6}
+extended k=6: <sum,sum>=42 (k(k+1)=42); tick fixes sum: False; roots meeting none (product 0 with all): 2 {'gluon': 2}
+     roots by how many they meet (product -1): {0: 106, 1: 48, 2: 30, 3: 20, 4: 15, 5: 18, 6: 3}  classes by pattern: 169
+   candidates for chi number 7: 3 {'X': 3}
+extended k=7: <sum,sum>=56 (k(k+1)=56); tick fixes sum: False; roots meeting none (product 0 with all): 0 {}
+     roots by how many they meet (product -1): {0: 99, 1: 49, 2: 21, 3: 35, 5: 21, 6: 14, 7: 1}  classes by pattern: 240
+   candidates for chi number 8: 1 {'X': 1}
+extended k=8: <sum,sum>=72 (k(k+1)=72); tick fixes sum: False; roots meeting none (product 0 with all): 0 {}
+     roots by how many they meet (product -1): {0: 92, 1: 56, 3: 56, 6: 28, 7: 8}  classes by pattern: 240
+largest set: 8
+k=2: sets 6720; sum fixed by the tick: 0; set carried into itself by the tick: 0
+k=3: sets 60480; sum fixed by the tick: 0; set carried into itself by the tick: 0
+k=4: sets 241920; sum fixed by the tick: 0; set carried into itself by the tick: 0
+k=5: sets 483840; sum fixed by the tick: 2; set carried into itself by the tick: 2
+k=6: sets 483840; sum fixed by the tick: 0; set carried into itself by the tick: 0
+k=7: sets 207360; sum fixed by the tick: 0; set carried into itself by the tick: 0
+k=8: sets 17280; sum fixed by the tick: 0; set carried into itself by the tick: 0

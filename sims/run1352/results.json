@@ -1,0 +1,177 @@
+{
+ "true_wire_squares": [
+  "1",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1"
+ ],
+ "true_wires_with_whole_node_coefficients": 0,
+ "true_wire_is_root": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "wire_as_mean_of_two_roots": [
+  {
+   "wire": 0,
+   "pairs_of_roots_with_this_mean": 7,
+   "their_pairings": [
+    0
+   ]
+  },
+  {
+   "wire": 1,
+   "pairs_of_roots_with_this_mean": 7,
+   "their_pairings": [
+    0
+   ]
+  },
+  {
+   "wire": 2,
+   "pairs_of_roots_with_this_mean": 7,
+   "their_pairings": [
+    0
+   ]
+  },
+  {
+   "wire": 3,
+   "pairs_of_roots_with_this_mean": 7,
+   "their_pairings": [
+    0
+   ]
+  },
+  {
+   "wire": 4,
+   "pairs_of_roots_with_this_mean": 7,
+   "their_pairings": [
+    0
+   ]
+  },
+  {
+   "wire": 5,
+   "pairs_of_roots_with_this_mean": 7,
+   "their_pairings": [
+    0
+   ]
+  },
+  {
+   "wire": 6,
+   "pairs_of_roots_with_this_mean": 7,
+   "their_pairings": [
+    0
+   ]
+  },
+  {
+   "wire": 7,
+   "pairs_of_roots_with_this_mean": 7,
+   "their_pairings": [
+    0
+   ]
+  }
+ ],
+ "roots_pairing_1_with_true_wire_0": 14,
+ "mean_of_those_is_the_wire": true,
+ "vectors_of_square_4": 2160,
+ "frames": 135,
+ "spread_identity_on_30_patterns": true,
+ "spread_of_one_dot_seven_times": 0,
+ "storey_one_check": {
+  "2N^2-(M,M)": 168,
+  "8*k*(n-k)": 168,
+  "4_alpha_omega": "21/25",
+  "1_less_mean_sq": "21/25"
+ },
+ "dot_plus_its_image": {
+  "sum_is_plus_rho": 56,
+  "sum_is_minus_rho": 56,
+  "sum_is_nought": 126,
+  "sum_is_twice_itself": 2
+ },
+ "roots_that_are_triples": 212,
+ "level_zero": 28,
+ "rule_acts_on_arm2_part_alone": false,
+ "clashes_arm2": 39,
+ "rule_acts_on_arm3_part_alone": false,
+ "clashes_arm3": 28,
+ "rule_acts_on_arm5_part_alone": false,
+ "clashes_arm5": 53,
+ "node_mirrors_arm_by_arm": {
+  "node1": {
+   "arm2": true,
+   "arm3": true,
+   "arm5": true
+  },
+  "node2": {
+   "arm2": true,
+   "arm3": true,
+   "arm5": true
+  },
+  "node3": {
+   "arm2": true,
+   "arm3": true,
+   "arm5": true
+  },
+  "node4": {
+   "arm2": false,
+   "arm3": false,
+   "arm5": false
+  },
+  "node5": {
+   "arm2": true,
+   "arm3": true,
+   "arm5": true
+  },
+  "node6": {
+   "arm2": true,
+   "arm3": true,
+   "arm5": true
+  },
+  "node7": {
+   "arm2": true,
+   "arm3": true,
+   "arm5": true
+  },
+  "node8": {
+   "arm2": true,
+   "arm3": true,
+   "arm5": true
+  }
+ },
+ "wires_touched_by_level": {
+  "0": [
+   2,
+   8
+  ],
+  "1": [
+   2,
+   8
+  ],
+  "2": [
+   2,
+   8
+  ],
+  "3": [
+   8
+  ],
+  "4": [
+   2,
+   8
+  ],
+  "5": [
+   2,
+   8
+  ],
+  "6": [
+   2
+  ]
+ }
+}

@@ -1,0 +1,1033 @@
+{
+ "basis_err": 1.2878365041046891e-11,
+ "phi_cols_are_walsh": [
+  [
+   "ty",
+   1
+  ],
+  [
+   "tz",
+   1
+  ],
+  [
+   "tx",
+   1
+  ]
+ ],
+ "exact_rotation": {
+  "max_imag_h": 4.41074323867577e-15,
+  "max_err_h_equals_minus_R(n,+-theta)": 1.9984014443252818e-15,
+  "sign_of_rotation_counts": {
+   "+": 161,
+   "-": 139
+  },
+  "static_exact_|Vv0+v0|": 1.471262332083431e-15,
+  "T_isometry": 1.9984014443252818e-15
+ },
+ "rotation_sign_table": [
+  [
+   [
+    0.3,
+    0.2,
+    0.1
+   ],
+   "R(-theta) about n",
+   "n.k sign +1"
+  ],
+  [
+   [
+    0.3,
+    0.2,
+    -0.1
+   ],
+   "R(-theta) about n",
+   "n.k sign +1"
+  ],
+  [
+   [
+    0.3,
+    -0.2,
+    0.1
+   ],
+   "R(-theta) about n",
+   "n.k sign +1"
+  ],
+  [
+   [
+    -0.3,
+    0.2,
+    0.1
+   ],
+   "R(+theta) about n",
+   "n.k sign -1"
+  ],
+  [
+   [
+    0.1,
+    0.2,
+    0.3
+   ],
+   "R(-theta) about n",
+   "n.k sign +1"
+  ],
+  [
+   [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "R(-theta) about n",
+   "n.k sign +1"
+  ],
+  [
+   [
+    -0.5,
+    0.5,
+    0.5
+   ],
+   "R(+theta) about n",
+   "n.k sign -1"
+  ]
+ ],
+ "transversality": {
+  "(1, 2, 3)": [
+   {
+    "|k|": 0.05,
+    "theta": 0.02499739540031274,
+    "sv_min(phi->bundle)": 0.9999218800858675,
+    "scalar_amp(1+)": 0.012498372436194338,
+    "B_amp(antisym)": 0.000156243368298585,
+    "angle_lowdin_vs_k": 4.133463667265724e-05,
+    "angle_walsh_vs_k": 4.133463935859591e-05,
+    "angle_lowdin_vs_sin k": 0.00012400575800069073,
+    "angle_walsh_vs_sin k": 0.00012400575800069073,
+    "angle_lowdin_vs_2sin(k/2)": 6.200080586972383e-05,
+    "angle_walsh_vs_2sin(k/2)": 6.200080407906478e-05,
+    "angle_lowdin_vs_tan(k/2)": 1.4901161193847656e-08,
+    "angle_walsh_vs_tan(k/2)": 2.1073424255447017e-08,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 3.100155698939735e-05,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 3.100155698939735e-05
+   },
+   {
+    "|k|": 0.1,
+    "theta": 0.04997915280803623,
+    "sv_min(phi->bundle)": 0.9996875813548936,
+    "scalar_amp(1+)": 0.024986980458648334,
+    "B_amp(antisym)": 0.0006248938792405991,
+    "angle_lowdin_vs_k": 0.00016537924188908158,
+    "angle_walsh_vs_k": 0.00016537924725963717,
+    "angle_lowdin_vs_sin k": 0.0004961670107155231,
+    "angle_walsh_vs_sin k": 0.000496167015638242,
+    "angle_lowdin_vs_2sin(k/2)": 0.0002480503237835499,
+    "angle_walsh_vs_2sin(k/2)": 0.0002480503282593474,
+    "angle_lowdin_vs_tan(k/2)": 1.7377590819732272e-07,
+    "angle_walsh_vs_tan(k/2)": 1.7441362009524762e-07,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.00012404371915946034,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.00012404372452961375
+   },
+   {
+    "|k|": 0.2,
+    "theta": 0.09983288960692972,
+    "sv_min(phi->bundle)": 0.9987513004626396,
+    "scalar_amp(1+)": 0.04989587473206741,
+    "B_amp(antisym)": 0.0024983012005389397,
+    "angle_lowdin_vs_k": 0.000662172512898028,
+    "angle_walsh_vs_k": 0.0006621727950760182,
+    "angle_lowdin_vs_sin k": 0.00198697452050842,
+    "angle_walsh_vs_sin k": 0.0019869748142437344,
+    "angle_lowdin_vs_2sin(k/2)": 0.000992957844939899,
+    "angle_walsh_vs_2sin(k/2)": 0.0009929581326262203,
+    "angle_lowdin_vs_tan(k/2)": 2.7964997739075003e-06,
+    "angle_walsh_vs_tan(k/2)": 2.7930039491972206e-06,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0004967809032522822,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0004967811801481917
+   },
+   {
+    "|k|": 0.4,
+    "theta": 0.19865243700928062,
+    "sv_min(phi->bundle)": 0.995020729448204,
+    "scalar_amp(1+)": 0.09916799854935754,
+    "B_amp(antisym)": 0.009972763488294081,
+    "angle_lowdin_vs_k": 0.002659474964568476,
+    "angle_walsh_vs_k": 0.0026594904699048963,
+    "angle_lowdin_vs_sin k": 0.007984982140390085,
+    "angle_walsh_vs_sin k": 0.007985000645445332,
+    "angle_lowdin_vs_2sin(k/2)": 0.003984118977789642,
+    "angle_walsh_vs_2sin(k/2)": 0.003984135921486139,
+    "angle_lowdin_vs_tan(k/2)": 4.5188458639627465e-05,
+    "angle_walsh_vs_tan(k/2)": 4.496238165424026e-05,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0019972212140646635,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.001997235341311931
+   },
+   {
+    "|k|": 0.8,
+    "theta": 0.38887499357977895,
+    "sv_min(phi->bundle)": 0.9803266372702314,
+    "scalar_amp(1+)": 0.19337688753904686,
+    "B_amp(antisym)": 0.03956059602092685,
+    "angle_lowdin_vs_k": 0.010830832946545223,
+    "angle_walsh_vs_k": 0.010831120114442845,
+    "angle_lowdin_vs_sin k": 0.03254508613604353,
+    "angle_walsh_vs_sin k": 0.032546184199557314,
+    "angle_lowdin_vs_2sin(k/2)": 0.016145698541613865,
+    "angle_walsh_vs_2sin(k/2)": 0.01614637094117031,
+    "angle_lowdin_vs_tan(k/2)": 0.0007520979633314161,
+    "angle_walsh_vs_tan(k/2)": 0.0007370650466730917,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.008177912935121934,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.008177834588830653
+   },
+   {
+    "|k|": 1.6,
+    "theta": 0.7002233498584692,
+    "sv_min(phi->bundle)": 0.9248816412307702,
+    "scalar_amp(1+)": 0.34819155800335344,
+    "B_amp(antisym)": 0.15272500992882873,
+    "angle_lowdin_vs_k": 0.04809134253523331,
+    "angle_walsh_vs_k": 0.047894572278721424,
+    "angle_lowdin_vs_sin k": 0.14069003688996665,
+    "angle_walsh_vs_sin k": 0.14072839907569473,
+    "angle_lowdin_vs_2sin(k/2)": 0.0690033505089385,
+    "angle_walsh_vs_2sin(k/2)": 0.06891150034334222,
+    "angle_lowdin_vs_tan(k/2)": 0.014019259117716391,
+    "angle_walsh_vs_tan(k/2)": 0.01295937614760332,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.03792846896106226,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.03764116824468939
+   }
+  ],
+  "(1, 1, 1)": [
+   {
+    "|k|": 0.05,
+    "theta": 0.024996527343802408,
+    "sv_min(phi->bundle)": 0.9999218814413973,
+    "scalar_amp(1+)": 0.012497938492683991,
+    "B_amp(antisym)": 0.0001804109956160502,
+    "angle_lowdin_vs_k": 2.580956827951785e-08,
+    "angle_walsh_vs_k": 2.1073424255447017e-08,
+    "angle_lowdin_vs_sin k": 2.580956827951785e-08,
+    "angle_walsh_vs_sin k": 2.1073424255447017e-08,
+    "angle_lowdin_vs_2sin(k/2)": 2.580956827951785e-08,
+    "angle_walsh_vs_2sin(k/2)": 2.1073424255447017e-08,
+    "angle_lowdin_vs_tan(k/2)": 2.580956827951785e-08,
+    "angle_walsh_vs_tan(k/2)": 2.1073424255447017e-08,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 2.580956827951785e-08,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 2.1073424255447017e-08
+   },
+   {
+    "|k|": 0.1,
+    "theta": 0.04997220834033408,
+    "sv_min(phi->bundle)": 0.9996876030046897,
+    "scalar_amp(1+)": 0.024983510933967612,
+    "B_amp(antisym)": 0.0007215124028438225,
+    "angle_lowdin_vs_k": 3.278255462646499e-07,
+    "angle_walsh_vs_k": 3.278255462646499e-07,
+    "angle_lowdin_vs_sin k": 3.278255462646499e-07,
+    "angle_walsh_vs_sin k": 3.278255462646499e-07,
+    "angle_lowdin_vs_2sin(k/2)": 3.278255462646499e-07,
+    "angle_walsh_vs_2sin(k/2)": 3.278255462646499e-07,
+    "angle_lowdin_vs_tan(k/2)": 3.2748670840019003e-07,
+    "angle_walsh_vs_tan(k/2)": 3.2714751958996423e-07,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 3.278255462646499e-07,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 3.278255462646499e-07
+   },
+   {
+    "|k|": 0.2,
+    "theta": 0.09977733423719663,
+    "sv_min(phi->bundle)": 0.9987516443817446,
+    "scalar_amp(1+)": 0.04986818340211985,
+    "B_amp(antisym)": 0.0028839432842874225,
+    "angle_lowdin_vs_k": 5.2545559702101825e-06,
+    "angle_walsh_vs_k": 5.248001964228328e-06,
+    "angle_lowdin_vs_sin k": 5.2545559702101825e-06,
+    "angle_walsh_vs_sin k": 5.248001964228328e-06,
+    "angle_lowdin_vs_2sin(k/2)": 5.2545559702101825e-06,
+    "angle_walsh_vs_2sin(k/2)": 5.248001964228328e-06,
+    "angle_lowdin_vs_tan(k/2)": 5.2545559702101825e-06,
+    "angle_walsh_vs_tan(k/2)": 5.248001964228328e-06,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 5.254534841398099e-06,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 5.247959653744924e-06
+   },
+   {
+    "|k|": 0.4,
+    "theta": 0.19820811966866703,
+    "sv_min(phi->bundle)": 0.9950260732829966,
+    "scalar_amp(1+)": 0.09894855889325183,
+    "B_amp(antisym)": 0.011502004521965264,
+    "angle_lowdin_vs_k": 8.48783771495833e-05,
+    "angle_walsh_vs_k": 8.4455648785708e-05,
+    "angle_lowdin_vs_sin k": 8.48783771495833e-05,
+    "angle_walsh_vs_sin k": 8.4455648785708e-05,
+    "angle_lowdin_vs_2sin(k/2)": 8.48783771495833e-05,
+    "angle_walsh_vs_2sin(k/2)": 8.4455648785708e-05,
+    "angle_lowdin_vs_tan(k/2)": 8.48783771495833e-05,
+    "angle_walsh_vs_tan(k/2)": 8.4455648785708e-05,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 8.48783771495833e-05,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 8.4455648785708e-05
+   },
+   {
+    "|k|": 0.8,
+    "theta": 0.38534006871737486,
+    "sv_min(phi->bundle)": 0.9804018805305613,
+    "scalar_amp(1+)": 0.19169024926584527,
+    "B_amp(antisym)": 0.04546341612959076,
+    "angle_lowdin_vs_k": 0.0014098448556361326,
+    "angle_walsh_vs_k": 0.0013821969316684588,
+    "angle_lowdin_vs_sin k": 0.0014098448554786367,
+    "angle_walsh_vs_sin k": 0.0013821969314274894,
+    "angle_lowdin_vs_2sin(k/2)": 0.0014098448556361326,
+    "angle_walsh_vs_2sin(k/2)": 0.0013821969316684588,
+    "angle_lowdin_vs_tan(k/2)": 0.0014098448556361326,
+    "angle_walsh_vs_tan(k/2)": 0.0013821969316684588,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0014098448556361326,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0013821969316684588
+   },
+   {
+    "|k|": 1.6,
+    "theta": 0.6749704357195482,
+    "sv_min(phi->bundle)": 0.9253876641084875,
+    "scalar_amp(1+)": 0.33716090313952823,
+    "B_amp(antisym)": 0.17287011350177756,
+    "angle_lowdin_vs_k": 0.025759879206297867,
+    "angle_walsh_vs_k": 0.02397397740570078,
+    "angle_lowdin_vs_sin k": 0.025759879206284936,
+    "angle_walsh_vs_sin k": 0.023973977405691516,
+    "angle_lowdin_vs_2sin(k/2)": 0.025759879206284936,
+    "angle_walsh_vs_2sin(k/2)": 0.023973977405691516,
+    "angle_lowdin_vs_tan(k/2)": 0.025759879206284936,
+    "angle_walsh_vs_tan(k/2)": 0.023973977405691516,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.025759879206297867,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.02397397740570078
+   }
+  ],
+  "(1, 1, 0)": [
+   {
+    "|k|": 0.05,
+    "theta": 0.024997395263613078,
+    "sv_min(phi->bundle)": 0.9999218800863217,
+    "scalar_amp(1+)": 0.01249837236785939,
+    "B_amp(antisym)": 0.00015624593055509468,
+    "angle_lowdin_vs_k": 2.1073424255447017e-08,
+    "angle_walsh_vs_k": 1.4901161193847656e-08,
+    "angle_lowdin_vs_sin k": 0.0,
+    "angle_walsh_vs_sin k": 0.0,
+    "angle_lowdin_vs_2sin(k/2)": 0.0,
+    "angle_walsh_vs_2sin(k/2)": 0.0,
+    "angle_lowdin_vs_tan(k/2)": 2.1073424255447017e-08,
+    "angle_walsh_vs_tan(k/2)": 1.4901161193847656e-08,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 2.1073424255447017e-08,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 1.4901161193847656e-08
+   },
+   {
+    "|k|": 0.1,
+    "theta": 0.049979148429912454,
+    "sv_min(phi->bundle)": 0.9996875813839391,
+    "scalar_amp(1+)": 0.024986978271551108,
+    "B_amp(antisym)": 0.0006249348680186726,
+    "angle_lowdin_vs_k": 0.0,
+    "angle_walsh_vs_k": 0.0,
+    "angle_lowdin_vs_sin k": 0.0,
+    "angle_walsh_vs_sin k": 0.0,
+    "angle_lowdin_vs_2sin(k/2)": 0.0,
+    "angle_walsh_vs_2sin(k/2)": 0.0,
+    "angle_lowdin_vs_tan(k/2)": 0.0,
+    "angle_walsh_vs_tan(k/2)": 0.0,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0
+   },
+   {
+    "|k|": 0.2,
+    "theta": 0.09983274903183036,
+    "sv_min(phi->bundle)": 0.998751302321995,
+    "scalar_amp(1+)": 0.0498958046961232,
+    "B_amp(antisym)": 0.002498956551362331,
+    "angle_lowdin_vs_k": 0.0,
+    "angle_walsh_vs_k": 0.0,
+    "angle_lowdin_vs_sin k": 0.0,
+    "angle_walsh_vs_sin k": 0.0,
+    "angle_lowdin_vs_2sin(k/2)": 0.0,
+    "angle_walsh_vs_2sin(k/2)": 0.0,
+    "angle_lowdin_vs_tan(k/2)": 0.0,
+    "angle_walsh_vs_tan(k/2)": 0.0,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0
+   },
+   {
+    "|k|": 0.4,
+    "theta": 0.19864787768846298,
+    "sv_min(phi->bundle)": 0.9950208485969673,
+    "scalar_amp(1+)": 0.09916575114147791,
+    "B_amp(antisym)": 0.009983218815339687,
+    "angle_lowdin_vs_k": 0.0,
+    "angle_walsh_vs_k": 1.4901161193847656e-08,
+    "angle_lowdin_vs_sin k": 0.0,
+    "angle_walsh_vs_sin k": 1.4901161193847656e-08,
+    "angle_lowdin_vs_2sin(k/2)": 0.0,
+    "angle_walsh_vs_2sin(k/2)": 0.0,
+    "angle_lowdin_vs_tan(k/2)": 0.0,
+    "angle_walsh_vs_tan(k/2)": 0.0,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 1.4901161193847656e-08
+   },
+   {
+    "|k|": 0.8,
+    "theta": 0.3887212864676942,
+    "sv_min(phi->bundle)": 0.9803343070984272,
+    "scalar_amp(1+)": 0.1933041658062918,
+    "B_amp(antisym)": 0.039725883348012116,
+    "angle_lowdin_vs_k": 1.4901161193847656e-08,
+    "angle_walsh_vs_k": 2.1073424255447017e-08,
+    "angle_lowdin_vs_sin k": 1.4901161193847656e-08,
+    "angle_walsh_vs_sin k": 2.1073424255447017e-08,
+    "angle_lowdin_vs_2sin(k/2)": 1.4901161193847656e-08,
+    "angle_walsh_vs_2sin(k/2)": 2.1073424255447017e-08,
+    "angle_lowdin_vs_tan(k/2)": 0.0,
+    "angle_walsh_vs_tan(k/2)": 0.0,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0
+   },
+   {
+    "|k|": 1.6,
+    "theta": 0.6944058251439872,
+    "sv_min(phi->bundle)": 0.9253944556329352,
+    "scalar_amp(1+)": 0.3457601050141371,
+    "B_amp(antisym)": 0.15522580734026017,
+    "angle_lowdin_vs_k": 0.0,
+    "angle_walsh_vs_k": 0.0,
+    "angle_lowdin_vs_sin k": 0.0,
+    "angle_walsh_vs_sin k": 0.0,
+    "angle_lowdin_vs_2sin(k/2)": 0.0,
+    "angle_walsh_vs_2sin(k/2)": 0.0,
+    "angle_lowdin_vs_tan(k/2)": 0.0,
+    "angle_walsh_vs_tan(k/2)": 0.0,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0
+   }
+  ],
+  "(1, 0, 0)": [
+   {
+    "|k|": 0.05,
+    "theta": 0.024999999999999637,
+    "sv_min(phi->bundle)": 0.9999218760172471,
+    "scalar_amp(1+)": 0.012499674481710077,
+    "B_amp(antisym)": 1.0007415106216802e-16,
+    "angle_lowdin_vs_k": 0.0,
+    "angle_walsh_vs_k": 0.0,
+    "angle_lowdin_vs_sin k": 0.0,
+    "angle_walsh_vs_sin k": 0.0,
+    "angle_lowdin_vs_2sin(k/2)": 0.0,
+    "angle_walsh_vs_2sin(k/2)": 0.0,
+    "angle_lowdin_vs_tan(k/2)": 0.0,
+    "angle_walsh_vs_tan(k/2)": 0.0,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0
+   },
+   {
+    "|k|": 0.1,
+    "theta": 0.049999999999999725,
+    "sv_min(phi->bundle)": 0.9996875162757024,
+    "scalar_amp(1+)": 0.024997395914712672,
+    "B_amp(antisym)": 3.078242246215395e-16,
+    "angle_lowdin_vs_k": 0.0,
+    "angle_walsh_vs_k": 0.0,
+    "angle_lowdin_vs_sin k": 0.0,
+    "angle_walsh_vs_sin k": 0.0,
+    "angle_lowdin_vs_2sin(k/2)": 0.0,
+    "angle_walsh_vs_2sin(k/2)": 0.0,
+    "angle_lowdin_vs_tan(k/2)": 0.0,
+    "angle_walsh_vs_tan(k/2)": 0.0,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0
+   },
+   {
+    "|k|": 0.2,
+    "theta": 0.1,
+    "sv_min(phi->bundle)": 0.9987502603949657,
+    "scalar_amp(1+)": 0.04997916927067808,
+    "B_amp(antisym)": 2.64042920728464e-16,
+    "angle_lowdin_vs_k": 0.0,
+    "angle_walsh_vs_k": 0.0,
+    "angle_lowdin_vs_sin k": 0.0,
+    "angle_walsh_vs_sin k": 0.0,
+    "angle_lowdin_vs_2sin(k/2)": 0.0,
+    "angle_walsh_vs_2sin(k/2)": 0.0,
+    "angle_lowdin_vs_tan(k/2)": 0.0,
+    "angle_walsh_vs_tan(k/2)": 0.0,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0
+   },
+   {
+    "|k|": 0.4,
+    "theta": 0.19999999999999998,
+    "sv_min(phi->bundle)": 0.9950041652780266,
+    "scalar_amp(1+)": 0.09983341664682777,
+    "B_amp(antisym)": 3.925231146709438e-16,
+    "angle_lowdin_vs_k": 0.0,
+    "angle_walsh_vs_k": 0.0,
+    "angle_lowdin_vs_sin k": 0.0,
+    "angle_walsh_vs_sin k": 0.0,
+    "angle_lowdin_vs_2sin(k/2)": 0.0,
+    "angle_walsh_vs_2sin(k/2)": 0.0,
+    "angle_lowdin_vs_tan(k/2)": 0.0,
+    "angle_walsh_vs_tan(k/2)": 0.0,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0
+   },
+   {
+    "|k|": 0.8,
+    "theta": 0.4,
+    "sv_min(phi->bundle)": 0.9800665778412414,
+    "scalar_amp(1+)": 0.19866933079506133,
+    "B_amp(antisym)": 2.8031757299712627e-16,
+    "angle_lowdin_vs_k": 0.0,
+    "angle_walsh_vs_k": 0.0,
+    "angle_lowdin_vs_sin k": 0.0,
+    "angle_walsh_vs_sin k": 0.0,
+    "angle_lowdin_vs_2sin(k/2)": 0.0,
+    "angle_walsh_vs_2sin(k/2)": 0.0,
+    "angle_lowdin_vs_tan(k/2)": 0.0,
+    "angle_walsh_vs_tan(k/2)": 0.0,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0
+   },
+   {
+    "|k|": 1.6,
+    "theta": 0.8,
+    "sv_min(phi->bundle)": 0.9210609940028851,
+    "scalar_amp(1+)": 0.3894183423086505,
+    "B_amp(antisym)": 1.1775693440128312e-16,
+    "angle_lowdin_vs_k": 0.0,
+    "angle_walsh_vs_k": 0.0,
+    "angle_lowdin_vs_sin k": 0.0,
+    "angle_walsh_vs_sin k": 0.0,
+    "angle_lowdin_vs_2sin(k/2)": 0.0,
+    "angle_walsh_vs_2sin(k/2)": 0.0,
+    "angle_lowdin_vs_tan(k/2)": 0.0,
+    "angle_walsh_vs_tan(k/2)": 0.0,
+    "angle_lowdin_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0,
+    "angle_walsh_vs_sin(k/2)cos(k/2)^-1.. tan(k/4)": 0.0
+   }
+  ],
+  "(1, 2, 3)_exp_angle_lowdin_vs_tan(k/2)": 3.7760268221798805,
+  "(1, 2, 3)_exp_angle_walsh_vs_tan(k/2)": 3.525124522104459,
+  "(1, 2, 3)_exp_angle_walsh_vs_k": 2.0008922676174405,
+  "(1, 2, 3)_exp_angle_lowdin_vs_k": 2.000892007096101,
+  "(1, 1, 1)_exp_angle_lowdin_vs_tan(k/2)": 3.834759518241692,
+  "(1, 1, 1)_exp_angle_walsh_vs_tan(k/2)": 3.9800998453027594,
+  "(1, 1, 1)_exp_angle_walsh_vs_k": 3.9800998453027594,
+  "(1, 1, 1)_exp_angle_lowdin_vs_k": 3.8347595182416905
+ },
+ "EB_helicity": [
+  {
+   "dir": [
+    1,
+    2,
+    3
+   ],
+   "|k|": 0.05,
+   "band": "qp",
+   "weight_in_Walsh_E": 0.9999999755773669,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 1.5997014522081355e-14,
+   "|F.F|/|F|^2 dressed": 1.5811055000993233e-14,
+   "|F.k|/(|F||k|) walsh": 2.922800332577628e-05,
+   "|F.tan(k/2)|/..walsh": 7.701248601459268e-09,
+   "|F.n|dressed": 1.5940227693835496e-14
+  },
+  {
+   "dir": [
+    1,
+    2,
+    3
+   ],
+   "|k|": 0.05,
+   "band": "qm",
+   "weight_in_Walsh_E": 0.999999975577366,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 1.5651978077149516e-14,
+   "|F.F|/|F|^2 dressed": 1.526045857395071e-14,
+   "|F.k|/(|F||k|) walsh": 2.9228003335488944e-05,
+   "|F.tan(k/2)|/..walsh": 7.701278111266822e-09,
+   "|F.n|dressed": 1.536007503549718e-14
+  },
+  {
+   "dir": [
+    1,
+    2,
+    3
+   ],
+   "|k|": 0.1,
+   "band": "qp",
+   "weight_in_Walsh_E": 0.999999608826344,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 1.4712761723600105e-14,
+   "|F.F|/|F|^2 dressed": 1.4530831632504614e-14,
+   "|F.k|/(|F||k|) walsh": 0.00011694078012077831,
+   "|F.tan(k/2)|/..walsh": 1.2332511070207605e-07,
+   "|F.n|dressed": 1.5089602994574496e-14
+  },
+  {
+   "dir": [
+    1,
+    2,
+    3
+   ],
+   "|k|": 0.1,
+   "band": "qm",
+   "weight_in_Walsh_E": 0.9999996088263442,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 1.4242811519170522e-14,
+   "|F.F|/|F|^2 dressed": 1.4366942958604105e-14,
+   "|F.k|/(|F||k|) walsh": 0.00011694078013436676,
+   "|F.tan(k/2)|/..walsh": 1.2332513741178938e-07,
+   "|F.n|dressed": 1.5277178375362393e-14
+  },
+  {
+   "dir": [
+    1,
+    2,
+    3
+   ],
+   "|k|": 0.2,
+   "band": "qp",
+   "weight_in_Walsh_E": 0.9999937148651227,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 4.787941609897516e-15,
+   "|F.F|/|F|^2 dressed": 5.037048068279702e-15,
+   "|F.k|/(|F||k|) walsh": 0.0004682264408596738,
+   "|F.tan(k/2)|/..walsh": 1.979926372820345e-06,
+   "|F.n|dressed": 1.6550672695316874e-15
+  },
+  {
+   "dir": [
+    1,
+    2,
+    3
+   ],
+   "|k|": 0.2,
+   "band": "qm",
+   "weight_in_Walsh_E": 0.9999937148651222,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 4.8688746995390785e-15,
+   "|F.F|/|F|^2 dressed": 4.528256247517697e-15,
+   "|F.k|/(|F||k|) walsh": 0.0004682264408628878,
+   "|F.tan(k/2)|/..walsh": 1.979926372021292e-06,
+   "|F.n|dressed": 1.5961724167297018e-15
+  },
+  {
+   "dir": [
+    1,
+    2,
+    3
+   ],
+   "|k|": 0.4,
+   "band": "qp",
+   "weight_in_Walsh_E": 0.9998977466182691,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 3.558204393029595e-15,
+   "|F.F|/|F|^2 dressed": 3.3867082969170323e-15,
+   "|F.k|/(|F||k|) walsh": 0.001880519668746474,
+   "|F.tan(k/2)|/..walsh": 3.211213897774344e-05,
+   "|F.n|dressed": 1.18120583001249e-15
+  },
+  {
+   "dir": [
+    1,
+    2,
+    3
+   ],
+   "|k|": 0.4,
+   "band": "qm",
+   "weight_in_Walsh_E": 0.9998977466182689,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 3.1040571860673587e-15,
+   "|F.F|/|F|^2 dressed": 3.313532842249233e-15,
+   "|F.k|/(|F||k|) walsh": 0.0018805196687477106,
+   "|F.tan(k/2)|/..walsh": 3.2112138979557565e-05,
+   "|F.n|dressed": 1.1495499663418115e-15
+  },
+  {
+   "dir": [
+    1,
+    2,
+    3
+   ],
+   "|k|": 0.8,
+   "band": "qp",
+   "weight_in_Walsh_E": 0.998255223429011,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 1.5813644503553364e-15,
+   "|F.F|/|F|^2 dressed": 1.1361981034094666e-15,
+   "|F.k|/(|F||k|) walsh": 0.00765822079782899,
+   "|F.tan(k/2)|/..walsh": 0.0005422433714936026,
+   "|F.n|dressed": 1.0069930119459955e-15
+  },
+  {
+   "dir": [
+    1,
+    2,
+    3
+   ],
+   "|k|": 0.8,
+   "band": "qm",
+   "weight_in_Walsh_E": 0.9982552234290119,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 1.9368191254569977e-15,
+   "|F.F|/|F|^2 dressed": 2.5022026290551953e-15,
+   "|F.k|/(|F||k|) walsh": 0.007658220797827852,
+   "|F.tan(k/2)|/..walsh": 0.000542243371495393,
+   "|F.n|dressed": 8.688532404268529e-16
+  },
+  {
+   "dir": [
+    1,
+    1,
+    1
+   ],
+   "|k|": 0.05,
+   "band": "qp",
+   "weight_in_Walsh_E": 0.9999999674388755,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 3.444521254828041e-14,
+   "|F.F|/|F|^2 dressed": 3.484923389453468e-14,
+   "|F.k|/(|F||k|) walsh": 1.4471611511274042e-08,
+   "|F.tan(k/2)|/..walsh": 1.4471611512303197e-08,
+   "|F.n|dressed": 4.2216658688153856e-16
+  },
+  {
+   "dir": [
+    1,
+    1,
+    1
+   ],
+   "|k|": 0.05,
+   "band": "qm",
+   "weight_in_Walsh_E": 0.9999999674388764,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 3.434902235292511e-14,
+   "|F.F|/|F|^2 dressed": 3.421604683979515e-14,
+   "|F.k|/(|F||k|) walsh": 1.4471611472750757e-08,
+   "|F.tan(k/2)|/..walsh": 1.4471611507864808e-08,
+   "|F.n|dressed": 4.2216645759250736e-16
+  },
+  {
+   "dir": [
+    1,
+    1,
+    1
+   ],
+   "|k|": 0.1,
+   "band": "qp",
+   "weight_in_Walsh_E": 0.9999994785883439,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 6.9246123822107234e-15,
+   "|F.F|/|F|^2 dressed": 6.921442959134779e-15,
+   "|F.k|/(|F||k|) walsh": 2.317387276738108e-07,
+   "|F.tan(k/2)|/..walsh": 2.31738727657085e-07,
+   "|F.n|dressed": 6.362973584782062e-17
+  },
+  {
+   "dir": [
+    1,
+    1,
+    1
+   ],
+   "|k|": 0.1,
+   "band": "qm",
+   "weight_in_Walsh_E": 0.9999994785883439,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 7.299645982057013e-15,
+   "|F.F|/|F|^2 dressed": 7.588522537006301e-15,
+   "|F.k|/(|F||k|) walsh": 2.317387274674936e-07,
+   "|F.tan(k/2)|/..walsh": 2.3173872745151962e-07,
+   "|F.n|dressed": 6.362773967996942e-17
+  },
+  {
+   "dir": [
+    1,
+    1,
+    1
+   ],
+   "|k|": 0.2,
+   "band": "qp",
+   "weight_in_Walsh_E": 0.9999916297284285,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 2.2120473915362678e-15,
+   "|F.F|/|F|^2 dressed": 2.107692580208652e-15,
+   "|F.k|/(|F||k|) walsh": 3.720176055771589e-06,
+   "|F.tan(k/2)|/..walsh": 3.720176055729224e-06,
+   "|F.n|dressed": 1.1623090640594231e-17
+  },
+  {
+   "dir": [
+    1,
+    1,
+    1
+   ],
+   "|k|": 0.2,
+   "band": "qm",
+   "weight_in_Walsh_E": 0.9999916297284283,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 2.190532624022867e-15,
+   "|F.F|/|F|^2 dressed": 2.3244192487314097e-15,
+   "|F.k|/(|F||k|) walsh": 3.7201760557465503e-06,
+   "|F.tan(k/2)|/..walsh": 3.720176055771993e-06,
+   "|F.n|dressed": 1.1612488799303826e-17
+  },
+  {
+   "dir": [
+    1,
+    1,
+    1
+   ],
+   "|k|": 0.4,
+   "band": "qp",
+   "weight_in_Walsh_E": 0.9998643228105797,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 2.3862310258241146e-15,
+   "|F.F|/|F|^2 dressed": 2.7207412555407873e-15,
+   "|F.k|/(|F||k|) walsh": 6.031552119485173e-05,
+   "|F.tan(k/2)|/..walsh": 6.0315521194855274e-05,
+   "|F.n|dressed": 1.5027166397792964e-17
+  },
+  {
+   "dir": [
+    1,
+    1,
+    1
+   ],
+   "|k|": 0.4,
+   "band": "qm",
+   "weight_in_Walsh_E": 0.9998643228105797,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 2.6661481119299503e-15,
+   "|F.F|/|F|^2 dressed": 2.5071277002454207e-15,
+   "|F.k|/(|F||k|) walsh": 6.0315521194653206e-05,
+   "|F.tan(k/2)|/..walsh": 6.03155211946515e-05,
+   "|F.n|dressed": 1.4821680758791752e-17
+  },
+  {
+   "dir": [
+    1,
+    1,
+    1
+   ],
+   "|k|": 0.8,
+   "band": "qp",
+   "weight_in_Walsh_E": 0.997723028832991,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 1.5626315001772192e-15,
+   "|F.F|/|F|^2 dressed": 1.466903999503999e-15,
+   "|F.k|/(|F||k|) walsh": 0.0010160992582160578,
+   "|F.tan(k/2)|/..walsh": 0.0010160992582160218,
+   "|F.n|dressed": 4.810333178341596e-16
+  },
+  {
+   "dir": [
+    1,
+    1,
+    1
+   ],
+   "|k|": 0.8,
+   "band": "qm",
+   "weight_in_Walsh_E": 0.9977230288329901,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 3.2627772018025044e-15,
+   "|F.F|/|F|^2 dressed": 3.2956455108641492e-15,
+   "|F.k|/(|F||k|) walsh": 0.0010160992582159865,
+   "|F.tan(k/2)|/..walsh": 0.0010160992582159598,
+   "|F.n|dressed": 2.13970569875951e-16
+  },
+  {
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "|k|": 0.05,
+   "band": "qp",
+   "weight_in_Walsh_E": 0.9999999999999993,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 5.5733623147409727e-14,
+   "|F.F|/|F|^2 dressed": 5.506798022524835e-14,
+   "|F.k|/(|F||k|) walsh": 7.605230311426309e-15,
+   "|F.tan(k/2)|/..walsh": 7.605230311426307e-15,
+   "|F.n|dressed": 5.655292377105887e-15
+  },
+  {
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "|k|": 0.05,
+   "band": "qm",
+   "weight_in_Walsh_E": 1.0,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 5.598067231839532e-14,
+   "|F.F|/|F|^2 dressed": 5.532101423917807e-14,
+   "|F.k|/(|F||k|) walsh": 1.1634354659860755e-14,
+   "|F.tan(k/2)|/..walsh": 1.1634354659860755e-14,
+   "|F.n|dressed": 4.325402597986268e-15
+  },
+  {
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "|k|": 0.1,
+   "band": "qp",
+   "weight_in_Walsh_E": 0.9999999999999993,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 1.0496715416705268e-14,
+   "|F.F|/|F|^2 dressed": 1.0593060015928662e-14,
+   "|F.k|/(|F||k|) walsh": 3.902891891424554e-15,
+   "|F.tan(k/2)|/..walsh": 3.902891891424554e-15,
+   "|F.n|dressed": 3.965663997682763e-16
+  },
+  {
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "|k|": 0.1,
+   "band": "qm",
+   "weight_in_Walsh_E": 0.9999999999999996,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 1.080964776026854e-14,
+   "|F.F|/|F|^2 dressed": 1.0168340344969375e-14,
+   "|F.k|/(|F||k|) walsh": 4.0249412815850725e-15,
+   "|F.tan(k/2)|/..walsh": 4.024941281585072e-15,
+   "|F.n|dressed": 3.002282333264804e-16
+  },
+  {
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "|k|": 0.2,
+   "band": "qp",
+   "weight_in_Walsh_E": 1.0000000000000009,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 8.055910269060306e-15,
+   "|F.F|/|F|^2 dressed": 7.734282317294123e-15,
+   "|F.k|/(|F||k|) walsh": 2.3902450041836148e-15,
+   "|F.tan(k/2)|/..walsh": 2.3902450041836156e-15,
+   "|F.n|dressed": 1.2277419294319363e-15
+  },
+  {
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "|k|": 0.2,
+   "band": "qm",
+   "weight_in_Walsh_E": 1.0000000000000009,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 7.053293272922574e-15,
+   "|F.F|/|F|^2 dressed": 7.996774012438039e-15,
+   "|F.k|/(|F||k|) walsh": 4.195868301988587e-15,
+   "|F.tan(k/2)|/..walsh": 4.195868301988587e-15,
+   "|F.n|dressed": 1.235660549725546e-15
+  },
+  {
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "|k|": 0.4,
+   "band": "qp",
+   "weight_in_Walsh_E": 0.9999999999999998,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 3.0847112935400833e-15,
+   "|F.F|/|F|^2 dressed": 3.3927828858027154e-15,
+   "|F.k|/(|F||k|) walsh": 6.237289866329941e-16,
+   "|F.tan(k/2)|/..walsh": 6.237289866329942e-16,
+   "|F.n|dressed": 3.086622767051404e-16
+  },
+  {
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "|k|": 0.4,
+   "band": "qm",
+   "weight_in_Walsh_E": 0.9999999999999998,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 2.8605026461231582e-15,
+   "|F.F|/|F|^2 dressed": 2.6842280962111316e-15,
+   "|F.k|/(|F||k|) walsh": 6.620737537031167e-16,
+   "|F.tan(k/2)|/..walsh": 6.620737537031167e-16,
+   "|F.n|dressed": 3.7879477362872227e-16
+  },
+  {
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "|k|": 0.8,
+   "band": "qp",
+   "weight_in_Walsh_E": 1.0,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 7.377503048995486e-16,
+   "|F.F|/|F|^2 dressed": 4.626555300745979e-16,
+   "|F.k|/(|F||k|) walsh": 6.335327934766282e-16,
+   "|F.tan(k/2)|/..walsh": 6.335327934766281e-16,
+   "|F.n|dressed": 2.0105701240859854e-16
+  },
+  {
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "|k|": 0.8,
+   "band": "qm",
+   "weight_in_Walsh_E": 0.9999999999999998,
+   "|F.F|/|F|^2 walsh (E.B, |E|-|B|)": 8.8769748976355025e-16,
+   "|F.F|/|F|^2 dressed": 1.1760151096500242e-15,
+   "|F.k|/(|F||k|) walsh": 7.092622233518053e-16,
+   "|F.tan(k/2)|/..walsh": 7.092622233518053e-16,
+   "|F.n|dressed": 2.806554295148818e-16
+  }
+ ],
+ "local_compression": [
+  {
+   "|k|": 0.05,
+   "||phiVphi - (-R)||": 0.0003124674571162272,
+   "phi V phi unitarity defect": 0.0006248372783215634
+  },
+  {
+   "|k|": 0.1,
+   "||phiVphi - (-R)||": 0.0012494797558277623,
+   "phi V phi unitarity defect": 0.0024973983115120922
+  },
+  {
+   "|k|": 0.2,
+   "||phiVphi - (-R)||": 0.004991704450975935,
+   "phi V phi unitarity defect": 0.009958491666054808
+  },
+  {
+   "|k|": 0.4,
+   "||phiVphi - (-R)||": 0.019869104754004295,
+   "phi V phi unitarity defect": 0.039343397497173374
+  },
+  {
+   "|k|": 0.8,
+   "||phiVphi - (-R)||": 0.07802766296234481,
+   "phi V phi unitarity defect": 0.14995991933090944
+  }
+ ],
+ "four_squares_identity_err": 3.3306690738754696e-16,
+ "sin2theta_err": 2.220446049250313e-16,
+ "wave_eq_2tick_on_theta_bands_err": 3.2581783028960286e-15,
+ "cayley_leapfrog_err": 2.0539125955565396e-15,
+ "V(k+2pi e_x)+V(k)": 1.887379141862766e-15,
+ "V real": 0.0,
+ "axis_static": [
+  {
+   "k": 0.4,
+   "E_z": -0.9950041652780257,
+   "scalar": 0.09983341664682827,
+   "cos(k/4)": 0.9950041652780258,
+   "sin(k/4)": 0.09983341664682815
+  },
+  {
+   "k": 0.8,
+   "E_z": -0.9800665778412416,
+   "scalar": 0.19866933079506138,
+   "cos(k/4)": 0.9800665778412416,
+   "sin(k/4)": 0.19866933079506122
+  },
+  {
+   "k": 1.6,
+   "E_z": -0.9210609940028851,
+   "scalar": 0.3894183423086506,
+   "cos(k/4)": 0.9210609940028851,
+   "sin(k/4)": 0.3894183423086505
+  },
+  {
+   "k": 2.4,
+   "E_z": -0.825335614909678,
+   "scalar": 0.564642473395035,
+   "cos(k/4)": 0.8253356149096783,
+   "sin(k/4)": 0.5646424733950354
+  }
+ ]
+}

@@ -1,0 +1,401 @@
+name: CI
+
+# =====================================================================================================
+# THE SWITCH: FULL_CI, the first line under `env:` below. One value, read by the job `gates`.
+#   auto  (default) full Lean builds, the nightly run and the web site run on push, pull request and
+#         schedule only while the repository is PUBLIC. While it is private only the registry and static
+#         checks run (seconds a push); the rest can be started by hand: Actions > CI > Run workflow.
+#   off   as while private, even when public.
+#   on    always, even while private (a paid plan, or a bigger runner set in the variable LEAN_RUNNER).
+# The site is deployed to GitHub Pages only from main and only while the repository is public.
+# =====================================================================================================
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']          # a tag v... builds the papers and attaches their PDFs to a GitHub release
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      clean:
+        description: 'Full build from nothing (ignore the saved Lean build cache)'
+        type: boolean
+        default: false
+
+env:
+  FULL_CI: auto   # <- THE SWITCH: auto | off | on
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # ---------------------------------------------------------------------------------------------
+  # Always: the registry and the static checks (seconds), and the switch.
+  # ---------------------------------------------------------------------------------------------
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      full: ${{ steps.switch.outputs.full }}
+      public: ${{ steps.switch.outputs.public }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: The switch
+        id: switch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIVATE: ${{ github.event.repository.private }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          # a scheduled run's event carries no repository object: ask the API
+          if [ -z "$PRIVATE" ]; then PRIVATE=$(gh api "repos/$GITHUB_REPOSITORY" --jq .private); fi
+          if [ "$PRIVATE" = "false" ]; then public=true; else public=false; fi
+          case "$FULL_CI" in
+            on)  full=true ;;
+            off) full=false ;;
+            *)   full=$public ;;
+          esac
+          if [ "$EVENT" = "workflow_dispatch" ]; then full=true; fi
+          echo "public=$public" >> "$GITHUB_OUTPUT"
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          echo "FULL_CI=$FULL_CI, public=$public, event=$EVENT: full Lean builds and site: $full"
+      - name: Nothing private is tracked
+        run: |
+          if [ -n "$(git ls-files private CLAUDE.local.md tools/migrate)" ]; then
+            echo "ERROR: private/, CLAUDE.local.md or tools/migrate/ is tracked."
+            exit 1
+          fi
+      - name: Registry
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            python3 scripts/registry.py check --branch
+          else
+            python3 scripts/registry.py check
+          fi
+      - name: Spine index
+        run: python3 scripts/spine_index.py --check
+      - name: Two trees (import rule)
+        run: python3 tools/check_imports.py
+      - name: No sorry, admit, axiom or native_decide (static scan)
+        run: python3 tools/check_axioms.py
+      - name: Forbidden words, and no measured values in src/lean/Physics/
+        run: python3 tools/check_forbidden.py
+      - name: Module headers, Rests on put-ins, and Records ids
+        run: python3 tools/check_headers.py
+      - name: A script for computed records (informative)
+        run: python3 tools/check_computations.py
+
+  # ---------------------------------------------------------------------------------------------
+  # Pull requests from outside stay in quarantine (seconds).
+  # ---------------------------------------------------------------------------------------------
+  contribution-scope:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Outside pull requests touch only src/lean/Contrib/, registry/contrib/ and their own run folder
+        env:
+          ASSOC: ${{ github.event.pull_request.author_association }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          case "$ASSOC" in OWNER|COLLABORATOR|MEMBER) exit 0 ;; esac
+          BAD=$(git diff --name-only "origin/$BASE...HEAD" | grep -vE '^(src/lean/Contrib/|registry/contrib/|sims/run[0-9]+/)' || true)
+          if [ -n "$BAD" ]; then
+            echo "Outside pull requests may touch only src/lean/Contrib/, registry/contrib/ and their own sims/runNNNN/ folder:"
+            echo "$BAD"
+            exit 1
+          fi
+
+  # ---------------------------------------------------------------------------------------------
+  # Behind the switch: the Lean modules a pull request changes.
+  # ---------------------------------------------------------------------------------------------
+  lean-changed:
+    needs: gates
+    if: github.event_name == 'pull_request' && needs.gates.outputs.full == 'true'
+    runs-on: ${{ vars.LEAN_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Make room on the runner's disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - name: Install Lean (elan; the toolchain comes from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the Lean build cache saved by main
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/build
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-none
+          restore-keys: |
+            lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      - name: Mathlib, prebuilt
+        run: lake exe cache get
+      - name: Build the changed modules, one at a time
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          CHANGED=$(git diff --name-only --diff-filter=AMR "origin/$BASE...HEAD" -- '*.lean' \
+                    | grep -E '^src/lean/(Physics|Laws|Reached|Mixed|TopDown|Contrib)/' | sed 's#^src/lean/##; s/\.lean$//; s#/#.#g' || true)
+          if [ -z "$CHANGED" ]; then echo "No changed Lean modules."; exit 0; fi
+          for m in $CHANGED; do echo "== $m"; lake build "$m"; done
+
+  # ---------------------------------------------------------------------------------------------
+  # Behind the switch: every library, on push to main, nightly, or by hand. Heavy modules are built
+  # one at a time (several at once exhaust a hosted runner's 16 GB), the rest in parallel. A full
+  # build is about six hours of compilation and may not fit one job: the build cache is saved even
+  # after a partial build, and the next run continues from it.
+  # ---------------------------------------------------------------------------------------------
+  lean-full:
+    needs: gates
+    if: needs.gates.outputs.full == 'true' && github.event_name != 'pull_request'
+    runs-on: ${{ vars.LEAN_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 355
+    concurrency:
+      group: lean-full
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make room on the runner's disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - name: Install Lean (elan; the toolchain comes from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the Lean build cache
+        if: ${{ !inputs.clean }}
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/build
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-none
+          restore-keys: |
+            lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      - name: Mathlib, prebuilt
+        run: lake exe cache get
+      - name: Build (heavy modules one at a time, then the rest)
+        id: build
+        timeout-minutes: 290
+        continue-on-error: true
+        env:
+          HEAVY_GB: '7'
+        run: |
+          python3 - > heavy_order.txt <<'PY'
+          import glob, os, re
+          libs = ("Physics", "Laws", "Reached", "Mixed", "TopDown", "Contrib")
+          heavy = {"Physics.E8.Basic"}
+          if os.path.isfile("tools/heavy_modules.log"):
+              for line in open("tools/heavy_modules.log", encoding="utf-8", errors="replace"):
+                  m = re.search(r"\]\s*([\w.]+)\s*\|.*peak_rss=([\d.]+)\s*GB", line)
+                  if m and float(m.group(2)) >= float(os.environ["HEAVY_GB"]):
+                      heavy.add(m.group(1))
+          deps = {}
+          for lib in libs:
+              for f in glob.glob(f"src/lean/{lib}/**/*.lean", recursive=True):   # lakefile.toml: srcDir = "src/lean"
+                  src = open(f, encoding="utf-8", errors="replace").read()
+                  deps[os.path.relpath(f, "src/lean")[:-5].replace(os.sep, ".")] = [i for i in re.findall(r"^import\s+([\w.]+)", src, re.M)
+                                                       if i.split(".")[0] in libs]
+          order, seen = [], set()
+          stack = [(m, False) for m in sorted(deps, reverse=True)]
+          while stack:
+              m, done = stack.pop()
+              if done:
+                  order.append(m)
+                  continue
+              if m in seen or m not in deps:
+                  continue
+              seen.add(m)
+              stack.append((m, True))
+              stack.extend((d, False) for d in reversed(deps[m]))
+          print("\n".join(m for m in order if m in heavy))
+          PY
+          echo "$(wc -l < heavy_order.txt) heavy modules, one at a time"
+          while read -r m; do echo "== $m"; lake build "$m"; done < heavy_order.txt
+          echo "== the six libraries"
+          lake build Physics Laws Reached Mixed TopDown Contrib
+      - name: Save the Lean build cache (also after a partial build)
+        if: always() && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v4
+        with:
+          path: .lake/build
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Axioms of every cited theorem
+        if: steps.build.outcome == 'success'
+        run: python3 tools/check_axioms.py --with-lean
+      - name: Stop if the build did not finish
+        if: steps.build.outcome != 'success'
+        run: |
+          echo "::error::The Lean build failed or ran out of time. The partial build is cached; run the workflow again to continue, or read the log of the step Build."
+          exit 1
+
+  # ---------------------------------------------------------------------------------------------
+  # On a tag v...: the finished Lean build, attached to the release, so that nobody who clones the
+  # repository has to compile for hours. tools/get-build.sh downloads it into .lake/build; Lake
+  # checks every file's trace and rebuilds only what no longer matches the source. Mathlib comes
+  # from its own cache (lake exe cache get), not from here.
+  # ---------------------------------------------------------------------------------------------
+  lean-release-build:
+    needs: gates
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ${{ vars.LEAN_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 355
+    permissions:
+      contents: write   # only to attach the build to the release
+    concurrency:
+      group: lean-full
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make room on the runner's disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - name: Install Lean (elan; the toolchain comes from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the Lean build cache saved by main
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/build
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-none
+          restore-keys: |
+            lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      - name: Mathlib, prebuilt
+        run: lake exe cache get
+      - name: Build (only what main's cache does not already hold)
+        timeout-minutes: 290
+        run: |
+          lake build Physics.E8.Basic
+          lake build Physics Laws Reached Mixed TopDown Contrib
+      - name: Axioms of every cited theorem
+        run: python3 tools/check_axioms.py --with-lean
+      - name: Pack the build (our libraries only), in parts under GitHub's 2 GB a file
+        run: |
+          v="${GITHUB_REF_NAME}"
+          mkdir -p dist-lean
+          tar -czf - .lake/build/lib/lean .lake/build/ir | split -b 1900m -d -a 2 - "dist-lean/lean-build-$v.tar.gz.part"
+          ( cd dist-lean && sha256sum lean-build-*.part* > "lean-build-$v.sha256" )
+          { echo "version=$v"; echo "commit=${GITHUB_SHA}"; echo "toolchain=$(cat lean-toolchain)"; echo "parts=$(ls dist-lean/*.part* | wc -l)"; } > "dist-lean/lean-build-$v.txt"
+          ls -la dist-lean
+      - name: Attach to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist-lean/*
+
+  # ---------------------------------------------------------------------------------------------
+  # Behind the switch: the web site (minutes). Built on push, pull request and by hand; deployed
+  # to GitHub Pages only from main and only while the repository is public. Before the first
+  # deploy: Settings > Pages > Source: GitHub Actions.
+  # ---------------------------------------------------------------------------------------------
+  # ---------------------------------------------------------------------------------------------
+  # The papers: the PDFs are built here from paper/*.tex and refs.bib, never tracked in git.
+  # Every run of the site, and every tag v...; a tag also attaches them to a GitHub release.
+  # ---------------------------------------------------------------------------------------------
+  papers:
+    needs: gates
+    if: >-
+      startsWith(github.ref, 'refs/tags/v') ||
+      (needs.gates.outputs.full == 'true' && github.event_name != 'schedule')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write   # only to attach the PDFs to a release on a tag
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the tags, for the version
+      - uses: wtfjoke/setup-tectonic@v3
+      - name: Build the PDFs (note, letter, article, questions, book)
+        run: |
+          # the version printed under each title: the tag (v0.1), or the last tag and the commit (v0.1-4-gabc1234)
+          printf '\\newcommand{\\paperversion}{%s}\n' "$(git describe --tags --always)" > paper/version.tex
+          cat paper/version.tex
+          cd paper
+          for f in note letter article questions book; do tectonic "$f.tex"; done
+      - name: Name the PDFs for a download folder
+        run: |
+          # Exceptional-Universe-<Level>-<version>.pdf; each PDF's levels line links to these names of its own version
+          v="$(git describe --tags --always)"
+          mkdir -p dist
+          for f in note letter article questions book; do
+            L="$(echo "${f:0:1}" | tr a-z A-Z)${f:1}"
+            cp "paper/$f.pdf" "dist/Exceptional-Universe-$L-$v.pdf"
+          done
+          # the stable page that always lists the current PDFs (the README links here)
+          {
+            echo '<!doctype html><meta charset="utf-8"><title>The Exceptional Universe: the papers</title>'
+            echo "<h1>The Exceptional Universe</h1><p>Version $v. Older versions: the repository's releases.</p><ul>"
+            for f in note letter article book questions; do
+              L="$(echo "${f:0:1}" | tr a-z A-Z)${f:1}"
+              echo "<li><a href=\"Exceptional-Universe-$L-$v.pdf\">$L</a> (<a href=\"../$f.html\">web page</a>)</li>"
+            done
+            echo '</ul>'
+          } > dist/index.html
+          cp paper/version.tex dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: papers
+          path: dist/
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.pdf
+
+  site:
+    needs: [gates, papers]
+    if: needs.gates.outputs.full == 'true' && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the map's history reads git log
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: pandoc for the web book
+        run: sudo apt-get update && sudo apt-get install -y pandoc
+      - uses: actions/download-artifact@v4
+        with:
+          name: papers
+          path: paper
+      - name: Build the site with tools/build_site.sh (the generators write into site/, then the assets are copied)
+        run: tools/build_site.sh
+      - name: Forbidden words in what is published (site/ included)
+        run: python3 tools/check_forbidden.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: [gates, site]
+    if: >-
+      needs.gates.outputs.public == 'true' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

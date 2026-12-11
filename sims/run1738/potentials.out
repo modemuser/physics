@@ -1,0 +1,13 @@
+Phi_sun at 1AU 9.870628715107789e-09  Earth surface 6.961274586591856e-10
+annual p-p of Phi_sun 3.2967899908460015e-10  half 1.6483949954230007e-10
+Sun 369.82 v2/2=7.6087e-07 gap=2.723e-08 frac of shortfall=0.9654   Phi needed=2.723e-08  sun+earth=1.057e-08  total=7.7143e-07 (0.9789 of shortfall)
+Earth mean rms 371.02 v2/2=7.6581e-07 gap=2.229e-08 frac of shortfall=0.9717   Phi needed=2.229e-08  sun+earth=1.057e-08  total=7.7638e-07 (0.9851 of shortfall)
+Earth min 340.65 v2/2=6.4557e-07 gap=1.425e-07 frac of shortfall=0.8192   Phi needed=1.425e-07  sun+earth=1.057e-08  total=6.5614e-07 (0.8326 of shortfall)
+Earth max 399.08 v2/2=8.8603e-07 gap=-9.793e-08 frac of shortfall=1.1243   Phi needed=-9.793e-08  sun+earth=1.057e-08  total=8.9660e-07 (1.1377 of shortfall)
+Galaxy Phi from vesc 500..600: [1.3908125700670231e-06, 1.6828832097810978e-06, 2.0027701008965133e-06]
+Galaxy flat curve vc=230, ln(Rmax/R)=1..3: [5.885918796523642e-07, 1.1771837593047283e-06, 1.7657756389570926e-06]
+whole shortfall 7.881e-07
+const shift from Sun Phi, clock reading: dln(mu/e)= 1.2315035079578037e-07  share reading (-1/3): 4.105011693192679e-08
+annual p-p, clock reading: dln(mu/e)= 4.113221716579064e-09  share reading 1.3710739055263547e-09
+kinetic annual p-p (run1728): 2.999961066666666e-06
+ratio kinetic/grav annual 729.3458202301118

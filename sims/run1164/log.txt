@@ -1,0 +1,7 @@
+cells: ball 65, hollow 50, inside the hollow 15, ball cells with a neighbour outside 50
+k = 1.0: field outside, hollow against solid: largest difference 0.00e+00 (field there up to 0.685); far field solid 1.698604, hollow 1.698604, ratio 1.000000
+        inside the hollow: share of ticks at most 0.00e+00; whole heat solid 3.360060, hollow 3.360060
+        solid: heat made in cells with a neighbour outside 1.000000 of the whole; the largest heat of any other matter cell 0.00e+00 of the whole
+k = 0.9: field outside, hollow against solid: largest difference 1.30e-04 (field there up to 0.675); far field solid 1.671779, hollow 1.671513, ratio 0.999841
+        inside the hollow: share of ticks at most 6.64e-03; whole heat solid 3.306986, hollow 3.306460
+        solid: heat made in cells with a neighbour outside 0.987502 of the whole; the largest heat of any other matter cell 1.00e-03 of the whole

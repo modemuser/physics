@@ -1,0 +1,46 @@
+fine net 52^3, k=1: heat 0.3649519841 (5000 steps)
+
+b=2: coarse net 28^3, k=1 heat 0.37119942, k_c=0.41786775, heat 0.1824759920, target 0.1824759920 (off 1.7e-16)
+  axis d=1 r=  4.00 fine 0.096083 coarse 0.089295 rel diff -0.0706
+  axis d=2 r=  8.00 fine 0.040715 coarse 0.039597 rel diff -0.0275
+  axis d=3 r= 12.00 fine 0.021546 coarse 0.021209 rel diff -0.0157
+  axis d=4 r= 16.00 fine 0.011634 coarse 0.011506 rel diff -0.0110
+  axis d=5 r= 20.00 fine 0.005177 coarse 0.005131 rel diff -0.0090
+  diag d=1 r=  3.46 fine 0.122454 coarse 0.126633 rel diff +0.0341
+  diag d=2 r=  6.93 fine 0.050702 coarse 0.052819 rel diff +0.0417
+  diag d=3 r= 10.39 fine 0.028000 coarse 0.028586 rel diff +0.0209
+  diag d=4 r= 13.86 fine 0.016837 coarse 0.017069 rel diff +0.0138
+  diag d=5 r= 17.32 fine 0.010300 coarse 0.010420 rel diff +0.0116
+  diag d=6 r= 20.78 fine 0.006154 coarse 0.006223 rel diff +0.0113
+  diag d=7 r= 24.25 fine 0.003459 coarse 0.003499 rel diff +0.0116
+  diag d=8 r= 27.71 fine 0.001745 coarse 0.001766 rel diff +0.0123
+  diag d=9 r= 31.18 fine 0.000731 coarse 0.000741 rel diff +0.0131
+  diag d=10 r= 34.64 fine 0.000216 coarse 0.000219 rel diff +0.0137
+  diag d=11 r= 38.11 fine 0.000027 coarse 0.000027 rel diff +0.0141
+
+b=3: coarse net 20^3, k=1 heat 0.37760661, k_c=0.26413098, heat 0.1216506614, target 0.1216506614 (off 1.4e-17)
+  axis d=1 r=  6.00 fine 0.059525 coarse 0.053959 rel diff -0.0935
+  axis d=2 r= 12.00 fine 0.021546 coarse 0.020709 rel diff -0.0389
+  axis d=3 r= 18.00 fine 0.008146 coarse 0.007943 rel diff -0.0249
+  diag d=1 r=  5.20 fine 0.073919 coarse 0.078861 rel diff +0.0669
+  diag d=2 r= 10.39 fine 0.028000 coarse 0.029682 rel diff +0.0600
+  diag d=3 r= 15.59 fine 0.013177 coarse 0.013668 rel diff +0.0373
+  diag d=4 r= 20.78 fine 0.006154 coarse 0.006351 rel diff +0.0321
+  diag d=5 r= 25.98 fine 0.002500 coarse 0.002583 rel diff +0.0335
+  diag d=6 r= 31.18 fine 0.000731 coarse 0.000758 rel diff +0.0367
+  diag d=7 r= 36.37 fine 0.000091 coarse 0.000095 rel diff +0.0393
+
+b=4: coarse net 16^3, k=1 heat 0.38415013, k_c=0.19310244, heat 0.0912379960, target 0.0912379960 (off 4.2e-17)
+  axis d=1 r=  8.00 fine 0.040715 coarse 0.036325 rel diff -0.1078
+  axis d=2 r= 16.00 fine 0.011634 coarse 0.011064 rel diff -0.0491
+  diag d=1 r=  6.93 fine 0.050702 coarse 0.055030 rel diff +0.0854
+  diag d=2 r= 13.86 fine 0.016837 coarse 0.018223 rel diff +0.0824
+  diag d=3 r= 20.78 fine 0.006154 coarse 0.006561 rel diff +0.0661
+  diag d=4 r= 27.71 fine 0.001745 coarse 0.001868 rel diff +0.0702
+  diag d=5 r= 34.64 fine 0.000216 coarse 0.000233 rel diff +0.0796
+
+b=6: coarse net 12^3, k=1 heat 0.39753835, k_c=0.12558839, heat 0.0608253307, target 0.0608253307 (off 6.9e-18)
+  axis d=1 r= 12.00 fine 0.021546 coarse 0.018733 rel diff -0.1306
+  diag d=1 r= 10.39 fine 0.028000 coarse 0.031354 rel diff +0.1198
+  diag d=2 r= 20.78 fine 0.006154 coarse 0.007199 rel diff +0.1698
+  diag d=3 r= 31.18 fine 0.000731 coarse 0.000900 rel diff +0.2303

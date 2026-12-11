@@ -1,0 +1,19 @@
+J4 SpinToSecondOrder (Two scalar rules + O(J) linear mark current vs Exact Kerr O(a^2))
+============================================================================================
+Comparing M=1 dimensionless Kerr vs scalar two-rules + g_{0phi} = -2*chi/R (spatial psi^4 flat):
+
+  chi   r+(Kerr)  erg_w(Kerr|Mod)  Rph-(Kerr|Mod)   Rph+(Kerr|Mod)   RISCO-(Kerr|Mod)  RISCO+(Kerr|Mod)  Kp/Kq(Kerr|Mod)
+  0.0    2.0000     0.000|0.000     3.000|3.000     3.000|3.000     6.000|6.000      6.000|6.000    +1.000|+1.00
+  0.1    1.9950     0.005|0.000     2.882|2.880     3.113|3.111     5.669|5.661      6.323|6.316    +0.985|+1.00
+  0.3    1.9539     0.046|0.000     2.630|2.600     3.329|3.314     4.979|4.886      6.949|6.898    +0.867|+1.00
+  0.5    1.8660     0.134|0.000     2.347|2.220     3.532|3.496     4.233|3.850      7.555|7.429    +0.637|+1.00
+  0.7    1.7141     0.286|0.000     2.013| none     3.725|3.662     3.393| none      8.143|7.922    +0.315|+1.00
+  0.9    1.4359     0.564|0.000     1.558| none     3.910|3.817     2.321| none      8.717|8.386    -0.066|+1.00
+
+First-order O(a) light-ring splitting slope dR_ph/d(chi) at chi=0.01:
+  Exact Kerr = 1.154711 | Model (g_0phi = -2 chi/R) = 1.154735 | 2/sqrt(3) = 1.154701
+Second-order O(a^2) deficit at chi = 0.7 (note model's prograde R_ph^- crosses R=2 static limit at chi = 1/sqrt(3) = 0.5774!):
+  Ergosphere width (R_erg - r_+): Kerr(0.7) = 0.2859 M vs Model = 0.0000 M  [NOT FOUND]
+  Oblateness K_pole / K_eq:       Kerr(0.7) = +0.3146 vs Model = +1.0000    [NOT FOUND]
+  Prograde R_ph^- at chi=0.5:     Kerr = 2.3473 M vs Model = 2.2197 M (err = -5.4%); at chi=0.7: Kerr = 2.0133 M vs Model = NONE
+  Prograde R_ISCO^- at chi=0.7:   Kerr = 3.3931 M vs Model =  none M

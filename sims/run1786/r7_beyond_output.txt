@@ -1,0 +1,67 @@
+=== 7a. the thirty tick phases e^{2 pi i m/30}/sqrt12 (W and P; c and conj c equivalent) ===
+  m =  0: c = +0.28868+0.00000i  W chi2    4490.62  P chi2   10924.09 max   79.03 delta 1.270
+  m =  1 (E8 exponent): c = +0.28237+0.06002i  W chi2    3758.81  P chi2   12697.69 max   79.27 delta 2.265
+  m =  2: c = +0.26372+0.11741i  W chi2    3411.81  P chi2   16031.40 max   87.04 delta 2.983
+  m =  3: c = +0.23354+0.16968i  W chi2    3324.81  P chi2   12180.94 max   81.66 delta 2.511
+  m =  4: c = +0.19316+0.21453i  W chi2    4199.86  P chi2    7658.26 max   58.01 delta 0.917
+  m =  5: c = +0.14434+0.25000i  W chi2    4673.25  P chi2   14725.94 max  105.73 delta 1.151
+  m =  6: c = +0.08921+0.27455i  W chi2    2378.09  P chi2    3800.17 max   47.60 delta 0.573
+  m =  7 (E8 exponent): c = +0.03017+0.28709i  W chi2       0.47  P chi2       0.60 max    0.52 delta 1.159
+  m =  8: c = -0.03017+0.28709i  W chi2     680.01  P chi2    5269.56 max   53.21 delta 2.173
+  m =  9: c = -0.08921+0.27455i  W chi2    1750.86  P chi2   10252.20 max   85.07 delta 0.949
+  m = 10: c = -0.14434+0.25000i  W chi2   19869.08  P chi2   75115.81 max  229.01 delta 0.166
+  m = 11 (E8 exponent): c = -0.19316+0.21453i  W chi2   19432.68  P chi2   62815.25 max  164.96 delta 1.796
+  m = 12: c = -0.23354+0.16968i  W chi2    8575.01  P chi2   15645.79 max   81.17 delta 2.451
+  m = 13 (E8 exponent): c = -0.26372+0.11741i  W chi2   13958.37  P chi2   36129.46 max  140.82 delta 1.742
+  m = 14: c = -0.28237+0.06002i  W chi2   13878.92  P chi2   41591.73 max  150.68 delta 2.548
+  m = 15: c = -0.28868+0.00000i  W chi2   35248.61  P chi2   98896.65 max  230.50 delta 0.367
+  m = 16: c = -0.28237-0.06002i  W chi2   13878.91  P chi2   41593.76 max  150.68 delta 2.548
+  m = 17 (E8 exponent): c = -0.26372-0.11741i  W chi2   13958.37  P chi2   36129.46 max  140.82 delta 1.742
+  m = 18: c = -0.23354-0.16968i  W chi2    8575.01  P chi2   15645.79 max   81.17 delta 2.451
+  m = 19 (E8 exponent): c = -0.19316-0.21453i  W chi2   19432.68  P chi2   62815.08 max  164.96 delta 1.796
+  m = 20: c = -0.14434-0.25000i  W chi2   19869.08  P chi2   75115.81 max  229.01 delta 0.166
+  m = 21: c = -0.08921-0.27455i  W chi2    1750.86  P chi2   10252.20 max   85.07 delta 0.949
+  m = 22: c = -0.03017-0.28709i  W chi2     680.01  P chi2    5269.56 max   53.21 delta 2.173
+  m = 23 (E8 exponent): c = +0.03017-0.28709i  W chi2       0.47  P chi2       0.60 max    0.52 delta 1.159
+  m = 24: c = +0.08921-0.27455i  W chi2    2378.09  P chi2    3800.17 max   47.60 delta 0.573
+  m = 25: c = +0.14434-0.25000i  W chi2    4673.25  P chi2   14725.94 max  105.73 delta 1.151
+  m = 26: c = +0.19316-0.21453i  W chi2    4199.86  P chi2    7658.26 max   58.01 delta 0.917
+  m = 27: c = +0.23354-0.16968i  W chi2    3324.81  P chi2   12182.61 max   81.67 delta 2.511
+  m = 28: c = +0.26372-0.11741i  W chi2    3411.81  P chi2   16031.40 max   87.04 delta 2.983
+  m = 29 (E8 exponent): c = +0.28237-0.06002i  W chi2    3758.81  P chi2   12697.57 max   79.27 delta 2.265
+hits under P: [7, 23] ; under W (max<2 not stored, chi2 < 8): [7, 23]
+
+=== 7b. modulus variants at angle seven ticks (all numbers the readings give) ===
+K = int_{-1/2}^{1/2} v sin(tau v) dv = 0.017434160337531063 (tau/12 = 0.017453292519943295 ); std(A) = 0.060415796079381655 ; arg(-Cov) = pi/2 - pi/30 exactly (by symmetry, by hand)
+  1/sqrt12: |c| = 0.288675; P chi2 0.599 max 0.52 delta 1.1590; W chi2 0.472
+  (1/sqrt12) sinc(pi/30)  [3d]: |c| = 0.288148; P chi2 0.684 max 0.59 delta 1.1607; W chi2 0.520
+  (1/sqrt12)/sinc(pi/30)  [6b]: |c| = 0.289203; P chi2 0.650 max 0.48 delta 1.1573; W chi2 0.483
+  sqrt(899/900)/sqrt12  [discrete thirty]: |c| = 0.288515; P chi2 0.610 max 0.54 delta 1.1595; W chi2 0.480
+  -Cov(u, e^{-i tau u})/std(e^{-i tau u}) = K/sigma_A  [covariance form]: |c| = 0.288570; P chi2 0.605 max 0.54 delta 1.1594; W chi2 0.477
+  std(A)/tau: |c| = 0.288464; P chi2 0.616 max 0.55 delta 1.1597; W chi2 0.484
+  |rho|/(h sqrt8) = sqrt(31/360)  [strange formula with h+1]: |c| = 0.293447; P chi2 5.875 max 1.50 delta 1.1431; W chi2 2.697
+  1/|w| at E12 = 1/sqrt12: |c| = 0.288675; P chi2 0.599 max 0.52 delta 1.1590; W chi2 0.472
+  |s_i.s_j|/|s| = 1/(2 sqrt3): |c| = 0.288675; P chi2 0.599 max 0.52 delta 1.1590; W chi2 0.472
+
+=== 8. the second-order term the electron needs, with c0 fixed: h = p (1 + c0 F + c2 F^2), electron on (sqrt2, 2/9) on its Koide branch ===
+  start [0.   0.   0.81] -> c2 = +0.01809-0.00812i, p = 0.77886; chi2 (9 quark + 2 electron at 1e-5) = 747.648; quark part 747.586
+  start [ 0.0022 -0.0021  0.907 ] -> c2 = +0.01161-0.01008i, p = 0.79947; chi2 (9 quark + 2 electron at 1e-5) = 367.736; quark part 367.727
+  start [ 0.0275 -0.0137  0.904 ] -> c2 = +0.01161-0.01008i, p = 0.79947; chi2 (9 quark + 2 electron at 1e-5) = 367.736; quark part 367.727
+  start [-0.01  0.01  0.85] -> c2 = +0.01161-0.01008i, p = 0.79947; chi2 (9 quark + 2 electron at 1e-5) = 367.736; quark part 367.727
+  start [7.00e-04 2.70e-02 7.86e-01] -> c2 = +0.01809-0.00812i, p = 0.77886; chi2 (9 quark + 2 electron at 1e-5) = 747.613; quark part 747.560
+  start [ 0.0269 -0.0113  0.8558] -> c2 = +0.01161-0.01008i, p = 0.79947; chi2 (9 quark + 2 electron at 1e-5) = 367.736; quark part 367.727
+  start [ 0.0197 -0.0054  0.8874] -> c2 = +0.01161-0.01008i, p = 0.79947; chi2 (9 quark + 2 electron at 1e-5) = 367.736; quark part 367.727
+  start [-0.0283  0.0152  0.8845] -> c2 = -0.01370-0.02027i, p = 0.89381; chi2 (9 quark + 2 electron at 1e-5) = 5563.942; quark part 5563.593
+  start [-0.0102  0.0173  0.8258] -> c2 = +0.01809-0.00812i, p = 0.77886; chi2 (9 quark + 2 electron at 1e-5) = 747.624; quark part 747.569
+  start [-0.0028 -0.022   0.8508] -> c2 = +0.01161-0.01008i, p = 0.79947; chi2 (9 quark + 2 electron at 1e-5) = 367.736; quark part 367.727
+  start [-0.0178 -0.0143  0.9376] -> c2 = -0.01340-0.02012i, p = 0.89254; chi2 (9 quark + 2 electron at 1e-5) = 11803.702; quark part 11803.061
+  start [-1.320e-02 -9.000e-04  9.952e-01] -> c2 = +0.01161-0.01008i, p = 0.79947; chi2 (9 quark + 2 electron at 1e-5) = 367.736; quark part 367.727
+best: c2 = 0.01161-0.01008j (|c2| = 0.01538, arg -0.7153), p = 0.79947; chi2 367.736; residuals [-1.09  8.23  1.64  5.42 -0.43 14.72 -4.6   4.93  2.11  0.03 -0.09]
+compare: the second-order terms the readings give: 0 (all linear forms); sinh form +0.0408-0.0087i (with c1 = 0); e^{c0F}: -0.0408+0.0087i = c0^2/2; -c0^2/2 = (1/24) e^{-i tau} = (0.04075615003057525-0.00866298711740664j)
+
+=== 9. lepton mixing on the shared amounts h = 1 + c0 F ===
+charged leptons on (A, delta) = (1.15102, 0.27192): masses ratios [0.00028757 0.05946119] (target [0.00028757 0.05946119])
+  neutrinos dossier (sqrt2, 0.4783): sin^2 theta12 0.9414, theta23 0.0001, theta13 0.00074; nu mass ratios [0.00998 0.16981]
+  neutrinos Koide-like (sqrt2, 2/9): sin^2 theta12 0.9291, theta23 0.0001, theta13 0.00107; nu mass ratios [1.00e-05 5.72e-02]
+  scan over the neutrinos' (A, delta) (36 x 121): nearest to (0.31, 0.55, 0.022): [(np.float64(39.5841), np.float64(1.15), np.float64(-1.0472), np.float64(0.0223), np.float64(0.3664), np.float64(0.0278)), (np.float64(39.5841), np.float64(0.55), np.float64(-1.0472), np.float64(0.0223), np.float64(0.3664), np.float64(0.0278)), (np.float64(39.5841), np.float64(0.8), np.float64(-1.0472), np.float64(0.0223), np.float64(0.3664), np.float64(0.0278))]
+  largest sin^2 theta23 in the scan: 0.3664 ; largest sin^2 theta12: 0.9825 ; largest sin^2 theta13: 0.54479

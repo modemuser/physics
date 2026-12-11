@@ -1,0 +1,73 @@
+\section{A hand-flipping coupling gives the walk Dirac's mass shell}\label{mass-shell}
+
+A mass is a coupling between the walk's two hands, and everything in this section rests on one identity of operators. We state the identity, apply it to the pair of hands to get Dirac's mass shell and his algebra, and then read off what the shell says about speed, inertia and the gap. What the mass angle is, we leave open.
+
+\paragraph{Two hands}
+The walk of the chapter on quantum mechanics and its mirror, the same step with right multiplications in place of left ones, are of opposite hand on their spin-one-half states, and each on its own is massless \mk{CRY-617}.
+
+\paragraph{The identity}
+Let $U$ be an invertible step and $K$ an operator with
+
+\[K^2 = -1, \qquad K\,U = U^{-1} K .\]
+
+For an angle $m$ put $W = (\cos m - \sin m\,K)\,U$. Then $W$ is invertible, with inverse $U^{-1}(\cos m + \sin m\,K)$, and
+
+\[W + W^{-1} = \cos m\,\big(U + U^{-1}\big).\]
+
+This is a theorem; for real matrices with $U$ orthogonal and $K$ skew, $W$ is again orthogonal \mk{CRY-726}. If $W v = e^{i\omega} v$ and $(U + U^{-1})\,v = 2\cos\varphi\,v$, then
+
+\[\cos\omega = \cos m\,\cos\varphi .\]
+
+This is the forward reading, and it is the one proven in Lean \mk{CRY-726}. The converse needs one line, which the record does not contain: if $W v = \lambda v$ then $W^{-1} v = \lambda^{-1} v$, so $\cos m\,(U + U^{-1})\,v = (\lambda + \lambda^{-1})\,v$, and for $\cos m \ne 0$ every eigenvector of $W$ is an eigenvector of $U + U^{-1}$, with $\cos\omega = \cos m\,\cos\varphi$ for $\lambda = e^{i\omega}$. It is not shown in Lean, and it does not hold at $m = \pi/2$.
+
+\paragraph{The coupling on the two hands}
+For the walk, $U = \mathrm{diag}(V_L, V_R)$, with $V_L = V^*$ the walk and $V_R$ its mirror. There is a real orthogonal matrix $T_1$, with entries $3/4$ and $\pm 1/4$ only, that carries the left step into the inverse of the right one, $T_1 V_L T_1^{T} = V_R^{-1}$: the right hand is the left hand run backwards \mk{CRY-623}. Then
+
+\[K = \begin{pmatrix} 0 & -T_1^{T} \\ T_1 & 0 \end{pmatrix} = X Z, \qquad Z = \mathrm{diag}(1, -1),\]
+
+with $X$ the swap of the hands and $Z$ the chirality, satisfies $K^2 = -1$ and $K U = U^{T} K$ \mk{CRY-726}. $K$ flips the hand, as a Dirac mass term does. The pair of hands, $T_1$ and the angle $m$ are given by hand.
+
+Computed on all sixteen bands, the coupled step obeys $\cos\omega = \cos m\,\cos\varphi_j(k)$, where $e^{\pm i\varphi_j(k)}$ are the eigenvalues of the massless step; checked in floating point to $10^{-15}$ and by exact characteristic polynomials at rational momenta \mk{CRY-617}. For small angles this is a lattice form of $E^2 = m^2 + p^2$. It reproduces the law of the published Dirac quantum walk of D'Ariano and Perinotti, and of Bisio, D'Ariano, Perinotti and Tosini, $\cos\omega = n \cdot (\text{massless law})$ with $n^2 + m^2 = 1$ there, which is this law with $n = \cos m$ \cite{dariano2014,bisio2015b}. What is added is that the second walk is the first reversed through an explicit map.
+
+\paragraph{Dirac's algebra}
+On the sixteen components there are three real matrices $\Gamma_a$, built from the left and right quaternion units conjugated by the Grover coin $S_8 = J/4 - 1$, with $\Gamma_a^2 = -1$ and $\Gamma_a\Gamma_b = -\Gamma_b\Gamma_a$ for $a \ne b$. On the spin one half octet, a subspace of dimension eight fixed by the step at rest, $K$ anticommutes with every $\Gamma_a$. Over the complex numbers, with $\gamma^0 = iK$ and $\gamma^a = -K\Gamma_a$,
+
+\[\{\gamma^\mu, \gamma^\nu\} = 2\,\eta^{\mu\nu}, \qquad \eta = \mathrm{diag}(1, -1, -1, -1),\]
+
+on that octet: the Clifford algebra $\mathrm{Cl}(1,3)$ of Dirac's equation, with the mass angle free \mk{CRY-734}. The generator $G = -mK + \sum_a (k_a/2)\,\Gamma_a$ squares there to $-(m^2 + |k|^2/4)$, Dirac's first order operator with light speed one half. On an eigenvector of $W$ that is an eigenvector of $U + U^{T}$ on the band with $\cos 2\varphi = \cos k_x \cos k_y \cos k_z$, the shell is exact in the sine form,
+
+\[\sin^2\omega = \sin^2 m + \cos^2 m\;\frac{1 - \cos k_x \cos k_y \cos k_z}{2},\]
+
+with matching bounds at small $k$ \mk{CRY-734, CRY-088}. The band law for the pair enters as a hypothesis; it is proven for the left step alone.
+
+\paragraph{Spherical Pythagoras}
+The scattering walk has a mass parameter of its own, the frequency $\nu$ of the section on the quantum equations; it and the mass angle $m$ are two independent numbers \mk{CRY-617}: at rest the scattering walk's frequency is $\nu$ exactly, and $\omega^2 = \nu^2 + |k|^2/4$ only up to $\tfrac25\,\varepsilon^4$. Any law of the form $\cos E = \cos\theta\,\cos E_0$, taken as given, is spherical Pythagoras: for $\theta, E_0 \le \varepsilon \le 1$, $|E^2 - (\theta^2 + E_0^2)| \le \tfrac53\,\varepsilon^4$ \mk{CRY-560}. The coupled step's shell has this form in the forward reading, so wherever that reading applies, $\omega^2 = m^2 + \varphi^2$ up to fourth order in the angles.
+
+\paragraph{Speed, inertia and the gap}
+On the shell $\cos w = \cos m\cos q$ the group speed $v = \cos m\sin q/\sin w$ has
+
+\[\cosh\varphi = \frac{\sin w}{\sin m}, \qquad \sinh\varphi = \frac{\sin q}{\tan m} ,\]
+
+so $\cosh\varphi$ is the Lorentz factor of that speed, and $\varphi$ is the height of the map at the modem, along which velocities add (Lean \mk{CRY-1352}). The rate of the walker's own time, $dT/dt = \sin m\cos\varphi_k/\sin w$, is 1 at rest for every $0 < m < \pi$ and nought for $m = 0$; a body at rest at a place of latitude $\theta$ has the far frequency $m\tan^2(\pi/4 - \theta/2) = m\,e^{-2\varphi}$, the mass angle and the latitude being separate variables (Lean \mk{CRY-1286}). For slow waves the kinetic phase is $p^2/2M - p^4/8M^3 + \dots$ with the inertia
+
+\[M = \tan m ,\]
+
+exactly a function of the net's Laplacian, and with a potential applied as a phase per tick the envelope obeys Schrödinger's equation with an explicit remainder (by hand, checked by symbolic algebra; the section on the quantum equations \mk{CRY-2070}). Read through the clock, the potential $V = m(N - 1)$ gives a weight $m$ against the inertia $\tan m$, so a body would fall at $m\cot m$ of Newton's rate; this is a reading \mk{CRY-2070}.
+
+Inside the gap the shell turns from oscillation to decay. With $q = i\kappa$ and $0 \le w < m$,
+
+\[\cosh\kappa = \frac{\cos w}{\cos m} ,\]
+
+the transfer matrix of one step having determinant 1 and trace $2\cos w/\cos m$; across a barrier of widths 2 to 24 the transmission falls from $0.558$ to $4\times10^{-8}$, with a fitted decay of $0.381040$ against $0.381129$ (computed on the walk in one dimension \mk{CRY-1427}). The quarter turn of the momentum that exchanges oscillation and decay is known; the three-dimensional case is not done \mk{CRY-1427}.
+
+\paragraph{The mass angle as momentum inside E8}
+A walk on E12's 1920 light-like roots $n_j + e$, with $e$ a root of E8, has 1918 flat bands and two moving ones (computed to $10^{-15}$):
+
+\[\cos\omega = \Theta(\xi)\;\tfrac14 \sum_j \cos p_j, \qquad \Theta(\xi) = \frac{1}{240}\sum_{e} \cos(\xi\cdot e).\]
+
+This is the scattering walk's law, whose massless form is $\tfrac14\sum_j\cos p_j = \cos a\cos b\cos c$, not the sixteen-component coupled step. Here $\Theta(\xi)$ takes the place of $\cos m$, with $\xi$ a momentum along E8's eight directions \mk{CRY-576}. Reading the mass angle as momentum inside E8, in the manner of Kaluza and Klein, is a reading.
+
+What fixes a body's mass angle is not shown. Nor is the shell in $\omega$ itself, $\omega^2 = m^2 + |k|^2/4$, in Lean. The coupling $K$ acts on all sixteen bands, so the vector bands of the section 'A band of light' get the same mass; restricting it to the spin one half sector is a choice that gives only an approximate shell \mk{CRY-617}.
+
+\paragraph{What is put in, and what is open}
+The pair of hands, the intertwiner $T_1$ and the mass angle $m$ are put in. We read $\nu$ as the mass of the scattering walk, the tick count as the observer's time and the lattice's own time as proper time \mk{CRY-780}. What fixes a body's mass angle is open; so are the shell in $\omega$ itself, in Lean, why the swap's mass should reach only the spin one half bands, since as it stands the vector bands, light among them, get the same mass, and how $m$ and $\nu$ are related.

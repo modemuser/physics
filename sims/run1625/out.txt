@@ -1,0 +1,32 @@
+A_deletions : {'1': {'mark': 2, 'index': 2, 'components': ['D8'], 'comp_nodes': [[0, 2, 3, 4, 5, 6, 7, 8]], 'roots_in_span': 112, 'quotient_invariants': [2]}, '2': {'mark': 3, 'index': 3, 'components': ['A8'], 'comp_nodes': [[0, 1, 3, 4, 5, 6, 7, 8]], 'roots_in_span': 72, 'quotient_invariants': [3]}, '3': {'mark': 4, 'index': 4, 'components': ['A7', 'A1'], 'comp_nodes': [[0, 2, 4, 5, 6, 7, 8], [1]], 'roots_in_span': 58, 'quotient_invariants': [4]}, '4': {'mark': 6, 'index': 6, 'components': ['A5', 'A2', 'A1'], 'comp_nodes': [[0, 5, 6, 7, 8], [1, 3], [2]], 'roots_in_span': 38, 'quotient_invariants': [6]}, '5': {'mark': 5, 'index': 5, 'components': ['A4', 'A4'], 'comp_nodes': [[0, 6, 7, 8], [1, 2, 3, 4]], 'roots_in_span': 40, 'quotient_invariants': [5]}, '6': {'mark': 4, 'index': 4, 'components': ['A3', 'D5'], 'comp_nodes': [[0, 7, 8], [1, 2, 3, 4, 5]], 'roots_in_span': 52, 'quotient_invariants': [4]}, '7': {'mark': 3, 'index': 3, 'components': ['A2', 'E6'], 'comp_nodes': [[0, 8], [1, 2, 3, 4, 5, 6]], 'roots_in_span': 78, 'quotient_invariants': [3]}, '8': {'mark': 2, 'index': 2, 'components': ['A1', 'E7'], 'comp_nodes': [[0], [1, 2, 3, 4, 5, 6, 7]], 'roots_in_span': 128, 'quotient_invariants': [2]}}
+B_table_(Dclass,Aclass):count : {'(0, 0)': 52, '(1, 3)': 64, '(2, 2)': 60, '(3, 1)': 64}
+B_A3_min_vectors : {'1': {'(1, 0, 0)': {'norm': '3/4', 'n_D5_weights': 16, 'D5_labels_B1B3B4B2B5': [(-1, 0, 0, 0, 1), (-1, 0, 1, 0, -1), (-1, 1, -1, 1, 0)]}, '(0, 0, -1)': {'norm': '3/4', 'n_D5_weights': 16, 'D5_labels_B1B3B4B2B5': [(-1, 0, 0, 0, 1), (-1, 0, 1, 0, -1), (-1, 1, -1, 1, 0)]}, '(0, -1, 1)': {'norm': '3/4', 'n_D5_weights': 16, 'D5_labels_B1B3B4B2B5': [(-1, 0, 0, 0, 1), (-1, 0, 1, 0, -1), (-1, 1, -1, 1, 0)]}, '(-1, 1, 0)': {'norm': '3/4', 'n_D5_weights': 16, 'D5_labels_B1B3B4B2B5': [(-1, 0, 0, 0, 1), (-1, 0, 1, 0, -1), (-1, 1, -1, 1, 0)]}}, '3': {'(1, -1, 0)': {'norm': '3/4', 'n_D5_weights': 16, 'D5_labels_B1B3B4B2B5': [(-1, 0, 0, 1, 0), (-1, 0, 1, -1, 0), (-1, 1, -1, 0, 1)]}, '(0, 1, -1)': {'norm': '3/4', 'n_D5_weights': 16, 'D5_labels_B1B3B4B2B5': [(-1, 0, 0, 1, 0), (-1, 0, 1, -1, 0), (-1, 1, -1, 0, 1)]}, '(0, 0, 1)': {'norm': '3/4', 'n_D5_weights': 16, 'D5_labels_B1B3B4B2B5': [(-1, 0, 0, 1, 0), (-1, 0, 1, -1, 0), (-1, 1, -1, 0, 1)]}, '(-1, 0, 0)': {'norm': '3/4', 'n_D5_weights': 16, 'D5_labels_B1B3B4B2B5': [(-1, 0, 0, 1, 0), (-1, 0, 1, -1, 0), (-1, 1, -1, 0, 1)]}}}
+B_class_counts_A3_minvecs : {'1': 4, '3': 4, '2': 6, '0': 0}
+B_distinct_D5_weights_class1_class3 : (16, 16)
+B_no_s3 : 64
+B_glue_pairs : [(0, 0), (1, 3), (2, 2), (3, 1)]
+C_isometry_tests_roots_mapped_to_roots_of_240 : {'id_D5 + id_A3': 240, 'id_D5 + (-1)_A3': 112, 'sigma_D5 + id_A3': 112, 'sigma_D5 + (-1)_A3': 240, 'sigma_D5 + sigma_A3': 240, 'id_D5 + sigma_A3': 112, '-1_D5 + -1_A3 (= -1)': 240}
+D_m_in_Q12 : [False, False, False, False]
+D_w_over_2_in_Q12 : False
+D_w_over_4_in_Q12 : False
+D_n_i : [{'t': '1', 'web_class': 1}, {'t': '1', 'web_class': 1}, {'t': '1', 'web_class': 1}, {'t': '1', 'web_class': 1}]
+D_m_i : [{'t': '1', 'web_class': 3}, {'t': '1', 'web_class': 3}, {'t': '1', 'web_class': 3}, {'t': '1', 'web_class': 3}]
+D_minus_n_i : [{'t': '-1', 'web_class': 3}, {'t': '-1', 'web_class': 3}, {'t': '-1', 'web_class': 3}, {'t': '-1', 'web_class': 3}]
+D_glue_t_equals_class_on_generators : True
+D_s_i_gram : [['3/4', '-1/4', '-1/4', '-1/4'], ['-1/4', '3/4', '-1/4', '-1/4'], ['-1/4', '-1/4', '3/4', '-1/4'], ['-1/4', '-1/4', '-1/4', '3/4']]
+D_sum_s_i_zero : True
+E_index_Q12_over_D5_A3int_A3web_Zw : 16
+E_orthogonality : {'D5_A3int': True, 'A3int_A3web': True, 'D5_A3web': True, 'A3int_w': True, 'web_w': True, 'D5_w': True}
+E_A3int_class1_norm : 3/4
+F_table_(r.B1,r.B2):count : {'(-2, 0)': 1, '(-1, -1)': 12, '(-1, 0)': 32, '(-1, 1)': 12, '(0, -2)': 1, '(0, -1)': 32, '(0, 0)': 60, '(0, 1)': 32, '(0, 2)': 1, '(1, -1)': 12, '(1, 0)': 32, '(1, 1)': 12, '(2, 0)': 1}
+F_D6_roots : 60
+F_D6_gram_det : 4
+F_D6_rank : 6
+F_cosets_by_parity_of_(r.B1,r.B2) : {'(0, 0)': 1, '(0, 1)': 1, '(1, 1)': 1, '(1, 0)': 1}
+F_disjoint_spinor_classes : [0, 0, 0]
+F_D6_class_of_(1,0)_is_one_coset : True
+F_cosets_00 : 1
+F_swap_word_len : 8
+F_swap_word_reversed_B_indices : [3, 4, 1, 3, 2, 4, 1, 3]
+F_swap_maps_(odd,0)_roots_to : [(0, 1)]
+F_swap_sends_coset_of_(1,0)_to_coset_of_(0,1) : True

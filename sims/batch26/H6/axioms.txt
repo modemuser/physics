@@ -1,0 +1,2 @@
+'Physics.Attach.Batch26.TwoNinths.two_ninths_identity_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.TwoNinths.two_ninths_fixed_and_orth' depends on axioms: [propext, Classical.choice, Quot.sound]

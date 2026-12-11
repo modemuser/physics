@@ -1,0 +1,1303 @@
+{
+ "run": 1360,
+ "checks": {
+  "counts": {
+   "roots": 240,
+   "first4": 24,
+   "blind4": 24
+  },
+  "units_orth": true,
+  "profile_rOne": {
+   "-2": 1,
+   "-1": 56,
+   "0": 126,
+   "1": 56,
+   "2": 1
+  },
+  "profile_rOne_in_four": {
+   "-2": 1,
+   "-1": 8,
+   "0": 6,
+   "1": 8,
+   "2": 1
+  },
+  "arms_count": 8,
+  "arm_quads_hub": 2,
+  "arm_quads_hub_note": "orthogonal arm 4-sets with 2 rOne + sum = 0",
+  "steps8_are_pm_rI_rJ_rK": true
+ },
+ "singles_pure_shift": {},
+ "turn_powers_pure_shift": {
+  "Turn8": [
+   [
+    30,
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    0,
+    "zero"
+   ],
+   [
+    60,
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    0,
+    "zero"
+   ]
+  ],
+  "Turn9": [
+   [
+    30,
+    [
+     -7,
+     -9,
+     -12,
+     -15,
+     -10,
+     -6,
+     -3,
+     -1
+    ],
+    30,
+    "outside four"
+   ],
+   [
+    60,
+    [
+     -14,
+     -18,
+     -24,
+     -30,
+     -20,
+     -12,
+     -6,
+     -2
+    ],
+    120,
+    "outside four"
+   ]
+  ]
+ },
+ "composite_shifts_summary": [
+  {
+   "first_then": "A@0 after... = A@0 o A@0",
+   "n_pairs_shift": 8,
+   "classes": {
+    "zero": 8
+   },
+   "norms": {
+    "0": 8
+   },
+   "distinct_vectors": 1,
+   "rank_of_vectors": 0
+  },
+  {
+   "first_then": "A@1 after... = A@0 o A@1",
+   "n_pairs_shift": 8,
+   "classes": {
+    "four, outside three": 8
+   },
+   "norms": {
+    "2": 8
+   },
+   "distinct_vectors": 8,
+   "rank_of_vectors": 4
+  },
+  {
+   "first_then": "N@0 after... = A@0 o N@0",
+   "n_pairs_shift": 8,
+   "classes": {
+    "zero": 8
+   },
+   "norms": {
+    "0": 8
+   },
+   "distinct_vectors": 1,
+   "rank_of_vectors": 0
+  },
+  {
+   "first_then": "N@1 after... = A@0 o N@1",
+   "n_pairs_shift": 8,
+   "classes": {
+    "four, outside three": 8
+   },
+   "norms": {
+    "2": 8
+   },
+   "distinct_vectors": 8,
+   "rank_of_vectors": 4
+  },
+  {
+   "first_then": "A@0 after... = A@1 o A@0",
+   "n_pairs_shift": 8,
+   "classes": {
+    "four, outside three": 8
+   },
+   "norms": {
+    "2": 8
+   },
+   "distinct_vectors": 8,
+   "rank_of_vectors": 4
+  },
+  {
+   "first_then": "A@1 after... = A@1 o A@1",
+   "n_pairs_shift": 8,
+   "classes": {
+    "zero": 8
+   },
+   "norms": {
+    "0": 8
+   },
+   "distinct_vectors": 1,
+   "rank_of_vectors": 0
+  },
+  {
+   "first_then": "N@0 after... = A@1 o N@0",
+   "n_pairs_shift": 8,
+   "classes": {
+    "four, outside three": 8
+   },
+   "norms": {
+    "2": 8
+   },
+   "distinct_vectors": 8,
+   "rank_of_vectors": 4
+  },
+  {
+   "first_then": "N@1 after... = A@1 o N@1",
+   "n_pairs_shift": 8,
+   "classes": {
+    "four, outside three": 8
+   },
+   "norms": {
+    "8": 8
+   },
+   "distinct_vectors": 8,
+   "rank_of_vectors": 4
+  },
+  {
+   "first_then": "H0 after... = H0 o H0",
+   "n_pairs_shift": 1,
+   "classes": {
+    "zero": 1
+   },
+   "norms": {
+    "0": 1
+   },
+   "distinct_vectors": 1,
+   "rank_of_vectors": 0
+  },
+  {
+   "first_then": "H1 after... = H0 o H1",
+   "n_pairs_shift": 1,
+   "classes": {
+    "four, outside three": 1
+   },
+   "norms": {
+    "8": 1
+   },
+   "distinct_vectors": 1,
+   "rank_of_vectors": 1
+  },
+  {
+   "first_then": "H0 after... = H1 o H0",
+   "n_pairs_shift": 1,
+   "classes": {
+    "four, outside three": 1
+   },
+   "norms": {
+    "8": 1
+   },
+   "distinct_vectors": 1,
+   "rank_of_vectors": 1
+  },
+  {
+   "first_then": "H1 after... = H1 o H1",
+   "n_pairs_shift": 1,
+   "classes": {
+    "zero": 1
+   },
+   "norms": {
+    "0": 1
+   },
+   "distinct_vectors": 1,
+   "rank_of_vectors": 0
+  },
+  {
+   "first_then": "A@0 after... = N@0 o A@0",
+   "n_pairs_shift": 8,
+   "classes": {
+    "zero": 8
+   },
+   "norms": {
+    "0": 8
+   },
+   "distinct_vectors": 1,
+   "rank_of_vectors": 0
+  },
+  {
+   "first_then": "A@1 after... = N@0 o A@1",
+   "n_pairs_shift": 8,
+   "classes": {
+    "four, outside three": 8
+   },
+   "norms": {
+    "2": 8
+   },
+   "distinct_vectors": 8,
+   "rank_of_vectors": 4
+  },
+  {
+   "first_then": "N@0 after... = N@0 o N@0",
+   "n_pairs_shift": 8,
+   "classes": {
+    "zero": 8
+   },
+   "norms": {
+    "0": 8
+   },
+   "distinct_vectors": 1,
+   "rank_of_vectors": 0
+  },
+  {
+   "first_then": "N@1 after... = N@0 o N@1",
+   "n_pairs_shift": 8,
+   "classes": {
+    "four, outside three": 8
+   },
+   "norms": {
+    "2": 8
+   },
+   "distinct_vectors": 8,
+   "rank_of_vectors": 4
+  },
+  {
+   "first_then": "A@0 after... = N@1 o A@0",
+   "n_pairs_shift": 8,
+   "classes": {
+    "four, outside three": 8
+   },
+   "norms": {
+    "2": 8
+   },
+   "distinct_vectors": 8,
+   "rank_of_vectors": 4
+  },
+  {
+   "first_then": "A@1 after... = N@1 o A@1",
+   "n_pairs_shift": 8,
+   "classes": {
+    "four, outside three": 8
+   },
+   "norms": {
+    "8": 8
+   },
+   "distinct_vectors": 8,
+   "rank_of_vectors": 4
+  },
+  {
+   "first_then": "N@0 after... = N@1 o N@0",
+   "n_pairs_shift": 8,
+   "classes": {
+    "four, outside three": 8
+   },
+   "norms": {
+    "2": 8
+   },
+   "distinct_vectors": 8,
+   "rank_of_vectors": 4
+  },
+  {
+   "first_then": "N@1 after... = N@1 o N@1",
+   "n_pairs_shift": 8,
+   "classes": {
+    "zero": 8
+   },
+   "norms": {
+    "0": 8
+   },
+   "distinct_vectors": 1,
+   "rank_of_vectors": 0
+  },
+  {
+   "first_then": "R0 after... = R0 o R0",
+   "n_pairs_shift": 1,
+   "classes": {
+    "zero": 1
+   },
+   "norms": {
+    "0": 1
+   },
+   "distinct_vectors": 1,
+   "rank_of_vectors": 0
+  },
+  {
+   "first_then": "R1 after... = R0 o R1",
+   "n_pairs_shift": 1,
+   "classes": {
+    "outside four": 1
+   },
+   "norms": {
+    "2": 1
+   },
+   "distinct_vectors": 1,
+   "rank_of_vectors": 1
+  },
+  {
+   "first_then": "R0 after... = R1 o R0",
+   "n_pairs_shift": 1,
+   "classes": {
+    "outside four": 1
+   },
+   "norms": {
+    "2": 1
+   },
+   "distinct_vectors": 1,
+   "rank_of_vectors": 1
+  },
+  {
+   "first_then": "R1 after... = R1 o R1",
+   "n_pairs_shift": 1,
+   "classes": {
+    "zero": 1
+   },
+   "norms": {
+    "0": 1
+   },
+   "distinct_vectors": 1,
+   "rank_of_vectors": 0
+  }
+ ],
+ "n_composite_pairs": 1444,
+ "n_composite_pure_shift": 136,
+ "detail": {
+  "R1 o R0": {
+   "beta": [
+    1,
+    3,
+    3,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "norm": 2,
+   "class": "outside four"
+  },
+  "R0 o R1": {
+   "beta": [
+    -1,
+    -3,
+    -3,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1
+   ],
+   "norm": 2,
+   "class": "outside four"
+  },
+  "H1 o H0": {
+   "beta": [
+    0,
+    -2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "norm": 8,
+   "class": "four, outside three"
+  },
+  "H0 o H1": {
+   "beta": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "norm": 8,
+   "class": "four, outside three"
+  },
+  "A0@1 o A0@0": {
+   "beta": [
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "norm": 2,
+   "class": "four, outside three"
+  },
+  "A0@0 o A0@1": {
+   "beta": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "norm": 2,
+   "class": "four, outside three"
+  },
+  "H1 alone shift?": null,
+  "H1 o H1": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "rule_rho": [
+   1,
+   3,
+   3,
+   5,
+   4,
+   3,
+   2,
+   1
+  ],
+  "rho_class": "outside four",
+  "pair_rho_rOne": 1,
+  "minus_2rOne_arm_sum": [
+   0,
+   -2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "two_different_arms_pure_shift_pairs": 0,
+ "same_arm_two_frames": {
+  "count": 16,
+  "vectors_are_arms_or_minus": true
+ },
+ "same_neighbour_two_frames": {
+  "count": 16,
+  "classes": {
+   "four, outside three": 16
+  }
+ },
+ "composite_shift_counts_by_family_and_class": [
+  {
+   "family_a": "arm",
+   "family_b": "arm",
+   "class": "four, outside three",
+   "count": 16
+  },
+  {
+   "family_a": "arm",
+   "family_b": "arm",
+   "class": "zero",
+   "count": 16
+  },
+  {
+   "family_a": "arm",
+   "family_b": "nbr",
+   "class": "four, outside three",
+   "count": 24
+  },
+  {
+   "family_a": "arm",
+   "family_b": "nbr",
+   "class": "zero",
+   "count": 8
+  },
+  {
+   "family_a": "hub",
+   "family_b": "hub",
+   "class": "four, outside three",
+   "count": 2
+  },
+  {
+   "family_a": "hub",
+   "family_b": "hub",
+   "class": "zero",
+   "count": 2
+  },
+  {
+   "family_a": "nbr",
+   "family_b": "arm",
+   "class": "four, outside three",
+   "count": 24
+  },
+  {
+   "family_a": "nbr",
+   "family_b": "arm",
+   "class": "zero",
+   "count": 8
+  },
+  {
+   "family_a": "nbr",
+   "family_b": "nbr",
+   "class": "four, outside three",
+   "count": 16
+  },
+  {
+   "family_a": "nbr",
+   "family_b": "nbr",
+   "class": "zero",
+   "count": 16
+  },
+  {
+   "family_a": "rule",
+   "family_b": "rule",
+   "class": "outside four",
+   "count": 2
+  },
+  {
+   "family_a": "rule",
+   "family_b": "rule",
+   "class": "zero",
+   "count": 2
+  }
+ ],
+ "group_rule_conjugates": {
+  "conjugation_matrix_check": true,
+  "orbit_size": 8,
+  "rank": 5,
+  "rule_apart_beta": [
+   1,
+   3,
+   3,
+   5,
+   4,
+   3,
+   2,
+   1
+  ],
+  "lattice_basis_hnf": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    2,
+    1
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  ],
+  "orbit_rank_in_Q4_part": null,
+  "orbit_in_four": false,
+  "orbit_in_three": false,
+  "orbit_pair_with_rOne": {
+   "-1": 2,
+   "1": 2,
+   "0": 4
+  },
+  "difference_lattice_rank": 4,
+  "difference_lattice_in_four": true
+ },
+ "lattices": {
+  "four_roots": {
+   "rank": 4,
+   "count_generators": 24
+  },
+  "eight_arms": {
+   "rank": 4,
+   "equals_four_lattice": true
+  },
+  "arm_differences": {
+   "distinct": 27,
+   "rank": 3,
+   "equals_Z3_cubic": true,
+   "index_in_Z3": "1",
+   "contains_steps": true
+  },
+  "eight_steps_lattice": {
+   "rank": 3,
+   "index_in_Z3": "4",
+   "is_bcc_parity": true,
+   "bcc_equals_parity_class": true
+  },
+  "twice_projection_of_four": {
+   "equals_steps_lattice": true,
+   "distinct_points": 15
+  },
+  "projection_of_four_by_halves": [
+   [
+    "-1",
+    "0",
+    "0"
+   ],
+   [
+    "-1/2",
+    "-1/2",
+    "-1/2"
+   ],
+   [
+    "-1/2",
+    "-1/2",
+    "1/2"
+   ]
+  ],
+  "four_roots_keeping_rOne_frame": {
+   "count": 6,
+   "lattice_equals_Z3": true
+  },
+  "four_lattice_cap_rOne_perp_equals_Z3": true,
+  "frame_move_of_rOne_under_four_shifts": [
+   -2,
+   -1,
+   0,
+   1,
+   2
+  ]
+ },
+ "arm_differences_by_pairing": {
+  "-1": {
+   "count": 8,
+   "classes": {
+    "three(Z3-cubic)+bcc": 8
+   },
+   "norms": {
+    "6": 8
+   },
+   "lattice_rank": 3
+  },
+  "0": {
+   "count": 12,
+   "classes": {
+    "three(Z3-cubic)+notbcc": 12
+   },
+   "norms": {
+    "4": 12
+   },
+   "lattice_rank": 3
+  },
+  "1": {
+   "count": 6,
+   "classes": {
+    "three(Z3-cubic)+notbcc": 6
+   },
+   "norms": {
+    "2": 6
+   },
+   "lattice_rank": 3
+  },
+  "meeting_pairs_equal_the_8_steps": true
+ },
+ "neighbour_then_back": {
+  "distinct_vectors": 27,
+  "lattice_equals_Z3": true,
+  "finer_than_steps_by_index": "4"
+ },
+ "selection_candidates": [
+  {
+   "property": "all 240 root shifts",
+   "count": 240,
+   "rank": 8,
+   "all_in_four": false,
+   "all_in_three": false
+  },
+  {
+   "property": "root shifts keeping rOne's frame (pair 0 with rOne)",
+   "count": 126,
+   "rank": 7,
+   "all_in_four": false,
+   "all_in_three": false
+  },
+  {
+   "property": "root shifts lying in the four",
+   "count": 24,
+   "rank": 4,
+   "all_in_four": true,
+   "all_in_three": false
+  },
+  {
+   "property": "root shifts in the four keeping rOne",
+   "count": 6,
+   "rank": 3,
+   "all_in_four": true,
+   "all_in_three": true,
+   "lattice_index_in_Z3": "1",
+   "equals_8_steps_set": false,
+   "lattice_is_bcc": false
+  },
+  {
+   "property": "56 meeting roots of rOne (hops), as shifts",
+   "count": 56,
+   "rank": 8,
+   "all_in_four": false,
+   "all_in_three": false
+  },
+  {
+   "property": "hop then back by another hop (a - a'), a, a' among 56 meeting roots of rOne",
+   "count": 939,
+   "rank": 7,
+   "all_in_four": false,
+   "all_in_three": false
+  },
+  {
+   "property": "... with a, a' meeting each other (pair -1)",
+   "count": 56,
+   "rank": 7,
+   "all_in_four": false,
+   "all_in_three": false
+  },
+  {
+   "property": "... a, a' in the four (the 8 arms): all differences",
+   "count": 27,
+   "rank": 3,
+   "all_in_four": true,
+   "all_in_three": true,
+   "lattice_index_in_Z3": "1",
+   "equals_8_steps_set": false,
+   "lattice_is_bcc": false
+  },
+  {
+   "property": "... a, a' in the four and meeting each other",
+   "count": 8,
+   "rank": 3,
+   "all_in_four": true,
+   "all_in_three": true,
+   "lattice_index_in_Z3": "4",
+   "equals_8_steps_set": true,
+   "lattice_is_bcc": true
+  },
+  {
+   "property": "... a, a' in the four, pair +1 (the axes)",
+   "count": 6,
+   "rank": 3,
+   "all_in_four": true,
+   "all_in_three": true,
+   "lattice_index_in_Z3": "1",
+   "equals_8_steps_set": false,
+   "lattice_is_bcc": false
+  },
+  {
+   "property": "... a, a' in the four, pair 0 (plane diagonals)",
+   "count": 12,
+   "rank": 3,
+   "all_in_four": true,
+   "all_in_three": true,
+   "lattice_index_in_Z3": "2",
+   "equals_8_steps_set": false,
+   "lattice_is_bcc": false
+  },
+  {
+   "property": "sums of two root shifts, anywhere, keeping rOne's frame",
+   "count": 3081,
+   "rank": 7,
+   "all_in_four": false,
+   "all_in_three": false
+  },
+  {
+   "property": "sums of two roots of the four, keeping rOne's frame",
+   "count": 33,
+   "rank": 3,
+   "all_in_four": true,
+   "all_in_three": true,
+   "lattice_index_in_Z3": "1",
+   "equals_8_steps_set": false,
+   "lattice_is_bcc": false
+  },
+  {
+   "property": "sums of two roots of the four, keeping rOne, of norm 6",
+   "count": 8,
+   "rank": 3,
+   "all_in_four": true,
+   "all_in_three": true,
+   "lattice_index_in_Z3": "4",
+   "equals_8_steps_set": true,
+   "lattice_is_bcc": true
+  },
+  {
+   "property": "sums of two roots pairing +1 (not meeting), anywhere in E8, keeping rOne",
+   "count": 2072,
+   "rank": 7,
+   "all_in_four": false,
+   "all_in_three": false
+  },
+  {
+   "property": "... same, and lying in the four",
+   "count": 8,
+   "rank": 3,
+   "all_in_four": true,
+   "all_in_three": true,
+   "lattice_index_in_Z3": "4",
+   "equals_8_steps_set": true,
+   "lattice_is_bcc": true
+  },
+  {
+   "property": "lattice vectors of norm 6, in the four, orthogonal to rOne",
+   "count": 8,
+   "rank": 3,
+   "all_in_four": true,
+   "all_in_three": true,
+   "lattice_index_in_Z3": "4",
+   "equals_8_steps_set": true,
+   "lattice_is_bcc": true
+  },
+  {
+   "property": "D4 lattice vectors (sums of up to 4 roots) of norm 6 orthogonal to rOne",
+   "count": 8,
+   "rank": 3,
+   "all_in_four": true,
+   "all_in_three": true,
+   "lattice_index_in_Z3": "4",
+   "equals_8_steps_set": true,
+   "lattice_is_bcc": true
+  }
+ ],
+ "stabiliser_statement": "by hand: a property that uses only rOne and the E8 pairing is invariant under W(E7), the stabiliser of rOne, whose rank 7 action on rOne-perp has no invariant proper subspace; sets selected that way have rank 7 (computed for the properties above) or are empty",
+ "all_24_places_first_four": [
+  {
+   "meeting,perp,perp_rank,steps,steps=pm axes,diff_rank,meeting_diffs=steps,cubic,bcc": [
+    8,
+    6,
+    3,
+    8,
+    true,
+    3,
+    true,
+    true,
+    true
+   ],
+   "places": 24
+  }
+ ],
+ "all_24_places_second_four": [
+  {
+   "meeting,perp,perp_rank,steps,steps=pm axes,diff_rank,meeting_diffs=steps,cubic,bcc": [
+    8,
+    6,
+    3,
+    8,
+    true,
+    3,
+    true,
+    true,
+    true
+   ],
+   "places": 24
+  }
+ ],
+ "second_four_and_first": [
+  {
+   "label": "first four, place rOne (control)",
+   "place": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "four_size": 24,
+   "pair_profile_in_four": {
+    "-2": 1,
+    "-1": 8,
+    "0": 6,
+    "1": 8,
+    "2": 1
+   },
+   "meeting_roots_in_four": 8,
+   "perp_roots_in_four": 6,
+   "perp_rank": 3,
+   "perp_mutually_orthogonal_axes": null,
+   "axes": [
+    [
+     0,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     -1,
+     -2,
+     -1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     -1,
+     0,
+     0,
+     0
+    ]
+   ],
+   "steps_count": 8,
+   "steps_are_pm_sum_of_axes": true,
+   "steps_in_Q_span_of_axes": true,
+   "arm_differences_rank": 3,
+   "meeting_arm_differences_equal_steps": true,
+   "meeting_arm_differences_rank": 3,
+   "root_shifts_keeping_place_in_four_rank": 3,
+   "all_E8_root_shifts_keeping_place": 126,
+   "steps_norm": [
+    6
+   ],
+   "arm_diff_lattice_is_cubic_in_axes": true,
+   "steps_lattice_is_bcc_in_axes": true
+  },
+  {
+   "label": "second four, place (-2, -2, -3, -4, -3, -2, -1, 0)",
+   "place": [
+    -2,
+    -2,
+    -3,
+    -4,
+    -3,
+    -2,
+    -1,
+    0
+   ],
+   "four_size": 24,
+   "pair_profile_in_four": {
+    "-2": 1,
+    "-1": 8,
+    "0": 6,
+    "1": 8,
+    "2": 1
+   },
+   "meeting_roots_in_four": 8,
+   "perp_roots_in_four": 6,
+   "perp_rank": 3,
+   "perp_mutually_orthogonal_axes": null,
+   "axes": [
+    [
+     0,
+     -1,
+     -1,
+     -2,
+     -2,
+     -2,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     0
+    ],
+    [
+     -2,
+     -3,
+     -4,
+     -6,
+     -5,
+     -4,
+     -3,
+     -2
+    ]
+   ],
+   "steps_count": 8,
+   "steps_are_pm_sum_of_axes": true,
+   "steps_in_Q_span_of_axes": true,
+   "arm_differences_rank": 3,
+   "meeting_arm_differences_equal_steps": true,
+   "meeting_arm_differences_rank": 3,
+   "root_shifts_keeping_place_in_four_rank": 3,
+   "all_E8_root_shifts_keeping_place": 126,
+   "steps_norm": [
+    6
+   ],
+   "arm_diff_lattice_is_cubic_in_axes": true,
+   "steps_lattice_is_bcc_in_axes": true
+  }
+ ],
+ "outside_count": 192,
+ "outside_with_its_own_four": {
+  "label": "D4 through (-1, 0, 0, 0, 0, 0, 0, 0)",
+  "place": [
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "four_size": 24,
+  "pair_profile_in_four": {
+   "-2": 1,
+   "-1": 8,
+   "0": 6,
+   "1": 8,
+   "2": 1
+  },
+  "meeting_roots_in_four": 8,
+  "perp_roots_in_four": 6,
+  "perp_rank": 3,
+  "perp_mutually_orthogonal_axes": null,
+  "axes": [
+   [
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    -1,
+    -1,
+    -2,
+    -2,
+    -1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    -1,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    0
+   ]
+  ],
+  "steps_count": 8,
+  "steps_are_pm_sum_of_axes": true,
+  "steps_in_Q_span_of_axes": true,
+  "arm_differences_rank": 3,
+  "meeting_arm_differences_equal_steps": true,
+  "meeting_arm_differences_rank": 3,
+  "root_shifts_keeping_place_in_four_rank": 3,
+  "all_E8_root_shifts_keeping_place": 126,
+  "steps_norm": [
+   6
+  ],
+  "arm_diff_lattice_is_cubic_in_axes": true,
+  "steps_lattice_is_bcc_in_axes": true,
+  "note": "any D4 through the place: same table as the first four (computed for this one four)"
+ },
+ "outside_classes_vs_the_two_fours": [
+  {
+   "perp_in_first(count,rank)": [
+    12,
+    3
+   ],
+   "perp_in_second(count,rank)": [
+    12,
+    3
+   ],
+   "meeting_in_first": 6,
+   "meeting_in_second": 6,
+   "profile_first": [
+    [
+     -1,
+     6
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "profile_second": [
+    [
+     -1,
+     6
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "places": 192
+  }
+ ],
+ "outside_first_four_meeting_diff_rank": [
+  {
+   "meeting_roots_in_first_four": 6,
+   "rank_of_their_differences": 3,
+   "perp_roots_in_first_four": 12,
+   "perp_rank": 3,
+   "places": 192
+  }
+ ],
+ "rho_vs_fours": {
+  "profile_first": {
+   "-1": 6,
+   "0": 12,
+   "1": 6
+  },
+  "profile_second": {
+   "-1": 6,
+   "0": 12,
+   "1": 6
+  },
+  "perp_first_rank": 3,
+  "perp_second_rank": 3
+ },
+ "outside_first_four_detail": [
+  {
+   "gram_of_perp_roots_per_root": [
+    [
+     [
+      [
+       [
+        -2,
+        1
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      12
+     ]
+    ]
+   ],
+   "meeting_roots": 6,
+   "difference_vectors": 18,
+   "difference_rank": 3,
+   "difference_norms": [
+    [
+     2,
+     12
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "meeting_pair_differences": 0,
+   "meeting_pair_diff_rank": 0,
+   "meeting_pair_diff_norms": [],
+   "pairings_among_the_meeting_roots": [
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     24
+    ]
+   ],
+   "difference_lattice_equals_perp_root_lattice": true,
+   "perp_lattice_rank": 3,
+   "places": 192
+  }
+ ],
+ "fours_through_rOne": {
+  "orthogonal_triples_of_meeting_roots": 2520,
+  "distinct_fours_containing_rOne": 315,
+  "first_four_is_one_of_them": true,
+  "second_four_among_them": false,
+  "reading": "the three is the 3 orthogonal roots of one such four; E8 plus rOne alone leave this many fours, so the 3 is chosen by naming the four"
+ }
+}

@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""Gate 5 & Section 6: Forbidden-word scan and no measured-value comparison in src/lean/Physics/.
+
+What is scanned is what git would publish, never a folder skipped by its name:
+  * with a `.git`: every tracked path plus every untracked path git does not ignore (`git ls-files -co
+    --exclude-standard`), that is, what `git add .` would take;
+  * without one: the tree, minus what `.gitignore` ignores, and `.gitignore` must exist and ignore `private/`,
+    `tools/migrate/`, `.lake/` and `CLAUDE.local.md`.
+It FAILS if any such path lies under `private/` or `tools/migrate/`, or is `CLAUDE.local.md` (they hold the owner's
+wording, private file names and the pre-scrub originals).
+The built web site, `site/` (ignored by git, published by GitHub Pages; tools/build_site.sh), is scanned too when it
+exists: a page there is judged by its path inside the site (`site/note.html` as `note.html`). `one-map.html`'s
+embedded data (gzip, base64) is decoded and scanned too.
+Implements the explicit allow-list from REVIEW-1.md Point 2 & Addendum:
+  1. Physics/math terms: "Thomas precession", "Thomas-Wigner", "Thomas-Fermi", "Thomas's rule",
+     and bibliographic author names in spine/refs.json.
+  2. Paper byline & licences: "Thomas Misera" in the four papers (note, letter, article, book: .tex and .html; questions),
+     the spine (spine/_front.md, spine.html, paper/spine.tex), LICENSE, LICENSE-text and NOTICE.
+  3. README AI-disclosure section: "Claude" and "Gemini" inside `## How this was made` of README.md.
+  4. The private companion's root file name (`CLAUDE.local.md`) inside the CI guard that refuses to
+     track it (`.github/workflows/ci.yml`, `tools/check.sh`).
+
+Exit 0 if clean, exit 1 if any hit is found.
+"""
+import base64
+import fnmatch
+import gzip
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BINARY_EXTS = {
+    ".npz", ".npy", ".pdf", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".woff", ".woff2",
+    ".pyc", ".pyo", ".olean", ".ilean", ".trace", ".c", ".o", ".so", ".dylib", ".a", ".ds_store",
+}
+
+_CI_TOKENS = [
+    "the" + "one",
+    "the-" + "one",
+    "cla" + "ude",
+    "gem" + "ini",
+    r"night\s*\d+",
+    r"strange\s+coils",
+    r"deep\s+questions",
+    "to" + "m",
+    "tho" + "mas",
+    "mis" + "era",
+    "co-auth" + "ored",
+    "ho" + "ok",          # the note's old name (until 10 Dec); git hooks and the hook formula are allowed below
+    "core\\s+pa" + "per",   # the article's old name (until 10 Dec)
+]
+_CS_TOKENS = [
+    r"The\s+" + "One",
+]
+
+FORB_CI_RE = re.compile(
+    r"\b(?:" + "|".join(_CI_TOKENS) + r")\b"
+    r"|night_?\d+"                       # also inside identifiers (bridge_night19): REVIEW-3 finding 12
+    r"|assist" + r"ant\.ai"              # a mechanically scrubbed artifact host
+    r"|(?<![\w~)\]])~/[\w.]"               # a home path (~/dev/...), not math such as K~/sqrt3
+    r"|/Us" + r"ers/"
+    r"|-Us" + r"ers-"
+    r"|(?<![A-Za-z0-9_])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(?:org|com|net|edu|de|io|uk)\b",
+    re.I,
+)
+FORB_CS_RE = re.compile(r"\b(?:" + "|".join(_CS_TOKENS) + r")\b")
+
+# Allow-listed physics/math phrases (case-insensitive)
+ALLOW_PHRASES_RE = re.compile(
+    r"\bThomas\s+precession\b|\bThomas\s*(?:-|‐|‑|–|—|--|---|\\textendash\s*|&ndash;|&#8211;)\s*(?:Wigner|Fermi)\b"
+    r"|\bThomas(?:'s|’s)\s+rule\b"
+    r"|\bhook[\s-]+(?:formula|length)\b|\bpre-push\s+hook\b|\b(?:git|pre-push)\s+hooks?\b|\bhooks/|\binstall_hooks\b|\.git/hooks\b"
+    ,
+    re.I,
+)
+BYLINE_FILES = {
+    "spine/_front.md", "spine.html", "paper/spine.tex",
+    "paper/note.tex", "paper/letter.tex", "paper/article.tex", "paper/book.tex", "paper/questions.tex",
+    "note.html", "letter.html", "article.html", "article-illustrated.html", "book.html", "questions.html",
+    "index.html",   # the site's front page: a copy of note.html (tools/build_site.sh)
+    "LICENSE", "LICENSE-text", "NOTICE",
+}
+# Files that may carry the one thanks sentence of the papers (exactly THANKS_SENTENCE_RE)
+THANKS_FILES = {
+    "paper/note.tex", "paper/letter.tex", "paper/article.tex", "paper/book.tex", "paper/book/front.tex",
+    "note.html", "letter.html", "article.html", "article-illustrated.html", "book.html", "index.html",
+    "paper/questions.tex", "questions.html",
+    "spine/_front.md", "spine.html", "paper/spine.tex",
+}
+# Must be ignored (and never tracked): the companion, the migration program, the local entry point, the build
+MUST_IGNORE = ("private/", "tools/migrate/", ".lake/", "CLAUDE.local.md")
+PRIVATE_PREFIXES = ("private/", "tools/migrate/")
+PRIVATE_FILES = ("CLAUDE.local.md",)
+SITE = "site"   # the built web site: not tracked, published by GitHub Pages
+SELF = ("tools/static_check.py", "tools/check_forbidden.py", ".gitignore")
+BYLINE_RE = re.compile(r"\bThomas\s+Misera\b")
+THANKS_SENTENCE_RE = re.compile(
+    r"We\s+thank\s+Claude\s+and\s+Gemini\s+for\s+their\s+help\s+with\s+the\s+mathematics,\s+the\s+code\s+and\s+the\s+(?:text|wording)\."
+)
+
+# Gate 5: measured-value comparison markers inside Physics/ Lean code
+MEASURED_RE = re.compile(r"\b(?:CODATA|PDG|GeV|MeV|keV|eV_measured|sin2thetaW_exp)\b")
+
+
+def strip_lean_comments(txt):
+    out, i, n, depth = [], 0, len(txt), 0
+    while i < n:
+        if depth == 0 and txt[i:i+2] == "/-":
+            depth = 1; out.append("  "); i += 2
+        elif depth > 0 and txt[i:i+2] == "/-":
+            depth += 1; out.append("  "); i += 2
+        elif depth > 0 and txt[i:i+2] == "-/":
+            depth -= 1; out.append("  "); i += 2
+        elif depth == 0 and txt[i:i+2] == "--":
+            while i < n and txt[i] != "\n":
+                out.append(" "); i += 1
+        elif depth > 0:
+            out.append("\n" if txt[i] == "\n" else " "); i += 1
+        else:
+            out.append(txt[i]); i += 1
+    return "".join(out)
+
+
+def mask_allowlisted(rel, txt):
+    rel = site_key(rel)
+    # 0. Anchors that pandoc makes from a heading's English words ("the one rule as a process"): words, not names
+    if rel.endswith(".html"):
+        txt = re.sub(r'(?:\bid="|href="#)[a-z0-9-]+"', lambda m: " " * len(m.group(0)), txt)
+    # 1. Physics/math phrases allowed anywhere
+    txt = ALLOW_PHRASES_RE.sub(lambda m: " " * len(m.group(0)), txt)
+    # 2. Bibliographic authors in spine/refs.json and rendered bibliographies
+    if rel in ("spine/refs.json", "spine.html", "paper/spine.tex"):
+        txt = re.sub(r"\bL\.\s*H\.\s*Thomas\b|\bR\.\s*Thomas\b|\bThomas\s+Lorenz\b", " ", txt)
+    if rel == "spine/refs.json":
+        txt = re.sub(r"\bThomas\b", " ", txt)
+    # 2b. The one bibliography: cited authors' names (author fields) and German titles ("{A}tom")
+    if rel == "paper/refs.bib":
+        txt = re.sub(r"(?mi)^\s*author\s*=.*$", lambda m: " " * len(m.group(0)), txt)
+        txt = re.sub(r"\{A\}tom\b", lambda m: " " * len(m.group(0)), txt)
+    # 2c. The citation file names the author as CFF wants it
+    if rel == "CITATION.cff":
+        txt = re.sub(r"(?m)^\s*-?\s*(?:family|given)-names:\s*(?:Misera|Thomas)\s*$", lambda m: " " * len(m.group(0)), txt)
+    # 3. Paper byline and licences
+    if rel in BYLINE_FILES:
+        txt = BYLINE_RE.sub(lambda m: " " * len(m.group(0)), txt)
+    # 3b. The gate that refuses to track the private companion names its files (since 9 Dec)
+    if rel in (".github/workflows/ci.yml", "tools/check.sh", "tools/hooks/pre-push", "tools/install_hooks.sh"):
+        txt = re.sub(r"\bCLA" + r"UDE\.local\.md\b", lambda m: " " * len(m.group(0)), txt)
+    # 4. The exact thanks sentence: in the papers (THANKS_FILES) and in "## How this was made" of README.md
+    if rel in THANKS_FILES:
+        txt = THANKS_SENTENCE_RE.sub(lambda m: " " * len(m.group(0)), txt)
+    elif rel == "README.md":
+        m = re.search(r"(?ms)^## How this was made\b.*?(?=^## |\Z)", txt)
+        if m:
+            sec_masked = THANKS_SENTENCE_RE.sub(lambda mm: " " * len(mm.group(0)), m.group(0))
+            txt = txt[:m.start()] + sec_masked + txt[m.end():]
+    return txt
+
+
+def read_gitignore():
+    p = os.path.join(ROOT, ".gitignore")
+    if not os.path.isfile(p):
+        return None
+    pats = []
+    for line in open(p, encoding="utf-8"):
+        s = line.strip()
+        if s and not s.startswith("#") and not s.startswith("!"):
+            pats.append(s)
+    return pats
+
+
+def ignored(rel, pats):
+    """A small .gitignore matcher (enough for the repository's own file: `dir/`, `*.ext`, `path`, `dir/*.ext`)."""
+    parts = rel.split("/")
+    for pat in pats:
+        anchored = pat.startswith("/") or "/" in pat.rstrip("/")
+        p = pat.strip("/")
+        if pat.endswith("/"):
+            if anchored:
+                if rel.startswith(p + "/"):
+                    return True
+            elif p in parts[:-1]:
+                return True
+        elif anchored:
+            if fnmatch.fnmatch(rel, p) or rel.startswith(p + "/"):
+                return True
+        elif any(fnmatch.fnmatch(x, p) for x in parts):
+            return True
+    return False
+
+
+def candidate_files():
+    """(paths git would publish, problems with the private paths)."""
+    problems = []
+    if os.path.isdir(os.path.join(ROOT, ".git")):
+        out = subprocess.run(["git", "-C", ROOT, "ls-files", "-co", "--exclude-standard", "-z"],
+                             capture_output=True, check=True).stdout
+        rels = sorted({x.decode() for x in out.split(b"\0") if x})
+        rels = [r for r in rels if os.path.isfile(os.path.join(ROOT, r))]
+    else:
+        pats = read_gitignore()
+        if pats is None:
+            return [], ["no .gitignore: restore it (git checkout -- .gitignore) first"]
+        for need in MUST_IGNORE:
+            if not ignored(need.rstrip("/") + ("/x" if need.endswith("/") else ""), pats):
+                problems.append(f".gitignore does not ignore {need}")
+        rels = []
+        for rdir, dirs, fns in os.walk(ROOT):
+            rd = os.path.relpath(rdir, ROOT)
+            rd = "" if rd == "." else rd + "/"
+            dirs[:] = sorted(d for d in dirs if d != ".git" and not ignored(rd + d + "/x", pats))
+            for fn in sorted(fns):
+                if not ignored(rd + fn, pats):
+                    rels.append(rd + fn)
+    for r in rels:
+        if r.startswith(PRIVATE_PREFIXES) or r in PRIVATE_FILES:
+            problems.append(f"private path would be published: {r}")
+    return rels, problems
+
+
+def site_files():
+    """The files of the built site (site/, ignored by git but published by GitHub Pages), as paths from the root."""
+    out = []
+    base = os.path.join(ROOT, SITE)
+    for rdir, dirs, fns in os.walk(base):
+        dirs.sort()
+        for fn in sorted(fns):
+            out.append(os.path.relpath(os.path.join(rdir, fn), ROOT).replace(os.sep, "/"))
+    return out
+
+
+def site_key(rel):
+    """A page of the built site is judged by its path inside the site: site/note.html as note.html."""
+    return rel[len(SITE) + 1:] if rel.startswith(SITE + "/") else rel
+
+
+def one_map_data(raw):
+    """The JSON embedded in one-map.html (gzip, base64), decoded, so the scan reads it."""
+    for m in re.finditer(r"[A-Za-z0-9+/=]{4000,}", raw):
+        try:
+            return gzip.decompress(base64.b64decode(m.group(0))).decode("utf-8", errors="replace")
+        except Exception:
+            continue
+    return ""
+
+
+def main():
+    hits = []
+    measured_hits = []
+    scanned = 0
+
+    rels, problems = candidate_files()
+    have = set(rels)
+    rels = rels + [r for r in site_files() if r not in have]
+    for rel in rels:
+        fn = os.path.basename(rel)
+        ext = os.path.splitext(fn)[1].lower()
+        if ext in BINARY_EXTS or fn == ".DS_Store" or rel in SELF or "/__pycache__/" in "/" + rel:
+            continue
+        fp = os.path.join(ROOT, rel)
+        scanned += 1
+        raw = open(fp, encoding="utf-8", errors="replace").read()
+        if site_key(rel) == "one-map.html":
+            raw = raw + "\n" + one_map_data(raw)
+        txt = mask_allowlisted(rel, raw)
+        for m in FORB_CI_RE.finditer(txt):
+            hits.append((rel, m.group(0)))
+        for m in FORB_CS_RE.finditer(txt):
+            hits.append((rel, m.group(0)))
+        if rel.startswith("src/lean/Physics/") and ext == ".lean":
+            code = strip_lean_comments(raw)
+            for m in MEASURED_RE.finditer(code):
+                measured_hits.append((rel, m.group(0)))
+
+    print(f"Forbidden-word scan: {scanned} files scanned, {len(hits)} forbidden hits, {len(measured_hits)} measured-value hits in src/lean/Physics/, "
+          f"{len(problems)} private-path problems")
+    for p in problems[:20]:
+        print(f"  PRIVATE {p}")
+    by_file = {}
+    for rel, tok in hits:
+        by_file.setdefault(rel, set()).add(tok)
+    for rel, toks in sorted(by_file.items())[:35]:
+        print(f"  FORBIDDEN {rel}: {sorted(toks)[:6]}")
+    if len(by_file) > 35:
+        print(f"  ... and {len(by_file) - 35} more files")
+    for rel, tok in measured_hits[:20]:
+        print(f"  MEASURED {rel}: {tok!r}")
+    sys.exit(1 if (hits or measured_hits or problems) else 0)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,34 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-06",
+ "kind": "result",
+ "rung": "The stretch above the stack",
+ "rests": [],
+ "origin": "ours",
+ "status": "computed",
+ "open_class": "lead",
+ "weight": "major",
+ "runs": [
+  1996
+ ],
+ "see": [
+  "CRY-1206",
+  "CRY-1242",
+  "CRY-1277",
+  "CRY-295",
+  "CRY-330",
+  "CRY-552",
+  "CRY-1211",
+  "CRY-1753",
+  "CRY-1752",
+  "CRY-1755",
+  "CRY-1735",
+  "CRY-1745",
+  "CRY-1754",
+  "CRY-1756"
+ ],
+ "title": "The growing part of the turn above E8 reads a root's thirty bits as a polynomial in lambda, k+(a) = kappa/(lambda^30 - 1) sum lambda^(30-t) g_t(a); it contains the generation directions, adds on the older seats, and is a whole power of lambda between places only for e^c and 20 single steps",
+ "statement": "Mixed sides: a Coxeter element of E_n iterates a turn above the stack (a probe). Computed exactly (run 1996; integer matrices; elements of Q(lambda_n) as integer vectors modulo the Salem factor; digits for display; core/; n = 10, 11, 12, 13, 14, 38; not Lean). Element: c_n = the tick W in the standard order then s_10..s_n (the standard order up the chain; one conjugacy class, but the form on E8 depends on the order; four other orders give the same lambda_n and the same E8 share of <u+,u->, different signs by copy). Normalisation: u+ and u- have coordinate 1 on the link n_1. NEW relative to CRY-1206, CRY-1242, CRY-1277 (u+ null, link part geometric, c_+ non-zero) and CRY-295 (sign counts by copy): STRUCTURE. (1) k+(a) = <a, u->/<u+, u-> = <a, l>, l = (E8 part of u-)/<u+, u->, a linear form with l in E8 tensor Q(lambda_n). (2) c(a) = W a + g_1(a) n_k on all 240 roots, so exactly in Q(lambda_n) on all 240 roots at every storey: (lambda^30 - 1) k+(a) = kappa sum_(t=1..30) lambda^(30-t) g_t(a), l = kappa (lambda W - 1)^(-1) theta, kappa = k+(n_k) (0.198477 at E12): the tick's resolvent at 1/lambda applied to theta; one tick: k+(W a) = lambda k+(a) - g_1(a) kappa. Shares of |l|^2 on the tick's rings at E12: fixed line 0.458, two 0.092, three 0.162, five 0.288. (3) Older labels at E12: k+ = -0.0542 Y - 0.1278 T3 - 0.0816 p1 - 0.0881 p3 - 0.0480 (B-L) + 0.0051 c6 - 0.0341 c7 - 0.0270 c8; label-free, the part of l in the span of alpha_7, alpha_8, theta (perpendicular to the D5 of one generation) has share 0.151 (E10), 0.214, 0.247 (E12), 0.267, 0.279 (E14), 0.307 (E38). (4) Older seats: seat j = seat 1 + a fixed root for all 16 states, so k+ adds a constant (-0.0341, -0.0611, +0.0749 at E12); ratios state-dependent, 0.019 to 52; exact test k+(seat j) = +-lambda^r k+(seat i), r = 0..60: no hit at E12, E14, E38, isolated hits at E10 (6), E11 (1), E13 (1). (5) Tick's labels, the 220 steps place -> next place under W^6: exactly lambda^1 on 20 (e^c and its opposite are a ladder 1 : lambda : .. : lambda^4 on the five places, one bit every five ticks; the singlets), lambda^6 on 2, and lambda_n^(n-3) on 20 (n - 3 the long arm of T(2,3,n-3)), by the polynomial identity B_this(x)(x^3 + x^2 - 1) + B_next(x) x (x^3 - x - 1) = 0, B_a(x) = sum g_t(a) x^(30-t), and CRY-1211; x^3 - x - 1 divides the bit polynomial of exactly 30 roots; the other 178 steps have no whole power; every root has a bit at least every seventh tick, so a ladder along the tick is at most lambda^6 long; spread of |k+| over the five places at E12: median 12.6, max 51. (6) Triangle a + b + h = 0: k+ adds to nought; lepton and down share h (reproduced, CRY-1755); k+(a_L) - k+(a_D) = -(k+(b_L) - k+(b_D)) = 0.0120, 0.1067, 0.1817 by colour at E12, the pairing of l with a vector of the D5, the same for every pair of generations. Reproduced: the Salem factors, lambda_n to 50 digits and the cyclotomic parts (CRY-552, CRY-330, CRY-1753); u+, u- null with geometric link parts (CRY-1206). NOT shown: that a mass is k+ or any function of it; the form for other orders and other cuts of the day; which sub-system the 30 roots are; three generations after a joining root; Lean. Measured ratios (files of the repo) were read after the computation as a guide: as numbers of turns no storey gives whole or simple numbers for the charged leptons (E12: mu/e 22.972, tau/mu 12.161); one sharp near-whole value, tau/e = 28.99957 +- 0.00018 turns at E38, with mu/e and tau/mu not whole there.",
+ "open": "A lead, and a negative answer for the simple form of the question. STRUCTURE: the formulas above. READING (not claimed): orders of magnitude are made along the turn (a factor lambda a turn for a vector that leaves E8 along the links), not between the labels of E8, where the form only adds; a hierarchy would need states that sit whole turns apart on the links. Failed predictions: exact powers were expected to be rare and to need six empty ticks; 42 of 220 steps are exact, mostly lambda^1 and lambda^(n-3), neither foreseen. Limits: one order of the reflections and one cut of the day. Next: the frame and m^2 of c^m a (the same state m turns later, with its link content) at E12 against m."
+}

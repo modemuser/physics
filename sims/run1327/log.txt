@@ -1,0 +1,8 @@
+2 done 7
+3 done 13
+4 done 22
+5 done 46
+6 done 93
+7 done 150
+8 done 260
+saved 8232 600

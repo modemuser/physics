@@ -1,0 +1,6 @@
+res_A4_S_L48_a2_m0.785_q0_k64.json: way S L=48 a=2 | p1/2: Gamma weight 2.94 (of 4) centroid -0.026569 range -0.02681..-0.02642 | p3/2: Gamma weight 7.87 (of 8) centroid -0.028897 range -0.02914..-0.02866
+res_A4_S_L64_a2_m0.785_q0_k64.json: way S L=64 a=2 | p1/2: Gamma weight 2.94 (of 4) centroid -0.026814 range -0.02705..-0.02667 | p3/2: Gamma weight 7.87 (of 8) centroid -0.029061 range -0.02934..-0.02884
+res_A4_S_L64_a3_m0.785_q0_k96.json: way S L=64 a=3 | p1/2: Gamma weight 3.97 (of 4) centroid -0.012630 range -0.01271..-0.01260 | p3/2: Gamma weight 7.96 (of 8) centroid -0.013241 range -0.01329..-0.01318
+res_A4_V_L48_a2_m0.785_q0_k64.json: way V L=48 a=2 | p1/2: Gamma weight 3.48 (of 4) centroid -0.047605 range -0.07381..-0.03547 | p3/2: Gamma weight 7.23 (of 8) centroid -0.032593 range -0.03617..-0.03205
+res_A4_V_L64_a2_m0.785_q0_k64.json: way V L=64 a=2 | p1/2: Gamma weight 3.48 (of 4) centroid -0.047608 range -0.07378..-0.03551 | p3/2: Gamma weight 7.23 (of 8) centroid -0.032665 range -0.03620..-0.03212
+res_A4_V_L64_a3_m0.785_q0_k96.json: way V L=64 a=3 | p1/2: Gamma weight 2.66 (of 4) centroid -0.015073 range -0.01680..-0.01472 | p3/2: Gamma weight 9.26 (of 8) centroid -0.014247 range -0.01639..-0.01391

@@ -1,0 +1,18 @@
+{
+  "id": "CRY-XXXX",
+  "rope": "crystal",
+  "kind": "result",
+  "status": "computed",
+  "date": "2026-12-06",
+  "rung": "A mass joins left to right",
+  "open_class": "lead",
+  "weight": "major",
+  "origin": "ours",
+  "rests": [],
+  "runs": [2022],
+  "see": ["CRY-1780", "CRY-1778", "CRY-1777", "CRY-1772", "CRY-1622", "CRY-1627"],
+  "title": "tick_frame_label Plain 5-2 10-vs-5bar inversion with 5x5->3x3 P-seesaw reaches 2.04x PDG (all13) at 13_J13 P=34, invariant to 7e-71 under tilde{g}_8, yet stays at 3.09x on all12",
+  "statement": "Run 2022, exact in Q[u]/<u^8 - 7u^6 + 14u^4 - 8u^2 + 1> and SymPy Rationals across standard and bipartite Coxeter orders with 70-dps mpmath + tilde{g}_8 Tits-lift verification, and numpy/scipy deductive inversion across all 10 joining pairs P of tick_frame_label Plain 5-2 and 4 Hermitian operators (I, K8inv, Q18_skew, 13_J13) in 5 modes (strict/wide x noSS/5x5->3x3 P-seesaw x v1/L05b, colour-traced quarks). NEW relative to CRY-1780, CRY-1778, CRY-1777. STRUCTURE. (1) Without seesaw, M_u on Pc x Pc has zero diagonal (M_u[i,i] = 0), locking m_t/m_c, while dn_strict and lep_strict on Pc x Pc_pairs are anti-diagonal, fixing m_{e,i}/m_{d,i} independently of 10-vs-5bar leg scales. (2) Integrating out the 2 P-places in 5x5 up via M_eff = D_10 (M_{Pc,Pc} - xi_4 M_{Pc,P} M_{P,P}^{-1} M_{P,Pc}) D_10 cancels S^{(10)}_P identically, fills the M_u diagonal, and selects P = 34 as the unique pair out of 10 where M_{P,P,c} is nonsingular in all 3 colours for 13_J13 (while I, K8inv, Q18_skew are nonsingular on 10/10). (3) At 70-dps mpmath, standard == bipartite_g8_tits agrees to 2.26e-71 .. 7.24e-71 across all 6 verified top solutions. GUIDE (PDG 2026 & MZ_MEM + PDG CKM). Without seesaw, Plain 5-2 fails at 62.37x (strict) and 23.60x (wide) PDG all13. P-seesaw drops PDG all13 to 2.0396x (ew9 = 2.04x, ckm = 1.58x; |V| = (0.2518, 0.0281, 0.00333), J = +2.00e-5) and MZ_MEM all13 to 2.7850x (ew9 = 2.79x, ckm = 1.78x) at 13_J13 P = 34 (wide_Pss_v1), with 10-span 20.44 and 5bar-span 21.82 ln(lambda_38) (vs 4.40x..5.68x for K8inv, I, Q18_skew). However, on CRY-1780's 8-ratio+CKM metric all12, Plain 5-2 stays at 3.088x PDG / 4.319x MZ_MEM (limited by m_t/m_c off by 3.09x), and 9 masses alone stay at ew9 = 1.732x PDG (vs 1.176x in old_label). Failed predictions: Plain 5-2 did not break the 2.93x all12 wall, and wide_Pss_v1 5bar-span (21.82) exceeded 10-span (20.44). NOT SHOWN: Class C 1+2 mirror placements with h_O, c0 single-colour CKM, or Lean.",
+  "open": "Whether combining tick_frame_label Class C (1+2 mirror placements) with h_O (13_J13, Q18_skew) and 10-vs-5bar weights breaks both the 1.73x 9-mass floor and 2.93x all12 wall; not Lean.",
+  "not_shown": "Does not test Class C 1+2 mirror placements with h_O, single-colour c0 CKM, or 4x4 diagonal seesaw; does not derive tower exponents from dynamics; not formalized in Lean."
+}

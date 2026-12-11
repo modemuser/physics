@@ -1,0 +1,55 @@
+[
+ {
+  "title": "Two states per orbital state as P3's event of two on two chronons: the difference channel is empty for like chronons, carries sin^2(Theta/2) between two spin axes, and holds 0, 1 or 2 per orbital state, 2(2l+1) per subshell, 2n^2 per level; a third cannot join",
+  "statement": "Computed exactly (run 2202, sympy). The event of two E(a, b) = ((a + b)/sqrt2, (a - b)/sqrt2) on a = psi (x) phi and b = SWAP a gives the symmetric part (sum) and the antisymmetric part (difference); the entries of sqrt2 D are the 2x2 minors psi_i phi_j - psi_j phi_i, so the difference channel is empty iff the two one-chronon states are parallel. In one orbital state o with chronon spinors s1, s2: D = (o (x) o) (x) det[s1 s2] |singlet>, |D|^2 = 1 - |<s1, s2>|^2 = (1 - h1.h2)/2 = sin^2(Theta/2), Theta the angle between the Hopf images h = chi i conj(chi); same spin (any fibre phase) empty, opposite spin (chi2 = chi1 j, h(chi1 j) = -h(chi1)) full. The space in the difference channel of every pair of k chronons has dimension C(d, k) (exact by permutation orbits for d = 2, 4, 6, k <= 4; by hand for all): one orbital (d = 2) holds 1, 2, 1, 0 states for k = 0..3; sum over l < n of 2(2l + 1) = 2n^2. Three chronons in one orbital: s1, s2, u s1 + v s2 antisymmetrised is 0. The pair's difference channel is the singlet (S^2 = 0; all three exchanges SWAP (U_a (x) U_a) give -1). Reading of MAT-007: 'only unlike things meet' and 'the difference channel vanishes on parallel states' are one statement when unlike = not the same one-chronon state; inside one orbital that is differing spin; going different ways on a link is an orbital label, different tables a further one. NEW relative to CRY-162 and CRY-426 (CAR on hand-written operators): the counts come from the difference channel of P3's event, with the Hopf weight.",
+  "open": "Not derived: why matter takes the difference channel (the record beside this one gives a reading); that the orbital is standard physics (run 2199) and the spin is the chronon's spinor (quaternion premise, CRY-1996). No Lean. P3's no meeting of three (TopDown/Rule/NoMeetingOfThree) and Lambda^3 C^2 = 0 are different facts; no identity found.",
+  "status": "computed",
+  "kind": "result",
+  "weight": "major",
+  "see": [
+   "CRY-2000",
+   "CRY-1996",
+   "CRY-162",
+   "CRY-426",
+   "CRY-785",
+   "MAT-007",
+   "QUA-102",
+   "QUA-096"
+  ],
+  "rung": "The first atom",
+  "runs": [
+   2202
+  ],
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "open_class": "lead"
+ },
+ {
+  "title": "The rigid half turn that carries one chronon onto another carries the other onto minus the first: on orthogonal chronons (where the event of two returns two chronons) exchange is the 2 pi turn of one, sign (-1)^(2j); run 1760's wrong-sign pair amplitudes all vanish there",
+  "statement": "Computed exactly (run 2202, sympy); the identity by hand. A half turn m is a pure unit quaternion, m^2 = -1; if m chi1 = chi2 then m chi2 = -chi1: (chi1, chi2) -> (chi2, -chi1), chi1 turned through 2 pi. Such m = chi2 conj(chi1) exists iff <chi1, chi2> = Re xi = 0 (xi = chi1 conj chi2, CRY-1996), and its axis is xi. On that set O: the label-plane rotation (cos t chi1 + sin t chi2, -sin t chi1 + cos t chi2) is the common turn exp(-xi t), unit throughout only there (|cos t chi1 + sin t chi2|^2 = 1 + sin 2t <chi1, chi2>); the event of two keeps two unit chronons only there (|(chi1 +- chi2)/sqrt2|^2 = 1 +- <chi1, chi2>), giving exp(-+ xi pi/4) chi1. D^j(-chi) = (-1)^(2j) D^j(chi) (j = 1/2..2); the Hopf square h(-chi) = h(chi). Exchange sends xi -> conj(xi), the 2 pi turn of one sends xi -> -xi; equal on O. Pair amplitudes invariant under common turns, of bidegree (2j, 2j), are the (2j + 1)^2 harmonics of degree 2j in eta = conj(chi1) chi2; the swap acts as (-1)^l (even/odd dims 1/3, 6/3, 6/10, 15/10 for 2j = 1..4); every amplitude of the wrong sign -(-1)^(2j) carries an odd power of <chi1, chi2> and vanishes on O; for j = 1/2 the swap-even invariant (run 1760's compensating state) is the overlap <chi1, chi2> itself. Side: the two chronons of hydrogen's level n exchanged act on its n^2 states as (-1)^l. NEW relative to CRY-772 (run 1760: the common half turn SWAP (R (x) R) cancels the sign) and CRY-785 (sign -1 needs equal second factors).",
+  "open": "READING, not a derivation: spin-statistics follows if the exchange of two like chronons is read as this rigid half turn (Finkelstein-Rubinstein, Berry-Robbins 1997, Feynman's belt; from memory, not opened) and the amplitude is single-valued under it, or if a meeting pair sits on O. Off O the wrong-sign amplitudes exist. A miss: O (orthogonal in R^4) is not 'unlike in spin' (orthogonal in C^2): chi2 = chi1 i is on O with the same spin, so the chronon-level meeting and the state-level exclusion are two levels, not one statement. No Lean; the identity, the event's norm and Lambda^3 C^2 = 0 would be a short file.",
+  "status": "computed",
+  "kind": "lead",
+  "weight": "major",
+  "see": [
+   "CRY-772",
+   "CRY-785",
+   "CRY-1996",
+   "CRY-171",
+   "QUA-103",
+   "QUA-102",
+   "MAT-007"
+  ],
+  "rung": "The first atom",
+  "runs": [
+   2202
+  ],
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "open_class": "lead"
+ }
+]

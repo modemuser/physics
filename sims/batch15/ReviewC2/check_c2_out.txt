@@ -1,0 +1,43 @@
+=== CHECK 1: E_7 subsystem choices and 128 reflection orders (Batch 14 B1 robustness) ===
+  [omit_node_8] order=12, commutes_W5=False, chiral_SM={'n_pairs': 5, 'n_free': 9, 'n_nonzero': 2, 'sm_only': 2, 'full_gens': {3: 2}, 'min_roots': [81]}
+    M7 on cT=[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
+  [theta8_perp] order=12, commutes_W5=False, chiral_SM={'n_pairs': 5, 'n_free': 9, 'n_nonzero': 2, 'sm_only': 2, 'full_gens': {3: 2}, 'min_roots': [81]}
+    M7 on cT=[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
+  [gamma_perp] order=12, commutes_W5=False, chiral_SM={'n_pairs': 0, 'n_free': 1, 'n_nonzero': 0, 'sm_only': 0, 'full_gens': {}, 'min_roots': []}
+    M7 on cT=[[0, 0, 0, 0, 0], [0, 0, -1, 1, 0], [0, 0, 0, 0, 0], [1, 0, 0, -1, 0], [0, 0, 0, 0, 0]]
+  Affine E7 (TH7 + S1..S7) edges (count=7): [(0, 1), (1, 3), (2, 4), (3, 4), (4, 5), (5, 6), (6, 7)]
+  128 affine-E7 orientations: orders={12: 128}, commutes_W5={False: 128}
+  128 chiral_SM signatures: {(12, (), ()): 124, (12, ((3, 2),), (81,)): 2, (12, ((1, 2),), (49,)): 2}
+  64 ordinary-E7 orientations: orders={18: 64}
+
+=== CHECK 2: Batch 14 B9 at q != 0 with use_gain=True ===
+  [lept_25 | q_0_gainT] unique unperturbed |angle| count=1, sample |ang|=[1.5]
+    lam=0.0010: zero_modes=48/400, small_nz[:6]=[7.9e-07, 7.9e-07, 7.9e-07, 7.9e-07, 7.9e-07, 7.9e-07], max_shift=0.0094868
+    lam=0.0030: zero_modes=48/400, small_nz[:6]=[7.1e-06, 7.1e-06, 7.1e-06, 7.1e-06, 7.1e-06, 7.1e-06], max_shift=0.0284605, min_nz_ratio=9.0000
+    lam=0.0100: zero_modes=48/400, small_nz[:6]=[7.886e-05, 7.886e-05, 7.886e-05, 7.886e-05, 7.886e-05, 7.886e-05], max_shift=0.0948674, min_nz_ratio=11.1112
+    lam=0.0300: zero_modes=48/400, small_nz[:6]=[0.0007098, 0.0007098, 0.0007098, 0.0007098, 0.0007098, 0.0007098], max_shift=0.2845800, min_nz_ratio=9.0007
+  [lept_25 | q_axis_gainT] unique unperturbed |angle| count=6, sample |ang|=[1.4999234, 1.5002327, 1.5002569, 1.5011744, 1.507303]
+    lam=0.0010: zero_modes=12/400, small_nz[:6]=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0], max_shift=0.0087153
+    lam=0.0030: zero_modes=0/400, small_nz[:6]=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0], max_shift=0.0276801, min_nz_ratio=3.8085
+    lam=0.0100: zero_modes=0/400, small_nz[:6]=[1e-08, 1e-08, 1e-08, 1e-08, 1e-08, 1e-08], max_shift=0.0940802, min_nz_ratio=11.1152
+    lam=0.0300: zero_modes=0/400, small_nz[:6]=[6e-08, 6e-08, 6e-08, 6e-08, 6e-08, 6e-08], max_shift=0.2837779, min_nz_ratio=9.0292
+  [lept_25 | q_diag_gainT] unique unperturbed |angle| count=16, sample |ang|=[1.4998339, 1.4999234, 1.5000595, 1.5000837, 1.5001302]
+    lam=0.0010: zero_modes=0/400, small_nz[:6]=[4.6e-07, 4.6e-07, 1.45e-06, 1.45e-06, 2.74e-06, 2.74e-06], max_shift=0.0087583
+    lam=0.0030: zero_modes=0/400, small_nz[:6]=[0.0, 0.0, 1.17e-06, 1.17e-06, 1.17e-06, 1.17e-06], max_shift=0.0277130, min_nz_ratio=0.0056
+    lam=0.0100: zero_modes=0/400, small_nz[:6]=[3.52e-06, 3.52e-06, 1.135e-05, 1.135e-05, 1.135e-05, 1.135e-05], max_shift=0.0941069, min_nz_ratio=1358.0126
+    lam=0.0300: zero_modes=0/400, small_nz[:6]=[1.04e-06, 1.04e-06, 4.8e-06, 4.8e-06, 1.501e-05, 1.501e-05], max_shift=0.2837953, min_nz_ratio=0.2953
+  [up_45 | q_0_gainT] unique unperturbed |angle| count=1, sample |ang|=[1.5]
+    lam=0.0010: zero_modes=48/720, small_nz[:6]=[2.94e-06, 2.94e-06, 2.94e-06, 2.94e-06, 2.94e-06, 2.94e-06], max_shift=0.0028284
+    lam=0.0030: zero_modes=48/720, small_nz[:6]=[2.645e-05, 2.645e-05, 2.645e-05, 2.645e-05, 2.645e-05, 2.645e-05], max_shift=0.0084853, min_nz_ratio=8.9999
+    lam=0.0100: zero_modes=48/720, small_nz[:6]=[0.00029386, 0.00029386, 0.00029386, 0.00029386, 0.00029386, 0.00029386], max_shift=0.0282833, min_nz_ratio=11.1101
+    lam=0.0300: zero_modes=48/720, small_nz[:6]=[0.00264265, 0.00264265, 0.00264265, 0.00264265, 0.00264265, 0.00264265], max_shift=0.0848266, min_nz_ratio=8.9928
+  [up_45 | q_axis_gainT] unique unperturbed |angle| count=4, sample |ang|=[1.4998578, 1.4999682, 1.5004864, 1.5073349]
+    lam=0.0010: zero_modes=36/720, small_nz[:6]=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0], max_shift=0.0025810
+    lam=0.0030: zero_modes=0/720, small_nz[:6]=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0], max_shift=0.0081193, min_nz_ratio=0.2677
+    lam=0.0100: zero_modes=0/720, small_nz[:6]=[1e-08, 1e-08, 1e-08, 1e-08, 1e-08, 1e-08], max_shift=0.0279134, min_nz_ratio=11.1182
+    lam=0.0300: zero_modes=0/720, small_nz[:6]=[8e-08, 8e-08, 8e-08, 8e-08, 8e-08, 8e-08], max_shift=0.0844530, min_nz_ratio=9.0500
+  [up_45 | q_diag_gainT] unique unperturbed |angle| count=10, sample |ang|=[1.4994114, 1.4998087, 1.4998578, 1.4999104, 1.4999677]
+    lam=0.0010: zero_modes=0/720, small_nz[:6]=[8e-08, 8e-08, 8e-08, 8e-08, 8e-08, 8e-08], max_shift=0.0024607
+    lam=0.0030: zero_modes=0/720, small_nz[:6]=[1.489e-05, 1.489e-05, 1.489e-05, 1.489e-05, 1.489e-05, 1.489e-05], max_shift=0.0080702, min_nz_ratio=182.4422
+    lam=0.0100: zero_modes=0/720, small_nz[:6]=[5.771e-05, 5.771e-05, 5.771e-05, 5.771e-05, 5.771e-05, 5.771e-05], max_shift=0.0278643, min_nz_ratio=3.8756
+    lam=0.0300: zero_modes=0/720, small_nz[:6]=[5.764e-05, 5.764e-05, 5.764e-05, 5.764e-05, 5.764e-05, 5.764e-05], max_shift=0.0844038, min_nz_ratio=0.9988

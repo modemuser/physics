@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run 935 — motion in the counts' field</title>
+<style>
+:root { --bg:#fbfaf7; --fg:#1f2328; --mute:#6b7280; --line:#e5e2da; --card:#fff;
+  --c0:#2563eb; --c1:#d97706; --c2:#059669; --c3:#dc2626; --c4:#7c3aed; --ref:#9ca3af; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16181c; --fg:#e6e6e6; --mute:#9aa0a6; --line:#2c3036;
+  --card:#1d2025; --c0:#60a5fa; --c1:#fbbf24; --c2:#34d399; --c3:#f87171; --c4:#a78bfa; --ref:#6b7280; } }
+body { background:var(--bg); color:var(--fg); font:14px/1.45 -apple-system, system-ui, sans-serif; margin:0; padding:16px; }
+h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:15px; margin:0 0 8px; }
+.mute { color:var(--mute); } .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; }
+table { border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:12.5px; }
+td, th { padding:2px 8px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+th { color:var(--mute); font-weight:600; } td:first-child, th:first-child { text-align:left; }
+.ok { color:var(--c2); font-weight:600; } .bad { color:var(--c3); font-weight:600; } .inc { color:var(--c1); font-weight:600; }
+svg text { fill:var(--mute); font-size:10px; } .legend span { margin-right:10px; font-size:12px; }
+.banner { padding:8px 12px; border-radius:8px; border:1px solid var(--line); background:var(--card); margin:10px 0 14px; }
+</style>
+</head>
+<body>
+<h1>Run 935 — motion in the counts' field</h1>
+<div class="mute">BCC lattice, U = Q·G, clock N(U), ruler L(U) (run 933). Test body: checkerboard walker (pre-registered rule, lab_notes.md). <span id="upd"></span></div>
+<div class="banner" id="status">loading…</div>
+<div class="grid">
+  <div class="card"><h2>1 · Light (m = 0): bending and the front</h2><div id="light"></div></div>
+  <div class="card"><h2>Front tilt c·|dT/db|·b/M vs b <span class="mute">(4 = clock+ruler, 2 = clock only)</span></h2><div id="tilt"></div></div>
+  <div class="card"><h2>3 · Fall from rest: Δ(t)/g<sub>N</sub> (outward +), axis, Q=1.2</h2><div id="fallplot"></div></div>
+  <div class="card"><h2>Fall: inward-positive g<sub>eff</sub>/g<sub>N</sub> <span class="mute">(GR/Newton +1; prior −2/3 at m→0)</span></h2><div id="fall"></div></div>
+  <div class="card"><h2>2 · Tangential launches: ⟨r⟩<sub>field</sub> − ⟨r⟩<sub>control</sub></h2><div id="orbit"></div></div>
+  <div class="card"><h2>Variants (Q=1.2, a=32, axis)</h2><div id="variants"></div></div>
+  <div class="card"><h2>Baseline: geodesics of the counts' metric (comparison only)</h2><div id="baseline"></div></div>
+</div>
+<script>
+const COLS = ['var(--c0)','var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
+const f = (x, d=3) => (x===null||x===undefined||Number.isNaN(x)) ? '—' : Number(x).toFixed(d);
+function verdict(v, se, pred) { if (!isFinite(v)) return '<span class="inc">—</span>';
+  const z = Math.abs(v - pred) / se; if (z <= 2 && se < 0.1*Math.abs(pred)) return '<span class="ok">match</span>';
+  if (z > 3) return '<span class="bad">fails</span>'; return '<span class="inc">inconcl.</span>'; }
+function plot(series, opt) {
+  const W = 460, H = 230, L = 46, R = 10, T = 10, B = 28;
+  const inX = x => (opt.xmax === undefined || x <= opt.xmax) && (opt.xmin === undefined || x >= opt.xmin);
+  series = series.map(s => { const k = s.x.map((x,i) => i).filter(i => inX(s.x[i])); return {...s, x: k.map(i => s.x[i]), y: k.map(i => s.y[i])}; });
+  let xs = [], ys = []; series.forEach(s => { s.x.forEach((x,i) => { if (isFinite(s.y[i])) { xs.push(x); ys.push(s.y[i]); } }); });
+  (opt.hlines||[]).forEach(h => ys.push(h.y));
+  let x0 = opt.xmin ?? Math.min(...xs), x1 = opt.xmax ?? Math.max(...xs), y0 = opt.ymin ?? Math.min(...ys), y1 = opt.ymax ?? Math.max(...ys);
+  if (y0 === y1) { y0 -= 1; y1 += 1; } const pad = 0.05*(y1-y0); y0 -= pad; y1 += pad;
+  const X = x => L + (x - x0) / (x1 - x0) * (W - L - R), Y = y => T + (1 - (y - y0) / (y1 - y0)) * (H - T - B);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">`;
+  s += `<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="var(--line)"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="var(--line)"/>`;
+  for (let k = 0; k <= 4; k++) { const yv = y0 + k*(y1-y0)/4, xv = x0 + k*(x1-x0)/4;
+    s += `<text x="${L-4}" y="${Y(yv)+3}" text-anchor="end">${yv.toPrecision(2)}</text><text x="${X(xv)}" y="${H-B+13}" text-anchor="middle">${xv.toPrecision(3)}</text>`; }
+  s += `<text x="${(L+W)/2}" y="${H-2}" text-anchor="middle">${opt.xlabel||''}</text>`;
+  (opt.hlines||[]).forEach(h => { s += `<line x1="${L}" x2="${W-R}" y1="${Y(h.y)}" y2="${Y(h.y)}" stroke="var(--ref)" stroke-dasharray="4 3"/><text x="${W-R-2}" y="${Y(h.y)-3}" text-anchor="end">${h.label}</text>`; });
+  series.forEach((sr, j) => { const c = sr.color || COLS[j % 5]; let d = '';
+    sr.x.forEach((x,i) => { if (isFinite(sr.y[i])) d += (d ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(sr.y[i]).toFixed(1); });
+    s += `<path d="${d}" fill="none" stroke="${c}" stroke-width="1.6" ${sr.dash ? 'stroke-dasharray="5 3"' : ''}/>`;
+    if (sr.dots) sr.x.forEach((x,i) => { if (isFinite(sr.y[i])) s += `<circle cx="${X(x)}" cy="${Y(sr.y[i])}" r="2.2" fill="${c}"/>`; }); });
+  s += '</svg><div class="legend">' + series.map((sr,j) => `<span style="color:${sr.color||COLS[j%5]}">■ ${sr.name}</span>`).join('') + '</div>';
+  return s;
+}
+function render(D) {
+  document.getElementById('upd').textContent = D.updated ? ' · updated ' + D.updated : '';
+  document.getElementById('status').innerHTML = D.status ? D.status.msg : (D.final_msg || '');
+  if (D.light) {
+    let h = '<table><tr><th>Q</th><th>M</th><th>mode</th><th>max deflection</th><th>dir. changes</th><th>κ (Shapiro fit)</th><th>pred.</th><th>verdict</th></tr>';
+    D.light.forEach(r => { const k = r.fit && r.fit['with_1/b']; const pred = r.mode === 'A' ? 4 : 2;
+      const dm = Math.max(...r.rows.map(x => x.defl_max));
+      h += `<tr><td>${r.Q}</td><td>${f(r.M)}</td><td>${r.mode === 'A' ? 'clock+ruler' : 'clock only'}</td><td>${dm.toExponential(1)} rad</td><td>${r.dir_changes}</td><td>${k ? f(k.kappa) + ' ± ' + f(k.kappa_se) : '—'}</td><td>${pred}</td><td>${k ? verdict(k.kappa, k.kappa_se, pred) : ''}</td></tr>`; });
+    h += '</table><p class="mute">Bending of the walker itself: pre-registered 4M/b. Shapiro κ is the coefficient of (M/c)·asinh(X′/b) in the arrival delay; the front tilt c·|dT/db| is its b-derivative.</p>';
+    document.getElementById('light').innerHTML = h;
+    const ser = [];
+    D.light.forEach(r => { if (!r.fit) return; ['face','other'].forEach(fam => { const t = r.fit.tilt.filter(x => x.off === fam && x.b >= 6);
+      ser.push({ name: `Q=${r.Q} ${r.mode === 'A' ? 'c+r' : 'clock'} ${fam}`, x: t.map(x => x.b), y: t.map(x => x.kappa_local), dots: true }); }); });
+    if (ser.length) document.getElementById('tilt').innerHTML = plot(ser, { xlabel: 'b (cubic units)', hlines: [{ y: 4, label: '4M/b' }, { y: 2, label: '2M/b' }, { y: 0, label: 'walker bending' }] });
+  }
+  if (D.fall) {
+    const sel = D.fall.filter(r => r.Q === 1.2 && r.axis === 'axis');
+    const amax = Math.max(...sel.map(r => r.a)); const A = sel.filter(r => r.a === Math.min(48, amax));
+    const ser = A.map(r => ({ name: `m=${r.m}`, x: r.t, y: r.d.map(v => v / r.gN) }));
+    if (A.length) { const t = A[0].t.filter(x => x <= A[0].a / Math.sqrt(3));
+      ser.push({ name: 'Newton −t²/2', x: t, y: t.map(x => -0.5 * x * x), color: 'var(--ref)', dash: true });
+      ser.push({ name: 'prior +t²/3', x: t, y: t.map(x => x * x / 3), color: 'var(--ref)' });
+      document.getElementById('fallplot').innerHTML = plot(ser, { xlabel: `t (global steps), a = ${f(A[0].a,1)}`, xmax: A[0].a / Math.sqrt(3) * 1.0 }); }
+    let h = '<table><tr><th>Q</th><th>axis</th><th>a</th>' + [0, 0.01, 0.03, 0.1, 0.3].map(m => `<th>m=${m}</th>`).join('') + '</tr>';
+    const keys = [...new Set(D.fall.map(r => `${r.Q}|${r.axis}|${r.a}`))];
+    keys.forEach(k => { const [Q, ax, a] = k.split('|'); h += `<tr><td>${Q}</td><td>${ax}</td><td>${f(+a,1)}</td>`;
+      [0, 0.01, 0.03, 0.1, 0.3].forEach(m => { const r = D.fall.find(x => `${x.Q}|${x.axis}|${x.a}` === k && x.m === m);
+        h += `<td>${r ? f(r.fit.ratio, 2) + '<span class="mute">±' + f(r.fit.ratio_se, 2) + '</span>' : ''}</td>`; }); h += '</tr>'; });
+    document.getElementById('fall').innerHTML = h + '</table><p class="mute">Curvature of Δ(t) over t ∈ [1, a/2c] (fit α + βt + ½gt²). CRN control, antithetic pairs.</p>';
+  }
+  if (D.orbit) {
+    const ser = D.orbit.filter(r => r.a > 30).map(r => ({ name: `m=${r.m}`, x: r.t, y: r.dr }));
+    let h = plot(ser, { xlabel: 't (global steps), a ≈ 32' });
+    h += '<table><tr><th>a</th><th>m</th><th>bound frac. field</th><th>bound frac. control</th><th>min r field</th><th>⟨Δr⟩ at end</th></tr>';
+    D.orbit.forEach(r => { h += `<tr><td>${f(r.a,1)}</td><td>${r.m}</td><td>${f(r.bound_field)}</td><td>${f(r.bound_ctrl)}</td><td>${f(r.min_r_field,1)}</td><td>${f(r.dr[r.dr.length-1],2)} ± ${f(r.dr_se[r.dr_se.length-1],2)}</td></tr>`; });
+    document.getElementById('orbit').innerHTML = h + '</table><p class="mute">Bound = r(T) &lt; 2a at T = 3000 steps. GR baseline orbit period at a = 32: ' + (D.baseline_period32 ? f(D.baseline_period32, 0) : '≈ 1300') + ' steps.</p>';
+  }
+  if (D.variants) {
+    let h = '<table><tr><th>mode</th><th>flip</th><th>m</th><th>g<sub>eff</sub>/g<sub>N</sub> (inward +)</th><th>late drift (outward +)</th></tr>';
+    D.variants.forEach(r => { h += `<tr><td>${r.mode === 'A' ? 'clock+ruler' : 'clock only'}</td><td>${r.flip}</td><td>${r.m}</td><td>${f(r.fit.ratio, 3)} ± ${f(r.fit.ratio_se, 3)}</td><td>${r.drift ? f(r.drift.v, 5) : ''}</td></tr>`; });
+    document.getElementById('variants').innerHTML = h + '</table>';
+  }
+  if (D.baseline) {
+    let h = '<table><tr><th>metric</th><th>light κ (→4M/b)</th><th>perihelion κ<sub>p</sub> (→6πM/a)</th><th>Kepler T²Mc²/4π²a³</th></tr>';
+    D.baseline.forEach(r => { h += `<tr><td>${r.label}</td><td>${f(r.light, 4)}</td><td>${f(r.peri, 4)}</td><td>${f(r.kepler, 4)}</td></tr>`; });
+    document.getElementById('baseline').innerHTML = h + '</table><p class="mute">Weak-field limits (quadratic extrapolation in M/b, M/a from b, a = 6…256). Textbook; checks the measurement code.</p>';
+  }
+}
+const INLINE = null; /*INLINE_DATA*/
+async function tick() { if (INLINE) { render(INLINE); return; }
+  try { const r = await fetch('results/live.json?' + Date.now()); render(await r.json()); } catch (e) { document.getElementById('status').textContent = 'waiting for results/live.json'; }
+  setTimeout(tick, 2000); }
+tick();
+</script>
+</body>
+</html>

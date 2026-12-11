@@ -1,0 +1,240 @@
+\section{The nucleus in units of $E_8$}\label{nucleus-in-units-of-e8}
+The first atom bound a light walker to a heavy one through a kernel. This section asks how many $E_8$ can be put side by side, and what they count. We put a holon, one grain of $E_8$, at every point of the root lattice of $E_8$ and call two adjacent when they differ by a root. What connects them is $E_8$'s own bracket: a path $x \to y \to z$ by roots $a$, $b$ closes into a triangle exactly when $[e_a, e_b] \ne 0$. We show what this gives as counts: how many holons can touch, what they carry, and which series of closed shells they reproduce. We then say, equally plainly, what does not come out. The form of a term comes out and its size does not.
+
+Terms used in what follows:
+
+\begin{description}[leftmargin=1.5em,style=nextline]
+\item[holon] here, a point of the root lattice of E8; two are adjacent when they differ by a root
+\item[place] one of a set of roots of E8 with all mutual products $+1$; the five the tick carries round are $h_0, \dots, h_4$
+\item[mover] a difference $h_i - h_j$ of two places
+\item[kind] one of the two tens into which the twenty roots that meet three of the five places fall
+\item[closed four] two roots of each kind with all mutual products $0$
+\item[linked] two roots with product $-1$; their sum is a root
+\item[exchange pair] two roots with product $+1$; their difference is a root
+\item[nucleon root] one of the twenty roots of the two kinds; a slot is the pair of places it does not meet
+\item[changer] the root $c$ by which the two roots of one slot differ
+\end{description}
+
+Nine mutually adjacent holons $p_0, \dots, p_8$, with $s = \sum_i p_i$, carry all the roots,
+
+\[240 = 72 + 84 + 84: \qquad p_j - p_i, \qquad \pm\big(p_i + p_j + p_k - \tfrac13 s\big).\]
+
+And $n + 1$ of the nine carry, with all edges or with the edges at one holon only,
+
+\[2\binom{n+2}{3} = 2,\ 8,\ 20,\ 40,\ 70,\ 112,\ 168,\ 240 \qquad\text{or}\qquad \frac{n(n^2+5)}{3} = 2,\ 6,\ 14,\ 28,\ 50,\ 82,\ 126,\ 184\]
+
+roots: the closed shells of the harmonic oscillator, and Haxel's series \cite{haxel1949}, whose terms from 28 on are the closures of the spin-orbit shell model (Haxel, Jensen and Suess, and Goeppert Mayer, 1949; the latter named from memory) and whose 6 and 14 are not closures. All of this is computed exactly, in integers; none of it is in Lean \mk{CRY-1887, CRY-1888, CRY-1883}. That roots are nucleons and these counts closures is a reading.
+
+What does not come out is size. The measured bindings of two, three and four nucleons, $1 : 3.81 : 12.72$, are given by no count we tried, and no net in space comes out of the structure \mk{CRY-1898, CRY-1895}. The picture on five places has everything up to helium-4 and everything unbound right, and misses every bound nucleus above helium-4 \mk{CRY-1926}. Set against the measured chart, a binding formula with the closed four as its unit misses 2540 nuclei by 1.69 MeV in the mean, against 2.51 MeV for the textbook's five terms: a fit with two fitted numbers and about fifteen adjusted things, a flashlight and not a derivation \mk{CRY-1869, CRY-1912}. The walk itself, bound in a short well with an attractive scalar and a repulsive vector put in, gives the shell model's closures in a window of their ratio that is found, not forced \mk{CRY-1993, CRY-2012}.
+
+\paragraph{The connection}
+For $y = x + a$ and $z = y + b$,
+
+\[x \sim z \iff \langle a, b\rangle = -1 \iff a + b \text{ is a root} \iff [e_a, e_b] = N_{a,b}\, e_{a+b} \ne 0 ,\]
+
+so the 2240 triangles at a holon are the 2240 closed threes of roots. The product of the four face signs is $+1$ on all 60,480 tetrahedra at a holon, in eight sign conventions: Jacobi's identity, $N_{a,b}\, N_{a+b,c} = N_{b,c}\, N_{a,b+c}$. The tick with its translation moves the origin by one root a tick. Not shown: that the bracket is what adjacent holons do to each other in a tick \mk{CRY-1888}.
+
+\paragraph{Nine holons}
+On eight places the holons $p_0 = 0$, $p_i = h_i$ are mutually adjacent, and no tenth is adjacent to all nine. The map $x \mapsto s_h(x) + h$ swaps the origin with $h$ and fixes the other seven: the nine are alike. This is E8 over $A_8$ with index 3, $248 = 80 + 84 + 84$ under $SL(9)$, in print \cite{riccioni2007,godazgar2013}. Singling out one holon $o$ gives the grading over $SL(8)$: 8 + 8 edges at $o$, 56 not at $o$ (the movers), 56 + 56 triples without $o$, 28 + 28 with it; with the rank, $248 = 8 + 28 + 56 + 64 + 56 + 28 + 8$, the grading of E8 by the node whose removal leaves $A_7$, published as the decomposition under $SL(8)$ \mk{CRY-1887, CRY-1867}. $E_8$ has 483,840 sets of five roots with all mutual products $+1$, one orbit of its Weyl group; the tick keeps exactly two, a set and its opposite, and carries the five round; each five lies in exactly two sets of eight such roots and in none of nine, and one tick exchanges the two \mk{CRY-1872, CRY-1867, CRY-1834}. Hypercharge and weak isospin are linear on the lattice, $Y(x) = \tfrac16\langle x, \sum_{k=0}^{4} h_k\rangle$ and $T_3(x) = \tfrac12\langle x, c\rangle$ with $c$ the root by which the two kinds differ, so a root's charge is a difference between two holons, and a holon has a charge only against a reference \mk{CRY-1889}.
+
+\paragraph{The two series}
+\begin{center}\begin{tabular}{p{0.5\linewidth}llllllll}\hline
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ \hline
+all edges: $2\binom{n+2}{3}$ & 2 & 8 & 20 & 40 & 70 & 112 & 168 & 240 \\
+edges at one holon: $n(n^2+5)/3$ & 2 & 6 & 14 & 28 & 50 & 82 & 126 & 184 \\
+\hline\end{tabular}\end{center}
+
+The measured closures are 2, 8, 20 from the first row and 28, 50, 82, 126 from the second. Why edges should count for few holons and not for many is not shown, and a closure at 184 is not decided \mk{CRY-1883, CRY-1868, CRY-1871}. Closed fours on $m$ of the eight places number $6m\binom{m-1}{4} = 30, 180, 630, 1680$ for $m = 5, \dots, 8$ \mk{CRY-1884}.
+
+\paragraph{The dictionary}
+In the tick's own labels the same roots carry the particle names \mk{CRY-1885}:
+
+\begin{center}\begin{tabular}{lp{0.5\linewidth}}\hline
+nucleus picture & particle name \\ \hline
+a place $h_k$ & a right-handed electron \\
+the two kinds $p$, $n$ & the two members of a colourless weak doublet, $T_3 = \pm\tfrac12$, $Q = 1, 0$ \\
+the root $c = p - n$ & the $W$ \\
+the movers & neutral singlets \\
+\hline\end{tabular}\end{center}
+
+On eight places the grade is $g = 3Y \pm T_3$ on all 240 roots. The 72 roots on five places hold no coloured root. A closed three $p + n = h$ is the triangle of a charged lepton's mass term, thirty in all, six a place \mk{CRY-1886}.
+
+The kinds are fixed by the tick. On the five places the twenty roots that meet three of them have period ten and fall into two rings of ten; the ten slots, two roots each, are two rings of five, the edges of the pentagon and of the pentagram on the five places. Of the labellings that alternate along the rings exactly two, a swap of each other, give 30 closed fours and one changer $c$ for all ten slots, and they are fixed by a root's bit sums over the even and the odd ticks of a day, $(-9, 6)$ and $(6, -9)$; the roots with the opposite sums, $(9, -6)$ and $(-6, 9)$, are the electron and neutrino roots. With $s_p$ and $s_n$ the sums of the two kinds, $s_p + s_n = 2\sum_k h_k$ and $s_p - s_n = 10\,c$ (computed exactly) \mk{CRY-1873}.
+
+\paragraph{Closed fours and exchange}
+A closed four has $p + p' + n + n' = 2h$. With $\tilde n$, $\tilde n'$ the mass partners of $p$, $p'$ at $h$,
+
+\[n + n' = \tilde n + \tilde n' , \qquad p + p' + n + n' = (p + \tilde n) + (p' + \tilde n') :\]
+
+two mass triangles with the neutral legs re-paired \mk{CRY-1886}. Under the bracket the two re-pairings add on the symmetric pair and cancel on the antisymmetric one, 30 of 30 in every convention \mk{CRY-1888}.
+
+Each of the twenty roots is linked to 3 others, has 7 exchange partners and is orthogonal to 9. A set with no exchange pair has at most four members, two of each kind: two of a kind avoid exchange only on disjoint slots, and five places hold two. In all of E8, three roots linked two by two sum to zero and no fourth is linked to all three; without exchange pairs a root $a$ has at most four linked partners, and four of them sum to $-2a$, a closed four about the opposite root \mk{CRY-1899}. Under addition a pair of the twenty generates $A_2$, a three $A_3$, and a closed four only four commuting $A_1$ \mk{CRY-1898}. Between closed fours every count is pairwise \mk{CRY-1900}. That an exchange pair costs is not shown.
+
+\paragraph{Nesting}
+Let $c_8$ be the product of the eight reflections of E8, its Coxeter element; the tick is $W = s_\theta c_8$, with a ninth. Then $\det(1 - c_8) = 1$ and
+
+\[1 - c_8^{15} = 2, \qquad (1 - c_8^{10})^2 = -3\,c_8^{10}, \qquad \pi^*\pi = 2 \ \ (\pi = -1 - c_8 + c_8^5 + c_8^6 - c_8^7), \qquad 1 + 2\,(c_8^6 + c_8^{-6}) = 2\varphi - 1 ,\]
+
+with $\varphi$ the golden ratio.
+
+\begin{center}\begin{tabular}{llllp{0.5\linewidth}}\hline
+ratio & $\sqrt2$ & $\sqrt3$ & $2$ & $2\varphi - 1$ \\ \hline
+index & 16 & 81 & 256 & 625 \\
+\hline\end{tabular}\end{center}
+
+Each image is a scaled copy of the lattice; each map commutes with $c_8$ and carries roots onto shortest vectors, so the copy has the adjacency, the bracket and the turn of the whole, and copies nest for ever \mk{CRY-1893}. Doubled, $256 = 1 + 120 + 135$: the coarse holons, the midpoints of their edges (the 120 chronons) and 135 further classes \cite{conway1999}; at ratio $\sqrt3$, $81 = 1 + 80$, the centres of coarse triangles. A closed four is one step $2h$ of the doubled copy \mk{CRY-1894}. The tick fixes a vector, $\det(1 - W^k) = 0$, and of these copies keeps only the doubling; its clocks of 2, 3 and 5 are labels, the day's sum of bits modulo 30. The numbers $3$, $4$, $3 - \varphi$, $\varphi + 2$ found at E9 \mk{CRY-1759} are $|1 - \zeta|^2$ for $\zeta$ of order 3, 2, 5: these squared stretches.
+
+\paragraph{Frames and piles}
+With each nucleon root used at most $k$ times, $5k$ closed fours is the counting bound: ten are attained at $k = 2$, two at each place, fifteen at $k = 3$, while five disjoint fours at $k = 1$ are not. On the raster with twelve neighbours, coloured by places, the stop 'fourteen fit, the fifteenth does not' belongs to one choice of pile: of the 1089 connected piles of fifteen around an inside four, 765 colour three a place, among them the densest. So the break at nickel-56, 28 a kind, is open as a count (computed exactly) \mk{CRY-1874}. Over a day the 30 closed fours put their four members in one frame on 162 of 900 ticks, one apart on 378 and two apart on 360; the place steps on 180 ticks, always by its two neutrons of that tick, and after ten ticks a four is itself with every member one frame down \mk{CRY-1875}.
+
+Placed up the stack, closed fours take one frame each: two in one frame always cost, and four or more frames apart they do not meet. A body of $n$ such units takes $n$ frames and binds at the free chain's slope of $-6$ a nucleon, but above it: still a line, with $A = 5$ bound and no shell \mk{CRY-1976}. Counted with closed fours across frames, each root at most once a level, $k$ frames hold 16, 40, 60 nucleons and then 20 a frame: 8 and 20 a kind at one and two frames, oxygen-16 and calcium-40, and then a straight line, with nothing at 28, 82 or 126 \mk{CRY-1977}.
+
+\paragraph{The bracket as a walk, and holons counted}
+The bracket of E8 is the difference channel of the event of two on the two orders of a product. In the lattice algebra $e_ae_b = \epsilon(a,b)\,e_{a+b}$, with $\epsilon$ the Frenkel–Kac sign,
+
+\[\frac{e_ae_b - e_be_a}{\sqrt2} = \sqrt2\,\epsilon(a,b)\,e_{a+b} \qquad\text{exactly when } \langle a, b\rangle \text{ is odd},\]
+
+and like roots have an empty difference channel, as like chronons do; that the event acts on the two orders of a product is a reading \mk{CRY-2008}. As a hop, $K = i\sum_a L(e_a)$ is Hermitian, with a quarter turn through every triangle. On a ball of 2401 points of the lattice the unsigned hop's levels are irreducibles of E8's Weyl group ($240 = 1 + 8 + 35 + 84 + 112$ on the roots); the bracket-signed hop splits every multiplet into single levels, and of the Weyl elements tested only $-1$ and the Coxeter element of order 30 taken in the cocycle's own order of the nodes, with its powers, lift to its symmetries. Neither gives the magic numbers. With a strong well put in as a guide, the signed hop's lowest levels fill 2, 6, 14 in order, the start of the spin-orbit series: one ball and one well, an open lead \mk{CRY-2009}.
+
+The spin-orbit closures are counts of holons. $\mathrm{Sym}^N(\tfrac12, \tfrac12) = \sum_{k = N, N-2, \dots}(\tfrac k2, \tfrac k2)$, and with spin the level $j = N + \tfrac12$ lies only in the harmonic top $(\tfrac N2, \tfrac N2)$, so
+
+\[2\binom{N+2}{3} + 2(N+1) = 2,\ 6,\ 14,\ 28,\ 50,\ 82,\ 126,\ 184 :\]
+
+all symmetric states of $N - 1$ holons, traces kept, and the stretched top of $N$ (proven by hand, computed to $N = 30$). On one set of nine mutually adjacent points the series ends at 184 only if shell $N$ takes $N + 2$ points, the count of the nine above, and then nothing follows it; no counting ends it at 126. Which counting is the nucleus's is not decided \mk{CRY-2016}. Two chronon pairs contracted on their $SO(4)$ indices land on an adjacent point through the bracket when their copies are perpendicular, two apart when they are the same, and the harmonic part never lands on an adjacent or the same point; so the lead that a nucleus keeps traces because its holons are adjacent holds only weakly \mk{CRY-2015}. The frame's 120 is Madelung's 120 as a total and no more: affine E8's squared marks $1, 4, 9, 16, 36, 25, 16, 9, 4$ cannot be cut into Madelung's groups, the positive roots by height from the top give $2, 2, 8, 8$ and then 21, not 18, and all roots by $|\text{height}|$ give the oscillator's $2, 6, 12, 20$ and then 32, not 30. These are count matches with no map of states, kept as leads \mk{CRY-2011}.
+
+\paragraph{Spin-orbit on the walk}
+In the shell model the closures from 28 on come from spin-orbit coupling of the nuclear sign. Bound to a fixed centre and read in its own valley, the walk splits a $p$ level by spin into four and eight states ($J^2$ near $\tfrac34$ and $\tfrac{15}4$). Bound by a phase per tick (a vector potential), $p_{1/2}$ lies lowest, the atom's order; bound by a change of the mass angle (a scalar potential), $p_{3/2}$ lies lowest, the nucleus's; in 51 runs over ten settings \mk{CRY-1978}; which way a nucleus is bound is put in. This is what the Dirac equation does with the two kinds of binding, the spin-orbit term going as $r^{-1}\,d(V - S)/dr$ (textbook, from memory). A repulsive vector put in beside the scalar raises the split to $0.76$ of the shell spacing at $g_v/g_s = 0.9$ (on a four-component control; the walk's own step gives 3 to 8 per cent more); on the net's own $1/r$ kernel the shells stay hydrogen's and 28 is not made \mk{CRY-1983, CRY-1984}. On a short-range well, put in, the closures are the shell model's: with a Woods-Saxon well and the centre's depth held, the walk gives $2, 8, 20, 40$ with no vector, and at $g_v/g_s = 0.85$ its five largest gaps fall at $2, 8, 20, 28, 50$ (20 under the threshold of 1.5 mean spacings), the $1f_{7/2}$ and $1g_{9/2}$ leaving their shells; in a deeper well at $0.8$ the levels fall into the same shells through 82 \mk{CRY-1993}. A folded Yukawa well at $0.85$ clears only 2, 8, 28: the window moves with the shape. As the vector share runs from 0 to 1 the closures move from the oscillator's series toward the spin-orbit series, the two rows of counts on $E_8$, with the measured numbers in between \mk{CRY-1994}: a shape, not a mechanism. Put in: the well's shape, size and depth, the ratio (a window found, not forced) and the threshold that names a gap. With the nucleus's order and the shells $s, p, d$ put in, 13 of 14 light ground states have the measured spin and parity \mk{CRY-1982}.
+
+Bound by the net's own kernel, a spin-$\tfrac12$ control step with the walk's mass shell splits the p level with the same signs, $p_{1/2}$ below in 7 of 7 settings as a phase and $p_{3/2}$ below in 6 of 6 as a change of the mass angle, by $0.03$ to $0.5$ of the p binding \mk{CRY-1973}. Filling it fails the shell numbers: the second s lies below the p levels, so the closures per kind are $2, 4, 6, 10$ or $2, 4, 8, 10$, not $2, 6, 8$; the textbook order is reached only by assuming a short well \mk{CRY-1974}. The walk's own 16-component step has the symmetry of a square prism, not of the cube: 16 of the 48 signed permutations, those that keep the middle axis. Its bound levels come in fours and eights where a spin $\tfrac12$ would give twos and fours, a second spin $\tfrac12$ beside the first, which we read, without showing it, as the quaternion's turning from the right \mk{CRY-1979}.
+
+The nuclear well is the modem's share. The Woods–Saxon profile is $1/(1 + e^{(r-R)/a}) = \alpha(\varphi)$ at $\varphi = (r - R)/2a$, and since $d\alpha/dr = -\alpha\omega/a$ its spin-orbit surface term is $\alpha\omega/a$, with $4\alpha\omega = \operatorname{sech}^2\varphi = \cos^2\theta$ (exact). The scalar and the vector are the two phases per tick on the halves of the mass operator, $\Sigma = V + S = -(g_s - g_v)f$ and $\Delta = V - S = (g_s + g_v)f$, and the window $g_v/g_s \in [0.8, 0.85]$ is exactly $\Delta/|\Sigma| \in [9, \tfrac{37}{3}]$. Five ratios read off the modem at the $\tfrac29$ point, $\tfrac13$, $0.354$, $\tfrac23$, $\tfrac89$ and $0.943$, were stated before computing; none lands, so the ratio stays put in \mk{CRY-2012}. The share's surface is a sharp edge folded with an infinite series of Yukawa terms,
+
+\[G(r) = \frac{1}{2\pi a^2 r}\sum_{n\ge1} (-1)^{n+1} n^2 e^{-nr/a} ,\]
+
+not one folded Yukawa; a fold matched to the share gives the share's closures, and $a/R$ is not forced \mk{CRY-2013}. With each magic number in its own well of radius $r_0 (2N)^{1/3}$, no ratio clears all of 8, 20, 28, 50 and 82 at 1.5 mean spacings; read without a threshold (post hoc), the smallest closure gap is largest at $g_v/g_s = 0.8$, all five at $0.45$ to $0.56$ of the shell spacing \mk{CRY-2014}. A radial solver whose lower component is $\sqrt2$ times Dirac's reproduces the three-dimensional control to about $10^{-5}$, in a twentieth of a second a well, which makes spectra for the whole chart cheap \mk{CRY-2020}.
+
+\paragraph{The measured table, as a guide}
+Nothing here is a result. The deuteron, triton and helium-4 bind as $1 : 3.813 : 12.720$, between the closed threes $1 : 4 : 10$ and $1 : 4 : 16$; nine mutually adjacent nucleons, with units fixed below five, overshoot by factors 2.9 to 20.7 \mk{CRY-1890}. On a net of twelve neighbours, which is put in, mirror nuclei follow the count of proton pairs by inverse distance to a ratio 0.856 with spread 0.038 \mk{CRY-1891}, and the binding with the protons' push and the cost of unequal kinds added back is 2.80 MeV a link, flat to 1.3 per cent over 2457 nuclei from $A = 16$, beside $B(t)/3 = 2.83$ MeV. That was found post hoc, and the flatness may be two errors cancelling \mk{CRY-1892}.
+
+\paragraph{Why no sizes}
+With $b$ the day vector the tick fixes, $b = -s_5$ for $s_5 = \sum_k h_k$, and $c$ the changer, $\langle p, b\rangle = \langle n, b\rangle = -3$ and $\langle p, c\rangle = -\langle n, c\rangle = 1$, so the summed root $S$ of a cluster has two parts that only count, $\langle S, b\rangle = -6\cdot\tfrac A2$ and $\langle S, c\rangle = Z - N$: the chart of the nuclei has its own axes, deuterons $A/2$ and lone neutrons $N - Z$ \mk{CRY-1912, CRY-1952}. For two roots the overlap of their days of thirty bits is E8's form weighted on the tick's rings, $\sum_t g_t(a)\,g_t(a') = \langle a, (\Pi_1 + 15\,\Pi_2 + 10\,\Pi_3 + 6\,\Pi_5)\,a'\rangle$, $\Pi_k$ the projection on the ring of $k$ \mk{CRY-1910}.
+
+The tick sees a cluster through its summed root $S$ alone. With $G_t$ the bits of all members on tick $t$, $Z$ proton and $N$ neutron roots, $A = Z + N$, for every cluster (an identity of bilinear forms; checked on 3730, in both orders of the reflections; not in Lean) \mk{CRY-1910}:
+
+\[\sum_{t=0}^{29} G_t^2 = 6\,\langle S, S\rangle - \tfrac32 A^2 + \tfrac92 (N - Z)^2 .\]
+
+Read as an energy, this has a cost of unequal kinds, a term quadratic in $N - Z$ with the sign a cost would have, with no $1/A$; a closed four has its place's day doubled, and 105 fours share that day. The algebra says the same: with $X_S = \sum (e_a - e_{-a})$ over the members, $\operatorname{ad}X_S(\operatorname{ad}X_S^2 - A)(\operatorname{ad}X_S^2 - 4A) = 0$ for the deuteron, the triton, helium-3 and the closed four, so to every invariant of E8 such a cluster is one root made $\sqrt A$ larger; it holds as well for one set of helium-5 and one of beryllium-8, so it is not special to the closed four \mk{CRY-1905, CRY-1962}. The pair Casimir summed over pairs has lowest values $-30$, $-42$, $-58$, that is $1 : 1.4 : 1.93$, and lies between $-30A$ and $A(A-1)$, so its size is at most $30A$ for $A \le 31$ \mk{CRY-1904, CRY-1961}; closed walks through the bracket and frame quantities at E12 are no nearer, and frames added at E12 never give a mass defect \mk{CRY-1906, CRY-1911}. No quantity of the summed day, of frames added at E12 or of roots kept apart on the four null vectors ($0 : 2 : 4$) is within ten per cent of both measured ratios for the linked clusters \mk{CRY-1911, CRY-1915}. The measured ratios ask for a term that is not a function of the summed root.
+
+\paragraph{A formula, as a flashlight}
+Take the closed four as the unit, helium-4, and pile $U = A/4$ units on a net of twelve neighbours. With $B_\alpha$ and $B_d$ the measured bindings of helium-4 and the deuteron,
+
+\[B(Z, N) = U B_\alpha + a_P\big[P(U) - 1\big] - a_U\big[K(Z, N) - U K(2, 2)\big] - 20\ln 2\; B_d\Big[\log_2\binom{A}{A/2} - \log_2\binom{A}{Z}\Big],\]
+
+\[K(Z, N) = Z^2\,\Gamma(\tfrac{A}{2}) - Z + \tfrac14\big(L + L_{\rm in}\big) + 3\,\epsilon\,o , \qquad \epsilon = 1 - \frac{P(U)}{6U} .\]
+
+$P(U)$ counts the touching pairs in the closest pile of $U$ units. $\Gamma(k)$ is the net's lattice Green function over its value at the origin, averaged over all pairs of the $k$ points nearest a centre: the protons' push. $L = s_Zx_Z + s_Nx_N - \tfrac12(s_Z + s_N)x_Zx_N$ counts open layers, $x = 4f(s - f)/s^2$ for a layer of $s$ seats with $f$ filled, and $L_{\rm in}$ charges $s\,x$ once more for a kind between 8 and 28. $o$ is the number of odd kinds, $\epsilon$ the share of a unit's neighbours that are missing. The last bracket is the bits short of the most it could take to say which nucleons are protons, $(N - Z)^2/(2A\ln 2)$ to second order. Subtracting $U K(2,2)$ makes helium-4 exact, and no nucleon is held at a loss: $B$ is the largest value on the way down. The ledger \mk{CRY-1869, CRY-1952}:
+
+\begin{itemize}
+\item measured: $B_\alpha = 28.296$ MeV, $B_d = 2.224$ MeV;
+\item fitted: $a_P = 5.280$ MeV a touching pair, $a_U = 1.031$ MeV a count (least squares on the 2457 nuclei with $A \ge 16$);
+\item put in: the net of twelve neighbours; the weights $1$, $\tfrac14$, $1$ of push, layers and odd; $L_{\rm in}$ and its end at 28; the half for closing together; the pair left out; the twenty of $20\ln 2$; the closures $2, 6, 8, 14, 20, 28, 50, 82, 126, 184$. Several were set with the measured table in view: about fifteen adjusted things in all;
+\item exact: on the net, $P(U)$ (counted to ten units, a smooth average of counted piles beyond) and $\Gamma(k)$; in E8, the two series of counts, that a set with no exchange pair stops at four, and the axes $A/2$ and $N - Z$. No term's size.
+\end{itemize}
+On the 2540 nuclei with a measured binding and $Z, N \ge 2$ (IAEA ground-state table) the mean miss is 1.687 MeV (rms 2.21), 41 per cent within 1 MeV and 67 within 2, against 2.506 MeV for the textbook's five terms fitted to the same nuclei, and 1.91 to 2.01 MeV for the five terms with a simple shell term added; we count two fitted constants, two measured bindings and structure set post hoc against five fitted terms. The formula holds too little along $Z$ or $N = 50$ ($+2.70$ MeV) and 82 ($+1.92$) and at the neutron-rich edge of the light nuclei, too much above lead ($-1.90$) \mk{CRY-1869, CRY-1912, CRY-1952}. For half-lives two textbook rules are borrowed, Sargent's for beta decay and Geiger and Nuttall's for alpha, with three numbers of scale read off the measured half-lives. Calculated follows measured in rank with correlation 0.859 over the 2282 unstable nuclei, the direction of beta decay is right for 1838 of 1863, and 158 of the 241 stable nuclei are called stable, 49 unstable ones wrongly so; the five terms through the same rules give 0.778, 1831, 148 and 48. Most of this any formula with the valley in the right place gives \mk{CRY-1912}.
+
+Some checks carry no fit (a guide) \mk{CRY-1870}. To second order the formula's cost of unequal kinds is $10\,B_d\,(N - Z)^2/A = 22.24\ \text{MeV}\,(N - Z)^2/A$, with nothing fitted for it, against $22.20$ for the five terms' fitted coefficient on the same nuclei; but it was found after the fitted worth of a bit was known, and with a surface part beside it the fitted number is $27.5$. On the measured line $N = Z$ a further helium-4 unit is worth $7.7$ to $8.0$ MeV for the twelfth to the fourteenth, up to nickel-56, and $2.2$ to $2.7$ MeV behind it, and the top of $B/A$, measured at $Z = 28$, $N = 34$ ($8.795$ MeV), is where the formula puts it ($8.822$); the five terms put it at $Z = 26$, $N = 32$. A slip is on record: the closest pile of ten units has 25 touching pairs, not the 24 the formula's code uses; it is not yet corrected \mk{CRY-1869, CRY-2024}.
+
+\paragraph{The walk's shells against the chart}
+The formula's closures are put in by hand. Its shells can be taken from the walk instead: the walk's levels in the share well above, for every nucleus, turned into a shell correction by Strutinsky's method. All of this is a fit to measured binding, a guide. Added with one fitted scale, a spherical shell term leaves the formula where it was, $1.687 \to 1.699$ MeV with the scale near zero, while it takes the five terms from $2.506$ to $2.148$ MeV: the formula's closure terms already hold what a spherical term adds \mk{CRY-2019}. With the hand shells taken out and the walk's put in, the formula loses, $2.094$ MeV and a half-life rank correlation of $0.795$ against $0.859$, though it does better on the lines $Z$ or $N = 50$ ($+2.70 \to +0.78$ MeV, signed) and 82 ($+1.92 \to +1.07$) \mk{CRY-2021}. The formula's odd term is its pairing term: a free textbook $a_p\delta/\sqrt A$ on top adds nothing \mk{CRY-2022}.
+
+Deformed, the walk's well with a textbook liquid drop puts the rare earths gadolinium to ytterbium at $\beta_2 = 0.27$ to $0.30$ and the actinides thorium to curium at $0.21$ to $0.24$, all prolate, and oxygen-16, calcium-40, tin-132 and lead-208 spherical (the textbook's values about $0.28$ and $0.23$, from memory) \mk{CRY-2032}. Over the 642 measured even-even nuclei, the deformed term with one scale takes the formula from $1.746$ to $1.647$ MeV and the signed misses at 50 and 82 from $+2.72$ and $+1.96$ to $+1.68$ and $+0.94$, but $N = 126$ from $-1.08$ to $-3.04$; without pairing 90 per cent of them come out deformed \mk{CRY-2033}. With pairing and blocking, the pseudo-continuum left out of the pairing (a choice made post hoc), the deformed shapes stay ($\beta_2 = 0.279$ and $0.231$), the share deformed falls to 52 per cent, and magic nuclei are deformed in 2 per cent of cases \mk{CRY-2052}. Over the whole chart, the formula without its hand shells plus one scale on the walk's term reaches $1.660$ MeV (rms $2.19$), just below the formula's $1.687$ ($2.213$), but its half-life rank correlation falls to $0.776$; it has one more fitted number and about twenty shell, deformation and pairing put-ins in place of six hand-shell ones. No walk-shell formula beats the formula on both binding and half-lives \mk{CRY-2053}.
+
+Two further shapes, as guides. The closest pile of helium-4 units has a shape, often forced, but it does not track the nucleus: $r = -0.10$ against the measured $|\beta_2|$ for $A = 20$ to $240$, spherical where nuclei are deformed and deformed where they are spherical \mk{CRY-2024}. The shell's own $U(3)$, $\mathrm{Sym}^m(\mathbb R^3)$ from holons, with four states an orbital state, gives Elliott's leading $SU(3)$ irreducibles exactly, neon-20 $(8,0)$, magnesium-24 $(8,4)$, sulphur-32 $(4,8)$, argon-36 $(0,8)$, with silicon-28 tied between $(12,0)$ and $(0,12)$: neon and magnesium prolate, argon oblate, oxygen-16 and calcium-40 spherical; sulphur-32, nickel-56 and strontium-76 are missed, and the size is about half the measured $\beta$ (median ratio $0.57$). Borrowed, from memory: the two kinds alike, Wigner's most symmetric spatial diagram, and Elliott's choice of the largest Casimir; the structure gives the $U(3)$ and the exclusion, not the selector \mk{CRY-2025}.
+
+\paragraph{Gamma}
+Of the 240 roots only the 20 movers are neutral, colourless and change neither $A$ nor $N - Z$; the six other roots with product 0 with both axes of the chart are the gluons. At E12 a mover's frame lies on no single link, so it is not light in the sense of a lone frame on one link \mk{CRY-1965}. Ten pairs of movers do shed one link's frame, two nucleon roots changing slot together. That a gamma is a mover let go is a reading for the charges only (standard order) \mk{CRY-1919}.
+
+Measured, this is what a reading has to reach. The IAEA table of gamma transitions (299,105 transitions of 2,288 nuclides; counted, nothing fitted; the file gives no uncertainties; mirror levels matched by spin, parity and order) has 673 even-even nuclei with a $0^+$ ground state and a first $2^+$ level, 410 of them with a measured $B(E2; 2^+_1 \to 0^+_1)$. In medians, by distance from the closures \mk{CRY-1943}:
+
+\begin{center}\begin{tabular}{p{0.5\linewidth}llll}\hline
+even-even nuclei & number & $E(2^+_1)$, keV & $B(E2)$, W.u. & $E(4^+_1)/E(2^+_1)$ \\ \hline
+$Z$ and $N$ both closed & 8 & 3973 & 4.3 & 1.26 \\
+one of them closed & 115 & 1333 & 8.5 & 1.64 \\
+neither closed, one two away & 182 & 729 & 16.8 & 2.23 \\
+both four or more away & 368 & 252 & 78.7 & 2.66 \\
+\hline\end{tabular}\end{center}
+
+The 357 transitions from a $0^+$ to a $0^+$ carry the label E0 or none, never E1, M1 or E2. In 77 pairs of mirror nuclei with the same E2 transition measured in both, the ratio of the proton-rich to the neutron-rich strength has quartiles 0.75, 1.52 and 3.33. Nuclei with only neutrons outside closures shed E2 as strongly as those with only protons outside, 9.0 against 8.45 W.u. in the median. In nuclei with $N = Z$, E1 between states of isospin $T = 0$ (median $5.65\times10^{-5}$ W.u., 132 transitions) is weaker by factors of 8 and 57 than E1 that changes $T$ \mk{CRY-1943}.
+
+Neither reading stands as stated \mk{CRY-1944}. If only the charge sheds, only proton roots take the step, and for lithium-7 against beryllium-7 the mirror ratio is 0 or infinite on 94 per cent of the transitions between orbits. If the places' own directions shed, the same on both kinds, the ratio is exactly 1, and the weak E1 between $T = 0$ states cannot come out. The charge direction $Q_{\rm dir} = s_5/6 + c/2$ has a part equal on both kinds and a part opposite; that the two act with different weights is what the table asks for, a reading by hand, and nothing gives the weights. A like pair of nucleon roots is the vector of one place and no scalar of the five; the count of pairs has no pairing gap and does not follow the measured $E(2^+_1)$ \mk{CRY-1945}.
+
+\paragraph{Measured levels}
+Joined by mover steps, the sets of nucleon roots of each $(Z, N)$ with $A \le 8$ form one graph, with levels in $\langle S, S\rangle$ (3, 4, 6, 8, 10, 11 and 12 levels from the deuteron to beryllium-8); the linked deuterons are lowest, the closed fours in the second level \mk{CRY-1920}. The stabiliser of the five places in E8's Weyl group, $S_5 \times S_3 \times \mathbb{Z}_2$ of order 1440 (that reflections generate it is one step by hand, Steinberg's), removes copies and not second states: 3, 8 and 19 sets for the deuteron, the triton and helium-4 \mk{CRY-1925}. Measured, as a guide: of 27 nuclides to $A = 8$, 13 are bound and 10 of these have no bound excited state. Of thirteen rules for which sets are states, "all products 0" has everything to helium-4 and everything unbound right (20 of 27) and misses every bound nucleus above helium-4; over the 13 bound ones none beats "exactly one state" \mk{CRY-1926}. Spin and parity are not given by the places; the layers of the closure series are the textbook major shells only from 28 on, and resemble the pseudo-spin scheme (Arima, Harvey and Shimizu; Hecht and Adler; 1969, from memory) \mk{CRY-1921, CRY-1967}. Where spin can and cannot sit is the paragraph on spin below.
+
+\paragraph{Sums and a product}
+Why a closed four holds nothing beside it is one line. For a closed four $F$ about $h$ and every nucleon root $b$,
+
+\[\sum_{a \in F}\langle b, a\rangle = 2\,\langle b, h\rangle \in \{0, 2\} ,\]
+
+so a further root never has more links than exchange pairs (standard order, five places; not in Lean) \mk{CRY-1927}. Four second units were tried against the measured fact that lithium is bound and $A = 5$ and beryllium-8 are not: a neighbouring holon, a second E8 at E17, a neighbouring level of the stack, and a chain wound up the stack by the tick. None tells them apart \mk{CRY-1927, CRY-1928, CRY-1929, CRY-1935}. The reason is one: a sum over pairs is the squared length of the summed root. On the wound chain, with $W^m a$ the member on level $m$, the sum splits over the tick's clocks, for every root and $k$ up to 30 (both orders of the reflections; not in Lean) \mk{CRY-1934}:
+
+\[\Big|\sum_{m<k} W^m a\Big|^2 = k^2|a_1|^2 + [k \text{ odd}]\,|a_2|^2 + D_3(k)|a_3|^2 + D_{5,1}(k)|a_{5+}|^2 + D_{5,2}(k)|a_{5-}|^2 , \qquad D_{p,j}(k) = \frac{\sin^2(\pi j k/p)}{\sin^2(\pi j/p)} ,\]
+
+with $D_{5,1} = (0, 1, \varphi^2, \varphi^2, 1)$ and $D_{5,2} = (0, 1, \varphi^{-2}, \varphi^{-2}, 1)$. A nucleon root has no part on the clock of three; the twenty are two tick orbits of ten, a chain closes at ten, and only the deuteron step binds \mk{CRY-1935}.
+
+A product gives a capacity. With $V = \det\,[\langle a_i, a_j\rangle]$: the twenty nucleon roots span six dimensions, so at most four are at right angles ($V = 2^4$, at four only the closed four), at most six are independent ($V = 3k^2$, largest $V = 27$, three pairs at right angles), and $V = 0$ from seven: one E8 cannot hold seven. Across units $V(C_1 \cup C_2) \le V(C_1)\,V(C_2)$, with equality exactly when the two are at right angles: Fischer's inequality, checked on 11,346 splits (standard order, five places; not in Lean; Hadamard's and Fischer's inequalities are textbook, named from memory) \mk{CRY-1936, CRY-1937}. That is a hard stop, not a binding: the measured stops are at four, five and eight, not at six.
+
+\paragraph{Spin}
+Spin one half does not sit inside E8 beside the charges. The roots at right angles to the six gluons, the changer and $s_5 = \sum_k h_k$ are exactly the twenty movers: what commutes with the standard model's charges is the $sl(5)$ of the five places. An $sl(2)$ in it has $J_z = \mathrm{diag}(j_0, \dots, j_4)$, every $2j_k$ whole, $\sum_k j_k = 0$, and with $P_k = h_k - \tfrac15 s_5$
+
+\[m(x) = \sum_{k=0}^{4} j_k\,\langle x, P_k\rangle , \qquad \#\{\text{slots with } m \text{ half-whole}\} = t\,(5 - t) \in \{0, 4, 6\} ,\]
+
+$t$ the number of half-whole $j_k$, which is even: never all ten slots (6561 $J_z$ scanned; standard order; not in Lean). A Lorentz algebra $sl(2) + sl(2)$ among four places makes each of the 128 spinor roots of the $D_8$ with the fifth place left out a doublet of exactly one $sl(2)$, and turns that place's four sixteens into $(16, (2,1)) + (16, (1,2))$: one family and one mirror family, the copies spent on spin \mk{CRY-1949}. The hand is no spin either: $g(x) = 5\langle x, P_k\rangle \bmod 5$ is the same for every place and adds under sums of roots, the left hand is $g \in \{3, 4\}$, the right $g \in \{1, 2\}$ with all twenty nucleon roots, and two left-handed roots sum to a left-handed root in 300 cases and to a right-handed one in 900: no linear function is a helicity \mk{CRY-1950}.
+
+So spin enters as a product across the modem. Put in, once: a state is a root times a two-component spinor of the walk, the root's hand its chirality \mk{CRY-1950, CRY-734, CRY-415}. Put in for nuclei, a second thing: a pairing rule (like pairs to 0, an odd nucleon $\tfrac12$, an odd proton with an odd neutron in $T = 0$ to 1, parity $+$). Against the measured ground states of n, p, d, t, helium-3, helium-4, lithium-6, lithium-7, beryllium-9, boron-10, carbon-12, nitrogen-14, oxygen-16 and oxygen-17: whole against half-whole right for 14 of 14, spin and parity for 10 of 14. The misses are lithium-7 and beryllium-9 ($\tfrac32^-$), boron-10 ($3^+$) and oxygen-17 ($\tfrac52^+$), the four that need an orbital part \mk{CRY-1950}. Both scores are carried by the two put-ins, as in any model of spin-$\tfrac12$ nucleons with pairing; E8 enters neither. With any $sl(2)$ of the places inside E8 the measured spin is the only one on offer for 0 of 14 \mk{CRY-1949}.
+
+One rule is exact. Hypercharge is $\tfrac12$ on every nucleon root, so with $n_k = \sum_a \langle a, P_k\rangle$, for every cluster (2000 at random),
+
+\[\sum_a Q_a\,\langle a, P_k\rangle = \tfrac12\,n_k + \sum_a T_{3,a}\,\langle a, P_k\rangle :\]
+
+charge times position is half the total position, which cannot leave a representation of the places' $sl(5)$, and an isovector, which has no matrix element between two states of $T = 0$. Electric dipole transitions between $T = 0$ states of $N = Z$ nuclei vanish between single sets of roots (the isovector part by the triangle rule, checked on the deuteron's 55 states; the isoscalar part is diagonal on single sets, not on their mixtures), once position is an operator of the places (a reading); measured they are weaker by 8 to 57 \mk{CRY-1951, CRY-1943}. No mirror ratio is forced. The charge direction is a scalar of every $so(3)$ of the places, so that no single photon passes between two $0^+$ states is not obtained inside E8; with spin put in it is the transversality of spin one, carried over \mk{CRY-1951, CRY-602}.
+
+The same product counts the quark model's~\cite{gellmann1964,zweig1964,zweig1964b} 56 of $SU(6)$, $\mathrm{Sym}^3(6)$: with six quark roots a colour ($u, d, s$ by two hands), three roots of three colours are 56 multisets, and with the hand read as helicity
+
+\[10 \times 4 + 8 \times 2 = 56 ,\]
+
+ten of spin $\tfrac32$ and eight of spin $\tfrac12$, for all 60 conventions; mesons $36 = 6 \times 6 = 9 \times (1 + 3)$. A count only: the $su(2)$ that turns one hand into the other is not in E8, and the sums do not tell the proton from the $\Delta^+$ \mk{CRY-1950}.
+
+\paragraph{A seventh nucleon}
+One holon has six independent nucleon directions. Of the sources tried, three give a seventh \mk{CRY-1941}; vectors outside the two parts and other splittings were not tried. In the same E8, only colour: one of the 168 coloured roots raises the rank to seven, none of the 72 colourless ones does, and a member in another holon is the same root. Up the chain of storeys, the second part $E_{n-9}$ at right angles to E8 holds roots of the nucleons' kind only from $E_6$ on, the same for every placement of the labels:
+
+\begin{center}\begin{tabular}{p{0.5\linewidth}llllll}\hline
+storey $n$ & 12 & 13 & 14 & 15 & 16 & 17 \\ \hline
+second part & $A_2 + A_1$ & $A_4$ & $D_5$ & $E_6$ & $E_7$ & $E_8$ \\
+its roots of the nucleons' kind & 0 & 0 & 0 & 4 & 16 & 40 \\
+directions they add & 0 & 0 & 0 & 2 & 5 & 6 \\
+independent nucleon directions in all & 6 & 6 & 6 & 8 & 11 & 12 \\
+largest set at right angles & 4 & 4 & 4 & 5 & 6 & 8 \\
+\hline\end{tabular}\end{center}
+
+And at E17, between the two E8 that a mirror carries onto each other: a set with its image spans one more dimension, seven in all 72 placements, and that direction is time-like, the one between the two time axes. There the volume $V$ has a sign: a closed four with one mirrored member never has $V = 0$, with three never $V > 0$, with a second four always $V = 0$ \mk{CRY-1942}. As a guide: bound nuclides exist at every $A \le 16$ except 5; a capacity by rank is silent at 5 and steps at 7, and no rule on units across the mirror scores above 17 of 27 or removes $A = 5$ \mk{CRY-1941, CRY-1942}. That the labels of the second root system mean anything is not shown, and whether the sign of $V$ across the mirror means anything is open. The two time axes are taken up in the section on the Coxeter element above E8 \mk{CRY-1946}.
+
+\paragraph{Roots in the stages, read}
+Read through a pairing of the places with links, which is a reading \mk{CRY-1960}, a root of E8 projected on the 70 stages of four links at E16 is at rest or null and never a moving body: a place is null in the 35 stages that hold its link and at rest in the other 35 ($m^2 = \tfrac43$), a proton root rests in 5 stages ($m^2 = \tfrac{16}{27}$) and a neutron root in 15 ($\tfrac{4}{27}$); with the other set of eight places the two kinds swap \mk{CRY-1903}. At E17, with nine links and 126 stages, roots of the second E8 are bodies at rest with 1, 1, 2 and 3 times a link's mass and move in most stages, while a closed four carried to the links rests in none \mk{CRY-1909}. A lead: masses at rest in units of a link's, once a rule says which stage is read.
+
+\paragraph{What joins nucleons}
+Only 32 of the 240 roots can be the edge of a closed three between nucleon roots in two adjacent holons: the five places and their opposites, the twenty movers, and the changer $\pm c$. No gluon is among them \mk{CRY-1927}. In quarks these 32 are exactly the sums of a quark and an antiquark root that keep the hand; the sums that flip it are the 40 doublet roots, the nucleon roots among them. The changer is the W's root \mk{CRY-1885}, $u\bar d$ by charge on left-handed quarks; it joins a proton and a neutron root of one slot, and its Cartan direction has the charges of a neutral isovector \mk{CRY-1931, CRY-1953}. A sum of roots carries charges only, not spin, parity or mass, so no meson is named \mk{CRY-1953}; a level difference $k\delta$ is fixed by the element of order thirty and carries no bits \mk{CRY-1930}; the textbook's pion exchange (named from memory), its range and the potential are not reached. The sums are listed in the section on the kind of a root.
+
+\paragraph{What is not there}
+\begin{itemize}
+\item Orbital motion, first. Nothing here carries an angular momentum of the slots: the four missed ground states, the multipole of a gamma and the shell model's levels all need it. Which rotation of the places, if any, adds to the spin is not found, and the product of the twenty roots, two spin states and $A$ members was not decomposed \mk{CRY-1950, CRY-1951}.
+\item A net in space. Projected to space the 240 steps give the body-centred lattice, eight nearest neighbours, or a hexagonal prism; of 401 time axes none gives twelve \mk{CRY-1895}. Of the 7560 subsystems $A_3$ of E8 the tick keeps none \mk{CRY-1896}, and a closed four lies in none \mk{CRY-1897}; whether the tick's square, which keeps two $A_3$, is the element to use is not decided.
+\item The worth of a link or of a closed four. Of 10,325 combinations of counts and pair quantities none is within ten per cent of both measured ratios \mk{CRY-1898}, and no invariant of E8 and no quantity of the summed day can be \mk{CRY-1905, CRY-1910}; a four-body invariant was not computed. That an exchange pair costs, which would make four the full shell, is not shown.
+\item Light from a nucleus: a mover is not light at E12 \mk{CRY-1919}. A label for the photon, where a charged root meets its opposite across levels, is in the section on a body and light \mk{CRY-1932}. Whether a gamma is the charge direction with a mover as the transition, or one link's frame shed by two movers together, is open, and nothing weighs the part of the charge direction equal on both kinds against the part that is opposite.
+\item What holds lithium together. A closed four holds nothing beside it in the pair count $\langle S, S\rangle$: right for $A = 5$ and beryllium-8, wrong for lithium-6 and lithium-7 \mk{CRY-1926}. No sum over pairs changes that, and a product only stops \mk{CRY-1935, CRY-1937}. Tried since: two E8 that share directions, the mirrored pair of E17, where the volume gets a sign and $A = 5$ stays \mk{CRY-1942, CRY-1948}. No rule tried keeps both the linked deuteron and the closed four at the bottom; what removes $A = 5$, and whether a capacity by rank is the right count (it steps at 7, not at 5), are open. Not tried: a count that is not a sum over pairs, the outside unit as a linked deuteron or triton, eight places.
+\item A rule that names a holon proton or neutron \mk{CRY-1889}. That the twenty roots are nucleons and a closed four helium-4 are names we gave.
+\item Shell closures from the structure alone. On the net's own $1/r$ kernel the walk's shells are hydrogen's; the shell model's come only with a short well whose shape, size and depth and the ratio $g_v/g_s$ are put in \mk{CRY-1974, CRY-1984, CRY-2012}. Why edges count for the closures 2, 8, 20 and not for 28 to 126 has no mechanism. Whether 184 closes depends on a counting of holons not decided, and the known nuclei stop seven neutrons short of it \mk{CRY-1871, CRY-2016}.
+\item Which copy a layered nucleus uses. The nesting belongs to E8's Coxeter element, not to the tick, which keeps only the doubling among the copies up to index 625; which of the two a layered nucleus should use is open \mk{CRY-1893, CRY-1894}.
+\item A shape. The closest pile of units does not select a nuclear shape; the shell's $U(3)$ gives the leading irreducible only with a selector borrowed \mk{CRY-2024, CRY-2025}.
+\item A better formula from the walk. Its shells, deformations and pairing do not beat the formula's hand-put shells on binding and half-lives together \mk{CRY-2053}.
+\end{itemize}

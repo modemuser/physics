@@ -1,0 +1,371 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the framework: the climb</title>
+<meta name="the assistant:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a spine of five places, each a band with its heading; place 1 is the slab at the top, the later places are rows of ropes, as registry/layout.json says. Rungs run downward: what others rest on sits highest. One mark a record. */
+:root {
+  /* one look, dark, in every viewer (25 Nov) */
+  --bg: #12151b; --panel: #1b2029; --ink: #e7eaf0; --muted: #9aa3b2; --line: #2e3542; --slab: #232a36;
+  --proven: #55b4d1; --computed: #2f7f99; --adopted: #a48bf0; --putin: #e0a13a; --open: #f0715f; --off: #6f7888; --settled: #7fc08c; --quiet: #6b7586; --faint: #3a424f; --ours: #a48bf0; --est: var(--proven); --named: #4fdc78; --focus: #ffd84a;
+  --display: 'Space Grotesk', 'Inter', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 14px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+.wrap { max-width: 1500px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; }
+h1 { font-family: var(--display); font-weight: 600; font-size: 26px; margin: 0; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--muted); max-width: 65ch; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { font: 500 12px var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 10px 4px 8px; display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.chip[aria-pressed="false"] { opacity: .4; }
+.chip.reset { padding: 4px 10px; color: var(--muted); }
+.chip:focus-visible, .m:focus-visible, input:focus-visible { outline: 2px solid var(--adopted); outline-offset: 2px; }
+.chip b { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+input[type=search] { font: 14px var(--body); padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); min-width: 0; width: 240px; max-width: 100%; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
+.climb { min-width: 0; overflow-x: auto; }
+.rows { display: flex; flex-direction: column; gap: 18px; }
+.ropes { display: grid; gap: 10px; align-items: start; min-width: 1040px; }
+.rope { display: flex; flex-direction: column; gap: 6px; }
+.rope h2 { font: 600 14px var(--display); margin: 0 0 2px; }
+.rope h2 span { display: block; font: 400 11px var(--body); color: var(--muted); }
+.rung { border-top: 1px solid var(--line); padding-top: 5px; }
+.rung h3 { font: 500 11px var(--body); color: var(--muted); margin: 0 0 4px; }
+.marks { display: flex; flex-wrap: wrap; gap: 4px; }
+.slab { background: var(--slab); border-radius: 8px; padding: 12px; margin-bottom: 10px; min-width: 940px; box-sizing: border-box; }
+.slab h2 { font: 600 14px var(--display); margin: 0 0 8px; }
+.slab .rungs { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: flex-end; }
+.slab .rung { border-top: 0; padding-top: 0; }
+.place { font: 600 13px var(--display); color: var(--muted); margin: 6px 0 -8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); min-width: 940px; }
+.place:first-child { margin-top: 0; }
+.m { width: 14px; height: 14px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; display: block; }
+.m i { position: absolute; inset: 1px; border-radius: 2px; box-sizing: border-box; }
+.m.proven i { background: var(--proven); }
+.m.computed i { background: repeating-linear-gradient(45deg, var(--computed) 0 2px, transparent 2px 4px); border: 1.5px solid var(--computed); }
+.m.by-hand i { background: linear-gradient(90deg, var(--proven) 50%, transparent 50%); border: 1.5px solid var(--proven); }
+.m.adopted i { background: var(--adopted); transform: rotate(45deg) scale(.82); }
+.m.put-in i { border: 2px solid var(--putin); transform: rotate(45deg) scale(.82); }
+.m.open i { border: 2px solid var(--quiet); border-radius: 50%; }
+.m.open.debt i { border-color: var(--open); }
+.m.parked i { border: 2px dashed var(--off); border-radius: 50%; }
+.m.failed i { background: linear-gradient(45deg, transparent 44%, var(--faint) 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, var(--faint) 44% 56%, transparent 56%); }
+.m.withdrawn i { background: linear-gradient(0deg, transparent 44%, var(--faint) 44% 56%, transparent 56%); border: 1.5px solid var(--faint); }
+.m.settled i { border: 1.5px solid var(--faint); background: linear-gradient(135deg, transparent 50%, var(--faint) 50%); }
+.m.todo i { border: 1.5px solid #8b94a4; }
+.m.must i { border: 2px solid var(--open); }
+.m.unc i { border: 2px dashed var(--putin); transform: rotate(45deg) scale(.82); }
+.m.kid { margin-left: -2px; }
+/* origin of a put-in or adopted diamond, by colour: purple = ours, blue = from established science, grey = only named or housekeeping; filled = adopted, hollow = put in. No origin yet keeps the yellow hollow / lilac filled look. */
+/* an adopted or put-in diamond that a later proof forced: a green ring (whole: forced; dashed: forced in part or in a stated class) */
+.m.forced i { outline: 2px solid var(--settled); outline-offset: 2px; } .m.forced-part i { outline: 2px dashed var(--settled); outline-offset: 2px; }
+.m.adopted.o-ours i { background: var(--ours); } .m.put-in.o-ours i { border-color: var(--ours); }
+.m.adopted.o-established i { background: var(--est); } .m.put-in.o-established i { border-color: var(--est); }
+.m.adopted.o-named i { background: var(--quiet); } .m.put-in.o-named i { border-color: var(--quiet); }
+.m.adopted.o-housekeeping i, .m.put-in.o-housekeeping i { background: none; border: 1.5px dashed var(--quiet); }
+.m.o-housekeeping { opacity: .55; }
+.m.dim { opacity: .12; }
+/* a worked case (the rules tried on one set-up): a triangle with rounded corners. Came out: hatched blue, like a computed result. Failed or withdrawn: grey with a line through. */
+.m.case i { inset: 0; border: 0; border-radius: 0; background: none no-repeat center / 100% 100%; }
+.m.case.computed i, .m.case.proven i, .m.case.by-hand i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cdefs%3E%3Cpattern id='h' width='3' height='3' patternUnits='userSpaceOnUse' patternTransform='rotate(-45)'%3E%3Crect width='1.5' height='3' fill='%232f7f99'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath d='M7 2.4 L12.4 11.8 H1.6 Z' fill='url(%23h)' stroke='%232f7f99' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.m.case.failed i, .m.case.withdrawn i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 2.4 L12.4 11.8 H1.6 Z' fill='none' stroke='%233a424f' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M0.8 8.2 H13.2' stroke='%233a424f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.m.gone { display: none; }
+/* a named result (one of the big names the climb aims at): a thin green frame round the mark, whatever its shape and fill; the fill still says how it stands. Drawn as a shadow just outside the box, so the selection outline sits outside it. */
+.m.named { box-shadow: 0 0 0 1.5px var(--named); border-radius: 3px; }
+.m.named.sel { outline-offset: 2.5px; }
+/* to work on next (26 Nov): a yellow frame, by hand, a few at a time; with a name too, the yellow sits outside the green */
+.m.focus { box-shadow: 0 0 0 1.5px var(--focus); border-radius: 3px; } .m.named.focus { box-shadow: 0 0 0 1.5px var(--named), 0 0 0 3px var(--focus); } .m.focus.sel { outline-offset: 4px; } .m.focus + .m.kid { margin-left: 1px; }
+aside .focus-line { color: var(--focus); font-weight: 600; margin: 0 0 6px; }
+.m.named + .m.kid { margin-left: 1px; }
+/* one name, one box (1 Dec): on the new map a named box has a green frame from the start; the inside fills in steps (empty, a third, two thirds, full), whatever the status. Replaces the status shape and the outer ring. */
+.m.named.fl { box-shadow: none; } .m.named.fl.focus { box-shadow: 0 0 0 1.5px var(--focus); }
+.m.named.fl i { inset: 1px; border: 2px solid var(--named); border-radius: 2px; transform: none; outline: 0; background-image: none; background-color: transparent; }
+.m.named.fl.fl1 i { background: linear-gradient(to top, var(--named) 33%, transparent 33%); }
+.m.named.fl.fl2 i { background: linear-gradient(to top, var(--named) 66%, transparent 66%); }
+.m.named.fl.fl3 i { background: var(--named); }
+/* a target hit (1 Dec 2026): a published result reached from the tower; a green diamond, filled when proven, outlined with a lighter fill when computed */
+.m.th i { transform: rotate(45deg) scale(.82); border: 2px solid var(--named); border-radius: 2px; background-image: none; background-color: transparent; }
+.m.th.proven i { background: var(--named); } .m.th.computed i { background: color-mix(in srgb, var(--named) 30%, transparent); }
+/* diamonds (1 Dec 2026): every published or measured result to reach, one diamond each, by state. Green frame like a target hit; the inside says how it stands. */
+.m.dm i { transform: rotate(45deg) scale(.82); border: 2px solid var(--named); border-radius: 2px; background: transparent; }
+.m.dm-filled i, .m.dm-escaped i { background: var(--named); }
+.m.dm-part i { background: linear-gradient(45deg, var(--named) 50%, transparent 50%); }
+.m.dm-different i { background: radial-gradient(circle, var(--proven) 0 30%, transparent 34%); }
+.m.dm-undecided i { background: radial-gradient(circle, var(--off) 0 30%, transparent 34%); }
+.m.dm-evaded i { border-color: var(--putin); border-style: dashed; }
+.m.dm-not_evaded i { border-color: var(--putin); background: color-mix(in srgb, var(--putin) 45%, transparent); }
+.m.dm-broken i { border-color: var(--open); background: linear-gradient(var(--bg), var(--bg)) center / 2px 100% no-repeat, linear-gradient(var(--bg), var(--bg)) center / 100% 2px no-repeat, var(--open); }
+section.headlines { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; }
+section.headlines h2 { font: 600 14px var(--display); margin: 0 0 4px; }
+section.headlines h2 b { color: var(--named); font-variant-numeric: tabular-nums; }
+section.headlines h3.hg { font: 600 12px var(--body); color: var(--muted); margin: 10px 0 2px; text-transform: none; }
+section.headlines em.lev { font-style: normal; font-size: 10.5px; padding: 0 5px; border-radius: 8px; border: 1px solid var(--line); margin-left: 4px; white-space: nowrap; }
+section.headlines em.lev-lean { border-color: var(--named); color: var(--named); }
+section.headlines em.lev-exact, section.headlines em.lev-numeric { color: inherit; }
+section.headlines em.lev-reading { color: var(--muted); border-style: dashed; }
+section.headlines em.cnt { font-style: normal; font-size: 10.5px; color: var(--muted); margin-left: 6px; }
+section.headlines ul.ladder { margin: 4px 0 6px; padding-left: 0; list-style: none; font-size: 13px; line-height: 1.5; max-width: 80ch; }
+section.headlines ul.ladder li { margin: 2px 0; }
+section.headlines ul.ladder em.lev { margin-left: 0; margin-right: 4px; }
+section.headlines .hl-row .marks { display: inline-flex; flex-wrap: wrap; gap: 3px 4px; align-items: center; vertical-align: middle; }
+section.headlines .hlb { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+section.headlines button.nmb { font: 12px var(--body); border: 0; background: transparent; color: inherit; cursor: pointer; padding: 0 8px 0 1px; text-decoration: underline; text-decoration-color: var(--line); }
+section.headlines p.rest { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 8px; }
+section.headlines details { border-top: 1px solid var(--line); padding: 5px 0; }
+section.headlines summary { cursor: pointer; font: 500 13px var(--body); }
+section.headlines summary span { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+section.headlines p { margin: 5px 0 3px; font-size: 13px; line-height: 1.45; max-width: 75ch; }
+section.headlines .recs button { font: 12px var(--body); margin: 0 4px 3px 0; padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: inherit; cursor: pointer; }
+section.diamonds { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+section.diamonds h2 { font: 600 14px var(--display); margin: 0 0 2px; }
+section.diamonds h2 b { color: var(--named); font-variant-numeric: tabular-nums; }
+section.diamonds .tier { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 5px 0; border-top: 1px solid var(--line); }
+section.diamonds .tier h3 { font: 500 12px var(--body); color: var(--muted); margin: 0; }
+section.diamonds .marks { gap: 5px; }
+@media (max-width: 700px) { section.diamonds .tier { grid-template-columns: minmax(0, 1fr); } }
+.fillkey { display: inline-flex; gap: 5px; align-items: center; margin-right: 12px; white-space: nowrap; }
+.fillkey .m { display: inline-block; pointer-events: none; }
+details.names { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; }
+details.names summary { cursor: pointer; font: 500 13px var(--body); }
+details.names summary b { font: 600 18px var(--display); color: var(--named); font-variant-numeric: tabular-nums; margin-right: 4px; }
+details.names summary small { color: var(--muted); font-size: 12px; }
+.names .pl { font: 600 12.5px var(--display); color: var(--muted); margin: 10px 0 2px; }
+.names button { all: unset; cursor: pointer; display: grid; grid-template-columns: 16px minmax(9em, 14em) 5.5em minmax(0, 1fr); gap: 2px 10px; align-items: baseline; font-size: 12.5px; padding: 3px 0; }
+.names button:hover .nm { color: var(--named); }
+.names button .m { pointer-events: none; align-self: center; }
+.names button .nm { font-weight: 600; }
+.names button .i { font: 11px var(--mono); color: var(--muted); }
+.names button .how { color: var(--muted); }
+@media (max-width: 700px) { .names button { grid-template-columns: 16px minmax(0, 1fr) auto; } .names button .how { grid-column: 2 / -1; } }
+aside .named-line { color: var(--named); font-weight: 600; margin: 0 0 6px; }
+.tabs.seg { display: inline-flex; gap: 4px; margin: 0; align-items: center; } .tabs.seg[hidden] { display: none; }
+.tabs.seg button { padding: 3px 8px; }
+.m.sel { outline: 2px solid var(--ink); outline-offset: 1px; border-radius: 3px; }
+aside { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; position: sticky; top: calc(12px + env(safe-area-inset-top, 0px)); max-height: calc(100vh - 40px); overflow: auto; min-width: 0; }
+aside .id { font: 500 12px var(--mono); color: var(--muted); }
+aside h2 { font: 600 17px var(--display); margin: 4px 0 8px; text-wrap: balance; }
+aside p { margin: 0 0 10px; }
+aside dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; font-size: 12.5px; }
+aside dt { color: var(--muted); }
+aside dd { margin: 0; overflow-wrap: anywhere; }
+aside code { font: 12px var(--mono); }
+aside a { color: var(--proven); }
+.st { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.owed { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.owed button { all: unset; cursor: pointer; font-size: 12.5px; padding: 3px 0; display: flex; gap: 6px; align-items: baseline; }
+.owed button:hover { color: var(--proven); }
+.owed button span { font: 11px var(--mono); color: var(--muted); flex: none; }
+.owed button span.t { font: inherit; color: inherit; flex: 1 1 auto; min-width: 0; }
+.owed button .note { display: block; font: 11.5px var(--body); font-style: normal; color: var(--muted); }
+.owed button .tag.sorted { color: var(--muted); }
+.small { color: var(--muted); font-size: 12px; }
+.score { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: baseline; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.score div { display: flex; gap: 8px; align-items: baseline; }
+.score b { font: 600 22px var(--display); font-variant-numeric: tabular-nums; }
+.score .lead b { color: var(--putin); }
+.score .lead.ours b { color: var(--ours); } .score .lead.est b { color: var(--est); } .score .lead.nam b { color: var(--muted); }
+.grp.ours { color: var(--ours); } .grp.established { color: var(--est); } .grp.named { color: var(--muted); }
+.score span { color: var(--muted); font-size: 12.5px; }
+.grp { margin: 10px 0 2px; font: 600 12.5px var(--body); }
+.grp small { font-weight: 400; color: var(--muted); }
+.headline { align-items: baseline; }
+.headline > b { font-size: 34px; color: var(--putin); }
+.legend { margin: 0; color: var(--muted); font-size: 12px; max-width: 90ch; }
+.headline .parts { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.headline .parts i { font-style: normal; font-family: var(--display); font-weight: 600; color: var(--ink); }
+.headline .parts small { color: var(--muted); }
+details.fold { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 6px; }
+details.fold summary { cursor: pointer; font: 500 12.5px var(--body); color: var(--muted); }
+.tag { font: 11px var(--mono); color: var(--muted); flex: none; }
+.tag.adopted { color: var(--adopted); } .tag.put-in { color: var(--putin); }
+.q { font-size: 12px; color: var(--muted); margin: 6px 0 0; font-style: italic; }
+.tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.tabs button { font: 500 12px var(--body); border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+@media (max-width: 900px) { .main { grid-template-columns: minmax(0, 1fr); } aside { position: static; max-height: none; order: -1; } }
+</style>
+<div class="wrap">
+  <header>
+    <h1>the framework: the climb</h1>
+    <p>From bits and ticks downward. Each mark is one result, premise or open item. The map hangs on a spine of five places, each a band with its heading: the distinction, the stream, the horizon from both sides, the angle, and back to the bits at a horizon. The first place is the slab at the top; the ropes of the others hang in rows. Within a rope, what the others rest on sits highest. State of <span id="when"></span>.</p>
+  </header>
+  <section class="headlines" id="headlines" hidden></section>
+  <p class="legend">Diamonds are what the model takes on trust: purple is ours, blue is from established science, grey is only named, a faint dashed diamond is an older wording or a duplicate. A green ring round a diamond means a later proof forced it (a dashed ring: in part, or in a stated class), so it is no longer only taken on trust. Filled means adopted, hollow means put in. Squares are results; a blue square is proven. A triangle is a worked case: the rules tried on one set-up. Hatched blue came out; dark grey with a line through did not. A green ring marks a named result, one of the big names the climb aims at (Newton, Schwarzschild, Einstein, Dirac, Born, Bell and others): the ring says which summit, never that it is reached; the mark inside still says how it stands. <span class="fillkey" id="thkey" hidden><span class="m th proven"><i></i></span><span class="m th computed"><i></i></span>green diamond: a published result reached from the tower, with its source (a target hit)</span></p>
+  <p class="legend" id="fillkey" hidden>On this map a named box has a green frame from the start, and its inside fills in steps: <span class="fillkey"><span class="m named fl fl0"><i></i></span>empty: nothing on the tower's own objects yet</span> <span class="fillkey"><span class="m named fl fl1"><i></i></span>first fill: the box or one of its parts is computed on the tower's own objects</span> <span class="fillkey"><span class="m named fl fl2"><i></i></span>second fill: a part is proven in Lean on the tower's own objects</span> <span class="fillkey"><span class="m named fl fl3"><i></i></span>full: the whole name is proven, nothing split off</span> One name is one box; an earned part sits in its box's panel.</p>
+  <div class="score" id="score"></div>
+  <details class="names" id="names" hidden></details>
+  <section class="diamonds" id="diamonds" hidden></section>
+  <div class="bar" id="chips"></div>
+  <div class="bar"><input type="search" id="q" placeholder="Search the records" aria-label="Search the records"><span class="small" id="count"></span></div>
+  <div class="main">
+    <div class="climb"><h2 class="place" id="place0" hidden></h2><div class="slab" id="slab"></div><div class="rows" id="ropes"></div></div>
+    <aside id="detail" aria-live="polite"></aside>
+  </div>
+</div>
+<script>
+const DATA = /*DATA*/;
+const STATUS = ['proven','computed','by-hand','adopted','put-in','open','parked','failed','withdrawn','settled'];
+const SAY = {'proven':'proven in Lean','computed':'computed in a run','by-hand':'by hand','adopted':'adopted','put-in':'put in','open':'open','parked':'parked','failed':'failed','withdrawn':'withdrawn','settled':'settled'};
+const allRecs = DATA.records, byId = Object.fromEntries(allRecs.map(r => [r.id, r]));
+// one name, one box: an earned part (part_of) is not a box and not counted; it shows in its box's panel
+const recs = allRecs.filter(r => !r.part_of), partsOf = id => allRecs.filter(r => r.part_of === id);
+const hasFill = r => r.name && typeof r.fill === 'number';
+const on = Object.fromEntries(STATUS.map(s => [s, true])); on['debt'] = true; on.todo = on.must = on.unc = on['case'] = on['casefail'] = true; let sel = null, selKid = false, q = '', tab = 'put';
+const put = recs.filter(r => r.sort);
+const OR = ['ours', 'established', 'named', 'housekeeping'];
+const ORSAY = {ours: 'ours', established: 'established science', named: 'only named', housekeeping: 'housekeeping', none: 'not sorted yet'};
+const ORHEAD = {ours: "Ours: the framework's own inputs", established: 'From established science', named: 'Only named: definitions and readings'};
+const orig = r => (r.status === 'put-in' || r.status === 'adopted') ? (OR.includes(r.origin) ? r.origin : 'none') : null;
+const putBy = o => put.filter(r => orig(r) === o);
+const allBy = o => recs.filter(r => orig(r) === o);
+for (const o of OR.concat('none')) on['o:' + o] = true;
+const grpOf = r => r.group || r.id;
+const nGroups = rs => new Set(rs.map(grpOf)).size;
+const SORTORDER = ['premise', 'duplicate', 'project', 'net'].concat(DATA.sorts.filter(s => !['premise', 'duplicate', 'project', 'net'].includes(s)));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if (DATA.head && DATA.head.title) { document.querySelector('header h1').textContent = DATA.head.title; document.title = DATA.head.title; }
+if (DATA.head && DATA.head.intro) { document.querySelector('header p').innerHTML = esc(DATA.head.intro) + ' State of <span id="when"></span>.'; }
+if (DATA.other) { const o = document.createElement('p'); o.className = 'small'; o.innerHTML = 'See also: <a href="' + DATA.other.href + '">' + esc(DATA.other.label) + '</a>.'; document.querySelector('header').appendChild(o); }
+$('when').textContent = DATA.when;
+const KID = {todo: 'a box to tick: a limit of scope, a lead, or a light step by hand on a proven record', must: 'a step by hand on a proven record, to do', unc: 'an assumption on a proven record, with no record of its own'};
+function kid(r) { if (r.status !== 'proven' || !r.open_class) return null; if (r.open_class === 'limit' || r.open_class === 'lead') return 'todo'; if (r.open_covered) return null; return r.open_class === 'by-hand' ? (r.open_weight === 'light' ? 'todo' : 'must') : r.open_class === 'assumption' ? 'unc' : null; }
+function mark(r) { const k = kid(r), o = orig(r); return `<button class="m ${r.status}${r.case ? ' case' : ''}${r.name ? ' named' : ''}${r.target_hit ? ' th' : ''}${hasFill(r) ? ' fl fl' + r.fill : ''}${r.focus ? ' focus' : ''}${r.forced === 'proven' ? ' forced' : r.forced === 'in-part' ? ' forced-part' : ''}${o && o !== 'none' ? ' o-' + o : ''}${r.status === 'open' && r.weight === 'debt' ? ' debt' : ''}" data-id="${r.id}" title="${esc(r.id + ' ' + r.title + (r.target_hit ? ' [target hit: ' + r.target_hit.source + ']' : '') + (r.name ? ' [named: ' + r.name + (hasFill(r) ? ', ' + DATA.fillSay[r.fill] : '') + ']' : '') + (o ? ' (' + ORSAY[o] + ')' : ''))}" aria-label="${esc(r.id + ', ' + SAY[r.status] + (r.case ? ', worked case' : '') + (r.name ? ', named: ' + r.name + (hasFill(r) ? ', ' + DATA.fillSay[r.fill] : '') : '') + (o ? ', ' + ORSAY[o] : '') + ': ' + r.title)}"><i></i></button>` + (k ? `<button class="m kid ${k}" data-id="${r.id}" data-c="${k}" title="${esc(r.id + ': ' + KID[k])}" aria-label="${esc(r.id + ', ' + KID[k])}"><i></i></button>` : ''); }
+function rungs(rope) { const out = []; for (const r of recs) if (r.rope === rope) { let g = out.find(x => x.name === r.rung); if (!g) out.push(g = {name: r.rung, items: []}); g.items.push(r); } return out; }
+function build() {
+  const rope = p => {
+    const gs = rungs(p.rope);
+    return `<section class="rope"><h2>${esc(p.short)}<span>${recs.filter(r => r.rope === p.rope).length} records</span></h2>${gs.map(g => `<div class="rung"><h3>${esc(g.name)}</h3><div class="marks">${g.items.map(mark).join('')}</div></div>`).join('')}</section>`; };
+  // a band heading before the first row of each place (none for a layout without places)
+  const places = DATA.places || [], placeName = k => (places.find(x => x.key === k) || {name: 'Outside the spine'}).name;
+  const b = DATA.ropes.find(p => p.row === 0); let prevPlace = b.place;
+  if (places.length) { $('place0').textContent = placeName(b.place); $('place0').hidden = false; }
+  $('ropes').innerHTML = [...new Set(DATA.ropes.filter(p => p.row > 0).map(p => p.row))].map(n => { const row = DATA.ropes.filter(p => p.row === n); const pl = row[0].place; const band = places.length && pl !== prevPlace ? `<h2 class="place">${esc(placeName(pl))}</h2>` : ''; prevPlace = pl; return band + `<div class="ropes" style="grid-template-columns: repeat(${row.length}, minmax(140px, 1fr))">${row.map(rope).join('')}</div>`; }).join('');
+  $('slab').innerHTML = `<h2>${esc(b.name)}</h2><div class="rungs">${rungs(b.rope).map(g => `<div class="rung">${g.name === b.name ? '' : `<h3>${esc(g.name)}</h3>`}<div class="marks">${g.items.map(mark).join('')}</div></div>`).join('')}</div>`;
+  const nDebt = recs.filter(r => r.status === 'open' && r.weight === 'debt').length;
+  $('chips').innerHTML = `<button class="chip reset" data-all="1" title="Switch every pill on">all</button><button class="chip reset" data-all="0" title="Switch every pill off">none</button>` + STATUS.filter(s => s !== 'adopted' && s !== 'put-in').map(s => (s === 'open' ? `<button class="chip" data-s="debt" aria-pressed="true"><span class="m open debt" style="pointer-events:none"><i></i></span>a debt <b>${nDebt}</b></button>` : '') + `<button class="chip" data-s="${s}" aria-pressed="true"><span class="m ${s}" style="pointer-events:none"><i></i></span>${s === 'open' ? 'an open question' : SAY[s]} <b>${recs.filter(r => r.status === s && !r.case && !(s === 'open' && r.weight === 'debt')).length}</b></button>`).join('') +
+    (nCases ? `<button class="chip" data-s="case" aria-pressed="true"><span class="m computed case" style="pointer-events:none"><i></i></span>a worked case <b>${recs.filter(r => r.case && !caseFailed(r)).length}</b></button><button class="chip" data-s="casefail" aria-pressed="true"><span class="m failed case" style="pointer-events:none"><i></i></span>a worked case that failed <b>${recs.filter(r => r.case && caseFailed(r)).length}</b></button>` : '') +
+    [['ours','adopted'],['ours','put-in'],['established','adopted'],['established','put-in'],['named','adopted'],['named','put-in']].filter(([o, st]) => recs.some(r => orig(r) === o && r.status === st)).map(([o, st]) => `<button class="chip" data-s="o:${o}:${st}" aria-pressed="true"><span class="m ${st} o-${o}" style="pointer-events:none"><i></i></span>${o === 'ours' ? 'ours' : o === 'established' ? 'established science' : 'only named'}, ${st === 'adopted' ? 'adopted' : 'put in'} <b>${recs.filter(r => orig(r) === o && r.status === st).length}</b></button>`).join('') +
+    ['housekeeping'].concat(allBy('none').length ? ['none'] : []).map(o => `<button class="chip" data-s="o:${o}" aria-pressed="true"><span class="m adopted${o === 'none' ? '' : ' o-' + o}" style="pointer-events:none"><i></i></span>${o === 'none' ? 'not sorted yet' : 'older wording or duplicate'} <b>${allBy(o).length}</b></button>`).join('') +
+    (nFocus ? `<button class="chip" data-s="focus" aria-pressed="true" title="What to work on next shows whatever its status while this pill is on"><span class="m focus" style="pointer-events:none"><i></i></span>to work on <b>${nFocus}</b></button>` : '') +
+    (nNamed ? `<button class="chip" data-s="named" aria-pressed="true" title="Named results show whatever their status while this pill is on; off, they follow their status pill"><span class="m named" style="pointer-events:none"><i></i></span>a named result <b>${nNamed}</b></button>` : '') +
+    ['todo', 'must', 'unc'].map(k => `<button class="chip" data-s="${k}" aria-pressed="true"><span class="m ${k}" style="pointer-events:none"><i></i></span>${k === 'todo' ? 'a box to tick' : k === 'must' ? 'by hand, to do' : 'assumption, no record'} <b>${recs.filter(r => kid(r) === k).length}</b></button>`).join('');
+}
+const caseFailed = r => r.status === 'failed' || r.status === 'withdrawn';
+// the named pill is an extra filter, not a status: a record shows if its own pills let it through OR it is named and the named pill is on; with the named pill off, named records follow their own pills as before
+function pillsLet(r, kidOnly) { const key = r.case ? (caseFailed(r) ? 'casefail' : 'case') : (r.status === 'open' && r.weight === 'debt') ? 'debt' : r.status; if (!kidOnly && on[key] === false) return false; const o = orig(r); if (o && on[(o === 'housekeeping' || o === 'none') ? 'o:' + o : 'o:' + o + ':' + r.status] === false) return false; return true; }
+function match(r, kidOnly) { if (!pillsLet(r, kidOnly) && !(!kidOnly && r.name && on.named !== false) && !(!kidOnly && r.focus && on.focus !== false)) return false; if (!q) return true; const t = (r.id + ' ' + r.title + ' ' + r.statement + ' ' + (r.open || '') + ' ' + (r.lean || []).join(' ') + ' ' + r.rung + (r.case ? ' worked case' : '') + (r.name ? ' named ' + r.name : '')).toLowerCase(); return q.split(/\s+/).every(w => t.includes(w)); }
+function paint() { let n = 0, nc = 0, nn = 0; document.querySelectorAll('.climb .m').forEach(el => { const c = el.dataset.c, r = byId[el.dataset.id], ok = match(r, !!c) && (!c || on[c] !== false); if (!c) { n += ok; nc += ok && !!r.case; nn += ok && !!r.name; } el.classList.toggle('dim', !ok); el.classList.toggle('sel', el.dataset.id === sel && !!c === selKid); });
+  $('count').textContent = n + ' of ' + recs.length + ' records' + (nCases ? ', ' + nc + ' of them worked cases' : '') + (nNamed ? ', ' + nn + ' named' : '');
+  document.querySelectorAll('.diamonds .m[data-id]').forEach(el => { const d = diaById[el.dataset.id]; el.classList.toggle('sel', el.dataset.id === sel); el.classList.toggle('dim', !!q && !q.split(/\s+/).every(w => (d.id + ' ' + d.name + ' ' + d.statement + ' ' + DST[d.state].say + ' diamond').toLowerCase().includes(w))); });
+  document.querySelectorAll('.names button[data-id]').forEach(el => el.querySelector('.m').classList.toggle('sel', el.dataset.id === sel && !selKid)); }
+function show(id) { if (id && diaById[id]) return showDia(id); sel = id; const r = byId[id], d = $('detail');
+  if (!r) { const owed = recs.filter(x => x.status === 'open' && x.weight === 'debt'); const asked = recs.filter(x => x.status === 'open' && x.weight !== 'debt');
+    const tabs = `<div class="tabs"><button data-tab="put" aria-pressed="${tab === 'put'}">Put in or adopted</button><button data-tab="owed" aria-pressed="${tab === 'owed'}">What is owed</button></div>`;
+    if (tab === 'owed') d.innerHTML = tabs + `<p class="small">${owed.length} debts: open things that something else rests on.</p><div class="owed">${owed.map(x => `<button data-id="${x.id}"><span>${x.id}</span>${esc(x.title)}</button>`).join('')}</div><div class="grp">Open questions <small>${asked.length}</small></div><div class="owed" style="margin-top:0;border-top:0;padding-top:0">${asked.map(x => `<button data-id="${x.id}"><span>${x.id}</span>${esc(x.title)}</button>`).join('')}</div>`;
+    else { const line = (x, withSort) => `<button data-id="${x.id}"><span>${x.id}</span><span class="tag ${x.status}">${x.status === 'put-in' ? 'put in' : 'adopted'}</span><span class="t">${esc(x.title)}${withSort ? ` <span class="tag sorted">${esc(x.sort)}</span>` : ''}${x.origin_note ? `<em class="note">${esc(x.origin_note)}</em>` : ''}</span></button>`;
+      const list = (rs, withSort) => [...new Set(rs.map(grpOf))].map(gr => `<p class="q">${esc(gr)}</p><div class="owed" style="margin-top:0;border-top:0;padding-top:0">${rs.filter(x => grpOf(x) === gr).map(x => line(x, withSort)).join('')}</div>`).join('');
+      const sec = o => `<div class="grp ${o}">${esc(ORHEAD[o])} <small>${nGroups(putBy(o))} questions, ${putBy(o).length} records</small></div>` + list(putBy(o), o !== 'named');
+      const hk = putBy('housekeeping'), un = putBy('none');
+      d.innerHTML = tabs + `<p class="small">Both are inputs the model takes on trust. The difference is only who decided: put in means nobody chose it on purpose, adopted means we said yes.</p><p class="small">Ours has to stand against established science; what is forced is not here at all: it is the blue squares.</p>` + sec('ours') + sec('established') + sec('named') +
+        (un.length ? `<div class="grp">Not sorted yet <small>${un.length} records, no origin</small></div>` + list(un, true) : '') +
+        `<div class="grp">Folded away</div>` + `<details class="fold"><summary>Housekeeping: older wordings, duplicates, project decisions, the net's own numbers (${hk.length})</summary>${SORTORDER.map(s => { const g = hk.filter(x => x.sort === s); return g.length ? `<p class="q">${esc(DATA.sortSay[s])}</p>${list(g, false)}` : ''; }).join('')}</details>`; }
+    paint(); return; }
+  const rope = DATA.ropes.find(p => p.rope === r.rope);
+  d.innerHTML = `<div class="id">${r.id} · ${esc(rope.short)} · ${esc(r.rung)}</div>` + (r.name ? `<p class="named-line">Named: ${esc(r.name)}</p>` : '') + (r.target_hit ? `<p class="named-line">Target hit</p>` : '') + (r.focus ? `<p class="focus-line">To work on next</p>` : '') + `<h2>${esc(r.title)}</h2><p>${esc(r.statement)}</p>` +
+    (r.target_hit ? `<div class="small"><p><strong>Source:</strong> ${esc(r.target_hit.source)}</p><p><strong>What matches:</strong> ${esc(r.target_hit.match)}</p><p><strong>What the tower adds:</strong> ${esc(r.target_hit.adds)}</p><p>${r.target_hit.checked === 'paper' ? 'Matched against the paper.' : 'Matched from the abstract.'}</p></div>` : '') +
+    (r.part_of ? `<p class="small"><strong>An earned part of</strong> <a href="#" data-id="${r.part_of}">${r.part_of}</a> (${esc(byId[r.part_of].name)}); not a box of its own.</p>` : '') + (hasFill(r) ? `<p class="small"><strong>Fill:</strong> ${esc(DATA.fillSay[r.fill])}: ${esc(DATA.fillLegend[r.fill])}.</p>` : '') + (partsOf(r.id).length ? `<p class="small"><strong>Earned parts:</strong></p><div class="owed" style="margin-top:0;border-top:0;padding-top:0">${partsOf(r.id).map(x => `<button data-id="${x.id}"><span>${x.id}</span><span class="tag ${x.status}">${esc(SAY[x.status])}</span>${esc(x.title)}</button>`).join('')}</div>` : '') +
+    (r.name && (DATA.stands || {})[r.id] ? `<p class="small"><strong>How the name stands:</strong> ${esc(DATA.stands[r.id])}</p>` : '') +
+    (r.open ? `<p><strong>${r.status === 'settled' ? 'How it was settled' : r.whole ? 'Scope' : 'Open'}:</strong> ${esc(r.open)}</p>` : '') + (r.whole ? ((r.assumes || []).length ? `<p class="small"><strong>Puts in</strong> (each counted once, under what is put in):</p><div class="owed" style="margin-top:0;border-top:0;padding-top:0">${r.assumes.map(a => byId[a] ? `<button data-id="${a}"><span>${a}</span>${esc(byId[a].title)}</button>` : '').join('')}</div>` : `<p class="small"><strong>Puts in</strong> nothing beyond the tower.</p>`) : '') + (r.whole && r.target_title ? `<details class="small"><summary>The older top-down target this box replaced</summary><p>${esc(r.target_title)}</p><p>${esc(r.target_open || '')}</p></details>` : '') +
+    (r.open_class && !r.whole ? `<p class="small"><strong>This open note is ${({limit: 'a limit of scope', scope: 'a limit of scope, kept as a note', lead: 'a lead', 'by-hand': 'a step by hand', assumption: 'an assumption', stale: 'stale'})[r.open_class]}</strong>${kid(r) ? ' (' + KID[kid(r)] + ')' : ''}. ${esc(r.open_why || '')}${r.open_covered ? ` Counted by <a href="#" data-id="${r.open_covered}">${r.open_covered}</a>.` : ''}</p>` : '') + '<dl>' +
+    `<dt>Status</dt><dd><span class="st"><span class="m ${r.status}${r.case ? ' case' : ''}"><i></i></span>${SAY[r.status]}${r.case ? ', a worked case' : ''}${r.forced ? (r.forced === 'proven' ? ', since forced' : ', since forced in part') + (r.forced_by ? ' by ' + r.forced_by.join(', ') : '') : ''}</span> · ${esc(r.kind)}${r.date ? ' · ' + esc(r.date) : ''}</dd>` +
+    ((r.lean || []).length ? `<dt>Lean</dt><dd>${r.lean.map(l => `<code>${esc(l)}</code>`).join('<br>')}</dd>` : '') +
+    ((r.runs || []).length ? `<dt>Runs</dt><dd>${r.runs.join(', ')}</dd>` : '') +
+    (orig(r) ? `<dt>Comes from</dt><dd><strong>${ORSAY[orig(r)]}</strong>${r.origin_note ? ' · ' + esc(r.origin_note) : ''}</dd>` : '') +
+    (r.sort ? `<dt>Sorted as</dt><dd><strong>${esc(r.sort)}</strong> · ${esc(r.group || '')}<br>${esc(r.sort_note || '')}</dd>` : '') +
+    ((r.rests || []).length ? `<dt>Rests on</dt><dd>${r.rests.map(esc).join(', ')}</dd>` : '') +
+    ((r.see || []).length ? `<dt>See</dt><dd>${r.see.map(s => `<a href="#" data-id="${s}">${s}</a>`).join(', ')}</dd>` : '') +
+    (r.issue ? `<dt>Issue</dt><dd><a href="${DATA.issues}${r.issue}">#${r.issue}</a></dd>` : '') + '</dl>' +
+    `<div class="owed"><button data-id="">← What is owed</button></div>`;
+  paint(); }
+// diamonds (1 Dec 2026): from registry/diamonds.json; a band after the names, one diamond each by state, three rows for the three tiers
+const HL = DATA.headlines || [];
+const HLLEV = {lean: 'Lean', exact: 'computed exactly', numeric: 'computed, in digits', reading: 'a reading'}, HLORD = ['lean', 'exact', 'numeric', 'reading'];
+function paintHeadlines() { const el = $('headlines'); if (!HL.length) return; el.hidden = false;
+  const recBtn = c => byId[c] ? `<button data-id="${c}" title="${esc(byId[c].title)}">${c}</button>` : `<span class="small">${esc(c)} (old map) </span>`;
+  const weakest = x => { const ls = (x.parts || []).map(p => HLORD.indexOf(p.level)); return ls.length ? HLORD[Math.max(...ls)] : null; };
+  const strongest = x => { const ls = (x.parts || []).map(p => HLORD.indexOf(p.level)); return ls.length ? HLORD[Math.min(...ls)] : null; };
+  const placedN = new Set(HL.flatMap(x => x.names || [])), placedD = new Set(HL.flatMap(x => x.diamonds || []));
+  const restN = recs.filter(r => r.name && !r.part_of && !placedN.has(r.id)), restD = (DATA.diamonds || []).filter(d => !placedD.has(d.id));
+  const one = x => { const w = weakest(x), s = strongest(x), nm = (x.names || []).filter(c => byId[c]), dm = (x.diamonds || []).filter(c => diaById[c]);
+    return `<details><summary><span>${esc(x.id)}</span>${esc(x.title)}` + (w ? ` <em class="lev lev-${s}" title="its strongest claim">${esc(HLLEV[s])}</em>` + (w !== s ? `<em class="lev lev-${w}" title="its weakest claim">${esc(HLLEV[w])}</em>` : '') : '') +
+      (nm.length ? ` <em class="cnt">${nm.length} law${nm.length > 1 ? 's' : ''}</em>` : '') + (dm.length ? ` <em class="cnt">${dm.length} published</em>` : '') + `</summary><p>${esc(x.says)}</p>` +
+      ((x.parts || []).length ? `<ul class="ladder">${x.parts.map(p => `<li><em class="lev lev-${p.level}">${esc(HLLEV[p.level])}</em> ${esc(p.claim)}${p.note ? ` <span class="small">(${esc(p.note)})</span>` : ''} <span class="recs">${(p.records || []).map(recBtn).join('')}</span></li>`).join('')}</ul>` : `<p class="small"><strong>Standing:</strong> ${esc(x.standing)}</p>`) +
+      (nm.length ? `<p class="small hl-row"><strong>Named laws under it:</strong> <span class="marks">${nm.map(c => `<span class="hlb"><span class="m ${byId[c].status} named fl fl${byId[c].fill || 0}"><i></i></span><button class="nmb" data-id="${c}">${esc(byId[c].name)}</button></span>`).join('')}</span></p>` : '') +
+      (dm.length ? `<p class="small hl-row"><strong>Published results:</strong> <span class="marks">${dm.map(c => `<span class="hlb"><span class="m dm dm-${diaById[c].state}"><i></i></span><button class="nmb" data-id="${c}">${esc(diaById[c].name)}</button></span>`).join('')}</span></p>` : '') +
+      ((x.putins || []).length ? `<p class="small"><strong>Puts in:</strong> <span class="recs">${x.putins.map(recBtn).join('')}</span></p>` : '') +
+      (x.open ? `<p class="small"><strong>Ahead:</strong> ${esc(x.open)}</p>` : '') + `<div class="recs">${(x.records || []).map(recBtn).join('')}</div></details>`; };
+  el.innerHTML = `<h2>Headlines: what stands <b>${HL.length}</b></h2><p class="legend">The findings, in the tower's own order. Open one for its claims, each marked by how it stands (${HLORD.map(k => `<em class="lev lev-${k}">${esc(HLLEV[k])}</em>`).join(' ')}), the named laws and published results it reaches, and what it puts in.</p>` +
+    HL.map((x, i) => (x.group && (i === 0 || HL[i - 1].group !== x.group) ? `<h3 class="hg">${esc(x.group)}</h3>` : '') + one(x)).join('') +
+    (HL.some(x => (x.names || []).length) ? `<p class="small rest">Not yet under a headline: ${restN.length} named law${restN.length === 1 ? '' : 's'}${restN.length ? ': <span class="recs">' + restN.map(r => `<button data-id="${r.id}">${esc(r.name)}</button>`).join('') + '</span>' : ''}; ${restD.length} diamond${restD.length === 1 ? '' : 's'}${restD.length ? ': <span class="recs">' + restD.map(d => `<button data-id="${d.id}" title="${esc(d.name)}">${d.id}</button>`).join('') + '</span>' : ''}.</p>` : ''); }
+const DIA = DATA.diamonds || [], diaById = Object.fromEntries(DIA.map(d => [d.id, d])), DST = Object.fromEntries((DATA.diamondStates || []).map(x => [x.key, x]));
+const diaCounts = () => DIA.length + ' diamonds: ' + (DATA.diamondStates || []).map(x => DIA.filter(d => d.state === x.key).length + ' ' + x.say).join(', ');
+const diaMark = d => `<button class="m dm dm-${d.state}" data-id="${d.id}" title="${esc(d.id + ' ' + d.name + ' [' + DST[d.state].say + ']')}" aria-label="${esc(d.id + ', ' + d.name + ', ' + DST[d.state].long)}"><i></i></button>`;
+function diamonds() { const el = $('diamonds'); if (!DIA.length) return; el.hidden = false;
+  const tiers = DATA.diamondTiers || {};
+  el.innerHTML = `<h2>Diamonds: established science to reach <b>${DIA.length}</b></h2><p class="legend">${esc(diaCounts())}. A diamond is a published or measured result about objects the framework also has, listed before it is tested; observations are targets, not put-ins. ` +
+    (DATA.diamondStates || []).map(x => `<span class="fillkey"><span class="m dm dm-${x.key}"><i></i></span>${esc(x.long)} <b>${DIA.filter(d => d.state === x.key).length}</b></span>`).join('') + `</p>` +
+    [1, 2, 3].map(t => `<div class="tier"><h3>Tier ${t}: ${esc(tiers[t] || '')} (${DIA.filter(d => d.tier === t).length})</h3><div class="marks">${DIA.filter(d => d.tier === t).map(diaMark).join('')}</div></div>`).join(''); }
+function showDia(id) { const d = diaById[id], det = $('detail'); sel = id; selKid = false;
+  const th = (d.records || []).filter(c => byId[c] && byId[c].target_hit);
+  det.innerHTML = `<div class="id">${d.id} · diamond · tier ${d.tier}: ${esc((DATA.diamondTiers || {})[d.tier] || '')}</div><p class="named-line">${esc(DST[d.state].say)}</p><h2>${esc(d.name)}</h2>` +
+    `<p class="small">${esc(DST[d.state].long)}.</p>` + (th.length ? `<p class="small"><strong>Drawn on the map as a target hit:</strong> ${th.map(c => `<a href="#" data-id="${c}">${c}</a>`).join(', ')} (a green diamond on its own rung).</p>` : '') +
+    `<p>${esc(d.statement)}</p><div class="small"><p><strong>Test:</strong> ${esc(d.test)}</p><p><strong>Cost:</strong> ${esc(d.cost)}</p><p><strong>Source:</strong> ${esc(d.source)}</p><p>${d.source_status === 'page' ? 'Source read from a page (a summary or snippet: recheck the printed formula before building a test).' : 'Source from memory, not yet checked.'}</p></div><dl>` +
+    `<dt>State</dt><dd><span class="st"><span class="m dm dm-${d.state}"><i></i></span>${esc(DST[d.state].say)}</span></dd>` +
+    ((d.records || []).length ? `<dt>Records</dt><dd>${d.records.map(c => byId[c] ? `<a href="#" data-id="${c}">${c}</a>` : c).join(', ')}</dd>` : '<dt>Records</dt><dd>none yet: listed before its test</dd>') +
+    ((d.runs || []).length ? `<dt>Runs</dt><dd>${d.runs.join(', ')}</dd>` : '') + `</dl><div class="owed"><button data-id="">← What is owed</button></div>`;
+  paint(); }
+// the named results (big names the climb aims at): the ring, the pill, the list; a state with none draws as before
+const named = recs.filter(r => r.name), nNamed = named.length;
+const nTh = recs.filter(r => r.target_hit).length; if (nTh) $('thkey').hidden = false;
+const nFocus = recs.filter(r => r.focus).length;
+const NHEAD = ['proven', 'computed', 'by hand', 'put in', 'open'];
+const nhead = r => r.status === 'by-hand' ? 'by hand' : ['proven', 'computed'].includes(r.status) ? r.status : ['put-in', 'adopted'].includes(r.status) ? 'put in' : 'open';
+const namedBy = h => named.filter(r => nhead(r) === h);
+const fillBy = f => named.filter(r => r.fill === f);
+const useFill = named.some(hasFill);
+const headSay = () => useFill ? [[fillBy(3).length, 'full'], [fillBy(1).length + fillBy(2).length, 'in part'], [fillBy(0).length, 'empty']].filter(x => x[0]).map(([n, h]) => n + ' ' + h).join(', ') : NHEAD.map(h => [h, namedBy(h).length]).filter(x => x[1]).map(([h, n]) => n + ' ' + h).join(', ');
+function names() { const el = $('names'); if (!nNamed) return; el.hidden = false;
+  const places = DATA.places || [], placeOf = r => (DATA.ropes.find(p => p.rope === r.rope) || {}).place, placeName = k => (places.find(x => x.key === k) || {name: 'Outside the spine'}).name;
+  const leanOn = named.filter(r => r.whole && r.status === 'proven' && ['assumption', 'by-hand'].includes(r.open_class)).length;
+  let pl = null, rows = '';
+  for (const r of named) { const p = places.length ? placeName(placeOf(r)) : ''; if (p !== pl) { rows += p ? `<div class="pl">${esc(p)}</div>` : ''; pl = p; }
+    rows += `<button data-id="${r.id}" title="${esc(r.id + ' ' + r.title)}">${mark(r).replace('<button', '<span').replace('</button>', '</span>').replace(/<button[\s\S]*$/, '')}<span class="nm">${esc(r.name)}</span><span class="i">${r.id} · ${esc(hasFill(r) ? DATA.fillSay[r.fill] : nhead(r))}</span><span class="how">${esc((DATA.stands || {})[r.id] || r.title)}</span></button>`; }
+  el.innerHTML = `<summary>The names <b>${nNamed}</b> <small>the big names the climb aims at, each on the record that states the law on the map: ${headSay()}; ${named.filter(r => r.whole && !(r.assumes || []).length).length} of the full put in nothing beyond the tower, the others point to what they put in. A full box is a name reached; for the others the name says which summit.</small></summary>${rows}`; }
+const sc = (o, cls, what) => `<div class="lead ${cls} headline"><b>${nGroups(putBy(o))}</b><div class="parts"><span>${what}</span><span><small>${putBy(o).length} records</small></span></div></div>`;
+$('score').innerHTML = sc('ours', 'ours', "ours: the framework's own inputs beyond P1 to P4, counted as questions") + sc('established', 'est', 'from established science, counted as questions') + sc('named', 'nam', 'only named: definitions and readings, counted as questions') +
+  `<div class="lead"><b style="color:var(--open)">${recs.filter(r => r.status === 'open' && r.weight === 'debt').length}</b><span>debts: open things that something rests on</span></div>` +
+  `<div class="lead"><b style="color:var(--open)">${recs.filter(r => kid(r) === 'must').length}</b><span>steps by hand on proven records, to do</span></div><div class="lead"><b>${recs.filter(r => kid(r) === 'unc').length}</b><span>assumptions on proven records with no record</span></div>` +
+  (nFocus ? `<div class="lead"><b style="color:var(--focus)">${nFocus}</b><span>to work on next: ${recs.filter(r => r.focus).map(r => r.id).join(', ')}</span></div>` : '') +
+  (nTh ? `<div class="lead"><b style="color:var(--named)">${nTh}</b><span>targets hit: ${recs.filter(r => r.target_hit && r.status === 'proven').length} proven, ${recs.filter(r => r.target_hit && r.status === 'computed').length} computed</span></div>` : '') +
+  (DIA.length ? `<div class="lead"><b style="color:var(--named)">${DIA.length}</b><span>${esc(diaCounts().replace(/^\d+ diamonds: /, 'diamonds: '))}</span></div>` : '') +
+  (nNamed ? `<div class="lead"><b style="color:var(--named)">${nNamed}</b><span>names (one box each): ${headSay()}</span></div>` : '') +
+  `<div><b>${recs.filter(r => r.rung === 'What is presupposed' && /^P\d/.test(r.title) && r.id !== 'BOT-089').length}</b><span>presuppositions</span></div>` +
+  `<div><b>${putBy('housekeeping').length}</b><span>older wordings, duplicates, project decisions, net numbers: folded away</span></div>` + (putBy('none').length ? `<div><b>${putBy('none').length}</b><span>not sorted yet (no origin)</span></div>` : '');
+// the viewer's filters are remembered in this browser only; the page works without it
+function keep() { try { localStorage.setItem('physics-map-filters', JSON.stringify({off: Object.keys(on).filter(k => on[k] === false), q})); } catch (e) {} }
+try { const k = JSON.parse(localStorage.getItem('physics-map-filters') || 'null'); if (k) { for (const x of k.off || []) on[x] = false; q = k.q || ''; } } catch (e) {}
+// the pill for worked cases shows only when some record is one (older states have none and draw as before)
+const nCases = recs.filter(r => r.case).length;
+function pills() { document.querySelectorAll('.chip[data-s]').forEach(c => c.setAttribute('aria-pressed', on[c.dataset.s] !== false)); }
+if (useFill) $('fillkey').hidden = false;
+build(); names(); diamonds(); paintHeadlines(); pills(); if (q) $('q').value = q; show(null);
+const fromHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && (byId[id] || diaById[id])) { show(id); $('detail').scrollIntoView({block: 'nearest'}); } }; fromHash(); addEventListener('hashchange', fromHash);
+document.addEventListener('click', e => { const t = e.target.closest('[data-id]'); if (t && (t.closest('.climb') || t.closest('aside') || t.closest('.names') || t.closest('.diamonds') || t.closest('.headlines'))) { e.preventDefault(); selKid = !!t.dataset.c; show(t.dataset.id || null); return; }
+  const tb = e.target.closest('[data-tab]'); if (tb) { tab = tb.dataset.tab; show(null); return; }
+  const ab = e.target.closest('[data-all]'); if (ab) { const v = ab.dataset.all === '1'; document.querySelectorAll('.chip[data-s]').forEach(c => { on[c.dataset.s] = v; }); pills(); keep(); paint(); return; }
+  const c = e.target.closest('.chip'); if (c) { const s = c.dataset.s; on[s] = on[s] === false; c.setAttribute('aria-pressed', on[s]); keep(); paint(); } });
+$('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); keep(); paint(); });
+</script>

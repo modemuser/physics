@@ -1,0 +1,82 @@
+=== 1. RULER ONLY (uniform step at every place; the places are the coordinate) ===
+(a) massive m=0.1: max |y_c(t)-y_c(0)| over 2000 ticks = 4.46e-10 places (a packet at rest; x(y) is a readout of the same y)
+(a) massive m=0.3: max |y_c(t)-y_c(0)| over 2000 ticks = 3.73e-10 places (a packet at rest; x(y) is a readout of the same y)
+(a) massive m=0.6: max |y_c(t)-y_c(0)| over 2000 ticks = 2.72e-10 places (a packet at rest; x(y) is a readout of the same y)
+(b) light: dy/dt = 1.000000000000 places/tick (a place a tick, exact up to packet spread)
+    coordinate speed dx/dt at x=20.0: 1/psi^2 = 0.327924  (= dx/dy times dy/dt, dx/dy = 1/psi^2)
+    coordinate speed dx/dt at x=50.0: 1/psi^2 = 0.591934  (= dx/dy times dy/dt, dx/dy = 1/psi^2)
+    coordinate speed dx/dt at x=100.0: 1/psi^2 = 0.756183  (= dx/dy times dy/dt, dx/dy = 1/psi^2)
+    coordinate speed dx/dt at x=400.0: 1/psi^2 = 0.929018  (= dx/dy times dy/dt, dx/dy = 1/psi^2)
+(c) PROOF (two lines): the step is the same unitary U_e at every place, so it commutes with translation in the place
+    coordinate y; psi(y,t)=sum_k phi(k) exp(i k y - i w(k) t) has centroid velocity <dw/dk> = 0 for a packet with <k>=0. x(y) with
+    dx = dy/psi^2 is a relabelling of places: no force, no redshift (frequency per tick is w(k) at every place). Flat space in y.
+    3D by hand (known, from memory): a ray with index n = psi^2 = (1+u)^2 ~ 1 + 2u = 1 + M/r bends by int d_b n ds = 2M/b: half of 4M/b.
+    A body at rest: H = w(p/psi^2), dH/dx = 0 at p = 0: no force.
+
+=== 2. A PAIR AS A LIGHT CLOCK (two light-like walkers bouncing, one place per tick) ===
+x= -300.0 psi^2=1.1025 | (i) fixed 200 places: rate 0.005000 /tick | (ii) fixed D=200.0 in x (221 places): rate 0.004525, rate/rate(far)=0.9330, psi^2(far)/psi^2=0.9344, 1/psi^2=0.9070, N=(1-u)/(1+u)=0.9048
+x= -100.0 psi^2=1.3224 | (i) fixed 200 places: rate 0.005000 /tick | (ii) fixed D=200.0 in x (535 places): rate 0.001875, rate/rate(far)=0.3866, psi^2(far)/psi^2=0.7790, 1/psi^2=0.7562, N=(1-u)/(1+u)=0.7392
+x=  100.0 psi^2=1.3224 | (i) fixed 200 places: rate 0.005000 /tick | (ii) fixed D=200.0 in x (535 places): rate 0.001875, rate/rate(far)=0.3866, psi^2(far)/psi^2=0.7790, 1/psi^2=0.7562, N=(1-u)/(1+u)=0.7392
+x=  300.0 psi^2=1.1025 | (i) fixed 200 places: rate 0.005000 /tick | (ii) fixed D=200.0 in x (221 places): rate 0.004525, rate/rate(far)=0.9330, psi^2(far)/psi^2=0.9344, 1/psi^2=0.9070, N=(1-u)/(1+u)=0.9048
+x= 1000.0 psi^2=1.0302 | (i) fixed 200 places: rate 0.005000 /tick | (ii) fixed D=200.0 in x (206 places): rate 0.004850, rate/rate(far)=1.0000, psi^2(far)/psi^2=1.0000, 1/psi^2=0.9707, N=(1-u)/(1+u)=0.9704
+(i) is the same everywhere: no clock. (ii) gives about 1/psi^2 (1 - 2u at first order) but D in x has to be fixed by something outside the
+    one-place-a-tick rule (nothing in the model does it): it is a ruler in x, i.e. a second clock rule in disguise.
+
+=== 3. A STATIC CROWD AS A COHERENT 2x2 AT EACH PLACE (matter walker, one place a tick) ===
+field u=M/(2 d), M=6.0, packet at d=150 (u=0.0200), sigma=20.0, T=200; Newton a_N = 2 u' = -2.6665e-04 places/tick^2 (N~1-2u; V=-2mu)
+ratio R = a_measured / a_N (negative = away from the dense region). Fit y_c = y0 + a t^2/2 + b t^4, field off subtracted.
+  a turn-back     m=0.1 g=+2: R = -7.1966   (hand: -9.9666)
+  b same phase    m=0.1 g=+2: R = -9.8657   (hand: -9.9666)
+  c opp. phase    m=0.1 g=+2: R = -0.4365   (hand: +0.0000)
+  d event-of-two  m=0.1 g=+2: R = +12.3047   (hand: +nan)
+  a turn-back     m=0.1 g=-2: R = +16.0928   (hand: +9.9666)
+  b same phase    m=0.1 g=-2: R = +10.1461   (hand: +9.9666)
+  c opp. phase    m=0.1 g=-2: R = +0.4454   (hand: +0.0000)
+  d event-of-two  m=0.1 g=-2: R = -5.6481   (hand: +nan)
+  a turn-back     m=0.3 g=+2: R = -2.9695   (hand: -3.2327)
+  b same phase    m=0.3 g=+2: R = -3.4054   (hand: -3.2327)
+  c opp. phase    m=0.3 g=+2: R = -0.0195   (hand: +0.0000)
+  d event-of-two  m=0.3 g=+2: R = +2.6272   (hand: +nan)
+  a turn-back     m=0.3 g=-2: R = +4.0110   (hand: +3.2327)
+  b same phase    m=0.3 g=-2: R = +3.4011   (hand: +3.2327)
+  c opp. phase    m=0.3 g=-2: R = +0.0199   (hand: +0.0000)
+  d event-of-two  m=0.3 g=-2: R = -2.1962   (hand: +nan)
+  a turn-back     m=0.6 g=+2: R = -1.4220   (hand: -1.4617)
+  b same phase    m=0.6 g=+2: R = -1.5542   (hand: -1.4617)
+  c opp. phase    m=0.6 g=+2: R = -0.0127   (hand: +0.0000)
+  d event-of-two  m=0.6 g=+2: R = +1.1551   (hand: +nan)
+  a turn-back     m=0.6 g=-2: R = +1.7047   (hand: +1.4617)
+  b same phase    m=0.6 g=-2: R = +1.5539   (hand: +1.4617)
+  c opp. phase    m=0.6 g=-2: R = +0.0128   (hand: +0.0000)
+  d event-of-two  m=0.6 g=-2: R = -1.0301   (hand: +nan)
+(e) the body's own coin applied less often in the field: mu(y) = m N(y), N=(1-u)/(1+u) (coherent, mean field):
+  m=0.1: a/a_N = 0.9973; hand -mu' cot mu / a_N = 0.9974;  clock-rule value m cot m * (N'/ (2u')) = -0.9580
+  m=0.3: a/a_N = 1.0290; hand -mu' cot mu / a_N = 0.9726;  clock-rule value m cot m * (N'/ (2u')) = -0.9322
+  m=0.6: a/a_N = 0.9446; hand -mu' cot mu / a_N = 0.8871;  clock-rule value m cot m * (N'/ (2u')) = -0.8430
+  linear mu = m(1-2u), m=0.3: a/a_N = 1.0742
+(e) light m=0: nothing in the coin to change: dy/dt = 1.00000000 (exactly the free value); the field does not touch it
+  light (m=0) in form a: initial speed 0.99660, after 700 ticks: weight left behind y<1948: 1.0000; centroid -99.7
+  light (m=0) in form d: initial speed 0.99841, after 700 ticks: weight left behind y<1948: 1.0000; centroid -98.2
+  light (m=0) in form b: initial speed 1.00000, after 700 ticks: weight left behind y<1948: 0.0000; centroid 700.0
+  light (m=0) in form c: initial speed 1.00000, after 700 ticks: weight left behind y<1948: 0.0000; centroid 700.0
+
+--- (e) in a strong field against the clock rule (point trajectories from Hamilton; packet for (e)) ---
+M=60.0, d=400: u=0.075, N0=0.8605
+  t=200: displacement  clock-rule point    -5.429 | (e) point    -7.414 | (e) packet    -7.972 | Newton const-a    -7.500
+  t=400: displacement  clock-rule point   -21.883 | (e) point   -30.152 | (e) packet   -30.903 | Newton const-a   -30.000
+  t=600: displacement  clock-rule point   -49.877 | (e) point   -69.911 | (e) packet   -71.496 | Newton const-a   -67.499
+  t=800: displacement  clock-rule point   -90.333 | (e) point  -130.441 | (e) packet  -135.089 | Newton const-a  -119.999
+  speed law check (point): (e) v^2 vs (cos^2 mu - cos^2 mu0)/sin^2 mu0 and vs CRY-1205 clock-rule law:
+   t=300: v^2=0.01285  formula (e) 0.01285  Einstein 1-N^2/N0^2 0.01314  CRY-1205 0.01274
+   t=500: v^2=0.03923  formula (e) 0.03923  Einstein 1-N^2/N0^2 0.04009  CRY-1205 0.03888
+   t=800: v^2=0.13361  formula (e) 0.13361  Einstein 1-N^2/N0^2 0.13624  CRY-1205 0.13211
+
+--- (e) quenched: each place occupied by a field chi with probability p=2u(y); coin applied only at empty places (paired with uniform-p control) ---
+  m=0.3: a/a_N = 0.415 +- 0.088  (mean over 240 realisations; coherent mean-field value above)
+
+=== 4. WEAK-FIELD TESTS (Hamiltonians of the reductions; 2D plane; isotropic u=M/(2r)) ===
+light, ruler: deflection = 2.0024e-03; / (4M/b) = 0.5006  (b=1, start 400 away; finite-range error ~ b/L)
+light, both: deflection = 4.0118e-03; / (4M/b) = 1.0030  (b=1, start 400 away; finite-range error ~ b/L)
+periapsis shift per orbit, H=einstein: 2.62609e-02 rad;  Einstein 6 pi M/p = 2.61354e-02; ratio 1.0048  (r_peri=0.5640, 8 orbits)
+periapsis shift per orbit, H=e: 8.68038e-03 rad;  Einstein 6 pi M/p = 2.60238e-02; ratio 0.3336  (r_peri=0.5678, 8 orbits)
+ruler only (no clock): no force at rest; bound orbits of bodies do not exist at Newtonian speeds (force ~ v^2).

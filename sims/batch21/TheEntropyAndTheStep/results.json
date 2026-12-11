@@ -1,0 +1,281 @@
+{
+  "a_bound_lP": 2.287,
+  "a_axis_lP": 1.1435,
+  "max_2comp_inside_bound": {
+    "W_wilson_r0.5": 6,
+    "W_wilson_r1.0": 12,
+    "W_local_r0.0": 3
+  },
+  "rows": [
+    {
+      "label": "Bench: 1 Dirac (2 Weyl-2comp)",
+      "N_2comp": 2,
+      "regulators": {
+        "W_wilson_r0.5": {
+          "c0": 0.19217,
+          "a_over_lP": 1.2399032220298487,
+          "inside_2_287": true,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 3.226058234973847,
+          "S_cells_per_M2_lP": 32.69597391465674
+        },
+        "W_wilson_r1.0": {
+          "c0": 0.10229,
+          "a_over_lP": 0.9046104133824682,
+          "inside_2_287": true,
+          "inside_1_1435": true,
+          "B_over_M_4_over_a": 4.421793007050876,
+          "S_cells_per_M2_lP": 61.42521563378225
+        },
+        "W_local_r0.0": {
+          "c0": 0.40117,
+          "a_over_lP": 1.7914686712303958,
+          "inside_2_287": true,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 2.232804884750101,
+          "S_cells_per_M2_lP": 15.662151474884928
+        }
+      }
+    },
+    {
+      "label": "Bench: 16 Weyl-2comp (1 gen SO(10))",
+      "N_2comp": 16,
+      "regulators": {
+        "W_wilson_r0.5": {
+          "c0": 0.19217,
+          "a_over_lP": 3.506975905249422,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 1.140583827226356,
+          "S_cells_per_M2_lP": 4.0869967393320925
+        },
+        "W_wilson_r1.0": {
+          "c0": 0.10229,
+          "a_over_lP": 2.558624630538837,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 1.5633399101444647,
+          "S_cells_per_M2_lP": 7.67815195422278
+        },
+        "W_local_r0.0": {
+          "c0": 0.40117,
+          "a_over_lP": 5.067038582841066,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.789415737536622,
+          "S_cells_per_M2_lP": 1.9577689343606157
+        }
+      }
+    },
+    {
+      "label": "ReadA: SM fermions 3x15 Weyl (no nu_R)",
+      "N_2comp": 45,
+      "regulators": {
+        "W_wilson_r0.5": {
+          "c0": 0.19217,
+          "a_over_lP": 5.881377389693676,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.6801127924573354,
+          "S_cells_per_M2_lP": 1.4531543962069662
+        },
+        "W_wilson_r1.0": {
+          "c0": 0.10229,
+          "a_over_lP": 4.290943952092593,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.9321958162723831,
+          "S_cells_per_M2_lP": 2.7300095837236555
+        },
+        "W_local_r0.0": {
+          "c0": 0.40117,
+          "a_over_lP": 8.497682036885118,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.4707166004373384,
+          "S_cells_per_M2_lP": 0.6960956211059967
+        }
+      }
+    },
+    {
+      "label": "ReadA: SM fermions 3x16 Weyl (with nu_R)",
+      "N_2comp": 48,
+      "regulators": {
+        "W_wilson_r0.5": {
+          "c0": 0.19217,
+          "a_over_lP": 6.074260448811856,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.6585163796824702,
+          "S_cells_per_M2_lP": 1.3623322464440304
+        },
+        "W_wilson_r1.0": {
+          "c0": 0.10229,
+          "a_over_lP": 4.431667857590413,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.9025947179567921,
+          "S_cells_per_M2_lP": 2.559383984740927
+        },
+        "W_local_r0.0": {
+          "c0": 0.40117,
+          "a_over_lP": 8.77636826939253,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.4557693885692956,
+          "S_cells_per_M2_lP": 0.6525896447868718
+        }
+      }
+    },
+    {
+      "label": "ReadA: SM closed C_1 (128 wires / 2 = 64 pairs)",
+      "N_2comp": 64,
+      "regulators": {
+        "W_wilson_r0.5": {
+          "c0": 0.19217,
+          "a_over_lP": 7.013951810498844,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.570291913613178,
+          "S_cells_per_M2_lP": 1.0217491848330231
+        },
+        "W_wilson_r1.0": {
+          "c0": 0.10229,
+          "a_over_lP": 5.117249261077674,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.7816699550722324,
+          "S_cells_per_M2_lP": 1.919537988555695
+        },
+        "W_local_r0.0": {
+          "c0": 0.40117,
+          "a_over_lP": 10.134077165682132,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.394707868768311,
+          "S_cells_per_M2_lP": 0.48944223359015393
+        }
+      }
+    },
+    {
+      "label": "ReadA: SM full (48 Weyl + 24 gauge hel + 2 Higgs)",
+      "N_2comp": 74,
+      "regulators": {
+        "W_wilson_r0.5": {
+          "c0": 0.19217,
+          "a_over_lP": 7.542036860159197,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.5303607068178089,
+          "S_cells_per_M2_lP": 0.8836749706663986
+        },
+        "W_wilson_r1.0": {
+          "c0": 0.10229,
+          "a_over_lP": 5.502530327040461,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.7269382924330746,
+          "S_cells_per_M2_lP": 1.660140963075196
+        },
+        "W_local_r0.0": {
+          "c0": 0.40117,
+          "a_over_lP": 10.897078507563393,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.3670708619033715,
+          "S_cells_per_M2_lP": 0.4233013912131061
+        }
+      }
+    },
+    {
+      "label": "ReadB: E8 root pairs (120 chi = 240/2)",
+      "N_2comp": 120,
+      "regulators": {
+        "W_wilson_r0.5": {
+          "c0": 0.19217,
+          "a_over_lP": 9.604249059661042,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.41648232726496687,
+          "S_cells_per_M2_lP": 0.5449328985776123
+        },
+        "W_wilson_r1.0": {
+          "c0": 0.10229,
+          "a_over_lP": 7.007082131672213,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.5708510225561485,
+          "S_cells_per_M2_lP": 1.0237535938963707
+        },
+        "W_local_r0.0": {
+          "c0": 0.40117,
+          "a_over_lP": 13.876656657855307,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.28825387113225703,
+          "S_cells_per_M2_lP": 0.2610358579147488
+        }
+      }
+    },
+    {
+      "label": "ReadB: E8 all 240 roots (240 2-comp)",
+      "N_2comp": 240,
+      "regulators": {
+        "W_wilson_r0.5": {
+          "c0": 0.19217,
+          "a_over_lP": 13.582459276581691,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.29449747785341296,
+          "S_cells_per_M2_lP": 0.27246644928880615
+        },
+        "W_wilson_r1.0": {
+          "c0": 0.10229,
+          "a_over_lP": 9.90951058327302,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.4036526290967275,
+          "S_cells_per_M2_lP": 0.5118767969481854
+        },
+        "W_local_r0.0": {
+          "c0": 0.40117,
+          "a_over_lP": 19.62455604593388,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.20382626698089215,
+          "S_cells_per_M2_lP": 0.1305179289573744
+        }
+      }
+    },
+    {
+      "label": "ReadB: E8 full 248 adjoint",
+      "N_2comp": 248,
+      "regulators": {
+        "W_wilson_r0.5": {
+          "c0": 0.19217,
+          "a_over_lP": 13.806977945951823,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.2897085818242211,
+          "S_cells_per_M2_lP": 0.26367720898916724
+        },
+        "W_wilson_r1.0": {
+          "c0": 0.10229,
+          "a_over_lP": 10.073315243751681,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.3970887342656269,
+          "S_cells_per_M2_lP": 0.4953646422079214
+        },
+        "W_local_r0.0": {
+          "c0": 0.40117,
+          "a_over_lP": 19.948950849606103,
+          "inside_2_287": false,
+          "inside_1_1435": false,
+          "B_over_M_4_over_a": 0.20051179784620007,
+          "S_cells_per_M2_lP": 0.12630767318455585
+        }
+      }
+    }
+  ]
+}

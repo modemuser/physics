@@ -1,0 +1,90 @@
+{
+ "w unitary, det, rotation angle (cos(theta/2)=Re tr w/2)": [
+  0.0,
+  0.9999999999999998,
+  119.99999999999999
+ ],
+ "R_w (rotation of the vector part by w)": [
+  [
+   0.0,
+   0.0,
+   1.0
+  ],
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ]
+ ],
+ "S8: Psi -> -Psi + (sum_8 psi / 2) w : error": 9.930136612989092e-16,
+ "A(k)=left multiplication by g (SU(2)); err; det g": [
+  9.930136612989092e-16,
+  0.9999999999999998,
+  6.206335383118183e-17
+ ],
+ "B=A(-k)^+ left multiplication too (err)": 9.155133597044475e-16,
+ "U0=Rev S8: antisym part fixed (err); sym part Psi_+ -> tr(w^+Psi_+) w - Psi_+ (err)": [
+  1.3506446028928517e-15,
+  8.942562614587554e-16
+ ],
+ "on Psi_+: n_L,n_R kept (err); v_L-> -R_w v_R (err); v_R -> -R_w^T v_L (err); |det| kept (err)": [
+  3.552713678800501e-15,
+  3.552713678800501e-15,
+  3.552713678800501e-15,
+  4.440892098500626e-15
+ ],
+ "dependence of the tick output chis on input phases not seen by the input chis": {
+  "global phase": 1.1102230246251565e-16,
+  "relative phase f/b (input chis unchanged)": [
+   1.1102230246251565e-16,
+   0.2706592463506737
+  ],
+  "twist of each block about its own axis (input chis unchanged, err)": [
+   2.220446049250313e-16,
+   0.23396527977336534
+  ],
+  "left walk + Rev only: dependence on relative phase / twist": [
+   1.1102230246251565e-16,
+   2.220446049250313e-16
+  ]
+ },
+ "S8 on forward block: chi_L (alpha,omega,c) before/after; chi_R before/after": [
+  [
+   0.20600997926804648,
+   0.47636720173675695,
+   -0.019210602520443598,
+   0.29295483301845104
+  ],
+  [
+   0.5356223419700987,
+   0.5275383943156726,
+   0.0008867496575354766,
+   0.44346844225714593
+  ],
+  [
+   0.6340264532410496,
+   0.048350727763753834,
+   0.00027176545769012905,
+   -0.13678724598263098
+  ],
+  [
+   0.8445155830595126,
+   0.21864515322625877,
+   -0.15024184378100472,
+   -0.2760078310441993
+  ]
+ ],
+ "S8 formula chi_L' = chi_L + |s|^2 - s Psi w^+ - s* w Psi^+ : err; chi_R' similarly": [
+  6.206335383118183e-17,
+  1.1102230246251565e-16
+ ],
+ "left walk: chi_L -> g chi_L g^+ (err), chi_R unchanged (err)": [
+  9.485749680535094e-16,
+  1.7763568394002505e-15
+ ]
+}

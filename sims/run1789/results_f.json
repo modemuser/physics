@@ -1,0 +1,294 @@
+{
+ "D1": {
+  "isometry": true,
+  "det": 1,
+  "image_of_links": {
+   "n1": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "n2": [
+    -1,
+    0,
+    0,
+    -3,
+    0,
+    -2,
+    0,
+    -1,
+    15,
+    1,
+    0,
+    0
+   ],
+   "n3": [
+    -1,
+    0,
+    0,
+    -3,
+    0,
+    -2,
+    0,
+    -1,
+    15,
+    0,
+    1,
+    0
+   ],
+   "n4": [
+    -1,
+    0,
+    0,
+    -3,
+    0,
+    -2,
+    0,
+    -1,
+    15,
+    0,
+    0,
+    1
+   ]
+  },
+  "hops_kept": 28,
+  "hops_kept_up_to_sign": 58,
+  "link_parts_of_images": 52
+ },
+ "D2": {
+  "isometry": true,
+  "det": 1,
+  "image_of_links": {
+   "n1": [
+    -1,
+    0,
+    0,
+    -3,
+    0,
+    -2,
+    0,
+    -1,
+    1,
+    15,
+    0,
+    0
+   ],
+   "n2": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "n3": [
+    -1,
+    0,
+    0,
+    -3,
+    0,
+    -2,
+    0,
+    -1,
+    0,
+    15,
+    1,
+    0
+   ],
+   "n4": [
+    -1,
+    0,
+    0,
+    -3,
+    0,
+    -2,
+    0,
+    -1,
+    0,
+    15,
+    0,
+    1
+   ]
+  },
+  "hops_kept": 28,
+  "hops_kept_up_to_sign": 58,
+  "link_parts_of_images": 52
+ },
+ "D3": {
+  "isometry": true,
+  "det": 1,
+  "image_of_links": {
+   "n1": [
+    -1,
+    0,
+    0,
+    -3,
+    0,
+    -2,
+    0,
+    -1,
+    1,
+    0,
+    15,
+    0
+   ],
+   "n2": [
+    -1,
+    0,
+    0,
+    -3,
+    0,
+    -2,
+    0,
+    -1,
+    0,
+    1,
+    15,
+    0
+   ],
+   "n3": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "n4": [
+    -1,
+    0,
+    0,
+    -3,
+    0,
+    -2,
+    0,
+    -1,
+    0,
+    0,
+    15,
+    1
+   ]
+  },
+  "hops_kept": 28,
+  "hops_kept_up_to_sign": 58,
+  "link_parts_of_images": 52
+ },
+ "D4": {
+  "isometry": true,
+  "det": 1,
+  "image_of_links": {
+   "n1": [
+    -1,
+    0,
+    0,
+    -3,
+    0,
+    -2,
+    0,
+    -1,
+    1,
+    0,
+    0,
+    15
+   ],
+   "n2": [
+    -1,
+    0,
+    0,
+    -3,
+    0,
+    -2,
+    0,
+    -1,
+    0,
+    1,
+    0,
+    15
+   ],
+   "n3": [
+    -1,
+    0,
+    0,
+    -3,
+    0,
+    -2,
+    0,
+    -1,
+    0,
+    0,
+    1,
+    15
+   ],
+   "n4": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "hops_kept": 28,
+  "hops_kept_up_to_sign": 58,
+  "link_parts_of_images": 52
+ },
+ "D1_kept_hops": {
+  "count": 28,
+  "links": [
+   1
+  ],
+  "eb": [
+   0
+  ]
+ },
+ "stabiliser_argument": {
+  "innerproducts": [
+   -3,
+   -2,
+   -1,
+   0,
+   1,
+   2,
+   3
+  ],
+  "n_sums": 12,
+  "sums_in_link_span": true,
+  "rank": 4,
+  "reading": "any isometry that keeps the hop set (with or without the backward hops) permutes these sums, so keeps the span M of the links, hence keeps E8 = M-perp: it is a direct sum of an isometry of E8 and one of M."
+ },
+ "link_swaps_keep_hops": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ]
+}

@@ -1,0 +1,255 @@
+{
+  "a_group_algebra": {
+    "omega4_in_RGL_coeffs": {
+      "u1*u2*u3*u4": 1.0
+    },
+    "omega4_in_RGL_err": 0.0,
+    "diag_La_La_in_RGL": [
+      {
+        "axis": "x",
+        "in_RGL_err": 0.0,
+        "coeffs": {
+          "u2*u3": -1.0
+        }
+      },
+      {
+        "axis": "y",
+        "in_RGL_err": 0.0,
+        "coeffs": {
+          "u1*u3": 1.0
+        }
+      },
+      {
+        "axis": "z",
+        "in_RGL_err": 0.0,
+        "coeffs": {
+          "u1*u2": -1.0
+        }
+      }
+    ],
+    "Rev_in_RGL_err": 0.0,
+    "Rev_in_RGL_coeffs": {
+      "u4": 1.0
+    },
+    "blk_AB_in_RGL_err": 1.3877787807814457e-17,
+    "hop_Rev_blk_AB_in_RGL_err": 1.3877787807814457e-17,
+    "S8_in_RGL_err": 0.25,
+    "Vstar_in_RGL_err": 0.37146205134893606,
+    "cube_axis_half_step_pairings_with_links": [
+      0.5,
+      0.5,
+      -0.5,
+      -0.5
+    ],
+    "half_step_in_L_or_Lstar": false,
+    "max_commuting_involutions_in_GL_notes": "Maximal abelian subgroup of involutions in G_L is {+-1, +-omega_4} (gives only 2 projectors (1+-omega_4)/2, rank 4 each), whereas an 8-shift link walk needs 8 orthogonal rank-1 projectors"
+  },
+  "b_label_parity": {
+    "split_gauge_parity_counts": {
+      "1": 240
+    },
+    "simple_gauge_parity_counts": {
+      "1": 128,
+      "-1": 112
+    },
+    "simple_gauge_is_gauge_artifact": true,
+    "simple_gauge_by_kind_A": {
+      "+1": {
+        "L": 10,
+        "Lbar": 10,
+        "Q": 15,
+        "Qbar": 15,
+        "X": 6,
+        "d^c": 18,
+        "dbar": 18,
+        "e^c": 2,
+        "ebar": 2,
+        "gluon": 6,
+        "nu^c/singlet": 8,
+        "u^c": 9,
+        "ubar(u)": 9
+      },
+      "-1": {
+        "L": 10,
+        "Lbar": 10,
+        "Q": 15,
+        "Qbar": 15,
+        "W": 2,
+        "X": 6,
+        "d^c": 12,
+        "dbar": 12,
+        "e^c": 3,
+        "ebar": 3,
+        "nu^c/singlet": 12,
+        "u^c": 6,
+        "ubar(u)": 6
+      }
+    },
+    "simple_gauge_by_cls_B": {
+      "+1": {
+        "Higgs_10_6": 12,
+        "gluon": 6,
+        "leptoquark_3_2": 6,
+        "matter": 64,
+        "other_triplet_or_10_6": 36,
+        "room_carrier": 4
+      },
+      "-1": {
+        "Higgs_10_6": 12,
+        "W_boson": 2,
+        "leptoquark_3_2": 6,
+        "matter": 64,
+        "other_triplet_or_10_6": 20,
+        "room_carrier": 8
+      }
+    },
+    "sample_leptons_A": [
+      [
+        "L",
+        [
+          "2",
+          [
+            1,
+            4
+          ],
+          -1
+        ],
+        -1
+      ],
+      [
+        "ebar",
+        [
+          "1",
+          2,
+          1
+        ],
+        -1
+      ],
+      [
+        "L",
+        [
+          "2",
+          [
+            2,
+            4
+          ],
+          -1
+        ],
+        1
+      ],
+      [
+        "ebar",
+        [
+          "1",
+          1,
+          1
+        ],
+        1
+      ],
+      [
+        "L",
+        [
+          "2",
+          [
+            0,
+            4
+          ],
+          -1
+        ],
+        1
+      ],
+      [
+        "ebar",
+        [
+          "1",
+          0,
+          1
+        ],
+        -1
+      ],
+      [
+        "L",
+        [
+          "2",
+          [
+            0,
+            1
+          ],
+          -1
+        ],
+        1
+      ],
+      [
+        "L",
+        [
+          "2",
+          [
+            0,
+            2
+          ],
+          -1
+        ],
+        -1
+      ]
+    ],
+    "sample_leptons_B": [
+      [
+        "matter(-e^c[-1])",
+        1
+      ],
+      [
+        "matter(e^c[1])",
+        1
+      ],
+      [
+        "matter(e[1])",
+        -1
+      ],
+      [
+        "matter(-e^c[-2])",
+        -1
+      ],
+      [
+        "matter(e^c[2])",
+        -1
+      ],
+      [
+        "matter(e[2])",
+        1
+      ],
+      [
+        "matter(e^c[4])",
+        -1
+      ],
+      [
+        "matter(e[4])",
+        1
+      ],
+      [
+        "matter(-e^c[-3])",
+        1
+      ],
+      [
+        "matter(e^c[3])",
+        1
+      ],
+      [
+        "matter(e[3])",
+        -1
+      ],
+      [
+        "matter(-e^c[-4])",
+        -1
+      ]
+    ],
+    "RightHandIsBackward_T2_parity_err": 1.1102230246251565e-16,
+    "RightHandIsBackward_T1_backward_err": 4.440892098500626e-16,
+    "negated_Vstar_vs_VR_err": 1.580943478394628,
+    "negated_Vstar_vs_VRinv_err": 1.5158292946449365
+  },
+  "c_mass_shell": {
+    "commutator_e_h_e_nj_errors_A": 0,
+    "commutator_e_h_e_nj_errors_B": 0,
+    "mass_shell_cos_omega_eq_cos_m_cos_phi_max_err_50_3D_k": 1.2212453270876722e-15
+  }
+}

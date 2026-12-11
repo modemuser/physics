@@ -1,0 +1,41 @@
+[
+ {
+  "rope": "crystal",
+  "rung": "Quantum equations",
+  "kind": "result",
+  "status": "computed",
+  "weight": "minor",
+  "date": "2026-12-10",
+  "runs": [
+   2222
+  ],
+  "origin": "ours",
+  "rests": [
+   "MATH"
+  ],
+  "title": "The three swaps of the quantum chain (i, sqrt2, sqrt5) are independent for the machine (Gal = (Z/2)^3, all eight carry the chain to itself, complex conjugation inner by Y and by the bipartite involution, no E8 turn carries both sqrt2 and sqrt5); on the observer's side they collapse: a turn's frequency relative to its own quarter turn is a cosine, so one rule (every turn runs forward relative to its own quarter turn) gives run 2221's two signs and sqrt3, leaving only global i -> -i, which no prediction of the chain sees: a lead",
+  "statement": "Computed exactly (run 2222; sympy over K = Q(i, sqrt2, sqrt5); exact rational E8 matrices; J of E8's Coxeter element in 40 digits); by hand where said. (A) [K:Q] = 8, Gal = (Z/2)^3; on zeta8: c gives zeta8^-1, s2 zeta8^5, c s2 zeta8^3; sign cos 45 -> s2, sign sin 45 -> s2 si. CRY-2030's tau is c s2 (flips i), run 2221's s2 fixes i; on real Born weights they agree. (B) All eight carry Clifford+T (T -> T^{1,3,5,7}, S -> S^{1,3}, H -> +-H) and the icosians to themselves; conj(U) = zeta Y U Y^dag for H, S, T, q (inner); s2 is outer on Clifford+T (no U for any of 512 phase triples). On states c is the mirror h(conj chi) = (h1, -h2, h3), YK antipodal; global c leaves the singlet's E = -a.b unchanged, one-sided c gives -a1b1 + a2b2 - a3b3 (run 2220's mirrored half). (C) For w^(n/2) = -1: -w^(n/4)(w - w^-1)/2 = (w^(n/4-1) + w^-(n/4-1))/2, checked for n = 8, 12, 20, 24, 40 and on W(E8) elements of orders 8 (diag of two signed 4-cycles, maps the 240 roots to themselves), 12, 20, 24; so positive frequency relative to the turn's own rational quarter turn is a cosine: n = 8 cos 45 (fixes sqrt2), n = 20 the clock of five at 72 deg (fixes sqrt5), n = 24 cos 75 (fixes sqrt6), n = 12 nothing; jointly 8, 20 leave {id, c} on K; 8, 20, 24 leave {id, c} on Q(i, sqrt2, sqrt3, sqrt5). Against a fixed i that is not the turn's square only s2 si is fixed (tau left): conjugating i forces sqrt2 -> -sqrt2 exactly when the eighth turn keeps its sense against a given i. Icosian w = L_{q^2} R_i: w^5 = R_i, (w^4 + w^-4)/2 = cos 72 -> cos 144 under s5. (D) res(Phi8, Phi5) = res(Phi8, Phi10) = 1: no element of W(E8) has eigenvalues of orders 8 and 5 together (by hand: trivial glue, no even unimodular rank 4). P_odd c P_odd = c^-1 for the bipartite Coxeter element; three thirds of commuting reflections (s1s4s6s8, s3s5s7, s2): reversed order = W^-1 exactly, so J -> -J: the order of the thirds is the sign of the tick's i, inner. Phi30 irreducible over Q(i): no rational i commutes with the tick; of the 16 automorphisms of Q(zeta60) only k = +-1 mod 30 keep J_c uniform (every sqrt5 flip mixes the senses). Synchronised pair V = R45 x R45 is rational and J(V) = (J x 1)P = (1 x J)P on the moving sector, the two i's opposite on the frozen sector. Reading: the chain's put-ins about numbers reduce to one i (CRY-857) + one sense of time on every turn (CRY-860's positive frequency, taken relative to each turn's own quarter turn) + a convention (global c: the hand, the sense of the tick). NEW relative to CRY-855/1118 (600-cell swap fixed by the order-20 turn's frequency), CRY-857/860 (sign of i = sense of the step; c inner and invisible; tick has no rational i), CRY-2030 (tau = c s2), CRY-2037 (mirrored half = one-sided c), CRY-2039 (its two signs one rule, sqrt3 joins, no E8 turn carries both), MAT-158 (reversed thirds = inverse tick), CRY-670 (physical i -> -i is J -> -J, not plain conjugation).",
+  "open_class": "lead",
+  "open": "A reading, not derived: that positive frequency relative to each turn's own quarter turn is the observer's sense of time, and which turn of the machine is 'the' eighth or twentieth turn (the chain's T has a fixed line, the icosian q needs the chronon's phase, L_{q^2} R_i). One i stays its own statement. Not tested: anything chiral (weak labels, left and right chi, CRY-622) that could see global c. Cited from memory: no even unimodular lattice of rank 4; rationality of W(E8). J_c in digits; its Galois table by the formula eps_{k^-1 m} chi(k), by hand. E8 elements of orders 12, 20, 24 by random words; order 8 built in the coordinate model. No Lean.",
+  "see": [
+   "CRY-2039",
+   "CRY-2030",
+   "CRY-2035",
+   "CRY-2037",
+   "CRY-2038",
+   "CRY-854",
+   "CRY-857",
+   "CRY-860",
+   "CRY-1056",
+   "CRY-692",
+   "CRY-724",
+   "CRY-670",
+   "CRY-855",
+   "CRY-1118",
+   "CRY-1127",
+   "MAT-158",
+   "CRY-1568",
+   "CRY-622"
+  ]
+ }
+]

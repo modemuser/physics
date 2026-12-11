@@ -1,0 +1,28 @@
+{
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-06",
+  "kind": "result",
+  "rung": "The turn above E8",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "open_class": "lead",
+  "weight": "major",
+  "runs": [
+    2007
+  ],
+  "see": [
+    "CRY-1768",
+    "CRY-1766",
+    "CRY-1764",
+    "CRY-1761",
+    "CRY-1760",
+    "CRY-1759",
+    "CRY-1556",
+    "CRY-684"
+  ],
+  "title": "E38's eight c_8-orbits form two Galois quartets with exact shares (alpha, omega) and A_29 waves complementary to E9; the 370/1711 orbit unites +-theta, e^c, and the six half-turn states, and all 256 E9 pairs (c_8, W) are conjugate in W(E8)",
+  "statement": "Machine side and above (a probe). Computed exactly (run 2007; sympy rationals, integer matrices, Q(phi) with phi^2 = phi + 1, Q[t]/<t^4 + t^3 - 4t^2 - 4t + 1>, Q[kappa]/<kappa^4 - 34 kappa^3 + 336 kappa^2 - 1294 kappa + 1711>; 70-dps mpmath only for display and DFT checks; standard and bipartite orders, plus all 256 E9 orientations; both older and tick's-frame CS5/CSB5 labels; not Lean). Objects: the 8 c_8-orbits of 30 roots in E8; v = Pi_P r = (u, 0, w) on E38's Phi_30 pocket P = ker Phi_30(c_38) with u = K_8^-1 r and v_t = c_38^t Pi_P r over t = 0..29 on A_29 (nodes 10..38); E9's 30-bit wave g_t(r); all 256 orientations from Tk.all_orders(). STRUCTURE. (1) Across all 240 roots, <u, u> = <r, K_8^-2 r> and <v, v> = n(r) = <r, K_8^-1 r> in Q (denom 1711). Each of the 8 c_8-orbits has constant (n, alpha = <u,u>/<v,v>, omega = <w,w>/<v,v>, N_38 = alpha/omega, phi_38 = (1/2)ln(omega/alpha), |r_m|^2, <r, c_8^3 r> in {0,1}), identical as sorted multisets in standard and bipartite orders: n in {370, 550, 594, 626, 670, 698, 774, 894}/1711, alpha in [56313/316535, 217397/764817] (0.177905..0.284247), N_38 in [56313/260222, 217397/547420] (0.216404..0.397130), phi_38 in [0.461746, 0.765305]. Under the Galois 4-cycle sigma(t) = t^7 - 7t^5 + 14t^3 - 7t (m: 1 -> 7 -> 11 -> 13 -> 1), the 8 orbits form two Z_4 quartets [O0, O5, O7, O3] and [O1, O2, O6, O4], each split 2+2 by S_A in {4/5 + 2/5 phi, 6/5 - 2/5 phi} and summing to 2588/1711. In standard order, the 30 plastic-divisible A_5 roots split O0:10 (all 10 sto=8 roots), O1:4, O2:2, O3:6, O6:8 (all 20 A_4 roots outside O0). (2) The 370/1711 orbit O0 satisfies sum_{k=0}^{29} (c_8^k theta)(c_8^k theta)^T C_8 = K_8 - I_8, forcing |r_m|^2 = (kappa_m - 1)/15 and n = (4 - 1294/1711)/15 = 370/1711. In standard order, W_std = s_theta c_{8,std} closes k = 20..24 (-alpha_4 = c_8^-6 theta) into tick e^c (and k = 5..9 into ebar); forward/backward steps around -theta (k = 18..20, 14..12) are all 6 positions keeping (c_6, c_7, c_8) = (-3, -2, -1); and across all 16 older states, Copy 4 in O0(std) <=> x B_{C2} B_{C1}^* - B_{C1} B_{C2}^* = 0 and x B_{C3} B_{C2}^* - B_{C2} B_{C3}^* = 0 in Z[x] <=> the 6 half-turn states {e, e^c, nu^c, u(1,0), u^c(-1,0), d(0,-1)}, linked by reversal R_std (k -> 14 - k mod 30). (3) On A_29, w_{10}(t) = +<u(t+16), theta> (std) or +<u(t+15), theta> (bip), sum_t w_{10}(t)^2 = <w,w>_{A_29} = omega n, signs (-,0,+) = (15,0,15) on O0,O1,O6,O7 and (14,2,14) on O2,O3,O4,O5, node energies E_j = sum_t w_j(t)^2 are palindromic peaking at node 24 (O0 has 32.08x amplification E_24/E_10). In the 30-point DFT, <g_t(r), w_{10}(t)> = 0 identically: g_t uses only the 8 period-1,2,3,5 modes while w_{10}(t) uses only the 8 primitive order-30 modes m in {1,7,11,13,17,19,23,29} with exact Parseval energy |r_m|^2 (kappa_m - 1)/kappa_m^2. (4) Four g in W(E8) (det = -1) conjugate (c_{8,std}, W_std) to (c_{8,bip}^{+-1}, W_bip^{+-1}) (mapping O0(std) -> O0(bip) and e^c_std to W_bip's (24,6) 5-cycle); constructively via tree flips, all 256/256 E9 pairs (c_8(ord), W(ord)) lie in one simultaneous W(E8)-conjugacy class, giving constant matched Tr(Pi_A Pi_b) = 7/25 + 11/25 phi (5.1524 deg) across all 256 orientations (vs 27 distinct values against fixed Pi_{A,std}). NOT shown: Lean proofs; how the 14 mixed-period DFT modes (6, 10, 15) behave in repeated returns; coupling of w_{10}(t) to E12's 4 null links.",
+  "open": "Lead: check whether the 14 unused mixed-period DFT modes (6, 10, 15) appear in repeated-return pockets (E14, E15, E21, E30 of CRY-1769) and how E38's A_29 wave w(t) couples to E12's four null links under Pi_12. Not Lean."
+}

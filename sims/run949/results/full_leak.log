@@ -1,0 +1,10 @@
+15:58:29 leak: heat events erase the direction bit
+  leak gamma=0.0 m=1.0: lambda_ray = 0.9966 ± 0.0180; g/gN 0.9693 ± 0.0163; events/traj 0; end spread 20.5; 181s
+  leak gamma=0.0 m=2.0: lambda_ray = 1.0036 ± 0.0109; g/gN 0.9701 ± 0.0119; events/traj 0; end spread 11.1; 209s
+  leak gamma=0.003 m=1.0: lambda_ray = 0.6943 ± 0.0240; g/gN 0.5537 ± 0.0202; events/traj 4147; end spread 23.2; 242s
+  leak gamma=0.003 m=2.0: lambda_ray = 0.7336 ± 0.0124; g/gN 0.5820 ± 0.0152; events/traj 4147; end spread 13.5; 238s
+  leak gamma=0.03 m=1.0: lambda_ray = 0.0562 ± 0.0413; g/gN -0.1038 ± 0.0261; events/traj 41432; end spread 22.2; 255s
+  leak gamma=0.03 m=2.0: lambda_ray = 0.1321 ± 0.0362; g/gN -0.0020 ± 0.0244; events/traj 41432; end spread 13.9; 243s
+  leak gamma=0.3 m=1.0: lambda_ray = -0.0303 ± 0.0253; g/gN -0.0051 ± 0.0203; events/traj 414319; end spread 10.0; 226s
+  leak gamma=0.3 m=2.0: lambda_ray = -0.0100 ± 0.0113; g/gN 0.0139 ± 0.0145; events/traj 414319; end spread 6.7; 195s
+16:28:17 full leak done in 1788s

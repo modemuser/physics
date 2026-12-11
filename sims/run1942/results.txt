@@ -1,0 +1,48 @@
+P1 g(-r) = -g(r) all roots: True | same support: True
+
+class (E,Q) n | gmax | classical S_max N1 (max over roots, min) | N2 | sgn | quantum 2sqrt(1+4aw) | outcomes joint | entropy | rank | Schmidt-bound S
+(0, 30) 2 | gmax [np.float64(1.0)] | N1 max 2.0000 min 2.0000 | N2 max 2.0000 min 2.0000 | sgn max 2.0000 | quantum 2.0000 | entropy 0.6931..0.6931 | rank [2] | Schmidt-bound S 2.8284..2.8284 | shannon(alpha,omega) -0.0000
+(10, 20) 6 | gmax [np.float64(1.0)] | N1 max 1.6667 min 1.6667 | N2 max 2.5000 min 2.5000 | sgn max 1.6667 | quantum 2.7487 | entropy 1.0986..1.0986 | rank [3] | Schmidt-bound S 2.8284..2.8284 | shannon(alpha,omega) 0.6365
+(14, 16) 60 | gmax [np.float64(2.0)] | N1 max 0.3333 min 0.3333 | N2 max 2.1053 min 2.1053 | sgn max 1.1000 | quantum 2.8253 | entropy 1.1611..1.1611 | rank [4] | Schmidt-bound S 2.7753..2.7753 | shannon(alpha,omega) 0.6909
+(15, 15) 52 | gmax [np.float64(1.0)] | N1 max 1.0000 min 1.0000 | N2 max 2.0000 min 2.0000 | sgn max 1.0000 | quantum 2.8284 | entropy 1.0114..1.0297 | rank [3] | Schmidt-bound S 2.7839..2.8000 | shannon(alpha,omega) 0.6931
+(16, 14) 60 | gmax [np.float64(1.0)] | N1 max 1.0667 min 1.0667 | N2 max 2.2857 min 2.2857 | sgn max 1.0667 | quantum 2.8253 | entropy 1.0096..1.0096 | rank [3] | Schmidt-bound S 2.7487..2.7487 | shannon(alpha,omega) 0.6909
+(18, 12) 50 | gmax [np.float64(1.0)] | N1 max 0.8000 min 0.8000 | N2 max 2.0000 min 2.0000 | sgn max 0.8000 | quantum 2.8000 | entropy 0.9276..0.9503 | rank [3] | Schmidt-bound S 2.6458..2.7218 | shannon(alpha,omega) 0.6730
+(24, 6) 10 | gmax [np.float64(1.0)] | N1 max 0.2000 min 0.2000 | N2 max 1.0000 min 1.0000 | sgn max 0.2000 | quantum 2.5612 | entropy 0.5004..0.5004 | rank [2] | Schmidt-bound S 2.5612..2.5612 | shannon(alpha,omega) 0.5004
+all N1 <= 2 (tol 1e-9): True  all sgn<=2: True
+classes with N1 == 2: [(0, 30)]  N2 > 2: [(10, 20), (14, 16), (16, 14)]
+
+Joint record example per class (value pair counts of (g(chi), g(-chi))):
+(0, 30) {(np.int64(-1), np.int64(1)): 15, (np.int64(1), np.int64(-1)): 15}
+(10, 20) {(np.int64(-1), np.int64(1)): 10, (np.int64(0), np.int64(0)): 10, (np.int64(1), np.int64(-1)): 10}
+(14, 16) {(np.int64(-2), np.int64(2)): 1, (np.int64(-1), np.int64(1)): 7, (np.int64(0), np.int64(0)): 14, (np.int64(1), np.int64(-1)): 8}
+(15, 15) {(np.int64(-1), np.int64(1)): 9, (np.int64(0), np.int64(0)): 15, (np.int64(1), np.int64(-1)): 6}
+(16, 14) {(np.int64(-1), np.int64(1)): 8, (np.int64(0), np.int64(0)): 16, (np.int64(1), np.int64(-1)): 6}
+(18, 12) {(np.int64(-1), np.int64(1)): 8, (np.int64(0), np.int64(0)): 18, (np.int64(1), np.int64(-1)): 4}
+(24, 6) {(np.int64(-1), np.int64(1)): 6, (np.int64(0), np.int64(0)): 24}
+
+DFT of bits per class (first root): |c_k|^2 by period, phases (arg) of c_2,c_3,c_5; same for -root (phase + pi)
+(0, 30) f/30=0.0000 |c15|^2=1.0000 |c10|^2=0.0000 |c6|^2=0.0000 |c12|^2=0.0000 phases {15: 3.1416, 10: 0.0, 6: 0.0, 12: 0.0}
+(10, 20) f/30=0.0000 |c15|^2=0.0000 |c10|^2=0.3333 |c6|^2=0.0000 |c12|^2=0.0000 phases {15: 0.0, 10: -2.618, 6: 0.0, 12: 0.0}
+(14, 16) f/30=-0.0333 |c15|^2=0.2500 |c10|^2=0.1111 |c6|^2=0.0400 |c12|^2=0.0400 phases {15: 3.1416, 10: 3.1416, 6: 3.1416, 12: 3.1416}
+(15, 15) f/30=-0.1000 |c15|^2=0.2500 |c10|^2=0.0000 |c6|^2=0.1047 |c12|^2=0.0153 phases {15: 3.1416, 10: 0.0, 6: -1.885, 12: 2.5133}
+(16, 14) f/30=-0.0667 |c15|^2=0.0000 |c10|^2=0.1111 |c6|^2=0.1047 |c12|^2=0.0153 phases {15: 0.0, 10: -2.0944, 6: -2.5133, 12: -1.885}
+(18, 12) f/30=-0.1333 |c15|^2=0.0000 |c10|^2=0.1111 |c6|^2=0.0400 |c12|^2=0.0400 phases {15: 0.0, 10: 3.1416, 6: -1.2566, 12: -2.5133}
+(24, 6) f/30=-0.2000 |c15|^2=0.0000 |c10|^2=0.0000 |c6|^2=0.0400 |c12|^2=0.0400 phases {15: 0.0, 10: 0.0, 6: 3.1416, 12: 3.1416}
+R closed-form (DFT) check passed for all classes
+
+phase spread of c_5-ring (arg c_6 - 6*(shift)) not tested; distinct dot sequences per class up to cyclic shift:
+(0, 30) 1 sequences up to shift
+(10, 20) 2 sequences up to shift
+(14, 16) 2 sequences up to shift
+(15, 15) 6 sequences up to shift
+(16, 14) 4 sequences up to shift
+(18, 12) 6 sequences up to shift
+(24, 6) 2 sequences up to shift
+
+Other pairs:
+(i) root and C4 image pairs 240 | classical N1 S max 1.0667 min 0.0000 mean 0.5644 | joint entropy 0.500..2.238 | joint outcomes {9: 64, 8: 72, 6: 12, 11: 4, 7: 40, 5: 8, 3: 28, 4: 8, 2: 4} | class pairs {((14, 16), (14, 16)): 20, ((16, 14), (16, 14)): 16, ((15, 15), (14, 16)): 8, ((18, 12), (15, 15)): 16, ((15, 15), (18, 12)): 16, ((14, 16), (16, 14)): 16, ((14, 16), (18, 12)): 12, ((16, 14), (14, 16)): 16, ((16, 14), (15, 15)): 12, ((10, 20), (16, 14)): 2, ((16, 14), (18, 12)): 12, ((15, 15), (16, 14)): 12, ((24, 6), (15, 15)): 4, ((18, 12), (14, 16)): 12, ((14, 16), (10, 20)): 4, ((18, 12), (16, 14)): 12, ((18, 12), (24, 6)): 2, ((15, 15), (15, 15)): 12, ((24, 6), (18, 12)): 2, ((14, 16), (15, 15)): 8, ((0, 30), (16, 14)): 2, ((16, 14), (0, 30)): 2, ((15, 15), (24, 6)): 4, ((10, 20), (14, 16)): 4, ((18, 12), (18, 12)): 8, ((16, 14), (10, 20)): 2, ((24, 6), (24, 6)): 4}
+(i2) root and C4^2 image pairs 240 | classical N1 S max 2.0000 min 0.0000 mean 0.6644 | joint entropy 0.500..2.238 | joint outcomes {11: 8, 3: 42, 9: 28, 7: 76, 8: 44, 4: 16, 5: 12, 6: 8, 2: 6} | class pairs {((14, 16), (14, 16)): 40, ((16, 14), (16, 14)): 30, ((15, 15), (14, 16)): 20, ((18, 12), (16, 14)): 24, ((15, 15), (15, 15)): 32, ((14, 16), (15, 15)): 20, ((16, 14), (18, 12)): 24, ((10, 20), (18, 12)): 2, ((24, 6), (18, 12)): 4, ((18, 12), (18, 12)): 20, ((16, 14), (10, 20)): 4, ((24, 6), (16, 14)): 2, ((0, 30), (0, 30)): 2, ((18, 12), (24, 6)): 4, ((16, 14), (24, 6)): 2, ((10, 20), (16, 14)): 4, ((18, 12), (10, 20)): 2, ((24, 6), (24, 6)): 4}
+(ii) weak-doublet members pairs 56 | classical N1 S max 1.0000 min 0.3333 mean 0.6429 | joint entropy 1.330..1.575 | joint outcomes {6: 30, 4: 26} | class pairs {((14, 16), (14, 16)): 30, ((15, 15), (15, 15)): 26}
+(iii) chi with itself a day apart: identical sequence, E=g(t)g(t) -> perfectly correlated; S from R: see N1 of -(-R) pairs 240 | classical N1 S max 2.0000 min 0.3333 mean 0.8083 | joint entropy 0.500..1.161 | joint outcomes {4: 60, 3: 168, 2: 12} | class pairs {((14, 16), (14, 16)): 60, ((16, 14), (16, 14)): 60, ((15, 15), (15, 15)): 52, ((18, 12), (18, 12)): 50, ((10, 20), (10, 20)): 6, ((24, 6), (24, 6)): 10, ((0, 30), (0, 30)): 2}
+(iv) chi and theta (reader): static theta bits pairs 238 | classical N1 S max 0.5333 min 0.1667 mean 0.4162 | joint entropy 1.512..2.238 | joint outcomes {9: 90, 8: 52, 10: 64, 6: 8, 7: 8, 11: 16} | class pairs {((16, 14), (14, 16)): 60, ((15, 15), (14, 16)): 52, ((18, 12), (14, 16)): 50, ((14, 16), (14, 16)): 58, ((10, 20), (14, 16)): 6, ((24, 6), (14, 16)): 10, ((0, 30), (14, 16)): 2}
+theta bits [2, -1, 0, 0, 0, 0, 1, -1, 0, 0, 1, -1, 1, -1, 0, 1, 0, -1, 1, -1, 1, 0, 0, -1, 1, 0, 0, 0, 0, -1]

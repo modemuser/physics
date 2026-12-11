@@ -1,0 +1,73 @@
+[
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2167
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "open_class": "lead",
+  "see": [
+   "CRY-1898",
+   "CRY-1888",
+   "CRY-1899",
+   "CRY-1890"
+  ],
+  "title": "The two-body Casimir of E8 summed over pairs on A adjoints: lowest values -30, -42, -58 on the weights of deuteron, triton and closed four (1 : 1.4 : 1.93), never more than A pairs; the closed four is no eigenvector; the two re-pairings give the matrix element 2; a fifth at the place raises it",
+  "statement": "Computed (run 2167; form with (theta, theta) = 2; Frenkel and Kac's basis; tick's-frame labels; 30 assertions; eigenvalues in floats, each checked to be (C - 60 A)/2 with C an even integer). STRUCTURE. sum_(i<j) Omega_ij on A adjoints is (C_total - 60 A)/2. Spectra on weight spaces: A = 2, weight h (72 dimensions): -30, -12 (7), 0 (35), +2 (29); A = 3, the triton's weight (2184): lowest -42 (3); A = 4, weight 2h: in the four's D4 (1120 dimensions) -10 (30) up to +12, in E8 (49,696) lowest -58 (4), then -40. Lowest value on a cluster's weight: (|mu|^2 + 2<mu_dom, rho> - 60 A)/2. Bound: |sum Omega_ij| <= 30 A, so no state of four is worth more than four pairs. The symmetrised closed four p p' n n' has mean 0 and is not an eigenvector (D4: weight 0.1385 on -10, 0.0833 on -4, 0.3657 on -3, 0.2133 on +2, 0.1991 on +12); its matrix element with each of the six re-paired states (two mass triangles a, h-a, b, h-b) is 2 = 1 + 1, with the complementary four 0; on these eight states the lowest value is 3 - sqrt(57). The lowest states are not made of nucleon roots (-30 is the bracket itself; -58 is e_h (x) e_h times a singlet pair). Compressed to tensors of the 20 nucleon root vectors: -6, -9, -10. A fifth at the place raises the lowest value (-57 against -58; compressed -8 against -10); a fifth elsewhere lowers it (-70; -13). GUIDE: measured t/d = 3.813, He-4/d = 12.720 (registry/data/iaea_ground_states.csv) against 1.4 and 1.93 (full), 1.5 and 1.67 (compressed): no state near; 12.72 is outside the operator's range. NOT shown: a worth of the closed four; the full spectrum in E8 at A = 4; A = 5 and more by explicit matrices.",
+  "open": "The pair Casimir cannot carry the measured ratios (bound A). What a fifth at the place raising the lowest value means as a mechanism is open."
+ },
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2167
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "open_class": "lead",
+  "see": [
+   "CRY-1898",
+   "CRY-1888",
+   "CRY-1886",
+   "CRY-1873"
+  ],
+  "title": "In every invariant of E8 a deuteron, a triton and a closed four are one root scaled by sqrt(A); the connected four-trace is zero on every set; the eighth trace on a four with its opposites is 8! on closed fours and 0 on open orthogonal fours; the three eights of the four's D4 are its three pairings",
+  "statement": "Computed, exact integers (run 2167; 248 x 248 matrices of ad; tick's-frame labels). STRUCTURE. With X_S = sum over members of (e_a - e_-a): ad X (ad X^2 - A)(ad X^2 - 4A) = 0 for the deuteron p + n = h, the triton with two links, He-3 and the closed four: X_S has the eigenvalues of sqrt(A) times one root's element, so every invariant of degree k takes A^(k/2) times its value on one root (Tr ad X^8 = 624 A^4). With the place added as a member this fails. Degree 4 and 6 on E8's adjoint are powers of the Killing form (Tr ad X^4 = (Tr ad X^2)^2/100, Tr ad X^6 = (Tr ad X^2)^3/7200): the connected symmetrised four-trace is zero on closed fours and on every other set; the six-trace of the closed four with its place twice is 0. Degree 8: the multilinear coefficient of (e_a, e_-a: a in S) in Tr ad X^8 is 40320 = 8! on a closed four (the 16 half sums), 0 on four orthogonal roots with no half sum a root, 8064 to 18048 on the other fours of two proton and two neutron roots. Inside the four's D4: the 216 other roots are 24 orthogonal and three blocks 8 (x) 8, one for each pairing (pp')(nn'), (pn)(p'n'), (pn')(p'n); the symmetrised four-trace of (e_a, e_-a, e_b, e_-b) is 1 in the eight of the pairing that holds {a,b} and 0 in the other two; the place-mediated (e_p, e_(h-p), e_-p', e_-(h-p')) gives (2/3, -1/3, -1/3) with no Killing part; on the closed four as a whole Tr_8 X^4 = (64, 64, 64): the Pfaffian-type (traceless) invariants vanish on it, and are (64, -32, -32) on two mass triangles. D4's symmetrised six-trace of the four with its place twice is -8/5 on its adjoint, 1/15 in each eight. GUIDE: no invariant gives 1 : 3.813 : 12.720 (degree k gives 2^(k/2) : 3^(k/2) : 4^(k/2); the two ratios would need k = 6.6 and 7.3). Textbook mathematics (invariant degrees, triality); from memory, not opened. NOT shown: a worth of the closed four; the primitive octic itself (fixed only up to a multiple of the Killing fourth power); phases of the members for five and more.",
+  "open": "The measured ratios ask for a term that is not an invariant of the members alone (a frame, the place as a member, multiplicities or a range). Next: the orbit of X_F + z (e_h - e_-h)."
+ },
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2167
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "open_class": "lead",
+  "see": [
+   "CRY-1898",
+   "CRY-1900",
+   "CRY-1890"
+  ],
+  "title": "Signed closed walks through the bracket, with and without the place: W2 = 6, 12, 8 and W4 = 36, 90, 32 for deuteron, triton and closed four (72, 206, 84 with the place); the closed four has the fewest walks of all fours; no quantity of run 2167 is within 10 per cent of both measured ratios",
+  "statement": "Computed, exact integers (run 2167). STRUCTURE. W_k(S) = sum over members a of <e_a| ad(X_S)^k |e_a>, X_S = sum (e_a - e_-a): W2, W4 = (6, 36), (12, 90), (8, 32) for d, t and the closed four; with the places they sum to added as members (8, 72), (16, 206), (12, 84); W3 is 0 without the place and +-4 for the triton with it (sign of the place). Among the twelve classes of fours of two proton and two neutron roots the closed four has the least (8, 32); the most is (18, 160) (three links, D4). The factor 2 of the two re-pairings is not in W4. GUIDE (measured from registry/data/iaea_ground_states.csv: t/d 3.813, He-4/d 12.720, He-5/d 12.389, Be-8/d 25.398): W4 2.5, 0.89; with place 2.86, 1.17; at the place 3.39, 2.33; Tr ad X^8 5.06, 16; I8 with place 6.67, 6.67; Casimir 1.4, 1.93: none within 10 per cent on both. NOT shown: that no walk count can fit; walks with weights or of length above four were not tried.",
+  "open": "Nothing hits. Kept as a lead: W4 at the place gives t/d = 3.39 (11 per cent low)."
+ }
+]

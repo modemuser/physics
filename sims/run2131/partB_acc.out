@@ -1,0 +1,14 @@
+|Bu - Bphi|        1.694e-05 4.247e-06 1.069e-06   slopes 2.00 1.99
+|Bu - D2|          8.441e-03 4.155e-03 2.069e-03   slopes 1.02 1.01
+|Bphi - D2|        8.440e-03 4.155e-03 2.069e-03   slopes 1.02 1.01
+|BphiN - D2|       3.375e-05 8.447e-06 2.107e-06   slopes 2.00 2.00
+|BphiN - EIH|      3.134e-03 7.463e-04 1.729e-04   slopes 2.07 2.11
+|D2 - EIH|         3.130e-03 7.451e-04 1.731e-04   slopes 2.07 2.11
+|Bu - EIH|         8.442e-03 4.188e-03 2.096e-03   slopes 1.01 1.00
+|Bphi - EIH|       8.441e-03 4.188e-03 2.096e-03   slopes 1.01 1.00
+|BphiN8 - D2|      3.433e-03 7.838e-04 1.937e-04   slopes 2.13 2.02
+|BphiN8 - EIH|     4.045e-03 1.022e-03 2.494e-04   slopes 1.98 2.04
+|Bphi8 - Bu8|      1.690e-05 4.242e-06 1.068e-06   slopes 1.99 1.99
+three bodies, sources at rest: max |a(u adds) - a(phi adds)| / Newton, and the light source's share of the force
+  mL=0.1  5.131e-05 1.299e-05 3.402e-06   slopes 1.98 1.93
+  mL=0.5  7.410e-05 1.998e-05 4.975e-06   slopes 1.89 2.01

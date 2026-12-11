@@ -1,0 +1,11 @@
+scattering walk, tetrahedral net N=4: dim 256, eigenvalues +-1 (kernel) 128; |VV^T-1| 0.0e+00; |J^2+P| 7.2e-16; |J+J^T| 6.7e-16; |[J,V]| 6.1e-16; |V-(cos+J|sin|)| on range 7.9e-16; |[J,Tx]| 6.7e-16; |[J,Ty]| 6.9e-16; |[J,Tz]| 8.1e-16; |[J,label swap]| 2.5e-01; |[J,coin (label-wise)]| 3.8e-01
+   eigenvalue +1 count 64  -1 count 64
+   translations on real eigenplanes: 128 planes tested, Tx = cos k + sin k (+-J) fails on 0
+scattering walk, random 4-regular net, 40 places: dim 160, eigenvalues +-1 (kernel) 82; |VV^T-1| 0.0e+00; |J^2+P| 6.1e-16; |J+J^T| 7.0e-16; |[J,V]| 6.4e-16; |V-(cos+J|sin|)| on range 6.8e-16; 
+   eigenvalue +1 count 42  -1 count 40
+   series to n = 11: operator-norm error 9.594e-02; on planes with |sin Theta| > 0.2: 9.594e-02
+   series to n = 101: operator-norm error 1.252e-02; on planes with |sin Theta| > 0.2: 1.252e-02
+   series to n = 1001: operator-norm error 1.143e-03; on planes with |sin Theta| > 0.2: 1.143e-03
+   series to n = 10001: operator-norm error 1.260e-04; on planes with |sin Theta| > 0.2: 1.260e-04
+   series on the kernel (frequencies 0 and pi): 2.23229167150356e-16
+   uniqueness (by hand): on a real eigenplane turning by Theta in (0,pi) the commuting orthogonal complex structures are +-J; Theta>0 picks +J; on a degenerate eigenspace any commuting complex structure with V = cos + J' |sin| equals J (J' = (V - cos)/|sin|).

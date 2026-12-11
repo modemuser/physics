@@ -1,0 +1,13 @@
+[  3.24s] (1) Conjugacy on Cartan (ℤ^8): H' == H exactly, g8 W g8^-1 == H' == H exact!
+[  3.25s] (2) D_torus before inverting [3,5,6]: non-I on 128/240 roots
+[  3.25s]     D_torus after inverting [3,5,6] (h_hat'): D_torus == I_248 exact? True (diff = 0)
+[  3.91s]     h^' automorphism residual = 0.00e+00; h^'^30 == (-1)^<.,alpha_2> mismatches = 0/240
+[  3.97s] (3) Parity match (-1)^h' == (-1)^<.,alpha_2> on all 240 roots: 240/240
+[  3.97s]     T3_H' == T3_old on all 240: True
+[  3.97s]     Colour & weak: g8(C_A) roots = [0, 0, 1, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0]; g8(gamma) = [0, -1, 0, 0, 0, 0, 0, 0] (-alpha_2)
+[  3.97s]     Weak dim pairs (wk_H', |2T3_old|): {"('1', 0)": 126, "('2', 1)": 112, "('3', 2)": 2}
+[  3.97s]     Colour dim pairs (col_H', col_old): {"('1', '1')": 72, "('3', '3b')": 81, "('3b', '3')": 81, "('8', '8')": 6}
+[  3.97s]     Exact CRY-1054 kind match (oldkind == kH): 13 / 128 ({"('L', 'L', 1)": 2, "('L', 'L', 2)": 2, "('L', 'L', 3)": 2, "('Lbar', 'Lbar', -1)": 2, "('Lbar', 'Lbar', -2)": 2, "('Lbar', 'Lbar', -3)": 2, "('e^c', 'e^c', 4)": 1})
+[  3.97s]     Up-to-bar kind match (oldkind.strip('bar') == kH.strip('bar')): 65 / 128
+[  3.97s]     Exact Y_H' == Y_old on matter+mirror roots: 20 / 128; dv norm^2 = 4/3
+[  3.97s]     dY in R[4..7] exact? False, sol_47=['-1/5', '0', '0', '0']; dY_all=True, sol_all=['0', '0', '0', '2/3', '-1', '0', '0', '0']; dual-basis d_vec=['0', '0', '0', '2/3', '-1', '0', '0', '0']

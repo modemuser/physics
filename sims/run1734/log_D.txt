@@ -1,0 +1,34 @@
+baseline Vp                                V=(80, 16625, 278208) mid 207.81250 (vs guide +5.05e-03) end 3477.6000 (+0.00e+00) J3dev +5.05e-03 J2 
+D(i) T1 cap {0,1,14} at 1 [i]              V=(80, 7260, 147200) mid 90.75000 (vs guide -5.61e-01) end 1840.0000 (-4.71e-01) J3dev -5.61e-01 
+D(i) T2 line 14 removed [i]                V=(80, 8875, 176256) mid 110.93750 (vs guide -4.63e-01) end 2203.2000 (-3.66e-01) J3dev -4.63e-01 
+D(i) T1 cap {0,1,14} at 1 [ii]             V=(80, 16625, 203136) mid 207.81250 (vs guide +5.05e-03) end 2539.2000 (-2.70e-01) J3dev +5.05e-03 
+D(i) T2 line 14 removed [ii]               V=(17, 8875, 128064) mid 522.05882 (vs guide +1.52e+00) end 7533.1765 (+1.17e+00) J3dev -4.63e-01 
+bases of the 15 lines (nonzero 8-minors, all +-1): 2025
+D(ii) P1 bases inside the 11 P-stable lines [i]: V11' = 0 -> undefined ratio; values [0.0, 900.0, 5696.0]
+D(ii) P2 P-invariant stable bases [i]: V11' = 0 -> undefined ratio; values [0.0, 500.0, 2624.0]
+D(ii) P3 stable bases / P-orbit size [i]: V11' = 0 -> undefined ratio; values [0.0, 633.3333333333334, 3648.0]
+D(ii) P4 bases using an outside [i]        V=(80, 15725, 272512) mid 196.56250 (vs guide -4.94e-02) end 3406.4000 (-2.05e-02) J3dev -4.94e-02 
+D(ii) P1 bases inside the 11 P- [ii]       V=(7, 155, 4800) mid 22.14286 (vs guide -8.93e-01) end 685.7143 (-8.03e-01) J3dev -9.91e-01 
+D(ii) P2 P-invariant stable bas [ii]       V=(4, 80, 1920) mid 20.00000 (vs guide -9.03e-01) end 480.0000 (-8.62e-01) J3dev -9.95e-01 
+D(ii) P3 stable bases / P-orbit [ii]       V=(5, 105, 2880) mid 21.00000 (vs guide -8.98e-01) end 576.0000 (-8.34e-01) J3dev -9.94e-01 
+D(ii) P4 bases using an outside [ii]       V=(73, 16470, 273408) mid 225.61644 (vs guide +9.12e-02) end 3745.3151 (+7.70e-02) J3dev -4.32e-03 
+family triangle f_j = [2.3794381716332555, 0.040349908219207364, 0.5802119201475366], sum 3.000000, sum sq 6.000000, product 0.055706
+D(iii) R1' f_j scaled to same sum of squares V=(80, 327.43137, 278208) mid 4.09289 (vs guide -9.80e-01) end 3477.6000 (+0.00e+00) J3dev -9.80e-01 J2 
+D(iii) R2 f_j x 5/3 (same sum 5)           V=(80, 926.11576, 278208) mid 11.57645 (vs guide -9.44e-01) end 3477.6000 (+0.00e+00) J3dev -9.44e-01 J2 
+D(iii) R4 all three 5/3-(2/9)*1.0000       V=(80, 10822.259, 278208) mid 135.27824 (vs guide -3.46e-01) end 3477.6000 (+0.00e+00) J3dev -3.46e-01 J2 
+D(iii) R4 all three 5/3-(2/9)*0.3333       V=(80, 14505.392, 278208) mid 181.31740 (vs guide -1.23e-01) end 3477.6000 (+0.00e+00) J3dev -1.23e-01 J2 
+D(iii) R4 all three 5/3-(2/9)*0.2000       V=(80, 15330.151, 278208) mid 191.62689 (vs guide -7.32e-02) end 3477.6000 (+0.00e+00) J3dev -7.32e-02 J2 
+D(iii) R4 all three 5/3-(2/9)*0.1111       V=(80, 15897.004, 278208) mid 198.71254 (vs guide -3.90e-02) end 3477.6000 (+0.00e+00) J3dev -3.90e-02 J2 
+D(iii) R4 all three 5/3-(2/9)*0.1000       V=(80, 15968.827, 278208) mid 199.61034 (vs guide -3.46e-02) end 3477.6000 (+0.00e+00) J3dev -3.46e-02 J2 
+D(iii) R4 all three 5/3-(2/9)*0.0667       V=(80, 16185.596, 278208) mid 202.31995 (vs guide -2.15e-02) end 3477.6000 (+0.00e+00) J3dev -2.15e-02 J2 
+D(iii) R4 all three 5/3-(2/9)*0.0333       V=(80, 16404.317, 278208) mid 205.05396 (vs guide -8.29e-03) end 3477.6000 (+0.00e+00) J3dev -8.29e-03 J2 
+D(iii) R5 one side 5/3-(2/9)*1.0000        V=(80, 14408.333, 278208) mid 180.10417 (vs guide -1.29e-01) end 3477.6000 (+0.00e+00) J3dev -1.29e-01 J2 
+D(iii) R5 one side 5/3-(2/9)*0.3333        V=(80, 15886.111, 278208) mid 198.57639 (vs guide -3.96e-02) end 3477.6000 (+0.00e+00) J3dev -3.96e-02 J2 
+D(iii) R5 one side 5/3-(2/9)*0.2000        V=(80, 16181.667, 278208) mid 202.27083 (vs guide -2.18e-02) end 3477.6000 (+0.00e+00) J3dev -2.18e-02 J2 
+D(iii) R5 one side 5/3-(2/9)*0.1111        V=(80, 16378.704, 278208) mid 204.73380 (vs guide -9.84e-03) end 3477.6000 (+0.00e+00) J3dev -9.84e-03 J2 
+D(iii) R5 one side 5/3-(2/9)*0.1000        V=(80, 16403.333, 278208) mid 205.04167 (vs guide -8.35e-03) end 3477.6000 (+0.00e+00) J3dev -8.35e-03 J2 
+D(iii) R5 one side 5/3-(2/9)*0.0667        V=(80, 16477.222, 278208) mid 205.96528 (vs guide -3.88e-03) end 3477.6000 (+0.00e+00) J3dev -3.88e-03 J2 
+D(iii) R5 one side 5/3-(2/9)*0.0333        V=(80, 16551.111, 278208) mid 206.88889 (vs guide +5.83e-04) end 3477.6000 (+0.00e+00) J3dev +5.83e-04 J2 J3 
+D(iv) k=20: doubled lines [0, 1, 2, 3, 4], weight of bases with no doubled line N0 = 33
+D(iv) k=28: doubled lines [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], weight of bases with no doubled line N0 = 0
+D(iv) V - N0 (k=11 unchanged)              V=(80, 16592, 278208) mid 207.40000 (vs guide +3.06e-03) end 3477.6000 (+0.00e+00) J3dev +3.06e-03 J2 

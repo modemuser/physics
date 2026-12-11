@@ -1,0 +1,1209 @@
+{
+ "e8_counts": {
+  "0": 1,
+  "1": 240,
+  "2": 2160,
+  "3": 6720,
+  "4": 17520,
+  "5": 30240,
+  "6": 60480,
+  "7": 82560
+ },
+ "form_in_coordinates_ok": true,
+ "one_thing_and_the_bowl": {
+  "pairing_is_ax_minus_m": true,
+  "meets_at_frame_1_plus_ax_and_sum_is_place_x_plus_a": true,
+  "meeting_frames_by_distance": [
+   {
+    "square_of_x": 0,
+    "frame_of_the_place": -1,
+    "places": 1,
+    "sampled": 1,
+    "kinds": [
+     {
+      "places_of_this_kind_in_sample": 1,
+      "things_by_meeting_frame": {
+       "1": 240
+      },
+      "earliest": 1,
+      "latest": 1
+     }
+    ]
+   },
+   {
+    "square_of_x": 2,
+    "frame_of_the_place": 0,
+    "places": 240,
+    "sampled": 240,
+    "kinds": [
+     {
+      "places_of_this_kind_in_sample": 240,
+      "things_by_meeting_frame": {
+       "-1": 1,
+       "0": 56,
+       "1": 126,
+       "2": 56,
+       "3": 1
+      },
+      "earliest": -1,
+      "latest": 3
+     }
+    ]
+   },
+   {
+    "square_of_x": 4,
+    "frame_of_the_place": 1,
+    "places": 2160,
+    "sampled": 2160,
+    "kinds": [
+     {
+      "places_of_this_kind_in_sample": 2160,
+      "things_by_meeting_frame": {
+       "-1": 14,
+       "0": 64,
+       "1": 84,
+       "2": 64,
+       "3": 14
+      },
+      "earliest": -1,
+      "latest": 3
+     }
+    ]
+   },
+   {
+    "square_of_x": 6,
+    "frame_of_the_place": 2,
+    "places": 6720,
+    "sampled": 3000,
+    "kinds": [
+     {
+      "places_of_this_kind_in_sample": 3000,
+      "things_by_meeting_frame": {
+       "-2": 2,
+       "-1": 27,
+       "0": 54,
+       "1": 74,
+       "2": 54,
+       "3": 27,
+       "4": 2
+      },
+      "earliest": -2,
+      "latest": 4
+     }
+    ]
+   },
+   {
+    "square_of_x": 8,
+    "frame_of_the_place": 3,
+    "places": 17520,
+    "sampled": 3000,
+    "kinds": [
+     {
+      "places_of_this_kind_in_sample": 2964,
+      "things_by_meeting_frame": {
+       "-2": 8,
+       "-1": 28,
+       "0": 56,
+       "1": 56,
+       "2": 56,
+       "3": 28,
+       "4": 8
+      },
+      "earliest": -2,
+      "latest": 4
+     },
+     {
+      "places_of_this_kind_in_sample": 36,
+      "things_by_meeting_frame": {
+       "-3": 1,
+       "-1": 56,
+       "1": 126,
+       "3": 56,
+       "5": 1
+      },
+      "earliest": -3,
+      "latest": 5
+     }
+    ]
+   },
+   {
+    "square_of_x": 10,
+    "frame_of_the_place": 4,
+    "places": 30240,
+    "sampled": 3000,
+    "kinds": [
+     {
+      "places_of_this_kind_in_sample": 3000,
+      "things_by_meeting_frame": {
+       "-3": 1,
+       "-2": 12,
+       "-1": 33,
+       "0": 44,
+       "1": 60,
+       "2": 44,
+       "3": 33,
+       "4": 12,
+       "5": 1
+      },
+      "earliest": -3,
+      "latest": 5
+     }
+    ]
+   },
+   {
+    "square_of_x": 12,
+    "frame_of_the_place": 5,
+    "places": 60480,
+    "sampled": 3000,
+    "kinds": [
+     {
+      "places_of_this_kind_in_sample": 3000,
+      "things_by_meeting_frame": {
+       "-3": 3,
+       "-2": 16,
+       "-1": 30,
+       "0": 48,
+       "1": 46,
+       "2": 48,
+       "3": 30,
+       "4": 16,
+       "5": 3
+      },
+      "earliest": -3,
+      "latest": 5
+     }
+    ]
+   },
+   {
+    "square_of_x": 14,
+    "frame_of_the_place": 6,
+    "places": 82560,
+    "sampled": 3000,
+    "kinds": [
+     {
+      "places_of_this_kind_in_sample": 2545,
+      "things_by_meeting_frame": {
+       "-3": 7,
+       "-2": 14,
+       "-1": 35,
+       "0": 42,
+       "1": 44,
+       "2": 42,
+       "3": 35,
+       "4": 14,
+       "5": 7
+      },
+      "earliest": -3,
+      "latest": 5
+     },
+     {
+      "places_of_this_kind_in_sample": 455,
+      "things_by_meeting_frame": {
+       "-4": 1,
+       "-3": 1,
+       "-2": 27,
+       "-1": 27,
+       "0": 28,
+       "1": 72,
+       "2": 28,
+       "3": 27,
+       "4": 27,
+       "5": 1,
+       "6": 1
+      },
+      "earliest": -4,
+      "latest": 6
+     }
+    ]
+   }
+  ],
+  "along_a_line": [
+   {
+    "thing": "the root b itself",
+    "pairing_with_b": 2,
+    "meeting_frame_at_x_equals_j_b": {
+     "-3": -5,
+     "-2": -3,
+     "-1": -1,
+     "0": 1,
+     "1": 3,
+     "2": 5,
+     "3": 7
+    },
+    "frame_of_the_place_j_b": {
+     "-3": 8,
+     "-2": 3,
+     "-1": 0,
+     "0": -1,
+     "1": 0,
+     "2": 3,
+     "3": 8
+    }
+   },
+   {
+    "thing": "a root at sixty degrees to b",
+    "pairing_with_b": 1,
+    "meeting_frame_at_x_equals_j_b": {
+     "-3": -2,
+     "-2": -1,
+     "-1": 0,
+     "0": 1,
+     "1": 2,
+     "2": 3,
+     "3": 4
+    },
+    "frame_of_the_place_j_b": {
+     "-3": 8,
+     "-2": 3,
+     "-1": 0,
+     "0": -1,
+     "1": 0,
+     "2": 3,
+     "3": 8
+    }
+   },
+   {
+    "thing": "a root at right angles to b",
+    "pairing_with_b": 0,
+    "meeting_frame_at_x_equals_j_b": {
+     "-3": 1,
+     "-2": 1,
+     "-1": 1,
+     "0": 1,
+     "1": 1,
+     "2": 1,
+     "3": 1
+    },
+    "frame_of_the_place_j_b": {
+     "-3": 8,
+     "-2": 3,
+     "-1": 0,
+     "0": -1,
+     "1": 0,
+     "2": 3,
+     "3": 8
+    }
+   },
+   {
+    "thing": "a root at 120 degrees to b",
+    "pairing_with_b": -1,
+    "meeting_frame_at_x_equals_j_b": {
+     "-3": 4,
+     "-2": 3,
+     "-1": 2,
+     "0": 1,
+     "1": 0,
+     "2": -1,
+     "3": -2
+    },
+    "frame_of_the_place_j_b": {
+     "-3": 8,
+     "-2": 3,
+     "-1": 0,
+     "0": -1,
+     "1": 0,
+     "2": 3,
+     "3": 8
+    }
+   },
+   {
+    "thing": "the opposite of b",
+    "pairing_with_b": -2,
+    "meeting_frame_at_x_equals_j_b": {
+     "-3": 7,
+     "-2": 5,
+     "-1": 3,
+     "0": 1,
+     "1": -1,
+     "2": -3,
+     "3": -5
+    },
+    "frame_of_the_place_j_b": {
+     "-3": 8,
+     "-2": 3,
+     "-1": 0,
+     "0": -1,
+     "1": 0,
+     "2": 3,
+     "3": 8
+    }
+   }
+  ],
+  "front_places_met_by_frame_and_square": {
+   "-3": {
+    "0": 0,
+    "2": 0,
+    "4": 0,
+    "6": 0,
+    "8": 1,
+    "10": 126,
+    "12": 756,
+    "14": 2072
+   },
+   "-2": {
+    "0": 0,
+    "2": 0,
+    "4": 0,
+    "6": 56,
+    "8": 576,
+    "10": 1512,
+    "12": 4032,
+    "14": 5544
+   },
+   "-1": {
+    "0": 0,
+    "2": 1,
+    "4": 126,
+    "6": 756,
+    "8": 2072,
+    "10": 4158,
+    "12": 7560,
+    "14": 11592
+   },
+   "0": {
+    "0": 0,
+    "2": 56,
+    "4": 576,
+    "6": 1512,
+    "8": 4032,
+    "10": 5544,
+    "12": 12096,
+    "14": 13664
+   },
+   "1": {
+    "0": 1,
+    "2": 126,
+    "4": 756,
+    "6": 2072,
+    "8": 4158,
+    "10": 7560,
+    "12": 11592,
+    "14": 16704
+   },
+   "2": {
+    "0": 0,
+    "2": 56,
+    "4": 576,
+    "6": 1512,
+    "8": 4032,
+    "10": 5544,
+    "12": 12096,
+    "14": 13664
+   },
+   "3": {
+    "0": 0,
+    "2": 1,
+    "4": 126,
+    "6": 756,
+    "8": 2072,
+    "10": 4158,
+    "12": 7560,
+    "14": 11592
+   },
+   "4": {
+    "0": 0,
+    "2": 0,
+    "4": 0,
+    "6": 56,
+    "8": 576,
+    "10": 1512,
+    "12": 4032,
+    "14": 5544
+   },
+   "5": {
+    "0": 0,
+    "2": 0,
+    "4": 0,
+    "6": 0,
+    "8": 1,
+    "10": 126,
+    "12": 756,
+    "14": 2072
+   }
+  }
+ },
+ "two_places": {
+  "difference_square_is_d_pairing_2_minus_half_d_sum_8_minus_d": true,
+  "by_squared_distance": [
+   {
+    "squared_distance": 0,
+    "places_at_this_distance": 1,
+    "pairing": 2,
+    "square_of_the_difference": 0,
+    "the_difference_is": "nought",
+    "square_of_the_sum": 8,
+    "the_sum_is": "twice the place (square 8)",
+    "frame_gap_seen_from_one_of_the_two": [
+     0
+    ],
+    "frame_gaps_seen_from_a_place_of_square_2": [
+     0,
+     0
+    ],
+    "frame_gaps_seen_in_random_pairs": [
+     0,
+     0
+    ]
+   },
+   {
+    "squared_distance": 2,
+    "places_at_this_distance": 240,
+    "pairing": 1,
+    "square_of_the_difference": 2,
+    "the_difference_is": "a stack root",
+    "square_of_the_sum": 6,
+    "the_sum_is": "beside (square 6)",
+    "frame_gap_seen_from_one_of_the_two": [
+     1
+    ],
+    "frame_gaps_seen_from_a_place_of_square_2": [
+     -1,
+     3
+    ],
+    "frame_gaps_seen_in_random_pairs": [
+     -5,
+     2
+    ]
+   },
+   {
+    "squared_distance": 4,
+    "places_at_this_distance": 2160,
+    "pairing": 0,
+    "square_of_the_difference": 4,
+    "the_difference_is": "beside, in the stack (square 4)",
+    "square_of_the_sum": 4,
+    "the_sum_is": "beside (square 4)",
+    "frame_gap_seen_from_one_of_the_two": [
+     2
+    ],
+    "frame_gaps_seen_from_a_place_of_square_2": [
+     0,
+     4
+    ],
+    "frame_gaps_seen_in_random_pairs": [
+     -7,
+     3
+    ]
+   },
+   {
+    "squared_distance": 6,
+    "places_at_this_distance": 6720,
+    "pairing": -1,
+    "square_of_the_difference": 6,
+    "the_difference_is": "beside, in the stack (square 6)",
+    "square_of_the_sum": 2,
+    "the_sum_is": "a root of level two",
+    "frame_gap_seen_from_one_of_the_two": [
+     3
+    ],
+    "frame_gaps_seen_from_a_place_of_square_2": [
+     1,
+     6
+    ],
+    "frame_gaps_seen_in_random_pairs": [
+     -10,
+     3
+    ]
+   },
+   {
+    "squared_distance": 8,
+    "places_at_this_distance": 17520,
+    "pairing": -2,
+    "square_of_the_difference": 8,
+    "the_difference_is": "beside, in the stack (square 8)",
+    "square_of_the_sum": 0,
+    "the_sum_is": "a nought-vector at level two",
+    "frame_gap_seen_from_one_of_the_two": [
+     4
+    ],
+    "frame_gaps_seen_from_a_place_of_square_2": [
+     0,
+     8
+    ],
+    "frame_gaps_seen_in_random_pairs": [
+     -10,
+     3
+    ]
+   },
+   {
+    "squared_distance": 10,
+    "places_at_this_distance": 30240,
+    "pairing": -3,
+    "square_of_the_difference": 10,
+    "the_difference_is": "beside, in the stack (square 10)",
+    "square_of_the_sum": -2,
+    "the_sum_is": "inside, square -2",
+    "frame_gap_seen_from_one_of_the_two": [
+     5
+    ],
+    "frame_gaps_seen_from_a_place_of_square_2": [
+     3,
+     9
+    ],
+    "frame_gaps_seen_in_random_pairs": [
+     -13,
+     3
+    ]
+   },
+   {
+    "squared_distance": 12,
+    "places_at_this_distance": 60480,
+    "pairing": -4,
+    "square_of_the_difference": 12,
+    "the_difference_is": "beside, in the stack (square 12)",
+    "square_of_the_sum": -4,
+    "the_sum_is": "inside, square -4",
+    "frame_gap_seen_from_one_of_the_two": [
+     6
+    ],
+    "frame_gaps_seen_from_a_place_of_square_2": [
+     5,
+     10
+    ],
+    "frame_gaps_seen_in_random_pairs": [
+     -15,
+     2
+    ]
+   },
+   {
+    "squared_distance": 14,
+    "places_at_this_distance": 82560,
+    "pairing": -5,
+    "square_of_the_difference": 14,
+    "the_difference_is": "beside, in the stack (square 14)",
+    "square_of_the_sum": -6,
+    "the_sum_is": "inside, square -6",
+    "frame_gap_seen_from_one_of_the_two": [
+     7
+    ],
+    "frame_gaps_seen_from_a_place_of_square_2": [
+     4,
+     12
+    ],
+    "frame_gaps_seen_in_random_pairs": [
+     -16,
+     2
+    ]
+   }
+  ],
+  "one_pair_under_shifts": [
+   {
+    "shift_square": 0,
+    "frame_gap": -1,
+    "squared_distance": 4
+   },
+   {
+    "shift_square": 2,
+    "frame_gap": -1,
+    "squared_distance": 4
+   },
+   {
+    "shift_square": 2,
+    "frame_gap": 0,
+    "squared_distance": 4
+   },
+   {
+    "shift_square": 4,
+    "frame_gap": -2,
+    "squared_distance": 4
+   },
+   {
+    "shift_square": 6,
+    "frame_gap": -1,
+    "squared_distance": 4
+   }
+  ]
+ },
+ "clock_and_body": {
+  "day_keeps_every_pairing": true,
+  "e8_part_of_pairing_grows_by_frames_a_day_at_every_place": true,
+  "things_by_frames_a_day": {
+   "-6": 5,
+   "-5": 6,
+   "-4": 15,
+   "-3": 20,
+   "-2": 30,
+   "-1": 30,
+   "0": 28,
+   "1": 30,
+   "2": 30,
+   "3": 20,
+   "4": 15,
+   "5": 6,
+   "6": 5
+  },
+  "things_met_by_a_place_in_all": 240,
+  "body_at_the_centre": [
+   {
+    "frames_above_the_bowl_q": 0,
+    "vector": "(0, 1, -1)",
+    "square": 2,
+    "kind": "a place (a root)",
+    "pairing_with_places_by_squared_distance": {
+     "0": 2,
+     "2": 1,
+     "4": 0,
+     "6": -1,
+     "8": -2,
+     "10": -3,
+     "12": -4,
+     "14": -5
+    },
+    "places_it_meets": {
+     "squared_distance": 6,
+     "count": 6720
+    },
+    "square_of_body_plus_place": {
+     "0": 8,
+     "2": 6,
+     "4": 4,
+     "6": 2,
+     "8": 0,
+     "10": -2,
+     "12": -4,
+     "14": -6
+    }
+   },
+   {
+    "frames_above_the_bowl_q": 1,
+    "vector": "(0, 1, 0)",
+    "square": 0,
+    "kind": "a nought-vector",
+    "pairing_with_places_by_squared_distance": {
+     "0": 1,
+     "2": 0,
+     "4": -1,
+     "6": -2,
+     "8": -3,
+     "10": -4,
+     "12": -5,
+     "14": -6
+    },
+    "places_it_meets": {
+     "squared_distance": 4,
+     "count": 2160
+    },
+    "square_of_body_plus_place": {
+     "0": 4,
+     "2": 2,
+     "4": 0,
+     "6": -2,
+     "8": -4,
+     "10": -6,
+     "12": -8,
+     "14": -10
+    }
+   },
+   {
+    "frames_above_the_bowl_q": 2,
+    "vector": "(0, 1, 1)",
+    "square": -2,
+    "kind": "inside",
+    "pairing_with_places_by_squared_distance": {
+     "0": 0,
+     "2": -1,
+     "4": -2,
+     "6": -3,
+     "8": -4,
+     "10": -5,
+     "12": -6,
+     "14": -7
+    },
+    "places_it_meets": {
+     "squared_distance": 2,
+     "count": 240
+    },
+    "square_of_body_plus_place": {
+     "0": 0,
+     "2": -2,
+     "4": -4,
+     "6": -6,
+     "8": -8,
+     "10": -10,
+     "12": -12,
+     "14": -14
+    }
+   },
+   {
+    "frames_above_the_bowl_q": 3,
+    "vector": "(0, 1, 2)",
+    "square": -4,
+    "kind": "inside",
+    "pairing_with_places_by_squared_distance": {
+     "0": -1,
+     "2": -2,
+     "4": -3,
+     "6": -4,
+     "8": -5,
+     "10": -6,
+     "12": -7,
+     "14": -8
+    },
+    "places_it_meets": {
+     "squared_distance": 0,
+     "count": 1
+    },
+    "square_of_body_plus_place": {
+     "0": -4,
+     "2": -6,
+     "4": -8,
+     "6": -10,
+     "8": -12,
+     "10": -14,
+     "12": -16,
+     "14": -18
+    }
+   },
+   {
+    "frames_above_the_bowl_q": 4,
+    "vector": "(0, 1, 3)",
+    "square": -6,
+    "kind": "inside",
+    "pairing_with_places_by_squared_distance": {
+     "0": -2,
+     "2": -3,
+     "4": -4,
+     "6": -5,
+     "8": -6,
+     "10": -7,
+     "12": -8,
+     "14": -9
+    },
+    "places_it_meets": {
+     "squared_distance": null,
+     "count": 0
+    },
+    "square_of_body_plus_place": {
+     "0": -8,
+     "2": -10,
+     "4": -12,
+     "6": -14,
+     "8": -16,
+     "10": -18,
+     "12": -20,
+     "14": -22
+    }
+   }
+  ],
+  "body_pairing_is_2_minus_half_d_minus_q": true,
+  "root_plus_centre_place": [
+   {
+    "root_at_frame": 1,
+    "pairing_of_root_and_centre_place": -1,
+    "sum_level": 1,
+    "sum_frame": 0,
+    "sum_E8_part_is_the_root": true,
+    "square": 2,
+    "frames_above_the_bowl_q": 0,
+    "sits_at": "the place of the root (squared distance 2 from the centre)"
+   },
+   {
+    "root_at_frame": 2,
+    "pairing_of_root_and_centre_place": -2,
+    "sum_level": 1,
+    "sum_frame": 1,
+    "sum_E8_part_is_the_root": true,
+    "square": 0,
+    "frames_above_the_bowl_q": 1,
+    "sits_at": "the place of the root (squared distance 2 from the centre)"
+   },
+   {
+    "root_at_frame": 3,
+    "pairing_of_root_and_centre_place": -3,
+    "sum_level": 1,
+    "sum_frame": 2,
+    "sum_E8_part_is_the_root": true,
+    "square": -2,
+    "frames_above_the_bowl_q": 2,
+    "sits_at": "the place of the root (squared distance 2 from the centre)"
+   },
+   {
+    "root_at_frame": 4,
+    "pairing_of_root_and_centre_place": -4,
+    "sum_level": 1,
+    "sum_frame": 3,
+    "sum_E8_part_is_the_root": true,
+    "square": -4,
+    "frames_above_the_bowl_q": 3,
+    "sits_at": "the place of the root (squared distance 2 from the centre)"
+   },
+   {
+    "root_at_frame": 5,
+    "pairing_of_root_and_centre_place": -5,
+    "sum_level": 1,
+    "sum_frame": 4,
+    "sum_E8_part_is_the_root": true,
+    "square": -6,
+    "frames_above_the_bowl_q": 4,
+    "sits_at": "the place of the root (squared distance 2 from the centre)"
+   }
+  ],
+  "centre_body_as_root_at_frame_one_plus_place_of_its_opposite_ways": 240,
+  "a_stack_thing_pairs_alike_with_body_and_with_its_place": true,
+  "body_minus_place_pairs_to_minus_q_times_level": true,
+  "two_bodies": [
+   {
+    "q1": 2,
+    "q2": 2,
+    "pairing_by_squared_distance": {
+     "0": -2,
+     "2": -3,
+     "4": -4,
+     "6": -5,
+     "8": -6,
+     "10": -7
+    },
+    "square_of_the_two_together": {
+     "0": -8,
+     "2": -10,
+     "4": -12,
+     "6": -14,
+     "8": -16,
+     "10": -18
+    }
+   },
+   {
+    "q1": 2,
+    "q2": 3,
+    "pairing_by_squared_distance": {
+     "0": -3,
+     "2": -4,
+     "4": -5,
+     "6": -6,
+     "8": -7,
+     "10": -8
+    },
+    "square_of_the_two_together": {
+     "0": -12,
+     "2": -14,
+     "4": -16,
+     "6": -18,
+     "8": -20,
+     "10": -22
+    }
+   },
+   {
+    "q1": 3,
+    "q2": 3,
+    "pairing_by_squared_distance": {
+     "0": -4,
+     "2": -5,
+     "4": -6,
+     "6": -7,
+     "8": -8,
+     "10": -9
+    },
+    "square_of_the_two_together": {
+     "0": -16,
+     "2": -18,
+     "4": -20,
+     "6": -22,
+     "8": -24,
+     "10": -26
+    }
+   }
+  ],
+  "body_under_a_day": {
+   "q_before": 3,
+   "q_after": 3,
+   "moved_by_T": true
+  },
+  "frame_gap_of_two_places_grows_a_day_by_their_difference_along_T": true,
+  "frame_of_the_centre_place_day_by_day": [
+   -1,
+   14,
+   59,
+   134,
+   239,
+   374
+  ]
+ },
+ "first_order_and_beyond": {
+  "pair_of_places_against_level_two_bowl": [
+   {
+    "squared_distance": 0,
+    "frames_above_the_level_two_bowl": "-3/2",
+    "formula_d_minus_6_over_4": "-3/2",
+    "half_square_of_the_sum_E8_part_mod_2": [
+     0
+    ],
+    "kind": "beside"
+   },
+   {
+    "squared_distance": 2,
+    "frames_above_the_level_two_bowl": "-1",
+    "formula_d_minus_6_over_4": "-1",
+    "half_square_of_the_sum_E8_part_mod_2": [
+     1
+    ],
+    "kind": "beside"
+   },
+   {
+    "squared_distance": 4,
+    "frames_above_the_level_two_bowl": "-1/2",
+    "formula_d_minus_6_over_4": "-1/2",
+    "half_square_of_the_sum_E8_part_mod_2": [
+     0
+    ],
+    "kind": "beside"
+   },
+   {
+    "squared_distance": 6,
+    "frames_above_the_level_two_bowl": "0",
+    "formula_d_minus_6_over_4": "0",
+    "half_square_of_the_sum_E8_part_mod_2": [
+     1
+    ],
+    "kind": "a root"
+   },
+   {
+    "squared_distance": 8,
+    "frames_above_the_level_two_bowl": "1/2",
+    "formula_d_minus_6_over_4": "1/2",
+    "half_square_of_the_sum_E8_part_mod_2": [
+     0
+    ],
+    "kind": "a nought-vector"
+   },
+   {
+    "squared_distance": 10,
+    "frames_above_the_level_two_bowl": "1",
+    "formula_d_minus_6_over_4": "1",
+    "half_square_of_the_sum_E8_part_mod_2": [
+     1
+    ],
+    "kind": "inside"
+   },
+   {
+    "squared_distance": 12,
+    "frames_above_the_level_two_bowl": "3/2",
+    "formula_d_minus_6_over_4": "3/2",
+    "half_square_of_the_sum_E8_part_mod_2": [
+     0
+    ],
+    "kind": "inside"
+   },
+   {
+    "squared_distance": 14,
+    "frames_above_the_level_two_bowl": "2",
+    "formula_d_minus_6_over_4": "2",
+    "half_square_of_the_sum_E8_part_mod_2": [
+     1
+    ],
+    "kind": "inside"
+   }
+  ],
+  "bowl_by_level_in_the_tilt": {
+   "1": {
+    "frame_over_level_less_half_square_of_tilt": [
+     "-1"
+    ],
+    "roots_checked_up_to_half_square_7": 199921,
+    "least_step_of_tilt": "1/1 of a root",
+    "bowl_in_whole_frames": "frame = (half-square - 1) / 1"
+   },
+   "2": {
+    "frame_over_level_less_half_square_of_tilt": [
+     "-1/4"
+    ],
+    "roots_checked_up_to_half_square_7": 119760,
+    "least_step_of_tilt": "1/2 of a root",
+    "bowl_in_whole_frames": "frame = (half-square - 1) / 2"
+   },
+   "3": {
+    "frame_over_level_less_half_square_of_tilt": [
+     "-1/9"
+    ],
+    "roots_checked_up_to_half_square_7": 100320,
+    "least_step_of_tilt": "1/3 of a root",
+    "bowl_in_whole_frames": "frame = (half-square - 1) / 3"
+   },
+   "4": {
+    "frame_over_level_less_half_square_of_tilt": [
+     "-1/16"
+    ],
+    "roots_checked_up_to_half_square_7": 30480,
+    "least_step_of_tilt": "1/4 of a root",
+    "bowl_in_whole_frames": "frame = (half-square - 1) / 4"
+   }
+  },
+  "frames_along_a_line_second_and_third_differences": {
+   "1": {
+    "frames": [
+     "12",
+     "6",
+     "2",
+     "0",
+     "0",
+     "2",
+     "6",
+     "12"
+    ],
+    "second_differences": [
+     "2"
+    ],
+    "third_differences": [
+     "0"
+    ]
+   },
+   "2": {
+    "frames": [
+     "21",
+     "10",
+     "3",
+     "0",
+     "1",
+     "6",
+     "15",
+     "28"
+    ],
+    "second_differences": [
+     "4"
+    ],
+    "third_differences": [
+     "0"
+    ]
+   },
+   "3": {
+    "frames": [
+     "30",
+     "14",
+     "4",
+     "0",
+     "2",
+     "10",
+     "24",
+     "44"
+    ],
+    "second_differences": [
+     "6"
+    ],
+    "third_differences": [
+     "0"
+    ]
+   }
+  },
+  "tenth_mirror_on_the_tilt_of_a_place": [
+   {
+    "square_of_x": 0,
+    "places": 1,
+    "level_after_the_fold": -1,
+    "frame_after": 1,
+    "tilt_after": "x / -1 (the opposite place)",
+    "square_of_tilt_after": null,
+    "square_of_tilt_times_square_of_x": null
+   },
+   {
+    "square_of_x": 2,
+    "places": 240,
+    "level_after_the_fold": 0,
+    "frame_after": 1,
+    "tilt_after": "none (level nought: a stack thing)",
+    "square_of_tilt_after": null,
+    "square_of_tilt_times_square_of_x": null
+   },
+   {
+    "square_of_x": 4,
+    "places": 2160,
+    "level_after_the_fold": 1,
+    "frame_after": 1,
+    "tilt_after": "x / 1",
+    "square_of_tilt_after": "4",
+    "square_of_tilt_times_square_of_x": "16"
+   },
+   {
+    "square_of_x": 6,
+    "places": 6720,
+    "level_after_the_fold": 2,
+    "frame_after": 1,
+    "tilt_after": "x / 2",
+    "square_of_tilt_after": "3/2",
+    "square_of_tilt_times_square_of_x": "9"
+   },
+   {
+    "square_of_x": 8,
+    "places": 17520,
+    "level_after_the_fold": 3,
+    "frame_after": 1,
+    "tilt_after": "x / 3",
+    "square_of_tilt_after": "8/9",
+    "square_of_tilt_times_square_of_x": "64/9"
+   },
+   {
+    "square_of_x": 10,
+    "places": 30240,
+    "level_after_the_fold": 4,
+    "frame_after": 1,
+    "tilt_after": "x / 4",
+    "square_of_tilt_after": "5/8",
+    "square_of_tilt_times_square_of_x": "25/4"
+   },
+   {
+    "square_of_x": 12,
+    "places": 60480,
+    "level_after_the_fold": 5,
+    "frame_after": 1,
+    "tilt_after": "x / 5",
+    "square_of_tilt_after": "12/25",
+    "square_of_tilt_times_square_of_x": "144/25"
+   },
+   {
+    "square_of_x": 14,
+    "places": 82560,
+    "level_after_the_fold": 6,
+    "frame_after": 1,
+    "tilt_after": "x / 6",
+    "square_of_tilt_after": "7/18",
+    "square_of_tilt_times_square_of_x": "49/9"
+   }
+  ],
+  "tenth_mirror_checked": true,
+  "mirror_in_a_place": {
+   "a_thing_goes_to_level_m_minus_ax": true,
+   "a_place_at_squared_distance_d_goes_to_level": {
+    "0": -1,
+    "2": 0,
+    "4": 1,
+    "6": 2,
+    "8": 3,
+    "10": 4,
+    "12": 5,
+    "14": 6
+   }
+  }
+ },
+ "three": {
+  "nearest_places": 240,
+  "directions_they_span": 8,
+  "pairings_of_one_nearest_with_the_240": {
+   "-2": 1,
+   "-1": 56,
+   "0": 126,
+   "1": 56,
+   "2": 1
+  },
+  "signs_of_the_ten_directions": {
+   "plus": 9,
+   "minus": 1,
+   "nought": 0
+  },
+  "signs_of_the_stack_nine": {
+   "plus": 8,
+   "minus": 0,
+   "nought": 1
+  },
+  "nearest_at_right_angles_to_one_nearest": 126,
+  "largest_right_angled_set_found": 8,
+  "shells": {
+   "0": 1,
+   "2": 240,
+   "4": 2160,
+   "6": 6720,
+   "8": 17520,
+   "10": 30240,
+   "12": 60480,
+   "14": 82560
+  }
+ },
+ "seconds": 9.8
+}

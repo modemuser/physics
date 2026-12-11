@@ -1,0 +1,6 @@
+16:14:06 probe v2: 3D checks
+  fall3d a=20 axis m=2.0 w=4: lambda_ray = 0.9830 ± 0.0006 [invalid (wall)]; vs GR rays 0.9450; g/gN 0.897 (rays 0.910); edge 1.0e-01; 100+3s
+  fall2d a=20 axis m=2.0 w=4: lambda_ray = 0.9987 ± 0.0006 [invalid (wall)]; vs GR rays 0.9559; g/gN 0.961 (rays 0.957); edge 3.2e-03; 3+1s
+  light2d b=40 k0=0.8 w=8: lambda_L = 0.9801 ± 0.0082 [invalid (wall)] -> kappa_eff 3.920 ± 0.033; dy last -2.510 (rays -2.580, GR rays -2.282); edge 1.1e-02; 3s
+  light3d b=40 k0=0.8 w=8: lambda_L = 0.9917 ± 0.0094 [invalid (wall)] -> kappa_eff 3.967 ± 0.038; dy last -2.358 (rays -2.359, GR rays -2.119); edge 1.1e-02; 919s
+16:31:31 probe v2 check3d done in 1045s

@@ -1,0 +1,54 @@
+{
+ "records": [
+  {
+   "id": "CRY-new",
+   "rope": "crystal",
+   "rung": "Bell",
+   "kind": "result",
+   "status": "computed",
+   "weight": "major",
+   "date": "2026-12-10",
+   "runs": [
+    2242
+   ],
+   "origin": "ours",
+   "rests": [
+    "MATH"
+   ],
+   "title": "The amplitude machine is not a local hidden-variable model: with the one i, P3's difference output is the singlet S for every pair of incoming chronons (inputs reach only its rate), so measurement independence and no signalling hold exactly and outcome independence fails exactly where the pair's vector is not a product; the singlet's law is Born's rule on the pair's four joint lines, not a separate put-in; without the one i the violation fails for generic inputs (CHSH down to sqrt2)",
+   "statement": "Computed exactly (run 2242, sympy); the logic by hand. (T1) d = det[chi1 chi2] S identically, Schmidt rank 2 iff det != 0; over R the output is a rank-2 bivector, never a product. (T7) |det|^2 = (|chi1|^2|chi2|^2 - h1.h2)/2: the inputs enter only the rate of the difference channel; the normalised output is S whatever comes in, so a common past of inputs and settings (the one start) reaches only a gate. (T2) P(x,y|a,b) = (1 - xy a.b)/4, marginals 1/2 (parameter independence), P(x,y) - P(x)P(y) = -xy a.b/4 (outcome independence fails); product vectors factorise identically. (T3) Local detector meetings leaving orthogonal records (two record unitaries, 12 setting pairs) give the same joint record law; B's chronon and record are unchanged by anything at A. (T4) Every point of the 4-simplex is the weights of a pair vector on the four product lines, so CRY-2041's Cauchy step applies on C^2 (x) C^2. (T5) Max CHSH (Horodecki) is 2 sqrt2 for any O(3) mismatch of B's frame: the same frame at both ends is needed for the form -a.b only. (T8) With no one i (tensor product over R, each chronon its own i): the one-i sector is exactly the singlet but holds 0 to 1/2 of the output, input-dependent; max CHSH from sqrt2 to 2 sqrt2, above 2 in 118 of 200 random inputs (37 sqrt2/31 at (1,2,0,-1), (3,0,1,1)). (T6) cos l|00> + sin l|11>: OI defect diag(s, -s, s^2), s = sin 2l. Decision (by hand): Bell's bound needs factorisation over lambda with rho independent of the settings; with lambda the pair's vector, MI and PI hold and OI fails, at P3's difference output; the machine is in quantum mechanics' position; Bell's bound applies to the counted layer (CRY-2046), which gates only rates (CRY-2058). Under QUA-089 read literally the far dynamics is local and what is dropped is a single outcome written at a far place before the records meet.",
+   "open": "Put in, each counted elsewhere: the one i (CRY-857; load-bearing for the violation at generic inputs and for MI); Born's premises (CRY-2041, the same rule on every line including the pair's joint lines; the continuum CRY-2030 for (2 +- sqrt2)/8); premise (E) of CRY-2064 (which removes CRY-2037's put-in (1a)); the modem sphere's directions as E12's by one isometry for all chronons (1b, for the form -a.b only); a reading as a local meeting leaving orthogonal records (CRY-2037 (3), CRY-2062 (ii)); the source's pair as the difference output (a heralded branch, CRY-2061). Debt in plain sight: the pair's vector is part of the machine's state and not a function of the two chronons' counted roots (by Bell it cannot be). Jarrett's split, Gisin, Deutsch-Hayden from memory. The no-one-i alternative is one model only. No Lean, no hostile read.",
+   "open_class": "assumption",
+   "see": [
+    "CRY-2037",
+    "CRY-2064",
+    "CRY-2046",
+    "CRY-2058",
+    "CRY-2059",
+    "CRY-2047",
+    "CRY-2061",
+    "CRY-2006",
+    "CRY-2041",
+    "CRY-2030",
+    "CRY-857",
+    "CRY-097",
+    "CRY-098",
+    "CRY-100",
+    "CRY-1655",
+    "QUA-089",
+    "QUA-096",
+    "QUA-122"
+   ]
+  }
+ ],
+ "proposals": {
+  "established_H-136": {
+   "proposed_state": "evaded",
+   "records_add": [
+    "CRY-new (run 2242)"
+   ],
+   "note": "Proposed by run 2242: the machine's amplitude layer is not in Bell's class (outcome independence fails at P3's difference output; MI and PI exact). Assumptions written on it: the one i, Born's premises, CRY-2064's (E), the shared frame for the form -a.b, local meetings with orthogonal records. Bell's bound holds for the counted layer, which gates rates only (CRY-2046, CRY-2058)."
+  },
+  "CHALLENGES_C-02": "narrowed to squashed as stated: no separate singlet's law; what remains are the quantum layer's own put-ins and the structural statement that the pair's vector belongs to the machine's state."
+ }
+}

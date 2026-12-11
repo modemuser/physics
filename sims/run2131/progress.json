@@ -1,0 +1,32 @@
+{
+ "probe K=64": {
+  "frac": 1.0,
+  "elapsed_s": 4.1
+ },
+ "A orbits": {
+  "frac": 1.0,
+  "elapsed_s": 48.0
+ },
+ "B EIH": {
+  "frac": 1.0,
+  "elapsed_s": 35.1
+ },
+ "B BphiN+D2": {
+  "frac": 1.0,
+  "elapsed_s": 140.7
+ },
+ "B Bu+Bphi": {
+  "frac": 1.0,
+  "elapsed_s": 140.4
+ },
+ "A fall": {
+  "frac": 1.0,
+  "elapsed_s": 64.3,
+  "note": "done"
+ },
+ "all": {
+  "frac": 1.0,
+  "elapsed_s": 0.0,
+  "note": "run complete: see lab_notes.md"
+ }
+}

@@ -1,0 +1,73 @@
+k=11 S      vs colour A2    pairing profile {-1: 28, 0: 64, 1: 28}
+k=11 S      vs weak A1      pairing profile {-1: 8, 0: 24, 1: 8}
+k=11 S      vs colour+weak  pairing profile {-1: 36, 0: 88, 1: 36}
+k=11 S-perp vs colour A2    pairing profile {-1: 32, 0: 56, 1: 32}
+k=11 S-perp vs weak A1      pairing profile {-1: 12, 0: 16, 1: 12}
+k=11 S-perp vs colour+weak  pairing profile {-1: 44, 0: 72, 1: 44}
+k=20 S      vs colour A2    pairing profile {-1: 36, 0: 108, 1: 36}
+k=20 S      vs weak A1      pairing profile {-1: 10, 0: 40, 1: 10}
+k=20 S      vs colour+weak  pairing profile {-1: 46, 0: 148, 1: 46}
+k=20 S-perp vs colour A2    pairing profile {-1: 16, 0: 16, 1: 16}
+k=20 S-perp vs weak A1      pairing profile {-1: 6, 0: 4, 1: 6}
+k=20 S-perp vs colour+weak  pairing profile {-1: 22, 0: 20, 1: 22}
+k=28 S      vs colour A2    pairing profile {0: 36}
+k=28 S      vs weak A1      pairing profile {0: 12}
+k=28 S      vs colour+weak  pairing profile {0: 48}
+k=28 S-perp vs colour A2    pairing profile {-2: 6, -1: 120, 0: 180, 1: 120, 2: 6}
+k=28 S-perp vs weak A1      pairing profile {-2: 2, -1: 40, 0: 60, 1: 40, 2: 2}
+k=28 S-perp vs colour+weak  pairing profile {-2: 8, -1: 160, 0: 240, 1: 160, 2: 8}
+k=20: |S cap orth(colour+weak)| = 12  |S-perp cap colour+weak| = 0
+
+SHIFT SCAN: window of r consecutive lines starting at line s (s=0..14), r=2 (A2|E6), 4 (A4|A4), 5 (A5|A2A1); per copy (in S, in S-perp)
+r=2 s= 0: c1(S0,P16) c2(S0,P0) c3(S0,P0) c4(S0,P0)
+r=2 s= 1: c1(S0,P10) c2(S1,P0) c3(S0,P10) c4(S1,P0)
+r=2 s= 2: c1(S0,P6) c2(S0,P6) c3(S0,P6) c4(S2,P2)
+r=2 s= 3: c1(S0,P6) c2(S0,P6) c3(S0,P6) c4(S2,P2)
+r=2 s= 4: c1(S1,P4) c2(S0,P6) c3(S0,P6) c4(S1,P4)
+r=2 s= 5: c1(S0,P6) c2(S1,P4) c3(S1,P4) c4(S0,P6)
+r=2 s= 6: c1(S0,P6) c2(S2,P2) c3(S0,P6) c4(S0,P6)
+r=2 s= 7: c1(S0,P4) c2(S0,P4) c3(S0,P4) c4(S0,P4)
+r=2 s= 8: c1(S2,P2) c2(S0,P6) c3(S0,P6) c4(S0,P6)
+r=2 s= 9: c1(S1,P4) c2(S0,P6) c3(S1,P4) c4(S0,P6)
+r=2 s=10: c1(S0,P6) c2(S1,P4) c3(S0,P6) c4(S1,P4)
+r=2 s=11: c1(S0,P6) c2(S0,P6) c3(S0,P6) c4(S2,P2)
+r=2 s=12: c1(S0,P6) c2(S0,P6) c3(S0,P6) c4(S2,P2)
+r=2 s=13: c1(S1,P0) c2(S0,P10) c3(S0,P10) c4(S1,P0)
+r=2 s=14: c1(S0,P0) c2(S0,P16) c3(S0,P0) c4(S0,P0)
+r=4 s= 0: c1(S0,P6) c2(S2,P0) c3(S2,P0) c4(S2,P0)
+r=4 s= 1: c1(S0,P3) c2(S3,P0) c3(S0,P3) c4(S3,P0)
+r=4 s= 2: c1(S3,P1) c2(S0,P2) c3(S0,P2) c4(S3,P1)
+r=4 s= 3: c1(S2,P1) c2(S1,P2) c3(S1,P2) c4(S2,P1)
+r=4 s= 4: c1(S1,P2) c2(S2,P1) c3(S1,P2) c4(S2,P1)
+r=4 s= 5: c1(S0,P1) c2(S3,P0) c3(S1,P2) c4(S0,P1)
+r=4 s= 6: c1(S3,P1) c2(S3,P1) c3(S0,P2) c4(S0,P2)
+r=4 s= 7: c1(S3,P0) c2(S0,P1) c3(S1,P2) c4(S0,P1)
+r=4 s= 8: c1(S2,P1) c2(S1,P2) c3(S1,P2) c4(S2,P1)
+r=4 s= 9: c1(S1,P2) c2(S2,P1) c3(S1,P2) c4(S2,P1)
+r=4 s=10: c1(S0,P2) c2(S3,P1) c3(S0,P2) c4(S3,P1)
+r=4 s=11: c1(S3,P0) c2(S0,P3) c3(S0,P3) c4(S3,P0)
+r=4 s=12: c1(S2,P0) c2(S0,P6) c3(S2,P0) c4(S2,P0)
+r=4 s=13: c1(S1,P0) c2(S1,P0) c3(S1,P0) c4(S1,P0)
+r=4 s=14: c1(S1,P0) c2(S1,P0) c3(S1,P0) c4(S1,P0)
+r=5 s= 0: c1(S0,P3) c2(S3,P0) c3(S3,P0) c4(S3,P0)
+r=5 s= 1: c1(S3,P1) c2(S3,P0) c3(S0,P2) c4(S3,P0)
+r=5 s= 2: c1(S3,P0) c2(S1,P1) c3(S1,P1) c4(S3,P0)
+r=5 s= 3: c1(S2,P1) c2(S2,P1) c3(S1,P1) c4(S4,P0)
+r=5 s= 4: c1(S1,P1) c2(S3,P0) c3(S1,P1) c4(S3,P0)
+r=5 s= 5: c1(S3,P0) c2(S3,P0) c3(S1,P1) c4(S1,P1)
+r=5 s= 6: c1(S3,P0) c2(S3,P0) c3(S1,P1) c4(S1,P1)
+r=5 s= 7: c1(S3,P0) c2(S1,P1) c3(S1,P1) c4(S3,P0)
+r=5 s= 8: c1(S2,P1) c2(S2,P1) c3(S1,P1) c4(S4,P0)
+r=5 s= 9: c1(S1,P1) c2(S3,P0) c3(S1,P1) c4(S3,P0)
+r=5 s=10: c1(S3,P0) c2(S3,P1) c3(S0,P2) c4(S3,P0)
+r=5 s=11: c1(S3,P0) c2(S0,P3) c3(S3,P0) c4(S3,P0)
+r=5 s=12: c1(S2,P0) c2(S2,P0) c3(S2,P0) c4(S2,P0)
+r=5 s=13: c1(S2,P0) c2(S2,P0) c3(S2,P0) c4(S2,P0)
+r=5 s=14: c1(S2,P0) c2(S2,P0) c3(S2,P0) c4(S2,P0)
+
+shifts where copies 1,2,3 have pairwise different (inS,inP):
+  r=4 s=5 [(0, 1), (3, 0), (1, 2), (0, 1)]
+  r=4 s=7 [(3, 0), (0, 1), (1, 2), (0, 1)]
+  r=5 s=1 [(3, 1), (3, 0), (0, 2), (3, 0)]
+  r=5 s=10 [(3, 0), (3, 1), (0, 2), (3, 0)]
+shifts where copies 2 and 3 differ: [(2, 1), (2, 6), (2, 9), (2, 10), (2, 14), (4, 1), (4, 4), (4, 5), (4, 6), (4, 7), (4, 9), (4, 10), (4, 12), (5, 1), (5, 3), (5, 4), (5, 5), (5, 6), (5, 8), (5, 9), (5, 10), (5, 11)]

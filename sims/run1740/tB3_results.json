@@ -1,0 +1,49 @@
+{
+ "omega/(sqrt2*lam) at nu=lam, ck=lam (planar triangle 1,1,sqrt2); columns lam, axis x, diag 111": [
+  [
+   0.4,
+   0.9862885324911848,
+   0.9662391493957622
+  ],
+  [
+   0.2,
+   0.9966432562099656,
+   0.9916686048697326
+  ],
+  [
+   0.1,
+   0.9991652071205767,
+   0.9979242481638311
+  ],
+  [
+   0.05,
+   0.9997915755018598,
+   0.9994815099338201
+  ]
+ ],
+ "(w^2-nu^2-k^2/4)/lam^2 at lam=1e-2,1e-3 (->0 as lam^2 or lam^3?)": [
+  -1.324222312492772e-05,
+  -2.9194367379175223e-08
+ ],
+ "gamma, v/c, rapidity of the body with m=1,E=sqrt2,p=1": [
+  1.4142135623730951,
+  0.7071067811865475,
+  0.881373587019543,
+  0.8813735870195429
+ ],
+ "group velocity dw/dk at nu=lam,k=2lam along x (continuum: (k/4)/w = 1/(2 sqrt2)=0.35355) for lam=0.2,0.05": [
+  0.3499764181236209,
+  0.35333225854167205
+ ],
+ "complex mass: max|cos w - cos m cos phi| (nearest)": 6.661338147750939e-16,
+ "X^2-1, X U0 X U0 -1": [
+  0.0,
+  3.3306690738754696e-16
+ ],
+ "real hyperbolic variant: unitarity defect |U U^T -1|": 0.6070580996149988,
+ "real hyperbolic variant: moduli of eigenvalues min,max": [
+  0.6907343306373537,
+  1.4477346146633243
+ ],
+ "real hyperbolic variant: (l+1/l)/2 vs cosh m cos phi: max dev (nearest)": 8.675560052622146e-16
+}

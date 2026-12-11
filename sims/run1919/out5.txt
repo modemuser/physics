@@ -1,0 +1,16 @@
+V1 (W9 then s9): k_{t+1} = m_t for all 240 roots, 60 ticks: True
+V2 (s9 then W9): m_{t+1} = k_t for all 240 roots, 60 ticks: True
+V1 day (Dm, Dk): number of roots with Dk != 0: 240  with Dm=Dk=0: 0
+   Dm*Q == Dk*E (proportional to (E,Q)) for 6 roots; Dm*omega == Dk*alpha is same
+   Dm*Q == Dk*E for roots with (E,Q) != (15,15)? 6
+   (Dm,Dk) proportional to (1, f): 4  (Dm,Dk)=(0,-f)? 0  (-f,0)? 0
+   (Dm == -f, Dk == -f) counts: {(False, False): 234, (True, False): 4, (True, True): 2}
+   sum over 240 roots of Dm, Dk: 0 0
+V2 day (Dm, Dk): number of roots with Dk != 0: 240  with Dm=Dk=0: 0
+   Dm*Q == Dk*E (proportional to (E,Q)) for 0 roots; Dm*omega == Dk*alpha is same
+   Dm*Q == Dk*E for roots with (E,Q) != (15,15)? 0
+   (Dm,Dk) proportional to (1, f): 5  (Dm,Dk)=(0,-f)? 0  (-f,0)? 0
+   (Dm == -f, Dk == -f) counts: {(False, False): 234, (False, True): 4, (True, True): 2}
+   sum over 240 roots of Dm, Dk: 0 0
+growth of k_t at t=30j (V1, one root): [4, 443, 57706, 7525808, 981484802, 128001196311, 16693387639942, 2177082706470367, 283926139681300737, 37028475103282778008]
+k_{30(j+1)}/k_{30 j} -> [130.4164, 130.4159, 130.4159, 130.4159, 130.4159, 130.4159]  rho^30 = 130.4158720465967

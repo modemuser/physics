@@ -1,0 +1,6 @@
+check of the second difference on a plane wave: 1.5265566588595902e-16
+D1/D2. budget 1.0: settled in 6 rounds, residual 2.0e-16; eta from 0.49873 to 0.53788 (B/2 = 0.50); h^2 = 6.665411e-05, even world's 6.666667e-05, ratio 0.9998; h = 8.16420e-03
+D1/D2. budget 2.0: settled in 4 rounds, residual 4.0e-16; eta from 0.99936 to 1.01897 (B/2 = 1.00); h^2 = 1.041655e-06, even world's 1.041667e-06, ratio 1.0000; h = 1.02061e-03
+D1/D2. budget 4.0: settled in 3 rounds, residual 8.8e-16; eta from 1.99968 to 2.00949 (B/2 = 2.00); h^2 = 1.627603e-08, even world's 1.627604e-08, ratio 1.0000; h = 1.27578e-04
+D3. B^3: slope over the first 500 steps 2.453690e-02, over the last 500 2.449782e-02 (change -0.16%); the even world's 3c = 2.449490e-02; budget at the end 4.2081
+    power of a = B^2 against (step + 40.8): 0.6661

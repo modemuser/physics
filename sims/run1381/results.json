@@ -1,0 +1,5033 @@
+{
+ "wires_checked": "the ten wires reproduce run 1374's beta row and every FL/RL label of the 240 roots",
+ "objects": {
+  "higgs_neutral(slot4 left out; pair of places)": {
+   "(1, 2)": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    2,
+    1,
+    0
+   ],
+   "(1, 3)": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    2,
+    1,
+    1
+   ],
+   "(1, 4)": [
+    -1,
+    -1,
+    -2,
+    -3,
+    -3,
+    -2,
+    -2,
+    -1
+   ],
+   "(2, 3)": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    1
+   ],
+   "(2, 4)": [
+    -1,
+    -1,
+    -2,
+    -3,
+    -3,
+    -2,
+    -1,
+    -1
+   ],
+   "(3, 4)": [
+    -1,
+    -1,
+    -2,
+    -3,
+    -3,
+    -2,
+    -1,
+    0
+   ]
+  },
+  "higgs_charged(slot3 left out)": {
+   "(1, 2)": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    2,
+    1,
+    0
+   ],
+   "(1, 3)": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    2,
+    1,
+    1
+   ],
+   "(1, 4)": [
+    -1,
+    -2,
+    -2,
+    -3,
+    -3,
+    -2,
+    -2,
+    -1
+   ],
+   "(2, 3)": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    2,
+    2,
+    1
+   ],
+   "(2, 4)": [
+    -1,
+    -2,
+    -2,
+    -3,
+    -3,
+    -2,
+    -1,
+    -1
+   ],
+   "(3, 4)": [
+    -1,
+    -2,
+    -2,
+    -3,
+    -3,
+    -2,
+    -1,
+    0
+   ]
+  },
+  "neutrinos(copy k)": {
+   "1": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "2": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    1,
+    1,
+    0
+   ],
+   "3": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   "4": [
+    -1,
+    -1,
+    -2,
+    -3,
+    -3,
+    -3,
+    -2,
+    -1
+   ]
+  },
+  "nu_c(copy k)": {
+   "1": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "2": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "3": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "4": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -3,
+    -2,
+    -1
+   ]
+  },
+  "carriers(j,k) = e_j - e_k on the room": {
+   "(1, 2)": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0
+   ],
+   "(1, 3)": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    -1
+   ],
+   "(1, 4)": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    2,
+    1
+   ],
+   "(2, 3)": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1
+   ],
+   "(2, 4)": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    1
+   ],
+   "(3, 4)": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    2
+   ]
+  }
+ },
+ "Q10_named_shifts": {
+  "beta: the day of thirty": {
+   "vector": [
+    -7,
+    -9,
+    -12,
+    -15,
+    -10,
+    -6,
+    -3,
+    -1
+   ],
+   "ten_wires": {
+    "forces": [
+     "-3",
+     "-1",
+     "1",
+     "0",
+     "3"
+    ],
+    "room": [
+     "-2",
+     "-1",
+     "0",
+     "1",
+     "2"
+    ]
+   },
+   "formula_move_equals_sum_of_four_slots_plus_two_places_holds": true,
+   "moves": {
+    "higgs_neutral (slot 4 out)": {
+     "(1, 2)": -4,
+     "(1, 3)": -3,
+     "(1, 4)": -2,
+     "(2, 3)": -2,
+     "(2, 4)": -1,
+     "(3, 4)": 0
+    },
+    "higgs_charged (slot 3 out)": {
+     "(1, 2)": -1,
+     "(1, 3)": 0,
+     "(1, 4)": 1,
+     "(2, 3)": 1,
+     "(2, 4)": 2,
+     "(3, 4)": 3
+    },
+    "twenty: the four neutrinos {0,k}": {
+     "(0, 1)": -6,
+     "(0, 2)": -5,
+     "(0, 3)": -4,
+     "(0, 4)": -3
+    },
+    "nu_c of copy k (root e_0 - e_k or its opposite as stored)": {
+     "1": 1,
+     "2": 2,
+     "3": 3,
+     "4": 4
+    },
+    "carriers e_j - e_k (the opposite moves the other way)": {
+     "(1, 2)": -1,
+     "(1, 3)": -2,
+     "(1, 4)": -3,
+     "(2, 3)": -1,
+     "(2, 4)": -2,
+     "(3, 4)": -1
+    }
+   },
+   "pair_singled_out_by_higgs_neutral(slot": {
+    "pair": null,
+    "groups_of_pairs_by_move": {
+     "-4": [
+      [
+       1,
+       2
+      ]
+     ],
+     "-3": [
+      [
+       1,
+       3
+      ]
+     ],
+     "-2": [
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "-1": [
+      [
+       2,
+       4
+      ]
+     ],
+     "0": [
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   },
+   "pair_singled_out_by_higgs_charged(slot": {
+    "pair": null,
+    "groups_of_pairs_by_move": {
+     "-1": [
+      [
+       1,
+       2
+      ]
+     ],
+     "0": [
+      [
+       1,
+       3
+      ]
+     ],
+     "1": [
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "2": [
+      [
+       2,
+       4
+      ]
+     ],
+     "3": [
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   },
+   "twenty_by_pair_of_places": {
+    "(0, 1)": -6,
+    "(0, 2)": -5,
+    "(0, 3)": -4,
+    "(0, 4)": -3,
+    "(1, 2)": -4,
+    "(1, 3)": -3,
+    "(1, 4)": -2,
+    "(2, 3)": -2,
+    "(2, 4)": -1,
+    "(3, 4)": 0
+   }
+  },
+  "theta: the top root (closing node as a step)": {
+   "vector": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "ten_wires": {
+    "forces": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "room": [
+     "0",
+     "0",
+     "0",
+     "1",
+     "-1"
+    ]
+   },
+   "formula_move_equals_sum_of_four_slots_plus_two_places_holds": true,
+   "moves": {
+    "higgs_neutral (slot 4 out)": {
+     "(1, 2)": 0,
+     "(1, 3)": 1,
+     "(1, 4)": -1,
+     "(2, 3)": 1,
+     "(2, 4)": -1,
+     "(3, 4)": 0
+    },
+    "higgs_charged (slot 3 out)": {
+     "(1, 2)": 0,
+     "(1, 3)": 1,
+     "(1, 4)": -1,
+     "(2, 3)": 1,
+     "(2, 4)": -1,
+     "(3, 4)": 0
+    },
+    "twenty: the four neutrinos {0,k}": {
+     "(0, 1)": 0,
+     "(0, 2)": 0,
+     "(0, 3)": 1,
+     "(0, 4)": -1
+    },
+    "nu_c of copy k (root e_0 - e_k or its opposite as stored)": {
+     "1": 0,
+     "2": 0,
+     "3": 1,
+     "4": -1
+    },
+    "carriers e_j - e_k (the opposite moves the other way)": {
+     "(1, 2)": 0,
+     "(1, 3)": -1,
+     "(1, 4)": 1,
+     "(2, 3)": -1,
+     "(2, 4)": 1,
+     "(3, 4)": 2
+    }
+   },
+   "pair_singled_out_by_higgs_neutral(slot": {
+    "pair": null,
+    "groups_of_pairs_by_move": {
+     "-1": [
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "0": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "1": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ]
+     ]
+    }
+   },
+   "pair_singled_out_by_higgs_charged(slot": {
+    "pair": null,
+    "groups_of_pairs_by_move": {
+     "-1": [
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "0": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "1": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ]
+     ]
+    }
+   },
+   "twenty_by_pair_of_places": {
+    "(0, 1)": 0,
+    "(0, 2)": 0,
+    "(0, 3)": 1,
+    "(0, 4)": -1,
+    "(1, 2)": 0,
+    "(1, 3)": 1,
+    "(1, 4)": -1,
+    "(2, 3)": 1,
+    "(2, 4)": -1,
+    "(3, 4)": 0
+   }
+  },
+  "rho: the place rule root": {
+   "vector": [
+    1,
+    3,
+    3,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "ten_wires": {
+    "forces": [
+     "-3/5",
+     "2/5",
+     "2/5",
+     "2/5",
+     "-3/5"
+    ],
+    "room": [
+     "1/5",
+     "1/5",
+     "1/5",
+     "1/5",
+     "-4/5"
+    ]
+   },
+   "formula_move_equals_sum_of_four_slots_plus_two_places_holds": true,
+   "moves": {
+    "higgs_neutral (slot 4 out)": {
+     "(1, 2)": 1,
+     "(1, 3)": 1,
+     "(1, 4)": 0,
+     "(2, 3)": 1,
+     "(2, 4)": 0,
+     "(3, 4)": 0
+    },
+    "higgs_charged (slot 3 out)": {
+     "(1, 2)": 0,
+     "(1, 3)": 0,
+     "(1, 4)": -1,
+     "(2, 3)": 0,
+     "(2, 4)": -1,
+     "(3, 4)": -1
+    },
+    "twenty: the four neutrinos {0,k}": {
+     "(0, 1)": 1,
+     "(0, 2)": 1,
+     "(0, 3)": 1,
+     "(0, 4)": 0
+    },
+    "nu_c of copy k (root e_0 - e_k or its opposite as stored)": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": -1
+    },
+    "carriers e_j - e_k (the opposite moves the other way)": {
+     "(1, 2)": 0,
+     "(1, 3)": 0,
+     "(1, 4)": 1,
+     "(2, 3)": 0,
+     "(2, 4)": 1,
+     "(3, 4)": 1
+    }
+   },
+   "pair_singled_out_by_higgs_neutral(slot": {
+    "pair": null,
+    "groups_of_pairs_by_move": {
+     "0": [
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "1": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ]
+     ]
+    }
+   },
+   "pair_singled_out_by_higgs_charged(slot": {
+    "pair": null,
+    "groups_of_pairs_by_move": {
+     "-1": [
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "0": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ]
+     ]
+    }
+   },
+   "twenty_by_pair_of_places": {
+    "(0, 1)": 1,
+    "(0, 2)": 1,
+    "(0, 3)": 1,
+    "(0, 4)": 0,
+    "(1, 2)": 1,
+    "(1, 3)": 1,
+    "(1, 4)": 0,
+    "(2, 3)": 1,
+    "(2, 4)": 0,
+    "(3, 4)": 0
+   }
+  },
+  "arm1 of rOne": {
+   "vector": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ten_wires": {
+    "forces": [
+     "0",
+     "1",
+     "0",
+     "-1",
+     "0"
+    ],
+    "room": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   "formula_move_equals_sum_of_four_slots_plus_two_places_holds": true,
+   "moves": {
+    "higgs_neutral (slot 4 out)": {
+     "(1, 2)": 0,
+     "(1, 3)": 0,
+     "(1, 4)": 0,
+     "(2, 3)": 0,
+     "(2, 4)": 0,
+     "(3, 4)": 0
+    },
+    "higgs_charged (slot 3 out)": {
+     "(1, 2)": 1,
+     "(1, 3)": 1,
+     "(1, 4)": 1,
+     "(2, 3)": 1,
+     "(2, 4)": 1,
+     "(3, 4)": 1
+    },
+    "twenty: the four neutrinos {0,k}": {
+     "(0, 1)": 0,
+     "(0, 2)": 0,
+     "(0, 3)": 0,
+     "(0, 4)": 0
+    },
+    "nu_c of copy k (root e_0 - e_k or its opposite as stored)": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "carriers e_j - e_k (the opposite moves the other way)": {
+     "(1, 2)": 0,
+     "(1, 3)": 0,
+     "(1, 4)": 0,
+     "(2, 3)": 0,
+     "(2, 4)": 0,
+     "(3, 4)": 0
+    }
+   },
+   "pair_singled_out_by_higgs_neutral(slot": {
+    "pair": null,
+    "groups_of_pairs_by_move": {
+     "0": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   },
+   "pair_singled_out_by_higgs_charged(slot": {
+    "pair": null,
+    "groups_of_pairs_by_move": {
+     "1": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   },
+   "twenty_by_pair_of_places": {
+    "(0, 1)": 0,
+    "(0, 2)": 0,
+    "(0, 3)": 0,
+    "(0, 4)": 0,
+    "(1, 2)": 0,
+    "(1, 3)": 0,
+    "(1, 4)": 0,
+    "(2, 3)": 0,
+    "(2, 4)": 0,
+    "(3, 4)": 0
+   }
+  },
+  "arm2 of rOne": {
+   "vector": [
+    0,
+    -1,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ten_wires": {
+    "forces": [
+     "0",
+     "0",
+     "-1",
+     "0",
+     "1"
+    ],
+    "room": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   "formula_move_equals_sum_of_four_slots_plus_two_places_holds": true,
+   "moves": {
+    "higgs_neutral (slot 4 out)": {
+     "(1, 2)": -1,
+     "(1, 3)": -1,
+     "(1, 4)": -1,
+     "(2, 3)": -1,
+     "(2, 4)": -1,
+     "(3, 4)": -1
+    },
+    "higgs_charged (slot 3 out)": {
+     "(1, 2)": 0,
+     "(1, 3)": 0,
+     "(1, 4)": 0,
+     "(2, 3)": 0,
+     "(2, 4)": 0,
+     "(3, 4)": 0
+    },
+    "twenty: the four neutrinos {0,k}": {
+     "(0, 1)": -1,
+     "(0, 2)": -1,
+     "(0, 3)": -1,
+     "(0, 4)": -1
+    },
+    "nu_c of copy k (root e_0 - e_k or its opposite as stored)": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "carriers e_j - e_k (the opposite moves the other way)": {
+     "(1, 2)": 0,
+     "(1, 3)": 0,
+     "(1, 4)": 0,
+     "(2, 3)": 0,
+     "(2, 4)": 0,
+     "(3, 4)": 0
+    }
+   },
+   "pair_singled_out_by_higgs_neutral(slot": {
+    "pair": null,
+    "groups_of_pairs_by_move": {
+     "-1": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   },
+   "pair_singled_out_by_higgs_charged(slot": {
+    "pair": null,
+    "groups_of_pairs_by_move": {
+     "0": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   },
+   "twenty_by_pair_of_places": {
+    "(0, 1)": -1,
+    "(0, 2)": -1,
+    "(0, 3)": -1,
+    "(0, 4)": -1,
+    "(1, 2)": -1,
+    "(1, 3)": -1,
+    "(1, 4)": -1,
+    "(2, 3)": -1,
+    "(2, 4)": -1,
+    "(3, 4)": -1
+   }
+  },
+  "arm3 of rOne": {
+   "vector": [
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    0,
+    0
+   ],
+   "ten_wires": {
+    "forces": [
+     "2/5",
+     "-3/5",
+     "2/5",
+     "-3/5",
+     "2/5"
+    ],
+    "room": [
+     "-4/5",
+     "1/5",
+     "1/5",
+     "1/5",
+     "1/5"
+    ]
+   },
+   "formula_move_equals_sum_of_four_slots_plus_two_places_holds": true,
+   "moves": {
+    "higgs_neutral (slot 4 out)": {
+     "(1, 2)": 0,
+     "(1, 3)": 0,
+     "(1, 4)": 0,
+     "(2, 3)": 0,
+     "(2, 4)": 0,
+     "(3, 4)": 0
+    },
+    "higgs_charged (slot 3 out)": {
+     "(1, 2)": 1,
+     "(1, 3)": 1,
+     "(1, 4)": 1,
+     "(2, 3)": 1,
+     "(2, 4)": 1,
+     "(3, 4)": 1
+    },
+    "twenty: the four neutrinos {0,k}": {
+     "(0, 1)": -1,
+     "(0, 2)": -1,
+     "(0, 3)": -1,
+     "(0, 4)": -1
+    },
+    "nu_c of copy k (root e_0 - e_k or its opposite as stored)": {
+     "1": 1,
+     "2": 1,
+     "3": 1,
+     "4": 1
+    },
+    "carriers e_j - e_k (the opposite moves the other way)": {
+     "(1, 2)": 0,
+     "(1, 3)": 0,
+     "(1, 4)": 0,
+     "(2, 3)": 0,
+     "(2, 4)": 0,
+     "(3, 4)": 0
+    }
+   },
+   "pair_singled_out_by_higgs_neutral(slot": {
+    "pair": null,
+    "groups_of_pairs_by_move": {
+     "0": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   },
+   "pair_singled_out_by_higgs_charged(slot": {
+    "pair": null,
+    "groups_of_pairs_by_move": {
+     "1": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   },
+   "twenty_by_pair_of_places": {
+    "(0, 1)": -1,
+    "(0, 2)": -1,
+    "(0, 3)": -1,
+    "(0, 4)": -1,
+    "(1, 2)": 0,
+    "(1, 3)": 0,
+    "(1, 4)": 0,
+    "(2, 3)": 0,
+    "(2, 4)": 0,
+    "(3, 4)": 0
+   }
+  },
+  "arm4 of rOne": {
+   "vector": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "ten_wires": {
+    "forces": [
+     "-2/5",
+     "-2/5",
+     "3/5",
+     "-2/5",
+     "3/5"
+    ],
+    "room": [
+     "4/5",
+     "-1/5",
+     "-1/5",
+     "-1/5",
+     "-1/5"
+    ]
+   },
+   "formula_move_equals_sum_of_four_slots_plus_two_places_holds": true,
+   "moves": {
+    "higgs_neutral (slot 4 out)": {
+     "(1, 2)": -1,
+     "(1, 3)": -1,
+     "(1, 4)": -1,
+     "(2, 3)": -1,
+     "(2, 4)": -1,
+     "(3, 4)": -1
+    },
+    "higgs_charged (slot 3 out)": {
+     "(1, 2)": 0,
+     "(1, 3)": 0,
+     "(1, 4)": 0,
+     "(2, 3)": 0,
+     "(2, 4)": 0,
+     "(3, 4)": 0
+    },
+    "twenty: the four neutrinos {0,k}": {
+     "(0, 1)": 0,
+     "(0, 2)": 0,
+     "(0, 3)": 0,
+     "(0, 4)": 0
+    },
+    "nu_c of copy k (root e_0 - e_k or its opposite as stored)": {
+     "1": -1,
+     "2": -1,
+     "3": -1,
+     "4": -1
+    },
+    "carriers e_j - e_k (the opposite moves the other way)": {
+     "(1, 2)": 0,
+     "(1, 3)": 0,
+     "(1, 4)": 0,
+     "(2, 3)": 0,
+     "(2, 4)": 0,
+     "(3, 4)": 0
+    }
+   },
+   "pair_singled_out_by_higgs_neutral(slot": {
+    "pair": null,
+    "groups_of_pairs_by_move": {
+     "-1": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   },
+   "pair_singled_out_by_higgs_charged(slot": {
+    "pair": null,
+    "groups_of_pairs_by_move": {
+     "0": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   },
+   "twenty_by_pair_of_places": {
+    "(0, 1)": 0,
+    "(0, 2)": 0,
+    "(0, 3)": 0,
+    "(0, 4)": 0,
+    "(1, 2)": -1,
+    "(1, 3)": -1,
+    "(1, 4)": -1,
+    "(2, 3)": -1,
+    "(2, 4)": -1,
+    "(3, 4)": -1
+   }
+  },
+  "-2 rOne = sum of the four arms": {
+   "vector": [
+    0,
+    -2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ten_wires": {
+    "forces": [
+     "0",
+     "0",
+     "0",
+     "-2",
+     "2"
+    ],
+    "room": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   "formula_move_equals_sum_of_four_slots_plus_two_places_holds": true,
+   "moves": {
+    "higgs_neutral (slot 4 out)": {
+     "(1, 2)": -2,
+     "(1, 3)": -2,
+     "(1, 4)": -2,
+     "(2, 3)": -2,
+     "(2, 4)": -2,
+     "(3, 4)": -2
+    },
+    "higgs_charged (slot 3 out)": {
+     "(1, 2)": 2,
+     "(1, 3)": 2,
+     "(1, 4)": 2,
+     "(2, 3)": 2,
+     "(2, 4)": 2,
+     "(3, 4)": 2
+    },
+    "twenty: the four neutrinos {0,k}": {
+     "(0, 1)": -2,
+     "(0, 2)": -2,
+     "(0, 3)": -2,
+     "(0, 4)": -2
+    },
+    "nu_c of copy k (root e_0 - e_k or its opposite as stored)": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "carriers e_j - e_k (the opposite moves the other way)": {
+     "(1, 2)": 0,
+     "(1, 3)": 0,
+     "(1, 4)": 0,
+     "(2, 3)": 0,
+     "(2, 4)": 0,
+     "(3, 4)": 0
+    }
+   },
+   "pair_singled_out_by_higgs_neutral(slot": {
+    "pair": null,
+    "groups_of_pairs_by_move": {
+     "-2": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   },
+   "pair_singled_out_by_higgs_charged(slot": {
+    "pair": null,
+    "groups_of_pairs_by_move": {
+     "2": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   },
+   "twenty_by_pair_of_places": {
+    "(0, 1)": -2,
+    "(0, 2)": -2,
+    "(0, 3)": -2,
+    "(0, 4)": -2,
+    "(1, 2)": -2,
+    "(1, 3)": -2,
+    "(1, 4)": -2,
+    "(2, 3)": -2,
+    "(2, 4)": -2,
+    "(3, 4)": -2
+   }
+  }
+ },
+ "Q10_scan_over_240_roots_own_shifts": {
+  "by_outcome": {
+   "none moves": 24,
+   "no single pair": 216
+  },
+  "example_root_for_each_outcome": {
+   "none moves": [
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "no single pair": [
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "Q10_roots_whose_shift_moves_exactly_one_of_the_six_neutral_higgs_members": {},
+ "Q10_theta_moves_by_copy": {
+  "(1, 0, 0)": [
+   [
+    0,
+    16
+   ]
+  ],
+  "(1, 1, 0)": [
+   [
+    0,
+    16
+   ]
+  ],
+  "(1, 1, 1)": [
+   [
+    1,
+    16
+   ]
+  ],
+  "(-3, -2, -1)": [
+   [
+    -1,
+    16
+   ]
+  ]
+ },
+ "Q11_exchanges_found": 28800,
+ "Q11_exact_check": "g(node_j) integer roots for all 28800; 40 random ones checked to send all 240 roots to roots exactly (fixed seed 11)",
+ "Q11_directions": {
+  "the day (beta)": {
+   "vector": [
+    "-7",
+    "-9",
+    "-12",
+    "-15",
+    "-10",
+    "-6",
+    "-3",
+    "-1"
+   ],
+   "ten_wires": {
+    "forces": [
+     "-3",
+     "-1",
+     "1",
+     "0",
+     "3"
+    ],
+    "room": [
+     "-2",
+     "-1",
+     "0",
+     "1",
+     "2"
+    ]
+   }
+  },
+  "the hub (omega 4)": {
+   "vector": [
+    "10",
+    "15",
+    "20",
+    "30",
+    "24",
+    "18",
+    "12",
+    "6"
+   ],
+   "ten_wires": {
+    "forces": [
+     "2/5",
+     "2/5",
+     "2/5",
+     "-3/5",
+     "-3/5"
+    ],
+    "room": [
+     "6/5",
+     "6/5",
+     "6/5",
+     "6/5",
+     "-24/5"
+    ]
+   }
+  },
+  "the charge direction (Q)": {
+   "vector": [
+    "-1/3",
+    "0",
+    "-2/3",
+    "-1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "ten_wires": {
+    "forces": [
+     "-1/3",
+     "-1/3",
+     "-1/3",
+     "1",
+     "0"
+    ],
+    "room": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   }
+  },
+  "node 6's direction (omega 6)": {
+   "vector": [
+    "6",
+    "9",
+    "12",
+    "18",
+    "15",
+    "12",
+    "8",
+    "4"
+   ],
+   "ten_wires": {
+    "forces": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "room": [
+     "0",
+     "1",
+     "1",
+     "1",
+     "-3"
+    ]
+   }
+  },
+  "the hypercharge direction (hyper_A)": {
+   "vector": [
+    "-1/3",
+    "-1/2",
+    "-2/3",
+    "-1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "ten_wires": {
+    "forces": [
+     "-1/3",
+     "-1/3",
+     "-1/3",
+     "1/2",
+     "1/2"
+    ],
+    "room": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   }
+  }
+ },
+ "Q11_over_all_28800": {
+  "the day (beta)": {
+   "distinct_images_on_ten_wires": 14400,
+   "most_common_count": 2,
+   "multiset_of_the_ten_values_same_for_all": true,
+   "multiset_of_forces_values_same_for_all": true,
+   "multiset_of_room_values_same_for_all": true
+  },
+  "the hub (omega 4)": {
+   "distinct_images_on_ten_wires": 100,
+   "most_common_count": 288,
+   "multiset_of_the_ten_values_same_for_all": false,
+   "multiset_of_forces_values_same_for_all": false,
+   "multiset_of_room_values_same_for_all": false
+  },
+  "the charge direction (Q)": {
+   "distinct_images_on_ten_wires": 40,
+   "most_common_count": 720,
+   "multiset_of_the_ten_values_same_for_all": false,
+   "multiset_of_forces_values_same_for_all": true,
+   "multiset_of_room_values_same_for_all": false
+  },
+  "node 6's direction (omega 6)": {
+   "distinct_images_on_ten_wires": 40,
+   "most_common_count": 720,
+   "multiset_of_the_ten_values_same_for_all": false,
+   "multiset_of_forces_values_same_for_all": false,
+   "multiset_of_room_values_same_for_all": true
+  },
+  "the hypercharge direction (hyper_A)": {
+   "distinct_images_on_ten_wires": 20,
+   "most_common_count": 1440,
+   "multiset_of_the_ten_values_same_for_all": false,
+   "multiset_of_forces_values_same_for_all": true,
+   "multiset_of_room_values_same_for_all": false
+  }
+ },
+ "Q11_second_forty_size": 40,
+ "Q11_candidates_for_the_atlas_exchange": {
+  "g0 (run 1371 example)": {
+   "is_exchange": true,
+   "action": {
+    "slot_to_place": [
+     [
+      "+",
+      0
+     ],
+     [
+      "+",
+      1
+     ],
+     [
+      "+",
+      2
+     ],
+     [
+      "+",
+      3
+     ],
+     [
+      "+",
+      4
+     ]
+    ],
+    "place_to_slot": [
+     [
+      "-",
+      3
+     ],
+     [
+      "-",
+      2
+     ],
+     [
+      "-",
+      1
+     ],
+     [
+      "-",
+      0
+     ],
+     [
+      "-",
+      4
+     ]
+    ]
+   },
+   "storey5_goes_onto_second_forty": false
+  },
+  "mirror of node 2 after g0": {
+   "is_exchange": true,
+   "action": {
+    "slot_to_place": [
+     [
+      "+",
+      0
+     ],
+     [
+      "+",
+      1
+     ],
+     [
+      "+",
+      2
+     ],
+     [
+      "+",
+      3
+     ],
+     [
+      "+",
+      4
+     ]
+    ],
+    "place_to_slot": [
+     [
+      "-",
+      4
+     ],
+     [
+      "-",
+      2
+     ],
+     [
+      "-",
+      1
+     ],
+     [
+      "-",
+      0
+     ],
+     [
+      "-",
+      3
+     ]
+    ]
+   },
+   "storey5_goes_onto_second_forty": true
+  },
+  "g0 after mirror of node 2": {
+   "is_exchange": true,
+   "action": {
+    "slot_to_place": [
+     [
+      "+",
+      0
+     ],
+     [
+      "+",
+      1
+     ],
+     [
+      "+",
+      2
+     ],
+     [
+      "+",
+      4
+     ],
+     [
+      "+",
+      3
+     ]
+    ],
+    "place_to_slot": [
+     [
+      "-",
+      3
+     ],
+     [
+      "-",
+      2
+     ],
+     [
+      "-",
+      1
+     ],
+     [
+      "-",
+      0
+     ],
+     [
+      "-",
+      4
+     ]
+    ]
+   },
+   "storey5_goes_onto_second_forty": false
+  }
+ },
+ "Q11_exchanges_matching_atlas_table_and_storey5_onto_second_forty": 240,
+ "Q11_atlas_exchange_used": "mirror of node 2 after g0",
+ "Q11_atlas_exchange_action_on_wires": {
+  "slot_to_place": [
+   [
+    "+",
+    0
+   ],
+   [
+    "+",
+    1
+   ],
+   [
+    "+",
+    2
+   ],
+   [
+    "+",
+    3
+   ],
+   [
+    "+",
+    4
+   ]
+  ],
+  "place_to_slot": [
+   [
+    "-",
+    4
+   ],
+   [
+    "-",
+    2
+   ],
+   [
+    "-",
+    1
+   ],
+   [
+    "-",
+    0
+   ],
+   [
+    "-",
+    3
+   ]
+  ]
+ },
+ "Q11_atlas_exchange_is_involution": false,
+ "Q11_atlas_exchange_order": 12,
+ "Q11_atlas_exchange_images": {
+  "the day (beta)": {
+   "image_vector": [
+    "-7",
+    "-11",
+    "-13",
+    "-18",
+    "-15",
+    "-9",
+    "-5",
+    "-3"
+   ],
+   "ten_wires": {
+    "forces": [
+     "-1",
+     "0",
+     "1",
+     "-2",
+     "2"
+    ],
+    "room": [
+     "-3",
+     "-1",
+     "1",
+     "0",
+     "3"
+    ]
+   },
+   "proportional_to": []
+  },
+  "the hub (omega 4)": {
+   "image_vector": [
+    "0",
+    "3",
+    "0",
+    "0",
+    "3",
+    "2",
+    "1",
+    "0"
+   ],
+   "ten_wires": {
+    "forces": [
+     "-6/5",
+     "-6/5",
+     "-6/5",
+     "24/5",
+     "-6/5"
+    ],
+    "room": [
+     "2/5",
+     "2/5",
+     "2/5",
+     "-3/5",
+     "-3/5"
+    ]
+   },
+   "proportional_to": []
+  },
+  "the charge direction (Q)": {
+   "image_vector": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1/3",
+    "2/3",
+    "1"
+   ],
+   "ten_wires": {
+    "forces": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "room": [
+     "-1/3",
+     "-1/3",
+     "-1/3",
+     "1",
+     "0"
+    ]
+   },
+   "proportional_to": []
+  },
+  "node 6's direction (omega 6)": {
+   "image_vector": [
+    "-1",
+    "0",
+    "-2",
+    "-3",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "ten_wires": {
+    "forces": [
+     "-1",
+     "-1",
+     "-1",
+     "3",
+     "0"
+    ],
+    "room": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   "proportional_to": [
+    [
+     "the charge direction (Q)",
+     "3"
+    ]
+   ]
+  },
+  "the hypercharge direction (hyper_A)": {
+   "image_vector": [
+    "-1",
+    "-3/2",
+    "-2",
+    "-3",
+    "-5/2",
+    "-5/3",
+    "-5/6",
+    "0"
+   ],
+   "ten_wires": {
+    "forces": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "room": [
+     "-1/3",
+     "-1/3",
+     "-1/3",
+     "1/2",
+     "1/2"
+    ]
+   },
+   "proportional_to": []
+  }
+ },
+ "Q11_over_exchanges_matching_atlas": {
+  "the day (beta)": {
+   "distinct_images": 240,
+   "images": [
+    {
+     "forces": [
+      "-1",
+      "0",
+      "1",
+      "-2",
+      "2"
+     ],
+     "room": [
+      "-3",
+      "-1",
+      "1",
+      "0",
+      "3"
+     ],
+     "n": 1
+    },
+    {
+     "forces": [
+      "1",
+      "0",
+      "-1",
+      "2",
+      "-2"
+     ],
+     "room": [
+      "3",
+      "1",
+      "-1",
+      "0",
+      "-3"
+     ],
+     "n": 1
+    },
+    {
+     "forces": [
+      "-1",
+      "0",
+      "1",
+      "-2",
+      "2"
+     ],
+     "room": [
+      "-3",
+      "-1",
+      "1",
+      "3",
+      "0"
+     ],
+     "n": 1
+    },
+    {
+     "forces": [
+      "1",
+      "0",
+      "-1",
+      "2",
+      "-2"
+     ],
+     "room": [
+      "3",
+      "1",
+      "-1",
+      "-3",
+      "0"
+     ],
+     "n": 1
+    },
+    {
+     "forces": [
+      "-1",
+      "0",
+      "1",
+      "-2",
+      "2"
+     ],
+     "room": [
+      "-3",
+      "-1",
+      "0",
+      "1",
+      "3"
+     ],
+     "n": 1
+    },
+    {
+     "forces": [
+      "1",
+      "0",
+      "-1",
+      "2",
+      "-2"
+     ],
+     "room": [
+      "3",
+      "1",
+      "0",
+      "-1",
+      "-3"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "the hub (omega 4)": {
+   "distinct_images": 20,
+   "images": [
+    {
+     "forces": [
+      "-6/5",
+      "-6/5",
+      "-6/5",
+      "24/5",
+      "-6/5"
+     ],
+     "room": [
+      "2/5",
+      "2/5",
+      "2/5",
+      "-3/5",
+      "-3/5"
+     ],
+     "n": 12
+    },
+    {
+     "forces": [
+      "6/5",
+      "6/5",
+      "6/5",
+      "-24/5",
+      "6/5"
+     ],
+     "room": [
+      "-2/5",
+      "-2/5",
+      "-2/5",
+      "3/5",
+      "3/5"
+     ],
+     "n": 12
+    },
+    {
+     "forces": [
+      "-6/5",
+      "-6/5",
+      "-6/5",
+      "24/5",
+      "-6/5"
+     ],
+     "room": [
+      "2/5",
+      "2/5",
+      "-3/5",
+      "2/5",
+      "-3/5"
+     ],
+     "n": 12
+    },
+    {
+     "forces": [
+      "6/5",
+      "6/5",
+      "6/5",
+      "-24/5",
+      "6/5"
+     ],
+     "room": [
+      "-2/5",
+      "-2/5",
+      "3/5",
+      "-2/5",
+      "3/5"
+     ],
+     "n": 12
+    },
+    {
+     "forces": [
+      "-6/5",
+      "-6/5",
+      "-6/5",
+      "24/5",
+      "-6/5"
+     ],
+     "room": [
+      "2/5",
+      "2/5",
+      "-3/5",
+      "-3/5",
+      "2/5"
+     ],
+     "n": 12
+    },
+    {
+     "forces": [
+      "6/5",
+      "6/5",
+      "6/5",
+      "-24/5",
+      "6/5"
+     ],
+     "room": [
+      "-2/5",
+      "-2/5",
+      "3/5",
+      "3/5",
+      "-2/5"
+     ],
+     "n": 12
+    }
+   ]
+  },
+  "the charge direction (Q)": {
+   "distinct_images": 40,
+   "images": [
+    {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "-1/3",
+      "-1/3",
+      "-1/3",
+      "1",
+      "0"
+     ],
+     "n": 6
+    },
+    {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "1/3",
+      "1/3",
+      "1/3",
+      "-1",
+      "0"
+     ],
+     "n": 6
+    },
+    {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "-1/3",
+      "-1/3",
+      "-1/3",
+      "0",
+      "1"
+     ],
+     "n": 6
+    },
+    {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "1/3",
+      "1/3",
+      "1/3",
+      "0",
+      "-1"
+     ],
+     "n": 6
+    },
+    {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "-1/3",
+      "-1/3",
+      "1",
+      "-1/3",
+      "0"
+     ],
+     "n": 6
+    },
+    {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "1/3",
+      "1/3",
+      "-1",
+      "1/3",
+      "0"
+     ],
+     "n": 6
+    }
+   ]
+  },
+  "node 6's direction (omega 6)": {
+   "distinct_images": 2,
+   "images": [
+    {
+     "forces": [
+      "-1",
+      "-1",
+      "-1",
+      "3",
+      "0"
+     ],
+     "room": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "n": 120
+    },
+    {
+     "forces": [
+      "1",
+      "1",
+      "1",
+      "-3",
+      "0"
+     ],
+     "room": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "n": 120
+    }
+   ]
+  },
+  "the hypercharge direction (hyper_A)": {
+   "distinct_images": 20,
+   "images": [
+    {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "-1/3",
+      "-1/3",
+      "-1/3",
+      "1/2",
+      "1/2"
+     ],
+     "n": 12
+    },
+    {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "1/3",
+      "1/3",
+      "1/3",
+      "-1/2",
+      "-1/2"
+     ],
+     "n": 12
+    },
+    {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "-1/3",
+      "-1/3",
+      "1/2",
+      "-1/3",
+      "1/2"
+     ],
+     "n": 12
+    },
+    {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "1/3",
+      "1/3",
+      "-1/2",
+      "1/3",
+      "-1/2"
+     ],
+     "n": 12
+    },
+    {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "-1/3",
+      "-1/3",
+      "1/2",
+      "1/2",
+      "-1/3"
+     ],
+     "n": 12
+    },
+    {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "1/3",
+      "1/3",
+      "-1/2",
+      "-1/2",
+      "1/3"
+     ],
+     "n": 12
+    }
+   ]
+  }
+ },
+ "Q11_day_image_examples_first_6_over_all_28800": [
+  {
+   "forces": [
+    "2",
+    "1",
+    "0",
+    "-1",
+    "-2"
+   ],
+   "room": [
+    "-3",
+    "-1",
+    "1",
+    "0",
+    "3"
+   ],
+   "n": 2
+  },
+  {
+   "forces": [
+    "2",
+    "1",
+    "0",
+    "-2",
+    "-1"
+   ],
+   "room": [
+    "-3",
+    "-1",
+    "1",
+    "0",
+    "3"
+   ],
+   "n": 2
+  },
+  {
+   "forces": [
+    "2",
+    "1",
+    "-1",
+    "0",
+    "-2"
+   ],
+   "room": [
+    "-3",
+    "-1",
+    "1",
+    "0",
+    "3"
+   ],
+   "n": 2
+  },
+  {
+   "forces": [
+    "2",
+    "1",
+    "-2",
+    "0",
+    "-1"
+   ],
+   "room": [
+    "-3",
+    "-1",
+    "1",
+    "0",
+    "3"
+   ],
+   "n": 2
+  },
+  {
+   "forces": [
+    "2",
+    "1",
+    "-1",
+    "-2",
+    "0"
+   ],
+   "room": [
+    "-3",
+    "-1",
+    "1",
+    "0",
+    "3"
+   ],
+   "n": 2
+  },
+  {
+   "forces": [
+    "2",
+    "1",
+    "-2",
+    "-1",
+    "0"
+   ],
+   "room": [
+    "-3",
+    "-1",
+    "1",
+    "0",
+    "3"
+   ],
+   "n": 2
+  }
+ ],
+ "Q11_hub_image_examples_over_all_28800": [
+  {
+   "forces": [
+    "-6/5",
+    "-6/5",
+    "-6/5",
+    "-6/5",
+    "24/5"
+   ],
+   "room": [
+    "2/5",
+    "2/5",
+    "2/5",
+    "-3/5",
+    "-3/5"
+   ],
+   "n": 288
+  },
+  {
+   "forces": [
+    "-6/5",
+    "-6/5",
+    "-6/5",
+    "24/5",
+    "-6/5"
+   ],
+   "room": [
+    "2/5",
+    "2/5",
+    "2/5",
+    "-3/5",
+    "-3/5"
+   ],
+   "n": 288
+  },
+  {
+   "forces": [
+    "-6/5",
+    "-6/5",
+    "24/5",
+    "-6/5",
+    "-6/5"
+   ],
+   "room": [
+    "2/5",
+    "2/5",
+    "2/5",
+    "-3/5",
+    "-3/5"
+   ],
+   "n": 288
+  },
+  {
+   "forces": [
+    "-6/5",
+    "24/5",
+    "-6/5",
+    "-6/5",
+    "-6/5"
+   ],
+   "room": [
+    "2/5",
+    "2/5",
+    "2/5",
+    "-3/5",
+    "-3/5"
+   ],
+   "n": 288
+  },
+  {
+   "forces": [
+    "24/5",
+    "-6/5",
+    "-6/5",
+    "-6/5",
+    "-6/5"
+   ],
+   "room": [
+    "2/5",
+    "2/5",
+    "2/5",
+    "-3/5",
+    "-3/5"
+   ],
+   "n": 288
+  },
+  {
+   "forces": [
+    "6/5",
+    "6/5",
+    "6/5",
+    "6/5",
+    "-24/5"
+   ],
+   "room": [
+    "-2/5",
+    "-2/5",
+    "-2/5",
+    "3/5",
+    "3/5"
+   ],
+   "n": 288
+  }
+ ],
+ "Q12_counts_of_E8_vectors_by_square": {
+  "0": 1,
+  "2": 240,
+  "4": 2160,
+  "6": 6720,
+  "8": 17520
+ },
+ "Q12_web_form_checks": "150 ten-vectors built from (x, frame, level) have the web's length 2 by stack.form; the tenth node's own root is (x=0, frame -1, level 1)",
+ "Q12_decompositions": {
+  "square 4 as a sum of two roots (necessarily orthogonal): number of unordered pairs per vector": {
+   "7": 2160
+  },
+  "square 6 as a sum of two roots (pairing 1): unordered pairs per vector": {
+   "1": 6720
+  },
+  "square 6 as a sum of three mutually orthogonal roots: triples per vector": {
+   "45": 6720
+  },
+  "square 8: vectors that are twice a root": 240,
+  "square 8 as a sum of two roots (they must be equal: twice a root)": 240,
+  "square 8: twice a root (list size)": 240
+ },
+ "Q12_wire_shapes (sorted absolute values of the eight roof wires, doubled)": {
+  "2 (roots)": {
+   "0/0/0/0/0/0/2/2": 112,
+   "1/1/1/1/1/1/1/1": 128
+  },
+  "4": {
+   "0/0/0/0/0/0/0/4": 16,
+   "0/0/0/0/2/2/2/2": 1120,
+   "1/1/1/1/1/1/1/3": 1024
+  },
+  "6": {
+   "0/0/0/0/0/2/2/4": 1344,
+   "0/0/2/2/2/2/2/2": 1792,
+   "1/1/1/1/1/1/3/3": 3584
+  },
+  "8": {
+   "0/0/0/0/0/0/4/4": 112,
+   "0/0/0/2/2/2/2/4": 8960,
+   "1/1/1/1/1/1/1/5": 1024,
+   "1/1/1/1/1/3/3/3": 7168,
+   "2/2/2/2/2/2/2/2": 256
+  }
+ },
+ "Q12_label_census": {
+  "roots (square 2)": {
+   "charge Q": {
+    "-4/3": 3,
+    "-1": 16,
+    "-2/3": 30,
+    "-1/3": 48,
+    "0": 46,
+    "1/3": 48,
+    "2/3": 30,
+    "1": 16,
+    "4/3": 3
+   },
+   "colour size (the smallest colour multiplet holding the weight)": {
+    "1": 72,
+    "3": 81,
+    "3bar": 81,
+    "8": 6
+   },
+   "weak2 (twice T3)": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   },
+   "hypercharge Y": {
+    "-1": 5,
+    "-5/6": 6,
+    "-2/3": 15,
+    "-1/2": 20,
+    "-1/3": 30,
+    "-1/6": 30,
+    "0": 28,
+    "1/6": 30,
+    "1/3": 30,
+    "1/2": 20,
+    "2/3": 15,
+    "5/6": 6,
+    "1": 5
+   },
+   "hub level": {
+    "-6": 5,
+    "-5": 6,
+    "-4": 15,
+    "-3": 20,
+    "-2": 30,
+    "-1": 30,
+    "0": 28,
+    "1": 30,
+    "2": 30,
+    "3": 20,
+    "4": 15,
+    "5": 6,
+    "6": 5
+   },
+   "colour size x charge": {
+    "1 | Q=-1": 16,
+    "1 | Q=0": 40,
+    "1 | Q=1": 16,
+    "3 | Q=-4/3": 3,
+    "3 | Q=-1/3": 48,
+    "3 | Q=2/3": 30,
+    "3bar | Q=-2/3": 30,
+    "3bar | Q=1/3": 48,
+    "3bar | Q=4/3": 3,
+    "8 | Q=0": 6
+   }
+  },
+  "square 4": {
+   "charge Q": {
+    "-2": 10,
+    "-5/3": 48,
+    "-4/3": 123,
+    "-1": 176,
+    "-2/3": 270,
+    "-1/3": 288,
+    "0": 330,
+    "1/3": 288,
+    "2/3": 270,
+    "1": 176,
+    "4/3": 123,
+    "5/3": 48,
+    "2": 10
+   },
+   "colour size (the smallest colour multiplet holding the weight)": {
+    "1": 270,
+    "3": 648,
+    "3bar": 648,
+    "6": 81,
+    "6bar": 81,
+    "8": 432
+   },
+   "weak2 (twice T3)": {
+    "-2": 126,
+    "-1": 576,
+    "0": 756,
+    "1": 576,
+    "2": 126
+   },
+   "hypercharge Y": {
+    "-5/3": 3,
+    "-3/2": 10,
+    "-4/3": 30,
+    "-7/6": 60,
+    "-1": 70,
+    "-5/6": 126,
+    "-2/3": 135,
+    "-1/2": 170,
+    "-1/3": 165,
+    "-1/6": 210,
+    "0": 202,
+    "1/6": 210,
+    "1/3": 165,
+    "1/2": 170,
+    "2/3": 135,
+    "5/6": 126,
+    "1": 70,
+    "7/6": 60,
+    "4/3": 30,
+    "3/2": 10,
+    "5/3": 3
+   },
+   "hub level": {
+    "-10": 3,
+    "-9": 10,
+    "-8": 30,
+    "-7": 60,
+    "-6": 70,
+    "-5": 126,
+    "-4": 135,
+    "-3": 170,
+    "-2": 165,
+    "-1": 210,
+    "0": 202,
+    "1": 210,
+    "2": 165,
+    "3": 170,
+    "4": 135,
+    "5": 126,
+    "6": 70,
+    "7": 60,
+    "8": 30,
+    "9": 10,
+    "10": 3
+   },
+   "colour size x charge": {
+    "1 | Q=-2": 10,
+    "1 | Q=-1": 80,
+    "1 | Q=0": 90,
+    "1 | Q=1": 80,
+    "1 | Q=2": 10,
+    "3 | Q=-4/3": 120,
+    "3 | Q=-1/3": 240,
+    "3 | Q=2/3": 240,
+    "3 | Q=5/3": 48,
+    "3bar | Q=-5/3": 48,
+    "3bar | Q=-2/3": 240,
+    "3bar | Q=1/3": 240,
+    "3bar | Q=4/3": 120,
+    "6 | Q=-2/3": 30,
+    "6 | Q=1/3": 48,
+    "6 | Q=4/3": 3,
+    "6bar | Q=-4/3": 3,
+    "6bar | Q=-1/3": 48,
+    "6bar | Q=2/3": 30,
+    "8 | Q=-1": 96,
+    "8 | Q=0": 240,
+    "8 | Q=1": 96
+   }
+  },
+  "square 6": {
+   "charge Q": {
+    "-8/3": 3,
+    "-7/3": 48,
+    "-2": 140,
+    "-5/3": 288,
+    "-4/3": 396,
+    "-1": 640,
+    "-2/3": 636,
+    "-1/3": 816,
+    "0": 786,
+    "1/3": 816,
+    "2/3": 636,
+    "1": 640,
+    "4/3": 396,
+    "5/3": 288,
+    "2": 140,
+    "7/3": 48,
+    "8/3": 3
+   },
+   "colour size (the smallest colour multiplet holding the weight)": {
+    "1": 720,
+    "10": 3,
+    "10bar": 3,
+    "15": 162,
+    "15'": 162,
+    "3": 1377,
+    "3bar": 1377,
+    "6": 648,
+    "6bar": 648,
+    "8": 1620
+   },
+   "weak2 (twice T3)": {
+    "-3": 56,
+    "-2": 756,
+    "-1": 1512,
+    "0": 2072,
+    "1": 1512,
+    "2": 756,
+    "3": 56
+   },
+   "hypercharge Y": {
+    "-2": 10,
+    "-11/6": 30,
+    "-5/3": 69,
+    "-3/2": 120,
+    "-4/3": 165,
+    "-7/6": 210,
+    "-1": 330,
+    "-5/6": 318,
+    "-2/3": 420,
+    "-1/2": 440,
+    "-1/3": 525,
+    "-1/6": 450,
+    "0": 546,
+    "1/6": 450,
+    "1/3": 525,
+    "1/2": 440,
+    "2/3": 420,
+    "5/6": 318,
+    "1": 330,
+    "7/6": 210,
+    "4/3": 165,
+    "3/2": 120,
+    "5/3": 69,
+    "11/6": 30,
+    "2": 10
+   },
+   "hub level": {
+    "-12": 10,
+    "-11": 30,
+    "-10": 69,
+    "-9": 120,
+    "-8": 165,
+    "-7": 210,
+    "-6": 330,
+    "-5": 318,
+    "-4": 420,
+    "-3": 440,
+    "-2": 525,
+    "-1": 450,
+    "0": 546,
+    "1": 450,
+    "2": 525,
+    "3": 440,
+    "4": 420,
+    "5": 318,
+    "6": 330,
+    "7": 210,
+    "8": 165,
+    "9": 120,
+    "10": 69,
+    "11": 30,
+    "12": 10
+   },
+   "colour size x charge": {
+    "1 | Q=-2": 80,
+    "1 | Q=-1": 160,
+    "1 | Q=0": 240,
+    "1 | Q=1": 160,
+    "1 | Q=2": 80,
+    "10 | Q=0": 3,
+    "10bar | Q=0": 3,
+    "15 | Q=-4/3": 6,
+    "15 | Q=-1/3": 96,
+    "15 | Q=2/3": 60,
+    "15' | Q=-2/3": 60,
+    "15' | Q=1/3": 96,
+    "15' | Q=4/3": 6,
+    "3 | Q=-7/3": 48,
+    "3 | Q=-4/3": 270,
+    "3 | Q=-1/3": 480,
+    "3 | Q=2/3": 336,
+    "3 | Q=5/3": 240,
+    "3 | Q=8/3": 3,
+    "3bar | Q=-8/3": 3,
+    "3bar | Q=-5/3": 240,
+    "3bar | Q=-2/3": 336,
+    "3bar | Q=1/3": 480,
+    "3bar | Q=4/3": 270,
+    "3bar | Q=7/3": 48,
+    "6 | Q=-5/3": 48,
+    "6 | Q=-2/3": 240,
+    "6 | Q=1/3": 240,
+    "6 | Q=4/3": 120,
+    "6bar | Q=-4/3": 120,
+    "6bar | Q=-1/3": 240,
+    "6bar | Q=2/3": 240,
+    "6bar | Q=5/3": 48,
+    "8 | Q=-2": 60,
+    "8 | Q=-1": 480,
+    "8 | Q=0": 540,
+    "8 | Q=1": 480,
+    "8 | Q=2": 60
+   }
+  },
+  "square 8": {
+   "charge Q": {
+    "-3": 16,
+    "-8/3": 123,
+    "-7/3": 288,
+    "-2": 592,
+    "-5/3": 816,
+    "-4/3": 1230,
+    "-1": 1296,
+    "-2/3": 1776,
+    "-1/3": 1680,
+    "0": 1886,
+    "1/3": 1680,
+    "2/3": 1776,
+    "1": 1296,
+    "4/3": 1230,
+    "5/3": 816,
+    "2": 592,
+    "7/3": 288,
+    "8/3": 123,
+    "3": 16
+   },
+   "colour size (the smallest colour multiplet holding the weight)": {
+    "1": 936,
+    "10": 216,
+    "10bar": 216,
+    "15": 1296,
+    "15'": 1296,
+    "27": 6,
+    "3": 3240,
+    "3bar": 3240,
+    "6": 1377,
+    "6bar": 1377,
+    "8": 4320
+   },
+   "weak2 (twice T3)": {
+    "-4": 1,
+    "-3": 576,
+    "-2": 2072,
+    "-1": 4032,
+    "0": 4158,
+    "1": 4032,
+    "2": 2072,
+    "3": 576,
+    "4": 1
+   },
+   "hypercharge Y": {
+    "-5/2": 2,
+    "-7/3": 15,
+    "-13/6": 60,
+    "-2": 105,
+    "-11/6": 210,
+    "-5/3": 282,
+    "-3/2": 430,
+    "-4/3": 525,
+    "-7/6": 690,
+    "-1": 710,
+    "-5/6": 906,
+    "-2/3": 930,
+    "-1/2": 1080,
+    "-1/3": 1065,
+    "-1/6": 1230,
+    "0": 1040,
+    "1/6": 1230,
+    "1/3": 1065,
+    "1/2": 1080,
+    "2/3": 930,
+    "5/6": 906,
+    "1": 710,
+    "7/6": 690,
+    "4/3": 525,
+    "3/2": 430,
+    "5/3": 282,
+    "11/6": 210,
+    "2": 105,
+    "13/6": 60,
+    "7/3": 15,
+    "5/2": 2
+   },
+   "hub level": {
+    "-15": 2,
+    "-14": 15,
+    "-13": 60,
+    "-12": 105,
+    "-11": 210,
+    "-10": 282,
+    "-9": 430,
+    "-8": 525,
+    "-7": 690,
+    "-6": 710,
+    "-5": 906,
+    "-4": 930,
+    "-3": 1080,
+    "-2": 1065,
+    "-1": 1230,
+    "0": 1040,
+    "1": 1230,
+    "2": 1065,
+    "3": 1080,
+    "4": 930,
+    "5": 906,
+    "6": 710,
+    "7": 690,
+    "8": 525,
+    "9": 430,
+    "10": 282,
+    "11": 210,
+    "12": 105,
+    "13": 60,
+    "14": 15,
+    "15": 2
+   },
+   "colour size x charge": {
+    "1 | Q=-3": 16,
+    "1 | Q=-2": 112,
+    "1 | Q=-1": 240,
+    "1 | Q=0": 200,
+    "1 | Q=1": 240,
+    "1 | Q=2": 112,
+    "1 | Q=3": 16,
+    "10 | Q=-1": 48,
+    "10 | Q=0": 120,
+    "10 | Q=1": 48,
+    "10bar | Q=-1": 48,
+    "10bar | Q=0": 120,
+    "10bar | Q=1": 48,
+    "15 | Q=-4/3": 240,
+    "15 | Q=-1/3": 480,
+    "15 | Q=2/3": 480,
+    "15 | Q=5/3": 96,
+    "15' | Q=-5/3": 96,
+    "15' | Q=-2/3": 480,
+    "15' | Q=1/3": 480,
+    "15' | Q=4/3": 240,
+    "27 | Q=0": 6,
+    "3 | Q=-7/3": 240,
+    "3 | Q=-4/3": 720,
+    "3 | Q=-1/3": 720,
+    "3 | Q=2/3": 960,
+    "3 | Q=5/3": 480,
+    "3 | Q=8/3": 120,
+    "3bar | Q=-8/3": 120,
+    "3bar | Q=-5/3": 480,
+    "3bar | Q=-2/3": 960,
+    "3bar | Q=1/3": 720,
+    "3bar | Q=4/3": 720,
+    "3bar | Q=7/3": 240,
+    "6 | Q=-8/3": 3,
+    "6 | Q=-5/3": 240,
+    "6 | Q=-2/3": 336,
+    "6 | Q=1/3": 480,
+    "6 | Q=4/3": 270,
+    "6 | Q=7/3": 48,
+    "6bar | Q=-7/3": 48,
+    "6bar | Q=-4/3": 270,
+    "6bar | Q=-1/3": 480,
+    "6bar | Q=2/3": 336,
+    "6bar | Q=5/3": 240,
+    "6bar | Q=8/3": 3,
+    "8 | Q=-2": 480,
+    "8 | Q=-1": 960,
+    "8 | Q=0": 1440,
+    "8 | Q=1": 960,
+    "8 | Q=2": 480
+   }
+  }
+ },
+ "Q12_new_kinds": {
+  "charge Q": {
+   "in_roots": [
+    "0",
+    "1",
+    "-1",
+    "1/3",
+    "2/3",
+    "4/3",
+    "-1/3",
+    "-2/3",
+    "-4/3"
+   ],
+   "new_in_square_4": [
+    "2",
+    "-2",
+    "5/3",
+    "-5/3"
+   ],
+   "new_in_square_6": [
+    "2",
+    "-2",
+    "5/3",
+    "7/3",
+    "8/3",
+    "-5/3",
+    "-7/3",
+    "-8/3"
+   ],
+   "new_in_square_8": [
+    "2",
+    "3",
+    "-2",
+    "-3",
+    "5/3",
+    "7/3",
+    "8/3",
+    "-5/3",
+    "-7/3",
+    "-8/3"
+   ]
+  },
+  "colour size (the smallest colour multiplet holding the weight)": {
+   "in_roots": [
+    "1",
+    "3",
+    "8",
+    "3bar"
+   ],
+   "new_in_square_4": [
+    "6",
+    "6bar"
+   ],
+   "new_in_square_6": [
+    "6",
+    "10",
+    "15",
+    "15'",
+    "6bar",
+    "10bar"
+   ],
+   "new_in_square_8": [
+    "6",
+    "10",
+    "15",
+    "27",
+    "15'",
+    "6bar",
+    "10bar"
+   ]
+  },
+  "weak2 (twice T3)": {
+   "in_roots": [
+    "0",
+    "1",
+    "2",
+    "-1",
+    "-2"
+   ],
+   "new_in_square_4": [],
+   "new_in_square_6": [
+    "3",
+    "-3"
+   ],
+   "new_in_square_8": [
+    "3",
+    "4",
+    "-3",
+    "-4"
+   ]
+  },
+  "hypercharge Y": {
+   "in_roots": [
+    "0",
+    "1",
+    "-1",
+    "1/2",
+    "1/3",
+    "1/6",
+    "2/3",
+    "5/6",
+    "-1/2",
+    "-1/3",
+    "-1/6",
+    "-2/3",
+    "-5/6"
+   ],
+   "new_in_square_4": [
+    "3/2",
+    "4/3",
+    "5/3",
+    "7/6",
+    "-3/2",
+    "-4/3",
+    "-5/3",
+    "-7/6"
+   ],
+   "new_in_square_6": [
+    "2",
+    "-2",
+    "3/2",
+    "4/3",
+    "5/3",
+    "7/6",
+    "-3/2",
+    "-4/3",
+    "-5/3",
+    "-7/6",
+    "11/6",
+    "-11/6"
+   ],
+   "new_in_square_8": [
+    "2",
+    "-2",
+    "3/2",
+    "4/3",
+    "5/2",
+    "5/3",
+    "7/3",
+    "7/6",
+    "-3/2",
+    "-4/3",
+    "-5/2",
+    "-5/3",
+    "-7/3",
+    "-7/6",
+    "11/6",
+    "13/6",
+    "-11/6",
+    "-13/6"
+   ]
+  },
+  "hub level": {
+   "in_roots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    -1,
+    -2,
+    -3,
+    -4,
+    -5,
+    -6
+   ],
+   "new_in_square_4": [
+    7,
+    8,
+    9,
+    -7,
+    -8,
+    -9,
+    10,
+    -10
+   ],
+   "new_in_square_6": [
+    7,
+    8,
+    9,
+    -7,
+    -8,
+    -9,
+    10,
+    11,
+    12,
+    -10,
+    -11,
+    -12
+   ],
+   "new_in_square_8": [
+    7,
+    8,
+    9,
+    -7,
+    -8,
+    -9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    -10,
+    -11,
+    -12,
+    -13,
+    -14,
+    -15
+   ]
+  },
+  "colour size x charge (pairs)": {
+   "new_in_square_4": [
+    "1 | Q=-2",
+    "1 | Q=2",
+    "3 | Q=5/3",
+    "3bar | Q=-5/3",
+    "6 | Q=-2/3",
+    "6 | Q=1/3",
+    "6 | Q=4/3",
+    "6bar | Q=-1/3",
+    "6bar | Q=-4/3",
+    "6bar | Q=2/3",
+    "8 | Q=-1",
+    "8 | Q=1"
+   ],
+   "new_in_square_6": [
+    "1 | Q=-2",
+    "1 | Q=2",
+    "10 | Q=0",
+    "10bar | Q=0",
+    "15 | Q=-1/3",
+    "15 | Q=-4/3",
+    "15 | Q=2/3",
+    "15' | Q=-2/3",
+    "15' | Q=1/3",
+    "15' | Q=4/3",
+    "3 | Q=-7/3",
+    "3 | Q=5/3",
+    "3 | Q=8/3",
+    "3bar | Q=-5/3",
+    "3bar | Q=-8/3",
+    "3bar | Q=7/3",
+    "6 | Q=-2/3",
+    "6 | Q=-5/3",
+    "6 | Q=1/3",
+    "6 | Q=4/3",
+    "6bar | Q=-1/3",
+    "6bar | Q=-4/3",
+    "6bar | Q=2/3",
+    "6bar | Q=5/3",
+    "8 | Q=-1",
+    "8 | Q=-2",
+    "8 | Q=1",
+    "8 | Q=2"
+   ],
+   "new_in_square_8": [
+    "1 | Q=-2",
+    "1 | Q=-3",
+    "1 | Q=2",
+    "1 | Q=3",
+    "10 | Q=-1",
+    "10 | Q=0",
+    "10 | Q=1",
+    "10bar | Q=-1",
+    "10bar | Q=0",
+    "10bar | Q=1",
+    "15 | Q=-1/3",
+    "15 | Q=-4/3",
+    "15 | Q=2/3",
+    "15 | Q=5/3",
+    "15' | Q=-2/3",
+    "15' | Q=-5/3",
+    "15' | Q=1/3",
+    "15' | Q=4/3",
+    "27 | Q=0",
+    "3 | Q=-7/3",
+    "3 | Q=5/3",
+    "3 | Q=8/3",
+    "3bar | Q=-5/3",
+    "3bar | Q=-8/3",
+    "3bar | Q=7/3",
+    "6 | Q=-2/3",
+    "6 | Q=-5/3",
+    "6 | Q=-8/3",
+    "6 | Q=1/3",
+    "6 | Q=4/3",
+    "6 | Q=7/3",
+    "6bar | Q=-1/3",
+    "6bar | Q=-4/3",
+    "6bar | Q=-7/3",
+    "6bar | Q=2/3",
+    "6bar | Q=5/3",
+    "6bar | Q=8/3",
+    "8 | Q=-1",
+    "8 | Q=-2",
+    "8 | Q=1",
+    "8 | Q=2"
+   ]
+  }
+ },
+ "Q12_triples_on_nodes_678_distinct": {
+  "2": 27,
+  "4": 65,
+  "6": 137,
+  "8": 181
+ },
+ "Q12_addresses": {
+  "roots": {
+   "class (k on forces, k on room) -> count": {
+    "(0, 0)": 40,
+    "(1, 3)": 50,
+    "(2, 1)": 50,
+    "(3, 4)": 50,
+    "(4, 2)": 50
+   },
+   "distinct shapes of the forces five (sorted integer parts)": 6,
+   "distinct shapes of the room five": 6,
+   "largest wire entry forces/room": [
+    1,
+    1
+   ],
+   "forces shapes (first 8 by count)": [
+    [
+     [
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     50
+    ],
+    [
+     [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     50
+    ],
+    [
+     [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     50
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     50
+    ],
+    [
+     [
+      -1,
+      0,
+      0,
+      0,
+      1
+     ],
+     20
+    ],
+    [
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     20
+    ]
+   ]
+  },
+  "square 4": {
+   "class (k on forces, k on room) -> count": {
+    "(0, 0)": 460,
+    "(1, 3)": 425,
+    "(2, 1)": 425,
+    "(3, 4)": 425,
+    "(4, 2)": 425
+   },
+   "distinct shapes of the forces five (sorted integer parts)": 13,
+   "distinct shapes of the room five": 13,
+   "largest wire entry forces/room": [
+    2,
+    2
+   ],
+   "forces shapes (first 8 by count)": [
+    [
+     [
+      -1,
+      0,
+      0,
+      0,
+      1
+     ],
+     400
+    ],
+    [
+     [
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     300
+    ],
+    [
+     [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     300
+    ],
+    [
+     [
+      0,
+      0,
+      1,
+      1,
+      2
+     ],
+     300
+    ],
+    [
+     [
+      -1,
+      0,
+      0,
+      1,
+      1
+     ],
+     300
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     125
+    ],
+    [
+     [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     125
+    ],
+    [
+     [
+      -1,
+      0,
+      1,
+      1,
+      1
+     ],
+     100
+    ]
+   ]
+  },
+  "square 6": {
+   "class (k on forces, k on room) -> count": {
+    "(0, 0)": 1320,
+    "(1, 3)": 1350,
+    "(2, 1)": 1350,
+    "(3, 4)": 1350,
+    "(4, 2)": 1350
+   },
+   "distinct shapes of the forces five (sorted integer parts)": 21,
+   "distinct shapes of the room five": 21,
+   "largest wire entry forces/room": [
+    2,
+    2
+   ],
+   "forces shapes (first 8 by count)": [
+    [
+     [
+      0,
+      0,
+      1,
+      1,
+      2
+     ],
+     750
+    ],
+    [
+     [
+      -1,
+      0,
+      0,
+      1,
+      1
+     ],
+     750
+    ],
+    [
+     [
+      0,
+      0,
+      0,
+      1,
+      2
+     ],
+     600
+    ],
+    [
+     [
+      -1,
+      -1,
+      0,
+      1,
+      1
+     ],
+     600
+    ],
+    [
+     [
+      -1,
+      0,
+      0,
+      0,
+      1
+     ],
+     600
+    ],
+    [
+     [
+      -1,
+      0,
+      1,
+      1,
+      1
+     ],
+     600
+    ],
+    [
+     [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     300
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     300
+    ]
+   ]
+  },
+  "square 8": {
+   "class (k on forces, k on room) -> count": {
+    "(0, 0)": 3420,
+    "(1, 3)": 3525,
+    "(2, 1)": 3525,
+    "(3, 4)": 3525,
+    "(4, 2)": 3525
+   },
+   "distinct shapes of the forces five (sorted integer parts)": 32,
+   "distinct shapes of the room five": 32,
+   "largest wire entry forces/room": [
+    3,
+    3
+   ],
+   "forces shapes (first 8 by count)": [
+    [
+     [
+      0,
+      0,
+      1,
+      1,
+      2
+     ],
+     1800
+    ],
+    [
+     [
+      -1,
+      0,
+      0,
+      1,
+      1
+     ],
+     1800
+    ],
+    [
+     [
+      -1,
+      0,
+      1,
+      1,
+      2
+     ],
+     1800
+    ],
+    [
+     [
+      -1,
+      0,
+      0,
+      1,
+      2
+     ],
+     1800
+    ],
+    [
+     [
+      -1,
+      0,
+      0,
+      0,
+      1
+     ],
+     1200
+    ],
+    [
+     [
+      -1,
+      -1,
+      0,
+      1,
+      1
+     ],
+     900
+    ],
+    [
+     [
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     800
+    ],
+    [
+     [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     800
+    ]
+   ]
+  }
+ },
+ "Q12_square4_as_pairs_of_roots_unordered_pairs_by_colour_sizes_and_charges": {
+  "('3', '3bar') | Q=('-1/3', '1/3')": 1200,
+  "('1', '3') | Q=('-1/3', '0')": 960,
+  "('1', '3bar') | Q=('0', '1/3')": 960,
+  "('1', '3') | Q=('0', '2/3')": 720,
+  "('1', '3bar') | Q=('-2/3', '0')": 720,
+  "('3', '3') | Q=('-1/3', '2/3')": 720,
+  "('3', '3bar') | Q=('-1/3', '-2/3')": 720,
+  "('3', '3bar') | Q=('1/3', '2/3')": 720,
+  "('3bar', '3bar') | Q=('-2/3', '1/3')": 720,
+  "('3', '3') | Q=('-1/3', '-1/3')": 600,
+  "('3bar', '3bar') | Q=('1/3', '1/3')": 600,
+  "('3', '3bar') | Q=('-2/3', '2/3')": 510,
+  "('1', '3') | Q=('-1', '-1/3')": 480,
+  "('1', '3') | Q=('-1/3', '1')": 480,
+  "('1', '3bar') | Q=('-1', '1/3')": 480,
+  "('1', '3bar') | Q=('1', '1/3')": 480,
+  "('1', '1') | Q=('-1', '0')": 320,
+  "('1', '1') | Q=('0', '1')": 320,
+  "('1', '1') | Q=('0', '0')": 280,
+  "('3', '3') | Q=('2/3', '2/3')": 255,
+  "('3bar', '3bar') | Q=('-2/3', '-2/3')": 255,
+  "('1', '3') | Q=('-1', '2/3')": 240,
+  "('1', '3') | Q=('1', '2/3')": 240,
+  "('1', '3bar') | Q=('-1', '-2/3')": 240,
+  "('1', '3bar') | Q=('-2/3', '1')": 240,
+  "('1', '8') | Q=('0', '0')": 240,
+  "('1', '3') | Q=('-4/3', '0')": 120,
+  "('1', '3bar') | Q=('0', '4/3')": 120,
+  "('1', '8') | Q=('-1', '0')": 96,
+  "('1', '8') | Q=('0', '1')": 96,
+  "('3', '3') | Q=('-1/3', '-4/3')": 96,
+  "('3', '3bar') | Q=('-1/3', '4/3')": 96,
+  "('3', '3bar') | Q=('-4/3', '1/3')": 96,
+  "('3', '8') | Q=('-1/3', '0')": 96,
+  "('3bar', '3bar') | Q=('1/3', '4/3')": 96,
+  "('3bar', '8') | Q=('0', '1/3')": 96,
+  "('1', '1') | Q=('-1', '1')": 80,
+  "('3', '8') | Q=('0', '2/3')": 60,
+  "('3bar', '8') | Q=('-2/3', '0')": 60,
+  "('1', '1') | Q=('-1', '-1')": 40,
+  "('1', '1') | Q=('1', '1')": 40,
+  "('3', '3') | Q=('-4/3', '2/3')": 30,
+  "('3', '3bar') | Q=('-2/3', '-4/3')": 30,
+  "('3', '3bar') | Q=('2/3', '4/3')": 30,
+  "('3bar', '3bar') | Q=('-2/3', '4/3')": 30,
+  "('3', '8') | Q=('-4/3', '0')": 6,
+  "('3bar', '8') | Q=('0', '4/3')": 6
+ },
+ "Q12_square4_pairs_total": 15120,
+ "Q12_examples": {
+  "q2": {
+   "vector": [
+    -2,
+    -2,
+    -4,
+    -6,
+    -4,
+    -3,
+    -2,
+    -1
+   ],
+   "roots": [
+    [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -2,
+     -3,
+     -4,
+     -6,
+     -4,
+     -3,
+     -2,
+     -1
+    ]
+   ]
+  },
+  "six": {
+   "vector": [
+    -2,
+    -2,
+    -4,
+    -4,
+    -4,
+    -3,
+    -2,
+    -1
+   ],
+   "roots": [
+    [
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -1,
+     -2,
+     -3,
+     -4,
+     -4,
+     -3,
+     -2,
+     -1
+    ]
+   ],
+   "colour_weight": [
+    0,
+    -2
+   ]
+  }
+ },
+ "Q12_web_counts_by_level_and_frame": {
+  "level 0 frame -2": {
+   "E8 part square": 2,
+   "roots": 240,
+   "formula": 240
+  },
+  "level 0 frame -1": {
+   "E8 part square": 2,
+   "roots": 240,
+   "formula": 240
+  },
+  "level 0 frame 0": {
+   "E8 part square": 2,
+   "roots": 240,
+   "formula": 240
+  },
+  "level 0 frame 1": {
+   "E8 part square": 2,
+   "roots": 240,
+   "formula": 240
+  },
+  "level 0 frame 2": {
+   "E8 part square": 2,
+   "roots": 240,
+   "formula": 240
+  },
+  "level 0 frame 3": {
+   "E8 part square": 2,
+   "roots": 240,
+   "formula": 240
+  },
+  "level 1 frame -2": {
+   "E8 part square": -2,
+   "roots": 0,
+   "formula": 0
+  },
+  "level 1 frame -1": {
+   "E8 part square": 0,
+   "roots": 1,
+   "formula": 1
+  },
+  "level 1 frame 0": {
+   "E8 part square": 2,
+   "roots": 240,
+   "formula": 240
+  },
+  "level 1 frame 1": {
+   "E8 part square": 4,
+   "roots": 2160,
+   "formula": 2160
+  },
+  "level 1 frame 2": {
+   "E8 part square": 6,
+   "roots": 6720,
+   "formula": 6720
+  },
+  "level 1 frame 3": {
+   "E8 part square": 8,
+   "roots": 17520,
+   "formula": 17520
+  },
+  "level 2 frame -2": {
+   "E8 part square": -6,
+   "roots": 0,
+   "formula": 0
+  },
+  "level 2 frame -1": {
+   "E8 part square": -2,
+   "roots": 0,
+   "formula": 0
+  },
+  "level 2 frame 0": {
+   "E8 part square": 2,
+   "roots": 240,
+   "formula": 240
+  },
+  "level 2 frame 1": {
+   "E8 part square": 6,
+   "roots": 6720,
+   "formula": 6720
+  },
+  "level 2 frame 2": {
+   "E8 part square": 10,
+   "roots": null,
+   "formula": 30240
+  },
+  "level 2 frame 3": {
+   "E8 part square": 14,
+   "roots": null,
+   "formula": 82560
+  },
+  "level 3 frame -2": {
+   "E8 part square": -10,
+   "roots": 0,
+   "formula": 0
+  },
+  "level 3 frame -1": {
+   "E8 part square": -4,
+   "roots": 0,
+   "formula": 0
+  },
+  "level 3 frame 0": {
+   "E8 part square": 2,
+   "roots": 240,
+   "formula": 240
+  },
+  "level 3 frame 1": {
+   "E8 part square": 8,
+   "roots": 17520,
+   "formula": 17520
+  },
+  "level 3 frame 2": {
+   "E8 part square": 14,
+   "roots": null,
+   "formula": 82560
+  },
+  "level 3 frame 3": {
+   "E8 part square": 20,
+   "roots": null,
+   "formula": 272160
+  }
+ },
+ "Q12_between_frames": {
+  "level 1 frame 0 (240) = the mirror in the tenth root of the 240 at level 0 frame 1": true,
+  "each level 0 root at frame n pairs 0 with the null direction (a frame line); each level 1 root pairs -1; level l pairs -l": true,
+  "tenth root = the level 1 frame -1 root: its sum with a frame-1 root (alpha, 1, 0) is the level 1 frame 0 root (alpha, 0, 1)": true,
+  "pairings of one level-1 frame-0 root with the 240 at level 0 frame n": {
+   "frame -2": {
+    "0": 1,
+    "1": 56,
+    "2": 126,
+    "3": 56,
+    "4": 1
+   },
+   "frame -1": {
+    "-1": 1,
+    "0": 56,
+    "1": 126,
+    "2": 56,
+    "3": 1
+   },
+   "frame 0": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   },
+   "frame 1": {
+    "-3": 1,
+    "-2": 56,
+    "-1": 126,
+    "0": 56,
+    "1": 1
+   },
+   "frame 2": {
+    "-4": 1,
+    "-3": 56,
+    "-2": 126,
+    "-1": 56,
+    "0": 1
+   },
+   "frame 3": {
+    "-5": 1,
+    "-4": 56,
+    "-3": 126,
+    "-2": 56,
+    "-1": 1
+   }
+  },
+  "pairs (root at frame n, root at frame n+1) whose half-sum has whole E8 part": 480,
+  "of them with whole frame (2n+1 even)": 0,
+  "reading": "the frame of a web vector is a whole number; the half-sum of two vectors at neighbouring frames has frame n + 1/2 and is never a lattice vector",
+  "sum of a root at frame n and a root at frame n+1 (level 0): length 4+2(a,b) by pairing (a,b): number of ordered pairs": {
+   "-2": 240,
+   "-1": 13440,
+   "0": 30240,
+   "1": 13440,
+   "2": 240
+  }
+ },
+ "Q12_level1_is_tenth_root_plus_level0_vector": "by the form: (x, a, 1) = (x, a+1, 0) + (0, -1, 1); the level-0 vector (x, a+1, 0) has length N(x) and is a sum of two (square 4) or two/three (square 6) level-0 roots at any frames adding to a+1",
+ "Q10_scan_twenty_ten_pairs_by_group_sizes_of_equal_moves": {
+  "None | group sizes (4, 6)": 100,
+  "None | group sizes (1, 3, 6)": 100,
+  "None | group sizes (10,)": 20,
+  "None | group sizes (3, 3, 4)": 20
+ },
+ "Q10_scan_carriers_by_group_sizes_of_equal_moves": {
+  "None | group sizes (1, 2, 3)": 84,
+  "None | group sizes (3, 3)": 64,
+  "None | group sizes (6,)": 40,
+  "None | group sizes (2, 4)": 20,
+  "None | group sizes (2, 2, 2)": 20,
+  "None | group sizes (1, 1, 2, 2)": 6,
+  "None | group sizes (1, 1, 1, 3)": 4,
+  "None | group sizes (1, 1, 4)": 2
+ },
+ "Q10_no_room_wires_single_out_a_pair": {
+  "tested_room_wire_vectors (entries -6..6 on places 1..4)": 25831,
+  "singling_out_one_pair_of_places_1_to_4": 0,
+  "by hand": "if c_j+c_k is alike on five of the six pairs then the five equations force all c alike among places 1..4 (c_1+c_2=c_1+c_3=c_1+c_4 gives c_2=c_3=c_4, then c_1+c_2=c_2+c_3 gives c_1=c_3), so the sixth pair is alike too"
+ },
+ "Q11_table_atlas_exchange": {
+  "the day (beta)": {
+   "the direction": {
+    "ten_wires": {
+     "forces": [
+      "-3",
+      "-1",
+      "1",
+      "0",
+      "3"
+     ],
+     "room": [
+      "-2",
+      "-1",
+      "0",
+      "1",
+      "2"
+     ]
+    },
+    "length_squared": "30",
+    "is_E8_lattice_vector": true,
+    "dynkin_labels": [
+     "-2",
+     "-3",
+     "-2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ]
+   },
+   "g (room to forces by the atlas table; forces slot i to place i)": {
+    "ten_wires": {
+     "forces": [
+      "-1",
+      "0",
+      "1",
+      "-2",
+      "2"
+     ],
+     "room": [
+      "-3",
+      "-1",
+      "1",
+      "0",
+      "3"
+     ]
+    },
+    "length_squared": "30",
+    "is_E8_lattice_vector": true,
+    "dynkin_labels": [
+     "-1",
+     "-4",
+     "-1",
+     "3",
+     "-3",
+     "2",
+     "2",
+     "-1"
+    ]
+   },
+   "g inverse (forces to room by the atlas table)": {
+    "ten_wires": {
+     "forces": [
+      "-2",
+      "-1",
+      "0",
+      "1",
+      "2"
+     ],
+     "room": [
+      "-3",
+      "-1",
+      "1",
+      "3",
+      "0"
+     ]
+    },
+    "length_squared": "30",
+    "is_E8_lattice_vector": true,
+    "dynkin_labels": [
+     "-1",
+     "-1",
+     "-1",
+     "-1",
+     "0",
+     "2",
+     "2",
+     "2"
+    ]
+   },
+   "swap through the table (both fives exchanged by place j <-> slot rho(j), minus sign)": {
+    "ten_wires": {
+     "forces": [
+      "-1",
+      "0",
+      "1",
+      "-2",
+      "2"
+     ],
+     "room": [
+      "-3",
+      "-1",
+      "1",
+      "3",
+      "0"
+     ]
+    },
+    "length_squared": "30",
+    "is_E8_lattice_vector": true,
+    "dynkin_labels": [
+     "-1",
+     "-4",
+     "-1",
+     "3",
+     "-3",
+     "2",
+     "2",
+     "2"
+    ]
+   }
+  },
+  "the hub (omega 4)": {
+   "the direction": {
+    "ten_wires": {
+     "forces": [
+      "2/5",
+      "2/5",
+      "2/5",
+      "-3/5",
+      "-3/5"
+     ],
+     "room": [
+      "6/5",
+      "6/5",
+      "6/5",
+      "6/5",
+      "-24/5"
+     ]
+    },
+    "length_squared": "30",
+    "is_E8_lattice_vector": true,
+    "dynkin_labels": [
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   "g (room to forces by the atlas table; forces slot i to place i)": {
+    "ten_wires": {
+     "forces": [
+      "-6/5",
+      "-6/5",
+      "-6/5",
+      "24/5",
+      "-6/5"
+     ],
+     "room": [
+      "2/5",
+      "2/5",
+      "2/5",
+      "-3/5",
+      "-3/5"
+     ]
+    },
+    "length_squared": "30",
+    "is_E8_lattice_vector": true,
+    "dynkin_labels": [
+     "0",
+     "6",
+     "0",
+     "-6",
+     "4",
+     "0",
+     "0",
+     "-1"
+    ]
+   },
+   "g inverse (forces to room by the atlas table)": {
+    "ten_wires": {
+     "forces": [
+      "6/5",
+      "6/5",
+      "6/5",
+      "6/5",
+      "-24/5"
+     ],
+     "room": [
+      "3/5",
+      "-2/5",
+      "-2/5",
+      "-2/5",
+      "3/5"
+     ]
+    },
+    "length_squared": "30",
+    "is_E8_lattice_vector": true,
+    "dynkin_labels": [
+     "0",
+     "6",
+     "0",
+     "0",
+     "-3",
+     "-1",
+     "0",
+     "0"
+    ]
+   },
+   "swap through the table (both fives exchanged by place j <-> slot rho(j), minus sign)": {
+    "ten_wires": {
+     "forces": [
+      "-6/5",
+      "-6/5",
+      "-6/5",
+      "24/5",
+      "-6/5"
+     ],
+     "room": [
+      "3/5",
+      "-2/5",
+      "-2/5",
+      "-2/5",
+      "3/5"
+     ]
+    },
+    "length_squared": "30",
+    "is_E8_lattice_vector": false,
+    "dynkin_labels": [
+     "0",
+     "6",
+     "0",
+     "-6",
+     "21/5",
+     "-1",
+     "0",
+     "0"
+    ]
+   }
+  },
+  "the charge direction (Q)": {
+   "the direction": {
+    "ten_wires": {
+     "forces": [
+      "-1/3",
+      "-1/3",
+      "-1/3",
+      "1",
+      "0"
+     ],
+     "room": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    "length_squared": "4/3",
+    "is_E8_lattice_vector": false,
+    "dynkin_labels": [
+     "0",
+     "1",
+     "0",
+     "-4/3",
+     "1",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   "g (room to forces by the atlas table; forces slot i to place i)": {
+    "ten_wires": {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "-1/3",
+      "-1/3",
+      "-1/3",
+      "1",
+      "0"
+     ]
+    },
+    "length_squared": "4/3",
+    "is_E8_lattice_vector": false,
+    "dynkin_labels": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "-1/3",
+     "0",
+     "0",
+     "4/3"
+    ]
+   },
+   "g inverse (forces to room by the atlas table)": {
+    "ten_wires": {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "0",
+      "1/3",
+      "1/3",
+      "1/3",
+      "-1"
+     ]
+    },
+    "length_squared": "4/3",
+    "is_E8_lattice_vector": false,
+    "dynkin_labels": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/3",
+     "0",
+     "0"
+    ]
+   },
+   "swap through the table (both fives exchanged by place j <-> slot rho(j), minus sign)": {
+    "ten_wires": {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "0",
+      "1/3",
+      "1/3",
+      "1/3",
+      "-1"
+     ]
+    },
+    "length_squared": "4/3",
+    "is_E8_lattice_vector": false,
+    "dynkin_labels": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/3",
+     "0",
+     "0"
+    ]
+   }
+  },
+  "node 6's direction (omega 6)": {
+   "the direction": {
+    "ten_wires": {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "0",
+      "1",
+      "1",
+      "1",
+      "-3"
+     ]
+    },
+    "length_squared": "12",
+    "is_E8_lattice_vector": true,
+    "dynkin_labels": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ]
+   },
+   "g (room to forces by the atlas table; forces slot i to place i)": {
+    "ten_wires": {
+     "forces": [
+      "-1",
+      "-1",
+      "-1",
+      "3",
+      "0"
+     ],
+     "room": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    "length_squared": "12",
+    "is_E8_lattice_vector": true,
+    "dynkin_labels": [
+     "0",
+     "3",
+     "0",
+     "-4",
+     "3",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   "g inverse (forces to room by the atlas table)": {
+    "ten_wires": {
+     "forces": [
+      "0",
+      "1",
+      "1",
+      "1",
+      "-3"
+     ],
+     "room": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    "length_squared": "12",
+    "is_E8_lattice_vector": true,
+    "dynkin_labels": [
+     "-1",
+     "4",
+     "0",
+     "0",
+     "-2",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   "swap through the table (both fives exchanged by place j <-> slot rho(j), minus sign)": {
+    "ten_wires": {
+     "forces": [
+      "-1",
+      "-1",
+      "-1",
+      "3",
+      "0"
+     ],
+     "room": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    "length_squared": "12",
+    "is_E8_lattice_vector": true,
+    "dynkin_labels": [
+     "0",
+     "3",
+     "0",
+     "-4",
+     "3",
+     "0",
+     "0",
+     "0"
+    ]
+   }
+  },
+  "the hypercharge direction (hyper_A)": {
+   "the direction": {
+    "ten_wires": {
+     "forces": [
+      "-1/3",
+      "-1/3",
+      "-1/3",
+      "1/2",
+      "1/2"
+     ],
+     "room": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    "length_squared": "5/6",
+    "is_E8_lattice_vector": false,
+    "dynkin_labels": [
+     "0",
+     "0",
+     "0",
+     "-5/6",
+     "1",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   "g (room to forces by the atlas table; forces slot i to place i)": {
+    "ten_wires": {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "-1/3",
+      "-1/3",
+      "-1/3",
+      "1/2",
+      "1/2"
+     ]
+    },
+    "length_squared": "5/6",
+    "is_E8_lattice_vector": false,
+    "dynkin_labels": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "-1/3",
+     "0",
+     "0",
+     "5/6"
+    ]
+   },
+   "g inverse (forces to room by the atlas table)": {
+    "ten_wires": {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "-1/2",
+      "1/3",
+      "1/3",
+      "1/3",
+      "-1/2"
+     ]
+    },
+    "length_squared": "5/6",
+    "is_E8_lattice_vector": false,
+    "dynkin_labels": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "-1/2",
+     "5/6",
+     "0",
+     "0"
+    ]
+   },
+   "swap through the table (both fives exchanged by place j <-> slot rho(j), minus sign)": {
+    "ten_wires": {
+     "forces": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room": [
+      "-1/2",
+      "1/3",
+      "1/3",
+      "1/3",
+      "-1/2"
+     ]
+    },
+    "length_squared": "5/6",
+    "is_E8_lattice_vector": false,
+    "dynkin_labels": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "-1/2",
+     "5/6",
+     "0",
+     "0"
+    ]
+   }
+  }
+ },
+ "Q11_atlas_exchange_matrix_rows_g(node_j)": [
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0
+  ],
+  [
+   2,
+   3,
+   4,
+   6,
+   5,
+   4,
+   3,
+   2
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1
+  ],
+  [
+   -1,
+   -1,
+   -2,
+   -3,
+   -3,
+   -2,
+   -1,
+   0
+  ],
+  [
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ "Q11_shapes_over_all_28800_up_to_sign_and_order_of_each_five": {
+  "the day (beta)": {
+   "distinct": 1,
+   "examples": [
+    {
+     "forces_abs_sorted": [
+      "0",
+      "1",
+      "1",
+      "2",
+      "2"
+     ],
+     "room_abs_sorted": [
+      "0",
+      "1",
+      "1",
+      "3",
+      "3"
+     ],
+     "n": 28800
+    }
+   ]
+  },
+  "the hub (omega 4)": {
+   "distinct": 1,
+   "examples": [
+    {
+     "forces_abs_sorted": [
+      "6/5",
+      "6/5",
+      "6/5",
+      "6/5",
+      "24/5"
+     ],
+     "room_abs_sorted": [
+      "2/5",
+      "2/5",
+      "2/5",
+      "3/5",
+      "3/5"
+     ],
+     "n": 28800
+    }
+   ]
+  },
+  "the charge direction (Q)": {
+   "distinct": 1,
+   "examples": [
+    {
+     "forces_abs_sorted": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room_abs_sorted": [
+      "0",
+      "1/3",
+      "1/3",
+      "1/3",
+      "1"
+     ],
+     "n": 28800
+    }
+   ]
+  },
+  "node 6's direction (omega 6)": {
+   "distinct": 1,
+   "examples": [
+    {
+     "forces_abs_sorted": [
+      "0",
+      "1",
+      "1",
+      "1",
+      "3"
+     ],
+     "room_abs_sorted": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "n": 28800
+    }
+   ]
+  },
+  "the hypercharge direction (hyper_A)": {
+   "distinct": 1,
+   "examples": [
+    {
+     "forces_abs_sorted": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "room_abs_sorted": [
+      "1/3",
+      "1/3",
+      "1/3",
+      "1/2",
+      "1/2"
+     ],
+     "n": 28800
+    }
+   ]
+  }
+ },
+ "Q12_full_check": "all 2160 square-4 vectors at (frame 1, level 1) and all 6720 square-6 vectors at (frame 2, level 1) and (frame 1, level 2) have the web length 2 by stack.form"
+}

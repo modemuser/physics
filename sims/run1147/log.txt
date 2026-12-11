@@ -1,0 +1,18 @@
+s = 1: true disagreement -1.21032e-03
+   middle of the link         worst miss of a link 3.81e-03 of itself; disagreement over the true one 1.2041
+   mean of the two ends       worst miss of a link 6.60e-03 of itself; disagreement over the true one -0.5511
+   second difference only     worst miss of a link 3.44e-04 of itself; disagreement over the true one 0.6108
+   full rule, exact slopes    worst miss of a link 2.03e-06 of itself; disagreement over the true one 0.9940
+   full rule, differences     worst miss of a link 7.70e-05 of itself; disagreement over the true one 1.1920
+s = 0.5: true disagreement -7.17173e-05
+   middle of the link         worst miss of a link 9.73e-04 of itself; disagreement over the true one 1.1778
+   mean of the two ends       worst miss of a link 1.68e-03 of itself; disagreement over the true one -0.5757
+   second difference only     worst miss of a link 8.80e-05 of itself; disagreement over the true one 0.5913
+   full rule, exact slopes    worst miss of a link 1.16e-07 of itself; disagreement over the true one 0.9985
+   full rule, differences     worst miss of a link 5.36e-06 of itself; disagreement over the true one 1.0512
+s = 0.25: true disagreement -4.35732e-06
+   middle of the link         worst miss of a link 2.45e-04 of itself; disagreement over the true one 1.1649
+   mean of the two ends       worst miss of a link 4.24e-04 of itself; disagreement over the true one -0.5901
+   second difference only     worst miss of a link 2.23e-05 of itself; disagreement over the true one 0.5794
+   full rule, exact slopes    worst miss of a link 6.78e-09 of itself; disagreement over the true one 0.9996
+   full rule, differences     worst miss of a link 3.52e-07 of itself; disagreement over the true one 1.0131

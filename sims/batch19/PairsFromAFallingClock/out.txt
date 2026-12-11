@@ -1,0 +1,56 @@
+B6 PairsFromAFallingClock (n=640 exact banded Crank-Nicolson Dirac sea)
+============================================================================
+
+Case kappa=0.16 (M=1.562, T_H=0.02546), B=30:
+  norm_err=4.22e-15 | t_stop=21.25 (4M ln(B-1)=21.05)
+  N_pairs=0.3560 | E_exc=0.06485 (E/M=0.04151; CRY-1279 est=1.804e-04) | T_eff_fit=0.05045
+  Post-shutoff E_exc relative drift (last 30t): 2.512e-01 (burst stopped)
+
+Case kappa=0.16 (M=1.562, T_H=0.02546), B=120:
+  norm_err=5.11e-15 | t_stop=30.25 (4M ln(B-1)=29.87)
+  N_pairs=0.4811 | E_exc=0.10506 (E/M=0.06724; CRY-1279 est=2.540e-04) | T_eff_fit=0.05360
+  Post-shutoff E_exc relative drift (last 30t): 4.543e-01 (burst stopped)
+
+Case kappa=0.16 (M=1.562, T_H=0.02546), B=1000:
+  norm_err=6.66e-15 | t_stop=43.25 (4M ln(B-1)=43.17)
+  N_pairs=0.7613 | E_exc=0.16411 (E/M=0.10503; CRY-1279 est=3.665e-04) | T_eff_fit=0.04791
+  Post-shutoff E_exc relative drift (last 30t): 2.517e-01 (burst stopped)
+
+Case kappa=0.16 (M=1.562, T_H=0.02546), B=inf:
+  norm_err=3.55e-15 | t_stop=never (4M ln(B-1)=inf)
+  N_pairs=0.7281 | E_exc=0.15924 (E/M=0.10191; CRY-1279 est=n/a) | T_eff_fit=0.04956
+
+Case kappa=0.22 (M=1.136, T_H=0.03501), B=120:
+  norm_err=4.88e-15 | t_stop=21.75 (4M ln(B-1)=21.72)
+  N_pairs=0.6244 | E_exc=0.13868 (E/M=0.12204; CRY-1279 est=3.492e-04) | T_eff_fit=0.05001
+  Post-shutoff E_exc relative drift (last 30t): 3.505e-01 (burst stopped)
+
+Case kappa=0.22 (M=1.136, T_H=0.03501), B=inf:
+  norm_err=3.11e-15 | t_stop=never (4M ln(B-1)=inf)
+  N_pairs=0.9264 | E_exc=0.20367 (E/M=0.17923; CRY-1279 est=n/a) | T_eff_fit=0.04572
+
+Spectrum n(E) vs Fermi-Dirac(T=0.03501) at kappa=0.22, B=120:
+    E        n_occ(E)     FD(E/T_H)    ratio
+  0.0100    1.703e-02    4.290e-01     0.040
+  0.0221    1.288e-02    3.469e-01     0.037
+  0.0344    8.979e-03    2.726e-01     0.033
+  0.0466    7.956e-03    2.091e-01     0.038
+  0.0588    7.601e-03    1.571e-01     0.048
+  0.0686    5.446e-03    1.236e-01     0.044
+  0.0808    4.097e-03    9.048e-02     0.045
+  0.0930    3.314e-03    6.560e-02     0.051
+  0.1028    2.241e-03    5.046e-02     0.044
+  0.1149    1.738e-03    3.617e-02     0.048
+
+Spectrum n(E) vs Fermi-Dirac(T=0.03501) at kappa=0.22, B=inf:
+    E        n_occ(E)     FD(E/T_H)    ratio
+  0.0100    2.947e-02    4.290e-01     0.069
+  0.0221    2.246e-02    3.469e-01     0.065
+  0.0344    1.657e-02    2.726e-01     0.061
+  0.0466    1.281e-02    2.091e-01     0.061
+  0.0588    9.130e-03    1.571e-01     0.058
+  0.0686    5.609e-03    1.236e-01     0.045
+  0.0808    3.287e-03    9.048e-02     0.036
+  0.0930    2.542e-03    6.560e-02     0.039
+  0.1028    2.658e-03    5.046e-02     0.053
+  0.1149    2.709e-03    3.617e-02     0.075

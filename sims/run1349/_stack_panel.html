@@ -1,0 +1,71 @@
+<div class="panel" id="stack">
+  <h2>E9: the stack of frames</h2>
+  <p class="q">"The stack of E8 frames is the straight line, and the coils around it are the days ticking in the tower." (28 Nov)</p>
+  <p>E9 is E8 with one more node, the closing node. <span class="tag ok">Nine</span> Its form is never negative and is nought along exactly one direction, the straight: the marks of the top root (2, 3, 4, 6, 5, 4, 3, 2) with 1 on the closing node, adding to 30. Every root of E9 is <b>(α, n)</b>: one of E8's 240 roots α and a whole number n, the frame number. So there is exactly one E8 of 240 roots for each whole number. Reading the frame number as "the day's frame" is our picture <span class="tag">put in</span>.</p>
+  <p><b>A day</b> is taken here as a shift by one root β <span class="tag">put in: which root, and that a day is a shift</span>. It sends (α, n) to (α, n + ⟨α, β⟩), where ⟨α, β⟩ is the pairing of the two roots. Colour of each dot below: where the shift sends it.</p>
+
+  <div class="grid">
+    <div>
+      <div class="row small">
+        <span>The day's shift:</span>
+        <button id="shTop" type="button">the top root</button>
+        <button id="shDot" type="button">the followed dot's own root</button>
+      </div>
+      <div class="row small">
+        <label for="shNum">or root number</label>
+        <input id="shNum" type="number" min="0" max="239" value="239" style="width:84px">
+        <button id="shGo" type="button">use</button>
+      </div>
+      <div class="row small">
+        <label for="shMode">each day:</label>
+        <select id="shMode"><option value="same">the same shift</option><option value="seq">a different root each day (fixed seed, put in)</option></select>
+      </div>
+      <div class="row small">
+        <span>A click on a dot sets:</span>
+        <button id="clkDot" type="button" class="on">the dot followed</button>
+        <button id="clkSh" type="button">the day's shift</button>
+      </div>
+      <svg id="sroof" viewBox="-1.12 -1.12 2.24 2.24" role="img" aria-label="The 240 roots of one frame, coloured by how many frames the day's shift moves each"></svg>
+      <div class="legend" id="slegend"></div>
+    </div>
+    <div>
+      <table id="sinfo"></table>
+      <div class="small soft" style="margin:10px 0 4px">Where the straight and the coil meet: a machine tick is a day and a tick within it (put in: the day length d)</div>
+      <div class="row small">
+        <label for="dlen">day length d</label>
+        <select id="dlen"><option value="6">6 (the ring of three)</option><option value="24" selected>24 (the tower's day)</option><option value="30">30 (E8's own turn)</option></select>
+      </div>
+      <div class="row">
+        <button id="sTick" type="button">one tick</button>
+        <button id="sDay" type="button">one day</button>
+        <button id="sPlay" type="button">play</button>
+        <button id="sReset" type="button">back to start</button>
+      </div>
+      <svg id="coil" viewBox="0 0 340 120" role="img" aria-label="Ring of the ticks within a day, and the frame number against the day"></svg>
+      <p class="small soft">Left: the tick within the day (the coil, it comes back every day). Right: the frame number against the day (the straight).</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:12px">The frames, side by side</h2>
+  <p class="small soft">Seven frames around the dot's current one. Each frame holds all 240 roots; the dot followed lives in exactly one of them.</p>
+  <div class="mini7" id="mini7"></div>
+  <h2 style="margin-top:12px">The slideshow so far</h2>
+  <div class="strip" id="sstrip"></div>
+  <p class="small soft" style="margin-top:8px">One picture a day: the frame the dot is in that day. Under a shift by a root the dot keeps its place in the flat picture and only its frame number changes: it climbs, stays or falls by a constant step a day when the same shift is used.</p>
+</div>
+
+<div class="panel" id="web">
+  <h2>E10: the web</h2>
+  <p class="q">"Oh, E9 is not a branching structure. Causal graph. What is E10 then?" (28 Nov)</p>
+  <p>E10 is E9 with a tenth node hanging on the closing node. <span class="tag ok">Ten</span> The ten-node form has determinant −1 and is E8 together with one plane of the shape 2ab. Of a vector, call the tenth node's coefficient its <b>level</b> and the closing coefficient less the level its <b>frame</b>. Then
+  <b>length = (E8's length of its E8 part) − 2 × level × frame</b>. At level 0 the second term is nothing: that is E9, a line of identical frames. At level 1 and above each step of the frame takes 2 × level away from the length, so lengths of nought and below nought appear. This is the first storey at which the diagram's form is not positive, in exactly one direction.</p>
+  <p class="small soft">The roots at level l and frame a are the E8 vectors of length 2(1 + l·a); there are 240·σ₃(1 + l·a) of them (σ₃: the sum of the cubes of the divisors; 1 where 1 + l·a is nought; none below). Counted by run 1346 in this window and checked here against the formula; <b>not</b> proved in Lean. The formula is the count of E8's vectors of each length, 240σ₃(m), checked to length 14.</p>
+  <div class="tablewrap"><table class="cnt" id="webt"></table></div>
+
+  <h2 style="margin-top:14px">How many roots can be reached</h2>
+  <p class="small soft">Starting from the 240 roots of one frame, the roots reachable in k mirror steps (E8 with 8 mirrors, E9 with 9, E10 with 10). Run 1346, computed; the first steps are recomputed exactly here.</p>
+  <div class="curves" id="curves"></div>
+  <p class="big" style="margin:8px 0 2px">E8 stops, E9 adds, E10 multiplies.</p>
+  <p class="small soft" id="growthnote"></p>
+  <p class="small soft">No claim is made here about what the negative direction is. Our rule stands: it is not called time, and the three kinds of vector (positive, nought, negative length) are not called a cone.</p>
+</div>

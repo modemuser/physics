@@ -1,0 +1,379 @@
+{
+ "orbit_sizes": [
+  12,
+  40,
+  60,
+  64,
+  64
+ ],
+ "neg_Ma_is_Mb": true,
+ "Ma_cap_negMa": 0,
+ "self_negating_orbit_sizes": [
+  12,
+  40,
+  60
+ ],
+ "tower_positive_copies_equal_orbit": true,
+ "n_D5_weights_16": 16,
+ "D5_16_cap_neg": 0,
+ "A3_weights_in_Ma": 4,
+ "A3_4_cap_neg": 0,
+ "D5_weights_in_Ma": 16,
+ "D5_Ma_cap_neg": 0,
+ "charges_flip_on_negation": true,
+ "charge_multiset_16_equals_mirror_16": false,
+ "copy1_names": {
+  "('l', '0', '0')": 1,
+  "('l', '0', '1')": 1,
+  "('q', '-1/2', '-1/3')": 3,
+  "('q', '1/2', '2/3')": 3,
+  "('q', '0', '-2/3')": 3,
+  "('q', '0', '1/3')": 3,
+  "('l', '-1/2', '-1')": 1,
+  "('l', '1/2', '0')": 1
+ },
+ "matter_sum_classes": {
+  "(60, False)": 480
+ },
+ "matter_diff_classes": {
+  "(40, True)": 320,
+  "(12, False)": 96
+ },
+ "matter_plus_mirror_sum_classes": {
+  "40": 640,
+  "12": 192
+ },
+ "name_pair_table": [
+  [
+   [
+    [
+     "l",
+     "singlet",
+     "0"
+    ],
+    [
+     "q",
+     "singlet",
+     "1/3"
+    ]
+   ],
+   36
+  ],
+  [
+   [
+    [
+     "l",
+     "doublet",
+     "-1"
+    ],
+    [
+     "l",
+     "singlet",
+     "0"
+    ]
+   ],
+   12
+  ],
+  [
+   [
+    [
+     "l",
+     "doublet",
+     "0"
+    ],
+    [
+     "l",
+     "singlet",
+     "0"
+    ]
+   ],
+   12
+  ],
+  [
+   [
+    [
+     "l",
+     "singlet",
+     "1"
+    ],
+    [
+     "q",
+     "singlet",
+     "-2/3"
+    ]
+   ],
+   36
+  ],
+  [
+   [
+    [
+     "l",
+     "doublet",
+     "-1"
+    ],
+    [
+     "l",
+     "singlet",
+     "1"
+    ]
+   ],
+   12
+  ],
+  [
+   [
+    [
+     "l",
+     "doublet",
+     "0"
+    ],
+    [
+     "l",
+     "singlet",
+     "1"
+    ]
+   ],
+   12
+  ],
+  [
+   [
+    [
+     "q",
+     "doublet",
+     "-1/3"
+    ],
+    [
+     "q",
+     "doublet",
+     "2/3"
+    ]
+   ],
+   72
+  ],
+  [
+   [
+    [
+     "q",
+     "doublet",
+     "-1/3"
+    ],
+    [
+     "q",
+     "singlet",
+     "-2/3"
+    ]
+   ],
+   36
+  ],
+  [
+   [
+    [
+     "q",
+     "doublet",
+     "-1/3"
+    ],
+    [
+     "q",
+     "singlet",
+     "1/3"
+    ]
+   ],
+   36
+  ],
+  [
+   [
+    [
+     "l",
+     "doublet",
+     "0"
+    ],
+    [
+     "q",
+     "doublet",
+     "-1/3"
+    ]
+   ],
+   36
+  ],
+  [
+   [
+    [
+     "q",
+     "doublet",
+     "2/3"
+    ],
+    [
+     "q",
+     "singlet",
+     "-2/3"
+    ]
+   ],
+   36
+  ],
+  [
+   [
+    [
+     "q",
+     "doublet",
+     "2/3"
+    ],
+    [
+     "q",
+     "singlet",
+     "1/3"
+    ]
+   ],
+   36
+  ],
+  [
+   [
+    [
+     "l",
+     "doublet",
+     "-1"
+    ],
+    [
+     "q",
+     "doublet",
+     "2/3"
+    ]
+   ],
+   36
+  ],
+  [
+   [
+    [
+     "q",
+     "singlet",
+     "-2/3"
+    ],
+    [
+     "q",
+     "singlet",
+     "1/3"
+    ]
+   ],
+   72
+  ]
+ ],
+ "partners_per_member": {
+  "15": 64
+ },
+ "copy1_partners_by_copy": {
+  "4": 80,
+  "2": 80,
+  "3": 80
+ },
+ "joining_root_charges": {
+  "('1/3', '0', '1/3', False)": 144,
+  "('-1', '-1/2', '-1/2', True)": 48,
+  "('0', '1/2', '-1/2', True)": 48,
+  "('0', '-1/2', '1/2', True)": 48,
+  "('1', '1/2', '1/2', True)": 48,
+  "('-1/3', '0', '-1/3', False)": 144
+ },
+ "U1_on_copies": {
+  "1": [
+   "-1/3"
+  ],
+  "2": [
+   "-1/3"
+  ],
+  "3": [
+   "-1/3"
+  ],
+  "4": [
+   "1"
+  ]
+ },
+ "U1_by_orbit": {
+  "(12, '4/3')": 3,
+  "(64, '1')": 16,
+  "(60, '2/3')": 30,
+  "(64, '1/3')": 48,
+  "(40, '0')": 40,
+  "(12, '0')": 6,
+  "(64, '-1/3')": 48,
+  "(60, '-2/3')": 30,
+  "(64, '-1')": 16,
+  "(12, '-4/3')": 3
+ },
+ "A3roots": 12,
+ "A2roots_in_A3": 6,
+ "ratio_U1_over_node6_on_matter": [
+  "-1/3"
+ ],
+ "ratio_all": [
+  "-1/3"
+ ],
+ "U1_equals_minus_node6_over3_all240": true,
+ "mirror_mirror_sum_classes": {
+  "60": 480
+ },
+ "colourless_h_partners_per_name_(is_standard_mate,copy)": {
+  "nuc": {
+   "(False, 2)": 1,
+   "(False, 3)": 1,
+   "(False, 4)": 1,
+   "(True, 2)": 1,
+   "(True, 3)": 1,
+   "(True, 4)": 1
+  },
+  "ec": {
+   "(False, 2)": 1,
+   "(False, 3)": 1,
+   "(False, 4)": 1,
+   "(True, 2)": 1,
+   "(True, 3)": 1,
+   "(True, 4)": 1
+  },
+  "dL": {
+   "(False, 2)": 3,
+   "(False, 3)": 3,
+   "(False, 4)": 3,
+   "(True, 2)": 3,
+   "(True, 3)": 3,
+   "(True, 4)": 3
+  },
+  "uL": {
+   "(False, 2)": 3,
+   "(False, 3)": 3,
+   "(False, 4)": 3,
+   "(True, 2)": 3,
+   "(True, 3)": 3,
+   "(True, 4)": 3
+  },
+  "uc": {
+   "(False, 2)": 3,
+   "(False, 3)": 3,
+   "(False, 4)": 3,
+   "(True, 2)": 3,
+   "(True, 3)": 3,
+   "(True, 4)": 3
+  },
+  "dc": {
+   "(False, 2)": 3,
+   "(False, 3)": 3,
+   "(False, 4)": 3,
+   "(True, 2)": 3,
+   "(True, 3)": 3,
+   "(True, 4)": 3
+  },
+  "eL": {
+   "(False, 2)": 1,
+   "(False, 3)": 1,
+   "(False, 4)": 1,
+   "(True, 2)": 1,
+   "(True, 3)": 1,
+   "(True, 4)": 1
+  },
+  "nuL": {
+   "(False, 2)": 1,
+   "(False, 3)": 1,
+   "(False, 4)": 1,
+   "(True, 2)": 1,
+   "(True, 3)": 1,
+   "(True, 4)": 1
+  }
+ },
+ "colourless_nonstandard_mate_lines_from_copy1": 48
+}

@@ -1,0 +1,13 @@
+=== T7: SumOverTurnsAgain ===
+
+--- 1. KMS Image Sum sum (-1)^n G_0(tau + n*beta) ---
+beta=10.0000, E=0.20: N=5 err=9.86e-06, N=10 err=4.48e-10, N=20 err=5.55e-17, N=40 err=5.55e-17
+beta=78.5398, E=0.05: N=5 err=1.86e-10, N=10 err=2.78e-17, N=20 err=2.78e-17, N=40 err=2.78e-17
+beta=40.0000, E=0.15: N=5 err=1.40e-15, N=10 err=2.78e-17, N=20 err=2.78e-17, N=40 err=2.78e-17
+
+--- 2. E9 -> E8 Projection Weights (28 loops, 182 +-1 coils, 30 +-2 coils) ---
+Verified counts: [28, 182, 30]
+Pure fiber sum (alpha, n) |-> alpha with w(n): Exact uniform 1/240 on all 240 E8 roots (entropy ln 240 = 5.4806 nats) for ANY level-only weight w(n)
+Day-step |f| damping (gamma_0.5): p(f=0)=0.00669, p(|f|=1)=0.00406, p(|f|=2)=0.00246, S=5.4500 / 5.4806
+Day-step |f| damping (gamma_1.0): p(f=0)=0.01010, p(|f|=1)=0.00372, p(|f|=2)=0.00137, S=5.3535 / 5.4806
+Day-step |f| damping (gamma_2.0): p(f=0)=0.01880, p(|f|=1)=0.00254, p(|f|=2)=0.00034, S=4.9413 / 5.4806

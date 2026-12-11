@@ -1,0 +1,7 @@
+static 33s
+
+D_P = |secular Delta P per orbit| / (mu vN)  [orbit frame]; D_Q likewise for Q = G - int P; fitted power of eps
+static q=0.25 e=0.3: D_P = 1.22e-02, 6.27e-03, 3.19e-03 (p=0.96);  D_Q = 5.61e-05, 1.45e-05, 3.68e-06 (p=1.96);  Newtonian D_PN p=0.96;  prec/GR 0.5788, 0.5752, 0.5740
+static q=0.25 e=0.5: D_P = 2.86e-02, 1.43e-02, 7.20e-03 (p=1.00);  D_Q = 1.23e-04, 3.13e-05, 7.90e-06 (p=1.98);  Newtonian D_PN p=1.00;  prec/GR 0.5880, 0.5799, 0.5764
+static q=0.5  e=0.3: D_P = 6.74e-03, 3.47e-03, 1.77e-03 (p=0.96);  D_Q = 2.89e-05, 7.46e-06, 1.89e-06 (p=1.97);  Newtonian D_PN p=0.96;  prec/GR 0.4085, 0.4078, 0.4075
+static q=0.5  e=0.5: D_P = 1.58e-02, 7.93e-03, 3.99e-03 (p=0.99);  D_Q = 6.32e-05, 1.61e-05, 4.06e-06 (p=1.98);  Newtonian D_PN p=1.00;  prec/GR 0.4133, 0.4102, 0.4088

@@ -1,0 +1,365 @@
+Run 1988. One mass through the modem? Exact. Kinds: the tick's own labels unless a line says older labels. Standard order of the tick; the turn of four of core.tick.
+
+=== 1. Inside = in the modem: sin^2 m = omega = Q/30 (the READING: a tick with a bit is a meeting, a meeting flips the hand) ===
+  class (E,Q): roots | sin^2 m = Q/30 | cos m | tan m = sqrt(Q/E) = e^phi = N^(-1/2) | u = -cos 2m | m (rad) | band of the walk omega in [m, pi - m] | kinds (tick's labels) | kinds (older labels)
+  (0, 30): 2 | 1 | 0 | infinite | 1 | pi/2 | gap 2m = 3.1415927 | {'W': 2} | {'Higgs_10_6': 2}
+  (10, 20): 6 | 2/3 | sqrt(3)/3 | sqrt(2) | 1/3 | 0.9553166181 | gap 2m = 1.9106332 | {'gluon': 6} | {'other_triplet_or_10_6': 2, 'u^c': 2, 'd^c': 2}
+  (14, 16): 60 | 8/15 | sqrt(105)/15 | 2*sqrt(14)/7 | 1/15 | 0.8187562376 | gap 2m = 1.6375125 | {'Q': 30, 'Qbar': 30} | {'room_carrier': 6, 'd': 8, 'd^c': 8, 'other_triplet_or_10_6': 10, 'Higgs_10_6': 8, 'nu': 2, 'u^c': 6, 'leptoquark_3_2': 4, 'u': 6, 'nu^c': 2}
+  (15, 15): 52 | 1/2 | sqrt(2)/2 | 1 | 0 | pi/4 | gap 2m = 1.5707963 | {'Lbar': 20, 'X': 12, 'L': 20} | {'room_carrier': 2, 'e^c': 4, 'd': 4, 'other_triplet_or_10_6': 10, 'd^c': 4, 'e': 4, 'nu': 2, 'Higgs_10_6': 4, 'u^c': 6, 'u': 6, 'leptoquark_3_2': 2, 'W_boson': 2, 'nu^c': 2}
+  (16, 14): 60 | 7/15 | 2*sqrt(30)/15 | sqrt(14)/4 | -1/15 | 0.7520400892 | gap 2m = 1.5040802 | {'d^c': 30, 'dbar': 30} | {'room_carrier': 4, 'u': 4, 'u^c': 6, 'other_triplet_or_10_6': 16, 'Higgs_10_6': 6, 'nu': 2, 'd^c': 6, 'd': 6, 'leptoquark_3_2': 2, 'gluon': 4, 'e^c': 2, 'nu^c': 2}
+  (18, 12): 50 | 2/5 | sqrt(15)/5 | sqrt(6)/3 | -1/5 | 0.684719203 | gap 2m = 1.3694384 | {'ubar(u)': 15, 'nu^c/singlet': 20, 'u^c': 15} | {'nu^c': 2, 'u': 6, 'u^c': 4, 'other_triplet_or_10_6': 14, 'Higgs_10_6': 4, 'nu': 2, 'e': 2, 'd^c': 4, 'd': 6, 'gluon': 2, 'leptoquark_3_2': 2, 'e^c': 2}
+  (24, 6): 10 | 1/5 | 2*sqrt(5)/5 | 1/2 | -3/5 | 0.463647609 | gap 2m = 0.92729522 | {'e^c': 5, 'ebar': 5} | {'u': 2, 'other_triplet_or_10_6': 4, 'e': 2, 'leptoquark_3_2': 2}
+  the walk with this m (CRY-623/726): cos(w) = cos(m) cos(phi_k) = sqrt(E/30) cos(phi_k); rest energy w_0 = m; slow motion w - m = phi^2/(2 tan m): inertia tan m = sqrt(Q/E) = e^phi = 1/sqrt(N) (exact, by the modem's tan(lambda) = e^phi).
+  (b) a unit coin needs cos^2 + sin^2 = 1: alpha + Q/30 = 1 on all 240: True ; alpha + (mean square bit) by class: {'(0, 30)': '[Fraction(1, 1)]', '(10, 20)': '[Fraction(1, 1)]', '(14, 16)': '[Fraction(11, 10)]', '(15, 15)': '[Fraction(1, 1)]', '(16, 14)': '[Fraction(1, 1)]', '(18, 12)': '[Fraction(1, 1)]', '(24, 6)': '[Fraction(1, 1)]'}
+  (c) a root and its opposite have the same counts on all 240: True
+  a coin with two angles, [[cos m_L, -sin m_R], [sin m_L, cos m_R]]: coin^T coin - 1 = [[0, sin(m_L - m_R)], [sin(m_L - m_R), 0]] : unitary only for m_L = m_R (mod pi)
+  the 16 x 16 step of core.walk with (C - S K) U, C, S diagonal with m_L on one hand and m_R on the other (digits): |W W^T - 1| = 4.4e-16 at m_L = m_R; 0.237 at the lepton's (15,15), (24,6); also with S K -> (S K + K S)/2: 0.148
+  the ten joining roots (neutral lepton-doublet roots) and their opposites, counts: [((15, 15), 20)] ; the twenty movers: [((18, 12), 20)]
+  mass triples a + b + h = 0, h a joining root or its opposite, by the two kinds: classes | omega_a + omega_b | mean share -> sin^2 m | N_a N_b = e^(-2(phi_a+phi_b)) | sin^2(lambda_a + lambda_b) | geometric mean sqrt(omega_a omega_b)
+    L + e^c: 30 triples, classes (15, 15), (24, 6) | 7/10 | 7/20 | 4 | 9/10 | sqrt(10)/10
+    Lbar + ebar: 30 triples, classes (15, 15), (24, 6) | 7/10 | 7/20 | 4 | 9/10 | sqrt(10)/10
+    Q + d^c: 90 triples, classes (14, 16), (16, 14) | 1 | 1/2 | 1 | 1 | 2*sqrt(14)/15
+    Q + u^c: 60 triples, classes (14, 16), (18, 12) | 14/15 | 7/15 | 21/16 | 8*sqrt(21)/75 + 38/75 | 4*sqrt(3)/15
+    Qbar + dbar: 90 triples, classes (14, 16), (16, 14) | 1 | 1/2 | 1 | 1 | 2*sqrt(14)/15
+    Qbar + ubar(u): 60 triples, classes (14, 16), (18, 12) | 14/15 | 7/15 | 21/16 | 8*sqrt(21)/75 + 38/75 | 4*sqrt(3)/15
+  the joining root: (15,15), lambda = pi/4, phi = 0, N = 1 for all. Heights close (phi_a + phi_b + phi_h = 0, i.e. N_a N_b N_h = 1) exactly when the two classes are complementary.
+
+=== 2. Outside = the map applied to the body's own counts? (a body = the four days a, C4 a, C4^2 a, C4^3 a; 120 ticks) ===
+  bit sizes over all roots and ticks: [(-2, 30), (-1, 1680), (0, 3780), (1, 1680), (2, 30)]
+  identity on all 240: T = P - M + 2 (P2 - M2), Q_4 = P + M + P2 + M2 (P, M: ticks with bit +1, -1; P2, M2: with +2, -2): True
+  one day: |f| = Q holds on 10 roots; classes of those: [((24, 6), 10)] ; days with bits of one sign only: 10 (classes [((24, 6), 10)] )
+  four days: |T| = Q_4 holds on 4 of 240 roots
+  table over the 128 matter roots (older labels), by (|T|, |s|^2): n | frame (sorted days) | tanh^2 eta = |s|^2/((3/4)T^2) | m_f^2 | (E_4, Q_4) values | u_4 = (Q_4-E_4)/120 | (P, M, P2, M2) | sum of bits^2 over 120 ticks | of which drift (sum f^2)/30 = (T^2 - m_f^2)/30
+    |T| = 2, |s|^2 = 5: 32 | [(-1, 0, 1, 2), (0, 1, 1, 2)] | 5/3 | -2 | [(54, 66), (62, 58)] | ['-1/30', '1/10'] | [(27, 29, 1, 1), (29, 27, 1, 1), (31, 33, 1, 1), (33, 31, 1, 1)] | [64, 72] | ['1/5']
+    |T| = 6, |s|^2 = 5: 32 | [(0, 1, 2, 3)] | 5/27 | 22 | [(63, 57)] | ['-1/20'] | [(26, 30, 0, 1), (30, 26, 1, 0)] | [60] | ['7/15']
+    |T| = 10, |s|^2 = 5: 32 | [(1, 2, 3, 4)] | 1/15 | 70 | [(63, 57)] | ['-1/20'] | [(24, 32, 0, 1), (32, 24, 1, 0)] | [60] | ['1']
+    |T| = 14, |s|^2 = 5: 16 | [(2, 3, 4, 5)] | 5/147 | 142 | [(64, 56)] | ['-1/15'] | [(21, 35, 0, 0), (35, 21, 0, 0)] | [56] | ['9/5']
+    |T| = 18, |s|^2 = 5: 16 | [(3, 4, 5, 6)] | 5/243 | 238 | [(72, 48)] | ['-1/5'] | [(15, 33, 0, 0), (33, 15, 0, 0)] | [48] | ['43/15']
+  all 240 roots by (|T|, |s|^2, m_f^2): n; (E_4, Q_4) values
+    |T| = 0, |s|^2 = 0, m_f^2 = 0: 2; [((72, 48), 2)]
+    |T| = 0, |s|^2 = 4, m_f^2 = -4: 4; [((56, 64), 4)]
+    |T| = 0, |s|^2 = 8, m_f^2 = -8: 8; [((60, 60), 8)]
+    |T| = 0, |s|^2 = 12, m_f^2 = -12: 8; [((57, 63), 8)]
+    |T| = 0, |s|^2 = 16, m_f^2 = -16: 4; [((64, 56), 4)]
+    |T| = 2, |s|^2 = 5, m_f^2 = -2: 32; [((54, 66), 16), ((62, 58), 16)]
+    |T| = 4, |s|^2 = 0, m_f^2 = 12: 8; [((56, 64), 8)]
+    |T| = 4, |s|^2 = 4, m_f^2 = 8: 4; [((32, 88), 4)]
+    |T| = 4, |s|^2 = 8, m_f^2 = 4: 8; [((57, 63), 8)]
+    |T| = 6, |s|^2 = 5, m_f^2 = 22: 32; [((63, 57), 32)]
+    |T| = 8, |s|^2 = 0, m_f^2 = 48: 12; [((64, 56), 12)]
+    |T| = 8, |s|^2 = 4, m_f^2 = 44: 8; [((58, 62), 8)]
+    |T| = 8, |s|^2 = 8, m_f^2 = 40: 16; [((68, 52), 16)]
+    |T| = 10, |s|^2 = 5, m_f^2 = 70: 32; [((63, 57), 32)]
+    |T| = 12, |s|^2 = 0, m_f^2 = 108: 6; [((60, 60), 6)]
+    |T| = 14, |s|^2 = 5, m_f^2 = 142: 16; [((64, 56), 16)]
+    |T| = 16, |s|^2 = 0, m_f^2 = 192: 6; [((72, 48), 6)]
+    |T| = 16, |s|^2 = 4, m_f^2 = 188: 4; [((60, 60), 4)]
+    |T| = 16, |s|^2 = 8, m_f^2 = 184: 8; [((76, 44), 8)]
+    |T| = 18, |s|^2 = 5, m_f^2 = 238: 16; [((72, 48), 16)]
+    |T| = 20, |s|^2 = 0, m_f^2 = 300: 2; [((60, 60), 2)]
+    |T| = 24, |s|^2 = 0, m_f^2 = 432: 4; [((96, 24), 4)]
+  on the 128 matter roots: |T| a function of Q_4: False {'48': ['18'], '56': ['14'], '57': ['10', '6'], '58': ['2'], '66': ['2']}; Q_4 a function of |T|: False {'10': ['57'], '14': ['56'], '18': ['48'], '2': ['58', '66'], '6': ['57']}; tanh^2 eta a function of Q_4: False; m_f^2 a function of Q_4: False
+  on the all 240: |T| a function of Q_4: False ; Q_4 a function of |T|: False ; tanh^2 eta a function of Q_4: False; m_f^2 a function of Q_4: False
+  CRY-1652 summed over the four days, on all 240: sum of bits^2 = Q_4 + 3 (days with a size-two bit): True ; so Q_4 = (T^2 - m_f^2)/30 + R_4 - 3 n_2, R_4 = 30 x (the four days' ripple) = sum bits^2 - (sum f^2)/30. On matter: (|T|, drift part (T^2 - m_f^2)/30, R_4, n_2): [(2, '1/5', '319/5', 2), (2, '1/5', '359/5', 2), (6, '7/15', '893/15', 1), (10, '1', '59', 1), (14, '9/5', '271/5', 0), (18, '43/15', '677/15', 0)]
+  rational coincidences, all 240 roots with T != 0: tanh^2 eta or m_f^2/E^2 against u, -u, u^2, 1-u^2, alpha, omega, N, N^2, 1/N of the day's and of the four days' counts: hits: {"('tanh^2 eta', 'u', 'day')": 16, "('tanh^2 eta', '-u', 'day')": 16, "('tanh^2 eta', 'u^2', 'day')": 8, "('1 - tanh^2 eta = m_f^2/E^2', '1-u^2', 'day')": 8, "('1 - tanh^2 eta = m_f^2/E^2', 'N', 'day')": 8, "('1 - tanh^2 eta = m_f^2/E^2', 'N^2', 'day')": 8, "('1 - tanh^2 eta = m_f^2/E^2', '1/N', 'day')": 8, "('tanh^2 eta', 'u', 'four days')": 8, "('tanh^2 eta', '-u', 'four days')": 8, "('tanh^2 eta', 'u^2', 'four days')": 8, "('1 - tanh^2 eta = m_f^2/E^2', '1-u^2', 'four days')": 8, "('1 - tanh^2 eta = m_f^2/E^2', 'N', 'four days')": 8, "('1 - tanh^2 eta = m_f^2/E^2', 'N^2', 'four days')": 8, "('1 - tanh^2 eta = m_f^2/E^2', '1/N', 'four days')": 8}
+    ('tanh^2 eta', 'u', 'day'): 16 roots; |T| [10, 12, 20]; classes [((14, 16), 8), ((15, 15), 8)]; tick kinds {'Qbar': 4, 'Lbar': 3, 'L': 3, 'X': 2, 'Q': 4}; older kinds {'d': 1, 'd^c': 1, '-u': 1, 'leptoquark_3_2': 2, 'W_boson': 2, 'other_triplet_or_10_6': 4, '-nu^c': 1, 'nu^c': 1, 'u': 1, '-d^c': 1, '-d': 1}; of all roots with that |T| and class: 24
+    ('tanh^2 eta', '-u', 'day'): 16 roots; |T| [10, 12, 20]; classes [((15, 15), 8), ((16, 14), 8)]; tick kinds {'d^c': 4, 'dbar': 4, 'Lbar': 3, 'L': 3, 'X': 2}; older kinds {'-d^c': 1, '-u': 1, 'leptoquark_3_2': 2, 'W_boson': 2, 'other_triplet_or_10_6': 4, '-d': 1, '-nu^c': 1, 'nu^c': 1, 'd': 1, 'u': 1, 'd^c': 1}; of all roots with that |T| and class: 24
+    ('tanh^2 eta', 'u^2', 'day'): 8 roots; |T| [12, 20]; classes [((15, 15), 8)]; tick kinds {'Lbar': 3, 'L': 3, 'X': 2}; older kinds {'leptoquark_3_2': 2, 'W_boson': 2, 'other_triplet_or_10_6': 4}; of all roots with that |T| and class: 8
+    ('1 - tanh^2 eta = m_f^2/E^2', '1-u^2', 'day'): 8 roots; |T| [12, 20]; classes [((15, 15), 8)]; tick kinds {'Lbar': 3, 'L': 3, 'X': 2}; older kinds {'leptoquark_3_2': 2, 'W_boson': 2, 'other_triplet_or_10_6': 4}; of all roots with that |T| and class: 8
+    ('1 - tanh^2 eta = m_f^2/E^2', 'N', 'day'): 8 roots; |T| [12, 20]; classes [((15, 15), 8)]; tick kinds {'Lbar': 3, 'L': 3, 'X': 2}; older kinds {'leptoquark_3_2': 2, 'W_boson': 2, 'other_triplet_or_10_6': 4}; of all roots with that |T| and class: 8
+    ('1 - tanh^2 eta = m_f^2/E^2', 'N^2', 'day'): 8 roots; |T| [12, 20]; classes [((15, 15), 8)]; tick kinds {'Lbar': 3, 'L': 3, 'X': 2}; older kinds {'leptoquark_3_2': 2, 'W_boson': 2, 'other_triplet_or_10_6': 4}; of all roots with that |T| and class: 8
+    ('1 - tanh^2 eta = m_f^2/E^2', '1/N', 'day'): 8 roots; |T| [12, 20]; classes [((15, 15), 8)]; tick kinds {'Lbar': 3, 'L': 3, 'X': 2}; older kinds {'leptoquark_3_2': 2, 'W_boson': 2, 'other_triplet_or_10_6': 4}; of all roots with that |T| and class: 8
+    ('tanh^2 eta', 'u', 'four days'): 8 roots; |T| [12, 20]; classes [((15, 15), 8)]; tick kinds {'Lbar': 3, 'L': 3, 'X': 2}; older kinds {'leptoquark_3_2': 2, 'W_boson': 2, 'other_triplet_or_10_6': 4}; of all roots with that |T| and class: 8
+    ('tanh^2 eta', '-u', 'four days'): 8 roots; |T| [12, 20]; classes [((15, 15), 8)]; tick kinds {'Lbar': 3, 'L': 3, 'X': 2}; older kinds {'leptoquark_3_2': 2, 'W_boson': 2, 'other_triplet_or_10_6': 4}; of all roots with that |T| and class: 8
+    ('tanh^2 eta', 'u^2', 'four days'): 8 roots; |T| [12, 20]; classes [((15, 15), 8)]; tick kinds {'Lbar': 3, 'L': 3, 'X': 2}; older kinds {'leptoquark_3_2': 2, 'W_boson': 2, 'other_triplet_or_10_6': 4}; of all roots with that |T| and class: 8
+    ('1 - tanh^2 eta = m_f^2/E^2', '1-u^2', 'four days'): 8 roots; |T| [12, 20]; classes [((15, 15), 8)]; tick kinds {'Lbar': 3, 'L': 3, 'X': 2}; older kinds {'leptoquark_3_2': 2, 'W_boson': 2, 'other_triplet_or_10_6': 4}; of all roots with that |T| and class: 8
+    ('1 - tanh^2 eta = m_f^2/E^2', 'N', 'four days'): 8 roots; |T| [12, 20]; classes [((15, 15), 8)]; tick kinds {'Lbar': 3, 'L': 3, 'X': 2}; older kinds {'leptoquark_3_2': 2, 'W_boson': 2, 'other_triplet_or_10_6': 4}; of all roots with that |T| and class: 8
+    ('1 - tanh^2 eta = m_f^2/E^2', 'N^2', 'four days'): 8 roots; |T| [12, 20]; classes [((15, 15), 8)]; tick kinds {'Lbar': 3, 'L': 3, 'X': 2}; older kinds {'leptoquark_3_2': 2, 'W_boson': 2, 'other_triplet_or_10_6': 4}; of all roots with that |T| and class: 8
+    ('1 - tanh^2 eta = m_f^2/E^2', '1/N', 'four days'): 8 roots; |T| [12, 20]; classes [((15, 15), 8)]; tick kinds {'Lbar': 3, 'L': 3, 'X': 2}; older kinds {'leptoquark_3_2': 2, 'W_boson': 2, 'other_triplet_or_10_6': 4}; of all roots with that |T| and class: 8
+  tanh eta itself: sqrt of ['1/15', '5/147', '5/243', '5/27'] : irrational on every time-like matter root; u, alpha, omega, N are rational: tanh eta = u_4 (or u) holds on no matter root.
+
+=== 3. The three tied: (m = lambda from the day's counts; lambda_4 from the four days; eta from the frame) and the modem's identities ===
+  modem: u = sin(theta) = tanh(phi), theta = 2 lambda - pi/2, tan(lambda) = e^phi, N = e^(-2 phi). With lambda := m and phi := eta the identities read: -cos 2m = tanh eta; tan m = e^eta; alpha/omega = e^(-2 eta).
+  by tick kind (time-like roots; the day is the root itself): |T|, class, u, u_4 values, tanh eta, miss u - tanh eta and u_4 - tanh eta (exact; digits)
+    L: |T| = 4 (sign +1), class (15, 15), u = 0, u_4 = 1/20, tanh eta = sqrt(6)/3 = 0.816497; |u| - tanh eta = -0.816497; |u_4| - tanh eta = -0.766497
+    L: |T| = 6 (sign +1), class (15, 15), u = 0, u_4 = -1/20, tanh eta = sqrt(15)/9 = 0.430331; |u| - tanh eta = -0.430331; |u_4| - tanh eta = -0.380331
+    L: |T| = 8 (sign +1), class (15, 15), u = 0, u_4 = 1/30, tanh eta = sqrt(3)/6 = 0.288675; |u| - tanh eta = -0.288675; |u_4| - tanh eta = -0.255342
+    L: |T| = 10 (sign +1), class (15, 15), u = 0, u_4 = -1/20, tanh eta = sqrt(15)/15 = 0.258199; |u| - tanh eta = -0.258199; |u_4| - tanh eta = -0.208199
+    L: |T| = 12 (sign +1), class (15, 15), u = 0, u_4 = 0, tanh eta = 0 = 0.0; |u| - tanh eta = 0.0; |u_4| - tanh eta = 0.0
+    L: |T| = 14 (sign +1), class (15, 15), u = 0, u_4 = -1/15, tanh eta = sqrt(15)/21 = 0.184428; |u| - tanh eta = -0.184428; |u_4| - tanh eta = -0.117761
+    L: |T| = 16 (sign +1), class (15, 15), u = 0, u_4 = 0, tanh eta = sqrt(3)/12 = 0.144338; |u| - tanh eta = -0.144338; |u_4| - tanh eta = -0.144338
+    L: |T| = 18 (sign +1), class (15, 15), u = 0, u_4 = -1/5, tanh eta = sqrt(15)/27 = 0.143444; |u| - tanh eta = -0.143444; |u_4| - tanh eta = 0.0565562
+    Lbar: |T| = 4 (sign -1), class (15, 15), u = 0, u_4 = 1/20, tanh eta = sqrt(6)/3 = 0.816497; |u| - tanh eta = -0.816497; |u_4| - tanh eta = -0.766497
+    Lbar: |T| = 6 (sign -1), class (15, 15), u = 0, u_4 = -1/20, tanh eta = sqrt(15)/9 = 0.430331; |u| - tanh eta = -0.430331; |u_4| - tanh eta = -0.380331
+    Lbar: |T| = 8 (sign -1), class (15, 15), u = 0, u_4 = 1/30, tanh eta = sqrt(3)/6 = 0.288675; |u| - tanh eta = -0.288675; |u_4| - tanh eta = -0.255342
+    Lbar: |T| = 10 (sign -1), class (15, 15), u = 0, u_4 = -1/20, tanh eta = sqrt(15)/15 = 0.258199; |u| - tanh eta = -0.258199; |u_4| - tanh eta = -0.208199
+    Lbar: |T| = 12 (sign -1), class (15, 15), u = 0, u_4 = 0, tanh eta = 0 = 0.0; |u| - tanh eta = 0.0; |u_4| - tanh eta = 0.0
+    Lbar: |T| = 14 (sign -1), class (15, 15), u = 0, u_4 = -1/15, tanh eta = sqrt(15)/21 = 0.184428; |u| - tanh eta = -0.184428; |u_4| - tanh eta = -0.117761
+    Lbar: |T| = 16 (sign -1), class (15, 15), u = 0, u_4 = 0, tanh eta = sqrt(3)/12 = 0.144338; |u| - tanh eta = -0.144338; |u_4| - tanh eta = -0.144338
+    Lbar: |T| = 18 (sign -1), class (15, 15), u = 0, u_4 = -1/5, tanh eta = sqrt(15)/27 = 0.143444; |u| - tanh eta = -0.143444; |u_4| - tanh eta = 0.0565562
+    Q: |T| = 4 (sign -1), class (14, 16), u = 1/15, u_4 = 1/20, tanh eta = sqrt(6)/3 = 0.816497; |u| - tanh eta = -0.74983; |u_4| - tanh eta = -0.766497
+    Q: |T| = 4 (sign +1), class (14, 16), u = 1/15, u_4 = 1/20, tanh eta = sqrt(6)/3 = 0.816497; |u| - tanh eta = -0.74983; |u_4| - tanh eta = -0.766497
+    Q: |T| = 4 (sign -1), class (14, 16), u = 1/15, u_4 = 1/15, tanh eta = 0 = 0.0; |u| - tanh eta = 0.0666667; |u_4| - tanh eta = 0.0666667
+    Q: |T| = 6 (sign -1), class (14, 16), u = 1/15, u_4 = -1/20, tanh eta = sqrt(15)/9 = 0.430331; |u| - tanh eta = -0.363665; |u_4| - tanh eta = -0.380331
+    Q: |T| = 8 (sign -1), class (14, 16), u = 1/15, u_4 = 1/30, tanh eta = sqrt(3)/6 = 0.288675; |u| - tanh eta = -0.222008; |u_4| - tanh eta = -0.255342
+    Q: |T| = 10 (sign -1), class (14, 16), u = 1/15, u_4 = -1/20, tanh eta = sqrt(15)/15 = 0.258199; |u| - tanh eta = -0.191532; |u_4| - tanh eta = -0.208199
+    Qbar: |T| = 4 (sign -1), class (14, 16), u = 1/15, u_4 = 1/20, tanh eta = sqrt(6)/3 = 0.816497; |u| - tanh eta = -0.74983; |u_4| - tanh eta = -0.766497
+    Qbar: |T| = 4 (sign +1), class (14, 16), u = 1/15, u_4 = 1/20, tanh eta = sqrt(6)/3 = 0.816497; |u| - tanh eta = -0.74983; |u_4| - tanh eta = -0.766497
+    Qbar: |T| = 4 (sign +1), class (14, 16), u = 1/15, u_4 = 1/15, tanh eta = 0 = 0.0; |u| - tanh eta = 0.0666667; |u_4| - tanh eta = 0.0666667
+    Qbar: |T| = 6 (sign +1), class (14, 16), u = 1/15, u_4 = -1/20, tanh eta = sqrt(15)/9 = 0.430331; |u| - tanh eta = -0.363665; |u_4| - tanh eta = -0.380331
+    Qbar: |T| = 8 (sign +1), class (14, 16), u = 1/15, u_4 = 1/30, tanh eta = sqrt(3)/6 = 0.288675; |u| - tanh eta = -0.222008; |u_4| - tanh eta = -0.255342
+    Qbar: |T| = 10 (sign +1), class (14, 16), u = 1/15, u_4 = -1/20, tanh eta = sqrt(15)/15 = 0.258199; |u| - tanh eta = -0.191532; |u_4| - tanh eta = -0.208199
+    d^c: |T| = 4 (sign -1), class (16, 14), u = -1/15, u_4 = 7/15, tanh eta = sqrt(3)/3 = 0.57735; |u| - tanh eta = -0.510684; |u_4| - tanh eta = -0.110684
+    d^c: |T| = 6 (sign -1), class (16, 14), u = -1/15, u_4 = -1/20, tanh eta = sqrt(15)/9 = 0.430331; |u| - tanh eta = -0.363665; |u_4| - tanh eta = -0.380331
+    d^c: |T| = 8 (sign -1), class (16, 14), u = -1/15, u_4 = -2/15, tanh eta = sqrt(6)/6 = 0.408248; |u| - tanh eta = -0.341582; |u_4| - tanh eta = -0.274915
+    d^c: |T| = 8 (sign -1), class (16, 14), u = -1/15, u_4 = -1/15, tanh eta = 0 = 0.0; |u| - tanh eta = 0.0666667; |u_4| - tanh eta = 0.0666667
+    d^c: |T| = 10 (sign -1), class (16, 14), u = -1/15, u_4 = -1/20, tanh eta = sqrt(15)/15 = 0.258199; |u| - tanh eta = -0.191532; |u_4| - tanh eta = -0.208199
+    d^c: |T| = 14 (sign -1), class (16, 14), u = -1/15, u_4 = -1/15, tanh eta = sqrt(15)/21 = 0.184428; |u| - tanh eta = -0.117761; |u_4| - tanh eta = -0.117761
+    d^c: |T| = 16 (sign -1), class (16, 14), u = -1/15, u_4 = -4/15, tanh eta = sqrt(6)/12 = 0.204124; |u| - tanh eta = -0.137457; |u_4| - tanh eta = 0.0625425
+    dbar: |T| = 4 (sign +1), class (16, 14), u = -1/15, u_4 = 7/15, tanh eta = sqrt(3)/3 = 0.57735; |u| - tanh eta = -0.510684; |u_4| - tanh eta = -0.110684
+    dbar: |T| = 6 (sign +1), class (16, 14), u = -1/15, u_4 = -1/20, tanh eta = sqrt(15)/9 = 0.430331; |u| - tanh eta = -0.363665; |u_4| - tanh eta = -0.380331
+    dbar: |T| = 8 (sign +1), class (16, 14), u = -1/15, u_4 = -2/15, tanh eta = sqrt(6)/6 = 0.408248; |u| - tanh eta = -0.341582; |u_4| - tanh eta = -0.274915
+    dbar: |T| = 8 (sign +1), class (16, 14), u = -1/15, u_4 = -1/15, tanh eta = 0 = 0.0; |u| - tanh eta = 0.0666667; |u_4| - tanh eta = 0.0666667
+    dbar: |T| = 10 (sign +1), class (16, 14), u = -1/15, u_4 = -1/20, tanh eta = sqrt(15)/15 = 0.258199; |u| - tanh eta = -0.191532; |u_4| - tanh eta = -0.208199
+    dbar: |T| = 14 (sign +1), class (16, 14), u = -1/15, u_4 = -1/15, tanh eta = sqrt(15)/21 = 0.184428; |u| - tanh eta = -0.117761; |u_4| - tanh eta = -0.117761
+    dbar: |T| = 16 (sign +1), class (16, 14), u = -1/15, u_4 = -4/15, tanh eta = sqrt(6)/12 = 0.204124; |u| - tanh eta = -0.137457; |u_4| - tanh eta = 0.0625425
+    e^c: |T| = 16 (sign -1), class (24, 6), u = -3/5, u_4 = -4/15, tanh eta = sqrt(6)/12 = 0.204124; |u| - tanh eta = 0.395876; |u_4| - tanh eta = 0.0625425
+    e^c: |T| = 18 (sign -1), class (24, 6), u = -3/5, u_4 = -1/5, tanh eta = sqrt(15)/27 = 0.143444; |u| - tanh eta = 0.456556; |u_4| - tanh eta = 0.0565562
+    e^c: |T| = 24 (sign -1), class (24, 6), u = -3/5, u_4 = -3/5, tanh eta = 0 = 0.0; |u| - tanh eta = 0.6; |u_4| - tanh eta = 0.6
+    ebar: |T| = 16 (sign +1), class (24, 6), u = -3/5, u_4 = -4/15, tanh eta = sqrt(6)/12 = 0.204124; |u| - tanh eta = 0.395876; |u_4| - tanh eta = 0.0625425
+    ebar: |T| = 18 (sign +1), class (24, 6), u = -3/5, u_4 = -1/5, tanh eta = sqrt(15)/27 = 0.143444; |u| - tanh eta = 0.456556; |u_4| - tanh eta = 0.0565562
+    ebar: |T| = 24 (sign +1), class (24, 6), u = -3/5, u_4 = -3/5, tanh eta = 0 = 0.0; |u| - tanh eta = 0.6; |u_4| - tanh eta = 0.6
+    nu^c/singlet: |T| = 6 (sign -1), class (18, 12), u = -1/5, u_4 = -1/20, tanh eta = sqrt(15)/9 = 0.430331; |u| - tanh eta = -0.230331; |u_4| - tanh eta = -0.380331
+    nu^c/singlet: |T| = 6 (sign +1), class (18, 12), u = -1/5, u_4 = -1/20, tanh eta = sqrt(15)/9 = 0.430331; |u| - tanh eta = -0.230331; |u_4| - tanh eta = -0.380331
+    nu^c/singlet: |T| = 8 (sign -1), class (18, 12), u = -1/5, u_4 = -2/15, tanh eta = sqrt(6)/6 = 0.408248; |u| - tanh eta = -0.208248; |u_4| - tanh eta = -0.274915
+    nu^c/singlet: |T| = 8 (sign +1), class (18, 12), u = -1/5, u_4 = -2/15, tanh eta = sqrt(6)/6 = 0.408248; |u| - tanh eta = -0.208248; |u_4| - tanh eta = -0.274915
+    u^c: |T| = 8 (sign +1), class (18, 12), u = -1/5, u_4 = -2/15, tanh eta = sqrt(6)/6 = 0.408248; |u| - tanh eta = -0.208248; |u_4| - tanh eta = -0.274915
+    u^c: |T| = 10 (sign +1), class (18, 12), u = -1/5, u_4 = -1/20, tanh eta = sqrt(15)/15 = 0.258199; |u| - tanh eta = -0.0581989; |u_4| - tanh eta = -0.208199
+    u^c: |T| = 14 (sign +1), class (18, 12), u = -1/5, u_4 = -1/15, tanh eta = sqrt(15)/21 = 0.184428; |u| - tanh eta = 0.0155722; |u_4| - tanh eta = -0.117761
+    u^c: |T| = 16 (sign +1), class (18, 12), u = -1/5, u_4 = -4/15, tanh eta = sqrt(6)/12 = 0.204124; |u| - tanh eta = -0.00412415; |u_4| - tanh eta = 0.0625425
+    u^c: |T| = 16 (sign +1), class (18, 12), u = -1/5, u_4 = -1/5, tanh eta = 0 = 0.0; |u| - tanh eta = 0.2; |u_4| - tanh eta = 0.2
+    u^c: |T| = 18 (sign +1), class (18, 12), u = -1/5, u_4 = -1/5, tanh eta = sqrt(15)/27 = 0.143444; |u| - tanh eta = 0.0565562; |u_4| - tanh eta = 0.0565562
+    ubar(u): |T| = 8 (sign -1), class (18, 12), u = -1/5, u_4 = -2/15, tanh eta = sqrt(6)/6 = 0.408248; |u| - tanh eta = -0.208248; |u_4| - tanh eta = -0.274915
+    ubar(u): |T| = 10 (sign -1), class (18, 12), u = -1/5, u_4 = -1/20, tanh eta = sqrt(15)/15 = 0.258199; |u| - tanh eta = -0.0581989; |u_4| - tanh eta = -0.208199
+    ubar(u): |T| = 14 (sign -1), class (18, 12), u = -1/5, u_4 = -1/15, tanh eta = sqrt(15)/21 = 0.184428; |u| - tanh eta = 0.0155722; |u_4| - tanh eta = -0.117761
+    ubar(u): |T| = 16 (sign -1), class (18, 12), u = -1/5, u_4 = -4/15, tanh eta = sqrt(6)/12 = 0.204124; |u| - tanh eta = -0.00412415; |u_4| - tanh eta = 0.0625425
+    ubar(u): |T| = 16 (sign -1), class (18, 12), u = -1/5, u_4 = -1/5, tanh eta = 0 = 0.0; |u| - tanh eta = 0.2; |u_4| - tanh eta = 0.2
+    ubar(u): |T| = 18 (sign -1), class (18, 12), u = -1/5, u_4 = -1/5, tanh eta = sqrt(15)/27 = 0.143444; |u| - tanh eta = 0.0565562; |u_4| - tanh eta = 0.0565562
+  older labels, the 128 matter roots: (kind without sign: {(|T|, class of the day, u, u_4, tanh^2)})
+    d: [(2, (14, 16), '1/15', '-1/30', '5/3'), (2, (16, 14), '-1/15', '-1/30', '5/3'), (2, (18, 12), '-1/5', '-1/30', '5/3'), (6, (14, 16), '1/15', '-1/20', '5/27'), (6, (15, 15), '0', '-1/20', '5/27'), (6, (16, 14), '-1/15', '-1/20', '5/27'), (6, (18, 12), '-1/5', '-1/20', '5/27'), (10, (14, 16), '1/15', '-1/20', '1/15'), (10, (15, 15), '0', '-1/20', '1/15'), (10, (16, 14), '-1/15', '-1/20', '1/15'), (10, (18, 12), '-1/5', '-1/20', '1/15')]
+    d^c: [(2, (10, 20), '1/3', '1/10', '5/3'), (2, (14, 16), '1/15', '1/10', '5/3'), (2, (16, 14), '-1/15', '1/10', '5/3'), (6, (14, 16), '1/15', '-1/20', '5/27'), (6, (15, 15), '0', '-1/20', '5/27'), (6, (16, 14), '-1/15', '-1/20', '5/27'), (6, (18, 12), '-1/5', '-1/20', '5/27'), (10, (14, 16), '1/15', '-1/20', '1/15'), (10, (15, 15), '0', '-1/20', '1/15'), (10, (16, 14), '-1/15', '-1/20', '1/15'), (10, (18, 12), '-1/5', '-1/20', '1/15')]
+    e: [(18, (15, 15), '0', '-1/5', '5/243'), (18, (18, 12), '-1/5', '-1/5', '5/243'), (18, (24, 6), '-3/5', '-1/5', '5/243')]
+    e^c: [(14, (15, 15), '0', '-1/15', '5/147'), (14, (16, 14), '-1/15', '-1/15', '5/147'), (14, (18, 12), '-1/5', '-1/15', '5/147')]
+    nu: [(6, (14, 16), '1/15', '-1/20', '5/27'), (6, (15, 15), '0', '-1/20', '5/27'), (6, (16, 14), '-1/15', '-1/20', '5/27'), (6, (18, 12), '-1/5', '-1/20', '5/27')]
+    nu^c: [(10, (14, 16), '1/15', '-1/20', '1/15'), (10, (15, 15), '0', '-1/20', '1/15'), (10, (16, 14), '-1/15', '-1/20', '1/15'), (10, (18, 12), '-1/5', '-1/20', '1/15')]
+    u: [(2, (14, 16), '1/15', '-1/30', '5/3'), (2, (16, 14), '-1/15', '-1/30', '5/3'), (2, (18, 12), '-1/5', '-1/30', '5/3'), (10, (14, 16), '1/15', '-1/20', '1/15'), (10, (15, 15), '0', '-1/20', '1/15'), (10, (16, 14), '-1/15', '-1/20', '1/15'), (10, (18, 12), '-1/5', '-1/20', '1/15'), (18, (15, 15), '0', '-1/5', '5/243'), (18, (18, 12), '-1/5', '-1/5', '5/243'), (18, (24, 6), '-3/5', '-1/5', '5/243')]
+    u^c: [(2, (10, 20), '1/3', '1/10', '5/3'), (2, (14, 16), '1/15', '1/10', '5/3'), (2, (16, 14), '-1/15', '1/10', '5/3'), (6, (14, 16), '1/15', '-1/20', '5/27'), (6, (15, 15), '0', '-1/20', '5/27'), (6, (16, 14), '-1/15', '-1/20', '5/27'), (6, (18, 12), '-1/5', '-1/20', '5/27'), (14, (15, 15), '0', '-1/15', '5/147'), (14, (16, 14), '-1/15', '-1/15', '5/147'), (14, (18, 12), '-1/5', '-1/15', '5/147')]
+  the identities squared (so that both sides are rational), on the 182 time-like roots; number of roots on which each holds, for the day's and the four days' counts:
+    {"('sin(theta) = tanh(eta)  [u^2 = t^2]', 'day')": 8, "('cos(theta) = 1/cosh(eta)  [4 alpha omega = 1 - t^2]', 'day')": 8, "('sin(theta) = tanh(2 eta)  [u^2 (1+t^2)^2 = 4 t^2]', 'day')": 8, "('sin(2 theta) = tanh(eta)  [4 u^2 (1-u^2) = t^2]', 'day')": 8, "('sin(theta) = tanh(eta)  [u^2 = t^2]', 'four days')": 8, "('cos(theta) = 1/cosh(eta)  [4 alpha omega = 1 - t^2]', 'four days')": 8, "('sin(theta) = tanh(2 eta)  [u^2 (1+t^2)^2 = 4 t^2]', 'four days')": 8, "('sin(2 theta) = tanh(eta)  [4 u^2 (1-u^2) = t^2]', 'four days')": 8}
+  tan(m) = e^eta, N = e^(-2 eta): e^(2 eta) = (1 + t)/(1 - t) is a quadratic irrational for irrational t, N is rational: fails on every time-like root with irrational tanh eta: True ; roots at rest (T != 0, s = 0): 38 with classes [((14, 16), 8), ((15, 15), 8), ((16, 14), 12), ((18, 12), 6), ((24, 6), 4)] and four-day counts [((56, 64), 8), ((60, 60), 8), ((64, 56), 12), ((72, 48), 6), ((96, 24), 4)]
+
+=== 4. The mass shell from the frame: is a matter root's frame a point on the walk's shell with m from its counts? ===
+  walk: cos(w) = cos(m) cos(phi_k), two branches of phi_k: cos(phi) = prod cos(k_a/2) [A]; cos(2 phi) = prod cos(k_a) [B] (the brief's (1 - cos kx cos ky cos kz)/2 = sin^2 phi).
+  frame: E^2 = m_f^2 + p^2, E = (sqrt3/2)|T|, p^2 = |s|^2 = (q_x^2 + q_y^2 + q_z^2)/4, q_a = <v, x_a> whole. Spatial parts q of the matter roots (sorted sizes): [((0, 2, 4), 128)]
+  128 assignments (w = unit x T or unit x (sqrt3/2)T; k_a = unit x q_a; units 2pi/30, 2pi/60, 2pi/120, 2pi/240; m from the day or the four days; branch A or B): assignments exact on all 128: 0; assignments exact on at least one root: 0
+    smallest largest-miss: |cos w - cos m cos phi| max 0.32485, min 0.014098: w = 2pi/120 x T, k = 2pi/240 x q, m from four days, branch B
+    smallest largest-miss: |cos w - cos m cos phi| max 0.32485, min 0.014099: w = 2pi/120 x T, k = 2pi/240 x q, m from four days, branch A
+    smallest largest-miss: |cos w - cos m cos phi| max 0.32622, min 0.076126: w = 2pi/120 x (sqrt3/2) T, k = 2pi/240 x q, m from four days, branch B
+    smallest largest-miss: |cos w - cos m cos phi| max 0.32622, min 0.076127: w = 2pi/120 x (sqrt3/2) T, k = 2pi/240 x q, m from four days, branch A
+    smallest single-root miss over all: 0.0018888 (w = 2pi/240 x T, k = 2pi/240 x q, m from day, branch A)
+  the shell as sin^2(w) = sin^2(m) + cos^2(m) Phi with sin(w) := own time per tick; Phi = (sin^2 w - omega)/alpha should then be ONE number on all matter (p^2 = 5 on all):
+    sin w = |T|/30, m from the day: 18 values of Phi, from -149/75 to 1/5; all >= 0: False
+    sin w = |T|/30, m from the four days: 6 values of Phi, from -491/405 to -1/15; all >= 0: False
+    sin w = |T|/120, m from the day: 18 values of Phi, from -2399/1200 to -71/320; all >= 0: False
+    sin w = |T|/120, m from the four days: 6 values of Phi, from -1979/1620 to -151/240; all >= 0: False
+    sin w = (sqrt3/2)|T|/30, m from the day: 18 values of Phi, from -199/100 to 7/80; all >= 0: False
+    sin w = (sqrt3/2)|T|/30, m from the four days: 6 values of Phi, from -164/135 to -13/60; all >= 0: False
+    sin w = |T|/Q_4, m from the day: 20 values of Phi, from -725/363 to -19/256; all >= 0: False
+    sin w = |T|/Q_4, m from the four days: 6 values of Phi, from -11959/9801 to -83/192; all >= 0: False
+    sin w = |f|/Q of the day, m from the day: 8 values of Phi, from -2 to 1; all >= 0: False
+    sin w = |f|/Q of the day, m from the four days: 17 values of Phi, from -11/9 to 1; all >= 0: False
+  the frame's own shell in the walk's form: 1/cosh^2(eta) = m_f^2/E^2, i.e. cos(gd eta) = m_f/E (gd the modem's theta of phi = eta); the walk's is cos(w) = cos(m) cos(phi): the frame's has one factor, the walk's two.
+  with cos(w) := m_f/E and cos(m) = sqrt(alpha): cos(phi) = (m_f/E)/sqrt(alpha) on the time-like matter roots (must be <= 1 for a real k): values ['1.1065', '1.1653', '1.236', '1.2472', '1.2688', '1.2766', '1.2776', '1.3214', '1.3229', '1.3458', '1.3663', '1.39', '1.3996', '1.4142']
+
+=== 5. The amount as an amplitude: equal amounts v on the ten joining roots (all (15,15)), w on the twenty movers (all (18,12)) ===
+  sin(lambda): v = sqrt(1/2), w = sqrt(2/5), w/v = 2/sqrt5;  tan(lambda) = e^phi (one and the same number): v = 1, w = sqrt(2/3), w/v = sqrt(2/3).
+  STRUCTURE asked first: are equal amounts kept by the mirrors? the lifted mirror on the ten joining root vectors (sign, image):
+    mirror 1~2: fixed with sign +1: 4; carried to another joining root: 6 (signs [(-1, 3), (1, 3)]); sign -1 on itself: 0
+    mirror 3~4: fixed with sign +1: 4; carried to another joining root: 6 (signs [(-1, 3), (1, 3)]); sign -1 on itself: 0
+    mirror 1~4: fixed with sign +1: 4; carried to another joining root: 6 (signs [(-1, 3), (1, 3)]); sign -1 on itself: 0
+    mirror 2~3: fixed with sign +1: 4; carried to another joining root: 6 (signs [(-1, 3), (1, 3)]); sign -1 on itself: 0
+  (i) no mirrors: the whole sector of each charge (one colour), rows = all matter and mover roots of that charge, columns their opposites; table entry = bracket sign x amount; mass^2 = eigenvalues of F F^T. Each Dirac mass appears twice (the table holds both orders).
+    [standard sign] lepton (charge +1), joining roots only (v = 1): 15 states {'Lbar': 10, 'e^c': 5}; rank 10; mass^2 polynomial (x in units of v^2): x**5*(x - 10)**2*(x**2 - 10*x + 5)**4
+    [standard sign] lepton (charge +1), joining roots v = 1 and movers w = t: 15 states {'Lbar': 10, 'e^c': 5}; rank 14; mass^2 polynomial (x in units of v^2): x*(2000*t**12*x - 800*t**12 - 8500*t**10*x**2 - 120*t**10*x + 2432*t**10 + 10825*t**8*x**3 - 19290*t**8*x**2 + 1984*t**8*x - 3520*t**8 - 3900*t**6*x**4 + 30836*t**6*x**3 - 21280*t**6*x**2 + 10992*t**6*x + 2944*t**6 + 590*t**4*x**5 - 8872*t**4*x**4 + 33214*t**4*x**3 - 18140*t**4*x**2 - 592*t**4*x - 1056*t**4 - 40*t**2*x**6 + 900*t**2*x**5 - 6348*t**2*x**4 + 14340*t**2*x**3 - 9340*t**2*x**2 + 2120*t**2*x + x**7 - 30*x**6 + 310*x**5 - 1200*x**4 + 1025*x**3 - 250*x**2)**2
+    [standard sign] down (charge -1/3, one colour), joining roots only (v = 1): 15 states {'Q': 5, 'dbar': 10}; rank 10; mass^2 polynomial (x in units of v^2): x**5*(x - 10)**2*(x**2 - 10*x + 5)**4
+    [standard sign] down (charge -1/3, one colour), joining roots v = 1 and movers w = t: 15 states {'Q': 5, 'dbar': 10}; rank 14; mass^2 polynomial (x in units of v^2): x*(2000*t**12*x - 800*t**12 - 8500*t**10*x**2 - 120*t**10*x + 2432*t**10 + 10825*t**8*x**3 - 19290*t**8*x**2 + 1984*t**8*x - 3520*t**8 - 3900*t**6*x**4 + 30836*t**6*x**3 - 21280*t**6*x**2 + 10992*t**6*x + 2944*t**6 + 590*t**4*x**5 - 8872*t**4*x**4 + 33214*t**4*x**3 - 18140*t**4*x**2 - 592*t**4*x - 1056*t**4 - 40*t**2*x**6 + 900*t**2*x**5 - 6348*t**2*x**4 + 14340*t**2*x**3 - 9340*t**2*x**2 + 2120*t**2*x + x**7 - 30*x**6 + 310*x**5 - 1200*x**4 + 1025*x**3 - 250*x**2)**2
+    [standard sign] up (charge +2/3, one colour), joining roots only (v = 1): 10 states {'Q': 5, 'ubar(u)': 5}; rank 8; mass^2 polynomial (x in units of v^2): x**2*(x**2 - 10*x + 5)**4
+    [standard sign] up (charge +2/3, one colour), joining roots v = 1 and movers w = t: 10 states {'Q': 5, 'ubar(u)': 5}; rank 8; mass^2 polynomial (x in units of v^2): x**2*(5*t**4 - 4*t**3 - 10*t**2*x - 2*t**2 + 4*t*x - 4*t + x**2 - 10*x + 5)**2*(5*t**4 + 4*t**3 - 10*t**2*x - 2*t**2 - 4*t*x + 4*t + x**2 - 10*x + 5)**2
+    [standard sign] neutral, joining roots only (v = 1): 40 states {'L': 10, 'Lbar': 10, 'nu^c/singlet': 20}; rank 36; mass^2 polynomial (x in units of v^2): x**4*(x**2 - 24*x + 16)**2*(x**2 - 20*x + 80)**4*(x**2 - 10*x + 5)**4*(x**4 - 18*x**3 + 93*x**2 - 108*x + 16)**4
+    [standard sign] neutral, joining roots v = 1 and movers w = t: 40 states {'L': 10, 'Lbar': 10, 'nu^c/singlet': 20}; rank 36; mass^2 polynomial (x in units of v^2): x**4*(5*t**4 - 4*t**3 - 10*t**2*x - 2*t**2 + 4*t*x - 4*t + x**2 - 10*x + 5)**2*(5*t**4 + 4*t**3 - 10*t**2*x - 2*t**2 - 4*t*x + 4*t + x**2 - 10*x + 5)**2*(80*t**4 - 64*t**3 - 20*t**2*x + 224*t**2 + 8*t*x - 64*t + x**2 - 20*x + 80)**2*(80*t**4 + 64*t**3 - 20*t**2*x + 224*t**2 - 8*t*x + 64*t + x**2 - 20*x + 80)**2*(160000*t**16*x**2 - 153600*t**16*x + 4096*t**16 - 560000*t**14*x**3 + 704000*t**14*x**2 + 38912*t**14*x - 24576*t**14 + 646000*t**12*x**4 - 1943680*t**12*x**3 - 310272*t**12*x**2 + 600064*t**12*x + 53248*t**12 - 351000*t**10*x**5 + 1973440*t**10*x**4 - 400000*t**10*x**3 - 489984*t**10*x**2 - 335872*t**10*x - 40960*t**10 + 101225*t**8*x**6 - 942448*t**8*x**5 + 1373856*t**8*x**4 + 1219456*t**8*x**3 + 285952*t**8*x**2 - 546816*t**8*x - 16384*t**8 - 16100*t**6*x**7 + 237804*t**6*x**6 - 942800*t**6*x**5 + 804672*t**6*x**4 + 586624*t**6*x**3 - 827904*t**6*x**2 + 260096*t**6*x + 40960*t**6 + 1390*t**4*x**8 - 32372*t**4*x**7 + 263942*t**4*x**6 - 937856*t**4*x**5 + 1617264*t**4*x**4 - 914816*t**4*x**3 - 389632*t**4*x**2 + 243712*t**4*x - 12288*t**4 - 60*t**2*x**9 + 2228*t**2*x**8 - 32300*t**2*x**7 + 233868*t**2*x**6 - 900952*t**2*x**5 + 1822848*t**2*x**4 - 1725824*t**2*x**3 + 615936*t**2*x**2 - 45056*t**2*x - 8192*t**2 + x**10 - 60*x**9 + 1390*x**8 - 16380*x**7 + 106265*x**6 - 379344*x**5 + 711680*x**4 - 685440*x**3 + 317440*x**2 - 61440*x + 4096)**2
+  [66 s]
+    lepton (charge +1), joining roots only: masses in units of v (digits): [('3.1622777', 2), ('3.0776835', 4), ('0.72654253', 4), ('0.0', 5)]
+    lepton (charge +1), sin: t = 2/sqrt5: masses in units of v (value: multiplicity; digits): [('4.5451498', 2), ('4.2728306', 2), ('3.7996995', 2), ('2.7810796', 2), ('0.75667529', 2), ('0.58052765', 2), ('0.053316364', 2), ('0.0', 1)]
+    lepton (charge +1), tan = e^phi: t = sqrt(2/3): masses in units of v (value: multiplicity; digits): [('4.3484725', 2), ('4.1072722', 2), ('3.6661829', 2), ('2.5679781', 2), ('0.72402012', 2), ('0.56498795', 2), ('0.094572372', 2), ('0.0', 1)]
+    down (charge -1/3, one colour), joining roots only: masses in units of v (digits): [('3.1622777', 2), ('3.0776835', 4), ('0.72654253', 4), ('0.0', 5)]
+    down (charge -1/3, one colour), sin: t = 2/sqrt5: masses in units of v (value: multiplicity; digits): [('4.5451498', 2), ('4.2728306', 2), ('3.7996995', 2), ('2.7810796', 2), ('0.75667529', 2), ('0.58052765', 2), ('0.053316364', 2), ('0.0', 1)]
+    down (charge -1/3, one colour), tan = e^phi: t = sqrt(2/3): masses in units of v (value: multiplicity; digits): [('4.3484725', 2), ('4.1072722', 2), ('3.6661829', 2), ('2.5679781', 2), ('0.72402012', 2), ('0.56498795', 2), ('0.094572372', 2), ('0.0', 1)]
+    up (charge +2/3, one colour), joining roots only: masses in units of v (digits): [('3.0776835', 4), ('0.72654253', 4), ('0.0', 2)]
+    up (charge +2/3, one colour), sin: t = 2/sqrt5: masses in units of v (value: multiplicity; digits): [('4.5777114', 2), ('3.796206', 2), ('0.78883889', 2), ('0.10540926', 2), ('0.0', 2)]
+    up (charge +2/3, one colour), tan = e^phi: t = sqrt(2/3): masses in units of v (value: multiplicity; digits): [('4.398513', 2), ('3.6561383', 2), ('0.76533439', 2), ('0.18257421', 2), ('0.0', 2)]
+    neutral, joining roots only: masses in units of v (digits): [('4.8284271', 2), ('3.8042261', 4), ('3.0776835', 4), ('2.9710113', 4), ('2.7616947', 4), ('2.351141', 4), ('1.1717689', 4), ('0.82842712', 2), ('0.72654253', 4), ('0.41604283', 4), ('0.0', 4)]
+    neutral, sin: t = 2/sqrt5: masses in units of v (value: multiplicity; digits): [('7.2390369', 2), ('5.3665503', 2), ('4.5777114', 2), ('4.5445242', 2), ('3.9016153', 2), ('3.796206', 2), ('3.7888725', 2), ('3.7419905', 2), ('3.6907968', 2), ('3.4000115', 2), ('2.0973542', 2), ('2.0539746', 2), ('0.82568179', 2), ('0.78883889', 2), ('0.25251489', 2), ('0.11438729', 2), ('0.10540926', 2), ('0.06905599', 2), ('0.0', 4)]
+    neutral, tan = e^phi: t = sqrt(2/3): masses in units of v (value: multiplicity; digits): [('6.9522539', 2), ('5.1638474', 2), ('4.398513', 2), ('4.3435702', 2), ('3.8387125', 2), ('3.6561383', 2), ('3.6331786', 2), ('3.5998112', 2), ('3.4735641', 2), ('3.3245593', 2), ('2.0235091', 2), ('1.9443866', 2), ('0.83657704', 2), ('0.76533439', 2), ('0.42227948', 2), ('0.18257421', 2), ('0.13904939', 2), ('0.12443385', 2), ('0.0', 4)]
+    exact, joining roots only: x^2 - 10x + 5 = 0: x = 5 +- 2 sqrt5 = tan^2(72 deg), tan^2(36 deg): True True ; x^2 - 20x + 80: x = 10 +- 2 sqrt5; x^2 - 24x + 16: x = 12 +- 8 sqrt2
+    up with movers, exact mass^2/v^2, sin: t = 2/sqrt5: ['4*sqrt(5)/5 + 9 + 2*sqrt(72*sqrt(5) + 485)/5', '-2*sqrt(72*sqrt(5) + 485)/5 + 4*sqrt(5)/5 + 9', '-4*sqrt(5)/5 + 2*sqrt(485 - 72*sqrt(5))/5 + 9', '-2*sqrt(485 - 72*sqrt(5))/5 - 4*sqrt(5)/5 + 9']
+    up with movers, exact mass^2/v^2, tan = e^phi: t = sqrt(2/3): ['2*sqrt(6)/3 + 25/3 + 2*sqrt(20*sqrt(6) + 149)/3', '-2*sqrt(20*sqrt(6) + 149)/3 + 2*sqrt(6)/3 + 25/3', '-2*sqrt(6)/3 + 2*sqrt(149 - 20*sqrt(6))/3 + 25/3', '-2*sqrt(149 - 20*sqrt(6))/3 - 2*sqrt(6)/3 + 25/3']
+  (ii) the same with another sign convention of the bracket (a random order of the nodes and random signs of the 240 root vectors): "equal amounts" then means other relative signs.
+    [other sign] lepton (charge +1), joining roots only (v = 1): 15 states {'Lbar': 10, 'e^c': 5}; rank 10; mass^2 polynomial (x in units of v^2): x**5*(x - 10)**2*(x - 7)**4*(x - 3)**4
+    [other sign] lepton (charge +1), joining roots v = 1 and movers w = t: 15 states {'Lbar': 10, 'e^c': 5}; rank 14; mass^2 polynomial (x in units of v^2): x*(7056*t**12*x - 3360*t**12 - 15540*t**10*x**2 + 48136*t**10*x + 6784*t**10 + 11113*t**8*x**3 - 54250*t**8*x**2 + 7808*t**8*x - 5824*t**8 - 3580*t**6*x**4 + 29028*t**6*x**3 - 60400*t**6*x**2 + 81968*t**6*x + 4736*t**6 + 558*t**4*x**5 - 7640*t**4*x**4 + 32926*t**4*x**3 - 52940*t**4*x**2 + 5680*t**4*x - 2336*t**4 - 40*t**2*x**6 + 852*t**2*x**5 - 6620*t**2*x**4 + 24052*t**2*x**3 - 45420*t**2*x**2 + 39816*t**2*x + x**7 - 30*x**6 + 342*x**5 - 1840*x**4 + 4641*x**3 - 4410*x**2)**2
+    [other sign] down (charge -1/3, one colour), joining roots only (v = 1): 15 states {'Q': 5, 'dbar': 10}; rank 10; mass^2 polynomial (x in units of v^2): x**5*(x - 10)**2*(x - 7)**4*(x - 3)**4
+    [other sign] down (charge -1/3, one colour), joining roots v = 1 and movers w = t: 15 states {'Q': 5, 'dbar': 10}; rank 14; mass^2 polynomial (x in units of v^2): x*(7056*t**12*x - 3360*t**12 - 15540*t**10*x**2 + 48136*t**10*x + 6784*t**10 + 11113*t**8*x**3 - 54250*t**8*x**2 + 7808*t**8*x - 5824*t**8 - 3580*t**6*x**4 + 29028*t**6*x**3 - 60400*t**6*x**2 + 81968*t**6*x + 4736*t**6 + 558*t**4*x**5 - 7640*t**4*x**4 + 32926*t**4*x**3 - 52940*t**4*x**2 + 5680*t**4*x - 2336*t**4 - 40*t**2*x**6 + 852*t**2*x**5 - 6620*t**2*x**4 + 24052*t**2*x**3 - 45420*t**2*x**2 + 39816*t**2*x + x**7 - 30*x**6 + 342*x**5 - 1840*x**4 + 4641*x**3 - 4410*x**2)**2
+    [other sign] up (charge +2/3, one colour), joining roots only (v = 1): 10 states {'Q': 5, 'ubar(u)': 5}; rank 8; mass^2 polynomial (x in units of v^2): x**2*(x - 7)**4*(x - 3)**4
+    [other sign] up (charge +2/3, one colour), joining roots v = 1 and movers w = t: 10 states {'Q': 5, 'ubar(u)': 5}; rank 8; mass^2 polynomial (x in units of v^2): x**2*(21*t**4 - 8*t**3 - 10*t**2*x + 6*t**2 + 8*t + x**2 - 10*x + 21)**2*(21*t**4 + 8*t**3 - 10*t**2*x + 6*t**2 - 8*t + x**2 - 10*x + 21)**2
+    [other sign] neutral, joining roots only (v = 1): 40 states {'L': 10, 'Lbar': 10, 'nu^c/singlet': 20}; rank 36; mass^2 polynomial (x in units of v^2): x**4*(x - 7)**4*(x - 3)**4*(x - 1)**2*(x**2 - 20*x + 16)**4*(x**3 - 25*x**2 + 136*x - 144)**2*(x**3 - 17*x**2 + 44*x - 16)**4
+    [other sign] neutral, joining roots v = 1 and movers w = t: 40 states {'L': 10, 'Lbar': 10, 'nu^c/singlet': 20}; rank 36; mass^2 polynomial (x in units of v^2): x**4*(16*t**4 - 32*t**3 - 20*t**2*x + 176*t**2 + 32*t + x**2 - 20*x + 16)**2*(16*t**4 + 32*t**3 - 20*t**2*x + 176*t**2 - 32*t + x**2 - 20*x + 16)**2*(21*t**4 - 8*t**3 - 10*t**2*x + 6*t**2 + 8*t + x**2 - 10*x + 21)**2*(21*t**4 + 8*t**3 - 10*t**2*x + 6*t**2 - 8*t + x**2 - 10*x + 21)**2*(241920*t**16*x**2 - 464896*t**16*x + 4096*t**16 - 736128*t**14*x**3 + 2666496*t**14*x**2 - 1480704*t**14*x + 114688*t**14 + 816240*t**12*x**4 - 4905216*t**12*x**3 + 5871360*t**12*x**2 - 3139584*t**12*x + 704512*t**12 - 421656*t**10*x**5 + 4054048*t**10*x**4 - 9987072*t**10*x**3 + 10661376*t**10*x**2 + 763904*t**10*x - 1425408*t**10 + 114441*t**8*x**6 - 1642096*t**8*x**5 + 7091488*t**8*x**4 - 15996800*t**8*x**3 + 15353600*t**8*x**2 - 9410560*t**8*x - 73728*t**8 - 17188*t**6*x**7 + 356940*t**6*x**6 - 2570960*t**6*x**5 + 9767552*t**6*x**4 - 17024896*t**6*x**3 + 12223488*t**6*x**2 - 985088*t**6*x + 933888*t**6 + 1422*t**4*x**8 - 42356*t**4*x**7 + 481286*t**4*x**6 - 2801792*t**4*x**5 + 8218608*t**4*x**4 - 11713536*t**4*x**3 + 7182592*t**4*x**2 - 1914880*t**4*x - 147456*t**4 - 60*t**2*x**9 + 2548*t**2*x**8 - 43052*t**2*x**7 + 368876*t**2*x**6 - 1647960*t**2*x**5 + 3740896*t**2*x**4 - 4024576*t**2*x**3 + 1629696*t**2*x**2 + 129024*t**2*x - 147456*t**2 + x**10 - 60*x**9 + 1422*x**8 - 17084*x**7 + 112569*x**6 - 422352*x**5 + 918272*x**4 - 1147776*x**3 + 792576*x**2 - 274432*x + 36864)**2
+    same polynomials as with the standard sign: {'lepton (charge +1) / joining roots only (v = 1)': False, 'lepton (charge +1) / joining roots v = 1 and movers w = t': False, 'down (charge -1/3, one colour) / joining roots only (v = 1)': False, 'down (charge -1/3, one colour) / joining roots v = 1 and movers w = t': False, 'up (charge +2/3, one colour) / joining roots only (v = 1)': False, 'up (charge +2/3, one colour) / joining roots v = 1 and movers w = t': False, 'neutral / joining roots only (v = 1)': False, 'neutral / joining roots v = 1 and movers w = t': False}
+    other-sign polynomials, joining roots only: {'lepton (charge +1)': 'x**5*(x - 10)**2*(x - 7)**4*(x - 3)**4', 'down (charge -1/3, one colour)': 'x**5*(x - 10)**2*(x - 7)**4*(x - 3)**4', 'up (charge +2/3, one colour)': 'x**2*(x - 7)**4*(x - 3)**4', 'neutral': 'x**4*(x - 7)**4*(x - 3)**4*(x - 1)**2*(x**2 - 20*x + 16)**4*(x**3 - 25*x**2 + 136*x - 144)**2*(x**3 - 17*x**2 + 44*x - 16)**4'}
+  (iii) with two mirrors (three generations kept; sectors as in run 1966/1968: Q, e^c: i and 1; u^c, five-bars: -i and 1). Only joining amounts enter these tables: the ratios are pure numbers, the same for sin, tan, e^phi.
+  (ii b) no mirrors, the 5 x 5 table Q with u^c and the 5 x 10 tables Q with d^c, e^c with the doublets, all 512 relative signs of ten equal amounts (digits): 2 different spectra (masses / v):
+      320 x: up (2.64575, 2.64575, 1.73205, 1.73205, 0.0); down (3.16228, 2.64575, 2.64575, 1.73205, 1.73205); lepton (3.16228, 2.64575, 2.64575, 1.73205, 1.73205)
+      192 x: up (3.07768, 3.07768, 0.72654, 0.72654, 0.0); down (3.16228, 3.07768, 3.07768, 0.72654, 0.72654); lepton (3.16228, 3.07768, 3.07768, 0.72654, 0.72654)
+    mirrors 12, 34; generations ['(1~2)', '(3~4)', 'X']:
+      ALL TEN amounts = v: ranks (up, down, lepton) (2, 3, 3); up mass^2: x*(x - 9)*(x - 1); down: x**3 - 10*x**2 + 22*x - 4; lepton: x**3 - 10*x**2 + 22*x - 4
+         masses / v: up ['3', '1', '0']; down ['2.62529729', '1.70536082', '0.44671982']; lepton ['2.62529729', '1.70536082', '0.44671982']
+         up table: [['-I', '-1 - I', 'sqrt(2)*(-1 - I)/2'], ['1 - I', '-I', 'sqrt(2)*(-1 - I)/2'], ['sqrt(2)*(-1 + I)/2', 'sqrt(2)*(-1 + I)/2', '0']]
+      class A: v on the joining pair 12 and on the two mirror pairs only: ranks (up, down, lepton) (2, 3, 3); up mass^2: x*(x - 1)**2; down: (x - 2)*(x - 1)**2; lepton: (x - 2)*(x - 1)**2
+         masses / v: up ['1 (x2)', '0']; down ['sqrt(2)', '1 (x2)']; lepton ['sqrt(2)', '1 (x2)']
+      class B: v on the joining pair 13 and on the two mirror pairs only: ranks (up, down, lepton) (2, 3, 3); up mass^2: x*(4*x - 9)*(4*x - 1)/16; down: (x - 2)*(4*x - 9)*(4*x - 1)/16; lepton: (x - 2)*(4*x - 9)*(4*x - 1)/16
+         masses / v: up ['3/2', '1/2', '0']; down ['3/2', 'sqrt(2)', '1/2']; lepton ['3/2', 'sqrt(2)', '1/2']
+      class C: v on the joining pair 1X and on the two mirror pairs only: ranks (up, down, lepton) (3, 3, 3); up mass^2: (x - 1)*(4*x**2 - 8*x + 1)/4; down: (x - 1)**2*(2*x - 5)/2; lepton: (x - 1)**2*(2*x - 5)/2
+         masses / v: up ['sqrt(2)*(sqrt(2)/2 + sqrt(6)/2)/2', '1', 'sqrt(2)*(-sqrt(2)/2 + sqrt(6)/2)/2']; down ['sqrt(10)/2', '1 (x2)']; lepton ['sqrt(10)/2', '1 (x2)']
+      all 512 choices of the relative signs of the ten equal amounts (digits): 10 different (up, down) spectra:
+         64 x: up (2.41421, 2.0, 0.41421), down (2.17533, 2.0, 1.12603)
+         64 x: up (2.48119, 1.17009, 0.68889), down (2.30725, 1.53555, 0.56451)
+         64 x: up (2.21432, 1.67513, 0.53919), down (2.0, 1.73205, 1.0)
+         64 x: up (2.0, 2.0, 0.0), down (2.0, 1.73205, 1.0)
+         64 x: up (2.0, 1.0, 1.0), down (1.84776, 1.41421, 0.76537)
+         64 x: up (1.73205, 1.73205, 0.0), down (1.84776, 1.41421, 0.76537)
+         32 x: up (3.0, 1.0, 0.0), down (2.6253, 1.70536, 0.44672)
+         32 x: up (2.56155, 1.56155, 1.0), down (2.67624, 1.41421, 0.91527)
+         32 x: up (2.73205, 0.73205, 0.0), down (2.23607, 1.73205, 0.0)
+         32 x: up (2.0, 1.41421, 1.41421), down (2.35829, 1.19935, 1.0)
+    mirrors 14, 23; generations ['(1~4)', '(2~3)', 'X']:
+      ALL TEN amounts = v: ranks (up, down, lepton) (2, 2, 2); up mass^2: x*(x**2 - 8*x + 4); down: x*(x - 5)*(x - 3); lepton: x*(x - 5)*(x - 3)
+         masses / v: up ['1 + sqrt(3)', '-1 + sqrt(3)', '0']; down ['sqrt(5)', 'sqrt(3)', '0']; lepton ['sqrt(5)', 'sqrt(3)', '0']
+         up table: [['-I', '1', 'sqrt(2)*(-1 - I)/2'], ['-1', '-I', 'sqrt(2)*(-1 + I)/2'], ['sqrt(2)*(-1 + I)/2', 'sqrt(2)*(-1 - I)/2', '0']]
+      class A: v on the joining pair 14 and on the two mirror pairs only: ranks (up, down, lepton) (2, 3, 3); up mass^2: x*(x - 1)**2; down: (x - 2)*(x - 1)**2; lepton: (x - 2)*(x - 1)**2
+         masses / v: up ['1 (x2)', '0']; down ['sqrt(2)', '1 (x2)']; lepton ['sqrt(2)', '1 (x2)']
+      class B: v on the joining pair 12 and on the two mirror pairs only: ranks (up, down, lepton) (2, 3, 3); up mass^2: x*(4*x - 9)*(4*x - 1)/16; down: (x - 2)*(4*x - 9)*(4*x - 1)/16; lepton: (x - 2)*(4*x - 9)*(4*x - 1)/16
+         masses / v: up ['3/2', '1/2', '0']; down ['3/2', 'sqrt(2)', '1/2']; lepton ['3/2', 'sqrt(2)', '1/2']
+      class C: v on the joining pair 1X and on the two mirror pairs only: ranks (up, down, lepton) (3, 3, 3); up mass^2: (x - 1)*(4*x**2 - 8*x + 1)/4; down: (x - 1)**2*(2*x - 5)/2; lepton: (x - 1)**2*(2*x - 5)/2
+         masses / v: up ['sqrt(2)*(sqrt(2)/2 + sqrt(6)/2)/2', '1', 'sqrt(2)*(-sqrt(2)/2 + sqrt(6)/2)/2']; down ['sqrt(10)/2', '1 (x2)']; lepton ['sqrt(10)/2', '1 (x2)']
+      all 512 choices of the relative signs of the ten equal amounts (digits): 10 different (up, down) spectra:
+         64 x: up (2.48119, 1.17009, 0.68889), down (2.30725, 1.53555, 0.56451)
+         64 x: up (2.0, 1.0, 1.0), down (1.84776, 1.41421, 0.76537)
+         64 x: up (2.21432, 1.67513, 0.53919), down (2.0, 1.73205, 1.0)
+         64 x: up (2.0, 2.0, 0.0), down (2.0, 1.73205, 1.0)
+         64 x: up (1.73205, 1.73205, 0.0), down (1.84776, 1.41421, 0.76537)
+         64 x: up (2.41421, 2.0, 0.41421), down (2.17533, 2.0, 1.12603)
+         32 x: up (2.73205, 0.73205, 0.0), down (2.23607, 1.73205, 0.0)
+         32 x: up (2.0, 1.41421, 1.41421), down (2.35829, 1.19935, 1.0)
+         32 x: up (3.0, 1.0, 0.0), down (2.6253, 1.70536, 0.44672)
+         32 x: up (2.56155, 1.56155, 1.0), down (2.67624, 1.41421, 0.91527)
+  [150 s]
+
+=== 6. Does any of it depend on the generation? ===
+  tick's labels, by kind and place(s): (class of the day, |T|, |s|^2, Q_4):
+    L: class the same at every place: True; (|T|, |s|^2, Q_4) the same at every place: False
+       12: [((15, 15), 6, '5', 57), ((15, 15), 10, '5', 57)]
+       13: [((15, 15), 6, '5', 57), ((15, 15), 10, '5', 57)]
+       14: [((15, 15), 12, '0', 60), ((15, 15), 16, '4', 60)]
+       1X: [((15, 15), 14, '5', 56), ((15, 15), 18, '5', 48)]
+       23: [((15, 15), 0, '12', 63), ((15, 15), 4, '8', 63)]
+       24: [((15, 15), 6, '5', 57), ((15, 15), 10, '5', 57)]
+       2X: [((15, 15), 8, '4', 62), ((15, 15), 12, '0', 60)]
+       34: [((15, 15), 6, '5', 57), ((15, 15), 10, '5', 57)]
+       3X: [((15, 15), 8, '4', 62), ((15, 15), 12, '0', 60)]
+       4X: [((15, 15), 14, '5', 56), ((15, 15), 18, '5', 48)]
+    Lbar: class the same at every place: True; (|T|, |s|^2, Q_4) the same at every place: False
+       12: [((15, 15), 6, '5', 57), ((15, 15), 10, '5', 57)]
+       13: [((15, 15), 6, '5', 57), ((15, 15), 10, '5', 57)]
+       14: [((15, 15), 12, '0', 60), ((15, 15), 16, '4', 60)]
+       1X: [((15, 15), 14, '5', 56), ((15, 15), 18, '5', 48)]
+       23: [((15, 15), 0, '12', 63), ((15, 15), 4, '8', 63)]
+       24: [((15, 15), 6, '5', 57), ((15, 15), 10, '5', 57)]
+       2X: [((15, 15), 8, '4', 62), ((15, 15), 12, '0', 60)]
+       34: [((15, 15), 6, '5', 57), ((15, 15), 10, '5', 57)]
+       3X: [((15, 15), 8, '4', 62), ((15, 15), 12, '0', 60)]
+       4X: [((15, 15), 14, '5', 56), ((15, 15), 18, '5', 48)]
+    Q: class the same at every place: True; (|T|, |s|^2, Q_4) the same at every place: False
+       1: [((14, 16), 0, '12', 63), ((14, 16), 0, '4', 64), ((14, 16), 2, '5', 58), ((14, 16), 2, '5', 66), ((14, 16), 4, '0', 64), ((14, 16), 4, '8', 63)]
+       2: [((14, 16), 4, '0', 64), ((14, 16), 6, '5', 57), ((14, 16), 8, '4', 62), ((14, 16), 10, '5', 57)]
+       3: [((14, 16), 4, '0', 64), ((14, 16), 6, '5', 57), ((14, 16), 8, '4', 62), ((14, 16), 10, '5', 57)]
+       4: [((14, 16), 0, '12', 63), ((14, 16), 0, '4', 64), ((14, 16), 2, '5', 58), ((14, 16), 2, '5', 66), ((14, 16), 4, '0', 64), ((14, 16), 4, '8', 63)]
+       X: [((14, 16), 0, '12', 63), ((14, 16), 2, '5', 58), ((14, 16), 2, '5', 66), ((14, 16), 4, '8', 63)]
+    Qbar: class the same at every place: True; (|T|, |s|^2, Q_4) the same at every place: False
+       1: [((14, 16), 0, '12', 63), ((14, 16), 0, '4', 64), ((14, 16), 2, '5', 58), ((14, 16), 2, '5', 66), ((14, 16), 4, '0', 64), ((14, 16), 4, '8', 63)]
+       2: [((14, 16), 4, '0', 64), ((14, 16), 6, '5', 57), ((14, 16), 8, '4', 62), ((14, 16), 10, '5', 57)]
+       3: [((14, 16), 4, '0', 64), ((14, 16), 6, '5', 57), ((14, 16), 8, '4', 62), ((14, 16), 10, '5', 57)]
+       4: [((14, 16), 0, '12', 63), ((14, 16), 0, '4', 64), ((14, 16), 2, '5', 58), ((14, 16), 2, '5', 66), ((14, 16), 4, '0', 64), ((14, 16), 4, '8', 63)]
+       X: [((14, 16), 0, '12', 63), ((14, 16), 2, '5', 58), ((14, 16), 2, '5', 66), ((14, 16), 4, '8', 63)]
+    d^c: class the same at every place: True; (|T|, |s|^2, Q_4) the same at every place: False
+       12: [((16, 14), 8, '0', 56), ((16, 14), 8, '8', 52), ((16, 14), 10, '5', 57)]
+       13: [((16, 14), 8, '0', 56), ((16, 14), 8, '8', 52), ((16, 14), 10, '5', 57)]
+       14: [((16, 14), 2, '5', 58), ((16, 14), 4, '4', 88)]
+       1X: [((16, 14), 0, '16', 56), ((16, 14), 0, '8', 60), ((16, 14), 2, '5', 66)]
+       23: [((16, 14), 14, '5', 56), ((16, 14), 16, '8', 44)]
+       24: [((16, 14), 8, '0', 56), ((16, 14), 8, '8', 52), ((16, 14), 10, '5', 57)]
+       2X: [((16, 14), 6, '5', 57), ((16, 14), 8, '0', 56)]
+       34: [((16, 14), 8, '0', 56), ((16, 14), 8, '8', 52), ((16, 14), 10, '5', 57)]
+       3X: [((16, 14), 6, '5', 57), ((16, 14), 8, '0', 56)]
+       4X: [((16, 14), 0, '16', 56), ((16, 14), 0, '8', 60), ((16, 14), 2, '5', 66)]
+    dbar: class the same at every place: True; (|T|, |s|^2, Q_4) the same at every place: False
+       12: [((16, 14), 8, '0', 56), ((16, 14), 8, '8', 52), ((16, 14), 10, '5', 57)]
+       13: [((16, 14), 8, '0', 56), ((16, 14), 8, '8', 52), ((16, 14), 10, '5', 57)]
+       14: [((16, 14), 2, '5', 58), ((16, 14), 4, '4', 88)]
+       1X: [((16, 14), 0, '16', 56), ((16, 14), 0, '8', 60), ((16, 14), 2, '5', 66)]
+       23: [((16, 14), 14, '5', 56), ((16, 14), 16, '8', 44)]
+       24: [((16, 14), 8, '0', 56), ((16, 14), 8, '8', 52), ((16, 14), 10, '5', 57)]
+       2X: [((16, 14), 6, '5', 57), ((16, 14), 8, '0', 56)]
+       34: [((16, 14), 8, '0', 56), ((16, 14), 8, '8', 52), ((16, 14), 10, '5', 57)]
+       3X: [((16, 14), 6, '5', 57), ((16, 14), 8, '0', 56)]
+       4X: [((16, 14), 0, '16', 56), ((16, 14), 0, '8', 60), ((16, 14), 2, '5', 66)]
+    e^c: class the same at every place: True; (|T|, |s|^2, Q_4) the same at every place: False
+       1: [((24, 6), 18, '5', 48)]
+       2: [((24, 6), 24, '0', 24)]
+       3: [((24, 6), 24, '0', 24)]
+       4: [((24, 6), 18, '5', 48)]
+       X: [((24, 6), 16, '8', 44)]
+    ebar: class the same at every place: True; (|T|, |s|^2, Q_4) the same at every place: False
+       1: [((24, 6), 18, '5', 48)]
+       2: [((24, 6), 24, '0', 24)]
+       3: [((24, 6), 24, '0', 24)]
+       4: [((24, 6), 18, '5', 48)]
+       X: [((24, 6), 16, '8', 44)]
+    u^c: class the same at every place: True; (|T|, |s|^2, Q_4) the same at every place: False
+       1: [((18, 12), 14, '5', 56), ((18, 12), 16, '0', 48), ((18, 12), 16, '8', 44)]
+       2: [((18, 12), 8, '8', 52), ((18, 12), 10, '5', 57)]
+       3: [((18, 12), 8, '8', 52), ((18, 12), 10, '5', 57)]
+       4: [((18, 12), 14, '5', 56), ((18, 12), 16, '0', 48), ((18, 12), 16, '8', 44)]
+       X: [((18, 12), 16, '0', 48), ((18, 12), 18, '5', 48)]
+    ubar(u): class the same at every place: True; (|T|, |s|^2, Q_4) the same at every place: False
+       1: [((18, 12), 14, '5', 56), ((18, 12), 16, '0', 48), ((18, 12), 16, '8', 44)]
+       2: [((18, 12), 8, '8', 52), ((18, 12), 10, '5', 57)]
+       3: [((18, 12), 8, '8', 52), ((18, 12), 10, '5', 57)]
+       4: [((18, 12), 14, '5', 56), ((18, 12), 16, '0', 48), ((18, 12), 16, '8', 44)]
+       X: [((18, 12), 16, '0', 48), ((18, 12), 18, '5', 48)]
+  older labels, by kind and copy: (class of the day, |f|, |T|, Q_4):
+    d: copy 1: [((16, 14), 2, 2, 58), ((18, 12), 0, 6, 57), ((18, 12), 4, 10, 57)]; copy 2: [((14, 16), 1, 2, 58), ((14, 16), 1, 6, 57), ((15, 15), 3, 10, 57)]; copy 3: [((16, 14), 2, 6, 57), ((16, 14), 2, 10, 57), ((18, 12), 0, 2, 58)]; copy 4: [((14, 16), 1, 2, 58), ((14, 16), 1, 10, 57), ((15, 15), 3, 6, 57)]
+    d^c: copy 1: [((16, 14), 2, 2, 66), ((18, 12), 0, 6, 57), ((18, 12), 4, 10, 57)]; copy 2: [((14, 16), 1, 2, 66), ((14, 16), 1, 6, 57), ((15, 15), 3, 10, 57)]; copy 3: [((10, 20), 0, 2, 66), ((16, 14), 2, 6, 57), ((16, 14), 2, 10, 57)]; copy 4: [((14, 16), 1, 2, 66), ((14, 16), 1, 10, 57), ((15, 15), 3, 6, 57)]
+    e: copy 1: [((24, 6), 6, 18, 48)]; copy 2: [((15, 15), 5, 18, 48)]; copy 3: [((18, 12), 4, 18, 48)]; copy 4: [((15, 15), 3, 18, 48)]
+    e^c: copy 1: [((16, 14), 2, 14, 56)]; copy 2: [((15, 15), 3, 14, 56)]; copy 3: [((18, 12), 4, 14, 56)]; copy 4: [((15, 15), 5, 14, 56)]
+    nu: copy 1: [((15, 15), 3, 6, 57)]; copy 2: [((16, 14), 2, 6, 57)]; copy 3: [((14, 16), 1, 6, 57)]; copy 4: [((18, 12), 0, 6, 57)]
+    nu^c: copy 1: [((14, 16), 1, 10, 57)]; copy 2: [((16, 14), 2, 10, 57)]; copy 3: [((15, 15), 3, 10, 57)]; copy 4: [((18, 12), 4, 10, 57)]
+    u: copy 1: [((14, 16), 1, 2, 58), ((14, 16), 1, 10, 57), ((15, 15), 3, 18, 48)]; copy 2: [((16, 14), 2, 10, 57), ((18, 12), 0, 2, 58), ((18, 12), 4, 18, 48)]; copy 3: [((14, 16), 1, 2, 58), ((15, 15), 3, 10, 57), ((15, 15), 5, 18, 48)]; copy 4: [((16, 14), 2, 2, 58), ((18, 12), 4, 10, 57), ((24, 6), 6, 18, 48)]
+    u^c: copy 1: [((14, 16), 1, 2, 66), ((15, 15), 3, 6, 57), ((15, 15), 5, 14, 56)]; copy 2: [((10, 20), 0, 2, 66), ((16, 14), 2, 6, 57), ((18, 12), 4, 14, 56)]; copy 3: [((14, 16), 1, 2, 66), ((14, 16), 1, 6, 57), ((15, 15), 3, 14, 56)]; copy 4: [((16, 14), 2, 2, 66), ((16, 14), 2, 14, 56), ((18, 12), 0, 6, 57)]

@@ -1,0 +1,79 @@
+links n_j: ['(-2,-3,-4,-6,-5,-4,-3,-2,-1,0,0,0)', '(-2,-3,-4,-6,-5,-4,-3,-2,-1,-1,0,0)', '(-2,-3,-4,-6,-5,-4,-3,-2,-1,-1,-1,0)', '(-2,-3,-4,-6,-5,-4,-3,-2,-1,-1,-1,-1)']
+Gram n: [[Fraction(0, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1)], [Fraction(-1, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-1, 1)], [Fraction(-1, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(-1, 1)], [Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(0, 1)]]  w.w = -12
+n_j orthogonal to E8 simple roots: True
+Gram tau (in E12): [[Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)]] ; tau.n: [[Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]]
+tau_j + tau_k = neutral Higgs r+ (run 1787 check): True
+
+=== A. the row of seven
+E_a: ['(1/2,1,1,3/2,1,1,0,0,0,0,0,0)', '(1/2,1,1,3/2,1,1,1,0,0,0,0,0)', '(1/2,1,1,3/2,1,1,1,1,0,0,0,0)', '(1/2,1,1,3/2,1,1,1,1,1,0,0,0)', '(1/2,1,1,3/2,1,1,1,1,1,1,0,0)', '(1/2,1,1,3/2,1,1,1,1,1,1,1,0)', '(1/2,1,1,3/2,1,1,1,1,1,1,1,1)']
+Gram E (7x7) = identity: True
+alpha_{6+a} = E_{a+1} - E_a for a = 1..6: [True, True, True, True, True, True]
+E_4 = tau_4 + delta_1: True
+  <tau_1, alpha_7..alpha_12> = [Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)] ; <tau_1, E_a> = [Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]
+  <tau_2, alpha_7..alpha_12> = [Fraction(1, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)] ; <tau_2, E_a> = [Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]
+  <tau_3, alpha_7..alpha_12> = [Fraction(0, 1), Fraction(1, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)] ; <tau_3, E_a> = [Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]
+  <tau_4, alpha_7..alpha_12> = [Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)] ; <tau_4, E_a> = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)]
+  <n_1, alpha_7..alpha_12> = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)] ; <n_1, E_a> = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)]
+  <n_2, alpha_7..alpha_12> = [Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(-1, 1), Fraction(1, 1), Fraction(0, 1)] ; <n_2, E_a> = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)]
+  <n_3, alpha_7..alpha_12> = [Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(1, 1)] ; <n_3, E_a> = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1), Fraction(0, 1), Fraction(1, 1)]
+  <n_4, alpha_7..alpha_12> = [Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(-1, 1)] ; <n_4, E_a> = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(0, 1)]
+  <u, alpha_7..alpha_12> = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)] ; <u, E_a> = [Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)]
+  <w, alpha_7..alpha_12> = [Fraction(0, 1), Fraction(0, 1), Fraction(3, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)] ; <w, E_a> = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(3, 1), Fraction(3, 1), Fraction(3, 1), Fraction(3, 1)]
+  <b, alpha_7..alpha_12> = [Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)] ; <b, E_a> = [Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-2, 1), Fraction(-2, 1), Fraction(-2, 1), Fraction(-2, 1)]
+each s_k (k=7..12) permutes the seven: {7: (1, 0, 2, 3, 4, 5, 6), 8: (0, 2, 1, 3, 4, 5, 6), 9: (0, 1, 3, 2, 4, 5, 6), 10: (0, 1, 2, 4, 3, 5, 6), 11: (0, 1, 2, 3, 5, 4, 6), 12: (0, 1, 2, 3, 4, 6, 5)}
+order of <s7,s8,s9> on the seven: 24 ; <s10,s11,s12>: 24 ; <s7..s12>: 5040
+rank of span(E): 7 ; the A6 roots span the 6-dim part; E also carries sum E (fixed)
+orbit of tau_1 under W(A6) has 7 vectors; equals the seven E_a: True
+orbit of a copy-1 member (frame 0) under <s7,s8,s9>: 4 stack roots; (labels on nodes 6,7,8 ; frame = node-9 coeff): [((Fraction(-3, 1), Fraction(-2, 1), Fraction(-1, 1)), Fraction(1, 1)), ((Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1)), ((Fraction(1, 1), Fraction(1, 1), Fraction(0, 1)), Fraction(0, 1)), ((Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)), Fraction(0, 1))]
+orbit of the same member under W(A6): 7 ; each minus the member's E8-part shift: x - mem - (E-image of tau_1 - tau_1)?
+   x - memE + tau_1 lies in the seven E_a for every x in the orbit: True
+
+=== B. the reversal w0 of A6 (E_a -> E_{8-a})
+w0 word (applied rightmost first), length 21 : [7, 8, 7, 9, 8, 7, 10, 9, 8, 7, 11, 10, 9, 8, 7, 12, 11, 10, 9, 8, 7]
+w0(E_a) = E_{8-a}: [True, True, True, True, True, True, True]
+mean of copies-row ¼(E1+..+E4) = u/2 + delta/4: True ; mean of links-row ¼(E4+..+E7) = tau_4 - w/4: True
+t'_j - t_j = (delta_{j4} - 1/4) delta: [True, True, True, True]
+w0(t'_j) = -s_{5-j}: [True, True, True, True]
+w0(u) = u: True
+w0(n_1) = (-2,-3,-4,-6,-5,-4,-4,-4,-4,-3,-2,-1) ; = w + P (P = tau1+tau2+tau3-3tau4): True ; <P,P> = 12
+w0(n_j) for j = 2,3,4 = ['(-2,-3,-4,-6,-5,-4,-4,-4,-3,-3,-2,-1)', '(-2,-3,-4,-6,-5,-4,-4,-3,-3,-3,-2,-1)', '(-2,-3,-4,-6,-5,-4,-3,-3,-3,-3,-2,-1)']
+   w0(n_j) = tau_4 - E_{8-...}: w0(n_j) = w0(tau_4) - E_{4-(j-1)}? check w0(n_j) - w0(n_1) = -(E_{4-j+1} - E_4): [True, True, True, True]
+w0(w) = (-8,-12,-16,-24,-20,-16,-15,-14,-13,-12,-8,-4) ; = 4w - 3 n_1 + 3P: True ; norm -12 ; <w0(w), w> = -39
+w0(tau_4) = (-3/2,-2,-3,-9/2,-4,-3,-3,-3,-3,-3,-2,-1) ; = tau_4 + (E1+E2+E3-E5-E6-E7)? True
+w0(delta_1)=w0(-n_1); w0 fixes b?  False ; w0(b) - b = (0,0,0,0,0,0,3,5,6,6,5,3)
+W(A6) enumerated: 5040 elements
+elements of W(A6) carrying the set: {'t->s': 0, 't->-s': 0, "t'->s": 0, "t'->-s": 144}
+beta = minus a copy-4 member: (2,3,4,6,5,3,2,1,0,0,0,0) ; <beta, tau_j> = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(-1, 1)] ; <beta, t_j> = [Fraction(1, 4), Fraction(1, 4), Fraction(1, 4), Fraction(-3, 4)]
+t_beta(t_j) = t'_j: [True, True, True, True]
+-1_E8 (identity on E8-perp): on tau_1 gives -tau_1: True ; fixes n_1: True ; is it in O(E12) (preserves the form on simple roots): True ; integral: True
+g = w0(A6) . t_beta . (-1_E8): g(t_j) = s_{5-j}: [True, True, True, True]
+   g(tau_j) = ['(-1/2,-1,-1,-3/2,-1,-1,-1,-1,-1,-1,-1,-1)', '(-1/2,-1,-1,-3/2,-1,-1,-1,-1,-1,-1,-1,0)', '(-1/2,-1,-1,-3/2,-1,-1,-1,-1,-1,-1,0,0)', '(-1/2,-1,-1,-3/2,-1,-1,-1,-1,-1,0,0,0)']
+   g(u) = (-1,-2,-2,-3,-2,-2,-2,-2,-2,-3/2,-1,-1/2) ; <g(u), w> = -6 ; g(u) - (-u): (-1,-3/2,-2,-3,-5/2,-2,-2,-2,-2,-3/2,-1,-1/2)
+   g^{-1} of the time direction: what goes to w? compute g on w: (-8,-12,-16,-24,-20,-19,-18,-17,-16,-12,-8,-4) ; <g(w), g(w)> = -12
+   g(r+_{jk}) for the six neutral Higgs-shaped roots tau_j + tau_k:
+     (1,2) -> (-1,-2,-2,-3,-2,-2,-2,-2,-2,-2,-2,-1) ; <., n_i> = [Fraction(-2, 1), Fraction(-2, 1), Fraction(-1, 1), Fraction(-1, 1)] ; <., w> = -6 ; is n-combination? False
+     (1,3) -> (-1,-2,-2,-3,-2,-2,-2,-2,-2,-2,-1,-1) ; <., n_i> = [Fraction(-2, 1), Fraction(-1, 1), Fraction(-2, 1), Fraction(-1, 1)] ; <., w> = -6 ; is n-combination? False
+     (1,4) -> (-1,-2,-2,-3,-2,-2,-2,-2,-2,-1,-1,-1) ; <., n_i> = [Fraction(-1, 1), Fraction(-2, 1), Fraction(-2, 1), Fraction(-1, 1)] ; <., w> = -6 ; is n-combination? False
+     (2,3) -> (-1,-2,-2,-3,-2,-2,-2,-2,-2,-2,-1,0) ; <., n_i> = [Fraction(-2, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-2, 1)] ; <., w> = -6 ; is n-combination? False
+     (2,4) -> (-1,-2,-2,-3,-2,-2,-2,-2,-2,-1,-1,0) ; <., n_i> = [Fraction(-1, 1), Fraction(-2, 1), Fraction(-1, 1), Fraction(-2, 1)] ; <., w> = -6 ; is n-combination? False
+     (3,4) -> (-1,-2,-2,-3,-2,-2,-2,-2,-2,-1,0,0) ; <., n_i> = [Fraction(-1, 1), Fraction(-1, 1), Fraction(-2, 1), Fraction(-2, 1)] ; <., w> = -6 ; is n-combination? False
+
+=== B'. the day and the node-6 coefficient along the row
+<b, E_a> = [Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-2, 1), Fraction(-2, 1), Fraction(-2, 1), Fraction(-2, 1)] ; <b, n_j> = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]
+node-6 coefficient of E_a: [Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)] ; of tau_j: [Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(-3, 1)] ; frame (node-9 coefficient) of E_a: [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)]
+pairing of E_a with delta_1 (minus link-1 frame): [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1)] ; with each n_j: [[Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)], [Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)], [Fraction(1, 1), Fraction(1, 1), Fraction(0, 1), Fraction(1, 1)], [Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(0, 1)]]
+
+=== B''. does the row extend down the chain (nodes 6, 5, 4, 3, 1)?
+  E_(prev) - alpha_6: norm 1 ; pairings with E_1..E_7: [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]
+  E_(prev) - alpha_5: norm 2 ; pairings with E_1..E_7: [Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)]
+  E_(prev) - alpha_4: norm 2 ; pairings with E_1..E_7: [Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)]
+  E_(prev) - alpha_3: norm 2 ; pairings with E_1..E_7: [Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)]
+  E_(prev) - alpha_1: norm 2 ; pairings with E_1..E_7: [Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)]
+  <E_1, alpha_6> = 1 (orthonormal extension would need -1)
+
+=== D. the glue of E12 and the helix
+(1-J)^{-1} = [[2/3, -1/3, -1/3, -1/3], [-1/3, 2/3, -1/3, -1/3], [-1/3, -1/3, 2/3, -1/3], [-1/3, -1/3, -1/3, 2/3]] ; glue generator coefficients (I - J/3) e_1 = (2,-1,-1,-1)/3
+glue g = n_1 - w/3 : True ; integral pairings with all simple roots: [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)] ; norm 2/3 ; g = s_1 - w/12: True
+helix vector P = tau1+tau2+tau3-3tau4 = -4 t_4: True ; <P, u> = 0 ; P = projection of omega_6 on span(tau): [Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(-3, 1)]
+reversal: w0(t'_4) = -s_1 (the middle E_4's vertex): True
+so: helix space part -4 t_4  <->  glue space part s_1 = -w0(t'_4); 'three alike, one apart' on both sides, the apart one = the middle E_4

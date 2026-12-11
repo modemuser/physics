@@ -1,0 +1,7 @@
+# Run 2081 Lab Notes — Complex Pole Resolvent, Matrix Polynomial, Heavy-Column Weights
+- **Baseline (`5p_A`, `notes/mass-identity-synthesis.md`):** `chi2_17 = 2.714`, `max17 = 1.0124x`.
+- **Part (A) Complex-shifted resolvent (`cond < 1e8`):** FAIL. `A1` (`U22-zI`, `M27 M27^H - |z|^2 I`) at `z=-0.03949-0.06589j` hits `xi=(14.361, 1.0005, 1.0007)` and `a_u=-0.4163 pi`, `cond=(93.6, 39.1, 261)`, but `|z|^2` real gives `a_d=a_l=0`, leaving `chi2=22674.22` (`2.889x`).
+- `A2_raw` (`z=+0.00049-0.00002j`) gives `chi2=21930.70`, `xi=(8.548, 1.000, 1.000)`, `a/pi=(-0.703, 0, 0)`, `cond=(3480, 39.1, 261)`; `A2_norm` gives `chi2=210346.84`, `a/pi=(-0.735, -0.007, -0.137)`. Same-sign `Im(s^2-z)^{-1}` obstruction blocks `a_u<0` with `a_d,a_l>0`.
+- **Part (B) Degree-5 complex matrix polynomial in `M_5` (no inv/pinv):** FAIL. `B_raw` `chi2=1293399.1` (`172.79x`), `B_frob` `chi2=236347.17` (`27.42x`), `B_tr` `chi2=250717.79` (`44.75x`); `M_5^H M_5` weights `sv_1^2` instead of `sv_2^{-1}` and misaligns `M_eff` (`cos=0.18..0.85`).
+- **Part (C) Heavy-column weights `S_7` before `pinv(2x7)`:** FAIL for phase/amplitude generation, exact algebraic theorem verified. Both `S_{CR}` and distinct `CROSS` phases cancel via `S_7 S_7^H = |S_7|^2` (`||dM|| <= 1.5e-18`).
+- **Failed prediction in (C):** Predicted `rho = |S_{P0}|/|S_{CR}|` would shift `D_sch, L_sch`; observed `||dM|| = 0.00e+00` for `rho in [0.01, 100]` because `h_{P0} = H_{27}[:,6] = 0.0000` identically (`P_0={4,X}` cannot join `{4},{X}`), while `||b_{P0}|| = (11.849, 8.733)` is projected out by `pinv`.

@@ -1,0 +1,98 @@
+\section{The pure numbers reached, against measured and established values}\label{constants}
+
+The standard model with gravity has some two dozen pure numbers that are measured and not explained: the couplings, the mass ratios, the mixing angles and phases, the electron's mass in Planck units. Beside them stand numbers so familiar that they are rarely counted as constants: three directions of space and one of time, three colours, two weak states, charges in thirds, three generations. This section sets against them what the construction gives: fourteen of its numbers meet a measured or established value, on eighteen assumptions in all.
+
+No constant is derived here. What the construction gives is integers, two exact ratios, counts that meet the measured tables of atoms and nuclei and are read, not derived, and a list of what is missing. The integers come from counting roots. Five roots that all have the product $+1$ with one another leave exactly $A_2 \times A_1$, the six gluons and the two W: three colours and two weak states. What is perpendicular to E8 in $E_n$ has signature $(n - 9, 1)$: three directions of space and one of time at twelve. And a joining root on two of five places joins the three others: three generations as five less two. Each is a theorem in Lean. Twelve itself is read from the observed three directions of space, and the count of generations stands against the measured number of light neutrinos.
+
+The two exact ratios are Koide's
+
+\[\frac{m_e + m_\mu + m_\tau}{(\sqrt{m_e} + \sqrt{m_\mu} + \sqrt{m_\tau})^2} = \frac23 \quad\text{for every phase},\]
+
+a theorem about three steps of a third of a turn, given that a mass is the square of an amplitude; and
+
+\[\sin^2\theta_W = \tfrac38\]
+
+at full symmetry, the value at unification, given that a coupling is a length; standard running does not bring it down to the measured low-energy value near $0.231$. Not obtained are the masses, the strengths of the forces, why the left hand, and the rule by which a body gives off light. The subsections below take the integers, the two ratios and the counts in turn, then the fitted construction of the masses and the list of what is missing.
+
+\paragraph{The integers}
+\begin{center}\begin{tabular}{llp{0.5\linewidth}}\hline
+number & what is counted & how it stands \\ \hline
+three colours, two weak states & for every set of five roots with all mutual products $+1$, the roots that meet none are 8, of type $A_2 \times A_1$: $SU(3)\times SU(2)$ & Lean \mk{CRY-1684}; five is the only size of such a set that the tick keeps, in every order of the nine \mk{CRY-1685} \\
+$3 + 1$ & the complement of E8 in $E_n$ is $U \oplus A_{n-10}$, of signature $(n - 9, 1)$; at $E_{12}$ the form is $x^2 + y^2 + z^2 - t^2$ on four null links & Lean \mk{CRY-1598, CRY-531}; a step that turns the links into one another exists for 1, 2, 4 and 8 links only \mk{CRY-877, CRY-1608}; twelve is read from the observed three directions of space \\
+three generations and a fourth & the product $s_7 s_8$ carries three sets of sixteen round and fixes a fourth root by root & Lean, in the older labels \mk{CRY-809} \\
+three as five less two & a ten on one place, a five-bar on two, a joining root on two: the five places appear once each, so one joining root joins the three places off its pair & Lean, in the tick's own labels \mk{CRY-1693} \\
+charges in thirds & $0, \pm\tfrac13, \pm\tfrac23, \pm1$ on the sixteen states of one generation; all anomaly sums vanish & Lean \mk{CRY-013, CRY-109} \\
+spin one half & a full turn of the walker is $-1$, two are $+1$ & Lean, on the walk \mk{CRY-171} \\
+\hline\end{tabular}\end{center}
+
+The structure is the count; the reading is the name. That the eight roots left by five $\chi$ are the gluons and the W, that the places are generations, and that a full turn of the walker is the spin of a particle are readings.
+
+Against the count of generations stands a measured number. Every generation's neutrino pairs with the Z's direction alike, the fourth as the three. Counted by the charges there are 4 light neutrinos in the older labels and 10 neutral doublet members in the tick's own; the measured count is $2.9963 \pm 0.0074$ \cite{pdg2026}. No count tried gives three without a mass that is not computed \mk{CRY-1576, CRY-1695}.
+
+\paragraph{Charges, anomalies and the three copies}
+The complement of E8 in $E_{9+d}$ has signature $(d, 1)$: one time direction at every storey, and $(3, 1)$ at E12 \mk{CRY-541, CRY-130}. With colour, weak isospin, the scale of the charge and the left-handed convention put in \mk{CRY-026, CRY-027, CRY-028, CRY-205, CRY-206}, the electric charges on each sixteen are $0, \pm\tfrac13, \pm\tfrac23, \pm1$, and the charge on five slots is forced to $(-\tfrac13, -\tfrac13, -\tfrac13, 1, 0)$ by four conditions \mk{CRY-625, MAT-055}. The anomaly sums vanish on each copy of the sixteen; on the full sixteen every traceless colour-blind charge passes, so the vanishing selects nothing there \mk{CRY-808}. There are three copies of the sixteen alike under every gauge label and a fourth set apart, one chiral set of four sixteens \mk{CRY-216, CRY-250, CRY-838}. All of these are theorems in Lean, each resting on the put-ins just named.
+
+\paragraph{Koide's ratio and the phase 2/9}
+Three balanced steps round a triangle of three generations have eigenvalues $1 + \sqrt2\cos(\delta + 2\pi n/3)$; with a mass the square of an eigenvalue, Koide's ratio is $2/3$ for $|\delta| \le \pi/12$, and for every phase with signed roots (Lean) \mk{CRY-664, CRY-731}. The ratio does not contain the phase. Solved for the tau from the electron and the muon it gives $1776.969$ MeV against the measured $1776.93 \pm 0.09$ MeV, $0.43$ standard deviations \mk{CRY-843} \cite{pdg2026}.
+
+The phase is a second number, and it is read, not derived. With $\delta = 2/9$ the three mass ratios are within $3.1\times10^{-5}$ of the measured ones: $m_\mu/m_e = 206.770316$ against $206.768283$, $m_\tau/m_\mu = 16.818047$ against $16.81769$ (computed in digits) \mk{CRY-843}. The number $2/9$ appears three times in the structure, each a theorem in Lean, and no theorem joins the three or makes any of them a phase:
+
+\begin{itemize}
+\item $\tfrac13\cdot\tfrac23$, the shares of one step of the generations along and across their common direction \mk{CRY-708};
+\item $\alpha\omega = \tfrac29$ exactly when $u = \pm\tfrac13$, the shares of the six roots with counts $(10, 20)$ \mk{CRY-1288, CRY-1589};
+\item the squared length of $(w - \omega_4)/9$ at $E_{12}$, the observer's time less the hub's weight \mk{CRY-1603}.
+\end{itemize}
+With the amplitude exactly $\sqrt2$ the measured muon ratio puts the phase a relative $7.88\times10^{-7}$ below $2/9$, some 440 standard deviations of that ratio; with the amplitude free the three masses give $\delta = 2/9 + (2.5 \pm 6.3)\times10^{-6}$ and no shortfall is detected \mk{CRY-709, CRY-843}. The phase is the same for every observer, since all we measure is ratios; a swing of it through the year is excluded by published data; an amplitude $2.1\times10^{-7}$ below $\sqrt2$, or $2\alpha^3$ with $\alpha$ here the fine-structure constant, would account for the shortfall, and neither has a mechanism \mk{CRY-1574, CRY-1571}.
+
+\paragraph{The mixing angle at unification}
+The hypercharge direction is fixed by blindness to the colour and weak nodes, and its length in the diagram's form gives $\sin^2\theta_W = \tfrac38$ at full symmetry (Lean) \mk{CRY-010}. This is the value of Georgi and Glashow at unification \cite{georgi1974}, and with it $k_Y = 5/3$, given a coupling read as a length \mk{CRY-624, CRY-436}. That a coupling is a length is the reading.
+
+The tension is at low energy. Standard one-loop running from $\tfrac38$ with three generations of the sixteen and one Higgs doublet gives $0.2076$, ten per cent below the measured effective angle $0.23148(12)$ at the Z (Particle Data Group, node S044SEF, as the record holds it; the $\overline{\mathrm{MS}}$ value, the like-for-like comparison for one-loop running, is $0.2312$); whole numbers of extra weak-doublet pairs give $0.2228$ and $0.2364$ and none reaches it, and E8 is not shown to supply them \mk{CRY-1554, CRY-837}. Two further facts stand beside the $\tfrac38$ with no reading: at the modem the shares $(\tfrac58, \tfrac38)$ have $\alpha\omega = \tfrac{15}{64} = 0.2344$ \mk{CRY-1554}, and at $E_{11}$ a vector of the arm has squared length $\tfrac38$, with no identity between the two found \mk{CRY-1605}.
+
+\paragraph{The walk and gravity}
+On the walk, the triangle and the static metric, each given its stated reading, several numbers follow as identities of the textbook equations. Spin one half is a full turn of the axis step that is $-1$, and the CHSH value $2\sqrt2$ is reached and not exceeded \mk{CRY-097, CRY-735}. In the isotropic metric of the two counts, light is bent by $4M/b$ with $\gamma = \beta = 1$ \mk{CRY-086, CRY-815}, the perihelion advances by $6\pi M/p$ \mk{CRY-087, CRY-144}, light has its circle at $3M$ and stable circles lie beyond $6M$ \mk{CRY-753, CRY-823, CRY-789}. These are Lean theorems, stated with what each assumes in the sections that reach them. One further result is of a different kind: the end ratio $17388/5$ of the counts of bases along the highest root's orbit lies $6.8\times10^{-5}$ from the measured $m_\tau/m_e$; it was found by scanning, and is a reading only \mk{CRY-710}.
+
+\paragraph{Other numbers the structure gives}
+\begin{center}\begin{tabular}{lp{0.5\linewidth}l}\hline
+number & value & how it stands \\ \hline
+mean square of the bit & $\tfrac12$ over the 240 roots; the squared bits of a day add to $Q$ for 180 roots and to $Q + 3$ for the 60 with a bit of size two & Lean \mk{CRY-1351, CRY-1587}; computed \mk{CRY-1208}; no bound of Heisenberg's kind is derived from it \\
+E8 mass ratios & $1,\ 1.618,\ 1.989,\ 2.405,\ 2.956,\ 3.218,\ 3.891,\ 4.783$ from $30 - \sum_i n_i s_{\alpha_i}$ & computed \mk{CRY-563, CRY-568, CRY-642}; the square roots of the eigenvalues stand in Zamolodchikov's ratios \cite{zamolodchikov1989}, the first seen in CoNb2O6 \cite{coldea2010}; applied to no particle \\
+the W's channels & counted as alike, three places with the top closed: $11.11$ per cent for each lepton and $66.7$ for the quarks, against the measured $10.86(9)$ and $67.41(27)$ & computed \mk{CRY-1573}; no amplitudes stand behind "alike", and four or five places do not fit \\
+the fine-structure constant & one bit in thirty as the coupling at the top fits the three measured couplings for some choice of light particles; so does every whole number from 19 to 41 & computed in digits \mk{CRY-1566}; the fit carries no information; the fitted construction of the masses does not give $1/137$ as an output either \mk{CRY-1882} \\
+Newton's constant & $G \le 24/(\pi^2(3G_0 - 1)) = 0.7648$ axis steps squared & computed, a bound under two assumptions that are not tested, which also puts an axis step at least $1.1435$ Planck lengths \mk{CRY-582, CRY-597, CRY-604}; not a comparison \\
+\hline\end{tabular}\end{center}
+
+\paragraph{Counts that meet the tables of atoms and nuclei}
+These are counts, exact as counts; that they are the measured closures and states is read, not derived.
+
+\begin{itemize}
+\item Shell closures of nuclei. Take nine mutually adjacent holons of E8's lattice. The roots that $n + 1$ of them carry number $\tfrac13 n(n+1)(n+2) = 2, 8, 20, 40, 70, 112, 168, 240$, and the edges at one holon only $\tfrac13 n(n^2 + 5) = 2, 6, 14, 28, 50, 82, 126, 184$ (computed) \mk{CRY-1883, CRY-1887, CRY-1868}. The first row is the closed shells of a harmonic oscillator, the second Haxel's series; the measured closures are $2, 8, 20$ from the first and $28, 50, 82, 126$ from the second, those of the spin-orbit shell model \cite{haxel1949}. Both end at $n = 8$, where the roots run out. Whether 184 closes is not decided: the measured masses end at 160 neutrons \mk{CRY-1871}.
+\item Spin and parity. Bound to a centre, the walk splits a $p$ level by spin, with the atom's order when the binding is a phase per tick and the nucleus's when it changes the mass angle; which way a nucleus is bound is put in \mk{CRY-1978}. With the nucleus's order and the shells $s, p, d$ put in, the measured spin and parity of 13 of 14 light ground states follow; boron-10 is missed \mk{CRY-1982}.
+\item The noble gases. Hydrogen's orbitals $(n_r, l)$, graded by $n_r + 2l$, fall into Madelung's groups of $2\lceil k/2\rceil^2$ states; whole groups close at $A = 2, 4, 12, 20, 38, 56, 88, 120$, and with Madelung's order inside a group the noble gases are $Z = A(P+1) - 2 = 2, 10, 18, 36, 54, 86, 118$ (computed) \mk{CRY-1998}. The lens whose levels have this grouping has the shape of the modem's $\cos^2\theta = 4\alpha\omega$, read through Hopf's square (a computed lead) \mk{CRY-1999}; the energies of an atom, and why its field is this lens, are not obtained.
+\item Hydrogen. A light walker bound by the net's own kernel has $E_n/E_1 \to 1, \tfrac14, \tfrac19$ to $0.1$ per cent in the limit of a large atom, all $n^2$ states of a level, and the Lyman and Balmer ratios $0.7500 \pm 0.0003$ and $0.5554 \pm 0.0002$ against $3/4$ and $5/9$, with the coupling put in \mk{CRY-2071}; its 1s, 2s and 2p states are Fock's harmonics on the three-sphere to overlaps of $0.998$ to $0.9999$ \mk{CRY-2077}.
+\item Bindings. No count gives the measured ratio $1 : 3.81 : 12.72$ of the bindings of two, three and four nucleons ($10\,325$ combinations tried, a guide) \mk{CRY-1898}. A binding formula on helium-4 units misses the 2540 measured nuclei by $1.69$ MeV on average, against $2.51$ MeV for the five terms of Bethe and Weizsäcker fitted to the same nuclei; it has two fitted numbers and about fifteen adjusted put-ins, and it is a fit, not a derivation \mk{CRY-1869}.
+\end{itemize}
+\paragraph{The fitted construction of the masses}
+A four-stage construction from the roots of E8 to the storeys above it lifts the degenerate masses $(r, r, 0)$ that amounts on roots alone give and can be brought close to the measured masses and mixings \mk{CRY-1791}. It is a fit and not a result: its numbers were adjusted against the measured values and then written in closed forms, some thirty choices against seventeen observables, and on a corrected comparison it misses, $\chi^2 = 135$ on 17 \mk{CRY-1837}. What is exact in it is a theorem in Lean: the split of the 240 roots into two shells of 120 with norm ratio $\varphi^2$ \mk{CRY-1790}, and the closed Coxeter polynomial of $E_n$ with $\lambda_n \to \lambda_\infty$, $\lambda_\infty^3 = \lambda_\infty + 1$ \mk{CRY-1789}. It names numbers it never used: a Dirac phase of the neutrinos near $-79^\circ$, a lightest neutrino near $1$ meV, normal ordering, and no neutrinoless double-beta decay. Those, and a blind repeat of the search with the rule of acceptance fixed beforehand, are its tests \mk{CRY-1837}.
+
+Also on the 240 roots: sets of the Kochen and Specker kind on the 120 lines, and Gleason's form (the section on Kochen-Specker and Gleason). The numbers of the walk and of gravity, Tsirelson's $2\sqrt2$, the bending $4M/b$, the perihelion $6\pi M/p$, the circles at $3M$ and beyond $6M$, are identities of the textbook equations those sections reach and are stated there with what each assumes.
+
+\paragraph{What is not obtained}
+A census of 35 measured pure numbers sorts what is missing \mk{CRY-837}; the list below follows it and the papers' own list of blanks.
+
+\begin{itemize}
+\item The strengths of the forces. No count is named for the fine-structure constant or the strong coupling, and their running is not derived. The coupling at unification would have to be about $1/39$ to $1/42$ with the known particles, and nothing here fixes it \mk{CRY-837, CRY-1566}.
+\item The masses. The counts give how often a left-handed and a right-handed partner meet, the same for every generation; the ladder between generations would sit in an amount on the joining root that nothing fixes (the chapter on the masses). From amounts on roots alone the up-type quarks come out as two equal masses and one zero \mk{CRY-1626}.
+\item Mixing. Amounts on the joining roots within five per cent of equal can give the measured quark angles with the masses kept, but nothing fixes them, and they do not give the lepton angles: a lead \mk{CRY-846}.
+\item The Higgs and its couplings, the neutrino masses, the strong CP angle: no count is named.
+\item The large numbers: the proton to the electron, gravity's weakness, the cosmological constant, baryons to photons, dark to ordinary matter. Inside E8 the electron's mass in Planck units would need a count of about $10^{23}$, which nothing supplies \mk{CRY-837}.
+\item The left hand, and the rule by which a body gives off light (the section on negative results).
+\item The W's own time. The two W carry a bit on every tick, $\alpha = 0$, and have no own time, where the measured W has a width \mk{CRY-1557, CRY-1573}.
+\item The helium of the early universe. The cold start's law makes about $2\times10^{-8}$ by mass, against the measured $0.245$ \mk{CRY-1570}.
+\end{itemize}
+
+\paragraph{What is put in}
+Beneath the numbers above stand these put-ins, each counted once in the ledger. E8 and the order of its nodes \mk{CRY-026}; the readings of which nodes and slabs are which forces and carriers \mk{CRY-027}; which combination is the electric charge, and the scale \mk{CRY-028}; the left-handed convention for the sixteen \mk{CRY-205}; that a charge's strength is its length in the one form \mk{CRY-206}; $n = 12$, so that space-time is read from E12, the storey whose perpendicular to E8 has three space directions \mk{CRY-540}. Physics readings of the later waves of work: three fermion generations against a fourth copy, the tree-level Weinberg unification angle and one-loop running, the Higgs mechanism with an unbroken quantised photon, Chevalley's CP and the Peccei--Quinn anomaly of $U(1)_{v5}$, and $SU(3)_c$ hadron singlets, asymptotic freedom and strong-coupling confinement \mk{CRY-438}. For the walk and gravity: the source state of a light pair \mk{CRY-778}; the readings that $\nu$ is the mass, that the tick count is the observer's time and that the lattice's own time is proper time \mk{CRY-780}; Born's rule at a reading \mk{CRY-777}; the two working rules, the ruler (a link holds $(2\omega)^2$ places, pairs of bits) and the clock on the hop (a visit takes $\omega/\alpha$ ticks, for light too), with the counts living on the places where links join \mk{CRY-640}; that the excess of ones around a body at rest is harmonic, $U = M/\rho$ \mk{CRY-775}; and that a body moves by Hamilton's motion in $H = N\sqrt{m^2 + p^2/\psi^4}$, with light following the ray of index $1/C$ \mk{CRY-776}.
+
+\paragraph{What stays open}
+The fine-structure constant (the gauge coupling at unification and the masses of E8's further content), which count it is (blank 47) and its running (blank 48); the quark masses and the two mixing matrices (something that breaks the family cycle differently for up-type and down-type); the top and Higgs couplings (a symmetry-breaking vacuum); the overall mass scale (a count of about $10^{23}$, and the lattice spacing in metres); why $\delta = 2/9$ is a phase; and the low-energy $\sin^2\theta_W$ (thresholds).

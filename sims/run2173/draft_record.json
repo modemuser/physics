@@ -1,0 +1,29 @@
+[
+ {
+  "rung": "Eight links",
+  "kind": "computed",
+  "title": "Two stages read both ways share a chord: at E16 a stage's clock projected into the crystal is a root of an E7, the angle between two stages is 60, 90, 120, 180 degrees, and E/m = cosh eta = 1 + sin^2(theta/2)/3; the modem's projection does not carry the angle to the boost for any number of links",
+  "statement": "Computed, exact (run 2173, a subagent's run; M_n = Z^K on K null links, <a,b> = a.b - AB; observer's side). STRUCTURE. For two four-link stages sharing k links: continuous reading cosh eta = -<N_S,N_S'>/12 = (16-k)/12 (CRY-1518's E/m); discrete reading P_S = N_S - (4/K) N in the crystal N-perp = E8 + A_(K-1), |P_S|^2 = 4(K-4)/K, cos theta = <P_S,P_S'>/|P|^2. N_S - N_S' = P_S - P_S' is one vector in both: 24 (cosh eta - 1) = 2(4-k) = 2 |P|^2 (1 - cos theta), i.e. 12 sinh^2(eta/2) = |P|^2 sin^2(theta/2) (K = 8, 9, 13). At E16: |P|^2 = 2, cos theta = (k-2)/2, and the 70 vectors N_S - N/2 with the 56 steps are the 126 roots of an E7. The modem's map would need cos theta cosh eta = 1, i.e. |P|^2 = 12 + (4-k); |P|^2 < 4, so never (by hand; checked K = 8, 9, 13). Also negative: frame speed of a root at E12 against |u| of its day (equal for 8 of 240, all at 0); a place's u = -3/5 against its frame. Lead kept: |u| = 3/5, cosh 5/4 of a place's day equal tanh and cosh of two stages sharing one link; no mechanism computed. READING: the two readings are joined by the quarter turn with a change of radius (sphere of radius^2 |P|^2, hyperboloid of radius^2 -12), not by its real shadow. New relative to CRY-1518, CRY-918 (the boosts), CRY-1281, CRY-1312 (the map, no lattice object).",
+  "open": "One definition of the discrete angle; other candidates not tried. Not Lean; no hostile read.",
+  "open_class": "limit",
+  "run": "sims/run2173"
+ },
+ {
+  "rung": "The turn above E8",
+  "kind": "computed",
+  "title": "The storey function in the three carriers: e^((n-9)z) = 1 + 8 sinh(z) sinh(3z/2) sinh(5z/2)/(e^(2z) + e^(3z) - e^(5z)); 455/2 = 30[(4+9+25)/24 + (25-9-4)/2]; the modem's map keeps u and inverts the trace of the tick's block, the tower's continuation keeps the trace; no storey above nine is the Mercator partner of a Coxeter angle",
+  "statement": "Computed (run 2173; sympy exact for the identities; 30 digits for lambda_n). STRUCTURE. (1) x^7 (x^3-x-1) + x^3+x^2-1 = (x-1)^3 Phi_2 Phi_3 Phi_5 gives, at x = e^z, e^((n-9)z) = 1 + 8 sinh(z) sinh(3z/2) sinh(5z/2)/(e^(2z)+e^(3z)-e^(5z)); n(z) = 9 + 30 z^2 + (455/2) z^4 + (24661/12) z^6; the denominator has no first-order term because 2 + 3 = 5; 455/2 = 30 (19/12 + 6). (2) With u = sin theta = tanh phi: R = sqrt(1-u^2) + u J, B = (1 + u sigma)/sqrt(1-u^2), tr R tr B = 4; the quarter turn theta -> i eta keeps the trace. (3) eta_n = ln lambda_n for n = 10..40 (12 digits in out.txt); nu(n) = n(i gd(eta_n)) = 8.342, 8.026, 7.848 .. limit 7.498563: no whole number, not 18 - n; E8's angle of 12 degrees goes to 11.1180427398. No boost on file is a tower angle under the map (0 exact of 40 rational trials; near misses within 1 degree 17 of 56, chance 16). By hand: 4/(lambda_n + 1/lambda_n) has conjugates outside [-2, 2]. Textbook, from memory: the Gudermannian, Niven. New relative to run 2171's record of n(z) and to CRY-1753, CRY-1757.",
+  "open": "Whether the papers' modulation (steady part and carriers 2, 3, 5) is this line read at z = i theta is a reading, not shown.",
+  "open_class": "lead",
+  "run": "sims/run2173"
+ },
+ {
+  "rung": "Eight links",
+  "kind": "computed",
+  "title": "At E21 the steps of the crystal E8 + A12 project onto whole vectors of the second space-time lattice: its twelve steps, its four null links (seven steps on each, both signs), its clock (fourteen on each sign), sums of three links, and zero",
+  "statement": "Computed, exact (run 2173; Z^13 on the thirteen null links of E21, the links n'_i = 2(n_1+n_2) - n_(7-i) - (n_7+..+n_13) of run 2170; observer's side). STRUCTURE. Orthogonal projection of the 156 steps n_a - n_b onto M'_12 = span of the n'_i, with A = links 1, 2, B = links 3..6, C = links 7..13: BB (12) onto the twelve steps of M'_12; BC (56) onto +- n'_i; AC (28) onto +- N' (norm -12); AB (16) onto +- a sum of three links' (norm -6, speed 1/3 against N'); AA and CC (44) onto 0. All images whole; never a sum of two links'. The crystal's clock N_13 projects onto -16 N'. Control: projected on our own stage (links 1..4) the steps are not whole (thirds). The map is linear, not Mercator's. Heights of the roots of the nine crystals against N as tanh: u^2 = 3/11, 3/5 (E12), 6/19, 24/37 (E21): not the days' set {-3/5, -1/5, -1/15, 0, 1/15, 1/3, 1}. READING: the all-discrete view at E21 casts the frame (steps, light, clock) of a copy of our space-time by a plain projection. New relative to run 2170's record (E21 = E8 + E12' + <4>).",
+  "open": "One choice of E8', t and links; why the images are whole not shown; E20, E30 not checked.",
+  "open_class": "limit",
+  "run": "sims/run2173"
+ }
+]

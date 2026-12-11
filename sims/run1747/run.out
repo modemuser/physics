@@ -1,0 +1,91 @@
+H^2 = Matrix([[1, 0], [0, 1]])
+H e0 = [cos(theta), sin(theta)]
+H fixes (cos th/2, sin th/2): Matrix([[0], [0]])
+p=omega (theta=psi) at psi=45deg: 1/2
+p=alpha at psi=45deg: 1/2
+p=4 a w at psi=45deg: 1
+p=2 sqrt(a w) at psi=45deg: 1
+p=2 a w at psi=45deg: 1/2
+lepton conv (2, 0, 1) (np.float64(1.414200505184577), np.float64(0.22222963148971586))
+rule omega: p0=0.5, masses(M0=1) e,mu,tau=0.00163,0.3366,5.6617 ratios mu/e=206.77 tau/mu=16.818
+   dln(mu/e)/dU=11.5298  dln(tau/mu)/dU=0.6516  dln m_e/dU=-11.8916 dln m_mu/dU=-0.3618 dln m_tau/dU=0.2899  d2 ln(mu/e)/dU2=67.757
+   Sun at Earth   U=9.9e-09: Q=0.666667 d(mu/e)/(mu/e)=+1.141e-07 d(tau/mu)=+6.451e-09 d m_e=-1.177e-07
+   Earth surface  U=6.96e-10: Q=0.666667 d(mu/e)/(mu/e)=+8.025e-09 d(tau/mu)=+4.535e-10 d m_e=-8.277e-09
+   annual p-p     U=3.3e-10: Q=0.666667 d(mu/e)/(mu/e)=+3.805e-09 d(tau/mu)=+2.150e-10 d m_e=-3.924e-09
+   NS U=0.2       U=0.2: Q=0.693982 d(mu/e)/(mu/e)=+3.498e+01 d(tau/mu)=+1.362e-01 d m_e=-9.741e-01
+   NS U=0.4       U=0.4: Q=0.685684 d(mu/e)/(mu/e)=-4.627e-01 d(tau/mu)=+2.851e-01 d m_e=+6.129e-01
+   EP: composition difference Delta f_e(Ti-Pt)=3.279e-05; |k_e| < 1.22e-10 vs k_e=-11.89: factor 9.75e+10 over
+   mass-ratio clock bound (e/p, from memory ~1e-5 per unit potential): factor 1189160.1916502735 over
+rule alpha: p0=0.5, masses(M0=1) e,mu,tau=0.00163,0.3366,5.6617 ratios mu/e=206.77 tau/mu=16.818
+   dln(mu/e)/dU=-11.5298  dln(tau/mu)/dU=-0.6516  dln m_e/dU=11.8916 dln m_mu/dU=0.3618 dln m_tau/dU=-0.2899  d2 ln(mu/e)/dU2=67.752
+   Sun at Earth   U=9.9e-09: Q=0.666667 d(mu/e)/(mu/e)=-1.141e-07 d(tau/mu)=-6.451e-09 d m_e=+1.177e-07
+   Earth surface  U=6.96e-10: Q=0.666667 d(mu/e)/(mu/e)=-8.025e-09 d(tau/mu)=-4.535e-10 d m_e=+8.277e-09
+   annual p-p     U=3.3e-10: Q=0.666667 d(mu/e)/(mu/e)=-3.805e-09 d(tau/mu)=-2.150e-10 d m_e=+3.924e-09
+   NS U=0.2       U=0.2: Q=0.633333 d(mu/e)/(mu/e)=-7.818e-01 d(tau/mu)=-1.248e-01 d m_e=+3.931e+00
+   NS U=0.4       U=0.4: Q=0.600000 d(mu/e)/(mu/e)=-9.060e-01 d(tau/mu)=-2.393e-01 d m_e=+1.133e+01
+rule 2aw: p0=0.5, masses(M0=1) e,mu,tau=0.00163,0.3366,5.6617 ratios mu/e=206.77 tau/mu=16.818
+   dln(mu/e)/dU=-0.0000  dln(tau/mu)/dU=-0.0000  dln m_e/dU=0.0000 dln m_mu/dU=0.0000 dln m_tau/dU=-0.0000  d2 ln(mu/e)/dU2=-11.536
+   Sun at Earth   U=9.9e-09: Q=0.666667 d(mu/e)/(mu/e)=+0.000e+00 d(tau/mu)=+0.000e+00 d m_e=+0.000e+00
+   Earth surface  U=6.96e-10: Q=0.666667 d(mu/e)/(mu/e)=+0.000e+00 d(tau/mu)=+0.000e+00 d m_e=+0.000e+00
+   annual p-p     U=3.3e-10: Q=0.666667 d(mu/e)/(mu/e)=+0.000e+00 d(tau/mu)=+0.000e+00 d m_e=+0.000e+00
+   NS U=0.2       U=0.2: Q=0.663333 d(mu/e)/(mu/e)=-1.959e-01 d(tau/mu)=-1.298e-02 d m_e=+2.526e-01
+   NS U=0.4       U=0.4: Q=0.653333 d(mu/e)/(mu/e)=-5.303e-01 d(tau/mu)=-5.123e-02 d m_e=+1.192e+00
+Q(p=omega)= U/6 + 2/3  Q(p=2aw)= 2/3 - U**2/12 2/3 - U**2/12
+rough 2 GeV: c/b/t factors 0.8927340012034147 1.1480758817253882 1.6837573836079647 up [2.16, 1136.450383531947, 290566.0116892265] down [4.7, 93.5, 4802.401413257299]
+conv up Q=0.8488 p=(3Q-1)/2=0.7732 A^2=3.093 (4p) delta=0.0745
+conv down Q=0.7313 p=(3Q-1)/2=0.5969 A^2=2.388 (4p) delta=0.1101
+MZ up Q=0.8886 p=(3Q-1)/2=0.8329 A^2=3.331 (4p) delta=0.0512
+MZ down Q=0.7456 p=(3Q-1)/2=0.6184 A^2=2.474 (4p) delta=0.1002
+2GeV rough up Q=0.8847 p=(3Q-1)/2=0.8270 A^2=3.308 (4p) delta=0.0535
+2GeV rough down Q=0.7444 p=(3Q-1)/2=0.6166 A^2=2.466 (4p) delta=0.1021
+number of candidates: 58
+down window 0.597 0.618
+   hit E9:1/2-g/2 3/5 0.6
+up window 0.747 0.833
+   hit E13:1-s_h 16/21 0.7619047619047619
+   hit E13:s_c+s_h 16/21 0.7619047619047619
+   hit E18:1-s_h 121/156 0.7756410256410257
+   hit E38:1-s_c 3904/5133 0.7605688681083187
+   hit E38:1-s_h 4228/5133 0.8236898499902591
+   hit fixed 3/4 0.75
+expected chance hits uniform: down 1.218000000000001 up 4.987999999999998
+data conv up ratios (589.3518518518518, 135.5616653574234) down (19.893617021276594, 44.7379679144385)
+data MZ up ratios (487.4015748031496, 277.38287560581585) down (18.96551724137931, 52.54545454545455)
+data 2GeV rough up ratios (526.1344368203457, 255.6785724214227) down (19.893617021276594, 51.362581959971116)
+--- fixed (p,delta) tests
+down p=0.6000 delta=0.1111 Q=0.7333 ratios= (np.float64(21.7), np.float64(44.9))
+down p=0.6000 delta=0.0741 Q=0.7333 ratios= (np.float64(6.5), np.float64(60.6))
+down p=0.6000 delta=0.2222 Q=0.7333 ratios= (np.float64(111.1), np.float64(21.6))
+down p=0.6000 delta=0.1100 Q=0.7333 ratios= (np.float64(20.8), np.float64(45.3))
+down p=0.6180 delta=0.1111 Q=0.7453 ratios= (np.float64(29.8), np.float64(48.0))
+down p=0.6180 delta=0.0741 Q=0.7453 ratios= (np.float64(7.6), np.float64(65.7))
+down p=0.6180 delta=0.2222 Q=0.7453 ratios= (np.float64(63.6), np.float64(22.6))
+down p=0.6180 delta=0.1100 Q=0.7453 ratios= (np.float64(28.3), np.float64(48.5))
+down p=0.5970 delta=0.1111 Q=0.7313 ratios= (np.float64(20.7), np.float64(44.4))
+down p=0.5970 delta=0.0741 Q=0.7313 ratios= (np.float64(6.3), np.float64(59.8))
+down p=0.5970 delta=0.2222 Q=0.7313 ratios= (np.float64(124.0), np.float64(21.5))
+down p=0.5970 delta=0.1100 Q=0.7313 ratios= (np.float64(19.8), np.float64(44.8))
+up p=0.8333 delta=0.0741 Q=0.8889 ratios= (np.float64(57.0), np.float64(186.3))
+up p=0.8333 delta=0.1111 Q=0.8889 ratios= (np.float64(10.5), np.float64(110.2))
+up p=0.8333 delta=0.2222 Q=0.8889 ratios= (np.float64(3.7), np.float64(36.9))
+up p=0.7500 delta=0.0741 Q=0.8333 ratios= (np.float64(95.3), np.float64(121.6))
+up p=0.7500 delta=0.1111 Q=0.8333 ratios= (np.float64(128.1), np.float64(79.3))
+up p=0.7500 delta=0.2222 Q=0.8333 ratios= (np.float64(7.7), np.float64(30.6))
+up p=0.7778 delta=0.0741 Q=0.8519 ratios= (np.float64(981.5), np.float64(139.6))
+up p=0.7778 delta=0.1111 Q=0.8519 ratios= (np.float64(40.8), np.float64(88.3))
+up p=0.7778 delta=0.2222 Q=0.8519 ratios= (np.float64(5.9), np.float64(32.6))
+conv up p=0.833: delta fitting heavy ratio 0.0954, ratios (np.float64(16.6), np.float64(135.6)) vs data (589.4, 135.6)
+conv up p=0.750: delta fitting heavy ratio 0.0657, ratios (np.float64(39.3), np.float64(135.6)) vs data (589.4, 135.6)
+conv down p=0.600: delta fitting heavy ratio 0.1116, ratios (np.float64(22.1), np.float64(44.7)) vs data (19.9, 44.7)
+MZ up p=0.833: delta fitting heavy ratio 0.0514, ratios (np.float64(562.8), np.float64(277.4)) vs data (487.4, 277.4)
+MZ up p=0.750: delta fitting heavy ratio 0.0199, ratios (np.float64(2.5), np.float64(277.4)) vs data (487.4, 277.4)
+MZ down p=0.600: delta fitting heavy ratio 0.0912, ratios (np.float64(10.9), np.float64(52.5)) vs data (19.0, 52.5)
+2GeV rough up p=0.833: delta fitting heavy ratio 0.0557, ratios (np.float64(102484.5), np.float64(255.7)) vs data (526.1, 255.7)
+2GeV rough up p=0.750: delta fitting heavy ratio 0.0244, ratios (np.float64(3.1), np.float64(255.7)) vs data (526.1, 255.7)
+2GeV rough down p=0.600: delta fitting heavy ratio 0.0940, ratios (np.float64(11.9), np.float64(51.4)) vs data (19.9, 51.4)
+delta ratios 0.5 0.3333333333333333
+lep p=1/2 a*b= 0.25 a*b/ (2/9) 1.125 b(1-b)*k
+down p=3/5 a*b= 0.24 a*b/ (2/9) 1.08 b(1-b)*k
+up p=5/6 a*b= 0.1388888888888889 a*b/ (2/9) 0.6250000000000001 b(1-b)*k
+1/3,2/3 a*b= 0.2222222222222222 a*b/ (2/9) 1.0 b(1-b)*k
+delta*27/2: [3.0, 1.5, 1.0] delta*9: [2.0, 1.0, 0.6666666666666666]

@@ -1,0 +1,61 @@
+masses (PDG service, 2026): e 0.51099895069(1.6e-10) mu 105.6583755(2.3e-06) tau 1776.932(0.085) p 938.27209
+apex: RA 167.942 dec -6.944 deg; ecliptic longitude 171.668 latitude -11.152 deg
+orbital n a = 29.7847 km/s; rotation at the equator 0.4651, at 40 N 0.3563 km/s
+circular, no rotation (CRY-709)    min 340.65 (13 Jun 18:16) max 399.08 (13 Dec 09:16) mean 370.44 rms 371.02; beta^2/2 6.4556e-07 .. 8.8605e-07 mean 7.6580e-07
+eccentric, no rotation             min 341.10 (13 Jun 01:46) max 399.54 (14 Dec 02:46) mean 370.44 rms 371.02; beta^2/2 6.4726e-07 .. 8.8809e-07 mean 7.6580e-07
+eccentric, lab at 40 N             min 340.74 (12 Jun 23:46) max 399.90 (13 Dec 23:46) mean 370.44 rms 371.02; beta^2/2 6.4593e-07 .. 8.8967e-07 mean 7.6581e-07
+beta^2/2 = 7.6580e-07 + 1.2038e-07 cos(2 pi (t - t1)/yr) + 2.01e-09 (half-yearly); t1 = 13 Dec 10:00 (speed's yearly term largest); half peak-to-peak 1.2041e-07
+daily term of beta^2/2 at 40 N: amplitude 1.339e-09 .. 1.575e-09 (through the year), mean 1.457e-09; analytic V cos(dec) v_rot/c^2 = 1.455e-09
+  daily maximum at local sidereal time 5.20 h (east points at the apex's right ascension)
+k of (e, mu, tau) = [1, 2, 0]  sqrt masses/A: ['0.0403499082192', '0.580211920148', '2.37943817163']
+d ln m_e / d delta = -51.4887793541 ; d ln m_e / d ln delta = -11.4419509676
+d ln m_mu / d delta = 4.65510339118 ; d ln m_mu / d ln delta = 1.03446742026
+d ln m_tau / d delta = -0.261985775994 ; d ln m_tau / d ln delta = -0.0582190613319
+d ln(mu/e)/d delta = 56.1438827453 ; per d ln delta = 12.4764183878
+d ln(tau/mu)/d delta = -4.91708916717 ; per d ln delta = -1.09268648159
+d ln(tau/e)/d delta = 51.2267935781 ; per d ln delta = 11.3837319062
+sum sqrt(m) = 3A and sum m = 6A^2 for every delta: the three 'what is held fixed' cases are one case
+mass-weighted mean of d ln m/d delta = -3.8265e-42
+mu/e = 206.7682827(4.5e-06): delta = 0.22222204707 +- 3.9e-10; relative shortfall 7.8817e-07 +- 1.7e-09
+speed needed for beta^2/2 = shortfall: 376.40 km/s; Sun: beta^2/2 = 7.6087e-07 (3.5 per cent low); year mean 7.6580e-07 (2.84 per cent low, 12.8 sigma of the masses' error)
+1/gamma against 1 - beta^2/2: difference 2.89e-13 (relative to delta)
+speed equals 376.40 km/s on: ['02 Mar 21:06', '24 Sep 22:46']
+the dipole's error 0.11 km/s moves beta^2/2 by 4.5e-10
+
+predicted modulation (amplitude = coefficient of the yearly cosine; sign + means largest when the speed is largest, 13 Dec 10:00)
+  ln(mu/e): yearly -1.5019e-06 (half peak-to-peak 1.5023e-06), half-yearly 2.51e-08, daily at 40 N 1.82e-08
+  ln(tau/mu): yearly +1.3154e-07 (half peak-to-peak 1.3158e-07), half-yearly 2.20e-09, daily at 40 N 1.59e-09
+  ln(tau/e): yearly -1.3703e-06 (half peak-to-peak 1.3708e-06), half-yearly 2.29e-08, daily at 40 N 1.66e-08
+  ln m_e at fixed A (= fixed sum of masses = fixed sum of roots): yearly +1.3774e-06, daily 1.67e-08
+  ln m_mu at fixed A (= fixed sum of masses = fixed sum of roots): yearly -1.2453e-07, daily 1.51e-09
+  ln m_tau at fixed A (= fixed sum of masses = fixed sum of roots): yearly +7.0083e-09, daily 8.48e-11
+  mu/e largest 13 Jun 18:53 (speed smallest), smallest 13 Dec 10:00; tau/mu the opposite; m_e (fixed A) largest 13 Dec 10:00
+
+muonium at 1.7 T: nu12 = 1.897538 GHz, nu34 = 2.565765 GHz (measured 1.897539800, 2.565762965); d nu12/d ln m_mu = -1.7654e+09 Hz, d nu34/d ln m_mu = -2.6335e+09 Hz
+  Los Alamos (35.87 N): daily beta^2/2 amplitude 1.539e-09 -> ln m_mu 1.921e-08 -> nu12 33.9 Hz, nu34 50.6 Hz (same sign), sum 84.5 Hz, difference 16.7 Hz
+  yearly: nu12 2651 Hz, nu34 3955 Hz amplitude (errors of the lines 35 and 43 Hz)
+
+observables: yearly fractional amplitude; case E: m_e/m_p fixed, the muon and tau move; case A: the scale A fixed against the proton
+  ln(m_mu/m_p): case E 1.502e-06, case A 1.245e-07;  ln(m_e/m_p): case E 0, case A 1.377e-06
+  muonium hyperfine        {'dln_dln_mmu': -0.9856, 'yearly_E': 1.48e-06, 'yearly_E_Hz': 6607.0, 'daily_E_Hz': 79.97}
+  muonium lines at 1.7 T   {'dnu12_dlnm': -1765000000.0, 'dnu34_dlnm': -2633000000.0, 'daily_nu12_Hz': 33.91, 'daily_nu34_Hz': 50.58, 'daily_diff_Hz': 16.67, 'yearly_nu12_Hz': 2651.0, 'yearly_nu34_Hz': 3955.0}
+  muonium 1S-2S            {'dln_dln_mmu': 0.004813, 'yearly_E': 7.229e-09, 'yearly_E_MHz': 17.75}
+  omega_a/omega_p          {'dln_dln_mmu': -0.9985, 'yearly_E': 1.5e-06, 'yearly_A': 1.243e-07, 'daily_E': 1.815e-08}
+  muon lifetime            {'dln_dln_mmu': -5.0, 'yearly_E': 7.509e-06, 'yearly_A': 6.226e-07, 'yearly_E_ps': 16.5}
+  muonic atoms             {'dln_dln_mmu_gross': 0.8988, 'yearly_E_gross': 1.35e-06, 'yearly_E_lamb_about': 4.05e-06}
+  m_e/m_p                  {'yearly_A': 1.377e-06, 'yearly_E': 0.0, 'daily_A': 1.667e-08}
+
+against published limits
+  clocks: predicted ln(m_e/m_p) yearly 1.377e-06, in phase with perihelion 1.284e-06 (cos 0.932); Lange 2021: Yb+/Cs amplitude (-7 +- 72)e-18; from the coupling (1.2 +- 7.4)e-17
+    prediction / 1 sigma = 1.78e+10; prediction / (|A| + 2 sigma) = 8.50e+09; against McGrew 2018 (9.4e-7 x 1.65e-10 = 1.6e-16): 8.3e+09
+    daily term of ln(m_e/m_p), case A: 1.67e-08
+    escape: A moves so that m_e/m_p is fixed: d ln A = -6.887e-07 x cos; then m_mu/m_p swings 1.502e-06, m_tau/m_p 1.370e-06
+  storage ring: mean cos over Run-2 (23 Mar - 5 Jul 2019) +0.751; Run-3 (25 Nov 2019 - 19 Mar 2020, uniform) -0.663; Run-3a if it ends 1 Feb / 1 Mar: -0.911 / -0.773; Run-3b (15 Feb - 19 Mar, assumed) -0.193
+    R'(Run-3) - R'(Run-2): predicted +2.12 ppm, observed -0.30 +- 0.43 ppm: 5.6 sigma apart
+    R'(Run-3a, ends 1 Feb) - R'(Run-2): predicted +2.49 ppm, observed -0.54 +- 0.46 ppm: 6.6 sigma apart
+    R'(Run-3a, ends 1 Mar) - R'(Run-2): predicted +2.29 ppm, observed -0.54 +- 0.46 ppm: 6.2 sigma apart
+    fitted yearly amplitude of ln m_mu with the predicted phase: (-0.21 +- 0.31) ppm against 1.50 predicted: excluded by a factor 1.8 at 2 sigma
+  Brookhaven: predicted sidereal amplitude of R 0.018 ppm against limits 2.2 (mu+), 4.2 (mu-) ppm: a factor 123 below
+  lifetime: full swing +-16.5 ps (case E); the two periods differ by 1.3 +- 4.5 ps; months not found
+
+written <local-path>

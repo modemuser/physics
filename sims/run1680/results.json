@@ -1,0 +1,320 @@
+{
+ "XY_is_1 (X unitary, Y = X^dagger)": true,
+ "Ep_hermitian": true,
+ "Em_antihermitian": true,
+ "Pythagoras: Ep*Ep^H + Em*Em^H = 2*1": true,
+ "Ep^2 - Em^2 = 2*1": true,
+ "XX^H + YY^H = 2*1 (the kept thing)": true,
+ "Ep(d+pi/2) = i*Em(d)": true,
+ "charpoly(Ep) - expected = 0": true,
+ "M=1+Ep eigenvalues vs 1+sqrt2 cos(d+2pi n/3): max err": 1.3322676295501878e-15,
+ "Em(0) = (P-P^-1)/sqrt2 = Y8/(c sqrt2) (same operator up to scale)": true,
+ "iY8 hermitian circulant at delta=pi/2: i(P-P^-1) = e^{i pi/2}P + e^{-i pi/2}P^-1": true,
+ "H (pair event with phase) Hermitian": true,
+ "H^2 = 1 (done twice gives back what went in)": true,
+ "SUM over the three pair events (1,2),(2,3),(3,1), cyclic orientation = M exactly": true,
+ "reversed consistent orientation also = M": true,
+ "mixed orientation diagonal": "Matrix([[1 + sqrt(2), 1, 1 - sqrt(2)]])",
+ "pair event = (cos d sx + sin d sy + sz)/sqrt2 (axis tilted 45 degrees from z, azimuth = d)": true,
+ "E8 skew pair hop = rotation [[0,1],[-1,0]]: square = -1 (not an event of two: shares 0 and 1)": true,
+ "gauge: link phases phi_n: spectrum = M(delta = sum phi /3): max err": 8.881784197001252e-16,
+ "M(d=0) = (1+sqrt2) P_t + (1-1/sqrt2) P_s": true,
+ "S_theta commutes with transposition (12)": true,
+ "P commutes with transposition (12)": false,
+ "M(delta) commutes with (12) only at delta = 0 or pi/2 mod...: [M,(12)] at delta=0": true,
+ "[M,(12)] at delta = 2/9 is zero?": false,
+ "Y^2 = P + P^-1 - 2": true,
+ "Y^3 = -3 Y (so {1,Y,Y^2} spans all circulants)": true,
+ "general Hermitian element: a = h0 - 2 h2 ; b = h2 + i h1 (coeff of P)": true,
+ "h0=0: constant vector is a zero mode": true,
+ "E8 skew + its square, Koide modulus: effective phase": [
+  {
+   "h1": 1,
+   "h2": 1,
+   "r": 0.7071067811865476,
+   "delta_eff": -0.26179938779914935,
+   "pi_over_12": 0.2617993877991494,
+   "eig": [
+    -4.732050807568877,
+    -1.267949192431123,
+    -4.10496468626378e-16
+   ],
+   "mass_ratio_ratio": 3.732050807568876
+  },
+  {
+   "h1": -1,
+   "h2": 1,
+   "r": 0.7071067811865476,
+   "delta_eff": 0.26179938779914935,
+   "pi_over_12": 0.2617993877991494,
+   "eig": [
+    -4.732050807568877,
+    -1.267949192431123,
+    -4.10496468626378e-16
+   ],
+   "mass_ratio_ratio": 3.732050807568876
+  },
+  {
+   "h1": 1,
+   "h2": -1,
+   "r": 0.7071067811865476,
+   "delta_eff": 0.26179938779914935,
+   "pi_over_12": 0.2617993877991494,
+   "eig": [
+    4.10496468626378e-16,
+    1.267949192431123,
+    4.732050807568877
+   ],
+   "mass_ratio_ratio": 3.732050807568876
+  },
+  {
+   "h1": -1,
+   "h2": -1,
+   "r": 0.7071067811865476,
+   "delta_eff": -0.2617993877991496,
+   "pi_over_12": 0.2617993877991494,
+   "eig": [
+    4.10496468626378e-16,
+    1.267949192431123,
+    4.732050807568877
+   ],
+   "mass_ratio_ratio": 3.732050807568876
+  }
+ ],
+ "2+sqrt3 = ratio of the two nonzero sqrt-masses at the edge": 3.732050807568877,
+ "brief: raw arg b": 0.7853981633974483,
+ "Q at edge d=pi/12 (moduli as sqrt m)": 0.6666666666666671,
+ "run746 overlaps (ninths)": [
+  "2",
+  "-1",
+  "-1"
+ ],
+ "tower overlap circulant = (1/3)(1 - J/3)": true,
+ "tower overlap eigenvalues": [
+  "1/3",
+  "0"
+ ],
+ "= (2/9)cos(2 pi k/3)": [
+  true,
+  true,
+  true
+ ],
+ "M^2 = 2 + (sqrt2 e^{id} + e^{-2id}/2) P + h.c.": true,
+ "M^2 at delta=2/9: |b|, arg b, |b|/a": [
+  1.8334155073760563,
+  0.052773744744376044,
+  0.9167077536880281
+ ],
+ "M^2 = 3*1 + sum_{i != j} H_i H_j  (each event done twice gives 1)": true,
+ "commutators [H_i,H_j] sum_{i<j} zero? (sign of hand)": false,
+ "table: Brannen masses (lambda^2) at the candidate phases": [
+  {
+   "name": "2/9 (per tick, BOT-126)",
+   "delta": 0.2222222222222222,
+   "eig": [
+    0.040349908219207364,
+    0.5802119201475366,
+    2.3794381716332555
+   ],
+   "positive": true,
+   "Q_masses": 0.666666666666667,
+   "mu/e": 206.77031597272907,
+   "tau/mu": 16.81804673337755
+  },
+  {
+   "name": "2 pi/30 (E8 tick phase, T_8 eigenphase m=1)",
+   "delta": 0.20943951023931953,
+   "eig": [
+    0.05370642148837035,
+    0.5629839755511787,
+    2.383309602960451
+   ],
+   "positive": true,
+   "Q_masses": 0.6666666666666665,
+   "mu/e": 109.88530938868368,
+   "tau/mu": 17.921273127591974
+  },
+  {
+   "name": "pi/12 = 2 pi/24 (one step of the turn of 24; = edge of window)",
+   "delta": 0.2617993877991494,
+   "eig": [
+    0.0,
+    0.6339745962155603,
+    2.366025403784439
+   ],
+   "positive": true,
+   "Q_masses": 0.6666666666666671,
+   "mu/e": null,
+   "tau/mu": 13.928203230275559
+  },
+  {
+   "name": "2/27 (per third of a tick)",
+   "delta": 0.07407407407407407,
+   "eig": [
+    0.20419336780866293,
+    0.38547116868024245,
+    2.410335463511095
+   ],
+   "positive": true,
+   "Q_masses": 0.6666666666666667,
+   "mu/e": 3.563695074946804,
+   "tau/mu": 39.09949788015922
+  },
+  {
+   "name": "0",
+   "delta": 0.0,
+   "eig": [
+    0.29289321881345176,
+    0.29289321881345265,
+    2.414213562373095
+   ],
+   "positive": true,
+   "Q_masses": 0.666666666666667,
+   "mu/e": 1.000000000000006,
+   "tau/mu": 67.9411254969542
+  },
+  {
+   "name": "0.2222248 (the measured-mass fit, GUIDE)",
+   "delta": 0.2222248,
+   "eig": [
+    0.040347230468702144,
+    0.5802154013688354,
+    2.3794373681624625
+   ],
+   "positive": true,
+   "Q_masses": 0.6666666666666666,
+   "mu/e": 206.8002441444591,
+   "tau/mu": 16.817833563699562
+  },
+  {
+   "name": "pi/4 (coordinator, raw arg b)",
+   "delta": 0.7853981633974483,
+   "eig": [
+    -0.3660254037844386,
+    1.366025403784438,
+    2.0
+   ],
+   "positive": false,
+   "Q_masses": 0.430780618346945,
+   "mu/e": 13.928203230275498,
+   "tau/mu": 2.143593539448984
+  },
+  {
+   "name": "8 ticks x 2/9 = 16/9 (P = (turn of 24)^8) mod 2pi/3",
+   "delta": 1.7777777777777777,
+   "eig": [
+    -0.05328835935092502,
+    0.709369608896536,
+    2.3439187504543884
+   ],
+   "positive": false,
+   "Q_masses": 0.6217088991580282,
+   "mu/e": 177.20683052252213,
+   "tau/mu": 10.917921058635413
+  },
+  {
+   "name": "30 ticks x 2/9 = 20/3 (one frame/day of 30) mod 2pi",
+   "delta": 6.666666666666667,
+   "eig": [
+    -0.11398779224769084,
+    0.8024918092862158,
+    2.3114959829614743
+   ],
+   "positive": false,
+   "Q_masses": 0.5758253337996933,
+   "mu/e": 49.56379276979809,
+   "tau/mu": 8.296693933983159
+  },
+  {
+   "name": "24 ticks x 2/9 = 16/3 (day of 24)",
+   "delta": 5.333333333333333,
+   "eig": [
+    -0.40751819407185375,
+    1.5847238080770167,
+    1.8227943859948366
+   ],
+   "positive": false,
+   "Q_masses": 0.4122435611321407,
+   "mu/e": 15.122136681327063,
+   "tau/mu": 1.3230254531516763
+  },
+  {
+   "name": "3 x 2/9 = 2/3 (three ticks)",
+   "delta": 0.6666666666666666,
+   "eig": [
+    -0.3130514562765878,
+    1.2016390335895866,
+    2.1114124226870015
+   ],
+   "positive": false,
+   "Q_masses": 0.4563215710594283,
+   "mu/e": 14.733862000591357,
+   "tau/mu": 3.0874368984811458
+  }
+ ],
+ "measured (GUIDE)": {
+  "mu_e": 206.76828298766566,
+  "tau_mu": 16.81702933242618
+ },
+ "linear law (mass ~ |lambda| of M itself) at 2/9 and 2pi/30": [
+  {
+   "name": "2/9 (per tick, BOT-126)",
+   "delta": 0.2222222222222222,
+   "eig": [
+    0.040349908219207364,
+    0.5802119201475366,
+    2.3794381716332555
+   ],
+   "positive": true,
+   "Q_masses": 0.47803534152804916,
+   "mu/e": 14.379510282785331,
+   "tau/mu": 4.10098119154155
+  },
+  {
+   "name": "2 pi/30 (E8 tick phase, T_8 eigenphase m=1)",
+   "delta": 0.20943951023931953,
+   "eig": [
+    0.05370642148837035,
+    0.5629839755511787,
+    2.383309602960451
+   ],
+   "positive": true,
+   "Q_masses": 0.4702194393415507,
+   "mu/e": 10.482619395393677,
+   "tau/mu": 4.2333524690949105
+  }
+ ],
+ "phases reduced mod 2pi/3 (window |delta|<=pi/12 = 0.2618)": {
+  "2/9 (per tick, BOT-126)": 0.2222222222222221,
+  "2 pi/30 (E8 tick phase, T_8 eigenphase m=1)": 0.20943951023931962,
+  "pi/12 = 2 pi/24 (one step of the turn of 24; = edge of window)": 0.26179938779914935,
+  "2/27 (per third of a tick)": 0.07407407407407418,
+  "0": 0.0,
+  "0.2222248 (the measured-mass fit, GUIDE)": 0.2222248,
+  "pi/4 (coordinator, raw arg b)": 0.7853981633974483,
+  "8 ticks x 2/9 = 16/9 (P = (turn of 24)^8) mod 2pi/3": -0.3166173246154178,
+  "30 ticks x 2/9 = 20/3 (one frame/day of 30) mod 2pi": 0.38348135948708095,
+  "24 ticks x 2/9 = 16/3 (day of 24)": -0.949851973846253,
+  "3 x 2/9 = 2/3 (three ticks)": 0.6666666666666667
+ },
+ "T_8 eigenphases 2 pi m/30 reduced mod 2pi/3": {
+  "1": 0.20943951023931962,
+  "7": -0.6283185307179584,
+  "11": 0.20943951023931917,
+  "13": 0.6283185307179588,
+  "17": -0.628318530717958,
+  "19": -0.20943951023931917,
+  "23": 0.6283185307179584,
+  "29": -0.20943951023931873
+ },
+ "readings of 2/9 (exact rationals)": {
+  "alpha*omega at 1/3,2/3": "2/9",
+  "p(1-p) uniform over 3 copies, p=1/3": "2/9",
+  "flux around triangle 3*delta": "2/3 = omega",
+  "per third of a tick": "2/27",
+  "frame of 30 ticks mod 2pi": 0.38348135948708073,
+  "day of 24 mod 2pi": -0.9498519738462532,
+  "M row probabilities (stay, hop, hop) = |amp|^2/norm": "(1/2,1/4,1/4)"
+ },
+ "delta=2/9 vs 2pi/30 relative": 0.06103295394596886
+}

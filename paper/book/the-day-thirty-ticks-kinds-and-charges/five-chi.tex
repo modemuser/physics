@@ -1,0 +1,106 @@
+\section{Five roots with mutual inner product +1 whose sum is the vector the affine Coxeter element fixes}\label{five-chi}
+
+The tick leaves one vector of the lattice fixed, the day vector. This section shows that it is minus a sum of five roots with mutual product $+1$, that the tick carries the five round a ring, and that the bits a root carries in a day are counted by its products with these five. Among all sets of five roots with mutual products $+1$ exactly two sum to the day vector or its opposite, and the same holds in every order of the reflections. The structure is proved in Lean. The reading, that the five are the five $\chi$ of a cell, is ours, and we say at the end what is not shown.
+
+\textbf{The day vector.} The tick leaves one vector of E8's lattice fixed, the day vector $b$. It is minus a sum of five roots that all have the product $+1$ with one another:
+
+\[b = -(\chi_1 + \chi_2 + \chi_3 + \chi_4 + \chi_X), \qquad W b = b, \qquad \langle b, b\rangle = 30 = 5\cdot 2 + 20\cdot 1 ,\]
+
+\[f(\alpha) = \sum_{t=0}^{29} g_t(\alpha) = \langle\alpha, b\rangle = -\sum_{k}\langle\alpha, \chi_k\rangle .\]
+
+\textbf{The five.} So the bits a root carries in a day are counted by its products with five roots. In the tick's own labels the five are the five right-handed electrons, one at each place. Among all sets of five roots with mutual products $+1$ exactly two sum to $\pm b$, this one and its opposite, and the same holds in each of the 256 orders of the nine reflections.
+
+\textbf{The movers.} The tick carries the five round,
+
+\[\chi_1 \to \chi_2 \to \chi_3 \to \chi_4 \to \chi_X \to \chi_1,\]
+
+and their twenty differences are twenty roots with day sum zero, the movers. All of this is proved in Lean \mk{CRY-1676, CRY-1677, CRY-1678, CRY-1683}.
+
+\textbf{One of the five.} One of the five alone reads a day in five ticks,
+
+\[\sum_{t=0}^{4}\langle W^t\alpha, \chi_1\rangle = -f(\alpha),\]
+
+for every vector of the lattice (Lean) \mk{CRY-1680}. Tick by tick a bit is a meeting with one of the five only in part; the exact formula is computed, and for the twenty movers each bit is the meeting with one of the five in turn \mk{CRY-1696}.
+
+\textbf{The reading.} That is the structure. The reading is that these five are the five $\chi$ of a cell, five lines and ten meetings, and that they carry the name of the right-handed electron.
+
+\paragraph{The day vector as a sum of five}
+In simple-root coordinates the day vector is $b = (3, 6, 8, 15, 10, 6, 3, 1)$, the one line of vectors with $Wb = b$ \mk{CRY-1676, CRY-1685}. The five roots have the Gram matrix $I + J$:
+
+\[\langle\chi_j, \chi_k\rangle = 1 \ \ (j \ne k), \qquad \langle\chi_k, \chi_k\rangle = 2 ,\]
+
+so the squared length of their sum is five diagonal terms of 2 and twenty off-diagonal terms of 1, which is 30. The identity $f(\alpha) = \langle\alpha, b\rangle = -\sum_k\langle\alpha, \chi_k\rangle$ holds for every whole-number vector $\alpha$, by linearity \mk{CRY-1676}. That $\langle\alpha, b\rangle$ is the sum of a root's thirty bits is the theorem of the section on the classes of counts \mk{CRY-1586}.
+
+The five are not picked by hand. In the tick's own labels a root has the kind 'right-handed electron' exactly when it is one of the five, and that kind is defined without them, from the root's products with the five place weights and its day sum \mk{CRY-1676, CRY-1588}. Each of the five has day sum $-(2 + 1 + 1 + 1 + 1) = -6$, the counts $(E, Q) = (24, 6)$, one bit every five ticks; the ten roots with a day sum of size six are the five and their opposites \mk{CRY-1680}.
+
+\paragraph{Two fives among 483,840}
+There are $483\,840$ sets of five roots with all mutual products $+1$ (computed exactly) \mk{CRY-1624}. For every such five whose sum is $-b$, the set is the five above; if the sum is $b$, it is their opposites; and the two sets differ (Lean) \mk{CRY-1677}. The proof needs no enumeration. Each member $r_i$ has
+
+\[\Big\langle r_i,\ \sum_j r_j\Big\rangle = 2 + 4 = 6 ,\]
+
+so its day sum is $-6$, and a check over the 240 roots shows that the roots with day sum $-6$ are exactly the five.
+
+The same in every order: for each of the 256 orders of the nine there are five roots with mutual products $+1$ that the order's tick carries round, whose sum is minus that order's day vector, unique among such fives up to sign; and that order's day vector is the form that adds its thirty bits \mk{CRY-1683}.
+
+The uniqueness is among fives that sum to $\pm b$. The day vector is given first; without it the five do not single themselves out, since all $483\,840$ fives are one orbit of E8's Weyl group (the section 'One storey for each $\chi$') \mk{CRY-1677}.
+
+\paragraph{The ring of five and the twenty movers}
+For the five indexed by the whole numbers mod 5,
+
+\[W\chi_k = \chi_{k+1} ,\]
+
+so the places are carried round a ring of five \mk{CRY-1678}. The tick here is the product of the nine reflections of affine E8 acting on E8, of order thirty; it is not E8's own Coxeter element.
+
+The twenty differences $\chi_j - \chi_k$, $j \ne k$, are twenty distinct roots. Each has day sum zero, and they are exactly the roots with
+
+\[\langle r, \chi_j\rangle = +1, \qquad \langle r, \chi_k\rangle = -1, \qquad \langle r, \chi_l\rangle = 0 \ \text{ for the other three}\]
+
+(Lean) \mk{CRY-1678}. In the tick's own labels their kind is the neutral singlet. We call them the movers: added to something at place $k$, the root $\chi_j - \chi_k$ gives something at place $j$. That last sentence is the name's meaning and is not a conjunct of the theorem.
+
+The mirrors of the twenty movers permute the five: every permutation of the five is made by exactly one element that leaves the gluons' and the W's roots where they are, 120 in all, in every order of the nine; the tick's sixth power is their five-cycle (computed \mk{CRY-1733}).
+
+\paragraph{A day in five ticks}
+The highest root $\theta$ reads a root's day sum in thirty ticks. One of the five reads it in five:
+
+\[\sum_{t=0}^{4}\langle W^t\alpha, \chi_1\rangle = -f(\alpha) \qquad\text{for every vector } \alpha \text{ of the lattice}\]
+
+(Lean) \mk{CRY-1680}. The reason is the ring: $W^t$ keeps the form and carries $\chi_{1-t}$ to $\chi_1$, so the five terms are the products of $\alpha$ with the five, once each.
+
+\paragraph{A single bit}
+Is each single bit a meeting with one of the five? Only in part. Let $\theta$ meet $\chi_k$ alone among the five, with product $-1$. Then
+
+\[W^{-t}\theta = -\chi_{k-t} - \tfrac16\,b + \theta'_t, \qquad g_t(\alpha) = -\langle\alpha, \chi_{k-t}\rangle - \tfrac16 f(\alpha) + \langle\alpha, \theta'_t\rangle ,\]
+
+for all 240 roots and all thirty ticks. The first two terms together have squared length $\tfrac56$ and period five. The third, $\theta'_t$, is perpendicular to the five: it lies in the plane of the gluons and the W, has squared length $\tfrac76 = \tfrac23 + \tfrac12$ and period exactly six, a part of period three in the gluons' plane and a part of period two along the W's root, and it adds to nought over six ticks. So the three terms are $\theta$'s parts on the rings of five (with the steady part), three and two (computed exactly) \mk{CRY-1696}.
+
+\begin{itemize}
+\item On the twenty movers ($f = 0$, and perpendicular to the gluons and the W) the bit is the meeting with one of the five in turn, on every tick.
+\item On the five and their opposites the third term is nought: the bit is that meeting less $f/6$, one bit in five ticks.
+\item On the other 210 roots the third term is not nought.
+\end{itemize}
+Summed over the six ticks $t, t+5, \dots, t+25$ the bits give $-6\langle\alpha, \chi_{k-t}\rangle - f(\alpha)$.
+
+The formula is a theorem on the bit and the day sum defined above, for all 240 roots and all thirty ticks, with the movers and the sum over six ticks \mk{CRY-1714}; that $\theta'$ lies in the plane of the gluons and the W, and $\tfrac76 = \tfrac23 + \tfrac12$, are computed \mk{CRY-1696}.
+
+\paragraph{The five in the older labels}
+A word of 33 simple reflections carries the tick's own labels onto the older ones (the section on generations on a ring). It carries the five to
+
+\[\chi_X \mapsto \alpha_5, \quad \chi_1 \mapsto \alpha_5 + \alpha_6, \quad \chi_2 \mapsto \alpha_5 + \alpha_6 + \alpha_7, \quad \chi_3 \mapsto \alpha_5 + \dots + \alpha_8, \quad \chi_4 \mapsto \alpha_5 + \dots + \alpha_8 - \theta :\]
+
+node 5 and the partial sums along the arm 6, 7, 8 and the node that affine E8 adds (Lean) \mk{CRY-1682}. The older labels call the images of $\chi_1, \dots, \chi_4$ the right-handed electrons of generations one to four, and give $\alpha_5$ no generation (computed) \mk{CRY-1682, CRY-1567}.
+
+\paragraph{The reading}
+We read the five as the five $\chi$ of a cell: five lines and ten meetings, and $2n = n(n-1)/2$ only at $n = 5$. The match with the older picture of five $\chi$ a cell is of counts and of shape \mk{CRY-1624}. The names are the tick's own labels': 'right-handed electron' for the five, 'place' for the index. Why the hypercharge is the day sum is the definition of those labels and not a result here \mk{CRY-1676}.
+
+\paragraph{Relatives in print}
+E8 contains $SU(5) \times SU(5)$, and the five weights $t_1, \dots, t_5$ of the second $SU(5)$, with sum zero, are the common ground of F-theory model building at a point of E8 (Heckman, Tavanfar and Vafa, arXiv:0906.0581; Dudas and Palti, arXiv:0912.0853; Baume, Palti and Schwieger, arXiv:1502.03878): matter of the ten sits at $t_i$, of the five-bar at $t_i + t_j$, singlets at $t_i - t_j$. These are our one place, pair of places and movers \mk{CRY-1628}. What we have not found in those three papers is an element of order thirty that carries the five round and fixes their sum. Their monodromy identifies curves, and a group moving all five is too restrictive for them; the tick is a symmetry of the root system, used as a clock, and identifies nothing.
+
+\paragraph{What is open}
+\begin{itemize}
+\item A reading of the single bit's term of period six \mk{CRY-1696}.
+\item Why the older labels count four of the five as generations and the fifth as none \mk{CRY-1682}.
+\item The day vector is given first; the five do not single themselves out without it \mk{CRY-1677}.
+\item What the twenty movers are. That they carry one place to another, or that they are right-handed neutrinos, is not a statement of any theorem here \mk{CRY-1678}.
+\item The names of the tick's own labels are defined in the standard order of the nine; which order, and which sign of the day vector, nothing here decides \mk{CRY-1683}.
+\item Not in Lean: the number $483\,840$; that each such five has six further roots with product $+1$ to all five \mk{CRY-1624}.
+\end{itemize}

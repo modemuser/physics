@@ -1,0 +1,11 @@
+=== H2: ABodyIsAPairThatMeets (NO WAITS, NO QUEUES) ===
+
+--- Version A: Explicit Bouncing Pair of Two Massless chi (x0=60, u=0.133) ---
+  A1 (fixed L_p=16 PLACES): rate=0.03125 (exp 0.03125), dx=+0.00000
+  A2 (fixed L_link=4 LINKS): rate/flat=0.77108 (1/psi^2=0.77841), dx_drift=-1.8045
+
+--- Version B: Cleanest 2-Hand Massive Walker (M=40, S=4, C(m=0.35) at vertices only, 1 place/tick) ---
+  u0=0.05 (1/psi^2=0.9070, N=0.9048): dx=-101.248 | w_init=0.07938 (pred=0.07937), w_late=0.07938 (df=0.00e+00) | v2/CRY(1/psi^2)=0.8250, v2/Newton=0.7239
+  u0=0.10 (1/psi^2=0.8264, N=0.8182): dx=-70.338 | w_init=0.07286 (pred=0.07231), w_late=0.07286 (df=0.00e+00) | v2/CRY(1/psi^2)=0.4786, v2/Newton=0.3703
+  u0=0.20 (1/psi^2=0.6944, N=0.6667): dx=-7.447 | w_init=0.06289 (pred=0.06076), w_late=0.06289 (df=0.00e+00) | v2/CRY(1/psi^2)=0.0168, v2/Newton=0.0130
+  u0=0.35 (1/psi^2=0.5487, N=0.4815): dx=-3.253 | w_init=0.04372 (pred=0.04801), w_late=0.04372 (df=0.00e+00) | v2/CRY(1/psi^2)=0.9654, v2/Newton=0.6596

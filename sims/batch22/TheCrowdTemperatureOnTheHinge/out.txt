@@ -1,0 +1,37 @@
+=== T2: TheCrowdTemperatureOnTheHinge ===
+
+--- Special Hinge Points ---
+Empty start (alpha=1)                | phi=    -inf | beta_c=    +inf | T_c=  +0.0000 | S_c=0.00000 | empty start (+0, coldest)
+Cold (alpha=0.75)                    | phi= -0.5493 | beta_c= +1.0986 | T_c=  +0.9102 | S_c=0.56234 | cold (alpha > omega, T_c > 0)
+Empty space / Equator (alpha=0.5)    | phi= +0.0000 | beta_c= +0.0000 | T_c=     +inf | S_c=0.69315 | equator (infinite)
+Mass side (alpha=1/3, omega=2/3)     | phi= +0.3466 | beta_c= -0.6931 | T_c=  -1.4427 | S_c=0.63651 | hot/inverted (omega > alpha, T_c < 0)
+Near horizon (alpha=0.05)            | phi= +1.4722 | beta_c= -2.9444 | T_c=  -0.3396 | S_c=0.19852 | hot/inverted (omega > alpha, T_c < 0)
+Limit / Black sphere (alpha=0)       | phi=    +inf | beta_c=    -inf | T_c=  -0.0000 | S_c=0.00000 | limit (-0, hottest)
+
+--- Whole Frame (240 roots) & All 23 E8 W-Rings ---
+Ring  0 (L= 2): plain T_c= -0.0000 (limit (-0, hottest)           ) | ms T_c= -0.0000 (limit (-0, hottest))
+Ring  1 (L= 3): plain T_c= -1.4427 (hot/inverted (omega > alpha, T_c < 0)) | ms T_c= -1.4427 (hot/inverted (omega > alpha, T_c < 0))
+Ring  2 (L= 3): plain T_c= -1.4427 (hot/inverted (omega > alpha, T_c < 0)) | ms T_c= -1.4427 (hot/inverted (omega > alpha, T_c < 0))
+Ring  3 (L= 5): plain T_c= +2.4663 (cold (alpha > omega, T_c > 0) ) | ms T_c= +2.4663 (cold (alpha > omega, T_c > 0))
+Ring  4 (L= 5): plain T_c= +2.4663 (cold (alpha > omega, T_c > 0) ) | ms T_c= +2.4663 (cold (alpha > omega, T_c > 0))
+Ring  5 (L= 5): plain T_c= +0.7213 (cold (alpha > omega, T_c > 0) ) | ms T_c= +0.7213 (cold (alpha > omega, T_c > 0))
+Ring  6 (L= 5): plain T_c= +0.7213 (cold (alpha > omega, T_c > 0) ) | ms T_c= +0.7213 (cold (alpha > omega, T_c > 0))
+Ring  7 (L= 5): plain T_c= +2.4663 (cold (alpha > omega, T_c > 0) ) | ms T_c= +2.4663 (cold (alpha > omega, T_c > 0))
+Ring  8 (L= 5): plain T_c= +2.4663 (cold (alpha > omega, T_c > 0) ) | ms T_c= +2.4663 (cold (alpha > omega, T_c > 0))
+Ring  9 (L= 6): plain T_c=    +inf (equator (infinite)            ) | ms T_c=    +inf (equator (infinite))
+Ring 10 (L= 6): plain T_c=    +inf (equator (infinite)            ) | ms T_c=    +inf (equator (infinite))
+Ring 11 (L=10): plain T_c=    +inf (equator (infinite)            ) | ms T_c=    +inf (equator (infinite))
+Ring 12 (L=10): plain T_c=    +inf (equator (infinite)            ) | ms T_c=    +inf (equator (infinite))
+Ring 13 (L=10): plain T_c=    +inf (equator (infinite)            ) | ms T_c=    +inf (equator (infinite))
+Ring 14 (L=10): plain T_c=    +inf (equator (infinite)            ) | ms T_c=    +inf (equator (infinite))
+Ring 15 (L=15): plain T_c= +7.4889 (cold (alpha > omega, T_c > 0) ) | ms T_c= +7.4889 (cold (alpha > omega, T_c > 0))
+Ring 16 (L=15): plain T_c= +7.4889 (cold (alpha > omega, T_c > 0) ) | ms T_c= +7.4889 (cold (alpha > omega, T_c > 0))
+Ring 17 (L=15): plain T_c= +2.4663 (cold (alpha > omega, T_c > 0) ) | ms T_c= +2.4663 (cold (alpha > omega, T_c > 0))
+Ring 18 (L=15): plain T_c= +7.4889 (cold (alpha > omega, T_c > 0) ) | ms T_c= +7.4889 (cold (alpha > omega, T_c > 0))
+Ring 19 (L=15): plain T_c= +7.4889 (cold (alpha > omega, T_c > 0) ) | ms T_c= +7.4889 (cold (alpha > omega, T_c > 0))
+Ring 20 (L=15): plain T_c= +2.4663 (cold (alpha > omega, T_c > 0) ) | ms T_c= +2.4663 (cold (alpha > omega, T_c > 0))
+Ring 21 (L=30): plain T_c= -7.4889 (hot/inverted (omega > alpha, T_c < 0)) | ms T_c= -1.8297 (hot/inverted (omega > alpha, T_c < 0))
+Ring 22 (L=30): plain T_c= -7.4889 (hot/inverted (omega > alpha, T_c < 0)) | ms T_c= -1.8297 (hot/inverted (omega > alpha, T_c < 0))
+
+Counts (plain, 23 rings): {'cold': 12, 'equator': 6, 'hot': 4, 'limit': 1}
+Counts (ms, 23 rings):    {'cold': 12, 'equator': 6, 'hot': 4, 'limit': 1}

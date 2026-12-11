@@ -1,0 +1,10 @@
+=== S6: EntropyFromThePair (Area Law from Paired Modes) ===
+1D interval central charge fit (L=400, l=10..80):
+  W_wilson (r=0.5): [(10, 1.9533740403420705), (20, 2.183402101347983), (40, 2.4103236905552468), (80, 2.6246459488380207)]  -> c = 1.0000 (expected 1.0 for 1 Dirac mode)
+  W_local  (r=0.0): [(10, 2.986169159204395), (20, 3.446467282104062), (40, 3.900369664903781), (80, 4.329028868521301)]   -> c = 2.0005 (expected 2.0 due to fermion doubling)
+
+3D planar wall area-law coefficient c_0 in S_ent = c_0 * (A / a^2) per 2-component mode (N_t=16, L_z=60):
+  W_wilson (r=0.5): c_0 = 0.192170  | 1 Dirac (2x): 0.384340 -> a/l_P = 1.2399
+  W_wilson (r=1.0): c_0 = 0.102288  | 1 Dirac (2x): 0.204575 -> a/l_P = 0.9046
+  W_local  (r=0.0): c_0 = 0.401171  | 1 Dirac (2x): 0.802342 -> a/l_P = 1.7915
+  If 4 copies / 16 Weyl modes (16x of 2-comp): W_wilson(0.5) gives a/l_P = 3.5070 (vs CRY-582: 2.287, Batch 19 U1: 1.316 l_P)

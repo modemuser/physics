@@ -1,0 +1,26 @@
+wired i-1 to i
+  000 {'odd_one_out': [None, None, None, None, None, None, None], 'step_of_odd_one': [None, None, None, None, None, None], 'turn_of_z_in_sixths': [None, None, None, None, None, None]}
+  001 {'odd_one_out': [2, 0, 1, 2, 0, 1, 2], 'step_of_odd_one': [1, 1, 1, 1, 1, 1], 'turn_of_z_in_sixths': [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0]}
+  010 {'odd_one_out': [1, 2, 0, 1, 2, 0, 1], 'step_of_odd_one': [1, 1, 1, 1, 1, 1], 'turn_of_z_in_sixths': [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0]}
+  011 {'odd_one_out': [0, 1, 2, 0, 1, 2, 0], 'step_of_odd_one': [1, 1, 1, 1, 1, 1], 'turn_of_z_in_sixths': [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0]}
+  100 {'odd_one_out': [0, 1, 2, 0, 1, 2, 0], 'step_of_odd_one': [1, 1, 1, 1, 1, 1], 'turn_of_z_in_sixths': [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0]}
+  101 {'odd_one_out': [1, 2, 0, 1, 2, 0, 1], 'step_of_odd_one': [1, 1, 1, 1, 1, 1], 'turn_of_z_in_sixths': [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0]}
+  110 {'odd_one_out': [2, 0, 1, 2, 0, 1, 2], 'step_of_odd_one': [1, 1, 1, 1, 1, 1], 'turn_of_z_in_sixths': [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0]}
+  111 {'odd_one_out': [None, None, None, None, None, None, None], 'step_of_odd_one': [None, None, None, None, None, None], 'turn_of_z_in_sixths': [None, None, None, None, None, None]}
+every wire reversed
+  000 {'odd_one_out': [None, None, None, None, None, None, None], 'step_of_odd_one': [None, None, None, None, None, None], 'turn_of_z_in_sixths': [None, None, None, None, None, None]}
+  001 {'odd_one_out': [2, 1, 0, 2, 1, 0, 2], 'step_of_odd_one': [2, 2, 2, 2, 2, 2], 'turn_of_z_in_sixths': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
+  010 {'odd_one_out': [1, 0, 2, 1, 0, 2, 1], 'step_of_odd_one': [2, 2, 2, 2, 2, 2], 'turn_of_z_in_sixths': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
+  011 {'odd_one_out': [0, 2, 1, 0, 2, 1, 0], 'step_of_odd_one': [2, 2, 2, 2, 2, 2], 'turn_of_z_in_sixths': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
+  100 {'odd_one_out': [0, 2, 1, 0, 2, 1, 0], 'step_of_odd_one': [2, 2, 2, 2, 2, 2], 'turn_of_z_in_sixths': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
+  101 {'odd_one_out': [1, 0, 2, 1, 0, 2, 1], 'step_of_odd_one': [2, 2, 2, 2, 2, 2], 'turn_of_z_in_sixths': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
+  110 {'odd_one_out': [2, 1, 0, 2, 1, 0, 2], 'step_of_odd_one': [2, 2, 2, 2, 2, 2], 'turn_of_z_in_sixths': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
+  111 {'odd_one_out': [None, None, None, None, None, None, None], 'step_of_odd_one': [None, None, None, None, None, None], 'turn_of_z_in_sixths': [None, None, None, None, None, None]}
+{'xyz': ['xyz', 'yzx', 'zxy'], 'xzy': ['xzy', 'yxz', 'zyx']}
+(2, 3, 5) [(256, 6, ['1/2', '1/2', '1/2', '1/2', '1/2', '1/2', '1/2', '1/2'], '101010')]
+(3, 5, 2) [(256, 6, ['1/2', '1/2', '1/2', '1/2', '1/2', '1/2', '1/2', '1/2'], '101010')]
+(5, 2, 3) [(256, 6, ['1/2', '1/2', '1/2', '1/2', '1/2', '1/2', '1/2', '1/2'], '101010')]
+(2, 5, 3) [(256, 6, ['1/2', '1/2', '1/2', '1/2', '1/2', '1/2', '1/2', '1/2'], '101010')]
+(5, 3, 2) [(256, 6, ['1/2', '1/2', '1/2', '1/2', '1/2', '1/2', '1/2', '1/2'], '101010')]
+(3, 2, 5) [(256, 6, ['1/2', '1/2', '1/2', '1/2', '1/2', '1/2', '1/2', '1/2'], '101010')]
+{'(2, 3, 5)': True, '(3, 5, 2)': True, '(5, 2, 3)': True, '(2, 5, 3)': True, '(5, 3, 2)': True, '(3, 2, 5)': True}

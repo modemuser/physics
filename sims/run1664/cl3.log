@@ -1,0 +1,13 @@
+cl3 slice 0 0
+cl3 slice 8 5
+cl3 slice 16 9
+cl3 slice 24 13
+cl3 slice 32 16
+cl3 slice 40 20
+cl3 slice 48 24
+cl3 slice 56 27
+cl3 slice 64 29
+cl3 slice 72 32
+cl3 slice 80 35
+cl3 slice 88 38
+done cl3 39.81328892707825

@@ -1,0 +1,176 @@
+== 1. norm-4 vectors of E8: 2160 (expect 2160)
+classes mod 2E8 of norm 4: 135 ; sizes Counter({16: 135})
+each D8_v = {alpha: <alpha,v> even} has 112 roots: True ; distinct D8 sets: 135 ; frame ok (16 vectors = 8 orthogonal pairs, norm 4): True
+D8 reflection-closed (sample): True
+oriented frames: the 128 spinor roots of every D8 have all weights (+-1/2)^8 with an even number of minus signs (checked for all 135)
+frame vectors v_i = 2 e_i lie in E8 (norm 4); e_i has norm 1 (in the Q-span, not in the lattice, since E8 is even): e_i.e_j = [[1, 0, 0], [0, 1, 0], [0, 0, 1]] x (1/1) (norm of e_i = <v,v>/4 = 1)
+
+== D4 subsystems of E8: 3150 (expect 3150)
+orthogonal complement of a D4 is a D4; D4 x D4 pairs: 1575 (expect 1575)
+D4 x D4 inside D8s: 135 x 35 = 4725 ; distinct: 1575 ; each in how many D8: Counter({3: 1575}) ; all agree with the 1575: True
+
+== 2. matter: M+ = 64 M- = 64 union 128 ; M- = -M+: True ; M+ closed under negation? False
+D8 whose 128 spinor roots are exactly the matter: 1
+
+== 2b. the matter D8: its eight coordinates x_i = <alpha, e_i>, e_i = v_i/2
+D5 (roots supported on nodes 1-5) roots: 40 all in the matter-D8's 112: True ; roots orthogonal to D5 (A3 = SU(4)): 12 all in: True
+coordinates used by D5's roots: [3, 4, 5, 6, 7] ; by A3's roots (as D3): [0, 1, 2] ; disjoint, 5 + 3: True
+  e_1: norm 1  coords-in-simple-roots ['1', '3/2', '2', '3', '5/2', '2', '2', '1']  | <e,a1>=0 <e,a2>=0 <e,a3>=0  Y=0  B-L=0 Q=0  [D3]
+  e_2: norm 1  coords-in-simple-roots ['-1', '-3/2', '-2', '-3', '-5/2', '-2', '-1', '-1']  | <e,a1>=0 <e,a2>=0 <e,a3>=0  Y=0  B-L=0 Q=0  [D3]
+  e_3: norm 1  coords-in-simple-roots ['-1', '-3/2', '-2', '-3', '-5/2', '-2', '-1', '0']  | <e,a1>=0 <e,a2>=0 <e,a3>=0  Y=0  B-L=0 Q=0  [D3]
+  e_4: norm 1  coords-in-simple-roots ['-1', '-1/2', '-1', '-1', '-1/2', '0', '0', '0']  | <e,a1>=-1 <e,a2>=0 <e,a3>=0  Y=1/3  B-L=2/3 Q=1/3  [D5]
+  e_5: norm 1  coords-in-simple-roots ['0', '-1/2', '-1', '-1', '-1/2', '0', '0', '0']  | <e,a1>=1 <e,a2>=0 <e,a3>=-1  Y=1/3  B-L=2/3 Q=1/3  [D5]
+  e_6: norm 1  coords-in-simple-roots ['0', '-1/2', '0', '-1', '-1/2', '0', '0', '0']  | <e,a1>=0 <e,a2>=0 <e,a3>=1  Y=1/3  B-L=2/3 Q=1/3  [D5]
+  e_7: norm 1  coords-in-simple-roots ['0', '-1/2', '0', '0', '-1/2', '0', '0', '0']  | <e,a1>=0 <e,a2>=-1 <e,a3>=0  Y=-1/2  B-L=0 Q=-1  [D5]
+  e_8: norm 1  coords-in-simple-roots ['0', '-1/2', '0', '0', '1/2', '0', '0', '0']  | <e,a1>=0 <e,a2>=-1 <e,a3>=0  Y=1/2  B-L=0 Q=0  [D5]
+parities (minus signs among the 5 D5 coordinates, among the 3 D3 coordinates):  M+  {(1, 1): 64}   M-  {(0, 0): 64}   : (16,4) and (16bar,4bar) as the two half-spinor products of SO(10) x SO(6) = D5 x D3
+kinds of the 112 non-matter roots (the D8 = SO(16)): {'gluon': 6, 'W_boson': 2, 'leptoquark_3_2': 12, 'other_triplet_or_10_6': 56, 'Higgs_10_6': 24, 'room_carrier': 12}
+
+== 2c. the 35 D4 x D4 of the matter D8 (coordinate splits 4+4) against the matter's labels
+35 splits: hand split (M+ count in (8s,8s)): Counter({32: 35}) (32 each = the two hands are spread equally: no split puts M+ against M-)
+   by nD5 (how many of the first D4's four axes are among the SO(10)'s five): Counter({2: 20, 3: 10, 1: 5})
+   splits with (8s,8s) = a union of whole copy-pairs {+-i, +-j}: 0 []
+   copy distribution in (8s,8s) over the 35 splits: {'((1, 16), (2, 16), (3, 16), (4, 16))': 35}
+
+== 2d. the 35 splits sorted by what the two D4 are made of (kinds of the D4 roots, the (8v,8v) roots, leptons in (8s,8s))
+  nD5 = 1  count 2 
+      D4 kinds: [{'Higgs_10_6': 12, 'room_carrier': 12}, {'gluon': 6, 'leptoquark_3_2': 6, 'other_triplet_or_10_6': 12}] 
+      (8v,8v) kinds: {'Higgs_10_6': 12, 'W_boson': 2, 'leptoquark_3_2': 6, 'other_triplet_or_10_6': 44} 
+      weak root alpha_2 sits in: {'8v8v': 2}
+  nD5 = 1  count 3 
+      D4 kinds: [{'W_boson': 2, 'gluon': 2, 'leptoquark_3_2': 8, 'other_triplet_or_10_6': 12}, {'other_triplet_or_10_6': 12, 'room_carrier': 12}] 
+      (8v,8v) kinds: {'Higgs_10_6': 24, 'gluon': 4, 'leptoquark_3_2': 4, 'other_triplet_or_10_6': 32} 
+      weak root alpha_2 sits in: {'D4b': 3}
+  nD5 = 2  count 12 
+      D4 kinds: [{'Higgs_10_6': 4, 'gluon': 2, 'leptoquark_3_2': 4, 'other_triplet_or_10_6': 14}, {'Higgs_10_6': 8, 'leptoquark_3_2': 2, 'other_triplet_or_10_6': 10, 'room_carrier': 4}] 
+      (8v,8v) kinds: {'Higgs_10_6': 12, 'W_boson': 2, 'gluon': 4, 'leptoquark_3_2': 6, 'other_triplet_or_10_6': 32, 'room_carrier': 8} 
+      weak root alpha_2 sits in: {'8v8v': 12}
+  nD5 = 2  count 6 
+      D4 kinds: [{'Higgs_10_6': 8, 'W_boson': 2, 'leptoquark_3_2': 4, 'other_triplet_or_10_6': 10}, {'gluon': 2, 'other_triplet_or_10_6': 18, 'room_carrier': 4}] 
+      (8v,8v) kinds: {'Higgs_10_6': 16, 'gluon': 4, 'leptoquark_3_2': 8, 'other_triplet_or_10_6': 28, 'room_carrier': 8} 
+      weak root alpha_2 sits in: {'D4b': 6}
+  nD5 = 2  count 2 
+      D4 kinds: [{'Higgs_10_6': 16, 'W_boson': 2, 'other_triplet_or_10_6': 2, 'room_carrier': 4}, {'gluon': 6, 'other_triplet_or_10_6': 18}] 
+      (8v,8v) kinds: {'Higgs_10_6': 8, 'leptoquark_3_2': 12, 'other_triplet_or_10_6': 36, 'room_carrier': 8} 
+      weak root alpha_2 sits in: {'D4a': 2}
+  nD5 = 3  count 6 
+      D4 kinds: [{'Higgs_10_6': 4, 'gluon': 2, 'leptoquark_3_2': 4, 'other_triplet_or_10_6': 14}, {'Higgs_10_6': 8, 'leptoquark_3_2': 2, 'other_triplet_or_10_6': 10, 'room_carrier': 4}] 
+      (8v,8v) kinds: {'Higgs_10_6': 12, 'W_boson': 2, 'gluon': 4, 'leptoquark_3_2': 6, 'other_triplet_or_10_6': 32, 'room_carrier': 8} 
+      weak root alpha_2 sits in: {'8v8v': 6}
+  nD5 = 3  count 3 
+      D4 kinds: [{'Higgs_10_6': 8, 'W_boson': 2, 'leptoquark_3_2': 4, 'other_triplet_or_10_6': 10}, {'gluon': 2, 'other_triplet_or_10_6': 18, 'room_carrier': 4}] 
+      (8v,8v) kinds: {'Higgs_10_6': 16, 'gluon': 4, 'leptoquark_3_2': 8, 'other_triplet_or_10_6': 28, 'room_carrier': 8} 
+      weak root alpha_2 sits in: {'D4a': 3}
+  nD5 = 3  count 1 
+      D4 kinds: [{'Higgs_10_6': 16, 'W_boson': 2, 'other_triplet_or_10_6': 2, 'room_carrier': 4}, {'gluon': 6, 'other_triplet_or_10_6': 18}] 
+      (8v,8v) kinds: {'Higgs_10_6': 8, 'leptoquark_3_2': 12, 'other_triplet_or_10_6': 36, 'room_carrier': 8} 
+      weak root alpha_2 sits in: {'D4b': 1}
+  leptons in (8s,8s) per split: Counter({16: 35}) (of 16 leptons per hand-pair: 4 copies x 4 + negatives = 32 lepton roots)
+  lepton roots among the 128: 32
+
+== 2e. the three blocks of 64 of each of the 1575 D4 x D4 against the matter
+blocks computed for all 1575 D4 x D4 in 2.0 s: each = 3 blocks of 64, each closed under negation: True
+D4 x D4 with 0/1/2 blocks of 64 wholly inside the matter: {2: 35, 0: 1540} ; blocks equal to a union of two copies and their negatives (64 roots): 0
+(|block ∩ M+|) over the three blocks, all D4 x D4: {(0, 32, 32): 35, (16, 16, 20): 1120, (16, 16, 16): 420} ; a block equal to M+ would need 64: none (blocks are negation closed, M+ is not)
+
+== 3. the turn W (order 30) on the D8s and the D4 x D4s
+order of W: 30 ; char poly of W: (x - 1)*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)
+<gamma,gamma> = 2 (root if 2); <theta,theta> = 2 ; <gamma,theta> = 1 ; weak root alpha_2 = node 2: <a2,theta>, <a2,gamma> = 0 0
+  W        fixes   0 roots; D8 fixed   0 of 135, D8 orbits {15: 3, 5: 3, 30: 2, 10: 1, 2: 1, 3: 1}; D4xD4 fixed    0 of 1575 (unswapped 0); charpoly (x - 1)*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)
+  W^2      fixes   2 roots; D8 fixed   2 of 135, D8 orbits {15: 7, 5: 5, 1: 2, 3: 1}; D4xD4 fixed    0 of 1575 (unswapped 0); charpoly (x - 1)**2*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)
+  W^3      fixes   6 roots; D8 fixed   3 of 135, D8 orbits {5: 12, 10: 7, 2: 1, 1: 3}; D4xD4 fixed    0 of 1575 (unswapped 0); charpoly (x - 1)**3*(x + 1)*(x**4 + x**3 + x**2 + x + 1)
+  W^5      fixes  30 roots; D8 fixed  15 of 135, D8 orbits {3: 16, 1: 15, 6: 10, 2: 6}; D4xD4 fixed   15 of 1575 (unswapped 15); charpoly (x - 1)**5*(x + 1)*(x**2 + x + 1)
+  W^6      fixes  20 roots; D8 fixed   5 of 135, D8 orbits {5: 26, 1: 5}; D4xD4 fixed    0 of 1575 (unswapped 0); charpoly (x - 1)**4*(x**4 + x**3 + x**2 + x + 1)
+  W^10     fixes  72 roots; D8 fixed  27 of 135, D8 orbits {3: 36, 1: 27}; D4xD4 fixed   45 of 1575 (unswapped 45); charpoly (x - 1)**6*(x**2 + x + 1)
+  W^15     fixes 126 roots; D8 fixed  63 of 135, D8 orbits {1: 63, 2: 36}; D4xD4 fixed  315 of 1575 (unswapped 315); charpoly (x - 1)**7*(x + 1)
+  W^30     fixes 240 roots; D8 fixed 135 of 135, D8 orbits {1: 135}; D4xD4 fixed 1575 of 1575 (unswapped 1575); charpoly (x - 1)**8
+  s_theta  fixes 126 roots; D8 fixed  63 of 135, D8 orbits {2: 36, 1: 63}; D4xD4 fixed  315 of 1575 (unswapped 315); charpoly (x - 1)**7*(x + 1)
+  s_gamma  fixes 126 roots; D8 fixed  63 of 135, D8 orbits {1: 63, 2: 36}; D4xD4 fixed  315 of 1575 (unswapped 315); charpoly (x - 1)**7*(x + 1)
+orbits of <W> on the 135 D8: {15: 3, 5: 3, 30: 2, 10: 1, 2: 1, 3: 1} ; on the 1575 D4 x D4: {30: 41, 5: 3, 15: 20, 10: 3}
+orbit of the matter D8 under W has length 15 ; so W does NOT preserve the cut matter / non-matter (the matter is W-invariant only if the labels of reading B move with it: reading B has two turns)
+
+== 3b. block action of the powers of W on the D4 x D4 they preserve
+  W^5      preserved D4xD4: {((1, 1, 1), False): 15}   (key: (cycle type on the three blocks, the two D4 exchanged?))
+  W^10     preserved D4xD4: {((1, 1, 1), False): 45}   (key: (cycle type on the three blocks, the two D4 exchanged?))
+  W^15     preserved D4xD4: {((1, 1, 1), False): 315}   (key: (cycle type on the three blocks, the two D4 exchanged?))
+  s_theta  preserved D4xD4: {((1, 1, 1), False): 315}   (key: (cycle type on the three blocks, the two D4 exchanged?))
+  s_gamma  preserved D4xD4: {((1, 1, 1), False): 315}   (key: (cycle type on the three blocks, the two D4 exchanged?))
+  W^30     preserved D4xD4: {((1, 1, 1), False): 1575}   (key: (cycle type on the three blocks, the two D4 exchanged?))
+
+== 3c. explicit triality elements: g = sigma_a (+) tau_b in W(E8) with sigma_a the graph automorphism of order 3 of D4a, preserving the 240 roots
+  tried D4 x D4 pairs until elements of this form were found: found 576
+  the 576 elements g (sigma_a outer of order 3 on D4a, anything on D4b) that are in W(E8): classes (order, cycle type on the three blocks, D4 swapped, fixed roots, charpoly):
+      144 x (12, (3,), False, 6, '(x - 1)**2*(x**2 + x + 1)*(x**4 - x**2 + 1)')
+      48 x (3, (3,), False, 12, '(x - 1)**4*(x**2 + x + 1)**2')
+      24 x (3, (3,), False, 6, '(x - 1)**2*(x**2 + x + 1)**3')
+      48 x (6, (3,), False, 6, '(x - 1)**2*(x + 1)**2*(x**2 - x + 1)*(x**2 + x + 1)')
+      24 x (6, (3,), False, 6, '(x - 1)**2*(x**2 - x + 1)**2*(x**2 + x + 1)')
+      144 x (6, (3,), False, 6, '(x - 1)**3*(x + 1)*(x**2 + x + 1)**2')
+      144 x (6, (3,), False, 8, '(x - 1)**3*(x + 1)*(x**2 - x + 1)*(x**2 + x + 1)')
+  elements that cycle the three blocks (triality on both D4 at once): 576 ; orders/fixed roots/charpoly: [(6, 6, '(x - 1)**2*(x**2 - x + 1)**2*(x**2 + x + 1)'), (12, 6, '(x - 1)**2*(x**2 + x + 1)*(x**4 - x**2 + 1)'), (6, 8, '(x - 1)**3*(x + 1)*(x**2 - x + 1)*(x**2 + x + 1)'), (6, 6, '(x - 1)**3*(x + 1)*(x**2 + x + 1)**2'), (3, 6, '(x - 1)**2*(x**2 + x + 1)**3'), (6, 6, '(x - 1)**2*(x + 1)**2*(x**2 - x + 1)*(x**2 + x + 1)'), (3, 12, '(x - 1)**4*(x**2 + x + 1)**2')]
+  any of them with W^10's order, 72 fixed roots and W^10's char poly: 0
+
+== 3d. does a turn fix the matter D8 (the cut matter | SO(16))?
+order of H0: 30 ; charpoly (x - 1)*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)
+  W                    fixes matter D8: False ; maps matter set to itself: False ; to the opposite hand (M+ -> M-)?: False
+  W^2                  fixes matter D8: False ; maps matter set to itself: False ; to the opposite hand (M+ -> M-)?: False
+  W^3                  fixes matter D8: False ; maps matter set to itself: False ; to the opposite hand (M+ -> M-)?: False
+  W^5                  fixes matter D8: False ; maps matter set to itself: False ; to the opposite hand (M+ -> M-)?: False
+  W^6                  fixes matter D8: False ; maps matter set to itself: False ; to the opposite hand (M+ -> M-)?: False
+  W^10                 fixes matter D8: False ; maps matter set to itself: False ; to the opposite hand (M+ -> M-)?: False
+  W^15                 fixes matter D8: True ; maps matter set to itself: True ; to the opposite hand (M+ -> M-)?: False
+  W^30                 fixes matter D8: True ; maps matter set to itself: True ; to the opposite hand (M+ -> M-)?: False
+  s_theta              fixes matter D8: True ; maps matter set to itself: True ; to the opposite hand (M+ -> M-)?: False
+  s_gamma              fixes matter D8: False ; maps matter set to itself: False ; to the opposite hand (M+ -> M-)?: False
+  H0 (hub left out)    fixes matter D8: False ; maps matter set to itself: False ; to the opposite hand (M+ -> M-)?: False
+  H0^5                 fixes matter D8: True ; maps matter set to itself: True ; to the opposite hand (M+ -> M-)?: False
+  H0^15                fixes matter D8: True ; maps matter set to itself: True ; to the opposite hand (M+ -> M-)?: False
+W^15 is a reflection s_rho: rho (simple-root coords) [-1, -2, -2, -3, -2, -2, -1, -1] norm 2 ; rho = theta? False ; <rho,theta> = -1 ; <rho,gamma> = -1
+
+== 4. the four orthogonal SU(2) (A1^4) frames of a D4 and the three eights
+all 1575 D4 x D4, both D4, all 3 frames of 4 orthogonal roots (9450 cases): the three blocks give three different pairings of the four SU(2) into two pairs, with exactly 2 patterns each: True ( 9450 cases )
+
+-- where the known SU(2)s (roots) sit in the 35 D4 x D4 of the matter D8
+  alpha_2 (weak) root [0, 1, 0, 0, 0, 0, 0, 0] : in matter? False ; in the matter D8's 112? True ; kind W_boson
+  theta          root [2, 3, 4, 6, 5, 4, 3, 2] : in matter? False ; in the matter D8's 112? True ; kind room_carrier
+  gamma          root [2, 3, 4, 6, 4, 3, 2, 1] : in matter? True ; in the matter D8's 112? False ; kind matter -4
+  rho(W^15)      root [-1, -2, -2, -3, -2, -2, -1, -1] : in matter? False ; in the matter D8's 112? True ; kind Higgs_10_6
+  rho(H0^15)     root [0, -1, 0, 0, 0, 0, 0, 0] : in matter? False ; in the matter D8's 112? True ; kind W_boson
+  alpha_2 (weak) over the 35 splits: {'D4b': 10, 'V': 20, 'D4a': 5}
+  theta          over the 35 splits: {'D4a': 15, 'V': 20}
+  gamma          over the 35 splits: {'spinor': 35}
+  rho(W^15)      over the 35 splits: {'V': 20, 'D4a': 5, 'D4b': 10}
+  rho(H0^15)     over the 35 splits: {'D4b': 10, 'V': 20, 'D4a': 5}
+
+  splits with all 6 gluons in one D4 and the weak root alpha_2 in the other: 3 [(0, 1, 6, 7), (0, 2, 6, 7), (0, 3, 4, 5)]
+   split (0, 1, 6, 7): colour-D4 kinds {'gluon': 6, 'other_triplet_or_10_6': 18} ; weak-D4 kinds {'W_boson': 2, 'Higgs_10_6': 16, 'other_triplet_or_10_6': 2, 'room_carrier': 4} ; (8v,8v) kinds {'room_carrier': 8, 'leptoquark_3_2': 12, 'other_triplet_or_10_6': 36, 'Higgs_10_6': 8} ; (8s,8s): M+ 32/64, leptons 16, copies {-1: 8, 1: 8, -2: 8, 2: 8, 4: 8, -3: 8, 3: 8, -4: 8}
+       colourD4 frame 0 kinds of its 4 orthogonal roots {'gluon': 1, 'other_triplet_or_10_6': 3}  known: []  pairings (8v8v / 8s8s / 8c8c): [[0, 1], [2, 3]] [[0, 3], [1, 2]] [[0, 2], [1, 3]]
+       colourD4 frame 1 kinds of its 4 orthogonal roots {'gluon': 1, 'other_triplet_or_10_6': 3}  known: []  pairings (8v8v / 8s8s / 8c8c): [[0, 1], [2, 3]] [[0, 3], [1, 2]] [[0, 2], [1, 3]]
+       colourD4 frame 2 kinds of its 4 orthogonal roots {'gluon': 1, 'other_triplet_or_10_6': 3}  known: []  pairings (8v8v / 8s8s / 8c8c): [[0, 1], [2, 3]] [[0, 3], [1, 2]] [[0, 2], [1, 3]]
+       weakD4 frame 0 kinds of its 4 orthogonal roots {'W_boson': 1, 'other_triplet_or_10_6': 1, 'room_carrier': 2}  known: ['alpha_2 (weak)', 'theta', 'rho(H0^15)']  pairings (8v8v / 8s8s / 8c8c): [[0, 1], [2, 3]] [[0, 2], [1, 3]] [[0, 3], [1, 2]]
+       weakD4 frame 1 kinds of its 4 orthogonal roots {'Higgs_10_6': 4}  known: ['rho(W^15)']  pairings (8v8v / 8s8s / 8c8c): [[0, 3], [1, 2]] [[0, 2], [1, 3]] [[0, 1], [2, 3]]
+       weakD4 frame 2 kinds of its 4 orthogonal roots {'Higgs_10_6': 4}  known: []  pairings (8v8v / 8s8s / 8c8c): [[0, 3], [1, 2]] [[0, 2], [1, 3]] [[0, 1], [2, 3]]
+   split (0, 2, 6, 7): colour-D4 kinds {'gluon': 6, 'other_triplet_or_10_6': 18} ; weak-D4 kinds {'W_boson': 2, 'Higgs_10_6': 16, 'other_triplet_or_10_6': 2, 'room_carrier': 4} ; (8v,8v) kinds {'room_carrier': 8, 'leptoquark_3_2': 12, 'other_triplet_or_10_6': 36, 'Higgs_10_6': 8} ; (8s,8s): M+ 32/64, leptons 16, copies {-1: 8, 1: 8, -2: 8, 2: 8, 4: 8, -3: 8, 3: 8, -4: 8}
+       colourD4 frame 0 kinds of its 4 orthogonal roots {'gluon': 1, 'other_triplet_or_10_6': 3}  known: []  pairings (8v8v / 8s8s / 8c8c): [[0, 1], [2, 3]] [[0, 3], [1, 2]] [[0, 2], [1, 3]]
+       colourD4 frame 1 kinds of its 4 orthogonal roots {'gluon': 1, 'other_triplet_or_10_6': 3}  known: []  pairings (8v8v / 8s8s / 8c8c): [[0, 1], [2, 3]] [[0, 3], [1, 2]] [[0, 2], [1, 3]]
+       colourD4 frame 2 kinds of its 4 orthogonal roots {'gluon': 1, 'other_triplet_or_10_6': 3}  known: []  pairings (8v8v / 8s8s / 8c8c): [[0, 1], [2, 3]] [[0, 3], [1, 2]] [[0, 2], [1, 3]]
+       weakD4 frame 0 kinds of its 4 orthogonal roots {'W_boson': 1, 'other_triplet_or_10_6': 1, 'room_carrier': 2}  known: ['alpha_2 (weak)', 'rho(H0^15)']  pairings (8v8v / 8s8s / 8c8c): [[0, 1], [2, 3]] [[0, 3], [1, 2]] [[0, 2], [1, 3]]
+       weakD4 frame 1 kinds of its 4 orthogonal roots {'Higgs_10_6': 4}  known: []  pairings (8v8v / 8s8s / 8c8c): [[0, 1], [2, 3]] [[0, 3], [1, 2]] [[0, 2], [1, 3]]
+       weakD4 frame 2 kinds of its 4 orthogonal roots {'Higgs_10_6': 4}  known: []  pairings (8v8v / 8s8s / 8c8c): [[0, 1], [2, 3]] [[0, 3], [1, 2]] [[0, 2], [1, 3]]
+   split (0, 3, 4, 5): colour-D4 kinds {'gluon': 6, 'other_triplet_or_10_6': 18} ; weak-D4 kinds {'room_carrier': 4, 'W_boson': 2, 'Higgs_10_6': 16, 'other_triplet_or_10_6': 2} ; (8v,8v) kinds {'leptoquark_3_2': 12, 'other_triplet_or_10_6': 36, 'Higgs_10_6': 8, 'room_carrier': 8} ; (8s,8s): M+ 32/64, leptons 16, copies {-1: 8, 1: 8, -2: 8, 2: 8, 4: 8, -3: 8, 3: 8, -4: 8}
+       colourD4 frame 0 kinds of its 4 orthogonal roots {'gluon': 1, 'other_triplet_or_10_6': 3}  known: []  pairings (8v8v / 8s8s / 8c8c): [[0, 1], [2, 3]] [[0, 2], [1, 3]] [[0, 3], [1, 2]]
+       colourD4 frame 1 kinds of its 4 orthogonal roots {'gluon': 1, 'other_triplet_or_10_6': 3}  known: []  pairings (8v8v / 8s8s / 8c8c): [[0, 1], [2, 3]] [[0, 2], [1, 3]] [[0, 3], [1, 2]]
+       colourD4 frame 2 kinds of its 4 orthogonal roots {'gluon': 1, 'other_triplet_or_10_6': 3}  known: []  pairings (8v8v / 8s8s / 8c8c): [[0, 1], [2, 3]] [[0, 2], [1, 3]] [[0, 3], [1, 2]]
+       weakD4 frame 0 kinds of its 4 orthogonal roots {'W_boson': 1, 'other_triplet_or_10_6': 1, 'room_carrier': 2}  known: ['alpha_2 (weak)', 'rho(H0^15)']  pairings (8v8v / 8s8s / 8c8c): [[0, 1], [2, 3]] [[0, 2], [1, 3]] [[0, 3], [1, 2]]
+       weakD4 frame 1 kinds of its 4 orthogonal roots {'Higgs_10_6': 4}  known: ['rho(W^15)']  pairings (8v8v / 8s8s / 8c8c): [[0, 1], [2, 3]] [[0, 2], [1, 3]] [[0, 3], [1, 2]]
+       weakD4 frame 2 kinds of its 4 orthogonal roots {'Higgs_10_6': 4}  known: []  pairings (8v8v / 8s8s / 8c8c): [[0, 1], [2, 3]] [[0, 2], [1, 3]] [[0, 3], [1, 2]]
+
+== 5. the walk's two hands (sims/run1660/lib1659, as in run 1803): one hand = eight real wires = forward and backward quaternion
+  u_a = J (x) L_a (a=1,2,3), u_4 = Rev: square to +1 and anticommute (Clifford algebra of four links, exact): True ; diag(L_x,L_x) = -u_2 u_3, diag(L_y,L_y) = u_1 u_3, diag(L_z,L_z) = -u_1 u_2 : True
+  su(2)_R = (right multiplication on both blocks), su(2)_+ and su(2)_- = the two halves of spin(4) of the four u's: all three commute: {'Xp_Xm': np.float64(0.0), 'Xp_Rd': np.float64(0.0), 'Xm_Rd': np.float64(0.0), 'Ld_Rd': np.float64(0.0)}
+  Casimir (3 = doublet, 0 = singlet) on the 8 wires:  R (np.float64(3.0), np.float64(3.0), np.float64(3.0), np.float64(3.0), np.float64(3.0), np.float64(3.0), np.float64(3.0), np.float64(3.0))  +  (np.float64(-0.0), np.float64(-0.0), np.float64(-0.0), np.float64(-0.0), np.float64(3.0), np.float64(3.0), np.float64(3.0), np.float64(3.0))  -  (np.float64(-0.0), np.float64(-0.0), np.float64(-0.0), np.float64(-0.0), np.float64(3.0), np.float64(3.0), np.float64(3.0), np.float64(3.0))  ; L(diag)  (np.float64(3.0), np.float64(3.0), np.float64(3.0), np.float64(3.0), np.float64(3.0), np.float64(3.0), np.float64(3.0), np.float64(3.0))
+  => the 8 wires of a hand = (2,2,1) + (2,1,2) under SU(2)_R x SU(2)_+ x SU(2)_-, with L(diag) = X_+ - X_- (acts as a doublet on all 8: two quaternions H + H)  [numerical matrices, exact entries; representation read from Casimirs]
+  the projectors onto the (2,2,1) and (2,1,2) halves add to 1: True
+  T1 (entries [0.25, 0.75], orthogonal): T1 V_L(k) T1^T = V_R(k)^T = V_R(k)^-1 at 20 random k, max error 1.11e-15 (digits; exact entries 1/4, 3/4);  T1 L_a T1^T is +-L_b or +-R_b?  False
+
+== summary facts

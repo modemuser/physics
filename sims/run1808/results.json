@@ -1,0 +1,3225 @@
+{
+ "item1": {
+  "V8": {
+   "same": [
+    "+x+y+z",
+    "+x-y-z",
+    "-x+y-z",
+    "-x-y+z",
+    "+z+y-x",
+    "+z-y+x",
+    "-z+y+x",
+    "-z-y-x"
+   ],
+   "inv": [
+    "+x+y-z",
+    "+x-y+z",
+    "-x+y+z",
+    "-x-y-z",
+    "+z+y+x",
+    "+z-y-x",
+    "-z+y-x",
+    "-z-y+x"
+   ],
+   "csame": [
+    "+x+y+z",
+    "+x-y-z",
+    "-x+y-z",
+    "-x-y+z",
+    "+z+y-x",
+    "+z-y+x",
+    "-z+y+x",
+    "-z-y-x"
+   ],
+   "cinv": [
+    "+x+y-z",
+    "+x-y+z",
+    "-x+y+z",
+    "-x-y-z",
+    "+z+y+x",
+    "+z-y-x",
+    "-z+y-x",
+    "-z-y+x"
+   ]
+  },
+  "V8_classes": {
+   "same": {
+    "('proper', 1)": 1,
+    "('proper', 2)": 5,
+    "('proper', 4)": 2
+   },
+   "inv": {
+    "('improper', 2)": 6,
+    "('improper', 4)": 2
+   },
+   "csame": {
+    "('proper', 1)": 1,
+    "('proper', 2)": 5,
+    "('proper', 4)": 2
+   },
+   "cinv": {
+    "('improper', 2)": 6,
+    "('improper', 4)": 2
+   }
+  },
+  "VR8": {
+   "same": [
+    "+x+y+z",
+    "+x-y-z",
+    "-x+y-z",
+    "-x-y+z",
+    "+z+y-x",
+    "+z-y+x",
+    "-z+y+x",
+    "-z-y-x"
+   ],
+   "inv": [
+    "+x+y-z",
+    "+x-y+z",
+    "-x+y+z",
+    "-x-y-z",
+    "+z+y+x",
+    "+z-y-x",
+    "-z+y-x",
+    "-z-y+x"
+   ],
+   "csame": [
+    "+x+y+z",
+    "+x-y-z",
+    "-x+y-z",
+    "-x-y+z",
+    "+z+y-x",
+    "+z-y+x",
+    "-z+y+x",
+    "-z-y-x"
+   ],
+   "cinv": [
+    "+x+y-z",
+    "+x-y+z",
+    "-x+y+z",
+    "-x-y-z",
+    "+z+y+x",
+    "+z-y-x",
+    "-z+y-x",
+    "-z-y+x"
+   ]
+  },
+  "pair0": {
+   "same": [
+    [
+     "+x+y+z",
+     2
+    ],
+    [
+     "+x+y-z",
+     2
+    ],
+    [
+     "+x-y+z",
+     2
+    ],
+    [
+     "+x-y-z",
+     2
+    ],
+    [
+     "-x+y+z",
+     2
+    ],
+    [
+     "-x+y-z",
+     2
+    ],
+    [
+     "-x-y+z",
+     2
+    ],
+    [
+     "-x-y-z",
+     2
+    ],
+    [
+     "+z+y+x",
+     2
+    ],
+    [
+     "+z+y-x",
+     2
+    ],
+    [
+     "+z-y+x",
+     2
+    ],
+    [
+     "+z-y-x",
+     2
+    ],
+    [
+     "-z+y+x",
+     2
+    ],
+    [
+     "-z+y-x",
+     2
+    ],
+    [
+     "-z-y+x",
+     2
+    ],
+    [
+     "-z-y-x",
+     2
+    ]
+   ],
+   "inv": [
+    [
+     "+x+y+z",
+     2
+    ],
+    [
+     "+x+y-z",
+     2
+    ],
+    [
+     "+x-y+z",
+     2
+    ],
+    [
+     "+x-y-z",
+     2
+    ],
+    [
+     "-x+y+z",
+     2
+    ],
+    [
+     "-x+y-z",
+     2
+    ],
+    [
+     "-x-y+z",
+     2
+    ],
+    [
+     "-x-y-z",
+     2
+    ],
+    [
+     "+z+y+x",
+     2
+    ],
+    [
+     "+z+y-x",
+     2
+    ],
+    [
+     "+z-y+x",
+     2
+    ],
+    [
+     "+z-y-x",
+     2
+    ],
+    [
+     "-z+y+x",
+     2
+    ],
+    [
+     "-z+y-x",
+     2
+    ],
+    [
+     "-z-y+x",
+     2
+    ],
+    [
+     "-z-y-x",
+     2
+    ]
+   ],
+   "csame": [
+    [
+     "+x+y+z",
+     2
+    ],
+    [
+     "+x+y-z",
+     2
+    ],
+    [
+     "+x-y+z",
+     2
+    ],
+    [
+     "+x-y-z",
+     2
+    ],
+    [
+     "-x+y+z",
+     2
+    ],
+    [
+     "-x+y-z",
+     2
+    ],
+    [
+     "-x-y+z",
+     2
+    ],
+    [
+     "-x-y-z",
+     2
+    ],
+    [
+     "+z+y+x",
+     2
+    ],
+    [
+     "+z+y-x",
+     2
+    ],
+    [
+     "+z-y+x",
+     2
+    ],
+    [
+     "+z-y-x",
+     2
+    ],
+    [
+     "-z+y+x",
+     2
+    ],
+    [
+     "-z+y-x",
+     2
+    ],
+    [
+     "-z-y+x",
+     2
+    ],
+    [
+     "-z-y-x",
+     2
+    ]
+   ],
+   "cinv": [
+    [
+     "+x+y+z",
+     2
+    ],
+    [
+     "+x+y-z",
+     2
+    ],
+    [
+     "+x-y+z",
+     2
+    ],
+    [
+     "+x-y-z",
+     2
+    ],
+    [
+     "-x+y+z",
+     2
+    ],
+    [
+     "-x+y-z",
+     2
+    ],
+    [
+     "-x-y+z",
+     2
+    ],
+    [
+     "-x-y-z",
+     2
+    ],
+    [
+     "+z+y+x",
+     2
+    ],
+    [
+     "+z+y-x",
+     2
+    ],
+    [
+     "+z-y+x",
+     2
+    ],
+    [
+     "+z-y-x",
+     2
+    ],
+    [
+     "-z+y+x",
+     2
+    ],
+    [
+     "-z+y-x",
+     2
+    ],
+    [
+     "-z-y+x",
+     2
+    ],
+    [
+     "-z-y-x",
+     2
+    ]
+   ]
+  },
+  "pair_m0.3": {
+   "same": [
+    [
+     "+x+y+z",
+     1
+    ],
+    [
+     "+x+y-z",
+     1
+    ],
+    [
+     "+x-y+z",
+     1
+    ],
+    [
+     "+x-y-z",
+     1
+    ],
+    [
+     "-x+y+z",
+     1
+    ],
+    [
+     "-x+y-z",
+     1
+    ],
+    [
+     "-x-y+z",
+     1
+    ],
+    [
+     "-x-y-z",
+     1
+    ],
+    [
+     "+z+y+x",
+     1
+    ],
+    [
+     "+z+y-x",
+     1
+    ],
+    [
+     "+z-y+x",
+     1
+    ],
+    [
+     "+z-y-x",
+     1
+    ],
+    [
+     "-z+y+x",
+     1
+    ],
+    [
+     "-z+y-x",
+     1
+    ],
+    [
+     "-z-y+x",
+     1
+    ],
+    [
+     "-z-y-x",
+     1
+    ]
+   ],
+   "inv": [
+    [
+     "+x+y+z",
+     1
+    ],
+    [
+     "+x+y-z",
+     1
+    ],
+    [
+     "+x-y+z",
+     1
+    ],
+    [
+     "+x-y-z",
+     1
+    ],
+    [
+     "-x+y+z",
+     1
+    ],
+    [
+     "-x+y-z",
+     1
+    ],
+    [
+     "-x-y+z",
+     1
+    ],
+    [
+     "-x-y-z",
+     1
+    ],
+    [
+     "+z+y+x",
+     1
+    ],
+    [
+     "+z+y-x",
+     1
+    ],
+    [
+     "+z-y+x",
+     1
+    ],
+    [
+     "+z-y-x",
+     1
+    ],
+    [
+     "-z+y+x",
+     1
+    ],
+    [
+     "-z+y-x",
+     1
+    ],
+    [
+     "-z-y+x",
+     1
+    ],
+    [
+     "-z-y-x",
+     1
+    ]
+   ],
+   "csame": [
+    [
+     "+x+y+z",
+     1
+    ],
+    [
+     "+x+y-z",
+     1
+    ],
+    [
+     "+x-y+z",
+     1
+    ],
+    [
+     "+x-y-z",
+     1
+    ],
+    [
+     "-x+y+z",
+     1
+    ],
+    [
+     "-x+y-z",
+     1
+    ],
+    [
+     "-x-y+z",
+     1
+    ],
+    [
+     "-x-y-z",
+     1
+    ],
+    [
+     "+z+y+x",
+     1
+    ],
+    [
+     "+z+y-x",
+     1
+    ],
+    [
+     "+z-y+x",
+     1
+    ],
+    [
+     "+z-y-x",
+     1
+    ],
+    [
+     "-z+y+x",
+     1
+    ],
+    [
+     "-z+y-x",
+     1
+    ],
+    [
+     "-z-y+x",
+     1
+    ],
+    [
+     "-z-y-x",
+     1
+    ]
+   ],
+   "cinv": [
+    [
+     "+x+y+z",
+     1
+    ],
+    [
+     "+x+y-z",
+     1
+    ],
+    [
+     "+x-y+z",
+     1
+    ],
+    [
+     "+x-y-z",
+     1
+    ],
+    [
+     "-x+y+z",
+     1
+    ],
+    [
+     "-x+y-z",
+     1
+    ],
+    [
+     "-x-y+z",
+     1
+    ],
+    [
+     "-x-y-z",
+     1
+    ],
+    [
+     "+z+y+x",
+     1
+    ],
+    [
+     "+z+y-x",
+     1
+    ],
+    [
+     "+z-y+x",
+     1
+    ],
+    [
+     "+z-y-x",
+     1
+    ],
+    [
+     "-z+y+x",
+     1
+    ],
+    [
+     "-z+y-x",
+     1
+    ],
+    [
+     "-z-y+x",
+     1
+    ],
+    [
+     "-z-y-x",
+     1
+    ]
+   ]
+  },
+  "pair_m0.3_classes": {
+   "same": {
+    "('proper', 1)": 1,
+    "('improper', 2)": 6,
+    "('proper', 2)": 5,
+    "('proper', 4)": 2,
+    "('improper', 4)": 2
+   },
+   "inv": {
+    "('proper', 1)": 1,
+    "('improper', 2)": 6,
+    "('proper', 2)": 5,
+    "('proper', 4)": 2,
+    "('improper', 4)": 2
+   },
+   "csame": {
+    "('proper', 1)": 1,
+    "('improper', 2)": 6,
+    "('proper', 2)": 5,
+    "('proper', 4)": 2,
+    "('improper', 4)": 2
+   },
+   "cinv": {
+    "('proper', 1)": 1,
+    "('improper', 2)": 6,
+    "('proper', 2)": 5,
+    "('proper', 4)": 2,
+    "('improper', 4)": 2
+   }
+  },
+  "pair_m0.9_same": [
+   "+x+y+z",
+   "+x+y-z",
+   "+x-y+z",
+   "+x-y-z",
+   "-x+y+z",
+   "-x+y-z",
+   "-x-y+z",
+   "-x-y-z",
+   "+z+y+x",
+   "+z+y-x",
+   "+z-y+x",
+   "+z-y-x",
+   "-z+y+x",
+   "-z+y-x",
+   "-z-y+x",
+   "-z-y-x"
+  ],
+  "C3_test": {
+   "V8": [
+    [
+     "+y+z+x",
+     0,
+     [
+      3.05,
+      2.33,
+      3.05,
+      2.33
+     ]
+    ],
+    [
+     "+y-z-x",
+     0,
+     [
+      3.05,
+      2.33,
+      3.05,
+      2.33
+     ]
+    ],
+    [
+     "-y+z-x",
+     0,
+     [
+      3.05,
+      2.33,
+      3.05,
+      2.33
+     ]
+    ],
+    [
+     "-y-z+x",
+     0,
+     [
+      3.05,
+      2.33,
+      3.05,
+      2.33
+     ]
+    ],
+    [
+     "+z+x+y",
+     0,
+     [
+      3.09,
+      3.82,
+      3.09,
+      3.82
+     ]
+    ],
+    [
+     "+z-x-y",
+     0,
+     [
+      3.09,
+      3.82,
+      3.09,
+      3.82
+     ]
+    ],
+    [
+     "-z+x-y",
+     0,
+     [
+      3.09,
+      3.82,
+      3.09,
+      3.82
+     ]
+    ],
+    [
+     "-z-x+y",
+     0,
+     [
+      3.09,
+      3.82,
+      3.09,
+      3.82
+     ]
+    ]
+   ],
+   "pair": [
+    [
+     "+y+z+x",
+     0,
+     [
+      2.29,
+      2.29,
+      2.29,
+      2.29
+     ]
+    ],
+    [
+     "+y-z-x",
+     0,
+     [
+      2.29,
+      2.29,
+      2.29,
+      2.29
+     ]
+    ],
+    [
+     "-y+z-x",
+     0,
+     [
+      2.29,
+      2.29,
+      2.29,
+      2.29
+     ]
+    ],
+    [
+     "-y-z+x",
+     0,
+     [
+      2.29,
+      2.29,
+      2.29,
+      2.29
+     ]
+    ],
+    [
+     "+z+x+y",
+     0,
+     [
+      3.07,
+      3.07,
+      3.07,
+      3.07
+     ]
+    ],
+    [
+     "+z-x-y",
+     0,
+     [
+      3.07,
+      3.07,
+      3.07,
+      3.07
+     ]
+    ],
+    [
+     "-z+x-y",
+     0,
+     [
+      3.07,
+      3.07,
+      3.07,
+      3.07
+     ]
+    ],
+    [
+     "-z-x+y",
+     0,
+     [
+      3.07,
+      3.07,
+      3.07,
+      3.07
+     ]
+    ]
+   ]
+  },
+  "projective_closure_min_overlap": 0.9999999999999997,
+  "C4y_eigs_on_+m_level_phase_fixed_by_spin0": [
+   -1.0,
+   -0.5,
+   0.5,
+   -0.0,
+   -1.0
+  ],
+  "diag_line_perms_of_group": [
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   [
+    0,
+    3,
+    2,
+    1
+   ],
+   [
+    1,
+    0,
+    3,
+    2
+   ],
+   [
+    1,
+    2,
+    3,
+    0
+   ],
+   [
+    2,
+    1,
+    0,
+    3
+   ],
+   [
+    2,
+    3,
+    0,
+    1
+   ],
+   [
+    3,
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    2,
+    1,
+    0
+   ]
+  ],
+  "diag_orbit_transitive": true,
+  "pair_U_block_structure (R, class, hand-exchange fraction, fwd/back-exchange fraction, min row max-entry)": [
+   [
+    "+x+y+z",
+    "('proper', 1)",
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    "+x+y-z",
+    "('improper', 2)",
+    1.0,
+    0.0,
+    0.5
+   ],
+   [
+    "+x-y+z",
+    "('improper', 2)",
+    1.0,
+    0.0,
+    0.5
+   ],
+   [
+    "+x-y-z",
+    "('proper', 2)",
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    "-x+y+z",
+    "('improper', 2)",
+    1.0,
+    0.0,
+    0.5
+   ],
+   [
+    "-x+y-z",
+    "('proper', 2)",
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    "-x-y+z",
+    "('proper', 2)",
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    "-x-y-z",
+    "('improper', 2)",
+    1.0,
+    0.0,
+    0.5
+   ],
+   [
+    "+z+y+x",
+    "('improper', 2)",
+    1.0,
+    0.0,
+    1.0
+   ],
+   [
+    "+z+y-x",
+    "('proper', 4)",
+    0.0,
+    1.0,
+    0.5
+   ],
+   [
+    "+z-y+x",
+    "('proper', 2)",
+    0.0,
+    1.0,
+    0.5
+   ],
+   [
+    "+z-y-x",
+    "('improper', 4)",
+    1.0,
+    0.0,
+    1.0
+   ],
+   [
+    "-z+y+x",
+    "('proper', 4)",
+    0.0,
+    1.0,
+    0.5
+   ],
+   [
+    "-z+y-x",
+    "('improper', 2)",
+    1.0,
+    0.0,
+    1.0
+   ],
+   [
+    "-z-y+x",
+    "('improper', 4)",
+    1.0,
+    0.0,
+    1.0
+   ],
+   [
+    "-z-y-x",
+    "('proper', 2)",
+    0.0,
+    1.0,
+    0.5
+   ]
+  ],
+  "orders": {
+   "singlexyz": {
+    "same": [
+     "+x+y+z",
+     "+x-y-z",
+     "-x+y-z",
+     "-x-y+z",
+     "+z+y-x",
+     "+z-y+x",
+     "-z+y+x",
+     "-z-y-x"
+    ]
+   },
+   "singlexzy": {
+    "same": [
+     "+x+y+z",
+     "+x-y-z",
+     "-x+y-z",
+     "-x-y+z",
+     "+y+x-z",
+     "+y-x+z",
+     "-y+x+z",
+     "-y-x-z"
+    ]
+   },
+   "singleyxz": {
+    "same": [
+     "+x+y+z",
+     "+x-y-z",
+     "-x+y-z",
+     "-x-y+z",
+     "+x+z-y",
+     "+x-z+y",
+     "-x+z+y",
+     "-x-z-y"
+    ]
+   },
+   "singleyzx": {
+    "same": [
+     "+x+y+z",
+     "+x-y-z",
+     "-x+y-z",
+     "-x-y+z",
+     "+y+x-z",
+     "+y-x+z",
+     "-y+x+z",
+     "-y-x-z"
+    ]
+   },
+   "singlezxy": {
+    "same": [
+     "+x+y+z",
+     "+x-y-z",
+     "-x+y-z",
+     "-x-y+z",
+     "+x+z-y",
+     "+x-z+y",
+     "-x+z+y",
+     "-x-z-y"
+    ]
+   },
+   "singlezyx": {
+    "same": [
+     "+x+y+z",
+     "+x-y-z",
+     "-x+y-z",
+     "-x-y+z",
+     "+z+y-x",
+     "+z-y+x",
+     "-z+y+x",
+     "-z-y-x"
+    ]
+   },
+   "palxyz": {
+    "same": [
+     "+x+y+z",
+     "+x-y-z",
+     "-x+y-z",
+     "-x-y+z"
+    ]
+   },
+   "palxzy": {
+    "same": [
+     "+x+y+z",
+     "+x-y-z",
+     "-x+y-z",
+     "-x-y+z"
+    ]
+   },
+   "palyxz": {
+    "same": [
+     "+x+y+z",
+     "+x-y-z",
+     "-x+y-z",
+     "-x-y+z"
+    ]
+   },
+   "palyzx": {
+    "same": [
+     "+x+y+z",
+     "+x-y-z",
+     "-x+y-z",
+     "-x-y+z"
+    ]
+   },
+   "palzxy": {
+    "same": [
+     "+x+y+z",
+     "+x-y-z",
+     "-x+y-z",
+     "-x-y+z"
+    ]
+   },
+   "palzyx": {
+    "same": [
+     "+x+y+z",
+     "+x-y-z",
+     "-x+y-z",
+     "-x-y+z"
+    ]
+   }
+  },
+  "third_turn_maps_xyz_to": {
+   "single R=+y+z+x": [
+    "yxz",
+    "zxy"
+   ],
+   "single R=+y-z-x": [
+    "yxz",
+    "zxy"
+   ],
+   "single R=-y+z-x": [
+    "yxz",
+    "zxy"
+   ],
+   "single R=-y-z+x": [
+    "yxz",
+    "zxy"
+   ],
+   "single R=+z+x+y": [
+    "xzy",
+    "yzx"
+   ],
+   "single R=+z-x-y": [
+    "xzy",
+    "yzx"
+   ],
+   "single R=-z+x-y": [
+    "xzy",
+    "yzx"
+   ],
+   "single R=-z-x+y": [
+    "xzy",
+    "yzx"
+   ],
+   "pal R=+y+z+x": [
+    "zxy"
+   ],
+   "pal R=+y-z-x": [
+    "zxy"
+   ],
+   "pal R=-y+z-x": [
+    "zxy"
+   ],
+   "pal R=-y-z+x": [
+    "zxy"
+   ],
+   "pal R=+z+x+y": [
+    "yzx"
+   ],
+   "pal R=+z-x-y": [
+    "yzx"
+   ],
+   "pal R=-z+x-y": [
+    "yzx"
+   ],
+   "pal R=-z-x+y": [
+    "yzx"
+   ]
+  }
+ },
+ "item2": {
+  "commutant_dims_massive_massless": {
+   "all q (10 random)": [
+    1,
+    2
+   ],
+   "x-axis": [
+    22,
+    44
+   ],
+   "y-axis": [
+    22,
+    44
+   ],
+   "z-axis": [
+    22,
+    44
+   ],
+   "x,y,z axes together": [
+    5,
+    10
+   ],
+   "x and z axes": [
+    10,
+    20
+   ],
+   "body diagonal (1,1,1)": [
+    2,
+    4
+   ],
+   "body diagonal (1,1,-1)": [
+    2,
+    4
+   ],
+   "plane z=0": [
+    2,
+    4
+   ],
+   "plane y=0": [
+    2,
+    4
+   ],
+   "plane x=y": [
+    1,
+    2
+   ],
+   "rest": [
+    68,
+    136
+   ],
+   "axes + rest": [
+    5,
+    10
+   ]
+  },
+  "sanity_cos_m=0_all_q (CRY-819: 8)": 8,
+  "axes_algebra": {
+   "dim_complex": 5,
+   "center_dim": 2,
+   "blocks": "M_2(C) on an 8-dim subspace S8 (=C^4 x C^2) + C on the other 8",
+   "Xi_squared_equals_P8": 6.4166364362441085e-15
+  },
+  "S8_equals_spin_half_octet_at_rest": 4.11204740148559e-14,
+  "Xi_commutes_with_spin": 2.6889496109369073e-14,
+  "Xi_invariant_under_S4perms (see below)": null,
+  "Xi_residual_at": {
+   "rest": 1.939799468537799e-13,
+   "x-axis 0.3": 1.9826684832004785e-13,
+   "y-axis 0.3": 2.2253162542152737e-13,
+   "z-axis 0.3": 1.9115160703162122e-13,
+   "diag 0.2": 0.2698310739160317,
+   "plane xy (0.3,0.2,0)": 0.2348432067752539,
+   "generic": 0.2725302016501615,
+   "Brillouin-edge axis q=(pi/2,0,0)": 3.788875449436417e-13,
+   "q=(pi,0,0)": 1.9402232115893237e-13
+  },
+  "Xi_scaling": {
+   "generic (1,2,3)": {
+    "a": [
+     0.01,
+     0.02,
+     0.04,
+     0.08,
+     0.16
+    ],
+    "resid": [
+     0.0001999961418926931,
+     0.0007999382722996065,
+     0.0031990124609615586,
+     0.012784206014574402,
+     0.05094772065507164
+    ],
+    "slope": 1.99841333214506
+   },
+   "near the x axis (1,.1,.05)": {
+    "a": [
+     0.01,
+     0.02,
+     0.04,
+     0.08,
+     0.16
+    ],
+    "resid": [
+     4.421264990258876e-05,
+     0.00017684170497107995,
+     0.0007072245151612598,
+     0.002826621892244974,
+     0.011270114203586907
+    ],
+    "slope": 1.998620288594416
+   },
+   "(1,1,1)": {
+    "a": [
+     0.01,
+     0.02,
+     0.04,
+     0.08,
+     0.16
+    ],
+    "resid": [
+     0.00023093497569750076,
+     0.0009236783221012194,
+     0.0036937281520354162,
+     0.014759160405350387,
+     0.05878524429290923
+    ],
+    "slope": 1.9981723472695865
+   },
+   "(1,1,0)": {
+    "a": [
+     0.01,
+     0.02,
+     0.04,
+     0.08,
+     0.16
+    ],
+    "resid": [
+     0.00019999666663713455,
+     0.0007999466680368419,
+     0.003199146757630905,
+     0.01278635249070343,
+     0.05098191915295594
+    ],
+    "slope": 1.9986288977518831
+   }
+  },
+  "omega_w_minus_omega_theta_range_random_q_m0.3": [
+   9.00945058557312e-08,
+   2.5386797611353256
+  ],
+  "split_times_2E_over_e (series: -> 1)": [
+   0.9700111281729633,
+   0.9710196120843795,
+   0.9745833374172314,
+   0.9699249575536684,
+   0.9704821416495272,
+   0.9724467575804638,
+   0.9699704079848087,
+   0.9707648459573817,
+   0.973560731343931
+  ],
+  "little_group": {
+   "rest": {
+    "order": 16,
+    "levels": [
+     {
+      "E": 2.8415926535897933,
+      "dim": 3,
+      "irreps": [
+       {
+        "irrep_dim": 2,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": 0.30000000000000027,
+      "dim": 5,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 2,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -0.29999999999999993,
+      "dim": 5,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 2,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -2.8415926535897924,
+      "dim": 3,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 2,
+        "multiplicity": 1
+       }
+      ]
+     }
+    ]
+   },
+   "x-axis q=(0.3,0,0)": {
+    "order": 4,
+    "levels": [
+     {
+      "E": 2.8415926535897933,
+      "dim": 1,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": 2.7205610501770967,
+      "dim": 2,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": 0.421031603412697,
+      "dim": 4,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": 0.30000000000000004,
+      "dim": 1,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -0.3000000000000001,
+      "dim": 1,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -0.42103160341269674,
+      "dim": 4,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -2.7205610501770963,
+      "dim": 2,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -2.841592653589793,
+      "dim": 1,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     }
+    ]
+   },
+   "y-axis q=(0,0.3,0)": {
+    "order": 8,
+    "levels": [
+     {
+      "E": 2.841592653589793,
+      "dim": 1,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": 2.7205610501770963,
+      "dim": 2,
+      "irreps": [
+       {
+        "irrep_dim": 2,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": 0.421031603412697,
+      "dim": 4,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 2,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": 0.3000000000000001,
+      "dim": 1,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -0.29999999999999993,
+      "dim": 1,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -0.4210316034126967,
+      "dim": 4,
+      "irreps": [
+       {
+        "irrep_dim": 2,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -2.7205610501770963,
+      "dim": 2,
+      "irreps": [
+       {
+        "irrep_dim": 2,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -2.841592653589793,
+      "dim": 1,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     }
+    ]
+   },
+   "diagonal (0.2,0.2,0.2)": {
+    "order": 2,
+    "levels": [
+     {
+      "E": 2.8415926535897933,
+      "dim": 1,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": 2.694281153249399,
+      "dim": 2,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": 0.4525424163634932,
+      "dim": 2,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": 0.4473115003403942,
+      "dim": 2,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": 0.30000000000000004,
+      "dim": 1,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -0.29999999999999993,
+      "dim": 1,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -0.4473115003403942,
+      "dim": 2,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -0.4525424163634931,
+      "dim": 2,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -2.6942811532493987,
+      "dim": 2,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       },
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -2.8415926535897933,
+      "dim": 1,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     }
+    ]
+   },
+   "generic (0.3,0.2,0.1)": {
+    "order": 1,
+    "levels": [
+     {
+      "E": 2.8415926535897933,
+      "dim": 1,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": 2.6733569861387543,
+      "dim": 2,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 2
+       }
+      ]
+     },
+     {
+      "E": 0.4734367601605104,
+      "dim": 2,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 2
+       }
+      ]
+     },
+     {
+      "E": 0.46823566745103895,
+      "dim": 2,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 2
+       }
+      ]
+     },
+     {
+      "E": 0.3,
+      "dim": 1,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -0.3000000000000003,
+      "dim": 1,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     },
+     {
+      "E": -0.4682356674510389,
+      "dim": 2,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 2
+       }
+      ]
+     },
+     {
+      "E": -0.4734367601605106,
+      "dim": 2,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 2
+       }
+      ]
+     },
+     {
+      "E": -2.6733569861387543,
+      "dim": 2,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 2
+       }
+      ]
+     },
+     {
+      "E": -2.8415926535897933,
+      "dim": 1,
+      "irreps": [
+       {
+        "irrep_dim": 1,
+        "multiplicity": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "rest_S4": {
+   "n_elements": 24,
+   "hands_perm_is_conjugation_of_left_perm": true,
+   "levels": {
+    "E=2.8416": {
+     "dim": 3,
+     "S4_content": {
+      "trivial": 0.0,
+      "sign": -0.0,
+      "E (2-dim)": 0.0,
+      "standard 3": 1.0,
+      "standard x sign": 0.0
+     },
+     "J2_eigs": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "E=0.3000": {
+     "dim": 5,
+     "S4_content": {
+      "trivial": 2.0,
+      "sign": 0.0,
+      "E (2-dim)": 0.0,
+      "standard 3": 1.0,
+      "standard x sign": 0.0
+     },
+     "J2_eigs": [
+      0.0,
+      0.75,
+      0.75,
+      0.75,
+      0.75
+     ]
+    },
+    "E=-0.3000": {
+     "dim": 5,
+     "S4_content": {
+      "trivial": 2.0,
+      "sign": 0.0,
+      "E (2-dim)": -0.0,
+      "standard 3": 1.0,
+      "standard x sign": -0.0
+     },
+     "J2_eigs": [
+      -0.0,
+      0.75,
+      0.75,
+      0.75,
+      0.75
+     ]
+    },
+    "E=-2.8416": {
+     "dim": 3,
+     "S4_content": {
+      "trivial": 0.0,
+      "sign": -0.0,
+      "E (2-dim)": 0.0,
+      "standard 3": 1.0,
+      "standard x sign": 0.0
+     },
+     "J2_eigs": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "S4_as_spin_x_internal": {
+   "(1, 1, 1, 1)": {
+    "second/first_Schmidt_value_max": 1.092450914414727e-15,
+    "spin_part_angle/pi": [
+     0.0
+    ],
+    "internal_part_angle/pi": [
+     0.0
+    ]
+   },
+   "(1, 1, 2)": {
+    "second/first_Schmidt_value_max": 0.9999999999990015,
+    "spin_part_angle/pi": [
+     0.0
+    ],
+    "internal_part_angle/pi": [
+     0.0
+    ]
+   },
+   "(1, 3)": {
+    "second/first_Schmidt_value_max": 1.1171261693877064e-15,
+    "spin_part_angle/pi": [
+     0.667
+    ],
+    "internal_part_angle/pi": [
+     0.667
+    ]
+   },
+   "(2, 2)": {
+    "second/first_Schmidt_value_max": 1.1795552468680104e-15,
+    "spin_part_angle/pi": [
+     1.0
+    ],
+    "internal_part_angle/pi": [
+     1.0
+    ]
+   },
+   "(4,)": {
+    "second/first_Schmidt_value_max": 0.999999999999001,
+    "spin_part_angle/pi": [
+     0.0
+    ],
+    "internal_part_angle/pi": [
+     0.0,
+     0.987,
+     0.989,
+     0.995
+    ]
+   }
+  },
+  "S4perm_maps_axes_su2_into_itself_residual": 2.82842712474619,
+  "Xi_commutes_with_spin_resid": 2.6889496109369073e-14,
+  "antiunitary_Theta_at_fixed_q (U K, Theta W Theta^-1 = W^-1)": {
+   "exists": true,
+   "Theta_squared": 1.0,
+   "resid_identity_times_sign": 1.2910957883615966e-15
+  },
+  "S4_normalises_Xi_on_+m_level_resid": 1.9999999999999998,
+  "3cycles_on_Xi_as_rotation (det=1?, angle/pi)": [
+   [
+    "True",
+    0.6666666666666666
+   ],
+   [
+    "True",
+    0.6666666666666667
+   ]
+  ],
+  "Lambda_commutes_with_W_all_q (resid)": 3.3306690738754696e-16,
+  "Lambda_eigenvalues_generic_q": {
+   "values": [
+    -1.0,
+    -0.934085,
+    0.931616,
+    0.934085,
+    1.0
+   ],
+   "mult": [
+    2,
+    4,
+    4,
+    4,
+    2
+   ],
+   "cos_w": 0.9316157966884513,
+   "cos_theta": 0.9340854790801217,
+   "W_levels_cos_omega/cos_m": [
+    -1.0,
+    -0.9340854790801217,
+    0.9316157966884513,
+    0.9340854790801217,
+    1.0,
+    1.0,
+    0.9340854790801217,
+    0.9316157966884512,
+    -0.9340854790801217,
+    -1.0
+   ]
+  }
+ },
+ "item4": {
+  "cases": [
+   {
+    "equal_weight_packets": false,
+    "N": 64,
+    "case": "generic (1,2,3)",
+    "dir": [
+     1,
+     2,
+     3
+    ],
+    "group_speed_target": 0.3,
+    "|q0|": 0.09760281027093937,
+    "support_points": 1050,
+    "pred_separation(w-theta) [grid units]": [
+     1.3019715752114718,
+     -0.36043050071958294,
+     -3.727988127114512
+    ],
+    "meas_separation": [
+     0.02761466616489372,
+     0.817068393500989,
+     2.632349203364548
+    ],
+    "|pred|": 3.9652157071733662,
+    "|meas|": 2.7563790845781093,
+    "w displacement meas": [
+     28.203792618679714,
+     20.188866063092817,
+     20.012432500674116
+    ],
+    "w displacement pred T*vbar": [
+     19.296801506346405,
+     47.71281121539301,
+     55.34044487900465
+    ],
+    "theta displacement meas": [
+     28.17617795251482,
+     19.371797669591828,
+     17.380083297309568
+    ],
+    "W^T vs band phase error": [
+     1.8252591363636704e-14,
+     2.3523586284924305e-14
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": false,
+    "N": 64,
+    "case": "generic (1,2,3)",
+    "dir": [
+     1,
+     2,
+     3
+    ],
+    "group_speed_target": 0.5,
+    "|q0|": 0.18080367963030142,
+    "support_points": 1056,
+    "pred_separation(w-theta) [grid units]": [
+     2.0660151931879174,
+     2.1462619430832275,
+     -0.4553854773085564
+    ],
+    "meas_separation": [
+     0.3691392893867942,
+     1.6982314356120156,
+     1.8800805440256951
+    ],
+    "|pred|": 3.0136746738415945,
+    "|meas|": 2.5602649620486138,
+    "w displacement meas": [
+     25.446528852226407,
+     14.276616368631409,
+     14.231057456550083
+    ],
+    "w displacement pred T*vbar": [
+     26.435517897637645,
+     58.02062600187764,
+     77.03864084351717
+    ],
+    "theta displacement meas": [
+     25.077389562839613,
+     12.578384933019393,
+     12.350976912524388
+    ],
+    "W^T vs band phase error": [
+     2.6457113039615663e-15,
+     2.918160260235714e-15
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": false,
+    "N": 64,
+    "case": "generic (1,2,3)",
+    "dir": [
+     1,
+     2,
+     3
+    ],
+    "group_speed_target": 0.75,
+    "|q0|": 0.37695059267468156,
+    "support_points": 1037,
+    "pred_separation(w-theta) [grid units]": [
+     5.2198333299005135,
+     8.169399941055378,
+     5.749674906378455
+    ],
+    "meas_separation": [
+     -11.07004249083522,
+     -20.619687621020898,
+     6.175317461944076
+    ],
+    "|pred|": 11.271402615375514,
+    "|meas|": 24.204377787771598,
+    "w displacement meas": [
+     8.220238613854335,
+     -20.636109152225785,
+     -6.833132423593661
+    ],
+    "w displacement pred T*vbar": [
+     38.05348444476529,
+     77.54806233516184,
+     117.83655211161879
+    ],
+    "theta displacement meas": [
+     19.290281104689555,
+     -0.01642153120488743,
+     -13.008449885537736
+    ],
+    "W^T vs band phase error": [
+     2.0322009829766978e-14,
+     1.7891078706126065e-14
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": false,
+    "N": 64,
+    "case": "body diagonal (1,1,1)",
+    "dir": [
+     1,
+     1,
+     1
+    ],
+    "group_speed_target": 0.5,
+    "|q0|": 0.18122953862344532,
+    "support_points": 1048,
+    "pred_separation(w-theta) [grid units]": [
+     1.8029016888681748,
+     1.1686658814702766,
+     1.1733656439623097
+    ],
+    "meas_separation": [
+     0.882550278861828,
+     1.6530656389213263,
+     1.9913129909579794
+    ],
+    "|pred|": 2.448064822807497,
+    "|meas|": 2.7343826413396273,
+    "w displacement meas": [
+     17.862994874009715,
+     15.708149778729009,
+     17.660481920835323
+    ],
+    "w displacement pred T*vbar": [
+     55.487328584074625,
+     59.512732214411066,
+     56.97401433013286
+    ],
+    "theta displacement meas": [
+     16.980444595147887,
+     14.055084139807683,
+     15.669168929877344
+    ],
+    "W^T vs band phase error": [
+     1.813485960681859e-15,
+     1.7777850851079826e-15
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": false,
+    "N": 64,
+    "case": "plane diagonal (1,1,0)",
+    "dir": [
+     1,
+     1,
+     0
+    ],
+    "group_speed_target": 0.5,
+    "|q0|": 0.18080560650489735,
+    "support_points": 1063,
+    "pred_separation(w-theta) [grid units]": [
+     1.4806983423930165,
+     1.193748900567393,
+     0.31022609286697495
+    ],
+    "meas_separation": [
+     1.5755469524833643,
+     1.3918289390749763,
+     -0.31339500121367436
+    ],
+    "|pred|": 1.927107741530503,
+    "|meas|": 2.125500510917819,
+    "w displacement meas": [
+     13.909997558608943,
+     13.498924307520738,
+     -31.443202414247743
+    ],
+    "w displacement pred T*vbar": [
+     70.38890356170793,
+     69.53368010635805,
+     -1.2371959097624732
+    ],
+    "theta displacement meas": [
+     12.334450606125579,
+     12.107095368445762,
+     -31.12980741303407
+    ],
+    "W^T vs band phase error": [
+     6.11947363377764e-15,
+     6.4303426721271735e-15
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": false,
+    "N": 64,
+    "case": "cube axis x (control)",
+    "dir": [
+     1,
+     0,
+     0
+    ],
+    "group_speed_target": 0.5,
+    "|q0|": 0.1795586809638603,
+    "support_points": 1049,
+    "pred_separation(w-theta) [grid units]": [
+     9.175230388199374,
+     1.1905596654977593,
+     3.176914494097216
+    ],
+    "meas_separation": [
+     -3.102467735171487,
+     -1.5857051822448796,
+     0.32941503416181206
+    ],
+    "|pred|": 9.782385736437321,
+    "|meas|": 3.499754453888185,
+    "w displacement meas": [
+     8.721475738083925,
+     -31.65231296627009,
+     -31.767557821347
+    ],
+    "w displacement pred T*vbar": [
+     95.476629778622,
+     0.37015930736707187,
+     0.9848945329584309
+    ],
+    "theta displacement meas": [
+     11.823943473255412,
+     -30.066607784025212,
+     31.90302714449119
+    ],
+    "W^T vs band phase error": [
+     2.0587783040484022e-14,
+     1.5919668578065142e-14
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": false,
+    "N": 256,
+    "case": "generic (1,2,3)",
+    "dir": [
+     1,
+     2,
+     3
+    ],
+    "group_speed_target": 0.3,
+    "|q0|": 0.09760281027093937,
+    "support_points": 35408,
+    "pred_separation(w-theta) [grid units]": [
+     0.8817645325458423,
+     -1.395323171222257,
+     -4.733757587245446
+    ],
+    "meas_separation": [
+     1.1649689366837777,
+     -0.8149794072795089,
+     -4.432549046131442
+    ],
+    "|pred|": 5.013272019131752,
+    "|meas|": 4.654979602972342,
+    "w displacement meas": [
+     15.670061683527251,
+     37.93871754856235,
+     50.40450836900425
+    ],
+    "w displacement pred T*vbar": [
+     14.710397047416343,
+     35.28438045840474,
+     47.94373354794457
+    ],
+    "theta displacement meas": [
+     14.505092746843474,
+     38.75369695584186,
+     54.83705741513569
+    ],
+    "W^T vs band phase error": [
+     null,
+     null
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": false,
+    "N": 256,
+    "case": "generic (1,2,3)",
+    "dir": [
+     1,
+     2,
+     3
+    ],
+    "group_speed_target": 0.5,
+    "|q0|": 0.18080367963030142,
+    "support_points": 35446,
+    "pred_separation(w-theta) [grid units]": [
+     1.6867859754316288,
+     1.3763056816723407,
+     -0.8604863755652614
+    ],
+    "meas_separation": [
+     1.864254210935627,
+     1.71398354218519,
+     -0.5570043899870711
+    ],
+    "|pred|": 2.34091884926621,
+    "|meas|": 2.592959165960347,
+    "w displacement meas": [
+     24.98482577079548,
+     54.093090933845616,
+     77.62922242485598
+    ],
+    "w displacement pred T*vbar": [
+     24.394952756083583,
+     53.02772617415699,
+     76.53715082387585
+    ],
+    "theta displacement meas": [
+     23.120571559859854,
+     52.379107391660426,
+     78.18622681484305
+    ],
+    "W^T vs band phase error": [
+     null,
+     null
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": false,
+    "N": 256,
+    "case": "generic (1,2,3)",
+    "dir": [
+     1,
+     2,
+     3
+    ],
+    "group_speed_target": 0.75,
+    "|q0|": 0.37695059267468156,
+    "support_points": 35439,
+    "pred_separation(w-theta) [grid units]": [
+     5.216554111243671,
+     8.165013478599015,
+     5.768517527562311
+    ],
+    "meas_separation": [
+     5.3626167174765556,
+     8.341888453747913,
+     5.816326434478356
+    ],
+    "|pred|": 11.276332576109594,
+    "|meas|": 11.496713192288633,
+    "w displacement meas": [
+     38.1558577175214,
+     77.71962661588185,
+     118.06341018979276
+    ],
+    "w displacement pred T*vbar": [
+     38.028162822551515,
+     77.49329440158688,
+     117.81469834257905
+    ],
+    "theta displacement meas": [
+     32.793241000044844,
+     69.37773816213394,
+     112.2470837553144
+    ],
+    "W^T vs band phase error": [
+     null,
+     null
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": false,
+    "N": 256,
+    "case": "body diagonal (1,1,1)",
+    "dir": [
+     1,
+     1,
+     1
+    ],
+    "group_speed_target": 0.5,
+    "|q0|": 0.18122953862344532,
+    "support_points": 35439,
+    "pred_separation(w-theta) [grid units]": [
+     1.197412989926383,
+     0.8202143500992021,
+     1.586435105072237
+    ],
+    "meas_separation": [
+     1.340582807776002,
+     0.9779455648094881,
+     1.7889965663079863
+    ],
+    "|pred|": 2.150192035879274,
+    "|meas|": 2.440091905338179,
+    "w displacement meas": [
+     54.4304688652565,
+     58.44312283865867,
+     56.76159055995774
+    ],
+    "w displacement pred T*vbar": [
+     53.48033981706426,
+     57.60113732101233,
+     55.71884844941513
+    ],
+    "theta displacement meas": [
+     53.0898860574805,
+     57.46517727384918,
+     54.97259399364975
+    ],
+    "W^T vs band phase error": [
+     null,
+     null
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": false,
+    "N": 256,
+    "case": "plane diagonal (1,1,0)",
+    "dir": [
+     1,
+     1,
+     0
+    ],
+    "group_speed_target": 0.5,
+    "|q0|": 0.18080560650489735,
+    "support_points": 35403,
+    "pred_separation(w-theta) [grid units]": [
+     1.7949952965448879,
+     1.2832282459716682,
+     0.25647875611925774
+    ],
+    "meas_separation": [
+     1.8215337214245437,
+     1.3163032773647103,
+     0.2290875248513089
+    ],
+    "|pred|": 2.2213653905240975,
+    "|meas|": 2.2590087450761063,
+    "w displacement meas": [
+     69.74172442113161,
+     68.2097402527331,
+     -1.1276026288497292
+    ],
+    "w displacement pred T*vbar": [
+     68.73245902683456,
+     67.26202447330355,
+     -1.0911042792904788
+    ],
+    "theta displacement meas": [
+     67.92019069970706,
+     66.89343697536839,
+     -1.3566901537010239
+    ],
+    "W^T vs band phase error": [
+     null,
+     null
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": false,
+    "N": 256,
+    "case": "cube axis x (control)",
+    "dir": [
+     1,
+     0,
+     0
+    ],
+    "group_speed_target": 0.5,
+    "|q0|": 0.1795586809638603,
+    "support_points": 35433,
+    "pred_separation(w-theta) [grid units]": [
+     9.680488649008922,
+     -0.0328975604542215,
+     -0.35528035714198136
+    ],
+    "meas_separation": [
+     9.294975276135858,
+     -0.7818364810915739,
+     -0.9357861705331061
+    ],
+    "|pred|": 9.687061828296821,
+    "|meas|": 9.37462156164736,
+    "w displacement meas": [
+     97.47978691145329,
+     0.026059343297674786,
+     -0.3896416262652167
+    ],
+    "w displacement pred T*vbar": [
+     96.50240890024052,
+     -0.009018826727656784,
+     -0.1069116633035001
+    ],
+    "theta displacement meas": [
+     88.18481163531743,
+     0.8078958243892487,
+     0.5461445442678894
+    ],
+    "W^T vs band phase error": [
+     null,
+     null
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": true,
+    "N": 64,
+    "case": "generic (1,2,3)",
+    "dir": [
+     1,
+     2,
+     3
+    ],
+    "group_speed_target": 0.3,
+    "|q0|": 0.09760281027093937,
+    "support_points": 1050,
+    "pred_separation(w-theta) [grid units]": [
+     0.3728696749147886,
+     0.6581124109337311,
+     0.7584863172804823
+    ],
+    "meas_separation": [
+     0.43788143462300155,
+     0.3076359745578259,
+     0.9502328612287414
+    ],
+    "|pred|": 1.0711887011156236,
+    "|meas|": 1.0905606513113344,
+    "w displacement meas": [
+     28.096174070462105,
+     21.211329647073867,
+     20.120598865856763
+    ],
+    "w displacement pred T*vbar": [
+     21.020783368764015,
+     40.52836488996221,
+     54.216956739598196
+    ],
+    "theta displacement meas": [
+     27.658292635839103,
+     20.90369367251604,
+     19.170366004628022
+    ],
+    "W^T vs band phase error": [
+     1.6598578751906505e-14,
+     2.004281278879337e-14
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": true,
+    "N": 64,
+    "case": "generic (1,2,3)",
+    "dir": [
+     1,
+     2,
+     3
+    ],
+    "group_speed_target": 0.5,
+    "|q0|": 0.18080367963030142,
+    "support_points": 1056,
+    "pred_separation(w-theta) [grid units]": [
+     0.9774808330835771,
+     1.6021172297281616,
+     1.458393968724947
+    ],
+    "meas_separation": [
+     0.6951990938975001,
+     1.3737424335956518,
+     1.2768760925013467
+    ],
+    "|pred|": 2.376796450024887,
+    "|meas|": 2.000220640234151,
+    "w displacement meas": [
+     25.29690763463792,
+     15.46522244609126,
+     14.321238599616734
+    ],
+    "w displacement pred T*vbar": [
+     27.731613306197687,
+     54.93221001302155,
+     76.45623600742887
+    ],
+    "theta displacement meas": [
+     24.601708540740418,
+     14.091480012495609,
+     13.044362507115387
+    ],
+    "W^T vs band phase error": [
+     2.9901941976902486e-15,
+     2.9577288350811287e-15
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": true,
+    "N": 64,
+    "case": "generic (1,2,3)",
+    "dir": [
+     1,
+     2,
+     3
+    ],
+    "group_speed_target": 0.75,
+    "|q0|": 0.37695059267468156,
+    "support_points": 1037,
+    "pred_separation(w-theta) [grid units]": [
+     5.045125800226414,
+     8.038908537285938,
+     5.962119114851183
+    ],
+    "meas_separation": [
+     -10.516679949092975,
+     -16.057585440474348,
+     6.169770365220344
+    ],
+    "|pred|": 11.208220605904971,
+    "|meas|": 20.162159450052446,
+    "w displacement meas": [
+     8.080624699333043,
+     -16.873453467910245,
+     -6.792272238504939
+    ],
+    "w displacement pred T*vbar": [
+     38.24785383953226,
+     77.25293495160858,
+     117.75259368517223
+    ],
+    "theta displacement meas": [
+     18.597304648426018,
+     -0.8158680274358971,
+     -12.96204260372528
+    ],
+    "W^T vs band phase error": [
+     2.0498913099467514e-14,
+     1.7945177081336793e-14
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": true,
+    "N": 64,
+    "case": "body diagonal (1,1,1)",
+    "dir": [
+     1,
+     1,
+     1
+    ],
+    "group_speed_target": 0.5,
+    "|q0|": 0.18122953862344532,
+    "support_points": 1048,
+    "pred_separation(w-theta) [grid units]": [
+     1.5411651690643846,
+     1.5411651690643846,
+     1.5411651700099838
+    ],
+    "meas_separation": [
+     1.1341807012139498,
+     1.451680653882896,
+     1.4301006736124435
+    ],
+    "|pred|": 2.6693763762209346,
+    "|meas|": 2.3321514788990023,
+    "w displacement meas": [
+     17.897773514806005,
+     16.798390077581217,
+     17.72877160853595
+    ],
+    "w displacement pred T*vbar": [
+     56.383995974400506,
+     56.38399597440049,
+     56.383995975642435
+    ],
+    "theta displacement meas": [
+     16.763592813592055,
+     15.346709423698321,
+     16.298670934923507
+    ],
+    "W^T vs band phase error": [
+     1.9226773852986197e-15,
+     2.036076101539906e-15
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": true,
+    "N": 64,
+    "case": "plane diagonal (1,1,0)",
+    "dir": [
+     1,
+     1,
+     0
+    ],
+    "group_speed_target": 0.5,
+    "|q0|": 0.18080560650489735,
+    "support_points": 1063,
+    "pred_separation(w-theta) [grid units]": [
+     1.5907186838345466,
+     1.59071868383448,
+     -1.6747414602851557e-15
+    ],
+    "meas_separation": [
+     1.467581440378929,
+     1.2586367974104107,
+     -0.17347071561508187
+    ],
+    "|pred|": 2.2496159365990485,
+    "|meas|": 1.9411475887001057,
+    "w displacement meas": [
+     14.180796909627269,
+     13.730907390287179,
+     -31.748458726952133
+    ],
+    "w displacement pred T*vbar": [
+     69.40451196905578,
+     69.40451196905576,
+     -2.5099427124659013e-15
+    ],
+    "theta displacement meas": [
+     12.71321546924834,
+     12.472270592876768,
+     -31.57498801133705
+    ],
+    "W^T vs band phase error": [
+     6.158738358974255e-15,
+     6.47385500320203e-15
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": true,
+    "N": 64,
+    "case": "cube axis x (control)",
+    "dir": [
+     1,
+     0,
+     0
+    ],
+    "group_speed_target": 0.5,
+    "|q0|": 0.1795586809638603,
+    "support_points": 1049,
+    "pred_separation(w-theta) [grid units]": [
+     1.0462484032794706,
+     1.4606177903474939e-15,
+     6.250559268589656e-15
+    ],
+    "meas_separation": [
+     0.7428446481083242,
+     -0.8756163115291393,
+     0.2517628606524056
+    ],
+    "|pred|": 1.0462484032794706,
+    "|meas|": 1.1755452497641072,
+    "w displacement meas": [
+     10.242523100810537,
+     -31.87402422079193,
+     -31.89543999593828
+    ],
+    "w displacement pred T*vbar": [
+     92.83806805794995,
+     -8.118184517417505e-17,
+     4.792770238259703e-15
+    ],
+    "theta displacement meas": [
+     9.499678452702213,
+     -30.99840790926279,
+     31.85279714340932
+    ],
+    "W^T vs band phase error": [
+     1.926818291729771e-14,
+     1.9385452778786307e-14
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": true,
+    "N": 256,
+    "case": "generic (1,2,3)",
+    "dir": [
+     1,
+     2,
+     3
+    ],
+    "group_speed_target": 0.3,
+    "|q0|": 0.09760281027093937,
+    "support_points": 35408,
+    "pred_separation(w-theta) [grid units]": [
+     0.23261394996144658,
+     0.4079085347640343,
+     0.46711639596289656
+    ],
+    "meas_separation": [
+     0.34066693558230554,
+     0.2792835721097333,
+     0.2505143203077864
+    ],
+    "|pred|": 0.6623415658309338,
+    "|meas|": 0.5067649349833545,
+    "w displacement meas": [
+     16.46767836205953,
+     33.189344399265735,
+     47.59194446935584
+    ],
+    "w displacement pred T*vbar": [
+     15.09939074597034,
+     30.143311508040714,
+     45.00032151418497
+    ],
+    "theta displacement meas": [
+     16.127011426477225,
+     32.910060827156,
+     47.34143014904805
+    ],
+    "W^T vs band phase error": [
+     null,
+     null
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": true,
+    "N": 256,
+    "case": "generic (1,2,3)",
+    "dir": [
+     1,
+     2,
+     3
+    ],
+    "group_speed_target": 0.5,
+    "|q0|": 0.18080367963030142,
+    "support_points": 35446,
+    "pred_separation(w-theta) [grid units]": [
+     0.8792539061750648,
+     1.4339842208432374,
+     1.3103507174629825
+    ],
+    "meas_separation": [
+     1.0298367227277083,
+     1.500857851355562,
+     1.3131523416155346
+    ],
+    "|pred|": 2.132232909395043,
+    "|meas|": 2.244439136564978,
+    "w displacement meas": [
+     25.919340261908047,
+     51.83103471071729,
+     76.7342988753681
+    ],
+    "w displacement pred T*vbar": [
+     25.144301937993035,
+     50.35748263383476,
+     75.46763089815023
+    ],
+    "theta displacement meas": [
+     24.88950353918034,
+     50.33017685936173,
+     75.42114653375256
+    ],
+    "W^T vs band phase error": [
+     null,
+     null
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": true,
+    "N": 256,
+    "case": "generic (1,2,3)",
+    "dir": [
+     1,
+     2,
+     3
+    ],
+    "group_speed_target": 0.75,
+    "|q0|": 0.37695059267468156,
+    "support_points": 35439,
+    "pred_separation(w-theta) [grid units]": [
+     5.045102702198056,
+     8.040520161613507,
+     5.9687679141126715
+    ],
+    "meas_separation": [
+     5.2084568329716205,
+     8.234815624108705,
+     6.003268163619737
+    ],
+    "|pred|": 11.212904001978274,
+    "|meas|": 11.444624921259932,
+    "w displacement meas": [
+     38.346724637817175,
+     77.44893793723833,
+     117.99836573563499
+    ],
+    "w displacement pred T*vbar": [
+     38.21755309978926,
+     77.1924107723812,
+     117.7371615616324
+    ],
+    "theta displacement meas": [
+     33.138267804845555,
+     69.21412231312962,
+     111.99509757201525
+    ],
+    "W^T vs band phase error": [
+     null,
+     null
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": true,
+    "N": 256,
+    "case": "body diagonal (1,1,1)",
+    "dir": [
+     1,
+     1,
+     1
+    ],
+    "group_speed_target": 0.5,
+    "|q0|": 0.18122953862344532,
+    "support_points": 35439,
+    "pred_separation(w-theta) [grid units]": [
+     1.4533207839855788,
+     1.4533207839853568,
+     1.4533207839612095
+    ],
+    "meas_separation": [
+     1.6131499803091458,
+     1.6131313875560522,
+     1.6112524070358347
+    ],
+    "|pred|": 2.5172254375446577,
+    "|meas|": 2.792951852730133,
+    "w displacement meas": [
+     55.485695700828046,
+     55.766092906752675,
+     55.554380803806936
+    ],
+    "w displacement pred T*vbar": [
+     54.354923399619636,
+     54.35492339961936,
+     54.35492339963621
+    ],
+    "theta displacement meas": [
+     53.8725457205189,
+     54.15296151919662,
+     53.9431283967711
+    ],
+    "W^T vs band phase error": [
+     null,
+     null
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": true,
+    "N": 256,
+    "case": "plane diagonal (1,1,0)",
+    "dir": [
+     1,
+     1,
+     0
+    ],
+    "group_speed_target": 0.5,
+    "|q0|": 0.18080560650489735,
+    "support_points": 35403,
+    "pred_separation(w-theta) [grid units]": [
+     1.4547736961586843,
+     1.4547736961571966,
+     -2.464765744977262e-16
+    ],
+    "meas_separation": [
+     1.6083290830308385,
+     1.6717506224130432,
+     -0.0007149445062850646
+    ],
+    "|pred|": 2.057360691290196,
+    "|meas|": 2.3198002271762244,
+    "w displacement meas": [
+     67.89306094081849,
+     68.00016638407934,
+     -0.03126930139953288
+    ],
+    "w displacement pred T*vbar": [
+     66.57934814981348,
+     66.57934814981246,
+     -2.4055546714652936e-16
+    ],
+    "theta displacement meas": [
+     66.28473185778765,
+     66.32841576166629,
+     -0.030554356893247814
+    ],
+    "W^T vs band phase error": [
+     null,
+     null
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "equal_weight_packets": true,
+    "N": 256,
+    "case": "cube axis x (control)",
+    "dir": [
+     1,
+     0,
+     0
+    ],
+    "group_speed_target": 0.5,
+    "|q0|": 0.1795586809638603,
+    "support_points": 35433,
+    "pred_separation(w-theta) [grid units]": [
+     0.6545566755572052,
+     8.607549783238573e-16,
+     -1.3670946470379114e-16
+    ],
+    "meas_separation": [
+     0.7144340510522511,
+     -0.5381544535431999,
+     0.08383806855385956
+    ],
+    "|pred|": 0.6545566755572052,
+    "|meas|": 0.8983624273700188,
+    "w displacement meas": [
+     95.0589035075999,
+     0.06784451947655157,
+     -0.09871159797813789
+    ],
+    "w displacement pred T*vbar": [
+     93.81518192134422,
+     8.582581586698591e-16,
+     1.202106351626793e-17
+    ],
+    "theta displacement meas": [
+     94.34446945654764,
+     0.6059989730197515,
+     -0.18254966653201166
+    ],
+    "W^T vs band phase error": [
+     null,
+     null
+    ],
+    "weight_dropped_at_degenerate_points": [
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ }
+}

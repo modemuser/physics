@@ -1,0 +1,11 @@
+# Run 2087: Type-II 2HDM (tanb = pi) Running & Unification Audit
+- **1-Higgs SM benchmark**: `evolve_target(None, 1e16)` matches `get_sm_3L_Mt(1e16, True)` to `0.000000%` across all 16 ratios, `d_ckm=65.5472`, and `(g1,g2,g3,lam,yt)`; `5p_Std` gives `chi2=2.714`, `5p_E18` `3.739`, `4p_Std` `4.609`.
+- **Convention & continuity at `M_H2=1e4`**: `b/t` is continuous (`0.015859`, `1.11e-9%` diff); at `M_H2=Mt, 1e16`, `5p_Std(tanb=pi)` vs physical `m_b/m_t` and `(tanb=1)` vs pure Yukawa `y_b/y_t` both give `chi2=1180.414` (double-counting `tanb=pi` gives `29881.8`).
+- **Gauge unification `M_U(a1=a2)`**: shifts from `1.0758e13` GeV (`a1^-1=a2^-1=42.202`, `Da3^-1=-4.842`) in SM to `1.1007e13` (`-4.762`), `1.2583e13` (`-4.297`), `1.3460e13` (`-4.063`), `1.3694e13` GeV (`a1^-1=41.637`, `Da3^-1=-4.004`) at `M_H2=Mt`.
+- **Type-II 2HDM breakdown (`tanb=pi`)**: removing `3*Tu` from `dYd/dt, dYe/dt` and flipping `-3/2 -> +1/2 Yu^2` in `dYd/dt` drives `b/s: 47.1->55.1`, `tau/b: 1.576->1.346`, `Vcb: 0.0469->0.0401` at `1e16` GeV.
+- **Fit degradation (`1e16` / opt `mu_*`)**:
+  - `M_H2=1e12`: `5p_Std` `39.935` / `24.791` (`1e17`), `5p_E18` `48.924` / `29.335` (`1e17`), `4p_Std` `41.265` / `29.044` (`1e17`).
+  - `M_H2=1e6`: `5p_Std` `401.084` / `215.698` (`1e19`), `5p_E18` `447.380` / `236.614` (`1e19`), `4p_Std` `477.058` / `317.928` (`1e19`).
+  - `M_H2=1e3`: `5p_Std` `938.848` / `610.152` (`1e19`), `5p_E18` `1049.346` / `674.001` (`1e19`), `4p_Std` `1160.607` / `863.451` (`1e19`).
+  - `M_H2=Mt`: `5p_Std` `1180.414` / `805.876` (`1e19`), `5p_E18` `1325.715` / `891.509` (`1e19`), `4p_Std` `1403.308` / `1102.294` (`1e19`).
+- **Conclusion**: Low/intermediate-scale Type-II 2HDM (`M_H2 <= 1e12`) is strongly ruled out by `tau/b`, `b/s`, `Vcb`; `5p_A` requires `M_H2 >= M_GUT` (1-Higgs SM running below `1e16` with `tanb=pi` in the UV matching).

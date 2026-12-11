@@ -1,0 +1,9 @@
+import Physics.Attach.Batch27.ChainInOneFile
+#print axioms Physics.Attach.Batch27.ChainInOneFile.step1_counts_to_shares
+#print axioms Physics.Attach.Batch27.ChainInOneFile.step2_shares_to_u
+#print axioms Physics.Attach.Batch27.ChainInOneFile.step3_u_to_clock_ruler
+#print axioms Physics.Attach.Batch27.ChainInOneFile.step4_harmonic_slope_to_exterior_shares
+#print axioms Physics.Attach.Batch27.ChainInOneFile.step5_exterior_shares_to_metric_and_vacuum
+#print axioms Physics.Attach.Batch27.ChainInOneFile.step6_vacuum_metric_to_classical_tests_and_orbit
+#print axioms Physics.Attach.Batch27.ChainInOneFile.step7_orbit_and_bounds_to_nothing_inside
+#print axioms Physics.Attach.Batch27.ChainInOneFile.schwarzschild_full_chain

@@ -1,0 +1,235 @@
+
+==============================================================================================================
+0. The tick, the five places, the two sets of eight (as run 2157)
+==============================================================================================================
+two sets of eight: the five (f = -6, sigma = 0) with three added places (f = -5) of sigma = -1, or of sigma = +1
+sigma of the five places: [0]
+
+==============================================================================================================
+1a. Subsets of m of the eight places: classes
+==============================================================================================================
+two ticks on the eight places (as a permutation of positions): [2, 3, 4, 0, 1, 6, 7, 5] | one tick sends the set to the other set: True
+ m | subsets | orbits under two ticks (order 15) | classes (from the five, from the three) kept by f and sigma (S5 x S3)
+ 1 |   8 |   2 | 2: [(0, 1), (1, 0)]
+ 2 |  28 |   4 | 3: [(0, 2), (1, 1), (2, 0)]
+ 3 |  56 |   6 | 4: [(0, 3), (1, 2), (2, 1), (3, 0)]
+ 4 |  70 |   6 | 4: [(1, 3), (2, 2), (3, 1), (4, 0)]
+ 5 |  56 |   6 | 4: [(2, 3), (3, 2), (4, 1), (5, 0)]
+ 6 |  28 |   4 | 3: [(3, 3), (4, 2), (5, 1)]
+ 7 |   8 |   2 | 2: [(4, 3), (5, 2)]
+ 8 |   1 |   1 | 1: [(5, 3)]
+Under the stabiliser of the eight in E8's Weyl group (all of S8 on the places; 17,280 = |W|/8!, run 2157) every m has ONE class.
+Grades, names, closed fours and capacities are kept by S8: they depend on m only (asserted below on every (a, b) class).
+Only sigma and the day sum f tell the classes apart.
+
+==============================================================================================================
+1b. Roots available on m places, by grade and by sigma; both sets of eight
+==============================================================================================================
+NAMED = roots whose name lies in the m places: places (grade 3), six-fillers (grade 2: the two EMPTY places named), three-fillers (grade 1).
+FILL3 = run 2156's definition taken on the subset: roots with product +1 with exactly three of the m, 0 with the rest.
+
+[added sigma=-1]  m (a,b) | named g3,g2,g1 | sigma of g1 (three-fillers) | sigma of g2 (six-fillers) | FILL3: n, by grade | by sigma
+  2 (0,2) |  2,  1,  0 | {} | {1: 1} | 0 {} | {}
+  2 (1,1) |  2,  1,  0 | {} | {0: 1} | 0 {} | {}
+  2 (2,0) |  2,  1,  0 | {} | {-1: 1} | 0 {} | {}
+  3 (0,3) |  3,  3,  1 | {-2: 1} | {1: 3} | 16 {1: 1, 2: 10, 3: 5} | {-2: 1, -1: 10, 0: 5}
+  3 (1,2) |  3,  3,  1 | {-1: 1} | {0: 2, 1: 1} | 16 {1: 1, 2: 10, 3: 5} | {-1: 8, 0: 8}
+  3 (2,1) |  3,  3,  1 | {0: 1} | {-1: 1, 0: 2} | 16 {1: 1, 2: 10, 3: 5} | {-1: 5, 0: 10, 1: 1}
+  3 (3,0) |  3,  3,  1 | {1: 1} | {-1: 3} | 16 {1: 1, 2: 10, 3: 5} | {-1: 4, 0: 8, 1: 4}
+  4 (1,3) |  4,  6,  4 | {-2: 1, -1: 3} | {0: 3, 1: 3} | 20 {1: 4, 2: 16} | {-2: 1, -1: 7, 0: 12}
+  4 (2,2) |  4,  6,  4 | {-1: 2, 0: 2} | {-1: 1, 0: 4, 1: 1} | 20 {1: 4, 2: 16} | {-1: 8, 0: 10, 1: 2}
+  4 (3,1) |  4,  6,  4 | {0: 3, 1: 1} | {-1: 3, 0: 3} | 20 {1: 4, 2: 16} | {-1: 6, 0: 11, 1: 3}
+  4 (4,0) |  4,  6,  4 | {1: 4} | {-1: 6} | 20 {1: 4, 2: 16} | {-1: 4, 0: 12, 1: 4}
+  5 (2,3) |  5, 10, 10 | {-2: 1, -1: 6, 0: 3} | {-1: 1, 0: 6, 1: 3} | 20 {1: 10, 2: 10} | {-2: 1, -1: 7, 0: 9, 1: 3}
+  5 (3,2) |  5, 10, 10 | {-1: 3, 0: 6, 1: 1} | {-1: 3, 0: 6, 1: 1} | 20 {1: 10, 2: 10} | {-1: 6, 0: 12, 1: 2}
+  5 (4,1) |  5, 10, 10 | {0: 6, 1: 4} | {-1: 6, 0: 4} | 20 {1: 10, 2: 10} | {-1: 6, 0: 10, 1: 4}
+  5 (5,0) |  5, 10, 10 | {1: 10} | {-1: 10} | 20 {1: 10, 2: 10} | {-1: 10, 1: 10}
+  6 (3,3) |  6, 15, 20 | {-2: 1, -1: 9, 0: 9, 1: 1} | {-1: 3, 0: 9, 1: 3} | 20 {1: 20} | {-2: 1, -1: 9, 0: 9, 1: 1}
+  6 (4,2) |  6, 15, 20 | {-1: 4, 0: 12, 1: 4} | {-1: 6, 0: 8, 1: 1} | 20 {1: 20} | {-1: 4, 0: 12, 1: 4}
+  6 (5,1) |  6, 15, 20 | {0: 10, 1: 10} | {-1: 10, 0: 5} | 20 {1: 20} | {0: 10, 1: 10}
+  7 (4,3) |  7, 21, 35 | {-2: 1, -1: 12, 0: 18, 1: 4} | {-1: 6, 0: 12, 1: 3} | 35 {1: 35} | {-2: 1, -1: 12, 0: 18, 1: 4}
+  7 (5,2) |  7, 21, 35 | {-1: 5, 0: 20, 1: 10} | {-1: 10, 0: 10, 1: 1} | 35 {1: 35} | {-1: 5, 0: 20, 1: 10}
+  8 (5,3) |  8, 28, 56 | {-2: 1, -1: 15, 0: 30, 1: 10} | {-1: 10, 0: 15, 1: 3} | 56 {1: 56} | {-2: 1, -1: 15, 0: 30, 1: 10}
+
+[added sigma=+1]  m (a,b) | named g3,g2,g1 | sigma of g1 (three-fillers) | sigma of g2 (six-fillers) | FILL3: n, by grade | by sigma
+  2 (0,2) |  2,  1,  0 | {} | {-1: 1} | 0 {} | {}
+  2 (1,1) |  2,  1,  0 | {} | {0: 1} | 0 {} | {}
+  2 (2,0) |  2,  1,  0 | {} | {1: 1} | 0 {} | {}
+  3 (0,3) |  3,  3,  1 | {2: 1} | {-1: 3} | 16 {1: 1, 2: 10, 3: 5} | {0: 5, 1: 10, 2: 1}
+  3 (1,2) |  3,  3,  1 | {1: 1} | {-1: 1, 0: 2} | 16 {1: 1, 2: 10, 3: 5} | {0: 8, 1: 8}
+  3 (2,1) |  3,  3,  1 | {0: 1} | {0: 2, 1: 1} | 16 {1: 1, 2: 10, 3: 5} | {-1: 1, 0: 10, 1: 5}
+  3 (3,0) |  3,  3,  1 | {-1: 1} | {1: 3} | 16 {1: 1, 2: 10, 3: 5} | {-1: 4, 0: 8, 1: 4}
+  4 (1,3) |  4,  6,  4 | {1: 3, 2: 1} | {-1: 3, 0: 3} | 20 {1: 4, 2: 16} | {0: 12, 1: 7, 2: 1}
+  4 (2,2) |  4,  6,  4 | {0: 2, 1: 2} | {-1: 1, 0: 4, 1: 1} | 20 {1: 4, 2: 16} | {-1: 2, 0: 10, 1: 8}
+  4 (3,1) |  4,  6,  4 | {-1: 1, 0: 3} | {0: 3, 1: 3} | 20 {1: 4, 2: 16} | {-1: 3, 0: 11, 1: 6}
+  4 (4,0) |  4,  6,  4 | {-1: 4} | {1: 6} | 20 {1: 4, 2: 16} | {-1: 4, 0: 12, 1: 4}
+  5 (2,3) |  5, 10, 10 | {0: 3, 1: 6, 2: 1} | {-1: 3, 0: 6, 1: 1} | 20 {1: 10, 2: 10} | {-1: 3, 0: 9, 1: 7, 2: 1}
+  5 (3,2) |  5, 10, 10 | {-1: 1, 0: 6, 1: 3} | {-1: 1, 0: 6, 1: 3} | 20 {1: 10, 2: 10} | {-1: 2, 0: 12, 1: 6}
+  5 (4,1) |  5, 10, 10 | {-1: 4, 0: 6} | {0: 4, 1: 6} | 20 {1: 10, 2: 10} | {-1: 4, 0: 10, 1: 6}
+  5 (5,0) |  5, 10, 10 | {-1: 10} | {1: 10} | 20 {1: 10, 2: 10} | {-1: 10, 1: 10}
+  6 (3,3) |  6, 15, 20 | {-1: 1, 0: 9, 1: 9, 2: 1} | {-1: 3, 0: 9, 1: 3} | 20 {1: 20} | {-1: 1, 0: 9, 1: 9, 2: 1}
+  6 (4,2) |  6, 15, 20 | {-1: 4, 0: 12, 1: 4} | {-1: 1, 0: 8, 1: 6} | 20 {1: 20} | {-1: 4, 0: 12, 1: 4}
+  6 (5,1) |  6, 15, 20 | {-1: 10, 0: 10} | {0: 5, 1: 10} | 20 {1: 20} | {-1: 10, 0: 10}
+  7 (4,3) |  7, 21, 35 | {-1: 4, 0: 18, 1: 12, 2: 1} | {-1: 3, 0: 12, 1: 6} | 35 {1: 35} | {-1: 4, 0: 18, 1: 12, 2: 1}
+  7 (5,2) |  7, 21, 35 | {-1: 10, 0: 20, 1: 5} | {-1: 1, 0: 10, 1: 10} | 35 {1: 35} | {-1: 10, 0: 20, 1: 5}
+  8 (5,3) |  8, 28, 56 | {-1: 10, 0: 30, 1: 15, 2: 1} | {-1: 3, 0: 15, 1: 10} | 56 {1: 56} | {-1: 10, 0: 30, 1: 15, 2: 1}
+
+sigma of a three-filler = +-(1 - number of added places in its name); of a six-filler = +-(number of added places among its two empty - 1):
+on the five alone the sign of sigma IS the grade (run 2157: proton roots three-fillers, neutron roots six-fillers, or the reverse on the other eight);
+with an added place in the name sigma = 0 occurs, so the sign of sigma names no kind there. Kind by GRADE is defined on every subset.
+
+==============================================================================================================
+1c. Closed fours on m places
+==============================================================================================================
+Closed four = four roots whose sum is twice a place. Roots of grades 1 and 2 only (the nucleon-like ones).
+FORCED by the grade: sum of grades = 2 x 3 = 6 from four grades in {1, 2} is 1 + 1 + 2 + 2: two three-fillers and two six-fillers.
+ m (a,b) | orthogonal two by two, sum twice a place of the m | orthogonal, twice any root | any four with sum twice a root | 6 m C(m-1,4) | fours a place | fours a root (g1; g2)
+ 2 (0,2) |    0 |    0 |    0 |    0 | [] | []; [0] | grades in a four: []
+          orthogonal fours of four three-fillers, sum twice a six-filler: 0 | all fours onto a place, orthogonal or not: 0
+ 2 (1,1) |    0 |    0 |    0 |    0 | [] | []; [0] | grades in a four: []
+          orthogonal fours of four three-fillers, sum twice a six-filler: 0 | all fours onto a place, orthogonal or not: 0
+ 2 (2,0) |    0 |    0 |    0 |    0 | [] | []; [0] | grades in a four: []
+          orthogonal fours of four three-fillers, sum twice a six-filler: 0 | all fours onto a place, orthogonal or not: 0
+ 3 (0,3) |    0 |    0 |    0 |    0 | [] | [0]; [0] | grades in a four: []
+          orthogonal fours of four three-fillers, sum twice a six-filler: 0 | all fours onto a place, orthogonal or not: 0
+ 3 (1,2) |    0 |    0 |    0 |    0 | [] | [0]; [0] | grades in a four: []
+          orthogonal fours of four three-fillers, sum twice a six-filler: 0 | all fours onto a place, orthogonal or not: 0
+ 3 (2,1) |    0 |    0 |    0 |    0 | [] | [0]; [0] | grades in a four: []
+          orthogonal fours of four three-fillers, sum twice a six-filler: 0 | all fours onto a place, orthogonal or not: 0
+ 3 (3,0) |    0 |    0 |    0 |    0 | [] | [0]; [0] | grades in a four: []
+          orthogonal fours of four three-fillers, sum twice a six-filler: 0 | all fours onto a place, orthogonal or not: 0
+ 4 (1,3) |    0 |    0 |   12 |    0 | [] | [0]; [0] | grades in a four: [(1, 1, 2, 2)]
+          orthogonal fours of four three-fillers, sum twice a six-filler: 0 | all fours onto a place, orthogonal or not: 12
+ 4 (2,2) |    0 |    0 |   12 |    0 | [] | [0]; [0] | grades in a four: [(1, 1, 2, 2)]
+          orthogonal fours of four three-fillers, sum twice a six-filler: 0 | all fours onto a place, orthogonal or not: 12
+ 4 (3,1) |    0 |    0 |   12 |    0 | [] | [0]; [0] | grades in a four: [(1, 1, 2, 2)]
+          orthogonal fours of four three-fillers, sum twice a six-filler: 0 | all fours onto a place, orthogonal or not: 12
+ 4 (4,0) |    0 |    0 |   12 |    0 | [] | [0]; [0] | grades in a four: [(1, 1, 2, 2)]
+          orthogonal fours of four three-fillers, sum twice a six-filler: 0 | all fours onto a place, orthogonal or not: 12
+ 5 (2,3) |   30 |   30 |  105 |   30 | [6] | [6]; [6] | grades in a four: [(1, 1, 2, 2)]
+          orthogonal fours of four three-fillers, sum twice a six-filler: 0 | all fours onto a place, orthogonal or not: 105
+ 5 (3,2) |   30 |   30 |  105 |   30 | [6] | [6]; [6] | grades in a four: [(1, 1, 2, 2)]
+          orthogonal fours of four three-fillers, sum twice a six-filler: 0 | all fours onto a place, orthogonal or not: 105
+ 5 (4,1) |   30 |   30 |  105 |   30 | [6] | [6]; [6] | grades in a four: [(1, 1, 2, 2)]
+          orthogonal fours of four three-fillers, sum twice a six-filler: 0 | all fours onto a place, orthogonal or not: 105
+ 5 (5,0) |   30 |   30 |  105 |   30 | [6] | [6]; [6] | grades in a four: [(1, 1, 2, 2)]
+          orthogonal fours of four three-fillers, sum twice a six-filler: 0 | all fours onto a place, orthogonal or not: 105
+ 6 (3,3) |  180 |  210 |  525 |  180 | [30] | [18]; [24] | grades in a four: [(1, 1, 1, 1), (1, 1, 2, 2)]
+          orthogonal fours of four three-fillers, sum twice a six-filler: 30 | all fours onto a place, orthogonal or not: 450
+ 6 (4,2) |  180 |  210 |  525 |  180 | [30] | [18]; [24] | grades in a four: [(1, 1, 1, 1), (1, 1, 2, 2)]
+          orthogonal fours of four three-fillers, sum twice a six-filler: 30 | all fours onto a place, orthogonal or not: 450
+ 6 (5,1) |  180 |  210 |  525 |  180 | [30] | [18]; [24] | grades in a four: [(1, 1, 1, 1), (1, 1, 2, 2)]
+          orthogonal fours of four three-fillers, sum twice a six-filler: 30 | all fours onto a place, orthogonal or not: 450
+ 7 (4,3) |  630 |  840 | 1890 |  630 | [90] | [36]; [60] | grades in a four: [(1, 1, 1, 1), (1, 1, 2, 2)]
+          orthogonal fours of four three-fillers, sum twice a six-filler: 210 | all fours onto a place, orthogonal or not: 1365
+ 7 (5,2) |  630 |  840 | 1890 |  630 | [90] | [36]; [60] | grades in a four: [(1, 1, 1, 1), (1, 1, 2, 2)]
+          orthogonal fours of four three-fillers, sum twice a six-filler: 210 | all fours onto a place, orthogonal or not: 1365
+ 8 (5,3) | 1680 | 2520 | 5460 | 1680 | [210] | [60]; [120] | grades in a four: [(1, 1, 1, 1), (1, 1, 2, 2)]
+          orthogonal fours of four three-fillers, sum twice a six-filler: 840 | all fours onto a place, orthogonal or not: 3360
+Also asked: closed fours among the FILL3 roots of a subset (run 2156's roots), sum twice a place of the subset or any root:
+   m = 3 (3,0): orthogonal with sum twice a place of the m: 0 | orthogonal, twice any root: 0 {} | any: 0
+   m = 4 (4,0): orthogonal with sum twice a place of the m: 0 | orthogonal, twice any root: 0 {} | any: 0
+   m = 5 (5,0): orthogonal with sum twice a place of the m: 30 | orthogonal, twice any root: 30 {(1, 1, 2, 2): 30} | any: 105
+   m = 6 (5,1): orthogonal with sum twice a place of the m: 0 | orthogonal, twice any root: 30 {(1, 1, 1, 1): 30} | any: 75
+   m = 7 (5,2): orthogonal with sum twice a place of the m: 0 | orthogonal, twice any root: 210 {(1, 1, 1, 1): 210} | any: 525
+   m = 8 (5,3): orthogonal with sum twice a place of the m: 0 | orthogonal, twice any root: 840 {(1, 1, 1, 1): 840} | any: 2100
+
+==============================================================================================================
+1d. How many nucleons m places hold: plain counting, and closed fours only
+==============================================================================================================
+kind by grade: three-fillers C(m,3), six-fillers C(m,2). cap = how often a root may be used (1; 2: READING two spin states; 3 = places a root fills, run 2156).
+(i) plain counting: cap x roots of the kind.  (ii) closed fours only: largest number of fours with every root in at most cap of them; 2 of each kind a four.
+   m = 2 cap 1 fours may repeat: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (2, 0): {}
+   m = 2 cap 1 distinct fours: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (2, 0): {}
+   m = 2 cap 2 fours may repeat: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (2, 0): {}
+   m = 2 cap 2 distinct fours: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (2, 0): {}
+   m = 2 cap 3 fours may repeat: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (2, 0): {}
+   m = 2 cap 3 distinct fours: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (2, 0): {}
+   m = 3 cap 1 fours may repeat: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (3, 0): {}
+   m = 3 cap 1 distinct fours: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (3, 0): {}
+   m = 3 cap 2 fours may repeat: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (3, 0): {}
+   m = 3 cap 2 distinct fours: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (3, 0): {}
+   m = 3 cap 3 fours may repeat: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (3, 0): {}
+   m = 3 cap 3 distinct fours: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (3, 0): {}
+   m = 4 cap 1 fours may repeat: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (4, 0): {}
+   m = 4 cap 1 distinct fours: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (4, 0): {}
+   m = 4 cap 2 fours may repeat: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (4, 0): {}
+   m = 4 cap 2 distinct fours: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (4, 0): {}
+   m = 4 cap 3 fours may repeat: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (4, 0): {}
+   m = 4 cap 3 distinct fours: 0 fours (no fours); bound cap C(m,2)/2 = 0; sigma signs of the roots used on class (4, 0): {}
+   m = 5 cap 1 fours may repeat: 4 fours (optimal); bound cap C(m,2)/2 = 5; sigma signs of the roots used on class (5, 0): {'+': 8, '-': 8}
+   m = 5 cap 1 distinct fours: 4 fours (optimal); bound cap C(m,2)/2 = 5; sigma signs of the roots used on class (5, 0): {'+': 8, '-': 8}
+   m = 5 cap 2 fours may repeat: 10 fours (optimal); bound cap C(m,2)/2 = 10; sigma signs of the roots used on class (5, 0): {'+': 20, '-': 20}
+   m = 5 cap 2 distinct fours: 10 fours (optimal); bound cap C(m,2)/2 = 10; sigma signs of the roots used on class (5, 0): {'+': 20, '-': 20}
+   m = 5 cap 3 fours may repeat: 15 fours (optimal); bound cap C(m,2)/2 = 15; sigma signs of the roots used on class (5, 0): {'+': 30, '-': 30}
+   m = 5 cap 3 distinct fours: 15 fours (optimal); bound cap C(m,2)/2 = 15; sigma signs of the roots used on class (5, 0): {'+': 30, '-': 30}
+   m = 6 cap 1 fours may repeat: 7 fours (optimal); bound cap C(m,2)/2 = 7; sigma signs of the roots used on class (5, 1): {'+': 9, '-': 9, '0': 10}
+   m = 6 cap 1 distinct fours: 7 fours (optimal); bound cap C(m,2)/2 = 7; sigma signs of the roots used on class (5, 1): {'+': 9, '-': 9, '0': 10}
+   m = 6 cap 2 fours may repeat: 15 fours (optimal); bound cap C(m,2)/2 = 15; sigma signs of the roots used on class (5, 1): {'+': 14, '-': 20, '0': 26}
+   m = 6 cap 2 distinct fours: 15 fours (optimal); bound cap C(m,2)/2 = 15; sigma signs of the roots used on class (5, 1): {'+': 14, '-': 20, '0': 26}
+   m = 6 cap 3 fours may repeat: 22 fours (optimal); bound cap C(m,2)/2 = 22; sigma signs of the roots used on class (5, 1): {'+': 27, '-': 29, '0': 32}
+   m = 6 cap 3 distinct fours: 22 fours (optimal); bound cap C(m,2)/2 = 22; sigma signs of the roots used on class (5, 1): {'+': 22, '-': 30, '0': 36}
+   m = 7 cap 1 fours may repeat: 10 fours (optimal); bound cap C(m,2)/2 = 10; sigma signs of the roots used on class (5, 2): {'+': 7, '-': 11, '0': 22}
+   m = 7 cap 1 distinct fours: 10 fours (optimal); bound cap C(m,2)/2 = 10; sigma signs of the roots used on class (5, 2): {'+': 7, '-': 11, '0': 22}
+   m = 7 cap 2 fours may repeat: 21 fours (optimal); bound cap C(m,2)/2 = 21; sigma signs of the roots used on class (5, 2): {'+': 16, '-': 26, '0': 42}
+   m = 7 cap 2 distinct fours: 21 fours (optimal); bound cap C(m,2)/2 = 21; sigma signs of the roots used on class (5, 2): {'+': 16, '-': 24, '0': 44}
+   m = 7 cap 3 fours may repeat: 31 fours (optimal); bound cap C(m,2)/2 = 31; sigma signs of the roots used on class (5, 2): {'+': 22, '-': 36, '0': 66}
+   m = 7 cap 3 distinct fours: 31 fours (optimal); bound cap C(m,2)/2 = 31; sigma signs of the roots used on class (5, 2): {'+': 22, '-': 36, '0': 66}
+   m = 8 cap 1 fours may repeat: 14 fours (optimal); bound cap C(m,2)/2 = 14; sigma signs of the roots used on class (5, 3): {'+': 8, '-': 18, '0': 30}
+   m = 8 cap 1 distinct fours: 14 fours (optimal); bound cap C(m,2)/2 = 14; sigma signs of the roots used on class (5, 3): {'+': 8, '-': 18, '0': 30}
+   m = 8 cap 2 fours may repeat: 28 fours (optimal); bound cap C(m,2)/2 = 28; sigma signs of the roots used on class (5, 3): {'+': 17, '-': 39, '0': 56}
+   m = 8 cap 2 distinct fours: 28 fours (optimal); bound cap C(m,2)/2 = 28; sigma signs of the roots used on class (5, 3): {'+': 15, '-': 34, '0': 63}
+   m = 8 cap 3 fours may repeat: 42 fours (optimal); bound cap C(m,2)/2 = 42; sigma signs of the roots used on class (5, 3): {'+': 27, '-': 56, '0': 85}
+   m = 8 cap 3 distinct fours: 42 fours (optimal); bound cap C(m,2)/2 = 42; sigma signs of the roots used on class (5, 3): {'+': 27, '-': 54, '0': 87}
+
+TABLE (of a kind = of each of the two grades; every (a, b) class of an m gives the same numbers, asserted)
+ m | measured | series n=m | series as (A) reads it 2[C(m,3)+m-1] | plain: 3-fillers x1, x2 | 6-fillers x1, x2 | fours once: of a kind | fours twice: of a kind | fours thrice: of a kind
+ 1 |   2 |   2 |   0 | 0, 0 | 0, 0 | - | - | -
+ 2 |   8 |   6 |   2 | 0, 0 | 1, 2 | 0 fours: 0 | 0 (distinct 0): 0 | 0 (distinct 0): 0
+ 3 |  20 |  14 |   6 | 1, 2 | 3, 6 | 0 fours: 0 | 0 (distinct 0): 0 | 0 (distinct 0): 0
+ 4 |  28 |  28 |  14 | 4, 8 | 6, 12 | 0 fours: 0 | 0 (distinct 0): 0 | 0 (distinct 0): 0
+ 5 |  50 |  50 |  28 | 10, 20 | 10, 20 | 4 fours: 8 | 10 (distinct 10): 20 | 15 (distinct 15): 30
+ 6 |  82 |  82 |  50 | 20, 40 | 15, 30 | 7 fours: 14 | 15 (distinct 15): 30 | 22 (distinct 22): 44
+ 7 | 126 | 126 |  82 | 35, 70 | 21, 42 | 10 fours: 20 | 21 (distinct 21): 42 | 31 (distinct 31): 62
+ 8 |   - | 184 | 126 | 56, 112 | 28, 56 | 14 fours: 28 | 28 (distinct 28): 56 | 42 (distinct 42): 84
+values that fall on the series numbers (value, m, count): [(6, 3, '2x 6-fillers'), (6, 4, '6-fillers'), (14, 6, 'fours once'), (28, 6, 'nucleons in fours once (both kinds)'), (28, 8, '6-fillers'), (28, 8, 'fours once')]
+values that fall on the measured numbers (value, m, count): [(8, 4, '2x 3-fillers'), (8, 5, 'fours once'), (20, 5, '2x 3-fillers'), (20, 5, '2x 6-fillers'), (20, 5, 'fours twice'), (20, 6, '3-fillers'), (20, 7, 'fours once'), (28, 6, 'nucleons in fours once (both kinds)'), (28, 8, '6-fillers'), (28, 8, 'fours once')]
+
+==============================================================================================================
+2. The oscillator numbers 2, 8, 20, 40, 70, 112, 168 as counts on places
+==============================================================================================================
+n(n+1)(n+2)/3 - n(n^2+5)/3 = n(n-1) (asserted): the movers within n places are h_i - h_j, i != j: n(n-1).
+ n | named (series) | movers within | together | oscillator | closed under brackets? size of the closure | rank | tower E_k roots (2,4,8,20,40,72,126,240)
+ 1 |   2 |  0 |   2 |   2 | closed:   2 | 1 | 2 || movers + three-fillers within n (with opposites): 0 = osc(n-1), closure 0; + 2n places = 2 = series(n)
+ 2 |   6 |  2 |   8 |   8 | closed:   8 | 3 | 4 || movers + three-fillers within n (with opposites): 2 = osc(n-1), closure 2; + 2n places = 6 = series(n)
+ 3 |  14 |  6 |  20 |  20 | closed:  20 | 4 | 8 || movers + three-fillers within n (with opposites): 8 = osc(n-1), closure 8; + 2n places = 14 = series(n)
+ 4 |  28 | 12 |  40 |  40 | closed:  40 | 5 | 20 || movers + three-fillers within n (with opposites): 20 = osc(n-1), closure 20; + 2n places = 28 = series(n)
+ 5 |  50 | 20 |  70 |  70 | not closed:  72 | 6 | 40 || movers + three-fillers within n (with opposites): 40 = osc(n-1), closure 40; + 2n places = 50 = series(n)
+ 6 |  82 | 30 | 112 | 112 | not closed: 126 | 7 | 72 || movers + three-fillers within n (with opposites): 70 = osc(n-1), closure 72; + 2n places = 82 = series(n)
+ 7 | 126 | 42 | 168 | 168 | not closed: 240 | 8 | 126 || movers + three-fillers within n (with opposites): 112 = osc(n-1), closure 126; + 2n places = 126 = series(n)
+ 8 | 184 | 56 | 240 | 240 | closed: 240 | 8 | 240 || movers + three-fillers within n (with opposites): 168 = osc(n-1), closure 240; + 2n places = 184 = series(n)
+   n = 1: closure has irreducible parts (roots, rank): [(2, 1)]
+   n = 2: closure has irreducible parts (roots, rank): [(2, 1), (6, 2)]
+   n = 3: closure has irreducible parts (roots, rank): [(20, 4)]
+   n = 4: closure has irreducible parts (roots, rank): [(40, 5)]
+   n = 5: closure has irreducible parts (roots, rank): [(72, 6)]
+   n = 6: closure has irreducible parts (roots, rank): [(126, 7)]
+   n = 7: closure has irreducible parts (roots, rank): [(240, 8)]
+   (2,1) = A1; (6,2) = A2; (20,4) = A4; (40,5) = D5; (72,6) = E6; (126,7) = E7; (240,8) = E8.
+   So: roots named within n places WITH the movers within them = n(n+1)(n+2)/3, the oscillator number, for every subset;
+   for n = 1..4 that set is a whole root system: A1, A2 + A1, A4, D5 = the E-series E_(n+1) with 2, 8, 20, 40 roots.
+
+==============================================================================================================
+2b. Other counts looked at for 8 and 20 (where the series has 6 and 14)
+==============================================================================================================
+   n = 2 (all in the five): named 6; named without the places 2; FILL3 0; movers 2; named of grade 1 with opposites 0; named + movers 8
+   n = 3 (all in the five): named 14; named without the places 8; FILL3 16; movers 6; named of grade 1 with opposites 2; named + movers 20
+   n = 4 (all in the five): named 28; named without the places 20; FILL3 20; movers 12; named of grade 1 with opposites 8; named + movers 40
+   n = 5 (all in the five): named 50; named without the places 40; FILL3 20; movers 20; named of grade 1 with opposites 20; named + movers 70
+   2 C(m,3) (three-fillers of m places, twice) = 0, 2, 8, 20, 40, 70, 112 for m = 2..8 = the oscillator number osc(m-2): True
+   so reading (A)'s 2 [C(m,3) + m - 1] is osc(m-2) + 2 (m-1): the oscillator number and the textbook's lowered orbital, on m = n + 1 places.
+   8 and 20 appear as: named + movers at n = 2, 3; three-fillers twice at m = 4, 5; FILL3 = 20 at m = 4, 5, 6;
+   closed fours on five places once a root (4 fours: 8 of a kind) and twice a root (10 fours: 20 of a kind); fours once a root at seven places = 20.
+   five places, every root once, by exhaustion: disjoint pairs of fours 225; the most fours two by two disjoint: 4 (bound 5 NOT attained)
+
+seconds: 8.2

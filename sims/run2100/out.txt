@@ -1,0 +1,41 @@
+=== PRE-RUN PREDICTIONS (run2100) ===
+P1 (Test 1): sc=3/5 with v_H=246.22 GeV predicts all 9 charged masses within ~10% of PDG, Q_L~0.6667; fail if >5% error on m_tau/y_t or >15% on light masses.
+P2 (Test 2): NO neutrino spectrum with m1~1-10 meV, sum(m_nu)~60-80 meV (<120 Planck, near 72 DESI), RGE shifts ratios/angles <0.1%, M_ss_eff~1e14-1e15 GeV.
+P3 (Test 3): SM couplings do not unify at a point; log10(mu12)~13.9, log10(mu13)~14.3, log10(mu23)~17.0; 0p at 1e16 beats mu12/mu13.
+
+=== TEST 1: EXACT sc = 3/5 ZERO-SCALE ABSOLUTE MASSES ===
+sc_fixed = 0.600000 vs sc_yt_norm = 0.599941 (diff +0.010%)
+  m_t  : pred =      172.578 GeV  PDG =       172.57 GeV  err =  +0.005%
+  m_b  : pred =      4.16369 GeV  PDG =        4.183 GeV  err =  -0.462%
+  m_c  : pred =      1.27118 GeV  PDG =        1.273 GeV  err =  -0.143%
+  m_s  : pred =    0.0934068 GeV  PDG =       0.0935 GeV  err =  -0.100%
+  m_d  : pred =   0.00477884 GeV  PDG =       0.0047 GeV  err =  +1.677%
+  m_u  : pred =   0.00214053 GeV  PDG =      0.00216 GeV  err =  -0.902%
+  m_tau: pred =      1763.52 MeV  PDG =      1776.93 MeV  err =  -0.755%
+  m_mu : pred =      104.878 MeV  PDG =      105.658 MeV  err =  -0.739%
+  m_e  : pred =     0.507521 MeV  PDG =     0.510999 MeV  err =  -0.681%
+  Q_L(pole) = 0.666643 (2/3 = 0.666667, dev -0.0035%)
+  v_H(SM) = 246.22 GeV | v_H(pred from m_t, sc=3/5) = 246.208 GeV (-0.005%) | v_H(pred from m_tau, sc=3/5) = 248.093 GeV (+0.761%)
+
+=== TEST 2: NEUTRINO PREDICTION SUITE (10^16 GeV & M_t) ===
+  [10^16 GeV (tree norm dm31)]
+    m = (1.055, 8.702, 50.121) meV | sum = 59.879 meV (<120 Planck, <72 DESI)
+    m1/m3 = 0.02105, m2/m3 = 0.17363, dm2_21 = 7.4619e-5 eV^2 (NuFIT 7.41)
+    m_beta = 8.835 meV | |m_bb| range = [0.776, 4.399] meV (a=0 PDG: 2.327, raw Unu: 2.231)
+    angles = (33.459, 48.137, 8.492) deg, d_PMNS = -79.101 deg, J_PMNS = -3.242730e-02
+    M_ss_eff = 2.755861e+14 GeV
+  [M_t (2L-SM RGE norm dm31)]
+    m = (1.055, 8.702, 50.121) meV | sum = 59.879 meV (<120 Planck, <72 DESI)
+    m1/m3 = 0.02105, m2/m3 = 0.17363, dm2_21 = 7.4618e-5 eV^2 (NuFIT 7.41)
+    m_beta = 8.835 meV | |m_bb| range = [0.776, 4.399] meV (a=0 PDG: 2.327, raw Unu: 2.231)
+    angles = (33.459, 48.136, 8.492) deg, d_PMNS = -79.101 deg, J_PMNS = -3.242674e-02
+    M_ss_eff = 2.755861e+14 GeV
+  10^16 GeV scale matching dm31(M_t): m(1e16) = (1.388, 11.444, 65.910) meV, M_ss_eff = 2.095691e+14 GeV
+
+=== TEST 3: GAUGE CROSSING SCALES ===
+  mu_12 (g1=g2) : log10=13.03171, 1/a=(42.202,42.202,37.360), chi2=582.488, max17=1.1041x, sc=0.667737
+  mu_13 (g1=g3) : log10=14.21420, 1/a=(40.413,43.559,40.413), chi2=190.551, max17=1.0569x, sc=0.638877
+  mu_ref (1e16) : log10=16.00000, 1/a=(37.712,45.610,45.021), chi2=  7.376, max17=1.0178x, sc=0.599941
+  mu_23 (g2=g3) : log10=16.41210, 1/a=(37.089,46.084,46.084), chi2= 16.797, max17=1.0181x, sc=0.591629
+
+Runtime: 1.17s

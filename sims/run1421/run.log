@@ -1,0 +1,588 @@
+2 {
+ "cases": 32,
+ "wires_a_port": 8,
+ "port_counts_are_2T_0__T_pmT__0_0": true,
+ "sorted_port_is_a_thermometer": true,
+ "nor_gates_in_one_port_comparator": 140,
+ "comparator_at_balance_shares_of_starts": {
+  "both open": {
+   "bright fires": "1/4",
+   "dark fires": "0",
+   "bright and not dark": "1/4",
+   "exactly one of the two": "1/4",
+   "both": "0"
+  },
+  "path 1 shut": {
+   "bright fires": "1/4",
+   "dark fires": "1/4",
+   "bright and not dark": "1/4",
+   "exactly one of the two": "1/2",
+   "both": "0"
+  },
+  "path 2 shut": {
+   "bright fires": "1/4",
+   "dark fires": "1/4",
+   "bright and not dark": "0",
+   "exactly one of the two": "0",
+   "both": "1/4"
+  },
+  "both shut": {
+   "bright fires": "0",
+   "dark fires": "0",
+   "bright and not dark": "0",
+   "exactly one of the two": "0",
+   "both": "0"
+  }
+ },
+ "predicted_P(T>0)": "1/4",
+ "one_wire_noughts_times_2_is_m_plus_c": true,
+ "one_wire_nought_share_over_all_starts": {
+  "both open": {
+   "bright": "1/2",
+   "dark": "1/2"
+  },
+  "path 1 shut": {
+   "bright": "1/2",
+   "dark": "1/2"
+  },
+  "path 2 shut": {
+   "bright": "1/2",
+   "dark": "1/2"
+  },
+  "both shut": {
+   "bright": "1/2",
+   "dark": "1/2"
+  }
+ },
+ "nor_gates_in_one_port_grid": 256,
+ "agreements_times_2_is_m2_plus_c2": true,
+ "distinct_pairs_agree_minus_differ_is_(c2-m)/2": true,
+ "one_meeting_agreement_share_over_all_starts": {
+  "both open": {
+   "bright": "9/16",
+   "dark": "1/2"
+  },
+  "path 1 shut": {
+   "bright": "33/64",
+   "dark": "33/64"
+  },
+  "path 2 shut": {
+   "bright": "33/64",
+   "dark": "33/64"
+  },
+  "both shut": {
+   "bright": "1/2",
+   "dark": "1/2"
+  }
+ },
+ "predicted_shares": {
+  "bright both open": "9/16",
+  "one open, each": "33/64",
+  "dark both open": "1/2"
+ },
+ "agreements_minus_differences_by_source_count": {
+  "-2": {
+   "both open": {
+    "bright": [
+     16
+    ],
+    "dark": [
+     0
+    ]
+   },
+   "path 2 shut": {
+    "bright": [
+     4
+    ],
+    "dark": [
+     4
+    ]
+   }
+  },
+  "0": {
+   "both open": {
+    "bright": [
+     0
+    ],
+    "dark": [
+     0
+    ]
+   },
+   "path 2 shut": {
+    "bright": [
+     0
+    ],
+    "dark": [
+     0
+    ]
+   }
+  },
+  "2": {
+   "both open": {
+    "bright": [
+     16
+    ],
+    "dark": [
+     0
+    ]
+   },
+   "path 2 shut": {
+    "bright": [
+     4
+    ],
+    "dark": [
+     4
+    ]
+   }
+  }
+ },
+ "cross_pairs": 32,
+ "every_cross_pair_marks_exactly_one_port": true,
+ "every_own_path_pair_marks_both_ports_or_neither": true,
+ "cross_bright_agreements_times_2_is_cross_plus_2T1T2": true,
+ "cross_only_bright_share_over_all_starts": {
+  "both open": "9/16",
+  "path 1 shut": "1/2",
+  "path 2 shut": "1/2",
+  "both shut": "1/2"
+ },
+ "cross_only_bright_share_full_source_both_open": "5/8",
+ "first_run_fold_lights_(M-c2)/2_places": true,
+ "net_agreement_places_are_c2_over_2_for_every_start": true,
+ "net_agreements_fill_the_first_c2_over_2_places_(places checked: 0,1,3,4,M/8,M/4,M/2-1)": true,
+ "nor_gates_in_one_port_net_agreement_stage": 10144,
+ "dark_net_agreements_both_open_all_nought": true,
+ "one_open_ports_equal_and_a_quarter_of_both_open_bright": true,
+ "one_open_same_address_lights_both_ports_or_neither": true,
+ "heat_is_3m2_minus_z2": true,
+ "total_nor_gates_built": 21089,
+ "seconds": 0.0
+}
+4 {
+ "cases": 256,
+ "wires_a_port": 16,
+ "port_counts_are_2T_0__T_pmT__0_0": true,
+ "sorted_port_is_a_thermometer": true,
+ "nor_gates_in_one_port_comparator": 600,
+ "comparator_at_balance_shares_of_starts": {
+  "both open": {
+   "bright fires": "5/16",
+   "dark fires": "0",
+   "bright and not dark": "5/16",
+   "exactly one of the two": "5/16",
+   "both": "0"
+  },
+  "path 1 shut": {
+   "bright fires": "5/16",
+   "dark fires": "5/16",
+   "bright and not dark": "5/16",
+   "exactly one of the two": "5/8",
+   "both": "0"
+  },
+  "path 2 shut": {
+   "bright fires": "5/16",
+   "dark fires": "5/16",
+   "bright and not dark": "0",
+   "exactly one of the two": "0",
+   "both": "5/16"
+  },
+  "both shut": {
+   "bright fires": "0",
+   "dark fires": "0",
+   "bright and not dark": "0",
+   "exactly one of the two": "0",
+   "both": "0"
+  }
+ },
+ "predicted_P(T>0)": "5/16",
+ "one_wire_noughts_times_2_is_m_plus_c": true,
+ "one_wire_nought_share_over_all_starts": {
+  "both open": {
+   "bright": "1/2",
+   "dark": "1/2"
+  },
+  "path 1 shut": {
+   "bright": "1/2",
+   "dark": "1/2"
+  },
+  "path 2 shut": {
+   "bright": "1/2",
+   "dark": "1/2"
+  },
+  "both shut": {
+   "bright": "1/2",
+   "dark": "1/2"
+  }
+ },
+ "nor_gates_in_one_port_grid": 1024,
+ "agreements_times_2_is_m2_plus_c2": true,
+ "distinct_pairs_agree_minus_differ_is_(c2-m)/2": true,
+ "one_meeting_agreement_share_over_all_starts": {
+  "both open": {
+   "bright": "17/32",
+   "dark": "1/2"
+  },
+  "path 1 shut": {
+   "bright": "65/128",
+   "dark": "65/128"
+  },
+  "path 2 shut": {
+   "bright": "65/128",
+   "dark": "65/128"
+  },
+  "both shut": {
+   "bright": "1/2",
+   "dark": "1/2"
+  }
+ },
+ "predicted_shares": {
+  "bright both open": "17/32",
+  "one open, each": "65/128",
+  "dark both open": "1/2"
+ },
+ "agreements_minus_differences_by_source_count": {
+  "-4": {
+   "both open": {
+    "bright": [
+     64
+    ],
+    "dark": [
+     0
+    ]
+   },
+   "path 2 shut": {
+    "bright": [
+     16
+    ],
+    "dark": [
+     16
+    ]
+   }
+  },
+  "-2": {
+   "both open": {
+    "bright": [
+     16
+    ],
+    "dark": [
+     0
+    ]
+   },
+   "path 2 shut": {
+    "bright": [
+     4
+    ],
+    "dark": [
+     4
+    ]
+   }
+  },
+  "0": {
+   "both open": {
+    "bright": [
+     0
+    ],
+    "dark": [
+     0
+    ]
+   },
+   "path 2 shut": {
+    "bright": [
+     0
+    ],
+    "dark": [
+     0
+    ]
+   }
+  },
+  "2": {
+   "both open": {
+    "bright": [
+     16
+    ],
+    "dark": [
+     0
+    ]
+   },
+   "path 2 shut": {
+    "bright": [
+     4
+    ],
+    "dark": [
+     4
+    ]
+   }
+  },
+  "4": {
+   "both open": {
+    "bright": [
+     64
+    ],
+    "dark": [
+     0
+    ]
+   },
+   "path 2 shut": {
+    "bright": [
+     16
+    ],
+    "dark": [
+     16
+    ]
+   }
+  }
+ },
+ "cross_pairs": 128,
+ "every_cross_pair_marks_exactly_one_port": true,
+ "every_own_path_pair_marks_both_ports_or_neither": true,
+ "cross_bright_agreements_times_2_is_cross_plus_2T1T2": true,
+ "cross_only_bright_share_over_all_starts": {
+  "both open": "17/32",
+  "path 1 shut": "1/2",
+  "path 2 shut": "1/2",
+  "both shut": "1/2"
+ },
+ "cross_only_bright_share_full_source_both_open": "5/8",
+ "first_run_fold_lights_(M-c2)/2_places": true,
+ "net_agreement_places_are_c2_over_2_for_every_start": true,
+ "net_agreements_fill_the_first_c2_over_2_places_(places checked: 0,1,3,4,M/8,M/4,M/2-1)": true,
+ "nor_gates_in_one_port_net_agreement_stage": 163456,
+ "dark_net_agreements_both_open_all_nought": true,
+ "one_open_ports_equal_and_a_quarter_of_both_open_bright": true,
+ "one_open_same_address_lights_both_ports_or_neither": true,
+ "heat_is_3m2_minus_z2": true,
+ "total_nor_gates_built": 330178,
+ "seconds": 0.1
+}
+6 {
+ "cases": 2048,
+ "wires_a_port": 24,
+ "port_counts_are_2T_0__T_pmT__0_0": true,
+ "sorted_port_is_a_thermometer": true,
+ "nor_gates_in_one_port_comparator": 1380,
+ "comparator_at_balance_shares_of_starts": {
+  "both open": {
+   "bright fires": "11/32",
+   "dark fires": "0",
+   "bright and not dark": "11/32",
+   "exactly one of the two": "11/32",
+   "both": "0"
+  },
+  "path 1 shut": {
+   "bright fires": "11/32",
+   "dark fires": "11/32",
+   "bright and not dark": "11/32",
+   "exactly one of the two": "11/16",
+   "both": "0"
+  },
+  "path 2 shut": {
+   "bright fires": "11/32",
+   "dark fires": "11/32",
+   "bright and not dark": "0",
+   "exactly one of the two": "0",
+   "both": "11/32"
+  },
+  "both shut": {
+   "bright fires": "0",
+   "dark fires": "0",
+   "bright and not dark": "0",
+   "exactly one of the two": "0",
+   "both": "0"
+  }
+ },
+ "predicted_P(T>0)": "11/32",
+ "one_wire_noughts_times_2_is_m_plus_c": true,
+ "one_wire_nought_share_over_all_starts": {
+  "both open": {
+   "bright": "1/2",
+   "dark": "1/2"
+  },
+  "path 1 shut": {
+   "bright": "1/2",
+   "dark": "1/2"
+  },
+  "path 2 shut": {
+   "bright": "1/2",
+   "dark": "1/2"
+  },
+  "both shut": {
+   "bright": "1/2",
+   "dark": "1/2"
+  }
+ },
+ "nor_gates_in_one_port_grid": 2304,
+ "agreements_times_2_is_m2_plus_c2": true,
+ "distinct_pairs_agree_minus_differ_is_(c2-m)/2": true,
+ "one_meeting_agreement_share_over_all_starts": {
+  "both open": {
+   "bright": "25/48",
+   "dark": "1/2"
+  },
+  "path 1 shut": {
+   "bright": "97/192",
+   "dark": "97/192"
+  },
+  "path 2 shut": {
+   "bright": "97/192",
+   "dark": "97/192"
+  },
+  "both shut": {
+   "bright": "1/2",
+   "dark": "1/2"
+  }
+ },
+ "predicted_shares": {
+  "bright both open": "25/48",
+  "one open, each": "97/192",
+  "dark both open": "1/2"
+ },
+ "agreements_minus_differences_by_source_count": {
+  "-6": {
+   "both open": {
+    "bright": [
+     144
+    ],
+    "dark": [
+     0
+    ]
+   },
+   "path 2 shut": {
+    "bright": [
+     36
+    ],
+    "dark": [
+     36
+    ]
+   }
+  },
+  "-4": {
+   "both open": {
+    "bright": [
+     64
+    ],
+    "dark": [
+     0
+    ]
+   },
+   "path 2 shut": {
+    "bright": [
+     16
+    ],
+    "dark": [
+     16
+    ]
+   }
+  },
+  "-2": {
+   "both open": {
+    "bright": [
+     16
+    ],
+    "dark": [
+     0
+    ]
+   },
+   "path 2 shut": {
+    "bright": [
+     4
+    ],
+    "dark": [
+     4
+    ]
+   }
+  },
+  "0": {
+   "both open": {
+    "bright": [
+     0
+    ],
+    "dark": [
+     0
+    ]
+   },
+   "path 2 shut": {
+    "bright": [
+     0
+    ],
+    "dark": [
+     0
+    ]
+   }
+  },
+  "2": {
+   "both open": {
+    "bright": [
+     16
+    ],
+    "dark": [
+     0
+    ]
+   },
+   "path 2 shut": {
+    "bright": [
+     4
+    ],
+    "dark": [
+     4
+    ]
+   }
+  },
+  "4": {
+   "both open": {
+    "bright": [
+     64
+    ],
+    "dark": [
+     0
+    ]
+   },
+   "path 2 shut": {
+    "bright": [
+     16
+    ],
+    "dark": [
+     16
+    ]
+   }
+  },
+  "6": {
+   "both open": {
+    "bright": [
+     144
+    ],
+    "dark": [
+     0
+    ]
+   },
+   "path 2 shut": {
+    "bright": [
+     36
+    ],
+    "dark": [
+     36
+    ]
+   }
+  }
+ },
+ "cross_pairs": 288,
+ "every_cross_pair_marks_exactly_one_port": true,
+ "every_own_path_pair_marks_both_ports_or_neither": true,
+ "cross_bright_agreements_times_2_is_cross_plus_2T1T2": true,
+ "cross_only_bright_share_over_all_starts": {
+  "both open": "25/48",
+  "path 1 shut": "1/2",
+  "path 2 shut": "1/2",
+  "both shut": "1/2"
+ },
+ "cross_only_bright_share_full_source_both_open": "5/8",
+ "first_run_fold_lights_(M-c2)/2_places": true,
+ "net_agreement_places_are_c2_over_2_for_every_start": true,
+ "net_agreements_fill_the_first_c2_over_2_places_(places checked: 0,1,3,4,M/8,M/4,M/2-1)": true,
+ "nor_gates_in_one_port_net_agreement_stage": 828576,
+ "dark_net_agreements_both_open_all_nought": true,
+ "one_open_ports_equal_and_a_quarter_of_both_open_bright": true,
+ "one_open_same_address_lights_both_ports_or_neither": true,
+ "heat_is_3m2_minus_z2": true,
+ "total_nor_gates_built": 1664547,
+ "seconds": 0.4
+}

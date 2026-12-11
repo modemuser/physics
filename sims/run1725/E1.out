@@ -1,0 +1,17 @@
+(i) two same-helicity quanta, |k|=0.2 each, angle alpha between them (rotated about y from z). c=1/2: M^2 = w^2 - |K|^2/4; ref |k1||k2| sin^2(alpha/2)
+  alpha=  0: M^2=0.000e+00 (ref 0.000e+00)  trace weight 0.0000  longitudinal weight 0.0000  phase vel/c 1.0000  v_signal(=|K|/2w)/c 1.0000
+  alpha=  1: M^2=2.965e-06 (ref 3.046e-06)  trace weight 0.0000  longitudinal weight 0.0000  phase vel/c 1.0000  v_signal(=|K|/2w)/c 1.0000
+  alpha=  5: M^2=7.409e-05 (ref 7.611e-05)  trace weight 0.0000  longitudinal weight 0.0000  phase vel/c 1.0009  v_signal(=|K|/2w)/c 0.9991
+  alpha= 15: M^2=6.648e-04 (ref 6.815e-04)  trace weight 0.0001  longitudinal weight 0.0001  phase vel/c 1.0084  v_signal(=|K|/2w)/c 0.9917
+  alpha= 30: M^2=2.629e-03 (ref 2.679e-03)  trace weight 0.0016  longitudinal weight 0.0012  phase vel/c 1.0346  v_signal(=|K|/2w)/c 0.9665
+  alpha= 60: M^2=9.950e-03 (ref 1.000e-02)  trace weight 0.0267  longitudinal weight 0.0201  phase vel/c 1.1540  v_signal(=|K|/2w)/c 0.8666
+  alpha= 90: M^2=2.000e-02 (ref 2.000e-02)  trace weight 0.1333  longitudinal weight 0.1000  phase vel/c 1.4142  v_signal(=|K|/2w)/c 0.7071
+  alpha=150: M^2=3.727e-02 (ref 3.732e-02)  trace weight 0.5780  longitudinal weight 0.4335  phase vel/c 3.8613  v_signal(=|K|/2w)/c 0.2590
+  alpha=179: M^2=4.000e-02 (ref 4.000e-02)  trace weight 0.6666  longitudinal weight 0.4999  phase vel/c 114.5929  v_signal(=|K|/2w)/c 0.0087
+  alpha=180: M^2=4.000e-02 (ref 4.000e-02)  trace weight 0.6667  longitudinal weight nan  phase vel/c inf  v_signal(=|K|/2w)/c 0.0000
+(ii a) arbitrary 5-mode tensor-wave target vs best product-of-light with 3 light modes: unreachable fraction of |target|^2: mean 0.187, min 0.032, max 0.391 (40 random targets)
+(ii b) two beams crossing at right angles (k=0.39 each, one along z, one along x), t=0 at full overlap: |cross|/|h1+h2| = 1.118 ; |h_total - h1 - h2|/|h_total| = 0.743
+      trace weight of the cross term 0.365 (of h1 and h2 each: 1.6e-04)
+      eps=1.00: |cross|/|h1+h2| = 1.118 (same: both quadratic)
+      eps=0.10: |cross|/|h1+h2| = 1.118 (same: both quadratic)
+      eps=0.01: |cross|/|h1+h2| = 1.118 (same: both quadratic)

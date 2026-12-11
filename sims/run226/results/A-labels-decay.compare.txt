@@ -1,0 +1,28 @@
+<local-path>:76: RuntimeWarning: invalid value encountered in divide
+  sin = rc / r
+== A-labels-decay  R=32 a=6.0 steps=40000
+  M  mc 12.8633 ± 0.0188   exact 12.8435
+  U per-cell pull: {'mean': 0.042356098066509036, 'rms': 1.126175120820518, 'n': 136140}
+  loop s= 2: tot mc +0.0124 ± 0.0185 exact +0.00e+00 | tick mc -0.0008 ± 0.0005 exact +0.00e+00
+  loop s= 3: tot mc -0.0022 ± 0.0329 exact +0.00e+00 | tick mc -0.0001 ± 0.0016 exact +0.00e+00
+  loop s= 4: tot mc +0.0224 ± 0.0369 exact +0.00e+00 | tick mc +0.0007 ± 0.0036 exact +0.00e+00
+  loop s= 5: tot mc +0.0039 ± 0.0340 exact +0.00e+00 | tick mc -0.0080 ± 0.0070 exact +6.94e-18
+  loop s= 6: tot mc -0.0255 ± 0.0489 exact +0.00e+00 | tick mc +0.0100 ± 0.0131 exact +0.00e+00
+  loop s= 7: tot mc -0.0286 ± 0.0390 exact +0.00e+00 | tick mc -0.0125 ± 0.0176 exact +0.00e+00
+  loop s= 8: tot mc -0.0475 ± 0.0605 exact +0.00e+00 | tick mc -0.0145 ± 0.0203 exact +0.00e+00
+  loop s= 9: tot mc -0.0545 ± 0.0352 exact +0.00e+00 | tick mc -0.0069 ± 0.0226 exact +0.00e+00
+  loop s=10: tot mc -0.0608 ± 0.0390 exact +0.00e+00 | tick mc -0.0490 ± 0.0188 exact +0.00e+00
+  loop s=11: tot mc -0.0192 ± 0.0686 exact +0.00e+00 | tick mc +0.0139 ± 0.0298 exact +0.00e+00
+  loop s=12: tot mc -0.0325 ± 0.0501 exact +0.00e+00 | tick mc +0.0223 ± 0.0322 exact +0.00e+00
+  loop s=13: tot mc -0.0474 ± 0.0581 exact +0.00e+00 | tick mc -0.0320 ± 0.0409 exact +0.00e+00
+  loop s=14: tot mc +0.0550 ± 0.0779 exact +0.00e+00 | tick mc -0.0017 ± 0.0452 exact +0.00e+00
+  loop s=15: tot mc +0.0357 ± 0.0828 exact +0.00e+00 | tick mc -0.0113 ± 0.0450 exact +0.00e+00
+  loop s=16: tot mc -0.1591 ± 0.0294 exact +0.00e+00 | tick mc -0.0784 ± 0.0304 exact +0.00e+00
+  loop s=17: tot mc +0.1496 ± 0.0710 exact +0.00e+00 | tick mc +0.0299 ± 0.0482 exact +0.00e+00
+  loop s=18: tot mc +0.0007 ± 0.0882 exact +0.00e+00 | tick mc -0.0304 ± 0.0419 exact +0.00e+00
+  loop s=19: tot mc -0.1088 ± 0.0515 exact +0.00e+00 | tick mc -0.0991 ± 0.0371 exact +0.00e+00
+  loop s=20: tot mc -0.0156 ± 0.0790 exact +0.00e+00 | tick mc -0.0365 ± 0.0549 exact +0.00e+00
+  loop s=21: tot mc +0.0661 ± 0.1013 exact +0.00e+00 | tick mc +0.0547 ± 0.0584 exact +0.00e+00
+  J  mc 7.0083 ± 0.0210   exact 7.0553
+  J/M mc 0.5448 ± 0.0020  source(mc conv) 1.6462  exact 0.5493 / 1.6452
+  W_phi per-cell pull: {'mean': -0.3016277560245007, 'rms': 1.94143116192525, 'n': 130332}

@@ -1,0 +1,8 @@
+{
+  "guide_only": true,
+  "measured_from_memory": -0.47,
+  "k1_R": 0.5,
+  "H_formula": "c*omega**b*p*(1 - omega)**(a - 1)",
+  "R_formula": "(b - omega*(a - 1)/(1 - omega))/p",
+  "natural_decel_then_accel_exists": false
+}

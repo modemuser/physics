@@ -1,0 +1,231 @@
+{
+  "canonical_cut_a_of_lam": [
+    "lam - m5",
+    "lam - m6",
+    "lam - m7",
+    "lam - m8"
+  ],
+  "canonical_dx": [
+    "-m5/2 - m6/2 + m7/2 + m8/2",
+    "-m5/2 + m6/2 - m7/2 + m8/2",
+    "-m5/2 + m6/2 + m7/2 - m8/2"
+  ],
+  "canonical_dt": "-m5 - m6 - m7 - m8",
+  "d_sq_exact": "(3*m5**2 - 2*m5*m6 - 2*m5*m7 - 2*m5*m8 + 3*m6**2 - 2*m6*m7 - 2*m6*m8 + 3*m7**2 - 2*m7*m8 + 3*m8**2)/4",
+  "d_sq_centered_verified": true,
+  "all_24_perms_same_d_sq_and_dt": true,
+  "sample_perms": [
+    {
+      "perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "a_at_lam0": [
+        "-m5",
+        "-m6",
+        "-m7",
+        "-m8"
+      ]
+    },
+    {
+      "perm": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "a_at_lam0": [
+        "-m5",
+        "-m6",
+        "-m8",
+        "-m7"
+      ]
+    },
+    {
+      "perm": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "a_at_lam0": [
+        "-m5",
+        "-m7",
+        "-m6",
+        "-m8"
+      ]
+    },
+    {
+      "perm": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "a_at_lam0": [
+        "-m5",
+        "-m8",
+        "-m6",
+        "-m7"
+      ]
+    }
+  ],
+  "bcc_missing_same_parity": [],
+  "bcc_wrong_parity_hit": [],
+  "explicit_preimage_m5_0": {
+    "m": [
+      "0",
+      "Y/2 + Z/2",
+      "X/2 + Z/2",
+      "X/2 + Y/2"
+    ],
+    "dt": "-(X + Y + Z)"
+  },
+  "diagonal_kernel_verified": true,
+  "radial_table_box_M12": [
+    {
+      "R_d": 0.5,
+      "N_4D_in_box": 25,
+      "N_BCC_sites_in_box": 1,
+      "N_BCC_over_R_d_cubed": 8.0
+    },
+    {
+      "R_d": 1.0,
+      "N_4D_in_box": 361,
+      "N_BCC_sites_in_box": 15,
+      "N_BCC_over_R_d_cubed": 15.0
+    },
+    {
+      "R_d": 1.5,
+      "N_4D_in_box": 637,
+      "N_BCC_sites_in_box": 27,
+      "N_BCC_over_R_d_cubed": 8.0
+    },
+    {
+      "R_d": 2.0,
+      "N_4D_in_box": 1511,
+      "N_BCC_sites_in_box": 65,
+      "N_BCC_over_R_d_cubed": 8.125
+    },
+    {
+      "R_d": 2.5,
+      "N_4D_in_box": 3095,
+      "N_BCC_sites_in_box": 137,
+      "N_BCC_over_R_d_cubed": 8.768
+    },
+    {
+      "R_d": 3.0,
+      "N_4D_in_box": 5695,
+      "N_BCC_sites_in_box": 259,
+      "N_BCC_over_R_d_cubed": 9.5926
+    },
+    {
+      "R_d": 4.0,
+      "N_4D_in_box": 11365,
+      "N_BCC_sites_in_box": 537,
+      "N_BCC_over_R_d_cubed": 8.3906
+    },
+    {
+      "R_d": 5.0,
+      "N_4D_in_box": 21521,
+      "N_BCC_sites_in_box": 1067,
+      "N_BCC_over_R_d_cubed": 8.536
+    },
+    {
+      "R_d": 6.0,
+      "N_4D_in_box": 35239,
+      "N_BCC_sites_in_box": 1837,
+      "N_BCC_over_R_d_cubed": 8.5046
+    }
+  ],
+  "ball_R10_cumulative": [
+    {
+      "R_d": 1.0,
+      "N_4D_in_ball_R10": 151
+    },
+    {
+      "R_d": 2.0,
+      "N_4D_in_ball_R10": 633
+    },
+    {
+      "R_d": 3.0,
+      "N_4D_in_ball_R10": 2537
+    },
+    {
+      "R_d": 4.0,
+      "N_4D_in_ball_R10": 5087
+    },
+    {
+      "R_d": 5.0,
+      "N_4D_in_ball_R10": 9851
+    },
+    {
+      "R_d": 6.0,
+      "N_4D_in_ball_R10": 16293
+    },
+    {
+      "R_d": 8.0,
+      "N_4D_in_ball_R10": 33459
+    },
+    {
+      "R_d": 10.0,
+      "N_4D_in_ball_R10": 49689
+    }
+  ],
+  "ray_laws": [
+    {
+      "ray": "diagonal (1,1,1,1)",
+      "dx_half": [
+        0,
+        0,
+        0
+      ],
+      "d_per_k": "0",
+      "dt_per_k": -4
+    },
+    {
+      "ray": "single link (1,0,0,0)",
+      "dx_half": [
+        -1,
+        -1,
+        -1
+      ],
+      "d_per_k": "sqrt(3)/2",
+      "dt_per_k": -1
+    },
+    {
+      "ray": "pair (1,-1,0,0)",
+      "dx_half": [
+        0,
+        -2,
+        -2
+      ],
+      "d_per_k": "sqrt(2)",
+      "dt_per_k": 0
+    },
+    {
+      "ray": "triple (1,1,1,-3)",
+      "dx_half": [
+        -4,
+        -4,
+        4
+      ],
+      "d_per_k": "2*sqrt(3)",
+      "dt_per_k": 0
+    }
+  ],
+  "first_nonzero_BCC_shells_4d2": [
+    3,
+    4,
+    8,
+    11,
+    12,
+    16,
+    19,
+    20,
+    24,
+    27
+  ]
+}

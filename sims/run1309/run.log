@@ -1,0 +1,395 @@
+{
+ "A0_d602": {
+  "0": 0.0,
+  "doubler(pi/2)^3": 0.5,
+  "(pi,0,0)": 1.0,
+  "(-pi/2)^3": 0.5
+ },
+ "A0_bound_602": {
+  "0.1": {
+   "particle": true,
+   "doubler_W=1": false
+  },
+  "0.5": {
+   "particle": true,
+   "doubler_W=1": false
+  },
+  "0.9": {
+   "particle": true,
+   "doubler_W=1": false
+  },
+  "1.5": {
+   "particle": true,
+   "doubler_W=1": false
+  }
+ },
+ "A1_counts_table": {
+  "share_sin2": {
+   "0": 0.0,
+   "doubler(pi/2)^3": 0.49999999999999994,
+   "(pi,0,0)": 1.0,
+   "(-pi/2)^3": 0.49999999999999994,
+   "local_exponent_a_in_f~|k|^a (k=0.004..0.008)": 1.999988458432543,
+   "f(k=0.02 axis)": 9.99966667111108e-05
+  },
+  "bits_halfduty": {
+   "0": 0.0,
+   "doubler(pi/2)^3": 0.5,
+   "(pi,0,0)": 1.0,
+   "(-pi/2)^3": 0.5,
+   "local_exponent_a_in_f~|k|^a (k=0.004..0.008)": 1.0,
+   "f(k=0.02 axis)": 0.0063661977236758194
+  },
+  "bits_duty_1/3": {
+   "0": 0.0,
+   "doubler(pi/2)^3": 0.5,
+   "(pi,0,0)": 0.6666666666666666,
+   "(-pi/2)^3": 0.5,
+   "local_exponent_a_in_f~|k|^a (k=0.004..0.008)": 1.0,
+   "f(k=0.02 axis)": 0.0063661977236758194
+  },
+  "NOR_heat_bits": {
+   "0": 0.0,
+   "doubler(pi/2)^3": 1.188721875540867,
+   "(pi,0,0)": 1.0,
+   "(-pi/2)^3": 1.188721875540867,
+   "local_exponent_a_in_f~|k|^a (k=0.004..0.008)": 0.8602376746199887,
+   "f(k=0.02 axis)": 0.05562807517387669
+  }
+ },
+ "A1_cubic_net_bits_corners": {
+  "(pi,0,0)": 0.3333333333333333,
+  "(pi,pi,0)": 0.6666666666666666,
+  "(pi,pi,pi)": 1.0,
+  "0": 0.0
+ },
+ "A1_cubic_net_share_corners": {
+  "(pi,0,0)": 0.3333333333333333,
+  "(pi,pi,0)": 0.6666666666666666,
+  "(pi,pi,pi)": 1.0
+ },
+ "A2_box_count": {
+  "(0, 0, 0)": {
+   "literal_bit_count": 0.0,
+   "formula_bits": 0.0,
+   "formula_share": 0.0
+  },
+  "(12, 12, 12)": {
+   "literal_bit_count": 0.5,
+   "formula_bits": 0.5,
+   "formula_share": 0.49999999999999994
+  },
+  "(24, 0, 0)": {
+   "literal_bit_count": 1.0,
+   "formula_bits": 1.0,
+   "formula_share": 1.0
+  },
+  "(4, 0, 0)": {
+   "literal_bit_count": 0.1666666666666666,
+   "formula_bits": 0.16666666666666663,
+   "formula_share": 0.06698729810778066
+  },
+  "(8, 0, 0)": {
+   "literal_bit_count": 0.3333333333333332,
+   "formula_bits": 0.33333333333333326,
+   "formula_share": 0.24999999999999994
+  },
+  "(16, 0, 0)": {
+   "literal_bit_count": 0.6666666666666664,
+   "formula_bits": 0.6666666666666665,
+   "formula_share": 0.7499999999999999
+  },
+  "(5, 7, 11)": {
+   "literal_bit_count": 0.4791666666666665,
+   "formula_bits": 0.47916666666666663,
+   "formula_share": 0.4684803449818702
+  },
+  "(6, 6, 6)": {
+   "literal_bit_count": 0.375,
+   "formula_bits": 0.375,
+   "formula_share": 0.32322330470336313
+  }
+ },
+ "A3_particle_law_deviation_m0.1": {
+  "share_sin2": {
+   "0.01": 0.00024752299603735347,
+   "0.02": 0.000961524882813922,
+   "0.05": 0.005002066575923935,
+   "0.1": 0.012566616656399071
+  },
+  "bits_halfduty": {
+   "0.01": 0.03152064480867985,
+   "0.02": 0.061284056180571485,
+   "0.05": 0.12912007584468135,
+   "0.1": 0.17003011841788054
+  },
+  "bits_duty_1/3": {
+   "0.01": 0.03152064480867985,
+   "0.02": 0.061284056180571485,
+   "0.05": 0.12912007584468135,
+   "0.1": 0.17003011841788054
+  },
+  "NOR_heat_bits": {
+   "0.01": 0.1291631009664621,
+   "0.02": 0.22580952424858813,
+   "0.05": 0.4112089221397229,
+   "0.1": 0.49263197951660587
+  }
+ },
+ "A3_note": "c = 0.5/f(doubler): the coefficient that gives every count the same doubler value 1/2 is an extra put-in for the heat and the duty-1/3 counts",
+ "A4_triangle_scan": {
+  "theta grid points": 20001,
+  "share sin^2: D(2t) > 2 D(t) at": 10000,
+  "largest theta violating": 1.570689252162217,
+  "bits |t|/pi: violations": 0
+ },
+ "A4_LP_ring12": {
+  "patterns": 4096,
+  "target D(a)=sin^2(pi a/12), a=1..6": [
+   0.067,
+   0.25,
+   0.5,
+   0.75,
+   0.933,
+   1.0
+  ],
+  "best max deviation over all mixtures of all patterns": 0.099679368558886,
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+ },
+ "A4_LP_ring12_triangle_target": {
+  "target |t|/pi": [
+   0.1667,
+   0.3333,
+   0.5,
+   0.6667,
+   0.8333,
+   1.0
+  ],
+  "best max deviation": 0.0
+ },
+ "B_quaternion_pair_orbit_dim": {
+  "x0 = 1 (unit)": 3,
+  "x0 = 0.3+0.2i-0.5j+0.1k": 3,
+  "x0 = 0 (no lock)": 0,
+  "generators": 6,
+  "stabiliser dim of x0=1 (6 - rank)": 3
+ },
+ "B_SUn_x_SUn_orbit_dim": {
+  "2": {
+   "orbit(=Goldstones)": 3,
+   "generators": 6
+  },
+  "3": {
+   "orbit(=Goldstones)": 8,
+   "generators": 16
+  },
+  "4": {
+   "orbit(=Goldstones)": 15,
+   "generators": 30
+  }
+ },
+ "C_cube_roots_sum": 3.3306690738754696e-16,
+ "C_unit_sum_zero_scan": {
+  "grid_pairs": 12960000,
+  "solutions (deg)": [
+   [
+    119.9,
+    239.9
+   ],
+   [
+    119.9,
+    240.0
+   ],
+   [
+    120.0,
+    239.9
+   ],
+   [
+    120.0,
+    240.0
+   ],
+   [
+    120.0,
+    240.1
+   ],
+   [
+    120.1,
+    240.0
+   ],
+   [
+    120.1,
+    240.1
+   ],
+   [
+    239.9,
+    119.9
+   ],
+   [
+    239.9,
+    120.0
+   ],
+   [
+    240.0,
+    119.9
+   ],
+   [
+    240.0,
+    120.0
+   ],
+   [
+    240.0,
+    120.1
+   ],
+   [
+    240.1,
+    120.0
+   ],
+   [
+    240.1,
+    120.1
+   ]
+  ]
+ },
+ "C_baryon_singlet_entropy": {
+  "one strand": 1.584962500721156,
+  "two strands": 1.584962500721156,
+  "log2 3": 1.584962500721156
+ },
+ "C_gluon_count": {
+  "3x3bar": 9,
+  "traceless hermitian dim (rank)": 8
+ },
+ "C_bits_per_trit": {
+  "1": {
+   "bits": 2,
+   "bits per trit": 2.0
+  },
+  "2": {
+   "bits": 4,
+   "bits per trit": 2.0
+  },
+  "3": {
+   "bits": 5,
+   "bits per trit": 1.6666666666666667
+  },
+  "5": {
+   "bits": 8,
+   "bits per trit": 1.6
+  },
+  "10": {
+   "bits": 16,
+   "bits per trit": 1.6
+  },
+  "20": {
+   "bits": 32,
+   "bits per trit": 1.6
+  },
+  "40": {
+   "bits": 64,
+   "bits per trit": 1.6
+  },
+  "100": {
+   "bits": 159,
+   "bits per trit": 1.59
+  },
+  "400": {
+   "bits": 634,
+   "bits per trit": 1.585
+  }
+ },
+ "C_log2_3": 1.584962500721156,
+ "C_run82_reread": {
+  "slots are fermion modes": true,
+  "charge values x multiplicity": {
+   "0.000": 1,
+   "0.333": 3,
+   "0.667": 3,
+   "1.000": 1
+  },
+  "slot-mixing symmetry real dim": 9,
+  "without the count": 8,
+  "commutes with charge": true
+ },
+ "C_run96_reread": {
+  "six given are automorphisms": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "orders": [
+   1,
+   3,
+   3,
+   2,
+   2,
+   2
+  ],
+  "closed (S3)": true,
+  "search 40 starts seed 0: distinct solutions found": 5,
+  "solutions": [
+   [
+    0.0,
+    1.0,
+    -0.5,
+    -0.86603,
+    0.86603,
+    -0.5
+   ],
+   [
+    -0.0,
+    1.0,
+    1.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    -0.0,
+    1.0,
+    -0.5,
+    0.86603,
+    -0.86603,
+    -0.5
+   ],
+   [
+    0.0,
+    -1.0,
+    1.0,
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    -0.0,
+    -1.0,
+    -0.5,
+    0.86603,
+    0.86603,
+    0.5
+   ]
+  ]
+ },
+ "C_run96_rotation_cos": -0.5,
+ "D_cut_entropies_baryon_x_pair": {
+  "[0]": 1.584962500721156,
+  "[0, 1]": 1.5849625007211565,
+  "[2]": 1.584962500721156,
+  "[2, 4]": 3.1699250014423135,
+  "[3]": 1.584962500721156,
+  "[3, 4]": -0.0,
+  "[0, 1, 2]": -0.0,
+  "[0, 1, 3]": 3.1699250014423135,
+  "[2, 4, 0]": 3.1699250014423135,
+  "[0, 3]": 3.1699250014423135,
+  "[0, 1, 4]": 3.1699250014423135
+ },
+ "D_recoupling_overlap": {
+  "overlap": 0.3333333333333335,
+  "probability both pieces colourless": 0.11111111111111122,
+  "rest (pieces carry colour, 8 x 8)": 0.8888888888888888
+ },
+ "D_singlets_in_3^4x3bar (Haar mean of chi^4 conj chi, 2e5 draws, seed 1)": 3.002135056740606
+}

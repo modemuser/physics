@@ -1,0 +1,49 @@
+the six colour roots (older labels): frames [((-2, -2, -2, -2), 'gluon'), ((-2, -2, -2, -2), 'gluon'), ((-4, -4, -4, -4), 'gluon'), ((2, 2, 2, 2), 'gluon'), ((2, 2, 2, 2), 'gluon'), ((4, 4, 4, 4), 'gluon')]
+P1: v(s_g a) = v(a) - <a,g> f(g) w  fails on 0 of 720 (root, colour reflection) pairs;  f of the colour roots: [-2, -2, -4]
+quark (kind, generation) groups: 32  sizes Counter({3: 32})
+P1/P3: per quark kind: (kind, own times of the three colours, their m^2, number of distinct spatial parts) x generations
+    ('-d', (-10, -2, 6), (70, -2, 22), 1) x 4
+    ('-d^c', (-10, -2, 6), (70, -2, 22), 1) x 4
+    ('-u', (2, 10, 18), (-2, 70, 238), 1) x 4
+    ('-u^c', (-14, -6, 2), (142, 22, -2), 1) x 4
+    ('d', (-6, 2, 10), (22, -2, 70), 1) x 4
+    ('d^c', (-6, 2, 10), (22, -2, 70), 1) x 4
+    ('u', (-18, -10, -2), (238, 70, -2), 1) x 4
+    ('u^c', (-2, 6, 14), (-2, 22, 142), 1) x 4
+P3: groups with exactly one colour at |T| = 2: 32 of 32
+P2: (size, colourless, frame colour-blind) counts: [(('1', False, False), 168), (('1', True, True), 72), (('2', False, False), 23934), (('2', True, True), 4746), (('3', False, False), 177005), (('3', True, True), 22995)]
+quark roots 48 Counter({'d': 12, 'u': 12, '-d^c': 12, '-u^c': 12})  colours Counter({'(0, -1)': 16, '(-1, 1)': 16, '(1, 0)': 16})
+P4: colourless threes of quarks, by content: counts time-like / space-like, and one example (frame, T, m^2)
+    (('-d^c', '-d^c', '-d^c'), 'mixed generations') {'time-like': 60}  e.g. {True: ((-1, -4, -3, 2), -6, 6)}
+    (('-d^c', '-d^c', '-d^c'), 'one generation') {'space-like': 4}  e.g. {False: ((0, -3, -6, 3), -6, -18)}
+    (('-d^c', '-d^c', '-u^c'), 'mixed generations') {'time-like': 180}  e.g. {True: ((-2, -5, -4, 1), -10, 54)}
+    (('-d^c', '-d^c', '-u^c'), 'one generation') {'time-like': 12}  e.g. {True: ((-1, -4, -7, 2), -10, 30)}
+    (('-d^c', '-d^c', 'd'), 'mixed generations') {'space-like': 192}  e.g. {False: ((-1, -2, -3, 4), -2, -26)}
+    (('-d^c', '-d^c', 'u'), 'mixed generations') {'time-like': 192}  e.g. {True: ((-4, -5, -6, 1), -14, 118)}
+    (('-d^c', '-u^c', '-u^c'), 'mixed generations') {'time-like': 180}  e.g. {True: ((-3, -6, -5, 0), -14, 126)}
+    (('-d^c', '-u^c', '-u^c'), 'one generation') {'time-like': 12}  e.g. {True: ((-2, -5, -8, 1), -14, 102)}
+    (('-d^c', '-u^c', 'd'), 'mixed generations') {'space-like': 72, 'time-like': 312}  e.g. {False: ((-2, -3, -4, 3), -6, -2), True: ((-3, -4, -1, 2), -6, 6)}
+    (('-d^c', '-u^c', 'u'), 'mixed generations') {'time-like': 384}  e.g. {True: ((-5, -6, -7, 0), -18, 214)}
+    (('-d^c', 'd', 'd'), 'mixed generations') {'space-like': 192}  e.g. {False: ((-2, -1, 0, 5), 2, -26)}
+    (('-d^c', 'd', 'u'), 'mixed generations') {'time-like': 384}  e.g. {True: ((-5, -4, -3, 2), -10, 46)}
+    (('-d^c', 'u', 'u'), 'mixed generations') {'time-like': 192}  e.g. {True: ((-8, -7, -6, -1), -22, 334)}
+    (('-u^c', '-u^c', '-u^c'), 'mixed generations') {'time-like': 60}  e.g. {True: ((-4, -7, -6, -1), -18, 222)}
+    (('-u^c', '-u^c', '-u^c'), 'one generation') {'time-like': 4}  e.g. {True: ((-3, -6, -9, 0), -18, 198)}
+    (('-u^c', '-u^c', 'd'), 'mixed generations') {'time-like': 192}  e.g. {True: ((-3, -4, -5, 2), -10, 46)}
+    (('-u^c', '-u^c', 'u'), 'mixed generations') {'time-like': 192}  e.g. {True: ((-6, -7, -8, -1), -22, 334)}
+    (('-u^c', 'd', 'd'), 'mixed generations') {'space-like': 192}  e.g. {False: ((-3, -2, -1, 4), -2, -26)}
+    (('-u^c', 'd', 'u'), 'mixed generations') {'time-like': 384}  e.g. {True: ((-6, -5, -4, 1), -14, 118)}
+    (('-u^c', 'u', 'u'), 'mixed generations') {'time-like': 192}  e.g. {True: ((-9, -8, -7, -2), -26, 478)}
+    (('d', 'd', 'd'), 'mixed generations') {'time-like': 60}  e.g. {True: ((0, -1, 2, 5), 6, 6)}
+    (('d', 'd', 'd'), 'one generation') {'space-like': 4}  e.g. {False: ((-3, 0, 3, 6), 6, -18)}
+    (('d', 'd', 'u'), 'mixed generations') {'time-like': 180}  e.g. {True: ((-3, -4, -1, 2), -6, 6)}
+    (('d', 'd', 'u'), 'one generation') {'space-like': 12}  e.g. {False: ((-6, -3, 0, 3), -6, -18)}
+    (('d', 'u', 'u'), 'mixed generations') {'time-like': 180}  e.g. {True: ((-6, -7, -4, -1), -18, 222)}
+    (('d', 'u', 'u'), 'one generation') {'time-like': 12}  e.g. {True: ((-9, -6, -3, 0), -18, 198)}
+    (('u', 'u', 'u'), 'mixed generations') {'time-like': 60}  e.g. {True: ((-9, -10, -7, -4), -30, 654)}
+    (('u', 'u', 'u'), 'one generation') {'time-like': 4}  e.g. {True: ((-12, -9, -6, -3), -30, 630)}
+   all colourless threes: {'time-like': 3428, 'space-like': 668}
+P4: the three colours of one quark add to three times the middle colour: [(('-d', True, 'space-like'), 4), (('-d^c', True, 'space-like'), 4), (('-u', True, 'time-like'), 4), (('-u^c', True, 'time-like'), 4), (('d', True, 'space-like'), 4), (('d^c', True, 'space-like'), 4), (('u', True, 'time-like'), 4), (('u^c', True, 'time-like'), 4)]
+P5: colourless quark-antiquark pairs (not a root and its opposite): {'time-like': 456, 'space-like': 216, 'null': 48}  m^2 values [(-16, 48), (-12, 96), (-8, 48), (-4, 24), (0, 48), (4, 96), (8, 48), (12, 24), (28, 48), (40, 96), (44, 48), (92, 24), (96, 48), (108, 24)]
+P6: for a lone quark the spatial part (f_i - T/4) is the same for its three colours in 32 of 32 groups; its m^2 takes the three values listed above.
+   a colour step moves the frame by [(-4, -4, -4, -4), (-2, -2, -2, -2), (2, 2, 2, 2), (4, 4, 4, 4)]

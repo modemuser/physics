@@ -1,0 +1,31 @@
+=== E2: TheStateCarriedThroughTheMap ===
+
+--- 1. Non-stationarity of |0_flat> under U_queue (L=120) ---
+ortho_err=9.60e-14, rel_comm_1tick_uniform=0.00e+00, rel_comm_1tick_queue=0.94642, rel_comm_20tick_queue=0.52947
+  t_0: min=1.00000, max=1.00000, std=0.00000, horizon=1.00000, far=1.00000
+  t_40: min=0.64286, max=1.81664, std=0.27846, horizon=1.52914, far=1.00000
+  t_120: min=0.33382, max=7.74887, std=1.38719, horizon=5.66226, far=0.36702
+
+--- 2. Free-fall packet centroid vs Rindler geodesic s0/cosh(kappa*t/scale) ---
+  t=  0: x_packet=35.0000, x_geodesic=35.0000, diff=+0.0000
+  t= 50: x_packet=34.4274, x_geodesic=33.9340, diff=+0.4934
+  t=100: x_packet=31.7405, x_geodesic=31.0387, diff=+0.7018
+  t=150: x_packet=29.2578, x_geodesic=27.0336, diff=+2.2241
+  t=200: x_packet=25.4894, x_geodesic=22.6819, diff=+2.8075
+  t=250: x_packet=21.9596, x_geodesic=18.5340, diff=+3.4256
+
+--- 3. Falling detector (s_init=80, sig=24) vs Static detector (s=6, N=0.06, sig=13.2) in carried |0_flat> ---
+  Band [dirac_k_le_0.6]:
+    E=0.100: FlatFF=(up=9.855e-04, r=5.156e-04) | QueueFF=(up=2.799e-03, r=1.474e-03) | QueueStatic=(up=1.851e-01, r=9.958e-02)
+    E=0.124: FlatFF=(up=5.295e-05, r=2.740e-05) | QueueFF=(up=1.724e-03, r=8.983e-04) | QueueStatic=(up=1.486e-01, r=7.518e-02)
+    E=0.148: FlatFF=(up=9.459e-06, r=4.864e-06) | QueueFF=(up=1.552e-03, r=8.042e-04) | QueueStatic=(up=1.447e-01, r=7.230e-02)
+    E=0.172: FlatFF=(up=8.702e-06, r=4.455e-06) | QueueFF=(up=1.400e-03, r=7.229e-04) | QueueStatic=(up=1.457e-01, r=7.434e-02)
+    E=0.196: FlatFF=(up=8.729e-06, r=4.456e-06) | QueueFF=(up=1.291e-03, r=6.652e-04) | QueueStatic=(up=1.438e-01, r=7.626e-02)
+    E=0.220: FlatFF=(up=7.180e-06, r=3.656e-06) | QueueFF=(up=1.271e-03, r=6.538e-04) | QueueStatic=(up=1.406e-01, r=7.784e-02)
+  Band [all_k]:
+    E=0.100: FlatFF=(up=9.855e-04, r=5.156e-04) | QueueFF=(up=7.396e-02, r=3.733e-02) | QueueStatic=(up=1.897e+00, r=5.284e-01)
+    E=0.124: FlatFF=(up=5.295e-05, r=2.740e-05) | QueueFF=(up=7.103e-02, r=3.547e-02) | QueueStatic=(up=1.870e+00, r=5.003e-01)
+    E=0.148: FlatFF=(up=9.459e-06, r=4.864e-06) | QueueFF=(up=6.941e-02, r=3.446e-02) | QueueStatic=(up=1.881e+00, r=4.951e-01)
+    E=0.172: FlatFF=(up=8.702e-06, r=4.455e-06) | QueueFF=(up=6.806e-02, r=3.367e-02) | QueueStatic=(up=1.898e+00, r=4.997e-01)
+    E=0.196: FlatFF=(up=8.729e-06, r=4.456e-06) | QueueFF=(up=6.649e-02, r=3.281e-02) | QueueStatic=(up=1.912e+00, r=5.068e-01)
+    E=0.220: FlatFF=(up=7.180e-06, r=3.656e-06) | QueueFF=(up=6.483e-02, r=3.191e-02) | QueueStatic=(up=1.923e+00, r=5.127e-01)

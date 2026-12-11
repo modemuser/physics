@@ -1,0 +1,44 @@
+\section{Zamolodchikov's eight E8 masses from the nine weighted reflections}\label{eight-masses}
+
+A frame has the nine reflections of affine $E_8$, and the null root gives each its mark; the marks add to thirty. We weight the reflections by their marks and ask what the resulting operator on the eight directions of $E_8$ looks like. The answer is a known one in a new form: its eight eigenvalues have square roots in the ratios of Zamolodchikov's eight masses of $E_8$ Toda field theory. The same ratios are the radii of the eight orbits of thirty roots of $E_8$'s own Coxeter element. We state the operator, its spectrum and the orbits, compare with the published measurements, and say plainly that the operator is not yet coupled to the walk, so that calling these numbers masses is a naming.
+
+\textbf{Marks.} The nine simple roots of affine E8 come with the marks of the null root,
+
+\[n = (2, 3, 4, 6, 5, 4, 3, 2;\ 1),\]
+
+which add to 30.
+
+\textbf{The mass matrix.} On E8's eight-dimensional space the extended root acts through its E8 part, $-\theta$. Weight each of the nine reflections by its mark and subtract from thirty:
+
+\[M^2 \;=\; \sum_{i=1}^{9} n_i\,\alpha_i\,\alpha_i^{\mathsf T} \;=\; 30 - \sum_{i=1}^{9} n_i\, s_{\alpha_i},\]
+
+where $\alpha\,\alpha^{\mathsf T}$ is the map $x \mapsto \langle \alpha, x\rangle\,\alpha$. The two forms agree because $s_\alpha = 1 - \alpha\,\alpha^{\mathsf T}$ for a root of square two and the marks add to 30 \mk{CRY-568}.
+
+\paragraph{The spectrum}
+Computed exactly, $M^2$ has trace 60, determinant $518400 = 720^2$, and characteristic polynomial
+
+\[\big(x^4 - 30x^3 + 240x^2 - 720x + 720\big)\big(x^4 - 30x^3 + 300x^2 - 1080x + 720\big)\]
+
+\mk{CRY-568, CRY-571, CRY-890}. Its eight eigenvalues are $0.8513,\ 2.2288,\ 3.3682,\ 4.9236,\ 7.4405,\ 8.8180,\ 12.8902,\ 19.4794$, and to 40 digits they are
+
+\[\lambda_a = \frac{60\,\mathrm{PF}_a^2}{S}, \qquad S = \sum_a \mathrm{PF}_a^2 = 70.47699609782\ldots,\]
+
+with $\mathrm{PF}$ the Perron-Frobenius eigenvector of E8's Cartan matrix, normalised to smallest component one \mk{CRY-568}. So the square roots of the eigenvalues stand in the ratios of that vector:
+
+\[1,\ 1.618034,\ 1.989044,\ 2.404867,\ 2.956295,\ 3.218340,\ 3.891157,\ 4.783386 .\]
+
+These are Zamolodchikov's eight masses of the critical Ising field theory in a magnetic field \cite{zamolodchikov1989}, which are also the masses of E8 affine Toda theory \cite{fringliao1991}. The agreement with the published list is arithmetic, to about $4 \times 10^{-15}$ \mk{CRY-642}. This reproduces a known result: $M^2$ is the mass matrix of that Toda theory. What is new is only its form, thirty less the nine reflections weighted by the marks \mk{CRY-568}. The extreme ratio is exact, $\lambda_{\max}/\lambda_{\min} = \big(\sin(\pi/6)/\sin(\pi/30)\big)^2$; other closed forms were found by search, not proven \mk{CRY-568}.
+
+\paragraph{The same numbers as radii}
+The same eight ratios appear in the orbits of E8's own Coxeter element $c$, the product of its eight simple reflections. This is not the projection of the affine Coxeter element, the tick of the chapter on the tick: the two elements both have order thirty but are not conjugate. Under $c$ the 240 roots form eight orbits of thirty, and each orbit contains $\pm\alpha_k$ for exactly one simple root $k$ \mk{CRY-053, CRY-563}. Project the roots onto the four Coxeter planes, the eigenplanes of $c$ for the exponents $m = 1, 7, 11, 13$. In each plane each orbit is a regular thirty-gon of constant radius, to $10^{-39}$, with
+
+\[r_m(k) = 2\,\lvert q_m(k)\rvert, \qquad C_8\, q_m = \big(2 - 2\cos(m\pi/30)\big)\, q_m ,\]
+
+$q_m$ the unit eigenvector of the Cartan matrix $C_8$ for that eigenvalue \mk{CRY-563}. In the plane $m = 1$ this is the Perron-Frobenius vector, so the radii are again the eight ratios above; the other planes carry their Galois conjugates. This is Kostant's theorem \cite{kostant2010}, tested here, not new. The two pictures do not coincide root by root: $M^2$ does not commute with $c$, and the eight values belong to eigen-directions of $M^2$, not to single roots or orbits \mk{CRY-568}.
+
+A quantum walk whose moves are the thirty roots of one orbit has the dispersion $\cos\mu_a(\xi) = J_0(R_a\,|\xi|)$, with $R_a$ that orbit's radius in the first plane, so at small momentum $\mu_a \approx R_a\,|\xi|/\sqrt2$ and the slopes of the eight orbits stand in the same ratios (computed, to $10^{-15}$) \mk{CRY-688}.
+
+\paragraph{A comparison with measurement}
+In the Ising chain CoNb2O6 in a transverse field near its critical point, Coldea and collaborators saw the two lightest modes in the golden ratio $m_2/m_1 = 2\cos(\pi/5) = 1.618$ \cite{coldea2010}. A later measurement by Amelin and collaborators \cite{amelin2020} is quoted as 1.63, 2.00, 2.50, 2.94 and 3.19 for $m_2/m_1$ to $m_6/m_1$; against the ratios above these deviate by $+0.7$, $+0.6$, $+4.0$, $-0.6$ and $-0.9$ per cent \mk{CRY-642, H-043}. The 2010 experiment resolved only the lowest modes, and the further published values are quoted without being checked against the source here; both papers are still to be read. This compares Zamolodchikov's theory with an experiment; the operator here adds only that the same numbers arise from the nine reflections.
+
+What is not shown: $M^2$ is not coupled to the dynamics of the chapter on quantum mechanics. A coupling $\nu^2 = \kappa\,M^2$ of a mass parameter $\nu$ of the quantum walk there to these eigenvalues is not built, and its scale $\kappa$ is free; no eigen-direction has been identified with a particle, and calling the eight numbers masses is a naming \mk{CRY-568, CRY-571}. The coupling and the fixing of its scale are what stays open.

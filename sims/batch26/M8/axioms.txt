@@ -1,0 +1,5 @@
+'Physics.Attach.Batch26.QuantizedBelow.coxOrder' depends on axioms: [propext]
+'Physics.Attach.Batch26.QuantizedBelow.integer_orbit_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.QuantizedBelow.quantized_below_nine_collected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

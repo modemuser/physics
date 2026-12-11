@@ -1,0 +1,83 @@
+\section{A logistic history of the shares: hot and dense through the ruler, but not the measured expansion history}\label{cold-start}
+
+We ask what history of the two shares would follow from the simplest growth law, and what an observer inside would make of it. The answer is instructive and, as we shall see, wrong as cosmology: the history is hot and dense through the ruler and elementary to write down, but it is not the measured expansion history. We call it the cold start, a history of the two shares that begins with every tick empty, $\omega \to 0$. The law, its constant and the place of now are put in.
+
+Suppose the share of ticks that carry a bit grows as
+
+\[\frac{d\omega}{dt} = c\,\alpha\,\omega, \qquad \omega(0) = \tfrac12 .\]
+
+The share is then a logistic curve, and through the projection of the modem the whole history is one height that rises at constant speed:
+
+\[\omega(t) = \frac{1}{1 + e^{-ct}}, \qquad u = \tanh\frac{ct}{2}, \qquad \varphi = \frac{ct}{2}, \qquad N = e^{-ct}, \qquad \psi^2 = (2\omega)^2 .\]
+
+With own time $d\tau = N\,dt$ and lengths read by the ruler $\psi^2$, the own time left is $1/c$, and the rate of growth of lengths $H$ obeys
+
+\[H = 2c\,\omega, \qquad \frac{dH/d\tau}{H^2} = \tfrac12\]
+
+at every time. These identities are theorems in Lean \mk{CRY-1383}.
+
+The start, with every tick empty, is the coldest state on the counted side: the crowd temperature, the inverse temperature $1/T_c = \ln(\alpha/\omega)$ of the ticks at a place, runs to $+\infty$ there \mk{CRY-1382}. It is not the temperature of radiation. For an observer the start is hot and dense, through the ruler and not through the clock: the redshift of light from an early time is the ratio of rulers, so the temperature of radiation goes as one over the ruler and $T = T_0(1 + z)$ holds of itself (by hand and computed) \mk{CRY-1398, CRY-1570}. What fails is the match with the measured history. The ratio $(dH/d\tau)/H^2$ is $+\tfrac12$ where a decelerating early universe needs a negative value; no reading of time and length that we tried gives a history that slows down and then speeds up; and the helium made comes out near $2\times10^{-8}$ by mass against the measured $0.245$ \mk{CRY-1410, CRY-1570}. The law, its constant $c$ and the statement that now is near $\omega = \tfrac12$ are assumed, not derived, and the whole as a history of the world is a reading. The rest of the section gives the structure, the reading and the failures in turn.
+
+\paragraph{The structure: a logistic share through the map}
+The map at the modem takes a pair of shares to $u = \omega - \alpha$, the height $\varphi$ with $u = \tanh\varphi$, the clock $N = \alpha/\omega = e^{-2\varphi}$ and the ruler $\psi^2 = (2\omega)^2 = (1 + u)^2$. Put the logistic share into it and every quantity is elementary \mk{CRY-1383, CRY-1403}:
+
+\begin{center}\begin{tabular}{lp{0.5\linewidth}l}\hline
+quantity & on the cold start & at $t \to -\infty$, $0$, $+\infty$ \\ \hline
+share with a bit & $\omega = 1/(1 + e^{-ct})$ & $0,\ \tfrac12,\ 1$ \\
+height & $\varphi = ct/2$ & rises by the same amount every tick \\
+clock & $N = e^{-ct}$ & $\infty,\ 1,\ 0$ \\
+ruler & $\psi^2 = 4e^{2ct}/(1 + e^{ct})^2$ & $0,\ 1,\ 4$ \\
+own time & $\tau = (1 - e^{-ct})/c$ & infinite own past; $1/c$ left \\
+growth of lengths & $H = \dfrac{1}{\psi^2}\dfrac{d\psi^2}{d\tau} = 2c\,\omega$ & $0,\ c,\ 2c$ \\
+\hline\end{tabular}\end{center}
+
+and $dH/d\tau = \tfrac12 H^2$: the growth rate itself rises for ever. In Lean the logistic function is shown to satisfy the law; that it is the only solution is not stated \mk{CRY-1383}. Rounding the ruler to whole places adds steps and leaves the ratio at $+\tfrac12$ (computed) \mk{CRY-1458}.
+
+The law is the same statement as a height that grows at constant speed, since $d\varphi = d\omega/(2\alpha\omega)$:
+
+\[\frac{d\omega}{dt} = c\,\alpha\,\omega \iff \frac{d\varphi}{dt} = \frac{c}{2} .\]
+
+It differs from an angle that grows at that rate, which would be $d\omega/dt = c\,(\alpha\omega)^{3/2}$ \mk{CRY-1404}. A rule in which a bit marks an empty tick when the two meet gives the logistic share, to a root mean square of $0.002$ to $0.008$ on the sets tried, with a rate at 76 to 96 per cent of the mean-field value; the marking that is never undone is assumed in the rule, so this restates the kinetics of mass action and does not derive the law \mk{CRY-1457}. The stack of frames does not supply it: over a day 106 roots move up, 106 down and 28 stay, with no net drift \mk{CRY-1404}.
+
+\paragraph{The reading: cold on the counted side, hot through the ruler}
+We read $t$ as the count of ticks, $d\tau = N\,dt$ as an observer's own time and $\psi^2$ as length, as in the section on the map at the modem.
+
+On the counted side the start is the coldest state there is. The crowd temperature of the ticks at a place is $1/T_c = \ln(\alpha/\omega) = \ln N = -2\varphi$: positive below $\omega = \tfrac12$, nought at it, negative above (a theorem in Lean) \mk{CRY-1382}. So $T_c$ runs from $+0$ at the start, through infinity at equal shares, to $-0$ at the end. This is not the temperature of radiation.
+
+For an observer the sign is the other way. In a static field a redshift is a ratio of clocks; on the cold start the clock ratio alone would shift light to the blue. The redshift of light from an early time is the ratio of rulers,
+
+\[1 + z = \frac{\psi^2(\text{now})}{\psi^2(\text{then})} = \Big(\frac{\omega_{\text{now}}}{\omega_{\text{then}}}\Big)^2 ,\]
+
+by hand \mk{CRY-1398}. A wave of fixed comoving wavenumber has frequency $k/\psi^2$ and the local speed one, so the temperature of radiation goes as $1/\psi^2$:
+
+\[\frac{T}{T_0} = \Big(\frac{1 + N}{1 + N_0}\Big)^2 = 1 + z\]
+
+\mk{CRY-1570}. On a massless walk whose ruler grows as $\psi^2(t)$ the redshift comes out as $4.969$ against the ratio of rulers $4.953$; both are built into that run, so it illustrates the reading and does not test it \mk{CRY-1405}. That the radiation was hot, or was created with a temperature at all, is assumed \mk{CRY-1398}.
+
+\paragraph{Against the measured history}
+In the family of laws $L = (2\omega)^p$, $d\omega/dt = c\,\alpha^a\omega^b$,
+
+\[\frac{dH/d\tau}{H^2} = \frac{1}{p}\Big(b - (a - 1)\frac{\omega}{\alpha}\Big),\]
+
+so no member with $p > 0$ and $b \ge 0$ slows down first and speeds up later (by hand) \mk{CRY-1410}. Four readings of time (ticks; own time per tick; time per event; events counted) and four of length were then tried together: none decelerates early and accelerates late, and the three that cross $-1$ do so the wrong way \mk{CRY-1570}. The measured ratio today, near $-0.47$, entered as a guide and from memory \mk{CRY-1410}. With the standard estimate of freeze-out the expansion at 1 MeV is too slow by a factor $4\times10^7$ at best, neutrons stay in equilibrium, and the helium fraction is about $2\times10^{-8}$ against $0.245$ \mk{CRY-1570}. One member of a scan of a hundred laws has the early behaviour that is needed; it is a fit, not a reading \mk{CRY-1570}.
+
+\paragraph{The horizon problem of the start}
+The sky's common past is the one start, not a short cut through the machine (computed, exact where said, through the dictionary of frames as places) \mk{CRY-2047}. E12 is E8 plus the four links with Gram matrix $1 - J$ (determinant $1 \times (-3)$, index 1), so the 240 roots of a frame sit at one place; every element of $W(E_9)$ changes an E12 vector by an element of E8 plus a multiple of $\delta$, so one stack moves only along its own null link. A root shift changes a chronon's frame number by $-\langle\alpha,\beta\rangle \in \{-2,\dots,2\}$ (in $1, 56, 126, 56, 1$ cases), so after $k$ shifts by at most $2k$. With the four renderings on the four links one tick moves a chronon at most $\sqrt6$ cube sides and a day at most 4, and the reach is $R(k) \le \tfrac{2}{15}k + W$ with $W^2 = 1576/225$, $W = 2.647$. All 240 chronons hold one pixel at tick 0; of 28,680 pairs, 123 (equal day vectors) meet every day, and the other 28,557 last meet by tick 62; a pair a distance $D$ apart has its common past at least $(D - 2W)/8$ days back, linear in the separation. The reading is that the horizon problem does not arise, since the start is one event and all later motion stays in a bounded-speed cone of it; this is not a signal, as influence goes only with chronons \mk{CRY-2047}. The dictionary is put in, counted once in our ledger: four renderings in parallel, frame numbers as places, the per-tick places a reading. Whether a tick or a walk step is the step is unsettled; there are no firings, no expansion history and no last scattering, the $10^{-5}$ is not reached, and the reading in which many pixels come from the start is not tested and is where the problem returns in E12 terms \mk{CRY-2047}.
+
+\paragraph{Pairs, a detector, and a body}
+Three further things were computed or worked out on this history.
+\begin{itemize}
+\item A massive Dirac field on this history makes $8\times10^{-5}$ to $2\times10^{-2}$ pairs a place, late, mostly after $\omega = \tfrac12$, in a spectrum that is not thermal; the history is given and does not react (computed in digits) \mk{CRY-1406, CRY-1459}.
+\item A detector that moves with the places does not read a temperature $c/2\pi$: over all modes it reads $3.6$ to $52.8$ times a thermal control \mk{CRY-1445}.
+\item A static body can be added to the history in two ways at first order in $c$, by adding heights or by adding shares; they differ, and nothing chooses (by hand) \mk{CRY-1409}.
+\end{itemize}
+\paragraph{What is open}
+Four things stay open.
+\begin{itemize}
+\item The law of growth: that it is the model's own, what $c$ is, and where now sits. No record derives any of the three.
+\item A history that decelerates and then accelerates; there is no density of matter or of radiation in the law, so the standard equations have nothing to act on.
+\item Structure at the beginning and at the end, and the sky as the oldest thing seen.
+\item A thermal state of radiation is assumed, not supplied; the helium number is an estimate calibrated on the standard one.
+\end{itemize}
+
+\paragraph{What stays open, with its blanks.} The law of growth (blank 63); structure at the beginning and at heat death, a measured value for where we are now, and the sky (blanks 41 to 44); that the law is the model's own; there is no matter or radiation density in it.

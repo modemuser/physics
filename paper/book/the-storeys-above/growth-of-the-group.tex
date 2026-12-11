@@ -1,0 +1,27 @@
+\section{How fast the words of the reflection groups grow}\label{growth-of-the-group}
+
+This section counts something other than the stretch of the turn: how many elements of the Weyl group $W(E_n)$ there are of each length in the reflections. The growth rates are $1.1381$ at E10, rising to a limit $1.27265$ that lies below the plastic number, and at each storey they are smaller than the stretch of one Coxeter element. What is ours is the exact growth rates for E10 to E14 and, by an exact recursion, up to E50. What is textbook, from memory: Steinberg's formula for the Poincar\'e series of a Coxeter group, which we use as a method, and Lehmer's number. Nothing here is a growth of the world: the unit is a word of reflections, and the things counted are chambers, not positions.
+
+\subsection*{What is counted}
+
+Let $c_L$ be the number of elements of $W(E_n)$ whose shortest word has $L$ reflections. For E10 the first values are $1, 10, 54, 210, 660, 1782, 4290, 9439$ (checked by a breadth-first search). The generating function $\sum_L c_L t^L$ is a rational function given by Steinberg's formula over the finite parabolic subgroups; for E10 and above the formula must be corrected for the infinite parabolic subgroup, the affine E9 that the diagram contains, which acts as a cusp, and the exact rational functions are then checked against the breadth-first counts and against a recurrence to $L = 500$ \mk{CRY-327, CRY-330}. The growth rate $\gamma_n = \lim_L c_{L+1}/c_L$ is the reciprocal of the smallest positive pole.
+
+\subsection*{The rates}
+
+\[\gamma_{E_{10}} = 1.1380787434,\quad \gamma_{E_{11}} = 1.1829165860,\quad \gamma_{E_{12}} = 1.2096320168,\quad \gamma_{E_{13}} = 1.2271238605,\quad \gamma_{E_{14}} = 1.2391403149\]
+
+(computed exactly, in rational arithmetic; for E9 the growth is polynomial and $\gamma = 1$) \mk{C CRY-330, CRY-327}. A factored recursion of cost quadratic in $n$ extends the exact rational functions to $\gamma_{E_{38}} = 1.272575931$ and $\gamma_{E_{50}} = 1.272649471$, which converge geometrically; an Aitken extrapolation gives the limit $1.272653773503$, strictly below the plastic number $1.324717957$ by $0.052064$, with no small-integer minimal polynomial found up to degree six \mk{C CRY-337}. The extrapolated limit is in digits \mk{D CRY-337}, and whether it is algebraic is open.
+
+\subsection*{Not the stretch of the turn}
+
+The number of group elements by word length grows more slowly than one Coxeter element stretches, at E10: $\gamma_{E_{10}} = 1.13808$ against Lehmer's number $1.17628$, the stretch of the turn of E10 (the section on the stretch above the stack). Lehmer's number is the stretch of one cyclic word, the Coxeter element, and the count of group elements by length is a different quantity. We predicted the two equal; that was wrong, and is recorded as a failed prediction \mk{C CRY-583, CRY-327}. The same holds for E11 to E13, by comparison of the values here with those of the section on the stretch, by hand: $1.18292 < 1.23039$, $1.20963 < 1.26123$ and $1.22712 < 1.28064$ \mk{CRY-327, CRY-330, CRY-1170}. The ratio $c_{L+1}/c_L$ at E10 is $1.405, 1.200, 1.148, 1.138$ at $L = 20, 50, 100, 200$ \mk{CRY-583}. The Coxeter polynomial of every $E_n$ with $10 \le n \le 38$ is exactly $x^n + x^{n-1} - \sum_{k=3}^{n-3}x^k + x + 1$, which is the cubic of the section on the stretch \mk{CRY-330}.
+
+\subsection*{What it is not}
+
+The Cayley graph of the hyperbolic Weyl group and the boost of the turn are the only exponentials found that never meet an end, and neither is growth in a position: the unit is a word of reflections and the places are chambers \mk{C CRY-583}. No count of group elements is tied to a tick, a day or a position, so no rate in time follows from these numbers.
+
+\subsection*{How this stands, and what is open}
+
+Computed exactly: the rational generating functions and the rates $\gamma_{E_{10}}$ to $\gamma_{E_{14}}$, $\gamma_{E_{38}}$ and $\gamma_{E_{50}}$, and that $\gamma_{E_{10}}$ is not Lehmer's number \mk{CRY-327, CRY-330, CRY-337, CRY-583}. Computed in digits: the extrapolated limit $1.272653773503$ \mk{CRY-337}. None of it is in Lean.
+
+Not shown: whether the limit is algebraic; a relation between $\gamma_n$ and the stretch $\lambda_n$ beyond the ordering above; any use of the numbers as a rate of a world.

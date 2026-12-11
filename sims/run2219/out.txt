@@ -1,0 +1,131 @@
+Run 2219: far turns from a meeting with a reading (repeat until success), on the split groups of run 2218.
+
+== (a) The denominator-3 joining turn of run 2218: V3 = diag((-1 + 2 i sqrt2)/3, 1) ==
+  pi = 1 + i sqrt2: pi^2 = (-1, 2, 0, 2) (= -1 + 2 i sqrt2), pi conj(pi) = (3, 0, 0, 0); V3 unitary: True; V3[0][0] = pi/conj(pi): True
+  the 2218 pair: joiner equals V3: True; joined by U2(R): False
+   real c = 3, k = 4: 2^k - 9 = 7 = {7: 1}: norm? inert prime above 7 to odd power 1
+   real c = 3, k = 5: 2^k - 9 = 23 = {23: 1}: norm? inert prime above 23 to odd power 1
+   real c = 3, k = 6: 2^k - 9 = 55 = {5: 1, 11: 1}: norm? ok, n = (6, -3, -3, -1)
+   real c = 3, k = 7: 2^k - 9 = 119 = {7: 1, 17: 1}: norm? inert prime above 7 to odd power 1
+  protocol with real c (as planned): c0 = 3, c = 21 + 15 sqrt2, k = 11; success chance p = (891 + 630 sqrt2)/2^11 = 0.870095 (other embedding 2.22e-05); expected meetings 1.1493
+   (plain choice c = c0, no unit factor: k = 6, p = 0.140625, expected meetings 7.1111; the unit lambda^m trades a longer word for a higher p, since p sigma(p) = N(c0)^2/4^k)
+   W unitary True, entries in R True, word in the machine's gates {'P8': 84, 'H': 42, 'SW': 1}; success branch = (c/sqrt2^k) phi exactly: True; rho_A of branch 0 = p rho_A: True; of branch 1 = (1-p) rho_A: True; p + |n|^2 = 1: True; ok True
+  complex c = conj(pi) (leaves the phase conj(pi)/sqrt3 on the state, not one of the machine's phases):
+   W unitary True; in R True; word {'P8': 32, 'H': 6}; success branch = (conj(pi)/2) phi: True; p = |conj(pi)/2|^2 = 3/4; expected meetings 4/3
+   as a controlled turn: B's line b turns E by [[a_b, -1/2], [1/2, conj(a_b)]], a_0 = (1 + i sqrt2)/2, a_1 = conj(a_0): W[0][0] = (Fraction(1, 2), Fraction(1, 2), Fraction(0, 1), Fraction(1, 2)), W[1][1] = (Fraction(1, 2), Fraction(-1, 2), Fraction(0, 1), Fraction(-1, 2))
+
+== Rebuilding run 2218's T1b (4 joint lines, eighth turn, BFS depth 7, cap 250,000) and its split groups ==
+  250006 states (depth 7); peak memory 140 MB
+  rank-2 groups split under U2(R): 4329; orbit counts {2: 4094, 4: 71, 3: 164}; time 7.4 s; peak memory 168 MB
+
+== (c) Every transition between orbit representatives (orbit 1 -> orbit j) realised by the protocol ==
+  transitions 4635; realised exactly (W unitary over R, a word in the gates, branches checked): 4635; failures 0
+  split groups joined into ONE orbit by U2(R) plus the protocol's turns: 4329 of 4329
+  success chance per meeting p: min 0.1015, median 0.8294, max 0.9937; expected meetings: median 1.21, max 9.853
+  k (powers of sqrt2 in M) used: {7: 47, 8: 23, 9: 648, 10: 1013, 11: 977, 12: 90, 13: 35, 14: 126, 15: 505, 16: 33, 17: 114, 18: 125, 19: 51, 20: 15, 21: 24, 22: 63, 23: 3, 24: 140, 25: 199, 26: 42, 27: 16, 28: 244, 29: 55, 31: 4, 32: 2, 33: 3, 34: 13, 35: 1, 40: 24}; unit power m in c = c0 lambda^m: {-4: 1, -3: 3, -2: 7, -1: 30, 0: 275, 1: 724, 2: 973, 3: 1171, 4: 179, 5: 501, 6: 213, 7: 253, 8: 305}
+  plain choice (m = 0, smallest solvable k within kmin..kmin+13): none found for 87; otherwise p min 7.979e-09, median 0.1526, max 0.9178
+  norm-equation candidates rejected before the chosen one: {'inert prime above 7': 10324, 'inert prime above 2551': 974, 'inert prime above 23': 1229, 'inert prime above 3463': 27, 'inert prime above 167': 106, 'inert prime above 47': 897, 'inert prime above 199': 496, 'inert prime above 719': 126, 'inert prime above 31': 647, 'inert prime above 991': 162, 'inert prime above 31217863': 10, 'inert prime above 71': 193, 'inert prime above 31663': 164, 'inert prime above 191': 24, 'inert prime above 1151': 22, 'inert prime above 12348151': 22, 'inert prime above 103087': 22, 'inert prime above 79': 113, 'inert prime above 3511': 21, 'inert prime above 5879': 8, 'inert prime above 1879': 23, 'inert prime above 539479': 19, 'inert prime above 2423': 24, 'inert prime above 17783': 22, 'inert prime above 208924871': 22, 'inert prime above 127': 41, 'inert prime above 863': 1, 'inert prime above 151': 14, 'inert prime above 3847': 6, 'inert prime above 2383': 6, 'inert prime above 10271': 6, 'inert prime above 1303': 8, 'inert prime above 90703': 8, 'inert prime above 3911': 8, 'inert prime above 487': 39, 'inert prime above 983': 27, 'inert prime above 105751': 24, 'inert prime above 439': 48, 'inert prime above 1607': 24, 'inert prime above 1737871': 1, 'inert prime above 463': 1, 'inert prime above 14774143': 2, 'inert prime above 431': 7, 'inert prime above 359': 15, 'inert prime above 383': 20, 'inert prime above 421559': 15, 'inert prime above 1831': 15, 'inert prime above 103': 32, 'inert prime above 1279': 15, 'inert prime above 13183': 15, 'inert prime above 743': 23, 'inert prime above 32898263': 4, 'inert prime above 239': 5, 'inert prime above 56911': 4, 'inert prime above 5527': 3, 'inert prime above 223': 7, 'inert prime above 12343': 6, 'inert prime above 2207': 9, 'inert prime above 1567': 6, 'inert prime above 271': 13, 'inert prime above 823': 11, 'inert prime above 1319': 3, 'inert prime above 19687': 3, 'inert prime above 967': 5, 'inert prime above 204151': 5, 'inert prime above 16324943': 5, 'inert prime above 599': 5, 'inert prime above 12959': 5, 'inert prime above 479': 5, 'inert prime above 311': 8, 'inert prime above 103687': 3, 'inert prime above 1511': 1, 'inert prime above 41911': 1, 'inert prime above 20887': 1, 'inert prime above 473743': 10, 'inert prime above 36583': 5, 'inert prime above 993943': 5, 'inert prime above 5303': 2, 'inert prime above 187169887': 2, 'inert prime above 3898463': 2, 'inert prime above 13966759': 4, 'inert prime above 263': 2, 'inert prime above 2503': 2, 'inert prime above 18503': 1, 'inert prime above 5519': 2, 'inert prime above 1104823': 1, 'inert prime above 607': 2, 'inert prime above 3343': 2, 'inert prime above 1103': 1, 'inert prime above 2087': 1, 'inert prime above 3967': 2, 'inert prime above 11155279': 2, 'inert prime above 2903': 2, 'inert prime above 27527': 1, 'inert prime above 1653583': 1, 'inert prime above 32556143': 1, 'inert prime above 98911': 1, 'inert prime above 231986905399': 1, 'inert prime above 205423': 2, 'inert prime above 1290199': 2, 'inert prime above 2927': 2, 'inert prime above 3919': 1, 'inert prime above 24296743': 1, 'inert prime above 3319': 1, 'inert prime above 257948407': 1}
+  gates in all W words: {'P8': 386860, 'H': 181375, 'SW': 8284} (mean per W: P8 83.5, H 39.1, SW 1.8)
+  odd primes in the realised transitions: 52: [3, 5, 11, 13, 17, 19, 29, 37, 41, 43, 53, 59, 61, 67, 73, 83, 89, 97, 101, 109, 113, 137, 149, 173, 193, 197, 233, 257, 281, 313, 353, 433, 457, 521, 569, 593, 809, 881, 929, 953, 1193, 1201, 1289, 1321, 2657, 2777, 3001, 4817, 11161, 11657, 13681, 105913]
+   primes mod 8: {3: 7, 5: 11, 1: 34}
+  time 218.0 s; peak memory 169 MB
+
+== (a) All 52 primes of run 2218: one realised transition with each prime in its denominator ==
+  met in the representative transitions: 52; to find among other pairs: []
+  prime : best success chance p among its transitions, k, real c, odd lcm of V's denominators
+        3 (mod 8 = 3): p = 0.9905 (1/p = 1.01 meetings), k = 18, c = 255 + 180 sqrt2, D = 15; plain p = 0.01373; gates {'P8': 96, 'H': 47, 'SW': 3}
+        5 (mod 8 = 5): p = 0.9905 (1/p = 1.01 meetings), k = 18, c = 255 + 180 sqrt2, D = 15; plain p = 0.01373; gates {'P8': 96, 'H': 47, 'SW': 3}
+       11 (mod 8 = 3): p = 0.7311 (1/p = 1.368 meetings), k = 15, c = 77 + 55 sqrt2, D = 11; plain p = 0.47266; gates {'P8': 84, 'H': 39, 'SW': 2}
+       13 (mod 8 = 5): p = 0.8384 (1/p = 1.193 meetings), k = 28, c = 7501 + 5304 sqrt2, D = 13; plain p = 0.66016; gates {'H': 78, 'P8': 148, 'SW': 1}
+       17 (mod 8 = 1): p = 0.9823 (1/p = 1.018 meetings), k = 19, c = 357 + 255 sqrt2, D = 51; plain p = 0.03969; gates {'H': 50, 'P8': 112, 'SW': 2}
+       19 (mod 8 = 3): p = 0.7485 (1/p = 1.336 meetings), k = 14, c = 57 + 38 sqrt2, D = 19; plain p = 0.35254; gates {'P8': 92, 'H': 41, 'SW': 2}
+       29 (mod 8 = 5): p = 0.9349 (1/p = 1.07 meetings), k = 17, c = 145 + 145 sqrt2, D = 145; plain p = 0.32082; gates {'P8': 88, 'H': 46, 'SW': 2}
+       37 (mod 8 = 5): p = 0.5826 (1/p = 1.716 meetings), k = 29, c = 8843 + 6253 sqrt2, D = 37; plain p = 0.33423; gates {'P8': 152, 'H': 79, 'SW': 1}
+       41 (mod 8 = 1): p = 0.982 (1/p = 1.018 meetings), k = 26, c = 4059 + 2870 sqrt2, D = 41; plain p = 0.1026; gates {'P8': 140, 'H': 73, 'SW': 2}
+       43 (mod 8 = 3): p = 0.6983 (1/p = 1.432 meetings), k = 19, c = 301 + 215 sqrt2, D = 43; plain p = 0.11285; gates {'H': 50, 'P8': 88, 'SW': 2}
+       53 (mod 8 = 5): p = 0.6858 (1/p = 1.458 meetings), k = 12, c = 53, D = 53; plain p = 0.68579; gates {'H': 33, 'P8': 72, 'SW': 3}
+       59 (mod 8 = 3): p = 0.8499 (1/p = 1.177 meetings), k = 12, c = 59, D = 59; plain p = 0.84985; gates {'H': 30, 'P8': 52, 'SW': 1}
+       61 (mod 8 = 5): p = 0.9084 (1/p = 1.101 meetings), k = 12, c = 61, D = 61; plain p = 0.90845; gates {'P8': 84, 'H': 37, 'SW': 2}
+       67 (mod 8 = 3): p = 0.5817 (1/p = 1.719 meetings), k = 18, c = 201 + 134 sqrt2, D = 67; plain p = 0.27399; gates {'P8': 104, 'H': 45, 'SW': 1}
+       73 (mod 8 = 1): p = 0.8959 (1/p = 1.116 meetings), k = 13, c = 39 + 33 sqrt2, D = 219; plain p = 0.00014; gates {'H': 31, 'P8': 60, 'SW': 2}
+       83 (mod 8 = 3): p = 0.4205 (1/p = 2.378 meetings), k = 14, c = 83, D = 83; plain p = 0.42047; gates {'H': 38, 'P8': 84, 'SW': 3}
+       89 (mod 8 = 1): p = 0.9069 (1/p = 1.103 meetings), k = 16, c = 125 + 84 sqrt2, D = 1513; plain p = 0.0; gates {'P8': 72, 'H': 42, 'SW': 2}
+       97 (mod 8 = 1): p = 0.9571 (1/p = 1.045 meetings), k = 14, c = 63 + 44 sqrt2, D = 97; plain p = 0.1127; gates {'P8': 68, 'H': 36, 'SW': 1}
+      101 (mod 8 = 5): p = 0.6226 (1/p = 1.606 meetings), k = 14, c = 101, D = 101; plain p = 0.62262; gates {'P8': 104, 'H': 46, 'SW': 2}
+      109 (mod 8 = 5): p = 0.1813 (1/p = 5.516 meetings), k = 16, c = 109, D = 109; plain p = 0.18129; gates {'P8': 88, 'H': 43, 'SW': 3}
+      113 (mod 8 = 1): p = 0.8783 (1/p = 1.139 meetings), k = 24, c = 1921 + 1356 sqrt2, D = 113; plain p = 0.77936; gates {'P8': 136, 'H': 64}
+      137 (mod 8 = 1): p = 0.6918 (1/p = 1.446 meetings), k = 19, c = 301 + 213 sqrt2, D = 137; plain p = 0.00021; gates {'P8': 100, 'H': 52, 'SW': 3}
+      149 (mod 8 = 5): p = 0.9872 (1/p = 1.013 meetings), k = 17, c = 149 + 149 sqrt2, D = 149; plain p = 0.33876; gates {'P8': 112, 'H': 45, 'SW': 1}
+      173 (mod 8 = 5): p = 0.4567 (1/p = 2.19 meetings), k = 16, c = 173, D = 173; plain p = 0.45668; gates {'P8': 92, 'H': 48, 'SW': 3}
+      193 (mod 8 = 1): p = 0.9937 (1/p = 1.006 meetings), k = 9, c = 7 + 11 sqrt2, D = 193; plain p = 0.0; gates {'P8': 56, 'H': 24}
+      197 (mod 8 = 5): p = 0.916 (1/p = 1.092 meetings), k = 23, c = 1379 + 985 sqrt2, D = 197; plain p = 0.03701; gates {'P8': 124, 'H': 64, 'SW': 1}
+      233 (mod 8 = 1): p = 0.49 (1/p = 2.041 meetings), k = 12, c = 25 + 14 sqrt2, D = 233; plain p = 0.05769; gates {'P8': 56, 'H': 31, 'SW': 1}
+      257 (mod 8 = 1): p = 0.8761 (1/p = 1.141 meetings), k = 25, c = 2711 + 1917 sqrt2, D = 257; plain p = 3e-05; gates {'P8': 132, 'H': 67, 'SW': 2}
+      281 (mod 8 = 1): p = 0.4327 (1/p = 2.311 meetings), k = 20, c = 337 + 238 sqrt2, D = 281; plain p = 0.0008; gates {'H': 53, 'P8': 100, 'SW': 2}
+      313 (mod 8 = 1): p = 0.7451 (1/p = 1.342 meetings), k = 18, c = 227 + 152 sqrt2, D = 5321; plain p = 0.00548; gates {'H': 46, 'P8': 100, 'SW': 1}
+      353 (mod 8 = 1): p = 0.9879 (1/p = 1.012 meetings), k = 14, c = 65 + 44 sqrt2, D = 353; plain p = 0.00021; gates {'H': 36, 'P8': 68, 'SW': 1}
+      433 (mod 8 = 1): p = 0.9397 (1/p = 1.064 meetings), k = 11, c = 17 + 19 sqrt2, D = 433; plain p = 4e-05; gates {'P8': 72, 'H': 32, 'SW': 2}
+      457 (mod 8 = 1): p = 0.9681 (1/p = 1.033 meetings), k = 10, c = 23 + 6 sqrt2, D = 457; plain p = None; gates {'H': 28, 'P8': 56, 'SW': 2}
+      521 (mod 8 = 1): p = 0.9508 (1/p = 1.052 meetings), k = 24, c = 1997 + 1412 sqrt2, D = 521; plain p = 0.84365; gates {'P8': 156, 'H': 70, 'SW': 1}
+      569 (mod 8 = 1): p = 0.71 (1/p = 1.408 meetings), k = 22, c = 863 + 610 sqrt2, D = 569; plain p = 0.0209; gates {'P8': 104, 'H': 55, 'SW': 1}
+      593 (mod 8 = 1): p = 0.9178 (1/p = 1.09 meetings), k = 10, c = 25 + 4 sqrt2, D = 593; plain p = 0.91782; gates {'H': 40, 'P8': 72}
+      809 (mod 8 = 1): p = 0.3877 (1/p = 2.579 meetings), k = 13, c = 21 + 25 sqrt2, D = 809; plain p = 0.01765; gates {'P8': 72, 'H': 38, 'SW': 2}
+      881 (mod 8 = 1): p = 0.9622 (1/p = 1.039 meetings), k = 25, c = 2841 + 2009 sqrt2, D = 881; plain p = None; gates {'P8': 124, 'H': 69, 'SW': 2}
+      929 (mod 8 = 1): p = 0.6965 (1/p = 1.436 meetings), k = 16, c = 109 + 74 sqrt2, D = 929; plain p = 0.09243; gates {'P8': 96, 'H': 46}
+      953 (mod 8 = 1): p = 0.8142 (1/p = 1.228 meetings), k = 13, c = 35 + 33 sqrt2, D = 953; plain p = 0.01746; gates {'H': 39, 'P8': 88, 'SW': 3}
+     1193 (mod 8 = 1): p = 0.6242 (1/p = 1.602 meetings), k = 19, c = 285 + 203 sqrt2, D = 1193; plain p = None; gates {'H': 48, 'P8': 88, 'SW': 2}
+     1201 (mod 8 = 1): p = 0.6073 (1/p = 1.647 meetings), k = 18, c = 201 + 140 sqrt2, D = 1201; plain p = 0.28602; gates {'H': 44, 'P8': 72, 'SW': 2}
+     1289 (mod 8 = 1): p = 0.2256 (1/p = 4.432 meetings), k = 14, c = 41 + 14 sqrt2, D = 1289; plain p = None; gates {'P8': 92, 'H': 35}
+     1321 (mod 8 = 1): p = 0.5023 (1/p = 1.991 meetings), k = 15, c = 59 + 49 sqrt2, D = 1321; plain p = 0.04856; gates {'H': 45, 'P8': 104, 'SW': 1}
+     2657 (mod 8 = 1): p = 0.7101 (1/p = 1.408 meetings), k = 20, c = 433 + 304 sqrt2, D = 2657; plain p = None; gates {'H': 54, 'P8': 124, 'SW': 3}
+     2777 (mod 8 = 1): p = 0.695 (1/p = 1.439 meetings), k = 32, c = 27317 + 19316 sqrt2, D = 2777; plain p = 0.00053; gates {'P8': 168, 'H': 85, 'SW': 1}
+     3001 (mod 8 = 1): p = 0.8362 (1/p = 1.196 meetings), k = 21, c = 661 + 469 sqrt2, D = 3001; plain p = 0.07174; gates {'P8': 128, 'H': 59, 'SW': 1}
+     4817 (mod 8 = 1): p = 0.973 (1/p = 1.028 meetings), k = 31, c = 22855 + 16161 sqrt2, D = 4817; plain p = 0.15725; gates {'P8': 160, 'H': 82, 'SW': 2}
+    11161 (mod 8 = 1): p = 0.4947 (1/p = 2.021 meetings), k = 14, c = 107 - 12 sqrt2, D = 11161; plain p = 0.00023; gates {'P8': 68, 'H': 33, 'SW': 2}
+    11657 (mod 8 = 1): p = 0.9834 (1/p = 1.017 meetings), k = 40, c = 519913 + 367634 sqrt2, D = 11657; plain p = 0.19358; gates {'P8': 196, 'H': 111, 'SW': 2}
+    13681 (mod 8 = 1): p = 0.7701 (1/p = 1.299 meetings), k = 29, c = 10161 + 7193 sqrt2, D = 232577; plain p = 0.05862; gates {'P8': 156, 'H': 83}
+   105913 (mod 8 = 1): p = 0.843 (1/p = 1.186 meetings), k = 28, c = 7525 + 5316 sqrt2, D = 105913; plain p = 0.00138; gates {'P8': 152, 'H': 74, 'SW': 2}
+
+== (b) Which primes the protocol reaches ==
+  (b1) one-line phase turns diag(Q/conj(Q), 1) for each odd prime p < 120 (Q a prime of Z[zeta8] above p):
+      3 (3 mod 8): real c: p = 0.8701 (k = 11; plain p = 0.14062), ok True, gates {'P8': 92, 'H': 42, 'SW': 1}; complex c = conj(Q) lambda^m: p = 0.8452 (k = 12)
+      5 (5 mod 8): real c: p = 0.8294 (k = 10; plain p = 0.39062), ok True, gates {'P8': 88, 'H': 38}; complex c = conj(Q) lambda^m: p = 0.9668 (k = 10)
+      7 (7 mod 8): prime above is pi = -3 + 1 sqrt2 (real, self-conjugate); pi/conj(pi) = (Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): a unit, no phase with denominator 7
+     11 (3 mod 8): real c: p = 0.7311 (k = 15; plain p = 0.47266), ok True, gates {'P8': 116, 'H': 58, 'SW': 1}; complex c = conj(Q) lambda^m: p = 0.7748 (k = 14)
+     13 (5 mod 8): real c: p = 0.8384 (k = 28; plain p = 0.66016), ok True, gates {'P8': 244, 'H': 110, 'SW': 1}; complex c = conj(Q) lambda^m: p = 0.972 (k = 19)
+     17 (1 mod 8): real c: p = 0.968 (k = 15; plain p = 0.01842), ok True, gates {'P8': 148, 'H': 58, 'SW': 1}; complex c = conj(Q) lambda^m: p = 0.8398 (k = 9)
+     19 (3 mod 8): real c: p = 0.7485 (k = 14; plain p = 0.35254), ok True, gates {'P8': 120, 'H': 54, 'SW': 2}; complex c = conj(Q) lambda^m: p = 0.8652 (k = 7)
+     23 (7 mod 8): prime above is pi = -5 + 1 sqrt2 (real, self-conjugate); pi/conj(pi) = (Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): a unit, no phase with denominator 23
+     29 (5 mod 8): real c: p = 0.8213 (k = 10; plain p = 0.82129), ok True, gates {'H': 38, 'P8': 88, 'SW': 2}; complex c = conj(Q) lambda^m: p = 0.9062 (k = 5)
+     31 (7 mod 8): prime above is pi = 1 - 4 sqrt2 (real, self-conjugate); pi/conj(pi) = (Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): a unit, no phase with denominator 31
+     37 (5 mod 8): real c: p = 0.5826 (k = 29; plain p = 0.33423), ok True, gates {'P8': 256, 'H': 114, 'SW': 2}; complex c = conj(Q) lambda^m: p = 0.6916 (k = 21)
+     41 (1 mod 8): real c: p = 0.6578 (k = 25; plain p = 0.37734), ok True; complex c = conj(Q) lambda^m: p = 0.9502 (k = 11)
+     43 (3 mod 8): real c: p = 0.6983 (k = 19; plain p = 0.11285), ok True; complex c = conj(Q) lambda^m: p = 0.5196 (k = 14)
+     47 (7 mod 8): prime above is pi = -7 + 1 sqrt2 (real, self-conjugate); pi/conj(pi) = (Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): a unit, no phase with denominator 47
+     53 (5 mod 8): real c: p = 0.6858 (k = 12; plain p = 0.68579), ok True; complex c = conj(Q) lambda^m: p = 0.8791 (k = 11)
+     59 (3 mod 8): real c: p = 0.8499 (k = 12; plain p = 0.84985), ok True; complex c = conj(Q) lambda^m: p = 0.9219 (k = 6)
+     61 (5 mod 8): real c: p = 0.9084 (k = 12; plain p = 0.90845), ok True; complex c = conj(Q) lambda^m: p = 0.9531 (k = 6)
+     67 (3 mod 8): real c: p = 0.5817 (k = 18; plain p = 0.27399), ok True; complex c = conj(Q) lambda^m: p = 0.7627 (k = 9)
+     71 (7 mod 8): prime above is pi = 1 - 6 sqrt2 (real, self-conjugate); pi/conj(pi) = (Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): a unit, no phase with denominator 71
+     73 (1 mod 8): real c: p = 0.5465 (k = 8; plain p = None), ok True; complex c = conj(Q) lambda^m: p = 0.8331 (k = 14)
+     79 (7 mod 8): prime above is pi = -9 + 1 sqrt2 (real, self-conjugate); pi/conj(pi) = (Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): a unit, no phase with denominator 79
+     83 (3 mod 8): real c: p = 0.4205 (k = 14; plain p = 0.42047), ok True; complex c = conj(Q) lambda^m: p = 0.9448 (k = 9)
+     89 (1 mod 8): real c: p = 0.8898 (k = 21; plain p = None), ok True; complex c = conj(Q) lambda^m: p = 0.8548 (k = 17)
+     97 (1 mod 8): real c: p = 0.9281 (k = 7; plain p = 0.00498), ok True; complex c = conj(Q) lambda^m: p = 0.5991 (k = 8)
+    101 (5 mod 8): real c: p = 0.6226 (k = 14; plain p = 0.62262), ok True; complex c = conj(Q) lambda^m: p = 0.8892 (k = 17)
+    103 (7 mod 8): prime above is pi = -11 + 3 sqrt2 (real, self-conjugate); pi/conj(pi) = (Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): a unit, no phase with denominator 103
+    107 (3 mod 8): real c: p = 0.1747 (k = 16; plain p = 0.1747), ok True; complex c = conj(Q) lambda^m: p = 0.6465 (k = 15)
+    109 (5 mod 8): real c: p = 0.1813 (k = 16; plain p = 0.18129), ok True; complex c = conj(Q) lambda^m: p = 0.8516 (k = 7)
+    113 (1 mod 8): real c: p = 0.4547 (k = 25; plain p = 0.03461), ok True; complex c = conj(Q) lambda^m: p = 0.8903 (k = 21)
+  (b2) SU(2) turns with a 7-mod-8 denominator: V = [[x + i y, -(z - i w)], [z + i w, x - i y]] / p, x^2 + y^2 + z^2 + w^2 = p^2, not all divisible by p:
+      7: (x, y, z, w) = (3, 2, 0, 6); V unitary True; odd denominator 7; c0 = 7; protocol: p = 0.8628 (k = 16), ok True, gates {'P8': 92, 'H': 44, 'SW': 1}; norm candidates rejected {'inert prime above 31': 1, 'inert prime above 23': 1, 'ok': 1}
+     23: (x, y, z, w) = (5, 4, 2, 22); V unitary True; odd denominator 23; c0 = 23; protocol: p = 0.5166 (k = 10), ok True, gates {'H': 28, 'P8': 60, 'SW': 1}; norm candidates rejected {'inert prime above 7': 5, 'inert prime above 263': 1, 'inert prime above 31': 1, 'inert prime above 47': 1, 'ok': 1}
+     31: (x, y, z, w) = (6, 4, 3, 30); V unitary True; odd denominator 31; c0 = 31; protocol: p = 0.2346 (k = 12), ok True, gates {'H': 38, 'P8': 80, 'SW': 2}; norm candidates rejected {'inert prime above 7': 8, 'inert prime above 271': 1, 'inert prime above 23': 4, 'inert prime above 254911': 1, 'inert prime above 79': 1, 'inert prime above 1087': 1, 'inert prime above 47': 1, 'inert prime above 167': 1, 'inert prime above 439': 1, 'ok': 1}
+     47: (x, y, z, w) = (8, 5, 2, 46); V unitary True; odd denominator 47; c0 = 47; protocol: p = 0.9401 (k = 29), ok True; norm candidates rejected {'ok': 1}
+     71: (x, y, z, w) = (10, 5, 4, 70); V unitary True; odd denominator 71; c0 = 71; protocol: p = 0.7362 (k = 28), ok True; norm candidates rejected {'inert prime above 25679': 1, 'inert prime above 31': 1, 'inert prime above 13645783': 1, 'ok': 1}
+     79: (x, y, z, w) = (11, 6, 0, 78); V unitary True; odd denominator 79; c0 = 79; protocol: p = 0.1073 (k = 26), ok True; norm candidates rejected {'inert prime above 31': 3, 'inert prime above 2543': 1, 'inert prime above 71': 1, 'inert prime above 7': 14, 'inert prime above 1951': 1, 'inert prime above 1231': 1, 'inert prime above 23': 2, 'inert prime above 437519': 1, 'inert prime above 6247': 1, 'inert prime above 4463': 1, 'inert prime above 311': 1, 'inert prime above 647': 1, 'inert prime above 6959': 1, 'ok': 1}
+    103: (x, y, z, w) = (12, 6, 5, 102); V unitary True; odd denominator 103; c0 = 103; protocol: p = 0.4718 (k = 17), ok True; norm candidates rejected {'inert prime above 7': 7, 'inert prime above 2685311': 1, 'inert prime above 174071': 1, 'ok': 1}
+
+  (b3) By hand (lattice argument, in lab_notes): joiners of two reached states are integral at every prime above p = 7 mod 8. Data: primes in all realised transitions mod 8 = {3: 7, 5: 11, 1: 34}
+
+Total time 226.8 s; peak memory 169 MB

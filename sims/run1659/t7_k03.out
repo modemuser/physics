@@ -1,0 +1,14 @@
+LxL (=L x conj R) band-label err 4.965068306494546e-16 4.965068306494546e-16 k0 [0.1309 0.2618 0.2618]
+ t= 0 pair centroid along n=-0.008 cubes (single -0.013); long rms pair 4.309 single 6.099; transv pair 4.432 single 6.363; h=-0.9787 [-0.9977,-0.9071]; J2=1.9967 [1.9869,1.9983]
+ t= 8 pair centroid along n=3.655 cubes (single 3.674); long rms pair 4.313 single 6.112; transv pair 4.467 single 6.422; h=-0.9789 [-0.9979,-0.9074]; J2=1.9969 [1.9859,1.9985]
+ t=16 pair centroid along n=7.331 cubes (single 7.293); long rms pair 4.325 single 6.184; transv pair 4.569 single 6.597; h=-0.9790 [-0.9980,-0.9079]; J2=1.9971 [1.9853,1.9987]
+ t=24 pair centroid along n=11.017 cubes (single 10.679); long rms pair 4.359 single 6.497; transv pair 4.741 single 6.934; h=-0.9792 [-0.9983,-0.9091]; J2=1.9974 [1.9848,1.9988]
+ t=32 pair centroid along n=14.637 cubes (single 13.456); long rms pair 4.558 single 7.462; transv pair 5.029 single 7.578; h=-0.9794 [-0.9985,-0.9102]; J2=1.9976 [1.9848,1.9990]
+9.57387924194336
+LxR band-label err 4.965068306494546e-16 4.47545209131181e-16 k0 [0.1309 0.2618 0.2618]
+ t= 0 pair centroid along n=0.001 cubes (single -0.013); long rms pair 4.320 single 6.099; transv pair 4.435 single 6.363; h=0.0002 [-0.0032,0.0043]; J2=1.0378 [1.0021,1.1686]
+ t= 8 pair centroid along n=3.668 cubes (single 3.674); long rms pair 4.324 single 6.112; transv pair 4.469 single 6.422; h=0.0001 [-0.0030,0.0044]; J2=1.0373 [1.0022,1.1674]
+ t=16 pair centroid along n=7.346 cubes (single 7.293); long rms pair 4.336 single 6.184; transv pair 4.571 single 6.597; h=-0.0000 [-0.0030,0.0043]; J2=1.0357 [1.0023,1.1599]
+ t=24 pair centroid along n=11.035 cubes (single 10.679); long rms pair 4.368 single 6.497; transv pair 4.742 single 6.934; h=-0.0001 [-0.0030,0.0042]; J2=1.0332 [1.0022,1.1504]
+ t=32 pair centroid along n=14.659 cubes (single 13.456); long rms pair 4.559 single 7.462; transv pair 5.026 single 7.578; h=-0.0002 [-0.0031,0.0041]; J2=1.0303 [1.0020,1.1361]
+9.470953226089478

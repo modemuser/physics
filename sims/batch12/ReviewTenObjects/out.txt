@@ -1,0 +1,22 @@
+36 A7s in E7_gamma: 36, W orbits: [1, 5, 15, 15]
+b pairings: five=3/2, three=-5/2, b == 4 N_5: True
+Odd roots (112): match +-(e_i+e_j) +- (1/2)gamma: 112/112; match +- (1/2)theta: 0/112
+Dictionary (type | kind -> count):
+  four_F1_T3       | e^c          : 5
+  four_F2_T2       | d^c          : 30
+  four_F3_T1       | dbar         : 30
+  four_F4_T0       | ebar         : 5
+  gamma            | W            : 2
+  odd_FF           | L            : 20
+  odd_FF           | Lbar         : 20
+  odd_FT           | Q            : 30
+  odd_FT           | Qbar         : 30
+  odd_TT           | X            : 12
+  step_F->F        | nu^c/singlet : 20
+  step_F->T        | u^c          : 15
+  step_T->F        | ubar(u)      : 15
+  step_T->T        | gluon        : 6
+Ten objects: 20 + 20 + 200 = 240
+70 fours W orbits: [5, 5, 15, 15, 15, 15]
+H on 36 A7s of E7(alpha_2): [1, 5, 15, 15]; copy +-4 distribution in H A7: {'four_F1_T3': {-4: 2}, 'four_F4_T0': {4: 2}, 'odd_FF': {4: 2, -4: 2}, 'odd_TT': {4: 6, -4: 6}, 'step_F->T': {4: 6}, 'step_T->F': {-4: 6}}
+Max overlap between old 16 and Frame A 16: 4

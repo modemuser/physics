@@ -1,0 +1,56 @@
+{
+  "m": 0.05,
+  "square_checks": [
+    {
+      "q": 0.005,
+      "err_strang_vs_Vfixed_half_sq": 0.00032180389581460485,
+      "err_strang_vs_Vstrang_half_sq": 4.127295681185948e-06,
+      "err_strang_vs_palindromic_Wfixed_Wrev": 2.225099870044981e-16,
+      "err_fixed_vs_Vfixed_third_cubed": 0.00042936368372812765
+    },
+    {
+      "q": 0.02,
+      "err_strang_vs_Vfixed_half_sq": 0.0013288837322139495,
+      "err_strang_vs_Vstrang_half_sq": 2.2417326800160764e-05,
+      "err_strang_vs_palindromic_Wfixed_Wrev": 2.2207172155845823e-16,
+      "err_fixed_vs_Vfixed_third_cubed": 0.0017762887561484182
+    },
+    {
+      "q": 0.05,
+      "err_strang_vs_Vfixed_half_sq": 0.003853673923117891,
+      "err_strang_vs_Vstrang_half_sq": 0.00011412130313708454,
+      "err_strang_vs_palindromic_Wfixed_Wrev": 1.5792669121965653e-16,
+      "err_fixed_vs_Vfixed_third_cubed": 0.005150838293118754
+    }
+  ],
+  "isotropy_table": [
+    {
+      "q": 0.005,
+      "aniso_U_fixed": 0.003849009140551125,
+      "aniso_V_fixed_half": 0.0019245018175237153,
+      "aniso_V_third_cubed": 0.0012830008708424423,
+      "aniso_U_strang": 2.777785195541384e-06,
+      "aniso_V_strang_half_sq": 6.944456029801641e-07,
+      "aniso_spec_sqrt": 2.777787174835193e-06
+    },
+    {
+      "q": 0.02,
+      "aniso_U_fixed": 0.01539647723888921,
+      "aniso_V_fixed_half": 0.007698062381801546,
+      "aniso_V_third_cubed": 0.0051320198147808554,
+      "aniso_U_strang": 4.444619664261329e-05,
+      "aniso_V_strang_half_sq": 1.111122072123572e-05,
+      "aniso_spec_sqrt": 4.444619674561962e-05
+    },
+    {
+      "q": 0.05,
+      "aniso_U_fixed": 0.038497360106907845,
+      "aniso_V_fixed_half": 0.019245927527275775,
+      "aniso_V_third_cubed": 0.012830278189237859,
+      "aniso_U_strang": 0.000277846227552172,
+      "aniso_V_strang_half_sq": 6.944872398674526e-05,
+      "aniso_spec_sqrt": 0.0002778462275636189
+    }
+  ],
+  "elapsed_s": 0.0752110481262207
+}

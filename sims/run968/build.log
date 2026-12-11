@@ -1,0 +1,6 @@
+⚠ [9047/9077] Replayed Physics.Green933
+warning: Physics/Green933.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9058/9077] Replayed Physics.Defs
+warning: Physics/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9077/9077] Built Physics.LeadBcc968 (34s)
+Build completed successfully (9077 jobs).

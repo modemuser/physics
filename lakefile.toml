@@ -1,0 +1,42 @@
+name = "physics"
+defaultTargets = ["Physics", "Laws", "Reached", "Mixed", "TopDown", "Contrib"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Physics"
+srcDir = "src/lean"
+globs = ["Physics", "Physics.+"]
+
+[[lean_lib]]
+name = "Laws"
+srcDir = "src/lean"
+globs = ["Laws", "Laws.+"]
+
+[[lean_lib]]
+name = "Reached"
+srcDir = "src/lean"
+globs = ["Reached", "Reached.+"]
+
+[[lean_lib]]
+name = "Mixed"
+srcDir = "src/lean"
+globs = ["Mixed", "Mixed.+"]
+
+[[lean_lib]]
+name = "TopDown"
+srcDir = "src/lean"
+globs = ["TopDown", "TopDown.+"]
+
+[[lean_lib]]
+name = "Contrib"
+srcDir = "src/lean"
+globs = ["Contrib", "Contrib.+"]

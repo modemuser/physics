@@ -1,0 +1,7 @@
+[  0.00s] Inner product <step, gamma12>: {0: 12}
+[  0.33s] 240 W(E8)-images in STEP_SET: 0; g_1804(240) in STEP_SET: 12; g_1804^-1(12 steps) in E8: 12 (odd_A=8, odd_B=0)
+[  0.33s] Running W(E12) BFS to >= 100,000 elements...
+[  1.44s] BFS reached 100000 distinct W(E12) elements (max L=8), 262 distinct g(gamma) images, step_hits=0
+[  1.44s] Explicit W(E12) word mapping gamma -> n_1 - n_2 has length 18 (simple root 8 -> 10)
+[  1.45s] Simple-reflection root distance from 12 steps: to E8 = (4, (0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0)), to gamma = None, to g04(gamma) = None
+[  1.45s] Inner products <step, E8_roots> = [0]; <step, g04(E8_roots)> = [-2, -1, 0, 1, 2]

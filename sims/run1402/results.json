@@ -1,0 +1,2277 @@
+{
+ "kinds_per_frame": {
+  "colour's six": 6,
+  "the weak pair": 2,
+  "leptoquark-shaped twelve (slab 4)": 12,
+  "matter-like twenty (slab 5)": 20,
+  "the three copies": 48,
+  "the fourth copy": 16,
+  "mirrors of the three copies": 48,
+  "mirror of the fourth copy": 16,
+  "Higgs-shaped": 24,
+  "triplets of the tens": 36,
+  "carriers between copies": 12
+ },
+ "things_per_frame": [
+  {
+   "frame": -3,
+   "things": 240,
+   "all nine numbers not below nought": 0,
+   "all nine not above nought": 240,
+   "mixed signs": 0,
+   "least sum of the nine numbers": -119,
+   "greatest": -61,
+   "things using all nine nodes": 240,
+   "nodes of the diagram at this frame": []
+  },
+  {
+   "frame": -2,
+   "things": 240,
+   "all nine numbers not below nought": 0,
+   "all nine not above nought": 240,
+   "mixed signs": 0,
+   "least sum of the nine numbers": -89,
+   "greatest": -31,
+   "things using all nine nodes": 240,
+   "nodes of the diagram at this frame": []
+  },
+  {
+   "frame": -1,
+   "things": 240,
+   "all nine numbers not below nought": 0,
+   "all nine not above nought": 240,
+   "mixed signs": 0,
+   "least sum of the nine numbers": -59,
+   "greatest": -1,
+   "things using all nine nodes": 225,
+   "nodes of the diagram at this frame": []
+  },
+  {
+   "frame": 0,
+   "things": 240,
+   "all nine numbers not below nought": 120,
+   "all nine not above nought": 120,
+   "mixed signs": 0,
+   "least sum of the nine numbers": -29,
+   "greatest": 29,
+   "things using all nine nodes": 0,
+   "nodes of the diagram at this frame": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "frame": 1,
+   "things": 240,
+   "all nine numbers not below nought": 240,
+   "all nine not above nought": 0,
+   "mixed signs": 0,
+   "least sum of the nine numbers": 1,
+   "greatest": 59,
+   "things using all nine nodes": 225,
+   "nodes of the diagram at this frame": [
+    9
+   ]
+  },
+  {
+   "frame": 2,
+   "things": 240,
+   "all nine numbers not below nought": 240,
+   "all nine not above nought": 0,
+   "mixed signs": 0,
+   "least sum of the nine numbers": 31,
+   "greatest": 89,
+   "things using all nine nodes": 240,
+   "nodes of the diagram at this frame": []
+  },
+  {
+   "frame": 3,
+   "things": 240,
+   "all nine numbers not below nought": 240,
+   "all nine not above nought": 0,
+   "mixed signs": 0,
+   "least sum of the nine numbers": 61,
+   "greatest": 119,
+   "things using all nine nodes": 240,
+   "nodes of the diagram at this frame": []
+  }
+ ],
+ "frame_step": {
+  "vector": [
+   2,
+   3,
+   4,
+   6,
+   5,
+   4,
+   3,
+   2,
+   1
+  ],
+  "sum": 30,
+  "length": 0,
+  "pairs to nought with every thing": true
+ },
+ "nine_nodes": [
+  {
+   "node": 1,
+   "frame": 0,
+   "kind": "colour's six",
+   "name": "colour carrier (one of colour's eight)"
+  },
+  {
+   "node": 2,
+   "frame": 0,
+   "kind": "the weak pair",
+   "name": "weak carrier (one of weak's three)"
+  },
+  {
+   "node": 3,
+   "frame": 0,
+   "kind": "colour's six",
+   "name": "colour carrier (one of colour's eight)"
+  },
+  {
+   "node": 4,
+   "frame": 0,
+   "kind": "leptoquark-shaped twelve (slab 4)",
+   "name": "one of the twelve that would turn a quark into a lepton"
+  },
+  {
+   "node": 5,
+   "frame": 0,
+   "kind": "matter-like twenty (slab 5)",
+   "name": "in a matter-like set of slab 5 that belongs to no copy: shape (1,1)_{1}"
+  },
+  {
+   "node": 6,
+   "frame": 0,
+   "kind": "the three copies",
+   "name": "neutrino's conjugate, of the copy arriving at slab 6"
+  },
+  {
+   "node": 7,
+   "frame": 0,
+   "kind": "carriers between copies",
+   "name": "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (1, 1, 0))"
+  },
+  {
+   "node": 8,
+   "frame": 0,
+   "kind": "carriers between copies",
+   "name": "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (1, 1, 1))"
+  },
+  {
+   "node": 9,
+   "frame": 1,
+   "kind": "carriers between copies",
+   "name": "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 1) onto (-3, -2, -1))"
+  }
+ ],
+ "form_on_difference_by_gap": {
+  "0": {
+   "0": 1,
+   "2": 56,
+   "4": 126,
+   "6": 56,
+   "8": 1
+  },
+  "1": {
+   "0": 1,
+   "2": 56,
+   "4": 126,
+   "6": 56,
+   "8": 1
+  },
+  "2": {
+   "0": 1,
+   "2": 56,
+   "4": 126,
+   "6": 56,
+   "8": 1
+  },
+  "3": {
+   "0": 1,
+   "2": 56,
+   "4": 126,
+   "6": 56,
+   "8": 1
+  }
+ },
+ "form_on_difference_note": "value 0 at gap 0 is the thing itself; at any other gap it is the same root at the other frame",
+ "pairings_from_one_thing_per_frame": {
+  "-2": 1,
+  "-1": 56,
+  "0": 126,
+  "1": 56,
+  "2": 1
+ },
+ "neighbours_by_kind": {
+  "colour's six": {
+   "colour's six": 2,
+   "the weak pair": 0,
+   "leptoquark-shaped twelve (slab 4)": 4,
+   "matter-like twenty (slab 5)": 6,
+   "the three copies": 12,
+   "the fourth copy": 4,
+   "mirrors of the three copies": 12,
+   "mirror of the fourth copy": 4,
+   "Higgs-shaped": 0,
+   "triplets of the tens": 12,
+   "carriers between copies": 0
+  },
+  "the weak pair": {
+   "colour's six": 0,
+   "the weak pair": 0,
+   "leptoquark-shaped twelve (slab 4)": 6,
+   "matter-like twenty (slab 5)": 6,
+   "the three copies": 12,
+   "the fourth copy": 4,
+   "mirrors of the three copies": 12,
+   "mirror of the fourth copy": 4,
+   "Higgs-shaped": 12,
+   "triplets of the tens": 0,
+   "carriers between copies": 0
+  },
+  "leptoquark-shaped twelve (slab 4)": {
+   "colour's six": 2,
+   "the weak pair": 1,
+   "leptoquark-shaped twelve (slab 4)": 3,
+   "matter-like twenty (slab 5)": 6,
+   "the three copies": 12,
+   "the fourth copy": 4,
+   "mirrors of the three copies": 12,
+   "mirror of the fourth copy": 4,
+   "Higgs-shaped": 6,
+   "triplets of the tens": 6,
+   "carriers between copies": 0
+  },
+  "matter-like twenty (slab 5)": {
+   "colour's six": [
+    0,
+    2
+   ],
+   "the weak pair": [
+    0,
+    1
+   ],
+   "leptoquark-shaped twelve (slab 4)": [
+    3,
+    6
+   ],
+   "matter-like twenty (slab 5)": 6,
+   "the three copies": 12,
+   "the fourth copy": 4,
+   "mirrors of the three copies": 12,
+   "mirror of the fourth copy": 4,
+   "Higgs-shaped": [
+    0,
+    12
+   ],
+   "triplets of the tens": [
+    0,
+    12
+   ],
+   "carriers between copies": 0
+  },
+  "the three copies": {
+   "colour's six": [
+    0,
+    2
+   ],
+   "the weak pair": [
+    0,
+    1
+   ],
+   "leptoquark-shaped twelve (slab 4)": [
+    0,
+    6
+   ],
+   "matter-like twenty (slab 5)": [
+    4,
+    10
+   ],
+   "the three copies": 10,
+   "the fourth copy": 5,
+   "mirrors of the three copies": 12,
+   "mirror of the fourth copy": 1,
+   "Higgs-shaped": 6,
+   "triplets of the tens": 9,
+   "carriers between copies": 3
+  },
+  "the fourth copy": {
+   "colour's six": [
+    0,
+    2
+   ],
+   "the weak pair": [
+    0,
+    1
+   ],
+   "leptoquark-shaped twelve (slab 4)": [
+    0,
+    6
+   ],
+   "matter-like twenty (slab 5)": [
+    4,
+    10
+   ],
+   "the three copies": 15,
+   "the fourth copy": 0,
+   "mirrors of the three copies": 3,
+   "mirror of the fourth copy": 10,
+   "Higgs-shaped": 6,
+   "triplets of the tens": 9,
+   "carriers between copies": 3
+  },
+  "mirrors of the three copies": {
+   "colour's six": [
+    0,
+    2
+   ],
+   "the weak pair": [
+    0,
+    1
+   ],
+   "leptoquark-shaped twelve (slab 4)": [
+    0,
+    6
+   ],
+   "matter-like twenty (slab 5)": [
+    4,
+    10
+   ],
+   "the three copies": 12,
+   "the fourth copy": 1,
+   "mirrors of the three copies": 10,
+   "mirror of the fourth copy": 5,
+   "Higgs-shaped": 6,
+   "triplets of the tens": 9,
+   "carriers between copies": 3
+  },
+  "mirror of the fourth copy": {
+   "colour's six": [
+    0,
+    2
+   ],
+   "the weak pair": [
+    0,
+    1
+   ],
+   "leptoquark-shaped twelve (slab 4)": [
+    0,
+    6
+   ],
+   "matter-like twenty (slab 5)": [
+    4,
+    10
+   ],
+   "the three copies": 3,
+   "the fourth copy": 10,
+   "mirrors of the three copies": 15,
+   "mirror of the fourth copy": 0,
+   "Higgs-shaped": 6,
+   "triplets of the tens": 9,
+   "carriers between copies": 3
+  },
+  "Higgs-shaped": {
+   "colour's six": 0,
+   "the weak pair": 1,
+   "leptoquark-shaped twelve (slab 4)": 3,
+   "matter-like twenty (slab 5)": 4,
+   "the three copies": [
+    8,
+    16
+   ],
+   "the fourth copy": [
+    0,
+    8
+   ],
+   "mirrors of the three copies": [
+    8,
+    16
+   ],
+   "mirror of the fourth copy": [
+    0,
+    8
+   ],
+   "Higgs-shaped": 6,
+   "triplets of the tens": 6,
+   "carriers between copies": 4
+  },
+  "triplets of the tens": {
+   "colour's six": 2,
+   "the weak pair": 0,
+   "leptoquark-shaped twelve (slab 4)": 2,
+   "matter-like twenty (slab 5)": 4,
+   "the three copies": [
+    8,
+    16
+   ],
+   "the fourth copy": [
+    0,
+    8
+   ],
+   "mirrors of the three copies": [
+    8,
+    16
+   ],
+   "mirror of the fourth copy": [
+    0,
+    8
+   ],
+   "Higgs-shaped": 4,
+   "triplets of the tens": 8,
+   "carriers between copies": 4
+  },
+  "carriers between copies": {
+   "colour's six": 0,
+   "the weak pair": 0,
+   "leptoquark-shaped twelve (slab 4)": 0,
+   "matter-like twenty (slab 5)": 0,
+   "the three copies": [
+    0,
+    16
+   ],
+   "the fourth copy": [
+    0,
+    16
+   ],
+   "mirrors of the three copies": [
+    0,
+    16
+   ],
+   "mirror of the fourth copy": [
+    0,
+    16
+   ],
+   "Higgs-shaped": 8,
+   "triplets of the tens": 12,
+   "carriers between copies": 4
+  }
+ },
+ "neighbours_of_closing_node": {
+  "carriers between copies": 4,
+  "the three copies": 16,
+  "triplets of the tens": 12,
+  "Higgs-shaped": 8,
+  "mirror of the fourth copy": 16
+ },
+ "form_net_steps_by_pairing": {
+  "-2": [
+   3
+  ],
+  "-1": [
+   1
+  ],
+  "0": [
+   2
+  ],
+  "1": [
+   2
+  ],
+  "2": "0 at the same frame (the thing itself); 2 at any other frame"
+ },
+ "common_neighbours_per_frame_by_pairing": {
+  "-2": 0,
+  "-1": 1,
+  "0": 12,
+  "1": 27,
+  "2": 56
+ },
+ "mirror_net_from_node_1_at_frame_0": [
+  {
+   "frame gap": -6,
+   "least steps": 146,
+   "most steps": 203,
+   "mean steps": 174.5
+  },
+  {
+   "frame gap": -5,
+   "least steps": 117,
+   "most steps": 174,
+   "mean steps": 145.5
+  },
+  {
+   "frame gap": -4,
+   "least steps": 88,
+   "most steps": 145,
+   "mean steps": 116.5
+  },
+  {
+   "frame gap": -3,
+   "least steps": 59,
+   "most steps": 116,
+   "mean steps": 87.5
+  },
+  {
+   "frame gap": -2,
+   "least steps": 30,
+   "most steps": 87,
+   "mean steps": 58.5
+  },
+  {
+   "frame gap": -1,
+   "least steps": 8,
+   "most steps": 58,
+   "mean steps": 29.8
+  },
+  {
+   "frame gap": 0,
+   "least steps": 0,
+   "most steps": 29,
+   "mean steps": 11.23
+  },
+  {
+   "frame gap": 1,
+   "least steps": 7,
+   "most steps": 57,
+   "mean steps": 28.8
+  },
+  {
+   "frame gap": 2,
+   "least steps": 29,
+   "most steps": 86,
+   "mean steps": 57.5
+  },
+  {
+   "frame gap": 3,
+   "least steps": 58,
+   "most steps": 115,
+   "mean steps": 86.5
+  },
+  {
+   "frame gap": 4,
+   "least steps": 87,
+   "most steps": 144,
+   "mean steps": 115.5
+  },
+  {
+   "frame gap": 5,
+   "least steps": 116,
+   "most steps": 173,
+   "mean steps": 144.5
+  },
+  {
+   "frame gap": 6,
+   "least steps": 145,
+   "most steps": 202,
+   "mean steps": 173.5
+  }
+ ],
+ "mirror_net_ball_sizes_0_to_30": [
+  1,
+  3,
+  6,
+  11,
+  19,
+  31,
+  49,
+  71,
+  95,
+  121,
+  148,
+  173,
+  196,
+  218,
+  238,
+  256,
+  273,
+  290,
+  307,
+  324,
+  340,
+  356,
+  373,
+  390,
+  406,
+  422,
+  438,
+  454,
+  471,
+  489,
+  506
+ ],
+ "mirror_steps_one_frame_on_the_exceptions": [
+  {
+   "root": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "name": "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 1) onto (-3, -2, -1))",
+   "steps": 31
+  },
+  {
+   "root": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "name": "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 1, 1))",
+   "steps": 31
+  }
+ ],
+ "mirror_steps_one_frame_on_along_own_line": {
+  "29": 238,
+  "31": 2
+ },
+ "mirror_steps_one_frame_on_by_kind": {
+  "colour's six": [
+   29
+  ],
+  "the weak pair": [
+   29
+  ],
+  "leptoquark-shaped twelve (slab 4)": [
+   29
+  ],
+  "matter-like twenty (slab 5)": [
+   29
+  ],
+  "the three copies": [
+   29
+  ],
+  "the fourth copy": [
+   29
+  ],
+  "mirrors of the three copies": [
+   29
+  ],
+  "mirror of the fourth copy": [
+   29
+  ],
+  "Higgs-shaped": [
+   29
+  ],
+  "triplets of the tens": [
+   29
+  ],
+  "carriers between copies": [
+   29,
+   31
+  ]
+ },
+ "three_in_a_row_by_root_parts": {
+  "thing, thing, thing: the same root at three frames": 240,
+  "thing, frame step, opposite thing": 240
+ },
+ "tilted_row_longest": 3,
+ "lines": {
+  "along the frame step": {
+   "what": "the same root at every frame",
+   "how many in all": 240,
+   "through one thing": 1,
+   "tilt (roots sideways a frame)": 0,
+   "coarser rows inside it": "one for every whole step c of 2 or more frames"
+  },
+  "tilted, three long": {
+   "what": "a thing at frame m, the pure frame step k, the opposite thing at frame 2k - m",
+   "through one thing": "one for each frame step k not nought",
+   "through one frame step": "one for each χ and each whole m: 120 a frame number",
+   "tilt": "the two ends are two roots apart sideways and 2(k - m) frames apart: one root for every (k - m) frames, any whole number; k = m is a row inside one frame"
+  },
+  "of frame steps alone": {
+   "what": "k, 2k, 3k, ... times the frame step (nought itself is not a thing)",
+   "how many": "one direction"
+  },
+  "others": 0
+ },
+ "shells": {
+  "2": 240,
+  "4": 2160,
+  "6": 6720,
+  "8": 17520
+ },
+ "shift_rates_and_tilts": [
+  {
+   "square of the shift vector": 2,
+   "vectors of this kind": 240,
+   "least roots that add to it": 1,
+   "frames moved: things a frame": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   },
+   "things a frame left where they are": 126,
+   "tilts (roots sideways for each frame)": [
+    "1/2",
+    "1"
+   ]
+  },
+  {
+   "square of the shift vector": 4,
+   "vectors of this kind": 2160,
+   "least roots that add to it": 2,
+   "frames moved: things a frame": {
+    "-2": 14,
+    "-1": 64,
+    "0": 84,
+    "1": 64,
+    "2": 14
+   },
+   "things a frame left where they are": 84,
+   "tilts (roots sideways for each frame)": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "square of the shift vector": 6,
+   "vectors of this kind": 6720,
+   "least roots that add to it": 2,
+   "frames moved: things a frame": {
+    "-3": 2,
+    "-2": 27,
+    "-1": 54,
+    "0": 74,
+    "1": 54,
+    "2": 27,
+    "3": 2
+   },
+   "things a frame left where they are": 74,
+   "tilts (roots sideways for each frame)": [
+    "2/3",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "square of the shift vector": 8,
+   "vectors of this kind": 240,
+   "least roots that add to it": 2,
+   "frames moved: things a frame": {
+    "-4": 1,
+    "-2": 56,
+    "0": 126,
+    "2": 56,
+    "4": 1
+   },
+   "things a frame left where they are": 126,
+   "tilts (roots sideways for each frame)": [
+    "1/2",
+    "1"
+   ]
+  },
+  {
+   "square of the shift vector": 8,
+   "vectors of this kind": 17280,
+   "least roots that add to it": 3,
+   "frames moved: things a frame": {
+    "-3": 8,
+    "-2": 28,
+    "-1": 56,
+    "0": 56,
+    "1": 56,
+    "2": 28,
+    "3": 8
+   },
+   "things a frame left where they are": 56,
+   "tilts (roots sideways for each frame)": [
+    "1",
+    "3/2",
+    "3"
+   ]
+  }
+ ],
+ "tilts_all": [
+  "1/2",
+  "2/3",
+  "1",
+  "3/2",
+  "2",
+  "3"
+ ],
+ "nine_mirrors": [
+  {
+   "mirror of node": 1,
+   "its root": "colour carrier (one of colour's eight)",
+   "kind": "colour's six",
+   "at frame": 0,
+   "things a frame left where they are": 126,
+   "moved": 114,
+   "lines kept (root kept)": 126,
+   "lines exchanged in pairs": 57,
+   "frame change: things a frame": {
+    "0": 240
+   },
+   "things whose kind is kept": 240
+  },
+  {
+   "mirror of node": 2,
+   "its root": "weak carrier (one of weak's three)",
+   "kind": "the weak pair",
+   "at frame": 0,
+   "things a frame left where they are": 126,
+   "moved": 114,
+   "lines kept (root kept)": 126,
+   "lines exchanged in pairs": 57,
+   "frame change: things a frame": {
+    "0": 240
+   },
+   "things whose kind is kept": 240
+  },
+  {
+   "mirror of node": 3,
+   "its root": "colour carrier (one of colour's eight)",
+   "kind": "colour's six",
+   "at frame": 0,
+   "things a frame left where they are": 126,
+   "moved": 114,
+   "lines kept (root kept)": 126,
+   "lines exchanged in pairs": 57,
+   "frame change: things a frame": {
+    "0": 240
+   },
+   "things whose kind is kept": 240
+  },
+  {
+   "mirror of node": 4,
+   "its root": "one of the twelve that would turn a quark into a lepton",
+   "kind": "leptoquark-shaped twelve (slab 4)",
+   "at frame": 0,
+   "things a frame left where they are": 126,
+   "moved": 114,
+   "lines kept (root kept)": 126,
+   "lines exchanged in pairs": 57,
+   "frame change: things a frame": {
+    "0": 240
+   },
+   "things whose kind is kept": 204
+  },
+  {
+   "mirror of node": 5,
+   "its root": "in a matter-like set of slab 5 that belongs to no copy: shape (1,1)_{1}",
+   "kind": "matter-like twenty (slab 5)",
+   "at frame": 0,
+   "things a frame left where they are": 126,
+   "moved": 114,
+   "lines kept (root kept)": 126,
+   "lines exchanged in pairs": 57,
+   "frame change: things a frame": {
+    "0": 240
+   },
+   "things whose kind is kept": 216
+  },
+  {
+   "mirror of node": 6,
+   "its root": "neutrino's conjugate, of the copy arriving at slab 6",
+   "kind": "the three copies",
+   "at frame": 0,
+   "things a frame left where they are": 126,
+   "moved": 114,
+   "lines kept (root kept)": 126,
+   "lines exchanged in pairs": 57,
+   "frame change: things a frame": {
+    "0": 240
+   },
+   "things whose kind is kept": 126
+  },
+  {
+   "mirror of node": 7,
+   "its root": "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (1, 1, 0))",
+   "kind": "carriers between copies",
+   "at frame": 0,
+   "things a frame left where they are": 126,
+   "moved": 114,
+   "lines kept (root kept)": 126,
+   "lines exchanged in pairs": 57,
+   "frame change: things a frame": {
+    "0": 240
+   },
+   "things whose kind is kept": 240
+  },
+  {
+   "mirror of node": 8,
+   "its root": "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (1, 1, 1))",
+   "kind": "carriers between copies",
+   "at frame": 0,
+   "things a frame left where they are": 126,
+   "moved": 114,
+   "lines kept (root kept)": 126,
+   "lines exchanged in pairs": 57,
+   "frame change: things a frame": {
+    "0": 240
+   },
+   "things whose kind is kept": 240
+  },
+  {
+   "mirror of node": 9,
+   "its root": "no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 1) onto (-3, -2, -1))",
+   "kind": "carriers between copies",
+   "at frame": 1,
+   "things a frame left where they are": 126,
+   "moved": 114,
+   "lines kept (root kept)": 126,
+   "lines exchanged in pairs": 57,
+   "frame change: things a frame": {
+    "-2": 1,
+    "-1": 56,
+    "0": 126,
+    "1": 56,
+    "2": 1
+   },
+   "things whose kind is kept": 176
+  }
+ ],
+ "kinds_kept_by_mirror": {
+  "1": [
+   "colour's six",
+   "the weak pair",
+   "leptoquark-shaped twelve (slab 4)",
+   "matter-like twenty (slab 5)",
+   "the three copies",
+   "the fourth copy",
+   "mirrors of the three copies",
+   "mirror of the fourth copy",
+   "Higgs-shaped",
+   "triplets of the tens",
+   "carriers between copies"
+  ],
+  "2": [
+   "colour's six",
+   "the weak pair",
+   "leptoquark-shaped twelve (slab 4)",
+   "matter-like twenty (slab 5)",
+   "the three copies",
+   "the fourth copy",
+   "mirrors of the three copies",
+   "mirror of the fourth copy",
+   "Higgs-shaped",
+   "triplets of the tens",
+   "carriers between copies"
+  ],
+  "3": [
+   "colour's six",
+   "the weak pair",
+   "leptoquark-shaped twelve (slab 4)",
+   "matter-like twenty (slab 5)",
+   "the three copies",
+   "the fourth copy",
+   "mirrors of the three copies",
+   "mirror of the fourth copy",
+   "Higgs-shaped",
+   "triplets of the tens",
+   "carriers between copies"
+  ],
+  "4": [
+   "matter-like twenty (slab 5)",
+   "the three copies",
+   "the fourth copy",
+   "mirrors of the three copies",
+   "mirror of the fourth copy",
+   "carriers between copies"
+  ],
+  "5": [
+   "colour's six",
+   "the weak pair",
+   "the three copies",
+   "the fourth copy",
+   "mirrors of the three copies",
+   "mirror of the fourth copy",
+   "Higgs-shaped",
+   "triplets of the tens",
+   "carriers between copies"
+  ],
+  "6": [
+   "colour's six",
+   "the weak pair",
+   "leptoquark-shaped twelve (slab 4)"
+  ],
+  "7": [
+   "colour's six",
+   "the weak pair",
+   "leptoquark-shaped twelve (slab 4)",
+   "matter-like twenty (slab 5)",
+   "the three copies",
+   "the fourth copy",
+   "mirrors of the three copies",
+   "mirror of the fourth copy",
+   "Higgs-shaped",
+   "triplets of the tens",
+   "carriers between copies"
+  ],
+  "8": [
+   "colour's six",
+   "the weak pair",
+   "leptoquark-shaped twelve (slab 4)",
+   "matter-like twenty (slab 5)",
+   "the three copies",
+   "the fourth copy",
+   "mirrors of the three copies",
+   "mirror of the fourth copy",
+   "Higgs-shaped",
+   "triplets of the tens",
+   "carriers between copies"
+  ],
+  "9": [
+   "colour's six",
+   "the weak pair",
+   "leptoquark-shaped twelve (slab 4)",
+   "matter-like twenty (slab 5)",
+   "Higgs-shaped",
+   "triplets of the tens",
+   "carriers between copies"
+  ]
+ },
+ "two_mirrors_a_frame_apart": "mirror in b at frame 0, then in b at frame 1: every root kept, frame moved by plus the pairing with b",
+ "shift_vectors": {
+  "which": "every whole vector of E8 (all whole sums of roots), and no other",
+  "inverse of E8's form is whole (so no finer vector pairs wholly with all roots)": true,
+  "determinant": 1
+ },
+ "nine_turn_cycles": [
+  {
+   "length of the ring of names": 2,
+   "frames moved in one round of the ring": 0,
+   "rings": 1,
+   "frames a turn": "0"
+  },
+  {
+   "length of the ring of names": 3,
+   "frames moved in one round of the ring": 0,
+   "rings": 2,
+   "frames a turn": "0"
+  },
+  {
+   "length of the ring of names": 5,
+   "frames moved in one round of the ring": -1,
+   "rings": 1,
+   "frames a turn": "-1/5"
+  },
+  {
+   "length of the ring of names": 5,
+   "frames moved in one round of the ring": 0,
+   "rings": 4,
+   "frames a turn": "0"
+  },
+  {
+   "length of the ring of names": 5,
+   "frames moved in one round of the ring": 1,
+   "rings": 1,
+   "frames a turn": "1/5"
+  },
+  {
+   "length of the ring of names": 6,
+   "frames moved in one round of the ring": -1,
+   "rings": 1,
+   "frames a turn": "-1/6"
+  },
+  {
+   "length of the ring of names": 6,
+   "frames moved in one round of the ring": 1,
+   "rings": 1,
+   "frames a turn": "1/6"
+  },
+  {
+   "length of the ring of names": 10,
+   "frames moved in one round of the ring": -1,
+   "rings": 2,
+   "frames a turn": "-1/10"
+  },
+  {
+   "length of the ring of names": 10,
+   "frames moved in one round of the ring": 1,
+   "rings": 2,
+   "frames a turn": "1/10"
+  },
+  {
+   "length of the ring of names": 15,
+   "frames moved in one round of the ring": -2,
+   "rings": 1,
+   "frames a turn": "-2/15"
+  },
+  {
+   "length of the ring of names": 15,
+   "frames moved in one round of the ring": -1,
+   "rings": 2,
+   "frames a turn": "-1/15"
+  },
+  {
+   "length of the ring of names": 15,
+   "frames moved in one round of the ring": 1,
+   "rings": 2,
+   "frames a turn": "1/15"
+  },
+  {
+   "length of the ring of names": 15,
+   "frames moved in one round of the ring": 2,
+   "rings": 1,
+   "frames a turn": "2/15"
+  },
+  {
+   "length of the ring of names": 30,
+   "frames moved in one round of the ring": -1,
+   "rings": 1,
+   "frames a turn": "-1/30"
+  },
+  {
+   "length of the ring of names": 30,
+   "frames moved in one round of the ring": 1,
+   "rings": 1,
+   "frames a turn": "1/30"
+  }
+ ],
+ "nine_turn_things_left_where_they_are": 0,
+ "nine_turn_names_kept": 0,
+ "nine_turn_order_on_names": 30,
+ "day": {
+  "turns": 30,
+  "vector": [
+   -7,
+   -9,
+   -12,
+   -15,
+   -10,
+   -6,
+   -3,
+   -1
+  ],
+  "square": 30,
+  "frames moved: things a frame": {
+   "-6": 5,
+   "-5": 6,
+   "-4": 15,
+   "-3": 20,
+   "-2": 30,
+   "-1": 30,
+   "0": 28,
+   "1": 30,
+   "2": 30,
+   "3": 20,
+   "4": 15,
+   "5": 6,
+   "6": 5
+  },
+  "things a frame left where they are": 28,
+  "names kept": 240,
+  "lines kept": 240
+ },
+ "day_by_kind": {
+  "colour's six": {
+   "least": -4,
+   "most": 4,
+   "sum": 0,
+   "left where they are": 0
+  },
+  "the weak pair": {
+   "least": -3,
+   "most": 3,
+   "sum": 0,
+   "left where they are": 0
+  },
+  "leptoquark-shaped twelve (slab 4)": {
+   "least": -6,
+   "most": 6,
+   "sum": 0,
+   "left where they are": 0
+  },
+  "matter-like twenty (slab 5)": {
+   "least": -6,
+   "most": 6,
+   "sum": 0,
+   "left where they are": 2
+  },
+  "the three copies": {
+   "least": -6,
+   "most": 5,
+   "sum": -24,
+   "left where they are": 6
+  },
+  "the fourth copy": {
+   "least": -3,
+   "most": 6,
+   "sum": 24,
+   "left where they are": 2
+  },
+  "mirrors of the three copies": {
+   "least": -5,
+   "most": 6,
+   "sum": 24,
+   "left where they are": 6
+  },
+  "mirror of the fourth copy": {
+   "least": -6,
+   "most": 3,
+   "sum": -24,
+   "left where they are": 2
+  },
+  "Higgs-shaped": {
+   "least": -4,
+   "most": 4,
+   "sum": 0,
+   "left where they are": 4
+  },
+  "triplets of the tens": {
+   "least": -6,
+   "most": 6,
+   "sum": 0,
+   "left where they are": 6
+  },
+  "carriers between copies": {
+   "least": -3,
+   "most": 3,
+   "sum": 0,
+   "left where they are": 0
+  }
+ },
+ "eight_turn_cycles": [
+  {
+   "length": 30,
+   "frames moved": 0,
+   "rings": 8
+  }
+ ],
+ "nine_turn_frame_change_in_one_turn": {
+  "-2": 1,
+  "-1": 56,
+  "0": 126,
+  "1": 56,
+  "2": 1
+ },
+ "top_root_shift": {
+  "-2": 1,
+  "-1": 56,
+  "0": 126,
+  "1": 56,
+  "2": 1
+ },
+ "one_frame_on_for_all": {
+  "keeps every pairing": true,
+  "keeps sums": false,
+  "why": "the sum of things at frames m and n sits at m + n; after the move the two sit at m + 1 and n + 1 and their sum at m + n + 2, not m + n + 1; it is not one of the diagram's moves"
+ },
+ "sub_stacks": [
+  {
+   "part": "storey 1 (the χ)",
+   "things a frame": 2,
+   "directions it spans": 1,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": true,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 2,
+   "pieces under its own mirrors": 2,
+   "pieces of the closed part holding it": 2,
+   "least frame step its own mirrors give": 2,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 0,
+   "day: least and most frames": [
+    -2,
+    2
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "storey 2 (the latch)",
+   "things a frame": 4,
+   "directions it spans": 2,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": true,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 4,
+   "pieces under its own mirrors": 4,
+   "pieces of the closed part holding it": 4,
+   "least frame step its own mirrors give": 2,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 0,
+   "day: least and most frames": [
+    -3,
+    3
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "storey 3 (the triangle)",
+   "things a frame": 8,
+   "directions it spans": 3,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": true,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 8,
+   "pieces under its own mirrors": 3,
+   "pieces of the closed part holding it": 3,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 0,
+   "day: least and most frames": [
+    -4,
+    4
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "storey 4 (the hub)",
+   "things a frame": 20,
+   "directions it spans": 4,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": true,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 20,
+   "pieces under its own mirrors": 1,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 0,
+   "day: least and most frames": [
+    -6,
+    6
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "storey 5 (the four)",
+   "things a frame": 40,
+   "directions it spans": 5,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": true,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 40,
+   "pieces under its own mirrors": 1,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 0,
+   "day: least and most frames": [
+    -6,
+    6
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "storey 6 (the sixteen)",
+   "things a frame": 72,
+   "directions it spans": 6,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": true,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 72,
+   "pieces under its own mirrors": 1,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 0,
+   "day: least and most frames": [
+    -6,
+    6
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "storey 7 (the families)",
+   "things a frame": 126,
+   "directions it spans": 7,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": true,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 126,
+   "pieces under its own mirrors": 1,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 0,
+   "day: least and most frames": [
+    -6,
+    6
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "storey 8 (the ρ)",
+   "things a frame": 240,
+   "directions it spans": 8,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": true,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 240,
+   "pieces under its own mirrors": 1,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 114,
+   "day: least and most frames": [
+    -6,
+    6
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "colour's six",
+   "things a frame": 6,
+   "directions it spans": 2,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": true,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 6,
+   "pieces under its own mirrors": 1,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 0,
+   "day: least and most frames": [
+    -4,
+    4
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "the weak pair",
+   "things a frame": 2,
+   "directions it spans": 1,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": true,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 2,
+   "pieces under its own mirrors": 2,
+   "pieces of the closed part holding it": 2,
+   "least frame step its own mirrors give": 2,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 0,
+   "day: least and most frames": [
+    -3,
+    3
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "leptoquark-shaped twelve (slab 4)",
+   "things a frame": 12,
+   "directions it spans": 4,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": false,
+   "closed under sums": false,
+   "smallest closed part holding it (things a frame)": 20,
+   "pieces under its own mirrors": null,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 0,
+   "day: least and most frames": [
+    -6,
+    6
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "matter-like twenty (slab 5)",
+   "things a frame": 20,
+   "directions it spans": 5,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": false,
+   "closed under sums": false,
+   "smallest closed part holding it (things a frame)": 40,
+   "pieces under its own mirrors": null,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 0,
+   "day: least and most frames": [
+    -6,
+    6
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "the three copies",
+   "things a frame": 48,
+   "directions it spans": 8,
+   "holds each thing's opposite": false,
+   "closed under its own mirrors": false,
+   "closed under sums": false,
+   "smallest closed part holding it (things a frame)": 240,
+   "pieces under its own mirrors": null,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8
+   ],
+   "things a frame the closing mirror moves to another frame": 16,
+   "day: least and most frames": [
+    -6,
+    5
+   ],
+   "day: sum of frames over the part": -24
+  },
+  {
+   "part": "the fourth copy",
+   "things a frame": 16,
+   "directions it spans": 6,
+   "holds each thing's opposite": false,
+   "closed under its own mirrors": false,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 72,
+   "pieces under its own mirrors": null,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8
+   ],
+   "things a frame the closing mirror moves to another frame": 16,
+   "day: least and most frames": [
+    -3,
+    6
+   ],
+   "day: sum of frames over the part": 24
+  },
+  {
+   "part": "mirrors of the three copies",
+   "things a frame": 48,
+   "directions it spans": 8,
+   "holds each thing's opposite": false,
+   "closed under its own mirrors": false,
+   "closed under sums": false,
+   "smallest closed part holding it (things a frame)": 240,
+   "pieces under its own mirrors": null,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8
+   ],
+   "things a frame the closing mirror moves to another frame": 16,
+   "day: least and most frames": [
+    -5,
+    6
+   ],
+   "day: sum of frames over the part": 24
+  },
+  {
+   "part": "mirror of the fourth copy",
+   "things a frame": 16,
+   "directions it spans": 6,
+   "holds each thing's opposite": false,
+   "closed under its own mirrors": false,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 72,
+   "pieces under its own mirrors": null,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8
+   ],
+   "things a frame the closing mirror moves to another frame": 16,
+   "day: least and most frames": [
+    -6,
+    3
+   ],
+   "day: sum of frames over the part": -24
+  },
+  {
+   "part": "Higgs-shaped",
+   "things a frame": 24,
+   "directions it spans": 5,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": false,
+   "closed under sums": false,
+   "smallest closed part holding it (things a frame)": 40,
+   "pieces under its own mirrors": null,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 16,
+   "day: least and most frames": [
+    -4,
+    4
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "triplets of the tens",
+   "things a frame": 36,
+   "directions it spans": 6,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": false,
+   "closed under sums": false,
+   "smallest closed part holding it (things a frame)": 60,
+   "pieces under its own mirrors": null,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 24,
+   "day: least and most frames": [
+    -6,
+    6
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "carriers between copies",
+   "things a frame": 12,
+   "directions it spans": 3,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": true,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 12,
+   "pieces under its own mirrors": 1,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 10,
+   "day: least and most frames": [
+    -3,
+    3
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "one copy of the sixteen (the first)",
+   "things a frame": 16,
+   "directions it spans": 6,
+   "holds each thing's opposite": false,
+   "closed under its own mirrors": false,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 72,
+   "pieces under its own mirrors": null,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 0,
+   "day: least and most frames": [
+    -6,
+    3
+   ],
+   "day: sum of frames over the part": -24
+  },
+  {
+   "part": "the first copy with its mirror",
+   "things a frame": 32,
+   "directions it spans": 6,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": false,
+   "closed under sums": false,
+   "smallest closed part holding it (things a frame)": 72,
+   "pieces under its own mirrors": null,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 0,
+   "day: least and most frames": [
+    -6,
+    6
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "the carriers only (colour's six and the weak pair)",
+   "things a frame": 8,
+   "directions it spans": 3,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": true,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 8,
+   "pieces under its own mirrors": 3,
+   "pieces of the closed part holding it": 3,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 0,
+   "day: least and most frames": [
+    -4,
+    4
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "the room's twenty",
+   "things a frame": 20,
+   "directions it spans": 4,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": true,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 20,
+   "pieces under its own mirrors": 1,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 14,
+   "day: least and most frames": [
+    -4,
+    4
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "all matter (eight copies)",
+   "things a frame": 128,
+   "directions it spans": 8,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": false,
+   "closed under sums": false,
+   "smallest closed part holding it (things a frame)": 240,
+   "pieces under its own mirrors": null,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 64,
+   "day: least and most frames": [
+    -6,
+    6
+   ],
+   "day: sum of frames over the part": 0
+  },
+  {
+   "part": "everything outside the copies (112)",
+   "things a frame": 112,
+   "directions it spans": 8,
+   "holds each thing's opposite": true,
+   "closed under its own mirrors": true,
+   "closed under sums": true,
+   "smallest closed part holding it (things a frame)": 112,
+   "pieces under its own mirrors": 1,
+   "pieces of the closed part holding it": 1,
+   "least frame step its own mirrors give": 1,
+   "which of the nine mirrors keep it (as a set of names)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9
+   ],
+   "things a frame the closing mirror moves to another frame": 50,
+   "day: least and most frames": [
+    -6,
+    6
+   ],
+   "day: sum of frames over the part": 0
+  }
+ ],
+ "sums_of_two_ordered_per_pair_of_frames": {
+  "not a thing": 43920,
+  "a pure frame step (nought if the frames add to nought)": 240,
+  "a thing, at the sum of the two frames": 13440
+ },
+ "sums_of_two_by_kind_ordered": {
+  "Higgs-shaped + Higgs-shaped": {
+   "the weak pair": 24,
+   "matter-like twenty (slab 5)": 24,
+   "carriers between copies": 96
+  },
+  "Higgs-shaped + carriers between copies": {
+   "Higgs-shaped": 192
+  },
+  "Higgs-shaped + leptoquark-shaped twelve (slab 4)": {
+   "triplets of the tens": 144
+  },
+  "Higgs-shaped + matter-like twenty (slab 5)": {
+   "triplets of the tens": 144,
+   "Higgs-shaped": 48
+  },
+  "Higgs-shaped + mirror of the fourth copy": {
+   "the three copies": 192
+  },
+  "Higgs-shaped + mirrors of the three copies": {
+   "the three copies": 384,
+   "the fourth copy": 192
+  },
+  "Higgs-shaped + the fourth copy": {
+   "mirrors of the three copies": 192
+  },
+  "Higgs-shaped + the three copies": {
+   "mirrors of the three copies": 384,
+   "mirror of the fourth copy": 192
+  },
+  "Higgs-shaped + the weak pair": {
+   "Higgs-shaped": 48
+  },
+  "Higgs-shaped + triplets of the tens": {
+   "matter-like twenty (slab 5)": 144,
+   "leptoquark-shaped twelve (slab 4)": 144
+  },
+  "carriers between copies + carriers between copies": {
+   "carriers between copies": 48
+  },
+  "carriers between copies + mirror of the fourth copy": {
+   "mirrors of the three copies": 96
+  },
+  "carriers between copies + mirrors of the three copies": {
+   "mirrors of the three copies": 192,
+   "mirror of the fourth copy": 96
+  },
+  "carriers between copies + the fourth copy": {
+   "the three copies": 96
+  },
+  "carriers between copies + the three copies": {
+   "the three copies": 192,
+   "the fourth copy": 96
+  },
+  "carriers between copies + triplets of the tens": {
+   "triplets of the tens": 288
+  },
+  "colour's six + colour's six": {
+   "colour's six": 12
+  },
+  "colour's six + leptoquark-shaped twelve (slab 4)": {
+   "leptoquark-shaped twelve (slab 4)": 48
+  },
+  "colour's six + matter-like twenty (slab 5)": {
+   "matter-like twenty (slab 5)": 72
+  },
+  "colour's six + mirror of the fourth copy": {
+   "mirror of the fourth copy": 48
+  },
+  "colour's six + mirrors of the three copies": {
+   "mirrors of the three copies": 144
+  },
+  "colour's six + the fourth copy": {
+   "the fourth copy": 48
+  },
+  "colour's six + the three copies": {
+   "the three copies": 144
+  },
+  "colour's six + triplets of the tens": {
+   "triplets of the tens": 144
+  },
+  "leptoquark-shaped twelve (slab 4) + leptoquark-shaped twelve (slab 4)": {
+   "colour's six": 24,
+   "the weak pair": 12
+  },
+  "leptoquark-shaped twelve (slab 4) + matter-like twenty (slab 5)": {
+   "matter-like twenty (slab 5)": 144
+  },
+  "leptoquark-shaped twelve (slab 4) + mirror of the fourth copy": {
+   "mirror of the fourth copy": 96
+  },
+  "leptoquark-shaped twelve (slab 4) + mirrors of the three copies": {
+   "mirrors of the three copies": 288
+  },
+  "leptoquark-shaped twelve (slab 4) + the fourth copy": {
+   "the fourth copy": 96
+  },
+  "leptoquark-shaped twelve (slab 4) + the three copies": {
+   "the three copies": 288
+  },
+  "leptoquark-shaped twelve (slab 4) + the weak pair": {
+   "leptoquark-shaped twelve (slab 4)": 24
+  },
+  "leptoquark-shaped twelve (slab 4) + triplets of the tens": {
+   "Higgs-shaped": 144
+  },
+  "matter-like twenty (slab 5) + matter-like twenty (slab 5)": {
+   "leptoquark-shaped twelve (slab 4)": 72,
+   "colour's six": 36,
+   "the weak pair": 12
+  },
+  "matter-like twenty (slab 5) + mirror of the fourth copy": {
+   "mirror of the fourth copy": 160
+  },
+  "matter-like twenty (slab 5) + mirrors of the three copies": {
+   "mirrors of the three copies": 480
+  },
+  "matter-like twenty (slab 5) + the fourth copy": {
+   "the fourth copy": 160
+  },
+  "matter-like twenty (slab 5) + the three copies": {
+   "the three copies": 480
+  },
+  "matter-like twenty (slab 5) + the weak pair": {
+   "matter-like twenty (slab 5)": 24
+  },
+  "matter-like twenty (slab 5) + triplets of the tens": {
+   "triplets of the tens": 144,
+   "Higgs-shaped": 144
+  },
+  "mirror of the fourth copy + mirrors of the three copies": {
+   "triplets of the tens": 288,
+   "Higgs-shaped": 192
+  },
+  "mirror of the fourth copy + the fourth copy": {
+   "matter-like twenty (slab 5)": 160,
+   "leptoquark-shaped twelve (slab 4)": 96,
+   "colour's six": 48,
+   "the weak pair": 16
+  },
+  "mirror of the fourth copy + the three copies": {
+   "carriers between copies": 96
+  },
+  "mirror of the fourth copy + the weak pair": {
+   "mirror of the fourth copy": 16
+  },
+  "mirror of the fourth copy + triplets of the tens": {
+   "the three copies": 288
+  },
+  "mirrors of the three copies + mirrors of the three copies": {
+   "triplets of the tens": 288,
+   "Higgs-shaped": 192
+  },
+  "mirrors of the three copies + the fourth copy": {
+   "carriers between copies": 96
+  },
+  "mirrors of the three copies + the three copies": {
+   "matter-like twenty (slab 5)": 480,
+   "leptoquark-shaped twelve (slab 4)": 288,
+   "the weak pair": 48,
+   "carriers between copies": 192,
+   "colour's six": 144
+  },
+  "mirrors of the three copies + the weak pair": {
+   "mirrors of the three copies": 48
+  },
+  "mirrors of the three copies + triplets of the tens": {
+   "the three copies": 576,
+   "the fourth copy": 288
+  },
+  "the fourth copy + the three copies": {
+   "triplets of the tens": 288,
+   "Higgs-shaped": 192
+  },
+  "the fourth copy + the weak pair": {
+   "the fourth copy": 16
+  },
+  "the fourth copy + triplets of the tens": {
+   "mirrors of the three copies": 288
+  },
+  "the three copies + the three copies": {
+   "triplets of the tens": 288,
+   "Higgs-shaped": 192
+  },
+  "the three copies + the weak pair": {
+   "the three copies": 48
+  },
+  "the three copies + triplets of the tens": {
+   "mirrors of the three copies": 576,
+   "mirror of the fourth copy": 288
+  },
+  "triplets of the tens + triplets of the tens": {
+   "matter-like twenty (slab 5)": 72,
+   "colour's six": 72,
+   "carriers between copies": 144
+  }
+ },
+ "sums_of_three": {
+  "ordered triples whose sum is a thing": 1260720,
+  "ordered triples whose sum is a pure frame step or nought": 13440,
+  "by the three pairings (ordered triples)": {
+   "(-2, -2, 2)": 720,
+   "(-2, -1, 1)": 80640,
+   "(-2, 0, 0)": 90720,
+   "(-1, -1, 0)": 1088640
+  },
+  "unordered triples of three different roots, no two opposite, whose sum is one given root": 756,
+  "unordered lines of three whose roots add to nought": 2240,
+  "one member of the mirror of the fourth copy as a sum of three, by kinds": {
+   "colour's six + leptoquark-shaped twelve (slab 4) + mirror of the fourth copy": 6,
+   "colour's six + matter-like twenty (slab 5) + mirror of the fourth copy": 12,
+   "colour's six + the three copies + triplets of the tens": 18,
+   "leptoquark-shaped twelve (slab 4) + mirror of the fourth copy + the weak pair": 3,
+   "matter-like twenty (slab 5) + mirror of the fourth copy + the weak pair": 6,
+   "carriers between copies + mirrors of the three copies + the weak pair": 3,
+   "Higgs-shaped + the three copies + the weak pair": 6,
+   "the three copies + the weak pair + triplets of the tens": 9,
+   "leptoquark-shaped twelve (slab 4) + leptoquark-shaped twelve (slab 4) + mirror of the fourth copy": 3,
+   "leptoquark-shaped twelve (slab 4) + matter-like twenty (slab 5) + mirror of the fourth copy": 30,
+   "carriers between copies + leptoquark-shaped twelve (slab 4) + mirrors of the three copies": 9,
+   "leptoquark-shaped twelve (slab 4) + the three copies + triplets of the tens": 36,
+   "Higgs-shaped + leptoquark-shaped twelve (slab 4) + the three copies": 27,
+   "matter-like twenty (slab 5) + matter-like twenty (slab 5) + mirror of the fourth copy": 15,
+   "carriers between copies + matter-like twenty (slab 5) + mirrors of the three copies": 18,
+   "matter-like twenty (slab 5) + the three copies + triplets of the tens": 63,
+   "Higgs-shaped + matter-like twenty (slab 5) + the three copies": 51,
+   "mirror of the fourth copy + mirrors of the three copies + the three copies": 135,
+   "carriers between copies + carriers between copies + mirrors of the three copies": 6,
+   "mirrors of the three copies + triplets of the tens + triplets of the tens": 36,
+   "Higgs-shaped + Higgs-shaped + mirrors of the three copies": 18,
+   "Higgs-shaped + mirrors of the three copies + triplets of the tens": 36,
+   "Higgs-shaped + carriers between copies + the three copies": 24,
+   "the three copies + the three copies + the three copies": 60,
+   "carriers between copies + the three copies + triplets of the tens": 36,
+   "mirror of the fourth copy + triplets of the tens + triplets of the tens": 18,
+   "Higgs-shaped + mirror of the fourth copy + triplets of the tens": 36,
+   "Higgs-shaped + Higgs-shaped + mirror of the fourth copy": 6,
+   "carriers between copies + the fourth copy + triplets of the tens": 9,
+   "Higgs-shaped + carriers between copies + the fourth copy": 6,
+   "mirror of the fourth copy + mirror of the fourth copy + the fourth copy": 15
+  }
+ },
+ "ways_to_make_a_thing_from_two_further_back": [
+  {
+   "frame": 0,
+   "forward things at this frame": 120,
+   "least ways": 0,
+   "most ways": 28,
+   "ways added over all": 1120
+  },
+  {
+   "frame": 1,
+   "forward things at this frame": 240,
+   "least ways": 0,
+   "most ways": 57,
+   "ways added over all": 6840
+  },
+  {
+   "frame": 2,
+   "forward things at this frame": 240,
+   "least ways": 29,
+   "most ways": 86,
+   "ways added over all": 13800
+  },
+  {
+   "frame": 3,
+   "forward things at this frame": 240,
+   "least ways": 58,
+   "most ways": 115,
+   "ways added over all": 20760
+  },
+  {
+   "frame": 4,
+   "forward things at this frame": 240,
+   "least ways": 87,
+   "most ways": 144,
+   "ways added over all": 27720
+  },
+  {
+   "frame": 5,
+   "forward things at this frame": 240,
+   "least ways": 116,
+   "most ways": 173,
+   "ways added over all": 34680
+  }
+ ],
+ "forward_things_up_to_frame": [
+  {
+   "frame": 0,
+   "things": 120,
+   "frame steps": 0
+  },
+  {
+   "frame": 1,
+   "things": 360,
+   "frame steps": 1
+  },
+  {
+   "frame": 2,
+   "things": 600,
+   "frame steps": 2
+  },
+  {
+   "frame": 3,
+   "things": 840,
+   "frame steps": 3
+  },
+  {
+   "frame": 4,
+   "things": 1080,
+   "frame steps": 4
+  },
+  {
+   "frame": 5,
+   "things": 1320,
+   "frame steps": 5
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+m = 0.3: own field, mean over the body 0.00718 (at the centre 0.00961); amount with own field 0.37082 (between 0.36888 and 0.37334), without 0.37939
+   own field over none: amount 0.9774 (1 - U_own = 0.9928); gain of momentum 1.0064; acceleration of the centre 1.0575 (1 - 4 U_own = 0.9713)   [164 s]
+m = 0.6: own field, mean over the body 0.02589 (at the centre 0.03771); amount with own field 0.75228 (between 0.74801 and 0.75786), without 0.78837
+   own field over none: amount 0.9542 (1 - U_own = 0.9741); gain of momentum 0.9822; acceleration of the centre 0.9235 (1 - 4 U_own = 0.8964)   [152 s]

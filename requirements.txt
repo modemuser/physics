@@ -1,0 +1,5 @@
+sympy==1.14.0
+numpy
+scipy
+# the Python package of this repository (src/python/physics), so that `import physics` works from any script
+-e ./src/python

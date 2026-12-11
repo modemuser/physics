@@ -1,0 +1,197 @@
+{
+  "perp_roots_per_chi": 126,
+  "squares_per_chi": 63,
+  "cand1_Wchi_perp_signed_ties": {
+    "1": 102,
+    "27": 136,
+    "126": 2
+  },
+  "cand1_Wchi_perp_abs_ties": {
+    "2": 102,
+    "54": 136,
+    "126": 2
+  },
+  "cand1_max_ip_vals": {
+    "0": 2,
+    "1": 136,
+    "2": 102
+  },
+  "cand2_ring_summary": [
+    {
+      "length": 2,
+      "num_rings": 1,
+      "num_roots": 2,
+      "perp_k": [],
+      "num_perp_k": 0,
+      "self_neg": true,
+      "four_k_eq_L": false
+    },
+    {
+      "length": 3,
+      "num_rings": 2,
+      "num_roots": 6,
+      "perp_k": [],
+      "num_perp_k": 0,
+      "self_neg": false,
+      "four_k_eq_L": false
+    },
+    {
+      "length": 5,
+      "num_rings": 2,
+      "num_roots": 10,
+      "perp_k": [],
+      "num_perp_k": 0,
+      "self_neg": false,
+      "four_k_eq_L": false
+    },
+    {
+      "length": 5,
+      "num_rings": 2,
+      "num_roots": 10,
+      "perp_k": [
+        1,
+        4
+      ],
+      "num_perp_k": 2,
+      "self_neg": false,
+      "four_k_eq_L": false
+    },
+    {
+      "length": 5,
+      "num_rings": 2,
+      "num_roots": 10,
+      "perp_k": [
+        2,
+        3
+      ],
+      "num_perp_k": 2,
+      "self_neg": false,
+      "four_k_eq_L": false
+    },
+    {
+      "length": 6,
+      "num_rings": 2,
+      "num_roots": 12,
+      "perp_k": [
+        1,
+        5
+      ],
+      "num_perp_k": 2,
+      "self_neg": false,
+      "four_k_eq_L": false
+    },
+    {
+      "length": 10,
+      "num_rings": 2,
+      "num_roots": 20,
+      "perp_k": [
+        1,
+        2,
+        8,
+        9
+      ],
+      "num_perp_k": 4,
+      "self_neg": false,
+      "four_k_eq_L": false
+    },
+    {
+      "length": 10,
+      "num_rings": 2,
+      "num_roots": 20,
+      "perp_k": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "num_perp_k": 4,
+      "self_neg": false,
+      "four_k_eq_L": false
+    },
+    {
+      "length": 15,
+      "num_rings": 2,
+      "num_roots": 30,
+      "perp_k": [
+        1,
+        2,
+        4,
+        7,
+        8,
+        11,
+        13,
+        14
+      ],
+      "num_perp_k": 8,
+      "self_neg": false,
+      "four_k_eq_L": false
+    },
+    {
+      "length": 15,
+      "num_rings": 2,
+      "num_roots": 30,
+      "perp_k": [
+        1,
+        3,
+        4,
+        11,
+        12,
+        14
+      ],
+      "num_perp_k": 6,
+      "self_neg": false,
+      "four_k_eq_L": false
+    },
+    {
+      "length": 15,
+      "num_rings": 2,
+      "num_roots": 30,
+      "perp_k": [
+        2,
+        6,
+        7,
+        8,
+        9,
+        13
+      ],
+      "num_perp_k": 6,
+      "self_neg": false,
+      "four_k_eq_L": false
+    },
+    {
+      "length": 30,
+      "num_rings": 2,
+      "num_roots": 60,
+      "perp_k": [
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        14,
+        16,
+        21,
+        22,
+        25,
+        26,
+        27,
+        28
+      ],
+      "num_perp_k": 14,
+      "self_neg": false,
+      "four_k_eq_L": false
+    }
+  ],
+  "cand2_any_4k_eq_L": false,
+  "cand3_theta_signed_ties": {
+    "1": 126,
+    "27": 112,
+    "126": 2
+  },
+  "cand3_theta_abs_ties": {
+    "2": 126,
+    "54": 112,
+    "126": 2
+  }
+}

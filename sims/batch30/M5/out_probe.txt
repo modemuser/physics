@@ -1,0 +1,18 @@
+|L0|=10, |Lbar0|=10, |movers|=20
+Sample L0 labels:
+  (0, 0, 0, 0, -1, -1, -1, 0) gen=('2', (3, 4), -1)
+  (0, 1, 0, 1, 0, 0, 0, 0) gen=('2', (0, 3), -1)
+  (0, 1, 1, 2, 1, 1, 1, 1) gen=('2', (0, 4), -1)
+Sample Lbar0 labels:
+  (-2, -3, -4, -6, -5, -4, -2, -1) gen=('2', (1, 2), 1)
+  (-1, -3, -3, -5, -4, -3, -2, -1) gen=('2', (0, 2), 1)
+  (-1, -2, -3, -4, -3, -2, -1, -1) gen=('2', (2, 4), 1)
+Sample mover labels:
+  (-1, -2, -3, -4, -4, -3, -2, -1) gen=('r', 2, 3)
+  (-1, -2, -2, -3, -3, -2, -1, 0) gen=('r', 2, 4)
+  (-1, -1, -2, -3, -3, -3, -2, -1) gen=('r', 1, 3)
+L0 chiFive prod sample: [[-1, -1, -1, 0, 0], [0, -1, -1, 0, -1], [0, -1, -1, -1, 0], [-1, 0, -1, 0, -1]]
+Lbar0 chiFive prod sample: [[1, 0, 0, 1, 1], [0, 1, 0, 1, 1], [1, 1, 0, 1, 0], [0, 0, 1, 1, 1]]
+Mover chiFive prod sample: [[0, 0, -1, 1, 0], [0, 0, -1, 0, 1], [0, -1, 0, 1, 0], [1, 0, -1, 0, 0]]
+4X-supported neutral roots count=0: []
+Allowed bracket triples (a, b, -(a+b)): [('L', 'Lbar', 'nu^c/singlet'), ('L', 'nu^c/singlet', 'Lbar'), ('Lbar', 'L', 'nu^c/singlet'), ('Lbar', 'nu^c/singlet', 'L'), ('nu^c/singlet', 'L', 'Lbar'), ('nu^c/singlet', 'Lbar', 'L'), ('nu^c/singlet', 'nu^c/singlet', 'nu^c/singlet')]

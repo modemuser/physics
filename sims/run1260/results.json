@@ -1,0 +1,231 @@
+{
+ "W1": {
+  "aw_in_u": "-(u - 1)*(u + 1)/4",
+  "aw_minus_quarter_sech2": "0",
+  "aw_minus_clock_ruler_over_4": "0",
+  "clock_is_exp_m2phi": "0",
+  "inverse_aw_minus_clock_2_invclock": "0",
+  "aw_minus_tau2_over_4": "0",
+  "du_dphi_over_4_minus_aw": "0",
+  "rungs_product_minus_det": "0",
+  "mixed_meetings_two_chi": "-(u_a*u_b - 1)/2",
+  "mixed_meetings_one_chi_over_aw": "2",
+  "thing_product_times_total_sq_minus_fb": "0"
+ },
+ "W2_W7": {
+  "aw_far": "1/4",
+  "aw_max_at": "[0]",
+  "aw_at_horizon_u1": "0",
+  "heaviest_E": "pi/2",
+  "heaviest_group_speed": "0",
+  "rest_table": [
+   {
+    "m": "pi/2",
+    "E_at_rest_rad": 1.5707963267948966,
+    "E_at_rest_turns": 0.25,
+    "thing_product_at_rest": 0.25
+   },
+   {
+    "m": "pi/4",
+    "E_at_rest_rad": 0.7853981633974483,
+    "E_at_rest_turns": 0.125,
+    "thing_product_at_rest": 0.25
+   },
+   {
+    "m": "pi/6",
+    "E_at_rest_rad": 0.5235987755982989,
+    "E_at_rest_turns": 0.08333333333333333,
+    "thing_product_at_rest": 0.25
+   },
+   {
+    "m": "1/4",
+    "E_at_rest_rad": 0.25,
+    "E_at_rest_turns": 0.039788735772973836,
+    "thing_product_at_rest": 0.25
+   },
+   {
+    "m": "1/10",
+    "E_at_rest_rad": 0.1,
+    "E_at_rest_turns": 0.015915494309189534,
+    "thing_product_at_rest": 0.25
+   }
+  ],
+  "units": {
+   "radius_far": "1/4 rad a tick; closes never (1/4 / 2pi not a fraction)",
+   "circ_far": "1/4 turn = pi/2 rad a tick; closes after 4 ticks",
+   "radius_thirds": "2/9 rad a tick; never closes",
+   "circ_thirds": "2/9 turn = 4pi/9 rad a tick; closes after 9 ticks (two turns)"
+  },
+  "bounce_n_far_radius": 6.283185307179586,
+  "bounce_n_thirds_radius": 7.0685834705770345,
+  "bounce_n_far_circ": 1,
+  "bounce_n_thirds_circ": "9/8"
+ },
+ "W3": {
+  "u": "1/3",
+  "aw": "2/9",
+  "rapidity": "log(2)/2",
+  "clock_alpha_over_omega": "1/2",
+  "proper_time_a_tick": "2*sqrt(2)/3",
+  "two_root_aw": "2*sqrt(2)/3",
+  "aw_equals_2u2_only_at": "[-1/3, 1/3]",
+  "ln2_minus_2atanh_third": "0"
+ },
+ "W4": {
+  "aw_series_u": "1/4 - u**2/4",
+  "clock_series_u": "1 - 2*u + 2*u**2 + O(u**3)",
+  "root_series_u": "1 - u**2/2 + O(u**4)",
+  "dQ_du_clock_at0": "-2",
+  "dQ_du_4aw_at_u": "-2*u",
+  "ratio_pull_4aw_to_clock": "u*(u**2 + 2*u + 1)",
+  "aw_over_clock_exact": "(a - 1)**2",
+  "forced_minus_rate_over_4aw": "0",
+  "marks_per_radian": "4*mu/(u**2 + 2*u + 1)",
+  "forced_minus_quarter_marks_per_radian": "0",
+  "static_over_rate": "u + 1",
+  "per_bit_times_4aw_minus_static": "0"
+ },
+ "W5": {
+  "continuum_path_phase_minus_m_root": "m*(m - Abs(m))/sqrt(k**2 + m**2)",
+  "continuum_E_minus_m_over_root": "sqrt(k**2 + m**2)*(-m + Abs(m))/Abs(m)",
+  "walk_path_minus_m_root_series_s3": "Piecewise((0, Eq(m, 0)), (-s*(4*k**4*m**3*s**2 + 8*k**2*m**5*s**2 + 24*k**2*m**3 + 24*m**5 + (13*k**6*s**2 + 35*k**4*m**2*s**2 - 13*k**4*s**2*sqrt(k**4 + 2*k**2*m**2 + m**4) + 48*k**4 + 31*k**2*m**4*s**2 - 22*k**2*m**2*s**2*sqrt(k**4 + 2*k**2*m**2 + m**4) + 72*k**2*m**2 - 48*k**2*sqrt(k**4 + 2*k**2*m**2 + m**4) + 13*m**6*s**2 - 13*m**4*s**2*sqrt(k**4 + 2*k**2*m**2 + m**4) + 24*m**4 - 48*m**2*sqrt(k**4 + 2*k**2*m**2 + m**4))*Abs(m))/(24*(k**2 + m**2)**(3/2)*Abs(m)), True))",
+  "walk_path_minus_m_product_series_s3": "s*(-13*k**8*s**2 - 48*k**6*m**2*s**2 + 13*k**6*s**2*sqrt(k**4 + 2*k**2*m**2 + m**4) - 48*k**6 - 66*k**4*m**4*s**2 - 8*k**4*m**3*s**2*sqrt(k**2 + m**2) + 35*k**4*m**2*s**2*sqrt(k**4 + 2*k**2*m**2 + m**4) - 120*k**4*m**2 + 48*k**4*sqrt(k**4 + 2*k**2*m**2 + m**4) - 44*k**2*m**6*s**2 - 16*k**2*m**5*s**2*sqrt(k**2 + m**2) + 35*k**2*m**4*s**2*sqrt(k**4 + 2*k**2*m**2 + m**4) - 96*k**2*m**4 - 24*k**2*m**3*sqrt(k**2 + m**2) + 96*k**2*m**2*sqrt(k**4 + 2*k**2*m**2 + m**4) - 13*m**8*s**2 + 13*m**6*s**2*sqrt(k**4 + 2*k**2*m**2 + m**4) - 24*m**6 - 24*m**5*sqrt(k**2 + m**2) + 48*m**4*sqrt(k**4 + 2*k**2*m**2 + m**4))/(24*sqrt(k**2 + m**2)*(k**4 + 2*k**2*m**2 + m**4))",
+  "walk_numbers": [
+   {
+    "m": 0.3,
+    "k": 0.1,
+    "v": 0.3071352191977753,
+    "E": 0.3157498816501339,
+    "path_phase": 0.2850363597303564,
+    "m_root": 0.28549976557179535,
+    "m_prod": 0.27170038713850037,
+    "E_over_m_gamma": 1.0016279687826153
+   },
+   {
+    "m": 0.3,
+    "k": 0.3,
+    "v": 0.6907749687068042,
+    "E": 0.42103160341269685,
+    "path_phase": 0.2137991128006556,
+    "m_root": 0.2169209414388805,
+    "m_prod": 0.15684898278243406,
+    "E_over_m_gamma": 1.0147841309755954
+   },
+   {
+    "m": 0.3,
+    "k": 0.6,
+    "v": 0.8770129724260581,
+    "E": 0.6624735701505015,
+    "path_phase": 0.13626578669486655,
+    "m_root": 0.14414000887219658,
+    "m_prod": 0.06925447385892304,
+    "E_over_m_gamma": 1.060988291989878
+   },
+   {
+    "m": 0.1,
+    "k": 0.1,
+    "v": 0.7053338522473777,
+    "E": 0.1413032986961242,
+    "path_phase": 0.07076991347138645,
+    "m_root": 0.07088752759645907,
+    "m_prod": 0.05025041568738745,
+    "E_over_m_gamma": 1.0016641485792201
+   },
+   {
+    "m": 1.0,
+    "k": 0.5,
+    "v": 0.29421095068697567,
+    "E": 1.0767867445664645,
+    "path_phase": 0.9296812692229766,
+    "m_root": 0.9557405068824204,
+    "m_prod": 0.913439916495866,
+    "E_over_m_gamma": 1.0291287090562242
+   }
+  ],
+  "own_tick_angle_minus_root_over_2": "0"
+ },
+ "W6": {
+  "ticks_per_radian": "1/(aw) = alpha/omega + 2 + omega/alpha = 4 cosh^2 phi (exact, W1)",
+  "table": [
+   {
+    "phi": 0.0,
+    "u": 0.0,
+    "aw": 0.25,
+    "clock": 1.0,
+    "aw_over_clock": 0.25,
+    "ticks_per_radian": 4.0,
+    "ticks_per_turn": 25.132741228718345
+   },
+   {
+    "phi": 0.5,
+    "u": 0.46211715726000974,
+    "aw": 0.19661193324148185,
+    "clock": 0.36787944117144233,
+    "aw_over_clock": 0.534446645388523,
+    "ticks_per_radian": 5.086161269630487,
+    "ticks_per_turn": 31.95729375928815
+   },
+   {
+    "phi": 1.0,
+    "u": 0.7615941559557649,
+    "aw": 0.10499358540350652,
+    "clock": 0.1353352832366127,
+    "aw_over_clock": 0.775803492574376,
+    "ticks_per_radian": 9.524391382167263,
+    "ticks_per_turn": 59.84351599226122
+   },
+   {
+    "phi": 2.0,
+    "u": 0.9640275800758169,
+    "aw": 0.017662706213291118,
+    "clock": 0.01831563888873418,
+    "aw_over_clock": 0.9643510838246173,
+    "ticks_per_radian": 56.61646567203297,
+    "ticks_per_turn": 355.731745254955
+   },
+   {
+    "phi": 3.0,
+    "u": 0.9950547536867305,
+    "aw": 0.0024665092913600476,
+    "clock": 0.0024787521766663585,
+    "aw_over_clock": 0.9950608675520052,
+    "ticks_per_radian": 405.4312722449118,
+    "ticks_per_turn": 2547.399812840357
+   },
+   {
+    "phi": 3.141592653589793,
+    "u": 0.99627207622075,
+    "aw": 0.0018604875356990533,
+    "clock": 0.0018674427317079889,
+    "aw_over_clock": 0.9962755505746759,
+    "ticks_per_radian": 537.4935229674965,
+    "ticks_per_turn": 3377.1714062135675
+   },
+   {
+    "phi": 5.0,
+    "u": 0.9999092042625951,
+    "aw": 4.5395807735951673e-05,
+    "clock": 4.5399929762484854e-05,
+    "aw_over_clock": 0.9999092063235616,
+    "ticks_per_radian": 22028.465840206645,
+    "ticks_per_turn": 138408.93290689384
+   },
+   {
+    "phi": 10.0,
+    "u": 0.9999999958776927,
+    "aw": 2.061153613941849e-09,
+    "clock": 2.061153622438558e-09,
+    "aw_over_clock": 0.9999999958776927,
+    "ticks_per_radian": 485165197.4097903,
+    "ticks_per_turn": 3048382839.920078
+   }
+  ],
+  "aw_minus_exp_m2phi_series": "aw = e^{-2phi} - 2 e^{-4phi} + 3 e^{-6phi} - ... (sech^2/4 expansion)",
+  "aw_exp_series_check": "by hand: 1/(4cosh^2) = q/(1+q)^2, q = e^{-2phi}",
+  "q_form_check": "(4*q*cosh(log(q)/2)**2 - (q + 1)**2)/(2*(q + 1)**2*(cosh(log(q)) + 1))",
+  "q_series": "q - 2*q**2 + 3*q**3 + O(q**4)",
+  "all_ticks_needs": "omega = t + |x| = 0 needs t <= 0: no cell chi with positive budget reaches it",
+  "reader_angle_0_to_T": "tanh(T*g)/(4*g)",
+  "reader_angle_0_to_inf": "1/(4*g)"
+ }
+}

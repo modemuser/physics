@@ -1,0 +1,17 @@
+{
+  "id": "DRAFT",
+  "rope": "crystal",
+  "kind": "result",
+  "status": "computed",
+  "date": "2026-12-06",
+  "rung": "A mass joins left to right",
+  "weight": "minor",
+  "origin": "ours",
+  "rests": [],
+  "runs": [2028],
+  "see": ["CRY-1779", "CRY-1780", "CRY-1781", "CRY-1782", "CRY-1144", "CRY-1153", "CRY-1198"],
+  "title": "Pentagon sub-mode and tick-window Hermitian averaging M(t)M(t)^H on Plain 5-2 and old_label: lifts 3x3 up to rank 3 (120/120 at k=30) without seesaw, reaches 6.02x (5x5 slice) and 6.57x (swap2), and decouples u/c from |V_us| at 29.1x/dV=0.0405, yet does not break the 2.93x mass-CKM wall",
+  "statement": "Run 2028 (sims/run2028/run.py, float64 numpy vectorized scan; 70-dps mpmath and bipartite_g8_tits check omitted per directive). Tested linear M_bar_k vs Hermitian G_bar_k = (1/k) sum_{t<k} M(t)M(t)^H over k in {1,2,3,4,5,6,8,10,12,15,20,30} under W^t and c_8^t, plus exact pentagon sub-modes (E6 swap2, E7 tri3, C4 sq4, E8 pent5), 1D mode-weight ratios, and Mercator (1, N, psi^2, sech^2) 10-pair averages across tick_frame_label Plain 5-2 and old_label 3x3 using {I, K8inv, Q18_skew, 13_J13, Bm_min_I, Bm_min_real}. STRUCTURE: all four pentagon sub-mode operators preserve tick_frame_label charges on 240 roots; at k=30 under W^t, both linear and Hermitian 3x3 strict averages remain rank 3 (120/120). GUIDE (PDG 2026 / MZ_MEM / CKM): Part A best 9-mass factor is ew9=6.020x (k=1, Bm_min_real, P=23, c0, 5x5 slice, dV=0.9977); best CKM is dV=0.0216 (c8, k=8, Bm_min_I, P=4X, trace, wide, 5x5, J=-4.56e-5, ew9=132.5x); best joint is ew9=34.72x, dV=0.0404 (c8, k=3, Bm_min_I, P=3X, c0, 5x5, J=-4.26e-7). Part B best 9-mass is ew9=6.567x (swap2, Bm_min_real, P=23, c0, dV=0.9967); best CKM is dV=0.0210 (exp mode_mix, Bm_min_I, P=14, c0, wide, J=-1.09e-4, ew9=455.3x); best joint is ew9=29.07x, dV=0.0405 (tri3, Bm_min_I, P=1X, c0, |V_us|=0.2243, J=+2.04e-7, u/c=4.37, t/c=23.5); best Mercator 10-pair average is ew9=40.88x (N, Bm_min_real, P=24, trace). Failed predictions: linear k=30 collapse did not occur (0/120) and 2.93x wall was not broken. NOT SHOWN: 70-dps mpmath / tilde{g}_8 verification; per-generation 10-vs-5bar weights.",
+  "open": "70-dps mpmath and tilde{g}_8 verification on top winners; whether adding 10-vs-5bar weights or Class C breaks 2.93x alongside tri3/c8-window averaging.",
+  "open_class": "lead"
+}

@@ -1,0 +1,17 @@
+at rest, a tick: -0.003333
+nearest pair 30 ticks apart, farthest 50
+T=   1  Delta=+0.000000   at-rest line T*rate=-0.003333   difference=+0.003333
+T=  10  Delta=+0.000000   at-rest line T*rate=-0.033333   difference=+0.033333
+T=  29  Delta=+0.000000   at-rest line T*rate=-0.096667   difference=+0.096667
+T=  30  Delta=+0.000000   at-rest line T*rate=-0.100000   difference=+0.100000
+T=  31  Delta=-0.004762   at-rest line T*rate=-0.103333   difference=+0.098571
+T=  35  Delta=-0.023810   at-rest line T*rate=-0.116667   difference=+0.092857
+T=  40  Delta=-0.047619   at-rest line T*rate=-0.133333   difference=+0.085714
+T=  41  Delta=-0.053175   at-rest line T*rate=-0.136667   difference=+0.083492
+T=  45  Delta=-0.075397   at-rest line T*rate=-0.150000   difference=+0.074603
+T=  50  Delta=-0.103175   at-rest line T*rate=-0.166667   difference=+0.063492
+T=  51  Delta=-0.106508   at-rest line T*rate=-0.170000   difference=+0.063492
+T=  60  Delta=-0.136508   at-rest line T*rate=-0.200000   difference=+0.063492
+T=  80  Delta=-0.203175   at-rest line T*rate=-0.266667   difference=+0.063492
+T= 100  Delta=-0.269841   at-rest line T*rate=-0.333333   difference=+0.063492
+T= 120  Delta=-0.336508   at-rest line T*rate=-0.400000   difference=+0.063492

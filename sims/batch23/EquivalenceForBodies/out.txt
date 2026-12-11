@@ -1,0 +1,7 @@
+=== E7: EquivalenceForBodies ([two-rule comparison]) ===
+x0=110.0 (u=0.109), m=0.05: dx_free=-0.9678, dx_pred=-0.0251, a_prop=3.5627e-04 (lat=4.0763e-04) | W/I_act=0.9513, W/I_geo=1.0258 (m/tan m=0.9992)
+x0=110.0 (u=0.109), m=0.15: dx_free=-1.0894, dx_pred=-0.0437, a_prop=4.2510e-04 (lat=4.0491e-04) | W/I_act=0.9269, W/I_geo=1.0340 (m/tan m=0.9925)
+x0=110.0 (u=0.109), m=0.30: dx_free=-1.0487, dx_pred=-0.0143, a_prop=3.9689e-04 (lat=3.9566e-04) | W/I_act=0.9898, W/I_geo=0.9833 (m/tan m=0.9698)
+x0= 75.0 (u=0.160), m=0.05: dx_free=-1.1344, dx_pred=+0.4239, a_prop=5.0253e-04 (lat=8.1286e-04) | W/I_act=0.9619, W/I_geo=0.7274 (m/tan m=0.9992)
+x0= 75.0 (u=0.160), m=0.15: dx_free=-1.5525, dx_pred=+0.0242, a_prop=7.8723e-04 (lat=8.0742e-04) | W/I_act=0.9369, W/I_geo=0.9772 (m/tan m=0.9925)
+x0= 75.0 (u=0.160), m=0.30: dx_free=-1.5324, dx_pred=-0.0012, a_prop=7.7803e-04 (lat=7.8898e-04) | W/I_act=0.9876, W/I_geo=0.9706 (m/tan m=0.9698)

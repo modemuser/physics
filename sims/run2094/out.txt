@@ -1,0 +1,54 @@
+=== 1. DELTA = g^2/4 = pi*alpha & 10*(i - tan delta) ANATOMY (10^16 GeV) ===
+SM 10^16: g1(GUT)=0.577250 (gY=0.447136), g2=0.524897, g3=0.528321
+pi*alpha: pi*a1=0.083304, pi*aY=0.049983, pi*a2=0.068879, pi*a3=0.069781, (g2^2+g3^2)/8=0.069330
+1p Std fit: delta=+0.069490 +/- 0.001881 (curv 0.001832) rad = +3.9815 deg | chi2=7.3705
+  pi*a3          : val=0.069781, diff= -0.154s | 0p chi2=  7.3974, max17=1.0177, worst=Vus(+1.67s)
+  pi*a2          : val=0.068879, diff= +0.325s | 0p chi2=  7.4674, max17=1.0179, worst=Vus(+1.63s)
+  (g2^2+g3^2)/8  : val=0.069330, diff= +0.085s | 0p chi2=  7.3759, max17=1.0178, worst=Vus(+1.65s)
+  pi*a1(GUT)     : val=0.083304, diff= -7.346s | 0p chi2= 64.8312, max17=1.0364, worst=t/c(+7.15s)
+  pi*aY          : val=0.049983, diff=+10.373s | 0p chi2=102.9735, max17=1.0599, worst=t/c(-8.43s)
+  0 (0p B0=10)   : val=0.000000, diff=+36.952s | 0p chi2=957.3359, max17=1.2048, worst=t/c(-28.87s)
+Complex check 10*(i-tan d): |z|-10/cos(d)=0.00e+00, arg(z)-(pi/2+d)=2.22e-16
+  O(d^4) @ d_opt: sec=10.02419328(c2=7.3705), 1+d2/2=10.02414460(dB=-4.87e-05,c2=7.4114), cosh=10.02415432(dB=-3.90e-05,c2=7.4031)
+  O(d^4) @ pi*a3: sec=10.02439629(c2=7.3974), 1+d2/2=10.02434680(dB=-4.95e-05,c2=7.4354), cosh=10.02435668(dB=-3.96e-05,c2=7.4277)
+
+=== 2A. STD (phi^2 M2^2) VS E18 (M2^(1+lam18)) MECHANISM ===
+Std 1p: M2=21.18747, M1=1175.259, lnM1/lnM2=2+2ln(phi)/ln(M2)=2.315196, chi2=7.3705, max17=1.0178
+E18 1p: M2=21.18124, M1=1177.036, lnM1/lnM2=1+lam18         =2.315914, chi2=11.5520, max17=1.0196
+2p free: delta=+0.068406, lnM1/lnM2=2.315462, chi2=5.1750 (diff from Std=+0.000266, from E18=-0.000452)
+Fixed-delta shift (p_M1 +0.000718, dM1/M1=+0.2195%): chi2 7.3705->14.8510
+  mu/e  : Std= -1.13s | E18@d_std= +3.25s | E18_1p= +2.44s | d(pull)/dp_M1=+6106.8s
+  t/c   : Std= +0.50s | E18@d_std= +0.50s | E18_1p= -1.03s | d(pull)/dp_M1=   +8.7s
+  c/u   : Std= +0.20s | E18@d_std= +0.34s | E18_1p= +0.60s | d(pull)/dp_M1= +185.2s
+  Vus   : Std= +1.65s | E18@d_std= +0.95s | E18_1p= +0.85s | d(pull)/dp_M1= -983.8s
+  tau/mu: Std= -0.31s | E18@d_std= -0.31s | E18_1p= -0.61s | d(pull)/dp_M1=   +0.0s
+  b/t   : Std= -0.93s | E18@d_std= -0.93s | E18_1p= -0.88s | d(pull)/dp_M1=   -0.2s
+  E17: lam=1.312773, 1+lam=2.312773 | km(m13)/km(m23)=2.312773 | kp(m13)/kp(m12)=2.312773 | 1p chi2=222.78, mu/e=-12.31s
+  E18: lam=1.315914, 1+lam=2.315914 | km(m13)/km(m23)=2.315914 | kp(m13)/kp(m12)=2.315914 | 1p chi2= 11.55, mu/e=+2.43s
+  E19: lam=1.318198, 1+lam=2.318198 | km(m13)/km(m23)=2.318198 | kp(m13)/kp(m12)=2.318198 | 1p chi2=243.40, mu/e=+14.17s
+
+=== 2B. T38^6, W^5/W^6, AND (6 gluons, 6 CROSS, 10 L0) ===
+T38  : real=(1.324689, -0.996400), |S^1|=36 (8 exact Phi_30 + 28 Salem S^1)
+T38^6: real=(5.403604, -0.956612), |S^1|=36 (8 exact Phi_5 + 28 Salem S^1)
+Counts: |gluons|=6, |CROSS|=6 (12 L0+LB0), |L0_pairs|=10 (20), |Pcp|=3, |P0|=1
+  all240    : W=({2: 1, 3: 2, 5: 6, 6: 2, 10: 4, 15: 6, 30: 2}, True), W^5=({1: 30, 2: 21, 3: 32, 6: 12}, True), W^6=({1: 20, 5: 44}, True)
+  gluons(6) : W=({3: 2}, True), W^5=({3: 2}, True), W^6=({1: 6}, True)
+  L0+LB0(20): W=({10: 4}, False), W^5=({2: 20}, False), W^6=({5: 4}, True)
+  CROSS(12) : W=({10: 4}, False), W^5=({2: 12}, False), W^6=({5: 4}, False)
+  gluons(6)  : mean|kp|=2.69294, mean|km|=0.06794, ||T38e||=6.4994, ||T38^6e||=15.1511
+  CROSS_L0(6): mean|kp|=1.47116, mean|km|=0.07796, ||T38e||=3.9919, ||T38^6e||=8.9876
+  Pcp_L0(3)  : mean|kp|=1.59555, mean|km|=0.15591, ||T38e||=9.0202, ||T38^6e||=9.9216
+  P0_L0(1)   : mean|kp|=4.03961, mean|km|=0.00000, ||T38e||=2.4495, ||T38^6e||=22.9783
+
+=== 3. HONEST PUT-IN VS PROVEN LEDGER FOR 0p EQUATION ===
+  (a) PROVEN (core/spine)        | E8 240 roots, C8, eps0/sgm0, std_ord(8) W^30=I; tick_frame {1,2,3,4,X} + P0={4,X} -> U5,D5,L5,B0,Mss
+  (a) PROVEN (core/spine)        | Pcp 3-gen chiral split, Q_K8inv=H38, Q25+iQ25J25=H25, W^10 Z3-symmetrizer, lam38 Salem root
+  (a) PROVEN (core/spine)        | Type-I seesaw G20i -> v0=U10[:,0], v8=U10[:,8], Unu, r21; Schur U_sch,D_sch,L_sch; xiu=||U_sch||_2/|U_sch[2,2]|
+  (a) PROVEN (SM input)          | 3-loop QCD + 2-loop SM RGE running from 10^16 GeV to MZ/Mt (get_sm_3L_Mt) -> g1,g2,g3, targets
+  (b) STRUCTURAL LAW (unproven)  | B0 = 10, Phi0 = pi/2  [combined z = 10*(i - tan delta) = (10/cos delta)*exp(i*(pi/2+delta))]
+  (b) STRUCTURAL LAW (unproven)  | delta = pi*alpha_3 = g3^2/4 = +0.069781 (vs delta_1p = +0.069490 +/- 0.001881, -0.154 sigma)
+  (b) STRUCTURAL LAW (unproven)  | B * c25 = lam38^6; M2 = B^lam38; s10=(1/M1,1/M2,1), sdc=(c25,1/B,B); c_d = -1/M1
+  (b) STRUCTURAL LAW (unproven)  | M1 = phi^2 * M2^2 (Std) [vs M2^(1+lam18) in E18]; tan(beta) = pi; gauge phase weights (wd,wl)
+  (c) FREE PARAMETERS            | 0 fitted parameters (once delta = pi*alpha_3 is fixed at 10^16 GeV)
+
+Elapsed: 0.21s

@@ -1,0 +1,260 @@
+C loop 3 erase [(1, 0, 12), (2, 24, 24), (3, 0, 48), (4, 96, 96), (5, 0, 192), (6, 48, 384), (7, 0, 768), (8, 1536, 1536), (9, 0, 3072), (10, 6144, 6144), (11, 0, 12288), (12, 384, 24576), (13, 0, 49152), (14, 98304, 98304), (15, 0, 196608), (16, 393216, 393216), (17, 0, 786432), (18, 3072, 1572864)]
+C loop 3 nand [(1, 0, 12), (2, 24, 24), (3, 0, 48), (4, 96, 96), (5, 0, 192), (6, 48, 384), (7, 0, 768), (8, 1536, 1536), (9, 0, 3072), (10, 6144, 6144), (11, 0, 12288), (12, 384, 24576), (13, 0, 49152), (14, 98304, 98304), (15, 0, 196608), (16, 393216, 393216), (17, 0, 786432), (18, 3072, 1572864)]
+C loop 3 or [(1, 0, 12), (2, 24, 24), (3, 0, 48), (4, 96, 96), (5, 0, 192), (6, 48, 384), (7, 0, 768), (8, 1536, 1536), (9, 0, 3072), (10, 6144, 6144), (11, 0, 12288), (12, 384, 24576), (13, 0, 49152), (14, 98304, 98304), (15, 0, 196608), (16, 393216, 393216), (17, 0, 786432), (18, 3072, 1572864)]
+C loop 3 xor [(1, 0, 12), (2, 0, 24), (3, 0, 48), (4, 0, 96), (5, 0, 192), (6, 0, 384), (7, 0, 768), (8, 0, 1536), (9, 0, 3072), (10, 0, 6144), (11, 0, 12288), (12, 0, 24576), (13, 0, 49152), (14, 0, 98304), (15, 0, 196608), (16, 0, 393216), (17, 0, 786432), (18, 0, 1572864)]
+C loop 3 valve_nand [(1, 0, 48), (2, 60, 96), (3, 0, 192), (4, 104, 384), (5, 0, 768), (6, 136, 1536), (7, 0, 3072), (8, 136, 6144), (9, 0, 12288), (10, 136, 24576), (11, 0, 49152), (12, 136, 98304), (13, 0, 196608), (14, 136, 393216), (15, 0, 786432), (16, 136, 1572864), (17, 0, 3145728)]
+C loop 5 erase [(1, 0, 60), (2, 120, 120), (3, 0, 240), (4, 480, 480), (5, 0, 960), (6, 1920, 1920), (7, 0, 3840), (8, 7680, 7680), (9, 0, 15360), (10, 960, 30720), (11, 0, 61440), (12, 122880, 122880), (13, 0, 245760), (14, 491520, 491520), (15, 0, 983040), (16, 1966080, 1966080), (17, 0, 3932160)]
+C loop 5 nand [(1, 0, 60), (2, 120, 120), (3, 0, 240), (4, 480, 480), (5, 0, 960), (6, 1920, 1920), (7, 0, 3840), (8, 7680, 7680), (9, 0, 15360), (10, 960, 30720), (11, 0, 61440), (12, 122880, 122880), (13, 0, 245760), (14, 491520, 491520), (15, 0, 983040), (16, 1966080, 1966080), (17, 0, 3932160)]
+C loop 5 or [(1, 0, 60), (2, 120, 120), (3, 0, 240), (4, 480, 480), (5, 0, 960), (6, 1920, 1920), (7, 0, 3840), (8, 7680, 7680), (9, 0, 15360), (10, 960, 30720), (11, 0, 61440), (12, 122880, 122880), (13, 0, 245760), (14, 491520, 491520), (15, 0, 983040), (16, 1966080, 1966080), (17, 0, 3932160)]
+C loop 5 xor [(1, 0, 60), (2, 0, 120), (3, 0, 240), (4, 0, 480), (5, 0, 960), (6, 0, 1920), (7, 0, 3840), (8, 0, 7680), (9, 0, 15360), (10, 0, 30720), (11, 0, 61440), (12, 0, 122880), (13, 0, 245760), (14, 0, 491520), (15, 0, 983040), (16, 0, 1966080), (17, 0, 3932160)]
+C loop 5 valve_nand [(1, 0, 240), (2, 300, 480), (3, 0, 960), (4, 512, 1920), (5, 0, 3840), (6, 776, 7680), (7, 0, 15360), (8, 984, 30720), (9, 0, 61440), (10, 1080, 122880), (11, 0, 245760), (12, 1080, 491520), (13, 0, 983040), (14, 1080, 1966080), (15, 0, 3932160)]
+C loop 7 erase [(1, 0, 252), (2, 504, 504), (3, 0, 1008), (4, 2016, 2016), (5, 0, 4032), (6, 8064, 8064), (7, 0, 16128), (8, 32256, 32256), (9, 0, 64512), (10, 129024, 129024), (11, 0, 258048), (12, 516096, 516096), (13, 0, 1032192), (14, 16128, 2064384), (15, 0, 4128768)]
+C loop 7 nand [(1, 0, 252), (2, 504, 504), (3, 0, 1008), (4, 2016, 2016), (5, 0, 4032), (6, 8064, 8064), (7, 0, 16128), (8, 32256, 32256), (9, 0, 64512), (10, 129024, 129024), (11, 0, 258048), (12, 516096, 516096), (13, 0, 1032192), (14, 16128, 2064384), (15, 0, 4128768)]
+C loop 7 or [(1, 0, 252), (2, 504, 504), (3, 0, 1008), (4, 2016, 2016), (5, 0, 4032), (6, 8064, 8064), (7, 0, 16128), (8, 32256, 32256), (9, 0, 64512), (10, 129024, 129024), (11, 0, 258048), (12, 516096, 516096), (13, 0, 1032192), (14, 16128, 2064384), (15, 0, 4128768)]
+C loop 7 xor [(1, 0, 252), (2, 0, 504), (3, 0, 1008), (4, 0, 2016), (5, 0, 4032), (6, 0, 8064), (7, 0, 16128), (8, 0, 32256), (9, 0, 64512), (10, 0, 129024), (11, 0, 258048), (12, 0, 516096), (13, 0, 1032192), (14, 0, 2064384), (15, 0, 4128768)]
+C loop 7 valve_nand [(1, 0, 1008), (2, 1260, 2016), (3, 0, 4032), (4, 2144, 8064), (5, 0, 16128), (6, 3272, 32256), (7, 0, 64512), (8, 4632, 129024), (9, 0, 258048), (10, 5688, 516096), (11, 0, 1032192), (12, 6264, 2064384), (13, 0, 4128768)]
+C nine e in 0,1,2 all hub starts 0 9
+C nine e in 0,1,2 hub starts 0 0 9
+C nine e in 0,2,4 all hub starts 0 9
+C nine e in 0,2,4 hub starts 0 0 9
+C sizes 3 3 9 3
+C sizes 3 4 18 2
+C sizes 3 5 0 9
+C sizes 3 6 24 6
+C sizes 3 7 0 9
+C sizes 3 8 18 2
+C sizes 3 9 9 3
+C sizes 5 3 0 9
+C sizes 5 4 18 2
+C sizes 5 5 5 5
+C sizes 5 6 18 2
+C sizes 5 7 0 9
+C sizes 5 8 18 2
+C sizes 5 9 0 9
+C return replace erase 3 0 / 288
+C return replace erase 4 288 / 288
+C return replace erase 5 0 / 288
+C return replace erase 6 0 / 288
+C return replace erase 7 0 / 288
+C return replace erase 8 288 / 288
+C return replace erase 9 0 / 288
+C return replace erase 10 288 / 288
+C return replace erase 11 0 / 288
+C return replace erase 12 0 / 288
+C return replace erase 13 0 / 288
+C return replace erase 14 288 / 288
+C return replace erase 15 0 / 288
+C return replace erase 16 288 / 288
+C return replace erase 17 0 / 288
+C return replace erase 18 0 / 288
+C return replace nand 3 0 / 288
+C return replace nand 4 288 / 288
+C return replace nand 5 0 / 288
+C return replace nand 6 0 / 288
+C return replace nand 7 0 / 288
+C return replace nand 8 288 / 288
+C return replace nand 9 0 / 288
+C return replace nand 10 288 / 288
+C return replace nand 11 0 / 288
+C return replace nand 12 0 / 288
+C return replace nand 13 0 / 288
+C return replace nand 14 288 / 288
+C return replace nand 15 0 / 288
+C return replace nand 16 288 / 288
+C return replace nand 17 0 / 288
+C return replace nand 18 0 / 288
+C return replace xor 3 0 / 288
+C return replace xor 4 0 / 288
+C return replace xor 5 0 / 288
+C return replace xor 6 0 / 288
+C return replace xor 7 0 / 288
+C return replace xor 8 0 / 288
+C return replace xor 9 0 / 288
+C return replace xor 10 0 / 288
+C return replace xor 11 0 / 288
+C return replace xor 12 0 / 288
+C return replace xor 13 0 / 288
+C return replace xor 14 144 / 288
+C return replace xor 15 0 / 288
+C return replace xor 16 0 / 288
+C return replace xor 17 0 / 288
+C return replace xor 18 0 / 288
+C return nor3 erase 3 0 / 288
+C return nor3 erase 4 288 / 288
+C return nor3 erase 5 0 / 288
+C return nor3 erase 6 72 / 288
+C return nor3 erase 7 0 / 288
+C return nor3 erase 8 288 / 288
+C return nor3 erase 9 0 / 288
+C return nor3 erase 10 288 / 288
+C return nor3 erase 11 0 / 288
+C return nor3 erase 12 0 / 288
+C return nor3 erase 13 0 / 288
+C return nor3 erase 14 288 / 288
+C return nor3 erase 15 0 / 288
+C return nor3 erase 16 288 / 288
+C return nor3 erase 17 0 / 288
+C return nor3 erase 18 0 / 288
+C return merged erase 4 288 / 288
+C return merged erase 5 0 / 288
+C return merged erase 6 72 / 288
+C return merged erase 7 0 / 288
+C return merged erase 8 288 / 288
+C return merged erase 9 0 / 288
+C return merged erase 10 288 / 288
+C return merged erase 11 0 / 288
+C return merged erase 12 0 / 288
+C return merged erase 13 0 / 288
+C return merged erase 14 288 / 288
+C return merged erase 15 0 / 288
+C return merged erase 16 288 / 288
+C return merged erase 17 0 / 288
+C return merged erase 18 0 / 288
+C return gen 0 72 24 288
+C return gen 1 0 96 288
+C return gen 2 12 96 288
+C return gen 3 0 96 288
+C return gen 4 12 24 288
+C return gen 5 0 102 288
+C return gen 6 18 18 288
+C return gen 7 0 24 288
+C return gen 8 0 66 288
+C return gen 9 0 12 288
+C return gen 10 18 48 288
+C return gen 11 0 12 288
+C return gen 12 0 12 288
+C return gen 13 0 0 288
+C return gen 14 0 12 288
+C return gen 15 0 0 288
+C return gen 16 0 0 288
+C bridge valve_nand erase 1 None 0 32768 1024 / 32768
+C bridge valve_nand erase 1 0 27584 144 8492 / 32768
+C bridge valve_nand erase 2 None 21408 9296 32 / 32768
+C bridge valve_nand erase 2 0 28656 128 64 / 32768
+C bridge valve_nand erase 2 1 0 32384 32384 / 32768
+C bridge valve_nand erase 3 None 0 32768 32 / 32768
+C bridge valve_nand erase 3 0 27680 128 32 / 32768
+C bridge valve_nand erase 3 1 0 32768 1024 / 32768
+C bridge valve_nand erase 3 2 27872 552 7336 / 32768
+C bridge valve_nand erase 4 None 21760 8768 32 / 32768
+C bridge valve_nand erase 4 0 28664 128 32 / 32768
+C bridge valve_nand erase 4 1 0 32384 32 / 32768
+C bridge valve_nand erase 4 2 28872 320 128 / 32768
+C bridge valve_nand erase 4 3 0 27904 27904 / 32768
+C bridge valve_nand erase 5 None 0 32768 32 / 32768
+C bridge valve_nand erase 5 0 27808 128 32 / 32768
+C bridge valve_nand erase 5 1 0 32768 32 / 32768
+C bridge valve_nand erase 5 2 27840 256 32 / 32768
+C bridge valve_nand erase 5 3 0 32768 1024 / 32768
+C bridge valve_nand erase 5 4 27872 1880 7352 / 32768
+C bridge valve_nand erase 6 None 20768 10064 32 / 32768
+C bridge valve_nand erase 6 0 28640 128 32 / 32768
+C bridge valve_nand erase 6 1 0 32384 32 / 32768
+C bridge valve_nand erase 6 2 28288 256 32 / 32768
+C bridge valve_nand erase 6 3 0 28384 32 / 32768
+C bridge valve_nand erase 6 4 28544 960 256 / 32768
+C bridge valve_nand erase 6 5 0 32384 32384 / 32768
+C bridge valve_nand erase 7 None 0 32768 32 / 32768
+C bridge valve_nand erase 7 0 27520 128 32 / 32768
+C bridge valve_nand erase 7 1 0 32768 32 / 32768
+C bridge valve_nand erase 7 2 27648 256 32 / 32768
+C bridge valve_nand erase 7 3 0 32768 32 / 32768
+C bridge valve_nand erase 7 4 28160 1120 32 / 32768
+C bridge valve_nand erase 7 5 0 32768 1024 / 32768
+C bridge valve_nand erase 8 None 20160 10016 32 / 32768
+C bridge valve_nand erase 8 0 28416 128 32 / 32768
+C bridge valve_nand erase 8 1 0 32384 32 / 32768
+C bridge valve_nand erase 8 2 28352 256 32 / 32768
+C bridge valve_nand erase 8 3 0 27904 32 / 32768
+C bridge valve_nand erase 8 4 28160 896 32 / 32768
+C bridge valve_nand erase 8 5 0 32384 32 / 32768
+C bridge valve_nand nand 1 None 20424 9936 0 / 32768
+C bridge valve_nand nand 2 None 0 32768 0 / 32768
+C bridge valve_nand nand 3 None 20424 10200 0 / 32768
+C bridge valve_nand nand 4 None 0 32768 0 / 32768
+C bridge valve_nand nand 5 None 20424 10200 0 / 32768
+C bridge valve_nand nand 6 None 0 32768 0 / 32768
+C bridge valve_nand nand 7 None 20536 10200 0 / 32768
+C bridge valve_nand nand 8 None 0 32768 0 / 32768
+C bridge valve_nand xor 1 None 0 0 0 / 32768
+C bridge valve_nand xor 2 None 30648 0 0 / 32768
+C bridge valve_nand xor 3 None 0 0 0 / 32768
+C bridge valve_nand xor 4 None 30616 0 0 / 32768
+C bridge valve_nand xor 5 None 0 0 0 / 32768
+C bridge valve_nand xor 6 None 30736 0 0 / 32768
+C bridge valve_nand xor 7 None 0 0 0 / 32768
+C bridge valve_nand xor 8 None 30736 0 0 / 32768
+C bridge valve_nand valve_nand 1 None 119808 2816 4096 / 131072
+C bridge valve_nand valve_nand 2 None 120832 2816 128 / 131072
+C bridge valve_nand valve_nand 3 None 118784 3584 128 / 131072
+C bridge valve_nand valve_nand 4 None 114688 5120 128 / 131072
+C bridge valve_nand valve_nand 5 None 114688 5120 128 / 131072
+C bridge valve_nand valve_nand 6 None 110592 6656 128 / 131072
+C bridge valve_nand valve_nand 7 None 110592 6656 128 / 131072
+C bridge valve_nand valve_nand 8 None 110592 6656 128 / 131072
+C bridge none erase 1 None 0 8192 0 / 8192
+C bridge none erase 1 0 6876 36 2332 / 8192
+C bridge none erase 2 None 4864 2880 0 / 8192
+C bridge none erase 2 0 7176 32 0 / 8192
+C bridge none erase 2 1 0 8128 8128 / 8192
+C bridge none erase 3 None 0 8192 0 / 8192
+C bridge none erase 3 0 6920 32 0 / 8192
+C bridge none erase 3 1 0 8192 0 / 8192
+C bridge none erase 3 2 6960 124 1980 / 8192
+C bridge none erase 4 None 4864 2880 0 / 8192
+C bridge none erase 4 0 7156 32 0 / 8192
+C bridge none erase 4 1 0 8128 0 / 8192
+C bridge none erase 4 2 7208 80 0 / 8192
+C bridge none erase 4 3 0 7232 7232 / 8192
+C bridge none erase 5 None 0 8192 0 / 8192
+C bridge none erase 5 0 6952 32 0 / 8192
+C bridge none erase 5 1 0 8192 0 / 8192
+C bridge none erase 5 2 6976 64 0 / 8192
+C bridge none erase 5 3 0 8192 0 / 8192
+C bridge none erase 5 4 7024 420 1940 / 8192
+C bridge none erase 6 None 4864 2880 0 / 8192
+C bridge none erase 6 0 7152 32 0 / 8192
+C bridge none erase 6 1 0 8128 0 / 8192
+C bridge none erase 6 2 7104 64 0 / 8192
+C bridge none erase 6 3 0 7232 0 / 8192
+C bridge none erase 6 4 7136 240 0 / 8192
+C bridge none erase 6 5 0 8128 8128 / 8192
+C bridge none erase 7 None 0 8192 0 / 8192
+C bridge none erase 7 0 6880 32 0 / 8192
+C bridge none erase 7 1 0 8192 0 / 8192
+C bridge none erase 7 2 6912 64 0 / 8192
+C bridge none erase 7 3 0 8192 0 / 8192
+C bridge none erase 7 4 7040 272 0 / 8192
+C bridge none erase 7 5 0 8192 0 / 8192
+C bridge none erase 8 None 4864 2880 0 / 8192
+C bridge none erase 8 0 7104 32 0 / 8192
+C bridge none erase 8 1 0 8128 0 / 8192
+C bridge none erase 8 2 7072 64 0 / 8192
+C bridge none erase 8 3 0 7232 0 / 8192
+C bridge none erase 8 4 7040 224 0 / 8192
+C bridge none erase 8 5 0 8128 0 / 8192
+C bridge none nand 1 None 4864 2880 0 / 8192
+C bridge none nand 2 None 0 8192 0 / 8192
+C bridge none nand 3 None 4864 2880 0 / 8192
+C bridge none nand 4 None 0 8192 0 / 8192
+C bridge none nand 5 None 4864 2880 0 / 8192
+C bridge none nand 6 None 0 8192 0 / 8192
+C bridge none nand 7 None 4864 2880 0 / 8192
+C bridge none nand 8 None 0 8192 0 / 8192
+C bridge none xor 1 None 0 0 0 / 8192
+C bridge none xor 2 None 7680 0 0 / 8192
+C bridge none xor 3 None 0 0 0 / 8192
+C bridge none xor 4 None 7680 0 0 / 8192
+C bridge none xor 5 None 0 0 0 / 8192
+C bridge none xor 6 None 7680 0 0 / 8192
+C bridge none xor 7 None 0 0 0 / 8192
+C bridge none xor 8 None 7680 0 0 / 8192
+C bridge none valve_nand 1 None 29952 704 0 / 32768
+C bridge none valve_nand 2 None 30208 704 0 / 32768
+C bridge none valve_nand 3 None 29696 896 0 / 32768
+C bridge none valve_nand 4 None 28672 1280 0 / 32768
+C bridge none valve_nand 5 None 28672 1280 0 / 32768
+C bridge none valve_nand 6 None 27648 1664 0 / 32768
+C bridge none valve_nand 7 None 27648 1664 0 / 32768
+C bridge none valve_nand 8 None 27648 1664 0 / 32768
+wrote <local-path> 654.8 s

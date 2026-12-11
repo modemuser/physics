@@ -1,0 +1,70 @@
+{
+ "poly_Z_ring7": {
+  "0": {
+   "monoms": 1,
+   "null_dim": 0,
+   "min_sv": 3.4186102422101827,
+   "hold_res": null,
+   "min_sv_ratio": null
+  },
+  "1": {
+   "monoms": 7,
+   "null_dim": 0,
+   "min_sv": 0.5676265342451029,
+   "hold_res": null,
+   "min_sv_ratio": null
+  }
+ },
+ "poly_aZ_ring7": {
+  "0": {
+   "monoms": 1,
+   "null_dim": 0,
+   "min_sv": 3.4186102422101827,
+   "hold_res": null,
+   "min_sv_ratio": null
+  },
+  "1": {
+   "monoms": 7,
+   "null_dim": 0,
+   "min_sv": 0.5676265342451029,
+   "hold_res": null,
+   "min_sv_ratio": null
+  }
+ },
+ "poly_Z_ring6": {
+  "0": {
+   "monoms": 1,
+   "null_dim": 0,
+   "min_sv": 3.418610242210179,
+   "hold_res": null,
+   "min_sv_ratio": null
+  },
+  "1": {
+   "monoms": 7,
+   "null_dim": 0,
+   "min_sv": 0.5676265342451007,
+   "hold_res": null,
+   "min_sv_ratio": null
+  }
+ },
+ "exact_Z_ring7_s1": {
+  "g0": -2,
+  "max_err": 5.151482688479172e-15,
+  "unit_err": 1.7763568394002505e-15
+ },
+ "exact_Z_ring6_s24": {
+  "g0": 2,
+  "max_err": 5.671925051606764e-15,
+  "unit_err": 1.3322676295501878e-15
+ },
+ "exact_Z_ring7_s16": {
+  "g0": -1,
+  "max_err": 5.4194493864142085e-15,
+  "unit_err": 1.3322676295501878e-15
+ },
+ "exact_Z_ring6_s9": {
+  "g0": 1,
+  "max_err": 5.4877482954663955e-15,
+  "unit_err": 1.3322676295501878e-15
+ }
+}

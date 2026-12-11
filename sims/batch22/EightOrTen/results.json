@@ -1,0 +1,29 @@
+{
+  "det_H": "0",
+  "all_3x3_minors_zero": true,
+  "ranks_unconstrained": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+  ],
+  "ranks_null_pair": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+  ],
+  "rank_parallel_null": 1
+}

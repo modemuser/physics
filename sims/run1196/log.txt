@@ -1,0 +1,45 @@
+F1  determinant of the four directions (1; m_k): -3.0792
+
+full chi on the lines
+ cell size a = 0.020
+  O1 time-space slots against (a/4) grad(u- - u+): off by 1.5e+00 ; against (a/4) of the exact flux (sign fitted): 5.4e-01
+  O2 space-space slots against (a^2/4) grad u+ x grad u-: off by 5.0e-01
+  E1 even time-time 0.250000 (1/4 = 0.25); time-space against -(a/8) grad(u+ + u-): off by 5.2e-04
+  E2 even space-space against -u+u-/4 on the diagonal: off by 4.9e-05 ; what is left against (a^2/8) cross term: off by 2.0e+00
+ cell size a = 0.010
+  O1 time-space slots against (a/4) grad(u- - u+): off by 1.5e+00 ; against (a/4) of the exact flux (sign fitted): 5.4e-01
+  O2 space-space slots against (a^2/4) grad u+ x grad u-: off by 5.0e-01
+  E1 even time-time 0.250000 (1/4 = 0.25); time-space against -(a/8) grad(u+ + u-): off by 2.5e-04
+  E2 even space-space against -u+u-/4 on the diagonal: off by 1.2e-05 ; what is left against (a^2/8) cross term: off by 2.0e+00
+
+bits chi on the lines
+ cell size a = 0.020
+  O1 time-space slots against (a/12) of the exact flux psi grad chi - chi grad psi: off by 5.0e-01 ; against first order alone: 4.6e-01
+  O2 space-space slots against (a^2/12) grad chi x grad psi: off by 5.0e-01
+  even: time-time 0.08469, against chi psi/16 = 0.08469
+ cell size a = 0.010
+  O1 time-space slots against (a/12) of the exact flux psi grad chi - chi grad psi: off by 5.0e-01 ; against first order alone: 4.6e-01
+  O2 space-space slots against (a^2/12) grad chi x grad psi: off by 5.0e-01
+  even: time-time 0.08469, against chi psi/16 = 0.08469
+
+odd part of sixteen free amounts: E.B of its space-time table (0 would mean one simple piece)
+  all: 0.0006   tickings alone: 0.0e+00
+  all: 0.0050   tickings alone: 1.2e-17
+  all: -0.0002   tickings alone: -1.4e-17
+full chi, cell size a = 0.04
+  ticking part   odd: time-space vs (a/8)grad(u+ - u-) 2.2e-04 ; space-space vs (a^2/8) grad u+ x grad u- 1.7e-04
+                 even: time-time vs 1/4 3.1e-07 ; time-space vs -(a/8)grad(u+ + u-) 2.1e-04 ; space-space vs (a^2/8) cross term 3.8e-04
+  direction part odd: time-space vs a^2/(12 sqrt3) (u- h+ - u+ h-) 5.0e-01 (size against the ticking part's 6.8e-04) ; space-space size 1.9e-11
+                 even: space-space vs -u+u-/4 diagonal 3.0e-04 ; what is left, against the size of the ticking part's cross term: 1.97 ; time-time 6.2e-11 ; time-space size against ticking part's 9.4e-04
+full chi, cell size a = 0.02
+  ticking part   odd: time-space vs (a/8)grad(u+ - u-) 5.6e-05 ; space-space vs (a^2/8) grad u+ x grad u- 4.2e-05
+                 even: time-time vs 1/4 3.9e-08 ; time-space vs -(a/8)grad(u+ + u-) 5.3e-05 ; space-space vs (a^2/8) cross term 9.5e-05
+  direction part odd: time-space vs a^2/(12 sqrt3) (u- h+ - u+ h-) 5.0e-01 (size against the ticking part's 3.4e-04) ; space-space size 1.2e-12
+                 even: space-space vs -u+u-/4 diagonal 7.4e-05 ; what is left, against the size of the ticking part's cross term: 1.97 ; time-time 3.9e-12 ; time-space size against ticking part's 4.7e-04
+full chi, cell size a = 0.01
+  ticking part   odd: time-space vs (a/8)grad(u+ - u-) 1.4e-05 ; space-space vs (a^2/8) grad u+ x grad u- 1.1e-05
+                 even: time-time vs 1/4 4.9e-09 ; time-space vs -(a/8)grad(u+ + u-) 1.3e-05 ; space-space vs (a^2/8) cross term 2.4e-05
+  direction part odd: time-space vs a^2/(12 sqrt3) (u- h+ - u+ h-) 5.0e-01 (size against the ticking part's 1.7e-04) ; space-space size 7.3e-14
+                 even: space-space vs -u+u-/4 diagonal 1.8e-05 ; what is left, against the size of the ticking part's cross term: 1.97 ; time-time 2.4e-13 ; time-space size against ticking part's 2.3e-04
+bits alone, a = 0.02: odd time-space vs (a/24)(psi grad chi - chi grad psi) 1.1e-02, vs first order alone 7.9e-02 ; space-space vs (a^2/24) grad chi x grad psi 5.6e-03
+bits alone, a = 0.01: odd time-space vs (a/24)(psi grad chi - chi grad psi) 5.7e-03, vs first order alone 8.2e-02 ; space-space vs (a^2/24) grad chi x grad psi 2.8e-03

@@ -1,0 +1,47 @@
+== vectorised levels against run 2209's levels()
+   Z=92 N=146 n b2=0.3 b4=0.04: 14336 levels; max |diff| 8.67e-16
+   Z=62 N=92 p b2=0.25 b4=0.08: 14336 levels; max |diff| 9.71e-16
+   Z=8 N=8 n b2=-0.2 b4=0.0: 14336 levels; max |diff| 6.25e-16
+   Z=3 N=4 p b2=0.4 b4=0.0: 14336 levels; max |diff| 4.86e-16
+
+== uniform spectrum: twofold levels spaced 1/rho around the Fermi level; delta P = P - P~ (MeV at c_hw), constant G
+   A= 20 Delta~=2.68 MeV rho=0.5/MeV (rho Delta~ 1.3) Nq=40: P -1.623, P~ -1.788, dP +0.164 MeV (const gap +0.166); n_w 8
+   A= 20 Delta~=2.68 MeV rho=0.5/MeV (rho Delta~ 1.3) Nq=41: P -0.108, P~ -1.788, dP +1.680 MeV (const gap +1.008); n_w 8
+   A= 20 Delta~=2.68 MeV rho=1.0/MeV (rho Delta~ 2.7) Nq=40: P -3.490, P~ -3.572, dP +0.082 MeV (const gap +0.083); n_w 15
+   A= 20 Delta~=2.68 MeV rho=1.0/MeV (rho Delta~ 2.7) Nq=41: P -1.481, P~ -3.572, dP +2.090 MeV (const gap +1.173); n_w 15
+   A= 20 Delta~=2.68 MeV rho=2.5/MeV (rho Delta~ 6.7) Nq=40: P -8.898, P~ -8.931, dP +0.033 MeV (const gap +0.033); n_w 38
+   A= 20 Delta~=2.68 MeV rho=2.5/MeV (rho Delta~ 6.7) Nq=41: P -6.620, P~ -8.931, dP +2.311 MeV (const gap +1.273); n_w 38
+   A= 20 Delta~=2.68 MeV rho=5.0/MeV (rho Delta~ 13.4) Nq=40: P -17.456, P~ -17.472, dP +0.016 MeV (const gap +0.017); n_w 38
+   A= 20 Delta~=2.68 MeV rho=5.0/MeV (rho Delta~ 13.4) Nq=41: P -15.304, P~ -17.472, dP +2.168 MeV (const gap +1.295); n_w 38
+   A= 60 Delta~=1.55 MeV rho=0.5/MeV (rho Delta~ 0.8) Nq=40: P -0.436, P~ -0.596, dP +0.160 MeV (const gap +0.152); n_w 5
+   A= 60 Delta~=1.55 MeV rho=0.5/MeV (rho Delta~ 0.8) Nq=41: P +0.000, P~ -0.596, dP +0.596 MeV (const gap +0.456); n_w 5
+   A= 60 Delta~=1.55 MeV rho=1.0/MeV (rho Delta~ 1.5) Nq=40: P -1.111, P~ -1.193, dP +0.082 MeV (const gap +0.083); n_w 10
+   A= 60 Delta~=1.55 MeV rho=1.0/MeV (rho Delta~ 1.5) Nq=41: P -0.149, P~ -1.193, dP +1.044 MeV (const gap +0.607); n_w 10
+   A= 60 Delta~=1.55 MeV rho=2.5/MeV (rho Delta~ 3.9) Nq=40: P -2.951, P~ -2.984, dP +0.033 MeV (const gap +0.033); n_w 26
+   A= 60 Delta~=1.55 MeV rho=2.5/MeV (rho Delta~ 3.9) Nq=41: P -1.693, P~ -2.984, dP +1.290 MeV (const gap +0.707); n_w 26
+   A= 60 Delta~=1.55 MeV rho=5.0/MeV (rho Delta~ 7.7) Nq=40: P -5.923, P~ -5.939, dP +0.016 MeV (const gap +0.017); n_w 38
+   A= 60 Delta~=1.55 MeV rho=5.0/MeV (rho Delta~ 7.7) Nq=41: P -4.612, P~ -5.939, dP +1.326 MeV (const gap +0.740); n_w 38
+   A=120 Delta~=1.10 MeV rho=0.5/MeV (rho Delta~ 0.5) Nq=40: P -0.151, P~ -0.299, dP +0.148 MeV (const gap +0.126); n_w 4
+   A=120 Delta~=1.10 MeV rho=0.5/MeV (rho Delta~ 0.5) Nq=41: P +0.000, P~ -0.299, dP +0.299 MeV (const gap +0.257); n_w 4
+   A=120 Delta~=1.10 MeV rho=1.0/MeV (rho Delta~ 1.1) Nq=40: P -0.515, P~ -0.597, dP +0.082 MeV (const gap +0.082); n_w 8
+   A=120 Delta~=1.10 MeV rho=1.0/MeV (rho Delta~ 1.1) Nq=41: P -0.001, P~ -0.597, dP +0.596 MeV (const gap +0.382); n_w 8
+   A=120 Delta~=1.10 MeV rho=2.5/MeV (rho Delta~ 2.7) Nq=40: P -1.461, P~ -1.494, dP +0.033 MeV (const gap +0.033); n_w 21
+   A=120 Delta~=1.10 MeV rho=2.5/MeV (rho Delta~ 2.7) Nq=41: P -0.619, P~ -1.494, dP +0.874 MeV (const gap +0.481); n_w 21
+   A=120 Delta~=1.10 MeV rho=5.0/MeV (rho Delta~ 5.5) Nq=40: P -2.968, P~ -2.985, dP +0.016 MeV (const gap +0.017); n_w 38
+   A=120 Delta~=1.10 MeV rho=5.0/MeV (rho Delta~ 5.5) Nq=41: P -2.039, P~ -2.985, dP +0.945 MeV (const gap +0.514); n_w 38
+   A=208 Delta~=0.83 MeV rho=0.5/MeV (rho Delta~ 0.4) Nq=40: P -0.045, P~ -0.172, dP +0.127 MeV (const gap +0.098); n_w 3
+   A=208 Delta~=0.83 MeV rho=0.5/MeV (rho Delta~ 0.4) Nq=41: P +0.000, P~ -0.172, dP +0.172 MeV (const gap +0.157); n_w 3
+   A=208 Delta~=0.83 MeV rho=1.0/MeV (rho Delta~ 0.8) Nq=40: P -0.264, P~ -0.345, dP +0.081 MeV (const gap +0.078); n_w 7
+   A=208 Delta~=0.83 MeV rho=1.0/MeV (rho Delta~ 0.8) Nq=41: P +0.000, P~ -0.345, dP +0.345 MeV (const gap +0.255); n_w 7
+   A=208 Delta~=0.83 MeV rho=2.5/MeV (rho Delta~ 2.1) Nq=40: P -0.829, P~ -0.862, dP +0.033 MeV (const gap +0.033); n_w 17
+   A=208 Delta~=0.83 MeV rho=2.5/MeV (rho Delta~ 2.1) Nq=41: P -0.235, P~ -0.862, dP +0.627 MeV (const gap +0.349); n_w 17
+   A=208 Delta~=0.83 MeV rho=5.0/MeV (rho Delta~ 4.2) Nq=40: P -1.708, P~ -1.725, dP +0.017 MeV (const gap +0.017); n_w 35
+   A=208 Delta~=0.83 MeV rho=5.0/MeV (rho Delta~ 4.2) Nq=41: P -1.016, P~ -1.725, dP +0.708 MeV (const gap +0.383); n_w 35
+   A=250 Delta~=0.76 MeV rho=0.5/MeV (rho Delta~ 0.4) Nq=40: P -0.025, P~ -0.143, dP +0.118 MeV (const gap +0.088); n_w 3
+   A=250 Delta~=0.76 MeV rho=0.5/MeV (rho Delta~ 0.4) Nq=41: P +0.000, P~ -0.143, dP +0.143 MeV (const gap +0.133); n_w 3
+   A=250 Delta~=0.76 MeV rho=1.0/MeV (rho Delta~ 0.8) Nq=40: P -0.207, P~ -0.287, dP +0.080 MeV (const gap +0.075); n_w 7
+   A=250 Delta~=0.76 MeV rho=1.0/MeV (rho Delta~ 0.8) Nq=41: P +0.000, P~ -0.287, dP +0.287 MeV (const gap +0.221); n_w 7
+   A=250 Delta~=0.76 MeV rho=2.5/MeV (rho Delta~ 1.9) Nq=40: P -0.684, P~ -0.717, dP +0.033 MeV (const gap +0.033); n_w 16
+   A=250 Delta~=0.76 MeV rho=2.5/MeV (rho Delta~ 1.9) Nq=41: P -0.160, P~ -0.717, dP +0.558 MeV (const gap +0.313); n_w 16
+   A=250 Delta~=0.76 MeV rho=5.0/MeV (rho Delta~ 3.8) Nq=40: P -1.419, P~ -1.435, dP +0.017 MeV (const gap +0.017); n_w 33
+   A=250 Delta~=0.76 MeV rho=5.0/MeV (rho Delta~ 3.8) Nq=41: P -0.795, P~ -1.435, dP +0.640 MeV (const gap +0.346); n_w 33

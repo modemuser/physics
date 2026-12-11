@@ -1,0 +1,55 @@
+{
+ "k->0 along (1,2,3)": {
+  "n_frozen": 6,
+  "commutes_with_Td": 1.410601263814039,
+  "decomp_frozen": "direction dependent",
+  "decomp_moving": "direction dependent",
+  "moving_eigs": []
+ },
+ "k->0 along (0,0,1)": {
+  "n_frozen": 6,
+  "commutes_with_Td": 1.4142135623730951,
+  "decomp_frozen": "direction dependent",
+  "decomp_moving": "direction dependent",
+  "moving_eigs": []
+ },
+ "k->0 along (1,1,1)": {
+  "n_frozen": 6,
+  "commutes_with_Td": 1.3333333333333923,
+  "decomp_frozen": "direction dependent",
+  "decomp_moving": "direction dependent",
+  "moving_eigs": []
+ },
+ "k->0 along (1,1,0)": {
+  "n_frozen": 6,
+  "commutes_with_Td": 1.414213562373092,
+  "decomp_frozen": "direction dependent",
+  "decomp_moving": "direction dependent",
+  "moving_eigs": []
+ },
+ "k0_eigs": [
+  "(1+0j)",
+  "(-1-0j)",
+  "(1-0j)",
+  "(-1+0j)",
+  "(1-0j)",
+  "(-1+0j)",
+  "(1+0j)",
+  "(1+0j)"
+ ],
+ "k0_eigenspace_+1": {
+  "dim": 5,
+  "Td": {
+   "A1": 2.0,
+   "T2": 1.0
+  }
+ },
+ "k0_eigenspace_-1": {
+  "dim": 3,
+  "Td": {
+   "T2": 1.0
+  }
+ },
+ "S4_equals_minus_Gram_c_half": true,
+ "Gram_c_half_squared_is_identity": true
+}

@@ -1,0 +1,9 @@
+'Physics.Attach.Batch26.TurningGenerationsTurnsLinks.frame4_C4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.TurningGenerationsTurnsLinks.vLink_C4_equivariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Physics.Attach.Batch26.TurningGenerationsTurnsLinks.vLink_C4_all_240' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

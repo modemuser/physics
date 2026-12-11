@@ -1,0 +1,12 @@
+Q0. flat space, prod: largest gap 1.8e-15
+Q0. flat space, full: largest gap 1.8e-15
+Q0. flat space, latt: largest gap 1.8e-15
+Q1. prod: gaps within 5.5 cells over 8 pi sum(psi rho): 1.0589; between 5.5 and 13 cells: +0.48% of the inner total
+Q1. full: gaps within 5.5 cells over 8 pi sum(psi rho): 1.0610; between 5.5 and 13 cells: +0.26% of the inner total
+Q1. latt: gaps within 5.5 cells over 8 pi sum(psi rho): 1.0571; between 5.5 and 13 cells: +0.64% of the inner total
+Q2. single gaps between 7 and 12 cells: prod against full: rms difference 57.9% of the full rule's rms (1.44e-03)
+Q2. single gaps between 7 and 12 cells: latt against full: rms difference 20.3% of the full rule's rms (1.44e-03)
+Q3. six numbers at a cell, prod: rms difference from the exact field's over its rms: 2.5% (7 to 9.5 cells 2.8%, 9.5 to 12 cells 1.6%); size of the off-diagonal entries over the exact ones 0.997
+Q3. six numbers at a cell, full: rms difference from the exact field's over its rms: 2.5% (7 to 9.5 cells 2.7%, 9.5 to 12 cells 1.6%); size of the off-diagonal entries over the exact ones 0.999
+Q3. six numbers at a cell, latt: rms difference from the exact field's over its rms: 2.8% (7 to 9.5 cells 3.1%, 9.5 to 12 cells 1.7%); size of the off-diagonal entries over the exact ones 0.999
+    exact field there: rms entry 9.61e-04

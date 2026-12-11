@@ -1,0 +1,78 @@
+=== D1. second-order paths, kinds (order, rho1 kind, rho2 kind, middle member), summed over the colours of e1 ===
+  u   copies 1->1: 18 paths: A:higgs0|carrier|mid uc=9, B:higgs0|carrier|mid u=9
+  u   copies 1->2: 36 paths: A:higgs+-|colourless-other|mid dc=3, A:higgs0|carrier|mid uc=6, A:triplet|leptoquark|mid d=6, A:triplet|leptoquark|mid e=3, B:higgs+-|W_L|mid d=3, B:higgs0|carrier|mid u=6, B:triplet|leptoquark|mid dc=6, B:triplet|leptoquark|mid ec=3
+  u   copies 1->3: 36 paths: A:higgs+-|colourless-other|mid dc=3, A:higgs0|carrier|mid uc=6, A:triplet|leptoquark|mid d=6, A:triplet|leptoquark|mid e=3, B:higgs+-|W_L|mid d=3, B:higgs0|carrier|mid u=6, B:triplet|leptoquark|mid dc=6, B:triplet|leptoquark|mid ec=3
+  u   copies 2->3: 36 paths: A:higgs+-|colourless-other|mid dc=3, A:higgs0|carrier|mid uc=6, A:triplet|leptoquark|mid d=6, A:triplet|leptoquark|mid e=3, B:higgs+-|W_L|mid d=3, B:higgs0|carrier|mid u=6, B:triplet|leptoquark|mid dc=6, B:triplet|leptoquark|mid ec=3
+  d   copies 1->1: 18 paths: A:higgs0|carrier|mid dc=9, B:higgs0|carrier|mid d=9
+  d   copies 1->2: 36 paths: A:higgs+-|colourless-other|mid uc=3, A:higgs0|carrier|mid dc=6, A:triplet|leptoquark|mid nu=3, A:triplet|leptoquark|mid u=6, B:higgs+-|W_L|mid u=3, B:higgs0|carrier|mid d=6, B:triplet|leptoquark|mid nuc=3, B:triplet|leptoquark|mid uc=6
+  d   copies 1->3: 36 paths: A:higgs+-|colourless-other|mid uc=3, A:higgs0|carrier|mid dc=6, A:triplet|leptoquark|mid nu=3, A:triplet|leptoquark|mid u=6, B:higgs+-|W_L|mid u=3, B:higgs0|carrier|mid d=6, B:triplet|leptoquark|mid nuc=3, B:triplet|leptoquark|mid uc=6
+  d   copies 2->3: 36 paths: A:higgs+-|colourless-other|mid uc=3, A:higgs0|carrier|mid dc=6, A:triplet|leptoquark|mid nu=3, A:triplet|leptoquark|mid u=6, B:higgs+-|W_L|mid u=3, B:higgs0|carrier|mid d=6, B:triplet|leptoquark|mid nuc=3, B:triplet|leptoquark|mid uc=6
+  e   copies 1->1: 6 paths: A:higgs0|carrier|mid ec=3, B:higgs0|carrier|mid e=3
+  e   copies 1->2: 12 paths: A:higgs+-|colourless-other|mid nuc=1, A:higgs0|carrier|mid ec=2, A:triplet|leptoquark|mid u=3, B:higgs+-|W_L|mid nu=1, B:higgs0|carrier|mid e=2, B:triplet|leptoquark|mid uc=3
+  e   copies 1->3: 12 paths: A:higgs+-|colourless-other|mid nuc=1, A:higgs0|carrier|mid ec=2, A:triplet|leptoquark|mid u=3, B:higgs+-|W_L|mid nu=1, B:higgs0|carrier|mid e=2, B:triplet|leptoquark|mid uc=3
+  e   copies 2->3: 12 paths: A:higgs+-|colourless-other|mid nuc=1, A:higgs0|carrier|mid ec=2, A:triplet|leptoquark|mid u=3, B:higgs+-|W_L|mid nu=1, B:higgs0|carrier|mid e=2, B:triplet|leptoquark|mid uc=3
+  nu  copies 1->1: 6 paths: A:higgs0|carrier|mid nuc=3, B:higgs0|carrier|mid nu=3
+  nu  copies 1->2: 12 paths: A:higgs+-|colourless-other|mid ec=1, A:higgs0|carrier|mid nuc=2, A:triplet|leptoquark|mid d=3, B:higgs+-|W_L|mid e=1, B:higgs0|carrier|mid nu=2, B:triplet|leptoquark|mid dc=3
+  nu  copies 1->3: 12 paths: A:higgs+-|colourless-other|mid ec=1, A:higgs0|carrier|mid nuc=2, A:triplet|leptoquark|mid d=3, B:higgs+-|W_L|mid e=1, B:higgs0|carrier|mid nu=2, B:triplet|leptoquark|mid dc=3
+  nu  copies 2->3: 12 paths: A:higgs+-|colourless-other|mid ec=1, A:higgs0|carrier|mid nuc=2, A:triplet|leptoquark|mid d=3, B:higgs+-|W_L|mid e=1, B:higgs0|carrier|mid nu=2, B:triplet|leptoquark|mid dc=3
+
+same count on every pair of copies for each sector (P-invariant counts): {'u': True, 'd': True, 'e': True, 'nu': True}
+paths through a gluon: {'u': 0, 'd': 0, 'e': 0, 'nu': 0}
+paths through a leptoquark: {'u': 18, 'd': 18, 'e': 6, 'nu': 6}
+paths through a triplet root: {'u': 18, 'd': 18, 'e': 6, 'nu': 6}
+paths through a Higgs-shaped neutral root: {'u': 12, 'd': 12, 'e': 4, 'nu': 4}
+per left member (divide by the number of colours {'u': 3, 'd': 3, 'e': 1, 'nu': 1} ): total paths 1->2: {'u': Fraction(12, 1), 'd': Fraction(12, 1), 'e': Fraction(12, 1), 'nu': Fraction(12, 1)} ; same copy 1->1: {'u': Fraction(6, 1), 'd': Fraction(6, 1), 'e': Fraction(6, 1), 'nu': Fraction(6, 1)}
+
+=== D2. weighted second-order tables M2_X(i, j) (per left member, colour-averaged), amounts on every root from the hub order ===
+ candidate: count (all amounts 1)
+   u  : M2 = [['6.0', '12.0', '12.0'], ['12.0', '6.0', '12.0'], ['12.0', '12.0', '6.0']]  colour-dependent per member: False; circulant (commutes with P): True; symmetric: True
+   d  : M2 = [['6.0', '12.0', '12.0'], ['12.0', '6.0', '12.0'], ['12.0', '12.0', '6.0']]  colour-dependent per member: False; circulant (commutes with P): True; symmetric: True
+   e  : M2 = [['6.0', '12.0', '12.0'], ['12.0', '6.0', '12.0'], ['12.0', '12.0', '6.0']]  colour-dependent per member: False; circulant (commutes with P): True; symmetric: True
+   nu : M2 = [['6.0', '12.0', '12.0'], ['12.0', '6.0', '12.0'], ['12.0', '12.0', '6.0']]  colour-dependent per member: False; circulant (commutes with P): True; symmetric: True
+   shape u vs nu (normalised to the (1,2) entry): max difference 0.0
+   shape d vs e (normalised to the (1,2) entry): max difference 0.0
+ candidate: ring r
+   u  : M2 = [['2460.0', '2790.0', '6736.0'], ['2790.0', '4050.0', '2790.0'], ['6736.0', '2790.0', '2460.0']]  colour-dependent per member: False; circulant (commutes with P): False; symmetric: True
+   d  : M2 = [['1650.0', '3410.0', '5520.0'], ['3410.0', '2460.0', '2790.0'], ['5520.0', '2790.0', '4050.0']]  colour-dependent per member: False; circulant (commutes with P): False; symmetric: True
+   e  : M2 = [['1650.0', '3410.0', '5520.0'], ['3410.0', '2460.0', '2790.0'], ['5520.0', '2790.0', '4050.0']]  colour-dependent per member: False; circulant (commutes with P): False; symmetric: True
+   nu : M2 = [['2460.0', '2790.0', '6736.0'], ['2790.0', '4050.0', '2790.0'], ['6736.0', '2790.0', '2460.0']]  colour-dependent per member: False; circulant (commutes with P): False; symmetric: True
+   shape u vs nu (normalised to the (1,2) entry): max difference 0.0
+   shape d vs e (normalised to the (1,2) entry): max difference 0.0
+ candidate: 1/r
+   u  : M2 = [['0.0755556', '0.0988889', '0.0755556'], ['0.0988889', '0.0133333', '0.0811111'], ['0.0755556', '0.0811111', '0.0755556']]  colour-dependent per member: False; circulant (commutes with P): False; symmetric: True
+   d  : M2 = [['0.0222222', '0.136667', '0.0577778'], ['0.136667', '0.0755556', '0.0811111'], ['0.0577778', '0.0811111', '0.0133333']]  colour-dependent per member: False; circulant (commutes with P): False; symmetric: True
+   e  : M2 = [['0.0222222', '0.136667', '0.0577778'], ['0.136667', '0.0755556', '0.0811111'], ['0.0577778', '0.0811111', '0.0133333']]  colour-dependent per member: False; circulant (commutes with P): False; symmetric: True
+   nu : M2 = [['0.0755556', '0.0988889', '0.0755556'], ['0.0988889', '0.0133333', '0.0811111'], ['0.0755556', '0.0811111', '0.0755556']]  colour-dependent per member: False; circulant (commutes with P): False; symmetric: True
+   shape u vs nu (normalised to the (1,2) entry): max difference 1.9722e-31
+   shape d vs e (normalised to the (1,2) entry): max difference 2.9582e-31
+ candidate: F^2
+   u  : M2 = [['20.0', '1276.0', '956.0'], ['1276.0', '36.0', '668.0'], ['956.0', '668.0', '20.0']]  colour-dependent per member: False; circulant (commutes with P): False; symmetric: True
+   d  : M2 = [['68.0', '476.0', '508.0'], ['476.0', '20.0', '668.0'], ['508.0', '668.0', '36.0']]  colour-dependent per member: False; circulant (commutes with P): False; symmetric: True
+   e  : M2 = [['68.0', '476.0', '508.0'], ['476.0', '20.0', '668.0'], ['508.0', '668.0', '36.0']]  colour-dependent per member: False; circulant (commutes with P): False; symmetric: True
+   nu : M2 = [['20.0', '1276.0', '956.0'], ['1276.0', '36.0', '668.0'], ['956.0', '668.0', '20.0']]  colour-dependent per member: False; circulant (commutes with P): False; symmetric: True
+   shape u vs nu (normalised to the (1,2) entry): max difference 0.0
+   shape d vs e (normalised to the (1,2) entry): max difference 0.0
+ candidate: |F|
+   u  : M2 = [['8.0', '74.0', '68.0'], ['74.0', '12.0', '58.0'], ['68.0', '58.0', '8.0']]  colour-dependent per member: False; circulant (commutes with P): False; symmetric: True
+   d  : M2 = [['20.0', '46.0', '52.0'], ['46.0', '8.0', '58.0'], ['52.0', '58.0', '12.0']]  colour-dependent per member: False; circulant (commutes with P): False; symmetric: True
+   e  : M2 = [['20.0', '46.0', '52.0'], ['46.0', '8.0', '58.0'], ['52.0', '58.0', '12.0']]  colour-dependent per member: False; circulant (commutes with P): False; symmetric: True
+   nu : M2 = [['8.0', '74.0', '68.0'], ['74.0', '12.0', '58.0'], ['68.0', '58.0', '8.0']]  colour-dependent per member: False; circulant (commutes with P): False; symmetric: True
+   shape u vs nu (normalised to the (1,2) entry): max difference 0.0
+   shape d vs e (normalised to the (1,2) entry): max difference 0.0
+
+=== D3. which decompositions rho1 + rho2 = r each member uses (sets of unordered root pairs) ===
+  copies 1->2, members ('u', 'nu'): distinct decomposition sets over members and colours: 4 (sizes [12, 12, 12, 12])
+  copies 1->2, members ('d', 'e'): distinct decomposition sets over members and colours: 4 (sizes [12, 12, 12, 12])
+  copies 1->3, members ('u', 'nu'): distinct decomposition sets over members and colours: 4 (sizes [12, 12, 12, 12])
+  copies 1->3, members ('d', 'e'): distinct decomposition sets over members and colours: 4 (sizes [12, 12, 12, 12])
+  copies 2->3, members ('u', 'nu'): distinct decomposition sets over members and colours: 4 (sizes [12, 12, 12, 12])
+  copies 2->3, members ('d', 'e'): distinct decomposition sets over members and colours: 4 (sizes [12, 12, 12, 12])
+  copies 1->1, members ('u', 'nu'): distinct decomposition sets over members and colours: 1 (sizes [6])
+  copies 1->1, members ('d', 'e'): distinct decomposition sets over members and colours: 1 (sizes [6])
+  copies 2->2, members ('u', 'nu'): distinct decomposition sets over members and colours: 1 (sizes [6])
+  copies 2->2, members ('d', 'e'): distinct decomposition sets over members and colours: 1 (sizes [6])
+every member of a join (all colours, quark and lepton) uses the same decompositions: False
+  random amounts on all 240 roots, u: (min, max over colours) of M2 entries row 1: [(0.901732, 0.901732), (2.668769, 2.863249), (3.231452, 3.422457)]
+  random amounts on all 240 roots, d: (min, max over colours) of M2 entries row 1: [(0.532772, 0.532772), (2.470905, 2.545772), (3.084736, 3.280937)]
+  random amounts on all 240 roots, e: (min, max over colours) of M2 entries row 1: [(0.532772, 0.532772), (2.333954, 2.333954), (2.819585, 2.819585)]
+  random amounts on all 240 roots, nu: (min, max over colours) of M2 entries row 1: [(0.901732, 0.901732), (2.254584, 2.254584), (3.032001, 3.032001)]

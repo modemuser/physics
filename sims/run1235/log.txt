@@ -1,0 +1,48 @@
+the radius as a line of 2600 places; centre's horizon at 300; a shell of width 30 let go at rest at 600, turn 1.2
+
+shell that writes 3.0 at the start (the centre alone: 300); horizon at the start at 301
+ tick   middle   width  share inside  written now   far field at 900  at 2000   horizon at
+    0    600.0    30.0     0.000       +3.000         +3.000       +3.000      301.0
+  200    556.5    37.0     0.000       +2.517         +3.000       +3.000      301.0
+  400    427.6    54.2     0.013       +1.152         +2.976       +3.000      301.0
+  600    245.5    53.3     0.838       -0.376         +2.822       +3.000      301.0
+  800    179.5    39.6     0.981       -0.662         +2.556       +3.000      301.0
+ 1000    322.6    76.3     0.384       +0.308         +2.188       +3.000      300.0
+ 1200    482.4    50.2     0.004       +1.833         +1.704       +3.000      299.0
+ 1400    564.5    28.7     0.001       +2.681         +1.052       +2.999      300.0
+ 1600    559.3    75.0     0.014       +2.584         +0.383       +2.915      300.0
+ 1800    474.6   125.0     0.117       +1.683         +0.562       +2.702      300.0
+ 2000    347.3   134.8     0.421       +0.507         +1.262       +2.386      301.0
+ 2200    261.9   104.9     0.696       -0.138         +1.610       +1.963      301.0
+ 2400    288.2   120.8     0.590       +0.158         +1.706       +1.405      300.0
+ 2600    392.8   132.3     0.271       +1.081         +1.576       +0.665      300.0
+furthest in: 172.8 at tick 760;  squares kept to 4.4e-16;  written: from +3.000 down to -0.708
+far field at 900 less the centre's: start +3.000, lowest +0.303 at tick 1680, highest +3.000;  horizon: from 301, between 299 and 301
+
+shell that writes 60.0 at the start (the centre alone: 300); horizon at the start at 333
+ tick   middle   width  share inside  written now   far field at 900  at 2000   horizon at
+    0    600.0    30.0     0.000      +60.000        +60.000      +60.000      333.0
+  200    544.9    37.5     0.000      +46.255        +60.000      +60.000      333.0
+  400    390.9    51.7     0.139      +10.640        +59.391      +60.000      335.0
+  600    226.1    28.5     0.992      -17.889        +55.719      +60.000      331.0
+  800    271.9    65.3     0.730       -6.482        +49.564      +60.000      313.0
+ 1000    432.7    52.5     0.023      +36.662        +41.047      +60.000      298.0
+ 1200    493.8    24.5     0.001      +54.028        +29.482      +60.000      301.0
+ 1400    423.7    79.3     0.098      +29.992        +14.454      +59.975      315.0
+ 1600    279.6    85.7     0.737       -7.996        +11.285      +57.907      323.0
+ 1800    272.5    65.5     0.741       -8.268        +18.167      +52.927      316.0
+ 2000    398.1    94.1     0.182      +27.612        +26.362      +45.622      303.0
+ 2200    472.6    48.3     0.020      +49.383        +25.358      +35.736      300.0
+ 2400    416.8    51.7     0.016      +30.485        +17.064      +21.973      312.0
+ 2600    268.0    84.1     0.794       -9.115        +13.331      +11.685      322.0
+furthest in: 210.8 at tick 660;  squares kept to 5.6e-16;  written: from +60.000 down to -19.580
+far field at 900 less the centre's: start +60.000, lowest +10.725 at tick 1660, highest +60.000;  horizon: from 333, between 294 and 337
+
+the heavy shell, long: averages over stretches of 2000 ticks
+   ticks     0 to  2000: middle  387.7 (between 215.3 and 600.0), width  53.8, share inside 0.359, written +18.638, far field at 900 +39.002, horizon  319.1
+   ticks  2000 to  4000: middle  367.0 (between 230.9 and 472.6), width  58.7, share inside 0.341, written +18.549, far field at 900 +18.967, horizon  309.8
+   ticks  4000 to  6000: middle  361.5 (between 247.2 and 452.4), width  61.7, share inside 0.327, written +18.929, far field at 900 +16.959, horizon  308.4
+   ticks  6000 to  8000: middle  341.6 (between 243.2 and 435.0), width  55.9, share inside 0.405, written +13.144, far field at 900 +15.187, horizon  309.2
+   ticks  8000 to 10000: middle  341.0 (between 261.9 and 427.9), width  64.6, share inside 0.388, written +13.558, far field at 900 +14.469, horizon  308.1
+   ticks 10000 to 12000: middle  338.6 (between 263.6 and 407.9), width  62.9, share inside 0.391, written +12.946, far field at 900 +13.662, horizon  308.1
+   ticks 12000 to 14000: middle  340.8 (between 259.6 and 409.1), width  57.7, share inside 0.357, written +14.721, far field at 900 +13.188, horizon  307.3

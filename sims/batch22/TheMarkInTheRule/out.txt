@@ -1,0 +1,16 @@
+=== R5: TheMarkInTheRule (Reduced map & phase loss on seeing one half) ===
+Spin bath maximally mixed sigma2 = I/2, momentum p = [0.35, -0.2, 0.15] (W_strang(p) != W_strang_rev(p)):
+m      | Kraus_rank | Choi_eigs                  | Purity_1 | Coh_1step | Coh_10step | DirectL_sv      | DirectL_def
+0.0000 |          2 | [2.000,0.000,0.000,0.000]  | 0.999825 | 0.9998253 | 0.99825399 | [1.000,1.000]   | 0.000000
+0.0100 |          2 | [2.000,0.000,0.000,0.000]  | 0.999825 | 0.9998253 | 0.99825399 | [1.000,1.000]   | 0.000141
+0.0800 |          2 | [2.000,0.000,0.000,0.000]  | 0.999825 | 0.9998253 | 0.99825399 | [0.997,0.997]   | 0.009032
+0.2500 |          2 | [2.000,0.000,0.000,0.000]  | 0.999825 | 0.9998253 | 0.99825399 | [0.969,0.969]   | 0.086562
+0.7854 |          2 | [2.000,0.000,0.000,0.000]  | 0.999825 | 0.9998253 | 0.99825399 | [0.707,0.707]   | 0.707107
+1.5708 |          2 | [2.000,0.000,0.000,0.000]  | 0.999825 | 0.9998253 | 0.99825399 | [0.000,0.000]   | 1.414214
+
+Zero-momentum comparison (p=[0,0,0], m=0.25): Kraus_rank=1, Coh_1step=1.000000, DirectL_sv=[0.9689124217106447, 0.9689124217106447]
+Note on Batch 20 'mark loses the phase':
+  1) On direct-sum first hand L alone (P_L U P_L): unitary ONLY when m = 0 (defect=0); for m > 0, singular values drop to cos(m) < 1 (strictly contractive, amplitude lost to R!).
+  2) Tracing out spin bath over a generic momentum tick (p != 0): Kraus rank = 2 (NON-unitary!), off-diagonal L-R coherence drops per tick because L moves by W_strang(p) and R moves by W_strang_rev(p) — even at m = 0!
+     At m > 0 (Wait: at p=0, Cm commutes with I_spin so Tr_spin preserves coherence of L/R until spatial W_strang != W_strang_rev entangles Hand with Spin!)
+     Conversely, tracing out Hand R in a Bell-entangled L/R spin pair loses relative spin phase exponentially across mass swaps (Batch 20 partial trace = non-unitary decoherence).

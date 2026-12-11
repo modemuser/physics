@@ -1,0 +1,186 @@
+{
+ "meeting_intertwiners": [
+  {
+   "from": "L(k,x)",
+   "to": "L(k,+x)^-1",
+   "dim": 0
+  },
+  {
+   "from": "L(k,x)",
+   "to": "L(k,-x)^-1",
+   "dim": 0
+  },
+  {
+   "from": "L(k,x)",
+   "to": "R(k,+x)^-1",
+   "dim": 1
+  },
+  {
+   "from": "L(k,x)",
+   "to": "R(k,-x)^-1",
+   "dim": 0
+  },
+  {
+   "from": "R(k,x)",
+   "to": "L(k,+x)^-1",
+   "dim": 1
+  },
+  {
+   "from": "R(k,x)",
+   "to": "L(k,-x)^-1",
+   "dim": 0
+  },
+  {
+   "from": "R(k,x)",
+   "to": "R(k,+x)^-1",
+   "dim": 0
+  },
+  {
+   "from": "R(k,x)",
+   "to": "R(k,-x)^-1",
+   "dim": 0
+  }
+ ],
+ "T1_VL_T1inv_vs_VR_inv_same_x": 1.2926472139568343e-15,
+ "T1_VL_T1inv_vs_VR_inv_minus_x": 0.9304191839879704,
+ "mass_shell_err_equal_x": 8.881784197001252e-16,
+ "mass_shell_err_opposite_x": 0.31600325159085585,
+ "D_counts": {
+  "one hand (L) on all 128": {
+   "walkers": 128,
+   "charge vectors with N_L != N_R": 0,
+   "e_L (T3=-1/2,Y=-1/2) [N_L,N_R]": [
+    4,
+    4
+   ],
+   "e_R (T3=0,Y=-1) [N_L,N_R]": [
+    4,
+    4
+   ]
+  },
+  "L on M+, R on M-": {
+   "walkers": 128,
+   "charge vectors with N_L != N_R": 30,
+   "e_L (T3=-1/2,Y=-1/2) [N_L,N_R]": [
+    8,
+    0
+   ],
+   "e_R (T3=0,Y=-1) [N_L,N_R]": [
+    0,
+    8
+   ]
+  },
+  "L on M+, R on M-, identified by the local conjugation": {
+   "walkers": 64,
+   "charge vectors with N_L != N_R": 30,
+   "e_L (T3=-1/2,Y=-1/2) [N_L,N_R]": [
+    4,
+    0
+   ],
+   "e_R (T3=0,Y=-1) [N_L,N_R]": [
+    0,
+    4
+   ]
+  },
+  "both hands on all 128": {
+   "walkers": 256,
+   "charge vectors with N_L != N_R": 0,
+   "e_L (T3=-1/2,Y=-1/2) [N_L,N_R]": [
+    8,
+    8
+   ],
+   "e_R (T3=0,Y=-1) [N_L,N_R]": [
+    8,
+    8
+   ]
+  },
+  "both hands on all 128, identified": {
+   "walkers": 128,
+   "charge vectors with N_L != N_R": 0,
+   "e_L (T3=-1/2,Y=-1/2) [N_L,N_R]": [
+    4,
+    4
+   ],
+   "e_R (T3=0,Y=-1) [N_L,N_R]": [
+    4,
+    4
+   ]
+  },
+  "L on M+ only (64)": {
+   "walkers": 64,
+   "charge vectors with N_L != N_R": 30,
+   "e_L (T3=-1/2,Y=-1/2) [N_L,N_R]": [
+    4,
+    0
+   ],
+   "e_R (T3=0,Y=-1) [N_L,N_R]": [
+    0,
+    4
+   ]
+  }
+ },
+ "D_chiral_T3_of_L_particles": {
+  "0": 32,
+  "-1/2": 16,
+  "1/2": 16
+ },
+ "D_chiral_T3_of_R_particles": {
+  "0": 32,
+  "1/2": 16,
+  "-1/2": 16
+ },
+ "D_w0_invariant_Sigma_is_vectorlike": true,
+ "E_signs_distinct_in_each_copy": true,
+ "E_checks": {
+  "v+massPair(v) is a root": 0,
+  "v+massPair(v) is zero": 0,
+  "neutral (10,6) partners in copy b == 1": 192,
+  "e2 has the five signs of massPair(v)": 192,
+  "D5 part of v+e2 == D5 part of v+massPair(v)": 192,
+  "doublet v: lines": 96,
+  "doublet v: -e2 has Q and colour of v, T3 = 0 (the right partner)": 96,
+  "singlet-conjugate v: -e2 has Q and colour of v, T3 = +-1/2": 96,
+  "total lines": 192
+ },
+ "E_bad": [],
+ "E_example_v_plus_massPair": {
+  "v": [
+   -2,
+   -3,
+   -4,
+   -6,
+   -5,
+   -3,
+   -2,
+   -1
+  ],
+  "massPair": [
+   -1,
+   -1,
+   -2,
+   -3,
+   -3,
+   -3,
+   -2,
+   -1
+  ],
+  "sum": [
+   -3,
+   -4,
+   -6,
+   -9,
+   -8,
+   -6,
+   -4,
+   -2
+  ],
+  "norm": 4,
+  "signs": [
+   0,
+   0,
+   0,
+   0,
+   -2
+  ]
+ }
+}

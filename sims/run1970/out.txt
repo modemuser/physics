@@ -1,0 +1,16 @@
+roots 240 ; frames time-like (m^2 > 0): 182  space-like: 56  zero: 2
+m^2 of the time-like frames: [(4, 8), (8, 4), (12, 8), (22, 32), (40, 16), (44, 8), (48, 12), (70, 32), (108, 6), (142, 16), (184, 8), (188, 4), (192, 6), (238, 16), (300, 2), (432, 4)]
+P1: m_A^2 - m_B^2 = 2 c p_j holds on all 608 ordered pairs of root frames that differ on exactly one link
+values of c: [(-4, 304), (4, 304)]
+product of the two roots <alpha_A, alpha_B>: [(-1, 160), (0, 448)]
+sheddings between two time-like frames (body after lighter): 144
+  by (m_A^2 -> m_B^2): [((40, 8), 16), ((44, 4), 16), ((70, 22), 64), ((142, 70), 32), ((238, 142), 16)]
+  own times (|T_A| -> |T_B|): [((8, 4), 32), ((10, 6), 64), ((14, 10), 32), ((18, 14), 16)]
+  link: [(0, 36), (1, 36), (2, 36), (3, 36)]  sign of c equals sign of T_A: True
+  (same kind, same charge, same colour): [((False, False, False), 36), ((False, False, True), 4), ((True, False, True), 52), ((True, True, True), 52)]
+  kinds and the change of charge: [(('dbar', 'dbar', '0'), 16), (('d^c', 'd^c', '0'), 16), (('Lbar', 'Lbar', '1'), 10), (('L', 'L', '-1'), 10), (('ubar(u)', 'nu^c/singlet', '2/3'), 8), (('Qbar', 'Qbar', '-1'), 8), (('u^c', 'nu^c/singlet', '-2/3'), 8), (('Q', 'Q', '1'), 8), (('ubar(u)', 'ubar(u)', '0'), 6), (('Lbar', 'Lbar', '-1'), 6), (('u^c', 'u^c', '0'), 6), (('L', 'L', '1'), 6), (('X', 'Q', '-1/3'), 4), (('X', 'Qbar', '1/3'), 4), (('Qbar', 'Qbar', '0'), 4), (('Q', 'Q', '0'), 4), (('X', 'X', '1'), 2), (('ebar', 'dbar', '-2/3'), 2), (('e^c', 'd^c', '2/3'), 2), (('Lbar', 'Qbar', '-1/3'), 2), (('ubar(u)', 'W', '-1/3'), 2), (('nu^c/singlet', 'W', '1'), 2), (('u^c', 'W', '1/3'), 2), (('L', 'Q', '1/3'), 2), (('X', 'X', '-1'), 2), (('nu^c/singlet', 'W', '-1'), 2)]
+time-like frames from which nothing can be shed (ground states): 94 [(('L', 4), 1), (('L', 22), 4), (('L', 108), 3), (('L', 188), 1), (('Lbar', 4), 1), (('Lbar', 22), 4), (('Lbar', 108), 3), (('Lbar', 188), 1), (('Q', 4), 3), (('Q', 12), 4), (('Q', 22), 4), (('Qbar', 4), 3), (('Qbar', 12), 4), (('Qbar', 22), 4), (('W', 8), 2), (('X', 188), 2), (('X', 300), 2), (('d^c', 8), 1), (('d^c', 22), 4), (('d^c', 48), 6), (('d^c', 184), 1), (('dbar', 8), 1), (('dbar', 22), 4), (('dbar', 48), 6), (('dbar', 184), 1), (('e^c', 184), 1), (('e^c', 432), 2), (('ebar', 184), 1), (('ebar', 432), 2), (('nu^c/singlet', 22), 8), (('u^c', 184), 2), (('u^c', 192), 3), (('ubar(u)', 184), 2), (('ubar(u)', 192), 3)]
+longest chain of sheddings: 3
+one longest chain: [('e^c', (-6, -5, -4, -3), 18, 238), ('d^c', (-2, -5, -4, -3), 14, 142), ('d^c', (-2, -1, -4, -3), 10, 70), ('d^c', (-2, -1, 0, -3), 6, 22)]
+levels m^2 = (3 T^2 - 20)/4 for ladders: T = 6, 10, 14, 18 -> [22, 70, 142, 238]
+omega^2 = (c p_j)^2 / m_A^2 for the sheddings: [((256, 40), 16), ((400, 44), 16), ((576, 70), 64), ((1296, 142), 32), ((2304, 238), 16)]

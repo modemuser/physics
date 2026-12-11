@@ -1,0 +1,28 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-07",
+ "kind": "result",
+ "rung": "One frame light, four a body",
+ "rests": [],
+ "origin": "ours",
+ "status": "computed",
+ "open_class": "lead",
+ "weight": "major",
+ "runs": [
+  1992
+ ],
+ "see": [
+  "CRY-1754",
+  "CRY-1734",
+  "CRY-1741",
+  "CRY-1745",
+  "CRY-1747",
+  "CRY-1752",
+  "CRY-1611",
+  "CRY-1751"
+ ],
+ "title": "Read on four of its links, the E14 (and E13) frame is not the E12 frame for any choice of links; the four-link own time and the remainder on the other links carry the generation, four distinct values for every state, while lepton and down share the joining root",
+ "statement": "Computed exactly (run 1992; core/; older day vector and labels unless said; tick's labels reading A). Objects: the link forms f_i(a) = <a, C_k^-i b> of run 1990's frames (k = 6: chain 5,6,7,8,0; k = 5: chain 6,7,8,0), read on four links S (15 choices at E14, 5 at E13), remainder R on the other links; T4, m4^2 = (3/4) T4^2 - |s4|^2, T_R, m_R^2 and the identity m6^2 = m4^2 + m_R^2 + 2 T4 T_R (asserted on 240 roots). STRUCTURE. (1) No choice reproduces the E12 frame: the Gram of the d_i is (30,15,6,3,6,15) by lag at E14 and (30,20,15,15,20) at E13 against E12's (30,24,22,24); own-time vector |m4|^2 = 15, 111/8, 27/2 (E14), 165/8 (E13) against 25; spatial parts of unequal length for 12 of 15 choices; ladders 36 (six choices) or 0 against 128. (2) T4 has generation terms for every choice (offsets of the colourless e over the four generations, e.g. (0,2,-2,-6)), T_R = T6 - T4 the opposite ones; the pair of the remainder takes four distinct values over the four generations for every one of the 16 states at every choice; the single number T_R does so for 6 of 15 choices. Reason: the day sum of one link contains the generation forms (b has day sum -1 on alpha_6, 7, 8); only the sum over all links is blind (CRY-1754). (3) Lepton and down: remainders disjoint on the sides (differing by charges), identical for the joining root (same root, asserted on 96 triples); the remainder of the joining root takes six different values on the six unordered generation pairs for 4 of 15 choices at E14 (E13: for 2 of 5); |m^2| ratios up to 20. (4) The remainder is not a clock of the ring of five: f_j(Wa) - f_j(a) takes 5 to 9 values on the 50 single-place states; each link form has ring part 10 to 126/5 of |d|^2 = 30 (forces and ring perpendicular, ranks 4 and 4). In the tick's labels L and d^c at one pair of places have disjoint remainder sets; e^c has five different remainders on the five places. NOT shown: Lean; a mass; why a body reads four links of six; other turn orders; reflections as symmetries; the colour-state dependence in the tick's labels.",
+ "open": "A lead. STRUCTURE: the formulas above. READING (not claimed): a body at E14 as the four-link part plus a remainder on two links that carries the generation. Whether any choice of four of six links is selected by the model is open; the lepton and down share the joining root for every choice, so nothing here separates the masses of the two."
+}

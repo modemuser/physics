@@ -1,0 +1,24 @@
+{
+  "id": "DRAFT",
+  "rope": "crystal",
+  "date": "2026-12-06",
+  "kind": "result",
+  "rung": "The stretch above the stack",
+  "rests": [],
+  "origin": "ours",
+  "status": "computed",
+  "open_class": "lead",
+  "weight": "major",
+  "runs": [
+    2000
+  ],
+  "see": [
+    "CRY-1761",
+    "CRY-1760",
+    "CRY-1759",
+    "CRY-1211"
+  ],
+  "title": "The plastic-divisible roots of E8 form an A5 subsystem whose E7 A4 part supplies all 20 lambda^(n-3) steps; e^c is the only full k+ ladder, while nu^c/singlet carries a 5-place half-turn y ladder and all exact log-ratios in Q(lambda_n) are whole or half turns",
+  "statement": "Run 2000 (Lead B), exact in Z, Z[x], and Q(lambda_n) (Fraction XGCD modulo S_n), n = 12, 13, 14, 18, 25, 38, five Coxeter orders (c, c', b, lit, bip), both labellings (tick's five places 1,2,3,4,X and older copies 1..4). STRUCTURE. (1) Orders c, c', b share T|_E8 = W and give identical k+ ratios, y differences, and mu^2; lit and bip break them. (2) e^c theorem (tick labels, c, c', b): storey s in {4..8} <-> place {3,2,1,X,4} <-> first bit t0 = s-3 <-> k+(s) = -kappa lambda^(8-s)/(lambda^5-1), y(s)-y(4) = -(s-4) ln lambda, constant mu^2. It is the ONLY full 5-place k+ ladder (with opposite ebar). In y, two of the four nu^c/singlet orbits form a 5-element 1/2-turn ladder at all 6 storeys (4-element lambda^1 in k+); E13 has extra 5-place d^c (5/2-turn, c) and 4-copy u^c(0,1) (3-turn, bip) y ladders. Older labels: no 3-copy k+ ladder; 6 states step -1/2 turn on copies 1..3 in c, c', b (+1/2 for a different 6 in lit); u(0,-1) in bip steps -(n+2)/2 turns on (2,4,3) at all 6 storeys. (3) The 30 roots with (x^3-x-1) | B_a(x) form an exact A5 subsystem of E8 (rank 5, closed under negation and sum); the 20 steps of lambda^(n-3) are its A4 subsystem in E7 (storeys 4..7, <a,theta> = 0, Q_a(0) = 0), while the other 10 sit at storey 8 (<a,theta> = +-1, Q_a(0) = +-1). By CRY-1211, -(lam^3+lam^2-1)/(lam(lam^3-lam-1)) = lam^(n-3), explaining the long-arm exponent n-3. As n -> 38, mu^2 of the 30 roots decays as O(lambda_n^(-n)) (5 classes, 0.0089..0.247 at E12 to 3.5e-6..1.02e-4 at E38). (4) Exact Q(lambda_n) tables of R_{ji} = (k+(j)k-(i))/(k-(j)k+(i)) for all 16 older states and 22 canonical tick orbits across all 6 storeys: zero quarter or higher rational turns (q <= 12); all exact values are whole or half turns, stabilizing at 41/96 (older) and 88/220 (tick) for n >= 14 (E12: 43, 102; E13: 73, 168). NOT shown: Lean proof; comparison with measured masses; all 256 orientations of E8. READING (not claimed): W embeds an A5 subsystem locked to x^3-x-1 whose E7 part steps by the long arm n-3 at every storey.",
+  "open": "A lead. Why W embeds the A5 plastic subsystem and why nu^c/singlet carries a 5-element half-turn y ladder. Test Lead C1 (each generation read at its own mirror E18, E25, E38, E38) and Lead D1 (E13 period-8 generation bits in other orders)."
+}

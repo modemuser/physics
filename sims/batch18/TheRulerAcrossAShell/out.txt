@@ -1,0 +1,28 @@
+Exact BCC lattice constants: vertices/cube = 2.0, undirected links/cube = 8.0, ell = 0.866025 a
+
+=== Enumeration across rho = 20..400 (delta_rho = 1.0, u = 0.9) ===
+rho= 20.0 | links/V=7.980213 (8.0) | cross/A_c=3.458437 (2sqrt3=3.464102) | P_shell/(8 V psi^2)=0.974501 | P_shell/(8 V psi^4)=0.269945 | P_shell/(8 V psi^6)=0.074777
+rho= 40.0 | links/V=8.017839 (8.0) | cross/A_c=3.457243 (2sqrt3=3.464102) | P_shell/(8 V psi^2)=0.990516 | P_shell/(8 V psi^4)=0.274381 | P_shell/(8 V psi^6)=0.076006
+rho= 80.0 | links/V=7.981112 (8.0) | cross/A_c=3.463510 (2sqrt3=3.464102) | P_shell/(8 V psi^2)=0.991757 | P_shell/(8 V psi^4)=0.274725 | P_shell/(8 V psi^6)=0.076101
+rho=120.0 | links/V=8.019033 (8.0) | cross/A_c=3.461664 (2sqrt3=3.464102) | P_shell/(8 V psi^2)=0.998434 | P_shell/(8 V psi^4)=0.276575 | P_shell/(8 V psi^6)=0.076613
+rho=200.0 | links/V=8.000882 (8.0) | cross/A_c=3.463450 (2sqrt3=3.464102) | P_shell/(8 V psi^2)=0.997743 | P_shell/(8 V psi^4)=0.276383 | P_shell/(8 V psi^6)=0.076560
+rho=300.0 | links/V=7.999567 (8.0) | cross/A_c=3.464110 (2sqrt3=3.464102) | P_shell/(8 V psi^2)=0.998369 | P_shell/(8 V psi^4)=0.276556 | P_shell/(8 V psi^6)=0.076608
+rho=400.0 | links/V=8.003405 (8.0) | cross/A_c=3.464035 (2sqrt3=3.464102) | P_shell/(8 V psi^2)=0.999241 | P_shell/(8 V psi^4)=0.276798 | P_shell/(8 V psi^6)=0.076675
+
+=== u-dependence at rho = 200.0 (deciding p = 2 vs 4 vs 6) ===
+u=0.000 | P_coord/(8V)=  1.0001 vs psi^2= 1.000, psi^4=  1.000, psi^6=   1.000 | P_1place/A_c=6.94789 (4sqrt3=6.92820) | P_1place/A_prop=6.94789 | N_cross/A_prop=3.46345
+u=0.250 | P_coord/(8V)=  1.5611 vs psi^2= 1.562, psi^4=  2.441, psi^6=   3.815 | P_1place/A_c=6.93717 (4sqrt3=6.92820) | P_1place/A_prop=2.84146 | N_cross/A_prop=1.41863
+u=0.500 | P_coord/(8V)=  2.2465 vs psi^2= 2.250, psi^4=  5.062, psi^6=  11.391 | P_1place/A_c=6.94074 (4sqrt3=6.92820) | P_1place/A_prop=1.37101 | N_cross/A_prop=0.68414
+u=0.800 | P_coord/(8V)=  3.2332 vs psi^2= 3.240, psi^4= 10.498, psi^6=  34.012 | P_1place/A_c=6.90797 (4sqrt3=6.92820) | P_1place/A_prop=0.65805 | N_cross/A_prop=0.32993
+u=0.900 | P_coord/(8V)=  3.6019 vs psi^2= 3.610, psi^4= 13.032, psi^6=  47.046 | P_1place/A_c=6.88791 (4sqrt3=6.92820) | P_1place/A_prop=0.52853 | N_cross/A_prop=0.26576
+u=0.990 | P_coord/(8V)=  3.9507 vs psi^2= 3.960, psi^4= 15.682, psi^6=  62.104 | P_1place/A_c=6.89636 (4sqrt3=6.92820) | P_1place/A_prop=0.43975 | N_cross/A_prop=0.22085
+u=0.999 | P_coord/(8V)=  3.9865 vs psi^2= 3.996, psi^4= 15.968, psi^6=  63.808 | P_1place/A_c=6.91694 (4sqrt3=6.92820) | P_1place/A_prop=0.43317 | N_cross/A_prop=0.21690
+
+Fitted exponent p in P_coord / (8 V_coord) = psi^p: p = 1.99683283 (exact: 2)
+Fitted exponent q in P_1place / A_coord = const * psi^q: q = -0.01314917 (exact: 0, NOT 4!)
+
+=== Exact constants c in S = c A_proper / a^2 at u -> 1 (psi = 2) ===
+  1-place-thick midpoint shell (Delta s = ell): c = sqrt(3)/4 = 0.433013, a_eq = 1.316074 l_P
+  Crossing links (1 place per crossing link):   c = sqrt(3)/8 = 0.216506, a_eq = 0.930605 l_P
+  Crossing links weighted by psi^2 (=4):        c = sqrt(3)/2 = 0.866025, a_eq = 1.861210 l_P
+Saved results.json successfully.

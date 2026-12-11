@@ -1,0 +1,46 @@
+=== C6: THREE SEVENS, TWO SEVENS ===
+Roots with <r, chi_i> = +1 for all 5 chi: 6
+  [0] TL=(X, gen=None, places=(), Q=1/3, T3=-1/2) | OLD=(leptoquark_3_2, gen=None) | rawOL=(e^c, gen=4)
+  [1] TL=(X, gen=None, places=(), Q=1/3, T3=-1/2) | OLD=(leptoquark_3_2, gen=None) | rawOL=(other_triplet_or_10_6, gen=None)
+  [2] TL=(X, gen=None, places=(), Q=4/3, T3=1/2) | OLD=(leptoquark_3_2, gen=None) | rawOL=(-e, gen=-2)
+  [3] TL=(X, gen=None, places=(), Q=1/3, T3=-1/2) | OLD=(leptoquark_3_2, gen=None) | rawOL=(-u^c, gen=-1)
+  [4] TL=(X, gen=None, places=(), Q=4/3, T3=1/2) | OLD=(leptoquark_3_2, gen=None) | rawOL=(other_triplet_or_10_6, gen=None)
+  [5] TL=(X, gen=None, places=(), Q=4/3, T3=1/2) | OLD=(leptoquark_3_2, gen=None) | rawOL=(u, gen=3)
+
+1. Pairwise inner products among the +1-to-all roots:
+  [0]: [2, 1, 1, 1, 0, 0]
+  [1]: [1, 2, 0, 1, 1, 0]
+  [2]: [1, 0, 2, 0, 1, 1]
+  [3]: [1, 1, 0, 2, 0, 1]
+  [4]: [0, 1, 1, 0, 2, 1]
+  [5]: [0, 0, 1, 1, 1, 2]
+
+2. All k=6 extensions containing CHI_LIST:
+  Total 6-sets: 6
+  Six[0] (+ X ()): perp_count=2 (Counter({'gluon': 2})), valid 7th candidates=[1, 2, 3] (count=3)
+  Six[1] (+ X ()): perp_count=2 (Counter({'gluon': 2})), valid 7th candidates=[0, 3, 4] (count=3)
+  Six[2] (+ X ()): perp_count=2 (Counter({'gluon': 2})), valid 7th candidates=[0, 4, 5] (count=3)
+  Six[3] (+ X ()): perp_count=2 (Counter({'gluon': 2})), valid 7th candidates=[0, 1, 5] (count=3)
+  Six[4] (+ X ()): perp_count=2 (Counter({'gluon': 2})), valid 7th candidates=[1, 2, 5] (count=3)
+  Six[5] (+ X ()): perp_count=2 (Counter({'gluon': 2})), valid 7th candidates=[2, 3, 4] (count=3)
+
+3. All k=7 extensions containing CHI_LIST:
+  Seven(0,1): [X() + X()] | perp=0 ([]) | all1=1 | 138240_orb (0 perp, 1 ext->8)
+  Seven(0,2): [X() + X()] | perp=2 ([('gluon', ()), ('gluon', ())]) | all1=0 | 69120_orb (2 perp A1, 0 ext->8)
+  Seven(0,3): [X() + X()] | perp=0 ([]) | all1=1 | 138240_orb (0 perp, 1 ext->8)
+  Seven(1,3): [X() + X()] | perp=0 ([]) | all1=1 | 138240_orb (0 perp, 1 ext->8)
+  Seven(1,4): [X() + X()] | perp=2 ([('gluon', ()), ('gluon', ())]) | all1=0 | 69120_orb (2 perp A1, 0 ext->8)
+  Seven(2,4): [X() + X()] | perp=0 ([]) | all1=1 | 138240_orb (0 perp, 1 ext->8)
+  Seven(2,5): [X() + X()] | perp=0 ([]) | all1=1 | 138240_orb (0 perp, 1 ext->8)
+  Seven(3,5): [X() + X()] | perp=2 ([('gluon', ()), ('gluon', ())]) | all1=0 | 69120_orb (2 perp A1, 0 ext->8)
+  Seven(4,5): [X() + X()] | perp=0 ([]) | all1=1 | 138240_orb (0 perp, 1 ext->8)
+  Total 7-sets containing CHI_LIST: 9, orbit counts: Counter({'138240_orb (0 perp, 1 ext->8)': 6, '69120_orb (2 perp A1, 0 ext->8)': 3})
+
+4. All k=8 extensions containing CHI_LIST:
+  Eight(0,1,3): ['X()', 'X()', 'X()'] | OLD=[('leptoquark_3_2', None), ('leptoquark_3_2', None), ('leptoquark_3_2', None)] | perp=0
+  Eight(2,4,5): ['X()', 'X()', 'X()'] | OLD=[('leptoquark_3_2', None), ('leptoquark_3_2', None), ('leptoquark_3_2', None)] | perp=0
+  Total 8-sets containing CHI_LIST: 2
+
+5. Sum of the 6 added roots / sums of the two 8-extensions:
+  Eight[0] added triple sum norm^2=12
+  Eight[1] added triple sum norm^2=12

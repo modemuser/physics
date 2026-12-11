@@ -1,0 +1,3307 @@
+{
+  "coxeter_E1_to_E15": {
+    "E1": {
+      "N": 1,
+      "factored": "x + 1",
+      "cyclotomics": [
+        [
+          2,
+          1
+        ]
+      ],
+      "non_cyclotomic": []
+    },
+    "E2": {
+      "N": 2,
+      "factored": "(x + 1)**2",
+      "cyclotomics": [
+        [
+          2,
+          2
+        ]
+      ],
+      "non_cyclotomic": []
+    },
+    "E3": {
+      "N": 3,
+      "factored": "(x + 1)*(x**2 + x + 1)",
+      "cyclotomics": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "non_cyclotomic": []
+    },
+    "E4": {
+      "N": 4,
+      "factored": "x**4 + x**3 + x**2 + x + 1",
+      "cyclotomics": [
+        [
+          5,
+          1
+        ]
+      ],
+      "non_cyclotomic": []
+    },
+    "E5": {
+      "N": 5,
+      "factored": "(x + 1)*(x**4 + 1)",
+      "cyclotomics": [
+        [
+          2,
+          1
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "non_cyclotomic": []
+    },
+    "E6": {
+      "N": 6,
+      "factored": "(x**2 + x + 1)*(x**4 - x**2 + 1)",
+      "cyclotomics": [
+        [
+          3,
+          1
+        ],
+        [
+          12,
+          1
+        ]
+      ],
+      "non_cyclotomic": []
+    },
+    "E7": {
+      "N": 7,
+      "factored": "(x + 1)*(x**6 - x**3 + 1)",
+      "cyclotomics": [
+        [
+          2,
+          1
+        ],
+        [
+          18,
+          1
+        ]
+      ],
+      "non_cyclotomic": []
+    },
+    "E8": {
+      "N": 8,
+      "factored": "x**8 + x**7 - x**5 - x**4 - x**3 + x + 1",
+      "cyclotomics": [
+        [
+          30,
+          1
+        ]
+      ],
+      "non_cyclotomic": []
+    },
+    "E9": {
+      "N": 9,
+      "factored": "(x - 1)**2*(x + 1)*(x**2 + x + 1)*(x**4 + x**3 + x**2 + x + 1)",
+      "cyclotomics": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "non_cyclotomic": []
+    },
+    "E10": {
+      "N": 10,
+      "factored": "x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1",
+      "cyclotomics": [],
+      "non_cyclotomic": [
+        [
+          "x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1",
+          1,
+          10
+        ]
+      ]
+    },
+    "E11": {
+      "N": 11,
+      "factored": "(x + 1)*(x**10 - x**7 - x**5 - x**3 + 1)",
+      "cyclotomics": [
+        [
+          2,
+          1
+        ]
+      ],
+      "non_cyclotomic": [
+        [
+          "x**10 - x**7 - x**5 - x**3 + 1",
+          1,
+          10
+        ]
+      ]
+    },
+    "E12": {
+      "N": 12,
+      "factored": "(x**2 + x + 1)*(x**10 - x**8 - x**5 - x**2 + 1)",
+      "cyclotomics": [
+        [
+          3,
+          1
+        ]
+      ],
+      "non_cyclotomic": [
+        [
+          "x**10 - x**8 - x**5 - x**2 + 1",
+          1,
+          10
+        ]
+      ]
+    },
+    "E13": {
+      "N": 13,
+      "factored": "(x + 1)*(x**4 + 1)*(x**8 - x**5 - x**4 - x**3 + 1)",
+      "cyclotomics": [
+        [
+          2,
+          1
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "non_cyclotomic": [
+        [
+          "x**8 - x**5 - x**4 - x**3 + 1",
+          1,
+          8
+        ]
+      ]
+    },
+    "E14": {
+      "N": 14,
+      "factored": "(x**4 + x**3 + x**2 + x + 1)*(x**10 - x**8 - x**7 + x**5 - x**3 - x**2 + 1)",
+      "cyclotomics": [
+        [
+          5,
+          1
+        ]
+      ],
+      "non_cyclotomic": [
+        [
+          "x**10 - x**8 - x**7 + x**5 - x**3 - x**2 + 1",
+          1,
+          10
+        ]
+      ]
+    },
+    "E15": {
+      "N": 15,
+      "factored": "(x + 1)*(x**2 + x + 1)*(x**12 - x**11 - x**7 + x**6 - x**5 - x + 1)",
+      "cyclotomics": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "non_cyclotomic": [
+        [
+          "x**12 - x**11 - x**7 + x**6 - x**5 - x + 1",
+          1,
+          12
+        ]
+      ]
+    }
+  },
+  "cyclotomics_to_E39": {
+    "E1": {
+      "N": 1,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": []
+    },
+    "E2": {
+      "N": 2,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 2
+        }
+      ],
+      "non_cyclotomic": []
+    },
+    "E3": {
+      "N": 3,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        },
+        {
+          "m": 3,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": []
+    },
+    "E4": {
+      "N": 4,
+      "cyclotomic_factors": [
+        {
+          "m": 5,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": []
+    },
+    "E5": {
+      "N": 5,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        },
+        {
+          "m": 8,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": []
+    },
+    "E6": {
+      "N": 6,
+      "cyclotomic_factors": [
+        {
+          "m": 3,
+          "mult": 1
+        },
+        {
+          "m": 12,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": []
+    },
+    "E7": {
+      "N": 7,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        },
+        {
+          "m": 18,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": []
+    },
+    "E8": {
+      "N": 8,
+      "cyclotomic_factors": [
+        {
+          "m": 30,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": []
+    },
+    "E9": {
+      "N": 9,
+      "cyclotomic_factors": [
+        {
+          "m": 1,
+          "mult": 2
+        },
+        {
+          "m": 2,
+          "mult": 1
+        },
+        {
+          "m": 3,
+          "mult": 1
+        },
+        {
+          "m": 5,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": []
+    },
+    "E10": {
+      "N": 10,
+      "cyclotomic_factors": [],
+      "non_cyclotomic": [
+        {
+          "poly": "x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1",
+          "mult": 1,
+          "deg": 10
+        }
+      ]
+    },
+    "E11": {
+      "N": 11,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**10 - x**7 - x**5 - x**3 + 1",
+          "mult": 1,
+          "deg": 10
+        }
+      ]
+    },
+    "E12": {
+      "N": 12,
+      "cyclotomic_factors": [
+        {
+          "m": 3,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**10 - x**8 - x**5 - x**2 + 1",
+          "mult": 1,
+          "deg": 10
+        }
+      ]
+    },
+    "E13": {
+      "N": 13,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        },
+        {
+          "m": 8,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**8 - x**5 - x**4 - x**3 + 1",
+          "mult": 1,
+          "deg": 8
+        }
+      ]
+    },
+    "E14": {
+      "N": 14,
+      "cyclotomic_factors": [
+        {
+          "m": 5,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**10 - x**8 - x**7 + x**5 - x**3 - x**2 + 1",
+          "mult": 1,
+          "deg": 10
+        }
+      ]
+    },
+    "E15": {
+      "N": 15,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        },
+        {
+          "m": 3,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**12 - x**11 - x**7 + x**6 - x**5 - x + 1",
+          "mult": 1,
+          "deg": 12
+        }
+      ]
+    },
+    "E16": {
+      "N": 16,
+      "cyclotomic_factors": [],
+      "non_cyclotomic": [
+        {
+          "poly": "x**16 + x**15 - x**13 - x**12 - x**11 - x**10 - x**9 - x**8 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1",
+          "mult": 1,
+          "deg": 16
+        }
+      ]
+    },
+    "E17": {
+      "N": 17,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**16 - x**13 - x**11 - x**9 - x**7 - x**5 - x**3 + 1",
+          "mult": 1,
+          "deg": 16
+        }
+      ]
+    },
+    "E18": {
+      "N": 18,
+      "cyclotomic_factors": [
+        {
+          "m": 3,
+          "mult": 1
+        },
+        {
+          "m": 12,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**12 - x**8 - x**7 - x**6 - x**5 - x**4 + 1",
+          "mult": 1,
+          "deg": 12
+        }
+      ]
+    },
+    "E19": {
+      "N": 19,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        },
+        {
+          "m": 5,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**14 - x**13 - x**11 + x**10 - x**7 + x**4 - x**3 - x + 1",
+          "mult": 1,
+          "deg": 14
+        }
+      ]
+    },
+    "E20": {
+      "N": 20,
+      "cyclotomic_factors": [],
+      "non_cyclotomic": [
+        {
+          "poly": "x**20 + x**19 - x**17 - x**16 - x**15 - x**14 - x**13 - x**12 - x**11 - x**10 - x**9 - x**8 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1",
+          "mult": 1,
+          "deg": 20
+        }
+      ]
+    },
+    "E21": {
+      "N": 21,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        },
+        {
+          "m": 3,
+          "mult": 1
+        },
+        {
+          "m": 8,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**14 - x**13 - x**10 + x**8 - x**7 + x**6 - x**4 - x + 1",
+          "mult": 1,
+          "deg": 14
+        }
+      ]
+    },
+    "E22": {
+      "N": 22,
+      "cyclotomic_factors": [],
+      "non_cyclotomic": [
+        {
+          "poly": "x**22 + x**21 - x**19 - x**18 - x**17 - x**16 - x**15 - x**14 - x**13 - x**12 - x**11 - x**10 - x**9 - x**8 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1",
+          "mult": 1,
+          "deg": 22
+        }
+      ]
+    },
+    "E23": {
+      "N": 23,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**22 - x**19 - x**17 - x**15 - x**13 - x**11 - x**9 - x**7 - x**5 - x**3 + 1",
+          "mult": 1,
+          "deg": 22
+        }
+      ]
+    },
+    "E24": {
+      "N": 24,
+      "cyclotomic_factors": [
+        {
+          "m": 3,
+          "mult": 1
+        },
+        {
+          "m": 5,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**18 - x**17 - x**16 + x**15 - x**11 + x**9 - x**7 + x**3 - x**2 - x + 1",
+          "mult": 1,
+          "deg": 18
+        }
+      ]
+    },
+    "E25": {
+      "N": 25,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        },
+        {
+          "m": 18,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**18 - x**13 - x**12 - x**11 - x**10 - 2*x**9 - x**8 - x**7 - x**6 - x**5 + 1",
+          "mult": 1,
+          "deg": 18
+        }
+      ]
+    },
+    "E26": {
+      "N": 26,
+      "cyclotomic_factors": [],
+      "non_cyclotomic": [
+        {
+          "poly": "x**26 + x**25 - x**23 - x**22 - x**21 - x**20 - x**19 - x**18 - x**17 - x**16 - x**15 - x**14 - x**13 - x**12 - x**11 - x**10 - x**9 - x**8 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1",
+          "mult": 1,
+          "deg": 26
+        }
+      ]
+    },
+    "E27": {
+      "N": 27,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        },
+        {
+          "m": 3,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**24 - x**23 - x**19 + x**18 - x**17 - x**13 + x**12 - x**11 - x**7 + x**6 - x**5 - x + 1",
+          "mult": 1,
+          "deg": 24
+        }
+      ]
+    },
+    "E28": {
+      "N": 28,
+      "cyclotomic_factors": [],
+      "non_cyclotomic": [
+        {
+          "poly": "x**28 + x**27 - x**25 - x**24 - x**23 - x**22 - x**21 - x**20 - x**19 - x**18 - x**17 - x**16 - x**15 - x**14 - x**13 - x**12 - x**11 - x**10 - x**9 - x**8 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1",
+          "mult": 1,
+          "deg": 28
+        }
+      ]
+    },
+    "E29": {
+      "N": 29,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        },
+        {
+          "m": 5,
+          "mult": 1
+        },
+        {
+          "m": 8,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**20 - x**19 - x**17 + x**15 - x**11 + x**10 - x**9 + x**5 - x**3 - x + 1",
+          "mult": 1,
+          "deg": 20
+        }
+      ]
+    },
+    "E30": {
+      "N": 30,
+      "cyclotomic_factors": [
+        {
+          "m": 3,
+          "mult": 1
+        },
+        {
+          "m": 12,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**24 - x**20 - x**19 - x**18 - x**17 - x**16 + x**12 - x**8 - x**7 - x**6 - x**5 - x**4 + 1",
+          "mult": 1,
+          "deg": 24
+        }
+      ]
+    },
+    "E31": {
+      "N": 31,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**30 - x**27 - x**25 - x**23 - x**21 - x**19 - x**17 - x**15 - x**13 - x**11 - x**9 - x**7 - x**5 - x**3 + 1",
+          "mult": 1,
+          "deg": 30
+        }
+      ]
+    },
+    "E32": {
+      "N": 32,
+      "cyclotomic_factors": [],
+      "non_cyclotomic": [
+        {
+          "poly": "x**32 + x**31 - x**29 - x**28 - x**27 - x**26 - x**25 - x**24 - x**23 - x**22 - x**21 - x**20 - x**19 - x**18 - x**17 - x**16 - x**15 - x**14 - x**13 - x**12 - x**11 - x**10 - x**9 - x**8 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1",
+          "mult": 1,
+          "deg": 32
+        }
+      ]
+    },
+    "E33": {
+      "N": 33,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        },
+        {
+          "m": 3,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**30 - x**29 - x**25 + x**24 - x**23 - x**19 + x**18 - x**17 - x**13 + x**12 - x**11 - x**7 + x**6 - x**5 - x + 1",
+          "mult": 1,
+          "deg": 30
+        }
+      ]
+    },
+    "E34": {
+      "N": 34,
+      "cyclotomic_factors": [
+        {
+          "m": 5,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**30 - x**28 - x**27 + x**25 - x**23 - x**22 + x**20 - x**18 - x**17 + x**15 - x**13 - x**12 + x**10 - x**8 - x**7 + x**5 - x**3 - x**2 + 1",
+          "mult": 1,
+          "deg": 30
+        }
+      ]
+    },
+    "E35": {
+      "N": 35,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**34 - x**31 - x**29 - x**27 - x**25 - x**23 - x**21 - x**19 - x**17 - x**15 - x**13 - x**11 - x**9 - x**7 - x**5 - x**3 + 1",
+          "mult": 1,
+          "deg": 34
+        }
+      ]
+    },
+    "E36": {
+      "N": 36,
+      "cyclotomic_factors": [
+        {
+          "m": 3,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**34 - x**32 - x**29 - x**26 - x**23 - x**20 - x**17 - x**14 - x**11 - x**8 - x**5 - x**2 + 1",
+          "mult": 1,
+          "deg": 34
+        }
+      ]
+    },
+    "E37": {
+      "N": 37,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        },
+        {
+          "m": 8,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**32 - x**29 - x**28 - x**27 + x**24 - x**21 - x**20 - x**19 + x**16 - x**13 - x**12 - x**11 + x**8 - x**5 - x**4 - x**3 + 1",
+          "mult": 1,
+          "deg": 32
+        }
+      ]
+    },
+    "E38": {
+      "N": 38,
+      "cyclotomic_factors": [
+        {
+          "m": 30,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**30 - x**24 - x**23 - x**22 - x**21 - 2*x**20 - 2*x**19 - 2*x**18 - 2*x**17 - 2*x**16 - 3*x**15 - 2*x**14 - 2*x**13 - 2*x**12 - 2*x**11 - 2*x**10 - x**9 - x**8 - x**7 - x**6 + 1",
+          "mult": 1,
+          "deg": 30
+        }
+      ]
+    },
+    "E39": {
+      "N": 39,
+      "cyclotomic_factors": [
+        {
+          "m": 2,
+          "mult": 1
+        },
+        {
+          "m": 3,
+          "mult": 1
+        },
+        {
+          "m": 5,
+          "mult": 1
+        }
+      ],
+      "non_cyclotomic": [
+        {
+          "poly": "x**32 - 2*x**31 + x**30 - x**25 + x**24 - x**21 + x**20 - x**19 + x**18 - x**16 + x**14 - x**13 + x**12 - x**11 + x**8 - x**7 + x**2 - 2*x + 1",
+          "mult": 1,
+          "deg": 32
+        }
+      ]
+    }
+  },
+  "returns_by_Ek": {
+    "E1 = {1} = A1": {
+      "k": 1,
+      "h": 2,
+      "req_phis": [
+        2
+      ],
+      "N_hits": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39
+      ]
+    },
+    "E2 = {1,2} = A1xA1": {
+      "k": 2,
+      "h": 2,
+      "req_phis": [
+        2,
+        2
+      ],
+      "N_hits": [
+        2
+      ]
+    },
+    "A2 = {1,3}": {
+      "k": 2,
+      "h": 3,
+      "req_phis": [
+        3
+      ],
+      "N_hits": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33,
+        36,
+        39
+      ]
+    },
+    "E3 = {1,2,3} = A2xA1": {
+      "k": 3,
+      "h": 6,
+      "req_phis": [
+        2,
+        3
+      ],
+      "N_hits": [
+        3,
+        9,
+        15,
+        21,
+        27,
+        33,
+        39
+      ]
+    },
+    "E4 = A4": {
+      "k": 4,
+      "h": 5,
+      "req_phis": [
+        5
+      ],
+      "N_hits": [
+        4,
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        39
+      ]
+    },
+    "E5 = D5": {
+      "k": 5,
+      "h": 8,
+      "req_phis": [
+        8
+      ],
+      "N_hits": [
+        5,
+        13,
+        21,
+        29,
+        37
+      ]
+    },
+    "E5 (full: Phi2*Phi8)": {
+      "k": 5,
+      "h": 8,
+      "req_phis": [
+        2,
+        8
+      ],
+      "N_hits": [
+        5,
+        13,
+        21,
+        29,
+        37
+      ]
+    },
+    "E6": {
+      "k": 6,
+      "h": 12,
+      "req_phis": [
+        12
+      ],
+      "N_hits": [
+        6,
+        18,
+        30
+      ]
+    },
+    "E6 (full: Phi3*Phi12)": {
+      "k": 6,
+      "h": 12,
+      "req_phis": [
+        3,
+        12
+      ],
+      "N_hits": [
+        6,
+        18,
+        30
+      ]
+    },
+    "E7": {
+      "k": 7,
+      "h": 18,
+      "req_phis": [
+        18
+      ],
+      "N_hits": [
+        7,
+        25
+      ]
+    },
+    "E7 (full: Phi2*Phi18)": {
+      "k": 7,
+      "h": 18,
+      "req_phis": [
+        2,
+        18
+      ],
+      "N_hits": [
+        7,
+        25
+      ]
+    },
+    "E8": {
+      "k": 8,
+      "h": 30,
+      "req_phis": [
+        30
+      ],
+      "N_hits": [
+        8,
+        38
+      ]
+    }
+  },
+  "pockets": {
+    "E1(prefix={1})_N3": {
+      "N": 3,
+      "nodes_k": [
+        1
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3
+      ],
+      "rk_rank": 0,
+      "vanishes_on_kp1": false,
+      "splits_u_0_w": false,
+      "form_splits": false,
+      "intertwine_same": true,
+      "charpoly_kappa": null,
+      "kappa_exact": "SINGULAR (Gk = 0 or rank < dim)",
+      "formula_match": null,
+      "same_in_standard_and_bipartite": true
+    },
+    "E1(prefix={1})_N5": {
+      "N": 5,
+      "nodes_k": [
+        1
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4
+      ],
+      "rk_rank": 0,
+      "vanishes_on_kp1": false,
+      "splits_u_0_w": false,
+      "form_splits": false,
+      "intertwine_same": true,
+      "charpoly_kappa": null,
+      "kappa_exact": "SINGULAR (Gk = 0 or rank < dim)",
+      "formula_match": null,
+      "same_in_standard_and_bipartite": true
+    },
+    "E1(prefix={1})_N7": {
+      "N": 7,
+      "nodes_k": [
+        1
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "rk_rank": 0,
+      "vanishes_on_kp1": false,
+      "splits_u_0_w": false,
+      "form_splits": false,
+      "intertwine_same": true,
+      "charpoly_kappa": null,
+      "kappa_exact": "SINGULAR (Gk = 0 or rank < dim)",
+      "formula_match": null,
+      "same_in_standard_and_bipartite": true
+    },
+    "E1(prefix={1})_N9": {
+      "N": 9,
+      "nodes_k": [
+        1
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8
+      ],
+      "rk_rank": 0,
+      "vanishes_on_kp1": false,
+      "splits_u_0_w": false,
+      "form_splits": false,
+      "intertwine_same": true,
+      "charpoly_kappa": null,
+      "kappa_exact": "SINGULAR (Gk = 0 or rank < dim)",
+      "formula_match": null,
+      "same_in_standard_and_bipartite": true
+    },
+    "E1(prefix={1})_N11": {
+      "N": 11,
+      "nodes_k": [
+        1
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        10
+      ],
+      "rk_rank": 0,
+      "vanishes_on_kp1": false,
+      "splits_u_0_w": false,
+      "form_splits": false,
+      "intertwine_same": true,
+      "charpoly_kappa": null,
+      "kappa_exact": "SINGULAR (Gk = 0 or rank < dim)",
+      "formula_match": null,
+      "same_in_standard_and_bipartite": true
+    },
+    "E1(prefix={1})_N13": {
+      "N": 13,
+      "nodes_k": [
+        1
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "rk_rank": 0,
+      "vanishes_on_kp1": false,
+      "splits_u_0_w": false,
+      "form_splits": false,
+      "intertwine_same": true,
+      "charpoly_kappa": null,
+      "kappa_exact": "SINGULAR (Gk = 0 or rank < dim)",
+      "formula_match": null,
+      "same_in_standard_and_bipartite": true
+    },
+    "E1(prefix={1})_N15": {
+      "N": 15,
+      "nodes_k": [
+        1
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "rk_rank": 0,
+      "vanishes_on_kp1": false,
+      "splits_u_0_w": false,
+      "form_splits": false,
+      "intertwine_same": true,
+      "charpoly_kappa": null,
+      "kappa_exact": "SINGULAR (Gk = 0 or rank < dim)",
+      "formula_match": null,
+      "same_in_standard_and_bipartite": true
+    },
+    "A1(node2)_N3": {
+      "N": 3,
+      "nodes_k": [
+        2
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "kappa - 1",
+      "kappa_exact": "1 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "A1(node2)_N5": {
+      "N": 5,
+      "nodes_k": [
+        2
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "kappa - 2",
+      "kappa_exact": "2 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "A1(node2)_N7": {
+      "N": 7,
+      "nodes_k": [
+        2
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "kappa - 3",
+      "kappa_exact": "3 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "A1(node2)_N9": {
+      "N": 9,
+      "nodes_k": [
+        2
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "kappa - 4",
+      "kappa_exact": "4 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "A1(node2)_N11": {
+      "N": 11,
+      "nodes_k": [
+        2
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        10
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "kappa - 5",
+      "kappa_exact": "5 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "A1(node2)_N13": {
+      "N": 13,
+      "nodes_k": [
+        2
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "kappa - 6",
+      "kappa_exact": "6 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "A1(node2)_N15": {
+      "N": 15,
+      "nodes_k": [
+        2
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "kappa - 7",
+      "kappa_exact": "7 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "A2({1,3})_check_N5": {
+      "N": 5,
+      "nodes_k": [
+        1,
+        3
+      ],
+      "h_pocket": 3,
+      "phi_list": [
+        3
+      ],
+      "dim": 0,
+      "zero_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rk_rank": 0,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "1",
+      "kappa_exact": "",
+      "formula_match": null,
+      "same_in_standard_and_bipartite": true
+    },
+    "A2({1,3})_check_N8": {
+      "N": 8,
+      "nodes_k": [
+        1,
+        3
+      ],
+      "h_pocket": 3,
+      "phi_list": [
+        3
+      ],
+      "dim": 0,
+      "zero_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rk_rank": 0,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "1",
+      "kappa_exact": "",
+      "formula_match": null,
+      "same_in_standard_and_bipartite": true
+    },
+    "A2({1,3})_N6": {
+      "N": 6,
+      "nodes_k": [
+        1,
+        3
+      ],
+      "h_pocket": 3,
+      "phi_list": [
+        3
+      ],
+      "dim": 2,
+      "zero_nodes": [
+        2,
+        4
+      ],
+      "rk_rank": 2,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 2)**2",
+      "kappa_exact": "2 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "A2({1,3})_N9": {
+      "N": 9,
+      "nodes_k": [
+        1,
+        3
+      ],
+      "h_pocket": 3,
+      "phi_list": [
+        3
+      ],
+      "dim": 2,
+      "zero_nodes": [
+        2,
+        4,
+        7
+      ],
+      "rk_rank": 2,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 3)**2",
+      "kappa_exact": "3 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "A2({1,3})_N12": {
+      "N": 12,
+      "nodes_k": [
+        1,
+        3
+      ],
+      "h_pocket": 3,
+      "phi_list": [
+        3
+      ],
+      "dim": 2,
+      "zero_nodes": [
+        2,
+        4,
+        7,
+        10
+      ],
+      "rk_rank": 2,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 4)**2",
+      "kappa_exact": "4 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "A2({1,3})_N15": {
+      "N": 15,
+      "nodes_k": [
+        1,
+        3
+      ],
+      "h_pocket": 3,
+      "phi_list": [
+        3
+      ],
+      "dim": 2,
+      "zero_nodes": [
+        2,
+        4,
+        7,
+        10,
+        13
+      ],
+      "rk_rank": 2,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 5)**2",
+      "kappa_exact": "5 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "A2({1,3})_N18": {
+      "N": 18,
+      "nodes_k": [
+        1,
+        3
+      ],
+      "h_pocket": 3,
+      "phi_list": [
+        3
+      ],
+      "dim": 2,
+      "zero_nodes": [
+        2,
+        4,
+        7,
+        10,
+        13,
+        16
+      ],
+      "rk_rank": 2,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 6)**2",
+      "kappa_exact": "6 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E3_Phi3_N6": {
+      "N": 6,
+      "nodes_k": [
+        1,
+        2,
+        3
+      ],
+      "h_pocket": 3,
+      "phi_list": [
+        3
+      ],
+      "dim": 2,
+      "zero_nodes": [
+        2,
+        4
+      ],
+      "rk_rank": 2,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 2)**2",
+      "kappa_exact": "2 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E3_Phi3_N9": {
+      "N": 9,
+      "nodes_k": [
+        1,
+        2,
+        3
+      ],
+      "h_pocket": 3,
+      "phi_list": [
+        3
+      ],
+      "dim": 2,
+      "zero_nodes": [
+        2,
+        4,
+        7
+      ],
+      "rk_rank": 2,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 3)**2",
+      "kappa_exact": "3 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E3_Phi3_N12": {
+      "N": 12,
+      "nodes_k": [
+        1,
+        2,
+        3
+      ],
+      "h_pocket": 3,
+      "phi_list": [
+        3
+      ],
+      "dim": 2,
+      "zero_nodes": [
+        2,
+        4,
+        7,
+        10
+      ],
+      "rk_rank": 2,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 4)**2",
+      "kappa_exact": "4 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E3_Phi3_N15": {
+      "N": 15,
+      "nodes_k": [
+        1,
+        2,
+        3
+      ],
+      "h_pocket": 3,
+      "phi_list": [
+        3
+      ],
+      "dim": 2,
+      "zero_nodes": [
+        2,
+        4,
+        7,
+        10,
+        13
+      ],
+      "rk_rank": 2,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 5)**2",
+      "kappa_exact": "5 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E3_Phi3_N18": {
+      "N": 18,
+      "nodes_k": [
+        1,
+        2,
+        3
+      ],
+      "h_pocket": 3,
+      "phi_list": [
+        3
+      ],
+      "dim": 2,
+      "zero_nodes": [
+        2,
+        4,
+        7,
+        10,
+        13,
+        16
+      ],
+      "rk_rank": 2,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 6)**2",
+      "kappa_exact": "6 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E3_Phi2_N5": {
+      "N": 5,
+      "nodes_k": [
+        1,
+        2,
+        3
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "kappa - 2",
+      "kappa_exact": "2 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E3_Phi2_N7": {
+      "N": 7,
+      "nodes_k": [
+        1,
+        2,
+        3
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "kappa - 3",
+      "kappa_exact": "3 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E3_Phi2_N9": {
+      "N": 9,
+      "nodes_k": [
+        1,
+        2,
+        3
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "kappa - 4",
+      "kappa_exact": "4 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E3_Phi2_N11": {
+      "N": 11,
+      "nodes_k": [
+        1,
+        2,
+        3
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        10
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "kappa - 5",
+      "kappa_exact": "5 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E3_Phi2_N13": {
+      "N": 13,
+      "nodes_k": [
+        1,
+        2,
+        3
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "kappa - 6",
+      "kappa_exact": "6 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E3_full_N9": {
+      "N": 9,
+      "nodes_k": [
+        1,
+        2,
+        3
+      ],
+      "h_pocket": 6,
+      "phi_list": [
+        2,
+        3
+      ],
+      "dim": 3,
+      "zero_nodes": [
+        4
+      ],
+      "rk_rank": 3,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 4)*(kappa - 3)**2",
+      "kappa_exact": "4 (mult 1); 3 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E3_full_N15": {
+      "N": 15,
+      "nodes_k": [
+        1,
+        2,
+        3
+      ],
+      "h_pocket": 6,
+      "phi_list": [
+        2,
+        3
+      ],
+      "dim": 3,
+      "zero_nodes": [
+        4,
+        10
+      ],
+      "rk_rank": 3,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 7)*(kappa - 5)**2",
+      "kappa_exact": "7 (mult 1); 5 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E3_full_N21": {
+      "N": 21,
+      "nodes_k": [
+        1,
+        2,
+        3
+      ],
+      "h_pocket": 6,
+      "phi_list": [
+        2,
+        3
+      ],
+      "dim": 3,
+      "zero_nodes": [
+        4,
+        10,
+        16
+      ],
+      "rk_rank": 3,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 10)*(kappa - 7)**2",
+      "kappa_exact": "10 (mult 1); 7 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E3_full_N27": {
+      "N": 27,
+      "nodes_k": [
+        1,
+        2,
+        3
+      ],
+      "h_pocket": 6,
+      "phi_list": [
+        2,
+        3
+      ],
+      "dim": 3,
+      "zero_nodes": [
+        4,
+        10,
+        16,
+        22
+      ],
+      "rk_rank": 3,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 13)*(kappa - 9)**2",
+      "kappa_exact": "13 (mult 1); 9 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E3_full_N33": {
+      "N": 33,
+      "nodes_k": [
+        1,
+        2,
+        3
+      ],
+      "h_pocket": 6,
+      "phi_list": [
+        2,
+        3
+      ],
+      "dim": 3,
+      "zero_nodes": [
+        4,
+        10,
+        16,
+        22,
+        28
+      ],
+      "rk_rank": 3,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 16)*(kappa - 11)**2",
+      "kappa_exact": "16 (mult 1); 11 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E3_full_N39": {
+      "N": 39,
+      "nodes_k": [
+        1,
+        2,
+        3
+      ],
+      "h_pocket": 6,
+      "phi_list": [
+        2,
+        3
+      ],
+      "dim": 3,
+      "zero_nodes": [
+        4,
+        10,
+        16,
+        22,
+        28,
+        34
+      ],
+      "rk_rank": 3,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 19)*(kappa - 13)**2",
+      "kappa_exact": "19 (mult 1); 13 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E4_Phi5_N9": {
+      "N": 9,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "h_pocket": 5,
+      "phi_list": [
+        5
+      ],
+      "dim": 4,
+      "zero_nodes": [
+        5
+      ],
+      "rk_rank": 4,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa**2 - 5*kappa + 5)**2",
+      "kappa_exact": "roots(kappa**2 - 5*kappa + 5) = {3 - phi, phi + 2} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E4_Phi5_N14": {
+      "N": 14,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "h_pocket": 5,
+      "phi_list": [
+        5
+      ],
+      "dim": 4,
+      "zero_nodes": [
+        5,
+        10
+      ],
+      "rk_rank": 4,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa**2 - 8*kappa + 11)**2",
+      "kappa_exact": "roots(kappa**2 - 8*kappa + 11) = {5 - 2*phi, 2*phi + 3} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E4_Phi5_N19": {
+      "N": 19,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "h_pocket": 5,
+      "phi_list": [
+        5
+      ],
+      "dim": 4,
+      "zero_nodes": [
+        5,
+        10,
+        15
+      ],
+      "rk_rank": 4,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa**2 - 11*kappa + 19)**2",
+      "kappa_exact": "roots(kappa**2 - 11*kappa + 19) = {7 - 3*phi, 3*phi + 4} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E4_Phi5_N24": {
+      "N": 24,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "h_pocket": 5,
+      "phi_list": [
+        5
+      ],
+      "dim": 4,
+      "zero_nodes": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "rk_rank": 4,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa**2 - 14*kappa + 29)**2",
+      "kappa_exact": "roots(kappa**2 - 14*kappa + 29) = {9 - 4*phi, 4*phi + 5} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E4_Phi5_N29": {
+      "N": 29,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "h_pocket": 5,
+      "phi_list": [
+        5
+      ],
+      "dim": 4,
+      "zero_nodes": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "rk_rank": 4,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa**2 - 17*kappa + 41)**2",
+      "kappa_exact": "roots(kappa**2 - 17*kappa + 41) = {11 - 5*phi, 5*phi + 6} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E4_Phi5_N34": {
+      "N": 34,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "h_pocket": 5,
+      "phi_list": [
+        5
+      ],
+      "dim": 4,
+      "zero_nodes": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "rk_rank": 4,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa**2 - 20*kappa + 55)**2",
+      "kappa_exact": "roots(kappa**2 - 20*kappa + 55) = {13 - 6*phi, 6*phi + 7} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E4_Phi5_N39": {
+      "N": 39,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "h_pocket": 5,
+      "phi_list": [
+        5
+      ],
+      "dim": 4,
+      "zero_nodes": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35
+      ],
+      "rk_rank": 4,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa**2 - 23*kappa + 71)**2",
+      "kappa_exact": "roots(kappa**2 - 23*kappa + 71) = {15 - 7*phi, 7*phi + 8} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E5_Phi8_N13": {
+      "N": 13,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "h_pocket": 8,
+      "phi_list": [
+        8
+      ],
+      "dim": 4,
+      "zero_nodes": [
+        6
+      ],
+      "rk_rank": 4,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa**2 - 6*kappa + 7)**2",
+      "kappa_exact": "roots(kappa**2 - 6*kappa + 7) = {3 - sqrt(2), sqrt(2) + 3} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E5_full_N13": {
+      "N": 13,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "h_pocket": 8,
+      "phi_list": [
+        2,
+        8
+      ],
+      "dim": 5,
+      "zero_nodes": [
+        6
+      ],
+      "rk_rank": 5,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 3)*(kappa**2 - 6*kappa + 7)**2",
+      "kappa_exact": "3 (mult 1); roots(kappa**2 - 6*kappa + 7) = {3 - sqrt(2), sqrt(2) + 3} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E5_Phi8_N21": {
+      "N": 21,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "h_pocket": 8,
+      "phi_list": [
+        8
+      ],
+      "dim": 4,
+      "zero_nodes": [
+        6,
+        14
+      ],
+      "rk_rank": 4,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa**2 - 10*kappa + 17)**2",
+      "kappa_exact": "roots(kappa**2 - 10*kappa + 17) = {5 - 2*sqrt(2), 2*sqrt(2) + 5} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E5_full_N21": {
+      "N": 21,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "h_pocket": 8,
+      "phi_list": [
+        2,
+        8
+      ],
+      "dim": 5,
+      "zero_nodes": [
+        6,
+        14
+      ],
+      "rk_rank": 5,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 5)*(kappa**2 - 10*kappa + 17)**2",
+      "kappa_exact": "5 (mult 1); roots(kappa**2 - 10*kappa + 17) = {5 - 2*sqrt(2), 2*sqrt(2) + 5} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E5_Phi8_N29": {
+      "N": 29,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "h_pocket": 8,
+      "phi_list": [
+        8
+      ],
+      "dim": 4,
+      "zero_nodes": [
+        6,
+        14,
+        22
+      ],
+      "rk_rank": 4,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa**2 - 14*kappa + 31)**2",
+      "kappa_exact": "roots(kappa**2 - 14*kappa + 31) = {7 - 3*sqrt(2), 3*sqrt(2) + 7} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E5_full_N29": {
+      "N": 29,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "h_pocket": 8,
+      "phi_list": [
+        2,
+        8
+      ],
+      "dim": 5,
+      "zero_nodes": [
+        6,
+        14,
+        22
+      ],
+      "rk_rank": 5,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 7)*(kappa**2 - 14*kappa + 31)**2",
+      "kappa_exact": "7 (mult 1); roots(kappa**2 - 14*kappa + 31) = {7 - 3*sqrt(2), 3*sqrt(2) + 7} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E5_Phi8_N37": {
+      "N": 37,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "h_pocket": 8,
+      "phi_list": [
+        8
+      ],
+      "dim": 4,
+      "zero_nodes": [
+        6,
+        14,
+        22,
+        30
+      ],
+      "rk_rank": 4,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa**2 - 18*kappa + 49)**2",
+      "kappa_exact": "roots(kappa**2 - 18*kappa + 49) = {9 - 4*sqrt(2), 4*sqrt(2) + 9} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E5_full_N37": {
+      "N": 37,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "h_pocket": 8,
+      "phi_list": [
+        2,
+        8
+      ],
+      "dim": 5,
+      "zero_nodes": [
+        6,
+        14,
+        22,
+        30
+      ],
+      "rk_rank": 5,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 9)*(kappa**2 - 18*kappa + 49)**2",
+      "kappa_exact": "9 (mult 1); roots(kappa**2 - 18*kappa + 49) = {9 - 4*sqrt(2), 4*sqrt(2) + 9} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E5_Phi2_N7": {
+      "N": 7,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(2*kappa - 3)/2",
+      "kappa_exact": "3/2 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E5_Phi2_N9": {
+      "N": 9,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "kappa - 2",
+      "kappa_exact": "2 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E5_Phi2_N11": {
+      "N": 11,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        10
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(2*kappa - 5)/2",
+      "kappa_exact": "5/2 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E5_Phi2_N13": {
+      "N": 13,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "kappa - 3",
+      "kappa_exact": "3 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E6_Phi12_N18": {
+      "N": 18,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "h_pocket": 12,
+      "phi_list": [
+        12
+      ],
+      "dim": 4,
+      "zero_nodes": [
+        7
+      ],
+      "rk_rank": 4,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa**2 - 8*kappa + 13)**2",
+      "kappa_exact": "roots(kappa**2 - 8*kappa + 13) = {4 - sqrt(3), sqrt(3) + 4} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E6_full_N18": {
+      "N": 18,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "h_pocket": 12,
+      "phi_list": [
+        3,
+        12
+      ],
+      "dim": 6,
+      "zero_nodes": [
+        7
+      ],
+      "rk_rank": 6,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 3)**2*(kappa**2 - 8*kappa + 13)**2",
+      "kappa_exact": "3 (mult 2); roots(kappa**2 - 8*kappa + 13) = {4 - sqrt(3), sqrt(3) + 4} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E6_Phi12_N30": {
+      "N": 30,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "h_pocket": 12,
+      "phi_list": [
+        12
+      ],
+      "dim": 4,
+      "zero_nodes": [
+        7,
+        19
+      ],
+      "rk_rank": 4,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa**2 - 14*kappa + 37)**2",
+      "kappa_exact": "roots(kappa**2 - 14*kappa + 37) = {7 - 2*sqrt(3), 2*sqrt(3) + 7} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E6_full_N30": {
+      "N": 30,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "h_pocket": 12,
+      "phi_list": [
+        3,
+        12
+      ],
+      "dim": 6,
+      "zero_nodes": [
+        7,
+        19
+      ],
+      "rk_rank": 6,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 5)**2*(kappa**2 - 14*kappa + 37)**2",
+      "kappa_exact": "5 (mult 2); roots(kappa**2 - 14*kappa + 37) = {7 - 2*sqrt(3), 2*sqrt(3) + 7} (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E6_Phi3_N9": {
+      "N": 9,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "h_pocket": 3,
+      "phi_list": [
+        3
+      ],
+      "dim": 2,
+      "zero_nodes": [
+        2,
+        4,
+        7
+      ],
+      "rk_rank": 2,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(2*kappa - 3)**2/4",
+      "kappa_exact": "3/2 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E6_Phi3_N12": {
+      "N": 12,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "h_pocket": 3,
+      "phi_list": [
+        3
+      ],
+      "dim": 2,
+      "zero_nodes": [
+        2,
+        4,
+        7,
+        10
+      ],
+      "rk_rank": 2,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 2)**2",
+      "kappa_exact": "2 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E6_Phi3_N15": {
+      "N": 15,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "h_pocket": 3,
+      "phi_list": [
+        3
+      ],
+      "dim": 2,
+      "zero_nodes": [
+        2,
+        4,
+        7,
+        10,
+        13
+      ],
+      "rk_rank": 2,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(2*kappa - 5)**2/4",
+      "kappa_exact": "5/2 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E6_Phi3_N18": {
+      "N": 18,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "h_pocket": 3,
+      "phi_list": [
+        3
+      ],
+      "dim": 2,
+      "zero_nodes": [
+        2,
+        4,
+        7,
+        10,
+        13,
+        16
+      ],
+      "rk_rank": 2,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 3)**2",
+      "kappa_exact": "3 (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E7_Phi18_N25": {
+      "N": 25,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "h_pocket": 18,
+      "phi_list": [
+        18
+      ],
+      "dim": 6,
+      "zero_nodes": [
+        8
+      ],
+      "rk_rank": 6,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa**3 - 15*kappa**2 + 63*kappa - 73)**2",
+      "kappa_exact": "roots(kappa**3 - 15*kappa**2 + 63*kappa - 73) (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E7_full_N25": {
+      "N": 25,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "h_pocket": 18,
+      "phi_list": [
+        2,
+        18
+      ],
+      "dim": 7,
+      "zero_nodes": [
+        8
+      ],
+      "rk_rank": 7,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa - 4)*(kappa**3 - 15*kappa**2 + 63*kappa - 73)**2",
+      "kappa_exact": "4 (mult 1); roots(kappa**3 - 15*kappa**2 + 63*kappa - 73) (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E7_Phi2_N9": {
+      "N": 9,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(3*kappa - 4)/3",
+      "kappa_exact": "4/3 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E7_Phi2_N11": {
+      "N": 11,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        10
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(3*kappa - 5)/3",
+      "kappa_exact": "5/3 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E7_Phi2_N13": {
+      "N": 13,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "h_pocket": 2,
+      "phi_list": [
+        2
+      ],
+      "dim": 1,
+      "zero_nodes": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "rk_rank": 1,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "kappa - 2",
+      "kappa_exact": "2 (mult 1)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E8_Phi30_N38": {
+      "N": 38,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "h_pocket": 30,
+      "phi_list": [
+        30
+      ],
+      "dim": 8,
+      "zero_nodes": [
+        9
+      ],
+      "rk_rank": 8,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(kappa**4 - 34*kappa**3 + 336*kappa**2 - 1294*kappa + 1711)**2",
+      "kappa_exact": "roots(kappa**4 - 34*kappa**3 + 336*kappa**2 - 1294*kappa + 1711) = (3*phi + 7 +- sqrt(132*phi + 84)/2), (10 - 3*phi +- sqrt(216 - 132*phi)/2) (mult 2)",
+      "formula_match": true,
+      "same_in_standard_and_bipartite": true
+    },
+    "E9_Phi5_check_N39": {
+      "N": 39,
+      "nodes_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "h_pocket": 5,
+      "phi_list": [
+        5
+      ],
+      "dim": 4,
+      "zero_nodes": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35
+      ],
+      "rk_rank": 4,
+      "vanishes_on_kp1": true,
+      "splits_u_0_w": true,
+      "form_splits": true,
+      "intertwine_same": true,
+      "charpoly_kappa": "(5*kappa**2 - 40*kappa + 71)**2/25",
+      "kappa_exact": "roots(5*kappa**2 - 40*kappa + 71) = {23/5 - 6*phi/5, 6*phi/5 + 17/5} (mult 2)",
+      "formula_match": null,
+      "same_in_standard_and_bipartite": true
+    }
+  },
+  "summary_table": [
+    {
+      "Ek": "E1={1}",
+      "h": 2,
+      "j": "1..19",
+      "N": "3,5,..,39 (1+2j)",
+      "split_holds": "NO (breaks: u_1=0, cuts at {1,3,4})",
+      "exact_kappa": "undefined on {1}; on A1={2} at N=3+2j': 1+j' (2,3,4,.. for N=5,7,9,..)"
+    },
+    {
+      "Ek": "E2={1,2}",
+      "h": 2,
+      "j": "-",
+      "N": "none (3<=N<=39)",
+      "split_holds": "NO (Phi_2^2 absent for N>=3)",
+      "exact_kappa": "none"
+    },
+    {
+      "Ek": "A2={1,3}",
+      "h": 3,
+      "j": "j'=1..12",
+      "N": "6,9,..,39 (3+3j')",
+      "split_holds": "on {2,4} (not node 3)",
+      "exact_kappa": "1 + j' (2, 3, 4, 5, 6, ... at N=6,9,12,15,18,...)"
+    },
+    {
+      "Ek": "E3=A2xA1",
+      "h": 6,
+      "j": 1,
+      "N": 9,
+      "split_holds": "YES (zero node 4)",
+      "exact_kappa": "Phi_3: 3; Phi_2: 4"
+    },
+    {
+      "Ek": "E3=A2xA1",
+      "h": 6,
+      "j": 2,
+      "N": 15,
+      "split_holds": "YES (zero node 4)",
+      "exact_kappa": "Phi_3: 5; Phi_2: 7"
+    },
+    {
+      "Ek": "E3=A2xA1",
+      "h": 6,
+      "j": 3,
+      "N": 21,
+      "split_holds": "YES (zero node 4)",
+      "exact_kappa": "Phi_3: 7; Phi_2: 10"
+    },
+    {
+      "Ek": "E3=A2xA1",
+      "h": 6,
+      "j": 4,
+      "N": 27,
+      "split_holds": "YES (zero node 4)",
+      "exact_kappa": "Phi_3: 9; Phi_2: 13"
+    },
+    {
+      "Ek": "E3=A2xA1",
+      "h": 6,
+      "j": 5,
+      "N": 33,
+      "split_holds": "YES (zero node 4)",
+      "exact_kappa": "Phi_3: 11; Phi_2: 16"
+    },
+    {
+      "Ek": "E3=A2xA1",
+      "h": 6,
+      "j": 6,
+      "N": 39,
+      "split_holds": "YES (zero node 4)",
+      "exact_kappa": "Phi_3: 13; Phi_2: 19"
+    },
+    {
+      "Ek": "E4=A4",
+      "h": 5,
+      "j": 1,
+      "N": 9,
+      "split_holds": "YES (zero node 5)",
+      "exact_kappa": "1*phi + 2 (m=1,4), 3 - 1*phi (m=2,3)  [k^2 - 5k + 5 = 0]"
+    },
+    {
+      "Ek": "E4=A4",
+      "h": 5,
+      "j": 2,
+      "N": 14,
+      "split_holds": "YES (zero node 5)",
+      "exact_kappa": "2*phi + 3 (m=1,4), 5 - 2*phi (m=2,3)  [k^2 - 8k + 11 = 0]"
+    },
+    {
+      "Ek": "E4=A4",
+      "h": 5,
+      "j": 3,
+      "N": 19,
+      "split_holds": "YES (zero node 5)",
+      "exact_kappa": "3*phi + 4 (m=1,4), 7 - 3*phi (m=2,3)  [k^2 - 11k + 19 = 0]"
+    },
+    {
+      "Ek": "E4=A4",
+      "h": 5,
+      "j": 4,
+      "N": 24,
+      "split_holds": "YES (zero node 5)",
+      "exact_kappa": "4*phi + 5 (m=1,4), 9 - 4*phi (m=2,3)  [k^2 - 14k + 29 = 0]"
+    },
+    {
+      "Ek": "E4=A4",
+      "h": 5,
+      "j": 5,
+      "N": 29,
+      "split_holds": "YES (zero node 5)",
+      "exact_kappa": "5*phi + 6 (m=1,4), 11 - 5*phi (m=2,3)  [k^2 - 17k + 41 = 0]"
+    },
+    {
+      "Ek": "E4=A4",
+      "h": 5,
+      "j": 6,
+      "N": 34,
+      "split_holds": "YES (zero node 5)",
+      "exact_kappa": "6*phi + 7 (m=1,4), 13 - 6*phi (m=2,3)  [k^2 - 20k + 55 = 0]"
+    },
+    {
+      "Ek": "E4=A4",
+      "h": 5,
+      "j": 7,
+      "N": 39,
+      "split_holds": "YES (zero node 5)",
+      "exact_kappa": "7*phi + 8 (m=1,4), 15 - 7*phi (m=2,3)  [k^2 - 23k + 71 = 0]"
+    },
+    {
+      "Ek": "E5=D5",
+      "h": 8,
+      "j": 1,
+      "N": 13,
+      "split_holds": "YES (zero node 6)",
+      "exact_kappa": "Phi_8: 3 +- 1*sqrt(2); Phi_2: 3"
+    },
+    {
+      "Ek": "E5=D5",
+      "h": 8,
+      "j": 2,
+      "N": 21,
+      "split_holds": "YES (zero node 6)",
+      "exact_kappa": "Phi_8: 5 +- 2*sqrt(2); Phi_2: 5"
+    },
+    {
+      "Ek": "E5=D5",
+      "h": 8,
+      "j": 3,
+      "N": 29,
+      "split_holds": "YES (zero node 6)",
+      "exact_kappa": "Phi_8: 7 +- 3*sqrt(2); Phi_2: 7"
+    },
+    {
+      "Ek": "E5=D5",
+      "h": 8,
+      "j": 4,
+      "N": 37,
+      "split_holds": "YES (zero node 6)",
+      "exact_kappa": "Phi_8: 9 +- 4*sqrt(2); Phi_2: 9"
+    },
+    {
+      "Ek": "E6",
+      "h": 12,
+      "j": 1,
+      "N": 18,
+      "split_holds": "YES (zero node 7)",
+      "exact_kappa": "Phi_12: 4 +- 1*sqrt(3); Phi_3: 3"
+    },
+    {
+      "Ek": "E6",
+      "h": 12,
+      "j": 2,
+      "N": 30,
+      "split_holds": "YES (zero node 7)",
+      "exact_kappa": "Phi_12: 7 +- 2*sqrt(3); Phi_3: 5"
+    },
+    {
+      "Ek": "E7",
+      "h": 18,
+      "j": 1,
+      "N": 25,
+      "split_holds": "YES (zero node 8)",
+      "exact_kappa": "Phi_18: 5 + 4 cos(2*pi*m/18) [k^3-15k^2+63k-73=0]; Phi_2: 4"
+    },
+    {
+      "Ek": "E8",
+      "h": 30,
+      "j": 1,
+      "N": 38,
+      "split_holds": "YES (zero node 9)",
+      "exact_kappa": "Phi_30: 3*phi+7 +- phi^2*sqrt(3*(phi+2)) (m=1,11), 10-3*phi +- phi^-2*sqrt(3*(3-phi)) (m=7,13)"
+    }
+  ]
+}

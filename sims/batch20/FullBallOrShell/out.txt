@@ -1,0 +1,19 @@
+J6 FullBallOrShell (3D BCC L=24, B=30: interior omega=1 pure state vs boundary shell entanglement)
+==============================================================================================
+  mode     S     M_far   n_core  n_int  n_shell  n_zone  | S(om=1)    S_int_B    S_shell    S_zone(0.5<=u<1)  S_zone/n_sh
+  pass_on  20    0.800       0      0       0       1  |  0.0000    0.0000    0.0000           0.5473      0.5473
+  pass_on  40    1.600       1      0       1      26  |  0.0000    0.0000    0.0000           9.7001      9.7001
+  pass_on  80    3.199      59     15      44     256  |  0.0000    0.0000    3.1529         112.9958      2.5681
+  pass_on 140    5.595     253    113     140    1290  |  0.0000    0.0000    9.6570         578.7853      4.1342
+  pass_on 220    8.780     893    537     356    5044  |  0.0000    0.0000   16.3967        2307.5348      6.4818
+  pass_on 320   12.742    2685   1885     800   15041  |  0.0000    0.0000   47.0189        6765.1907      8.4565
+  refuse   20    0.842       1      0       1      14  |  0.0000    0.0000    0.0000           7.5049      7.5049
+  refuse   40    1.595       1      0       1      26  |  0.0000    0.0000    0.0000           9.9821      9.9821
+  refuse   80    3.031      27      1      26     118  |  0.0000    0.0000    0.0000          57.3072      2.2041
+  refuse  140    5.380     169     65     104     970  |  0.0000    0.0000    0.0000         465.2676      4.4737
+  refuse  220    8.611     725    411     314    4748  |  0.0000    0.0000    0.0000        2227.9738      7.0955
+  refuse  320   12.435    2301   1573     728   15017  |  0.0000    0.0000   22.3750        6901.5081      9.4801
+
+Pass_on scaling in M_far (S=40..320): n_core_full ~ M^3.660, n_shell ~ M^3.079, S_active_zone ~ M^3.137
+Key result: At every full-ball interior site with omega=1 (alpha=0), H(1) = 0 IDENTICALLY (pure product state).
+            Hence ALL Hinge pair entanglement S_ent lives on the transition shell (0 < omega < 1), NOT the filled interior!

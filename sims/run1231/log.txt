@@ -1,0 +1,29 @@
+four links, lump of width 3.0: squares kept to 0.0e+00
+   total of time wire x space wire along x, over the squares: start +1.44059; tick by tick it swings by 1.88e+00 of its mean;  mean of each two ticks in a row swings by 1.76e+00
+   the lump's middle drifts -0.05331 a tick along x;  total product over squares, mean: +0.50097;  across (y, z): 3.7e-17
+   space x space totals over the squares (xx, yy, xy), first and last tick: +0.8399 +0.1993 +0.0000  |  +1.0843 +0.6999 +0.0000
+eight links, lump of width 3.0: squares kept to 2.2e-16
+   total of time wire x space wire along x, over the squares: start +2.87233; tick by tick it swings by 1.86e+00 of its mean;  mean of each two ticks in a row swings by 1.76e+00
+   the lump's middle drifts -0.05358 a tick along x;  total product over squares, mean: +1.00455;  across (y, z): 1.5e-16
+   space x space totals over the squares (xx, yy, xy), first and last tick: +1.6627 +0.3062 -0.0000  |  +2.0899 +1.3212 +0.0000
+four links, lump of width 6.0: squares kept to 2.2e-16
+   total of time wire x space wire along x, over the squares: start +1.55677; tick by tick it swings by 1.89e+00 of its mean;  mean of each two ticks in a row swings by 1.93e+00
+   the lump's middle drifts -0.06494 a tick along x;  total product over squares, mean: +0.53911;  across (y, z): 4.8e-17
+   space x space totals over the squares (xx, yy, xy), first and last tick: +0.8108 +0.0540 -0.0000  |  +1.1464 +0.6162 -0.0000
+eight links, lump of width 6.0: squares kept to 2.2e-16
+   total of time wire x space wire along x, over the squares: start +3.11293; tick by tick it swings by 1.89e+00 of its mean;  mean of each two ticks in a row swings by 1.93e+00
+   the lump's middle drifts -0.06510 a tick along x;  total product over squares, mean: +1.07832;  across (y, z): 8.3e-17
+   space x space totals over the squares (xx, yy, xy), first and last tick: +1.6204 +0.0856 -0.0000  |  +2.2740 +1.2103 +0.0000
+four links, width 6, the series:
+   total product, tick by tick: +1.557 +1.511 +1.397 +1.271 +1.115 +0.943 +0.778 +0.605 +0.461 +0.323 +0.224 +0.137 +0.090 +0.057 +0.057 +0.066
+   the lump's middle:           +0.800 +1.557 +2.311 +2.953 +3.582 +4.068 +4.526 +4.845 +5.131 +5.306 +5.452 +5.526 +5.581 +5.601 +5.606 +5.596
+four links, width 6 and 10, the share going forward 1.0:
+   total product, tick by tick: +1.946 +1.889 +1.746 +1.589 +1.393 +1.179 +0.972 +0.757 +0.577 +0.403 +0.279 +0.171 +0.113 +0.071 +0.071 +0.083
+   the lump's middle:           +1.000 +1.946 +2.889 +3.692 +4.478 +5.085 +5.657 +6.057 +6.413 +6.633 +6.815 +6.908 +6.977 +7.003 +7.010 +7.001
+   total product, tick by tick: +1.980 +1.960 +1.903 +1.845 +1.757 +1.665 +1.556 +1.440 +1.318 +1.190 +1.065 +0.938 +0.819 +0.703 +0.600 +0.504
+   the lump's middle:           +0.997 +1.974 +2.948 +3.862 +4.768 +5.582 +6.377 +7.056 +7.699 +8.207 +8.661 +8.965 +9.194 +9.262 +9.239 +9.049
+four links, width 6 and 10, the share going forward 0.0:
+   total product, tick by tick: -0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 -0.000 +0.000 +0.000 +0.000 +0.000 -0.000 +0.000 +0.000 -0.000
+   the lump's middle:           -0.000 -0.000 -0.000 -0.000 -0.000 -0.000 -0.000 -0.000 -0.000 -0.000 -0.001 -0.001 -0.003 -0.006 -0.013 -0.024
+   total product, tick by tick: +0.000 +0.000 +0.000 +0.000 -0.000 +0.000 -0.000 +0.000 -0.000 +0.000 +0.000 +0.000 -0.000 +0.000 +0.000 +0.000
+   the lump's middle:           -0.001 -0.002 -0.003 -0.005 -0.008 -0.011 -0.017 -0.025 -0.036 -0.050 -0.068 -0.091 -0.119 -0.153 -0.192 -0.236

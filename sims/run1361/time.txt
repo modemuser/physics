@@ -1,0 +1,1 @@
+.venv/bin/python sims/run1361/run.py > sims/run1361/stdout.txt 2>&1  2.95s user 0.25s system 80% cpu 3.971 total

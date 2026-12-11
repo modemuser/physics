@@ -1,0 +1,144 @@
+=== B1: Every body of four days ===
+Found 6 turns of four (order 4 elements) in W(A3) = <s7, s8, s0>.
+Distinct matrices among the 6 permutations of (7, 8, 0): 4 (s7 and s0 commute; 2 other 4-cycles are longer words).
+Number of distinct (sorted fr, T, spread, m^2) across the 6 turns of four per root: {3: 72, 1: 168}
+  128 OL matter roots split across 6 turns: {1: 128}
+  112 OL non-matter roots split across 6 turns: {3: 72, 1: 40}
+
+Global 240-root m^2 spectra across the 6 turns (3 distinct):
+  (2 turns): {-16: 4, -12: 8, -8: 8, -4: 4, -2: 32, 0: 2, 4: 8, 8: 4, 12: 8, 22: 32, 40: 16, 44: 8, 48: 12, 70: 32, 108: 6, 142: 16, 184: 8, 188: 4, 192: 6, 238: 16, 300: 2, 432: 4}
+  (2 turns): {-20: 4, -10: 16, -2: 32, 0: 6, 2: 8, 12: 12, 22: 32, 38: 16, 48: 20, 70: 32, 108: 6, 142: 16, 182: 8, 192: 10, 238: 16, 300: 2, 432: 4}
+  (2 turns): {-18: 8, -16: 4, -4: 8, -2: 40, 0: 2, 10: 8, 12: 8, 22: 32, 32: 8, 46: 16, 48: 12, 70: 32, 108: 6, 142: 16, 176: 4, 190: 8, 192: 6, 238: 16, 300: 2, 432: 4}
+
+-- Standard C4 spectrum of m^2 over all 240 roots --
+  m^2 =  -16 (T = [0], spread = [Fraction(16, 1)]): 4 roots
+  m^2 =  -12 (T = [0], spread = [Fraction(12, 1)]): 8 roots
+  m^2 =   -8 (T = [0], spread = [Fraction(8, 1)]): 8 roots
+  m^2 =   -4 (T = [0], spread = [Fraction(4, 1)]): 4 roots
+  m^2 =   -2 (T = [-2, 2], spread = [Fraction(5, 1)]): 32 roots
+  m^2 =    0 (T = [0], spread = [Fraction(0, 1)]): 2 roots
+  m^2 =    4 (T = [-4, 4], spread = [Fraction(8, 1)]): 8 roots
+  m^2 =    8 (T = [-4, 4], spread = [Fraction(4, 1)]): 4 roots
+  m^2 =   12 (T = [-4, 4], spread = [Fraction(0, 1)]): 8 roots
+  m^2 =   22 (T = [-6, 6], spread = [Fraction(5, 1)]): 32 roots
+  m^2 =   40 (T = [-8, 8], spread = [Fraction(8, 1)]): 16 roots
+  m^2 =   44 (T = [-8, 8], spread = [Fraction(4, 1)]): 8 roots
+  m^2 =   48 (T = [-8, 8], spread = [Fraction(0, 1)]): 12 roots
+  m^2 =   70 (T = [-10, 10], spread = [Fraction(5, 1)]): 32 roots
+  m^2 =  108 (T = [-12, 12], spread = [Fraction(0, 1)]): 6 roots
+  m^2 =  142 (T = [-14, 14], spread = [Fraction(5, 1)]): 16 roots
+  m^2 =  184 (T = [-16, 16], spread = [Fraction(8, 1)]): 8 roots
+  m^2 =  188 (T = [-16, 16], spread = [Fraction(4, 1)]): 4 roots
+  m^2 =  192 (T = [-16, 16], spread = [Fraction(0, 1)]): 6 roots
+  m^2 =  238 (T = [-18, 18], spread = [Fraction(5, 1)]): 16 roots
+  m^2 =  300 (T = [-20, 20], spread = [Fraction(0, 1)]): 2 roots
+  m^2 =  432 (T = [-24, 24], spread = [Fraction(0, 1)]): 4 roots
+
+-- Breakdown by raw old_label (OL) under standard C4 --
+  OL e                     : {1: {238: 1}, 2: {238: 1}, 3: {238: 1}, 4: {238: 1}}
+  OL e^c                   : {1: {142: 1}, 2: {142: 1}, 3: {142: 1}, 4: {142: 1}}
+  OL nu                    : {1: {22: 1}, 2: {22: 1}, 3: {22: 1}, 4: {22: 1}}
+  OL nu^c                  : {1: {70: 1}, 2: {70: 1}, 3: {70: 1}, 4: {70: 1}}
+  OL u                     : {1: {-2: 1, 70: 1, 238: 1}, 2: {-2: 1, 70: 1, 238: 1}, 3: {-2: 1, 70: 1, 238: 1}, 4: {-2: 1, 70: 1, 238: 1}}
+  OL u^c                   : {1: {142: 1, 22: 1, -2: 1}, 2: {142: 1, 22: 1, -2: 1}, 3: {142: 1, 22: 1, -2: 1}, 4: {142: 1, 22: 1, -2: 1}}
+  OL d                     : {1: {70: 1, -2: 1, 22: 1}, 2: {70: 1, -2: 1, 22: 1}, 3: {70: 1, -2: 1, 22: 1}, 4: {70: 1, -2: 1, 22: 1}}
+  OL d^c                   : {1: {70: 1, -2: 1, 22: 1}, 2: {70: 1, -2: 1, 22: 1}, 3: {70: 1, -2: 1, 22: 1}, 4: {70: 1, -2: 1, 22: 1}}
+  OL W_boson               : {None: {108: 2}}
+  OL gluon                 : {None: {192: 2, 48: 4}}
+  OL Higgs_10_6            : {None: {40: 8, 44: 4, 4: 8, 8: 4}}
+  OL leptoquark_3_2        : {None: {12: 4, 48: 2, 108: 2, 192: 2, 432: 2}}
+  OL other_triplet_or_10_6 : {None: {-8: 8, -4: 4, 40: 8, 44: 4, 184: 8, 188: 4, 48: 6, 192: 2, 12: 4, 432: 2, 0: 2, 108: 2, 300: 2}}
+  OL room_carrier          : {None: {-12: 8, -16: 4}}
+
+-- Breakdown by tick's-frame label (TL) under standard C4 --
+  TL L             : distinct m^2 = [-12, 4, 22, 44, 70, 108, 142, 188, 238]
+    place=('1', '2'): {22: 1, 70: 1}
+    place=('1', '3'): {22: 1, 70: 1}
+    place=('1', '4'): {108: 1, 188: 1}
+    place=('1', 'X'): {142: 1, 238: 1}
+    place=('2', '3'): {-12: 1, 4: 1}
+  TL Lbar          : distinct m^2 = [-12, 4, 22, 44, 70, 108, 142, 188, 238]
+    place=('1', '2'): {22: 1, 70: 1}
+    place=('1', '3'): {22: 1, 70: 1}
+    place=('1', '4'): {108: 1, 188: 1}
+    place=('1', 'X'): {142: 1, 238: 1}
+    place=('2', '3'): {-12: 1, 4: 1}
+  TL Q             : distinct m^2 = [-12, -4, -2, 4, 12, 22, 44, 70]
+    place=('1',)    : {-12: 1, -4: 1, -2: 2, 4: 1, 12: 1}
+    place=('2',)    : {12: 1, 22: 2, 44: 1, 70: 2}
+    place=('3',)    : {12: 1, 22: 2, 44: 1, 70: 2}
+    place=('4',)    : {-12: 1, -4: 1, -2: 2, 4: 1, 12: 1}
+    place=('X',)    : {-12: 1, -2: 4, 4: 1}
+  TL Qbar          : distinct m^2 = [-12, -4, -2, 4, 12, 22, 44, 70]
+    place=('1',)    : {-12: 1, -4: 1, -2: 2, 4: 1, 12: 1}
+    place=('2',)    : {12: 1, 22: 2, 44: 1, 70: 2}
+    place=('3',)    : {12: 1, 22: 2, 44: 1, 70: 2}
+    place=('4',)    : {-12: 1, -4: 1, -2: 2, 4: 1, 12: 1}
+    place=('X',)    : {-12: 1, -2: 4, 4: 1}
+  TL W             : distinct m^2 = [8]
+    place=()        : {8: 2}
+  TL X             : distinct m^2 = [142, 188, 238, 300]
+    place=()        : {142: 4, 188: 2, 238: 4, 300: 2}
+  TL d^c           : distinct m^2 = [-16, -8, -2, 8, 22, 40, 48, 70, 142, 184]
+    place=('1', '2'): {40: 1, 48: 1, 70: 1}
+    place=('1', '3'): {40: 1, 48: 1, 70: 1}
+    place=('1', '4'): {-2: 2, 8: 1}
+    place=('1', 'X'): {-16: 1, -8: 1, -2: 1}
+    place=('2', '3'): {142: 2, 184: 1}
+  TL dbar          : distinct m^2 = [-16, -8, -2, 8, 22, 40, 48, 70, 142, 184]
+    place=('1', '2'): {40: 1, 48: 1, 70: 1}
+    place=('1', '3'): {40: 1, 48: 1, 70: 1}
+    place=('1', '4'): {-2: 2, 8: 1}
+    place=('1', 'X'): {-16: 1, -8: 1, -2: 1}
+    place=('2', '3'): {142: 2, 184: 1}
+  TL e^c           : distinct m^2 = [184, 238, 432]
+    place=('1',)    : {238: 1}
+    place=('2',)    : {432: 1}
+    place=('3',)    : {432: 1}
+    place=('4',)    : {238: 1}
+    place=('X',)    : {184: 1}
+  TL ebar          : distinct m^2 = [184, 238, 432]
+    place=('1',)    : {238: 1}
+    place=('2',)    : {432: 1}
+    place=('3',)    : {432: 1}
+    place=('4',)    : {238: 1}
+    place=('X',)    : {184: 1}
+  TL gluon         : distinct m^2 = [-8, -2]
+    place=()        : {-8: 2, -2: 4}
+  TL nu^c/singlet  : distinct m^2 = [-8, -2, 0, 22, 40]
+    place=('1', '2'): {22: 1}
+    place=('1', '3'): {22: 1}
+    place=('1', '4'): {-8: 1}
+    place=('1', 'X'): {-2: 1}
+    place=('2', '1'): {22: 1}
+  TL u^c           : distinct m^2 = [40, 70, 142, 184, 192, 238]
+    place=('1',)    : {142: 1, 184: 1, 192: 1}
+    place=('2',)    : {40: 1, 70: 2}
+    place=('3',)    : {40: 1, 70: 2}
+    place=('4',)    : {142: 1, 184: 1, 192: 1}
+    place=('X',)    : {192: 1, 238: 2}
+  TL ubar(u)       : distinct m^2 = [40, 70, 142, 184, 192, 238]
+    place=('1',)    : {142: 1, 184: 1, 192: 1}
+    place=('2',)    : {40: 1, 70: 2}
+    place=('3',)    : {40: 1, 70: 2}
+    place=('4',)    : {142: 1, 184: 1, 192: 1}
+    place=('X',)    : {192: 1, 238: 2}
+
+-- Under conjugated turn gN^{-1} C4 gN (and check gN^T C b == b) --
+  gN^-1 C4 gN on TL e^c           : m^2 = [432]
+  gN^-1 C4 gN on TL L             : m^2 = [108]
+  gN^-1 C4 gN on TL Q             : m^2 = [12]
+  gN^-1 C4 gN on TL u^c           : m^2 = [192]
+  gN^-1 C4 gN on TL d^c           : m^2 = [48]
+  gN^-1 C4 gN on TL X             : m^2 = [300]
+  gN^-1 C4 gN on TL W             : m^2 = [0]
+  gN^-1 C4 gN on TL gluon         : m^2 = [0]
+  gN^-1 C4 gN on TL nu^c/singlet  : m^2 = [0]
+
+-- All 256 orders' induced turn of four (CRY-1615) --
+Number of distinct global 240-root m^2 spectra across all 256 orders: 1
+  (256 orders): {-16: 4, -12: 8, -8: 8, -4: 4, -2: 32, 0: 2, 4: 8, 8: 4, 12: 8, 22: 32, 40: 16, 44: 8, 48: 12, 70: 32, 108: 6, 142: 16, 184: 8, 188: 4, 192: 6, 238: 16, 300: 2, 432: 4}
+
+-- Guide comparison (sims/run1926/pdg/, guide, not a result) --
+  In OL: e (m^2=238) > e^c (142) > nu (22), u & d split across {238, 142, 70, 22, -2} by colour (all 4 copies equal!).
+  In TL (standard C4): e^c splits {70, 238, 432}, Q splits {-2, 22, 70, 142, 238}, etc. Neither orders as measured.

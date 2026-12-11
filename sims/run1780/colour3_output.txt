@@ -1,0 +1,10 @@
+random function of f          : colour-blind for quarks: False; quark (any colour) = lepton on every entry: False
+    u row 1 per colour: [[865631.0, 865631.0, 865631.0], [1410464.0, 1238763.0, 1182588.0], [1846586.0, 1488894.0, 1498568.0]]; nu row 1: [865631.0, 1466639.0, 1836912.0]
+random function of (f, ring)  : colour-blind for quarks: False; quark (any colour) = lepton on every entry: False
+    u row 1 per colour: [[541530.0, 541530.0, 541530.0], [1042451.0, 1330143.0, 1267355.0], [1235531.0, 1512324.0, 1527944.0]]; nu row 1: [541530.0, 1105239.0, 1219911.0]
+f + 10                        : colour-blind for quarks: False; quark (any colour) = lepton on every entry: False
+    u row 1 per colour: [[600.0, 600.0, 600.0], [1306.0, 1410.0, 1514.0], [1208.0, 1304.0, 1400.0]]; nu row 1: [600.0, 1202.0, 1112.0]
+(f + 10)^2                    : colour-blind for quarks: False; quark (any colour) = lepton on every entry: False
+    u row 1 per colour: [[62900.0, 62900.0, 62900.0], [161156.0, 192516.0, 220036.0], [137756.0, 165116.0, 188636.0]]; nu row 1: [62900.0, 133636.0, 114236.0]
+2^f (exponential-linear)      : colour-blind for quarks: False; quark (any colour) = lepton on every entry: False
+    u row 1 per colour: [[13.3125, 13.3125, 13.3125], [276.1875, 2196.65625, 2324.15625], [138.28125, 1098.515625, 1162.265625]]; nu row 1: [13.3125, 148.6875, 74.53125]

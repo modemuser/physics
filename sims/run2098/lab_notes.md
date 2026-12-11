@@ -1,0 +1,8 @@
+# Run 2098 Lab Notes: Gap A (Stage 4 Decoupling & Mode 8 Origin)
+- **Setup**: Locked `0p` (`B=10.024081`, `c25=0.539062`, `M1=1175.2241`, `chi2=7.3759`, `max17=1.0178`, `PMNS=0.4508`), runtime `0.19s`, 139 lines.
+- **FAILED P1 (Symmetry)**: `M_eff` IS anti-Hermitian (`||M+M^H||/||M||=1.16e-14`, `||M-M^H||/||M||=2.000000`) and NORMAL (`||[M,M^H]||/||G||=6.49e-15`), though non-symmetric (`||M-M^T||/||M||=1.079608`); `cond(M_QQ)=3.88e4`, `cond(G_QQ)=8.83e8 >= 1e8`.
+- **PASSED P2 (Dirac Left `D_k @ M_eff`)**: `G_nu` and `PMNS=0.4508` invariant (`dG_ex<=1.10e-13`, `dG_sch<=8.80e-11` where `cGQQ<1e16`). Mirror-only (`k7=1, k10=1e6`): `Nnu=5`, `m4/m3=3.130`, `v0` & `chi2=7.38` invariant. Full-17 (`k7=k10>=100`): `Nnu=3` (`m4/m3=33.04` at `k=100`, `3.301e5` at `1e6`), `v0(k7)->Pcp(1.0000)` breaks `0p chi2=3.82e6`.
+- **PARTIAL P3 (Linear Schur & Symmetric Rescaling)**: `M_nu @ M_nu^H` gives `PMNS=1460.77`, `M_AA @ M_AA^H` gives `13327.96` vs `0.4508` — NOT from non-normality (P1 failed), but because `(M^2)^(-1)[A,A] != (M^(-1)[A,A])^2` (off-diagonal `A-Q` terms in `M_eff^2`). `D_k M_eff D_k` gives `Nnu=3` (`m4/m3=1.629e3` at `100`, `1.628e7` at `1e4`).
+- **Mode 8 & `c_d` (P4)**: `P_W10=I_10` trivially on `PAIRS`; under `W^6`, Mode 8 has highest expectation (`0.45` vs `0.04..0.31`) and `w=(0.001,0.732,0.267)`, `c*=-0.000832` (`chi2=7.37`, `2.2%` from `-1/M1=-0.000851`).
+- **Stage-4 `c_d` candidates**: `-lam0=-0.0006929` gives `chi2=7.6585` (`max17=1.0224x`); `-sqrt(lam0/lam8)` gives `12.65`, `-1/lam8` gives `15.65`, `-lam0/lam1` gives `5609.5`.
+- **Yukawa Overlaps**: `k=8` has minimal `|Tr(U5(v0)^H U5(vk))|=0.010`, non-minimal `||s3||` (`0.140, 0.544, 0.454`), and uniquely achieves `chi2=7.38` at `c=-1/M1` (next best `k=2`: `c*= -0.002496, chi2=8.03`).

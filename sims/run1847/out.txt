@@ -1,0 +1,150 @@
+23 rings: [(0, 15, -2), (1, 15, 2), (2, 10, -3), (3, 10, 3), (4, 15, -4), (5, 15, 4), (6, 30, -1), (7, 30, 1), (8, 5, 6), (9, 5, -6), (10, 15, 2), (11, 15, -2), (12, 5, 0), (13, 6, 5), (14, 6, -5), (15, 5, 0), (16, 10, 3), (17, 5, 0), (18, 10, -3), (19, 5, 0), (20, 3, 0), (21, 3, 0), (22, 2, 0)]
+
+== 1a/6. U(0) eigenphases; eig(U)^L = eig(P); D = P^(30/L) = U^30 block; the lost integer m
+U(0) phases = 2 pi m/L + {0,pi,pi,pi}: max err 2.6645352591003757e-15 ; eig(U)^L = eig(P) (x L): max err 2.853152212572125e-13 ; eig(U^30) = eig(D) each x L: max err 3.420135685938544e-15 (digits)
+
+== 1b. slopes (first order, per tick) and curvatures of the bands (m,s) = (phi_s(P) + 2 pi m)/L
+ring  L   f    A    B vmax(x,y,z,xy,xyz)/tick   slope check  zero-slope curvature (x | xyz)
+   0 15  -2    1    1 [0.0333, 0.0333, 0.0333, 0.0333, 0.0385]  3.3e-06  [[-0.0, 0.0], [0.0]]
+   1 15   2   -1   -1 [0.0333, 0.0333, 0.0333, 0.0333, 0.0385]  3.3e-06  [[0.0, 0.0], [-0.0]]
+   2 10  -3   -6    9 [0.25, 0.25, 0.25, 0.255, 0.2805]  2.1e-17  [[], []]
+   3 10   3    6   -9 [0.25, 0.25, 0.25, 0.255, 0.2805]  2.1e-17  [[], []]
+   4 15  -4    2    2 [0.0667, 0.0667, 0.0667, 0.0667, 0.077]  3.3e-06  [[-0.0, 0.0], [0.0]]
+   5 15   4   -2   -2 [0.0667, 0.0667, 0.0667, 0.0667, 0.077]  3.3e-06  [[0.0, 0.0], [-0.0]]
+   6 30  -1   -7    8 [0.25, 0.25, 0.25, 0.2505, 0.2598]  3.3e-06  [[], []]
+   7 30   1   -8    7 [0.25, 0.25, 0.25, 0.2505, 0.2598]  3.3e-06  [[], []]
+   8  5   6   -3   -3 [0.1, 0.1, 0.1, 0.1, 0.1155]  0.0e+00  [[0.0, 0.0], [-0.0]]
+   9  5  -6    3    3 [0.1, 0.1, 0.1, 0.1, 0.1155]  0.0e+00  [[0.0, 0.0], [0.0]]
+  10 15   2   -1   -1 [0.0333, 0.0333, 0.0333, 0.0333, 0.0385]  3.3e-06  [[0.0, 0.0], [-0.0001]]
+  11 15  -2    1    1 [0.0333, 0.0333, 0.0333, 0.0333, 0.0385]  3.3e-06  [[0.0, 0.0], [0.0001]]
+  12  5   0    0    0 [0.0, 0.0, 0.0, 0.0, 0.0]  0.0e+00  [[0.0, 0.0, 0.0, 0.0], [-0.0, 0.0, 0.0, 0.0]]
+  13  6   5    5  -10 [0.25, 0.25, 0.25, 0.2635, 0.3027]  3.3e-06  [[], []]
+  14  6  -5   -5   10 [0.25, 0.25, 0.25, 0.2635, 0.3027]  3.3e-06  [[], []]
+  15  5   0    0    0 [0.0, 0.0, 0.0, 0.0, 0.0]  0.0e+00  [[-0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0]]
+  16 10   3   -9    6 [0.25, 0.25, 0.25, 0.255, 0.2805]  6.9e-18  [[], []]
+  17  5   0    0    0 [0.0, 0.0, 0.0, 0.0, 0.0]  0.0e+00  [[0.0, 0.0, 0.0, 0.0], [-0.0, 0.0, 0.0, 0.0]]
+  18 10  -3   -6    9 [0.25, 0.25, 0.25, 0.255, 0.2805]  2.1e-17  [[], []]
+  19  5   0    0    0 [0.0, 0.0, 0.0, 0.0, 0.0]  0.0e+00  [[0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0]]
+  20  3   0    0    0 [0.0, 0.0, 0.0, 0.0, 0.0]  0.0e+00  [[0.0, 0.0, 0.0, 0.0], [-0.0, 0.0, 0.0, 0.0]]
+  21  3   0    0    0 [0.0, 0.0, 0.0, 0.0, 0.0]  0.0e+00  [[-0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0]]
+  22  2   0  -15   15 [0.5, 0.5, 0.5, 0.5, 0.5]  0.0e+00  [[0.0, 0.0], [-0.0, -0.0]]
+slopes per tick equal eig(H1)/30 (same for every m): max deviation 3.333333333334354e-06 (digits, h=1e-3)
+
+== rest frequencies per tick (q = 0): omega_0/2pi in units of 1/(2L) ... listed as fractions of 2 pi
+e.g. L=2: ['0', '1/2'] ; L=3: [['0', '1/6', '1/3', '1/2', '2/3', '5/6']] ; L=30: [30] distinct values
+
+== 3. flat bands: eigenvalues of U(q) that do not move with q (q1, q2 random)
+ring  0 L=15 f= -2 flat bands  0/60  U^30=1: False  flat omega/2pi * 30 mod 30: []
+ring  1 L=15 f=  2 flat bands  0/60  U^30=1: False  flat omega/2pi * 30 mod 30: []
+ring  2 L=10 f= -3 flat bands  0/40  U^30=1: False  flat omega/2pi * 30 mod 30: []
+ring  3 L=10 f=  3 flat bands  0/40  U^30=1: False  flat omega/2pi * 30 mod 30: []
+ring  4 L=15 f= -4 flat bands  0/60  U^30=1: False  flat omega/2pi * 30 mod 30: []
+ring  5 L=15 f=  4 flat bands  0/60  U^30=1: False  flat omega/2pi * 30 mod 30: []
+ring  6 L=30 f= -1 flat bands  0/120  U^30=1: False  flat omega/2pi * 30 mod 30: []
+ring  7 L=30 f=  1 flat bands  0/120  U^30=1: False  flat omega/2pi * 30 mod 30: []
+ring  8 L= 5 f=  6 flat bands  0/20  U^30=1: False  flat omega/2pi * 30 mod 30: []
+ring  9 L= 5 f= -6 flat bands  0/20  U^30=1: False  flat omega/2pi * 30 mod 30: []
+ring 10 L=15 f=  2 flat bands  0/60  U^30=1: False  flat omega/2pi * 30 mod 30: []
+ring 11 L=15 f= -2 flat bands  0/60  U^30=1: False  flat omega/2pi * 30 mod 30: []
+ring 12 L= 5 f=  0 flat bands 20/20  U^30=1: True  flat omega/2pi * 30 mod 30: [0.0, 3.0, 6.0, 9.0, 12.0, 15.0, 18.0, 21.0, 24.0, 27.0]
+ring 13 L= 6 f=  5 flat bands  0/24  U^30=1: False  flat omega/2pi * 30 mod 30: []
+ring 14 L= 6 f= -5 flat bands  0/24  U^30=1: False  flat omega/2pi * 30 mod 30: []
+ring 15 L= 5 f=  0 flat bands 20/20  U^30=1: True  flat omega/2pi * 30 mod 30: [0.0, 3.0, 6.0, 9.0, 12.0, 15.0, 18.0, 21.0, 24.0, 27.0]
+ring 16 L=10 f=  3 flat bands  0/40  U^30=1: False  flat omega/2pi * 30 mod 30: []
+ring 17 L= 5 f=  0 flat bands 20/20  U^30=1: True  flat omega/2pi * 30 mod 30: [3.0, 6.0, 9.0, 12.0, 15.0, 18.0, 21.0, 24.0, 27.0, 30.0]
+ring 18 L=10 f= -3 flat bands  0/40  U^30=1: False  flat omega/2pi * 30 mod 30: []
+ring 19 L= 5 f=  0 flat bands 20/20  U^30=1: True  flat omega/2pi * 30 mod 30: [3.0, 6.0, 9.0, 12.0, 15.0, 18.0, 21.0, 24.0, 27.0, 30.0]
+ring 20 L= 3 f=  0 flat bands 12/12  U^30=1: True  flat omega/2pi * 30 mod 30: [0.0, 5.0, 10.0, 15.0, 20.0, 25.0]
+ring 21 L= 3 f=  0 flat bands 12/12  U^30=1: True  flat omega/2pi * 30 mod 30: [5.0, 10.0, 15.0, 20.0, 25.0, 30.0]
+ring 22 L= 2 f=  0 flat bands  4/8  U^30=1: False  flat omega/2pi * 30 mod 30: [0.0, 15.0, 30.0]
+f = 0 odd rings (the 26 roots): [(12, 5), (15, 5), (17, 5), (19, 5), (20, 3), (21, 3)] all bands flat: True ; frequencies (omega/2pi): [-0.5, -0.4, -0.333333, -0.3, -0.2, -0.166667, -0.1, 0.0, 0.1, 0.166667, 0.2, 0.3, 0.333333, 0.4, 0.5]
+
+== 2. ring 22 (L = 2): the tick-walk as an exact 8 x 8 operator
+gains along ring 22: [1, -1] kinds (tick's frame): ['W']
+P = S^-1 C S C (period operator of two ticks), exact: tr P = (1/4)|sum z_j|^2 [unit z]: True ; charpoly(P) = (mu-1)^2 (mu^2 - (tr P - 2) mu + 1): True
+=> per tick eigenvalues l with l^2 = mu: charpoly of the 8x8 U = (l^2 - 1)^2 (l^4 - (4|<z>|^2 - 2) l^2 + 1), <z> = (1/4) sum_j e^{i theta_j}; bands omega = 0 (x2), pi (x2) flat and cos(omega) = +-|<z>| (four bands).
+8x8 U(q) spectrum vs closed form, 200 random q: max dist 4.0e-08; <z> = cos x cos y cos z - i sin x sin y sin z (x=q_x/2 ...): 3.3e-16
+|<z>| versus Re<z>: differ by up to 0.937 in general (the sin x sin y sin z piece), by 0.0e+00 in the plane q_z = 0 (and the other two coordinate planes): ring 22's walk has the product shell cos omega = cos(q_x/2) cos(q_y/2) there, M = 0 (compared with the all-gains-one walk in item 5)
+ring 22 omega(q)/|q| (per tick; exact cone is 1/2 at small q) at |q| = 0.05, 0.2, 0.5, 1, 2: {'x': array([0.5, 0.5, 0.5, 0.5, 0.5]), 'y': array([0.5, 0.5, 0.5, 0.5, 0.5]), 'z': array([0.5, 0.5, 0.5, 0.5, 0.5]), 'xy': array([0.49999, 0.49979, 0.49869, 0.49468, 0.47728]), 'xyz': array([0.49998, 0.49972, 0.49822, 0.49233, 0.45715])}
+
+== 1c. along a direction d: is P(lam d) exactly the straight lines exp(i L v_s lam) (v_s = first-order slopes per tick = eig(H1)/30 in that direction)?
+max over lam in [0, 4 pi] of the distance between eig(P) and {e^{i L v_s lam}} (0 = exact straight lines, no curvature, no gap):
+ring  0 L=15 f= -2 {'x': '2.4e-15', 'y': '2.0e-15', 'z': '1.8e-15', 'xy': '1.7e+00', 'xyz': '1.4e+00', 'gen1': '1.7e+00', 'gen2': '1.7e+00'}
+ring  1 L=15 f=  2 {'x': '1.8e-15', 'y': '2.0e-15', 'z': '1.9e-15', 'xy': '1.7e+00', 'xyz': '2.0e+00', 'gen1': '1.8e+00', 'gen2': '1.8e+00'}
+ring  2 L=10 f= -3 {'x': '2.9e-15', 'y': '3.0e-15', 'z': '2.8e-15', 'xy': '2.0e+00', 'xyz': '2.0e+00', 'gen1': '2.0e+00', 'gen2': '2.0e+00'}
+ring  3 L=10 f=  3 {'x': '2.9e-15', 'y': '2.8e-15', 'z': '2.8e-15', 'xy': '2.0e+00', 'xyz': '2.0e+00', 'gen1': '2.0e+00', 'gen2': '2.0e+00'}
+ring  4 L=15 f= -4 {'x': '2.2e-15', 'y': '2.1e-15', 'z': '2.3e-15', 'xy': '1.8e+00', 'xyz': '1.4e+00', 'gen1': '1.9e+00', 'gen2': '2.0e+00'}
+ring  5 L=15 f=  4 {'x': '2.2e-15', 'y': '2.1e-15', 'z': '2.4e-15', 'xy': '1.8e+00', 'xyz': '2.0e+00', 'gen1': '2.0e+00', 'gen2': '2.0e+00'}
+ring  6 L=30 f= -1 {'x': '7.3e-15', 'y': '7.3e-15', 'z': '7.4e-15', 'xy': '2.0e+00', 'xyz': '1.6e+00', 'gen1': '2.0e+00', 'gen2': '2.0e+00'}
+ring  7 L=30 f=  1 {'x': '7.4e-15', 'y': '7.5e-15', 'z': '7.6e-15', 'xy': '2.0e+00', 'xyz': '1.6e+00', 'gen1': '2.0e+00', 'gen2': '2.0e+00'}
+ring  8 L= 5 f=  6 {'x': '1.8e-15', 'y': '1.7e-15', 'z': '2.0e-15', 'xy': '1.7e+00', 'xyz': '2.0e+00', 'gen1': '1.8e+00', 'gen2': '1.8e+00'}
+ring  9 L= 5 f= -6 {'x': '1.8e-15', 'y': '2.2e-15', 'z': '2.0e-15', 'xy': '1.7e+00', 'xyz': '1.4e+00', 'gen1': '1.7e+00', 'gen2': '1.7e+00'}
+ring 10 L=15 f=  2 {'x': '2.0e-15', 'y': '2.0e-15', 'z': '2.0e-15', 'xy': '1.5e+00', 'xyz': '2.0e+00', 'gen1': '2.0e+00', 'gen2': '1.9e+00'}
+ring 11 L=15 f= -2 {'x': '1.8e-15', 'y': '2.2e-15', 'z': '2.2e-15', 'xy': '1.5e+00', 'xyz': '1.8e+00', 'gen1': '1.8e+00', 'gen2': '1.9e+00'}
+ring 12 L= 5 f=  0 {'x': '1.7e-15', 'y': '1.2e-15', 'z': '1.3e-15', 'xy': '1.3e-15', 'xyz': '1.4e-15', 'gen1': '1.4e-15', 'gen2': '1.4e-15'}
+ring 13 L= 6 f=  5 {'x': '2.2e-15', 'y': '2.1e-15', 'z': '2.1e-15', 'xy': '2.0e+00', 'xyz': '1.9e+00', 'gen1': '2.0e+00', 'gen2': '2.0e+00'}
+ring 14 L= 6 f= -5 {'x': '2.2e-15', 'y': '2.1e-15', 'z': '2.1e-15', 'xy': '2.0e+00', 'xyz': '1.8e+00', 'gen1': '2.0e+00', 'gen2': '2.0e+00'}
+ring 15 L= 5 f=  0 {'x': '1.7e-15', 'y': '1.2e-15', 'z': '1.3e-15', 'xy': '1.3e-15', 'xyz': '1.4e-15', 'gen1': '1.4e-15', 'gen2': '1.4e-15'}
+ring 16 L=10 f=  3 {'x': '2.6e-15', 'y': '2.6e-15', 'z': '2.5e-15', 'xy': '2.0e+00', 'xyz': '2.0e+00', 'gen1': '2.0e+00', 'gen2': '2.0e+00'}
+ring 17 L= 5 f=  0 {'x': '1.6e-15', 'y': '1.3e-15', 'z': '1.3e-15', 'xy': '1.3e-15', 'xyz': '1.3e-15', 'gen1': '2.0e-15', 'gen2': '1.1e-15'}
+ring 18 L=10 f= -3 {'x': '2.9e-15', 'y': '3.0e-15', 'z': '2.9e-15', 'xy': '2.0e+00', 'xyz': '2.0e+00', 'gen1': '2.0e+00', 'gen2': '2.0e+00'}
+ring 19 L= 5 f=  0 {'x': '1.3e-15', 'y': '1.3e-15', 'z': '1.3e-15', 'xy': '1.3e-15', 'xyz': '1.3e-15', 'gen1': '1.6e-15', 'gen2': '1.4e-15'}
+ring 20 L= 3 f=  0 {'x': '1.1e-15', 'y': '1.2e-15', 'z': '1.1e-15', 'xy': '1.3e-15', 'xyz': '1.3e-15', 'gen1': '1.3e-15', 'gen2': '1.3e-15'}
+ring 21 L= 3 f=  0 {'x': '1.1e-15', 'y': '1.2e-15', 'z': '1.1e-15', 'xy': '1.3e-15', 'xyz': '1.3e-15', 'gen1': '1.3e-15', 'gen2': '1.3e-15'}
+ring 22 L= 2 f=  0 {'x': '8.9e-16', 'y': '9.2e-16', 'z': '1.5e-15', 'xy': '2.0e+00', 'xyz': '1.8e+00', 'gen1': '2.0e+00', 'gen2': '2.0e+00'}
+
+-- crossings along the directions where the lines are curved: local minima of the smallest nonzero adjacent spacing of P (lam > 0.1), hyperbola fit sqrt(M^2 + c^2 (lam - lam0)^2) in a window of +-12 grid points; accepted if the fit's error < 3% of the window's spacing range
+ring  0 L=15 f= -2: accepted minima (all, avoided) {'x': (2, 0), 'y': (2, 0), 'z': (2, 0), 'xy': (1, 0), 'xyz': (2, 0), 'gen1': (3, 3), 'gen2': (2, 2)}; largest avoided: dir gen1 lam0 6.490 M_tick 0.06517 c_tick 0.0432
+ring  1 L=15 f=  2: accepted minima (all, avoided) {'x': (2, 0), 'y': (2, 0), 'z': (2, 0), 'xy': (1, 0), 'xyz': (2, 0), 'gen1': (3, 3), 'gen2': (2, 2)}; largest avoided: dir gen1 lam0 6.490 M_tick 0.06517 c_tick 0.0432
+ring  2 L=10 f= -3: accepted minima (all, avoided) {'x': (30, 0), 'y': (30, 0), 'z': (30, 0), 'xy': (4, 1), 'xyz': (5, 5), 'gen1': (7, 4), 'gen2': (9, 7)}; largest avoided: dir xyz lam0 9.627 M_tick 0.08494 c_tick 0.4601
+ring  3 L=10 f=  3: accepted minima (all, avoided) {'x': (30, 0), 'y': (30, 0), 'z': (30, 0), 'xy': (4, 1), 'xyz': (5, 5), 'gen1': (7, 4), 'gen2': (9, 7)}; largest avoided: dir xyz lam0 9.627 M_tick 0.08494 c_tick 0.4601
+ring  4 L=15 f= -4: accepted minima (all, avoided) {'x': (6, 0), 'y': (6, 0), 'z': (6, 0), 'xy': (2, 0), 'xyz': (2, 0), 'gen1': (6, 6), 'gen2': (7, 7)}; largest avoided: dir gen1 lam0 8.510 M_tick 0.06517 c_tick 0.0863
+ring  5 L=15 f=  4: accepted minima (all, avoided) {'x': (6, 0), 'y': (6, 0), 'z': (6, 0), 'xy': (2, 0), 'xyz': (2, 0), 'gen1': (6, 6), 'gen2': (7, 7)}; largest avoided: dir gen1 lam0 8.510 M_tick 0.06517 c_tick 0.0863
+ring  6 L=30 f= -1: accepted minima (all, avoided) {'x': (86, 0), 'y': (86, 0), 'z': (86, 0), 'xy': (16, 10), 'xyz': (10, 10), 'gen1': (11, 8), 'gen2': (14, 13)}; largest avoided: dir xy lam0 1.721 M_tick 0.03063 c_tick 0.2178
+ring  7 L=30 f=  1: accepted minima (all, avoided) {'x': (86, 0), 'y': (86, 0), 'z': (86, 0), 'xy': (16, 10), 'xyz': (10, 10), 'gen1': (11, 8), 'gen2': (14, 13)}; largest avoided: dir xy lam0 1.721 M_tick 0.03063 c_tick 0.2178
+ring  8 L= 5 f=  6: accepted minima (all, avoided) {'x': (2, 0), 'y': (2, 0), 'z': (2, 0), 'xy': (1, 0), 'xyz': (2, 0), 'gen1': (3, 3), 'gen2': (2, 2)}; largest avoided: dir gen1 lam0 6.490 M_tick 0.19550 c_tick 0.1295
+ring  9 L= 5 f= -6: accepted minima (all, avoided) {'x': (2, 0), 'y': (2, 0), 'z': (2, 0), 'xy': (1, 0), 'xyz': (2, 0), 'gen1': (3, 3), 'gen2': (2, 2)}; largest avoided: dir gen1 lam0 6.490 M_tick 0.19550 c_tick 0.1295
+ring 10 L=15 f=  2: accepted minima (all, avoided) {'x': (2, 0), 'y': (2, 0), 'z': (2, 0), 'xy': (4, 0), 'xyz': (2, 0), 'gen1': (5, 4), 'gen2': (3, 3)}; largest avoided: dir gen1 lam0 2.737 M_tick 0.02271 c_tick 0.0454
+ring 11 L=15 f= -2: accepted minima (all, avoided) {'x': (2, 0), 'y': (2, 0), 'z': (2, 0), 'xy': (4, 0), 'xyz': (2, 0), 'gen1': (5, 4), 'gen2': (3, 3)}; largest avoided: dir gen1 lam0 2.737 M_tick 0.02271 c_tick 0.0454
+ring 12 L= 5 f=  0: A=B=0, all bands flat: nothing to scan
+ring 13 L= 6 f=  5: accepted minima (all, avoided) {'x': (14, 0), 'y': (14, 0), 'z': (14, 0), 'xy': (4, 1), 'gen1': (5, 2), 'gen2': (8, 6)}; largest avoided: dir gen2 lam0 3.135 M_tick 0.15512 c_tick 0.1611
+ring 14 L= 6 f= -5: accepted minima (all, avoided) {'x': (14, 0), 'y': (14, 0), 'z': (14, 0), 'xy': (4, 1), 'gen1': (5, 2), 'gen2': (8, 6)}; largest avoided: dir gen2 lam0 3.135 M_tick 0.15512 c_tick 0.1611
+ring 15 L= 5 f=  0: A=B=0, all bands flat: nothing to scan
+ring 16 L=10 f=  3: accepted minima (all, avoided) {'x': (30, 0), 'y': (30, 0), 'z': (30, 0), 'xy': (4, 1), 'xyz': (5, 5), 'gen1': (7, 4), 'gen2': (9, 7)}; largest avoided: dir xyz lam0 9.627 M_tick 0.08494 c_tick 0.4601
+ring 17 L= 5 f=  0: A=B=0, all bands flat: nothing to scan
+ring 18 L=10 f= -3: accepted minima (all, avoided) {'x': (30, 0), 'y': (30, 0), 'z': (30, 0), 'xy': (4, 1), 'xyz': (5, 5), 'gen1': (7, 4), 'gen2': (9, 7)}; largest avoided: dir xyz lam0 9.627 M_tick 0.08494 c_tick 0.4601
+ring 19 L= 5 f=  0: A=B=0, all bands flat: nothing to scan
+ring 20 L= 3 f=  0: A=B=0, all bands flat: nothing to scan
+ring 21 L= 3 f=  0: A=B=0, all bands flat: nothing to scan
+ring 22 L= 2 f=  0: accepted minima (all, avoided) {'x': (4, 0), 'y': (4, 0), 'z': (4, 0), 'gen1': (2, 1), 'gen2': (2, 2)}; largest avoided: dir gen1 lam0 7.633 M_tick 0.49270 c_tick 0.5635
+Spearman correlation between max |ghat(n>0)| and the largest avoided gap per tick over 17 rings with one: rho = 0.173 (p = 0.51)
+
+== 4. 3D local structure at the largest avoided gap (pair followed by its mid-phase): gap^2 ~ M^2 + (q-q0)^T G (q-q0)
+ring  0: line min lam0 6.490 (gen1) gap/tick 0.06517; 3D min at q = [1.652 4.631 4.631], gap/tick 0.00000; principal speeds/tick [0.     0.0544 0.0544]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0. 0. 0.]; day cone diag/axis 1.1548
+ring  1: line min lam0 6.490 (gen1) gap/tick 0.06517; 3D min at q = [1.652 4.631 4.631], gap/tick 0.00000; principal speeds/tick [0.     0.0544 0.0544]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0. 0. 0.]; day cone diag/axis 1.1548
+ring  2: line min lam0 9.627 (xyz) gap/tick 0.08494; 3D min at q = [5.89  5.082 6.283], gap/tick 0.00000; principal speeds/tick [0.0004 0.0998 0.4818]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0. 0. 0.]; day cone diag/axis 1.1221
+ring  3: line min lam0 9.627 (xyz) gap/tick 0.08494; 3D min at q = [6.283 5.89  5.082], gap/tick 0.00000; principal speeds/tick [0.0004 0.0998 0.4818]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0. 0. 0.]; day cone diag/axis 1.1221
+ring  4: line min lam0 8.510 (gen1) gap/tick 0.06517; 3D min at q = [2.262 4.021 7.162], gap/tick 0.00000; principal speeds/tick [0.0001 0.1089 0.1089]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0. 0. 0.]; day cone diag/axis 1.1546
+ring  5: line min lam0 8.510 (gen1) gap/tick 0.06517; 3D min at q = [2.262 4.021 7.162], gap/tick 0.00000; principal speeds/tick [0.0001 0.1089 0.1089]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0. 0. 0.]; day cone diag/axis 1.1546
+ring  6: line min lam0 1.721 (xy) gap/tick 0.03063; 3D min at q = [ 1.571 -0.    -0.   ], gap/tick 0.00000; principal speeds/tick [0.0002 0.0471 0.2667]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0.       0.000484 0.007457]; day cone diag/axis 1.0392
+ring  7: line min lam0 1.721 (xy) gap/tick 0.03063; 3D min at q = [ 1.571 -0.    -0.   ], gap/tick 0.00000; principal speeds/tick [0.0002 0.0471 0.2667]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0.       0.000484 0.007457]; day cone diag/axis 1.0392
+ring  8: line min lam0 6.490 (gen1) gap/tick 0.19550; 3D min at q = [1.652 4.631 4.631], gap/tick 0.00000; principal speeds/tick [0.0001 0.1633 0.1633]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0. 0. 0.]; day cone diag/axis 1.1547
+ring  9: line min lam0 6.490 (gen1) gap/tick 0.19550; 3D min at q = [1.652 4.631 4.631], gap/tick 0.00000; principal speeds/tick [0.0001 0.1633 0.1633]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0. 0. 0.]; day cone diag/axis 1.1547
+ring 10: line min lam0 2.737 (gen1) gap/tick 0.02271; 3D min at q = [0.773 1.571 1.571], gap/tick 0.00000; principal speeds/tick [0.     0.0514 0.0698]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0.       0.       0.001672]; day cone diag/axis 1.1548
+ring 11: line min lam0 2.737 (gen1) gap/tick 0.02271; 3D min at q = [0.773 1.571 1.571], gap/tick 0.00000; principal speeds/tick [0.     0.0514 0.0698]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0.       0.       0.001672]; day cone diag/axis 1.1548
+ring 13: line min lam0 3.135 (gen2) gap/tick 0.15512; 3D min at q = [1.092 1.092 3.142], gap/tick 0.00000; principal speeds/tick [0.     0.1188 0.3194]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0. 0. 0.]; day cone diag/axis 1.2108
+ring 14: line min lam0 3.135 (gen2) gap/tick 0.15512; 3D min at q = [1.092 1.092 3.142], gap/tick 0.00000; principal speeds/tick [0.     0.1188 0.3194]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0. 0. 0.]; day cone diag/axis 1.2108
+ring 16: line min lam0 9.627 (xyz) gap/tick 0.08494; 3D min at q = [5.89  6.283 5.082], gap/tick 0.00000; principal speeds/tick [0.0004 0.0998 0.4818]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0. 0. 0.]; day cone diag/axis 1.1221
+ring 18: line min lam0 9.627 (xyz) gap/tick 0.08494; 3D min at q = [6.283 5.082 5.89 ], gap/tick 0.00000; principal speeds/tick [0.0004 0.0998 0.4818]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0. 0. 0.]; day cone diag/axis 1.1221
+ring 22: line min lam0 7.633 (gen1) gap/tick 0.49270; 3D min at q = [2.414 3.142 6.283], gap/tick 0.00000; principal speeds/tick [0.     0.3558 0.9346]; min gap/tick at 0.2,0.5,1.0 along the zero direction (re-minimised across): [0. 0. 0.]; day cone diag/axis 1.0000
+
+== 5. cos(omega) = cos(M) cos(Phi) tested band by band; Phi = phases of the all-gains-one walk S C (same theta), four branches, sign free; M scanned
+ring 8 L=5 dir x: 8 dispersing bands (range of cos omega > 0.01 over |q| in [0.05,0.6]; 12 flatter ones skipped); best-fit residual < 10% of that range for 0; of these with M = rest frequency (or pi minus it): 0; median best residual / range 0.557; median (residual with M := rest frequency) / range 1.112
+ring 8 L=5 dir xyz: 12 dispersing bands (range of cos omega > 0.01 over |q| in [0.05,0.6]; 8 flatter ones skipped); best-fit residual < 10% of that range for 0; of these with M = rest frequency (or pi minus it): 0; median best residual / range 0.459; median (residual with M := rest frequency) / range 0.942
+ring 0 L=15 dir x: 20 dispersing bands (range of cos omega > 0.01 over |q| in [0.05,0.6]; 40 flatter ones skipped); best-fit residual < 10% of that range for 0; of these with M = rest frequency (or pi minus it): 0; median best residual / range 0.956; median (residual with M := rest frequency) / range 1.442
+ring 0 L=15 dir xyz: 18 dispersing bands (range of cos omega > 0.01 over |q| in [0.05,0.6]; 42 flatter ones skipped); best-fit residual < 10% of that range for 0; of these with M = rest frequency (or pi minus it): 0; median best residual / range 0.470; median (residual with M := rest frequency) / range 0.945
+ring 22 L=2 dir x: 4 dispersing bands (range of cos omega > 0.01 over |q| in [0.05,0.6]; 4 flatter ones skipped); best-fit residual < 10% of that range for 0; of these with M = rest frequency (or pi minus it): 0; median best residual / range 0.431; median (residual with M := rest frequency) / range 0.847
+ring 22 L=2 dir xyz: 4 dispersing bands (range of cos omega > 0.01 over |q| in [0.05,0.6]; 4 flatter ones skipped); best-fit residual < 10% of that range for 0; of these with M = rest frequency (or pi minus it): 0; median best residual / range 0.326; median (residual with M := rest frequency) / range 0.326
+ring 22 cone per tick vs best plain-walk branch (M = 0), |q| in [0.05, 2] along x: max |cos omega - cos Phi_b| = 0.439
+ring 22 cone per tick vs best plain-walk branch (M = 0), |q| in [0.05, 2] along xy: max |cos omega - cos Phi_b| = 0.387
+ring 22 cone per tick vs best plain-walk branch (M = 0), |q| in [0.05, 2] along xyz: max |cos omega - cos Phi_b| = 0.115

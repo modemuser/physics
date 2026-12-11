@@ -1,0 +1,50 @@
+HAND CHECK OF ONE TICK
+f(1) all zero: True; max |f(2) - picture| 0.0e+00; max |f(3) - picture| 0.0e+00; P(3,c) = -0.007500 (-3w/4 = -0.007500); F(3,c) = 0.007500 (0.75w)
+
+R1
+R1 F: max residual over all cells, t=1..40: 5.4e-17
+R1 P (no half record): max |residual - (-w(t-1) at c, w t/8 at neighbours)| = 1.1e-16; t=39: at c -0.380000, at a neighbour 0.048750, elsewhere max 1.7e-18
+
+Static reference G (exact sum of 1-D binomials to t = 20000, plus tail)
+G(c) = 0.0069660 (Watson 1.3932039 x w/2 = 0.0069660)
+  G(2m,0,0) m=1: 1.4545e-03   far form w/(pi r) 1.5915e-03
+  G(2m,0,0) m=2: 7.7401e-04   far form w/(pi r) 7.9577e-04
+  G(2m,0,0) m=3: 5.2363e-04   far form w/(pi r) 5.3052e-04
+  G(2m,0,0) m=4: 3.9491e-04   far form w/(pi r) 3.9789e-04
+  G(2m,0,0) m=5: 3.1677e-04   far form w/(pi r) 3.1831e-04
+
+R2 (half A, even cells at even ticks)
+R2 m=1: F30 1.1804e-03 F32 1.7156e-03 F34 1.2052e-03; |F34-F30|/|F30| = 2.10%; |F32-F30|/G = 36.8%
+R2 m=2: F30 1.0036e-03 F32 5.5470e-04 F34 9.8397e-04; |F34-F30|/|F30| = 1.96%; |F32-F30|/G = 58.0%
+R2 m=3: F30 3.2035e-04 F32 7.1817e-04 F34 3.3699e-04; |F34-F30|/|F30| = 5.20%; |F32-F30|/G = 76.0%
+R2 m=4: F30 5.7965e-04 F32 2.1778e-04 F34 5.6507e-04; |F34-F30|/|F30| = 2.52%; |F32-F30|/G = 91.6%
+R2 m=5: F30 1.4618e-04 F32 4.8053e-04 F34 1.5921e-04; |F34-F30|/|F30| = 8.91%; |F32-F30|/G = 105.5%
+
+R3
+R3 m=1: G 1.4545e-03; A (32+34)/2 1.4604e-03 (+0.4%); B (31+33)/2 1.4542e-03 (-0.0%); tick 32 alone +17.9%
+R3 m=2: G 7.7401e-04; A (32+34)/2 7.6934e-04 (-0.6%); B (31+33)/2 7.7425e-04 (+0.0%); tick 32 alone -28.3%
+R3 m=3: G 5.2363e-04; A (32+34)/2 5.2758e-04 (+0.8%); B (31+33)/2 5.2342e-04 (-0.0%); tick 32 alone +37.2%
+R3 m=4: G 3.9491e-04; A (32+34)/2 3.9143e-04 (-0.9%); B (31+33)/2 3.9507e-04 (+0.0%); tick 32 alone -44.9%
+R3 m=5: G 3.1677e-04; A (32+34)/2 3.1987e-04 (+1.0%); B (31+33)/2 3.1661e-04 (-0.1%); tick 32 alone +51.7%
+   at c: F(t,c) t=0..12: 0.0000 0.0050 0.0100 0.0075 0.0050 0.0067 0.0084 0.0071 0.0058 0.0069 0.0080 0.0070 0.0061; mean of ticks 37..40 0.00697 (G(c) 0.00697)
+
+R4
+R4 L1 ticks 20..40: phi step 4.0842e-05, beta step -3.9851e-05, predicted +-3.9771e-05 (phi +2.7%, beta +0.2%)
+R4 L1 ticks 21..39: phi step 3.9934e-05, beta step -4.2498e-05, predicted +-3.9771e-05 (phi +0.4%, beta +6.9%)
+   L1 identity phi(t)+beta(t+1)-P(out,t)/4: 5.4e-20; sum over t=20..40: min 1.0603e-04 max 1.2547e-04 (change 2.3% of |phi(40)| = 8.5221e-04); phi(20) 4.4379e-04
+   L1 phi t=20..40: 4.44e-04 4.74e-04 5.05e-04 5.16e-04 5.28e-04 5.54e-04 5.81e-04 5.95e-04 6.10e-04 6.34e-04 6.58e-04 6.75e-04 6.91e-04 7.14e-04 7.36e-04 7.54e-04 7.72e-04 7.93e-04 8.15e-04 8.34e-04 8.52e-04
+R4 L2 ticks 20..40: phi step 4.2092e-05, beta step -4.1301e-05, predicted +-4.2247e-05 (phi -0.4%, beta -2.2%)
+R4 L2 ticks 21..39: phi step 5.0282e-05, beta step -4.2139e-05, predicted +-4.2247e-05 (phi +19.0%, beta -0.3%)
+   L2 identity phi(t)+beta(t+1)-P(out,t)/4: 5.4e-20; sum over t=20..40: min 1.3490e-04 max 1.6532e-04 (change 3.3% of |phi(40)| = 9.2113e-04); phi(20) 5.0021e-04
+   L2 phi t=20..40: 5.00e-04 4.74e-04 5.39e-04 6.04e-04 5.84e-04 5.65e-04 6.24e-04 6.83e-04 6.68e-04 6.54e-04 7.08e-04 7.63e-04 7.52e-04 7.42e-04 7.93e-04 8.44e-04 8.37e-04 8.29e-04 8.78e-04 9.26e-04 9.21e-04
+
+R5
+R5 max relative error t=2..41: 2.2e-16; sum P(40) 7.800000 (w 40 39/2 = 7.800000); sum F(40) 8.000000 (w 40^2/2 = 8.000000)
+
+R6
+R6 largest |F| ticks 0..40: 0.010000 at tick 2, cell [24, 24, 24] (c = (np.int64(24), np.int64(24), np.int64(24))); largest over ticks 3..40 0.008437, over 5..40 0.008437 (0.844 w); at c over 5..40: min 0.00578 max 0.00844
+
+CONTROL: box 80 against box 48 on the cells read in R2-R4
+max |difference| on those cells' links, ticks 20..41: 4.1e-05
+first tick with any difference per cell (None = never up to 41): {(2, 0, 0): None, (4, 0, 0): None, (6, 0, 0): None, (8, 0, 0): 41, (10, 0, 0): 39, (3, 3, 3): None, (4, 4, 4): None, (5, 1, 1): None}
+max |difference| on the ticks actually read (R2, R3: ticks 30..34; R4: ticks 20..41 on L1, L2): 0.0e+00

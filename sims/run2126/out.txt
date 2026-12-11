@@ -1,0 +1,8 @@
+c=2.0   q=1.0: ratio to GR 1.4326
+c=1.0   q=1.0: ratio to GR 1.4902
+c=5.0   q=1.0: ratio to GR 1.2621
+c=0.0   q=1.0: ratio to GR 1.5483
+c=10.0  q=0.25: ratio to GR 1.0027
+c=12.0  q=1.0: ratio to GR 0.8782
+c=10.0  q=1.0: ratio to GR 0.9860
+c=8.0   q=1.0: ratio to GR 1.0953

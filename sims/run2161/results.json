@@ -1,0 +1,613 @@
+{
+ "0 five places (ring of the tick), six joiners, two sets of eight exchanged by the tick": {
+  "ok": true,
+  "detail": ""
+ },
+ "1 nine pixels 0, h_1..h_8 mutually adjacent: every difference of two is a root (|p_i - p_j|^2 = 2)": {
+  "ok": true,
+  "detail": ""
+ },
+ "1 maximal: no root has product +1 with all eight (no tenth pixel adjacent to all nine)": {
+  "ok": true,
+  "detail": ""
+ },
+ "1 s/3 is a lattice vector, |s|^2 = 72, centre s/9 has squared distance 8/9 from each pixel (not a lattice point)": {
+  "ok": true,
+  "detail": ""
+ },
+ "1 RULE: every root is one of the 72 directed edges p_j - p_i or one of the 84 triples with a sign, +-(p_i + p_j + p_k - s/3): 72 + 168 = 240, each once": {
+  "ok": true,
+  "detail": ""
+ },
+ "1 -(triple) = (sum of the six other pixels) - 2 s/3: a signed triple is a triple (fills three) or its complementary six (fills six)": {
+  "ok": true,
+  "detail": ""
+ },
+ "1 grade over the eight places in simplex words: +-3 edge out of / into the origin pixel, 0 edge not at the origin (mover), +-1 triple without the origin, -+2 triple with the origin": {
+  "ok": true,
+  "detail": "{-3: 8, -2: 28, -1: 56, 0: 56, 1: 56, 2: 28, 3: 8}"
+ },
+ "1 <a, v_i>: an edge i->j has -1 at i, +1 at j, 0 else; a + triple has 2/3 on its three, -1/3 on the six; no pixel is special": {
+  "ok": true,
+  "detail": ""
+ },
+ "1 the nine are alike: x -> s_h(x) + h (a Weyl reflection and a lattice translation) swaps the origin with the pixel h and fixes the other seven; reflections in movers swap two places: S9 = W(A8) about the centre s/9": {
+  "ok": true,
+  "detail": ""
+ },
+ "1 the 72 edges are closed under the bracket and span a sublattice of index 3 (det of the eight places = 9 = 3^2)": {
+  "ok": true,
+  "detail": "det of the eight places in simple-root coordinates = -3"
+ },
+ "2 oscillator numbers: the roots carried by ANY n+1 of the nine pixels = (n+1) n directed edges + 2 C(n+1,3) signed triangles = 2 C(n+2,3)": {
+  "ok": true,
+  "detail": ""
+ },
+ "2 spin-orbit series: the same n+1 pixels with ONE of them chosen: the 2n edges at it + all 2 C(n+1,3) signed triangles = n(n^2+5)/3, for every choice of the pixel": {
+  "ok": true,
+  "detail": ""
+ },
+ "2 chronons (root with its opposite): 36 undirected edges + 84 triangles = 120 = C(10,3) = the triples of ten points (nine pixels and one more, the edge {i,j} read as {i,j,X})": {
+  "ok": true,
+  "detail": ""
+ },
+ "2 not one kind of sign: the reflection swapping pixels i, j reverses the edge i->j but keeps the triple {i,j,k} (so no symmetry treats edges as triples through a tenth point)": {
+  "ok": true,
+  "detail": ""
+ },
+ "2 no element of order 21 met (S10 and A10 have one: a 7-cycle with a 3-cycle); by hand it cannot exist (lab notes)": {
+  "ok": true,
+  "detail": ""
+ },
+ "2 240 = sum_{n=1..8} n(n+1): the pixel added to n pixels brings 2n edges and 2 C(n,2) triangles": {
+  "ok": true,
+  "detail": ""
+ },
+ "3 W fixes the origin pixel and carries simplex S_a onto S_b; they share six pixels (the origin and the five), a 5-simplex": {
+  "ok": true,
+  "detail": ""
+ },
+ "3 two ticks keep S_a: on its nine pixels a 5-cycle, a 3-cycle and the fixed origin (order 15)": {
+  "ok": true,
+  "detail": "[3, 3, 3, 5, 5, 5, 5, 5]"
+ },
+ "3 a hop: a place pixel moves by a mover (W h - h is a root: to an ADJACENT pixel); an added pixel moves by a vector of norm 4 (to a pixel two apart, not adjacent)": {
+  "ok": true,
+  "detail": "{('added', 0): 6, ('place', 1): 5}"
+ },
+ "3 17,280 nine-pixel simplices contain a given pixel; no ten mutually adjacent pixels": {
+  "ok": true,
+  "detail": ""
+ },
+ "3 the tick fixes no simplex; exactly 4 lie in orbits of length 2: S_a, S_b and their opposites": {
+  "ok": true,
+  "detail": "4"
+ },
+ "3 affine tick A x = W x + theta: A^30 0 = -(sum of the five places) (CRY-1835), |b|^2 = 30": {
+  "ok": true,
+  "detail": "(3, 6, 8, 15, 10, 6, 3, 1)"
+ },
+ "3 the origin pixel hops by ONE ROOT a tick: A^(t+1) 0 - A^t 0 = W^t theta (30 roots, the ring of theta)": {
+  "ok": true,
+  "detail": "theta named on S_a: ('tri', -1, (1, 6, 7)); <theta, places of S_a> = [-1, 0, 0, 0, 0, -1, -1, 0]"
+ },
+ "affine_day": {
+  "distinct_pixels": 246,
+  "consecutive_shared": {
+   "0": 30
+  },
+  "two_apart": {
+   "0": 29
+  },
+  "any_pair": {
+   "0": 411,
+   "1": 24
+  }
+ },
+ "3 A^30 S_a = S_a + b (the simplex comes back a day later, moved by b)": {
+  "ok": true,
+  "detail": ""
+ },
+ "4 x~y by a, y~z by b: x~z iff <a,b> = -1 (a + b a root), all pairs of roots": {
+  "ok": true,
+  "detail": ""
+ },
+ "4 closed threes: 2240 unordered triples of roots summing to zero; triangles of pixels at one pixel 6720 = 240 x 56 / 2; on one edge 56; per pixel of the raster 6720/3 = 2240": {
+  "ok": true,
+  "detail": ""
+ },
+ "cliques": {
+  "2": 240,
+  "3": 6720,
+  "4": 60480,
+  "5": 241920,
+  "6": 483840,
+  "7": 483840,
+  "8": 207360,
+  "9": 17280
+ },
+ "ext_1": {
+  "56": 240
+ },
+ "ext_2": {
+  "27": 6720
+ },
+ "ext_3": {
+  "16": 60480
+ },
+ "ext_4": {
+  "10": 241920
+ },
+ "ext_5": {
+  "6": 60000
+ },
+ "ext_6": {
+  "3": 60000
+ },
+ "ext_7": {
+  "1": 138240,
+  "0": 69120
+ },
+ "ext_8": {
+  "0": 17280
+ },
+ "4 eight mutually adjacent pixels: 138,240 at a pixel lie in exactly one nine-simplex, 69,120 in none (maximal: the raster is not only simplices)": {
+  "ok": true,
+  "detail": "{1: 138240, 0: 69120}"
+ },
+ "orbits_1": [
+  240
+ ],
+ "orbits_2": [
+  6720
+ ],
+ "orbits_3": [
+  60480
+ ],
+ "orbits_4": [
+  241920
+ ],
+ "orbits_8": [
+  17280
+ ],
+ "orbits_7": [
+  69120,
+  138240
+ ],
+ "4 all nine-simplices at a pixel are one orbit of E8's Weyl group (stabiliser 8! = S8; with the translations S9)": {
+  "ok": true,
+  "detail": ""
+ },
+ "4 960 systems A8 in E8; each gives 18 simplices at a pixel (9 choices of the origin, 2 signs): 17,280 = 960 x 18; 576 on an edge; 1920 per pixel of the raster": {
+  "ok": true,
+  "detail": ""
+ },
+ "sign Frenkel-Kac, standard order": {
+  "cyclic": true,
+  "anti": true,
+  "rev": {
+   "-1": 13440
+  },
+  "tet": {
+   "1": 181440
+  },
+  "jac": {
+   "0": 181440
+  },
+  "ord": {
+   "1": 60480
+  }
+ },
+ "sign Frenkel-Kac, order [5, 0, 3, 1, 4, 7, 6, 2]": {
+  "cyclic": true,
+  "anti": true,
+  "rev": {
+   "-1": 13440
+  },
+  "tet": {
+   "1": 181440
+  },
+  "jac": {
+   "0": 181440
+  },
+  "ord": {
+   "1": 60480
+  }
+ },
+ "sign Frenkel-Kac, order [1, 6, 4, 3, 7, 2, 5, 0]": {
+  "cyclic": true,
+  "anti": true,
+  "rev": {
+   "-1": 13440
+  },
+  "tet": {
+   "1": 181440
+  },
+  "jac": {
+   "0": 181440
+  },
+  "ord": {
+   "1": 60480
+  }
+ },
+ "sign Frenkel-Kac, order [2, 1, 3, 5, 7, 0, 6, 4]": {
+  "cyclic": true,
+  "anti": true,
+  "rev": {
+   "-1": 13440
+  },
+  "tet": {
+   "1": 181440
+  },
+  "jac": {
+   "0": 181440
+  },
+  "ord": {
+   "1": 60480
+  }
+ },
+ "sign Chevalley normalisation ([e_a, e_-a] = +h_a)": {
+  "cyclic": true,
+  "anti": true,
+  "rev": {
+   "1": 13440
+  },
+  "tet": {
+   "1": 181440
+  },
+  "jac": {
+   "0": 181440
+  },
+  "ord": {
+   "1": 60480
+  }
+ },
+ "sign arbitrary rephasing 0": {
+  "cyclic": false,
+  "anti": true,
+  "rev": {
+   "1": 6624,
+   "-1": 6816
+  },
+  "tet": {
+   "-1": 91200,
+   "1": 90240
+  },
+  "jac": {
+   "2": 45600,
+   "-2": 45600,
+   "0": 90240
+  },
+  "ord": {
+   "1": 60480
+  }
+ },
+ "sign arbitrary rephasing 1": {
+  "cyclic": false,
+  "anti": true,
+  "rev": {
+   "1": 6648,
+   "-1": 6792
+  },
+  "tet": {
+   "1": 92832,
+   "-1": 88608
+  },
+  "jac": {
+   "0": 92832,
+   "-2": 44304,
+   "2": 44304
+  },
+  "ord": {
+   "1": 60480
+  }
+ },
+ "sign arbitrary rephasing 2": {
+  "cyclic": false,
+  "anti": true,
+  "rev": {
+   "-1": 6744,
+   "1": 6696
+  },
+  "tet": {
+   "1": 90144,
+   "-1": 91296
+  },
+  "jac": {
+   "0": 90144,
+   "-2": 45648,
+   "2": 45648
+  },
+  "ord": {
+   "1": 60480
+  }
+ },
+ "4 corners in a fixed order, f(x<y<z) = N(y-x, z-y): the product of the four face signs of every tetrahedron of pixels is +1 in ALL eight conventions, arbitrary rephasings included (60,480 tetrahedra at a pixel): Jacobi, N_ab N_(a+b,c) = N_bc N_(a,b+c) when a + c is no root": {
+  "ok": true,
+  "detail": ""
+ },
+ "4 with [e_a, e_-a] normalised alike for all roots (Frenkel-Kac in four orders, Chevalley): the sign N(a,b) of a triangle is the same from each corner, and round every tetrahedron the product of the four face signs is +1, N_ab N_cd + N_bc N_ad = 0 (181,440 closed paths)": {
+  "ok": true,
+  "detail": ""
+ },
+ "4 orientation: Frenkel-Kac: the reversed triangle has the opposite sign (an oriented sign); Chevalley's normalisation: the same sign (a sign of the bare triangle, a Z/2 cocycle on the raster's tetrahedra)": {
+  "ok": true,
+  "detail": ""
+ },
+ "octahedra": {
+  "Frenkel-Kac, standard order": {
+   "1": 6000
+  },
+  "Frenkel-Kac, order [5, 0, 3, 1, 4, 7, 6, 2]": {
+   "1": 6000
+  },
+  "Frenkel-Kac, order [1, 6, 4, 3, 7, 2, 5, 0]": {
+   "1": 6000
+  },
+  "Frenkel-Kac, order [2, 1, 3, 5, 7, 0, 6, 4]": {
+   "1": 6000
+  },
+  "Chevalley normalisation ([e_a, e_-a] = +h_a)": {
+   "1": 6000
+  },
+  "arbitrary rephasing 0": {
+   "1": 6000
+  },
+  "arbitrary rephasing 1": {
+   "1": 6000
+  },
+  "arbitrary rephasing 2": {
+   "1": 6000
+  }
+ },
+ "4b 30 closed fours on the five places (CRY-1873)": {
+  "ok": true,
+  "detail": ""
+ },
+ "4b a closed four in pixels: four pixels, each adjacent to both ends 0 and h of one edge, two apart from each other: a regular tetrahedron of side 2 about the edge's midpoint, at right angles to the edge": {
+  "ok": true,
+  "detail": ""
+ },
+ "fours_on_an_edge": 630,
+ "4b the neutral legs n, -n~, n', -n~' of a closed four are a closed path round a tetrahedron of pixels (n + n' is no root); [[e_n, e_-n~], e_n'] = [e_n, [e_-n~, e_n']] on all 30 in ALL conventions (Jacobi): the two orders of joining give one and the same element": {
+  "ok": true,
+  "detail": ""
+ },
+ "4b in the normalised conventions N_ab N_cd N_bc N_ad = -1 on all 30": {
+  "ok": true,
+  "detail": ""
+ },
+ "4b under the invariant exchange sum_x e_x (x) e_-x / K(e_x, e_-x), e_n (x) e_n' goes to A e_n~ (x) e_n~' + B e_n~' (x) e_n~ with A = B on all 30 in every convention: the two re-pairings ADD on the symmetric pair and cancel on the antisymmetric one": {
+  "ok": true,
+  "detail": ""
+ },
+ "four": {
+  "jacobi": {
+   "Frenkel-Kac, standard order": {
+    "-1": 30
+   },
+   "Frenkel-Kac, order [5, 0, 3, 1, 4, 7, 6, 2]": {
+    "-1": 30
+   },
+   "Frenkel-Kac, order [1, 6, 4, 3, 7, 2, 5, 0]": {
+    "-1": 30
+   },
+   "Frenkel-Kac, order [2, 1, 3, 5, 7, 0, 6, 4]": {
+    "-1": 30
+   },
+   "Chevalley normalisation ([e_a, e_-a] = +h_a)": {
+    "-1": 30
+   },
+   "arbitrary rephasing 0": {
+    "1": 16,
+    "-1": 14
+   },
+   "arbitrary rephasing 1": {
+    "1": 14,
+    "-1": 16
+   },
+   "arbitrary rephasing 2": {
+    "1": 6,
+    "-1": 24
+   }
+  },
+  "jacobi_invariant": {
+   "Frenkel-Kac, standard order": {
+    "1": 30
+   },
+   "Frenkel-Kac, order [5, 0, 3, 1, 4, 7, 6, 2]": {
+    "1": 30
+   },
+   "Frenkel-Kac, order [1, 6, 4, 3, 7, 2, 5, 0]": {
+    "1": 30
+   },
+   "Frenkel-Kac, order [2, 1, 3, 5, 7, 0, 6, 4]": {
+    "1": 30
+   },
+   "Chevalley normalisation ([e_a, e_-a] = +h_a)": {
+    "1": 30
+   },
+   "arbitrary rephasing 0": {
+    "1": 30
+   },
+   "arbitrary rephasing 1": {
+    "1": 30
+   },
+   "arbitrary rephasing 2": {
+    "1": 30
+   }
+  },
+  "omega": {
+   "Frenkel-Kac, standard order": {
+    "1": 30
+   },
+   "Frenkel-Kac, order [5, 0, 3, 1, 4, 7, 6, 2]": {
+    "1": 30
+   },
+   "Frenkel-Kac, order [1, 6, 4, 3, 7, 2, 5, 0]": {
+    "1": 30
+   },
+   "Frenkel-Kac, order [2, 1, 3, 5, 7, 0, 6, 4]": {
+    "1": 30
+   },
+   "Chevalley normalisation ([e_a, e_-a] = +h_a)": {
+    "1": 30
+   },
+   "arbitrary rephasing 0": {
+    "1": 30
+   },
+   "arbitrary rephasing 1": {
+    "1": 30
+   },
+   "arbitrary rephasing 2": {
+    "1": 30
+   }
+  },
+  "massprod": {
+   "Frenkel-Kac, standard order": {
+    "1": 18,
+    "-1": 12
+   },
+   "Frenkel-Kac, order [5, 0, 3, 1, 4, 7, 6, 2]": {
+    "1": 18,
+    "-1": 12
+   },
+   "Frenkel-Kac, order [1, 6, 4, 3, 7, 2, 5, 0]": {
+    "1": 18,
+    "-1": 12
+   },
+   "Frenkel-Kac, order [2, 1, 3, 5, 7, 0, 6, 4]": {
+    "-1": 24,
+    "1": 6
+   },
+   "Chevalley normalisation ([e_a, e_-a] = +h_a)": {
+    "-1": 18,
+    "1": 12
+   },
+   "arbitrary rephasing 0": {
+    "1": 16,
+    "-1": 14
+   },
+   "arbitrary rephasing 1": {
+    "-1": 22,
+    "1": 8
+   },
+   "arbitrary rephasing 2": {
+    "-1": 22,
+    "1": 8
+   }
+  }
+ },
+ "5 Y and T3 of the tick's frame are linear on the lattice: Y(x) = <x, sum of five>/den, T3(x) = +-<x, c>/2 with c the changer": {
+  "ok": true,
+  "detail": "((1, 6), [1])"
+ },
+ "centre_charges_S_a": [
+  [
+   "-5/6",
+   "1/6",
+   "-2/3"
+  ],
+  [
+   "1/6",
+   "1/6",
+   "1/3"
+  ],
+  [
+   "1/6",
+   "1/6",
+   "1/3"
+  ],
+  [
+   "1/6",
+   "1/6",
+   "1/3"
+  ],
+  [
+   "1/6",
+   "1/6",
+   "1/3"
+  ],
+  [
+   "1/6",
+   "1/6",
+   "1/3"
+  ],
+  [
+   "0",
+   "-1/3",
+   "-1/3"
+  ],
+  [
+   "0",
+   "-1/3",
+   "-1/3"
+  ],
+  [
+   "0",
+   "-1/3",
+   "-1/3"
+  ]
+ ],
+ "centre_charges_S_b": [
+  [
+   "-5/6",
+   "-1/6",
+   "-1"
+  ],
+  [
+   "1/6",
+   "-1/6",
+   "0"
+  ],
+  [
+   "1/6",
+   "-1/6",
+   "0"
+  ],
+  [
+   "1/6",
+   "-1/6",
+   "0"
+  ],
+  [
+   "1/6",
+   "-1/6",
+   "0"
+  ],
+  [
+   "1/6",
+   "-1/6",
+   "0"
+  ],
+  [
+   "0",
+   "1/3",
+   "1/3"
+  ],
+  [
+   "0",
+   "1/3",
+   "1/3"
+  ],
+  [
+   "0",
+   "1/3",
+   "1/3"
+  ]
+ ],
+ "5 with the changer c the nine pixels of the tick's simplex split 6 + 3 by the parity of <p, c> (origin and five even, the added three odd)": {
+  "ok": true,
+  "detail": ""
+ },
+ "5 every one of the 256 assignments of a parity to the eight places is <., v> mod 2 for a lattice vector v: any split Z + N of the nine can be had; none is forced": {
+  "ok": true,
+  "detail": ""
+ },
+ "root_parity_splits": {
+  "3": 112,
+  "6": 56,
+  "7": 16,
+  "2": 56
+ }
+}

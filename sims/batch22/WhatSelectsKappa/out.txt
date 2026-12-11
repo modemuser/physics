@@ -1,0 +1,6 @@
+=== T8: WhatSelectsKappa (Queue Wait Gradient Across Three Profiles) ===
+1_Linear_Rindler (kappa=0.08)            | N=0.8000 | k_q=0.08000 (k_H=0.0800) | T_uncal/T_q=1.8929 | Ctrl=1.3303 | T_cal/T_q=1.42291
+2_Schwarzschild_TwoRules (M=3.125)       | N=0.0400 | k_q=0.07974 (k_H=0.0800) | T_uncal/T_q=1.4349 | Ctrl=1.3804 | T_cal/T_q=1.03947
+2_Schwarzschild_TwoRules (M=3.125, s=4)  | N=0.3004 | k_q=0.06622 (k_H=0.0800) | T_uncal/T_q=1.5286 | Ctrl=1.3297 | T_cal/T_q=1.14964
+3_Tanh (kappa=0.08, s=1)                 | N=0.0798 | k_q=0.07949 (k_H=0.0800) | T_uncal/T_q=1.4105 | Ctrl=1.3296 | T_cal/T_q=1.06086
+3_Tanh (kappa=0.08, s=6)                 | N=0.4462 | k_q=0.06407 (k_H=0.0800) | T_uncal/T_q=1.6931 | Ctrl=1.3298 | T_cal/T_q=1.27321

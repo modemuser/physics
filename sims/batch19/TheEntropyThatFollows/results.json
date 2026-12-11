@@ -1,0 +1,56 @@
+{
+  "table": [
+    {
+      "name": "1-place shell, longitudinal BCC, one side",
+      "c": 0.4330127018922193,
+      "a_eq": 1.3160740129524924,
+      "passes": false
+    },
+    {
+      "name": "Crossing links, 1 place/link",
+      "c": 0.21650635094610965,
+      "a_eq": 0.9306048591020996,
+      "passes": false
+    },
+    {
+      "name": "1-place shell, longitudinal, both sides",
+      "c": 0.8660254037844386,
+      "a_eq": 1.8612097182041991,
+      "passes": false
+    },
+    {
+      "name": "1-place shell, transverse psi^2 (c*4)",
+      "c": 1.7320508075688772,
+      "a_eq": 2.6321480259049848,
+      "passes": true
+    },
+    {
+      "name": "1-place shell, transverse psi^4 (c*16)",
+      "c": 6.928203230275509,
+      "a_eq": 5.2642960518099695,
+      "passes": true
+    },
+    {
+      "name": "1-cube shell (B = 4M/a), one side",
+      "c": 0.5,
+      "a_eq": 1.4142135623730951,
+      "passes": false
+    },
+    {
+      "name": "1-cube shell (B = 4M/a), both sides",
+      "c": 1.0,
+      "a_eq": 2.0,
+      "passes": false
+    },
+    {
+      "name": "1-cube shell + transverse psi^2 (c*4)",
+      "c": 2.0,
+      "a_eq": 2.8284271247461903,
+      "passes": true
+    }
+  ],
+  "n_places_min": 3.0197549501110736,
+  "B_over_M_lP": 0.6687926524494354,
+  "B_bits": 3.0197549501110736,
+  "B_arr": 20.486270910636897
+}

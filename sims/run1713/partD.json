@@ -1,0 +1,247 @@
+{
+ "9": {
+  "q": {
+   "singlet": 0.10833333333333336,
+   "doublet": [
+    0.4,
+    0.6666666666666666
+   ],
+   "block": [
+    0.09020520820701824,
+    0.4118252888794497,
+    0.6729695029135319
+   ],
+   "kernel": [
+    7.968329481879914e-17,
+    0.4,
+    0.6666666666666667
+   ]
+  },
+  "R": {
+   "block max/min (mass)": 7.460428464053728,
+   "block max/min (amp^2)": 55.65799286726307,
+   "block max/mid (mass)": 1.6341140796492584,
+   "block max/mid (amp^2)": 2.670328825307943,
+   "block mid/min (mass)": 4.565426953334258,
+   "block mid/min (amp^2)": 20.843123266230926,
+   "kernel max/min (mass)": null,
+   "kernel max/min (amp^2)": null,
+   "kernel max/mid (mass)": 1.6666666666666667,
+   "kernel max/mid (amp^2)": 2.777777777777778,
+   "kernel mid/min (mass)": null,
+   "kernel mid/min (amp^2)": null,
+   "doublet max/min (mass)": 1.6666666666666665,
+   "doublet max/min (amp^2)": 2.7777777777777772
+  }
+ },
+ "13": {
+  "q": {
+   "singlet": 0.38095238095238104,
+   "doublet": [
+    0.19047619047619047,
+    0.2857142857142857
+   ],
+   "block": [
+    0.18469903125906462,
+    0.2857142857142857,
+    0.3867295401695068
+   ],
+   "kernel": [
+    -7.601139033618923e-17,
+    0.1904761904761905,
+    0.2857142857142857
+   ]
+  },
+  "R": {
+   "block max/min (mass)": 2.0938363213560547,
+   "block max/min (amp^2)": 4.3841505406298555,
+   "block max/mid (mass)": 1.3535533905932737,
+   "block max/mid (amp^2)": 1.8321067811865475,
+   "block mid/min (mass)": 1.5469181606780273,
+   "block mid/min (amp^2)": 2.392955795835491,
+   "kernel max/min (mass)": null,
+   "kernel max/min (amp^2)": null,
+   "kernel max/mid (mass)": 1.4999999999999998,
+   "kernel max/mid (amp^2)": 2.2499999999999996,
+   "kernel mid/min (mass)": null,
+   "kernel mid/min (amp^2)": null,
+   "doublet max/min (mass)": 1.5,
+   "doublet max/min (amp^2)": 2.25
+  }
+ },
+ "18": {
+  "q": {
+   "singlet": 0.22916666666666674,
+   "doublet": [
+    -3.6500633929153817e-34,
+    0.2564102564102565
+   ],
+   "block": [
+    -4.9112816054141426e-17,
+    0.2163461538461538,
+    0.2692307692307692
+   ],
+   "kernel": [
+    2.985593573371706e-18,
+    5.400780063092251e-17,
+    0.2564102564102565
+   ]
+  },
+  "R": {
+   "block max/min (mass)": null,
+   "block max/min (amp^2)": null,
+   "block max/mid (mass)": 1.2444444444444447,
+   "block max/mid (amp^2)": 1.5486419753086427,
+   "block mid/min (mass)": null,
+   "block mid/min (amp^2)": null,
+   "kernel max/min (mass)": null,
+   "kernel max/min (amp^2)": null,
+   "kernel max/mid (mass)": null,
+   "kernel max/mid (amp^2)": null,
+   "kernel mid/min (mass)": null,
+   "kernel mid/min (amp^2)": null,
+   "doublet max/min (mass)": null,
+   "doublet max/min (amp^2)": null
+  }
+ },
+ "25": {
+  "q": {
+   "singlet": 0.13622526636225268,
+   "doublet": [
+    -7.435283574354171e-18,
+    0.2678843226788432
+   ],
+   "block": [
+    -3.015627214950021e-17,
+    0.08671278972749076,
+    0.317396799313605
+   ],
+   "kernel": [
+    1.3519728843178979e-17,
+    3.7272655015506284e-17,
+    0.26788432267884316
+   ]
+  },
+  "R": {
+   "block max/min (mass)": null,
+   "block max/min (amp^2)": null,
+   "block max/mid (mass)": 3.6603227771944225,
+   "block max/mid (amp^2)": 13.39796283324829,
+   "block mid/min (mass)": null,
+   "block mid/min (amp^2)": null,
+   "kernel max/min (mass)": null,
+   "kernel max/min (amp^2)": null,
+   "kernel max/mid (mass)": null,
+   "kernel max/mid (amp^2)": null,
+   "kernel mid/min (mass)": null,
+   "kernel mid/min (amp^2)": null,
+   "doublet max/min (mass)": null,
+   "doublet max/min (amp^2)": null
+  }
+ },
+ "38": {
+  "q": {
+   "singlet": 0.014075589323982098,
+   "doublet": [
+    0.1829339567504383,
+    0.24060003896356913
+   ],
+   "block": [
+    0.013960959895488416,
+    0.18293395675043836,
+    0.24071466839206268
+   ],
+   "kernel": [
+    1.2217001053034992e-17,
+    0.18293395675043836,
+    0.24060003896356907
+   ]
+  },
+  "R": {
+   "block max/min (mass)": 17.241985522059363,
+   "block max/min (amp^2)": 297.28606474290467,
+   "block max/mid (mass)": 1.3158555834467067,
+   "block max/mid (amp^2)": 1.731475916487873,
+   "block mid/min (mass)": 13.103250644646202,
+   "block mid/min (amp^2)": 171.6951774564211,
+   "kernel max/min (mass)": null,
+   "kernel max/min (amp^2)": null,
+   "kernel max/mid (mass)": 1.3152289669861554,
+   "kernel max/mid (amp^2)": 1.7298272355994695,
+   "kernel mid/min (mass)": null,
+   "kernel mid/min (amp^2)": null,
+   "doublet max/min (mass)": 1.315228966986156,
+   "doublet max/min (amp^2)": 1.7298272355994713
+  }
+ },
+ "par": {
+  "q": {
+   "singlet": 0.051136363636363646,
+   "doublet": [
+    -8.854726731621611e-35,
+    2.0110259712811596e-37
+   ],
+   "block": [
+    1.6865049357114667e-18,
+    6.506965032663241e-18,
+    0.051136363636363646
+   ],
+   "kernel": [
+    -1.182599222390744e-17,
+    -7.995642099714888e-19,
+    1.9048451654115914e-18
+   ]
+  },
+  "R": {
+   "block max/min (mass)": null,
+   "block max/min (amp^2)": null,
+   "block max/mid (mass)": null,
+   "block max/mid (amp^2)": null,
+   "block mid/min (mass)": null,
+   "block mid/min (amp^2)": null,
+   "kernel max/min (mass)": null,
+   "kernel max/min (amp^2)": null,
+   "kernel max/mid (mass)": null,
+   "kernel max/mid (amp^2)": null,
+   "kernel mid/min (mass)": null,
+   "kernel mid/min (amp^2)": null,
+   "doublet max/min (mass)": null,
+   "doublet max/min (amp^2)": null
+  }
+ },
+ "E61": {
+  "q": {
+   "singlet": 0.1218699248322404,
+   "doublet": [
+    0.06299212598425198,
+    0.17755337569919716
+   ],
+   "block": [
+    0.06299212598425197,
+    0.10056191306251032,
+    0.19886138746892718
+   ],
+   "kernel": [
+    -3.436771159285261e-18,
+    0.06299212598425194,
+    0.17755337569919719
+   ]
+  },
+  "R": {
+   "block max/min (mass)": 3.156924526069219,
+   "block max/min (amp^2)": 9.966172463297362,
+   "block max/mid (mass)": 1.9775020324574861,
+   "block max/mid (amp^2)": 3.9105142883734887,
+   "block mid/min (mass)": 1.5964203698673514,
+   "block mid/min (amp^2)": 2.548557997327411,
+   "kernel max/min (mass)": null,
+   "kernel max/min (amp^2)": null,
+   "kernel max/mid (mass)": 2.8186598392247566,
+   "kernel max/mid (amp^2)": 7.944843289258531,
+   "kernel mid/min (mass)": null,
+   "kernel mid/min (amp^2)": null,
+   "doublet max/min (mass)": 2.8186598392247544,
+   "doublet max/min (amp^2)": 7.944843289258518
+  }
+ }
+}

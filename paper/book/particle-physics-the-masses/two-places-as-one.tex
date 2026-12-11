@@ -1,0 +1,80 @@
+\section{Identifying two places by a mirror}\label{two-places-as-one}
+
+The up type gets no term of a generation with itself from amounts on roots. It gets one when two places are identified. The mirror of two places is the reflection in the mover between them; the lift is that reflection carried from the roots to the root vectors, $n = \exp(e)\exp(-f)\exp(e)$ for the mover's root vectors $e, f$, and a sector is an eigenspace of the lift on the two tens it exchanges, with value $+\mathrm{i}$ or $-\mathrm{i}$. The lift has order four,
+
+\[n\,Q_i = -Q_j, \qquad n\,Q_j = Q_i, \qquad n^2 = -1 ,\]
+
+with values $\pm\mathrm{i}$ on the two tens and no state left as it was, and it fixes the neutral root on the pair. The amount on that root then joins the quark doublet's sector $+\mathrm{i}$ with the right-handed up quark's sector $-\mathrm{i}$: a term of a generation with itself, of rank one. This is computed exactly; it is not Lean.
+
+With two mirrors, $1\sim2$ and $3\sim4$, five places leave three generations with three different masses of each type,
+
+\[\text{up } (a,\ b,\ 0), \qquad \text{down and lepton } \big(b,\ a,\ \sqrt{a^2+b^2}\big), \qquad m_u^2 + m_d^2 = a^2 + b^2 \ \text{ in each.}\]
+
+The tick's ring of five and the turn of three split nothing. Equal sectors for the doublet and the up quark give a table of rank 0, opposite sectors rank 3, on all ten pairs of places and four choices of sign (computed exactly). The two opposite choices are complex conjugates of one another and give the same masses, so between them there is nothing to choose; that last step is an argument of three lines, not a computation.
+
+But the heavy up type sits with the light down type, which is crossed against what is measured. No ratio is forced, since $a$ and $b$ stay free, and that one sector is kept at all is chosen by hand. So identification by a mirror is a frame for a hierarchy, not its source.
+
+This is the identification of two weights by which the published models get the top quark's term, found here inside the algebra; theirs is a permutation of order two, and the lift of order four we have not found there.
+
+\paragraph{The lift}
+A lifted reflection used as a change of basis changes no spectrum: identifying two places matters only as a projection onto a sector. For the mirror of places $i, j$ (computed exactly, four choices of the bracket's signs agreeing) \mk{CRY-1632}:
+
+\begin{itemize}
+\item $n^2 = -1$ on the tens at $i$ and $j$, with eigenvalues $+\mathrm{i}$ and $-\mathrm{i}$ and no invariant state;
+\item $n$ fixes the vector of the neutral lepton-doublet root on $\{i, j\}$ and of its opposite, with sign $+1$; it fixes four of the ten amounts and has $n^2 = -1$ on the six that share a place with the pair;
+\item the amount $a$ on $\{i, j\}$ joins $Q$'s sector $+\mathrm{i}$ with $u^c$'s sector $-\mathrm{i}$, and the reverse, with size $|a|$; with the same sector for both the table is nought;
+\item all ten pairs of places are alike; $\{4, X\}$ does not differ.
+\end{itemize}
+On the 15 $Q$ of charge $2/3$ and on the 15 $u^c$ the lift's values $1, -1, \mathrm{i}, -\mathrm{i}$ have dimensions $9, 0, 3, 3$. The $3\times3$ table of brackets from ($Q$'s sector, $u^c$'s sector) to the fixed root's vector has rank 3 for the opposite choices $(\mathrm{i}, -\mathrm{i})$ and $(-\mathrm{i}, \mathrm{i})$ and rank 0 for the equal choices, on all ten pairs and four choices of the signs (computed exactly) \mk{CRY-1698}.
+
+Built a second time in the 248 with whole numbers: $n^4 = 1$, $n^2 = (-1)^{\langle a, m\rangle}$, $+1$ on the 90 and on the ten of the joining root's five-bar, $-1$ on the 100 (a second read; agrees with \mk{CRY-1704}). In Lean, after two attempts that failed, the order four is proved for the lift as a sign rule on the root vectors \mk{L CRY-1849}; that the sign rule is the lift's action on the 248 is by hand (below).
+
+\paragraph{Masses under one mirror and under two}
+With the sectors ($Q$: $+\mathrm{i}$; $u^c$: $-\mathrm{i}$) kept \mk{CRY-1632}:
+
+\begin{center}\begin{tabular}{p{0.5\linewidth}lll}\hline
+identification & generations & up & down and lepton \\ \hline
+one mirror, amount $a$ alone & four & $(a, 0, 0, 0)$ & $(0, a, a, a)$ \\
+one mirror, all fixed amounts & four & $(a, r, r, 0)$ & $(r, a, a, \sqrt{a^2 + r^2})$ \\
+two mirrors $1\sim2$, $3\sim4$ & three & $(a, b, 0)$ & $(b, a, \sqrt{a^2 + b^2})$ \\
+\hline\end{tabular}\end{center}
+
+Here $r^2$ is the sum of the squared amounts on the three other fixed pairs. Under two mirrors only $a$ on $\{1, 2\}$ and $b$ on $\{3, 4\}$ are fixed; there is no equal pair left, and $m_u^2 + m_d^2 = a^2 + b^2$ in each generation, the sum rule of the section on the Higgs and the neutrinos. Of five kept neutral doublet members two are without mass \mk{CRY-1632}; under the two mirrors the ten pairs of places fall into five orbits, of sizes 1, 1, 2, 2, 4 \mk{CRY-1695}.
+
+The sum rule is what crosses the result: the generation whose up type is heavy has the light down type and charged lepton, where measurement has the top with the bottom and the $\tau$ (a guide) \mk{CRY-1632}.
+
+In Lean: the lifted mirror of a mover, as a sign on the root vectors, squares to $(-1)^{\langle g, m\rangle}$ and has order four; for the mover $4 \to X$ it is $+1$ on the 90 roots of the three generations and on the ten five-bar roots on $\{4, X\}$, its square is $-1$ on the 100 left-overs, and it keeps the bracket signs: a quarter turn \mk{CRY-1849}. By hand, that this sign rule is the action of $\exp(\mathrm{ad}\,e)\exp(-\mathrm{ad}\,f)\exp(\mathrm{ad}\,e)$ on the 248; the Cartan part is not in the file \mk{CRY-1849}. Also in Lean, on tables typed from a computation, with no object of the construction entering: the characteristic polynomials for the three classes of two mirrors and a joining root, for instance class A $x(x - b^2)(x - v^2)$ and, for the down type of class C, $(x - a^2)(x - b^2)(x - (a^2 + b^2 + v^2/2))$ \mk{CRY-1850}. That is arithmetic confirming the polynomials; their tie to the bracket and the mirrors is not made. The file with two typed diagonal tables, $\mathrm{diag}(ia, ib, 0)$ and a three-by-four one, is empty of the claim of three generations from two mirrors, which stays computed \mk{CRY-1712}.
+
+Taking the frame's own pairs $\{1,4\}$, $\{2,3\}$ as the two mirrors, a joining root on a pair holding $X$ gives class C, rank three, with the same closed forms; the mirror $2\sim3$ identifies equal frames, and $(1\,4)(2\,3)$ inverts $W^6$ and is not the turn of four (computed exactly, a lead) \mk{CRY-1742}. No real element of the lifted group can pick one kept sector, since the fixed spaces are real; the sign elements swap the four absolute choices, and opposite sectors are a selection rule for the amounts the mirrors fix \mk{CRY-1746}. The half turn of the frame as a complex structure has a sector that is not the mirrors' sector and is not chiral; the mirrors' pairing, the half turn and their product are three lifted pairings of four places, each giving three masses when the amounts sit on its pairs (computed exactly; a lead, the reading of a kept sector as a spin projection is not claimed) \mk{CRY-1748}.
+
+\paragraph{What does not split}
+The tick's ring of five and the turn of three split nothing \mk{CRY-1632}:
+
+\begin{itemize}
+\item the lifted tick has order 30 or 60; the tick exchanges neutral and charged doublet members, so no neutral amount is invariant under it;
+\item on the ring of five a join obeys $k + l + m = 0$ modulo 5 for the three modes, and $Q$'s mode $k$ never joins $u^c$'s mode $k$, for any amounts; the invariant amounts give again $x\,(x^2 - Sx + D)^2$, equal pairs and a zero;
+\item the turn of three, as the mirrors $1\to2$, $2\to3$, gives the up type $(\sqrt3 a, \sqrt3 a, c, c, 0)$.
+\end{itemize}
+With one amount on the five neighbouring pairs and another on the five others the up type on five places has 0 and two doubled values, the roots of $x^2 - Sx + P$, $S = 5(a^2 + b^2)$, $P = 5(a^2 \pm ab - b^2)^2$ (Lean on the typed table \mk{CRY-1713}): no three different masses.
+
+\paragraph{Which sector}
+Between the two opposite choices of sectors there is nothing to choose: every operator in play has real entries in the basis of root vectors, complex conjugation commutes with all of them and exchanges the two choices, and they have the same masses. The rank is computed; this last step is an argument of three lines, not a computation \mk{CRY-1698}. What stays by hand is that one sector is kept at all, with different sectors for the doublet and the singlet of one ten.
+
+Opposite sectors are forced once one is kept: an invariant form joins eigenvalues with product one \mk{CRY-1711}.
+
+\paragraph{The reading}
+The structure is the lift of order four and its values, the rank-one term, the three tables of masses and the ranks 0 and 3. As a reading, this is the identification of two weights by a monodromy, done inside the algebra. In the F-theory models at a point of E8, Heckman, Tavanfar and Vafa (arXiv:0906.0581, who credit the result to Hayashi, Kawano, Tatar and Watari, arXiv:0901.4941, a paper we have not read) and Dudas and Palti give the top quark its term by a monodromy that sends $t_i$ to $t_j$, which leaves one heavy generation \mk{CRY-1628}. Theirs is a permutation of the two weights, an element of the Weyl group of order two, identifying curves; ours is the same reflection lifted to the root vectors, of order four, used as a projection.
+
+\paragraph{What is open}
+\begin{itemize}
+\item \textbf{Two pictures of three generations, not reconciled.} In the section on five minus two the generations are the places 1, 2, 3, the three off the joining root's pair $\{4, X\}$. Here they come from two mirrors, $1\sim2$ and $3\sim4$, which make three out of five places in another way. The two do not agree on what a generation is, and nothing computed joins them \mk{CRY-1632}. The published usage sharpens the question: there the heavy generation sits on the identified pair, the very two weights the Higgs uses, not among the three left over.
+\item What makes the projection onto one sector in the model.
+\item The amounts the mirrors do not fix; no ratio is forced.
+\item Whether the one shared $\mathrm{i}$ of the walkers meets the mirror's $\mathrm{i}$, which would end the symmetry under conjugation; not looked at \mk{CRY-1698}.
+\item Which kept doublet members are neutrinos and which carry an amount is not settled under two mirrors \mk{CRY-1695}.
+\end{itemize}
+
+\paragraph{What is shown, and what is not}
+Computed exactly: the reflection in the mover between two places, lifted to the root vectors, has order four with values $\pm\mathrm{i}$ on the two tens and fixes the neutral root on the pair, and the amount on that root joins the quark doublet's sector $\mathrm{i}$ with the right-handed up quark's sector $-\mathrm{i}$ in a rank-one term \mk{C CRY-1632}; two mirrors give three generations with the masses above, and the turn of three and the ring of five split nothing \mk{C CRY-1632}; equal sectors give a table of rank 0 and opposite sectors rank 3 on all ten pairs and four sign choices \mk{C CRY-1698}. By an argument of three lines, not a computation: the two opposite choices are complex conjugates with the same masses. A reading: that this is the published identification of two weights by a monodromy, found inside the algebra; that one sector is kept is chosen by hand \mk{R CRY-1628, CRY-1632}.
+
+What stays open: what makes the projection onto one sector, and the amounts the mirrors do not fix (blank 76); no ratio is forced; and whether the one shared $\mathrm{i}$ of the walkers meets the mirror's $\mathrm{i}$.

@@ -1,0 +1,11 @@
+# Predicted before the first real run (run 1298, 27 Nov)
+Read before running: tower code runs 777, 778, 781, 782, 783 (matches the index lines; 775 not needed).
+By hand from the code of 778/781: the walker goes one link a tick, turns after N crossings with the counter-stream. Legs last N/rL and N/rR ticks, so
+v = (rR - rL)/(rR + rL) and turns per tick = 2 rL rR /(N (rL + rR)). Hence (beats relative to rest) = (sqrt(1 - v^2)) * sqrt(rL rR)/r.
+Predictions:
+1. The root is NOT taken by the code (sqrt appears only in the comparison column). It comes out of the counts as geometric mean over arithmetic mean of the two leg times; what is put in is the product rule rL*rR = r^2 (k and 1/k). So I expect: product rule right -> rel = sqrt(1-v^2) to counting noise; additive push -> rel = 1 - v^2; rates with product not r^2 (e.g. r k, r/k^2) -> rel/sqrt(1-v^2) = k^(-1/2). This corrects my caller's guess that the root is taken by the code: I expect it is an exact count identity, with the product rule the thing put in.
+2. Survives change of N, base density r, seed, and a random Bernoulli versus evenly spread background, with a miss falling like 1/sqrt(counts) for random and about 1/(N T r) for even.
+3. 777 (NOR ring clock fed a flow): does not follow sqrt(1-u^2) nor 1-u (the tower says so); I expect reproduces, with the ring locked to the flow's rhythm.
+4. 782: the walkers drift at the local flow speed by construction (drift = (k^2-1)/(k^2+1) = v), so x(t) follows the integral of the put-in flow dx/dt = -sqrt(2M/x), which is Newton's free fall from that flow exactly (v dv/dx = -M/x^2). With another flow power p (not 1/2) the walkers follow their own flow, and Newton's law fails: falling is put in through the flow. I also suspect block 2 of 782 has the sign of k flipped against block 1 (walker would drift out); will run both and report.
+5. 783: heat only where a node has two or more inputs: exact by truth table (a one-input NOR is a NOT, a permutation); a 2-input NOR forgets log2 3 bits when the output is 0.
+Verdicts expected: EIN-109 "put in" (product rule) with an exact count identity as a lead for the bridge (a ratio of two counts gives a speed, the geometric mean of two count rates gives the clock); EIN-110 falling "put in"; heat part "forced" (finite truth table).

@@ -1,0 +1,36 @@
+K=0.2 share=0.5 g=0.5 P=30  free 0.10000 (cK=0.10000)
+   phase 0.10000  delta=cK-phase -0.00000  weight 0.500  helicity(-2..2) None  |contact|^2 1.69e-29  swap parity 1.000
+   phase 0.07265  delta=cK-phase 0.02735  weight 0.440  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.00488  swap parity 1.000
+   phase 0.18136  delta=cK-phase -0.08136  weight 0.029  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.00288  swap parity 1.000
+K=0.2 share=0.4 g=0.5 P=30  free 0.10000 (cK=0.10000)
+   phase 0.10000  delta=cK-phase 0.00000  weight 0.500  helicity(-2..2) None  |contact|^2 1.03e-29  swap parity 1.000
+   phase 0.07272  delta=cK-phase 0.02728  weight 0.440  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.00489  swap parity 0.998
+   phase 0.18067  delta=cK-phase -0.08067  weight 0.021  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.00172  swap parity 0.540
+K=0.2 share=0.3 g=0.5 P=30  free 0.10000 (cK=0.10000)
+   phase 0.10000  delta=cK-phase -0.00000  weight 0.500  helicity(-2..2) None  |contact|^2 1.52e-29  swap parity 1.000
+   phase 0.07292  delta=cK-phase 0.02708  weight 0.440  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.00492  swap parity 0.992
+   phase 0.17975  delta=cK-phase -0.07975  weight 0.016  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.000814  swap parity 0.266
+K=0.2 share=0.2 g=0.5 P=30  free 0.10000 (cK=0.10000)
+   phase 0.10000  delta=cK-phase -0.00000  weight 0.500  helicity(-2..2) None  |contact|^2 1.96e-29  swap parity 1.000
+   phase 0.07326  delta=cK-phase 0.02674  weight 0.440  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.00497  swap parity 0.983
+   phase 0.18985  delta=cK-phase -0.08985  weight 0.014  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.00381  swap parity -0.082
+K=0.2 share=0.1 g=0.5 P=30  free 0.10000 (cK=0.10000)
+   phase 0.10000  delta=cK-phase -0.00000  weight 0.500  helicity(-2..2) None  |contact|^2 2.52e-29  swap parity 1.000
+   phase 0.07372  delta=cK-phase 0.02628  weight 0.440  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.005  swap parity 0.970
+   phase 0.19312  delta=cK-phase -0.09312  weight 0.016  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.00492  swap parity 0.022
+K=0.2 share=0.5 g=0.5 P=10  free 0.10000 (cK=0.10000)
+   phase 0.10000  delta=cK-phase 0.00000  weight 0.500  helicity(-2..2) None  |contact|^2 6.89e-30  swap parity 1.000
+   phase 0.04162  delta=cK-phase 0.05838  weight 0.371  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.00737  swap parity 1.000
+   phase -0.07321  delta=cK-phase 0.17321  weight 0.070  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.0109  swap parity 1.000
+K=0.2 share=0.5 g=0.5 P=20  free 0.10000 (cK=0.10000)
+   phase 0.10000  delta=cK-phase 0.00000  weight 0.500  helicity(-2..2) None  |contact|^2 6.92e-30  swap parity 1.000
+   phase 0.06385  delta=cK-phase 0.03615  weight 0.436  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.00576  swap parity 1.000
+   phase 0.26732  delta=cK-phase -0.16732  weight 0.018  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.00312  swap parity 1.000
+K=0.2 share=0.5 g=0.5 P=15  free 0.10000 (cK=0.10000)
+   phase 0.07265  delta=cK-phase 0.02735  weight 0.880  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.00488  swap parity 1.000
+   phase 0.18136  delta=cK-phase -0.08136  weight 0.058  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.00288  swap parity 1.000
+   phase -0.22929  delta=cK-phase 0.32929  weight 0.017  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.489  swap parity 1.000
+K=0.2 share=0.5 g=0.5 P=60  free 0.10000 (cK=0.10000)
+   phase 0.10000  delta=cK-phase 0.00000  weight 0.500  helicity(-2..2) None  |contact|^2 5.72e-28  swap parity 1.000
+   phase 0.07777  delta=cK-phase 0.02223  weight 0.298  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.00518  swap parity 1.000
+   phase 0.10363  delta=cK-phase -0.00363  weight 0.176  helicity(-2..2) [0.0, 0.0, 1.0, 0.0, 0.0]  |contact|^2 0.000417  swap parity 1.000

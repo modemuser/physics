@@ -1,0 +1,27 @@
+\section{The crowd of the roots of one frame}\label{frame-crowd}
+
+The 240 roots of one frame, with the number of frames a day that each root moves as the conserved total, form a crowd whose partition sum, entropy and heat capacity are exact. What is ours is the counts of roots by frames a day, the sum $Z(\beta)$, the entropy limits $\ln 240$ and $\ln 5$ and the sign of the heat capacity, all in Lean. The canonical partition function, entropy and heat capacity are textbook definitions, and, also textbook and from memory, the sum is the character of the adjoint representation of E8 along a vector, less its eight zero weights. That the frames a day is the conserved total is a choice, stated below, and not a finding.
+
+\paragraph{The counts}
+A day carries a root $\alpha$ at frame $n$ to frame $n + f(\alpha)$ with $f(\alpha) = \langle \alpha, b\rangle$ and $\langle b, b\rangle = 30$ (the section on the frames). The number $n_f$ of the 240 roots with a given $f$ runs over $f = -6, \dots, 6$ as
+
+\[5,\ 6,\ 15,\ 20,\ 30,\ 30,\ 28,\ 30,\ 30,\ 20,\ 15,\ 6,\ 5 ,\]
+
+adding to $240$, with $\sum_\alpha f(\alpha)^2 = 1800$. This is a theorem \mk{CRY-053, CRY-922}.
+
+\paragraph{The sum and its entropy}
+Take the crowd of the first section with $E := f$, so that a root of frames-a-day $f$ is one arrangement at energy $f$. Its partition sum is
+
+\[Z(\beta) = \sum_\alpha e^{\beta f(\alpha)} = 28 + 60\cosh\beta + 60\cosh 2\beta + 40\cosh 3\beta + 30\cosh 4\beta + 12\cosh 5\beta + 10\cosh 6\beta ,\]
+
+with entropy $S(\beta) = \ln Z - \beta\,Z'/Z$ and heat capacity $C = \beta^2\big(\langle f^2\rangle - \langle f\rangle^2\big)$. In Lean: the sum is as written; $S(0) = \ln 240$; $S(\beta) \to \ln 5$ as $\beta$ grows, the degeneracy of the five roots at each extreme $f = \pm 6$; $Z''(0)/Z(0) = 1800/240 = 15/2$; and $C \ge 0$ for every $\beta$ \mk{CRY-922}. The largest heat capacity, $C = 2.0247$ at $\beta = 1.1054$, is a root found in digits and is not in Lean \mk{CRY-922, CRY-858, CRY-864}. The second read reproduced the counts, the entropy limits and the maximum independently, with every residual zero \mk{CRY-864}.
+
+\paragraph{What the choice is}
+Three things are chosen here and not found. That a frame holds counts on its 240 roots is a reading (the section on the frames). That the conserved total of the crowd is the number of frames a day, and so that its energy is $f$, is a choice of ours made from the definition of the first section \mk{CRY-858}; another conserved quantity of the roots would give another sum. And the crowd is a Gibbs ensemble, an assignment of weights to arrangements: nothing here shows that the dynamics of the tick brings a frame to it. The day is a one-to-one map of the roots (the section on what never returns), so it cannot by itself.
+
+The residual entropy $\ln 5$ at large $\beta$ is kept as a lead and not read: nothing in the records says what the five roots at the extreme are for \mk{CRY-858}.
+
+\paragraph{What is shown, and what is not}
+Proved in Lean: the counts of roots by frames a day \mk{L CRY-053, CRY-922}; the sum (its identification with the character of the adjoint representation along the day less its eight zero weights is textbook, from memory), with $S(0) = \ln 240$, $S \to \ln 5$, $Z''(0)/Z(0) = 15/2$ and $C \ge 0$ \mk{L CRY-922}. Computed in digits and reproduced by the independent second read: the largest heat capacity, $2.0247$ at $\beta = 1.1054$ \mk{D CRY-922, CRY-858, CRY-864}. That the conserved total is the number of frames a day, and that a frame holds counts on its 240 roots, are a choice and a reading \mk{R CRY-858}; the residual entropy $\ln 5$ is kept as a lead.
+
+What stays open: that the dynamics brings a frame to this crowd; a physical meaning of the temperature $1/\beta$ of this crowd, which is a temperature of counts of roots and not of matter; and the residual $\ln 5$.

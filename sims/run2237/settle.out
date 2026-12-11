@@ -1,0 +1,34 @@
+  run beta=0.3 sigma=2.0 axis: 8.4s
+  run beta=0.3 sigma=2.0 diag: 7.7s
+  run beta=0.3 sigma=2.0 axis: 11.3s
+  run beta=0.3 sigma=2.0 diag: 11.8s
+settle axis ahead     off (0, 0, 8): u(110) 1.253486 u(160) 1.253485 rel diff +1.0e-06
+settle axis ahead     off (0, 0, 12): u(110) 0.834989 u(160) 0.834990 rel diff -1.8e-06
+settle axis ahead     off (0, 0, 16): u(110) 0.626331 u(160) 0.626331 rel diff +1.3e-06
+settle axis behind    off (0, 0, -8): u(110) 1.253484 u(160) 1.253483 rel diff +5.7e-07
+settle axis behind    off (0, 0, -12): u(110) 0.834990 u(160) 0.834990 rel diff +2.9e-07
+settle axis behind    off (0, 0, -16): u(110) 0.626331 u(160) 0.626331 rel diff +7.6e-07
+settle axis beside    off (8, 0, 0): u(110) 1.304130 u(160) 1.304129 rel diff +7.3e-07
+settle axis beside    off (12, 0, 0): u(110) 0.872307 u(160) 0.872307 rel diff -4.8e-07
+settle axis beside    off (16, 0, 0): u(110) 0.655288 u(160) 0.655288 rel diff +5.5e-07
+settle axis beside_y  off (0, 8, 0): u(110) 1.304131 u(160) 1.304130 rel diff +7.3e-07
+settle axis beside_y  off (0, 12, 0): u(110) 0.872306 u(160) 0.872307 rel diff -4.1e-07
+settle axis beside_y  off (0, 16, 0): u(110) 0.655288 u(160) 0.655289 rel diff -4.5e-07
+settle axis ahead45   off (6, 0, 6): u(110) 1.212232 u(160) 1.212233 rel diff -3.0e-07
+settle axis ahead45   off (8, 0, 8): u(110) 0.908342 u(160) 0.908342 rel diff -1.3e-07
+settle axis ahead45   off (12, 0, 12): u(110) 0.605048 u(160) 0.605048 rel diff +6.9e-07
+settle axis behind45  off (6, 0, -6): u(110) 1.212233 u(160) 1.212233 rel diff +0.0e+00
+settle axis behind45  off (8, 0, -8): u(110) 0.908343 u(160) 0.908342 rel diff +7.9e-07
+settle axis behind45  off (12, 0, -12): u(110) 0.605047 u(160) 0.605048 rel diff -1.8e-06
+settle diag ahead     off (4, 4, 4): u(110) 1.461109 u(160) 1.461108 rel diff +4.1e-07
+settle diag ahead     off (6, 6, 6): u(110) 0.969878 u(160) 0.969878 rel diff -6.1e-08
+settle diag ahead     off (8, 8, 8): u(110) 0.725856 u(160) 0.725856 rel diff +8.2e-08
+settle diag behind    off (-4, -4, -4): u(110) 1.461108 u(160) 1.461108 rel diff +1.6e-07
+settle diag behind    off (-6, -6, -6): u(110) 0.969879 u(160) 0.969878 rel diff +1.2e-06
+settle diag behind    off (-8, -8, -8): u(110) 0.725857 u(160) 0.725857 rel diff -4.9e-07
+settle diag beside    off (6, -6, 0): u(110) 1.237425 u(160) 1.237425 rel diff +3.9e-07
+settle diag beside    off (8, -8, 0): u(110) 0.928663 u(160) 0.928663 rel diff +2.6e-07
+settle diag beside    off (10, -10, 0): u(110) 0.743073 u(160) 0.743073 rel diff -1.6e-07
+settle diag beside2   off (6, 0, -6): u(110) 1.237425 u(160) 1.237426 rel diff -3.9e-07
+settle diag beside2   off (8, 0, -8): u(110) 0.928663 u(160) 0.928663 rel diff +2.6e-07
+settle diag beside2   off (10, 0, -10): u(110) 0.743072 u(160) 0.743073 rel diff -4.8e-07

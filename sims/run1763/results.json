@@ -1,0 +1,2914 @@
+{
+ "analysis": {
+  "E10": {
+   "bipartite": {
+    "n": 10,
+    "order": "bipartite",
+    "charpoly": "x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1",
+    "cyclotomic": [],
+    "salem_degree": 10,
+    "lambda": "1.176280818259917506544070338474035050693",
+    "log_lambda": "0.1623576120077381394321988035549658077079",
+    "angles_over_2pi": [
+     "0.17448597013646176942443123537933",
+     "0.2972156139472614100465410272769",
+     "0.38127708213640867840353807857232",
+     "0.44615049411381316042812676553987"
+    ],
+    "resid_eig": [
+     "8.98e-151",
+     "7.76e-152"
+    ],
+    "v+.v+": "6.8657e-152",
+    "v-.v-": "-7.5828e-157",
+    "v+.v- (v+ unit euclid, v- scaled to -1 pairing)": "-1",
+    "plane_gram_eigs": [
+     "-1.0",
+     "1.0"
+    ],
+    "complement_dim": 8,
+    "complement_min_eig": "0.293034",
+    "complement_positive_definite": true,
+    "T_on_complement_isometry_err": "8.71e-151",
+    "complement_spectrum_modulus_max_dev": "1.37e-150",
+    "E8part_norm_v+": "0.0111639411787",
+    "compl_norm_v+": "-0.0111639411787",
+    "E8part_norm_v-": "54.7554278719",
+    "compl_norm_v-": "-54.7554278719",
+    "pairing_share_E8": "0.207824537228949",
+    "pairing_share_complement": "0.792175462771051",
+    "null_links_gram_is_1_minus_J": true,
+    "null_links_orth_E8": true,
+    "link_basis_residual": [
+     "7.64e-152",
+     "5.99e-150"
+    ],
+    "v+ complement part in link basis (normalised to sum 1)": [
+     "0.540500476",
+     "0.459499524"
+    ],
+    "v- complement part in link basis (normalised to sum 1)": [
+     "0.459499524",
+     "0.540500476"
+    ],
+    "v+ compl: time-part norm, space-part norm, space/time": [
+     "-0.01123767329",
+     "7.37321077e-5",
+     "0.006561154237"
+    ],
+    "v- compl: time-part norm, space-part norm, space/time": [
+     "-55.1170594",
+     "0.3616315278",
+     "0.006561154237"
+    ],
+    "v+ complement sign (c.c)": "timelike",
+    "v- complement sign (c.c)": "timelike",
+    "compressed_P_c_T_on_complement_eigs_abs": [
+     "0.6180339887",
+     "1.618033989"
+    ],
+    "n_i . v+ (v-=-1 norm)": [
+     "-0.06888715745",
+     "-0.08103064193"
+    ],
+    "n_i . v-": [
+     "-5.674846231",
+     "-4.824397494"
+    ]
+   },
+   "plain 0..n-1": {
+    "n": 10,
+    "order": "plain 0..n-1",
+    "charpoly": "x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1",
+    "cyclotomic": [],
+    "salem_degree": 10,
+    "lambda": "1.176280818259917506544070338474035050693",
+    "log_lambda": "0.1623576120077381394321988035549658077079",
+    "angles_over_2pi": [
+     "0.17448597013646176942443123537933",
+     "0.2972156139472614100465410272769",
+     "0.38127708213640867840353807857232",
+     "0.44615049411381316042812676553987"
+    ],
+    "resid_eig": [
+     "6.04e-152",
+     "6.21e-152"
+    ],
+    "v+.v+": "1.5827e-153",
+    "v-.v-": "-2.1983e-157",
+    "v+.v- (v+ unit euclid, v- scaled to -1 pairing)": "-1",
+    "plane_gram_eigs": [
+     "-1.0",
+     "1.0"
+    ],
+    "complement_dim": 8,
+    "complement_min_eig": "0.262241",
+    "complement_positive_definite": true,
+    "T_on_complement_isometry_err": "5.74e-149",
+    "complement_spectrum_modulus_max_dev": "1.37e-150",
+    "E8part_norm_v+": "0.0193126091438",
+    "compl_norm_v+": "-0.0193126091438",
+    "E8part_norm_v-": "31.6521901016",
+    "compl_norm_v-": "-31.6521901016",
+    "pairing_share_E8": "0.207824537228949",
+    "pairing_share_complement": "0.792175462771051",
+    "null_links_gram_is_1_minus_J": true,
+    "null_links_orth_E8": true,
+    "link_basis_residual": [
+     "0.0",
+     "0.0"
+    ],
+    "v+ complement part in link basis (normalised to sum 1)": [
+     "0.459499524",
+     "0.540500476"
+    ],
+    "v- complement part in link basis (normalised to sum 1)": [
+     "0.540500476",
+     "0.459499524"
+    ],
+    "v+ compl: time-part norm, space-part norm, space/time": [
+     "-0.01944015903",
+     "0.0001275498818",
+     "0.006561154237"
+    ],
+    "v- compl: time-part norm, space-part norm, space/time": [
+     "-31.86123659",
+     "0.2090464874",
+     "0.006561154237"
+    ],
+    "v+ complement sign (c.c)": "timelike",
+    "v- complement sign (c.c)": "timelike",
+    "compressed_P_c_T_on_complement_eigs_abs": [
+     "0.6180339887",
+     "1.618033989"
+    ],
+    "n_i . v+ (v-=-1 norm)": [
+     "-0.106576385",
+     "-0.09060454218"
+    ],
+    "n_i . v-": [
+     "-3.668017317",
+     "-4.314618411"
+    ]
+   },
+   "E8 first then tail": {
+    "n": 10,
+    "order": "E8 first then tail",
+    "charpoly": "x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1",
+    "cyclotomic": [],
+    "salem_degree": 10,
+    "lambda": "1.176280818259917506544070338474035050693",
+    "log_lambda": "0.1623576120077381394321988035549658077079",
+    "angles_over_2pi": [
+     "0.17448597013646176942443123537933",
+     "0.2972156139472614100465410272769",
+     "0.38127708213640867840353807857232",
+     "0.44615049411381316042812676553987"
+    ],
+    "resid_eig": [
+     "6.04e-152",
+     "6.21e-152"
+    ],
+    "v+.v+": "1.5827e-153",
+    "v-.v-": "-2.1983e-157",
+    "v+.v- (v+ unit euclid, v- scaled to -1 pairing)": "-1",
+    "plane_gram_eigs": [
+     "-1.0",
+     "1.0"
+    ],
+    "complement_dim": 8,
+    "complement_min_eig": "0.262241",
+    "complement_positive_definite": true,
+    "T_on_complement_isometry_err": "5.74e-149",
+    "complement_spectrum_modulus_max_dev": "1.37e-150",
+    "E8part_norm_v+": "0.0193126091438",
+    "compl_norm_v+": "-0.0193126091438",
+    "E8part_norm_v-": "31.6521901016",
+    "compl_norm_v-": "-31.6521901016",
+    "pairing_share_E8": "0.207824537228949",
+    "pairing_share_complement": "0.792175462771051",
+    "null_links_gram_is_1_minus_J": true,
+    "null_links_orth_E8": true,
+    "link_basis_residual": [
+     "0.0",
+     "0.0"
+    ],
+    "v+ complement part in link basis (normalised to sum 1)": [
+     "0.459499524",
+     "0.540500476"
+    ],
+    "v- complement part in link basis (normalised to sum 1)": [
+     "0.540500476",
+     "0.459499524"
+    ],
+    "v+ compl: time-part norm, space-part norm, space/time": [
+     "-0.01944015903",
+     "0.0001275498818",
+     "0.006561154237"
+    ],
+    "v- compl: time-part norm, space-part norm, space/time": [
+     "-31.86123659",
+     "0.2090464874",
+     "0.006561154237"
+    ],
+    "v+ complement sign (c.c)": "timelike",
+    "v- complement sign (c.c)": "timelike",
+    "compressed_P_c_T_on_complement_eigs_abs": [
+     "0.6180339887",
+     "1.618033989"
+    ],
+    "n_i . v+ (v-=-1 norm)": [
+     "-0.106576385",
+     "-0.09060454218"
+    ],
+    "n_i . v-": [
+     "-3.668017317",
+     "-4.314618411"
+    ]
+   }
+  },
+  "E11": {
+   "bipartite": {
+    "n": 11,
+    "order": "bipartite",
+    "charpoly": "(x + 1)*(x**10 - x**7 - x**5 - x**3 + 1)",
+    "cyclotomic": [
+     [
+      2,
+      1
+     ]
+    ],
+    "salem_degree": 10,
+    "lambda": "1.230391434407224702790177938975279017567",
+    "log_lambda": "0.2073323581123904844017261353464120647147",
+    "angles_over_2pi": [
+     "0.15442581942224965937154860443869",
+     "0.26593681734550942437074322898285",
+     "0.36020581195550342298093673272542",
+     "0.41117100075470442825749873102179"
+    ],
+    "resid_eig": [
+     "9.59e-152",
+     "7.76e-152"
+    ],
+    "v+.v+": "-8.2423e-155",
+    "v-.v-": "-1.901e-156",
+    "v+.v- (v+ unit euclid, v- scaled to -1 pairing)": "-1",
+    "plane_gram_eigs": [
+     "-1.0",
+     "1.0"
+    ],
+    "complement_dim": 9,
+    "complement_min_eig": "0.230783",
+    "complement_positive_definite": true,
+    "T_on_complement_isometry_err": "1.76e-150",
+    "complement_spectrum_modulus_max_dev": "1.53e-150",
+    "E8part_norm_v+": "0.0223711789011",
+    "compl_norm_v+": "-0.0223711789011",
+    "E8part_norm_v-": "39.4989665875",
+    "compl_norm_v-": "-39.4989665875",
+    "pairing_share_E8": "0.033039804258152",
+    "pairing_share_complement": "0.966960195741848",
+    "null_links_gram_is_1_minus_J": true,
+    "null_links_orth_E8": true,
+    "link_basis_residual": [
+     "1.87e-151",
+     "0.0"
+    ],
+    "v+ complement part in link basis (normalised to sum 1)": [
+     "0.4043162865",
+     "0.2670758613",
+     "0.3286078521"
+    ],
+    "v- complement part in link basis (normalised to sum 1)": [
+     "0.2670758613",
+     "0.4043162865",
+     "0.3286078521"
+    ],
+    "v+ compl: time-part norm, space-part norm, space/time": [
+     "-0.02269288328",
+     "0.0003217043804",
+     "0.01417644362"
+    ],
+    "v- compl: time-part norm, space-part norm, space/time": [
+     "-40.06697378",
+     "0.5680071948",
+     "0.01417644362"
+    ],
+    "v+ complement sign (c.c)": "timelike",
+    "v- complement sign (c.c)": "timelike",
+    "compressed_P_c_T_on_complement_eigs_abs": [
+     "0.7373527058",
+     "0.7373527058",
+     "1.839286755"
+    ],
+    "n_i . v+ (v-=-1 norm)": [
+     "-0.1099021518",
+     "-0.1352226661",
+     "-0.1238701681"
+    ],
+    "n_i . v-": [
+     "-5.681956778",
+     "-4.618007423",
+     "-5.204933176"
+    ]
+   },
+   "plain 0..n-1": {
+    "n": 11,
+    "order": "plain 0..n-1",
+    "charpoly": "(x + 1)*(x**10 - x**7 - x**5 - x**3 + 1)",
+    "cyclotomic": [
+     [
+      2,
+      1
+     ]
+    ],
+    "salem_degree": 10,
+    "lambda": "1.230391434407224702790177938975279017567",
+    "log_lambda": "0.2073323581123904844017261353464120647147",
+    "angles_over_2pi": [
+     "0.15442581942224965937154860443869",
+     "0.26593681734550942437074322898285",
+     "0.36020581195550342298093673272542",
+     "0.41117100075470442825749873102179"
+    ],
+    "resid_eig": [
+     "1.35e-151",
+     "6.21e-152"
+    ],
+    "v+.v+": "2.8217e-153",
+    "v-.v-": "-7.7055e-157",
+    "v+.v- (v+ unit euclid, v- scaled to -1 pairing)": "-1",
+    "plane_gram_eigs": [
+     "-1.0",
+     "1.0"
+    ],
+    "complement_dim": 9,
+    "complement_min_eig": "0.208064",
+    "complement_positive_definite": true,
+    "T_on_complement_isometry_err": "3.79e-149",
+    "complement_spectrum_modulus_max_dev": "2.29e-150",
+    "E8part_norm_v+": "0.0423800324962",
+    "compl_norm_v+": "-0.0423800324962",
+    "E8part_norm_v-": "20.8503485224",
+    "compl_norm_v-": "-20.8503485224",
+    "pairing_share_E8": "0.033039804258152",
+    "pairing_share_complement": "0.966960195741848",
+    "null_links_gram_is_1_minus_J": true,
+    "null_links_orth_E8": true,
+    "link_basis_residual": [
+     "1.53e-151",
+     "0.0"
+    ],
+    "v+ complement part in link basis (normalised to sum 1)": [
+     "0.2670758613",
+     "0.3286078521",
+     "0.4043162865"
+    ],
+    "v- complement part in link basis (normalised to sum 1)": [
+     "0.4043162865",
+     "0.3286078521",
+     "0.2670758613"
+    ],
+    "v+ compl: time-part norm, space-part norm, space/time": [
+     "-0.0429894703",
+     "0.0006094378019",
+     "0.01417644362"
+    ],
+    "v- compl: time-part norm, space-part norm, space/time": [
+     "-21.1501829",
+     "0.2998343754",
+     "0.01417644362"
+    ],
+    "v+ complement sign (c.c)": "timelike",
+    "v- complement sign (c.c)": "timelike",
+    "compressed_P_c_T_on_complement_eigs_abs": [
+     "0.7373527058",
+     "0.7373527058",
+     "1.839286755"
+    ],
+    "n_i . v+ (v-=-1 norm)": [
+     "-0.1861168535",
+     "-0.1704915795",
+     "-0.1512663762"
+    ],
+    "n_i . v-": [
+     "-3.355200049",
+     "-3.781629271",
+     "-4.128209401"
+    ]
+   },
+   "E8 first then tail": {
+    "n": 11,
+    "order": "E8 first then tail",
+    "charpoly": "(x + 1)*(x**10 - x**7 - x**5 - x**3 + 1)",
+    "cyclotomic": [
+     [
+      2,
+      1
+     ]
+    ],
+    "salem_degree": 10,
+    "lambda": "1.230391434407224702790177938975279017567",
+    "log_lambda": "0.2073323581123904844017261353464120647147",
+    "angles_over_2pi": [
+     "0.15442581942224965937154860443869",
+     "0.26593681734550942437074322898285",
+     "0.36020581195550342298093673272542",
+     "0.41117100075470442825749873102179"
+    ],
+    "resid_eig": [
+     "1.35e-151",
+     "6.21e-152"
+    ],
+    "v+.v+": "2.8217e-153",
+    "v-.v-": "-7.7055e-157",
+    "v+.v- (v+ unit euclid, v- scaled to -1 pairing)": "-1",
+    "plane_gram_eigs": [
+     "-1.0",
+     "1.0"
+    ],
+    "complement_dim": 9,
+    "complement_min_eig": "0.208064",
+    "complement_positive_definite": true,
+    "T_on_complement_isometry_err": "3.79e-149",
+    "complement_spectrum_modulus_max_dev": "2.29e-150",
+    "E8part_norm_v+": "0.0423800324962",
+    "compl_norm_v+": "-0.0423800324962",
+    "E8part_norm_v-": "20.8503485224",
+    "compl_norm_v-": "-20.8503485224",
+    "pairing_share_E8": "0.033039804258152",
+    "pairing_share_complement": "0.966960195741848",
+    "null_links_gram_is_1_minus_J": true,
+    "null_links_orth_E8": true,
+    "link_basis_residual": [
+     "1.53e-151",
+     "0.0"
+    ],
+    "v+ complement part in link basis (normalised to sum 1)": [
+     "0.2670758613",
+     "0.3286078521",
+     "0.4043162865"
+    ],
+    "v- complement part in link basis (normalised to sum 1)": [
+     "0.4043162865",
+     "0.3286078521",
+     "0.2670758613"
+    ],
+    "v+ compl: time-part norm, space-part norm, space/time": [
+     "-0.0429894703",
+     "0.0006094378019",
+     "0.01417644362"
+    ],
+    "v- compl: time-part norm, space-part norm, space/time": [
+     "-21.1501829",
+     "0.2998343754",
+     "0.01417644362"
+    ],
+    "v+ complement sign (c.c)": "timelike",
+    "v- complement sign (c.c)": "timelike",
+    "compressed_P_c_T_on_complement_eigs_abs": [
+     "0.7373527058",
+     "0.7373527058",
+     "1.839286755"
+    ],
+    "n_i . v+ (v-=-1 norm)": [
+     "-0.1861168535",
+     "-0.1704915795",
+     "-0.1512663762"
+    ],
+    "n_i . v-": [
+     "-3.355200049",
+     "-3.781629271",
+     "-4.128209401"
+    ]
+   }
+  },
+  "E12": {
+   "bipartite": {
+    "n": 12,
+    "order": "bipartite",
+    "charpoly": "(x**2 + x + 1)*(x**10 - x**8 - x**5 - x**2 + 1)",
+    "cyclotomic": [
+     [
+      3,
+      1
+     ]
+    ],
+    "salem_degree": 10,
+    "lambda": "1.261230961137138851946671503074483335907",
+    "log_lambda": "0.232088197338557274515895251791226947334",
+    "angles_over_2pi": [
+     "0.13827233915737767975701853775331",
+     "0.23992555434254287698094873024739",
+     "0.39119141678369902444768729665306",
+     "0.45528858385119250662849394074666"
+    ],
+    "resid_eig": [
+     "1.16e-151",
+     "5.42e-152"
+    ],
+    "v+.v+": "-2.149e-153",
+    "v-.v-": "-8.1723e-157",
+    "v+.v- (v+ unit euclid, v- scaled to -1 pairing)": "-1",
+    "plane_gram_eigs": [
+     "-1.0",
+     "1.0"
+    ],
+    "complement_dim": 10,
+    "complement_min_eig": "0.185751",
+    "complement_positive_definite": true,
+    "T_on_complement_isometry_err": "1.16e-150",
+    "complement_spectrum_modulus_max_dev": "1.68e-150",
+    "E8part_norm_v+": "0.0310357766395",
+    "compl_norm_v+": "-0.0310357766395",
+    "E8part_norm_v-": "34.0764128239",
+    "compl_norm_v-": "-34.0764128239",
+    "pairing_share_E8": "-0.0741918153916578",
+    "pairing_share_complement": "1.07419181539166",
+    "null_links_gram_is_1_minus_J": true,
+    "null_links_orth_E8": true,
+    "link_basis_residual": [
+     "1.53e-151",
+     "4.9e-150"
+    ],
+    "v+ complement part in link basis (normalised to sum 1)": [
+     "0.342468971",
+     "0.1707015084",
+     "0.2715354932",
+     "0.2152940274"
+    ],
+    "v- complement part in link basis (normalised to sum 1)": [
+     "0.1707015084",
+     "0.342468971",
+     "0.2152940274",
+     "0.2715354932"
+    ],
+    "v+ compl: time-part norm, space-part norm, space/time": [
+     "-0.03173422767",
+     "0.0006984510302",
+     "0.02200939117"
+    ],
+    "v- compl: time-part norm, space-part norm, space/time": [
+     "-34.84329248",
+     "0.7668796538",
+     "0.02200939117"
+    ],
+    "v+ complement sign (c.c)": "timelike",
+    "v- complement sign (c.c)": "timelike",
+    "compressed_P_c_T_on_complement_eigs_abs": [
+     "0.7748041132",
+     "0.8182760988",
+     "0.8182760988",
+     "1.927561975"
+    ],
+    "n_i . v+ (v-=-1 norm)": [
+     "-0.1352538347",
+     "-0.1705863239",
+     "-0.1498448189",
+     "-0.1614136629"
+    ],
+    "n_i . v-": [
+     "-5.652490447",
+     "-4.481725093",
+     "-5.34854827",
+     "-4.965206988"
+    ]
+   },
+   "plain 0..n-1": {
+    "n": 12,
+    "order": "plain 0..n-1",
+    "charpoly": "(x**2 + x + 1)*(x**10 - x**8 - x**5 - x**2 + 1)",
+    "cyclotomic": [
+     [
+      3,
+      1
+     ]
+    ],
+    "salem_degree": 10,
+    "lambda": "1.261230961137138851946671503074483335907",
+    "log_lambda": "0.232088197338557274515895251791226947334",
+    "angles_over_2pi": [
+     "0.13827233915737767975701853775331",
+     "0.23992555434254287698094873024739",
+     "0.39119141678369902444768729665306",
+     "0.45528858385119250662849394074666"
+    ],
+    "resid_eig": [
+     "7.21e-152",
+     "4.8e-152"
+    ],
+    "v+.v+": "-6.4577e-154",
+    "v-.v-": "8.6263e-157",
+    "v+.v- (v+ unit euclid, v- scaled to -1 pairing)": "-1",
+    "plane_gram_eigs": [
+     "-1.0",
+     "1.0"
+    ],
+    "complement_dim": 10,
+    "complement_min_eig": "0.168549",
+    "complement_positive_definite": true,
+    "T_on_complement_isometry_err": "1.86e-149",
+    "complement_spectrum_modulus_max_dev": "1.68e-150",
+    "E8part_norm_v+": "0.0594352946803",
+    "compl_norm_v+": "-0.0594352946803",
+    "E8part_norm_v-": "17.7939378069",
+    "compl_norm_v-": "-17.7939378069",
+    "pairing_share_E8": "-0.0741918153916578",
+    "pairing_share_complement": "1.07419181539166",
+    "null_links_gram_is_1_minus_J": true,
+    "null_links_orth_E8": true,
+    "link_basis_residual": [
+     "0.0",
+     "1.53e-151"
+    ],
+    "v+ complement part in link basis (normalised to sum 1)": [
+     "0.1707015084",
+     "0.2152940274",
+     "0.2715354932",
+     "0.342468971"
+    ],
+    "v- complement part in link basis (normalised to sum 1)": [
+     "0.342468971",
+     "0.2715354932",
+     "0.2152940274",
+     "0.1707015084"
+    ],
+    "v+ compl: time-part norm, space-part norm, space/time": [
+     "-0.06077286852",
+     "0.001337573836",
+     "0.02200939117"
+    ],
+    "v- compl: time-part norm, space-part norm, space/time": [
+     "-18.19438515",
+     "0.4004473398",
+     "0.02200939117"
+    ],
+    "v+ complement sign (c.c)": "timelike",
+    "v- complement sign (c.c)": "timelike",
+    "compressed_P_c_T_on_complement_eigs_abs": [
+     "0.7748041132",
+     "0.8182760988",
+     "0.8182760988",
+     "1.927561975"
+    ],
+    "n_i . v+ (v-=-1 norm)": [
+     "-0.236066908",
+     "-0.2233732661",
+     "-0.2073636519",
+     "-0.1871718307"
+    ],
+    "n_i . v-": [
+     "-3.238577634",
+     "-3.587950614",
+     "-3.864960131",
+     "-4.084594382"
+    ]
+   },
+   "E8 first then tail": {
+    "n": 12,
+    "order": "E8 first then tail",
+    "charpoly": "(x**2 + x + 1)*(x**10 - x**8 - x**5 - x**2 + 1)",
+    "cyclotomic": [
+     [
+      3,
+      1
+     ]
+    ],
+    "salem_degree": 10,
+    "lambda": "1.261230961137138851946671503074483335907",
+    "log_lambda": "0.232088197338557274515895251791226947334",
+    "angles_over_2pi": [
+     "0.13827233915737767975701853775331",
+     "0.23992555434254287698094873024739",
+     "0.39119141678369902444768729665306",
+     "0.45528858385119250662849394074666"
+    ],
+    "resid_eig": [
+     "7.21e-152",
+     "4.8e-152"
+    ],
+    "v+.v+": "-6.4577e-154",
+    "v-.v-": "8.6263e-157",
+    "v+.v- (v+ unit euclid, v- scaled to -1 pairing)": "-1",
+    "plane_gram_eigs": [
+     "-1.0",
+     "1.0"
+    ],
+    "complement_dim": 10,
+    "complement_min_eig": "0.168549",
+    "complement_positive_definite": true,
+    "T_on_complement_isometry_err": "1.86e-149",
+    "complement_spectrum_modulus_max_dev": "1.68e-150",
+    "E8part_norm_v+": "0.0594352946803",
+    "compl_norm_v+": "-0.0594352946803",
+    "E8part_norm_v-": "17.7939378069",
+    "compl_norm_v-": "-17.7939378069",
+    "pairing_share_E8": "-0.0741918153916578",
+    "pairing_share_complement": "1.07419181539166",
+    "null_links_gram_is_1_minus_J": true,
+    "null_links_orth_E8": true,
+    "link_basis_residual": [
+     "0.0",
+     "1.53e-151"
+    ],
+    "v+ complement part in link basis (normalised to sum 1)": [
+     "0.1707015084",
+     "0.2152940274",
+     "0.2715354932",
+     "0.342468971"
+    ],
+    "v- complement part in link basis (normalised to sum 1)": [
+     "0.342468971",
+     "0.2715354932",
+     "0.2152940274",
+     "0.1707015084"
+    ],
+    "v+ compl: time-part norm, space-part norm, space/time": [
+     "-0.06077286852",
+     "0.001337573836",
+     "0.02200939117"
+    ],
+    "v- compl: time-part norm, space-part norm, space/time": [
+     "-18.19438515",
+     "0.4004473398",
+     "0.02200939117"
+    ],
+    "v+ complement sign (c.c)": "timelike",
+    "v- complement sign (c.c)": "timelike",
+    "compressed_P_c_T_on_complement_eigs_abs": [
+     "0.7748041132",
+     "0.8182760988",
+     "0.8182760988",
+     "1.927561975"
+    ],
+    "n_i . v+ (v-=-1 norm)": [
+     "-0.236066908",
+     "-0.2233732661",
+     "-0.2073636519",
+     "-0.1871718307"
+    ],
+    "n_i . v-": [
+     "-3.238577634",
+     "-3.587950614",
+     "-3.864960131",
+     "-4.084594382"
+    ]
+   }
+  },
+  "E13": {
+   "bipartite": {
+    "n": 13,
+    "order": "bipartite",
+    "charpoly": "(x + 1)*(x**4 + 1)*(x**8 - x**5 - x**4 - x**3 + 1)",
+    "cyclotomic": [
+     [
+      2,
+      1
+     ],
+     [
+      8,
+      1
+     ]
+    ],
+    "salem_degree": 8,
+    "lambda": "1.280638156267757596701902532710676301595",
+    "log_lambda": "0.2473585132761740881867317484208468651288",
+    "angles_over_2pi": [
+     "0.21825021377360138437470675339318",
+     "0.30638474439650901536291431861011",
+     "0.42190410759417019892906088578075"
+    ],
+    "resid_eig": [
+     "6.57e-151",
+     "2.8e-151"
+    ],
+    "v+.v+": "8.0052e-152",
+    "v-.v-": "-2.7915e-155",
+    "v+.v- (v+ unit euclid, v- scaled to -1 pairing)": "-1",
+    "plane_gram_eigs": [
+     "-1.0",
+     "1.0"
+    ],
+    "complement_dim": 11,
+    "complement_min_eig": "0.152241",
+    "complement_positive_definite": true,
+    "T_on_complement_isometry_err": "1.46e-150",
+    "complement_spectrum_modulus_max_dev": "1.22e-150",
+    "E8part_norm_v+": "0.0371924653122",
+    "compl_norm_v+": "-0.0371924653122",
+    "E8part_norm_v-": "31.1875216738",
+    "compl_norm_v-": "-31.1875216738",
+    "pairing_share_E8": "-0.14149664164913",
+    "pairing_share_complement": "1.14149664164913",
+    "null_links_gram_is_1_minus_J": true,
+    "null_links_orth_E8": true,
+    "link_basis_residual": [
+     "1.88e-151",
+     "1.53e-151"
+    ],
+    "v+ complement part in link basis (normalised to sum 1)": [
+     "0.3087834214",
+     "0.1148016753",
+     "0.2411168369",
+     "0.1470194057",
+     "0.1882786607"
+    ],
+    "v- complement part in link basis (normalised to sum 1)": [
+     "0.1148016753",
+     "0.3087834214",
+     "0.1470194057",
+     "0.2411168369",
+     "0.1882786607"
+    ],
+    "v+ compl: time-part norm, space-part norm, space/time": [
+     "-0.03832928877",
+     "0.001136823456",
+     "0.02965939345"
+    ],
+    "v- compl: time-part norm, space-part norm, space/time": [
+     "-32.14079826",
+     "0.9532765813",
+     "0.02965939345"
+    ],
+    "v+ complement sign (c.c)": "timelike",
+    "v- complement sign (c.c)": "timelike",
+    "compressed_P_c_T_on_complement_eigs_abs": [
+     "0.8187888158",
+     "0.8187888158",
+     "0.8710479417",
+     "0.8710479417",
+     "1.965948237"
+    ],
+    "n_i . v+ (v-=-1 norm)": [
+     "-0.1512984688",
+     "-0.1937585921",
+     "-0.1661098187",
+     "-0.186706543",
+     "-0.1776754197"
+    ],
+    "n_i . v-": [
+     "-5.610788772",
+     "-4.381244417",
+     "-5.406578173",
+     "-4.810145943",
+     "-5.145058287"
+    ]
+   },
+   "plain 0..n-1": {
+    "n": 13,
+    "order": "plain 0..n-1",
+    "charpoly": "(x + 1)*(x**4 + 1)*(x**8 - x**5 - x**4 - x**3 + 1)",
+    "cyclotomic": [
+     [
+      2,
+      1
+     ],
+     [
+      8,
+      1
+     ]
+    ],
+    "salem_degree": 8,
+    "lambda": "1.280638156267757596701902532710676301595",
+    "log_lambda": "0.2473585132761740881867317484208468651288",
+    "angles_over_2pi": [
+     "0.21825021377360138437470675339318",
+     "0.30638474439650901536291431861011",
+     "0.42190410759417019892906088578075"
+    ],
+    "resid_eig": [
+     "5.81e-152",
+     "8.14e-152"
+    ],
+    "v+.v+": "3.5882e-153",
+    "v-.v-": "-4.5712e-156",
+    "v+.v- (v+ unit euclid, v- scaled to -1 pairing)": "-1",
+    "plane_gram_eigs": [
+     "-1.0",
+     "1.0"
+    ],
+    "complement_dim": 11,
+    "complement_min_eig": "0.138982",
+    "complement_positive_definite": true,
+    "T_on_complement_isometry_err": "1.06e-149",
+    "complement_spectrum_modulus_max_dev": "7.64e-151",
+    "E8part_norm_v+": "0.069468791502",
+    "compl_norm_v+": "-0.069468791502",
+    "E8part_norm_v-": "16.697293748",
+    "compl_norm_v-": "-16.697293748",
+    "pairing_share_E8": "-0.14149664164913",
+    "pairing_share_complement": "1.14149664164913",
+    "null_links_gram_is_1_minus_J": true,
+    "null_links_orth_E8": true,
+    "link_basis_residual": [
+     "1.73e-151",
+     "3.02e-150"
+    ],
+    "v+ complement part in link basis (normalised to sum 1)": [
+     "0.1148016753",
+     "0.1470194057",
+     "0.1882786607",
+     "0.2411168369",
+     "0.3087834214"
+    ],
+    "v- complement part in link basis (normalised to sum 1)": [
+     "0.3087834214",
+     "0.2411168369",
+     "0.1882786607",
+     "0.1470194057",
+     "0.1148016753"
+    ],
+    "v+ compl: time-part norm, space-part norm, space/time": [
+     "-0.0715921719",
+     "0.002123380394",
+     "0.02965939345"
+    ],
+    "v- compl: time-part norm, space-part norm, space/time": [
+     "-17.20766258",
+     "0.5103688349",
+     "0.02965939345"
+    ],
+    "v+ complement sign (c.c)": "timelike",
+    "v- complement sign (c.c)": "timelike",
+    "compressed_P_c_T_on_complement_eigs_abs": [
+     "0.8187888158",
+     "0.8187888158",
+     "0.8710479417",
+     "0.8710479417",
+     "1.965948237"
+    ],
+    "n_i . v+ (v-=-1 norm)": [
+     "-0.2648063278",
+     "-0.2551684211",
+     "-0.2428257499",
+     "-0.2270192544",
+     "-0.206776853"
+    ],
+    "n_i . v-": [
+     "-3.205753265",
+     "-3.519580192",
+     "-3.764635303",
+     "-3.955989208",
+     "-4.105409951"
+    ]
+   },
+   "E8 first then tail": {
+    "n": 13,
+    "order": "E8 first then tail",
+    "charpoly": "(x + 1)*(x**4 + 1)*(x**8 - x**5 - x**4 - x**3 + 1)",
+    "cyclotomic": [
+     [
+      2,
+      1
+     ],
+     [
+      8,
+      1
+     ]
+    ],
+    "salem_degree": 8,
+    "lambda": "1.280638156267757596701902532710676301595",
+    "log_lambda": "0.2473585132761740881867317484208468651288",
+    "angles_over_2pi": [
+     "0.21825021377360138437470675339318",
+     "0.30638474439650901536291431861011",
+     "0.42190410759417019892906088578075"
+    ],
+    "resid_eig": [
+     "5.81e-152",
+     "8.14e-152"
+    ],
+    "v+.v+": "3.5882e-153",
+    "v-.v-": "-4.5712e-156",
+    "v+.v- (v+ unit euclid, v- scaled to -1 pairing)": "-1",
+    "plane_gram_eigs": [
+     "-1.0",
+     "1.0"
+    ],
+    "complement_dim": 11,
+    "complement_min_eig": "0.138982",
+    "complement_positive_definite": true,
+    "T_on_complement_isometry_err": "1.06e-149",
+    "complement_spectrum_modulus_max_dev": "7.64e-151",
+    "E8part_norm_v+": "0.069468791502",
+    "compl_norm_v+": "-0.069468791502",
+    "E8part_norm_v-": "16.697293748",
+    "compl_norm_v-": "-16.697293748",
+    "pairing_share_E8": "-0.14149664164913",
+    "pairing_share_complement": "1.14149664164913",
+    "null_links_gram_is_1_minus_J": true,
+    "null_links_orth_E8": true,
+    "link_basis_residual": [
+     "1.73e-151",
+     "3.02e-150"
+    ],
+    "v+ complement part in link basis (normalised to sum 1)": [
+     "0.1148016753",
+     "0.1470194057",
+     "0.1882786607",
+     "0.2411168369",
+     "0.3087834214"
+    ],
+    "v- complement part in link basis (normalised to sum 1)": [
+     "0.3087834214",
+     "0.2411168369",
+     "0.1882786607",
+     "0.1470194057",
+     "0.1148016753"
+    ],
+    "v+ compl: time-part norm, space-part norm, space/time": [
+     "-0.0715921719",
+     "0.002123380394",
+     "0.02965939345"
+    ],
+    "v- compl: time-part norm, space-part norm, space/time": [
+     "-17.20766258",
+     "0.5103688349",
+     "0.02965939345"
+    ],
+    "v+ complement sign (c.c)": "timelike",
+    "v- complement sign (c.c)": "timelike",
+    "compressed_P_c_T_on_complement_eigs_abs": [
+     "0.8187888158",
+     "0.8187888158",
+     "0.8710479417",
+     "0.8710479417",
+     "1.965948237"
+    ],
+    "n_i . v+ (v-=-1 norm)": [
+     "-0.2648063278",
+     "-0.2551684211",
+     "-0.2428257499",
+     "-0.2270192544",
+     "-0.206776853"
+    ],
+    "n_i . v-": [
+     "-3.205753265",
+     "-3.519580192",
+     "-3.764635303",
+     "-3.955989208",
+     "-4.105409951"
+    ]
+   }
+  },
+  "E18": {
+   "bipartite": {
+    "n": 18,
+    "order": "bipartite",
+    "charpoly": "(x**2 + x + 1)*(x**4 - x**2 + 1)*(x**12 - x**8 - x**7 - x**6 - x**5 - x**4 + 1)",
+    "cyclotomic": [
+     [
+      3,
+      1
+     ],
+     [
+      12,
+      1
+     ]
+    ],
+    "salem_degree": 12,
+    "lambda": "1.315914431925947226660596770360290785094",
+    "log_lambda": "0.2745318094562801094775384439177617373406",
+    "angles_over_2pi": [
+     "0.14923688879104571772318055173112",
+     "0.21254432606001566659334967176206",
+     "0.27439579096027045473489061894668",
+     "0.3795322238957890617862012985255",
+     "0.47071223365565525916371651847942"
+    ],
+    "resid_eig": [
+     "1.29e-121",
+     "4.23e-121"
+    ],
+    "v+.v+": "-1.1513e-123",
+    "v-.v-": "7.4724e-125",
+    "v+.v- (v+ unit euclid, v- scaled to -1 pairing)": "-1",
+    "plane_gram_eigs": [
+     "-1.0",
+     "1.0"
+    ],
+    "complement_dim": 16,
+    "complement_min_eig": "0.0681483",
+    "complement_positive_definite": true,
+    "T_on_complement_isometry_err": "1.74e-120",
+    "complement_spectrum_modulus_max_dev": "2.9e-120"
+   }
+  },
+  "E25": {
+   "bipartite": {
+    "n": 25,
+    "order": "bipartite",
+    "charpoly": "(x + 1)*(x**6 - x**3 + 1)*(x**18 - x**13 - x**12 - x**11 - x**10 - 2*x**9 - x**8 - x**7 - x**6 - x**5 + 1)",
+    "cyclotomic": [
+     [
+      2,
+      1
+     ],
+     [
+      18,
+      1
+     ]
+    ],
+    "salem_degree": 18,
+    "lambda": "1.323576201646802347540614315978025930685",
+    "log_lambda": "0.2803373168846403538807567694298823170447",
+    "angles_over_2pi": [
+     "0.10246062693814287506772642238833",
+     "0.14725887722895678715104417582434",
+     "0.19126107256704950996811501487021",
+     "0.23477650070426779496680329750347",
+     "0.31980030386411898436013552716025",
+     "0.35869647174245222167989594828024",
+     "0.4196281549785781753437425775631",
+     "0.45859785944250467961028459680961"
+    ],
+    "resid_eig": [
+     "5.96e-121",
+     "3.45e-121"
+    ],
+    "v+.v+": "-9.4719e-122",
+    "v-.v-": "-7.992e-125",
+    "v+.v- (v+ unit euclid, v- scaled to -1 pairing)": "-1",
+    "plane_gram_eigs": [
+     "-1.0",
+     "1.0"
+    ],
+    "complement_dim": 23,
+    "complement_min_eig": "0.0303845",
+    "complement_positive_definite": true,
+    "T_on_complement_isometry_err": "2.98e-120",
+    "complement_spectrum_modulus_max_dev": "2.13e-120"
+   }
+  },
+  "E38": {
+   "bipartite": {
+    "n": 38,
+    "order": "bipartite",
+    "charpoly": "(x**8 + x**7 - x**5 - x**4 - x**3 + x + 1)*(x**30 - x**24 - x**23 - x**22 - x**21 - 2*x**20 - 2*x**19 - 2*x**18 - 2*x**17 - 2*x**16 - 3*x**15 - 2*x**14 - 2*x**13 - 2*x**12 - 2*x**11 - 2*x**10 - x**9 - x**8 - x**7 - x**6 + 1)",
+    "cyclotomic": [
+     [
+      30,
+      1
+     ]
+    ],
+    "salem_degree": 30,
+    "lambda": "1.324688951067706413677192359181142141015",
+    "log_lambda": "0.2811776779680080151487810943566853837572",
+    "angles_over_2pi": [
+     "0.06383339034687386255232071893747",
+     "0.092947863695023323604696106235581",
+     "0.1214610375246139294892176699313",
+     "0.14966575569755403023499326637077",
+     "0.17768360120908823378606376179805",
+     "0.20556718743654294437573763885687",
+     "0.26097066226737919105285328316629",
+     "0.28842903043792532034237931371973",
+     "0.31557437809848684019450922227923",
+     "0.34203095949420524898113309955505",
+     "0.38778331808895864914723722825273",
+     "0.40882419420554876487725564503936",
+     "0.45961766070115356591556689021376",
+     "0.48649181350416048864778788902343"
+    ],
+    "resid_eig": [
+     "6.31e-121",
+     "1.79e-121"
+    ],
+    "v+.v+": "-9.9857e-122",
+    "v-.v-": "2.7495e-125",
+    "v+.v- (v+ unit euclid, v- scaled to -1 pairing)": "-1",
+    "plane_gram_eigs": [
+     "-1.0",
+     "1.0"
+    ],
+    "complement_dim": 36,
+    "complement_min_eig": "0.0109562",
+    "complement_positive_definite": true,
+    "T_on_complement_isometry_err": "3.86e-120",
+    "complement_spectrum_modulus_max_dev": "5.23e-120"
+   }
+  }
+ },
+ "angles": {
+  "E10": {
+   "n_pairs": 4,
+   "angles_over_2pi_32digits": [
+    "0.17448597013646176942443123537933",
+    "0.2972156139472614100465410272769",
+    "0.38127708213640867840353807857232",
+    "0.44615049411381316042812676553987"
+   ],
+   "pslq_relation_among_angles_and_1_maxcoeff_1e8": null,
+   "cyclotomic_orders": [],
+   "independent_irrational_angles": 4,
+   "equidist": {
+    "0": {
+     "100": {
+      "Dstar": 0.02644895563322336,
+      "N*Dstar": 2.644895563322336,
+      "largest_gap": 0.01317731313862075,
+      "min_dist_to_0": 0.005793431735712171,
+      "min_k*dist": 0.17448597013646178
+     },
+     "1000": {
+      "Dstar": 0.002373122815592481,
+      "N*Dstar": 2.3731228155924806,
+      "largest_gap": 0.0015904496671964585,
+      "min_dist_to_0": 0.0005683669330732721,
+      "min_k*dist": 0.17448597013646178
+     },
+     "10000": {
+      "Dstar": 0.00030942605889361374,
+      "N*Dstar": 3.0942605889361374,
+      "largest_gap": 0.00011465113202346888,
+      "min_dist_to_0": 4.888727043739216e-06,
+      "min_k*dist": 0.04303546416603632
+     },
+     "100000": {
+      "Dstar": 7.090598875422738e-05,
+      "N*Dstar": 7.090598875422738,
+      "largest_gap": 6.576386158585468e-05,
+      "min_dist_to_0": 4.888727043739216e-06,
+      "min_k*dist": 0.04303546416603632
+     }
+    },
+    "1": {
+     "100": {
+      "Dstar": 0.027130166831618174,
+      "N*Dstar": 2.7130166831618174,
+      "largest_gap": 0.02179929262473025,
+      "min_dist_to_0": 0.0030222839513278643,
+      "min_k*dist": 0.11182450619913098
+     },
+     "1000": {
+      "Dstar": 0.002345173525602373,
+      "N*Dstar": 2.345173525602373,
+      "largest_gap": 0.002378978985892455,
+      "min_dist_to_0": 0.0006433049654354451,
+      "min_k*dist": 0.11182450619913098
+     },
+     "10000": {
+      "Dstar": 0.00036438093153079443,
+      "N*Dstar": 3.6438093153079443,
+      "largest_gap": 0.0001942408758494052,
+      "min_dist_to_0": 6.058233788730494e-05,
+      "min_k*dist": 0.11182450619913098
+     },
+     "100000": {
+      "Dstar": 3.8483708537873085e-05,
+      "N*Dstar": 3.8483708537873085,
+      "largest_gap": 1.2493862187712423e-05,
+      "min_dist_to_0": 1.8869730509144222e-06,
+      "min_k*dist": 0.11182450619913098
+     }
+    },
+    "2": {
+     "100": {
+      "Dstar": 0.021448018405262337,
+      "N*Dstar": 2.1448018405262337,
+      "largest_gap": 0.022941757632940485,
+      "min_dist_to_0": 0.006818724864582247,
+      "min_k*dist": 0.14319322215622718
+     },
+     "1000": {
+      "Dstar": 0.0023097068903462914,
+      "N*Dstar": 2.309706890346291,
+      "largest_gap": 0.0018475587861949139,
+      "min_dist_to_0": 0.0006380242529988589,
+      "min_k*dist": 0.14319322215622718
+     },
+     "10000": {
+      "Dstar": 0.0003373897143265636,
+      "N*Dstar": 3.373897143265636,
+      "largest_gap": 0.0003054543889902117,
+      "min_dist_to_0": 6.651397280177385e-05,
+      "min_k*dist": 0.10728703812926121
+     },
+     "100000": {
+      "Dstar": 4.932003327293155e-05,
+      "N*Dstar": 4.932003327293155,
+      "largest_gap": 1.4832452253754624e-05,
+      "min_dist_to_0": 2.549429488962751e-06,
+      "min_k*dist": 0.10728703812926121
+     }
+    },
+    "3": {
+     "100": {
+      "Dstar": 0.02283557619454754,
+      "N*Dstar": 2.283557619454754,
+      "largest_gap": 0.01535444702431854,
+      "min_dist_to_0": 0.00021788260214461452,
+      "min_k*dist": 0.014162369139399944
+     },
+     "1000": {
+      "Dstar": 0.012785219764523542,
+      "N*Dstar": 12.785219764523543,
+      "largest_gap": 0.012304090594294492,
+      "min_dist_to_0": 0.00021788260214461452,
+      "min_k*dist": 0.014162369139399944
+     },
+     "10000": {
+      "Dstar": 0.0011273029448357896,
+      "N*Dstar": 11.273029448357896,
+      "largest_gap": 0.00011521772794620411,
+      "min_dist_to_0": 1.255285374779369e-05,
+      "min_k*dist": 0.014162369139399944
+     },
+     "100000": {
+      "Dstar": 0.00013579819887139712,
+      "N*Dstar": 13.579819887139712,
+      "largest_gap": 1.255285374779369e-05,
+      "min_dist_to_0": 2.2420442160837345e-06,
+      "min_k*dist": 0.014162369139399944
+     }
+    }
+   }
+  },
+  "E11": {
+   "n_pairs": 4,
+   "angles_over_2pi_32digits": [
+    "0.15442581942224965937154860443869",
+    "0.26593681734550942437074322898285",
+    "0.36020581195550342298093673272542",
+    "0.41117100075470442825749873102179"
+   ],
+   "pslq_relation_among_angles_and_1_maxcoeff_1e8": null,
+   "cyclotomic_orders": [
+    [
+     2,
+     1
+    ]
+   ],
+   "independent_irrational_angles": 4,
+   "equidist": {
+    "0": {
+     "100": {
+      "Dstar": 0.03397297430853208,
+      "N*Dstar": 3.397297430853208,
+      "largest_gap": 0.028231168531028694,
+      "min_dist_to_0": 0.0075356524892455715,
+      "min_k*dist": 0.09796348236019242
+     },
+     "1000": {
+      "Dstar": 0.0051112832205466585,
+      "N*Dstar": 5.1112832205466585,
+      "largest_gap": 0.0018013282113845674,
+      "min_dist_to_0": 0.0001101132145691263,
+      "min_k*dist": 0.05847011693620606
+     },
+     "10000": {
+      "Dstar": 0.0005211772586257157,
+      "N*Dstar": 5.211772586257157,
+      "largest_gap": 0.00011011321456921852,
+      "min_dist_to_0": 3.951677827851441e-05,
+      "min_k*dist": 0.05847011693620606
+     },
+     "100000": {
+      "Dstar": 4.8346650204367236e-05,
+      "N*Dstar": 4.834665020436724,
+      "largest_gap": 1.4205417479207227e-05,
+      "min_dist_to_0": 5.768297212701995e-06,
+      "min_k*dist": 0.05847011693620606
+     }
+    },
+    "1": {
+     "100": {
+      "Dstar": 0.01537052563169894,
+      "N*Dstar": 1.537052563169894,
+      "largest_gap": 0.010947739817358693,
+      "min_dist_to_0": 0.001939169522114148,
+      "min_k*dist": 0.16421609726037956
+     },
+     "1000": {
+      "Dstar": 0.001701902672292449,
+      "N*Dstar": 1.701902672292449,
+      "largest_gap": 0.001939169522114148,
+      "min_dist_to_0": 0.0006872773153260292,
+      "min_k*dist": 0.16421609726037956
+     },
+     "10000": {
+      "Dstar": 0.0003635109639022402,
+      "N*Dstar": 3.635109639022402,
+      "largest_gap": 0.00012266242386405057,
+      "min_dist_to_0": 4.869722785771913e-05,
+      "min_k*dist": 0.16421609726037956
+     },
+     "100000": {
+      "Dstar": 3.8796291266685046e-05,
+      "N*Dstar": 3.8796291266685046,
+      "largest_gap": 2.342925970921783e-05,
+      "min_dist_to_0": 1.8387084394397084e-06,
+      "min_k*dist": 0.07490714311433429
+     }
+    },
+    "2": {
+     "100": {
+      "Dstar": 0.024358291381739894,
+      "N*Dstar": 2.4358291381739896,
+      "largest_gap": 0.02744547071429121,
+      "min_dist_to_0": 0.005145298887585575,
+      "min_k*dist": 0.12863247218963939
+     },
+     "1000": {
+      "Dstar": 0.0024317848828168676,
+      "N*Dstar": 2.4317848828168676,
+      "largest_gap": 0.0017073463348590279,
+      "min_dist_to_0": 1.1629941504387453e-05,
+      "min_k*dist": 0.006780255897057885
+     },
+     "10000": {
+      "Dstar": 0.00158365837147309,
+      "N*Dstar": 15.836583714730901,
+      "largest_gap": 0.001532897212292994,
+      "min_dist_to_0": 1.1629941504387453e-05,
+      "min_k*dist": 0.006780255897057885
+     },
+     "100000": {
+      "Dstar": 0.00021429622821562272,
+      "N*Dstar": 21.429622821562273,
+      "largest_gap": 1.1629941504498476e-05,
+      "min_dist_to_0": 2.2550662881481998e-06,
+      "min_k*dist": 0.006780255897057885
+     }
+    },
+    "3": {
+     "100": {
+      "Dstar": 0.0175839275483749,
+      "N*Dstar": 1.75839275483749,
+      "largest_gap": 0.015483055093423292,
+      "min_dist_to_0": 0.0053900679233985435,
+      "min_k*dist": 0.17158078189042014
+     },
+     "1000": {
+      "Dstar": 0.0029803290677633543,
+      "N*Dstar": 2.9803290677633543,
+      "largest_gap": 0.0026414732163091426,
+      "min_dist_to_0": 0.0006871486767723667,
+      "min_k*dist": 0.13536828932415623
+     },
+     "10000": {
+      "Dstar": 0.00022509888291266655,
+      "N*Dstar": 2.2509888291266655,
+      "largest_gap": 0.0001515412228704216,
+      "min_dist_to_0": 4.441973209001748e-05,
+      "min_k*dist": 0.13536828932415623
+     },
+     "100000": {
+      "Dstar": 4.035074836167274e-05,
+      "N*Dstar": 4.035074836167274,
+      "largest_gap": 1.828202660036915e-05,
+      "min_dist_to_0": 7.855678889279183e-06,
+      "min_k*dist": 0.13536828932415623
+     }
+    }
+   }
+  },
+  "E12": {
+   "n_pairs": 4,
+   "angles_over_2pi_32digits": [
+    "0.13827233915737767975701853775331",
+    "0.23992555434254287698094873024739",
+    "0.39119141678369902444768729665306",
+    "0.45528858385119250662849394074666"
+   ],
+   "pslq_relation_among_angles_and_1_maxcoeff_1e8": null,
+   "cyclotomic_orders": [
+    [
+     3,
+     1
+    ]
+   ],
+   "independent_irrational_angles": 4,
+   "equidist": {
+    "0": {
+     "100": {
+      "Dstar": 0.01617871325902144,
+      "N*Dstar": 1.617871325902144,
+      "largest_gap": 0.012297954770450821,
+      "min_dist_to_0": 0.0024001192064980748,
+      "min_k*dist": 0.1382723391573777
+     },
+     "1000": {
+      "Dstar": 0.003167097517465911,
+      "N*Dstar": 3.167097517465911,
+      "largest_gap": 0.0021027604685378565,
+      "min_dist_to_0": 0.0002973587379603016,
+      "min_k*dist": 0.12043028887392215
+     },
+     "10000": {
+      "Dstar": 0.00025533695832133385,
+      "N*Dstar": 2.5533695832133385,
+      "largest_gap": 0.0002761094351446669,
+      "min_dist_to_0": 2.1249302815662396e-05,
+      "min_k*dist": 0.07084517558741843
+     },
+     "100000": {
+      "Dstar": 4.357505493078617e-05,
+      "N*Dstar": 4.357505493078618,
+      "largest_gap": 2.111780135638508e-05,
+      "min_dist_to_0": 1.3150145938833901e-07,
+      "min_k*dist": 0.006191220209462389
+     }
+    },
+    "1": {
+     "100": {
+      "Dstar": 0.034342130033258644,
+      "N*Dstar": 3.4342130033258647,
+      "largest_gap": 0.034714358320544314,
+      "min_dist_to_0": 0.0018611414364281265,
+      "min_k*dist": 0.04652853591070316
+     },
+     "1000": {
+      "Dstar": 0.004341038321847929,
+      "N*Dstar": 4.341038321847929,
+      "largest_gap": 0.0018611414364281265,
+      "min_dist_to_0": 0.000647328971589145,
+      "min_k*dist": 0.04652853591070316
+     },
+     "10000": {
+      "Dstar": 0.0006513875929771949,
+      "N*Dstar": 6.513875929771949,
+      "largest_gap": 0.00024310157989204662,
+      "min_dist_to_0": 8.084547833941969e-05,
+      "min_k*dist": 0.04652853591070316
+     },
+     "100000": {
+      "Dstar": 9.50033485426216e-05,
+      "N*Dstar": 9.50033485426216,
+      "largest_gap": 7.745460909713842e-05,
+      "min_dist_to_0": 5.651448737305644e-07,
+      "min_k*dist": 0.006984060349562314
+     }
+    },
+    "2": {
+     "100": {
+      "Dstar": 0.03914167836990244,
+      "N*Dstar": 3.914167836990244,
+      "largest_gap": 0.036250674156737606,
+      "min_dist_to_0": 0.0025974139749224134,
+      "min_k*dist": 0.05974052142321551
+     },
+     "1000": {
+      "Dstar": 0.005971281592442007,
+      "N*Dstar": 5.971281592442007,
+      "largest_gap": 0.0024842924827459534,
+      "min_dist_to_0": 0.00011312149217657108,
+      "min_k*dist": 0.04366489598015644
+     },
+     "10000": {
+      "Dstar": 0.0004566677488659354,
+      "N*Dstar": 4.566677488659354,
+      "largest_gap": 0.00011312149217657108,
+      "min_dist_to_0": 4.380345138499386e-06,
+      "min_k*dist": 0.038787956201412066
+     },
+     "100000": {
+      "Dstar": 0.0001441266488242804,
+      "N*Dstar": 14.41266488242804,
+      "largest_gap": 6.93180407914662e-05,
+      "min_dist_to_0": 4.380345138499386e-06,
+      "min_k*dist": 0.038787956201412066
+     }
+    },
+    "3": {
+     "100": {
+      "Dstar": 0.024027453392674425,
+      "N*Dstar": 2.4027453392674425,
+      "largest_gap": 0.024027453392674425,
+      "min_dist_to_0": 0.008174422363117573,
+      "min_k*dist": 0.0899186459942933
+     },
+     "1000": {
+      "Dstar": 0.005891875545824099,
+      "N*Dstar": 5.8918755458240994,
+      "largest_gap": 0.004703726486369408,
+      "min_dist_to_0": 0.0004958136966783153,
+      "min_k*dist": 0.06098508469143278
+     },
+     "10000": {
+      "Dstar": 0.00046004711087954675,
+      "N*Dstar": 4.6004711087954675,
+      "largest_gap": 0.0002414032162645352,
+      "min_dist_to_0": 1.300726414925923e-05,
+      "min_k*dist": 0.05251032537055951
+     },
+     "100000": {
+      "Dstar": 0.00010616732370505311,
+      "N*Dstar": 10.61673237050531,
+      "largest_gap": 1.300726414932285e-05,
+      "min_dist_to_0": 5.734802571397334e-06,
+      "min_k*dist": 0.05251032537055951
+     }
+    }
+   }
+  },
+  "E13": {
+   "n_pairs": 3,
+   "angles_over_2pi_32digits": [
+    "0.21825021377360138437470675339318",
+    "0.30638474439650901536291431861011",
+    "0.42190410759417019892906088578075"
+   ],
+   "pslq_relation_among_angles_and_1_maxcoeff_1e8": null,
+   "cyclotomic_orders": [
+    [
+     2,
+     1
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "independent_irrational_angles": 3,
+   "equidist": {
+    "0": {
+     "100": {
+      "Dstar": 0.016754061698426304,
+      "N*Dstar": 1.6754061698426304,
+      "largest_gap": 0.01599315924475575,
+      "min_dist_to_0": 0.0037617575480761406,
+      "min_k*dist": 0.20689666514418772
+     },
+     "1000": {
+      "Dstar": 0.002459383015736949,
+      "N*Dstar": 2.459383015736949,
+      "largest_gap": 0.0018694994431739387,
+      "min_dist_to_0": 0.0009233703907227279,
+      "min_k*dist": 0.20689666514418772
+     },
+     "10000": {
+      "Dstar": 0.0008588765776568613,
+      "N*Dstar": 8.588765776568613,
+      "largest_gap": 0.0007640597586239251,
+      "min_dist_to_0": 2.2758661728405905e-05,
+      "min_k*dist": 0.024192457417295476
+     },
+     "100000": {
+      "Dstar": 9.257866877498966e-05,
+      "N*Dstar": 9.257866877498966,
+      "largest_gap": 1.3023921586419185e-05,
+      "min_dist_to_0": 3.28918144427115e-06,
+      "min_k*dist": 0.024192457417295476
+     }
+    },
+    "1": {
+     "100": {
+      "Dstar": 0.018242251289302347,
+      "N*Dstar": 1.8242251289302347,
+      "largest_gap": 0.01699832284538283,
+      "min_dist_to_0": 0.004145847416441084,
+      "min_k*dist": 0.22097819698997678
+     },
+     "1000": {
+      "Dstar": 0.003723334523417443,
+      "N*Dstar": 3.723334523417443,
+      "largest_gap": 0.003315981057203876,
+      "min_dist_to_0": 0.0004149331796186103,
+      "min_k*dist": 0.09750929721037341
+     },
+     "10000": {
+      "Dstar": 0.0005694521467839442,
+      "N*Dstar": 5.694521467839442,
+      "largest_gap": 0.0004044800403835147,
+      "min_dist_to_0": 3.4843797450553495e-06,
+      "min_k*dist": 0.008404323945073504
+     },
+     "100000": {
+      "Dstar": 0.00030047495387008905,
+      "N*Dstar": 30.047495387008905,
+      "largest_gap": 0.0002755579898164884,
+      "min_dist_to_0": 3.4843797450553495e-06,
+      "min_k*dist": 0.008404323945073504
+     }
+    },
+    "2": {
+     "100": {
+      "Dstar": 0.0205344241188522,
+      "N*Dstar": 2.05344241188522,
+      "largest_gap": 0.01617804428923386,
+      "min_dist_to_0": 0.0018628860268927315,
+      "min_k*dist": 0.11922470572113482
+     },
+     "1000": {
+      "Dstar": 0.0019177024910205787,
+      "N*Dstar": 1.9177024910205787,
+      "largest_gap": 0.0018628860268927738,
+      "min_dist_to_0": 0.0005879299528008035,
+      "min_k*dist": 0.11922470572113482
+     },
+     "10000": {
+      "Dstar": 0.0003275580765307873,
+      "N*Dstar": 3.275580765307873,
+      "largest_gap": 0.00019154527883957773,
+      "min_dist_to_0": 9.24491103491985e-05,
+      "min_k*dist": 0.11922470572113482
+     },
+     "100000": {
+      "Dstar": 5.169648203828814e-05,
+      "N*Dstar": 5.169648203828814,
+      "largest_gap": 4.591970336143003e-05,
+      "min_dist_to_0": 6.647058141129314e-06,
+      "min_k*dist": 0.06779334598137787
+     }
+    }
+   }
+  },
+  "E18": {
+   "n_pairs": 5,
+   "angles_over_2pi_32digits": [
+    "0.14923688879104571772318055173112",
+    "0.21254432606001566659334967176206",
+    "0.27439579096027045473489061894668",
+    "0.3795322238957890617862012985255",
+    "0.47071223365565525916371651847942"
+   ],
+   "pslq_relation_among_angles_and_1_maxcoeff_1e8": null,
+   "cyclotomic_orders": [
+    [
+     3,
+     1
+    ],
+    [
+     12,
+     1
+    ]
+   ],
+   "independent_irrational_angles": 5
+  },
+  "E25": {
+   "n_pairs": 8,
+   "angles_over_2pi_32digits": [
+    "0.10246062693814287506772642238833",
+    "0.14725887722895678715104417582434",
+    "0.19126107256704950996811501487021",
+    "0.23477650070426779496680329750347",
+    "0.31980030386411898436013552716025",
+    "0.35869647174245222167989594828024",
+    "0.4196281549785781753437425775631",
+    "0.45859785944250467961028459680961"
+   ],
+   "pslq_relation_among_angles_and_1_maxcoeff_1e8": null,
+   "cyclotomic_orders": [
+    [
+     2,
+     1
+    ],
+    [
+     18,
+     1
+    ]
+   ],
+   "independent_irrational_angles": 8
+  },
+  "E38": {
+   "n_pairs": 14,
+   "angles_over_2pi_32digits": [
+    "0.06383339034687386255232071893747",
+    "0.092947863695023323604696106235581",
+    "0.1214610375246139294892176699313",
+    "0.14966575569755403023499326637077",
+    "0.17768360120908823378606376179805",
+    "0.20556718743654294437573763885687",
+    "0.26097066226737919105285328316629",
+    "0.28842903043792532034237931371973",
+    "0.31557437809848684019450922227923",
+    "0.34203095949420524898113309955505",
+    "0.38778331808895864914723722825273",
+    "0.40882419420554876487725564503936",
+    "0.45961766070115356591556689021376",
+    "0.48649181350416048864778788902343"
+   ],
+   "pslq_relation_among_angles_and_1_maxcoeff_1e8": [
+    48601177,
+    -49438665,
+    -4933611,
+    54145743,
+    -59769465,
+    -7727027,
+    62620404,
+    22113532,
+    47908733,
+    -56532569,
+    43740188,
+    -24045498,
+    -13104884,
+    21069195,
+    -23664446
+   ],
+   "cyclotomic_orders": [
+    [
+     30,
+     1
+    ]
+   ],
+   "independent_irrational_angles": "relation found"
+  }
+ },
+ "B": {
+  "random_coxeter_orders": {
+   "E10": {
+    "n_orders": 30,
+    "share_E8_min": 0.207824537228949,
+    "share_E8_max": 0.207824537228949,
+    "space_over_time_min": 0.006561154237,
+    "space_over_time_max": 0.006561154237,
+    "max/min link coordinate range": [
+     1.1762808180841553,
+     1.1762808180841553
+    ],
+    "all_complement_timelike": true,
+    "n_distinct_Coxeter_matrices": 29,
+    "n_distinct_share_values(1e-9)": 1,
+    "any_link_symmetric(max/min<1.0001)": false
+   },
+   "E11": {
+    "n_orders": 30,
+    "share_E8_min": 0.033039804258152,
+    "share_E8_max": 0.033039804258152,
+    "space_over_time_min": 0.01417644362,
+    "space_over_time_max": 0.01417644362,
+    "max/min link coordinate range": [
+     1.5138630819422543,
+     1.5138630819422543
+    ],
+    "all_complement_timelike": true,
+    "n_distinct_Coxeter_matrices": 29,
+    "n_distinct_share_values(1e-9)": 1,
+    "any_link_symmetric(max/min<1.0001)": false
+   },
+   "E12": {
+    "n_orders": 30,
+    "share_E8_min": -0.0741918153916578,
+    "share_E8_max": -0.0741918153916578,
+    "space_over_time_min": 0.02200939117,
+    "space_over_time_max": 0.02200939117,
+    "max/min link coordinate range": [
+     2.0062445505607496,
+     2.0062445505607496
+    ],
+    "all_complement_timelike": true,
+    "n_distinct_Coxeter_matrices": 30,
+    "n_distinct_share_values(1e-9)": 1,
+    "any_link_symmetric(max/min<1.0001)": false
+   },
+   "E13": {
+    "n_orders": 30,
+    "share_E8_min": -0.14149664164913,
+    "share_E8_max": -0.14149664164913,
+    "space_over_time_min": 0.02965939345,
+    "space_over_time_max": 0.02965939345,
+    "max/min link coordinate range": [
+     2.689711805973967,
+     2.689711805973967
+    ],
+    "all_complement_timelike": true,
+    "n_distinct_Coxeter_matrices": 30,
+    "n_distinct_share_values(1e-9)": 1,
+    "any_link_symmetric(max/min<1.0001)": false
+   }
+  },
+  "orbits": {
+   "E10": {
+    "n": 10,
+    "order": "bipartite",
+    "K": 300,
+    "starts": {
+     "n_1 (null link)": {
+      "x.x": 0,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "-0.39092402586",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "-0.388847848375",
+       "-0.390887643674",
+       "-0.390924058677",
+       "-0.39092402586",
+       "-0.39092402586"
+      ],
+      "(x_k - x)^2 = -2 s_k / lambda^k at ks": [
+       "0.7776956967",
+       "0.7817752873",
+       "0.7818481174",
+       "0.7818480517",
+       "0.7818480517"
+      ],
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ]
+     },
+     "n_2 (null link)": {
+      "x.x": 0,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "-0.39092402586",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "-0.388847848375",
+       "-0.390887643674",
+       "-0.390924058677",
+       "-0.39092402586",
+       "-0.39092402586"
+      ],
+      "(x_k - x)^2 = -2 s_k / lambda^k at ks": [
+       "0.7776956967",
+       "0.7817752873",
+       "0.7818481174",
+       "0.7818480517",
+       "0.7818480517"
+      ],
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ]
+     },
+     "E8 simple root 0": {
+      "x.x": 2,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "0.0613237717873",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "0.0388847848375",
+       "0.0617191016328",
+       "0.0613238264803",
+       "0.0613237717873",
+       "0.0613237717873"
+      ],
+      "geodesic_time arccosh(x.T^k x /2)/k": [
+       null,
+       "0.1066539091",
+       "0.1344417438",
+       "0.1483996734",
+       "0.1530523196"
+      ],
+      "log lambda": "0.162357612",
+      "slope [arccosh(s_300/2)-arccosh(s_250/2)]/50": "0.162357612008",
+      "x.T^k x sign for k": "mixed",
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ]
+     },
+     "E9 node (idx 7)": {
+      "x.x": 2,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "0.0415824732249",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "0.0388847848375",
+       "0.0417423875777",
+       "0.0415823961669",
+       "0.0415824732249",
+       "0.0415824732249"
+      ],
+      "geodesic_time arccosh(x.T^k x /2)/k": [
+       null,
+       "0.09883182797",
+       "0.1305568283",
+       "0.1464572294",
+       "0.151757357"
+      ],
+      "log lambda": "0.162357612",
+      "slope [arccosh(s_300/2)-arccosh(s_250/2)]/50": "0.162357612008",
+      "x.T^k x sign for k": "mixed",
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ]
+     },
+     "far node idx 8": {
+      "x.x": 2,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "0.0103274110511",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "0.0388847848375",
+       "0.0104355968944",
+       "0.0103273465791",
+       "0.0103274110511",
+       "0.0103274110511"
+      ],
+      "geodesic_time arccosh(x.T^k x /2)/k": [
+       null,
+       "0.07109061467",
+       "0.1166280131",
+       "0.1394928437",
+       "0.1471144332"
+      ],
+      "log lambda": "0.162357612",
+      "slope [arccosh(s_300/2)-arccosh(s_250/2)]/50": "0.162357612008",
+      "x.T^k x sign for k": "mixed",
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ]
+     },
+     "random root": {
+      "x.x": 2,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "0.0415824732249",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "0.0388847848375",
+       "0.0417423875777",
+       "0.0415823961669",
+       "0.0415824732249",
+       "0.0415824732249"
+      ],
+      "geodesic_time arccosh(x.T^k x /2)/k": [
+       null,
+       "0.09883182797",
+       "0.1305568283",
+       "0.1464572294",
+       "0.151757357"
+      ],
+      "log lambda": "0.162357612",
+      "slope [arccosh(s_300/2)-arccosh(s_250/2)]/50": "0.162357612008",
+      "x.T^k x sign for k": "mixed",
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ]
+     }
+    },
+    "dim of Salem (stretched) subspace = ker f_Salem(T)": 10,
+    "dim of the bounded (cyclotomic) subspace = ker p_cyc(T)": 0,
+    "ensemble(150 random roots), k=120: singular values of c_k/lambda^k (complement, link coords)": [
+     "3.79556",
+     "2.04346e-8"
+    ],
+    "same for all n root coordinates: x_k/lambda^k": [
+     "35.6876",
+     "3.48737e-8",
+     "2.2776e-8",
+     "1.85477e-8",
+     "1.49343e-8",
+     "1.34536e-8",
+     "1.12022e-8",
+     "1.04799e-8",
+     "1.01066e-8",
+     "1.15476e-17"
+    ],
+    "c_k/sum for first root at k=120 (link coords)": [
+     "0.54050047",
+     "0.45949953"
+    ],
+    "v+ complement link coords normalised": [
+     "0.540500476",
+     "0.459499524"
+    ],
+    "x_k = a_k v+ + b_k v- + r_k for one root: (k, |r_k|, |a_k|, |b_k|)": [
+     [
+      0,
+      "0.93629372",
+      "5.3319335",
+      "0.10534209"
+     ],
+     [
+      40,
+      "0.93629372",
+      "3526.3493",
+      "0.00015928003"
+     ],
+     [
+      80,
+      "0.93629372",
+      "2332200.7",
+      "2.4083563e-7"
+     ],
+     [
+      160,
+      "0.93629372",
+      "1.0201103e+12",
+      "5.5060423e-13"
+     ]
+    ]
+   },
+   "E12": {
+    "n": 12,
+    "order": "bipartite",
+    "K": 300,
+    "starts": {
+     "n_1 (null link)": {
+      "x.x": 0,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "-0.764521008357",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "-0.761613481354",
+       "-0.764510167375",
+       "-0.764521008304",
+       "-0.764521008357",
+       "-0.764521008357"
+      ],
+      "(x_k - x)^2 = -2 s_k / lambda^k at ks": [
+       "1.523226963",
+       "1.529020335",
+       "1.529042017",
+       "1.529042017",
+       "1.529042017"
+      ],
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ]
+     },
+     "n_4 (null link)": {
+      "x.x": 0,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "-0.801452247099",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "-0.800176189271",
+       "-0.801451225657",
+       "-0.801452247095",
+       "-0.801452247099",
+       "-0.801452247099"
+      ],
+      "(x_k - x)^2 = -2 s_k / lambda^k at ks": [
+       "1.600352379",
+       "1.602902451",
+       "1.602904494",
+       "1.602904494",
+       "1.602904494"
+      ],
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ]
+     },
+     "E8 simple root 0": {
+      "x.x": 2,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "0.0544721287707",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "0.057844061875",
+       "0.0544625088498",
+       "0.0544721288257",
+       "0.0544721287707",
+       "0.0544721287707"
+      ],
+      "geodesic_time arccosh(x.T^k x /2)/k": [
+       "0.0881373587",
+       "0.1738833423",
+       "0.2029875363",
+       "0.2175378668",
+       "0.222387977"
+      ],
+      "log lambda": "0.2320881973",
+      "slope [arccosh(s_300/2)-arccosh(s_250/2)]/50": "0.232088197339",
+      "x.T^k x sign for k": "positive",
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ]
+     },
+     "E9 node (idx 7)": {
+      "x.x": 2,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "0.0758607216238",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "0.0771254158333",
+       "0.0758624055075",
+       "0.0758607216394",
+       "0.0758607216238",
+       "0.0758607216238"
+      ],
+      "geodesic_time arccosh(x.T^k x /2)/k": [
+       "0.1031718534",
+       "0.1805115164",
+       "0.206299635",
+       "0.2191939162",
+       "0.2234920099"
+      ],
+      "log lambda": "0.2320881973",
+      "slope [arccosh(s_300/2)-arccosh(s_250/2)]/50": "0.232088197339",
+      "x.T^k x sign for k": "positive",
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ]
+     },
+     "far node idx 10": {
+      "x.x": 2,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "0.00443481550419",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "0.00964067697916",
+       "0.0044351171751",
+       "0.00443481548264",
+       "0.00443481550419",
+       "0.00443481550419"
+      ],
+      "geodesic_time arccosh(x.T^k x /2)/k": [
+       null,
+       "0.1237240878",
+       "0.1779055046",
+       "0.204996851",
+       "0.2140272998"
+      ],
+      "log lambda": "0.2320881973",
+      "slope [arccosh(s_300/2)-arccosh(s_250/2)]/50": "0.232088197339",
+      "x.T^k x sign for k": "mixed",
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ]
+     },
+     "random root": {
+      "x.x": 2,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "0.00443481550419",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "0.00964067697916",
+       "0.0044351171751",
+       "0.00443481548264",
+       "0.00443481550419",
+       "0.00443481550419"
+      ],
+      "geodesic_time arccosh(x.T^k x /2)/k": [
+       null,
+       "0.1237240878",
+       "0.1779055046",
+       "0.204996851",
+       "0.2140272998"
+      ],
+      "log lambda": "0.2320881973",
+      "slope [arccosh(s_300/2)-arccosh(s_250/2)]/50": "0.232088197339",
+      "x.T^k x sign for k": "mixed",
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ]
+     }
+    },
+    "dim of Salem (stretched) subspace = ker f_Salem(T)": 10,
+    "dim of the bounded (cyclotomic) subspace = ker p_cyc(T)": 2,
+    "ensemble(150 random roots), k=120: singular values of c_k/lambda^k (complement, link coords)": [
+     "2.80008",
+     "4.46559e-12",
+     "4.10427e-12",
+     "3.66264e-12"
+    ],
+    "same for all n root coordinates: x_k/lambda^k": [
+     "26.3683",
+     "7.95764e-12",
+     "5.95462e-12",
+     "4.29424e-12",
+     "3.77904e-12",
+     "3.11774e-12",
+     "2.69207e-12",
+     "2.68187e-12",
+     "2.38274e-12",
+     "1.99876e-12",
+     "1.9484e-12",
+     "7.8309e-25"
+    ],
+    "c_k/sum for first root at k=120 (link coords)": [
+     "0.34246897",
+     "0.17070151",
+     "0.27153549",
+     "0.21529403"
+    ],
+    "v+ complement link coords normalised": [
+     "0.342468971",
+     "0.1707015084",
+     "0.2715354932",
+     "0.2152940274"
+    ],
+    "x_k = a_k v+ + b_k v- + r_k for one root: (k, |r_k|, |a_k|, |b_k|)": [
+     [
+      0,
+      "1.3241377",
+      "2.0215362",
+      "0.061007875"
+     ],
+     [
+      40,
+      "1.3241377",
+      "21750.361",
+      "5.6702337e-6"
+     ],
+     [
+      80,
+      "1.3241377",
+      "2.3401915e+8",
+      "5.2700656e-10"
+     ],
+     [
+      160,
+      "1.3241377",
+      "2.7090765e+16",
+      "4.5524601e-18"
+     ]
+    ]
+   },
+   "E13": {
+    "n": 13,
+    "order": "bipartite",
+    "K": 300,
+    "starts": {
+     "n_1 (null link)": {
+      "x.x": 0,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "-0.84890374996",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "-0.859521259336",
+       "-0.848903356093",
+       "-0.848903749986",
+       "-0.84890374996",
+       "-0.84890374996"
+      ],
+      "(x_k - x)^2 = -2 s_k / lambda^k at ks": [
+       "1.719042519",
+       "1.697806712",
+       "1.6978075",
+       "1.6978075",
+       "1.6978075"
+      ],
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ]
+     },
+     "n_5 (null link)": {
+      "x.x": 0,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "-0.914150390789",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "-0.916349111193",
+       "-0.914150290295",
+       "-0.914150390806",
+       "-0.914150390789",
+       "-0.914150390789"
+      ],
+      "(x_k - x)^2 = -2 s_k / lambda^k at ks": [
+       "1.832698222",
+       "1.828300581",
+       "1.828300782",
+       "1.828300782",
+       "1.828300782"
+      ],
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ]
+     },
+     "E8 simple root 0": {
+      "x.x": 2,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "0.0522066049644",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "0.0426208888927",
+       "0.0522077541563",
+       "0.0522066049437",
+       "0.0522066049644",
+       "0.0522066049644"
+      ],
+      "geodesic_time arccosh(x.T^k x /2)/k": [
+       "0.0881373587",
+       "0.1883080282",
+       "0.2178330507",
+       "0.232595782",
+       "0.2375166924"
+      ],
+      "log lambda": "0.2473585133",
+      "slope [arccosh(s_300/2)-arccosh(s_250/2)]/50": "0.247358513276",
+      "x.T^k x sign for k": "positive",
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ]
+     },
+     "E9 node (idx 7)": {
+      "x.x": 2,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "0.0853239047659",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "0.0852417777854",
+       "0.085324549661",
+       "0.0853239047521",
+       "0.0853239047659",
+       "0.0853239047659"
+      ],
+      "geodesic_time arccosh(x.T^k x /2)/k": [
+       "0.1238944365",
+       "0.198132652",
+       "0.2227455071",
+       "0.2350520102",
+       "0.2391541779"
+      ],
+      "log lambda": "0.2473585133",
+      "slope [arccosh(s_300/2)-arccosh(s_250/2)]/50": "0.247358513276",
+      "x.T^k x sign for k": "positive",
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ]
+     },
+     "far node idx 11": {
+      "x.x": 2,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "0.00302463464881",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "0.0",
+       "0.00302801571842",
+       "0.00302463464745",
+       "0.00302463464881",
+       "0.00302463464881"
+      ],
+      "geodesic_time arccosh(x.T^k x /2)/k": [
+       null,
+       "0.1313615188",
+       "0.1893488636",
+       "0.2183536884",
+       "0.2280219634"
+      ],
+      "log lambda": "0.2473585133",
+      "slope [arccosh(s_300/2)-arccosh(s_250/2)]/50": "0.247358513276",
+      "x.T^k x sign for k": "mixed",
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ]
+     },
+     "random root": {
+      "x.x": 2,
+      "Q_predicted_(x.v+)(x.v-)/(v+.v-)": "0.028349220664",
+      "s_k/lambda^k at k=[20, 50, 100, 200, 300]": [
+       "0.0213104444463",
+       "0.0283536247117",
+       "0.0283492206632",
+       "0.028349220664",
+       "0.028349220664"
+      ],
+      "geodesic_time arccosh(x.T^k x /2)/k": [
+       "0.04812118251",
+       "0.1760985048",
+       "0.2117269559",
+       "0.2295427346",
+       "0.2354813275"
+      ],
+      "log lambda": "0.2473585133",
+      "slope [arccosh(s_300/2)-arccosh(s_250/2)]/50": "0.247358513276",
+      "x.T^k x sign for k": "positive",
+      "(T^k x - T^(k+1) x)^2 for k=0..5 (isometry: constant)": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ]
+     }
+    },
+    "dim of Salem (stretched) subspace = ker f_Salem(T)": 8,
+    "dim of the bounded (cyclotomic) subspace = ker p_cyc(T)": 5,
+    "ensemble(150 random roots), k=120: singular values of c_k/lambda^k (complement, link coords)": [
+     "2.19654",
+     "7.05219e-13",
+     "6.29693e-13",
+     "5.99515e-13",
+     "5.65134e-13"
+    ],
+    "same for all n root coordinates: x_k/lambda^k": [
+     "21.2157",
+     "1.16715e-12",
+     "9.10062e-13",
+     "7.09199e-13",
+     "5.74571e-13",
+     "5.20797e-13",
+     "4.85532e-13",
+     "4.25016e-13",
+     "4.10716e-13",
+     "3.71533e-13",
+     "3.29386e-13",
+     "3.10687e-13",
+     "2.10394e-26"
+    ],
+    "c_k/sum for first root at k=120 (link coords)": [
+     "0.30878342",
+     "0.11480168",
+     "0.24111684",
+     "0.14701941",
+     "0.18827866"
+    ],
+    "v+ complement link coords normalised": [
+     "0.3087834214",
+     "0.1148016753",
+     "0.2411168369",
+     "0.1470194057",
+     "0.1882786607"
+    ],
+    "x_k = a_k v+ + b_k v- + r_k for one root: (k, |r_k|, |a_k|, |b_k|)": [
+     [
+      0,
+      "1.2553589",
+      "2.1896472",
+      "0.096836177"
+     ],
+     [
+      40,
+      "1.2553589",
+      "43394.196",
+      "4.8863002e-6"
+     ],
+     [
+      80,
+      "1.2553589",
+      "8.5998156e+8",
+      "2.4656002e-10"
+     ],
+     [
+      160,
+      "1.2553589",
+      "3.3775682e+17",
+      "6.2778026e-19"
+     ]
+    ]
+   }
+  },
+  "numbers": {
+   "E10": {
+    "lambda": "1.17628081826",
+    "log\u03bb per turn": "0.162357612",
+    "30 turns (day) log\u03bb": "4.8707284",
+    "\u03bb^30": "130.41587",
+    "120 turns": "19.482913",
+    "cyclotomic": [],
+    "salem_degree": 10,
+    "pairs": 4
+   },
+   "E11": {
+    "lambda": "1.23039143441",
+    "log\u03bb per turn": "0.2073323581",
+    "30 turns (day) log\u03bb": "6.2199707",
+    "\u03bb^30": "502.68852",
+    "120 turns": "24.879883",
+    "cyclotomic": [
+     [
+      2,
+      1
+     ]
+    ],
+    "salem_degree": 10,
+    "pairs": 4
+   },
+   "E12": {
+    "lambda": "1.26123096114",
+    "log\u03bb per turn": "0.2320881973",
+    "30 turns (day) log\u03bb": "6.9626459",
+    "\u03bb^30": "1056.4251",
+    "120 turns": "27.850584",
+    "cyclotomic": [
+     [
+      3,
+      1
+     ]
+    ],
+    "salem_degree": 10,
+    "pairs": 4
+   },
+   "E13": {
+    "lambda": "1.28063815627",
+    "log\u03bb per turn": "0.2473585133",
+    "30 turns (day) log\u03bb": "7.4207554",
+    "\u03bb^30": "1670.2948",
+    "120 turns": "29.683022",
+    "cyclotomic": [
+     [
+      2,
+      1
+     ],
+     [
+      8,
+      1
+     ]
+    ],
+    "salem_degree": 8,
+    "pairs": 3
+   },
+   "E14": {
+    "lambda": "1.29348595313",
+    "log\u03bb per turn": "0.257340863",
+    "30 turns (day) log\u03bb": "7.7202259",
+    "\u03bb^30": "2253.4686",
+    "120 turns": "30.880904",
+    "cyclotomic": [
+     [
+      5,
+      1
+     ]
+    ],
+    "salem_degree": 10,
+    "pairs": 4
+   },
+   "E15": {
+    "lambda": "1.30226880509",
+    "log\u03bb per turn": "0.264107978",
+    "30 turns (day) log\u03bb": "7.9232393",
+    "\u03bb^30": "2760.6994",
+    "120 turns": "31.692957",
+    "cyclotomic": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "salem_degree": 12,
+    "pairs": 5
+   },
+   "E16": {
+    "lambda": "1.30840900621",
+    "log\u03bb per turn": "0.2688119",
+    "30 turns (day) log\u03bb": "8.064357",
+    "\u03bb^30": "3179.1114",
+    "120 turns": "32.257428",
+    "cyclotomic": [],
+    "salem_degree": 16,
+    "pairs": 7
+   },
+   "E17": {
+    "lambda": "1.31277323953",
+    "log\u03bb per turn": "0.2721418763",
+    "30 turns (day) log\u03bb": "8.1642563",
+    "\u03bb^30": "3513.1076",
+    "120 turns": "32.657025",
+    "cyclotomic": [
+     [
+      2,
+      1
+     ]
+    ],
+    "salem_degree": 16,
+    "pairs": 7
+   },
+   "E18": {
+    "lambda": "1.31591443193",
+    "log\u03bb per turn": "0.2745318095",
+    "30 turns (day) log\u03bb": "8.2359543",
+    "\u03bb^30": "3774.2399",
+    "120 turns": "32.943817",
+    "cyclotomic": [
+     [
+      3,
+      1
+     ],
+     [
+      12,
+      1
+     ]
+    ],
+    "salem_degree": 12,
+    "pairs": 5
+   },
+   "E21": {
+    "lambda": "1.32110184826",
+    "log\u03bb per turn": "0.2784661219",
+    "30 turns (day) log\u03bb": "8.3539837",
+    "\u03bb^30": "4247.0659",
+    "120 turns": "33.415935",
+    "cyclotomic": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      8,
+      1
+     ]
+    ],
+    "salem_degree": 14,
+    "pairs": 6
+   },
+   "E25": {
+    "lambda": "1.32357620165",
+    "log\u03bb per turn": "0.2803373169",
+    "30 turns (day) log\u03bb": "8.4101195",
+    "\u03bb^30": "4492.2973",
+    "120 turns": "33.640478",
+    "cyclotomic": [
+     [
+      2,
+      1
+     ],
+     [
+      18,
+      1
+     ]
+    ],
+    "salem_degree": 18,
+    "pairs": 8
+   },
+   "E38": {
+    "lambda": "1.32468895107",
+    "log\u03bb per turn": "0.281177678",
+    "30 turns (day) log\u03bb": "8.4353303",
+    "\u03bb^30": "4606.9916",
+    "120 turns": "33.741321",
+    "cyclotomic": [
+     [
+      30,
+      1
+     ]
+    ],
+    "salem_degree": 30,
+    "pairs": 14
+   },
+   "E61": {
+    "lambda": "1.32471791223",
+    "log\u03bb per turn": "0.2811995403",
+    "30 turns (day) log\u03bb": "8.4359862",
+    "\u03bb^30": "4610.0142",
+    "120 turns": "33.743945",
+    "cyclotomic": [
+     [
+      2,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      18,
+      1
+     ]
+    ],
+    "salem_degree": 50,
+    "pairs": 24
+   },
+   "E68": {
+    "lambda": "1.32471795096",
+    "log\u03bb per turn": "0.2811995696",
+    "30 turns (day) log\u03bb": "8.4359871",
+    "\u03bb^30": "4610.0182",
+    "120 turns": "33.743948",
+    "cyclotomic": [
+     [
+      30,
+      1
+     ]
+    ],
+    "salem_degree": 60,
+    "pairs": 29
+   },
+   "limit_plastic": {
+    "lambda": "1.32471795724",
+    "log\u03bb": "0.2811995743",
+    "30 log\u03bb": "8.4359872",
+    "\u03bb^30": "4610.0189"
+   }
+  }
+ },
+ "C_joint_equidistribution": {
+  "E10": {
+   "N=1000, 3^4 cells": {
+    "empty_cells": 0,
+    "chi2/dof": 0.389125,
+    "expected_per_cell": 12.345679012345679
+   },
+   "N=1000, 5^4 cells": {
+    "empty_cells": 52,
+    "chi2/dof": 0.5088141025641025,
+    "expected_per_cell": 1.6
+   },
+   "N=10000, 3^4 cells": {
+    "empty_cells": 0,
+    "chi2/dof": 0.158365,
+    "expected_per_cell": 123.45679012345678
+   },
+   "N=10000, 5^4 cells": {
+    "empty_cells": 0,
+    "chi2/dof": 0.4427083333333333,
+    "expected_per_cell": 16.0
+   },
+   "N=100000, 3^4 cells": {
+    "empty_cells": 0,
+    "chi2/dof": 0.043779250000000006,
+    "expected_per_cell": 1234.567901234568
+   },
+   "N=100000, 5^4 cells": {
+    "empty_cells": 0,
+    "chi2/dof": 0.5860576923076923,
+    "expected_per_cell": 160.0
+   }
+  },
+  "E12": {
+   "N=1000, 3^4 cells": {
+    "empty_cells": 0,
+    "chi2/dof": 0.43165,
+    "expected_per_cell": 12.345679012345679
+   },
+   "N=1000, 5^4 cells": {
+    "empty_cells": 72,
+    "chi2/dof": 0.4967948717948718,
+    "expected_per_cell": 1.6
+   },
+   "N=10000, 3^4 cells": {
+    "empty_cells": 0,
+    "chi2/dof": 0.139735,
+    "expected_per_cell": 123.45679012345678
+   },
+   "N=10000, 5^4 cells": {
+    "empty_cells": 0,
+    "chi2/dof": 0.23157051282051283,
+    "expected_per_cell": 16.0
+   },
+   "N=100000, 3^4 cells": {
+    "empty_cells": 0,
+    "chi2/dof": 0.034768,
+    "expected_per_cell": 1234.567901234568
+   },
+   "N=100000, 5^4 cells": {
+    "empty_cells": 0,
+    "chi2/dof": 0.053786057692307696,
+    "expected_per_cell": 160.0
+   }
+  },
+  "E13": {
+   "N=1000, 3^3 cells": {
+    "empty_cells": 0,
+    "chi2/dof": 0.09861538461538462,
+    "expected_per_cell": 37.03703703703704
+   },
+   "N=1000, 5^3 cells": {
+    "empty_cells": 0,
+    "chi2/dof": 0.17338709677419356,
+    "expected_per_cell": 8.0
+   },
+   "N=10000, 3^3 cells": {
+    "empty_cells": 0,
+    "chi2/dof": 0.20876153846153844,
+    "expected_per_cell": 370.3703703703704
+   },
+   "N=10000, 5^3 cells": {
+    "empty_cells": 0,
+    "chi2/dof": 0.3048387096774194,
+    "expected_per_cell": 80.0
+   },
+   "N=100000, 3^3 cells": {
+    "empty_cells": 0,
+    "chi2/dof": 0.011793076923076923,
+    "expected_per_cell": 3703.703703703704
+   },
+   "N=100000, 5^3 cells": {
+    "empty_cells": 0,
+    "chi2/dof": 0.03133064516129032,
+    "expected_per_cell": 800.0
+   }
+  }
+ }
+}

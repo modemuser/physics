@@ -1,0 +1,3971 @@
+{
+  "total_registry_records": 2126,
+  "records_by_file": {
+    "bottom.jsonl": 455,
+    "cosmology.jsonl": 78,
+    "crystal.jsonl": 807,
+    "einstein.jsonl": 131,
+    "matter.jsonl": 166,
+    "project.jsonl": 18,
+    "quantum.jsonl": 169,
+    "rebase.jsonl": 24,
+    "statics.jsonl": 77,
+    "wall.jsonl": 201
+  },
+  "total_headlines": 39,
+  "total_census_rows": 35,
+  "verdict_counts": {
+    "OUT OF REACH": 25,
+    "DIFFERENT (tree 3/8 & 1-step SM 0.2076) / OUT OF REACH (low-energy)": 1,
+    "FALLS OUT GIVEN delta = 2/9 and amplitude sqrt2 (a reading)": 2,
+    "DIFFERENT (tree sqrt(5/8) = 0.7906) / OUT OF REACH (low-energy)": 1,
+    "DIFFERENT (tree 1.581 or 1.0) / OUT OF REACH (low-energy)": 1,
+    "LEAD": 2,
+    "OUT OF REACH (Koide delta=2/9 is DIFFERENT: 0.0035)": 1,
+    "FALLS OUT GIVEN CRY-013 (names assumed)": 1,
+    "NOT DONE": 1
+  },
+  "summit_status_CRY152_and_344_to_358": {
+    "CRY-152": {
+      "status": "open",
+      "kind": "lead",
+      "name": "the fine-structure constant",
+      "cited_in_census": true
+    },
+    "CRY-344": {
+      "status": "open",
+      "kind": "lead",
+      "name": "the weak mixing angle (sin^2 theta_W)",
+      "cited_in_census": true
+    },
+    "CRY-345": {
+      "status": "open",
+      "kind": "lead",
+      "name": "the strong coupling constant (alpha_s)",
+      "cited_in_census": true
+    },
+    "CRY-346": {
+      "status": "open",
+      "kind": "lead",
+      "name": "the electron-to-proton mass ratio (m_e / m_p)",
+      "cited_in_census": true
+    },
+    "CRY-347": {
+      "status": "open",
+      "kind": "lead",
+      "name": "charged lepton mass ratios (m_mu / m_e, m_tau / m_e)",
+      "cited_in_census": true
+    },
+    "CRY-348": {
+      "status": "open",
+      "kind": "lead",
+      "name": "quark mass ratios (m_u, m_d, m_s, m_c, m_b, m_t)",
+      "cited_in_census": true
+    },
+    "CRY-349": {
+      "status": "open",
+      "kind": "lead",
+      "name": "neutrino mass-squared ratios",
+      "cited_in_census": true
+    },
+    "CRY-350": {
+      "status": "open",
+      "kind": "lead",
+      "name": "CKM quark mixing angles and CP phase",
+      "cited_in_census": true
+    },
+    "CRY-351": {
+      "status": "open",
+      "kind": "lead",
+      "name": "PMNS neutrino mixing angles and CP phase",
+      "cited_in_census": true
+    },
+    "CRY-352": {
+      "status": "open",
+      "kind": "lead",
+      "name": "W-to-Z and Higgs-to-Z mass ratios (m_W / m_Z, m_H / m_Z)",
+      "cited_in_census": true
+    },
+    "CRY-353": {
+      "status": "open",
+      "kind": "lead",
+      "name": "the electroweak hierarchy and Higgs self-coupling (v_EW / M_Pl, lambda_H)",
+      "cited_in_census": true
+    },
+    "CRY-354": {
+      "status": "open",
+      "kind": "lead",
+      "name": "the gravitational coupling constant (alpha_G)",
+      "cited_in_census": true
+    },
+    "CRY-355": {
+      "status": "open",
+      "kind": "lead",
+      "name": "the strong CP angle (theta_QCD)",
+      "cited_in_census": true
+    },
+    "CRY-356": {
+      "status": "open",
+      "kind": "lead",
+      "name": "the cosmological constant in Planck units (Lambda l_Pl^2)",
+      "cited_in_census": true
+    },
+    "CRY-357": {
+      "status": "open",
+      "kind": "lead",
+      "name": "the baryon-to-photon and dark-matter ratios (eta_B, Omega_DM / Omega_b)",
+      "cited_in_census": true
+    },
+    "CRY-358": {
+      "status": "open",
+      "kind": "lead",
+      "name": "the number of fermion generations (N_gen = 3)",
+      "cited_in_census": true
+    }
+  },
+  "keyword_cross_check_hits": {
+    "sin^2_theta_W": [
+      "CRY-152",
+      "CRY-206",
+      "CRY-308",
+      "CRY-344",
+      "CRY-402",
+      "CRY-408",
+      "CRY-435",
+      "CRY-436",
+      "CRY-438",
+      "CRY-457",
+      "CRY-503",
+      "CRY-582",
+      "CRY-642",
+      "CRY-643"
+    ],
+    "alpha_s": [
+      "CRY-345",
+      "CRY-402",
+      "CRY-406",
+      "CRY-582"
+    ],
+    "alpha_G": [
+      "CRY-140",
+      "CRY-152",
+      "CRY-344",
+      "CRY-354",
+      "CRY-402",
+      "CRY-445",
+      "CRY-447",
+      "CRY-457",
+      "CRY-515",
+      "CRY-582"
+    ],
+    "theta_QCD": [
+      "CRY-355",
+      "CRY-435",
+      "CRY-438",
+      "CRY-467",
+      "CRY-582"
+    ],
+    "eta_B": [
+      "CRY-133",
+      "CRY-357",
+      "CRY-582",
+      "CRY-725",
+      "CRY-728",
+      "CRY-731"
+    ],
+    "Omega_DM": [
+      "CRY-357",
+      "CRY-582"
+    ],
+    "spectral_index_n_s": [
+      "COS-029",
+      "COS-033",
+      "CRY-509"
+    ],
+    "Koide": [
+      "CRY-347",
+      "CRY-360",
+      "CRY-364",
+      "CRY-403",
+      "CRY-406",
+      "CRY-408",
+      "CRY-412",
+      "CRY-635",
+      "CRY-647",
+      "CRY-648",
+      "CRY-654",
+      "CRY-657",
+      "CRY-658",
+      "CRY-661",
+      "CRY-664",
+      "CRY-668",
+      "CRY-670",
+      "CRY-674",
+      "CRY-675",
+      "CRY-677",
+      "CRY-680",
+      "CRY-681",
+      "CRY-682",
+      "CRY-683",
+      "CRY-687",
+      "CRY-690",
+      "CRY-694",
+      "CRY-695",
+      "CRY-696",
+      "CRY-698",
+      "CRY-702",
+      "CRY-703",
+      "CRY-704",
+      "CRY-706",
+      "CRY-709",
+      "CRY-710",
+      "CRY-714",
+      "CRY-717",
+      "CRY-720",
+      "CRY-721",
+      "CRY-723",
+      "CRY-725",
+      "CRY-728",
+      "CRY-731",
+      "CRY-732"
+    ],
+    "m_W_over_m_Z": [
+      "CRY-352",
+      "CRY-402",
+      "CRY-435",
+      "CRY-436",
+      "CRY-438",
+      "CRY-582"
+    ],
+    "m_H_over_m_Z": [
+      "CRY-352",
+      "CRY-402",
+      "CRY-436"
+    ],
+    "lambda_H": [
+      "CRY-353",
+      "CRY-582"
+    ],
+    "CKM": [
+      "CRY-350",
+      "CRY-403",
+      "CRY-406",
+      "CRY-412",
+      "CRY-582"
+    ],
+    "PMNS": [
+      "CRY-351",
+      "CRY-403",
+      "CRY-406",
+      "CRY-412",
+      "CRY-470",
+      "CRY-472",
+      "CRY-582"
+    ]
+  },
+  "entries": [
+    {
+      "row": 1,
+      "category": "Gauge couplings",
+      "symbol": "alpha_EM",
+      "name": "Fine-structure constant",
+      "measured": "alpha_EM^-1(0) = 137.035999(1); alpha_EM^-1(M_Z) = 127.95(2) (from memory, to be checked)",
+      "records": [
+        "CRY-152",
+        "CRY-506",
+        "CRY-402",
+        "CRY-582",
+        "MAT-081",
+        "MAT-114"
+      ],
+      "headlines": [
+        "HL-39"
+      ],
+      "formula": "Tree GUT relation alpha_EM(M_GUT) = (3/8)*alpha_GUT; 1-loop b_EM = 11/3; RG scaling degeneracy alpha_0 -> c*alpha_0 leaves sin^2(theta_W) invariant. Blind scan in CRY-402 (128, 133) ruled statistical coincidence (p ~ 10%).",
+      "standing": "Lean (Targets/parked) for b_EM & RG degeneracy; computed for blind scan; open for value",
+      "verdict": "OUT OF REACH",
+      "missing": "Lattice/UV coupling alpha_0 (alpha_GUT) and dynamical hierarchy scale M_GUT / m_e.",
+      "verified_records": [
+        {
+          "id": "CRY-152",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "the fine-structure constant (not reached on the old map either: parked there; old map MAT-081)"
+        },
+        {
+          "id": "CRY-506",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 5,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gem #23 Showcase: Dark Energy FLRW Acceleration & Unimodular Decoupling (Promoting CRY-134), Full 4 x 4 Higgs Hessian & EW Masses (Promoting CRY-156), KM/Jarlskog/Seesaw Mixing (Promoting CRY-157), and Honest Forks Quantum Darwinism/Wigner No-Go (CRY-181) & E_8 QED Screening (CRY-152) in Lean (5 headline theorems, 68 Physics modules, Solid Blue Square #121, 100/126 Green Boxes Proven!)"
+        },
+        {
+          "id": "CRY-402",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #20 (Phase 3A Gauge, Anomalies, sin^2(theta_W) & Anti-Numerology Audit, Carbon Pro): Exact D_5 -> SU(5) & Pati-Salam embeddings, 6/6 SM (14 explicit) + 8 D_5 anomaly cancellation (15 fails B-L/T_3R forcing nu_R^c = alpha_6), tree sin^2(theta_W) = 3/8 (1-step SM fails by 3.97 decades / -10.2%; 2-step PS unifies with put-in scales), and blind scoreboard confirming 0 non-accidental hits to alpha_EM/alpha_s/m_H"
+        },
+        {
+          "id": "CRY-582",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Newton's constant in steps: with action equal to reaction and the heaviest body marking every tick, G = 24/(pi^2 (3 G0 - 1)) = 0.7648 axis-steps^2 (l_P = 0.8745 steps, a tick of 1.14 Planck times); 'one mark per bounce' with a universal G is not self-consistent; the fifteen constants"
+        },
+        {
+          "id": "MAT-081",
+          "file": "matter.jsonl",
+          "status": "parked",
+          "kind": "question",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Charge meeting light: the strength of the meeting"
+        },
+        {
+          "id": "MAT-114",
+          "file": "matter.jsonl",
+          "status": "parked",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Pointer: the chain for the fine-structure number on the E3 to E4 slab"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-39",
+          "title": "Routes tried that failed or are narrowed",
+          "standing": "Computed, each stating what was tried (the 16 versus 16bar statement has a Lean proof that still sits in the targets folder); each stays an open lead where no proof excludes it."
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "category": "Gauge couplings",
+      "symbol": "sin^2(theta_W)",
+      "name": "Weak mixing angle",
+      "measured": "0.23122(4) at M_Z (MS-bar, from memory, to be checked)",
+      "records": [
+        "CRY-344",
+        "CRY-010",
+        "CRY-624",
+        "CRY-308",
+        "CRY-435",
+        "CRY-436",
+        "CRY-457",
+        "CRY-402",
+        "CRY-642",
+        "CRY-206",
+        "CRY-438",
+        "MAT-056"
+      ],
+      "headlines": [
+        "HL-07",
+        "HL-09"
+      ],
+      "formula": "Tree: ||h_T3L||^2 / ||h_Q||^2 = (1/2)/(4/3) = 3/8 (0.375), k_Y = 5/3 (det E4 / det E3 = 5/6); 1-loop E8 betas (41/10, -19/6, -7) give sin^2(theta_W)(M_Z) = 0.20756 (3.974-decade unification failure); QCD-pole invariant 23/134.",
+      "standing": "Lean for tree 3/8 & 1-loop E8 betas; computed for RG; a reading for g_i^2 ||h_i||^2 = const (CRY-206)",
+      "verdict": "DIFFERENT (tree 3/8 & 1-step SM 0.2076) / OUT OF REACH (low-energy)",
+      "missing": "Dynamical unification/running scale M_GUT / M_Z, UV alpha_GUT, and QFT 1-loop beta derivation.",
+      "verified_records": [
+        {
+          "id": "CRY-344",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "the weak mixing angle sin^2(theta_W): dimensionless electroweak unification ratio"
+        },
+        {
+          "id": "CRY-010",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 6,
+          "target_lean_count": 0,
+          "title": "The weak mixing angle at full symmetry (3/8): The hypercharge direction is forced by blindness to the colour and weak nodes, with squared length det E4 / det E3 = 5/6 in the diagram's form (Lean)"
+        },
+        {
+          "id": "CRY-624",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "The hypercharge direction is forced by blindness to the colour and weak nodes, with squared length det E4 / det E3 = 5/6 in the diagram's form (Lean)"
+        },
+        {
+          "id": "CRY-308",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 20,
+          "target_lean_count": 0,
+          "title": "Orthogonal 256-cut edge-vector theorem, electroweak geometry, universal halfF HML invariance, and copy anomaly traces in Lean: 20 theorems proven with zero sorry"
+        },
+        {
+          "id": "CRY-435",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #30 (Phase 3H Non-Entropic Dimensionless Constants & SM Audit, Carbon Pro): 4-way exact 3+1 alignment onto {copy1..3} vs {copy4} + chirality obstruction, exact sin^2(theta_W) = 3/8 across 16/48/64/248 & E_8 24-root Higgs EWSB (m_gamma = 0, rho = 1, m_W/m_Z = cos theta_W), unique crystal Peccei-Quinn Cartan wire U(1)_{v5} (A_3 = 6, E/N = 8/3, Q_{v5}(H_light) = -2, Q_{v5}(Phi) = +4) + real Chevalley CP sign census, and exact SU(3)_c meson/baryon singlets, b_0 = 11 - 4 N_gen / 3 = 7, & FCC12 strong-coupling Wilson area law"
+        },
+        {
+          "id": "CRY-436",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 3,
+          "target_lean_count": 2,
+          "title": "Physics/Physics Standard Model & Non-Entropic Constants Showcase: Three Generations (omega_6, E_6 x A_2^{(7,8)}, E_{13} Phi_8 & A_3^{fam} chirality obstruction), Weak Mixing Angle (sin^2 theta_W = 3/8 across E_8 & 1-loop betas), Higgs EWSB & Massless Photon (24 Higgs roots, custodial rho = 1, m_W/m_Z, FCC12 TT & Fock quanta, copy1 GJ -3), Strong CP (Chevalley CP & unique U(1)_{v5} PQ with E/N = 8/3), and Strong Force (SU(3)_c on copy1, meson/baryon singlets, asymptotic freedom b_0 = 7 & FCC12 Wilson area law) in Lean: 5 headline theorems proven across 6 modular Physics/Physics/ files with zero sorry (282 headline total, Solid Blue Square #98)"
+        },
+        {
+          "id": "CRY-457",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 2,
+          "target_lean_count": 1,
+          "title": "Physics/Physics Master Bridge D Showcase: E_8 Higgs YM Quartic / 4/5+6/5 Cartan Split / 36-Pair Two-Higgs & Flavon Portal, E_8 Copy-4 Decoupling No-Go & E_{10} Escape, and Direct E_8 Root-Summed Betas / Pole Invariant / Scale & CW Obstructions: 3 headline theorems across 3 audited modules with zero sorry (Solid Blue Square #105)"
+        },
+        {
+          "id": "CRY-402",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #20 (Phase 3A Gauge, Anomalies, sin^2(theta_W) & Anti-Numerology Audit, Carbon Pro): Exact D_5 -> SU(5) & Pati-Salam embeddings, 6/6 SM (14 explicit) + 8 D_5 anomaly cancellation (15 fails B-L/T_3R forcing nu_R^c = alpha_6), tree sin^2(theta_W) = 3/8 (1-step SM fails by 3.97 decades / -10.2%; 2-step PS unifies with put-in scales), and blind scoreboard confirming 0 non-accidental hits to alpha_EM/alpha_s/m_H"
+        },
+        {
+          "id": "CRY-642",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Thirteen diamonds: the E8 masses are not joined to the walk; the 120 lines give Gleason's form but not positivity; the forward-link order has fraction 1/8; the framework's own light pair has CHSH = 2; only three anticommuting turns fit on a quaternion chi"
+        },
+        {
+          "id": "CRY-206",
+          "file": "crystal.jsonl",
+          "status": "put-in",
+          "kind": "premise",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "A charge's strength is its length in the one form"
+        },
+        {
+          "id": "CRY-438",
+          "file": "crystal.jsonl",
+          "status": "put-in",
+          "kind": "premise",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Wave 6 physics readings: three fermion generations vs 4th copy, tree-level Weinberg unification angle & 1-loop running, Higgs EWSB & unbroken quantized photon, Chevalley CP & U(1)_{v5} Peccei-Quinn anomaly, and SU(3)_c hadron singlets, asymptotic freedom & strong-coupling confinement"
+        },
+        {
+          "id": "MAT-056",
+          "file": "matter.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "The tower's 5/3 and the textbook's 3/8"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-07",
+          "title": "The spinor sixteen as one generation",
+          "standing": "Lean for the correspondence with even sign choices, the 128 + 112 split and the anomaly sums for the given weights; the charge weights, the colour and weak assignment and the left-handed convention are put in; the uniqueness of the charges in thirds is Lean on the earlier layer under its stated conditions."
+        },
+        {
+          "id": "HL-09",
+          "title": "All of E8 under the standard-model group",
+          "standing": "Lean for the census by nodes 6, 7, 8 and the sort by node 6; computed exactly for the multiplet count, with the labels put in."
+        }
+      ]
+    },
+    {
+      "row": 3,
+      "category": "Gauge couplings",
+      "symbol": "alpha_s",
+      "name": "Strong coupling constant",
+      "measured": "0.1180(9) at M_Z (from memory, to be checked)",
+      "records": [
+        "CRY-345",
+        "CRY-155",
+        "CRY-435",
+        "CRY-436",
+        "CRY-402",
+        "CRY-582"
+      ],
+      "headlines": [
+        "HL-07"
+      ],
+      "formula": "1-loop QCD beta b_0 = 11 - 4*N_gen/3 = 7 (> 0 asymptotic freedom); 1-step SM RG gives alpha_s(M_Z) = 0.07114 (-39.7%). No formula for alpha_0 or Lambda_QCD / M_Pl.",
+      "standing": "Lean for b_0 = 7 (Physics/StrongForce); computed for 1-step RG; open for value",
+      "verdict": "OUT OF REACH",
+      "missing": "UV gauge coupling alpha_0 and dynamical QCD confinement scale Lambda_QCD.",
+      "verified_records": [
+        {
+          "id": "CRY-345",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "the strong coupling constant alpha_s: dimensionless colour interaction strength"
+        },
+        {
+          "id": "CRY-155",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 3,
+          "title": "SU(3)_c colour algebra on E_8 copy1, exact meson/baryon colour-singlet selection (no diquarks), 1-loop asymptotic freedom (b_0 = 7), and FCC12 strong-coupling Wilson area law"
+        },
+        {
+          "id": "CRY-435",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #30 (Phase 3H Non-Entropic Dimensionless Constants & SM Audit, Carbon Pro): 4-way exact 3+1 alignment onto {copy1..3} vs {copy4} + chirality obstruction, exact sin^2(theta_W) = 3/8 across 16/48/64/248 & E_8 24-root Higgs EWSB (m_gamma = 0, rho = 1, m_W/m_Z = cos theta_W), unique crystal Peccei-Quinn Cartan wire U(1)_{v5} (A_3 = 6, E/N = 8/3, Q_{v5}(H_light) = -2, Q_{v5}(Phi) = +4) + real Chevalley CP sign census, and exact SU(3)_c meson/baryon singlets, b_0 = 11 - 4 N_gen / 3 = 7, & FCC12 strong-coupling Wilson area law"
+        },
+        {
+          "id": "CRY-436",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 3,
+          "target_lean_count": 2,
+          "title": "Physics/Physics Standard Model & Non-Entropic Constants Showcase: Three Generations (omega_6, E_6 x A_2^{(7,8)}, E_{13} Phi_8 & A_3^{fam} chirality obstruction), Weak Mixing Angle (sin^2 theta_W = 3/8 across E_8 & 1-loop betas), Higgs EWSB & Massless Photon (24 Higgs roots, custodial rho = 1, m_W/m_Z, FCC12 TT & Fock quanta, copy1 GJ -3), Strong CP (Chevalley CP & unique U(1)_{v5} PQ with E/N = 8/3), and Strong Force (SU(3)_c on copy1, meson/baryon singlets, asymptotic freedom b_0 = 7 & FCC12 Wilson area law) in Lean: 5 headline theorems proven across 6 modular Physics/Physics/ files with zero sorry (282 headline total, Solid Blue Square #98)"
+        },
+        {
+          "id": "CRY-402",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #20 (Phase 3A Gauge, Anomalies, sin^2(theta_W) & Anti-Numerology Audit, Carbon Pro): Exact D_5 -> SU(5) & Pati-Salam embeddings, 6/6 SM (14 explicit) + 8 D_5 anomaly cancellation (15 fails B-L/T_3R forcing nu_R^c = alpha_6), tree sin^2(theta_W) = 3/8 (1-step SM fails by 3.97 decades / -10.2%; 2-step PS unifies with put-in scales), and blind scoreboard confirming 0 non-accidental hits to alpha_EM/alpha_s/m_H"
+        },
+        {
+          "id": "CRY-582",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Newton's constant in steps: with action equal to reaction and the heaviest body marking every tick, G = 24/(pi^2 (3 G0 - 1)) = 0.7648 axis-steps^2 (l_P = 0.8745 steps, a tick of 1.14 Planck times); 'one mark per bounce' with a universal G is not self-consistent; the fifteen constants"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-07",
+          "title": "The spinor sixteen as one generation",
+          "standing": "Lean for the correspondence with even sign choices, the 128 + 112 split and the anomaly sums for the given weights; the charge weights, the colour and weak assignment and the left-handed convention are put in; the uniqueness of the charges in thirds is Lean on the earlier layer under its stated conditions."
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "category": "Quark mass ratios",
+      "symbol": "m_u / m_d",
+      "name": "Up quark mass ratio (m_u)",
+      "measured": "m_u/m_d ~ 0.46(5) (m_u(2 GeV) ~ 2.16(50) MeV; from memory, to be checked)",
+      "records": [
+        "CRY-348",
+        "CRY-403",
+        "CRY-406",
+        "CRY-408",
+        "CRY-436",
+        "CRY-470",
+        "CRY-581",
+        "CRY-725",
+        "CRY-728"
+      ],
+      "headlines": [
+        "HL-39"
+      ],
+      "formula": "Bare E8 skew Yukawas give (0, M, M). 2-step E8 & Z_5 FN texture Y_u ~ (eps^4, eps^2, 1) (CRY-470, shape only). Koide-quark scan p = 5/6, delta = 2/27 gives (57, 186) vs (589, 136), fails (CRY-728).",
+      "standing": "Lean for skew (0,M,M) & FN shapes (Targets/parked); computed for negative Koide/2-step scans; open",
+      "verdict": "OUT OF REACH",
+      "missing": "Dynamical Yukawa eigenvalues, up/down sector hierarchy eps, and quark mass mechanism.",
+      "verified_records": [
+        {
+          "id": "CRY-348",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "quark mass ratios across all six flavours and three generations"
+        },
+        {
+          "id": "CRY-403",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #21 (Phase 3B Generations, Chirality & Mass Spectrum, Carbon Pro): Exact 3 (E_6 x A_2) & 3+1 (D_5 x A_3) branchings, hard Distler-Garibaldi & Z^8 zero-sum mirror obstruction (0 chiral 3+0 cuts), exact D_5 x A_3-equivariant antisymmetric Yukawas forcing (0, M, M) / Koide Q = 0.500, and surprise C1..C4 -> CCC/ACC/AAC/CAC 32D gap partition"
+        },
+        {
+          "id": "CRY-406",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #22 (Phase 3C Chiral Domain Walls & Beyond-Tree Yukawas / E_{10} 126 Search, Carbon Pro): Local 3 x 16_L + 0 x 16bar_L (+ 3 x 16bar_R) on a v[5] domain wall + L_240 Wilson doubler removal (mirrors on anti-wall), 2-step E_8 symmetric rank-3 Yukawas + quark/lepton split + Sym^2(248) Majorana seesaw, AND exact discovery of SO(10) 126 + 126bar as REAL ROOTS inside E_{10} web shells (1,2)/(2,1) & D_5 x A_4 l = 10"
+        },
+        {
+          "id": "CRY-408",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 11,
+          "target_lean_count": 0,
+          "title": "Pati-Salam in D_5, copy-universal B-L & sin^2 = 3/8, 16 vs 15 anomalies, universal Z^8/R^8 chiral mirror obstruction, equivariant Yukawa antisymmetry & Koide 1/2, E_6 x A_3 32D gap partition, Q(E_8)/Q(D_5) BCC A_3^* Z_4 glue, and Q(E_8) 120 -> 36 quartic spherical 4-design frame in Lean: 8 headline theorems (32 public) proven with zero sorry (234 headline total, Solid Blue Square #90)"
+        },
+        {
+          "id": "CRY-436",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 3,
+          "target_lean_count": 2,
+          "title": "Physics/Physics Standard Model & Non-Entropic Constants Showcase: Three Generations (omega_6, E_6 x A_2^{(7,8)}, E_{13} Phi_8 & A_3^{fam} chirality obstruction), Weak Mixing Angle (sin^2 theta_W = 3/8 across E_8 & 1-loop betas), Higgs EWSB & Massless Photon (24 Higgs roots, custodial rho = 1, m_W/m_Z, FCC12 TT & Fock quanta, copy1 GJ -3), Strong CP (Chevalley CP & unique U(1)_{v5} PQ with E/N = 8/3), and Strong Force (SU(3)_c on copy1, meson/baryon singlets, asymptotic freedom b_0 = 7 & FCC12 Wilson area law) in Lean: 5 headline theorems proven across 6 modular Physics/Physics/ files with zero sorry (282 headline total, Solid Blue Square #98)"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        },
+        {
+          "id": "CRY-581",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Negative: the reading of CRY-578, a ladder of family masses from the distance of each copy to the seam of the joined chain, is dead as stated; no mechanism for three different family masses exists on the map"
+        },
+        {
+          "id": "CRY-725",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "What the family triangle is made of: three events of two with hop share p give Q = (1 + 2p)/3, so Koide's 2/3 is a hop share of exactly one half; the family cycle never puts a vector at 45 degrees to its image; the families are the three Fourier modes of the copies; quarks and neutrinos in the same form (a guide)"
+        },
+        {
+          "id": "CRY-728",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Koide's half and empty space's half are both the balance of an event of two (a reading: that a family event is the tick's event of two is put in); a hop share that followed the place's shares in a field is excluded by the equivalence principle; the quark pattern is at chance level"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-39",
+          "title": "Routes tried that failed or are narrowed",
+          "standing": "Computed, each stating what was tried (the 16 versus 16bar statement has a Lean proof that still sits in the targets folder); each stays an open lead where no proof excludes it."
+        }
+      ]
+    },
+    {
+      "row": 5,
+      "category": "Quark mass ratios",
+      "symbol": "m_d / m_s",
+      "name": "Down quark mass ratio (m_d)",
+      "measured": "m_d/m_s ~ 0.050(5) (m_d(2 GeV) ~ 4.70(50) MeV; from memory, to be checked)",
+      "records": [
+        "CRY-348",
+        "CRY-403",
+        "CRY-406",
+        "CRY-408",
+        "CRY-436",
+        "CRY-470",
+        "CRY-581",
+        "CRY-725",
+        "CRY-728"
+      ],
+      "headlines": [
+        "HL-39"
+      ],
+      "formula": "Bare E8 skew Yukawas give (0, M, M). Z_5 FN texture Y_d ~ (eps^2, eps, 1) (shape only). Koide-quark scan p = 3/5, delta = 1/9 gives (21.7, 44.9) at chance level (CRY-728).",
+      "standing": "Lean for skew (0,M,M) & FN shapes (Targets/parked); computed for chance-level Koide scan; open",
+      "verdict": "OUT OF REACH",
+      "missing": "Dynamical Yukawa eigenvalues and Froggatt-Nielsen expansion parameter eps.",
+      "verified_records": [
+        {
+          "id": "CRY-348",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "quark mass ratios across all six flavours and three generations"
+        },
+        {
+          "id": "CRY-403",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #21 (Phase 3B Generations, Chirality & Mass Spectrum, Carbon Pro): Exact 3 (E_6 x A_2) & 3+1 (D_5 x A_3) branchings, hard Distler-Garibaldi & Z^8 zero-sum mirror obstruction (0 chiral 3+0 cuts), exact D_5 x A_3-equivariant antisymmetric Yukawas forcing (0, M, M) / Koide Q = 0.500, and surprise C1..C4 -> CCC/ACC/AAC/CAC 32D gap partition"
+        },
+        {
+          "id": "CRY-406",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #22 (Phase 3C Chiral Domain Walls & Beyond-Tree Yukawas / E_{10} 126 Search, Carbon Pro): Local 3 x 16_L + 0 x 16bar_L (+ 3 x 16bar_R) on a v[5] domain wall + L_240 Wilson doubler removal (mirrors on anti-wall), 2-step E_8 symmetric rank-3 Yukawas + quark/lepton split + Sym^2(248) Majorana seesaw, AND exact discovery of SO(10) 126 + 126bar as REAL ROOTS inside E_{10} web shells (1,2)/(2,1) & D_5 x A_4 l = 10"
+        },
+        {
+          "id": "CRY-408",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 11,
+          "target_lean_count": 0,
+          "title": "Pati-Salam in D_5, copy-universal B-L & sin^2 = 3/8, 16 vs 15 anomalies, universal Z^8/R^8 chiral mirror obstruction, equivariant Yukawa antisymmetry & Koide 1/2, E_6 x A_3 32D gap partition, Q(E_8)/Q(D_5) BCC A_3^* Z_4 glue, and Q(E_8) 120 -> 36 quartic spherical 4-design frame in Lean: 8 headline theorems (32 public) proven with zero sorry (234 headline total, Solid Blue Square #90)"
+        },
+        {
+          "id": "CRY-436",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 3,
+          "target_lean_count": 2,
+          "title": "Physics/Physics Standard Model & Non-Entropic Constants Showcase: Three Generations (omega_6, E_6 x A_2^{(7,8)}, E_{13} Phi_8 & A_3^{fam} chirality obstruction), Weak Mixing Angle (sin^2 theta_W = 3/8 across E_8 & 1-loop betas), Higgs EWSB & Massless Photon (24 Higgs roots, custodial rho = 1, m_W/m_Z, FCC12 TT & Fock quanta, copy1 GJ -3), Strong CP (Chevalley CP & unique U(1)_{v5} PQ with E/N = 8/3), and Strong Force (SU(3)_c on copy1, meson/baryon singlets, asymptotic freedom b_0 = 7 & FCC12 Wilson area law) in Lean: 5 headline theorems proven across 6 modular Physics/Physics/ files with zero sorry (282 headline total, Solid Blue Square #98)"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        },
+        {
+          "id": "CRY-581",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Negative: the reading of CRY-578, a ladder of family masses from the distance of each copy to the seam of the joined chain, is dead as stated; no mechanism for three different family masses exists on the map"
+        },
+        {
+          "id": "CRY-725",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "What the family triangle is made of: three events of two with hop share p give Q = (1 + 2p)/3, so Koide's 2/3 is a hop share of exactly one half; the family cycle never puts a vector at 45 degrees to its image; the families are the three Fourier modes of the copies; quarks and neutrinos in the same form (a guide)"
+        },
+        {
+          "id": "CRY-728",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Koide's half and empty space's half are both the balance of an event of two (a reading: that a family event is the tick's event of two is put in); a hop share that followed the place's shares in a field is excluded by the equivalence principle; the quark pattern is at chance level"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-39",
+          "title": "Routes tried that failed or are narrowed",
+          "standing": "Computed, each stating what was tried (the 16 versus 16bar statement has a Lean proof that still sits in the targets folder); each stays an open lead where no proof excludes it."
+        }
+      ]
+    },
+    {
+      "row": 6,
+      "category": "Quark mass ratios",
+      "symbol": "m_s / m_c",
+      "name": "Strange quark mass ratio (m_s)",
+      "measured": "m_s/m_c ~ 0.074(7) (m_s(2 GeV) ~ 93.5(8) MeV; from memory, to be checked)",
+      "records": [
+        "CRY-348",
+        "CRY-403",
+        "CRY-406",
+        "CRY-408",
+        "CRY-436",
+        "CRY-470",
+        "CRY-581",
+        "CRY-728"
+      ],
+      "headlines": [
+        "HL-39"
+      ],
+      "formula": "Bare E8 gives (0, M, M); GJ -3 in E_10 (126bar, 10) gives relative y_e/y_d = -3 (CRY-464), no strange mass ratio.",
+      "standing": "Lean for skew (0,M,M) & GJ -3 shape; computed for 2-step E8/Koide scans; open",
+      "verdict": "OUT OF REACH",
+      "missing": "Dynamical quark Yukawa eigenvalues and EWSB VEVs (v_u / v_d).",
+      "verified_records": [
+        {
+          "id": "CRY-348",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "quark mass ratios across all six flavours and three generations"
+        },
+        {
+          "id": "CRY-403",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #21 (Phase 3B Generations, Chirality & Mass Spectrum, Carbon Pro): Exact 3 (E_6 x A_2) & 3+1 (D_5 x A_3) branchings, hard Distler-Garibaldi & Z^8 zero-sum mirror obstruction (0 chiral 3+0 cuts), exact D_5 x A_3-equivariant antisymmetric Yukawas forcing (0, M, M) / Koide Q = 0.500, and surprise C1..C4 -> CCC/ACC/AAC/CAC 32D gap partition"
+        },
+        {
+          "id": "CRY-406",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #22 (Phase 3C Chiral Domain Walls & Beyond-Tree Yukawas / E_{10} 126 Search, Carbon Pro): Local 3 x 16_L + 0 x 16bar_L (+ 3 x 16bar_R) on a v[5] domain wall + L_240 Wilson doubler removal (mirrors on anti-wall), 2-step E_8 symmetric rank-3 Yukawas + quark/lepton split + Sym^2(248) Majorana seesaw, AND exact discovery of SO(10) 126 + 126bar as REAL ROOTS inside E_{10} web shells (1,2)/(2,1) & D_5 x A_4 l = 10"
+        },
+        {
+          "id": "CRY-408",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 11,
+          "target_lean_count": 0,
+          "title": "Pati-Salam in D_5, copy-universal B-L & sin^2 = 3/8, 16 vs 15 anomalies, universal Z^8/R^8 chiral mirror obstruction, equivariant Yukawa antisymmetry & Koide 1/2, E_6 x A_3 32D gap partition, Q(E_8)/Q(D_5) BCC A_3^* Z_4 glue, and Q(E_8) 120 -> 36 quartic spherical 4-design frame in Lean: 8 headline theorems (32 public) proven with zero sorry (234 headline total, Solid Blue Square #90)"
+        },
+        {
+          "id": "CRY-436",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 3,
+          "target_lean_count": 2,
+          "title": "Physics/Physics Standard Model & Non-Entropic Constants Showcase: Three Generations (omega_6, E_6 x A_2^{(7,8)}, E_{13} Phi_8 & A_3^{fam} chirality obstruction), Weak Mixing Angle (sin^2 theta_W = 3/8 across E_8 & 1-loop betas), Higgs EWSB & Massless Photon (24 Higgs roots, custodial rho = 1, m_W/m_Z, FCC12 TT & Fock quanta, copy1 GJ -3), Strong CP (Chevalley CP & unique U(1)_{v5} PQ with E/N = 8/3), and Strong Force (SU(3)_c on copy1, meson/baryon singlets, asymptotic freedom b_0 = 7 & FCC12 Wilson area law) in Lean: 5 headline theorems proven across 6 modular Physics/Physics/ files with zero sorry (282 headline total, Solid Blue Square #98)"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        },
+        {
+          "id": "CRY-581",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Negative: the reading of CRY-578, a ladder of family masses from the distance of each copy to the seam of the joined chain, is dead as stated; no mechanism for three different family masses exists on the map"
+        },
+        {
+          "id": "CRY-728",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Koide's half and empty space's half are both the balance of an event of two (a reading: that a family event is the tick's event of two is put in); a hop share that followed the place's shares in a field is excluded by the equivalence principle; the quark pattern is at chance level"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-39",
+          "title": "Routes tried that failed or are narrowed",
+          "standing": "Computed, each stating what was tried (the 16 versus 16bar statement has a Lean proof that still sits in the targets folder); each stays an open lead where no proof excludes it."
+        }
+      ]
+    },
+    {
+      "row": 7,
+      "category": "Quark mass ratios",
+      "symbol": "m_c / m_b",
+      "name": "Charm quark mass ratio (m_c)",
+      "measured": "m_c/m_b ~ 0.304(6) (m_c(m_c) ~ 1.27(2) GeV; from memory, to be checked)",
+      "records": [
+        "CRY-348",
+        "CRY-403",
+        "CRY-406",
+        "CRY-408",
+        "CRY-470",
+        "CRY-581",
+        "CRY-728"
+      ],
+      "headlines": [
+        "HL-39"
+      ],
+      "formula": "Bare E8 gives (0, M, M); 2-step E8 B5 gives u 1:2.27:4.62 (CRY-406), far from charm/top.",
+      "standing": "Lean for skew (0,M,M) & FN shapes (Targets/parked); computed for 2-step scans; open",
+      "verdict": "OUT OF REACH",
+      "missing": "Dynamical up-type Yukawa hierarchy mechanism.",
+      "verified_records": [
+        {
+          "id": "CRY-348",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "quark mass ratios across all six flavours and three generations"
+        },
+        {
+          "id": "CRY-403",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #21 (Phase 3B Generations, Chirality & Mass Spectrum, Carbon Pro): Exact 3 (E_6 x A_2) & 3+1 (D_5 x A_3) branchings, hard Distler-Garibaldi & Z^8 zero-sum mirror obstruction (0 chiral 3+0 cuts), exact D_5 x A_3-equivariant antisymmetric Yukawas forcing (0, M, M) / Koide Q = 0.500, and surprise C1..C4 -> CCC/ACC/AAC/CAC 32D gap partition"
+        },
+        {
+          "id": "CRY-406",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #22 (Phase 3C Chiral Domain Walls & Beyond-Tree Yukawas / E_{10} 126 Search, Carbon Pro): Local 3 x 16_L + 0 x 16bar_L (+ 3 x 16bar_R) on a v[5] domain wall + L_240 Wilson doubler removal (mirrors on anti-wall), 2-step E_8 symmetric rank-3 Yukawas + quark/lepton split + Sym^2(248) Majorana seesaw, AND exact discovery of SO(10) 126 + 126bar as REAL ROOTS inside E_{10} web shells (1,2)/(2,1) & D_5 x A_4 l = 10"
+        },
+        {
+          "id": "CRY-408",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 11,
+          "target_lean_count": 0,
+          "title": "Pati-Salam in D_5, copy-universal B-L & sin^2 = 3/8, 16 vs 15 anomalies, universal Z^8/R^8 chiral mirror obstruction, equivariant Yukawa antisymmetry & Koide 1/2, E_6 x A_3 32D gap partition, Q(E_8)/Q(D_5) BCC A_3^* Z_4 glue, and Q(E_8) 120 -> 36 quartic spherical 4-design frame in Lean: 8 headline theorems (32 public) proven with zero sorry (234 headline total, Solid Blue Square #90)"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        },
+        {
+          "id": "CRY-581",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Negative: the reading of CRY-578, a ladder of family masses from the distance of each copy to the seam of the joined chain, is dead as stated; no mechanism for three different family masses exists on the map"
+        },
+        {
+          "id": "CRY-728",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Koide's half and empty space's half are both the balance of an event of two (a reading: that a family event is the tick's event of two is put in); a hop share that followed the place's shares in a field is excluded by the equivalence principle; the quark pattern is at chance level"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-39",
+          "title": "Routes tried that failed or are narrowed",
+          "standing": "Computed, each stating what was tried (the 16 versus 16bar statement has a Lean proof that still sits in the targets folder); each stays an open lead where no proof excludes it."
+        }
+      ]
+    },
+    {
+      "row": 8,
+      "category": "Quark mass ratios",
+      "symbol": "m_b / m_t",
+      "name": "Bottom quark mass ratio (m_b)",
+      "measured": "m_b/m_t ~ 0.0242(3) (m_b(m_b) ~ 4.18(3) GeV; from memory, to be checked)",
+      "records": [
+        "CRY-348",
+        "CRY-403",
+        "CRY-406",
+        "CRY-408",
+        "CRY-464",
+        "CRY-470",
+        "CRY-581",
+        "CRY-728"
+      ],
+      "headlines": [
+        "HL-39"
+      ],
+      "formula": "Bare E8 gives (0, M, M); 2-step E8 B5 gives d 1:6.29:7.80 (CRY-406); no m_b/m_t ratio.",
+      "standing": "Lean for skew (0,M,M) & FN shapes (Targets/parked); computed for 2-step scans; open",
+      "verdict": "OUT OF REACH",
+      "missing": "Dynamical down-type Yukawa eigenvalues and tan(beta) / EWSB mechanism.",
+      "verified_records": [
+        {
+          "id": "CRY-348",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "quark mass ratios across all six flavours and three generations"
+        },
+        {
+          "id": "CRY-403",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #21 (Phase 3B Generations, Chirality & Mass Spectrum, Carbon Pro): Exact 3 (E_6 x A_2) & 3+1 (D_5 x A_3) branchings, hard Distler-Garibaldi & Z^8 zero-sum mirror obstruction (0 chiral 3+0 cuts), exact D_5 x A_3-equivariant antisymmetric Yukawas forcing (0, M, M) / Koide Q = 0.500, and surprise C1..C4 -> CCC/ACC/AAC/CAC 32D gap partition"
+        },
+        {
+          "id": "CRY-406",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #22 (Phase 3C Chiral Domain Walls & Beyond-Tree Yukawas / E_{10} 126 Search, Carbon Pro): Local 3 x 16_L + 0 x 16bar_L (+ 3 x 16bar_R) on a v[5] domain wall + L_240 Wilson doubler removal (mirrors on anti-wall), 2-step E_8 symmetric rank-3 Yukawas + quark/lepton split + Sym^2(248) Majorana seesaw, AND exact discovery of SO(10) 126 + 126bar as REAL ROOTS inside E_{10} web shells (1,2)/(2,1) & D_5 x A_4 l = 10"
+        },
+        {
+          "id": "CRY-408",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 11,
+          "target_lean_count": 0,
+          "title": "Pati-Salam in D_5, copy-universal B-L & sin^2 = 3/8, 16 vs 15 anomalies, universal Z^8/R^8 chiral mirror obstruction, equivariant Yukawa antisymmetry & Koide 1/2, E_6 x A_3 32D gap partition, Q(E_8)/Q(D_5) BCC A_3^* Z_4 glue, and Q(E_8) 120 -> 36 quartic spherical 4-design frame in Lean: 8 headline theorems (32 public) proven with zero sorry (234 headline total, Solid Blue Square #90)"
+        },
+        {
+          "id": "CRY-464",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 1,
+          "target_lean_count": 2,
+          "title": "Physics/Physics Knot-Breaker Gems #3, #4, #5 Showcase: Quaternionic E_1 PG Horizon & Unitary Hawking Flux, E_{10} Multi-Shell Born PSD + C^4 Lift + Frequency Concentration (Promoting CRY-096), and Unimodular Decoupling + E_{10} Supertrace Parity + Symmetric 126bar Georgi-Jarlskog -3 in Lean (3 headline theorems, 52 Physics modules, Solid Blue Square #107)"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        },
+        {
+          "id": "CRY-581",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Negative: the reading of CRY-578, a ladder of family masses from the distance of each copy to the seam of the joined chain, is dead as stated; no mechanism for three different family masses exists on the map"
+        },
+        {
+          "id": "CRY-728",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Koide's half and empty space's half are both the balance of an event of two (a reading: that a family event is the tick's event of two is put in); a hop share that followed the place's shares in a field is excluded by the equivalence principle; the quark pattern is at chance level"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-39",
+          "title": "Routes tried that failed or are narrowed",
+          "standing": "Computed, each stating what was tried (the 16 versus 16bar statement has a Lean proof that still sits in the targets folder); each stays an open lead where no proof excludes it."
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "category": "Quark mass ratios",
+      "symbol": "m_t / v_EW",
+      "name": "Top quark mass ratio (m_t)",
+      "measured": "m_t/v_EW ~ 0.701(2) (y_t ~ 0.992(3), m_t(pole) ~ 172.7(4) GeV; from memory, to be checked)",
+      "records": [
+        "CRY-348",
+        "CRY-353",
+        "CRY-403",
+        "CRY-406",
+        "CRY-457",
+        "CRY-470",
+        "CRY-581"
+      ],
+      "headlines": [
+        "HL-39"
+      ],
+      "formula": "No top Yukawa y_t derived; CRY-457 notes 1-loop CW quartic theorem explicitly assumes y_t = 0.",
+      "standing": "Lean for skew (0,M,M) & FN shapes (Targets/parked); open for y_t value",
+      "verdict": "OUT OF REACH",
+      "missing": "Dynamical top Yukawa coupling y_t and EWSB scale v_EW.",
+      "verified_records": [
+        {
+          "id": "CRY-348",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "quark mass ratios across all six flavours and three generations"
+        },
+        {
+          "id": "CRY-353",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "the electroweak-to-Planck hierarchy ratio v_EW / M_Pl and dimensionless Higgs quartic coupling lambda_H"
+        },
+        {
+          "id": "CRY-403",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #21 (Phase 3B Generations, Chirality & Mass Spectrum, Carbon Pro): Exact 3 (E_6 x A_2) & 3+1 (D_5 x A_3) branchings, hard Distler-Garibaldi & Z^8 zero-sum mirror obstruction (0 chiral 3+0 cuts), exact D_5 x A_3-equivariant antisymmetric Yukawas forcing (0, M, M) / Koide Q = 0.500, and surprise C1..C4 -> CCC/ACC/AAC/CAC 32D gap partition"
+        },
+        {
+          "id": "CRY-406",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #22 (Phase 3C Chiral Domain Walls & Beyond-Tree Yukawas / E_{10} 126 Search, Carbon Pro): Local 3 x 16_L + 0 x 16bar_L (+ 3 x 16bar_R) on a v[5] domain wall + L_240 Wilson doubler removal (mirrors on anti-wall), 2-step E_8 symmetric rank-3 Yukawas + quark/lepton split + Sym^2(248) Majorana seesaw, AND exact discovery of SO(10) 126 + 126bar as REAL ROOTS inside E_{10} web shells (1,2)/(2,1) & D_5 x A_4 l = 10"
+        },
+        {
+          "id": "CRY-457",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 2,
+          "target_lean_count": 1,
+          "title": "Physics/Physics Master Bridge D Showcase: E_8 Higgs YM Quartic / 4/5+6/5 Cartan Split / 36-Pair Two-Higgs & Flavon Portal, E_8 Copy-4 Decoupling No-Go & E_{10} Escape, and Direct E_8 Root-Summed Betas / Pole Invariant / Scale & CW Obstructions: 3 headline theorems across 3 audited modules with zero sorry (Solid Blue Square #105)"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        },
+        {
+          "id": "CRY-581",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Negative: the reading of CRY-578, a ladder of family masses from the distance of each copy to the seam of the joined chain, is dead as stated; no mechanism for three different family masses exists on the map"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-39",
+          "title": "Routes tried that failed or are narrowed",
+          "standing": "Computed, each stating what was tried (the 16 versus 16bar statement has a Lean proof that still sits in the targets folder); each stays an open lead where no proof excludes it."
+        }
+      ]
+    },
+    {
+      "row": 10,
+      "category": "Charged-lepton mass ratios",
+      "symbol": "m_e / m_p",
+      "name": "Electron-to-proton mass ratio",
+      "measured": "5.44617021e-4 (1 / 1836.1526734(1); from memory, to be checked)",
+      "records": [
+        "CRY-346",
+        "CRY-582",
+        "CRY-155"
+      ],
+      "headlines": [],
+      "formula": "None. Requires both fermion Yukawa mass mechanism for m_e and dynamical QCD bound-state scale Lambda_QCD for m_p.",
+      "standing": "Open (no formula)",
+      "verdict": "OUT OF REACH",
+      "missing": "Dynamical QCD confinement scale Lambda_QCD / M_Pl and electron Yukawa scale.",
+      "verified_records": [
+        {
+          "id": "CRY-346",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "the electron-to-proton mass ratio m_e / m_p: dimensionless matter-to-hadron scale ratio"
+        },
+        {
+          "id": "CRY-582",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Newton's constant in steps: with action equal to reaction and the heaviest body marking every tick, G = 24/(pi^2 (3 G0 - 1)) = 0.7648 axis-steps^2 (l_P = 0.8745 steps, a tick of 1.14 Planck times); 'one mark per bounce' with a universal G is not self-consistent; the fifteen constants"
+        },
+        {
+          "id": "CRY-155",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 3,
+          "title": "SU(3)_c colour algebra on E_8 copy1, exact meson/baryon colour-singlet selection (no diquarks), 1-loop asymptotic freedom (b_0 = 7), and FCC12 strong-coupling Wilson area law"
+        }
+      ],
+      "verified_headlines": []
+    },
+    {
+      "row": 11,
+      "category": "Charged-lepton mass ratios",
+      "symbol": "m_mu / m_e",
+      "name": "Muon-to-electron mass ratio",
+      "measured": "206.768283(5) (from memory, to be checked)",
+      "records": [
+        "CRY-347",
+        "CRY-635",
+        "CRY-664",
+        "CRY-731",
+        "CRY-708",
+        "CRY-703",
+        "CRY-706",
+        "CRY-709",
+        "CRY-725",
+        "CRY-648",
+        "CRY-702",
+        "CRY-704",
+        "CRY-710",
+        "CRY-716",
+        "CRY-403",
+        "CRY-581",
+        "CRY-360"
+      ],
+      "headlines": [
+        "HL-26",
+        "HL-27",
+        "HL-37",
+        "HL-39"
+      ],
+      "formula": "Koide triangle m_j proportional to (1 + A cos(delta + 2*pi*j/3))^2 with Q = (1 + 2*sin^2(theta_B))/3 = 2/3 at hop share p = 1/2 (A = sqrt(2)) and delta = 2/9 rad gives m_mu/m_e = 206.7703 (1.0e-5 above PDG; E8 share product 2/3 * 1/3 = 2/9 in Lean, phase reading put in; bare E8 gives 0:M:M). Coxeter volume scan Vp_20/Vp_11 = 16625/80 = 207.8125 (+0.5%, scan).",
+      "standing": "Lean for triangle Koide Q=2/3 (Physics/Masses/KoideFromEvents) & share product 2/9 (Physics/Masses/FamilyStepShares); a reading for delta=2/9 rad, A=sqrt(2), m=sigma^2; computed for ratios",
+      "verdict": "FALLS OUT GIVEN delta = 2/9 and amplitude sqrt2 (a reading)",
+      "missing": "Note: 206.7703 is 1.0e-5 off the 2e-8 muonium measurement; without the reading delta=2/9, A=sqrt(2), E8 gives (0,M,M) (DIFFERENT).",
+      "verified_records": [
+        {
+          "id": "CRY-347",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "charged lepton mass ratios (m_mu / m_e, m_tau / m_e, and Koide-type relations)"
+        },
+        {
+          "id": "CRY-635",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Margolus-Levitin saturated exactly by the left chi becoming the right chi at t = pi/(2m); Kochen-Specker on E8's 120 lines (2025 frames); Koide and 2/9 as a guide"
+        },
+        {
+          "id": "CRY-664",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 15,
+          "target_lean_count": 0,
+          "title": "Three events of two round the triangle of families: H_01 + H_12 + H_20 = 1 + (uP + u-bar P^-1)/sqrt2, eigenvalues 1 + sqrt2 Re(u w^n), sum of squares = (2/3) (sum)^2 for every phase; the n-gon's identity coefficient is n - 2, equal to 1 only for n = 3 (Lean)"
+        },
+        {
+          "id": "CRY-731",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 17,
+          "target_lean_count": 0,
+          "title": "Koide's relation from three events of two, in Lean: Q = (1 + 2 sin^2 theta_B)/3, equal to 2/3 exactly when the hop share is one half; the masses as squares of the three eigenvalues satisfy Koide's relation for every angle up to pi/12"
+        },
+        {
+          "id": "CRY-708",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 19,
+          "target_lean_count": 0,
+          "title": "The family step's shares in Lean: one step lies 2/3 along the arrow and 1/3 across, product 2/9; the family cycle is a one-step shift on three links of the day, on which the copies sit"
+        },
+        {
+          "id": "CRY-703",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "The family angle read per tick and per third of a tick, side by side: the stack that keeps Koide's masses used 2/9 per family step (2/3 round the cycle) all along; the helix's own step splits 2/3 along the arrow and 1/3 across it, so the product of shares is 2/9 per step without any tick"
+        },
+        {
+          "id": "CRY-706",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "The share product 2/9 of a family step is a squared quantity in the helix's geometry (the squared radius of the helix, the squared normalised area), and no area, holonomy or flux tried turns it into a phase of 2/9 radians"
+        },
+        {
+          "id": "CRY-709",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "The family angle against the observer's speed: the measured shortfall below 2/9 (7.88e-7, if the amplitude is exactly sqrt2) is 3.5 per cent from v^2/2c^2 for the Sun against the background; it is not detected once the amplitude is free; the earlier sources do not carry a speed dependence"
+        },
+        {
+          "id": "CRY-725",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "What the family triangle is made of: three events of two with hop share p give Q = (1 + 2p)/3, so Koide's 2/3 is a hop share of exactly one half; the family cycle never puts a vector at 45 degrees to its image; the families are the three Fourier modes of the copies; quarks and neutrinos in the same form (a guide)"
+        },
+        {
+          "id": "CRY-648",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Exploration: Koide's circulant against the tower's own objects: with a P-invariant vacuum E8's coupling is exactly the circulant at (a, delta) = (0, pi/2), masses (0, m, m), Q = 1/2; Koide's sits at (|b|/a, delta) = (1/sqrt2, 2/9); if delta = 2/9 exactly it is a count, not a turn"
+        },
+        {
+          "id": "CRY-702",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Hostile test of the day's volumes at 11, 20, 28 links: no rule fixed in advance picks them, two of the three ratios miss the guides by fifty times the measured precision, and the chance level is ordinary; the eight orbits' days share one volume sequence"
+        },
+        {
+          "id": "CRY-704",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "The day's volume is a count: every eight links of the day have determinant 0 or +-1, so the volume of the first k links is the number of bases among them, a polynomial of degree 8 in k on each class mod 15; one sequence for every cut and orbit; nothing fixed in advance gives the middle of the 11, 20, 28 lead"
+        },
+        {
+          "id": "CRY-710",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "The day's two end counts and the family angle agree to 4e-5 in the ratio: 17388/5 with Koide's 2/3 gives delta = 2/9 + 7.1e-7; the muon's place stays unexplained (it sits at k = 19.988 on its class polynomial); no other triple up to 120 links comes near"
+        },
+        {
+          "id": "CRY-716",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 24,
+          "target_lean_count": 0,
+          "title": "The day's volume law in Lean: rho_{k+15} = -rho_k, the first eight links are a basis, det G_15 = 2025, the values 80, 16625, 278208, 720^2, and the three class laws for every n"
+        },
+        {
+          "id": "CRY-403",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #21 (Phase 3B Generations, Chirality & Mass Spectrum, Carbon Pro): Exact 3 (E_6 x A_2) & 3+1 (D_5 x A_3) branchings, hard Distler-Garibaldi & Z^8 zero-sum mirror obstruction (0 chiral 3+0 cuts), exact D_5 x A_3-equivariant antisymmetric Yukawas forcing (0, M, M) / Koide Q = 0.500, and surprise C1..C4 -> CCC/ACC/AAC/CAC 32D gap partition"
+        },
+        {
+          "id": "CRY-581",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Negative: the reading of CRY-578, a ladder of family masses from the distance of each copy to the seam of the joined chain, is dead as stated; no mechanism for three different family masses exists on the map"
+        },
+        {
+          "id": "CRY-360",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Clean-crystal dimensionless invariants atlas (charge traces, pocket angles/ratios, linear Koide ceiling [1/3, 0.391], G_0^+- minimal polynomials) and Steinberg Euler ladder (chi(W(E_{10})) = 0 identically; first nonzero at E_{11} = -1/183936614400)"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-26",
+          "title": "Koide's relation from three balanced mixings round a triangle",
+          "standing": "Lean for the triangle identity, the 2/3 and 1/3 shares, and the independence of the ratios from the potential under the stated dealing assumption; computed exactly for Q = (1 + 2p)/3; the mass ratios computed and compared with measurement as a guide."
+        },
+        {
+          "id": "HL-27",
+          "title": "Counts of bases along the highest root's Coxeter orbit",
+          "standing": "Lean for the periodicity, det G_15 = 2025, the four values and the class laws on three residue classes; computed exactly for the count-of-bases property and the other classes; the match is a scan against measured ratios, a guide."
+        },
+        {
+          "id": "HL-37",
+          "title": "In a field: anisotropic potential, mass-dependent fall, chromatic bending",
+          "standing": "Computed exactly for the potential and the fall, Lean for the walk's Hamiltonian along a line and for the lapse's limit; each rests on a stated reading."
+        },
+        {
+          "id": "HL-39",
+          "title": "Routes tried that failed or are narrowed",
+          "standing": "Computed, each stating what was tried (the 16 versus 16bar statement has a Lean proof that still sits in the targets folder); each stays an open lead where no proof excludes it."
+        }
+      ]
+    },
+    {
+      "row": 12,
+      "category": "Charged-lepton mass ratios",
+      "symbol": "m_tau / m_e",
+      "name": "Tau-to-electron mass ratio",
+      "measured": "3477.2(2) (m_tau/m_mu = 16.817(1); from memory, to be checked)",
+      "records": [
+        "CRY-347",
+        "CRY-635",
+        "CRY-664",
+        "CRY-731",
+        "CRY-708",
+        "CRY-703",
+        "CRY-706",
+        "CRY-710",
+        "CRY-716",
+        "CRY-403",
+        "CRY-581"
+      ],
+      "headlines": [
+        "HL-26",
+        "HL-27",
+        "HL-37",
+        "HL-39"
+      ],
+      "formula": "Koide triangle with A = sqrt(2), delta = 2/9 gives m_tau/m_e = 3477.47 (m_tau/m_mu = 16.8180; m_tau = 1776.969 MeV, within 0.4-0.9 sigma of measured tau). Coxeter volume scan Vp_28/Vp_11 = 278208/80 = 17388/5 = 3477.6 (3.7e-5 from Koide).",
+      "standing": "Lean for triangle Koide Q=2/3 & share product 2/9; a reading for delta=2/9 rad, A=sqrt(2), m=sigma^2; computed for ratios",
+      "verdict": "FALLS OUT GIVEN delta = 2/9 and amplitude sqrt2 (a reading)",
+      "missing": "Deriving delta = 2/9 rad, A = sqrt(2), and the triangle coupling from the walk/E8; bare E8 gives (0,M,M).",
+      "verified_records": [
+        {
+          "id": "CRY-347",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "charged lepton mass ratios (m_mu / m_e, m_tau / m_e, and Koide-type relations)"
+        },
+        {
+          "id": "CRY-635",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Margolus-Levitin saturated exactly by the left chi becoming the right chi at t = pi/(2m); Kochen-Specker on E8's 120 lines (2025 frames); Koide and 2/9 as a guide"
+        },
+        {
+          "id": "CRY-664",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 15,
+          "target_lean_count": 0,
+          "title": "Three events of two round the triangle of families: H_01 + H_12 + H_20 = 1 + (uP + u-bar P^-1)/sqrt2, eigenvalues 1 + sqrt2 Re(u w^n), sum of squares = (2/3) (sum)^2 for every phase; the n-gon's identity coefficient is n - 2, equal to 1 only for n = 3 (Lean)"
+        },
+        {
+          "id": "CRY-731",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 17,
+          "target_lean_count": 0,
+          "title": "Koide's relation from three events of two, in Lean: Q = (1 + 2 sin^2 theta_B)/3, equal to 2/3 exactly when the hop share is one half; the masses as squares of the three eigenvalues satisfy Koide's relation for every angle up to pi/12"
+        },
+        {
+          "id": "CRY-708",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 19,
+          "target_lean_count": 0,
+          "title": "The family step's shares in Lean: one step lies 2/3 along the arrow and 1/3 across, product 2/9; the family cycle is a one-step shift on three links of the day, on which the copies sit"
+        },
+        {
+          "id": "CRY-703",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "The family angle read per tick and per third of a tick, side by side: the stack that keeps Koide's masses used 2/9 per family step (2/3 round the cycle) all along; the helix's own step splits 2/3 along the arrow and 1/3 across it, so the product of shares is 2/9 per step without any tick"
+        },
+        {
+          "id": "CRY-706",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "The share product 2/9 of a family step is a squared quantity in the helix's geometry (the squared radius of the helix, the squared normalised area), and no area, holonomy or flux tried turns it into a phase of 2/9 radians"
+        },
+        {
+          "id": "CRY-710",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "The day's two end counts and the family angle agree to 4e-5 in the ratio: 17388/5 with Koide's 2/3 gives delta = 2/9 + 7.1e-7; the muon's place stays unexplained (it sits at k = 19.988 on its class polynomial); no other triple up to 120 links comes near"
+        },
+        {
+          "id": "CRY-716",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 24,
+          "target_lean_count": 0,
+          "title": "The day's volume law in Lean: rho_{k+15} = -rho_k, the first eight links are a basis, det G_15 = 2025, the values 80, 16625, 278208, 720^2, and the three class laws for every n"
+        },
+        {
+          "id": "CRY-403",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #21 (Phase 3B Generations, Chirality & Mass Spectrum, Carbon Pro): Exact 3 (E_6 x A_2) & 3+1 (D_5 x A_3) branchings, hard Distler-Garibaldi & Z^8 zero-sum mirror obstruction (0 chiral 3+0 cuts), exact D_5 x A_3-equivariant antisymmetric Yukawas forcing (0, M, M) / Koide Q = 0.500, and surprise C1..C4 -> CCC/ACC/AAC/CAC 32D gap partition"
+        },
+        {
+          "id": "CRY-581",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Negative: the reading of CRY-578, a ladder of family masses from the distance of each copy to the seam of the joined chain, is dead as stated; no mechanism for three different family masses exists on the map"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-26",
+          "title": "Koide's relation from three balanced mixings round a triangle",
+          "standing": "Lean for the triangle identity, the 2/3 and 1/3 shares, and the independence of the ratios from the potential under the stated dealing assumption; computed exactly for Q = (1 + 2p)/3; the mass ratios computed and compared with measurement as a guide."
+        },
+        {
+          "id": "HL-27",
+          "title": "Counts of bases along the highest root's Coxeter orbit",
+          "standing": "Lean for the periodicity, det G_15 = 2025, the four values and the class laws on three residue classes; computed exactly for the count-of-bases property and the other classes; the match is a scan against measured ratios, a guide."
+        },
+        {
+          "id": "HL-37",
+          "title": "In a field: anisotropic potential, mass-dependent fall, chromatic bending",
+          "standing": "Computed exactly for the potential and the fall, Lean for the walk's Hamiltonian along a line and for the lapse's limit; each rests on a stated reading."
+        },
+        {
+          "id": "HL-39",
+          "title": "Routes tried that failed or are narrowed",
+          "standing": "Computed, each stating what was tried (the 16 versus 16bar statement has a Lean proof that still sits in the targets folder); each stays an open lead where no proof excludes it."
+        }
+      ]
+    },
+    {
+      "row": 13,
+      "category": "Electroweak / Higgs ratios",
+      "symbol": "m_W / m_Z",
+      "name": "W-to-Z boson mass ratio",
+      "measured": "0.88145(13) (from m_W ~ 80.37(1) GeV, m_Z ~ 91.188(2) GeV; from memory, to be checked)",
+      "records": [
+        "CRY-352",
+        "CRY-435",
+        "CRY-436",
+        "CRY-457",
+        "CRY-402",
+        "CRY-438",
+        "CRY-156"
+      ],
+      "headlines": [
+        "HL-07"
+      ],
+      "formula": "Tree-level E8 Chevalley EWSB on higgs24 gives custodial rho = 1 and m_W/m_Z = cos(theta_W)_tree = sqrt(5/8) = 0.790569 at g'^2/g^2 = 3/5 (-10.3% vs measured).",
+      "standing": "Lean (Physics/HiggsAndPhoton, Reached/Photon) for tree sqrt(5/8) & rho=1; computed (CRY-402); open (CRY-352)",
+      "verdict": "DIFFERENT (tree sqrt(5/8) = 0.7906) / OUT OF REACH (low-energy)",
+      "missing": "Dynamical EWSB (v != 0) and RG running of sin^2(theta_W) from M_GUT to M_Z.",
+      "verified_records": [
+        {
+          "id": "CRY-352",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "electroweak boson mass ratios m_W / m_Z (= cos theta_W at tree level) and m_H / m_Z"
+        },
+        {
+          "id": "CRY-435",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #30 (Phase 3H Non-Entropic Dimensionless Constants & SM Audit, Carbon Pro): 4-way exact 3+1 alignment onto {copy1..3} vs {copy4} + chirality obstruction, exact sin^2(theta_W) = 3/8 across 16/48/64/248 & E_8 24-root Higgs EWSB (m_gamma = 0, rho = 1, m_W/m_Z = cos theta_W), unique crystal Peccei-Quinn Cartan wire U(1)_{v5} (A_3 = 6, E/N = 8/3, Q_{v5}(H_light) = -2, Q_{v5}(Phi) = +4) + real Chevalley CP sign census, and exact SU(3)_c meson/baryon singlets, b_0 = 11 - 4 N_gen / 3 = 7, & FCC12 strong-coupling Wilson area law"
+        },
+        {
+          "id": "CRY-436",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 3,
+          "target_lean_count": 2,
+          "title": "Physics/Physics Standard Model & Non-Entropic Constants Showcase: Three Generations (omega_6, E_6 x A_2^{(7,8)}, E_{13} Phi_8 & A_3^{fam} chirality obstruction), Weak Mixing Angle (sin^2 theta_W = 3/8 across E_8 & 1-loop betas), Higgs EWSB & Massless Photon (24 Higgs roots, custodial rho = 1, m_W/m_Z, FCC12 TT & Fock quanta, copy1 GJ -3), Strong CP (Chevalley CP & unique U(1)_{v5} PQ with E/N = 8/3), and Strong Force (SU(3)_c on copy1, meson/baryon singlets, asymptotic freedom b_0 = 7 & FCC12 Wilson area law) in Lean: 5 headline theorems proven across 6 modular Physics/Physics/ files with zero sorry (282 headline total, Solid Blue Square #98)"
+        },
+        {
+          "id": "CRY-457",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 2,
+          "target_lean_count": 1,
+          "title": "Physics/Physics Master Bridge D Showcase: E_8 Higgs YM Quartic / 4/5+6/5 Cartan Split / 36-Pair Two-Higgs & Flavon Portal, E_8 Copy-4 Decoupling No-Go & E_{10} Escape, and Direct E_8 Root-Summed Betas / Pole Invariant / Scale & CW Obstructions: 3 headline theorems across 3 audited modules with zero sorry (Solid Blue Square #105)"
+        },
+        {
+          "id": "CRY-402",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #20 (Phase 3A Gauge, Anomalies, sin^2(theta_W) & Anti-Numerology Audit, Carbon Pro): Exact D_5 -> SU(5) & Pati-Salam embeddings, 6/6 SM (14 explicit) + 8 D_5 anomaly cancellation (15 fails B-L/T_3R forcing nu_R^c = alpha_6), tree sin^2(theta_W) = 3/8 (1-step SM fails by 3.97 decades / -10.2%; 2-step PS unifies with put-in scales), and blind scoreboard confirming 0 non-accidental hits to alpha_EM/alpha_s/m_H"
+        },
+        {
+          "id": "CRY-438",
+          "file": "crystal.jsonl",
+          "status": "put-in",
+          "kind": "premise",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Wave 6 physics readings: three fermion generations vs 4th copy, tree-level Weinberg unification angle & 1-loop running, Higgs EWSB & unbroken quantized photon, Chevalley CP & U(1)_{v5} Peccei-Quinn anomaly, and SU(3)_c hadron singlets, asymptotic freedom & strong-coupling confinement"
+        },
+        {
+          "id": "CRY-156",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 3,
+          "title": "E_8 24-doublet Higgs census & V_YM tree EWSB no-go paired with full 4 x 4 HasDerivAt Mexican-hat Hessian (3 Goldstones + radial m_h^2 = 2 mu^2), |D_mu H|^2 W/Z/photon masses (rho = 1), and universal Yukawa ratio"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-07",
+          "title": "The spinor sixteen as one generation",
+          "standing": "Lean for the correspondence with even sign choices, the 128 + 112 split and the anomaly sums for the given weights; the charge weights, the colour and weak assignment and the left-handed convention are put in; the uniqueness of the charges in thirds is Lean on the earlier layer under its stated conditions."
+        }
+      ]
+    },
+    {
+      "row": 14,
+      "category": "Electroweak / Higgs ratios",
+      "symbol": "m_H / m_Z",
+      "name": "Higgs-to-Z boson mass ratio",
+      "measured": "1.3736(15) (from m_H ~ 125.25(17) GeV, m_Z ~ 91.188 GeV; from memory, to be checked)",
+      "records": [
+        "CRY-352",
+        "CRY-457",
+        "CRY-156",
+        "CRY-402",
+        "CRY-438"
+      ],
+      "headlines": [],
+      "formula": "Tree-level E8 1-plane YM quartic lambda = g^2/2 gives m_H^2/m_W^2 = 4, m_H^2/m_Z^2 = 5/2 (m_H/m_Z = sqrt(5/2) = 1.5811); 4/5 Cartan-share reading gives m_H/m_Z = 1. CRY-402 blind hit 18/13 = 1.3846 ruled coincidence.",
+      "standing": "Lean for E8 1-plane YM quartic tree ratio (Physics/HiggsAndPhoton); computed for blind scan; open (CRY-352)",
+      "verdict": "DIFFERENT (tree 1.581 or 1.0) / OUT OF REACH (low-energy)",
+      "missing": "Dynamical EWSB potential past V_YM >= 0 no-go and loop running of lambda(mu) with y_t != 0.",
+      "verified_records": [
+        {
+          "id": "CRY-352",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "electroweak boson mass ratios m_W / m_Z (= cos theta_W at tree level) and m_H / m_Z"
+        },
+        {
+          "id": "CRY-457",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 2,
+          "target_lean_count": 1,
+          "title": "Physics/Physics Master Bridge D Showcase: E_8 Higgs YM Quartic / 4/5+6/5 Cartan Split / 36-Pair Two-Higgs & Flavon Portal, E_8 Copy-4 Decoupling No-Go & E_{10} Escape, and Direct E_8 Root-Summed Betas / Pole Invariant / Scale & CW Obstructions: 3 headline theorems across 3 audited modules with zero sorry (Solid Blue Square #105)"
+        },
+        {
+          "id": "CRY-156",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 3,
+          "title": "E_8 24-doublet Higgs census & V_YM tree EWSB no-go paired with full 4 x 4 HasDerivAt Mexican-hat Hessian (3 Goldstones + radial m_h^2 = 2 mu^2), |D_mu H|^2 W/Z/photon masses (rho = 1), and universal Yukawa ratio"
+        },
+        {
+          "id": "CRY-402",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #20 (Phase 3A Gauge, Anomalies, sin^2(theta_W) & Anti-Numerology Audit, Carbon Pro): Exact D_5 -> SU(5) & Pati-Salam embeddings, 6/6 SM (14 explicit) + 8 D_5 anomaly cancellation (15 fails B-L/T_3R forcing nu_R^c = alpha_6), tree sin^2(theta_W) = 3/8 (1-step SM fails by 3.97 decades / -10.2%; 2-step PS unifies with put-in scales), and blind scoreboard confirming 0 non-accidental hits to alpha_EM/alpha_s/m_H"
+        },
+        {
+          "id": "CRY-438",
+          "file": "crystal.jsonl",
+          "status": "put-in",
+          "kind": "premise",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Wave 6 physics readings: three fermion generations vs 4th copy, tree-level Weinberg unification angle & 1-loop running, Higgs EWSB & unbroken quantized photon, Chevalley CP & U(1)_{v5} Peccei-Quinn anomaly, and SU(3)_c hadron singlets, asymptotic freedom & strong-coupling confinement"
+        }
+      ],
+      "verified_headlines": []
+    },
+    {
+      "row": 15,
+      "category": "Electroweak / Higgs ratios",
+      "symbol": "lambda_H",
+      "name": "Higgs quartic self-coupling",
+      "measured": "~0.129(1) (from m_H^2 / (2 v_EW^2); from memory, to be checked)",
+      "records": [
+        "CRY-353",
+        "CRY-457",
+        "CRY-156",
+        "CRY-467"
+      ],
+      "headlines": [],
+      "formula": "Tree E8 1-plane YM gives V_YM = (1/2) g^2 |H|^4 >= 0 (lambda_tree = g^2/2 or g^2/5 Cartan share, with V=0 <-> H=0 no-go); 1-loop y_t = 0 CW running stays strictly positive on [0, 1/7].",
+      "standing": "Lean for V_YM >= 0 & y_t=0 CW barrier (Physics/HiggsAndPhoton, WeinbergAngle); open for value",
+      "verdict": "OUT OF REACH",
+      "missing": "UV gauge coupling g^2, dynamical EWSB mechanism, and y_t != 0 RG running.",
+      "verified_records": [
+        {
+          "id": "CRY-353",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "the electroweak-to-Planck hierarchy ratio v_EW / M_Pl and dimensionless Higgs quartic coupling lambda_H"
+        },
+        {
+          "id": "CRY-457",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 2,
+          "target_lean_count": 1,
+          "title": "Physics/Physics Master Bridge D Showcase: E_8 Higgs YM Quartic / 4/5+6/5 Cartan Split / 36-Pair Two-Higgs & Flavon Portal, E_8 Copy-4 Decoupling No-Go & E_{10} Escape, and Direct E_8 Root-Summed Betas / Pole Invariant / Scale & CW Obstructions: 3 headline theorems across 3 audited modules with zero sorry (Solid Blue Square #105)"
+        },
+        {
+          "id": "CRY-156",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 3,
+          "title": "E_8 24-doublet Higgs census & V_YM tree EWSB no-go paired with full 4 x 4 HasDerivAt Mexican-hat Hessian (3 Goldstones + radial m_h^2 = 2 mu^2), |D_mu H|^2 W/Z/photon masses (rho = 1), and universal Yukawa ratio"
+        },
+        {
+          "id": "CRY-467",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "Physics/Physics Knot-Breaker Gems #6 & #7 Showcase: E_{11}/E_{12} Shift & Trace Obstruction + Dynamical Orbifold Casimir & w_0*CP Leptogenesis, and Z_6xZ_6 Massive-KK Proton Stability + Spin(8) Mt^30 = +I_16 + E_{10} alpha_9/Z_5 Dark Sector + Commuting-Operator Bianchi in Lean (2 headline theorems, 54 Physics modules, Solid Blue Square #108)"
+        }
+      ],
+      "verified_headlines": []
+    },
+    {
+      "row": 16,
+      "category": "CKM parameters",
+      "symbol": "theta_12^CKM",
+      "name": "CKM Cabibbo angle",
+      "measured": "sin(theta_12) ~ 0.2250(7) (~13.0 deg; from memory, to be checked)",
+      "records": [
+        "CRY-350",
+        "CRY-157",
+        "CRY-403",
+        "CRY-406",
+        "CRY-470"
+      ],
+      "headlines": [
+        "HL-39"
+      ],
+      "formula": "KM counting gives 3 angles + 1 phase at N_gen = 3 (CRY-157, Targets). Z_6xZ_7 FN matrix fnMatZ7 & Z_5 FN shapes (CRY-470, Targets); aligned h_u, h_d give I_3, T_bip/T_hub give O(1) mixing with O(2) ambiguity (CRY-403).",
+      "standing": "Lean (Targets/parked) for KM count & FN matrix shape; computed for O(1) misalignment tests; open",
+      "verdict": "OUT OF REACH",
+      "missing": "Zero-parameter up/down Yukawa misalignment and FN expansion parameter eps.",
+      "verified_records": [
+        {
+          "id": "CRY-350",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "CKM quark mixing angles (Cabibbo theta_{12}, theta_{23}, theta_{13}) and Jarlskog CP phase delta_CP"
+        },
+        {
+          "id": "CRY-157",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "Kobayashi-Maskawa counting (N >= 3 CP threshold), unconditional 2 x 2 SO(2) rephasing (J_2 = 0), 3 x 3 9-quartet Jarlskog invariance (16/225), Type-I seesaw asymptotics, and E_8/E_{10} 3+1/GJ -3/Z_6 x Z_7/Z_5 flavor structure"
+        },
+        {
+          "id": "CRY-403",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #21 (Phase 3B Generations, Chirality & Mass Spectrum, Carbon Pro): Exact 3 (E_6 x A_2) & 3+1 (D_5 x A_3) branchings, hard Distler-Garibaldi & Z^8 zero-sum mirror obstruction (0 chiral 3+0 cuts), exact D_5 x A_3-equivariant antisymmetric Yukawas forcing (0, M, M) / Koide Q = 0.500, and surprise C1..C4 -> CCC/ACC/AAC/CAC 32D gap partition"
+        },
+        {
+          "id": "CRY-406",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #22 (Phase 3C Chiral Domain Walls & Beyond-Tree Yukawas / E_{10} 126 Search, Carbon Pro): Local 3 x 16_L + 0 x 16bar_L (+ 3 x 16bar_R) on a v[5] domain wall + L_240 Wilson doubler removal (mirrors on anti-wall), 2-step E_8 symmetric rank-3 Yukawas + quark/lepton split + Sym^2(248) Majorana seesaw, AND exact discovery of SO(10) 126 + 126bar as REAL ROOTS inside E_{10} web shells (1,2)/(2,1) & D_5 x A_4 l = 10"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-39",
+          "title": "Routes tried that failed or are narrowed",
+          "standing": "Computed, each stating what was tried (the 16 versus 16bar statement has a Lean proof that still sits in the targets folder); each stays an open lead where no proof excludes it."
+        }
+      ]
+    },
+    {
+      "row": 17,
+      "category": "CKM parameters",
+      "symbol": "theta_23^CKM",
+      "name": "CKM 2-3 mixing angle",
+      "measured": "sin(theta_23) ~ 0.0418(8) (~2.4 deg; from memory, to be checked)",
+      "records": [
+        "CRY-350",
+        "CRY-157",
+        "CRY-403",
+        "CRY-406",
+        "CRY-470"
+      ],
+      "headlines": [
+        "HL-39"
+      ],
+      "formula": "Texture shapes only (Z_6xZ_7 FN / Z_5 FN, CRY-470); bare E8 (0, M, M) leaves rows 1-2 ambiguous up to O(2) rotation (CRY-403).",
+      "standing": "Lean (Targets/parked) for FN texture shapes; computed for 2-step O(1) mixing; open",
+      "verdict": "OUT OF REACH",
+      "missing": "Dynamical up/down mass-basis misalignment and non-degenerate 2-3 mass splitting.",
+      "verified_records": [
+        {
+          "id": "CRY-350",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "CKM quark mixing angles (Cabibbo theta_{12}, theta_{23}, theta_{13}) and Jarlskog CP phase delta_CP"
+        },
+        {
+          "id": "CRY-157",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "Kobayashi-Maskawa counting (N >= 3 CP threshold), unconditional 2 x 2 SO(2) rephasing (J_2 = 0), 3 x 3 9-quartet Jarlskog invariance (16/225), Type-I seesaw asymptotics, and E_8/E_{10} 3+1/GJ -3/Z_6 x Z_7/Z_5 flavor structure"
+        },
+        {
+          "id": "CRY-403",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #21 (Phase 3B Generations, Chirality & Mass Spectrum, Carbon Pro): Exact 3 (E_6 x A_2) & 3+1 (D_5 x A_3) branchings, hard Distler-Garibaldi & Z^8 zero-sum mirror obstruction (0 chiral 3+0 cuts), exact D_5 x A_3-equivariant antisymmetric Yukawas forcing (0, M, M) / Koide Q = 0.500, and surprise C1..C4 -> CCC/ACC/AAC/CAC 32D gap partition"
+        },
+        {
+          "id": "CRY-406",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #22 (Phase 3C Chiral Domain Walls & Beyond-Tree Yukawas / E_{10} 126 Search, Carbon Pro): Local 3 x 16_L + 0 x 16bar_L (+ 3 x 16bar_R) on a v[5] domain wall + L_240 Wilson doubler removal (mirrors on anti-wall), 2-step E_8 symmetric rank-3 Yukawas + quark/lepton split + Sym^2(248) Majorana seesaw, AND exact discovery of SO(10) 126 + 126bar as REAL ROOTS inside E_{10} web shells (1,2)/(2,1) & D_5 x A_4 l = 10"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-39",
+          "title": "Routes tried that failed or are narrowed",
+          "standing": "Computed, each stating what was tried (the 16 versus 16bar statement has a Lean proof that still sits in the targets folder); each stays an open lead where no proof excludes it."
+        }
+      ]
+    },
+    {
+      "row": 18,
+      "category": "CKM parameters",
+      "symbol": "theta_13^CKM",
+      "name": "CKM 1-3 mixing angle",
+      "measured": "sin(theta_13) ~ 0.0037(2) (~0.21 deg; from memory, to be checked)",
+      "records": [
+        "CRY-350",
+        "CRY-157",
+        "CRY-403",
+        "CRY-406",
+        "CRY-470"
+      ],
+      "headlines": [
+        "HL-39"
+      ],
+      "formula": "Texture shapes only (CRY-470); no quantitative prediction for |V_ub|.",
+      "standing": "Lean (Targets/parked) for FN texture shapes; open for value",
+      "verdict": "OUT OF REACH",
+      "missing": "Dynamical 1-3 Yukawa hierarchy and up/down basis misalignment.",
+      "verified_records": [
+        {
+          "id": "CRY-350",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "CKM quark mixing angles (Cabibbo theta_{12}, theta_{23}, theta_{13}) and Jarlskog CP phase delta_CP"
+        },
+        {
+          "id": "CRY-157",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "Kobayashi-Maskawa counting (N >= 3 CP threshold), unconditional 2 x 2 SO(2) rephasing (J_2 = 0), 3 x 3 9-quartet Jarlskog invariance (16/225), Type-I seesaw asymptotics, and E_8/E_{10} 3+1/GJ -3/Z_6 x Z_7/Z_5 flavor structure"
+        },
+        {
+          "id": "CRY-403",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #21 (Phase 3B Generations, Chirality & Mass Spectrum, Carbon Pro): Exact 3 (E_6 x A_2) & 3+1 (D_5 x A_3) branchings, hard Distler-Garibaldi & Z^8 zero-sum mirror obstruction (0 chiral 3+0 cuts), exact D_5 x A_3-equivariant antisymmetric Yukawas forcing (0, M, M) / Koide Q = 0.500, and surprise C1..C4 -> CCC/ACC/AAC/CAC 32D gap partition"
+        },
+        {
+          "id": "CRY-406",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #22 (Phase 3C Chiral Domain Walls & Beyond-Tree Yukawas / E_{10} 126 Search, Carbon Pro): Local 3 x 16_L + 0 x 16bar_L (+ 3 x 16bar_R) on a v[5] domain wall + L_240 Wilson doubler removal (mirrors on anti-wall), 2-step E_8 symmetric rank-3 Yukawas + quark/lepton split + Sym^2(248) Majorana seesaw, AND exact discovery of SO(10) 126 + 126bar as REAL ROOTS inside E_{10} web shells (1,2)/(2,1) & D_5 x A_4 l = 10"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-39",
+          "title": "Routes tried that failed or are narrowed",
+          "standing": "Computed, each stating what was tried (the 16 versus 16bar statement has a Lean proof that still sits in the targets folder); each stays an open lead where no proof excludes it."
+        }
+      ]
+    },
+    {
+      "row": 19,
+      "category": "CKM parameters",
+      "symbol": "delta_CP^CKM",
+      "name": "CKM CP-violating phase",
+      "measured": "~1.14(4) rad (~65(2) deg; J_CKM ~ 3.1(2)e-5; from memory, to be checked)",
+      "records": [
+        "CRY-350",
+        "CRY-157",
+        "CRY-461",
+        "CRY-467",
+        "CRY-138",
+        "CRY-506",
+        "CRY-524"
+      ],
+      "headlines": [],
+      "formula": "KM counting proves 1 CP phase at N_gen = 3 (CRY-157); 1-step skew J_CP = 0 no-go vs 1+2-step w_0*CP Nelson-Barr J_CP != 0 witnesses on Gaussian/Z_5/Z_30 VEVs (CRY-461, CRY-467). No value for delta_CP^CKM.",
+      "standing": "Lean for KM 1-phase threshold & J_CP != 0 witnesses (Physics/Particles/Z5Z6OrbifoldAndNelsonBarrCP); open for value",
+      "verdict": "OUT OF REACH",
+      "missing": "Dynamical Higgs/flavon VEV phases and quark mass eigenvalues.",
+      "verified_records": [
+        {
+          "id": "CRY-350",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "CKM quark mixing angles (Cabibbo theta_{12}, theta_{23}, theta_{13}) and Jarlskog CP phase delta_CP"
+        },
+        {
+          "id": "CRY-157",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "Kobayashi-Maskawa counting (N >= 3 CP threshold), unconditional 2 x 2 SO(2) rephasing (J_2 = 0), 3 x 3 9-quartet Jarlskog invariance (16/225), Type-I seesaw asymptotics, and E_8/E_{10} 3+1/GJ -3/Z_6 x Z_7/Z_5 flavor structure"
+        },
+        {
+          "id": "CRY-461",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "Physics/Physics Wave-2 Gems Showcase: Discrete E_8 Gleason Theorem (Rank 85/120, Nullity 35, 11-Frame Parity KS, 7-Design, Coil Born Rule) and Affine E_9 Z_5/Z_6xZ_6 Doublet-Triplet Splitting, Green-Schwarz Axion Universality (A = 6), E_8 nu^c_4 No-Go vs E_{10} alpha_9, & Crystal Nelson-Barr CP: 2 headline theorems across 2 new modular files with zero sorry (Solid Blue Square #106)"
+        },
+        {
+          "id": "CRY-467",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "Physics/Physics Knot-Breaker Gems #6 & #7 Showcase: E_{11}/E_{12} Shift & Trace Obstruction + Dynamical Orbifold Casimir & w_0*CP Leptogenesis, and Z_6xZ_6 Massive-KK Proton Stability + Spin(8) Mt^30 = +I_16 + E_{10} alpha_9/Z_5 Dark Sector + Commuting-Operator Bianchi in Lean (2 headline theorems, 54 Physics modules, Solid Blue Square #108)"
+        },
+        {
+          "id": "CRY-138",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "Sakharov necessity Boltzmann ODE, exact 6x6 sphaleron B/(B-L) = (8 N_g + 4 N_H)/(22 N_g + 13 N_H) (28/79), and w_0*CP Crystal Nelson-Barr 1+2-step leptogenesis"
+        },
+        {
+          "id": "CRY-506",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 5,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gem #23 Showcase: Dark Energy FLRW Acceleration & Unimodular Decoupling (Promoting CRY-134), Full 4 x 4 Higgs Hessian & EW Masses (Promoting CRY-156), KM/Jarlskog/Seesaw Mixing (Promoting CRY-157), and Honest Forks Quantum Darwinism/Wigner No-Go (CRY-181) & E_8 QED Screening (CRY-152) in Lean (5 headline theorems, 68 Physics modules, Solid Blue Square #121, 100/126 Green Boxes Proven!)"
+        },
+        {
+          "id": "CRY-524",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 14,
+          "title": "[Top-Down Target Archive] Physics/Physics Gem #31 Showcase: Put-In Reductions Part 3 (Derivatives, Integrals, Lattice Counting, and Lie/Matrix Algebra) Narrowing 10 Put-In Records (14 public theorems, 0 sorry)"
+        }
+      ],
+      "verified_headlines": []
+    },
+    {
+      "row": 20,
+      "category": "Strong CP",
+      "symbol": "theta_QCD",
+      "name": "Strong CP topological angle",
+      "measured": "< 1e-10 (from neutron EDM bound, from memory, to be checked)",
+      "records": [
+        "CRY-355",
+        "CRY-435",
+        "CRY-436",
+        "CRY-461",
+        "CRY-521",
+        "CRY-138"
+      ],
+      "headlines": [
+        "HL-07"
+      ],
+      "formula": "Three Lean structures: (1) Chevalley reality involution gives real Yukawas with arg det(Y_u Y_d) in {0, pi} (CRY-436); (2) unique U(1)_{v5} PQ anomaly A_3 = 6, E/N = 8/3 on 3 copies (CRY-436, CRY-461); (3) discrete Vafa-Witten Z(theta) < Z(0) & Wilson-Dirac det > 0, plus Z_6xZ_7 W(SU(5)') Nelson-Barr no-go (CRY-521).",
+      "standing": "Lean for Chevalley reality, U(1)_{v5} PQ, discrete Vafa-Witten, and NB no-go; open (CRY-355)",
+      "verdict": "LEAD",
+      "missing": "PQ quality / global vs gauged U(1)_{v5} resolution, 2-step det(Y_u Y_d) < 0 (arg=pi) sign, and continuum B_{mu nu}.",
+      "verified_records": [
+        {
+          "id": "CRY-355",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "the strong CP topological angle theta_QCD (why theta_QCD = 0)"
+        },
+        {
+          "id": "CRY-435",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #30 (Phase 3H Non-Entropic Dimensionless Constants & SM Audit, Carbon Pro): 4-way exact 3+1 alignment onto {copy1..3} vs {copy4} + chirality obstruction, exact sin^2(theta_W) = 3/8 across 16/48/64/248 & E_8 24-root Higgs EWSB (m_gamma = 0, rho = 1, m_W/m_Z = cos theta_W), unique crystal Peccei-Quinn Cartan wire U(1)_{v5} (A_3 = 6, E/N = 8/3, Q_{v5}(H_light) = -2, Q_{v5}(Phi) = +4) + real Chevalley CP sign census, and exact SU(3)_c meson/baryon singlets, b_0 = 11 - 4 N_gen / 3 = 7, & FCC12 strong-coupling Wilson area law"
+        },
+        {
+          "id": "CRY-436",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 3,
+          "target_lean_count": 2,
+          "title": "Physics/Physics Standard Model & Non-Entropic Constants Showcase: Three Generations (omega_6, E_6 x A_2^{(7,8)}, E_{13} Phi_8 & A_3^{fam} chirality obstruction), Weak Mixing Angle (sin^2 theta_W = 3/8 across E_8 & 1-loop betas), Higgs EWSB & Massless Photon (24 Higgs roots, custodial rho = 1, m_W/m_Z, FCC12 TT & Fock quanta, copy1 GJ -3), Strong CP (Chevalley CP & unique U(1)_{v5} PQ with E/N = 8/3), and Strong Force (SU(3)_c on copy1, meson/baryon singlets, asymptotic freedom b_0 = 7 & FCC12 Wilson area law) in Lean: 5 headline theorems proven across 6 modular Physics/Physics/ files with zero sorry (282 headline total, Solid Blue Square #98)"
+        },
+        {
+          "id": "CRY-461",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "Physics/Physics Wave-2 Gems Showcase: Discrete E_8 Gleason Theorem (Rank 85/120, Nullity 35, 11-Frame Parity KS, 7-Design, Coil Born Rule) and Affine E_9 Z_5/Z_6xZ_6 Doublet-Triplet Splitting, Green-Schwarz Axion Universality (A = 6), E_8 nu^c_4 No-Go vs E_{10} alpha_9, & Crystal Nelson-Barr CP: 2 headline theorems across 2 new modular files with zero sorry (Solid Blue Square #106)"
+        },
+        {
+          "id": "CRY-521",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 24,
+          "target_lean_count": 0,
+          "title": "Physics/Physics Gem #28 Showcase: Atlas E8-to-E12 Forms & Spectra (Upgrading 10 Computed Records CRY-265..277 to Proven), CRY-355 Theta-QCD Vafa-Witten & W(SU(5)') Nelson-Barr No-Go (Keeping CRY-355 Open), and E8 Aut/Z2 Irreducibility (24 public theorems, 0 sorry)"
+        },
+        {
+          "id": "CRY-138",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "Sakharov necessity Boltzmann ODE, exact 6x6 sphaleron B/(B-L) = (8 N_g + 4 N_H)/(22 N_g + 13 N_H) (28/79), and w_0*CP Crystal Nelson-Barr 1+2-step leptogenesis"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-07",
+          "title": "The spinor sixteen as one generation",
+          "standing": "Lean for the correspondence with even sign choices, the 128 + 112 split and the anomaly sums for the given weights; the charge weights, the colour and weak assignment and the left-handed convention are put in; the uniqueness of the charges in thirds is Lean on the earlier layer under its stated conditions."
+        }
+      ]
+    },
+    {
+      "row": 21,
+      "category": "Neutrinos & PMNS",
+      "symbol": "Delta m^2_21 / |Delta m^2_31|",
+      "name": "Neutrino mass-squared splitting ratio",
+      "measured": "~0.0295(15) (from 7.4e-5 / 2.51e-3 eV^2; from memory, to be checked)",
+      "records": [
+        "CRY-349",
+        "CRY-157",
+        "CRY-403",
+        "CRY-406",
+        "CRY-470",
+        "CRY-725"
+      ],
+      "headlines": [],
+      "formula": "Type-I seesaw |lam_-| -> m_D^2 / M_R (CRY-157, Targets); no 126 in E8 (CRY-403), 126bar in E10 (CRY-406); Z_5 5bar-anarchy O(eps^0) M_nu (CRY-470). Koide at delta = 2/9 gives 0.0035 vs ~0.030 (CRY-725).",
+      "standing": "Lean (Targets/parked) for seesaw & anarchy shapes; computed (CRY-406, CRY-725); open",
+      "verdict": "OUT OF REACH (Koide delta=2/9 is DIFFERENT: 0.0035)",
+      "missing": "Forced Majorana M_R spectrum and Dirac neutrino Yukawas.",
+      "verified_records": [
+        {
+          "id": "CRY-349",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "neutrino mass-squared splitting ratios (Delta m^2_{21} / Delta m^2_{31}) and absolute scale ratio"
+        },
+        {
+          "id": "CRY-157",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "Kobayashi-Maskawa counting (N >= 3 CP threshold), unconditional 2 x 2 SO(2) rephasing (J_2 = 0), 3 x 3 9-quartet Jarlskog invariance (16/225), Type-I seesaw asymptotics, and E_8/E_{10} 3+1/GJ -3/Z_6 x Z_7/Z_5 flavor structure"
+        },
+        {
+          "id": "CRY-403",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #21 (Phase 3B Generations, Chirality & Mass Spectrum, Carbon Pro): Exact 3 (E_6 x A_2) & 3+1 (D_5 x A_3) branchings, hard Distler-Garibaldi & Z^8 zero-sum mirror obstruction (0 chiral 3+0 cuts), exact D_5 x A_3-equivariant antisymmetric Yukawas forcing (0, M, M) / Koide Q = 0.500, and surprise C1..C4 -> CCC/ACC/AAC/CAC 32D gap partition"
+        },
+        {
+          "id": "CRY-406",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #22 (Phase 3C Chiral Domain Walls & Beyond-Tree Yukawas / E_{10} 126 Search, Carbon Pro): Local 3 x 16_L + 0 x 16bar_L (+ 3 x 16bar_R) on a v[5] domain wall + L_240 Wilson doubler removal (mirrors on anti-wall), 2-step E_8 symmetric rank-3 Yukawas + quark/lepton split + Sym^2(248) Majorana seesaw, AND exact discovery of SO(10) 126 + 126bar as REAL ROOTS inside E_{10} web shells (1,2)/(2,1) & D_5 x A_4 l = 10"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        },
+        {
+          "id": "CRY-725",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "What the family triangle is made of: three events of two with hop share p give Q = (1 + 2p)/3, so Koide's 2/3 is a hop share of exactly one half; the family cycle never puts a vector at 45 degrees to its image; the families are the three Fourier modes of the copies; quarks and neutrinos in the same form (a guide)"
+        }
+      ],
+      "verified_headlines": []
+    },
+    {
+      "row": 22,
+      "category": "Neutrinos & PMNS",
+      "symbol": "m_nu / m_e",
+      "name": "Absolute neutrino mass scale ratio",
+      "measured": "~1e-7 (from sqrt(|Delta m^2_31|) ~ 0.050 eV; sum m_nu < 0.12 eV; from memory, to be checked)",
+      "records": [
+        "CRY-349",
+        "CRY-157",
+        "CRY-406",
+        "CRY-470"
+      ],
+      "headlines": [],
+      "formula": "Type-I seesaw scaling m_D^2 / M_R (CRY-157, Targets) and E10 (126bar, 10) channel (CRY-406, CRY-464); no scale M_R or m_D derived.",
+      "standing": "Lean (Targets/parked) for seesaw scaling; computed for E10 126bar existence; open",
+      "verdict": "OUT OF REACH",
+      "missing": "Dynamical seesaw scale M_R / M_Pl and Dirac neutrino Yukawa scale.",
+      "verified_records": [
+        {
+          "id": "CRY-349",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "neutrino mass-squared splitting ratios (Delta m^2_{21} / Delta m^2_{31}) and absolute scale ratio"
+        },
+        {
+          "id": "CRY-157",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "Kobayashi-Maskawa counting (N >= 3 CP threshold), unconditional 2 x 2 SO(2) rephasing (J_2 = 0), 3 x 3 9-quartet Jarlskog invariance (16/225), Type-I seesaw asymptotics, and E_8/E_{10} 3+1/GJ -3/Z_6 x Z_7/Z_5 flavor structure"
+        },
+        {
+          "id": "CRY-406",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #22 (Phase 3C Chiral Domain Walls & Beyond-Tree Yukawas / E_{10} 126 Search, Carbon Pro): Local 3 x 16_L + 0 x 16bar_L (+ 3 x 16bar_R) on a v[5] domain wall + L_240 Wilson doubler removal (mirrors on anti-wall), 2-step E_8 symmetric rank-3 Yukawas + quark/lepton split + Sym^2(248) Majorana seesaw, AND exact discovery of SO(10) 126 + 126bar as REAL ROOTS inside E_{10} web shells (1,2)/(2,1) & D_5 x A_4 l = 10"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        }
+      ],
+      "verified_headlines": []
+    },
+    {
+      "row": 23,
+      "category": "Neutrinos & PMNS",
+      "symbol": "theta_12^PMNS",
+      "name": "PMNS solar mixing angle",
+      "measured": "sin^2(theta_12) ~ 0.307(13) (~33.6 deg; from memory, to be checked)",
+      "records": [
+        "CRY-351",
+        "CRY-470",
+        "CRY-157",
+        "CRY-403",
+        "CRY-406",
+        "CRY-725"
+      ],
+      "headlines": [],
+      "formula": "Universal Abelian seesaw no-go vs Z_5 SU(5) 5bar-anarchy Takagi witness U_PMNS_wit (|U_ij| >= 1/3, CRY-470, Targets); qualitative O(1) mixing only.",
+      "standing": "Lean (Targets/parked) for Abelian seesaw no-go & anarchy witness; open (CRY-351)",
+      "verdict": "OUT OF REACH",
+      "missing": "Zero-parameter charged-lepton vs neutrino Yukawa diagonalization.",
+      "verified_records": [
+        {
+          "id": "CRY-351",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "PMNS lepton mixing angles (theta_{12}, theta_{23}, theta_{13}) and leptonic CP phase delta_CP"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        },
+        {
+          "id": "CRY-157",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "Kobayashi-Maskawa counting (N >= 3 CP threshold), unconditional 2 x 2 SO(2) rephasing (J_2 = 0), 3 x 3 9-quartet Jarlskog invariance (16/225), Type-I seesaw asymptotics, and E_8/E_{10} 3+1/GJ -3/Z_6 x Z_7/Z_5 flavor structure"
+        },
+        {
+          "id": "CRY-403",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #21 (Phase 3B Generations, Chirality & Mass Spectrum, Carbon Pro): Exact 3 (E_6 x A_2) & 3+1 (D_5 x A_3) branchings, hard Distler-Garibaldi & Z^8 zero-sum mirror obstruction (0 chiral 3+0 cuts), exact D_5 x A_3-equivariant antisymmetric Yukawas forcing (0, M, M) / Koide Q = 0.500, and surprise C1..C4 -> CCC/ACC/AAC/CAC 32D gap partition"
+        },
+        {
+          "id": "CRY-406",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #22 (Phase 3C Chiral Domain Walls & Beyond-Tree Yukawas / E_{10} 126 Search, Carbon Pro): Local 3 x 16_L + 0 x 16bar_L (+ 3 x 16bar_R) on a v[5] domain wall + L_240 Wilson doubler removal (mirrors on anti-wall), 2-step E_8 symmetric rank-3 Yukawas + quark/lepton split + Sym^2(248) Majorana seesaw, AND exact discovery of SO(10) 126 + 126bar as REAL ROOTS inside E_{10} web shells (1,2)/(2,1) & D_5 x A_4 l = 10"
+        },
+        {
+          "id": "CRY-725",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "What the family triangle is made of: three events of two with hop share p give Q = (1 + 2p)/3, so Koide's 2/3 is a hop share of exactly one half; the family cycle never puts a vector at 45 degrees to its image; the families are the three Fourier modes of the copies; quarks and neutrinos in the same form (a guide)"
+        }
+      ],
+      "verified_headlines": []
+    },
+    {
+      "row": 24,
+      "category": "Neutrinos & PMNS",
+      "symbol": "theta_23^PMNS",
+      "name": "PMNS atmospheric mixing angle",
+      "measured": "sin^2(theta_23) ~ 0.55(3) (~48 deg; from memory, to be checked)",
+      "records": [
+        "CRY-351",
+        "CRY-470",
+        "CRY-157",
+        "CRY-403",
+        "CRY-406"
+      ],
+      "headlines": [],
+      "formula": "Z_5 5bar-anarchy gives generic O(1) mixing (CRY-470, Targets); no specific prediction for theta_23.",
+      "standing": "Lean (Targets/parked) for anarchy witness; open (CRY-351)",
+      "verdict": "OUT OF REACH",
+      "missing": "Zero-parameter neutrino and charged-lepton mass matrices.",
+      "verified_records": [
+        {
+          "id": "CRY-351",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "PMNS lepton mixing angles (theta_{12}, theta_{23}, theta_{13}) and leptonic CP phase delta_CP"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        },
+        {
+          "id": "CRY-157",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "Kobayashi-Maskawa counting (N >= 3 CP threshold), unconditional 2 x 2 SO(2) rephasing (J_2 = 0), 3 x 3 9-quartet Jarlskog invariance (16/225), Type-I seesaw asymptotics, and E_8/E_{10} 3+1/GJ -3/Z_6 x Z_7/Z_5 flavor structure"
+        },
+        {
+          "id": "CRY-403",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #21 (Phase 3B Generations, Chirality & Mass Spectrum, Carbon Pro): Exact 3 (E_6 x A_2) & 3+1 (D_5 x A_3) branchings, hard Distler-Garibaldi & Z^8 zero-sum mirror obstruction (0 chiral 3+0 cuts), exact D_5 x A_3-equivariant antisymmetric Yukawas forcing (0, M, M) / Koide Q = 0.500, and surprise C1..C4 -> CCC/ACC/AAC/CAC 32D gap partition"
+        },
+        {
+          "id": "CRY-406",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #22 (Phase 3C Chiral Domain Walls & Beyond-Tree Yukawas / E_{10} 126 Search, Carbon Pro): Local 3 x 16_L + 0 x 16bar_L (+ 3 x 16bar_R) on a v[5] domain wall + L_240 Wilson doubler removal (mirrors on anti-wall), 2-step E_8 symmetric rank-3 Yukawas + quark/lepton split + Sym^2(248) Majorana seesaw, AND exact discovery of SO(10) 126 + 126bar as REAL ROOTS inside E_{10} web shells (1,2)/(2,1) & D_5 x A_4 l = 10"
+        }
+      ],
+      "verified_headlines": []
+    },
+    {
+      "row": 25,
+      "category": "Neutrinos & PMNS",
+      "symbol": "theta_13^PMNS",
+      "name": "PMNS reactor mixing angle",
+      "measured": "sin^2(theta_13) ~ 0.0220(7) (~8.5 deg; from memory, to be checked)",
+      "records": [
+        "CRY-351",
+        "CRY-470",
+        "CRY-157",
+        "CRY-403",
+        "CRY-406"
+      ],
+      "headlines": [],
+      "formula": "Z_5 5bar-anarchy witness gives |U_e3| >= 1/3 (larger than 0.15) as an existence witness only; no derived theta_13.",
+      "standing": "Lean (Targets/parked) for anarchy witness; open (CRY-351)",
+      "verdict": "OUT OF REACH",
+      "missing": "Zero-parameter lepton mixing mechanism.",
+      "verified_records": [
+        {
+          "id": "CRY-351",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "PMNS lepton mixing angles (theta_{12}, theta_{23}, theta_{13}) and leptonic CP phase delta_CP"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        },
+        {
+          "id": "CRY-157",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "Kobayashi-Maskawa counting (N >= 3 CP threshold), unconditional 2 x 2 SO(2) rephasing (J_2 = 0), 3 x 3 9-quartet Jarlskog invariance (16/225), Type-I seesaw asymptotics, and E_8/E_{10} 3+1/GJ -3/Z_6 x Z_7/Z_5 flavor structure"
+        },
+        {
+          "id": "CRY-403",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #21 (Phase 3B Generations, Chirality & Mass Spectrum, Carbon Pro): Exact 3 (E_6 x A_2) & 3+1 (D_5 x A_3) branchings, hard Distler-Garibaldi & Z^8 zero-sum mirror obstruction (0 chiral 3+0 cuts), exact D_5 x A_3-equivariant antisymmetric Yukawas forcing (0, M, M) / Koide Q = 0.500, and surprise C1..C4 -> CCC/ACC/AAC/CAC 32D gap partition"
+        },
+        {
+          "id": "CRY-406",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #22 (Phase 3C Chiral Domain Walls & Beyond-Tree Yukawas / E_{10} 126 Search, Carbon Pro): Local 3 x 16_L + 0 x 16bar_L (+ 3 x 16bar_R) on a v[5] domain wall + L_240 Wilson doubler removal (mirrors on anti-wall), 2-step E_8 symmetric rank-3 Yukawas + quark/lepton split + Sym^2(248) Majorana seesaw, AND exact discovery of SO(10) 126 + 126bar as REAL ROOTS inside E_{10} web shells (1,2)/(2,1) & D_5 x A_4 l = 10"
+        }
+      ],
+      "verified_headlines": []
+    },
+    {
+      "row": 26,
+      "category": "Neutrinos & PMNS",
+      "symbol": "delta_CP^PMNS",
+      "name": "PMNS leptonic CP phase",
+      "measured": "~195(30) deg (normal ordering, weakly constrained; from memory, to be checked)",
+      "records": [
+        "CRY-351",
+        "CRY-470",
+        "CRY-157",
+        "CRY-138",
+        "CRY-467"
+      ],
+      "headlines": [],
+      "formula": "Z_5 5bar-anarchy witness gives J = 16/225 != 0 (CRY-470, Targets); w_0*CP leptogenesis gives high-scale CP asymmetry (CRY-467); no low-energy delta_CP^PMNS value.",
+      "standing": "Lean (Targets/parked) for J = 16/225 witness; open (CRY-351)",
+      "verdict": "OUT OF REACH",
+      "missing": "Dynamical lepton Yukawa and Majorana phase structure.",
+      "verified_records": [
+        {
+          "id": "CRY-351",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "PMNS lepton mixing angles (theta_{12}, theta_{23}, theta_{13}) and leptonic CP phase delta_CP"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        },
+        {
+          "id": "CRY-157",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "Kobayashi-Maskawa counting (N >= 3 CP threshold), unconditional 2 x 2 SO(2) rephasing (J_2 = 0), 3 x 3 9-quartet Jarlskog invariance (16/225), Type-I seesaw asymptotics, and E_8/E_{10} 3+1/GJ -3/Z_6 x Z_7/Z_5 flavor structure"
+        },
+        {
+          "id": "CRY-138",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "Sakharov necessity Boltzmann ODE, exact 6x6 sphaleron B/(B-L) = (8 N_g + 4 N_H)/(22 N_g + 13 N_H) (28/79), and w_0*CP Crystal Nelson-Barr 1+2-step leptogenesis"
+        },
+        {
+          "id": "CRY-467",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "Physics/Physics Knot-Breaker Gems #6 & #7 Showcase: E_{11}/E_{12} Shift & Trace Obstruction + Dynamical Orbifold Casimir & w_0*CP Leptogenesis, and Z_6xZ_6 Massive-KK Proton Stability + Spin(8) Mt^30 = +I_16 + E_{10} alpha_9/Z_5 Dark Sector + Commuting-Operator Bianchi in Lean (2 headline theorems, 54 Physics modules, Solid Blue Square #108)"
+        }
+      ],
+      "verified_headlines": []
+    },
+    {
+      "row": 27,
+      "category": "Discrete SM structure",
+      "symbol": "N_gen",
+      "name": "Number of fermion generations",
+      "measured": "3 (exact integer; N_nu = 2.984(8) from Z width; from memory, to be checked)",
+      "records": [
+        "CRY-358",
+        "CRY-213",
+        "CRY-216",
+        "CRY-809",
+        "CRY-435",
+        "CRY-436",
+        "CRY-457",
+        "CRY-461",
+        "CRY-470",
+        "CRY-403",
+        "CRY-633"
+      ],
+      "headlines": [
+        "HL-08",
+        "HL-09",
+        "HL-39"
+      ],
+      "formula": "E8 (16, 4) + (16bar, 4bar) splits 3 + 1 identically under omega_6 (v[5] = +1,+1,+1,-3), E_6 x A_2^{(7,8)}, s_7 s_8 3-cycle, and E_{13} Phi_8 (CRY-809, CRY-436); affine E9 Z_5 / Z_6 orbifolds isolate copyList3 (CRY-461). Bare E8 still holds 4th copy and mirrors.",
+      "standing": "Lean for 3+1 structural splits (Physics/Particles/ThreeAndTheFourth, Physics/Particles/ThreeFamiliesCount, Physics/Particles/ThreeGenerations) & Z_5/Z_6 orbifolds; open for dynamical 3-vs-4 selection",
+      "verdict": "LEAD",
+      "missing": "Dynamical selection of chiral Z_5/Z_6 over Z_3/N=4, removal of 4th copy (or mass > m_Z/2), and dynamical chirality (16 vs 16bar).",
+      "verified_records": [
+        {
+          "id": "CRY-358",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "the pure integer number of fermion generations N_gen = 3"
+        },
+        {
+          "id": "CRY-213",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "All of E8 as the standard model sees it: 248 states in 99 multiplets; three for the carriers, eight copies of one generation, and 48 more; the room the forces leave alone is a second five, and it carries a generation to a generation"
+        },
+        {
+          "id": "CRY-216",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 12,
+          "target_lean_count": 0,
+          "title": "Three copies and a fourth: the hub sets three copies of the sixteen at levels 0 to 3 and the fourth at minus 6 to minus 3; one root carries each copy to each other, a triangle from nodes 7 and 8 among the three; and the twenty roots a mass between copies would need"
+        },
+        {
+          "id": "CRY-809",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "The turn of nodes 7 and 8 carries the three copies of the sixteen round and keeps the fourth root by root, in Lean: the same three and fourth that the hub and node 6 set apart"
+        },
+        {
+          "id": "CRY-435",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #30 (Phase 3H Non-Entropic Dimensionless Constants & SM Audit, Carbon Pro): 4-way exact 3+1 alignment onto {copy1..3} vs {copy4} + chirality obstruction, exact sin^2(theta_W) = 3/8 across 16/48/64/248 & E_8 24-root Higgs EWSB (m_gamma = 0, rho = 1, m_W/m_Z = cos theta_W), unique crystal Peccei-Quinn Cartan wire U(1)_{v5} (A_3 = 6, E/N = 8/3, Q_{v5}(H_light) = -2, Q_{v5}(Phi) = +4) + real Chevalley CP sign census, and exact SU(3)_c meson/baryon singlets, b_0 = 11 - 4 N_gen / 3 = 7, & FCC12 strong-coupling Wilson area law"
+        },
+        {
+          "id": "CRY-436",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 3,
+          "target_lean_count": 2,
+          "title": "Physics/Physics Standard Model & Non-Entropic Constants Showcase: Three Generations (omega_6, E_6 x A_2^{(7,8)}, E_{13} Phi_8 & A_3^{fam} chirality obstruction), Weak Mixing Angle (sin^2 theta_W = 3/8 across E_8 & 1-loop betas), Higgs EWSB & Massless Photon (24 Higgs roots, custodial rho = 1, m_W/m_Z, FCC12 TT & Fock quanta, copy1 GJ -3), Strong CP (Chevalley CP & unique U(1)_{v5} PQ with E/N = 8/3), and Strong Force (SU(3)_c on copy1, meson/baryon singlets, asymptotic freedom b_0 = 7 & FCC12 Wilson area law) in Lean: 5 headline theorems proven across 6 modular Physics/Physics/ files with zero sorry (282 headline total, Solid Blue Square #98)"
+        },
+        {
+          "id": "CRY-457",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 2,
+          "target_lean_count": 1,
+          "title": "Physics/Physics Master Bridge D Showcase: E_8 Higgs YM Quartic / 4/5+6/5 Cartan Split / 36-Pair Two-Higgs & Flavon Portal, E_8 Copy-4 Decoupling No-Go & E_{10} Escape, and Direct E_8 Root-Summed Betas / Pole Invariant / Scale & CW Obstructions: 3 headline theorems across 3 audited modules with zero sorry (Solid Blue Square #105)"
+        },
+        {
+          "id": "CRY-461",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "Physics/Physics Wave-2 Gems Showcase: Discrete E_8 Gleason Theorem (Rank 85/120, Nullity 35, 11-Frame Parity KS, 7-Design, Coil Born Rule) and Affine E_9 Z_5/Z_6xZ_6 Doublet-Triplet Splitting, Green-Schwarz Axion Universality (A = 6), E_8 nu^c_4 No-Go vs E_{10} alpha_9, & Crystal Nelson-Barr CP: 2 headline theorems across 2 new modular files with zero sorry (Solid Blue Square #106)"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        },
+        {
+          "id": "CRY-403",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Trial #21 (Phase 3B Generations, Chirality & Mass Spectrum, Carbon Pro): Exact 3 (E_6 x A_2) & 3+1 (D_5 x A_3) branchings, hard Distler-Garibaldi & Z^8 zero-sum mirror obstruction (0 chiral 3+0 cuts), exact D_5 x A_3-equivariant antisymmetric Yukawas forcing (0, M, M) / Koide Q = 0.500, and surprise C1..C4 -> CCC/ACC/AAC/CAC 32D gap partition"
+        },
+        {
+          "id": "CRY-633",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "The E8 no-go theorem against the framework as recorded: evaded by incompleteness, not escaped; the mirror sixteen is the set of opposite roots, mass joins different copies only, the fourth copy is not removed"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-08",
+          "title": "Three copies alike and a fourth apart",
+          "standing": "Lean for the levels, the twelve connecting roots, the 60 sums, the screw motion and the 3-cycle; computed exactly for the E13 splits."
+        },
+        {
+          "id": "HL-09",
+          "title": "All of E8 under the standard-model group",
+          "standing": "Lean for the census by nodes 6, 7, 8 and the sort by node 6; computed exactly for the multiplet count, with the labels put in."
+        },
+        {
+          "id": "HL-39",
+          "title": "Routes tried that failed or are narrowed",
+          "standing": "Computed, each stating what was tried (the 16 versus 16bar statement has a Lean proof that still sits in the targets folder); each stays an open lead where no proof excludes it."
+        }
+      ]
+    },
+    {
+      "row": 28,
+      "category": "Discrete SM structure",
+      "symbol": "Q (in thirds)",
+      "name": "Standard Model electric charges",
+      "measured": "{0, +-1/3, +-2/3, +-1} (exact quantization; from memory, to be checked)",
+      "records": [
+        "CRY-013",
+        "CRY-625",
+        "CRY-028",
+        "CRY-764",
+        "CRY-011",
+        "CRY-012",
+        "CRY-628",
+        "CRY-808",
+        "CRY-503",
+        "MAT-055"
+      ],
+      "headlines": [
+        "HL-06",
+        "HL-07"
+      ],
+      "formula": "On slab 6's 16 even sign choices (Physics/Particles/Sixteen.up_bijOn), Q = T_{3L} + Y gives {0 (x2), +-2/3 (x3), +-1/3 (x3), +-1 (x1)} and all 24 anomaly sums vanish (sixteen_sums); colour + mirror-symmetric spectrum forces Q (CRY-764).",
+      "standing": "Lean (Physics/Particles/Sixteen, Physics/E8/Hub, Physics/Particles/ChargesForcedOnTheSixteen)",
+      "verdict": "FALLS OUT GIVEN CRY-013 (names assumed)",
+      "missing": "Put-in: E8 & node order (CRY-026), colour/weak/LH conventions (CRY-027, CRY-028, CRY-205, CRY-013), and overall charge sign.",
+      "verified_records": [
+        {
+          "id": "CRY-013",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 4,
+          "target_lean_count": 0,
+          "title": "The sixteen are the upper half of the sixth slab; the lower half is their mirror"
+        },
+        {
+          "id": "CRY-625",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "The sixteen roots of slab 6 at ceiling +1 are the even sign choices among five, and those at ceiling -1 are their complements (Lean)"
+        },
+        {
+          "id": "CRY-028",
+          "file": "crystal.jsonl",
+          "status": "put-in",
+          "kind": "premise",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Which combination is the electric charge, and the scale"
+        },
+        {
+          "id": "CRY-764",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 1,
+          "target_lean_count": 0,
+          "title": "The sixteen's charges are the only ones blind to colour with a mirror-symmetric list, in Lean; blindness alone leaves a plane"
+        },
+        {
+          "id": "CRY-011",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 3,
+          "target_lean_count": 0,
+          "title": "On storey 4 charge is the first ceiling less four thirds of the hub's ceiling; above it the formula depends on the reading of hypercharge; 'a sum of two ceilings' is false as the tower wrote it"
+        },
+        {
+          "id": "CRY-012",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 6,
+          "target_lean_count": 0,
+          "title": "Two readings of hypercharge agree on storey 4 and differ above; the sixteen, asked to add to nought, pick the first reading, which also gives their textbook table"
+        },
+        {
+          "id": "CRY-628",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 3,
+          "target_lean_count": 0,
+          "title": "The 24 trace sums vanish on each of the four copies of the sixteen roots and fail on the fifteen (Lean)"
+        },
+        {
+          "id": "CRY-808",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 3,
+          "target_lean_count": 0,
+          "title": "On the complete sixteen the anomaly sums of a five slot charge select nothing: every traceless colour blind charge is anomaly free, and weak blindness picks hypercharge, in Lean"
+        },
+        {
+          "id": "CRY-503",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gem #22 Showcase: Put-In Narrowings (CRY-028 Q_EM Uniqueness, CRY-206 W(E_8) Killing Uniqueness, CRY-418, CRY-437) and 6 Non-Green Lead Closures (CRY-005, CRY-015, CRY-235, CRY-238, CRY-237, CRY-273) in Lean (4 headline theorems, 67 Physics modules, Solid Blue Square #120)"
+        },
+        {
+          "id": "MAT-055",
+          "file": "matter.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 4,
+          "target_lean_count": 0,
+          "title": "The charges of the five, and one generation"
+        }
+      ],
+      "verified_headlines": [
+        {
+          "id": "HL-06",
+          "title": "The hypercharge direction and sin\u00b2\u03b8_W = 3/8",
+          "standing": "Lean for the direction, its length and the value 3/8 on every set of roots; computed exactly for the Z direction; the assignment of nodes to forces and the reading of a coupling as a length are put in."
+        },
+        {
+          "id": "HL-07",
+          "title": "The spinor sixteen as one generation",
+          "standing": "Lean for the correspondence with even sign choices, the 128 + 112 split and the anomaly sums for the given weights; the charge weights, the colour and weak assignment and the left-handed convention are put in; the uniqueness of the charges in thirds is Lean on the earlier layer under its stated conditions."
+        }
+      ]
+    },
+    {
+      "row": 29,
+      "category": "Gravity",
+      "symbol": "alpha_G",
+      "name": "Gravitational coupling (G m_p^2 / hbar c)",
+      "measured": "~5.9061(1)e-39 (from memory, to be checked)",
+      "records": [
+        "CRY-354",
+        "CRY-582",
+        "CRY-346",
+        "CRY-634",
+        "STA-064",
+        "STA-065",
+        "WAL-058",
+        "QUA-081"
+      ],
+      "headlines": [],
+      "formula": "In lattice units (hbar=c=1), CRY-582 gives G = 24/(pi^2 (3 G_0 - 1)) = 0.76478 axis-steps^2 (G_0 = Gamma(1/4)^4/(4 pi^3) = 1.393204) under 2 untested assumptions (passive mass = nu; 3rd law up to q(pi/2)=1), giving G * nu_max^2 = 1.887 at the maximal body. No formula for proton mass angle nu_p.",
+      "standing": "Computed for lattice G in steps (under 2 untested assumptions, CRY-582); open (CRY-354) for alpha_G",
+      "verdict": "OUT OF REACH",
+      "missing": "Proton mass angle nu_p in lattice/Planck units (requires QCD confinement scale & quark masses) and verification of G = 0.7648.",
+      "verified_records": [
+        {
+          "id": "CRY-354",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "the dimensionless gravitational coupling alpha_G = G m_p^2 / (hbar c)"
+        },
+        {
+          "id": "CRY-582",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Newton's constant in steps: with action equal to reaction and the heaviest body marking every tick, G = 24/(pi^2 (3 G0 - 1)) = 0.7648 axis-steps^2 (l_P = 0.8745 steps, a tick of 1.14 Planck times); 'one mark per bounce' with a universal G is not self-consistent; the fifteen constants"
+        },
+        {
+          "id": "CRY-346",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "the electron-to-proton mass ratio m_e / m_p: dimensionless matter-to-hadron scale ratio"
+        },
+        {
+          "id": "CRY-634",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Gravity diamonds: light bending and the Shapiro delay are broken as the framework stands (K = 0 against 2); equivalence filled on condition of the tick scale; spectral dimension different; photon dispersion filled"
+        },
+        {
+          "id": "STA-064",
+          "file": "statics.jsonl",
+          "status": "adopted",
+          "kind": "premise",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 3,
+          "target_lean_count": 0,
+          "title": "The smallest wall is the heaviest body"
+        },
+        {
+          "id": "STA-065",
+          "file": "statics.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 1,
+          "target_lean_count": 0,
+          "title": "A cell is 1.311 Planck lengths"
+        },
+        {
+          "id": "WAL-058",
+          "file": "wall.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "The scale: a cell is 1.31 Planck lengths"
+        },
+        {
+          "id": "QUA-081",
+          "file": "quantum.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "A single body has a largest mass and creeps when heavy"
+        }
+      ],
+      "verified_headlines": []
+    },
+    {
+      "row": 30,
+      "category": "Gravity",
+      "symbol": "m_e / M_Pl",
+      "name": "Electron-to-Planck mass ratio",
+      "measured": "~4.1854(1)e-23 (M_Pl = sqrt(hbar c/G) ~ 1.2209e19 GeV; from memory, to be checked)",
+      "records": [
+        "CRY-354",
+        "CRY-346",
+        "CRY-582",
+        "CRY-634",
+        "STA-065",
+        "WAL-058"
+      ],
+      "headlines": [],
+      "formula": "CRY-582 gives l_Pl = sqrt(G) = 0.87452 axis-steps (M_Pl = 1.1435 steps^-1) conditionally; no formula fixes the electron mass angle nu_e.",
+      "standing": "Computed for M_Pl in steps (conditional, CRY-582); open for m_e / M_Pl",
+      "verdict": "OUT OF REACH",
+      "missing": "Electron mass angle nu_e (both EWSB scale v_EW/M_Pl and electron Yukawa y_e).",
+      "verified_records": [
+        {
+          "id": "CRY-354",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "the dimensionless gravitational coupling alpha_G = G m_p^2 / (hbar c)"
+        },
+        {
+          "id": "CRY-346",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "the electron-to-proton mass ratio m_e / m_p: dimensionless matter-to-hadron scale ratio"
+        },
+        {
+          "id": "CRY-582",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Newton's constant in steps: with action equal to reaction and the heaviest body marking every tick, G = 24/(pi^2 (3 G0 - 1)) = 0.7648 axis-steps^2 (l_P = 0.8745 steps, a tick of 1.14 Planck times); 'one mark per bounce' with a universal G is not self-consistent; the fifteen constants"
+        },
+        {
+          "id": "CRY-634",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Gravity diamonds: light bending and the Shapiro delay are broken as the framework stands (K = 0 against 2); equivalence filled on condition of the tick scale; spectral dimension different; photon dispersion filled"
+        },
+        {
+          "id": "STA-065",
+          "file": "statics.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 1,
+          "target_lean_count": 0,
+          "title": "A cell is 1.311 Planck lengths"
+        },
+        {
+          "id": "WAL-058",
+          "file": "wall.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "The scale: a cell is 1.31 Planck lengths"
+        }
+      ],
+      "verified_headlines": []
+    },
+    {
+      "row": 31,
+      "category": "Gravity",
+      "symbol": "v_EW / M_Pl",
+      "name": "Electroweak-to-Planck hierarchy",
+      "measured": "~2.017(1)e-17 (v_EW ~ 246.22 GeV; from memory, to be checked)",
+      "records": [
+        "CRY-353",
+        "CRY-457",
+        "CRY-467",
+        "CRY-470",
+        "CRY-582"
+      ],
+      "headlines": [],
+      "formula": "Z_6xZ_6 1-loop betas give dimensional transmutation form exp(-2*pi/(7*alpha_0)) with alpha_0 unfixed; Z_30 Hosotani minimum gives m_W/M_c = 3/8 (O(1), no exponential hierarchy, CRY-467).",
+      "standing": "Lean for Z_30 Hosotani 3/8 & DW45 algebraic escape (CRY-467, Targets/CRY-470); open (CRY-353)",
+      "verdict": "OUT OF REACH",
+      "missing": "UV gauge coupling alpha_0 (to fix exp(-2*pi/(7*alpha_0))) or dynamical hierarchy mechanism.",
+      "verified_records": [
+        {
+          "id": "CRY-353",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "the electroweak-to-Planck hierarchy ratio v_EW / M_Pl and dimensionless Higgs quartic coupling lambda_H"
+        },
+        {
+          "id": "CRY-457",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 2,
+          "target_lean_count": 1,
+          "title": "Physics/Physics Master Bridge D Showcase: E_8 Higgs YM Quartic / 4/5+6/5 Cartan Split / 36-Pair Two-Higgs & Flavon Portal, E_8 Copy-4 Decoupling No-Go & E_{10} Escape, and Direct E_8 Root-Summed Betas / Pole Invariant / Scale & CW Obstructions: 3 headline theorems across 3 audited modules with zero sorry (Solid Blue Square #105)"
+        },
+        {
+          "id": "CRY-467",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "Physics/Physics Knot-Breaker Gems #6 & #7 Showcase: E_{11}/E_{12} Shift & Trace Obstruction + Dynamical Orbifold Casimir & w_0*CP Leptogenesis, and Z_6xZ_6 Massive-KK Proton Stability + Spin(8) Mt^30 = +I_16 + E_{10} alpha_9/Z_5 Dark Sector + Commuting-Operator Bianchi in Lean (2 headline theorems, 54 Physics modules, Solid Blue Square #108)"
+        },
+        {
+          "id": "CRY-470",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gems #8 & #9 Showcase: Non-Degenerate Z_6xZ_7 DT+KK Stability, Universal Abelian Seesaw / SO(10) Schur / E_{10} l=1 No-Gos, Unitary Cayley PG Peschel Page Curve, Z_5 5bar-Anarchy PMNS, D-Flat 45+15 DW Escape & Steinberg W(A_4) No-Go, and Bloch Zero-Sum Horizon + Evaporation ODE in Lean (2 headline master theorems, 56 Physics modules, Solid Blue Square #109)"
+        },
+        {
+          "id": "CRY-582",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Newton's constant in steps: with action equal to reaction and the heaviest body marking every tick, G = 24/(pi^2 (3 G0 - 1)) = 0.7648 axis-steps^2 (l_P = 0.8745 steps, a tick of 1.14 Planck times); 'one mark per bounce' with a universal G is not self-consistent; the fifteen constants"
+        }
+      ],
+      "verified_headlines": []
+    },
+    {
+      "row": 32,
+      "category": "Cosmology",
+      "symbol": "Lambda l_Pl^2",
+      "name": "Cosmological constant in Planck units",
+      "measured": "~2.89(6)e-122 (from Omega_Lambda ~ 0.685, H_0 ~ 67.4 km/s/Mpc; from memory, to be checked)",
+      "records": [
+        "CRY-356",
+        "CRY-134",
+        "CRY-464",
+        "CRY-582",
+        "CRY-583",
+        "BOT-118",
+        "COS-041",
+        "COS-124"
+      ],
+      "headlines": [],
+      "formula": "Unimodular 4x4 trace-free decoupling leaves Lambda_int unfixed (CRY-134, CRY-464); CRY-582/583 note Lambda*(c*age)^2 ~ O(1) with age ~ 2^202 ticks as a guide only, and CRY-583 finds no tower rule gives exponential growth ending in a power law.",
+      "standing": "Lean for unimodular decoupling leaving Lambda_int free (CRY-464); computed negative growth test (CRY-583); open (CRY-356)",
+      "verdict": "OUT OF REACH",
+      "missing": "Dynamical vacuum energy mechanism and cosmological tick count / expansion history.",
+      "verified_records": [
+        {
+          "id": "CRY-356",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "the dimensionless cosmological constant Lambda * l_Pl^2 (dark energy density in Planck units)"
+        },
+        {
+          "id": "CRY-134",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 3,
+          "title": "FLRW cosmic acceleration iff w < -1/3, unique constant-density EoS w = -1, dust-to-Lambda transition at Omega_Lambda = 1/3, and unimodular 4 x 4 trace-free vacuum-shift decoupling & FCC12/E_8 supertrace"
+        },
+        {
+          "id": "CRY-464",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": true,
+          "lean_count": 1,
+          "target_lean_count": 2,
+          "title": "Physics/Physics Knot-Breaker Gems #3, #4, #5 Showcase: Quaternionic E_1 PG Horizon & Unitary Hawking Flux, E_{10} Multi-Shell Born PSD + C^4 Lift + Frequency Concentration (Promoting CRY-096), and Unimodular Decoupling + E_{10} Supertrace Parity + Symmetric 126bar Georgi-Jarlskog -3 in Lean (3 headline theorems, 52 Physics modules, Solid Blue Square #107)"
+        },
+        {
+          "id": "CRY-582",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Newton's constant in steps: with action equal to reaction and the heaviest body marking every tick, G = 24/(pi^2 (3 G0 - 1)) = 0.7648 axis-steps^2 (l_P = 0.8745 steps, a tick of 1.14 Planck times); 'one mark per bounce' with a universal G is not self-consistent; the fifteen constants"
+        },
+        {
+          "id": "CRY-583",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Growth from one place: no tower rule gives a long exponential phase followed by a power law; reflections are a logarithmic clock (N about 2.6 T^2), turns and days are pure boosts, the growth rate of W(E10) is 1.13808 and not Lehmer's number"
+        },
+        {
+          "id": "BOT-118",
+          "file": "bottom.jsonl",
+          "status": "adopted",
+          "kind": "premise",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "The start is finite: a single NOR; the gate graph grows by design"
+        },
+        {
+          "id": "COS-041",
+          "file": "cosmology.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Use the size of the observable universe as a guide to the graph's shape "
+        },
+        {
+          "id": "COS-124",
+          "file": "cosmology.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Places made by the graph everywhere stretch light by exp(g age) on every path, with no gain beyond 1/g links; counts spread as waves under the light rule"
+        }
+      ],
+      "verified_headlines": []
+    },
+    {
+      "row": 33,
+      "category": "Cosmology",
+      "symbol": "eta_B",
+      "name": "Baryon-to-photon ratio",
+      "measured": "~6.12(4)e-10 (Planck BBN/CMB; from memory, to be checked)",
+      "records": [
+        "CRY-357",
+        "CRY-138",
+        "CRY-461",
+        "CRY-467"
+      ],
+      "headlines": [],
+      "formula": "6x6 sphaleron equilibrium B/(B-L) = (8*N_g + 4*N_H)/(22*N_g + 13*N_H) = 28/79 at (3,1) (CRY-138, Targets); 1+2-step w_0*CP leptogenesis gives crvEpsilon < 0 existence witnesses (CRY-467). No value for eta_B.",
+      "standing": "Lean (Targets/parked) for 28/79 sphaleron ratio; Lean for crvEpsilon < 0 witnesses (CRY-467); open (CRY-357)",
+      "verdict": "OUT OF REACH",
+      "missing": "Dynamical leptogenesis mass scales (M_1, m_tilde_1), reheating temperature, and cosmological dilution.",
+      "verified_records": [
+        {
+          "id": "CRY-357",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "dimensionless cosmic abundance ratios: baryon asymmetry eta_B and dark-matter-to-baryon ratio Omega_DM / Omega_b"
+        },
+        {
+          "id": "CRY-138",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "Sakharov necessity Boltzmann ODE, exact 6x6 sphaleron B/(B-L) = (8 N_g + 4 N_H)/(22 N_g + 13 N_H) (28/79), and w_0*CP Crystal Nelson-Barr 1+2-step leptogenesis"
+        },
+        {
+          "id": "CRY-461",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "Physics/Physics Wave-2 Gems Showcase: Discrete E_8 Gleason Theorem (Rank 85/120, Nullity 35, 11-Frame Parity KS, 7-Design, Coil Born Rule) and Affine E_9 Z_5/Z_6xZ_6 Doublet-Triplet Splitting, Green-Schwarz Axion Universality (A = 6), E_8 nu^c_4 No-Go vs E_{10} alpha_9, & Crystal Nelson-Barr CP: 2 headline theorems across 2 new modular files with zero sorry (Solid Blue Square #106)"
+        },
+        {
+          "id": "CRY-467",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "Physics/Physics Knot-Breaker Gems #6 & #7 Showcase: E_{11}/E_{12} Shift & Trace Obstruction + Dynamical Orbifold Casimir & w_0*CP Leptogenesis, and Z_6xZ_6 Massive-KK Proton Stability + Spin(8) Mt^30 = +I_16 + E_{10} alpha_9/Z_5 Dark Sector + Commuting-Operator Bianchi in Lean (2 headline theorems, 54 Physics modules, Solid Blue Square #108)"
+        }
+      ],
+      "verified_headlines": []
+    },
+    {
+      "row": 34,
+      "category": "Cosmology",
+      "symbol": "Omega_DM / Omega_b",
+      "name": "Dark-matter-to-baryon density ratio",
+      "measured": "~5.36(8) (Omega_c h^2 ~ 0.120, Omega_b h^2 ~ 0.0224; from memory, to be checked)",
+      "records": [
+        "CRY-357",
+        "CRY-135",
+        "CRY-461",
+        "CRY-467",
+        "CRY-587",
+        "CRY-213"
+      ],
+      "headlines": [],
+      "formula": "Candidates formalized: Z_5 hidden SU(5)' & E10 alpha_9 stable DM (CRY-467), Z_5 PQ axion (E/N = 8/3, cold dust scaling sin(mt)/(mt), CRY-135, CRY-461), 48 leftover E8 multiplets (CRY-213), frozen sector hunch (CRY-587). No abundance ratio computed.",
+      "standing": "Lean for alpha_9 stability & axion cold-dust scaling (CRY-467, Targets/CRY-135); open (CRY-357)",
+      "verdict": "OUT OF REACH",
+      "missing": "Dark matter mass, initial misalignment/freeze-out couplings, and dynamical eta_B.",
+      "verified_records": [
+        {
+          "id": "CRY-357",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "dimensionless cosmic abundance ratios: baryon asymmetry eta_B and dark-matter-to-baryon ratio Omega_DM / Omega_b"
+        },
+        {
+          "id": "CRY-135",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 3,
+          "title": "Hidden SU(5)' & E_{10} alpha_9 SM-neutrality (qEM = 0, b_0 < 0, E/N = 8/3), FLRW/Poisson gravity sourcing, sin(mt)/(mt) axion cold dust scaling, Riccati freeze-out, and flat halo equivalence"
+        },
+        {
+          "id": "CRY-461",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "Physics/Physics Wave-2 Gems Showcase: Discrete E_8 Gleason Theorem (Rank 85/120, Nullity 35, 11-Frame Parity KS, 7-Design, Coil Born Rule) and Affine E_9 Z_5/Z_6xZ_6 Doublet-Triplet Splitting, Green-Schwarz Axion Universality (A = 6), E_8 nu^c_4 No-Go vs E_{10} alpha_9, & Crystal Nelson-Barr CP: 2 headline theorems across 2 new modular files with zero sorry (Solid Blue Square #106)"
+        },
+        {
+          "id": "CRY-467",
+          "file": "crystal.jsonl",
+          "status": "proven",
+          "kind": "result",
+          "has_lean": true,
+          "has_target_lean": false,
+          "lean_count": 2,
+          "target_lean_count": 0,
+          "title": "Physics/Physics Knot-Breaker Gems #6 & #7 Showcase: E_{11}/E_{12} Shift & Trace Obstruction + Dynamical Orbifold Casimir & w_0*CP Leptogenesis, and Z_6xZ_6 Massive-KK Proton Stability + Spin(8) Mt^30 = +I_16 + E_{10} alpha_9/Z_5 Dark Sector + Commuting-Operator Bianchi in Lean (2 headline theorems, 54 Physics modules, Solid Blue Square #108)"
+        },
+        {
+          "id": "CRY-587",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "The frozen sector exactly: one amplitude per edge, a circulation with eigenvalue +-1; 2d = q - 2 states a place; the transverse part of an edge 1-form; the guess 'one circulation per plane' failed"
+        },
+        {
+          "id": "CRY-213",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "All of E8 as the standard model sees it: 248 states in 99 multiplets; three for the carriers, eight copies of one generation, and 48 more; the room the forces leave alone is a second five, and it carries a generation to a generation"
+        }
+      ],
+      "verified_headlines": []
+    },
+    {
+      "row": 35,
+      "category": "Cosmology",
+      "symbol": "n_s",
+      "name": "Primordial scalar spectral index",
+      "measured": "~0.965(4) (Planck; from memory, to be checked)",
+      "records": [
+        "CRY-141",
+        "CRY-509",
+        "CRY-491",
+        "CRY-583",
+        "COS-023",
+        "COS-029"
+      ],
+      "headlines": [],
+      "formula": "None. CRY-509 explicitly lists (n_s, r) in Limits as uncomputed; toy EscA & exactFLRWScalarV reach N_e >= 60 in Targets (CRY-141), while CRY-583 finds no tower rule gives inflation ending in a power law.",
+      "standing": "Lean (Targets/parked) for toy N_e >= 60 only; n_s itself uncomputed",
+      "verdict": "NOT DONE",
+      "missing": "Tower-derived inflaton potential, cosmological perturbations, and slow-roll (n_s, r) calculation.",
+      "verified_records": [
+        {
+          "id": "CRY-141",
+          "file": "crystal.jsonl",
+          "status": "open",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 2,
+          "title": "4 + 7 Weyl radion reduction (kappa^2 = 63/2) bundled alongside E_8/E_{10}, EscA hilltop & N_e >= 60 plateau, two-field waterfall exit, and exact coupled 4 x 4 einsteinTensorFLRW4 + Klein-Gordon rolling-and-exiting solution (N_e = 99.5, eps_H -> 2)"
+        },
+        {
+          "id": "CRY-509",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gem #24 Showcase: QUA-136 & 3D FCC Fixed-v_g Turn Rules (Promoting CRY-103), Non-Circular SL(2, C) x SL(2, C) BHW Spin-Statistics (Promoting CRY-163, Completing Quantum 29/29!), and 4 + 7 Radion / Coupled FLRW Moduli Inflation (Promoting CRY-141)"
+        },
+        {
+          "id": "CRY-491",
+          "file": "crystal.jsonl",
+          "status": "parked",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": true,
+          "lean_count": 0,
+          "target_lean_count": 4,
+          "title": "[Top-Down Target Archive] Physics/Physics Knot-Breaker Gem #18 Showcase: FCC12 Jeans Instability & Dust-FLRW Clumping (Promoting CRY-139), 665-Site DirFCC Yukawa Deuteron, FCC Saturation & Bohr-Wheeler Fission (Promoting CRY-158, Superseding CS2), and Moduli de Sitter Windows (CRY-141 Progress) in Lean (4 headline theorems, 63 Physics modules, Solid Blue Square #116)"
+        },
+        {
+          "id": "CRY-583",
+          "file": "crystal.jsonl",
+          "status": "computed",
+          "kind": "result",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "Growth from one place: no tower rule gives a long exponential phase followed by a power law; reflections are a logarithmic clock (N about 2.6 T^2), turns and days are pure boosts, the growth rate of W(E10) is 1.13808 and not Lehmer's number"
+        },
+        {
+          "id": "COS-023",
+          "file": "cosmology.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "The tower's exit from the first swelling: it ends when the ticking storey switches off (a reading, with a pointer to its numbers)"
+        },
+        {
+          "id": "COS-029",
+          "file": "cosmology.jsonl",
+          "status": "open",
+          "kind": "lead",
+          "has_lean": false,
+          "has_target_lean": false,
+          "lean_count": 0,
+          "target_lean_count": 0,
+          "title": "our picture of inflation: the graph grows steadily; our bubble sees the whole graph only at the very start, then detaches"
+        }
+      ],
+      "verified_headlines": []
+    }
+  ]
+}

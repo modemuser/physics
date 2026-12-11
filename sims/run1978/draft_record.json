@@ -1,0 +1,26 @@
+{
+ "id": "DRAFT",
+ "rope": "crystal",
+ "date": "2026-12-06",
+ "kind": "result",
+ "rung": "One frame light, four a body",
+ "rests": [],
+ "origin": "ours",
+ "status": "computed",
+ "open_class": "lead",
+ "weight": "major",
+ "see": [
+  "CRY-1737",
+  "CRY-1735",
+  "CRY-1581",
+  "CRY-1615",
+  "CRY-1625",
+  "CRY-1682",
+  "CRY-1611",
+  "CRY-1642"
+ ],
+ "title": "The spatial part of every frame is y = -rho(A3), squared length 5: the day sums are -1 on the three simple roots of the A3 of nodes 7, 8 and the highest root; sin^2 = 5/30 = 1/6; only 5 gives ladders on 128 roots, and the tick's own symmetries give only 0 or 30",
+ "statement": "Computed exactly (run 1978; core/; older labels). STRUCTURE: b = m + y under C4 = s_0 s_8 s_7 with m = (0,3/2,2,6,5/2,0,0,0), y = (3,9/2,6,9,15/2,6,3,1), |m|^2 = 25, |y|^2 = 5; T = 4<a,m>; the spatial part s_i(a) = <a, C4^-i y>, |s|^2 = 5 on the 128 matter roots and 0, 4, 8, 12, 16 on the others (40, 20, 40, 8, 4 roots). y is the projection of b on the A3 plane of alpha_7, alpha_8, -theta: <b, .> = -1 on all three, so y = -rho(A3), |rho|^2 = 3*4*5/12 = 5; C4 fixes the older chi_X = alpha_5 and cycles the other four, whose day sums are -2, -3, -4, -5, and 5 is 4 times their variance. All six order-four elements of W(A3) on nodes 7, 8, theta, and the induced turn in all 256 orders (with the order's own day vector), have (|m|^2, |y|^2) = (25, 5); C4' = g_N^-1 C4 g_N has (30, 0), g_N C4 g_N^-1 has (117/4, 3/4) with 16 null frames. The centraliser of W (60 elements, <W> x {+-1}) has no element of order four; the order-four elements with g W g^-1 = W^k (160) have |y|^2 = 0 or 30. Over the whole orbit of b under W(E8) (483,840 vectors, enumerated) and 14 classes of order-four elements (found by sampling), |y|^2 takes up to 102 values (min non-zero 1/2, max 30); 128 or more ladders occur only at |y|^2 = 5. Over 45,360 products of three reflections in a chain A3: 38 values from 0 to 27, 5 neither extreme. NOT shown: Lean; that the machine's turn of four is C4 (the tick does not select it); a reason for the day sums -1 on 7, 8, theta beyond the computation; completeness of the class list; any reading of the angle.",
+ "open": "Whether the angle sin^2 = 1/6 is forced: the tick fixes b and its symmetries (centraliser and normaliser of W) give only 0 or 30; 5 is forced by the pair (the A3 of nodes 7, 8, theta, the day sums -1 on it) and is the only value that makes the 128 matter roots a ladder, but that the machine's four links come from this A3 is chosen from many. READING only: the one angle of space against time in a frame.",
+ "file": "sims/run1978/run.py"
+}

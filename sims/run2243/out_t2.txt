@@ -1,0 +1,2 @@
+degree of the forward block over the 4 pi torus (should be an integer): -3.324432131004691e-11
+nodes at omega = 0 on the 4 pi torus: 8 chiralities [1, 1, -1, -1, 1, 1, -1, -1] sum 0

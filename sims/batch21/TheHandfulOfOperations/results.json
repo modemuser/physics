@@ -1,0 +1,62 @@
+{
+  "one_and_pair_checks": {
+    "single_chi_SU2_trace_err": 2.237726045655905e-16,
+    "H2_involution_err": 3.1560822113208575e-16,
+    "pair_swap_word_err": 3.3853529664243003e-16,
+    "bell_H2xH2_involution_err": 8.881784197001252e-16,
+    "two_wire_event_involution_err": 3.1560822113208575e-16
+  },
+  "step_words": [
+    {
+      "step": "Grover coin S_8 = (1/4)J_8 - I_8",
+      "word": "T_tree^dag . (-T_0(pi)) . T_tree, tree = E_04(E_02 E_46)(E_01 E_23 E_45 E_67) [or H^{x3}(-T_0(pi))H^{x3}]",
+      "primitive_count_pairwise": 15,
+      "parallel_depth_layers": 7,
+      "matrix_err": 1.006677545690258e-15,
+      "walsh_err": 1.5109509258533275e-15
+    },
+    {
+      "step": "Hop Weyl move qx(p0) qy(p1) qz(p2)",
+      "word": "[H2 Z(p0) H2] [S H2 Z(p1) H2 S^dag] [Z(p2)] (9 ops, or 8 after S^dag.1 fusion)",
+      "primitive_count_pairwise": 9,
+      "parallel_depth_layers": 9,
+      "matrix_err": 5.412337245047638e-16
+    },
+    {
+      "step": "Mass swap X_16 = sigma_x^{hand} x I_8",
+      "word": "prod_{a=0..7} H_{L_a,R_a} T_{R_a}(pi) H_{L_a,R_a} [8 parallel pairs]",
+      "primitive_count_pairwise": 24,
+      "parallel_depth_layers": 3,
+      "matrix_err": 9.575224157074469e-16
+    },
+    {
+      "step": "Dirac mass flip exp(-i m X_16)",
+      "word": "prod_{a=0..7} H_{L_a,R_a} Z_{L_a,R_a}(m) H_{L_a,R_a} [8 parallel pairs]",
+      "primitive_count_pairwise": 32,
+      "parallel_depth_layers": 3,
+      "matrix_err": 9.219630707687333e-16
+    },
+    {
+      "step": "E8 bracket mass block (inter-root pair (L_a, R_b))",
+      "word": "T_b(-phi) H_{a,b} Z_{a,b}(lam*s) H_{a,b} T_b(+phi) per Yukawa singular pair s (up: 2 pairs/col; down/lep: 3/col)",
+      "primitive_count_pairwise": 5,
+      "parallel_depth_layers": 5,
+      "matrix_err": 2.3189948800954367e-16
+    },
+    {
+      "step": "FIFO Lag cycle (depth D=4)",
+      "word": "prod_{k=0..2} SWAP_{k,k+1} (each SWAP = H_{k,k+1} T_{k+1}(pi) H_{k,k+1})",
+      "primitive_count_pairwise": 9,
+      "parallel_depth_layers": 9,
+      "matrix_err": 8.137184263712734e-16
+    },
+    {
+      "step": "FIFO Lag cycle (depth D=6)",
+      "word": "prod_{k=0..4} SWAP_{k,k+1} (each SWAP = H_{k,k+1} T_{k+1}(pi) H_{k,k+1})",
+      "primitive_count_pairwise": 15,
+      "parallel_depth_layers": 15,
+      "matrix_err": 1.2783171969520114e-15
+    }
+  ],
+  "elapsed_s": 0.08177781105041504
+}

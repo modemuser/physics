@@ -1,0 +1,9236 @@
+{
+ "0_convention": {
+  "root order closing-first..hub-last gives +pairing with T after 30 (240 of 240)": true,
+  "root order hub-first..closing-last gives minus (40 checked)": true,
+  "order on points": [
+   4,
+   2,
+   3,
+   5,
+   1,
+   6,
+   7,
+   8,
+   0
+  ],
+  "T": [
+   3,
+   6,
+   8,
+   15,
+   10,
+   6,
+   3,
+   1
+  ]
+ },
+ "1_rings": {
+  "one turn moves the frame by the pairing with the top root as the thing stands (240 x 30)": true,
+  "the turn keeps frames a day (every root, every turn)": true,
+  "number of rings": 23,
+  "ring lengths (length: how many rings)": {
+   "2": 1,
+   "3": 2,
+   "5": 6,
+   "6": 2,
+   "10": 4,
+   "15": 6,
+   "30": 2
+  },
+  "ring length is 30/gcd(|f|,30) for every moving root": true,
+  "frames moved when first back in its own name is f/gcd(|f|,30)": true,
+  "ring lengths by frames a day": {
+   "-6": [
+    [
+     5,
+     1
+    ]
+   ],
+   "-5": [
+    [
+     6,
+     1
+    ]
+   ],
+   "-4": [
+    [
+     15,
+     1
+    ]
+   ],
+   "-3": [
+    [
+     10,
+     2
+    ]
+   ],
+   "-2": [
+    [
+     15,
+     2
+    ]
+   ],
+   "-1": [
+    [
+     30,
+     1
+    ]
+   ],
+   "0": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "1": [
+    [
+     30,
+     1
+    ]
+   ],
+   "2": [
+    [
+     15,
+     2
+    ]
+   ],
+   "3": [
+    [
+     10,
+     2
+    ]
+   ],
+   "4": [
+    [
+     15,
+     1
+    ]
+   ],
+   "5": [
+    [
+     6,
+     1
+    ]
+   ],
+   "6": [
+    [
+     5,
+     1
+    ]
+   ]
+  },
+  "top root: frames a day, ring length": [
+   1,
+   30
+  ],
+  "sum of the top root ring equals T": true,
+  "frame steps in one turn: value counts over the 240": {
+   "-2": 1,
+   "-1": 56,
+   "0": 126,
+   "1": 56,
+   "2": 1
+  },
+  "rings": [
+   {
+    "frames_a_day": -6,
+    "length": 5,
+    "frames_moved_in_one_round_of_the_ring": -1,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "leptoquark: one of the twelve that would turn a quark into a lepton #13",
+      -1,
+      0
+     ],
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,1)_{2/3}, first colour #24",
+      -2,
+      0
+     ],
+     [
+      "mirror of e copy 1",
+      -3,
+      0
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour #74",
+      -4,
+      0
+     ],
+     [
+      "u(first colour) copy 4",
+      -5,
+      -1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": 6,
+    "length": 5,
+    "frames_moved_in_one_round_of_the_ring": 1,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "leptoquark: one of the twelve that would turn a quark into a lepton #14",
+      1,
+      0
+     ],
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,1)_{-2/3}, first anticolour #35",
+      2,
+      0
+     ],
+     [
+      "e copy 1",
+      3,
+      0
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, third colour #123",
+      4,
+      0
+     ],
+     [
+      "mirror of u(first anticolour) copy 4",
+      5,
+      1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": -5,
+    "length": 6,
+    "frames_moved_in_one_round_of_the_ring": -1,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, third anticolour #28",
+      -1,
+      0
+     ],
+     [
+      "mirror of u^c(first colour) copy 1",
+      -2,
+      0
+     ],
+     [
+      "mirror of e copy 2",
+      -3,
+      0
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour #148",
+      -4,
+      -1
+     ],
+     [
+      "u(first colour) copy 3",
+      1,
+      1
+     ],
+     [
+      "e^c copy 4",
+      -6,
+      -1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": 5,
+    "length": 6,
+    "frames_moved_in_one_round_of_the_ring": 1,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, third colour #31",
+      1,
+      0
+     ],
+     [
+      "u^c(first anticolour) copy 1",
+      2,
+      0
+     ],
+     [
+      "e copy 2",
+      3,
+      0
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, third colour #217",
+      4,
+      1
+     ],
+     [
+      "mirror of u(first anticolour) copy 3",
+      -1,
+      -1
+     ],
+     [
+      "mirror of e^c copy 4",
+      6,
+      1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": -4,
+    "length": 15,
+    "frames_moved_in_one_round_of_the_ring": -2,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "carrier: colour carrier [] #7",
+      0,
+      0
+     ],
+     [
+      "leptoquark: one of the twelve that would turn a quark into a lepton #12",
+      -1,
+      0
+     ],
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,1)_{2/3}, second colour #21",
+      -2,
+      0
+     ],
+     [
+      "mirror of d^c(first colour) copy 1",
+      -2,
+      0
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge plus a half, outside the copies #79",
+      -3,
+      0
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour #147",
+      -4,
+      -1
+     ],
+     [
+      "u(first colour) copy 2",
+      1,
+      0
+     ],
+     [
+      "e^c copy 3",
+      0,
+      1
+     ],
+     [
+      "nu^c copy 4",
+      -6,
+      -1
+     ],
+     [
+      "mirror of d(third anticolour) copy 1",
+      -1,
+      0
+     ],
+     [
+      "mirror of u^c(first colour) copy 2",
+      -2,
+      0
+     ],
+     [
+      "mirror of e copy 3",
+      -3,
+      -1
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour #204",
+      2,
+      1
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #73",
+      -4,
+      0
+     ],
+     [
+      "u(second colour) copy 4",
+      -5,
+      -1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": 4,
+    "length": 15,
+    "frames_moved_in_one_round_of_the_ring": 2,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "carrier: colour carrier [] #4",
+      0,
+      0
+     ],
+     [
+      "leptoquark: one of the twelve that would turn a quark into a lepton #15",
+      1,
+      0
+     ],
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,1)_{-2/3}, second anticolour #38",
+      2,
+      0
+     ],
+     [
+      "d^c(first anticolour) copy 1",
+      2,
+      0
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge minus a half, outside the copies #118",
+      3,
+      0
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, third colour #218",
+      4,
+      1
+     ],
+     [
+      "mirror of u(first anticolour) copy 2",
+      -1,
+      0
+     ],
+     [
+      "mirror of e^c copy 3",
+      0,
+      -1
+     ],
+     [
+      "mirror of nu^c copy 4",
+      6,
+      1
+     ],
+     [
+      "d(third colour) copy 1",
+      1,
+      0
+     ],
+     [
+      "u^c(first anticolour) copy 2",
+      2,
+      0
+     ],
+     [
+      "e copy 3",
+      3,
+      1
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, third colour #161",
+      -2,
+      -1
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #124",
+      4,
+      0
+     ],
+     [
+      "mirror of u(second anticolour) copy 4",
+      5,
+      1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": -3,
+    "length": 10,
+    "frames_moved_in_one_round_of_the_ring": -1,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "carrier: weak carrier [] #3",
+      0,
+      0
+     ],
+     [
+      "leptoquark: one of the twelve that would turn a quark into a lepton #11",
+      -1,
+      0
+     ],
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, second anticolour #27",
+      -1,
+      0
+     ],
+     [
+      "mirror of u^c(second colour) copy 1",
+      -2,
+      0
+     ],
+     [
+      "mirror of d^c(first colour) copy 2",
+      -2,
+      0
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge plus a half, outside the copies #159",
+      -3,
+      -1
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour #203",
+      2,
+      1
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #144",
+      -4,
+      -1
+     ],
+     [
+      "u(second colour) copy 3",
+      1,
+      1
+     ],
+     [
+      "d(first colour) copy 4",
+      -5,
+      -1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": -3,
+    "length": 10,
+    "frames_moved_in_one_round_of_the_ring": -1,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "mirror of nu copy 1",
+      -3,
+      0
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge minus a half, outside the copies #78",
+      -3,
+      0
+     ],
+     [
+      "d^c(third anticolour) copy 4",
+      -4,
+      -1
+     ],
+     [
+      "u(first colour) copy 1",
+      1,
+      0
+     ],
+     [
+      "e^c copy 2",
+      0,
+      0
+     ],
+     [
+      "nu^c copy 3",
+      0,
+      1
+     ],
+     [
+      "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (-3, -2, -1)) #128",
+      -6,
+      -1
+     ],
+     [
+      "mirror of d(third anticolour) copy 2",
+      -1,
+      0
+     ],
+     [
+      "mirror of u^c(first colour) copy 3",
+      -2,
+      -1
+     ],
+     [
+      "mirror of e copy 4",
+      3,
+      1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": 3,
+    "length": 10,
+    "frames_moved_in_one_round_of_the_ring": 1,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "carrier: weak carrier [] #2",
+      0,
+      0
+     ],
+     [
+      "leptoquark: one of the twelve that would turn a quark into a lepton #16",
+      1,
+      0
+     ],
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour #32",
+      1,
+      0
+     ],
+     [
+      "u^c(second anticolour) copy 1",
+      2,
+      0
+     ],
+     [
+      "d^c(first anticolour) copy 2",
+      2,
+      0
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge minus a half, outside the copies #206",
+      3,
+      1
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, third colour #162",
+      -2,
+      -1
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #221",
+      4,
+      1
+     ],
+     [
+      "mirror of u(second anticolour) copy 3",
+      -1,
+      -1
+     ],
+     [
+      "mirror of d(first anticolour) copy 4",
+      5,
+      1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": 3,
+    "length": 10,
+    "frames_moved_in_one_round_of_the_ring": 1,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "mirror of u(first anticolour) copy 1",
+      -1,
+      0
+     ],
+     [
+      "mirror of e^c copy 2",
+      0,
+      0
+     ],
+     [
+      "mirror of nu^c copy 3",
+      0,
+      -1
+     ],
+     [
+      "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 0, 0)) #237",
+      6,
+      1
+     ],
+     [
+      "d(third colour) copy 2",
+      1,
+      0
+     ],
+     [
+      "u^c(first anticolour) copy 3",
+      2,
+      1
+     ],
+     [
+      "e copy 4",
+      -3,
+      -1
+     ],
+     [
+      "nu copy 1",
+      3,
+      0
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge plus a half, outside the copies #119",
+      3,
+      0
+     ],
+     [
+      "mirror of d^c(third colour) copy 4",
+      4,
+      1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": -2,
+    "length": 15,
+    "frames_moved_in_one_round_of_the_ring": -1,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "carrier: colour carrier [] #1",
+      0,
+      0
+     ],
+     [
+      "leptoquark: one of the twelve that would turn a quark into a lepton #9",
+      -1,
+      0
+     ],
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, third anticolour #26",
+      -1,
+      0
+     ],
+     [
+      "mirror of d(second anticolour) copy 1",
+      -1,
+      0
+     ],
+     [
+      "mirror of u^c(second colour) copy 2",
+      -2,
+      0
+     ],
+     [
+      "mirror of d^c(first colour) copy 3",
+      -2,
+      -1
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge plus a half, outside the copies #215",
+      3,
+      1
+     ],
+     [
+      "mirror of nu copy 2",
+      -3,
+      0
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge minus a half, outside the copies #157",
+      -3,
+      -1
+     ],
+     [
+      "d^c(third anticolour) copy 3",
+      2,
+      1
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #143",
+      -4,
+      -1
+     ],
+     [
+      "u(second colour) copy 2",
+      1,
+      0
+     ],
+     [
+      "d(first colour) copy 3",
+      1,
+      1
+     ],
+     [
+      "u(third colour) copy 4",
+      -5,
+      -1
+     ],
+     [
+      "carrier: colour carrier [] #6",
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "frames_a_day": -2,
+    "length": 15,
+    "frames_moved_in_one_round_of_the_ring": -1,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,1)_{2/3}, third colour #20",
+      -2,
+      0
+     ],
+     [
+      "mirror of d^c(second colour) copy 1",
+      -2,
+      0
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #89",
+      -2,
+      0
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge plus a half, outside the copies #158",
+      -3,
+      -1
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour #116",
+      2,
+      0
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #200",
+      2,
+      1
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #72",
+      -4,
+      0
+     ],
+     [
+      "u^c(third anticolour) copy 4",
+      -4,
+      -1
+     ],
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, first colour #37",
+      1,
+      0
+     ],
+     [
+      "e^c copy 1",
+      0,
+      0
+     ],
+     [
+      "nu^c copy 2",
+      0,
+      0
+     ],
+     [
+      "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (1, 1, 1)) #184",
+      0,
+      1
+     ],
+     [
+      "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (-3, -2, -1)) #127",
+      -6,
+      -1
+     ],
+     [
+      "mirror of d(third anticolour) copy 3",
+      -1,
+      -1
+     ],
+     [
+      "mirror of u^c(first colour) copy 4",
+      4,
+      1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": 2,
+    "length": 15,
+    "frames_moved_in_one_round_of_the_ring": 1,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "carrier: colour carrier [] #0",
+      0,
+      0
+     ],
+     [
+      "leptoquark: one of the twelve that would turn a quark into a lepton #18",
+      1,
+      0
+     ],
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, third colour #33",
+      1,
+      0
+     ],
+     [
+      "d(second colour) copy 1",
+      1,
+      0
+     ],
+     [
+      "u^c(second anticolour) copy 2",
+      2,
+      0
+     ],
+     [
+      "d^c(first anticolour) copy 3",
+      2,
+      1
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge minus a half, outside the copies #150",
+      -3,
+      -1
+     ],
+     [
+      "nu copy 2",
+      3,
+      0
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge plus a half, outside the copies #208",
+      3,
+      1
+     ],
+     [
+      "mirror of d^c(third colour) copy 3",
+      -2,
+      -1
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #222",
+      4,
+      1
+     ],
+     [
+      "mirror of u(second anticolour) copy 2",
+      -1,
+      0
+     ],
+     [
+      "mirror of d(first anticolour) copy 3",
+      -1,
+      -1
+     ],
+     [
+      "mirror of u(third anticolour) copy 4",
+      5,
+      1
+     ],
+     [
+      "carrier: colour carrier [] #5",
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "frames_a_day": 2,
+    "length": 15,
+    "frames_moved_in_one_round_of_the_ring": 1,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, first anticolour #22",
+      -1,
+      0
+     ],
+     [
+      "mirror of e^c copy 1",
+      0,
+      0
+     ],
+     [
+      "mirror of nu^c copy 2",
+      0,
+      0
+     ],
+     [
+      "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 1) onto (1, 0, 0)) #181",
+      0,
+      -1
+     ],
+     [
+      "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 1, 0)) #238",
+      6,
+      1
+     ],
+     [
+      "d(third colour) copy 3",
+      1,
+      1
+     ],
+     [
+      "u^c(first anticolour) copy 4",
+      -4,
+      -1
+     ],
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,1)_{-2/3}, third anticolour #39",
+      2,
+      0
+     ],
+     [
+      "d^c(second anticolour) copy 1",
+      2,
+      0
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #108",
+      2,
+      0
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge minus a half, outside the copies #207",
+      3,
+      1
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, third colour #81",
+      -2,
+      0
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #165",
+      -2,
+      -1
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #125",
+      4,
+      0
+     ],
+     [
+      "mirror of u^c(third colour) copy 4",
+      4,
+      1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": -1,
+    "length": 30,
+    "frames_moved_in_one_round_of_the_ring": -1,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "leptoquark: one of the twelve that would turn a quark into a lepton #10",
+      -1,
+      0
+     ],
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, first anticolour #23",
+      -1,
+      0
+     ],
+     [
+      "mirror of u(third anticolour) copy 1",
+      -1,
+      0
+     ],
+     [
+      "mirror of d(second anticolour) copy 2",
+      -1,
+      0
+     ],
+     [
+      "mirror of u^c(second colour) copy 3",
+      -2,
+      -1
+     ],
+     [
+      "mirror of d^c(first colour) copy 4",
+      4,
+      1
+     ],
+     [
+      "mirror of u^c(third colour) copy 1",
+      -2,
+      0
+     ],
+     [
+      "mirror of d^c(second colour) copy 2",
+      -2,
+      0
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #172",
+      -2,
+      -1
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge plus a half, outside the copies #214",
+      3,
+      1
+     ],
+     [
+      "mirror of nu copy 3",
+      -3,
+      -1
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge minus a half, outside the copies #213",
+      3,
+      1
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge plus a half, outside the copies #76",
+      -3,
+      0
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge minus a half, outside the copies #156",
+      -3,
+      -1
+     ],
+     [
+      "d^c(third anticolour) copy 2",
+      2,
+      0
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #199",
+      2,
+      1
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #138",
+      -4,
+      -1
+     ],
+     [
+      "u^c(third anticolour) copy 3",
+      2,
+      1
+     ],
+     [
+      "d^c(second anticolour) copy 4",
+      -4,
+      -1
+     ],
+     [
+      "u(second colour) copy 1",
+      1,
+      0
+     ],
+     [
+      "d(first colour) copy 2",
+      1,
+      0
+     ],
+     [
+      "u(third colour) copy 3",
+      1,
+      1
+     ],
+     [
+      "d(second colour) copy 4",
+      -5,
+      -1
+     ],
+     [
+      "leptoquark: one of the twelve that would turn a quark into a lepton #19",
+      1,
+      0
+     ],
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (1,1)_{1} #30",
+      0,
+      0
+     ],
+     [
+      "nu^c copy 1",
+      0,
+      0
+     ],
+     [
+      "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (1, 1, 0)) #99",
+      0,
+      0
+     ],
+     [
+      "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (1, 1, 1)) #183",
+      0,
+      1
+     ],
+     [
+      "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 1) onto (-3, -2, -1)) #126",
+      -6,
+      -2
+     ],
+     [
+      "mirror of d(third anticolour) copy 4",
+      5,
+      1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": 1,
+    "length": 30,
+    "frames_moved_in_one_round_of_the_ring": 1,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "leptoquark: one of the twelve that would turn a quark into a lepton #8",
+      -1,
+      0
+     ],
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (1,1)_{-1} #29",
+      0,
+      0
+     ],
+     [
+      "mirror of nu^c copy 1",
+      0,
+      0
+     ],
+     [
+      "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (1, 0, 0)) #98",
+      0,
+      0
+     ],
+     [
+      "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 1) onto (1, 1, 0)) #182",
+      0,
+      -1
+     ],
+     [
+      "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 1, 1)) #239",
+      6,
+      2
+     ],
+     [
+      "d(third colour) copy 4",
+      -5,
+      -1
+     ],
+     [
+      "leptoquark: one of the twelve that would turn a quark into a lepton #17",
+      1,
+      0
+     ],
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, first colour #36",
+      1,
+      0
+     ],
+     [
+      "u(third colour) copy 1",
+      1,
+      0
+     ],
+     [
+      "d(second colour) copy 2",
+      1,
+      0
+     ],
+     [
+      "u^c(second anticolour) copy 3",
+      2,
+      1
+     ],
+     [
+      "d^c(first anticolour) copy 4",
+      -4,
+      -1
+     ],
+     [
+      "u^c(third anticolour) copy 1",
+      2,
+      0
+     ],
+     [
+      "d^c(second anticolour) copy 2",
+      2,
+      0
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #193",
+      2,
+      1
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge minus a half, outside the copies #151",
+      -3,
+      -1
+     ],
+     [
+      "nu copy 3",
+      3,
+      1
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge plus a half, outside the copies #152",
+      -3,
+      -1
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge minus a half, outside the copies #121",
+      3,
+      0
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge plus a half, outside the copies #209",
+      3,
+      1
+     ],
+     [
+      "mirror of d^c(third colour) copy 2",
+      -2,
+      0
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #166",
+      -2,
+      -1
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #227",
+      4,
+      1
+     ],
+     [
+      "mirror of u^c(third colour) copy 3",
+      -2,
+      -1
+     ],
+     [
+      "mirror of d^c(second colour) copy 4",
+      4,
+      1
+     ],
+     [
+      "mirror of u(second anticolour) copy 1",
+      -1,
+      0
+     ],
+     [
+      "mirror of d(first anticolour) copy 2",
+      -1,
+      0
+     ],
+     [
+      "mirror of u(third anticolour) copy 3",
+      -1,
+      -1
+     ],
+     [
+      "mirror of d(second anticolour) copy 4",
+      5,
+      1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": 0,
+    "length": 2,
+    "frames_moved_in_one_round_of_the_ring": 0,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "weakpair: in a weak pair with hypercharge plus a half, outside the copies #153",
+      -3,
+      -1
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge minus a half, outside the copies #212",
+      3,
+      1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": 0,
+    "length": 3,
+    "frames_moved_in_one_round_of_the_ring": 0,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "mirror of u^c(third colour) copy 2",
+      -2,
+      0
+     ],
+     [
+      "mirror of d^c(second colour) copy 3",
+      -2,
+      -1
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #228",
+      4,
+      1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": 0,
+    "length": 3,
+    "frames_moved_in_one_round_of_the_ring": 0,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "u^c(third anticolour) copy 2",
+      2,
+      0
+     ],
+     [
+      "d^c(second anticolour) copy 3",
+      2,
+      1
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #137",
+      -4,
+      -1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": 0,
+    "length": 5,
+    "frames_moved_in_one_round_of_the_ring": 0,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, second anticolour #25",
+      -1,
+      0
+     ],
+     [
+      "mirror of d(first anticolour) copy 1",
+      -1,
+      0
+     ],
+     [
+      "mirror of u(third anticolour) copy 2",
+      -1,
+      0
+     ],
+     [
+      "mirror of d(second anticolour) copy 3",
+      -1,
+      -1
+     ],
+     [
+      "mirror of u^c(second colour) copy 4",
+      4,
+      1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": 0,
+    "length": 5,
+    "frames_moved_in_one_round_of_the_ring": 0,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour #34",
+      1,
+      0
+     ],
+     [
+      "d(first colour) copy 1",
+      1,
+      0
+     ],
+     [
+      "u(third colour) copy 2",
+      1,
+      0
+     ],
+     [
+      "d(second colour) copy 3",
+      1,
+      1
+     ],
+     [
+      "u^c(second anticolour) copy 4",
+      -4,
+      -1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": 0,
+    "length": 5,
+    "frames_moved_in_one_round_of_the_ring": 0,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "mirror of d^c(third colour) copy 1",
+      -2,
+      0
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #84",
+      -2,
+      0
+     ],
+     [
+      "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #171",
+      -2,
+      -1
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge plus a half, outside the copies #122",
+      3,
+      0
+     ],
+     [
+      "mirror of nu copy 4",
+      3,
+      1
+     ]
+    ]
+   },
+   {
+    "frames_a_day": 0,
+    "length": 5,
+    "frames_moved_in_one_round_of_the_ring": 0,
+    "turn by turn: [name, hub level as it stands, frame step taken at this turn]": [
+     [
+      "d^c(third anticolour) copy 1",
+      2,
+      0
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #113",
+      2,
+      0
+     ],
+     [
+      "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #194",
+      2,
+      1
+     ],
+     [
+      "weakpair: in a weak pair with hypercharge minus a half, outside the copies #75",
+      -3,
+      0
+     ],
+     [
+      "nu copy 4",
+      -3,
+      -1
+     ]
+    ]
+   }
+  ]
+ },
+ "1_paths_copy_members": {
+  "d first colour copy 1": {
+   "frames a day": 0,
+   "ring": 5,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ]
+  },
+  "d first colour copy 2": {
+   "frames a day": -1,
+   "ring": 30,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    -1,
+    0,
+    -1,
+    -1
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    24,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    5,
+    24,
+    27,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    30
+   ]
+  },
+  "d first colour copy 3": {
+   "frames a day": -2,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    -1,
+    0,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -1,
+    -1,
+    -2,
+    -1,
+    -2,
+    -2
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    12,
+    15,
+    27,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    12,
+    14,
+    15,
+    16,
+    27,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "d first colour copy 4": {
+   "frames a day": -3,
+   "ring": 10,
+   "frame number after turns 0..30": [
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -1,
+    -2,
+    -1,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -3,
+    -2,
+    -3,
+    -2,
+    -3,
+    -3,
+    -3,
+    -3,
+    -3,
+    -3,
+    -4,
+    -3,
+    -4,
+    -3
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    10,
+    20,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    9,
+    10,
+    19,
+    20,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    10,
+    20,
+    30
+   ]
+  },
+  "d second colour copy 1": {
+   "frames a day": 2,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    15,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    4,
+    15,
+    16,
+    17,
+    19,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "d second colour copy 2": {
+   "frames a day": 1,
+   "ring": 30,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    4,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7,
+    26,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    30
+   ]
+  },
+  "d second colour copy 3": {
+   "frames a day": 0,
+   "ring": 5,
+   "frame number after turns 0..30": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    18,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ]
+  },
+  "d second colour copy 4": {
+   "frames a day": -1,
+   "ring": 30,
+   "frame number after turns 0..30": [
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    -2,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -1,
+    -1,
+    -1,
+    -2,
+    -1,
+    -2,
+    -1,
+    -1,
+    -2,
+    -2,
+    -1,
+    -2,
+    -1,
+    -2,
+    -2,
+    -2,
+    -1
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    26,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    3,
+    22,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    30
+   ]
+  },
+  "d third colour copy 1": {
+   "frames a day": 4,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    3,
+    4
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    9,
+    15,
+    24,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    9,
+    15,
+    16,
+    17,
+    24,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "d third colour copy 2": {
+   "frames a day": 3,
+   "ring": 10,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    2,
+    3
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    10,
+    20,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    3,
+    10,
+    11,
+    12,
+    13,
+    20,
+    21,
+    22,
+    23,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    10,
+    20,
+    30
+   ]
+  },
+  "d third colour copy 3": {
+   "frames a day": 2,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    15,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    3,
+    15,
+    16,
+    18,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "d third colour copy 4": {
+   "frames a day": 1,
+   "ring": 30,
+   "frame number after turns 0..30": [
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    -1,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    1
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    6,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    30
+   ]
+  },
+  "d^c first anticolour copy 1": {
+   "frames a day": 4,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    4,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    6,
+    15,
+    21,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    6,
+    7,
+    8,
+    15,
+    21,
+    22,
+    23,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "d^c first anticolour copy 2": {
+   "frames a day": 3,
+   "ring": 10,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    10,
+    20,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    9,
+    10,
+    19,
+    20,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    10,
+    20,
+    30
+   ]
+  },
+  "d^c first anticolour copy 3": {
+   "frames a day": 2,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    15,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    2,
+    13,
+    14,
+    15,
+    17,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "d^c first anticolour copy 4": {
+   "frames a day": 1,
+   "ring": 30,
+   "frame number after turns 0..30": [
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    -1,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    24,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    5,
+    24,
+    27,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    30
+   ]
+  },
+  "d^c second anticolour copy 1": {
+   "frames a day": 2,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    3,
+    2,
+    2
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    15,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    12,
+    13,
+    15,
+    27,
+    28,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "d^c second anticolour copy 2": {
+   "frames a day": 1,
+   "ring": 30,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    26,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    3,
+    22,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    30
+   ]
+  },
+  "d^c second anticolour copy 3": {
+   "frames a day": 0,
+   "ring": 3,
+   "frame number after turns 0..30": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    2,
+    3,
+    5,
+    6,
+    8,
+    9,
+    11,
+    12,
+    14,
+    15,
+    17,
+    18,
+    20,
+    21,
+    23,
+    24,
+    26,
+    27,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30
+   ]
+  },
+  "d^c second anticolour copy 4": {
+   "frames a day": -1,
+   "ring": 30,
+   "frame number after turns 0..30": [
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    -2,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -1,
+    -1,
+    -1,
+    -2,
+    -1,
+    -2,
+    -1,
+    -1,
+    -2,
+    -2,
+    -1,
+    -2,
+    -1
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    4,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7,
+    26,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    30
+   ]
+  },
+  "d^c third anticolour copy 1": {
+   "frames a day": 0,
+   "ring": 5,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    4,
+    5,
+    9,
+    10,
+    14,
+    15,
+    19,
+    20,
+    24,
+    25,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ]
+  },
+  "d^c third anticolour copy 2": {
+   "frames a day": -1,
+   "ring": 30,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    -1,
+    0,
+    0,
+    -1
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    6,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    30
+   ]
+  },
+  "d^c third anticolour copy 3": {
+   "frames a day": -2,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    -1,
+    0,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -1,
+    -1,
+    -2
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    3,
+    15,
+    18,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    2,
+    3,
+    4,
+    15,
+    17,
+    18,
+    19,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "d^c third anticolour copy 4": {
+   "frames a day": -3,
+   "ring": 10,
+   "frame number after turns 0..30": [
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -2,
+    -1,
+    -1,
+    -1,
+    -2,
+    -2,
+    -2,
+    -1,
+    -2,
+    -2,
+    -3,
+    -2,
+    -2,
+    -2,
+    -3,
+    -3,
+    -3,
+    -2,
+    -3,
+    -3,
+    -4,
+    -3,
+    -3,
+    -3
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    10,
+    20,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    3,
+    10,
+    11,
+    12,
+    13,
+    20,
+    21,
+    22,
+    23,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    10,
+    20,
+    30
+   ]
+  },
+  "e  copy 1": {
+   "frames a day": 6,
+   "ring": 5,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ]
+  },
+  "e  copy 2": {
+   "frames a day": 5,
+   "ring": 6,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    4,
+    3,
+    4,
+    4,
+    4,
+    4,
+    5,
+    4,
+    5,
+    5,
+    5
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    5,
+    6,
+    11,
+    12,
+    17,
+    18,
+    23,
+    24,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30
+   ]
+  },
+  "e  copy 3": {
+   "frames a day": 4,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    3,
+    4,
+    4,
+    4
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    15,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    7,
+    13,
+    14,
+    15,
+    22,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "e  copy 4": {
+   "frames a day": 3,
+   "ring": 10,
+   "frame number after turns 0..30": [
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    3
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    10,
+    20,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    8,
+    9,
+    10,
+    11,
+    18,
+    19,
+    20,
+    21,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    10,
+    20,
+    30
+   ]
+  },
+  "e^c  copy 1": {
+   "frames a day": -2,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -2,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -2,
+    -1,
+    -1,
+    -2,
+    -2
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    15,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    13,
+    15,
+    16,
+    28,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "e^c  copy 2": {
+   "frames a day": -3,
+   "ring": 10,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -2,
+    -1,
+    -1,
+    -1,
+    -2,
+    -2,
+    -2,
+    -1,
+    -2,
+    -2,
+    -3,
+    -2,
+    -2,
+    -2,
+    -3,
+    -3
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    10,
+    20,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    8,
+    9,
+    10,
+    11,
+    18,
+    19,
+    20,
+    21,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    10,
+    20,
+    30
+   ]
+  },
+  "e^c  copy 3": {
+   "frames a day": -4,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -2,
+    -1,
+    -2,
+    -2,
+    -2,
+    -3,
+    -2,
+    -2,
+    -3,
+    -3,
+    -3,
+    -3,
+    -3,
+    -3,
+    -4,
+    -4
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    15,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    7,
+    14,
+    15,
+    16,
+    22,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "e^c  copy 4": {
+   "frames a day": -5,
+   "ring": 6,
+   "frame number after turns 0..30": [
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -1,
+    -2,
+    -2,
+    -2,
+    -2,
+    -3,
+    -2,
+    -3,
+    -3,
+    -3,
+    -3,
+    -4,
+    -3,
+    -4,
+    -4,
+    -4,
+    -4,
+    -5,
+    -4,
+    -5,
+    -5,
+    -5,
+    -5,
+    -6,
+    -5
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    5,
+    6,
+    11,
+    12,
+    17,
+    18,
+    23,
+    24,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30
+   ]
+  },
+  "nu  copy 1": {
+   "frames a day": 3,
+   "ring": 10,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    4,
+    3
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    10,
+    20,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    7,
+    8,
+    9,
+    10,
+    17,
+    18,
+    19,
+    20,
+    27,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    10,
+    20,
+    30
+   ]
+  },
+  "nu  copy 2": {
+   "frames a day": 2,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    12,
+    15,
+    27,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    11,
+    12,
+    13,
+    15,
+    26,
+    27,
+    28,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "nu  copy 3": {
+   "frames a day": 1,
+   "ring": 30,
+   "frame number after turns 0..30": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    24,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    19,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    30
+   ]
+  },
+  "nu  copy 4": {
+   "frames a day": 0,
+   "ring": 5,
+   "frame number after turns 0..30": [
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    0
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    5,
+    6,
+    10,
+    11,
+    15,
+    16,
+    20,
+    21,
+    25,
+    26,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ]
+  },
+  "nu^c  copy 1": {
+   "frames a day": -1,
+   "ring": 30,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    0,
+    1,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    -1,
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -1
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    24,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    19,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    30
+   ]
+  },
+  "nu^c  copy 2": {
+   "frames a day": -2,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    1,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -2,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -2,
+    -1,
+    -1,
+    -2,
+    -2,
+    -2
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    15,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    12,
+    14,
+    15,
+    27,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "nu^c  copy 3": {
+   "frames a day": -3,
+   "ring": 10,
+   "frame number after turns 0..30": [
+    0,
+    1,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -2,
+    -1,
+    -1,
+    -1,
+    -2,
+    -2,
+    -2,
+    -1,
+    -2,
+    -2,
+    -3,
+    -2,
+    -2,
+    -2,
+    -3,
+    -3,
+    -3
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    10,
+    20,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    7,
+    8,
+    9,
+    10,
+    17,
+    18,
+    19,
+    20,
+    27,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    10,
+    20,
+    30
+   ]
+  },
+  "nu^c  copy 4": {
+   "frames a day": -4,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    -1,
+    -1,
+    -1,
+    -2,
+    -1,
+    -1,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -3,
+    -3,
+    -2,
+    -3,
+    -3,
+    -3,
+    -4,
+    -3,
+    -3,
+    -4,
+    -4,
+    -4,
+    -4,
+    -4,
+    -4,
+    -5,
+    -5,
+    -4
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    6,
+    15,
+    21,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    6,
+    13,
+    14,
+    15,
+    21,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "u first colour copy 1": {
+   "frames a day": -3,
+   "ring": 10,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -2,
+    -1,
+    -1,
+    -1,
+    -2,
+    -2,
+    -2,
+    -1,
+    -2,
+    -2,
+    -3,
+    -2,
+    -2,
+    -2,
+    -3
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    10,
+    20,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    9,
+    10,
+    11,
+    12,
+    19,
+    20,
+    21,
+    22,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    10,
+    20,
+    30
+   ]
+  },
+  "u first colour copy 2": {
+   "frames a day": -4,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -2,
+    -1,
+    -2,
+    -2,
+    -2,
+    -3,
+    -2,
+    -2,
+    -3,
+    -3,
+    -3,
+    -3,
+    -3,
+    -3,
+    -4
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    15,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    8,
+    15,
+    16,
+    17,
+    23,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "u first colour copy 3": {
+   "frames a day": -5,
+   "ring": 6,
+   "frame number after turns 0..30": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -1,
+    -2,
+    -2,
+    -2,
+    -2,
+    -3,
+    -2,
+    -3,
+    -3,
+    -3,
+    -3,
+    -4,
+    -3,
+    -4,
+    -4,
+    -4,
+    -4,
+    -5
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    6,
+    7,
+    12,
+    13,
+    18,
+    19,
+    24,
+    25,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30
+   ]
+  },
+  "u first colour copy 4": {
+   "frames a day": -6,
+   "ring": 5,
+   "frame number after turns 0..30": [
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -3,
+    -3,
+    -3,
+    -3,
+    -3,
+    -4,
+    -4,
+    -4,
+    -4,
+    -4,
+    -5,
+    -5,
+    -5,
+    -5,
+    -5,
+    -6,
+    -6,
+    -6,
+    -6,
+    -6
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ]
+  },
+  "u second colour copy 1": {
+   "frames a day": -1,
+   "ring": 30,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    -1,
+    0,
+    -1
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    6,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    25,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    30
+   ]
+  },
+  "u second colour copy 2": {
+   "frames a day": -2,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    -1,
+    0,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -1,
+    -1,
+    -2,
+    -1,
+    -2
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    15,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    13,
+    15,
+    16,
+    17,
+    28,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "u second colour copy 3": {
+   "frames a day": -3,
+   "ring": 10,
+   "frame number after turns 0..30": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    -1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -1,
+    -2,
+    -1,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -3,
+    -2,
+    -3
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    10,
+    20,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    10,
+    11,
+    20,
+    21,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    10,
+    20,
+    30
+   ]
+  },
+  "u second colour copy 4": {
+   "frames a day": -4,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -2,
+    -1,
+    -2,
+    -2,
+    -2,
+    -3,
+    -2,
+    -2,
+    -3,
+    -3,
+    -3,
+    -3,
+    -3,
+    -3,
+    -4,
+    -4,
+    -3,
+    -4,
+    -4,
+    -4,
+    -5,
+    -4,
+    -4
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    9,
+    15,
+    24,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    7,
+    8,
+    9,
+    15,
+    22,
+    23,
+    24,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "u third colour copy 1": {
+   "frames a day": 1,
+   "ring": 30,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    2,
+    1,
+    1,
+    1
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    4,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    27,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    30
+   ]
+  },
+  "u third colour copy 2": {
+   "frames a day": 0,
+   "ring": 5,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    27,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ]
+  },
+  "u third colour copy 3": {
+   "frames a day": -1,
+   "ring": 30,
+   "frame number after turns 0..30": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    -1,
+    0,
+    -1,
+    -1,
+    -1
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    26,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    4,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    30
+   ]
+  },
+  "u third colour copy 4": {
+   "frames a day": -2,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -1,
+    -1,
+    -2,
+    -1,
+    -2,
+    -2,
+    -1,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -3,
+    -2,
+    -2,
+    -3,
+    -2,
+    -3,
+    -3,
+    -2
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    15,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    11,
+    13,
+    14,
+    15,
+    26,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "u^c first anticolour copy 1": {
+   "frames a day": 5,
+   "ring": 6,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    4,
+    3,
+    4,
+    4,
+    4,
+    4,
+    5,
+    4,
+    5,
+    5
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    6,
+    7,
+    12,
+    13,
+    18,
+    19,
+    24,
+    25,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30
+   ]
+  },
+  "u^c first anticolour copy 2": {
+   "frames a day": 4,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    3,
+    4,
+    4
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    15,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    8,
+    14,
+    15,
+    16,
+    23,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "u^c first anticolour copy 3": {
+   "frames a day": 3,
+   "ring": 10,
+   "frame number after turns 0..30": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    10,
+    20,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    9,
+    10,
+    11,
+    12,
+    19,
+    20,
+    21,
+    22,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    10,
+    20,
+    30
+   ]
+  },
+  "u^c first anticolour copy 4": {
+   "frames a day": 2,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    2
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    15,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    2,
+    14,
+    15,
+    17,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "u^c second anticolour copy 1": {
+   "frames a day": 3,
+   "ring": 10,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    10,
+    20,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    10,
+    11,
+    20,
+    21,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    10,
+    20,
+    30
+   ]
+  },
+  "u^c second anticolour copy 2": {
+   "frames a day": 2,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    3,
+    15,
+    18,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    3,
+    14,
+    15,
+    16,
+    18,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  },
+  "u^c second anticolour copy 3": {
+   "frames a day": 1,
+   "ring": 30,
+   "frame number after turns 0..30": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    6,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    25,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    30
+   ]
+  },
+  "u^c second anticolour copy 4": {
+   "frames a day": 0,
+   "ring": 5,
+   "frame number after turns 0..30": [
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    0
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18,
+    19,
+    20,
+    22,
+    23,
+    24,
+    25,
+    27,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ]
+  },
+  "u^c third anticolour copy 1": {
+   "frames a day": 1,
+   "ring": 30,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    26,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    4,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    30
+   ]
+  },
+  "u^c third anticolour copy 2": {
+   "frames a day": 0,
+   "ring": 3,
+   "frame number after turns 0..30": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    3,
+    4,
+    6,
+    7,
+    9,
+    10,
+    12,
+    13,
+    15,
+    16,
+    18,
+    19,
+    21,
+    22,
+    24,
+    25,
+    27,
+    28,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30
+   ]
+  },
+  "u^c third anticolour copy 3": {
+   "frames a day": -1,
+   "ring": 30,
+   "frame number after turns 0..30": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    -1
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    4,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    27,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    30
+   ]
+  },
+  "u^c third anticolour copy 4": {
+   "frames a day": -2,
+   "ring": 15,
+   "frame number after turns 0..30": [
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -2,
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    -2,
+    -1,
+    -1,
+    -2,
+    -2,
+    -2,
+    -2,
+    -1,
+    -2,
+    -3,
+    -2,
+    -2,
+    -2,
+    -2,
+    -3,
+    -3,
+    -2,
+    -2
+   ],
+   "turns at which it stands in its own copy (any name)": [
+    0,
+    15,
+    30
+   ],
+   "turns at which it stands in any of the four copies": [
+    0,
+    2,
+    3,
+    15,
+    17,
+    18,
+    30
+   ],
+   "turns at which it is itself": [
+    0,
+    15,
+    30
+   ]
+  }
+ },
+ "1_copy_to_copy_same_name_counts_by_turn (only non-zero shown)": {
+  "1->2": {},
+  "1->3": {},
+  "1->4": {},
+  "2->1": {},
+  "2->3": {},
+  "2->4": {},
+  "3->1": {},
+  "3->2": {},
+  "3->4": {},
+  "4->1": {},
+  "4->2": {},
+  "4->3": {}
+ },
+ "1_copy1_members_stand_where_after_t_turns": {
+  "1": {
+   "coltrip": 3,
+   "copy 2": 10,
+   "nocharge": 1,
+   "weakpair": 2
+  },
+  "2": {
+   "coltrip": 4,
+   "copy 3": 6,
+   "mirror copy 4": 2,
+   "nocharge": 2,
+   "weakpair": 2
+  },
+  "3": {
+   "coltrip": 3,
+   "copy 4": 3,
+   "leptoquark": 1,
+   "mirror copy 1": 1,
+   "mirror copy 2": 1,
+   "mirror copy 3": 1,
+   "nocharge": 3,
+   "weakpair": 3
+  },
+  "5": {
+   "coltrip": 1,
+   "copy 1": 3,
+   "copy 2": 1,
+   "leptoquark": 1,
+   "mirror copy 3": 3,
+   "mirror copy 4": 3,
+   "slab5": 2,
+   "weakpair": 2
+  },
+  "6": {
+   "carriers": 1,
+   "coltrip": 3,
+   "copy 1": 3,
+   "copy 2": 1,
+   "mirror copy 3": 1,
+   "mirror copy 4": 3,
+   "nocharge": 1,
+   "slab5": 2,
+   "weakpair": 1
+  },
+  "10": {
+   "coltrip": 3,
+   "copy 1": 6,
+   "mirror copy 4": 4,
+   "nocharge": 1,
+   "weakpair": 2
+  },
+  "15": {
+   "copy 1": 8,
+   "mirror copy 3": 8
+  },
+  "29": {
+   "copy 4": 5,
+   "mirror copy 4": 1,
+   "slab5": 10
+  },
+  "30": {
+   "copy 1": 16
+  }
+ },
+ "1_same_frame_step_sequence_copy2_vs_copy1_shifted_by_d_turns (count of 16, d: count, non-zero only)": {},
+ "1_powers": {
+  "at rest pieces (sizes)": [
+   2,
+   6,
+   20
+  ],
+  "fifteen turns = the mirror in the at-rest pair root (E8 part)": true,
+  "the at-rest pair": [
+   "weakpair: in a weak pair with hypercharge plus a half, outside the copies #153",
+   "weakpair: in a weak pair with hypercharge minus a half, outside the copies #212"
+  ],
+  "ten turns fix every vector at right angles to the at-rest six": true,
+  "ten turns: order": 3,
+  "six turns: order": 5,
+  "fifteen turns: order": 2,
+  "roots fixed by ten turns": 72,
+  "roots fixed by six turns": 20,
+  "roots fixed by fifteen turns": 126,
+  "the at-rest six": [
+   "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #137",
+   "mirror of u^c(third colour) copy 2",
+   "mirror of d^c(second colour) copy 3",
+   "d^c(second anticolour) copy 3",
+   "u^c(third anticolour) copy 2",
+   "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #228"
+  ],
+  "the at-rest twenty": [
+   "u^c(second anticolour) copy 4",
+   "weakpair: in a weak pair with hypercharge minus a half, outside the copies #75",
+   "nu copy 4",
+   "mirror of d^c(third colour) copy 1",
+   "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #84",
+   "mirror of d(first anticolour) copy 1",
+   "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #171",
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, second anticolour #25",
+   "mirror of u(third anticolour) copy 2",
+   "mirror of d(second anticolour) copy 3",
+   "d(second colour) copy 3",
+   "u(third colour) copy 2",
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour #34",
+   "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #194",
+   "d(first colour) copy 1",
+   "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #113",
+   "d^c(third anticolour) copy 1",
+   "mirror of nu copy 4",
+   "weakpair: in a weak pair with hypercharge plus a half, outside the copies #122",
+   "mirror of u^c(second colour) copy 4"
+  ]
+ },
+ "2_closing_is_a_hop": {
+  "E8 part of the closing root is the carrier copy3->copy4": true,
+  "is the carrier copy4->copy3": false,
+  "which node mirrors move a frame count (of nodes 1..8)": [],
+  "closing mirror moves the frame of how many of the 240": 114,
+  "carriers by node: 0->1 is node 6, 1->2 node 7, 2->3 node 8 (ordered pair of copies: root)": {
+   "1->2": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "1->3": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "1->4": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -2,
+    -1
+   ],
+   "2->1": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0
+   ],
+   "2->3": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "2->4": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -1
+   ],
+   "3->1": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    -1
+   ],
+   "3->2": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1
+   ],
+   "3->4": [
+    -2,
+    -3,
+    -4,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "4->1": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    2,
+    1
+   ],
+   "4->2": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    1
+   ],
+   "4->3": [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    2
+   ]
+  },
+  "closing mirror on members (from, to, name kept?, frame step): count": {
+   "('copy 1', 'copy 1', 'same name', 0)": 16,
+   "('copy 2', 'copy 2', 'same name', 0)": 16,
+   "('copy 3', 'copy 4', 'same name', 1)": 16,
+   "('copy 4', 'copy 3', 'same name', -1)": 16
+  }
+ },
+ "2_day_is_thirty_hops": {
+  "the day equals the product of thirty mirrors in the closing root carried round by the eight node mirrors (240 of 240)": true,
+  "every one of the thirty stands one frame up": true,
+  "their E8 parts are thirty different roots": true,
+  "their E8 parts add to nought": true,
+  "how many of the thirty are carriers between copies": 6,
+  "the thirty by name, in order": [
+   "d(third colour) copy 4",
+   "u^c(first anticolour) copy 4",
+   "e copy 4",
+   "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, third colour #161",
+   "mirror of u(first anticolour) copy 3",
+   "leptoquark: one of the twelve that would turn a quark into a lepton #14",
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,1)_{-2/3}, first anticolour #35",
+   "e copy 1",
+   "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, third colour #123",
+   "mirror of u(first anticolour) copy 4",
+   "mirror of e^c copy 4",
+   "mirror of nu^c copy 4",
+   "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 0, 0)) #237",
+   "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 1, 0)) #238",
+   "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 1, 1)) #239",
+   "mirror of d(third anticolour) copy 4",
+   "mirror of u^c(first colour) copy 4",
+   "mirror of e copy 4",
+   "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour #204",
+   "u(first colour) copy 3",
+   "leptoquark: one of the twelve that would turn a quark into a lepton #13",
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,1)_{2/3}, first colour #24",
+   "mirror of e copy 1",
+   "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour #74",
+   "u(first colour) copy 4",
+   "e^c copy 4",
+   "nu^c copy 4",
+   "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (-3, -2, -1)) #128",
+   "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (-3, -2, -1)) #127",
+   "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 1) onto (-3, -2, -1)) #126"
+  ],
+  "by group": {
+   "matter": 16,
+   "coltrip": 4,
+   "leptoquark": 2,
+   "slab5": 2,
+   "nocharge": 6
+  }
+ },
+ "2_day_against_hop": {
+  "carrier a->b pairs with T to": {
+   "1->2": -1,
+   "1->3": -2,
+   "1->4": -3,
+   "2->1": 1,
+   "2->3": -1,
+   "2->4": -2,
+   "3->1": 2,
+   "3->2": 1,
+   "3->4": -1,
+   "4->1": 3,
+   "4->2": 2,
+   "4->3": 1
+  },
+  "day, hop, day back": {
+   "1->2": {
+    "the hop carried through a day is the mirror in (carrier, frame)": [
+     true,
+     0
+    ],
+    "checked": true
+   },
+   "1->3": {
+    "the hop carried through a day is the mirror in (carrier, frame)": [
+     true,
+     -1
+    ],
+    "checked": true
+   },
+   "1->4": {
+    "the hop carried through a day is the mirror in (carrier, frame)": [
+     true,
+     -2
+    ],
+    "checked": true
+   },
+   "2->1": {
+    "the hop carried through a day is the mirror in (carrier, frame)": [
+     true,
+     2
+    ],
+    "checked": true
+   },
+   "2->3": {
+    "the hop carried through a day is the mirror in (carrier, frame)": [
+     true,
+     0
+    ],
+    "checked": true
+   },
+   "2->4": {
+    "the hop carried through a day is the mirror in (carrier, frame)": [
+     true,
+     -1
+    ],
+    "checked": true
+   },
+   "3->1": {
+    "the hop carried through a day is the mirror in (carrier, frame)": [
+     true,
+     3
+    ],
+    "checked": true
+   },
+   "3->2": {
+    "the hop carried through a day is the mirror in (carrier, frame)": [
+     true,
+     2
+    ],
+    "checked": true
+   },
+   "3->4": {
+    "the hop carried through a day is the mirror in (carrier, frame)": [
+     true,
+     0
+    ],
+    "checked": true
+   },
+   "4->1": {
+    "the hop carried through a day is the mirror in (carrier, frame)": [
+     true,
+     4
+    ],
+    "checked": true
+   },
+   "4->2": {
+    "the hop carried through a day is the mirror in (carrier, frame)": [
+     true,
+     3
+    ],
+    "checked": true
+   },
+   "4->3": {
+    "the hop carried through a day is the mirror in (carrier, frame)": [
+     true,
+     2
+    ],
+    "checked": true
+   }
+  }
+ },
+ "3_line_of_six": {
+  "p0..p4 are the room places 0..4 (differences equal)": false,
+  "or equal with the opposite sign": true,
+  "node 5 root by name": "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (1,1)_{1} #30",
+  "node 5 root charge": 1,
+  "a0 - p(k) by name, k = 0..4": [
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (1,1)_{1} #30",
+   "e^c copy 1",
+   "e^c copy 2",
+   "e^c copy 3",
+   "e^c copy 4"
+  ],
+  "p0 - p(k) by name, k = 1..4": [
+   "nu^c copy 1",
+   "nu^c copy 2",
+   "nu^c copy 3",
+   "nu^c copy 4"
+  ],
+  "labels on the six wires, by thing (p(k): the copy own place)": {
+   "carriers: slab 1": {
+    "('none', ())": 2
+   },
+   "carriers: slab 2": {
+    "('none', ())": 2
+   },
+   "carriers: slab 3": {
+    "('none', ())": 4
+   },
+   "coltrip: slab 7": {
+    "('on', ('a0', 'p0', 'p1', 'p2'))": 3,
+    "('on', ('p1', 'p2'))": 3,
+    "('on', ('a0', 'p0', 'p3', 'p4'))": 3,
+    "('on', ('p3', 'p4'))": 3
+   },
+   "coltrip: slab 8": {
+    "('on', ('a0', 'p0', 'p2', 'p3'))": 3,
+    "('on', ('a0', 'p0', 'p1', 'p3'))": 3,
+    "('on', ('p2', 'p3'))": 3,
+    "('on', ('p1', 'p3'))": 3,
+    "('on', ('a0', 'p0', 'p2', 'p4'))": 3,
+    "('on', ('a0', 'p0', 'p1', 'p4'))": 3,
+    "('on', ('p2', 'p4'))": 3,
+    "('on', ('p1', 'p4'))": 3
+   },
+   "d": {
+    "('on', ('a0', 'p0', 'p2', 'p3', 'p4'))": 3,
+    "('on', ('a0', 'p0', 'p1', 'p3', 'p4'))": 3,
+    "('on', ('a0', 'p0', 'p1', 'p2', 'p3'))": 3,
+    "('on', ('a0', 'p0', 'p1', 'p2', 'p4'))": 3
+   },
+   "d^c": {
+    "('on', ('a0', 'p2', 'p3', 'p4'))": 3,
+    "('on', ('a0', 'p1', 'p3', 'p4'))": 3,
+    "('on', ('a0', 'p1', 'p2', 'p3'))": 3,
+    "('on', ('a0', 'p1', 'p2', 'p4'))": 3
+   },
+   "e": {
+    "('on', ('p2', 'p3', 'p4'))": 1,
+    "('on', ('p1', 'p3', 'p4'))": 1,
+    "('on', ('p1', 'p2', 'p3'))": 1,
+    "('on', ('p1', 'p2', 'p4'))": 1
+   },
+   "e^c": {
+    "('from-to', ('p(k)', 'a0'))": 4
+   },
+   "leptoquark: slab 4": {
+    "('on', ('a0',))": 6,
+    "('on', ('p0', 'p1', 'p2', 'p3', 'p4'))": 6
+   },
+   "mirror of d": {
+    "('on', ('p(k)',))": 12
+   },
+   "mirror of d^c": {
+    "('on', ('p0', 'p(k)'))": 12
+   },
+   "mirror of e": {
+    "('on', ('a0', 'p0', 'p(k)'))": 4
+   },
+   "mirror of e^c": {
+    "('from-to', ('a0', 'p(k)'))": 4
+   },
+   "mirror of nu": {
+    "('on', ('a0', 'p0', 'p(k)'))": 4
+   },
+   "mirror of nu^c": {
+    "('from-to', ('p0', 'p(k)'))": 4
+   },
+   "mirror of u": {
+    "('on', ('p(k)',))": 12
+   },
+   "mirror of u^c": {
+    "('on', ('a0', 'p(k)'))": 12
+   },
+   "nocharge: slab 7": {
+    "('from-to', ('p1', 'p2'))": 1,
+    "('from-to', ('p2', 'p1'))": 1
+   },
+   "nocharge: slab 8": {
+    "('from-to', ('p4', 'p3'))": 1,
+    "('from-to', ('p4', 'p2'))": 1,
+    "('from-to', ('p4', 'p1'))": 1,
+    "('from-to', ('p1', 'p3'))": 1,
+    "('from-to', ('p2', 'p3'))": 1,
+    "('from-to', ('p3', 'p2'))": 1,
+    "('from-to', ('p3', 'p1'))": 1,
+    "('from-to', ('p1', 'p4'))": 1,
+    "('from-to', ('p2', 'p4'))": 1,
+    "('from-to', ('p3', 'p4'))": 1
+   },
+   "nu": {
+    "('on', ('p2', 'p3', 'p4'))": 1,
+    "('on', ('p1', 'p3', 'p4'))": 1,
+    "('on', ('p1', 'p2', 'p3'))": 1,
+    "('on', ('p1', 'p2', 'p4'))": 1
+   },
+   "nu^c": {
+    "('from-to', ('p(k)', 'p0'))": 4
+   },
+   "slab5: slab 5": {
+    "('on', ('a0', 'p0'))": 3,
+    "('on', ('p0',))": 6,
+    "('from-to', ('a0', 'p0'))": 1,
+    "('from-to', ('p0', 'a0'))": 1,
+    "('on', ('a0', 'p1', 'p2', 'p3', 'p4'))": 6,
+    "('on', ('p1', 'p2', 'p3', 'p4'))": 3
+   },
+   "u": {
+    "('on', ('a0', 'p0', 'p2', 'p3', 'p4'))": 3,
+    "('on', ('a0', 'p0', 'p1', 'p3', 'p4'))": 3,
+    "('on', ('a0', 'p0', 'p1', 'p2', 'p3'))": 3,
+    "('on', ('a0', 'p0', 'p1', 'p2', 'p4'))": 3
+   },
+   "u^c": {
+    "('on', ('p0', 'p2', 'p3', 'p4'))": 3,
+    "('on', ('p0', 'p1', 'p3', 'p4'))": 3,
+    "('on', ('p0', 'p1', 'p2', 'p3'))": 3,
+    "('on', ('p0', 'p1', 'p2', 'p4'))": 3
+   },
+   "weakpair: slab 7": {
+    "('on', ('p0', 'p1', 'p2'))": 2,
+    "('on', ('a0', 'p1', 'p2'))": 2,
+    "('on', ('p0', 'p3', 'p4'))": 2,
+    "('on', ('a0', 'p3', 'p4'))": 2
+   },
+   "weakpair: slab 8": {
+    "('on', ('p0', 'p2', 'p3'))": 2,
+    "('on', ('p0', 'p1', 'p3'))": 2,
+    "('on', ('a0', 'p2', 'p3'))": 2,
+    "('on', ('a0', 'p1', 'p3'))": 2,
+    "('on', ('p0', 'p2', 'p4'))": 2,
+    "('on', ('p0', 'p1', 'p4'))": 2,
+    "('on', ('a0', 'p2', 'p4'))": 2,
+    "('on', ('a0', 'p1', 'p4'))": 2
+   }
+  },
+  "label kinds count": {
+   "('from-to', 2)": 30,
+   "('none', 0)": 8,
+   "('on', 1)": 36,
+   "('on', 2)": 45,
+   "('on', 3)": 40,
+   "('on', 4)": 45,
+   "('on', 5)": 36
+  },
+  "a0 read on the forces five and on the room five": [
+   [
+    "-1/3",
+    "-1/3",
+    "-1/3",
+    "1/2",
+    "1/2"
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "p0 read on the forces five and on the room five": [
+   [
+    "1/15",
+    "1/15",
+    "1/15",
+    "-1/10",
+    "-1/10"
+   ],
+   [
+    "-4/5",
+    "1/5",
+    "1/5",
+    "1/5",
+    "1/5"
+   ]
+  ],
+  "long arm five wires = a0, p0..p3 up to one common vector": true,
+  "the roots of the long arm (nodes 5..8) by name": {
+   "slab5 slab 5": 2,
+   "mirror copy 1 e^c": 1,
+   "mirror copy 1 nu^c": 1,
+   "copy 1 nu^c": 1,
+   "copy 1 e^c": 1,
+   "mirror copy 2 e^c": 1,
+   "mirror copy 2 nu^c": 1,
+   "nocharge slab 7": 2,
+   "copy 2 nu^c": 1,
+   "copy 2 e^c": 1,
+   "mirror copy 3 e^c": 1,
+   "mirror copy 3 nu^c": 1,
+   "nocharge slab 8": 4,
+   "copy 3 nu^c": 1,
+   "copy 3 e^c": 1
+  }
+ },
+ "3_each_mirror_as_a_swap": {
+  "node 4": {
+   "forces slots": {
+    "s0": "s0",
+    "s1": "s1",
+    "s2": "s3",
+    "s3": "s2",
+    "s4": "s4"
+   },
+   "six wires": {
+    "a0": null,
+    "p0": null,
+    "p1": null,
+    "p2": null,
+    "p3": null,
+    "p4": null
+   },
+   "moves a frame": false
+  },
+  "node 2": {
+   "forces slots": {
+    "s0": "s0",
+    "s1": "s1",
+    "s2": "s2",
+    "s3": "s4",
+    "s4": "s3"
+   },
+   "six wires": {
+    "a0": "a0",
+    "p0": "p0",
+    "p1": "p1",
+    "p2": "p2",
+    "p3": "p3",
+    "p4": "p4"
+   },
+   "moves a frame": false
+  },
+  "node 3": {
+   "forces slots": {
+    "s0": "s0",
+    "s1": "s2",
+    "s2": "s1",
+    "s3": "s3",
+    "s4": "s4"
+   },
+   "six wires": {
+    "a0": "a0",
+    "p0": "p0",
+    "p1": "p1",
+    "p2": "p2",
+    "p3": "p3",
+    "p4": "p4"
+   },
+   "moves a frame": false
+  },
+  "node 5": {
+   "forces slots": {
+    "s0": null,
+    "s1": null,
+    "s2": null,
+    "s3": null,
+    "s4": null
+   },
+   "six wires": {
+    "a0": "p0",
+    "p0": "a0",
+    "p1": "p1",
+    "p2": "p2",
+    "p3": "p3",
+    "p4": "p4"
+   },
+   "moves a frame": false
+  },
+  "node 1": {
+   "forces slots": {
+    "s0": "s1",
+    "s1": "s0",
+    "s2": "s2",
+    "s3": "s3",
+    "s4": "s4"
+   },
+   "six wires": {
+    "a0": "a0",
+    "p0": "p0",
+    "p1": "p1",
+    "p2": "p2",
+    "p3": "p3",
+    "p4": "p4"
+   },
+   "moves a frame": false
+  },
+  "node 6": {
+   "forces slots": {
+    "s0": "s0",
+    "s1": "s1",
+    "s2": "s2",
+    "s3": "s3",
+    "s4": "s4"
+   },
+   "six wires": {
+    "a0": "a0",
+    "p0": "p1",
+    "p1": "p0",
+    "p2": "p2",
+    "p3": "p3",
+    "p4": "p4"
+   },
+   "moves a frame": false
+  },
+  "node 7": {
+   "forces slots": {
+    "s0": "s0",
+    "s1": "s1",
+    "s2": "s2",
+    "s3": "s3",
+    "s4": "s4"
+   },
+   "six wires": {
+    "a0": "a0",
+    "p0": "p0",
+    "p1": "p2",
+    "p2": "p1",
+    "p3": "p3",
+    "p4": "p4"
+   },
+   "moves a frame": false
+  },
+  "node 8": {
+   "forces slots": {
+    "s0": "s0",
+    "s1": "s1",
+    "s2": "s2",
+    "s3": "s3",
+    "s4": "s4"
+   },
+   "six wires": {
+    "a0": "a0",
+    "p0": "p0",
+    "p1": "p1",
+    "p2": "p3",
+    "p3": "p2",
+    "p4": "p4"
+   },
+   "moves a frame": false
+  },
+  "closing": {
+   "forces slots": {
+    "s0": "s0",
+    "s1": "s1",
+    "s2": "s2",
+    "s3": "s3",
+    "s4": "s4"
+   },
+   "six wires": {
+    "a0": "a0",
+    "p0": "p0",
+    "p1": "p1",
+    "p2": "p2",
+    "p3": "p4",
+    "p4": "p3"
+   },
+   "moves a frame": true
+  }
+ },
+ "3_arms": {
+  "weak arm (node 2)": {
+   "order": 2,
+   "forces slots": {
+    "s0": "s0",
+    "s1": "s1",
+    "s2": "s2",
+    "s3": "s4",
+    "s4": "s3"
+   },
+   "six wires (None: leaves the line)": {
+    "a0": "a0",
+    "p0": "p0",
+    "p1": "p1",
+    "p2": "p2",
+    "p3": "p3",
+    "p4": "p4"
+   },
+   "arm five wires": {
+    "a0": "a0",
+    "p0": "p0",
+    "p1": "p1",
+    "p2": "p2",
+    "p3": "p3"
+   },
+   "copy members (of 64) sent to a copy member of the same name and colour word": 32,
+   "copy k members land in": {
+    "copy 1": {
+     "copy 1": 16
+    },
+    "copy 2": {
+     "copy 2": 16
+    },
+    "copy 3": {
+     "copy 3": 16
+    },
+    "copy 4": {
+     "copy 4": 16
+    }
+   },
+   "names: copy 1 member -> where": {
+    "d first colour": "u(first colour) copy 1",
+    "d second colour": "u(second colour) copy 1",
+    "d third colour": "u(third colour) copy 1",
+    "d^c first anticolour": "d^c(first anticolour) copy 1",
+    "d^c second anticolour": "d^c(second anticolour) copy 1",
+    "d^c third anticolour": "d^c(third anticolour) copy 1",
+    "e ": "nu copy 1",
+    "e^c ": "e^c copy 1",
+    "nu ": "e copy 1",
+    "nu^c ": "nu^c copy 1",
+    "u first colour": "d(first colour) copy 1",
+    "u second colour": "d(second colour) copy 1",
+    "u third colour": "d(third colour) copy 1",
+    "u^c first anticolour": "u^c(first anticolour) copy 1",
+    "u^c second anticolour": "u^c(second anticolour) copy 1",
+    "u^c third anticolour": "u^c(third anticolour) copy 1"
+   }
+  },
+  "colour arm (nodes 1, 3)": {
+   "order": 3,
+   "forces slots": {
+    "s0": "s2",
+    "s1": "s0",
+    "s2": "s1",
+    "s3": "s3",
+    "s4": "s4"
+   },
+   "six wires (None: leaves the line)": {
+    "a0": "a0",
+    "p0": "p0",
+    "p1": "p1",
+    "p2": "p2",
+    "p3": "p3",
+    "p4": "p4"
+   },
+   "arm five wires": {
+    "a0": "a0",
+    "p0": "p0",
+    "p1": "p1",
+    "p2": "p2",
+    "p3": "p3"
+   },
+   "copy members (of 64) sent to a copy member of the same name and colour word": 16,
+   "copy k members land in": {
+    "copy 1": {
+     "copy 1": 16
+    },
+    "copy 2": {
+     "copy 2": 16
+    },
+    "copy 3": {
+     "copy 3": 16
+    },
+    "copy 4": {
+     "copy 4": 16
+    }
+   },
+   "names: copy 1 member -> where": {
+    "d first colour": "d(third colour) copy 1",
+    "d second colour": "d(first colour) copy 1",
+    "d third colour": "d(second colour) copy 1",
+    "d^c first anticolour": "d^c(third anticolour) copy 1",
+    "d^c second anticolour": "d^c(first anticolour) copy 1",
+    "d^c third anticolour": "d^c(second anticolour) copy 1",
+    "e ": "e copy 1",
+    "e^c ": "e^c copy 1",
+    "nu ": "nu copy 1",
+    "nu^c ": "nu^c copy 1",
+    "u first colour": "u(third colour) copy 1",
+    "u second colour": "u(first colour) copy 1",
+    "u third colour": "u(second colour) copy 1",
+    "u^c first anticolour": "u^c(third anticolour) copy 1",
+    "u^c second anticolour": "u^c(first anticolour) copy 1",
+    "u^c third anticolour": "u^c(second anticolour) copy 1"
+   }
+  },
+  "long arm (nodes 5, 6, 7, 8)": {
+   "order": 5,
+   "forces slots": {
+    "s0": null,
+    "s1": null,
+    "s2": null,
+    "s3": null,
+    "s4": null
+   },
+   "six wires (None: leaves the line)": {
+    "a0": "p3",
+    "p0": "a0",
+    "p1": "p0",
+    "p2": "p1",
+    "p3": "p2",
+    "p4": "p4"
+   },
+   "arm five wires": {
+    "a0": "p3",
+    "p0": "a0",
+    "p1": "p0",
+    "p2": "p1",
+    "p3": "p2"
+   },
+   "copy members (of 64) sent to a copy member of the same name and colour word": 20,
+   "copy k members land in": {
+    "copy 1": {
+     "slab5": 10,
+     "copy 3": 5,
+     "mirror copy 3": 1
+    },
+    "copy 2": {
+     "copy 1": 10,
+     "weakpair": 2,
+     "nocharge": 1,
+     "coltrip": 3
+    },
+    "copy 3": {
+     "copy 2": 10,
+     "weakpair": 2,
+     "nocharge": 1,
+     "coltrip": 3
+    },
+    "copy 4": {
+     "copy 4": 10,
+     "weakpair": 2,
+     "nocharge": 1,
+     "coltrip": 3
+    }
+   },
+   "names: copy 1 member -> where": {
+    "d first colour": "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, first colour #36",
+    "d second colour": "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour #32",
+    "d third colour": "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, third colour #31",
+    "d^c first anticolour": "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,1)_{-2/3}, first anticolour #35",
+    "d^c second anticolour": "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,1)_{-2/3}, second anticolour #38",
+    "d^c third anticolour": "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,1)_{-2/3}, third anticolour #39",
+    "e ": "e copy 3",
+    "e^c ": "mirror of nu^c copy 3",
+    "nu ": "nu copy 3",
+    "nu^c ": "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (1,1)_{1} #30",
+    "u first colour": "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, first colour #37",
+    "u second colour": "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour #34",
+    "u third colour": "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, third colour #33",
+    "u^c first anticolour": "d^c(first anticolour) copy 3",
+    "u^c second anticolour": "d^c(second anticolour) copy 3",
+    "u^c third anticolour": "d^c(third anticolour) copy 3"
+   }
+  },
+  "all three together": {
+   "order": 30,
+   "keeps the hub direction": true,
+   "rings on the 240 (length: count)": {
+    "2": 1,
+    "3": 2,
+    "5": 6,
+    "6": 2,
+    "10": 4,
+    "15": 6,
+    "30": 2
+   },
+   "ring lengths by hub level": {
+    "-6": [
+     [
+      5,
+      1
+     ]
+    ],
+    "-5": [
+     [
+      6,
+      1
+     ]
+    ],
+    "-4": [
+     [
+      15,
+      1
+     ]
+    ],
+    "-3": [
+     [
+      10,
+      2
+     ]
+    ],
+    "-2": [
+     [
+      15,
+      2
+     ]
+    ],
+    "-1": [
+     [
+      30,
+      1
+     ]
+    ],
+    "0": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      5,
+      4
+     ]
+    ],
+    "1": [
+     [
+      30,
+      1
+     ]
+    ],
+    "2": [
+     [
+      15,
+      2
+     ]
+    ],
+    "3": [
+     [
+      10,
+      2
+     ]
+    ],
+    "4": [
+     [
+      15,
+      1
+     ]
+    ],
+    "5": [
+     [
+      6,
+      1
+     ]
+    ],
+    "6": [
+     [
+      5,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "3_long_arm_rings_by_name": {
+  "d first colour copy 1": [
+   "d(first colour) copy 1",
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, first colour #36",
+   "leptoquark: one of the twelve that would turn a quark into a lepton #18",
+   "d(first colour) copy 3",
+   "d(first colour) copy 2"
+  ],
+  "d second colour copy 1": [
+   "d(second colour) copy 1",
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour #32",
+   "leptoquark: one of the twelve that would turn a quark into a lepton #15",
+   "d(second colour) copy 3",
+   "d(second colour) copy 2"
+  ],
+  "d third colour copy 1": [
+   "d(third colour) copy 1",
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, third colour #31",
+   "leptoquark: one of the twelve that would turn a quark into a lepton #14",
+   "d(third colour) copy 3",
+   "d(third colour) copy 2"
+  ],
+  "d^c first anticolour copy 1": [
+   "d^c(first anticolour) copy 1",
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,1)_{-2/3}, first anticolour #35",
+   "u^c(first anticolour) copy 3",
+   "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #194",
+   "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #108"
+  ],
+  "d^c second anticolour copy 1": [
+   "d^c(second anticolour) copy 1",
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,1)_{-2/3}, second anticolour #38",
+   "u^c(second anticolour) copy 3",
+   "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #200",
+   "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #113"
+  ],
+  "d^c third anticolour copy 1": [
+   "d^c(third anticolour) copy 1",
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,1)_{-2/3}, third anticolour #39",
+   "u^c(third anticolour) copy 3",
+   "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour #204",
+   "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour #116"
+  ],
+  "e  copy 1": [
+   "e copy 1",
+   "e copy 3",
+   "weakpair: in a weak pair with hypercharge minus a half, outside the copies #207",
+   "mirror of nu copy 4",
+   "weakpair: in a weak pair with hypercharge plus a half, outside the copies #119"
+  ],
+  "e^c  copy 1": [
+   "e^c copy 1",
+   "mirror of nu^c copy 3",
+   "mirror of e^c copy 2",
+   "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (1, 1, 1)) #184",
+   "nu^c copy 2"
+  ],
+  "nu  copy 1": [
+   "nu copy 1",
+   "nu copy 3",
+   "weakpair: in a weak pair with hypercharge minus a half, outside the copies #213",
+   "mirror of e copy 4",
+   "weakpair: in a weak pair with hypercharge plus a half, outside the copies #122"
+  ],
+  "nu^c  copy 1": [
+   "nu^c copy 1",
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (1,1)_{1} #30",
+   "mirror of e^c copy 3",
+   "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (1, 1, 1)) #183",
+   "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (1, 1, 0)) #99"
+  ],
+  "u first colour copy 1": [
+   "u(first colour) copy 1",
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, first colour #37",
+   "leptoquark: one of the twelve that would turn a quark into a lepton #19",
+   "u(first colour) copy 3",
+   "u(first colour) copy 2"
+  ],
+  "u second colour copy 1": [
+   "u(second colour) copy 1",
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour #34",
+   "leptoquark: one of the twelve that would turn a quark into a lepton #17",
+   "u(second colour) copy 3",
+   "u(second colour) copy 2"
+  ],
+  "u third colour copy 1": [
+   "u(third colour) copy 1",
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, third colour #33",
+   "leptoquark: one of the twelve that would turn a quark into a lepton #16",
+   "u(third colour) copy 3",
+   "u(third colour) copy 2"
+  ],
+  "u^c first anticolour copy 1": [
+   "u^c(first anticolour) copy 1",
+   "d^c(first anticolour) copy 3",
+   "u^c(first anticolour) copy 2",
+   "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #193",
+   "d^c(first anticolour) copy 2"
+  ],
+  "u^c second anticolour copy 1": [
+   "u^c(second anticolour) copy 1",
+   "d^c(second anticolour) copy 3",
+   "u^c(second anticolour) copy 2",
+   "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #199",
+   "d^c(second anticolour) copy 2"
+  ],
+  "u^c third anticolour copy 1": [
+   "u^c(third anticolour) copy 1",
+   "d^c(third anticolour) copy 3",
+   "u^c(third anticolour) copy 2",
+   "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, third anticolour #203",
+   "d^c(third anticolour) copy 2"
+  ]
+ },
+ "3_tails_in_the_stack": {
+  "room own turn (6,7,8,closing)": {
+   "order in the stack": 5,
+   "six wires": {
+    "a0": "a0",
+    "p0": "p4",
+    "p1": "p0",
+    "p2": "p1",
+    "p3": "p2",
+    "p4": "p3"
+   },
+   "copy k members after one turn (where, name kept?, frame step): count": {
+    "copy 1": {
+     "('copy 4', 'same name', 1)": 5,
+     "('mirror copy 4', 'same name', -1)": 1,
+     "('slab5', 'other name', 0)": 10
+    },
+    "copy 2": {
+     "('coltrip', 'other name', 1)": 3,
+     "('copy 1', 'same name', 0)": 10,
+     "('nocharge', 'other name', -1)": 1,
+     "('weakpair', 'other name', 1)": 2
+    },
+    "copy 3": {
+     "('coltrip', 'other name', 1)": 3,
+     "('copy 2', 'same name', 0)": 10,
+     "('nocharge', 'other name', -1)": 1,
+     "('weakpair', 'other name', 1)": 2
+    },
+    "copy 4": {
+     "('coltrip', 'other name', 0)": 3,
+     "('copy 3', 'same name', -1)": 10,
+     "('nocharge', 'other name', -2)": 1,
+     "('weakpair', 'other name', 0)": 2
+    }
+   },
+   "members of copy 1 whose name is kept into a copy": [
+    "d^c",
+    "e",
+    "nu",
+    "nu^c"
+   ],
+   "u of copy 1, turn by turn [name, frame]": [
+    [
+     "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, first colour #37",
+     0
+    ],
+    [
+     "u(first colour) copy 4",
+     1
+    ],
+    [
+     "u(first colour) copy 3",
+     0
+    ],
+    [
+     "u(first colour) copy 2",
+     0
+    ],
+    [
+     "u(first colour) copy 1",
+     0
+    ]
+   ],
+   "nu of copy 1, turn by turn [name, frame]": [
+    [
+     "nu copy 4",
+     1
+    ],
+    [
+     "weakpair: in a weak pair with hypercharge minus a half, outside the copies #78",
+     1
+    ],
+    [
+     "weakpair: in a weak pair with hypercharge minus a half, outside the copies #213",
+     0
+    ],
+    [
+     "weakpair: in a weak pair with hypercharge minus a half, outside the copies #121",
+     0
+    ],
+    [
+     "nu copy 1",
+     0
+    ]
+   ]
+  },
+  "nodes 7,8,closing": {
+   "order in the stack": 4,
+   "six wires": {
+    "a0": "a0",
+    "p0": "p0",
+    "p1": "p4",
+    "p2": "p1",
+    "p3": "p2",
+    "p4": "p3"
+   },
+   "copy k members after one turn (where, name kept?, frame step): count": {
+    "copy 1": {
+     "('copy 4', 'same name', 1)": 16
+    },
+    "copy 2": {
+     "('copy 1', 'same name', 0)": 16
+    },
+    "copy 3": {
+     "('copy 2', 'same name', 0)": 16
+    },
+    "copy 4": {
+     "('copy 3', 'same name', -1)": 16
+    }
+   },
+   "members of copy 1 whose name is kept into a copy": [
+    "d",
+    "d^c",
+    "e",
+    "e^c",
+    "nu",
+    "nu^c",
+    "u",
+    "u^c"
+   ],
+   "u of copy 1, turn by turn [name, frame]": [
+    [
+     "u(first colour) copy 4",
+     1
+    ],
+    [
+     "u(first colour) copy 3",
+     0
+    ],
+    [
+     "u(first colour) copy 2",
+     0
+    ],
+    [
+     "u(first colour) copy 1",
+     0
+    ]
+   ],
+   "nu of copy 1, turn by turn [name, frame]": [
+    [
+     "nu copy 4",
+     1
+    ],
+    [
+     "nu copy 3",
+     0
+    ],
+    [
+     "nu copy 2",
+     0
+    ],
+    [
+     "nu copy 1",
+     0
+    ]
+   ]
+  },
+  "line of six (5,6,7,8,closing)": {
+   "order in the stack": 6,
+   "six wires": {
+    "a0": "p4",
+    "p0": "a0",
+    "p1": "p0",
+    "p2": "p1",
+    "p3": "p2",
+    "p4": "p3"
+   },
+   "copy k members after one turn (where, name kept?, frame step): count": {
+    "copy 1": {
+     "('copy 4', 'other name', 1)": 3,
+     "('copy 4', 'same name', 1)": 2,
+     "('mirror copy 4', 'other name', -1)": 1,
+     "('slab5', 'other name', 0)": 10
+    },
+    "copy 2": {
+     "('coltrip', 'other name', 1)": 3,
+     "('copy 1', 'other name', 0)": 4,
+     "('copy 1', 'same name', 0)": 6,
+     "('nocharge', 'other name', -1)": 1,
+     "('weakpair', 'other name', 1)": 2
+    },
+    "copy 3": {
+     "('coltrip', 'other name', 1)": 3,
+     "('copy 2', 'other name', 0)": 4,
+     "('copy 2', 'same name', 0)": 6,
+     "('nocharge', 'other name', -1)": 1,
+     "('weakpair', 'other name', 1)": 2
+    },
+    "copy 4": {
+     "('coltrip', 'other name', 0)": 3,
+     "('copy 3', 'other name', -1)": 4,
+     "('copy 3', 'same name', -1)": 6,
+     "('nocharge', 'other name', -2)": 1,
+     "('weakpair', 'other name', 0)": 2
+    }
+   },
+   "members of copy 1 whose name is kept into a copy": [
+    "e",
+    "nu"
+   ],
+   "u of copy 1, turn by turn [name, frame]": [
+    [
+     "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, first colour #37",
+     0
+    ],
+    [
+     "leptoquark: one of the twelve that would turn a quark into a lepton #19",
+     0
+    ],
+    [
+     "u(first colour) copy 4",
+     1
+    ],
+    [
+     "u(first colour) copy 3",
+     0
+    ],
+    [
+     "u(first colour) copy 2",
+     0
+    ],
+    [
+     "u(first colour) copy 1",
+     0
+    ]
+   ],
+   "nu of copy 1, turn by turn [name, frame]": [
+    [
+     "nu copy 4",
+     1
+    ],
+    [
+     "weakpair: in a weak pair with hypercharge minus a half, outside the copies #78",
+     1
+    ],
+    [
+     "mirror of e copy 1",
+     1
+    ],
+    [
+     "mirror of e copy 4",
+     0
+    ],
+    [
+     "weakpair: in a weak pair with hypercharge plus a half, outside the copies #122",
+     0
+    ],
+    [
+     "nu copy 1",
+     0
+    ]
+   ]
+  },
+  "nodes 8,closing": {
+   "order in the stack": 3,
+   "six wires": {
+    "a0": "a0",
+    "p0": "p0",
+    "p1": "p1",
+    "p2": "p4",
+    "p3": "p2",
+    "p4": "p3"
+   },
+   "copy k members after one turn (where, name kept?, frame step): count": {
+    "copy 1": {
+     "('copy 1', 'same name', 0)": 16
+    },
+    "copy 2": {
+     "('copy 4', 'same name', 1)": 16
+    },
+    "copy 3": {
+     "('copy 2', 'same name', 0)": 16
+    },
+    "copy 4": {
+     "('copy 3', 'same name', -1)": 16
+    }
+   },
+   "members of copy 1 whose name is kept into a copy": [
+    "d",
+    "d^c",
+    "e",
+    "e^c",
+    "nu",
+    "nu^c",
+    "u",
+    "u^c"
+   ],
+   "u of copy 1, turn by turn [name, frame]": [
+    [
+     "u(first colour) copy 1",
+     0
+    ],
+    [
+     "u(first colour) copy 1",
+     0
+    ],
+    [
+     "u(first colour) copy 1",
+     0
+    ]
+   ],
+   "nu of copy 1, turn by turn [name, frame]": [
+    [
+     "nu copy 1",
+     0
+    ],
+    [
+     "nu copy 1",
+     0
+    ],
+    [
+     "nu copy 1",
+     0
+    ]
+   ]
+  },
+  "nodes 7,8": {
+   "order in the stack": 3,
+   "six wires": {
+    "a0": "a0",
+    "p0": "p0",
+    "p1": "p3",
+    "p2": "p1",
+    "p3": "p2",
+    "p4": "p4"
+   },
+   "copy k members after one turn (where, name kept?, frame step): count": {
+    "copy 1": {
+     "('copy 3', 'same name', 0)": 16
+    },
+    "copy 2": {
+     "('copy 1', 'same name', 0)": 16
+    },
+    "copy 3": {
+     "('copy 2', 'same name', 0)": 16
+    },
+    "copy 4": {
+     "('copy 4', 'same name', 0)": 16
+    }
+   },
+   "members of copy 1 whose name is kept into a copy": [
+    "d",
+    "d^c",
+    "e",
+    "e^c",
+    "nu",
+    "nu^c",
+    "u",
+    "u^c"
+   ],
+   "u of copy 1, turn by turn [name, frame]": [
+    [
+     "u(first colour) copy 3",
+     0
+    ],
+    [
+     "u(first colour) copy 2",
+     0
+    ],
+    [
+     "u(first colour) copy 1",
+     0
+    ]
+   ],
+   "nu of copy 1, turn by turn [name, frame]": [
+    [
+     "nu copy 3",
+     0
+    ],
+    [
+     "nu copy 2",
+     0
+    ],
+    [
+     "nu copy 1",
+     0
+    ]
+   ]
+  }
+ },
+ "3_cut_family": {
+  "cut at node 4": {
+   "storey below turns in": 6,
+   "tail without the closing node goes round in": 5,
+   "together": 30,
+   "tail with the closing node goes round in (stack)": 6,
+   "together (stack)": 6
+  },
+  "cut at node 5": {
+   "storey below turns in": 5,
+   "tail without the closing node goes round in": 4,
+   "together": 20,
+   "tail with the closing node goes round in (stack)": 5,
+   "together (stack)": 5
+  },
+  "cut at node 6": {
+   "storey below turns in": 8,
+   "tail without the closing node goes round in": 3,
+   "together": 24,
+   "tail with the closing node goes round in (stack)": 4,
+   "together (stack)": 8
+  },
+  "cut at node 7": {
+   "storey below turns in": 12,
+   "tail without the closing node goes round in": 2,
+   "together": 12,
+   "tail with the closing node goes round in (stack)": 3,
+   "together (stack)": 12
+  },
+  "cut at node 8": {
+   "storey below turns in": 18,
+   "tail without the closing node goes round in": 1,
+   "together": 18,
+   "tail with the closing node goes round in (stack)": 2,
+   "together (stack)": 18
+  },
+  "least common multiple without the closing node": 360,
+  "least common multiple with the closing node": 360
+ },
+ "3_five_turn_and_three_turn": {
+  "commute": false,
+  "order of five-turn after three-turn": 5,
+  "order of three-turn after five-turn": 5,
+  "three-turn on the six wires": {
+   "a0": "a0",
+   "p0": "p0",
+   "p1": "p3",
+   "p2": "p1",
+   "p3": "p2",
+   "p4": "p4"
+  },
+  "five-turn on the arm wires": {
+   "a0": "p3",
+   "p0": "a0",
+   "p1": "p0",
+   "p2": "p1",
+   "p3": "p2"
+  }
+ },
+ "3_storeys_turns": {
+  "storey 1": {
+   "order": 2,
+   "forces slots (None: not a permutation of them)": {
+    "s0": "s1",
+    "s1": "s0",
+    "s2": "s2",
+    "s3": "s3",
+    "s4": "s4"
+   },
+   "six wires": {
+    "a0": "a0",
+    "p0": "p0",
+    "p1": "p1",
+    "p2": "p2",
+    "p3": "p3",
+    "p4": "p4"
+   },
+   "rings on the 240 (length: count)": {
+    "1": 126,
+    "2": 57
+   },
+   "keeps each copy as a set": {
+    "copy 1": true,
+    "copy 2": true,
+    "copy 3": true,
+    "copy 4": true
+   },
+   "keeps the coefficients on nodes above it": true,
+   "names kept (of 64 copy members)": 32,
+   "charge kept on (of 240)": 240,
+   "first power that keeps the charge of every root": 1
+  },
+  "storey 2": {
+   "order": 2,
+   "forces slots (None: not a permutation of them)": {
+    "s0": "s1",
+    "s1": "s0",
+    "s2": "s2",
+    "s3": "s4",
+    "s4": "s3"
+   },
+   "six wires": {
+    "a0": "a0",
+    "p0": "p0",
+    "p1": "p1",
+    "p2": "p2",
+    "p3": "p3",
+    "p4": "p4"
+   },
+   "rings on the 240 (length: count)": {
+    "1": 60,
+    "2": 90
+   },
+   "keeps each copy as a set": {
+    "copy 1": true,
+    "copy 2": true,
+    "copy 3": true,
+    "copy 4": true
+   },
+   "keeps the coefficients on nodes above it": true,
+   "names kept (of 64 copy members)": 16,
+   "charge kept on (of 240)": 126,
+   "first power that keeps the charge of every root": 2
+  },
+  "storey 3": {
+   "order": 6,
+   "forces slots (None: not a permutation of them)": {
+    "s0": "s2",
+    "s1": "s0",
+    "s2": "s1",
+    "s3": "s4",
+    "s4": "s3"
+   },
+   "six wires": {
+    "a0": "a0",
+    "p0": "p0",
+    "p1": "p1",
+    "p2": "p2",
+    "p3": "p3",
+    "p4": "p4"
+   },
+   "rings on the 240 (length: count)": {
+    "1": 30,
+    "2": 21,
+    "3": 32,
+    "6": 12
+   },
+   "keeps each copy as a set": {
+    "copy 1": true,
+    "copy 2": true,
+    "copy 3": true,
+    "copy 4": true
+   },
+   "keeps the coefficients on nodes above it": true,
+   "names kept (of 64 copy members)": 8,
+   "charge kept on (of 240)": 126,
+   "first power that keeps the charge of every root": 2
+  },
+  "storey 4": {
+   "order": 5,
+   "forces slots (None: not a permutation of them)": {
+    "s0": "s3",
+    "s1": "s0",
+    "s2": "s1",
+    "s3": "s4",
+    "s4": "s2"
+   },
+   "six wires": {
+    "a0": null,
+    "p0": null,
+    "p1": null,
+    "p2": null,
+    "p3": null,
+    "p4": null
+   },
+   "rings on the 240 (length: count)": {
+    "1": 20,
+    "5": 44
+   },
+   "keeps each copy as a set": {
+    "copy 1": true,
+    "copy 2": true,
+    "copy 3": true,
+    "copy 4": true
+   },
+   "keeps the coefficients on nodes above it": true,
+   "names kept (of 64 copy members)": 4,
+   "charge kept on (of 240)": 72,
+   "first power that keeps the charge of every root": 5
+  },
+  "storey 5": {
+   "order": 8,
+   "forces slots (None: not a permutation of them)": {
+    "s0": null,
+    "s1": null,
+    "s2": null,
+    "s3": null,
+    "s4": null
+   },
+   "six wires": {
+    "a0": null,
+    "p0": null,
+    "p1": null,
+    "p2": null,
+    "p3": null,
+    "p4": null
+   },
+   "rings on the 240 (length: count)": {
+    "1": 12,
+    "2": 6,
+    "8": 27
+   },
+   "keeps each copy as a set": {
+    "copy 1": true,
+    "copy 2": true,
+    "copy 3": true,
+    "copy 4": true
+   },
+   "keeps the coefficients on nodes above it": true,
+   "names kept (of 64 copy members)": 0,
+   "charge kept on (of 240)": 42,
+   "first power that keeps the charge of every root": 8
+  },
+  "storey 6": {
+   "order": 12,
+   "forces slots (None: not a permutation of them)": {
+    "s0": null,
+    "s1": null,
+    "s2": null,
+    "s3": null,
+    "s4": null
+   },
+   "six wires": {
+    "a0": null,
+    "p0": null,
+    "p1": null,
+    "p2": null,
+    "p3": null,
+    "p4": null
+   },
+   "rings on the 240 (length: count)": {
+    "1": 6,
+    "3": 6,
+    "12": 18
+   },
+   "keeps each copy as a set": {
+    "copy 1": false,
+    "copy 2": false,
+    "copy 3": false,
+    "copy 4": false
+   },
+   "keeps the coefficients on nodes above it": true,
+   "names kept (of 64 copy members)": 0,
+   "charge kept on (of 240)": 42,
+   "first power that keeps the charge of every root": 12
+  },
+  "storey 7": {
+   "order": 18,
+   "forces slots (None: not a permutation of them)": {
+    "s0": null,
+    "s1": null,
+    "s2": null,
+    "s3": null,
+    "s4": null
+   },
+   "six wires": {
+    "a0": null,
+    "p0": null,
+    "p1": null,
+    "p2": null,
+    "p3": null,
+    "p4": null
+   },
+   "rings on the 240 (length: count)": {
+    "1": 2,
+    "2": 2,
+    "18": 13
+   },
+   "keeps each copy as a set": {
+    "copy 1": false,
+    "copy 2": false,
+    "copy 3": false,
+    "copy 4": false
+   },
+   "keeps the coefficients on nodes above it": true,
+   "names kept (of 64 copy members)": 0,
+   "charge kept on (of 240)": 42,
+   "first power that keeps the charge of every root": 18
+  },
+  "storey 8": {
+   "order": 30,
+   "forces slots (None: not a permutation of them)": {
+    "s0": null,
+    "s1": null,
+    "s2": null,
+    "s3": null,
+    "s4": null
+   },
+   "six wires": {
+    "a0": null,
+    "p0": null,
+    "p1": null,
+    "p2": null,
+    "p3": null,
+    "p4": null
+   },
+   "rings on the 240 (length: count)": {
+    "30": 8
+   },
+   "keeps each copy as a set": {
+    "copy 1": false,
+    "copy 2": false,
+    "copy 3": false,
+    "copy 4": false
+   },
+   "keeps the coefficients on nodes above it": true,
+   "names kept (of 64 copy members)": 0,
+   "charge kept on (of 240)": 42,
+   "first power that keeps the charge of every root": 30
+  }
+ },
+ "4_hub_aim_under_the_nine_turn": {
+  "the hub direction comes back after how many turns": 30,
+  "pairing of hub direction with T": 15,
+  "sum of the hub direction over thirty turns equals 15 T": true,
+  "hub level as it stands at turn k = pairing with hub direction carried k turns forward / backward": [
+   false,
+   true
+  ],
+  "roots with constant hub level along the path": 0,
+  "mean hub level over a day is half the frames a day (240 of 240)": true,
+  "how many of the thirty turns a root stands at hub level nought (turns: roots)": {
+   "0": 50,
+   "3": 20,
+   "4": 120,
+   "6": 50
+  },
+  "cross table: (frames a day, hub level now): roots": {
+   "(-6, -5)": 1,
+   "(-6, -4)": 1,
+   "(-6, -3)": 1,
+   "(-6, -2)": 1,
+   "(-6, -1)": 1,
+   "(-5, -6)": 1,
+   "(-5, -4)": 1,
+   "(-5, -3)": 1,
+   "(-5, -2)": 1,
+   "(-5, -1)": 1,
+   "(-5, 1)": 1,
+   "(-4, -6)": 1,
+   "(-4, -5)": 1,
+   "(-4, -4)": 2,
+   "(-4, -3)": 2,
+   "(-4, -2)": 3,
+   "(-4, -1)": 2,
+   "(-4, 0)": 2,
+   "(-4, 1)": 1,
+   "(-4, 2)": 1,
+   "(-3, -6)": 1,
+   "(-3, -5)": 1,
+   "(-3, -4)": 2,
+   "(-3, -3)": 3,
+   "(-3, -2)": 3,
+   "(-3, -1)": 3,
+   "(-3, 0)": 3,
+   "(-3, 1)": 2,
+   "(-3, 2)": 1,
+   "(-3, 3)": 1,
+   "(-2, -6)": 1,
+   "(-2, -5)": 1,
+   "(-2, -4)": 3,
+   "(-2, -3)": 3,
+   "(-2, -2)": 5,
+   "(-2, -1)": 4,
+   "(-2, 0)": 5,
+   "(-2, 1)": 3,
+   "(-2, 2)": 3,
+   "(-2, 3)": 1,
+   "(-2, 4)": 1,
+   "(-1, -6)": 1,
+   "(-1, -5)": 1,
+   "(-1, -4)": 2,
+   "(-1, -3)": 3,
+   "(-1, -2)": 4,
+   "(-1, -1)": 4,
+   "(-1, 0)": 4,
+   "(-1, 1)": 4,
+   "(-1, 2)": 3,
+   "(-1, 3)": 2,
+   "(-1, 4)": 1,
+   "(-1, 5)": 1,
+   "(0, -4)": 2,
+   "(0, -3)": 3,
+   "(0, -2)": 5,
+   "(0, -1)": 4,
+   "(0, 1)": 4,
+   "(0, 2)": 5,
+   "(0, 3)": 3,
+   "(0, 4)": 2,
+   "(1, -5)": 1,
+   "(1, -4)": 1,
+   "(1, -3)": 2,
+   "(1, -2)": 3,
+   "(1, -1)": 4,
+   "(1, 0)": 4,
+   "(1, 1)": 4,
+   "(1, 2)": 4,
+   "(1, 3)": 3,
+   "(1, 4)": 2,
+   "(1, 5)": 1,
+   "(1, 6)": 1,
+   "(2, -4)": 1,
+   "(2, -3)": 1,
+   "(2, -2)": 3,
+   "(2, -1)": 3,
+   "(2, 0)": 5,
+   "(2, 1)": 4,
+   "(2, 2)": 5,
+   "(2, 3)": 3,
+   "(2, 4)": 3,
+   "(2, 5)": 1,
+   "(2, 6)": 1,
+   "(3, -3)": 1,
+   "(3, -2)": 1,
+   "(3, -1)": 2,
+   "(3, 0)": 3,
+   "(3, 1)": 3,
+   "(3, 2)": 3,
+   "(3, 3)": 3,
+   "(3, 4)": 2,
+   "(3, 5)": 1,
+   "(3, 6)": 1,
+   "(4, -2)": 1,
+   "(4, -1)": 1,
+   "(4, 0)": 2,
+   "(4, 1)": 2,
+   "(4, 2)": 3,
+   "(4, 3)": 2,
+   "(4, 4)": 2,
+   "(4, 5)": 1,
+   "(4, 6)": 1,
+   "(5, -1)": 1,
+   "(5, 1)": 1,
+   "(5, 2)": 1,
+   "(5, 3)": 1,
+   "(5, 4)": 1,
+   "(5, 6)": 1,
+   "(6, 1)": 1,
+   "(6, 2)": 1,
+   "(6, 3)": 1,
+   "(6, 4)": 1,
+   "(6, 5)": 1
+  },
+  "range of hub levels visited, by frames a day": {
+   "-6": [
+    [
+     -5,
+     -1
+    ]
+   ],
+   "-5": [
+    [
+     -6,
+     1
+    ]
+   ],
+   "-4": [
+    [
+     -6,
+     2
+    ]
+   ],
+   "-3": [
+    [
+     -6,
+     3
+    ],
+    [
+     -5,
+     2
+    ]
+   ],
+   "-2": [
+    [
+     -6,
+     4
+    ],
+    [
+     -5,
+     3
+    ]
+   ],
+   "-1": [
+    [
+     -6,
+     5
+    ]
+   ],
+   "0": [
+    [
+     -4,
+     1
+    ],
+    [
+     -4,
+     2
+    ],
+    [
+     -3,
+     2
+    ],
+    [
+     -3,
+     3
+    ],
+    [
+     -2,
+     3
+    ],
+    [
+     -2,
+     4
+    ],
+    [
+     -1,
+     4
+    ]
+   ],
+   "1": [
+    [
+     -5,
+     6
+    ]
+   ],
+   "2": [
+    [
+     -4,
+     6
+    ],
+    [
+     -3,
+     5
+    ]
+   ],
+   "3": [
+    [
+     -3,
+     6
+    ],
+    [
+     -2,
+     5
+    ]
+   ],
+   "4": [
+    [
+     -2,
+     6
+    ]
+   ],
+   "5": [
+    [
+     -1,
+     6
+    ]
+   ],
+   "6": [
+    [
+     1,
+     5
+    ]
+   ]
+  },
+  "hub level sequences of the rings (first root of each ring)": {
+   "f=-6 len 5 from leptoquark: one of the twelve that would turn a quark into a lepton #13": [
+    -1,
+    -2,
+    -3,
+    -4,
+    -5
+   ],
+   "f=6 len 5 from leptoquark: one of the twelve that would turn a quark into a lepton #14": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "f=-5 len 6 from slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, third anticolour #28": [
+    -1,
+    -2,
+    -3,
+    -4,
+    1,
+    -6
+   ],
+   "f=5 len 6 from slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, third colour #31": [
+    1,
+    2,
+    3,
+    4,
+    -1,
+    6
+   ],
+   "f=-4 len 15 from carrier: colour carrier [] #7": [
+    0,
+    -1,
+    -2,
+    -2,
+    -3,
+    -4,
+    1,
+    0,
+    -6,
+    -1,
+    -2,
+    -3,
+    2,
+    -4,
+    -5
+   ],
+   "f=4 len 15 from carrier: colour carrier [] #4": [
+    0,
+    1,
+    2,
+    2,
+    3,
+    4,
+    -1,
+    0,
+    6,
+    1,
+    2,
+    3,
+    -2,
+    4,
+    5
+   ],
+   "f=-3 len 10 from carrier: weak carrier [] #3": [
+    0,
+    -1,
+    -1,
+    -2,
+    -2,
+    -3,
+    2,
+    -4,
+    1,
+    -5
+   ],
+   "f=-3 len 10 from mirror of nu copy 1": [
+    -3,
+    -3,
+    -4,
+    1,
+    0,
+    0,
+    -6,
+    -1,
+    -2,
+    3
+   ],
+   "f=3 len 10 from carrier: weak carrier [] #2": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    -2,
+    4,
+    -1,
+    5
+   ],
+   "f=3 len 10 from mirror of u(first anticolour) copy 1": [
+    -1,
+    0,
+    0,
+    6,
+    1,
+    2,
+    -3,
+    3,
+    3,
+    4
+   ],
+   "f=-2 len 15 from carrier: colour carrier [] #1": [
+    0,
+    -1,
+    -1,
+    -1,
+    -2,
+    -2,
+    3,
+    -3,
+    -3,
+    2,
+    -4,
+    1,
+    1,
+    -5,
+    0
+   ],
+   "f=-2 len 15 from slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,1)_{2/3}, third colour #20": [
+    -2,
+    -2,
+    -2,
+    -3,
+    2,
+    2,
+    -4,
+    -4,
+    1,
+    0,
+    0,
+    0,
+    -6,
+    -1,
+    4
+   ],
+   "f=2 len 15 from carrier: colour carrier [] #0": [
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    -3,
+    3,
+    3,
+    -2,
+    4,
+    -1,
+    -1,
+    5,
+    0
+   ],
+   "f=2 len 15 from slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, first anticolour #22": [
+    -1,
+    0,
+    0,
+    0,
+    6,
+    1,
+    -4,
+    2,
+    2,
+    2,
+    3,
+    -2,
+    -2,
+    4,
+    4
+   ],
+   "f=-1 len 30 from leptoquark: one of the twelve that would turn a quark into a lepton #10": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -2,
+    4,
+    -2,
+    -2,
+    -2,
+    3,
+    -3,
+    3,
+    -3,
+    -3,
+    2,
+    2,
+    -4,
+    2,
+    -4,
+    1,
+    1,
+    1,
+    -5,
+    1,
+    0,
+    0,
+    0,
+    0,
+    -6,
+    5
+   ],
+   "f=1 len 30 from leptoquark: one of the twelve that would turn a quark into a lepton #8": [
+    -1,
+    0,
+    0,
+    0,
+    0,
+    6,
+    -5,
+    1,
+    1,
+    1,
+    1,
+    2,
+    -4,
+    2,
+    2,
+    2,
+    -3,
+    3,
+    -3,
+    3,
+    3,
+    -2,
+    -2,
+    4,
+    -2,
+    4,
+    -1,
+    -1,
+    -1,
+    5
+   ],
+   "f=0 len 5 from slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, second anticolour #25": [
+    -1,
+    -1,
+    -1,
+    -1,
+    4
+   ],
+   "f=0 len 5 from slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour #34": [
+    1,
+    1,
+    1,
+    1,
+    -4
+   ],
+   "f=0 len 5 from mirror of d^c(third colour) copy 1": [
+    -2,
+    -2,
+    -2,
+    3,
+    3
+   ],
+   "f=0 len 5 from d^c(third anticolour) copy 1": [
+    2,
+    2,
+    2,
+    -3,
+    -3
+   ],
+   "f=0 len 3 from mirror of u^c(third colour) copy 2": [
+    -2,
+    -2,
+    4
+   ],
+   "f=0 len 3 from u^c(third anticolour) copy 2": [
+    2,
+    2,
+    -4
+   ],
+   "f=0 len 2 from weakpair: in a weak pair with hypercharge plus a half, outside the copies #153": [
+    -3,
+    3
+   ]
+  },
+  "(hub level as it stands, frame step): roots": {
+   "(-6, -2)": 1,
+   "(-6, -1)": 4,
+   "(-5, -1)": 6,
+   "(-4, -1)": 12,
+   "(-3, -1)": 12,
+   "(-2, -1)": 12,
+   "(-1, -1)": 6,
+   "(0, -1)": 4,
+   "(0, 1)": 4,
+   "(1, 1)": 6,
+   "(2, 1)": 12,
+   "(3, 1)": 12,
+   "(4, 1)": 12,
+   "(5, 1)": 6,
+   "(6, 1)": 4,
+   "(6, 2)": 1
+  },
+  "roots that step a frame (pair with the top root) by where": {
+   "('coltrip', -1)": 12,
+   "('coltrip', 1)": 12,
+   "('copy 3', 1)": 16,
+   "('copy 4', -1)": 16,
+   "('mirror copy 3', -1)": 16,
+   "('mirror copy 4', 1)": 16,
+   "('nocharge', -1)": 4,
+   "('nocharge', -2)": 1,
+   "('nocharge', 1)": 4,
+   "('nocharge', 2)": 1,
+   "('weakpair', -1)": 8,
+   "('weakpair', 1)": 8
+  }
+ },
+ "4_hub_aim_under_the_roofs_own_turn": {
+  "eight mirrors, hub first": {
+   "order": 30,
+   "ring of the hub direction": 30,
+   "T on the round at": [
+    5
+   ],
+   "minus T at": [
+    20
+   ],
+   "corners 0, 10, 20 add to nought": true,
+   "roots at right angles to all three corners": 0,
+   "their names": [],
+   "roots at right angles to the aim at each turn (should be 28)": [
+    28
+   ],
+   "number of turns (of 30) at which a root is at right angles to the aim: roots": {
+    "0": 30,
+    "2": 90,
+    "4": 60,
+    "6": 30,
+    "8": 30
+   },
+   "number of turns at which a root is at level +-6 of the aim: roots": {
+    "0": 210,
+    "10": 30
+   },
+   "roots whose pairing with the aim is the same at every turn": 0,
+   "for the 28 at rest under the day: turns at which each is at right angles to the aim (name: turns)": {
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, second anticolour #25": [
+     5,
+     6,
+     7,
+     8,
+     20,
+     21,
+     22,
+     23
+    ],
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour #34": [
+     5,
+     6,
+     7,
+     8,
+     20,
+     21,
+     22,
+     23
+    ],
+    "mirror of d^c(third colour) copy 1": [
+     5,
+     6,
+     7,
+     20,
+     21,
+     22
+    ],
+    "mirror of d(first anticolour) copy 1": [
+     4,
+     5,
+     6,
+     7,
+     19,
+     20,
+     21,
+     22
+    ],
+    "d(first colour) copy 1": [
+     4,
+     5,
+     6,
+     7,
+     19,
+     20,
+     21,
+     22
+    ],
+    "d^c(third anticolour) copy 1": [
+     5,
+     6,
+     7,
+     20,
+     21,
+     22
+    ],
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #75": [
+     5,
+     6,
+     20,
+     21
+    ],
+    "mirror of u^c(third colour) copy 2": [
+     5,
+     6,
+     20,
+     21
+    ],
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #84": [
+     4,
+     5,
+     6,
+     19,
+     20,
+     21
+    ],
+    "mirror of u(third anticolour) copy 2": [
+     3,
+     4,
+     5,
+     6,
+     18,
+     19,
+     20,
+     21
+    ],
+    "u(third colour) copy 2": [
+     3,
+     4,
+     5,
+     6,
+     18,
+     19,
+     20,
+     21
+    ],
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #113": [
+     4,
+     5,
+     6,
+     19,
+     20,
+     21
+    ],
+    "u^c(third anticolour) copy 2": [
+     5,
+     6,
+     20,
+     21
+    ],
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #122": [
+     5,
+     6,
+     20,
+     21
+    ],
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #137": [
+     5,
+     20
+    ],
+    "u^c(second anticolour) copy 4": [
+     5,
+     20
+    ],
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #153": [
+     5,
+     20
+    ],
+    "nu copy 4": [
+     4,
+     5,
+     19,
+     20
+    ],
+    "mirror of d^c(second colour) copy 3": [
+     4,
+     5,
+     19,
+     20
+    ],
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #171": [
+     3,
+     4,
+     5,
+     18,
+     19,
+     20
+    ],
+    "mirror of d(second anticolour) copy 3": [
+     2,
+     3,
+     4,
+     5,
+     17,
+     18,
+     19,
+     20
+    ],
+    "d(second colour) copy 3": [
+     2,
+     3,
+     4,
+     5,
+     17,
+     18,
+     19,
+     20
+    ],
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #194": [
+     3,
+     4,
+     5,
+     18,
+     19,
+     20
+    ],
+    "d^c(second anticolour) copy 3": [
+     4,
+     5,
+     19,
+     20
+    ],
+    "mirror of nu copy 4": [
+     4,
+     5,
+     19,
+     20
+    ],
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #212": [
+     5,
+     20
+    ],
+    "mirror of u^c(second colour) copy 4": [
+     5,
+     20
+    ],
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #228": [
+     5,
+     20
+    ]
+   }
+  },
+  "eight mirrors, hub last": {
+   "order": 30,
+   "ring of the hub direction": 30,
+   "T on the round at": [
+    25
+   ],
+   "minus T at": [
+    10
+   ],
+   "corners 0, 10, 20 add to nought": true,
+   "roots at right angles to all three corners": 0,
+   "their names": [],
+   "roots at right angles to the aim at each turn (should be 28)": [
+    28
+   ],
+   "number of turns (of 30) at which a root is at right angles to the aim: roots": {
+    "0": 30,
+    "2": 90,
+    "4": 60,
+    "6": 30,
+    "8": 30
+   },
+   "number of turns at which a root is at level +-6 of the aim: roots": {
+    "0": 210,
+    "10": 30
+   },
+   "roots whose pairing with the aim is the same at every turn": 0,
+   "for the 28 at rest under the day: turns at which each is at right angles to the aim (name: turns)": {
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3bar,2)_{-1/6}, second anticolour #25": [
+     7,
+     8,
+     9,
+     10,
+     22,
+     23,
+     24,
+     25
+    ],
+    "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, second colour #34": [
+     7,
+     8,
+     9,
+     10,
+     22,
+     23,
+     24,
+     25
+    ],
+    "mirror of d^c(third colour) copy 1": [
+     8,
+     9,
+     10,
+     23,
+     24,
+     25
+    ],
+    "mirror of d(first anticolour) copy 1": [
+     8,
+     9,
+     10,
+     11,
+     23,
+     24,
+     25,
+     26
+    ],
+    "d(first colour) copy 1": [
+     8,
+     9,
+     10,
+     11,
+     23,
+     24,
+     25,
+     26
+    ],
+    "d^c(third anticolour) copy 1": [
+     8,
+     9,
+     10,
+     23,
+     24,
+     25
+    ],
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #75": [
+     9,
+     10,
+     24,
+     25
+    ],
+    "mirror of u^c(third colour) copy 2": [
+     9,
+     10,
+     24,
+     25
+    ],
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #84": [
+     9,
+     10,
+     11,
+     24,
+     25,
+     26
+    ],
+    "mirror of u(third anticolour) copy 2": [
+     9,
+     10,
+     11,
+     12,
+     24,
+     25,
+     26,
+     27
+    ],
+    "u(third colour) copy 2": [
+     9,
+     10,
+     11,
+     12,
+     24,
+     25,
+     26,
+     27
+    ],
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #113": [
+     9,
+     10,
+     11,
+     24,
+     25,
+     26
+    ],
+    "u^c(third anticolour) copy 2": [
+     9,
+     10,
+     24,
+     25
+    ],
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #122": [
+     9,
+     10,
+     24,
+     25
+    ],
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #137": [
+     10,
+     25
+    ],
+    "u^c(second anticolour) copy 4": [
+     10,
+     25
+    ],
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #153": [
+     10,
+     25
+    ],
+    "nu copy 4": [
+     10,
+     11,
+     25,
+     26
+    ],
+    "mirror of d^c(second colour) copy 3": [
+     10,
+     11,
+     25,
+     26
+    ],
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #171": [
+     10,
+     11,
+     12,
+     25,
+     26,
+     27
+    ],
+    "mirror of d(second anticolour) copy 3": [
+     10,
+     11,
+     12,
+     13,
+     25,
+     26,
+     27,
+     28
+    ],
+    "d(second colour) copy 3": [
+     10,
+     11,
+     12,
+     13,
+     25,
+     26,
+     27,
+     28
+    ],
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #194": [
+     10,
+     11,
+     12,
+     25,
+     26,
+     27
+    ],
+    "d^c(second anticolour) copy 3": [
+     10,
+     11,
+     25,
+     26
+    ],
+    "mirror of nu copy 4": [
+     10,
+     11,
+     25,
+     26
+    ],
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #212": [
+     10,
+     25
+    ],
+    "mirror of u^c(second colour) copy 4": [
+     10,
+     25
+    ],
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #228": [
+     10,
+     25
+    ]
+   }
+  }
+ },
+ "5_ladders": {
+  "room roots": 20,
+  "earlier place to later place": 10,
+  "room ladder (2,1,0,-1,-2) is half their sum": true,
+  "or minus half their sum": false,
+  "colour ladder (-2,0,2) is minus the sum of node 1, node 3 and their sum": true,
+  "T less the two ladders is minus the charge direction": true
+ },
+ "6_added_checks": {
+  "the roots that reach level +-6 of the aim (roof own turn) are exactly the thirty hop roots": true,
+  "the thirty hop roots are one ring of the roof own turn through the top root": true,
+  "rings of the nine-turn with no frame step at any turn": 0,
+  "roots that step forward stand at hub level >= 0, back at <= 0": true,
+  "copy 1 after one turn: name -> name": {
+   "d first colour": [
+    "u(third colour) copy 2",
+    0
+   ],
+   "d second colour": [
+    "u^c(second anticolour) copy 2",
+    0
+   ],
+   "d third colour": [
+    "u^c(first anticolour) copy 2",
+    0
+   ],
+   "d^c first anticolour": [
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #118",
+    0
+   ],
+   "d^c second anticolour": [
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #108",
+    0
+   ],
+   "d^c third anticolour": [
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #113",
+    0
+   ],
+   "e ": [
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, third colour #123",
+    0
+   ],
+   "e^c ": [
+    "nu^c copy 2",
+    0
+   ],
+   "nu ": [
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #119",
+    0
+   ],
+   "nu^c ": [
+    "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (1, 1, 0)) #99",
+    0
+   ],
+   "u first colour": [
+    "e^c copy 2",
+    0
+   ],
+   "u second colour": [
+    "d(first colour) copy 2",
+    0
+   ],
+   "u third colour": [
+    "d(second colour) copy 2",
+    0
+   ],
+   "u^c first anticolour": [
+    "e copy 2",
+    0
+   ],
+   "u^c second anticolour": [
+    "d^c(first anticolour) copy 2",
+    0
+   ],
+   "u^c third anticolour": [
+    "d^c(second anticolour) copy 2",
+    0
+   ]
+  },
+  "copy 3 after one turn: name -> [name, frame]": {
+   "d first colour": [
+    "u(third colour) copy 4",
+    1
+   ],
+   "d second colour": [
+    "u^c(second anticolour) copy 4",
+    1
+   ],
+   "d third colour": [
+    "u^c(first anticolour) copy 4",
+    1
+   ],
+   "d^c first anticolour": [
+    "weakpair: in a weak pair with hypercharge minus a half, outside the copies #150",
+    1
+   ],
+   "d^c second anticolour": [
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #137",
+    1
+   ],
+   "d^c third anticolour": [
+    "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, second anticolour #143",
+    1
+   ],
+   "e ": [
+    "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, third colour #161",
+    1
+   ],
+   "e^c ": [
+    "nu^c copy 4",
+    1
+   ],
+   "nu ": [
+    "weakpair: in a weak pair with hypercharge plus a half, outside the copies #152",
+    1
+   ],
+   "nu^c ": [
+    "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 0, 0) onto (-3, -2, -1)) #128",
+    1
+   ],
+   "u first colour": [
+    "e^c copy 4",
+    1
+   ],
+   "u second colour": [
+    "d(first colour) copy 4",
+    1
+   ],
+   "u third colour": [
+    "d(second colour) copy 4",
+    1
+   ],
+   "u^c first anticolour": [
+    "e copy 4",
+    1
+   ],
+   "u^c second anticolour": [
+    "d^c(first anticolour) copy 4",
+    1
+   ],
+   "u^c third anticolour": [
+    "d^c(second anticolour) copy 4",
+    1
+   ]
+  },
+  "copy 1 after fifteen turns: name -> [name, frame]": {
+   "d first colour": [
+    "d(first colour) copy 1",
+    0
+   ],
+   "d second colour": [
+    "d(second colour) copy 1",
+    1
+   ],
+   "d third colour": [
+    "d(third colour) copy 1",
+    2
+   ],
+   "d^c first anticolour": [
+    "d^c(first anticolour) copy 1",
+    2
+   ],
+   "d^c second anticolour": [
+    "d^c(second anticolour) copy 1",
+    1
+   ],
+   "d^c third anticolour": [
+    "d^c(third anticolour) copy 1",
+    0
+   ],
+   "e ": [
+    "e copy 1",
+    3
+   ],
+   "e^c ": [
+    "e^c copy 1",
+    -1
+   ],
+   "nu ": [
+    "mirror of nu^c copy 3",
+    2
+   ],
+   "nu^c ": [
+    "mirror of nu copy 3",
+    0
+   ],
+   "u first colour": [
+    "mirror of u^c(first colour) copy 3",
+    -1
+   ],
+   "u second colour": [
+    "mirror of u^c(second colour) copy 3",
+    0
+   ],
+   "u third colour": [
+    "mirror of u^c(third colour) copy 3",
+    1
+   ],
+   "u^c first anticolour": [
+    "mirror of u(first anticolour) copy 3",
+    3
+   ],
+   "u^c second anticolour": [
+    "mirror of u(second anticolour) copy 3",
+    2
+   ],
+   "u^c third anticolour": [
+    "mirror of u(third anticolour) copy 3",
+    1
+   ]
+  },
+  "copy k after one turn stands where": {
+   "copy 1": {
+    "coltrip": 3,
+    "copy 2": 10,
+    "nocharge": 1,
+    "weakpair": 2
+   },
+   "copy 2": {
+    "coltrip": 3,
+    "copy 3": 10,
+    "nocharge": 1,
+    "weakpair": 2
+   },
+   "copy 3": {
+    "coltrip": 3,
+    "copy 4": 10,
+    "nocharge": 1,
+    "weakpair": 2
+   },
+   "copy 4": {
+    "carriers": 3,
+    "copy 1": 5,
+    "leptoquark": 3,
+    "mirror copy 1": 1,
+    "slab5": 4
+   }
+  },
+  "storey 1 turn leaves fixed": {
+   "count": 126,
+   "six-wire labels": "more than the line"
+  },
+  "storey 2 turn leaves fixed": {
+   "count": 60,
+   "six-wire labels": "more than the line"
+  },
+  "storey 3 turn leaves fixed": {
+   "count": 30,
+   "six-wire labels": {
+    "('from-to', ('a0', 'p0'))": 1,
+    "('from-to', ('p0', 'a0'))": 1,
+    "('from-to', ('a0', 'p1'))": 1,
+    "('from-to', ('p0', 'p1'))": 1,
+    "('from-to', ('p1', 'p0'))": 1,
+    "('from-to', ('p1', 'a0'))": 1,
+    "('from-to', ('a0', 'p2'))": 1,
+    "('from-to', ('p0', 'p2'))": 1,
+    "('from-to', ('p1', 'p2'))": 1,
+    "('from-to', ('p2', 'p1'))": 1,
+    "('from-to', ('p2', 'p0'))": 1,
+    "('from-to', ('p2', 'a0'))": 1,
+    "('from-to', ('p4', 'p3'))": 1,
+    "('from-to', ('p4', 'p2'))": 1,
+    "('from-to', ('p4', 'p1'))": 1,
+    "('from-to', ('p4', 'p0'))": 1,
+    "('from-to', ('p4', 'a0'))": 1,
+    "('from-to', ('a0', 'p3'))": 1,
+    "('from-to', ('p0', 'p3'))": 1,
+    "('from-to', ('p1', 'p3'))": 1,
+    "('from-to', ('p2', 'p3'))": 1,
+    "('from-to', ('p3', 'p2'))": 1,
+    "('from-to', ('p3', 'p1'))": 1,
+    "('from-to', ('p3', 'p0'))": 1,
+    "('from-to', ('p3', 'a0'))": 1,
+    "('from-to', ('a0', 'p4'))": 1,
+    "('from-to', ('p0', 'p4'))": 1,
+    "('from-to', ('p1', 'p4'))": 1,
+    "('from-to', ('p2', 'p4'))": 1,
+    "('from-to', ('p3', 'p4'))": 1
+   }
+  },
+  "storey 4 turn leaves fixed": {
+   "count": 20,
+   "six-wire labels": {
+    "('from-to', ('p0', 'p1'))": 1,
+    "('from-to', ('p1', 'p0'))": 1,
+    "('from-to', ('p0', 'p2'))": 1,
+    "('from-to', ('p1', 'p2'))": 1,
+    "('from-to', ('p2', 'p1'))": 1,
+    "('from-to', ('p2', 'p0'))": 1,
+    "('from-to', ('p4', 'p3'))": 1,
+    "('from-to', ('p4', 'p2'))": 1,
+    "('from-to', ('p4', 'p1'))": 1,
+    "('from-to', ('p4', 'p0'))": 1,
+    "('from-to', ('p0', 'p3'))": 1,
+    "('from-to', ('p1', 'p3'))": 1,
+    "('from-to', ('p2', 'p3'))": 1,
+    "('from-to', ('p3', 'p2'))": 1,
+    "('from-to', ('p3', 'p1'))": 1,
+    "('from-to', ('p3', 'p0'))": 1,
+    "('from-to', ('p0', 'p4'))": 1,
+    "('from-to', ('p1', 'p4'))": 1,
+    "('from-to', ('p2', 'p4'))": 1,
+    "('from-to', ('p3', 'p4'))": 1
+   }
+  },
+  "storey 5 turn leaves fixed": {
+   "count": 12,
+   "six-wire labels": {
+    "('from-to', ('p1', 'p2'))": 1,
+    "('from-to', ('p2', 'p1'))": 1,
+    "('from-to', ('p4', 'p3'))": 1,
+    "('from-to', ('p4', 'p2'))": 1,
+    "('from-to', ('p4', 'p1'))": 1,
+    "('from-to', ('p1', 'p3'))": 1,
+    "('from-to', ('p2', 'p3'))": 1,
+    "('from-to', ('p3', 'p2'))": 1,
+    "('from-to', ('p3', 'p1'))": 1,
+    "('from-to', ('p1', 'p4'))": 1,
+    "('from-to', ('p2', 'p4'))": 1,
+    "('from-to', ('p3', 'p4'))": 1
+   }
+  },
+  "storey 6 turn leaves fixed": {
+   "count": 6,
+   "six-wire labels": {
+    "('from-to', ('p4', 'p3'))": 1,
+    "('from-to', ('p4', 'p2'))": 1,
+    "('from-to', ('p2', 'p3'))": 1,
+    "('from-to', ('p3', 'p2'))": 1,
+    "('from-to', ('p2', 'p4'))": 1,
+    "('from-to', ('p3', 'p4'))": 1
+   }
+  },
+  "storey 7 turn leaves fixed": {
+   "count": 2,
+   "six-wire labels": {
+    "('from-to', ('p4', 'p3'))": 1,
+    "('from-to', ('p3', 'p4'))": 1
+   }
+  },
+  "6 turns of the nine leave fixed (E8 part)": {
+   "count": 20,
+   "by frames a day": {
+    "-5": 6,
+    "0": 8,
+    "5": 6
+   }
+  },
+  "10 turns of the nine leave fixed (E8 part)": {
+   "count": 72,
+   "by frames a day": {
+    "-6": 5,
+    "-3": 20,
+    "0": 22,
+    "3": 20,
+    "6": 5
+   }
+  },
+  "15 turns of the nine leave fixed (E8 part)": {
+   "count": 126,
+   "by frames a day": {
+    "-6": 5,
+    "-4": 15,
+    "-2": 30,
+    "0": 26,
+    "2": 30,
+    "4": 15,
+    "6": 5
+   }
+  },
+  "the origin after k turns, k = 0..30 (node coefficients)": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    1
+   ],
+   [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    2,
+    1
+   ],
+   [
+    2,
+    3,
+    4,
+    6,
+    5,
+    3,
+    2,
+    1
+   ],
+   [
+    2,
+    3,
+    4,
+    6,
+    4,
+    3,
+    2,
+    1
+   ],
+   [
+    1,
+    2,
+    3,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   [
+    3,
+    5,
+    6,
+    10,
+    8,
+    6,
+    4,
+    2
+   ],
+   [
+    3,
+    4,
+    6,
+    9,
+    7,
+    5,
+    3,
+    1
+   ],
+   [
+    2,
+    4,
+    5,
+    8,
+    6,
+    4,
+    2,
+    1
+   ],
+   [
+    2,
+    3,
+    4,
+    7,
+    5,
+    3,
+    2,
+    1
+   ],
+   [
+    3,
+    5,
+    7,
+    11,
+    8,
+    6,
+    4,
+    2
+   ],
+   [
+    2,
+    4,
+    5,
+    9,
+    7,
+    5,
+    3,
+    1
+   ],
+   [
+    4,
+    6,
+    8,
+    13,
+    10,
+    7,
+    4,
+    2
+   ],
+   [
+    3,
+    5,
+    7,
+    11,
+    8,
+    5,
+    3,
+    1
+   ],
+   [
+    2,
+    4,
+    5,
+    9,
+    6,
+    4,
+    2,
+    1
+   ],
+   [
+    3,
+    5,
+    7,
+    12,
+    9,
+    6,
+    4,
+    2
+   ],
+   [
+    4,
+    7,
+    9,
+    15,
+    11,
+    8,
+    5,
+    2
+   ],
+   [
+    3,
+    5,
+    7,
+    12,
+    9,
+    6,
+    3,
+    1
+   ],
+   [
+    4,
+    7,
+    9,
+    15,
+    11,
+    7,
+    4,
+    2
+   ],
+   [
+    3,
+    5,
+    7,
+    12,
+    8,
+    5,
+    3,
+    1
+   ],
+   [
+    3,
+    6,
+    8,
+    14,
+    10,
+    7,
+    4,
+    2
+   ],
+   [
+    4,
+    7,
+    9,
+    16,
+    12,
+    8,
+    5,
+    2
+   ],
+   [
+    5,
+    8,
+    11,
+    18,
+    13,
+    9,
+    5,
+    2
+   ],
+   [
+    3,
+    6,
+    8,
+    14,
+    10,
+    6,
+    3,
+    1
+   ],
+   [
+    4,
+    7,
+    9,
+    16,
+    11,
+    7,
+    4,
+    2
+   ],
+   [
+    4,
+    7,
+    10,
+    17,
+    12,
+    8,
+    5,
+    2
+   ],
+   [
+    4,
+    8,
+    10,
+    18,
+    13,
+    9,
+    5,
+    2
+   ],
+   [
+    5,
+    8,
+    11,
+    19,
+    14,
+    9,
+    5,
+    2
+   ],
+   [
+    5,
+    9,
+    12,
+    20,
+    14,
+    9,
+    5,
+    2
+   ],
+   [
+    3,
+    6,
+    8,
+    15,
+    10,
+    6,
+    3,
+    1
+   ]
+  ],
+  "each step of the origin is a root (the top root carried round)": true,
+  "the thirty steps of the origin by name": [
+   "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((-3, -2, -1) onto (1, 1, 1)) #239",
+   "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 1) onto (1, 1, 0)) #182",
+   "nocharge: no charge under colour, weak or hypercharge; one of the twelve that carry one copy onto another ((1, 1, 0) onto (1, 0, 0)) #98",
+   "mirror of nu^c copy 1",
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (1,1)_{-1} #29",
+   "leptoquark: one of the twelve that would turn a quark into a lepton #8",
+   "mirror of d(second anticolour) copy 4",
+   "mirror of u(third anticolour) copy 3",
+   "mirror of d(first anticolour) copy 2",
+   "mirror of u(second anticolour) copy 1",
+   "mirror of d^c(second colour) copy 4",
+   "mirror of u^c(third colour) copy 3",
+   "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, first colour #227",
+   "coltrip: in a colour triplet with weak singlet and hypercharge minus a third, outside the copies, second colour #166",
+   "mirror of d^c(third colour) copy 2",
+   "weakpair: in a weak pair with hypercharge plus a half, outside the copies #209",
+   "weakpair: in a weak pair with hypercharge minus a half, outside the copies #121",
+   "weakpair: in a weak pair with hypercharge plus a half, outside the copies #152",
+   "nu copy 3",
+   "weakpair: in a weak pair with hypercharge minus a half, outside the copies #151",
+   "coltrip: in a colour anti-triplet with weak singlet and hypercharge a third, outside the copies, first anticolour #193",
+   "d^c(second anticolour) copy 2",
+   "u^c(third anticolour) copy 1",
+   "d^c(first anticolour) copy 4",
+   "u^c(second anticolour) copy 3",
+   "d(second colour) copy 2",
+   "u(third colour) copy 1",
+   "slab5: in a matter-like set of slab 5 that belongs to no copy: shape (3,2)_{1/6}, first colour #36",
+   "leptoquark: one of the twelve that would turn a quark into a lepton #17",
+   "d(third colour) copy 4"
+  ],
+  "the origin after thirty turns is T": true,
+  "square of the origin position after k turns": [
+   0,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   4,
+   4,
+   4,
+   4,
+   6,
+   6,
+   8,
+   8,
+   8,
+   10,
+   12,
+   12,
+   14,
+   14,
+   16,
+   18,
+   20,
+   20,
+   22,
+   24,
+   26,
+   28,
+   30,
+   30
+  ]
+ },
+ "7_added_names": {
+  "roots never at right angles to the aim (roof own turn) are the thirty hop roots": true,
+  "turns at right angles to the aim, by ring of the roof own turn (ring of first root: count for its roots)": [
+   [
+    [
+     0
+    ],
+    1
+   ],
+   [
+    [
+     2
+    ],
+    3
+   ],
+   [
+    [
+     4
+    ],
+    2
+   ],
+   [
+    [
+     6
+    ],
+    1
+   ],
+   [
+    [
+     8
+    ],
+    1
+   ]
+  ],
+  "nine-turn: turns at hub level nought, by frames a day (f: {turns: roots})": {
+   "-6": {
+    "0": 5
+   },
+   "-5": {
+    "0": 6
+   },
+   "-4": {
+    "4": 15
+   },
+   "-3": {
+    "3": 10,
+    "6": 10
+   },
+   "-2": {
+    "4": 15,
+    "6": 15
+   },
+   "-1": {
+    "4": 30
+   },
+   "0": {
+    "0": 28
+   },
+   "1": {
+    "4": 30
+   },
+   "2": {
+    "4": 15,
+    "6": 15
+   },
+   "3": {
+    "3": 10,
+    "6": 10
+   },
+   "4": {
+    "4": 15
+   },
+   "5": {
+    "0": 6
+   },
+   "6": {
+    "0": 5
+   }
+  }
+ }
+}

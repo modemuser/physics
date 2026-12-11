@@ -1,0 +1,81 @@
+[
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2172
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "open_class": "lead",
+  "see": [
+   "CRY-1885",
+   "CRY-1910",
+   "CRY-1613",
+   "CRY-1705",
+   "CRY-1631",
+   "CRY-1867",
+   "CRY-1873"
+  ],
+  "title": "What can leave a nucleus with its counts unchanged: of E8's 240 roots only the 20 movers are neutral, colourless and blind to (A, N - Z); the six others with product 0 are the gluons; the direction of Q lies in the plane of (A, N - Z); a mover's frame at E12 is on no single link, so it is not light",
+  "statement": "Computed, exact (run 2172, a subagent's run; core/; tick's-frame labels of CRY-1885; standard order only; 24 assertions in the run). With s5 the sum of the five places and c the changer: Y = <x, s5>/6, T3 = <x, c>/2, Q = <x, s5/6 + c/2> on all 240 roots, so for a cluster A = <S, s5>/3, N - Z = -<S, c>, Q(S) = Z. STRUCTURE. (1) Exactly 26 roots have product 0 with s5 and c: the 20 movers (colour 1, Y = T3 = Q = 0, day sum 0) and the six gluons (colour 8), which are the movers among the three added places, the same six for both eights. On eight places grade 0 is exactly the 56 movers = 20 + 6 gluons + 30 quark doublets; with product 0 with c, the same 26. All neutral colourless roots: 40 = 20 movers + 10 neutron + 10 neutrino roots. (2) The direction of Q (a Cartan direction, weight 0, squared length 4/3) lies in the plane of s5 and c, to which every mover is perpendicular. (3) A mover h_i - h_j has the day g(h_i) - g(h_j): -1 on the ticks of place i, +1 on those of place j, empty on 18; no steady and no period-2 part; the tick carries movers in four rings of five. (4) At E12 (core.frame) only 2 of the 20 movers have the zero frame; own time 0, +-2, +-6, +-8; m^2 = 22 (8), 40 (4), 0 (2), -2 (4), -8 (2); none null and not zero, none on one link; no root of E8 has its frame on one link. Of the 608 ordered pairs of roots whose frames differ on one link (c = +-4) none joins two nucleon roots of one kind; 10 pairs of movers do (all with product -1): two nucleon roots changing slot together can shed one link's frame, one moved twice cannot. READING, not shown: that a gamma is a mover let go. It holds for the charges only; the mover is not the direction of Q and not one link's frame. NOT shown: any energy; the same in the other order of the reflections (frames at E12 change with the order, CRY-1911).",
+  "open": "Which of two readings the structure takes: the gamma as the Cartan direction of Q with the mover as the transition, or the gamma as one link's frame shed by two slot changes together (the 10 pairs of movers). The 10 pairs are for the standard order and core.frame's turn of four only. Replaces the by-hand note 'Gamma as a mover' of notes/DECK-PLAN.md, whose six unnamed roots are the gluons."
+ },
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2172
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "open_class": "lead",
+  "see": [
+   "CRY-1910",
+   "CRY-1899",
+   "CRY-1872",
+   "CRY-1873",
+   "CRY-1898",
+   "CRY-1905"
+  ],
+  "title": "Clusters of nucleon roots joined by movers: every (Z, N) with A <= 8 on five places is one connected graph, a mover changes |S|^2 by 2<S - a, m> (the day's count by six times that), giving 3, 4, 6, 8, 10, 11, 12 evenly spaced levels for deuteron to beryllium-8; the closed four is in the second level",
+  "statement": "Computed, exact (run 2172; tick's-frame labels; clusters = sets of distinct proton and neutron roots on the five places, A <= 8). A mover step replaces a member a by a + m, <a, m> = -1: a root of the same kind whose slot shares one place (6 a root). STRUCTURE. |S|^2 = 2A + 2(exchange pairs - links); a step changes |S|^2 by 2<S - a, m>, even, at most 2(A - 1) in size (0, +-2, .., +-10 met), and sum G^2 of CRY-1910 by six times that. Every graph is connected. Levels {|S|^2: sets}: deuteron {2: 30, 4: 60, 6: 10}; triton and helium-3 {4: 90, 6: 210, 8: 90, 10: 60}; helium-4 {6: 480, 8: 585, 10: 600, 12: 150, 14: 180, 16: 30}; (2,3) eight levels 8 to 22; lithium-6 ten, 12 to 30; lithium-7 eleven, 16 to 38 without 36; beryllium-8 twelve, 20 to 40 and 48. The 30 linked deuterons are the lowest level and no mover lowers them. The 30 closed fours are exactly the fours with no product +-1 (CRY-1899) but have |S|^2 = 8, the second level, with 555 other fours; from each, 8 of the 24 steps lower |S|^2 to 6 and 16 raise it to 10. Under the movers' sl(5) the ten slots are Lambda^3(5) and the sets of Z and N roots the weights of Lambda^Z(10) x Lambda^N(10): d = 5 + 45 + 50, helium-4 = 10 + 15 + 35 + 2x40 + 2x175 + 210 + 315 + 450 + 560; no singlet for any A <= 8. GUIDE, from memory: measured, the deuteron, triton and helium-3 have no bound second state and helium-4's first is at 20.2 MeV; the ladder gives second states to all and no gap at the closed four. NOT shown: any energy or what 'bound' is; excited levels are not in the repo.",
+  "open": "A ladder that keeps the linked deuteron and the closed four alone at the bottom needs a quantity that is not a function of the summed root (as CRY-1910 found for sizes). The test table is the adopted levels (ENSDF or IAEA levels), not in the repo: the number of levels below the first particle threshold for A <= 8."
+ },
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2172
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "open_class": "lead",
+  "see": [
+   "CRY-1868",
+   "CRY-1883",
+   "CRY-1887",
+   "CRY-1867",
+   "CRY-1870",
+   "CRY-1809"
+  ],
+  "title": "Spin and parity are not given by the places: under the so(3) of the older places a layer of the closure series is twice J = 0, twice J = (n-2)/2 and twice J = n-3, n-5, ..; with one spin 1/2 put in, the triples are the textbook's normal-parity levels and 2n its one level of the other parity",
+  "statement": "Computed, exact, on the roots of one eight (run 2172; CRY-1887's names with pixel 0 the origin; m = <root, rho> for rho half the sum of the movers among the older places, the principal so(3) of their sl(n-1)). STRUCTURE. Layer n of n(n^2+5)/3 is 2[1 + (n-1) + C(n-1,2)] roots: named by the new place alone, 2 x (J = 0); with one older place, 2 x (J = (n-2)/2); with two older places, 2 x (J = n-3, n-5, ..) = 2 x Lambda^2(spin (n-2)/2). J is whole on the triples; the 2 is a root and its opposite; the 2n roots named by one or two places are not one multiplet. On the five places a nucleon root is J = 3 + 1 under the principal so(3) and other contents under other so(3) (half-whole only for some); which so(3) is space's is not given. Grade mod 2, the day sum mod 2 and S_e mod 2 do not alternate with n: no exact sign for parity found. The adjoint of the places' sl(5) is J = 1 + 2 + 3 + 4: a mover is not one multipole. GUIDE (textbook level order from memory): for n = 1..8 the triples' J tensored with one spin 1/2 give exactly the j of the shell's normal-parity levels (n = 6: 7/2, 5/2, 3/2, 1/2) and 2n = 2j + 1 of its one other level (4, 6, 8, 10, 12, 14, 16 for 1p3/2 to 1j15/2). Published relative, from memory, not opened: the pseudo-spin scheme (Arima, Harvey and Shimizu 1969; Hecht and Adler 1969). Measured (registry/data/iaea_ground_states.csv): all 850 even-even nuclei with jp given are 0+ (one tentative); of 33 odd nuclei one nucleon from a doubly closed one, with the doublet, the parity rule and the filling order imported, 18 of 22 where one value is allowed (misses Tl-207, Pb-207, Sn-131, He-9). NOT shown: a definite J or parity for any nucleus from the structure; that the pair root and opposite is a spin doublet; an order of the places.",
+  "open": "Missing for a definite J and parity: which so(3) inside the place algebra is the rotation of space; a doublet in place of root and opposite; an order of the eight places (the nine pixels are alike, CRY-1887). The pseudo-spin papers are to be opened before this is called new."
+ }
+]

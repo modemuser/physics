@@ -1,0 +1,4 @@
+import Physics.Attach.Batch27.TheSlopeIntoTheMetric
+
+#print axioms Physics.Attach.Batch27.TheSlopeIntoTheMetric.gFromSlope_eq_gShares4_near
+#print axioms Physics.Attach.Batch27.TheSlopeIntoTheMetric.radial_harmonic_slope_gives_vacuum_einstein

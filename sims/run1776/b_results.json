@@ -1,0 +1,392 @@
+{
+ "check_x0": 2.220446049250313e-16,
+ "B0_G1_vs_G2": {
+  "G1": {
+   "|[Q,U]|": 0.0,
+   "|{Q,U}|": 1.5000000000000002,
+   "spectrum moves with x (one tick)": 0.5307805490330636,
+   "spectrum moves with x (two ticks)": 0.7297791520389733
+  },
+  "G2": {
+   "|[Q,U]|": 1.5000000000000004,
+   "|{Q,U}|": 0.0,
+   "spectrum moves with x (one tick)": 1.0235750533041806e-15,
+   "spectrum moves with x (two ticks)": 6.661338147750939e-16
+  },
+  "G1_block_minus_e_at_x_vs_block_e_at_minus_x": 0.0,
+  "G1_offdiagonal_label_blocks": 0.0
+ },
+ "B1_intertwiners": [
+  {
+   "from": "L(k+, x)",
+   "to": "L(k, +x)",
+   "antilinear": false,
+   "dim": 1,
+   "unitary_intertwiner_err": 1.063824102930785e-15
+  },
+  {
+   "from": "L(k+, x)",
+   "to": "L(k, -x)",
+   "antilinear": false,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "L(k-, x)",
+   "to": "L(k, +x)",
+   "antilinear": false,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "L(k-, x)",
+   "to": "L(k, -x)",
+   "antilinear": false,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "L(k+, x)",
+   "to": "L(k, +x)",
+   "antilinear": true,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "L(k+, x)",
+   "to": "L(k, -x)",
+   "antilinear": true,
+   "dim": 1,
+   "unitary_intertwiner_err": 9.536625545696246e-16
+  },
+  {
+   "from": "L(k-, x)",
+   "to": "L(k, +x)",
+   "antilinear": true,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "L(k-, x)",
+   "to": "L(k, -x)",
+   "antilinear": true,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "L(k+, x)",
+   "to": "R(k, +x)",
+   "antilinear": false,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "L(k+, x)",
+   "to": "R(k, -x)",
+   "antilinear": false,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "L(k-, x)",
+   "to": "R(k, +x)",
+   "antilinear": false,
+   "dim": 1,
+   "unitary_intertwiner_err": 1.3705369428888169e-15
+  },
+  {
+   "from": "L(k-, x)",
+   "to": "R(k, -x)",
+   "antilinear": false,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "L(k+, x)",
+   "to": "R(k, +x)",
+   "antilinear": true,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "L(k+, x)",
+   "to": "R(k, -x)",
+   "antilinear": true,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "L(k-, x)",
+   "to": "R(k, +x)",
+   "antilinear": true,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "L(k-, x)",
+   "to": "R(k, -x)",
+   "antilinear": true,
+   "dim": 1,
+   "unitary_intertwiner_err": 1.3877787807814457e-15
+  },
+  {
+   "from": "R(k+, x)",
+   "to": "L(k, +x)",
+   "antilinear": false,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "R(k+, x)",
+   "to": "L(k, -x)",
+   "antilinear": false,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "R(k-, x)",
+   "to": "L(k, +x)",
+   "antilinear": false,
+   "dim": 1,
+   "unitary_intertwiner_err": 2.62847645785545e-15
+  },
+  {
+   "from": "R(k-, x)",
+   "to": "L(k, -x)",
+   "antilinear": false,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "R(k+, x)",
+   "to": "L(k, +x)",
+   "antilinear": true,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "R(k+, x)",
+   "to": "L(k, -x)",
+   "antilinear": true,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "R(k-, x)",
+   "to": "L(k, +x)",
+   "antilinear": true,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "R(k-, x)",
+   "to": "L(k, -x)",
+   "antilinear": true,
+   "dim": 1,
+   "unitary_intertwiner_err": 2.8007356302398076e-15
+  },
+  {
+   "from": "R(k+, x)",
+   "to": "R(k, +x)",
+   "antilinear": false,
+   "dim": 1,
+   "unitary_intertwiner_err": 1.7244233337941968e-15
+  },
+  {
+   "from": "R(k+, x)",
+   "to": "R(k, -x)",
+   "antilinear": false,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "R(k-, x)",
+   "to": "R(k, +x)",
+   "antilinear": false,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "R(k-, x)",
+   "to": "R(k, -x)",
+   "antilinear": false,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "R(k+, x)",
+   "to": "R(k, +x)",
+   "antilinear": true,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "R(k+, x)",
+   "to": "R(k, -x)",
+   "antilinear": true,
+   "dim": 1,
+   "unitary_intertwiner_err": 1.628690105776157e-15
+  },
+  {
+   "from": "R(k-, x)",
+   "to": "R(k, +x)",
+   "antilinear": true,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  },
+  {
+   "from": "R(k-, x)",
+   "to": "R(k, -x)",
+   "antilinear": true,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  }
+ ],
+ "local_conj_map_is_T2_up_to_phase": 1.8340874019485743e-15,
+ "C_squared_on_pair": {
+  "C2_is_scalar_err": 3.30365832726031e-15,
+  "abs_scalar": 1.0000000000000004
+ },
+ "T2_real": 0.0,
+ "T2_squared": 1.000000000000001,
+ "T2_squared_scalar": "(0.24999999999999933+0j)",
+ "B2_state_test": {
+  "L_on_e_and_-e": [
+   {
+    "w": 2.7732849390415346,
+    "residual": 0.7200743018247199,
+    "overlap_with_label_e_slot": 0.0
+   },
+   {
+    "w": 3.1415517641425375,
+    "residual": 0.7200743018247198,
+    "overlap_with_label_e_slot": 0.0
+   },
+   {
+    "w": 0.544859852167034,
+    "residual": 0.7200743018247193,
+    "overlap_with_label_e_slot": 0.0
+   },
+   {
+    "w": 0.36830771454825817,
+    "residual": 0.7200743018247194,
+    "overlap_with_label_e_slot": 0.0
+   },
+   {
+    "w": 0.0005233943862366901,
+    "residual": 0.72007430182472,
+    "overlap_with_label_e_slot": 0.0
+   }
+  ],
+  "L_on_e_R_on_-e": [
+   {
+    "w": 2.7732849390415346,
+    "residual": 2.7613486363798957e-15,
+    "overlap_with_label_e_slot": 0.0
+   },
+   {
+    "w": 3.1415517641425375,
+    "residual": 1.7903940272802056e-15,
+    "overlap_with_label_e_slot": 0.0
+   },
+   {
+    "w": 0.544859852167034,
+    "residual": 2.2379412012783105e-15,
+    "overlap_with_label_e_slot": 0.0
+   },
+   {
+    "w": 0.36830771454825817,
+    "residual": 1.991172401316414e-15,
+    "overlap_with_label_e_slot": 0.0
+   },
+   {
+    "w": 0.0005233943862366901,
+    "residual": 1.7894193989110607e-15,
+    "overlap_with_label_e_slot": 0.0
+   }
+  ]
+ },
+ "B3_positive_negative_flat_per_walker": {
+  "L(x=+)": [
+   [
+    5,
+    3,
+    0
+   ],
+   [
+    5,
+    3,
+    0
+   ],
+   [
+    5,
+    3,
+    0
+   ]
+  ],
+  "L(x=-)": [
+   [
+    3,
+    5,
+    0
+   ],
+   [
+    3,
+    5,
+    0
+   ],
+   [
+    3,
+    5,
+    0
+   ]
+  ],
+  "R(x=+)": [
+   [
+    3,
+    5,
+    0
+   ],
+   [
+    3,
+    5,
+    0
+   ],
+   [
+    3,
+    5,
+    0
+   ]
+  ],
+  "R(x=-)": [
+   [
+    5,
+    3,
+    0
+   ],
+   [
+    5,
+    3,
+    0
+   ],
+   [
+    5,
+    3,
+    0
+   ]
+  ]
+ },
+ "C_step_factors_offdiag_label": {
+  "Rev8 (x) 1": 0.0,
+  "S8 (x) 1": 0.0
+ },
+ "C_unitary_map_e_to_-e_at_fixed_field": [
+  {
+   "from": "L(k+, x)",
+   "to": "L(k, -x)",
+   "antilinear": false,
+   "dim": 0,
+   "unitary_intertwiner_err": null
+  }
+ ]
+}

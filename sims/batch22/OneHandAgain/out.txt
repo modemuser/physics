@@ -1,0 +1,15 @@
+=== R4: OneHandAgain ===
+1. Half-step H_first closed on L (P_R H_first P_L norm): 0.00e+00
+2. Crucial distinction between 'first half-tick' and 'first hand (L)':
+   - Reading ONLY first half W_fix(p/2) breaks O(p^2) isotropy: axis-vs-diag rel diff at q=0.05 is 4.7652e-03 (~11.6% cubic term)!
+   - Reading ONE HAND L AFTER the full Strang cycle W_fix(p/2)@W_rev(p/2) restores isotropy: rel diff = 1.3891e-04!
+   - Wait: in R1's swap architecture L_half -> Swap -> R_half -> Swap, the excitation that started on L
+     spends the SECOND half-tick temporarily on R's spatial wires BEFORE returning to L, so at m=0 it returns
+     cleanly to L (leak=0), carrying the full Strang product W_fix(p/2)@W_rev(p/2)!
+3. Mass leakage L -> R under P_L (weak projector):
+   m=0.00 | ||P_R U_LR P_L|| / sqrt(2) = 0.000000 (sin(m) = 0.000000)
+   m=0.01 | ||P_R U_LR P_L|| / sqrt(2) = 0.010000 (sin(m) = 0.010000)
+   m=0.08 | ||P_R U_LR P_L|| / sqrt(2) = 0.079915 (sin(m) = 0.079915)
+   m=0.25 | ||P_R U_LR P_L|| / sqrt(2) = 0.247404 (sin(m) = 0.247404)
+   Verdict: Weak vertex acting on ONE HAND (L-wires, CRY-1203) IS isotropic only across the FULL Strang tick (m=0 closed);
+   it does NOT reduce to stopping at the mid-tick without the second half (which has 11.6% anisotropy unless W only sees net L!).

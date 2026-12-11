@@ -1,0 +1,24 @@
+  [L two L=400 k=0.1] done in 1.0s, total 1s
+  [L one L=400 k=0.1] done in 0.2s, total 1s
+  [W two L=400 k=0.1] done in 1.1s, total 2s
+  [W one L=400 k=0.1] done in 0.2s, total 3s
+  [L two L=600 k=0.1] done in 2.7s, total 5s
+  [L one L=600 k=0.1] done in 0.4s, total 6s
+  [W two L=600 k=0.1] done in 4.2s, total 10s
+  [W one L=600 k=0.1] done in 0.5s, total 11s
+  [L two L=800 k=0.1] done in 7.0s, total 18s
+  [L one L=800 k=0.1] done in 1.0s, total 18s
+  [W two L=800 k=0.1] done in 11.5s, total 30s
+  [W one L=800 k=0.1] done in 1.2s, total 31s
+  [L two L=800 k=0.05] done in 6.9s, total 38s
+  [W two L=800 k=0.05] done in 12.4s, total 51s
+  [L two L=800 k=0.2] done in 7.7s, total 58s
+  [W two L=800 k=0.2] done in 12.3s, total 71s
+main done 71.55441689491272
+  [whole-count two L=400 k=0.1] unit 2.1e-15, 3.5s, total 75s
+  [whole-count two L=600 k=0.1] unit 2.1e-15, 8.0s, total 83s
+  [whole-count two L=800 k=0.1] unit 2.1e-15, 17.0s, total 100s
+  [whole-count one L=400 k=0.1] unit 2.1e-15, 0.9s, total 101s
+  [whole-count one L=600 k=0.1] unit 2.1e-15, 2.3s, total 103s
+  [whole-count one L=800 k=0.1] unit 2.1e-15, 3.9s, total 107s
+all done 107.17247486114502

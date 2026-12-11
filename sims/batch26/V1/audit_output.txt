@@ -1,0 +1,279 @@
+CORE-PAPER lines: 502
+Total [L/C/D/H ...] marks parsed: 194
+By part & kind: Counter({('Part III', 'L'): 53, ('Part II', 'L'): 45, ('Part I', 'L'): 36, ('Part III', 'C'): 20, ('Part I', 'C'): 17, ('Part II', 'C'): 8, ('Part 0', 'L'): 3, ('Part I', 'D'): 3, ('Part 0', 'C'): 2, ('Part I', 'H'): 2, ('Part III', 'H'): 2, ('Part II', 'D'): 1, ('Part II', 'H'): 1, ('Part III', 'D'): 1})
+Total [BLANK ...] tags in CORE-PAPER: 67
+
+--- Marks by Part (all [L/C/D/H]) ---
+
+=== Part 0 (5 marks) ===
+  L43 [L CRY-036] :: [L CRY-036]. A χ is the thread; the storeys are what it passes.
+  L53 [L CRY-1480] [NO CRY IN LEAN: ['CRY-1480']] :: bits [L CRY-1480]. Which χ comes out is the timing against the three rings.
+  L68 [C CRY-1556] :: harmonic [C CRY-1556]. [BLANK 0.5: this as a Lean theorem on the project's tick]
+  L91 [C CRY-1508, CRY-1509, CRY-1515] [NOW IN N26 LEAN: ['CRY-1508', 'CRY-1509', 'CRY-1515']] :: [C CRY-1508, CRY-1509, CRY-1515] [BLANK 0.2: which labelling of the roots the thread uses: in the older labels the same
+  L106 [L CRY-1346, CRY-1436] :: [L CRY-1346, CRY-1436] [BLANK 0.1: the three forms on the plane of the step (1, u), as one Lean theorem]
+
+=== Part I (58 marks) ===
+  L120 [C CRY-246] :: The nine reflections of E9, each once. $W$ has order 30 in all 256 orders of the factors [C CRY-246]. On E8 it is the identity aft
+  L120 [L CRY-053] [NO CRY IN LEAN: ['CRY-053']] :: The nine reflections of E9, each once. $W$ has order 30 in all 256 orders of the factors [C CRY-246]. On E8 it is the identity aft
+  L120 [L CRY-056] :: The nine reflections of E9, each once. $W$ has order 30 in all 256 orders of the factors [C CRY-246]. On E8 it is the identity aft
+  L120 [L CRY-1480] [NO CRY IN LEAN: ['CRY-1480']] :: The nine reflections of E9, each once. $W$ has order 30 in all 256 orders of the factors [C CRY-246]. On E8 it is the identity aft
+  L120 [C CRY-1508] [NOW IN N26 LEAN: ['CRY-1508']] :: The nine reflections of E9, each once. $W$ has order 30 in all 256 orders of the factors [C CRY-246]. On E8 it is the identity aft
+  L124 [L CRY-258] [NO CRY IN LEAN: ['CRY-258']] :: 1. The order of the factors: two orders agreeing at every join give the same turn, and all 256 are conjugate [L CRY-258]. What dep
+  L124 [C CRY-1515] [NOW IN N26 LEAN: ['CRY-1515']] :: 1. The order of the factors: two orders agreeing at every join give the same turn, and all 256 are conjugate [L CRY-258]. What dep
+  L132 [L CRY-1471] [NO CRY IN LEAN: ['CRY-1471']] :: | $s_1$ | E1: A1, 2 roots [L CRY-1471] | χ and its opposite [L CRY-1478]; all roots are images of one [L CRY-036] |
+  L132 [L CRY-1478] [NO CRY IN LEAN: ['CRY-1478']] :: | $s_1$ | E1: A1, 2 roots [L CRY-1471] | χ and its opposite [L CRY-1478]; all roots are images of one [L CRY-036] |
+  L132 [L CRY-036] :: | $s_1$ | E1: A1, 2 roots [L CRY-1471] | χ and its opposite [L CRY-1478]; all roots are images of one [L CRY-036] |
+  L133 [L CRY-1471] [NO CRY IN LEAN: ['CRY-1471']] :: | $s_2$ | E2: A1×A1, 4 roots [L CRY-1471] | the latch; node 2 is weak isospin [BLANK I.1: dictionary of labels as a theorem; CRY-1
+  L134 [L CRY-1471] [NO CRY IN LEAN: ['CRY-1471']] :: | $s_3$ | E3: A2×A1, 8 roots [L CRY-1471] | the triangle, colour [L CRY-007] |
+  L134 [L CRY-007] [NO CRY IN LEAN: ['CRY-007']] :: | $s_3$ | E3: A2×A1, 8 roots [L CRY-1471] | the triangle, colour [L CRY-007] |
+  L135 [L CRY-1471] [NO CRY IN LEAN: ['CRY-1471']] :: | $s_4$ | E4: A4, 20 roots, group 120 [L CRY-1471] | the hub [L CRY-009]; $\sin^2\theta_W = 3/8$ [L CRY-010] |
+  L135 [L CRY-009] [NO CRY IN LEAN: ['CRY-009']] :: | $s_4$ | E4: A4, 20 roots, group 120 [L CRY-1471] | the hub [L CRY-009]; $\sin^2\theta_W = 3/8$ [L CRY-010] |
+  L135 [L CRY-010] :: | $s_4$ | E4: A4, 20 roots, group 120 [L CRY-1471] | the hub [L CRY-009]; $\sin^2\theta_W = 3/8$ [L CRY-010] |
+  L136 [L CRY-1471] [NO CRY IN LEAN: ['CRY-1471']] :: | $s_5$ | E5: D5, 40 roots, group 1920 [BLANK I.2: Lean for the order]; orbit 16 [L CRY-1471] | the four; [BLANK I.3: reading of E
+  L137 [L CRY-1471] [NO CRY IN LEAN: ['CRY-1471']] :: | $s_6$ | E6: 72 roots, group 51840 [BLANK I.4: Lean for the order]; orbit 27 [L CRY-1471] | one generation, the sixteen [L CRY-01
+  L137 [L CRY-013] :: | $s_6$ | E6: 72 roots, group 51840 [BLANK I.4: Lean for the order]; orbit 27 [L CRY-1471] | one generation, the sixteen [L CRY-01
+  L137 [L CRY-012] :: | $s_6$ | E6: 72 roots, group 51840 [BLANK I.4: Lean for the order]; orbit 27 [L CRY-1471] | one generation, the sixteen [L CRY-01
+  L137 [L CRY-109] [NO CRY IN LEAN: ['CRY-109']] :: | $s_6$ | E6: 72 roots, group 51840 [BLANK I.4: Lean for the order]; orbit 27 [L CRY-1471] | one generation, the sixteen [L CRY-01
+  L138 [L CRY-1471] [NO CRY IN LEAN: ['CRY-1471']] :: | $s_7$ | E7: 126 roots, group 2903040 [BLANK I.5: Lean for the order]; orbit 56 [L CRY-1471] | three generations and a fourth [L 
+  L138 [L CRY-809, CRY-216] :: | $s_7$ | E7: 126 roots, group 2903040 [BLANK I.5: Lean for the order]; orbit 56 [L CRY-1471] | three generations and a fourth [L 
+  L139 [L CRY-1471] [NO CRY IN LEAN: ['CRY-1471']] :: | $s_8$ | E8: 240 roots, group 696729600 [BLANK I.6: Lean for the order]; orbit 240 [L CRY-1471] | the 240 kinds of matter and for
+  L140 [L CRY-034] [NO CRY IN LEAN: ['CRY-034']] :: | $s_0$ | E9: affine; roots are E8 root plus whole multiple of δ [L CRY-034] | the bit and the level: shares α (empty), ω (bit), $
+  L140 [C CRY-1508] [NOW IN N26 LEAN: ['CRY-1508']] :: | $s_0$ | E9: affine; roots are E8 root plus whole multiple of δ [L CRY-034] | the bit and the level: shares α (empty), ω (bit), $
+  L146 [C CRY-1508] [NOW IN N26 LEAN: ['CRY-1508']] :: | all nine: the tick | 30 | $W^{30}$ shifts the level by $f$ [C CRY-1508] |
+  L147 [C CRY-1506, CRY-1507] [NOW IN N26 LEAN: ['CRY-1506', 'CRY-1507']] :: | all but $s_2$ | 9 | a ring of nine: 26 rings of nine, 2 of three; tick $= R_9 s_2$ [C CRY-1506, CRY-1507] |
+  L148 [L CRY-1472; C CRY-1435] [NO CRY IN LEAN: ['CRY-1472', 'CRY-1435']] :: | $s_1,\ s_2$ (they commute) | 2 each; four settings | the latch: a cycle of four flips; four whole numbers $(A+x, A+y, A-x, A-y)$
+  L149 [L CRY-809] :: | $s_7 s_8$ | 3 | the turn of three on the generations; the fourth is fixed [L CRY-809] |
+  L150 [C CRY-1468, CRY-1470] [NOW IN N26 LEAN: ['CRY-1470']] :: | $s_0 s_8 s_7$ | 4 | the turn of four; day sums one apart [C CRY-1468, CRY-1470] |
+  L156 [L CRY-1475] [NO CRY IN LEAN: ['CRY-1475']] :: A frame is one day, thirty ticks; a body is four frames, $4 \times 30 = 120$, the sum of the four fixed vectors' squared lengths [
+  L156 [L CRY-1477] [NO CRY IN LEAN: ['CRY-1477']] :: A frame is one day, thirty ticks; a body is four frames, $4 \times 30 = 120$, the sum of the four fixed vectors' squared lengths [
+  L162 [C CRY-1435] :: The labels are the $p_k$ [C CRY-1435]; the charge is read from them [L CRY-246]. The generation is the counts of nodes 6, 7, 8 [C 
+  L162 [L CRY-246] :: The labels are the $p_k$ [C CRY-1435]; the charge is read from them [L CRY-246]. The generation is the counts of nodes 6, 7, 8 [C 
+  L162 [C CRY-1468] :: The labels are the $p_k$ [C CRY-1435]; the charge is read from them [L CRY-246]. The generation is the counts of nodes 6, 7, 8 [C 
+  L162 [L CRY-1480] [NO CRY IN LEAN: ['CRY-1480']] :: The labels are the $p_k$ [C CRY-1435]; the charge is read from them [L CRY-246]. The generation is the counts of nodes 6, 7, 8 [C 
+  L162 [C CRY-1508] [NOW IN N26 LEAN: ['CRY-1508']] :: The labels are the $p_k$ [C CRY-1435]; the charge is read from them [L CRY-246]. The generation is the counts of nodes 6, 7, 8 [C 
+  L162 [C CRY-1509] [NOW IN N26 LEAN: ['CRY-1509']] :: The labels are the $p_k$ [C CRY-1435]; the charge is read from them [L CRY-246]. The generation is the counts of nodes 6, 7, 8 [C 
+  L174 [C CRY-1509] [NOW IN N26 LEAN: ['CRY-1509']] :: The classes are whole multiplets in these labels and mixtures in the old ones [C CRY-1509]. Over all roots and ticks, 126 empty to
+  L174 [C CRY-1106] :: The classes are whole multiplets in these labels and mixtures in the old ones [C CRY-1509]. Over all roots and ticks, 126 empty to
+  L180 [L CRY-012] :: | Charges | $0,\pm\frac13,\pm\frac23,\pm1$ | [L CRY-012] |
+  L181 [L CRY-109] [NO CRY IN LEAN: ['CRY-109']] :: | Anomalies | all 24 sums vanish on the sixteen | [L CRY-109] |
+  L182 [L CRY-010] :: | Weak mixing | $3/8$ | [L CRY-010] |
+  L183 [L CRY-809] :: | Generations | three and a fourth | [L CRY-809] |
+  L184 [L CRY-664] [NO CRY IN LEAN: ['CRY-664']] :: | Koide ratio | $2/3$, every phase | [L CRY-664] |
+  L185 [C CRY-1508] [NOW IN N26 LEAN: ['CRY-1508']] :: | Share product | $\tfrac13\cdot\tfrac23 = 2/9$, 6 roots | [C CRY-1508] |
+  L186 [C CRY-1208] [NOW IN N26 LEAN: ['CRY-1208']] :: | Mean square of the bit | $1/2$ | [C CRY-1208] |
+  L187 [D CRY-563] :: | Mass ratios, E8 | $1,\,1.618,\,1.989,\,2.405,\,2.956,\,3.218,\,3.891,\,4.783$ | [D CRY-563] |
+  L189 [L CRY-627; C CRY-635] [NO CRY IN LEAN: ['CRY-627']] :: Also: Kochen–Specker sets on the 120 lines, Gleason form of exponent 2 [L CRY-627; C CRY-635]. The Koide phase 2/9: [BLANK I.12: t
+  L195 [L CRY-n] :: (Working draft with literal blanks. Marks: [L CRY-n] Lean; [C CRY-n] computed exactly; [D CRY-n] digits; [H CRY-n] by hand. Theore
+  L195 [C CRY-n] :: (Working draft with literal blanks. Marks: [L CRY-n] Lean; [C CRY-n] computed exactly; [D CRY-n] digits; [H CRY-n] by hand. Theore
+  L195 [D CRY-n] :: (Working draft with literal blanks. Marks: [L CRY-n] Lean; [C CRY-n] computed exactly; [D CRY-n] digits; [H CRY-n] by hand. Theore
+  L195 [H CRY-n] :: (Working draft with literal blanks. Marks: [L CRY-n] Lean; [C CRY-n] computed exactly; [D CRY-n] digits; [H CRY-n] by hand. Theore
+  L354 [L CRY-n] :: (Working draft. Marks: `[L CRY-n]` Lean, `[C CRY-n]` computed exactly, `[D CRY-n]` digits, `[H CRY-n]` by hand; theorem names are 
+  L354 [C CRY-n] :: (Working draft. Marks: `[L CRY-n]` Lean, `[C CRY-n]` computed exactly, `[D CRY-n]` digits, `[H CRY-n]` by hand; theorem names are 
+  L354 [D CRY-n] :: (Working draft. Marks: `[L CRY-n]` Lean, `[C CRY-n]` computed exactly, `[D CRY-n]` digits, `[H CRY-n]` by hand; theorem names are 
+  L354 [H CRY-n] :: (Working draft. Marks: `[L CRY-n]` Lean, `[C CRY-n]` computed exactly, `[D CRY-n]` digits, `[H CRY-n]` by hand; theorem names are 
+
+=== Part II (55 marks) ===
+  L207 [L CRY-1346] :: [L CRY-1346] [L CRY-1437] [C CRY-552] Circle, line, hyperbola. One function runs through all three: with $x = e^s$, the zeros of t
+  L207 [L CRY-1437] :: [L CRY-1346] [L CRY-1437] [C CRY-552] Circle, line, hyperbola. One function runs through all three: with $x = e^s$, the zeros of t
+  L207 [C CRY-552] :: [L CRY-1346] [L CRY-1437] [C CRY-552] Circle, line, hyperbola. One function runs through all three: with $x = e^s$, the zeros of t
+  L211 [C CRY-1508] [NOW IN N26 LEAN: ['CRY-1508']] :: [C CRY-1508]. The coefficient 30 is E8's Coxeter number. [BLANK II.1: whether sin θ = tanh φ comes from this continuation or from 
+  L217 [L CRY-1348] :: [L CRY-1348] [L CRY-1436] A root with a level is a root of E9; the projection α + nδ ↦ α forgets the level. A root with f ≠ 0 retu
+  L217 [L CRY-1436] :: [L CRY-1348] [L CRY-1436] A root with a level is a root of E9; the projection α + nδ ↦ α forgets the level. A root with f ≠ 0 retu
+  L217 [L CRY-835] :: [L CRY-1348] [L CRY-1436] A root with a level is a root of E9; the projection α + nδ ↦ α forgets the level. A root with f ≠ 0 retu
+  L217 [L CRY-080] :: [L CRY-1348] [L CRY-1436] A root with a level is a root of E9; the projection α + nδ ↦ α forgets the level. A root with f ≠ 0 retu
+  L243 [C CRY-1508] [NOW IN N26 LEAN: ['CRY-1508']] :: The clock is the ratio of the null components, the ruler the square of one, their product the step's interval. The two counts are 
+  L243 [C CRY-1510] [NOW IN N26 LEAN: ['CRY-1510']] :: The clock is the ratio of the null components, the ruler the square of one, their product the step's interval. The two counts are 
+  L255 [L CRY-1312] :: In Lean: the coordinates are order isomorphisms of two positive numbers adding to one [L CRY-1312] [L CRY-1323]; $\sqrt\alpha + i\
+  L255 [L CRY-1323] [NO CRY IN LEAN: ['CRY-1323']] :: In Lean: the coordinates are order isomorphisms of two positive numbers adding to one [L CRY-1312] [L CRY-1323]; $\sqrt\alpha + i\
+  L255 [L CRY-1313] :: In Lean: the coordinates are order isomorphisms of two positive numbers adding to one [L CRY-1312] [L CRY-1323]; $\sqrt\alpha + i\
+  L255 [L CRY-1314] :: In Lean: the coordinates are order isomorphisms of two positive numbers adding to one [L CRY-1312] [L CRY-1323]; $\sqrt\alpha + i\
+  L257 [C CRY-1508] [NOW IN N26 LEAN: ['CRY-1508']] :: Counts at E9: every root has E + Q = 30 over a day, constant on each of the 23 rings of W [C CRY-1508].
+  L271 [L CRY-1284] [NO CRY IN LEAN: ['CRY-1284']] :: The shift of the height by iπ/2 gives u → 1/u, N → −N; on the harmonic profile it is ρ → M²/(4ρ), keeping α + ω = 1 and the ruler 
+  L271 [L CRY-1285] [NO CRY IN LEAN: ['CRY-1285']] :: The shift of the height by iπ/2 gives u → 1/u, N → −N; on the harmonic profile it is ρ → M²/(4ρ), keeping α + ω = 1 and the ruler 
+  L271 [L CRY-1283] [NO CRY IN LEAN: ['CRY-1283']] :: The shift of the height by iπ/2 gives u → 1/u, N → −N; on the harmonic profile it is ρ → M²/(4ρ), keeping α + ω = 1 and the ruler 
+  L277 [L CRY-1319] [NO CRY IN LEAN: ['CRY-1319']] :: | share | ratio E/Q | N = k/(B − k); (10, 20) gives 1/2 | [L CRY-1319] |
+  L278 [L CRY-1352] [NO CRY IN LEAN: ['CRY-1352']] :: | height | power $N_1^n$ | velocities add as heights | [L CRY-1352] |
+  L279 [L CRY-664] [NO CRY IN LEAN: ['CRY-664']] :: | angle | cosine, squares | Koide's form | [L CRY-664] |
+  L281 [L CRY-1356] [NO CRY IN LEAN: ['CRY-1356']] :: A share is a clock rate. A height adds where velocities do not: $(v_1+v_2)/(1+v_1v_2)$ has φ additive, N multiplicative; redshift 
+  L281 [L CRY-1352] [NO CRY IN LEAN: ['CRY-1352']] :: A share is a clock rate. A height adds where velocities do not: $(v_1+v_2)/(1+v_1v_2)$ has φ additive, N multiplicative; redshift 
+  L287 [D CRY-843] :: With δ = 2/9 the three mass ratios are within 3.1 × 10⁻⁵ of the measured ones [D CRY-843]. The product of shares is
+  L291 [C CRY-1508] [NOW IN N26 LEAN: ['CRY-1508']] :: and six roots have (E, Q) = (10, 20) [C CRY-1508]. At E12 the same number is $2/9 = (30-12)/81$ [C CRY-1513]. The phase is 1/3 tim
+  L291 [C CRY-1513] [NOW IN N26 LEAN: ['CRY-1513']] :: and six roots have (E, Q) = (10, 20) [C CRY-1508]. At E12 the same number is $2/9 = (30-12)/81$ [C CRY-1513]. The phase is 1/3 tim
+  L308 [L CRY-1383] [NO CRY IN LEAN: ['CRY-1383']] :: Marks, in row order: [L CRY-1383] cold start; [L CRY-078] E12's links; [BLANK II.4: dτ = N dt for the tick count itself] | [L CRY-
+  L308 [L CRY-078] :: Marks, in row order: [L CRY-1383] cold start; [L CRY-078] E12's links; [BLANK II.4: dτ = N dt for the tick count itself] | [L CRY-
+  L308 [L CRY-1312] :: Marks, in row order: [L CRY-1383] cold start; [L CRY-078] E12's links; [BLANK II.4: dτ = N dt for the tick count itself] | [L CRY-
+  L308 [L CRY-1356] [NO CRY IN LEAN: ['CRY-1356']] :: Marks, in row order: [L CRY-1383] cold start; [L CRY-078] E12's links; [BLANK II.4: dτ = N dt for the tick count itself] | [L CRY-
+  L308 [L CRY-1352] [NO CRY IN LEAN: ['CRY-1352']] :: Marks, in row order: [L CRY-1383] cold start; [L CRY-078] E12's links; [BLANK II.4: dτ = N dt for the tick count itself] | [L CRY-
+  L308 [L CRY-1356] [NO CRY IN LEAN: ['CRY-1356']] :: Marks, in row order: [L CRY-1383] cold start; [L CRY-078] E12's links; [BLANK II.4: dτ = N dt for the tick count itself] | [L CRY-
+  L308 [L CRY-145] :: Marks, in row order: [L CRY-1383] cold start; [L CRY-078] E12's links; [BLANK II.4: dτ = N dt for the tick count itself] | [L CRY-
+  L308 [L CRY-1320] [NO CRY IN LEAN: ['CRY-1320']] :: Marks, in row order: [L CRY-1383] cold start; [L CRY-078] E12's links; [BLANK II.4: dτ = N dt for the tick count itself] | [L CRY-
+  L308 [L CRY-1320] [NO CRY IN LEAN: ['CRY-1320']] :: Marks, in row order: [L CRY-1383] cold start; [L CRY-078] E12's links; [BLANK II.4: dτ = N dt for the tick count itself] | [L CRY-
+  L317 [L CRY-1313] :: Marks: [L CRY-1313]; [BLANK II.6: that the squared amplitude is the observed frequency, from the counts; stated in CRY-777] | [L C
+  L317 [L CRY-1351] [NO CRY IN LEAN: ['CRY-1351']] :: Marks: [L CRY-1313]; [BLANK II.6: that the squared amplitude is the observed frequency, from the counts; stated in CRY-777] | [L C
+  L317 [C CRY-1208] [NOW IN N26 LEAN: ['CRY-1208']] :: Marks: [L CRY-1313]; [BLANK II.6: that the squared amplitude is the observed frequency, from the counts; stated in CRY-777] | [L C
+  L317 [H CRY-1208] :: Marks: [L CRY-1313]; [BLANK II.6: that the squared amplitude is the observed frequency, from the counts; stated in CRY-777] | [L C
+  L330 [L CRY-1283] [NO CRY IN LEAN: ['CRY-1283']] :: Marks, in row order: [L CRY-1283] [L CRY-1324]; [BLANK II.8: a state selected by the counts] | [L CRY-1319] [L CRY-1325] [L CRY-13
+  L330 [L CRY-1324] [NO CRY IN LEAN: ['CRY-1324']] :: Marks, in row order: [L CRY-1283] [L CRY-1324]; [BLANK II.8: a state selected by the counts] | [L CRY-1319] [L CRY-1325] [L CRY-13
+  L330 [L CRY-1319] [NO CRY IN LEAN: ['CRY-1319']] :: Marks, in row order: [L CRY-1283] [L CRY-1324]; [BLANK II.8: a state selected by the counts] | [L CRY-1319] [L CRY-1325] [L CRY-13
+  L330 [L CRY-1325] [NO CRY IN LEAN: ['CRY-1325']] :: Marks, in row order: [L CRY-1283] [L CRY-1324]; [BLANK II.8: a state selected by the counts] | [L CRY-1319] [L CRY-1325] [L CRY-13
+  L330 [L CRY-1324] [NO CRY IN LEAN: ['CRY-1324']] :: Marks, in row order: [L CRY-1283] [L CRY-1324]; [BLANK II.8: a state selected by the counts] | [L CRY-1319] [L CRY-1325] [L CRY-13
+  L330 [L CRY-1312] :: Marks, in row order: [L CRY-1283] [L CRY-1324]; [BLANK II.8: a state selected by the counts] | [L CRY-1319] [L CRY-1325] [L CRY-13
+  L330 [L CRY-1382] [NO CRY IN LEAN: ['CRY-1382']] :: Marks, in row order: [L CRY-1283] [L CRY-1324]; [BLANK II.8: a state selected by the counts] | [L CRY-1319] [L CRY-1325] [L CRY-13
+  L330 [L CRY-1382] [NO CRY IN LEAN: ['CRY-1382']] :: Marks, in row order: [L CRY-1283] [L CRY-1324]; [BLANK II.8: a state selected by the counts] | [L CRY-1319] [L CRY-1325] [L CRY-13
+  L330 [L CRY-1383] [NO CRY IN LEAN: ['CRY-1383']] :: Marks, in row order: [L CRY-1283] [L CRY-1324]; [BLANK II.8: a state selected by the counts] | [L CRY-1319] [L CRY-1325] [L CRY-13
+  L330 [L CRY-1312] :: Marks, in row order: [L CRY-1283] [L CRY-1324]; [BLANK II.8: a state selected by the counts] | [L CRY-1319] [L CRY-1325] [L CRY-13
+  L330 [L CRY-1282] [NO CRY IN LEAN: ['CRY-1282']] :: Marks, in row order: [L CRY-1283] [L CRY-1324]; [BLANK II.8: a state selected by the counts] | [L CRY-1319] [L CRY-1325] [L CRY-13
+  L330 [L CRY-1351] [NO CRY IN LEAN: ['CRY-1351']] :: Marks, in row order: [L CRY-1283] [L CRY-1324]; [BLANK II.8: a state selected by the counts] | [L CRY-1319] [L CRY-1325] [L CRY-13
+  L330 [L CRY-1382] [NO CRY IN LEAN: ['CRY-1382']] :: Marks, in row order: [L CRY-1283] [L CRY-1324]; [BLANK II.8: a state selected by the counts] | [L CRY-1319] [L CRY-1325] [L CRY-13
+  L336 [L CRY-1347] :: A turn that comes round keeps a whole number; a shift that never comes round keeps a continuous quantity. Below nine every turn is
+  L336 [L CRY-1346] :: A turn that comes round keeps a whole number; a shift that never comes round keeps a continuous quantity. Below nine every turn is
+  L336 [L CRY-1346] :: A turn that comes round keeps a whole number; a shift that never comes round keeps a continuous quantity. Below nine every turn is
+
+=== Part III (76 marks) ===
+  L371 [L CRY-531] :: The null links are δ, δ′ and δ + δ′ + a for roots a of the added part; at E_n there are n − 8, all with mutual product −1. At E12 
+  L371 [L CRY-871] [NO CRY IN LEAN: ['CRY-871']] :: The null links are δ, δ′ and δ + δ′ + a for roots a of the added part; at E_n there are n − 8, all with mutual product −1. At E12 
+  L371 [C CRY-532] [NOW IN N26 LEAN: ['CRY-532']] :: The null links are δ, δ′ and δ + δ′ + a for roots a of the added part; at E_n there are n − 8, all with mutual product −1. At E12 
+  L373 [L CRY-130; L CRY-541] [NO CRY IN LEAN: ['CRY-541']] :: Signature at every storey: [L CRY-130; L CRY-541]. Related published work: a rank-12 extension of E8 with the complement read as m
+  L373 [C CRY-643, CRY-531] :: Signature at every storey: [L CRY-130; L CRY-541]. Related published work: a rank-12 extension of E8 with the complement read as m
+  L373 [C CRY-636] :: Signature at every storey: [L CRY-130; L CRY-541]. Related published work: a rank-12 extension of E8 with the complement read as m
+  L382 [L CRY-908] [NO CRY IN LEAN: ['CRY-908']] :: | E10 | 2 | 1 + 1 | yes, complex [L CRY-908] |
+  L385 [C CRY-1516] [NOW IN N26 LEAN: ['CRY-1516']] :: | E13 to E15 | 5, 6, 7 | 4 + 1 to 6 + 1 | no [C CRY-1516] |
+  L386 [L CRY-908] [NO CRY IN LEAN: ['CRY-908']] :: | E16 | 8 | 7 + 1 | yes, octonions, order-dependent [L CRY-908] |
+  L389 [L CRY-901] :: We observe 3 + 1. That is E12, the last stage on which the step is one step. At E16 the eight links [L CRY-901] hold 70 stages of 
+  L389 [C CRY-899] [NOW IN N26 LEAN: ['CRY-899']] :: We observe 3 + 1. That is E12, the last stage on which the step is one step. At E16 the eight links [L CRY-901] hold 70 stages of 
+  L389 [C CRY-1518] [NOW IN N26 LEAN: ['CRY-1518']] :: We observe 3 + 1. That is E12, the last stage on which the step is one step. At E16 the eight links [L CRY-901] hold 70 stages of 
+  L391 [L CRY-867, CRY-868; C CRY-1512] :: **Four generations, four links.** Nodes 7 to 12 are one chain; its weights $e_1,\dots,e_7$ carry the generations as $e_1..e_4$ and
+  L395 [C CRY-1512] [NOW IN N26 LEAN: ['CRY-1512']] :: with $v(\alpha) = \sum_i f_i n_i$ the four frames' day sums on the four links [C CRY-1512]. Turning the generations turns the link
+  L401 [C CRY-1512; C CRY-1470] [NOW IN N26 LEAN: ['CRY-1512', 'CRY-1470']] :: 3. *The order of the four frames is not observable.* There are six orders. Averaged over them the four vectors are a regular tetra
+  L402 [C CRY-1470, CRY-1512] [NOW IN N26 LEAN: ['CRY-1470', 'CRY-1512']] :: 4. *The frame does not tell the generations apart.* A root and its generations have the same frame up to a symmetry of space [C CR
+  L406 [H CRY-1513] :: It is a squared length; no lattice vector has a phase of 2/9 radian [H CRY-1513]. The charged leptons fit it with amplitude √2 [L 
+  L406 [L CRY-664; D CRY-1517] [NO CRY IN LEAN: ['CRY-664', 'CRY-1517']] :: It is a squared length; no lattice vector has a phase of 2/9 radian [H CRY-1513]. The charged leptons fit it with amplitude √2 [L 
+  L406 [D CRY-1517] :: It is a squared length; no lattice vector has a phase of 2/9 radian [H CRY-1513]. The charged leptons fit it with amplitude √2 [L 
+  L412 [C CRY-1520] [NOW IN N26 LEAN: ['CRY-1520']] :: Each link is null. Light is one link: a single day's sum $f$ on one link, $f\,n_i$, which 212 of the roots give [C CRY-1520]; a bo
+  L412 [C CRY-1515] [NOW IN N26 LEAN: ['CRY-1515']] :: Each link is null. Light is one link: a single day's sum $f$ on one link, $f\,n_i$, which 212 of the roots give [C CRY-1520]; a bo
+  L412 [C CRY-1515] [NOW IN N26 LEAN: ['CRY-1515']] :: Each link is null. Light is one link: a single day's sum $f$ on one link, $f\,n_i$, which 212 of the roots give [C CRY-1520]; a bo
+  L412 [C CRY-1520] [NOW IN N26 LEAN: ['CRY-1520']] :: Each link is null. Light is one link: a single day's sum $f$ on one link, $f\,n_i$, which 212 of the roots give [C CRY-1520]; a bo
+  L418 [C CRY-636] :: - Weyl: the forward block is the published walk [C CRY-636] [BLANK III.7: the Weyl equation as the limit, a Lean statement].
+  L419 [L CRY-088] :: - Dirac: K and three Γ generate Cl(1,3); the mass shell above is exact [L CRY-088]; cos ω = cos m cos φ [L CRY-623].
+  L419 [L CRY-623] [NO CRY IN LEAN: ['CRY-623']] :: - Dirac: K and three Γ generate Cl(1,3); the mass shell above is exact [L CRY-088]; cos ω = cos m cos φ [L CRY-623].
+  L420 [L CRY-089; L CRY-090] :: - Klein–Gordon, Schrödinger: $i\partial_t\psi = -\tfrac1{8\nu}\Delta\psi$ with explicit bounds [L CRY-089; L CRY-090].
+  L421 [L CRY-171] :: - Spin one half: a full turn is −1, two are +1 [L CRY-171].
+  L422 [L CRY-821] [NO CRY IN LEAN: ['CRY-821']] :: - Heisenberg: $\sigma_x^2\,\sigma_p^2 \ge \tfrac14$ on the ring [L CRY-821] [BLANK III.8: the Taylor step from the ring's spread t
+  L423 [L CRY-097] :: - Bell: $|\mathrm{CHSH}| \le 2\sqrt2$, reached [L CRY-097]; no signalling [L CRY-740]; $E(a,b) = \cos 2(a-b)$ with one shared i [L
+  L423 [L CRY-740] [NO CRY IN LEAN: ['CRY-740']] :: - Bell: $|\mathrm{CHSH}| \le 2\sqrt2$, reached [L CRY-097]; no signalling [L CRY-740]; $E(a,b) = \cos 2(a-b)$ with one shared i [L
+  L423 [L CRY-875] [NO CRY IN LEAN: ['CRY-875']] :: - Bell: $|\mathrm{CHSH}| \le 2\sqrt2$, reached [L CRY-097]; no signalling [L CRY-740]; $E(a,b) = \cos 2(a-b)$ with one shared i [L
+  L423 [C CRY-854, CRY-866] :: - Bell: $|\mathrm{CHSH}| \le 2\sqrt2$, reached [L CRY-097]; no signalling [L CRY-740]; $E(a,b) = \cos 2(a-b)$ with one shared i [L
+  L424 [L CRY-075] :: - Lorentz at long wavelength: $|x|^2 - \tfrac34 T^2$ kept, $(u+v)/(1+uv)$ [L CRY-075]; light covers half a cube side a step [L CRY
+  L424 [L CRY-065] :: - Lorentz at long wavelength: $|x|^2 - \tfrac34 T^2$ kept, $(u+v)/(1+uv)$ [L CRY-075]; light covers half a cube side a step [L CRY
+  L424 [L CRY-168] :: - Lorentz at long wavelength: $|x|^2 - \tfrac34 T^2$ kept, $(u+v)/(1+uv)$ [L CRY-075]; light covers half a cube side a step [L CRY
+  L425 [L CRY-805] :: - Maxwell, to leading order, one plane wave at a time [L CRY-805]; a Weyl pair splits 3 + 1 and the triplet obeys the curl equatio
+  L425 [L CRY-876] [NO CRY IN LEAN: ['CRY-876']] :: - Maxwell, to leading order, one plane wave at a time [L CRY-805]; a Weyl pair splits 3 + 1 and the triplet obeys the curl equatio
+  L431 [L CRY-188] :: The map's clock and ruler with a harmonic excess give the isotropic Schwarzschild form [L CRY-188] [BLANK III.10: the clock and ru
+  L435 [L CRY-086, CRY-815] :: | light bending | $4M/b$ | [L CRY-086, CRY-815] |
+  L436 [L CRY-144] :: | perihelion | $6\pi M/p$ | [L CRY-144] |
+  L437 [L CRY-789, CRY-823] [NO CRY IN LEAN: ['CRY-789', 'CRY-823']] :: | orbits | circles at $R = 3M$, $6M$ | [L CRY-789, CRY-823] |
+  L438 [L CRY-083] :: | Newton's limit | $M/\rho^2$ | [L CRY-083] |
+  L440 [L CRY-087] :: Also γ = β = 1 [L CRY-087], redshift [L CRY-084], Einstein's equations at rest with a source [L CRY-069] [BLANK III.11: gravitatio
+  L440 [L CRY-084] :: Also γ = β = 1 [L CRY-087], redshift [L CRY-084], Einstein's equations at rest with a source [L CRY-069] [BLANK III.11: gravitatio
+  L440 [L CRY-069] :: Also γ = β = 1 [L CRY-087], redshift [L CRY-084], Einstein's equations at rest with a source [L CRY-069] [BLANK III.11: gravitatio
+  L446 [L CRY-739] :: The clock vanishes only at α = 0 [L CRY-739]; for whole counts N ≥ 1/(B − 1) [L CRY-1175], the sphere has area 16πM² [L CRY-1259],
+  L446 [L CRY-1175] [NO CRY IN LEAN: ['CRY-1175']] :: The clock vanishes only at α = 0 [L CRY-739]; for whole counts N ≥ 1/(B − 1) [L CRY-1175], the sphere has area 16πM² [L CRY-1259],
+  L446 [L CRY-1259] :: The clock vanishes only at α = 0 [L CRY-739]; for whole counts N ≥ 1/(B − 1) [L CRY-1175], the sphere has area 16πM² [L CRY-1259],
+  L446 [L CRY-1264] [NO CRY IN LEAN: ['CRY-1264']] :: The clock vanishes only at α = 0 [L CRY-739]; for whole counts N ≥ 1/(B − 1) [L CRY-1175], the sphere has area 16πM² [L CRY-1259],
+  L446 [H CRY-1258] :: The clock vanishes only at α = 0 [L CRY-739]; for whole counts N ≥ 1/(B − 1) [L CRY-1175], the sphere has area 16πM² [L CRY-1259],
+  L446 [L CRY-791, CRY-739] [NO CRY IN LEAN: ['CRY-791']] :: The clock vanishes only at α = 0 [L CRY-739]; for whole counts N ≥ 1/(B − 1) [L CRY-1175], the sphere has area 16πM² [L CRY-1259],
+  L446 [L CRY-1283] [NO CRY IN LEAN: ['CRY-1283']] :: The clock vanishes only at α = 0 [L CRY-739]; for whole counts N ≥ 1/(B − 1) [L CRY-1175], the sphere has area 16πM² [L CRY-1259],
+  L452 [L CRY-870] :: This is the Fermi form [L CRY-870]; W is largest at α = ω [C CRY-858]; the two entropies are a Legendre pair [L CRY-1237]; with a 
+  L452 [C CRY-858] :: This is the Fermi form [L CRY-870]; W is largest at α = ω [C CRY-858]; the two entropies are a Legendre pair [L CRY-1237]; with a 
+  L452 [L CRY-1237] [NO CRY IN LEAN: ['CRY-1237']] :: This is the Fermi form [L CRY-870]; W is largest at α = ω [C CRY-858]; the two entropies are a Legendre pair [L CRY-1237]; with a 
+  L452 [L CRY-1236] [NO CRY IN LEAN: ['CRY-1236']] :: This is the Fermi form [L CRY-870]; W is largest at α = ω [C CRY-858]; the two entropies are a Legendre pair [L CRY-1237]; with a 
+  L465 [L CRY-130] :: | space and time, 3 + 1 | | | signature (3,1) [L CRY-130] |
+  L466 [L CRY-1471] [NO CRY IN LEAN: ['CRY-1471']] :: | doublet; sixteen | group of 4 [L CRY-1471]; sixteen [L CRY-013] | | |
+  L466 [L CRY-013] :: | doublet; sixteen | group of 4 [L CRY-1471]; sixteen [L CRY-013] | | |
+  L468 [L CRY-013] :: | charges | [L CRY-013] | | |
+  L469 [L CRY-809] :: | generations | three and a fourth [L CRY-809] | | fourth's mass [BLANK III.20: fourth's mass] |
+  L470 [L CRY-010] :: | sin²θ_W at unification, 3/8 | [L CRY-010] | | |
+  L472 [L CRY-171] :: | spin; g | | | −1 per full turn [L CRY-171]; g [BLANK III.23: structure] |
+  L473 [L CRY-821] [NO CRY IN LEAN: ['CRY-821']] :: | Heisenberg, Bell | mean square of the bit [BLANK III.24: record] | | 1/4 [L CRY-821]; 2√2 [L CRY-097] |
+  L473 [L CRY-097] :: | Heisenberg, Bell | mean square of the bit [BLANK III.24: record] | | 1/4 [L CRY-821]; 2√2 [L CRY-097] |
+  L479 [C CRY-843] :: | lepton ratios | ladder [BLANK III.25: which count] | δ = 2/9 [C CRY-843] | amplification [BLANK III.26: which] |
+  L480 [L CRY-664, CRY-731] [NO CRY IN LEAN: ['CRY-664', 'CRY-731']] :: | Koide, 2/3 | every δ [L CRY-664, CRY-731] | | 2/9 = (1/3)(2/3) [L CRY-708]; where it enters [BLANK III.27: reading to decide] |
+  L480 [L CRY-708] [NO CRY IN LEAN: ['CRY-708']] :: | Koide, 2/3 | every δ [L CRY-664, CRY-731] | | 2/9 = (1/3)(2/3) [L CRY-708]; where it enters [BLANK III.27: reading to decide] |
+  L482 [C CRY-846] :: | quark mixing | | | a lead [C CRY-846] |
+  L486 [C CRY-568] :: | E8 mass ratios, 1.618 | [C CRY-568] | | |
+  L492 [L CRY-086, CRY-144, CRY-789] [NO CRY IN LEAN: ['CRY-789']] :: | bending; perihelion; orbits | clock and ruler [L CRY-086, CRY-144, CRY-789] | |
+  L493 [L CRY-739] :: | temperature | [L CRY-739] | |
+  L498 [L CRY-708] [NO CRY IN LEAN: ['CRY-708']] :: Added: the clock α/ω and ruler (2ω)² [CRY-640]; the harmonic excess U = M/ρ [CRY-775]; motion by the static Hamiltonian [CRY-776];
+  L498 [L CRY-1243; C CRY-1203] [NO CRY IN LEAN: ['CRY-1243']] :: Added: the clock α/ω and ruler (2ω)² [CRY-640]; the harmonic excess U = M/ρ [CRY-775]; motion by the static Hamiltonian [CRY-776];
+  L498 [C CRY-993] :: Added: the clock α/ω and ruler (2ω)² [CRY-640]; the harmonic excess U = M/ρ [CRY-775]; motion by the static Hamiltonian [CRY-776];
+
+--- BLANKS in BLANKS.md ---
+  B1: # Blanks of the article: the work plan
+  B5: - 0.3: the chi as a unit quaternion (sqrt(alpha) e^{ia}, sqrt(omega) e^{ib}): the two phases as time, fed from the level on the stack (7 Dec: 'fed something in from the roof ... the two other components of the quaternion'). To fill: what the two phases are in the machine (the places on the rings? the level?), as a theorem.
+  B6: - 0.5: bits in, a wave out: every root's thirty bits are a constant f/30 plus harmonics of period 2, 3 and 5 only (checked numerically on all 240 with core/, 7 Dec): a Lean theorem from the tick's characteristic polynomial; and the reading: the level's path through the wall is a steady climb with three ripples.
+  B7: - 0.4: the three arms at the hub as the tick's rings of 2, 3, 5, and E8's eight directions as 1 + 1 + 2 + 4 (computed 7 Dec with core/): a Lean theorem on the project's tick.
+  B8: - 0.2: which labelling of the roots the thread uses (the tick's own frame, or the older labels): the paper's running example is the right-handed electron in the tick's frame; in the older labels the same roots carry other names.
+  B9: - 0.1: the three forms (positive, degenerate, Lorentzian) on the plane of the step (1, u), as one Lean theorem.
+  B13: - I.1: The labels' dictionary (colour, weak isospin, hypercharge on the nodes) as a theorem; CRY-1506 states it.
+  B14: - I.2: Lean for the Weyl group order of E5 (1920).
+  B15: - I.3: A reading of E5 as a storey of its own.
+  B16: - I.4: Lean for the order of E6 (51840).
+  B17: - I.5: Lean for the order of E7 (2903040).
+  B18: - I.6: Lean for the order of E8 (696729600).
+  B19: - I.7: Why the tick splits as a ring of nine and one flip, and which order of the nine is the machine's.
+  B20: - I.8: Which turn of four, and the order of the generations along the ladder.
+  B21: - I.9: Which square makes a frame: the latch or the turn of four.
+  B22: - I.10: What a class of counts is for the observer (the clock rate $N = E/Q$).
+  B23: - I.11: Which labelling of the roots the frame uses.
+  B24: - I.12: The count that gives the Koide phase 2/9.
+  B25: - I.13: The structure for the Koide phase.
+  B29: - II.1: A theorem joining the sign of 9 − n to circle, line, hyperbola; whether sin θ = tanh φ follows from the continuation θ → iη.
+  B30: - II.2: Lean: the forms of E8, E9, E10 restricted to the step's plane.
+  B31: - II.3: Lean file: the identities of the step (1, u).
+  B32: - II.4: dτ = N dt for the tick count itself.
+  B33: - II.5: Area over four.
+  B34: - II.6: The squared amplitude as the observed frequency, from the counts.
+  B35: - II.7: The mean square of the bit to the bound σ_xσ_p ≥ 1/2.
+  B36: - II.8: A state selected by the counts (temperature).
+  B37: - II.9: Heat per erased count, kT ln 2.
+  B38: - II.10: That N = 1 at α = ω is light speed.
+  B42: - III.1: Derivation of n = 12 (today the observation, CRY-540).
+  B43: - III.2: The Lie algebra of the rank-12 relative and its charge and spin assignment.
+  B44: - III.3: Amplitude and angle of the quark ladder.
+  B45: - III.4: what makes a set of roots one body: a rule for adding the frames of several roots that is the machine's own (run 1929 added them by hand: aligned and averaged readings differ for the d-type singlets and the neutron-like set).
+  B46: - III.5: Light as one rendering on one link: which objects of the machine (run 1929).
+  B47: - III.6: What the order of the nine factors is for the observer.
+  B48: - III.7: Lean statement of the Weyl equation as the limit.
+  B49: - III.8: Taylor step from the ring's spread to the ordinary one (σ_xσ_p ≥ 1/2).
+  B50: - III.9: Gauss with a charge and Ampère with a current.
+  B51: - III.10: Derivation of clock and ruler from the map.
+  B52: - III.11: A wave law of the tower's own: two tensor polarisations at light's speed (a helicity-two carrier is on file, CRY-669).
+  B53: - III.12: A singularity-free theorem.
+  B54: - III.13: Thermal spectrum and S = A/4.
+  B55: - III.14: Strict growth of a record, hence the arrow.
+  B56: - III.15: The cold start.
+  B57: - III.16: Heat death.
+  B58: - III.17: A measured value for where "now" sits between α = ω.
+  B59: - III.18: The sky as the oldest thing over the sphere.
+  B60: - III.19: Lean theorem for the count three of colours.
+  B61: - III.20: The fourth generation's mass.
+  B62: - III.21: Which count is α (and the strong coupling).
+  B63: - III.22: The running with ln E.
+  B64: - III.23: g of the electron.
+  B65: - III.24: The record for the bit's mean square (Heisenberg 1/2).
+  B66: - III.25: Which count is the lepton ladder.
+  B67: - III.26: Which amplification.
+  B68: - III.27: Where 2/9 enters.
+  B69: - III.28: Ladder per kind for quark masses.
+  B70: - III.29: Quark masses projected.
+  B71: - III.30: Counts for neutrinos, Higgs over its field, strong CP.
+  B72: - III.31: Proton to electron as a bound state.
+  B73: - III.32: Which count for gravity's weakness, Λ, baryons to photons, dark to ordinary.
+  B74: - III.33: Their projection.
+  B75: - III.34: The 1/4 of entropy over area.
+  B76: - III.35: Record for the choice among the six turns of four.
+  B77: - III.36: Derivation of B at a limit sphere.
+  B78: - III.37: A measured bound on the cube side from photon arrival times.
+  B89: - G.7: three record titles say more than their theorems (CRY-086, CRY-085, CRY-083): reword the records.
+  B93: - II.x: the half angle as the Schmidt angle of a pair. By hand: a pure state of a pair has the form cos(lambda)|00> + sin(lambda)|11> with weights alpha = cos^2, omega = sin^2, alpha + omega = 1; its concurrence is 2 sqrt(alpha omega) = cos(theta); its entanglement entropy is -alpha ln alpha - omega ln omega; its largest CHSH value is 2 sqrt(1 + 4 alpha omega), which is 2 sqrt2 at alpha = omega. So the map's numbers are a pair's numbers. To fill: a Lean file with these identities on the project's pair (CRY-854, CRY-857 and the Bell records), and the reading to decide: which two things are the pair (the two chi of light; the two sides of the hinge). Our picture (7 Dec): one long dimension and one coiled round it; pull the coil straight and the other coils; equally coiled in the middle.
+  B97: - II.y: own time is the empty ticks. Computed (CRY-1557): reading the bit as the level's velocity (rest, or one step: the fastest), the own time of a chi's path over a day is exactly E, so alpha is the share of own time and N = alpha/omega is rest over motion; no constant enters. To fill: a Lean theorem (sum over a day of sqrt(1 - g_t^2) = E for the 180 roots with bits of size at most one; the statement for the 60 with a bit of size two), and the paper's dictionary row 'tick count and own time' rewritten with it. Open under it: what the quarks' one step of size two a day is.

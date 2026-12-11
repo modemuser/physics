@@ -1,0 +1,28 @@
+E1 one-step join nu{q,r} + mover = root on {4,X}, q, r in 1, 2, 3: False ; nu{q,r} + mover + Lbar{4,X} = 0: False
+E2 roots fixed by the turn of three: 72 {('Q', ('4',)): 6, ('d^c', ('4', 'X')): 3, ('X', ()): 12, ('Q', ('X',)): 6, ('gluon', ()): 6, ('e^c', ('4',)): 1, ('e^c', ('X',)): 1, ('L', ('4', 'X')): 2, ('W', ()): 2, ('ubar(u)', ('X',)): 3, ('u^c', ('4',)): 3, ('Qbar', ('X',)): 6, ('ubar(u)', ('4',)): 3, ('u^c', ('X',)): 3, ('Qbar', ('4',)): 6, ('nu^c/singlet', ('X', '4')): 1, ('Lbar', ('4', 'X')): 2, ('nu^c/singlet', ('4', 'X')): 1, ('dbar', ('4', 'X')): 3, ('ebar', ('X',)): 1, ('ebar', ('4',)): 1}
+E2 colourless, chargeless roots fixed by the turn of three: 4 [('L', ('4', 'X')), ('Lbar', ('4', 'X')), ('nu^c/singlet', ('4', 'X')), ('nu^c/singlet', ('X', '4'))]
+E2 all colourless chargeless roots: {'Lbar': 10, 'nu^c/singlet': 20, 'L': 10}
+E2 roots fixed by the turn of four: 40 {('X', ()): 12, ('Q', ('X',)): 6, ('gluon', ()): 6, ('e^c', ('X',)): 1, ('W', ()): 2, ('ubar(u)', ('X',)): 3, ('Qbar', ('X',)): 6, ('u^c', ('X',)): 3, ('ebar', ('X',)): 1} ; by both turns: 40
+E3 nodes 5, 6, 7, 8 and the affine node (-theta): kind, place, colour, T3: [('Q', ('3',), '3', '-1/2'), ('Q', ('2',), '3', '1/2'), ('Q', ('1',), '3', '-1/2'), ('Q', ('X',), '3', '1/2'), ('Q', ('4',), '3', '-1/2')]
+E3 position of each place along the chain 5-6-7-8-0: {'3': 0, '2': 1, '1': 2, 'X': 3, '4': 4} ; the tick's ring order is 1, 2, 3, 4, X
+E3 coefficient of a mover p>q on the hub (node 4) = position(q) - position(p) for all 20: False  or position(p) - position(q): True {4: 2, 3: 4, 2: 6, 1: 8}
+E3 sums of consecutive chain roots (roots of the A5 on 5, 6, 7, 8, 0): kinds: {'d^c': 4, 'Lbar': 3, 'ubar(u)': 2, 'X': 1}
+E3 the neutral doublet root on {4,X} = (0, 0, 0, 0, -1, -1, -1, 0) = -(a5 + a6 + a7); the mover 4>X = (0, 0, 1, 1, 1, 1, 1, 1) = a3 + a4 + a5 + a6 + a7 + a8
+E3 the hub's root: ebar ('3',) ; node 5: Q ('3',)
+E4 closed triples of the colour triplets on {4,X} (the doublet's partners in its five-bar):
+     ('d^c', 'L', 'Q', 'inside 1,2,3') 18
+     ('d^c', 'Lbar', 'X', 'with 4 or X') 6
+     ('d^c', 'Qbar', 'Qbar', 'with 4 or X') 12
+     ('d^c', 'd^c', 'u^c', 'inside 1,2,3') 18
+     ('d^c', 'dbar', 'gluon', 'with 4 or X') 6
+     ('d^c', 'dbar', 'nu^c/singlet', 'with 4 or X') 18
+     ('d^c', 'ebar', 'ubar', 'with 4 or X') 6
+     ('dbar', 'L', 'X', 'with 4 or X') 6
+     ('dbar', 'Lbar', 'Qbar', 'inside 1,2,3') 18
+     ('dbar', 'Q', 'Q', 'with 4 or X') 12
+     ('dbar', 'd^c', 'gluon', 'with 4 or X') 6
+     ('dbar', 'd^c', 'nu^c/singlet', 'with 4 or X') 18
+     ('dbar', 'dbar', 'ubar', 'inside 1,2,3') 18
+     ('dbar', 'e^c', 'u^c', 'with 4 or X') 6
+E5 the pair with the amount and the three generation places, tick by tick: [(('4', 'X'), ('1', '2', '3')), (('1', 'X'), ('2', '3', '4')), (('1', '2'), ('3', '4', 'X')), (('2', '3'), ('1', '4', 'X')), (('3', '4'), ('1', '2', 'X'))]
+E5 the turn of three commutes with the tick: False ; with W^5 (the still clocks): True ; with W^6: False

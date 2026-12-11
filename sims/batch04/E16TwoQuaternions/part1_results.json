@@ -1,0 +1,132 @@
+{
+  "fano_lines": [
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      1,
+      4,
+      5
+    ],
+    [
+      1,
+      7,
+      6
+    ],
+    [
+      2,
+      4,
+      6
+    ],
+    [
+      2,
+      5,
+      7
+    ],
+    [
+      3,
+      4,
+      7
+    ],
+    [
+      3,
+      6,
+      5
+    ]
+  ],
+  "cayley_dickson_matches_fano_table": true,
+  "part_i": {
+    "even_blocks_L_1_to_3_equal_L_H": true,
+    "odd_blocks_L_1_to_3_equal_R_H": true,
+    "even_bracket_plus_2": true,
+    "odd_bracket_minus_2": true,
+    "off_diagonal_L_4_to_7_D_eq_Lb_C": true,
+    "S8_commutes_with_P_even": false,
+    "S8_diagonal_block": "J4/4 - I4 = (S4_H - I4)/2",
+    "S8_off_diagonal_block": "J4/4",
+    "S8_L_commutators": [
+      {
+        "axis": 1,
+        "comm_frobenius_sq": "8"
+      },
+      {
+        "axis": 2,
+        "comm_frobenius_sq": "8"
+      },
+      {
+        "axis": 3,
+        "comm_frobenius_sq": "8"
+      },
+      {
+        "axis": 4,
+        "comm_frobenius_sq": "8"
+      },
+      {
+        "axis": 5,
+        "comm_frobenius_sq": "8"
+      },
+      {
+        "axis": 6,
+        "comm_frobenius_sq": "8"
+      },
+      {
+        "axis": 7,
+        "comm_frobenius_sq": "8"
+      }
+    ],
+    "S16_commutes_with_P_even_16": false,
+    "Rev16_in_even_odd_basis": "diag(Rev8, Rev8)"
+  },
+  "part_ii": {
+    "F_1_to_3_block_diagonal": true,
+    "F_4_to_7_block_off_diagonal_coupling": true,
+    "A_decouples_at_k4_to_k7_zero_to_AL_oplus_AR": true,
+    "groebner_24_contiguous_orders_eq_t4_to_t7": true,
+    "boundary_16_even_pi_count_all_24_orders": true,
+    "interleaved_counterexample_order": [
+      4,
+      1,
+      5,
+      2,
+      6,
+      3,
+      7
+    ],
+    "interleaved_counterexample_k": [
+      "pi/2",
+      "pi/2",
+      "pi/2",
+      "-pi/2",
+      "pi/2",
+      "pi/2",
+      "pi/2"
+    ],
+    "interleaved_counterexample_A_decouples": true,
+    "interleaved_counterexample_B_decouples": false,
+    "col0_even_F7_F6_F5_F4": [
+      "c4*c5*c6*c7 + s4*s5*s6*s7",
+      "c4*c5*s6*s7 - c6*c7*s4*s5",
+      "-c4*c6*s5*s7 - c5*c7*s4*s6",
+      "c4*c7*s5*s6 - c5*c6*s4*s7"
+    ],
+    "col0_off_F7_F6_F5_F4": [
+      "-c4*s5*s6*s7 - c5*c6*c7*s4",
+      "-c4*c6*c7*s5 + c5*s4*s6*s7",
+      "-c4*c5*c7*s6 - c6*s4*s5*s7",
+      "-c4*c5*c6*s7 + c7*s4*s5*s6"
+    ],
+    "V7_with_S8_oplus_S8_at_k4_to_k7_zero_equals_VL_oplus_VR": true,
+    "cp_V7_k123_matches_expected": true,
+    "C_val_B": "168/5525",
+    "quartic_2134": "1/2",
+    "quartic_4321": "-1/2",
+    "cos_alpha_B": "-24/85",
+    "cp_V7_with_k4_eq_2m": "(lambda - 1)*(lambda + 1)*(85*lambda**2 + 48*lambda + 85)*(2640625*lambda**4 - 489118*lambda**2 + 2640625)**3/1565089282989501953125",
+    "cp_W_E12_with_m": "(25*lambda**2 - 14*lambda + 25)*(25*lambda**2 + 14*lambda + 25)*(5525*lambda**2 - 336*lambda + 5525)**2*(44890625*lambda**4 + 83515522*lambda**2 + 44890625)**2/38446418236637115478515625",
+    "cp_V7_rest_k4_eq_2m": "(lambda - 1)*(lambda + 1)*(25*lambda**2 - 14*lambda + 25)**4*(25*lambda**2 + 14*lambda + 25)**3/6103515625",
+    "cp_W_E12_rest_m": "(25*lambda**2 - 14*lambda + 25)**5*(25*lambda**2 + 14*lambda + 25)**3/152587890625",
+    "V7_k4_gives_E12_mass_shell": false
+  }
+}

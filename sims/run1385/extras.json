@@ -1,0 +1,282 @@
+{
+ "proton_minus_neutron_same_copy": [
+  {
+   "copy": 1,
+   "sq_of_difference": 2,
+   "is_root": true,
+   "difference": "carriers(Q1)#3",
+   "Q": "1"
+  },
+  {
+   "copy": 2,
+   "sq_of_difference": 2,
+   "is_root": true,
+   "difference": "carriers(Q1)#3",
+   "Q": "1"
+  },
+  {
+   "copy": 3,
+   "sq_of_difference": 2,
+   "is_root": true,
+   "difference": "carriers(Q1)#3",
+   "Q": "1"
+  },
+  {
+   "copy": 4,
+   "sq_of_difference": 2,
+   "is_root": true,
+   "difference": "carriers(Q1)#3",
+   "Q": "1"
+  }
+ ],
+ "proton_minus_neutron_distinct_over_colour_choices": 4,
+ "carrier_roots_of_charge_1": [
+  "carriers(Q1)#3"
+ ],
+ "uuu": {
+  "vectors": 4,
+  "squares": [
+   12
+  ],
+  "Q": [
+   "2"
+  ]
+ },
+ "ddd": {
+  "vectors": 4,
+  "squares": [
+   12
+  ],
+  "Q": [
+   "-1"
+  ]
+ },
+ "hydrogen_shaped_three_root_split": [
+  {
+   "copy": 1,
+   "split": [
+    "nocharge(Q0)#98",
+    "nocharge(Q0)#181",
+    "nocharge(Q0)#237"
+   ],
+   "pairings": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "copy": 2,
+   "split": [
+    "nocharge(Q0)#99",
+    "nocharge(Q0)#182",
+    "nocharge(Q0)#238"
+   ],
+   "pairings": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "copy": 3,
+   "split": [
+    "nocharge(Q0)#183",
+    "nocharge(Q0)#184",
+    "nocharge(Q0)#239"
+   ],
+   "pairings": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "copy": 4,
+   "split": [
+    "nocharge(Q0)#126",
+    "nocharge(Q0)#127",
+    "nocharge(Q0)#128"
+   ],
+   "pairings": [
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "proton_shaped_mixed_copies_vectors_by_square": {
+  "8": 4,
+  "4": 12,
+  "2": 4
+ },
+ "proton_plus_positron_same_copy_square": 16,
+ "proton_minus_positron_same_copy_square_and_Q": [
+  4,
+  "0"
+ ],
+ "proton_minus_positron_same_copy_is": [
+  "not a root",
+  null
+ ],
+ "triples_by_copies_used": {
+  "proton": {
+   "2": {
+    "vectors": 4,
+    "triples_per_vector": [
+     18
+    ],
+    "copies_used": [
+     3
+    ],
+    "single_roots": [
+     "e~@-4",
+     "e~@-3",
+     "e~@-2",
+     "e~@-1"
+    ]
+   },
+   "4": {
+    "vectors": 12,
+    "triples_per_vector": [
+     9
+    ],
+    "copies_used": [
+     2
+    ],
+    "single_roots": null,
+    "example_ways": [
+     [
+      "nu^c@1",
+      "weakpair(Q1)#122"
+     ],
+     [
+      "e^c@1",
+      "weakpair(Q0)#121"
+     ],
+     [
+      "u[3c]@1",
+      "coltrip(Q1/3)#116"
+     ],
+     [
+      "u[2c]@1",
+      "coltrip(Q1/3)#113"
+     ],
+     [
+      "u[1c]@1",
+      "coltrip(Q1/3)#108"
+     ],
+     [
+      "e~@-3",
+      "nocharge(Q0)#237"
+     ],
+     [
+      "nocharge(Q0)#181",
+      "e~@-4"
+     ]
+    ],
+    "example_triple": [
+     "d[1c]@1",
+     "u[2c]@1",
+     "u[3c]@2"
+    ],
+    "Q_colour": [
+     "1",
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "8": {
+    "vectors": 4,
+    "triples_per_vector": [
+     3
+    ],
+    "copies_used": [
+     1
+    ],
+    "single_roots": null
+   }
+  },
+  "neutron": {
+   "2": {
+    "vectors": 4,
+    "triples_per_vector": [
+     18
+    ],
+    "copies_used": [
+     3
+    ],
+    "single_roots": [
+     "nu~@-4",
+     "nu~@-3",
+     "nu~@-2",
+     "nu~@-1"
+    ]
+   },
+   "4": {
+    "vectors": 12,
+    "triples_per_vector": [
+     9
+    ],
+    "copies_used": [
+     2
+    ],
+    "single_roots": null,
+    "example_ways": [
+     [
+      "nu^c@1",
+      "weakpair(Q0)#119"
+     ],
+     [
+      "e^c@1",
+      "weakpair(Q-1)#118"
+     ],
+     [
+      "d[3c]@1",
+      "coltrip(Q1/3)#116"
+     ],
+     [
+      "d[2c]@1",
+      "coltrip(Q1/3)#113"
+     ],
+     [
+      "d[1c]@1",
+      "coltrip(Q1/3)#108"
+     ],
+     [
+      "nu~@-3",
+      "nocharge(Q0)#237"
+     ],
+     [
+      "nocharge(Q0)#181",
+      "nu~@-4"
+     ]
+    ],
+    "example_triple": [
+     "u[1c]@1",
+     "d[2c]@1",
+     "d[3c]@2"
+    ],
+    "Q_colour": [
+     "0",
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "8": {
+    "vectors": 4,
+    "triples_per_vector": [
+     3
+    ],
+    "copies_used": [
+     1
+    ],
+    "single_roots": null
+   }
+  }
+ }
+}

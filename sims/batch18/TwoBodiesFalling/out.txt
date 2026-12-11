@@ -1,0 +1,20 @@
+=== 1. EMRI check (M1 = 1e-5 << M2 = 1.0) vs CRY-1205 exact fall law ===
+  Max |v_loc^2 - v_CRY1205^2| = 1.585e-05
+
+=== 2. Two equal bodies (M=1.0, d0=10.0) falling to d_crit & turn-back check ===
+  Point (R=0), m=0.05              | d_crit=2.000 | t_crit=  32.92 | bounced=False | d_min=1.993
+  Point (R=0), m=0.60              | d_crit=2.000 | t_crit=  35.14 | bounced=False | d_min=1.997
+  Point (R=0), m=1.25              | d_crit=2.000 | t_crit=  51.96 | bounced=False | d_min=1.996
+  Point (R=0), m=1.48 (bounce!)    | d_crit=2.000 | t_crit=  NEVER | bounced=True  | d_min=2.912
+  Star M/R=0.98, m=0.05            | d_crit=2.041 | t_crit=  32.82 | bounced=False | d_min=2.035
+  Star M/R=0.80, m=0.05            | d_crit=1.768 | t_crit=  33.48 | bounced=False | d_min=1.765
+  Star M/R=0.80, m=0.90            | d_crit=1.768 | t_crit=   39.7 | bounced=False | d_min=1.764
+  Star M/R=0.80, m=1.45 (bounce!)  | d_crit=1.768 | t_crit=  NEVER | bounced=True  | d_min=2.335
+
+=== 3. Point-body logarithmic approach d -> M/2 = 0.5 (M=1, m=0.05, d0=10) ===
+  d=1.000 (d - M/2 = 4.996e-01) at t = 35.94
+  d=0.700 (d - M/2 = 1.987e-01) at t = 37.92
+  d=0.550 (d - M/2 = 4.989e-02) at t = 40.72
+  d=0.510 (d - M/2 = 9.906e-03) at t = 43.96
+  d=0.502 (d - M/2 = 1.982e-03) at t = 47.18
+Saved results.json successfully.

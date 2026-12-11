@@ -1,0 +1,15 @@
+three directions (speed of the field's waves 1/sqrt 3: D = 20 is reached after about 35 ticks)
+  T=  5  cross -0.000359   own 3.0588   cross/own -1.17e-04
+  T= 10  cross -0.001430   own 3.0695   cross/own -4.66e-04
+  T= 20  cross -0.006907   own 3.0518   cross/own -2.26e-03
+  T= 30  cross -0.031641   own 3.0485   cross/own -1.04e-02
+three directions, T = 10, against the distance
+  D=  6  cross -0.252439   cross * D^2 -9.0878
+  D= 10  cross -0.030281   cross * D^2 -3.0281
+  D= 20  cross -0.001430   cross * D^2 -0.5722
+  D= 30  cross -0.000303   cross * D^2 -0.2727
+a line (D = 40, reached after 40 ticks)
+  T=  5  cross -0.020879   own 7.2999
+  T= 10  cross -0.082144   own 9.1026
+  T= 20  cross -0.366069   own 10.8645
+  T= 30  cross -1.050910   own 11.8963

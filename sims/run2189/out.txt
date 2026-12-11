@@ -1,0 +1,94 @@
+== 0. setup
+OK   0 E12 = E8 + span(n_1..n_4): basis change unimodular and Gram = diag(C_E8, -(J - I))
+
+== A. P2: geometric (Clifford) product, exact, orthogonal basis over Q
+OK   A0 Bourbaki simple roots in standard coordinates have Gram = C_E8
+OK   A0 n_i = (f0 + w_i)/2: <n_i, n_j> = 0 if i = j else -1
+OK   A1 same link: (a + c n)(a' + c' n) has no c c' part (n_i^2 = 0)
+OK   A1 same link: (a + c n)(a' + c' n) = a a' + (c' a - c a') n exactly (cross terms survive)
+OK   A4 two links: the c c' part is c c' n_i n_j with scalar part -c c' (nothing collapses across links)
+OK   A2 on one link V = a_1...a_m + B n_i: (V - a_1...a_m) n_i = 0 (the link part is nilpotent)
+OK   A3 the versor's action equals the 12x12 product of the reflections s_(a_k + c_k n_i) (P1 = P2 as actions) | blade counts [45, 12, 12, 104, 104, 124, 180, 180, 145, 448, 360, 444, 446, 562, 562]
+   reading: V = A (1 + u n_i), (u n_i)^2 = 0, so each link carries an E8 versor A times a null rotation exp(u ^ n_i)
+OK   B0 e9_run agrees with core.tick.stack_level_after (10 roots, 45 ticks)
+
+== B. Q1: one root.  (i) level reading: a frame = one level of the stack; content = the roots W^t a at the ticks spent there
+   K = 4 frames:
+     rest: {'links lit 2': 28, 'roots': 28, 'whole product E12 identity False': 18, 'links closed in E12: 3': 16, 'links closed in E8 (w=+-1): 3': 16, 'lR multiset (0, 0, 0, 0)': 10, 'lR multiset (0, 0, 0, 4)': 10, 'links closed in E12: 4': 10, 'links closed in E8 (w=+-1): 4': 10, 'reflections per link (0, 0, 12, 18)': 10, 'reflections per link (0, 0, 6, 24)': 10, 'whole product E12 identity True': 10, 'lR multiset (0, 0, 0, 2)': 6, 'reflections per link (0, 0, 10, 20)': 6}
+     moving: {'links closed in E12: 0': 212, 'links closed in E8 (w=+-1): 0': 212, 'links lit 4': 212, 'roots': 212, 'whole product E12 identity False': 212, 'lR multiset (7, 7, 7, 7)': 60, 'lR multiset (8, 8, 8, 8)': 60, 'reflections per link (15, 15, 15, 15)': 60, 'reflections per link (30, 30, 30, 30)': 60, 'lR multiset (6, 6, 6, 6)': 40, 'reflections per link (10, 10, 10, 10)': 40, 'lR multiset (5, 5, 6, 6)': 30, 'reflections per link (7, 7, 8, 8)': 30, 'lR multiset (4, 4, 4, 4)': 12}
+   K = 8 frames:
+     rest: {'links lit 2': 28, 'roots': 28, 'whole product E12 identity False': 18, 'links closed in E12: 3': 16, 'links closed in E8 (w=+-1): 3': 16, 'lR multiset (0, 0, 0, 0)': 10, 'lR multiset (0, 0, 0, 4)': 10, 'links closed in E12: 4': 10, 'links closed in E8 (w=+-1): 4': 10, 'reflections per link (0, 0, 12, 18)': 10, 'reflections per link (0, 0, 6, 24)': 10, 'whole product E12 identity True': 10, 'lR multiset (0, 0, 0, 2)': 6, 'reflections per link (0, 0, 10, 20)': 6}
+     moving: {'links closed in E12: 0': 212, 'links closed in E8 (w=+-1): 0': 212, 'links lit 4': 212, 'roots': 212, 'whole product E12 identity False': 212, 'lR multiset (4, 4, 4, 4)': 72, 'lR multiset (8, 8, 8, 8)': 60, 'reflections per link (30, 30, 30, 30)': 60, 'reflections per link (60, 60, 60, 60)': 60, 'lR multiset (6, 6, 6, 6)': 50, 'reflections per link (20, 20, 20, 20)': 40, 'lR multiset (2, 2, 6, 6)': 30, 'reflections per link (14, 14, 16, 16)': 30, 'reflections per link (12, 12, 12, 12)': 12}
+   K = 12 frames:
+     rest: {'links lit 2': 28, 'roots': 28, 'whole product E12 identity False': 18, 'links closed in E12: 3': 16, 'links closed in E8 (w=+-1): 3': 16, 'lR multiset (0, 0, 0, 0)': 10, 'lR multiset (0, 0, 0, 4)': 10, 'links closed in E12: 4': 10, 'links closed in E8 (w=+-1): 4': 10, 'reflections per link (0, 0, 12, 18)': 10, 'reflections per link (0, 0, 6, 24)': 10, 'whole product E12 identity True': 10, 'lR multiset (0, 0, 0, 2)': 6, 'reflections per link (0, 0, 10, 20)': 6}
+     moving: {'links closed in E12: 0': 212, 'links closed in E8 (w=+-1): 0': 212, 'links lit 4': 212, 'roots': 212, 'whole product E12 identity False': 212, 'lR multiset (7, 7, 7, 7)': 60, 'lR multiset (8, 8, 8, 8)': 60, 'reflections per link (45, 45, 45, 45)': 60, 'reflections per link (90, 90, 90, 90)': 60, 'lR multiset (4, 4, 4, 4)': 52, 'reflections per link (30, 30, 30, 30)': 40, 'lR multiset (4, 4, 5, 5)': 30, 'reflections per link (21, 21, 24, 24)': 30, 'reflections per link (18, 18, 18, 18)': 12}
+   one day (30 states), levels in the drift direction:
+     rest: {'closed E8 2': 2, 'closed E8 3': 16, 'closed E8 4': 10, 'levels 2': 28, 'links lit 2': 28, 'roots': 28, 'sum lR 0': 10, 'sum lR 2': 8, 'sum lR 4': 10}
+     |f|=1: {'closed E8 1': 58, 'closed E8 2': 2, 'levels 2': 2, 'levels 3': 58, 'links lit 2': 2, 'links lit 3': 58, 'roots': 60, 'sum lR 12': 20, 'sum lR 14': 30, 'sum lR 16': 10}
+     |f|=2: {'closed E8 0': 40, 'closed E8 1': 20, 'levels 3': 20, 'levels 4': 40, 'links lit 3': 20, 'links lit 4': 40, 'roots': 60, 'sum lR 16': 40, 'sum lR 18': 20}
+     |f|=3: {'closed E8 0': 40, 'levels 4': 20, 'levels 5': 20, 'links lit 4': 40, 'roots': 40, 'sum lR 18': 12, 'sum lR 20': 24, 'sum lR 22': 4}
+     |f|=4: {'closed E8 0': 30, 'levels 5': 22, 'levels 6': 8, 'links lit 4': 30, 'roots': 30, 'sum lR 22': 30}
+     |f|=5: {'closed E8 0': 12, 'levels 6': 10, 'levels 7': 2, 'links lit 4': 12, 'roots': 12, 'sum lR 12': 2, 'sum lR 14': 10}
+     |f|=6: {'closed E8 0': 10, 'levels 6': 2, 'levels 7': 8, 'links lit 4': 10, 'roots': 10, 'sum lR 18': 10}
+   (ii) tick reading: frame k = the root at tick k; over 30, 60, 120 ticks
+     T = 30: {'closed E12 0': 240, 'closed E8 0': 238, 'closed E8 2': 2, 'closed E8 to +1: 0': 238, 'closed E8 to +1: 2': 2, 'whole E12 id False': 240}
+     T = 60: {'closed E12 0': 240, 'closed E8 0': 240, 'closed E8 to +1: 0': 240, 'whole E12 id False': 240}
+     T = 120: {'closed E12 0': 240, 'closed E8 0': 212, 'closed E8 4': 28, 'closed E8 to +1: 0': 212, 'closed E8 to +1: 4': 28, 'whole E12 id False': 240}
+   (iii) body reading: frame k = the generation C4^(k mod 4) a, height k div 4 (layer) or its own stack level
+     ladder (matter) roots: 128
+     K = 4: {'layer: closed E8 0, E12 0, tau2 (2, 2, 2, 2)': 128, 'level: closed E8 0, E12 0, tau2 (2, 2, 2, 2)': 128}
+     K = 8: {'layer: closed E8 4, E12 0, tau2 (2, 2, 2, 2)': 128, 'level: closed E8 4, E12 0, tau2 (2, 8, 18, 32)': 32, 'level: closed E8 4, E12 1, tau2 (0, 2, 2, 8)': 32, 'level: closed E8 4, E12 1, tau2 (0, 2, 8, 18)': 32, 'level: closed E8 4, E12 0, tau2 (8, 18, 32, 50)': 16, 'level: closed E8 4, E12 0, tau2 (18, 32, 50, 72)': 16}
+     K = 12: {'layer: closed E8 0, E12 0, tau2 (8, 8, 8, 8)': 128, 'level: closed E8 0, E12 0, tau2 (0, 2, 8, 18)': 32, 'level: closed E8 0, E12 0, tau2 (0, 2, 2, 8)': 32, 'level: closed E8 0, E12 0, tau2 (8, 18, 32, 50)': 24, 'level: closed E8 0, E12 0, tau2 (2, 8, 18, 32)': 24, 'level: closed E8 0, E12 0, tau2 (18, 32, 50, 72)': 8, 'level: closed E8 0, E12 0, tau2 (32, 50, 72, 98)': 8}
+     K = 16: {'layer: closed E8 4, E12 0, tau2 (8, 8, 8, 8)': 128, 'level: closed E8 4, E12 0, tau2 (8, 32, 72, 128)': 32, 'level: closed E8 4, E12 1, tau2 (0, 8, 8, 32)': 32, 'level: closed E8 4, E12 1, tau2 (0, 8, 32, 72)': 32, 'level: closed E8 4, E12 0, tau2 (32, 72, 128, 200)': 16, 'level: closed E8 4, E12 0, tau2 (72, 128, 200, 288)': 16}
+
+== C. Q2: nucleon clusters (objects of runs 2175, 2188: 10 proton roots, 10 neutron roots, 30 closed fours)
+OK   C0 every closed four has two of each kind
+   S1 free chain p,n,p,n,..: all four links closed in E8 at A = [8, 16, 24, 32, 40, 48, 56, 64]
+   S1 free chain p,n,p,n,..: all four closed in E12 at A = [] | whole interleaved product E12 identity at A = [] | its E8 block +-1 at A = []
+   S1 free chain p,n,p,n,..: binding B = sum (m_i - l_R(w_i)) by A: 1:0 2:0 3:0 4:0 5:2 6:4 7:6 8:8 9:8 10:8 11:8 12:8 13:10 14:12 15:14 16:16 17:16 18:16 19:16 20:16 21:18 22:20 23:22 24:24 25:24 26:24 27:24 28:24 29:26 30:28 31:30 32:32 33:32 34:32 35:32 36:32 37:34 38:36 39:38 40:40 41:40 42:40 43:40 44:40 45:42 46:44 47:46 48:48
+OK   C1 free chain: all links closed in E8 exactly at A = 8, 16, 24, ... (prediction C1)
+OK   C1 free chain: never closed in E12 (prediction C1)
+   S1 tau^2 per link at A = 8, 16, 24, 32: [[2, 2, 2, 2], [8, 8, 8, 8], [18, 18, 18, 18], [32, 32, 32, 32]]
+
+   S2: alphas, one closed four a frame.  The four-spaces of the 30 fours:
+OK   C2 an alpha's E8 part is -1 on the span of its four, +1 across (l_R = 4, order 2)
+     distinct four-spaces among the 30 fours: 15; pairs with the same space: 15; complementary pairs (product -1): 0
+     a link closes (E8 part +-1) with 1 alpha: False; 2 alphas: +1 True (a = b only: False), -1 False; 3 alphas: 0 triples
+OK   C2 the tick maps closed fours to closed fours
+   S2 same four every frame: all four links closed in E8 at A = [32, 64, 96, 128, 160]
+   S2 same four every frame: all four closed in E12 at A = [] | whole interleaved product E12 identity at A = [] | its E8 block +-1 at A = []
+   S2 same four every frame: binding B = sum (m_i - l_R(w_i)) by A: 4:0 8:0 12:0 16:0 20:8 24:16 28:24 32:32 36:32 40:32 44:32 48:32 52:40 56:48 60:56 64:64 68:64 72:64 76:64 80:64 84:72 88:80 92:88 96:96 100:96 104:96 108:96 112:96 116:104 120:112 124:120 128:128 132:128 136:128 140:128 144:128 148:136 152:144 156:152 160:160
+   S2 fours in tick order (W f): all four links closed in E8 at A = []
+   S2 fours in tick order (W f): all four closed in E12 at A = [] | whole interleaved product E12 identity at A = [] | its E8 block +-1 at A = []
+   S2 fours in tick order (W f): binding B = sum (m_i - l_R(w_i)) by A: 4:0 8:0 12:0 16:0 20:4 24:8 28:12 32:16 36:20 40:24 44:28 48:32 52:36 56:40 60:44 64:48 68:52 72:56 76:60 80:64 84:68 88:72 92:76 96:80 100:84 104:88 108:92 112:96 116:100 120:104 124:108 128:112 132:116 136:120 140:124 144:128 148:134 152:140 156:146 160:152
+     the orbit of f0 under the tick has 10 fours
+
+   the same with H0 = 0 (the first layer has no link part):
+   S1 (H0 = 0): all four links closed in E8 at A = [8, 16, 24, 32]
+   S1 (H0 = 0): all four closed in E12 at A = [] | whole interleaved product E12 identity at A = [] | its E8 block +-1 at A = []
+   S1 (H0 = 0): binding B = sum (m_i - l_R(w_i)) by A: 1:0 2:0 3:0 4:0 5:2 6:4 7:6 8:8 9:8 10:8 11:8 12:8 13:10 14:12 15:14 16:16 17:16 18:16 19:16 20:16 21:18 22:20 23:22 24:24 25:24 26:24 27:24 28:24 29:26 30:28 31:30 32:32
+   S2 same four (H0 = 0): all four links closed in E8 at A = [32, 64]
+   S2 same four (H0 = 0): all four closed in E12 at A = [] | whole interleaved product E12 identity at A = [8, 16] | its E8 block +-1 at A = [8, 16]
+   S2 same four (H0 = 0): binding B = sum (m_i - l_R(w_i)) by A: 4:0 8:0 12:0 16:0 20:8 24:16 28:24 32:32 36:32 40:32 44:32 48:32 52:40 56:48 60:56 64:64
+
+   S3: one nucleon root followed by the tick, frame k = W^k r (the ring of ten, alternating kinds)
+     A <= 80 at which all four links close in E8, by starting root: {(): 20}
+     kinds on the four links (last root): [['n'], ['p'], ['n'], ['p']] | orbit length 10
+   S3 tick order from p_0: all four links closed in E8 at A = []
+   S3 tick order from p_0: all four closed in E12 at A = [] | whole interleaved product E12 identity at A = [] | its E8 block +-1 at A = []
+   S3 tick order from p_0: binding B = sum (m_i - l_R(w_i)) by A: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:0 14:0 15:0 16:0 17:0 18:0 19:0 20:0 21:2 22:4 23:6 24:8 25:8 26:8 27:8 28:8 29:10 30:12 31:14 32:16 33:16 34:16 35:16 36:16 37:18 38:20 39:22 40:24 41:24 42:24 43:24 44:24 45:26 46:28 47:30 48:32
+
+   S4: free choice: least number m of nucleon frames on ONE link (heights 0..m-1) whose product is the identity of E12
+     m = 4 sanity: nucleon roots AND their opposites: words (right half representative) closing in E12: 40 | example [['-p', '-p'], ['p', 'p']]
+     m = 2 : words (right half representative) closing in E12: 0 | example None
+     m = 4 : words (right half representative) closing in E12: 0 | example None
+     m = 6 : words (right half representative) closing in E12: 0 | example None
+     m = 8 : words (right half representative) closing in E12: 0 | example None
+
+== D. across links
+   S1 at A = 8: each link w = 1;  grouped product == interleaved product: False;  interleaved E12 identity: False
+   interleaved product: E8 block identity False; order 0 (0 = infinite or > 200)
+   do the four link products commute (S1, A = 8)? [[True, False, False, False], [False, True, False, False], [False, False, True, False], [False, False, False, True]]
+   for comparison, the day vector b has |b|^2 = 30
+
+FAILS: []

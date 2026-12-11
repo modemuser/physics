@@ -1,0 +1,9 @@
+# Run 1973: what every charge does to a frame; own time as a charge. Predictions, before running (7 Dec 2026)
+
+Searched first: CRY-1734 (run 1972: colour moves a frame only along the observer's time; a clock and a shift), CRY-1512 (the turn of four turns the links), CRY-1468 (the four copies differ by one in day sum), CRY-851 (the four copies and the tetrahedron), CRY-1515, CRY-1520, run 1964 (T is a linear label with coefficients (-8, -12, -8, 24, -4, -10, 0, 0) on the simple roots; not a function of Y and T3). Not on file: the general statement for every charge, and T written in the charges.
+
+P1. The roots perpendicular to alpha_7, alpha_8 and the highest root (the three reflections of the turn of four) are a D5, 40 roots: the group of one generation, SO(10). The turn of four fixes each of them, so each has a frame f(g) w, pure time, and for EVERY root a and every such g: v(s_g a) = v(a) - <a, g> f(g) w. So the whole group of one generation, colour, weak isospin and the rest, moves a frame only along the observer's time.
+P2. So within one generation all sixteen states have ONE spatial part, and the four generations (copies) have the four turns of it: kind and colour are own time; generation is direction in space. Check: 128 matter roots, 4 spatial parts, each on 32 roots, one for each copy.
+P3. Own time is a charge: T = a Y + b T3 + c (colour) + d (B - L) + a constant for each copy, exactly, on the 128 matter roots. I do not know the coefficients; from run 1972 the colour step is 8 and from the leptons (e 18, nu 6) the weak step is 12.
+P4. A charge whose own root has day sum zero does not move the frame at all. Which of the 40 have f = 0? Guess: few or none.
+P5. The clock-and-shift relation holds for weak isospin too, on two states: the two members of a doublet differ by 12 in T, so with U = exp(2 pi i T/24) the weak reflection gives -U.

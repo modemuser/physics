@@ -1,0 +1,24 @@
+15:38:19 probe v2: fall (2D)
+  fall a=24 axis m=2.0 w=4: lambda_ray = 0.9948 ± 0.0005 [match]; vs GR rays 0.9562; g/gN 0.958 (rays 0.959); clock-only lambda_ray 0.9936 ± 0.0006 [match]; edge 0.0e+00; 9+5s
+  fall a=24 diag m=2.0 w=4: lambda_ray = 0.9968 ± 0.0036 [match]; vs GR rays 0.9617; g/gN 0.962 (rays 0.962); clock-only lambda_ray 0.9959 ± 0.0031 [match]; edge 0.0e+00; 11+5s
+  fall a=32 axis m=2.0 w=4: lambda_ray = 0.9953 ± 0.0001 [match]; vs GR rays 0.9585; g/gN 0.960 (rays 0.957); clock-only lambda_ray 0.9942 ± 0.0002 [match]; edge 0.0e+00; 12+8s
+  fall a=32 diag m=2.0 w=4: lambda_ray = 0.9949 ± 0.0015 [match]; vs GR rays 0.9618; g/gN 0.963 (rays 0.962); clock-only lambda_ray 0.9949 ± 0.0015 [match]; edge 0.0e+00; 12+8s
+  fall a=48 axis m=2.0 w=4: lambda_ray = 0.9957 ± 0.0001 [match]; vs GR rays 0.9590; g/gN 0.970 (rays 0.963); clock-only lambda_ray 0.9949 ± 0.0001 [match]; edge 2.4e-04; 17+15s
+  fall a=48 diag m=2.0 w=4: lambda_ray = 0.9924 ± 0.0018 [match]; vs GR rays 0.9600; g/gN 0.964 (rays 0.969); clock-only lambda_ray 0.9939 ± 0.0019 [match]; edge 1.7e-04; 19+15s
+  fall a=64 axis m=2.0 w=4: lambda_ray = 0.9947 ± 0.0001 [invalid (wall)]; vs GR rays 0.9574; g/gN 0.976 (rays 0.970); clock-only lambda_ray 0.9935 ± 0.0002 [invalid (wall)]; edge 2.3e-02; 28+23s
+  fall a=64 diag m=2.0 w=4: lambda_ray = 0.9945 ± 0.0023 [invalid (wall)]; vs GR rays 0.9619; g/gN 0.975 (rays 0.977); clock-only lambda_ray 0.9941 ± 0.0020 [invalid (wall)]; edge 2.1e-02; 23+25s
+  fall a=48 axis m=2.0 w=3: lambda_ray = 0.9963 ± 0.0001 [invalid (wall)]; vs GR rays 0.9310; g/gN 0.937 (rays 0.930); clock-only lambda_ray 0.9952 ± 0.0001 [invalid (wall)]; edge 1.4e-03; 18+16s
+  fall a=48 axis m=2.0 w=6: lambda_ray = 0.9948 ± 0.0002 [match]; vs GR rays 0.9779; g/gN 1.005 (rays 0.998); clock-only lambda_ray 0.9942 ± 0.0002 [match]; edge 1.4e-04; 22+16s
+  fall a=48 axis m=2.0 w=8: lambda_ray = 0.9932 ± 0.0004 [match]; vs GR rays 0.9824; g/gN 1.028 (rays 1.029); clock-only lambda_ray 0.9927 ± 0.0004 [match]; edge 6.7e-04; 18+16s
+  fall a=32 axis m=1.0 w=4: lambda_ray = 0.9992 ± 0.0001 [match]; vs GR rays 0.9605; g/gN 0.960 (rays 0.949); clock-only lambda_ray 0.9973 ± 0.0001 [match]; edge 3.0e-04; 13+8s
+  fall a=40 diag m=1.5 w=5: lambda_ray = 0.9966 ± 0.0021 [match]; vs GR rays 0.9752; g/gN 0.998 (rays 0.988); clock-only lambda_ray 0.9960 ± 0.0021 [match]; edge 4.0e-05; 15+11s
+  fall a=56 axis m=3.0 w=3.5: lambda_ray = 0.9974 ± 0.0001 [match]; vs GR rays 0.9504; g/gN 0.957 (rays 0.951); clock-only lambda_ray 0.9967 ± 0.0001 [match]; edge 4.1e-05; 37+19s
+15:45:45 probe v2: light (2D)
+  light b=24 k0=0.8 w=8: lambda_L = 0.9506 ± 0.0014 [invalid (wall)] -> kappa_eff 3.802 ± 0.006; dy last -13.393 (rays -14.099, GR rays -13.862); clock-only lambda 0.9553 ± 0.0017 [invalid (wall)] -> 1.911; ray full/clock 1.890; edge 2.0e-03; 86s
+  light b=32 k0=0.8 w=8: lambda_L = 0.9778 ± 0.0018 [invalid (wall)] -> kappa_eff 3.911 ± 0.007; dy last -10.655 (rays -10.902, GR rays -9.507); clock-only lambda 0.9947 ± 0.0032 [invalid (wall)] -> 1.989; ray full/clock 1.984; edge 1.4e-03; 80s
+  light b=48 k0=0.8 w=8: lambda_L = 0.9943 ± 0.0022 [match] -> kappa_eff 3.977 ± 0.009; dy last -6.134 (rays -6.177, GR rays -5.273); clock-only lambda 0.9984 ± 0.0065 [match] -> 1.997; ray full/clock 1.998; edge 1.7e-04; 83s
+  light b=24 k0=0.5 w=12: lambda_L = 0.9833 ± 0.0019 [invalid (wall)] -> kappa_eff 3.933 ± 0.007; dy last -8.845 (rays -8.973, GR rays -9.685); clock-only lambda 0.8949 ± 0.0032 [invalid (wall)] -> 1.790; ray full/clock 1.865; edge 1.7e-03; 71s
+  light b=32 k0=0.5 w=12: lambda_L = 1.0406 ± 0.0033 [invalid (wall)] -> kappa_eff 4.162 ± 0.013; dy last -7.134 (rays -6.839, GR rays -7.038); clock-only lambda 0.9748 ± 0.0059 [invalid (wall)] -> 1.950; ray full/clock 1.901; edge 1.4e-03; 61s
+  light b=48 k0=0.5 w=12: lambda_L = 0.9899 ± 0.0037 [match] -> kappa_eff 3.960 ± 0.015; dy last -3.985 (rays -4.027, GR rays -3.884); clock-only lambda 0.9880 ± 0.0080 [match] -> 1.976; ray full/clock 1.997; edge 2.2e-04; 65s
+  light b=40 k0=0.6 w=10: lambda_L = 0.9866 ± 0.0022 [match] -> kappa_eff 3.946 ± 0.009; dy last -5.797 (rays -5.896, GR rays -5.476); clock-only lambda 0.9866 ± 0.0065 [match] -> 1.973; ray full/clock 1.992; edge 5.3e-04; 69s
+15:56:52 probe v2 all done in 1112s

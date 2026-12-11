@@ -1,0 +1,15 @@
+{
+ "(1, 2, 0) (-1, 1, -1) ONE-r": true,
+ "(1, 2, 0) (-1, 1, -1) ONE-p": true,
+ "(1, 2, 0) (-1, 1, -1) BLOCK-15": true,
+ "(1, 2, 0) (1, -1, 1) ONE-r": true,
+ "(1, 2, 0) (1, -1, 1) ONE-p": true,
+ "(1, 2, 0) (1, -1, 1) BLOCK-15": true,
+ "(2, 0, 1) (-1, 1, 1) ONE-r": true,
+ "(2, 0, 1) (-1, 1, 1) ONE-p": true,
+ "(2, 0, 1) (-1, 1, 1) BLOCK-15": true,
+ "fed ticks BLOCK-15": true,
+ "G6_mismatches_all_54": 0,
+ "unpacked vs packed (1, 2, 0) (-1, 1, -1)": true,
+ "unpacked vs packed (2, 0, 1) (0, -1, 0)": true
+}

@@ -1,0 +1,11 @@
+label : W
+generic_k : {'commutant_dim': 40, 'real_eigs': [(-1.0, 1), (1.0, 1)], 'n_distinct': 8, 'max_mult': 3}
+k_independent_commutant_dim : 1
+special_k : {'0': {'commutant_dim': 130, 'real_eigs': [(-1.0, 7), (1.0, 9)], 'n_distinct': 2, 'max_mult': 9}, 'pi*e0': {'commutant_dim': 100, 'real_eigs': [(-1.0, 1), (1.0, 1)], 'n_distinct': 4, 'max_mult': 7}, 'pi*(1..1)': {'commutant_dim': 100, 'real_eigs': [(1.0, 7), (-1.0, 7)], 'n_distinct': 4, 'max_mult': 7}, '2pi*e0': {'commutant_dim': 130, 'real_eigs': [(1.0, 7), (-1.0, 9)], 'n_distinct': 2, 'max_mult': 9}, '0.5*e0': {'commutant_dim': 52, 'real_eigs': [(1.0, 1), (-1.0, 1)], 'n_distinct': 6, 'max_mult': 4}, '0.3(1..1)': {'commutant_dim': 40, 'real_eigs': [(-1.0, 1), (1.0, 1)], 'n_distinct': 8, 'max_mult': 3}, '0.3,0.3,0,0': {'commutant_dim': 40, 'real_eigs': [(-1.0, 1), (1.0, 1)], 'n_distinct': 8, 'max_mult': 3}}
+n_twists_total : 24576
+n_twists_spectrum_ok : 768
+twists_with_solutions : 2
+real_J_sq_minus1 : (0, [])
+antiunit_sq_minus1 : (0, [])
+nulldim_hist : {1: 2}
+time : 57.00352096557617

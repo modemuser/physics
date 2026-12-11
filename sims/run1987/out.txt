@@ -1,0 +1,261 @@
+Run 1987. What the mass tables on file predict for every value of the amounts; then the test against the measured masses on file.
+Exact structure; tick's own labels; one colour; kept sectors and lifts of run 1966/1968. Nothing fitted. [P] = an identity (proof by exact algebra here); [C] = a comparison with measured values.
+
+=== 0. Is the amount on -h tied to the amount on h? ===
+  the up table Q x u^c contains only components on the OPPOSITE neutral doublet roots: True ; its conjugate block (opp u^c) x (opp Q) only components on the roots: True ; the down table Q x d^c only components on the roots: True
+  with phi(root) = -sgm conj phi(opposite root) (the compact form's conjugation; what the runs' code uses) the conjugate block is - the hermitian conjugate of the up block, entry by entry: True
+  the block [[0, M], [M', 0]] of the up type on (Q, u^c) and their opposites is (anti)hermitian exactly when every root's component is that conjugate of its opposite's (solved entry by entry, one value each): True
+  DECISION. STRUCTURE: the amount on a root enters the down and lepton tables AND the conjugate block of the up table. If the mass operator is ad H for one H with one number per root vector, and the up-type operator on states and their opposites is hermitian (masses real), the amounts are TIED: |phi(-h)| = |phi(h)|. They are FREE only if the up term and the down term are two different operators (two fields on the same roots). Both are done below; TIED is what runs 1963 to 1984 computed.
+
+=== Measured values (files only) ===
+  u: 2.16 MeV +- 0.07   [sims/run1926/pdg/Q002.json, entry "u-QUARK MASS" (2.16+-0.07 MeV)]
+  c: 1272.9 MeV +- 4.5   [sims/run1926/pdg/Q004.json, entry "c-QUARK MASS" (1.2729+-0.0045 GeV)]
+  t: 172604 MeV +- 2.7e+02   [sims/run1926/pdg/Q007.json, entry "t-Quark Mass (Direct Measurements)" (172.60+-0.27 GeV)]
+  d: 4.7 MeV +- 0.07   [sims/run1926/pdg/Q001.json, entry "d-QUARK MASS" (4.70+-0.07 MeV)]
+  s: 92.9 MeV +- 0.7   [sims/run1926/pdg/Q003.json, entry "s-QUARK MASS" (92.9 +-0.7 MeV)]
+  b: 4186 MeV +- 6   [sims/run1926/pdg/Q005.json, entry "b-QUARK MASS" (4.186+-0.006 GeV)]
+  e: 0.510999 MeV +- 1.6e-10   [sims/run1926/pdg/S003.json, entry "e MASS" (0.51099895069+-0.00000000016 MeV)]
+  mu: 105.658 MeV +- 2.3e-06   [sims/run1926/pdg/S004.json, entry "mu MASS" (105.6583755+-0.0000023 MeV)]
+  tau: 1776.93 MeV +- 0.085   [sims/run1926/pdg/S035.json, entry "tau MASS" (1776.93+-0.09 MeV)]
+  The quark files state no scheme or scale ("OUR EVALUATION"); the PDG API entries are its standard summary values. Which scheme and scale each holds: not on file. (By PDG convention the light quarks are at 2 GeV, c and b at their own mass, t the direct measurement: said from the PDG's convention, not from a file; the repo has no running.)
+  CKM magnitudes: notes/literature/pdg-ckm-2026.md (global fit, eqs. 12.26 to 12.28): {'ud': 0.97431, 'us': 0.22517, 'ub': 0.003763, 'cd': 0.22503, 'cs': 0.97345, 'cb': 0.04189, 'td': 0.00863, 'ts': 0.04117, 'tb': 0.999115}
+  ratios within a kind (stable under running): u/c 0.0017, c/t 0.00737; d/s 0.0506, s/b 0.0222; e/mu 0.004836, mu/tau 0.05946
+
+=== T1. Amounts on joining roots alone: v on {4,X}; a, b, c on {2,3}, {1,3}, {1,2}; generations = tens at places 1, 2, 3 ===
+  up table (Q_1..3 x u^c_1..3): [[0, c, -b], [-c, 0, -a], [b, a, 0]]
+  down table, five-bars on {1,2},{1,3},{2,3} and {4,X}: [[0, 0, v, a], [0, -v, 0, -b], [v, 0, 0, c]]
+  up mass^2: x*(-a**2 - b**2 - c**2 + x)**2 = 0;  down, three five-bars inside 1,2,3: (-v**2 + x)**3 ; with the five-bar on {4,X} as well: (-v**2 + x)**2*(-a**2 - b**2 - c**2 - v**2 + x)
+  -- TIED:
+  T1 strict (three five-bars): observables 9 (up 3, down 3, lepton 3); amounts written 4; rank of the Jacobian (amounts that the masses see) 2; independent relations 9 - 2 = 7   [P: exact rank at random rational points]
+      lepton polynomial = down polynomial identically: True   [P]
+      elimination (Groebner, lex; U_k, D_k = k-th elementary symmetric function of the up, down mass^2): 6 generators free of the amounts:
+          U1**2 - 4*U2 = 0
+          U3 = 0
+          D1**2 - 3*D2 = 0
+          D1*D2 - 9*D3 = 0
+          3*D1*D3 - D2**2 = 0
+          D2**3 - 27*D3**2 = 0
+  T1 wide (the five-bar on {4,X} kept too): observables 9 (up 3, down 3, lepton 3); amounts written 4; rank of the Jacobian (amounts that the masses see) 2; independent relations 9 - 2 = 7   [P: exact rank at random rational points]
+      lepton polynomial = down polynomial identically: True   [P]
+      elimination (Groebner, lex; U_k, D_k = k-th elementary symmetric function of the up, down mass^2): 8 generators free of the amounts:
+          -4*D1**2 + 12*D2 + U1**2 = 0
+          -2*D1**3 + D1**2*U1 + 9*D1*D2 - 3*D2*U1 - 27*D3 = 0
+          -2*D1**2*D2 + D1*D2*U1 - 18*D1*D3 + 12*D2**2 - 9*D3*U1 = 0
+          6*D1**2*D3 - D1*D2**2 + 3*D1*D3*U1 - D2**2*U1 - 9*D2*D3 = 0
+          -12*D1**2*D2*D3 + D1*D2**3 - 54*D1*D3**2 + D2**3*U1 + 45*D2**2*D3 - 27*D3**2*U1 = 0
+          -D1**2 + 3*D2 + U2 = 0
+          U3 = 0
+          4*D1**3*D3 - D1**2*D2**2 - 18*D1*D2*D3 + 4*D2**3 + 27*D3**2 = 0
+  -- FREE (the up term carries its own a_u, b_u, c_u):
+  T1 wide, free: observables 9 (up 3, down 3, lepton 3); amounts written 7; rank of the Jacobian (amounts that the masses see) 3; independent relations 9 - 3 = 6   [P: exact rank at random rational points]
+      lepton polynomial = down polynomial identically: True   [P]
+      elimination (Groebner, lex; U_k, D_k = k-th elementary symmetric function of the up, down mass^2): 3 generators free of the amounts:
+          U1**2 - 4*U2 = 0
+          U3 = 0
+          4*D1**3*D3 - D1**2*D2**2 - 18*D1*D2*D3 + 4*D2**3 + 27*D3**2 = 0
+  relations in masses [P, checked by substitution: True]: up (0, r, r); down = lepton (v, v, sqrt(v^2 + r^2)) wide, (v, v, v) strict; r^2 = a^2 + b^2 + c^2.
+     TIED, wide, 7: m_u1 = 0; m_u2 = m_u3; m_d1 = m_d2; m_d3^2 = m_d1^2 + m_u3^2; lepton = down (3).   FREE, 6: the same without the fourth.
+  mixing: the left states of the up and the down table are the two members of one doublet; E_W Q_i(2/3) = s_i Q_i(-1/3) with signs [-1, -1, 1] (the W's root is the same for all places: True )
+     up state without mass (left): [-a, b, c] ; D D^+ - v^2 = [[a**2, -a*b, -a*c], [-a*b, b**2, b*c], [-a*c, b*c, c**2]]
+     the up state without mass is the heaviest down state (D D^+ n = (v^2 + r^2) n): True   [P] => the lightest up type sits wholly on the heaviest down type, for all amounts: |V| has a 1 where the measured |V_ub| is 0.003763
+  [1 s]
+
+=== T2. One lifted mirror (1~2), four generations; joining root on {4,X}; all amounts the mirror fixes ===
+  amounts fixed by the mirror: {'4X': 'v', '12': 'a', '34': 'c1', '3X': 'c2'} ; kept generations: ['(1~2)', '3', '4', 'X'] ; kept five-bars: 7
+  up mass^2: x*(-a**2 + x)*(-c1**2 - c2**2 - v**2 + x)**2 ; down: (-a**2 + x)**2*(-c1**2 - c2**2 - v**2 + x)*(-a**2 - c1**2 - c2**2 - v**2 + x)
+  T2 tied: observables 12 (up 4, down 4, lepton 4); amounts written 4; rank of the Jacobian (amounts that the masses see) 2; independent relations 12 - 2 = 10   [P: exact rank at random rational points]
+      lepton polynomial = down polynomial identically: True   [P]
+      elimination (Groebner, lex): did not finish in the time allowed; relations below are stated by hand and checked by substitution
+  relations [P, by substitution: True]: up (a, r, r, 0), down = lepton (r, a, a, sqrt(a^2 + r^2)), r^2 = v^2 + c1^2 + c2^2: 2 amounts seen; 12 - 2 = 10 relations.
+     Four generations against three measured: whichever one is taken as not yet seen, the three left of the up type are (a, r, r), (r, r, 0), (a, r, 0): an equal pair or a zero. Free amounts for the up term do not change the up type's own pattern.
+  [46 s]
+
+=== T3. Two lifted mirrors 1~2, 3~4 (X left); joining root J: classes A (J = {1,2}), B (J = {1,3}), C (J = {4,X}) ===
+  kept generations (Q): ['(1~2)', '(3~4)', 'X'] ; the down-type left states are taken as the doublet partners E_W Q (same sectors: True )
+  --- class A: J = 12; amounts {'12': 'v', '34': 'B'}
+      up table: [[-I*v, 0, 0], [0, -I*B, 0], [0, 0, 0]]
+      down table: [[0, I*B, 0, 0], [0, 0, 0, I*v], [B, 0, -v, 0]]
+      up mass^2: x*(-B**2 + x)*(-v**2 + x) ;  down: (-B**2 + x)*(-v**2 + x)*(-B**2 - v**2 + x)
+      TIED:
+  T3 A: observables 9 (up 3, down 3, lepton 3); amounts written 2; rank of the Jacobian (amounts that the masses see) 2; independent relations 9 - 2 = 7   [P: exact rank at random rational points]
+      lepton polynomial = down polynomial identically: True   [P]
+      elimination (Groebner, lex; U_k, D_k = k-th elementary symmetric function of the up, down mass^2): 4 generators free of the amounts:
+          -D1 + 2*U1 = 0
+          D1**2 - 4*D2 + 4*U2 = 0
+          U3 = 0
+          D1**3 - 4*D1*D2 + 8*D3 = 0
+      FREE:
+  T3 A free: observables 9 (up 3, down 3, lepton 3); amounts written 4; rank of the Jacobian (amounts that the masses see) 4; independent relations 9 - 4 = 5   [P: exact rank at random rational points]
+      lepton polynomial = down polynomial identically: True   [P]
+      U U^+ = [[v**2, 0, 0], [0, B**2, 0], [0, 0, 0]]
+      D D^+ = [[B**2, 0, 0], [0, v**2, 0], [0, 0, B**2 + v**2]]
+      commutator [U U^+, D D^+] = 0 (no mixing for any amounts): True ; commutator: [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+  --- class B: J = 13; amounts {'13': 'v', '12': 'A', '34': 'B'}
+      up table: [[-I*A, -v/2, 0], [v/2, -I*B, 0], [0, 0, 0]]
+      down table: [[0, I*B, 0, -v/2], [0, v/2, 0, I*A], [B, 0, -A, 0]]
+      up mass^2: x*(16*A**2*B**2 - 16*A**2*x - 8*A*B*v**2 - 16*B**2*x + v**4 - 8*v**2*x + 16*x**2)/16 ;  down: (-A**2 - B**2 + x)*(16*A**2*B**2 - 16*A**2*x - 8*A*B*v**2 - 16*B**2*x + v**4 - 8*v**2*x + 16*x**2)/16
+      TIED:
+  T3 B: observables 9 (up 3, down 3, lepton 3); amounts written 3; rank of the Jacobian (amounts that the masses see) 3; independent relations 9 - 3 = 6   [P: exact rank at random rational points]
+      lepton polynomial = down polynomial identically: True   [P]
+      elimination (Groebner, lex; U_k, D_k = k-th elementary symmetric function of the up, down mass^2): 5 generators free of the amounts:
+          -D1*U1 + D2 + U1**2 - U2 = 0
+          -D1*U2 + D3 + U1*U2 = 0
+          -D2*U2 + D3*U1 + U2**2 = 0
+          D1*D3*U2 - D2*U2**2 - D3**2 + U2**3 = 0
+          U3 = 0
+      FREE:
+  T3 B free: observables 9 (up 3, down 3, lepton 3); amounts written 6; rank of the Jacobian (amounts that the masses see) 5; independent relations 9 - 5 = 4   [P: exact rank at random rational points]
+      lepton polynomial = down polynomial identically: True   [P]
+      U U^+ = [[A**2 + v**2/4, -I*A*v/2 - I*B*v/2, 0], [I*A*v/2 + I*B*v/2, B**2 + v**2/4, 0], [0, 0, 0]]
+      D D^+ = [[B**2 + v**2/4, I*A*v/2 + I*B*v/2, 0], [-I*A*v/2 - I*B*v/2, A**2 + v**2/4, 0], [0, 0, A**2 + B**2]]
+      commutator [U U^+, D D^+] = 0 (no mixing for any amounts): True ; commutator: [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+  --- class C: J = 4X; amounts {'4X': 'v', '34': 'A', '12': 'B'}
+      up table: [[-I*B, 0, 0], [0, -I*A, -sqrt(2)*I*v/2], [0, sqrt(2)*I*v/2, 0]]
+      down table: [[0, I*A, 0, 0], [sqrt(2)*v/2, 0, 0, I*B], [A, 0, -B, 0]]
+      up mass^2: (-B**2 + x)*(-4*A**2*x + v**4 - 4*v**2*x + 4*x**2)/4 ;  down: (-A**2 + x)*(-B**2 + x)*(-2*A**2 - 2*B**2 - v**2 + 2*x)/2
+      TIED:
+  T3 C: observables 9 (up 3, down 3, lepton 3); amounts written 3; rank of the Jacobian (amounts that the masses see) 3; independent relations 9 - 3 = 6   [P: exact rank at random rational points]
+      lepton polynomial = down polynomial identically: True   [P]
+      elimination (Groebner, lex): did not finish in the time allowed; relations below are stated by hand and checked by substitution
+      FREE:
+  T3 C free: observables 9 (up 3, down 3, lepton 3); amounts written 6; rank of the Jacobian (amounts that the masses see) 6; independent relations 9 - 6 = 3   [P: exact rank at random rational points]
+      lepton polynomial = down polynomial identically: True   [P]
+      U U^+ = [[B**2, 0, 0], [0, A**2 + v**2/2, -sqrt(2)*A*v/2], [0, -sqrt(2)*A*v/2, v**2/2]]
+      D D^+ = [[A**2, 0, 0], [0, B**2 + v**2/2, sqrt(2)*A*v/2], [0, sqrt(2)*A*v/2, A**2 + B**2]]
+      commutator [U U^+, D D^+] = 0 (no mixing for any amounts): False ; commutator: [[0, 0, 0], [0, 0, sqrt(2)*A*v**3/4], [0, -sqrt(2)*A*v**3/4, 0]]
+  complex amounts (the down and lepton tables then carry the conjugates): spectra at two sets of amounts of equal sizes and different phases:
+      class A: the same for all three: up True, down True
+      class B: the same for all three: up False, down False   up polynomials: ['x*(16*x**2 - 8104*x + 133225)/16', 'x*(16*x**2 - 8104*x + 680825)/16', 'x*(16*x**2 - 8104*x + 781225)/16']
+      class C: the same for all three: up True, down True
+      so in class B one phase (that of A B against v^2) is a further amount the masses see: 4 real amounts, 5 relations; the up zero and lepton = down are untouched by it; in A and C the phases drop out.
+  class A relations [P: True]: up (v, B, 0); down = lepton (B, v, sqrt(v^2 + B^2)). TIED 7: m_u1 = 0; m_d1 = m_u2; m_d2 = m_u3; m_d3^2 = m_d1^2 + m_d2^2; lepton = down (3). FREE 5: m_u1 = 0; m_d3^2 = m_d1^2 + m_d2^2; lepton = down.
+  class B relations [P: down polynomial = (x - A^2 - B^2) times the up polynomial / x: True]: up (m1, m2, 0); down = lepton (m1, m2, sqrt(A^2 + B^2)); sum and product of the up mass^2: (2*A**2 + 2*B**2 + v**2)/2 , (-4*A*B + v**2)**2/16
+     TIED 6: m_u1 = 0; m_d1 = m_u2; m_d2 = m_u3; lepton = down (3); and the bounds |m1 - m2|/sqrt2 <= m_d3 <= sqrt(m1^2 + m2^2) (by hand from A^2 + B^2 >= 2|AB|). FREE 4: m_u1 = 0; lepton = down.
+  class C: put A = u1 - u2, v^2 = 2 u1 u2, B = uB: the up polynomial becomes (x - uB^2)(x - u1^2)(x - u2^2): True; the down polynomial (x - (u1 - u2)^2)(x - uB^2)(x - (u1^2 + u2^2 - u1 u2 + uB^2)): True   [P]
+     TIED 6 relations: with the up masses uB and u1 >= u2:  one down mass = u1 - u2;  one down mass = uB;  the third: m^2 = uB^2 + u1^2 + u2^2 - u1 u2;  lepton = down (3).
+     FREE (up amounts A_u, B_u, v_u its own): the up masses are any three (A_u = u1 - u2, v_u^2 = 2 u1 u2, B_u = uB); down = lepton (A, B, sqrt(A^2 + B^2 + v^2/2)): 3 relations lepton = down and one bound, m_d3^2 >= m_d1^2 + m_d2^2.
+     [C] tied, the down masses predicted from the measured up masses, uB = u: (u1 - u2, uB, third) = (1.713e+05, 2.16, 1.72e+05) MeV; measured d, s, b = (4.7, 92.9, 4186)
+     [C] tied, the down masses predicted from the measured up masses, uB = c: (u1 - u2, uB, third) = (1.726e+05, 1273, 1.726e+05) MeV; measured d, s, b = (4.7, 92.9, 4186)
+     [C] tied, the down masses predicted from the measured up masses, uB = t: (u1 - u2, uB, third) = (1271, 1.726e+05, 1.726e+05) MeV; measured d, s, b = (4.7, 92.9, 4186)
+  [92 s]
+
+  --- class C: mixing ---
+     generation (1~2) is unmixed for all amounts: U U^+ and D D^+ are both block (1) + (2 x 2): True ; on it the up mass is Abs(B) and the down mass Abs(A)   [P]
+     so |V| = 1 (+) a turn by one angle theta, for all amounts, tied or free: four elements of |V| are 0 and one is 1.   [P]
+     tan(2 theta_u) = -sqrt(2)*v/A ;  tan(2 theta_d) = 2*sqrt(2)*A*v/(-2*A**2 + v**2) ;  theta = theta_d - theta_u
+     tied, in masses (A = u1 - u2, v^2 = 2 u1 u2): tan(2 theta_u) = -2*sqrt(u1)*sqrt(u2)/(u1 - u2) , tan(2 theta_d) = 2*sqrt(u1)*sqrt(u2)*(u1 - u2)/(u1*u2 - (u1 - u2)**2) : the angle is a function of the up masses alone.   [P]
+     EXACT: tan(theta_u) = sqrt(u2/u1), the square root of the ratio of the two up masses in the mixed block (2t/(1 - t^2) = -tan(2 theta_u)): True;  tan(theta_d) = sqrt2 A/v = A / sqrt(m_d3^2 - A^2 - B^2) (the down mass of the unmixed generation over ...): True   [P]
+     so the one mixing angle is theta = arctan sqrt(u2/u1) +- arctan(A / sqrt(m_d3^2 - A^2 - B^2)); tied: the sign is + and A = u1 - u2; free: either sign (the signs of A_u and A are independent).
+     [C] measured |V| (rows u, c, t; columns d, s, b): [[0.97431, 0.22517, 0.003763], [0.22503, 0.97345, 0.04189], [0.00863, 0.04117, 0.999115]]
+     [C] tied: amounts from the three up masses (3 choices of uB), |V| by rising mass:
+        uB = u: up masses [2.16, 1270.0, 173000.0], down masses [2.16, 171000.0, 172000.0], |V| = [[0.0, 1.0, 0.0], [0.0006, 0.0, 1.0], [1.0, 0.0, 0.0006]]
+        uB = c: up masses [2.16, 1270.0, 173000.0], down masses [1270.0, 173000.0, 173000.0], |V| = [[0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [1.0, 0.0, 0.0]]
+        uB = t: up masses [2.16, 1270.0, 173000.0], down masses [1270.0, 173000.0, 173000.0], |V| = [[0.0, 0.0001, 1.0], [0.0, 1.0, 0.0001], [1.0, 0.0, 0.0]]
+
+=== T5. Amounts invariant under the ring of five (c5 = the four mirrors 4>X, 3>4, 2>3, 1>2): five generations ===
+  c5 moves the places ['2', '3', '4', 'X', '1'] ; order 5
+  invariant amounts on the opposites: {'Lb012': 'a', 'Lb013': 'b', 'Lb014': '-b', 'Lb01X': 'a', 'Lb023': 'a', 'Lb024': 'b', 'Lb02X': 'b', 'Lb034': 'a', 'Lb03X': '-b', 'Lb04X': '-a'}
+  up mass^2: x*(5*a**4 + 10*a**3*b - 5*a**2*b**2 - 5*a**2*x - 10*a*b**3 + 5*b**4 - 5*b**2*x + x**2)**2 ;  down: (-5*a**2 - 5*b**2 + x)*(5*a**4 + 10*a**3*b - 5*a**2*b**2 - 5*a**2*x - 10*a*b**3 + 5*b**4 - 5*b**2*x + x**2)**2
+  T5 tied: observables 15 (up 5, down 5, lepton 5); amounts written 2; rank of the Jacobian (amounts that the masses see) 2; independent relations 15 - 2 = 13   [P: exact rank at random rational points]
+      lepton polynomial = down polynomial identically: True   [P]
+      elimination (Groebner, lex): did not finish in the time allowed; relations below are stated by hand and checked by substitution
+  relations [P: True]: up (m1, m1, m2, m2, 0), down = lepton (sqrt(m1^2 + m2^2), m1, m1, m2, m2); m1^2 + m2^2 = 5(a^2 + b^2), (m1 m2)^2 = 5*(a**2 + a*b - b**2)**2  (m_k = 2|a sin(2 pi k/5) +- b sin(4 pi k/5)|: run 1966). 15 observables, 2 amounts: 13 relations.
+     Any three of the five up masses: an equal pair, or (m1, m2, 0). Free up amounts do not change this.
+  [138 s]
+
+=== T4. The ring of five as an added symmetric term (run 1984's two candidate tables) ===
+  generations: tens at 1, 2, 3; five-bars on {2,3}, {1,3}, {1,2} (the joining root on {4,X}).
+  (i) no amount. S_sum: up [[1800, -450, -450], [-450, 1800, -450], [-450, -450, 1800]] masses [2250.0, 2250.0, 900.0] ; down [[-900, 1350, 1350], [1350, -900, 1350], [1350, 1350, -900]] masses [2250.0, 2250.0, 1800.0] ; lepton masses [2250.0, 2250.0, 1800.0]
+      T_sum: up [[0, -27000, 40500], [-27000, 0, 40500], [40500, 40500, 0]] masses [72300.0, 45300.0, 27000.0] ; down (joining root on {4,X}) [[-13500, 0, 0], [0, -13500, 0], [0, 0, 54000]] masses [54000.0, 13500.0, 13500.0] ; lepton [54000.0, 13500.0, 13500.0]
+  (ii) with amounts: up = M(a, b, c) + eps S_sum;  down = v D0 + eps S_sum with D0 = [[0, 0, 1], [0, -1, 0], [1, 0, 0]] ; lepton the same with [[0, 0, -1], [0, 1, 0], [-1, 0, 0]]
+  T4 with amounts, tied (one eps): observables 9 (up 3, down 3, lepton 3); amounts written 5; rank of the Jacobian (amounts that the masses see) 4; independent relations 9 - 4 = 5   [P: exact rank at random rational points]
+      lepton polynomial = down polynomial identically: False   [P]
+      the up type alone: 3 masses, rank 3: no EQUALITY among the up masses; the down type alone: 3 masses, rank 2: 1 relation(s); down polynomial: (-5062500*eps**2 - 4500*eps*v - v**2 + x)*(16402500000000*eps**4 + 10935000000*eps**3*v + 9922500*eps**2*v**2 - 8302500*eps**2*x + 2700*eps*v**3 - 2700*eps*v*x + v**4 - 2*v**2*x + x**2)
+      the down relation (elimination): None
+      BOUND for the up type (by hand): M antisymmetric with singular values (r, r, 0), eps S_sum symmetric with eigenvalues eps (2250, 2250, 900). The singular values of a table are at least the eigenvalues of its symmetric part in order (Fan and Hoffman), and Weyl: s2 >= r - 2250 eps, s1 <= r + 2250 eps. So s2/s1 >= max(2250 eps, r - 2250 eps)/(r + 2250 eps) >= 1/3 for all amounts.
+      scan (a guide, 200000 random amounts over six decades): the smallest middle/heaviest found: 0.6264 (bound 1/3)
+      HOSTILE CHECK on the candidate itself: M is a table of brackets and changes by signs of rows and columns when root vectors change sign; S_sum does not. Over the 32 sign patterns (rows x columns, first row fixed), the smallest middle/heaviest found in a scan of 20000 amounts each: min 0.2534, max 0.6327; patterns with a value below 0.01: 0 of 32
+      so M + eps S_sum is not one table but a family: the bound 1/3 is for the patterns that keep M antisymmetric; the sum of a bracket table and a table of numbers needs a rule for the signs of the root vectors before it predicts anything.
+  [199 s]
+
+=== 5. Amounts from the measured masses ===
+  No table survives whole (see the verdicts). The one part that passes is class C's quark masses with FREE amounts for the up and the down terms. For that part only, and said plainly: this is a FIT (three masses, three amounts each: no residual on the quarks; the residual is on the leptons, which the table sets equal to the down type, and on the mixing).
+  up: B_u = m_u = 2.16, A_u = m_t - m_c = 171331, v_u = sqrt(2 m_t m_c) = 20962 MeV   (ratios A_u : B_u : v_u = 1 : 1.26e-05 : 0.122)
+     down: A = m_d = 4.7, B = m_s = 92.9, v = sqrt(2(m_b^2 - m_s^2 - m_d^2)) = 5918.4 MeV   (v/m_b = 1.41386; A : B : v = 1 : 19.8 : 1259);  v_u/v = 3.542, A_u/A = 3.645e+04, B_u/B = 0.02325
+     the one angle: arctan sqrt(m_c/m_t) = 0.08567, arctan(m_d/sqrt(m_b^2 - m_s^2 - m_d^2)) = 0.00112; sin(sum) = 0.08668, sin(difference) = 0.08444; it sits at |V_cb| and |V_ts|: measured 0.04189, 0.04117: factors off 2.07, 2.11; the unmixed generation pairs u with d: |V_ud| = 1 against the measured 0.97431
+     check: up masses [2.16, 1270.0, 173000.0], down masses [4.7, 92.9, 4190.0];  |V| (rows up by rising mass, columns down by rising mass) = [[1.0, 0.0, 0.0], [0.0, 0.9962, 0.0867], [0.0, 0.0867, 0.9962]];  elements within 1.3 of the measured: 3 of 9
+  up: B_u = m_u = 2.16, A_u = m_t - m_c = 171331, v_u = sqrt(2 m_t m_c) = 20962 MeV   (ratios A_u : B_u : v_u = 1 : 1.26e-05 : 0.122)
+     down: A = m_s = 92.9, B = m_d = 4.7, v = sqrt(2(m_b^2 - m_s^2 - m_d^2)) = 5918.4 MeV   (v/m_b = 1.41386; A : B : v = 1 : 0.0506 : 63.71);  v_u/v = 3.542, A_u/A = 1844, B_u/B = 0.4596
+     the one angle: arctan sqrt(m_c/m_t) = 0.08567, arctan(m_s/sqrt(m_b^2 - m_s^2 - m_d^2)) = 0.02219; sin(sum) = 0.10765, sin(difference) = 0.06343; it sits at |V_cb| and |V_td|: measured 0.04189, 0.00863: factors off 2.57, 12.5; the unmixed generation pairs u with s: |V_us| = 1 against the measured 0.22517
+     check: up masses [2.16, 1270.0, 173000.0], down masses [4.7, 92.9, 4190.0];  |V| (rows up by rising mass, columns down by rising mass) = [[0.0, 1.0, 0.0], [0.9942, 0.0, 0.1077], [0.1077, 0.0, 0.9942]];  elements within 1.3 of the measured: 1 of 9
+  up: B_u = m_c = 1272.9, A_u = m_t - m_u = 172601, v_u = sqrt(2 m_t m_u) = 863.51 MeV   (ratios A_u : B_u : v_u = 1 : 0.00737 : 0.005)
+     down: A = m_d = 4.7, B = m_s = 92.9, v = sqrt(2(m_b^2 - m_s^2 - m_d^2)) = 5918.4 MeV   (v/m_b = 1.41386; A : B : v = 1 : 19.8 : 1259);  v_u/v = 0.1459, A_u/A = 3.672e+04, B_u/B = 13.7
+     the one angle: arctan sqrt(m_u/m_t) = 0.00354, arctan(m_d/sqrt(m_b^2 - m_s^2 - m_d^2)) = 0.00112; sin(sum) = 0.00466, sin(difference) = 0.00241; it sits at |V_ub| and |V_ts|: measured 0.003763, 0.04117: factors off 1.24, 8.83; the unmixed generation pairs c with d: |V_cd| = 1 against the measured 0.22503
+     check: up masses [2.16, 1270.0, 173000.0], down masses [4.7, 92.9, 4190.0];  |V| (rows up by rising mass, columns down by rising mass) = [[0.0, 1.0, 0.0047], [1.0, 0.0, 0.0], [0.0, 0.0047, 1.0]];  elements within 1.3 of the measured: 2 of 9
+  up: B_u = m_c = 1272.9, A_u = m_t - m_u = 172601, v_u = sqrt(2 m_t m_u) = 863.51 MeV   (ratios A_u : B_u : v_u = 1 : 0.00737 : 0.005)
+     down: A = m_s = 92.9, B = m_d = 4.7, v = sqrt(2(m_b^2 - m_s^2 - m_d^2)) = 5918.4 MeV   (v/m_b = 1.41386; A : B : v = 1 : 0.0506 : 63.71);  v_u/v = 0.1459, A_u/A = 1858, B_u/B = 270.8
+     the one angle: arctan sqrt(m_u/m_t) = 0.00354, arctan(m_s/sqrt(m_b^2 - m_s^2 - m_d^2)) = 0.02219; sin(sum) = 0.02573, sin(difference) = 0.01866; it sits at |V_ub| and |V_td|: measured 0.003763, 0.00863: factors off 6.84, 2.98; the unmixed generation pairs c with s: |V_cs| = 1 against the measured 0.97345
+     check: up masses [2.16, 1270.0, 173000.0], down masses [4.7, 92.9, 4190.0];  |V| (rows up by rising mass, columns down by rising mass) = [[0.9997, 0.0, 0.0257], [0.0, 1.0, 0.0], [0.0257, 0.0, 0.9997]];  elements within 1.3 of the measured: 3 of 9
+  up: B_u = m_t = 1.726e+05, A_u = m_c - m_u = 1270.74, v_u = sqrt(2 m_c m_u) = 74.155 MeV   (ratios A_u : B_u : v_u = 1 : 136 : 0.0584)
+     down: A = m_d = 4.7, B = m_s = 92.9, v = sqrt(2(m_b^2 - m_s^2 - m_d^2)) = 5918.4 MeV   (v/m_b = 1.41386; A : B : v = 1 : 19.8 : 1259);  v_u/v = 0.01253, A_u/A = 270.4, B_u/B = 1858
+     the one angle: arctan sqrt(m_u/m_c) = 0.04117, arctan(m_d/sqrt(m_b^2 - m_s^2 - m_d^2)) = 0.00112; sin(sum) = 0.04228, sin(difference) = 0.04004; it sits at |V_ub| and |V_cs|: measured 0.003763, 0.97345: factors off 11.2, 23; the unmixed generation pairs t with d: |V_td| = 1 against the measured 0.00863
+     check: up masses [2.16, 1270.0, 173000.0], down masses [4.7, 92.9, 4190.0];  |V| (rows up by rising mass, columns down by rising mass) = [[0.0, 0.9991, 0.0423], [0.0, 0.0423, 0.9991], [1.0, 0.0, 0.0]];  elements within 1.3 of the measured: 0 of 9
+  up: B_u = m_t = 1.726e+05, A_u = m_c - m_u = 1270.74, v_u = sqrt(2 m_c m_u) = 74.155 MeV   (ratios A_u : B_u : v_u = 1 : 136 : 0.0584)
+     down: A = m_s = 92.9, B = m_d = 4.7, v = sqrt(2(m_b^2 - m_s^2 - m_d^2)) = 5918.4 MeV   (v/m_b = 1.41386; A : B : v = 1 : 0.0506 : 63.71);  v_u/v = 0.01253, A_u/A = 13.68, B_u/B = 3.672e+04
+     the one angle: arctan sqrt(m_u/m_c) = 0.04117, arctan(m_s/sqrt(m_b^2 - m_s^2 - m_d^2)) = 0.02219; sin(sum) = 0.06332, sin(difference) = 0.01897; it sits at |V_ub| and |V_cd|: measured 0.003763, 0.22503: factors off 16.8, 3.55; the unmixed generation pairs t with s: |V_ts| = 1 against the measured 0.04117
+     check: up masses [2.16, 1270.0, 173000.0], down masses [4.7, 92.9, 4190.0];  |V| (rows up by rising mass, columns down by rising mass) = [[0.998, 0.0, 0.0633], [0.0633, 0.0, 0.998], [0.0, 1.0, 0.0]];  elements within 1.3 of the measured: 1 of 9
+  residual on what was NOT used: leptons = down masses: m_e/m_d = 0.109, m_mu/m_s = 1.14, m_tau/m_b = 0.424 (a quark against a lepton, scale-dependent); in ratios within a kind (stable): (d/s)/(e/mu) = 10.5, (s/b)/(mu/tau) = 0.373
+  mixing residual: best of the 6 assignments has 3 of 9 elements of |V| within 1.3 (B_u = m_u, A = m_d).
+  the amounts if fitted to the leptons instead (down term): A, B = m_e, m_mu (either order), v = sqrt(2(m_tau^2 - m_mu^2 - m_e^2)) = 2508.5 MeV, v/m_tau = 1.41171
+
+=== Relations and tests ===
+  [FAIL] T1: one up mass = 0  ||  lightest measured: m_u = 2.16 +- 0.07 MeV, 31 errors from zero
+  [FAIL] T1: two up masses equal  ||  closest measured pair c, t: ratio 136 (best of 3 pairs; tolerance 1.3)
+  [FAIL] T1: two down masses equal  ||  closest measured pair d, s: ratio 19.8 (best of 3 pairs; tolerance 1.3)
+  [FAIL] T1: lepton = down, as ratios within each kind: m_d/m_s = m_e/m_mu, m_s/m_b = m_mu/m_tau (stable under running)  ||  best of 6 assignments ('e', 'mu', 'tau'): (d/s)/(e/mu) = 10.5, (s/b)/(mu/tau) = 0.373; tolerance 1.3
+  [FAIL] T1: lepton = down, mass by mass (a quark against a lepton: scale-dependent, no running in the repo)  ||  best of 6 assignments ('e', 'mu', 'tau'): d/e = 9.2, s/mu = 0.879, b/tau = 2.36; tolerance 2
+  [FAIL] T1 (tied): m_d3^2 = m_d1^2 + m_u3^2 (an up against a down quark; files at different scales: tolerance 2)  ||  best of 18 assignments: d3 = b, d1 = s, u3 = c: ratio of the two sides (in mass, not mass^2) 3.28
+  [FAIL] T1 (wide): mixing: (lightest up, heaviest down) element of |V| = 1  ||  measured |V_ub| = 0.003763; even the largest element of that row and column, |V_ud| = 0.97431 / |V_tb| = 0.999115, belongs to other pairs
+  [FAIL] T2 (if the up type keeps the 0): one up mass = 0  ||  lightest measured: m_u = 2.16 +- 0.07 MeV, 31 errors from zero
+  [FAIL] T2 (if the up type keeps r, r): two up masses equal  ||  closest measured pair c, t: ratio 136 (best of 3 pairs; tolerance 1.3)
+  [FAIL] T2: lepton = down, as ratios within each kind: m_d/m_s = m_e/m_mu, m_s/m_b = m_mu/m_tau (stable under running)  ||  best of 6 assignments ('e', 'mu', 'tau'): (d/s)/(e/mu) = 10.5, (s/b)/(mu/tau) = 0.373; tolerance 1.3
+  [FAIL] T2: lepton = down, mass by mass (a quark against a lepton: scale-dependent, no running in the repo)  ||  best of 6 assignments ('e', 'mu', 'tau'): d/e = 9.2, s/mu = 0.879, b/tau = 2.36; tolerance 2
+  [FAIL] T3 A: one up mass = 0  ||  lightest measured: m_u = 2.16 +- 0.07 MeV, 31 errors from zero
+  [FAIL] T3 A: lepton = down, as ratios within each kind: m_d/m_s = m_e/m_mu, m_s/m_b = m_mu/m_tau (stable under running)  ||  best of 6 assignments ('e', 'mu', 'tau'): (d/s)/(e/mu) = 10.5, (s/b)/(mu/tau) = 0.373; tolerance 1.3
+  [FAIL] T3 A: lepton = down, mass by mass (a quark against a lepton: scale-dependent, no running in the repo)  ||  best of 6 assignments ('e', 'mu', 'tau'): d/e = 9.2, s/mu = 0.879, b/tau = 2.36; tolerance 2
+  [FAIL] T3 A: m_b^2 = m_s^2 + m_d^2 (heaviest down from the two others; within one kind)  ||  m_b / sqrt(m_s^2 + m_d^2) = 45; tolerance 1.3
+  [FAIL] T3 A (tied): two down masses equal two up masses  ||  best of 36 assignments: b = c (ratio 3.29), d = u (ratio 2.18); tolerance 2
+  [FAIL] T3 B: one up mass = 0  ||  lightest measured: m_u = 2.16 +- 0.07 MeV, 31 errors from zero
+  [FAIL] T3 B: lepton = down, as ratios within each kind: m_d/m_s = m_e/m_mu, m_s/m_b = m_mu/m_tau (stable under running)  ||  best of 6 assignments ('e', 'mu', 'tau'): (d/s)/(e/mu) = 10.5, (s/b)/(mu/tau) = 0.373; tolerance 1.3
+  [FAIL] T3 B: lepton = down, mass by mass (a quark against a lepton: scale-dependent, no running in the repo)  ||  best of 6 assignments ('e', 'mu', 'tau'): d/e = 9.2, s/mu = 0.879, b/tau = 2.36; tolerance 2
+  [FAIL] T3 B (tied): two down masses equal the two non-zero up masses  ||  best of 36 assignments: b = c (ratio 3.29), d = u (ratio 2.18); tolerance 2
+  [FAIL] T3 C (tied): down masses = (u1 - u2, uB, sqrt(uB^2 + u1^2 + u2^2 - u1 u2)) (up against down quarks; tolerance 2)  ||  best of 18 assignments: uB = u, down order ('s', 'd', 'b'): predicted [171000.0, 2.16, 172000.0] MeV, factors off [1840.0, 2.18, 41.1]
+  [PASS] T3 C (free): bound m_b^2 >= m_s^2 + m_d^2 (within one kind)  ||  1.752e+07 >= 8653
+  [FAIL] T3 C (tied and free): lepton = down, as ratios within each kind: m_d/m_s = m_e/m_mu, m_s/m_b = m_mu/m_tau (stable under running)  ||  best of 6 assignments ('e', 'mu', 'tau'): (d/s)/(e/mu) = 10.5, (s/b)/(mu/tau) = 0.373; tolerance 1.3
+  [FAIL] T3 C (tied and free): lepton = down, mass by mass (a quark against a lepton: scale-dependent, no running in the repo)  ||  best of 6 assignments ('e', 'mu', 'tau'): d/e = 9.2, s/mu = 0.879, b/tau = 2.36; tolerance 2
+  [FAIL] T3 C: mixing: |V| = 1 (+) one turn: four elements of |V| are exactly 0  ||  measured: the smallest elements are |V_ub| = 0.003763, |V_td| = 0.00863 (40 and more errors from 0), |V_cb| = 0.04189, |V_ts| = 0.04117
+  [FAIL] T5 (three up masses m1, m2, 0): one up mass = 0  ||  lightest measured: m_u = 2.16 +- 0.07 MeV, 31 errors from zero
+  [FAIL] T5 (otherwise): two up masses equal  ||  closest measured pair c, t: ratio 136 (best of 3 pairs; tolerance 1.3)
+  [FAIL] T5: lepton = down, as ratios within each kind: m_d/m_s = m_e/m_mu, m_s/m_b = m_mu/m_tau (stable under running)  ||  best of 6 assignments ('e', 'mu', 'tau'): (d/s)/(e/mu) = 10.5, (s/b)/(mu/tau) = 0.373; tolerance 1.3
+  [FAIL] T5: lepton = down, mass by mass (a quark against a lepton: scale-dependent, no running in the repo)  ||  best of 6 assignments ('e', 'mu', 'tau'): d/e = 9.2, s/mu = 0.879, b/tau = 2.36; tolerance 2
+  [FAIL] T4 S_sum, no amount: up: ratios (lightest, middle)/heaviest are pure numbers (0.4, 1.0)  ||  measured (1.25e-05, 0.00737): factors off 32000.0, 136.0
+  [FAIL] T4 S_sum, no amount: down: ratios (lightest, middle)/heaviest are pure numbers (0.8, 1.0)  ||  measured (0.00112, 0.0222): factors off 713.0, 45.1
+  [FAIL] T4 S_sum, no amount: lepton: ratios (lightest, middle)/heaviest are pure numbers (0.8, 1.0)  ||  measured (0.000288, 0.0595): factors off 2780.0, 16.8
+  [FAIL] T4 T_sum, no amount: up: ratios (lightest, middle)/heaviest are pure numbers (0.373, 0.627)  ||  measured (1.25e-05, 0.00737): factors off 29800.0, 85.0
+  [FAIL] T4 T_sum, no amount: down: ratios (lightest, middle)/heaviest are pure numbers (0.25, 0.25)  ||  measured (0.00112, 0.0222): factors off 223.0, 11.3
+  [FAIL] T4 T_sum, no amount: lepton: ratios (lightest, middle)/heaviest are pure numbers (0.25, 0.25)  ||  measured (0.000288, 0.0595): factors off 869.0, 4.2
+  [FAIL] T4 with amounts (up = M + eps S_sum): up: middle/heaviest >= 1/3 for all amounts (by hand; scan agrees)  ||  measured m_c/m_t = 0.00737: a factor 45.2 below the bound
+  [FAIL] T4 with amounts (v D0 + eps S_sum): down: the three masses lie on a one-parameter curve (v/eps)  ||  closest approach over v/eps in [-20000, 20000] (a scan, the best case): ratios (0.0419, 0.829) at v/eps = -2139.70; measured (0.00112, 0.0222); worst factor 37.4
+  [FAIL] T4 with amounts (v D0 + eps S_sum): lepton: the three masses lie on a one-parameter curve (v/eps)  ||  closest approach over v/eps in [-20000, 20000] (a scan, the best case): ratios (0.00401, 0.833) at v/eps = 2239.20; measured (0.000288, 0.0595); worst factor 14
+
+=== Verdicts ===
+  table | amounts the masses see | number (tied / free) | relations | verdict
+  T1 | v; r (a, b, c enter only as r, and as the direction of the massless state) | 2 tied / 3 free | 7 / 6 | EXCLUDED: up zero, up equal pair, down equal pair, lepton = down; mixing
+  T2 | a; r | 2 (3 free) | 10 of 12 (9 free) | EXCLUDED: every three of the four up masses hold a zero or an equal pair; lepton = down
+  T3 A | v; B | 2 tied / 4 free | 7 / 5 | EXCLUDED: up zero; m_b^2 = m_s^2 + m_d^2; lepton = down; no mixing
+  T3 B | A; B; v | 3 tied / 6 free | 6 / 4 | EXCLUDED: up zero; lepton = down; no mixing (the tables commute)
+  T3 C | A; B; v | 3 tied / 6 free | 6 / 3 and a bound | TIED: EXCLUDED by the up-down relations (best factor 1840.0) and lepton = down. FREE: the QUARK MASSES pass (only a bound, which holds); lepton = down fails; mixing fails as an exact statement
+  T5 | a; b | 2 tied / 4 free | 13 of 15 | EXCLUDED: every three of the five up masses hold a zero or an equal pair; lepton = down
+  T4 no amount | none (one common scale) | 0 | all ratios fixed | EXCLUDED: no small ratio (and S_sum has an equal pair)
+  T4 with amounts | a, b, c, eps; v | 5 | up: none, but middle/heaviest >= 1/3; down: 1 | EXCLUDED: the up bound against m_c/m_t; down and lepton: see the scan
+  [199 s]

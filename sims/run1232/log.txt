@@ -1,0 +1,29 @@
+eight links, box 56, 43904 places; two packets of width 4, 16 apart, at rest
+
+equal bodies (the control): what each would write alone 0.25, 0.25
+   rule                                        field at A  at B    pull on A      pull on B    (sum)/(mean size), by steps of the clock; by the clock's slope times steps of the field
+   the static cell,          mu*(1-u)           0.0202   0.0202  +2.38118e-04  -2.38118e-04   -0.00000   second measure -3.42e-16
+   far mass by mass x clock, mu/(1+u)           0.0202   0.0202  +2.38264e-04  -2.38264e-04   -0.00000   second measure -1.14e-16
+   one mark a bounce,        mu*(1-u)/(1+u)     0.0198   0.0198  +2.32612e-04  -2.32612e-04   +0.00000   second measure +2.33e-16   by hand +0.00000
+   the forced amount,        mu/(1+u)^2         0.0198   0.0198  +2.32747e-04  -2.32747e-04   -0.00000   second measure -3.50e-16
+
+unequal, weak field: what each would write alone 0.1, 0.01
+   rule                                        field at A  at B    pull on A      pull on B    (sum)/(mean size), by steps of the clock; by the clock's slope times steps of the field
+   the static cell,          mu*(1-u)           0.0066   0.0025  +3.99212e-06  -4.00089e-06   -0.00219   second measure -2.38e-03
+   far mass by mass x clock, mu/(1+u)           0.0066   0.0025  +3.99223e-06  -4.00109e-06   -0.00222   second measure -2.40e-03
+   one mark a bounce,        mu*(1-u)/(1+u)     0.0066   0.0025  +3.97466e-06  -3.97384e-06   +0.00021   second measure +2.11e-05   by hand +0.00004
+   the forced amount,        mu/(1+u)^2         0.0066   0.0025  +3.97477e-06  -3.97403e-06   +0.00019   second measure -5.03e-11
+
+unequal, medium field: what each would write alone 0.5, 0.05
+   rule                                        field at A  at B    pull on A      pull on B    (sum)/(mean size), by steps of the clock; by the clock's slope times steps of the field
+   the static cell,          mu*(1-u)           0.0321   0.0123  +9.42140e-05  -9.51621e-05   -0.01001   second measure -1.09e-02
+   far mass by mass x clock, mu/(1+u)           0.0321   0.0123  +9.42702e-05  -9.52684e-05   -0.01053   second measure -1.14e-02
+   one mark a bounce,        mu*(1-u)/(1+u)     0.0311   0.0120  +9.24456e-05  -9.23234e-05   +0.00132   second measure +4.70e-04   by hand +0.00082
+   the forced amount,        mu/(1+u)^2         0.0311   0.0120  +9.24960e-05  -9.24170e-05   +0.00085   second measure -8.39e-11
+
+unequal, strong field: what each would write alone 1.2, 0.1
+   rule                                        field at A  at B    pull on A      pull on B    (sum)/(mean size), by steps of the clock; by the clock's slope times steps of the field
+   the static cell,          mu*(1-u)           0.0732   0.0272  +4.13038e-04  -4.21815e-04   -0.02103   second measure -2.30e-02
+   far mass by mass x clock, mu/(1+u)           0.0736   0.0273  +4.14105e-04  -4.24091e-04   -0.02383   second measure -2.58e-02
+   one mark a bounce,        mu*(1-u)/(1+u)     0.0686   0.0258  +3.98725e-04  -3.97087e-04   +0.00412   second measure +2.27e-03   by hand +0.00406
+   the forced amount,        mu/(1+u)^2         0.0689   0.0259  +3.99593e-04  -3.98853e-04   +0.00185   second measure -8.99e-11

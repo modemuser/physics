@@ -1,0 +1,16 @@
+=== K7: GravityChapterAtFirstOrderInC (SymPy exact O(c)) ===
+Far background (M=0): N_inf = -c*t + 1, psi2_inf = c*t + 1
+
+--- Composition A: Additive height phi = c*t/2 + artanh(M/(2*rho)) ---
+  N_A(rho, t)   = (-c*t + 1)*exp(-2*atanh(M/(2*rho)))  [exact factorization: exp(-c*t) * N_Schw(rho)]
+  psi2_A(rho,t) = (M + 2*rho)*(-c*t*(M**2 - 4*rho**2) + 2*rho*(M + 2*rho))/(8*rho**3)
+  c_A(rho, t)   = 2*rho*(M*c*t - 4*c*rho*t + 2*rho)*exp(-2*atanh(M/(2*rho)))/(M**2 + 4*M*rho + 4*rho**2)
+  d(ln N_A)/d rho - d(ln N_0)/d rho = 0  (spatial force shape UNCHANGED!)
+  Note: u_A -> 1 at rho = M/2 regardless of t (horizon location rho_H = M/2 stays FIXED!).
+
+--- Composition B: Additive share u = c*t/2 + M/(2*rho) ---
+  N_B(rho, t)   = (-4*c*rho**2*t + (-M + 2*rho)*(M + 2*rho))/(M + 2*rho)**2
+  psi2_B(rho,t) = (M + 2*rho)*(M + 2*c*rho*t + 2*rho)/(4*rho**2)
+  c_B(rho, t)   = 4*rho**2*(-2*c*rho*t*(-M + 4*rho) + (-M + 2*rho)*(M + 2*rho))/(M + 2*rho)**4
+  O(c) shift in d(ln N_B)/d rho = 8*M**2*c*rho*t/(M**4 - 8*M**2*rho**2 + 16*rho**4)
+  Note: horizon u_B = 1 shifts inward/outward with time: rho_H(t) = M / (2*(1 - tanh(ct/2))).

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run 940 live</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#6b6a66;--line:#e2dfd8;--ok:#2f7d4f;--bad:#b3402e;--acc:#2f5d8a;
+--s1:#2f5d8a;--s2:#b3402e;--s3:#2f7d4f;--s4:#8a5a2f;--s5:#6a3d8a;--s6:#2f8a85;--s7:#8a2f6a;--s8:#5d6b2f}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mut:#9a9893;--line:#33322f;--ok:#6cc08d;--bad:#e2806e;--acc:#7fb0e0;
+--s1:#7fb0e0;--s2:#e2806e;--s3:#6cc08d;--s4:#d6a46c;--s5:#b48fe0;--s6:#6cd0c8;--s7:#e08fc8;--s8:#b8c46c}}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,system-ui,sans-serif;margin:0;padding:16px;max-width:1240px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 6px}.mut{color:var(--mut)}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:12.5px}
+td,th{padding:3px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--mut);font-weight:500}
+td:first-child,th:first-child{text-align:left}.wrap{overflow-x:auto}
+.bar{height:6px;background:var(--line);border-radius:3px;width:140px;display:inline-block;vertical-align:middle}
+.bar i{display:block;height:6px;background:var(--acc);border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+svg text{fill:var(--mut);font-size:11px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+button{font:inherit;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:3px 9px;margin:0 4px 4px 0;cursor:pointer}
+button.on{border-color:var(--acc);color:var(--acc)}
+</style></head><body>
+<h1>Run 940: how slow must marks be?</h1>
+<div class="mut">Mark races driven by E8-roof wall bits (run 928), N = 3 and 8 outcomes, ties thrown away. One tick = 0.5 time units (5 RK4 steps). <span id="upd"></span></div>
+<h2>Milestones</h2><ul id="ms"></ul>
+<div id="res"></div>
+<h2>Jobs</h2><div class="wrap"><table id="jobs"></table></div>
+<script>
+const COL=["var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)","var(--s6)","var(--s7)","var(--s8)"];
+let SEL="sign_N3";
+function logplot(series,opt){
+  const W=560,H=340,x0=58,y0=14,x1=W-14,y1=H-36;
+  const xs=series.flatMap(s=>s.pts.map(p=>p[0])).filter(v=>v>0);
+  const ys=series.flatMap(s=>s.pts.map(p=>p[1])).filter(v=>v>0);
+  if(!xs.length) return "<p class=mut>no data yet</p>";
+  const lx0=Math.floor(Math.log10(Math.min(...xs))),lx1=Math.ceil(Math.log10(Math.max(...xs)));
+  const ly1=Math.ceil(Math.log10(Math.max(...ys))),ly0=Math.max(opt.ymin??-7,Math.floor(Math.log10(Math.min(...ys))));
+  const X=v=>x0+(Math.log10(v)-lx0)/(lx1-lx0)*(x1-x0),Y=v=>y1-(Math.log10(Math.max(v,10**ly0))-ly0)/(ly1-ly0)*(y1-y0);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">`;
+  for(let p=ly0;p<=ly1;p++) s+=`<line x1="${x0}" x2="${x1}" y1="${Y(10**p)}" y2="${Y(10**p)}" stroke="var(--line)"/><text x="${x0-5}" y="${Y(10**p)+4}" text-anchor="end">1e${p}</text>`;
+  for(let p=lx0;p<=lx1;p++) s+=`<text x="${X(10**p)}" y="${y1+15}" text-anchor="middle">${10**p>=1?10**p:"1e"+p}</text>`;
+  s+=`<text x="${(x0+x1)/2}" y="${H-3}" text-anchor="middle">${opt.xlab}</text>`;
+  series.forEach((sr,i)=>{
+    const c=sr.col||COL[i%COL.length];
+    const pts=sr.pts.filter(p=>p[0]>0&&p[1]>0);
+    s+=`<polyline fill="none" stroke="${c}" stroke-width="${sr.w||1.7}" ${sr.dash?'stroke-dasharray="5 3"':''} points="${pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")}"/>`;
+    if(!sr.nodots) pts.forEach(p=>{ s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="2.2" ${p[2]?`fill="none" stroke="${c}"`:`fill="${c}"`}/>`;});
+    if(sr.name) s+=`<text x="${x1-4}" y="${y0+12+13*i}" text-anchor="end" style="fill:${c}">${sr.name}</text>`;
+  });
+  return s+"</svg>";
+}
+function f(x,d=2){return x==null||isNaN(x)?"–":Number(x).toExponential(d)}
+function results(S){
+  let h=S.label?`<p class="bad"><b>${S.label}</b></p>`:"";
+  const th=S.thalf||{};
+  h+=`<p>t½ (run 928 definition, in ticks): sign ${(th.sign||0).toFixed(1)}, share ${(th.share||0).toFixed(1)}. Roof jobs: ${S.n_roof_jobs}. Worst drift ${f(S.drift_max,1)}.</p>`;
+  h+=`<div>${["sign_N3","sign_N8","share_N3","share_N8"].map(k=>`<button class="${k===SEL?"on":""}" onclick="SEL='${k}';render()">${k.replace("_"," ")}</button>`).join("")}</div>`;
+  const G=(S.roof||{})[SEL]; if(!G) return h;
+  const rd=SEL.split("_")[0], t12=th[rd]||1;
+  const dl=S.deltas;
+  // delta_mem vs T per Δ, delta_red
+  const ser=dl.map((d,i)=>({name:`Δ=${d} (${(d*0.5).toString()} tu)`,col:COL[i%8],pts:G.rows[d].filter(r=>r.valid&&r.delta_mem>0).map(r=>[r.T,r.delta_mem])}));
+  dl.forEach((d,i)=>ser.push({col:COL[i%8],dash:true,w:1,nodots:true,pts:G.rows[d].filter(r=>r.valid).map(r=>[r.T,r.delta_mem_up])}));
+  ser.push({name:"redraw part δ_red",col:"var(--fg)",w:2.4,nodots:true,pts:G.rows[dl[0]].map(r=>[r.T,r.delta_red])});
+  const ser2=dl.map((d,i)=>({name:`Δ=${d}`,col:COL[i%8],pts:G.rows[d].filter(r=>r.valid&&r.delta_mem>0).map(r=>[r.dur_base/t12,r.delta_mem])}));
+  h+=`<h2>Memory excess δ_mem (triggered races vs single-tick law; solid = debiased point, dashed = 95% upper bound) per tick spacing Δ; black = redraw part</h2><div class="grid"><div>${logplot(ser,{xlab:"T (ticks per mark, in Δ-ticks)",ymin:-5})}</div><div>${logplot(ser2,{xlab:"mean race length / t½",ymin:-5})}</div></div>`;
+  const ths=dl.map((d,i)=>({name:`Δ=${d}`,col:COL[i%8],pts:G.rows[d].filter(r=>r.valid).map(r=>[r.T,r.theta.reduce((a,b)=>a+b)/r.theta.length])}));
+  const rep=dl.map((d,i)=>({name:`Δ=${d}`,col:COL[i%8],pts:G.rows[d].filter(r=>r.valid).map(r=>[r.T,r.repeat])}));
+  rep.push({name:"memoryless Σ P²",col:"var(--fg)",nodots:true,pts:G.rows[1].map(r=>[r.T,r.repeat_ML])});
+  h+=`<h2>Clustering: mean θ_i (chance that a fire tick starts a fresh run; 1 = memoryless) and back-to-back repeat chance</h2><div class="grid"><div>${logplot(ths,{xlab:"T",ymin:-3})}</div><div>${logplot(rep,{xlab:"T",ymin:-1})}</div></div>`;
+  // T* table
+  h+=`<h2>T* (smallest T with 95% upper bound of δ_mem below δ_red)</h2><div class="wrap"><table><tr><th>Δ (ticks)</th><th>tick (tu)</th><th>tick / t½</th><th>T*</th><th>point crossing</th><th>largest valid T</th><th>δ_mem at T=46</th><th>θ̄ at T=46</th></tr>`;
+  for(const d of dl){const t=G.tstar[d]; const r=G.rows[d].find(r=>r.T===46);
+    h+=`<tr><td>${d}</td><td>${d*0.5}</td><td>${(d/t12).toFixed(2)}</td><td>${t.Tstar??"none"}</td><td>${t.Tpoint??"none"}</td><td>${t.Tmax_valid??"–"}</td><td>${r&&r.valid?f(r.delta_mem)+" (≤"+f(r.delta_mem_up,1)+")":"–"}</td><td>${r&&r.valid?(r.theta.reduce((a,b)=>a+b)/r.theta.length).toFixed(3):"–"}</td></tr>`;}
+  h+=`</table></div>`;
+  if(S.derived){
+    const C=S.derived.collapse.filter(c=>c.T===4);const cs=[];let i=0;
+    for(const rd of ["sign","share"]) for(const N of [3,8]){cs.push({name:`${rd} N=${N}`,col:COL[i++],dash:rd==="share",pts:C.filter(c=>c.rd===rd&&c.N===N&&c.y>0).map(c=>[c.x,c.y])});}
+    cs.push({name:"δ_red N=3",col:"var(--fg)",nodots:true,w:2.2,pts:[[0.04,C[0].red],[13,C[0].red]]});
+    h+=`<h2>Collapse at T = 4: δ_mem against read spacing / t½ (sign solid, share dashed); black = redraw part for N=3</h2>${logplot(cs,{xlab:"read spacing Δ·0.5 tu / t½",ymin:-4})}`;
+    if(S.derived.fit){h+=`<p class="mut">Post hoc fit δ_mem ≈ A·exp(−k·x): ${Object.entries(S.derived.fit).map(([k,v])=>`${k}: A=${v.A.toFixed(3)}, k=${v.rate.toFixed(2)}, clean from x*=${v.x_star.toFixed(2)} t½`).join(" · ")}</p>`;}
+  }
+  // per-outcome at Δ=1
+  const N=+SEL.slice(-1); const w=S.weights[N];
+  for(const d of [dl[0],dl[dl.length-2]]){
+    h+=`<h2>Per outcome, Δ=${d}: P_trig / w − 1 (±1σ) · P_ref / w − 1 · cluster-rate P_EI / w − 1</h2><div class="wrap"><table><tr><th>T</th>${w.map((x,i)=>`<th>w=${x}</th>`).join("")}<th>race len</th><th>races</th></tr>`;
+    for(const r of G.rows[d].filter(r=>r.valid)) h+=`<tr><td>${r.T}</td>${w.map((x,i)=>`<td>${(r.Ptrig[i]/x-1).toFixed(3)}±${(r.Ptrig_err[i]/x).toFixed(3)} · ${(r.Pref[i]/x-1).toFixed(3)} · ${(r.PEI[i]/x-1).toFixed(3)}</td>`).join("")}<td>${r.dur.toFixed(0)}</td><td>${r.races.toFixed(0)}</td></tr>`;
+    h+=`</table></div>`;
+  }
+  // controls
+  if(S.ctrl){
+    const cs=[];let i=0;
+    for(const [k,rows] of Object.entries(S.ctrl)) if(k.endsWith(SEL.slice(-2))){
+      cs.push({name:`${k}: δ(P_trig, w)`,col:COL[i++],pts:rows.filter(r=>r.valid).map(r=>[r.T,Math.max(r.delta_born,1e-6),r.delta_born<=0])});
+    }
+    cs.push({name:"redraw part δ_red",col:"var(--fg)",w:2.4,nodots:true,pts:G.rows[1].map(r=>[r.T,r.delta_red])});
+    h+=`<h2>Memoryless controls: Born deviation of triggered races (should follow δ_red until noise)</h2>${logplot(cs,{xlab:"T",ymin:-5})}`;
+  }
+  if(S.verdict) h+=`<h2>Verdict</h2><ul>${S.verdict.map(v=>`<li>${v}</li>`).join("")}</ul>`;
+  return h;
+}
+let D=null;
+function render(){ if(D&&D.summary) document.getElementById("res").innerHTML=results(D.summary); }
+async function load(){
+  const d=await (await fetch("results/live.json?"+Date.now())).json(); D=d;
+  document.getElementById("upd").textContent=`· ${d.phase} · updated ${d.updated}`;
+  document.getElementById("ms").innerHTML=(d.milestones||[]).map(m=>`<li><span class="mut">${m.t}</span> ${m.text}</li>`).join("");
+  render();
+  document.getElementById("jobs").innerHTML="<tr><th>job</th><th>status</th><th>progress</th><th>elapsed</th><th>eta</th></tr>"+(d.jobs||[]).map(j=>{
+    const fr=j.total?j.done/j.total:0;
+    return `<tr><td>${j.id}</td><td>${j.status}${j.phase?" · "+j.phase:""}</td><td><span class="bar"><i style="width:${(100*fr).toFixed(0)}%"></i></span></td><td>${j.elapsed?j.elapsed.toFixed(0)+" s":""}</td><td>${j.eta?j.eta.toFixed(0)+" s":""}</td></tr>`}).join("");
+}
+load(); setInterval(load,5000);
+</script></body></html>

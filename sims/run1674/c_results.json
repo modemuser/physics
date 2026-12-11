@@ -1,0 +1,458 @@
+{
+ "G_threeEvents": [
+  [
+   -0.1464,
+   -0.8536,
+   -0.5
+  ],
+  [
+   0.5,
+   -0.5,
+   0.7071
+  ],
+  [
+   0.8536,
+   0.1464,
+   -0.5
+  ]
+ ],
+ "G_shares": [
+  [
+   0.0214,
+   0.7286,
+   0.25
+  ],
+  [
+   0.25,
+   0.25,
+   0.5
+  ],
+  [
+   0.7286,
+   0.0214,
+   0.25
+  ]
+ ],
+ "G_is_circulant": false,
+ "G_distance_to_its_cyclic_average": 1.5453385349035005,
+ "G_cyclic_average_first_col": [
+  -0.382149,
+  0.048816,
+  0.235702
+ ],
+ "two_events_E23E12_columns": [
+  [
+   0.7071,
+   0.7071,
+   0.0
+  ],
+  [
+   0.5,
+   -0.5,
+   0.7071
+  ],
+  [
+   0.5,
+   -0.5,
+   -0.7071
+  ]
+ ],
+ "two_events_column1_over_stay": null,
+ "two_events_amplitudes_col1": [
+  0.707107,
+  0.5,
+  0.5
+ ],
+ "two_events_ratio_move_over_stay": 0.7071067811865475,
+ "two_events_shares_col1": [
+  0.5,
+  0.25,
+  0.25
+ ],
+ "table": [
+  {
+   "name": "E8 coupling Y (P-invariant vacuum): Y=c(P-P^-1), c=1",
+   "a": "0j",
+   "b": "(1+0j)",
+   "bprime": "(-1+0j)",
+   "abs_b_over_a": Infinity,
+   "delta_arg_b": 0.0,
+   "hermitian": false,
+   "eig_moduli": [
+    0.0,
+    1.732051,
+    1.732051
+   ],
+   "Q_of_moduli": 0.49999999999999994,
+   "note": "exact: run1674 b.py: blocks (0,-1,1)/(0,1,-1); Hermitian form iY has b=i, delta=pi/2"
+  },
+  {
+   "name": "E8 Hermitian form iY",
+   "a": "0j",
+   "b": "1j",
+   "bprime": "(-0-1j)",
+   "abs_b_over_a": Infinity,
+   "delta_arg_b": 1.5707963267948966,
+   "hermitian": true,
+   "eig_moduli": [
+    0.0,
+    1.732051,
+    1.732051
+   ],
+   "Q_of_moduli": 0.49999999999999994,
+   "note": "a=0, delta=pi/2"
+  },
+  {
+   "name": "E8 meeting operator Y Y^T = 2-P-P^-1 (c=1)",
+   "a": "(2+0j)",
+   "b": "(-1+0j)",
+   "bprime": "(-1+0j)",
+   "abs_b_over_a": 0.5,
+   "delta_arg_b": 3.141592653589793,
+   "hermitian": true,
+   "eig_moduli": [
+    0.0,
+    3.0,
+    3.0
+   ],
+   "Q_of_moduli": 0.5,
+   "note": "delta=pi"
+  },
+  {
+   "name": "tower wheel overlaps (2,-1,-1)/9 = (2/9)cos(2 pi k/3) (run 746, tower; a counts)",
+   "a": "(0.2222222222222222+0j)",
+   "b": "(-0.1111111111111111+0j)",
+   "bprime": "(-0.1111111111111111+0j)",
+   "abs_b_over_a": 0.5,
+   "delta_arg_b": 3.141592653589793,
+   "hermitian": true,
+   "eig_moduli": [
+    0.0,
+    0.333333,
+    0.333333
+   ],
+   "Q_of_moduli": 0.5,
+   "note": "same shape as Y Y^T with c^2=1/9"
+  },
+  {
+   "name": "crossing graph on 3 copies J3-1 (BOT/CRY-644 B=(J4-1)x K16)",
+   "a": "0j",
+   "b": "(1+0j)",
+   "bprime": "(1+0j)",
+   "abs_b_over_a": Infinity,
+   "delta_arg_b": 0.0,
+   "hermitian": true,
+   "eig_moduli": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "Q_of_moduli": 0.375,
+   "note": "a=0,delta=0"
+  },
+  {
+   "name": "ring-of-3 scattering (2/3)J-1 (q=3, BOD-016 type)",
+   "a": "(-0.3333333333333333+0j)",
+   "b": "(0.6666666666666666+0j)",
+   "bprime": "(0.6666666666666666+0j)",
+   "abs_b_over_a": 2.0,
+   "delta_arg_b": 0.0,
+   "hermitian": true,
+   "eig_moduli": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Q_of_moduli": 0.3333333333333333,
+   "note": "unitary: all moduli 1"
+  },
+  {
+   "name": "K4 scattering (2/4)J-1 restricted to 3 of 4 links",
+   "a": "(-0.5+0j)",
+   "b": "(0.5+0j)",
+   "bprime": "(0.5+0j)",
+   "abs_b_over_a": 1.0,
+   "delta_arg_b": 0.0,
+   "hermitian": true,
+   "eig_moduli": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "Q_of_moduli": 0.36,
+   "note": "not unitary on the block"
+  },
+  {
+   "name": "cyclic shift P (thirds of a tick, rotor 1,2,3; BOT-339)",
+   "a": "0j",
+   "b": "(1+0j)",
+   "bprime": "0j",
+   "abs_b_over_a": Infinity,
+   "delta_arg_b": 0.0,
+   "hermitian": false,
+   "eig_moduli": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Q_of_moduli": 0.33333333333333326,
+   "note": "not Hermitian; unitary"
+  },
+  {
+   "name": "(1+L)/sqrt2 with L=(P-P^-1)/sqrt3 (BOT-339 round, eighth turn)",
+   "a": "(0.7071067811865475+0j)",
+   "b": "(0.4082482904638631+0j)",
+   "bprime": "(-0.4082482904638631+0j)",
+   "abs_b_over_a": 0.5773502691896258,
+   "delta_arg_b": 0.0,
+   "hermitian": false,
+   "eig_moduli": [
+    0.707107,
+    1.0,
+    1.0
+   ],
+   "Q_of_moduli": 0.3411373214803693,
+   "note": "on the doublet a turn by pi/4; non-Hermitian"
+  },
+  {
+   "name": "Brannen target: 1+(e^{i d}P+e^{-i d}P^-1)/sqrt2 at d=2/9",
+   "a": "(1+0j)",
+   "b": "(0.6897190858166277+0.15584473895603707j)",
+   "bprime": "(0.6897190858166277-0.15584473895603707j)",
+   "abs_b_over_a": 0.7071067811865475,
+   "delta_arg_b": 0.22222222222222218,
+   "hermitian": true,
+   "eig_moduli": [
+    2.379438,
+    0.04035,
+    0.580212
+   ],
+   "Q_of_moduli": 0.6666666666666666,
+   "note": "the aim"
+  },
+  {
+   "name": "lazy row (1/sqrt2,1/2,1/2): shares (1/2,1/4,1/4)",
+   "a": "(0.7071067811865475+0j)",
+   "b": "(0.5+0j)",
+   "bprime": "(0.5+0j)",
+   "abs_b_over_a": 0.7071067811865476,
+   "delta_arg_b": 0.0,
+   "hermitian": true,
+   "eig_moduli": [
+    1.707107,
+    0.207107,
+    0.207107
+   ],
+   "Q_of_moduli": 0.6666666666666669,
+   "note": "delta=0; from column of E23E12 up to signs; not a circulant of the tower"
+  }
+ ],
+ "Q_symbolic_signed": "2*r**2/3 + 1/3",
+ "positivity_edges_delta_rad_for_r=1/sqrt2": [
+  -2.356194490192345,
+  -1.8325869879477859,
+  -0.2617906611528893,
+  0.26180811444540986,
+  1.8325957145940466,
+  2.3562032168386056
+ ],
+ "pi/12": 0.2617993877991494,
+ "eigenvalues_at_delta_2/9": [
+  2.3794381716332555,
+  0.040349908219207364,
+  0.5802119201475366
+ ],
+ "masses_ratios_at_2/9 (e=n1,mu=n2,tau=n0)": {
+  "mu/e": 206.77031597272907,
+  "tau/mu": 16.81804673337755,
+  "tau/e": 3477.4728371046003
+ },
+ "Q_at_2/9_signed": 0.666666666666667,
+ "eigenvalues_at_pi/2_r=1/sqrt2": [
+  1.0,
+  -0.22474487139158938,
+  2.2247448713915885
+ ],
+ "Q_signed_at_pi/2": 0.6666666666666667,
+ "Q_moduli_at_pi/2": 0.5042449234640743,
+ "mass_ratios_at_pi/2_r=1/sqrt2 (sorted)": [
+  0.05051025721682205,
+  1.0,
+  4.949489742783175
+ ],
+ "ticks_per_copy_hop_k: (k, hop phase k*2/9, distance to {+-2/9 mod 2pi/3})": [
+  [
+   1,
+   0.22222,
+   0.0
+  ],
+  [
+   2,
+   0.44444,
+   0.22222
+  ],
+  [
+   3,
+   0.66667,
+   0.44444
+  ],
+  [
+   4,
+   0.88889,
+   0.66667
+  ],
+  [
+   5,
+   1.11111,
+   0.76106
+  ],
+  [
+   6,
+   1.33333,
+   0.53884
+  ],
+  [
+   7,
+   1.55556,
+   0.31662
+  ],
+  [
+   8,
+   1.77778,
+   0.0944
+  ],
+  [
+   9,
+   2.0,
+   0.12783
+  ],
+  [
+   10,
+   2.22222,
+   0.0944
+  ],
+  [
+   11,
+   2.44444,
+   0.12783
+  ],
+  [
+   12,
+   2.66667,
+   0.35005
+  ],
+  [
+   13,
+   2.88889,
+   0.57227
+  ],
+  [
+   14,
+   3.11111,
+   0.79449
+  ],
+  [
+   15,
+   3.33333,
+   0.63323
+  ],
+  [
+   16,
+   3.55556,
+   0.41101
+  ],
+  [
+   17,
+   3.77778,
+   0.18879
+  ],
+  [
+   18,
+   4.0,
+   0.03343
+  ],
+  [
+   19,
+   4.22222,
+   0.18879
+  ],
+  [
+   20,
+   4.44444,
+   0.03343
+  ],
+  [
+   21,
+   4.66667,
+   0.25565
+  ],
+  [
+   22,
+   4.88889,
+   0.47788
+  ],
+  [
+   23,
+   5.11111,
+   0.7001
+  ],
+  [
+   24,
+   5.33333,
+   0.72763
+  ],
+  [
+   30,
+   6.66667,
+   0.16126
+  ]
+ ],
+ "k_values_with_distance<1e-9": [
+  1
+ ],
+ "flux_around_triangle_3delta": 0.6666666666666666,
+ "closest_rational_turn_angles_2pi*j/N_to_the_set (dist,N,j)": [
+  [
+   5.2352309019010335e-06,
+   377,
+   139
+  ],
+  [
+   5.2352309019010335e-06,
+   377,
+   238
+  ],
+  [
+   1.26278709460248e-05,
+   311,
+   300
+  ],
+  [
+   1.2627870946468889e-05,
+   311,
+   11
+  ],
+  [
+   4.011517460678071e-05,
+   245,
+   73
+  ],
+  [
+   4.011517460678071e-05,
+   245,
+   172
+  ],
+  [
+   8.787244521202275e-05,
+   179,
+   66
+  ],
+  [
+   8.787244521202275e-05,
+   179,
+   113
+  ]
+ ],
+ "any_2pi*j/N<400_in_fit_range_mod_symmetries": [],
+ "2/(9 pi)_rational?": "irrational: pi is transcendental, so 2/9 is not a rational multiple of pi (Lindemann)"
+}

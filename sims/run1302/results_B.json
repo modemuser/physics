@@ -1,0 +1,44 @@
+{
+ "diameters only": {
+  "charge_drift_max": 8.881784197001252e-16,
+  "distinct_at_beat3": 16,
+  "distinct_at_beat6": 16,
+  "layer_commutes_with_Q": true
+ },
+ "neighbours": {
+  "charge_drift_max": 1.2795118069815448,
+  "distinct_at_beat3": 16,
+  "distinct_at_beat6": 16,
+  "layer_commutes_with_Q": false
+ },
+ "two apart": {
+  "charge_drift_max": 1.1547655682517215,
+  "distinct_at_beat3": 16,
+  "distinct_at_beat6": 16,
+  "layer_commutes_with_Q": false
+ },
+ "three apart": {
+  "charge_drift_max": 1.2083333333333335,
+  "distinct_at_beat3": 16,
+  "distinct_at_beat6": 16,
+  "layer_commutes_with_Q": false
+ },
+ "neighbours + diameters": {
+  "charge_drift_max": 1.2627014304651352,
+  "distinct_at_beat3": 16,
+  "distinct_at_beat6": 16,
+  "layer_commutes_with_Q": false
+ },
+ "two apart + diameters": {
+  "charge_drift_max": 1.0548071394427563,
+  "distinct_at_beat3": 16,
+  "distinct_at_beat6": 16,
+  "layer_commutes_with_Q": false
+ },
+ "triangle(0,1,3) + diameters (run 873)": {
+  "charge_drift_max": 8.881784197001252e-16,
+  "distinct_at_beat3": 16,
+  "distinct_at_beat6": 16,
+  "layer_commutes_with_Q": true
+ }
+}

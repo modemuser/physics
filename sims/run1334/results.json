@@ -1,0 +1,827 @@
+{
+ "part1": {
+  "bag,W0=1,K=2": {
+   "unknowns": 10,
+   "equations": 15,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 1
+  },
+  "bag,W0=1,K=3": {
+   "unknowns": 19,
+   "equations": 41,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 1
+  },
+  "bag,W0=2,K=2": {
+   "unknowns": 17,
+   "equations": 37,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 1
+  },
+  "bag,W0=3,K=2": {
+   "unknowns": 24,
+   "equations": 67,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 1
+  },
+  "bag,W0=1,K=4": {
+   "unknowns": 36,
+   "equations": 123,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 1
+  },
+  "bag,W0=2,K=3": {
+   "unknowns": 34,
+   "equations": 119,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 1
+  },
+  "path,W0=1,K=2": {
+   "unknowns": 22,
+   "equations": 28,
+   "dimension": 5,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "path,W0=1,K=3": {
+   "unknowns": 278,
+   "equations": 354,
+   "dimension": 79,
+   "seen_below_top": 3,
+   "square_kept": true,
+   "classes_at_top": 8
+  },
+  "path,W0=2,K=2": {
+   "unknowns": 93,
+   "equations": 113,
+   "dimension": 24,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "path,W0=3,K=2": {
+   "unknowns": 276,
+   "equations": 320,
+   "dimension": 96,
+   "seen_below_top": 4,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "path,W0=1,K=4": null,
+  "path,W0=2,K=3": {
+   "unknowns": 6654,
+   "equations": 7781,
+   "dimension": 2334,
+   "seen_below_top": 11,
+   "square_kept": true,
+   "classes_at_top": 8
+  },
+  "last1,W0=1,K=2": {
+   "unknowns": 15,
+   "equations": 24,
+   "dimension": 2,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 2
+  },
+  "last1,W0=1,K=3": {
+   "unknowns": 40,
+   "equations": 105,
+   "dimension": 7,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 2
+  },
+  "last1,W0=2,K=2": {
+   "unknowns": 37,
+   "equations": 94,
+   "dimension": 7,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 2
+  },
+  "last1,W0=3,K=2": {
+   "unknowns": 69,
+   "equations": 269,
+   "dimension": 17,
+   "seen_below_top": 2,
+   "square_kept": true,
+   "classes_at_top": 2
+  },
+  "last1,W0=1,K=4": {
+   "unknowns": 121,
+   "equations": 709,
+   "dimension": 29,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 2
+  },
+  "last1,W0=2,K=3": {
+   "unknowns": 118,
+   "equations": 698,
+   "dimension": 29,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 2
+  },
+  "last2,W0=1,K=2": {
+   "unknowns": 22,
+   "equations": 28,
+   "dimension": 5,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "last2,W0=1,K=3": {
+   "unknowns": 103,
+   "equations": 293,
+   "dimension": 24,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "last2,W0=2,K=2": {
+   "unknowns": 93,
+   "equations": 113,
+   "dimension": 24,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "last2,W0=3,K=2": {
+   "unknowns": 276,
+   "equations": 320,
+   "dimension": 96,
+   "seen_below_top": 4,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "last2,W0=1,K=4": {
+   "unknowns": 728,
+   "equations": 6799,
+   "dimension": 233,
+   "seen_below_top": 3,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "last2,W0=2,K=3": {
+   "unknowns": 718,
+   "equations": 6619,
+   "dimension": 233,
+   "seen_below_top": 3,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "roundB,W0=1,K=2": {
+   "unknowns": 18,
+   "equations": 26,
+   "dimension": 3,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "roundB,W0=1,K=3": {
+   "unknowns": 78,
+   "equations": 182,
+   "dimension": 17,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "roundB,W0=2,K=2": {
+   "unknowns": 57,
+   "equations": 103,
+   "dimension": 13,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "roundB,W0=3,K=2": {
+   "unknowns": 132,
+   "equations": 292,
+   "dimension": 38,
+   "seen_below_top": 2,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "roundB,W0=1,K=4": {
+   "unknowns": 618,
+   "equations": 3842,
+   "dimension": 193,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 5
+  },
+  "roundB,W0=2,K=3": {
+   "unknowns": 462,
+   "equations": 2173,
+   "dimension": 145,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "rotor,W0=1,K=2": {
+   "unknowns": 18,
+   "equations": 26,
+   "dimension": 3,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "rotor,W0=1,K=3": {
+   "unknowns": 54,
+   "equations": 176,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "rotor,W0=2,K=2": {
+   "unknowns": 57,
+   "equations": 103,
+   "dimension": 13,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "rotor,W0=3,K=2": {
+   "unknowns": 132,
+   "equations": 292,
+   "dimension": 38,
+   "seen_below_top": 2,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "rotor,W0=1,K=4": {
+   "unknowns": 234,
+   "equations": 1490,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "rotor,W0=2,K=3": {
+   "unknowns": 222,
+   "equations": 2143,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "parB2,W0=1,K=2": {
+   "unknowns": 15,
+   "equations": 25,
+   "dimension": 2,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 2
+  },
+  "parB2,W0=1,K=3": {
+   "unknowns": 40,
+   "equations": 111,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 2
+  },
+  "parB2,W0=2,K=2": {
+   "unknowns": 37,
+   "equations": 99,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 2
+  },
+  "parB2,W0=3,K=2": {
+   "unknowns": 69,
+   "equations": 283,
+   "dimension": 2,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 2
+  },
+  "parB2,W0=1,K=4": {
+   "unknowns": 121,
+   "equations": 745,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 2
+  },
+  "parB2,W0=2,K=3": {
+   "unknowns": 118,
+   "equations": 733,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 2
+  },
+  "parB3,W0=1,K=2": {
+   "unknowns": 18,
+   "equations": 26,
+   "dimension": 3,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "parB3,W0=1,K=3": {
+   "unknowns": 66,
+   "equations": 180,
+   "dimension": 3,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "parB3,W0=2,K=2": {
+   "unknowns": 57,
+   "equations": 103,
+   "dimension": 4,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "parB3,W0=3,K=2": {
+   "unknowns": 132,
+   "equations": 292,
+   "dimension": 9,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "parB3,W0=1,K=4": {
+   "unknowns": 318,
+   "equations": 2514,
+   "dimension": 3,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "parB3,W0=2,K=3": {
+   "unknowns": 302,
+   "equations": 2157,
+   "dimension": 1,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "weightB,W0=1,K=2": {
+   "unknowns": 18,
+   "equations": 26,
+   "dimension": 3,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "weightB,W0=1,K=3": {
+   "unknowns": 82,
+   "equations": 184,
+   "dimension": 5,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  },
+  "weightB,W0=2,K=2": {
+   "unknowns": 57,
+   "equations": 103,
+   "dimension": 4,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "weightB,W0=3,K=2": {
+   "unknowns": 132,
+   "equations": 292,
+   "dimension": 9,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 3
+  },
+  "weightB,W0=1,K=4": {
+   "unknowns": 782,
+   "equations": 4370,
+   "dimension": 9,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 5
+  },
+  "weightB,W0=2,K=3": {
+   "unknowns": 498,
+   "equations": 2183,
+   "dimension": 7,
+   "seen_below_top": 1,
+   "square_kept": true,
+   "classes_at_top": 4
+  }
+ },
+ "part2": {
+  "bag,passes=1": {
+   "tags_used": 1,
+   "untagged_distinct": 1,
+   "classes_exact_names": 1,
+   "classes_exact_names_axes_turned": 1,
+   "classes_free_names": 1,
+   "classes_free_names_axes_turned": 1,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "021",
+     "102",
+     "120",
+     "201",
+     "210"
+    ]
+   ]
+  },
+  "last1,passes=1": {
+   "tags_used": 2,
+   "untagged_distinct": 1,
+   "classes_exact_names": 3,
+   "classes_exact_names_axes_turned": 1,
+   "classes_free_names": 3,
+   "classes_free_names_axes_turned": 1,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "021",
+     "102",
+     "120",
+     "201",
+     "210"
+    ]
+   ]
+  },
+  "last2,passes=1": {
+   "tags_used": 4,
+   "untagged_distinct": 1,
+   "classes_exact_names": 6,
+   "classes_exact_names_axes_turned": 2,
+   "classes_free_names": 3,
+   "classes_free_names_axes_turned": 1,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "roundB,passes=1": {
+   "tags_used": 4,
+   "untagged_distinct": 1,
+   "classes_exact_names": 6,
+   "classes_exact_names_axes_turned": 2,
+   "classes_free_names": 6,
+   "classes_free_names_axes_turned": 2,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "rotor,passes=1": {
+   "tags_used": 3,
+   "untagged_distinct": 1,
+   "classes_exact_names": 6,
+   "classes_exact_names_axes_turned": 2,
+   "classes_free_names": 6,
+   "classes_free_names_axes_turned": 2,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "parB2,passes=1": {
+   "tags_used": 2,
+   "untagged_distinct": 1,
+   "classes_exact_names": 1,
+   "classes_exact_names_axes_turned": 1,
+   "classes_free_names": 1,
+   "classes_free_names_axes_turned": 1,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "021",
+     "102",
+     "120",
+     "201",
+     "210"
+    ]
+   ]
+  },
+  "parB3,passes=1": {
+   "tags_used": 3,
+   "untagged_distinct": 1,
+   "classes_exact_names": 1,
+   "classes_exact_names_axes_turned": 1,
+   "classes_free_names": 1,
+   "classes_free_names_axes_turned": 1,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "021",
+     "102",
+     "120",
+     "201",
+     "210"
+    ]
+   ]
+  },
+  "weightB,passes=1": {
+   "tags_used": 4,
+   "untagged_distinct": 1,
+   "classes_exact_names": 1,
+   "classes_exact_names_axes_turned": 1,
+   "classes_free_names": 1,
+   "classes_free_names_axes_turned": 1,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "021",
+     "102",
+     "120",
+     "201",
+     "210"
+    ]
+   ]
+  },
+  "path,passes=1": {
+   "tags_used": 8,
+   "untagged_distinct": 1,
+   "classes_exact_names": 6,
+   "classes_exact_names_axes_turned": 2,
+   "classes_free_names": 1,
+   "classes_free_names_axes_turned": 1,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "axis,passes=1": {
+   "tags_used": 3,
+   "untagged_distinct": 1,
+   "classes_exact_names": 6,
+   "classes_exact_names_axes_turned": 6,
+   "classes_free_names": 6,
+   "classes_free_names_axes_turned": 6,
+   "groups_axes_turned_exact": [
+    [
+     "012"
+    ],
+    [
+     "021"
+    ],
+    [
+     "102"
+    ],
+    [
+     "120"
+    ],
+    [
+     "201"
+    ],
+    [
+     "210"
+    ]
+   ]
+  },
+  "bag,passes=2": {
+   "tags_used": 1,
+   "untagged_distinct": 1,
+   "classes_exact_names": 1,
+   "classes_exact_names_axes_turned": 1,
+   "classes_free_names": 1,
+   "classes_free_names_axes_turned": 1,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "021",
+     "102",
+     "120",
+     "201",
+     "210"
+    ]
+   ]
+  },
+  "last1,passes=2": {
+   "tags_used": 2,
+   "untagged_distinct": 1,
+   "classes_exact_names": 3,
+   "classes_exact_names_axes_turned": 1,
+   "classes_free_names": 3,
+   "classes_free_names_axes_turned": 1,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "021",
+     "102",
+     "120",
+     "201",
+     "210"
+    ]
+   ]
+  },
+  "last2,passes=2": {
+   "tags_used": 4,
+   "untagged_distinct": 1,
+   "classes_exact_names": 6,
+   "classes_exact_names_axes_turned": 2,
+   "classes_free_names": 3,
+   "classes_free_names_axes_turned": 1,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "roundB,passes=2": {
+   "tags_used": 7,
+   "untagged_distinct": 1,
+   "classes_exact_names": 6,
+   "classes_exact_names_axes_turned": 2,
+   "classes_free_names": 6,
+   "classes_free_names_axes_turned": 2,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "rotor,passes=2": {
+   "tags_used": 3,
+   "untagged_distinct": 1,
+   "classes_exact_names": 6,
+   "classes_exact_names_axes_turned": 2,
+   "classes_free_names": 6,
+   "classes_free_names_axes_turned": 2,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "parB2,passes=2": {
+   "tags_used": 2,
+   "untagged_distinct": 1,
+   "classes_exact_names": 1,
+   "classes_exact_names_axes_turned": 1,
+   "classes_free_names": 1,
+   "classes_free_names_axes_turned": 1,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "021",
+     "102",
+     "120",
+     "201",
+     "210"
+    ]
+   ]
+  },
+  "parB3,passes=2": {
+   "tags_used": 3,
+   "untagged_distinct": 1,
+   "classes_exact_names": 1,
+   "classes_exact_names_axes_turned": 1,
+   "classes_free_names": 1,
+   "classes_free_names_axes_turned": 1,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "021",
+     "102",
+     "120",
+     "201",
+     "210"
+    ]
+   ]
+  },
+  "weightB,passes=2": {
+   "tags_used": 7,
+   "untagged_distinct": 1,
+   "classes_exact_names": 1,
+   "classes_exact_names_axes_turned": 1,
+   "classes_free_names": 1,
+   "classes_free_names_axes_turned": 1,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "021",
+     "102",
+     "120",
+     "201",
+     "210"
+    ]
+   ]
+  },
+  "path,passes=2": {
+   "tags_used": 64,
+   "untagged_distinct": 1,
+   "classes_exact_names": 6,
+   "classes_exact_names_axes_turned": 2,
+   "classes_free_names": 1,
+   "classes_free_names_axes_turned": 1,
+   "groups_axes_turned_exact": [
+    [
+     "012",
+     "120",
+     "201"
+    ],
+    [
+     "021",
+     "102",
+     "210"
+    ]
+   ]
+  },
+  "axis,passes=2": {
+   "tags_used": 3,
+   "untagged_distinct": 1,
+   "classes_exact_names": 6,
+   "classes_exact_names_axes_turned": 6,
+   "classes_free_names": 6,
+   "classes_free_names_axes_turned": 6,
+   "groups_axes_turned_exact": [
+    [
+     "012"
+    ],
+    [
+     "021"
+    ],
+    [
+     "102"
+    ],
+    [
+     "120"
+    ],
+    [
+     "201"
+    ],
+    [
+     "210"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,9 @@
+=== K2: IsTheRateLawForced ===
+(a) BOT-126 d theta/dt = c*alpha*omega => d omega/dt = c*(alpha*omega)^(3/2) != c*alpha*omega!
+    At t=2 (c=1): omega_K1=0.88080 vs omega_BOT126=0.72361 (diff=0.15719, max=0.15966).
+    Only d phi / dt = c/2 (constant height rate) gives d omega / dt = c * alpha * omega!
+
+(b) Mass-action marking rule: bit meets empty tick -> rate = c * alpha * omega.
+    Yields exact logistic ODE d omega/dt = c alpha omega, WITH c free (no fixed tick rate) and t=0 free.
+
+(c) E9 stack day shift on 240 roots: climb=106, fall=106, stay=28, net_drift=0.

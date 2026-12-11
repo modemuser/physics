@@ -1,0 +1,4186 @@
+{
+  "part1_Am_counts": {
+    "1": {
+      "2": {
+        "m_web": 0,
+        "total": 2,
+        "nonneg_k1_pos": 1,
+        "connected_nonneg": 1
+      },
+      "4": {
+        "m_web": 1,
+        "total": 0,
+        "nonneg_k1_pos": 0,
+        "connected_nonneg": 0
+      },
+      "6": {
+        "m_web": 2,
+        "total": 0,
+        "nonneg_k1_pos": 0,
+        "connected_nonneg": 0
+      },
+      "8": {
+        "m_web": 3,
+        "total": 2,
+        "nonneg_k1_pos": 1,
+        "connected_nonneg": 1
+      },
+      "10": {
+        "m_web": 4,
+        "total": 0,
+        "nonneg_k1_pos": 0,
+        "connected_nonneg": 0
+      }
+    },
+    "2": {
+      "2": {
+        "m_web": 0,
+        "total": 6,
+        "nonneg_k1_pos": 2,
+        "connected_nonneg": 2
+      },
+      "4": {
+        "m_web": 1,
+        "total": 0,
+        "nonneg_k1_pos": 0,
+        "connected_nonneg": 0
+      },
+      "6": {
+        "m_web": 2,
+        "total": 6,
+        "nonneg_k1_pos": 2,
+        "connected_nonneg": 2
+      },
+      "8": {
+        "m_web": 3,
+        "total": 6,
+        "nonneg_k1_pos": 2,
+        "connected_nonneg": 2
+      },
+      "10": {
+        "m_web": 4,
+        "total": 0,
+        "nonneg_k1_pos": 0,
+        "connected_nonneg": 0
+      }
+    },
+    "3": {
+      "2": {
+        "m_web": 0,
+        "total": 12,
+        "nonneg_k1_pos": 3,
+        "connected_nonneg": 3
+      },
+      "4": {
+        "m_web": 1,
+        "total": 6,
+        "nonneg_k1_pos": 2,
+        "connected_nonneg": 1
+      },
+      "6": {
+        "m_web": 2,
+        "total": 24,
+        "nonneg_k1_pos": 6,
+        "connected_nonneg": 6
+      },
+      "8": {
+        "m_web": 3,
+        "total": 12,
+        "nonneg_k1_pos": 3,
+        "connected_nonneg": 3
+      },
+      "10": {
+        "m_web": 4,
+        "total": 24,
+        "nonneg_k1_pos": 7,
+        "connected_nonneg": 5
+      }
+    },
+    "4": {
+      "2": {
+        "m_web": 0,
+        "total": 20,
+        "nonneg_k1_pos": 4,
+        "connected_nonneg": 4
+      },
+      "4": {
+        "m_web": 1,
+        "total": 30,
+        "nonneg_k1_pos": 8,
+        "connected_nonneg": 4
+      },
+      "6": {
+        "m_web": 2,
+        "total": 60,
+        "nonneg_k1_pos": 12,
+        "connected_nonneg": 12
+      },
+      "8": {
+        "m_web": 3,
+        "total": 60,
+        "nonneg_k1_pos": 14,
+        "connected_nonneg": 10
+      },
+      "10": {
+        "m_web": 4,
+        "total": 120,
+        "nonneg_k1_pos": 28,
+        "connected_nonneg": 20
+      }
+    },
+    "5": {
+      "2": {
+        "m_web": 0,
+        "total": 30,
+        "nonneg_k1_pos": 5,
+        "connected_nonneg": 5
+      },
+      "4": {
+        "m_web": 1,
+        "total": 90,
+        "nonneg_k1_pos": 20,
+        "connected_nonneg": 10
+      },
+      "6": {
+        "m_web": 2,
+        "total": 140,
+        "nonneg_k1_pos": 25,
+        "connected_nonneg": 22
+      },
+      "8": {
+        "m_web": 3,
+        "total": 270,
+        "nonneg_k1_pos": 55,
+        "connected_nonneg": 35
+      },
+      "10": {
+        "m_web": 4,
+        "total": 360,
+        "nonneg_k1_pos": 70,
+        "connected_nonneg": 50
+      }
+    }
+  },
+  "part2_targeted_y": [
+    {
+      "label": "m0_pure_f",
+      "m_web": 0,
+      "L": 0,
+      "f": 1,
+      "h": 0,
+      "need_Am": 2,
+      "desc": "pure frame step",
+      "by_N": {
+        "11": {
+          "count": 1,
+          "reached_k": [
+            [
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            1
+          ],
+          "k1_values": [
+            1
+          ]
+        },
+        "12": {
+          "count": 2,
+          "reached_k": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            2
+          ],
+          "k1_values": [
+            1
+          ]
+        },
+        "13": {
+          "count": 3,
+          "reached_k": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            3
+          ],
+          "k1_values": [
+            1
+          ]
+        },
+        "14": {
+          "count": 4,
+          "reached_k": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            4
+          ],
+          "k1_values": [
+            1
+          ]
+        },
+        "15": {
+          "count": 5,
+          "reached_k": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            5
+          ],
+          "k1_values": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "label": "m0_pure_L",
+      "m_web": 0,
+      "L": 1,
+      "f": 0,
+      "h": 0,
+      "need_Am": 2,
+      "desc": "pure level step",
+      "by_N": {
+        "11": {
+          "count": 1,
+          "reached_k": [
+            [
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            1
+          ],
+          "k1_values": [
+            1
+          ]
+        },
+        "12": {
+          "count": 2,
+          "reached_k": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            2
+          ],
+          "k1_values": [
+            1
+          ]
+        },
+        "13": {
+          "count": 3,
+          "reached_k": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            3
+          ],
+          "k1_values": [
+            1
+          ]
+        },
+        "14": {
+          "count": 4,
+          "reached_k": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            4
+          ],
+          "k1_values": [
+            1
+          ]
+        },
+        "15": {
+          "count": 5,
+          "reached_k": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            5
+          ],
+          "k1_values": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "label": "m0_prim_11",
+      "m_web": 0,
+      "L": 1,
+      "f": 1,
+      "h": 1,
+      "need_Am": 2,
+      "desc": "primitive light h=1",
+      "by_N": {
+        "11": {
+          "count": 1,
+          "reached_k": [
+            [
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            1
+          ],
+          "k1_values": [
+            1
+          ]
+        },
+        "12": {
+          "count": 2,
+          "reached_k": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            2
+          ],
+          "k1_values": [
+            1
+          ]
+        },
+        "13": {
+          "count": 3,
+          "reached_k": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            3
+          ],
+          "k1_values": [
+            1
+          ]
+        },
+        "14": {
+          "count": 4,
+          "reached_k": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            4
+          ],
+          "k1_values": [
+            1
+          ]
+        },
+        "15": {
+          "count": 5,
+          "reached_k": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            5
+          ],
+          "k1_values": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "label": "m0_prim_12",
+      "m_web": 0,
+      "L": 1,
+      "f": 2,
+      "h": 2,
+      "need_Am": 2,
+      "desc": "primitive light h=2",
+      "by_N": {
+        "11": {
+          "count": 1,
+          "reached_k": [
+            [
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            1
+          ],
+          "k1_values": [
+            1
+          ]
+        },
+        "12": {
+          "count": 2,
+          "reached_k": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            2
+          ],
+          "k1_values": [
+            1
+          ]
+        },
+        "13": {
+          "count": 3,
+          "reached_k": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            3
+          ],
+          "k1_values": [
+            1
+          ]
+        },
+        "14": {
+          "count": 4,
+          "reached_k": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            4
+          ],
+          "k1_values": [
+            1
+          ]
+        },
+        "15": {
+          "count": 5,
+          "reached_k": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            5
+          ],
+          "k1_values": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "label": "m0_mult_22",
+      "m_web": 0,
+      "L": 2,
+      "f": 2,
+      "h": 4,
+      "need_Am": 2,
+      "desc": "double of (r, 1, 1)",
+      "by_N": {
+        "11": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "12": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "13": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "14": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "15": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        }
+      }
+    },
+    {
+      "label": "m1_011",
+      "m_web": 1,
+      "L": 1,
+      "f": 1,
+      "h": 0,
+      "need_Am": 4,
+      "desc": "smallest web body (0, 1, 1)",
+      "by_N": {
+        "11": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "12": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "13": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "14": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "15": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        }
+      }
+    },
+    {
+      "label": "m1_r12",
+      "m_web": 1,
+      "L": 1,
+      "f": 2,
+      "h": 1,
+      "need_Am": 4,
+      "desc": "m_web=1 h=1 L=1 f=2",
+      "by_N": {
+        "11": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "12": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "13": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "14": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "15": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        }
+      }
+    },
+    {
+      "label": "m1_r21",
+      "m_web": 1,
+      "L": 2,
+      "f": 1,
+      "h": 1,
+      "need_Am": 4,
+      "desc": "m_web=1 h=1 L=2 f=1",
+      "by_N": {
+        "11": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "12": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "13": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "14": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "15": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        }
+      }
+    },
+    {
+      "label": "m1_h3_22",
+      "m_web": 1,
+      "L": 2,
+      "f": 2,
+      "h": 3,
+      "need_Am": 4,
+      "desc": "m_web=1 h=3 L=2 f=2",
+      "by_N": {
+        "11": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "12": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "13": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "14": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "15": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        }
+      }
+    },
+    {
+      "label": "m1_h8_33",
+      "m_web": 1,
+      "L": 3,
+      "f": 3,
+      "h": 8,
+      "need_Am": 4,
+      "desc": "m_web=1 h=8 L=3 f=3",
+      "by_N": {
+        "11": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "12": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "13": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "14": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "15": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        }
+      }
+    },
+    {
+      "label": "m2_012",
+      "m_web": 2,
+      "L": 1,
+      "f": 2,
+      "h": 0,
+      "need_Am": 6,
+      "desc": "m_web=2 first kind (0, 1, 2)",
+      "by_N": {
+        "11": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "12": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "13": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "14": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "15": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        }
+      }
+    },
+    {
+      "label": "m2_h2_22",
+      "m_web": 2,
+      "L": 2,
+      "f": 2,
+      "h": 2,
+      "need_Am": 6,
+      "desc": "m_web=2 second kind (x_h2, 2, 2)",
+      "by_N": {
+        "11": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "12": {
+          "count": 1,
+          "reached_k": [
+            [
+              2,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            1
+          ],
+          "k1_values": [
+            2
+          ]
+        },
+        "13": {
+          "count": 3,
+          "reached_k": [
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            3
+          ],
+          "k1_values": [
+            2
+          ]
+        },
+        "14": {
+          "count": 6,
+          "reached_k": [
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              2,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            6
+          ],
+          "k1_values": [
+            2
+          ]
+        },
+        "15": {
+          "count": 10,
+          "reached_k": [
+            [
+              2,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              2,
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              2,
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              2,
+              2,
+              1
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            10
+          ],
+          "k1_values": [
+            2
+          ]
+        }
+      }
+    },
+    {
+      "label": "m3_013",
+      "m_web": 3,
+      "L": 1,
+      "f": 3,
+      "h": 0,
+      "need_Am": 8,
+      "desc": "m_web=3 first kind (0, 1, 3)",
+      "by_N": {
+        "11": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "12": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "13": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "14": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "15": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        }
+      }
+    },
+    {
+      "label": "m3_r22",
+      "m_web": 3,
+      "L": 2,
+      "f": 2,
+      "h": 1,
+      "need_Am": 8,
+      "desc": "m_web=3 second kind (r, 2, 2)",
+      "by_N": {
+        "11": {
+          "count": 1,
+          "reached_k": [
+            [
+              2
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            1
+          ],
+          "k1_values": [
+            2
+          ]
+        },
+        "12": {
+          "count": 2,
+          "reached_k": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            2
+          ],
+          "k1_values": [
+            2
+          ]
+        },
+        "13": {
+          "count": 3,
+          "reached_k": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            3
+          ],
+          "k1_values": [
+            2
+          ]
+        },
+        "14": {
+          "count": 4,
+          "reached_k": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              2,
+              0
+            ],
+            [
+              2,
+              2,
+              2,
+              2
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            4
+          ],
+          "k1_values": [
+            2
+          ]
+        },
+        "15": {
+          "count": 5,
+          "reached_k": [
+            [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              2,
+              2,
+              0
+            ],
+            [
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          ],
+          "num_chain_orbits": 1,
+          "orbit_sizes": [
+            5
+          ],
+          "k1_values": [
+            2
+          ]
+        }
+      }
+    },
+    {
+      "label": "m4_014",
+      "m_web": 4,
+      "L": 1,
+      "f": 4,
+      "h": 0,
+      "need_Am": 10,
+      "desc": "m_web=4 level-1 kind (0, 1, 4)",
+      "by_N": {
+        "11": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "12": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "13": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "14": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "15": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        }
+      }
+    },
+    {
+      "label": "m4_022",
+      "m_web": 4,
+      "L": 2,
+      "f": 2,
+      "h": 0,
+      "need_Am": 10,
+      "desc": "m_web=4 double of (0, 1, 1)",
+      "by_N": {
+        "11": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "12": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "13": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "14": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "15": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        }
+      }
+    },
+    {
+      "label": "m4_h2_23",
+      "m_web": 4,
+      "L": 2,
+      "f": 3,
+      "h": 2,
+      "need_Am": 10,
+      "desc": "m_web=4 primitive level-2 (x_h2, 2, 3)",
+      "by_N": {
+        "11": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "12": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "13": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "14": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "15": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        }
+      }
+    },
+    {
+      "label": "m4_h5_33",
+      "m_web": 4,
+      "L": 3,
+      "f": 3,
+      "h": 5,
+      "need_Am": 10,
+      "desc": "m_web=4 primitive level-3 (x_h5, 3, 3)",
+      "by_N": {
+        "11": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "12": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "13": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "14": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        },
+        "15": {
+          "count": 0,
+          "reached_k": [],
+          "num_chain_orbits": 0,
+          "orbit_sizes": [],
+          "k1_values": []
+        }
+      }
+    }
+  ],
+  "part3_bipartite_turns": [
+    {
+      "N": 10,
+      "F_nodes_1based": [
+        2,
+        3,
+        5,
+        7,
+        9
+      ],
+      "G_nodes_1based": [
+        1,
+        4,
+        6,
+        8,
+        10
+      ],
+      "det_F": -1,
+      "det_G": -1,
+      "det_T": 1,
+      "charpoly_coeffs": [
+        1,
+        1,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        1,
+        1
+      ],
+      "charpoly_str": "t^10 + t^9 - t^7 - t^6 - t^5 - t^4 - t^3 + t + 1",
+      "cyclotomic_factors": {},
+      "reduced_poly_coeffs": [
+        1,
+        1,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        1,
+        1
+      ],
+      "reduced_poly_str": "t^10 + t^9 - t^7 - t^6 - t^5 - t^4 - t^3 + t + 1",
+      "neg1_eigenvectors": [],
+      "stretch": {
+        "total_real_roots_distinct": 2,
+        "positive_real_roots_distinct": 2,
+        "roots_above_1": 1,
+        "lo_num": 23298641957877144535384499667,
+        "lo_den": 19807040628566084398385987584,
+        "hi_num": 1491113085304137250264607978689,
+        "hi_den": 1267650600228229401496703205376,
+        "approx_float": 1.1762808182599176,
+        "inv_approx_float": 0.8501371309270422
+      }
+    },
+    {
+      "N": 11,
+      "F_nodes_1based": [
+        2,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "G_nodes_1based": [
+        1,
+        4,
+        6,
+        8,
+        10
+      ],
+      "det_F": 1,
+      "det_G": -1,
+      "det_T": -1,
+      "charpoly_coeffs": [
+        1,
+        1,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        1,
+        1
+      ],
+      "charpoly_str": "t^11 + t^10 - t^8 - t^7 - t^6 - t^5 - t^4 - t^3 + t + 1",
+      "cyclotomic_factors": {
+        "Phi_2 (t+1)": 1
+      },
+      "reduced_poly_coeffs": [
+        1,
+        0,
+        0,
+        -1,
+        0,
+        -1,
+        0,
+        -1,
+        0,
+        0,
+        1
+      ],
+      "reduced_poly_str": "t^10 - t^7 - t^5 - t^3 + 1",
+      "neg1_eigenvectors": [
+        [
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          1,
+          0,
+          -1,
+          0,
+          1
+        ]
+      ],
+      "stretch": {
+        "total_real_roots_distinct": 2,
+        "positive_real_roots_distinct": 2,
+        "roots_above_1": 1,
+        "lo_num": 48740826260687204359631930993,
+        "lo_den": 39614081257132168796771975168,
+        "hi_num": 1559706440341990539508221791777,
+        "hi_den": 1267650600228229401496703205376,
+        "approx_float": 1.2303914344072246,
+        "inv_approx_float": 0.8127494812102442
+      }
+    },
+    {
+      "N": 12,
+      "F_nodes_1based": [
+        2,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "G_nodes_1based": [
+        1,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "det_F": 1,
+      "det_G": 1,
+      "det_T": 1,
+      "charpoly_coeffs": [
+        1,
+        1,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        1,
+        1
+      ],
+      "charpoly_str": "t^12 + t^11 - t^9 - t^8 - t^7 - t^6 - t^5 - t^4 - t^3 + t + 1",
+      "cyclotomic_factors": {
+        "Phi_3": 1
+      },
+      "reduced_poly_coeffs": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        1
+      ],
+      "reduced_poly_str": "t^10 - t^8 - t^5 - t^2 + 1",
+      "neg1_eigenvectors": [],
+      "stretch": {
+        "total_real_roots_distinct": 2,
+        "positive_real_roots_distinct": 2,
+        "roots_above_1": 1,
+        "lo_num": 1598800184911920735362950239025,
+        "lo_den": 1267650600228229401496703205376,
+        "hi_num": 799400092455960367681475119513,
+        "hi_den": 633825300114114700748351602688,
+        "approx_float": 1.2612309611371388,
+        "inv_approx_float": 0.792876190652971
+      }
+    },
+    {
+      "N": 13,
+      "F_nodes_1based": [
+        2,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "G_nodes_1based": [
+        1,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "det_F": -1,
+      "det_G": 1,
+      "det_T": -1,
+      "charpoly_coeffs": [
+        1,
+        1,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        1,
+        1
+      ],
+      "charpoly_str": "t^13 + t^12 - t^10 - t^9 - t^8 - t^7 - t^6 - t^5 - t^4 - t^3 + t + 1",
+      "cyclotomic_factors": {
+        "Phi_2 (t+1)": 1,
+        "Phi_8": 1
+      },
+      "reduced_poly_coeffs": [
+        1,
+        0,
+        0,
+        -1,
+        -1,
+        -1,
+        0,
+        0,
+        1
+      ],
+      "reduced_poly_str": "t^8 - t^5 - t^4 - t^3 + 1",
+      "neg1_eigenvectors": [
+        [
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          1,
+          0,
+          -1,
+          0,
+          1,
+          0,
+          -1
+        ]
+      ],
+      "stretch": {
+        "total_real_roots_distinct": 2,
+        "positive_real_roots_distinct": 2,
+        "roots_above_1": 1,
+        "lo_num": 1623401727467995958052556555785,
+        "lo_den": 1267650600228229401496703205376,
+        "hi_num": 811700863733997979026278277893,
+        "hi_den": 633825300114114700748351602688,
+        "approx_float": 1.2806381562677576,
+        "inv_approx_float": 0.7808606944168847
+      }
+    },
+    {
+      "N": 14,
+      "F_nodes_1based": [
+        2,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "G_nodes_1based": [
+        1,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "det_F": -1,
+      "det_G": -1,
+      "det_T": 1,
+      "charpoly_coeffs": [
+        1,
+        1,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        1,
+        1
+      ],
+      "charpoly_str": "t^14 + t^13 - t^11 - t^10 - t^9 - t^8 - t^7 - t^6 - t^5 - t^4 - t^3 + t + 1",
+      "cyclotomic_factors": {
+        "Phi_5": 1
+      },
+      "reduced_poly_coeffs": [
+        1,
+        0,
+        -1,
+        -1,
+        0,
+        1,
+        0,
+        -1,
+        -1,
+        0,
+        1
+      ],
+      "reduced_poly_str": "t^10 - t^8 - t^7 + t^5 - t^3 - t^2 + 1",
+      "neg1_eigenvectors": [],
+      "stretch": {
+        "total_real_roots_distinct": 2,
+        "positive_real_roots_distinct": 2,
+        "roots_above_1": 1,
+        "lo_num": 1639688244866265298328642763747,
+        "lo_den": 1267650600228229401496703205376,
+        "hi_num": 409922061216566324582160690937,
+        "hi_den": 316912650057057350374175801344,
+        "approx_float": 1.2934859531254541,
+        "inv_approx_float": 0.773104646079609
+      }
+    },
+    {
+      "N": 15,
+      "F_nodes_1based": [
+        2,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "G_nodes_1based": [
+        1,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "det_F": 1,
+      "det_G": -1,
+      "det_T": -1,
+      "charpoly_coeffs": [
+        1,
+        1,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        1,
+        1
+      ],
+      "charpoly_str": "t^15 + t^14 - t^12 - t^11 - t^10 - t^9 - t^8 - t^7 - t^6 - t^5 - t^4 - t^3 + t + 1",
+      "cyclotomic_factors": {
+        "Phi_2 (t+1)": 1,
+        "Phi_3": 1
+      },
+      "reduced_poly_coeffs": [
+        1,
+        -1,
+        0,
+        0,
+        0,
+        -1,
+        1,
+        -1,
+        0,
+        0,
+        0,
+        -1,
+        1
+      ],
+      "reduced_poly_str": "t^12 - t^11 - t^7 + t^6 - t^5 - t + 1",
+      "neg1_eigenvectors": [
+        [
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          1,
+          0,
+          -1,
+          0,
+          1,
+          0,
+          -1,
+          0,
+          1
+        ]
+      ],
+      "stretch": {
+        "total_real_roots_distinct": 2,
+        "positive_real_roots_distinct": 2,
+        "roots_above_1": 1,
+        "lo_num": 1650821832436332168551804503325,
+        "lo_den": 1267650600228229401496703205376,
+        "hi_num": 825410916218166084275902251663,
+        "hi_den": 633825300114114700748351602688,
+        "approx_float": 1.3022688050943345,
+        "inv_approx_float": 0.7678906198843959
+      }
+    }
+  ],
+  "part4_leave_one_out": {
+    "E13": [
+      {
+        "dropped_node": 1,
+        "components": [
+          {
+            "nodes": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "name": "D12",
+            "kind": "finite",
+            "det": 4,
+            "inertia": [
+              12,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "D12",
+        "det": 4,
+        "inertia": [
+          12,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 2,
+        "components": [
+          {
+            "nodes": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "name": "A12",
+            "kind": "finite",
+            "det": 13,
+            "inertia": [
+              12,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "A12",
+        "det": 13,
+        "inertia": [
+          12,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 3,
+        "components": [
+          {
+            "nodes": [
+              1
+            ],
+            "name": "A1",
+            "kind": "finite",
+            "det": 2,
+            "inertia": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "name": "A11",
+            "kind": "finite",
+            "det": 12,
+            "inertia": [
+              11,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "A1 + A11",
+        "det": 24,
+        "inertia": [
+          12,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 4,
+        "components": [
+          {
+            "nodes": [
+              1,
+              3
+            ],
+            "name": "A2",
+            "kind": "finite",
+            "det": 3,
+            "inertia": [
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              2
+            ],
+            "name": "A1",
+            "kind": "finite",
+            "det": 2,
+            "inertia": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "name": "A9",
+            "kind": "finite",
+            "det": 10,
+            "inertia": [
+              9,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "A2 + A1 + A9",
+        "det": 60,
+        "inertia": [
+          12,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 5,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "name": "A4",
+            "kind": "finite",
+            "det": 5,
+            "inertia": [
+              4,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "name": "A8",
+            "kind": "finite",
+            "det": 9,
+            "inertia": [
+              8,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "A4 + A8",
+        "det": 45,
+        "inertia": [
+          12,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 6,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "name": "D5",
+            "kind": "finite",
+            "det": 4,
+            "inertia": [
+              5,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "name": "A7",
+            "kind": "finite",
+            "det": 8,
+            "inertia": [
+              7,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "D5 + A7",
+        "det": 32,
+        "inertia": [
+          12,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 7,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "name": "E6",
+            "kind": "finite",
+            "det": 3,
+            "inertia": [
+              6,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "name": "A6",
+            "kind": "finite",
+            "det": 7,
+            "inertia": [
+              6,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E6 + A6",
+        "det": 21,
+        "inertia": [
+          12,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 8,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "name": "E7",
+            "kind": "finite",
+            "det": 2,
+            "inertia": [
+              7,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "name": "A5",
+            "kind": "finite",
+            "det": 6,
+            "inertia": [
+              5,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E7 + A5",
+        "det": 12,
+        "inertia": [
+          12,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 9,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "name": "E8",
+            "kind": "finite",
+            "det": 1,
+            "inertia": [
+              8,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              10,
+              11,
+              12,
+              13
+            ],
+            "name": "A4",
+            "kind": "finite",
+            "det": 5,
+            "inertia": [
+              4,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E8 + A4",
+        "det": 5,
+        "inertia": [
+          12,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 10,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "name": "E9",
+            "kind": "affine",
+            "det": 0,
+            "inertia": [
+              8,
+              1,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              11,
+              12,
+              13
+            ],
+            "name": "A3",
+            "kind": "finite",
+            "det": 4,
+            "inertia": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E9 + A3",
+        "det": 0,
+        "inertia": [
+          11,
+          1,
+          0
+        ],
+        "kind": "affine"
+      },
+      {
+        "dropped_node": 11,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "name": "E10",
+            "kind": "indefinite",
+            "det": -1,
+            "inertia": [
+              9,
+              0,
+              1
+            ]
+          },
+          {
+            "nodes": [
+              12,
+              13
+            ],
+            "name": "A2",
+            "kind": "finite",
+            "det": 3,
+            "inertia": [
+              2,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E10 + A2",
+        "det": -3,
+        "inertia": [
+          11,
+          0,
+          1
+        ],
+        "kind": "indefinite"
+      },
+      {
+        "dropped_node": 12,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "name": "E11",
+            "kind": "indefinite",
+            "det": -2,
+            "inertia": [
+              10,
+              0,
+              1
+            ]
+          },
+          {
+            "nodes": [
+              13
+            ],
+            "name": "A1",
+            "kind": "finite",
+            "det": 2,
+            "inertia": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E11 + A1",
+        "det": -4,
+        "inertia": [
+          11,
+          0,
+          1
+        ],
+        "kind": "indefinite"
+      },
+      {
+        "dropped_node": 13,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "name": "E12",
+            "kind": "indefinite",
+            "det": -3,
+            "inertia": [
+              11,
+              0,
+              1
+            ]
+          }
+        ],
+        "label": "E12",
+        "det": -3,
+        "inertia": [
+          11,
+          0,
+          1
+        ],
+        "kind": "indefinite"
+      }
+    ],
+    "E14": [
+      {
+        "dropped_node": 1,
+        "components": [
+          {
+            "nodes": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "name": "D13",
+            "kind": "finite",
+            "det": 4,
+            "inertia": [
+              13,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "D13",
+        "det": 4,
+        "inertia": [
+          13,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 2,
+        "components": [
+          {
+            "nodes": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "name": "A13",
+            "kind": "finite",
+            "det": 14,
+            "inertia": [
+              13,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "A13",
+        "det": 14,
+        "inertia": [
+          13,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 3,
+        "components": [
+          {
+            "nodes": [
+              1
+            ],
+            "name": "A1",
+            "kind": "finite",
+            "det": 2,
+            "inertia": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "name": "A12",
+            "kind": "finite",
+            "det": 13,
+            "inertia": [
+              12,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "A1 + A12",
+        "det": 26,
+        "inertia": [
+          13,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 4,
+        "components": [
+          {
+            "nodes": [
+              1,
+              3
+            ],
+            "name": "A2",
+            "kind": "finite",
+            "det": 3,
+            "inertia": [
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              2
+            ],
+            "name": "A1",
+            "kind": "finite",
+            "det": 2,
+            "inertia": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "name": "A10",
+            "kind": "finite",
+            "det": 11,
+            "inertia": [
+              10,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "A2 + A1 + A10",
+        "det": 66,
+        "inertia": [
+          13,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 5,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "name": "A4",
+            "kind": "finite",
+            "det": 5,
+            "inertia": [
+              4,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "name": "A9",
+            "kind": "finite",
+            "det": 10,
+            "inertia": [
+              9,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "A4 + A9",
+        "det": 50,
+        "inertia": [
+          13,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 6,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "name": "D5",
+            "kind": "finite",
+            "det": 4,
+            "inertia": [
+              5,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "name": "A8",
+            "kind": "finite",
+            "det": 9,
+            "inertia": [
+              8,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "D5 + A8",
+        "det": 36,
+        "inertia": [
+          13,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 7,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "name": "E6",
+            "kind": "finite",
+            "det": 3,
+            "inertia": [
+              6,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "name": "A7",
+            "kind": "finite",
+            "det": 8,
+            "inertia": [
+              7,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E6 + A7",
+        "det": 24,
+        "inertia": [
+          13,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 8,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "name": "E7",
+            "kind": "finite",
+            "det": 2,
+            "inertia": [
+              7,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "name": "A6",
+            "kind": "finite",
+            "det": 7,
+            "inertia": [
+              6,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E7 + A6",
+        "det": 14,
+        "inertia": [
+          13,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 9,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "name": "E8",
+            "kind": "finite",
+            "det": 1,
+            "inertia": [
+              8,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "name": "A5",
+            "kind": "finite",
+            "det": 6,
+            "inertia": [
+              5,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E8 + A5",
+        "det": 6,
+        "inertia": [
+          13,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 10,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "name": "E9",
+            "kind": "affine",
+            "det": 0,
+            "inertia": [
+              8,
+              1,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              11,
+              12,
+              13,
+              14
+            ],
+            "name": "A4",
+            "kind": "finite",
+            "det": 5,
+            "inertia": [
+              4,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E9 + A4",
+        "det": 0,
+        "inertia": [
+          12,
+          1,
+          0
+        ],
+        "kind": "affine"
+      },
+      {
+        "dropped_node": 11,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "name": "E10",
+            "kind": "indefinite",
+            "det": -1,
+            "inertia": [
+              9,
+              0,
+              1
+            ]
+          },
+          {
+            "nodes": [
+              12,
+              13,
+              14
+            ],
+            "name": "A3",
+            "kind": "finite",
+            "det": 4,
+            "inertia": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E10 + A3",
+        "det": -4,
+        "inertia": [
+          12,
+          0,
+          1
+        ],
+        "kind": "indefinite"
+      },
+      {
+        "dropped_node": 12,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "name": "E11",
+            "kind": "indefinite",
+            "det": -2,
+            "inertia": [
+              10,
+              0,
+              1
+            ]
+          },
+          {
+            "nodes": [
+              13,
+              14
+            ],
+            "name": "A2",
+            "kind": "finite",
+            "det": 3,
+            "inertia": [
+              2,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E11 + A2",
+        "det": -6,
+        "inertia": [
+          12,
+          0,
+          1
+        ],
+        "kind": "indefinite"
+      },
+      {
+        "dropped_node": 13,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "name": "E12",
+            "kind": "indefinite",
+            "det": -3,
+            "inertia": [
+              11,
+              0,
+              1
+            ]
+          },
+          {
+            "nodes": [
+              14
+            ],
+            "name": "A1",
+            "kind": "finite",
+            "det": 2,
+            "inertia": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E12 + A1",
+        "det": -6,
+        "inertia": [
+          12,
+          0,
+          1
+        ],
+        "kind": "indefinite"
+      },
+      {
+        "dropped_node": 14,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "name": "E13",
+            "kind": "indefinite",
+            "det": -4,
+            "inertia": [
+              12,
+              0,
+              1
+            ]
+          }
+        ],
+        "label": "E13",
+        "det": -4,
+        "inertia": [
+          12,
+          0,
+          1
+        ],
+        "kind": "indefinite"
+      }
+    ],
+    "E15": [
+      {
+        "dropped_node": 1,
+        "components": [
+          {
+            "nodes": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "name": "D14",
+            "kind": "finite",
+            "det": 4,
+            "inertia": [
+              14,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "D14",
+        "det": 4,
+        "inertia": [
+          14,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 2,
+        "components": [
+          {
+            "nodes": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "name": "A14",
+            "kind": "finite",
+            "det": 15,
+            "inertia": [
+              14,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "A14",
+        "det": 15,
+        "inertia": [
+          14,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 3,
+        "components": [
+          {
+            "nodes": [
+              1
+            ],
+            "name": "A1",
+            "kind": "finite",
+            "det": 2,
+            "inertia": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "name": "A13",
+            "kind": "finite",
+            "det": 14,
+            "inertia": [
+              13,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "A1 + A13",
+        "det": 28,
+        "inertia": [
+          14,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 4,
+        "components": [
+          {
+            "nodes": [
+              1,
+              3
+            ],
+            "name": "A2",
+            "kind": "finite",
+            "det": 3,
+            "inertia": [
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              2
+            ],
+            "name": "A1",
+            "kind": "finite",
+            "det": 2,
+            "inertia": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "name": "A11",
+            "kind": "finite",
+            "det": 12,
+            "inertia": [
+              11,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "A2 + A1 + A11",
+        "det": 72,
+        "inertia": [
+          14,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 5,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "name": "A4",
+            "kind": "finite",
+            "det": 5,
+            "inertia": [
+              4,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "name": "A10",
+            "kind": "finite",
+            "det": 11,
+            "inertia": [
+              10,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "A4 + A10",
+        "det": 55,
+        "inertia": [
+          14,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 6,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "name": "D5",
+            "kind": "finite",
+            "det": 4,
+            "inertia": [
+              5,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "name": "A9",
+            "kind": "finite",
+            "det": 10,
+            "inertia": [
+              9,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "D5 + A9",
+        "det": 40,
+        "inertia": [
+          14,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 7,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "name": "E6",
+            "kind": "finite",
+            "det": 3,
+            "inertia": [
+              6,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "name": "A8",
+            "kind": "finite",
+            "det": 9,
+            "inertia": [
+              8,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E6 + A8",
+        "det": 27,
+        "inertia": [
+          14,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 8,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "name": "E7",
+            "kind": "finite",
+            "det": 2,
+            "inertia": [
+              7,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "name": "A7",
+            "kind": "finite",
+            "det": 8,
+            "inertia": [
+              7,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E7 + A7",
+        "det": 16,
+        "inertia": [
+          14,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 9,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "name": "E8",
+            "kind": "finite",
+            "det": 1,
+            "inertia": [
+              8,
+              0,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "name": "A6",
+            "kind": "finite",
+            "det": 7,
+            "inertia": [
+              6,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E8 + A6",
+        "det": 7,
+        "inertia": [
+          14,
+          0,
+          0
+        ],
+        "kind": "finite"
+      },
+      {
+        "dropped_node": 10,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "name": "E9",
+            "kind": "affine",
+            "det": 0,
+            "inertia": [
+              8,
+              1,
+              0
+            ]
+          },
+          {
+            "nodes": [
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "name": "A5",
+            "kind": "finite",
+            "det": 6,
+            "inertia": [
+              5,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E9 + A5",
+        "det": 0,
+        "inertia": [
+          13,
+          1,
+          0
+        ],
+        "kind": "affine"
+      },
+      {
+        "dropped_node": 11,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "name": "E10",
+            "kind": "indefinite",
+            "det": -1,
+            "inertia": [
+              9,
+              0,
+              1
+            ]
+          },
+          {
+            "nodes": [
+              12,
+              13,
+              14,
+              15
+            ],
+            "name": "A4",
+            "kind": "finite",
+            "det": 5,
+            "inertia": [
+              4,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E10 + A4",
+        "det": -5,
+        "inertia": [
+          13,
+          0,
+          1
+        ],
+        "kind": "indefinite"
+      },
+      {
+        "dropped_node": 12,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "name": "E11",
+            "kind": "indefinite",
+            "det": -2,
+            "inertia": [
+              10,
+              0,
+              1
+            ]
+          },
+          {
+            "nodes": [
+              13,
+              14,
+              15
+            ],
+            "name": "A3",
+            "kind": "finite",
+            "det": 4,
+            "inertia": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E11 + A3",
+        "det": -8,
+        "inertia": [
+          13,
+          0,
+          1
+        ],
+        "kind": "indefinite"
+      },
+      {
+        "dropped_node": 13,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "name": "E12",
+            "kind": "indefinite",
+            "det": -3,
+            "inertia": [
+              11,
+              0,
+              1
+            ]
+          },
+          {
+            "nodes": [
+              14,
+              15
+            ],
+            "name": "A2",
+            "kind": "finite",
+            "det": 3,
+            "inertia": [
+              2,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E12 + A2",
+        "det": -9,
+        "inertia": [
+          13,
+          0,
+          1
+        ],
+        "kind": "indefinite"
+      },
+      {
+        "dropped_node": 14,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "name": "E13",
+            "kind": "indefinite",
+            "det": -4,
+            "inertia": [
+              12,
+              0,
+              1
+            ]
+          },
+          {
+            "nodes": [
+              15
+            ],
+            "name": "A1",
+            "kind": "finite",
+            "det": 2,
+            "inertia": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "label": "E13 + A1",
+        "det": -8,
+        "inertia": [
+          13,
+          0,
+          1
+        ],
+        "kind": "indefinite"
+      },
+      {
+        "dropped_node": 15,
+        "components": [
+          {
+            "nodes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "name": "E14",
+            "kind": "indefinite",
+            "det": -5,
+            "inertia": [
+              13,
+              0,
+              1
+            ]
+          }
+        ],
+        "label": "E14",
+        "det": -5,
+        "inertia": [
+          13,
+          0,
+          1
+        ],
+        "kind": "indefinite"
+      }
+    ]
+  },
+  "elapsed_sec": 1.795
+}

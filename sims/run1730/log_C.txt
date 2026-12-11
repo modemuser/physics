@@ -1,0 +1,35 @@
+== C1: Ramanujan sum structure c_30(d) = sum_{e | gcd(d,30)} mu(30/e) e, so T_r = 30 I - 10 P_10 - 6 P_6 + 5 P_5 + 3 P_3 + 2 P_2 - P_1 (P_e = [e | i-j]); coefficient table
+{1: -1, 2: 2, 3: 3, 5: 5, 6: -6, 10: -10, 15: -15, 30: 30}
+ r=5: T_r == sum over divisors: False
+ r=11: T_r == sum over divisors: False
+ r=13: T_r == sum over divisors: False
+== C2: eigenvectors of T_r (exact) for the rational mu, r=11, 5, 13
+ r=5 mu=4 mult=1 vectors: [[-1, -1, 0, 1, 1]]
+ r=5 mu=6 mult=1 vectors: [[1, -1, -2, -1, 1]]
+ r=5 mu=10 mult=3 vectors: [[1, -1, 1, 0, 0], [1, 0, 0, 1, 0], [0, 1, 0, 0, 1]]
+ r=11 mu=0 mult=3 vectors: [[1, 1, 0, -1, -1, -1, 0, 1, 1, 0, 0], [-1, 0, 1, 1, 0, 0, -1, -1, 0, 1, 0], [1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1]]
+ r=11 mu=5 mult=2 vectors: [[0, -1, 1, -1, 0, 0, 1, -1, 1, 0, 0], [0, -1, 0, 0, -1, 0, 1, 0, 0, 1, 0]]
+ r=11 mu=8 mult=1 vectors: [[-1, -1, -5/3, -2/3, 1, 0, -1, 2/3, 5/3, 1, 1]]
+ r=11 mu=10 mult=1 vectors: [[1, 1, -1, -2, -1, 2, -1, -2, -1, 1, 1]]
+ r=11 mu=15 mult=4 vectors: [[1, -1, 1, 0, 0, 1, -1, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0], [0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0], [-1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1]]
+ r=13 mu=0 mult=5 vectors: [[1, 1, 0, -1, -1, -1, 0, 1, 1, 0, 0, 0, 0], [-1, 0, 1, 1, 0, 0, -1, -1, 0, 1, 0, 0, 0], [1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0], [0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0]]
+ r=13 mu=6 mult=1 vectors: [[1, 1/2, -1/2, 3/2, -3, 1/2, 1, 1/2, -3, 3/2, -1/2, 1/2, 1]]
+ r=13 mu=8 mult=1 vectors: [[0, -1, -1, -5/3, -2/3, 1, 0, -1, 2/3, 5/3, 1, 1, 0]]
+ r=13 mu=15 mult=6 vectors: [[1, -1, 1, 0, 0, 1, -1, 1, 0, 0, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0], [0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0], [-1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0]]
+== C3: discriminants / fields of the irreducible factors (r=6..9)
+ r=6 factor x**2 - 19*x + 75: degree 2, disc 61 = {61: 1}, Galois-type: non-square
+ r=6 factor x**2 - 9*x + 15: degree 2, disc 21 = {3: 1, 7: 1}, Galois-type: non-square
+ r=7 factor x**3 - 24*x**2 + 155*x - 225: degree 3, disc 200425 = {5: 2, 8017: 1}, Galois-type: non-square
+ r=7 factor x**3 - 22*x**2 + 135*x - 225: degree 3, disc 57825 = {3: 2, 5: 2, 257: 1}, Galois-type: non-square
+ r=8 factor x**3 - 23*x**2 + 150*x - 225: degree 3, disc 57825 = {3: 2, 5: 2, 257: 1}, Galois-type: non-square
+ r=8 factor x**3 - 21*x**2 + 110*x - 75: degree 3, disc 200425 = {5: 2, 8017: 1}, Galois-type: non-square
+ r=9 factor x**2 - 21*x + 105: degree 2, disc 21 = {3: 1, 7: 1}, Galois-type: non-square
+ r=9 factor x**2 - 11*x + 15: degree 2, disc 61 = {61: 1}, Galois-type: non-square
+== C4: sub-orbits of stride s: lines used, rank, pencil spectrum lambda (A^-1 B_I), weight = multiplicity of each line
+ stride  1: 30 vectors on 15 lines [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], rank 8, pdet(C G)=518400 (45^2=2025,20^2=400,6^2=36,5^2=25,3^2=9,2^2=4 expected from 1716), eig(A^-1 G) factor (x - 2)**8
+ stride  2: 15 vectors on 15 lines [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], rank 8, pdet(C G)=2025 (45^2=2025,20^2=400,6^2=36,5^2=25,3^2=9,2^2=4 expected from 1716), eig(A^-1 G) factor (x - 1)**8
+ stride  3: 10 vectors on 5 lines [0, 3, 6, 9, 12], rank 4, pdet(C G)=400 (45^2=2025,20^2=400,6^2=36,5^2=25,3^2=9,2^2=4 expected from 1716), eig(A^-1 G) factor x**4*(3*x - 4)**4/81
+ stride  5: 6 vectors on 3 lines [0, 5, 10], rank 2, pdet(C G)=36 (45^2=2025,20^2=400,6^2=36,5^2=25,3^2=9,2^2=4 expected from 1716), eig(A^-1 G) factor x**6*(5*x - 8)**2/25
+ stride  6: 5 vectors on 5 lines [0, 3, 6, 9, 12], rank 4, pdet(C G)=25 (45^2=2025,20^2=400,6^2=36,5^2=25,3^2=9,2^2=4 expected from 1716), eig(A^-1 G) factor x**4*(3*x - 2)**4/81
+ stride 10: 3 vectors on 3 lines [0, 5, 10], rank 2, pdet(C G)=9 (45^2=2025,20^2=400,6^2=36,5^2=25,3^2=9,2^2=4 expected from 1716), eig(A^-1 G) factor x**6*(5*x - 4)**2/25
+ stride 15: 2 vectors on 1 lines [0], rank 1, pdet(C G)=4 (45^2=2025,20^2=400,6^2=36,5^2=25,3^2=9,2^2=4 expected from 1716), eig(A^-1 G) factor x**7*(15*x - 16)/15

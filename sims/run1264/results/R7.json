@@ -1,0 +1,4924 @@
+[
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   -1,
+   -1,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 0.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": 3072,
+   "share": 0.25256,
+   "WR": {
+    "10": 0.1593,
+    "100": 0.033,
+    "1000": 0.002
+   },
+   "verdict": "locks"
+  },
+  "open_line_state_repeats": [
+   1024,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.7646,
+   "share_of_ticks_with_a_one": 0.7539,
+   "per_window_of_N_mean_sd": [
+    783.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 0.1739,
+    "100": 0.072,
+    "1000": 0.0016
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1025,
+    1
+   ],
+   "ends_at_join": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1,
+    "share": 0.0,
+    "WR": {}
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   -1,
+   -1,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 1.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.50082,
+   "WR": {
+    "10": 0.9694,
+    "100": 0.9601,
+    "1000": 0.8795
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   1536,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0017,
+   "share_of_ticks_with_a_one": 0.7502,
+   "per_window_of_N_mean_sd": [
+    1025.78,
+    26.22
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.0153,
+    "100": 1.0681,
+    "1000": 1.0026
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1537,
+    1
+   ],
+   "ends_at_join": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1,
+    "share": 1.0,
+    "WR": {}
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   -1,
+   -1,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 1.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.49896,
+   "WR": {
+    "10": 1.0038,
+    "100": 1.077,
+    "1000": 0.8459
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   3070,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.5007,
+   "share_of_ticks_with_a_one": 0.8739,
+   "per_window_of_N_mean_sd": [
+    1536.72,
+    37.09
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.2408,
+    "100": 1.3947,
+    "1000": 1.3971
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    3071,
+    1
+   ],
+   "ends_at_join": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "place_departs_from_open_after": 1536,
+   "departs_in_units_of_N": 1.5,
+   "after_join_last_half": {
+    "tail_period": 3072,
+    "share": 0.99939,
+    "WR": {
+     "10": 1.8956,
+     "100": 1.9358,
+     "1000": 1.414
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   -1,
+   0,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 16,
+   "share": 0.3125,
+   "WR": {
+    "10": 0.2254,
+    "100": 0.032,
+    "1000": 0.0012
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.49747,
+   "WR": {
+    "10": 1.0236,
+    "100": 0.9776,
+    "1000": 0.6763
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   1900,
+   16
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 0.7514,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    22.31
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 0.9854,
+    "100": 0.9556,
+    "1000": 0.7037
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 1.1875,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1216.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1916,
+    16
+   ],
+   "ends_at_join": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": 767,
+   "departs_in_units_of_N": 0.75,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.50217,
+    "WR": {
+     "10": 0.9837,
+     "100": 0.9261,
+     "1000": 0.9418
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   -1,
+   0,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 2,
+   "share": 0.5,
+   "WR": {
+    "10": 0.0,
+    "100": 0.0,
+    "1000": 0.0
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.26047,
+   "WR": {
+    "10": 1.9284,
+    "100": 17.6618,
+    "1000": 134.5846
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": [
+   2055,
+   2
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.2819,
+   "share_of_ticks_with_a_one": 0.2819,
+   "per_window_of_N_mean_sd": [
+    288.62,
+    160.98
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.7885,
+    "100": 16.5195,
+    "1000": 129.2746
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.0,
+   "share_of_ticks_with_a_one": 0.0,
+   "per_window_of_N_mean_sd": [
+    0.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    2057,
+    2
+   ],
+   "ends_at_join": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 2,
+    "share": 0.5,
+    "WR": {
+     "10": 0.0,
+     "100": 0.0,
+     "1000": 0.0
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   -1,
+   0,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 6,
+   "share": 0.16669,
+   "WR": {
+    "10": 0.16,
+    "100": 0.016,
+    "1000": 0.0016
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": 6,
+   "share": 0.16669,
+   "WR": {
+    "10": 0.16,
+    "100": 0.016,
+    "1000": 0.0016
+   },
+   "verdict": "locks"
+  },
+  "open_line_state_repeats": null,
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.8213,
+   "share_of_ticks_with_a_one": 0.6909,
+   "per_window_of_N_mean_sd": [
+    841.03,
+    93.52
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.6528,
+    "100": 6.1516,
+    "1000": 21.4069
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.389,
+   "share_of_ticks_with_a_one": 0.389,
+   "per_window_of_N_mean_sd": [
+    398.31,
+    21.67
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 0.2061,
+    "100": 0.6488,
+    "1000": 2.2121
+   }
+  },
+  "late_join": {
+   "open_state_repeats_at": null,
+   "ends_at_join": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 6,
+    "share": 0.16666,
+    "WR": {
+     "10": 0.16,
+     "100": 0.016,
+     "1000": 0.0016
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   -1,
+   1,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1440,
+   "share": 0.52463,
+   "WR": {
+    "10": 1.0503,
+    "100": 1.0747,
+    "1000": 0.9926
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.50232,
+   "WR": {
+    "10": 0.9749,
+    "100": 0.9424,
+    "1000": 0.9605
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   20002,
+   1440
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.4781,
+   "share_of_ticks_with_a_one": 0.872,
+   "per_window_of_N_mean_sd": [
+    1513.62,
+    34.61
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.237,
+    "100": 1.2094,
+    "1000": 1.2714
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 2.0623,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    2111.84,
+    12.34
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    21383,
+    1440
+   ],
+   "ends_at_join": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": 1532,
+   "departs_in_units_of_N": 1.5,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.49844,
+    "WR": {
+     "10": 0.9854,
+     "100": 0.965,
+     "1000": 0.7586
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   -1,
+   1,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 36,
+   "share": 0.36108,
+   "WR": {
+    "10": 0.5846,
+    "100": 0.0549,
+    "1000": 0.0055
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": 36,
+   "share": 0.36108,
+   "WR": {
+    "10": 0.5846,
+    "100": 0.0549,
+    "1000": 0.0055
+   },
+   "verdict": "locks"
+  },
+  "open_line_state_repeats": null,
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.8494,
+   "share_of_ticks_with_a_one": 0.7117,
+   "per_window_of_N_mean_sd": [
+    869.78,
+    91.71
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.5285,
+    "100": 6.2023,
+    "1000": 21.093
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.5944,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1632.62,
+    50.01
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": null,
+   "ends_at_join": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 36,
+    "share": 0.36115,
+    "WR": {
+     "10": 0.5846,
+     "100": 0.0548,
+     "1000": 0.0055
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   -1,
+   1,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 4,
+   "share": 0.5,
+   "WR": {
+    "10": 0.2,
+    "100": 0.0,
+    "1000": 0.0
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.33249,
+   "WR": {
+    "10": 0.6992,
+    "100": 4.7287,
+    "1000": 36.7504
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": [
+   1557,
+   4
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.9894,
+   "share_of_ticks_with_a_one": 0.7649,
+   "per_window_of_N_mean_sd": [
+    1013.16,
+    284.83
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.9489,
+    "100": 16.5623,
+    "1000": 114.0349
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 2.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    2048.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1561,
+    4
+   ],
+   "ends_at_join": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 4,
+    "share": 0.5,
+    "WR": {
+     "10": 0.2,
+     "100": 0.0,
+     "1000": 0.0
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   0,
+   -1,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 1.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.27689,
+   "WR": {
+    "10": 3.1405,
+    "100": 27.1162,
+    "1000": 91.9931
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": [
+   1366,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.5454,
+   "share_of_ticks_with_a_one": 0.5407,
+   "per_window_of_N_mean_sd": [
+    558.47,
+    118.81
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 2.1075,
+    "100": 18.2356,
+    "1000": 58.2268
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1367,
+    1
+   ],
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": 768,
+   "departs_in_units_of_N": 0.75,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.33615,
+    "WR": {
+     "10": 9.9551,
+     "100": 96.4012,
+     "1000": 678.1302
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   0,
+   -1,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 1.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.49786,
+   "WR": {
+    "10": 0.9681,
+    "100": 0.9628,
+    "1000": 0.8283
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   3072,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.4987,
+   "share_of_ticks_with_a_one": 0.4987,
+   "per_window_of_N_mean_sd": [
+    510.62,
+    12.81
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 0.9968,
+    "100": 0.9784,
+    "1000": 0.8708
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    3073,
+    1
+   ],
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1,
+    "share": 1.0,
+    "WR": {}
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   0,
+   -1,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 12,
+   "share": 0.41666,
+   "WR": {
+    "10": 0.1943,
+    "100": 0.0229,
+    "1000": 0.0023
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.52921,
+   "WR": {
+    "10": 1.2862,
+    "100": 5.5262,
+    "1000": 38.7978
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": null,
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.3333,
+   "share_of_ticks_with_a_one": 0.875,
+   "per_window_of_N_mean_sd": [
+    1365.31,
+    4.17
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.0857,
+    "100": 0.0381,
+    "1000": 0.0091
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.1667,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1194.69,
+    0.46
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": null,
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 12,
+    "share": 0.41666,
+    "WR": {
+     "10": 0.1943,
+     "100": 0.0229,
+     "1000": 0.0023
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   0,
+   0,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 48,
+   "share": 0.95831,
+   "WR": {
+    "10": 1.548,
+    "100": 0.0661,
+    "1000": 0.0129
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.50055,
+   "WR": {
+    "10": 0.9725,
+    "100": 0.9092,
+    "1000": 0.7474
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   3695,
+   96
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 2,
+   "ones_per_tick_last_half": 0.5027,
+   "share_of_ticks_with_a_one": 0.5027,
+   "per_window_of_N_mean_sd": [
+    514.78,
+    11.72
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.0174,
+    "100": 0.9717,
+    "1000": 0.8149
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 2,
+   "ones_per_tick_last_half": 0.4897,
+   "share_of_ticks_with_a_one": 0.4897,
+   "per_window_of_N_mean_sd": [
+    501.41,
+    12.13
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 8.6234,
+    "100": 0.1517,
+    "1000": 0.7114
+   }
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    3791,
+    96
+   ],
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": 1534,
+   "departs_in_units_of_N": 1.5,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.49902,
+    "WR": {
+     "10": 0.987,
+     "100": 1.0942,
+     "1000": 1.3456
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   0,
+   0,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 4,
+   "share": 0.25,
+   "WR": {
+    "10": 0.1333,
+    "100": 0.0,
+    "1000": 0.0
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": 4,
+   "share": 0.25,
+   "WR": {
+    "10": 0.1333,
+    "100": 0.0,
+    "1000": 0.0
+   },
+   "verdict": "locks"
+  },
+  "open_line_state_repeats": [
+   1,
+   12
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 0,
+   "first_tick_a_bit_crosses": null,
+   "ones_per_tick_last_half": 0.0,
+   "share_of_ticks_with_a_one": 0.0,
+   "per_window_of_N_mean_sd": [
+    0.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 0,
+   "first_tick_a_bit_crosses": null,
+   "ones_per_tick_last_half": 0.0,
+   "share_of_ticks_with_a_one": 0.0,
+   "per_window_of_N_mean_sd": [
+    0.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    12,
+    12
+   ],
+   "ends_at_join": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 4,
+    "share": 0.25,
+    "WR": {
+     "10": 0.1333,
+     "100": 0.0,
+     "1000": 0.0
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   0,
+   0,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 96,
+   "share": 0.48953,
+   "WR": {
+    "10": 8.5484,
+    "100": 0.1492,
+    "1000": 0.7082
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.4953,
+   "WR": {
+    "10": 1.0054,
+    "100": 1.0189,
+    "1000": 1.076
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   3839,
+   96
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 2,
+   "ones_per_tick_last_half": 0.5036,
+   "share_of_ticks_with_a_one": 0.5036,
+   "per_window_of_N_mean_sd": [
+    515.69,
+    18.26
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.0508,
+    "100": 1.0416,
+    "1000": 1.0518
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 2,
+   "ones_per_tick_last_half": 0.4895,
+   "share_of_ticks_with_a_one": 0.4895,
+   "per_window_of_N_mean_sd": [
+    501.25,
+    12.57
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 8.6233,
+    "100": 0.1517,
+    "1000": 0.7115
+   }
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    3935,
+    96
+   ],
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "place_departs_from_open_after": 1537,
+   "departs_in_units_of_N": 1.5,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.50015,
+    "WR": {
+     "10": 0.9856,
+     "100": 1.0307,
+     "1000": 1.0034
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   0,
+   1,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1536,
+   "share": 0.66534,
+   "WR": {
+    "10": 0.1053,
+    "100": 0.015,
+    "1000": 0.0019
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.59589,
+   "WR": {
+    "10": 1.0069,
+    "100": 5.5114,
+    "1000": 39.0607
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": null,
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 0.8333,
+   "per_window_of_N_mean_sd": [
+    1024.03,
+    0.81
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 0.16,
+    "100": 0.016,
+    "1000": 0.0016
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.3333,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1365.31,
+    0.46
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": null,
+   "ends_at_join": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1536,
+    "share": 0.66537,
+    "WR": {
+     "10": 0.1051,
+     "100": 0.015,
+     "1000": 0.0019
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   0,
+   1,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 1.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.50085,
+   "WR": {
+    "10": 0.9979,
+    "100": 0.9296,
+    "1000": 0.8778
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   3072,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.4982,
+   "share_of_ticks_with_a_one": 0.4982,
+   "per_window_of_N_mean_sd": [
+    510.16,
+    20.09
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.0001,
+    "100": 1.0398,
+    "1000": 1.3733
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    3073,
+    1
+   ],
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1,
+    "share": 1.0,
+    "WR": {}
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   0,
+   1,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 0.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.27649,
+   "WR": {
+    "10": 3.1366,
+    "100": 27.0514,
+    "1000": 91.957
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": [
+   1366,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.5388,
+   "share_of_ticks_with_a_one": 0.5348,
+   "per_window_of_N_mean_sd": [
+    551.75,
+    121.2
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 2.1264,
+    "100": 18.3052,
+    "1000": 56.7865
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1367,
+    1
+   ],
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": 769,
+   "departs_in_units_of_N": 0.75,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.32837,
+    "WR": {
+     "10": 9.9577,
+     "100": 96.8048,
+     "1000": 682.0407
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   1,
+   -1,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 0.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.27127,
+   "WR": {
+    "10": 0.381,
+    "100": 1.5879,
+    "1000": 6.3433
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": [
+   1560,
+   4
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.811,
+   "share_of_ticks_with_a_one": 0.7072,
+   "per_window_of_N_mean_sd": [
+    830.44,
+    91.86
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.2694,
+    "100": 9.6893,
+    "1000": 52.9679
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 2.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    2048.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1564,
+    4
+   ],
+   "ends_at_join": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1,
+    "share": 0.0,
+    "WR": {}
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   1,
+   -1,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 6,
+   "share": 0.16666,
+   "WR": {
+    "10": 0.16,
+    "100": 0.016,
+    "1000": 0.0016
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": 6,
+   "share": 0.16666,
+   "WR": {
+    "10": 0.16,
+    "100": 0.016,
+    "1000": 0.0016
+   },
+   "verdict": "locks"
+  },
+  "open_line_state_repeats": null,
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.8624,
+   "share_of_ticks_with_a_one": 0.7162,
+   "per_window_of_N_mean_sd": [
+    883.12,
+    91.37
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.831,
+    "100": 7.8909,
+    "1000": 19.8937
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.5586,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1596.03,
+    42.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": null,
+   "ends_at_join": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 6,
+    "share": 0.16669,
+    "WR": {
+     "10": 0.16,
+     "100": 0.016,
+     "1000": 0.0016
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   1,
+   -1,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1440,
+   "share": 0.5054,
+   "WR": {
+    "10": 0.9355,
+    "100": 0.5015,
+    "1000": 0.1124
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.50485,
+   "WR": {
+    "10": 1.0112,
+    "100": 1.0177,
+    "1000": 0.944
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   20002,
+   1440
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.4956,
+   "share_of_ticks_with_a_one": 0.8735,
+   "per_window_of_N_mean_sd": [
+    1531.53,
+    43.95
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.2427,
+    "100": 1.2103,
+    "1000": 1.2113
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 2.0628,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    2112.31,
+    5.8
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    21252,
+    1440
+   ],
+   "ends_at_join": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "place_departs_from_open_after": 1535,
+   "departs_in_units_of_N": 1.5,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.49976,
+    "WR": {
+     "10": 0.99,
+     "100": 0.9764,
+     "1000": 0.7698
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   1,
+   0,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": null,
+   "share": 0.42227,
+   "WR": {
+    "10": 0.8687,
+    "100": 3.9151,
+    "1000": 18.777
+   },
+   "verdict": "in between"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.4595,
+   "WR": {
+    "10": 1.0702,
+    "100": 6.3199,
+    "1000": 33.4371
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": null,
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.8257,
+   "share_of_ticks_with_a_one": 0.6971,
+   "per_window_of_N_mean_sd": [
+    845.5,
+    167.82
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.893,
+    "100": 10.7007,
+    "1000": 66.9174
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.3839,
+   "share_of_ticks_with_a_one": 0.3839,
+   "per_window_of_N_mean_sd": [
+    393.16,
+    30.41
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 0.2081,
+    "100": 0.7647,
+    "1000": 3.6199
+   }
+  },
+  "late_join": {
+   "open_state_repeats_at": null,
+   "ends_at_join": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": 6583,
+   "departs_in_units_of_N": 6.43,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.44052,
+    "WR": {
+     "10": 0.9428,
+     "100": 4.695,
+     "1000": 23.023
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   1,
+   0,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 0.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.26089,
+   "WR": {
+    "10": 1.9243,
+    "100": 17.6848,
+    "1000": 134.5182
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": [
+   2054,
+   2
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.2588,
+   "share_of_ticks_with_a_one": 0.2588,
+   "per_window_of_N_mean_sd": [
+    264.97,
+    162.67
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.9301,
+    "100": 17.8783,
+    "1000": 138.5656
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.0,
+   "share_of_ticks_with_a_one": 0.0,
+   "per_window_of_N_mean_sd": [
+    0.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    2056,
+    2
+   ],
+   "ends_at_join": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1,
+    "share": 0.0,
+    "WR": {}
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   1,
+   0,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 16,
+   "share": 0.375,
+   "WR": {
+    "10": 0.24,
+    "100": 0.0213,
+    "1000": 0.0032
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.49979,
+   "WR": {
+    "10": 0.9925,
+    "100": 0.9787,
+    "1000": 0.9119
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   1900,
+   16
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.9989,
+   "share_of_ticks_with_a_one": 0.75,
+   "per_window_of_N_mean_sd": [
+    1022.84,
+    19.0
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 0.9823,
+    "100": 0.9924,
+    "1000": 0.856
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 1.1875,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1216.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1916,
+    16
+   ],
+   "ends_at_join": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "place_departs_from_open_after": 771,
+   "departs_in_units_of_N": 0.75,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.5,
+    "WR": {
+     "10": 1.014,
+     "100": 1.0602,
+     "1000": 1.4157
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   1,
+   1,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 1.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.49915,
+   "WR": {
+    "10": 0.9603,
+    "100": 1.0011,
+    "1000": 1.0978
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   3070,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.5022,
+   "share_of_ticks_with_a_one": 0.8773,
+   "per_window_of_N_mean_sd": [
+    1538.28,
+    39.68
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.2661,
+    "100": 1.3338,
+    "1000": 1.3167
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    3071,
+    1
+   ],
+   "ends_at_join": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": 1539,
+   "departs_in_units_of_N": 1.5,
+   "after_join_last_half": {
+    "tail_period": 3072,
+    "share": 0.99939,
+    "WR": {
+     "10": 1.8956,
+     "100": 1.9358,
+     "1000": 1.414
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   1,
+   1,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 0.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.49487,
+   "WR": {
+    "10": 1.0004,
+    "100": 0.9655,
+    "1000": 0.8166
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   1536,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.9987,
+   "share_of_ticks_with_a_one": 0.7505,
+   "per_window_of_N_mean_sd": [
+    1022.62,
+    29.63
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.0206,
+    "100": 1.0419,
+    "1000": 1.083
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1537,
+    1
+   ],
+   "ends_at_join": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1,
+    "share": 0.0,
+    "WR": {}
+   }
+  }
+ },
+ {
+  "perm": [
+   1,
+   2,
+   0
+  ],
+  "sh": [
+   1,
+   1,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 0.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": 3072,
+   "share": 0.25266,
+   "WR": {
+    "10": 0.1734,
+    "100": 0.0346,
+    "1000": 0.0021
+   },
+   "verdict": "locks"
+  },
+  "open_line_state_repeats": [
+   1024,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.7627,
+   "share_of_ticks_with_a_one": 0.752,
+   "per_window_of_N_mean_sd": [
+    781.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 0.1443,
+    "100": 0.0182,
+    "1000": 0.0004
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1025,
+    1
+   ],
+   "ends_at_join": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1,
+    "share": 0.0,
+    "WR": {}
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   -1,
+   -1,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 0.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": 3072,
+   "share": 0.25266,
+   "WR": {
+    "10": 0.1643,
+    "100": 0.0335,
+    "1000": 0.002
+   },
+   "verdict": "locks"
+  },
+  "open_line_state_repeats": [
+   1024,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.7646,
+   "share_of_ticks_with_a_one": 0.7539,
+   "per_window_of_N_mean_sd": [
+    783.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 0.1739,
+    "100": 0.072,
+    "1000": 0.0016
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1025,
+    1
+   ],
+   "ends_at_join": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1,
+    "share": 0.0,
+    "WR": {}
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   -1,
+   -1,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 1.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.50192,
+   "WR": {
+    "10": 0.9961,
+    "100": 1.0111,
+    "1000": 0.724
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   1536,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.006,
+   "share_of_ticks_with_a_one": 0.7529,
+   "per_window_of_N_mean_sd": [
+    1030.19,
+    22.45
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.0291,
+    "100": 1.1066,
+    "1000": 1.3894
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1537,
+    1
+   ],
+   "ends_at_join": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1,
+    "share": 1.0,
+    "WR": {}
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   -1,
+   -1,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 1.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.50217,
+   "WR": {
+    "10": 1.003,
+    "100": 0.9662,
+    "1000": 0.8351
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   3070,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.5075,
+   "share_of_ticks_with_a_one": 0.8771,
+   "per_window_of_N_mean_sd": [
+    1543.72,
+    41.31
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.2912,
+    "100": 1.4291,
+    "1000": 1.5289
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    3071,
+    1
+   ],
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "place_departs_from_open_after": 1536,
+   "departs_in_units_of_N": 1.5,
+   "after_join_last_half": {
+    "tail_period": 3072,
+    "share": 0.99939,
+    "WR": {
+     "10": 1.8956,
+     "100": 1.9358,
+     "1000": 1.414
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   -1,
+   0,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 1.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.25888,
+   "WR": {
+    "10": 3.2991,
+    "100": 28.4619,
+    "1000": 119.27
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": [
+   1366,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.5451,
+   "share_of_ticks_with_a_one": 0.5411,
+   "per_window_of_N_mean_sd": [
+    558.22,
+    118.68
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 2.1143,
+    "100": 18.2598,
+    "1000": 58.2037
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1367,
+    1
+   ],
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": 768,
+   "departs_in_units_of_N": 0.75,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.33615,
+    "WR": {
+     "10": 9.9551,
+     "100": 96.4012,
+     "1000": 678.1302
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   -1,
+   0,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 1.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.50043,
+   "WR": {
+    "10": 0.9867,
+    "100": 0.9781,
+    "1000": 1.2365
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   3072,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.4991,
+   "share_of_ticks_with_a_one": 0.4991,
+   "per_window_of_N_mean_sd": [
+    511.09,
+    18.43
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 0.9978,
+    "100": 0.947,
+    "1000": 0.9817
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    3073,
+    1
+   ],
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1,
+    "share": 1.0,
+    "WR": {}
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   -1,
+   0,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 768,
+   "share": 0.37939,
+   "WR": {
+    "10": 0.4073,
+    "100": 2.2933,
+    "1000": 0.8466
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.55743,
+   "WR": {
+    "10": 1.2944,
+    "100": 8.1401,
+    "1000": 52.0223
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": null,
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.3333,
+   "share_of_ticks_with_a_one": 0.875,
+   "per_window_of_N_mean_sd": [
+    1365.31,
+    4.17
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.0857,
+    "100": 0.0381,
+    "1000": 0.0091
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.1667,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1194.69,
+    0.46
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": null,
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 768,
+    "share": 0.379,
+    "WR": {
+     "10": 0.4083,
+     "100": 2.294,
+     "1000": 0.8417
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   -1,
+   1,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 0.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.33286,
+   "WR": {
+    "10": 0.7093,
+    "100": 4.8363,
+    "1000": 38.354
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": [
+   1558,
+   4
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.6281,
+   "share_of_ticks_with_a_one": 0.5296,
+   "per_window_of_N_mean_sd": [
+    643.12,
+    312.75
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 3.7036,
+    "100": 34.2385,
+    "1000": 284.2119
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 2.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    2048.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1562,
+    4
+   ],
+   "ends_at_join": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1,
+    "share": 0.0,
+    "WR": {}
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   -1,
+   1,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 48,
+   "share": 0.39578,
+   "WR": {
+    "10": 0.644,
+    "100": 0.0311,
+    "1000": 0.0049
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": 48,
+   "share": 0.39578,
+   "WR": {
+    "10": 0.644,
+    "100": 0.0311,
+    "1000": 0.0049
+   },
+   "verdict": "locks"
+  },
+  "open_line_state_repeats": null,
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.8284,
+   "share_of_ticks_with_a_one": 0.6943,
+   "per_window_of_N_mean_sd": [
+    848.25,
+    84.92
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.4876,
+    "100": 5.3626,
+    "1000": 19.9727
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.5859,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1624.0,
+    54.22
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": null,
+   "ends_at_join": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 48,
+    "share": 0.39587,
+    "WR": {
+     "10": 0.6439,
+     "100": 0.0311,
+     "1000": 0.0049
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   -1,
+   1,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1440,
+   "share": 0.50571,
+   "WR": {
+    "10": 0.9794,
+    "100": 0.6283,
+    "1000": 0.1875
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.50372,
+   "WR": {
+    "10": 1.0179,
+    "100": 1.0113,
+    "1000": 0.9712
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   21383,
+   1440
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.4974,
+   "share_of_ticks_with_a_one": 0.8723,
+   "per_window_of_N_mean_sd": [
+    1533.38,
+    39.09
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.2702,
+    "100": 1.2478,
+    "1000": 0.9621
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 2.0623,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    2111.84,
+    12.34
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    22823,
+    1440
+   ],
+   "ends_at_join": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "place_departs_from_open_after": 1535,
+   "departs_in_units_of_N": 1.5,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.49905,
+    "WR": {
+     "10": 0.9928,
+     "100": 0.9174,
+     "1000": 0.9509
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   0,
+   -1,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 16,
+   "share": 0.3125,
+   "WR": {
+    "10": 0.2254,
+    "100": 0.032,
+    "1000": 0.0012
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.50101,
+   "WR": {
+    "10": 1.0399,
+    "100": 0.9902,
+    "1000": 0.9242
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   1900,
+   16
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 1.0049,
+   "share_of_ticks_with_a_one": 0.7521,
+   "per_window_of_N_mean_sd": [
+    1029.0,
+    24.91
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.0042,
+    "100": 1.0561,
+    "1000": 0.8588
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 1.1875,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1216.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1916,
+    16
+   ],
+   "ends_at_join": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": 767,
+   "departs_in_units_of_N": 0.75,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.50217,
+    "WR": {
+     "10": 0.9837,
+     "100": 0.9261,
+     "1000": 0.9418
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   0,
+   -1,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 2,
+   "share": 0.5,
+   "WR": {
+    "10": 0.0,
+    "100": 0.0,
+    "1000": 0.0
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.28375,
+   "WR": {
+    "10": 1.7839,
+    "100": 16.4639,
+    "1000": 128.6278
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": [
+   2055,
+   2
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.2581,
+   "share_of_ticks_with_a_one": 0.2581,
+   "per_window_of_N_mean_sd": [
+    264.34,
+    162.59
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.9191,
+    "100": 17.8144,
+    "1000": 138.6206
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.0,
+   "share_of_ticks_with_a_one": 0.0,
+   "per_window_of_N_mean_sd": [
+    0.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    2057,
+    2
+   ],
+   "ends_at_join": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 2,
+    "share": 0.5,
+    "WR": {
+     "10": 0.0,
+     "100": 0.0,
+     "1000": 0.0
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   0,
+   -1,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 24,
+   "share": 0.33337,
+   "WR": {
+    "10": 0.4374,
+    "100": 0.025,
+    "1000": 0.0033
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": 24,
+   "share": 0.33337,
+   "WR": {
+    "10": 0.4374,
+    "100": 0.025,
+    "1000": 0.0033
+   },
+   "verdict": "locks"
+  },
+  "open_line_state_repeats": null,
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.8427,
+   "share_of_ticks_with_a_one": 0.7036,
+   "per_window_of_N_mean_sd": [
+    862.94,
+    72.75
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.4871,
+    "100": 5.4969,
+    "1000": 16.6488
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.4078,
+   "share_of_ticks_with_a_one": 0.4078,
+   "per_window_of_N_mean_sd": [
+    417.62,
+    35.51
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 0.2162,
+    "100": 0.9056,
+    "1000": 5.3806
+   }
+  },
+  "late_join": {
+   "open_state_repeats_at": null,
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 24,
+    "share": 0.33331,
+    "WR": {
+     "10": 0.4375,
+     "100": 0.025,
+     "1000": 0.0033
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   0,
+   0,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 48,
+   "share": 0.95831,
+   "WR": {
+    "10": 1.548,
+    "100": 0.0661,
+    "1000": 0.0129
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.50043,
+   "WR": {
+    "10": 0.9792,
+    "100": 0.9447,
+    "1000": 0.8137
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   3983,
+   96
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 2,
+   "ones_per_tick_last_half": 0.5004,
+   "share_of_ticks_with_a_one": 0.5004,
+   "per_window_of_N_mean_sd": [
+    512.41,
+    17.9
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.0169,
+    "100": 1.0626,
+    "1000": 1.1814
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 2,
+   "ones_per_tick_last_half": 0.4897,
+   "share_of_ticks_with_a_one": 0.4897,
+   "per_window_of_N_mean_sd": [
+    501.41,
+    12.13
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 8.6234,
+    "100": 0.1517,
+    "1000": 0.7114
+   }
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    4079,
+    96
+   ],
+   "ends_at_join": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": 1534,
+   "departs_in_units_of_N": 1.5,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.49902,
+    "WR": {
+     "10": 0.987,
+     "100": 1.0942,
+     "1000": 1.3456
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   0,
+   0,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 4,
+   "share": 0.25,
+   "WR": {
+    "10": 0.1333,
+    "100": 0.0,
+    "1000": 0.0
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": 4,
+   "share": 0.25,
+   "WR": {
+    "10": 0.1333,
+    "100": 0.0,
+    "1000": 0.0
+   },
+   "verdict": "locks"
+  },
+  "open_line_state_repeats": [
+   1,
+   12
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 0,
+   "first_tick_a_bit_crosses": null,
+   "ones_per_tick_last_half": 0.0,
+   "share_of_ticks_with_a_one": 0.0,
+   "per_window_of_N_mean_sd": [
+    0.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 0,
+   "first_tick_a_bit_crosses": null,
+   "ones_per_tick_last_half": 0.0,
+   "share_of_ticks_with_a_one": 0.0,
+   "per_window_of_N_mean_sd": [
+    0.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    12,
+    12
+   ],
+   "ends_at_join": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 4,
+    "share": 0.25,
+    "WR": {
+     "10": 0.1333,
+     "100": 0.0,
+     "1000": 0.0
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   0,
+   0,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 96,
+   "share": 0.48953,
+   "WR": {
+    "10": 8.5484,
+    "100": 0.1492,
+    "1000": 0.7082
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.49942,
+   "WR": {
+    "10": 1.0226,
+    "100": 0.9874,
+    "1000": 1.2976
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   3455,
+   96
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 2,
+   "ones_per_tick_last_half": 0.5038,
+   "share_of_ticks_with_a_one": 0.5038,
+   "per_window_of_N_mean_sd": [
+    515.91,
+    15.89
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.0306,
+    "100": 1.051,
+    "1000": 0.967
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 2,
+   "ones_per_tick_last_half": 0.4895,
+   "share_of_ticks_with_a_one": 0.4895,
+   "per_window_of_N_mean_sd": [
+    501.25,
+    12.57
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 8.6233,
+    "100": 0.1517,
+    "1000": 0.7115
+   }
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    3551,
+    96
+   ],
+   "ends_at_join": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "place_departs_from_open_after": 1537,
+   "departs_in_units_of_N": 1.5,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.50015,
+    "WR": {
+     "10": 0.9856,
+     "100": 1.0307,
+     "1000": 1.0034
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   0,
+   1,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 48,
+   "share": 0.39578,
+   "WR": {
+    "10": 0.644,
+    "100": 0.0311,
+    "1000": 0.0049
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": 48,
+   "share": 0.39578,
+   "WR": {
+    "10": 0.644,
+    "100": 0.0311,
+    "1000": 0.0049
+   },
+   "verdict": "locks"
+  },
+  "open_line_state_repeats": null,
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.8641,
+   "share_of_ticks_with_a_one": 0.7186,
+   "per_window_of_N_mean_sd": [
+    884.88,
+    126.21
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.8332,
+    "100": 8.3844,
+    "1000": 33.6998
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.3905,
+   "share_of_ticks_with_a_one": 0.3905,
+   "per_window_of_N_mean_sd": [
+    399.88,
+    24.65
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 0.2005,
+    "100": 0.6963,
+    "1000": 2.7576
+   }
+  },
+  "late_join": {
+   "open_state_repeats_at": null,
+   "ends_at_join": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 48,
+    "share": 0.39587,
+    "WR": {
+     "10": 0.6439,
+     "100": 0.0311,
+     "1000": 0.0049
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   0,
+   1,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 0.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.28345,
+   "WR": {
+    "10": 1.7858,
+    "100": 16.4473,
+    "1000": 128.7298
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": [
+   2054,
+   2
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.2816,
+   "share_of_ticks_with_a_one": 0.2816,
+   "per_window_of_N_mean_sd": [
+    288.34,
+    160.9
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.7861,
+    "100": 16.4934,
+    "1000": 129.2364
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.0,
+   "share_of_ticks_with_a_one": 0.0,
+   "per_window_of_N_mean_sd": [
+    0.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    2056,
+    2
+   ],
+   "ends_at_join": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1,
+    "share": 0.0,
+    "WR": {}
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   0,
+   1,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 16,
+   "share": 0.375,
+   "WR": {
+    "10": 0.24,
+    "100": 0.0213,
+    "1000": 0.0032
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.50253,
+   "WR": {
+    "10": 1.0113,
+    "100": 1.0834,
+    "1000": 0.9762
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   1900,
+   16
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 0.9896,
+   "share_of_ticks_with_a_one": 0.7434,
+   "per_window_of_N_mean_sd": [
+    1013.38,
+    24.8
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.0398,
+    "100": 0.9872,
+    "1000": 0.8161
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 1,
+   "ones_per_tick_last_half": 1.1875,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1216.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1916,
+    16
+   ],
+   "ends_at_join": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "place_departs_from_open_after": 771,
+   "departs_in_units_of_N": 0.75,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.5,
+    "WR": {
+     "10": 1.014,
+     "100": 1.0602,
+     "1000": 1.4157
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   1,
+   -1,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1440,
+   "share": 0.52521,
+   "WR": {
+    "10": 0.9724,
+    "100": 0.9026,
+    "1000": 0.1853
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.50192,
+   "WR": {
+    "10": 0.9673,
+    "100": 0.8818,
+    "1000": 0.892
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   16358,
+   1440
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.4951,
+   "share_of_ticks_with_a_one": 0.8751,
+   "per_window_of_N_mean_sd": [
+    1531.03,
+    41.03
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.2624,
+    "100": 1.2652,
+    "1000": 1.4748
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 2.0628,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    2112.31,
+    5.8
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    17798,
+    1440
+   ],
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": 1532,
+   "departs_in_units_of_N": 1.5,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.49808,
+    "WR": {
+     "10": 1.018,
+     "100": 0.9691,
+     "1000": 0.8258
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   1,
+   -1,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": null,
+   "share": 0.41721,
+   "WR": {
+    "10": 0.9312,
+    "100": 4.5845,
+    "1000": 14.3276
+   },
+   "verdict": "in between"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.42746,
+   "WR": {
+    "10": 0.87,
+    "100": 3.5683,
+    "1000": 8.3235
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": null,
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.808,
+   "share_of_ticks_with_a_one": 0.6819,
+   "per_window_of_N_mean_sd": [
+    827.44,
+    114.91
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.7185,
+    "100": 6.6125,
+    "1000": 28.1721
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.5425,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1579.53,
+    78.63
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": null,
+   "ends_at_join": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": 3683,
+   "departs_in_units_of_N": 3.6,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.42383,
+    "WR": {
+     "10": 1.0006,
+     "100": 5.4068,
+     "1000": 29.7432
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   1,
+   -1,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 4,
+   "share": 0.5,
+   "WR": {
+    "10": 0.2,
+    "100": 0.0,
+    "1000": 0.0
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.27124,
+   "WR": {
+    "10": 0.4213,
+    "100": 2.0015,
+    "1000": 9.5273
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": [
+   1555,
+   4
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.8034,
+   "share_of_ticks_with_a_one": 0.6996,
+   "per_window_of_N_mean_sd": [
+    822.69,
+    132.61
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.4111,
+    "100": 10.9844,
+    "1000": 62.7873
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 2.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    2048.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1559,
+    4
+   ],
+   "ends_at_join": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 4,
+    "share": 0.5,
+    "WR": {
+     "10": 0.2,
+     "100": 0.0,
+     "1000": 0.0
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   1,
+   0,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 3072,
+   "share": 0.34686,
+   "WR": {
+    "10": 3.6278,
+    "100": 31.2565,
+    "1000": 165.4056
+   },
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.38095,
+   "WR": {
+    "10": 3.7627,
+    "100": 26.8341,
+    "1000": 216.1019
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": null,
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0832,
+   "share_of_ticks_with_a_one": 0.7708,
+   "per_window_of_N_mean_sd": [
+    1109.22,
+    4.52
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.1544,
+    "100": 0.0326,
+    "1000": 0.0083
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.1666,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1194.62,
+    1.9
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": null,
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 3072,
+    "share": 0.36099,
+    "WR": {
+     "10": 3.5607,
+     "100": 30.5937,
+     "1000": 162.4414
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   1,
+   0,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 1.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.50241,
+   "WR": {
+    "10": 0.981,
+    "100": 1.0349,
+    "1000": 1.0014
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   3072,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.5004,
+   "share_of_ticks_with_a_one": 0.5004,
+   "per_window_of_N_mean_sd": [
+    512.41,
+    13.06
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 0.9941,
+    "100": 0.9717,
+    "1000": 0.7926
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 1,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    3073,
+    1
+   ],
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1,
+    "share": 1.0,
+    "WR": {}
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   1,
+   0,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 0.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.259,
+   "WR": {
+    "10": 3.3097,
+    "100": 28.5005,
+    "1000": 119.0817
+   },
+   "verdict": "in between"
+  },
+  "open_line_state_repeats": [
+   1366,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.5384,
+   "share_of_ticks_with_a_one": 0.5337,
+   "per_window_of_N_mean_sd": [
+    551.34,
+    121.22
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 2.1126,
+    "100": 18.2207,
+    "1000": 56.7472
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1367,
+    1
+   ],
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": 769,
+   "departs_in_units_of_N": 0.75,
+   "after_join_last_half": {
+    "tail_period": null,
+    "share": 0.32837,
+    "WR": {
+     "10": 9.9577,
+     "100": 96.8048,
+     "1000": 682.0407
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   1,
+   1,
+   -1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 1.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.49881,
+   "WR": {
+    "10": 1.0061,
+    "100": 0.9448,
+    "1000": 0.7111
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   3070,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.4955,
+   "share_of_ticks_with_a_one": 0.8751,
+   "per_window_of_N_mean_sd": [
+    1531.44,
+    36.91
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 1.2483,
+    "100": 1.1974,
+    "1000": 0.8857
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    3071,
+    1
+   ],
+   "ends_at_join": [
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": 1539,
+   "departs_in_units_of_N": 1.5,
+   "after_join_last_half": {
+    "tail_period": 3072,
+    "share": 0.99939,
+    "WR": {
+     "10": 1.8956,
+     "100": 1.9358,
+     "1000": 1.414
+    }
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   1,
+   1,
+   0
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 0.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": null,
+   "share": 0.5018,
+   "WR": {
+    "10": 1.0284,
+    "100": 0.9869,
+    "1000": 0.872
+   },
+   "verdict": "forgets"
+  },
+  "open_line_state_repeats": [
+   1536,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0057,
+   "share_of_ticks_with_a_one": 0.7516,
+   "per_window_of_N_mean_sd": [
+    1029.81,
+    22.97
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 0.9884,
+    "100": 0.9287,
+    "1000": 1.0872
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 2,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1537,
+    1
+   ],
+   "ends_at_join": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1,
+    "share": 0.0,
+    "WR": {}
+   }
+  }
+ },
+ {
+  "perm": [
+   2,
+   0,
+   1
+  ],
+  "sh": [
+   1,
+   1,
+   1
+  ],
+  "N": 1024,
+  "k": 15,
+  "open_fed_ticks": {
+   "tail_period": 1,
+   "share": 0.0,
+   "WR": {},
+   "verdict": "locks"
+  },
+  "ring": {
+   "tail_period": 3072,
+   "share": 0.25256,
+   "WR": {
+    "10": 0.1681,
+    "100": 0.034,
+    "1000": 0.0021
+   },
+   "verdict": "locks"
+  },
+  "open_line_state_repeats": [
+   1024,
+   1
+  ],
+  "join_ring": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 0.7627,
+   "share_of_ticks_with_a_one": 0.752,
+   "per_window_of_N_mean_sd": [
+    781.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {
+    "10": 0.1443,
+    "100": 0.0182,
+    "1000": 0.0004
+   }
+  },
+  "ends_open": {
+   "wires_crossing_per_tick": 3,
+   "first_tick_a_bit_crosses": 0,
+   "ones_per_tick_last_half": 1.0,
+   "share_of_ticks_with_a_one": 1.0,
+   "per_window_of_N_mean_sd": [
+    1024.0,
+    0.0
+   ],
+   "WR_of_ticks_with_a_one": {}
+  },
+  "late_join": {
+   "open_state_repeats_at": [
+    1025,
+    1
+   ],
+   "ends_at_join": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "place_departs_from_open_after": null,
+   "departs_in_units_of_N": null,
+   "after_join_last_half": {
+    "tail_period": 1,
+    "share": 0.0,
+    "WR": {}
+   }
+  }
+ }
+]

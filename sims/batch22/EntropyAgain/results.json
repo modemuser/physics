@@ -1,0 +1,33 @@
+{
+  "reconciliation": "a/l_P = sqrt(4 * N_2comp * c0) scales purely by sqrt(N_2comp)",
+  "bcc_no_wilson": [
+    {
+      "Nt": 8,
+      "Lz": 40,
+      "m": 0.02,
+      "c0_bcc_4link_per_2comp": 0.9989936959889262,
+      "c_bcc_4link_dirac": 1.9979873919778524,
+      "c0_strang_walk_per_2comp": 0.7515615243967357,
+      "c_strang_walk_dirac": 1.5031230487934715
+    },
+    {
+      "Nt": 12,
+      "Lz": 40,
+      "m": 0.02,
+      "c0_bcc_4link_per_2comp": 0.9529501540418777,
+      "c_bcc_4link_dirac": 1.9059003080837553,
+      "c0_strang_walk_per_2comp": 0.7306650274925953,
+      "c_strang_walk_dirac": 1.4613300549851906
+    },
+    {
+      "Nt": 16,
+      "Lz": 40,
+      "m": 0.02,
+      "c0_bcc_4link_per_2comp": 0.9297317671865398,
+      "c_bcc_4link_dirac": 1.8594635343730797,
+      "c0_strang_walk_per_2comp": 0.7246670576456559,
+      "c_strang_walk_dirac": 1.4493341152913117
+    }
+  ],
+  "elapsed_s": 1.782102108001709
+}

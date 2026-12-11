@@ -1,0 +1,5 @@
+'Physics.Attach.Batch26.NullLinks.nLink_zero_eq_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.NullLinks.nLink_one_eq_deltaPrime' depends on axioms: [propext, Quot.sound]
+'Physics.Attach.Batch26.NullLinks.nLink_two_eq_sum' depends on axioms: [propext, Quot.sound]
+'Physics.Attach.Batch26.NullLinks.null_links_and_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.Attach.Batch26.NullLinks.e12_four_links_join' depends on axioms: [propext, Classical.choice, Quot.sound]

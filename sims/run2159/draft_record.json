@@ -1,0 +1,50 @@
+[
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2159
+  ],
+  "kind": "result",
+  "status": "computed",
+  "id": "DRAFT-1",
+  "weight": "minor",
+  "open_class": "lead",
+  "see": [
+   "CRY-1868",
+   "CRY-1867",
+   "CRY-1834",
+   "CRY-1871"
+  ],
+  "title": "The oscillator numbers 2, 8, 20, 40, 70, 112, 168, 240 = n(n+1)(n+2)/3 are an exact count on the eight places: the roots named by up to three of n places together with the n(n-1) movers within them; root systems A1, A2 + A1, A4, D5 for n = 1..4; the spin-orbit series is the same without the movers",
+  "statement": "Computed, exact (run 2159, one script with assertions, built from core; a subagent's run). On a set of eight places (CRY-1834, CRY-1867), for every subset of n places (all 21 classes by how many lie in the tick's five and in the three added): the roots named by one, two or three of the n places with their opposites number n(n^2+5)/3 (CRY-1868), the movers h_i - h_j within the n places number n(n-1), and together they number n(n+1)(n+2)/3 = 2, 8, 20, 40, 70, 112, 168, 240 for n = 1..8, twice the tetrahedral numbers, the textbook's oscillator closures; the eighth is all 240 roots. They are every root that can be written with the n places and a third of the sum of the eight. For n = 1..4 the set is closed under brackets: A1, A2 + A1, A4, D5 (2, 8, 20, 40 roots); for n = 5, 6, 7 it is not and closes to E6 (72), E7 (126), E8. Second form: movers and three-fillers within n places with opposites number osc(n-1), and series(n) = osc(n-1) + 2n, the 2n being the places and their opposites; 2 C(m,3) = osc(m-2), so the write-up's 2 [C(m,3) + m - 1] is the oscillator number plus 2 (m-1). NOT shown: that a closure of a nucleus is such a set; no energy, no gap; why the movers should count for 8 and 20 and not for 28 to 126. READING, marked: oscillator closure = every root written with n places; spin-orbit = the same without the movers; the textbook's lowered orbital of 2n states = the n places with opposites.",
+  "open": "A count match with the textbook's two series, both exact, no mechanism. Measured 8 and 20 are the oscillator's and here the roots of A2 + A1 and A4; measured 28, 50, 82, 126 are the series'. What would decide: a reason from the tick or the frames why movers within few places are held and within many are not. Prediction that held: the identity and the closed systems to n = 4. Not read by a hostile referee."
+ },
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2159
+  ],
+  "kind": "result",
+  "status": "computed",
+  "id": "DRAFT-2",
+  "weight": "minor",
+  "open_class": "lead",
+  "see": [
+   "CRY-1874",
+   "CRY-1868",
+   "CRY-1867",
+   "CRY-1871"
+  ],
+  "title": "Closed fours on m of the eight places: none below five, 6 m C(m-1,4) = 30, 180, 630, 1680 on five to eight; with every root once they hold 8, 14, 20, 28 of a kind, twice 20, 30, 42, 56, thrice 30, 44, 62, 84; neither reading of the closure series is a closed-four capacity",
+  "statement": "Computed, exact (run 2159). Kind = grade (three-filler or six-filler); the sign of sigma names a kind only on the tick's five (with an added place in a name sigma = 0 occurs). A closed four (four roots of grades 1, 2, orthogonal two by two, sum twice a place) is forced by the grade to be two three-fillers and two six-fillers; on m places there are 6 m C(m-1,4) = 0, 0, 0, 30, 180, 630, 1680 (m = 2..8), the same on every class of subsets. The most fours with every root in at most c of them is floor(c C(m,2)/2) (the six-fillers are the scarce grade), attained in every case except five places with c = 1, where it is 4 and not 5 (by exhaustion): of a kind 8, 14, 20, 28 (c = 1), 20, 30, 42, 56 (c = 2), 30, 44, 62, 84 (c = 3) on 5, 6, 7, 8 places. Plain counting gives c C(m,3) and c C(m,2). Against the two readings of CRY-1868: (A) 28 of a kind at five places is not a closed-four capacity (five places give 8, 20, 30); its main term 2 C(m,3) is the three-fillers taken twice; (B) n(n^2+5)/3 at n places counts places, both grades and opposites together and is no number of nucleons held (four places have no closed four). 50, 82, 126 occur in no capacity column. Also found: fours not orthogonal two by two exist (onto a place 12, 105, 450, 1365, 3360 on 4 to 8 places) and orthogonal fours of four three-fillers add to twice a six-filler (30, 210, 840 on 6, 7, 8). NOT shown: any raster or pile, any energy; fours with opposites or places as members; a rule fixing c.",
+  "open": "Leads, count matches with no mechanism: five places hold 4 fours once a root and 10 twice, 8 and 20 of a kind (16 and 40 nucleons: the measured 8 and 20 as piles of alphas, a READING; twice = two spin states is a READING); eight places hold 14 fours once a root, 28 of a kind, 56 nucleons. The once column hits a listed number at every m (8, 14, 20, 28), so it is weak evidence. Failed prediction: 5 fours on five places once a root (it is 4). Both readings (A) and (B) stay open as readings; 184 undecided by these counts. Integer programmes by HiGHS; all values but the exhausted one equal their counting bound."
+ }
+]

@@ -1,0 +1,66 @@
+[ 0.00s] Colour A2 root counts: CA=6, CB(clock H)=6, C(nodes 1,3)=6; CB == C(nodes 1,3)? True
+[ 0.00s] Triplets (col=3): Reading A count=27 (kinds={'dbar': 10, 'ubar(u)': 5, 'Q': 10, 'X': 2}); Reading B (nodes 1,3 copy>0 quarks) count=16 (names={'d': 4, 'u': 4, 'u^c': 4, 'd^c': 4})
+[ 0.00s] 
+=== (a) E8 Chevalley bracket between quark roots (diquark channel + lift signs) ===
+[ 0.02s]   [Reading A (col=3 all 48)] 81 quark roots (3240 unordered pairs): diquark pairs (<q1,q2>=-1 -> root) = 810
+[ 0.02s]     resulting root kinds/classes: {'u^c(col=3b,T3=0)': 150, 'd^c(col=3b,T3=0)': 300, 'Qbar(col=3b,T3=-1/2)': 150, 'Qbar(col=3b,T3=1/2)': 150, 'X(col=3b,T3=1/2)': 30, 'X(col=3b,T3=-1/2)': 30}
+[ 0.02s]     Chevalley signs (N(a,b), N(b,a)): {(-1, 1): 410, (1, -1): 400}
+[ 0.02s]     ex: dbar(col=3,T3=0) + dbar(col=3,T3=0) -> u^c(col=3b,T3=0) (eps=-1)
+[ 0.02s]     ex: dbar(col=3,T3=0) + ubar(u)(col=3,T3=0) -> d^c(col=3b,T3=0) (eps=+1)
+[ 0.02s]     ex: dbar(col=3,T3=0) + Q(col=3,T3=-1/2) -> Qbar(col=3b,T3=-1/2) (eps=-1)
+[ 0.02s]     ex: dbar(col=3,T3=0) + ubar(u)(col=3,T3=0) -> d^c(col=3b,T3=0) (eps=-1)
+[ 0.02s]     ex: dbar(col=3,T3=0) + dbar(col=3,T3=0) -> u^c(col=3b,T3=0) (eps=+1)
+[ 0.02s]     ex: dbar(col=3,T3=0) + Q(col=3,T3=1/2) -> Qbar(col=3b,T3=1/2) (eps=+1)
+[ 0.03s]   [Reading B (nodes 1,3 copy>0 quarks 48)] 48 quark roots (1128 unordered pairs): diquark pairs (<q1,q2>=-1 -> root) = 288
+[ 0.03s]     resulting root kinds/classes: {'other_triplet_or_10_6[None,cNone]': 144, 'Higgs_10_6[None,cNone]': 144}
+[ 0.03s]     Chevalley signs (N(a,b), N(b,a)): {(-1, 1): 142, (1, -1): 146}
+[ 0.03s]     ex: matter(d[1])[d,c1] + matter(u[2])[u,c2] -> other_triplet_or_10_6[None,cNone] (eps=-1)
+[ 0.03s]     ex: matter(d[1])[d,c1] + matter(u[2])[u,c2] -> other_triplet_or_10_6[None,cNone] (eps=-1)
+[ 0.03s]     ex: matter(d[1])[d,c1] + matter(u^c[2])[u^c,c2] -> Higgs_10_6[None,cNone] (eps=+1)
+[ 0.03s]     ex: matter(d[1])[d,c1] + matter(d^c[2])[d^c,c2] -> Higgs_10_6[None,cNone] (eps=+1)
+[ 0.03s]     ex: matter(d[1])[d,c1] + matter(u[4])[u,c4] -> other_triplet_or_10_6[None,cNone] (eps=+1)
+[ 0.03s]     ex: matter(d[1])[d,c1] + matter(u[4])[u,c4] -> other_triplet_or_10_6[None,cNone] (eps=+1)
+[ 0.03s]   [Reading A single triplet (3)] 3 quark roots (3 unordered pairs): diquark pairs (<q1,q2>=-1 -> root) = 0
+[ 0.03s]     resulting root kinds/classes: {}
+[ 0.03s]     Chevalley signs (N(a,b), N(b,a)): {}
+[ 0.03s]   [Reading B copy1 {u, d} (6)] 6 quark roots (15 unordered pairs): diquark pairs (<q1,q2>=-1 -> root) = 0
+[ 0.03s]     resulting root kinds/classes: {}
+[ 0.03s]     Chevalley signs (N(a,b), N(b,a)): {}
+[ 0.03s]   [Reading B copy1 {u,d,u^c,d^c} (12)] 12 quark roots (66 unordered pairs): diquark pairs (<q1,q2>=-1 -> root) = 0
+[ 0.03s]     resulting root kinds/classes: {}
+[ 0.03s]     Chevalley signs (N(a,b), N(b,a)): {}
+[ 0.03s]   Checking 3-quark iterated bracket [[q_R, q_G], q_B] in Reading A & Reading B copy 1:
+[ 0.38s]     Reading A col=3: (q1+q2 in R) -> +q3 == 0: 1620, +q3 in R: 29160
+[ 0.38s]     Reading B nodes1,3 copy1: (q1+q2 in R) -> +q3 == 0: 0, +q3 in R: 0
+[ 0.38s] 
+=== (b) & (c) SU(3) Pair & Triple Quadratic Casimirs in Readings A & B ===
+[ 0.39s]   9x9 E8 pair Casimir spectra: Reading A=[0.0, 0.0, 0.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0], Reading B (C_B)=[0.0, 0.0, 0.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0], Reading B (nodes 1,3)=[0.0, 0.0, 0.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+[ 0.39s]   27x27 SU(3) C_2(triple) eigenvalues (Reading A = B): {0.0: 1, 3.0: 16, 6.0: 10} (expected {0.0:1 (1), 3.0:16 (8+8), 6.0:10 (10)})
+[ 0.39s] 
+=== Dynamics on N = 10 and N = 12 for T = 200 ticks ===
+[ 0.39s] --- Ring N = 10 (T = 200 ticks, m = 0.25) ---
+[ 0.61s]   N=10 free (g_c=0)                             | <d>_200=2.2238 d(200)=2.4295 | P(d<=1)=0.1200 | err=2.9e-14
+[ 0.84s]   N=10 pair_Casimir_singlet (-2/3, g=+0.5)      | <d>_200=2.3446 d(200)=2.4420 | P(d<=1)=0.0724 | err=2.7e-14
+[ 1.05s]   N=10 pair_Casimir_singlet (-2/3, g=-0.5)      | <d>_200=2.2054 d(200)=2.2034 | P(d<=1)=0.1534 | err=2.6e-14
+[ 1.27s]   N=10 pair_Casimir_singlet (-2/3, g=+1.5)      | <d>_200=2.3437 d(200)=2.3973 | P(d<=1)=0.0913 | err=2.7e-14
+[ 1.48s]   N=10 pair_Casimir_singlet (-2/3, g=-1.5)      | <d>_200=2.2976 d(200)=2.2972 | P(d<=1)=0.1173 | err=2.7e-14
+[ 1.70s]   N=10 pair_Casimir_singlet (-2/3, g=+3.0)      | <d>_200=2.3855 d(200)=2.4271 | P(d<=1)=0.0930 | err=2.8e-14
+[ 1.91s]   N=10 pair_Casimir_singlet_sz (-2/3, g=+1.5)   | <d>_200=2.4147 d(200)=2.4856 | P(d<=1)=0.0803 | err=2.8e-14
+[ 2.13s]   N=10 pair_Casimir_decuplet (+1/3, g=+1.5)     | <d>_200=2.2082 d(200)=2.2397 | P(d<=1)=0.1448 | err=2.5e-14
+[ 2.34s]   N=10 triple_Casimir_singlet (C2=0, g=+1.5)    | <d>_200=2.2238 d(200)=2.4295 | P(d<=1)=0.1200 | err=2.9e-14
+[ 2.56s]   N=10 triple_Casimir_octet (C2=3, g=+1.5)      | <d>_200=2.2228 d(200)=2.3970 | P(d<=1)=0.1182 | err=2.9e-14
+[ 2.77s]   N=10 triple_Casimir_decuplet (C2=6, g=+0.5)   | <d>_200=2.2267 d(200)=2.3739 | P(d<=1)=0.1235 | err=2.9e-14
+[ 2.99s]   N=10 triple_Casimir_decuplet (C2=6, g=-0.5)   | <d>_200=2.2277 d(200)=2.3805 | P(d<=1)=0.1230 | err=2.9e-14
+[ 2.99s] --- Ring N = 12 (T = 200 ticks, m = 0.25) ---
+[ 3.42s]   N=12 free (g_c=0)                             | <d>_200=2.6286 d(200)=2.6920 | P(d<=1)=0.0933 | err=2.9e-14
+[ 3.86s]   N=12 pair_Casimir_singlet (-2/3, g=+0.5)      | <d>_200=2.7409 d(200)=2.6819 | P(d<=1)=0.0528 | err=2.7e-14
+[ 4.29s]   N=12 pair_Casimir_singlet (-2/3, g=-0.5)      | <d>_200=2.5919 d(200)=2.7646 | P(d<=1)=0.1262 | err=2.7e-14
+[ 4.74s]   N=12 pair_Casimir_singlet (-2/3, g=+1.5)      | <d>_200=2.7275 d(200)=2.7570 | P(d<=1)=0.0684 | err=2.7e-14
+[ 5.17s]   N=12 pair_Casimir_singlet (-2/3, g=-1.5)      | <d>_200=2.7253 d(200)=2.6542 | P(d<=1)=0.0921 | err=2.7e-14
+[ 5.61s]   N=12 pair_Casimir_singlet (-2/3, g=+3.0)      | <d>_200=2.8238 d(200)=2.8685 | P(d<=1)=0.0701 | err=2.8e-14
+[ 6.04s]   N=12 pair_Casimir_singlet_sz (-2/3, g=+1.5)   | <d>_200=2.8476 d(200)=2.9183 | P(d<=1)=0.0582 | err=2.7e-14
+[ 6.48s]   N=12 pair_Casimir_decuplet (+1/3, g=+1.5)     | <d>_200=2.5862 d(200)=2.4505 | P(d<=1)=0.1203 | err=2.5e-14
+[ 6.91s]   N=12 triple_Casimir_singlet (C2=0, g=+1.5)    | <d>_200=2.6286 d(200)=2.6920 | P(d<=1)=0.0933 | err=2.9e-14
+[ 7.35s]   N=12 triple_Casimir_octet (C2=3, g=+1.5)      | <d>_200=2.6101 d(200)=2.6691 | P(d<=1)=0.0944 | err=2.9e-14
+[ 7.78s]   N=12 triple_Casimir_decuplet (C2=6, g=+0.5)   | <d>_200=2.6217 d(200)=2.6690 | P(d<=1)=0.0988 | err=2.8e-14
+[ 8.21s]   N=12 triple_Casimir_decuplet (C2=6, g=-0.5)   | <d>_200=2.6263 d(200)=2.6643 | P(d<=1)=0.0969 | err=2.9e-14

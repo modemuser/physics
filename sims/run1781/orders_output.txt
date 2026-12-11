@@ -1,0 +1,19 @@
+order 0 done
+order 32 done
+order 64 done
+order 96 done
+order 128 done
+order 160 done
+order 192 done
+order 224 done
+rule iia: 2560 evaluations; score best 1.81, median 3.12; within a factor two on all three: 0; side size max|eta| (modulus) min 0.038 median 0.075 max 0.270; pattern cos best 0.961, >0.9: 72 of 768 (x4 solutions; chance ~58)
+rule iib: 2560 evaluations; score best 1.66, median 3.66; within a factor two on all three: 0; side size max|eta| (modulus) min 0.174 median 0.213 max 0.275; pattern cos best 0.936, >0.9: 16 of 768 (x4 solutions; chance ~58)
+rule i: 2560 evaluations; score best 0.97, median 2.72; within a factor two on all three: 12; side size max|eta| (modulus) min 0.118 median 0.123 max 0.138; pattern cos best 0.946, >0.9: 96 of 768 (x4 solutions; chance ~58)
+    order 143 quark fits C real hop      (0.2276, 0.0230, 0.00544) J +1.9e-05 score 0.97 max|eta| 0.201 Fu [1, 0, -1] Fd [3, 2, 1] m_u/m_t 1.1e-03 m_d/m_b 4.5e-04
+    order 191 quark fits C real hop      (0.2276, 0.0230, 0.00544) J +1.9e-05 score 0.97 max|eta| 0.201 Fu [1, 0, -1] Fd [3, 2, 1] m_u/m_t 1.1e-03 m_d/m_b 4.5e-04
+    order 255 quark fits C real hop      (0.2276, 0.0230, 0.00544) J +1.9e-05 score 0.97 max|eta| 0.201 Fu [1, 0, -1] Fd [3, 2, 1] m_u/m_t 1.1e-03 m_d/m_b 4.5e-04
+    order  15 quark fits C real hop      (0.2276, 0.0230, 0.00544) J +1.9e-05 score 0.97 max|eta| 0.201 Fu [1, 0, -1] Fd [3, 2, 1] m_u/m_t 1.1e-03 m_d/m_b 4.5e-04
+    order  63 quark fits C real hop      (0.2276, 0.0230, 0.00544) J +1.9e-05 score 0.97 max|eta| 0.201 Fu [1, 0, -1] Fd [3, 2, 1] m_u/m_t 1.1e-03 m_d/m_b 4.5e-04
+    order  79 quark fits C real hop      (0.2276, 0.0230, 0.00544) J +1.9e-05 score 0.97 max|eta| 0.201 Fu [1, 0, -1] Fd [3, 2, 1] m_u/m_t 1.1e-03 m_d/m_b 4.5e-04
+rule iii: 2560 evaluations; score best 1.51, median 3.71; within a factor two on all three: 0; side size max|eta| (modulus) min 0.034 median 0.064 max 0.089; pattern cos best 0.991, >0.9: 348 of 768 (x4 solutions; chance ~58)
+ALL: 10240 evaluations, within a factor two on all three: 12 (0.117%); also J within a factor three of 3e-5 (sign right): 8

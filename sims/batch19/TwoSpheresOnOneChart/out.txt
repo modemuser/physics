@@ -1,0 +1,24 @@
+=== U6: TwoSpheresOnOneChart ===
+
+M1=1.0, M2=1.0, d=10.0 (1st Kelvin image of M2 in sphere 1: M2'=0.05000 at offset 0.02500):
+  Around M1 (1/(4M1)=0.25000, u_min_axis=0.2000): kappa near=0.22361, eq=0.22569, far=0.22738 (spread 1.67%)
+  Around M2 (1/(4M2)=0.25000): kappa near=0.22361, eq=0.22569, far=0.22738 (spread 1.67%)
+
+M1=1.0, M2=1.0, d=4.0 (1st Kelvin image of M2 in sphere 1: M2'=0.12500 at offset 0.06250):
+  Around M1 (1/(4M1)=0.25000, u_min_axis=0.5000): kappa near=0.17678, eq=0.19253, far=0.20120 (spread 12.80%)
+  Around M2 (1/(4M2)=0.25000): kappa near=0.17678, eq=0.19253, far=0.20120 (spread 12.80%)
+
+M1=1.0, M2=1.0, d=2.5 (1st Kelvin image of M2 in sphere 1: M2'=0.20000 at offset 0.10000):
+  Around M1 (1/(4M1)=0.25000, u_min_axis=0.8000): kappa near=0.11180, eq=0.16489, far=0.18230 (spread 44.98%)
+  Around M2 (1/(4M2)=0.25000): kappa near=0.11180, eq=0.16489, far=0.18230 (spread 44.98%)
+
+M1=1.0, M2=1.0, d=1.8 (1st Kelvin image of M2 in sphere 1: M2'=0.27778 at offset 0.13889):
+  Merged common peanut horizon (u_min_axis >= 1.0).
+
+M1=1.0, M2=2.0, d=10.0 (1st Kelvin image of M2 in sphere 1: M2'=0.10000 at offset 0.02500):
+  Around M1 (1/(4M1)=0.25000, u_min_axis=0.2914): kappa near=0.19844, eq=0.20264, far=0.20598 (spread 3.73%)
+  Around M2 (1/(4M2)=0.12500): kappa near=0.11063, eq=0.11294, far=0.11445 (spread 3.39%)
+
+M1=1.0, M2=2.0, d=4.0 (1st Kelvin image of M2 in sphere 1: M2'=0.25000 at offset 0.06250):
+  Around M1 (1/(4M1)=0.25000, u_min_axis=0.7286): kappa near=0.10921, eq=0.14333, far=0.15962 (spread 41.20%)
+  Around M2 (1/(4M2)=0.12500): kappa near=0.07601, eq=0.09780, far=0.10412 (spread 29.82%)

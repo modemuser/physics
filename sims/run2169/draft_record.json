@@ -1,0 +1,55 @@
+[
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2169
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "open_class": "lead",
+  "see": [
+   "CRY-1761",
+   "CRY-1760",
+   "CRY-1905",
+   "CRY-1885",
+   "CRY-1899",
+   "CRY-1900",
+   "CRY-1738",
+   "CRY-1649"
+  ],
+  "title": "The overlap of two roots' days of thirty bits is E8's form weighted 1, 15, 10, 6 on the tick's rings: 6<a,b> - 6 Y Y' + 18 T3 T3' + colour; a cluster's day sees only the summed root, sum G^2 = 6|S|^2 - (3/2)A^2 + (9/2)(N-Z)^2; a closed four is its place's day doubled",
+  "statement": "Computed, exact (run 2169, a subagent's run; core/; tick's-frame labels of CRY-1885; BOTH orders of the reflections, core's standard and literal, with the same tables; 27 assertions). g_t(a) = <W^t a, theta>, t = 0..29; day of a cluster G_t = sum over members. STRUCTURE. (1) Days by class: a place has one bit -1 every fifth tick (sum -6, sum of squares 6, 24 empty ticks; steady 6/5 and period 5 24/5); each of the 20 nucleon roots has sum -3, sum of squares 15, 15 empty ticks (u = omega - alpha = 0), period 10, powers 3/10 steady, 15/2 on period 2, 36/5 on period 5, none on period 3; the changer is +-(-1)^t; a mover has sum 0, sum of squares 12, period 5 only; g(p) - g(n) = g(c) in one slot; the five places have their bits on disjoint ticks. (2) For all 240 x 240 pairs B(a,b) = sum_t g_t(a) g_t(b) = <a, (Pi_1 + 15 Pi_2 + 10 Pi_3 + 6 Pi_5) b> with Pi_k the projection on the tick's ring of k (dimensions 1, 1, 2, 4) = 6<a,b> - f_a f_b/6 + (9/2)<a,c><b,c> + 4<a, Pi_3 b> (f = -6Y the day sum, <a,c> = 2 T3). Two nucleon roots: like kinds 6<a,b> + 3, unlike 6<a,b> - 6 (-12 when p + n is a place); nucleon root with a place -3 or +3; two different places 0. (3) A cluster's day depends only on the sum S of its members; for Z proton and N neutron roots (3730 clusters: all 100 pairs, 450 + 450 threes, 2025 fours, 480 closed fours with a fifth, 225 pairs of closed fours) sum_t G_t^2 = 6|S|^2 - (3/2)A^2 + (9/2)(N-Z)^2 and the overlap of days X = sum G^2 - 15A. Linked deuteron (p + n = h): the place's own day, sum G^2 6, X -24; triton and helium-3 with two links 15, -30; closed four: twice the place's day, 24, -36. (4) The fifth: X(five) - X(four) = 4 B(h,r) = +12 for a fifth at the place (<r,h> = 1; no further bit cancelled), -12 elsewhere (6 bits cancelled). Two closed fours: 8 B(h,h') = 0 exactly at two places, +48 at one place; no bit is cancelled between two closed fours in any class. (5) Triton and helium-3 have the same day quantities class by class (the reflection in the changer commutes with the tick and flips only the period-2 part); they differ in the sign of the period-2 amplitude (-1/2, +1/2) and at E12 in own time by T(c) = -4. (6) No quantity singles out the closed four among the 25 classes of fours: 105 fours have S = 2h (30 closed, 75 two linked pairs at one place) and the same day, the only fours with 24 empty ticks. (7) Through the modem with shares from empty ticks: nucleon root u = 0, N = 1; linked deuteron, closed four and two fours at one place all have the place's u = -3/5, phi = -ln 2, N = 4, psi^2 = 4/25; triton u = 0. NOT shown: Lean; a worth of a cluster; anything for members at different levels of the stack; clusters beyond eight; that the modem's shares of a cluster are the empty ticks of the summed day (the agent's definition).",
+  "open": "The day erases the members: any quantity of the summed day gives helium-4 against the deuteron 4 or less. Whether a quantity that keeps the members apart (coincidences of bits tick by tick, levels on the stack) does better is not computed. The term (9/2)(N-Z)^2 has the sign of a cost of unequal kinds but no 1/A."
+ },
+ {
+  "rope": "crystal",
+  "date": "2026-12-09",
+  "origin": "ours",
+  "rests": [],
+  "rung": "The nucleus in units of E8",
+  "runs": [
+   2169
+  ],
+  "id": "DRAFT",
+  "status": "computed",
+  "kind": "result",
+  "weight": "minor",
+  "open_class": "lead",
+  "see": [
+   "CRY-1906",
+   "CRY-1890",
+   "CRY-1761",
+   "CRY-1738",
+   "CRY-1611"
+  ],
+  "title": "Frame quantities of deuteron, triton, closed four against the measured 1 : 3.81 : 12.72: with the linked clusters nothing is within 10 per cent (sum G^2 2.5, 4; overlap 1.25, 1.5; cancelled bits 1.25, 2; mu^2 2.3, 4); frames added at E12 never give a mass defect, and their m^2 changes with the order",
+  "statement": "Computed (run 2169; exact integers and Fractions for the day; digits for mu^2 at E12 and square roots; both orders of the reflections). GUIDE: measured bindings from registry/data/iaea_ground_states.csv (t/d 3.813, He-3/d 3.469, He-4/d 12.720, He-5/d 12.389, Be-8/d 25.398), nothing fitted. Headline clusters: deuteron p + n = h, triton and helium-3 with two links, the closed four. Ratios t/d, He-4/d: sum of squares of the day 2.5, 4; minus the overlap of days 1.25, 1.5; bits cancelled inside the cluster (24, 30, 48) 1.25, 2; steady cross part = count of pairs 3, 6; power on period 5 1, 4; mu^2 = 2 k+ k- of the summed root (1.0162, mean 2.335, 4.0647) 2.3, 4; the modem's rapidity -ln 2, 0, -ln 2 and clock 4, 1, 4 (neither additive in phi nor multiplicative in N); class mean of m^2 - sum m^2 of frames added at E12 (132.8, 361.2, 875.2; literal order 135.2, 361.6, 879.2) 2.7, 6.6. Nothing within 10 per cent on both, in either order. Over all classes (34 quantities x 3 x 7 x 25 classes, 13,713 combinations) one case is within 10 per cent on both, in both orders: the power on period 5, 6|S|^2 - (9/5)A^2 - 3(N-Z)^2 = 4.8, 16.8, 55.2 for the linked deuteron, a triton with |S|^2 = 6 and the four with three exchange pairs and no link (3.50, 11.50: -8, -10 per cent): a choice among the values on offer, not the closed four. Choice-dependent values of m^2 - sum m^2 hit both ratios in 8 of 660 triples, and hit 8 of 25 other targets as well: chance. A re-weighting of the tick's rings that gives both ratios for the overlap needs w_1 : w_2 : w_5 = 17.0 : -4.1 : 6 against the tick's 1 : 15 : 6, a negative weight on period 2 (two numbers for two numbers; shown only to say what is lacking). STRUCTURE at E12 (frames added link by link, the by-hand rule of CRY-1738): own time adds; m(S) - sum m(a) >= 0 wherever all are time-like (the reverse triangle inequality), so added frames never give a defect; m^2 is not one value per class (linked deuteron 184, 238 or 432, its place's frame; closed four four times that) and the multiset of the 240 roots' frames differs between the two orders while their own times agree; mu^2 agrees class by class. NOT shown: that no frame quantity can give the ratios; the frame in the literal order with the turn of four conjugated; Lean.",
+  "open": "The measured ratios are not reached by any quantity of the summed day or of added frames. What was not tried: quantities that keep the members apart (coincidences of bits, members at different levels of the stack); the turn of four conjugated with the order."
+ }
+]

@@ -1,0 +1,1050 @@
+{
+ "1_labels": {
+  "gram_of_the_eight_labels": [
+   [
+    "2",
+    "-1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "-1",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "1/2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "0",
+    "5/6",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "0",
+    "0",
+    "2",
+    "-1",
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "0",
+    "0",
+    "-1",
+    "2",
+    "-1",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "-1",
+    "2",
+    "-1"
+   ],
+   [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "-1",
+    "2"
+   ]
+  ],
+  "eight_labels_independent": true,
+  "forces_four_at_right_angles_to_rooms_four": true,
+  "label_vectors": {
+   "colour (node 1)": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "colour (node 3)": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "weak": [
+    "0",
+    "1/2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "hypercharge": [
+    "-1/3",
+    "-1/2",
+    "-2/3",
+    "-1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "room (node 6)": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "room (node 7)": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0"
+   ],
+   "room (node 8)": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1"
+   ],
+   "room (closing node)": [
+    "-2",
+    "-3",
+    "-4",
+    "-6",
+    "-5",
+    "-4",
+    "-3",
+    "-2"
+   ]
+  },
+  "charge_vector": [
+   "-1/3",
+   "0",
+   "-2/3",
+   "-1",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "charge_is_weak_plus_hypercharge": true,
+  "label_kept_iff_mirror_root_at_right_angles__checked_on_samples": true,
+  "closing_mirror_frame_rule__frame_plus_x_theta_plus_level": true,
+  "tenth_swaps_level_and_frame_keeps_x": true,
+  "which_mirror_keeps_which": {
+   "colour (node 1)": {
+    "kept_by_mirrors_of_nodes_1_to_8_then_closing": [
+     false,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "kept_by_tenth": true
+   },
+   "colour (node 3)": {
+    "kept_by_mirrors_of_nodes_1_to_8_then_closing": [
+     false,
+     true,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "kept_by_tenth": true
+   },
+   "weak": {
+    "kept_by_mirrors_of_nodes_1_to_8_then_closing": [
+     true,
+     false,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "kept_by_tenth": true
+   },
+   "hypercharge": {
+    "kept_by_mirrors_of_nodes_1_to_8_then_closing": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "kept_by_tenth": true
+   },
+   "room (node 6)": {
+    "kept_by_mirrors_of_nodes_1_to_8_then_closing": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "kept_by_tenth": true
+   },
+   "room (node 7)": {
+    "kept_by_mirrors_of_nodes_1_to_8_then_closing": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "kept_by_tenth": true
+   },
+   "room (node 8)": {
+    "kept_by_mirrors_of_nodes_1_to_8_then_closing": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false
+    ],
+    "kept_by_tenth": true
+   },
+   "room (closing node)": {
+    "kept_by_mirrors_of_nodes_1_to_8_then_closing": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false
+    ],
+    "kept_by_tenth": true
+   },
+   "the charge (weak + hypercharge)": {
+    "kept_by_mirrors_of_nodes_1_to_8_then_closing": [
+     true,
+     false,
+     true,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "kept_by_tenth": true
+   },
+   "frame": {
+    "kept_by_mirrors_of_nodes_1_to_8_then_closing": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false
+    ],
+    "kept_by_tenth": false
+   },
+   "level": {
+    "kept_by_mirrors_of_nodes_1_to_8_then_closing": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "kept_by_tenth": false
+   }
+  },
+  "stack_meetings_ordered_pairs_a_frame_pair": 13440,
+  "stack_meeting_sum_is_a_thing_with_all_ten_numbers_added": true,
+  "web_meetings_checked": 3546,
+  "web_meeting_sum_is_a_root_with_all_ten_numbers_added": true,
+  "mirror_in_a_thing_adds_minus_pairing_times_it": true,
+  "stack_thing_against_the_240_of_a_frame__pairing_counts": {
+   "-2": 1,
+   "-1": 56,
+   "0": 126,
+   "1": 56,
+   "2": 1
+  }
+ },
+ "2_counts_of_heavy_and_light": {
+  "copy_sizes": [
+   16,
+   16,
+   16,
+   16
+  ],
+  "kinds_in_each_copy": [
+   {
+    "lepton conjugate": 2,
+    "quark": 6,
+    "quark conjugate": 6,
+    "lepton": 2
+   },
+   {
+    "lepton conjugate": 2,
+    "quark": 6,
+    "quark conjugate": 6,
+    "lepton": 2
+   },
+   {
+    "lepton conjugate": 2,
+    "quark": 6,
+    "quark conjugate": 6,
+    "lepton": 2
+   },
+   {
+    "lepton conjugate": 2,
+    "quark": 6,
+    "quark conjugate": 6,
+    "lepton": 2
+   }
+  ],
+  "charges_in_first_copy": [
+   [
+    "lepton",
+    "-1"
+   ],
+   [
+    "lepton",
+    "0"
+   ],
+   [
+    "lepton conjugate",
+    "0"
+   ],
+   [
+    "lepton conjugate",
+    "1"
+   ],
+   [
+    "quark",
+    "-1/3"
+   ],
+   [
+    "quark",
+    "-1/3"
+   ],
+   [
+    "quark",
+    "-1/3"
+   ],
+   [
+    "quark",
+    "2/3"
+   ],
+   [
+    "quark",
+    "2/3"
+   ],
+   [
+    "quark",
+    "2/3"
+   ],
+   [
+    "quark conjugate",
+    "-2/3"
+   ],
+   [
+    "quark conjugate",
+    "-2/3"
+   ],
+   [
+    "quark conjugate",
+    "-2/3"
+   ],
+   [
+    "quark conjugate",
+    "1/3"
+   ],
+   [
+    "quark conjugate",
+    "1/3"
+   ],
+   [
+    "quark conjugate",
+    "1/3"
+   ]
+  ],
+  "one copy": {
+   "heavy count alone is a direction": false,
+   "light count alone is a direction": false,
+   "heavy less light is a direction": true,
+   "heavy plus light is a direction": false,
+   "three heavy plus light is a direction": false,
+   "one on every member (a count of members) is a direction": true
+  },
+  "the three copies": {
+   "heavy count alone is a direction": false,
+   "light count alone is a direction": false,
+   "heavy less light is a direction": true,
+   "heavy plus light is a direction": false,
+   "three heavy plus light is a direction": false,
+   "one on every member (a count of members) is a direction": true
+  },
+  "all four copies": {
+   "heavy count alone is a direction": false,
+   "light count alone is a direction": false,
+   "heavy less light is a direction": true,
+   "heavy plus light is a direction": false,
+   "three heavy plus light is a direction": false,
+   "one on every member (a count of members) is a direction": false
+  },
+  "bl3_reads_three_times_heavy_less_light_on_the_copies": {
+   "three copies": false,
+   "fourth copy": false
+  },
+  "bl3_values_by_kind": {
+   "0": [
+    [
+     "lepton",
+     0
+    ],
+    [
+     "lepton conjugate",
+     0
+    ],
+    [
+     "lepton conjugate",
+     3
+    ],
+    [
+     "quark",
+     1
+    ],
+    [
+     "quark conjugate",
+     -1
+    ],
+    [
+     "quark conjugate",
+     2
+    ]
+   ],
+   "1": [
+    [
+     "lepton",
+     0
+    ],
+    [
+     "lepton conjugate",
+     0
+    ],
+    [
+     "lepton conjugate",
+     3
+    ],
+    [
+     "quark",
+     1
+    ],
+    [
+     "quark conjugate",
+     -1
+    ],
+    [
+     "quark conjugate",
+     2
+    ]
+   ],
+   "2": [
+    [
+     "lepton",
+     0
+    ],
+    [
+     "lepton conjugate",
+     0
+    ],
+    [
+     "lepton conjugate",
+     3
+    ],
+    [
+     "quark",
+     1
+    ],
+    [
+     "quark conjugate",
+     -1
+    ],
+    [
+     "quark conjugate",
+     2
+    ]
+   ],
+   "3": [
+    [
+     "lepton",
+     -3
+    ],
+    [
+     "lepton conjugate",
+     -3
+    ],
+    [
+     "lepton conjugate",
+     0
+    ],
+    [
+     "quark",
+     -2
+    ],
+    [
+     "quark conjugate",
+     -4
+    ],
+    [
+     "quark conjugate",
+     -1
+    ]
+   ]
+  },
+  "count_on_node_6__values_on_copies": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    -3
+   ]
+  ]
+ },
+ "3_shifts": {
+  "shift_by_a_root_rule__x_plus_s_level_u__frame_plus_s_x_u_plus_level_half_square": [
+   1
+  ],
+  "two_shifts_add": true,
+  "two_shifts_commute": true,
+  "shift_keeps_level": true,
+  "shift_keeps_the_frame_step": true,
+  "shift_moves_the_level_step_to": [
+   [
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "swapped_shift_rule__x_plus_s_frame_u__level_plus_s_x_u_plus_frame_half_square__frame_kept": true,
+  "level_is_minus_pairing_with_the_frame_step": true,
+  "frame_is_minus_pairing_with_the_level_step": true,
+  "on_the_stack_shift_by_u_moves_frames_by_s_x_u_and_keeps_x": true,
+  "shift_adds_the_same_u_to_every_tilt": true,
+  "one_frame_on_for_all__keeps_stack_pairings": true,
+  "one_frame_on_for_all__keeps_web_pairings": false
+ },
+ "4_frequency": {
+  "the tower numbering (1 to 8, then the closing node)": {
+   "day_vector": [
+    "-7",
+    "-9",
+    "-12",
+    "-15",
+    "-10",
+    "-6",
+    "-3",
+    "-1"
+   ],
+   "day_vector_square": "30",
+   "frames_a_day_is_the_pairing_with_it_for_all_240": true,
+   "thirty_times_frames_a_turn_is_frames_a_day_for_all_240": true,
+   "names_by_ring_length_and_drift": {
+    "2,0": 2,
+    "3,0": 6,
+    "5,-1": 5,
+    "5,0": 20,
+    "5,1": 5,
+    "6,-1": 6,
+    "6,1": 6,
+    "10,-1": 20,
+    "10,1": 20,
+    "15,-2": 15,
+    "15,-1": 30,
+    "15,1": 30,
+    "15,2": 15,
+    "30,-1": 30,
+    "30,1": 30
+   },
+   "frames_a_day_counts": {
+    "-6": 5,
+    "-5": 6,
+    "-4": 15,
+    "-3": 20,
+    "-2": 30,
+    "-1": 30,
+    "0": 28,
+    "1": 30,
+    "2": 30,
+    "3": 20,
+    "4": 15,
+    "5": 6,
+    "6": 5
+   },
+   "frames_a_day_adds_in_every_meeting": true,
+   "a_thing_and_its_opposite_have_opposite_rates": true,
+   "the put-in charge": {
+    "coefficient_on_its_direction": "3/4",
+    "times_square_of_direction": "1",
+    "left_over_square": "45/4",
+    "frames_a_day_as_multiple_of_this_charge": null
+   },
+   "the other charge-shaped direction (node 2 mirror of it)": {
+    "coefficient_on_its_direction": "3",
+    "times_square_of_direction": "4",
+    "left_over_square": "0",
+    "frames_a_day_as_multiple_of_this_charge": "3",
+    "formula_holds_for_all_240__fday_eq_mult_charge_plus_colour_rung_plus_room_rung": true,
+    "colour_rungs": [
+     "-4",
+     "-2",
+     "0",
+     "2",
+     "4"
+    ],
+    "room_rungs": [
+     "-4",
+     "-3",
+     "-2",
+     "-1",
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "squares_charge_colour_room": [
+    "8",
+    "10"
+   ]
+  },
+  "out from the hub": {
+   "day_vector": [
+    "-3",
+    "-6",
+    "-8",
+    "-15",
+    "-10",
+    "-6",
+    "-3",
+    "-1"
+   ],
+   "day_vector_square": "30",
+   "frames_a_day_is_the_pairing_with_it_for_all_240": true,
+   "thirty_times_frames_a_turn_is_frames_a_day_for_all_240": true,
+   "names_by_ring_length_and_drift": {
+    "2,0": 2,
+    "3,0": 6,
+    "5,-1": 5,
+    "5,0": 20,
+    "5,1": 5,
+    "6,-1": 6,
+    "6,1": 6,
+    "10,-1": 20,
+    "10,1": 20,
+    "15,-2": 15,
+    "15,-1": 30,
+    "15,1": 30,
+    "15,2": 15,
+    "30,-1": 30,
+    "30,1": 30
+   },
+   "frames_a_day_counts": {
+    "-6": 5,
+    "-5": 6,
+    "-4": 15,
+    "-3": 20,
+    "-2": 30,
+    "-1": 30,
+    "0": 28,
+    "1": 30,
+    "2": 30,
+    "3": 20,
+    "4": 15,
+    "5": 6,
+    "6": 5
+   },
+   "frames_a_day_adds_in_every_meeting": true,
+   "a_thing_and_its_opposite_have_opposite_rates": true,
+   "the put-in charge": {
+    "coefficient_on_its_direction": "3",
+    "times_square_of_direction": "4",
+    "left_over_square": "0",
+    "frames_a_day_as_multiple_of_this_charge": "3",
+    "formula_holds_for_all_240__fday_eq_mult_charge_plus_colour_rung_plus_room_rung": true,
+    "colour_rungs": [
+     "-4",
+     "-2",
+     "0",
+     "2",
+     "4"
+    ],
+    "room_rungs": [
+     "-4",
+     "-3",
+     "-2",
+     "-1",
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "the other charge-shaped direction (node 2 mirror of it)": {
+    "coefficient_on_its_direction": "3/4",
+    "times_square_of_direction": "1",
+    "left_over_square": "45/4",
+    "frames_a_day_as_multiple_of_this_charge": null
+   },
+   "squares_charge_colour_room": [
+    "8",
+    "10"
+   ]
+  },
+  "the half-steps, F first (closing, 7, 5, 2, 3; then 8, 6, 4, 1)": {
+   "day_vector": [
+    "1",
+    "0",
+    "0",
+    "3",
+    "0",
+    "2",
+    "0",
+    "1"
+   ],
+   "day_vector_square": "30",
+   "frames_a_day_is_the_pairing_with_it_for_all_240": true,
+   "thirty_times_frames_a_turn_is_frames_a_day_for_all_240": true,
+   "names_by_ring_length_and_drift": {
+    "2,0": 2,
+    "3,0": 6,
+    "5,-1": 5,
+    "5,0": 20,
+    "5,1": 5,
+    "6,-1": 6,
+    "6,1": 6,
+    "10,-1": 20,
+    "10,1": 20,
+    "15,-2": 15,
+    "15,-1": 30,
+    "15,1": 30,
+    "15,2": 15,
+    "30,-1": 30,
+    "30,1": 30
+   },
+   "frames_a_day_counts": {
+    "-6": 5,
+    "-5": 6,
+    "-4": 15,
+    "-3": 20,
+    "-2": 30,
+    "-1": 30,
+    "0": 28,
+    "1": 30,
+    "2": 30,
+    "3": 20,
+    "4": 15,
+    "5": 6,
+    "6": 5
+   },
+   "frames_a_day_adds_in_every_meeting": true,
+   "a_thing_and_its_opposite_have_opposite_rates": true,
+   "the put-in charge": {
+    "coefficient_on_its_direction": "-3",
+    "times_square_of_direction": "-4",
+    "left_over_square": "0",
+    "frames_a_day_as_multiple_of_this_charge": "-3",
+    "formula_holds_for_all_240__fday_eq_mult_charge_plus_colour_rung_plus_room_rung": true,
+    "colour_rungs": [
+     "-4",
+     "-2",
+     "0",
+     "2",
+     "4"
+    ],
+    "room_rungs": [
+     "-4",
+     "-3",
+     "-2",
+     "-1",
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "the other charge-shaped direction (node 2 mirror of it)": {
+    "coefficient_on_its_direction": "-3/4",
+    "times_square_of_direction": "-1",
+    "left_over_square": "45/4",
+    "frames_a_day_as_multiple_of_this_charge": null
+   },
+   "squares_charge_colour_room": [
+    "8",
+    "10"
+   ]
+  },
+  "web_day_rule__x_plus_s_level_T__frame_plus_s_xT_plus_15_level": [
+   1
+  ],
+  "day_is_the_shift_by_T": true,
+  "x_along_T_grows_by_thirty_levels_a_day": true,
+  "kept_by_a_day_off_the_stack__the_form": true,
+  "day_adds_T_to_every_tilt": true,
+  "difference_of_two_tilts_kept_by_a_day": true,
+  "labels_of_T": {
+   "colour (node 1)": "2",
+   "colour (node 3)": "-4",
+   "weak": "-3/2",
+   "hypercharge": "-5/2",
+   "room (node 6)": "4",
+   "room (node 7)": "-3",
+   "room (node 8)": "2",
+   "room (closing node)": "-1",
+   "the charge (weak + hypercharge)": "-4"
+  }
+ },
+ "5_resistance": {
+  "the nought place (level 1)": {
+   "roots_of_the_240_that_can_meet_it_at_some_frame": 240,
+   "tilt_changes_by_the_root_over_the_level": true,
+   "frames_of_the_meeting_things": {
+    "1": 240
+   }
+  },
+  "a place of square 2 (level 1)": {
+   "roots_of_the_240_that_can_meet_it_at_some_frame": 240,
+   "tilt_changes_by_the_root_over_the_level": true,
+   "frames_of_the_meeting_things": {
+    "-1": 1,
+    "0": 56,
+    "1": 126,
+    "2": 56,
+    "3": 1
+   }
+  },
+  "a place of square 6 (level 1)": {
+   "roots_of_the_240_that_can_meet_it_at_some_frame": 240,
+   "tilt_changes_by_the_root_over_the_level": true,
+   "frames_of_the_meeting_things": {
+    "-2": 2,
+    "-1": 27,
+    "0": 54,
+    "1": 74,
+    "2": 54,
+    "3": 27,
+    "4": 2
+   }
+  },
+  "level 2, a root at frame 0": {
+   "roots_of_the_240_that_can_meet_it_at_some_frame": 112,
+   "tilt_changes_by_the_root_over_the_level": true,
+   "frames_of_the_meeting_things": {
+    "0": 56,
+    "1": 56
+   }
+  },
+  "level 2, half-square 3 at frame 1": {
+   "roots_of_the_240_that_can_meet_it_at_some_frame": 112,
+   "tilt_changes_by_the_root_over_the_level": true,
+   "frames_of_the_meeting_things": {
+    "-1": 2,
+    "0": 54,
+    "1": 54,
+    "2": 2
+   }
+  },
+  "level 3, a root at frame 0": {
+   "roots_of_the_240_that_can_meet_it_at_some_frame": 57,
+   "tilt_changes_by_the_root_over_the_level": true,
+   "frames_of_the_meeting_things": {
+    "0": 56,
+    "1": 1
+   }
+  },
+  "level 3, half-square 4 at frame 1": {
+   "roots_of_the_240_that_can_meet_it_at_some_frame": 84,
+   "tilt_changes_by_the_root_over_the_level": true,
+   "frames_of_the_meeting_things": {
+    "0": 56,
+    "1": 28
+   }
+  },
+  "level 5, a root at frame 0": {
+   "roots_of_the_240_that_can_meet_it_at_some_frame": 56,
+   "tilt_changes_by_the_root_over_the_level": true,
+   "frames_of_the_meeting_things": {
+    "0": 56
+   }
+  },
+  "two_places_meeting": {
+   "levels": [
+    1,
+    1,
+    2
+   ],
+   "tilt_of_sum_is_the_mean_of_the_two_tilts": true
+  },
+  "a_place_meeting_a_level_two_thing": {
+   "level_of_sum": 3,
+   "tilt_of_sum_is_the_level_weighted_mean": true
+  },
+  "frame_over_level_is_half_square_of_tilt_less_one_over_level_squared": true
+ },
+ "6_heavy_less_light_direction": {
+  "rank_of_the_four_copies": 8,
+  "form_on_the_eight_node_counts": [
+   "0",
+   "0",
+   "0",
+   "-2/3",
+   "0",
+   "1",
+   "0",
+   "0"
+  ],
+  "as_a_vector": [
+   "-2/3",
+   "-1",
+   "-4/3",
+   "-2",
+   "-1",
+   "0",
+   "0",
+   "0"
+  ],
+  "square": "4/3",
+  "pairings_with_the_eight_labels": {
+   "colour (node 1)": "0",
+   "colour (node 3)": "0",
+   "weak": "0",
+   "hypercharge": "2/3",
+   "room (node 6)": "1",
+   "room (node 7)": "0",
+   "room (node 8)": "0",
+   "room (closing node)": "0"
+  },
+  "at_right_angles_to_the_charge": false,
+  "kept_by_mirrors_of_nodes_1_to_8_then_closing": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true
+  ],
+  "values_on_the_240": {
+   "-4/3": 3,
+   "-1": 16,
+   "-2/3": 30,
+   "-1/3": 48,
+   "0": 46,
+   "1/3": 48,
+   "2/3": 30,
+   "1": 16,
+   "4/3": 3
+  },
+  "rank_of_the_three_copies": 8
+ }
+}

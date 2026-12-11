@@ -1,0 +1,8 @@
+complex 2: dims=(2, 2, 2, 2) cplx=True ranks=None best=8.485281 median=8.4853 n=20 (1s)
+real 2: dims=(2, 2, 2, 2) cplx=False ranks=None best=6.828427 median=6.0000 n=60 (3s)
+real 2 ranks 1,1,1,1: dims=(2, 2, 2, 2) cplx=False ranks=[1, 1, 1, 1] best=6.828427 median=6.0000 n=30 (1s)
+real 4: dims=(4, 4, 4, 4) cplx=False ranks=None best=6.828427 median=6.0000 n=40 (3s)
+real 4 ranks 3,3,5,5: dims=(4, 4, 4, 4) cplx=False ranks=[3, 3, 5, 5] best=6.828427 median=6.0000 n=20 (1s)
+real 4,2: dims=(4, 2, 2, 4) cplx=False ranks=None best=6.828427 median=6.0000 n=30 (1s)
+real 2,4: dims=(2, 4, 4, 2) cplx=False ranks=None best=6.828427 median=6.0000 n=30 (2s)
+complex 4: dims=(4, 4, 4, 4) cplx=True ranks=None best=8.485281 median=8.4853 n=10 (0s)

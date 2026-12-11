@@ -1,0 +1,153 @@
+{
+  "distinct_Axy": 91,
+  "fibers_with_multiple_nbit": 5,
+  "fibers_with_multiple_frame_nbit": 9,
+  "fibers_with_multiple_gsq": 5,
+  "fibers_with_multiple_frame_gsq": 9,
+  "fibers_with_multiple_ring_len": 5,
+  "roots_equal_ring_across_4_latch": 88,
+  "rank_Axy_nbit": 4,
+  "rank_Axy_frame_nbit": 4,
+  "Gram_2vA_2vx_2vy": [
+    [
+      94,
+      0,
+      0
+    ],
+    [
+      0,
+      26,
+      10
+    ],
+    [
+      0,
+      10,
+      26
+    ]
+  ],
+  "eucl_sq_min": 0.0,
+  "eucl_sq_min_count": 4,
+  "eucl_sq_max": 36.0,
+  "eucl_sq_max_roots": [
+    [
+      -1,
+      -2,
+      -2,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    [
+      1,
+      2,
+      2,
+      4,
+      3,
+      2,
+      1,
+      0
+    ]
+  ],
+  "gram_proj_min": 0.0,
+  "gram_proj_min_count": 4,
+  "gram_proj_max": 2.0,
+  "gram_proj_max_roots": [
+    [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "perp_count": 60,
+  "perp_A_values": [
+    [
+      -6,
+      1
+    ],
+    [
+      -5,
+      2
+    ],
+    [
+      -4,
+      4
+    ],
+    [
+      -3,
+      5
+    ],
+    [
+      -2,
+      8
+    ],
+    [
+      -1,
+      8
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      6,
+      1
+    ]
+  ]
+}

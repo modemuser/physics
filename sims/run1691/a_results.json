@@ -1,0 +1,56 @@
+{
+ "imag max at rest VL,VR,T1": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "imag max VL(k), VR(k) random k": [
+  0.0,
+  0.0
+ ],
+ "|conj VL(k) - VL(-k)|": 1.3402932727731725,
+ "|conj VL(k) - VL(k)|": 0.0,
+ "|conj VR(k) - VR(-k)|": 1.3402932727731722,
+ "|conj VL(k) - VR(k)|, |conj VL(k) - VR(-k)|": [
+  1.3786942662202981,
+  1.5136150734153495
+ ],
+ "reversal law |S8 VL(-k) S8 - VL(k)^-1|": 3.885780586188048e-16,
+ "spectrum of VL(k) closed under conjugation (max mismatch of sorted phases +-)": 1.3409382934548526,
+ "Vnu(k) vs VL(k) at nu=0": 2.220446049250313e-16,
+ "Vnu(0): imag max (nu=0.37)": 0.2712115739737215,
+ "|conj Vnu(0) - V_-nu(0)|": 0.0,
+ "|Rev Vnu Rev - V_-nu| at k=0 (exchange of fwd/bwd as conj)": 0.0,
+ "|Rev Vnu(k) Rev - V_-nu(-k)^?| (k random)": 1.5136150734153497,
+ "tr V_nu vs 2(C cos nu + i S3 sin nu) (k random)": [
+  0.5486705260783611,
+  0.2602397990794738,
+  0.5486705260783611,
+  0.26023979907947375
+ ],
+ "tr V_nu(-k) imag (odd in k and nu)": [
+  -0.26023979907947387,
+  -0.2602397990794738
+ ],
+ "eigenphases Vnu(0), nu=0.37": [
+  -3.141592653589793,
+  -0.3700000000000001,
+  -2.220446049250313e-16,
+  -1.1095386698680919e-16,
+  -1.1010477177381276e-16,
+  0.37000000000000016,
+  3.141592653589793,
+  3.141592653589793
+ ],
+ "conj H_ij(delta) = H_ij(-delta)": 0.0,
+ "K.R image of each event (equals which event of delta)": [],
+ "K.R Uf (K.R)^-1 = reversed product (dev)": 1.6159865168642344,
+ "Uf^-1 = reversed product (dev)": 4.484587321511725e-16,
+ "K.R M = M (dev)": 0.0,
+ "K M = M (dev)": 0.31168947791207413,
+ "loop product M10 M21 M02 (arg) and 3 delta": [
+  0.6666666666666666,
+  0.6666666666666666
+ ],
+ "loop product reversed sense M01 M12 M20 (arg)": -0.6666666666666666
+}

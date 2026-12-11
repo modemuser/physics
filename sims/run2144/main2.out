@@ -1,0 +1,140 @@
+lone N4 pop [1, 4, 4, 16, 4, 16, 16, 64, 4, 16, 16, 64, 16, 64, 64, 256, 4] first diff from parity None B1: True copies at 2^n: {1: (4, True), 2: (4, True), 4: (4, True), 8: (4, True), 16: (4, True), 32: (4, True), 64: (4, True)}
+lone N4+ pop [1, 5, 4, 20, 4, 20, 16, 80, 4, 20, 16, 80, 16, 80, 64, 320, 4] first diff from parity 2 B1: True copies at 2^n: {1: (5, True), 2: (4, False), 4: (4, False), 8: (4, False), 16: (4, False), 32: (4, False), 64: (4, False)}
+lone N8 pop [1, 8, 4, 32, 4, 32, 16, 128, 4, 32, 16, 128, 16, 128, 64, 512, 4] first diff from parity 2 B1: True copies at 2^n: {1: (8, True), 2: (4, False), 4: (4, False), 8: (4, False), 16: (4, False), 32: (4, False), 64: (4, False)}
+lone N8+ pop [1, 9, 4, 36, 4, 36, 16, 144, 4, 36, 16, 144, 16, 144, 64, 576, 4] first diff from parity 2 B1: True copies at 2^n: {1: (9, True), 2: (4, False), 4: (4, False), 8: (4, False), 16: (4, False), 32: (4, False), 64: (4, False)}
+== lone done in 1.1s
+pair N4  d=1 prod=-2: fails at t=None roots=2 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4  d=1 prod=-1: fails at t=None roots=2 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4  d=1 prod=+0: fails at t=None roots=2 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4  d=1 prod=+1: fails at t=None roots=2 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4  d=1 prod=+2: fails at t=None roots=1 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4  d=2 prod=-2: fails at t=2 roots=2 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N4  d=2 prod=-1: fails at t=2 roots=3 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N4  d=2 prod=+0: fails at t=1 roots=2 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N4  d=2 prod=+1: fails at t=1 roots=2 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N4  d=2 prod=+2: fails at t=1 roots=1 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N4  d=3 prod=-2: fails at t=None roots=2 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4  d=3 prod=-1: fails at t=None roots=2 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4  d=3 prod=+0: fails at t=None roots=2 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4  d=3 prod=+1: fails at t=None roots=2 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4  d=3 prod=+2: fails at t=None roots=1 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4  d=1diag prod=-2: fails at t=2 roots=2 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4  d=1diag prod=-1: fails at t=2 roots=3 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N4  d=1diag prod=+0: fails at t=1 roots=2 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4  d=1diag prod=+1: fails at t=1 roots=2 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4  d=1diag prod=+2: fails at t=1 roots=1 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4+ d=1 prod=-2: fails at t=2 roots=2 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4+ d=1 prod=-1: fails at t=2 roots=3 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N4+ d=1 prod=+0: fails at t=1 roots=2 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4+ d=1 prod=+1: fails at t=1 roots=2 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4+ d=1 prod=+2: fails at t=1 roots=1 pop32=8 (alone+alone 8) killed=0 born=0 fused=0
+pair N4+ d=2 prod=-2: fails at t=2 roots=2 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N4+ d=2 prod=-1: fails at t=2 roots=3 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N4+ d=2 prod=+0: fails at t=1 roots=2 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N4+ d=2 prod=+1: fails at t=1 roots=2 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N4+ d=2 prod=+2: fails at t=1 roots=1 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N4+ d=3 prod=-2: fails at t=2 roots=2 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N4+ d=3 prod=-1: fails at t=2 roots=2 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N4+ d=3 prod=+0: fails at t=2 roots=2 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N4+ d=3 prod=+1: fails at t=2 roots=2 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N4+ d=3 prod=+2: fails at t=2 roots=1 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N4+ d=1diag prod=-2: fails at t=2 roots=2 pop32=500 (alone+alone 8) killed=0 born=492 fused=0
+pair N4+ d=1diag prod=-1: fails at t=2 roots=3 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N4+ d=1diag prod=+0: fails at t=1 roots=2 pop32=500 (alone+alone 8) killed=0 born=492 fused=0
+pair N4+ d=1diag prod=+1: fails at t=1 roots=2 pop32=500 (alone+alone 8) killed=0 born=492 fused=0
+pair N4+ d=1diag prod=+2: fails at t=1 roots=1 pop32=500 (alone+alone 8) killed=0 born=492 fused=0
+pair N8  d=1 prod=-2: fails at t=2 roots=2 pop32=1212 (alone+alone 8) killed=0 born=1204 fused=0
+pair N8  d=1 prod=-1: fails at t=2 roots=3 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8  d=1 prod=+0: fails at t=1 roots=2 pop32=704 (alone+alone 8) killed=0 born=696 fused=0
+pair N8  d=1 prod=+1: fails at t=1 roots=2 pop32=704 (alone+alone 8) killed=0 born=696 fused=0
+pair N8  d=1 prod=+2: fails at t=1 roots=1 pop32=704 (alone+alone 8) killed=0 born=696 fused=0
+pair N8  d=2 prod=-2: fails at t=2 roots=2 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8  d=2 prod=-1: fails at t=2 roots=3 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8  d=2 prod=+0: fails at t=1 roots=2 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8  d=2 prod=+1: fails at t=1 roots=2 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8  d=2 prod=+2: fails at t=1 roots=1 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8  d=3 prod=-2: fails at t=2 roots=2 pop32=900 (alone+alone 8) killed=4 born=896 fused=0
+pair N8  d=3 prod=-1: fails at t=2 roots=2 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8  d=3 prod=+0: fails at t=2 roots=2 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8  d=3 prod=+1: fails at t=2 roots=2 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8  d=3 prod=+2: fails at t=2 roots=1 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8  d=1diag prod=-2: fails at t=2 roots=2 pop32=386 (alone+alone 8) killed=2 born=380 fused=0
+pair N8  d=1diag prod=-1: fails at t=2 roots=3 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N8  d=1diag prod=+0: fails at t=1 roots=2 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N8  d=1diag prod=+1: fails at t=1 roots=2 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N8  d=1diag prod=+2: fails at t=1 roots=1 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N8+ d=1 prod=-2: fails at t=2 roots=2 pop32=60 (alone+alone 8) killed=0 born=52 fused=0
+pair N8+ d=1 prod=-1: fails at t=2 roots=3 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8+ d=1 prod=+0: fails at t=1 roots=2 pop32=12 (alone+alone 8) killed=0 born=4 fused=0
+pair N8+ d=1 prod=+1: fails at t=1 roots=2 pop32=12 (alone+alone 8) killed=0 born=4 fused=0
+pair N8+ d=1 prod=+2: fails at t=1 roots=1 pop32=12 (alone+alone 8) killed=0 born=4 fused=0
+pair N8+ d=2 prod=-2: fails at t=2 roots=2 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8+ d=2 prod=-1: fails at t=2 roots=3 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8+ d=2 prod=+0: fails at t=1 roots=2 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8+ d=2 prod=+1: fails at t=1 roots=2 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8+ d=2 prod=+2: fails at t=1 roots=1 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8+ d=3 prod=-2: fails at t=2 roots=2 pop32=28 (alone+alone 8) killed=4 born=24 fused=0
+pair N8+ d=3 prod=-1: fails at t=2 roots=2 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8+ d=3 prod=+0: fails at t=2 roots=2 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8+ d=3 prod=+1: fails at t=2 roots=2 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8+ d=3 prod=+2: fails at t=2 roots=1 pop32=8 (alone+alone 8) killed=4 born=4 fused=0
+pair N8+ d=1diag prod=-2: fails at t=2 roots=2 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N8+ d=1diag prod=-1: fails at t=2 roots=3 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N8+ d=1diag prod=+0: fails at t=1 roots=2 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N8+ d=1diag prod=+1: fails at t=1 roots=2 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+pair N8+ d=1diag prod=+2: fails at t=1 roots=1 pop32=6 (alone+alone 8) killed=2 born=0 fused=0
+== pairs done in 6.5s
+cross N4  d=16 prod=-2: superposition fails first at t=16; at t=48 differ=12 killed=12 born=0 pop=20 vs 32
+cross N4  d=16 prod=-1: superposition fails first at t=16; at t=48 differ=12 killed=12 born=0 pop=20 vs 32
+cross N4  d=16 prod=+0: superposition fails first at t=8; at t=48 differ=12 killed=12 born=0 pop=20 vs 32
+cross N4  d=16 prod=+1: superposition fails first at t=8; at t=48 differ=12 killed=12 born=0 pop=20 vs 32
+cross N4  d=17 prod=-2: superposition fails first at t=None; at t=48 differ=0 killed=0 born=0 pop=32 vs 32
+cross N4  d=17 prod=-1: superposition fails first at t=None; at t=48 differ=0 killed=0 born=0 pop=32 vs 32
+cross N4  d=17 prod=+0: superposition fails first at t=None; at t=48 differ=0 killed=0 born=0 pop=32 vs 32
+cross N4  d=17 prod=+1: superposition fails first at t=None; at t=48 differ=0 killed=0 born=0 pop=32 vs 32
+cross N4+ d=16 prod=-2: superposition fails first at t=16; at t=48 differ=12 killed=12 born=0 pop=20 vs 32
+cross N4+ d=16 prod=-1: superposition fails first at t=16; at t=48 differ=12 killed=12 born=0 pop=20 vs 32
+cross N4+ d=16 prod=+0: superposition fails first at t=8; at t=48 differ=12 killed=12 born=0 pop=20 vs 32
+cross N4+ d=16 prod=+1: superposition fails first at t=8; at t=48 differ=12 killed=12 born=0 pop=20 vs 32
+cross N4+ d=17 prod=-2: superposition fails first at t=10; at t=48 differ=12 killed=0 born=0 pop=32 vs 32
+cross N4+ d=17 prod=-1: superposition fails first at t=10; at t=48 differ=12 killed=12 born=0 pop=20 vs 32
+cross N4+ d=17 prod=+0: superposition fails first at t=9; at t=48 differ=12 killed=0 born=0 pop=32 vs 32
+cross N4+ d=17 prod=+1: superposition fails first at t=9; at t=48 differ=12 killed=0 born=0 pop=32 vs 32
+cross N8  d=16 prod=-2: superposition fails first at t=16; at t=48 differ=16 killed=0 born=0 pop=32 vs 32
+cross N8  d=16 prod=-1: superposition fails first at t=16; at t=48 differ=24 killed=24 born=0 pop=8 vs 32
+cross N8  d=16 prod=+0: superposition fails first at t=8; at t=48 differ=16 killed=0 born=0 pop=32 vs 32
+cross N8  d=16 prod=+1: superposition fails first at t=8; at t=48 differ=16 killed=0 born=0 pop=32 vs 32
+cross N8  d=17 prod=-2: superposition fails first at t=10; at t=48 differ=1952 killed=8 born=1932 pop=1956 vs 32
+cross N8  d=17 prod=-1: superposition fails first at t=10; at t=48 differ=32 killed=16 born=16 pop=32 vs 32
+cross N8  d=17 prod=+0: superposition fails first at t=9; at t=48 differ=1996 killed=12 born=1976 pop=1996 vs 32
+cross N8  d=17 prod=+1: superposition fails first at t=9; at t=48 differ=1996 killed=12 born=1976 pop=1996 vs 32
+cross N8+ d=16 prod=-2: superposition fails first at t=16; at t=48 differ=16 killed=0 born=0 pop=32 vs 32
+cross N8+ d=16 prod=-1: superposition fails first at t=16; at t=48 differ=24 killed=24 born=0 pop=8 vs 32
+cross N8+ d=16 prod=+0: superposition fails first at t=8; at t=48 differ=16 killed=0 born=0 pop=32 vs 32
+cross N8+ d=16 prod=+1: superposition fails first at t=8; at t=48 differ=16 killed=0 born=0 pop=32 vs 32
+cross N8+ d=17 prod=-2: superposition fails first at t=10; at t=48 differ=136 killed=8 born=112 pop=136 vs 32
+cross N8+ d=17 prod=-1: superposition fails first at t=10; at t=48 differ=32 killed=16 born=16 pop=32 vs 32
+cross N8+ d=17 prod=+0: superposition fails first at t=9; at t=48 differ=136 killed=8 born=120 pop=144 vs 32
+cross N8+ d=17 prod=+1: superposition fails first at t=9; at t=48 differ=136 killed=8 born=120 pop=144 vs 32
+== crossing done in 15.5s
+injective? A1 (0, a, -a), 3x3 torus, exhaustive 3^9 N4 inputs 19683 images 2905 to empty 0.0797
+injective? A1 (0, a, -a), 3x3 torus, exhaustive 3^9 N4+ inputs 19683 images 3751 to empty 0.0642
+injective? A1 (0, a, -a), 3x3 torus, exhaustive 3^9 N8 inputs 19683 images 4069 to empty 0.3239
+injective? A1 (0, a, -a), 3x3 torus, exhaustive 3^9 N8+ inputs 19683 images 3 to empty 0.7046
+injective? A2 (0 and six roots), 3x3 torus, sample 10^6 N4 inputs 987632 images 230154 to empty 0.0614
+injective? A2 (0 and six roots), 3x3 torus, sample 10^6 N4+ inputs 987632 images 232735 to empty 0.1236
+injective? A2 (0 and six roots), 3x3 torus, sample 10^6 N8 inputs 987632 images 158559 to empty 0.5198
+injective? A2 (0 and six roots), 3x3 torus, sample 10^6 N8+ inputs 987632 images 7 to empty 0.8175
+injective? A1, 4x4 torus, sample 10^6 N4 inputs 988434 images 255667 to empty 0.0087
+injective? A1, 4x4 torus, sample 10^6 N4+ inputs 988434 images 636013 to empty 0.0027
+injective? A1, 4x4 torus, sample 10^6 N8 inputs 988434 images 312204 to empty 0.0349
+injective? A1, 4x4 torus, sample 10^6 N8+ inputs 988434 images 435743 to empty 0.0461
+injective? E8 (0 and 240 roots, 30% occupied), 4x4 torus, sample 2x10^5 N4 inputs 197419 images 195755 to empty 0.0058
+injective? E8 (0 and 240 roots, 30% occupied), 4x4 torus, sample 2x10^5 N4+ inputs 197419 images 196668 to empty 0.0054
+injective? E8 (0 and 240 roots, 30% occupied), 4x4 torus, sample 2x10^5 N8 inputs 197419 images 163124 to empty 0.0846
+injective? E8 (0 and 240 roots, 30% occupied), 4x4 torus, sample 2x10^5 N8+ inputs 197419 images 142857 to empty 0.1493
+injective? E8 (0 and 240 roots, 30% occupied), 8x8 torus, sample 10^5 N4 inputs 100000 images 100000 to empty 0.0000
+injective? E8 (0 and 240 roots, 30% occupied), 8x8 torus, sample 10^5 N4+ inputs 100000 images 100000 to empty 0.0000
+injective? E8 (0 and 240 roots, 30% occupied), 8x8 torus, sample 10^5 N8 inputs 100000 images 100000 to empty 0.0000
+injective? E8 (0 and 240 roots, 30% occupied), 8x8 torus, sample 10^5 N8+ inputs 100000 images 99964 to empty 0.0004
+== reversibility done in 51.9s

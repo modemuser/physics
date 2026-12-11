@@ -1,0 +1,21 @@
+{
+ "free_T1": 3.927683650008203e-16,
+ "free_T2P": 5.026748538604307e-16,
+ "unif_T1_same": 3.7347754446853366e-16,
+ "unif_T1_opposite": 0.394294514033495,
+ "unif_T2P_opposite(Vl(th~=-th))": 4.726604209672303e-16,
+ "unif_T2P_same": 0.394294514033495,
+ "unif_conj_VR(th)=T2 VL(-th)": 4.657336792487875e-16,
+ "rand_T1_same": 5.12551345209991e-16,
+ "rand_T1_opposite": 0.3952846764975397,
+ "rand_T2: T2 P Vl(th~) P T2^T = Vr(th)": 5.661048867003677e-16,
+ "rand_T2 no-P, Vl(-th)": 0.39528465503481286,
+ "rand_conj(Vr(th)) = T2 Vl(-th) T2^T": 5.689893001203927e-16,
+ "rand_conj(Vr(th)) = T2 P Vl(th~~) P T2^T (th~~=th~ negated?)": 0.3750000000000005,
+ "rand_conj(Vl(th)) = T2^T Vr(-th) T2": 5.69845440172895e-16,
+ "body X1 U X1 - U^-1: rand_same(q,q)": 5.026748538604307e-16,
+ "body X1 U X1 - U^-1: rand_opposite(q,-q)": 0.3952846764975397,
+ "body X1 U X1 - U^-1: unif_same": 4.1639145433529365e-16,
+ "body X1 U X1 - U^-1: unif_opposite": 0.39429451403349514,
+ "body X1 U X1 - U^-1: free": 4.126162952233366e-16
+}
